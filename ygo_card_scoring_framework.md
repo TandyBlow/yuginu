@@ -2,7 +2,8 @@
 
 > **最新更新 (P21)**：融合素材行剥离（GAP-1）、素材条件增强 ConditionalEnhancement 建模（GAP-2）、
 > ON_EFFECT_DAMAGE 触发枚举（GAP-3）、"再"语义消歧（ISSUE-1）、MONSTER 约束质量乘数（ISSUE-2）、
-> LP_DAMAGE 动态值估算（ISSUE-5）、COND 素材条件扣分（ISSUE-7）、R17 FusionPayout 角色（ISSUE-8）
+> LP_DAMAGE 动态值估算（ISSUE-5）、COND 素材条件扣分（ISSUE-7）、R17 FusionPayout 角色（ISSUE-8）、
+> 隐式时序依赖检测（REMOVAL→LP_DAMAGE_EQUAL_TO_ATK）、单素材多约束 composite specificity 公式
 >
 > **上版更新 (P20)**：条件分支 ● 子项解析（ConditionalAtomGroup）、SEARCH_BY_MONSTER_CARD_TYPE 子类型、
 > 自我检索闭环检测与 TO 加分、DESTROY owner 维度（双方/己方/对方破坏区分）、
@@ -561,6 +562,19 @@ patterns = {
    - 在 ICP 计分中，后段原子的价值 ×0.85（时序依赖折扣，反映"前段被无效则后段完全不发"的风险）
    - 前段原子的价值不受影响（前段是独立的，不依赖后段）
    - 此折扣仅适用于通过"那之后"连接的前后段效果，不适用于独立编号效果（如"①...②..."之间的独立触发）
+
+   **5c-2. 隐式时序依赖检测（新增·P21修复）**：
+   - 部分效果没有显式"那之后"标记，但后段原子**隐式依赖前段原子成功结算**。典型模式：
+     - `REMOVAL(DESTROY/BANISH/BOUNCE/SEND_TO_GY) → LP_DAMAGE_EQUAL_TO_ATK`：伤害=被去除怪兽的ATK，若去除被无效则无"那只怪兽"可参照 → 后段 ×0.85
+     - `DESTROY → LP_DAMAGE（固定值，但文本写"给与对方...伤害"紧接破坏之后）`：若破坏被无效，后续伤害可能不适用（取决于OCG裁定，保守处理 ×0.85）
+     - `BOUNCE → LP_DAMAGE_EQUAL_TO_ATK`：弹回手卡后参照ATK→被弹回的怪兽已不在场上，伤害必然以弹回前状态结算，但弹回本身被无效则无对象
+   - **检测规则**：在同一 Effect 的 atoms 列表中，若 atom[i].type ∈ REMOVAL 且 atom[i+1].type ∈ {LP_DAMAGE, LP_DAMAGE_EQUAL_TO_ATK} 且原子来自同一句子（以"。"或"再"分割），且后段文本含对前段目标的指代（"那只怪兽"/"那些卡"/"那张卡"）→ 后段 atom.sequential_dependency_discount = 0.85
+   - **与显式"那之后"的关系**："那之后"检测优先。若已通过"那之后"匹配，则不再重复应用隐式检测（避免双重折扣）
+   - **示例**："选对方场上1只怪兽破坏，给与对方那只怪兽的原本攻击力数值的伤害"
+     - atom[0]: DESTROY → sequential_dependency_discount = 1.0
+     - atom[1]: LP_DAMAGE_EQUAL_TO_ATK → 文本含"那只怪兽"指代前段目标 → sequential_dependency_discount = 0.85
+   - 此折扣与 conditional_enhancement 的 P(素材条件满足) 是**乘数叠加关系**：
+     - enhanced_atom 最终价值 = base_value × P(素材条件满足) × 0.85（若适用隐式依赖）
 
    **5d. "再"的语义消歧（ISSUE-1修复）**：
    - 游戏王文本中"再"有两种截然不同的语义，必须区分：
@@ -2700,6 +2714,44 @@ compact_penalty = 0.95^(n-1)  # n = 素材组合数
 - 若素材同时包含等级范围（如"等级4以下的怪兽×2"）→ 使用"等级范围约束"规则 specificity = 0.85
 - 若素材为固定等级（如"3星怪兽×2"）→ 使用"固定等级约束"规则 specificity = 0.75
 - 若素材无等级约束（如"怪兽×2"）→ 按"任意怪兽"规则 specificity = 1.0
+
+**单素材多约束的复合 specificity 计算（P21修复·新增）**：
+
+当单个素材包含多个约束维度（如"5星以上的暗属性怪兽"同时有等级范围+属性约束），使用以下法则：
+
+```
+# 单素材内的 AND 约束复合规则（与 scopes_groups 的 AND 规则对齐）
+single_material_specificity = min(各约束维度的 specificity) × 0.85^(k-1)
+# 其中 k = 该素材的约束维度数
+#
+# 示例："5星以上的暗属性怪兽"
+#   LEVEL_GTE specificity = 0.85
+#   ATTRIBUTE specificity = 0.80
+#   k = 2（两个约束维度）
+#   single_material_specificity = min(0.85, 0.80) × 0.85^(2-1) = 0.80 × 0.85 = 0.68
+#
+# 区别于多素材的 compact_penalty（0.95^(n-1)）：
+#   单素材内的 AND 约束更窄（multiple AND conditions narrowing the same card pool），
+#   因此使用更激进的折扣 0.85^(k-1)
+#   而多素材组合中不同素材池互不重叠，瓶颈效应被 0.95^(n-1) 温和建模
+```
+
+**完整 composite_specificity 计算流程**：
+```
+# 步骤1：对每只素材，计算其单素材 specificity（处理单素材内多约束）
+spec1 = single_material_specificity(素材1)
+spec2 = single_material_specificity(素材2)
+# ...
+
+# 步骤2：多素材复合（取瓶颈 × 紧凑惩罚）
+composite_specificity = min(spec1, spec2, ..., specN) × 0.95^(N-1)
+```
+
+**完整示例（娱乐伙伴 机炮食尸鬼）**：
+- 素材1：「娱乐伙伴」怪兽（字段约束，k=1）→ spec1 = 0.30
+- 素材2：5星以上的暗属性怪兽（等级+属性，k=2）→ spec2 = min(0.85, 0.80) × 0.85^(1) = 0.68
+- N = 2（两个素材）
+- composite = min(0.30, 0.68) × 0.95^(1) = 0.30 × 0.95 = **0.285**
 
 **召唤方式可用性分析**：
 扫描 D 中所有卡，判断：
