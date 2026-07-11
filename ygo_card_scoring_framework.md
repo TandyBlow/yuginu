@@ -3546,6 +3546,59 @@ if ability_tag_contradiction_penalty < 1.0:
 - "出场依赖场上条件"的判断：C 的 ISD < 5.0（出场困难）→ Spirit 的短续航加剧此问题
 - 此检测不依赖 D 数据（纯卡片自身矛盾），在单卡分析阶段即可完成
 
+**字段内循环依赖检测（Field Cycle Dependency Detection，P17修复）**：
+
+当 C 的出场依赖事件触发（如 ON_SYNCHRO_SUMMON），且 D 中同字段的其他卡（检索卡、支援卡）的发动条件也需要同一事件先发生，则形成循环依赖死锁。此检测扩展现有的 SEARCH_ACC 链路可行性检查到 SYN 维度：
+
+```python
+# 字段内循环依赖惩罚
+field_cycle_penalty = 1.0  # 默认无惩罚
+
+for each arch in C.archetypes:
+    # 扫描 D 中同字段的其他卡
+    same_arch_cards = [X for X in D if arch in X.archetypes and X != C]
+    
+    # 检查这些卡的发动/出场是否也依赖同一事件
+    dependent_cards = []
+    for X in same_arch_cards:
+        for each effect in X.effects:
+            if effect.trigger_condition == C的触发条件类型（如 ON_SYNCHRO_SUMMON）:
+                # X 也依赖同调召唤成功才能使用
+                dependent_cards.append(X)
+            elif effect.trigger_condition 需要 C 先出场（如 ON_SPECIAL_SUMMON 且 scope 匹配 C）:
+                # X 的发动需要 C 先出场 → 但 C 也需要同调召唤先成功 → 两级依赖
+                dependent_cards.append(X)
+    
+    if len(dependent_cards) > 0:
+        # 检查 D 中是否有独立于此循环之外的启动件
+        # 独立启动件 = 能独立进行同调召唤的卡（非此字段、不依赖同调召唤成功事件）
+        independent_starters = [X for X in D if 
+            X != C and X not in same_arch_cards and
+            (X 能进行同调召唤 or X 有 SS_FROM_DECK or X 有 SEARCH_DECK) and
+            # X 的发动不依赖同调召唤成功
+            not any(e.trigger_condition == ON_SYNCHRO_SUMMON for e in X.effects)
+        ]
+        
+        if len(independent_starters) == 0:
+            # 死锁：无独立启动件 → 整个字段依赖链不可用
+            field_cycle_penalty = min(field_cycle_penalty, 0.3)
+            # 受影响的 trait_synergy 部分打折至 30%
+        elif len(independent_starters) < 3:
+            # 半死锁：只有少量启动件 → 链路易断
+            field_cycle_penalty = min(field_cycle_penalty, 0.7)
+
+# 应用循环依赖惩罚到 trait_synergy 中同字段相关部分
+trait_synergy_arch_part = 计算 C.archetypes 对应的 overlap 贡献
+trait_synergy = trait_synergy_arch_part * field_cycle_penalty + (trait_synergy原值 - trait_synergy_arch_part)
+```
+
+**示例：同调磁铁头 + 同调字段检索卡**：
+- C = 同调磁铁头（需要同调召唤成功才能出场）
+- X = 同调字段检索卡（假设也有 ON_SYNCHRO_SUMMON 触发检索）
+- 两者都需要同调召唤成功 → 但谁是第一次同调？
+- 若 D 中没有能独立进行同调召唤的启动件（如不需要同调召唤就能进行同调的卡）→ 循环死锁
+- field_cycle_penalty = 0.3 → 同调字段内 trait_synergy 打折至 30%
+
 ### 5.7 SYN 聚合公式
 
 ```
@@ -8429,6 +8482,50 @@ if ability_tag_contradiction_penalty < 1.0:
 - "出场条件依赖同调召唤成功"的判断：检查 C 的效果文本是否同时含"不能通常召唤"和"同调召唤成功时"。若 is_tuner=True 且出场条件为 ON_SYNCHRO_SUMMON 触发 → 矛盾成立
 - "出场依赖场上条件"的判断：C 的 ISD < 5.0（出场困难）→ Spirit 的短续航加剧此问题
 - 此检测不依赖 D 数据（纯卡片自身矛盾），在单卡分析阶段即可完成
+
+**字段内循环依赖检测（Field Cycle Dependency Detection，P17修复）**：
+
+当 C 的出场依赖事件触发（如 ON_SYNCHRO_SUMMON），且 D 中同字段的其他卡（检索卡、支援卡）的发动条件也需要同一事件先发生，则形成循环依赖死锁。此检测扩展现有的 SEARCH_ACC 链路可行性检查到 SYN 维度：
+
+```python
+# 字段内循环依赖惩罚
+field_cycle_penalty = 1.0  # 默认无惩罚
+
+for each arch in C.archetypes:
+    # 扫描 D 中同字段的其他卡
+    same_arch_cards = [X for X in D if arch in X.archetypes and X != C]
+    
+    # 检查这些卡的发动/出场是否也依赖同一事件
+    dependent_cards = []
+    for X in same_arch_cards:
+        for each effect in X.effects:
+            if effect.trigger_condition == C的触发条件类型（如 ON_SYNCHRO_SUMMON）:
+                dependent_cards.append(X)
+            elif effect.trigger_condition 需要 C 先出场（如 ON_SPECIAL_SUMMON 且 scope 匹配 C）:
+                dependent_cards.append(X)
+    
+    if len(dependent_cards) > 0:
+        independent_starters = [X for X in D if 
+            X != C and X not in same_arch_cards and
+            (X 能进行同调召唤 or X 有 SS_FROM_DECK or X 有 SEARCH_DECK) and
+            not any(e.trigger_condition == ON_SYNCHRO_SUMMON for e in X.effects)
+        ]
+        
+        if len(independent_starters) == 0:
+            field_cycle_penalty = min(field_cycle_penalty, 0.3)
+        elif len(independent_starters) < 3:
+            field_cycle_penalty = min(field_cycle_penalty, 0.7)
+
+trait_synergy_arch_part = 计算 C.archetypes 对应的 overlap 贡献
+trait_synergy = trait_synergy_arch_part * field_cycle_penalty + (trait_synergy原值 - trait_synergy_arch_part)
+```
+
+**示例：同调磁铁头 + 同调字段检索卡**：
+- C = 同调磁铁头（需要同调召唤成功才能出场）
+- X = 同调字段检索卡（假设也有 ON_SYNCHRO_SUMMON 触发检索）
+- 两者都需要同调召唤成功 → 但谁是第一次同调？
+- 若 D 中没有能独立进行同调召唤的启动件 → 循环死锁
+- field_cycle_penalty = 0.3 → 同调字段内 trait_synergy 打折至 30%
 
 ### 5.7 SYN 聚合公式
 
