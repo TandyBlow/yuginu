@@ -1,6 +1,10 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P20)**：条件分支 ● 子项解析（ConditionalAtomGroup）、SEARCH_BY_MONSTER_CARD_TYPE 子类型、
+> **最新更新 (P21)**：融合素材行剥离（GAP-1）、素材条件增强 ConditionalEnhancement 建模（GAP-2）、
+> ON_EFFECT_DAMAGE 触发枚举（GAP-3）、"再"语义消歧（ISSUE-1）、MONSTER 约束质量乘数（ISSUE-2）、
+> LP_DAMAGE 动态值估算（ISSUE-5）、COND 素材条件扣分（ISSUE-7）、R17 FusionPayout 角色（ISSUE-8）
+>
+> **上版更新 (P20)**：条件分支 ● 子项解析（ConditionalAtomGroup）、SEARCH_BY_MONSTER_CARD_TYPE 子类型、
 > 自我检索闭环检测与 TO 加分、DESTROY owner 维度（双方/己方/对方破坏区分）、
 > 灵摆区域作为目标 scope 的 ZONE 枚举、角色溢出质量保底机制（10% 最低贡献）、
 > SEARCH quality_multiplier 语义冲突修复、隐式区域发动条件检测与 ISD 折扣
@@ -229,6 +233,7 @@ Effect {
 | ON_DAMAGE_STEP_END | "伤害步骤结束时" | 子阶段⑤ |
 | ON_TARGETED | "被选择为对象时/场合" | |
 | ON_LP_CHANGE | "基本分变化时/场合" | |
+| ON_EFFECT_DAMAGE | "受到效果伤害时/场合" / "对方受到效果伤害时/场合" | **效果伤害触发（GAP-3修复·新增）**：区别于 ON_BATTLE_DAMAGE（仅战斗伤害）和 ON_LP_CHANGE（任意LP变化）。当卡的产出是 LP_DAMAGE 类型（效果伤害）时，可触发 D 中监听"效果伤害"的卡。timing_window_multiplier = 0.35（效果伤害的窗口）。spell_speed：默认 spell_speed=1，若文本含"对方回合也能发动"→ spell_speed=2。正则：`受到(对方)?效果伤害时/场合` / `对方受到(自己的)?效果伤害时/场合` |
 | ON_CHAIN | "连锁X以上" | X 为数字 |
 | PASSIVE | "只要这张卡在场上/墓地存在" / "只要这张卡在怪兽区域存在" | 永续类效果，不触发。若限定为"怪兽区域"（而非泛指"场上"），则效果在卡被移动到魔陷区（如被当作装备卡）后失效。框架默认 PASSIVE 效果域为"场上"，若文本明确写"怪兽区域"→ 在Effect对象中添加 `passive_zone: Enum = MONSTER_ZONE`（枚举: FIELD / MONSTER_ZONE / SPELL_TRAP_ZONE），在 timing 和 vulnerability 中分别评分。"场上"包含怪兽区+魔陷区+场地区；"怪兽区域"仅怪兽区。对大多数卡而言影响微小（仅在被移动到非怪兽区时产生差异），但在精确计分中需保留此区分。\n\n**PASSIVE 效果的前置出场方式条件**（summon_origin_requirement）：部分 PASSIVE 效果带有隐含前提——该怪兽必须通过特定方式出场才适用。如"仪式召唤的这张卡在怪兽区域存在"中"仪式召唤的"条件。框架在 Effect 对象中添加 `summon_origin_requirement` 字段（取值: RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED / LINK_SUMMONED / SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY），默认 ANY 表示无视出场方式。若为非 ANY 值 → 该 PASSIVE 效果的保护/增益价值 ×0.7（出场方式条件折扣），且在 ISD 中该条件增加了实际上场难度。详见 §3.2.1 H3 |
 | IGNITION | 无触发条件，主要阶段主动发动 | 起动效果 |
@@ -519,6 +524,19 @@ patterns = {
      - 剥离后的 effect_text 不再包含此句，参与后续效果分段。剥离正则：`「[^」]+」在1回合只能发动1张`
      - 此剥离不仅适用于通常魔法，也适用于"「XX」在1回合只能发动1张"可能出现的陷阱卡和灵摆卡（如有）
    - **`超量素材行`**：匹配 `(\d+)星怪兽×(\d+)`（如"2星怪兽×2"）。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。此剥离优先于效果编号匹配。剥离逻辑：匹配 `^((\d+)星怪兽×?(\d+)(以上)?)\r?\n` → rank=第2捕获组，min_monsters=第3捕获组，requires_same_level=True
+   - **`融合素材行`**（GAP-1修复·新增）：匹配 `「([^」]+)」怪兽[＋+](.+)` 格式（如"「娱乐伙伴」怪兽＋5星以上的暗属性怪兽"）。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
+     - 正则匹配：`^「([^」]+)」怪兽[＋+](.+)\r?\n`
+     - 素材1（字段约束）：提取 `「` 包围的字段名 → archetype_restriction
+     - 素材2（复合约束）：从"＋"后的文本中提取等级/属性/种族等约束
+       - 等级约束提取：`(\d+)星(以上|以下)?(的)?` → level_min / level_max
+       - 属性约束提取：`(暗|光|地|水|炎|风|神)属性` → attribute_restriction
+       - 种族约束提取：`([\u4e00-\u9fff]+)族` → race_restriction
+     - 支持的格式变体：
+       - `A＋B`（两素材融合）
+       - `A＋B＋C`（三素材融合，如"「ABC」怪兽＋「XYZ」怪兽＋龙族怪兽"）→ 递归分割"＋"，每段独立提取约束
+       - `「A」怪兽＋「B」怪兽`（双字段素材）→ 两段均为 archetype_restriction
+     - material_specificities 数组：每段素材独立计算 specificity（字段约束=0.30，等级范围约束=0.85，属性约束=0.80，种族约束=0.80，AND复合取瓶颈×compact_penalty）
+     - 复合 specificity = min(各素材specificity) × 0.95^(n-1)（n=素材数）
 
 5. **效果内部分段（"那之后"系列语义提取）**：
    **5a. "那之后，可以"——混合必发/选发语义**：
@@ -544,7 +562,64 @@ patterns = {
    - 前段原子的价值不受影响（前段是独立的，不依赖后段）
    - 此折扣仅适用于通过"那之后"连接的前后段效果，不适用于独立编号效果（如"①...②..."之间的独立触发）
 
-6. **● 子项目条件分支解析（P20修复·新增）**：
+   **5d. "再"的语义消歧（ISSUE-1修复）**：
+   - 游戏王文本中"再"有两种截然不同的语义，必须区分：
+     - **时序依赖（"那之后，再"）**：前段必须成功→后段才能执行。等同 §2.6 5c 的"那之后"处理，后段 atoms ×0.85。
+       - 中文模式：`那之后，再` / `那之后，可以再`
+     - **条件附加（"用X为素材的场合，再"）**："再"引导的后段是前段满足某一条件时的**额外并行效果**，与前段无时序依赖。后段 atoms 不应受 ×0.85 折扣。
+       - 中文模式：`用(.*?)为素材(作融合召唤)?的场合，再(.*?)` / `用(.*?)为素材(作融合召唤)?的场合，再(.*?)`
+   - **消歧检测规则**：
+     1. 先检查"再"之前的文本是否含"用...为素材" / "用...作"等素材条件模式
+     2. 若含素材条件 → "再" = 条件附加（GAP-2建模），不适用 ×0.85 时序折扣
+     3. 若不含素材条件，但前文含"那之后" → "再" = 时序依赖加强，后段 atoms ×0.85
+     4. 若两者都不含 → 默认"再" = 追加效果（类似独立的"此外"语义），不适用折扣
+   - **示例**："给与对方为场上的卡数量×200伤害。这张卡用灵摆怪兽为素材作融合召唤的场合，再选对方场上1只怪兽破坏..."
+     - "再"前文含"用灵摆怪兽为素材" → 条件附加语义
+     - 前段 LP_DAMAGE 与后段 DESTROY 是并行独立效果，不存在"前段失败→后段不发"的时序依赖
+
+6. **素材条件增强（ConditionalEnhancement）解析（GAP-2修复·新增）**：
+   当 Effect 的 effect_text 包含"用X为素材作融合召唤的场合，再Y"或"用X为素材（作XX召唤）的场合，Y"的素材条件附加模式时，解析为 ConditionalEnhancement 结构：
+
+   ```
+   ConditionalEnhancement {
+       material_condition: ScopeCondition  # 触发增强效果的素材条件（如含"灵摆怪兽"）
+       enhanced_atoms: List[AtomEffect]     # 满足素材条件时才生效的额外原子效果列表
+       base_atoms: List[AtomEffect]         # 总是生效的基础原子效果列表（无条件）
+   }
+   ```
+
+   **解析步骤**：
+   a. 检测 effect_text 是否匹配素材条件增强模式：`用(.*?)为素材(作(融合|同调|链接|超量|仪式)召唤)?的场合，再?(.*)`
+   b. 提取 material_condition：从"用...为素材"中提取素材的约束条件
+      - 含"灵摆怪兽" → ScopeCondition(MONSTER_CARD_TYPE, "PENDULUM")
+      - 含字段名「XX」→ ScopeCondition(ARCHETYPE, "XX")
+      - 含属性名 → ScopeCondition(ATTRIBUTE, "XX")
+      - 含种族名 → ScopeCondition(RACE, "XX")
+      - 含等级/ATK范围 → 对应 ScopeCondition
+   c. 分割效果文本："再"之前的主体效果 → base_atoms，"再"之后的增强效果 → enhanced_atoms
+   d. base_atoms 的 atoms 总是生效，不受条件约束
+   e. enhanced_atoms 的 atoms 仅在素材条件满足时生效
+
+   **ICP 聚合时的处理**：
+   ```
+   if effect.conditional_enhancement is not None:
+       base_icp = Σ(base_atoms 的标准 ICP)
+       enhanced_icp = Σ(enhanced_atoms 的标准 ICP)
+       # P(素材条件满足) 的默认估计值
+       if D 可用:
+           P_material = D 中满足 material_condition 的怪兽密度
+       else:
+           P_material = 0.30  # 默认保守估计
+       effect_icp = base_icp + enhanced_icp × P_material
+   else:
+       effect_icp = standard ICP for effect.atoms
+   ```
+
+   **与 ConditionalAtomGroup（●分支）的区别**：
+   - ConditionalAtomGroup：运行时变量（如破坏数量）决定触发哪个分支
+   - ConditionalEnhancement：素材条件决定是否启用增强效果，增强效果与基础效果是累加关系（非互斥）
+
+7. **● 子项目条件分支解析（P20修复·新增）**：
    当 Effect 的 effect_text 包含 ● 子弹符号（如"●1张以上：给与对方500伤害。●2张以上：可以从卡组把1只灵摆怪兽加入手卡。●3张以上：可以选场上1张卡除外。●4张：可以从卡组把1张「摇晃的目光」加入手卡。"），解析为 ConditionalAtomGroup 列表：
 
    **解析步骤**：
@@ -657,6 +732,9 @@ ConditionalAtomGroup {
 # Effect 新增字段：conditional_groups: List[ConditionalAtomGroup] | None
 # 若为 None → 无条件分支，所有 atoms 总是全部生效（传统行为）
 # 若非空 → atoms 按组条件分别生效，ICP 聚合时按阈值概率加权求和
+# Effect 新增字段：conditional_enhancement: ConditionalEnhancement | None（GAP-2修复）
+# 若为 None → 无素材条件增强
+# 若非空 → 效果包含"用X为素材时再Y"的素材条件附加模式，base_atoms 总是生效，enhanced_atoms 仅在素材条件满足时生效
 
 # ● 子项目提取正则（简体中文）：
 # ●(\d+)张以上[：:](.{0,60}?)(?=●|$)
@@ -1566,9 +1644,53 @@ destroy_substitute_score = Σ(dest_sub_atom.value × max_uses_ratio × frequency
 | LP_DAMAGE | 0.3 |
 | LP_RECOVER | 0.2 |
 | LP_DAMAGE_EQUAL_TO_ATK | 按 ATK/1000 × 0.3 |
+| LP_DAMAGE_DYNAMIC | 按动态值估算（见下文） |
 | LP_HALVE | -1.5（对自身半减）或 3.0（让对方半减） |
 | LP_DAMAGE_NEGATE | 期望战斗伤害 / 1000 × 0.3（× 触发概率乘数）|
 | LP_DAMAGE_NEGATE_ALL | 2.0（全场战斗伤害变0，如"和睦的使者"级别效果）|
+
+**LP_DAMAGE 动态值估算（ISSUE-5修复·新增）**：
+
+当 LP_DAMAGE 的值依赖运行时变量（如"场上的卡数量×200"、"自己墓地的怪兽数量×300"等），需要估算该变量的期望值来量化 LP_DAMAGE。参照 §3.2.1 K 中 ATK 动态值估算的方法论：
+
+```
+# 通用动态值估算公式
+expected_variable_value = 中位估计（基于典型游戏状态）
+dynamic_lp_damage = expected_variable_value × per_unit_damage
+LP_DAMAGE_value = dynamic_lp_damage / 1000 × 0.3
+```
+
+**常见动态变量的期望值估算**：
+
+| 动态变量 | 期望值 | 估算依据 |
+|---------|--------|---------|
+| 场上的卡数量（融合召唤刚完成时） | 4 张 | 融合召唤通常消耗 2 只场上怪兽（素材送墓），剩下的卡包括：融合怪兽自身(1) + 对方场上期望怪兽(1~2) + 可能存在的魔陷(0~2)。取中位 4 |
+| 场上的卡数量（通常召唤/一般时点） | 3 张 | 通常召唤的怪兽+对方场上期望1~2只+魔陷0~2张 |
+| 场上的卡数量（灵摆召唤后） | 5~6 张 | 灵摆召唤一次通常召出 2~3 只怪兽，加上已有的刻度(2)+其他卡 |
+| 自己墓地的怪兽数量 | 3~5 只 | 取决于对局进程，中期卡组通常有 3~5 只怪兽在墓地 |
+| 对方墓地的怪兽数量 | 3~5 只 | 对称估计 |
+| 除外状态的卡数量 | 1~2 张 | 除特定除外资策略卡组外通常较少 |
+| 手卡数量（自身） | 3 张 | 起手5张，每回合消耗+补充，期望约3张 |
+| 对方手卡数量 | 3 张 | 对称估计 |
+
+**示例计算**：
+- "给与对方为场上的卡数量×200伤害"（融合召唤成功时）
+  - expected = 4 张 → dynamic_damage = 4 × 200 = 800
+  - LP_DAMAGE_value = 800/1000 × 0.3 = 0.24
+- "给与对方为自己墓地的怪兽数量×100伤害"
+  - expected = 4 只 → dynamic_damage = 4 × 100 = 400
+  - LP_DAMAGE_value = 400/1000 × 0.3 = 0.12
+
+**动态变量提取正则**：
+- 场上的卡数量：`场上(的卡|的怪兽)数量×?(\d+)` → per_unit = 第2捕获组
+- 墓地的怪兽数量：`(自己)?墓地(的怪兽|的卡)数量×?(\d+)` → per_unit = 第3捕获组
+- 手卡数量：`手卡(的)?(数量|张数)×?(\d+)` → per_unit = 第3捕获组
+- 除外状态的卡数量：`除外(状态)?(的)?(卡|怪兽)数量×?(\d+)` → per_unit = 第4捕获组
+
+**与 LP_DAMAGE_EQUAL_TO_ATK 的区别**：
+- LP_DAMAGE_EQUAL_TO_ATK：伤害 = 某只怪兽的 ATK（固定值，由被参照怪兽决定）
+- LP_DAMAGE_DYNAMIC：伤害 = 运行时变量 × 每单位倍率（需要估算运行时期望值）
+- 若效果同时含两者（如"破坏+ATK伤害"中的 ATK 部分），ATK 部分使用 LP_DAMAGE_EQUAL_TO_ATK 计算
 
 **LP_DAMAGE_NEGATE 提取规则**（LP免伤/战斗伤害变0）：
 
@@ -2003,6 +2125,7 @@ rider_patterns = {
 | SUMMON_TYPE | 0.8 | 效果指定了召唤方式类型（特殊召唤的/通常召唤的），如"和特殊召唤的怪兽进行战斗" |
 | BATTLE_POSITION | 0.9 | 效果指定了表示形式（攻击表示/守备表示） |
 | CONTROL | 0.85 | 效果指定了控制者。质量乘数0.85反映 OWN（限定自己）缩小了约15%的目标范围（排除对方的同名卡/同范围卡）；OPPONENT（限定对方场上的卡）也缩小了目标范围。适用区域：自己场上/对方场上、自己墓地/对方墓地、自己除外区/对方除外区。对于墓地/除外区的CONTROL=OWN，因"自己墓地"天然包含此卡的合法目标集合（对方墓地中的卡通常不能被自己取对象），quality_multiplier 维持0.85 |
+| **MONSTER_SUB_CONSTRAINT（ISSUE-2修复）** | ×0.9 | 当效果目标限定为"怪兽"（而非"卡"）时，在已匹配的 scope 基础上额外应用此约束因子。"怪兽"将目标排除魔陷区域，进一步缩小约60%目标。当 scope 同时含 CONTROL 和"怪兽"描述时：最终 quality = CONTROL乘数 × MONSTER_SUB_CONSTRAINT = 0.85 × 0.9 = 0.765。此因子作为复合乘数的额外层，与 scope 的 AND 组合并列应用。提取规则：检查效果文本中的目标描述是否含"怪兽"（排除"卡"），若含"怪兽"且作用区域在场上 → 应用 MONSTER_SUB_CONSTRAINT。若作用区域在墓地/除外区/手卡/卡组 → 不应用（那些区域天然只含怪兽目标时无需额外折扣） |
 | ABILITY | 0.70 | 效果指定了怪兽能力标签（调整/二重/灵魂/反转/卡通/同盟），如"战士族调整"。缩小了约30%的候选池（调整怪兽约占怪兽总量的10%~15%，二重/灵魂/卡通更稀少）|
 | ANY | 1.1 | 效果无限制范围（但可能质量更差） |
 | ANY_CARD_ON_FIELD | 1.25 | 场上任意1张卡（怪兽+魔陷+场地，最广单点范围） |
@@ -2102,6 +2225,9 @@ ICP = clamp(5
           × frequency_multiplier × timing_word_multiplier
           × symmetry_multiplier    # symmetry_multiplier: 双方对称效果 → ×0.80，单向效果 → ×1.0
           × sequential_dependency_discount)  # sequential_dependency_discount: "那之后"后段原子 → ×0.85，否则 ×1.0（新增·P19修复）
+          × conditional_enhancement_factor)  # conditional_enhancement_factor: 素材条件增强原子的额外乘数 = P(素材条件满足)（GAP-2修复·新增）。
+                                             #   对 base_atoms → 1.0（总是生效），对 enhanced_atoms → P(素材条件满足)（默认=0.30）。
+                                             #   无 conditional_enhancement 时 → 1.0
     + Σ(atom.rider_penalty if atom.rider else 0)
     + Σ(cost_atom.value)
     + protection_score
@@ -2770,6 +2896,9 @@ for each X in D (X ≠ C):
         # 字段检索（同一字段的检索卡通常能检索额外卡组怪兽）
         if effect 为 SEARCH_ARCHETYPE:
             if C 属于该字段:  EDA += 1.5
+        # （ISSUE-6澄清）对额外卡组怪兽：SEARCH_ARCHETYPE的+1.5贡献语义是"间接帮助凑齐融合/同调/超量/链接素材"，
+        # 而非"直接检索C自身到手上"。在DATA可用时，此贡献应校准为 TO 中的"素材供给协同"而非 SEARCH_ACC 的直接检索。
+        # 若D不可用 → 保留+1.5作为保守乐观估计（默认假设字段检索卡能间接帮助C出场）
         
         # 素材凑齐便利度（仅对 C 所需素材类型）
         # 如 C 需要 2 只 Lv.3 怪兽，D 中能产出/检索 Lv.3 怪兽的卡 → 间接提升可达性
@@ -3156,6 +3285,7 @@ COND = 10 - Σ(条件扣分)
 | "仪式召唤的这张卡在怪兽区域存在"（PASSIVE 效果前置出场方式条件） | -1.0（非 ANY 的 sumon_origin_requirement 折扣，已在 ICP 保护价值中 ×0.65~0.85。此处 COND 额外扣分反映实际出场方式未满足时该效果完全不可用的风险） |
 | "只使用仪式怪兽作仪式召唤的这张卡"（summon_material_condition 素材条件） | -2.0（额外素材约束使条件更苛刻。在 ICP 中相应 PASSIVE 效果价值 ×0.6，此处 COND 扣分反映凑齐特定素材组合的难度）|
 | "只使用通常怪兽作仪式召唤的这张卡" | -1.5（通常怪兽素材比仪式怪兽素材略容易凑，但仍比无条件窄）|
+| "这张卡用X为素材作融合召唤的场合（素材条件增强）"（ISSUE-7修复·新增） | -1.0 + (1 - P(素材满足)) × 3.0 | **素材条件限制**：效果的一部分仅在素材包含特定类型怪兽时才生效。此扣分反映"满足该素材条件"的难度。P(素材满足) = D 中满足素材条件的怪兽密度（默认 0.30）。若 D 中该类型怪兽密度为 0 → 扣分 = -1.0 + (1-0)×3.0 = -4.0（增强效果完全不可用）。若密度为 1.0 → 扣分 = -1.0 + 0 = -1.0（几乎总能满足）|
 | "这张卡在灵摆区存在，[条件]的场合才能发动" | -1.0 + D中N字段怪兽占比×1.5 | 从灵摆区发动的条件式效果：前提是该卡已被放置到灵摆区（消耗一次灵摆放置机会，但本身不占通召权）。扣分低于 FROM_HAND(-1.5) 因为灵摆区放置比手卡存在更容易实现（可从手卡直接放置） |
 | "自己场上有[字段]怪兽存在的场合，这张卡从灵摆区特殊召唤" | -2.0 + D中N字段怪兽占比×2.0 | 灵摆区自跳需场上条件，同 FROM_HAND 的条件规则但来源位置为 PENDULUM_ZONE |
 | "自己对同调怪兽的同调召唤成功时"（事件触发条件，P17修复） | -1.5（基础） + D同调密度修正 | **事件触发型出场条件**：该卡的出场依赖于一次游戏事件的发生（同调召唤成功），而非静态场上条件。扣分 = -1.5 + (1 - P(event_occurs)) × 3.0。P(event_occurs) 由 Event-Driven ISD 模型（§4.1.1）给出。若 D 中同调能力密度高 → 扣分接近 -1.5；若 D 中无同调手段 → 扣分达 -4.5 |
@@ -3410,6 +3540,8 @@ ACC = clamp(
 ### 5.2 触发入（Trigger-In, TI）
 
 C 的效果是否触发 D 中其他卡的效果？
+
+**TI 的 owner 方向性（ISSUE-3澄清）**：TI 仅扫描己方卡组 D，C 的产出若作用于对手场上（如"破坏对方场上1只怪兽"），该产出对己方 D 中"自己怪兽被破坏时"的触发条件不匹配（因为破坏的是对方怪兽）。对方怪兽被破坏应触发对手卡组 O 中的相关效果，这已在 MAT 的 OBB（§6.2）中体现（C 的去除能力对对手终端的压制），而非在己方 TI 中。框架此设计正确，无需修改。
 
 ```
 TI_score = 0
@@ -3689,6 +3821,25 @@ for each X in D (X ≠ C):
 - 若该效果可同时用于攻守双向（既有 TO_DEFENSE 又有 TO_ATTACK）→ role_score 额外 +0.5（战术灵活性）
 - 若该效果为 spell_speed ≥ 2（可在对方回合发动）→ role_score 额外 +1.0（即时干扰价值接近手坑）
 
+**R17: 融合召唤即时收益终端（FusionPayout，ISSUE-8修复·新增）**
+- 核心价值在于融合召唤成功时一次性赚取大量场面优势（烧血、破坏、检索等），而非作为持续阻抗留在场上
+- 判定：C.card_type == MONSTER 且 C.monster_type == FUSION 且 trigger_condition == ON_FUSION_SUMMON 且 该 Effect 同时包含以下至少两类原子：
+  - LP_DAMAGE / LP_DAMAGE_EQUAL_TO_ATK（烧血）
+  - DESTROY / BANISH / BOUNCE / SEND_TO_GY（去除）
+  - SEARCH / DRAW（检索/抽卡）
+  - SPECIAL_SUMMON（特召其他怪兽）
+  - RECOVER（回收）
+  （即：融合召唤时一次性产生多类型价值）
+- FusionPayout 的 role_score 基础加成 = 2.0（中盘融合终端的即时价值）。具体值由产出原子总数决定：
+  - 2 类产出 → +2.0
+  - 3 类产出 → +2.5
+  - 4 类以上 → +3.0
+- 若融合召唤的触发是"自身约束"（文本含"这张卡融合召唤成功时"，而非任意融合）→ role_score ×0.85（仅自身融合召唤才能触发，不是泛用的融合召唤增益件）
+- 区别于 R4 (EndBoard)：FusionPayout 是出场时的一次性即时价值，R4 是留场后持续提供的阻抗。两者可并存（如融合怪兽既有出场效果又有留场效果）
+- 区别于 R11 (Beatstick)：FusionPayout 侧重融合召唤时的效果爆发，Beatstick 侧重高ATK站场。若同时满足 → 取两者最高 role_score（非叠加，避免重复计分）
+- 典型例子："娱乐伙伴 机炮食尸鬼"（融合召唤时→烧血+破坏+ATK烧血，3类产出→+2.5）
+- 典型例子："至爱英雄 火焰翼侠"（融合召唤时→ATK增益+破坏，2类产出→+2.0）
+
 角色匹配得分：
 
 ```
@@ -3859,17 +4010,44 @@ if C matches BattlePositionChanger:
         role_score += base_bonus * 0.2
     else:
         role_score += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
+
+# R17 FusionPayout（融合召唤即时收益终端）角色匹配（ISSUE-8修复·新增）
+if C matches FusionPayout:
+    role_count_in_D = count_cards_with_role(D, FusionPayout)
+    # 计算产出类别数
+    output_categories = count_unique_atom_categories_in_fusion_trigger_effect(C)
+    if output_categories >= 4:
+        base_bonus = 3.0
+    elif output_categories >= 3:
+        base_bonus = 2.5
+    else:
+        base_bonus = 2.0
+    # 自身约束折扣
+    if C的融合触发效果为"自身约束"（文本含"这张卡融合召唤成功时"）:
+        base_bonus *= 0.85
+    if role_count_in_D == 0:
+        role_score += base_bonus
+    elif role_count_in_D <= 2:
+        role_score += base_bonus * 0.6
+    elif role_count_in_D <= 4:
+        role_score += base_bonus * 0.3
+    else:
+        role_score += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
+
+# 若 C 同时匹配 R17 FusionPayout 和 R11 Beatstick → 取最大值（非叠加，避免重复计分）
+if C matches FusionPayout and C matches Beatstick:
+    role_score = max(base_bonus_fusion_payout, base_bonus_beatstick)
 ```
 
 **策略权重修饰**（根据 5.1 判定的策略类型）：
 
-| 策略类型 | Starter 权重 | Extender 权重 | EndBoard 权重 | Searcher 权重 | Handtrap 权重 | BoardBreaker 权重 | Beatstick 权重 | GrudgeFloater 权重 | MillTrigger 权重 |
-|---------|-------------|--------------|--------------|-------------|--------------|-----------------|---------------|-------------------|--------------------|
-| COMBO | ×1.5 | ×1.5 | ×1.2 | ×1.3 | ×0.8 | ×0.7 | ×0.6 | ×0.8 | ×2.0 |
-| CONTROL | ×1.0 | ×0.8 | ×1.5 | ×1.2 | ×1.5 | ×1.0 | ×1.0 | ×1.2 | ×0.8 |
-| AGGRO | ×1.2 | ×1.0 | ×1.0 | ×1.0 | ×0.7 | ×1.3 | ×1.8 | ×0.9 | ×0.6 |
-| BURN | ×0.8 | ×0.5 | ×0.5 | ×1.0 | ×0.5 | ×0.5 | ×0.8 | ×1.0 | ×0.5 |
-| MIDRANGE | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 |
+| 策略类型 | Starter 权重 | Extender 权重 | EndBoard 权重 | Searcher 权重 | Handtrap 权重 | BoardBreaker 权重 | Beatstick 权重 | GrudgeFloater 权重 | MillTrigger 权重 | FusionPayout 权重 |
+|---------|-------------|--------------|--------------|-------------|--------------|-----------------|---------------|-------------------|--------------------|--------------------|
+| COMBO | ×1.5 | ×1.5 | ×1.2 | ×1.3 | ×0.8 | ×0.7 | ×0.6 | ×0.8 | ×2.0 | ×1.0 |
+| CONTROL | ×1.0 | ×0.8 | ×1.5 | ×1.2 | ×1.5 | ×1.0 | ×1.0 | ×1.2 | ×0.8 | ×0.8 |
+| AGGRO | ×1.2 | ×1.0 | ×1.0 | ×1.0 | ×0.7 | ×1.3 | ×1.8 | ×0.9 | ×0.6 | ×0.9 |
+| BURN | ×0.8 | ×0.5 | ×0.5 | ×1.0 | ×0.5 | ×0.5 | ×0.8 | ×1.0 | ×0.5 | ×2.0 |
+| MIDRANGE | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.5 |
 
 **策略权重修饰（ScaleProvider、TunerProvider 列）**：
 
