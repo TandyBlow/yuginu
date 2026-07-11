@@ -450,6 +450,7 @@ SummonMaterialCondition {
 | NO_RESTRICTION | 无限制文本 | 可无限次使用（受其他约束） |
 | ONE_TIME_USE | 天然一次性（魔法/陷阱卡发动后送墓） | 仅一次性使用，不可循环 |
 | HARD_OPT_CARDNAME | "这个卡名的效果1回合只能使用1次" | 全卡 Hard OPT |
+| HARD_OPT_CARDNAME_VARIANT_LAUNCH | "「XX」在1回合只能发动1张" | 卡名级发动次数限制（与HARD_OPT_CARDNAME同效，frequency_multiplier=1.0） |
 | HARD_OPT_PER_EFFECT | "这个卡名的①②效果1回合各能使用1次" | 每个编号效果独立 Hard OPT |
 | HARD_OPT_DUEL | "决斗中只能使用1次" | 一场决斗一次 |
 | SOFT_OPT | "1回合1次"（不含"这个卡名"） | 每张同名 copy 均可使用 1 次 |
@@ -486,6 +487,7 @@ patterns = {
     "SOFT_OPT_VARIANT": r"1回合只能使用1次",
     "SOFT_OPT": r"(?<!"这个卡名的效果")(?<!"这个卡名的)(?<!"这个效果的)(?<!"这个效果)1回合1次",
     "CHOOSE_ONE_PER_TURN": r"1回合1次.*从以下效果选择\d个发动",
+    "HARD_OPT_CARDNAME_VARIANT_LAUNCH": r"「([^」]+)」在1回合只能发动1张",  # 卡名级发动次数限制：同义于HARD_OPT_CARDNAME但表述为"发动"而非"使用"（如贪欲之瓶）
     "OR_OUTPUT_ONE_PER_TURN": r"(加入手卡或特殊召唤|[^从以].*?或.*?(特殊召唤|加入手卡|送去墓地|除外|回到))",  # 产出侧二选一：A或B模式（非经典CHOOSE_ONE格式），需二次确认不是scopes的"A或者B"
     "TWICE_PER_TURN": r"1回合最多2次",
     "OPT_OPPONENT_TURN": r"对方回合1次",
@@ -506,9 +508,15 @@ patterns = {
    - `NAME_TREATED_AS_ARCHETYPE`
    - `SUMMON_RULE`
    - `USE_RESTRICTION`
+   - **`卡名级发动次数限制前导句`**（新增·P19修复）：匹配 `「([^」]+)」在1回合只能发动1张`。此句是卡名级的发动次数限制声明（非效果文本的一部分），应在效果分段前剥离。剥离后：
+     - 提取的卡名存入 `frequency_restriction_source` 字段
+     - 频率限制标记为 `HARD_OPT_CARDNAME_VARIANT_LAUNCH`（见 §2.5）
+     - 剥离后的 effect_text 不再包含此句，参与后续效果分段。剥离正则：`「[^」]+」在1回合只能发动1张`
+     - 此剥离不仅适用于通常魔法，也适用于"「XX」在1回合只能发动1张"可能出现的陷阱卡和灵摆卡（如有）
    - **`超量素材行`**：匹配 `(\d+)星怪兽×(\d+)`（如"2星怪兽×2"）。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。此剥离优先于效果编号匹配。剥离逻辑：匹配 `^((\d+)星怪兽×?(\d+)(以上)?)\r?\n` → rank=第2捕获组，min_monsters=第3捕获组，requires_same_level=True
 
-5. **效果内部分段（"那之后，可以"混合必发/选发语义提取）**：
+5. **效果内部分段（"那之后"系列语义提取）**：
+   **5a. "那之后，可以"——混合必发/选发语义**：
    - 若效果文本包含"那之后，可以" → 该 Effect 被拆分为两个逻辑段
    - 前段（"那之后"之前）：若不含"可以" → is_mandatory = True（必发）
    - 后段（"那之后，可以"之后）：is_mandatory = False（选发）
@@ -517,6 +525,19 @@ patterns = {
    - 示例："那次战斗发生的对自己的战斗伤害变成0。那之后，可以把自己墓地存在的1只守备力1500以下的战士族调整加入手卡。"
      → 前段 atoms（LP_DAMAGE_NEGATE）→ is_mandatory = True
      → 后段 atoms（RECOVER）→ is_mandatory = False
+   **5b. "那之后，"（无"可以"）——全必发语义（新增·P19修复）**：
+   - 若效果文本包含"那之后，"但其后**不包含**"可以"关键词 → 前后两段均为必发（is_mandatory = True）
+   - 正则判定：先检查是否存在"那之后，"，然后检查其后（直到下一个"。"或文本末尾）是否含"可以"
+   - 若不含"可以" → 整个 Effect 保持 is_mandatory = True，但 atomic-level 的两段分别标记 is_mandatory = True
+   - 若含"可以" → 回退到 5a 的混合语义处理
+   - 示例："那5张卡加入卡组洗切。那之后，自己从卡组抽1张。"（无"可以"）
+     → 前段 atoms（RECOVER_TO_DECK）→ is_mandatory = True
+     → 后段 atoms（DRAW_PURE）→ is_mandatory = True
+   **5c. 时序依赖（"那之后"的 AND 约束）**：
+   - "那之后"表达的是**时序先后关系**：前段必须先成功结算，后段才能执行
+   - 在 ICP 计分中，后段原子的价值 ×0.85（时序依赖折扣，反映"前段被无效则后段完全不发"的风险）
+   - 前段原子的价值不受影响（前段是独立的，不依赖后段）
+   - 此折扣仅适用于通过"那之后"连接的前后段效果，不适用于独立编号效果（如"①...②..."之间的独立触发）
 
 **is_mandatory 对 ICP 的影响**：
 - is_mandatory = True → 效果必然发动，触发概率 = 1.0，不受 timing_word 惩罚
@@ -562,6 +583,7 @@ AtomEffect {
     battle_position: Enum | None  # 特殊召唤时的初始表示形式（FACEUP_ATTACK / FACEUP_DEFENSE / FACEDOWN_DEFENSE），None=默认攻击表示。仅 SPECIAL_SUMMON / SS_SELF_* 原子有效
     source_locations_and: bool  # 多个 source_locations 之间是 AND 关系（如"手卡·卡组·墓地各把1只"）还是 OR 关系（默认=False=OR）
                                 # AND 模式下不适用概率加权和，改用"最窄来源的乘数 × 复合惩罚0.75"
+    sequential_dependency_discount: float  # 时序依赖折扣（默认=1.0）。当原子位于"那之后"连接的后段时，×0.85（前段失败则后段不发）。仅后段原子受此折扣，前段原子维持1.0
 }
 ```
 
@@ -758,6 +780,74 @@ SEARCH 基准价值 = 同数量 DRAW_PURE × 1.5（确定性溢价）。
 | RECOVER_TO_DECK | 0.8 | 回卡组需再检索/抽到 |
 | RECOVER_TO_EXTRA | 1.0 | 回额外（部分卡组有收益） |
 | RECOVER_BANISH_TO_GY | 1.2 | 从除外到墓地（中间态，需配合） |
+
+**RECOVER 多张回收的边际递减模型（新增·P19修复）**：
+
+当 RECOVER 回收多张卡（≥2张）时，适用边际递减模型，防止线性累乘导致价值虚高。回收多张卡的实际价值不是单张价值的简单 ×N，而是受边际效用递减约束。**不同目标位置的边际递减曲线不同**：回手/回场的卡可直接使用（边际效用递减较慢），回卡组的卡需再检索/抽到（边际效用递减更快）。
+
+```
+# 多张回收的聚合价值（基准函数）
+def marginal_factor(N, target_location):
+    if target_location in (RECOVER_TO_HAND, RECOVER_TO_FIELD):
+        # 回手/回场：每张都可直接利用，边际递减较慢
+        if N <= 3:
+            return N
+        elif N <= 6:
+            return 3 + (N - 3) × 0.7
+        else:
+            return 3 + 3 × 0.7 + (N - 6) × 0.5
+    elif target_location == RECOVER_TO_DECK:
+        # 回卡组：需再检索/抽到，边际递减较快
+        if N <= 2:
+            return N
+        elif N <= 5:
+            return 2 + (N - 2) × 0.6
+        else:
+            return 2 + 3 × 0.6 + (N - 5) × 0.35
+    elif target_location == RECOVER_TO_EXTRA:
+        # 回额外：介于回卡组和回手之间
+        if N <= 2:
+            return N
+        elif N <= 5:
+            return 2 + (N - 2) × 0.65
+        else:
+            return 2 + 3 × 0.65 + (N - 5) × 0.40
+    else:  # RECOVER_BANISH_TO_GY 等
+        return N  # 中间态回收暂不应用递减
+
+# 对于 RECOVER_TO_DECK × 5:
+# aggregated = 0.8 × (2 + 3×0.6) = 0.8 × 3.8 = 3.04（而非 0.8×5=4.0）
+
+# 对于 RECOVER_TO_HAND × 5:
+# aggregated = 1.5 × (3 + 2×0.7) = 1.5 × 4.4 = 6.60（而非 1.5×5=7.5）
+```
+
+**各目标位置的边际递减因子**：
+
+**RECOVER_TO_DECK（回卡组）**：
+
+| N（回收张数） | marginal_factor | 聚合价值（0.8/张） |
+|--------------|-----------------|-------------------|
+| 1 | 1.00 | 0.80 |
+| 2 | 2.00 | 1.60 |
+| 3 | 2.60 | 2.08 |
+| 4 | 3.20 | 2.56 |
+| 5 | 3.80 | 3.04 |
+| 6 | 4.15 | 3.32 |
+| 7 | 4.50 | 3.60 |
+
+**RECOVER_TO_HAND / RECOVER_TO_FIELD（回手/回场）**：
+
+| N（回收张数） | marginal_factor | 聚合价值（1.5/张，回手） |
+|--------------|-----------------|-------------------------|
+| 1 | 1.00 | 1.50 |
+| 2 | 2.00 | 3.00 |
+| 3 | 3.00 | 4.50 |
+| 4 | 3.70 | 5.55 |
+| 5 | 4.40 | 6.60 |
+| 6 | 5.10 | 7.65 |
+
+此模型与 SEARCH 的 `×min(N,2)` 多张检索限制保持一致的设计哲学（多张操作的额外价值打折），但对回手/回场给予更宽松的递减（因为回手的卡可直接使用，每张都有独立价值）。
 
 **E. SPECIAL_SUMMON（特殊召唤）**
 
@@ -1785,7 +1875,7 @@ rider_patterns = {
 | MONSTER_CARD_TYPE | 0.75 | 效果指定了怪兽卡类型（通常/效果/融合/同调/超量/链接），如"融合怪兽" |
 | SUMMON_TYPE | 0.8 | 效果指定了召唤方式类型（特殊召唤的/通常召唤的），如"和特殊召唤的怪兽进行战斗" |
 | BATTLE_POSITION | 0.9 | 效果指定了表示形式（攻击表示/守备表示） |
-| CONTROL | 0.85 | 效果指定了控制者（自己场上/对方场上） |
+| CONTROL | 0.85 | 效果指定了控制者。质量乘数0.85反映 OWN（限定自己）缩小了约15%的目标范围（排除对方的同名卡/同范围卡）；OPPONENT（限定对方场上的卡）也缩小了目标范围。适用区域：自己场上/对方场上、自己墓地/对方墓地、自己除外区/对方除外区。对于墓地/除外区的CONTROL=OWN，因"自己墓地"天然包含此卡的合法目标集合（对方墓地中的卡通常不能被自己取对象），quality_multiplier 维持0.85 |
 | ABILITY | 0.70 | 效果指定了怪兽能力标签（调整/二重/灵魂/反转/卡通/同盟），如"战士族调整"。缩小了约30%的候选池（调整怪兽约占怪兽总量的10%~15%，二重/灵魂/卡通更稀少）|
 | ANY | 1.1 | 效果无限制范围（但可能质量更差） |
 | ANY_CARD_ON_FIELD | 1.25 | 场上任意1张卡（怪兽+魔陷+场地，最广单点范围） |
@@ -1883,7 +1973,8 @@ ICP = clamp(5
     + Σ(atom.value × atom.quality_multiplier × atom.source_location_multiplier
           × speed_multiplier × timing_window_multiplier
           × frequency_multiplier × timing_word_multiplier
-          × symmetry_multiplier)    # symmetry_multiplier: 双方对称效果 → ×0.80，单向效果 → ×1.0
+          × symmetry_multiplier    # symmetry_multiplier: 双方对称效果 → ×0.80，单向效果 → ×1.0
+          × sequential_dependency_discount)  # sequential_dependency_discount: "那之后"后段原子 → ×0.85，否则 ×1.0（新增·P19修复）
     + Σ(atom.rider_penalty if atom.rider else 0)
     + Σ(cost_atom.value)
     + protection_score
@@ -1930,6 +2021,7 @@ ICP = clamp(5
 | `battle_position_score` | 表示形式变更效果分 ×0.1 | §3.2.1 K2 |
 | `attribute_change_score` | 属性赋予/变更效果分 ×0.1 | §3.2.1 K3 |
 | `race_change_score` | 种族赋予/变更效果分 ×0.1 | §3.2.1 K4 |
+| `sequential_dependency_discount` | "那之后"后段原子 ×0.85（前段失败后段不发），默认1.0 | §2.6 5c |
 
 > **SS_SELF_* 系列例外**：SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY 的基准 value 已内嵌来源信息，source_location_multiplier 强制为 1.0。
 >
@@ -2004,6 +2096,7 @@ ICP = clamp(5
 ### 3.5 频率限制对 ICP 的处理
 
 - **HARD_OPT_CARDNAME**：多效果卡 → 全部效果价值求和（因为各效果各1次，不冲突）
+- **HARD_OPT_CARDNAME_VARIANT_LAUNCH**：同 HARD_OPT_CARDNAME，frequency_multiplier = 1.0。此变体是卡名级发动次数限制（"「XX」在1回合只能发动1张"），语义与 HARD_OPT_CARDNAME 完全相同（均限制整张卡1回合1次），仅表达方式不同（"发动" vs "使用"）
 - **HARD_OPT_PER_EFFECT**：同上，全部求和不打折扣
 - **CHOOSE_ONE_PER_TURN**：只取价值最高的那个效果，其余效果价值 × 0
 - **OR_OUTPUT_ONE_PER_TURN**（新增）：同一 Effect 内有"A或B" / "A，或B"等OR产出表述时
@@ -2887,6 +2980,7 @@ COND = 10 - Σ(条件扣分)
 | "自己基本分比对方少的场合才能发动" | -1.5 |
 | "自己基本分是1000以下的场合才能发动" | -3.0 |
 | "自己墓地有[N]张以上卡的场合才能发动" | -1.0 # 通常容易满足 |
+| "取对象要求墓地≥N张卡"（隐式条件·新增） | -1.0 # 效果文本中未显式写"自己墓地有N张以上的场合才能发动"，但通过取对象数量隐式表达（如"以自己墓地5张卡为对象"→需要墓地至少5张可取对象的卡）。从 scopes 和 targets_how=OBJECT 的组合推断。此扣分与显式墓地条件扣分（-1.0）等价 |
 | "从游戏中除外的自己的卡是[N]张以上的场合" | -2.0 |
 | "对方场上有怪兽存在，自己场上没有怪兽存在的场合" | -1.5 |
 | "将手卡全部丢弃才能发动" | -4.0 |
@@ -2905,6 +2999,41 @@ COND = 10 - Σ(条件扣分)
 | "自己对同调怪兽的同调召唤成功时"（事件触发条件，P17修复） | -1.5（基础） + D同调密度修正 | **事件触发型出场条件**：该卡的出场依赖于一次游戏事件的发生（同调召唤成功），而非静态场上条件。扣分 = -1.5 + (1 - P(event_occurs)) × 3.0。P(event_occurs) 由 Event-Driven ISD 模型（§4.1.1）给出。若 D 中同调能力密度高 → 扣分接近 -1.5；若 D 中无同调手段 → 扣分达 -4.5 |
 | "自己对融合/超量/链接/仪式/灵摆召唤成功时"（事件触发条件，P17修复） | -1.5（基础） + D对应召唤方式密度修正 | **通用事件触发型出场条件**：同上述规则，根据具体召唤方式的 P(event_occurs) 做线性修正。融合/同调/超量/链接/仪式/灵摆各召唤方式均有独立的 P(event_occurs) 值（见 Event-Driven ISD 模型概率表） |
 | "对方把怪兽特殊召唤成功时"（对手事件触发，P17修复） | -2.0 + P(对手特召) | **对手事件触发型出场条件**：触发权在对手手中，不确定性更高。扣分更重。P(对手特召) 默认 = 0.7（现代环境中对手高概率会特召） |
+
+**隐式发动条件的推断处理**（4.3.2·新增·P19修复）：
+
+部分效果的发动条件并未在 text 中显式写成"自己墓地有N张以上的场合才能发动"，而是通过取对象的要求隐式表达。框架需在 COND 计算时自动检测此类隐式条件：
+
+```
+# 隐式墓地数量条件检测
+for each effect in parsed_C.effects:
+    if effect.targets_how == OBJECT:
+        # 检查 scopes 中是否有 source_locations = {GY} 且指定了数量
+        for atom in effect.atoms:
+            if GY in atom.source_locations and atom.scopes_groups 指定了数量 >= N:
+                if N >= 3:  # 需要墓地≥3张时才产生实质条件
+                    cond_penalty += -1.0  # 与显式"墓地N张以上"同级别的扣分
+                    # 扣分 = -1.0 × (N/5)^0.5（平方根缩放，N越大实质条件越苛刻但非线性增长）
+                    # 对 N=5: -1.0 × √(5/5) = -1.0
+                    # 对 N=10: -1.0 × √(10/5) = -1.41
+                    actual_penalty = -1.0 × sqrt(N / 5)
+```
+
+**检测规则**：
+1. 效果的 target_locations/source_locations 包含 GY
+2. targets_how == OBJECT（取对象）
+3. scopes 中此原子的数量限制 ≥ 3（N < 3 时条件过松，不产生有意义的门槛）
+4. 条件文本中不含显式的"自己墓地有N张以上的场合才能发动"→ 避免双重扣分
+
+**隐式条件 vs 显式条件的扣分对比**：
+| 条件形式 | 示例 | 扣分 |
+|---------|------|------|
+| 显式："自己墓地有5张以上的场合才能发动" | COND表直接匹配 | -1.0 |
+| 隐式："以自己墓地5张卡为对象" | 取对象推断 | -1.0（同显式） |
+| 显式："自己墓地有10张以上的场合才能发动" | COND表直接匹配 | -1.0（不因10而×2） |
+| 隐式："以自己墓地10张卡为对象" | 取对象推断 | -1.0 × √(10/5) = -1.41 |
+
+---
 
 **状态触发式发动条件的特殊处理**（4.3.1）：
 
@@ -4280,6 +4409,8 @@ Combo 发现的结果会**回补**到 D₃（SYN）中：若 C 出现在高评�
 | 17 | 暂时除外（如"直到结束阶段除外"） | "直到...除外" | 是（暂时性） | 返回时算"特殊召唤"但通常不算"离场返回" |
 | 18 | 因永续效果离场（如技能抽取被破坏后） | 非触发，无对应 | **不触发** | 机械判定：无触发条件文本 |
 | 19 | 融合召唤时素材送墓 | "作为融合素材送去墓地" | 视卡而定 | 通常不算"从场上送去墓地"的触发 |
+| 20 | 从墓地回卡组（新增·P19修复） | "回到卡组"（来源为墓地） | **否（不计入 ON_LEAVE_FIELD）** | 从墓地洗回/回到卡组时，卡本就不在场上，故不触发 ON_LEAVE_FIELD。但可能触发 ON_RETURNED_TO_DECK 或"卡从墓地离开时"类效果。在 TI 匹配中使用 ON_RETURNED_TO_DECK（非 ON_LEAVE_FIELD）进行事件对齐。与 §9.1 第6行（从场上回卡组）属不同情形：第6行是场上→卡组（计入离场），第20行是墓地→卡组（不计入离场） |
+| 21 | 从墓地除外（新增·P19修复） | "除外"（来源为墓地） | **否（不计入 ON_LEAVE_FIELD）** | 卡从墓地直接除外时，卡本就不在场上，不触发 ON_LEAVE_FIELD。但可能触发 ON_BANISHED 或其他"卡从墓地离开"类效果。与 §9.1 第4行（从场上除外）不同：第4行是场上→除外（计入离场），第21行是墓地→除外（不计入离场） |
 
 ### 9.2 触发概率的估算依据
 
