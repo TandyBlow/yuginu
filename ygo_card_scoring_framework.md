@@ -1,6 +1,14 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P22)**：链接怪兽素材行剥离正则（GAP-1扩展）、RELATION_DIFFERENT_NAME 关系性约束（GAP-1扩展）、
+> **最新更新 (P23)**：PLACE_CARD_TO_FIELD 原子类型（G1）、SELF_SPECIAL_SUMMONS_EXACT_NAME 触发条件（G2）、
+> TriggerConstraint SELF_IN_GY/SELF_IN_BANISH（G3）、ON_TARGETED 子类型拆分（G4）、
+> EXACT_NAME scope 在 SS 中的 quality_multiplier（G5）、指名关联参考图机制（G6）、
+> cost 复用效率建模（G7）、TUNER ISD 加成（G8）、前导句剥离正则补全（G9）、
+> 复合来源 cost min 逻辑澄清（P1）、统一 "·" 消歧函数 resolve_mid_dot()（P2）、
+> WHEN 惩罚按 sub_type 拆分（P3）、IGNITION vs CONDITIONAL_IGNITION_FROM_HAND 边界澄清（P4）、
+> 隐式自设置链条 bonus（P5）
+>
+> **上版更新 (P22)**：链接怪兽素材行剥离正则（GAP-1扩展）、RELATION_DIFFERENT_NAME 关系性约束（GAP-1扩展）、
 > "再"发动时状态条件消歧（ISSUE-1扩展）、P(互相连接)默认估算模型（ISSUE-1扩展）、
 > CARD_TYPE 子类型质量乘数分化、独立模式战斗保护 base_value=2.5、
 > R18 LinkClimber 链接攀爬中转件角色、TO 间接链接素材供给协同、
@@ -77,6 +85,9 @@ Card {
     pendulum_effect: str | None  # 灵摆效果文本（仅灵摆卡）
     effects: List[Effect]        # 解析后的结构化效果列表
     archetypes: Set[str]         # 所属字段集合（仅从 strings.conf !setname 映射 + NAME_TREATED_AS_ARCHETYPE 规则声明获取）
+    named_references: Set[str]    # 效果文本中出现的所有精确卡名（EXACT_NAME），用于构建指名关联参考图（见 §5.8）
+    # P23新增：指名关联参考图的节点数据，由 §5.8 reference_graph 构建后填充
+    reference_graph_edges: List[ReferenceEdge]  # 该卡通过效果文本引用其他卡名的边列表
     is_tuner: bool               # 是否调整怪兽
     is_gemini: bool              # 是否二重怪兽
     is_spirit: bool              # 是否灵魂怪兽
@@ -101,6 +112,14 @@ Card {
 | 规则声明 | 从效果文本中提取"规则上也当作「XX」卡使用"（NAME_TREATED_AS_ARCHETYPE），追加到 archetypes 集合 | 1.0 | 非效果性规则覆盖，与 setcode 映射结果并列 |
 
 > **禁止**：不再从卡名正则、效果文本推断、编号前缀、后缀模式等任何启发式方法提取字段。字段只从 setcode 查，查不到就没有。
+
+**named_references 提取规则（P23新增）**：
+- 扫描该卡完整效果文本（含条件、费用、效果本体）中出现的所有 `「([^」]+)」` 包围的精确卡名
+- 排除自身卡名（`C.name`）→ 仅保留对其他卡名的引用
+- 排除仪式召唤条件中的仪式魔法卡名（如"「XX」降临"中的 XX，已存入 ritual_spell_required）
+- 每个引用卡名存入 `named_references` 集合
+- 此集合用于 §5.8 指名关联参考图构建：若卡 A 引用了卡 B 的卡名，则建立有向边 A→B
+- 也用于 SYN 维度自动发现非 setcode 体系的软字段关联
 ```
 
 ### 2.3 效果文本结构化：Effect 对象
@@ -238,7 +257,7 @@ Effect {
 | ON_DAMAGE_STEP_CALC | "伤害计算时" | 子阶段③，极窄窗口 |
 | ON_DAMAGE_STEP_AFTER | "伤害计算后" | 子阶段④ |
 | ON_DAMAGE_STEP_END | "伤害步骤结束时" | 子阶段⑤ |
-| ON_TARGETED | "被选择为对象时/场合" | |
+| ON_TARGETED | "被选择为对象时/场合" | **P23修复·子类型拆分**：ON_TARGETED 按取对象来源细分为 ATTACK_TARGET（攻击对象）和 EFFECT_TARGET（效果对象）。文本含"成为攻击·效果的对象时"→ sub_type=BOTH，分别计算 timing_window 后取 max。详见下文 §2.4.0.2 |
 | ON_LP_CHANGE | "基本分变化时/场合" | |
 | ON_EFFECT_DAMAGE | "受到效果伤害时/场合" / "对方受到效果伤害时/场合" | **效果伤害触发（GAP-3修复·新增）**：区别于 ON_BATTLE_DAMAGE（仅战斗伤害）和 ON_LP_CHANGE（任意LP变化）。当卡的产出是 LP_DAMAGE 类型（效果伤害）时，可触发 D 中监听"效果伤害"的卡。timing_window_multiplier = 0.35（效果伤害的窗口）。spell_speed：默认 spell_speed=1，若文本含"对方回合也能发动"→ spell_speed=2。正则：`受到(对方)?效果伤害时/场合` / `对方受到(自己的)?效果伤害时/场合` |
 | ON_CHAIN | "连锁X以上" | X 为数字 |
@@ -252,6 +271,7 @@ Effect {
 | CONDITIONAL_IGNITION_FROM_BANISH | "这张卡在除外状态，[条件]的场合才能发动" | 需要满足场上条件的除外区起动效果 |
 | CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE | "这张卡在灵摆区存在，[条件]的场合才能发动" | 从灵摆区发动的条件式起动效果（如灵摆区的自跳、检索、破坏等）。区别于 CONDITIONAL_IGNITION_FROM_HAND：灵摆区是场上区域（魔陷区），卡已在场上可见。触发概率：需先有刻度配合将此卡放置到灵摆区 → ISD_PATH = PENDULUM_PLACEMENT，在 §4.3 中为其分配独立的条件扣分规则 |
 | IGNITION_FROM_HAND | 效果文本含"从手卡特殊召唤"，且 cost/condition 中无"把自己解放/把自己场上...送去墓地"，且无"时/场合"触发词 | 手发起动效果：不依赖场上存在，从手卡可直接发动自身特召（非手坑，spell_speed=1）。区别于手坑类（ON_ANY + spell_speed≥2）和 CONDITIONAL_IGNITION_FROM_HAND（文本含"这张卡在手卡存在"） |
+| SELF_SPECIAL_SUMMONS_EXACT_NAME | "自己把「XX」特殊召唤的场合才能发动"（P23新增） | **自己特殊召唤特定卡名怪兽时触发**：与 ON_SPECIAL_SUMMON（泛用特召触发）不同——此触发条件限定为"玩家自己"主动特召了一只**特定卡名**的怪兽。窗口极窄：需要玩家先有手段特召指定卡名的怪兽（通常通过其他卡的效果或正规出场），且该卡名的匹配是精确的。timing_window_multiplier = ON_SPECIAL_SUMMON(0.45) × 精确卡名约束(0.60) × 自身特召约束(0.80) = 0.216（即仅在自己的特定卡名怪兽出场时才能触发）。spell_speed 默认=1（在自己回合特召青眼白龙等），若 D 中存在可在对方回合特召该卡名怪兽的卡 → spell_speed=2。提取正则：`自己把「([^」]+)」特殊召唤的场合` / `自己对「([^」]+)」的特殊召唤成功时`。区别于 ON_SPECIAL_SUMMON（不限定"自己"特召且不限定卡名） |
 | IGNITION_FROM_PENDULUM_ZONE | 灵摆效果文本中含"这张卡特殊召唤"（自身从灵摆区特召），且无"时/场合"触发词和场上条件 | 从灵摆区发动的起动效果：该卡已在灵摆区（作为刻度卡），主动发动效果将自身从灵摆区特殊召唤到怪兽区。spell_speed=1。在 ISD 中不占用通召权。区别于 CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE（需额外场上条件） |
 | PENDULUM_PLACEMENT | 灵摆怪兽可从手卡直接放置到灵摆区（不占通召权，不进入连锁） | **灵摆区放置**：灵摆怪兽的第二出场路径。ISD 计算中作为独立路径处理（9.5 → 类似魔法卡直接发动）。spell_speed = 0（不进入连锁）。不是效果触发的，而是规则动作。在 §4.1.1 ISD 中：灵摆怪兽 ISD = max(通常召唤 ISD, PENDULUM_PLACEMENT ISD=9.5) |
 | ON_DETACHED_AS_XYZ_MATERIAL | "作为超量素材被取除的场合" / "超量素材的这张卡为让超量怪兽的效果发动而被取除的场合" | 超量素材取除触发（可发生在任意玩家的回合） |
@@ -372,7 +392,20 @@ CompoundTrigger {
 
 IGNITION_FROM_HAND：文本含"从手卡特殊召唤"且无"时/场合"触发词和解放/送墓费用。ISD 基值 = 10.0（不占通召权）。
 
-**IGNITION_FROM_HAND 判定鲁棒性增强（P17修复）**：
+**IGNITION vs CONDITIONAL_IGNITION_FROM_HAND 边界澄清（P23新增·P4）**：
+
+当效果文本为"把手卡·场上的这张卡送去墓地才能发动。从...把...放置/特殊召唤/..."时：
+- 文本含"才能发动"且前段为 cost（送墓自身）+ 不含"这张卡在手卡存在/墓地存在"等显式位置声明
+- 此类 effects 的 trigger_condition 判定为 IGNITION（主动发动）
+- 但由于 cost 包含"手卡"来源（可从手卡直接发动），在 ISD 计算中应给予"可从手卡发动"的便利性修正：
+  - ISD ≥ 9.5（若 base ISD < 9.5 则修正为 9.5）
+  - requires_normal_summon = False
+- 与 CONDITIONAL_IGNITION_FROM_HAND 的关键区别：后者有显式的场上条件要求（"自己场上有...的场合才能发动"），而前者无场上条件——其 cost 的复合来源只是为玩家提供灵活的位置选择
+- 判定流程：
+  1. 检查 effect_text 中是否有"这张卡在手卡存在"或"这张卡在墓地存在"等位置条件声明
+  2. 若无（位置仅作为 cost 的一部分出现）→ 回退为 IGNITION，但标记 isd_modifier = "can_activate_from_hand"
+  3. 若有 → 使用对应的 CONDITIONAL_IGNITION_FROM_* 类型
+- 此规则防止"把手卡·场上的这张卡送去墓地才能发动"的卡被误判为 CONDITIONAL_IGNITION_FROM_HAND（后者需要场上条件，而此卡仅要求自身在手中或场上即可发动 cost，无额外场上约束）
 触发词"时/场合"的匹配必须排除以下假阳性上下文，防止将事件触发型效果误判为起动效果：
 - "[事件]成功时" → 这是事件触发（如"同调召唤成功时"），不是 IGNITION_FROM_HAND
 - "[事件]时" / "[事件]的场合" → 事件触发词
@@ -434,6 +467,9 @@ SummonMaterialCondition {
 | AFTER_CHAIN_LINK | "连锁X以上" | 需要在指定连锁位置 |
 | OPPONENT_TURN | "对方回合" | 仅在对方回合可发动（如陷阱卡或手坑的回合限制）|
 | OWN_TURN | "自己回合" / "自己主要阶段" | 仅在自己回合可发动 |
+| SELF_IN_GY | "这张卡在墓地存在的状态"（P23新增） | **自身在墓地作为触发前提状态**：该效果触发时此卡必须已在墓地。这不是"从墓地发动"（CONDITIONAL_IGNITION_FROM_GY），而是"事件发生时卡在墓地"的状态检查。常见于墓地诱发效果："这张卡在墓地存在的状态，当[事件X]发生的场合才能发动"。timing_window_multiplier 额外 ×0.85（附加状态约束）。此约束与 SELF_SPECIAL_SUMMONS_EXACT_NAME 等事件触发条件搭配使用，不可单独存在 |
+| SELF_IN_BANISH | "这张卡在除外状态"（P23新增） | **自身在除外区作为触发前提状态**：同 SELF_IN_GY 但位置为除外区。timing_window_multiplier 额外 ×0.80（除外区触发比墓地更罕见） |
+| SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT | "自己把「XX」特殊召唤"（P23新增） | **自己特召特定卡名怪兽的过滤约束**：当 trigger_condition 回退为 ON_SPECIAL_SUMMON 但 condition_text 实际描述的是"自己把「XX」特殊召唤的场合"时，通过此 TriggerConstraint 收窄触发窗口。timing_window_multiplier 额外 ×0.60（精确卡名+自身操作双重约束） |
 | BATTLE_OPPONENT_ATK_RANGE | "和攻击力X以上的怪兽进行战斗" | 战斗触发 + 对手攻击怪兽的ATK在指定范围内。提取 min_atk（如"攻击力2200以上"→ min=2200）和 max_atk（如"攻击力X以下"→ max=X，无上限则为None）。此约束直接影响：（1）timing_window_multiplier 额外 ×0.85；（2）在 TI 匹配时作为 AND 条件检查，D 中若对方无 ATK≥X 的怪兽则该效果的 MAT/DB=0；（3）在 MAT DB 计算中，若对手卡组 ATK 中位数 < min_atk，则该效果触发概率急剧下降 |
 
 **BATTLE_OPPONENT_ATK_RANGE 对 timing_window 的双重惩罚**：
@@ -450,6 +486,29 @@ SummonMaterialCondition {
 - 若约束表达了过滤条件（如 OPPONENT_MONSTER_IS_SPECIAL_SUMMONED），该过滤在 §5.2 TI 匹配时也作为 AND 条件检查，降低误匹配概率
 - 若 trigger_condition 本身未被细分（如 ON_DAMAGE_STEP），trigger_constraint 的存在能让评分更准确地反映触发频率
 
+#### 2.4.0.2 ON_TARGETED 子类型拆分与 timing_window 细分（P23新增）
+
+当 ON_TARGETED 的触发文本同时覆盖攻击对象和效果对象（如"成为攻击·效果的对象时"）：
+
+```
+ON_TARGETED_sub_type 枚举：
+- ATTACK_TARGET: 仅攻击对象。timing_window = ON_ATTACK_DECLARED(0.50) × 主动触发加成(1.5) = 0.75
+- EFFECT_TARGET: 仅效果取对象。timing_window = 0.30（对方不总使用取对象效果）
+- BOTH: 两者均覆盖。synthetic_window = max(0.75, 0.30) = 0.75
+
+# WHEN 惩罚按 sub_type 拆分（P23修复·P3）：
+- ATTACK_TARGET 的 WHEN 乘数 = 0.95（攻击步骤不可跳过，miss timing 概率极低）
+- EFFECT_TARGET 的 WHEN 乘数 = 0.85（效果对象可能因连锁处理而 miss timing）
+- BOTH 的 WHEN 乘数 = max(0.95, 0.85) = 0.95（取最优触发窗口的 WHEN 惩罚）
+
+# 提取正则：
+ATTACK_TARGET: "成为攻击的对象时" / "被选择为攻击对象时"
+EFFECT_TARGET: "成为效果的对象时" / "被选择为效果的对象时"
+BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
+```
+
+**与 trigger_constraint 的关系**：若 ON_TARGETED 存在 sub_type，则 trigger_constraint 中 ATK_RANGE 约束（如"和攻击力X以上的怪兽进行战斗"）仅适用于 ATTACK_TARGET 子类型。
+
 **提取规则**：
 1. 在解析 Effect 的 trigger_condition 后，检查 condition_text 中是否有附加过滤
 2. 匹配常见模式："[触发条件]时/场合，[附加条件]"
@@ -457,6 +516,7 @@ SummonMaterialCondition {
 4. 若条件子句中出现"自己基本分比对方"+"少/多" → SELF_LP_LOWER
 5. 若触发条件文本以"对方回合"开头（如"对方回合的战斗伤害计算时才能发动"）→ OPPONENT_TURN，提取后从 condition_text 中移除该前缀再匹配 trigger_condition
 6. 若条件子句中出现"自己回合" / "自己主要阶段"（非"在主要阶段才能发动"这种已归入 trigger_condition 的）→ OWN_TURN
+7. 若条件子句中出现"这张卡在墓地存在的状态" + 事件触发词（"场合/时"）→ SELF_IN_GY（P23新增）。此约束告知触发时自身位置必须在墓地。同时检查 condition_text 中是否还有"自己把「XX」特殊召唤的场合"等事件约束 → SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT（P23新增）
 8. 若条件子句中出现"攻击力"+"以上"+"怪兽"+"战斗"且 trigger_condition 为 ON_ATTACK_DECLARED 或 ON_DAMAGE_STEP_* → BATTLE_OPPONENT_ATK_RANGE。提取 min_atk = 紧跟"攻击力"后的数字（如"2200以上"→ 2200），max_atk = 若含"以下"则提取否则 None
 9. 提取的 constraint 存入 Effect.trigger_constraint
 
@@ -525,11 +585,17 @@ patterns = {
    - `NAME_TREATED_AS_ARCHETYPE`
    - `SUMMON_RULE`
    - `USE_RESTRICTION`
-   - **`卡名级发动次数限制前导句`**（新增·P19修复）：匹配 `「([^」]+)」在1回合只能发动1张`。此句是卡名级的发动次数限制声明（非效果文本的一部分），应在效果分段前剥离。剥离后：
+   - **`卡名级发动次数限制前导句`**（P19修复）：匹配 `「([^」]+)」在1回合只能发动1张`。此句是卡名级的发动次数限制声明（非效果文本的一部分），应在效果分段前剥离。剥离后：
      - 提取的卡名存入 `frequency_restriction_source` 字段
      - 频率限制标记为 `HARD_OPT_CARDNAME_VARIANT_LAUNCH`（见 §2.5）
      - 剥离后的 effect_text 不再包含此句，参与后续效果分段。剥离正则：`「[^」]+」在1回合只能发动1张`
      - 此剥离不仅适用于通常魔法，也适用于"「XX」在1回合只能发动1张"可能出现的陷阱卡和灵摆卡（如有）
+   - **`编号效果频率限制前导句`**（P23新增·G9修复）：匹配 `这个卡名的[①②③④⑤]` 和 `的效果1回合各能使用1次` 的完整频率声明。此句是卡名级+编号级的频率限制声明（非效果文本的一部分），应在效果分段前剥离。剥离正则扩展为：
+     - `这个卡名的[①②③④⑤]([②③④⑤])*效果1回合各能使用1次`
+     - `这个卡名的[①②③④⑤]([②③④⑤])*的效果1回合各能使用1次`（如"这个卡名的①②③的效果1回合各能使用1次"）
+     - 剥离后的 effect_text 不再包含频率声明，仅剩"①：...②：...③：..."等编号效果
+     - 频率限制标记为 HARD_OPT_PER_EFFECT（见 §2.5）
+     - 此剥离防止频率声明被误当作无编号效果的一部分参与效果分段
    - **`超量素材行`**：匹配 `(\d+)星怪兽×(\d+)`（如"2星怪兽×2"）。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。此剥离优先于效果编号匹配。剥离逻辑：匹配 `^((\d+)星怪兽×?(\d+)(以上)?)\r?\n` → rank=第2捕获组，min_monsters=第3捕获组，requires_same_level=True
    - **`融合素材行`**（GAP-1修复·新增）：匹配 `「([^」]+)」怪兽[＋+](.+)` 格式（如"「娱乐伙伴」怪兽＋5星以上的暗属性怪兽"）。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
      - 正则匹配：`^「([^」]+)」怪兽[＋+](.+)\r?\n`
@@ -1223,6 +1289,63 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 对比旧版（SS_FROM_EXTRA_DECK=2.2, EXTRA_DECK=1.6, 无素材cost）：
 = 2.2 × 1.6 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 1.08（高估了约 4.3 倍，且忽略了素材消耗）
 ```
+
+---
+
+**E3. PLACE_CARD_TO_FIELD（将卡放置到场上·P23新增·G1）**
+
+判定边界：将一张魔法/陷阱卡从手卡/卡组/墓地**直接放置**到魔法与陷阱区域（表侧表示或里侧盖放）。
+- 区别于 SEARCH（将卡加入手卡——加入手卡不等同上场）
+- 区别于 SPECIAL_SUMMON（将怪兽特殊召唤到怪兽区——怪兽上场）
+- 区别于"发动"（ACTIVATE）——"放置"不进入连锁，不视为"发动"，不会被 ON_OTHER_CARD_ACTIVATE 响应
+- "表侧表示放置"（face-up place）：卡正面朝上放置在魔陷区，其永续效果立即适用，不进入连锁
+- "盖放"（set）：卡里侧放置在魔陷区，效果不适用，直到被翻开/发动
+
+**子类型及基准价值**：
+
+| 子类型 | 价值（每张） | 说明 |
+|--------|------------|------|
+| PLACE_FROM_DECK | 2.2 | 从卡组直接放置到场上（压缩卡组+直接上场，价值高于 SEARCH_FROM_DECK 的 1.5×1.3≈1.95） |
+| PLACE_FROM_GY | 2.0 | 从墓地放置到场上（回收+直接上场，类似 RECOVER_TO_FIELD） |
+| PLACE_FROM_HAND | 1.5 | 从手卡放置到场上（消耗手卡资源但直接上场） |
+| PLACE_FROM_DECK_GY | 2.0 | 从卡组或墓地放置（复合来源，取概率加权和） |
+| PLACE_FROM_HAND_DECK_GY | 1.9 | 从手卡·卡组·墓地三来源放置（取加权和，P(HAND)=0.25/P(DECK)=0.40/P(GY)=0.35，默认 ≈ 2.0×0.4 + 1.5×0.25 + 2.0×0.35 = 1.725） |
+
+**source_location_multiplier**：
+- 使用通用乘数表（同 SEARCH）：DECK=1.6, GY=1.5, HAND=0.8
+- 复合来源使用概率加权和
+
+**quality_multiplier**：
+- PLACE 的目标是施放者自身的魔陷区（非去除），默认 quality=1.0（无范围不确定性——\"放置1张「XX」\"是确定目标）
+- 若 PLACE 具有 scopes 约束（如 "从卡组把1张「字段」永续魔法表侧表示放置"）→ 使用对应 scope 的 quality_multiplier
+
+**与 SEARCH 的语义差异（关键区分）**：
+- SEARCH：卡加入手卡 → 需额外消耗通召/发动机会才能上场 → value_base ≈ 1.5
+- PLACE：卡直接放置到场上 → 跳过"上手→再上场"的中间步骤 → value_base ≈ SEARCH × 1.3
+- "直接上场"的便利性溢价反映在更高的 base_value 中
+- SEARCH 的 search_precision_multiplier 不适用于 PLACE（PLACE 使用普通的 quality_multiplier 体系）
+
+**提取正则（简体中文）**：
+```regex
+(从|在).{0,30}(表侧表示放置|里侧表示盖放|盖放|放置)
+(自己的魔法与陷阱区域|自己的魔陷区|魔法与陷阱区域|场上)
+```
+
+**"表侧表示放置" vs "发动"的语义区分**：
+- 文本含"表侧表示放置" → PLACE（不进入连锁，不视为发动）
+- 文本含"发动"（activate）→ 不是 PLACE，而是通常的魔法/陷阱卡发动
+- 放置后的卡"已经"在场上（永续效果立即适用），但"发动"是连锁上的一次操作
+
+**示例（白色少女 效果①）**：
+- "从自己的手卡·卡组·墓地把1张「真正之光」在自己的魔法与陷阱区域表侧表示放置"
+- atom_type = PLACE_FROM_HAND_DECK_GY
+- source_locations = {HAND, DECK, GY}
+- base_value = 1.9（三来源加权）
+- quality_multiplier = EXACT_NAME → (SEARCH语境) 0.90 / (SS语境) 0.85 → PLACE 采用 0.90（PLACE 的语义比 SS 更接近 SEARCH）
+- source_location_multiplier = 0.25×0.8 + 0.40×1.6 + 0.35×1.5 = 0.20 + 0.64 + 0.525 = 1.365
+- 贡献 ≈ 1.9 × 0.90 × 1.365 × 1.0(spell_speed=1) × 1.0(timing_window=1.0) × 1.0(frequency) = 2.335
+
+---
 
 **F. 去除（REMOVAL）**
 
@@ -2132,6 +2255,8 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 | COST_XYZ_MATERIAL_FIELD | -1.0 | 将场上1只怪兽作为超量素材（素材叠在下方可再利用作弹药） |
 | COST_LINK_MATERIAL_FIELD | -1.5 | 将场上1只怪兽作为链接素材 |
 | COST_SEND_SELF_TO_GY | -2.5 | 将自身从场上送去墓地（如"把场上的这张卡送去墓地才能发动"）。区别于 COST_TRIBUTE（-2.0，解放有特定规则语义）和 COST_DESTROY_SELF（-3.0，破坏触发遗言/可被代破规避）。送墓自身是确定性的、不可规避的资源消耗，介于解放和破坏自身之间。若此卡在墓地有正面效果（如 SS_SELF_FROM_GY、RECOVER 等），软费用机制可使扣分减半（-1.25）。提取规则：文本含"把场上的这张卡送去墓地"+"才能发动"→ COST_SEND_SELF_TO_GY |
+| COST_SEND_SELF_TO_GY_FROM_HAND | -2.0 | **P23新增**：将自身从手卡送去墓地作为费用（如"把手卡·这张卡送去墓地才能发动"）。比从场上送墓（-2.5）扣分略低，因为手卡中的卡尚未上场（未消耗通召权/出场成本），送墓的"机会成本"更低。若此卡在墓地有正面效果→软费用半减至 -1.0。提取规则：文本含"把手卡·这张卡送去墓地"或"把这张卡从手卡送去墓地"+"才能发动"→ COST_SEND_SELF_TO_GY_FROM_HAND |
+| **COST_SEND_SELF_TO_GY_COMPOUND** | **P23新增·P1**：费用来源为复合位置（如"把手卡·场上的这张卡送去墓地"）时，取 min(abs(cost_hand), abs(cost_field)) = min(2.0, 2.5) = 2.0。玩家会优先从手卡送（代价更低），因此实际cost取两种来源中代价更小的那个。**此 OR 复合取 min 规则适用于所有复合位置的费用原子**（而非取均值或加权和，因为费用是玩家选择的，玩家会选最优方案）。若"手卡"和"场上的"之间有"各"→ 则是 AND 关系（两手卡各送1张到墓地），改用 AND 规则 |
 
 **召唤素材消耗的提取规则**：
 - 从 FUSION_SUMMON / SYNCHRO_SUMMON / XYZ_SUMMON / LINK_SUMMON 效果文本中自动提取素材来源和数量
@@ -2209,6 +2334,7 @@ rider_patterns = {
 | 范围类型 | 乘数 | 判定 |
 |---------|------|------|
 | EXACT_NAME | 1.0 | 效果指定了精确的卡名 |
+| EXACT_NAME_SS | 0.85 | **P23新增·G5**：EXACT_NAME scope 在 SPECIAL_SUMMON 中的专用质量乘数。精确卡名在特召中的语义与 SEARCH 不同——你知道会出什么（确定性溢价），但只能出那张卡（范围收窄）。取 0.85 介于 ARCHETYPE(0.9) 和 RACE(0.8) 之间，反映"精确但灵活度受限"的特召语义。若同时匹配 SEARCH（如从卡组特召精确卡名），SEARCH 使用自身的 search_precision_multiplier 而非此乘数 |
 | ARCHETYPE | 0.9 | 效果指定了字段 |
 | ARCHETYPE_CARD | 1.0 | 效果指定了字段的"卡"（含怪兽+魔法+陷阱，范围比仅字段怪兽广） |
 | ARCHETYPE_MONSTER | 0.9 | 效果指定了字段的"怪兽"（仅字段怪兽） |
@@ -2246,6 +2372,66 @@ rider_patterns = {
 - 文本含"陷阱卡"且不含"魔法" → quality=CARD_TYPE_TRAP = 0.65
 - 文本含"怪兽卡"或"怪兽"（作为目标描述）→ quality=CARD_TYPE_MONSTER = 0.85
 - 优先级："魔法·陷阱卡"（中点复合）优先于单独的"魔法卡"/"陷阱卡"，因为中点明确表示复合类型
+
+---
+
+### 3.3.1 统一"·"（中点）消歧函数 resolve_mid_dot()（P23新增·P2）
+
+游戏王中文文本中"·"承载至少5种语义角色（OR枚举/AND交集/卡片类型/效果目标/回合归属），此前各处独立处理导致反复出现消歧缺口。统一入口函数在所有需要解析"·"的地方调用：
+
+```python
+def resolve_mid_dot(left: str, right: str, context: DotContext) -> LogicRelation:
+    """
+    context 告知调用方预期的语义域：
+    - SOURCE_LOCATION  → 默认 OR（区域枚举，如"手卡·墓地"）
+    - CARD_TYPE        → 默认 OR（卡片大类枚举，如"魔法·陷阱卡"）
+    - MONSTER_SCOPE    → 默认 AND（种族+属性+等级的筛选条件叠加，如"雷族·光属性·4星"）
+    - TRIGGER_EVENT    → 默认 OR（触发事件枚举，如"攻击·效果"）
+    - TURN_OWNERSHIP   → 默认 OR（自己·对方）
+    - GENERIC          → 依据两侧词项类型推断
+    """
+    # 推断规则：若两侧映射到同一 ScopeCondition.type → OR；否则 → AND
+    left_type = classify_term(left)   # 返回 ScopeCondition 类型或 None
+    right_type = classify_term(right)
+    
+    # 特殊硬编码（优先级最高）
+    if (left, right) in [("魔法", "陷阱卡"), ("魔法卡", "陷阱卡")]:
+        return OR  # "魔法·陷阱卡" = 魔法或陷阱
+    if (left, right) in [("攻击", "效果")]:
+        return OR  # "攻击·效果的对象" = 攻击或效果
+    if (left, right) in [("自己", "对方")]:
+        return OR  # "自己·对方回合" = 自己或对方回合
+    
+    if left_type is not None and left_type == right_type:
+        return OR   # 同维度枚举（如"手卡·墓地"都是区域名）
+    elif left_type is not None and right_type is not None and left_type != right_type:
+        return AND  # 跨维度筛选（如"雷族·光属性"一个是种族一个是属性）
+    else:
+        return context.default_relation  # 无法判定时信任上下文默认值
+
+def classify_term(term: str) -> str | None:
+    """将词项分类到 ScopeCondition 类型或返回 None"""
+    LOCATIONS = {"手卡", "场上", "墓地", "卡组", "除外", "额外卡组", "灵摆区"}
+    CARD_TYPES = {"魔法卡", "陷阱卡", "怪兽卡", "怪兽", "魔法", "陷阱"}
+    ATTRIBUTES = {"光", "暗", "地", "水", "炎", "风", "神"}
+    ABILITIES = {"调整", "二重", "灵魂", "反转", "卡通", "同盟"}
+    
+    if term in LOCATIONS: return "LOCATION"
+    if term in CARD_TYPES: return "CARD_TYPE"
+    if term in ATTRIBUTES: return "ATTRIBUTE"
+    if term in ABILITIES: return "ABILITY"
+    if term.endswith("族"): return "RACE"
+    if re.match(r'^(\d+)星$', term): return "LEVEL"
+    return None
+```
+
+**应用位置**：
+- §3.1 source_locations 解析 → context=SOURCE_LOCATION
+- §3.3 quality_multiplier 的 CARD_TYPE 判定 → context=CARD_TYPE
+- §3.1 scopes_groups 的 AND 复合解析 → context=MONSTER_SCOPE
+- §2.4 spell_speed 的回合归属识别 → context=TURN_OWNERSHIP
+- §2.4.0.2 ON_TARGETED 的子类型拆分 → context=TRIGGER_EVENT
+- 其他未明确上下文的"·"出现时 → context=GENERIC
 
 **复合范围乘数**（scopes_groups 的处理）：
 
@@ -2353,9 +2539,56 @@ ICP = clamp(5
     + race_change_score
     + pendulum_scale_score
     + tuner_score
+    # === P23新增：自设置链条 bonus（P5）与 cost 复用 bonus（G7）===
+    + self_enabling_chain_bonus   # 隐式自设置链条：若 atom_i 的 cost 将卡送入位置 X，且 atom_j 的 trigger 需要卡在位置 X → bonus
+    + cost_reuse_bonus            # cost 复用效率：同一笔 cost 服务于多个效果时每额外服务一个 +0.3
     , 0, 10
 )
 ```
+
+**self_enabling_chain_bonus（隐式自设置链条·P23新增·P5）**：
+
+当卡的一个效果的 cost 隐式地为另一个效果的触发创造了前提条件时，该卡具有"自足性"——不依赖外部卡即可完成整个流程。这在 ICP 中应获得正向奖励：
+
+```
+self_enabling_chain_bonus = 0
+for each pair (eff_i, eff_j) in parsed_C.effects where i != j:
+    # 检测：eff_i 的 cost 将卡送入位置 X，eff_j 的 trigger 需要卡在位置 X
+    for each cost_atom in eff_i.costs:
+        if cost_atom 将自身送入墓地 (COST_SEND_SELF_TO_GY / COST_SEND_SELF_TO_GY_FROM_HAND):
+            if eff_j.trigger_constraint == SELF_IN_GY:
+                # cost 创造了墓地存在的前提 → 自设置链条
+                self_enabling_chain_bonus += 0.3
+            if eff_j 有 SS_SELF_FROM_GY 原子:
+                # cost 送墓自身后，eff_j 可从墓地自跳
+                self_enabling_chain_bonus += 0.3
+        if cost_atom 将自身除外:
+            if eff_j.trigger_constraint == SELF_IN_BANISH:
+                self_enabling_chain_bonus += 0.25
+
+# 多级链条溢价：若形成 3+ 效果的自设置链条，额外加成
+if count_self_enabling_edges >= 2:
+    self_enabling_chain_bonus += 0.2  # 三级链条溢价
+```
+
+**示例（白色少女）**：效果① cost（送墓自身→GY）→ 效果② trigger（"在墓地存在的状态"=SELF_IN_GY + 自己特召青眼白龙时触发）→ self_enabling_chain_bonus = +0.3
+
+**cost_reuse_bonus（费用复用效率·P23新增·G7）**：
+
+同一笔 cost 如果为多个效果创造了前提条件或价值，该 cost 的"效率"高于独立 cost：
+
+```
+cost_reuse_bonus = 0
+for each cost_atom in parsed_C.effects[*].costs:
+    effects_served = count how many effects benefit from this cost
+    # 受益判据：
+    # 1. directly triggered: eff_j 的触发需要 cost 的结果状态
+    # 2. indirectly enabled: eff_j 的资源来自 cost 转移的目标
+    if effects_served >= 2:
+        cost_reuse_bonus += 0.3 × (effects_served - 1)  # 每额外服务一个效果 +0.3
+```
+
+**示例（白色少女）**：效果①的 cost（送墓自身）→ (1) 效果①自身产出 PLACE; (2) 为效果②创造触发前提（SELF_IN_GY）; (3) 让自身进入墓地使效果③可以从墓地拉回。effects_served=3 → cost_reuse_bonus = 0.3 × 2 = +0.6
 
 **排除规则**：
 - FLOATING 效果（FLOAT_*）的原子不参与 Σ(atom.value × ...) 求和，仅通过 `floating_score` 路径贡献
@@ -2387,6 +2620,8 @@ ICP = clamp(5
 | `attribute_change_score` | 属性赋予/变更效果分 ×0.1 | §3.2.1 K3 |
 | `race_change_score` | 种族赋予/变更效果分 ×0.1 | §3.2.1 K4 |
 | `sequential_dependency_discount` | "那之后"后段原子 ×0.85（前段失败后段不发），默认1.0 | §2.6 5c |
+| `self_enabling_chain_bonus` | 隐式自设置链条 bonus：cost 创造另一效果的触发前提时 +0.3/edge（P23·P5） | §3.4 ICP 聚合 |
+| `cost_reuse_bonus` | 费用复用效率 bonus：同一 cost 服务于多个效果时每额外服务一个 +0.3（P23·G7） | §3.4 ICP 聚合 |
 
 > **SS_SELF_* 系列例外**：SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY 的基准 value 已内嵌来源信息，source_location_multiplier 强制为 1.0。
 >
@@ -2556,6 +2791,9 @@ ISD_ritual = clamp(
 - ISD 自动修正为 `max(base_ISD, 10.0)`（最高可出性）
 - 在 EFF 的 requires_normal_summon 判定中，此卡不计通召权占用（requires_normal_summon = False）
 - 对仪式怪兽：若其有 IGNITION_FROM_HAND（自身特召效果），则可绕过仪式魔法要求，ISD 取两者最高值
+
+**TUNER 标签 ISD 加成（P23新增·G8）**：
+若 C.is_tuner == True 且 D 中存在 ≥3 张同调怪兽 → ISD 额外 +0.5（调整在同调卡组中是必需品，被主动检索和调度的目标，天然更易出场）。此加成的推理：同调卡组中的调整怪兽不仅可通过通常召唤出场，还可被"从卡组特殊召唤调整"类效果直接拉上场——而这些效果通常仅检索/特召调整怪兽（如"紧急瞬间移动"只召Lv3以下调整"，"调律"检索调整"）。调整怪兽的"可出性"天然高于同级别的非调整怪兽。加成仅在 D 中有足够同调密度时生效（否则调整标签无实质战略价值）。若 D 中同调怪兽 < 3 → 不加成。
 
 **灵摆区放置修正**（P10/P15修复）：
 若 C.monster_type == PENDULUM：
@@ -4459,6 +4697,91 @@ trait_synergy = trait_synergy_arch_part * field_cycle_penalty + (trait_synergy�
 - 两者都需要同调召唤成功 → 但谁是第一次同调？
 - 若 D 中没有能独立进行同调召唤的启动件（如不需要同调召唤就能进行同调的卡）→ 循环死锁
 - field_cycle_penalty = 0.3 → 同调字段内 trait_synergy 打折至 30%
+
+---
+
+### 5.6.1 指名关联参考图（Named Reference Graph·P23新增·G6）
+
+框架的字段体系仅依赖 setcode 映射，但大量卡通过效果文本中的精确卡名（而非字段）与其他卡建立关联（如"白色少女"↔"青眼白龙"↔"真正之光"）。这些"软字段"关联在 setcode=0 时完全不可见，导致 SYN 维度系统性低估。
+
+**构建方法**：
+
+```python
+# 在解析完 D 中所有卡的 Effect 后，建立 reference_graph
+reference_graph = DirectedGraph()
+
+for each card A in D:
+    for each effect in A.effects:
+        for each atom in effect.atoms:
+            # 1. TO 方向：A 的效果中出现的精确卡名
+            if atom.type in {SEARCH, SPECIAL_SUMMON, RECOVER, PLACE, MILL}:
+                for each scope_group in atom.scopes_groups:
+                    for each scope in scope_group.scopes:
+                        if scope.type == EXACT_NAME:
+                            target_name = scope.value
+                            if target_name != A.name:  # 排除自指
+                                reference_graph.add_edge(A, target_name, edge_type="TO", weight=1.0)
+            
+            # 2. TI 方向：A 的触发条件中出现的精确卡名
+            if A.effect.trigger_constraint == SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT:
+                target_name = extract_exact_name_from_constraint(A)
+                reference_graph.add_edge(A, target_name, edge_type="TI", weight=0.8)
+
+# 3. 补充：扫描 full_text 中所有「」包围的卡名（含条件子句和费用子句中的引用）
+for each card A in D:
+    for each quoted_name in re.findall(r'「([^」]+)」', A.desc):
+        if quoted_name != A.name and quoted_name not in A.ritual_spell_required:
+            # 确认不是仪式魔法名（仪式魔法是资源手段，非协同关联）
+            if not (A.monster_type == RITUAL and quoted_name 出现在"降临"之前):
+                reference_graph.add_edge(A, quoted_name, edge_type="NAMED_REF", weight=0.6)
+```
+
+**参考图在 SYN 中的应用**：
+
+```python
+# 1. trait_synergy 增强：若 A→B 有边，且 B 属于某字段 arch_B，则 A 获得间接字段协同
+named_reference_synergy = 0
+for each edge (A → target_name) in reference_graph:
+    target_card = find_card_by_name(D, target_name)
+    if target_card is not None:
+        # A 与 target_card 有指名关联 → 两者产生协同
+        named_reference_synergy += edge.weight × 0.5
+        
+        # A 间接获得 target_card 所属字段的协同通路
+        for each arch in target_card.archetypes:
+            for each X in D where arch in X.archetypes and X != A:
+                named_reference_synergy += edge.weight × 0.3  # 间接字段协同
+
+# 2. SEARCH_ACC 增强：若卡 C 能检索卡 A，且 A→B 有边，则 B 间接获得检索可达性
+for each searcher in D:
+    if searcher 能检索 C:
+        for each edge (C → target_name) in reference_graph:
+            target_card = find_card_by_name(D, target_name)
+            if target_card is not None:
+                target_card.indirect_searchability += 0.5  # 间接检索增益
+
+# 3. COND 修正：若 C 的出场/发动依赖卡 B，且 B 可出性高 → C 的 COND 扣分减轻
+for each edge (C → target_name) in reference_graph where edge.edge_type == "TI":
+    target_card = find_card_by_name(D, target_name)
+    if target_card is not None and target_card.ISD >= 7.0:
+        # B 容易出场 → C 的触发条件更易满足
+        C.COND_penalty_relief += 0.5  # 减轻 COND 扣分
+
+trait_synergy += named_reference_synergy / max(len(D) - 1, 1)
+```
+
+**与 setcode 体系的关系**：
+- setcode 映射（strings.conf）仍然是字段协同的**权威来源**
+- reference_graph 是**补充机制**，仅覆盖 setcode=0 或跨字段的精确卡名关联
+- 两者不冲突：同字段的卡同时有 setcode 和 reference_graph 边时，不重复计分
+- reference_graph 的权重（0.5~0.8）低于 setcode 字段协同（1.0），反映"指名关联"不如"字段归属"稳定
+
+**典型示例**：
+- 白色少女 → "青眼白龙"（TO:SS_FROM_GY, NAMED_REF） → 青眼白龙有字段"青眼"（查 setcode）→ 白色少女间接获得"青眼"字段协同
+- 白色少女 → "真正之光"（TO:PLACE, NAMED_REF） → 真正之光可能无字段归属（setcode=0），但指名关联使白色少女与真正之光之间产生双向协同
+- 黑魔术师体系：多张卡指名"黑魔术师"，reference_graph 自动发现所有指向该卡名的卡并建立协同网络
+
+---
 
 ### 5.7 SYN 聚合公式
 
