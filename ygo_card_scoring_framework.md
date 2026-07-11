@@ -1,5 +1,10 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
+> **最新更新 (P20)**：条件分支 ● 子项解析（ConditionalAtomGroup）、SEARCH_BY_MONSTER_CARD_TYPE 子类型、
+> 自我检索闭环检测与 TO 加分、DESTROY owner 维度（双方/己方/对方破坏区分）、
+> 灵摆区域作为目标 scope 的 ZONE 枚举、角色溢出质量保底机制（10% 最低贡献）、
+> SEARCH quality_multiplier 语义冲突修复、隐式区域发动条件检测与 ISD 折扣
+
 ## 〇、设计原则
 
 1. **一切变量均可从效果文本机械提取**：不依赖主观判断，不依赖"环境常识"，不依赖 combo 先验知识。
@@ -539,6 +544,58 @@ patterns = {
    - 前段原子的价值不受影响（前段是独立的，不依赖后段）
    - 此折扣仅适用于通过"那之后"连接的前后段效果，不适用于独立编号效果（如"①...②..."之间的独立触发）
 
+6. **● 子项目条件分支解析（P20修复·新增）**：
+   当 Effect 的 effect_text 包含 ● 子弹符号（如"●1张以上：给与对方500伤害。●2张以上：可以从卡组把1只灵摆怪兽加入手卡。●3张以上：可以选场上1张卡除外。●4张：可以从卡组把1张「摇晃的目光」加入手卡。"），解析为 ConditionalAtomGroup 列表：
+
+   **解析步骤**：
+   a. 检测 effect_text 是否包含 ● 符号（U+25CF）或等效的 ASCII '*'/'·' 替代
+   b. 正则分割：`●(\d+)张以上[：:](.+?)(?=●|$)` 或 `●(\d+)张[：:](.+?)(?=●|$)`
+   c. 每个 ● 子项的阈值数字提取：
+      - "●1张以上" → threshold=1
+      - "●2张以上" → threshold=2
+      - "●3张以上" → threshold=3
+      - "●4张" → threshold=4（当省略"以上"时，等同"●4张以上"，因为该条件仅在≥4时可达）
+   d. 每个 ● 子项的效果描述独立进行原子效果提取（同完整 Effect 的提取规则）
+   e. 可选性标记：若描述含"可以"→ has_optional=True，否则 False
+   f. 阈值来源推断：
+      - 检查前段文本（"那之后"之前）是否含"破坏"→ threshold_source=PRECEDING_DESTROY_COUNT
+      - 含"特殊召唤"→ threshold_source=PRECEDING_SPECIAL_SUMMON_COUNT
+      - 含"送去墓地"→ threshold_source=PRECEDING_SENT_TO_GY_COUNT
+      - 默认 → PRECEDING_COUNT
+   g. 将解析结果存入 Effect.conditional_groups
+   h. Effect.atoms 此时为空（所有原子效果移至 conditional_groups 中）
+
+   **ICP 聚合时的处理**：
+   ```
+   if effect.conditional_groups is not None:
+       # 多阈值条件分支模式
+       for each group in effect.conditional_groups:
+           group_icp = calculate standard ICP for group.atoms
+           prob = P(threshold >= group.threshold)  # 基于前段期望产出量
+           conditional_icp += group_icp × prob
+       effect_icp = conditional_icp
+   else:
+       effect_icp = standard ICP for effect.atoms  # 传统全加模式
+   ```
+
+   **前段期望产出量估算**：
+   - 当 threshold_source=PRECEDING_DESTROY_COUNT 时，期望破坏数量 = 估算的目标区域卡数中位数
+     - 目标区域为"双方灵摆区域"→ 期望 2 张（双方各1张）
+     - 目标区域为"对方场上全部怪兽"→ 期望 2~3 只
+     - 目标区域含"自己场上"额外 + 己方期望数量
+   - P(≥k) = max(0, min(1, (期望数量 - k + 1) / 期望数量))
+   - 若期望=2: P(≥1)=1.0, P(≥2)=1.0, P(≥3)=0.5, P(≥4)=0.25
+   - 若期望=3: P(≥1)=1.0, P(≥2)=1.0, P(≥3)=1.0, P(≥4)=0.667
+
+   **示例（摇晃的目光）**：
+   - 前段：破坏双方灵摆区域的卡全部 → 期望破坏数量=2
+   - ●1张以上(LP_DAMAGE)：P(≥1)=1.0 → 0.15 × 1.0 = 0.15
+   - ●2张以上(SEARCH_PENDULUM)：P(≥2)=1.0 → 1.55 × 1.0 = 1.55
+   - ●3张以上(BANISH)：P(≥3)=0.5 → 2.5 × 0.5 = 1.25
+   - ●4张(SEARCH_EXACT_NAME·自指)：P(≥4)=0.25 → 1.5 × 1.3(自指溢价) × 0.25 = 0.488
+   - 条件分支ICP = 0.15 + 1.55 + 1.25 + 0.488 = 3.438
+   - 对比旧版全加(6.65) → 修复后降低 48%，符合实际对局中不总达到4张的现实
+
 **is_mandatory 对 ICP 的影响**：
 - is_mandatory = True → 效果必然发动，触发概率 = 1.0，不受 timing_word 惩罚
 - is_mandatory = False → 效果可选发动，触发概率 = 0.9（默认玩家会在有利时发动），受 timing_word 惩罚（WHEN × 0.85）
@@ -585,7 +642,40 @@ AtomEffect {
                                 # AND 模式下不适用概率加权和，改用"最窄来源的乘数 × 复合惩罚0.75"
     sequential_dependency_discount: float  # 时序依赖折扣（默认=1.0）。当原子位于"那之后"连接的后段时，×0.85（前段失败则后段不发）。仅后段原子受此折扣，前段原子维持1.0
 }
-```
+
+# === 效果内条件分支结构（P20修复）===
+# 部分效果的内部使用 ● 子项目符号表达层级条件分支（如"●1张以上:...●2张以上:...●3张以上:...●4张:..."）
+# 这些 ● 子项之间是数量条件分支——根据运行时变量（如破坏数量）决定哪些子组原子生效
+ConditionalAtomGroup {
+    threshold: int              # 触发此组的数量阈值（如1、2、3、4）
+    threshold_source: Enum      # 阈值来源：PRECEDING_DESTROY_COUNT（前段破坏数量）/ SENT_TO_GY_COUNT / SPECIAL_SUMMON_COUNT / 等
+    atoms: List[AtomEffect]     # 当阈值满足时生效的原子效果列表
+    has_optional: bool          # 此组中是否包含"可以"选发词（如"●3张以上：可以选场上1张卡除外"）
+}
+
+# ConditionalAtomGroup 列表存储在父 Effect 中
+# Effect 新增字段：conditional_groups: List[ConditionalAtomGroup] | None
+# 若为 None → 无条件分支，所有 atoms 总是全部生效（传统行为）
+# 若非空 → atoms 按组条件分别生效，ICP 聚合时按阈值概率加权求和
+
+# ● 子项目提取正则（简体中文）：
+# ●(\d+)张以上[：:](.{0,60}?)(?=●|$)
+# 模式捕获：(1) 阈值数字 (2) 该子项的完整效果描述
+
+# 阈值来源确定规则：
+# 1. 检查 Effect 的前段效果——若前段是 DESTROY/REMOVAL → threshold_source = PRECEDING_DESTROY_COUNT
+# 2. 检查前段是否有数量描述（如"这个效果破坏的卡数量的以下效果适用"）→ 从描述中推断
+# 3. 默认：threshold_source = PRECEDING_COUNT（通用前段操作数量）
+
+# ICP 聚合时条件分支处理：
+# - 为每个 ConditionalAtomGroup 计算其 atoms 的 ICP 贡献
+# - 每组价值 × P(达到该阈值)（基于前段效果的期望产出量）
+# - 最终价值 = Σ(group_icp × P(threshold_met))
+# - P(threshold_met) 计算：假设前段破坏数量为 X，X 的期望值 = 中位数估计（如双方灵摆区合计 2 张）
+#   P(≥1) = 1.0, P(≥2) = P(X≥2), P(≥3) = P(X≥3), P(≥4) = P(X≥4)
+#   基于期望值 X_exp 的几何分布估计：P(X≥k) = max(0, min(1, (X_exp - k + 1) / X_exp))
+#   例：X_exp=2（双方灵摆区期望卡数）→ P(≥1)=1.0, P(≥2)=1.0, P(≥3)=0.5, P(≥4)=0.25
+}
 
 **source_locations 复合来源取值规则**：
 - 若效果明确从单一位置（如"从手卡"）→ `source_locations = {HAND}`
@@ -617,6 +707,7 @@ AtomEffect {
 |-----------|---------|------|
 | MAIN_MONSTER_ZONE | "主要怪兽区域" / "主怪兽区" | 5个主怪兽区之一 |
 | EXTRA_MONSTER_ZONE | "额外怪兽区域" / "额外怪兽区" | 2个额外怪兽区（EX区） |
+| PENDULUM_ZONE | "灵摆区域" / "灵摆区" | 左右2个灵摆区域（魔陷区最左/最右） |
 
 SPATIAL/ZONE 的 quality_multiplier：
 - SPATIAL=LINKED_ZONE → 0.65（限定在链接端区域，大幅缩小可选位置，约3/6的怪兽区）
@@ -624,6 +715,7 @@ SPATIAL/ZONE 的 quality_multiplier：
 - SPATIAL=ADJACENT_ZONE → 0.70
 - ZONE=MAIN_MONSTER_ZONE → 0.95（仅排除额外怪兽区，影响较小）
 - ZONE=EXTRA_MONSTER_ZONE → 0.50（仅2个区域，极窄）
+- ZONE=PENDULUM_ZONE → 0.60（仅2个灵摆区域，且仅灵摆卡组使用）
 
 提取正则：
 ```
@@ -633,6 +725,7 @@ SPATIAL/ZONE 的 quality_multiplier：
 中文: 相邻(的)?区域 → SPATIAL=ADJACENT_ZONE
 中文: (主要|主)怪兽(卡)?区域 → ZONE=MAIN_MONSTER_ZONE
 中文: 额外怪兽(卡)?区域 → ZONE=EXTRA_MONSTER_ZONE
+中文: 灵摆(卡)?区域 → ZONE=PENDULUM_ZONE
 ```
 
 **scopes_groups 复合筛选取值规则**：
@@ -734,10 +827,33 @@ ABILITY 的质量乘数 = 0.70（调整/二重/灵魂等标签缩小了约30%的
 | SEARCH_LEVEL | "把1只等级N的怪兽加入手卡" | 1.2 | 等级范围 |
 | SEARCH_ATK_DEF | "把1只攻击力/守备力X的怪兽加入手卡" | 1.0 | 能力值范围 |
 | SEARCH_ANY_MONSTER | "把1只怪兽加入手卡" | 1.5 | 任意怪兽 |
+| SEARCH_BY_MONSTER_CARD_TYPE | "把1只[灵摆/融合/同调/超量/链接/仪式]怪兽加入手卡" | 1.55 | 按怪兽卡类型检索（灵摆/融合/同调/超量/链接/仪式）。范围比 SEARCH_ANY_MONSTER (1.5) 窄（仅限特定卡类型的怪兽），但比 SEARCH_ARCHETYPE (1.8) 宽（不限定字段）。位于两者之间，确定性乘数 1.55。正确匹配此子类型可避免将"灵摆怪兽"误归为 SEARCH_ANY_MONSTER+scope 约束，消除 quality_multiplier 与 SEARCH 确定性乘数的语义冲突 |
 | SEARCH_ANY_CARD | "把1张卡加入手卡" | 1.6 | 任意卡（含魔陷） |
 | SEARCH_MULTI | "把最多N张...加入手卡" | 乘数 × min(N, 2) | 多张检索 |
 
+**自我检索/自指循环检测（P20修复）**：
+当 SEARCH_EXACT_NAME 原子的检索目标卡名 == C.name（即C检索自身同名卡）时，触发自指检索检测：
+
+1. **循环价值加成**：自指检索形成"手卡→发动→检索同名卡→下一回合再发动"的自我维持链条。
+   在 SEARCH 价值基础上额外 ×1.3（自维持溢价），反映"只要卡组中还有剩余 copy，此卡可持续使用"的特性。
+2. **闭环检测**：在 TO 体系中（§5.3），自指检索产生的闭环价值单独计分：
+   - 若 D 中有 N 张同名 C → 有效循环次数 = N - 1（首张发动后剩余可被检索的张数）
+   - 闭环价值 = SEARCH_EXACT_NAME基准价值 × (N - 1) × 0.15（每次循环的累计折扣），上限 ×1.0
+   - 例：投入3张 → 可循环2次，闭环价值 = 1.5 × 2 × 0.15 = 0.45
+3. **同名卡密度修正**：若 C 在 D 中仅投入1张 → 自指检索无法触发（无剩余 copy 可检索），自指溢价 ×0（不适用）。投入2~3张时完全适用。
+4. **提取规则**：在解析 SEARCH_EXACT_NAME 时，比较检索目标卡名 == C.name → 若相等则标记 atom.is_self_search = True
+
 SEARCH 基准价值 = 同数量 DRAW_PURE × 1.5（确定性溢价）。
+
+**SEARCH 子类型与 quality_multiplier 的语义协调规则（P20修复）**：
+SEARCH 的 scope quality_multiplier（§3.3）设计为"越窄→乘数越低"（窄范围 = 更少目标，对 SS/REMOVAL 是合理的），但 SEARCH 的确定性乘数是"越精准→乘数越高"（精准检索优于模糊检索）。当 SEARCH 原子的 scope 同时经过 quality_multiplier 和 SEARCH 子类型乘数时，存在方向性矛盾。
+
+修复规则：
+1. 当 SEARCH 原子通过 scopes_groups 限定了目标范围时，quality_multiplier **不应用于** SEARCH 原子（SEARCH 的确定性子类型乘数已涵盖范围精准度的价值）
+2. 替代方案：SEARCH 原子使用 `search_precision_multiplier` 替代 `quality_multiplier`：
+   - search_precision_multiplier = 取 SEARCH 子类型乘数 / 基准(1.5)
+   - 例：SEARCH_ARCHETYPE → 1.8/1.5 = 1.2；SEARCH_RACE → 1.3/1.5 = 0.867；SEARCH_ANY_MONSTER → 1.5/1.5 = 1.0
+3. 此协调规则确保 SEARCH 的价值随精准度上升而非下降，消除矛盾
 
 检索数量提取：同"抽卡次数"规则，匹配 "1张/N张/最多N张"。
 
@@ -971,6 +1087,17 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 | GIVE_CONTROL_TO_OPPONENT | -0.5 | 将自己场上怪兽控制权转移给对方（战术性负面/交换效果，可配合回收卡转正） |
 | EQUIP_OPPONENT | 1.5 | 当装备卡吸收（软去除） |
 | SET_IN_SLOT | 1.2 | 里侧表示放置（不是真正去除） |
+
+**DESTROY 的 owner 维度（P20修复）**：
+DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有者：
+- `OPPONENT`：仅破坏对方卡 → 价值 ×1.0（纯正收益，默认）
+- `OWN`：仅破坏自己卡 → 价值 ×0.0（己方破坏实为资源消耗，不计为正收益；除非 D 中有可被破坏触发的正面遗言效果，则价值 ×0.3 作为"可控遗言触发"补偿）
+- `BOTH`：双方对称破坏（如"双方的灵摆区域的卡全部破坏"）→ 价值 = 对方破坏收益 + 己方破坏代价
+  - 对方破坏：同 OPPONENT 的正常 DESTROY 收益
+  - 己方破坏：默认 value=0（若无遗言补偿则为净损失），若己方被破坏的卡有正面遗言 → value=0.3×张数
+  - 对称惩罚已在 symmetry_multiplier (§3.4, ×0.80) 中应用
+  - 提取规则：效果文本含"双方"且 DESTROY 作用的 scope 涵盖双方 → target_owner=BOTH
+  - 提取正则：`双方.{0,10}(全部|所有|破坏)` → BOTH；`自己场上.{0,10}破坏` → OWN；默认 → OPPONENT
 
 **GIVE_CONTROL_TO_OPPONENT 提取规则**：
 - 中文模式：`控制权移给对方` / `控制权交给对方` / `得到...的控制权`（主语为自己怪兽转移给对方时）→ GIVE_CONTROL_TO_OPPONENT
@@ -2550,6 +2677,40 @@ material_availability =
 
 **速攻魔法**：ISD = 9.0（通常只能在自己回合发动，但盖放后可在对方回合发动）。
 
+**隐式发动条件修正（P20修复·新增·§4.1.3.1）**：
+部分魔法/陷阱卡的效果文本中未显式写"自己场上有...的场合才能发动"（ON_ACTIVATION_CONDITIONAL），但其效果的作用对象隐含着"需要特定区域有卡"的前提。例如"双方的灵摆区域的卡全部破坏"——若双方灵摆区均无卡，发动此卡将破坏0张，等于空发亏1张卡而无收益。
+
+检测规则：
+1. 检查效果的前段操作是否指定了特定目标区域（如"灵摆区域"、"主要怪兽区域"等）
+2. 若指定了区域且操作是破坏/去除/弹回，推断隐式条件："该区域至少需要1张卡"
+3. 隐式条件扣分 = -2.0 + P(该区域有卡) × 1.5
+   - P(灵摆区域有卡) = 0.35（仅灵摆卡组使用灵摆区，且不是每局都有卡在灵摆区）
+   - P(场上有怪兽) = 0.90（几乎每局都有）
+   - P(双方场上有怪兽) = 0.80
+4. ISD_adjusted = base_ISD × (1 - 0.2 × (1 - P(区域有卡)))
+   - 例：P=0.35（灵摆区）→ ISD × 0.87（折扣约13%）
+   - 此折扣在 COND 中也有对应扣分：隐式条件扣分 = -1.5 + P(区域有卡) × 1.5
+
+**"对手卡组类型依赖"的专项评分（P20修复·§4.1.3.2）**：
+部分卡片本质是"针对性科技卡"（如"摇晃的目光"是灵摆内战神器、对非灵摆卡组废纸），但框架除 MAT 外的所有维度都假定 D 中生效。针对此类卡，在 ISD 中引入适用范围折扣：
+
+```
+relevance_scope_discount = 1.0
+
+# 检测效果是否仅对特定卡组类型有效
+if C 的效果仅在特定zone（如灵摆区）操作:
+    # 灵摆区操作 = 仅在灵摆卡组对局中有价值
+    pendulum_relevance = D中灵摆怪兽占比 × 0.6 + (1 - 对手非灵摆时此卡无用概率)
+    relevance_scope_discount = min(1.0, 0.5 + pendulum_relevance)
+    # 默认：0.5（50%对局有用，50%对局无用）
+    # 若 D 是灵摆卡组：pendulum_relevance ≈ 1.0 → discount ≈ 1.0（不折扣）
+    # 若 D 是非灵摆卡组：pendulum_relevance ≈ 0.0 → discount ≈ 0.5（大幅折扣）
+
+ISD = base_ISD × relevance_scope_discount
+```
+
+此折扣不仅影响 ISD，也在 ICP 中通过 symmetry_multiplier 和隐式条件折扣得到部分反映（双方对称破坏的己方代价已在 owner 维度中扣减）。
+
 #### 4.1.4 陷阱卡
 
 基础 ISD = 7.0（需要盖放一回合才能发动）。
@@ -2981,6 +3142,7 @@ COND = 10 - Σ(条件扣分)
 | "自己基本分是1000以下的场合才能发动" | -3.0 |
 | "自己墓地有[N]张以上卡的场合才能发动" | -1.0 # 通常容易满足 |
 | "取对象要求墓地≥N张卡"（隐式条件·新增） | -1.0 # 效果文本中未显式写"自己墓地有N张以上的场合才能发动"，但通过取对象数量隐式表达（如"以自己墓地5张卡为对象"→需要墓地至少5张可取对象的卡）。从 scopes 和 targets_how=OBJECT 的组合推断。此扣分与显式墓地条件扣分（-1.0）等价 |
+| "效果依赖特定区域有卡"（隐式区域条件·P20修复·新增） | -1.5 + P(该区域有卡) × 1.5 # 效果的作用区域需至少有1张卡才有最低收益（如"双方灵摆区域的卡全部破坏"→若双方灵摆区无卡则空发无收益）。P(区域有卡)的默认值：灵摆区=0.35，怪兽区=0.90，魔陷区=0.60。扣分示例：灵摆区 → -1.5+0.35×1.5=-0.975 |
 | "从游戏中除外的自己的卡是[N]张以上的场合" | -2.0 |
 | "对方场上有怪兽存在，自己场上没有怪兽存在的场合" | -1.5 |
 | "将手卡全部丢弃才能发动" | -4.0 |
@@ -3347,6 +3509,20 @@ for each X in D (X ≠ C):
         if atom.type == RECOVER and matches(C, atom.scopes_groups):
             TO_score += 1.0
     
+    # === 自我检索闭环检测（P20修复） ===
+    # 若 C 有效果检索自身同名卡（SEARCH_EXACT_NAME 且 is_self_search=True），
+    # 则形成自维持闭环：C①→发动→检索C②→下回合C②→发动→检索下一张
+    # 此闭环不依赖 D 中其他卡，是 C 自身独立的循环能力
+    for each effect in C.effects:
+        for each atom in effect.atoms:
+            if atom.type == SEARCH and atom.is_self_search:
+                copies_in_D = count_copies_of(C.name, D)
+                if copies_in_D >= 2:
+                    # 有效循环次数 = copies - 1（首张发动后剩余可检索的张数）
+                    loop_value = atom.value * (copies_in_D - 1) * 0.15
+                    TO_score += min(loop_value, atom.value)  # 上限不超过单次检索价值
+                    # 例：投入3张摇晃的目光 → loop=2×0.15×1.55(SEARCH_BY_MONSTER_CARD_TYPE) ≈ 0.465
+    
     # X 能否通过清除对手场面为 C 创造安全的出场/站场环境？
     # （间接协同："战术空隙创造"型协同）
     if X 包含 REMOVAL 原子 and C.requires_normal_summon:
@@ -3517,10 +3693,47 @@ for each X in D (X ≠ C):
 
 ```
 role_score = 0
-# R1~R8 角色匹配
+
+# === 角色质量评估函数（P20修复） ===
+# 当角色计数溢出时，仍保留最低质量保底，防止独特能力被完全忽略
+# 每个角色的"溢出"分支不再返回 0，而是返回 quality_bonus（最低 0.15 × base_bonus）
+
+def assess_searcher_quality(C):
+    """评估检索件的质量（精确度+自指溢价+范围广度）"""
+    quality = 0
+    for effect in C.effects:
+        for atom in effect.atoms:
+            if atom.type in SEARCH subtypes:
+                # 精确度贡献：SEARCH_ARCHETYPE=1.8, SEARCH_EXACT_NAME=1.5, SEARCH_BY_MONSTER_CARD_TYPE=1.55, SEARCH_ANY_MONSTER=1.5, SEARCH_RACE=1.3
+                precision_score = SEARCH_SUBTYPE_VALUES.get(atom.subtype, 1.0)
+                # 自指检索溢价
+                self_search_bonus = 0.3 if (atom.subtype == SEARCH_EXACT_NAME and atom.is_self_search) else 0
+                # OR产出（可检索A或B）灵活性加成
+                or_bonus = 0.2 if len(atom.scopes_groups) > 1 else 0
+                quality += precision_score + self_search_bonus + or_bonus
+    return quality / max(1, count_searcher_atoms(C))
+
+def assess_endboard_quality(C):
+    """评估终端的质量（阻抗覆盖面+原子价值总和）"""
+    # counter_coverage 见 §5.5 R4 覆盖面评估
+    coverage = calculate_counter_coverage(C)  # 0~5.4
+    negation_value = sum(atom.value for atom in C if atom.type in NEGATION subtypes)
+    removal_value = sum(atom.value for atom in C if atom.type in REMOVAL subtypes)
+    lock_value = sum(atom.value for atom in C if atom.type in LOCK subtypes)
+    return (coverage / 5.4) * 3.0 + (negation_value + removal_value + lock_value) * 0.5
+
+def assess_breaker_quality(C):
+    """评估解场件的质量（去除原子价值+非取对象+scope广度）"""
+    quality = 0
+    for atom in C.effects[*].atoms where atom.type in REMOVAL subtypes:
+        quality += atom.value
+        if not atom.is_targeting: quality += 1.0  # 非取对象加成
+        if atom.scopes_groups covers "全部": quality += 0.5  # 全场去除加成
+    return quality
+
+# R1~R8 角色匹配（P20修复：溢出分支加入质量保底）
 for each role in [Starter, Extender, Searcher, EndBoard, Handtrap, Recovery, BoardBreaker]:
     if C matches role:
-        # 统计 D 中属于该角色的卡数量
         role_count_in_D = count_cards_with_role(D, role)  # 不含 C
         if role_count_in_D == 0:
             role_score += 3.0   # 填补空白
@@ -3529,7 +3742,13 @@ for each role in [Starter, Extender, Searcher, EndBoard, Handtrap, Recovery, Boa
         elif role_count_in_D <= 5:
             role_score += 0.5   # 常规补充
         else:
-            role_score += 0     # 溢出
+            # P20修复：溢出时不再返回0，而是质量保底 + 质量加成
+            # 统计 D 中同角色卡的质量中位数
+            quality_scores_D = [assess_generic_role_quality(X, role) for X in D if X matches role]
+            median_quality = median(quality_scores_D) if quality_scores_D else 0
+            C_quality = assess_generic_role_quality(C, role)
+            quality_bonus = max(0, C_quality - median_quality) * 0.5
+            role_score += max(0.15, quality_bonus)  # 最少15%保底
 
 # R9 Buffer（战力增幅件）角色匹配
 if C matches Buffer:
@@ -3541,7 +3760,7 @@ if C matches Buffer:
     elif role_count_in_D <= 5:
         role_score += 0.3
     else:
-        role_score += 0
+        role_score += 0.10 * 2.0  # P20修复：溢出时最低10%保底，兼顾同角色质量差异
 
 # R10 Utility（功能性件）角色匹配
 if C matches Utility:
@@ -3553,7 +3772,7 @@ if C matches Utility:
     elif role_count_in_D <= 6:
         role_score += 0.3
     else:
-        role_score += 0.1
+        role_score += 0.10 * 1.5  # P20修复：溢出时最低10%保底
 
 # R11 Beatstick（打手型终端）角色匹配
 if C matches Beatstick:
@@ -3565,7 +3784,7 @@ if C matches Beatstick:
     elif role_count_in_D <= 4:
         role_score += 0.5
     else:
-        role_score += 0
+        role_score += 0.10 * 2.0  # P20修复：溢出时最低10%保底
     # 额外：若同时匹配 R9 Buffer → 额外加成
     if C matches Buffer and C.atk >= 3000:
         role_score += 0.5
@@ -3580,7 +3799,7 @@ if C matches GrudgeFloater:
     elif role_count_in_D <= 3:
         role_score += 0.5
     else:
-        role_score += 0
+        role_score += 0.10 * 2.5  # P20修复：溢出时最低10%保底
 
 # R13 Scale Provider（刻度提供者）角色匹配
 if C matches ScaleProvider:
@@ -3593,7 +3812,7 @@ if C matches ScaleProvider:
     elif role_count_in_D <= 4:
         role_score += base_bonus * 0.3
     else:
-        role_score += 0
+        role_score += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
 
 # R14 Tuner Provider（调整提供者）角色匹配
 if C matches TunerProvider:
@@ -3607,7 +3826,7 @@ if C matches TunerProvider:
     elif role_count_in_D <= 6:
         role_score += base_bonus * 0.2
     else:
-        role_score += 0
+        role_score += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
 
 # R15 Mill Trigger（堆墓触发件）角色匹配
 if C matches MillTrigger:
@@ -3621,7 +3840,7 @@ if C matches MillTrigger:
     elif role_count_in_D <= 3:
         role_score += base_bonus * 0.3
     else:
-        role_score += 0
+        role_score += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
 
 if C matches Garnet:
     role_score -= 3.0  # 废件是负资产
@@ -3639,7 +3858,7 @@ if C matches BattlePositionChanger:
     elif role_count_in_D <= 4:
         role_score += base_bonus * 0.2
     else:
-        role_score += 0
+        role_score += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
 ```
 
 **策略权重修饰**（根据 5.1 判定的策略类型）：
