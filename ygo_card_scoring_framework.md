@@ -1,6 +1,12 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P21)**：融合素材行剥离（GAP-1）、素材条件增强 ConditionalEnhancement 建模（GAP-2）、
+> **最新更新 (P22)**：链接怪兽素材行剥离正则（GAP-1扩展）、RELATION_DIFFERENT_NAME 关系性约束（GAP-1扩展）、
+> "再"发动时状态条件消歧（ISSUE-1扩展）、P(互相连接)默认估算模型（ISSUE-1扩展）、
+> CARD_TYPE 子类型质量乘数分化、独立模式战斗保护 base_value=2.5、
+> R18 LinkClimber 链接攀爬中转件角色、TO 间接链接素材供给协同、
+> VUL 链接状态动态修正、额外卡组泛用性分化卡位成本（Issue 13）
+>
+> **上版更新 (P21)**：融合素材行剥离（GAP-1）、素材条件增强 ConditionalEnhancement 建模（GAP-2）、
 > ON_EFFECT_DAMAGE 触发枚举（GAP-3）、"再"语义消歧（ISSUE-1）、MONSTER 约束质量乘数（ISSUE-2）、
 > LP_DAMAGE 动态值估算（ISSUE-5）、COND 素材条件扣分（ISSUE-7）、R17 FusionPayout 角色（ISSUE-8）、
 > 隐式时序依赖检测（REMOVAL→LP_DAMAGE_EQUAL_TO_ATK）、单素材多约束 composite specificity 公式
@@ -538,6 +544,21 @@ patterns = {
        - `「A」怪兽＋「B」怪兽`（双字段素材）→ 两段均为 archetype_restriction
      - material_specificities 数组：每段素材独立计算 specificity（字段约束=0.30，等级范围约束=0.85，属性约束=0.80，种族约束=0.80，AND复合取瓶颈×compact_penalty）
      - 复合 specificity = min(各素材specificity) × 0.95^(n-1)（n=素材数）
+   - **`链接怪兽素材行`**（GAP-1扩展·新增）：匹配链接怪兽的素材行格式（如"卡名不同的怪兽2只"、"效果怪兽2只"、"怪兽2只以上"等），提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
+     - 正则匹配：`^(卡名不同的怪兽|效果怪兽|怪兽)(\d+)只(以上)?\r?\n`
+     - 含"卡名不同" → min_monsters=数字, relational_constraints=[RELATION_DIFFERENT_NAME]
+     - 含"效果怪兽" → min_monsters=数字, extra_constraints=["必须是效果怪兽（不能是通常怪兽/TOKEN）"]
+     - 含"怪兽"且无修饰 → min_monsters=数字
+     - "以上"修饰 → max_monsters=None（无上限）
+     - 支持的格式变体：
+       - `卡名不同的怪兽2只` → min=2, max=None, relational:[DIFFERENT_NAME]
+       - `效果怪兽2只` → min=2, extra:["EFFECT_MONSTER_ONLY"]
+       - `怪兽2只以上` → min=2, max=None
+       - `包含「字段」怪兽的怪兽2只` → min=2, at_least_one_must_match=ARCHETYPE("字段")
+       - `包含调整的效果怪兽2只以上` → min=2, max=None, at_least_one_must_match=ABILITY("TUNER") AND 效果怪兽
+     - 对"包含...的怪兽"格式，at_least_one_must_match 独立提取（见 §4.1.2 at_least_one_must_match 的复合 specificity 计算规则）
+     - 此剥离优先于效果编号匹配（与超量素材行、融合素材行同级）
+     - **对 ISD specificity 的影响**：剥离后素材约束被正确建模到 MaterialRequirement 中，防止被误当作无编号效果或 PASSIVE 条件
 
 5. **效果内部分段（"那之后"系列语义提取）**：
    **5a. "那之后，可以"——混合必发/选发语义**：
@@ -576,20 +597,30 @@ patterns = {
    - 此折扣与 conditional_enhancement 的 P(素材条件满足) 是**乘数叠加关系**：
      - enhanced_atom 最终价值 = base_value × P(素材条件满足) × 0.85（若适用隐式依赖）
 
-   **5d. "再"的语义消歧（ISSUE-1修复）**：
-   - 游戏王文本中"再"有两种截然不同的语义，必须区分：
+   **5d. "再"的语义消歧（ISSUE-1修复·P22扩展）**：
+   - 游戏王文本中"再"有三种截然不同的语义，必须区分：
      - **时序依赖（"那之后，再"）**：前段必须成功→后段才能执行。等同 §2.6 5c 的"那之后"处理，后段 atoms ×0.85。
        - 中文模式：`那之后，再` / `那之后，可以再`
-     - **条件附加（"用X为素材的场合，再"）**："再"引导的后段是前段满足某一条件时的**额外并行效果**，与前段无时序依赖。后段 atoms 不应受 ×0.85 折扣。
-       - 中文模式：`用(.*?)为素材(作融合召唤)?的场合，再(.*?)` / `用(.*?)为素材(作融合召唤)?的场合，再(.*?)`
+     - **素材条件附加（"用X为素材的场合，再"）**："再"引导的后段是前段满足某一素材条件时的**额外并行效果**，与前段无时序依赖。后段 atoms 不应受 ×0.85 折扣。
+       - 中文模式：`用(.*?)为素材(作融合召唤)?的场合，再(.*?)`
+     - **发动时状态条件附加（"[状态条件]的场合，再"，P22新增）**："再"引导的后段是效果发动时满足某一**场上状态条件**（如"互相连接状态"、"场上有X属性怪兽"等）时的追加效果。与前段无时序依赖——条件判断在发动时刻（而非结算后），与"素材条件"属于不同的条件维度。后段 atoms 不应受 ×0.85 折扣。
+       - 中文模式：`这个效果的发动时(.*?)的场合，再(.*?)` / `(这张卡|自己).*?(场合|存在的场合)，再(.*?)`
    - **消歧检测规则**：
      1. 先检查"再"之前的文本是否含"用...为素材" / "用...作"等素材条件模式
-     2. 若含素材条件 → "再" = 条件附加（GAP-2建模），不适用 ×0.85 时序折扣
-     3. 若不含素材条件，但前文含"那之后" → "再" = 时序依赖加强，后段 atoms ×0.85
-     4. 若两者都不含 → 默认"再" = 追加效果（类似独立的"此外"语义），不适用折扣
-   - **示例**："给与对方为场上的卡数量×200伤害。这张卡用灵摆怪兽为素材作融合召唤的场合，再选对方场上1只怪兽破坏..."
-     - "再"前文含"用灵摆怪兽为素材" → 条件附加语义
-     - 前段 LP_DAMAGE 与后段 DESTROY 是并行独立效果，不存在"前段失败→后段不发"的时序依赖
+     2. 若含素材条件 → "再" = 素材条件附加（GAP-2建模），不适用 ×0.85 时序折扣
+     3. 若不含素材条件，但含"这个效果的发动时"+"场合"等发动时状态条件模式 → "再" = 发动时状态条件附加（P22新增），不适用 ×0.85 时序折扣
+     4. 若不含素材条件，但前文含"那之后" → "再" = 时序依赖加强，后段 atoms ×0.85
+     5. 若都不含 → 默认"再" = 追加效果（类似独立的"此外"语义），不适用折扣
+   - **"再"后接"可以"的 is_mandatory 处理（P22新增）**：
+     - "再"后面的文本若含"可以"（如"再让自己可以抽1张"）→ 后段原子 is_mandatory = False（选发）
+     - 若"再"后面不含"可以" → 后段原子 is_mandatory 继承父 Effect 的 is_mandatory
+   - **示例1**："给与对方为场上的卡数量×200伤害。这张卡用灵摆怪兽为素材作融合召唤的场合，再选对方场上1只怪兽破坏..."
+     - "再"前文含"用灵摆怪兽为素材" → 素材条件附加语义
+     - 前段 LP_DAMAGE 与后段 DESTROY 是并行独立效果
+   - **示例2（Knightmare Phoenix）**："这张卡连接召唤的场合，...那张卡破坏。这个效果的发动时这张卡是互相连接状态的场合，再让自己可以抽1张。"
+     - "再"前文含"这个效果的发动时"+"互相连接状态的场合" → 发动时状态条件附加（规则3）
+     - 后段 DRAW 不依赖前段 DESTROY 是否成功——只要发动时判定"互相连接状态"满足即可
+     - 后段"再"+"可以" → is_mandatory = False（选发）
 
 6. **素材条件增强（ConditionalEnhancement）解析（GAP-2修复·新增）**：
    当 Effect 的 effect_text 包含"用X为素材作融合召唤的场合，再Y"或"用X为素材（作XX召唤）的场合，Y"的素材条件附加模式时，解析为 ConditionalEnhancement 结构：
@@ -624,6 +655,40 @@ patterns = {
            P_material = D 中满足 material_condition 的怪兽密度
        else:
            P_material = 0.30  # 默认保守估计
+
+   **发动时状态条件概率 P(co-linked) 的默认估算模型（P22新增）**：
+   当效果包含发动时状态条件附加（如"互相连接状态"），需估算该状态在发动时刻成立的概率：
+   
+   ```
+   # 常见发动时状态条件的 P(state) 默认值
+   if condition_text 含 "互相连接状态":
+       # 互相连接状态 = 该链接怪兽与另一只链接怪兽的箭头互相指向
+       # 需要场上至少有2只链接怪兽且它们的箭头双向对齐
+       link_count_in_D = D 中链接怪兽数量
+       if link_count_in_D >= 5:
+           P_co_linked = 0.55  # 链接密度高，互相连接概率提高
+       elif link_count_in_D >= 3:
+           P_co_linked = 0.40  # 中等链接密度
+       elif link_count_in_D >= 1:
+           P_co_linked = 0.25  # 低链接密度，难以凑齐2只链接怪兽
+       else:
+           P_co_linked = 0.15  # D中无其他链接怪兽，几乎不可能互相连接
+       P_state = P_co_linked
+   elif condition_text 含 "额外连接状态":
+       P_state = 0.10  # 额外连接状态极罕见（需3只以上链接怪兽的特定排列）
+   elif condition_text 含 "场上有.*属性怪兽存在的场合":
+       # 属性条件：估算 D 中该属性怪兽的密度
+       arch_density = count_attribute_in_D(D, 属性) / len(D)
+       P_state = 0.30 + 0.40 × min(arch_density, 1.0)  # 范围 0.30~0.70
+   else:
+       P_state = 0.35  # 通用默认值
+   
+   if effect.conditional_enhancement is not None and has_activation_state_condition:
+       enhanced_icp = Σ(enhanced_atoms 的标准 ICP)
+       effect_icp = base_icp + enhanced_icp × P_state
+   ```
+   
+   此模型与素材条件的 P(素材条件满足) 是独立的：若一个效果同时有素材条件和发动时状态条件，两者概率相乘。
        effect_icp = base_icp + enhanced_icp × P_material
    else:
        effect_icp = standard ICP for effect.atoms
@@ -1375,17 +1440,34 @@ scope_filter: ScopeCondition | None
 **额外免疫叠加（extra_immunities）**：
 当一张卡同时有参数化保护和传统离散免疫（如"不会被战斗破坏"）时，extra_immunities 中的每项独立加值 ×0.5（避免与参数化的主抗性造成双重高估）：
 
-| 额外免疫 | 叠加价值 |
-|---------|---------|
-| BATTLE_DESTROY_IMMUNE | 0.5 |
-| EFFECT_DESTROY_IMMUNE | 1.0 |
-| TARGET_IMMUNE | 1.5 |
+| 额外免疫 | 叠加价值 | 说明 |
+|---------|---------|------|
+| BATTLE_DESTROY_IMMUNE | 0.5（叠加模式） / **2.5（独立模式·P22新增）** | 当战斗破坏免疫作为**主抗性的附加**时（如"不受其他卡的效果影响，不会被战斗破坏"），使用叠加价值 0.5。当战斗破坏免疫是**该效果的唯一/主要保护功能**时（如"互相连接状态的自己怪兽不会被战斗破坏"——该 PASSIVE 效果仅提供 BATTLE_DESTROY 保护、无其他抗性维度），使用独立模式 base_value = 2.5，经 scope/duration 乘数缩放后参与保护计分。判定方法：（1）该 PASSIVE 效果中仅含 extra_immunities={BATTLE_DESTROY_IMMUNE}（不含其他免疫类型）；（2）该效果无 parameterized 主抗性（effect_type=None）。若满足 → 独立模式 value = 2.5；否则 → 叠加模式 value = 0.5。独立模式下的 scope 和 duration 规则同参数化保护（scope_multiplier、summon_origin_discount 等照常适用）。此修复解决 Knightmare Phoenix、防火墙龙等"以赋予僚机战斗破坏免疫为核心被动效果"的卡被严重低估的问题 |
+| EFFECT_DESTROY_IMMUNE | 1.0 | |
+| TARGET_IMMUNE | 1.5 | |
 | TARGET_IMMUNE_CANNOT_BE_TARGETED | 1.6 |  **（新增·P18修复）**"对方不能把...作为效果的对象"——比"不会成为对象"更强：对方不能选择被保护怪兽为对象 → 取对象效果完全不能发动（发动前提不满足）。而"不会成为对象"允许发动但处理时不受影响。两者战术差异：前者阻止对方发动取对象效果（扩展型保护），后者仅在处理时无效（防御型保护）。默认 extra_immunities 取值：文本含"不能把...作为对象"→ TARGET_IMMUNE_CANNOT_BE_TARGETED(1.6)；含"不会成为对象"→ TARGET_IMMUNE(1.5)。提取正则：`不能把.{0,20}作为(效果)?的?对象` vs `不会成为(效果)?的?对象` |
-| TARGET_IMMUNE | 1.5 |
-| BANISH_IMMUNE | 0.75 |
-| BOUNCE_IMMUNE | 0.5 |
-| TRIBUTE_IMMUNE | 0.5 |
-| CONTROL_IMMUNE | 0.25 |
+| TARGET_IMMUNE | 1.5 | |
+| BANISH_IMMUNE | 0.75 | |
+| BOUNCE_IMMUNE | 0.5 | |
+| TRIBUTE_IMMUNE | 0.5 | |
+| CONTROL_IMMUNE | 0.25 | |
+
+**独立模式战斗保护的价值计算**：
+```
+# 独立模式 BATTLE_DESTROY 保护 的 ICP 贡献
+if is_standalone_battle_protection:
+    base = 2.5  # 独立模式基准分（替代叠加模式的 0.5）
+    # scope/duration/summon_origin 使用参数化保护体系（§3.2.1 H）的乘数
+    effective_value = base × scope_multiplier × duration_multiplier × summon_origin_multiplier
+    # 然后经 PROTECTION 缩放系数 0.1
+    contribution = effective_value × 0.1
+    # 示例（Knightmare Phoenix 效果②）：
+    #   base=2.5, scope=SELF_AND_OWN_MONSTERS(×1.3), scope_scopes_groups=[SPATIAL:LINKED_ZONE](×0.7)
+    #   duration=PERMANENT(×1.0), summon_origin=LINK_SUMMONED(×0.70)
+    #   effective = 2.5 × 1.3 × 0.7 × 1.0 × 0.70 = 1.5925
+    #   contribution = 1.5925 × 0.1 = 0.159
+    # 对比旧版叠加模式：0.5 × 0.91 × 0.1 = 0.046（低估约 3.5 倍）
+```
 
 ### H1. AUTO_APPLY_ON_SUMMON 保护效果的专用建模
 
@@ -2134,7 +2216,7 @@ rider_patterns = {
 | ATTRIBUTE | 0.8 | 效果指定了属性 |
 | LEVEL_RANGE | 0.75 | 效果指定了等级范围 |
 | ATK_DEF_RANGE | 0.7 | 效果指定了攻守范围 |
-| CARD_TYPE | 0.85 | 效果指定了卡片类型（怪兽/魔法/陷阱），如"魔法·陷阱卡" |
+| CARD_TYPE | 见子类型表 | 效果指定了卡片类型（怪兽/魔法/陷阱）。**P22修复**：细化为子类型乘数，不再统一 0.85。子类型："魔法·陷阱卡"（复合）=1.0，"怪兽卡"/"怪兽"=0.85，"魔法卡"=0.75，"陷阱卡"=0.65。"魔法·陷阱卡"覆盖场上约50%的卡（排除怪兽），比仅"魔法卡"（约30%）或仅"陷阱卡"（约15%）广，故乘数更高。见下表 |
 | MONSTER_CARD_TYPE | 0.75 | 效果指定了怪兽卡类型（通常/效果/融合/同调/超量/链接），如"融合怪兽" |
 | SUMMON_TYPE | 0.8 | 效果指定了召唤方式类型（特殊召唤的/通常召唤的），如"和特殊召唤的怪兽进行战斗" |
 | BATTLE_POSITION | 0.9 | 效果指定了表示形式（攻击表示/守备表示） |
@@ -2148,6 +2230,22 @@ rider_patterns = {
 | WHOLE_FIELD | 1.3 | 整场效果（含双方全部卡） |
 | SELF_ALL_CARDS | 1.35 | 自己场上全部卡（怪兽+魔陷+场地） |
 | SELF_ONLY | 1.0 | 效果仅作用于自身（如"这张卡的攻击力上升X"）。等效于无范围约束的基础情况，不施加任何范围加成或惩罚 |
+
+**CARD_TYPE 子类型质量乘数表（P22新增）**：
+
+| CARD_TYPE 子类型 | 乘数 | 说明 |
+|-----------------|------|------|
+| "魔法·陷阱卡"（复合·排除怪兽） | 1.0 | 覆盖场上约50%的卡（所有后场：魔陷区+场地区），最广的后场范围。如 Knightmare Phoenix 效果①"以对方场上1张魔法·陷阱卡为对象" |
+| "怪兽卡" / "怪兽" | 0.85 | 仅怪兽卡，排除魔陷。覆盖场上约50%的卡（全部怪兽区） |
+| "魔法卡" | 0.75 | 仅魔法卡（约30%的后场卡规模），范围窄于"魔法·陷阱卡" |
+| "陷阱卡" | 0.65 | 仅陷阱卡（约15%的后场卡规模），最窄的单卡类型 |
+
+**提取规则**：
+- 文本含"魔法·陷阱卡"（带中点·）→ quality=CARD_TYPE_MAGIC_TRAP = 1.0
+- 文本含"魔法卡"且不含"陷阱" → quality=CARD_TYPE_SPELL = 0.75
+- 文本含"陷阱卡"且不含"魔法" → quality=CARD_TYPE_TRAP = 0.65
+- 文本含"怪兽卡"或"怪兽"（作为目标描述）→ quality=CARD_TYPE_MONSTER = 0.85
+- 优先级："魔法·陷阱卡"（中点复合）优先于单独的"魔法卡"/"陷阱卡"，因为中点明确表示复合类型
 
 **复合范围乘数**（scopes_groups 的处理）：
 
@@ -3688,6 +3786,28 @@ for each X in D (X ≠ C):
     if provides_cost_resource(X, C):
         TO_score += 1.5
     
+    # === 间接提供链接素材以帮助 C 出场（P22新增）===
+    # 当 C 是链接怪兽时，D 中能产场值（生成Token、特召怪兽、从墓地苏生等）的卡
+    # 都间接降低了 C 的链接召唤难度——更容易凑齐素材数量和满足关系性约束
+    if C.monster_type == LINK:
+        for each atom in X.effects[*].atoms:
+            # X 产 Token → 每个Token可作1个链接素材
+            if atom.type == SPECIAL_SUMMON and atom.subtype == SS_TOKEN:
+                token_value = atom.value × 0.3  # Token作为链接素材的协同价值
+                TO_score += token_value
+            # X 从卡组/墓地特召怪兽 → 增加场上怪兽数，帮助凑齐链接素材
+            if atom.type == SPECIAL_SUMMON and atom.subtype in {SS_FROM_DECK, SS_FROM_GY, SS_FROM_BANISH}:
+                TO_score += 0.4  # 每次可产生的新怪兽都能用于链接召唤
+            # X 有苏生/回收 → 复活墓地怪兽，间接提供链接素材
+            if atom.type == RECOVER and atom.target_location in {RECOVER_TO_FIELD, RECOVER_TO_HAND}:
+                TO_score += 0.3
+            # X 能从手卡特召自身（Extender）→ 增加场值
+            if atom.type in {SS_SELF_FROM_HAND, SS_SELF_FROM_GY, SS_SELF_FROM_HAND_GY}:
+                TO_score += 0.25
+        # 若 X 是链接怪兽且其 link_arrows 可指向 C 的素材区域 → 额外协同
+        if X.monster_type == LINK and X.link_arrows and C.requires_co_linked:
+            TO_score += 0.3  # X 的箭头可为 C 提供互相连接的可能
+    
     # X 能否回收 C？
     for each atom in X.effects[*].atoms:
         if atom.type == RECOVER and matches(C, atom.scopes_groups):
@@ -3892,6 +4012,34 @@ for each X in D (X ≠ C):
 - 典型例子："娱乐伙伴 机炮食尸鬼"（融合召唤时→烧血+破坏+ATK烧血，3类产出→+2.5）
 - 典型例子："至爱英雄 火焰翼侠"（融合召唤时→ATK增益+破坏，2类产出→+2.0）
 
+**R18: 链接攀爬中转件（LinkClimber，P22新增）**
+- 核心价值在于作为链接召唤的中间跳板——低LINK值的链接怪兽出场后产生去除/检索/回收等即时价值，自身可继续作为高LINK值链接怪兽的素材攀爬
+- 判定：C.card_type == MONSTER 且 C.monster_type == LINK 且 C.link_rating ≤ 3 且 满足以下条件之一：
+  a. **素材转化+去除**：trigger_condition == ON_LINK_SUMMON 且有 REMOVAL ≥ 1（出场时去除对方场上卡），且素材要求不苛刻（specificity ≥ 0.4）
+  b. **素材转化+资源**：trigger_condition == ON_LINK_SUMMON 且有 DRAW / SEARCH / RECOVER ≥ 1（出场时赚资源）
+- LinkClimber 的 role_score 基础加成 = 2.0（链接攀爬中转的战术价值）。具体值由素材阀值决定：
+  - C.link_rating == 1 → +2.5（最灵活的中转件，仅需1素材即可出场并产生价值，性价比极高）
+  - C.link_rating == 2 → +2.0（常见中型中转件，需要2素材，如 Knightmare Phoenix）
+  - C.link_rating == 3 → +1.5（较高LINK的中转件，需要3素材，攀爬灵活性下降）
+- 若触发条件为"自身约束"（文本含"这张卡连接召唤成功时"）→ role_score ×0.85（仅自身链接召唤触发）
+- 若素材要求宽松（任意怪兽×N，specificity ≥ 0.7）→ role_score ×1.1（泛用中转件溢价）
+- 区别于 R7 (BoardBreaker)：LinkClimber 侧重"出场后继续作为素材攀爬"的战术角色，而非仅一次去除。若同时满足 R7 → 取两者最高 role_score
+- 区别于 R10 (Utility)：LinkClimber 是主动战术节点，Utility 是被动功能件。两者可并存（如 Knightmare Phoenix = R18 + R10）
+- 典型例子：
+  - Knightmare Phoenix（Link-2，出场破坏1张魔陷+条件抽卡，素材"卡名不同的怪兽2只"）→ R18 + R10
+  - 解码语者 扩展（Link-3，可解放自己区域怪兽获效果，素材2+）→ R18
+  - 圣光的护封剑灵（Link-1，出场检索，素材"怪兽1只"）→ R18 + R3
+
+**策略权重修饰（R18 LinkClimber，P22新增）**：
+
+| 策略类型 | LinkClimber 权重 |
+|---------|-----------------|
+| COMBO | ×1.5 |
+| CONTROL | ×0.8 |
+| AGGRO | ×1.0 |
+| BURN | ×0.7 |
+| MIDRANGE | ×1.2 |
+
 角色匹配得分：
 
 ```
@@ -4089,17 +4237,46 @@ if C matches FusionPayout:
 # 若 C 同时匹配 R17 FusionPayout 和 R11 Beatstick → 取最大值（非叠加，避免重复计分）
 if C matches FusionPayout and C matches Beatstick:
     role_score = max(base_bonus_fusion_payout, base_bonus_beatstick)
+
+# R18 LinkClimber（链接攀爬中转件）角色匹配（P22新增）
+if C matches LinkClimber:
+    role_count_in_D = count_cards_with_role(D, LinkClimber)
+    # 计算基础加成（由link_rating决定）
+    if C.link_rating == 1:
+        base_bonus = 2.5
+    elif C.link_rating == 2:
+        base_bonus = 2.0
+    else:  # link_rating == 3
+        base_bonus = 1.5
+    # 自身约束折扣
+    if C的链接触发效果为"自身约束"（文本含"这张卡连接召唤成功时"）:
+        base_bonus *= 0.85
+    # 泛用性溢价
+    if C的素材 specificity >= 0.7:  # 任意怪兽素材，泛用中转件
+        base_bonus *= 1.1
+    if role_count_in_D == 0:
+        role_score += base_bonus
+    elif role_count_in_D <= 2:
+        role_score += base_bonus * 0.6
+    elif role_count_in_D <= 4:
+        role_score += base_bonus * 0.3
+    else:
+        role_score += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
+
+# 若 C 同时匹配 R18 LinkClimber 和 R7 BoardBreaker → 取最大值
+if C matches LinkClimber and C matches BoardBreaker:
+    role_score = max(base_bonus_linkclimber, base_bonus_breaker)
 ```
 
 **策略权重修饰**（根据 5.1 判定的策略类型）：
 
-| 策略类型 | Starter 权重 | Extender 权重 | EndBoard 权重 | Searcher 权重 | Handtrap 权重 | BoardBreaker 权重 | Beatstick 权重 | GrudgeFloater 权重 | MillTrigger 权重 | FusionPayout 权重 |
+| 策略类型 | Starter 权重 | Extender 权重 | EndBoard 权重 | Searcher 权重 | Handtrap 权重 | BoardBreaker 权重 | Beatstick 权重 | GrudgeFloater 权重 | MillTrigger 权重 | FusionPayout 权重 | LinkClimber 权重 |
 |---------|-------------|--------------|--------------|-------------|--------------|-----------------|---------------|-------------------|--------------------|--------------------|
-| COMBO | ×1.5 | ×1.5 | ×1.2 | ×1.3 | ×0.8 | ×0.7 | ×0.6 | ×0.8 | ×2.0 | ×1.0 |
-| CONTROL | ×1.0 | ×0.8 | ×1.5 | ×1.2 | ×1.5 | ×1.0 | ×1.0 | ×1.2 | ×0.8 | ×0.8 |
-| AGGRO | ×1.2 | ×1.0 | ×1.0 | ×1.0 | ×0.7 | ×1.3 | ×1.8 | ×0.9 | ×0.6 | ×0.9 |
-| BURN | ×0.8 | ×0.5 | ×0.5 | ×1.0 | ×0.5 | ×0.5 | ×0.8 | ×1.0 | ×0.5 | ×2.0 |
-| MIDRANGE | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.5 |
+| COMBO | ×1.5 | ×1.5 | ×1.2 | ×1.3 | ×0.8 | ×0.7 | ×0.6 | ×0.8 | ×2.0 | ×1.0 | ×1.5 |
+| CONTROL | ×1.0 | ×0.8 | ×1.5 | ×1.2 | ×1.5 | ×1.0 | ×1.0 | ×1.2 | ×0.8 | ×0.8 | ×0.8 |
+| AGGRO | ×1.2 | ×1.0 | ×1.0 | ×1.0 | ×0.7 | ×1.3 | ×1.8 | ×0.9 | ×0.6 | ×0.9 | ×1.0 |
+| BURN | ×0.8 | ×0.5 | ×0.5 | ×1.0 | ×0.5 | ×0.5 | ×0.8 | ×1.0 | ×0.5 | ×2.0 | ×0.7 |
+| MIDRANGE | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.5 | ×1.2 |
 
 **策略权重修饰（ScaleProvider、TunerProvider 列）**：
 
@@ -4461,6 +4638,12 @@ for each O_j in O where O_j 具有去除/无效效果:
 
 VUL = max(0, 10 - total_threat × 3)
 
+# === 链接状态生存力修正（P22新增）===
+# 若链接怪兽在互相连接时获得保护效果，实际 VUL 应提高（生存力更强）
+if is_link and has_co_linked_bonus:
+    VUL += co_linked_survival_bonus × 1.5  # 上限约 +0.84，加成适度
+    VUL = min(10, VUL)  # 上限不超 10
+
 # === 自身战力脆弱性修正（Stat-based Vulnerability, P0修复）===
 # 低 ATK/DEF 的怪兽在实战中极易被战斗破坏，即使对手没有去除效果
 # 此修正独立于对手去除密度，仅基于卡片自身数值评估"被战斗去除的风险"
@@ -4473,6 +4656,30 @@ if C.card_type == MONSTER:
     
     if is_link:
         stat_vul_penalty = 0  # 链接怪兽跳过战斗脆弱性检查
+        
+        # === 链接状态对 VUL 的动态修正（P22新增）===
+        # 链接怪兽的"互相连接/链接状态"影响其生存能力：
+        # - 若 C 在互相连接时获得战斗保护（如 Knightmare Phoenix 的 BATTLE_DESTROY_IMMUNE）→ 处于互相连接时的生存力提升
+        # - 若 C 在互相连接时获得取对象免疫 → 处于互相连接时的威胁降低
+        # 此修正仅在评估对手 O 的去除能力时动态应用
+        has_co_linked_bonus = False
+        has_co_linked_battle_protect = False
+        for each effect in parsed_C.effects:
+            if effect.trigger_condition == PASSIVE:
+                for each atom in effect.atoms or effect.extra_immunities:
+                    if atom.scope_scopes_groups 含 SPATIAL=LINKED_ZONE 或 scope 含 "互相连接":
+                        has_co_linked_bonus = True
+                        if atom.type == BATTLE_DESTROY_IMMUNE or atom.extra_immunities 含 BATTLE_DESTROY_IMMUNE:
+                            has_co_linked_battle_protect = True
+        if has_co_linked_bonus:
+            # 互相连接状态的存活概率折扣
+            link_density = count_link_monsters_in_D(D) / max(len(D), 1)
+            P_co_linked = min(0.70, 0.20 + link_density × 2.0)  # 范围 0.20~0.70
+            # co_linked_survival_bonus：抵消部分 VUL 的威胁值
+            co_linked_survival_bonus = P_co_linked × 0.8  # 上限 0.56
+            if has_co_linked_battle_protect:
+                co_linked_survival_bonus += P_co_linked × 0.3  # 战斗保护额外加成
+            # 在 total_threat 计算后应用此加成（见下文 VUL 修正）
     else:
         # 战斗存活评估：计算会被多少攻击力范围的怪兽战斗破坏
         # 现代游戏环境中，常见怪兽 ATK 范围为 1000~3000
@@ -4617,9 +4824,37 @@ raw_cost = 1  # 基础机会成本（1 张卡位）
     + (0.5 if C.is_one_time_use else 0)  # 一次性使用机会成本
     + trap_retention_cost  # 陷阱卡手卡留存成本（见下）
     + monster_hand_retention_cost  # 怪兽手卡留存成本（P17修复，见下）
-    # === 额外卡组卡位成本（新增）===
+    # === 额外卡组卡位成本（P22修复·泛用性分化）===
     # 额外卡组上限 15 张，每个卡位竞争激烈。主卡组上限 40~60 张（1额外卡位≈2.5主卡位）
-    + (0.5 if C.card_type == MONSTER and C.monster_type in {FUSION, SYNCHRO, XYZ, LINK} and C 作为额外卡组怪兽投入 else 0)
+    # P22修复：根据素材泛用性区分卡位成本——泛用额外怪兽（多卡组可用）的机会成本低于专用件
+    + (calculate_extra_deck_slot_cost(C) if C.card_type == MONSTER and C.monster_type in {FUSION, SYNCHRO, XYZ, LINK} and C 作为额外卡组怪兽投入 else 0)
+
+```
+
+**额外卡组卡位成本计算函数（P22新增）**：
+```
+def calculate_extra_deck_slot_cost(C):
+    """根据素材泛用性区分额外卡组卡位成本"""
+    spec = C.material_requirement.specificity if C.material_requirement else 0.5
+    
+    # 泛用性等级判定
+    if spec >= 0.80:
+        # 极高泛用（任意怪兽×N，如"怪兽2只"的 Link-2）→ 多卡组可带，卡位竞争压力小
+        slot_cost = 0.30
+    elif spec >= 0.60:
+        # 高泛用（轻度约束，如"卡名不同的怪兽2只"、"效果怪兽2只"）→ 多数卡组可带
+        slot_cost = 0.40
+    elif spec >= 0.40:
+        # 中等泛用（种族/属性约束，如"龙族怪兽2只"）→ 同类卡组可带
+        slot_cost = 0.50
+    elif spec >= 0.20:
+        # 低泛用（字段约束，如"「梦幻崩影」怪兽2只"）→ 仅特定字段卡组可带
+        slot_cost = 0.60
+    else:
+        # 极低泛用（精确卡名+其他苛刻约束）→ 几乎仅此卡组能用
+        slot_cost = 0.70
+    
+    return slot_cost
 
 EFF = clamp(raw_benefit / max(raw_cost, 0.1) × 2, 0, 10)
 ```
@@ -5648,6 +5883,8 @@ def score_card(C, deck_D, opponent_deck_O=None):
 中文: 属性相同|相同属性       → RELATION_SAME_ATTRIBUTE
 # 种族不同
 中文: 种族不同              → RELATION_DIFFERENT_RACE
+# 卡名不同（P22新增）
+中文: 卡名不同的怪兽         → RELATION_DIFFERENT_NAME
 # 等级相同
 中文: 等级相同|相同等级       → RELATION_SAME_LEVEL
 # 等级合计
@@ -5660,7 +5897,7 @@ def score_card(C, deck_D, opponent_deck_O=None):
 
 字段归属一律从 `strings.conf` 的 `!setname` 映射表查询，不再使用任何启发式方法。详见 §2.2。
 
-### 链接区域/空间关系提取（P18修复）
+### 链接区域/空间关系提取（P18修复·P22扩展）
 ```
 # 所连接区（Link Zone）
 中文: (作为)?这张卡所连接区(的(自己|对方)场上)?  → SPATIAL=LINKED_ZONE
@@ -5674,6 +5911,23 @@ def score_card(C, deck_D, opponent_deck_O=None):
 # 特定怪兽区域
 中文: (主要|主)怪兽(卡)?区域             → ZONE=MAIN_MONSTER_ZONE
 中文: 额外怪兽(卡)?区域                  → ZONE=EXTRA_MONSTER_ZONE
+
+# 互相连接状态检测（P22新增）
+中文: 互相连接(状态)?的场合|互相连接(状态)?时|处于互相连接(状态)?
+        → 状态条件：该链接怪兽与另一只链接怪兽的箭头互相指向
+中文: 额外连接(状态)?的场合               → 状态条件：互连+联合状态（极稀有）
+
+# 链接怪兽素材行剥离正则（P22新增）
+# 格式1：卡名不同的怪兽N只
+中文: ^卡名不同的怪兽(\d+)只(以上)?          → min_monsters=数字, relational:[DIFFERENT_NAME]
+# 格式2：效果怪兽N只
+中文: ^效果怪兽(\d+)只(以上)?              → min_monsters=数字, extra:["EFFECT_MONSTER_ONLY"]
+# 格式3：怪兽N只(以上)
+中文: ^怪兽(\d+)只(以上)?                 → min_monsters=数字
+# 格式4：包含「字段」怪兽的怪兽N只
+中文: ^包含「([^」]+)」怪兽的怪兽(\d+)只     → min_monsters=数字, at_least_one:ARCHETYPE(字段)
+# 格式5：包含调整的效果怪兽N只以上
+中文: ^包含调整的效果怪兽(\d+)只以上         → min_monsters=数字, at_least_one:ABILITY(TUNER)+EFFECT
 ```
 
 ### "各"（EACH）AND 来源约束提取（P18修复）
