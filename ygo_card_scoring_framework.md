@@ -156,6 +156,7 @@ Effect {
 3. **排除名单**（维持 spell_speed=1）：
    `ON_MAIN_PHASE`, `ON_BATTLE_PHASE`, `ON_END_PHASE`, `ON_STANDBY_PHASE`,
    `IGNITION`, `PASSIVE`, `ON_SUMMON`, `ON_PENDULUM_SUMMON`,
+   `ON_SYNCHRO_SUMMON`, `ON_FUSION_SUMMON`, `ON_XYZ_SUMMON`, `ON_LINK_SUMMON`, `ON_RITUAL_SUMMON`,
    `CONDITIONAL_IGNITION_FROM_*`, `IGNITION_FROM_HAND`, `IGNITION_FROM_PENDULUM_ZONE`
 
 3.1 **ON_BATTLE_DESTROYED_OPPONENT_MONSTER 特殊处理**：
@@ -167,6 +168,15 @@ Effect {
 4. **ON_SPECIAL_SUMMON / ON_SPECIAL_SUMMON_ATTEMPT**：
    - ON_SPECIAL_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合特召的卡 → spell_speed=2
    - ON_SPECIAL_SUMMON_ATTEMPT: **始终 spell_speed=2**（召唤之际的窗口仅在召唤行为进行中可用，且触发条件含"对方"→天然指定对方回合事件）
+
+4.1 **ON_SYNCHRO_SUMMON / ON_FUSION_SUMMON / ON_XYZ_SUMMON / ON_LINK_SUMMON / ON_RITUAL_SUMMON / ON_PENDULUM_SUMMON（P17修复）**：
+   - ON_SYNCHRO_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合同调召唤的卡（如"紧急同调"）→ spell_speed=2
+   - ON_FUSION_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合融合召唤的卡（如"超融合"）→ spell_speed=2
+   - ON_XYZ_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合超量召唤的卡 → spell_speed=2
+   - ON_LINK_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合链接召唤的卡 → spell_speed=2
+   - ON_RITUAL_SUMMON: 默认 spell_speed=1（仪式召唤始终在己方回合）
+   - ON_PENDULUM_SUMMON: 默认 spell_speed=1（灵摆召唤仅在己方主要阶段）
+   - 均在排除名单中（不适用白名单自动推演），因为这些都是主动操作的结果
    - **"对方"关键词检测规则**（P16修复）：若触发条件文本中含有"对方"（如"对方特殊召唤之际"、"对方怪兽召唤时"等），且该事件天然发生在对方回合（如召唤、攻击宣言、效果发动等对方主动操作），则**直接推演 spell_speed≥2**，无需检查白名单或 D 数据。判定方式：(1) 提取 condition_text 中是否含"对方"；(2) 判断该触发事件是否由对方主动行为引发；(3) 若是 → spell_speed = 2（或3，若文本含"才能发动"且卡为反击陷阱）
 
 | 枚举值 | 中文文本模式 | 说明 |
@@ -176,6 +186,11 @@ Effect {
 | ON_SPECIAL_SUMMON | "特殊召唤成功时/场合" | |
 | ON_PENDULUM_SUMMON | "灵摆召唤成功时/场合" | 灵摆召唤是特殊召唤的子集，但触发概率显著低于普通特召（需凑齐两个刻度+手中有对应等级怪兽）。在 §2.4 触发概率推演中，ON_PENDULUM_SUMMON 的触发概率 = ON_SPECIAL_SUMMON 概率 × 0.35（灵摆召唤的额外门槛）。不适用 spell_speed 白名单自动推演（灵摆召唤仅在己方主要阶段可执行，spell_speed=1） |
 | ON_FLIP_SUMMON | "反转召唤成功时/场合" | |
+| ON_SYNCHRO_SUMMON | "同调召唤成功时/场合" | **同调召唤作为触发条件**（P17修复）：同调召唤是特殊召唤的子集，但触发窗口比泛用特召窄。同调召唤仅在己方主要阶段可执行（除非有"对方回合同调召唤"类效果），需要场上存在调整怪兽+非调整怪兽（等级合计=目标等级），且不消耗通召权。触发概率 = ON_SPECIAL_SUMMON 概率 × 0.40（同调召唤的额外门槛：需调整+非调整同时在场+等级匹配）。spell_speed=1（默认仅在己方回合触发），若 D 中存在可在对方回合同调召唤的卡（如"紧急同调"）→ spell_speed=2。详见 §3.3 时机窗口乘数表 |
+| ON_FUSION_SUMMON | "融合召唤成功时/场合" | **融合召唤作为触发条件**（P17修复）：融合召唤需要融合魔法/效果+素材，触发概率 = ON_SPECIAL_SUMMON 概率 × 0.38（融合的额外门槛：需特定魔法/效果+素材在手/场上）。spell_speed=1（默认仅在己方回合触发） |
+| ON_XYZ_SUMMON | "超量召唤成功时/场合" | **超量召唤作为触发条件**（P17修复）：超量召唤需要同等级怪兽2只以上在场，触发概率 = ON_SPECIAL_SUMMON 概率 × 0.45（超量门槛略低于同调/融合，因不需调整/魔法卡）。spell_speed=1（默认仅在己方回合触发），若 D 中存在可在对方回合超量召唤的卡（如"超量叠光延迟"类效果）→ spell_speed=2 |
+| ON_LINK_SUMMON | "链接召唤成功时/场合" | **链接召唤作为触发条件**（P17修复）：链接召唤需要任意怪兽凑齐LINK值，门槛最低。触发概率 = ON_SPECIAL_SUMMON 概率 × 0.55（链接召唤门槛最低：不需调整/魔法/同等级）。spell_speed=1（默认仅在己方回合触发），若 D 中存在可在对方回合链接召唤的卡（如"I:P伪装舞会莱娜"类效果）→ spell_speed=2 |
+| ON_RITUAL_SUMMON | "仪式召唤成功时/场合" | **仪式召唤作为触发条件**（P17修复）：仪式召唤需要仪式魔法+素材。触发概率 = ON_SPECIAL_SUMMON 概率 × 0.30（仪式召唤额外门槛最高：需特定仪式魔法+凑齐素材等级）。spell_speed=1（默认仅在己方回合触发） |
 | ON_SPECIAL_SUMMON_ATTEMPT | "对方只把怪兽1只特殊召唤之际" / "对方特殊召唤之际" / "怪兽特殊召唤之际" | **召唤之际（召唤无效窗口）**：比 ON_SPECIAL_SUMMON（召唤成功时）更窄的窗口，在召唤行为正在发生但尚未成功时发动。类似于反击陷阱的"发动之际"窗口。timing_window_multiplier = 0.10（极窄窗口，仅次于伤害计算时的 0.15）。默认 spell_speed=2（只能在召唤发生过程中响应，通常发生在对方回合）。详见 §3.3 时机窗口乘数表 |
 | ON_SENT_TO_GY | "被送去墓地时/场合" | 从场上 |
 | ON_DESTROYED | "被破坏时/场合" | 区分战斗破坏和效果破坏 |
@@ -192,7 +207,7 @@ Effect {
 | ON_USED_AS_MATERIAL | "作为素材送去墓地时/场合" | 同调/融合/Link 召唤用 |
 | ON_LEAVE_FIELD | "从场上离开时/场合" | 穷举见 9.1 |
 | ON_ACTIVATION | "发动时/场合" | 该效果本身的发动 |
-| ON_OTHER_CARD_ACTIVATE | "对方/自己把卡/效果发动时/场合" | 默认覆盖全部卡/效果类型。若触发文本含"魔法卡"→ 自动设置 sub_type=SPELL_ONLY；含"陷阱卡"→ sub_type=TRAP_ONLY；含"怪兽效果"→ sub_type=MONSTER_EFFECT_ONLY。sub_type 用于：(1) 窄化 timing_window（见§3.3）；(2) 过滤 TI/TO 匹配（仅匹配对应卡片类型的事件） |
+| ON_OTHER_CARD_ACTIVATE | "对方/自己把卡/效果发动时/场合" | 默认覆盖全部卡/效果类型。若触发文本含"魔法卡"→ 自动设置 sub_type=SPELL_ONLY；含"陷阱卡"→ sub_type=TRAP_ONLY；含"怪兽效果"→ sub_type=MONSTER_EFFECT_ONLY；含"怪兽的效果"→ sub_type=MONSTER_EFFECT_ONLY（日式语序变体）；含"魔法·陷阱卡"→ sub_type=SPELL_TRAP_ONLY；不含上述限定 → sub_type=ALL_CARD_TYPES。sub_type 用于：(1) 窄化 timing_window（见§3.3）：SPELL_ONLY ×0.55，TRAP_ONLY ×0.40，MONSTER_EFFECT_ONLY ×0.85，SPELL_TRAP_ONLY ×0.65，ALL_CARD_TYPES ×1.0；(2) 过滤 TI/TO 匹配（仅匹配对应卡片类型的事件） |
 | ON_ATTACK_DECLARED | "攻击宣言时/场合" | |
 | ON_BATTLE_DAMAGE | "给予战斗伤害时/场合" | |
 | ON_DRAW | "抽卡时/场合" | |
@@ -251,6 +266,10 @@ CompoundTrigger {
 | "被破坏的回合的结束阶段才能发动" | ON_DESTROYED | ON_END_PHASE | SAME_TURN |
 | "被除外的回合的结束阶段才能发动" | ON_BANISHED | ON_END_PHASE | SAME_TURN |
 | "特殊召唤的回合的结束阶段" | ON_SPECIAL_SUMMON | ON_END_PHASE | SAME_TURN |
+| "同调召唤的回合的结束阶段"（P17修复） | ON_SYNCHRO_SUMMON | ON_END_PHASE | SAME_TURN |
+| "融合召唤的回合的结束阶段"（P17修复） | ON_FUSION_SUMMON | ON_END_PHASE | SAME_TURN |
+| "超量召唤的回合的结束阶段"（P17修复） | ON_XYZ_SUMMON | ON_END_PHASE | SAME_TURN |
+| "链接召唤的回合的结束阶段"（P17修复） | ON_LINK_SUMMON | ON_END_PHASE | SAME_TURN |
 | "被送去墓地的下个准备阶段" | ON_SENT_TO_GY | ON_STANDBY_PHASE | NEXT_TURN |
 
 **CompoundTrigger 的触发概率** = primary 的触发概率 × secondary 的窗口存活概率：
@@ -334,6 +353,14 @@ CompoundTrigger {
 #### 2.4.1.7 IGNITION_FROM_HAND / IGNITION_FROM_PENDULUM_ZONE（手发/灵摆区起动）
 
 IGNITION_FROM_HAND：文本含"从手卡特殊召唤"且无"时/场合"触发词和解放/送墓费用。ISD 基值 = 10.0（不占通召权）。
+
+**IGNITION_FROM_HAND 判定鲁棒性增强（P17修复）**：
+触发词"时/场合"的匹配必须排除以下假阳性上下文，防止将事件触发型效果误判为起动效果：
+- "[事件]成功时" → 这是事件触发（如"同调召唤成功时"），不是 IGNITION_FROM_HAND
+- "[事件]时" / "[事件]的场合" → 事件触发词
+- 判定流程：(1) 先检查文本是否含"从手卡特殊召唤"；(2) 检查文本中"特殊召唤"前是否有"可以"（可选）或直接陈述（必发）；(3) 若文本含"可以"且"特殊召唤"前有触发条件模式"[主语]的[事件]成功/召唤/发动时"→ 排除 IGNITION_FROM_HAND，回退到 ON_* 触发条件枚举匹配；(4) 若"从手卡特殊召唤"在文本末尾且不含"时/场合"（但需排除"成功时"）→ IGNITION_FROM_HAND
+- 假阳性示例："自己对同调怪兽的同调召唤成功时，这张卡可以从手卡特殊召唤" → 含"时"触发词 → 判定为 ON_SYNCHRO_SUMMON（非 IGNITION_FROM_HAND）
+
 IGNITION_FROM_PENDULUM_ZONE：灵摆效果文本中含自身特召且无触发词和场上条件，从灵摆区跳到怪兽区。
 
 #### 2.4.1.8 ON_ACTIVATION_CONDITIONAL（魔陷带条件发动）
@@ -382,6 +409,7 @@ SummonMaterialCondition {
 | OPPONENT_MONSTER_EFFECT_ACTIVATION | "对方把怪兽效果发动时/场合" | 仅对方发动**怪兽效果**时触发。触发范围约为 ON_OTHER_CARD_ACTIVATE 的 50~55%，timing_window_multiplier 额外 ×0.85 |
 | OPPONENT_MONSTER_IS_SPECIAL_SUMMONED | "和特殊召唤的怪兽进行战斗" | 战斗触发 + 对手是特召怪兽 |
 | OPPONENT_SS_EXACTLY_ONE | "对方只把怪兽1只" / "只把怪兽1只特殊召唤" | 对手恰好特召1只怪兽时才能触发。当对方用灵摆召唤（一次特召多只）或连串SS时无法响应，极大收窄触发面。timing_window_multiplier 额外 ×0.75（约25%的特殊召唤是复数召唤） |
+| SUMMON_TYPE_FILTER | "同调召唤成功时" / "融合召唤成功时" / "超量召唤成功时" / "链接召唤成功时" / "仪式召唤成功时" | **召唤方式过滤约束**（P17修复）：基础的 ON_SPECIAL_SUMMON 触发被进一步限制为仅特定召唤方式才能触发。此约束将触发窗口从"任意特殊召唤"收窄到"仅指定召唤方式的特殊召唤"，显著降低触发概率。value 取值: SYNCHRO / FUSION / XYZ / LINK / RITUAL / PENDULUM。timing_window_multiplier 额外 × 触发概率比率（见对应 ON_* 枚举的触发概率说明）。若卡片的 trigger_condition 可直接匹配 ON_SYNCHRO_SUMMON 等精确枚举，则不需要此约束；此约束用于回退情况（trigger_condition 匹配为 ON_SPECIAL_SUMMON，但文本实际是"同调召唤成功时"），此时回退的 timing_window 修正为 ON_SPECIAL_SUMMON × 对应召唤方式的比率 |
 | SELF_LP_LOWER | "自己基本分比对方少的场合" | 需LP条件满足才触发 |
 | FIELD_CONDITION | "自己场上有[X]只以上[Y]族怪兽的场合" | 场上条件约束 |
 | NOT_SELF_ACTIVATED | "自己不是因自身效果特殊召唤的场合" | 排除自身触发 |
@@ -448,6 +476,9 @@ patterns = {
     "HARD_OPT_CARDNAME_VARIANT": r"这个卡名的效果在决斗中只能使用1次",
     "HARD_OPT_PER_EFFECT": r"这个卡名的[①②③④⑤](\s*[②③④⑤])*效果1回合各能使用1次",
     "HARD_OPT_PER_EFFECT_VARIANT": r"这个卡名的[①②③④⑤](\s*[②③④⑤])*效果1回合可以各使用1次",
+    "HARD_OPT_PER_EFFECT_VARIANT2": r"这个卡名的[①②③④⑤]的效果1回合各能使用1次",     # 如"这个卡名的①②的效果1回合各能使用1次"
+    "HARD_OPT_PER_EFFECT_VARIANT3": r"这个卡名的[①②③④⑤]的效果1回合只能有1次使用其中任意1个",  # 选发HARD OPT
+    "HARD_OPT_CARDNAME_VARIANT2": r"这个卡名的效果1回合只能有1次使用其中任意1个",          # 全卡选发HARD OPT
     "HARD_OPT_DUEL": r"(决斗中|在决斗中)只能使用1次",
     "SOFT_OPT_PER_EFFECT_VARIANT": r"这个效果1回合只能使用1次",
     "SOFT_OPT_PER_EFFECT_VARIANT_N": r"这个效果1回合只能使用(\d+)次",
@@ -467,6 +498,7 @@ patterns = {
 
 1. **有编号的效果**：匹配 `①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩` 以及 `1.|2.|3.` 等编号。每个编号段 = 一个 Effect。
 2. **无编号效果**：若无任何编号标记，整段文本为单个 Effect（id = -1）。
+   **"不能通常召唤"前导声明的智能分段（P17修复）**：当无编号文本以"这张卡不能通常召唤。"开头时，此句是限制性声明（非效果），应剥离为独立的 SUMMON_RULE 或特殊标记。此句后的效果文本（如"自己对同调怪兽的同调召唤成功时..."）作为独立 Effect 解析。剥离正则：`^这张卡不能通常召唤。` → 提取为 cannot_normal_summon 标记，从 effect_text 中移除该前缀后再进行效果解析。此剥离防止限制性声明被误当作 cost_text / condition_text 的一部分。
 3. **灵摆怪兽**：灵摆效果文本（pendulum_effect）独立解析。怪兽效果文本独立解析。两部分 Effect 列表合并，但 source 标记不同（PENDULUM_ZONE vs MONSTER_ZONE）。
 
 4. **非效果性规则声明的预处理**：在效果分段之前，先剥离以下非效果性文本：
@@ -1748,6 +1780,12 @@ group_quality = min(各scope类型乘数) × 复合惩罚因子
 | 伤害步骤开始时 | 0.25 | 伤害步骤子阶段①，窗口比"伤害计算时"略宽 |
 | 伤害计算时 | 0.15 | 伤害步骤子阶段③，极窄窗口，仅在伤害计算那一瞬间可发动 |
 | 召唤之际（特殊召唤无效窗口） | 0.10 | 仅比伤害计算时略宽，但极窄：仅在召唤行为正在发生但尚未成功时。须在该窗口发动才能无效召唤。用于 ON_SPECIAL_SUMMON_ATTEMPT 触发条件 |
+| 同调召唤成功时 | 0.28 | ON_SPECIAL_SUMMON(0.45) × 同调比率(0.40) × 己方主要阶段主动加成(1.5) = 0.27 → 取0.28。己方主要阶段可主动执行同调召唤，有主动性加成 |
+| 融合召唤成功时 | 0.26 | ON_SPECIAL_SUMMON(0.45) × 融合比率(0.38) × 主动加成(1.5) = 0.2565 → 取0.26 |
+| 超量召唤成功时 | 0.30 | ON_SPECIAL_SUMMON(0.45) × 超量比率(0.45) × 主动加成(1.5) = 0.30375 → 取0.30 |
+| 链接召唤成功时 | 0.37 | ON_SPECIAL_SUMMON(0.45) × 链接比率(0.55) × 主动加成(1.5) = 0.37125 → 取0.37 |
+| 仪式召唤成功时 | 0.20 | ON_SPECIAL_SUMMON(0.45) × 仪式比率(0.30) × 主动加成(1.5) = 0.2025 → 取0.20 |
+| 灵摆召唤成功时 | 0.16 | ON_SPECIAL_SUMMON(0.45) × 灵摆比率(0.35) × 无主动加成(1.0，灵摆召唤需两刻度+对应等级，主动性有限) = 0.1575 → 取0.16。仅己方主要阶段可执行 |
 | 伤害计算后 | 0.20 | 伤害步骤子阶段④ |
 | 伤害步骤结束时 | 0.22 | 伤害步骤子阶段⑤，窗口较窄但比伤害计算时宽 |
 | 仅结束阶段 | 0.5 | |
@@ -2035,6 +2073,56 @@ ISD = base_score + (10 - base_score) × tribute_ease
 
 **特殊召唤怪兽**（文本含"不能通常召唤"/"必须用...才能特殊召唤"）：
 基础 ISD = 3.0，然后根据 D 中是否有满足召唤条件的卡来加分。
+
+**事件触发型特殊召唤 ISD 模型（Event-Driven ISD，P17修复）**：
+对于出场方式依赖游戏事件（而非玩家主动发动或静态场上条件）的怪兽，使用独立的 event_driven_ISD 公式：
+
+```
+ISD_event = base_availability × P(event_occurs) × P(card_survives_until_event) × 10
+```
+
+**各因子定义**：
+
+| 因子 | 默认值 | 说明 |
+|------|-------|------|
+| base_availability | 1.0 | 该卡在手卡的天然可用性（起手5张中至少有1张此卡的概率 ≈ 5/40 = 0.125，但可通过检索提升）。若有检索手段 → +0.3；若有字段检索 → +0.2 |
+| P(event_occurs) | 见下文 | 触发事件在一局游戏中发生的概率 |
+| P(card_survives_until_event) | 0.85 | 卡在手卡存活到事件发生的概率（可能被丢弃/除外/返回卡组等干扰）。若对手有手牌破坏手段 → ×0.7 |
+
+**P(event_occurs) 量化表**（触发事件概率）：
+
+| 触发事件 | P(event_occurs) | 说明 |
+|---------|----------------|------|
+| 同调召唤成功 | 0.40 | D 中有同调能力的卡越多越高。若 D 中同调相关卡 ≥ 5 张 → 0.60 |
+| 融合召唤成功 | 0.35 | 依赖融合魔法/效果在 D 中的密度 |
+| 超量召唤成功 | 0.45 | D 中同等级怪兽密度越高越高 |
+| 链接召唤成功 | 0.55 | 门槛最低，最常见 |
+| 仪式召唤成功 | 0.25 | 门槛最高 |
+| 灵摆召唤成功 | 0.30 | 需两个刻度+手卡有对应等级怪兽 |
+| 通常召唤成功 | 0.90 | 几乎每回合都会发生 |
+| 特殊召唤成功（泛用） | 0.85 | 现代游戏王中极高概率 |
+| 怪兽被破坏 | 0.70 | 一局中通常发生多次 |
+| 卡被送去墓地 | 0.80 | 极高概率 |
+
+**动态 P(event_occurs) 修正**（基于 D 扫描）：
+- 扫描 D 中能制造该事件的卡数量 n_event_producers
+- 若 n_event_producers ≥ 3 → P(event_occurs) = min(1.0, 基础概率 + 0.15)
+- 若 n_event_producers == 0 → P(event_occurs) = 基础概率 × 0.3（该事件在此卡组中极不可能发生，ISD 大幅降低）
+- 若 C 自身能制造该事件（如自身有效果可进行同调召唤）→ P(event_occurs) += 0.1
+
+**示例：同调磁铁头 (ID:50702124)**：
+- 触发事件：自己对同调怪兽的同调召唤成功
+- base_availability = 1.0（起手概率，字段"同调"可被检索 → +0.2 = 1.2）
+- P(event_occurs) = 0.40（同调召唤，若 D 中有 ≥5 张同调相关卡 → 0.60）
+- P(card_survives) = 0.85
+- ISD_event = 1.0 × 0.40 × 0.85 × 10 = 3.4（默认）
+- 若 D 中同调密度高：1.0 × 0.60 × 0.85 × 10 = 5.1
+
+对比：旧版若误判为 IGNITION_FROM_HAND → ISD = 10.0（严重高估）；正确的 ISD ≈ 3.4~5.1
+
+**事件触发型 ISD 与 COND 的交互**：
+- 事件触发型出场的"条件"不在 §4.3 COND 表中重复扣分（避免双重惩罚）
+- 若同一张卡同时有事件触发路径和静态条件路径（如场上条件），取 max(ISD_event, ISD_cond)
 
 **手卡诱发效果（手坑）**：
 不需要上场即可使用 → ISD = 10.0（随时可用）。
@@ -2661,6 +2749,39 @@ if C 在 D 中出现次数 >= 3:
     SEARCH_ACC *= 0.7  # 已经下满，检索的边际价值降低
 ```
 
+
+
+**检索链路可行性拓扑排序（Search Chain Dependency Check，P17修复）**：
+
+SEARCH_ACC 仅检查"D 中是否有能检索 C 的卡"，但不检查检索卡本身的出场条件是否与 C 冲突。当检索链中存在循环依赖时（如检索卡也需要同调召唤成功才能发动检索效果 → C 需要同调召唤成功才能出场 → 两者互相等待），实际检索可达性为 0。
+
+```
+# 检索链路可行性检查
+def check_search_chain_feasibility(C, D):
+    search_chain_valid = True
+    for each searcher in D that can search C:
+        # 检查 searcher 的出场/发动条件是否与 C 冲突
+        if searcher的trigger_condition 需要同调召唤成功 and C的出场条件也需要同调召唤成功:
+            # 循环依赖：两者都需要同调召唤成功，但谁是第一次同调？
+            # 若 D 中无独立于此循环之外的启动件 → 链路失效
+            standalone_starters = [x for x in D if x 能独立进行同调召唤 and x != searcher and x != C]
+            if not standalone_starters:
+                search_chain_valid = False
+                # searcher 对 C 的 SEARCH_ACC 贡献 → 0（循环死锁）
+        
+        # 更通用的检查：searcher 的 ISD 是否依赖于 C 的出场
+        if searcher.ISD < 5.0:  # searcher 本身出场困难
+            # searcher 对 C 的检索价值打折
+            searcher_contribution *= 0.5  # 检索器自身难出 → 检索价值减半
+    
+    return search_chain_valid
+```
+
+**循环依赖的惩罚规则**：
+- 若 D 中存在独立启动件（无需同调召唤即可进行同调召唤的卡）→ SEARCH_ACC 正常（不惩罚）
+- 若 D 中无独立启动件 → 受影响的 SEARCH_ACC 路径的贡献 ×0.0（死锁）
+- 此检查在 D 数据可用时执行；若 D 未知 → 默认无惩罚（保守乐观）
+
 ### 4.3 发动条件限制（COND）
 
 ```
@@ -2696,6 +2817,9 @@ COND = 10 - Σ(条件扣分)
 | "只使用通常怪兽作仪式召唤的这张卡" | -1.5（通常怪兽素材比仪式怪兽素材略容易凑，但仍比无条件窄）|
 | "这张卡在灵摆区存在，[条件]的场合才能发动" | -1.0 + D中N字段怪兽占比×1.5 | 从灵摆区发动的条件式效果：前提是该卡已被放置到灵摆区（消耗一次灵摆放置机会，但本身不占通召权）。扣分低于 FROM_HAND(-1.5) 因为灵摆区放置比手卡存在更容易实现（可从手卡直接放置） |
 | "自己场上有[字段]怪兽存在的场合，这张卡从灵摆区特殊召唤" | -2.0 + D中N字段怪兽占比×2.0 | 灵摆区自跳需场上条件，同 FROM_HAND 的条件规则但来源位置为 PENDULUM_ZONE |
+| "自己对同调怪兽的同调召唤成功时"（事件触发条件，P17修复） | -1.5（基础） + D同调密度修正 | **事件触发型出场条件**：该卡的出场依赖于一次游戏事件的发生（同调召唤成功），而非静态场上条件。扣分 = -1.5 + (1 - P(event_occurs)) × 3.0。P(event_occurs) 由 Event-Driven ISD 模型（§4.1.1）给出。若 D 中同调能力密度高 → 扣分接近 -1.5；若 D 中无同调手段 → 扣分达 -4.5 |
+| "自己对融合/超量/链接/仪式/灵摆召唤成功时"（事件触发条件，P17修复） | -1.5（基础） + D对应召唤方式密度修正 | **通用事件触发型出场条件**：同上述规则，根据具体召唤方式的 P(event_occurs) 做线性修正。融合/同调/超量/链接/仪式/灵摆各召唤方式均有独立的 P(event_occurs) 值（见 Event-Driven ISD 模型概率表） |
+| "对方把怪兽特殊召唤成功时"（对手事件触发，P17修复） | -2.0 + P(对手特召) | **对手事件触发型出场条件**：触发权在对手手中，不确定性更高。扣分更重。P(对手特召) 默认 = 0.7（现代环境中对手高概率会特召） |
 
 **状态触发式发动条件的特殊处理**（4.3.1）：
 
@@ -2911,7 +3035,7 @@ for each X in D (X ≠ C):
 
 | 产出类型（atom） | 匹配触发条件 |
 |-----------------|-------------|
-| SS 召唤了怪兽 | ON_SPECIAL_SUMMON, ON_SUMMON |
+| SS 召唤了怪兽 | ON_SPECIAL_SUMMON, ON_SUMMON。**召唤方式子类型匹配（P17修复）**：若 SS 的召唤方式可确定（如卡的效果执行的是"同调召唤"而非泛用"特殊召唤"），则额外匹配对应的 ON_SYNCHRO_SUMMON / ON_FUSION_SUMMON / ON_XYZ_SUMMON / ON_LINK_SUMMON / ON_RITUAL_SUMMON / ON_PENDULUM_SUMMON 枚举。若 C 的产出是"同调召唤"而 X 的触发条件是 ON_SPECIAL_SUMMON（泛用），匹配成功但应用折扣 ×0.5（因为 X 的实际触发条件可能比泛用特召更窄）；若 X 的触发条件是 ON_SYNCHRO_SUMMON（精确），匹配成功且无折扣 |
 | 将卡送去墓地 | ON_SENT_TO_GY |
 | 破坏了卡 | ON_DESTROYED（被破坏触发）；ON_BATTLE_DESTROYED_OPPONENT_MONSTER（自身战斗破坏对方）。**卡片类型匹配修正（P0修复）**：破坏的是魔法卡/陷阱卡 vs 破坏的是怪兽，需分别匹配：(1) 若 C 破坏的是对方**魔法卡**（如链式参照中的魔法卡），仅在 X 的触发条件覆盖"卡被破坏"（非"怪兽被破坏"）时匹配；(2) 若 X 的触发条件为"自己场上的怪兽被破坏时" → 破坏魔法卡不触发；(3) 若 X 的触发条件为"自己场上的卡被破坏时"→ 破坏魔法卡可触发。为此在 atom_matches_trigger 中增加 `destroyed_card_type` 过滤维度 |
 | 除外了卡 | ON_BANISHED。同 DESTROY 的卡片类型匹配修正：区分"怪兽被除外"vs"卡被除外" |
@@ -3068,6 +3192,7 @@ for each X in D (X ≠ C):
 - 判定：(有 Quick Effect 或 spell_speed ≥ 2 或 陷阱卡) 且 (NEGATE ≥ 1 或 REMOVAL ≥ 1 或 持续锁定效果 或 LOCK ≥ 1)
 - **PASSIVE 型封锁（Floodgate）的 EndBoard 判定**：若 C 有 trigger_condition == PASSIVE 且包含 LOCK 原子，则自动匹配为 EndBoard 角色。role_score 贡献 +0.5 / 每个 LOCK 原子
 - **代破效果（DESTROY_SUBSTITUTE）的 EndBoard 判定**（新增）：若 C 有 DESTROY_SUBSTITUTE 原子 → 视为"软阻抗"（对手需额外消耗1次去除才能清掉此卡）。role_score 附加 +0.5 / 每个 DESTROY_SUBSTITUTE 原子
+- **事件触发型出场卡的 EndBoard 隐性贡献（P17修复）**：若 C 的出场是事件触发型（ON_SYNCHRO_SUMMON / ON_FUSION_SUMMON / ON_XYZ_SUMMON / ON_LINK_SUMMON 等），其出场本身不产生阻抗，但出场后的存在可成为对手需要处理的"场面威胁"。在 D 中存在同调/融合/超量/链接等展开手段时，C 作为后续展开的组件具有隐性威胁值 → role_score 附加 +0.3（弱贡献，因需要先有其他展开动作）
 - **覆盖面评估（Coverage Spectrum，P0修复）**：EndBoard 角色的阻抗覆盖面决定了其作为终端的实际价值。覆盖面过窄（如仅防魔法卡）的终端不应获得与广谱终端同等的 role_score：
   - **覆盖操作类型计数**（counter_coverage）：统计 C 的阻抗能响应哪些对方操作类型
     - 能响应怪兽效果发动 → +1.0（最常见的对方回合交互类型）
@@ -3367,6 +3492,60 @@ for each X in D (X ≠ C):
     trait_synergy += overlap / max(len(D) - 1, 1)
 ```
 
+**能力标签有效性检测（Ability Tag Contradiction Detection，P17修复）**：
+
+当一张卡的能力标签（is_tuner / is_gemini / is_spirit / is_flip / is_toon / is_union）的正常使用前提与该卡的出场条件存在逻辑矛盾时，该能力标签的协同贡献应打折：
+
+```
+ability_tag_contradiction_penalty = 1.0  # 默认无惩罚
+for each ability_tag in [is_tuner, is_gemini, is_spirit, is_flip, ...]:
+    if ability_tag == True:
+        # 检查该能力标签的核心功能是否与出场条件矛盾
+        contradiction_detected = False
+        
+        # 矛盾类型1：Tuner 但无法参与第一次同调
+        if is_tuner and C的出场条件依赖"同调召唤成功":
+            # 该Tuner需要先有一次同调成功才能出场 → 无法担任第一个同调素材
+            # 在依赖同调启动的卡组中，此Tuner的实际协同价值减半
+            contradiction_detected = True
+            penalty_factor = 0.5
+        
+        # 矛盾类型2：Spirit（回合结束回手）但自身出场依赖场上条件
+        if is_spirit and C的出场依赖场上条件:
+            # Spirit 的回合结束回手意味着它在场上只停留1回合，出场成本高的Spirit价值很低
+            contradiction_detected = True
+            penalty_factor = 0.6
+        
+        # 矛盾类型3：二重怪兽但出场条件苛刻
+        if is_gemini and C.ISD < 4.0:
+            # 二重怪兽需要再次通常召唤才能获得效果，出场困难+二次投资=性价比极低
+            contradiction_detected = True
+            penalty_factor = 0.7
+        
+        # 矛盾类型4：同盟怪兽但自身不能通常召唤
+        if is_union and C有"不能通常召唤"约束:
+            # 同盟怪兽核心功能是装备给其他怪兽，但若自身无法通常召唤出场，装备路径受阻
+            contradiction_detected = True
+            penalty_factor = 0.6
+        
+        if contradiction_detected:
+            ability_tag_contradiction_penalty = min(ability_tag_contradiction_penalty, penalty_factor)
+            # 在 trait_synergy 中，将因此能力标签产生的 overlap 贡献打折
+            # 打折前先记录：is_tuner 对 overlap 的贡献（同调兼容 +0.5）→ 打折后 +0.25
+
+# 应用矛盾惩罚
+if ability_tag_contradiction_penalty < 1.0:
+    # 仅对受矛盾影响的能力标签相关协同分打折
+    # 字段/种族/属性/等级协同分不受影响
+    trait_synergy_ability_part = 计算C的能力标签对trait_synergy的贡献部分
+    trait_synergy = trait_synergy_ability_part × ability_tag_contradiction_penalty + (trait_synergy原值 - trait_synergy_ability_part)
+```
+
+**矛盾检测实现细节**：
+- "出场条件依赖同调召唤成功"的判断：检查 C 的效果文本是否同时含"不能通常召唤"和"同调召唤成功时"。若 is_tuner=True 且出场条件为 ON_SYNCHRO_SUMMON 触发 → 矛盾成立
+- "出场依赖场上条件"的判断：C 的 ISD < 5.0（出场困难）→ Spirit 的短续航加剧此问题
+- 此检测不依赖 D 数据（纯卡片自身矛盾），在单卡分析阶段即可完成
+
 ### 5.7 SYN 聚合公式
 
 ```
@@ -3414,6 +3593,17 @@ for each O_j in 对手卡组 O:
                 bypass_value = max(bypass_value, 1.0)  # 代破可挡1次破坏
         elif C 有 DESTROY_SUBSTITUTE 原子 and O_j的干扰不是"破坏"类:
             pass  # 代破不能防御非破坏性去除
+        
+        # === 触发条件本身的 DB 脆弱性（Trigger Condition Disruption，P17修复）===
+        # 对于事件触发型效果，其触发条件本身可能被对手干扰阻断
+        # 例如：同调召唤被"神之通告"无效→"同调召唤成功时"的事件未发生→触发型怪兽无法出场
+        if C 的出场依赖事件触发 and O_j 能无效该事件:
+            # 检查 O_j 是否能阻止触发事件的发生
+            if C的触发条件是 ON_SYNCHRO_SUMMON and O_j 有"无效特殊召唤"或"无效同调召唤":
+                bypass_value = max(bypass_value, 0)  # 触发事件被阻断，无法出场
+                # 若 C 自身能响应阻止（如 spell_speed≥2 且可用于连锁反击陷阱）→ bypass 可能非零
+                if C.trigger_condition 对应的 spell_speed ≥ 3:
+                    bypass_value = max(bypass_value, 1.0)  # 可连锁无效卡
         
         # === Spell Speed 层级压制（陷阱卡 vs 反击陷阱）===
         # 陷阱卡(spell_speed≤2)天然无法自卫对抗反击陷阱(spell_speed=3)
@@ -3576,6 +3766,27 @@ if C.card_type == MONSTER:
     if not has_battle_protection:
         VUL = max(0, VUL - stat_vul_penalty)  # 降低VUL得分（越脆弱得分越低）
 
+# === 触发条件脆弱性（Trigger Condition Vulnerability，P17修复）===
+# 对于依赖事件触发的效果（如"同调召唤成功时从手卡特召"），
+# 该卡在手卡等待触发窗口期间可能被对手干扰（手牌破坏、丢弃、除外等）
+if C 的有效果的 trigger_condition in {ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON, ON_XYZ_SUMMON, ON_LINK_SUMMON, ON_RITUAL_SUMMON, ON_PENDULUM_SUMMON, ON_SPECIAL_SUMMON}:
+    # 在手卡等待触发窗口时被意外消耗的风险
+    hand_wait_vul = 0
+    for each O_j in O where O_j 具有"丢弃对方手卡"/"确认对方手卡并选1张丢弃"/"随机丢弃"等手牌破坏效果:
+        threat_val = O_j 在 O 中的投入数 / deck_size × 5
+        hand_wait_vul += threat_val
+    
+    # 窗口存活概率折扣
+    window_survival = 0.85  # 默认窗口大概率能存活到事件发生
+    if C的触发事件是 ON_RITUAL_SUMMON:  # 仪式召唤窗口最窄
+        window_survival = 0.70
+    elif C的触发事件是 ON_SYNCHRO_SUMMON:
+        window_survival = 0.80
+    
+    # 触发条件脆弱性 = 手牌破坏风险 + 窗口存活折扣
+    trigger_vul_penalty = hand_wait_vul * 1.5 + (1 - window_survival) * 2.0
+    VUL = max(0, VUL - trigger_vul_penalty)
+
 # === 陷阱卡后场存活脆弱性（Trap Backrow Survival Vulnerability）===
 # 陷阱卡在发动前需盖放在场上至少一个回合，此间面临被对方魔陷破坏的风险
 # 此脆弱性仅在 card_type == TRAP 时适用（魔法卡直接从手卡发动，不面临盖放被拆的风险）
@@ -3662,6 +3873,7 @@ raw_cost = 1  # 基础机会成本（1 张卡位）
     + lock_penalty_normalized  # 来自 4.3 的自肃惩罚，归一化到 0~3
     + (0.5 if C.is_one_time_use else 0)  # 一次性使用机会成本
     + trap_retention_cost  # 陷阱卡手卡留存成本（见下）
+    + monster_hand_retention_cost  # 怪兽手卡留存成本（P17修复，见下）
     # === 额外卡组卡位成本（新增）===
     # 额外卡组上限 15 张，每个卡位竞争激烈。主卡组上限 40~60 张（1额外卡位≈2.5主卡位）
     + (0.5 if C.card_type == MONSTER and C.monster_type in {FUSION, SYNCHRO, XYZ, LINK} and C 作为额外卡组怪兽投入 else 0)
@@ -3696,6 +3908,39 @@ if C.card_type == TRAP:
     # 若陷阱卡有"可以从手卡发动"，不留存期，成本归零
     if C 有"可以从手卡发动":
         trap_retention_cost = 0
+```
+
+**monster_hand_retention_cost（怪兽手卡留存成本，P17修复）定义**：
+
+事件触发型怪兽卡在手卡等待触发窗口期间有隐性留存成本——占用一张手卡位置、面临被丢弃/除外/返回卡组的风险、收益延迟。这些成本在旧版中仅对陷阱卡有 trap_retention_cost 概念，但触发型怪兽面临同样的等待风险：
+
+```
+monster_hand_retention_cost = 0
+if C.card_type == MONSTER:
+    # 仅对事件触发型怪兽计入手卡留存成本（起动型怪兽可主动发动，不等事件）
+    for each effect in C.effects:
+        if effect.trigger_condition in {ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON, ON_XYZ_SUMMON,
+                                         ON_LINK_SUMMON, ON_RITUAL_SUMMON, ON_PENDULUM_SUMMON,
+                                         ON_SPECIAL_SUMMON, ON_SUMMON}:
+            # 触发窗口窄的 → 留存期长 → 成本高
+            if effect.trigger_condition in {ON_RITUAL_SUMMON}:
+                monster_hand_retention_cost += 0.50  # 仪式召唤窗口最窄，等待最长
+            elif effect.trigger_condition in {ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON}:
+                monster_hand_retention_cost += 0.35  # 同调/融合窗口较窄
+            elif effect.trigger_condition in {ON_XYZ_SUMMON, ON_PENDULUM_SUMMON}:
+                monster_hand_retention_cost += 0.25  # 超量/灵摆窗口中等
+            elif effect.trigger_condition in {ON_LINK_SUMMON}:
+                monster_hand_retention_cost += 0.15  # 链接召唤窗口较宽
+            elif effect.trigger_condition == ON_SPECIAL_SUMMON:
+                monster_hand_retention_cost += 0.10  # 泛用特召，最容易触发
+            
+            # "时"（WHEN）触发词 → 可能卡时点 → 留存期更长
+            if effect.timing_word == WHEN:
+                monster_hand_retention_cost += 0.10
+    
+    # 若怪兽同时有 IGNITION_FROM_HAND → 可主动出场，留存成本归零
+    if C 有 IGNITION_FROM_HAND or C 有 SS_SELF_FROM_HAND 且该效果非事件触发:
+        monster_hand_retention_cost = 0
 ```
 
 ---
@@ -4828,6 +5073,7 @@ Effect {
 3. **排除名单**（维持 spell_speed=1）：
    `ON_MAIN_PHASE`, `ON_BATTLE_PHASE`, `ON_END_PHASE`, `ON_STANDBY_PHASE`,
    `IGNITION`, `PASSIVE`, `ON_SUMMON`, `ON_PENDULUM_SUMMON`,
+   `ON_SYNCHRO_SUMMON`, `ON_FUSION_SUMMON`, `ON_XYZ_SUMMON`, `ON_LINK_SUMMON`, `ON_RITUAL_SUMMON`,
    `CONDITIONAL_IGNITION_FROM_*`, `IGNITION_FROM_HAND`, `IGNITION_FROM_PENDULUM_ZONE`
 
 3.1 **ON_BATTLE_DESTROYED_OPPONENT_MONSTER 特殊处理**：
@@ -4839,6 +5085,15 @@ Effect {
 4. **ON_SPECIAL_SUMMON / ON_SPECIAL_SUMMON_ATTEMPT**：
    - ON_SPECIAL_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合特召的卡 → spell_speed=2
    - ON_SPECIAL_SUMMON_ATTEMPT: **始终 spell_speed=2**（召唤之际的窗口仅在召唤行为进行中可用，且触发条件含"对方"→天然指定对方回合事件）
+
+4.1 **ON_SYNCHRO_SUMMON / ON_FUSION_SUMMON / ON_XYZ_SUMMON / ON_LINK_SUMMON / ON_RITUAL_SUMMON / ON_PENDULUM_SUMMON（P17修复）**：
+   - ON_SYNCHRO_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合同调召唤的卡（如"紧急同调"）→ spell_speed=2
+   - ON_FUSION_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合融合召唤的卡（如"超融合"）→ spell_speed=2
+   - ON_XYZ_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合超量召唤的卡 → spell_speed=2
+   - ON_LINK_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合链接召唤的卡 → spell_speed=2
+   - ON_RITUAL_SUMMON: 默认 spell_speed=1（仪式召唤始终在己方回合）
+   - ON_PENDULUM_SUMMON: 默认 spell_speed=1（灵摆召唤仅在己方主要阶段）
+   - 均在排除名单中（不适用白名单自动推演），因为这些都是主动操作的结果
    - **"对方"关键词检测规则**（P16修复）：若触发条件文本中含有"对方"（如"对方特殊召唤之际"、"对方怪兽召唤时"等），且该事件天然发生在对方回合（如召唤、攻击宣言、效果发动等对方主动操作），则**直接推演 spell_speed≥2**，无需检查白名单或 D 数据。判定方式：(1) 提取 condition_text 中是否含"对方"；(2) 判断该触发事件是否由对方主动行为引发；(3) 若是 → spell_speed = 2（或3，若文本含"才能发动"且卡为反击陷阱）
 
 | 枚举值 | 中文文本模式 | 说明 |
@@ -4848,6 +5103,11 @@ Effect {
 | ON_SPECIAL_SUMMON | "特殊召唤成功时/场合" | |
 | ON_PENDULUM_SUMMON | "灵摆召唤成功时/场合" | 灵摆召唤是特殊召唤的子集，但触发概率显著低于普通特召（需凑齐两个刻度+手中有对应等级怪兽）。在 §2.4 触发概率推演中，ON_PENDULUM_SUMMON 的触发概率 = ON_SPECIAL_SUMMON 概率 × 0.35（灵摆召唤的额外门槛）。不适用 spell_speed 白名单自动推演（灵摆召唤仅在己方主要阶段可执行，spell_speed=1） |
 | ON_FLIP_SUMMON | "反转召唤成功时/场合" | |
+| ON_SYNCHRO_SUMMON | "同调召唤成功时/场合" | **同调召唤作为触发条件**（P17修复）：同调召唤是特殊召唤的子集，但触发窗口比泛用特召窄。同调召唤仅在己方主要阶段可执行（除非有"对方回合同调召唤"类效果），需要场上存在调整怪兽+非调整怪兽（等级合计=目标等级），且不消耗通召权。触发概率 = ON_SPECIAL_SUMMON 概率 × 0.40（同调召唤的额外门槛：需调整+非调整同时在场+等级匹配）。spell_speed=1（默认仅在己方回合触发），若 D 中存在可在对方回合同调召唤的卡（如"紧急同调"）→ spell_speed=2。详见 §3.3 时机窗口乘数表 |
+| ON_FUSION_SUMMON | "融合召唤成功时/场合" | **融合召唤作为触发条件**（P17修复）：融合召唤需要融合魔法/效果+素材，触发概率 = ON_SPECIAL_SUMMON 概率 × 0.38（融合的额外门槛：需特定魔法/效果+素材在手/场上）。spell_speed=1（默认仅在己方回合触发） |
+| ON_XYZ_SUMMON | "超量召唤成功时/场合" | **超量召唤作为触发条件**（P17修复）：超量召唤需要同等级怪兽2只以上在场，触发概率 = ON_SPECIAL_SUMMON 概率 × 0.45（超量门槛略低于同调/融合，因不需调整/魔法卡）。spell_speed=1（默认仅在己方回合触发），若 D 中存在可在对方回合超量召唤的卡（如"超量叠光延迟"类效果）→ spell_speed=2 |
+| ON_LINK_SUMMON | "链接召唤成功时/场合" | **链接召唤作为触发条件**（P17修复）：链接召唤需要任意怪兽凑齐LINK值，门槛最低。触发概率 = ON_SPECIAL_SUMMON 概率 × 0.55（链接召唤门槛最低：不需调整/魔法/同等级）。spell_speed=1（默认仅在己方回合触发），若 D 中存在可在对方回合链接召唤的卡（如"I:P伪装舞会莱娜"类效果）→ spell_speed=2 |
+| ON_RITUAL_SUMMON | "仪式召唤成功时/场合" | **仪式召唤作为触发条件**（P17修复）：仪式召唤需要仪式魔法+素材。触发概率 = ON_SPECIAL_SUMMON 概率 × 0.30（仪式召唤额外门槛最高：需特定仪式魔法+凑齐素材等级）。spell_speed=1（默认仅在己方回合触发） |
 | ON_SPECIAL_SUMMON_ATTEMPT | "对方只把怪兽1只特殊召唤之际" / "对方特殊召唤之际" / "怪兽特殊召唤之际" | **召唤之际（召唤无效窗口）**：比 ON_SPECIAL_SUMMON（召唤成功时）更窄的窗口，在召唤行为正在发生但尚未成功时发动。类似于反击陷阱的"发动之际"窗口。timing_window_multiplier = 0.10（极窄窗口，仅次于伤害计算时的 0.15）。默认 spell_speed=2（只能在召唤发生过程中响应，通常发生在对方回合）。详见 §3.3 时机窗口乘数表 |
 | ON_SENT_TO_GY | "被送去墓地时/场合" | 从场上 |
 | ON_DESTROYED | "被破坏时/场合" | 区分战斗破坏和效果破坏 |
@@ -4864,7 +5124,7 @@ Effect {
 | ON_USED_AS_MATERIAL | "作为素材送去墓地时/场合" | 同调/融合/Link 召唤用 |
 | ON_LEAVE_FIELD | "从场上离开时/场合" | 穷举见 9.1 |
 | ON_ACTIVATION | "发动时/场合" | 该效果本身的发动 |
-| ON_OTHER_CARD_ACTIVATE | "对方/自己把卡/效果发动时/场合" | 默认覆盖全部卡/效果类型。若触发文本含"魔法卡"→ 自动设置 sub_type=SPELL_ONLY；含"陷阱卡"→ sub_type=TRAP_ONLY；含"怪兽效果"→ sub_type=MONSTER_EFFECT_ONLY。sub_type 用于：(1) 窄化 timing_window（见§3.3）；(2) 过滤 TI/TO 匹配（仅匹配对应卡片类型的事件） |
+| ON_OTHER_CARD_ACTIVATE | "对方/自己把卡/效果发动时/场合" | 默认覆盖全部卡/效果类型。若触发文本含"魔法卡"→ 自动设置 sub_type=SPELL_ONLY；含"陷阱卡"→ sub_type=TRAP_ONLY；含"怪兽效果"→ sub_type=MONSTER_EFFECT_ONLY；含"怪兽的效果"→ sub_type=MONSTER_EFFECT_ONLY（日式语序变体）；含"魔法·陷阱卡"→ sub_type=SPELL_TRAP_ONLY；不含上述限定 → sub_type=ALL_CARD_TYPES。sub_type 用于：(1) 窄化 timing_window（见§3.3）：SPELL_ONLY ×0.55，TRAP_ONLY ×0.40，MONSTER_EFFECT_ONLY ×0.85，SPELL_TRAP_ONLY ×0.65，ALL_CARD_TYPES ×1.0；(2) 过滤 TI/TO 匹配（仅匹配对应卡片类型的事件） |
 | ON_ATTACK_DECLARED | "攻击宣言时/场合" | |
 | ON_BATTLE_DAMAGE | "给予战斗伤害时/场合" | |
 | ON_DRAW | "抽卡时/场合" | |
@@ -4923,6 +5183,10 @@ CompoundTrigger {
 | "被破坏的回合的结束阶段才能发动" | ON_DESTROYED | ON_END_PHASE | SAME_TURN |
 | "被除外的回合的结束阶段才能发动" | ON_BANISHED | ON_END_PHASE | SAME_TURN |
 | "特殊召唤的回合的结束阶段" | ON_SPECIAL_SUMMON | ON_END_PHASE | SAME_TURN |
+| "同调召唤的回合的结束阶段"（P17修复） | ON_SYNCHRO_SUMMON | ON_END_PHASE | SAME_TURN |
+| "融合召唤的回合的结束阶段"（P17修复） | ON_FUSION_SUMMON | ON_END_PHASE | SAME_TURN |
+| "超量召唤的回合的结束阶段"（P17修复） | ON_XYZ_SUMMON | ON_END_PHASE | SAME_TURN |
+| "链接召唤的回合的结束阶段"（P17修复） | ON_LINK_SUMMON | ON_END_PHASE | SAME_TURN |
 | "被送去墓地的下个准备阶段" | ON_SENT_TO_GY | ON_STANDBY_PHASE | NEXT_TURN |
 
 **CompoundTrigger 的触发概率** = primary 的触发概率 × secondary 的窗口存活概率：
@@ -5006,6 +5270,14 @@ CompoundTrigger {
 #### 2.4.1.7 IGNITION_FROM_HAND / IGNITION_FROM_PENDULUM_ZONE（手发/灵摆区起动）
 
 IGNITION_FROM_HAND：文本含"从手卡特殊召唤"且无"时/场合"触发词和解放/送墓费用。ISD 基值 = 10.0（不占通召权）。
+
+**IGNITION_FROM_HAND 判定鲁棒性增强（P17修复）**：
+触发词"时/场合"的匹配必须排除以下假阳性上下文，防止将事件触发型效果误判为起动效果：
+- "[事件]成功时" → 这是事件触发（如"同调召唤成功时"），不是 IGNITION_FROM_HAND
+- "[事件]时" / "[事件]的场合" → 事件触发词
+- 判定流程：(1) 先检查文本是否含"从手卡特殊召唤"；(2) 检查文本中"特殊召唤"前是否有"可以"（可选）或直接陈述（必发）；(3) 若文本含"可以"且"特殊召唤"前有触发条件模式"[主语]的[事件]成功/召唤/发动时"→ 排除 IGNITION_FROM_HAND，回退到 ON_* 触发条件枚举匹配；(4) 若"从手卡特殊召唤"在文本末尾且不含"时/场合"（但需排除"成功时"）→ IGNITION_FROM_HAND
+- 假阳性示例："自己对同调怪兽的同调召唤成功时，这张卡可以从手卡特殊召唤" → 含"时"触发词 → 判定为 ON_SYNCHRO_SUMMON（非 IGNITION_FROM_HAND）
+
 IGNITION_FROM_PENDULUM_ZONE：灵摆效果文本中含自身特召且无触发词和场上条件，从灵摆区跳到怪兽区。
 
 #### 2.4.1.8 ON_ACTIVATION_CONDITIONAL（魔陷带条件发动）
@@ -5054,6 +5326,7 @@ SummonMaterialCondition {
 | OPPONENT_MONSTER_EFFECT_ACTIVATION | "对方把怪兽效果发动时/场合" | 仅对方发动**怪兽效果**时触发。触发范围约为 ON_OTHER_CARD_ACTIVATE 的 50~55%，timing_window_multiplier 额外 ×0.85 |
 | OPPONENT_MONSTER_IS_SPECIAL_SUMMONED | "和特殊召唤的怪兽进行战斗" | 战斗触发 + 对手是特召怪兽 |
 | OPPONENT_SS_EXACTLY_ONE | "对方只把怪兽1只" / "只把怪兽1只特殊召唤" | 对手恰好特召1只怪兽时才能触发。当对方用灵摆召唤（一次特召多只）或连串SS时无法响应，极大收窄触发面。timing_window_multiplier 额外 ×0.75（约25%的特殊召唤是复数召唤） |
+| SUMMON_TYPE_FILTER | "同调召唤成功时" / "融合召唤成功时" / "超量召唤成功时" / "链接召唤成功时" / "仪式召唤成功时" | **召唤方式过滤约束**（P17修复）：基础的 ON_SPECIAL_SUMMON 触发被进一步限制为仅特定召唤方式才能触发。此约束将触发窗口从"任意特殊召唤"收窄到"仅指定召唤方式的特殊召唤"，显著降低触发概率。value 取值: SYNCHRO / FUSION / XYZ / LINK / RITUAL / PENDULUM。timing_window_multiplier 额外 × 触发概率比率（见对应 ON_* 枚举的触发概率说明）。若卡片的 trigger_condition 可直接匹配 ON_SYNCHRO_SUMMON 等精确枚举，则不需要此约束；此约束用于回退情况（trigger_condition 匹配为 ON_SPECIAL_SUMMON，但文本实际是"同调召唤成功时"），此时回退的 timing_window 修正为 ON_SPECIAL_SUMMON × 对应召唤方式的比率 |
 | SELF_LP_LOWER | "自己基本分比对方少的场合" | 需LP条件满足才触发 |
 | FIELD_CONDITION | "自己场上有[X]只以上[Y]族怪兽的场合" | 场上条件约束 |
 | NOT_SELF_ACTIVATED | "自己不是因自身效果特殊召唤的场合" | 排除自身触发 |
@@ -5120,6 +5393,9 @@ patterns = {
     "HARD_OPT_CARDNAME_VARIANT": r"这个卡名的效果在决斗中只能使用1次",
     "HARD_OPT_PER_EFFECT": r"这个卡名的[①②③④⑤](\s*[②③④⑤])*效果1回合各能使用1次",
     "HARD_OPT_PER_EFFECT_VARIANT": r"这个卡名的[①②③④⑤](\s*[②③④⑤])*效果1回合可以各使用1次",
+    "HARD_OPT_PER_EFFECT_VARIANT2": r"这个卡名的[①②③④⑤]的效果1回合各能使用1次",     # 如"这个卡名的①②的效果1回合各能使用1次"
+    "HARD_OPT_PER_EFFECT_VARIANT3": r"这个卡名的[①②③④⑤]的效果1回合只能有1次使用其中任意1个",  # 选发HARD OPT
+    "HARD_OPT_CARDNAME_VARIANT2": r"这个卡名的效果1回合只能有1次使用其中任意1个",          # 全卡选发HARD OPT
     "HARD_OPT_DUEL": r"(决斗中|在决斗中)只能使用1次",
     "SOFT_OPT_PER_EFFECT_VARIANT": r"这个效果1回合只能使用1次",
     "SOFT_OPT_PER_EFFECT_VARIANT_N": r"这个效果1回合只能使用(\d+)次",
@@ -5139,6 +5415,7 @@ patterns = {
 
 1. **有编号的效果**：匹配 `①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩` 以及 `1.|2.|3.` 等编号。每个编号段 = 一个 Effect。
 2. **无编号效果**：若无任何编号标记，整段文本为单个 Effect（id = -1）。
+   **"不能通常召唤"前导声明的智能分段（P17修复）**：当无编号文本以"这张卡不能通常召唤。"开头时，此句是限制性声明（非效果），应剥离为独立的 SUMMON_RULE 或特殊标记。此句后的效果文本（如"自己对同调怪兽的同调召唤成功时..."）作为独立 Effect 解析。剥离正则：`^这张卡不能通常召唤。` → 提取为 cannot_normal_summon 标记，从 effect_text 中移除该前缀后再进行效果解析。此剥离防止限制性声明被误当作 cost_text / condition_text 的一部分。
 3. **灵摆怪兽**：灵摆效果文本（pendulum_effect）独立解析。怪兽效果文本独立解析。两部分 Effect 列表合并，但 source 标记不同（PENDULUM_ZONE vs MONSTER_ZONE）。
 
 4. **非效果性规则声明的预处理**：在效果分段之前，先剥离以下非效果性文本：
@@ -6420,6 +6697,12 @@ group_quality = min(各scope类型乘数) × 复合惩罚因子
 | 伤害步骤开始时 | 0.25 | 伤害步骤子阶段①，窗口比"伤害计算时"略宽 |
 | 伤害计算时 | 0.15 | 伤害步骤子阶段③，极窄窗口，仅在伤害计算那一瞬间可发动 |
 | 召唤之际（特殊召唤无效窗口） | 0.10 | 仅比伤害计算时略宽，但极窄：仅在召唤行为正在发生但尚未成功时。须在该窗口发动才能无效召唤。用于 ON_SPECIAL_SUMMON_ATTEMPT 触发条件 |
+| 同调召唤成功时 | 0.28 | ON_SPECIAL_SUMMON(0.45) × 同调比率(0.40) × 己方主要阶段主动加成(1.5) = 0.27 → 取0.28。己方主要阶段可主动执行同调召唤，有主动性加成 |
+| 融合召唤成功时 | 0.26 | ON_SPECIAL_SUMMON(0.45) × 融合比率(0.38) × 主动加成(1.5) = 0.2565 → 取0.26 |
+| 超量召唤成功时 | 0.30 | ON_SPECIAL_SUMMON(0.45) × 超量比率(0.45) × 主动加成(1.5) = 0.30375 → 取0.30 |
+| 链接召唤成功时 | 0.37 | ON_SPECIAL_SUMMON(0.45) × 链接比率(0.55) × 主动加成(1.5) = 0.37125 → 取0.37 |
+| 仪式召唤成功时 | 0.20 | ON_SPECIAL_SUMMON(0.45) × 仪式比率(0.30) × 主动加成(1.5) = 0.2025 → 取0.20 |
+| 灵摆召唤成功时 | 0.16 | ON_SPECIAL_SUMMON(0.45) × 灵摆比率(0.35) × 无主动加成(1.0，灵摆召唤需两刻度+对应等级，主动性有限) = 0.1575 → 取0.16。仅己方主要阶段可执行 |
 | 伤害计算后 | 0.20 | 伤害步骤子阶段④ |
 | 伤害步骤结束时 | 0.22 | 伤害步骤子阶段⑤，窗口较窄但比伤害计算时宽 |
 | 仅结束阶段 | 0.5 | |
@@ -6707,6 +6990,56 @@ ISD = base_score + (10 - base_score) × tribute_ease
 
 **特殊召唤怪兽**（文本含"不能通常召唤"/"必须用...才能特殊召唤"）：
 基础 ISD = 3.0，然后根据 D 中是否有满足召唤条件的卡来加分。
+
+**事件触发型特殊召唤 ISD 模型（Event-Driven ISD，P17修复）**：
+对于出场方式依赖游戏事件（而非玩家主动发动或静态场上条件）的怪兽，使用独立的 event_driven_ISD 公式：
+
+```
+ISD_event = base_availability × P(event_occurs) × P(card_survives_until_event) × 10
+```
+
+**各因子定义**：
+
+| 因子 | 默认值 | 说明 |
+|------|-------|------|
+| base_availability | 1.0 | 该卡在手卡的天然可用性（起手5张中至少有1张此卡的概率 ≈ 5/40 = 0.125，但可通过检索提升）。若有检索手段 → +0.3；若有字段检索 → +0.2 |
+| P(event_occurs) | 见下文 | 触发事件在一局游戏中发生的概率 |
+| P(card_survives_until_event) | 0.85 | 卡在手卡存活到事件发生的概率（可能被丢弃/除外/返回卡组等干扰）。若对手有手牌破坏手段 → ×0.7 |
+
+**P(event_occurs) 量化表**（触发事件概率）：
+
+| 触发事件 | P(event_occurs) | 说明 |
+|---------|----------------|------|
+| 同调召唤成功 | 0.40 | D 中有同调能力的卡越多越高。若 D 中同调相关卡 ≥ 5 张 → 0.60 |
+| 融合召唤成功 | 0.35 | 依赖融合魔法/效果在 D 中的密度 |
+| 超量召唤成功 | 0.45 | D 中同等级怪兽密度越高越高 |
+| 链接召唤成功 | 0.55 | 门槛最低，最常见 |
+| 仪式召唤成功 | 0.25 | 门槛最高 |
+| 灵摆召唤成功 | 0.30 | 需两个刻度+手卡有对应等级怪兽 |
+| 通常召唤成功 | 0.90 | 几乎每回合都会发生 |
+| 特殊召唤成功（泛用） | 0.85 | 现代游戏王中极高概率 |
+| 怪兽被破坏 | 0.70 | 一局中通常发生多次 |
+| 卡被送去墓地 | 0.80 | 极高概率 |
+
+**动态 P(event_occurs) 修正**（基于 D 扫描）：
+- 扫描 D 中能制造该事件的卡数量 n_event_producers
+- 若 n_event_producers ≥ 3 → P(event_occurs) = min(1.0, 基础概率 + 0.15)
+- 若 n_event_producers == 0 → P(event_occurs) = 基础概率 × 0.3（该事件在此卡组中极不可能发生，ISD 大幅降低）
+- 若 C 自身能制造该事件（如自身有效果可进行同调召唤）→ P(event_occurs) += 0.1
+
+**示例：同调磁铁头 (ID:50702124)**：
+- 触发事件：自己对同调怪兽的同调召唤成功
+- base_availability = 1.0（起手概率，字段"同调"可被检索 → +0.2 = 1.2）
+- P(event_occurs) = 0.40（同调召唤，若 D 中有 ≥5 张同调相关卡 → 0.60）
+- P(card_survives) = 0.85
+- ISD_event = 1.0 × 0.40 × 0.85 × 10 = 3.4（默认）
+- 若 D 中同调密度高：1.0 × 0.60 × 0.85 × 10 = 5.1
+
+对比：旧版若误判为 IGNITION_FROM_HAND → ISD = 10.0（严重高估）；正确的 ISD ≈ 3.4~5.1
+
+**事件触发型 ISD 与 COND 的交互**：
+- 事件触发型出场的"条件"不在 §4.3 COND 表中重复扣分（避免双重惩罚）
+- 若同一张卡同时有事件触发路径和静态条件路径（如场上条件），取 max(ISD_event, ISD_cond)
 
 **手卡诱发效果（手坑）**：
 不需要上场即可使用 → ISD = 10.0（随时可用）。
@@ -7368,6 +7701,9 @@ COND = 10 - Σ(条件扣分)
 | "只使用通常怪兽作仪式召唤的这张卡" | -1.5（通常怪兽素材比仪式怪兽素材略容易凑，但仍比无条件窄）|
 | "这张卡在灵摆区存在，[条件]的场合才能发动" | -1.0 + D中N字段怪兽占比×1.5 | 从灵摆区发动的条件式效果：前提是该卡已被放置到灵摆区（消耗一次灵摆放置机会，但本身不占通召权）。扣分低于 FROM_HAND(-1.5) 因为灵摆区放置比手卡存在更容易实现（可从手卡直接放置） |
 | "自己场上有[字段]怪兽存在的场合，这张卡从灵摆区特殊召唤" | -2.0 + D中N字段怪兽占比×2.0 | 灵摆区自跳需场上条件，同 FROM_HAND 的条件规则但来源位置为 PENDULUM_ZONE |
+| "自己对同调怪兽的同调召唤成功时"（事件触发条件，P17修复） | -1.5（基础） + D同调密度修正 | **事件触发型出场条件**：该卡的出场依赖于一次游戏事件的发生（同调召唤成功），而非静态场上条件。扣分 = -1.5 + (1 - P(event_occurs)) × 3.0。P(event_occurs) 由 Event-Driven ISD 模型（§4.1.1）给出。若 D 中同调能力密度高 → 扣分接近 -1.5；若 D 中无同调手段 → 扣分达 -4.5 |
+| "自己对融合/超量/链接/仪式/灵摆召唤成功时"（事件触发条件，P17修复） | -1.5（基础） + D对应召唤方式密度修正 | **通用事件触发型出场条件**：同上述规则，根据具体召唤方式的 P(event_occurs) 做线性修正。融合/同调/超量/链接/仪式/灵摆各召唤方式均有独立的 P(event_occurs) 值（见 Event-Driven ISD 模型概率表） |
+| "对方把怪兽特殊召唤成功时"（对手事件触发，P17修复） | -2.0 + P(对手特召) | **对手事件触发型出场条件**：触发权在对手手中，不确定性更高。扣分更重。P(对手特召) 默认 = 0.7（现代环境中对手高概率会特召） |
 
 **状态触发式发动条件的特殊处理**（4.3.1）：
 
@@ -7583,7 +7919,7 @@ for each X in D (X ≠ C):
 
 | 产出类型（atom） | 匹配触发条件 |
 |-----------------|-------------|
-| SS 召唤了怪兽 | ON_SPECIAL_SUMMON, ON_SUMMON |
+| SS 召唤了怪兽 | ON_SPECIAL_SUMMON, ON_SUMMON。**召唤方式子类型匹配（P17修复）**：若 SS 的召唤方式可确定（如卡的效果执行的是"同调召唤"而非泛用"特殊召唤"），则额外匹配对应的 ON_SYNCHRO_SUMMON / ON_FUSION_SUMMON / ON_XYZ_SUMMON / ON_LINK_SUMMON / ON_RITUAL_SUMMON / ON_PENDULUM_SUMMON 枚举。若 C 的产出是"同调召唤"而 X 的触发条件是 ON_SPECIAL_SUMMON（泛用），匹配成功但应用折扣 ×0.5（因为 X 的实际触发条件可能比泛用特召更窄）；若 X 的触发条件是 ON_SYNCHRO_SUMMON（精确），匹配成功且无折扣 |
 | 将卡送去墓地 | ON_SENT_TO_GY |
 | 破坏了卡 | ON_DESTROYED（被破坏触发）；ON_BATTLE_DESTROYED_OPPONENT_MONSTER（自身战斗破坏对方）。**卡片类型匹配修正（P0修复）**：破坏的是魔法卡/陷阱卡 vs 破坏的是怪兽，需分别匹配：(1) 若 C 破坏的是对方**魔法卡**（如链式参照中的魔法卡），仅在 X 的触发条件覆盖"卡被破坏"（非"怪兽被破坏"）时匹配；(2) 若 X 的触发条件为"自己场上的怪兽被破坏时" → 破坏魔法卡不触发；(3) 若 X 的触发条件为"自己场上的卡被破坏时"→ 破坏魔法卡可触发。为此在 atom_matches_trigger 中增加 `destroyed_card_type` 过滤维度 |
 | 除外了卡 | ON_BANISHED。同 DESTROY 的卡片类型匹配修正：区分"怪兽被除外"vs"卡被除外" |
@@ -7740,6 +8076,7 @@ for each X in D (X ≠ C):
 - 判定：(有 Quick Effect 或 spell_speed ≥ 2 或 陷阱卡) 且 (NEGATE ≥ 1 或 REMOVAL ≥ 1 或 持续锁定效果 或 LOCK ≥ 1)
 - **PASSIVE 型封锁（Floodgate）的 EndBoard 判定**：若 C 有 trigger_condition == PASSIVE 且包含 LOCK 原子，则自动匹配为 EndBoard 角色。role_score 贡献 +0.5 / 每个 LOCK 原子
 - **代破效果（DESTROY_SUBSTITUTE）的 EndBoard 判定**（新增）：若 C 有 DESTROY_SUBSTITUTE 原子 → 视为"软阻抗"（对手需额外消耗1次去除才能清掉此卡）。role_score 附加 +0.5 / 每个 DESTROY_SUBSTITUTE 原子
+- **事件触发型出场卡的 EndBoard 隐性贡献（P17修复）**：若 C 的出场是事件触发型（ON_SYNCHRO_SUMMON / ON_FUSION_SUMMON / ON_XYZ_SUMMON / ON_LINK_SUMMON 等），其出场本身不产生阻抗，但出场后的存在可成为对手需要处理的"场面威胁"。在 D 中存在同调/融合/超量/链接等展开手段时，C 作为后续展开的组件具有隐性威胁值 → role_score 附加 +0.3（弱贡献，因需要先有其他展开动作）
 - **覆盖面评估（Coverage Spectrum，P0修复）**：EndBoard 角色的阻抗覆盖面决定了其作为终端的实际价值。覆盖面过窄（如仅防魔法卡）的终端不应获得与广谱终端同等的 role_score：
   - **覆盖操作类型计数**（counter_coverage）：统计 C 的阻抗能响应哪些对方操作类型
     - 能响应怪兽效果发动 → +1.0（最常见的对方回合交互类型）
@@ -8039,6 +8376,60 @@ for each X in D (X ≠ C):
     trait_synergy += overlap / max(len(D) - 1, 1)
 ```
 
+**能力标签有效性检测（Ability Tag Contradiction Detection，P17修复）**：
+
+当一张卡的能力标签（is_tuner / is_gemini / is_spirit / is_flip / is_toon / is_union）的正常使用前提与该卡的出场条件存在逻辑矛盾时，该能力标签的协同贡献应打折：
+
+```
+ability_tag_contradiction_penalty = 1.0  # 默认无惩罚
+for each ability_tag in [is_tuner, is_gemini, is_spirit, is_flip, ...]:
+    if ability_tag == True:
+        # 检查该能力标签的核心功能是否与出场条件矛盾
+        contradiction_detected = False
+        
+        # 矛盾类型1：Tuner 但无法参与第一次同调
+        if is_tuner and C的出场条件依赖"同调召唤成功":
+            # 该Tuner需要先有一次同调成功才能出场 → 无法担任第一个同调素材
+            # 在依赖同调启动的卡组中，此Tuner的实际协同价值减半
+            contradiction_detected = True
+            penalty_factor = 0.5
+        
+        # 矛盾类型2：Spirit（回合结束回手）但自身出场依赖场上条件
+        if is_spirit and C的出场依赖场上条件:
+            # Spirit 的回合结束回手意味着它在场上只停留1回合，出场成本高的Spirit价值很低
+            contradiction_detected = True
+            penalty_factor = 0.6
+        
+        # 矛盾类型3：二重怪兽但出场条件苛刻
+        if is_gemini and C.ISD < 4.0:
+            # 二重怪兽需要再次通常召唤才能获得效果，出场困难+二次投资=性价比极低
+            contradiction_detected = True
+            penalty_factor = 0.7
+        
+        # 矛盾类型4：同盟怪兽但自身不能通常召唤
+        if is_union and C有"不能通常召唤"约束:
+            # 同盟怪兽核心功能是装备给其他怪兽，但若自身无法通常召唤出场，装备路径受阻
+            contradiction_detected = True
+            penalty_factor = 0.6
+        
+        if contradiction_detected:
+            ability_tag_contradiction_penalty = min(ability_tag_contradiction_penalty, penalty_factor)
+            # 在 trait_synergy 中，将因此能力标签产生的 overlap 贡献打折
+            # 打折前先记录：is_tuner 对 overlap 的贡献（同调兼容 +0.5）→ 打折后 +0.25
+
+# 应用矛盾惩罚
+if ability_tag_contradiction_penalty < 1.0:
+    # 仅对受矛盾影响的能力标签相关协同分打折
+    # 字段/种族/属性/等级协同分不受影响
+    trait_synergy_ability_part = 计算C的能力标签对trait_synergy的贡献部分
+    trait_synergy = trait_synergy_ability_part × ability_tag_contradiction_penalty + (trait_synergy原值 - trait_synergy_ability_part)
+```
+
+**矛盾检测实现细节**：
+- "出场条件依赖同调召唤成功"的判断：检查 C 的效果文本是否同时含"不能通常召唤"和"同调召唤成功时"。若 is_tuner=True 且出场条件为 ON_SYNCHRO_SUMMON 触发 → 矛盾成立
+- "出场依赖场上条件"的判断：C 的 ISD < 5.0（出场困难）→ Spirit 的短续航加剧此问题
+- 此检测不依赖 D 数据（纯卡片自身矛盾），在单卡分析阶段即可完成
+
 ### 5.7 SYN 聚合公式
 
 ```
@@ -8086,6 +8477,17 @@ for each O_j in 对手卡组 O:
                 bypass_value = max(bypass_value, 1.0)  # 代破可挡1次破坏
         elif C 有 DESTROY_SUBSTITUTE 原子 and O_j的干扰不是"破坏"类:
             pass  # 代破不能防御非破坏性去除
+        
+        # === 触发条件本身的 DB 脆弱性（Trigger Condition Disruption，P17修复）===
+        # 对于事件触发型效果，其触发条件本身可能被对手干扰阻断
+        # 例如：同调召唤被"神之通告"无效→"同调召唤成功时"的事件未发生→触发型怪兽无法出场
+        if C 的出场依赖事件触发 and O_j 能无效该事件:
+            # 检查 O_j 是否能阻止触发事件的发生
+            if C的触发条件是 ON_SYNCHRO_SUMMON and O_j 有"无效特殊召唤"或"无效同调召唤":
+                bypass_value = max(bypass_value, 0)  # 触发事件被阻断，无法出场
+                # 若 C 自身能响应阻止（如 spell_speed≥2 且可用于连锁反击陷阱）→ bypass 可能非零
+                if C.trigger_condition 对应的 spell_speed ≥ 3:
+                    bypass_value = max(bypass_value, 1.0)  # 可连锁无效卡
         
         # === Spell Speed 层级压制（陷阱卡 vs 反击陷阱）===
         # 陷阱卡(spell_speed≤2)天然无法自卫对抗反击陷阱(spell_speed=3)
@@ -8248,6 +8650,27 @@ if C.card_type == MONSTER:
     if not has_battle_protection:
         VUL = max(0, VUL - stat_vul_penalty)  # 降低VUL得分（越脆弱得分越低）
 
+# === 触发条件脆弱性（Trigger Condition Vulnerability，P17修复）===
+# 对于依赖事件触发的效果（如"同调召唤成功时从手卡特召"），
+# 该卡在手卡等待触发窗口期间可能被对手干扰（手牌破坏、丢弃、除外等）
+if C 的有效果的 trigger_condition in {ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON, ON_XYZ_SUMMON, ON_LINK_SUMMON, ON_RITUAL_SUMMON, ON_PENDULUM_SUMMON, ON_SPECIAL_SUMMON}:
+    # 在手卡等待触发窗口时被意外消耗的风险
+    hand_wait_vul = 0
+    for each O_j in O where O_j 具有"丢弃对方手卡"/"确认对方手卡并选1张丢弃"/"随机丢弃"等手牌破坏效果:
+        threat_val = O_j 在 O 中的投入数 / deck_size × 5
+        hand_wait_vul += threat_val
+    
+    # 窗口存活概率折扣
+    window_survival = 0.85  # 默认窗口大概率能存活到事件发生
+    if C的触发事件是 ON_RITUAL_SUMMON:  # 仪式召唤窗口最窄
+        window_survival = 0.70
+    elif C的触发事件是 ON_SYNCHRO_SUMMON:
+        window_survival = 0.80
+    
+    # 触发条件脆弱性 = 手牌破坏风险 + 窗口存活折扣
+    trigger_vul_penalty = hand_wait_vul * 1.5 + (1 - window_survival) * 2.0
+    VUL = max(0, VUL - trigger_vul_penalty)
+
 # === 陷阱卡后场存活脆弱性（Trap Backrow Survival Vulnerability）===
 # 陷阱卡在发动前需盖放在场上至少一个回合，此间面临被对方魔陷破坏的风险
 # 此脆弱性仅在 card_type == TRAP 时适用（魔法卡直接从手卡发动，不面临盖放被拆的风险）
@@ -8334,6 +8757,7 @@ raw_cost = 1  # 基础机会成本（1 张卡位）
     + lock_penalty_normalized  # 来自 4.3 的自肃惩罚，归一化到 0~3
     + (0.5 if C.is_one_time_use else 0)  # 一次性使用机会成本
     + trap_retention_cost  # 陷阱卡手卡留存成本（见下）
+    + monster_hand_retention_cost  # 怪兽手卡留存成本（P17修复，见下）
     # === 额外卡组卡位成本（新增）===
     # 额外卡组上限 15 张，每个卡位竞争激烈。主卡组上限 40~60 张（1额外卡位≈2.5主卡位）
     + (0.5 if C.card_type == MONSTER and C.monster_type in {FUSION, SYNCHRO, XYZ, LINK} and C 作为额外卡组怪兽投入 else 0)
@@ -8368,6 +8792,39 @@ if C.card_type == TRAP:
     # 若陷阱卡有"可以从手卡发动"，不留存期，成本归零
     if C 有"可以从手卡发动":
         trap_retention_cost = 0
+```
+
+**monster_hand_retention_cost（怪兽手卡留存成本，P17修复）定义**：
+
+事件触发型怪兽卡在手卡等待触发窗口期间有隐性留存成本——占用一张手卡位置、面临被丢弃/除外/返回卡组的风险、收益延迟。这些成本在旧版中仅对陷阱卡有 trap_retention_cost 概念，但触发型怪兽面临同样的等待风险：
+
+```
+monster_hand_retention_cost = 0
+if C.card_type == MONSTER:
+    # 仅对事件触发型怪兽计入手卡留存成本（起动型怪兽可主动发动，不等事件）
+    for each effect in C.effects:
+        if effect.trigger_condition in {ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON, ON_XYZ_SUMMON,
+                                         ON_LINK_SUMMON, ON_RITUAL_SUMMON, ON_PENDULUM_SUMMON,
+                                         ON_SPECIAL_SUMMON, ON_SUMMON}:
+            # 触发窗口窄的 → 留存期长 → 成本高
+            if effect.trigger_condition in {ON_RITUAL_SUMMON}:
+                monster_hand_retention_cost += 0.50  # 仪式召唤窗口最窄，等待最长
+            elif effect.trigger_condition in {ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON}:
+                monster_hand_retention_cost += 0.35  # 同调/融合窗口较窄
+            elif effect.trigger_condition in {ON_XYZ_SUMMON, ON_PENDULUM_SUMMON}:
+                monster_hand_retention_cost += 0.25  # 超量/灵摆窗口中等
+            elif effect.trigger_condition in {ON_LINK_SUMMON}:
+                monster_hand_retention_cost += 0.15  # 链接召唤窗口较宽
+            elif effect.trigger_condition == ON_SPECIAL_SUMMON:
+                monster_hand_retention_cost += 0.10  # 泛用特召，最容易触发
+            
+            # "时"（WHEN）触发词 → 可能卡时点 → 留存期更长
+            if effect.timing_word == WHEN:
+                monster_hand_retention_cost += 0.10
+    
+    # 若怪兽同时有 IGNITION_FROM_HAND → 可主动出场，留存成本归零
+    if C 有 IGNITION_FROM_HAND or C 有 SS_SELF_FROM_HAND 且该效果非事件触发:
+        monster_hand_retention_cost = 0
 ```
 
 ---
