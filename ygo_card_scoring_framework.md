@@ -1,6 +1,19 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P36)**：系统性缺口修复——覆盖"自毁→墓地触发"设计的完整建模路径（基于废铁金刚抽检分析）；
+> **最新更新 (P37)**：通常怪兽系统性覆盖修复——新增 BATTLE_STAT_VALUE 原子类型（X）为所有怪兽的 ATK/DEF/等级提供 ICP 贡献；
+> 新增 NORMAL_MONSTER_ICP 替代计算路径——当 monster_type==NORMAL 时基于 stat 统计基线自动启用；
+> OBB 新增战斗去除路径——若 C.ATK ≥ O_j.ATK 且 O_j 无战破免疫则计入压制得分；
+> EFF 分母新增显式祭品成本 COST_TRIBUTE_FOR_NORMAL_SUMMON；
+> ISD 新增"出场后最小预期收益"修正——ICP≈0 的卡 tribute_ease 下调；
+> DB 新增通常怪兽"天生免疫效果无效化"隐式评估；
+> VUL 新增 DEFENSIVE_BURDEN 对称维度——高 ATK 带来的防御负担建模；
+> SYN 角色体系新增 R20 GenericMaterialFodder（泛用素材件）；
+> ICP 聚合新增 ZERO_SELF_RESTRICTION 天然无自肃加分；
+> 触发条件枚举新增 UNKNOWN/NONE 回退类型——风味文本等不可解析效果的正确 fallback；
+> 效果分段新增通常怪兽风味文本跳过规则——monster_type==NORMAL 且文本无效果关键词时跳过 Effect 生成；
+> 框架可观赏性：新增导航锚点 §3.2.1 X BATTLE_STAT_VALUE、§3.4.3 NORMAL_MONSTER_ICP、§5.5 R20 GenericMaterialFodder、§6.3 DEFENSIVE_BURDEN
+>
+> **上版更新 (P36)**：系统性缺口修复——覆盖"自毁→墓地触发"设计的完整建模路径（基于废铁金刚抽检分析）；
 > 物理一次性修正白名单扩展至 ON_SUMMON / ON_NORMAL_SUMMON（GAP-MEDIUM扩展）；
 > 新增 DESTROYED_BY_ARCHETYPE_EFFECT TriggerConstraint——"被名字带有「XX」的卡的效果破坏"约束的专用建模（GAP-CRITICAL）；
 > 新增 EXCLUDE_EXACT_NAME scope 修饰器——"除了「XX」以外"的排除语义建模；
@@ -387,6 +400,7 @@ Effect {
 | AUTO_APPLY_ON_SUMMON | "召唤时适用" / "特殊召唤时适用" / "召唤的回合适用" / "特殊召唤的回合适用" | 召唤瞬间自动生效、无需发动的半永久/临时效果。区别于 ON_SUMMON（需要发动），AUTO_APPLY 是"适用"而非"发动"。spell_speed 不适用（不进入连锁），但有时限（如"这个回合"）。详见 §3.2.1 H1 对自动适用保护效果的专用建模 |
 | AUTO_APPLY_FLAG_THEN_TRIGGER | "被送去墓地的回合的结束阶段才能发动" / "被[事件X]的回合的[阶段Y]才能发动" | **复合/延迟触发**：一级事件（送墓）标记卡片状态，在当回合特定阶段延迟触发二级效果。需要两个条件同时满足：（1）一级事件已发生；（2）特定阶段已到达。实现为 CompoundTrigger（见下文） |
 | PENDULUM_SCALE_PASSIVE | 灵摆效果文本中无"发动"关键词、无触发条件、且在灵摆区持续适用的效果（如"自己不是X属性怪兽不能灵摆召唤"） | **灵摆区持续规则效果**：只要该卡在灵摆区存在就持续适用的规则/自肃效果，不进入连锁、无需发动声明。区别于 PASSIVE（怪兽区），此效果的作用域是灵摆区。spell_speed = 0（不适用spell_speed体系），timing_word = N/A。在 §3.2.1 H1.1 中，此类型的自肃效果使用 penduum_scale_lock 模型单独计分 |
+| UNKNOWN | 文本不含任何已知触发条件模式、无 PASSIVE、无 IGNITION、无 ON_* 模式匹配，且非 USE_RESTRICTION / SUMMON_RULE / NAME_TREATED_AS_* 等非效果性声明（P37新增） | **无法解析的回退类型**：此枚举作为 trigger_condition 的最保守回退。触发条件判定流程中，若所有已知模式均未命中，则 fallback 到此类型。触发场景包括：(1) 通常怪兽的风味文本（如"用神圣之力守护弱者..."不含任何触发词）→ 不创建无效 Effect；(2) 极罕见的OCG文本格式变体未被现有正则覆盖 → 标记为 UNKNOWN 保留人工审查；(3) 结构化解析失败的非效果性文本。在 ICP 计分中：若 monster_type==NORMAL → 跳过此 Effect（风味文本是正常现象，不需要纠正）；若 monster_type!=NORMAL → 该 Effect 的 ICP 贡献为 0（保守处理，避免虚构效果价值）。此枚举的引入修复了"风味文本被错误当作空 Effect 处理"的缺口——此前无回退枚举，trigger_condition 判定无明确输出，可能导致空 Effect 的 frequency_restriction 被错误传入其他子系统 |
 | USE_RESTRICTION | "把这张卡作为同调素材的场合，不是[约束]的同调召唤不能使用" / "这张卡不能作为[同调/链接/超量/融合]素材" | **使用方式限制**：怪兽自身的素材使用约束，限制该卡能/不能参与哪种召唤、被用于什么用途。非触发条件、非自肃（不限制玩家整回合行为），而是该卡自身的使用规则。spell_speed = N/A（不进入连锁）。在 §4.3 自肃体系中使用专门的 use_restriction_penalty 建模 |
 | USE_FACILITATION | "这张卡可以作为[数字]只的数量解放" / "这张卡可以当作[数字]只的祭品"（P24新增·G11） / "可以把这张卡当作调整以外的怪兽使用"（P27新增·GAP-2） | **使用方式增益**（P24新增·M2·P27扩展·GAP-2）：怪兽自身带有的被动召唤便利性。两种子类型：(1) **祭品倍化**：该卡被用作上级召唤/仪式召唤/融合召唤素材时，可以作为**多隻**的等效素材对待——映射为 TRIBUTE_SUBSTITUTE_DOUBLE 原子（base_value=1.2，见 §3.2.1 U）；(2) **素材角色翻转**（P27新增）：在同调召唤时，该卡可以临时放弃其 Tuner 身份，充当非调整素材使用——映射为 MATERIAL_ROLE_FLEX 原子（base_value=1.3，见 §3.2.1 V）。这是 USE_RESTRICTION 的镜像概念（正面增益 vs 负面限制）。spell_speed = 0（不进入连锁，自动适用），timing_word = N/A。提取正则：(1) `这张卡可以作为(\d+)只的(数量解放|解放|祭品)` / `这张卡可以当作(\d+)只(的)?(祭品|解放)`；(2) P27新增：`(可以)?把这张卡当作调整(以外)?的怪兽使用` / `(可以)?当作(调整|非调整)怪兽使用`。在 ICP 中分别映射为对应原子，在 ISD 中为 D 中其他同调/上级怪兽提供等效素材供给修正 |
 | SUMMON_RULE | "这张卡用[方式]才能从额外卡组特殊召唤" / "这张卡不能通常召唤。必须用[方式]才能特殊召唤" | **召唤规则/正规出场手续**：不是效果，而是卡片自身的出场规则约束。不进入连锁、不需要发动声明。在 ICP 计分中**完全跳过**（不参与原子效果计分），仅在 ISD（§4.1.2）中作为素材约束和替代出场路径禁用依据。spell_speed = 0（不进入连锁），不适用于任何原子效果提取。判定方法：文本含"才能从额外卡组特殊召唤"或"不能通常召唤。必须用"等规则约束模式，且不含"发动""触发"关键词 → SUMMON_RULE |
@@ -735,6 +749,7 @@ patterns = {
 2. **无编号效果**：若无任何编号标记，整段文本为单个 Effect（id = -1）。
    **"不能通常召唤"前导声明的智能分段（P17修复）**：当无编号文本以"这张卡不能通常召唤。"开头时，此句是限制性声明（非效果），应剥离为独立的 SUMMON_RULE 或特殊标记。此句后的效果文本（如"自己对同调怪兽的同调召唤成功时..."）作为独立 Effect 解析。剥离正则：`^这张卡不能通常召唤。` → 提取为 cannot_normal_summon 标记，从 effect_text 中移除该前缀后再进行效果解析。此剥离防止限制性声明被误当作 cost_text / condition_text 的一部分。
    **"此外"连接词语义分段（P29新增·缺口1修复）**：当无编号文本中含有"此外。"（简体中文）或"また、"（日文）或"Also，" / "also，"（英文）等语义并列连接词时，以该连接词为界将文本拆分为多个独立的 Effect（id 依次为 -1, -2, -3...）。每个拆分后的 Effect 段独立进行触发条件判定、原子效果提取和频率限制分配。"此外"在游戏王文本中的语义是**功能块并列**——前后文之间无时序依赖（非"那之后"或"再"）、无条件分支（非"的场合"），是多个独立功能的简单罗列。此拆分规则的应用条件：(1) 文本中无编号（①②③...），若有编号则以编号为准而非"此外"；(2) "此外"前后的段落都是完整的语义单元（含主语+谓语+宾语）；(3) 拆分后各 Effect 的频率限制从各段自身的文本中独立提取（段1含"这个效果1回合只能使用1次"仅约束段1，段2若无频率声明则按 NO_RESTRICTION 处理）。此修复解决了火石战机等"此外"连接的复合效果被错误合并为单个 Effect 导致频率限制错配、trigger_condition 错配的问题。
+   **"通常怪兽风味文本跳过规则"（P37新增·通常怪兽覆盖修复）**：当 `monster_type == NORMAL` 且效果文本不含任何以下关键词时（效果编号、触发词"时/场合/之际"、"才能发动"、"特殊召唤"、"从卡组"、"无效"、"破坏"、"除外"、"送去墓地"、"加入手卡"、"抽"、"攻击力"、"守备力"、"封锁"、"不能"、PASSIVE 语句"只要...在...存在"、正收益/负收益原子正则全系列），跳过 Effect 对象的创建（`effects = []`，不生成 id=-1 的空 Effect）。此规则防止风味文本（如"用神圣之力守护弱者，给予逆转之力的女神。"）被当作"含有 0 个原子的合法 Effect"进入后续解析管线。判断逻辑：(1) 先检查 monster_type == NORMAL；(2) 对 effect_text 执行简化关键词预扫描（全原子正则库的浅匹配）；(3) 若预扫描为 0 命中 → 跳过 Effect 生成，effects 列表保持为空；(4) 若预扫描命中任意一个关键词（极罕见——如某些早期通常怪兽文本意外包含"破坏"等词作为比喻描述）→ 仍然创建 Effect 但标记 trigger_condition=UNKNOWN，交由后续原子提取决定（可能产出 atoms=[]，但至少保留了审查机会）。此规则对通常怪兽的风味文本处理完全正确——风味文本不应产生任何效果对象，也不应参与任何效果维度的计分（ICP/TI/TO 均为 0 或跳过）。
 3. **灵摆怪兽**：灵摆效果文本（pendulum_effect）独立解析。怪兽效果文本独立解析。两部分 Effect 列表合并，但 source 标记不同（PENDULUM_ZONE vs MONSTER_ZONE）。
 
 4. **非效果性规则声明的预处理**：在效果分段之前，先剥离以下非效果性文本：
@@ -2600,6 +2615,123 @@ name_change_score = 1.0 × 0.30 × 0.4 × 1.0 × 1.5 × 1.0 × 1.5 × 1.15 × 0.
 
 ---
 
+**X. 纯战力/身板价值（BATTLE_STAT_VALUE·P37新增·通常怪兽覆盖修复）**
+
+判定边界：怪兽自身的 ATK/DEF/等级赋予其基本的"场上存在价值"——这是一张卡即使没有任何效果文本也能在游戏中发挥的核心功能。此原子不是从效果文本提取，而是从卡片数据库字段（ATK/DEF/Level）通过统计基线模型机械计算。
+
+**设计原理**：通常怪兽（monster_type==NORMAL）的 desc 字段是纯风味文本，不含任何游戏机制信息。但它们在游戏中仍有固有的战斗价值——1800 ATK 意味着可以直接攻击对方、可以战破 ATK ≤ 1800 的怪兽、可以在对方攻击时作为防御屏障。框架必须为这种情况提供替代 ICP 路径。
+
+**触发条件**：
+- 此原子在以下两种情况启用：
+  1. `monster_type == NORMAL`（通常怪兽）→ 自动启用，作为 ICP 的主要（可能是唯一）贡献来源
+  2. `monster_type != NORMAL`（效果怪兽）→ 也启用，作为补充性 ICP 贡献（效果怪兽的身板价值叠加在其效果价值之上）
+- 此原子默认 frequency_multiplier = 1.0（每回合可进行一次战斗交互，但受限于场上存活时间）
+- 此原子不需要 spell_speed / timing_window / trigger_condition（战斗是规则动作，非效果）
+
+**基准价值（base_value）**：
+```
+BATTLE_STAT_VALUE_base = ATK_normalized_value + DEF_normalized_value + LEVEL_normalized_value
+```
+
+**ATK 归一化价值**（基于 cards.cdb 全局统计基线）：
+
+| ATK 范围 | 等级基准 | 归一化价值 | 说明 |
+|----------|---------|-----------|------|
+| ATK ≥ 3000 | 远高于同等级期望 | 3.0 | 终端级打点，战斗中几乎无天敌 |
+| 2500 ≤ ATK < 3000 | 高于同等级期望 | 2.2 | 上级怪兽标准打点，可战破绝大多数下级 |
+| 2000 ≤ ATK < 2500 | 同等级中上 | 1.5 | 超过多数下级怪兽（常见下级 ATK 1800~2000） |
+| 1500 ≤ ATK < 2000 | 同等级中等偏下 | 0.8 | 可战破低 ATK 怪兽，但被多数下级压制 |
+| 1000 ≤ ATK < 1500 | 同等级较低 | 0.3 | 战斗中脆弱，需要效果保护 |
+| ATK < 1000 | 同等级极低 | 0.0 | 战斗中无存在价值（如"？"ATK=0 等） |
+
+**「逆转之女神」示例**：ATK 1800 → "1500~2000"档 → 归一化价值 = 0.8
+
+**DEF 归一化价值**（守备表示的防御能力）：
+
+| DEF 范围 | 归一化价值 | 说明 |
+|----------|-----------|------|
+| DEF ≥ 2500 | 2.0 | 铁壁级防御，可阻挡几乎所有下级攻击 |
+| 2000 ≤ DEF < 2500 | 1.2 | 坚壁级防御（2000 DEF 是常见"高 DEF 守备怪兽"基准线） |
+| 1500 ≤ DEF < 2000 | 0.6 | 中等防御，可阻挡部分下级 |
+| 1000 ≤ DEF < 1500 | 0.2 | 低防御，易被贯通 |
+| DEF < 1000 | 0.0 | 极低防御，守备无价值 |
+
+**「逆转之女神」示例**：DEF 2000 → "2000~2500"档 → 归一化价值 = 1.2
+
+**LEVEL 归一化价值**（等级赋予的祭品/素材兼容性）：
+
+| 等级 | 归一化价值 | 说明 |
+|------|-----------|------|
+| Level 1~2 | 0.3 | 低等级，适合作为低阶超量/链接素材，但祭品价值低 |
+| Level 3~4 | 0.8 | 中等等级，最常见的素材等级（R3/R4 超量、链接素材） |
+| Level 5~6 | 0.5 | 需要 1 只祭品，但可作为 R5/R6 超量素材或同调素材 |
+| Level 7~8 | 0.4 | 需要 2 只祭品，出场成本高，作为素材的频率较低 |
+| Level 9+ | 0.2 | 极高等級，出场成本极高，素材兼容性差 |
+
+**「逆转之女神」示例**：Level 6 → "5~6"档 → 归一化价值 = 0.5
+
+**总基准价值**：
+```
+BATTLE_STAT_VALUE_base = 0.8 (ATK) + 1.2 (DEF) + 0.5 (LEVEL) = 2.5
+```
+
+**quality_multiplier**（同等级期望基线修正）：
+
+框架需要知道"等级 6 怪兽的 ATK 期望值是多少"，以便将 1800 ATK 评级为"低于期望"（扣分）或"高于期望"（加分）。此期望值从 cards.cdb 中统计同等级通常怪兽的 ATK 分布得出。
+
+```
+# 从 cards.cdb 统计同等级通常怪兽的 ATK 分布
+# 若无法访问数据库，使用以下默认期望值表（基于全局统计）：
+
+| 等级 | ATK 期望中位数 | DEF 期望中位数 |
+|------|--------------|--------------|
+| 1 | 300 | 300 |
+| 2 | 800 | 700 |
+| 3 | 1200 | 1100 |
+| 4 | 1700 | 1400 |
+| 5 | 2000 | 1700 |
+| 6 | 2200 | 1900 |
+| 7 | 2500 | 2100 |
+| 8 | 2800 | 2500 |
+
+stat_deviation = (ATK - expected_ATK_for_level) / expected_ATK_for_level
+quality_multiplier = 1.0 + stat_deviation × 0.5  # 高于期望→加分，低于期望→扣分
+# clamp to [0.6, 1.4]
+```
+
+**「逆转之女神」示例**：Level 6 期望 ATK = 2200，实际 ATK = 1800
+→ stat_deviation = (1800 - 2200) / 2200 = -0.182
+→ quality_multiplier = 1.0 + (-0.182) × 0.5 = 0.909
+
+**source_location_multiplier**：
+- 此原子不依赖外部来源 → 固定为 1.0（身板价值是卡自身的属性，不受来源位置影响）
+
+**speed_multiplier**：
+- 战斗是规则动作，不进入连锁 → 等价于 spell_speed=0
+- 但战斗交互每回合都有机会发生（只要怪兽在场上且玩家选择进行战斗）
+- 使用固定乘数 1.0（战斗的"发动速度"介于 spell_speed 1 和 2 之间——在自己回合主动攻击类似 SS1，响应对方攻击类似 SS2，折中处理）
+
+**timing_window_multiplier**：
+- 战斗窗口：在己方回合主要阶段结束后（Battle Phase）或对方回合被攻击时
+- 默认 0.90（战斗阶段几乎每回合都存在）
+- 可主动触发修正 ×1.5（玩家主动选择是否进入战斗阶段、攻击哪个目标）
+- 最终 = 0.90 × 1.5 = 1.35
+
+**与其他原子的叠加规则**：
+- 对于效果怪兽：BATTLE_STAT_VALUE 与其他原子效果的价值**并行加和**（效果怪兽的 ATK 2500 身板 + 无效效果 3.0 = 总价值 5.5，但 timing_window 不同——效果有窗口折扣，身板无——需分开计算后加和）
+- 对于通常怪兽：BATTLE_STAT_VALUE 是唯一的 ICP 贡献来源（effects=[] → ICP_raw = BATTLE_STAT_VALUE 的价值）
+
+**ICP 贡献估算（「逆转之女神」）**：
+```
+BATTLE_STAT_VALUE_icp = base_value × quality_multiplier × source_location_multiplier
+                       × speed_multiplier × timing_window_multiplier
+                     = 2.5 × 0.909 × 1.0 × 1.0 × 1.35
+                     ≈ 3.07
+```
+此值 3.07 是通常怪兽在 ICP 维度上的合理估计——反映其 1800 ATK / 2000 DEF / Lv6 的纯身板价值。
+
+---
+
 **I. 遗言（FLOATING）**
 
 "离场"触发效果的价值计算：
@@ -3395,6 +3527,7 @@ ICP = clamp(5
     + race_change_score
     + pendulum_scale_score
     + tuner_score
+    + battle_stat_score    # P37新增：BATTLE_STAT_VALUE 原子分，所有怪兽的纯身板价值（ATK/DEF/Level）
     # === P23新增：自设置链条 bonus（P5）与 cost 复用 bonus（G7）===
     + self_enabling_chain_bonus   # 隐式自设置链条：若 atom_i 的 cost 将卡送入位置 X，且 atom_j 的 trigger 需要卡在位置 X → bonus
     + cost_reuse_bonus            # cost 复用效率：同一笔 cost 服务于多个效果时每额外服务一个 +0.3
@@ -3405,6 +3538,8 @@ ICP = clamp(5
     # === P36新增：设计性负面效果的净收益建模 ===
     - self_destruct_design_cost       # 设计性自毁的净成本扣分（见 §3.4.1 负面效果评分体系）
     + resource_conversion_bonus       # 资源转换效率 bonus：付出→收益的转换链价值（见 §3.4.2 资源转换模型）
+    # === P37新增：通常怪兽天然无自肃加分 ===
+    + zero_self_restriction_bonus     # 零自肃溢价：monster_type==NORMAL → +0.3（无任何效果可被限制次数，天然免疫 HARD_OPT/SOFT_OPT、自肃、效果无效化等约束）
     , 0, 10
 )
 ```
@@ -3750,6 +3885,104 @@ if 满足上述检测条件:
 
 魔法/陷阱卡：ATK/DEF 视为 0，不贡献 ATK_DEF 分。
 
+### 3.4.3 通常怪兽 ICP 替代计算路径（P37新增·通常怪兽覆盖修复）
+
+当 `monster_type == NORMAL` 且 `effects == []`（或所有 effects 的 atoms 均为空）时，框架启用替代的 ICP 计算路径。此路径不依赖效果文本提取，而是从卡片数据库字段（ATK/DEF/Level/Race/Attribute）通过统计基线模型机械计算。
+
+**触发判定**：
+```
+if C.monster_type == NORMAL and (C.effects == [] or all(atoms == [] for effect in C.effects if effect.atoms is not None)):
+    ICP = NORMAL_MONSTER_ICP_PATH(C)
+    # 不执行正常的原子效果提取和 ICP 聚合
+```
+
+**替代 ICP 公式**：
+```
+NORMAL_MONSTER_ICP = clamp(
+    5
+    + BATTLE_STAT_VALUE_contribution   # 纯身板价值（见 §3.2.1 X）
+    + trait_icp_bonus                  # 种族/属性/等级组合的稀缺性溢价
+    + archetype_belonging_bonus        # 字段归属价值（如"青眼白龙"属于"青眼"字段）
+    + zero_self_restriction_bonus      # 天然无自肃加分
+    - level_tribute_penalty            # 等级带来的祭品成本扣分（出场成本在 ICP 中的反映）
+    , 0, 10
+)
+```
+
+**各分量说明**：
+
+**BATTLE_STAT_VALUE_contribution**：
+从 §3.2.1 X 中定义的 BATTLE_STAT_VALUE 原子计算纯身板价值（见上方 ICP 公式中的 `battle_stat_score`）：
+```
+BATTLE_STAT_VALUE_contribution = BATTLE_STAT_VALUE_base × quality_multiplier × 1.0 × 1.0 × 1.35
+                                 ≈ 2.5 × 0.909 × 1.35 ≈ 3.07  （「逆转之女神」示例）
+```
+
+**trait_icp_bonus（种族/属性/等级组合稀缺性溢价）**：
+若该卡的种族+属性+等级组合在 cards.cdb 中极为稀有（仅此卡拥有该组合），则此卡作为特定素材的不可替代性具有额外价值：
+```
+# 从 cards.cdb 统计同种族+同属性+同等级+同 ATK/DEF 范围的通常怪兽数量
+rarity_count = count_cards_in_cdb(race=C.race, attribute=C.attribute, level=C.level, 
+                                   card_type=NORMAL)
+if rarity_count == 1:
+    trait_icp_bonus = 1.0   # 唯一组合，不可替代
+elif rarity_count <= 3:
+    trait_icp_bonus = 0.5   # 稀缺组合
+elif rarity_count <= 10:
+    trait_icp_bonus = 0.2   # 较常见组合
+else:
+    trait_icp_bonus = 0.0   # 普通组合
+```
+
+**archetype_belonging_bonus（字段归属价值）**：
+若该通常怪兽有字段归属（archetypes 非空，如"青眼白龙"属于"青眼"字段），则字段归属本身赋予其作为字段支援卡/检索目标的隐性价值：
+```
+if C.archetypes is not empty:
+    # 字段归属使此卡可被字段检索卡检索、可作为字段限定素材使用
+    archetype_belonging_bonus = 0.5 × len(C.archetypes)  # 每字段 +0.5，上限 1.5
+else:
+    archetype_belonging_bonus = 0.0
+```
+
+**zero_self_restriction_bonus（零自肃溢价·P37新增）**：
+通常怪兽没有任何效果，这导致它天然免疫以下限制：
+- 不受 HARD_OPT / SOFT_OPT 约束（无效果可被限制次数）
+- 不会触发"这张卡的效果的发动后，不是XX怪兽不能特殊召唤"类自肃
+- 不会被"效果无效化"剥夺任何功能（因为本来就没有效果可以被无效）
+- 在"技能抽取"等全场效果无效环境下，通常怪兽的相对劣势为 0（效果怪兽反而失去了全部效果优势）
+```
+zero_self_restriction_bonus = 0.3  # 固定值，反映"无色="的隐性优势
+# 在控制型 meta 环境中（如对手卡组含 ≥3 张效果无效类卡），此值上调至 0.6
+```
+
+**level_tribute_penalty（等级祭品成本扣分）**：
+等级5+的通常怪兽需要祭品才能通常召唤，在 ICP 中应反映"高出场成本 → 低价值"：
+```
+if C.level >= 7:
+    level_tribute_penalty = 2.0  # 需要 2 只祭品
+elif C.level >= 5:
+    level_tribute_penalty = 1.0  # 需要 1 只祭品
+else:
+    level_tribute_penalty = 0.0  # Lv1~4，无需祭品
+```
+
+**完整示例（「逆转之女神」）**：
+```
+NORMAL_MONSTER_ICP = clamp(5
+    + 3.07   (BATTLE_STAT_VALUE: ATK 1800 + DEF 2000 + Lv6)
+    + 0.0    (trait_icp_bonus: 光/战士族/Lv6 组合不罕见)
+    + 0.0    (archetype_belonging_bonus: 无字段归属)
+    + 0.3    (zero_self_restriction_bonus: 天然无自肃)
+    - 1.0    (level_tribute_penalty: Lv6 需要 1 只祭品)
+    , 0, 10)
+= clamp(5 + 2.37, 0, 10) = 7.37
+```
+
+**与效果怪兽 ICP 的关系**：
+- 对于效果怪兽：ICP 同时包含 BATTLE_STAT_VALUE（身板）和正常原子效果分
+- BATTLE_STAT_VALUE 在所有怪兽（含效果怪兽）中均计算，是 ICP 的一个常驻子项
+- 效果怪兽的 ICP 通常高于通常怪兽（因为有效果加分），但高 ATK 通常怪兽也可在特定场景下与部分低价值效果怪兽竞争
+
 ### 3.5 频率限制对 ICP 的处理
 
 - **HARD_OPT_CARDNAME**：多效果卡 → 全部效果价值求和（因为各效果各1次，不冲突）
@@ -3955,6 +4188,18 @@ ISD = base_score + (10 - base_score) × tribute_ease
 ```
 
 最终 ISD clamp 到 [1, 10]。
+
+**P37新增·出场后最小预期收益修正（通常怪兽覆盖修复）**：
+当 ISD 计算的卡 ICP≈0（或极低）时，即使卡"能出场"，其实际"值得出场"的价值也极低。此修正将 EFF/ICP 的反馈引入 ISD：
+```
+# 若 C 的 ICP_raw（剔除费用后）< 1.0（即出场后几乎不产生价值）
+if C.icp_raw_ex_cost < 1.0:
+    # 出场后价值过低 → 降低"可出性"评估（不值得出）
+    low_value_discount = 0.5 + 0.5 × (C.icp_raw_ex_cost / 1.0)  # 范围 [0.5, 1.0]
+    ISD = ISD × low_value_discount
+```
+对「逆转之女神」(ICP≈3 不含祭品成本，icp_raw_ex_cost≈1 含祭品成本) → low_value_discount≈0.5+0.5×1.0=1.0（修正不生效）。
+对更差的通常怪兽（如"白骨"：ATK 300/DEF 200/Lv1 → ICP极低）→ 修正生效，ISD 折扣明确。
 
 **特殊召唤怪兽**（文本含"不能通常召唤"/"必须用...才能特殊召唤"）：
 基础 ISD = 3.0，然后根据 D 中是否有满足召唤条件的卡来加分。
@@ -5746,17 +5991,64 @@ if C matches TributeFodder:
         role_score += base_bonus * 0.3
     else:
         role_score += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
+
+# R20 GenericMaterialFodder（泛用素材件·P37新增·通常怪兽覆盖修复）
+# 核心价值在于无特殊效果但等级/种族/属性适合作为 D 中其他怪兽的素材
+# 对应分析 §3.6 "通常怪兽作为专用素材的特殊价值未建模"
+if C matches GenericMaterialFodder:
+    # 判定条件：
+    # 1. C 无任何正面效果原子（或仅 BATTLE_STAT_VALUE）
+    # 2. C.card_type == MONSTER
+    # 3. C 的等级/种族/属性组合在 D 中有至少 1 张卡可将 C 用作素材
+    #    素材类型：同调(非调整)、超量(同等级)、链接(任意)、融合(种族/属性匹配)、仪式(等级合计)
+    role_count_in_D = count_cards_with_role(D, GenericMaterialFodder)
+    
+    # 计算素材适配度
+    material_adaptability = 0.0
+    for each M in D where M.requires_material(C):
+        # M 可以使用 C 作为素材
+        if M.material_requirement 含 RACE 约束且 C.race 匹配:
+            material_adaptability += 0.3
+        elif M.material_requirement 含 ATTRIBUTE 约束且 C.attribute 匹配:
+            material_adaptability += 0.3
+        elif M.material_requirement 含 LEVEL 约束且 C.level 匹配:
+            material_adaptability += 0.3
+        elif M.material_requirement 含 ARCHETYPE 约束且 C 的 archetypes 匹配:
+            material_adaptability += 0.5
+        elif M.material_requirement specificity >= 0.5:  # 宽松素材要求（如"怪兽2只"）
+            material_adaptability += 0.2
+    
+    # 素材适配度转换为角色得分
+    base_bonus = min(2.0, material_adaptability * 1.5)
+    
+    # 通常怪兽溢价：若 C.monster_type == NORMAL，D 中可能有卡专门利用通常怪兽（如"凡人的施舍"等）
+    if C.monster_type == NORMAL:
+        normal_fodder_bonus = 0.3  # "凡骨"隐藏价值
+        base_bonus += normal_fodder_bonus
+    
+    if role_count_in_D == 0:
+        role_score += base_bonus
+    elif role_count_in_D <= 3:
+        role_score += base_bonus * 0.6
+    elif role_count_in_D <= 6:
+        role_score += base_bonus * 0.3
+    else:
+        role_score += 0.10 * base_bonus  # 溢出时最低10%保底
+    
+    # 「逆转之女神」示例：Lv6/战士族/光属性
+    # 若 D 中有需要战士族素材的融合怪兽 + 需要光属性素材的仪式怪兽
+    # → material_adaptability ≈ 0.6 → base_bonus ≈ 0.9 + 0.3(通常怪兽溢价) = 1.2
 ```
 
 **策略权重修饰**（根据 5.1 判定的策略类型）：
 
-| 策略类型 | Starter 权重 | Extender 权重 | EndBoard 权重 | Searcher 权重 | Handtrap 权重 | BoardBreaker 权重 | Beatstick 权重 | GrudgeFloater 权重 | MillTrigger 权重 | FusionPayout 权重 | LinkClimber 权重 | TributeFodder 权重 |
-|---------|-------------|--------------|--------------|-------------|--------------|-----------------|---------------|-------------------|--------------------|--------------------|
-| COMBO | ×1.5 | ×1.5 | ×1.2 | ×1.3 | ×0.8 | ×0.7 | ×0.6 | ×0.8 | ×2.0 | ×1.0 | ×1.5 | ×1.8 |
-| CONTROL | ×1.0 | ×0.8 | ×1.5 | ×1.2 | ×1.5 | ×1.0 | ×1.0 | ×1.2 | ×0.8 | ×0.8 | ×0.8 | ×0.9 |
-| AGGRO | ×1.2 | ×1.0 | ×1.0 | ×1.0 | ×0.7 | ×1.3 | ×1.8 | ×0.9 | ×0.6 | ×0.9 | ×1.0 | ×1.5 |
-| BURN | ×0.8 | ×0.5 | ×0.5 | ×1.0 | ×0.5 | ×0.5 | ×0.8 | ×1.0 | ×0.5 | ×2.0 | ×0.7 | ×0.5 |
-| MIDRANGE | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.5 | ×1.2 | ×1.3 |
+| 策略类型 | Starter 权重 | Extender 权重 | EndBoard 权重 | Searcher 权重 | Handtrap 权重 | BoardBreaker 权重 | Beatstick 权重 | GrudgeFloater 权重 | MillTrigger 权重 | FusionPayout 权重 | LinkClimber 权重 | TributeFodder 权重 | GenericMaterialFodder 权重 |
+|---------|-------------|--------------|--------------|-------------|--------------|-----------------|---------------|-------------------|--------------------|--------------------|-------------------|--------------------------|
+| COMBO | ×1.5 | ×1.5 | ×1.2 | ×1.3 | ×0.8 | ×0.7 | ×0.6 | ×0.8 | ×2.0 | ×1.0 | ×1.5 | ×1.8 | ×1.2 |
+| CONTROL | ×1.0 | ×0.8 | ×1.5 | ×1.2 | ×1.5 | ×1.0 | ×1.0 | ×1.2 | ×0.8 | ×0.8 | ×0.8 | ×0.9 | ×0.8 |
+| AGGRO | ×1.2 | ×1.0 | ×1.0 | ×1.0 | ×0.7 | ×1.3 | ×1.8 | ×0.9 | ×0.6 | ×0.9 | ×1.0 | ×1.5 | ×1.3 |
+| BURN | ×0.8 | ×0.5 | ×0.5 | ×1.0 | ×0.5 | ×0.5 | ×0.8 | ×1.0 | ×0.5 | ×2.0 | ×0.7 | ×0.5 | ×0.6 |
+| MIDRANGE | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.5 | ×1.2 | ×1.3 | ×1.1 |
 
 **策略权重修饰（ScaleProvider、TunerProvider 列）**：
 
@@ -6107,6 +6399,13 @@ for each O_j in 对手卡组 O:
         elif C 具有 BANISH_IMMUNE and O_j的干扰是"除外"类 → bypass_value = 1.0
         elif C 具有 "不会被连锁" / "不能对应这张卡的发动把效果发动" → bypass_value = 2.0
         
+        # === P37新增·通常怪兽天生免疫效果无效化 ===
+        # 通常怪兽没有效果，天然免疫一切"无效怪兽效果"类干扰
+        if C.monster_type == NORMAL and O_j的干扰是 NEGATE_EFFECT 类型（无效怪兽效果）:
+            # 效果无效化对通常怪兽无效——它本来就没有效果可被无效
+            # 在"技能抽取"等全场效果无效环境下，通常怪兽的相对优势显现
+            bypass_value = max(bypass_value, 1.8)  # 高通过值，反映"无效效果"完全对他无效
+        
         # === 代破效果（DESTROY_SUBSTITUTE）的 DB 贡献（新增）===
         if C 有 DESTROY_SUBSTITUTE 原子 and O_j的干扰是"破坏"类:
             remaining_uses = C的剩余代破次数（默认 = 当前素材数，新上场时 = 2）
@@ -6240,6 +6539,32 @@ for each O_j in O where O_j.core_score ≥ 5:
         
         if removal_feasible:
             OBB += O_j.core_score × bypass
+        
+        # === P37新增·战斗去除路径 ===
+        # 若 C 没有效果性去除但可通过战斗去除 O_j（C.ATK ≥ O_j.ATK 且 O_j 无战破免疫）
+        # 则 C 仍对 O_j 构成有效压制
+        if not removal_feasible and C.card_type == MONSTER and O_j.card_type == MONSTER:
+            if C.atk and C.atk != -1 and O_j.atk and O_j.atk != -1:
+                if C.atk >= O_j.atk:
+                    # 检查 O_j 是否有战斗破坏免疫
+                    O_j_has_battle_immune = False
+                    # 检查 O_j 的 PROTECTION 原子中是否包含 BATTLE_DESTROY_IMMUNE
+                    # 或 O_j 有代破效果（DESTROY_SUBSTITUTE）且覆盖战斗破坏
+                    for each eff in O_j.effects:
+                        if eff 包含 BATTLE_DESTROY_IMMUNE:
+                            O_j_has_battle_immune = True
+                        if eff 包含 DESTROY_SUBSTITUTE 且 代破覆盖战斗破坏:
+                            O_j_has_battle_immune = True
+                    if not O_j_has_battle_immune:
+                        # 战斗去除可行，但价值低于效果去除（需要消耗一次攻击机会 + 可能触发遗言）
+                        battle_bypass = 0.6  # 战斗去除价值 = 效果去除的 60%
+                        # ATK 压制等级溢价
+                        atk_diff = C.atk - O_j.atk
+                        if atk_diff >= 1000:
+                            battle_bypass = 0.8  # 显著 ATK 压制，战斗去除更可靠
+                        elif atk_diff >= 500:
+                            battle_bypass = 0.7
+                        OBB += O_j.core_score × battle_bypass
 
 OBB = min(10, OBB / max_possible_core_sum × 10)
 ```
@@ -6442,6 +6767,39 @@ if C.card_type == MONSTER:
         if not has_battle_protection:
             VUL = max(0, VUL - stat_vul_penalty)  # 降低VUL得分（越脆弱得分越低）
 
+# === P37新增·DEFENSIVE_BURDEN 对称维度 ===
+# VUL 的 stat_vul_penalty 只扣不加（"你有多容易被解掉"），
+# 缺少对称的正向评估——"对方需要花多少资源来解你"（Defensive Burden）。
+# 高 ATK 怪兽迫使对方消耗效果去除资源而非仅靠战斗解场，这增加了对方的资源负担。
+if C.card_type == MONSTER:
+    effective_atk_for_burden = C.atk if C.atk and C.atk != -1 else 0
+    
+    # DEFENSIVE_BURDEN 评估：对方需要多少资源来解此卡
+    if effective_atk_for_burden >= 3000:
+        defensive_burden_bonus = 2.0  # 对方必须用效果解（罕有怪兽能战破ATK 3000+）
+    elif effective_atk_for_burden >= 2500:
+        defensive_burden_bonus = 1.5  # 对方上级怪兽或效果才能解
+    elif effective_atk_for_burden >= 2000:
+        defensive_burden_bonus = 0.8  # 对方需要中等ATK下级+可能的辅助才能战破
+    elif effective_atk_for_burden >= 1500:
+        defensive_burden_bonus = 0.3  # 常见下级可战破，防御负担低
+    else:
+        defensive_burden_bonus = 0.0  # ATK < 1500，战斗几乎无防御负担
+    
+    # DEF 防御价值附加：高 DEF 在守备表示下可阻挡攻击
+    def_value = C.def if C.def and C.def != -1 else 0
+    if def_value >= 2500:
+        defensive_burden_bonus += 0.8  # DEF 屏障
+    elif def_value >= 2000:
+        defensive_burden_bonus += 0.4
+    elif def_value >= 1500:
+        defensive_burden_bonus += 0.1
+    
+    VUL = min(10, VUL + defensive_burden_bonus)  # 增加 VUL 得分（防御负担越大 VUL 越高）
+    
+    # 「逆转之女神」示例：ATK 1800 → burden=0.3, DEF 2000 → +0.4 → 总计 +0.7
+    # 反映出此卡对对手构成一定的防御负担（需要2000+ ATK或效果才能解）
+
 # === 条件性保护脆弱性修正（Conditional Protection Vulnerability，P29新增·缺口4修复）===
 # 当 PASSIVE 保护效果依赖于可被破坏/移除的条件（如装备卡、指示物、另一张特定卡在场）时，
 # 保护不是"始终在线"——对手可通过去除该条件来解除保护。框架默认 VUL 计算假设保护是
@@ -6615,6 +6973,8 @@ raw_cost = 1  # 基础机会成本（1 张卡位）
     + (0.5 if C.is_one_time_use else 0)  # 一次性使用机会成本
     + trap_retention_cost  # 陷阱卡手卡留存成本（见下）
     + monster_hand_retention_cost  # 怪兽手卡留存成本（P17修复，见下）
+    # === P37新增·显式祭品成本 ===
+    + tribute_cost_for_normal_summon  # 通常召唤所需的祭品成本（见下）
     # === 额外卡组卡位成本（P22修复·泛用性分化）===
     # 额外卡组上限 15 张，每个卡位竞争激烈。主卡组上限 40~60 张（1额外卡位≈2.5主卡位）
     # P22修复：根据素材泛用性区分卡位成本——泛用额外怪兽（多卡组可用）的机会成本低于专用件
@@ -6646,6 +7006,31 @@ def calculate_extra_deck_slot_cost(C):
         slot_cost = 0.70
     
     return slot_cost
+
+**tribute_cost_for_normal_summon（P37新增·通常怪兽覆盖修复）**：
+
+祭品成本是显式的资源消耗——用于通常召唤的祭品怪兽是 D 中的另一张卡，消耗它是实实在在的资源损失。此成本独立于 ISD（ISD 衡量"能否出场"，EFF 衡量"出场代价与收益比"）：
+
+```
+tribute_cost_for_normal_summon = 0
+if C.card_type == MONSTER and C.requires_normal_summon and not C.monster_type == LINK:
+    if C.level >= 10:
+        tribute_cost_for_normal_summon = 3.0  # 需要 3 只祭品（神属性）
+    elif C.level >= 7:
+        tribute_cost_for_normal_summon = 2.0  # 需要 2 只祭品
+    elif C.level >= 5:
+        tribute_cost_for_normal_summon = 1.0  # 需要 1 只祭品
+    else:
+        tribute_cost_for_normal_summon = 0    # Lv1~4，无需祭品
+    
+    # 若有祭品倍化效果（USE_FACILITATION / TRIBUTE_SUBSTITUTE_DOUBLE）→ 成本减半
+    if C 有 TRIBUTE_SUBSTITUTE_DOUBLE 原子:
+        tribute_cost_for_normal_summon *= 0.5
+```
+
+对「逆转之女神」(Lv6)：tribute_cost_for_normal_summon = 1.0
+raw_cost = 1(卡位) + 1(通召权) + 1.0(祭品成本) = 3.0
+EFF = clamp(raw_benefit / 3.0 × 2, 0, 10)
 
 EFF = clamp(raw_benefit / max(raw_cost, 0.1) × 2, 0, 10)
 ```
