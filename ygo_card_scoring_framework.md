@@ -1,6 +1,10 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P32)**：spell_speed 推演规则1关键词检测从"回合"扩展为"回合/阶段/步骤"通配模式——
+> **最新更新 (P33)**：NEGATE_EFFECT 新增 duration 自动推断规则（OCG规则书 §3.2.3/§3.2.5 依据）——
+> 诱发效果（trigger_condition∈{ON_*, CONDITIONAL_IGNITION_*}）产生的无持续时间关键词「无效」→ 自动推断为永久无效 NEGATE_EFFECT_PERMANENTLY (base=3.0)；
+> 此前 G6 标记的"duration推断缺失"从低严重度可接受 → 实际是高估了风险——规则书澄清后永久无效才是正确解读，修复后base_value从2.5修正为3.0
+>
+> **上版更新 (P32)**：spell_speed 推演规则1关键词检测从"回合"扩展为"回合/阶段/步骤"通配模式——
 > 覆盖「自己·对方的主要阶段才能发动」等非回合关键词的 Quick Effect 检测（G1·P1）；
 > ON_USED_AS_MATERIAL timing_window_multiplier 在 §3.3 时机窗口表显式补全——0.45，含可主动触发修正规则与 SUMMON_TYPE_FILTER 联动（G2·P2）；
 > PLACE_CARD_TO_FIELD 新增 placement_face_down_multiplier——区分「盖放」与「表侧表示放置」的延迟使用机会成本（G3）；
@@ -1624,8 +1628,8 @@ DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有�
 | NEGATE_ACTIVATION | 3.0 | 无效发动（卡被无效后送墓，不计算为场上发动） |
 | NEGATE_ACTIVATION_AND_DESTROY | 3.5 | 无效并破坏 |
 | NEGATE_SUMMON | 3.5 | 无效特殊召唤（如"那次特殊召唤无效，那只怪兽破坏"）。**区别于 NEGATE_ACTIVATION（无效卡的发动）**：召唤本身不是"发动"行为，而是召唤行为。NEGATE_SUMMON 反制的是"召唤"这一动作，而非"卡的发动"。在 OCG 规则中两者窗口不同（召唤之际 vs 卡发动之际），但战术价值相近。提取：文本含"那次特殊召唤无效"+"破坏"→ NEGATE_SUMMON。NEGATE_SUMMON 的基础价值与 NEGATE_ACTIVATION_AND_DESTROY 相同（3.5），因为无效+破坏的组合价值等价。若仅含"无效"不含"破坏"→ 价值降至 2.5（相当于 NEGATE_EFFECT 等级） |
-| NEGATE_EFFECT | 2.5 | 仅无效效果（卡仍留在场上） |
-| NEGATE_EFFECT_PERMANENTLY | 3.0 | 永久无效 |
+| NEGATE_EFFECT | 2.5 | 仅无效效果（卡仍留在场上）——**默认值**，适用于含持续时间关键词（如"直到回合结束时"）的临时无效 |
+| NEGATE_EFFECT_PERMANENTLY | 3.0 | 永久无效——**直接匹配**文本含"永久无效"等关键词，**或**由 duration 推断规则自动提升（见下方⚠️规则） |
 | NEGATE_ALL_ON_FIELD | 4.0 | 全场无效 |
 
 提取：
@@ -1636,6 +1640,54 @@ DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有�
 区分 NEGATE_ACTIVATION 与 NEGATE_EFFECT：
 - 含 "发动无效" → NEGATE_ACTIVATION
 - 含 "效果无效" 且不含 "发动无效" → NEGATE_EFFECT
+
+**⚠️ duration 自动推断规则（P33新增·G6修复·OCG规则书§3.2.3/§3.2.5依据）**：
+
+当 NEGATE_EFFECT 匹配成功（初步atom_type=NEGATE_EFFECT, base=2.5）后，在以下条件**全部满足**时，自动将 atom_type 提升为 NEGATE_EFFECT_PERMANENTLY（base=3.0）：
+
+1. **无持续时间关键词**：文本不含 `直到回合结束时` / `这个回合中` / `直到结束阶段` / `只要.{0,10}(存在|在场)` / `在.{0,10}期间` / `暂时` 等任何临时性/条件性持续时间标记
+2. **效果来源是诱发类型**：Effect.trigger_condition ∈ {所有 ON_* 触发条件} ∪ {CONDITIONAL_IGNITION_FROM_*} ——即效果是一次性结算的（非 PASSIVE 永续、非 AUTO_APPLY）
+3. **OCG规则依据**：诱发效果（§3.2.3）是"在特定时点发动→结算完成后即结束"的一次性效果。其施加的"无效"在结算后没有天然的解除机制→永久有效。这与永续效果（§3.2.5，"只要XX在场上存在"驱动）不同——永续效果的效果状态本身随卡片离场而消失；但诱发效果施加的状态是"结算后留下的持续性标记"，不绑定任何持续条件→不会自动解除
+
+**推断逻辑伪代码**：
+```python
+def infer_negate_duration(atom, effect):
+    if atom.type != "NEGATE_EFFECT":
+        return atom  # 不是无效类效果，不干预
+    
+    # 检查1：无持续时间关键词
+    DURATION_KEYWORDS = [
+        "直到回合结束时", "这个回合中", "直到结束阶段", "直到回合结束",
+        "只要.{0,10}(存在|在场)", "在.{0,10}期间", "暂时",
+        "这个回合", "直到下个回合", "直到战斗阶段结束时"
+    ]
+    has_duration = any(re.search(kw, effect.effect_text) for kw in DURATION_KEYWORDS)
+    if has_duration:
+        return atom  # 有显式持续时间 → 保持 NEGATE_EFFECT (base=2.5)
+    
+    # 检查2：是诱发类型（一次性结算）
+    tc = effect.trigger_condition
+    is_trigger_type = (
+        tc is not None 
+        and tc.name.startswith("ON_")  # ON_DESTROYED, ON_SENT_TO_GY, ON_USED_AS_MATERIAL, etc.
+        or tc in ["CONDITIONAL_IGNITION_FROM_HAND", "CONDITIONAL_IGNITION_FROM_GY",
+                  "CONDITIONAL_IGNITION_FROM_HAND_GY", "CONDITIONAL_IGNITION_FROM_BANISH",
+                  "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE"]
+    )
+    if not is_trigger_type:
+        return atom  # PASSIVE/AUTO_APPLY/IGNITION → 不自动推断，保持 NEGATE_EFFECT
+    
+    # 通过 → 提升为永久无效
+    atom.type = "NEGATE_EFFECT_PERMANENTLY"
+    atom.base_value = 3.0
+    return atom
+```
+
+**适用示例**：
+- ✅ 星辰龙天蝎龙效果②「可以把对方场上1只表侧表示怪兽的效果无效」→ 无duration关键词 + 诱发效果(ON_USED_AS_MATERIAL) → 自动提升为 NEGATE_EFFECT_PERMANENTLY (3.0)
+- ❌ 效果遮蒙者「直到回合结束时无效」→ 含duration关键词 → 保持 NEGATE_EFFECT (2.5)
+- ❌ 血魔D「只要这张卡在场上表侧表示存在，对方场上的怪兽的效果无效化」→ PASSIVE永续，非诱发类型 → 走LOCK路径，不适用此推断
+- ✅ 「这张卡被战斗破坏送去墓地时，以场上1只怪兽为对象才能发动。那只怪兽的效果无效。」→ 无duration + ON_BATTLE_DESTROYED诱发 → 自动提升为 NEGATE_EFFECT_PERMANENTLY (3.0)
 
 ### G0. 链式隐式无效检测（Implicit Chain Negation）
 
