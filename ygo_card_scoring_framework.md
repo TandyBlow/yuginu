@@ -1,6 +1,13 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P34)**：LOCK_ACTIVATE 原子粒度拆分——LOCK_ACTIVATE_SPELL / LOCK_ACTIVATE_TRAP / LOCK_ACTIVATE_SPELL_TRAP 三态建模，修复「宣言单一卡种类封锁」被高估为「魔法·陷阱全封」的粒度问题（GAP-1）；
+> **最新更新 (P35)**：条件性效果获得 ConditionalEffectGrant 机制——覆盖「这张卡有「XX」在作为超量素材的场合，得到以下效果」的素材条件解锁模式（XYZ怪兽常见，填补系统性缺口·GAP-CRITICAL）；
+> ON_*_SUMMON 自身约束效果的物理一次性自动修正——frequency_multiplier 从 NO_RESTRICTION(×2.0) 自动修正为 ×1.0，防止高估每copy仅触发一次的效果（GAP-MEDIUM）；
+> BATTLE_POSITION scope 质量乘数子类型分化——FACEUP_ATTACK(0.75) / FACEUP_DEFENSE(0.75) / FACEDOWN_DEFENSE(0.65) / ANY_DEFENSE(0.80)，替代统一0.9的粗粒度建模（GAP-LOW）；
+> 超量素材数量 min_monsters>2 的 ISD specificity 额外折扣——M=3→×0.667, M=4→×0.50，反映多素材凑齐难度（ISSUE-4.3修复）；
+> 取对象可选择性溢价与 BATTLE_POSITION scope 窄化的交互折扣——窄scope时取对象非取对象加成从×1.3降为×1.15~×1.05（ISSUE-4.4修复）；
+> ICP 聚合公式新增 conditional_effect_grant_factor 乘数位；框架可观赏性：ConditionalEffectGrant 结构定义、§2.6 规则8提取、质量乘数子类型表
+>
+> **上版更新 (P34)**：LOCK_ACTIVATE 原子粒度拆分——LOCK_ACTIVATE_SPELL / LOCK_ACTIVATE_TRAP / LOCK_ACTIVATE_SPELL_TRAP 三态建模，修复「宣言单一卡种类封锁」被高估为「魔法·陷阱全封」的粒度问题（GAP-1）；
 > LOCK 新增 activation_window 字段——区分「全回合无条件封锁」与「仅在自己怪兽攻击时生效」的条件性LOCK窗口，防止 2~3 倍高估（GAP-2）；
 > 新增「宣言选择（DECLARATION_CHOICE）」机制——对「宣言卡的种类（怪兽·魔法·陷阱）」等运行时三选一模式建模，LOCK 价值取 max(各选项) 而非求和，配合 CHOOSE_ONE_PER_TURN 频率限制形成完整的选择计量体系（GAP-3）；
 > 新增 NAME_CHANGE 原子类型（W）——覆盖卡名变更效果（含持续时间、scope 限定、字段内协同等维度的完整建模），填补效果②完全无法计分的严重缺口（GAP-4·CRITICAL）；
@@ -226,6 +233,9 @@ Effect {
         # "全部素材都是仪式怪兽"。若存在 → 该 PASSIVE 效果的价值额外 ×0.6（极苛刻条件折扣）
     atoms: List[AtomEffect]      # 原子效果列表（见 §3.1）
     costs: List[CostAtom]        # 费用原子列表（见 §3.5）
+    conditional_effect_grant: ConditionalEffectGrant | None  # P35新增·GAP-CRITICAL修复：条件性效果获得（见 §2.6 规则8）
+        # 若为 None → 无素材条件解锁效果
+        # 若非空 → 该效果实际仅在素材条件满足时才可获得（如"这张卡有「XX」在作为超量素材的场合，得到以下效果"）
 }
 
 > **分区域频率限制**（灵摆怪兽）：灵摆卡有两套独立频率限制（灵摆效果 vs 怪兽效果），
@@ -656,7 +666,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 
 | 枚举值 | 中文文本模式 | 说明 |
 |--------|-------------|------|
-| NO_RESTRICTION | 无限制文本 | 可无限次使用（受其他约束）。**P24修复·G13**：对包含 SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY / SS_SELF_FROM_BANISH 原子的怪兽效果，若文本中无任何频率限制声明（即匹配到 NO_RESTRICTION），则这些 SS_SELF 原子的 frequency_multiplier 自动降级为 1.5（SOFT_OPT 等效），而非默认的 2.0。理由：现代游戏王中几乎所有"从手卡自身特召"的效果都有 Hard OPT 或 Soft OPT，"完全无限制从手卡特召"在现代卡中极为罕见（仅存在于极少数早期旧卡）。此默认折扣仅适用于怪兽卡的 SS_SELF 类原子（魔陷天然 ONE_TIME_USE 不受影响）。若 OCG 裁定确认该卡确实无频率限制（需外部数据，非文本推断），可手动覆盖为 2.0 |
+| NO_RESTRICTION | 无限制文本 | 可无限次使用（受其他约束）。**P24修复·G13**：对包含 SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY / SS_SELF_FROM_BANISH 原子的怪兽效果，若文本中无任何频率限制声明（即匹配到 NO_RESTRICTION），则这些 SS_SELF 原子的 frequency_multiplier 自动降级为 1.5（SOFT_OPT 等效），而非默认的 2.0。理由：现代游戏王中几乎所有"从手卡自身特召"的效果都有 Hard OPT 或 Soft OPT，"完全无限制从手卡特召"在现代卡中极为罕见（仅存在于极少数早期旧卡）。此默认折扣仅适用于怪兽卡的 SS_SELF 类原子（魔陷天然 ONE_TIME_USE 不受影响）。若 OCG 裁定确认该卡确实无频率限制（需外部数据，非文本推断），可手动覆盖为 2.0。\n**P35新增·GAP-MEDIUM修复**：物理一次性触发自动修正——对满足以下全部条件的NO_RESTRICTION效果，frequency_multiplier 自动修正为 1.0（等效ONE_TIME_USE，因为该效果物理上每copy只能触发一次，不因文本未声明频率限制而可复用）：(1) trigger_condition ∈ {ON_XYZ_SUMMON, ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON, ON_LINK_SUMMON, ON_RITUAL_SUMMON}；(2) 文本含"这张卡"（自身约束——效果仅在自身被该方式召唤时触发，而非任意同调/超量等召唤事件）；(3) frequency_restriction == NO_RESTRICTION（文本无频率声明）。理由：一只怪兽在一次决斗中通常只能被特定方式召唤一次（除非被弹回额外卡组后重新召唤，但这需要额外手段+额外资源，正常对局中几乎不会发生），其ON_*_SUMMON触发效果物理上等价于ONE_TIME_USE。若OCG裁定确认该卡可被弹回后重新触发（需外部数据），可手动覆盖为 SOFT_OPT ×1.5。此修正与P24的G13修正不冲突——G13针对SS_SELF类主动效果，此修正针对ON_*_SUMMON被动触发效果——两者作用于不同的效果类型 |
 | ONE_TIME_USE | 天然一次性（魔法/陷阱卡发动后送墓） | 仅一次性使用，不可循环 |
 | HARD_OPT_CARDNAME | "这个卡名的效果1回合只能使用1次" | 全卡 Hard OPT |
 | HARD_OPT_CARDNAME_VARIANT_LAUNCH | "「XX」在1回合只能发动1张" | 卡名级发动次数限制（与HARD_OPT_CARDNAME同效，frequency_multiplier=1.0） |
@@ -1024,6 +1034,59 @@ patterns = {
    - 条件分支ICP = 0.15 + 1.55 + 1.25 + 0.488 = 3.438
    - 对比旧版全加(6.65) → 修复后降低 48%，符合实际对局中不总达到4张的现实
 
+8. **条件性效果获得（ConditionalEffectGrant）解析（P35新增·GAP-CRITICAL修复）**：
+   当效果文本包含"这张卡有「XX」在作为超量素材的场合，得到以下效果"或类似模式时，该效果并非无条件存在——必须先满足素材条件（特定卡名作为素材持续附着在此卡下），效果才被"解锁"。解析为 ConditionalEffectGrant 结构：
+
+   **解析步骤**：
+   a. 检测 effect_text 是否匹配素材条件解锁模式：`这张卡有「([^」]+)」在作为超量素材的场合，得到以下效果[。．.](.*)`
+   b. 日文模式：`このカードが「([^」]+)」を(?:Ｘ|エクシーズ)素材としている場合、以下の効果を得る[。](.*)`
+   c. 英文模式：`If this card has "([^"]+)" as (?:Xyz )?material, it gains the following effect\. (.*)`
+   d. 提取 material_condition：(1) card_name=捕获的卡名；(2) location=ATTACHED_AS_XYZ_MATERIAL；(3) is_continuous_check=True（素材必须持续附着，素材离场则效果丢失）
+   e. 将"得到以下效果"之后的文本拆分为独立Effect（该Effect的id独立编号），其 conditional_effect_grant 设置为提取的 ConditionalEffectGrant
+   f. 若后续文本含 ● 子项目符号 → 按 §2.6 规则7 进一步解析为 ConditionalAtomGroup（两种条件结构可嵌套：外层=ConditionalEffectGrant控制效果是否可用，内层=ConditionalAtomGroup控制运行时阈值分支）
+
+   **P(素材条件满足) 的默认估计值**：
+   ```
+   if D 可用:
+       # 检查D中是否有手段将该指定素材卡用作超量召唤的素材
+       material_card_in_D = D中存在该卡名的卡
+       if material_card_in_D:
+           # 该指定素材卡在D中 → 可用作素材的概率取决于它是否适合作为此XYZ怪兽的素材
+           # 素材等级匹配（如指定素材卡等级是否等于此XYZ怪兽的rank所需等级）
+           P_material = 0.50  # 默认中等概率（卡在D中，但需要场上同时有它+凑齐其他同等级素材）
+           if D中该指定素材卡有自身特召能力:
+               P_material = 0.65  # 自身特召能力降低了凑素材的门槛
+       else:
+           P_material = 0.05  # 极低概率（D中没有该指定素材卡，除非通过"卡名当作XX使用"等替代手段）
+   else:
+       P_material = 0.30  # 默认保守估计（全卡池中指定卡名用于素材的概率）
+   ```
+
+   **ICP 聚合时的处理**：
+   ```
+   if effect.conditional_effect_grant is not None:
+       # 该Effect是"条件性解锁"的——仅在素材条件满足时才可获得
+       raw_icp = calculate standard ICP for effect.atoms
+       # timing_window_multiplier 叠加 P(素材条件满足) 折扣
+       # 不与自身已有的 timing_window 冲突——这是外层条件的额外概率因子
+       effect_icp = raw_icp × P_material_satisfied
+   else:
+       effect_icp = standard ICP for effect.atoms
+   ```
+
+   **与 ConditionalEnhancement 的区别**：
+   - ConditionalEnhancement（§2.6 规则6）：召唤时一次性判定素材条件，满足则"再"获得额外增强（增强是附加在基础效果之上的并行效果，素材离场后增强不丢失）
+   - ConditionalEffectGrant（§2.6 规则8）：素材条件是持续性的前提（素材必须在卡下面持续附着），满足时"解锁"一个完全独立的Effect（素材离场后效果丢失，该Effect整体不可用）
+   - 关键区别：(1) 持续性——Enhancement是一次性判定，Grant是持续检查；(2) 效果归属——Enhancement的增强原子是额外append到基础Effect的，Grant解锁的是整个独立Effect
+
+   **常见变体及覆盖范围**：
+   | 文本模式 | 卡类型 | 说明 |
+   |---------|--------|------|
+   | "这张卡有「XX」在作为超量素材的场合，得到以下效果" | XYZ怪兽 | 标准XYZ素材条件解锁（最常见，如No.39 希望皇 霍普系列） |
+   | "这张卡有「XX」在作为超量素材的场合，●..." | XYZ怪兽 | 带有●子弹符号的条件解锁效果（含嵌套ConditionalAtomGroup） |
+   | "持有「XX」作为超量素材的这张卡得到以下效果" | XYZ怪兽 | 被动语态变体（效果归属同标准模式） |
+   | "这张卡有「XX」在作为融合素材的场合" | 融合怪兽 | 融合素材条件解锁（较罕见，因融合素材通常离场后不保留） |
+
 **is_mandatory 对 ICP 的影响**：
 - is_mandatory = True → 效果必然发动，触发概率 = 1.0，不受 timing_word 惩罚
 - is_mandatory = False → 效果可选发动，触发概率 = 0.9（默认玩家会在有利时发动），受 timing_word 惩罚（WHEN × 0.85）
@@ -1088,6 +1151,33 @@ ConditionalAtomGroup {
 # Effect 新增字段：conditional_enhancement: ConditionalEnhancement | None（GAP-2修复）
 # 若为 None → 无素材条件增强
 # 若非空 → 效果包含"用X为素材时再Y"的素材条件附加模式，base_atoms 总是生效，enhanced_atoms 仅在素材条件满足时生效
+# Effect 新增字段：conditional_effect_grant: ConditionalEffectGrant | None（P35新增·GAP-CRITICAL修复）
+# 若为 None → 无素材条件解锁效果
+# 若非空 → 该效果仅在满足素材条件时才可获得（如"这张卡有「XX」在作为超量素材的场合，得到以下效果"）
+# ConditionalEffectGrant 与 ConditionalEnhancement 的区别：
+#   - ConditionalEnhancement：召唤时一次性判定素材条件，满足则"再"并行获得额外增强（增强是附加在基础效果之上的）
+#   - ConditionalEffectGrant：素材条件是持续性的前提（素材必须在卡下面持续存在），满足时"解锁"一个完全独立的Effect；素材离场后效果丢失
+#   - ConditionalEffectGrant 在提取时表现为：该Effect是否"实际存在"依赖于material_condition的满足
+
+# === ConditionalEffectGrant 结构（P35新增·GAP-CRITICAL修复）===
+# 当效果文本包含"这张卡有「XX」在作为超量素材的场合，得到以下效果"或类似模式时，
+# 该Effect并非无条件存在——必须在素材条件（特定卡作为素材持续附着）满足时，效果才"解锁"。
+ConditionalEffectGrant {
+    material_condition: MaterialCondition  # 素材持续存在条件
+        # type: HAS_SPECIFIC_MATERIAL（有特定卡作为素材）
+        # card_name: str（指定素材的卡名，如"机装天使 引擎天兵"）
+        # location: ATTACHED_AS_XYZ_MATERIAL（作为超量素材附着）
+        # is_continuous_check: bool（True=持续检查素材是否存在；False=仅召唤时判定一次）
+    granted_effect_ref: int | None  # 被grant的Effect的id引用（在Effect分段后关联），若为None则此Effect自身即为被grant的效果
+    P_material_satisfied: float     # P(素材条件满足)的默认估计值（≈0.30~0.50，取决于D中是否有手段用指定卡作素材）
+}
+# ConditionalEffectGrant 的提取时机在§2.6中作为独立的预处理步骤（规则8），先于编号效果分段。
+# 提取正则：`这张卡有「([^」]+)」在作为超量素材的场合，得到以下效果[。．.](.*)`
+# 日文模式：`このカードが「([^」]+)」をＸ素材としている場合、以下の効果を得る[。](.*)`
+# 英文模式：`If this card has "([^"]+)" as (Xyz )?material, it gains the following effect\. (.*)`
+# 提取后：(1) 将"得到以下效果"之后的文本（通常为●子项或无编号效果文本）拆分为独立Effect；
+# (2) 将该Effect的 conditional_effect_grant 设置为对应的 ConditionalEffectGrant 结构；
+# (3) 该Effect的timing_window_multiplier叠加P(material_satisfied)折扣（即最终窗口=input_window × P_material_satisfied）
 
 # ● 子项目提取正则（简体中文）：
 # ●(\d+)张以上[：:](.{0,60}?)(?=●|$)
@@ -1625,6 +1715,7 @@ DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有�
 - 含 "以...为对象" / "选择...为对象" / "target" → 取对象
 - 含 "选" 但不含 "为对象" → 需看 OCG 裁定。简化处理：若"选"出现在效果文本（非费用文本）中且后续是单张/单只 → 取对象。若"选"之后是"全部"→ 不取对象。若"选X张"且无"为对象" → 默认为取对象（保守估计）。
 - **战斗对象指代（特殊规则）**：若效果在战斗相关触发（ON_DAMAGE_STEP / ON_BATTLE_DAMAGE / ON_ATTACK_DECLARED）中，文本含"那只怪兽"→ 这是指代已确定的战斗对象，**不取对象**。战斗已经确定了攻击对象和攻击目标，战斗破坏效果不以"选择对象"的方式运作（OCG规则：战斗破坏效果不取对象）。此规则防止误将战斗破坏判定为取对象。
+- **（P35新增·ISSUE修复）取对象"可选择性"溢价与scope窄化的交互折扣**：取对象效果的价值部分来自其可选择性（在场上所有可选目标中挑最优），但当scope含BATTLE_POSITION约束（如"场上守备表示存在的1只怪兽"）时，可选目标池显著缩小（守备表示约减半）。此时取对象的非取对象加成（×1.3）应部分折扣：(1) 若scope含BATTLE_POSITION且quality_multiplier ≤ 0.80 → 取对象非取对象加成从×1.3降为×1.15（折扣约12%，对应目标池约减半的可选择性损失）；(2) 若scope含BATTLE_POSITION_FACEDOWN_DEFENSE（最窄，×0.65）→ 加成降为×1.05（极窄目标池，几乎无选择性溢价）。此折扣与BATTLE_POSITION scope自身的quality_multiplier是乘数叠加关系——quality_multiplier反映"能找到目标的概率"，此折扣反映"在有限池中选择最优目标的空间"。判定流程：在atom.is_targeting=True且scope含BATTLE_POSITION时，自动查询scope的quality_multiplier，若≤0.80则应用对应的取对象加成折扣
 
 **G. 无效（NEGATION）**
 
@@ -3077,7 +3168,11 @@ rider_patterns = {
 | CARD_TYPE | 见子类型表 | 效果指定了卡片类型（怪兽/魔法/陷阱）。**P22修复**：细化为子类型乘数，不再统一 0.85。子类型："魔法·陷阱卡"（复合）=1.0，"怪兽卡"/"怪兽"=0.85，"魔法卡"=0.75，"陷阱卡"=0.65。"魔法·陷阱卡"覆盖场上约50%的卡（排除怪兽），比仅"魔法卡"（约30%）或仅"陷阱卡"（约15%）广，故乘数更高。见下表 |
 | MONSTER_CARD_TYPE | 0.75 | 效果指定了怪兽卡类型（通常/效果/融合/同调/超量/链接），如"融合怪兽" |
 | SUMMON_TYPE | 0.8 | 效果指定了召唤方式类型（特殊召唤的/通常召唤的），如"和特殊召唤的怪兽进行战斗" |
-| BATTLE_POSITION | 0.9 | 效果指定了表示形式（攻击表示/守备表示） |
+| BATTLE_POSITION | 见子类型表 | 效果指定了表示形式（攻击表示/守备表示）。**P35新增·GAP-LOW修复**：BATTLE_POSITION的子类型分化——不同表示形式的场上怪兽占比差异显著，统一0.9高估了窄表示形式（如里侧守备）的目标可达性。见下表 |
+| BATTLE_POSITION_FACEUP_ATTACK | 0.75 | **P35新增**：限定为表侧攻击表示的怪兽。约50%的场上怪兽是攻击表示，目标池约半。用于scope中"攻击表示的怪兽"约束 |
+| BATTLE_POSITION_FACEUP_DEFENSE | 0.75 | **P35新增**：限定为表侧守备表示的怪兽。约20~30%的场上怪兽是守备表示（含表侧），目标池较窄。用于scope中"守备表示的怪兽"约束 |
+| BATTLE_POSITION_FACEDOWN_DEFENSE | 0.65 | **P35新增**：限定为里侧守备表示的怪兽。约15~20%的场上怪兽是里侧，目标池最窄。用于scope中"里侧守备表示的怪兽"约束 |
+| BATTLE_POSITION_ANY_DEFENSE | 0.80 | **P35新增**：限定为守备表示的怪兽（含表侧+里侧）。比仅表侧守备(0.75)略宽（多了里侧怪兽的额外目标池）。用于scope中"守备表示存在的怪兽"约束（如"场上守备表示存在的1只怪兽"） |
 | CONTROL | 0.85 | 效果指定了控制者。质量乘数0.85反映 OWN（限定自己）缩小了约15%的目标范围（排除对方的同名卡/同范围卡）；OPPONENT（限定对方场上的卡）也缩小了目标范围。适用区域：自己场上/对方场上、自己墓地/对方墓地、自己除外区/对方除外区。对于墓地/除外区的CONTROL=OWN，因"自己墓地"天然包含此卡的合法目标集合（对方墓地中的卡通常不能被自己取对象），quality_multiplier 维持0.85 |
 | **MONSTER_SUB_CONSTRAINT（ISSUE-2修复）** | ×0.9 | 当效果目标限定为"怪兽"（而非"卡"）时，在已匹配的 scope 基础上额外应用此约束因子。"怪兽"将目标排除魔陷区域，进一步缩小约60%目标。当 scope 同时含 CONTROL 和"怪兽"描述时：最终 quality = CONTROL乘数 × MONSTER_SUB_CONSTRAINT = 0.85 × 0.9 = 0.765。此因子作为复合乘数的额外层，与 scope 的 AND 组合并列应用。提取规则：检查效果文本中的目标描述是否含"怪兽"（排除"卡"），若含"怪兽"且作用区域在场上 → 应用 MONSTER_SUB_CONSTRAINT。若作用区域在墓地/除外区/手卡/卡组 → 不应用（那些区域天然只含怪兽目标时无需额外折扣） |
 | ABILITY | 0.70 | 效果指定了怪兽能力标签（调整/二重/灵魂/反转/卡通/同盟），如"战士族调整"。缩小了约30%的候选池（调整怪兽约占怪兽总量的10%~15%，二重/灵魂/卡通更稀少）|
@@ -3271,6 +3366,9 @@ ICP = clamp(5
           × conditional_enhancement_factor)  # conditional_enhancement_factor: 素材条件增强原子的额外乘数 = P(素材条件满足)（GAP-2修复·新增）。
                                              #   对 base_atoms → 1.0（总是生效），对 enhanced_atoms → P(素材条件满足)（默认=0.30）。
                                              #   无 conditional_enhancement 时 → 1.0
+          × conditional_effect_grant_factor)  # conditional_effect_grant_factor: 条件性效果获得的解锁概率 = P(素材条件满足)（P35新增·GAP-CRITICAL修复）。
+                                             #   对 conditional_effect_grant != None 的Effect → P(material_satisfied)（默认=0.30，见§2.6规则8）。
+                                             #   无 conditional_effect_grant 时 → 1.0
     + Σ(atom.rider_penalty if atom.rider else 0)
     + Σ(cost_atom.value)
     + protection_score
@@ -3807,6 +3905,13 @@ MaterialRequirement {
 - 素材要求种族（仅种族约束，无属性/字段限定）→ 0.55 | **P28新增·GAP-3修复**：纯种族约束介于"种族+属性"(0.5)和"种族或属性"(0.6)之间。仅按种族筛选（如"机械族怪兽2只"），不含属性的二级过滤。类似单维度约束的宽松版本 |
 - 素材要求种族或属性 → 0.6
 - 素材要求"N星怪兽×M"且等级N为固定值 → 0.75（比"任意怪兽"窄，比"字段"通常宽）
+  **P35新增·ISSUE修复**：min_monsters数量折扣——对超量素材行，min_monsters（素材数量M）直接影响出场难度。M=2是超量怪兽的标准门槛（大多数Rank 3-4 XYZ怪兽需要2只素材），M≥3则显著提高了场面资源要求（需凑齐3只同等级怪兽）。修正规则：
+  - M=2（标准门槛）→ 不额外折扣（specificity维持原值）
+  - M=3 → specificity × (2/3) ≈ ×0.667（需要多1只同等级怪兽，资源门槛约+50%）
+  - M=4 → specificity × (2/4) = ×0.50（极少见的4素材超量，资源门槛极高）
+  - M≥5 → specificity × (2/M)，下限×0.25（理论极值，如5素材超量）
+  - 此折扣在等级密度分化修正**之后**叠加：`final_specificity = static_specificity × level_density_factor × (2 / max(min_monsters, 2))`
+  - 对融合/链接/同调怪兽的素材数量折扣同理适用（min_monsters > 2 时统一应用），因为这些召唤方式同样需要更多场面资源
   **P30新增·ISSUE-3 等级密度分化修正**：固定等级约束对所有等级默认统一为 specificity=0.75，但不同等级的怪兽在全卡池中的密度差异显著。低等级（Lv1-2）怪兽在全卡池中占比约8~10%，远低于中等级（Lv3-4，约 40~50%）和高等级（Lv5+，约 35~40%）。因此"1星怪兽×2只以上"比"4星怪兽×2"的实际出场难度更高——卡池中可用的 Lv1 怪兽更少、更难凑齐2只。修正规则：
   - Lv1：specificity ×0.85（0.75→0.6375）。等级1怪兽极少（约5~8%），凑齐2只同名星级的难度显著高于Lv4
   - Lv2：specificity ×0.92（0.75→0.69）。等级2怪兽略多于Lv1（约8~12%）
@@ -4458,6 +4563,13 @@ SUMMON_TYPE_PATTERNS = [
 BATTLE_POSITION_PATTERNS = [
     r'(攻击表示|守备表示|里侧守备表示|表侧攻击表示|表侧守备表示)',
 ]
+# P35新增·BATTLE_POSITION子类型映射：
+# "攻击表示" / "表侧攻击表示" → value=FACEUP_ATTACK, quality_multiplier=0.75
+# "守备表示" → value=ANY_DEFENSE, quality_multiplier=0.80（含表侧+里侧守备）
+# "表侧守备表示" → value=FACEUP_DEFENSE, quality_multiplier=0.75
+# "里侧守备表示" → value=FACEDOWN_DEFENSE, quality_multiplier=0.65
+# 判定逻辑：先检测"里侧守备表示"（最窄）→"表侧守备表示"→"表侧攻击表示"→回退"守备表示"→"攻击表示"（最宽）
+# 优先级从窄到宽，防止"表侧守备表示"被"守备表示"的宽泛匹配覆盖
 CONTROL_PATTERNS = [
     r'(自己场上|对方场上|自己场上的|对方场上的)',
 ]
