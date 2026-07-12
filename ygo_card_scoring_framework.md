@@ -1,7 +1,10 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P41)**：以灵魂鸟神-彦孔雀全维度覆盖分析驱动的11项系统性缺口修复——效果文本推断is_spirit规则（P41-2·ABILITY scope补全·§2.2）、"选...回到手卡"非取对象BOUNCE判定修复（P41-3·§3.2.1 F）、SELF_RETURN_TO_HAND原子类型负收益建模（P41-4·§3.2.1新增）、仪式ISD双通道解放资源路径（P41-5·墓地除外替代·§4.1.1）、VUL自发离场时间脆弱性（P41-6·§6.3）、"最多N"上下界天花板评分机制（P41-7·§3.2.1 C/F）、RIDER_IGNORE_SUMMON_COND冗余检测（P41-8·§3.2.1）、CompoundTrigger存活概率与VUL联动（P41-9·§2.4.1）、Token→仪式解放闭环SYN/TO建模（P41-10·§5.5）、仪式召唤出场前干扰窗口DB建模（P41-11·§6.1）、能力标签矛盾检测规则扩展（P41-12·§5.6）。
-> 新增导航锚点：§2.2 效果文本is_spirit推断（P41-2）、§3.2.1 F 非取对象选回判定（P41-3）、§3.2.1 SELF_RETURN_TO_HAND（P41-4）、§4.1.1 仪式双通道解放（P41-5）、§6.3 自发离场脆弱性（P41-6）、§3.2.1 上下界评分（P41-7）、§3.2.1 IGNORE_SUMMON_COND冗余检测（P41-8）、§2.4.1 survival_VUL联动（P41-9）、§5.5 Token仪式闭环（P41-10）、§6.1 仪式出场前干扰（P41-11）、§5.6 能力标签矛盾扩展（P41-12）
+> **最新更新 (P42)**：以灵魂鸟-巫鹤全维度覆盖分析驱动的8项系统性缺口修复——CompoundTrigger"自身召唤·反转+结束阶段"复合模式映射补全（P42-1·§2.4.1·GAP-1）、"不能特殊召唤"前导剥离规则扩展（P42-2·§2.6·GAP-2）、SELF_IN_MONSTER_ZONE TriggerConstraint新增（P42-3·§2.4.2·GAP-3）、SELF_EXCLUDED scope通用排除修饰器（P42-4·§3.1·GAP-4）、Spirit回手物理频率约束自动修正（P42-5·§2.5·GAP-5·Spirit专属）、Spirit机制性回手语境豁免折扣（P42-6·§3.4.1·DIV-2）、低ATK自发离场怪兽VUL wait_strategy反向修正（P42-7·§6.3·DIV-3）、Card对象cannot_be_special_summoned标记位（P42-8·§2.2·§9.4）。
+> 新增导航锚点：§2.4.1 CompoundTrigger自召唤模式（P42-1）、§2.4.2 SELF_IN_MONSTER_ZONE（P42-3）、§3.1 SELF_EXCLUDED修饰器（P42-4）、§2.5 Spirit回手物理频率约束（P42-5）、§3.4.1 Spirit回手语境豁免（P42-6）、§6.3 低ATK wait_strategy反向修正（P42-7）
+>
+> **上版更新 (P41)**：以灵魂鸟神-彦孔雀全维度覆盖分析驱动的11项系统性缺口修复——效果文本推断is_spirit规则（P41-2·ABILITY scope补全·§2.2）、"选...回到手卡"非取对象BOUNCE判定修复（P41-3·§3.2.1 F）、SELF_RETURN_TO_HAND原子类型负收益建模（P41-4·§3.2.1新增）、仪式ISD双通道解放资源路径（P41-5·墓地除外替代·§4.1.1）、VUL自发离场时间脆弱性（P41-6·§6.3）、"最多N"上下界天花板评分机制（P41-7·§3.2.1 C/F）、RIDER_IGNORE_SUMMON_COND冗余检测（P41-8·§3.2.1）、CompoundTrigger存活概率与VUL联动（P41-9·§2.4.1）、Token→仪式解放闭环SYN/TO建模（P41-10·§5.5）、仪式召唤出场前干扰窗口DB建模（P41-11·§6.1）、能力标签矛盾检测规则扩展（P41-12·§5.6）。
+> 新增导航锚点（P41）：§2.2 效果文本is_spirit推断（P41-2）、§3.2.1 F 非取对象选回判定（P41-3）、§3.2.1 SELF_RETURN_TO_HAND（P41-4）、§4.1.1 仪式双通道解放（P41-5）、§6.3 自发离场脆弱性（P41-6）、§3.2.1 上下界评分（P41-7）、§3.2.1 IGNORE_SUMMON_COND冗余检测（P41-8）、§2.4.1 survival_VUL联动（P41-9）、§5.5 Token仪式闭环（P41-10）、§6.1 仪式出场前干扰（P41-11）、§5.6 能力标签矛盾扩展（P41-12）
 > 注：原覆盖分析中识别的"setcode=0导致字段失效"不是框架缺口——框架设计原则规定字段只从setcode查，查不到即无字段。灵魂鸟系列setcode全为0是数据库数据问题，不应在框架内做启发式推断。
 >
 > **上版更新 (P40)**：以杀人蜂二次覆盖验证驱动的3项缺口修复——ATK归一化表1300边界阶梯跃迁平滑化（P40-1·1.8×→1.40×）、EFF维度Lv1~4通常怪兽性价比区分度修复（P40-2·stat_opportunity_cost因子）、R20 TI/TO因果匹配补充建模（P40-3·双向协同路径）。
@@ -230,6 +233,8 @@ Card {
     summon_origin_requirement: Enum | None  # PASSIVE/AUTO_APPLY效果的前置出场方式条件
         # RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED / LINK_SUMMONED /
         # SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY_SUMMONED
+    cannot_be_special_summoned: bool  # P42新增：是否含有"这张卡不能特殊召唤"限制声明（从效果文本前导剥离提取，见§2.6规则2扩展）
+    cannot_be_normal_summoned: bool   # 是否含有"这张卡不能通常召唤"限制声明（从效果文本前导剥离提取）
 }
 ```
 
@@ -468,6 +473,44 @@ CompoundTrigger {
 | "超量召唤的回合的结束阶段"（P17修复） | ON_XYZ_SUMMON | ON_END_PHASE | SAME_TURN |
 | "链接召唤的回合的结束阶段"（P17修复） | ON_LINK_SUMMON | ON_END_PHASE | SAME_TURN |
 | "被送去墓地的下个准备阶段" | ON_SENT_TO_GY | ON_STANDBY_PHASE | NEXT_TURN |
+| **"这张卡召唤·反转的回合的结束阶段发动"**（P42新增·GAP-1） | ON_SELF_SUMMONED_OR_FLIPPED | ON_END_PHASE | SAME_TURN |
+| **"这张卡召唤·特殊召唤的回合的结束阶段发动"**（P42新增·GAP-1） | ON_SELF_SUMMONED_OR_SS | ON_END_PHASE | SAME_TURN |
+| **"这张卡召唤·反转召唤·特殊召唤的回合的结束阶段发动"**（P42新增·GAP-1） | ON_SELF_SUMMONED_OR_FLIP_SUMMONED_OR_SS | ON_END_PHASE | SAME_TURN |
+| **"这张卡召唤的回合的结束阶段发动"**（P42新增·GAP-1） | ON_SELF_SUMMONED | ON_END_PHASE | SAME_TURN |
+
+**P42-1新增·自身事件→阶段复合触发模式**：
+
+以上四行新映射填补了CompoundTrigger对"自身事件（而非被动事件）+阶段"复合触发模式的覆盖盲区。此前CompoundTrigger仅通过正则 `(被[^的]+)的回合的(结束阶段|准备阶段|战斗阶段|主要阶段)才能发动` 匹配被动事件（"被送去墓地"、"被破坏"、"被除外"等），无法匹配主动事件（"这张卡召唤·反转"——自身出场行为）。新增的 primary_trigger 枚举如下：
+
+| 枚举值 | 说明 | timing_window（自身事件必然发生） |
+|--------|------|----------------------------------|
+| ON_SELF_SUMMONED | 该卡自身被通常召唤（通召必然发生，窗口≈1.0，但需存活到结束阶段） | 1.0 |
+| ON_SELF_SUMMONED_OR_FLIPPED | 该卡自身被通常召唤或反转（涵盖通召+反转召唤，Spirit标准模式） | 1.0 |
+| ON_SELF_SUMMONED_OR_SS | 该卡自身被通常召唤或特殊召唤 | 1.0 |
+| ON_SELF_SUMMONED_OR_FLIP_SUMMONED_OR_SS | 该卡自身被通常召唤·反转召唤·特殊召唤（三态全覆盖） | 1.0 |
+
+这些枚举**仅用于 CompoundTrigger 的 primary_trigger**，不参与独立的 trigger_condition 判定（自身召唤事件不是被动监听，而是卡自身出场行为）。timing_window = 1.0（自身召唤是确定性事件，一旦卡出场即已发生），但需叠加 secondary 的存活概率（见下文 survival_VUL 联动）。
+
+**CompoundTrigger 正则匹配扩展（P42-1）**：
+
+原有正则仅匹配被动事件模式 `(被[^的]+)的回合的...`，新增以下主动事件匹配模式：
+
+```python
+# P42-1新增·主动自身事件→阶段复合触发
+self_event_compound_patterns = [
+    r'(?:这张卡|此卡)(?:召唤·反转)的回合的(结束阶段|准备阶段|战斗阶段|主要阶段)',  # 通召or反转
+    r'(?:这张卡|此卡)(?:召唤·特殊召唤)的回合的(结束阶段|准备阶段|战斗阶段|主要阶段)',  # 通召or特召
+    r'(?:这张卡|此卡)(?:召唤·反转召唤·特殊召唤)的回合的(结束阶段|准备阶段|战斗阶段|主要阶段)',  # 三态
+    r'(?:这张卡|此卡)(?:召唤)的回合的(结束阶段|准备阶段|战斗阶段|主要阶段)',  # 仅通召
+]
+# 匹配后解析中点分隔：
+# "召唤·反转" → 取ON_SELF_SUMMONED_OR_FLIPPED（通召 OR 反转=两者任一发生）
+# "召唤·特殊召唤" → 取ON_SELF_SUMMONED_OR_SS
+# "召唤·反转召唤·特殊召唤" → 取ON_SELF_SUMMONED_OR_FLIP_SUMMONED_OR_SS
+# "召唤" → 取ON_SELF_SUMMONED
+```
+
+对于 effect_text 中不含"才能发动"但含"发动"（必发性）的模式（如Spirit回手的"这张卡召唤·反转的回合的结束阶段发动"），此正则同样适用——只需检查 secondary 的存活概率（不与"才能发动"绑定）。
 
 **CompoundTrigger 的触发概率** = primary 的触发概率 × secondary 的窗口存活概率：
 - primary 触发概率沿用 §3.2.1 I 中的触发概率乘数表
@@ -685,6 +728,7 @@ SummonMaterialCondition {
 | BATTLE_OPPONENT_ATK_RANGE | "和攻击力X以上的怪兽进行战斗" | 战斗触发 + 对手攻击怪兽的ATK在指定范围内。提取 min_atk（如"攻击力2200以上"→ min=2200）和 max_atk（如"攻击力X以下"→ max=X，无上限则为None）。此约束直接影响：（1）timing_window_multiplier 额外 ×0.85；（2）在 TI 匹配时作为 AND 条件检查，D 中若对方无 ATK≥X 的怪兽则该效果的 MAT/DB=0；（3）在 MAT DB 计算中，若对手卡组 ATK 中位数 < min_atk，则该效果触发概率急剧下降 |
 | SELF_MONSTER_IN_BATTLE | "自己怪兽进行战斗"（P30新增·GAP-5） | **己方怪兽参战约束**：战斗触发的前导条件——参战方必须是己方怪兽（而非对方怪兽）。此约束限定战斗方向：(1) 己方怪兽主动攻击（己方回合）→ 可触发；(2) 对方攻击己方怪兽（对方回合）→ 同样可触发（参战方仍为己方怪兽）。此约束不限定回合，仅限定"战场上谁的怪兽进入了战斗"。timing_window_multiplier 额外 ×0.90（相比"任意怪兽进行战斗"，约一半的战斗中己方怪兽是参战方）。提取正则：`自己怪兽进行战斗` / `自己的怪兽进行战斗` / `己方怪兽进行战斗`。此约束检测后自动与 trigger_condition（如 ON_DAMAGE_STEP_START）搭配，计算复合 timing_window |
 | EXCLUDES_SELF_AS_PARTICIPANT | "这张卡以外的自己怪兽"（P30新增·GAP-5） | **排除自身参战约束**：战斗触发或效果适用的前导条件——自身（C）不能是战斗的参战方，必须由其他怪兽进入战斗。此约束在卡自身 ATK 极低（如本卡 ATK=0）时几乎总是满足（玩家不会让 ATK=0 的卡主动攻击），但在特定情况下有意义：(1) 若 C 有 PASSIVE ATK 增益（出场后 ATK ≠ 0 → C 变成潜在参战方），则此约束排除了 C 攻击或被攻击触发效果的路径；(2) 若 C 被对手效果强制攻击，此约束使效果不触发。timing_window_multiplier 额外 ×0.92（自身偶尔会参战，约8%概率）。提取正则：`这张卡以外的(自己)?怪兽` / `这张卡以外的己方怪兽`。此约束常与 SELF_MONSTER_IN_BATTLE 同时出现（如"这张卡以外的自己怪兽进行战斗的伤害步骤开始时"→ SELF_MONSTER_IN_BATTLE + EXCLUDES_SELF_AS_PARTICIPANT），复合折扣 = 0.90 × 0.92 × 0.90（组合折中）= 0.745。提取规则：在条件子句解析（§2.4.2 提取规则）中，检测"这张卡以外"→ EXCLUDES_SELF；检测"自己怪兽"+"战斗"→ SELF_MONSTER_IN_BATTLE。两者均为战斗相关 TriggerConstraint，relation=AND（必须同时满足） |
+| **SELF_IN_MONSTER_ZONE** | "这张卡在怪兽区域存在"（P42新增·GAP-3） | **自身在怪兽区域作为发动条件**：该效果发动的前提是此卡自身已在怪兽区域存在（而非魔陷区、手卡、墓地等）。这是对效果发动时自身位置的约束——与此前 SELF_IN_GY（自身在墓地）和 SELF_IN_BANISH（自身在除外区）对称，但位置为怪兽区域。此约束对大多数主卡组怪兽而言"总是满足"（ISD路径已将卡放置到怪兽区，且效果①通常在该卡出场后使用），但仍需显式建模的原因：(1) 若此卡被卡的效果临时移动到魔陷区（如被当作装备卡或永续效果移动到后方），该效果不可发动；(2) 对灵摆怪兽，此约束区分"在怪兽区"和"在灵摆区"的不同发动条件；(3) 此约束意味着该效果不能在手卡/墓地从其他位置"遥控"发动。timing_window_multiplier 额外 ×0.92（绝大多数情况下满足，少量场景下例外）。提取正则：`这张卡在怪兽区域存在` / `此卡在怪兽区域存在` / `这张卡在怪兽卡区域存在`。判定规则：此约束需与 SELF_IN_GY、SELF_IN_BANISH 区分——检测文本含"怪兽区域"或"怪兽卡区域"（而非"墓地"或"除外状态"）→ SELF_IN_MONSTER_ZONE。若同时出现"这张卡在怪兽区域存在"和触发事件文本，则此约束为 relation=AND 的前置条件（必须先位置满足才能响应触发事件） |
 | **DESTROYED_BY_ARCHETYPE_EFFECT** | "被名字带有「XX」的卡的效果破坏"（P36新增·GAP修复） | **P36新增**：被特定字段卡的效果破坏的约束。trigger_condition 基础为 ON_DESTROYED / ON_EFFECT_DESTROYED，但破坏来源被进一步限定为"卡名含有指定字段的卡的效果"。此约束将触发窗口从"任意效果破坏"收窄到"仅指定字段的卡的效果破坏"，显著降低触发概率：(1) 需在己方卡组D中存在该字段且能主动破坏己方卡的效果（通常只有本家卡才具备此能力）；(2) 对方极少使用该字段的卡且恰好破坏此卡。timing_window_multiplier 额外 ×0.40（保守估计触发概率约为泛用被破坏的40%，因依赖己方有+场上同时有可被破坏的此卡+有本家破坏效果可用）。提取正则：`被名字带有「([^」]+)」的卡的效果破坏` / `被「([^」]+)」卡的效果破坏`。提取后：(1) constraint_type=DESTROYED_BY_ARCHETYPE_EFFECT；(2) scope=ScopeCondition(ARCHETYPE, 提取的字段名)；(3) relation=AND。此约束在 TI 匹配（§5.2）中作为 AND 条件检查——需要 D 中存在可主动破坏己方卡且属于指定字段的卡。若 D 中无符合条件的破坏源 → timing_window = 0（此效果在己方卡组中无法触发）。同时触发条件可能从 ON_DESTROYED 细分：若文本仅写"被效果破坏"（不含战斗）→ trigger_condition 先细分为 ON_EFFECT_DESTROYED(0.35)，再叠加此约束(×0.40)=0.14。若文本写"被战斗·效果破坏"（含双路径）→ ON_DESTROYED(0.45)×0.40=0.18。注：若 D 中存在可以主动用自身效果破坏此卡的本家卡，则 `可主动触发修正 ×1.5` 也适用 → 最终窗口=0.14×1.5=0.21 或 0.18×1.5=0.27 |
 
 **BATTLE_OPPONENT_ATK_RANGE 对 timing_window 的双重惩罚**：
@@ -701,6 +745,7 @@ SummonMaterialCondition {
   - 如 ON_ATTACK_DECLARED(0.5) + OWN_TURN → adjusted = 0.5 × 0.8 = 0.40
 - **P30新增·GAP-5**：SELF_MONSTER_IN_BATTLE 和 EXCLUDES_SELF_AS_PARTICIPANT 使用专用乘数（分别为 ×0.90 和 ×0.92），不使用通用 0.85 惩罚。两者同时存在时复合折扣 = 0.90 × 0.92 × 0.90 = 0.745（第三个 0.90 为组合折中系数，反映两约束同时满足的额外门槛）
   - 如 ON_DAMAGE_STEP_START(0.25) + SELF_MONSTER_IN_BATTLE + EXCLUDES_SELF_AS_PARTICIPANT → adjusted = 0.25 × 0.745 × 可主动触发加成 1.5 = 0.279
+- **P42新增·GAP-3**：SELF_IN_MONSTER_ZONE 使用专用乘数 ×0.92（绝大多数情况下满足）。此约束与 SELF_IN_GY(×0.85) 和 SELF_IN_BANISH(×0.80) 的位置约束体系对称——SELF_IN_MONSTER_ZONE 最易满足（卡已出场），故折扣最小（×0.92 vs ×0.85 vs ×0.80）。若同时存在 SELF_IN_MONSTER_ZONE 和 FIELD_CONDITION（场上条件），复合折扣 = 0.92 × 0.85 × 0.90 = 0.704（第三个 0.90 为组合折中系数）
 - 若约束表达了过滤条件（如 OPPONENT_MONSTER_IS_SPECIAL_SUMMONED），该过滤在 §5.2 TI 匹配时也作为 AND 条件检查，降低误匹配概率
 - 若 trigger_condition 本身未被细分（如 ON_DAMAGE_STEP），trigger_constraint 的存在能让评分更准确地反映触发频率
 
@@ -735,6 +780,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 5. 若触发条件文本以"对方回合"开头（如"对方回合的战斗伤害计算时才能发动"）→ OPPONENT_TURN，提取后从 condition_text 中移除该前缀再匹配 trigger_condition
 6. 若条件子句中出现"自己回合" / "自己主要阶段"（非"在主要阶段才能发动"这种已归入 trigger_condition 的）→ OWN_TURN
 7. 若条件子句中出现"这张卡在墓地存在的状态" + 事件触发词（"场合/时"）→ SELF_IN_GY（P23新增）。此约束告知触发时自身位置必须在墓地。同时检查 condition_text 中是否还有"自己把「XX」特殊召唤的场合"等事件约束 → SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT（P23新增）
+7b. （P42新增·GAP-3）若条件子句中出现"这张卡在怪兽区域存在" / "此卡在怪兽区域存在"（不含"墓地"或"除外"）→ SELF_IN_MONSTER_ZONE。此约束是效果发动的前置位置条件（自身必须在怪兽区域才能发动），timing_window_multiplier 额外 ×0.92。与 SELF_IN_GY（位置=墓地）和 SELF_IN_BANISH（位置=除外区）组成完整的位置约束三元组
 8. 若条件子句中出现"攻击力"+"以上"+"怪兽"+"战斗"且 trigger_condition 为 ON_ATTACK_DECLARED 或 ON_DAMAGE_STEP_* → BATTLE_OPPONENT_ATK_RANGE。提取 min_atk = 紧跟"攻击力"后的数字（如"2200以上"→ 2200），max_atk = 若含"以下"则提取否则 None
 9. （P29新增·缺口6修复）若条件子句中出现"场上有表侧表示的「XX」存在的场合" / "自己场上有「XX」存在的场合"等存在性卡名检查模式 → FIELD_HAS_SPECIFIC_CARD。提取「」中的卡名存入 scope=ScopeCondition(EXACT_NAME, 卡名)。判定优先于 FIELD_CONDITION——先检查是否为精确卡名存在性检查，若是则使用 FIELD_HAS_SPECIFIC_CARD（更窄的折扣 ×0.60），否则回退到 FIELD_CONDITION（数量+类型过滤，×0.85）。若同时存在 FIELD_CONDITION 和 FIELD_HAS_SPECIFIC_CARD（如"自己场上有「打火石」存在，且有2只以上机械族怪兽存在的场合"），两者均提取为独立的 TriggerConstraint，复合折扣取乘积
 10. （P30新增·GAP-5）若条件子句中出现"这张卡以外的自己怪兽进行战斗" → 提取为两个 TriggerConstraint：(a) SELF_MONSTER_IN_BATTLE（"自己怪兽进行战斗"约束）；(b) EXCLUDES_SELF_AS_PARTICIPANT（"这张卡以外的"约束）。两个约束均为 relation=AND，复合折扣 = 0.90 × 0.92 × 0.90 = 0.745。检测先于通用"战斗"触发词匹配——若条件子句同时含"自己怪兽"和"战斗"且含"这张卡以外"→ 两约束同时提取
@@ -749,6 +795,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 | NO_RESTRICTION | 无限制文本 | 可无限次使用（受其他约束）。**P24修复·G13**：对包含 SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY / SS_SELF_FROM_BANISH 原子的怪兽效果，若文本中无任何频率限制声明（即匹配到 NO_RESTRICTION），则这些 SS_SELF 原子的 frequency_multiplier 自动降级为 1.5（SOFT_OPT 等效），而非默认的 2.0。理由：现代游戏王中几乎所有"从手卡自身特召"的效果都有 Hard OPT 或 Soft OPT，"完全无限制从手卡特召"在现代卡中极为罕见（仅存在于极少数早期旧卡）。此默认折扣仅适用于怪兽卡的 SS_SELF 类原子（魔陷天然 ONE_TIME_USE 不受影响）。若 OCG 裁定确认该卡确实无频率限制（需外部数据，非文本推断），可手动覆盖为 2.0。\n**P35新增·GAP-MEDIUM修复**：物理一次性触发自动修正——对满足以下全部条件的NO_RESTRICTION效果，frequency_multiplier 自动修正为 1.0（等效ONE_TIME_USE，因为该效果物理上每copy只能触发一次，不因文本未声明频率限制而可复用）：(1) trigger_condition ∈ {ON_XYZ_SUMMON, ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON, ON_LINK_SUMMON, ON_RITUAL_SUMMON}；(2) 文本含"这张卡"（自身约束——效果仅在自身被该方式召唤时触发，而非任意同调/超量等召唤事件）；(3) frequency_restriction == NO_RESTRICTION（文本无频率声明）。理由：一只怪兽在一次决斗中通常只能被特定方式召唤一次（除非被弹回额外卡组后重新召唤，但这需要额外手段+额外资源，正常对局中几乎不会发生），其ON_*_SUMMON触发效果物理上等价于ONE_TIME_USE。若OCG裁定确认该卡可被弹回后重新触发（需外部数据），可手动覆盖为 SOFT_OPT ×1.5。此修正与P24的G13修正不冲突——G13针对SS_SELF类主动效果，此修正针对ON_*_SUMMON被动触发效果——两者作用于不同的效果类型。
 **P36扩展·GAP-MEDIUM扩展**：物理一次性触发修正白名单扩展——新增 trigger_condition ∈ {ON_SUMMON, ON_NORMAL_SUMMON} 进入白名单（原白名单仅含额外卡组特殊召唤触发）。扩展条件：除满足原规则(2)(3)外，额外要求效果文本含"这张卡破坏"（即效果本身导致自身离场，而非仅触发后留在场上）。理由：废铁金刚等怪兽在通常召唤成功时触发自身破坏——该怪兽召唤后立即离场，同一copy不可能再次触发召唤时效果（除非被回收后重新召唤，但这需要额外资源循环）。若效果文本含"那张卡破坏"或"那些怪兽破坏"但不含"这张卡"×"破坏"的组合（即破坏的是其他卡而非自身）→ 不适用此修正（破坏其他卡不导致自身离场，理论上可多次使用该copy召唤其他同名卡）。
 **P36新增·GAP修复**：墓地触发回收效果的物理频率约束——对满足以下全部条件的NO_RESTRICTION RECOVER_* / SEARCH_* 原子，frequency_multiplier 自动降级为 ×1.5（SOFT_OPT等效）：(1) trigger_condition ∈ {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_SENT_TO_GY, ON_BANISHED}（墓地/除外区触发的被动效果）；(2) 效果产出"加入手卡" / "在自己场上特殊召唤"（即回收/再生类原子，卡从墓地/除外区转移到手卡/场上后离开原触发位置）；(3) frequency_restriction == NO_RESTRICTION。理由：墓地触发→回收→卡离开墓地的效果，每次触发后卡已不在原位，要再次触发需要：(i) 卡再次从手卡/场上进入墓地；(ii) 再次满足触发条件。这个"在墓地→触发→离开墓地→再次回墓地→再次触发"的循环需要一个完整回合的周转，物理上无法连续触发。NO_RESTRICTION ×2.0 无视了这种隐式物理约束。此修正与上述物理一次性修正的区别：前者针对"出场即触发→效果后离场"模式（×1.0），此修正针对"在墓地触发→回收后离开墓地→可循环但需周转"模式（×1.5）。若OCG裁定确认该卡可在同一回合内完成循环（需外部数据），可手动覆盖回 ×2.0 |
+**P42新增·GAP-5·Spirit专属**：Spirit怪兽回手效果的物理频率约束——对满足以下全部条件的NO_RESTRICTION SELF_RETURN_TO_HAND 原子，frequency_multiplier 自动修正为 ×1.0（等效ONE_TIME_USE）：(1) C.is_spirit == True 或 C.inferred_spirit == True（该卡为灵魂怪兽）；(2) 效果含 SELF_RETURN_TO_HAND 原子；(3) frequency_restriction == NO_RESTRICTION（文本无频率声明，如灵魂鸟-巫鹤的效果②）。理由：一只Spirit怪兽在一次出场期间只能经历一次"自身召唤的回合的结束阶段"——回合结束回手后卡已不在场上，同一copy不可能再次触发回手效果（除非被重新召唤→再存活一回合→再次到结束阶段，这需要额外通召权+额外回合，是完整循环而非重复触发）。此约束的物理本质是：Spirit回手是"一次出场→一次回手"的一对一关系，每copy每出场一次只发生一次回手，不存在同一copy反复触发的可能。若考虑"回手→下回合再通召→再回手"的循环，此循环速率远低于SOFT_OPT（每回合只能通召一次，Spirit的通召权是竞争性资源），故 ×1.0 是最保守的估计。若OCG裁定确认该Spirit怪兽可通过其他手段（如"二重召唤"）在同一回合重新出场并再次回手（需外部数据），可手动覆盖为 ×1.5。此修正与P35的物理一次性修正（触发条件白名单）和P36的墓地回收物理约束（墓地触发→回收→离开墓地）均不同——GAP-5是Spirit专属的机制性约束，作用于"自身召唤事件→结束阶段回手"的复合触发路径 |
 | ONE_TIME_USE | 天然一次性（魔法/陷阱卡发动后送墓） | 仅一次性使用，不可循环 |
 | HARD_OPT_CARDNAME | "这个卡名的效果1回合只能使用1次" | 全卡 Hard OPT |
 | HARD_OPT_CARDNAME_VARIANT_LAUNCH | "「XX」在1回合只能发动1张" | 卡名级发动次数限制（与HARD_OPT_CARDNAME同效，frequency_multiplier=1.0） |
@@ -805,6 +852,7 @@ patterns = {
 1. **有编号的效果**：匹配 `①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩` 以及 `1.|2.|3.` 等编号。每个编号段 = 一个 Effect。
 2. **无编号效果**：若无任何编号标记，整段文本为单个 Effect（id = -1）。
    **"不能通常召唤"前导声明的智能分段（P17修复）**：当无编号文本以"这张卡不能通常召唤。"开头时，此句是限制性声明（非效果），应剥离为独立的 SUMMON_RULE 或特殊标记。此句后的效果文本（如"自己对同调怪兽的同调召唤成功时..."）作为独立 Effect 解析。剥离正则：`^这张卡不能通常召唤。` → 提取为 cannot_normal_summon 标记，从 effect_text 中移除该前缀后再进行效果解析。此剥离防止限制性声明被误当作 cost_text / condition_text 的一部分。
+   **"不能特殊召唤"前导声明的智能分段（P42新增·GAP-2）**：当无编号文本以"这张卡不能特殊召唤。"开头时（常见于Spirit怪兽、某些早期旧卡、特定系列下级怪兽），此句是特召限制声明（非效果），应剥离为独立的 SS_RESTRICTION 标记。剥离正则：`^这张卡不能特殊召唤。` → 提取为 `Card.cannot_be_special_summoned = True`，从 effect_text 中移除该前缀后再进行效果解析。此剥离与"不能通常召唤"剥离对等——两者都是对卡片出场方式的规则性限制，不属于任何编号效果。剥离后：(1) Card.cannot_be_special_summoned = True 标记在 ACC（§9.4）中影响特殊召唤路径 ISD=0；(2) 在 ISD 中该卡的特召路径全部关闭（仅保留通召路径）；(3) 在 DB 中此标记使对手无法从墓地/除外区特召此卡（免疫"死者苏生"类掠夺），产生微量被动保护加分（见 §9.4）。此剥离规则也适用于有编号效果文本中该句作为编号效果前的独立前导句（如灵魂鸟-巫鹤："这张卡不能特殊召唤。\r\n①：..."），前导句剥离后再按编号①/②进行标准分段
    **"此外"连接词语义分段（P29新增·缺口1修复）**：当无编号文本中含有"此外。"（简体中文）或"また、"（日文）或"Also，" / "also，"（英文）等语义并列连接词时，以该连接词为界将文本拆分为多个独立的 Effect（id 依次为 -1, -2, -3...）。每个拆分后的 Effect 段独立进行触发条件判定、原子效果提取和频率限制分配。"此外"在游戏王文本中的语义是**功能块并列**——前后文之间无时序依赖（非"那之后"或"再"）、无条件分支（非"的场合"），是多个独立功能的简单罗列。此拆分规则的应用条件：(1) 文本中无编号（①②③...），若有编号则以编号为准而非"此外"；(2) "此外"前后的段落都是完整的语义单元（含主语+谓语+宾语）；(3) 拆分后各 Effect 的频率限制从各段自身的文本中独立提取（段1含"这个效果1回合只能使用1次"仅约束段1，段2若无频率声明则按 NO_RESTRICTION 处理）。此修复解决了火石战机等"此外"连接的复合效果被错误合并为单个 Effect 导致频率限制错配、trigger_condition 错配的问题。
    **"通常怪兽风味文本跳过规则"（P37新增·通常怪兽覆盖修复）**：当 `monster_type == NORMAL` 且效果文本不含任何以下关键词时（效果编号、触发词"时/场合/之际"、"才能发动"、"特殊召唤"、"从卡组"、"无效"、"破坏"、"除外"、"送去墓地"、"加入手卡"、"抽"、"攻击力"、"守备力"、"封锁"、"不能"、PASSIVE 语句"只要...在...存在"、正收益/负收益原子正则全系列），跳过 Effect 对象的创建（`effects = []`，不生成 id=-1 的空 Effect）。此规则防止风味文本（如"用神圣之力守护弱者，给予逆转之力的女神。"）被当作"含有 0 个原子的合法 Effect"进入后续解析管线。判断逻辑：(1) 先检查 monster_type == NORMAL；(2) 对 effect_text 执行简化关键词预扫描（全原子正则库的浅匹配）；(3) 若预扫描为 0 命中 → 跳过 Effect 生成，effects 列表保持为空；(4) 若预扫描命中任意一个关键词（极罕见——如某些早期通常怪兽文本意外包含"破坏"等词作为比喻描述）→ 仍然创建 Effect 但标记 trigger_condition=UNKNOWN，交由后续原子提取决定（可能产出 atoms=[]，但至少保留了审查机会）。此规则对通常怪兽的风味文本处理完全正确——风味文本不应产生任何效果对象，也不应参与任何效果维度的计分（ICP/TI/TO 均为 0 或跳过）。
 3. **灵摆怪兽**：灵摆效果文本（pendulum_effect）独立解析。怪兽效果文本独立解析。两部分 Effect 列表合并，但 source 标记不同（PENDULUM_ZONE vs MONSTER_ZONE）。
@@ -814,7 +862,10 @@ patterns = {
    - `SUMMON_RULE`
    - `USE_RESTRICTION`
    - `USE_FACILITATION`（P24新增·G11："可以作为N只的数量解放"等被动增益声明，非主动效果，不生成 Effect）
-   - **`装备上限规则声明`**（P29新增·缺口5修复）：匹配 `这张卡可以装备的「([^」]+)」最多(\d+)张`。此句是规则性限制声明——不是主动效果、不进入连锁、仅约束该卡可被特定装备卡装备的上限数量。在效果分段前剥离：(1) 提取装备目标卡名和上限数量存入 `Card.equipment_cap: Dict[str, int]`（如 {"打火石": 1}）；(2) 剥离后的 effect_text 不再包含此声明；(3) 此声明在 ICP 计分中不生成原子效果（规则声明而非效果），但会影响 VUL 中的装备状态可达性判定。提取正则：`这张卡可以装备的「([^」]+)」最多(\d+)张`
+   - **`出场限制前导声明`**（P17修复·P42扩展·GAP-2）：在效果文本开头剥离召唤限制声明——
+     - `^这张卡不能通常召唤。` → 提取为 `Card.cannot_be_normal_summoned = True`，从 effect_text 中移除该前缀
+     - `^这张卡不能特殊召唤。` → 提取为 `Card.cannot_be_special_summoned = True`，从 effect_text 中移除该前缀（P42新增·GAP-2）
+     此剥离适用于所有含编号或无编号的效果文本——只要效果文本以此类限制声明开头，都应在分段前剥离。限制声明不属于任何编号效果。剥离后 effect_text 再参与后续的编号匹配和效果分段。
    - **`卡名级发动次数限制前导句`**（P19修复）：匹配 `「([^」]+)」在1回合只能发动1张`。此句是卡名级的发动次数限制声明（非效果文本的一部分），应在效果分段前剥离。剥离后：
      - 提取的卡名存入 `frequency_restriction_source` 字段
      - 频率限制标记为 `HARD_OPT_CARDNAME_VARIANT_LAUNCH`（见 §2.5）
@@ -1192,6 +1243,8 @@ ScopeCondition {
     operator: Enum              # EQ / NEQ / GT / LT / GTE / LTE（默认 EQ）
     # P36新增：作用域排除修饰器
     exclude_exact_name: str | None  # 排除指定卡名（如"除了「废铁金刚」以外"→ exclude_exact_name="废铁金刚"）。此修饰器并非独立的ScopeCondition type，而是附着在现有scope上的排除声明——先按正常scope条件筛选，再排除匹配该卡名的实例
+    # P42新增：自身排除修饰器
+    self_excluded: bool  # 排除自身（C自身）。如"这张卡以外的灵魂怪兽"→ self_excluded=True 附着在 ABILITY:SPIRIT scope上。此修饰器对scope做减法——先按scope条件匹配候选池，然后从候选池中移除C自身。与exclude_exact_name的区别：exclude_exact_name按精确卡名排除指定卡，self_excluded按"自身"排除当前卡（通用语义，不限卡名）。提取正则：`这张卡以外的` / `此卡以外的`（在scope文本中检测"这张卡以外"前缀，检测到则标记 self_excluded=True）。在quality_multiplier中，self_excluded对scope施加微折扣（×0.92，排除1个候选项的影响）。此修饰器是整个游戏王文本中最高频的排除模式之一，缺失会导致TI/TO匹配中C自身被误计入候选触发源/触发目标
 }
 
 AtomEffect {
@@ -1721,8 +1774,8 @@ def adjust_ignore_summon_cond_bonus(atom, D):
     for target in target_cards:
         has_restriction = (
             target.monster_type in ["RITUAL", "FUSION", "SYNCHRO", "XYZ", "LINK"]
-            or "不能特殊召唤" in target.effect_text
-            or "不用仪式召唤不能特殊召唤" in target.effect_text
+            or getattr(target, 'cannot_be_special_summoned', False)  # P42更新：使用Card对象标记位替代字符串匹配
+            or getattr(target, 'cannot_be_normal_summoned', False)
             or "才能从额外卡组特殊召唤" in target.effect_text
             or "必须用.{0,10}才能特殊召唤" in target.effect_text
         )
@@ -1885,7 +1938,7 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 | BANISH | 2.5 | 表侧除外（绕过破坏抗性，不触发破弃遗言，可被除外回收触及） |
 | BANISH_FACEDOWN | 3.2 | 里侧表示除外（无法被绝大多数回收卡触及，实质永久移除） |
 | BOUNCE | 1.5 | 弹回手卡（不消灭，对方可再出） |
-| SELF_RETURN_TO_HAND | -2.5 | **（P41-4新增）**自身因效果回到持有者手卡——非cost/惩罚，而是效果结算导致的自身位置变更。此原子类型建模的语义是：效果中包含"这张卡回到持有者手卡"的负收益组件，与同一效果中的正面产出（如SS_TOKEN）构成净收益计算。base_value=-2.5 的推理：(1) 失去场面存在——场上ATK/DEF战力消失；(2) 对手获得信息——卡回到手卡后对方可见；(3) 再出场成本——需要重新支付召唤条件/费用。此值介于SELF_BOUNCE(-2.0，作为cost)和SELF_BANISH(-3.5)之间——回手比直接被除外温和（可重新出场，且对手无法除外的保护），但比作为cost的暂时回手严重（cost回手有直接回报，而效果回手是"被动损失"）。提取正则：`(?:这张卡|此卡)(?:回到持有者手卡|返回手卡|回到手卡)` 且 不含cost关键词（"发动"+"才能"的cost句式）。与SELF_BOUNCE（P节·自我空场惩罚）的区别：SELF_BOUNCE是支付代价（"把自己场上1张卡回到手卡才能发动"）→ 计入cost扣除；SELF_RETURN_TO_HAND是效果本身导致的自身回手（"这张卡回到持有者手卡，那之后..."）→ 作为负收益原子计入ICP净收益模型。在§3.4.1设计性负面效果净收益建模中，SELF_RETURN_TO_HAND与SS_TOKEN等正收益原子形成"付出→回报"的资源转换链条。在TI匹配中，自身回手触发ON_RETURNED_TO_HAND事件供D中其他卡响应 |
+| SELF_RETURN_TO_HAND | -2.5 | **（P41-4新增）**自身因效果回到持有者手卡——非cost/惩罚，而是效果结算导致的自身位置变更。此原子类型建模的语义是：效果中包含"这张卡回到持有者手卡"的负收益组件，与同一效果中的正面产出（如SS_TOKEN）构成净收益计算。base_value=-2.5 的推理：(1) 失去场面存在——场上ATK/DEF战力消失；(2) 对手获得信息——卡回到手卡后对方可见；(3) 再出场成本——需要重新支付召唤条件/费用。此值介于SELF_BOUNCE(-2.0，作为cost)和SELF_BANISH(-3.5)之间——回手比直接被除外温和（可重新出场，且对手无法除外的保护），但比作为cost的暂时回手严重（cost回手有直接回报，而效果回手是"被动损失"）。提取正则：`(?:这张卡|此卡)(?:回到持有者手卡|返回手卡|回到手卡)` 且 不含cost关键词（"发动"+"才能"的cost句式）。与SELF_BOUNCE（P节·自我空场惩罚）的区别：SELF_BOUNCE是支付代价（"把自己场上1张卡回到手卡才能发动"）→ 计入cost扣除；SELF_RETURN_TO_HAND是效果本身导致的自身回手（"这张卡回到持有者手卡，那之后..."）→ 作为负收益原子计入ICP净收益模型。在§3.4.1设计性负面效果净收益建模中，SELF_RETURN_TO_HAND与SS_TOKEN等正收益原子形成"付出→回报"的资源转换链条。在TI匹配中，自身回手触发ON_RETURNED_TO_HAND事件供D中其他卡响应（如"灵魂的圆环"等监听回手事件的卡）。OCG规则确认：卡面文本含"发动"的灵魂怪兽回手效果是**进入连锁的诱发效果**（非规则处理），应正常触发ON_RETURNED_TO_HAND |
 | SPIN | 1.8 | 弹回卡组（比回手更狠，需再检索） |
 | SPIN_TO_BOTTOM | 1.9 | 弹回卡组最下方（比随机弹回可控性略高） |
 | SEND_TO_GY | 2.0 | 送墓（非破坏，不触发"被破坏时"遗言） |
@@ -3942,6 +3995,71 @@ if C 有满足上述条件的自毁效果:
 - 净效果：自毁成本被墓地回收价值部分抵消（约11%减免），因果链 bonus 进一步奖励设计精密性
 
 **注意**：此设计成本在 ICP 中扣分，但在 D₃ SYN（本家协同）中不重复扣分——SYN 有自己的成本收益模型。
+
+**P42新增·DIV-2·Spirit机制性回手语境豁免**：
+
+Spirit怪兽的SELF_RETURN_TO_HAND不应被简单视为"纯负收益"——它是Spirit生态的核心组件。Spirit卡的设计本意是"短暂存在后回手，配合Spirit支援卡形成循环玩法"。当C满足以下条件时，SELF_RETURN_TO_HAND的负收益得分应获得语境折扣：
+
+```
+# === P42-6 Spirit回手语境豁免 ===
+def spirit_return_contextual_exemption(C, effect):
+    """
+    若C是Spirit怪兽且其回手效果是Spirit机制行为（非设计性负面），
+    则给予负收益原子语境折扣，避免将Spirit机制性回手误判为纯负面。
+    """
+    if not (C.is_spirit or C.inferred_spirit):
+        return 0.0  # 非Spirit，不适用此豁免
+    
+    # 检测条件：该Effect含SELF_RETURN_TO_HAND且无正收益原子补偿
+    has_return = any(atom.type == SELF_RETURN_TO_HAND for atom in effect.atoms)
+    has_positive_in_same_effect = any(atom.value > 0 for atom in effect.atoms)
+    
+    if not has_return:
+        return 0.0
+    
+    # 检查D中是否有Spirit支援卡（使"回手→再出场"形成良性循环）
+    spirit_support_in_D = any(
+        other.is_spirit or other.inferred_spirit 
+        or any(scope.type == ABILITY and scope.value == "SPIRIT" 
+               for atom in other_effect.atoms 
+               for group in atom.scopes_groups 
+               for scope in group)
+        for other in D.cards if other != C
+        for other_effect in other.effects
+    )
+    
+    # 豁免折扣计算
+    if has_positive_in_same_effect:
+        # Effect内有正收益原子（如SS_TOKEN）→ 回手是"为正面产出付出的代价"
+        # 已在净收益计算中自然抵消，不需要额外豁免
+        exemption_rate = 0.0
+    elif spirit_support_in_D:
+        # 纯回手效果 + D中有Spirit支援 → 回手是循环引擎的一部分
+        # "回手→下回合再通召→再触发Spirit支援效果→再回手"形成每回合价值循环
+        # 豁免50%的负收益（-2.5 → -1.25），因为回手创造了下回合再出场的"机会"
+        exemption_rate = 0.50
+    else:
+        # 纯回手效果 + D中无Spirit支援 → 回手确实是纯损失（少有循环价值）
+        # 豁免30%（保守）——即使无同系支援，回手至少避免了被战斗/效果去除
+        exemption_rate = 0.30
+    
+    # 最终豁免值
+    raw_negative = sum(atom.value for atom in effect.atoms if atom.value < 0)
+    exemption_value = abs(raw_negative) * exemption_rate
+    return exemption_value  # 正数，加回ICP
+```
+
+**示例（灵魂鸟-巫鹤）**：
+- Effect②：仅有SELF_RETURN_TO_HAND(-2.5)，无正收益原子
+- D中含其他Spirit怪兽（灵魂鸟-忍鸦、灵魂鸟-传鸠等）→ spirit_support_in_D = True
+- exemption_rate = 0.50 → exemption_value = 2.5 × 0.50 = 1.25
+- Effect② 净ICP贡献 = -2.5 + 1.25 = -1.25（而非原始-2.5）
+- 整体ICP = Effect①(+0.95) + Effect②(-1.25) = -0.3（小幅负值，更合理反映"Spirit下级抽卡引擎但需通召权"的价值）
+
+**与设计性自毁模型的区别**：
+- 自毁模型（§3.4.1）：DESTROY+OWN在出场时触发→ 卡立即离场 → 全额扣除(2.5)，由墓地利用效果部分弥补
+- Spirit回手豁免（P42-6）：SELF_RETURN_TO_HAND在结束阶段触发 → 卡已用了一回合 → 负收益打折（0.50），因为回手创造了循环机会
+- 两者都是"设计性负面"，但时间维度不同（立即 vs 延迟）导致折扣率差异
 
 ### 3.4.2 资源转换效率模型（P36新增·GAP修复）
 
@@ -7325,6 +7443,18 @@ def evaluate_self_departure_vulnerability(C):
     if C.atk and C.atk >= 2500:
         wait_strategy_value *= 0.75  # 3000ATK的怪兽等待1回合可能被打掉大量LP
     
+    # 2b. P42新增·DIV-3·低ATK反向修正——如果C的ATK足够低，
+    #     对手更倾向于"直接战斗破坏"而非"等待结束阶段回手"
+    #     （等待策略对弱怪的价值更低，直接打死成本更低）
+    if C.atk is not None and C.atk < 1500:
+        # ATK<1500 → 对手大概率选择直接战斗破坏（节省等待的时间成本）
+        # 修正系数 = 1.0 + (1500 - ATK) / 1500 × 0.25 → 范围[1.0, 1.25]
+        atk_low_correction = 1.0 + (1500 - C.atk) / 1500 * 0.25
+        wait_strategy_value *= atk_low_correction
+        # 示例：ATK=1500 → ×1.0（无修正，边界值）
+        #       ATK=0   → ×1.25（极弱，等待策略价值被高估25%，对手直接打死）
+        #       ATK=800 → ×1.12（弱，轻微高估）
+    
     # 3. C的ISD——出场成本越高，被"等待"后对手的净收益越大
     if C.isd_raw and C.isd_raw < 6.0:  # 低ISD = 高可出性 = 出场成本低
         wait_strategy_value *= 0.85  # 出场容易，被回手后也不亏
@@ -7347,6 +7477,19 @@ def evaluate_self_departure_vulnerability(C):
 - wait_strategy_value = 0.75（结束阶段回手）× 0.75（高ATK加速去除需求）× 0.48（死后遗产折扣）= 0.27
 - self_departure_vul_penalty = 0.27 × 3.0 = 0.81
 - VUL = max(0, 10 - stat_vul_penalty(0) - 0.81 × 0.80) ≈ 9.35（轻微惩罚，因死后token部分弥补+高ATK强迫对手应对）
+
+**示例（灵魂鸟-巫鹤，ATK=1500，ISD=10.0，无死后遗产）**：
+- wait_strategy_value = 0.75（结束阶段回手）
+- ATK=1500 → 恰在边界上，低ATK修正 atk_low_correction = 1.0 + (1500-1500)/1500×0.25 = 1.0（无修正）
+- wait_strategy_value = 0.75 × 1.0 = 0.75
+- self_departure_vul_penalty = 0.75 × 3.0 = 2.25（触及上限2.5，未突破）
+- VUL = max(0, 10 - stat_vul_penalty(约0.3, ATK=1500中等) - 2.25 × 0.80) ≈ 10 - 0.3 - 1.80 = 7.90
+
+**示例（灵魂鸟-忍鸦，ATK=0，ISD=10.0，无死后遗产）**：
+- wait_strategy_value = 0.75（结束阶段回手）× 1.25（ATK=0低ATK修正）= 0.9375
+- 对手几乎必定选择"直接战破这0攻怪"而非"等待结束阶段"，等待策略价值被显著高估
+- self_departure_vul_penalty = 0.9375 × 3.0 = 2.8125 → 触及上限，截断为 2.5
+- VUL = max(0, 10 - stat_vul_penalty(约1.2, ATK=0极弱) - 2.5 × 0.80) ≈ 10 - 1.2 - 2.0 = 6.80
 
 ```
 total_threat = 0
@@ -8127,7 +8270,7 @@ Combo 发现的结果会**回补**到 D₃（SYN）中：若 C 出现在高评�
 | 文本模式 | 含义 | ISD 影响 |
 |---------|------|---------|
 | "这张卡不能通常召唤" | 完全不能通召 | ISD 仅依赖特召手段 |
-| "这张卡不能特殊召唤" | 完全不能特召 | ACC 中特殊召唤相关 = 0 |
+| "这张卡不能特殊召唤" | 完全不能特召 | ACC 中特殊召唤相关 = 0。P42新增：通过 §2.6 前导剥离提取为 Card.cannot_be_special_summoned = True。在 DB 维度中，此标记产生微量被动保护加分（+0.3）：对手无法用"死者苏生"、"墓穴的指名者"等卡从己方墓地/除外区特召此卡——即免疫对方墓地掠夺。此加分仅适用于"不能特殊召唤"（对所有特召路径封闭），不适用于"不用XX召唤不能特殊召唤"（仅限定方式，对手仍可通过该方式特召）。详见 §2.6 规则2扩展和前导剥离规则 |
 | "这张卡不能从卡组特殊召唤" | 仅不能从卡组特召 | 其他来源特召仍可 |
 | "这张卡不用融合召唤不能特殊召唤" | 仅能融合召唤 | ISD = 融合难度 |
 | "这张卡不用同调召唤不能特殊召唤" | 仅能同调召唤 | ISD = 同调难度 |
