@@ -1,6 +1,13 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P33)**：NEGATE_EFFECT 新增 duration 自动推断规则（OCG规则书 §3.2.3/§3.2.5 依据）——
+> **最新更新 (P34)**：LOCK_ACTIVATE 原子粒度拆分——LOCK_ACTIVATE_SPELL / LOCK_ACTIVATE_TRAP / LOCK_ACTIVATE_SPELL_TRAP 三态建模，修复「宣言单一卡种类封锁」被高估为「魔法·陷阱全封」的粒度问题（GAP-1）；
+> LOCK 新增 activation_window 字段——区分「全回合无条件封锁」与「仅在自己怪兽攻击时生效」的条件性LOCK窗口，防止 2~3 倍高估（GAP-2）；
+> 新增「宣言选择（DECLARATION_CHOICE）」机制——对「宣言卡的种类（怪兽·魔法·陷阱）」等运行时三选一模式建模，LOCK 价值取 max(各选项) 而非求和，配合 CHOOSE_ONE_PER_TURN 频率限制形成完整的选择计量体系（GAP-3）；
+> 新增 NAME_CHANGE 原子类型（W）——覆盖卡名变更效果（含持续时间、scope 限定、字段内协同等维度的完整建模），填补效果②完全无法计分的严重缺口（GAP-4·CRITICAL）；
+> NAME_CHANGE 与 HARD_OPT 绕过联动——变名后可规避 HARD_OPT 限制的战略价值纳入 SYN 协同路径（GAP-5）；
+> 框架可观赏性全面提升：新导航锚点、原子类型字母序列 W 补全、LOCK 枚举值快速索引更新
+>
+> **上版更新 (P33)**：NEGATE_EFFECT 新增 duration 自动推断规则（OCG规则书 §3.2.3/§3.2.5 依据）——
 > 诱发效果（trigger_condition∈{ON_*, CONDITIONAL_IGNITION_*}）产生的无持续时间关键词「无效」→ 自动推断为永久无效 NEGATE_EFFECT_PERMANENTLY (base=3.0)；
 > 此前 G6 标记的"duration推断缺失"从低严重度可接受 → 实际是高估了风险——规则书澄清后永久无效才是正确解读，修复后base_value从2.5修正为3.0
 >
@@ -1939,7 +1946,9 @@ duration_patterns = {
 | LOCK_SS_FROM_GY | 2.5 | 不能从墓地特殊召唤 |
 | LOCK_SS_FROM_BANISH | 1.5 | 不能从除外区特殊召唤（较少见） |
 | LOCK_SPECIFIC_ZONE | 2.0 | 不能使用特定区域（如"不能使用灵摆区"） |
-| LOCK_ACTIVATE_SPELL_TRAP | 2.5 | 不能发动魔法/陷阱卡的效果 |
+| LOCK_ACTIVATE_SPELL | 2.0 | （P34新增·GAP-1）不能发动魔法卡。粒度比 LOCK_ACTIVATE_SPELL_TRAP 更细——仅封锁魔法卡的发动（含通常/速攻/永续/装备/场地/仪式魔法的发动），不含陷阱卡。常见于「宣言卡的种类：魔法」等三选一封锁场景。若为"双方"对称封禁→价值×0.8 |
+| LOCK_ACTIVATE_TRAP | 1.5 | （P34新增·GAP-1）不能发动陷阱卡。粒度最细——仅封锁陷阱卡的发动（含通常/永续/反击陷阱的发动），不含魔法卡。陷阱发动频率低于魔法，base_value 低于 LOCK_ACTIVATE_SPELL。若为"双方"对称封禁→价值×0.8 |
+| LOCK_ACTIVATE_SPELL_TRAP | 2.5 | 不能发动魔法·陷阱卡（合并封锁）。价值 = max(LOCK_ACTIVATE_SPELL, LOCK_ACTIVATE_TRAP) × 1.15（合并溢价——两类型同时封禁的战略协同价值，×1.15 而非求和 2.0+1.5=3.5，避免线性叠加的高估）。若效果文本明确写入"魔法·陷阱卡"（中点分隔）→ 使用此合并类型。若文本是"宣言卡的种类（怪兽·魔法·陷阱）"三选一 → 须通过 DECLARATION_CHOICE 机制建模，分别评估三个 LOCK 选项后取 max |
 | LOCK_ACTIVATE_MONSTER_EFFECT | 3.0 | 不能发动怪兽效果（如"技能抽取"） |
 | LOCK_SUMMON_TYPE | 2.0 | 不能进行特定类型的召唤（如"不能融合召唤"） |
 | LOCK_SPECIFIC_ACTION_SEARCH | 3.5 | 封锁特定动作（如"不能用抽卡以外的方法从卡组把卡加入手卡"）。比 LOCK_SEARCH_DECK 范围略窄（抽卡仍可用），价值同上 |
@@ -1961,6 +1970,77 @@ duration_patterns = {
 |---------|------|------|
 | PASSIVE（永续·只要在场） | ×1.0 | 只要卡在场上就持续封锁。可被去除解除 |
 | ACTIVE（主动发动后持续） | ×0.85 | 发动后效果持续一段时间（如"直到回合结束"） |
+
+**LOCK 的激活窗口（activation_window·P34新增·GAP-2）**：
+
+部分 LOCK 效果并非"无条件持续封锁"，而是仅在特定时间窗口内生效。框架新增 `activation_window` 字段以区分不同窗口模式，防止将"仅在自己怪兽攻击时封锁"高估为"全回合封锁"：
+
+| activation_window | 乘数 | 说明 |
+|-------------------|------|------|
+| UNCONDITIONAL | ×1.0 | 无条件全时段封锁（默认）。如"只要这张卡在场上存在，对方不能发动魔法卡"——封锁在回合内任何时点均生效 |
+| ATTACK_WINDOW | ×0.35 | （P34新增）仅在自己怪兽攻击时→伤害步骤结束的窗口内封锁。如"自己怪兽攻击的场合，对方直到伤害步骤结束时不能发动XX"——封锁仅在攻击宣言→伤害步骤结束这段时间内有效，对方在主要阶段仍可正常发动。乘数 0.35 = THIS_TURN duration 折扣(0.35)，因为攻击窗口约占回合时长的 35% |
+| OPPONENT_TURN_ONLY | ×0.70 | 仅在对方回合生效（如陷阱卡在对方回合发动的LOCK） |
+| OWN_TURN_ONLY | ×0.70 | 仅在自己回合生效 |
+| BATTLE_PHASE_ONLY | ×0.30 | 仅在战斗阶段生效（窄于 ATTACK_WINDOW，后者含攻击宣言前的准备） |
+| MAIN_PHASE_ONLY | ×0.50 | 仅在主要阶段生效 |
+| CHAIN_WINDOW | ×0.55 | 仅在连锁处理中生效（如"这个效果的发动时，对方不能发动XX"——仅覆盖当前连锁的处理窗口） |
+
+**activation_window 提取规则**：
+- 检测 LOCK 效果文本中是否含时间窗口限定词：
+  - "自己怪兽攻击的场合" / "自己怪兽进行战斗的场合" + "直到伤害步骤结束时" → ATTACK_WINDOW
+  - "对方回合中" / "只在对方回合" → OPPONENT_TURN_ONLY
+  - "自己回合中" / "主要阶段内" → OWN_TURN_ONLY（若含"主要阶段"→ MAIN_PHASE_ONLY）
+  - "战斗阶段中" → BATTLE_PHASE_ONLY
+  - 无窗口限定词 → UNCONDITIONAL（默认）
+- activation_window 与 duration 是两个独立维度：duration 控制封锁的总持续时长（THIS_TURN / WHILE_ON_FIELD / PERMANENT），activation_window 控制在该持续时长内封锁实际生效的时间窗口。两者相乘得到净封锁时长比例
+- 例：LOCK_ACTIVATE_MONSTER_EFFECT × duration(THIS_TURN=0.35) × activation_window(ATTACK_WINDOW=0.35) = 3.0 × 0.35 × 0.35 = 0.3675（而非未经窗口修正的 3.0 × 0.35 = 1.05，后者高估约 2.9 倍）
+
+**LOCK 的宣言选择机制（DECLARATION_CHOICE·P34新增·GAP-3）**：
+
+部分 LOCK 效果的封锁对象不是固定的，而是由玩家在发动时"宣言卡的种类"从多个选项中选一个。这种运行时选择机制不能简单地将所有选项的 LOCK 价值求和（会导致严重高估），而应建模为 `max(各选项价值)`：
+
+```
+# 宣言选择建模
+DECLARATION_CHOICE {
+    options: List[(card_type, lock_atom)]  # 每个选项 = (宣言种类, 对应的LOCK原子)
+    # 例：宣言"怪兽" → LOCK_ACTIVATE_MONSTER_EFFECT(3.0)
+    #     宣言"魔法" → LOCK_ACTIVATE_SPELL(2.0)
+    #     宣言"陷阱" → LOCK_ACTIVATE_TRAP(1.5)
+    
+    selected_value = max(options中每个lock_atom.value, key=lambda x: x)
+    # 取最优选项，而非求和
+    
+    flexibility_bonus = 1.0 + 0.05 × (len(options) - 1)
+    # 选项越多越灵活（玩家可根据对方卡组类型选择最优封锁），但加成有上限
+    # 3选项 → ×1.10; 2选项 → ×1.05; 1选项 → ×1.0
+}
+
+# 本卡（古代的齿车机械）示例：
+# 宣言"怪兽" → LOCK_ACTIVATE_MONSTER_EFFECT = 3.0 × activation_window(0.35) × duration(0.35) = 0.3675
+# 宣言"魔法" → LOCK_ACTIVATE_SPELL = 2.0 × 0.35 × 0.35 = 0.245
+# 宣言"陷阱" → LOCK_ACTIVATE_TRAP = 1.5 × 0.35 × 0.35 = 0.18375
+# DECLARATION_CHOICE 最终值 = max(0.3675, 0.245, 0.18375) × flexibility_bonus(1.10) = 0.404
+# 对比错误做法（求和）：(0.3675 + 0.245 + 0.18375) = 0.796 — 高估约 2 倍！
+```
+
+**宣言选择的正则提取**：
+```regex
+# 宣言卡的种类（怪兽·魔法·陷阱）
+宣言(卡|牌)的种类\(怪兽[·\.]魔法[·\.]陷阱\)
+宣言(卡|牌)的种类（怪兽·魔法·陷阱）
+
+# 宣言属性（暗·光·地·水·炎·风）
+宣言属性\([^\)]+\)
+宣言属性（[^）]+）
+
+# 宣言卡名
+宣言1个(卡名|卡片名称)
+```
+
+**DECLARATION_CHOICE 与 CHOOSE_ONE_PER_TURN 的区别**：
+- CHOOSE_ONE_PER_TURN：频率限制层面的多选一（"1回合1次，从以下效果选择1个发动"）——限制的是效果的发动次数
+- DECLARATION_CHOICE：效果内容层面的运行时分支（"宣言卡的种类...宣言的种类的卡不能发动"）——不限制发动次数，但限制每次发动时封锁的实际范围
+- 两者可同时存在：若效果同时含"宣言选择"和"1回合1次"频率限制，两者各自独立应用
 
 **LOCK 的触发概率**：
 - PASSIVE 类型：触发概率=1.0（只要在场就适用），timing_window_multiplier=1.0，timing_word=N/A
@@ -1992,6 +2072,30 @@ duration_patterns = {
 中文: 不能从卡组把卡加入手卡
       → LOCK_SEARCH_DECK（需结合上下文判断"双方"或"仅对方"）
 
+# LOCK_ACTIVATE_SPELL（P34新增·GAP-1：仅魔法封锁）
+中文: 宣言魔法.*不能发动      → 先检测"宣言卡的种类"模式→若匹配→DECLARATION_CHOICE，其中魔法选项→LOCK_ACTIVATE_SPELL
+中文: 不能发动魔法卡            → LOCK_ACTIVATE_SPELL（范围=OPPONENT_ONLY，若含"双方"→BOTH）
+中文: 不能把魔法卡发动          → LOCK_ACTIVATE_SPELL（语义等价）
+中文: 魔法卡不能发动            → LOCK_ACTIVATE_SPELL（被动语序变体）
+
+# LOCK_ACTIVATE_TRAP（P34新增·GAP-1：仅陷阱封锁）
+中文: 宣言陷阱.*不能发动      → 先检测"宣言卡的种类"模式→DECLARATION_CHOICE，其中陷阱选项→LOCK_ACTIVATE_TRAP
+中文: 不能发动陷阱卡            → LOCK_ACTIVATE_TRAP（范围=OPPONENT_ONLY，若含"双方"→BOTH）
+中文: 不能把陷阱卡发动          → LOCK_ACTIVATE_TRAP
+中文: 陷阱卡不能发动            → LOCK_ACTIVATE_TRAP
+
+# LOCK_ACTIVATE_SPELL_TRAP（魔法·陷阱合并封锁）
+中文: 不能发动魔法·陷阱卡        → LOCK_ACTIVATE_SPELL_TRAP（中点分隔，确认为合并封锁）
+中文: 不能发动魔法/陷阱卡        → LOCK_ACTIVATE_SPELL_TRAP
+中文: 魔法陷阱卡不能发动          → LOCK_ACTIVATE_SPELL_TRAP
+# ⚠️ 注意：若文本是"宣言卡的种类（怪兽·魔法·陷阱）"→非合并封锁！→通过DECLARATION_CHOICE机制处理
+
+# LOCK_ACTIVATE_MONSTER_EFFECT（怪兽效果封锁）
+中文: 宣言怪兽.*不能发动      → DECLARATION_CHOICE，其中怪兽选项→LOCK_ACTIVATE_MONSTER_EFFECT
+中文: 不能发动怪兽效果          → LOCK_ACTIVATE_MONSTER_EFFECT
+中文: 不能把怪兽的效果发动      → LOCK_ACTIVATE_MONSTER_EFFECT
+中文: 怪兽不能发动              → LOCK_ACTIVATE_MONSTER_EFFECT（需区分"怪兽不能发动效果"vs"怪兽不能召唤"）
+
 # LOCK_DECK_TO_GY（P31新增·GAP-1·GAP-2：卡组送墓封锁）
 中文: (不能|无法).{0,30}(从卡组|从自己卡组).{0,20}(送去墓地|送入墓地|送墓|丢到墓地|堆到墓地)
       → LOCK_DECK_TO_GY
@@ -2007,13 +2111,23 @@ duration_patterns = {
 中文: 不能用（无主语）→ 默认判断：若效果文本含"只要这张卡在"且为 PASSIVE → 通常是 BOTH_PLAYERS（对称封锁）；若为主动触发 → 可能是 OPPONENT_ONLY
 ```
 
-**LOCK 在 ICP 聚合中的贡献**：
+**LOCK 在 ICP 聚合中的贡献（P34更新·含 activation_window 与 DECLARATION_CHOICE）**：
 ```
-lock_score = Σ(lock_atom.value × scope_modifier × duration_modifier × frequency_multiplier × timing_window_multiplier* × 0.6)
+# 若 LOCK 效果含宣言选择（DECLARATION_CHOICE）：
+lock_score = max(各选项的 lock_atom.value × scope_modifier × duration_modifier
+                 × activation_window_modifier × frequency_multiplier
+                 × timing_window_multiplier* × 0.6)
+             × flexibility_bonus
+# 若 LOCK 效果不含宣言选择（直接封锁）：
+lock_score = Σ(lock_atom.value × scope_modifier × duration_modifier
+                × activation_window_modifier × frequency_multiplier
+                × timing_window_multiplier* × 0.6)
 # 其中 lock_atom 涵盖 LOCK_*（全局封锁）和 ATTACK_LOCK_TARGET（单点攻击封锁·P26新增）两种子类型
 # *timing_window_multiplier 默认=1.0（PASSIVE 模式持续适用无窗口限制）
 #  若 triggered_passive=True（P26新增·I1修复）→ timing_window_multiplier 取触发源的窗口乘数（如 ON_FLIP=0.42）
 #  此修正仅对 ATTACK_LOCK_TARGET 等"触发→持续"复合模式锁生效
+# activation_window_modifier（P34新增·GAP-2）：UNCONDITIONAL=1.0; ATTACK_WINDOW=0.35; OPPONENT_TURN_ONLY=0.70; 等
+# flexibility_bonus（P34新增·GAP-3）：1.0 + 0.05×(n_options - 1)，n_options 为宣言选择中的选项数
 ```
 其中 0.6 为 LOCK 专用缩放系数（高于 PROTECTION 的 0.1 和 FLOATING 的 0.1，因为封锁/压制往往是卡片的核心功能而非辅助属性）。ATTACK_LOCK_TARGET 的贡献由此公式统一计算：单点锁 ×0.6 缩放后 ≈ 0.3~0.5 范围的自然贡献。
 
@@ -2261,6 +2375,124 @@ role_flex_icp = base_value × 1.0（频率） × 1.0（timing_window） × 1.0�
 - D 中假设有 2 张 Lv5+ 上级怪兽 → discount_factor = 0.6
 - 该卡有效果①（SS_SELF_FROM_HAND 自身特召）→ discount_factor ×1.5 = 0.9
 - tribute_multiplier_score = 1.2 × 0.15 × 0.9 = 0.162
+
+---
+
+**W. 卡名变更（NAME_CHANGE·P34新增·GAP-4·CRITICAL）**
+
+判定边界：效果主动改变自身（或场上其他卡）的卡名，使其在效果持续期间被视为另一张卡名。区别于 NAME_TREATED_AS_SPECIFIC_CARD（非效果性规则声明，spell_speed=0，永久生效），NAME_CHANGE 是**主动发动的效果**（spell_speed≥1，有时限，可被无效）。区别于 NAME_TREATED_AS_ARCHETYPE（字段级别的规则声明）。
+
+卡名变更的战略价值维度：
+
+| 价值维度 | 说明 | 量化方式 |
+|---------|------|---------|
+| 自我协同 | 变成另一张「字段内」卡后，可触发依赖该卡名的效果（如检索、苏生） | SYN 维度中为该卡增加依赖目标卡名的协同路径 |
+| 字段内灵活性 | 在字段内可充当任意成员的名字，增加 COMBO 弹性 | base_value × 1.2（字段内灵活溢价） |
+| HARD_OPT 绕过 | 若有效果限定"「XX」的效果1回合只能使用1次"，变名后可绕过（因变为不同的卡名） | +0.8 战略溢价 |
+| 同名卡规避 | 规避"同名卡只能有1张在场"等限制 | +0.5 |
+| 素材适配 | 作为需要特定卡名的召唤素材（如同调/超量/融合/链接） | ISD 中提供等效素材供给 |
+
+**子类型及基准价值**：
+
+| 子类型 | 价值 | 说明 |
+|--------|------|------|
+| NAME_CHANGE_ARCHETYPE | 1.0 | 变更为同字段内任意卡名（如本卡「古代的齿车机械」→宣言1个「零件」怪兽卡名）。范围限定于自身所属字段内，灵活性中等。base_value=1.0 反映"字段内变形"的基础战略价值 |
+| NAME_CHANGE_ANY | 1.5 | 变更为任意卡名（不限字段，全卡池可选）。极度灵活——可变成任何需要的卡名用于检索/素材/协同。如"No.26 次元孔路 章鱼航路"等可宣言任意卡名的效果 |
+| NAME_CHANGE_EXACT | 0.8 | 变更为指定卡名（如"这张卡当作「青眼白龙」使用"——只能变为固定卡名，无选择余地）。最窄范围，战略灵活性最低 |
+| NAME_CHANGE_COPY | 1.3 | 复制场上/墓地某卡的卡名（来源可控性更高——玩家选择复制哪张卡的名字）。如"这张卡的卡名当作和场上的1只怪兽相同卡名使用" |
+| NAME_CHANGE_UNTIL_END_PHASE | 见duration | 临时变名（直到结束阶段/回合结束）。value = 对应子类型的 base_value × duration_multiplier(0.4) |
+| NAME_CHANGE_THIS_TURN | 见duration | 本回合内变名。value = 对应子类型的 base_value × duration_multiplier(0.35) |
+| NAME_CHANGE_PERMANENT | 2.0 | 永久变名（极罕见——效果结算后永续维持新卡名）。因为永久变更的战略影响最大（可被持续检索、作为永久素材替代）。若含"这张卡的卡名当作「XX」使用"且无时间限制关键词 → 可能是 NAME_TREATED_AS_SPECIFIC_CARD（规则声明）而非 NAME_CHANGE（主动效果），需消歧判断 |
+
+**关键属性**：
+- `spell_speed`：取决于触发方式。IGNITION 触发 → spell_speed=1；ON_SUMMON 触发 → spell_speed=1；若文本含"对方回合也能发动" → spell_speed=2
+- `duration`：UNTIL_END_PHASE（直到结束阶段）→ duration_modifier=0.4；THIS_TURN → 0.35；PERMANENT → 1.0
+- `scope`：限定可变名的范围。ARCHETYPE("零件") → quality_multiplier=0.30（仅限字段内卡名，极窄）；EXACT_NAME("青眼白龙") → 0.60（仅1个卡名）；ANY → 1.0（全卡池）
+- `is_self`：True（默认，自身变名）或 False（改变其他卡的卡名——极为罕见）
+- `declaration_choice`：若变名需要"宣言1个卡名"→ 标记 declaration_choice=True，灵活性加分（见下文宣言选择联动）
+
+**NAME_CHANGE 与宣言选择（DECLARATION_CHOICE）联动**：
+当 NAME_CHANGE 效果含"宣言1个「字段」怪兽的卡名"时：
+- 在 ScopeCondition 中设置 scope=ARCHETYPE("零件")，quality_multiplier=0.30（字段内选择空间）
+- 宣言选择灵活性加分：若字段内有 N 个不同卡名的怪兽 → flexibility_bonus = 1.0 + 0.03 × min(N-1, 5)（每个额外选项提供 3% 灵活度加成，上限 5 个额外选项 = +15%）
+- 例：零件字段有 6 个不同卡名怪兽 → flexibility_bonus = 1.0 + 0.03 × min(5, 5) = 1.15
+
+**NAME_CHANGE 与 HARD_OPT 绕过的战略价值（P34新增·GAP-5）**：
+若变为不同的卡名，该回合内原卡名的 HARD_OPT 限制对变名后的此卡不再适用（因为卡名已经变了）。此绕过的战略价值取决于该卡是否有其他效果受 HARD_OPT 限制：
+- 若此卡仅有 NAME_CHANGE 一个效果 → 绕过价值 = 0（变名本身不受 HARD_OPT 限制，无利益）
+- 若此卡有其他效果（如效果①封锁）且全卡有 HARD_OPT_CARDNAME 限制 → 变名后可用另一张同名 copy 再次发动效果①（因为卡名变了，同名限制不再触发）→ 绕过价值 = 0.8
+- 注入 SYN 维度：若 D 中有其他卡名可配合变名后的新卡名（如零件字段的检索卡可检索变名后的此卡），则 NAME_CHANGE 的 SYN 价值额外 +0.3
+
+**提取规则（简体中文）**：
+```regex
+# NAME_CHANGE_ARCHETYPE（字段内变名）
+中文: 宣言1个「([^」]+)」怪兽的卡名才能发动。直到结束阶段，这张卡当作和宣言的卡同名卡使用
+      → NAME_CHANGE_ARCHETYPE, scope=ARCHETYPE("字段名"), duration=UNTIL_END_PHASE, declaration_choice=True
+
+# NAME_CHANGE_ANY（任意卡名）
+中文: 宣言1个卡名才能发动。这张卡当作和宣言的卡同名卡使用
+      → NAME_CHANGE_ANY, scope=ANY, declaration_choice=True
+
+# NAME_CHANGE_COPY（复制卡名）
+中文: (这张卡的)?卡名(直到|在).{0,10}当作和(场上|墓地)的1只怪兽相同卡名使用
+      → NAME_CHANGE_COPY, scope=ANY（实际受来源约束，但可选择性复制不同卡）
+
+# NAME_CHANGE_EXACT（指定卡名）
+中文: (这张卡的)?卡名当作「([^」]+)」使用（且效果文本含"发动"关键词或有时限）
+      → NAME_CHANGE_EXACT（需区分 NAME_TREATED_AS_SPECIFIC_CARD——后者无"发动"关键词、无时间限制、非效果性规则声明）
+
+# 持续时间提取
+中文: 直到结束阶段      → duration=UNTIL_END_PHASE, duration_modifier=0.4
+中文: 直到回合结束      → duration=UNTIL_END_PHASE, duration_modifier=0.4
+中文: 这个回合          → duration=THIS_TURN, duration_modifier=0.35
+中文: （无时间关键词）   → 检查是否为规则声明——若是→NAME_TREATED_AS_SPECIFIC_CARD；若是效果→默认UNTIL_END_PHASE
+```
+
+**NAME_CHANGE 在 ICP 聚合中的贡献**：
+```
+name_change_score = name_change_atom.value
+    × quality_multiplier（scope 范围乘数——字段限定→0.30; 精确卡名→0.60; 任意→1.0）
+    × duration_modifier（UNTIL_END_PHASE→0.4; THIS_TURN→0.35; PERMANENT→1.0）
+    × speed_multiplier（spell_speed=1→1.0; spell_speed=2→1.3）
+    × timing_window_multiplier（IGNITION→1.0; ON_SUMMON→1.0×可主动触发修正1.5=1.5）
+    × timing_word_multiplier
+    × frequency_multiplier
+    × flexibility_bonus（若有宣言选择→1.0+0.03×min(N-1,5); 否则1.0）
+    × 0.25（NAME_CHANGE 专用缩放系数——卡名变更是辅助性效果，通常不是卡片的核心功能，缩放系数介于 PROTECTION(0.1) 和 LOCK(0.6) 之间）
+```
+
+**示例（古代的齿车机械 效果②）**：
+```
+NAME_CHANGE_ARCHETYPE base_value = 1.0
+quality_multiplier = ARCHETYPE("零件") = 0.30
+duration_modifier = UNTIL_END_PHASE = 0.4
+speed_multiplier = spell_speed=1 → 1.0
+timing_window_multiplier = IGNITION → 1.0 × 可主动触发修正 1.5 = 1.5
+timing_word_multiplier = 1.0（起动效果无"时/场合"）
+frequency_multiplier = SOFT_OPT → ×1.5
+flexibility_bonus = 假定零件字段有6个怪兽 → 1.0 + 0.03×5 = 1.15
+name_change_score = 1.0 × 0.30 × 0.4 × 1.0 × 1.5 × 1.0 × 1.5 × 1.15 × 0.25 = 0.078
+
+# 低估了吗？NAME_CHANGE 的主要价值不在 ICP 自身，而在 SYN 协同路径中：
+# 变名后此卡可被零件字段的检索卡（如"零件补充"等）检索，也可作为需要特定零件卡名的素材
+# SYN 中的隐式协同贡献 ≈ 0.15~0.25（取决于 D 中零件字段协同卡的密度）
+# 总贡献（ICP + SYN）≈ 0.078 + 0.20 = 0.278 ——这才是 NAME_CHANGE 的真实价值区间
+```
+
+**NAME_CHANGE 在 SYN 维度中的隐式协同**：
+- 变名后，此卡可触发 D 中依赖特定零件卡名效果（如"自己场上有「绿色零件」存在的场合"的条件满足）
+- 变名后，此卡可作为需要该卡名作为素材的同调/超量/融合/链接召唤的条件满足者
+- 在 trait_synergy 中：此卡为 D 中所有"提及零件字段卡名"的效果提供 +0.1×(字段内卡名数) 的协同分
+
+**NAME_CHANGE 与 NAME_TREATED_AS_SPECIFIC_CARD 的消歧判断**：
+| 维度 | NAME_CHANGE（主动效果） | NAME_TREATED_AS_SPECIFIC_CARD（规则声明） |
+|------|------------------------|----------------------------------------|
+| spell_speed | ≥1（进入连锁） | 0（不进入连锁） |
+| 可否被无效 | 可（能被效果无效化） | 不可（规则，不能被无效化） |
+| 时限 | 通常有（"直到结束阶段"） | 永久（"只要在场上存在"） |
+| 文本特征 | 含"发动"关键词 | 无"发动"关键词，含"规则上"或"当作" |
+| 提取优先级 | 先检查是否含"发动"→若是→NAME_CHANGE；否则→NAME_TREATED_AS_SPECIFIC_CARD | |
+| 对 SEARCH_ACC 影响 | 临时（仅在变名期间可被检索） | 永久（始终可被检索） |
 
 ---
 
