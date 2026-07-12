@@ -1,7 +1,8 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P41)**：以灵魂鸟神-彦孔雀全维度覆盖分析驱动的12项系统性缺口修复——卡名字段推断机制（P41-1·setcode=0补偿·§2.2）、效果文本推断is_spirit规则（P41-2·ABILITY scope补全·§2.2）、"选...回到手卡"非取对象BOUNCE判定修复（P41-3·§3.2.1 F）、SELF_RETURN_TO_HAND原子类型负收益建模（P41-4·§3.2.1新增）、仪式ISD双通道解放资源路径（P41-5·墓地除外替代·§4.1.1）、VUL自发离场时间脆弱性（P41-6·§6.3）、"最多N"上下界天花板评分机制（P41-7·§3.2.1 C/F）、RIDER_IGNORE_SUMMON_COND冗余检测（P41-8·§3.2.1）、CompoundTrigger存活概率与VUL联动（P41-9·§2.4.1）、Token→仪式解放闭环SYN/TO建模（P41-10·§5.5）、仪式召唤出场前干扰窗口DB建模（P41-11·§6.1）、能力标签矛盾检测规则扩展（P41-12·§5.6）。
-> 新增导航锚点：§2.2 卡名字段推断（P41-1）、§2.2 效果文本is_spirit推断（P41-2）、§3.2.1 F 非取对象选回判定（P41-3）、§3.2.1 SELF_RETURN_TO_HAND（P41-4）、§4.1.1 仪式双通道解放（P41-5）、§6.3 自发离场脆弱性（P41-6）、§3.2.1 上下界评分（P41-7）、§3.2.1 IGNORE_SUMMON_COND冗余检测（P41-8）、§2.4.1 survival_VUL联动（P41-9）、§5.5 Token仪式闭环（P41-10）、§6.1 仪式出场前干扰（P41-11）、§5.6 能力标签矛盾扩展（P41-12）
+> **最新更新 (P41)**：以灵魂鸟神-彦孔雀全维度覆盖分析驱动的11项系统性缺口修复——效果文本推断is_spirit规则（P41-2·ABILITY scope补全·§2.2）、"选...回到手卡"非取对象BOUNCE判定修复（P41-3·§3.2.1 F）、SELF_RETURN_TO_HAND原子类型负收益建模（P41-4·§3.2.1新增）、仪式ISD双通道解放资源路径（P41-5·墓地除外替代·§4.1.1）、VUL自发离场时间脆弱性（P41-6·§6.3）、"最多N"上下界天花板评分机制（P41-7·§3.2.1 C/F）、RIDER_IGNORE_SUMMON_COND冗余检测（P41-8·§3.2.1）、CompoundTrigger存活概率与VUL联动（P41-9·§2.4.1）、Token→仪式解放闭环SYN/TO建模（P41-10·§5.5）、仪式召唤出场前干扰窗口DB建模（P41-11·§6.1）、能力标签矛盾检测规则扩展（P41-12·§5.6）。
+> 新增导航锚点：§2.2 效果文本is_spirit推断（P41-2）、§3.2.1 F 非取对象选回判定（P41-3）、§3.2.1 SELF_RETURN_TO_HAND（P41-4）、§4.1.1 仪式双通道解放（P41-5）、§6.3 自发离场脆弱性（P41-6）、§3.2.1 上下界评分（P41-7）、§3.2.1 IGNORE_SUMMON_COND冗余检测（P41-8）、§2.4.1 survival_VUL联动（P41-9）、§5.5 Token仪式闭环（P41-10）、§6.1 仪式出场前干扰（P41-11）、§5.6 能力标签矛盾扩展（P41-12）
+> 注：原覆盖分析中识别的"setcode=0导致字段失效"不是框架缺口——框架设计原则规定字段只从setcode查，查不到即无字段。灵魂鸟系列setcode全为0是数据库数据问题，不应在框架内做启发式推断。
 >
 > **上版更新 (P40)**：以杀人蜂二次覆盖验证驱动的3项缺口修复——ATK归一化表1300边界阶梯跃迁平滑化（P40-1·1.8×→1.40×）、EFF维度Lv1~4通常怪兽性价比区分度修复（P40-2·stat_opportunity_cost因子）、R20 TI/TO因果匹配补充建模（P40-3·双向协同路径）。
 > 新增导航锚点：§3.2.1 X ATK细粒度（P40-1）、§7 EFF性价比区分度（P40-2）、§5.5 R20 TI/TO补充（P40-3）
@@ -242,100 +243,6 @@ Card {
 | 规则声明 | 从效果文本中提取"规则上也当作「XX」卡使用"（NAME_TREATED_AS_ARCHETYPE），追加到 archetypes 集合 | 1.0 | 非效果性规则覆盖，与 setcode 映射结果并列 |
 
 > **禁止**：不再从卡名正则、效果文本推断、编号前缀、后缀模式等任何启发式方法提取字段。字段只从 setcode 查，查不到就没有。
-
-**P41-1新增·卡名字段推断机制（setcode=0补偿）**：
-
-当 `setcode=0`（数据库无字段标记）但卡名明显属于某已知字段系列时，通过以下反向推断流程补充字段归属。此修复针对灵魂鸟系列等现代系列卡在YGOPro数据库中setcode=0但文本和命名中明显属系列的普遍问题。
-
-```
-# === P41-1 卡名字段推断 ===
-def infer_archetype_from_card_name(C, strings_conf_setnames):
-    """
-    当 setcode=0 时，从卡名反向推断字段归属。
-    推断基于卡名与strings.conf中!setname对应字段名的子串/前缀匹配，
-    同时以效果文本中的字段引用作为交叉验证。
-    """
-    if C.archetypes:  # setcode已有字段 → 跳过推断
-        return C.archetypes
-    
-    inferred = set()
-    card_name = C.name
-    
-    # === 步骤1：卡名子串匹配 ===
-    # 遍历 strings.conf 中所有已知字段名，检查卡名是否以字段名为前缀或包含字段名
-    # 如：C.name="灵魂鸟神-彦孔雀"，字段名="灵魂鸟" → 匹配（前缀"灵魂鸟"）
-    for setname_field in all_known_setnames:
-        if card_name.startswith(setname_field) or setname_field in card_name:
-            # 交叉验证：检查效果文本中是否有字段引用
-            text_evidence = 0.0
-            # 该卡是否被任何其他卡以字段名引用？如"灵魂的降神"文本含「灵魂鸟神-彦孔雀」
-            # 该卡自身的ritual_spell_required或named_references是否涉及此字段？
-            if setname_field in C.effect_text or setname_field in C.name:
-                text_evidence = 0.6  # 卡名匹配 → 中等置信度
-            
-            # 检查D中是否有其他卡以EXACT_NAME引用C（证实字段关系）
-            # 如灵魂鸟影-彦孔雀效果文本含「灵魂鸟神-彦孔雀」→ 确认为同系列
-            refs_from_other_cards = count_cards_in_D_that_reference(C.name)
-            if refs_from_other_cards >= 1:
-                text_evidence = max(text_evidence, 0.8)  # 有其他卡指名引用 → 高置信度
-            
-            # 检查C的效果文本中是否包含该字段名
-            if setname_field in C.effect_text:
-                text_evidence = max(text_evidence, 0.7)
-            
-            if text_evidence >= 0.5:
-                inferred.add(setname_field)
-    
-    # === 步骤2：通过named_references反向推断 ===
-    # 若D中其他卡有EXACT_NAME引用指向C，且那些卡属于某字段，
-    # 则C可能也属于该字段（同系列卡互相引用）
-    for other_card in D:
-        if C.name in other_card.named_references:
-            for arch in other_card.archetypes:
-                if text_evidence >= 0.5:  # 已有部分证据
-                    inferred.add(arch)
-    
-    # === 步骤3：通过ritual_spell_required推断（仪式怪兽特例） ===
-    # 仪式魔法中若同时引用C和另一张同字段怪兽，则C属于该字段
-    # 如"灵魂的降神"同时引用"灵魂鸟神-彦孔雀"和"灵魂鸟神-姬孔雀"
-    if C.ritual_spell_required:
-        ritual_spell = find_card_by_name(C.ritual_spell_required, D)
-        if ritual_spell:
-            referenced_cards = extract_all_exact_names(ritual_spell.desc)
-            for ref_name in referenced_cards:
-                if ref_name != C.name:
-                    ref_card = find_card_by_name(ref_name, D)
-                    if ref_card and ref_card.archetypes:
-                        # 仪式魔法同时引用C和另一张有字段的卡 → C很可能属于同字段
-                        inferred.update(ref_card.archetypes)
-    
-    # === 步骤4：置信度阈值过滤 ===
-    # 仅保留有中高置信度的推断结果
-    # 注：推断出的字段标注来源为 "NAME_INFERRED"（区别于setcode映射的权威来源）
-    if inferred:
-        C.archetypes.update(inferred)
-        C.archetype_source = "NAME_INFERRED"
-        # 对推断字段的协同分打9折（NAME_INFERRED置信度折扣）
-        return C.archetypes
-    
-    return C.archetypes  # 无足够证据 → 保持为空
-```
-
-**推断字段的置信度分级**：
-
-| 来源 | 置信度 | trait_synergy折扣 | 说明 |
-|------|--------|------------------|------|
-| setcode映射（权威） | 1.0 | 无折扣 | 数据库直接标注 |
-| NAME_TREATED_AS_ARCHETYPE | 1.0 | 无折扣 | 规则声明 |
-| NAME_INFERRED + 双向EXACT_NAME引用 | 0.90 | ×0.90 | 有其他卡指名引用C，且双方卡名同前缀 |
-| NAME_INFERRED + 单向引用 | 0.75 | ×0.85 | 仅C的卡名匹配字段前缀，无其他卡指名引用 |
-| NAME_INFERRED + 仅卡名子串匹配 | 0.60 | ×0.80 | 仅卡名字面匹配，无效果文本证据 |
-
-**对SEARCH_ACC的影响**：推断字段在检索可达性计算中与权威字段同等对待（因检索卡的效果文本通过字段scope匹配时，不会区分字段来源），但置信度折扣在trait_synergy中体现。
-
-**对SYN字段协同的影响**：推断字段的trait_synergy贡献 = 原始字段协同分 × 置信度折扣。例：灵魂鸟神-彦孔雀通过NAME_INFERRED+双向引用获得"灵魂鸟"字段 → 与灵魂鸟-巫鹤的字段协同分 ×0.90。
-
-**手动覆盖接口**：允许外部维护一个 `manual_archetype_map.json` 文件，对已知的setcode=0系列做手动映射（如 `{"灵魂鸟神-彦孔雀": ["灵魂鸟"]}`），设置后置信度=1.0，等同于setcode映射。
 
 **named_references 提取规则（P23新增·P24强化·G12）**：
 - 扫描该卡完整效果文本（含条件、费用、效果本体）中出现的所有 `「([^」]+)」` 包围的名称
