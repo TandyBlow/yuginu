@@ -1,6 +1,18 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P29)**：「此外」连接词语义分段——无编号效果文本按「此外」拆分为多个独立 Effect（缺口1）；
+> **最新更新 (P30)**：PASSIVE 永续效果 frequency_multiplier 显式拦截为 ×1.0（GAP-1）；
+> ON_DAMAGE_STEP 子类型 spell_speed 继承链澄清（GAP-2）；
+> COST_DETACH_XYZ_MATERIAL_MULTI「任意数量」期望策略估值模型（GAP-3）；
+> BATTLE_REFERENCE 战斗上下文指代 ScopeCondition 类型（GAP-4）；
+> SELF_MONSTER_IN_BATTLE / EXCLUDES_SELF_AS_PARTICIPANT TriggerConstraint（GAP-5）；
+> RESOURCE_BOUNDED 自检范围扩展至全部素材/指示物消耗效果（GAP-6）；
+> 效果间共享资源池竞争 ICP 聚合折扣建模（ISSUE-1）；
+> VUL 计算纳入 PASSIVE ATK 增益有效 ATK（ISSUE-2）；
+> ISD specificity 固定等级密度分化修正——低等级（Lv1-2）额外折扣（ISSUE-3）；
+> timing_word IGNITION 语义显式澄清为 ×1.0（ISSUE-4）；
+> 框架可观赏性全面提升：新导航锚点、枚举值快速索引更新、视觉分隔线统一
+>
+> **上版更新 (P29)**：「此外」连接词语义分段——无编号效果文本按「此外」拆分为多个独立 Effect（缺口1）；
 > EQUIP_FROM_FIELD_TO_SELF / EQUIP_TRANSFER 装备卡转移原子类型（缺口2）；
 > UNAFFECTED_BY_SPECIFIC_CARD 卡名级针对性效果免疫抗性类型（缺口3）；
 > VUL 条件性保护动态脆弱性折扣建模（缺口4）；
@@ -230,6 +242,8 @@ Effect {
 
    **⚠️ 代破效果（DESTROY_SUBSTITUTE）的 spell_speed 覆盖规则**：若效果文本匹配代破模式（含"作为代替"+"取除"/"送去墓地"等），即使其基础触发条件被白名单推演为 ON_DESTROYED → spell_speed=2，**也必须强制改写为 spell_speed=0**（不进入连锁）。代破是自动适用的永续类效果。此覆盖在 trigger_condition 判定之前完成。
 
+   **⚠️ ON_DAMAGE_STEP 子类型继承链澄清（P30新增·GAP-2）**：白名单中 `ON_DAMAGE_STEP`、`ON_DAMAGE_STEP_START`、`ON_DAMAGE_STEP_CALC`、`ON_DAMAGE_STEP_AFTER`、`ON_DAMAGE_STEP_END` 均为独立显式条目（各自 spell_speed=2），无需隐式继承。伤害步骤在**双方玩家的回合均存在**——己方攻击（己方回合）和对方攻击（对方回合）都会进入伤害步骤，因此以伤害步骤为触发窗口的效果天然属于"可在对方回合发动"的范畴。此规则确保 ON_DAMAGE_STEP_START 等子类型不会被误判为"仅在己方回合可用"（spell_speed=1）。提取规则补充：若触发文本以"这张卡以外的自己怪兽进行战斗"开头 → 战斗可为主动（己方回合）或被动（对方回合），spell_speed 仍维持白名单值=2（因对方攻击己方怪兽时同样进入伤害步骤）。
+
 3. **排除名单**（维持 spell_speed=1）：
    `ON_MAIN_PHASE`, `ON_BATTLE_PHASE`, `ON_END_PHASE`, `ON_STANDBY_PHASE`,
    `IGNITION`, `PASSIVE`, `ON_SUMMON`, `ON_PENDULUM_SUMMON`,
@@ -308,6 +322,7 @@ Effect {
 | ON_DAMAGE_STEP_AFTER | "伤害计算后" | 子阶段④ |
 | ON_DAMAGE_STEP_END | "伤害步骤结束时" | 子阶段⑤ |
 | ON_TARGETED | "被选择为对象时/场合" | **P23修复·子类型拆分**：ON_TARGETED 按取对象来源细分为 ATTACK_TARGET（攻击对象）和 EFFECT_TARGET（效果对象）。文本含"成为攻击·效果的对象时"→ sub_type=BOTH，分别计算 timing_window 后取 max。详见下文 §2.4.0.2 |
+| ON_DAMAGE_STEP_START | "伤害步骤开始时" | **P30澄清·GAP-2补充**：此触发窗口在双方回合均存在（己方攻击→己方回合伤害步骤；对方攻击→对方回合伤害步骤）。spell_speed 已在白名单中明确为 2（§2.3.1 规则2），timing_window_multiplier = 0.25。若触发文本含"这张卡以外的自己怪兽进行战斗"的前导约束 → 此约束仅限参战方必须是己方怪兽，但不限定回合——对方攻击己方其他怪兽时对方回合也进入伤害步骤，因此 spell_speed=2 维持不变。可主动触发修正 ×1.5——玩家通过选择攻击/用其他怪兽主动进入战斗来触发。参见 TriggerConstraint §2.4.2 中的 SELF_MONSTER_IN_BATTLE / EXCLUDES_SELF_AS_PARTICIPANT 建模 |
 | ON_LP_CHANGE | "基本分变化时/场合" | |
 | ON_EFFECT_DAMAGE | "受到效果伤害时/场合" / "对方受到效果伤害时/场合" | **效果伤害触发（GAP-3修复·新增）**：区别于 ON_BATTLE_DAMAGE（仅战斗伤害）和 ON_LP_CHANGE（任意LP变化）。当卡的产出是 LP_DAMAGE 类型（效果伤害）时，可触发 D 中监听"效果伤害"的卡。timing_window_multiplier = 0.35（效果伤害的窗口）。spell_speed：默认 spell_speed=1，若文本含"对方回合也能发动"→ spell_speed=2。正则：`受到(对方)?效果伤害时/场合` / `对方受到(自己的)?效果伤害时/场合` |
 | ON_CHAIN | "连锁X以上" / "连锁卡的效果的发动让...发动时"（P27扩展·GAP-3） | **连锁触发条件**（P27重构·GAP-3修复）：ON_CHAIN 拆分为两个子类型以覆盖丰富的链式触发语义。sub_type 枚举：(1) **CHAIN_LINK_N_PLUS**（数值型，如"连锁3以上"）→ timing_window_multiplier = 1/(X+2)（连锁越长越罕见，"连锁2以上"≈0.35，"连锁3以上"≈0.20，"连锁4以上"≈0.10）；(2) **WHEN_CHAINING_TO_CARD_EFFECT**（描述型·P27新增，如"连锁卡的效果的发动让魔法·陷阱·怪兽的效果发动时"）→ 触发窗口：在对方发动卡/效果时连锁发动，chain link ≥ 2（不能在 chain link 1 发动），总是响应对方（而非己方）。基础窗口 = ON_OTHER_CARD_ACTIVATE 窗口(1.0) × 必须在连锁上的概率(0.65，因为 chain link 1 不能发动) × 响应"对方"的折扣(0.90) ≈ 0.585。提取正则：(1) `连锁(\d+)以上`；(2) `连锁.{0,10}(发动|让.{0,10}发动)` / `连锁.{0,15}(才能发动|的场合)`。spell_speed 自动推演 ≥ 2（响应对方发动，参见 §2.3.1 规则2），但若文本含"对方回合也能发动"关键词则 spell_speed=2（确认） |
@@ -554,6 +569,8 @@ SummonMaterialCondition {
 | SELF_IN_BANISH | "这张卡在除外状态"（P23新增） | **自身在除外区作为触发前提状态**：同 SELF_IN_GY 但位置为除外区。timing_window_multiplier 额外 ×0.80（除外区触发比墓地更罕见） |
 | SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT | "自己把「XX」特殊召唤"（P23新增） | **自己特召特定卡名怪兽的过滤约束**：当 trigger_condition 回退为 ON_SPECIAL_SUMMON 但 condition_text 实际描述的是"自己把「XX」特殊召唤的场合"时，通过此 TriggerConstraint 收窄触发窗口。timing_window_multiplier 额外 ×0.60（精确卡名+自身操作双重约束） |
 | BATTLE_OPPONENT_ATK_RANGE | "和攻击力X以上的怪兽进行战斗" | 战斗触发 + 对手攻击怪兽的ATK在指定范围内。提取 min_atk（如"攻击力2200以上"→ min=2200）和 max_atk（如"攻击力X以下"→ max=X，无上限则为None）。此约束直接影响：（1）timing_window_multiplier 额外 ×0.85；（2）在 TI 匹配时作为 AND 条件检查，D 中若对方无 ATK≥X 的怪兽则该效果的 MAT/DB=0；（3）在 MAT DB 计算中，若对手卡组 ATK 中位数 < min_atk，则该效果触发概率急剧下降 |
+| SELF_MONSTER_IN_BATTLE | "自己怪兽进行战斗"（P30新增·GAP-5） | **己方怪兽参战约束**：战斗触发的前导条件——参战方必须是己方怪兽（而非对方怪兽）。此约束限定战斗方向：(1) 己方怪兽主动攻击（己方回合）→ 可触发；(2) 对方攻击己方怪兽（对方回合）→ 同样可触发（参战方仍为己方怪兽）。此约束不限定回合，仅限定"战场上谁的怪兽进入了战斗"。timing_window_multiplier 额外 ×0.90（相比"任意怪兽进行战斗"，约一半的战斗中己方怪兽是参战方）。提取正则：`自己怪兽进行战斗` / `自己的怪兽进行战斗` / `己方怪兽进行战斗`。此约束检测后自动与 trigger_condition（如 ON_DAMAGE_STEP_START）搭配，计算复合 timing_window |
+| EXCLUDES_SELF_AS_PARTICIPANT | "这张卡以外的自己怪兽"（P30新增·GAP-5） | **排除自身参战约束**：战斗触发或效果适用的前导条件——自身（C）不能是战斗的参战方，必须由其他怪兽进入战斗。此约束在卡自身 ATK 极低（如本卡 ATK=0）时几乎总是满足（玩家不会让 ATK=0 的卡主动攻击），但在特定情况下有意义：(1) 若 C 有 PASSIVE ATK 增益（出场后 ATK ≠ 0 → C 变成潜在参战方），则此约束排除了 C 攻击或被攻击触发效果的路径；(2) 若 C 被对手效果强制攻击，此约束使效果不触发。timing_window_multiplier 额外 ×0.92（自身偶尔会参战，约8%概率）。提取正则：`这张卡以外的(自己)?怪兽` / `这张卡以外的己方怪兽`。此约束常与 SELF_MONSTER_IN_BATTLE 同时出现（如"这张卡以外的自己怪兽进行战斗的伤害步骤开始时"→ SELF_MONSTER_IN_BATTLE + EXCLUDES_SELF_AS_PARTICIPANT），复合折扣 = 0.90 × 0.92 × 0.90（组合折中）= 0.745。提取规则：在条件子句解析（§2.4.2 提取规则）中，检测"这张卡以外"→ EXCLUDES_SELF；检测"自己怪兽"+"战斗"→ SELF_MONSTER_IN_BATTLE。两者均为战斗相关 TriggerConstraint，relation=AND（必须同时满足） |
 
 **BATTLE_OPPONENT_ATK_RANGE 对 timing_window 的双重惩罚**：
 - 基础 timing_window（如 ON_ATTACK_DECLARED）= 0.5
@@ -566,6 +583,8 @@ SummonMaterialCondition {
 - 若约束为 OPPONENT_TURN 或 OWN_TURN → 不适用上述 0.85 惩罚，而是直接应用对应的回合约束乘数（见 §3.3 时机窗口乘数表），并与基础 timing_window 乘数相乘
   - 如 ON_DAMAGE_STEP(0.2) + OPPONENT_TURN → adjusted = 0.2 × 0.7 = 0.14
   - 如 ON_ATTACK_DECLARED(0.5) + OWN_TURN → adjusted = 0.5 × 0.8 = 0.40
+- **P30新增·GAP-5**：SELF_MONSTER_IN_BATTLE 和 EXCLUDES_SELF_AS_PARTICIPANT 使用专用乘数（分别为 ×0.90 和 ×0.92），不使用通用 0.85 惩罚。两者同时存在时复合折扣 = 0.90 × 0.92 × 0.90 = 0.745（第三个 0.90 为组合折中系数，反映两约束同时满足的额外门槛）
+  - 如 ON_DAMAGE_STEP_START(0.25) + SELF_MONSTER_IN_BATTLE + EXCLUDES_SELF_AS_PARTICIPANT → adjusted = 0.25 × 0.745 × 可主动触发加成 1.5 = 0.279
 - 若约束表达了过滤条件（如 OPPONENT_MONSTER_IS_SPECIAL_SUMMONED），该过滤在 §5.2 TI 匹配时也作为 AND 条件检查，降低误匹配概率
 - 若 trigger_condition 本身未被细分（如 ON_DAMAGE_STEP），trigger_constraint 的存在能让评分更准确地反映触发频率
 
@@ -602,7 +621,9 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 7. 若条件子句中出现"这张卡在墓地存在的状态" + 事件触发词（"场合/时"）→ SELF_IN_GY（P23新增）。此约束告知触发时自身位置必须在墓地。同时检查 condition_text 中是否还有"自己把「XX」特殊召唤的场合"等事件约束 → SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT（P23新增）
 8. 若条件子句中出现"攻击力"+"以上"+"怪兽"+"战斗"且 trigger_condition 为 ON_ATTACK_DECLARED 或 ON_DAMAGE_STEP_* → BATTLE_OPPONENT_ATK_RANGE。提取 min_atk = 紧跟"攻击力"后的数字（如"2200以上"→ 2200），max_atk = 若含"以下"则提取否则 None
 9. （P29新增·缺口6修复）若条件子句中出现"场上有表侧表示的「XX」存在的场合" / "自己场上有「XX」存在的场合"等存在性卡名检查模式 → FIELD_HAS_SPECIFIC_CARD。提取「」中的卡名存入 scope=ScopeCondition(EXACT_NAME, 卡名)。判定优先于 FIELD_CONDITION——先检查是否为精确卡名存在性检查，若是则使用 FIELD_HAS_SPECIFIC_CARD（更窄的折扣 ×0.60），否则回退到 FIELD_CONDITION（数量+类型过滤，×0.85）。若同时存在 FIELD_CONDITION 和 FIELD_HAS_SPECIFIC_CARD（如"自己场上有「打火石」存在，且有2只以上机械族怪兽存在的场合"），两者均提取为独立的 TriggerConstraint，复合折扣取乘积
-10. 提取的 constraint 存入 Effect.trigger_constraint
+10. （P30新增·GAP-5）若条件子句中出现"这张卡以外的自己怪兽进行战斗" → 提取为两个 TriggerConstraint：(a) SELF_MONSTER_IN_BATTLE（"自己怪兽进行战斗"约束）；(b) EXCLUDES_SELF_AS_PARTICIPANT（"这张卡以外的"约束）。两个约束均为 relation=AND，复合折扣 = 0.90 × 0.92 × 0.90 = 0.745。检测先于通用"战斗"触发词匹配——若条件子句同时含"自己怪兽"和"战斗"且含"这张卡以外"→ 两约束同时提取
+11. （P30新增·GAP-5）若条件子句中出现"自己怪兽进行战斗"但**不含**"这张卡以外" → 仅提取 SELF_MONSTER_IN_BATTLE（己方参战约束），不提取 EXCLUDES_SELF_AS_PARTICIPANT。此时 C 自身参战也可触发效果（如效果文本为"这张卡进行战斗的伤害步骤开始时"，但此情况下 trigger_condition 已通过 ON_ATTACK_DECLARED / ON_DAMAGE_STEP 等直接覆盖，SELF_MONSTER_IN_BATTLE 仅作为额外确认）
+12. 提取的 constraint 存入 Effect.trigger_constraint
 
 ### 2.5 频率限制类型枚举
 
@@ -621,7 +642,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 | OR_OUTPUT_ONE_PER_TURN | "加入手卡或特殊召唤" / "A或B" / "A，或B" | 产出侧二选一（非标准"从以下效果选择"格式）。同一Effect内的多个产出是OR关系，玩家只能选择其一。详见§3.5 ICP聚合中的OR产出处理 |
 | TWICE_PER_TURN | "1回合最多2次" | |
 | OPT_OPPONENT_TURN | "对方回合1次" | |
-| **RESOURCE_BOUNDED** | 无频率文本，但效果受隐式资源约束（如代破消耗素材、取除指示物）。可用次数 = floor(可用资源量/每次消耗量)。默认 max_uses = 2（超量怪兽代破的典型值）。频率乘数 = 1.0 + 0.3×(max_uses - 1) | 资源约束下的有限复用。代破效果自动标记为此类型 |
+| **RESOURCE_BOUNDED** | 无频率文本，但效果受隐式资源约束。可用次数 = floor(可用资源量/每次消耗量)。默认 max_uses = 2（超量怪兽代破/取除素材的典型值）。频率乘数 = 1.0 + 0.3×(max_uses - 1)，上限 ×2.0。**P30扩展·GAP-6**：自检范围从"仅代破效果"扩展至**任意消耗有限资源池的效果**——凡 effect 的 cost 或 atoms 中包含：(1) COST_DETACH_XYZ_MATERIAL / COST_DETACH_XYZ_MATERIAL_MULTI（取除超量素材）；(2) 消耗指示物类（"把X个指示物取除"）；(3) 消耗自身 ATK/素材值（"这张卡的攻击力每下降X", 且ATK为有限初始值），且 effect_text 中无任何频率限制声明，则自动标记为 RESOURCE_BOUNDED。max_uses = floor(资源池初始量 / 每次消耗量)。对超量素材：初始量 = Card 出场素材期望数（默认2），每次消耗=1（或 N_estimated），max_uses = 初始量 / 每次消耗。对指示物：需从 effect_text 提取指示物名称和初始放置量，若无法提取初始量 → 默认 max_uses = 2。提取优先级：代破 > 超量素材取除 > 指示物消耗。此扩展修复了效果③（"任意数量取除"无频率文本但受素材约束）被错误归入 NO_RESTRICTION(×2.0) 的高估问题 | 资源约束下的有限复用
 
 **ONE_TIME_USE 自动判定规则**：
 以下卡片类型天然为一次性使用（发动后送入墓地，不经回收无法再次使用）：
@@ -993,8 +1014,8 @@ patterns = {
 
 ```
 ScopeCondition {
-    type: Enum                  # ARCHETYPE / RACE / ATTRIBUTE / LEVEL / ATK_RANGE / DEF_RANGE / CARD_TYPE / MONSTER_CARD_TYPE / SUMMON_TYPE / BATTLE_POSITION / CONTROL / ANY_MONSTER / ANY_CARD / EXACT_NAME / ABILITY / SPATIAL / CHAIN_REFERENCE / ZONE / ...
-    value: str                  # 具体值（如"雷族"、"光"、"4"、"SPELL"、"FUSION"、"SPECIAL_SUMMONED"、"FACEUP_ATTACK"、"OWN"、"TUNER"、"LINKED_ZONE"、"SAME_COLUMN"、"ADJACENT_ZONE"、"TRIGGERING_CARD"、"MAIN_MONSTER_ZONE"、"EXTRA_MONSTER_ZONE"）。CHAIN_REFERENCE的value取值："TRIGGERING_EFFECT"（触发源效果，即"那个效果"）/ "PREVIOUS_CHAIN_LINK"（前一链块，即"那个效果连锁的卡的效果"·P27新增·GAP-4）
+    type: Enum                  # ARCHETYPE / RACE / ATTRIBUTE / LEVEL / ATK_RANGE / DEF_RANGE / CARD_TYPE / MONSTER_CARD_TYPE / SUMMON_TYPE / BATTLE_POSITION / CONTROL / ANY_MONSTER / ANY_CARD / EXACT_NAME / ABILITY / SPATIAL / CHAIN_REFERENCE / ZONE / BATTLE_REFERENCE / ...
+    value: str                  # 具体值（如"雷族"、"光"、"4"、"SPELL"、"FUSION"、"SPECIAL_SUMMONED"、"FACEUP_ATTACK"、"OWN"、"TUNER"、"LINKED_ZONE"、"SAME_COLUMN"、"ADJACENT_ZONE"、"TRIGGERING_CARD"、"MAIN_MONSTER_ZONE"、"EXTRA_MONSTER_ZONE"）。CHAIN_REFERENCE的value取值："TRIGGERING_EFFECT"（触发源效果，即"那个效果"）/ "PREVIOUS_CHAIN_LINK"（前一链块，即"那个效果连锁的卡的效果"·P27新增·GAP-4）。BATTLE_REFERENCE的value取值："BATTLE_PARTICIPANT"（战斗参战怪兽，即触发此效果的那场战斗中的己方参战怪兽，文本模式："那只自己怪兽" / "那只怪兽" 在战斗触发上下文中）。P30新增·GAP-4
     operator: Enum              # EQ / NEQ / GT / LT / GTE / LTE（默认 EQ）
 }
 
@@ -1635,6 +1656,18 @@ for each atom in parsed_C.effects[*].atoms:
 **隐式无效在 MAT 中的影响**：
 - DB：若无其他 bypass，此卡的隐式无效可用于贯穿对手的发动 → bypass_value = 1.5（等效无效发动）
 - OBB：若对手核心卡的发动可被此卡响应 → OBB 计算中计入 NEGATE_ACTIVATION 价值
+
+**战斗上下文参照（BATTLE_REFERENCE）scope 处理（P30新增·GAP-4）**：
+- 当效果的作用目标是触发该效果的那场战斗中的参战怪兽时（如效果③的"那只自己怪兽"），这不是常规的 CARD_TYPE/RACE/ARCHETYPE 范围筛选，而是一种**上下文指代**——被指代的怪兽是触发此效果的战斗事件中的己方参战方
+- 在 scope 提取中，战斗上下文参照被识别为特殊 ScopeCondition：
+  `ScopeCondition(type=BATTLE_REFERENCE, value="BATTLE_PARTICIPANT")` ——指代"正在战斗的己方怪兽"（即触发条件"这张卡以外的自己怪兽进行战斗"中的那个"自己怪兽"）。文本模式："那只自己怪兽"、"那只怪兽"（当位于战斗触发效果的描述中时）、"进行战斗的那只怪兽"
+- quality_multiplier = 0.95（几乎总能找到目标——只要效果触发，参战怪兽必然存在。仅在参战怪兽因其他效果在伤害步骤前离场的极端情况下不可用）
+- BATTLE_REFERENCE 与 CHAIN_REFERENCE 的区别：
+  - CHAIN_REFERENCE 指代链式处理中的卡/效果（响应式交互）
+  - BATTLE_REFERENCE 指代战斗事件中的参战怪兽（战斗式交互）
+  - 两者均为"上下文指代"而非"池筛选"，故 quality_multiplier 都接近 1.0（高可达性，但范围严格限定）
+- 提取正则：在战斗触发（ON_DAMAGE_STEP / ON_DAMAGE_STEP_START / ON_ATTACK_DECLARED / ON_BATTLE_DESTROYED 等）的效果文本中，检测：`那只(自己)?怪兽` / `进行战斗的(那只|那体|此)怪兽` / `那只(自己|此)怪兽`（指代战斗参战方）
+- 在 scopes_groups 中：BATTLE_REFERENCE 作为独立的 ScopeGroup（`[ScopeGroup([ScopeCondition(BATTLE_REFERENCE, "BATTLE_PARTICIPANT")])]`），OR 于其他可能的 scope 约束（如果存在的话）
 - 被隐式无效的卡在规则上"不视为在场上发动"→ 不被计算为"场上的卡被破坏"（对遗言类TI触发无贡献，但卡本身会因被破坏而触发"被破坏时"的遗言）
 
 **H. 抗性（PROTECTION）**
@@ -2624,7 +2657,7 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 | COST_NO_BATTLE_DAMAGE | -1.0 | 此回合战斗伤害变成0 |
 | COST_END_BATTLE_PHASE | -1.0 | 结束战斗阶段 |
 | COST_DETACH_XYZ_MATERIAL | -0.8 | 取除1个超量素材（每取除1个） |
-| COST_DETACH_XYZ_MATERIAL_MULTI | -0.8×N | 取除N个超量素材 |
+| COST_DETACH_XYZ_MATERIAL_MULTI | -0.8×N | 取除N个超量素材。**P30新增·GAP-3**：当 N 为「任意数量」（文本含"任意数量取除"而非固定数字）时，使用期望策略模型估算 N：`N_estimated = max(1, floor(剩余素材期望数 × 0.7))`。剩余素材期望数 = total_materials − 已消耗素材估计。出场时 total_materials = 2（默认，若素材要求为"2只以上"→取2；若为"3只以上"→取3）。已消耗素材估计 = Σ(同一卡的其他效果的每次 COST_DETACH 消耗期望)。若 C 有其他取除固定数量素材的效果（如"取除1个素材"），已消耗=1×该效果的期望使用次数。若 C 本身无其他取除效果 → 已消耗=0。边际收益-成本均衡点：若 ATK_GAIN_TEMPORARY 的收益也依赖同一 N（如"上升取除数量×X"），N_estimated = max(1, floor(total_materials × 0.5))（玩家通常不会取尽所有素材，保留至少1个维持 ATK 增益）。最终 N 的值同时用于 cost（-0.8×N）和 ATK/DEF/LP 增益计算 |
 | COST_FUSION_MATERIAL_FIELD | -1.5 | 将场上1只怪兽作为融合素材（资源转化，介于解放-2.0和送墓-1.0之间。素材送墓后可触发墓地效果，具有转化价值） |
 | COST_FUSION_MATERIAL_HAND | -2.0 | 将手卡1只怪兽作为融合素材（类似丢弃，但融合结果是资源转化非纯亏） |
 | COST_FUSION_MATERIAL_DECK | -1.0 | 从卡组将融合素材送去墓地（如"从卡组把融合素材怪兽送去墓地"。来源成本更低，扣分更少。素材送墓后可用于其他墓地效果） |
@@ -2935,6 +2968,8 @@ ICP = clamp(5
     + cost_reuse_bonus            # cost 复用效率：同一笔 cost 服务于多个效果时每额外服务一个 +0.3
     # === P29新增：装备协同联动 bonus（缺口3补充）===
     + equipment_synergy_bonus     # 装备-免疫协同：若 C 同时有 EQUIP_FROM_FIELD_TO_SELF（将某装备卡装备到自身）和 UNAFFECTED_BY_SPECIFIC_CARD（免疫该装备卡的效果）→ 负面装备转化为纯增益的联动价值。每检测到一对匹配的(装备目标卡名, 免疫卡名) → +1.0 bonus
+    # === P30新增：共享资源池竞争惩罚（ISSUE-1）===
+    - shared_resource_conflict_penalty  # 共享资源池竞争折扣：当多个效果消耗同一有限资源池时，effect间互斥导致独立加和高估真实价值
     , 0, 10
 )
 ```
@@ -3020,6 +3055,52 @@ for each equip_atom in C.atoms where equip_atom.type == EQUIP_FROM_FIELD_TO_SELF
 
 **费用筛选修正**：若费用原子带属性/种族/字段/类型筛选，且 D 中符合条件卡 < 5 张 → cost_atom.value × 1.12（可选池缩小）。D 中符合条件卡 < 2 张时，软费用半减门槛从 1 提高到 2。
 
+**共享资源池竞争 ICP 聚合折扣（P30新增·ISSUE-1）**：
+当一张卡的多个效果消耗**同一有限资源池**时（如同一个超量怪兽的所有素材、同一组指示物、同一个有限 ATK 基础值），这些效果不能简单地"独立加和"——玩家在使用一个效果后会减少可用于其他效果的资源，形成**效果间互斥**。框架应引入共享资源约束折扣：
+
+```
+shared_resource_conflict_penalty = 0.0
+shared_resources_detected = detect_shared_resource_pools(parsed_C)
+
+for each resource_pool in shared_resources_detected:
+    effects_consuming = [eff for eff in parsed_C.effects if eff.consumes_from(resource_pool)]
+    
+    if len(effects_consuming) >= 2:
+        # 按"资源分配最优"而非"独立加和"建模
+        # 简化方案：对共享同一资源池的 N 个效果，取 max(effect_value_i) + Σ(0.35 × effect_value_j for j≠best)
+        # 即：最优效果全额贡献，其余效果仅保留 35% 的"备选价值"
+        sorted_values = sort_by_value(effects_consuming, descending=True)
+        adjusted_value = sorted_values[0] + 0.35 × sum(sorted_values[1:])
+        naive_value = sum(sorted_values)
+        
+        penalty = naive_value - adjusted_value
+        shared_resource_conflict_penalty += penalty
+
+# 最终 ICP 减去共享资源竞争惩罚
+ICP = clamp(ICP_raw - shared_resource_conflict_penalty, 0, 10)
+```
+
+**共享资源池检测规则**：
+1. **超量素材池**：若 C.monster_type == XYZ 且有 ≥2 个 effects 的 cost_atoms 包含 COST_DETACH_XYZ_MATERIAL / COST_DETACH_XYZ_MATERIAL_MULTI → 所有取除素材的效果共享同一素材池。附加检测：若某效果是 PASSIVE ATK_GAIN_WHILE_ON_FIELD 且 ATK 依赖素材数量（如"攻击力上升素材数量×X"）→ 此效果也间接消耗素材池（素材被取除后 ATK 下降），应纳入竞争者集合
+2. **指示物池**：若 ≥2 个 effects 消耗同一类名称的指示物（如"魔力指示物"）→ 共享同一指示物池。检测方式：提取 effect_text 中"把X个[指示物名]取除"模式，按指示物名称分组
+3. **ATK 基础值池**：若某效果的产出与 ATK 值正相关（如 LP_DAMAGE_EQUAL_TO_ATK），而另一效果的 cost 降低 ATK（如 COST_REDUCE_ATK），则两者共享 ATK 值池
+4. **装备卡池**：若 C 的 EQUIP_FROM_FIELD_TO_SELF 将场上某装备卡装备到自身，且 ATK_GAIN 依赖"装备卡数量"→ 装备卡数量是共享池（装备卡可能被其他效果解除/转移）
+
+**对 EFFECT③ 的应用示例（本卡）**：
+- 效果①：PASSIVE ATK_GAIN_WHILE_ON_FIELD（素材数×500）→ 消耗素材池（间接）
+- 效果②：COST_DETACH_XYZ_MATERIAL（取除1个）→ 消耗素材池（直接）
+- 效果③：COST_DETACH_XYZ_MATERIAL_MULTI（任意数量取除）→ 消耗素材池（直接）
+- shared_resources_detected = ["超量素材池"]
+- effects_consuming = [eff①, eff②, eff③]
+- 按价值排序（假设 eff③ > eff② > eff①）→ adjusted = eff③ + 0.35 × eff② + 0.35 × eff①
+- 而 naive = eff③ + eff② + eff①（原框架行为）
+- penalty = naive - adjusted → 扣除约 65% × eff② + 65% × eff①
+- 此惩罚反映"使用效果③的任意数量取除后，效果①的 ATK 下降，效果②可能无素材可用的互斥现实"
+
+**与 cost_reuse_bonus 的关系**：cost_reuse_bonus（同一笔 cost 服务多效果→正向奖励）和 shared_resource_conflict_penalty（资源竞争→负向惩罚）是**正交的**两个维度。cost_reuse 奖励"一次 cost 做多件事"的效率，shared_resource 惩罚"资源有限导致的互斥"。两者同时应用，结果可能相互抵消（如某卡 cost 效率高但资源总量有限）——这正是真实卡片的精确反映。
+
+**与 RESOURCE_BOUNDED 频率限制的关系**：RESOURCE_BOUNDED 建模"单个效果能使用多少次"（频率维度），shared_resource_conflict 建模"多个效果能否同时发挥作用"（互斥维度）。两者层叠：RESOURCE_BOUNDED 先收缩每个效果的 frequency_multiplier，shared_resource 再对各效果间做互斥折扣。对 detach-type 超量怪兽而言，两个维度都适用：素材总量有限（RESOURCE_BOUNDED），多个取除效果竞争同一素材（shared_resource）。
+
 #### 变量说明
 
 | 变量 | 含义 | 详见 |
@@ -3046,6 +3127,8 @@ for each equip_atom in C.atoms where equip_atom.type == EQUIP_FROM_FIELD_TO_SELF
 | `sequential_dependency_discount` | "那之后"后段原子 ×0.85（前段失败后段不发），默认1.0 | §2.6 5c |
 | `self_enabling_chain_bonus` | 隐式自设置链条 bonus：cost 创造另一效果的触发前提时 +0.3/edge（P23·P5） | §3.4 ICP 聚合 |
 | `cost_reuse_bonus` | 费用复用效率 bonus：同一 cost 服务于多个效果时每额外服务一个 +0.3（P23·G7） | §3.4 ICP 聚合 |
+| `shared_resource_conflict_penalty` | 共享资源池竞争折扣（P30·ISSUE-1）：多效果消耗同一有限资源池时，互斥导致独立加和高估，扣除 max(最优效果) 之外其余效果的 65% | §3.4 ICP 聚合 |
+| `equipment_synergy_bonus` | 装备-免疫负向转化联动 bonus（P29·缺口3补充）：负面装备转为纯增益的不对称价值 | §3.4 ICP 聚合 |
 
 > **SS_SELF_* 系列例外**：SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY / SS_SELF_FROM_BANISH / SS_SELF_FROM_PENDULUM_ZONE 的基准 value 已内嵌来源信息，source_location_multiplier 强制为 1.0。
 >
@@ -3144,6 +3227,8 @@ for each equip_atom in C.atoms where equip_atom.type == EQUIP_FROM_FIELD_TO_SELF
   - 自动判定：若 card_type == SPELL 且 spell_type ∈ {NORMAL, QUICKPLAY, RITUAL} → 所有效果自动标记 ONE_TIME_USE
   - 自动判定：若 card_type == TRAP 且 trap_type == NORMAL → 所有效果自动标记 ONE_TIME_USE
   - 即使效果文本中无频率限制文本（匹配为 NO_RESTRICTION），也按 ONE_TIME_USE ×1.0 处理
+- **PASSIVE 永续效果（P30新增·GAP-1）**：若 trigger_condition == PASSIVE 且 triggered_passive == False 且 效果不包含 LOCK 原子 且 效果不包含 FLOATING 原子 且 效果不包含 DESTROY_SUBSTITUTE 原子 → frequency_multiplier 强制 ×1.0（永续效果是"持续适用"而非"每次发动"，×2.0 或 ×1.5 均无语义对应）。**触发条件判别**：PASSIVE 类型的增益（ATK_GAIN_WHILE_ON_FIELD、DEF_GAIN 等）、保护（PROTECTION）、代破（DESTROY_SUBSTITUTE）、永续减益等天然无"使用次数"概念，其价值体现为"持续在场时的收益"而非"每回合可执行N次操作的产出"。例外：(1) triggered_passive == True（如 FLIP→PASSIVE 复合模式）→ 按触发源的频率规则处理（不应用此拦截），因为复合模式中"触发"环节具有一次性/频率约束；(2) LOCK 原子 → 通过 lock_score 独立路径计分（§3.2.1 G1-G2），不经过主求和路径，故不适用此拦截；(3) FLOATING 原子 → 通过 floating_score 独立路径计分（§3.2.1 I），不适用此拦截；(4) DESTROY_SUBSTITUTE 原子 → 通过 destroy_substitute_score 独立路径计分（§3.2.1 S），使用 RESOURCE_BOUNDED 频率模型，不适用此拦截。此规则修复了 PASSIVE ATK_GAIN_WHILE_ON_FIELD（如本卡效果①）被错误赋予 NO_RESTRICTION ×2.0 的高估问题。**与 RESOURCE_BOUNDED 的关系**：PASSIVE 效果不是 RESOURCE_BOUNDED（后者有"每次消耗"语义），PASSIVE 的 frequency 是完全独立的概念——"持续适用"→ ×1.0
+- **timing_word IGNITION 语义显式澄清（P30新增·ISSUE-4）**：IGNITION（起动效果）无触发时机词（文本不含"时"/"场合"）。timing_word_multiplier 强制 ×1.0——起动效果无"miss timing"风险，也无 IF/WHEN 的语义二元性。此规则在 §3.3 timing_word 体系中已隐含正确（未匹配到 IF/WHEN → 默认 ×1.0），此处做显式声明以消除歧义
   - 永续魔法/永续陷阱/场地魔法/装备魔法/反击陷阱不在此列（可留在场上或持续影响）
 - **HARD_OPT_DUEL**：效果价值 × 1.0（只有1次，但价值不变）
 - **RESOURCE_BOUNDED**（新增）：效果价值 × (1.0 + 0.3 × (max_uses - 1))，上限 ×2.0。代破 max_uses=2→×1.3，3→×1.6，4+→×2.0
@@ -3401,6 +3486,14 @@ MaterialRequirement {
 - 素材要求种族（仅种族约束，无属性/字段限定）→ 0.55 | **P28新增·GAP-3修复**：纯种族约束介于"种族+属性"(0.5)和"种族或属性"(0.6)之间。仅按种族筛选（如"机械族怪兽2只"），不含属性的二级过滤。类似单维度约束的宽松版本 |
 - 素材要求种族或属性 → 0.6
 - 素材要求"N星怪兽×M"且等级N为固定值 → 0.75（比"任意怪兽"窄，比"字段"通常宽）
+  **P30新增·ISSUE-3 等级密度分化修正**：固定等级约束对所有等级默认统一为 specificity=0.75，但不同等级的怪兽在全卡池中的密度差异显著。低等级（Lv1-2）怪兽在全卡池中占比约8~10%，远低于中等级（Lv3-4，约 40~50%）和高等级（Lv5+，约 35~40%）。因此"1星怪兽×2只以上"比"4星怪兽×2"的实际出场难度更高——卡池中可用的 Lv1 怪兽更少、更难凑齐2只。修正规则：
+  - Lv1：specificity ×0.85（0.75→0.6375）。等级1怪兽极少（约5~8%），凑齐2只同名星级的难度显著高于Lv4
+  - Lv2：specificity ×0.92（0.75→0.69）。等级2怪兽略多于Lv1（约8~12%）
+  - Lv3：specificity ×0.97（0.75→0.7275）。等级3怪兽密度接近中位值
+  - Lv4：specificity ×1.0（0.75→0.75，不变）。等级4是"最拥挤"的等级带，怪兽数量最多
+  - Lv5+：specificity ×1.02（0.75→0.765）。高等级怪兽虽数量少，但上级怪兽常带有自身特召能力（降低了凑素材难度）
+  - 此修正在动态 density 计算（基于 D 中符合等级约束的怪兽密度）之后叠加——即：`final_specificity = static_specificity × level_density_factor × (1 + 0.5 × min(density_in_D, 1.0))`
+  - level_density_factor 基于固定等级 N 的全局卡池占比估计（非依赖 D 数据，因 D 的等级分布可能歪曲真实密度）
 - 素材要求"N星以上/以下怪兽"（等级范围约束） → 0.85（范围更宽）
 - 素材要求"任意怪兽" → 1.0
 - 要求"N只以上怪兽" → 0.7 × (1 - 0.1×(N-2))。**当 N 不确定时（如"2只以上"）**：取 N = floor((min_monsters + 典型上限) / 2) 作为平均指导值。若 max_monsters=None → 取典型上限 = min_monsters + 2（如"2只以上"→N=3, specificity=0.7×(1-0.1)=0.63）。若 max_monsters 已指定 → N = ceil((min+max)/2)
@@ -5601,6 +5694,27 @@ if is_link and has_co_linked_bonus:
 if C.card_type == MONSTER:
     atk = C.atk if C.atk and C.atk != -1 else 0  # "?" ATK 按 0 处理
     defense = C.def if C.def and C.def != -1 else 0
+    
+    # **P30新增·ISSUE-2：PASSIVE ATK 增益纳入有效 ATK 计算**
+    # 部分怪兽 base ATK=0 但有 PASSIVE 永续 ATK 增益（如超量怪兽"攻击力上升素材数量×X"），
+    # 出场后实际 ATK 远高于 base。VUL 若仅看 base ATK 会严重高估战斗脆弱性。
+    # 扫描 C 的 PASSIVE 效果（triggered_passive=False，trigger_condition==PASSIVE），
+    # 若包含 ATK_GAIN_WHILE_ON_FIELD 原子，将预期 ATK 增益加到 base ATK 上再评估。
+    # **初始值优先**：VUL 评估的是卡上场时的承受打击能力，应使用初始素材数×X
+    # 而非期望素材数（后者已扣减效果消耗，适用于 ICP 而非 VUL）。
+    effective_atk = atk
+    for each effect in parsed_C.effects:
+        if effect.trigger_condition == PASSIVE and not effect.triggered_passive:
+            for each atom in effect.atoms:
+                if atom.type == ATK_GAIN_WHILE_ON_FIELD:
+                    # 若 atom 含初始素材估值（total_materials × gain_per_material），优先使用
+                    if hasattr(atom, 'initial_atk_estimate') and atom.initial_atk_estimate is not None:
+                        effective_atk += atom.initial_atk_estimate
+                    elif atom.value is not None and atom.value > 0:
+                        effective_atk += atom.value
+                    elif atom.dynamic_atk_value_estimate is not None:
+                        effective_atk += atom.dynamic_atk_value_estimate
+    atk = effective_atk
     
     # **链接怪兽 DEF 守卫（P18修复）**：链接怪兽的 def 字段存储的是链接箭头位掩码（非守备力），链接怪兽不能转为守备表示，无"低 DEF 被战破"风险。跳过整个 stat_vul_penalty 计算
     is_link = (C.monster_type == LINK)
