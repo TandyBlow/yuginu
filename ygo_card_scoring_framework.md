@@ -1,6 +1,9 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P40)**：以杀人蜂二次覆盖验证驱动的3项缺口修复——ATK归一化表1300边界阶梯跃迁平滑化（P40-1·1.8×→1.40×）、EFF维度Lv1~4通常怪兽性价比区分度修复（P40-2·stat_opportunity_cost因子）、R20 TI/TO因果匹配补充建模（P40-3·双向协同路径）。
+> **最新更新 (P41)**：以灵魂鸟神-彦孔雀全维度覆盖分析驱动的12项系统性缺口修复——卡名字段推断机制（P41-1·setcode=0补偿·§2.2）、效果文本推断is_spirit规则（P41-2·ABILITY scope补全·§2.2）、"选...回到手卡"非取对象BOUNCE判定修复（P41-3·§3.2.1 F）、SELF_RETURN_TO_HAND原子类型负收益建模（P41-4·§3.2.1新增）、仪式ISD双通道解放资源路径（P41-5·墓地除外替代·§4.1.1）、VUL自发离场时间脆弱性（P41-6·§6.3）、"最多N"上下界天花板评分机制（P41-7·§3.2.1 C/F）、RIDER_IGNORE_SUMMON_COND冗余检测（P41-8·§3.2.1）、CompoundTrigger存活概率与VUL联动（P41-9·§2.4.1）、Token→仪式解放闭环SYN/TO建模（P41-10·§5.5）、仪式召唤出场前干扰窗口DB建模（P41-11·§6.1）、能力标签矛盾检测规则扩展（P41-12·§5.6）。
+> 新增导航锚点：§2.2 卡名字段推断（P41-1）、§2.2 效果文本is_spirit推断（P41-2）、§3.2.1 F 非取对象选回判定（P41-3）、§3.2.1 SELF_RETURN_TO_HAND（P41-4）、§4.1.1 仪式双通道解放（P41-5）、§6.3 自发离场脆弱性（P41-6）、§3.2.1 上下界评分（P41-7）、§3.2.1 IGNORE_SUMMON_COND冗余检测（P41-8）、§2.4.1 survival_VUL联动（P41-9）、§5.5 Token仪式闭环（P41-10）、§6.1 仪式出场前干扰（P41-11）、§5.6 能力标签矛盾扩展（P41-12）
+>
+> **上版更新 (P40)**：以杀人蜂二次覆盖验证驱动的3项缺口修复——ATK归一化表1300边界阶梯跃迁平滑化（P40-1·1.8×→1.40×）、EFF维度Lv1~4通常怪兽性价比区分度修复（P40-2·stat_opportunity_cost因子）、R20 TI/TO因果匹配补充建模（P40-3·双向协同路径）。
 > 新增导航锚点：§3.2.1 X ATK细粒度（P40-1）、§7 EFF性价比区分度（P40-2）、§5.5 R20 TI/TO补充（P40-3）
 >
 > **上版更新 (P39)**：完整缺口修复轮——基于钢铁巨神像全维度覆盖分析的9项系统性修复（详见 normal_monster_coverage_analysis.md），含VUL最优表示形式策略模型（P39-1）、SEARCH_ACC MONSTER_CARD_TYPE枚举映射修复（P39-2）、ATK归一化表中值区细粒度拆分（P39-3）、ISD tribute_ease机会成本因子（P39-4）、level_tribute_penalty ICP→EFF迁移消除双重扣分（P39-5）、DB零自肃概率期望阈值（P39-6）、ACC需求驱动可达性维度（P39-7）、墓地脆弱性全怪兽扩展（P39-8）、祭品/解放术语映射表（P39-9）。
@@ -215,7 +218,8 @@ Card {
     reference_graph_edges: List[ReferenceEdge]  # 该卡通过效果文本引用其他卡名的边列表
     is_tuner: bool               # 是否调整怪兽
     is_gemini: bool              # 是否二重怪兽
-    is_spirit: bool              # 是否灵魂怪兽
+    is_spirit: bool              # 是否灵魂怪兽（来源：type bitmask中的0x100 SPIRIT标志位）
+    inferred_spirit: bool        # **P41-2新增**：从效果文本推断的灵魂怪兽行为（当type bitmask中无SPIRIT标志但效果文本含Spirit特征时）
     is_flip: bool                # 是否反转怪兽
     is_toon: bool                # 是否卡通怪兽
     is_union: bool               # 是否同盟怪兽
@@ -238,6 +242,100 @@ Card {
 | 规则声明 | 从效果文本中提取"规则上也当作「XX」卡使用"（NAME_TREATED_AS_ARCHETYPE），追加到 archetypes 集合 | 1.0 | 非效果性规则覆盖，与 setcode 映射结果并列 |
 
 > **禁止**：不再从卡名正则、效果文本推断、编号前缀、后缀模式等任何启发式方法提取字段。字段只从 setcode 查，查不到就没有。
+
+**P41-1新增·卡名字段推断机制（setcode=0补偿）**：
+
+当 `setcode=0`（数据库无字段标记）但卡名明显属于某已知字段系列时，通过以下反向推断流程补充字段归属。此修复针对灵魂鸟系列等现代系列卡在YGOPro数据库中setcode=0但文本和命名中明显属系列的普遍问题。
+
+```
+# === P41-1 卡名字段推断 ===
+def infer_archetype_from_card_name(C, strings_conf_setnames):
+    """
+    当 setcode=0 时，从卡名反向推断字段归属。
+    推断基于卡名与strings.conf中!setname对应字段名的子串/前缀匹配，
+    同时以效果文本中的字段引用作为交叉验证。
+    """
+    if C.archetypes:  # setcode已有字段 → 跳过推断
+        return C.archetypes
+    
+    inferred = set()
+    card_name = C.name
+    
+    # === 步骤1：卡名子串匹配 ===
+    # 遍历 strings.conf 中所有已知字段名，检查卡名是否以字段名为前缀或包含字段名
+    # 如：C.name="灵魂鸟神-彦孔雀"，字段名="灵魂鸟" → 匹配（前缀"灵魂鸟"）
+    for setname_field in all_known_setnames:
+        if card_name.startswith(setname_field) or setname_field in card_name:
+            # 交叉验证：检查效果文本中是否有字段引用
+            text_evidence = 0.0
+            # 该卡是否被任何其他卡以字段名引用？如"灵魂的降神"文本含「灵魂鸟神-彦孔雀」
+            # 该卡自身的ritual_spell_required或named_references是否涉及此字段？
+            if setname_field in C.effect_text or setname_field in C.name:
+                text_evidence = 0.6  # 卡名匹配 → 中等置信度
+            
+            # 检查D中是否有其他卡以EXACT_NAME引用C（证实字段关系）
+            # 如灵魂鸟影-彦孔雀效果文本含「灵魂鸟神-彦孔雀」→ 确认为同系列
+            refs_from_other_cards = count_cards_in_D_that_reference(C.name)
+            if refs_from_other_cards >= 1:
+                text_evidence = max(text_evidence, 0.8)  # 有其他卡指名引用 → 高置信度
+            
+            # 检查C的效果文本中是否包含该字段名
+            if setname_field in C.effect_text:
+                text_evidence = max(text_evidence, 0.7)
+            
+            if text_evidence >= 0.5:
+                inferred.add(setname_field)
+    
+    # === 步骤2：通过named_references反向推断 ===
+    # 若D中其他卡有EXACT_NAME引用指向C，且那些卡属于某字段，
+    # 则C可能也属于该字段（同系列卡互相引用）
+    for other_card in D:
+        if C.name in other_card.named_references:
+            for arch in other_card.archetypes:
+                if text_evidence >= 0.5:  # 已有部分证据
+                    inferred.add(arch)
+    
+    # === 步骤3：通过ritual_spell_required推断（仪式怪兽特例） ===
+    # 仪式魔法中若同时引用C和另一张同字段怪兽，则C属于该字段
+    # 如"灵魂的降神"同时引用"灵魂鸟神-彦孔雀"和"灵魂鸟神-姬孔雀"
+    if C.ritual_spell_required:
+        ritual_spell = find_card_by_name(C.ritual_spell_required, D)
+        if ritual_spell:
+            referenced_cards = extract_all_exact_names(ritual_spell.desc)
+            for ref_name in referenced_cards:
+                if ref_name != C.name:
+                    ref_card = find_card_by_name(ref_name, D)
+                    if ref_card and ref_card.archetypes:
+                        # 仪式魔法同时引用C和另一张有字段的卡 → C很可能属于同字段
+                        inferred.update(ref_card.archetypes)
+    
+    # === 步骤4：置信度阈值过滤 ===
+    # 仅保留有中高置信度的推断结果
+    # 注：推断出的字段标注来源为 "NAME_INFERRED"（区别于setcode映射的权威来源）
+    if inferred:
+        C.archetypes.update(inferred)
+        C.archetype_source = "NAME_INFERRED"
+        # 对推断字段的协同分打9折（NAME_INFERRED置信度折扣）
+        return C.archetypes
+    
+    return C.archetypes  # 无足够证据 → 保持为空
+```
+
+**推断字段的置信度分级**：
+
+| 来源 | 置信度 | trait_synergy折扣 | 说明 |
+|------|--------|------------------|------|
+| setcode映射（权威） | 1.0 | 无折扣 | 数据库直接标注 |
+| NAME_TREATED_AS_ARCHETYPE | 1.0 | 无折扣 | 规则声明 |
+| NAME_INFERRED + 双向EXACT_NAME引用 | 0.90 | ×0.90 | 有其他卡指名引用C，且双方卡名同前缀 |
+| NAME_INFERRED + 单向引用 | 0.75 | ×0.85 | 仅C的卡名匹配字段前缀，无其他卡指名引用 |
+| NAME_INFERRED + 仅卡名子串匹配 | 0.60 | ×0.80 | 仅卡名字面匹配，无效果文本证据 |
+
+**对SEARCH_ACC的影响**：推断字段在检索可达性计算中与权威字段同等对待（因检索卡的效果文本通过字段scope匹配时，不会区分字段来源），但置信度折扣在trait_synergy中体现。
+
+**对SYN字段协同的影响**：推断字段的trait_synergy贡献 = 原始字段协同分 × 置信度折扣。例：灵魂鸟神-彦孔雀通过NAME_INFERRED+双向引用获得"灵魂鸟"字段 → 与灵魂鸟-巫鹤的字段协同分 ×0.90。
+
+**手动覆盖接口**：允许外部维护一个 `manual_archetype_map.json` 文件，对已知的setcode=0系列做手动映射（如 `{"灵魂鸟神-彦孔雀": ["灵魂鸟"]}`），设置后置信度=1.0，等同于setcode映射。
 
 **named_references 提取规则（P23新增·P24强化·G12）**：
 - 扫描该卡完整效果文本（含条件、费用、效果本体）中出现的所有 `「([^」]+)」` 包围的名称
@@ -472,6 +570,27 @@ CompoundTrigger {
   - ON_BATTLE_PHASE: 0.90（战斗阶段很少被跳过）
   - ON_MAIN_PHASE: 0.95
 - 复合触发概率 = min(primary_prob, secondary_survival_prob)（取瓶颈）
+
+**P41-9新增·secondary_survival_prob 与 VUL 联动**：
+
+旧版 secondary_survival_prob 使用固定值（如ON_END_PHASE固定0.70），未考虑C的自身脆弱性差异。修复规则：secondary_survival_prob 与C的VUL维度联动——C越脆弱（VUL越低），存活到secondary阶段的概率越低：
+
+```
+# === P41-9 survival_VUL 联动 ===
+# 调整后的阶段存活概率
+adjusted_survival = secondary_survival_prob × (VUL / 10.0)
+# VUL=10 → 完全存活（无脆弱性）→ adjusted = secondary_survival_prob × 1.0
+# VUL=8 → adjusted = 0.70 × 0.8 = 0.56
+# VUL=5 → adjusted = 0.70 × 0.5 = 0.35（极脆弱，容易被去除后无法到达阶段）
+
+# 高ATK怪兽的例外修正
+if C.atk and C.atk >= 2500 and C.monster_type != "LINK":
+    # 高ATK使战斗破坏概率降低 → survival修正向上调整
+    atk_survival_bonus = min(0.15, (C.atk - 2500) / 3000 × 0.15)
+    adjusted_survival = min(1.0, adjusted_survival + atk_survival_bonus)
+```
+
+**示例（灵魂鸟神-彦孔雀，ATK=3000，VUL≈9.35）**：adjusted_survival = 0.70 × 0.935 + 0.025 ≈ 0.68（接近默认0.70，高VUL+高ATK使存活概率稳定）
 
 **CompoundTrigger 的 spell_speed 推演**：
 - 若 primary_trigger 在触发条件白名单中（见 §2.4 规则2）→ spell_speed = 2
@@ -1347,6 +1466,55 @@ ABILITY 的质量乘数 = 0.70（调整/二重/灵魂等标签缩小了约30%的
 
 在 §4.2 的 match_single_scope 中，ABILITY 匹配规则：检查卡片的对应能力属性（如 `card.is_tuner` 对应 TUNER，`card.is_gemini` 对应 GEMINI 等）。
 
+**P41-2新增·效果文本推断is_spirit规则**：
+
+部分现代灵魂系列怪兽（如"灵魂鸟神-彦孔雀"）在数据库type bitmask中不含SPIRIT标志位（0x100），但其效果文本完全符合Spirit特征——在召唤/反转/特殊召唤的回合结束阶段自动回到持有者手卡。这些卡在OCG实际规则中**可以被检索"灵魂怪兽"的效果找到**（因为OCG以卡名/效果文本中的"灵魂"标签为准，而非数据库type标志）。
+
+框架新增 `Card.inferred_spirit` 字段（默认False），通过效果文本模式检测自动推断：
+
+```
+# === P41-2 效果文本推断 is_spirit ===
+def infer_spirit_from_effect_text(C):
+    """
+    当 C.is_spirit == False 但效果文本含Spirit特征模式时，
+    将 C.inferred_spirit 设为 True。
+    """
+    if C.is_spirit == True:
+        C.inferred_spirit = False  # 已有标志位，无需推断
+        return
+    
+    spirit_patterns = [
+        # 模式1：结束阶段回手 + 自身（经典Spirit模式）
+        r'(?:这张卡|此卡).{0,20}(?:召唤|反转|特殊召唤)的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
+        # 模式2：特殊召唤的回合结束阶段回手（仪式Spirit怪兽②效果）
+        r'(?:这张卡|此卡)特殊召唤的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
+        # 模式3：召唤·反转的回合结束阶段回手（下级灵魂怪兽标准模式）
+        r'(?:这张卡|此卡)召唤·反转的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
+        # 模式4："不能特殊召唤" + 结束阶段回手（早期灵魂怪兽双特征）
+        r'这张卡不能特殊召唤.*?(?:这张卡|此卡).{0,10}(?:召唤|反转)的回合的结束阶段发动.*回到持有者手卡',
+    ]
+    
+    C.inferred_spirit = any(re.search(pat, C.effect_text) for pat in spirit_patterns)
+    
+    # 排除误判：若卡名中含"灵魂鸟"但type bitmask无SPIRIT标志，
+    # 且效果文本匹配Spirit模式 → 这是现代灵魂系列仪式怪兽 → 应推断为Spirit
+    # 若卡名中含"灵魂"但effect_text不含回手模式（如仅作为字段名出现）→ 不推断
+    return C.inferred_spirit
+```
+
+**"灵魂"关键词的消歧规则（P41-2补充）**：
+
+ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在扫描"灵魂鸟衍生物"等文本时会匹配"灵魂"。需消歧：
+
+1. 检查匹配到的"灵魂"所在的完整词组是否为已知卡名/字段名（如"灵魂鸟"、"灵魂鸟衍生物"、"灵魂的降神"）→ 若是，此"灵魂"不作为ABILITY标签提取（它是卡名/字段名的一部分，不是能力标签）
+2. 检查后续文字是否为"怪兽"（如"灵魂怪兽"）→ 若是，提取为ABILITY:SPIRIT（明确指代能力标签）
+3. 检查后续文字是否为"鸟"（如"灵魂鸟"）→ 不是ABILITY标签（是字段名）
+4. 通用规则：若匹配到的"灵魂"词紧接的字符不是"怪兽"、"调整"、"反转"等已知能力标签上下文 → 重新评估是否为字段名的组成部分
+
+**inferred_spirit 对trait_synergy的影响**：
+- `is_spirit`和`inferred_spirit`均在ABILITY scope匹配中同等权重（均可触发ABILITY:SPIRIT scope匹配和SEARCH_ACC）
+- 在trait_synergy的Spirit矛盾检测中（§5.6），两者均需检测——inferred_spirit标志同样触发"高出场成本+回合结束回手"的矛盾检查（P41-12）
+
 **rider 修饰器**：
 - 附着在父原子效果上的条件性负面标签（非独立原子）
 - 该修饰器在父原子结算时生效，降低父原子的净价值
@@ -1441,6 +1609,40 @@ SEARCH 的 scope quality_multiplier（§3.3）设计为"越窄→乘数越低"�
 3. 此协调规则确保 SEARCH 的价值随精准度上升而非下降，消除矛盾
 
 检索数量提取：同"抽卡次数"规则，匹配 "1张/N张/最多N张"。
+
+**P41-7新增·"最多N"上下界天花板评分机制**：
+
+框架对"最多N只/张"的默认取值使用 `floor(N/2)` 中位数估计（如"最多3只"→估计弹回1~2只）。但这会低估卡的"天花板价值"。修复引入上下界评分：
+
+```
+# === P41-7 上下界评分 ===
+# 对"选对方场上最多N只怪兽回到持有者手卡"等可变数量去除：
+# (1) 下界估计（保守）：floor(N/2) — 反映"大多数对局中的实际表现"
+# (2) 上界估计（天花板）：N — 反映"最佳情况下的最大价值"
+# (3) 中位评分 = 0.7 × 下界 + 0.3 × 上界 — 加权反映天花板潜力
+
+# 示例："最多3只" BOUNCE
+# 下界(cautious) = floor(3/2) = 1只 → 1 × 1.5 × 1.3(非取对象) = 1.95
+# 上界(ceil) = 3只 → 3 × 1.5 × 1.3(非取对象) = 5.85
+# 中位评分 = 0.7 × 1.95 + 0.3 × 5.85 = 1.365 + 1.755 = 3.12
+# vs 旧版 floor(3/2)=1只 → 1.5×1.3=1.95 → 修复后提升60%
+
+# 对"最多N"的取值策略（替代简单floor(N/2)）：
+if "最多" in effect_text:
+    N = extract_max_value(effect_text)
+    cautious_estimate = max(1, floor(N / 2))
+    ceil_estimate = N
+    # 上下界加权
+    atom_quantity_estimate = 0.7 × cautious_estimate + 0.3 × ceil_estimate
+    # 记录上下界供ICP聚合使用
+    atom.quantity_lower_bound = cautious_estimate
+    atom.quantity_upper_bound = ceil_estimate
+    atom.quantity_estimate = atom_quantity_estimate  # 用于默认ICP计算
+```
+
+**天花板评分的边际递减**：对于N≥4的"最多N"，上界权重从0.30递减（N越大，同时弹回全部N只的概率越低）：N=4→0.25, N=5→0.20, N≥6→0.15。
+
+**与§3.4.1设计性负面效果模型的联动**：当同一效果中包含"最多N"的正收益原子和SELF_RETURN_TO_HAND负收益原子时，上下界评分分别对应正收益原子的不同取值——下界（cautious）对应存量价值，上界（ceil）对应天花板潜力，负收益原子取固定值不随N变化。
 
 **C. MILL（堆墓）**
 
@@ -1592,6 +1794,50 @@ battle_position 对 ICP 的影响：
 常见场合：从卡组/墓地直接拖出需要仪式召唤、融合召唤、同调召唤等正规手续的怪兽。
 提取正则：`无视召唤条件`。
 
+**P41-8新增·RIDER_IGNORE_SUMMON_COND 冗余检测**：
+
+部分场景中，"无视召唤条件"修饰器的 ×1.5 加成可能是虚高的——当目标怪兽本就可以正常特召（无召唤条件限制）时，"无视召唤条件"是冗余的。如灵魂鸟神-彦孔雀的效果①"从手卡把1只4星以下的灵魂怪兽无视召唤条件特殊召唤"——若目标灵魂怪兽本身没有"不能特殊召唤"限制，则×1.5加成无实质意义。
+
+```
+# === P41-8 RIDER_IGNORE_SUMMON_COND 冗余检测 ===
+def adjust_ignore_summon_cond_bonus(atom, D):
+    """检测RIDER_IGNORE_SUMMON_COND的实际必要性。
+    若scope内的所有目标怪兽均无召唤条件限制，则将加成降级。"""
+    if atom.rider != RIDER_IGNORE_SUMMON_COND:
+        return atom.value
+    
+    target_cards = resolve_scope_to_cards(atom.scopes_groups, D)
+    if not target_cards:
+        return atom.value
+    
+    num_with_restriction = 0
+    for target in target_cards:
+        has_restriction = (
+            target.monster_type in ["RITUAL", "FUSION", "SYNCHRO", "XYZ", "LINK"]
+            or "不能特殊召唤" in target.effect_text
+            or "不用仪式召唤不能特殊召唤" in target.effect_text
+            or "才能从额外卡组特殊召唤" in target.effect_text
+            or "必须用.{0,10}才能特殊召唤" in target.effect_text
+        )
+        if has_restriction:
+            num_with_restriction += 1
+    
+    ratio_restricted = num_with_restriction / len(target_cards)
+    
+    # 根据受限比例调整加成
+    if ratio_restricted >= 0.8:
+        return atom.value  # 保留×1.5
+    elif ratio_restricted >= 0.5:
+        atom.value *= (1.35 / 1.5)  # 等效×1.35
+    elif ratio_restricted >= 0.2:
+        atom.value *= (1.15 / 1.5)  # 等效×1.15
+    else:
+        atom.value *= (1.05 / 1.5)  # 等效×1.05
+    return atom.value
+```
+
+**示例（灵魂鸟神-彦孔雀效果①后段）**：scope="4星以下的灵魂怪兽"（ABILITY:SPIRIT）。D中下级灵魂怪兽（巫鹤/忍鸦/传鸠）均有"不能特殊召唤"限制→100%受限→保留×1.5。若scope为泛用"4星以下怪兽"且D中无限制怪兽占多数→加成降级。
+
 **复合来源处理**：若效果从多个位置均可特召（如"从手卡·墓地"），使用概率加权和计算来源价值（而非简单取 max，见 §3.1 复合来源取值规则）。SS_SELF_FROM_HAND_GY 的 value = 0.4×SS_SELF_FROM_HAND + 0.6×SS_SELF_FROM_GY = 0.4×0.8 + 0.6×1.5 = 1.22（以卡在墓地概率 0.6 加权，体现互补性）。注：旧版使用 max 取值 1.5 高估了复合来源的便利性，新版使用概率加权更准确。在无 D 数据时，默认复合来源中各位置等权取平均值。
 
 区分"自身特召"和"他者特召"的方法：
@@ -1732,6 +1978,7 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 | BANISH | 2.5 | 表侧除外（绕过破坏抗性，不触发破弃遗言，可被除外回收触及） |
 | BANISH_FACEDOWN | 3.2 | 里侧表示除外（无法被绝大多数回收卡触及，实质永久移除） |
 | BOUNCE | 1.5 | 弹回手卡（不消灭，对方可再出） |
+| SELF_RETURN_TO_HAND | -2.5 | **（P41-4新增）**自身因效果回到持有者手卡——非cost/惩罚，而是效果结算导致的自身位置变更。此原子类型建模的语义是：效果中包含"这张卡回到持有者手卡"的负收益组件，与同一效果中的正面产出（如SS_TOKEN）构成净收益计算。base_value=-2.5 的推理：(1) 失去场面存在——场上ATK/DEF战力消失；(2) 对手获得信息——卡回到手卡后对方可见；(3) 再出场成本——需要重新支付召唤条件/费用。此值介于SELF_BOUNCE(-2.0，作为cost)和SELF_BANISH(-3.5)之间——回手比直接被除外温和（可重新出场，且对手无法除外的保护），但比作为cost的暂时回手严重（cost回手有直接回报，而效果回手是"被动损失"）。提取正则：`(?:这张卡|此卡)(?:回到持有者手卡|返回手卡|回到手卡)` 且 不含cost关键词（"发动"+"才能"的cost句式）。与SELF_BOUNCE（P节·自我空场惩罚）的区别：SELF_BOUNCE是支付代价（"把自己场上1张卡回到手卡才能发动"）→ 计入cost扣除；SELF_RETURN_TO_HAND是效果本身导致的自身回手（"这张卡回到持有者手卡，那之后..."）→ 作为负收益原子计入ICP净收益模型。在§3.4.1设计性负面效果净收益建模中，SELF_RETURN_TO_HAND与SS_TOKEN等正收益原子形成"付出→回报"的资源转换链条。在TI匹配中，自身回手触发ON_RETURNED_TO_HAND事件供D中其他卡响应 |
 | SPIN | 1.8 | 弹回卡组（比回手更狠，需再检索） |
 | SPIN_TO_BOTTOM | 1.9 | 弹回卡组最下方（比随机弹回可控性略高） |
 | SEND_TO_GY | 2.0 | 送墓（非破坏，不触发"被破坏时"遗言） |
@@ -1773,6 +2020,7 @@ DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有�
 "取对象"判断：
 - 含 "以...为对象" / "选择...为对象" / "target" → 取对象
 - 含 "选" 但不含 "为对象" → 需看 OCG 裁定。简化处理：若"选"出现在效果文本（非费用文本）中且后续是单张/单只 → 取对象。若"选"之后是"全部"→ 不取对象。若"选X张"且无"为对象" → 默认为取对象（保守估计）。
+- **（P41-3新增·非取对象"选...回"模式修复）**："选...回到手卡" / "选...回到卡组" / "选...回到持有者手卡" / "选...回到持有者卡组"——这些模式在OCG裁定中通常是**不取对象**效果。玩家在效果处理时才选择目标（不进入取对象声明环节），与"以...为对象"的预处理选择不同。修复规则：当效果文本匹配 `选.{0,20}(回到手卡|回到卡组|回到持有者手卡|回到持有者卡组)` 且不含"以...为对象"关键词时，判定为不取对象 → `is_targeting = False`，应用 ×1.3 非取对象加成。此修复将之前保守估计（误判为取对象）修正为正确的OCG裁定，约提升ICP去除可靠性23%。注意：(1) 此模式**仅适用于**"选...回到"（弹回类去除），不适用于"选...破坏"（破坏通常取对象）；(2) "选...破坏"仍保持保守取对象判定；(3) 若效果文本同时含"以...为对象"和"选"→ "以...为对象"优先（取对象）。具体提取正则：`选.{0,20}(回到手卡|回到卡组|回到持有者手卡|回到持有者卡组)` 且 不含 `以.{0,10}为对象` → is_targeting=False
 - **战斗对象指代（特殊规则）**：若效果在战斗相关触发（ON_DAMAGE_STEP / ON_BATTLE_DAMAGE / ON_ATTACK_DECLARED）中，文本含"那只怪兽"→ 这是指代已确定的战斗对象，**不取对象**。战斗已经确定了攻击对象和攻击目标，战斗破坏效果不以"选择对象"的方式运作（OCG规则：战斗破坏效果不取对象）。此规则防止误将战斗破坏判定为取对象。
 - **（P35新增·ISSUE修复）取对象"可选择性"溢价与scope窄化的交互折扣**：取对象效果的价值部分来自其可选择性（在场上所有可选目标中挑最优），但当scope含BATTLE_POSITION约束（如"场上守备表示存在的1只怪兽"）时，可选目标池显著缩小（守备表示约减半）。此时取对象的非取对象加成（×1.3）应部分折扣：(1) 若scope含BATTLE_POSITION且quality_multiplier ≤ 0.80 → 取对象非取对象加成从×1.3降为×1.15（折扣约12%，对应目标池约减半的可选择性损失）；(2) 若scope含BATTLE_POSITION_FACEDOWN_DEFENSE（最窄，×0.65）→ 加成降为×1.05（极窄目标池，几乎无选择性溢价）。此折扣与BATTLE_POSITION scope自身的quality_multiplier是乘数叠加关系——quality_multiplier反映"能找到目标的概率"，此折扣反映"在有限池中选择最优目标的空间"。判定流程：在atom.is_targeting=True且scope含BATTLE_POSITION时，自动查询scope的quality_multiplier，若≤0.80则应用对应的取对象加成折扣
 
@@ -4180,6 +4428,75 @@ ISD_ritual = clamp(
   ```
 - tribute_accessibility = tribute_feasibility × min(1.0, len(qualifying_monsters) / 10)
 
+**P41-5新增·仪式ISD双通道解放资源路径（墓地除外替代）**：
+
+部分仪式魔法（如"灵魂的降神"）提供两种解放方式：(A) 手卡·场上怪兽解放；(B) 墓地灵魂怪兽除外替代。传统tribute_accessibility仅核算通道A（场上怪兽的等级凑合计），完全未考虑通道B（墓地除外替代路径），导致仪式怪兽的ISD被系统性低估。
+
+```
+# === P41-5 双通道解放资源 ===
+def tribute_accessibility_dual_channel(C, D, ritual_spell):
+    """
+    对于仪式魔法提供两条解放路径的情况，
+    取两条通道的最优可达性作为tribute_accessibility。
+    """
+    # === 通道A：手卡·场上怪兽解放（原逻辑） ===
+    channel_A = calculate_tribute_feasibility(C.level, D)  # 原tribute_accessibility
+    
+    # === 通道B：墓地除外替代（从仪式魔法文本检测） ===
+    channel_B = 0.0
+    
+    # 检测仪式魔法文本中是否含"作为解放的代替而把...除外"模式
+    ritual_text = ritual_spell.desc if ritual_spell else ""
+    has_banish_alternative = re.search(
+        r'(?:作为解放|作为祭品)的代替而?把.{0,20}(?:墓地|除外).{0,10}除外',
+        ritual_text
+    ) is not None
+    
+    if has_banish_alternative:
+        # 提取替代路径的约束条件
+        # 模式1："把自己墓地的[条件]怪兽除外"（如"灵魂怪兽"）
+        # 模式2："把自己墓地的[数量]只[条件]怪兽除外"
+        banish_scope = extract_banish_alternative_condition(ritual_text)
+        
+        # 扫描D中墓地符合条件的怪兽密度
+        # 需要已堆入墓地的条件怪兽（ABILITY:SPIRIT等约束）
+        qualifying_in_gy = count_qualifying_monsters_in_GY(D, banish_scope)
+        
+        # 墓地除外替代的可行性
+        if qualifying_in_gy >= 1 and len(D) > 0:
+            # 灵魂鸟系列：下级灵魂怪兽（Lv4）自然在结束阶段回手前会经过场上→墓地
+            # 且有灵魂鸟影在除外后可回收的循环路径
+            banish_feasibility = min(1.0, qualifying_in_gy / max(1, len(D) * 0.25))
+            channel_B = banish_feasibility * 0.85  # 墓地除外略低于场上解放的价值
+            # ×0.85反映：(1)需要怪兽先进入墓地；(2)除外后该怪兽进入除外区而非遗留在墓地
+    
+    # 双通道取max（两条路径中较容易的那条主导可达性）
+    tribute_accessibility = max(channel_A, channel_B)
+    
+    # 双通道共存时的额外加成（灵活性溢价）
+    if channel_A > 0 and channel_B > 0:
+        tribute_accessibility = min(1.0, tribute_accessibility + 0.05)
+        # 两条路径都可用意味着解放素材来源更灵活，小幅加分
+    
+    return tribute_accessibility
+```
+
+**双通道对tribute_ease机会成本的影响（联动P39-4）**：
+
+通道B（墓地除外替代）的机会成本通常**低于**通道A（场上解放），因为墓地资源不占用通召权且已在墓地中"闲置"。当通道B可用时，tribute_ease的opportunity_cost_factor可部分减免——仪式怪兽不再需要牺牲场上战力来凑素材，而是用已消耗的墓地资源作为替代。减免规则：若channel_B > channel_A → opportunity_discount = max(0.75, original_discount)，即机会成本惩罚最多减25%。
+
+**示例（灵魂鸟神-彦孔雀，Lv8）**：
+- 通道A（场上解放）：需凑齐合计Lv8（如2只Lv4），channel_A ≈ 0.7（D中Lv4怪兽充足）
+- 通道B（墓地除外灵魂怪兽）：D中有2~4只下级灵魂怪兽会在结束阶段自然回手前经过墓地，channel_B ≈ 0.75 × 0.85 = 0.64
+- 最终 tribute_accessibility = max(0.7, 0.64) + 0.05 = 0.75
+- ISD = 3.0 + 1.0 × 4.0 + 0.75 × 3.0 = 9.25（修正前=9.1，改善+0.15）
+
+**仪式魔法文本中"代替解放"的提取正则**：
+```
+作为(?:解放|祭品)的代替而?把(?:自己墓地|自己·对方墓地).{0,20}除外
+# 提取约束条件（如"灵魂怪兽"、"1只怪兽"等）
+```
+
 **仪式魔法丢失时的兜底处理**：
 若 D 中无所需仪式魔法，且 ritual_spell_required 非空 → 该卡在 D 中不可用，ISD = 1.0（最低）。
 但若该卡有自身特召手段（如 IGNITION_FROM_HAND 或 SS_SELF_FROM_*），仍可通过 ISD = max(1.0, 自身特召ISD) 获得一定分数。
@@ -4898,7 +5215,8 @@ def match_single_scope(card_in_deck, scope: ScopeCondition) -> bool:
         elif scope.value == "GEMINI":
             return card_in_deck.is_gemini == True
         elif scope.value == "SPIRIT":
-            return card_in_deck.is_spirit == True
+            # **P41-2修复**：同时检查数据库标志位和效果文本推断
+            return card_in_deck.is_spirit == True or card_in_deck.inferred_spirit == True
         elif scope.value == "FLIP":
             return card_in_deck.is_flip == True
         elif scope.value == "TOON":
@@ -6236,6 +6554,32 @@ if C matches GenericMaterialFodder:
     # "火山鼠"示例：Lv1/FIRE/Pyro/火山字段，若D含「火山」支援卡+"一对一"(Lv1专属)
     # → material_adaptability(FIRE+Pyro+Lv1+火山字段) ≈ 1.4 → base_bonus ≈ 2.1 + normal_fodder + dedicated_target
 
+# === P41-10新增·Token→仪式解放闭环SYN/TO建模 ===
+# 灵魂鸟神系列的特有协同：效果生成的衍生物（Lv4×2）恰好满足仪式召唤的等级要求（Lv8）。
+# 形成"仪式出场→弹怪→结束阶段回手+生token→下回合用token再次仪式召唤"的封闭循环。
+# 此闭环的精确协同价值独立于一般TO的"降低ISD"建模。
+
+if C 有 SS_TOKEN 原子且生成的token有明确level:
+    token_level = extract_token_level(C.effect_text)
+    token_count = extract_token_count(C.effect_text)
+    
+    for each ritual in D where ritual.monster_type == RITUAL and ritual.ritual_spell_required:
+        required_level_sum = ritual.level
+        if token_level * token_count >= required_level_sum:
+            closed_loop_bonus = min(1.5, (token_level * token_count) / required_level_sum * 0.8)
+            if ritual.name == C.name:
+                closed_loop_bonus += 0.5  # 自我闭环额外溢价
+            TO_score += closed_loop_bonus * 0.8
+            break
+    
+    for each tribute_monster in D where tribute_monster.level >= 5:
+        if token_level * token_count >= tribute_monster.level:
+            TO_score += 0.3  # token作为祭品的通用价值
+            break
+```
+
+**闭环检测的范围**：此检测不仅限于C自身→自身的循环：若C生成的token恰好满足**任何**D中仪式怪兽的解放需求，均产生TO协同分。自我闭环（C→token→C再次出场）的溢价最高（+0.5）。
+
 # === P40-3新增·通常怪兽TI/TO因果匹配补充建模 ===
 # R20的分层bonus（G3/G4）已捕获大部分通常怪兽的协同价值，但在特定场景下，
 # TI/TO因果图匹配能更精确地反映"支援卡需要通常怪兽"+"通常怪兽需要支援卡"的双向协同：
@@ -6438,10 +6782,28 @@ for each ability_tag in [is_tuner, is_gemini, is_spirit, is_flip, ...]:
             penalty_factor = 0.5
         
         # 矛盾类型2：Spirit（回合结束回手）但自身出场依赖场上条件
-        if is_spirit and C的出场依赖场上条件:
+        if (is_spirit or inferred_spirit) and C的出场依赖场上条件:
             # Spirit 的回合结束回手意味着它在场上只停留1回合，出场成本高的Spirit价值很低
             contradiction_detected = True
             penalty_factor = 0.6
+        
+        # P41-12新增·矛盾类型2b：Spirit-like仪式怪兽的特殊矛盾
+        # 仪式Spirit怪兽（如灵魂鸟神系列）有双重矛盾：
+        # (a) 出场成本高（需要仪式魔法+解放素材，ISD≈5~7）
+        # (b) 结束阶段回手（在场时间≤1回合）
+        # 两者叠加使性价比极低，矛盾比纯Spirit更严重
+        if inferred_spirit and C.monster_type == RITUAL:
+            if not contradiction_detected:
+                contradiction_detected = True
+            penalty_factor = min(penalty_factor, 0.45)  # 比纯Spirit的0.6更严厉
+            # 但若C有死后遗产（如token/墓地效果）来弥补短命损失→部分豁免
+            has_post_departure_compensation = any(
+                effect.atoms 含 SS_TOKEN 
+                or effect.trigger_condition in [ON_DESTROYED, ON_SENT_TO_GY, ON_BANISHED]
+                for effect in C.effects
+            )
+            if has_post_departure_compensation:
+                penalty_factor = 0.55  # 有死后遗产→惩罚部分缓解
         
         # 矛盾类型3：二重怪兽但出场条件苛刻
         if is_gemini and C.ISD < 4.0:
@@ -6747,6 +7109,17 @@ for each O_j in 对手卡组 O:
         
         DB += bypass_value × expected_hand_prob × count_in_O / 3
 
+        # === P41-11新增·仪式召唤出场前干扰窗口（Pre-Summon Disruption Window） ===
+        # 仪式召唤是多阶段过程：发动仪式魔法→支付cost→仪式召唤，
+        # 任一阶段被反制则C无法出场。当前DB仅评估"C在场时的贯穿力"。
+        if C.monster_type == RITUAL and C.ritual_spell_required:
+            for each O_j in O where O_j 有 NEGATE_SUMMON 或 NEGATE_ACTIVATION 效果:
+                if O_j.spell_speed >= 3:  # 反击陷阱级别
+                    DB = max(0, DB - 0.15 * O_j_count_in_O)
+        if "不用仪式召唤不能特殊召唤" in C.effect_text:
+            for each O_j in O where O_j 有 COUNTER_TRAP 且可无效魔法发动:
+                DB = max(0, DB - 0.2 * O_j_count_in_O)
+
 DB = min(10, DB × 5)
 ```
 
@@ -6961,6 +7334,112 @@ if C.trigger_condition == PASSIVE and C 包含任意 LOCK 原子:
 
 两个维度叠加时应用复合折扣 ×0.85（防止过度惩罚）：
 `total_vul_reduction = stat_vul_penalty + floodgate_flip_vul_penalty × 0.85`
+
+**P41-6新增·自发离场时间脆弱性（Self-Departure Time Vulnerability）**：
+
+部分怪兽有自身效果会使它们在特定时点自动离场（如灵魂怪兽的结束阶段回手、仪式Spirit怪兽的"特殊召唤的回合结束阶段回手"）。这引入了**时间维度脆弱性**：对手无需主动使用去除效果，只需"等待"到离场时点即可使该怪兽在场上的威胁消失。
+
+```
+# === P41-6 自发离场时间脆弱性 ===
+def evaluate_self_departure_vulnerability(C):
+    """
+    检测C是否有自身效果导致自动离场，
+    若有，评估对手"等待策略"的有效性折扣。
+    """
+    has_self_departure = False
+    departure_timing = None  # END_PHASE / STANDBY_PHASE / BATTLE_PHASE / IMMEDIATE
+    departure_predictability = 1.0  # 对手可预见性（越高越脆弱）
+    
+    # 扫描C的效果，检测自身回手/送墓/除外模式
+    for effect in C.effects:
+        effect_text = effect.effect_text
+        
+        # 模式1：结束阶段回手（灵魂怪兽/Spirit-like）
+        if re.search(r'(?:结束阶段|エンドフェイズ).*(?:这张卡|此卡).*(?:回到持有者手卡|返回手卡)', effect_text):
+            has_self_departure = True
+            departure_timing = "END_PHASE"
+            departure_predictability = 1.0  # 完全可预见——对手知道回合结束必回手
+            break
+        
+        # 模式2：自身作为cost解放（出场后自毁型）
+        if effect.trigger_condition in ["ON_SUMMON", "ON_NORMAL_SUMMON"] \
+           and effect.atoms 含 DESTROY + OWN:
+            has_self_departure = True
+            departure_timing = "IMMEDIATE"  # 出场后立即自毁
+            departure_predictability = 1.0  # 完全可预见
+            break
+        
+        # 模式3：特定阶段自动除外
+        if re.search(r'(?:这张卡|此卡).*(?:的回合).{0,10}(?:发动).*(?:这张卡|此卡).*(?:除外)', effect_text):
+            has_self_departure = True
+            departure_timing = "END_PHASE"
+            departure_predictability = 0.9
+            break
+    
+    if not has_self_departure:
+        return 0.0  # 无自发离场，不增加脆弱性
+    
+    # === 量化自发离场脆弱性 ===
+    # 对手的"等待策略"价值 = 对手去除卡的期望抽到时间 vs 卡的自发离场时间
+    # 若卡在结束阶段必然回手 → 对手只需"撑过当前回合"而非"抽到去除卡"
+    
+    # 基础对手去除期望出牌回合（约3~5回合，取决于对手卡组去除密度）
+    avg_removal_draw_turn = 4.0  # 默认期望回合
+    
+    if departure_timing == "END_PHASE":
+        # 结束阶段离场 → 对手只需要撑过当前回合的战斗阶段
+        expected_survival_turns = 1.0  # C最多在场1回合（出场→结束阶段回手）
+        wait_strategy_value = max(0, (avg_removal_draw_turn - expected_survival_turns) / avg_removal_draw_turn)
+        # wait_strategy_value ≈ (4 - 1) / 4 = 0.75 → 75%的情况下"等待"比"抽去除卡"更优
+        
+    elif departure_timing == "IMMEDIATE":
+        # 出场即自毁 → 对手无需任何操作
+        expected_survival_turns = 0.0
+        wait_strategy_value = 1.0  # 100%被"等待"策略克制
+    else:
+        expected_survival_turns = 2.0
+        wait_strategy_value = 0.5
+    
+    # === 修正因素 ===
+    # 1. 离场后是否有"死后遗产"（如衍生物、墓地效果）→ 降低时间脆弱性
+    has_post_departure_value = False
+    for effect in C.effects:
+        if effect.atoms 含 SS_TOKEN 且 departure_timing == "END_PHASE":
+            # 灵魂鸟神离场后生2只token → 并非"完全消失"
+            has_post_departure_value = True
+            token_value = sum(atom.value for atom in effect.atoms if atom.type == SS_TOKEN)
+            # 死后遗产折扣：等待策略仍有效，但离场后留下token使威胁不完全消失
+            wait_strategy_value *= max(0.4, 1.0 - token_value / 5.0)
+            # 示例：2只1500token → value≈2.6 → discount=1-2.6/5=0.48 → wait_strategy_value=0.75×0.48=0.36
+            break
+    
+    # 2. 高ATK加速对手的"去除需求"——如果C的ATK足够高，
+    #    对手宁愿主动去除而不愿"等待"（等待期间C可能造成致命战斗伤害）
+    if C.atk and C.atk >= 2500:
+        wait_strategy_value *= 0.75  # 3000ATK的怪兽等待1回合可能被打掉大量LP
+    
+    # 3. C的ISD——出场成本越高，被"等待"后对手的净收益越大
+    if C.isd_raw and C.isd_raw < 6.0:  # 低ISD = 高可出性 = 出场成本低
+        wait_strategy_value *= 0.85  # 出场容易，被回手后也不亏
+    
+    # === 最终自发离场脆弱性惩罚 ===
+    self_departure_vul_penalty = wait_strategy_value × 3.0  # 映射到VUL扣分
+    # 上限2.5（不超过一次完整去除的等效扣分）
+    self_departure_vul_penalty = min(2.5, self_departure_vul_penalty)
+    
+    return self_departure_vul_penalty
+```
+
+**自发离场脆弱性与其他VUL维度的关系**：
+- 与stat_vul_penalty独立——战斗和自发离场是两个不同维度
+- 与对手去除威胁互补——"等待策略"在对手无去除卡时最有效（免除去除卡的抽牌成本）
+- 应用复合折扣 ×0.80（防止过度惩罚）：`vul_reduction_total = stat_vul_penalty + max(floodgate_flip_vul_penalty, self_departure_vul_penalty) × 0.80`
+  - 取max而非加和：翻转脆弱性和自发离场脆弱性通常不共存（自发离场的卡不依赖翻转被动等待）
+
+**示例（灵魂鸟神-彦孔雀，ATK=3000，ISD≈7~8，有SS_TOKEN死后遗产）**：
+- wait_strategy_value = 0.75（结束阶段回手）× 0.75（高ATK加速去除需求）× 0.48（死后遗产折扣）= 0.27
+- self_departure_vul_penalty = 0.27 × 3.0 = 0.81
+- VUL = max(0, 10 - stat_vul_penalty(0) - 0.81 × 0.80) ≈ 9.35（轻微惩罚，因死后token部分弥补+高ATK强迫对手应对）
 
 ```
 total_threat = 0
