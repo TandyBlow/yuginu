@@ -1,6 +1,12 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P31)**：新增 LOCK_DECK_TO_GY 原子类型——「卡组送墓封锁（Mill Lock）」，含提取正则与范围修饰符（GAP-1·GAP-2）；
+> **最新更新 (P32)**：spell_speed 推演规则1关键词检测从"回合"扩展为"回合/阶段/步骤"通配模式——
+> 覆盖「自己·对方的主要阶段才能发动」等非回合关键词的 Quick Effect 检测（G1·P1）；
+> ON_USED_AS_MATERIAL timing_window_multiplier 在 §3.3 时机窗口表显式补全——0.45，含可主动触发修正规则与 SUMMON_TYPE_FILTER 联动（G2·P2）；
+> PLACE_CARD_TO_FIELD 新增 placement_face_down_multiplier——区分「盖放」与「表侧表示放置」的延迟使用机会成本（G3）；
+> SUMMON_TYPE_FILTER TriggerConstraint 扩展覆盖 ON_USED_AS_MATERIAL——素材触发+召唤方式双重过滤的复合 timing_window 建模（P3）
+>
+> **上版更新 (P31)**：新增 LOCK_DECK_TO_GY 原子类型——「卡组送墓封锁（Mill Lock）」，含提取正则与范围修饰符（GAP-1·GAP-2）；
 > MILL 提取增加否定词前置检测——防止"不能从卡组把卡送去墓地"被误匹配为正向 MILL（RISK-1）；
 > VUL 增加 Floodgate-PASSIVE 怪兽翻转连锁脆弱性建模——低 DEF + PASSIVE 封锁卡被翻转→失效→战破的复合风险（DISC-1）；
 > LOCK 枚举值快速索引追加 LOCK_DECK_TO_GY
@@ -235,6 +241,11 @@ Effect {
    - "双方回合也能发动" / "双方回合才能发动"
    - "任一方的回合也能发动"
    - "在自己或对方回合才能发动"
+   - **（P32新增·G1/P1修复）回合/阶段/步骤通配扩展**：`自己·对方的(?:回合|主要阶段|战斗阶段|伤害步骤|结束阶段|准备阶段|抽卡阶段)(?:也)?(?:才)?能发动`
+     - 覆盖「自己·对方的主要阶段才能发动」（如星辰龙 天蝎龙效果①的 Quick Effect 语义）
+     - 覆盖「自己·对方的战斗阶段才能发动」（如手坑类在双方战阶均可发动）
+     - 判定逻辑：中点分隔"自己·对方"明确表达OR语义（任意玩家均可），后接任意游戏时间窗口（回合/阶段/步骤）→ 该效果天然可在对方回合发动 → spell_speed ≥ 2
+     - 此前仅匹配"回合"关键词导致对"主要阶段"/"战斗阶段"等变体漏判，造成 speed_multiplier 从1.3（SS2）错降为1.0（SS1），ICP低估约23%
 
 2. **白名单**（以下触发条件 → 自动 spell_speed=2）：
    `ON_DESTROYED`, `ON_SENT_TO_GY`, `ON_BANISHED`, `ON_BANISHED_FROM_HAND`, `ON_BANISHED_FROM_GY`, `ON_BANISHED_FROM_HAND_GY`, `ON_BANISHED_FROM_FIELD`, `ON_BANISHED_FROM_DECK`, `ON_TARGETED`, `ON_LEAVE_FIELD`,
@@ -483,7 +494,7 @@ USE_FACILITATION 涵盖两类被动召唤增益（均不进入连锁、自动适
 子类型B的文本常含"的场合"关键词，可能被误判为 ON_USED_AS_MATERIAL 或 PASSIVE 触发效果。判定流程：
 1. 检查文本是否匹配素材角色翻转正则 → 若是，判定为 USE_FACILITATION（子类型B），spell_speed=0
 2. 不进行 ON_USED_AS_MATERIAL 或 PASSIVE 的触发条件匹配（优先级覆盖）
-3. 此判定防止素材角色翻转被错误地应用 timing_window_multiplier（ON_USED_AS_MATERIAL 的窗口 ≈0.30），或错误地当作纯 PASSIVE（不计触发概率但忽略了其仅在"作为同调素材时"适用的瞬时性）
+3. 此判定防止素材角色翻转被错误地应用 timing_window_multiplier（ON_USED_AS_MATERIAL 的窗口=0.45，见 §3.3），或错误地当作纯 PASSIVE（不计触发概率但忽略了其仅在"作为同调素材时"适用的瞬时性）
 4. MATERIAL_ROLE_FLEX 的 timing_window = 1.0（持续适用，但物理约束使其仅在同调召唤时生效——这不应用 timing_window_multiplier 折扣，因为玩家主动控制同调召唤的时机，近似可主动触发修正 ×1.5）
 
 #### 2.4.1.6 CONDITIONAL_IGNITION 系列（条件式起动效果）
@@ -562,7 +573,7 @@ SummonMaterialCondition {
 | OPPONENT_MONSTER_EFFECT_ACTIVATION | "对方把怪兽效果发动时/场合" | 仅对方发动**怪兽效果**时触发。触发范围约为 ON_OTHER_CARD_ACTIVATE 的 50~55%，timing_window_multiplier 额外 ×0.85 |
 | OPPONENT_MONSTER_IS_SPECIAL_SUMMONED | "和特殊召唤的怪兽进行战斗" | 战斗触发 + 对手是特召怪兽 |
 | OPPONENT_SS_EXACTLY_ONE | "对方只把怪兽1只" / "只把怪兽1只特殊召唤" | 对手恰好特召1只怪兽时才能触发。当对方用灵摆召唤（一次特召多只）或连串SS时无法响应，极大收窄触发面。timing_window_multiplier 额外 ×0.75（约25%的特殊召唤是复数召唤） |
-| SUMMON_TYPE_FILTER | "同调召唤成功时" / "融合召唤成功时" / "超量召唤成功时" / "链接召唤成功时" / "仪式召唤成功时" | **召唤方式过滤约束**（P17修复）：基础的 ON_SPECIAL_SUMMON 触发被进一步限制为仅特定召唤方式才能触发。此约束将触发窗口从"任意特殊召唤"收窄到"仅指定召唤方式的特殊召唤"，显著降低触发概率。value 取值: SYNCHRO / FUSION / XYZ / LINK / RITUAL / PENDULUM。timing_window_multiplier 额外 × 触发概率比率（见对应 ON_* 枚举的触发概率说明）。若卡片的 trigger_condition 可直接匹配 ON_SYNCHRO_SUMMON 等精确枚举，则不需要此约束；此约束用于回退情况（trigger_condition 匹配为 ON_SPECIAL_SUMMON，但文本实际是"同调召唤成功时"），此时回退的 timing_window 修正为 ON_SPECIAL_SUMMON × 对应召唤方式的比率 |
+| SUMMON_TYPE_FILTER | "同调召唤成功时" / "融合召唤成功时" / "超量召唤成功时" / "链接召唤成功时" / "仪式召唤成功时" | **召唤方式过滤约束**（P17修复·P32扩展）：基础的 ON_SPECIAL_SUMMON 或 ON_USED_AS_MATERIAL 触发被进一步限制为仅特定召唤方式才能触发。此约束将触发窗口从"任意特殊召唤/任意素材消耗"收窄到"仅指定召唤方式的特殊召唤/素材消耗"，显著降低触发概率。value 取值: SYNCHRO / FUSION / XYZ / LINK / RITUAL / PENDULUM。timing_window_multiplier 额外 × 触发概率比率（见对应 ON_* 枚举的触发概率说明）。**P32扩展**：此约束同样适用于 ON_USED_AS_MATERIAL——当文本为「作为融合召唤的素材送去墓地的场合」时，(1) trigger_condition=ON_USED_AS_MATERIAL（timing_window=0.45）；(2) TriggerConstraint SUMMON_TYPE_FILTER(FUSION) → timing_window额外×0.38（融合比率折扣）；(3) 复合timing_window=0.45×0.38=0.171，再×可主动触发修正1.5→0.257（上限1.0）。若卡片的 trigger_condition 可直接匹配更精确的枚举（如 ON_FUSION_SUMMON），则不需要此约束；此约束用于回退情况 |
 | SELF_LP_LOWER | "自己基本分比对方少的场合" | 需LP条件满足才触发 |
 | FIELD_CONDITION | "自己场上有[X]只以上[Y]族怪兽的场合" | 场上条件约束 |
 | FIELD_HAS_SPECIFIC_CARD | "场上有表侧表示的「XX」存在的场合"（P29新增·缺口6修复） | **场上存在特定卡名约束**：该效果的发动/适用以场上存在一张特定卡名的卡为前提。比通用 FIELD_CONDITION（数量+种族/属性筛选）更窄——制约条件限定为仅1张指定卡名。specificity 极高（卡池中仅1张），timing_window_multiplier 额外 ×0.60（比 FIELD_CONDITION 的 ×0.85 更严厉的折扣）。此约束与 FIELD_CONDITION 的区别：(1) FIELD_CONDITION 是数量+类型过滤（"有X只Y族怪兽"），范围宽泛 → ×0.85；(2) FIELD_HAS_SPECIFIC_CARD 是存在性检查（"有「打火石」存在"），仅1张指定卡名 → ×0.60；(3) 若场上需要同时满足两个条件（例如"有「A」存在 且 有2只以上X族怪兽"），则生成两个 TriggerConstraint（FIELD_HAS_SPECIFIC_CARD + FIELD_CONDITION），复合折扣取两者乘积 → ×0.60×0.85=×0.51。提取正则：`场上.{0,5}有表侧表示的「([^」]+)」存在的场合` / `(自己|对方)场上有「([^」]+)」存在的场合`。提取后：(1) constraint_type=FIELD_HAS_SPECIFIC_CARD；(2) scope=ScopeCondition(EXACT_NAME, 提取的卡名)；(3) relation=AND（默认）。此约束在 TI 匹配（§5.2）中也作为 AND 条件检查——需要 D 中有手段将该特定卡名放置在场上方可满足 |
@@ -1504,6 +1515,14 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 | PLACE_FROM_HAND | 1.5 | 从手卡放置到场上（消耗手卡资源但直接上场） |
 | PLACE_FROM_DECK_GY | 2.0 | 从卡组或墓地放置（复合来源，取概率加权和） |
 | PLACE_FROM_HAND_DECK_GY | 1.9 | 从手卡·卡组·墓地三来源放置（取加权和，P(HAND)=0.25/P(DECK)=0.40/P(GY)=0.35，默认 ≈ 2.0×0.4 + 1.5×0.25 + 2.0×0.35 = 1.725） |
+
+**placement_face_down_multiplier（P32新增·G3修复）**：
+- PLACE 的最终 base_value 还需乘以放置方向折扣：
+  - **"表侧表示放置"（face-up place）→ ×1.0**：永续效果立即适用，可当回合利用，无延迟
+  - **"盖放"（set face-down）→ ×0.80**：卡里侧，当回合通常不能发动（除非有「当回合也能发动」类效果突破），需等待至下回合或通过特定效果翻转才可利用。此折扣反映延迟使用的机会成本（约20%折扣）
+  - **"放置"（未指定表侧还是里侧）→ 从前后文推断若含"盖放"关键词→×0.80；若含"表侧表示"→×1.0；若无明确关键词→默认×0.90（保守折中）**
+- 此折扣在 source_location_multiplier 之后、quality_multiplier 之前应用
+- 示例：「星辰龙 天蝎龙」效果②「从卡组把1张「星辰」魔法·陷阱卡在自己场上盖放」→ base_value=2.2 × 0.80 = 1.76（反映盖放的延迟使用成本）
 
 **source_location_multiplier**：
 - 使用通用乘数表（同 SEARCH）：DECK=1.6, GY=1.5, HAND=0.8
@@ -2944,6 +2963,7 @@ group_quality = min(各scope类型乘数) × 复合惩罚因子
 | 从卡组除外（ON_BANISHED_FROM_DECK） | 0.10 | 极窄窗口（常见场景："强欲而贪欲之壶"里侧除外，但里侧除外通常不触发效果） |
 | 被破坏时（ON_DESTROYED） | 0.45 | **P28新增·GAP-2修复**：被破坏（战斗+效果双路径）触发。比 ON_BANISHED(0.30) 更常见（战斗破坏 + 效果破坏双路径使触发概率显著更高），但仍然是离场被动触发（不可主动触发 → 不适用 ×1.5 修正）。双路径 OR 概率 ≈ 0.25（战斗破坏）+ 0.35（效果破坏）- 0.10（重叠）= 0.50 → 取0.45（保守）。若文本含"被战斗·效果破坏"（双路径OR）→ 在 ON_DESTROYED(0.45) 基础上额外 +0.05 bonus（OR 范围更广）= 0.50 |
 | 被送去墓地时（ON_SENT_TO_GY） | 0.50 | **P28新增**：被送去墓地（不含限定"从场上"，含手卡/卡组/场上等多来源）。比 ON_DESTROYED(0.45) 触发范围更广（含效果送墓、cost送墓、规则送墓等路径）。不可主动触发 |
+| 作为素材送去墓地时（ON_USED_AS_MATERIAL） | 0.45 | **P32新增·G2/P2修复**：作为召唤素材（融合/同调/链接等）送去墓地的主动诱发效果触发窗口。介于 ON_SENT_TO_GY(0.50，任意送墓→不可主动触发) 和 FLOAT_USED_AS_MATERIAL(0.40，被动遗言→见§3.2.1 I) 之间。**可主动触发修正 ×1.5**（玩家可通过选择是否用此卡作素材来主动控发，上限1.0）→ 修正后有效窗口=min(1.0, 0.45×1.5)=0.675。若同时有 SUMMON_TYPE_FILTER TriggerConstraint（如「作为融合召唤的素材」→FUSION比率0.38折扣）→ 复合窗口=0.45×0.38×1.5=0.257。若仅用于被动遗言（floating效果、无主动选择权）→不适用可主动触发修正，使用FLOAT_USED_AS_MATERIAL=0.40。区分规则：效果含"才能发动"关键词（主动诱发）→适用可主动触发修正；效果不含（被动遗言）→不适用 |
 | 从场上离开时（ON_LEAVE_FIELD） | 0.40 | **P28新增**：离场触发（含破坏/除外/弹回/解放等所有离场方式）。触发范围最广（覆盖所有离场原因），但触发密度受对手去除意愿控制。不可主动触发。若用于特定离场方式（如"被解放的场合"）→ 回退为 ON_TRIBUTED(0.25)，不适用此通用值 |
 
 **可主动触发修正（Proactive Trigger Bonus）**：
