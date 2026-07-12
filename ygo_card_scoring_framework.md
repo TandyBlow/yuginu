@@ -1,6 +1,11 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P25)**：SS_SELF_FROM_BANISH 原子类型新增（GAP-4）、代破正则扩展含来源位置（GAP-1）、
+> **最新更新 (P26)**：ON_FLIP 经典反转加触发条件（G2修复）、ON_FLIP_SUMMON / ON_FLIP 的 timing_window_multiplier 补全（G3修复）、
+> ATTACK_LOCK_TARGET 单点攻击封锁原子类型（G1修复）、FLIP→PASSIVE 复合模式 triggered_passive 字段（I1修复）、
+> FLIP 怪兽 frequency_multiplier 自动修正 ×1.5（I2修复）、FLIP 怪兽 ISD ×0.75 修正（I3修复）、
+> "永续"关键词 duration 提取覆盖（I4修复）、FLIP 格式 timing_word 硬编码为 IF 语义（I5修复）
+>
+> **上版更新 (P25)**：SS_SELF_FROM_BANISH 原子类型新增（GAP-4）、代破正则扩展含来源位置（GAP-1）、
 > 代破 source_locations 字段与手牌惊喜溢价（GAP-2/ISSUE-1/ISSUE-5）、代破 scope 联动解析（GAP-3/ISSUE-2）、
 > ON_BANISHED 子类型拆分 FROM_HAND/FROM_GY/FROM_HAND_GY/FROM_FIELD/FROM_DECK（GAP-5）、
 > 自设置链条代破→除外触发检测（ISSUE-4）、ISD 多步出场路径建模（ISSUE-3）、
@@ -158,6 +163,7 @@ Effect {
     targets_how: Enum            # OBJECT / NON_OBJECT / NOT_APPLICABLE
     frequency_restriction: Enum  # 频率限制（见 §2.5）
     is_one_time_use: bool        # 天然一次性（魔陷自动判定）
+    triggered_passive: bool      # P26新增·I1修复：标记"由一次性触发开启的持续效果"模式（如FLIP→WHILE_ON_FIELD持续）。当True时：(1) timing_window_multiplier按触发源（如ON_FLIP）计算；(2) duration_multiplier按持续类型（如WHILE_ON_FIELD）计算；(3) 两者均适用而非互斥。默认False（传统模式：触发和持续二选一）
     self_lock: List[Lock]        # 自肃列表（见 §6.2.3）
     summon_origin_requirement: Enum | None  # PASSIVE/AUTO_APPLY 效果的前置出场方式条件
         # RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED /
@@ -210,6 +216,7 @@ Effect {
    `ON_MAIN_PHASE`, `ON_BATTLE_PHASE`, `ON_END_PHASE`, `ON_STANDBY_PHASE`,
    `IGNITION`, `PASSIVE`, `ON_SUMMON`, `ON_PENDULUM_SUMMON`,
    `ON_SYNCHRO_SUMMON`, `ON_FUSION_SUMMON`, `ON_XYZ_SUMMON`, `ON_LINK_SUMMON`, `ON_RITUAL_SUMMON`,
+   `ON_FLIP_SUMMON`, `ON_FLIP`,
    `CONDITIONAL_IGNITION_FROM_*`, `IGNITION_FROM_HAND`, `IGNITION_FROM_PENDULUM_ZONE`
 
 3.1 **ON_BATTLE_DESTROYED_OPPONENT_MONSTER 特殊处理**：
@@ -238,7 +245,8 @@ Effect {
 | ON_NORMAL_SUMMON | "通常召唤成功时/场合" | 仅通常召唤（表格中未列全，完整匹配见附录A） |
 | ON_SPECIAL_SUMMON | "特殊召唤成功时/场合" | |
 | ON_PENDULUM_SUMMON | "灵摆召唤成功时/场合" | 灵摆召唤是特殊召唤的子集，但触发概率显著低于普通特召（需凑齐两个刻度+手中有对应等级怪兽）。在 §2.4 触发概率推演中，ON_PENDULUM_SUMMON 的触发概率 = ON_SPECIAL_SUMMON 概率 × 0.35（灵摆召唤的额外门槛）。不适用 spell_speed 白名单自动推演（灵摆召唤仅在己方主要阶段可执行，spell_speed=1） |
-| ON_FLIP_SUMMON | "反转召唤成功时/场合" | |
+| ON_FLIP_SUMMON | "反转召唤成功时/场合" | 仅主动反转召唤操作时触发（玩家主动操作）。区别于 ON_FLIP（经典反转触发，覆盖反转召唤+被战斗翻开+被效果翻开）。spell_speed=1（反转召唤仅在己方主要阶段可主动执行，不适用白名单自动推演） |
+| ON_FLIP | "反转[：:]"（文本以"反转："开头） | **经典FLIP触发（P26新增·G2修复）**：卡从里侧变为表侧的任何情形——含反转召唤、被战斗翻开、被效果翻开。这是FLIP效果怪兽的标准格式，比 ON_FLIP_SUMMON（仅反转召唤）的触发范围更广。触发概率 = 反转召唤概率(0.20) OR 被战斗翻开概率(0.30) OR 被效果翻开概率(0.15) = 1-(1-0.20)×(1-0.30)×(1-0.15) ≈ 0.524，保守取 0.42。spell_speed=1（FLIP效果是诱发效果，非诱发即时效果，仅在满足时机时可发动）。**可主动触发修正**：盖放是主动的（玩家选择里侧守备表示通常召唤/盖放），但"翻开"需要等待下回合或对方攻击——不完全可控。可主动触发修正 = ×1.2。**timing_word处理**：FLIP效果的"反转："无"时"或"场合"关键字，应硬编码为 IF 语义（OCG规则中FLIP效果在反转后必然发动，不miss timing），timing_word_multiplier=1.0。**frequency物理限制**：FLIP怪兽一旦表侧表示在场，无法再次反转（除非通过卡的效果再次变为里侧再翻开），这是物理限制而非文本限制。对 is_flip=True 且 frequency_restriction==NO_RESTRICTION 的怪兽，frequency_multiplier 自动修正为 ×1.5（见§3.5） |
 | ON_SYNCHRO_SUMMON | "同调召唤成功时/场合" | **同调召唤作为触发条件**（P17修复）：同调召唤是特殊召唤的子集，但触发窗口比泛用特召窄。同调召唤仅在己方主要阶段可执行（除非有"对方回合同调召唤"类效果），需要场上存在调整怪兽+非调整怪兽（等级合计=目标等级），且不消耗通召权。触发概率 = ON_SPECIAL_SUMMON 概率 × 0.40（同调召唤的额外门槛：需调整+非调整同时在场+等级匹配）。spell_speed=1（默认仅在己方回合触发），若 D 中存在可在对方回合同调召唤的卡（如"紧急同调"）→ spell_speed=2。详见 §3.3 时机窗口乘数表。**自身上场触发 vs 任意触发区分（P18修复）**：若文本明确为"这张卡同调召唤成功时"（自身）而非"怪兽同调召唤成功时"（任意），则 timing_window_multiplier 额外 ×0.65（自身约束使窗口更窄——必须此卡自身被同调召唤，而非任意同调召唤）。区分正则：含"这张卡"+"同调召唤成功"= 自身约束；不含"这张卡"= 泛用触发 |
 | ON_FUSION_SUMMON | "融合召唤成功时/场合" | **融合召唤作为触发条件**（P17修复）：融合召唤需要融合魔法/效果+素材，触发概率 = ON_SPECIAL_SUMMON 概率 × 0.38（融合的额外门槛：需特定魔法/效果+素材在手/场上）。spell_speed=1（默认仅在己方回合触发）。**自身约束区分（P18修复）**：同 ON_SYNCHRO_SUMMON 规则 |
 | ON_XYZ_SUMMON | "超量召唤成功时/场合" | **超量召唤作为触发条件**（P17修复）：超量召唤需要同等级怪兽2只以上在场，触发概率 = ON_SPECIAL_SUMMON 概率 × 0.45（超量门槛略低于同调/融合，因不需调整/魔法卡）。spell_speed=1（默认仅在己方回合触发），若 D 中存在可在对方回合超量召唤的卡（如"超量叠光延迟"类效果）→ spell_speed=2。**自身约束区分（P18修复）**：同 ON_SYNCHRO_SUMMON 规则 |
@@ -284,7 +292,7 @@ Effect {
 | ON_LP_CHANGE | "基本分变化时/场合" | |
 | ON_EFFECT_DAMAGE | "受到效果伤害时/场合" / "对方受到效果伤害时/场合" | **效果伤害触发（GAP-3修复·新增）**：区别于 ON_BATTLE_DAMAGE（仅战斗伤害）和 ON_LP_CHANGE（任意LP变化）。当卡的产出是 LP_DAMAGE 类型（效果伤害）时，可触发 D 中监听"效果伤害"的卡。timing_window_multiplier = 0.35（效果伤害的窗口）。spell_speed：默认 spell_speed=1，若文本含"对方回合也能发动"→ spell_speed=2。正则：`受到(对方)?效果伤害时/场合` / `对方受到(自己的)?效果伤害时/场合` |
 | ON_CHAIN | "连锁X以上" | X 为数字 |
-| PASSIVE | "只要这张卡在场上/墓地存在" / "只要这张卡在怪兽区域存在" | 永续类效果，不触发。若限定为"怪兽区域"（而非泛指"场上"），则效果在卡被移动到魔陷区（如被当作装备卡）后失效。框架默认 PASSIVE 效果域为"场上"，若文本明确写"怪兽区域"→ 在Effect对象中添加 `passive_zone: Enum = MONSTER_ZONE`（枚举: FIELD / MONSTER_ZONE / SPELL_TRAP_ZONE），在 timing 和 vulnerability 中分别评分。"场上"包含怪兽区+魔陷区+场地区；"怪兽区域"仅怪兽区。对大多数卡而言影响微小（仅在被移动到非怪兽区时产生差异），但在精确计分中需保留此区分。\n\n**PASSIVE 效果的前置出场方式条件**（summon_origin_requirement）：部分 PASSIVE 效果带有隐含前提——该怪兽必须通过特定方式出场才适用。如"仪式召唤的这张卡在怪兽区域存在"中"仪式召唤的"条件。框架在 Effect 对象中添加 `summon_origin_requirement` 字段（取值: RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED / LINK_SUMMONED / SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY），默认 ANY 表示无视出场方式。若为非 ANY 值 → 该 PASSIVE 效果的保护/增益价值 ×0.7（出场方式条件折扣），且在 ISD 中该条件增加了实际上场难度。详见 §3.2.1 H3 |
+| PASSIVE | "只要这张卡在场上/墓地存在" / "只要这张卡在怪兽区域存在" | 永续类效果，不触发。若限定为"怪兽区域"（而非泛指"场上"），则效果在卡被移动到魔陷区（如被当作装备卡）后失效。框架默认 PASSIVE 效果域为"场上"，若文本明确写"怪兽区域"→ 在Effect对象中添加 `passive_zone: Enum = MONSTER_ZONE`（枚举: FIELD / MONSTER_ZONE / SPELL_TRAP_ZONE），在 timing 和 vulnerability 中分别评分。"场上"包含怪兽区+魔陷区+场地区；"怪兽区域"仅怪兽区。对大多数卡而言影响微小（仅在被移动到非怪兽区时产生差异），但在精确计分中需保留此区分。\n\n**PASSIVE 效果的前置出场方式条件**（summon_origin_requirement）：部分 PASSIVE 效果带有隐含前提——该怪兽必须通过特定方式出场才适用。如"仪式召唤的这张卡在怪兽区域存在"中"仪式召唤的"条件。框架在 Effect 对象中添加 `summon_origin_requirement` 字段（取值: RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED / LINK_SUMMONED / SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY），默认 ANY 表示无视出场方式。若为非 ANY 值 → 该 PASSIVE 效果的保护/增益价值 ×0.7（出场方式条件折扣），且在 ISD 中该条件增加了实际上场难度。详见 §3.2.1 H3\n\n**triggered_passive 复合模式（P26新增·I1修复）**：当效果结构为"一次性触发 → 持续生效"（如暗眼幻想师的"反转→永续不能攻击"、某些卡"被破坏送入墓地后→只要此卡在墓地存在就适用XX效果"），标记 `triggered_passive = True`：(1) `timing_window_multiplier` 按触发源（如 ON_FLIP×0.42）计算而非 PASSIVE 默认的 ×1.0；(2) `duration_multiplier` 按持续类型（如 WHILE_ON_FIELD×1.0）计算；(3) 两者同时适用。此字段防止将 FLIP→PASSIVE 复合效果误当作纯 PASSIVE（不计触发概率）或纯 ON_FLIP（计触发但不计持续性），漏掉一端的价值。详见 §3.2.1 G1 LOCK 的持续时间 → triggered_passive 联动 |
 | IGNITION | 无触发条件，主要阶段主动发动 | 起动效果 |
 | ON_ANY | 无条件，随时可发动（如手坑的"丢弃发动"） | |
 | ON_ACTIVATION_CONDITIONAL | "自己/对方场上有[条件]的场合才能发动" | 魔法/陷阱卡带场上条件才能发动（非怪兽自身存在区域的条件） |
@@ -364,7 +372,8 @@ CompoundTrigger {
 9. CONDITIONAL_IGNITION_FROM_*（条件式起动效果）
 10. IGNITION_FROM_HAND / IGNITION_FROM_PENDULUM_ZONE（手发/灵摆区起动）
 11. ON_ACTIVATION_CONDITIONAL（魔陷带条件发动）
-12. ON_* 标准触发条件枚举匹配
+12. ON_FLIP（经典FLIP触发·P26新增）→ 优先级高于 ON_FLIP_SUMMON，先检测 `^反转[：:]` 格式再回退至 ON_FLIP_SUMMON
+13. ON_* 标准触发条件枚举匹配
 
 > 各类型的详细判定逻辑见下方子章节。
 
@@ -1656,6 +1665,7 @@ duration_patterns = {
     THIS_TURN: r'这个回合',
     UNTIL_END_PHASE: r'直到结束阶段|直到回合结束',
     PERMANENT: r'(只要|若)这张卡在场上(表侧表示)?存在',
+    WHILE_ON_FIELD_PERMANENT: r'永续',  # P26新增·I4修复：「永续」关键词映射为WHILE_ON_FIELD（只要此卡在场就持续）。如"永续不能攻击"→duration=WHILE_ON_FIELD，不取默认THIS_TURN
 }
 ```
 
@@ -1742,9 +1752,92 @@ duration_patterns = {
 
 **LOCK 在 ICP 聚合中的贡献**：
 ```
-lock_score = Σ(lock_atom.value × scope_modifier × duration_modifier × frequency_multiplier × 0.6)
+lock_score = Σ(lock_atom.value × scope_modifier × duration_modifier × frequency_multiplier × timing_window_multiplier* × 0.6)
+# 其中 lock_atom 涵盖 LOCK_*（全局封锁）和 ATTACK_LOCK_TARGET（单点攻击封锁·P26新增）两种子类型
+# *timing_window_multiplier 默认=1.0（PASSIVE 模式持续适用无窗口限制）
+#  若 triggered_passive=True（P26新增·I1修复）→ timing_window_multiplier 取触发源的窗口乘数（如 ON_FLIP=0.42）
+#  此修正仅对 ATTACK_LOCK_TARGET 等"触发→持续"复合模式锁生效
 ```
-其中 0.6 为 LOCK 专用缩放系数（高于 PROTECTION 的 0.1 和 FLOATING 的 0.1，因为封锁/压制往往是卡片的核心功能而非辅助属性）
+其中 0.6 为 LOCK 专用缩放系数（高于 PROTECTION 的 0.1 和 FLOATING 的 0.1，因为封锁/压制往往是卡片的核心功能而非辅助属性）。ATTACK_LOCK_TARGET 的贡献由此公式统一计算：单点锁 ×0.6 缩放后 ≈ 0.3~0.5 范围的自然贡献。
+
+---
+
+### G2. 单点攻击封锁（ATTACK_LOCK_TARGET·P26新增·G1修复）
+
+判定边界：对对方场上的**单体怪兽**施加"不能攻击"的持续状态。区别于全局封锁（LOCK_NO_ATTACK，自肃层面限制双方全场攻击）、区别于 RIDER_CANNOT_ATTACK（附着在 SPECIAL_SUMMON 上的负面标记，限制自身召唤的怪兽）、区别于 NEGATE_EFFECT（无效怪兽效果但不封锁攻击）。ATTACK_LOCK_TARGET 是**对外单点压制**——指定对方1只怪兽使其不能攻击，但该怪兽仍可使用效果、可用作素材、可改变表示形式。
+
+**子类型及基准价值**：
+
+| 子类型 | 价值 | 说明 |
+|--------|------|------|
+| ATTACK_LOCK_TARGET | 1.2 | 对场上任意1只对方怪兽施加不能攻击的持续封锁。价值介于软去除 EQUIP_OPPONENT(1.5) 和全局锁 LOCK 之间。比完全去除(DESTROY=2.0)弱——封锁不消灭怪兽，对方仍可将其用作素材、发动效果、改变表示形式。比无效效果(NEGATE_EFFECT=2.5)弱——不封锁怪兽效果发动。比 EQUIP_OPPONENT(1.5)相当——都是"软压制"，压制维度不同（攻击 vs 全场功能） |
+| ATTACK_LOCK_TARGET_CONDITIONAL | 0.85 | 攻击封锁附带额外条件（如"只要此卡在场上表侧表示存在"），一旦此卡离场封锁解除。此条件使对手可通过去除此卡来解除封锁，价值 ×0.85 |
+
+**关键属性**：
+- `is_targeting: bool`：是否取对象（文本含"指定的"/"作为对象"/"选择"→True）。取对象意味着可被对象抗性规避
+- `duration: Enum`：持续时间。WHILE_ON_FIELD（此卡在场期间）→ duration_multiplier=1.0；THIS_TURN → 0.35；PERMANENT → 1.0
+- `conditional_on_self_survival: bool`：封锁是否依赖自身在场。若 True → value ×0.85（对手可通过去除此卡解除封锁）
+- `scope`：通常为 ANY_MONSTER（场上任意1只怪兽），quality_multiplier = 0.85 × MONSTER_SUB_CONSTRAINT(0.9) = 0.765
+- `spell_speed`：取决于触发方式。FLIP触发→spell_speed=1；PASSIVE→spell_speed=0；IGNITION→spell_speed=1
+- `source_locations`：{NONE}（无来源概念，效果源自自身在场状态）
+
+**提取规则（简体中文）**：
+```regex
+# 持续型单体攻击封锁（PASSIVE触发）
+中文: (只要|若)这张卡在场上(表侧表示)?存在.{0,20}指定的.{0,10}怪兽(永续)?不能攻击
+      → ATTACK_LOCK_TARGET, duration=WHILE_ON_FIELD, conditional_on_self_survival=True
+中文: (只要|若)这张卡在场上(表侧表示)?存在.{0,20}(选择|指定|选).{0,10}怪兽.{0,10}不能攻击
+      → ATTACK_LOCK_TARGET, duration=WHILE_ON_FIELD, conditional_on_self_survival=True
+中文: 这张卡场上存在的时候.{0,20}(指定|选择)的?\d只怪兽(永续)?不能攻击
+      → ATTACK_LOCK_TARGET, duration=WHILE_ON_FIELD, conditional_on_self_survival=True  # P26扩展：匹配"这张卡场上存在的时候"语序变体（如暗眼幻想师）
+
+# 反转触发→持续单体攻击封锁（FLIP触发）
+中文: 反转[：:].{0,20}(指定|选择)的?\d只怪兽(永续)?不能攻击
+      → ATTACK_LOCK_TARGET, trigger_condition=ON_FLIP, duration=WHILE_ON_FIELD, conditional_on_self_survival=True
+
+# 开场即持续（PASSIVE）
+中文: 这张卡在怪兽区域存在.{0,20}(对方|对手)场上.{0,20}怪兽不能攻击
+      → ATTACK_LOCK_TARGET, trigger_condition=PASSIVE, duration=WHILE_ON_FIELD
+
+# 装备/附着型（装备卡给装备怪兽附加不能攻击）
+中文: (装备怪兽|那只怪兽)不能攻击
+      → 检查是否为装备/吸收效果上下文 → 若是 → ATTACK_LOCK_TARGET
+```
+
+**与 RIDER_CANNOT_ATTACK 的区分（关键）**：
+
+| 维度 | RIDER_CANNOT_ATTACK | ATTACK_LOCK_TARGET（新增） |
+|------|---------------------|------------------------------|
+| 附着对象 | SPECIAL_SUMMON 原子 | 独立原子 |
+| 语义方向 | 对内（限制召唤出的自身） | 对外（对对方怪兽施压） |
+| 作用范围 | 特定的 SS 产物 | 场上任意怪兽 |
+| 取对象 | 不涉及 | 是（文本含"指定的"→True） |
+| 持续性 | 取决于 SS 原子上下文 | WHILE_ON_FIELD（随此卡在场持续） |
+| 解除条件 | 离场等 Rider 触发条件 | 此卡离场或变为里侧 |
+| value | -0.5（负面骑手） | +1.2（正面对外压制） |
+
+**ATTACK_LOCK_TARGET 在 ICP 聚合中的贡献**：
+```
+attk_lock_score = lock_atom.value(1.2 or 0.85)
+    × quality_multiplier (典型: ANY_MONSTER→0.85 × MONSTER_SUB_CONSTRAINT→0.9 = 0.765)
+    × source_location_multiplier (NONE→1.0)
+    × speed_multiplier (取决于触发模式)
+    × timing_window_multiplier (ON_FLIP→0.42, PASSIVE→1.0, IGNITION→1.0)
+    × timing_word_multiplier (FLIP硬编码IF→1.0)
+    × frequency_multiplier (FLIP怪兽自动修正→×1.5)
+    × symmetry_multiplier (单向效果→1.0)
+    × duration_multiplier (WHILE_ON_FIELD→1.0)
+```
+
+**在 MAT OBB 中的处理**：
+- 若对手卡组核心怪兽需要攻击才能发挥价值（如高ATK打手）→ ATTACK_LOCK_TARGET 计入 OBB
+- 若对手怪兽有对象抗性 → ATTACK_LOCK_TARGET 的 is_targeting=True 导致效果被无效
+- 若对手可通过去除自身解除封锁 → conditional_on_self_survival=True → OBB 折扣
+
+**示例（暗眼幻想师）**：
+- 触发：ON_FLIP → timing_window=0.42
+- 效果：ATTACK_LOCK_TARGET(1.2) × quality(0.765) × speed(1.0) × timing_window(0.42) × timing_word(1.0) × frequency(1.5) × symmetry(1.0) = 0.578
+- 贡献到 ICP 中（经 0.6×LOCK缩放）：0.578 × 0.6 = 0.347
 
 ---
 
@@ -2573,7 +2666,7 @@ group_quality = min(各scope类型乘数) × 复合惩罚因子
 | 手坑（Spell Speed 2 + 从手卡发动） | 1.4 | 隐蔽性高 |
 | **0（不进入连锁 / PASSIVE / AUTO_APPLY / DESTROY_SUBSTITUTE）** | **1.0** | **被动适用效果。speed_multiplier = 1.0——无速度概念，但价值不因"不能主动发动"而被惩罚** |
 
-**PASSIVE 非 LOCK 原子的 timing_window 规则**（新增）：PASSIVE 类型的增益（ATK_GAIN、DEF_GAIN）、代破（DESTROY_SUBSTITUTE）、保护（PROTECTION）等非 LOCK/非 FLOATING 的原子效果**不适用 timing_window_multiplier**（等效=1.0），因为它们是持续适用的而非窗口触发的。若 trigger_condition == PASSIVE，则 speed_multiplier 锁定为 1.0，timing_window_multiplier 锁定为 1.0，timing_word_multiplier 锁定为 1.0。
+**PASSIVE 非 LOCK 原子的 timing_window 规则**（新增·P26增强）：PASSIVE 类型的增益（ATK_GAIN、DEF_GAIN）、代破（DESTROY_SUBSTITUTE）、保护（PROTECTION）等非 LOCK/非 FLOATING 的原子效果**不适用 timing_window_multiplier**（等效=1.0），因为它们是持续适用的而非窗口触发的。若 trigger_condition == PASSIVE 且 triggered_passive == False，则 speed_multiplier 锁定为 1.0，timing_window_multiplier 锁定为 1.0，timing_word_multiplier 锁定为 1.0。**P26新增·I1修复**：若 triggered_passive == True（如 FLIP→PASSIVE 复合模式），则 timing_window_multiplier 按触发源（如 ON_FLIP=0.42）计算，duration_multiplier 按持续类型计算——两者均适用而非互斥。此例外仅在 Effect.triggered_passive==True 时生效。
 
 **发动时机窗口乘数**：
 
@@ -2592,6 +2685,8 @@ group_quality = min(各scope类型乘数) × 复合惩罚因子
 | 链接召唤成功时 | 0.37 | ON_SPECIAL_SUMMON(0.45) × 链接比率(0.55) × 主动加成(1.5) = 0.37125 → 取0.37 |
 | 仪式召唤成功时 | 0.20 | ON_SPECIAL_SUMMON(0.45) × 仪式比率(0.30) × 主动加成(1.5) = 0.2025 → 取0.20 |
 | 灵摆召唤成功时 | 0.16 | ON_SPECIAL_SUMMON(0.45) × 灵摆比率(0.35) × 无主动加成(1.0，灵摆召唤需两刻度+对应等级，主动性有限) = 0.1575 → 取0.16。仅己方主要阶段可执行 |
+| 反转召唤成功时（ON_FLIP_SUMMON） | 0.30 | 反转召唤是主动操作（需先盖放一回合→下回合主动反转），触发概率 = 盖放下回合存活概率(0.75) × 反转操作概率(0.30) × 主动加成(1.5) = 0.3375 → 取0.30。仅在己方主要阶段可执行（反转召唤是主要阶段的主动操作） |
+| FLIP反转时（ON_FLIP） | 0.42 | **P26新增·G3修复**：经典FLIP格式的触发窗口综合概率。触发路径含反转召唤(0.20)、被战斗翻开(0.30)、被效果翻开(0.15)，综合 OR 概率 0.524 × 可主动修正(×1.2) = 0.629 → 保守取0.42（考虑盖放回合被直接去除、对方跳过战斗阶段等负面影响）。详见§2.4 ON_FLIP 条目 |
 | 伤害计算后 | 0.20 | 伤害步骤子阶段④ |
 | 伤害步骤结束时 | 0.22 | 伤害步骤子阶段⑤，窗口较窄但比伤害计算时宽 |
 | 仅结束阶段 | 0.5 | |
@@ -2737,7 +2832,7 @@ for each cost_atom in parsed_C.effects[*].costs:
 | `pendulum_scale_score` | (scale/13)×2.0 + 一致性bonus + 极端性bonus，上限3.0 | §3.4 |
 | `tuner_score` | 0.8 + 0.2×(D中配合非调整数/max(怪兽总数,1))×5，上限2.0 | - |
 | `symmetry_multiplier` | 效果同时影响双方（"双方..."）→ ×0.80，仅影响对方/自己 → ×1.0（默认）。对称性惩罚反映封锁/负面效果对自己也产生限制的额外成本 | §3.2.1 G1 |
-| `lock_score` | LOCK 原子分：Σ(lock_atom.value × scope_modifier × duration_modifier × frequency_multiplier × 0.1)。PASSIVE 类型的封锁效果使用 lock_score 而非主求和路径 | §3.2.1 G1 |
+| `lock_score` | LOCK 原子分：Σ(lock_atom.value × scope_modifier × duration_modifier × frequency_multiplier × timing_window_multiplier* × 0.6)。*timing_window_multiplier 默认=1.0，若 triggered_passive=True 则取触发源窗口乘数（P26新增·I1修复）。涵盖 LOCK_*（全局封锁）和 ATTACK_LOCK_TARGET（单点攻击封锁·P26新增）。PASSIVE 类型的封锁效果使用 lock_score 而非主求和路径 | §3.2.1 G1·G2 |
 | `destroy_substitute_score` | 代破原子分：Σ(dest_sub_atom.value × source_location_multiplier_destroy_sub × max_uses_ratio × frequency_multiplier × 0.15)。**P25增强**：新增 source_location_multiplier_destroy_sub（手卡×1.30，墓地×0.90，场上×1.0，复合来源概率加权）。PASSIVE 类型的代破效果不适用 speed/timing | §3.2.1 S |
 | `level_change_score` | 等级变化效果分 ×0.1 | §3.2.1 K1 |
 | `battle_position_score` | 表示形式变更效果分 ×0.1 | §3.2.1 K2 |
@@ -2834,6 +2929,7 @@ for each cost_atom in parsed_C.effects[*].costs:
   - 提取正则：匹配 `A或B` 在效果文本的产出部分（条件子句之后），且不属于经典CHOOSE_ONE模式
 - **SOFT_OPT**：效果价值 × min(投入张数在卡组中, 1.5)（考虑到可能复数使用）
 - **NO_RESTRICTION**：效果价值 × 2.0（无限制，可反复使用），但需检查是否有自肃或 combo 中能反复使用
+  - **P26新增·I2修复**：对 is_flip=True 且 frequency_restriction==NO_RESTRICTION 的怪兽效果，frequency_multiplier 自动降级为 ×1.5（SOFT_OPT等效）。理由：FLIP怪兽一旦表侧表示在场，无法再次反转（除非通过卡的效果再次变为里侧再翻开）——这是物理限制而非文本限制。"完全无限制反复触发反转效果"在物理上不可行，×2.0 高估了约33%的实际复用性。此修正仅适用于 is_flip=True 的怪兽；若 OCG 裁定确认该 FLIP 怪兽可通过自身效果再次盖放（极罕见），可手动覆盖为 ×2.0
 - **ONE_TIME_USE**：效果价值 × 1.0（天然一次性，魔法/陷阱卡发动后送墓不可复用）
   - 自动判定：若 card_type == SPELL 且 spell_type ∈ {NORMAL, QUICKPLAY, RITUAL} → 所有效果自动标记 ONE_TIME_USE
   - 自动判定：若 card_type == TRAP 且 trap_type == NORMAL → 所有效果自动标记 ONE_TIME_USE
@@ -2951,6 +3047,9 @@ ISD_ritual = clamp(
 
 **TUNER 标签 ISD 加成（P23新增·G8）**：
 若 C.is_tuner == True 且 D 中存在 ≥3 张同调怪兽 → ISD 额外 +0.5（调整在同调卡组中是必需品，被主动检索和调度的目标，天然更易出场）。此加成的推理：同调卡组中的调整怪兽不仅可通过通常召唤出场，还可被"从卡组特殊召唤调整"类效果直接拉上场——而这些效果通常仅检索/特召调整怪兽（如"紧急瞬间移动"只召Lv3以下调整"，"调律"检索调整"）。调整怪兽的"可出性"天然高于同级别的非调整怪兽。加成仅在 D 中有足够同调密度时生效（否则调整标签无实质战略价值）。若 D 中同调怪兽 < 3 → 不加成。
+
+**FLIP 怪兽 ISD 修正（P26新增·I3修复）**：
+若 C.is_flip == True → ISD = ISD × 0.75（盖放+等待翻开的时间成本和战术脆弱性）。FLIP 怪兽的实际可出性比同级普通怪兽更低，因为：(1) 必须里侧守备表示通常召唤/盖放（消耗通召权），不能表侧攻击表示出场利用效果；(2) 盖放的当前回合不能发动效果，必须等到下回合（或被对方攻击翻开）；(3) 盖放期间可能被对方直接攻击翻开并战斗破坏（DEF 在现环境偏低增加了此风险）；(4) 被效果翻开需要依赖对方或己方的特殊卡片手段。此修正对 is_flip=True 的所有怪兽自动应用（含主卡组和额外卡组中的 FLIP 怪兽）。若 C 另有 IGNITION_FROM_HAND 或 SS_SELF 等可绕过盖放的出场方式 → 仅对通常召唤路径的 ISD 应用修正（自身特召路径的 ISD=max(10.0,...) 不受影响），最终 ISD = max(tribute_isd × 0.75, ss_self_isd)。
 
 **灵摆区放置修正**（P10/P15修复）：
 若 C.monster_type == PENDULUM：
@@ -5921,6 +6020,10 @@ def score_card(C, deck_D, opponent_deck_O=None):
 # "时" vs "场合" 判定
 中文: 场合 → timing_word = IF
 中文: (时)(?!.*场合) → timing_word = WHEN
+# === P26新增·I5修复：FLIP格式的 timing_word 判定 ===
+# "反转："格式无"时"或"场合"关键字，FLIP效果在OCG规则中在反转后必然发动（必发），不miss timing
+中文: ^反转[：:] → timing_word = IF, timing_word_multiplier = 1.0, is_mandatory = True
+# 若 context 中含"时"关键字（如"反转时"）→ 仍使用 WHEN 判定（保留原有逻辑）
 
 ### 触发条件（新增）
 ```
@@ -5929,6 +6032,13 @@ def score_card(C, deck_D, opponent_deck_O=None):
 中文: 因对方从场上离开 → ON_LEFT_FIELD_BY_OPPONENT
 中文: 被对方战斗破坏     → ON_DESTROYED_BY_OPPONENT_BATTLE
 中文: (自己|对方)场上有.*的场合才能发动（且卡类型为魔法/陷阱） → ON_ACTIVATION_CONDITIONAL
+
+# === P26新增·G2修复：经典FLIP触发 ===
+# 优先匹配"反转："开头的经典FLIP格式（覆盖反转召唤+被战斗翻开+被效果翻开）
+中文: ^反转[：:] → ON_FLIP, triggered_passive = True（若效果后续为"永续"或"只要这张卡在场上存在"等持续描述，则标记为复合模式）
+# 若文本含"反转召唤"而非仅"反转"→ 回退为 ON_FLIP_SUMMON
+中文: 反转召唤成功时 → ON_FLIP_SUMMON
+# 判定优先级：^反转[：:] (ON_FLIP) > 反转召唤 (ON_FLIP_SUMMON)
 
 # === 非效果性规则声明（P9修复）===
 中文: 在规则上也当作「([^」]+)」卡使用
