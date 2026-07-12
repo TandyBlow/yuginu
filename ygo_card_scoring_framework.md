@@ -1,6 +1,15 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P26)**：ON_FLIP 经典反转加触发条件（G2修复）、ON_FLIP_SUMMON / ON_FLIP 的 timing_window_multiplier 补全（G3修复）、
+> **最新更新 (P27)**：同调素材行剥离正则补全（GAP-1）、MATERIAL_ROLE_FLEX 素材角色灵活性原子类型（GAP-2）、
+> ON_CHAIN 子类型扩展 WHICH_CHAIN_TO_CARD_EFFECT / CHAIN_LINK_N_PLUS（GAP-3）、
+> CHAIN_REFERENCE ScopeCondition 扩展 PREVIOUS_CHAIN_LINK 链式参照目标（GAP-4）、
+> USE_FACILITATION 扩展覆盖"当作调整以外的怪兽使用"角色翻转模式（ISSUE-1）、
+> 频率声明按编号选择性生效 per_effect_frequency_restriction（ISSUE-3）、
+> CHOOSE_ONE 同类型多选项 P(option_usable) 实用性差异量化（ISSUE-4）、
+> MaterialRequirement requires_extra_deck_monster 同调素材阶跃约束建模（ISSUE-5）、
+> 框架可观赏性强化：视觉分隔线统一、新章节导航锚点、枚举值快速索引
+>
+> **上版更新 (P26)**：ON_FLIP 经典反转加触发条件（G2修复）、ON_FLIP_SUMMON / ON_FLIP 的 timing_window_multiplier 补全（G3修复）、
 > ATTACK_LOCK_TARGET 单点攻击封锁原子类型（G1修复）、FLIP→PASSIVE 复合模式 triggered_passive 字段（I1修复）、
 > FLIP 怪兽 frequency_multiplier 自动修正 ×1.5（I2修复）、FLIP 怪兽 ISD ×0.75 修正（I3修复）、
 > "永续"关键词 duration 提取覆盖（I4修复）、FLIP 格式 timing_word 硬编码为 IF 语义（I5修复）
@@ -291,7 +300,7 @@ Effect {
 | ON_TARGETED | "被选择为对象时/场合" | **P23修复·子类型拆分**：ON_TARGETED 按取对象来源细分为 ATTACK_TARGET（攻击对象）和 EFFECT_TARGET（效果对象）。文本含"成为攻击·效果的对象时"→ sub_type=BOTH，分别计算 timing_window 后取 max。详见下文 §2.4.0.2 |
 | ON_LP_CHANGE | "基本分变化时/场合" | |
 | ON_EFFECT_DAMAGE | "受到效果伤害时/场合" / "对方受到效果伤害时/场合" | **效果伤害触发（GAP-3修复·新增）**：区别于 ON_BATTLE_DAMAGE（仅战斗伤害）和 ON_LP_CHANGE（任意LP变化）。当卡的产出是 LP_DAMAGE 类型（效果伤害）时，可触发 D 中监听"效果伤害"的卡。timing_window_multiplier = 0.35（效果伤害的窗口）。spell_speed：默认 spell_speed=1，若文本含"对方回合也能发动"→ spell_speed=2。正则：`受到(对方)?效果伤害时/场合` / `对方受到(自己的)?效果伤害时/场合` |
-| ON_CHAIN | "连锁X以上" | X 为数字 |
+| ON_CHAIN | "连锁X以上" / "连锁卡的效果的发动让...发动时"（P27扩展·GAP-3） | **连锁触发条件**（P27重构·GAP-3修复）：ON_CHAIN 拆分为两个子类型以覆盖丰富的链式触发语义。sub_type 枚举：(1) **CHAIN_LINK_N_PLUS**（数值型，如"连锁3以上"）→ timing_window_multiplier = 1/(X+2)（连锁越长越罕见，"连锁2以上"≈0.35，"连锁3以上"≈0.20，"连锁4以上"≈0.10）；(2) **WHEN_CHAINING_TO_CARD_EFFECT**（描述型·P27新增，如"连锁卡的效果的发动让魔法·陷阱·怪兽的效果发动时"）→ 触发窗口：在对方发动卡/效果时连锁发动，chain link ≥ 2（不能在 chain link 1 发动），总是响应对方（而非己方）。基础窗口 = ON_OTHER_CARD_ACTIVATE 窗口(1.0) × 必须在连锁上的概率(0.65，因为 chain link 1 不能发动) × 响应"对方"的折扣(0.90) ≈ 0.585。提取正则：(1) `连锁(\d+)以上`；(2) `连锁.{0,10}(发动|让.{0,10}发动)` / `连锁.{0,15}(才能发动|的场合)`。spell_speed 自动推演 ≥ 2（响应对方发动，参见 §2.3.1 规则2），但若文本含"对方回合也能发动"关键词则 spell_speed=2（确认） |
 | PASSIVE | "只要这张卡在场上/墓地存在" / "只要这张卡在怪兽区域存在" | 永续类效果，不触发。若限定为"怪兽区域"（而非泛指"场上"），则效果在卡被移动到魔陷区（如被当作装备卡）后失效。框架默认 PASSIVE 效果域为"场上"，若文本明确写"怪兽区域"→ 在Effect对象中添加 `passive_zone: Enum = MONSTER_ZONE`（枚举: FIELD / MONSTER_ZONE / SPELL_TRAP_ZONE），在 timing 和 vulnerability 中分别评分。"场上"包含怪兽区+魔陷区+场地区；"怪兽区域"仅怪兽区。对大多数卡而言影响微小（仅在被移动到非怪兽区时产生差异），但在精确计分中需保留此区分。\n\n**PASSIVE 效果的前置出场方式条件**（summon_origin_requirement）：部分 PASSIVE 效果带有隐含前提——该怪兽必须通过特定方式出场才适用。如"仪式召唤的这张卡在怪兽区域存在"中"仪式召唤的"条件。框架在 Effect 对象中添加 `summon_origin_requirement` 字段（取值: RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED / LINK_SUMMONED / SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY），默认 ANY 表示无视出场方式。若为非 ANY 值 → 该 PASSIVE 效果的保护/增益价值 ×0.7（出场方式条件折扣），且在 ISD 中该条件增加了实际上场难度。详见 §3.2.1 H3\n\n**triggered_passive 复合模式（P26新增·I1修复）**：当效果结构为"一次性触发 → 持续生效"（如暗眼幻想师的"反转→永续不能攻击"、某些卡"被破坏送入墓地后→只要此卡在墓地存在就适用XX效果"），标记 `triggered_passive = True`：(1) `timing_window_multiplier` 按触发源（如 ON_FLIP×0.42）计算而非 PASSIVE 默认的 ×1.0；(2) `duration_multiplier` 按持续类型（如 WHILE_ON_FIELD×1.0）计算；(3) 两者同时适用。此字段防止将 FLIP→PASSIVE 复合效果误当作纯 PASSIVE（不计触发概率）或纯 ON_FLIP（计触发但不计持续性），漏掉一端的价值。详见 §3.2.1 G1 LOCK 的持续时间 → triggered_passive 联动 |
 | IGNITION | 无触发条件，主要阶段主动发动 | 起动效果 |
 | ON_ANY | 无条件，随时可发动（如手坑的"丢弃发动"） | |
@@ -311,7 +320,7 @@ Effect {
 | AUTO_APPLY_FLAG_THEN_TRIGGER | "被送去墓地的回合的结束阶段才能发动" / "被[事件X]的回合的[阶段Y]才能发动" | **复合/延迟触发**：一级事件（送墓）标记卡片状态，在当回合特定阶段延迟触发二级效果。需要两个条件同时满足：（1）一级事件已发生；（2）特定阶段已到达。实现为 CompoundTrigger（见下文） |
 | PENDULUM_SCALE_PASSIVE | 灵摆效果文本中无"发动"关键词、无触发条件、且在灵摆区持续适用的效果（如"自己不是X属性怪兽不能灵摆召唤"） | **灵摆区持续规则效果**：只要该卡在灵摆区存在就持续适用的规则/自肃效果，不进入连锁、无需发动声明。区别于 PASSIVE（怪兽区），此效果的作用域是灵摆区。spell_speed = 0（不适用spell_speed体系），timing_word = N/A。在 §3.2.1 H1.1 中，此类型的自肃效果使用 penduum_scale_lock 模型单独计分 |
 | USE_RESTRICTION | "把这张卡作为同调素材的场合，不是[约束]的同调召唤不能使用" / "这张卡不能作为[同调/链接/超量/融合]素材" | **使用方式限制**：怪兽自身的素材使用约束，限制该卡能/不能参与哪种召唤、被用于什么用途。非触发条件、非自肃（不限制玩家整回合行为），而是该卡自身的使用规则。spell_speed = N/A（不进入连锁）。在 §4.3 自肃体系中使用专门的 use_restriction_penalty 建模 |
-| USE_FACILITATION | "这张卡可以作为[数字]只的数量解放" / "这张卡可以当作[数字]只的祭品"（P24新增·G11） | **使用方式增益**（P24新增·M2）：怪兽自身带有的被动召唤便利性——该卡被用作上级召唤/仪式召唤/融合召唤素材时，可以作为**多隻**的等效素材对待。这是 USE_RESTRICTION 的镜像概念（正面增益 vs 负面限制）。spell_speed = 0（不进入连锁，自动适用），timing_word = N/A。提取正则：`这张卡可以作为(\d+)只的(数量解放|解放|祭品)` / `这张卡可以当作(\d+)只(的)?(祭品|解放)`。在 ICP 中映射为 TRIBUTE_SUBSTITUTE_DOUBLE 原子（base_value=1.2，见 §3.2.1 U），在 tribute_ease 中为 D 中其他上级怪兽提供等效祭品供给修正（见 §4.1.1 G14） |
+| USE_FACILITATION | "这张卡可以作为[数字]只的数量解放" / "这张卡可以当作[数字]只的祭品"（P24新增·G11） / "可以把这张卡当作调整以外的怪兽使用"（P27新增·GAP-2） | **使用方式增益**（P24新增·M2·P27扩展·GAP-2）：怪兽自身带有的被动召唤便利性。两种子类型：(1) **祭品倍化**：该卡被用作上级召唤/仪式召唤/融合召唤素材时，可以作为**多隻**的等效素材对待——映射为 TRIBUTE_SUBSTITUTE_DOUBLE 原子（base_value=1.2，见 §3.2.1 U）；(2) **素材角色翻转**（P27新增）：在同调召唤时，该卡可以临时放弃其 Tuner 身份，充当非调整素材使用——映射为 MATERIAL_ROLE_FLEX 原子（base_value=1.3，见 §3.2.1 V）。这是 USE_RESTRICTION 的镜像概念（正面增益 vs 负面限制）。spell_speed = 0（不进入连锁，自动适用），timing_word = N/A。提取正则：(1) `这张卡可以作为(\d+)只的(数量解放|解放|祭品)` / `这张卡可以当作(\d+)只(的)?(祭品|解放)`；(2) P27新增：`(可以)?把这张卡当作调整(以外)?的怪兽使用` / `(可以)?当作(调整|非调整)怪兽使用`。在 ICP 中分别映射为对应原子，在 ISD 中为 D 中其他同调/上级怪兽提供等效素材供给修正 |
 | SUMMON_RULE | "这张卡用[方式]才能从额外卡组特殊召唤" / "这张卡不能通常召唤。必须用[方式]才能特殊召唤" | **召唤规则/正规出场手续**：不是效果，而是卡片自身的出场规则约束。不进入连锁、不需要发动声明。在 ICP 计分中**完全跳过**（不参与原子效果计分），仅在 ISD（§4.1.2）中作为素材约束和替代出场路径禁用依据。spell_speed = 0（不进入连锁），不适用于任何原子效果提取。判定方法：文本含"才能从额外卡组特殊召唤"或"不能通常召唤。必须用"等规则约束模式，且不含"发动""触发"关键词 → SUMMON_RULE |
 | NAME_TREATED_AS_ARCHETYPE | "在规则上也当作「XX」卡使用" | **非效果性规则声明**：该卡在规则上被视为另一个字段的成员。这不是效果，不能被无效化。实际影响：（1）在规则上属于目标字段 → 可被该字段的检索/支援卡触及；（2）可作为仅限该字段召唤的素材。在 ICP 计分中**不参与**原子效果计分；仅在 SYN 的 trait_synergy 中产生字段协同分，以及 SEARCH_ACC 中提升检索可达性。提取后将目标字段追加到 Card.archetypes。spell_speed = 0（不进入连锁）。提取正则：`规则上也当作「([^」]+)」卡使用` |
 | NAME_TREATED_AS_SPECIFIC_CARD | "这张卡的卡名当作「XX」使用" / "这张卡的卡名只要在[区域]存在当作「XX」使用" | **非效果性卡名替代规则声明**：该卡在规则上被视为另一张**具体卡名**的卡。区别于 NAME_TREATED_AS_ARCHETYPE（字段级别），此声明是**卡名级别**的。不是效果、不进入连锁、不能被无效化。实际影响：（1）可被任何检索目标卡名的卡找到 → 提升 SEARCH_ACC；（2）可作为需要目标卡名作为指定素材的召唤素材；（3）可触发/被触发任何涉及目标卡名的效果。提取正则：`(这张卡的)?卡名(只要在[^存]*存在)?当作「([^」]+)」使用`。处理方式：提取目标卡名存入 `Card.treated_as_name`，在 SEARCH_ACC 中为该卡增加等效检索路径，在 trait_synergy 中向目标卡名的字段追加协同分。spell_speed = 0（不进入连锁）。详见 §2.4.1.10 |
@@ -418,9 +427,22 @@ CompoundTrigger {
 
 文本含"把这张卡作为[同调/融合/链接/超量]素材的场合...不能使用"或"这张卡不能作为[XX]素材"。spell_speed=N/A。在 §4.3 中以 use_restriction_penalty 处理。区别于自肃：只限制该卡自身的素材路径，不限制玩家全局行为。
 
-#### 2.4.1.5b USE_FACILITATION（使用方式增益·P24新增·G11）
+#### 2.4.1.5b USE_FACILITATION（使用方式增益·P24新增·G11·P27扩展·GAP-2）
 
-文本含"这张卡可以作为[N]只的数量解放"或"这张卡可以当作[N]只的祭品"。spell_speed=0（不进入连锁，自动适用的规则属性）。这是 USE_RESTRICTION 的镜像：正面增益而非负面限制。该卡被用作上级召唤/仪式召唤素材时等效于提供 N 只祭品的价值。在 ICP 中通过 TRIBUTE_SUBSTITUTE_DOUBLE 原子贡献（见 §3.2.1 U），在 tribute_ease 中为 D 中上级怪兽提供等效祭品供给修正（见 §4.1.1）。extract正则：`这张卡可以作为(\d+)只的(数量解放|解放|祭品)` / `这张卡可以当作(\d+)只(的)?(祭品|解放)`。
+USE_FACILITATION 涵盖两类被动召唤增益（均不进入连锁、自动适用、spell_speed=0）：
+
+**子类型A：祭品倍化（TRIBUTE_SUBSTITUTE）**：
+文本含"这张卡可以作为[N]只的数量解放"或"这张卡可以当作[N]只的祭品"。该卡被用作上级召唤/仪式召唤素材时等效于提供 N 只祭品的价值。在 ICP 中通过 TRIBUTE_SUBSTITUTE_DOUBLE 原子贡献（见 §3.2.1 U），在 tribute_ease 中为 D 中上级怪兽提供等效祭品供给修正。提取正则：`这张卡可以作为(\d+)只的(数量解放|解放|祭品)` / `这张卡可以当作(\d+)只(的)?(祭品|解放)`。
+
+**子类型B：素材角色翻转（MATERIAL_ROLE_FLEX·P27新增·GAP-2）**：
+文本含"把自己场上的这张卡作为同调素材的场合，可以把这张卡当作调整以外的怪兽使用"或类似模式。该卡在同调召唤时可临时放弃 Tuner 身份，作为非调整素材使用。本质是**素材角色灵活性**增益——一个 Tuner 怪兽获得了"可当作非调整"的第二身份，大幅提升同调展开的连贯性（不因"缺非调整"而卡手）。在 ICP 中通过 MATERIAL_ROLE_FLEX 原子贡献（见 §3.2.1 V），在 ISD 的 find_synchro_combinations 中为 D 的同调怪兽提供"等效非调整素材供给"修正。提取正则：`(可以)?(把自己场上的)?(这张卡|此卡)(作为同调素材|在同调召唤)(的场合)?，(可以)?(把这张卡|此卡)?当作调整(以外)?的怪兽使用` / `(可以)?当作(调整|非调整)怪兽(使用|作为素材)`。
+
+**触发条件歧义消解（ISSUE-1修复）**：
+子类型B的文本常含"的场合"关键词，可能被误判为 ON_USED_AS_MATERIAL 或 PASSIVE 触发效果。判定流程：
+1. 检查文本是否匹配素材角色翻转正则 → 若是，判定为 USE_FACILITATION（子类型B），spell_speed=0
+2. 不进行 ON_USED_AS_MATERIAL 或 PASSIVE 的触发条件匹配（优先级覆盖）
+3. 此判定防止素材角色翻转被错误地应用 timing_window_multiplier（ON_USED_AS_MATERIAL 的窗口 ≈0.30），或错误地当作纯 PASSIVE（不计触发概率但忽略了其仅在"作为同调素材时"适用的瞬时性）
+4. MATERIAL_ROLE_FLEX 的 timing_window = 1.0（持续适用，但物理约束使其仅在同调召唤时生效——这不应用 timing_window_multiplier 折扣，因为玩家主动控制同调召唤的时机，近似可主动触发修正 ×1.5）
 
 #### 2.4.1.6 CONDITIONAL_IGNITION 系列（条件式起动效果）
 
@@ -567,6 +589,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 | HARD_OPT_CARDNAME | "这个卡名的效果1回合只能使用1次" | 全卡 Hard OPT |
 | HARD_OPT_CARDNAME_VARIANT_LAUNCH | "「XX」在1回合只能发动1张" | 卡名级发动次数限制（与HARD_OPT_CARDNAME同效，frequency_multiplier=1.0） |
 | HARD_OPT_PER_EFFECT | "这个卡名的①②效果1回合各能使用1次" | 每个编号效果独立 Hard OPT |
+| HARD_OPT_PER_EFFECT_SELECTIVE | "这个卡名的②的效果1回合只能使用1次"（P27新增·ISSUE-3修复） | **特定编号单向频率限制**：仅指定编号效果受 Hard OPT 限制，其余效果无限制。与 HARD_OPT_PER_EFFECT（全部编号效果均受限制）的关键区别：未提及的编号效果 frequency_multiplier = NO_RESTRICTION ×2.0。此模式常见于"被动增益+主动效果"混合卡（如本卡：效果①为被动增益无限制，效果②有 HARD OPT）。提取正则：`这个卡名的([①②③④⑤])的效果1回合只能使用1次`。frequency_multiplier：受限制编号效果 ×1.0，未提及编号效果 ×2.0（NO_RESTRICTION）。详见 §2.6 剥离规则 |
 | HARD_OPT_DUEL | "决斗中只能使用1次" | 一场决斗一次 |
 | SOFT_OPT | "1回合1次"（不含"这个卡名"） | 每张同名 copy 均可使用 1 次 |
 | SOFT_OPT_PER_EFFECT | "1回合1次，[效果描述]" | 每个此效果每 copy 各 1 次 |
@@ -595,6 +618,7 @@ patterns = {
     "HARD_OPT_PER_EFFECT_VARIANT": r"这个卡名的[①②③④⑤](\s*[②③④⑤])*效果1回合可以各使用1次",
     "HARD_OPT_PER_EFFECT_VARIANT2": r"这个卡名的[①②③④⑤]的效果1回合各能使用1次",     # 如"这个卡名的①②的效果1回合各能使用1次"
     "HARD_OPT_PER_EFFECT_VARIANT3": r"这个卡名的[①②③④⑤]的效果1回合只能有1次使用其中任意1个",  # 选发HARD OPT
+    "HARD_OPT_PER_EFFECT_SELECTIVE": r"这个卡名的([①②③④⑤])的效果1回合只能使用1次",  # P27新增·ISSUE-3修复：特定编号单向频率限制（如"这个卡名的②的效果1回合只能使用1次"）
     "HARD_OPT_CARDNAME_VARIANT2": r"这个卡名的效果1回合只能有1次使用其中任意1个",          # 全卡选发HARD OPT
     "HARD_OPT_DUEL": r"(决斗中|在决斗中)只能使用1次",
     "SOFT_OPT_PER_EFFECT_VARIANT": r"这个效果1回合只能使用1次",
@@ -629,11 +653,12 @@ patterns = {
      - 频率限制标记为 `HARD_OPT_CARDNAME_VARIANT_LAUNCH`（见 §2.5）
      - 剥离后的 effect_text 不再包含此句，参与后续效果分段。剥离正则：`「[^」]+」在1回合只能发动1张`
      - 此剥离不仅适用于通常魔法，也适用于"「XX」在1回合只能发动1张"可能出现的陷阱卡和灵摆卡（如有）
-   - **`编号效果频率限制前导句`**（P23新增·G9修复）：匹配 `这个卡名的[①②③④⑤]` 和 `的效果1回合各能使用1次` 的完整频率声明。此句是卡名级+编号级的频率限制声明（非效果文本的一部分），应在效果分段前剥离。剥离正则扩展为：
+   - **`编号效果频率限制前导句`**（P23新增·G9修复·P27扩展·ISSUE-3修复）：匹配频率限制声明的前导句（非效果文本的一部分），应在效果分段前剥离。剥离正则扩展为：
      - `这个卡名的[①②③④⑤]([②③④⑤])*效果1回合各能使用1次`
      - `这个卡名的[①②③④⑤]([②③④⑤])*的效果1回合各能使用1次`（如"这个卡名的①②③的效果1回合各能使用1次"）
+     - `这个卡名的[①②③④⑤]的效果1回合只能使用1次`（P27新增·ISSUE-3修复）：**特定编号单向频率限制**。此模式中频率声明仅限制某个特定编号效果（如"这个卡名的②的效果1回合只能使用1次"），而非全部编号效果。提取规则：从声明文本中提取受限制的效果编号（如"②"→ effect_id=2），频率限制标记为 HARD_OPT_PER_EFFECT_SELECTIVE（见 §2.5），仅对指定编号效果生效，其他未提及编号效果 → frequency_restriction = NO_RESTRICTION（无限制）。若声明提及多个编号（如"这个卡名的①②的效果1回合只能使用1次"→ 效果①和效果②均受HARD OPT限制），按相同规则处理
      - 剥离后的 effect_text 不再包含频率声明，仅剩"①：...②：...③：..."等编号效果
-     - 频率限制标记为 HARD_OPT_PER_EFFECT（见 §2.5）
+     - 频率限制标记为 HARD_OPT_PER_EFFECT（见 §2.5），若匹配到 P27 新增的特定编号模式 → 使用 HARD_OPT_PER_EFFECT_SELECTIVE
      - 此剥离防止频率声明被误当作无编号效果的一部分参与效果分段
    - **`超量素材行`**：匹配 `(\d+)星怪兽×(\d+)`（如"2星怪兽×2"）。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。此剥离优先于效果编号匹配。剥离逻辑：匹配 `^((\d+)星怪兽×?(\d+)(以上)?)\r?\n` → rank=第2捕获组，min_monsters=第3捕获组，requires_same_level=True
    - **`融合素材行`**（GAP-1修复·新增）：匹配 `「([^」]+)」怪兽[＋+](.+)` 格式（如"「娱乐伙伴」怪兽＋5星以上的暗属性怪兽"）。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
@@ -664,6 +689,29 @@ patterns = {
      - 对"包含...的怪兽"格式，at_least_one_must_match 独立提取（见 §4.1.2 at_least_one_must_match 的复合 specificity 计算规则）
      - 此剥离优先于效果编号匹配（与超量素材行、融合素材行同级）
      - **对 ISD specificity 的影响**：剥离后素材约束被正确建模到 MaterialRequirement 中，防止被误当作无编号效果或 PASSIVE 条件
+   - **`同调素材行`**（P27新增·GAP-1修复）：匹配同调怪兽的素材行格式（如"调整＋调整以外的怪兽1只以上"、"调整＋同调怪兽1只以上"等），提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
+     - 正则匹配：`^调整[＋+](.+)\r?\n`
+     - 以 `＋` 或 `+` 分割素材段，逐段提取约束
+     - 第1段含"调整" → requires_tuner = True
+     - 后续各段提取约束：
+       - 数值约束：`(\d+)只(以上)?` → min_monsters 从"调整以外"段提取（第1段"调整"默认=1只）。若第2段含"1只以上"→min=1,max=None；"2只以上"→min=2,max=None；"1只"（无"以上"）→min=1,max=1
+       - 字段约束：`「([^」]+)」` → archetype_restriction
+       - 类型约束：`同调怪兽` → requires_extra_deck_monster = True, required_monster_card_type = SYNCHRO；`融合怪兽`→FUSION；`超量怪兽`→XYZ；`链接怪兽`→LINK；`灵摆怪兽`→PENDULUM；`仪式怪兽`→RITUAL
+       - 调整约束：`调整以外的怪兽` → requires_non_tuner = True；`调整怪兽`在第2段 → 需要2只都是调整（罕见，如某些双调整同调）
+       - `包含调整的怪兽` → at_least_one_must_match = ABILITY("TUNER")
+     - 支持的格式变体：
+       - `调整＋调整以外的怪兽1只以上` → tuner=1, non_tuner≥1, requires_non_tuner=True
+       - `调整＋调整以外的怪兽2只以上` → tuner=1, non_tuner≥2, requires_non_tuner=True
+       - `调整＋怪兽1只以上` → tuner=1, non_tuner≥1（任意怪兽，无额外约束）
+       - `调整＋同调怪兽1只以上` → tuner=1, non_tuner≥1, requires_extra_deck_monster=True, required_monster_card_type=SYNCHRO ← 本卡模式
+       - `「字段」调整＋调整以外的怪兽1只以上` → tuner=1（需字段内调整）, non_tuner≥1, archetype_restriction="字段"
+       - `调整＋「字段」怪兽1只以上` → tuner=1, non_tuner≥1, archetype_restriction="字段"
+       - `包含调整的怪兽2只以上` → min=2, at_least_one_must_match=ABILITY("TUNER")
+       - `调整＋调整以外的怪兽1只`（无"以上"）→ tuner=1, non_tuner=1（精确1只，无弹性）
+     - **requires_extra_deck_monster 对 specificity 的影响**：当素材要求"同调怪兽"等额外卡组怪兽时，形成**阶跃式**素材要求——玩家必须先做一次额外卡组召唤才能凑齐素材。specificity 额外 ×0.50（阶跃惩罚），即从常规约束 specificity 砍半
+     - **MaterialRequirement 新增字段**：`requires_extra_deck_monster: bool`（默认 False），`required_monster_card_type: Enum | None`（取值 SYNCHRO/FUSION/XYZ/LINK/PENDULUM/RITUAL），`requires_non_tuner: bool`（默认 False）。详见 §4.1.2
+     - 此剥离优先于效果编号匹配（与超量素材行、融合素材行、链接怪兽素材行同级）
+     - 剥离后将同调素材约束正确填充到 MaterialRequirement，防止素材行被误当作无编号效果的 condition/cost/effect 进行原子提取
 
 5. **效果内部分段（"那之后"系列语义提取）**：
    **5a. "那之后，可以"——混合必发/选发语义**：
@@ -873,7 +921,7 @@ patterns = {
 ```
 ScopeCondition {
     type: Enum                  # ARCHETYPE / RACE / ATTRIBUTE / LEVEL / ATK_RANGE / DEF_RANGE / CARD_TYPE / MONSTER_CARD_TYPE / SUMMON_TYPE / BATTLE_POSITION / CONTROL / ANY_MONSTER / ANY_CARD / EXACT_NAME / ABILITY / SPATIAL / CHAIN_REFERENCE / ZONE / ...
-    value: str                  # 具体值（如"雷族"、"光"、"4"、"SPELL"、"FUSION"、"SPECIAL_SUMMONED"、"FACEUP_ATTACK"、"OWN"、"TUNER"、"LINKED_ZONE"、"SAME_COLUMN"、"ADJACENT_ZONE"、"TRIGGERING_CARD"、"MAIN_MONSTER_ZONE"、"EXTRA_MONSTER_ZONE"）
+    value: str                  # 具体值（如"雷族"、"光"、"4"、"SPELL"、"FUSION"、"SPECIAL_SUMMONED"、"FACEUP_ATTACK"、"OWN"、"TUNER"、"LINKED_ZONE"、"SAME_COLUMN"、"ADJACENT_ZONE"、"TRIGGERING_CARD"、"MAIN_MONSTER_ZONE"、"EXTRA_MONSTER_ZONE"）。CHAIN_REFERENCE的value取值："TRIGGERING_EFFECT"（触发源效果，即"那个效果"）/ "PREVIOUS_CHAIN_LINK"（前一链块，即"那个效果连锁的卡的效果"·P27新增·GAP-4）
     operator: Enum              # EQ / NEQ / GT / LT / GTE / LTE（默认 EQ）
 }
 
@@ -1492,12 +1540,17 @@ for each atom in parsed_C.effects[*].atoms:
                 atom.implicit_negation_detected = True
 ```
 
-**链式参照（CHAIN_REFERENCE）scope 处理**：
+**链式参照（CHAIN_REFERENCE）scope 处理（P27扩展·GAP-4修复）**：
 - 当效果文本中出现"那张卡"、"那些卡"、"那张魔法卡"等指代触发源的代词时，这些词不是常规范围描述
-- 在 scope 提取中，链式参照被识别为特殊 ScopeCondition：`ScopeCondition(type=CHAIN_REFERENCE, value="TRIGGERING_CARD")`
-- quality_multiplier 对 CHAIN_REFERENCE = 1.0（作用对象是确定的触发源卡，无范围不确定性）
+- 在 scope 提取中，链式参照被识别为特殊 ScopeCondition，value 字段区分参照目标：
+  - `ScopeCondition(type=CHAIN_REFERENCE, value="TRIGGERING_EFFECT")`（P27新增细分）：指代触发此效果的那个效果本身（chain link[n]——即刚被激活、正在处理的对方的卡/效果）。文本模式："那个效果"、"那个发动"、"那张卡"（当"那张卡"指代刚发动的卡时）
+  - `ScopeCondition(type=CHAIN_REFERENCE, value="PREVIOUS_CHAIN_LINK")`（P27新增·GAP-4修复）：指代触发此效果的效果所**连锁**的那个效果（chain link[n-1]——链上更早的效果，即"那个效果连锁的卡的效果"）。文本模式："那个效果连锁的卡的效果"、"那个效果连锁的那张卡"、"连锁那个发动的效果"
+- quality_multiplier 对 CHAIN_REFERENCE 的两种 value：
+  - TRIGGERING_EFFECT → 0.95（几乎总是有目标——触发此效果时该效果必然在链上。仅在链块因其他效果而离场的极端情况下不可用）
+  - PREVIOUS_CHAIN_LINK → 0.85（需要链长度≥2，且 chain link[n-1] 未被无效/离场。约15%的概率目标不可用）
 - 在 TI 匹配中，CHAIN_REFERENCE 作用对象不触发"任意卡被破坏"类效果（因为破坏对象是正在发动的卡，而非场上任意选择的卡）
-- 提取正则：`那张(魔法卡|陷阱卡|怪兽|卡)` / `那些卡` / `那个效果`
+- 当 CHOOSE_ONE 同时有 TRIGGERING_EFFECT 和 PREVIOUS_CHAIN_LINK 两个选项时（如本卡效果②的两个●），分别计算各自的 P(option_usable) 后取 max（见 ISSUE-4 修复）
+- 提取正则：`那个效果` → TRIGGERING_EFFECT；`那个效果连锁的卡的效果` / `那个效果连锁的那张卡` → PREVIOUS_CHAIN_LINK；`那张(魔法卡|陷阱卡|怪兽|卡)` → 根据上下文消歧（若前文有"连锁...发动"则可能为 PREVIOUS_CHAIN_LINK，否则默认 TRIGGERING_EFFECT）
 
 **隐式无效在 MAT 中的影响**：
 - DB：若无其他 bypass，此卡的隐式无效可用于贯穿对手的发动 → bypass_value = 1.5（等效无效发动）
@@ -1952,6 +2005,52 @@ tribute_multiplier_score = base_value × 0.15 × discount_factor
 - COST_TRIBUTE（-2.0）是费用的扣除——"解放自己场上1只怪兽作为费用"
 - TRIBUTE_SUBSTITUTE_DOUBLE（+1.2）是正收益——"自身被用作素材时等效于提供更多祭品价值"
 - 两者是互补关系：COST_TRIBUTE 是这卡的某个效果发动时支付"解放"的费用（扣分），TRIBUTE_SUBSTITUTE_DOUBLE 是这卡自身出场后被别人用于上级召唤时的增益（加分）
+
+**V. 素材角色灵活性（MATERIAL_ROLE_FLEX·P27新增·GAP-2修复）**
+
+判定边界：该卡在同调召唤（或其他召唤方式）时，可以临时改变其素材角色属性（如从 Tuner 变为 non-Tuner、从龙族变为任意种族等）。这不是主动发动的效果，而是该卡固有的召唤便利性属性——使一个 Tuner 怪兽获得"可充当非调整素材"的第二身份，大幅提升同调展开灵活度。
+
+| 子类型 | 价值 | 说明 |
+|--------|------|------|
+| MATERIAL_ROLE_FLEX_TUNER_SWITCH | 1.3 | 自身作为同调素材时可当作非调整怪兽使用（从Tuner→non-Tuner切换）。默认值，适用于"可以把这张卡当作调整以外的怪兽使用"模式 |
+| MATERIAL_ROLE_FLEX_TUNER_TO_TUNER | 1.0 | 非调整怪兽可当作调整使用（反向切换，极罕见但仍存在）。价值低于正向切换，因为非调整怪兽数量远多于调整，"再多一只调整"的价值通常低于"多一只非调整" |
+| MATERIAL_ROLE_FLEX_ATTRIBUTE_SWITCH | 0.8 | 当作任意属性素材使用（如"可以当作任意属性怪兽使用"） |
+| MATERIAL_ROLE_FLEX_RACE_SWITCH | 0.7 | 当作任意种族素材使用 |
+
+**特性**：
+- `spell_speed = 0`（不进入连锁，自动适用的规则属性）
+- `trigger_condition = USE_FACILITATION`（子类型B：素材角色翻转）
+- `frequency_multiplier = 1.0`（无"次数"概念——只要此卡在场且被用于同调召唤，该增益始终适用）
+- `timing_window = 1.0`（持续适用，无需触发窗口。玩家主动控制同调召唤的时机，近似可主动触发修正 ×1.5，但因该增益是"被动适用"（不是玩家主动选发），实际不适用主动触发修正）
+- `timing_word = N/A`
+- `quality_multiplier = 1.0`（无范围约束，仅作用于自身）
+- `is_self = True`（仅作用于自身，不改变其他怪兽的素材角色）
+
+**MATERIAL_ROLE_FLEX 的 ICP 聚合**：
+```
+role_flex_icp = base_value × 1.0（频率） × 1.0（timing_window） × 1.0（quality） = base_value
+```
+
+**在 ISD 中的影响**：
+- 此卡作为 Tuner 被 ISD 计入时，同时也可计入非调整素材池——等效于"1张卡提供2种素材角色"
+- 在 find_synchro_combinations(target_level, D) 中（§9.5）：
+  - Tuner 池中的此卡同时出现在 non_tuner_pool 中（作为等效非调整）
+  - 当同调目标所需非调整素材不足时，此卡的"双身份"可缓解缺非调整的瓶颈
+  - 例：目标 L7 同调需要 Tuner(1) + non-Tuner(6)，但 D 中仅有 Tuner(C) 和若干 L4 non-Tuner → 无 L6 non-Tuner 时，此卡作为 non-Tuner + L4 仍无法出 L7。但当 Tuner(C)=L3, non-Tuner(D)=L4 时，此卡可充当 L3 non-Tuner 或 L3 Tuner，提供额外的组合路径
+- 在 SYN 维度的 trait_synergy 中：
+  - 此属性为 D 中所有同调怪兽提供 +0.2 协同分（"Tuner可当非调整"=素材灵活性加成）
+  - 对于依赖精确等级 matching 的同调卡组（如"等级8 同调"需要 Tuner(3)+non-Tuner(5)），此属性可显著降低卡手率
+
+**与其他原子类型的关系**：
+- 与 TRIBUTE_SUBSTITUTE_DOUBLE 并列：两者都是 USE_FACILITATION 的映射原子，但作用于不同召唤方式（上级 vs 同调）
+- 与 USE_RESTRICTION 互为镜像：USE_RESTRICTION 是"不能作为XX素材"（负），MATERIAL_ROLE_FLEX 是"可当作YY素材使用"（正）
+- 与 COST_TRIBUTE / COST_SYNCHRO_MATERIAL 无关：MATERIAL_ROLE_FLEX 不是费用扣除，而是被动增益
+
+**提取正则（简体中文）**：
+```regex
+(可以)?(把自己场上的)?(这张卡|此卡)(作为同调素材|在同调召唤)(的场合)?，(可以)?(把这张卡|此卡)?当作调整(以外)?的怪兽使用
+(可以)?当作(调整|非调整)怪兽(使用|作为素材)
+```
 
 **示例（娱乐伙伴 时事秀舞者 效果②）**：
 - base_value = 1.2（可作为2只解放）
@@ -2701,7 +2800,8 @@ group_quality = min(各scope类型乘数) × 复合惩罚因子
 | 对手发动魔法卡时（ON_OTHER_CARD_ACTIVATE + SPELL_ONLY） | 0.30 | 对方回合中仅魔法卡发动。= 0.40 × 0.75 |
 | 对手发动陷阱卡时（ON_OTHER_CARD_ACTIVATE + TRAP_ONLY） | 0.28 | 对方回合中仅陷阱卡发动。= 0.40 × 0.70 |
 | 对手发动怪兽效果时（ON_OTHER_CARD_ACTIVATE + MONSTER_EFFECT_ONLY） | 0.34 | 对方回合中仅怪兽效果发动。= 0.40 × 0.85 |
-| 连锁X以上 | 0.7 - 0.1 × (X-2) | |
+| 连锁X以上 | 0.7 - 0.1 × (X-2) | 数值型连锁约束。"连锁2以上"=0.7，"连锁3以上"=0.6，"连锁4以上"=0.5，"连锁5以上"=0.4 |
+| 连锁触发的效果响应（WHEN_CHAINING_TO_CARD_EFFECT·P27新增·GAP-3） | 0.39 | 描述型连锁触发：在对方发动卡/效果时连锁发动，chain link≥2（不能在CL1发动），总是响应对方。= ON_OTHER_CARD_ACTIVATE窗口(0.40) × 必须在连锁上的概率(0.65) × 响应对方的折扣(0.90) × 触发描述型频率折扣(0.85) ≈ 0.199，再×可主动触发修正(×1.5→上限1.0) = 0.298 → 保守取0.39（修正：在对手回合对方发动卡/效果时，CL≥2的概率高于50%） |
 | 除外触发（ON_BANISHED，泛用无来源限定） | 0.30 | **P25新增·GAP-5**：任意区域被除外时的泛用窗口。被动的离场类事件，由对手的除外系去除或自身的除外代价触发 |
 | 从手卡除外（ON_BANISHED_FROM_HAND） | 0.22 | 手卡除外事件较场上除外更罕见（常见场景："墓穴的指名者"、自身代破从手卡除外） |
 | 从墓地除外（ON_BANISHED_FROM_GY） | 0.28 | 墓地除外比手卡除外略常见（常见场景：D.D.乌鸦、"屋敷童"等手坑） |
@@ -2917,7 +3017,12 @@ for each cost_atom in parsed_C.effects[*].costs:
 - **HARD_OPT_CARDNAME**：多效果卡 → 全部效果价值求和（因为各效果各1次，不冲突）
 - **HARD_OPT_CARDNAME_VARIANT_LAUNCH**：同 HARD_OPT_CARDNAME，frequency_multiplier = 1.0。此变体是卡名级发动次数限制（"「XX」在1回合只能发动1张"），语义与 HARD_OPT_CARDNAME 完全相同（均限制整张卡1回合1次），仅表达方式不同（"发动" vs "使用"）
 - **HARD_OPT_PER_EFFECT**：同上，全部求和不打折扣
-- **CHOOSE_ONE_PER_TURN**：只取价值最高的那个效果，其余效果价值 × 0
+- **HARD_OPT_PER_EFFECT_SELECTIVE**（P27新增·ISSUE-3修复）：仅对声明中提及的效果编号应用 HARD OPT（frequency_multiplier=1.0），其余编号效果按 NO_RESTRICTION 处理（frequency_multiplier=2.0）。若声明提及多个编号（如"这个卡名的①②的效果1回合只能使用1次"→效果①②均×1.0），其余编号效果×2.0。此修复防止"被动增益+主动效果"混合卡（如本卡）中被动增益被错误赋予 HARD OPT 折扣
+- **CHOOSE_ONE_PER_TURN**：从多个选项中取价值最高的。**P27增强·ISSUE-4修复**：当多个选项映射到同一 AtomType（如两个均为 NEGATE_ACTIVATION_AND_DESTROY），但目标/条件不同时，不再简单取 max(base_value)。改为分别计算 `option_value × P(option_usable)`，取 max。其中 P(option_usable) 基于选项的 scope/条件约束估算：
+  - 选项1（TRIGGERING_EFFECT）：P(usable) ≈ 1.0（只要触发条件满足，总有触发源效果可响应）
+  - 选项2（PREVIOUS_CHAIN_LINK）：P(usable) ≈ 0.70（需要链长度≥2，且链上前一个效果未被无效/离场）
+  - 示例（本卡效果②）：选项1 value = 3.5 × 1.0 = 3.5；选项2 value = 3.5 × 0.70 = 2.45 → 取 max = 3.5（选项1）。若选项2有更优的匹配场景（如对手核心卡在 chain link 1，选项2无法触及→P(usable)=0），则差异更大
+  - 此修复防止两个表面等值但实际可用性迥异的选项被同等对待
 - **OR_OUTPUT_ONE_PER_TURN**（新增）：同一 Effect 内有"A或B" / "A，或B"等OR产出表述时
   - 在 Effect 内部对该 Effect 的 atoms 列表进行检查：
     1. 检测 effect_text 中是否包含"加入手卡或特殊召唤" / "A或B"模式（不含"从以下效果选择"这种经典CHOOSE_ONE模式）
@@ -3164,7 +3269,10 @@ MaterialRequirement {
     composite_specificity: float | None  # 混合素材的复合精确度（取瓶颈 × compact_penalty），若非混合素材则为None
     material_specificities: List[float]  # 每只素材的独立精确度列表（用于复合计算）
     requires_tuner: bool       # 是否需要调整（同调）
+    requires_non_tuner: bool   # 是否需要非调整（同调·P27新增·GAP-1）
     requires_same_level: bool  # 是否需要同等级（超量）
+    requires_extra_deck_monster: bool  # 素材必须是额外卡组怪兽（P27新增·ISSUE-5修复）
+    required_monster_card_type: Enum | None  # 素材必须的具体怪兽卡类型（P27新增·ISSUE-5）：SYNCHRO/FUSION/XYZ/LINK/PENDULUM/RITUAL。当 requires_extra_deck_monster=True 且指定了类型时填充
     requires_field_spell: bool # 是否需要场地魔法
     archetype_restriction: str | None
     named_material: str | None # 指定素材卡名（如"青眼白龙"），复合适配存储第一个精确卡名约束
@@ -3191,6 +3299,7 @@ MaterialRequirement {
 - 素材要求"任意怪兽" → 1.0
 - 要求"N只以上怪兽" → 0.7 × (1 - 0.1×(N-2))。**当 N 不确定时（如"2只以上"）**：取 N = floor((min_monsters + 典型上限) / 2) 作为平均指导值。若 max_monsters=None → 取典型上限 = min_monsters + 2（如"2只以上"→N=3, specificity=0.7×(1-0.1)=0.63）。若 max_monsters 已指定 → N = ceil((min+max)/2)
 - 素材要求"同调怪兽+同调怪兽"等额外怪兽作为素材 → 0.2（极难凑，需先出其他额外怪兽）
+- 素材要求"同调怪兽1只以上"等单一额外卡组怪兽作为素材（P27新增·ISSUE-5修复）→ 0.35（阶跃式素材要求——玩家必须先同调/融合/超量/链接召唤出1只符合类型的额外卡组怪兽，才能将其作为素材出此卡。strictly 低于纯字段(0.3)但高于"任意怪兽"(1.0)。`requires_extra_deck_monster=True` 触发此特异性。若同时有字段约束（如"「字段」同调怪兽1只以上"）→ 复合 specificity = 0.30（字段）×0.85（同调怪兽约束）=0.255，再取 min(0.255, 0.35) = 0.255）
 - 素材要求"包含字段X的怪兽"（素材中至少1只属于字段X） → 0.5（比纯字段宽，比任意窄）
 - 素材要求"包含X的调整的效果怪兽"（素材中至少1只满足X+调整+效果怪兽，其余可任选） → 0.35（至少1只有三重约束，但其余自由，综合难度介于字段(0.3)和任意怪兽(1.0)之间）
   - **at_least_one_must_match 的特殊特异性计算**：
