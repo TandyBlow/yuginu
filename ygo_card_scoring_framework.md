@@ -1,6 +1,11 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P30)**：PASSIVE 永续效果 frequency_multiplier 显式拦截为 ×1.0（GAP-1）；
+> **最新更新 (P31)**：新增 LOCK_DECK_TO_GY 原子类型——「卡组送墓封锁（Mill Lock）」，含提取正则与范围修饰符（GAP-1·GAP-2）；
+> MILL 提取增加否定词前置检测——防止"不能从卡组把卡送去墓地"被误匹配为正向 MILL（RISK-1）；
+> VUL 增加 Floodgate-PASSIVE 怪兽翻转连锁脆弱性建模——低 DEF + PASSIVE 封锁卡被翻转→失效→战破的复合风险（DISC-1）；
+> LOCK 枚举值快速索引追加 LOCK_DECK_TO_GY
+>
+> **上版更新 (P30)**：PASSIVE 永续效果 frequency_multiplier 显式拦截为 ×1.0（GAP-1）；
 > ON_DAMAGE_STEP 子类型 spell_speed 继承链澄清（GAP-2）；
 > COST_DETACH_XYZ_MATERIAL_MULTI「任意数量」期望策略估值模型（GAP-3）；
 > BATTLE_REFERENCE 战斗上下文指代 ScopeCondition 类型（GAP-4）；
@@ -1270,6 +1275,8 @@ SEARCH 的 scope quality_multiplier（§3.3）设计为"越窄→乘数越低"�
 
 判定边界：从**卡组**或**手卡**将卡**送去墓地**，不含"破坏"语义。
 
+**⚠️ 否定词前置检测（P31新增·RISK-1）**：在执行 MILL 正则匹配之前，必须先检查文本是否包含否定词（"不能"/"无法"/"不可"）。若含否定词 → 跳过 MILL 提取（此文本描述的是`封锁`堆墓行为，而非正向堆墓操作）。此检测防止"双方不能从卡组把卡送去墓地"等封锁句式被`(从卡组|从自己卡组).{0,20}(送去墓地|送入墓地|送墓)`误匹配为正向 MILL 原子，造成语义倒置（封锁→被误判为主动堆墓）。否定检测的执行优先级高于所有 MILL 子类型正则匹配。
+
 提取：
 ```regex
 (从卡组|从自己卡组).{0,20}(送去墓地|送入墓地|送墓)
@@ -1867,6 +1874,7 @@ duration_patterns = {
 | LOCK_SPECIFIC_ACTION_SEARCH | 3.5 | 封锁特定动作（如"不能用抽卡以外的方法从卡组把卡加入手卡"）。比 LOCK_SEARCH_DECK 范围略窄（抽卡仍可用），价值同上 |
 | LOCK_GRAVEYARD_ACTIVATION | 2.0 | 不能发动墓地卡的效果 |
 | LOCK_BANISH_ACTIVATION | 1.5 | 不能发动除外区卡的效果 |
+| LOCK_DECK_TO_GY | 3.0 | （P31新增·GAP-1）不能从卡组把卡送去墓地（堆墓封锁 / Mill Lock）。如「次元要塞兵器」。堆墓封锁的博弈价值介于 LOCK_SS_FROM_DECK(3.0) 和 LOCK_SS_FROM_EXTRA(2.5) 之间——几乎所有卡组都有某种堆墓需求。若为"双方"对称封禁→价值×0.8（对称惩罚） |
 
 **LOCK 效果的范围修饰符**：
 
@@ -1912,6 +1920,15 @@ duration_patterns = {
       → LOCK_SEARCH_DECK（范围=双方）
 中文: 不能从卡组把卡加入手卡
       → LOCK_SEARCH_DECK（需结合上下文判断"双方"或"仅对方"）
+
+# LOCK_DECK_TO_GY（P31新增·GAP-1·GAP-2：卡组送墓封锁）
+中文: (不能|无法).{0,30}(从卡组|从自己卡组).{0,20}(送去墓地|送入墓地|送墓|丢到墓地|堆到墓地)
+      → LOCK_DECK_TO_GY
+# 范围检测（优先于通用 LOCK 提取——先判定是否含"送去墓地/送墓"关键词，避免与 LOCK_SEARCH_DECK 混淆）
+中文: 双方不能从卡组把卡送去墓地
+      → LOCK_DECK_TO_GY（范围=双方，对称惩罚×0.80）
+中文: 不能从卡组把卡送去墓地
+      → LOCK_DECK_TO_GY（范围=双方，对称惩罚×0.80，默认 PASSIVE 封锁通常双方均受限）
 
 # 范围检测
 中文: 双方不能用      → scope = BOTH_PLAYERS，对称惩罚 ×0.80
@@ -5660,6 +5677,40 @@ OBB = min(10, OBB / max_possible_core_sum × 10)
 
 ### 6.3 自身脆弱性（Vulnerability, VUL）
 
+**Floodgate-PASSIVE 怪兽翻转连锁脆弱性（P31新增·DISC-1）**：
+
+对于 trigger_condition == PASSIVE 且包含 LOCK 原子（含新增的 LOCK_DECK_TO_GY）的怪兽，其封锁效果仅在"表侧表示存在"时生效。这类怪兽面临特有的**翻转→失效→战破**连锁脆弱性：
+
+1. **翻转失效**：对方使用"变成里侧守备表示"效果（如月之书、日全食之书等）→ 怪兽被覆盖 → PASSIVE 封锁暂时失效
+2. **低 DEF 被战破**：翻面后若 DEF 极低（如 DEF=200），任何怪兽攻击即可战斗破坏
+3. **封锁永久解除**：战斗破坏后怪兽离场 → 封锁效果永久消失
+
+此连锁脆弱性是 floodgate 怪兽**独有**的风险模式——一般高 ATK 怪兽被翻转后仍有战斗存活能力，但 low-DEF floodgate 怪兽一旦被翻转就几乎必定死亡。
+
+**量化模型**：
+```
+if C.trigger_condition == PASSIVE and C 包含任意 LOCK 原子:
+    # 检测 DEF 脆弱性
+    if defense > 0 and defense < 1500:
+        flip_vul_factor = (1500 - defense) / 1500  # DEF 越低翻转后越脆弱
+        # 对手拥有翻转类效果的期望概率（月之书等常见卡）
+        P_opponent_has_flip = 0.25  # 默认保守估计，有 O 数据时动态计算
+        # 翻转后存活概率
+        P_survive_after_flip = max(0, 1.0 - flip_vul_factor)
+        # 翻转连锁脆弱性惩罚
+        floodgate_flip_vul_penalty = P_opponent_has_flip × (1.0 - P_survive_after_flip) × 2.5
+        # 示例：DEF=200 → flip_vul_factor=0.87, P_survive=0.13
+        # floodgate_flip_vul_penalty = 0.25 × 0.87 × 2.5 = 0.544
+        VUL = max(0, VUL - floodgate_flip_vul_penalty)
+```
+
+此惩罚**叠加**在已有的 stat_vul_penalty（ATK/DEF 战力脆弱性）之上，因为两个风险维度是独立的：
+- stat_vul_penalty 建模"被直接攻击战斗破坏"的风险
+- floodgate_flip_vul_penalty 建模"被翻转→失效→因低 DEF 被战破"的连锁风险
+
+两个维度叠加时应用复合折扣 ×0.85（防止过度惩罚）：
+`total_vul_reduction = stat_vul_penalty + floodgate_flip_vul_penalty × 0.85`
+
 ```
 total_threat = 0
 for each O_j in O where O_j 具有去除/无效效果:
@@ -6625,6 +6676,8 @@ def score_card(C, deck_D, opponent_deck_O=None):
         → LOCK_SS_FROM_EXTRA
 中文: 不能从墓地特殊召唤
         → LOCK_SS_FROM_GY
+中文: 不能从卡组把卡送去墓地
+        → LOCK_DECK_TO_GY (P31新增·GAP-1)
 中文: 不能把怪兽特殊召唤
         → LOCK_NO_SS_AT_ALL（自肃型封锁，已归入 §4.3 自肃体系）
 
