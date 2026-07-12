@@ -1,12 +1,19 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P42)**：以灵魂鸟-巫鹤全维度覆盖分析驱动 + OCG规则书合规审计驱动的系统性修复——
+> **最新更新 (P43)**：以灵魂鸟-巫鹤二次覆盖验证驱动的闭环修复——
+> GAP修复 (2项)：TRIGGER_SOURCE_SCOPE触发源约束类型新增——按触发源怪兽的能力标签/种族/属性过滤触发事件（§2.4.2·GAP-1）、Spirit怪兽ISD循环出场成本折扣×0.80（§4.1.1·GAP-2）
+> DIV修复 (1项)：self_excluded在触发层面的语义澄清——区分触发源排除与原子目标排除的附着位置与乘数差异（§2.4.2·§3.1·DIV-1）
+> 澄清 (1项)：CompoundTrigger survival_VUL联动与timing_window_multiplier交互规则显式化（§2.4.1·ISSUE-1）
+>
+> **上版更新 (P42)**：以灵魂鸟-巫鹤全维度覆盖分析驱动 + OCG规则书合规审计驱动的系统性修复——
 > GAP修复 (5项)：CompoundTrigger"自身召唤·反转+结束阶段"复合模式映射补全（§2.4.1）、"不能特殊召唤"前导剥离规则扩展（§2.6）、SELF_IN_MONSTER_ZONE TriggerConstraint新增（§2.4.2）、SELF_EXCLUDED scope通用排除修饰器（§3.1）、Spirit回手物理频率约束自动修正（§2.5·Spirit专属）
 > DIV修复 (2项)：Spirit机制性回手语境豁免折扣（§3.4.1）、低ATK自发离场怪兽VUL wait_strategy反向修正（§6.3）
 > CR修复 (2项·合规审计)：spell_speed白名单系统性错误修正——怪兽诱发效果恢复为SS1默认（§2.3.1·CR-1）、之际timing_word双重惩罚修正→×1.0（§3.3·CR-2）
 > 基础设施 (1项)：Card对象cannot_be_special_summoned标记位（§2.2·§9.4）
 >
 > **上版更新 (P41)**：以灵魂鸟神-彦孔雀全维度覆盖分析驱动的11项系统性缺口修复——效果文本推断is_spirit规则（P41-2·ABILITY scope补全·§2.2）、"选...回到手卡"非取对象BOUNCE判定修复（P41-3·§3.2.1 F）、SELF_RETURN_TO_HAND原子类型负收益建模（P41-4·§3.2.1新增）、仪式ISD双通道解放资源路径（P41-5·墓地除外替代·§4.1.1）、VUL自发离场时间脆弱性（P41-6·§6.3）、"最多N"上下界天花板评分机制（P41-7·§3.2.1 C/F）、RIDER_IGNORE_SUMMON_COND冗余检测（P41-8·§3.2.1）、CompoundTrigger存活概率与VUL联动（P41-9·§2.4.1）、Token→仪式解放闭环SYN/TO建模（P41-10·§5.5）、仪式召唤出场前干扰窗口DB建模（P41-11·§6.1）、能力标签矛盾检测规则扩展（P41-12·§5.6）。
+> 新增导航锚点（P43）：§2.4.2 TRIGGER_SOURCE_SCOPE（P43-GAP-1）、§2.4.2 trigger_source_self_excluded（P43-DIV-1）、§3.1 self_excluded触发vs原子层面（P43-DIV-1）、§4.1.1 Spirit怪兽ISD折扣（P43-GAP-2）、§2.4.1 CompoundTrigger timing_window交互（P43-ISSUE-1）
+>
 > 新增导航锚点（P41）：§2.2 效果文本is_spirit推断（P41-2）、§3.2.1 F 非取对象选回判定（P41-3）、§3.2.1 SELF_RETURN_TO_HAND（P41-4）、§4.1.1 仪式双通道解放（P41-5）、§6.3 自发离场脆弱性（P41-6）、§3.2.1 上下界评分（P41-7）、§3.2.1 IGNORE_SUMMON_COND冗余检测（P41-8）、§2.4.1 survival_VUL联动（P41-9）、§5.5 Token仪式闭环（P41-10）、§6.1 仪式出场前干扰（P41-11）、§5.6 能力标签矛盾扩展（P41-12）
 > 注：原覆盖分析中识别的"setcode=0导致字段失效"不是框架缺口——框架设计原则规定字段只从setcode查，查不到即无字段。灵魂鸟系列setcode全为0是数据库数据问题，不应在框架内做启发式推断。
 >
@@ -520,6 +527,27 @@ self_event_compound_patterns = [
   - ON_MAIN_PHASE: 0.95
 - 复合触发概率 = min(primary_prob, secondary_survival_prob)（取瓶颈）
 
+**P43新增·ISSUE-1澄清：CompoundTrigger复合概率在ICP中与timing_window_multiplier的交互规则**：
+CompoundTrigger的复合概率**直接作为**timing_window_multiplier的值代入ICP公式，而非作为独立因子与timing_window_multiplier再相乘。具体规则：
+```
+# CompoundTrigger的timing_window = primary_prob × secondary_survival_prob
+# 此值直接填入Effect的timing_window_multiplier字段，替代该Effect在§3.3中的标准窗口值
+compound_timing_window = min(primary_trigger_prob, secondary_survival_prob)
+# 注意：使用min而非乘积，因为两个条件中较难满足的那个是瓶颈
+# primary=1.0（自身召唤必然发生），secondary=0.553（存活到结束阶段概率）→ compound=0.553
+
+# 此compound_timing_window在ICP公式中替代标准timing_window_multiplier：
+ICP_contribution = base_value × quality × source_location × speed × compound_timing_window × timing_word × frequency × is_mandatory
+# 不再额外乘以timing_window_multiplier（compound值已是最终窗口值）
+```
+此澄清防止将CompoundTrigger的复合概率与§3.3的时机窗口乘数重复相乘导致双重折扣。示例（灵魂鸟-巫鹤效果②，Spirit回手）：
+- primary=ON_SELF_SUMMONED_OR_FLIPPED, timing=1.0（自身召唤事件确定发生）
+- secondary=ON_END_PHASE, survival=0.70（默认）× (VUL/10.0) ≈ 0.70 × 0.79 = 0.553
+- compound_timing_window = min(1.0, 0.553) = 0.553
+- 此0.553直接作为Effect②的timing_window_multiplier代入ICP
+- Effect②净ICP = -2.5(base) × 0.553(timing) × 1.0(freq) × 1.0(mandatory) = -1.383 + Spirit豁免(+1.25) = -0.133
+- 若错误地再×§3.3的ON_END_PHASE窗口(0.75)→会变成-2.5×0.553×0.75= -1.037，造成重复折扣
+
 **P41-9新增·secondary_survival_prob 与 VUL 联动**：
 
 旧版 secondary_survival_prob 使用固定值（如ON_END_PHASE固定0.70），未考虑C的自身脆弱性差异。修复规则：secondary_survival_prob 与C的VUL维度联动——C越脆弱（VUL越低），存活到secondary阶段的概率越低：
@@ -688,6 +716,8 @@ TriggerConstraint {
     constraint_type: Enum       # 约束类型
     scope: ScopeCondition       # 约束的筛选条件（如 SUMMON_TYPE:"SPECIAL_SUMMONED"）
     relation: Enum              # 约束与触发条件的关系：AND（同时满足）/ IF（条件满足时才检查触发）
+    # P43新增·DIV-1修复：触发源层面的自身排除标记
+    trigger_source_self_excluded: bool  # 触发源中是否排除了C自身。如"这张卡以外的灵魂怪兽召唤·特殊召唤成功的场合"中的"这张卡以外的"修饰的是触发源（被召唤的怪兽），而非原子目标。与§3.1 ScopeCondition.self_excluded的区别：(1) ScopeCondition.self_excluded附着在原子目标的scope上，影响原子效果的quality_multiplier(×0.92)；(2) trigger_source_self_excluded附着在触发约束上，影响timing_window_multiplier(×0.92)。两者语义相同（排除自身）但作用于不同的计分维度。当条件子句中"这张卡以外的"出现在触发源主语之前（如"这张卡以外的灵魂怪兽"+"召唤"）→设置trigger_source_self_excluded=True；当出现在原子目标scope之前（如"选这张卡以外的1只怪兽"）→设置ScopeCondition.self_excluded=True。两者可同时存在但作用于不同层面。默认False
 }
 
 SummonMaterialCondition {
@@ -728,6 +758,7 @@ SummonMaterialCondition {
 | EXCLUDES_SELF_AS_PARTICIPANT | "这张卡以外的自己怪兽"（P30新增·GAP-5） | **排除自身参战约束**：战斗触发或效果适用的前导条件——自身（C）不能是战斗的参战方，必须由其他怪兽进入战斗。此约束在卡自身 ATK 极低（如本卡 ATK=0）时几乎总是满足（玩家不会让 ATK=0 的卡主动攻击），但在特定情况下有意义：(1) 若 C 有 PASSIVE ATK 增益（出场后 ATK ≠ 0 → C 变成潜在参战方），则此约束排除了 C 攻击或被攻击触发效果的路径；(2) 若 C 被对手效果强制攻击，此约束使效果不触发。timing_window_multiplier 额外 ×0.92（自身偶尔会参战，约8%概率）。提取正则：`这张卡以外的(自己)?怪兽` / `这张卡以外的己方怪兽`。此约束常与 SELF_MONSTER_IN_BATTLE 同时出现（如"这张卡以外的自己怪兽进行战斗的伤害步骤开始时"→ SELF_MONSTER_IN_BATTLE + EXCLUDES_SELF_AS_PARTICIPANT），复合折扣 = 0.90 × 0.92 × 0.90（组合折中）= 0.745。提取规则：在条件子句解析（§2.4.2 提取规则）中，检测"这张卡以外"→ EXCLUDES_SELF；检测"自己怪兽"+"战斗"→ SELF_MONSTER_IN_BATTLE。两者均为战斗相关 TriggerConstraint，relation=AND（必须同时满足） |
 | **SELF_IN_MONSTER_ZONE** | "这张卡在怪兽区域存在"（P42新增·GAP-3） | **自身在怪兽区域作为发动条件**：该效果发动的前提是此卡自身已在怪兽区域存在（而非魔陷区、手卡、墓地等）。这是对效果发动时自身位置的约束——与此前 SELF_IN_GY（自身在墓地）和 SELF_IN_BANISH（自身在除外区）对称，但位置为怪兽区域。此约束对大多数主卡组怪兽而言"总是满足"（ISD路径已将卡放置到怪兽区，且效果①通常在该卡出场后使用），但仍需显式建模的原因：(1) 若此卡被卡的效果临时移动到魔陷区（如被当作装备卡或永续效果移动到后方），该效果不可发动；(2) 对灵摆怪兽，此约束区分"在怪兽区"和"在灵摆区"的不同发动条件；(3) 此约束意味着该效果不能在手卡/墓地从其他位置"遥控"发动。timing_window_multiplier 额外 ×0.92（绝大多数情况下满足，少量场景下例外）。提取正则：`这张卡在怪兽区域存在` / `此卡在怪兽区域存在` / `这张卡在怪兽卡区域存在`。判定规则：此约束需与 SELF_IN_GY、SELF_IN_BANISH 区分——检测文本含"怪兽区域"或"怪兽卡区域"（而非"墓地"或"除外状态"）→ SELF_IN_MONSTER_ZONE。若同时出现"这张卡在怪兽区域存在"和触发事件文本，则此约束为 relation=AND 的前置条件（必须先位置满足才能响应触发事件） |
 | **DESTROYED_BY_ARCHETYPE_EFFECT** | "被名字带有「XX」的卡的效果破坏"（P36新增·GAP修复） | **P36新增**：被特定字段卡的效果破坏的约束。trigger_condition 基础为 ON_DESTROYED / ON_EFFECT_DESTROYED，但破坏来源被进一步限定为"卡名含有指定字段的卡的效果"。此约束将触发窗口从"任意效果破坏"收窄到"仅指定字段的卡的效果破坏"，显著降低触发概率：(1) 需在己方卡组D中存在该字段且能主动破坏己方卡的效果（通常只有本家卡才具备此能力）；(2) 对方极少使用该字段的卡且恰好破坏此卡。timing_window_multiplier 额外 ×0.40（保守估计触发概率约为泛用被破坏的40%，因依赖己方有+场上同时有可被破坏的此卡+有本家破坏效果可用）。提取正则：`被名字带有「([^」]+)」的卡的效果破坏` / `被「([^」]+)」卡的效果破坏`。提取后：(1) constraint_type=DESTROYED_BY_ARCHETYPE_EFFECT；(2) scope=ScopeCondition(ARCHETYPE, 提取的字段名)；(3) relation=AND。此约束在 TI 匹配（§5.2）中作为 AND 条件检查——需要 D 中存在可主动破坏己方卡且属于指定字段的卡。若 D 中无符合条件的破坏源 → timing_window = 0（此效果在己方卡组中无法触发）。同时触发条件可能从 ON_DESTROYED 细分：若文本仅写"被效果破坏"（不含战斗）→ trigger_condition 先细分为 ON_EFFECT_DESTROYED(0.35)，再叠加此约束(×0.40)=0.14。若文本写"被战斗·效果破坏"（含双路径）→ ON_DESTROYED(0.45)×0.40=0.18。注：若 D 中存在可以主动用自身效果破坏此卡的本家卡，则 `可主动触发修正 ×1.5` 也适用 → 最终窗口=0.14×1.5=0.21 或 0.18×1.5=0.27 |
+| **TRIGGER_SOURCE_SCOPE** | "灵魂怪兽召唤·特殊召唤成功的场合" / "战士族怪兽被战斗破坏时" / "光属性怪兽特殊召唤成功时"等（P43新增·GAP-1修复） | **P43新增·触发源约束**：对触发事件源（被召唤/破坏/送墓/除外的怪兽本身）的属性进行过滤——只有当触发源怪兽满足scope条件时，触发条件才满足。此约束用于建模"当满足scope X的怪兽被召唤/破坏/送墓时触发"的语义，区别于：(1) SUMMON_TYPE_FILTER——按召唤方式过滤（同调/融合/超量等），而此约束按触发源怪兽的自有属性过滤；(2) scope体系（§3.1）——scope为原子效果的**目标**设计，而此约束过滤的是**触发事件源**。(3) OPPONENT_MONSTER_IS_SPECIAL_SUMMONED——仅按"是否特召"二元过滤，而此约束按scope条件（ABILITY/RACE/ATTRIBUTE/ARCHETYPE等）全维度过滤。scope部分支持：ABILITY（如"灵魂怪兽"→ABILITY:SPIRIT）、RACE（如"战士族怪兽"→RACE:"战士族"）、ATTRIBUTE（如"光属性怪兽"→ATTRIBUTE:"光"）、ARCHETYPE（如"字段名"怪兽→ARCHETYPE:"字段名"）、MONSTER_CARD_TYPE（如"仪式怪兽"→MONSTER_CARD_TYPE:"仪式"）以及它们的AND组合。timing_window_multiplier 额外 × scope对应的quality_multiplier（见§3.1质量乘数表——如ABILITY:SPIRIT=×0.70、单种族=×0.80、单属性=×0.80、单字段=×0.65），反映候选触发源池的收窄比例。提取正则：在触发条件子句中检测：`(\S+?)怪兽(召唤|特殊召唤|被战斗破坏|被效果破坏|被破坏|被送去墓地|被除外|回到手卡|反转){0,5}(成功)?的场合`。提取scope规则：(a) 若触发源修饰词为"灵魂"→映射为ScopeCondition(ABILITY,"SPIRIT")，quality_multiplier=×0.70；(b) 若为种族名（查种族映射表）→ScopeCondition(RACE,种族)，quality=×0.80；(c) 若为属性名→ScopeCondition(ATTRIBUTE,属性)，quality=×0.80；(d) 若为"XX族"→RACE映射；(e) 若为字段名「XX」→ScopeCondition(ARCHETYPE,字段)，quality=×0.65；(f) 若为"仪式/融合/同调/超量/链接/灵摆"等怪兽卡类型→ScopeCondition(MONSTER_CARD_TYPE,类型)，quality=对应值。若触发源修饰词中存在"这张卡以外的"（如效果①"这张卡以外的灵魂怪兽召唤·特殊召唤成功的场合"），则同时标记 self_excluded_at_trigger_source=True（另见DIV-1修复），timing_window额外×0.92。此约束在TI匹配（§5.2）中也作为AND条件——只有D中满足scope条件的怪兽产生对应事件时才算匹配。示例（灵魂鸟-巫鹤效果①）：ON_SUMMON(w=1.0) × ABILITY:SPIRIT(×0.70) × self_excluded(×0.92) × SELF_IN_MONSTER_ZONE(×0.92) = 0.59，正确反映仅灵魂怪兽召唤时的窄触发窗口 |
 
 **BATTLE_OPPONENT_ATK_RANGE 对 timing_window 的双重惩罚**：
 - 基础 timing_window（如 ON_ATTACK_DECLARED）= 0.5
@@ -744,6 +775,7 @@ SummonMaterialCondition {
 - **P30新增·GAP-5**：SELF_MONSTER_IN_BATTLE 和 EXCLUDES_SELF_AS_PARTICIPANT 使用专用乘数（分别为 ×0.90 和 ×0.92），不使用通用 0.85 惩罚。两者同时存在时复合折扣 = 0.90 × 0.92 × 0.90 = 0.745（第三个 0.90 为组合折中系数，反映两约束同时满足的额外门槛）
   - 如 ON_DAMAGE_STEP_START(0.25) + SELF_MONSTER_IN_BATTLE + EXCLUDES_SELF_AS_PARTICIPANT → adjusted = 0.25 × 0.745 × 可主动触发加成 1.5 = 0.279
 - **P42新增·GAP-3**：SELF_IN_MONSTER_ZONE 使用专用乘数 ×0.92（绝大多数情况下满足）。此约束与 SELF_IN_GY(×0.85) 和 SELF_IN_BANISH(×0.80) 的位置约束体系对称——SELF_IN_MONSTER_ZONE 最易满足（卡已出场），故折扣最小（×0.92 vs ×0.85 vs ×0.80）。若同时存在 SELF_IN_MONSTER_ZONE 和 FIELD_CONDITION（场上条件），复合折扣 = 0.92 × 0.85 × 0.90 = 0.704（第三个 0.90 为组合折中系数）
+- **P43新增·GAP-1**：TRIGGER_SOURCE_SCOPE 使用scope对应的quality_multiplier作为专用乘数（不使用通用×0.85惩罚）。不同scope类型的折扣不同：(1) ABILITY:SPIRIT→×0.70（灵魂怪兽约占总怪兽池的8~10%）；(2) 单种族RACE→×0.80（单一洲际如"战士族"约占怪兽池的15~20%）；(3) 单属性ATTRIBUTE→×0.80（单属性约占怪兽池的15~18%）；(4) 单字段ARCHETYPE→×0.65（单字段约占怪兽池的5~10%）；(5) MONSTER_CARD_TYPE（仪式/融合/同调/超量/链接/灵摆）分别对应各自比例的折扣。此约束的scope折扣已在各自的quality_multiplier中预定义（见§3.1），直接复用而非额外创建新折扣体系。若同时存在TRIGGER_SOURCE_SCOPE和SUMMON_TYPE_FILTER，复合折扣取两者乘积（如"灵魂怪兽融合召唤成功的场合"=ABILITY:SPIRIT×0.70 × FUSION比率×0.38 = 0.266）。若同时存在TRIGGER_SOURCE_SCOPE和trigger_source_self_excluded（见DIV-1修复），额外×0.92。最终复合公式：timing_window = 基础窗口 × scope_quality_multiplier × (0.92 若self_excluded) × (乘法码×若含其他约束)
 - 若约束表达了过滤条件（如 OPPONENT_MONSTER_IS_SPECIAL_SUMMONED），该过滤在 §5.2 TI 匹配时也作为 AND 条件检查，降低误匹配概率
 - 若 trigger_condition 本身未被细分（如 ON_DAMAGE_STEP），trigger_constraint 的存在能让评分更准确地反映触发频率
 
@@ -785,6 +817,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 11. （P30新增·GAP-5）若条件子句中出现"自己怪兽进行战斗"但**不含**"这张卡以外" → 仅提取 SELF_MONSTER_IN_BATTLE（己方参战约束），不提取 EXCLUDES_SELF_AS_PARTICIPANT。此时 C 自身参战也可触发效果（如效果文本为"这张卡进行战斗的伤害步骤开始时"，但此情况下 trigger_condition 已通过 ON_ATTACK_DECLARED / ON_DAMAGE_STEP 等直接覆盖，SELF_MONSTER_IN_BATTLE 仅作为额外确认）
 12. 提取的 constraint 存入 Effect.trigger_constraint
 13. （P36新增·GAP修复）若条件子句中出现"被名字带有「XX」的卡的效果破坏" / "被「XX」卡的效果破坏" → DESTROYED_BY_ARCHETYPE_EFFECT。提取「」中的字段名存入 scope=ScopeCondition(ARCHETYPE, 字段名)。此约束的 timing_window 折扣(×0.40)不影响基础触发条件判定——先确定 trigger_condition（ON_DESTROYED/ON_EFFECT_DESTROYED），再叠加此约束的折扣。检测规则：(a) 条件子句含"被"+"破坏"；(b) 含"名字带有「XX」的卡的效果"模式；(c) 「」中的名称需在 strings.conf !setname 中存在（确认是字段而非精确卡名）→ 使用 DESTROYED_BY_ARCHETYPE_EFFECT。若「」中的名称对应精确卡名（cards.cdb中存在且setcode无对应字段）→ 则这是一个更窄的"被特定卡名的卡的效果破坏"约束，应使用 FIELD_HAS_SPECIFIC_CARD 或建立新的 DESTROYED_BY_EXACT_CARD_NAME EffectConstraint（更严厉的折扣 ×0.25）。判定优先级：此规则在通用"被破坏"触发匹配之后、FIELD_HAS_SPECIFIC_CARD 之前执行
+14. （P43新增·GAP-1）若条件子句中出现触发源修饰词——触发事件的主语含有"灵魂怪兽"、"XX族怪兽"、"X属性怪兽"等对触发源怪兽属性的限定词 → TRIGGER_SOURCE_SCOPE。检测规则：(a) 条件子句含触发事件关键词（"召唤·特殊召唤成功" / "召唤成功" / "被战斗破坏" / "被效果破坏" / "被送去墓地" / "被除外" / "回到手卡"等）；(b) 事件主语（触发源怪兽）带有限定性修饰词（"灵魂"、种族名、属性名、字段名、怪兽卡类型等）；(c) 修饰词不在自身位置声明中（区分于"这张卡在怪兽区域存在"→SELF_IN_MONSTER_ZONE，"这张卡在墓地存在的状态"→SELF_IN_GY）。提取步骤：(i) 从condition_text中定位触发事件的主语部分；(ii) 检查主语中是否含ABLITY标签词（"灵魂"、"调整"、"二重"、"反转"、"卡通"、"同盟"）→ 映射为ScopeCondition(ABILITY,标签)，quality=对应值；(iii) 检查是否含种族名（查种族映射表）→ ScopeCondition(RACE,种族)，quality=×0.80；(iv) 检查是否含属性名→ ScopeCondition(ATTRIBUTE,属性)，quality=×0.80；(v) 检查是否含字段名「XX」→ ScopeCondition(ARCHETYPE,字段)，quality=×0.65；(vi) 检查是否含怪兽卡类型关键词（"仪式怪兽"等）→ ScopeCondition(MONSTER_CARD_TYPE,类型)，quality=对应值；(vii) 若主语前有"这张卡以外的"（如"这张卡以外的灵魂怪兽召唤·特殊召唤成功的场合"）→ 同时设置 trigger_source_self_excluded=True，timing_window额外×0.92（见DIV-1修复）；(viii) scope折扣取修饰词对应quality_multiplier（不使用通用×0.85惩罚）。此约束用于收窄触发事件的源候选池——如"灵魂怪兽召唤·特殊召唤成功的场合"的触发窗口 = 基础ON_SUMMON窗口(1.0) × ABILITY:SPIRIT(0.70) = 0.70（仅灵魂怪兽召唤时触发）。示例（灵魂鸟-巫鹤效果①）：ON_SUMMON(1.0) × ABILITY:SPIRIT(0.70) × self_excluded(0.92) × SELF_IN_MONSTER_ZONE(0.92) = 0.59。注意：此约束需与SUMMON_TYPE_FILTER区分——SUMMON_TYPE_FILTER过滤的是召唤方式（融合/同调等），TRIGGER_SOURCE_SCOPE过滤的是触发源怪兽的自身属性。两者可同时存在（如"灵魂怪兽融合召唤成功的场合"→SUMMON_TYPE_FILTER(FUSION) + TRIGGER_SOURCE_SCOPE(ABILITY:SPIRIT)），复合折扣取两者乘积
 
 ### 2.5 频率限制类型枚举
 
@@ -1243,6 +1276,10 @@ ScopeCondition {
     exclude_exact_name: str | None  # 排除指定卡名（如"除了「废铁金刚」以外"→ exclude_exact_name="废铁金刚"）。此修饰器并非独立的ScopeCondition type，而是附着在现有scope上的排除声明——先按正常scope条件筛选，再排除匹配该卡名的实例
     # P42新增：自身排除修饰器
     self_excluded: bool  # 排除自身（C自身）。如"这张卡以外的灵魂怪兽"→ self_excluded=True 附着在 ABILITY:SPIRIT scope上。此修饰器对scope做减法——先按scope条件匹配候选池，然后从候选池中移除C自身。与exclude_exact_name的区别：exclude_exact_name按精确卡名排除指定卡，self_excluded按"自身"排除当前卡（通用语义，不限卡名）。提取正则：`这张卡以外的` / `此卡以外的`（在scope文本中检测"这张卡以外"前缀，检测到则标记 self_excluded=True）。在quality_multiplier中，self_excluded对scope施加微折扣（×0.92，排除1个候选项的影响）。此修饰器是整个游戏王文本中最高频的排除模式之一，缺失会导致TI/TO匹配中C自身被误计入候选触发源/触发目标
+    # P43新增·DIV-1修复：触发源层面 vs 原子目标层面的排除澄清
+    # self_excluded在此作用于原子目标的scope。当"这张卡以外的"修饰触发源（如"这张卡以外的灵魂怪兽召唤·特殊召唤成功的场合"）时，self_excluded在原子scope层面不适用（DRAW_PURE无scope），而是在触发约束层面通过TriggerConstraint.trigger_source_self_excluded应用。
+    # 区分规则：(1) "这张卡以外的" + scope条件 + 触发事件动词（召唤/破坏/送墓等）→ 修饰触发源→trigger_source_self_excluded=True（§2.4.2）；(2) "这张卡以外的" + scope条件 + 原子操作动词（选/破坏/除外/回到手卡等）→ 修饰原子目标→ScopeCondition.self_excluded=True（§3.1）。
+    # 数值影响：trigger_source_self_excluded → timing_window ×0.92；ScopeCondition.self_excluded → quality_multiplier ×0.92。语义等价但附着位置不同——代码实现时需根据修饰位置分别设置对应字段
 }
 
 AtomEffect {
@@ -4541,6 +4578,9 @@ def tribute_accessibility_dual_channel(C, D, ritual_spell):
 
 **FLIP 怪兽 ISD 修正（P26新增·I3修复）**：
 若 C.is_flip == True → ISD = ISD × 0.75（盖放+等待翻开的时间成本和战术脆弱性）。FLIP 怪兽的实际可出性比同级普通怪兽更低，因为：(1) 必须里侧守备表示通常召唤/盖放（消耗通召权），不能表侧攻击表示出场利用效果；(2) 盖放的当前回合不能发动效果，必须等到下回合（或被对方攻击翻开）；(3) 盖放期间可能被对方直接攻击翻开并战斗破坏（DEF 在现环境偏低增加了此风险）；(4) 被效果翻开需要依赖对方或己方的特殊卡片手段。此修正对 is_flip=True 的所有怪兽自动应用（含主卡组和额外卡组中的 FLIP 怪兽）。若 C 另有 IGNITION_FROM_HAND 或 SS_SELF 等可绕过盖放的出场方式 → 仅对通常召唤路径的 ISD 应用修正（自身特召路径的 ISD=max(10.0,...) 不受影响），最终 ISD = max(tribute_isd × 0.75, ss_self_isd)。
+
+**Spirit 怪兽 ISD 修正（P43新增·GAP-2修复）**：
+若 C.is_spirit == True 或 C.inferred_spirit == True → ISD = ISD × 0.80（Spirit怪兽循环出场成本折扣）。Spirit怪兽的实际可出性比同级普通怪兽更低，因为：(1) Spirit怪兽在结束阶段必然回手，每次出场仅持续1回合；(2) 下回合需重新消耗通召权才能再次出场——3回合内占用3次通召权；(3) 若通召权被其他怪兽占用，Spirit怪兽只能留手等待下一回合；(4) 对手可在Spirit怪兽回手前将其破坏/除外，使其连1回合的价值都无法兑现（虽然这不影响"能不能出场"，但影响"出场后能否有效"——ISD衡量的是出场难度与有效出场预期的复合）。此修正比FLIP（×0.75）略宽松，因为：(a) Spirit怪兽可表侧攻击表示出场立即利用效果，无需等待（不像FLIP需盖放1回合）；(b) 回手后Spirit在手卡中是安全的（不消耗资源，不像FLIP盖放后被破坏是永久损失）；(c) Spirit的"循环使用"在长远来看是一种资源复用能力（每回合可重新出场利用效果），而FLIP一旦翻开就失去反转能力（除非被重新盖放）。但Spirit的通召权持续消耗使"长期可出性"仍低于普通怪兽。此修正对is_spirit=True或inferred_spirit=True的所有怪兽自动应用（含仪式灵魂怪兽如"灵魂鸟神-彦孔雀"——仪式怪兽ISD中此折扣应用在仪式ISD路径上）。若C另有IGNITION_FROM_HAND或SS_SELF等可绕过通召的出场方式 → 仅对通常召唤路径的ISD应用修正（自身特召路径的ISD不受影响），最终ISD = max(tribute_isd × 0.80, ss_self_isd)。注：此折扣与FLIP折扣互斥——同时满足FLIP和Spirit的卡极为罕见（目前无此类卡），若存在则取更严厉的折扣（min(0.75, 0.80)=0.75）
 
 **P36新增·GAP修复：出场即自毁型怪兽 ISD 折扣**：
 若 C 有 ON_SUMMON / ON_NORMAL_SUMMON 触发效果且效果原子含 DESTROY+OWN（即通常召唤成功时自身破坏），则 C 出场后立即离场，其在场的"可用性"为 0。ISD 计算的"卡出场后留在场上产生价值"的前提已不成立——此卡真正的"有效出场"需要通过效果②（在墓地触发的回收效果）来兑现。对满足此条件的怪兽：
