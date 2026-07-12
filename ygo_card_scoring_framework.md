@@ -1,6 +1,12 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P24)**：CONDITIONAL_SS_FROM_HAND 扩展正则覆盖无"在手卡存在"模式（G10·P4扩展）、
+> **最新更新 (P25)**：SS_SELF_FROM_BANISH 原子类型新增（GAP-4）、代破正则扩展含来源位置（GAP-1）、
+> 代破 source_locations 字段与手牌惊喜溢价（GAP-2/ISSUE-1/ISSUE-5）、代破 scope 联动解析（GAP-3/ISSUE-2）、
+> ON_BANISHED 子类型拆分 FROM_HAND/FROM_GY/FROM_HAND_GY/FROM_FIELD/FROM_DECK（GAP-5）、
+> 自设置链条代破→除外触发检测（ISSUE-4）、ISD 多步出场路径建模（ISSUE-3）、
+> LEVEL_CHANGE 同调等级对齐 SYN 协同（ISSUE-6）、代破 scope 保护范围解析联动
+>
+> **上版更新 (P24)**：CONDITIONAL_SS_FROM_HAND 扩展正则覆盖无"在手卡存在"模式（G10·P4扩展）、
 > TRIBUTE_SUBSTITUTE_DOUBLE 原子类型与 USE_FACILITATION 触发条件（G11·M1·M2）、
 > named_references 字段名/卡名消歧机制（G12·M3）、SS_SELF 隐式频率折扣（G13·P7）、
 > tribute_ease 正则扩展捕获"作为N只解放"模式（G14·P9）、
@@ -191,7 +197,7 @@ Effect {
    - "在自己或对方回合才能发动"
 
 2. **白名单**（以下触发条件 → 自动 spell_speed=2）：
-   `ON_DESTROYED`, `ON_SENT_TO_GY`, `ON_BANISHED`, `ON_TARGETED`, `ON_LEAVE_FIELD`,
+   `ON_DESTROYED`, `ON_SENT_TO_GY`, `ON_BANISHED`, `ON_BANISHED_FROM_HAND`, `ON_BANISHED_FROM_GY`, `ON_BANISHED_FROM_HAND_GY`, `ON_BANISHED_FROM_FIELD`, `ON_BANISHED_FROM_DECK`, `ON_TARGETED`, `ON_LEAVE_FIELD`,
    `ON_DISCARD`, `ON_TRIBUTED`, `ON_USED_AS_MATERIAL`, `ON_RETURNED_TO_HAND`, `ON_RETURNED_TO_DECK`,
    `ON_DETACHED_AS_XYZ_MATERIAL`, `ON_ATTACHED_AS_XYZ_MATERIAL`,
    `ON_OTHER_CARD_ACTIVATE`, `ON_DRAW`, `ON_DAMAGE_STEP`, `ON_DAMAGE_STEP_START`, `ON_DAMAGE_STEP_CALC`, `ON_DAMAGE_STEP_AFTER`, `ON_DAMAGE_STEP_END`, `ON_BATTLE_DAMAGE`, `ON_ATTACK_DECLARED`,
@@ -247,7 +253,13 @@ Effect {
 | ON_DESTROYED_BY_OPPONENT_EFFECT | "被对方的效果破坏时/场合" | 仅对方效果破坏 |
 | ON_DESTROYED_BY_OPPONENT_BATTLE | "被对方战斗破坏时/场合" | 仅对方战斗破坏 |
 | ON_LEFT_FIELD_BY_OPPONENT | "因对方从场上离开时/场合" | 因对方行为离场 |
-| ON_BANISHED | "被除外时/场合" | |
+| ON_BANISHED | "被除外时/场合" | **P25修复·GAP-5**：新增 sub_type 拆分以区分"从何处除外"的触发约束。默认 spell_speed=2（白名单自动推演）。sub_type 枚举： |
+| ON_BANISHED_FROM_HAND | "从手卡被除外时/场合" | 仅当卡从手卡被除外时触发（如对方发动"墓穴的指名者"、自身作为代破代价从手卡除外等）。spell_speed=2。timing_window_multiplier = 0.22（手卡除外事件较场上除外更罕见）。强制 spell_speed=2 后不适用白名单再推演（已在 ON_BANISHED 层级处理）。提取正则：`从手卡除外的场合` / `从手卡被除外的场合` |
+| ON_BANISHED_FROM_GY | "从墓地除外的场合" | 仅当卡从墓地除外的场合触发。spell_speed=2。timing_window_multiplier = 0.28（墓地除外比手卡除外略常见，因 D.D.乌鸦类手坑在环境中的使用频率）。提取正则：`从墓地除外的场合` / `从墓地·手卡除外的场合`（复合来源详见下一行） |
+| ON_BANISHED_FROM_HAND_GY | "从手卡·墓地除外的场合" | 复合来源除外触发。spell_speed=2。timing_window_multiplier = 0.25（手卡+墓地复合来源，取两者概率加权：0.4×0.22 + 0.6×0.28 = 0.256）。提取正则：`从手卡·墓地除外的场合` / `从手卡·墓地(被)?除外的场合` |
+| ON_BANISHED_FROM_FIELD | "从场上除外的场合" | 仅当卡从场上除外的场合触发。spell_speed=2。timing_window_multiplier = 0.35（场上除外最常见，因"大逮捕"类、墓穴类、除外系去除等）。提取正则：`从场上除外的场合` / `从自己场上除外的场合` |
+| ON_BANISHED_FROM_DECK | "从卡组除外的场合" | 极罕见触发条件（如被"强欲而贪欲之壶"里侧除外）。spell_speed=2。timing_window_multiplier = 0.10（极窄窗口）。提取正则：`从卡组除外的场合` / `从卡组(被)?里侧除外的场合` |
+| ON_BANISHED | "被除外时/场合"（无来源限定） | 默认泛用匹配，覆盖所有除外事件。spell_speed=2。timing_window_multiplier = 0.30（泛用除外触发）。若文本含"从手卡·墓地除外的场合"等来源限定 → 自动匹配更具体的 sub_type；若无来源限定 → 使用泛用 ON_BANISHED。判定优先级：来源限定模式 > 泛用 ON_BANISHED 模式 |
 | ON_RETURNED_TO_HAND | "回到手卡时/场合" | |
 | ON_RETURNED_TO_DECK | "回到卡组时/场合" | |
 | ON_TRIBUTED | "被解放时/场合" | |
@@ -541,7 +553,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 
 | 枚举值 | 中文文本模式 | 说明 |
 |--------|-------------|------|
-| NO_RESTRICTION | 无限制文本 | 可无限次使用（受其他约束）。**P24修复·G13**：对包含 SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY 原子的怪兽效果，若文本中无任何频率限制声明（即匹配到 NO_RESTRICTION），则这些 SS_SELF 原子的 frequency_multiplier 自动降级为 1.5（SOFT_OPT 等效），而非默认的 2.0。理由：现代游戏王中几乎所有"从手卡自身特召"的效果都有 Hard OPT 或 Soft OPT，"完全无限制从手卡特召"在现代卡中极为罕见（仅存在于极少数早期旧卡）。此默认折扣仅适用于怪兽卡的 SS_SELF 类原子（魔陷天然 ONE_TIME_USE 不受影响）。若 OCG 裁定确认该卡确实无频率限制（需外部数据，非文本推断），可手动覆盖为 2.0 |
+| NO_RESTRICTION | 无限制文本 | 可无限次使用（受其他约束）。**P24修复·G13**：对包含 SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY / SS_SELF_FROM_BANISH 原子的怪兽效果，若文本中无任何频率限制声明（即匹配到 NO_RESTRICTION），则这些 SS_SELF 原子的 frequency_multiplier 自动降级为 1.5（SOFT_OPT 等效），而非默认的 2.0。理由：现代游戏王中几乎所有"从手卡自身特召"的效果都有 Hard OPT 或 Soft OPT，"完全无限制从手卡特召"在现代卡中极为罕见（仅存在于极少数早期旧卡）。此默认折扣仅适用于怪兽卡的 SS_SELF 类原子（魔陷天然 ONE_TIME_USE 不受影响）。若 OCG 裁定确认该卡确实无频率限制（需外部数据，非文本推断），可手动覆盖为 2.0 |
 | ONE_TIME_USE | 天然一次性（魔法/陷阱卡发动后送墓） | 仅一次性使用，不可循环 |
 | HARD_OPT_CARDNAME | "这个卡名的效果1回合只能使用1次" | 全卡 Hard OPT |
 | HARD_OPT_CARDNAME_VARIANT_LAUNCH | "「XX」在1回合只能发动1张" | 卡名级发动次数限制（与HARD_OPT_CARDNAME同效，frequency_multiplier=1.0） |
@@ -1222,6 +1234,7 @@ def marginal_factor(N, target_location):
 | SS_SELF_FROM_HAND | 0.8 | 自身从手卡特召（不占通召） |
 | SS_SELF_FROM_GY | 1.5 | 自身从墓地特召 |
 | SS_SELF_FROM_HAND_GY | 1.5 | 自身从手卡或墓地特召（取最优区域，即 GY 价值 1.5） |
+| SS_SELF_FROM_BANISH | 1.8 | 自身从除外区特召。**P25新增·GAP-4修复**：除外区是比墓地更"远"的资源区——卡被除外后通常更难回收，从除外区自行返回场上的能力价值更高。base_value = 1.8（介于 SS_SELF_FROM_GY 1.5 和 SS_FROM_BANISH 通用回收 1.8 之间，但自身回收比他人回收更具自足性，取等同值）。若此特召同时从手卡·墓地除外触发（如"这张卡从手卡·墓地除外的场合才能发动。这张卡守备表示特殊召唤"），则额外判定为 ON_BANISHED_FROM_HAND_GY 触发条件，且 ISD 可使用多步路径（见 §4.1.1 ISD 多步出场路径） |
 | SS_SELF_FROM_PENDULUM_ZONE | 1.1 | 自身从灵摆区特召到怪兽区。价值介于 SS_SELF_FROM_HAND(0.8) 和 SS_SELF_FROM_GY(1.5) 之间：前提是此卡已被放置到灵摆区（消耗一次灵摆放置机会），但召唤出的怪兽本身不消耗通召权 |
 | SS_TOKEN | 1.3 | 生成衍生物 |
 
@@ -1754,23 +1767,51 @@ lock_score = Σ(lock_atom.value × scope_modifier × duration_modifier × freque
 (可以|能)(把|将)这张卡(\d+)个超量素材取除(作为代替|代替)  → DESTROY_SUBSTITUTE_DETACH
 (可以|能)作为代替(把|将)这张卡(\d+)个超量素材取除         → DESTROY_SUBSTITUTE_DETACH
 (可以|能)(作为代替|代替)(把|将)这张卡送去墓地              → DESTROY_SUBSTITUTE_SEND_SELF
-(可以|能)(作为代替|代替)(把|将)这张卡除外                  → DESTROY_SUBSTITUTE_BANISH_SELF
+(可以|能)(作为代替|代替)(把|将)(手卡·墓地|手卡|墓地|场上|自己场上)的这张卡除外 → DESTROY_SUBSTITUTE_BANISH_SELF（**P25修复·GAP-1**：扩展正则以容纳来源位置描述。提取 source_locations 从匹配组："手卡·墓地"→{HAND, GY}；"手卡"→{HAND}；"墓地"→{GY}；"场上"/"自己场上"→{FIELD}；无位置描述→{FIELD}（默认场上的卡被破坏时代破））
+(可以|能)(作为代替|代替)(把|将)这张卡除外                  → DESTROY_SUBSTITUTE_BANISH_SELF（无位置描述的兼容旧格式，source_locations 默认={FIELD}）
 (可以|能)(作为代替|代替)(把|将)(自己场上)的?.*破坏          → DESTROY_SUBSTITUTE_DESTROY_OTHER
 ```
+
+**代破的 source_locations 建模（P25新增·GAP-2修复）**：
+代破原子新增 `source_locations: Set[Enum]` 字段，记录代破动作的发生来源（而非代破的保护范围——保护范围由 scope 控制）：
+- `source_locations = {FIELD}`：代破从场上执行（如自身送墓、取除素材、破坏场上其他卡）。默认值
+- `source_locations = {HAND}`：代破从手卡执行（如"把手卡的这张卡除外作为代替"）。手卡代破具有信息不对称优势——对手不知道此卡在手中有代破能力
+- `source_locations = {GY}`：代破从墓地执行（如"把墓地的这张卡除外作为代替"）
+- `source_locations = {HAND, GY}`：复合来源（如"把手卡·墓地的这张卡除外作为代替"）
+
+代破的 source_locations 对价值的影响（**P25新增·ISSUE-1/ISSUE-5修复**）：
+```
+source_location_multiplier_destroy_sub = 1.0  # 默认基准（场上代破）
+if source_locations == {HAND}: multiplier = 1.30  # 手牌代破惊喜溢价（对手不可见，信息不对称）
+if source_locations == {GY}: multiplier = 0.90     # 墓地代破略微打折（对手看不到但无需保持存活）
+if source_locations == {HAND, GY}: multiplier = 0.4×1.30 + 0.6×0.90 = 1.06  # 复合来源概率加权
+if source_locations == {FIELD}: multiplier = 1.0   # 场上代破（默认，最标准）
+```
+理由：手卡代破在对手不知情时突然发动，具有"惊喜性"——对手计算斩杀线时无法预判此代破，这在实际对战中是实质优势。手卡代破比场上/墓地代破更难被对手提前规划应对。
+
+**代破的 scope 提取联动（P25新增·GAP-3/ISSUE-2修复）**：
+代破正则匹配后，需进一步解析保护范围的限定条件并映射为 scopes_groups：
+1. 默认 scope = SELF_ONLY（保护自身）
+2. 若文本含"自己场上的怪兽"且无其他限定 → scope = SELF_AND_OWN_MONSTERS（保护自己场上全部怪兽）
+3. 若文本含"自己场上的[种族/属性/卡种]怪兽"（如"自己场上的不死族怪兽"）→ scope 映射为 `ScopeGroup([ScopeCondition(RACE, "不死族"), ScopeCondition(CONTROL, "OWN")])`
+4. 若文本含"[字段X]怪兽" → scope 映射为 `ScopeGroup([ScopeCondition(ARCHETYPE, "字段X"), ScopeCondition(CONTROL, "OWN")])`
+5. 复合条件（如种族+控制权）→ 使用 ScopeGroup 的 AND 语义（所有条件必须同时满足）
 
 代破效果的关键属性：
 - `spell_speed = 0`（不进入连锁）——**强制覆盖** ON_DESTROYED 的白名单推演
 - `frequency_restriction = RESOURCE_BOUNDED`：可用次数 = floor(素材数/每次消耗)。默认 max_uses = 2
 - `frequency_multiplier = 1.0 + 0.3 × (max_uses - 1)`（2次→×1.3，上限×2.0）
 - `timing_window = 1.0`（自动适用，无需触发窗口）
-- `scope` 默认 = SELF_ONLY（若文本含"自己场上的怪兽"则 scope=SELF_AND_OWN_MONSTERS）
+- `scope` 默认 = SELF_ONLY。**P25增强·GAP-3修复**：代破提取后联动 scopes 解析——若文本含"自己场上的[种族]怪兽"（如"自己场上的不死族怪兽被战斗·效果破坏的场合"），则 scope 映射为 `ScopeGroup([ScopeCondition(RACE, "种族名"), ScopeCondition(CONTROL, "OWN")])`；若含"自己场上的[字段]怪兽"则映射为 `ScopeGroup([ScopeCondition(ARCHETYPE, "字段名"), ScopeCondition(CONTROL, "OWN")])`；若仅含"自己场上的怪兽"（无种族/字段限定）则 scope=SELF_AND_OWN_MONSTERS。保护范围的窄化使代破的实际贡献应做折扣：种族限定 scope → quality_multiplier ×0.4（仅部分己方怪兽受益）；字段限定 → ×0.35（更窄）；SELF_ONLY → ×1.0；SELF_AND_OWN_MONSTERS → ×0.7（宽但需场上还有己方怪兽）
+- `source_locations: Set[Enum]`（**P25新增**）：记录代破动作的来源位置，影响代破价值乘数（见下方 `source_location_multiplier_destroy_sub`）
 
 代破的适用场景：默认覆盖战斗破坏+效果破坏（除非文本明确指定仅某一类）。
 
-**代破效果的 ICP 聚合**：
+**代破效果的 ICP 聚合（P25增强·ISSUE-1/ISSUE-5修复）**：
 ```
-destroy_substitute_score = Σ(dest_sub_atom.value × max_uses_ratio × frequency_multiplier × 0.15)
+destroy_substitute_score = Σ(dest_sub_atom.value × source_location_multiplier_destroy_sub × max_uses_ratio × frequency_multiplier × 0.15)
 ```
+- `source_location_multiplier_destroy_sub`：代破来源位置乘数（见上方 source_locations 建模）。手卡代破 ×1.30（惊喜溢价），墓地代破 ×0.90，场上代破 ×1.0，复合来源取概率加权
 - `max_uses_ratio = min(max_uses, 3) / 3`
 - `0.15` 为代破专用缩放系数（介于 PROTECTION 0.1 和 LOCK 0.6 之间）
 - PASSIVE 类型的代破效果使用此独立路径，不适用 speed_multiplier 和 timing_window_multiplier
@@ -2566,6 +2607,12 @@ group_quality = min(各scope类型乘数) × 复合惩罚因子
 | 对手发动陷阱卡时（ON_OTHER_CARD_ACTIVATE + TRAP_ONLY） | 0.28 | 对方回合中仅陷阱卡发动。= 0.40 × 0.70 |
 | 对手发动怪兽效果时（ON_OTHER_CARD_ACTIVATE + MONSTER_EFFECT_ONLY） | 0.34 | 对方回合中仅怪兽效果发动。= 0.40 × 0.85 |
 | 连锁X以上 | 0.7 - 0.1 × (X-2) | |
+| 除外触发（ON_BANISHED，泛用无来源限定） | 0.30 | **P25新增·GAP-5**：任意区域被除外时的泛用窗口。被动的离场类事件，由对手的除外系去除或自身的除外代价触发 |
+| 从手卡除外（ON_BANISHED_FROM_HAND） | 0.22 | 手卡除外事件较场上除外更罕见（常见场景："墓穴的指名者"、自身代破从手卡除外） |
+| 从墓地除外（ON_BANISHED_FROM_GY） | 0.28 | 墓地除外比手卡除外略常见（常见场景：D.D.乌鸦、"屋敷童"等手坑） |
+| 从手卡·墓地除外（ON_BANISHED_FROM_HAND_GY） | 0.25 | 复合来源，取两者概率加权（0.4×0.22 + 0.6×0.28 = 0.256 → 取0.25） |
+| 从场上除外（ON_BANISHED_FROM_FIELD） | 0.35 | 场上除外最常见（常见场景：除外系去除如"大逮捕"、"无限泡影"等） |
+| 从卡组除外（ON_BANISHED_FROM_DECK） | 0.10 | 极窄窗口（常见场景："强欲而贪欲之壶"里侧除外，但里侧除外通常不触发效果） |
 
 **可主动触发修正（Proactive Trigger Bonus）**：
 若效果虽处于窄窗口（如 ON_DAMAGE_STEP 仅 0.2），但触发条件可由玩家主动操作触发（如"进行战斗时"= 玩家可选择攻击哪个怪兽；"特殊召唤成功时"= 玩家可主动特召），则 timing_window_multiplier 额外 × 1.5（上限不超过 1.0）。判定规则：
@@ -2608,9 +2655,11 @@ ICP = clamp(5
 )
 ```
 
-**self_enabling_chain_bonus（隐式自设置链条·P23新增·P5）**：
+**self_enabling_chain_bonus（隐式自设置链条·P23新增·P5·P25增强·ISSUE-4修复）**：
 
-当卡的一个效果的 cost 隐式地为另一个效果的触发创造了前提条件时，该卡具有"自足性"——不依赖外部卡即可完成整个流程。这在 ICP 中应获得正向奖励：
+当卡的一个效果的 cost 隐式地为另一个效果的触发创造了前提条件时，该卡具有"自足性"——不依赖外部卡即可完成整个流程。这在 ICP 中应获得正向奖励。
+
+**P25增强**：新增代破→除外触发路径检测。若 C 有 DESTROY_SUBSTITUTE_BANISH_SELF 原子（代破将自身除外），且另有效果以 ON_BANISHED（或 ON_BANISHED_FROM_*）为触发条件，则代破的代价（除外自身）恰好成为另一效果的触发前提——形成自设置链条：
 
 ```
 self_enabling_chain_bonus = 0
@@ -2628,12 +2677,25 @@ for each pair (eff_i, eff_j) in parsed_C.effects where i != j:
             if eff_j.trigger_constraint == SELF_IN_BANISH:
                 self_enabling_chain_bonus += 0.25
 
+    # === P25新增·ISSUE-4：代破→除外触发路径 ===
+    # 若 eff_i 包含 DESTROY_SUBSTITUTE_BANISH_SELF 原子（代破将自身除外作为保护代价）
+    # 且 eff_j 的 trigger_condition ∈ {ON_BANISHED, ON_BANISHED_FROM_HAND, ON_BANISHED_FROM_GY, ON_BANISHED_FROM_HAND_GY}
+    # 则代破的"代价"恰好激活了另一效果的"触发条件"——形成隐式自设置链条
+    if eff_i 包含 DESTROY_SUBSTITUTE_BANISH_SELF 原子:
+        if eff_j.trigger_condition in {ON_BANISHED, ON_BANISHED_FROM_HAND, ON_BANISHED_FROM_GY, ON_BANISHED_FROM_HAND_GY}:
+            self_enabling_chain_bonus += 0.25
+        # 若 eff_j 本身还有后续的 SS_SELF_FROM_BANISH（除外后自身特召），额外 +0.15
+        if eff_j 有 SS_SELF_FROM_BANISH 原子:
+            self_enabling_chain_bonus += 0.15
+
 # 多级链条溢价：若形成 3+ 效果的自设置链条，额外加成
 if count_self_enabling_edges >= 2:
     self_enabling_chain_bonus += 0.2  # 三级链条溢价
 ```
 
 **示例（白色少女）**：效果① cost（送墓自身→GY）→ 效果② trigger（"在墓地存在的状态"=SELF_IN_GY + 自己特召青眼白龙时触发）→ self_enabling_chain_bonus = +0.3
+
+**示例（巨食尸鬼 魔杰拉·P25新增）**：效果①（DESTROY_SUBSTITUTE_BANISH_SELF，代破时从手卡·墓地除外自身）→ 效果②（ON_BANISHED_FROM_HAND_GY，从手卡·墓地除外的场合特召自身）→ self_enabling_chain_bonus = +0.25（代破→除外触发）+ 0.15（SS_SELF_FROM_BANISH）= +0.40
 
 **cost_reuse_bonus（费用复用效率·P23新增·G7）**：
 
@@ -2676,7 +2738,7 @@ for each cost_atom in parsed_C.effects[*].costs:
 | `tuner_score` | 0.8 + 0.2×(D中配合非调整数/max(怪兽总数,1))×5，上限2.0 | - |
 | `symmetry_multiplier` | 效果同时影响双方（"双方..."）→ ×0.80，仅影响对方/自己 → ×1.0（默认）。对称性惩罚反映封锁/负面效果对自己也产生限制的额外成本 | §3.2.1 G1 |
 | `lock_score` | LOCK 原子分：Σ(lock_atom.value × scope_modifier × duration_modifier × frequency_multiplier × 0.1)。PASSIVE 类型的封锁效果使用 lock_score 而非主求和路径 | §3.2.1 G1 |
-| `destroy_substitute_score` | 代破原子分：Σ(dest_sub_atom.value × max_uses_ratio × frequency_multiplier × 0.15)。PASSIVE 类型的代破效果不适用 speed/timing | §3.2.1 S |
+| `destroy_substitute_score` | 代破原子分：Σ(dest_sub_atom.value × source_location_multiplier_destroy_sub × max_uses_ratio × frequency_multiplier × 0.15)。**P25增强**：新增 source_location_multiplier_destroy_sub（手卡×1.30，墓地×0.90，场上×1.0，复合来源概率加权）。PASSIVE 类型的代破效果不适用 speed/timing | §3.2.1 S |
 | `level_change_score` | 等级变化效果分 ×0.1 | §3.2.1 K1 |
 | `battle_position_score` | 表示形式变更效果分 ×0.1 | §3.2.1 K2 |
 | `attribute_change_score` | 属性赋予/变更效果分 ×0.1 | §3.2.1 K3 |
@@ -2685,7 +2747,7 @@ for each cost_atom in parsed_C.effects[*].costs:
 | `self_enabling_chain_bonus` | 隐式自设置链条 bonus：cost 创造另一效果的触发前提时 +0.3/edge（P23·P5） | §3.4 ICP 聚合 |
 | `cost_reuse_bonus` | 费用复用效率 bonus：同一 cost 服务于多个效果时每额外服务一个 +0.3（P23·G7） | §3.4 ICP 聚合 |
 
-> **SS_SELF_* 系列例外**：SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY 的基准 value 已内嵌来源信息，source_location_multiplier 强制为 1.0。
+> **SS_SELF_* 系列例外**：SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY / SS_SELF_FROM_BANISH / SS_SELF_FROM_PENDULUM_ZONE 的基准 value 已内嵌来源信息，source_location_multiplier 强制为 1.0。
 >
 > **临时保护说明**：duration=THIS_TURN 的保护 ×0.35 后 contribution 自然远低于 PERMANENT 保护，不会出现"临时保护比永久保护分高"的倒挂。
 
@@ -2697,7 +2759,7 @@ for each cost_atom in parsed_C.effects[*].costs:
 |---------|------|------|
 | HAND | 0.8 | 从手卡消耗资源 |
 | GY | 1.5 | 从墓地利用已消耗资源 |
-| BANISH | 1.3 | 从除外区回收 |
+| BANISH | 1.8 | 从除外区回收。**P25增强**：从除外区获取资源比从墓地回收价值更高（1.8 > 1.5），因为除外区是比墓地更"远"的资源区，卡被除外后通常更难回收。参见 §3.2.1 S 中代破的 source_location 乘数表 |
 | DECK | 1.6 | 从卡组直接获取，压缩卡组 |
 | FIELD | 1.0 | 从场上转移 |
 | EXTRA_DECK | 1.4 | 从额外卡组获取 |
@@ -2796,6 +2858,39 @@ for each cost_atom in parsed_C.effects[*].costs:
 | 5~6 | 7.0 | 需要 1 只祭品，但若有 IGNITION_FROM_HAND 或 SS_SELF_FROM_HAND → ISD = 10.0（从手卡自跳，不占通召） |
 | 7+ | 4.0 | 需要 2 只祭品，但若有 IGNITION_FROM_HAND 或 SS_SELF_FROM_HAND → ISD = min(10.0, 4.0 + 6.0 × (D中能检索此卡的卡数/max(D中怪兽总数,1)) × 3) |
 | 10+（神） | 3.0 | 需要 3 只祭品 |
+
+**多步出场路径 ISD 模型（P25新增·ISSUE-3修复）**：
+
+部分怪兽不通过直接祭品召唤出场，而是依赖"触发事件→自身特召"的多步路径。例如：卡从手卡·墓地除外时（代破代价或被对手除外）→ 触发 ON_BANISHED_FROM_HAND_GY → SS_SELF_FROM_BANISH 自身特召。此多步路径的 ISD 应独立计算，与祭品路径取 max：
+
+```
+isd_multi_step = 0
+for each effect in parsed_C.effects:
+    # 检测：效果包含 ON_BANISHED（或 ON_BANISHED_FROM_*）触发 + SS_SELF_FROM_BANISH 原子
+    if effect.trigger_condition in {ON_BANISHED, ON_BANISHED_FROM_HAND, ON_BANISHED_FROM_GY, 
+                                     ON_BANISHED_FROM_HAND_GY, ON_BANISHED_FROM_FIELD}:\n        for each atom in effect.atoms:
+            if atom.type == SS_SELF_FROM_BANISH:
+                # 计算被除外事件的触发概率
+                P_banish = trigger_probability(effect.trigger_condition)  # 见 §2.4 触发概率表
+                # 多步路径 ISD = 基础分 7.0（条件触发，不需通召/祭品） + 触发概率加权
+                # 高触发概率 → ISD 更高（更可靠出场）；低触发概率 → ISD 降低
+                banished_isd = 7.0 × P_banish
+                # 若 C 自身有效果可将自身除外（如代破代价），P_banish 额外提升
+                if C 有 DESTROY_SUBSTITUTE_BANISH_SELF 原子:
+                    # 自身代破代价可主动创造除外事件 → 可靠性提升
+                    banished_isd = min(10.0, banished_isd × 1.5)
+                isd_multi_step = max(isd_multi_step, banished_isd)
+
+# 最终 ISD = max(祭品路径 ISD, 多步路径 ISD)
+ISD = max(isd_tribute_path, isd_multi_step)
+```
+
+**示例（巨食尸鬼 魔杰拉）**：
+- 祭品路径 ISD = 4.0（Lv8，需 2 只祭品）
+- 除外触发路径：ON_BANISHED_FROM_HAND_GY（P=0.25 timing_window） + SS_SELF_FROM_BANISH
+  - 自身有 DESTROY_SUBSTITUTE_BANISH_SELF（可主动创造除外事件）→ banished_isd = 7.0 × 0.25 × 1.5 = 2.625
+  - 最终 ISD = max(4.0, 2.625) = 4.0（祭品路径仍然是更可靠的出场手段）
+- 备注：若 D 中有其他卡能将此卡除外（如"封印的黄金柜"类），则 banished_isd 会因 P_banish 提升而显著增加
 
 **仪式怪兽 ISD 模型**（Ritual Monster ISD）：
 
@@ -4054,7 +4149,7 @@ for each X in D (X ≠ C):
 | SS 召唤了怪兽 | ON_SPECIAL_SUMMON, ON_SUMMON。**召唤方式子类型匹配（P17修复）**：若 SS 的召唤方式可确定（如卡的效果执行的是"同调召唤"而非泛用"特殊召唤"），则额外匹配对应的 ON_SYNCHRO_SUMMON / ON_FUSION_SUMMON / ON_XYZ_SUMMON / ON_LINK_SUMMON / ON_RITUAL_SUMMON / ON_PENDULUM_SUMMON 枚举。若 C 的产出是"同调召唤"而 X 的触发条件是 ON_SPECIAL_SUMMON（泛用），匹配成功但应用折扣 ×0.5（因为 X 的实际触发条件可能比泛用特召更窄）；若 X 的触发条件是 ON_SYNCHRO_SUMMON（精确），匹配成功且无折扣 |
 | 将卡送去墓地 | ON_SENT_TO_GY |
 | 破坏了卡 | ON_DESTROYED（被破坏触发）；ON_BATTLE_DESTROYED_OPPONENT_MONSTER（自身战斗破坏对方）。**卡片类型匹配修正（P0修复）**：破坏的是魔法卡/陷阱卡 vs 破坏的是怪兽，需分别匹配：(1) 若 C 破坏的是对方**魔法卡**（如链式参照中的魔法卡），仅在 X 的触发条件覆盖"卡被破坏"（非"怪兽被破坏"）时匹配；(2) 若 X 的触发条件为"自己场上的怪兽被破坏时" → 破坏魔法卡不触发；(3) 若 X 的触发条件为"自己场上的卡被破坏时"→ 破坏魔法卡可触发。为此在 atom_matches_trigger 中增加 `destroyed_card_type` 过滤维度 |
-| 除外了卡 | ON_BANISHED。同 DESTROY 的卡片类型匹配修正：区分"怪兽被除外"vs"卡被除外" |
+| 除外了卡 | ON_BANISHED（以及 ON_BANISHED_FROM_HAND / ON_BANISHED_FROM_GY / ON_BANISHED_FROM_HAND_GY / ON_BANISHED_FROM_FIELD）。**P25增强·GAP-5**：同 DESTROY 的卡片类型匹配修正——区分"怪兽被除外"vs"卡被除外"。同时检查 sub_type 来源约束：若 C 产出的除外事件是"从手卡除外"而 X 的触发条件是 ON_BANISHED_FROM_GY → 不匹配；若 X 使用泛用 ON_BANISHED（无来源限定）→ 匹配但应用折扣 ×0.7（泛用触发条件的窗口比来源限定宽，匹配到的概率自然更低） |
 | 抽了卡 | ON_DRAW |
 | 丢弃了卡 | ON_DISCARD |
 | 解放了怪兽 | ON_TRIBUTED |
@@ -4718,6 +4813,33 @@ for each X in D (X ≠ C):
     if C.is_tuner and not X.is_tuner:
         if C.level + X.level <= 12:
             overlap += 0.5  # 同调兼容
+    
+    # === P25新增·ISSUE-6修复：等级变更的 SYN 同调等级对齐协同 ===
+    # 若 C 有效果可变更自身等级（LEVEL_CHANGE_SELF），则 C 可主动调整自身等级以
+    # 匹配 D 中同调怪兽的素材需求。例如：Lv8→Lv7 降星1，使卡从"无法同调Lv7"变为
+    # "可同调Lv7（配合Lv0调整）"——这是一个显著的战术转变
+    if C 有 LEVEL_CHANGE_SELF 原子:
+        delta_level = 提取等级变化量（上升为正，下降为负）
+        for each SynchroCard in D where SynchroCard.monster_type == SYNCHRO:
+            target_level = SynchroCard.level
+            # 检查变更后的等级是否能参与此同调怪兽的召唤
+            for each TunerCard in D where TunerCard.is_tuner:
+                base_sum = C.level + TunerCard.level  # 自然等级和
+                adjusted_sum = (C.level + delta_level) + TunerCard.level  # 变更后等级和
+                # 若自然等级无法凑出目标，但变更后等级可以 → 显著协同
+                if base_sum != target_level and adjusted_sum == target_level:
+                    overlap += 0.6  # 关键等级对齐协同
+                # 若自然等级可以凑出目标，变更后也可以 → 边际协同（多了一种等级路径）
+                elif base_sum != target_level and adjusted_sum == target_level:
+                    pass  # 已在上面条件中处理
+                elif base_sum == target_level and adjusted_sum == target_level:
+                    overlap += 0.2  # 冗余但保留等级灵活性
+    
+    # 若 C 有效果可变更他者等级（LEVEL_CHANGE_OTHER），则 C 能帮助其他卡参与同调
+    if C 有 LEVEL_CHANGE_OTHER 原子:
+        for each X2 in D (X2 ≠ C):
+            if X2.is_tuner or X2.monster_type in {SYNCHRO, XYZ}:
+                overlap += 0.3  # 等级操作支援协同
     
     trait_synergy += overlap / max(len(D) - 1, 1)
 ```
@@ -6156,15 +6278,18 @@ def score_card(C, deck_D, opponent_deck_O=None):
 中文: 把这张卡(\d+)个超量素材取除
 → 费用价值 -0.8/个，计入 §3.2.2 COST_DETACH_XYZ_MATERIAL
 
-# === 代破效果（DESTROY_SUBSTITUTE）提取（新增）===
+# === 代破效果（DESTROY_SUBSTITUTE）提取（P25增强·GAP-1修复）===
 # 优先于 COST_DETACH 匹配——若语境是"作为代替"而非"才能发动"的cost
 中文: (可以|能)(作为代替|代替)(把|将)这张卡(\d+)个超量素材取除 → DESTROY_SUBSTITUTE_DETACH
 中文: (可以|能)(把|将)这张卡(\d+)个超量素材取除(作为代替|代替)     → DESTROY_SUBSTITUTE_DETACH
 中文: (可以|能)(作为代替|代替)(把|将)这张卡送去墓地    → DESTROY_SUBSTITUTE_SEND_SELF
-中文: (可以|能)(作为代替|代替)(把|将)这张卡除外        → DESTROY_SUBSTITUTE_BANISH_SELF
+# P25扩展：匹配含来源位置描述的代破除外变体
+中文: (可以|能)(作为代替|代替)(把|将)(手卡·墓地|手卡|墓地|场上|自己场上)的这张卡除外 → DESTROY_SUBSTITUTE_BANISH_SELF（提取 source_locations 从匹配组）
+中文: (可以|能)(作为代替|代替)(把|将)这张卡除外        → DESTROY_SUBSTITUTE_BANISH_SELF（兼容旧格式，默认source_locations={FIELD}）
 
 # 代破效果特殊处理：spell_speed强制=0，trigger_condition不按ON_DESTROYED处理，
 # frequency=RESOURCE_BOUNDED，ICP使用destroy_substitute_score路径
+# P25新增：source_locations 提取后存入代破原子，影响 value 乘数（手卡×1.30，墓地×0.90，场上×1.0）
 ```
 
 ### 自身送墓作为费用（COST_SEND_SELF_TO_GY）
