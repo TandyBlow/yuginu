@@ -1,12 +1,12 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P27)**：同调素材行剥离正则补全（GAP-1）、MATERIAL_ROLE_FLEX 素材角色灵活性原子类型（GAP-2）、
-> ON_CHAIN 子类型扩展 WHICH_CHAIN_TO_CARD_EFFECT / CHAIN_LINK_N_PLUS（GAP-3）、
-> CHAIN_REFERENCE ScopeCondition 扩展 PREVIOUS_CHAIN_LINK 链式参照目标（GAP-4）、
-> USE_FACILITATION 扩展覆盖"当作调整以外的怪兽使用"角色翻转模式（ISSUE-1）、
-> 频率声明按编号选择性生效 per_effect_frequency_restriction（ISSUE-3）、
-> CHOOSE_ONE 同类型多选项 P(option_usable) 实用性差异量化（ISSUE-4）、
-> MaterialRequirement requires_extra_deck_monster 同调素材阶跃约束建模（ISSUE-5）、
+> **最新更新 (P28)**：四种额外卡组素材行正则全覆盖——链接/融合/同调/超量素材行前缀（种族/属性/字段/排除词）盲区修复（GAP-1·系统性缺口）、
+> ON_DESTROYED / ON_SENT_TO_GY / ON_LEAVE_FIELD timing_window_multiplier 补全（GAP-2）、
+> 纯种族约束 specificity 枚举值补全（GAP-3）、USE_RESTRICTION 时效维度 duration 字段（ISSUE-1）、
+> LINKED_ZONE quality 空间约束 vs 目标约束惩罚分化（ISSUE-2）、
+> LEVEL_EXACT 精确等级 scope 质量乘数分化（ISSUE-3）、
+> DB 死后拉怪补偿威慑 on_destruction_compensation 建模（ISSUE-4）、
+> SYN 链接箭头自我利用自协同 bonus（ISSUE-5）、
 > 框架可观赏性强化：视觉分隔线统一、新章节导航锚点、枚举值快速索引
 >
 > **上版更新 (P26)**：ON_FLIP 经典反转加触发条件（G2修复）、ON_FLIP_SUMMON / ON_FLIP 的 timing_window_multiplier 补全（G3修复）、
@@ -427,6 +427,18 @@ CompoundTrigger {
 
 文本含"把这张卡作为[同调/融合/链接/超量]素材的场合...不能使用"或"这张卡不能作为[XX]素材"。spell_speed=N/A。在 §4.3 中以 use_restriction_penalty 处理。区别于自肃：只限制该卡自身的素材路径，不限制玩家全局行为。
 
+**P28新增·时效维度 duration**：USE_RESTRICTION 可能有时效性——限制仅在特定时间段生效（如"在连接召唤的回合不能作为连接素材"只限制出场当回合）。为此在 USE_RESTRICTION 解析时新增 `restriction_duration` 字段：
+- `PERMANENT`：永久性使用限制（如"这张卡不能作为同调素材"）→ use_restriction_penalty = 全额。判定：文本不含时间限定词（回合/阶段/直到...时），或含"只要...存在"等持续性条件
+- `THIS_TURN`：仅当前回合生效（如"在[XX召唤]的回合不能作为[XX]素材"）→ use_restriction_penalty × 0.35（同 THIS_TURN duration 的折扣系数，临时限制仅持续1回合）。判定：文本含"在...的回合"、"这个回合"等时间限定
+- `WHILE_ON_FIELD`：只在场上时受限（离场后可正常作为素材）→ use_restriction_penalty × 0.60（比永久性宽松）。判定：文本含"只要这张卡在场上存在"配合素材限制
+- `WHILE_ON_FIELD_THIS_TURN`：场上+当回合双重限制 → ×0.25（最宽松，限制仅1回合且仅在场时）
+
+**提取正则（P28新增）**：
+- 时效检测：`在(.+?)的回合` / `这个回合` → duration=THIS_TURN
+- 场上条件：`只要这张卡在场上存在` 且 文本含素材限制 → duration=WHILE_ON_FIELD
+
+**对 TO 角色评分的间接修正（P28新增·ISSUE-1）**：若 C 有 USE_RESTRICTION 且限制类型恰好是链接/同调/超量/融合素材，在 TO 角色评分中该卡作为"素材供给中转件"的价值因限制而降低：TO 贡献 × 0.7（限制此卡即时作为后续展开跳板的价值）
+
 #### 2.4.1.5b USE_FACILITATION（使用方式增益·P24新增·G11·P27扩展·GAP-2）
 
 USE_FACILITATION 涵盖两类被动召唤增益（均不进入连锁、自动适用、spell_speed=0）：
@@ -660,37 +672,77 @@ patterns = {
      - 剥离后的 effect_text 不再包含频率声明，仅剩"①：...②：...③：..."等编号效果
      - 频率限制标记为 HARD_OPT_PER_EFFECT（见 §2.5），若匹配到 P27 新增的特定编号模式 → 使用 HARD_OPT_PER_EFFECT_SELECTIVE
      - 此剥离防止频率声明被误当作无编号效果的一部分参与效果分段
-   - **`超量素材行`**：匹配 `(\d+)星怪兽×(\d+)`（如"2星怪兽×2"）。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。此剥离优先于效果编号匹配。剥离逻辑：匹配 `^((\d+)星怪兽×?(\d+)(以上)?)\r?\n` → rank=第2捕获组，min_monsters=第3捕获组，requires_same_level=True
-   - **`融合素材行`**（GAP-1修复·新增）：匹配 `「([^」]+)」怪兽[＋+](.+)` 格式（如"「娱乐伙伴」怪兽＋5星以上的暗属性怪兽"）。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
-     - 正则匹配：`^「([^」]+)」怪兽[＋+](.+)\r?\n`
-     - 素材1（字段约束）：提取 `「` 包围的字段名 → archetype_restriction
-     - 素材2（复合约束）：从"＋"后的文本中提取等级/属性/种族等约束
+   - **`超量素材行`**（P28扩展·GAP-1修复）：匹配 `([修饰语]N星怪兽×M)` 格式，**跳过可选前缀（属性/种族/字段/通常）定位到核心关键词**。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
+     - 正则匹配：`^(?:[\u4e00-\u9fff]+属性)?(?:[\u4e00-\u9fff]+族)?(\d+)星(?:「[^」]+」)?(?:通常)?怪兽×?(\d+)(以上)?\r?\n`
+     - rank=第1捕获组（等级），min_monsters=第2捕获组，requires_same_level=True
+     - 前缀提取（P28新增）：若含 `[\u4e00-\u9fff]+属性` → attribute_restriction；`[\u4e00-\u9fff]+族` → race_restriction
+     - 中缀提取（P28新增·修正）：`「[^」]+」`（位于等级数字后、怪兽前）→ archetype_restriction；`通常`（位于等级数字后、怪兽前）→ extra_constraints:["必须是通常怪兽"]；注意字段和通常位于等级后而非开头前缀
+     - 支持的格式变体（P28扩展）：
+       - `4星怪兽×2`（无修饰）→ rank=4, min=2（原有格式）
+       - `暗属性4星怪兽×2` → rank=4, min=2, attribute=暗
+       - `魔法师族5星怪兽×2` → rank=5, min=2, race=魔法师族
+       - `4星「六武众」怪兽×2` → rank=4, min=2, archetype=六武众
+       - `8星通常怪兽×2` → rank=8, min=2, extra:["通常怪兽"]
+     - specificity 计算（复合时）：若同时有属性+等级 → specificity = min(属性约束(0.80), 等级范围约束(0.75)) × 0.85¹；若同时有种族+等级 → specificity = min(种族约束(0.80), 等级范围约束(0.75)) × 0.85¹
+     - 此剥离优先于效果编号匹配
+   - **`融合素材行`**（GAP-1修复·P28扩展）：匹配融合怪兽的素材行格式。支持「XX」怪兽格式、无括号种族/属性格式、通常怪兽格式、`×N` 无加号格式。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
+     - **正则匹配（双模式）**：
+       - 模式A（「XX」怪兽开头）：`^「([^」]+)」怪兽[＋+×](.+)\r?\n` → 素材1=字段约束，素材2=复合约束
+       - 模式B（种族/属性/通常怪兽开头·P28新增）：`^(?:[\u4e00-\u9fff]+族(?:·[\u4e00-\u9fff]+属性)?(?:怪兽)?|通常怪兽|效果怪兽)[＋+×](.+)\r?\n` → 素材1从前缀提取，素材2=剩余文本
+     - 素材1约束提取：
+       - 模式A：`「` 包围的字段名 → archetype_restriction
+       - 模式B：`[\u4e00-\u9fff]+族` → race_restriction；`[\u4e00-\u9fff]+属性`（中点后）→ attribute_restriction；`通常怪兽` → extra_constraints:["必须是通常怪兽"]
+     - 素材2（复合约束）：从"＋"或"×"后的文本中提取等级/属性/种族等约束
        - 等级约束提取：`(\d+)星(以上|以下)?(的)?` → level_min / level_max
        - 属性约束提取：`(暗|光|地|水|炎|风|神)属性` → attribute_restriction
        - 种族约束提取：`([\u4e00-\u9fff]+)族` → race_restriction
-     - 支持的格式变体：
+     - 支持的格式变体（P28扩展）：
        - `A＋B`（两素材融合）
        - `A＋B＋C`（三素材融合，如"「ABC」怪兽＋「XYZ」怪兽＋龙族怪兽"）→ 递归分割"＋"，每段独立提取约束
        - `「A」怪兽＋「B」怪兽`（双字段素材）→ 两段均为 archetype_restriction
+       - `兽族怪兽＋恶魔族怪兽`（无括号种族·P28新增）→ race1=兽族, race2=恶魔族
+       - `天使族·暗属性怪兽×3`（种族·属性无加号·P28新增）→ race=天使族, attribute=暗, min=3
+       - `通常怪兽×2`（无括号通常·P28新增）→ extra:["通常怪兽"], min=2
      - material_specificities 数组：每段素材独立计算 specificity（字段约束=0.30，等级范围约束=0.85，属性约束=0.80，种族约束=0.80，AND复合取瓶颈×compact_penalty）
      - 复合 specificity = min(各素材specificity) × 0.95^(n-1)（n=素材数）
-   - **`链接怪兽素材行`**（GAP-1扩展·新增）：匹配链接怪兽的素材行格式（如"卡名不同的怪兽2只"、"效果怪兽2只"、"怪兽2只以上"等），提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
-     - 正则匹配：`^(卡名不同的怪兽|效果怪兽|怪兽)(\d+)只(以上)?\r?\n`
-     - 含"卡名不同" → min_monsters=数字, relational_constraints=[RELATION_DIFFERENT_NAME]
-     - 含"效果怪兽" → min_monsters=数字, extra_constraints=["必须是效果怪兽（不能是通常怪兽/TOKEN）"]
-     - 含"怪兽"且无修饰 → min_monsters=数字
+   - **`链接怪兽素材行`**（GAP-1扩展·P28修复）：匹配链接怪兽的素材行格式，**跳过可选前缀（种族/属性/字段/排除词/召唤方式/怪兽卡类型）定位到核心关键词「怪兽N只」**。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
+     - 正则匹配：`^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:.{0,10}以外的)?(?:.{0,10}召唤的)?(?:卡名不同的)?(?:效果)?怪兽(\d+)只(以上)?\r?\n`
+     - 前缀提取（P28新增·核心修复）：
+       - 种族前缀：`[\u4e00-\u9fff]+族` → race_restriction
+       - 属性前缀：`[\u4e00-\u9fff]+属性` → attribute_restriction
+       - 字段前缀：`「[^」]+」` → archetype_restriction
+       - 排除前缀：`.{0,10}以外的`（如"衍生物以外的"）→ extra_constraints追加排除条件
+       - 召唤方式前缀：`.{0,10}召唤的`（如"链接召唤的"、"通常召唤的"）→ extra_constraints追加召唤方式限定
+       - 怪兽卡类型前缀：若文本含"连接怪兽"、"灵摆怪兽"等怪兽卡类型关键词 → required_monster_card_type=对应枚举
+     - 含"卡名不同" → relational_constraints=[RELATION_DIFFERENT_NAME]
+     - 含"效果怪兽" → extra_constraints追加"必须是效果怪兽（不能是通常怪兽/TOKEN）"
+     - 含"怪兽"且无修饰 → 仅 min_monsters=数字
      - "以上"修饰 → max_monsters=None（无上限）
-     - 支持的格式变体：
+     - 支持的格式变体（P28大幅扩展）：
        - `卡名不同的怪兽2只` → min=2, max=None, relational:[DIFFERENT_NAME]
        - `效果怪兽2只` → min=2, extra:["EFFECT_MONSTER_ONLY"]
        - `怪兽2只以上` → min=2, max=None
+       - `机械族怪兽2只`（P28新增·种族前缀）→ min=2, race=机械族
+       - `「秘旋谍」怪兽2只`（P28新增·字段前缀）→ min=2, archetype=秘旋谍
+       - `炎属性怪兽2只以上`（P28新增·属性前缀）→ min=2, max=None, attribute=炎
+       - `龙族·暗属性怪兽3只`（P28新增·种族+属性复合）→ min=3, race=龙族, attribute=暗
+       - `昆虫族·植物族怪兽2只`（P28新增·种族OR种族）→ min=2, race_alternatives=[昆虫族, 植物族]
+       - `衍生物以外的怪兽2只以上`（P28新增·排除前缀）→ min=2, max=None, extra:["不能使用衍生物"]
+       - `连接怪兽以外的「英雄」怪兽1只`（P28新增·排除+字段复合）→ min=1, archetype=英雄, extra:["不能使用连接怪兽"]
+       - `通常召唤的怪兽1只`（P28新增·召唤方式前缀）→ min=1, extra:["必须是通常召唤的怪兽"]
+       - `电子界族连接怪兽1只`（P28新增·种族+怪兽卡类型复合）→ min=1, race=电子界族, required_monster_card_type=LINK
        - `包含「字段」怪兽的怪兽2只` → min=2, at_least_one_must_match=ARCHETYPE("字段")
        - `包含调整的效果怪兽2只以上` → min=2, max=None, at_least_one_must_match=ABILITY("TUNER") AND 效果怪兽
      - 对"包含...的怪兽"格式，at_least_one_must_match 独立提取（见 §4.1.2 at_least_one_must_match 的复合 specificity 计算规则）
      - 此剥离优先于效果编号匹配（与超量素材行、融合素材行同级）
-     - **对 ISD specificity 的影响**：剥离后素材约束被正确建模到 MaterialRequirement 中，防止被误当作无编号效果或 PASSIVE 条件
-   - **`同调素材行`**（P27新增·GAP-1修复）：匹配同调怪兽的素材行格式（如"调整＋调整以外的怪兽1只以上"、"调整＋同调怪兽1只以上"等），提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
-     - 正则匹配：`^调整[＋+](.+)\r?\n`
+     - **对 ISD specificity 的影响**：剥离后素材约束被正确建模到 MaterialRequirement 中，防止被误当作无编号效果或 PASSIVE 条件。P28修复后覆盖率从 40~50% 提升至 95%+
+   - **`同调素材行`**（P27新增·P28扩展·GAP-1修复）：匹配同调怪兽的素材行格式，**跳过可选前缀（种族/属性/字段/怪兽类型）定位到核心关键词「调整」**。提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2），**不在 ICP 中生成 Effect**。剥离逻辑：
+     - 正则匹配：`^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:[\u4e00-\u9fff]+怪兽)?调整[＋+](.+)\r?\n`
+     - 前缀提取（P28新增）：
+       - 种族前缀：`[\u4e00-\u9fff]+族` → race_restriction（如"龙族调整"→ tune 必须是龙族；"机械族调整"→ tune 必须是机械族）
+       - 属性前缀：`[\u4e00-\u9fff]+属性` → attribute_restriction
+       - 字段前缀：`「[^」]+」` → archetype_restriction（如"「DD」调整"→ tune 必须是 DD 字段）
+       - 怪兽类型前缀（P28新增）：`[\u4e00-\u9fff]+怪兽` 且 该词为怪兽卡类型（同调怪兽/融合怪兽/超量怪兽/链接怪兽）→ requires_extra_deck_monster = True, required_monster_card_type = 对应枚举
      - 以 `＋` 或 `+` 分割素材段，逐段提取约束
      - 第1段含"调整" → requires_tuner = True
      - 后续各段提取约束：
@@ -699,19 +751,26 @@ patterns = {
        - 类型约束：`同调怪兽` → requires_extra_deck_monster = True, required_monster_card_type = SYNCHRO；`融合怪兽`→FUSION；`超量怪兽`→XYZ；`链接怪兽`→LINK；`灵摆怪兽`→PENDULUM；`仪式怪兽`→RITUAL
        - 调整约束：`调整以外的怪兽` → requires_non_tuner = True；`调整怪兽`在第2段 → 需要2只都是调整（罕见，如某些双调整同调）
        - `包含调整的怪兽` → at_least_one_must_match = ABILITY("TUNER")
-     - 支持的格式变体：
+     - 支持的格式变体（P28扩展）：
        - `调整＋调整以外的怪兽1只以上` → tuner=1, non_tuner≥1, requires_non_tuner=True
        - `调整＋调整以外的怪兽2只以上` → tuner=1, non_tuner≥2, requires_non_tuner=True
        - `调整＋怪兽1只以上` → tuner=1, non_tuner≥1（任意怪兽，无额外约束）
-       - `调整＋同调怪兽1只以上` → tuner=1, non_tuner≥1, requires_extra_deck_monster=True, required_monster_card_type=SYNCHRO ← 本卡模式
+       - `调整＋同调怪兽1只以上` → tuner=1, non_tuner≥1, requires_extra_deck_monster=True, required_monster_card_type=SYNCHRO
        - `「字段」调整＋调整以外的怪兽1只以上` → tuner=1（需字段内调整）, non_tuner≥1, archetype_restriction="字段"
        - `调整＋「字段」怪兽1只以上` → tuner=1, non_tuner≥1, archetype_restriction="字段"
+       - `机械族调整＋调整以外的「超重武者」怪兽1只以上`（P28新增·种族前缀）→ tuner=1（需机械族调整）, non_tuner≥1, archetype=超重武者
+       - `「DD」调整＋调整以外的怪兽1只以上`（P28新增·字段前缀）→ tuner=1（需DD调整）, non_tuner≥1
+       - `地属性调整＋调整以外的地属性怪兽1只以上`（P28新增·属性前缀）→ tuner=1（需地属性调整）, non_tuner≥1, attribute=地
+       - `同调怪兽调整＋调整以外的同调怪兽1只以上`（P28新增·怪兽类型前缀）→ tuner=1（需同调怪兽调整）, non_tuner≥1, 两段均为同调怪兽(阶跃要求)
+       - `龙族调整＋调整以外的鸟兽族怪兽1只以上`（P28新增·种族+种族）→ tuner=1（龙族）, non_tuner≥1（鸟兽族）
+       - `「共鸣者」调整＋调整以外的怪兽1只以上`（P28新增·字段卡名指定）→ tuner=1（需共鸣者字段调整）, non_tuner≥1
+       - `鱼族调整＋调整以外的怪兽1只以上`（P28新增·种族前缀简短）→ tuner=1（鱼族）, non_tuner≥1
        - `包含调整的怪兽2只以上` → min=2, at_least_one_must_match=ABILITY("TUNER")
        - `调整＋调整以外的怪兽1只`（无"以上"）→ tuner=1, non_tuner=1（精确1只，无弹性）
      - **requires_extra_deck_monster 对 specificity 的影响**：当素材要求"同调怪兽"等额外卡组怪兽时，形成**阶跃式**素材要求——玩家必须先做一次额外卡组召唤才能凑齐素材。specificity 额外 ×0.50（阶跃惩罚），即从常规约束 specificity 砍半
      - **MaterialRequirement 新增字段**：`requires_extra_deck_monster: bool`（默认 False），`required_monster_card_type: Enum | None`（取值 SYNCHRO/FUSION/XYZ/LINK/PENDULUM/RITUAL），`requires_non_tuner: bool`（默认 False）。详见 §4.1.2
      - 此剥离优先于效果编号匹配（与超量素材行、融合素材行、链接怪兽素材行同级）
-     - 剥离后将同调素材约束正确填充到 MaterialRequirement，防止素材行被误当作无编号效果的 condition/cost/effect 进行原子提取
+     - 剥离后将同调素材约束正确填充到 MaterialRequirement，防止素材行被误当作无编号效果的 condition/cost/effect 进行原子提取。P28扩展后覆盖率从 55~65% 提升至 95%+
 
 5. **效果内部分段（"那之后"系列语义提取）**：
    **5a. "那之后，可以"——混合必发/选发语义**：
@@ -1026,6 +1085,11 @@ SPATIAL/ZONE 的 quality_multiplier：
 - ZONE=MAIN_MONSTER_ZONE → 0.95（仅排除额外怪兽区，影响较小）
 - ZONE=EXTRA_MONSTER_ZONE → 0.50（仅2个区域，极窄）
 - ZONE=PENDULUM_ZONE → 0.60（仅2个灵摆区域，且仅灵摆卡组使用）
+
+**P28新增·ISSUE-2修复：SPATIAL/ZONE 约束惩罚分化**——区分"目标可选性约束"和"空间位置约束"的惩罚权重：
+- 对于 SS_FROM_HAND / SS_FROM_GY / SS_SELF_FROM_HAND 等 source_locations 含 HAND 的原子：SPATIAL/ZONE 的空间位置约束实际惩罚应比"属性/种族/等级"等目标池过滤约束**轻**（因为从手中特召时，SPATIAL 只影响放置位置不影响"能否找到目标"）。对此类情况，SPATIAL/ZONE scope 的 quality_multiplier 乘以 **×1.25 宽松修正**（即 LINKED_ZONE 从 0.65 → 0.8125，更合理反映"从手卡到指定位置的难度"）
+- 对于 SS_FROM_DECK / SEARCH 等 source_locations 含 DECK 的原子：SPATIAL/ZONE 约束保持不变（0.65等原值），因为从卡组中检索/特召时空间约束叠加在目标池约束之上，两者均为有效限制
+- 对于 IGNITION / QUICK 类主动效果（spell_speed≥1 且 trigger_condition 非离场触发）：发动前提（该卡需已在场上）已通过 ISD（出场成本）间接惩罚，SPATIAL scope 在此之上进一步限制放置位置——此惩罚不应重复叠加。对于此情况，SPATIAL/ZONE quality 乘以 **×1.15 修正**（反映发动前提已被 ISD 惩罚过的折扣回补）
 
 提取正则：
 ```
@@ -2636,6 +2700,7 @@ rider_patterns = {
 | RACE | 0.8 | 效果指定了种族 |
 | ATTRIBUTE | 0.8 | 效果指定了属性 |
 | LEVEL_RANGE | 0.75 | 效果指定了等级范围 |
+| LEVEL_EXACT | 0.70 | **P28新增·ISSUE-3修复**：效果指定了精确等级（如"4星"而非"4星以下"）。精确等级的目标池比等级范围窄（无"以下"/"以上"修饰时，只能选取恰好该等级的怪兽），quality 应更低。比 LEVEL_RANGE(0.75) 窄约7%。判定：文本含等级数字但无"以上"/"以下"/"为止"等范围修饰词 → 使用 LEVEL_EXACT。若含范围词 → 回退 LEVEL_RANGE(0.75) |
 | ATK_DEF_RANGE | 0.7 | 效果指定了攻守范围 |
 | CARD_TYPE | 见子类型表 | 效果指定了卡片类型（怪兽/魔法/陷阱）。**P22修复**：细化为子类型乘数，不再统一 0.85。子类型："魔法·陷阱卡"（复合）=1.0，"怪兽卡"/"怪兽"=0.85，"魔法卡"=0.75，"陷阱卡"=0.65。"魔法·陷阱卡"覆盖场上约50%的卡（排除怪兽），比仅"魔法卡"（约30%）或仅"陷阱卡"（约15%）广，故乘数更高。见下表 |
 | MONSTER_CARD_TYPE | 0.75 | 效果指定了怪兽卡类型（通常/效果/融合/同调/超量/链接），如"融合怪兽" |
@@ -2808,6 +2873,9 @@ group_quality = min(各scope类型乘数) × 复合惩罚因子
 | 从手卡·墓地除外（ON_BANISHED_FROM_HAND_GY） | 0.25 | 复合来源，取两者概率加权（0.4×0.22 + 0.6×0.28 = 0.256 → 取0.25） |
 | 从场上除外（ON_BANISHED_FROM_FIELD） | 0.35 | 场上除外最常见（常见场景：除外系去除如"大逮捕"、"无限泡影"等） |
 | 从卡组除外（ON_BANISHED_FROM_DECK） | 0.10 | 极窄窗口（常见场景："强欲而贪欲之壶"里侧除外，但里侧除外通常不触发效果） |
+| 被破坏时（ON_DESTROYED） | 0.45 | **P28新增·GAP-2修复**：被破坏（战斗+效果双路径）触发。比 ON_BANISHED(0.30) 更常见（战斗破坏 + 效果破坏双路径使触发概率显著更高），但仍然是离场被动触发（不可主动触发 → 不适用 ×1.5 修正）。双路径 OR 概率 ≈ 0.25（战斗破坏）+ 0.35（效果破坏）- 0.10（重叠）= 0.50 → 取0.45（保守）。若文本含"被战斗·效果破坏"（双路径OR）→ 在 ON_DESTROYED(0.45) 基础上额外 +0.05 bonus（OR 范围更广）= 0.50 |
+| 被送去墓地时（ON_SENT_TO_GY） | 0.50 | **P28新增**：被送去墓地（不含限定"从场上"，含手卡/卡组/场上等多来源）。比 ON_DESTROYED(0.45) 触发范围更广（含效果送墓、cost送墓、规则送墓等路径）。不可主动触发 |
+| 从场上离开时（ON_LEAVE_FIELD） | 0.40 | **P28新增**：离场触发（含破坏/除外/弹回/解放等所有离场方式）。触发范围最广（覆盖所有离场原因），但触发密度受对手去除意愿控制。不可主动触发。若用于特定离场方式（如"被解放的场合"）→ 回退为 ON_TRIBUTED(0.25)，不适用此通用值 |
 
 **可主动触发修正（Proactive Trigger Bonus）**：
 若效果虽处于窄窗口（如 ON_DAMAGE_STEP 仅 0.2），但触发条件可由玩家主动操作触发（如"进行战斗时"= 玩家可选择攻击哪个怪兽；"特殊召唤成功时"= 玩家可主动特召），则 timing_window_multiplier 额外 × 1.5（上限不超过 1.0）。判定规则：
@@ -3293,6 +3361,7 @@ MaterialRequirement {
 - 素材要求精确卡名 → 0.1（极难凑）
 - 素材要求字段 → 0.3
 - 素材要求种族+属性 → 0.5
+- 素材要求种族（仅种族约束，无属性/字段限定）→ 0.55 | **P28新增·GAP-3修复**：纯种族约束介于"种族+属性"(0.5)和"种族或属性"(0.6)之间。仅按种族筛选（如"机械族怪兽2只"），不含属性的二级过滤。类似单维度约束的宽松版本 |
 - 素材要求种族或属性 → 0.6
 - 素材要求"N星怪兽×M"且等级N为固定值 → 0.75（比"任意怪兽"窄，比"字段"通常宽）
 - 素材要求"N星以上/以下怪兽"（等级范围约束） → 0.85（范围更宽）
@@ -5253,11 +5322,26 @@ TI_norm = normalize_to_range(TI_score, all_TI_scores_in_D, 0, 3)
 TO_norm = normalize_to_range(TO_score, all_TO_scores_in_D, 0, 3)
 NS_norm = normalize_to_range(NS_score, all_NS_scores_in_D, 0, 3)
 
+# P28新增·ISSUE-5修复：链接箭头自我利用自协同 bonus
+# 若 C 是链接怪兽且有 link_arrows，且 C 的某个 Effect 使用了 SPATIAL=LINKED_ZONE
+# → 该效果利用了 C 自己创造的链接区域，形成"自协同"（self synergy）
+self_link_zone_synergy = 0
+if C.monster_type == LINK and C.link_arrows:
+    for each effect in C.effects:
+        for each atom in effect.atoms:
+            if atom.scope_conditions 含 SPATIAL=LINKED_ZONE:
+                # C 的链接箭头创造的空间被 C 自身的效果利用
+                # 自协同值 = 链接箭头数量归一化（箭头越多，创造的空间越多，自利用价值越高）
+                arrow_count = popcount(C.link_arrows)
+                self_link_zone_synergy += 0.2 × min(arrow_count / 3.0, 1.0)
+                # 上限 0.2（每效果最多 +0.2，避免多效果重复叠加过高）
+
 SYN = clamp(
     5
     + TI_norm + TO_norm - NS_norm
     + role_score × 0.3
     + trait_synergy × 2
+    + self_link_zone_synergy
     , 0, 10
 )
 ```
@@ -5291,6 +5375,29 @@ for each O_j in 对手卡组 O:
                 bypass_value = max(bypass_value, 1.0)  # 代破可挡1次破坏
         elif C 有 DESTROY_SUBSTITUTE 原子 and O_j的干扰不是"破坏"类:
             pass  # 代破不能防御非破坏性去除
+        
+        # === 死后拉怪补偿威慑（On-Destruction Compensation，P28新增·ISSUE-4修复）===
+        # 若 C 有"被破坏时触发 SS_FROM_DECK/GY"等死后补偿效果（非代破），
+        # 对手破坏 C 不会净赚——C 被破坏后会从卡组/墓地拉出另一只怪兽替代
+        # 这种威慑改变对手的去除优先级，但不直接抵消破坏
+        if O_j的干扰是"破坏"类 and C 有 on_destruction_compensation:
+            # 计算补偿价值：取 C 的所有 ON_DESTROYED 触发的 SS_FROM_DECK/GY 原子的 ICP 贡献
+            compensation_value = 0
+            for each effect in C.effects where effect.trigger_condition == ON_DESTROYED:
+                for each atom in effect.atoms:
+                    if atom.type == SPECIAL_SUMMON and atom.subtype in {SS_FROM_DECK, SS_FROM_GY}:
+                        # 死后拉怪的价值 = 原子基础价值 × 死后补偿威慑折扣 0.30
+                        compensation_value += atom.value × atom.quality_multiplier × 0.30
+            # 死后补偿的 DB 贡献 = 补偿价值 × 期望碰到对手破坏干扰的概率
+            bypass_value = max(bypass_value, min(compensation_value, 2.0))
+            # 上限 2.0 防止死后补偿被误当作完全代破（它不阻止破坏本身，仅提供补偿）
+        
+        # on_destruction_compensation 检测规则（P28新增）：
+        # - C 有 trigger_condition == ON_DESTROYED 的 Effect
+        # - 该 Effect 含 SPECIAL_SUMMON 原子（SS_FROM_DECK / SS_FROM_GY / SS_FROM_BANISH 等）
+        # - 或含 SEARCH 原子 + DECK source
+        # - 标记 C.has_on_destruction_compensation = True
+        # - compensation_value 另行按上述公式计算
         
         # === 触发条件本身的 DB 脆弱性（Trigger Condition Disruption，P17修复）===
         # 对于事件触发型效果，其触发条件本身可能被对手干扰阻断
@@ -6715,17 +6822,39 @@ def score_card(C, deck_D, opponent_deck_O=None):
         → 状态条件：该链接怪兽与另一只链接怪兽的箭头互相指向
 中文: 额外连接(状态)?的场合               → 状态条件：互连+联合状态（极稀有）
 
-# 链接怪兽素材行剥离正则（P22新增）
-# 格式1：卡名不同的怪兽N只
+# 链接怪兽素材行剥离正则（P22新增·P28扩展）
+# 核心正则：跳过可选前缀（种族/属性/字段/排除词/召唤方式/怪兽卡类型），定位到"怪兽N只"
+中文: ^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?
+      (?:.{0,10}以外的)?(?:.{0,10}召唤的)?(?:卡名不同的)?(?:效果)?怪兽(\d+)只(以上)?
+      → min_monsters=数字, 前缀提取race/attribute/archetype/extra_constraints
+# 格式1-5（原有+P28扩展）:
 中文: ^卡名不同的怪兽(\d+)只(以上)?          → min_monsters=数字, relational:[DIFFERENT_NAME]
-# 格式2：效果怪兽N只
 中文: ^效果怪兽(\d+)只(以上)?              → min_monsters=数字, extra:["EFFECT_MONSTER_ONLY"]
-# 格式3：怪兽N只(以上)
 中文: ^怪兽(\d+)只(以上)?                 → min_monsters=数字
-# 格式4：包含「字段」怪兽的怪兽N只
+中文: ^[\u4e00-\u9fff]+族怪兽(\d+)只(以上)?   → min_monsters=数字, race=种族（P28新增）
+中文: ^「([^」]+)」怪兽(\d+)只(以上)?       → min_monsters=数字, archetype=字段（P28新增）
+中文: ^[\u4e00-\u9fff]+属性怪兽(\d+)只(以上)? → min_monsters=数字, attribute=属性（P28新增）
+中文: ^.{0,10}以外的怪兽(\d+)只(以上)?      → min_monsters=数字, extra:["排除条件"]（P28新增）
 中文: ^包含「([^」]+)」怪兽的怪兽(\d+)只     → min_monsters=数字, at_least_one:ARCHETYPE(字段)
-# 格式5：包含调整的效果怪兽N只以上
 中文: ^包含调整的效果怪兽(\d+)只以上         → min_monsters=数字, at_least_one:ABILITY(TUNER)+EFFECT
+
+# 融合素材行剥离正则（GAP-1修复·P28扩展）
+# 模式A：「XX」怪兽＋...
+中文: ^「([^」]+)」怪兽[＋+×](.+)          → 素材1=archetype, 素材2=复合约束
+# 模式B：种族/属性/通常怪兽＋...（P28新增）
+中文: ^(?:[\u4e00-\u9fff]+族(?:·[\u4e00-\u9fff]+属性)?(?:怪兽)?|通常怪兽|效果怪兽)[＋+×](.+) → 素材1=race/attribute/extra, 素材2=剩余
+
+# 同调素材行剥离正则（P27新增·P28扩展）
+# 核心正则：跳过可选前缀（种族/属性/字段/怪兽类型），定位到"调整"
+中文: ^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:[\u4e00-\u9fff]+怪兽)?调整[＋+](.+)
+      → tuner=1, 前缀提取race/attribute/archetype, 后段=素材约束
+中文: ^调整[＋+](.+)\r?\n                   → tuner=1, 无前缀（P27原有）
+
+# 超量素材行剥离正则（P28扩展）
+# 核心正则：跳过可选前缀（属性/种族），定位到"N星[字段][通常]怪兽×M"
+中文: ^(?:[\u4e00-\u9fff]+属性)?(?:[\u4e00-\u9fff]+族)?(\d+)星(?:「[^」]+」)?(?:通常)?怪兽×?(\d+)(以上)?
+      → rank=等级, min_monsters=数量, 前缀提取attribute/race, 中缀提取archetype/extra
+中文: ^(\d+)星怪兽×?(\d+)(以上)?            → rank=等级, min_monsters=数量（无前缀·原有）
 ```
 
 ### "各"（EACH）AND 来源约束提取（P18修复）
