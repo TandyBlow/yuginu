@@ -1,6 +1,13 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P23)**：PLACE_CARD_TO_FIELD 原子类型（G1）、SELF_SPECIAL_SUMMONS_EXACT_NAME 触发条件（G2）、
+> **最新更新 (P24)**：CONDITIONAL_SS_FROM_HAND 扩展正则覆盖无"在手卡存在"模式（G10·P4扩展）、
+> TRIBUTE_SUBSTITUTE_DOUBLE 原子类型与 USE_FACILITATION 触发条件（G11·M1·M2）、
+> named_references 字段名/卡名消歧机制（G12·M3）、SS_SELF 隐式频率折扣（G13·P7）、
+> tribute_ease 正则扩展捕获"作为N只解放"模式（G14·P9）、
+> COND→timing_window 条件联动折扣（G15·M5）、R19 TributeFodder 祭品提供件角色（G16·M4）、
+> 框架可观赏性全面提升：表格对齐、分节视觉分隔、枚举值系统化标注
+>
+> **上版更新 (P23)**：PLACE_CARD_TO_FIELD 原子类型（G1）、SELF_SPECIAL_SUMMONS_EXACT_NAME 触发条件（G2）、
 > TriggerConstraint SELF_IN_GY/SELF_IN_BANISH（G3）、ON_TARGETED 子类型拆分（G4）、
 > EXACT_NAME scope 在 SS 中的 quality_multiplier（G5）、指名关联参考图机制（G6）、
 > cost 复用效率建模（G7）、TUNER ISD 加成（G8）、前导句剥离正则补全（G9）、
@@ -113,13 +120,17 @@ Card {
 
 > **禁止**：不再从卡名正则、效果文本推断、编号前缀、后缀模式等任何启发式方法提取字段。字段只从 setcode 查，查不到就没有。
 
-**named_references 提取规则（P23新增）**：
-- 扫描该卡完整效果文本（含条件、费用、效果本体）中出现的所有 `「([^」]+)」` 包围的精确卡名
-- 排除自身卡名（`C.name`）→ 仅保留对其他卡名的引用
+**named_references 提取规则（P23新增·P24强化·G12）**：
+- 扫描该卡完整效果文本（含条件、费用、效果本体）中出现的所有 `「([^」]+)」` 包围的名称
+- 排除自身卡名（`C.name`）→ 仅保留对其他卡名/字段名的引用
 - 排除仪式召唤条件中的仪式魔法卡名（如"「XX」降临"中的 XX，已存入 ritual_spell_required）
-- 每个引用卡名存入 `named_references` 集合
-- 此集合用于 §5.8 指名关联参考图构建：若卡 A 引用了卡 B 的卡名，则建立有向边 A→B
-- 也用于 SYN 维度自动发现非 setcode 体系的软字段关联
+- **P24强化·字段名/卡名消歧（G12·M3）**：对每个提取的 `「名称」` 做消歧判断：
+  1. 查询 `strings.conf` 中 `!setname` 映射表——若该名称对应一个已知字段（setcode 非 0）→ 标记为 `archetype_reference`（字段引用），**不存入** `named_references`，而是存入新增的 `field_references: Set[str]` 集合
+  2. 若对应一个已知的精确卡名（cards.cdb 中存在）→ 标记为 `card_reference`（卡名引用），存入 `named_references`
+  3. 若既非已知字段也非已知卡名（罕见情况）→ 默认存入 `named_references`（保守处理为卡名引用），同时记录 warning
+- 此消歧防止 `「娱乐伙伴」` 等字段名被误当作精确卡名存入 named_references，从而避免在 §5.8 指名关联参考图中产生一条从不存在的"卡名（实为字段名）"出发的无效有向边
+- `named_references` 仅含确切的卡名引用，用于 §5.8 指名关联参考图构建
+- `field_references` 含字段名引用，用于 SYN 维度中字段协同的额外路径发现
 ```
 
 ### 2.3 效果文本结构化：Effect 对象
@@ -265,7 +276,7 @@ Effect {
 | IGNITION | 无触发条件，主要阶段主动发动 | 起动效果 |
 | ON_ANY | 无条件，随时可发动（如手坑的"丢弃发动"） | |
 | ON_ACTIVATION_CONDITIONAL | "自己/对方场上有[条件]的场合才能发动" | 魔法/陷阱卡带场上条件才能发动（非怪兽自身存在区域的条件） |
-| CONDITIONAL_IGNITION_FROM_HAND | "这张卡在手卡存在，[条件]的场合才能发动" | 需要满足场上条件的手卡起动效果 |
+| CONDITIONAL_IGNITION_FROM_HAND | "这张卡在手卡存在，[条件]的场合才能发动" / "[场上条件]，这张卡可以从手卡特殊召唤"（P24扩展·G10） | 需要满足场上条件的手卡起动效果。**P24扩展**：新增对「[条件]的场合，这张卡可以从手卡特殊召唤」模式的匹配。此模式的特征是：(1) 文本含条件子句（如"对方场上有怪兽存在，自己场上没有怪兽存在的场合"）；(2) 效果结果是从手卡自身特召；(3) 但不含显式的"这张卡在手卡存在"声明。提取正则：`(.+?)的场合.{0,5}这张卡可以从手卡特殊召唤`——优先检测条件+手卡特召模式，匹配后 trigger_condition 设为 CONDITIONAL_IGNITION_FROM_HAND（扩展版），且 timing_window_multiplier 额外 ×0.70（条件概率折扣，见 G15·M5）。与 IGNITION_FROM_HAND 的区别：后者无条件子句（无条件从手卡自跳），前者有场上条件约束 |
 | CONDITIONAL_IGNITION_FROM_GY | "这张卡在墓地存在，[条件]的场合才能发动" | 需要满足场上条件的墓地起动效果 |
 | CONDITIONAL_IGNITION_FROM_HAND_GY | "这张卡在手卡·墓地存在，[条件]的场合才能发动" | 需要满足场上条件的手卡/墓地双位置起动效果 |
 | CONDITIONAL_IGNITION_FROM_BANISH | "这张卡在除外状态，[条件]的场合才能发动" | 需要满足场上条件的除外区起动效果 |
@@ -280,6 +291,7 @@ Effect {
 | AUTO_APPLY_FLAG_THEN_TRIGGER | "被送去墓地的回合的结束阶段才能发动" / "被[事件X]的回合的[阶段Y]才能发动" | **复合/延迟触发**：一级事件（送墓）标记卡片状态，在当回合特定阶段延迟触发二级效果。需要两个条件同时满足：（1）一级事件已发生；（2）特定阶段已到达。实现为 CompoundTrigger（见下文） |
 | PENDULUM_SCALE_PASSIVE | 灵摆效果文本中无"发动"关键词、无触发条件、且在灵摆区持续适用的效果（如"自己不是X属性怪兽不能灵摆召唤"） | **灵摆区持续规则效果**：只要该卡在灵摆区存在就持续适用的规则/自肃效果，不进入连锁、无需发动声明。区别于 PASSIVE（怪兽区），此效果的作用域是灵摆区。spell_speed = 0（不适用spell_speed体系），timing_word = N/A。在 §3.2.1 H1.1 中，此类型的自肃效果使用 penduum_scale_lock 模型单独计分 |
 | USE_RESTRICTION | "把这张卡作为同调素材的场合，不是[约束]的同调召唤不能使用" / "这张卡不能作为[同调/链接/超量/融合]素材" | **使用方式限制**：怪兽自身的素材使用约束，限制该卡能/不能参与哪种召唤、被用于什么用途。非触发条件、非自肃（不限制玩家整回合行为），而是该卡自身的使用规则。spell_speed = N/A（不进入连锁）。在 §4.3 自肃体系中使用专门的 use_restriction_penalty 建模 |
+| USE_FACILITATION | "这张卡可以作为[数字]只的数量解放" / "这张卡可以当作[数字]只的祭品"（P24新增·G11） | **使用方式增益**（P24新增·M2）：怪兽自身带有的被动召唤便利性——该卡被用作上级召唤/仪式召唤/融合召唤素材时，可以作为**多隻**的等效素材对待。这是 USE_RESTRICTION 的镜像概念（正面增益 vs 负面限制）。spell_speed = 0（不进入连锁，自动适用），timing_word = N/A。提取正则：`这张卡可以作为(\d+)只的(数量解放|解放|祭品)` / `这张卡可以当作(\d+)只(的)?(祭品|解放)`。在 ICP 中映射为 TRIBUTE_SUBSTITUTE_DOUBLE 原子（base_value=1.2，见 §3.2.1 U），在 tribute_ease 中为 D 中其他上级怪兽提供等效祭品供给修正（见 §4.1.1 G14） |
 | SUMMON_RULE | "这张卡用[方式]才能从额外卡组特殊召唤" / "这张卡不能通常召唤。必须用[方式]才能特殊召唤" | **召唤规则/正规出场手续**：不是效果，而是卡片自身的出场规则约束。不进入连锁、不需要发动声明。在 ICP 计分中**完全跳过**（不参与原子效果计分），仅在 ISD（§4.1.2）中作为素材约束和替代出场路径禁用依据。spell_speed = 0（不进入连锁），不适用于任何原子效果提取。判定方法：文本含"才能从额外卡组特殊召唤"或"不能通常召唤。必须用"等规则约束模式，且不含"发动""触发"关键词 → SUMMON_RULE |
 | NAME_TREATED_AS_ARCHETYPE | "在规则上也当作「XX」卡使用" | **非效果性规则声明**：该卡在规则上被视为另一个字段的成员。这不是效果，不能被无效化。实际影响：（1）在规则上属于目标字段 → 可被该字段的检索/支援卡触及；（2）可作为仅限该字段召唤的素材。在 ICP 计分中**不参与**原子效果计分；仅在 SYN 的 trait_synergy 中产生字段协同分，以及 SEARCH_ACC 中提升检索可达性。提取后将目标字段追加到 Card.archetypes。spell_speed = 0（不进入连锁）。提取正则：`规则上也当作「([^」]+)」卡使用` |
 | NAME_TREATED_AS_SPECIFIC_CARD | "这张卡的卡名当作「XX」使用" / "这张卡的卡名只要在[区域]存在当作「XX」使用" | **非效果性卡名替代规则声明**：该卡在规则上被视为另一张**具体卡名**的卡。区别于 NAME_TREATED_AS_ARCHETYPE（字段级别），此声明是**卡名级别**的。不是效果、不进入连锁、不能被无效化。实际影响：（1）可被任何检索目标卡名的卡找到 → 提升 SEARCH_ACC；（2）可作为需要目标卡名作为指定素材的召唤素材；（3）可触发/被触发任何涉及目标卡名的效果。提取正则：`(这张卡的)?卡名(只要在[^存]*存在)?当作「([^」]+)」使用`。处理方式：提取目标卡名存入 `Card.treated_as_name`，在 SEARCH_ACC 中为该卡增加等效检索路径，在 trait_synergy 中向目标卡名的字段追加协同分。spell_speed = 0（不进入连锁）。详见 §2.4.1.10 |
@@ -333,13 +345,14 @@ CompoundTrigger {
 2. SUMMON_RULE（召唤规则）
 3. AUTO_APPLY_ON_SUMMON（自动适用效果）
 4. PENDULUM_SCALE_PASSIVE（灵摆区持续效果）
-5. USE_RESTRICTION（使用方式限制）
-6. NAME_TREATED_AS_ARCHETYPE（规则上也当作「XX」卡使用）
-7. NAME_TREATED_AS_SPECIFIC_CARD（卡名当作「XX」使用）
-8. CONDITIONAL_IGNITION_FROM_*（条件式起动效果）
-9. IGNITION_FROM_HAND / IGNITION_FROM_PENDULUM_ZONE（手发/灵摆区起动）
-10. ON_ACTIVATION_CONDITIONAL（魔陷带条件发动）
-11. ON_* 标准触发条件枚举匹配
+5. USE_FACILITATION（使用方式增益·P24新增）
+6. USE_RESTRICTION（使用方式限制）
+7. NAME_TREATED_AS_ARCHETYPE（规则上也当作「XX」卡使用）
+8. NAME_TREATED_AS_SPECIFIC_CARD（卡名当作「XX」使用）
+9. CONDITIONAL_IGNITION_FROM_*（条件式起动效果）
+10. IGNITION_FROM_HAND / IGNITION_FROM_PENDULUM_ZONE（手发/灵摆区起动）
+11. ON_ACTIVATION_CONDITIONAL（魔陷带条件发动）
+12. ON_* 标准触发条件枚举匹配
 
 > 各类型的详细判定逻辑见下方子章节。
 
@@ -383,6 +396,10 @@ CompoundTrigger {
 #### 2.4.1.5 USE_RESTRICTION（使用方式限制）
 
 文本含"把这张卡作为[同调/融合/链接/超量]素材的场合...不能使用"或"这张卡不能作为[XX]素材"。spell_speed=N/A。在 §4.3 中以 use_restriction_penalty 处理。区别于自肃：只限制该卡自身的素材路径，不限制玩家全局行为。
+
+#### 2.4.1.5b USE_FACILITATION（使用方式增益·P24新增·G11）
+
+文本含"这张卡可以作为[N]只的数量解放"或"这张卡可以当作[N]只的祭品"。spell_speed=0（不进入连锁，自动适用的规则属性）。这是 USE_RESTRICTION 的镜像：正面增益而非负面限制。该卡被用作上级召唤/仪式召唤素材时等效于提供 N 只祭品的价值。在 ICP 中通过 TRIBUTE_SUBSTITUTE_DOUBLE 原子贡献（见 §3.2.1 U），在 tribute_ease 中为 D 中上级怪兽提供等效祭品供给修正（见 §4.1.1）。extract正则：`这张卡可以作为(\d+)只的(数量解放|解放|祭品)` / `这张卡可以当作(\d+)只(的)?(祭品|解放)`。
 
 #### 2.4.1.6 CONDITIONAL_IGNITION 系列（条件式起动效果）
 
@@ -524,7 +541,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 
 | 枚举值 | 中文文本模式 | 说明 |
 |--------|-------------|------|
-| NO_RESTRICTION | 无限制文本 | 可无限次使用（受其他约束） |
+| NO_RESTRICTION | 无限制文本 | 可无限次使用（受其他约束）。**P24修复·G13**：对包含 SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY 原子的怪兽效果，若文本中无任何频率限制声明（即匹配到 NO_RESTRICTION），则这些 SS_SELF 原子的 frequency_multiplier 自动降级为 1.5（SOFT_OPT 等效），而非默认的 2.0。理由：现代游戏王中几乎所有"从手卡自身特召"的效果都有 Hard OPT 或 Soft OPT，"完全无限制从手卡特召"在现代卡中极为罕见（仅存在于极少数早期旧卡）。此默认折扣仅适用于怪兽卡的 SS_SELF 类原子（魔陷天然 ONE_TIME_USE 不受影响）。若 OCG 裁定确认该卡确实无频率限制（需外部数据，非文本推断），可手动覆盖为 2.0 |
 | ONE_TIME_USE | 天然一次性（魔法/陷阱卡发动后送墓） | 仅一次性使用，不可循环 |
 | HARD_OPT_CARDNAME | "这个卡名的效果1回合只能使用1次" | 全卡 Hard OPT |
 | HARD_OPT_CARDNAME_VARIANT_LAUNCH | "「XX」在1回合只能发动1张" | 卡名级发动次数限制（与HARD_OPT_CARDNAME同效，frequency_multiplier=1.0） |
@@ -585,6 +602,7 @@ patterns = {
    - `NAME_TREATED_AS_ARCHETYPE`
    - `SUMMON_RULE`
    - `USE_RESTRICTION`
+   - `USE_FACILITATION`（P24新增·G11："可以作为N只的数量解放"等被动增益声明，非主动效果，不生成 Effect）
    - **`卡名级发动次数限制前导句`**（P19修复）：匹配 `「([^」]+)」在1回合只能发动1张`。此句是卡名级的发动次数限制声明（非效果文本的一部分），应在效果分段前剥离。剥离后：
      - 提取的卡名存入 `frequency_restriction_source` 字段
      - 频率限制标记为 `HARD_OPT_CARDNAME_VARIANT_LAUNCH`（见 §2.5）
@@ -1765,6 +1783,50 @@ destroy_substitute_score = Σ(dest_sub_atom.value × max_uses_ratio × frequency
 
 ---
 
+**U. 祭品数量增益（TRIBUTE_SUBSTITUTE_DOUBLE·P24新增·G11）**
+
+判定边界：该卡自身带有"用于上级召唤时作为2只（或N只）解放"的被动增益能力。这不是主动发动的效果，而是该卡固有的召唤便利性属性——类似于 is_tuner 之于同调召唤，此属性使该卡在上级召唤场景中具有"倍化祭品"的价值。
+
+| 子类型 | 价值 | 说明 |
+|--------|------|------|
+| TRIBUTE_SUBSTITUTE_DOUBLE | 1.2 | 自身可作为2只的数量解放（默认值，适用于"可以作为2只的数量解放"模式） |
+| TRIBUTE_SUBSTITUTE_TRIPLE | 1.8 | 自身可作为3只的数量解放（如"这张卡可以作为3只的数量解放"——极为罕见） |
+| TRIBUTE_SUBSTITUTE_DYNAMIC | 0.7×N | 自身可作为N只解放（N从文本提取）。默认 N=2 |
+
+**特性**：
+- `spell_speed = 0`（不进入连锁，自动适用的规则属性）
+- `trigger_condition = USE_FACILITATION`（不触发，不发动，是卡牌自身的被动增益规则）
+- `frequency_multiplier = 1.0`（无"次数"概念——只要此卡在场且被用于上级召唤，该增益始终适用）
+- `timing_window = 1.0`（持续适用，无需触发窗口）
+- `timing_word = N/A`
+- `quality_multiplier = 1.0`（无范围约束，仅作用于自身）
+
+**TRIBUTE_SUBSTITUTE_DOUBLE 的 ICP 聚合**：
+```
+tribute_multiplier_score = base_value × 0.15 × discount_factor
+```
+- `0.15` 为被动增益专用缩放系数
+- `discount_factor`：若 D 中存在 ≥3 张需要祭品的上级怪兽（Lv5+）→ 1.0；若 D 中仅 1~2 张 → 0.6；若 D 中无上级怪兽 → 0.2（"双祭品"无人利用，基本是闲置属性）
+- **条件激活 discount**：若该卡有效果可将自身特召上场（如 SS_SELF_FROM_HAND），则 discount_factor ×1.5（自跳上场后被用作祭品的实际可行性显著提高）
+
+**在 tribute_ease 中的贡献**（§4.1.1·G14扩展）：
+- 此卡的 TRIBUTE_SUBSTITUTE_DOUBLE 属性在 `tribute_ease` 公式中被扫描，为 D 中上级怪兽提供"等价祭品供给"修正
+- 若此卡有效果可特召自身 → 有效等价祭品 = N（自身可作为N只解放）
+- 若此卡无自身特召手段需占用通召 → 有效等价祭品 = N × 0.5
+
+**与 COST_TRIBUTE 的关系澄清**：
+- COST_TRIBUTE（-2.0）是费用的扣除——"解放自己场上1只怪兽作为费用"
+- TRIBUTE_SUBSTITUTE_DOUBLE（+1.2）是正收益——"自身被用作素材时等效于提供更多祭品价值"
+- 两者是互补关系：COST_TRIBUTE 是这卡的某个效果发动时支付"解放"的费用（扣分），TRIBUTE_SUBSTITUTE_DOUBLE 是这卡自身出场后被别人用于上级召唤时的增益（加分）
+
+**示例（娱乐伙伴 时事秀舞者 效果②）**：
+- base_value = 1.2（可作为2只解放）
+- D 中假设有 2 张 Lv5+ 上级怪兽 → discount_factor = 0.6
+- 该卡有效果①（SS_SELF_FROM_HAND 自身特召）→ discount_factor ×1.5 = 0.9
+- tribute_multiplier_score = 1.2 × 0.15 × 0.9 = 0.162
+
+---
+
 **I. 遗言（FLOATING）**
 
 "离场"触发效果的价值计算：
@@ -2820,8 +2882,9 @@ tribute_ease = min(1.0,
 
 "代替祭品"文本模式：
 ```regex
-(可以作为\d只解放的代替|当作\d只(的)?解放|可以(把|将).*作为解放的代替|不需要解放)
+(可以作为\d只解放的代替|当作\d只(的)?解放|可以(把|将).*作为解放的代替|不需要解放|可以作为\d只的数量解放|可以作为\d只的(数量)?(解放|祭品))
 ```
+**P24扩展·G14**：新增 `可以作为\d只的数量解放` 和 `可以作为\d只的(数量)?(解放|祭品)` 模式，捕获"娱乐伙伴 时事秀舞者"效果②中"这张卡可以作为2只的数量解放"等被动增益表述。匹配后：(1) 在 `tribute_ease` 中为该卡计入"可替代祭品"修正；(2) 若该卡自身有效果可将其特召上场（如 SS_SELF_FROM_HAND），则 D 中上级怪兽的 ISD 计算中可假设该卡在场时提供 2x 祭品供给
 
 "衍生物产量"计算：
 对 D 中每张卡，提取其 TOKEN 生成效果（见 3.2.1 E）的 token_count。使用中位数作为 representative。
@@ -3741,6 +3804,47 @@ for each effect in parsed_C.effects:
 | 需要超量/同调/融合怪兽 | -1.0 | D中该召唤类型怪兽占比×1.5 | |
 | 需要特定等级怪兽 | -1.5 | D中该等级怪兽占比×2.0 | |
 
+**COND→timing_window 条件联动折扣（P24新增·G15·M5）**：
+
+当 COND 扣分反映了发动条件的存在性约束（如"对方场上有怪兽存在，自己场上没有怪兽存在的场合"）时，该条件不仅降低 ISD（可出性），也同步收窄 ICP（单卡强度）中的 timing_window——因为条件不满足时效果完全无法发动。为防止"ISD 降低但 ICP 不变"的不一致，引入联动折扣：
+
+```
+# 对于 trigger_condition ∈ {CONDITIONAL_IGNITION_FROM_HAND, CONDITIONAL_IGNITION_FROM_GY,
+#   CONDITIONAL_IGNITION_FROM_HAND_GY, CONDITIONAL_IGNITION_FROM_BANISH,
+#   CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE, IGNITION_FROM_HAND（扩展版·含场上条件）}
+
+cond_penalty = Σ(该效果的 COND 扣分)
+if cond_penalty < 0:  # 存在发动条件
+    # 条件满足概率 P(cond_met) 的保守估计：
+    # cond_penalty 从基准 0 到最低约 -4.0
+    # P(cond_met) ≈ 1.0 - abs(cond_penalty) / 5.0（线性映射，上限 1.0，下限 ≈ 0.2）
+    P_cond_met = max(0.2, 1.0 - abs(cond_penalty) / 5.0)
+    
+    # timing_window 联动折扣
+    cond_timing_discount = 0.50 + 0.50 × P_cond_met
+    # 范围：0.60（严苛条件）到 1.0（无条件）
+    
+    # 将该折扣应用于该 Effect 中所有原子的 timing_window_multiplier
+    for atom in effect.atoms:
+        atom.timing_window_multiplier *= cond_timing_discount
+```
+
+**折扣示例**：
+| COND 扣分 | P(cond_met) | cond_timing_discount | 实际效果 |
+|----------|------------|---------------------|--------|
+| 0（无条件） | 1.0 | 1.0 | 无折扣，timing_window 不变 |
+| -1.0 | 0.80 | 0.90 | 轻微折扣（"自己场上没有怪兽"等易满足条件） |
+| -1.5 | 0.70 | 0.85 | 中等折扣（"对方有怪+自己空场"） |
+| -2.5 | 0.50 | 0.75 | 明显折扣（"自己场上有特定字段怪兽2只以上"） |
+| -4.0 | 0.20 | 0.60 | 大幅折扣（"手卡为0张"等苛刻条件） |
+
+**本卡（娱乐伙伴 时事秀舞者）的应用**：
+- 效果① COND 扣分 = -1.5（"对方场上有怪兽存在，自己场上没有怪兽存在的场合"）
+- P(cond_met) = 1.0 - 1.5/5.0 = 0.70
+- cond_timing_discount = 0.50 + 0.50 × 0.70 = 0.85
+- SS_SELF_FROM_HAND 的 timing_window（原=1.0，IGNITION 级别）→ 1.0 × 0.85 = 0.85
+- 联合修复前 P4 的问题（回退为 IGNITION → timing_window=1.0 高估约 18%）
+
 **自肃惩罚计算**：
 
 若 C 包含自肃（self_lock）：
@@ -4504,17 +4608,44 @@ if C matches LinkClimber:
 # 若 C 同时匹配 R18 LinkClimber 和 R7 BoardBreaker → 取最大值
 if C matches LinkClimber and C matches BoardBreaker:
     role_score = max(base_bonus_linkclimber, base_bonus_breaker)
+
+# R19 TributeFodder（祭品提供件）角色匹配（P24新增·G16）
+if C matches TributeFodder:
+    role_count_in_D = count_cards_with_role(D, TributeFodder)
+    # 计算基础加成（由"可作为N只解放"决定）
+    tribute_count = 提取C的TRIBUTE_SUBSTITUTE_DOUBLE原子的倍率（默认2）
+    if tribute_count >= 3:
+        base_bonus = 2.0
+    else:  # 2只
+        base_bonus = 1.5
+    # 自身特召可用性：若该卡可从手卡自跳（SS_SELF_FROM_HAND）→ 无需消耗通召即可成为祭品
+    if C 有效果含 SS_SELF_FROM_HAND 或 SS_SELF_FROM_GY 或 IGNITION_FROM_HAND:
+        base_bonus *= 1.5  # 自跳后立即充当祭品，战略价值倍增
+    # D中上级怪兽密度：无"被服务对象"则此角色价值缩水
+    lv5plus_count = count_monsters_in_D_with_level_ge(D, 5)
+    if lv5plus_count < 2:
+        base_bonus *= 0.3  # 几乎无人利用此属性
+    elif lv5plus_count < 4:
+        base_bonus *= 0.7
+    if role_count_in_D == 0:
+        role_score += base_bonus
+    elif role_count_in_D <= 2:
+        role_score += base_bonus * 0.6
+    elif role_count_in_D <= 4:
+        role_score += base_bonus * 0.3
+    else:
+        role_score += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
 ```
 
 **策略权重修饰**（根据 5.1 判定的策略类型）：
 
-| 策略类型 | Starter 权重 | Extender 权重 | EndBoard 权重 | Searcher 权重 | Handtrap 权重 | BoardBreaker 权重 | Beatstick 权重 | GrudgeFloater 权重 | MillTrigger 权重 | FusionPayout 权重 | LinkClimber 权重 |
+| 策略类型 | Starter 权重 | Extender 权重 | EndBoard 权重 | Searcher 权重 | Handtrap 权重 | BoardBreaker 权重 | Beatstick 权重 | GrudgeFloater 权重 | MillTrigger 权重 | FusionPayout 权重 | LinkClimber 权重 | TributeFodder 权重 |
 |---------|-------------|--------------|--------------|-------------|--------------|-----------------|---------------|-------------------|--------------------|--------------------|
-| COMBO | ×1.5 | ×1.5 | ×1.2 | ×1.3 | ×0.8 | ×0.7 | ×0.6 | ×0.8 | ×2.0 | ×1.0 | ×1.5 |
-| CONTROL | ×1.0 | ×0.8 | ×1.5 | ×1.2 | ×1.5 | ×1.0 | ×1.0 | ×1.2 | ×0.8 | ×0.8 | ×0.8 |
-| AGGRO | ×1.2 | ×1.0 | ×1.0 | ×1.0 | ×0.7 | ×1.3 | ×1.8 | ×0.9 | ×0.6 | ×0.9 | ×1.0 |
-| BURN | ×0.8 | ×0.5 | ×0.5 | ×1.0 | ×0.5 | ×0.5 | ×0.8 | ×1.0 | ×0.5 | ×2.0 | ×0.7 |
-| MIDRANGE | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.5 | ×1.2 |
+| COMBO | ×1.5 | ×1.5 | ×1.2 | ×1.3 | ×0.8 | ×0.7 | ×0.6 | ×0.8 | ×2.0 | ×1.0 | ×1.5 | ×1.8 |
+| CONTROL | ×1.0 | ×0.8 | ×1.5 | ×1.2 | ×1.5 | ×1.0 | ×1.0 | ×1.2 | ×0.8 | ×0.8 | ×0.8 | ×0.9 |
+| AGGRO | ×1.2 | ×1.0 | ×1.0 | ×1.0 | ×0.7 | ×1.3 | ×1.8 | ×0.9 | ×0.6 | ×0.9 | ×1.0 | ×1.5 |
+| BURN | ×0.8 | ×0.5 | ×0.5 | ×1.0 | ×0.5 | ×0.5 | ×0.8 | ×1.0 | ×0.5 | ×2.0 | ×0.7 | ×0.5 |
+| MIDRANGE | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.5 | ×1.2 | ×1.3 |
 
 **策略权重修饰（ScaleProvider、TunerProvider 列）**：
 
