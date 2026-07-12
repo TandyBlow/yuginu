@@ -3168,7 +3168,7 @@ rider_patterns = {
 
 | 范围类型 | 乘数 | 判定 |
 |---------|------|------|
-| EXACT_NAME | 1.0 | 效果指定了精确的卡名 |
+| EXACT_NAME | 1.0 | 效果指定了精确的卡名。**P36新增**：若 scope 同时带有 `exclude_exact_name` 修饰器（如"除了「XX」以外"），quality_multiplier 额外 ×0.92（排除自身卡名后目标池约少1张，对大多数字段范围影响极小，约8%折扣；但对仅指定EXACT_NAME的场景，排除自身后目标池为空 → quality=0，效果无合法目标）。提取正则：`「([^」]+)」以外` / `除了「([^」]+)」`。提取后：(1) 从 scope 组中提取排除的卡名；(2) 设置该 ScopeGroup 的 exclude_exact_name 字段；(3) 判定排除后的目标池大小：若原来的 scope 仅含 EXACT_NAME 且排除的卡名恰好等于该 EXACT_NAME → 目标池为空，quality_multiplier=0（无法满足）；若原 scope 含 ARCHETYPE → target_pool_size = 字段怪兽数，排除1张影响微小 → ×0.92 |
 | EXACT_NAME_SS | 0.85 | **P23新增·G5**：EXACT_NAME scope 在 SPECIAL_SUMMON 中的专用质量乘数。精确卡名在特召中的语义与 SEARCH 不同——你知道会出什么（确定性溢价），但只能出那张卡（范围收窄）。取 0.85 介于 ARCHETYPE(0.9) 和 RACE(0.8) 之间，反映"精确但灵活度受限"的特召语义。若同时匹配 SEARCH（如从卡组特召精确卡名），SEARCH 使用自身的 search_precision_multiplier 而非此乘数 |
 | ARCHETYPE | 0.9 | 效果指定了字段 |
 | ARCHETYPE_CARD | 1.0 | 效果指定了字段的"卡"（含怪兽+魔法+陷阱，范围比仅字段怪兽广） |
