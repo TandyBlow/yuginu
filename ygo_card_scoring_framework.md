@@ -1,11 +1,17 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P35)**：条件性效果获得 ConditionalEffectGrant 机制——覆盖「这张卡有「XX」在作为超量素材的场合，得到以下效果」的素材条件解锁模式（XYZ怪兽常见，填补系统性缺口·GAP-CRITICAL）；
-> ON_*_SUMMON 自身约束效果的物理一次性自动修正——frequency_multiplier 从 NO_RESTRICTION(×2.0) 自动修正为 ×1.0，防止高估每copy仅触发一次的效果（GAP-MEDIUM）；
-> BATTLE_POSITION scope 质量乘数子类型分化——FACEUP_ATTACK(0.75) / FACEUP_DEFENSE(0.75) / FACEDOWN_DEFENSE(0.65) / ANY_DEFENSE(0.80)，替代统一0.9的粗粒度建模（GAP-LOW）；
-> 超量素材数量 min_monsters>2 的 ISD specificity 额外折扣——M=3→×0.667, M=4→×0.50，反映多素材凑齐难度（ISSUE-4.3修复）；
-> 取对象可选择性溢价与 BATTLE_POSITION scope 窄化的交互折扣——窄scope时取对象非取对象加成从×1.3降为×1.15~×1.05（ISSUE-4.4修复）；
-> ICP 聚合公式新增 conditional_effect_grant_factor 乘数位；框架可观赏性：ConditionalEffectGrant 结构定义、§2.6 规则8提取、质量乘数子类型表
+> **最新更新 (P36)**：系统性缺口修复——覆盖"自毁→墓地触发"设计的完整建模路径（基于废铁金刚抽检分析）；
+> 物理一次性修正白名单扩展至 ON_SUMMON / ON_NORMAL_SUMMON（GAP-MEDIUM扩展）；
+> 新增 DESTROYED_BY_ARCHETYPE_EFFECT TriggerConstraint——"被名字带有「XX」的卡的效果破坏"约束的专用建模（GAP-CRITICAL）；
+> 新增 EXCLUDE_EXACT_NAME scope 修饰器——"除了「XX」以外"的排除语义建模；
+> 墓地触发回收效果的物理频率约束——NO_RESTRICTION 自动降级为 ×1.5（SOFT_OPT等效）；
+> ISD 出场即自毁折扣建模——自毁型怪兽的"在场价值=0"修正（×0.65~×0.80）；
+> VUL 出场即自毁豁免 + 墓地状态脆弱性子系统——自毁怪兽跳过场上脆弱性，转入墓地脆弱性维度；
+> 跨效果因果链扩展——自毁→墓地触发因果链 bonus（+0.35~+0.50，含精密字段约束溢价）；
+> 设计性负面效果净收益建模（§3.4.1）——统一量化"为正面效果付出的设计成本"；
+> 资源转换效率模型（§3.4.2）——"付出→收益"链条的投入产出比度量；
+> ICP 聚合公式新增 self_destruct_design_cost 和 resource_conversion_bonus 位；
+> 框架可观赏性：新增导航锚点 §2.4.2 DESTROYED_BY_ARCHETYPE_EFFECT、§3.4.1~§3.4.2、§4.1.1 自毁 ISD 折扣、§6.3 墓地脆弱性
 >
 > **上版更新 (P34)**：LOCK_ACTIVATE 原子粒度拆分——LOCK_ACTIVATE_SPELL / LOCK_ACTIVATE_TRAP / LOCK_ACTIVATE_SPELL_TRAP 三态建模，修复「宣言单一卡种类封锁」被高估为「魔法·陷阱全封」的粒度问题（GAP-1）；
 > LOCK 新增 activation_window 字段——区分「全回合无条件封锁」与「仅在自己怪兽攻击时生效」的条件性LOCK窗口，防止 2~3 倍高估（GAP-2）；
@@ -608,6 +614,7 @@ SummonMaterialCondition {
 | BATTLE_OPPONENT_ATK_RANGE | "和攻击力X以上的怪兽进行战斗" | 战斗触发 + 对手攻击怪兽的ATK在指定范围内。提取 min_atk（如"攻击力2200以上"→ min=2200）和 max_atk（如"攻击力X以下"→ max=X，无上限则为None）。此约束直接影响：（1）timing_window_multiplier 额外 ×0.85；（2）在 TI 匹配时作为 AND 条件检查，D 中若对方无 ATK≥X 的怪兽则该效果的 MAT/DB=0；（3）在 MAT DB 计算中，若对手卡组 ATK 中位数 < min_atk，则该效果触发概率急剧下降 |
 | SELF_MONSTER_IN_BATTLE | "自己怪兽进行战斗"（P30新增·GAP-5） | **己方怪兽参战约束**：战斗触发的前导条件——参战方必须是己方怪兽（而非对方怪兽）。此约束限定战斗方向：(1) 己方怪兽主动攻击（己方回合）→ 可触发；(2) 对方攻击己方怪兽（对方回合）→ 同样可触发（参战方仍为己方怪兽）。此约束不限定回合，仅限定"战场上谁的怪兽进入了战斗"。timing_window_multiplier 额外 ×0.90（相比"任意怪兽进行战斗"，约一半的战斗中己方怪兽是参战方）。提取正则：`自己怪兽进行战斗` / `自己的怪兽进行战斗` / `己方怪兽进行战斗`。此约束检测后自动与 trigger_condition（如 ON_DAMAGE_STEP_START）搭配，计算复合 timing_window |
 | EXCLUDES_SELF_AS_PARTICIPANT | "这张卡以外的自己怪兽"（P30新增·GAP-5） | **排除自身参战约束**：战斗触发或效果适用的前导条件——自身（C）不能是战斗的参战方，必须由其他怪兽进入战斗。此约束在卡自身 ATK 极低（如本卡 ATK=0）时几乎总是满足（玩家不会让 ATK=0 的卡主动攻击），但在特定情况下有意义：(1) 若 C 有 PASSIVE ATK 增益（出场后 ATK ≠ 0 → C 变成潜在参战方），则此约束排除了 C 攻击或被攻击触发效果的路径；(2) 若 C 被对手效果强制攻击，此约束使效果不触发。timing_window_multiplier 额外 ×0.92（自身偶尔会参战，约8%概率）。提取正则：`这张卡以外的(自己)?怪兽` / `这张卡以外的己方怪兽`。此约束常与 SELF_MONSTER_IN_BATTLE 同时出现（如"这张卡以外的自己怪兽进行战斗的伤害步骤开始时"→ SELF_MONSTER_IN_BATTLE + EXCLUDES_SELF_AS_PARTICIPANT），复合折扣 = 0.90 × 0.92 × 0.90（组合折中）= 0.745。提取规则：在条件子句解析（§2.4.2 提取规则）中，检测"这张卡以外"→ EXCLUDES_SELF；检测"自己怪兽"+"战斗"→ SELF_MONSTER_IN_BATTLE。两者均为战斗相关 TriggerConstraint，relation=AND（必须同时满足） |
+| **DESTROYED_BY_ARCHETYPE_EFFECT** | "被名字带有「XX」的卡的效果破坏"（P36新增·GAP修复） | **P36新增**：被特定字段卡的效果破坏的约束。trigger_condition 基础为 ON_DESTROYED / ON_EFFECT_DESTROYED，但破坏来源被进一步限定为"卡名含有指定字段的卡的效果"。此约束将触发窗口从"任意效果破坏"收窄到"仅指定字段的卡的效果破坏"，显著降低触发概率：(1) 需在己方卡组D中存在该字段且能主动破坏己方卡的效果（通常只有本家卡才具备此能力）；(2) 对方极少使用该字段的卡且恰好破坏此卡。timing_window_multiplier 额外 ×0.40（保守估计触发概率约为泛用被破坏的40%，因依赖己方有+场上同时有可被破坏的此卡+有本家破坏效果可用）。提取正则：`被名字带有「([^」]+)」的卡的效果破坏` / `被「([^」]+)」卡的效果破坏`。提取后：(1) constraint_type=DESTROYED_BY_ARCHETYPE_EFFECT；(2) scope=ScopeCondition(ARCHETYPE, 提取的字段名)；(3) relation=AND。此约束在 TI 匹配（§5.2）中作为 AND 条件检查——需要 D 中存在可主动破坏己方卡且属于指定字段的卡。若 D 中无符合条件的破坏源 → timing_window = 0（此效果在己方卡组中无法触发）。同时触发条件可能从 ON_DESTROYED 细分：若文本仅写"被效果破坏"（不含战斗）→ trigger_condition 先细分为 ON_EFFECT_DESTROYED(0.35)，再叠加此约束(×0.40)=0.14。若文本写"被战斗·效果破坏"（含双路径）→ ON_DESTROYED(0.45)×0.40=0.18。注：若 D 中存在可以主动用自身效果破坏此卡的本家卡，则 `可主动触发修正 ×1.5` 也适用 → 最终窗口=0.14×1.5=0.21 或 0.18×1.5=0.27 |
 
 **BATTLE_OPPONENT_ATK_RANGE 对 timing_window 的双重惩罚**：
 - 基础 timing_window（如 ON_ATTACK_DECLARED）= 0.5
@@ -617,6 +624,7 @@ SummonMaterialCondition {
 
 **TriggerConstraint 对 ICP 的影响**：
 - 有 trigger_constraint 的效果，其 timing_window_multiplier 额外 × 0.85（附加约束使触发时机更窄）
+- **P36新增**：若约束为 DESTROYED_BY_ARCHETYPE_EFFECT → 使用专用乘数 ×0.40（不使用通用 0.85）。理由：此约束不仅要求"被破坏"（基础窗口已含），还要求破坏来源的卡属于特定字段——这显著收窄触发窗口（需要本家有破坏己方卡的效果+手中有该卡+场上同时有可被破坏目标，复合概率远低于 85%）。具体折扣逻辑：(1) 基础 ON_DESTROYED 窗口=0.45；(2) 本家卡破坏己方的概率（对手极少配合）→ 需D中有字段内主动破坏效果，查D中本字段卡的数量destruct_source_count；(3) 若destruct_source_count≥1且至少1张可主动发动破坏→×0.40（本家可主动破坏的复合概率）；若destruct_source_count=0（D中无本家破坏源）→×0.0（效果无法在己方卡组中触发，完全依赖对方，MAT/DB维度处理）；(4) 可主动触发修正仍适用×1.5（玩家可通过选择发动本家卡的效果破坏此卡来主动触发）；(5) 最终窗口=0.45×0.40×1.5=0.27（若D中有本家破坏源）。若D中无本家破坏源→该效果的ICP贡献≈0（仅在对方恰好使用该字段且有破坏效果时有极小概率触发，忽略不计）
 - 若约束为 OPPONENT_TURN 或 OWN_TURN → 不适用上述 0.85 惩罚，而是直接应用对应的回合约束乘数（见 §3.3 时机窗口乘数表），并与基础 timing_window 乘数相乘
   - 如 ON_DAMAGE_STEP(0.2) + OPPONENT_TURN → adjusted = 0.2 × 0.7 = 0.14
   - 如 ON_ATTACK_DECLARED(0.5) + OWN_TURN → adjusted = 0.5 × 0.8 = 0.40
@@ -661,12 +669,15 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 10. （P30新增·GAP-5）若条件子句中出现"这张卡以外的自己怪兽进行战斗" → 提取为两个 TriggerConstraint：(a) SELF_MONSTER_IN_BATTLE（"自己怪兽进行战斗"约束）；(b) EXCLUDES_SELF_AS_PARTICIPANT（"这张卡以外的"约束）。两个约束均为 relation=AND，复合折扣 = 0.90 × 0.92 × 0.90 = 0.745。检测先于通用"战斗"触发词匹配——若条件子句同时含"自己怪兽"和"战斗"且含"这张卡以外"→ 两约束同时提取
 11. （P30新增·GAP-5）若条件子句中出现"自己怪兽进行战斗"但**不含**"这张卡以外" → 仅提取 SELF_MONSTER_IN_BATTLE（己方参战约束），不提取 EXCLUDES_SELF_AS_PARTICIPANT。此时 C 自身参战也可触发效果（如效果文本为"这张卡进行战斗的伤害步骤开始时"，但此情况下 trigger_condition 已通过 ON_ATTACK_DECLARED / ON_DAMAGE_STEP 等直接覆盖，SELF_MONSTER_IN_BATTLE 仅作为额外确认）
 12. 提取的 constraint 存入 Effect.trigger_constraint
+13. （P36新增·GAP修复）若条件子句中出现"被名字带有「XX」的卡的效果破坏" / "被「XX」卡的效果破坏" → DESTROYED_BY_ARCHETYPE_EFFECT。提取「」中的字段名存入 scope=ScopeCondition(ARCHETYPE, 字段名)。此约束的 timing_window 折扣(×0.40)不影响基础触发条件判定——先确定 trigger_condition（ON_DESTROYED/ON_EFFECT_DESTROYED），再叠加此约束的折扣。检测规则：(a) 条件子句含"被"+"破坏"；(b) 含"名字带有「XX」的卡的效果"模式；(c) 「」中的名称需在 strings.conf !setname 中存在（确认是字段而非精确卡名）→ 使用 DESTROYED_BY_ARCHETYPE_EFFECT。若「」中的名称对应精确卡名（cards.cdb中存在且setcode无对应字段）→ 则这是一个更窄的"被特定卡名的卡的效果破坏"约束，应使用 FIELD_HAS_SPECIFIC_CARD 或建立新的 DESTROYED_BY_EXACT_CARD_NAME EffectConstraint（更严厉的折扣 ×0.25）。判定优先级：此规则在通用"被破坏"触发匹配之后、FIELD_HAS_SPECIFIC_CARD 之前执行
 
 ### 2.5 频率限制类型枚举
 
 | 枚举值 | 中文文本模式 | 说明 |
 |--------|-------------|------|
-| NO_RESTRICTION | 无限制文本 | 可无限次使用（受其他约束）。**P24修复·G13**：对包含 SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY / SS_SELF_FROM_BANISH 原子的怪兽效果，若文本中无任何频率限制声明（即匹配到 NO_RESTRICTION），则这些 SS_SELF 原子的 frequency_multiplier 自动降级为 1.5（SOFT_OPT 等效），而非默认的 2.0。理由：现代游戏王中几乎所有"从手卡自身特召"的效果都有 Hard OPT 或 Soft OPT，"完全无限制从手卡特召"在现代卡中极为罕见（仅存在于极少数早期旧卡）。此默认折扣仅适用于怪兽卡的 SS_SELF 类原子（魔陷天然 ONE_TIME_USE 不受影响）。若 OCG 裁定确认该卡确实无频率限制（需外部数据，非文本推断），可手动覆盖为 2.0。\n**P35新增·GAP-MEDIUM修复**：物理一次性触发自动修正——对满足以下全部条件的NO_RESTRICTION效果，frequency_multiplier 自动修正为 1.0（等效ONE_TIME_USE，因为该效果物理上每copy只能触发一次，不因文本未声明频率限制而可复用）：(1) trigger_condition ∈ {ON_XYZ_SUMMON, ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON, ON_LINK_SUMMON, ON_RITUAL_SUMMON}；(2) 文本含"这张卡"（自身约束——效果仅在自身被该方式召唤时触发，而非任意同调/超量等召唤事件）；(3) frequency_restriction == NO_RESTRICTION（文本无频率声明）。理由：一只怪兽在一次决斗中通常只能被特定方式召唤一次（除非被弹回额外卡组后重新召唤，但这需要额外手段+额外资源，正常对局中几乎不会发生），其ON_*_SUMMON触发效果物理上等价于ONE_TIME_USE。若OCG裁定确认该卡可被弹回后重新触发（需外部数据），可手动覆盖为 SOFT_OPT ×1.5。此修正与P24的G13修正不冲突——G13针对SS_SELF类主动效果，此修正针对ON_*_SUMMON被动触发效果——两者作用于不同的效果类型 |
+| NO_RESTRICTION | 无限制文本 | 可无限次使用（受其他约束）。**P24修复·G13**：对包含 SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY / SS_SELF_FROM_BANISH 原子的怪兽效果，若文本中无任何频率限制声明（即匹配到 NO_RESTRICTION），则这些 SS_SELF 原子的 frequency_multiplier 自动降级为 1.5（SOFT_OPT 等效），而非默认的 2.0。理由：现代游戏王中几乎所有"从手卡自身特召"的效果都有 Hard OPT 或 Soft OPT，"完全无限制从手卡特召"在现代卡中极为罕见（仅存在于极少数早期旧卡）。此默认折扣仅适用于怪兽卡的 SS_SELF 类原子（魔陷天然 ONE_TIME_USE 不受影响）。若 OCG 裁定确认该卡确实无频率限制（需外部数据，非文本推断），可手动覆盖为 2.0。\n**P35新增·GAP-MEDIUM修复**：物理一次性触发自动修正——对满足以下全部条件的NO_RESTRICTION效果，frequency_multiplier 自动修正为 1.0（等效ONE_TIME_USE，因为该效果物理上每copy只能触发一次，不因文本未声明频率限制而可复用）：(1) trigger_condition ∈ {ON_XYZ_SUMMON, ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON, ON_LINK_SUMMON, ON_RITUAL_SUMMON}；(2) 文本含"这张卡"（自身约束——效果仅在自身被该方式召唤时触发，而非任意同调/超量等召唤事件）；(3) frequency_restriction == NO_RESTRICTION（文本无频率声明）。理由：一只怪兽在一次决斗中通常只能被特定方式召唤一次（除非被弹回额外卡组后重新召唤，但这需要额外手段+额外资源，正常对局中几乎不会发生），其ON_*_SUMMON触发效果物理上等价于ONE_TIME_USE。若OCG裁定确认该卡可被弹回后重新触发（需外部数据），可手动覆盖为 SOFT_OPT ×1.5。此修正与P24的G13修正不冲突——G13针对SS_SELF类主动效果，此修正针对ON_*_SUMMON被动触发效果——两者作用于不同的效果类型。
+**P36扩展·GAP-MEDIUM扩展**：物理一次性触发修正白名单扩展——新增 trigger_condition ∈ {ON_SUMMON, ON_NORMAL_SUMMON} 进入白名单（原白名单仅含额外卡组特殊召唤触发）。扩展条件：除满足原规则(2)(3)外，额外要求效果文本含"这张卡破坏"（即效果本身导致自身离场，而非仅触发后留在场上）。理由：废铁金刚等怪兽在通常召唤成功时触发自身破坏——该怪兽召唤后立即离场，同一copy不可能再次触发召唤时效果（除非被回收后重新召唤，但这需要额外资源循环）。若效果文本含"那张卡破坏"或"那些怪兽破坏"但不含"这张卡"×"破坏"的组合（即破坏的是其他卡而非自身）→ 不适用此修正（破坏其他卡不导致自身离场，理论上可多次使用该copy召唤其他同名卡）。
+**P36新增·GAP修复**：墓地触发回收效果的物理频率约束——对满足以下全部条件的NO_RESTRICTION RECOVER_* / SEARCH_* 原子，frequency_multiplier 自动降级为 ×1.5（SOFT_OPT等效）：(1) trigger_condition ∈ {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_SENT_TO_GY, ON_BANISHED}（墓地/除外区触发的被动效果）；(2) 效果产出"加入手卡" / "在自己场上特殊召唤"（即回收/再生类原子，卡从墓地/除外区转移到手卡/场上后离开原触发位置）；(3) frequency_restriction == NO_RESTRICTION。理由：墓地触发→回收→卡离开墓地的效果，每次触发后卡已不在原位，要再次触发需要：(i) 卡再次从手卡/场上进入墓地；(ii) 再次满足触发条件。这个"在墓地→触发→离开墓地→再次回墓地→再次触发"的循环需要一个完整回合的周转，物理上无法连续触发。NO_RESTRICTION ×2.0 无视了这种隐式物理约束。此修正与上述物理一次性修正的区别：前者针对"出场即触发→效果后离场"模式（×1.0），此修正针对"在墓地触发→回收后离开墓地→可循环但需周转"模式（×1.5）。若OCG裁定确认该卡可在同一回合内完成循环（需外部数据），可手动覆盖回 ×2.0 |
 | ONE_TIME_USE | 天然一次性（魔法/陷阱卡发动后送墓） | 仅一次性使用，不可循环 |
 | HARD_OPT_CARDNAME | "这个卡名的效果1回合只能使用1次" | 全卡 Hard OPT |
 | HARD_OPT_CARDNAME_VARIANT_LAUNCH | "「XX」在1回合只能发动1张" | 卡名级发动次数限制（与HARD_OPT_CARDNAME同效，frequency_multiplier=1.0） |
@@ -1107,6 +1118,8 @@ ScopeCondition {
     type: Enum                  # ARCHETYPE / RACE / ATTRIBUTE / LEVEL / ATK_RANGE / DEF_RANGE / CARD_TYPE / MONSTER_CARD_TYPE / SUMMON_TYPE / BATTLE_POSITION / CONTROL / ANY_MONSTER / ANY_CARD / EXACT_NAME / ABILITY / SPATIAL / CHAIN_REFERENCE / ZONE / BATTLE_REFERENCE / ...
     value: str                  # 具体值（如"雷族"、"光"、"4"、"SPELL"、"FUSION"、"SPECIAL_SUMMONED"、"FACEUP_ATTACK"、"OWN"、"TUNER"、"LINKED_ZONE"、"SAME_COLUMN"、"ADJACENT_ZONE"、"TRIGGERING_CARD"、"MAIN_MONSTER_ZONE"、"EXTRA_MONSTER_ZONE"）。CHAIN_REFERENCE的value取值："TRIGGERING_EFFECT"（触发源效果，即"那个效果"）/ "PREVIOUS_CHAIN_LINK"（前一链块，即"那个效果连锁的卡的效果"·P27新增·GAP-4）。BATTLE_REFERENCE的value取值："BATTLE_PARTICIPANT"（战斗参战怪兽，即触发此效果的那场战斗中的己方参战怪兽，文本模式："那只自己怪兽" / "那只怪兽" 在战斗触发上下文中）。P30新增·GAP-4
     operator: Enum              # EQ / NEQ / GT / LT / GTE / LTE（默认 EQ）
+    # P36新增：作用域排除修饰器
+    exclude_exact_name: str | None  # 排除指定卡名（如"除了「废铁金刚」以外"→ exclude_exact_name="废铁金刚"）。此修饰器并非独立的ScopeCondition type，而是附着在现有scope上的排除声明——先按正常scope条件筛选，再排除匹配该卡名的实例
 }
 
 AtomEffect {
@@ -3389,6 +3402,9 @@ ICP = clamp(5
     + equipment_synergy_bonus     # 装备-免疫协同：若 C 同时有 EQUIP_FROM_FIELD_TO_SELF（将某装备卡装备到自身）和 UNAFFECTED_BY_SPECIFIC_CARD（免疫该装备卡的效果）→ 负面装备转化为纯增益的联动价值。每检测到一对匹配的(装备目标卡名, 免疫卡名) → +1.0 bonus
     # === P30新增：共享资源池竞争惩罚（ISSUE-1）===
     - shared_resource_conflict_penalty  # 共享资源池竞争折扣：当多个效果消耗同一有限资源池时，effect间互斥导致独立加和高估真实价值
+    # === P36新增：设计性负面效果的净收益建模 ===
+    - self_destruct_design_cost       # 设计性自毁的净成本扣分（见 §3.4.1 负面效果评分体系）
+    + resource_conversion_bonus       # 资源转换效率 bonus：付出→收益的转换链价值（见 §3.4.2 资源转换模型）
     , 0, 10
 )
 ```
@@ -3426,6 +3442,24 @@ for each pair (eff_i, eff_j) in parsed_C.effects where i != j:
         if eff_j 有 SS_SELF_FROM_BANISH 原子:
             self_enabling_chain_bonus += 0.15
 
+    # === P36新增·GAP修复：自毁→墓地触发因果链 ===
+    # 若 eff_i 的效果产生"自身破坏"（DESTROY+OWN），且 eff_j 的 trigger_condition ∈ {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_SENT_TO_GY}
+    # 则 eff_i 的执行直接为 eff_j 创造了触发前提——这是"自毁→墓地触发"型设计的核心逻辑链
+    if eff_i 包含 DESTROY 原子 and eff_i 的 target_owner == OWN and eff_i.is_self == True:
+        if eff_j.trigger_condition in {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_SENT_TO_GY}:
+            # 自毁为墓地效果创造触发前提 → 因果链 bonus
+            self_enabling_chain_bonus += 0.35
+            # 若 eff_j 有 DESTROYED_BY_ARCHETYPE_EFFECT TriggerConstraint → 额外 bonus
+            # （需要本家配合的自毁→墓地触发链条，设计精密性更高）
+            if eff_j.trigger_constraint == DESTROYED_BY_ARCHETYPE_EFFECT:
+                self_enabling_chain_bonus += 0.15  # 精密因果链溢价
+        # 自毁导致离场 + 墓地回收效果（RECOVER/SEARCH 从墓地回手）
+        if eff_j 包含 {RECOVER_TO_HAND, RECOVER_TO_FIELD, SEARCH_FROM_DECK_TO_HAND} 原子
+           and eff_j 的 source_locations 包含 GY:
+            self_enabling_chain_bonus += 0.25  # 自毁→回收因果链
+    # 注：此检测不要求 eff_i 和 eff_j 是同一 trigger（ON_SUMMON vs ON_DESTROYED 也检测）
+    # 因为物理上 eff_i 的执行必然导致 eff_j 的前提条件被创造（卡进入墓地）
+
 # 多级链条溢价：若形成 3+ 效果的自设置链条，额外加成
 if count_self_enabling_edges >= 2:
     self_enabling_chain_bonus += 0.2  # 三级链条溢价
@@ -3434,6 +3468,8 @@ if count_self_enabling_edges >= 2:
 **示例（白色少女）**：效果① cost（送墓自身→GY）→ 效果② trigger（"在墓地存在的状态"=SELF_IN_GY + 自己特召青眼白龙时触发）→ self_enabling_chain_bonus = +0.3
 
 **示例（巨食尸鬼 魔杰拉·P25新增）**：效果①（DESTROY_SUBSTITUTE_BANISH_SELF，代破时从手卡·墓地除外自身）→ 效果②（ON_BANISHED_FROM_HAND_GY，从手卡·墓地除外的场合特召自身）→ self_enabling_chain_bonus = +0.25（代破→除外触发）+ 0.15（SS_SELF_FROM_BANISH）= +0.40
+
+**示例（废铁金刚·P36新增）**：效果①（ON_SUMMON + DESTROY+OWN，召唤时自身破坏）→ 效果②（ON_DESTROYED + DESTROYED_BY_ARCHETYPE_EFFECT，被废铁卡的效果破坏时回收）→ self_enabling_chain_bonus = +0.35（自毁→墓地触发基础因果链）+ 0.15（精密字段约束溢价）= +0.50。此 bonus 反映废铁金刚"设计性自毁"的价值——自毁不是纯粹的负面效果，而是为效果②服务的必要前置步骤。
 
 **cost_reuse_bonus（费用复用效率·P23新增·G7）**：
 
@@ -3519,6 +3555,101 @@ ICP = clamp(ICP_raw - shared_resource_conflict_penalty, 0, 10)
 **与 cost_reuse_bonus 的关系**：cost_reuse_bonus（同一笔 cost 服务多效果→正向奖励）和 shared_resource_conflict_penalty（资源竞争→负向惩罚）是**正交的**两个维度。cost_reuse 奖励"一次 cost 做多件事"的效率，shared_resource 惩罚"资源有限导致的互斥"。两者同时应用，结果可能相互抵消（如某卡 cost 效率高但资源总量有限）——这正是真实卡片的精确反映。
 
 **与 RESOURCE_BOUNDED 频率限制的关系**：RESOURCE_BOUNDED 建模"单个效果能使用多少次"（频率维度），shared_resource_conflict 建模"多个效果能否同时发挥作用"（互斥维度）。两者层叠：RESOURCE_BOUNDED 先收缩每个效果的 frequency_multiplier，shared_resource 再对各效果间做互斥折扣。对 detach-type 超量怪兽而言，两个维度都适用：素材总量有限（RESOURCE_BOUNDED），多个取除效果竞争同一素材（shared_resource）。
+
+### 3.4.1 设计性负面效果的净收益建模（P36新增·GAP修复）
+
+部分怪兽拥有**故意设计的负面效果**（如废铁金刚的"召唤时自身破坏"、某些卡"这张卡不能攻击"等）。这些负面影响在原子层面被正确捕捉为负价值或零价值（如 DESTROY+OWN → value=0.0），但框架缺少一个**统一体系**来量化"为正面效果付出的设计成本"。
+
+**核心概念**：在游戏王卡牌设计中，负面效果不是孤立的弱点，而是**支付的成本**——它摊薄了正面效果的得分，但也使K社允许该卡拥有更强的正面效果（因为整体设计有自平衡性）。框架应通过"设计性负面扣除"反映这一成本，同时通过"因果链 bonus"（已在 §3.4 中扩展）反映负面→正面的转化价值。
+
+**检测条件**：满足以下条件的 DESTROY+OWN 原子被视为"设计性自毁"：
+```
+1. atom.type == DESTROY
+2. atom.target_owner == OWN（破坏己方卡）
+3. atom.is_self == True（破坏自身）
+4. trigger_condition ∈ {ON_SUMMON, ON_NORMAL_SUMMON}（召唤时立即触发）
+5. is_mandatory == True（必发，不可绕过）
+```
+
+**设计性自毁的成本计算**：
+```
+self_destruct_design_cost = 0.0
+if C 有满足上述条件的自毁效果:
+    # 基础成本：消耗1次通召权 + 1张手卡，获得的价值为 0（卡立即离场）
+    base_cost = 2.5  # 1次通召权价值 ≈ 1.5 + 1张手卡 ≈ 1.0 = 2.5
+    
+    # 折扣：若自毁的产物（卡在墓地）能被其他效果利用 → 成本降低
+    if C 有墓地触发效果（trigger_condition ∈ {ON_DESTROYED, ON_SENT_TO_GY, ON_EFFECT_DESTROYED}）:
+        # 墓地效果将"自毁"转化为"有用资源" → 成本打折
+        grave_effect_value = 该墓地效果的 ICP 贡献（独立计算的 raw_value）
+        cost_discount = min(0.80, grave_effect_value / 5.0)  # 最多减免 80%
+        self_destruct_design_cost = base_cost × (1.0 - cost_discount)
+    else:
+        # 无墓地利用效果 → 自毁是纯粹损失
+        self_destruct_design_cost = base_cost  # 全额扣除
+```
+
+**示例（废铁金刚）**：
+- 效果①：ON_SUMMON + DESTROY+OWN → 设计性自毁，base_cost = 2.5
+- 效果②：ON_DESTROYED + 被废铁卡破坏时回收墓地废铁怪兽 → 墓地利用效果
+- grave_effect_value = RECOVER_TO_HAND(2.2) × quality(0.9, 废铁怪兽) × timing_window(0.18, ON_DESTROYED×0.45 × DESTROYED_BY_ARCHETYPE_EFFECT×0.40) × frequency(1.5, P36修正) × timing_word(1.0, 场合) ≈ 0.535
+- cost_discount = min(0.80, 0.535/5.0) = min(0.80, 0.107) = 0.107
+- self_destruct_design_cost = 2.5 × (1.0 - 0.107) = 2.5 × 0.893 = 2.233
+- 最终 ICP 贡献 = 效果②的 raw_value − 2.233（设计成本）+ 0.50（因果链 bonus）
+- 净效果：自毁成本被墓地回收价值部分抵消（约11%减免），因果链 bonus 进一步奖励设计精密性
+
+**注意**：此设计成本在 ICP 中扣分，但在 D₃ SYN（本家协同）中不重复扣分——SYN 有自己的成本收益模型。
+
+### 3.4.2 资源转换效率模型（P36新增·GAP修复）
+
+对于"付出 X → 获得 Y"型的效果链（如废铁金刚：通召权 + 手卡 + 本家破坏效果 → 回收墓地1只废铁怪兽），框架应补充一个**资源转换效率**的度量，量化"投入产出比"。
+
+**检测条件**：
+```
+1. C 有设计性自毁（满足 §3.4.1 条件）
+2. C 有墓地触发效果（通过因果链与自毁关联）
+3. 墓地触发效果的触发需要外部资源的额外投入（如废铁金刚效果②需要另一张废铁卡发动破坏效果）
+```
+
+**资源转换效率计算**：
+```
+resource_conversion_bonus = 0.0
+if 满足上述检测条件:
+    # 投入端 (input)
+    input_cost = 0
+    input_cost += 1.0  # 1张手卡（废铁金刚）
+    input_cost += 1.5  # 1次通常召唤权
+    # 额外投入：需要另一张废铁卡的效果破坏
+    external_requirement = 检测效果②是否有关联 TriggerConstraint（如 DESTROYED_BY_ARCHETYPE_EFFECT）
+    if external_requirement:
+        input_cost += 0.8  # 需要额外1张本家卡作为"破坏的施动者"
+    
+    # 产出端 (output)
+    output_value = 墓地触发效果中各原子的 raw_value 之和
+    # 例：废铁金刚效果②：RECOVER_TO_HAND(2.2) × quality(0.9) ≈ 1.98
+    
+    # 净转换效率
+    net_efficiency = output_value / max(input_cost, 0.5)  # 防止除以零
+    # 净效率 > 1.0 → 资源转换是正收益的（"赚资源"）
+    # 净效率 < 1.0 → 资源转换是亏本的（但可能作为 extend 工具仍然有用）
+    
+    # 转换 bonus
+    if net_efficiency >= 2.0:
+        resource_conversion_bonus = 1.5  # 高效转换 → 显著加分
+    elif net_efficiency >= 1.2:
+        resource_conversion_bonus = 0.8  # 正收益转换
+    elif net_efficiency >= 0.8:
+        resource_conversion_bonus = 0.3  # 持平转换
+    else:
+        resource_conversion_bonus = 0.0  # 亏本转换，不加分（由设计成本扣除体现）
+```
+
+**与因果链 bonus 的区别**：
+- `self_enabling_chain_bonus`：奖励"效果间的逻辑链条设计精密性"（设计维度）
+- `resource_conversion_bonus`：奖励"投入产出是正收益的"（效率维度）
+- 两者独立计算，可叠加：废铁金刚可同时获得因果链 bonus（+0.50）和转换 bonus（net_efficiency ≈ 1.98/3.3≈0.6 → +0.0，亏本转换无 bonus）
+
+**注意**：资源转换模型默认假设 D 中有足够的本家卡来满足外部要求（如 DESTROYED_BY_ARCHETYPE_EFFECT 需要的本家破坏源）。若 D 中无此类卡，external_requirement 的 cost 调整为 +3.0（完全不可用，转换效率 = 0），转换 bonus = 0。
 
 #### 变量说明
 
@@ -3764,6 +3895,28 @@ ISD_ritual = clamp(
 
 **FLIP 怪兽 ISD 修正（P26新增·I3修复）**：
 若 C.is_flip == True → ISD = ISD × 0.75（盖放+等待翻开的时间成本和战术脆弱性）。FLIP 怪兽的实际可出性比同级普通怪兽更低，因为：(1) 必须里侧守备表示通常召唤/盖放（消耗通召权），不能表侧攻击表示出场利用效果；(2) 盖放的当前回合不能发动效果，必须等到下回合（或被对方攻击翻开）；(3) 盖放期间可能被对方直接攻击翻开并战斗破坏（DEF 在现环境偏低增加了此风险）；(4) 被效果翻开需要依赖对方或己方的特殊卡片手段。此修正对 is_flip=True 的所有怪兽自动应用（含主卡组和额外卡组中的 FLIP 怪兽）。若 C 另有 IGNITION_FROM_HAND 或 SS_SELF 等可绕过盖放的出场方式 → 仅对通常召唤路径的 ISD 应用修正（自身特召路径的 ISD=max(10.0,...) 不受影响），最终 ISD = max(tribute_isd × 0.75, ss_self_isd)。
+
+**P36新增·GAP修复：出场即自毁型怪兽 ISD 折扣**：
+若 C 有 ON_SUMMON / ON_NORMAL_SUMMON 触发效果且效果原子含 DESTROY+OWN（即通常召唤成功时自身破坏），则 C 出场后立即离场，其在场的"可用性"为 0。ISD 计算的"卡出场后留在场上产生价值"的前提已不成立——此卡真正的"有效出场"需要通过效果②（在墓地触发的回收效果）来兑现。对满足此条件的怪兽：
+```
+self_destruct_on_summon_isd_penalty = 0.65  # ISD折扣系数
+# 理由：出场→立即自毁的怪兽，其"在场价值"完全依赖另一个墓地触发效果来转化。
+# 仅当墓地效果存在且可有效触发时，出场成本才"有价值"；否则出场是一次性的资源损失。
+# 此折扣比 FLIP (×0.75) 更严厉，因为 FLIP 怪兽至少还留在场上（有防御功能），
+# 而自毁怪兽上场后立即消失（连防御功能也没有）。
+
+if C 有 self_destruct_on_summon 属性:
+    if C 另有墓地触发效果（如 ON_DESTROYED 或 ON_SENT_TO_GY）:
+        # 有墓地效果作为"出场价值的转化出口"→ 折扣部分减轻
+        ISD = ISD × 0.80  # ×0.65 → 修正为 ×0.80（墓地效果部分弥补了出场后即离场的损失）
+    else:
+        # 无墓地效果 → 出场完全是一次性损失，ISD 严重折扣
+        ISD = ISD × 0.65
+```
+此折扣在 ISD 计算的最末端应用（在 FLIP 修正之后），且与自身特召路径的 ISD 分开计算：
+- 通常召唤路径 ISD（受折扣影响）= base_ISD × (0.80 或 0.65)
+- 自身特召路径（SS_SELF等，不受此折扣影响，因为自跳出场不触发 ON_SUMMON 自身破坏）
+- 最终 ISD = max(tribute_isd × self_destruct_discount, ss_self_isd)
 
 **灵摆区放置修正**（P10/P15修复）：
 若 C.monster_type == PENDULUM：
@@ -6092,6 +6245,47 @@ OBB = min(10, OBB / max_possible_core_sum × 10)
 ```
 
 ### 6.3 自身脆弱性（Vulnerability, VUL）
+
+**P36新增·GAP修复：出场即自毁型怪兽 VUL 豁免**：
+对于满足"通常召唤时自身破坏"条件的怪兽（即拥有 ON_SUMMON / ON_NORMAL_SUMMON 触发 + DESTROY+OWN 原子的效果），该怪兽出场后立即离场。这使其在 VUL 计算中的大多数脆弱性维度失去意义：
+```
+if C 有 self_destruct_on_summon 属性:
+    # 该怪兽出场即自毁，在场上存活时间为 0，以下脆弱性维度无需计算
+    # (1) 战斗脆弱性（stat_vul_penalty）：怪兽在场上存活时间不足以被战斗破坏
+    #     → stat_vul_penalty = 0（自毁使战斗脆弱性无意义，战斗破坏之前怪兽已自毁）
+    # (2) Floodgate 翻转脆弱性：怪兽不在场上持续存在，无 LOCK 效果可被翻转解除
+    #     → floodgate_flip_vul_penalty = 0
+    # (3) 对手去除效果威胁：怪兽在上场后触发自毁连锁，对手没有窗口用去除效果响应
+    #     （自毁在召唤成功时作为诱发效果发动，对手只能在 chain link 2+ 响应，
+    #       但此时破坏效果已在 chain 中，对手的去除对"卡已被预定破坏"的情形价值极低）
+    #     → 对手去除威胁值 ×0.15（仅极小概率对手在自毁前干扰，如神之宣告等召唤无效类）
+    # (4) 保留的脆弱性维度：
+    #     - 召唤被无效（如神之宣告、神之警告）→ 怪兽根本未上场，自毁不触发 → 对手有窗口
+    #       → 保留对"召唤无效"类反制的脆弱性评估
+
+    total_threat *= 0.15  # 仅反制召唤无效类卡能对此卡构成威胁
+    stat_vul_penalty = 0
+    floodgate_flip_vul_penalty = 0
+```
+此豁免的边界条件：
+- 若自毁是可选（is_mandatory=False）→ 玩家可能选择不破坏自身，怪兽留在场上 → 不适用此豁免，VUL 按正常流程计算
+- 若自毁是必发（is_mandatory=True，如废铁金刚）→ 怪兽必然离场 → 适用此豁免
+- 若 C 同时有墓地触发效果（ON_DESTROYED/ON_SENT_TO_GY）→ VUL 计算移至"墓地状态的脆弱性"维度（对方可否从墓地除外此卡、可否禁止墓地效果发动等），此为 VUL 的独立子系统（见下方）
+
+**P36新增·GAP修复：墓地状态脆弱性子系统**：
+对于主要价值在墓地触发的怪兽（如废铁金刚效果②），其"有效存活"不是在场上而是在墓地。影响墓地效果的安全性的威胁包括：
+```
+# 墓地脆弱性计算
+if C 的核心效果（最高价值 atom）的 trigger_condition 来自 {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_SENT_TO_GY, ON_BANISHED}:
+    # 对手可通过以下手段阻止墓地效果触发：
+    # 1. 墓地除外系（D.D.乌鸦、墓穴的指名者等）→ 将C从墓地除外使其无法触发
+    # 2. 墓地效果无效系（墓穴的指名者、技能抽取等适用墓地的效果无效类）→ 无效墓地效果
+    # 3. 墓地封锁系（王家之谷等）→ 禁止墓地卡的效果发动
+    gy_threat_base = 0.3 × P(对手有墓地干扰卡)  # 默认概率，有O数据时动态计算
+    gy_vul = max(0, 10 - gy_threat_base × 5)
+    # 最终 VUL = min(场上VUL, 墓地VUL)（取较脆弱的维度——对手会选择攻击更脆弱的一面）
+    # 对自毁型怪兽：场上 VUL ≈ 10（几乎无脆弱性），最终 VUL = gy_vul
+```
 
 **Floodgate-PASSIVE 怪兽翻转连锁脆弱性（P31新增·DISC-1）**：
 
