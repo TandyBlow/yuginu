@@ -1,6 +1,11 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P43)**：以灵魂鸟-巫鹤二次覆盖验证驱动的闭环修复——
+> **最新更新 (P44)**：以八云断巳剑全维度覆盖分析驱动的系统性修复——
+> GAP修复 (6项)：GY_HAS_ARCHETYPE_CARDTYPE TriggerConstraint新增——墓地特定字段+卡片类型的发动条件约束（§2.4.2·GAP-1）、COST_EXACT_NAME费用精确卡名约束新增（§3.2.2·GAP-2）、费用多目标AND语义（"各"）建模补全（§3.2.2·GAP-2）、BANISH opponent_self_select_discount对方自选减值模型（§3.2.1 F·GAP-3A）、大规模去除边际递减模型removal_diminishing_factor（§3.2.1 F·GAP-3B）、named_references提取范围显式确认含cost_text（§2.2·GAP-4）、跨卡前提依赖检测cross_card_prerequisite_check（§4.3·GAP-5）
+> DIV修复 (5项)：COND扣分墓地条件精度提升（§4.3·DIV-1）、COST_TRIBUTE筛选修正补全EXACT_NAME（§3.2.2·DIV-2）、BANISH 8×2.5线性高估→边际递减修正（§3.2.1 F·DIV-3）、opponent_self_select对quality_multiplier的影响建模（§3.3·DIV-4）、ON_ACTIVATION_CONDITIONAL条件联动折扣扩展至魔陷（§4.3·DIV-5）
+> 新增导航锚点（P44）：§2.4.2 GY_HAS_ARCHETYPE_CARDTYPE（P44-GAP-1）、§3.2.2 COST_EXACT_NAME筛选（P44-GAP-2/DIV-2）、§3.2.2 多目标AND费用（P44-GAP-2）、§3.2.1 F opponent_self_select_discount（P44-GAP-3A）、§3.2.1 F removal_diminishing_factor（P44-GAP-3B/DIV-3）、§3.1 source_locations多区域对手优化策略（P44-GAP-3C）、§2.2 named_references费用文本提取确认（P44-GAP-4）、§4.3 跨卡前提依赖检测（P44-GAP-5）、§4.3 GY_HAS_ARCHETYPE_CARDTYPE扣分条目（P44-DIV-1）、§3.3 opponent_self_select_quality_discount（P44-DIV-4）、§4.3 ON_ACTIVATION_CONDITIONAL联动折扣（P44-DIV-5）
+>
+> **上版更新 (P43)**：以灵魂鸟-巫鹤二次覆盖验证驱动的闭环修复——
 > GAP修复 (2项)：TRIGGER_SOURCE_SCOPE触发源约束类型新增——按触发源怪兽的能力标签/种族/属性过滤触发事件（§2.4.2·GAP-1）、Spirit怪兽ISD循环出场成本折扣×0.80（§4.1.1·GAP-2）
 > DIV修复 (1项)：self_excluded在触发层面的语义澄清——区分触发源排除与原子目标排除的附着位置与乘数差异（§2.4.2·§3.1·DIV-1）
 > 澄清 (1项)：CompoundTrigger survival_VUL联动与timing_window_multiplier交互规则显式化（§2.4.1·ISSUE-1）
@@ -259,8 +264,9 @@ Card {
 
 > **禁止**：不再从卡名正则、效果文本推断、编号前缀、后缀模式等任何启发式方法提取字段。字段只从 setcode 查，查不到就没有。
 
-**named_references 提取规则（P23新增·P24强化·G12）**：
-- 扫描该卡完整效果文本（含条件、费用、效果本体）中出现的所有 `「([^」]+)」` 包围的名称
+**named_references 提取规则（P23新增·P24强化·G12·P44-GAP-4确认）**：
+- 扫描该卡完整效果文本（含**条件文本(condition_text)、费用文本(cost_text)、效果本体(effect_text)**）中出现的所有 `「([^」]+)」` 包围的名称
+- **P44-GAP-4确认**：提取范围**必须包含 cost_text 中的卡名引用**——如"把原本卡名是「天丛云之巳剑」「布都御魂之巳剑」「天羽羽斩之巳剑」的自己场上的怪兽各1只解放"中的三个卡名。费用中的卡名引用与效果本体中的卡名引用同等重要——它们同样指示了该卡与特定卡名的关联，在§5.8指名关联参考图中构成有向边。实现中若仅扫描 effect_text 而遗漏 cost_text 中的「」名称 → 会导致指名关联图中缺少关键边（如"八云断巳剑 → 天丛云之巳剑"等），TYPE_MATCH匹配概率降低
 - 排除自身卡名（`C.name`）→ 仅保留对其他卡名/字段名的引用
 - 排除仪式召唤条件中的仪式魔法卡名（如"「XX」降临"中的 XX，已存入 ritual_spell_required）
 - **P24强化·字段名/卡名消歧（G12·M3）**：对每个提取的 `「名称」` 做消歧判断：
@@ -746,6 +752,7 @@ SummonMaterialCondition {
 | SELF_LP_LOWER | "自己基本分比对方少的场合" | 需LP条件满足才触发 |
 | FIELD_CONDITION | "自己场上有[X]只以上[Y]族怪兽的场合" | 场上条件约束 |
 | FIELD_HAS_SPECIFIC_CARD | "场上有表侧表示的「XX」存在的场合"（P29新增·缺口6修复） | **场上存在特定卡名约束**：该效果的发动/适用以场上存在一张特定卡名的卡为前提。比通用 FIELD_CONDITION（数量+种族/属性筛选）更窄——制约条件限定为仅1张指定卡名。specificity 极高（卡池中仅1张），timing_window_multiplier 额外 ×0.60（比 FIELD_CONDITION 的 ×0.85 更严厉的折扣）。此约束与 FIELD_CONDITION 的区别：(1) FIELD_CONDITION 是数量+类型过滤（"有X只Y族怪兽"），范围宽泛 → ×0.85；(2) FIELD_HAS_SPECIFIC_CARD 是存在性检查（"有「打火石」存在"），仅1张指定卡名 → ×0.60；(3) 若场上需要同时满足两个条件（例如"有「A」存在 且 有2只以上X族怪兽"），则生成两个 TriggerConstraint（FIELD_HAS_SPECIFIC_CARD + FIELD_CONDITION），复合折扣取两者乘积 → ×0.60×0.85=×0.51。提取正则：`场上.{0,5}有表侧表示的「([^」]+)」存在的场合` / `(自己|对方)场上有「([^」]+)」存在的场合`。提取后：(1) constraint_type=FIELD_HAS_SPECIFIC_CARD；(2) scope=ScopeCondition(EXACT_NAME, 提取的卡名)；(3) relation=AND（默认）。此约束在 TI 匹配（§5.2）中也作为 AND 条件检查——需要 D 中有手段将该特定卡名放置在场上方可满足 |
+| **GY_HAS_ARCHETYPE_CARDTYPE** | "自己墓地有「字段」仪式魔法卡存在的场合" / "自己墓地有「字段」[卡片类型]卡存在的场合"（P44新增·GAP-1修复） | **P44新增·墓地特定字段+卡片类型的条件约束**：该效果的发动前提是墓地中存在特定字段且特定卡片类型的卡。此约束是FIELD_CONDITION（场上条件）和SELF_IN_GY（自身位置）之外的第三种条件位置约束——不是"自身"在墓地，而是"另一张特定卡"在墓地。timing_window_multiplier 额外 ×0.65～0.75（字段+类型的双层过滤）。scope部分支持：(1) ARCHETYPE——字段约束（「巳剑」→ARCHETYPE:"巳剑"）；(2) CARD_TYPE或CARD_TYPE子类型——卡片类型约束（"仪式魔法卡"→子类型RITUAL_SPELL）。两项为AND复合——两者必须同时满足。复合折扣 = ARCHETYPE quality(×0.65) × CARD_TYPE 因子(×0.85) × AND_compact_penalty(0.95) ≈ 0.525。但实际中字段内相关卡的数量占比通常高于跨字段随机概率（字段卡组中字段卡密度高），故取保守值 ×0.70（介于纯字段折扣和全卡池概率之间）。提取正则：`自己墓地有「([^」]+)」([^卡的]+)(?:存在)?的场合` / `自己墓地有「([^」]+)」(.{0,15})卡存在的场合`。提取步骤：(a) 从condition_text中检测"自己墓地有"；(b) 提取「」中的字段名→ScopeCondition(ARCHETYPE,字段)；(c) 提取后续的卡片类型描述→ScopeCondition(CARD_TYPE或子类型,对应枚举)；(d) 设置constraint_type=GY_HAS_ARCHETYPE_CARDTYPE；(e) relation=AND。此约束在TI匹配（§5.2）中也作为AND条件检查——需要D中存在至少1张同时满足字段和卡片类型的卡，且该卡已被发动/送墓。若D中无满足条件的卡→timing_window=0（该效果在此卡组中永远无法发动）。示例（八云断巳剑）：条件"自己墓地有「巳剑」仪式魔法卡存在的场合"→ GY_HAS_ARCHETYPE_CARDTYPE(ARCHETYPE="巳剑", CARD_TYPE_SUB=RITUAL_SPELL)→timing_window ×0.70。详解见§4.3 COND扣分表中的对应条目 |
 | NOT_SELF_ACTIVATED | "自己不是因自身效果特殊召唤的场合" | 排除自身触发 |
 | AFTER_CHAIN_LINK | "连锁X以上" | 需要在指定连锁位置 |
 | OPPONENT_TURN | "对方回合" | 仅在对方回合可发动（如陷阱卡或手坑的回合限制）|
@@ -776,6 +783,7 @@ SummonMaterialCondition {
   - 如 ON_DAMAGE_STEP_START(0.25) + SELF_MONSTER_IN_BATTLE + EXCLUDES_SELF_AS_PARTICIPANT → adjusted = 0.25 × 0.745 × 可主动触发加成 1.5 = 0.279
 - **P42新增·GAP-3**：SELF_IN_MONSTER_ZONE 使用专用乘数 ×0.92（绝大多数情况下满足）。此约束与 SELF_IN_GY(×0.85) 和 SELF_IN_BANISH(×0.80) 的位置约束体系对称——SELF_IN_MONSTER_ZONE 最易满足（卡已出场），故折扣最小（×0.92 vs ×0.85 vs ×0.80）。若同时存在 SELF_IN_MONSTER_ZONE 和 FIELD_CONDITION（场上条件），复合折扣 = 0.92 × 0.85 × 0.90 = 0.704（第三个 0.90 为组合折中系数）
 - **P43新增·GAP-1**：TRIGGER_SOURCE_SCOPE 使用scope对应的quality_multiplier作为专用乘数（不使用通用×0.85惩罚）。不同scope类型的折扣不同：(1) ABILITY:SPIRIT→×0.70（灵魂怪兽约占总怪兽池的8~10%）；(2) 单种族RACE→×0.80（单一洲际如"战士族"约占怪兽池的15~20%）；(3) 单属性ATTRIBUTE→×0.80（单属性约占怪兽池的15~18%）；(4) 单字段ARCHETYPE→×0.65（单字段约占怪兽池的5~10%）；(5) MONSTER_CARD_TYPE（仪式/融合/同调/超量/链接/灵摆）分别对应各自比例的折扣。此约束的scope折扣已在各自的quality_multiplier中预定义（见§3.1），直接复用而非额外创建新折扣体系。若同时存在TRIGGER_SOURCE_SCOPE和SUMMON_TYPE_FILTER，复合折扣取两者乘积（如"灵魂怪兽融合召唤成功的场合"=ABILITY:SPIRIT×0.70 × FUSION比率×0.38 = 0.266）。若同时存在TRIGGER_SOURCE_SCOPE和trigger_source_self_excluded（见DIV-1修复），额外×0.92。最终复合公式：timing_window = 基础窗口 × scope_quality_multiplier × (0.92 若self_excluded) × (乘法码×若含其他约束)
+- **P44新增·GAP-1**：GY_HAS_ARCHETYPE_CARDTYPE 使用专用乘数 ×0.70（不使用通用×0.85惩罚）。此值基于字段+卡片类型的AND复合折扣取保守值：(1) 字段约束 ARCHETYPE quality=×0.65（单字段约占怪兽池的5~10%）；(2) 卡片类型子类型约束 CARD_TYPE_SUB≈×0.85（"仪式魔法卡"在魔法卡中约占30~40%，在全部卡池中约占8~10%）；(3) AND复合 → 理论值 0.65×0.85×0.95(compact)=0.525。但实际中，字段内相关卡密度远高于全卡池随机概率——在己方巳剑卡组中，"巳剑"字段的仪式魔法卡（如巳剑降临）几乎必然存在且大概率已被送入墓地，因此实际条件满足概率远高于0.525。保守上调至0.70（反映字段内密度优势）。此约束的timing_window折扣直接作用于Effect的timing_window_multiplier（与TriggerConstraint的通用规则一致）。若同时存在GY_HAS_ARCHETYPE_CARDTYPE和FIELD_CONDITION（既有墓地条件又有场上条件），复合折扣取两者乘积。示例（八云断巳剑）：ON_ACTIVATION_CONDITIONAL timing_window=1.0（魔陷主动发出）→×GY_HAS_ARCHETYPE_CARDTYPE(×0.70)→最终窗口=0.70
 - 若约束表达了过滤条件（如 OPPONENT_MONSTER_IS_SPECIAL_SUMMONED），该过滤在 §5.2 TI 匹配时也作为 AND 条件检查，降低误匹配概率
 - 若 trigger_condition 本身未被细分（如 ON_DAMAGE_STEP），trigger_constraint 的存在能让评分更准确地反映触发频率
 
@@ -818,6 +826,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 12. 提取的 constraint 存入 Effect.trigger_constraint
 13. （P36新增·GAP修复）若条件子句中出现"被名字带有「XX」的卡的效果破坏" / "被「XX」卡的效果破坏" → DESTROYED_BY_ARCHETYPE_EFFECT。提取「」中的字段名存入 scope=ScopeCondition(ARCHETYPE, 字段名)。此约束的 timing_window 折扣(×0.40)不影响基础触发条件判定——先确定 trigger_condition（ON_DESTROYED/ON_EFFECT_DESTROYED），再叠加此约束的折扣。检测规则：(a) 条件子句含"被"+"破坏"；(b) 含"名字带有「XX」的卡的效果"模式；(c) 「」中的名称需在 strings.conf !setname 中存在（确认是字段而非精确卡名）→ 使用 DESTROYED_BY_ARCHETYPE_EFFECT。若「」中的名称对应精确卡名（cards.cdb中存在且setcode无对应字段）→ 则这是一个更窄的"被特定卡名的卡的效果破坏"约束，应使用 FIELD_HAS_SPECIFIC_CARD 或建立新的 DESTROYED_BY_EXACT_CARD_NAME EffectConstraint（更严厉的折扣 ×0.25）。判定优先级：此规则在通用"被破坏"触发匹配之后、FIELD_HAS_SPECIFIC_CARD 之前执行
 14. （P43新增·GAP-1）若条件子句中出现触发源修饰词——触发事件的主语含有"灵魂怪兽"、"XX族怪兽"、"X属性怪兽"等对触发源怪兽属性的限定词 → TRIGGER_SOURCE_SCOPE。检测规则：(a) 条件子句含触发事件关键词（"召唤·特殊召唤成功" / "召唤成功" / "被战斗破坏" / "被效果破坏" / "被送去墓地" / "被除外" / "回到手卡"等）；(b) 事件主语（触发源怪兽）带有限定性修饰词（"灵魂"、种族名、属性名、字段名、怪兽卡类型等）；(c) 修饰词不在自身位置声明中（区分于"这张卡在怪兽区域存在"→SELF_IN_MONSTER_ZONE，"这张卡在墓地存在的状态"→SELF_IN_GY）。提取步骤：(i) 从condition_text中定位触发事件的主语部分；(ii) 检查主语中是否含ABLITY标签词（"灵魂"、"调整"、"二重"、"反转"、"卡通"、"同盟"）→ 映射为ScopeCondition(ABILITY,标签)，quality=对应值；(iii) 检查是否含种族名（查种族映射表）→ ScopeCondition(RACE,种族)，quality=×0.80；(iv) 检查是否含属性名→ ScopeCondition(ATTRIBUTE,属性)，quality=×0.80；(v) 检查是否含字段名「XX」→ ScopeCondition(ARCHETYPE,字段)，quality=×0.65；(vi) 检查是否含怪兽卡类型关键词（"仪式怪兽"等）→ ScopeCondition(MONSTER_CARD_TYPE,类型)，quality=对应值；(vii) 若主语前有"这张卡以外的"（如"这张卡以外的灵魂怪兽召唤·特殊召唤成功的场合"）→ 同时设置 trigger_source_self_excluded=True，timing_window额外×0.92（见DIV-1修复）；(viii) scope折扣取修饰词对应quality_multiplier（不使用通用×0.85惩罚）。此约束用于收窄触发事件的源候选池——如"灵魂怪兽召唤·特殊召唤成功的场合"的触发窗口 = 基础ON_SUMMON窗口(1.0) × ABILITY:SPIRIT(0.70) = 0.70（仅灵魂怪兽召唤时触发）。示例（灵魂鸟-巫鹤效果①）：ON_SUMMON(1.0) × ABILITY:SPIRIT(0.70) × self_excluded(0.92) × SELF_IN_MONSTER_ZONE(0.92) = 0.59。注意：此约束需与SUMMON_TYPE_FILTER区分——SUMMON_TYPE_FILTER过滤的是召唤方式（融合/同调等），TRIGGER_SOURCE_SCOPE过滤的是触发源怪兽的自身属性。两者可同时存在（如"灵魂怪兽融合召唤成功的场合"→SUMMON_TYPE_FILTER(FUSION) + TRIGGER_SOURCE_SCOPE(ABILITY:SPIRIT)），复合折扣取两者乘积
+15. （P44新增·GAP-1）若条件子句中出现"自己墓地有「XX」[卡片类型]卡存在的场合"等墓地字段+卡片类型条件 → GY_HAS_ARCHETYPE_CARDTYPE。检测规则：(a) 条件子句含"自己墓地有"；(b) 含「」包围的字段名；(c) 含卡片类型描述（"仪式魔法卡"、"怪兽卡"、"魔法卡"、"陷阱卡"等）；(d) 不含"这张卡"自身位置声明。提取步骤：(i) 从condition_text提取「」中的字段名→scope1=ScopeCondition(ARCHETYPE,字段)；(ii) 提取后续卡片类型→scope2=ScopeCondition(CARD_TYPE_SUB,映射枚举)。卡片类型映射："仪式魔法卡"→RITUAL_SPELL（"仪式"+ "魔法卡"=魔法卡的仪式子类型）；"仪式怪兽"→MONSTER_CARD_TYPE="仪式"（见§3.1 MONSTER_CARD_TYPE表）；"魔法卡"→CARD_TYPE="魔法"; "陷阱卡"→CARD_TYPE="陷阱"; "怪兽卡"→CARD_TYPE="怪兽"；(iii) 设置constraint_type=GY_HAS_ARCHETYPE_CARDTYPE，scopes=[scope1, scope2]（AND关系），relation=AND；(iv) timing_window折扣=ARCHETYPE质量乘数(×0.65)×CARD_TYPE因子(×0.85)×AND_compact_penalty(0.95)≈0.525→取保守值×0.70（字段内同字段卡密度更高）。注意：此约束与FIELD_CONDITION（需场上条件）和SELF_IN_GY（自身在墓地）不同——GY_HAS_ARCHETYPE_CARDTYPE检测的是"墓地中有另一张特定卡"的状态。此约束在此后的TRIGGER_SOURCE_SCOPE检测之前执行（优先级更高——墓地条件先于触发源范围约束检查）。示例（八云断巳剑）：条件"自己墓地有「巳剑」仪式魔法卡存在的场合"→constraint_type=GY_HAS_ARCHETYPE_CARDTYPE，scope=(ARCHETYPE="巳剑", CARD_TYPE_SUB=RITUAL_SPELL)，timing_window ×0.70
 
 ### 2.5 频率限制类型枚举
 
@@ -1383,6 +1392,44 @@ ConditionalEffectGrant {
   - AND 模式下各来源产生的原子效果强制绑定——要么全部生效，要么完全不发
 - "各"提取正则：`从.{0,30}各.{0,5}(把|将)` / `各把1只` / `各把(\d+)只`
 - 在计分时，此加权和已在 §3.4 的 source_location_multiplier 计算中统一应用
+
+**P44新增·GAP-3C修复 — 多区域OR选择时对手优化策略建模**：
+
+当效果允许对方从多个区域中选择要除外的卡时（如"对方必须从自身的手卡·额外卡组·场上·墓地把合计8张卡除外"），对方会按"损失最小化"策略选择区域——优先从"最不痛"的区域选卡。此优化策略改变了各区域被选中的实际概率权重，从而影响source_location_multiplier的计算。
+
+```
+# === P44-GAP-3C 多区域OR选择时的对手优化策略 ===
+# 当去除的执行方是对手且涉及多区域时：
+# 对手按区域"损失价值"从低到高排序选择
+# 
+# 区域损失价值排序（对方视角，价值越低越先被选）：
+# 1. 额外卡组（最不痛）：多余的额外卡组资源~0.3×价值
+# 2. 场上（较不痛）：已用完的永续魔陷、场地~0.5×价值
+# 3. 手卡（较痛）：未使用的资源~0.7×价值
+# 4. 墓地（最痛）：可回收的资源~0.8×价值
+#（注意：此排序仅在"对方可选择区域"的语义下有效，与通常的去除价值排序不同）
+
+opponent_zone_preference = {
+    OPPONENT_EXTRA_DECK: 0.30,  # 最优先牺牲
+    OPPONENT_FIELD: 0.50,       # 其次牺牲场上（尤其是已用完的）
+    OPPONENT_HAND: 0.70,        # 第三牺牲手卡
+    OPPONENT_GY: 0.80,          # 最后牺牲墓地
+}
+
+# 加权source_location_multiplier计算：
+# 不是各区域等权，而是按对手偏好重新加权
+# 对手会优先填满低价值区域，剩余数量再挤占高价值区域
+# 
+# 示例（八云断巳剑，N=8，4区域）：
+# 假设每个区域至少有2张可除外的卡
+# 对手优先从额外卡组选2张→再从场上选2张→再从手卡选2张→最后从墓地选2张
+# 加权后每张卡的平均损失 = (2×0.30+2×0.50+2×0.70+2×0.80) / 8 = 4.6/8 = 0.575
+# 即有效source_location_multiplier = 0.575（远低于各区域等权平均）
+# 此值与opponent_self_select_discount(0.55)方向一致、量级相近，
+# 但独立建模——它反映的是区域选择权重，而非选择权归属
+```
+
+此优化策略模型的数值适用范围：(1) N≥4时，对手有足够空间在不同区域间优化；(2) N<4时，对手可能仅需牺牲1~2个区域，此时最优先区域（额外卡组+场上）即可满足需求，实际损失更接近0.40~0.50；(3) 若某区域没有足够卡（如额外卡组为空），对手被迫挤占更高价值区域，损失增加。实际计算中需从D中估算对方各区域的可选卡数
 
 **SPATIAL ScopeCondition（链接区域/空间关系·新增）**：
 
@@ -1984,6 +2031,116 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 | EQUIP_FROM_FIELD_TO_SELF | 1.0 | **（P29新增·缺口2修复）**将场上已存在的特定装备魔法卡装备到自身。非"从手卡/卡组/墓地获取新装备"，而是将已经存在于场上的装备卡转移到自身作为装备卡。本质上是从场上获取一张已发动的装备卡的控制/附着权。战术价值：(1) 将自身指定装备卡从其他怪兽处夺来（集中资源）；(2) 若该装备卡对大多数怪兽是负面的（如"打火石"令装备怪兽不能攻击+ATK-300），则此操作的净价值取决于自身是否能免疫/转化该负面效果 → 参见 §3.2.1 H 中 UNAFFECTED_BY_SPECIFIC_CARD 的联动加分。提取正则：`可以给这张卡装备`（简化模式，指代将已存在于场上的装备卡重新装备到自身）。若文本含"从手卡/卡组/墓地"+"装备"→ 不是此类型（那是 SPECIAL_SUMMON 或 SEARCH 的变体）。区别于 PLACE_CARD_TO_FIELD（将卡从手卡/卡组/墓地首次放置到魔陷区）和 EQUIP_OPPONENT（将对方怪兽作为装备卡软去除） |
 | EQUIP_TRANSFER | 1.5 | **（P29新增·缺口2修复）**将本卡已装备的装备卡重新装备/转移到场上另一只怪兽。这是一个**战术性操作**——可主动将装备卡在怪兽间移动。根据目标怪兽的归属不同，价值分化：**给己方怪兽**→ 传递装备增益（如战斗破坏免疫），价值 ≈ 1.2（传递正收益需双方均有利用能力）；**给对方怪兽**→ 施加负面装备（如打火石的不能攻击+ATK-300），等价于 ATTACK_LOCK_TARGET(1.2)+ATK削弱(0.3) = 1.5。框架通过 target_owner 字段区分：target_owner=OWN（给己方）→ value=1.2；target_owner=OPPONENT（给对方）→ value=1.5。默认 target_owner 从文本推断——若文本仅写"给场上存在的1只表侧表示怪兽"（无归属限定）→ target_owner=ANY_MONSTER，value=max(1.2, 1.5)=1.5（取最优方向）。提取正则：`可以把这张卡装备的(\d+)张「([^」]+)」给场上存在的(\d+)只表侧表示怪兽装备`。此操作同时有双重效果：(1) 解除本卡的装备状态（保护可能随之消失，见 §6.3 VUL 条件性保护建模）；(2) 为另一只怪兽施加装备卡的全部效果（正面或负面）。在 TO 匹配（§5.3）中，EQUIP_TRANSFER 触发 ON_EQUIPPED 事件（框架新增的事件类型） |
 | SET_IN_SLOT | 1.2 | 里侧表示放置（不是真正去除） |
+
+**P44新增·GAP-3A修复 — opponent_self_select_discount（对方自选减值模型）**：
+
+当去除效果的执行方是对方（如"对方必须从自身的手卡·额外卡组·场上·墓地把合计8张卡除外"），即去除目标由对方选择而非发动方选择时，实际战术价值显著低于"由发动方选择"的等价去除。对方会优先选择对自己最不重要的卡（多余的场地、已用完的永续魔陷、手卡中的废件等），实际造成的战术损害远低于最优选择。
+
+```
+# === P44-GAP-3A opponent_self_select_discount ===
+# 对"对方选择/对方自身/对方必须从自身"等对方自选语义建模
+
+opponent_self_select_patterns = [
+    r'对方(必须)?从(自身|自己)的',   # "对方必须从自身的手卡·额外卡组·场上·墓地"
+    r'对方(必须)?选',               # "对方选X张卡除外"
+    r'由对方(选择|挑选)',            # "由对方选择X张卡除外"
+    r'对方(把|将).{0,10}自身选',     # 变体
+]
+
+# 折扣值：根据去除数量、涉及区域数和是否强制分档
+# 基础折扣：对方自选 ≈ 由发动方选择的 55%~70% 价值
+# - 区域越浅（场上>手卡>额外>墓地），对方越容易弃置不重要的卡 → 折扣更重
+# - 涉及区域数越多，对方可选择"最不痛"区域的空间越大 → 折扣更重
+
+def compute_self_select_discount(N_cards, zones, is_mandatory):
+    # N_cards: 需去除的卡数量
+    # zones: 涉及的区域集合 {HAND, EXTRA_DECK, FIELD, GY}
+    # is_mandatory: 是否强制（"必须"=True, "可以"=False）
+    
+    base_discount = 0.65  # 基础：对方自选 ≈ 65% 价值
+    
+    # 区域数修正：区域越多，对方选择空间越大
+    zone_penalty = min(0.15, (len(zones) - 1) * 0.05)
+    # 1区域→0, 2区域→-0.05, 3区域→-0.10, 4区域→-0.15
+    base_discount -= zone_penalty
+    
+    # 强制修正："必须"使折扣更轻（对方无法完全规避），"可以"使折扣更重
+    if is_mandatory:
+        base_discount += 0.05  # 强制→对方必须选够数量，无法完全避免
+    else:
+        base_discount -= 0.05  # 可选→对方可少选或不选
+    
+    base_discount = max(0.40, min(0.75, base_discount))
+    return base_discount
+
+# 示例（八云断巳剑）：N=8, zones={HAND,EXTRA_DECK,FIELD,GY}=4, is_mandatory=True
+# base_discount = 0.65 - 0.15 + 0.05 = 0.55
+# opponent_self_select_discount = 0.55
+```
+
+**opponent_self_select_discount 的应用时机**：在计算去除原子的ICP贡献时，先计算标准价值（base_value × N × quality × timing × freq × 非取对象加成等全部标准乘数），再额外乘以 opponent_self_select_discount。此折扣在标准质量乘数体系（§3.3）的**外部**——它反映的是"选择权在对方"导致的决策层价值折损，而非目标池收窄。
+
+**与取对象/非取对象的交互**：对方自选的BANISH通常是不取对象的（对方在效果处理时选择），但由于选择权在对方，非取对象的常规优势（×1.3）被大幅削弱——对方本来就不需要保护特定卡。建议对对方自选效果：若判定为非取对象→非取对象加成从×1.3降为×1.05（仅微量加成，反映"对方无法通过改变目标卡的位置规避"这一微弱优势）。
+
+**与大规模去除边际递减的交互**（见下条）：opponent_self_select_discount与removal_diminishing_factor是乘法关系——先计算边际递减后的有效价值，再乘以对方自选折扣。复合总折扣 = removal_diminishing_factor × opponent_self_select_discount。
+
+| 来源 | N | 区域数 | 强制 | self_select_discount |
+|------|---|--------|------|---------------------|
+| 八云断巳剑 | 8 | 4 | ✓ | 0.55 |
+| 对手选择单张 | 1 | 3 | ✓ | 0.65（保守） |
+| 对手选择2张 | 2 | 2 | ✗ | 0.55 |
+
+**P44新增·GAP-3B/DIV-3修复 — removal_diminishing_factor（大规模去除边际递减模型）**：
+
+当去除数量N≥4时，线性加和（N × base_value）严重高估实际价值。前几张（1-3张）去除关键卡价值最高，后续卡（4-8张及更多）去除的是废件/已使用资源，边际价值递减。
+
+```
+# === P44-GAP-3B removal_diminishing_factor ===
+# 适用于所有REMOVAL子类型（DESTROY/BANISH/BOUNCE/SPIN/SEND_TO_GY等）
+# 当单次效果去除N张卡时，总价值不是N×base_value，而是：
+# effective_value = Σ_{i=1}^{N} base_value × diminishing_factor(i)
+
+def diminishing_factor(i, removal_type='BANISH'):
+    """
+    第i张卡的边际价值保留率。
+    前3张（i≤3）：全价——去除对方核心卡的边际价值最高
+    第4-6张：逐渐递减——对方场上剩余的重要性下降
+    第7+张：大幅递减——对方只剩废件
+    """
+    if i <= 3:
+        return 1.0  # 全价
+    elif i <= 6:
+        return max(0.3, 1.0 - 0.15 * (i - 3))
+        # i=4: 0.85, i=5: 0.70, i=6: 0.55
+    else:
+        return max(0.15, 1.0 - 0.15 * 3 - 0.20 * (i - 6))
+        # i=7: 0.35, i=8: 0.15（接近废件价值）
+
+# 简化等效乘数（可直接应用而非逐张累加）：
+# N=1: 1.0, N=2: 1.0, N=3: 1.0, N=4: 0.962, N=5: 0.91, N=6: 0.85, 
+# N=7: 0.78, N=8: 0.70, N=10: 0.60
+
+# 对八云断巳剑（N=8, BANISH）：
+# effective_N = 1.0+1.0+1.0+0.85+0.70+0.55+0.35+0.15 = 5.60（等效果8张）
+# removal_diminishing_factor = 5.60 / 8 = 0.70
+# 即 8×base_value × 0.70 而非 8×base_value
+```
+
+**边际递减的去除类型差异化**：不同去除类型的递减曲线略有不同：
+- BANISH/DESTROY（不可逆去除）：递减曲线如上——目标卡确实被移除
+- BOUNCE（弹回手卡）：递减更慢——对方可重新使用弹回的卡，前张和后张的价值差更小。diminishing_factor(i) 从i=5开始递减（而非i=4），下降斜率减半
+- SEND_TO_GY（送墓）：同BANISH（送墓同样不可逆，但墓地可回收→曲线与BANISH近似）
+
+**与opponent_self_select_discount的复合**：
+```
+# 八云断巳剑的BANISH价值计算：
+# 标准：8 × 2.5 = 20.0（线性高估）
+# 修正后：8 × 2.5 × removal_diminishing_factor(0.70) × opponent_self_select_discount(0.55)
+#        = 20.0 × 0.70 × 0.55 = 7.70
+# 再乘以其他标准乘数（quality, timing, freq等）得到最终ICP贡献
+```
+
+**与§3.4.1设计性负面效果净收益模型的联动**：当同一效果中大规模去除是"正收益"组件时，设计性负面效果（如八云断巳剑的极端费用）是"付出"组件。两者的净收益比值（EFF维度）因removal_diminishing_factor的修正而更准确地反映"极端高成本-高产出卡"的实际性价比——修正后BANISH价值从20.0降至7.70，EFF比值从20.0/6.0=3.33降至7.70/10.4=0.74，从"高性价比终端"变为"资源严重亏损的赌博性卡"，符合OCG实际对局体验
 
 **DESTROY 的 owner 维度（P20修复）**：
 DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有者：
@@ -3480,9 +3637,71 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 - 种族筛选 → × 1.12
 - 字段筛选 → × 1.16
 - 卡片类型筛选（如"丢弃1只怪兽"）→ × 1.08
+- **精确卡名筛选（P44新增·GAP-2/DIV-2修复）**：当费用文本要求"原本卡名是「XX」"或"「XX」的自己场上的怪兽"时——可选池收窄至全卡池中仅1张（或少数同名卡）。这是费用筛选中最极端的形式，修正值 × 2.0（可选池从全卡池缩至1~3张）。提取正则：`原本卡名是「([^」]+)」的` / `「([^」]+)」的(自己|对方)场上的怪兽`。提取后，cost_atom的value × EXACT_NAME筛选修正 = ×2.0。此修正与字段筛选（×1.16）不是替代关系——若cost同时含EXACT_NAME和ARCHETYPE（即卡名中已含字段信息），仅取EXACT_NAME修正（更严厉的惩罚覆盖较宽松的字段惩罚，不叠加）
 - 复合筛选（如"丢弃1只风属性·机械族怪兽"）→ 取最严约束 × 1.2
 - 但若 D 中符合筛选条件的卡 ≥ 5 张 → 修正取消（可选池足够大，约束影响可忽略）
 - 在软费用机制中，筛选型费用的软费用半减门槛从 1 张提高到 2 张（可选池更窄，更难触发正面效果）
+
+**多目标AND费用建模（P44新增·GAP-2修复）**：
+
+当费用文本含"各"语义（如"把...的自己场上的怪兽各1只解放"），这意味着费用需要同时满足多个精确目标（AND关系），而非任选其一（OR关系）。此AND费用语义比普通OR费用严苛得多：
+
+```
+# === P44-GAP-2 多目标AND费用建模 ===
+def model_and_cost_targets(cost_text, C):
+    """
+    当费用文本含"各N只"模式时，所有目标都必须同时存在并被支付。
+    此模型覆盖：(1) "各1只解放"——如八云断巳剑；(2) "各1只除外"——如某些多目标除外费用；
+    (3) 多个EXACT_NAME目标的AND语义。
+    """
+    # 检测"各"语义：从.{0,30}各.{0,5}(把|将) / 各把1只 / 各把(\d+)只
+    and_pattern = r'(?:从.{0,30})?各.{0,5}(?:把|将)(\d+)只'
+    match = re.search(and_pattern, cost_text)
+    if not match:
+        return None  # 无AND语义，走标准OR费用建模
+    
+    per_target_count = int(match.group(1))  # 每个目标的数量（如"各1只"→1）
+    
+    # 提取所有AND目标
+    # 模式1：精确卡名列表 "原本卡名是「A」「B」「C」的自己场上的怪兽各1只解放"
+    exact_names = re.findall(r'「([^」]+)」', cost_text)
+    # 模式2：数量描述 "自己场上的怪兽各1只解放"（泛用AND，非精确卡名）
+    
+    if exact_names:
+        # AND精确卡名费用
+        target_count = len(exact_names)
+        total_cost_value = target_count * per_target_count * base_cost_value  # e.g. 3 × 1 × (-2.0) = -6.0
+        # AND价格溢价：同时需要三张特定卡同时在场的概率远低于简单×数量暗示的成本
+        # P(三张特定卡同时在场) = P(单张在场)^3 × 场上同时存在惩罚
+        # 保守：取 cost_value × (target_count^(1.5)) 而非 (target_count^1.0)
+        and_premium = target_count ** 0.5  # 3张→×1.732倍
+        adjusted_cost = total_cost_value * and_premium
+        # 八云断巳剑：3 × (-2.0) = -6.0 × 1.732 = -10.4
+        
+        # EXACT_NAME筛选修正：每个目标可选池收窄至1张
+        exact_name_multiplier = 2.0 ** target_count  # 每增加一个EXACT_NAME目标，可行性指数级降低
+        # 1张→×2.0, 2张→×4.0, 3张→×8.0
+        adjusted_cost *= 2.0  # 取单张EXACT_NAME修正(×2.0)——多个EXACT_NAME的复合修正已在and_premium中反映
+        
+        return adjusted_cost
+    else:
+        # 泛用AND费用（非精确卡名，如"自己场上的怪兽各1只解放"）
+        target_count = 2  # 默认2（最小AND语义——"各"至少暗示2个目标）
+        # 若能从上下文中推断目标数，使用推断值
+        total_cost_value = target_count * per_target_count * base_cost_value
+        and_premium = target_count ** 0.4  # 泛用AND的溢价低于EXACT_NAME AND
+        adjusted_cost = total_cost_value * and_premium
+        return adjusted_cost
+
+# === AND费用对cost_atom.value的影响 ===
+# 标准COST_TRIBUTE = -2.0/只 → 3只 = -6.0
+# 但AND语义+EXACT_NAME费用 → adjusted = -6.0 × 1.732 × 2.0 = -20.8
+# 此值远高于简单加和，反映"同时需要三张指定卡在场的极端苛刻性"
+# 注意：实际计算中可通过D中同名卡投入量缓和——若D中投入3张同名卡，
+# 则P(同时在场)略高，and_premium可下调至 target_count^0.3
+```
+
+**AND语义对named_references的影响**：即使费用中的卡名引用（如"天丛云之巳剑"）已通过P44-GAP-4确认纳入named_references提取范围，AND费用语义还意味着：(1) 在§5.8指名关联参考图中，C到每个费用目标的边均为有向边；(2) 这些边在SYN协同度计算中不仅表示关联，还隐含了"C需要目标卡同时在场"的条件——若D中目标卡投入量少，C的实际可出性急剧下降，SYN角色贡献中的"对目标卡的依赖"修正为负数
 
 | 费用类型 | 扣分（每单位） | 说明 |
 |---------|--------------|------|
@@ -3622,6 +3841,7 @@ rider_patterns = {
 | WHOLE_FIELD | 1.3 | 整场效果（含双方全部卡） |
 | SELF_ALL_CARDS | 1.35 | 自己场上全部卡（怪兽+魔陷+场地） |
 | SELF_ONLY | 1.0 | 效果仅作用于自身（如"这张卡的攻击力上升X"）。等效于无范围约束的基础情况，不施加任何范围加成或惩罚 |
+| **OPPONENT_SELF_SELECT_QUALITY** | 0.55~0.70（独立修正因子，非独立scope类型） | **P44新增·DIV-4修复 — 对方自选对quality_multiplier的影响**：当去除效果的选择权在对方（见§3.2.1 F opponent_self_select_discount）时，不仅效果的整体价值需乘以self_select折扣，目标的quality_multiplier也需独立调整。常规quality_multiplier（如ANY=1.1）假设发动方选择最优目标——即发动方会在所有可选目标中挑选价值最高的。但当对方选择时，对方会挑选**价值最低**的目标。quality_multiplier应反向调整：不是缩小目标池（对方选择时全池仍是可选的），而是降低"有效目标质量"——被选中的卡的平均价值是全池最低端的。修正规则：(1) 对opponent_self_select效果，其原子的quality_multiplier乘以 opponent_self_select_quality_discount ≈ 0.55~0.70（与self_select_discount相同量级，但独立应用——两者作用于不同计分维度）；(2) 若scope为ANY(1.1)→实际effect_quality=1.1×0.65≈0.715（略低于RACE等级的quality）；(3) 若scope为OPPONENT_ALL_MONSTERS(1.2)→effect_quality=1.2×0.65≈0.78。此修正确保"对方从自身全部卡中选择8张除外"的"任意卡"范围虽然广（quality本该高），但因选择权在对方而实际被选中的是最低价值卡。见§3.2.1 F opponent_self_select_discount与本节quality_multiplier的联动关系——两者均为乘法关系，最终效果价值 = base_value × N × (quality × opponent_self_select_quality_discount) × timing × (非取对象加成 × 对方自选修正降为1.05) × frequency × opponent_self_select_discount（重复应用但作用于不同层面：quality层面反映目标池质量，效果层面反映整体决策权折损） |
 
 **CARD_TYPE 子类型质量乘数表（P22新增）**：
 
@@ -5551,6 +5771,7 @@ COND = 10 - Σ(条件扣分)
 | "自己基本分比对方少的场合才能发动" | -1.5 |
 | "自己基本分是1000以下的场合才能发动" | -3.0 |
 | "自己墓地有[N]张以上卡的场合才能发动" | -1.0 # 通常容易满足 |
+| **"自己墓地有「字段」仪式魔法卡存在的场合"**（P44新增·DIV-1修复） | **-2.5 + D中该字段仪式魔法卡占比×2.0** # 字段+卡片类型+区域的三维复合条件。比泛用"墓地有N张以上"(-1.0) 严厉得多：(1) 字段约束——必须是特定字段的卡（可选池从全卡池缩至字段内）；(2) 卡片类型约束——必须是仪式魔法卡（可选池进一步缩至魔法卡的子类型）；(3) 区域约束——必须在墓地中（该卡需已被发动并送墓）。P(条件满足) = P(D中存在该字段的仪式魔法卡) × P(该卡已被发动并送墓)。若D中无该字段的仪式魔法卡→扣分达-4.5（条件完全不可满足，该卡在D中无用）。若D中存在且仪式系统运转良好→扣分接近-2.0。此条目匹配正则：`自己墓地有「([^」]+)」([^卡的]+)(?:存在)?的场合` / `自己墓地有「([^」]+)」(.{0,15})卡存在的场合`。提取后：(1) 字段名从「」中提取；(2) 卡片类型从后续描述提取（"仪式魔法卡"→RITUAL_SPELL）；(3) 形成GY_HAS_ARCHETYPE_CARDTYPE TriggerConstraint（见§2.4.2 P44-GAP-1）。COND扣分与TriggerConstraint的timing_window折扣（×0.70）是独立的双维度惩罚：(a) COND扣分影响ISD/ACC可出性；(b) timing_window折扣影响ICP单卡强度。两者不重叠不矛盾——COND反映"条件满足的难度"，timing_window反映"条件满足后的实际发动窗口"。示例（八云断巳剑）：D中巳剑仪式魔法卡（巳剑降临）占比≈5%（1/20张卡组），已被发动并送墓的概率≈中等（需先完成仪式召唤）→COND扣分 ≈ -2.5 + 0.05×2.0 = -2.4 |
 | "取对象要求墓地≥N张卡"（隐式条件·新增） | -1.0 # 效果文本中未显式写"自己墓地有N张以上的场合才能发动"，但通过取对象数量隐式表达（如"以自己墓地5张卡为对象"→需要墓地至少5张可取对象的卡）。从 scopes 和 targets_how=OBJECT 的组合推断。此扣分与显式墓地条件扣分（-1.0）等价 |
 | "效果依赖特定区域有卡"（隐式区域条件·P20修复·新增） | -1.5 + P(该区域有卡) × 1.5 # 效果的作用区域需至少有1张卡才有最低收益（如"双方灵摆区域的卡全部破坏"→若双方灵摆区无卡则空发无收益）。P(区域有卡)的默认值：灵摆区=0.35，怪兽区=0.90，魔陷区=0.60。扣分示例：灵摆区 → -1.5+0.35×1.5=-0.975 |
 | "从游戏中除外的自己的卡是[N]张以上的场合" | -2.0 |
@@ -5608,6 +5829,92 @@ for each effect in parsed_C.effects:
 
 ---
 
+---
+
+**P44新增·GAP-5修复 — 跨卡前提依赖检测（cross_card_prerequisite_check）**：
+
+部分卡的效果发动条件隐含了对D中其他卡的存在依赖——不仅需要条件自身被满足，还需要D中实际存在满足该条件的卡（且该卡已被使用/触发）。这是跨卡的前提依赖（而非单卡自身的条件），直接影响ACC维度的可出性评估。
+
+```
+# === P44-GAP-5 cross_card_prerequisite_check ===
+# 检测C的发动条件是否依赖D中存在特定类型的卡
+def detect_cross_card_prerequisites(C, D):
+    """
+    检测三类跨卡前提依赖：
+    (1) 需要D中存在特定字段+类型的卡且该卡已被送入特定区域
+        例：八云断巳剑需要"己方墓地有巳剑仪式魔法卡"→D中需有巳剑仪式魔法
+    (2) 需要D中存在精确卡名怪兽且已在场上
+        例：八云断巳剑需要"场上同时有三张精确卡名的巳剑怪兽"
+    (3) 需要D中存在某类触发源（如"同调召唤成功时"→D中需有同调能力）
+    """
+    prerequisites = []
+    
+    for effect in C.effects:
+        # 类型1：检测GY_HAS_ARCHETYPE_CARDTYPE约束
+        if effect.trigger_constraint:
+            tc = effect.trigger_constraint
+            if tc.constraint_type == 'GY_HAS_ARCHETYPE_CARDTYPE':
+                archetype = tc.scope[0].value  # 字段名
+                card_type = tc.scope[1].value  # 卡片类型
+                # 检查D中是否存在满足条件的卡
+                matching_cards = [c for c in D if 
+                    archetype in c.archetypes and 
+                    matches_card_type(c, card_type)]
+                if not matching_cards:
+                    # D中无符合条件的卡→此约束永远无法满足→此卡在D中不可用
+                    prerequisites.append({
+                        'type': 'MISSING_PREREQUISITE_CARD',
+                        'archetype': archetype,
+                        'card_type': card_type,
+                        'is_satisfiable': False,
+                        'acc_penalty': -5.0  # 完全不可用
+                    })
+                else:
+                    # D中有符合条件的卡→需评估该卡已被送入对应区域的概率
+                    # P(已送墓)取决于该卡的使用频率和ISD
+                    min_card_isd = min(c.ISD for c in matching_cards)
+                    p_sent_to_gy = estimate_prob_card_in_gy(matching_cards, D)
+                    prerequisites.append({
+                        'type': 'PREREQUISITE_CARD_IN_ZONE',
+                        'archetype': archetype,
+                        'card_type': card_type,
+                        'matching_count': len(matching_cards),
+                        'p_in_zone': p_sent_to_gy,
+                        'is_satisfiable': p_sent_to_gy > 0.1,
+                        'acc_penalty': -(1.5 + (1-p_sent_to_gy) * 2.5)
+                    })
+        
+        # 类型2：检测cost中的EXACT_NAME要求（对方需要特定卡在场）
+        for cost_atom in effect.costs:
+            if hasattr(cost_atom, 'exact_name_targets'):
+                for target_name in cost_atom.exact_name_targets:
+                    # 检查D中是否有此精确卡名的卡
+                    matching = [c for c in D if c.name == target_name]
+                    if not matching:
+                        prerequisites.append({
+                            'type': 'MISSING_COST_TARGET',
+                            'card_name': target_name,
+                            'is_satisfiable': False,
+                            'acc_penalty': -5.0
+                        })
+    
+    # 跨卡依赖对ACC的修正
+    total_prereq_penalty = sum(p['acc_penalty'] for p in prerequisites)
+    # 此惩罚直接作用于COND扣分（与单卡自身的发动条件扣分叠加）
+    return total_prereq_penalty, prerequisites
+```
+
+**跨卡依赖对ACC维度的影响**：
+- 若所有跨卡前提均可满足 → 额外扣分为0（依赖已在单卡COND扣分中体现）
+- 若存在"缺失"型前提（D中无对应卡）→ ACC严重扣分（该卡在此D中几乎不可用）
+- 若存在"概率"型前提（D中有对应卡但需要先将其送入指定区域）→ 额外扣分反映前置操作的难度
+
+**与GY_HAS_ARCHETYPE_CARDTYPE COND扣分的关系**：
+- COND扣分（§4.3表，-2.5+D占比×2.0）反映单卡条件的苛刻性
+- 跨卡前提检测反映此条件在**当前D**中是否实际可满足
+- 两者叠加：COND扣分是"条件本身的难度"，跨卡检测是"条件在D中的可实现性"
+- 示例（八云断巳剑+D中无巳剑仪式魔法）：COND扣分=-2.5，跨卡前提penalty=-5.0→总ACC扣分=-7.5→卡在此D中几乎无用
+
 **状态触发式发动条件的特殊处理**（4.3.1）：
 
 当 trigger_condition 属于 `CONDITIONAL_IGNITION_FROM_*` 系列时，需对 COND 做额外分析：
@@ -5634,30 +5941,34 @@ for each effect in parsed_C.effects:
 | 需要超量/同调/融合怪兽 | -1.0 | D中该召唤类型怪兽占比×1.5 | |
 | 需要特定等级怪兽 | -1.5 | D中该等级怪兽占比×2.0 | |
 
-**COND→timing_window 条件联动折扣（P24新增·G15·M5）**：
+**COND→timing_window 条件联动折扣（P24新增·G15·M5·P44扩展·DIV-5）**：
 
 当 COND 扣分反映了发动条件的存在性约束（如"对方场上有怪兽存在，自己场上没有怪兽存在的场合"）时，该条件不仅降低 ISD（可出性），也同步收窄 ICP（单卡强度）中的 timing_window——因为条件不满足时效果完全无法发动。为防止"ISD 降低但 ICP 不变"的不一致，引入联动折扣：
 
 ```
+# P44扩展·DIV-5修复：适用范围从仅怪兽 CONDITIONAL_IGNITION_FROM_* 扩展至魔陷 ON_ACTIVATION_CONDITIONAL
 # 对于 trigger_condition ∈ {CONDITIONAL_IGNITION_FROM_HAND, CONDITIONAL_IGNITION_FROM_GY,
 #   CONDITIONAL_IGNITION_FROM_HAND_GY, CONDITIONAL_IGNITION_FROM_BANISH,
-#   CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE, IGNITION_FROM_HAND（扩展版·含场上条件）}
+#   CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE, IGNITION_FROM_HAND（扩展版·含场上条件）,
+#   ON_ACTIVATION_CONDITIONAL（P44新增·DIV-5修复——魔陷带条件发动也适用此联动）}
 
 cond_penalty = Σ(该效果的 COND 扣分)
 if cond_penalty < 0:  # 存在发动条件
     # 条件满足概率 P(cond_met) 的保守估计：
-    # cond_penalty 从基准 0 到最低约 -4.0
-    # P(cond_met) ≈ 1.0 - abs(cond_penalty) / 5.0（线性映射，上限 1.0，下限 ≈ 0.2）
-    P_cond_met = max(0.2, 1.0 - abs(cond_penalty) / 5.0)
+    # cond_penalty 从基准 0 到最低约 -4.5（GY_HAS_ARCHETYPE_CARDTYPE的最严情况）
+    # P(cond_met) ≈ 1.0 - abs(cond_penalty) / 5.0（线性映射，上限 1.0，下限 ≈ 0.1）
+    P_cond_met = max(0.1, 1.0 - abs(cond_penalty) / 5.0)
     
     # timing_window 联动折扣
     cond_timing_discount = 0.50 + 0.50 × P_cond_met
-    # 范围：0.60（严苛条件）到 1.0（无条件）
+    # 范围：0.55（极严苛条件）到 1.0（无条件）
     
     # 将该折扣应用于该 Effect 中所有原子的 timing_window_multiplier
     for atom in effect.atoms:
         atom.timing_window_multiplier *= cond_timing_discount
 ```
+
+**P44-DIV-5设计说明**：此前此折扣仅适用于CONDITIONAL_IGNITION_FROM_*系列（怪兽效果从手卡/墓地/除外区主动发动），ON_ACTIVATION_CONDITIONAL（魔陷带条件发动）被排除在外。这导致魔陷的条件折扣仅体现在ACC维度的COND扣分中，ICP中的timing_window不变——条件苛刻但ICP不减，造成维度间不一致。修复后魔陷同样适用cond_timing_discount，确保"条件苛刻→同时降低ISD和ICP"的对称性。
 
 **折扣示例**：
 | COND 扣分 | P(cond_met) | cond_timing_discount | 实际效果 |
@@ -5665,8 +5976,17 @@ if cond_penalty < 0:  # 存在发动条件
 | 0（无条件） | 1.0 | 1.0 | 无折扣，timing_window 不变 |
 | -1.0 | 0.80 | 0.90 | 轻微折扣（"自己场上没有怪兽"等易满足条件） |
 | -1.5 | 0.70 | 0.85 | 中等折扣（"对方有怪+自己空场"） |
-| -2.5 | 0.50 | 0.75 | 明显折扣（"自己场上有特定字段怪兽2只以上"） |
+| -2.5 | 0.50 | 0.75 | 明显折扣（"自己场上有特定字段怪兽2只以上"、"墓地有字段仪式魔法"） |
 | -4.0 | 0.20 | 0.60 | 大幅折扣（"手卡为0张"等苛刻条件） |
+| -4.5 | 0.10 | 0.55 | 极端折扣（"墓地有字段仪式魔法"但D中无相关卡——条件几乎不可能满足） |
+
+**八云断巳剑的应用（P44-DIV-5验证）**：
+- 效果① COND 扣分 = -2.4（"自己墓地有「巳剑」仪式魔法卡存在的场合"）
+- P(cond_met) = max(0.1, 1.0 - 2.4/5.0) = 0.52
+- cond_timing_discount = 0.50 + 0.50 × 0.52 = 0.76
+- BANISH的 timing_window（ON_ACTIVATION_CONDITIONAL，原=1.0）→ 1.0 × 0.76 × GY_HAS_ARCHETYPE_CARDTYPE(×0.70) = 0.532
+- 修复前：timing_window = 1.0（完全忽略条件对ICP的影响）→ 高估约88%
+- 修复后：timing_window = 0.532 → 合理反映"条件不满足则完全无法发动"的现实
 
 **本卡（娱乐伙伴 时事秀舞者）的应用**：
 - 效果① COND 扣分 = -1.5（"对方场上有怪兽存在，自己场上没有怪兽存在的场合"）
