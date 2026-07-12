@@ -1,6 +1,13 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P28)**：四种额外卡组素材行正则全覆盖——链接/融合/同调/超量素材行前缀（种族/属性/字段/排除词）盲区修复（GAP-1·系统性缺口）、
+> **最新更新 (P29)**：「此外」连接词语义分段——无编号效果文本按「此外」拆分为多个独立 Effect（缺口1）；
+> EQUIP_FROM_FIELD_TO_SELF / EQUIP_TRANSFER 装备卡转移原子类型（缺口2）；
+> UNAFFECTED_BY_SPECIFIC_CARD 卡名级针对性效果免疫抗性类型（缺口3）；
+> VUL 条件性保护动态脆弱性折扣建模（缺口4）；
+> 规则性装备上限声明预处理剥离（缺口5）；
+> FIELD_HAS_SPECIFIC_CARD 场上存在特定卡名约束类型（缺口6）
+>
+> **上版更新 (P28)**：四种额外卡组素材行正则全覆盖——链接/融合/同调/超量素材行前缀（种族/属性/字段/排除词）盲区修复（GAP-1·系统性缺口）、
 > ON_DESTROYED / ON_SENT_TO_GY / ON_LEAVE_FIELD timing_window_multiplier 补全（GAP-2）、
 > 纯种族约束 specificity 枚举值补全（GAP-3）、USE_RESTRICTION 时效维度 duration 字段（ISSUE-1）、
 > LINKED_ZONE quality 空间约束 vs 目标约束惩罚分化（ISSUE-2）、
@@ -123,6 +130,7 @@ Card {
     is_union: bool               # 是否同盟怪兽
     ritual_spell_required: str | None  # 所需仪式魔法卡名（如"世界不灭"），从"「XX」降临"模式提取
     treated_as_name: str | None   # 卡名替代目标（如"破灭之女神 露茵"），从"卡名当作「XX」使用"提取
+    equipment_cap: Dict[str, int]  # （P29新增·缺口5补充）装备上限限制，如 {"打火石": 1} 表示最多装备1张打火石。从规则性装备上限声明中提取。空字典表示无限制
     summon_origin_requirement: Enum | None  # PASSIVE/AUTO_APPLY效果的前置出场方式条件
         # RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED / LINK_SUMMONED /
         # SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY_SUMMONED
@@ -215,6 +223,7 @@ Effect {
    `ON_DESTROYED`, `ON_SENT_TO_GY`, `ON_BANISHED`, `ON_BANISHED_FROM_HAND`, `ON_BANISHED_FROM_GY`, `ON_BANISHED_FROM_HAND_GY`, `ON_BANISHED_FROM_FIELD`, `ON_BANISHED_FROM_DECK`, `ON_TARGETED`, `ON_LEAVE_FIELD`,
    `ON_DISCARD`, `ON_TRIBUTED`, `ON_USED_AS_MATERIAL`, `ON_RETURNED_TO_HAND`, `ON_RETURNED_TO_DECK`,
    `ON_DETACHED_AS_XYZ_MATERIAL`, `ON_ATTACHED_AS_XYZ_MATERIAL`,
+   `ON_EQUIPPED`（P29新增·缺口2补充）,
    `ON_OTHER_CARD_ACTIVATE`, `ON_DRAW`, `ON_DAMAGE_STEP`, `ON_DAMAGE_STEP_START`, `ON_DAMAGE_STEP_CALC`, `ON_DAMAGE_STEP_AFTER`, `ON_DAMAGE_STEP_END`, `ON_BATTLE_DAMAGE`, `ON_ATTACK_DECLARED`,
    `ON_BATTLE_DESTROYED`, `ON_EFFECT_DESTROYED`, `ON_DESTROYED_BY_OPPONENT_EFFECT`, `ON_DESTROYED_BY_OPPONENT_BATTLE`,
    `ON_BATTLE_DESTROYED_OPPONENT_MONSTER`
@@ -281,6 +290,7 @@ Effect {
 | ON_RETURNED_TO_DECK | "回到卡组时/场合" | |
 | ON_TRIBUTED | "被解放时/场合" | |
 | ON_USED_AS_MATERIAL | "作为素材送去墓地时/场合" | 同调/融合/Link 召唤用 |
+| ON_EQUIPPED | "卡被装备时/场合" / "怪兽被装备卡装备的场合"（P29新增·缺口2补充） | **装备事件触发**：场上怪兽被装备卡装备时触发。可在任意玩家的回合发生（对方发动的装备卡、我方在对方回合装备等）。spell_speed 自动推演=2（白名单，参见§2.3.1规则2）。timing_window_multiplier = 0.28（装备事件比破坏/送墓更罕见）。此触发条件用于 TO 匹配——当 D 中有卡能在卡被装备时响应（如被 EQUIP_FROM_FIELD_TO_SELF 或 EQUIP_TRANSFER 装备时触发），产生协同。提取正则：`怪兽被装备卡装备的场合` / `卡被装备的场合` / `这张卡被装备卡装备时/场合` / `这张卡被「XX」装备时/场合`（若含指定卡名→ sub_type=EXACT_CARD_EQUIP，额外 ×0.60 卡名约束折扣） |
 | ON_LEAVE_FIELD | "从场上离开时/场合" | 穷举见 9.1 |
 | ON_ACTIVATION | "发动时/场合" | 该效果本身的发动 |
 | ON_OTHER_CARD_ACTIVATE | "对方/自己把卡/效果发动时/场合" | 默认覆盖全部卡/效果类型。若触发文本含"魔法卡"→ 自动设置 sub_type=SPELL_ONLY；含"陷阱卡"→ sub_type=TRAP_ONLY；含"怪兽效果"→ sub_type=MONSTER_EFFECT_ONLY；含"怪兽的效果"→ sub_type=MONSTER_EFFECT_ONLY（日式语序变体）；含"魔法·陷阱卡"→ sub_type=SPELL_TRAP_ONLY；不含上述限定 → sub_type=ALL_CARD_TYPES。sub_type 用于：(1) 窄化 timing_window（见§3.3）：SPELL_ONLY ×0.55，TRAP_ONLY ×0.40，MONSTER_EFFECT_ONLY ×0.85，SPELL_TRAP_ONLY ×0.65，ALL_CARD_TYPES ×1.0；(2) 过滤 TI/TO 匹配（仅匹配对应卡片类型的事件） |
@@ -535,6 +545,7 @@ SummonMaterialCondition {
 | SUMMON_TYPE_FILTER | "同调召唤成功时" / "融合召唤成功时" / "超量召唤成功时" / "链接召唤成功时" / "仪式召唤成功时" | **召唤方式过滤约束**（P17修复）：基础的 ON_SPECIAL_SUMMON 触发被进一步限制为仅特定召唤方式才能触发。此约束将触发窗口从"任意特殊召唤"收窄到"仅指定召唤方式的特殊召唤"，显著降低触发概率。value 取值: SYNCHRO / FUSION / XYZ / LINK / RITUAL / PENDULUM。timing_window_multiplier 额外 × 触发概率比率（见对应 ON_* 枚举的触发概率说明）。若卡片的 trigger_condition 可直接匹配 ON_SYNCHRO_SUMMON 等精确枚举，则不需要此约束；此约束用于回退情况（trigger_condition 匹配为 ON_SPECIAL_SUMMON，但文本实际是"同调召唤成功时"），此时回退的 timing_window 修正为 ON_SPECIAL_SUMMON × 对应召唤方式的比率 |
 | SELF_LP_LOWER | "自己基本分比对方少的场合" | 需LP条件满足才触发 |
 | FIELD_CONDITION | "自己场上有[X]只以上[Y]族怪兽的场合" | 场上条件约束 |
+| FIELD_HAS_SPECIFIC_CARD | "场上有表侧表示的「XX」存在的场合"（P29新增·缺口6修复） | **场上存在特定卡名约束**：该效果的发动/适用以场上存在一张特定卡名的卡为前提。比通用 FIELD_CONDITION（数量+种族/属性筛选）更窄——制约条件限定为仅1张指定卡名。specificity 极高（卡池中仅1张），timing_window_multiplier 额外 ×0.60（比 FIELD_CONDITION 的 ×0.85 更严厉的折扣）。此约束与 FIELD_CONDITION 的区别：(1) FIELD_CONDITION 是数量+类型过滤（"有X只Y族怪兽"），范围宽泛 → ×0.85；(2) FIELD_HAS_SPECIFIC_CARD 是存在性检查（"有「打火石」存在"），仅1张指定卡名 → ×0.60；(3) 若场上需要同时满足两个条件（例如"有「A」存在 且 有2只以上X族怪兽"），则生成两个 TriggerConstraint（FIELD_HAS_SPECIFIC_CARD + FIELD_CONDITION），复合折扣取两者乘积 → ×0.60×0.85=×0.51。提取正则：`场上.{0,5}有表侧表示的「([^」]+)」存在的场合` / `(自己|对方)场上有「([^」]+)」存在的场合`。提取后：(1) constraint_type=FIELD_HAS_SPECIFIC_CARD；(2) scope=ScopeCondition(EXACT_NAME, 提取的卡名)；(3) relation=AND（默认）。此约束在 TI 匹配（§5.2）中也作为 AND 条件检查——需要 D 中有手段将该特定卡名放置在场上方可满足 |
 | NOT_SELF_ACTIVATED | "自己不是因自身效果特殊召唤的场合" | 排除自身触发 |
 | AFTER_CHAIN_LINK | "连锁X以上" | 需要在指定连锁位置 |
 | OPPONENT_TURN | "对方回合" | 仅在对方回合可发动（如陷阱卡或手坑的回合限制）|
@@ -590,7 +601,8 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 6. 若条件子句中出现"自己回合" / "自己主要阶段"（非"在主要阶段才能发动"这种已归入 trigger_condition 的）→ OWN_TURN
 7. 若条件子句中出现"这张卡在墓地存在的状态" + 事件触发词（"场合/时"）→ SELF_IN_GY（P23新增）。此约束告知触发时自身位置必须在墓地。同时检查 condition_text 中是否还有"自己把「XX」特殊召唤的场合"等事件约束 → SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT（P23新增）
 8. 若条件子句中出现"攻击力"+"以上"+"怪兽"+"战斗"且 trigger_condition 为 ON_ATTACK_DECLARED 或 ON_DAMAGE_STEP_* → BATTLE_OPPONENT_ATK_RANGE。提取 min_atk = 紧跟"攻击力"后的数字（如"2200以上"→ 2200），max_atk = 若含"以下"则提取否则 None
-9. 提取的 constraint 存入 Effect.trigger_constraint
+9. （P29新增·缺口6修复）若条件子句中出现"场上有表侧表示的「XX」存在的场合" / "自己场上有「XX」存在的场合"等存在性卡名检查模式 → FIELD_HAS_SPECIFIC_CARD。提取「」中的卡名存入 scope=ScopeCondition(EXACT_NAME, 卡名)。判定优先于 FIELD_CONDITION——先检查是否为精确卡名存在性检查，若是则使用 FIELD_HAS_SPECIFIC_CARD（更窄的折扣 ×0.60），否则回退到 FIELD_CONDITION（数量+类型过滤，×0.85）。若同时存在 FIELD_CONDITION 和 FIELD_HAS_SPECIFIC_CARD（如"自己场上有「打火石」存在，且有2只以上机械族怪兽存在的场合"），两者均提取为独立的 TriggerConstraint，复合折扣取乘积
+10. 提取的 constraint 存入 Effect.trigger_constraint
 
 ### 2.5 频率限制类型枚举
 
@@ -653,6 +665,7 @@ patterns = {
 1. **有编号的效果**：匹配 `①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩` 以及 `1.|2.|3.` 等编号。每个编号段 = 一个 Effect。
 2. **无编号效果**：若无任何编号标记，整段文本为单个 Effect（id = -1）。
    **"不能通常召唤"前导声明的智能分段（P17修复）**：当无编号文本以"这张卡不能通常召唤。"开头时，此句是限制性声明（非效果），应剥离为独立的 SUMMON_RULE 或特殊标记。此句后的效果文本（如"自己对同调怪兽的同调召唤成功时..."）作为独立 Effect 解析。剥离正则：`^这张卡不能通常召唤。` → 提取为 cannot_normal_summon 标记，从 effect_text 中移除该前缀后再进行效果解析。此剥离防止限制性声明被误当作 cost_text / condition_text 的一部分。
+   **"此外"连接词语义分段（P29新增·缺口1修复）**：当无编号文本中含有"此外。"（简体中文）或"また、"（日文）或"Also，" / "also，"（英文）等语义并列连接词时，以该连接词为界将文本拆分为多个独立的 Effect（id 依次为 -1, -2, -3...）。每个拆分后的 Effect 段独立进行触发条件判定、原子效果提取和频率限制分配。"此外"在游戏王文本中的语义是**功能块并列**——前后文之间无时序依赖（非"那之后"或"再"）、无条件分支（非"的场合"），是多个独立功能的简单罗列。此拆分规则的应用条件：(1) 文本中无编号（①②③...），若有编号则以编号为准而非"此外"；(2) "此外"前后的段落都是完整的语义单元（含主语+谓语+宾语）；(3) 拆分后各 Effect 的频率限制从各段自身的文本中独立提取（段1含"这个效果1回合只能使用1次"仅约束段1，段2若无频率声明则按 NO_RESTRICTION 处理）。此修复解决了火石战机等"此外"连接的复合效果被错误合并为单个 Effect 导致频率限制错配、trigger_condition 错配的问题。
 3. **灵摆怪兽**：灵摆效果文本（pendulum_effect）独立解析。怪兽效果文本独立解析。两部分 Effect 列表合并，但 source 标记不同（PENDULUM_ZONE vs MONSTER_ZONE）。
 
 4. **非效果性规则声明的预处理**：在效果分段之前，先剥离以下非效果性文本：
@@ -660,6 +673,7 @@ patterns = {
    - `SUMMON_RULE`
    - `USE_RESTRICTION`
    - `USE_FACILITATION`（P24新增·G11："可以作为N只的数量解放"等被动增益声明，非主动效果，不生成 Effect）
+   - **`装备上限规则声明`**（P29新增·缺口5修复）：匹配 `这张卡可以装备的「([^」]+)」最多(\d+)张`。此句是规则性限制声明——不是主动效果、不进入连锁、仅约束该卡可被特定装备卡装备的上限数量。在效果分段前剥离：(1) 提取装备目标卡名和上限数量存入 `Card.equipment_cap: Dict[str, int]`（如 {"打火石": 1}）；(2) 剥离后的 effect_text 不再包含此声明；(3) 此声明在 ICP 计分中不生成原子效果（规则声明而非效果），但会影响 VUL 中的装备状态可达性判定。提取正则：`这张卡可以装备的「([^」]+)」最多(\d+)张`
    - **`卡名级发动次数限制前导句`**（P19修复）：匹配 `「([^」]+)」在1回合只能发动1张`。此句是卡名级的发动次数限制声明（非效果文本的一部分），应在效果分段前剥离。剥离后：
      - 提取的卡名存入 `frequency_restriction_source` 字段
      - 频率限制标记为 `HARD_OPT_CARDNAME_VARIANT_LAUNCH`（见 §2.5）
@@ -1518,6 +1532,8 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 | TAKE_CONTROL_FROM_OPPONENT | 2.5 | 从对方夺取怪兽控制权（去除+自己得一只） |
 | GIVE_CONTROL_TO_OPPONENT | -0.5 | 将自己场上怪兽控制权转移给对方（战术性负面/交换效果，可配合回收卡转正） |
 | EQUIP_OPPONENT | 1.5 | 当装备卡吸收（软去除） |
+| EQUIP_FROM_FIELD_TO_SELF | 1.0 | **（P29新增·缺口2修复）**将场上已存在的特定装备魔法卡装备到自身。非"从手卡/卡组/墓地获取新装备"，而是将已经存在于场上的装备卡转移到自身作为装备卡。本质上是从场上获取一张已发动的装备卡的控制/附着权。战术价值：(1) 将自身指定装备卡从其他怪兽处夺来（集中资源）；(2) 若该装备卡对大多数怪兽是负面的（如"打火石"令装备怪兽不能攻击+ATK-300），则此操作的净价值取决于自身是否能免疫/转化该负面效果 → 参见 §3.2.1 H 中 UNAFFECTED_BY_SPECIFIC_CARD 的联动加分。提取正则：`可以给这张卡装备`（简化模式，指代将已存在于场上的装备卡重新装备到自身）。若文本含"从手卡/卡组/墓地"+"装备"→ 不是此类型（那是 SPECIAL_SUMMON 或 SEARCH 的变体）。区别于 PLACE_CARD_TO_FIELD（将卡从手卡/卡组/墓地首次放置到魔陷区）和 EQUIP_OPPONENT（将对方怪兽作为装备卡软去除） |
+| EQUIP_TRANSFER | 1.5 | **（P29新增·缺口2修复）**将本卡已装备的装备卡重新装备/转移到场上另一只怪兽。这是一个**战术性操作**——可主动将装备卡在怪兽间移动。根据目标怪兽的归属不同，价值分化：**给己方怪兽**→ 传递装备增益（如战斗破坏免疫），价值 ≈ 1.2（传递正收益需双方均有利用能力）；**给对方怪兽**→ 施加负面装备（如打火石的不能攻击+ATK-300），等价于 ATTACK_LOCK_TARGET(1.2)+ATK削弱(0.3) = 1.5。框架通过 target_owner 字段区分：target_owner=OWN（给己方）→ value=1.2；target_owner=OPPONENT（给对方）→ value=1.5。默认 target_owner 从文本推断——若文本仅写"给场上存在的1只表侧表示怪兽"（无归属限定）→ target_owner=ANY_MONSTER，value=max(1.2, 1.5)=1.5（取最优方向）。提取正则：`可以把这张卡装备的(\d+)张「([^」]+)」给场上存在的(\d+)只表侧表示怪兽装备`。此操作同时有双重效果：(1) 解除本卡的装备状态（保护可能随之消失，见 §6.3 VUL 条件性保护建模）；(2) 为另一只怪兽施加装备卡的全部效果（正面或负面）。在 TO 匹配（§5.3）中，EQUIP_TRANSFER 触发 ON_EQUIPPED 事件（框架新增的事件类型） |
 | SET_IN_SLOT | 1.2 | 里侧表示放置（不是真正去除） |
 
 **DESTROY 的 owner 维度（P20修复）**：
@@ -1632,7 +1648,9 @@ ParameterizedProtection {
         # ALL / MONSTER / SPELL / TRAP / EXTRA_DECK_MONSTER / MAIN_DECK_MONSTER /
         # OPPONENT_MONSTER / OPPONENT_EXTRA_DECK_MONSTER / OPPONENT_ALL
     effect_type: Enum         # 免疫效果类型
-        # ALL_EFFECTS / ACTIVATED_EFFECTS / CONTINUOUS_EFFECTS / MONSTER_ACTIVATED_EFFECTS
+        # ALL_EFFECTS / ACTIVATED_EFFECTS / CONTINUOUS_EFFECTS / MONSTER_ACTIVATED_EFFECTS /
+        # UNAFFECTED_BY_SPECIFIC_CARD（P29新增·缺口3修复）
+    specific_card_name: str | None  # （P29新增）当 effect_type=UNAFFECTED_BY_SPECIFIC_CARD 时，存储豁免的卡名（如"打火石"）。用于 VUL 中检测该卡是否在 O 中存在、以及 EQUIP_FROM_FIELD_TO_SELF 联动检测
     scope: Enum               # 保护覆盖对象
         # SELF_ONLY（仅自身）/ SELF_AND_OWN_MONSTERS（自身+自己场上）/ FIELD_ALL（全己方场上）
     scope_scopes_groups: List[ScopeGroup] | None  # （新增）精细保护范围：当 scope 不足以表达"仅科技属同调怪兽"等 AND 组合约束时，通过 scopes_groups 补充。若存在 → scope_multiplier 额外 ×0.7（子集折扣），同时 scope 层面的乘数取 min(scope_multiplier, 1.0)。此字段将保护效果与专门的 scopes_groups 体系联动
@@ -1658,6 +1676,7 @@ value = base_value × source_filter_multiplier × duration_multiplier × scope_m
 | ACTIVATED_EFFECTS | 6.0 | "不受发动的效果影响" |
 | MONSTER_ACTIVATED_EFFECTS | 4.5 | "不受怪兽发动的效果影响" |
 | CONTINUOUS_EFFECTS | 2.0 | 仅免疫永续类效果（少见） |
+| UNAFFECTED_BY_SPECIFIC_CARD | 1.8 | **（P29新增·缺口3修复）**"不受「XX」的效果影响"——仅免疫特定卡名的卡的效果。这是最窄的免疫维度：仅针对卡池中1张指定卡名的卡的效果，通用性极低（打火石 vs 全场魔法卡放一起比较）。base_value=1.8 反映其"在特定 matchup 中极强、通用场景中近乎无价值"的特性。**与 EQUIP_FROM_FIELD_TO_SELF 的联动加分**：若 C 同时有 EQUIP_FROM_FIELD_TO_SELF 原子 且 UNAFFECTED_BY_SPECIFIC_CARD 的豁免卡名恰好是装备目标的卡名，说明 C 可将一张对大多数怪兽有害的装备卡转化为对自身的纯增益（免疫负面效果+获得正面保护）。此联动产生额外 bonus=+1.0（负面→正面转化价值）。提取正则：`不受「([^」]+)」的效果影响`。提取后：(1) effect_type=UNAFFECTED_BY_SPECIFIC_CARD；(2) source_filter 在 ParameterizedProtection 中新增 `specific_card_name: str` 字段存储豁免的卡名；(3) 此免疫不经过传统的 source_filter（MONSTER/SPELL/TRAP）分类——它的过滤维度是"卡名"而非"卡类型"——因此 source_filter_multiplier 在此 effect_type 下固定为 1.0（卡名过滤已由 base_value 的 1.8 体现其狭窄性）；(4) 在 VUL（§6.3）中，若对手 O 中包含该特定卡，则 C 对此类威胁的防御力大幅提升 |
 
 **来源过滤乘数（source_filter_multiplier）**：
 
@@ -2914,6 +2933,8 @@ ICP = clamp(5
     # === P23新增：自设置链条 bonus（P5）与 cost 复用 bonus（G7）===
     + self_enabling_chain_bonus   # 隐式自设置链条：若 atom_i 的 cost 将卡送入位置 X，且 atom_j 的 trigger 需要卡在位置 X → bonus
     + cost_reuse_bonus            # cost 复用效率：同一笔 cost 服务于多个效果时每额外服务一个 +0.3
+    # === P29新增：装备协同联动 bonus（缺口3补充）===
+    + equipment_synergy_bonus     # 装备-免疫协同：若 C 同时有 EQUIP_FROM_FIELD_TO_SELF（将某装备卡装备到自身）和 UNAFFECTED_BY_SPECIFIC_CARD（免疫该装备卡的效果）→ 负面装备转化为纯增益的联动价值。每检测到一对匹配的(装备目标卡名, 免疫卡名) → +1.0 bonus
     , 0, 10
 )
 ```
@@ -2980,6 +3001,22 @@ for each cost_atom in parsed_C.effects[*].costs:
 **排除规则**：
 - FLOATING 效果（FLOAT_*）的原子不参与 Σ(atom.value × ...) 求和，仅通过 `floating_score` 路径贡献
 - SUMMON_RULE 效果完全跳过，不参与 ICP 任何部分
+
+**equipment_synergy_bonus（装备-免疫负向转化联动·P29新增·缺口3补充）**：
+当 C 同时满足以下两个条件时，说明 C 可将一张对大多数怪兽有害的装备卡转化为对自身的纯增益：
+(1) C 有 EQUIP_FROM_FIELD_TO_SELF 原子，其装备目标为卡名「X」
+(2) C 有 ParameterizedProtection（effect_type=UNAFFECTED_BY_SPECIFIC_CARD）且 specific_card_name == 「X」
+若检测到配对 → equipment_synergy_bonus = +1.0（负面→正面转化价值）。此 bonus 反映"装备卡对我是纯增益而对其他怪兽是净负面的不对称优势"。
+检测逻辑：
+```
+equipment_synergy_bonus = 0.0
+for each equip_atom in C.atoms where equip_atom.type == EQUIP_FROM_FIELD_TO_SELF:
+    for each prot in C.parameterized_protections:
+        if prot.effect_type == UNAFFECTED_BY_SPECIFIC_CARD and prot.specific_card_name == equip_atom.target_card_name:
+            equipment_synergy_bonus += 1.0
+            break  # 每对匹配的(装备目标, 免疫卡名)仅计算一次
+```
+若 C 的 EQUIP_FROM_FIELD_TO_SELF 未指定特定卡名（如"给这张卡装备"的上下文暗示而非显式卡名引用）→ 需通过 named_references 回溯匹配（检查 effect_text 中「」引用的卡名与设备目标的语义关联）。对不明确的 case（无显式卡名），默认不给 bonus（缺失具体证据）。
 
 **费用筛选修正**：若费用原子带属性/种族/字段/类型筛选，且 D 中符合条件卡 < 5 张 → cost_atom.value × 1.12（可选池缩小）。D 中符合条件卡 < 2 张时，软费用半减门槛从 1 提高到 2。
 
@@ -4527,6 +4564,29 @@ for each X in D (X ≠ C):
         if atom.type == RECOVER and matches(C, atom.scopes_groups):
             TO_score += 1.0
     
+    # === 装备事件触发检测（P29新增·缺口2补充）===
+    # 若 C 的原子效果类型会产生产出"卡被装备"的事件（EQUIP_FROM_FIELD_TO_SELF 或 EQUIP_TRANSFER），
+    # 检查 D 中 X 是否有 ON_EQUIPPED 触发条件的效果可被此事件触发
+    for each atom in C.effects[*].atoms:
+        if atom.type in {EQUIP_FROM_FIELD_TO_SELF, EQUIP_TRANSFER}:
+            for each eff in X.effects:
+                if eff.trigger_condition == ON_EQUIPPED:
+                    # X 可在卡被装备时触发 → C 的装备操作触发了 X
+                    # 若 X 的触发条件还限定装备卡名（sub_type=EXACT_CARD_EQUIP），
+                    # 需要装备卡名匹配
+                    if eff.trigger_condition 存在 sub_type==EXACT_CARD_EQUIP:
+                        # X 仅在特定卡名装备时触发
+                        if eff 的 exact_card_constraint == atom 的目标卡名:
+                            TO_score += 0.8  # 精确卡名匹配的触发
+                    else:
+                        TO_score += 0.5  # 泛用装备触发
+    # 双向检测：X 的装备操作能否触发 C 的 ON_EQUIPPED
+    for each atom in X.effects[*].atoms:
+        if atom.type in {EQUIP_FROM_FIELD_TO_SELF, EQUIP_TRANSFER}:
+            for each eff in C.effects:
+                if eff.trigger_condition == ON_EQUIPPED:
+                    TO_score += 0.5  # 反向触发也计入 TO
+
     # === 自我检索闭环检测（P20修复） ===
     # 若 C 有效果检索自身同名卡（SEARCH_EXACT_NAME 且 is_self_search=True），
     # 则形成自维持闭环：C①→发动→检索C②→下回合C②→发动→检索下一张
@@ -5606,6 +5666,71 @@ if C.card_type == MONSTER:
         
         if not has_battle_protection:
             VUL = max(0, VUL - stat_vul_penalty)  # 降低VUL得分（越脆弱得分越低）
+
+# === 条件性保护脆弱性修正（Conditional Protection Vulnerability，P29新增·缺口4修复）===
+# 当 PASSIVE 保护效果依赖于可被破坏/移除的条件（如装备卡、指示物、另一张特定卡在场）时，
+# 保护不是"始终在线"——对手可通过去除该条件来解除保护。框架默认 VUL 计算假设保护是
+# 持续生效的（如"只要这张卡在场上表侧表示存在"），对此类条件性保护过高估了生存力。
+# 此修正检测并折扣条件性保护的贡献。
+conditional_protection_vul_penalty = 0.0
+for each effect in parsed_C.effects:
+    if effect.trigger_condition == PASSIVE and (effect 包含 PROTECTION 原子 or effect.extra_immunities 非空):
+        # 检测保护是否依赖外部条件
+        protection_conditional = False
+        conditional_fragility = 1.0  # 1.0=无条件，<1.0=条件越脆弱折扣越重
+        
+        # 检测模式1：装备状态条件——保护以"有「XX」装备"为前提
+        # 文本如"只要这张卡有「打火石」装备"
+        if effect.condition_text 含 "有「" and "」装备" or effect.effect_text 含 "有「" and "」装备":
+            protection_conditional = True
+            # 对手去除该装备卡后保护消失
+            # 装备卡是魔法卡，存在后场，对手有约30%概率能去除（旋风/宇宙旋风等常见）
+            # 且装备卡可通过 EQUIP_TRANSFER 主动转移走（解除保护）
+            conditional_fragility = 0.65  # 保护有效性仅65%（35%概率被解除）
+        
+        # 检测模式2：指示物条件——保护以"有X个指示物"为前提
+        elif effect.condition_text 含 "指示物" and ("有" or "放置" or "搭载") 在 condition_text:
+            protection_conditional = True
+            # 指示物可被消耗或去除，比装备卡更脆弱
+            if effect.condition_text 含 "魔力指示物" or "武士道指示物":
+                conditional_fragility = 0.55  # 通用指示物更容易被消耗
+            else:
+                conditional_fragility = 0.70  # 专用指示物稳定一些
+        
+        # 检测模式3：另一张特定卡在场条件——保护以"场上有「XX」表侧表示存在"为前提
+        elif effect.condition_text 含 "场上有表侧表示的「" or effect.condition_text 含 "场上有「" and "」存在":
+            protection_conditional = True
+            # 对手去除那张卡后保护消失
+            # 若该卡是怪兽（可被战斗/效果破坏），脆弱性更高；若该卡是永续魔法（仅能被效果破坏），稍好一些
+            referenced_card_name = 从 condition_text 提取「」中的卡名
+            referenced_card = 查 cards.cdb 获取该卡类型
+            if referenced_card 存在 and referenced_card.card_type == MONSTER:
+                conditional_fragility = 0.50  # 怪兽更容易被去除
+            else:
+                conditional_fragility = 0.65  # 魔陷相对稳定
+        
+        # 检测模式4：特定怪兽卡类型在场条件
+        elif effect.condition_text 含 "有X只以上" or effect.condition_text 含 "怪兽存在的场合":
+            protection_conditional = True
+            # 需要特定数量/种类的怪兽在场
+            conditional_fragility = 0.75  # 场上有怪兽的存在性条件较容易满足但也可被去除
+        
+        if protection_conditional:
+            # 对手每有一种可能去除该条件的手段，保护脆弱性就上升
+            # 简单化处理：conditional_vul_adder = (1 - conditional_fragility) × 保护贡献的 ICP 分值
+            # 保护贡献越高，条件性脆弱带来的 VUL 惩罚越重
+            prot_icp_contribution = 该保护效果在 ICP 中的贡献（估计值，取 protection_score 分量）
+            conditional_protection_vul_penalty += (1.0 - conditional_fragility) × prot_icp_contribution × 2.0
+
+            # 特殊处理：若 C 有 EQUIP_TRANSFER 原子，说明装备卡可主动被转移走
+            # 条件被自身效果主动解除的可能性应降低 VUL（因为玩家可控制时机）
+            # 但若对手在玩家转移前先去除 → 仍有风险
+            if C 的 atoms 中包含 EQUIP_TRANSFER:
+                conditional_protection_vul_penalty *= 0.70  # 玩家可主动控制解除时机，减轻30%惩罚
+
+# 应用条件性保护惩罚
+if conditional_protection_vul_penalty > 0:
+    VUL = max(0, VUL - conditional_protection_vul_penalty)  # 条件性保护使VUL下降
 
 # === 触发条件脆弱性（Trigger Condition Vulnerability，P17修复）===
 # 对于依赖事件触发的效果（如"同调召唤成功时从手卡特召"），
