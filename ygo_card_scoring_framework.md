@@ -1,6 +1,23 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P46)**：巳剑劝请二次覆盖验证驱动的8项文本解析层修复 + §2.0 OCG标准措辞模板表（架构性改造）——
+> **最新更新 (P47)**：巳剑之尊麁正全维度覆盖分析驱动的7项系统性修复——
+> 
+> **🔴 架构级修复 (3项)**：
+> ①AlternativeTrigger双事件OR触发结构（§2.4.3·P47-GAP-1·~200+卡）——替代单枚举trigger_condition，支持"召唤·特殊召唤的场合或者被解放的场合"等双事件OR模式
+> ②PASSIVE_SUBSTITUTE触发条件枚举（§2.3·P47-FIX-2·~80+卡）——代破效果专用枚举，区分于ON_DESTROYED触发式枚举
+> ③代破"解放"关键词正则补充（§3.2.1 S·P47-FIX-3）——覆盖"可以作为代替把场上的这张卡解放"等解放型代破文本
+> 
+> **🟡 建模级修复 (3项)**：
+> ④代破scope四层复合建模：RACE + OWN + self_excluded + CARD_TYPE:MONSTER（§3.2.1 S·P47-FIX-4）
+> ⑤VUL自愿牺牲修正因子（§6.3·P47-FIX-5）——代破导致主动离场→VUL反向修正+0.3~0.5
+> ⑥RESOURCE_BOUNDED与HARD_OPT频率min规则（§2.5·P47-FIX-6）——代破独立路径的频率乘数受HARD_OPT_PER_EFFECT约束
+> 
+> **🟢 精细化修复 (1项)**：
+> ⑦resolve_mid_dot触发条件上下文保护（§3.3.1·P47-FIX-7）——防止"召唤·特殊召唤"被错误拆分为两个独立trigger
+> 
+> 新增导航锚点：§2.4.3 AlternativeTrigger（P47-GAP-1）、§2.3 PASSIVE_SUBSTITUTE（P47-FIX-2）、§3.2.1 S 解放代破/四层scope（P47-FIX-3/4）、§6.3 self_sacrifice_vul_modifier（P47-FIX-5）
+>
+> **上版更新 (P46)**：巳剑劝请二次覆盖验证驱动的8项文本解析层修复 + §2.0 OCG标准措辞模板表（架构性改造）——
 > 
 > **🔴 高优先级修复 (3项)**：
 > ①频率声明自指格式剥离支持（P46-GAP-1·~50+卡）
@@ -390,8 +407,9 @@ Effect {
     is_mandatory: bool           # 是否强制发动
     is_quick_effect: bool        # 是否诱发即时效果
     spell_speed: int             # 1=通常, 2=速攻/陷阱/诱发即时, 3=反击, 0=不进入连锁
-    trigger_condition: Enum      # 触发条件类型（见 §2.4）
+    trigger_condition: Enum      # 触发条件类型（见 §2.4）。若alternative_trigger非空，此字段取alternative_trigger中总窗口最大的子选项的枚举（用于向后兼容的fallback）
     compound_trigger: CompoundTrigger | None      # 复合触发（见 §2.4.1）
+    alternative_trigger: AlternativeTrigger | None  # P47新增·双事件OR触发（见 §2.4.3·P47-GAP-1修复）。若为None→传统单枚举触发模式。若非空→包含≥2个独立触发选项的OR组合
     trigger_constraint: TriggerConstraint | None  # 触发附加约束（见 §2.4.2）
     is_negation_immune: bool     # "不会被无效化"元属性（见 §3.2.1 H2）
     timing_word: Enum            # IF（"场合"）/ WHEN（"时"）/ AT_THE_MOMENT_OF（"之际"）
@@ -552,7 +570,7 @@ Effect {
 **判定优先级**：owner细分模式 > 泛用模式。先检测owner限定词，若匹配→使用细分枚举；若无owner限定→回退到泛用ON_DESTROYED/ON_SENT_TO_GY/ON_BANISHED。
 | ON_RETURNED_TO_HAND | "回到手卡时/场合" | |
 | ON_RETURNED_TO_DECK | "回到卡组时/场合" | |
-| ON_TRIBUTED | "被解放时/场合" | |
+| ON_TRIBUTED | "被解放时/场合" | **P47补充·timing_window**：被解放触发（被动离场事件）。通常发生在：(a) 上级召唤时被作为素材解放（对手不可选，己方主动操作—可触发修正×1.5）；(b) 被效果解放cost（对方控制，不可主动触发）；(c) 代破解放自身（己方主动选择，可触发修正×1.5）。综合概率：0.25（基础窗口）× 自身约束修正(1.5，若限定自身) → 0.375（自身被解放）。若为泛用"被解放的场合"（不限自身）→ 0.20。spell_speed=1（怪兽诱发效果） |
 | ON_USED_AS_MATERIAL | "作为素材送去墓地时/场合" | 同调/融合/Link 召唤用 |
 | ON_EQUIPPED | "卡被装备时/场合" / "怪兽被装备卡装备的场合"（P29新增·缺口2补充·P42修正） | **装备事件触发**：场上怪兽被装备卡装备时触发。可在任意玩家的回合发生（对方发动的装备卡、我方在对方回合装备等）。spell_speed=1（怪兽诱发效果）。若文本含"对方回合也能发动"等Quick Effect关键词→ spell_speed=2。timing_window_multiplier = 0.28（装备事件比破坏/送墓更罕见）。此触发条件用于 TO 匹配——当 D 中有卡能在卡被装备时响应（如被 EQUIP_FROM_FIELD_TO_SELF 或 EQUIP_TRANSFER 装备时触发），产生协同。提取正则：`怪兽被装备卡装备的场合` / `卡被装备的场合` / `这张卡被装备卡装备时/场合` / `这张卡被「XX」装备时/场合`（若含指定卡名→ sub_type=EXACT_CARD_EQUIP，额外 ×0.60 卡名约束折扣） |
 | ON_LEAVE_FIELD | "从场上离开时/场合" | 穷举见 9.1 |
@@ -583,6 +601,7 @@ Effect {
 1. 怪兽被"当作装备卡"装备时→ passive_zone从MONSTER_ZONE变为SPELL_TRAP_ZONE→PASSIVE效果×0（失效）。除非效果文本声明"装备状态下也适用"（如某些同盟怪兽的装备态效果）。
 2. 控制权转移后→ 若PASSIVE文本含"自己场上"→对方获得控制权后C在对方场上，"自己"的参照从原持有者变为新控制者→需重新判定PASSIVE作用域。
 3. 灵摆怪兽在灵摆区（魔陷区）→被动passive_zone=SPELL_TRAP_ZONE，PENDULUM_SCALE_PASSIVE在此区域生效但怪兽态PASSIVE不生效。
+| PASSIVE_SUBSTITUTE | 文本含"可以作为代替"但无"发动"关键词（如"「...的场合，可以作为代替...」"） | **P47新增·FIX-2**：代破效果专用触发条件枚举。代破效果在规则上是永续效果（spell_speed=0，不进入连锁），但其文本常使用触发效果语言（"的场合"）。PASSIVE_SUBSTITUTE 明确区分代破的"伪触发式文本 + 永续本质"——与 ON_DESTROYED（真正的触发式枚举）和 PASSIVE（传统永续枚举）相区别。判定流程：在触发条件判定中，代破检测（含"作为代替"关键词）必须在 ON_* 匹配之前执行；匹配到代破模式后，trigger_condition 设为 PASSIVE_SUBSTITUTE，而非 ON_DESTROYED。此枚举具有以下规则：(1) spell_speed强制=0；(2) timing_window=1.0（持续适用）；(3) frequency_restriction使用RESOURCE_BOUNDED或卡的频率声明（取min）；(4) timing_word=N/A；(5) 不参与§3.3的时机窗口乘数计算。提取正则：同代破原子提取正则（见 §3.2.1 S）。详见下文 §2.3 代破效果触发判定的优先级规则（P47补充） |
 | IGNITION | 无触发条件，主要阶段主动发动 | 起动效果 |
 | ON_ANY | 无条件，随时可发动（如手坑的"丢弃发动"） | |
 | ON_ACTIVATION_CONDITIONAL | "自己/对方场上有[条件]的场合才能发动" | 魔法/陷阱卡带场上条件才能发动（非怪兽自身存在区域的条件） |
@@ -739,11 +758,13 @@ if C.atk and C.atk >= 2500 and C.monster_type != "LINK":
 6. USE_RESTRICTION（使用方式限制）
 7. NAME_TREATED_AS_ARCHETYPE（规则上也当作「XX」卡使用）
 8. NAME_TREATED_AS_SPECIFIC_CARD（卡名当作「XX」使用）
-9. CONDITIONAL_IGNITION_FROM_*（条件式起动效果）
-10. IGNITION_FROM_HAND / IGNITION_FROM_PENDULUM_ZONE（手发/灵摆区起动）
-11. ON_ACTIVATION_CONDITIONAL（魔陷带条件发动）
-12. ON_FLIP（经典FLIP触发·P26新增）→ 优先级高于 ON_FLIP_SUMMON，先检测 `^反转[：:]` 格式再回退至 ON_FLIP_SUMMON
-13. ON_* 标准触发条件枚举匹配
+9. **PASSIVE_SUBSTITUTE（代破效果·P47新增）**→ 优先级高于所有CONDITIONAL_IGNITION/IGNITION/ON_*，先检测"可以作为代替"关键词（含"解放"变体），若匹配→直接设置为PASSIVE_SUBSTITUTE，spell_speed强制=0。详见§2.3 PASSIVE_SUBSTITUTE条目
+10. CONDITIONAL_IGNITION_FROM_*（条件式起动效果）
+11. IGNITION_FROM_HAND / IGNITION_FROM_PENDULUM_ZONE（手发/灵摆区起动）
+12. ON_ACTIVATION_CONDITIONAL（魔陷带条件发动）
+13. **AlternativeTrigger检测（双事件OR触发·P47新增）**→ 优先级高于ON_FLIP和ON_*，先检测文本是否含"或者"连接两个触发事件（如"召唤·特殊召唤的场合或者被解放的场合"），若匹配→创建AlternativeTrigger结构（见§2.4.3），不继续向下搜索。详见§2.4.3 AlternativeTrigger
+14. ON_FLIP（经典FLIP触发·P26新增）→ 优先级高于 ON_FLIP_SUMMON，先检测 `^反转[：:]` 格式再回退至 ON_FLIP_SUMMON
+15. ON_* 标准触发条件枚举匹配
 
 > 各类型的详细判定逻辑见下方子章节。
 
@@ -859,6 +880,104 @@ IGNITION_FROM_PENDULUM_ZONE：灵摆效果文本中含自身特召且无触发�
 3. 在 SYN 维度 `trait_synergy` 中，此字段与卡的原生字段（如有）同等对待（均可产生协同分）
 4. 在 SEARCH_ACC 中，该卡可通过此字段被检索
 5. 此规则声明的语义是"被视为「XX」卡"，区别于"天生属于「XX」字段"——但在计分层面不做区分（两者对检索和协同的影响相同）
+
+### 2.4.3 双事件OR触发（AlternativeTrigger·P47新增·GAP-1修复）
+
+> **P47-GAP-1**：框架原先的`trigger_condition`使用单枚举，无法表达"事件A的场合或者事件B的场合"的双事件OR连接模式。此修复引入`AlternativeTrigger`结构，统一处理OR连接的多种触发事件。
+
+**问题描述**：游戏王中大量卡片使用"【事件A】的场合或者【事件B】的场合"的复合触发格式（保守估计~200+卡片）。示例：
+- 巳剑之尊系列：`召唤·特殊召唤的场合或者这张卡被解放的场合`
+- 多种下级检索怪兽：`召唤成功时或者被效果送去墓地时`
+- 多种场地魔法：`发动时或者被破坏时`
+
+**AlternativeTrigger 结构**：
+
+```
+AlternativeTrigger {
+    triggers: List[TriggerOption]  # 每个触发选项含自己的trigger_condition和timing_window
+    relation: Enum  # OR（默认）/ AND
+}
+
+TriggerOption {
+    trigger_condition: Enum       # 该子选项的触发条件枚举（如ON_SUMMON, ON_TRIBUTED）
+    timing_window: float          # 该子选项各自的触发窗口概率
+    spell_speed: int              # 该子选项的spell_speed（通常各子选项相同）
+    has_self_constraint: bool     # 该子选项是否限定自身（如"这张卡被解放"仅C自身）
+    trigger_constraints: List[TriggerConstraint] | None  # 该子选项的附加约束
+}
+```
+
+**OR语义的总timing_window计算**：
+
+```
+# OR关系：总窗口 = 1 - Π(1 - p_i)（两路径互补，取并集概率）
+total_timing_window = 1 - product(1 - option.timing_window for option in triggers)
+# 不等式约束：max(p_i) ≤ total_timing_window ≤ min(1.0, sum(p_i))
+# 当各option窗口均≤1.0时，total_timing_window自然≤1.0
+
+# 示例（巳剑之尊麁正效果①）：
+# Option A: ON_SUMMON (含自身约束) → timing_window = 1.0 × 自身召唤概率(1.0) × 可主动修正(1.5) → 上限1.0
+# Option B: ON_TRIBUTED (自身被解放) → timing_window = 0.25 × 自身被解放概率修正(1.5) = 0.375
+# 总窗口 = 1 - (1-1.0) × (1-0.375) = 1 - 0 = 1.0（OR中至少1个窗口必然发生）
+```
+
+**AlternativeTrigger 的 frequency_multiplier 处理**：
+```
+# 各子选项使用统一的 frequency_restriction（继承自Effect层）
+# 不因OR多路径而产生额外的frequency bonus
+# HARD_OPT_PER_EFFECT → 每回合只能从所有OR路径中选择1条触发1次
+frequency_multiplier = Effect.frequency_restriction对应的乘数
+```
+
+**AlternativeTrigger 的 spell_speed 处理**：
+```
+# 各子选项独立判定 spell_speed，最终取 max(spell_speed_i)
+# 场景：若Option A = SS1（怪兽诱发），Option B = SS2（含Quick Effect关键词）
+# → 总spell_speed = max(1, 2) = 2 （可在对方回合通过B路径发动）
+```
+
+**AlternativeTrigger 的 ICP 聚合**：
+```
+# 各子选项的ICP贡献按触发概率加权求和
+# 但若trigger_condition相同、仅触发路径不同（如ON_SUMMON + ON_TRIBUTED产出相同SEARCH），
+# 原子的base_value不重复计算——仅timing_window取OR并集
+AlternativeTrigger_ICP_contribution = atom_value × total_timing_window × speed × frequency × ...
+# 而非 Σ(atom_value × option_i.timing_window × ...) / n_options（这会重复计算原子价值）
+```
+
+**AlternativeTrigger 的 TI/TO 匹配**：
+在§5.2 TI-TO匹配中，各子选项的trigger_condition分别作为独立的事件入口——只要任一子选项的trigger_condition与D中其他卡的可触发事件匹配，该选项的timing_window就参与TI/TO的复合概率计算。
+
+**提取正则（简体中文）**：
+
+```python
+# AlternativeTrigger 检测：在condition_text中寻找"或者"连接的触发模式
+alternative_trigger_pattern = re.compile(
+    r'(.+?)(的场合|成功时|时)(或者)(.+?)(的场合|成功时|时)'
+)
+# 匹配步骤：
+# 1. 在effect_text中检测"的场合或者" / "时或者" / "成功时或者"关键词
+# 2. 按"或者"分割为左右两个condition_text子段
+# 3. 对每个子段分别调用trigger_condition判定（§2.3的ON_*枚举匹配）
+# 4. 若两个子段均成功匹配到不同的trigger_condition枚举→创建AlternativeTrigger
+# 5. 若仅一个子段匹配（另一子段因正则遗漏未命中）→回退为传统单枚举，记录warning
+# 6. 若两个子段匹配到同一枚举（如"被战斗或者效果破坏"→同属ON_DESTROYED细分）→不创建AlternativeTrigger，使用trigger_constraint而非此结构
+
+# 特殊处理："召唤·特殊召唤"中的"·"（见P47-FIX-7）
+# 在检测"或者"之前，先保护"召唤·特殊召唤"不被resolve_mid_dot拆分——
+# 此模式中"·"表示两种召唤类型的并列强调，非OR/AND逻辑运算符
+```
+
+**AlternativeTrigger 与 CompoundTrigger 的区分**：
+- CompoundTrigger：事件→阶段的纵向耦合（"被送去墓地的回合的结束阶段"）
+- AlternativeTrigger：事件A OR 事件B的横向选择（"召唤的场合或者被解放的场合"）
+- 两者可共存：AlternativeTrigger的某子选项自身可以是CompoundTrigger（如"召唤的回合的结束阶段" OR "被解放的场合"）
+
+**覆盖范围**：此结构一次性覆盖所有"或者"连接的触发事件模式，替代此前40+版本中对此类卡片的逐一补丁式修复。
+
+**回退兼容**：若Effect无"或者"关键词或仅匹配到1个trigger_condition→AlternativeTrigger=None，使用传统单枚举trigger_condition（向后兼容）。
+
+---
 
 ### 2.4.2 触发条件的附加约束（TriggerConstraint）
 
@@ -1008,6 +1127,19 @@ frequency_multiplier = min(f1, f2, ..., fn)
 # 例：HARD_OPT=1.0 且 RESOURCE_BOUNDED=1.3 → min(1.0, 1.3) = 1.0（HARD_OPT更严格）
 ```
 此规则防止频率限制的乘法累积导致错误折扣（如未来若ONE_TIME_USE改为×0.9，min规则可保证正确行为）。
+
+**P47新增·FIX-6·代破RESOURCE_BOUNDED与HARD_OPT_PER_EFFECT的min一致性**：
+
+当卡片同时拥有频率声明（如HARD_OPT_PER_EFFECT）和代破效果时，代破独立计分路径（`destroy_substitute_score`, §3.2.1 S）中的`frequency_multiplier`必须受卡片频率声明约束，取min：
+```
+# === P47-FIX-6 代破频率一致性 ===
+# 代破独立路径默认使用 RESOURCE_BOUNDED 频率模型（max_uses=2 → ×1.3）
+# 但若卡的频率声明为 HARD_OPT_PER_EFFECT，效果②（代破）的实际可用次数为1次/回合
+# frequency_multiplier = min(RESOURCE_BOUNDED默认乘数, HARD_OPT_PER_EFFECT乘数)
+# 例：巳剑之尊麁正 → min(1.3, 1.0) = 1.0（正确：每回合最多用代破1次，而非2次）
+
+if card.frequency_restriction in {HARD_OPT_PER_EFFECT, HARD_OPT_CARDNAME}:\n    # 全卡/全效果的频率限制要求每个效果每回合最多1次\n    # 代破也在限制范围内——OCG规则明确"这个卡名的①②的效果1回合各能使用1次"适用于所有编号效果\n    effect_frequency_multiplier = min(\n        resource_bounded_multiplier,  # RESOURCE_BOUNDED的乘数（默认1.3）\n        1.0  # HARD_OPT_PER_EFFECT的乘数\n    )\nelif card.frequency_restriction == NO_RESTRICTION:\n    # 无频率声明→代破独立路径使用RESOURCE_BOUNDED默认值\n    effect_frequency_multiplier = resource_bounded_multiplier\n```
+此修复消除代破路径中 HARD_OPT_PER_EFFECT 和 RESOURCE_BOUNDED 的23%高估（1.3 → 1.0）。详见§3.2.1 S代破效果关键属性中的frequency_multiplier字段。
 
 **ONE_TIME_USE 自动判定规则**：
 以下卡片类型天然为一次性使用（发动后送入墓地，不经回收无法再次使用）：
@@ -3081,7 +3213,9 @@ attk_lock_score = lock_atom.value(1.2 or 0.85)
 
 **S. 代破（DESTROY_SUBSTITUTE）**
 
-判定边界：效果文本含"可以作为代替"+"取除"/"送去墓地"/"除外"等消费性动作，换取一次不被破坏。**不是"免疫破坏"（PROTECTION），也不是"ON_DESTROYED 触发效果"**——代破是资源消耗型的条件性保护，不进入连锁（spell_speed=0），自动适用。
+判定边界：效果文本含"可以作为代替"+"取除"/"送去墓地"/"除外"/"解放"等消费性动作，换取一次不被破坏。**不是"免疫破坏"（PROTECTION），也不是"ON_DESTROYED 触发效果"**——代破是资源消耗型的条件性保护，不进入连锁（spell_speed=0），自动适用。
+
+> **P47-FIX-3·"解放"关键词补充**：代破正则新增"解放"动作覆盖——使用"解放"（Tribute/Release）作为代破手段的卡片不罕见（如巳剑之尊系列三张下级怪兽均使用"把场上的这张卡解放"作为代破手段）。"解放"与"送去墓地"在此场景下结果等价（卡离场进入墓地），但规则处理上有细微差异——"解放"不能被"不能送去墓地"的效果阻止，但能被"不能解放"的效果阻止。框架将"解放"归入DESTROY_SUBSTITUTE_TRIBUTE_SELF子类型（base_value=1.0，等同SEND_SELF），并在规则层面的免疫差异建模中独立处理（见VUL修正）。
 
 子类型及基准价值：
 
@@ -3089,6 +3223,7 @@ attk_lock_score = lock_atom.value(1.2 or 0.85)
 |--------|-------------|------|
 | DESTROY_SUBSTITUTE_DETACH | 1.5 | 取除1个超量素材代替破坏 |
 | DESTROY_SUBSTITUTE_SEND_SELF | 1.0 | 自身送墓代替破坏 |
+| DESTROY_SUBSTITUTE_TRIBUTE_SELF | 1.0 | **P47新增·FIX-3**：自身解放代替破坏。使用"解放"（Tribute）而非"送去墓地"作为代破的执行动作。虽然结果等价（卡进入墓地），但解放是特定游戏术语，有独立的免疫/反制交互（不能被"不能送去墓地"阻止，但能被"不能解放"阻止）。base_value=1.0（等同SEND_SELF）。提取正则见下方 |
 | DESTROY_SUBSTITUTE_BANISH_SELF | 1.2 | 自身除外代替破坏 |
 | DESTROY_SUBSTITUTE_DESTROY_OTHER | 1.3 | 破坏自己场上其他卡代替 |
 | DESTROY_SUBSTITUTE_DISCARD | 1.4 | 丢弃手卡代替破坏 |
@@ -3098,6 +3233,8 @@ attk_lock_score = lock_atom.value(1.2 or 0.85)
 (可以|能)(把|将)这张卡(\d+)个超量素材取除(作为代替|代替)  → DESTROY_SUBSTITUTE_DETACH
 (可以|能)作为代替(把|将)这张卡(\d+)个超量素材取除         → DESTROY_SUBSTITUTE_DETACH
 (可以|能)(作为代替|代替)(把|将)这张卡送去墓地              → DESTROY_SUBSTITUTE_SEND_SELF
+(可以|能)(作为代替|代替)(把|将)(场上|自己场上)的这张卡解放  → DESTROY_SUBSTITUTE_TRIBUTE_SELF  # P47新增·FIX-3：解放型代破。source_locations={FIELD}。提取后(1) trigger_condition=PASSIVE_SUBSTITUTE；(2) spell_speed强制=0；(3) scope解析联动（见下方四层scope模型）
+(可以|能)(作为代替|代替)(把|将)这张卡解放                  → DESTROY_SUBSTITUTE_TRIBUTE_SELF  # 无位置描述的兼容格式，source_locations默认={FIELD}
 (可以|能)(作为代替|代替)(把|将)(手卡·墓地|手卡|墓地|场上|自己场上)的这张卡除外 → DESTROY_SUBSTITUTE_BANISH_SELF（**P25修复·GAP-1**：扩展正则以容纳来源位置描述。提取 source_locations 从匹配组："手卡·墓地"→{HAND, GY}；"手卡"→{HAND}；"墓地"→{GY}；"场上"/"自己场上"→{FIELD}；无位置描述→{FIELD}（默认场上的卡被破坏时代破））
 (可以|能)(作为代替|代替)(把|将)这张卡除外                  → DESTROY_SUBSTITUTE_BANISH_SELF（无位置描述的兼容旧格式，source_locations 默认={FIELD}）
 (可以|能)(作为代替|代替)(把|将)(自己场上)的?.*破坏          → DESTROY_SUBSTITUTE_DESTROY_OTHER
@@ -3120,20 +3257,30 @@ if source_locations == {FIELD}: multiplier = 1.0   # 场上代破（默认，最
 ```
 理由：手卡代破在对手不知情时突然发动，具有"惊喜性"——对手计算斩杀线时无法预判此代破，这在实际对战中是实质优势。手卡代破比场上/墓地代破更难被对手提前规划应对。
 
-**代破的 scope 提取联动（P25新增·GAP-3/ISSUE-2修复）**：
+**代破的 scope 提取联动（P25新增·GAP-3/ISSUE-2修复·P47增强·FIX-4）**：
 代破正则匹配后，需进一步解析保护范围的限定条件并映射为 scopes_groups：
 1. 默认 scope = SELF_ONLY（保护自身）
 2. 若文本含"自己场上的怪兽"且无其他限定 → scope = SELF_AND_OWN_MONSTERS（保护自己场上全部怪兽）
 3. 若文本含"自己场上的[种族/属性/卡种]怪兽"（如"自己场上的不死族怪兽"）→ scope 映射为 `ScopeGroup([ScopeCondition(RACE, "不死族"), ScopeCondition(CONTROL, "OWN")])`
 4. 若文本含"[字段X]怪兽" → scope 映射为 `ScopeGroup([ScopeCondition(ARCHETYPE, "字段X"), ScopeCondition(CONTROL, "OWN")])`
 5. 复合条件（如种族+控制权）→ 使用 ScopeGroup 的 AND 语义（所有条件必须同时满足）
+6. **P47新增·FIX-4·四层复合scope模型**：当文本含"自己场上的其他的[种族]族怪兽"（如巳剑之尊麁正效果②："自己场上的其他的爬虫类族怪兽"）→ scope包含以下四层约束：
+   - RACE:"爬虫类族" → quality ×0.80（单种族约束，约15~20%怪兽池）
+   - CONTROL:"OWN" → quality ×0.90（控制权约束，己方场上，约50%怪兽）
+   - self_excluded:True → quality ×0.92（"其他的"排除C自身，减少1个候选项）
+   - CARD_TYPE:"MONSTER" → quality ×0.90（"怪兽"隐式约束——保护仅限于怪兽而非魔陷。场上被破坏的也可能是魔陷，代破不保护它们）
+   - AND 复合惩罚 → ×0.90（四层AND复合的额外门槛）
+   - **合成 quality_multiplier ≈ 0.80 × 0.90 × 0.92 × 0.90 × 0.90 = 0.537 → 保守取 0.50~0.55**
+   - 旧版仅建模两层（RACE+OWN）→ quality = 0.80×0.90×0.85² = 0.578 → 高估约7~15%
+7. 提取规则扩展：检测"自己场上的其他的"前缀 → (a) 标记 CONTROL:OWN；(b) 标记 self_excluded=True；(c) 检测"怪兽" → 标记 CARD_TYPE:MONSTER（区分于魔陷保护）。"其他的"后的种族/属性限定按原有规则处理
 
 代破效果的关键属性：
 - `spell_speed = 0`（不进入连锁）——**强制覆盖** ON_DESTROYED 的白名单推演
+- `trigger_condition = PASSIVE_SUBSTITUTE`（**P47新增·FIX-2**：代破效果专用枚举，区别于ON_DESTROYED触发式枚举和PASSIVE传统永续枚举）
 - `frequency_restriction = RESOURCE_BOUNDED`：可用次数 = floor(素材数/每次消耗)。默认 max_uses = 2
-- `frequency_multiplier = 1.0 + 0.3 × (max_uses - 1)`（2次→×1.3，上限×2.0）
+- `frequency_multiplier = 1.0 + 0.3 × (max_uses - 1)`（2次→×1.3，上限×2.0）。**P47新增·FIX-6**：若卡的频率声明为HARD_OPT_PER_EFFECT（如"这个卡名的①②的效果1回合各能使用1次"），代破的frequency_multiplier受HARD_OPT_PER_EFFECT约束，取min(RESOURCE_BOUNDED, HARD_OPT_PER_EFFECT对应乘数)。即HARD_OPT_PER_EFFECT → min(1.3, 1.0) = 1.0（每回合最多1次，无论RESOURCE_BOUNDED理论上有多少次可用）。详见§2.5频率限制min聚合规则
 - `timing_window = 1.0`（自动适用，无需触发窗口）
-- `scope` 默认 = SELF_ONLY。**P25增强·GAP-3修复**：代破提取后联动 scopes 解析——若文本含"自己场上的[种族]怪兽"（如"自己场上的不死族怪兽被战斗·效果破坏的场合"），则 scope 映射为 `ScopeGroup([ScopeCondition(RACE, "种族名"), ScopeCondition(CONTROL, "OWN")])`；若含"自己场上的[字段]怪兽"则映射为 `ScopeGroup([ScopeCondition(ARCHETYPE, "字段名"), ScopeCondition(CONTROL, "OWN")])`；若仅含"自己场上的怪兽"（无种族/字段限定）则 scope=SELF_AND_OWN_MONSTERS。保护范围的窄化使代破的实际贡献应做折扣：种族限定 scope → quality_multiplier ×0.4（仅部分己方怪兽受益）；字段限定 → ×0.35（更窄）；SELF_ONLY → ×1.0；SELF_AND_OWN_MONSTERS → ×0.7（宽但需场上还有己方怪兽）
+- `scope` 默认 = SELF_ONLY。**P25增强·GAP-3修复·P47增强**：代破提取后联动 scopes 解析——若文本含"自己场上的[种族]怪兽"（如"自己场上的不死族怪兽被战斗·效果破坏的场合"），则 scope 映射按四层复合模型计算；若含"自己场上的[字段]怪兽"则同理；若仅含"自己场上的怪兽"（无种族/字段限定）则 scope=SELF_AND_OWN_MONSTERS。保护范围的窄化使代破的实际贡献应做折扣：种族限定 + self_excluded + MONSTER四层 → quality≈0.50~0.55；字段限定四层 → quality≈0.42~0.48；SELF_ONLY → ×1.0；SELF_AND_OWN_MONSTERS → ×0.7（宽但需场上还有己方怪兽）
 - `source_locations: Set[Enum]`（**P25新增**）：记录代破动作的来源位置，影响代破价值乘数（见下方 `source_location_multiplier_destroy_sub`）
 
 代破的适用场景：默认覆盖战斗破坏+效果破坏（除非文本明确指定仅某一类）。
@@ -4333,13 +4480,16 @@ opponent_turn_surprise = 1.0 + 0.10（基础惊喜溢价）× filter_factor
 
 ---
 
-### 3.3.1 统一"·"（中点）消歧函数 resolve_mid_dot()（P23新增·P2）
+### 3.3.1 统一"·"（中点）消歧函数 resolve_mid_dot()（P23新增·P2·P47增强·FIX-7）
 
 游戏王中文文本中"·"承载至少5种语义角色（OR枚举/AND交集/卡片类型/效果目标/回合归属），此前各处独立处理导致反复出现消歧缺口。统一入口函数在所有需要解析"·"的地方调用：
+
+> **P47-FIX-7·触发条件上下文保护**："召唤·特殊召唤"中的"·"不应被拆分为两个独立trigger——这是OCG的强调性并列（"召唤"已含特召，额外并列"特殊召唤"是标准格式确认两种出场路径均接受）。resolve_mid_dot在context=TRIGGER_EVENT时，若检测到left为"召唤"且right为"特殊召唤"→不拆分，返回SINGLE_UNIT（视为一个整体，语义=ON_SUMMON，即包含所有召唤方式的广义"召唤"）。此保护防止"召唤·特殊召唤的场合"被误拆为两个独立condition_text，进而打断"或者"的AlternateTrigger后续解析。
 
 ```python
 def resolve_mid_dot(left: str, right: str, context: DotContext) -> LogicRelation:
     """
+    LogicRelation 取值：OR / AND / SINGLE_UNIT（P47新增·不可拆分整体）
     context 告知调用方预期的语义域：
     - SOURCE_LOCATION  → 默认 OR（区域枚举，如"手卡·墓地"）
     - CARD_TYPE        → 默认 OR（卡片大类枚举，如"魔法·陷阱卡"）
@@ -4359,6 +4509,11 @@ def resolve_mid_dot(left: str, right: str, context: DotContext) -> LogicRelation
         return OR  # "攻击·效果的对象" = 攻击或效果
     if (left, right) in [("自己", "对方")]:
         return OR  # "自己·对方回合" = 自己或对方回合
+    # P47新增·FIX-7·触发条件上下文保护
+    if context == DotContext.TRIGGER_EVENT and (left, right) in [("召唤", "特殊召唤")]:
+        return SINGLE_UNIT  # "召唤·特殊召唤"不再拆分——OCG强调性并列，"召唤"已含特召语义
+    if context == DotContext.TRIGGER_EVENT and (left, right) in [("战斗", "效果")]:
+        return OR  # "被战斗·效果破坏" = 被战斗破坏或效果破坏（双路径OR覆盖）
     
     if left_type is not None and left_type == right_type:
         return OR   # 同维度枚举（如"手卡·墓地"都是区域名）
@@ -4473,8 +4628,9 @@ group_quality = min(各scope类型乘数) × 复合惩罚因子
 | 从卡组除外（ON_BANISHED_FROM_DECK） | 0.10 | 极窄窗口（常见场景："强欲而贪欲之壶"里侧除外，但里侧除外通常不触发效果） |
 | 被破坏时（ON_DESTROYED） | 0.45 | **P28新增·GAP-2修复**：被破坏（战斗+效果双路径）触发。比 ON_BANISHED(0.30) 更常见（战斗破坏 + 效果破坏双路径使触发概率显著更高），但仍然是离场被动触发（不可主动触发 → 不适用 ×1.5 修正）。双路径 OR 概率 ≈ 0.25（战斗破坏）+ 0.35（效果破坏）- 0.10（重叠）= 0.50 → 取0.45（保守）。若文本含"被战斗·效果破坏"（双路径OR）→ 在 ON_DESTROYED(0.45) 基础上额外 +0.05 bonus（OR 范围更广）= 0.50 |
 | 被送去墓地时（ON_SENT_TO_GY） | 0.50 | **P28新增**：被送去墓地（不含限定"从场上"，含手卡/卡组/场上等多来源）。比 ON_DESTROYED(0.45) 触发范围更广（含效果送墓、cost送墓、规则送墓等路径）。不可主动触发 |
+| 被解放时（ON_TRIBUTED） | 0.25 | **P47补充·FIX补充**：被解放触发（被动离场事件，通常由上级召唤/仪式/效果的解放cost触发）。自身被解放（如"这张卡被解放的场合"）→ 可主动触发修正×1.5→ 修正后=0.375。泛用被解放（不限自身，如"怪兽被解放的场合"）→ 0.20，不可主动触发。区别于ON_LEAVE_FIELD(0.40)：解放是离场的特定子集，窗口更窄。若文本明确写"被解放的场合"而非"从场上离开的场合"→使用此值 |
 | 作为素材送去墓地时（ON_USED_AS_MATERIAL） | 0.45 | **P32新增·G2/P2修复**：作为召唤素材（融合/同调/链接等）送去墓地的主动诱发效果触发窗口。介于 ON_SENT_TO_GY(0.50，任意送墓→不可主动触发) 和 FLOAT_USED_AS_MATERIAL(0.40，被动遗言→见§3.2.1 I) 之间。**可主动触发修正 ×1.5**（玩家可通过选择是否用此卡作素材来主动控发，上限1.0）→ 修正后有效窗口=min(1.0, 0.45×1.5)=0.675。若同时有 SUMMON_TYPE_FILTER TriggerConstraint（如「作为融合召唤的素材」→FUSION比率0.38折扣）→ 复合窗口=0.45×0.38×1.5=0.257。若仅用于被动遗言（floating效果、无主动选择权）→不适用可主动触发修正，使用FLOAT_USED_AS_MATERIAL=0.40。区分规则：效果含"才能发动"关键词（主动诱发）→适用可主动触发修正；效果不含（被动遗言）→不适用 |
-| 从场上离开时（ON_LEAVE_FIELD） | 0.40 | **P28新增**：离场触发（含破坏/除外/弹回/解放等所有离场方式）。触发范围最广（覆盖所有离场原因），但触发密度受对手去除意愿控制。不可主动触发。若用于特定离场方式（如"被解放的场合"）→ 回退为 ON_TRIBUTED(0.25)，不适用此通用值 |
+| 从场上离开时（ON_LEAVE_FIELD） | 0.40 | **P28新增**：离场触发（含破坏/除外/弹回/解放等所有离场方式）。触发范围最广（覆盖所有离场原因），但触发密度受对手去除意愿控制。不可主动触发。若用于特定离场方式（如"被解放的场合"）→ 回退为 ON_TRIBUTED(0.25，见上)，不适用此通用值 |
 
 **可主动触发修正（Proactive Trigger Bonus）**：
 若效果虽处于窄窗口（如 ON_DAMAGE_STEP 仅 0.2），但触发条件可由玩家主动操作触发（如"进行战斗时"= 玩家可选择攻击哪个怪兽；"特殊召唤成功时"= 玩家可主动特召），则 timing_window_multiplier 额外 × 1.5（上限不超过 1.0）。判定规则：
@@ -4564,6 +4720,24 @@ for each pair (eff_i, eff_j) in parsed_C.effects where i != j:
         # 若 eff_j 本身还有后续的 SS_SELF_FROM_BANISH（除外后自身特召），额外 +0.15
         if eff_j 有 SS_SELF_FROM_BANISH 原子:
             self_enabling_chain_bonus += 0.15
+
+    # === P47新增·FIX-5补充：代破(解放/送墓/除外)→触发补偿因果链 ===
+    # 若 eff_i 包含 DESTROY_SUBSTITUTE_TRIBUTE_SELF/DESTROY_SUBSTITUTE_SEND_SELF/DESTROY_SUBSTITUTE_BANISH_SELF 原子
+    # 且 eff_j 的 trigger_condition 恰好匹配代破的离场动作（ON_TRIBUTED/ON_SENT_TO_GY/ON_BANISHED）
+    # 则代破不仅是保护手段，更是主动触发另一效果的"起爆器"——正反馈循环
+    if eff_i 包含 DESTROY_SUBSTITUTE_TRIBUTE_SELF 原子:
+        if eff_j.trigger_condition == ON_TRIBUTED or eff_j.alternative_trigger中任一子选项为ON_TRIBUTED:
+            # 代破解放自身 → 触发"被解放的场合"效果 → 获得补偿（如巳剑之尊麁正检索）
+            self_enabling_chain_bonus += 0.40  # 精密因果链：牺牲→补偿（含替代触发window+0.15）
+            # 额外交互检测：若 eff_j 的产出是SEARCH且能检索字段内同名卡→额外循环价值
+            if eff_j 有 SEARCH_ARCHETYPE 原子:
+                self_enabling_chain_bonus += 0.10  # 牺牲→检索→下一个同名卡上场→继续牺牲的循环潜力
+    if eff_i 包含 DESTROY_SUBSTITUTE_SEND_SELF 原子:
+        if eff_j.trigger_condition in {ON_SENT_TO_GY, ON_DESTROYED} or eff_j.alternative_trigger中任一子选项匹配:
+            self_enabling_chain_bonus += 0.35  # 代破送墓→送墓触发补偿
+    if eff_i 包含 DESTROY_SUBSTITUTE_BANISH_SELF 原子:
+        if eff_j 有 SS_SELF_FROM_BANISH 原子:
+            self_enabling_chain_bonus += 0.40  # 代破除外→自跳回场（完整循环）
 
     # === P36新增·GAP修复：自毁→墓地触发因果链 ===
     # 若 eff_i 的效果产生"自身破坏"（DESTROY+OWN），且 eff_j 的 trigger_condition ∈ {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_SENT_TO_GY}
@@ -8380,9 +8554,47 @@ for each O_j in O where O_j 具有去除/无效效果:
     elif C 有 DESTROY_SUBSTITUTE 原子 and O_j的去除不是"破坏"类:
         pass  # 代破对非破坏去除无防护力
     
+    # === P47新增·FIX-5·自愿牺牲VUL修正（self_sacrifice_vul_modifier）===
+    # 当C的代破动作是"自身解放/送墓/除外"（即C主动离开场上以保护友军）时，
+    # C的脆弱性因"自愿牺牲倾向"而获得正向修正——C不"怕"离开场上，
+    # 牺牲甚至是一种战术优势（因可触发被解放/送墓/除外时的正面效果，形成因果链补偿）
+    if C 有 DESTROY_SUBSTITUTE 原子 and C的代破子类型 in {DESTROY_SUBSTITUTE_SEND_SELF, DESTROY_SUBSTITUTE_TRIBUTE_SELF, DESTROY_SUBSTITUTE_BANISH_SELF}:
+        # 检测是否存在因果链：代破动作(解放/送墓/除外) → 触发C的另一正面效果
+        casual_chain_detected = False
+        for other_effect in C.effects:
+            if other_effect.id != sub_effect.id:  # 不同的效果
+                # 代破用"解放"且另一效果触发条件为ON_TRIBUTED → 解放触发因果链
+                if sub_atom.type == DESTROY_SUBSTITUTE_TRIBUTE_SELF and other_effect.trigger_condition == "ON_TRIBUTED":
+                    casual_chain_detected = True
+                # 代破用"送墓"且另一效果触发条件为ON_SENT_TO_GY → 送墓触发因果链
+                if sub_atom.type == DESTROY_SUBSTITUTE_SEND_SELF and other_effect.trigger_condition in {"ON_SENT_TO_GY", "ON_DESTROYED"}:
+                    casual_chain_detected = True
+                # 代破用"除外"且另一效果触发条件为ON_BANISHED → 除外触发因果链
+                if sub_atom.type == DESTROY_SUBSTITUTE_BANISH_SELF and other_effect.trigger_condition in {"ON_BANISHED", "ON_BANISHED_FROM_FIELD"}:
+                    casual_chain_detected = True
+        
+        # 基础自愿牺牲修正：C不像通常怪兽那样"惧怕"从场上离开
+        self_sacrifice_modifier = 0.30
+        
+        # 若存在因果链（代破→触发补偿），修正进一步增加——战术优势
+        if casual_chain_detected:
+            self_sacrifice_modifier += 0.20  # 总修正=0.50（因果链使牺牲变成"收益前奏"）
+        
+        # 修正应用：VUL上升（脆弱性降低），因为C的"在场存活意愿"与普通怪兽不同
+        # C愿意离开场上→其留场价值不完全依赖于"避免被去除"
+        self_sacrifice_vul_modifier = self_sacrifice_modifier
+        # 注意：此修正是正向的——C的VUL因自我牺牲倾向而上升
+        # VUL上升意味着C更"不怕"被去除（因为它本来就会为友军牺牲）
+    else:
+        self_sacrifice_vul_modifier = 0.0
+    
     total_threat += threat_value
 
 VUL = max(0, 10 - total_threat × 3)
+
+# === P47新增·FIX-5·自愿牺牲VUL修正应用 ===
+VUL += self_sacrifice_vul_modifier  # C因自愿牺牲倾向而获得正向VUL修正
+VUL = min(10, VUL)  # 上限不超10
 
 # === 链接状态生存力修正（P22新增）===
 # 若链接怪兽在互相连接时获得保护效果，实际 VUL 应提高（生存力更强）
