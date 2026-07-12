@@ -1,6 +1,25 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P45)**：系统性全维度修复——基于全卡池审计+深度分层抽样+巳剑之勾玉卡片验证的39项综合修复轮：
+> **最新更新 (P46)**：巳剑劝请二次覆盖验证驱动的8项文本解析层修复 + §2.0 OCG标准措辞模板表（架构性改造）——
+> 
+> **🔴 高优先级修复 (3项)**：
+> ①频率声明自指格式剥离支持（P46-GAP-1·~50+卡）
+> ②CHOOSE_ONE关键词"选1个适用"变体识别（P46-GAP-2·~20+卡）
+> ③条件性CHOOSE_ONE升级"选两方适用"建模（P46-GAP-3·ConditionalChoiceUpgrade）
+> 
+> **🟡 中优先级修复 (3项)**：
+> ④自我LP伤害SELF_LP_DAMAGE原子类型（P46-GAP-4·~30+卡）
+> ⑤"不能直接攻击"vs"不能攻击"语义区分（P46-GAP-5·RIDER_CANNOT_DIRECT_ATTACK）
+> ⑥可选替代激活费用建模（P46-GAP-6·OptionalAlternativeActivationCost）
+> 
+> **🟢 精细化修复 (2项)**：
+> ⑦RIDER_CANNOT_ATTACK贪婪匹配修复（P46-ISSUE-1）
+> ⑧HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF频率扩展（P46-ISSUE-3）
+> 
+> **🏗️ 架构性改造**：
+> §2.0 OCG标准措辞模板表（P46-ARCH-1·集中化正则管理）
+> 
+> **上版更新 (P45)**：系统性全维度修复——基于全卡池审计+深度分层抽样+巳剑之勾玉卡片验证的39项综合修复轮：
 > 
 > **🔴 高优先级GAP修复 (10项)**：
 > ①RITUAL_SUMMON独立原子类型（§3.2.1 E4·base=1.8~2.0，~180卡，80%估值偏差修复）
@@ -229,6 +248,37 @@ S = w₁ × D₁ + w₂ × D₂ + w₃ × D₃ + w₄ × D₄ + w₅ × D₅
 ---
 
 ## 二、效果文本解析系统
+
+### 2.0 OCG标准措辞模板表（P46新增·ARCH-1修复）
+
+> **设计目的**：将框架中零散分布于各处的文本模式正则集中到一张统一的模板表中。所有效果文本解析的关键正则从此模板表**生成**（而非手写），新增文本变体只需在表中加一行。此改造解决"30个版本累计344次修补、每次修的都是同类问题"的根本架构缺陷。
+
+**模板表结构**：
+
+| 语义类别 | 模板ID | 标准措辞模板 | 已知变体 | 解析目标 | 优先级 |
+|---------|--------|------------|---------|---------|--------|
+| 频率-魔陷发动 | FREQ_LAUNCH_001 | `「{NAME}」在1回合只能发动1张` | — | → `HARD_OPT_CARDNAME_VARIANT_LAUNCH` | 高 |
+| 频率-魔陷自指 | FREQ_LAUNCH_002 | `这个卡名的卡在1回合只能发动1张` | `这张卡名的卡1回合只能发动1张` | → `HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF` | 高 |
+| 频率-怪兽效果 | FREQ_CARDNAME_001 | `这个卡名的效果1回合只能使用1次` | — | → `HARD_OPT_CARDNAME` | 高 |
+| 频率-各效果独立 | FREQ_PER_EFFECT_001 | `这个卡名的{①②③}效果1回合各能使用1次` | `1回合可以各使用1次` | → `HARD_OPT_PER_EFFECT` | 高 |
+| 频率-多选一 | FREQ_CHOOSE_001 | `1回合1次，从以下效果{选择|选}{N}个{发动|适用}` | 无"1回合1次"时文本兜底 | → `CHOOSE_ONE_PER_TURN` | 高 |
+| CHOOSE_ONE声明 | CHOOSE_001 | `从以下效果{选择|选}{N}个{发动|适用}` | — | → CHOOSE_ONE关系标记 | 高 |
+| CHOOSE_ONE升级 | CHOOSE_UPGRADE_001 | `{cost描述}来发动的场合，可以选{两方|N方}适用` | — | → `ConditionalChoiceUpgrade` | 中 |
+| 可选替代费用 | OPT_COST_001 | `这张卡也能{把自己...}{解放|送去墓地|除外}来发动` | `也能通过...来发动` | → `OptionalAlternativeActivationCost` | 中 |
+| 自我伤害 | SELF_DAMAGE_001 | `自己受到{N}伤害` | `自己受到{N}点伤害` | → `SELF_LP_DAMAGE` 原子 | 中 |
+| 不能直接攻击 | RIDER_DIRECT_001 | `{这个|此}效果特殊召唤的怪兽不能直接攻击` | — | → `RIDER_CANNOT_DIRECT_ATTACK` | 中 |
+| 不能攻击 | RIDER_ATTACK_001 | `{这个|此}效果特殊召唤的怪兽不能攻击` | 不含"直接" | → `RIDER_CANNOT_ATTACK` | 中 |
+| ●bullet CHOOSE_ONE | BULLET_CHOOSE_001 | `●{子项1}\n●{子项2}` + CHOOSE_ONE | `*` / `·` 等变体 | → 子Effect解析 | 高 |
+| ●bullet 条件分支 | BULLET_COND_001 | `●{N}张以上：{效果}` | — | → ConditionalAtomGroup | 高 |
+
+**模板表使用规则**：
+
+1. **正则生成优先顺序**：先查模板表 → 生成正则 → 若模板表中无匹配 → 回退到手工正则
+2. **变体添加流程**：发现新文本变体 → 在模板表中添加一行 → 正则自动生成
+3. **单卡例外**：极少数不遵循任何模板的卡使用手工覆写文件
+4. **模板生成函数**：`generate_regex(template_id)` 从模板ID自动生成正则，替换 {NAME}/{N}/{选择|选} 等占位符
+
+---
 
 ### 2.1 多语言支持与术语映射
 
@@ -936,6 +986,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 | ONE_TIME_USE | 天然一次性（魔法/陷阱卡发动后送墓） | 仅一次性使用，不可循环 |
 | HARD_OPT_CARDNAME | "这个卡名的效果1回合只能使用1次" | 全卡 Hard OPT |
 | HARD_OPT_CARDNAME_VARIANT_LAUNCH | "「XX」在1回合只能发动1张" | 卡名级发动次数限制（与HARD_OPT_CARDNAME同效，frequency_multiplier=1.0） |
+| **HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF** | "这个卡名的卡在1回合只能发动1张"（P46新增·GAP-1修复） | **P46新增**：自指格式的卡名级发动次数限制——使用"这个卡名的卡"代替「XX」括号格式。语义与标牌格式完全相同（frequency_multiplier=1.0）。提取正则：`这个卡名的卡在1回合只能发动1张` / `这张卡名的卡1回合只能发动1张`。覆盖~50+张使用自指格式的魔法·陷阱卡。处理方式：(1) 频率限制标记为此枚举；(2) 在§2.6规则4中剥离；(3) 与ONE_TIME_USE聚合时取min |
 | HARD_OPT_PER_EFFECT | "这个卡名的①②效果1回合各能使用1次" | 每个编号效果独立 Hard OPT |
 | HARD_OPT_PER_EFFECT_SELECTIVE | "这个卡名的②的效果1回合只能使用1次"（P27新增·ISSUE-3修复） | **特定编号单向频率限制**：仅指定编号效果受 Hard OPT 限制，其余效果无限制。与 HARD_OPT_PER_EFFECT（全部编号效果均受限制）的关键区别：未提及的编号效果 frequency_multiplier = NO_RESTRICTION ×2.0。此模式常见于"被动增益+主动效果"混合卡（如本卡：效果①为被动增益无限制，效果②有 HARD OPT）。提取正则：`这个卡名的([①②③④⑤])的效果1回合只能使用1次`。frequency_multiplier：受限制编号效果 ×1.0，未提及编号效果 ×2.0（NO_RESTRICTION）。详见 §2.6 剥离规则 |
 | HARD_OPT_DUEL | "决斗中只能使用1次" | 一场决斗一次 |
@@ -984,8 +1035,10 @@ patterns = {
     "SOFT_OPT_PER_EFFECT_VARIANT_N": r"这个效果1回合只能使用(\d+)次",
     "SOFT_OPT_VARIANT": r"1回合只能使用1次",
     "SOFT_OPT": r"(?<!"这个卡名的效果")(?<!"这个卡名的)(?<!"这个效果的)(?<!"这个效果)1回合1次",
-    "CHOOSE_ONE_PER_TURN": r"1回合1次.*从以下效果选择\d个发动",
+    "CHOOSE_ONE_PER_TURN": r"1回合1次.*从以下效果(?:选择|选)\d个(?:发动|适用)",  # P46扩展·GAP-2修复：新增"选"和"适用"关键词
     "HARD_OPT_CARDNAME_VARIANT_LAUNCH": r"「([^」]+)」在1回合只能发动1张",  # 卡名级发动次数限制：同义于HARD_OPT_CARDNAME但表述为"发动"而非"使用"（如贪欲之瓶）
+    "HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF": r"这个卡名的卡在1回合只能发动1张",  # P46新增·GAP-1修复：自指格式的卡名级发动次数限制（如巳剑劝请）
+    "HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF_V2": r"这张卡名的卡1回合只能发动1张",  # P46新增·旧式翻译变体
     "OR_OUTPUT_ONE_PER_TURN": r"(加入手卡或特殊召唤|[^从以].*?或.*?(特殊召唤|加入手卡|送去墓地|除外|回到))",  # 产出侧二选一：A或B模式（非经典CHOOSE_ONE格式），需二次确认不是scopes的"A或者B"
     "TWICE_PER_TURN": r"1回合最多2次",
     "OPT_OPPONENT_TURN": r"对方回合1次",
@@ -1014,11 +1067,15 @@ patterns = {
      - `^这张卡不能通常召唤。` → 提取为 `Card.cannot_be_normal_summoned = True`，从 effect_text 中移除该前缀
      - `^这张卡不能特殊召唤。` → 提取为 `Card.cannot_be_special_summoned = True`，从 effect_text 中移除该前缀（P42新增·GAP-2）
      此剥离适用于所有含编号或无编号的效果文本——只要效果文本以此类限制声明开头，都应在分段前剥离。限制声明不属于任何编号效果。剥离后 effect_text 再参与后续的编号匹配和效果分段。
-   - **`卡名级发动次数限制前导句`**（P19修复）：匹配 `「([^」]+)」在1回合只能发动1张`。此句是卡名级的发动次数限制声明（非效果文本的一部分），应在效果分段前剥离。剥离后：
-     - 提取的卡名存入 `frequency_restriction_source` 字段
-     - 频率限制标记为 `HARD_OPT_CARDNAME_VARIANT_LAUNCH`（见 §2.5）
-     - 剥离后的 effect_text 不再包含此句，参与后续效果分段。剥离正则：`「[^」]+」在1回合只能发动1张`
-     - 此剥离不仅适用于通常魔法，也适用于"「XX」在1回合只能发动1张"可能出现的陷阱卡和灵摆卡（如有）
+   - **`卡名级发动次数限制前导句`**（P19修复·P46扩展·GAP-1修复）：匹配以下两种格式的频率声明，应在效果分段前剥离：
+     - **格式A（标牌格式）**：`「([^」]+)」在1回合只能发动1张`。提取卡名存入 `frequency_restriction_source` 字段。
+     - **格式B（自指格式·P46新增）**：`这个卡名的卡在1回合只能发动1张` / `这张卡名的卡1回合只能发动1张`。无「」括号，使用"这个卡名的卡"自指。频率限制标记为 `HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF`（见 §2.5）。
+     剥离后：
+     - 频率限制标记为对应的 HARD_OPT 枚举值
+     - 剥离后的 effect_text 不再包含频率声明句，参与后续效果分段
+     - 剥离正则（P46统一合并）：`(?:这个卡名的卡|这张卡名的卡|「[^」]+」)在1回合只能发动1张`
+     - 判定优先级：先尝试格式A（标牌），若匹配失败→尝试格式B（自指）。两种格式语义等价，均产生 frequency_multiplier=1.0
+     - 此剥离不仅适用于通常魔法，也适用于此类声明可能出现的陷阱卡和灵摆卡（如有）
    - **`编号效果频率限制前导句`**（P23新增·G9修复·P27扩展·ISSUE-3修复）：匹配频率限制声明的前导句（非效果文本的一部分），应在效果分段前剥离。剥离正则扩展为：
      - `这个卡名的[①②③④⑤]([②③④⑤])*效果1回合各能使用1次`
      - `这个卡名的[①②③④⑤]([②③④⑤])*的效果1回合各能使用1次`（如"这个卡名的①②③的效果1回合各能使用1次"）
@@ -1320,7 +1377,12 @@ patterns = {
    当效果文本包含 ● 子项符号且 Effect 的 frequency_restriction 为 CHOOSE_ONE_PER_TURN 时（非条件分支模式，即●前无"的场合"等条件词），每个 ● 子项被视为一个独立的**子Effect**，关系为`CHOOSE_ONE`（多选一，取max而非求和）。
 
    **解析步骤**：
-   a. 检测 Effect 的 frequency_restriction 是否为 CHOOSE_ONE_PER_TURN 或文本含"从以下效果选择1个发动"
+   a. 检测 Effect 的 frequency_restriction 是否为 CHOOSE_ONE_PER_TURN 或文本含CHOOSE_ONE声明关键词。关键词检测正则（P46扩展·GAP-2修复）：`从以下效果(?:选择|选)(\d+)个(?:发动|适用)`——覆盖以下文本变体：
+      - `从以下效果选择1个发动`（标准格式）
+      - `从以下效果选1个适用`（P46新增·如巳剑劝请"选1个适用"）
+      - `从以下效果选择1个适用`（第12期文本风格）
+      - `从以下效果中选1个适用`（含"中"插入语）
+      > 此前仅匹配"选择...发动"导致"选...适用"变体被完全漏判。若CHOOSE_ONE_PER_TURN频率限制未被匹配（如卡无"1回合1次"前缀），通过此文本关键词检测兜底
    b. 按 ● 符号分割为子段（兼容 `●` 和 `*` 等表示形式）
    c. 每段独立提取 cost_text（"才能发动"前的部分）和 effect_text
    d. 每段独立进行原子效果提取（§3.1）和费用原子提取（§3.2.2）
@@ -1332,7 +1394,7 @@ patterns = {
    |------|-------------------|---------------------------|
    | 关系 | 累加（各阈值均可能触发） | 多选一（每次发动选1个执行） |
    | ICP聚合 | Σ(group_icp × P(threshold_met)) | max(各子项ICP) |
-   | 判定关键词 | "●N张以上：" | "从以下效果选择1个发动" |
+   | 判定关键词 | "●N张以上：" | "从以下效果(选择|选)N个(发动|适用)"（P46扩展） |
    | 示例 | 摇晃的目光 | 巳剑之勾玉、三战之才 |
 
    **CHOOSE_ONE子项的ICP聚合**：
@@ -1353,6 +1415,50 @@ patterns = {
    - 若文本含"丢弃N张手卡，那之后..."且无"才能发动" → "丢弃"是effect的一部分，不计为cost
    - 若文本含"丢弃N张手卡才能发动" → "丢弃"是cost，计入COST_DISCARD
    - 判定流程：先检测"才能发动"定位cost/effect边界 → 若无"才能发动" → 整段视为effect；若有"丢弃"+"那之后/再"+"可以"→检测"可以"前的"才能发动"→若无→整段effect
+
+12. **可选替代激活费用（OptionalAlternativeActivationCost）解析（P46新增·GAP-6修复）**：
+   当效果文本含"这张卡也能{把自己的...}{解放|送去墓地|除外}来发动"时，该卡存在**两种发动模式**：(A) 免费发动（baseline效果）；(B) 支付追加cost发动（enhanced效果）。框架需分别计算两条路径的ICP，最终取max。
+
+   **解析步骤**：
+   a. 预处理阶段：在效果分段前检测文本是否含 `这张卡也能.{0,30}(?:解放|送去墓地|除外)来发动` 或 `也能通过.{0,20}来发动`
+   b. 若匹配 → 提取为 `OptionalAlternativeActivationCost` 结构体：
+      - cost_text: 追加cost的文本（如"把自己的手卡·场上1只爬虫类族怪兽解放"）
+      - cost_atoms: 解析后的费用原子（如COST_TRIBUTE）
+      - enhancement_effect_id: 解锁的增强效果编号（如①）
+      - enhancement_type: CHOOSE_ONE_UPGRADE / EFFECT_BOOST / UNLOCK_ADDITIONAL_EFFECT
+   c. baseline路径：按不支付追加cost的情况计算ICP（如①效果仅选1个bullet适用）
+   d. enhanced路径：按支付cost后的增强效果计算ICP（如①效果选两方都适用）
+   e. 最终ICP = max(baseline_icp, enhanced_icp - cost_penalty)（玩家会选择净收益更高的路径）
+   f. 若enhanced路径净收益 > baseline → 增强路径为默认策略
+   g. 在ISD中：此卡仍保持原有的ISD值（免费路径），增强路径需额外满足cost条件→cost_ease额外计分
+
+   **示例（巳剑劝请）**：
+   - 免费路径：①效果选1个bullet → ICP ≈ max(SEARCH=2.16, SS=0.44) + flex(0.4) = 2.56
+   - 增强路径：支付COST_TRIBUTE(-2.0)，①效果选两方都适用 → ICP ≈ SEARCH(2.16) + SS(0.44) - 2.0 + flex(0.5) = 1.10
+   - 最终 = max(2.56, 1.10) = 2.56（免费路径更优——正常发动已够用，增强路径是额外灵活性选项）
+
+13. **条件性CHOOSE_ONE升级（ConditionalChoiceUpgrade）解析（P46新增·GAP-3修复）**：
+   当效果文本含"把怪兽解放来把这张卡发动的场合，可以选两方适用"时，CHOOSE_ONE的选择数可在满足条件时升级（从"选1个"→"选两方"/"选全部"）。
+
+   **解析步骤**：
+   a. 检测CHOOSE_ONE效果文本中是否含升级条件：`(?:把.{0,20}(?:解放|送去墓地|除外)来|支付.{0,20}来).{0,20}(?:发动|把这张卡发动)的场合.{0,10}可以选(两方|双方|全部|\d+方)(?:适用|发动)`
+   b. 提取 ConditionalChoiceUpgrade 结构体：
+      - condition: 升级条件（如"把怪兽解放来把这张卡发动"）
+      - condition_cost: 条件对应的cost（如COST_TRIBUTE）
+      - upgraded_count: 升级后的可选数量（如2="选两方"）
+      - baseline_count: 基础可选数量（如1="选1个"）
+   c. 升级条件作为CHOOSE_ONE的附加维度，不改变CHOOSE_ONE的基本解析——baseline仍为max(各bullet ICP)
+   d. 增强路径中：各bullet无需取max，可直接求和（全部可选），减去condition_cost
+   e. 增强路径 ICP = Σ(各bullet ICP) - condition_cost + enhanced_flexibility_bonus(+0.5而非+0.4)
+
+   > **与OptionalAlternativeActivationCost的关系**：ConditionalChoiceUpgrade是OptionalAlternativeActivationCost的子类型。当检测到CHOOSE_ONE + 可选cost + 升级条件时，两种结构同时创建并在ICP聚合中协调。
+
+14. **"这个卡名的卡在1回合只能发动1张"自指格式剥离补充（P46新增·GAP-1修复）**：
+   此规则是对规则4的补充：在效果分段前，除剥离标牌格式外，也要剥离自指格式。
+   - 剥离正则（统一合并）：`(?:这个卡名的卡|这张卡名的卡|「[^」]+」)在1回合只能发动1张`
+   - 格式B（自指）判定：若文本不含「」括号 → 频率限制标记为 `HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF`
+   - 所有处理规则（frequency_multiplier=1.0、与ONE_TIME_USE取min聚合）与标牌格式完全相同
+   - 剥离后的effect_text不再包含此句，参与后续效果分段
 
 8. **条件性效果获得（ConditionalEffectGrant）解析（P35新增·GAP-CRITICAL修复）**：
    当效果文本包含"这张卡有「XX」在作为超量素材的场合，得到以下效果"或类似模式时，该效果并非无条件存在——必须先满足素材条件（特定卡名作为素材持续附着在此卡下），效果才被"解锁"。解析为 ConditionalEffectGrant 结构：
@@ -3565,7 +3671,8 @@ BATTLE_STAT_VALUE_icp = base_value × quality_multiplier × source_location_mult
 
 | 子类型 | 价值（每 1000 LP） |
 |--------|---------------------|
-| LP_DAMAGE | 0.3 |
+| LP_DAMAGE | 0.3 | 对**对方**造成LP伤害的正收益原子。提取正则：`(给予|给与)对方(基本分)?(\d+)伤害` / `对方受到(\d+)伤害`。若文本为"自己受到X伤害"→使用 SELF_LP_DAMAGE 而非此原子（防止语义倒置） |
+| **SELF_LP_DAMAGE** | **-0.4 / 1000 LP**（P46新增·GAP-4修复） | **P46新增**：对**自己**造成LP伤害的负收益原子。语义上接近"支付LP作伪费用"（COST_LP = -0.5/1000LP），但以效果形式出现而非费用形式。与LP_DAMAGE（+0.3，对对方）的关键区别：(1) LP_DAMAGE对对方造成伤害→正贡献；(2) SELF_LP_DAMAGE对己方造成伤害→负贡献(-0.4/1000LP)；(3) COST_LP是显式费用(-0.5/1000LP)。SELF_LP_DAMAGE的扣分介于COST_LP和DAMAGE_TO_SELF(-0.3/1000LP)之间——作为"那之后"链条中的前段，自我伤害通常是为解锁后段正收益的必要代价。提取正则：`自己受到(\d+)伤害` / `自己受到(\d+)点伤害`。提取优先级：先检测"自己受到"→SELF_LP_DAMAGE；再检测"对方受到"→LP_DAMAGE。若D中有ON_EFFECT_DAMAGE/ON_LP_CHANGE监听卡，SELF_LP_DAMAGE可通过cost_synergy转化为SYN加分(+0.15~0.25/trigger target) |
 | LP_RECOVER | 0.2 |
 | LP_DAMAGE_EQUAL_TO_ATK | 按 ATK/1000 × 0.3 |
 | LP_DAMAGE_DYNAMIC | 按动态值估算（见下文） |
@@ -4095,7 +4202,8 @@ Rider 不是独立的原子效果，而是附着在某个正收益原子（通�
 | RIDER_RETURN_TO_HAND_ON_LEAVE | -0.8 | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽...回到手卡" | 临时使用，离场回手 |
 | RIDER_SHUFFLE_TO_DECK_ON_LEAVE | -0.8 | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽...回到卡组" | |
 | RIDER_NEGATE_EFFECTS_AFTER | -1.5 | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽的效果无效化" | 召唤后效果被无效 |
-| RIDER_CANNOT_ATTACK | -0.5 | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽不能攻击" | 限制攻击 |
+| **RIDER_CANNOT_DIRECT_ATTACK** | **-0.2**（P46新增·GAP-5修复） | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽不能直接攻击" | **P46新增**：仅限制直接攻击玩家，不限制攻击怪兽。与RIDER_CANNOT_ATTACK(-0.5，全面禁止)的语义区分：(1) "不能直接攻击"=可以攻击怪兽但不能直接攻击→可用性损失约20%；(2) "不能攻击"=完全不能攻击宣言→可用性损失约50%。提取正则：`(?:这个|此)效果特殊召唤的怪兽不能直接攻击`。判定优先级：先检测"不能直接攻击"→此rider(-0.2)；再回退检测"不能攻击"→RIDER_CANNOT_ATTACK(-0.5)。P46修复前贪婪匹配导致过度扣分约2.5倍。覆盖~20+张卡 |
+| RIDER_CANNOT_ATTACK | -0.5 | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽不能攻击"（**不含"直接"**）| 限制攻击（P46修复·ISSUE-1）：正则使用否定预查 `不能攻击(?!直接)` 排除"不能直接攻击"变体，防止贪婪匹配导致语义错误泛化 |
 | RIDER_DESTROY_END_PHASE | -1.0 | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽在结束阶段破坏" | 一次性使用 |
 | RIDER_NO_TRIBUTE | -0.3 | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽不能为上级召唤而解放" | |
 | RIDER_NO_MATERIAL | -0.5 | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽不能作为同调/链接/超量素材" | |
@@ -4116,7 +4224,8 @@ rider_patterns = {
     "RIDER_RETURN_TO_HAND_ON_LEAVE": r"(这个|此)效果特殊召唤的怪兽.*(回到手卡|返回手牌)",
     "RIDER_SHUFFLE_TO_DECK_ON_LEAVE": r"(这个|此)效果特殊召唤的怪兽.*(回到卡组|返回卡组)",
     "RIDER_NEGATE_EFFECTS_AFTER": r"(这个|此)效果特殊召唤的怪兽的效果无效",
-    "RIDER_CANNOT_ATTACK": r"(这个|此)效果特殊召唤的怪兽.*不能攻击",
+    "RIDER_CANNOT_DIRECT_ATTACK": r"(?:这个|此)效果特殊召唤的怪兽不能直接攻击",  # P46新增·GAP-5修复：先匹配"不能直接攻击"
+    "RIDER_CANNOT_ATTACK": r"(?:这个|此)效果特殊召唤的怪兽(?:.(?!直接))*不能攻击",  # P46修复·ISSUE-1：排除"不能直接攻击"后匹配
     "RIDER_DESTROY_END_PHASE": r"(这个|此)效果特殊召唤的怪兽.*(结束阶段|结束流程)破坏",
     "RIDER_NO_TRIBUTE": r"(这个|此)效果特殊召唤的怪兽不能(为|作为).*解放",
     "RIDER_NO_MATERIAL": r"(这个|此)效果特殊召唤的怪兽不能作为.*素材",
