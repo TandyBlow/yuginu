@@ -7,9 +7,9 @@
 > archetype_belonging_bonus和trait_icp_bonus从ICP移至SYN trait_synergy（G6/I3修复），
 > zero_self_restriction_bonus从ICP移除→DB改为not_applicable中性标记→MAT新增环境修正因子（I2/I4修复），
 > R20 GenericMaterialFodder新增分层通常怪兽专用支援卡价值+不可替代专用目标溢价（G3/G4修复），
-> ISD新增Lv1专属出场路径加成（G5修复·「一对一」等Lv1专属手段的ISD修正）；
+> G5再分析·Lv1专属路径不需要特殊处理——SEARCH_ACC的通用范围匹配已自然覆盖LEVEL_EXACT scope（逐条分析：§4.1.1 ISD澄清、§4.2 SEARCH_ACC显式LEVEL_EXACT示例）；
 > 导航锚点：§3.2.1 X BATTLE_STAT_VALUE（G1/G2/I5）、§3.4.3 NORMAL_MONSTER_ICP（I1/I3/G6）、
-> §4.1.1 ISD Lv1路径加成（G5）、§5.5 R20 GenericMaterialFodder（G3/G4）、
+> §4.1.1 ISD G5澄清、§4.2 SEARCH_ACC LEVEL_EXACT示例（G5）、§5.5 R20 GenericMaterialFodder（G3/G4）、
 > §5.6 trait_synergy（I3/G6移动项）、§6.1 DB（I2）、§6.4 MAT环境修正因子（I4）
 >
 > **上版更新 (P37)**：通常怪兽系统性覆盖修复——新增 BATTLE_STAT_VALUE 原子类型（X）为所有怪兽的 ATK/DEF/等级提供 ICP 贡献；
@@ -4246,21 +4246,13 @@ if C.icp_raw_ex_cost < 1.0:
 对「逆转之女神」(ICP≈3 不含祭品成本，icp_raw_ex_cost≈1 含祭品成本) → low_value_discount≈0.5+0.5×1.0=1.0（修正不生效）。
 对更差的通常怪兽（如"白骨"：ATK 300/DEF 200/Lv1 → ICP极低）→ 修正生效，ISD 折扣明确。
 
-**P38新增·Lv1专属出场路径加成（G5修复）**：
-Lv1怪兽独享多条专属出场/检索路径——「一对一」（从卡组特召Lv1）、「汪分之一机会」（检索Lv1）、「连接栗子球」（LINK-1限定Lv1素材）等。这些路径对Lv1通常怪兽的ISD产生正面修正：
-```
-lv1_exclusive_path_bonus = 0.0
-if C.level == 1:
-    # 扫描 D 中是否有Lv1专属检索/特召手段
-    lv1_tutors_in_D = count_cards_in_D_with_target_level(D, 1)
-    if lv1_tutors_in_D >= 1:
-        # D中至少有一张卡可将Lv1怪兽从卡组特召/检索
-        lv1_exclusive_path_bonus = min(1.0, 0.3 + 0.2 × lv1_tutors_in_D)
-        # 注：此bonus加上限1.0防止高估——即使有多张Lv1专属手段，
-        # 这些手段也需要先被抽到才能使用
-ISD = min(10.0, ISD + lv1_exclusive_path_bonus)
-```
-此修正不同于SEARCH_ACC——SEARCH_ACC评估"D中有多少手段能触及C"，而lv1专属路径修正评估"C作为Lv1怪兽享有哪些专属的出场便利"。两者独立但互补。对"火山鼠"(Lv1)而言，若D中有「一对一」，则从通常召唤外多了一条可从卡组直达场上的路径，等效ISD修正约+0.3~0.5。
+**P38·G5再分析：Lv1专属路径已由SEARCH_ACC的通用范围匹配自然覆盖**
+
+Lv1怪兽的「一对一」「汪分之一机会」等专属检索/特召卡，其效果在框架中被解析为带有 scope=LEVEL_EXACT(1) 的SEARCH/SS原子。SEARCH_ACC（§4.2）在扫描D中每张卡X时，通过 `范围匹配(C)` 通用机制检查X的效果scope是否覆盖C——若C.level==1且X的效果scope含LEVEL_EXACT(1)，则自动命中，searchability+=2.0~3.0。
+
+同理，任何Lv2、Lv3...的专属支撑卡也会被同一条通用逻辑自动捕获。在ISD中单独加Lv1分支会破坏框架的通用性，且引入"高估特定等级"的偏好偏差。
+
+> **原G5结论修正**：原分析认为"Lv1专属路径未建模"——但实际上SEARCH_ACC的范围匹配机制已泛型覆盖此场景，只是当时未在SEARCH_ACC文档中显式举例LEVEL_EXACT的scope匹配过程。Lv1不需要特殊处理。
 
 **特殊召唤怪兽**（文本含"不能通常召唤"/"必须用...才能特殊召唤"）：
 基础 ISD = 3.0，然后根据 D 中是否有满足召唤条件的卡来加分。
@@ -4771,6 +4763,8 @@ for each X in D (X ≠ C):
 ```
 
 **范围匹配算法**（支持复合 scopes 的 AND 匹配）：
+
+> **P38·G5澄清**：SEARCH_ACC的范围匹配是泛型机制——当D中有「一对一」（scope: LEVEL_EXACT(1) + source: DECK + output: SS），任何Lv1的怪兽C匹配 `LEVEL_EXACT(1)` → searchability+=3.0。同理，「汪分之一机会」（scope: LEVEL_EXACT(1) + search to hand）→ searchability+=2.0。Lv2~Lv12的专属支撑卡也走同一条匹配路径，无需逐等级硬编码分支。原分析G5误认为"Lv1专属路径未建模"，实际是当时未在文档中显式展示LEVEL_EXACT scope在SEARCH_ACC中的匹配过程。
 
 ```
 def matches(card_in_deck, scopes_groups: List[ScopeGroup]) -> bool:
