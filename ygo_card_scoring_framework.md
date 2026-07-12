@@ -1,6 +1,9 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P38)**：通常怪兽评分语义重构——ICP基线从硬编码5改为dynamic_body_baseline(C)按等级分档（I1修复），
+> **最新更新 (P39)**：完整缺口修复轮——基于钢铁巨神像全维度覆盖分析的9项系统性修复（详见 normal_monster_coverage_analysis.md），含VUL最优表示形式策略模型（P39-1）、SEARCH_ACC MONSTER_CARD_TYPE枚举映射修复（P39-2）、ATK归一化表中值区细粒度拆分（P39-3）、ISD tribute_ease机会成本因子（P39-4）、level_tribute_penalty ICP→EFF迁移消除双重扣分（P39-5）、DB零自肃概率期望阈值（P39-6）、ACC需求驱动可达性维度（P39-7）、墓地脆弱性全怪兽扩展（P39-8）、祭品/解放术语映射表（P39-9）。
+> 新增导航锚点：§3.2.1 X ATK细粒度（P39-3）、§4.2 MONSTER_CARD_TYPE枚举映射（P39-2）、§4.2 demand_driven_accessibility（P39-7）、§4.1.1 tribute_ease机会成本（P39-4）、§6.3 最优表示形式（P39-1）、§6.3 墓地脆弱性全怪兽扩展（P39-8）、§6.4 概率期望阈值（P39-6）、§2.1 术语映射表（P39-9）
+>
+> **上版更新 (P38)**：通常怪兽评分语义重构——ICP基线从硬编码5改为dynamic_body_baseline(C)按等级分档（I1修复），
 > ATK/DEF归一化表在低值区增加细粒度子档（G1修复·500~999和<500两档拆分），
 > LEVEL归一化表拆分Lv1(0.5)和Lv2(0.3)以区分Lv1的专属支援路径（G2修复），
 > quality_multiplier新增DEF偏离度维度与ATK偏离加权综合（I5修复），
@@ -162,9 +165,22 @@ S = w₁ × D₁ + w₂ × D₂ + w₃ × D₃ + w₄ × D₄ + w₅ × D₅
 
 ## 二、效果文本解析系统
 
-### 2.1 多语言支持
+### 2.1 多语言支持与术语映射
 
 本框架以**简体中文**为主要解析语言（因使用者在中文环境）。英文（TCG PSCT）和日文（OCG）作为备选。所有模式匹配规则同时提供三种语言的对应正则。
+
+**P39新增·术语映射表（P39-9修复）**：
+
+OCG在2020年大师规则修订中将部分术语标准化。框架为兼容新旧两套卡池文本，同时使用两套术语，但统一以现行OCG术语为规范名称，旧术语保留为别名。以下为关键的术语映射：
+
+| 现行OCG术语 | 旧术语（大师规则3前） | 框架变量命名 | 说明 |
+|------------|-------------------|-------------|------|
+| 解放（Release） | 祭品（Tribute） | `tribute_*` 系列（保留旧名以兼容老卡文本） | 将场上怪兽送去墓地作为召唤手续。两术语在游戏机制上完全等价，框架同时捕获两者文本 |
+| 特殊召唤 | 特殊召唤（未变） | `SS_*` | |
+| 除外 | 除外（旧称"ゲームから除外する"已统一） | `BANISH_*` | |
+| 连结召唤 | 链接召唤 | `LINK_*` | 简中官方定名"链接召唤"，部分日文→中文翻译用"连结"，框架统一使用"链接" |
+
+> **P39-9设计说明**：框架变量名称使用 `tribute_*` 而非 `release_*` 的主要原因：(1) 老卡池中有大量使用"祭品"的文本需要匹配；(2) `tribute_ease` 等公式名称已是P24~P38多版本累积的稳定标识符。现行OCG术语"解放"在正则中同步捕获（如 `可以作为(\d)只的(数量解放|解放|祭品)`）。在代码注释和文档中统一标注两套术语的映射关系，确保可维护性。
 
 ### 2.2 卡片数据结构
 
@@ -2645,19 +2661,22 @@ name_change_score = 1.0 × 0.30 × 0.4 × 1.0 × 1.5 × 1.0 × 1.5 × 1.15 × 0.
 BATTLE_STAT_VALUE_base = ATK_normalized_value + DEF_normalized_value + LEVEL_normalized_value
 ```
 
-**ATK 归一化价值**（基于 cards.cdb 全局统计基线）：
+**ATK 归一化价值**（基于 cards.cdb 全局统计基线·P39细粒度拆分）：
 
 | ATK 范围 | 等级基准 | 归一化价值 | 说明 |
 |----------|---------|-----------|------|
 | ATK ≥ 3000 | 远高于同等级期望 | 3.0 | 终端级打点，战斗中几乎无天敌 |
 | 2500 ≤ ATK < 3000 | 高于同等级期望 | 2.2 | 上级怪兽标准打点，可战破绝大多数下级 |
 | 2000 ≤ ATK < 2500 | 同等级中上 | 1.5 | 超过多数下级怪兽（常见下级 ATK 1800~2000） |
-| 1500 ≤ ATK < 2000 | 同等级中等偏下 | 0.8 | 可战破低 ATK 怪兽，但被多数下级压制 |
-| 1000 ≤ ATK < 1500 | 同等级较低 | 0.3 | 战斗中脆弱，需要效果保护 |
+| 1600 ≤ ATK < 2000 | 同等级中等 | 0.7 | 可战破低 ATK 怪兽，处于常见下级基准线附近。**P39修复·P39-3**：旧表1500~2000统一为0.8，但1600 ATK（能战破1500线）与1800 ATK（能战破1700线）有实战差异，现拆分为独立档 |
+| 1300 ≤ ATK < 1600 | 同等级中下 | 0.45 | 可战破极低 ATK 怪兽，但低于绝大多数下级。**P39修复·P39-3**：旧表1000~1500统一为0.3→现拆分为1300~1600（0.45）和1000~1300（0.25），修复ATK 1400(0.25) vs ATK 1500(0.8)的2.67倍不合理的阶梯跃迁 |
+| 1000 ≤ ATK < 1300 | 同等级较低 | 0.25 | 战斗中明显脆弱，需要效果保护。**P39-3**：此档位与上一档(0.45)的差异因子为1.8，更接近实际战斗中ATK差100~200点的战力差异 |
 | 500 ≤ ATK < 1000 | 同等级极低-可微量战斗 | 0.12 | 可战破ATK 0~400的TOKEN/极弱效果怪兽，但被几乎所有正常下级碾压。**P38修复·G1**：旧表将ATK<1000全归为0.0，使得0 ATK与900 ATK无区分度。拆分后500 ATK（如"火山鼠"）与0 ATK的差异可被量化 |
 | ATK < 500 | 同等级极低-完全无力 | 0.0 | 战斗中完全无力（如"？"ATK=0 等）。注：0~499 ATK连大多数TOKEN都无法战破 |
 
-**「逆转之女神」示例**：ATK 1800 → "1500~2000"档 → 归一化价值 = 0.8
+**「钢铁巨神像」P39示例**：ATK 1400 → "1300~1600"档 → 归一化价值 = 0.45（旧表0.3）。P39修复后ATK 1400与ATK 1500(0.7)的差异因子为1.56（旧表为2.67），更合理反映两者实战差异——ATK 1400和ATK 1500都不能战破1600+下级，只是1500刚好能战破1500自身。
+
+**「逆转之女神」示例**：ATK 1800 → "1600~2000"档 → 归一化价值 = 0.7
 
 **DEF 归一化价值**（守备表示的防御能力）：
 
@@ -2687,7 +2706,8 @@ BATTLE_STAT_VALUE_base = ATK_normalized_value + DEF_normalized_value + LEVEL_nor
 
 **总基准价值**：
 ```
-BATTLE_STAT_VALUE_base = 0.8 (ATK) + 1.2 (DEF) + 0.5 (LEVEL) = 2.5
+# P39更新：ATK 1800→0.7 (1600~2000档)
+BATTLE_STAT_VALUE_base = 0.7 (ATK) + 1.2 (DEF) + 0.5 (LEVEL) = 2.4
 ```
 
 **quality_multiplier**（同等级期望基线修正）：
@@ -2745,14 +2765,14 @@ quality_multiplier = 1.0 + composite_deviation × 0.5  # 高于期望→加分�
 - 对于效果怪兽：BATTLE_STAT_VALUE 与其他原子效果的价值**并行加和**（效果怪兽的 ATK 2500 身板 + 无效效果 3.0 = 总价值 5.5，但 timing_window 不同——效果有窗口折扣，身板无——需分开计算后加和）
 - 对于通常怪兽：BATTLE_STAT_VALUE 是唯一的 ICP 贡献来源（effects=[] → ICP_raw = BATTLE_STAT_VALUE 的价值）
 
-**ICP 贡献估算（「逆转之女神」）**：
+**ICP 贡献估算（「逆转之女神」·P39更新）**：
 ```
 BATTLE_STAT_VALUE_icp = base_value × quality_multiplier × source_location_multiplier
                        × speed_multiplier × timing_window_multiplier
-                     = 2.5 × 0.950 × 1.0 × 1.0 × 1.35
-                     ≈ 3.21
+                     = 2.4 × 0.950 × 1.0 × 1.0 × 1.35
+                     ≈ 3.08
 ```
-此值 3.21 是通常怪兽在 ICP 维度上的合理估计——反映其 1800 ATK / 2000 DEF / Lv6 的纯身板价值。
+此值 3.08 是通常怪兽在 ICP 维度上的合理估计——反映其 1800 ATK / 2000 DEF / Lv6 的纯身板价值（P39 ATK细粒度分档后从 3.21→3.08，因1600~2000档从0.8降至0.7，更准确反映"可战破低ATK但被多数下级压制"的定位）。
 
 ---
 
@@ -3922,15 +3942,19 @@ if C.monster_type == NORMAL and (C.effects == [] or all(atoms == [] for effect i
     # 不执行正常的原子效果提取和 ICP 聚合
 ```
 
-**替代 ICP 公式（P38重构·I1/I3/G6修复）**：
+**替代 ICP 公式（P39重构·P39-5修复·level_tribute_penalty迁移至EFF）**：
 ```
 NORMAL_MONSTER_ICP = clamp(
     dynamic_body_baseline(C)                              # 动态身板基线（替代旧硬编码5）
     + BATTLE_STAT_VALUE_contribution                      # 纯身板价值（见 §3.2.1 X）
-    - level_tribute_penalty                               # 等级带来的祭品成本扣分
     , 0, 10
 )
 ```
+
+> **P39-5重构说明**：`level_tribute_penalty` 从ICP公式中移除。原因是祭品成本在ICP中形成"出场代价压低自身价值"的语义，同时在EFF（§7）的 `tribute_cost_for_normal_summon` 中又作为分母加重"你花了很多资源才出场"的代价——同一个"需要祭品"的事实被双重计数。P39-5修复后：
+> - **ICP 仅衡量"卡本身的价值"**：一张ATK 3000 / Lv8的通常怪兽在场上就是个强力打手，无论出场花了多少资源。祭品成本不应压低"在场价值"评估。
+> - **EFF 集中衡量"使用成本"**：`tribute_cost_for_normal_summon` 已在EFF分母中体现"花资源出场值不值"，无需在ICP中重复扣分。
+> - 此修复也消除了高ATK通常怪兽被系统性低估的问题——如4000/4000 Lv8通常怪兽旧ICP≈8.48（被level_tribute_penalty -2.0压低），新ICP≈10.0（clamped），真正反映其作为顶级打手的战场价值。
 
 > **P38重构说明**：
 > - **I1修复**：基线从硬编码 `5` 改为 `dynamic_body_baseline(C)`——旧基线使任何通常怪兽（含0/0/Lv1）至少得5.3分，在0~5分段完全失去区分度。新基线按等级分档，低等级通常怪兽的"身体存在价值"由BATTLE_STAT_VALUE差异化捕获，而非统一常量
@@ -3959,27 +3983,25 @@ BATTLE_STAT_VALUE_contribution = BATTLE_STAT_VALUE_base × quality_multiplier ×
                                  ≈ (ATK_norm + DEF_norm + LEVEL_norm) × quality × 1.35
 ```
 
-**level_tribute_penalty（等级祭品成本扣分）**：
-等级5+的通常怪兽需要祭品才能通常召唤，在 ICP 中应反映"高出场成本 → 低价值"：
+**level_tribute_penalty（已迁移至EFF·P39-5）**：
+> **P39-5**：`level_tribute_penalty` 已从ICP公式中移除，统一归入EFF的 `tribute_cost_for_normal_summon`（§7）。ICP不应扣减"使用成本"——卡本身的价值与其出场代价是两个正交维度。保留此段作为历史参考：
 ```
-if C.level >= 7:
-    level_tribute_penalty = 2.0  # 需要 2 只祭品
-elif C.level >= 5:
-    level_tribute_penalty = 1.0  # 需要 1 只祭品
-else:
-    level_tribute_penalty = 0.0  # Lv1~4，无需祭品
+# 以下公式已不再用于ICP计算，仅供参考：
+if C.level >= 7: level_tribute_penalty = 2.0
+elif C.level >= 5: level_tribute_penalty = 1.0
+else: level_tribute_penalty = 0.0
 ```
 
 ---
 
-**P38 新·完整示例（「逆转之女神」·ATK 1800 / DEF 2000 / Lv6 / 光·战士族 / 无字段）**：
+**P39 新·完整示例（「逆转之女神」·ATK 1800 / DEF 2000 / Lv6 / 光·战士族 / 无字段）**：
 
 ```
-# Step 1: BATTLE_STAT_VALUE
-ATK_norm = 0.8    (1500 ≤ ATK=1800 < 2000)
+# Step 1: BATTLE_STAT_VALUE（P39 ATK细粒度表）
+ATK_norm = 0.7    (1600 ≤ ATK=1800 < 2000 · P39-3新档)
 DEF_norm = 1.2    (2000 ≤ DEF=2000 < 2500)
 LEVEL_norm = 0.5  (Lv6 → Lv5~6档)
-BATTLE_STAT_VALUE_base = 0.8 + 1.2 + 0.5 = 2.5
+BATTLE_STAT_VALUE_base = 0.7 + 1.2 + 0.5 = 2.4
 
 # Step 2: quality_multiplier（含DEF偏离·I5修复）
 atk_dev = (1800-2200)/2200 = -0.182
@@ -3988,16 +4010,17 @@ composite = 0.65×(-0.182) + 0.35×(+0.053) = -0.099
 quality = 1.0 + (-0.099)×0.5 = 0.950
 
 # Step 3: contribution
-BATTLE_STAT_VALUE_contribution = 2.5 × 0.950 × 1.35 = 3.21
+BATTLE_STAT_VALUE_contribution = 2.4 × 0.950 × 1.35 = 3.08
 
-# Step 4: NORMAL_MONSTER_ICP
-NORMAL_MONSTER_ICP = clamp(1.5 + 3.21 - 1.0, 0, 10)
-                   = clamp(3.71, 0, 10) = 3.71
-# 对比旧公式: clamp(5 + 3.07 + 0.0 + 0.0 + 0.3 - 1.0) = 7.37
-# 新公式更诚实：一张1800/2000无字段Lv6通常怪兽的自身强度约3.7/10，而非虚高的7.4
+# Step 4: NORMAL_MONSTER_ICP（P39-5：无level_tribute_penalty）
+NORMAL_MONSTER_ICP = clamp(1.5 + 3.08, 0, 10)
+                   = clamp(4.58, 0, 10) = 4.58
+# 对比P38公式: clamp(1.5 + 3.21 - 1.0) = 3.71
+# P39-5修复消除双重扣分：ICP从3.71→4.58，+0.87的提升来自"祭品成本不再压低自身价值"
+# EPS补偿：EFF中tribute_cost_for_normal_summon仍=1.0，性价比维度独立反映使用成本
 ```
 
-**P38 新·完整示例（「火山鼠」·ATK 500 / DEF 500 / Lv1 / FIRE·Pyro / 火山字段）**：
+**P39 新·完整示例（「火山鼠」·ATK 500 / DEF 500 / Lv1 / FIRE·Pyro / 火山字段）**：
 
 ```
 # Step 1: BATTLE_STAT_VALUE（P38细粒度表）
@@ -4015,12 +4038,10 @@ quality = 1.0 + 0.667×0.5 = 1.333
 # Step 3: contribution
 BATTLE_STAT_VALUE_contribution = 0.67 × 1.333 × 1.35 = 1.205
 
-# Step 4: NORMAL_MONSTER_ICP
-NORMAL_MONSTER_ICP = clamp(2.5 + 1.205 - 0.0, 0, 10)
+# Step 4: NORMAL_MONSTER_ICP（P39-5：无level_tribute_penalty·Lv1本身=0）
+NORMAL_MONSTER_ICP = clamp(2.5 + 1.205, 0, 10)
                    = clamp(3.71, 0, 10) = 3.71
-# 对比旧公式: clamp(5 + 0.54 + 0.5 + 0.5 + 0.3) = 6.84
-# 新公式将"字段归属(0.5)"和"稀有性(0.5)"移至SYN维度，将"无自肃(0.3)"移至MAT，
-# ICP=3.71诚实反映了一张500/500/Lv1通常怪兽的自身上场价值
+# 对比P38公式: clamp(2.5 + 1.205 - 0.0) = 3.71（Lv1无祭品成本，P39-5对此卡无影响）
 ```
 
 **与效果怪兽 ICP 的关系**：
@@ -4205,13 +4226,31 @@ if C 有 self_destruct_on_summon 属性:
 
 **卡组修正因子**（通过扫描己方卡组 D 计算）：
 
+**P39修复·P39-4：tribute_ease机会成本因子**
+
+旧版 `tribute_ease` 下限为 0.5，意味着任何Lv5+怪兽的ISD最低为 7.0 + (10-7.0)×0.5 = 8.5——这暗示"出场相当容易"。但对于钢铁巨神像（ATK 1400 / Lv5）这样的卡：在完全没有祭品支援的卡组中，玩家必须牺牲一只场上怪兽（可能价值更高）来召唤它。这个"隐性机会成本"在 ISD=8.5 中被严重低估。
+
+P39-4修复：(1) 下限从 0.5 降至 0.2；(2) 新增 `opportunity_cost_factor`——若D中怪兽的ICP中位数显著高于C.ICP，则tribute_ease额外折扣。
+
 ```
 tribute_ease = min(1.0, 
-    0.5
+    0.2  # P39-4：下限从0.5降至0.2，无支援时ISD最低=7.0+(10-7.0)×0.2=7.6
     + 0.3 × (D中能增加通召权的卡数 / 40)
     + 0.5 × (D中能代替1只祭品的卡数 / 40)  # "可以当作2只解放"
     + 0.7 × (D中能产生衍生物的卡的平均每回合衍生物产量 / 2)
 )
+
+# P39-4新增·隐性机会成本因子（仅适用于通常怪兽或低价值怪兽）
+if C.monster_type == NORMAL and C.level >= 5:
+    # 计算D中怪兽的ICP中位数（近似"牺牲一只场上怪兽"的机会成本）
+    median_icp_in_D = median([card.icp_raw for card in D if card.card_type == MONSTER])
+    if C.icp_raw < median_icp_in_D:
+        # 自身价值低于D中怪兽中位数 → 祭品召唤"不值得"
+        icp_deficit_ratio = (median_icp_in_D - C.icp_raw) / max(median_icp_in_D, 0.1)
+        opportunity_discount = max(0.5, 1.0 - icp_deficit_ratio × 0.5)
+        tribute_ease *= opportunity_discount
+        # 示例：钢铁巨神像 ICP≈4.58, D中怪兽中位数若为6.0 → deficit=0.237 → discount=0.88
+        # ISD = 7.0 + (10-7.0) × (0.2 × 0.88) = 7.0 + 3.0 × 0.176 = 7.53（旧版=8.5）
 ```
 
 "增加通召权"文本模式：
@@ -4820,7 +4859,22 @@ def match_single_scope(card_in_deck, scope: ScopeCondition) -> bool:
     if scope.type == MONSTER_CARD_TYPE:
         if card_in_deck.card_type.name != "MONSTER":
             return False
-        return card_in_deck.monster_type.name == scope.value.upper()
+        # P39-2修复·MONSTER_CARD_TYPE中文→枚举映射
+        # scope.value 是从正则提取的中文文本（如"通常怪兽"、"融合怪兽"等）
+        # 需映射到 Card.monster_type.name 的枚举值（如 "NORMAL"、"FUSION" 等）
+        MONSTER_TYPE_CN_TO_ENUM = {
+            "通常怪兽": "NORMAL",
+            "效果怪兽": "EFFECT",
+            "融合怪兽": "FUSION",
+            "同调怪兽": "SYNCHRO",
+            "超量怪兽": "XYZ",
+            "链接怪兽": "LINK",
+            "连接怪兽": "LINK",  # 链接/连接同义
+            "仪式怪兽": "RITUAL",
+            "灵摆怪兽": "PENDULUM",
+        }
+        enum_value = MONSTER_TYPE_CN_TO_ENUM.get(scope.value, scope.value.upper())
+        return card_in_deck.monster_type.name == enum_value
     if scope.type == SUMMON_TYPE:
         # 此类型用于 trigger_constraint，不在 isd 匹配中使用
         return True  # 默认通过，在TI匹配时由TriggerConstraint处理
@@ -5375,16 +5429,69 @@ def percentage_of_cards_in_D_affected_by_lock(lock):
 - lock_penalty × 1.3（不可规避的绝对自肃惩罚更重）
 - 在 MAT 的 VUL 中，对手无法通过无效该效果来解除自肃 → threat_value 不变
 
-### 4.4 ACC 聚合公式
+**P39-7新增·需求驱动可达性（demand_driven_accessibility）**：
+
+传统 SEARCH_ACC 建模的是"其他卡能否找到你"（供给侧——检索卡主动查找目标卡）。但存在另一种可达性路径："其他卡需要你"（需求侧——另一张卡将你作为 cost/条件/目标，从而激励玩家投入你）。这在通常怪兽中尤为显著——"凡人的施舍"（丢弃1只通常怪兽→抽2张）让玩家**主动希望**手中有通常怪兽。
+
+需求驱动可达性（DDA）独立于 SEARCH_ACC，作为 ACC 的第四子维度：
+
+```
+DDA = 0
+for each X in D (X ≠ C):
+    # 检测 X 是否将 C 的特征作为 cost / condition / target
+    demand_score = 0
+    
+    # 模式1：cost 需要此卡类型
+    # 如"从手卡丢弃1只通常怪兽"、"把自己场上1只通常怪兽解放"
+    if X 的 cost 描述含 "通常怪兽" 且 MONSTER_CARD_TYPE 匹配 C:
+        # 高需求：玩家主动需要手里有此卡作为cost
+        demand_score += 0.8  # 如"凡人的施舍"
+    
+    # 模式2：条件需要此卡类型在场/在手/在墓地
+    # 如"自己场上有通常怪兽存在的场合"、"以自己墓地1只通常怪兽为对象"
+    if X 的 condition 描述含 "通常怪兽" 且 匹配 C.monster_type:
+        demand_score += 0.5  # 中等需求：作为条件触发
+    
+    # 模式3：效果目标仅限此卡类型
+    # 如"从卡组把1只通常怪兽特殊召唤"、"选择自己墓地1只通常怪兽加入手卡"
+    if X 的 effect scope 含 MONSTER_CARD_TYPE(NORMAL) 且 匹配 C:
+        # 此模式传统上归入 SEARCH_ACC，但从DDA角度——
+        # 这类效果同时表达了"需要通常怪兽作为目标"的需求
+        demand_score += 0.3
+    
+    # 模式4：种族/属性/等级素材需求（通用需求）
+    if X 的素材要求匹配 C 的 race/attribute/level:
+        demand_score += 0.2  # 低需求：作为可选素材之一
+    
+    DDA += demand_score
+
+DDA = min(10, DDA / (deck_size / 40) × 3)
+```
+
+**DDA vs SEARCH_ACC 的区别**：
+- SEARCH_ACC：卡X能"找到"C（从卡组检索、从墓地回收等）→ 供给侧可达性
+- DDA：卡X"需要"C（作为cost/条件/目标）→ 需求侧可达性
+- 两者可同时生效：若D中有"通常怪兽+检索通常怪兽"的卡（如"苦涩的默札"），则 C 同时获得 SEARCH_ACC 和 DDA 贡献
+
+**通常怪兽示例（钢铁巨神像）**：
+- 若D中有"凡人的施舍"→ DDA += 0.8（高需求cost卡）
+- 若D中有"苦涩的默札"→ SEARCH_ACC += 1.5（检索型）+ DDA += 0.3（需求型）
+- 若D中有需要机械族素材的怪兽→ DDA += 0.2（通用素材需求）
+- DDA总贡献 ≈ 1.3/40×3 = 0.10（对ACC仅微幅提升——但诚实反映了"被需求"的价值）
+
+### 4.4 ACC 聚合公式（P39-7更新·新增DDA维度）
 
 ```
 ACC = clamp(
-    0.35 × ISD
-    + 0.35 × SEARCH_ACC
-    + 0.30 × COND
+    0.30 × ISD
+    + 0.30 × SEARCH_ACC
+    + 0.20 × COND
+    + 0.20 × DDA  # P39-7新增：需求驱动可达性
     , 0, 10
 )
 ```
+
+P39-7 权重调整说明：旧版权重 ISD 0.35/SEARCH_ACC 0.35/COND 0.30 → 新版 0.30/0.30/0.20/DDA 0.20。DDA 的权重与 COND 等同（均衡量"外在条件"），ISD 和 SEARCH_ACC 各削减 0.05 以腾出空间给新维度。总权重仍为 1.0。
 
 ---
 
@@ -6729,10 +6836,53 @@ if C 有 self_destruct_on_summon 属性:
 - 若自毁是必发（is_mandatory=True，如废铁金刚）→ 怪兽必然离场 → 适用此豁免
 - 若 C 同时有墓地触发效果（ON_DESTROYED/ON_SENT_TO_GY）→ VUL 计算移至"墓地状态的脆弱性"维度（对方可否从墓地除外此卡、可否禁止墓地效果发动等），此为 VUL 的独立子系统（见下方）
 
-**P36新增·GAP修复：墓地状态脆弱性子系统**：
-对于主要价值在墓地触发的怪兽（如废铁金刚效果②），其"有效存活"不是在场上而是在墓地。影响墓地效果的安全性的威胁包括：
+**P36新增·GAP修复：墓地状态脆弱性子系统**（P39-8扩展：覆盖所有怪兽类型）：
+
+**P39-8修复**：旧版墓地脆弱性子系统仅覆盖"核心效果在墓地触发"的自毁型怪兽。但实际上所有怪兽（含通常怪兽）在墓地中都面临泛用墓地干扰的威胁——被"墓穴的指名者"除外后无法被苏生、被"D.D.乌鸦"除外后失去作为素材/回收目标的价值。P39-8将此子系统扩展为全怪兽覆盖。
+
+对于所有怪兽类型的通用墓地脆弱性：
 ```
-# 墓地脆弱性计算
+# === P39-8 通用墓地脆弱性（全怪兽覆盖） ===
+# 对手可通过以下泛用手段干扰墓地中的任何怪兽：
+# 1. 墓地除外系（D.D.乌鸦、墓穴的指名者等）→ 将C从墓地除外
+# 2. 墓地效果无效系（墓穴的指名者、技能抽取等适用墓地的无效类）→ 无效墓地效果
+# 3. 墓地封锁系（王家之谷等）→ 禁止墓地卡的效果发动/特殊召唤
+
+generic_gy_threat_levels = {
+    "D.D.乌鸦类手坑除外": 0.25,      # 泛用side卡，环境出现率约25%
+    "墓穴的指名者": 0.40,            # 主流泛用卡，出现率约40%
+    "王家之谷等墓地封锁": 0.15,      # 特定卡组side，出现率约15%
+    "屋敷童等墓地效果无效": 0.20,    # 泛用手坑，出现率约20%
+}
+
+# 通用墓地脆弱性评估
+def evaluate_generic_gy_vulnerability(C, O):
+    base_gy_vul = 0.0
+    
+    # 1. 检查C在墓地中是否有保护效果
+    has_gy_protection = False
+    if C.card_type == MONSTER:
+        for each effect in C.effects:
+            if effect 在墓地中提供保护（如 DESTROY_SUBSTITUTE 在墓地适用、
+               "不会从墓地除外"、"在墓地存在时不能被除外"等）:
+                has_gy_protection = True
+                break
+    
+    if has_gy_protection:
+        base_gy_vul = 0.5  # 有保护 → 低脆弱
+    else:
+        # 无保护 → 评估威胁暴露
+        # 保守估计：对手有至少1张墓地干扰卡的概率
+        P_any_gy_threat = 1.0 - product(1 - p for p in generic_gy_threat_levels.values())
+        P_any_gy_threat ≈ 0.65  # 约65%的对局中对手有墓地干扰手段
+        base_gy_vul = P_any_gy_threat × 2.0  # → 1.3
+    
+    return base_gy_vul
+```
+
+对于核心效果在墓地触发的怪兽（自毁型等），使用增强版墓地脆弱性：
+```
+# 墓地脆弱性计算（增强版·自毁型怪兽）
 if C 的核心效果（最高价值 atom）的 trigger_condition 来自 {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_SENT_TO_GY, ON_BANISHED}:
     # 对手可通过以下手段阻止墓地效果触发：
     # 1. 墓地除外系（D.D.乌鸦、墓穴的指名者等）→ 将C从墓地除外使其无法触发
@@ -6864,29 +7014,48 @@ if C.card_type == MONSTER:
                 co_linked_survival_bonus += P_co_linked × 0.3  # 战斗保护额外加成
             # 在 total_threat 计算后应用此加成（见下文 VUL 修正）
     else:
-        # 战斗存活评估：计算会被多少攻击力范围的怪兽战斗破坏
-        # 现代游戏环境中，常见怪兽 ATK 范围为 1000~3000
-        # 若 ATK < 1500 → 几乎必定被战斗破坏，极大脆弱
-        # 若 ATK 1500~2000 → 中低脆弱，能被多数下级战斗破坏
-        # 若 ATK 2000~2800 → 低脆弱，仅上级/终端能战斗破坏
-        # 若 ATK ≥ 3000 → 极低脆弱，罕有怪兽能直接战斗破坏
+        # === P39-1修复·最优表示形式策略模型 ===
+        # OCG规则 §4.2.3.1 允许玩家在通常召唤时选择攻击表示或里侧守备表示。
+        # 理性的玩家会选择对自己最有利的表示形式：
+        #   - 若 DEF > ATK → 选择守备表示，以 DEF 作为被战破的基准
+        #   - 若 ATK > DEF → 选择攻击表示，以 ATK 作为被战破的基准（可同时主动攻击）
+        # 因此，战斗脆弱性评估应基于 max(ATK, DEF) 而非仅 ATK。
+        # 旧版仅基于 ATK 评估，导致高 DEF 低 ATK 的怪兽（如钢铁巨神像 ATK 1400/DEF 1800）
+        # 被误判为极度战斗脆弱（stat_vul_penalty=2.5），实则可守备表示以 DEF 1800 阻挡多数下级攻击。
         
-        if atk < 1000:
-            stat_vul_penalty = 3.0  # 极脆弱：ATK < 1000，几乎任何怪兽都能战斗破坏
-        elif atk < 1500:
-            stat_vul_penalty = 2.5  # 高脆弱：ATK 1000~1500，多数下级怪兽能战破
-        elif atk < 2000:
-            stat_vul_penalty = 1.5  # 中脆弱：ATK 1500~2000，常见下级基准线
-        elif atk < 2500:
-            stat_vul_penalty = 0.8  # 低脆弱：ATK 2000~2500，超过大多数下级
-        elif atk < 3000:
+        # 确定最优表示形式下的有效战斗值
+        optimal_battle_stat = max(atk, defense)  # P39-1：使用最优表示形式
+        optimal_is_defense = (defense > atk)     # True=守备表示更优
+        
+        # 基于最优战斗值评估战斗脆弱性
+        if optimal_battle_stat < 1000:
+            stat_vul_penalty = 3.0  # 极脆弱：最优战斗值 < 1000
+        elif optimal_battle_stat < 1500:
+            stat_vul_penalty = 2.5  # 高脆弱：最优战斗值 1000~1500
+        elif optimal_battle_stat < 2000:
+            stat_vul_penalty = 1.5  # 中脆弱：最优战斗值 1500~2000
+        elif optimal_battle_stat < 2500:
+            stat_vul_penalty = 0.8  # 低脆弱：最优战斗值 2000~2500
+        elif optimal_battle_stat < 3000:
+            stat_vul_penalty = 0.3  # 很低脆弱：最优战斗值 2500~3000
+        else:
+            stat_vul_penalty = 0.0  # 最优战斗值 ≥ 3000，战斗几乎无威胁
+        
+        # P39-1补充：若选择守备表示（DEF > ATK），怪兽不能主动攻击，
+        # 这是"守备优先策略"的机会成本，在 VUL 中体现为轻微的威胁折扣
+        if optimal_is_defense:
+            stat_vul_penalty *= 0.85  # 守备表示下无法反击，对手可从容处理
             stat_vul_penalty = 0.3  # 很低脆弱：ATK 2500~3000，仅上级/终端可战破
         else:
             stat_vul_penalty = 0.0  # ATK ≥ 3000，战斗几乎无威胁
         
-        # DEF 的额外脆弱性：低 DEF 怪兽在被转守后极易被战斗破坏
-        if defense > 0 and defense < 1500:
-            stat_vul_penalty += min(1.0, (1500 - defense) / 1500)  # 最多 +1.0
+        # DEF 的额外脆弱性（P39-1补充：已通过max(ATK,DEF)评估主战斗脆弱性，DEF附加检查仅当DEF<ATK且DEF<1500时适用——即"坏的情况"下被强制守备的风险）
+        if not optimal_is_defense and defense > 0 and defense < 1500:
+            # 玩家选择攻击表示因为ATK更高，但若被效果转为守备表示 → DEF暴露脆弱
+            stat_vul_penalty += min(0.8, (1500 - defense) / 1500)  # 最多+0.8（折扣因只影响被强制转守的场景）
+        elif optimal_is_defense:
+            # 玩家已选择守备表示（DEF>ATK），DEF已在最优值中评估 → 无额外脆弱
+            pass
         
         # 检查是否有战斗保护
         has_battle_protection = False
@@ -6899,6 +7068,11 @@ if C.card_type == MONSTER:
         if not has_battle_protection:
             VUL = max(0, VUL - stat_vul_penalty)  # 降低VUL得分（越脆弱得分越低）
 
+# === P39-1示例·钢铁巨神像 VUL 修正前后对比 ===
+# 旧版（仅ATK 1400）：stat_vul_penalty = 2.5 → VUL被扣2.5分
+# P39-1（max(1400,1800)=1800，守备表示）：stat_vul_penalty = 1.5 × 0.85 = 1.275 → VUL被扣1.28分
+# 修复后VUL提升约1.22分——诚实反映了"DEF 1800守备表示可阻挡大多数下级攻击"的事实
+
 # === P37新增·DEFENSIVE_BURDEN 对称维度 ===
 # VUL 的 stat_vul_penalty 只扣不加（"你有多容易被解掉"），
 # 缺少对称的正向评估——"对方需要花多少资源来解你"（Defensive Burden）。
@@ -6906,12 +7080,13 @@ if C.card_type == MONSTER:
 if C.card_type == MONSTER:
     effective_atk_for_burden = C.atk if C.atk and C.atk != -1 else 0
     
-    # DEFENSIVE_BURDEN 评估：对方需要多少资源来解此卡
-    if effective_atk_for_burden >= 3000:
-        defensive_burden_bonus = 2.0  # 对方必须用效果解（罕有怪兽能战破ATK 3000+）
-    elif effective_atk_for_burden >= 2500:
+    # DEFENSIVE_BURDEN 评估（P39-1补充：基于最优战斗值评估防御负担）
+    optimal_burden_stat = max(effective_atk_for_burden, defense if defense and defense != -1 else 0)
+    if optimal_burden_stat >= 3000:
+        defensive_burden_bonus = 2.0  # 对方必须用效果解（罕有怪兽能战破最优值3000+）
+    elif optimal_burden_stat >= 2500:
         defensive_burden_bonus = 1.5  # 对方上级怪兽或效果才能解
-    elif effective_atk_for_burden >= 2000:
+    elif optimal_burden_stat >= 2000:
         defensive_burden_bonus = 0.8  # 对方需要中等ATK下级+可能的辅助才能战破
     elif effective_atk_for_burden >= 1500:
         defensive_burden_bonus = 0.3  # 常见下级可战破，防御负担低
@@ -7052,22 +7227,30 @@ if C.card_type == TRAP:
 
 ### 6.4 MAT 环境修正因子与聚合
 
-**P38新增·I4修复：zero_self_restriction_env_factor（零自肃环境溢价）**
+**P38新增·I4修复/P39-6增强：zero_self_restriction_env_factor（零自肃环境溢价）**
 
-通常怪兽没有效果的特性在对局中是一个环境依赖的变量——在"技能抽取"类环境中它是优势，在正常环境中它是非适用性（中性）。此因子将旧版ICP中的硬编码加分移至对局相性维度，只有在检测到环境条件时才启用：
+通常怪兽没有效果的特性在对局中是一个环境依赖的变量——在"技能抽取"类环境中它是优势，在正常环境中它是非适用性（中性）。此因子将旧版ICP中的硬编码加分移至对局相性维度，只有在检测到环境条件时才启用。
+
+**P39-6修复**：旧版使用绝对阈值（≥2张/≥4张），导致对手有1张无效卡时（如只有1张"无限泡影"）完全不加分——但这1张无效卡面对通常怪兽就是100%的"废牌"。P39-6改用概率期望模型：只要对手有≥1张效果无效化卡就产生防御贡献，贡献量与对手卡组中无效卡的比例成正比。
 
 ```
 zero_self_restriction_env_factor = 0.0
 if C.monster_type == NORMAL:
-    # 评估对手卡组O中效果无效化卡的数量和强度
-    negate_effect_count_in_O = count_cards_with_negate_effect(O)
-    if negate_effect_count_in_O >= 4:
-        # 对手卡组高度依赖效果无效化——通常怪兽的相对优势显著
-        zero_self_restriction_env_factor = 0.6
-    elif negate_effect_count_in_O >= 2:
-        zero_self_restriction_env_factor = 0.3
+    # P39-6：概率期望替代绝对阈值
+    negate_cards_in_O = count_cards_with_negate_effect(O)
+    if negate_cards_in_O >= 1:
+        # 对手每有1张无效卡，对通常怪兽而言就是1张"废牌"
+        # 贡献量 = 无效卡占比 × 期望起手出现数 × 单卡废牌价值
+        negate_ratio = negate_cards_in_O / max(len(O), 1)
+        expected_in_hand = min(1.0, negate_cards_in_O * 5 / max(len(O), 1))  # 起手5张期望遇到
+        # 每张废牌的防御价值约0.15（使对手手牌质量下降的边际贡献）
+        zero_self_restriction_env_factor = expected_in_hand * negate_cards_in_O * 0.15
+        # 上限0.6（对手卡组约1/3都是无效卡时）
+        zero_self_restriction_env_factor = min(0.6, zero_self_restriction_env_factor)
+        # 示例：O=40张，3张无效卡 → expected=0.375, factor=0.375×3×0.15=0.169
+        # 示例：O=40张，6张无效卡（重坑卡组）→ expected=0.75→clamp→0.6, factor=0.6
     else:
-        # 对手几乎不依赖效果无效化——"无效果"是中性属性，无加分
+        # 对手没有任何效果无效化卡——"无效果"是中性属性，无加分
         zero_self_restriction_env_factor = 0.0
 ```
 
