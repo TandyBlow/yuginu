@@ -1,7 +1,10 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P42)**：以灵魂鸟-巫鹤全维度覆盖分析驱动的8项系统性缺口修复——CompoundTrigger"自身召唤·反转+结束阶段"复合模式映射补全（P42-1·§2.4.1·GAP-1）、"不能特殊召唤"前导剥离规则扩展（P42-2·§2.6·GAP-2）、SELF_IN_MONSTER_ZONE TriggerConstraint新增（P42-3·§2.4.2·GAP-3）、SELF_EXCLUDED scope通用排除修饰器（P42-4·§3.1·GAP-4）、Spirit回手物理频率约束自动修正（P42-5·§2.5·GAP-5·Spirit专属）、Spirit机制性回手语境豁免折扣（P42-6·§3.4.1·DIV-2）、低ATK自发离场怪兽VUL wait_strategy反向修正（P42-7·§6.3·DIV-3）、Card对象cannot_be_special_summoned标记位（P42-8·§2.2·§9.4）。
-> 新增导航锚点：§2.4.1 CompoundTrigger自召唤模式（P42-1）、§2.4.2 SELF_IN_MONSTER_ZONE（P42-3）、§3.1 SELF_EXCLUDED修饰器（P42-4）、§2.5 Spirit回手物理频率约束（P42-5）、§3.4.1 Spirit回手语境豁免（P42-6）、§6.3 低ATK wait_strategy反向修正（P42-7）
+> **最新更新 (P42)**：以灵魂鸟-巫鹤全维度覆盖分析驱动 + OCG规则书合规审计驱动的系统性修复——
+> GAP修复 (5项)：CompoundTrigger"自身召唤·反转+结束阶段"复合模式映射补全（§2.4.1）、"不能特殊召唤"前导剥离规则扩展（§2.6）、SELF_IN_MONSTER_ZONE TriggerConstraint新增（§2.4.2）、SELF_EXCLUDED scope通用排除修饰器（§3.1）、Spirit回手物理频率约束自动修正（§2.5·Spirit专属）
+> DIV修复 (2项)：Spirit机制性回手语境豁免折扣（§3.4.1）、低ATK自发离场怪兽VUL wait_strategy反向修正（§6.3）
+> CR修复 (2项·合规审计)：spell_speed白名单系统性错误修正——怪兽诱发效果恢复为SS1默认（§2.3.1·CR-1）、之际timing_word双重惩罚修正→×1.0（§3.3·CR-2）
+> 基础设施 (1项)：Card对象cannot_be_special_summoned标记位（§2.2·§9.4）
 >
 > **上版更新 (P41)**：以灵魂鸟神-彦孔雀全维度覆盖分析驱动的11项系统性缺口修复——效果文本推断is_spirit规则（P41-2·ABILITY scope补全·§2.2）、"选...回到手卡"非取对象BOUNCE判定修复（P41-3·§3.2.1 F）、SELF_RETURN_TO_HAND原子类型负收益建模（P41-4·§3.2.1新增）、仪式ISD双通道解放资源路径（P41-5·墓地除外替代·§4.1.1）、VUL自发离场时间脆弱性（P41-6·§6.3）、"最多N"上下界天花板评分机制（P41-7·§3.2.1 C/F）、RIDER_IGNORE_SUMMON_COND冗余检测（P41-8·§3.2.1）、CompoundTrigger存活概率与VUL联动（P41-9·§2.4.1）、Token→仪式解放闭环SYN/TO建模（P41-10·§5.5）、仪式召唤出场前干扰窗口DB建模（P41-11·§6.1）、能力标签矛盾检测规则扩展（P41-12·§5.6）。
 > 新增导航锚点（P41）：§2.2 效果文本is_spirit推断（P41-2）、§3.2.1 F 非取对象选回判定（P41-3）、§3.2.1 SELF_RETURN_TO_HAND（P41-4）、§4.1.1 仪式双通道解放（P41-5）、§6.3 自发离场脆弱性（P41-6）、§3.2.1 上下界评分（P41-7）、§3.2.1 IGNORE_SUMMON_COND冗余检测（P41-8）、§2.4.1 survival_VUL联动（P41-9）、§5.5 Token仪式闭环（P41-10）、§6.1 仪式出场前干扰（P41-11）、§5.6 能力标签矛盾扩展（P41-12）
@@ -328,53 +331,49 @@ Effect {
      - 判定逻辑：中点分隔"自己·对方"明确表达OR语义（任意玩家均可），后接任意游戏时间窗口（回合/阶段/步骤）→ 该效果天然可在对方回合发动 → spell_speed ≥ 2
      - 此前仅匹配"回合"关键词导致对"主要阶段"/"战斗阶段"等变体漏判，造成 speed_multiplier 从1.3（SS2）错降为1.0（SS1），ICP低估约23%
 
-2. **白名单**（以下触发条件 → 自动 spell_speed=2）：
-   `ON_DESTROYED`, `ON_SENT_TO_GY`, `ON_BANISHED`, `ON_BANISHED_FROM_HAND`, `ON_BANISHED_FROM_GY`, `ON_BANISHED_FROM_HAND_GY`, `ON_BANISHED_FROM_FIELD`, `ON_BANISHED_FROM_DECK`, `ON_TARGETED`, `ON_LEAVE_FIELD`,
-   `ON_DISCARD`, `ON_TRIBUTED`, `ON_USED_AS_MATERIAL`, `ON_RETURNED_TO_HAND`, `ON_RETURNED_TO_DECK`,
-   `ON_DETACHED_AS_XYZ_MATERIAL`, `ON_ATTACHED_AS_XYZ_MATERIAL`,
-   `ON_EQUIPPED`（P29新增·缺口2补充）,
-   `ON_OTHER_CARD_ACTIVATE`, `ON_DRAW`, `ON_DAMAGE_STEP`, `ON_DAMAGE_STEP_START`, `ON_DAMAGE_STEP_CALC`, `ON_DAMAGE_STEP_AFTER`, `ON_DAMAGE_STEP_END`, `ON_BATTLE_DAMAGE`, `ON_ATTACK_DECLARED`,
-   `ON_BATTLE_DESTROYED`, `ON_EFFECT_DESTROYED`, `ON_DESTROYED_BY_OPPONENT_EFFECT`, `ON_DESTROYED_BY_OPPONENT_BATTLE`,
-   `ON_BATTLE_DESTROYED_OPPONENT_MONSTER`
+2. **卡片类型自动推演**（P42修正·CR-1）：
+   根据OCG规则书，怪兽的诱发效果（トリガー効果）**始终是 spell_speed=1**，无论触发事件发生在谁的回合。Spell Speed 2 仅由以下来源赋予：
+   - **卡片类型天然SS2**：速攻魔法（QUICKPLAY）、通常陷阱（NORMAL TRAP）、永续陷阱（CONTINUOUS TRAP）→ 自动 spell_speed=2
+   - **卡片类型天然SS3**：反击陷阱（COUNTER TRAP）→ 自动 spell_speed=3
+   - **文本关键词SS2**：怪兽效果文本含"对方回合也能发动"、"自己·对方回合"、"双方回合"等明确声明→ spell_speed=2（Quick Effect）
+   - **"对方"关键词检测**（§2.3.1 规则P16）：触发条件含"对方"且事件天然发生在对方回合→ spell_speed=2
+   - **ON_SPECIAL_SUMMON_ATTEMPT**：召唤无效窗口效果 → 始终 spell_speed≥2（OCG规则要求）
+   - **ON_OTHER_CARD_ACTIVATE**：对方发动卡/效果时响应（如手坑）→ 需检测文本含"对方"且无"自己回合"限定 → spell_speed=2
 
-   **⚠️ 代破效果（DESTROY_SUBSTITUTE）的 spell_speed 覆盖规则**：若效果文本匹配代破模式（含"作为代替"+"取除"/"送去墓地"等），即使其基础触发条件被白名单推演为 ON_DESTROYED → spell_speed=2，**也必须强制改写为 spell_speed=0**（不进入连锁）。代破是自动适用的永续类效果。此覆盖在 trigger_condition 判定之前完成。
+   > **P42修正说明**：旧版白名单（§2.3.1 规则2）将大量触发条件（ON_DESTROYED, ON_SENT_TO_GY, ON_BANISHED, ON_DAMAGE_STEP等）自动推演为spell_speed=2，理由是"触发事件在双方回合均可发生"。这与OCG规则书**直接矛盾**——怪兽的诱发效果始终是SS1，"触发事件可发生在对方回合"≠"该效果是Quick Effect"。此修正确保怪兽诱发效果不再被系统性高估30%（speed_multiplier从1.3恢复为1.0）。
 
-   **⚠️ ON_DAMAGE_STEP 子类型继承链澄清（P30新增·GAP-2）**：白名单中 `ON_DAMAGE_STEP`、`ON_DAMAGE_STEP_START`、`ON_DAMAGE_STEP_CALC`、`ON_DAMAGE_STEP_AFTER`、`ON_DAMAGE_STEP_END` 均为独立显式条目（各自 spell_speed=2），无需隐式继承。伤害步骤在**双方玩家的回合均存在**——己方攻击（己方回合）和对方攻击（对方回合）都会进入伤害步骤，因此以伤害步骤为触发窗口的效果天然属于"可在对方回合发动"的范畴。此规则确保 ON_DAMAGE_STEP_START 等子类型不会被误判为"仅在己方回合可用"（spell_speed=1）。提取规则补充：若触发文本以"这张卡以外的自己怪兽进行战斗"开头 → 战斗可为主动（己方回合）或被动（对方回合），spell_speed 仍维持白名单值=2（因对方攻击己方怪兽时同样进入伤害步骤）。
+   **⚠️ 代破效果（DESTROY_SUBSTITUTE）的 spell_speed 覆盖规则**：若效果文本匹配代破模式（含"作为代替"+"取除"/"送去墓地"等），**必须强制改写为 spell_speed=0**（不进入连锁）。代破是自动适用的永续类效果。
 
-3. **排除名单**（维持 spell_speed=1）：
+   **⚠️ ON_DAMAGE_STEP 子类型继承链澄清（P42修正）**：伤害步骤中触发的怪兽诱发效果（如"被战斗破坏时发动"）是 spell_speed=1（怪兽诱发效果默认）。伤害步骤可以在双方回合发生，但这只影响 timing_window_multiplier 的取值（取双方回合的OR概率），不影响 spell_speed。若文本明确声明"对方回合也能发动"等Quick Effect关键词→spell_speed=2。若怪兽效果在伤害步骤的触发窗口要求己方怪兽必须为参战方（如"这张卡以外的自己怪兽进行战斗"），则即使对方攻击己方怪兽时也会进入伤害步骤，spell_speed 仍为SS1但可触发——这是事件自身属性，非Quick Effect标识。
+
+3. **排除名单**（以下触发条件天然 spell_speed=1，不适用任何SS2推演）：
    `ON_MAIN_PHASE`, `ON_BATTLE_PHASE`, `ON_END_PHASE`, `ON_STANDBY_PHASE`,
    `IGNITION`, `PASSIVE`, `ON_SUMMON`, `ON_PENDULUM_SUMMON`,
    `ON_SYNCHRO_SUMMON`, `ON_FUSION_SUMMON`, `ON_XYZ_SUMMON`, `ON_LINK_SUMMON`, `ON_RITUAL_SUMMON`,
    `ON_FLIP_SUMMON`, `ON_FLIP`,
    `CONDITIONAL_IGNITION_FROM_*`, `IGNITION_FROM_HAND`, `IGNITION_FROM_PENDULUM_ZONE`
+   > 怪兽效果默认 spell_speed=1。仅当文本含Quick Effect关键词（"对方回合也能发动"等）或卡片为陷阱/速攻魔法时才为SS2/SS3。
 
-3.1 **ON_BATTLE_DESTROYED_OPPONENT_MONSTER 特殊处理**：
-   此触发条件表示"自己战斗破坏对方怪兽"——这是主动触发，仅在己方回合攻击时发生。
-   默认 spell_speed=1（在自己回合主动攻击时触发）。
-   若效果文本含"对方回合也能发动" → spell_speed=2（对方回合也可用于反击破坏）。
-   不适用白名单自动推演（因为这不是被动等待事件，而是玩家主动操作的结果）。
+3.1 **ON_BATTLE_DESTROYED_OPPONENT_MONSTER**：
+   此触发条件表示"自己战斗破坏对方怪兽"——主动触发，仅在己方回合攻击时发生。默认 spell_speed=1。若效果文本含"对方回合也能发动" → spell_speed=2。
 
 4. **ON_SPECIAL_SUMMON / ON_SPECIAL_SUMMON_ATTEMPT**：
    - ON_SPECIAL_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合特召的卡 → spell_speed=2
    - ON_SPECIAL_SUMMON_ATTEMPT: **始终 spell_speed=2**（召唤之际的窗口仅在召唤行为进行中可用，且触发条件含"对方"→天然指定对方回合事件）
 
 4.1 **ON_SYNCHRO_SUMMON / ON_FUSION_SUMMON / ON_XYZ_SUMMON / ON_LINK_SUMMON / ON_RITUAL_SUMMON / ON_PENDULUM_SUMMON（P17修复）**：
-   - ON_SYNCHRO_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合同调召唤的卡（如"紧急同调"）→ spell_speed=2
-   - ON_FUSION_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合融合召唤的卡（如"超融合"）→ spell_speed=2
-   - ON_XYZ_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合超量召唤的卡 → spell_speed=2
-   - ON_LINK_SUMMON: 默认 spell_speed=1，若 D 中存在可在对方回合链接召唤的卡 → spell_speed=2
+   - 默认 spell_speed=1（怪兽诱发效果），若文本含Quick Effect关键词 → spell_speed=2
    - ON_RITUAL_SUMMON: 默认 spell_speed=1（仪式召唤始终在己方回合）
    - ON_PENDULUM_SUMMON: 默认 spell_speed=1（灵摆召唤仅在己方主要阶段）
-   - 均在排除名单中（不适用白名单自动推演），因为这些都是主动操作的结果
-   - **"对方"关键词检测规则**（P16修复）：若触发条件文本中含有"对方"（如"对方特殊召唤之际"、"对方怪兽召唤时"等），且该事件天然发生在对方回合（如召唤、攻击宣言、效果发动等对方主动操作），则**直接推演 spell_speed≥2**，无需检查白名单或 D 数据。判定方式：(1) 提取 condition_text 中是否含"对方"；(2) 判断该触发事件是否由对方主动行为引发；(3) 若是 → spell_speed = 2（或3，若文本含"才能发动"且卡为反击陷阱）
+   - **"对方"关键词检测规则**（P16修复）：若触发条件文本中含有"对方"（如"对方特殊召唤之际"、"对方怪兽召唤时"等），且该事件天然发生在对方回合（如召唤、攻击宣言、效果发动等对方主动操作），则**直接推演 spell_speed≥2**。判定方式：(1) 提取 condition_text 中是否含"对方"；(2) 判断该触发事件是否由对方主动行为引发；(3) 若是 → spell_speed = 2（或3，若文本含"才能发动"且卡为反击陷阱）
 
 | 枚举值 | 中文文本模式 | 说明 |
 |--------|-------------|------|
 | ON_SUMMON | "召唤成功时/场合" | 含通常召唤、反转召唤、特殊召唤 |
 | ON_NORMAL_SUMMON | "通常召唤成功时/场合" | 仅通常召唤（表格中未列全，完整匹配见附录A） |
 | ON_SPECIAL_SUMMON | "特殊召唤成功时/场合" | |
-| ON_PENDULUM_SUMMON | "灵摆召唤成功时/场合" | 灵摆召唤是特殊召唤的子集，但触发概率显著低于普通特召（需凑齐两个刻度+手中有对应等级怪兽）。在 §2.4 触发概率推演中，ON_PENDULUM_SUMMON 的触发概率 = ON_SPECIAL_SUMMON 概率 × 0.35（灵摆召唤的额外门槛）。不适用 spell_speed 白名单自动推演（灵摆召唤仅在己方主要阶段可执行，spell_speed=1） |
-| ON_FLIP_SUMMON | "反转召唤成功时/场合" | 仅主动反转召唤操作时触发（玩家主动操作）。区别于 ON_FLIP（经典反转触发，覆盖反转召唤+被战斗翻开+被效果翻开）。spell_speed=1（反转召唤仅在己方主要阶段可主动执行，不适用白名单自动推演） |
+| ON_PENDULUM_SUMMON | "灵摆召唤成功时/场合" | 灵摆召唤是特殊召唤的子集，但触发概率显著低于普通特召（需凑齐两个刻度+手中有对应等级怪兽）。在 §2.4 触发概率推演中，ON_PENDULUM_SUMMON 的触发概率 = ON_SPECIAL_SUMMON 概率 × 0.35（灵摆召唤的额外门槛）。spell_speed=1（灵摆召唤仅在己方主要阶段可执行） |
+| ON_FLIP_SUMMON | "反转召唤成功时/场合" | 仅主动反转召唤操作时触发（玩家主动操作）。区别于 ON_FLIP（经典反转触发，覆盖反转召唤+被战斗翻开+被效果翻开）。spell_speed=1（反转召唤仅在己方主要阶段可主动执行） |
 | ON_FLIP | "反转[：:]"（文本以"反转："开头） | **经典FLIP触发（P26新增·G2修复）**：卡从里侧变为表侧的任何情形——含反转召唤、被战斗翻开、被效果翻开。这是FLIP效果怪兽的标准格式，比 ON_FLIP_SUMMON（仅反转召唤）的触发范围更广。触发概率 = 反转召唤概率(0.20) OR 被战斗翻开概率(0.30) OR 被效果翻开概率(0.15) = 1-(1-0.20)×(1-0.30)×(1-0.15) ≈ 0.524，保守取 0.42。spell_speed=1（FLIP效果是诱发效果，非诱发即时效果，仅在满足时机时可发动）。**可主动触发修正**：盖放是主动的（玩家选择里侧守备表示通常召唤/盖放），但"翻开"需要等待下回合或对方攻击——不完全可控。可主动触发修正 = ×1.2。**timing_word处理**：FLIP效果的"反转："无"时"或"场合"关键字，应硬编码为 IF 语义（OCG规则中FLIP效果在反转后必然发动，不miss timing），timing_word_multiplier=1.0。**frequency物理限制**：FLIP怪兽一旦表侧表示在场，无法再次反转（除非通过卡的效果再次变为里侧再翻开），这是物理限制而非文本限制。对 is_flip=True 且 frequency_restriction==NO_RESTRICTION 的怪兽，frequency_multiplier 自动修正为 ×1.5（见§3.5） |
 | ON_SYNCHRO_SUMMON | "同调召唤成功时/场合" | **同调召唤作为触发条件**（P17修复）：同调召唤是特殊召唤的子集，但触发窗口比泛用特召窄。同调召唤仅在己方主要阶段可执行（除非有"对方回合同调召唤"类效果），需要场上存在调整怪兽+非调整怪兽（等级合计=目标等级），且不消耗通召权。触发概率 = ON_SPECIAL_SUMMON 概率 × 0.40（同调召唤的额外门槛：需调整+非调整同时在场+等级匹配）。spell_speed=1（默认仅在己方回合触发），若 D 中存在可在对方回合同调召唤的卡（如"紧急同调"）→ spell_speed=2。详见 §3.3 时机窗口乘数表。**自身上场触发 vs 任意触发区分（P18修复）**：若文本明确为"这张卡同调召唤成功时"（自身）而非"怪兽同调召唤成功时"（任意），则 timing_window_multiplier 额外 ×0.65（自身约束使窗口更窄——必须此卡自身被同调召唤，而非任意同调召唤）。区分正则：含"这张卡"+"同调召唤成功"= 自身约束；不含"这张卡"= 泛用触发 |
 | ON_FUSION_SUMMON | "融合召唤成功时/场合" | **融合召唤作为触发条件**（P17修复）：融合召唤需要融合魔法/效果+素材，触发概率 = ON_SPECIAL_SUMMON 概率 × 0.38（融合的额外门槛：需特定魔法/效果+素材在手/场上）。spell_speed=1（默认仅在己方回合触发）。**自身约束区分（P18修复）**：同 ON_SYNCHRO_SUMMON 规则 |
@@ -390,18 +389,18 @@ Effect {
 | ON_DESTROYED_BY_OPPONENT_EFFECT | "被对方的效果破坏时/场合" | 仅对方效果破坏 |
 | ON_DESTROYED_BY_OPPONENT_BATTLE | "被对方战斗破坏时/场合" | 仅对方战斗破坏 |
 | ON_LEFT_FIELD_BY_OPPONENT | "因对方从场上离开时/场合" | 因对方行为离场 |
-| ON_BANISHED | "被除外时/场合" | **P25修复·GAP-5**：新增 sub_type 拆分以区分"从何处除外"的触发约束。默认 spell_speed=2（白名单自动推演）。sub_type 枚举： |
-| ON_BANISHED_FROM_HAND | "从手卡被除外时/场合" | 仅当卡从手卡被除外时触发（如对方发动"墓穴的指名者"、自身作为代破代价从手卡除外等）。spell_speed=2。timing_window_multiplier = 0.22（手卡除外事件较场上除外更罕见）。强制 spell_speed=2 后不适用白名单再推演（已在 ON_BANISHED 层级处理）。提取正则：`从手卡除外的场合` / `从手卡被除外的场合` |
-| ON_BANISHED_FROM_GY | "从墓地除外的场合" | 仅当卡从墓地除外的场合触发。spell_speed=2。timing_window_multiplier = 0.28（墓地除外比手卡除外略常见，因 D.D.乌鸦类手坑在环境中的使用频率）。提取正则：`从墓地除外的场合` / `从墓地·手卡除外的场合`（复合来源详见下一行） |
-| ON_BANISHED_FROM_HAND_GY | "从手卡·墓地除外的场合" | 复合来源除外触发。spell_speed=2。timing_window_multiplier = 0.25（手卡+墓地复合来源，取两者概率加权：0.4×0.22 + 0.6×0.28 = 0.256）。提取正则：`从手卡·墓地除外的场合` / `从手卡·墓地(被)?除外的场合` |
-| ON_BANISHED_FROM_FIELD | "从场上除外的场合" | 仅当卡从场上除外的场合触发。spell_speed=2。timing_window_multiplier = 0.35（场上除外最常见，因"大逮捕"类、墓穴类、除外系去除等）。提取正则：`从场上除外的场合` / `从自己场上除外的场合` |
-| ON_BANISHED_FROM_DECK | "从卡组除外的场合" | 极罕见触发条件（如被"强欲而贪欲之壶"里侧除外）。spell_speed=2。timing_window_multiplier = 0.10（极窄窗口）。提取正则：`从卡组除外的场合` / `从卡组(被)?里侧除外的场合` |
-| ON_BANISHED | "被除外时/场合"（无来源限定） | 默认泛用匹配，覆盖所有除外事件。spell_speed=2。timing_window_multiplier = 0.30（泛用除外触发）。若文本含"从手卡·墓地除外的场合"等来源限定 → 自动匹配更具体的 sub_type；若无来源限定 → 使用泛用 ON_BANISHED。判定优先级：来源限定模式 > 泛用 ON_BANISHED 模式 |
+| ON_BANISHED | "被除外时/场合" | **P25修复·GAP-5·P42修正**：新增 sub_type 拆分以区分"从何处除外"的触发约束。默认 spell_speed=1（怪兽诱发效果）。sub_type 枚举： |
+| ON_BANISHED_FROM_HAND | "从手卡被除外时/场合" | 仅当卡从手卡被除外时触发（如对方发动"墓穴的指名者"、自身作为代破代价从手卡除外等）。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.22（手卡除外事件较场上除外更罕见）。提取正则：`从手卡除外的场合` / `从手卡被除外的场合` |
+| ON_BANISHED_FROM_GY | "从墓地除外的场合" | 仅当卡从墓地除外的场合触发。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.28（墓地除外比手卡除外略常见，因 D.D.乌鸦类手坑在环境中的使用频率）。提取正则：`从墓地除外的场合` / `从墓地·手卡除外的场合`（复合来源详见下一行） |
+| ON_BANISHED_FROM_HAND_GY | "从手卡·墓地除外的场合" | 复合来源除外触发。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.25（手卡+墓地复合来源，取两者概率加权：0.4×0.22 + 0.6×0.28 = 0.256）。提取正则：`从手卡·墓地除外的场合` / `从手卡·墓地(被)?除外的场合` |
+| ON_BANISHED_FROM_FIELD | "从场上除外的场合" | 仅当卡从场上除外的场合触发。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.35（场上除外最常见，因"大逮捕"类、墓穴类、除外系去除等）。提取正则：`从场上除外的场合` / `从自己场上除外的场合` |
+| ON_BANISHED_FROM_DECK | "从卡组除外的场合" | 极罕见触发条件（如被"强欲而贪欲之壶"里侧除外）。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.10（极窄窗口）。提取正则：`从卡组除外的场合` / `从卡组(被)?里侧除外的场合` |
+| ON_BANISHED | "被除外时/场合"（无来源限定） | 默认泛用匹配，覆盖所有除外事件。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.30（泛用除外触发）。若文本含"从手卡·墓地除外的场合"等来源限定 → 自动匹配更具体的 sub_type；若无来源限定 → 使用泛用 ON_BANISHED。判定优先级：来源限定模式 > 泛用 ON_BANISHED 模式 |
 | ON_RETURNED_TO_HAND | "回到手卡时/场合" | |
 | ON_RETURNED_TO_DECK | "回到卡组时/场合" | |
 | ON_TRIBUTED | "被解放时/场合" | |
 | ON_USED_AS_MATERIAL | "作为素材送去墓地时/场合" | 同调/融合/Link 召唤用 |
-| ON_EQUIPPED | "卡被装备时/场合" / "怪兽被装备卡装备的场合"（P29新增·缺口2补充） | **装备事件触发**：场上怪兽被装备卡装备时触发。可在任意玩家的回合发生（对方发动的装备卡、我方在对方回合装备等）。spell_speed 自动推演=2（白名单，参见§2.3.1规则2）。timing_window_multiplier = 0.28（装备事件比破坏/送墓更罕见）。此触发条件用于 TO 匹配——当 D 中有卡能在卡被装备时响应（如被 EQUIP_FROM_FIELD_TO_SELF 或 EQUIP_TRANSFER 装备时触发），产生协同。提取正则：`怪兽被装备卡装备的场合` / `卡被装备的场合` / `这张卡被装备卡装备时/场合` / `这张卡被「XX」装备时/场合`（若含指定卡名→ sub_type=EXACT_CARD_EQUIP，额外 ×0.60 卡名约束折扣） |
+| ON_EQUIPPED | "卡被装备时/场合" / "怪兽被装备卡装备的场合"（P29新增·缺口2补充·P42修正） | **装备事件触发**：场上怪兽被装备卡装备时触发。可在任意玩家的回合发生（对方发动的装备卡、我方在对方回合装备等）。spell_speed=1（怪兽诱发效果）。若文本含"对方回合也能发动"等Quick Effect关键词→ spell_speed=2。timing_window_multiplier = 0.28（装备事件比破坏/送墓更罕见）。此触发条件用于 TO 匹配——当 D 中有卡能在卡被装备时响应（如被 EQUIP_FROM_FIELD_TO_SELF 或 EQUIP_TRANSFER 装备时触发），产生协同。提取正则：`怪兽被装备卡装备的场合` / `卡被装备的场合` / `这张卡被装备卡装备时/场合` / `这张卡被「XX」装备时/场合`（若含指定卡名→ sub_type=EXACT_CARD_EQUIP，额外 ×0.60 卡名约束折扣） |
 | ON_LEAVE_FIELD | "从场上离开时/场合" | 穷举见 9.1 |
 | ON_ACTIVATION | "发动时/场合" | 该效果本身的发动 |
 | ON_OTHER_CARD_ACTIVATE | "对方/自己把卡/效果发动时/场合" | 默认覆盖全部卡/效果类型。若触发文本含"魔法卡"→ 自动设置 sub_type=SPELL_ONLY；含"陷阱卡"→ sub_type=TRAP_ONLY；含"怪兽效果"→ sub_type=MONSTER_EFFECT_ONLY；含"怪兽的效果"→ sub_type=MONSTER_EFFECT_ONLY（日式语序变体）；含"魔法·陷阱卡"→ sub_type=SPELL_TRAP_ONLY；不含上述限定 → sub_type=ALL_CARD_TYPES。sub_type 用于：(1) 窄化 timing_window（见§3.3）：SPELL_ONLY ×0.55，TRAP_ONLY ×0.40，MONSTER_EFFECT_ONLY ×0.85，SPELL_TRAP_ONLY ×0.65，ALL_CARD_TYPES ×1.0；(2) 过滤 TI/TO 匹配（仅匹配对应卡片类型的事件） |
@@ -419,10 +418,10 @@ Effect {
 | ON_DAMAGE_STEP_AFTER | "伤害计算后" | 子阶段④ |
 | ON_DAMAGE_STEP_END | "伤害步骤结束时" | 子阶段⑤ |
 | ON_TARGETED | "被选择为对象时/场合" | **P23修复·子类型拆分**：ON_TARGETED 按取对象来源细分为 ATTACK_TARGET（攻击对象）和 EFFECT_TARGET（效果对象）。文本含"成为攻击·效果的对象时"→ sub_type=BOTH，分别计算 timing_window 后取 max。详见下文 §2.4.0.2 |
-| ON_DAMAGE_STEP_START | "伤害步骤开始时" | **P30澄清·GAP-2补充**：此触发窗口在双方回合均存在（己方攻击→己方回合伤害步骤；对方攻击→对方回合伤害步骤）。spell_speed 已在白名单中明确为 2（§2.3.1 规则2），timing_window_multiplier = 0.25。若触发文本含"这张卡以外的自己怪兽进行战斗"的前导约束 → 此约束仅限参战方必须是己方怪兽，但不限定回合——对方攻击己方其他怪兽时对方回合也进入伤害步骤，因此 spell_speed=2 维持不变。可主动触发修正 ×1.5——玩家通过选择攻击/用其他怪兽主动进入战斗来触发。参见 TriggerConstraint §2.4.2 中的 SELF_MONSTER_IN_BATTLE / EXCLUDES_SELF_AS_PARTICIPANT 建模 |
+| ON_DAMAGE_STEP_START | "伤害步骤开始时" | **P30澄清·GAP-2补充·P42修正**：此触发窗口在双方回合均存在（己方攻击→己方回合伤害步骤；对方攻击→对方回合伤害步骤）。怪兽诱发效果默认 spell_speed=1。若文本含Quick Effect关键词（"对方回合也能发动"等）→ spell_speed=2。timing_window_multiplier = 0.25。若触发文本含"这张卡以外的自己怪兽进行战斗"的前导约束 → 此约束仅限参战方必须是己方怪兽，但不限定回合——对方攻击己方其他怪兽时对方回合也进入伤害步骤。可主动触发修正 ×1.5——玩家通过选择攻击/用其他怪兽主动进入战斗来触发。参见 TriggerConstraint §2.4.2 中的 SELF_MONSTER_IN_BATTLE / EXCLUDES_SELF_AS_PARTICIPANT 建模 |
 | ON_LP_CHANGE | "基本分变化时/场合" | |
 | ON_EFFECT_DAMAGE | "受到效果伤害时/场合" / "对方受到效果伤害时/场合" | **效果伤害触发（GAP-3修复·新增）**：区别于 ON_BATTLE_DAMAGE（仅战斗伤害）和 ON_LP_CHANGE（任意LP变化）。当卡的产出是 LP_DAMAGE 类型（效果伤害）时，可触发 D 中监听"效果伤害"的卡。timing_window_multiplier = 0.35（效果伤害的窗口）。spell_speed：默认 spell_speed=1，若文本含"对方回合也能发动"→ spell_speed=2。正则：`受到(对方)?效果伤害时/场合` / `对方受到(自己的)?效果伤害时/场合` |
-| ON_CHAIN | "连锁X以上" / "连锁卡的效果的发动让...发动时"（P27扩展·GAP-3） | **连锁触发条件**（P27重构·GAP-3修复）：ON_CHAIN 拆分为两个子类型以覆盖丰富的链式触发语义。sub_type 枚举：(1) **CHAIN_LINK_N_PLUS**（数值型，如"连锁3以上"）→ timing_window_multiplier = 1/(X+2)（连锁越长越罕见，"连锁2以上"≈0.35，"连锁3以上"≈0.20，"连锁4以上"≈0.10）；(2) **WHEN_CHAINING_TO_CARD_EFFECT**（描述型·P27新增，如"连锁卡的效果的发动让魔法·陷阱·怪兽的效果发动时"）→ 触发窗口：在对方发动卡/效果时连锁发动，chain link ≥ 2（不能在 chain link 1 发动），总是响应对方（而非己方）。基础窗口 = ON_OTHER_CARD_ACTIVATE 窗口(1.0) × 必须在连锁上的概率(0.65，因为 chain link 1 不能发动) × 响应"对方"的折扣(0.90) ≈ 0.585。提取正则：(1) `连锁(\d+)以上`；(2) `连锁.{0,10}(发动|让.{0,10}发动)` / `连锁.{0,15}(才能发动|的场合)`。spell_speed 自动推演 ≥ 2（响应对方发动，参见 §2.3.1 规则2），但若文本含"对方回合也能发动"关键词则 spell_speed=2（确认） |
+| ON_CHAIN | "连锁X以上" / "连锁卡的效果的发动让...发动时"（P27扩展·GAP-3·P42修正） | **连锁触发条件**（P27重构·GAP-3修复）：ON_CHAIN 拆分为两个子类型以覆盖丰富的链式触发语义。sub_type 枚举：(1) **CHAIN_LINK_N_PLUS**（数值型，如"连锁3以上"）→ timing_window_multiplier = 1/(X+2)（连锁越长越罕见，"连锁2以上"≈0.35，"连锁3以上"≈0.20，"连锁4以上"≈0.10）；(2) **WHEN_CHAINING_TO_CARD_EFFECT**（描述型·P27新增，如"连锁卡的效果的发动让魔法·陷阱·怪兽的效果发动时"）→ 触发窗口：在对方发动卡/效果时连锁发动，chain link ≥ 2（不能在 chain link 1 发动），总是响应对方（而非己方）。基础窗口 = ON_OTHER_CARD_ACTIVATE 窗口(0.40) × 必须在连锁上的概率(0.65，因为 chain link 1 不能发动) × 响应"对方"的折扣(0.90) ≈ 0.234。提取正则：(1) `连锁(\d+)以上`；(2) `连锁.{0,10}(发动|让.{0,10}发动)` / `连锁.{0,15}(才能发动|的场合)`。spell_speed 自动推演 ≥ 2（响应对方发动，且文本含"对方"或"连锁"关键词确认对方回合触发） |
 | PASSIVE | "只要这张卡在场上/墓地存在" / "只要这张卡在怪兽区域存在" | 永续类效果，不触发。若限定为"怪兽区域"（而非泛指"场上"），则效果在卡被移动到魔陷区（如被当作装备卡）后失效。框架默认 PASSIVE 效果域为"场上"，若文本明确写"怪兽区域"→ 在Effect对象中添加 `passive_zone: Enum = MONSTER_ZONE`（枚举: FIELD / MONSTER_ZONE / SPELL_TRAP_ZONE），在 timing 和 vulnerability 中分别评分。"场上"包含怪兽区+魔陷区+场地区；"怪兽区域"仅怪兽区。对大多数卡而言影响微小（仅在被移动到非怪兽区时产生差异），但在精确计分中需保留此区分。\n\n**PASSIVE 效果的前置出场方式条件**（summon_origin_requirement）：部分 PASSIVE 效果带有隐含前提——该怪兽必须通过特定方式出场才适用。如"仪式召唤的这张卡在怪兽区域存在"中"仪式召唤的"条件。框架在 Effect 对象中添加 `summon_origin_requirement` 字段（取值: RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED / LINK_SUMMONED / SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY），默认 ANY 表示无视出场方式。若为非 ANY 值 → 该 PASSIVE 效果的保护/增益价值 ×0.7（出场方式条件折扣），且在 ISD 中该条件增加了实际上场难度。详见 §3.2.1 H3\n\n**triggered_passive 复合模式（P26新增·I1修复）**：当效果结构为"一次性触发 → 持续生效"（如暗眼幻想师的"反转→永续不能攻击"、某些卡"被破坏送入墓地后→只要此卡在墓地存在就适用XX效果"），标记 `triggered_passive = True`：(1) `timing_window_multiplier` 按触发源（如 ON_FLIP×0.42）计算而非 PASSIVE 默认的 ×1.0；(2) `duration_multiplier` 按持续类型（如 WHILE_ON_FIELD×1.0）计算；(3) 两者同时适用。此字段防止将 FLIP→PASSIVE 复合效果误当作纯 PASSIVE（不计触发概率）或纯 ON_FLIP（计触发但不计持续性），漏掉一端的价值。详见 §3.2.1 G1 LOCK 的持续时间 → triggered_passive 联动 |
 | IGNITION | 无触发条件，主要阶段主动发动 | 起动效果 |
 | ON_ANY | 无条件，随时可发动（如手坑的"丢弃发动"） | |
@@ -543,9 +542,8 @@ if C.atk and C.atk >= 2500 and C.monster_type != "LINK":
 **示例（灵魂鸟神-彦孔雀，ATK=3000，VUL≈9.35）**：adjusted_survival = 0.70 × 0.935 + 0.025 ≈ 0.68（接近默认0.70，高VUL+高ATK使存活概率稳定）
 
 **CompoundTrigger 的 spell_speed 推演**：
-- 若 primary_trigger 在触发条件白名单中（见 §2.4 规则2）→ spell_speed = 2
-- 若 primary_trigger 在排除名单中 → spell_speed = 1
-- 对 ON_SENT_TO_GY（白名单）→ spell_speed = 2 → 复合延迟触发效果可在对方回合触发（若primary满足）
+- 怪兽效果默认 spell_speed=1。仅当 text 含Quick Effect关键词（"对方回合也能发动"等）或卡片为陷阱/速攻魔法时→ spell_speed≥2
+- 对 ON_SENT_TO_GY 等被动事件作为 primary_trigger → 怪兽诱发效果 spell_speed=1，若文本含对方关键词→ spell_speed=2
 - 对 ON_SPECIAL_SUMMON（需结合上下文）→ 默认 spell_speed = 1，但若 D 中存在可在对方回合特召的卡 → spell_speed = 2
 
 **时机窗口乘数**：CompoundTrigger 的 timing_window_multiplier（§3.3）取 primary 和 secondary 中更窄的窗口值，再额外 ×0.85（复合约束惩罚）。
@@ -4121,7 +4119,7 @@ if 满足上述检测条件:
 | `source_location_multiplier` | 来源位置乘数（复合来源取概率加权和） | 下方乘数表 |
 | `speed_multiplier` | Spell Speed 乘数（1→1.0, 2→1.3, 3→1.5, 手坑→1.4） | §3.3 |
 | `timing_window_multiplier` | 时机窗口乘数（主要阶段→1.0, 战阶→0.4, 伤害步骤→0.2） | §3.3 |
-| `timing_word_multiplier` | WHEN→0.85, IF→1.0, AT_THE_MOMENT_OF→0.65（"之际"窗口比"时"更窄，约70%的"时"概率×约0.92="之际"独有窄窗修正=0.65）（不适用于遗言和CONDITIONAL/PASSIVE类型） | §3.3 |
+| `timing_word_multiplier` | WHEN→0.85, IF→1.0, AT_THE_MOMENT_OF→1.0（"之际"效果不会错过时点，在事件发生时必然可发动，窗口窄度已由 timing_window_multiplier 单独建模，不重复惩罚）（不适用于遗言和CONDITIONAL/PASSIVE类型） | §3.3 |
 | `frequency_multiplier` | NO_RESTRICTION→2.0, HARD_OPT→1.0, ONE_TIME_USE→1.0 | §3.5 |
 | `protection_score` | 参数化抗性分 ×0.1（base × source_filter × duration × scope） | §3.2.1 H |
 | `floating_score` | 遗言分 ×0.1（产出价值 × 被动折扣0.75~0.85 × 触发概率 × 时机 × 循环溢价） | §3.2.1 I |
@@ -8474,8 +8472,8 @@ def score_card(C, deck_D, opponent_deck_O=None):
 
 # === 触发条件 ===
 # "之际" (AT_THE_MOMENT_OF) 窗口判定
-中文: (之际)(?!.*场合)(?!.*时) → timing_word = AT_THE_MOMENT_OF, timing_word_multiplier = 0.65
-#   "之际"窗口比"时"更窄，在OCG规则中需在事件发生的同时发动
+# P42修正·CR-2："之际"效果不会错过时点，timing_word_multiplier = 1.0（窗口窄度已由timing_window单独建模）
+中文: (之际)(?!.*场合)(?!.*时) → timing_word = AT_THE_MOMENT_OF, timing_word_multiplier = 1.0
 #   示例："对方只把怪兽1只特殊召唤之际" → AT_THE_MOMENT_OF + ON_SPECIAL_SUMMON_ATTEMPT
 # "时" vs "场合" 判定
 中文: 场合 → timing_word = IF
