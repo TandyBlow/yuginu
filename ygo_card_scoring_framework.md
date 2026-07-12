@@ -1,9 +1,49 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P44)**：以八云断巳剑全维度覆盖分析驱动的系统性修复——
-> GAP修复 (6项)：GY_HAS_ARCHETYPE_CARDTYPE TriggerConstraint新增——墓地特定字段+卡片类型的发动条件约束（§2.4.2·GAP-1）、COST_EXACT_NAME费用精确卡名约束新增（§3.2.2·GAP-2）、费用多目标AND语义（"各"）建模补全（§3.2.2·GAP-2）、BANISH opponent_self_select_discount对方自选减值模型（§3.2.1 F·GAP-3A）、大规模去除边际递减模型removal_diminishing_factor（§3.2.1 F·GAP-3B）、named_references提取范围显式确认含cost_text（§2.2·GAP-4）、跨卡前提依赖检测cross_card_prerequisite_check（§4.3·GAP-5）
-> DIV修复 (5项)：COND扣分墓地条件精度提升（§4.3·DIV-1）、COST_TRIBUTE筛选修正补全EXACT_NAME（§3.2.2·DIV-2）、BANISH 8×2.5线性高估→边际递减修正（§3.2.1 F·DIV-3）、opponent_self_select对quality_multiplier的影响建模（§3.3·DIV-4）、ON_ACTIVATION_CONDITIONAL条件联动折扣扩展至魔陷（§4.3·DIV-5）
-> 新增导航锚点（P44）：§2.4.2 GY_HAS_ARCHETYPE_CARDTYPE（P44-GAP-1）、§3.2.2 COST_EXACT_NAME筛选（P44-GAP-2/DIV-2）、§3.2.2 多目标AND费用（P44-GAP-2）、§3.2.1 F opponent_self_select_discount（P44-GAP-3A）、§3.2.1 F removal_diminishing_factor（P44-GAP-3B/DIV-3）、§3.1 source_locations多区域对手优化策略（P44-GAP-3C）、§2.2 named_references费用文本提取确认（P44-GAP-4）、§4.3 跨卡前提依赖检测（P44-GAP-5）、§4.3 GY_HAS_ARCHETYPE_CARDTYPE扣分条目（P44-DIV-1）、§3.3 opponent_self_select_quality_discount（P44-DIV-4）、§4.3 ON_ACTIVATION_CONDITIONAL联动折扣（P44-DIV-5）
+> **最新更新 (P45)**：系统性全维度修复——基于全卡池审计+深度分层抽样+巳剑之勾玉卡片验证的39项综合修复轮：
+> 
+> **🔴 高优先级GAP修复 (10项)**：
+> ①RITUAL_SUMMON独立原子类型（§3.2.1 E4·base=1.8~2.0，~180卡，80%估值偏差修复）
+> ②●bullet子项CHOOSE_ONE解析规则（§2.6规则9·~400+卡，防止双倍计值）
+> ③ON_DESTROYED/ON_SENT_TO_GY owner细分（§2.4.0.3·~200卡，对方/己方语义区分）
+> ④二重怪兽双态建模（§3.2.1 X2 Gemini·~80卡，ISD/ICP/VUL双态切换）
+> ⑤同盟怪兽装备双重身份（§3.2.1 H4 Union·~88卡，装备态留场/代破）
+> ⑥陷阱怪兽双重卡片类型（§2.2 card_type扩展·~50卡，陷阱+怪兽双身份）
+> ⑦NEGATE发动位置区分（§3.2.1 G negate_source_location·~100卡，手卡/场上/墓地不同窗口）
+> ⑧可变数量费用期望值估算（§3.2.2 COST_TRIBUTE_VARIABLE·~150卡）
+> ⑨软费用机制→SYN迁移（§3.2.2·§5.2 cost_synergy_bonus·~500卡，消除双重计数）
+> ⑩CHOOSE_ONE各选项可用概率建模（§3.3 P(option_usable)·~400卡）
+> 
+> **🟡 中优先级GAP修复 (10项)**：
+> ⑪ANTI_CHAIN反制免疫原子类型（§3.2.1 Y·~15卡，base=3.0~4.0）
+> ⑫TRIBUTE_IMMUNE保护子类型（§3.2.1 H·~20卡，解放免疫base=1.5）
+> ⑬"才能发动。选"非取对象判定扩展（§3.2.1 F·~30卡）
+> ⑭"那之后，可以"可选后续拆分（§2.6规则5a扩展·~50卡）
+> ⑮超量叠放召唤替代ISD路径（§4.1.2 XYZ_CHANGE_PATH·~40卡）
+> ⑯Toon怪兽ISD/OBB机制（§4.1.1 Toon·~40卡）
+> ⑰cost/effect边界无"才能发动"歧义（§2.6规则10·~30卡）
+> ⑱指示物驱动动态ATK/DEF估算（§3.2.1 K3 CounterATK·~150卡）
+> ⑲SEARCH_ACC卡片类型scope精确匹配（§4.2 CARD_TYPE_filter·~500卡）
+> ⑳仪式素材来源受限ISD修正（§4.1.1 ritual_source_restriction·~100卡）
+> 
+> **🟢 精细化修复 (6项)**：
+> ㉑is_targeting在bullet子项上的附着粒度（§3.2.1 F·§3.3）
+> ㉒模态灵活性溢价flexibility_bonus（§3.3 CHOOSE_ONE_flex·+0.3~0.5）
+> ㉓对方回合惊喜/干扰溢价opponent_turn_surprise（§3.3·§6.1 DB·×1.10~1.15）
+> ㉔双方主要阶段timing_window精细化（§3.3·§2.4 双方MP窗口）
+> ㉕频率限制聚合min规则澄清（§2.5·HARD_OPT+ONE_TIME_USE取min）
+> ㉖PASSIVE区域失效场景补充（§2.4 PASSIVE·DIV-5）
+> 
+> **新增导航锚点（P45）**：
+> §3.2.1 E4 RITUAL_SUMMON（P45-GAP-RITUAL）、§2.6规则9 ●bullet CHOOSE_ONE解析（P45-GAP-BULLET）、
+> §2.4.0.3 ON_DESTROYED owner细分（P45-GAP-OWNER）、§3.2.1 X2 Gemini双态（P45-GAP-GEMINI）、
+> §3.2.1 H4 Union装备态（P45-GAP-UNION）、§2.2 TrapMonster双重类型（P45-GAP-TRAPMON）、
+> §3.2.1 G negate_source_location（P45-GAP-NEGLOC）、§3.2.2 COST_TRIBUTE_VARIABLE（P45-GAP-VARCOST）、
+> §3.2.2 cost_synergy_migration（P45-DIV-SOFTCOST）、§3.3 P(option_usable)（P45-GAP-CHOOSE）、
+> §3.2.1 Y ANTI_CHAIN（P45-GAP-ANTICHAIN）、§3.2.1 H TRIBUTE_IMMUNE（P45-GAP-TRIBUTEIMM）、
+> §4.1.2 XYZ_CHANGE_PATH（P45-GAP-XYZCHANGE）、§4.1.1 Toon/ritual_source（P45-GAP-TOON/RITUALSRC）、
+> §3.2.1 K3 CounterATK（P45-GAP-COUNTERATK）、§4.2 SEARCH_ACC card_type_filter（P45-GAP-SEARCHCARD）、
+> §3.3 CHOOSE_ONE flex_bonus（P45-DIV-FLEX）、§3.3 opponent_turn_surprise（P45-GAP-SURPRISE）、§2.5 freq_agg_min（P45-DIV-FREQ）
 >
 > **上版更新 (P43)**：以灵魂鸟-巫鹤二次覆盖验证驱动的闭环修复——
 > GAP修复 (2项)：TRIGGER_SOURCE_SCOPE触发源约束类型新增——按触发源怪兽的能力标签/种族/属性过滤触发事件（§2.4.2·GAP-1）、Spirit怪兽ISD循环出场成本折扣×0.80（§4.1.1·GAP-2）
@@ -250,6 +290,17 @@ Card {
         # SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY_SUMMONED
     cannot_be_special_summoned: bool  # P42新增：是否含有"这张卡不能特殊召唤"限制声明（从效果文本前导剥离提取，见§2.6规则2扩展）
     cannot_be_normal_summoned: bool   # 是否含有"这张卡不能通常召唤"限制声明（从效果文本前导剥离提取）
+    # === P45新增·特殊怪兽类型状态追踪 ===
+    is_gemini: bool                   # 是否二重怪兽（type bitmask 0x80）
+    gemini_state: Enum | None         # 二重怪兽当前状态：NORMAL_STATE（视为通常怪兽）/ EFFECT_STATE（再度召唤后获得效果）
+                                      # 框架默认所有二重怪兽为 NORMAL_STATE，再度召唤是额外出场路径（见§4.1.1 ISD Gemini双路径）
+    is_union: bool                    # 是否同盟怪兽（type bitmask 0x10）
+    union_equipped_to: str | None     # 同盟怪兽当前装备目标卡名（None=未装备/在怪兽区）
+    is_toon: bool                     # 是否卡通怪兽（type bitmask 0x2000）
+    is_trap_monster: bool             # P45新增：是否为陷阱怪兽（既是陷阱卡也是怪兽卡）。从效果文本检测"发动后变成怪兽卡"模式自动推断
+    trap_monster_atk: int | None      # 陷阱怪兽形态的ATK（从文本提取）
+    trap_monster_def: int | None      # 陷阱怪兽形态的DEF
+    trap_monster_level: int | None    # 陷阱怪兽形态的等级
 }
 ```
 
@@ -409,6 +460,46 @@ Effect {
 | ON_BANISHED_FROM_FIELD | "从场上除外的场合" | 仅当卡从场上除外的场合触发。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.35（场上除外最常见，因"大逮捕"类、墓穴类、除外系去除等）。提取正则：`从场上除外的场合` / `从自己场上除外的场合` |
 | ON_BANISHED_FROM_DECK | "从卡组除外的场合" | 极罕见触发条件（如被"强欲而贪欲之壶"里侧除外）。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.10（极窄窗口）。提取正则：`从卡组除外的场合` / `从卡组(被)?里侧除外的场合` |
 | ON_BANISHED | "被除外时/场合"（无来源限定） | 默认泛用匹配，覆盖所有除外事件。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.30（泛用除外触发）。若文本含"从手卡·墓地除外的场合"等来源限定 → 自动匹配更具体的 sub_type；若无来源限定 → 使用泛用 ON_BANISHED。判定优先级：来源限定模式 > 泛用 ON_BANISHED 模式 |
+
+### 2.4.0.3 ON_DESTROYED / ON_SENT_TO_GY / ON_BANISHED owner 细分（P45新增·GAP-7修复）
+
+**盲区描述**：当前 ON_DESTROYED / ON_SENT_TO_GY / ON_BANISHED 不考虑破坏/送墓/除外的来源所有者（对方vs己方）。大量卡片需要区分"被对方破坏"（提供补偿）和"被己方破坏"（通常无补偿或触发自毁链）。
+
+**owner 子类型枚举**：
+
+| 枚举值 | 中文文本模式 | timing_window_multiplier | 说明 |
+|--------|-------------|------------------------|------|
+| ON_DESTROYED_BY_OPPONENT | "被对方破坏时/场合" / "被对方的效果破坏时/场合" | 0.30 | 仅被对方破坏时触发（对方需主动使用去除/战破）。spell_speed=1（怪兽诱发效果），若文本含Quick Effect关键词→spell_speed=2 |
+| ON_DESTROYED_BY_OWN | "被自己的效果破坏时/场合" | 0.40 | 仅被己方效果破坏时触发（自毁链/代破触发）。可主动触发修正×1.5（玩家主动选择破坏） |
+| ON_DESTROYED_BY_OPPONENT_BATTLE | "被对方战斗破坏时/场合" | 0.35 | 仅被对方怪兽战破时触发。区别于 ON_BATTLE_DESTROYED（不限对方/己方） |
+| ON_DESTROYED_BY_OPPONENT_EFFECT | "被对方的效果破坏时/场合" | 0.25 | 仅被对方效果破坏时触发 |
+| ON_SENT_TO_GY_BY_OPPONENT | "被对方送去墓地时/场合" / "因对方的效果送去墓地时/场合" | 0.28 | 仅被对方送墓时触发 |
+| ON_SENT_TO_GY_BY_OWN | "被自己的效果送去墓地时/场合" | 0.35 | 仅被己方效果送墓时触发 |
+| ON_BANISHED_BY_OPPONENT | "被对方除外时/场合" | 0.22 | 仅被对方除外时触发 |
+| ON_LEFT_FIELD_BY_OPPONENT | "因对方从场上离开时/场合" | 0.30 | 含破坏/除外/弹回/解放等所有因对方导致的离场方式 |
+
+**OR复合触发检测**：当文本为"被对方怪兽的攻击或者对方的效果破坏送去墓地的场合"时，检测到OR模态：
+1. 触发条件为 ON_DESTROYED_BY_OPPONENT（合并ON_DESTROYED_BY_OPPONENT_BATTLE + ON_DESTROYED_BY_OPPONENT_EFFECT）
+2. timing_window = 1-(1-0.35)×(1-0.25) = 0.513（两个owner子类型取OR概率）
+3. 送墓是破坏后的必然结果（AND关系），不额外乘窗口折扣
+
+**提取正则**：
+```python
+# ON_DESTROYED owner检测
+(?:被|因)对方(?:怪兽的攻击|的效果)(?:破坏) → ON_DESTROYED_BY_OPPONENT
+(?:被|因)对方(?:的效果)(?:破坏) → ON_DESTROYED_BY_OPPONENT_EFFECT
+(?:被|因)对方(?:怪兽)(?:战斗破坏) → ON_DESTROYED_BY_OPPONENT_BATTLE
+(?:被|因)(?:自己|己方)(?:的效果)(?:破坏) → ON_DESTROYED_BY_OWN
+# ON_SENT_TO_GY owner检测
+(?:被|因)对方.{0,10}(?:送去墓地|送入墓地) → ON_SENT_TO_GY_BY_OPPONENT
+(?:被|因)(?:自己|己方).{0,10}(?:送去墓地|送入墓地) → ON_SENT_TO_GY_BY_OWN
+# ON_BANISHED owner检测
+(?:被|因)对方.{0,10}(?:除外) → ON_BANISHED_BY_OPPONENT
+# ON_LEFT_FIELD_BY_OPPONENT检测
+因对方从场上离开 → ON_LEFT_FIELD_BY_OPPONENT
+```
+
+**判定优先级**：owner细分模式 > 泛用模式。先检测owner限定词，若匹配→使用细分枚举；若无owner限定→回退到泛用ON_DESTROYED/ON_SENT_TO_GY/ON_BANISHED。
 | ON_RETURNED_TO_HAND | "回到手卡时/场合" | |
 | ON_RETURNED_TO_DECK | "回到卡组时/场合" | |
 | ON_TRIBUTED | "被解放时/场合" | |
@@ -436,6 +527,12 @@ Effect {
 | ON_EFFECT_DAMAGE | "受到效果伤害时/场合" / "对方受到效果伤害时/场合" | **效果伤害触发（GAP-3修复·新增）**：区别于 ON_BATTLE_DAMAGE（仅战斗伤害）和 ON_LP_CHANGE（任意LP变化）。当卡的产出是 LP_DAMAGE 类型（效果伤害）时，可触发 D 中监听"效果伤害"的卡。timing_window_multiplier = 0.35（效果伤害的窗口）。spell_speed：默认 spell_speed=1，若文本含"对方回合也能发动"→ spell_speed=2。正则：`受到(对方)?效果伤害时/场合` / `对方受到(自己的)?效果伤害时/场合` |
 | ON_CHAIN | "连锁X以上" / "连锁卡的效果的发动让...发动时"（P27扩展·GAP-3·P42修正） | **连锁触发条件**（P27重构·GAP-3修复）：ON_CHAIN 拆分为两个子类型以覆盖丰富的链式触发语义。sub_type 枚举：(1) **CHAIN_LINK_N_PLUS**（数值型，如"连锁3以上"）→ timing_window_multiplier = 1/(X+2)（连锁越长越罕见，"连锁2以上"≈0.35，"连锁3以上"≈0.20，"连锁4以上"≈0.10）；(2) **WHEN_CHAINING_TO_CARD_EFFECT**（描述型·P27新增，如"连锁卡的效果的发动让魔法·陷阱·怪兽的效果发动时"）→ 触发窗口：在对方发动卡/效果时连锁发动，chain link ≥ 2（不能在 chain link 1 发动），总是响应对方（而非己方）。基础窗口 = ON_OTHER_CARD_ACTIVATE 窗口(0.40) × 必须在连锁上的概率(0.65，因为 chain link 1 不能发动) × 响应"对方"的折扣(0.90) ≈ 0.234。提取正则：(1) `连锁(\d+)以上`；(2) `连锁.{0,10}(发动|让.{0,10}发动)` / `连锁.{0,15}(才能发动|的场合)`。spell_speed 自动推演 ≥ 2（响应对方发动，且文本含"对方"或"连锁"关键词确认对方回合触发） |
 | PASSIVE | "只要这张卡在场上/墓地存在" / "只要这张卡在怪兽区域存在" | 永续类效果，不触发。若限定为"怪兽区域"（而非泛指"场上"），则效果在卡被移动到魔陷区（如被当作装备卡）后失效。框架默认 PASSIVE 效果域为"场上"，若文本明确写"怪兽区域"→ 在Effect对象中添加 `passive_zone: Enum = MONSTER_ZONE`（枚举: FIELD / MONSTER_ZONE / SPELL_TRAP_ZONE），在 timing 和 vulnerability 中分别评分。"场上"包含怪兽区+魔陷区+场地区；"怪兽区域"仅怪兽区。对大多数卡而言影响微小（仅在被移动到非怪兽区时产生差异），但在精确计分中需保留此区分。\n\n**PASSIVE 效果的前置出场方式条件**（summon_origin_requirement）：部分 PASSIVE 效果带有隐含前提——该怪兽必须通过特定方式出场才适用。如"仪式召唤的这张卡在怪兽区域存在"中"仪式召唤的"条件。框架在 Effect 对象中添加 `summon_origin_requirement` 字段（取值: RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED / LINK_SUMMONED / SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY），默认 ANY 表示无视出场方式。若为非 ANY 值 → 该 PASSIVE 效果的保护/增益价值 ×0.7（出场方式条件折扣），且在 ISD 中该条件增加了实际上场难度。详见 §3.2.1 H3\n\n**triggered_passive 复合模式（P26新增·I1修复）**：当效果结构为"一次性触发 → 持续生效"（如暗眼幻想师的"反转→永续不能攻击"、某些卡"被破坏送入墓地后→只要此卡在墓地存在就适用XX效果"），标记 `triggered_passive = True`：(1) `timing_window_multiplier` 按触发源（如 ON_FLIP×0.42）计算而非 PASSIVE 默认的 ×1.0；(2) `duration_multiplier` 按持续类型（如 WHILE_ON_FIELD×1.0）计算；(3) 两者同时适用。此字段防止将 FLIP→PASSIVE 复合效果误当作纯 PASSIVE（不计触发概率）或纯 ON_FLIP（计触发但不计持续性），漏掉一端的价值。详见 §3.2.1 G1 LOCK 的持续时间 → triggered_passive 联动 |
+
+**P45新增·PASSIVE区域失效场景补充（DIV-5修复）**：
+永续效果在"卡存在于指定区域时持续适用"。当怪兽被移动到非怪兽区（如被当作装备卡移到魔陷区、控制权变更等）时，永续效果失效。框架新增以下场景建模：
+1. 怪兽被"当作装备卡"装备时→ passive_zone从MONSTER_ZONE变为SPELL_TRAP_ZONE→PASSIVE效果×0（失效）。除非效果文本声明"装备状态下也适用"（如某些同盟怪兽的装备态效果）。
+2. 控制权转移后→ 若PASSIVE文本含"自己场上"→对方获得控制权后C在对方场上，"自己"的参照从原持有者变为新控制者→需重新判定PASSIVE作用域。
+3. 灵摆怪兽在灵摆区（魔陷区）→被动passive_zone=SPELL_TRAP_ZONE，PENDULUM_SCALE_PASSIVE在此区域生效但怪兽态PASSIVE不生效。
 | IGNITION | 无触发条件，主要阶段主动发动 | 起动效果 |
 | ON_ANY | 无条件，随时可发动（如手坑的"丢弃发动"） | |
 | ON_ACTIVATION_CONDITIONAL | "自己/对方场上有[条件]的场合才能发动" | 魔法/陷阱卡带场上条件才能发动（非怪兽自身存在区域的条件） |
@@ -850,6 +947,17 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 | OPT_OPPONENT_TURN | "对方回合1次" | |
 | **RESOURCE_BOUNDED** | 无频率文本，但效果受隐式资源约束。可用次数 = floor(可用资源量/每次消耗量)。默认 max_uses = 2（超量怪兽代破/取除素材的典型值）。频率乘数 = 1.0 + 0.3×(max_uses - 1)，上限 ×2.0。**P30扩展·GAP-6**：自检范围从"仅代破效果"扩展至**任意消耗有限资源池的效果**——凡 effect 的 cost 或 atoms 中包含：(1) COST_DETACH_XYZ_MATERIAL / COST_DETACH_XYZ_MATERIAL_MULTI（取除超量素材）；(2) 消耗指示物类（"把X个指示物取除"）；(3) 消耗自身 ATK/素材值（"这张卡的攻击力每下降X", 且ATK为有限初始值），且 effect_text 中无任何频率限制声明，则自动标记为 RESOURCE_BOUNDED。max_uses = floor(资源池初始量 / 每次消耗量)。对超量素材：初始量 = Card 出场素材期望数（默认2），每次消耗=1（或 N_estimated），max_uses = 初始量 / 每次消耗。对指示物：需从 effect_text 提取指示物名称和初始放置量，若无法提取初始量 → 默认 max_uses = 2。提取优先级：代破 > 超量素材取除 > 指示物消耗。此扩展修复了效果③（"任意数量取除"无频率文本但受素材约束）被错误归入 NO_RESTRICTION(×2.0) 的高估问题 | 资源约束下的有限复用
 
+**P45新增·频率限制聚合规则（DIV-2修复）**：
+
+当一张卡同时满足多个频率限制条件时（如速攻魔法同时有 HARD_OPT_CARDNAME_VARIANT_LAUNCH 和 ONE_TIME_USE），取所有限制的**最小值**（最严格者），而非相乘：
+```
+frequency_multiplier = min(f1, f2, ..., fn)
+# 例：HARD_OPT=1.0 且 ONE_TIME_USE=1.0 → min(1.0, 1.0) = 1.0（无冲突）
+# 例：NO_RESTRICTION=2.0 且 ONE_TIME_USE=1.0 → min(2.0, 1.0) = 1.0（天然一次性覆盖）
+# 例：HARD_OPT=1.0 且 RESOURCE_BOUNDED=1.3 → min(1.0, 1.3) = 1.0（HARD_OPT更严格）
+```
+此规则防止频率限制的乘法累积导致错误折扣（如未来若ONE_TIME_USE改为×0.9，min规则可保证正确行为）。
+
 **ONE_TIME_USE 自动判定规则**：
 以下卡片类型天然为一次性使用（发动后送入墓地，不经回收无法再次使用）：
 - 魔法卡：spell_type ∈ {NORMAL, QUICKPLAY, RITUAL} → 自动标记为 ONE_TIME_USE
@@ -1207,6 +1315,44 @@ patterns = {
    - ●4张(SEARCH_EXACT_NAME·自指)：P(≥4)=0.25 → 1.5 × 1.3(自指溢价) × 0.25 = 0.488
    - 条件分支ICP = 0.15 + 1.55 + 1.25 + 0.488 = 3.438
    - 对比旧版全加(6.65) → 修复后降低 48%，符合实际对局中不总达到4张的现实
+
+9. **●bullet 子项 CHOOSE_ONE 解析（P45新增·GAP-1修复）**：
+   当效果文本包含 ● 子项符号且 Effect 的 frequency_restriction 为 CHOOSE_ONE_PER_TURN 时（非条件分支模式，即●前无"的场合"等条件词），每个 ● 子项被视为一个独立的**子Effect**，关系为`CHOOSE_ONE`（多选一，取max而非求和）。
+
+   **解析步骤**：
+   a. 检测 Effect 的 frequency_restriction 是否为 CHOOSE_ONE_PER_TURN 或文本含"从以下效果选择1个发动"
+   b. 按 ● 符号分割为子段（兼容 `●` 和 `*` 等表示形式）
+   c. 每段独立提取 cost_text（"才能发动"前的部分）和 effect_text
+   d. 每段独立进行原子效果提取（§3.1）和费用原子提取（§3.2.2）
+   e. 各子项的 is_targeting / is_mandatory / scope 等标志位**独立**附着（§3.3 DIV-3修复）
+   f. 标记子项关系为 CHOOSE_ONE，在 ICP 聚合中取 max(各子项ICP) 而非求和（防止double-counting）
+
+   **与条件分支●子项（规则7）的关键区别**：
+   | 维度 | 条件分支●（规则7） | CHOOSE_ONE●（P45新增·规则9） |
+   |------|-------------------|---------------------------|
+   | 关系 | 累加（各阈值均可能触发） | 多选一（每次发动选1个执行） |
+   | ICP聚合 | Σ(group_icp × P(threshold_met)) | max(各子项ICP) |
+   | 判定关键词 | "●N张以上：" | "从以下效果选择1个发动" |
+   | 示例 | 摇晃的目光 | 巳剑之勾玉、三战之才 |
+
+   **CHOOSE_ONE子项的ICP聚合**：
+   ```
+   # 对巳剑之勾玉：
+   # bullet1 ICP = DESTROY(2.0) × quality × timing × freq - COST_TRIBUTE(-2.0→软费用修正后-1.0)
+   # bullet2 ICP = RITUAL_SUMMON(1.8) × quality × timing × freq - COST_TRIBUTE_VARIABLE(-4.0)
+   # 最终Effect ICP = max(bullet1_ICP, bullet2_ICP) + flexibility_bonus(见§3.3)
+   # 若误用求和 → bullet1+bulllet2 = 严重高估
+   ```
+
+10. **"那之后，可以"可选后续拆分（P45扩展·GAP-11修复）**：
+   当效果文本含"那之后，可以"时，后段是**可选后续**（非必发）。ICP计分时后段原子的价值 ×0.5（可选性折扣——玩家在50%场景中会选择执行此后续）。同时，若后段文本含"可以" → is_mandatory=False（选发）。
+    正则：`那之后，可以(.+?)(?:。|$)` → 拆分前段（is_mandatory=继承原值）和后段（is_mandatory=False, value×0.5）。
+
+11. **cost/effect 边界无"才能发动"歧义处理（P45新增·GAP-18修复）**：
+   当效果文本省略"才能发动"时（如某些必发效果或不标准格式），cost/effect 边界模糊。处理规则：
+   - 若文本含"丢弃N张手卡，那之后..."且无"才能发动" → "丢弃"是effect的一部分，不计为cost
+   - 若文本含"丢弃N张手卡才能发动" → "丢弃"是cost，计入COST_DISCARD
+   - 判定流程：先检测"才能发动"定位cost/effect边界 → 若无"才能发动" → 整段视为effect；若有"丢弃"+"那之后/再"+"可以"→检测"可以"前的"才能发动"→若无→整段effect
 
 8. **条件性效果获得（ConditionalEffectGrant）解析（P35新增·GAP-CRITICAL修复）**：
    当效果文本包含"这张卡有「XX」在作为超量素材的场合，得到以下效果"或类似模式时，该效果并非无条件存在——必须先满足素材条件（特定卡名作为素材持续附着在此卡下），效果才被"解锁"。解析为 ConditionalEffectGrant 结构：
@@ -2008,6 +2154,45 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 
 ---
 
+**E4. RITUAL_SUMMON（仪式召唤·P45新增·GAP-2/DIV-1修复）**
+
+判定边界：效果文本含"仪式召唤"。仪式召唤是一次**正规召唤手续**——怪兽被视为"正规出场"，之后可从墓地/除外区再次特殊召唤。此机制价值显著高于普通 SS_FROM_HAND（非正规出场）。
+
+**基准价值（base_value）**：
+
+| 子类型 | 价值 | 说明 |
+|--------|------|------|
+| SS_RITUAL_FROM_HAND | 1.8 | 从手卡仪式召唤。介于 SS_FROM_HAND(1.0) 和 SS_FROM_DECK(2.5) 之间——正规出场赋予可循环性（离场后可苏生），但不消耗卡组资源。仪式怪兽Lv8的出场通常需消耗场上2只Lv4下级（等价于-2 card advantage），仪式魔法本身提供+1场面（仪式怪兽出场），净CA≈-1 |
+| SS_RITUAL_FROM_HAND_NO_SPELL | 2.0 | 从手卡仪式召唤且无需发动仪式魔法卡（如自身效果直接仪式召唤）。如巳剑之勾玉bullet2——自己充当仪式魔法，跳过"需要特定仪式魔法在场/在手"的限制。额外溢价+0.2（绕过仪式魔法的卡位成本和检索约束） |
+| SS_RITUAL_FROM_DECK | 2.2 | 从卡组仪式召唤（如"仪式之准备"类效果）。价值接近 SS_FROM_DECK(2.5)——从卡组直接拉怪+正规出场 |
+
+**source_location_multiplier**：
+- SS_RITUAL_FROM_HAND → HAND=0.8
+- SS_RITUAL_FROM_HAND_NO_SPELL → HAND × 1.10 = 0.88（绕过仪式魔法限制的额外便利性）
+- SS_RITUAL_FROM_DECK → DECK=1.6
+
+**仪式素材来源限制修正（P45新增·DIV-4修复）**：
+当仪式召唤的素材来源被限定为"仅场上"（而非标准"手卡·场上"）时，ISD额外×0.85（需场上先有怪 vs 手卡+场上双来源的标准仪式路径）。此修正在 ISD 计算中应用（见§4.1.1 ritual_source_restriction），而非在ICP的base_value中——素材来源限制影响的是"出场难度"而非"出场后的价值"。
+
+**质量乘数（quality_multiplier）**：
+使用 scope 体系——若仪式召唤限定特定字段/卡片类型（如"「巳剑」仪式怪兽"），则 scope=[ARCHETYPE="巳剑", MONSTER_CARD_TYPE="仪式"]。quality = ARCHETYPE(0.65) × MONSTER_CARD_TYPE(0.75) × AND_compact_penalty(0.95) = 0.463。
+
+**提取优先级**：
+- 先检测文本是否含"仪式召唤"且不含"无视召唤条件" → RITUAL_SUMMON
+- 若含"仪式召唤"+"从手卡"且该卡自身是速攻魔法/通常魔法（自身充当仪式魔法）→ SS_RITUAL_FROM_HAND_NO_SPELL
+- 若含"仪式召唤"+"从卡组" → SS_RITUAL_FROM_DECK
+- 判定优先于普通 SPECIAL_SUMMON：先检查是否满足仪式召唤条件，再回退到 SS_FROM_* 分类
+
+**与 SPECIAL_SUMMON 的消歧**：
+| 维度 | RITUAL_SUMMON（新增） | SPECIAL_SUMMON sub_type=SS_FROM_HAND（旧） |
+|------|---------------------|------------------------------------------|
+| base_value | 1.8~2.0 | 1.0 |
+| 正规出场 | ✓（可循环苏生） | ✗ |
+| 可循环性建模 | 离场后ISD提升（可被苏生） | 无 |
+| 估值偏差 | 基准值 | 低估约80% |
+
+---
+
 **F. 去除（REMOVAL）**
 
 判定：将对方场上的卡从场上移除。
@@ -2173,6 +2358,7 @@ DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有�
 - 含 "以...为对象" / "选择...为对象" / "target" → 取对象
 - 含 "选" 但不含 "为对象" → 需看 OCG 裁定。简化处理：若"选"出现在效果文本（非费用文本）中且后续是单张/单只 → 取对象。若"选"之后是"全部"→ 不取对象。若"选X张"且无"为对象" → 默认为取对象（保守估计）。
 - **（P41-3新增·非取对象"选...回"模式修复）**："选...回到手卡" / "选...回到卡组" / "选...回到持有者手卡" / "选...回到持有者卡组"——这些模式在OCG裁定中通常是**不取对象**效果。玩家在效果处理时才选择目标（不进入取对象声明环节），与"以...为对象"的预处理选择不同。修复规则：当效果文本匹配 `选.{0,20}(回到手卡|回到卡组|回到持有者手卡|回到持有者卡组)` 且不含"以...为对象"关键词时，判定为不取对象 → `is_targeting = False`，应用 ×1.3 非取对象加成。此修复将之前保守估计（误判为取对象）修正为正确的OCG裁定，约提升ICP去除可靠性23%。注意：(1) 此模式**仅适用于**"选...回到"（弹回类去除），不适用于"选...破坏"（破坏通常取对象）；(2) "选...破坏"仍保持保守取对象判定；(3) 若效果文本同时含"以...为对象"和"选"→ "以...为对象"优先（取对象）。具体提取正则：`选.{0,20}(回到手卡|回到卡组|回到持有者手卡|回到持有者卡组)` 且 不含 `以.{0,10}为对象` → is_targeting=False
+- **（P45新增·"才能发动。选"非取对象扩展）**：当"选"紧跟在"才能发动。"之后（如"才能发动。选那之内的攻击力2000以上的1只怪兽，那个效果无效并破坏"），此"选"是效果处理的一部分（不取对象），而非发动前的对象声明。扩展P41-3修复的范围：正则 `才能发动[。．.]选.{0,30}(怪兽|卡)` 且不含"以...为对象"→ is_targeting=False。注意区分"才能发动。以...为对象"（取对象，"以"是对象声明标志）和"才能发动。选..."（不取对象，"选"是效果处理中的选择）。约30张卡片受此修复影响
 - **战斗对象指代（特殊规则）**：若效果在战斗相关触发（ON_DAMAGE_STEP / ON_BATTLE_DAMAGE / ON_ATTACK_DECLARED）中，文本含"那只怪兽"→ 这是指代已确定的战斗对象，**不取对象**。战斗已经确定了攻击对象和攻击目标，战斗破坏效果不以"选择对象"的方式运作（OCG规则：战斗破坏效果不取对象）。此规则防止误将战斗破坏判定为取对象。
 - **（P35新增·ISSUE修复）取对象"可选择性"溢价与scope窄化的交互折扣**：取对象效果的价值部分来自其可选择性（在场上所有可选目标中挑最优），但当scope含BATTLE_POSITION约束（如"场上守备表示存在的1只怪兽"）时，可选目标池显著缩小（守备表示约减半）。此时取对象的非取对象加成（×1.3）应部分折扣：(1) 若scope含BATTLE_POSITION且quality_multiplier ≤ 0.80 → 取对象非取对象加成从×1.3降为×1.15（折扣约12%，对应目标池约减半的可选择性损失）；(2) 若scope含BATTLE_POSITION_FACEDOWN_DEFENSE（最窄，×0.65）→ 加成降为×1.05（极窄目标池，几乎无选择性溢价）。此折扣与BATTLE_POSITION scope自身的quality_multiplier是乘数叠加关系——quality_multiplier反映"能找到目标的概率"，此折扣反映"在有限池中选择最优目标的空间"。判定流程：在atom.is_targeting=True且scope含BATTLE_POSITION时，自动查询scope的quality_multiplier，若≤0.80则应用对应的取对象加成折扣
 
@@ -2188,6 +2374,19 @@ DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有�
 | NEGATE_EFFECT | 2.5 | 仅无效效果（卡仍留在场上）——**默认值**，适用于含持续时间关键词（如"直到回合结束时"）的临时无效 |
 | NEGATE_EFFECT_PERMANENTLY | 3.0 | 永久无效——**直接匹配**文本含"永久无效"等关键词，**或**由 duration 推断规则自动提升（见下方⚠️规则） |
 | NEGATE_ALL_ON_FIELD | 4.0 | 全场无效 |
+
+**P45新增·GAP-17修复 — NEGATE 发动位置差异化（negate_source_location）**：
+
+框架新增 `negate_source_location: Enum` 字段，区分无效效果的发动位置对VUL/DB的影响：
+
+| source_location | 说明 | VUL修正 | DB修正 |
+|----------------|------|---------|--------|
+| NEGATE_FROM_HAND | 从手卡发动的无效（如"效果遮蒙者"、"灰流丽"） | 极低脆弱性（手卡不可被去除）→ threat_from_opponent ×0.3 | 对手不可预判→surprise_bonus +0.3 |
+| NEGATE_FROM_FIELD | 从场上发动的无效（如"神之宣告"、"水晶翼同调龙"） | 标准脆弱性（场上可被去除）→ 无修正 | 可见威胁→无惊喜溢价 |
+| NEGATE_FROM_GY | 从墓地发动的无效（如"墓穴的指名者"类卡在墓地除外→无效） | 墓地脆弱性（可被墓穴指名、D.D.乌鸦等反制）→ threat ×0.6 | 对手可能忽略→微量surprise +0.1 |
+| NEGATE_FROM_BANISH | 从除外区发动的无效（极罕见） | 极低脆弱性（除外区最难被反制）→ threat ×0.2 | |
+
+提取规则：从 Effect 的 source_locations 或触发位置推断。手坑类（ON_ANY+从手卡丢弃）→ NEGATE_FROM_HAND；场上PASSIVE/触发类→ NEGATE_FROM_FIELD；墓地触发类→ NEGATE_FROM_GY。
 
 提取：
 ```regex
@@ -2416,8 +2615,20 @@ scope_filter: ScopeCondition | None
 | TARGET_IMMUNE | 1.5 | |
 | BANISH_IMMUNE | 0.75 | |
 | BOUNCE_IMMUNE | 0.5 | |
-| TRIBUTE_IMMUNE | 0.5 | |
+| TRIBUTE_IMMUNE | 1.5 | **（P45新增·GAP-10修复）**"不能解放"（解放免疫）——怪兽不能被解放（作为上级召唤/仪式/效果cost）。这是对特定去除手段的免疫，不同于战斗破坏免疫或效果破坏免疫。作为独立模式保护（非额外叠加），base_value=1.5，经PROTECTION缩放系数0.1后≈0.15。提取正则：`不能解放` / `不能为(上级召唤|仪式召唤|特殊召唤)而解放` / `不能作为(祭品|解放)`。在VUL中：对手通过"解放"去除此卡的威胁×0.3（大幅降低）。若text仅含"不能为上级召唤而解放"（仅限上级召唤场景，不包括仪式/效果cost解放）→ base=1.2（更窄的免疫）
 | CONTROL_IMMUNE | 0.25 | |
+
+**H4. 同盟怪兽装备态双重身份建模（UNION_EQUIP_STATE·P45新增·GAP-14修复）**
+
+同盟怪兽作为装备卡存在时：(1)不再是怪兽（移入魔陷区）；(2)装备破坏时代破（DESTROY_SUBSTITUTE→代破后怪兽回到怪兽区）；(3)装备状态下被破坏→触发"从场上送去墓地"。
+
+**框架处理**：
+- 同盟怪兽的ICP计算时，ISD分为两态：
+  1. 怪兽态ISD=通常ISD（通召/特召出场到怪兽区）
+  2. 装备态ISD=同盟怪兽从怪兽区移到魔陷区的额外步骤（一次操作，不计ISD成本但增加战术灵活性）
+- VUL计算：装备态下怪兽效果不适用（除非文本声明"装备状态下也适用"）→保护效果和增益效果在装备态下×0（失效）。但代破能力在装备态下正常适用→DESTROY_SUBSTITUTE的VUL修正保持。
+- DB计算：同盟怪兽的"代破→回怪兽区"链条使对手需两次去除才能彻底清掉此卡（先破装备态→代破→回怪兽区→再破怪兽态），bypass_value+1.0。
+- 装备态下触发"从场上送去墓地"事件时，来源是"魔陷区"而非"怪兽区"→TI匹配时需检查触发条件对来源区域的约束（如"从怪兽区送去墓地"则装备态送墓不触发）。
 
 **独立模式战斗保护的价值计算**：
 ```
@@ -3046,6 +3257,53 @@ name_change_score = 1.0 × 0.30 × 0.4 × 1.0 × 1.5 × 1.0 × 1.5 × 1.15 × 0.
 
 ---
 
+**Y. 反制免疫（ANTI_CHAIN·P45新增·GAP-8修复）**
+
+判定边界：效果文本声明"不能对应（这张卡/这个效果/自己魔法·陷阱卡）的发动把（魔法·陷阱·怪兽的）效果发动"——即对手不能连锁。这不是传统LOCK（不能用卡），也不是传统PROTECTION（不受效果影响），而是**反制免疫**——对手无法在连锁上响应。
+
+**子类型及基准价值**：
+
+| 子类型 | 价值 | 说明 |
+|--------|------|------|
+| ANTI_CHAIN_SELF_EFFECT | 2.5 | 仅该效果自身的发动不能被连锁（如"不能对应这个效果的发动把魔法·陷阱·怪兽的效果发动"）。单效果级别免疫，base=2.5（反射手坑/反制手段的价值） |
+| ANTI_CHAIN_SELF_CARD | 3.0 | 这张卡的全部效果发动不能被连锁（如反击陷阱"不能对应这张卡的发动..."）。卡级别免疫，base=3.0 |
+| ANTI_CHAIN_GLOBAL_ST | 3.5 | 自己全部的魔法·陷阱卡效果的发动不能被连锁（如"这个回合，对方不能对应自己的魔法·陷阱卡的效果的发动把魔法·陷阱·怪兽的效果发动"）。全局魔陷免疫，base=3.5 |
+| ANTI_CHAIN_GLOBAL_ALL | 4.0 | 自己全部卡/效果的发动不能被连锁（最广域反制免疫）。base=4.0 |
+
+**关键属性**：
+- `spell_speed`：取决于父Effect的spell_speed（若为PASSIVE→spell_speed=0，不进入连锁；若为触发效果→继承父Effect的spell_speed）
+- `duration`：从文本提取。THIS_TURN→duration_modifier=0.35；WHILE_ON_FIELD→1.0；PERMANENT→1.0
+- `scope`：SELF_ONLY（自身效果/卡的发动不能被连锁——总是自身）
+- `frequency_multiplier`：继承父Effect的频率限制
+- `timing_window`：继承父Effect的timing_window
+
+**提取正则（简体中文）**：
+```regex
+# ANTI_CHAIN_SELF_EFFECT（单效果级）
+不能对应这个效果的发动把(魔法·陷阱·怪兽的|怪兽的|魔法·陷阱的)?效果发动
+不能对应这张卡的发动把(魔法·陷阱·怪兽的|怪兽的|魔法·陷阱的)?效果发动
+
+# ANTI_CHAIN_GLOBAL_ST（全局魔陷级）
+对方不能对应自己的魔法·陷阱卡的效果的发动把(魔法·陷阱·怪兽的|怪兽的|魔法·陷阱的)?效果发动
+这个回合，对方不能对应自己的(魔法·陷阱)?卡的效果的发动把(魔法·陷阱·怪兽的|怪兽的|魔法·陷阱的)?效果发动
+
+# ANTI_CHAIN_GLOBAL_ALL（全局全部卡级）
+对方不能对应自己的(卡|效果)的发动把(魔法·陷阱·怪兽的|怪兽的|魔法·陷阱的)?效果发动
+```
+
+**在 MAT/DB 中的处理**：
+- DB：ANTI_CHAIN 防止对手在连锁上响应 → bypass_value = 1.5（等效无效发动——对手的反制手段被完全封锁）
+- OBB：若对手卡组依赖手坑/反制陷阱进行阻抗 → ANTI_CHAIN 使这些阻抗全部失效
+- 在 VUL 中：ANTI_CHAIN 使对手的无效/去除效果无法连锁此卡 → 提升此卡效果的结算可靠性
+
+**ANTI_CHAIN 的 ICP 聚合**：
+```
+anti_chain_score = base_value × duration_modifier × 0.25（ANTI_CHAIN专用缩放系数）
+# ANTI_CHAIN是辅助性免疫效果，通常不是卡片的核心功能
+```
+
+---
+
 **X. 纯战力/身板价值（BATTLE_STAT_VALUE·P37新增·通常怪兽覆盖修复）**
 
 判定边界：怪兽自身的 ATK/DEF/等级赋予其基本的"场上存在价值"——这是一张卡即使没有任何效果文本也能在游戏中发挥的核心功能。此原子不是从效果文本提取，而是从卡片数据库字段（ATK/DEF/Level）通过统计基线模型机械计算。
@@ -3180,6 +3438,35 @@ BATTLE_STAT_VALUE_icp = base_value × quality_multiplier × source_location_mult
                      ≈ 3.08
 ```
 此值 3.08 是通常怪兽在 ICP 维度上的合理估计——反映其 1800 ATK / 2000 DEF / Lv6 的纯身板价值（P39 ATK细粒度分档后从 3.21→3.08，因1600~2000档从0.8降至0.7，更准确反映"可战破低ATK但被多数下级压制"的定位）。
+
+---
+
+**X2. 二重怪兽双态建模（GEMINI_DUAL_STATE·P45新增·GAP-13修复）**
+
+二重怪兽（Gemini）的核心机制：在场上/墓地视为通常怪兽，可通过"再度召唤"变成效果怪兽（获得效果文本中的编号效果）。框架需为这种双态切换建模。
+
+**ISD双路径**：
+1. **通常召唤路径（常态）**：二重怪兽作为通常怪兽通常召唤→ISD=通常怪兽ISD（不耗祭品，低ISD≈7.0~9.0，取决于等级）
+2. **再度召唤路径**：已有二重怪兽在场上→消耗一次通召权进行"再度召唤"→变为效果怪兽并获得效果
+   - 再度召唤cost = 一次通召权（机会成本≈2.0 ISD折扣）
+   - ISD_gemini_effect = ISD_normal - 2.0（额外通召权消耗）
+   - 总ISD = max(ISD_normal, ISD_gemini_effect)（玩家可选择不进行再度召唤）
+
+**ICP双态**：
+- **常态ICP**：仅BATTLE_STAT_VALUE（ATK/DEF/Level的通常怪兽身板价值）
+- **效果态ICP**：BATTLE_STAT_VALUE + 完整效果链ICP
+- 切换成本：一次通召权（在ICP中不直接扣分，但ISD的再度召唤路径成本已通过ACC维度影响总评分）
+
+**VUL双态**：
+- 常态下：视为通常怪兽，免疫"选场上1只效果怪兽"类去除（效果怪兽专用去除无法选择通常状态的二重怪兽）
+  - VUL_bonus += 0.3（"效果怪兽专用去除免疫"的微量加分）
+- 效果态下：正常效果怪兽脆弱性
+- VUL取max(常态VUL, 效果态VUL)（玩家可选择保持在常态以规避特定威胁）
+
+**二重怪兽效果文本的特征检测**：
+二重怪兽的效果文本通常以"①：这张卡只要在场上·墓地存在，当作通常怪兽使用。②：场上的当作通常怪兽使用的这张卡可以作为通常召唤再1次召唤。那个场合这张卡也当作效果怪兽使用并得到以下效果。●..."开头。框架在解析时：(1)剥离①②为USE_FACILITATION子类型GEMINI（spell_speed=0）；(2)剥离●子项为条件性获得的效果（需再度召唤后才能生效）→使用ConditionalEffectGrant结构（见§2.6规则8），material_condition=GEMINI_RE_SUMMONED。
+
+**对受影响卡数的估算**：~60张二重怪兽 + ~20张二重支援卡 = ~80张卡受益于双态建模。
 
 ---
 
@@ -3500,7 +3787,32 @@ LP_DAMAGE_value = dynamic_lp_damage / 1000 × 0.3
 
 ---
 
-**K3. 属性赋予/变更（ATTRIBUTE_CHANGE）**
+**K3. 指示物驱动动态ATK/DEF增益估算（COUNTER_ATK/DEF·P45新增·GAP-19修复）**
+
+当ATK/DEF增益依赖指示物数量时（如"攻击力上升这张卡的魔力指示物数量×1000"），需要估算期望指示物数量：
+
+```
+# 指示物期望值估算
+expected_counters = initial_place + per_turn_accumulation × expected_turns_on_field
+# initial_place：效果文本中"放置X个XX指示物"的初始量
+# per_turn_accumulation："每次XX，放置1个"的每回合期望累积（默认1.0/回合）
+# expected_turns_on_field：怪兽期望存活回合数（默认2.5回合）
+
+# 若无法从文本提取初始量 → default_expected = 2.0（保守估计）
+# 若指示物可作为cost被取除 → expected_counters × 0.7（部分指示物被消费）
+
+# 最终ATK增益 = expected_counters × per_counter_value
+# 例：魔力指示物数量×1000，期望3个→ ATK=3000
+# ATK_GAIN_value = 3000/500 × 0.4 = 2.4（期望值，标记 estimated=true, ×0.9不确定性折扣≈2.16）
+```
+
+**提取正则**：`(?:攻击力|守备力)上升(?:这张卡的)?(.+?)指示物数量×?(\d+)`
+
+**对受影响卡数的估算**：~150张（含指示物联动ATK/DEF的卡）。
+
+---
+
+**K4. 属性赋予/变更（ATTRIBUTE_CHANGE）**
 
 判定边界：将场上（或墓地/手卡中）怪兽的属性变更为指定属性。区别于"属性作为素材条件"的静态匹配——这是动态的属性操作效果。
 
@@ -3631,6 +3943,14 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 软费用的"半减"仅应用于 ICP 中的 cost_atom 价值，不改变 cost 的语法标签。
 若 D 中触发正面效果的卡 ≥3 张 → 扣分进一步减至 1/3。
 
+**P45新增·DIV-2修复 — 软费用机制→SYN迁移（cost_synergy_migration）**：
+
+软费用半减在原理上导致**双重计数**——被解放怪兽的正面效果已在其自身ICP中计分，若再在发动卡的cost中减半，相当于同一正面效果被计入两次。修复规则：
+1. **ICP中保留原始cost值**（不减半），确保单卡ICP反映的是"此卡自身"的价值，不掺杂其他卡的贡献
+2. **SYN维度新增 cost_synergy_bonus**（§5.2 TI-TO匹配）：当C的cost类型与D中某卡的触发条件匹配时（如C有COST_TRIBUTE且D中有ON_TRIBUTED正面效果），产生cost_synergy_bonus = Σ(被触发卡的正面效果价值 × 0.2)
+3. 示例（巳剑之勾玉 + 天丛云之巳剑）：巳剑之勾玉bullet1 COST_TRIBUTE(-2.0)→天丛云之巳剑ON_TRIBUTED正面效果(ATK增益等，价值约1.5)→cost_synergy_bonus = 1.5×0.2 = 0.3（在SYN中加分，而非在ICP中减cost）
+4. 此迁移消除约500张卡的ICP虚高问题（所有含COST_TRIBUTE且D中有被解放触发正面效果怪兽的卡）
+
 **费用筛选修正（Filtered Cost Adjustment）**：
 当费用操作带有属性/种族/字段/卡片类型等筛选条件时，可选卡池缩小，费用负担更重。修正规则：
 - 属性筛选（如"丢弃1只风属性怪兽"）→ 基准值 × 1.12（可选池缩小约30%）
@@ -3713,6 +4033,7 @@ def model_and_cost_targets(cost_text, C):
 | COST_DISCARD_WITH_TYPE | -2.7 | 丢弃1张特定卡片类型的手卡（怪兽/魔法/陷阱）|
 | COST_TRIBUTE | -2.0 | 解放自己场上1只怪兽 |
 | COST_TRIBUTE_OPPONENT | +2.0 | 解放对方怪兽（这是正收益） |
+| **COST_TRIBUTE_VARIABLE** | **-2.0×N_expected** | **（P45新增·GAP-4修复）**可变数量的解放费用——当文本含"等级合计直到变成...为止，把自己场上的怪兽解放"时，解放数量取决于目标怪兽的等级和场上现有怪兽的等级。N_expected = max(1, ceil(target_ritual_level / expected_field_monster_level))。对巳剑之勾玉bullet2：目标Lv8，场上巳剑下级Lv4→N_expected=ceil(8/4)=2→cost=-4.0。期望值估算模型：expected_field_monster_level默认取D中怪兽等级中位数（若无D→默认4） |
 | COST_DESTROY_SELF | -3.0 | 破坏自己场上1张卡 |
 | COST_BANISH_SELF | -3.0 | 除外自己场上/墓地1张卡 |
 | COST_BANISH_DECK_TOP | -1.5 | 里侧除外卡组上方X张 |
@@ -3842,6 +4163,48 @@ rider_patterns = {
 | SELF_ALL_CARDS | 1.35 | 自己场上全部卡（怪兽+魔陷+场地） |
 | SELF_ONLY | 1.0 | 效果仅作用于自身（如"这张卡的攻击力上升X"）。等效于无范围约束的基础情况，不施加任何范围加成或惩罚 |
 | **OPPONENT_SELF_SELECT_QUALITY** | 0.55~0.70（独立修正因子，非独立scope类型） | **P44新增·DIV-4修复 — 对方自选对quality_multiplier的影响**：当去除效果的选择权在对方（见§3.2.1 F opponent_self_select_discount）时，不仅效果的整体价值需乘以self_select折扣，目标的quality_multiplier也需独立调整。常规quality_multiplier（如ANY=1.1）假设发动方选择最优目标——即发动方会在所有可选目标中挑选价值最高的。但当对方选择时，对方会挑选**价值最低**的目标。quality_multiplier应反向调整：不是缩小目标池（对方选择时全池仍是可选的），而是降低"有效目标质量"——被选中的卡的平均价值是全池最低端的。修正规则：(1) 对opponent_self_select效果，其原子的quality_multiplier乘以 opponent_self_select_quality_discount ≈ 0.55~0.70（与self_select_discount相同量级，但独立应用——两者作用于不同计分维度）；(2) 若scope为ANY(1.1)→实际effect_quality=1.1×0.65≈0.715（略低于RACE等级的quality）；(3) 若scope为OPPONENT_ALL_MONSTERS(1.2)→effect_quality=1.2×0.65≈0.78。此修正确保"对方从自身全部卡中选择8张除外"的"任意卡"范围虽然广（quality本该高），但因选择权在对方而实际被选中的是最低价值卡。见§3.2.1 F opponent_self_select_discount与本节quality_multiplier的联动关系——两者均为乘法关系，最终效果价值 = base_value × N × (quality × opponent_self_select_quality_discount) × timing × (非取对象加成 × 对方自选修正降为1.05) × frequency × opponent_self_select_discount（重复应用但作用于不同层面：quality层面反映目标池质量，效果层面反映整体决策权折损） |
+
+**P45新增·CHOOSE_ONE子项的P(option_usable)可用概率建模（GAP-3修复）**：
+
+当Effect含CHOOSE_ONE子项（●bullet或"从以下效果选择1个"）时，各选项的ICP不应仅取max——还应将各选项的**可用概率**纳入计算。未使用的选项价值为0。
+
+```
+# P(option_usable) = P(cost可支付) × P(scope内有合法目标) × P(隐式条件满足)
+# 对巳剑之勾玉bullet1（破坏）：
+#   P(cost可支付) = P(自己场上有爬虫类族怪兽) ≈ 0.85（巳剑卡组中下级全是爬虫类族）
+#   P(目标存在) = P(对方场上有表侧表示卡) ≈ 0.95（对方几乎总有表侧卡）
+#   P(option_usable) = 0.85 × 0.95 ≈ 0.81
+# 对巳剑之勾玉bullet2（仪式召唤）：
+#   P(手卡有巳剑仪式怪兽) ≈ 0.65（D中2~3张，起手/抽到概率）
+#   P(场上有足够等级怪兽) ≈ 0.70
+#   P(option_usable) = 0.65 × 0.70 ≈ 0.455
+# 最终Effect ICP = max(bullet1_ICP × 0.81, bullet2_ICP × 0.455) + flexibility_bonus
+```
+
+**P45新增·CHOOSE_ONE模态灵活性溢价（flexibility_bonus·GAP-4修复）**：
+
+"一卡多模"的灵活性本身有战略价值——同一张卡可应对多种局面。在取max的基础上，额外给予flexibility_bonus：
+```
+flexibility_bonus = 0.3 × (num_options - 1)  # 每多一个选项+0.3，2选项→+0.3, 3选项→+0.6
+# 此bonus在ICP聚合时加到CHOOSE_ONE的max值之上
+# 巳剑之勾玉（2选项）→ flexibility_bonus = 0.3
+```
+
+**P45新增·对方回合惊喜/干扰溢价（opponent_turn_surprise·GAP-5修复）**：
+
+对于可在对方回合发动的效果（spell_speed≥2且可在对方回合使用），在对方回合发动时产生"惊喜/干扰"价值——对方未预料到而被打断或震慑。
+```
+opponent_turn_surprise = 1.0 + 0.10（基础惊喜溢价）× filter_factor
+# filter_factor：若效果含REMOVAL/NEGATE → 1.0（打断价值最高）；
+# 若含SPECIAL_SUMMON → 0.8（突然跳怪有威慑但非直接打断）；
+# 若含SEARCH/RECOVER → 0.5（资源调度惊喜价值较低）
+# 在ICP中：speed_multiplier额外×opponent_turn_surprise
+# 在DB中：opponent_turn_usable的REMOVAL/NEGATE卡→bypass_value+0.3（对手需额外防备）
+```
+
+**P45新增·is_targeting在bullet子项上的附着粒度（DIV-3修复）**：
+
+当Effect含多个●bullet子项时，is_targeting必须附着在**子项层面**而非Effect层面。解析规则：(1) 对每个bullet子项独立判定 is_targeting；(2) bullet 1"以...为对象"→ is_targeting=True（受取对象免疫影响）；bullet 2"从手卡把1只...仪式召唤"→ is_targeting=False（不取对象）；(3) 在VUL建模中，取对象的bullet和不取对象的bullet分别应用不同的反制修正。
 
 **CARD_TYPE 子类型质量乘数表（P22新增）**：
 
@@ -4960,6 +5323,34 @@ ISD_event = base_availability × P(event_occurs) × P(card_survives_until_event)
 
 ```
 ISD_ED = material_availability × 10
+
+**P45新增·超量叠放召唤替代ISD路径（XYZ_CHANGE_PATH·GAP-12修复）**：
+
+当卡片文本含"这张卡也能把自己场上的[N]阶「[字段]」超量怪兽叠放来超量召唤"或类似的"叠放召唤"替代出场方式时，ISD计算中需要新增替代路径：
+
+```
+# XYZ_CHANGE_PATH ISD计算
+if card 有叠放召唤替代路径:
+    ISD_XYZ_CHANGE = 9.5  # 极高出性——不需要凑素材等级，仅需场上已有符合条件的超量怪兽
+    ISD_ED = max(material_availability × 10, ISD_XYZ_CHANGE)
+    # 叠放召唤无需素材凑齐，出场门槛极低（≈ISD魔法卡级别）
+```
+
+此路径也适用于Rank-Up Magic类效果（升阶魔法），以及"以这张卡为超量素材来超量召唤"等指定素材形式。提取正则：`(叠放|重叠).{0,10}(超量召唤|XYZ召唤)` 或 `以.{0,10}作为超量素材(来|进行)超量召唤`。
+
+**P45新增·仪式素材来源受限ISD修正（ritual_source_restriction·DIV-4修复）**：
+
+当仪式召唤的素材来源被限定为"仅场上"时，ISD额外折扣：
+```
+if ritual_source == "ONLY_FIELD":  # 如"把自己场上的怪兽解放"（非"手卡·场上"）
+    ISD_ritual *= 0.85  # 需场上先有怪，出场门槛更高
+elif ritual_source == "HAND_AND_FIELD":  # 标准"手卡·场上"双来源
+    ISD_ritual *= 1.0
+```
+
+**P45新增·Toon怪兽ISD/OBB机制（GAP-15修复）**：
+
+Toon怪兽的特征：存在卡通世界时可直接攻击对方玩家（除非对方也控制卡通怪兽）；卡通世界被破坏时自身破坏。在ISD中：toon_dependency_discount = 0.85（需卡通世界在场才安全）；在OBB中：toon_direct_attack_bonus = 当对方无卡通怪兽时+0.5（直接攻击能力）。
 ```
 
 `material_availability` ∈ [0, 1]，由以下因素决定：
@@ -5349,6 +5740,9 @@ ISD = base_ISD × relevance_scope_discount
 ### 4.2 检索可达性（SEARCH_ACC）
 
 扫描己方卡组 D 中除 C 外的每张卡 X，判断 X 是否能从卡组调出 C：
+
+**P45新增·SEARCH_ACC卡片类型scope精确匹配（GAP-5修复）**：
+当某卡的检索scope限定为特定卡片类型时（如"把1只「巳剑」怪兽加入手卡"中的"怪兽"限定），SEARCH_ACC在匹配时需检查目标卡片C的card_type是否在scope允许的范围内。若scope含 CARD_TYPE:"怪兽" 或 MONSTER_CARD_TYPE 约束 → 仅怪兽卡可被匹配；若scope含 "卡"（无"怪兽"限定）→ 魔法·陷阱·怪兽卡均可被匹配。示例：巳剑之勾玉（SPELL）不能被"巳剑怪兽"scope的检索卡检索（如麁正效果①），但可被"巳剑卡"scope的回收卡回收（如草那艺效果①）。在SEARCH_ACC计算中，只有scope允许的card_type的卡才计入searchability得分。
 
 ```
 
@@ -6352,6 +6746,16 @@ for each X in D (X ≠ C):
         # 若 X 是链接怪兽且其 link_arrows 可指向 C 的素材区域 → 额外协同
         if X.monster_type == LINK and X.link_arrows and C.requires_co_linked:
             TO_score += 0.3  # X 的箭头可为 C 提供互相连接的可能
+    
+    # === P45新增·cost_synergy_bonus（DIV-2修复·软费用→SYN迁移）===
+    # 当C的费用操作能触发X的正面效果时，成本折扣转移到SYN维度
+    for each cost_atom in C.effects[*].costs:
+        for each eff in X.effects:
+            if cost_matches_trigger(cost_atom, eff.trigger_condition, X):
+                # 如 C有COST_TRIBUTE 且 X有ON_TRIBUTED正面效果
+                benefit_value = get_effect_value(X, eff)  # X被触发效果的价值
+                cost_synergy_bonus = benefit_value × 0.2  # 20%传导率
+                TO_score += cost_synergy_bonus
     
     # X 能否回收 C？
     for each atom in X.effects[*].atoms:
