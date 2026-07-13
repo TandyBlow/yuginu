@@ -541,6 +541,16 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
         return FrequencyRestriction.HARD_OPT_PER_EFFECT  # 标记为per-effect，调用方按编号区分
     if '1回合1次' in text:
         return FrequencyRestriction.SOFT_OPT
+
+    # P30-GAP-6: RESOURCE_BOUNDED自检——素材/指示物消耗效果
+    # 消耗有限共享资源（超量素材/指示物/祭品等）的效果，频率由资源可用性自然限制
+    if re.search(r'取除.{0,10}(?:超量素材|超量|素材|指示物)', text):
+        return FrequencyRestriction.RESOURCE_BOUNDED
+    if re.search(r'把.{0,10}(?:作为祭品|解放)', text):
+        return FrequencyRestriction.RESOURCE_BOUNDED
+    if re.search(r'丢弃.{0,10}(?:作为|才能)', text):
+        return FrequencyRestriction.RESOURCE_BOUNDED
+
     if card.card_type in (CardType.SPELL, CardType.TRAP):
         return FrequencyRestriction.ONE_TIME_USE
     return FrequencyRestriction.NO_RESTRICTION

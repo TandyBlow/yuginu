@@ -301,9 +301,66 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         for e in card.effects if e.trigger_condition != TriggerCondition.UNKNOWN
     ) and len(card.effects) > 0 and not has_compound_trigger
 
+    # P30-ISSUE-2: 计算有效ATK——纳入PASSIVE ATK增益（永续攻击力上升效果）
+    # 当C有PASSIVE ATK_GAIN效果时，有效ATK = 基础ATK + PASSIVE增益
+    effective_atk = card.atk
+    if card.card_type == CardType.MONSTER and not is_ignition_only:
+        for e in card.effects:
+            if e.trigger_condition in (
+                TriggerCondition.PASSIVE,
+                TriggerCondition.PASSIVE_SUBSTITUTE,
+                TriggerCondition.PASSIVE_META_GRANT,
+            ):
+                for a in e.atoms:
+                    if a.type and a.type.startswith("ATK_GAIN"):
+                        # 估算PASSIVE ATK增益：默认+500ATK（从base_value 0.38反推≈500/500*0.38）
+                        effective_atk = (effective_atk or 0) + 500
+                        break
+
+    # P31-DISC-1: Floodgate-PASSIVE怪兽翻转连锁脆弱性检测
+    # 低DEF + PASSIVE封锁卡被翻转→效果失效→战破的复合风险
+    is_floodgate_flip_vul = False
+    if card.card_type == CardType.MONSTER and not is_ignition_only:
+        has_passive_lock = any(
+            e.trigger_condition in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE)
+            for e in card.effects
+        )
+        if has_passive_lock:
+            has_lock_atom = any(
+                a.type and (a.type.startswith("LOCK") or a.type in (
+                    "LOCK_SEARCH_DECK", "LOCK_SS_FROM_DECK", "LOCK_SS_FROM_EXTRA",
+                    "LOCK_SS_FROM_GY", "LOCK_DECK_TO_GY", "LOCK_ACTIVATE_SPELL",
+                    "LOCK_ACTIVATE_TRAP", "LOCK_ACTIVATE_SPELL_TRAP", "LOCK_NO_SS_AT_ALL",
+                ))
+                for e in card.effects for a in e.atoms
+            )
+            if has_lock_atom:
+                def_val = card.def_value or 0
+                if def_val < 2000:
+                    # 低DEF + 封锁→翻转即失效，战破风险高
+                    is_floodgate_flip_vul = True
+                    score -= 1.2  # 复合风险惩罚
+                elif def_val < 2500:
+                    # 中DEF→有一定生存力但翻转仍危险
+                    score -= 0.5
+
+    # P29-GAP-4: VUL条件性保护动态脆弱性折扣
+    # 保护效果有触发条件（非始终生效）→保护不完整→脆弱性增加
+    for e in card.effects:
+        for a in e.atoms:
+            if a.type and a.type.startswith("IMMUNE"):
+                # 免疫/保护有触发条件约束
+                if e.trigger_constraint is not None:
+                    score -= 0.6  # 条件性保护→部分脆弱
+                elif e.trigger_condition in (
+                    TriggerCondition.ON_ACTIVATION,
+                    TriggerCondition.ON_ACTIVATION_CONDITIONAL,
+                ):
+                    score -= 0.4  # 仅发动回合保护
+
     # 1. ATK脆弱性 —— IGNITION豁免：跳过（效果已经兑现，对手战破无法阻止）
     if card.card_type == CardType.MONSTER and card.atk is not None and not is_ignition_only:
-        atk = card.atk
+        atk = effective_atk or card.atk
         if atk >= 3000: score += 2.5
         elif atk >= 2500: score += 1.8
         elif atk >= 2000: score += 1.0
@@ -315,8 +372,8 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
             else:
                 score -= 1.5
 
-        # 对手有多少怪兽能战破C
-        opp_bigger = sum(1 for c in opp if c.atk and card.atk and c.atk > card.atk)
+        # 对手有多少怪兽能战破C（使用有效ATK）
+        opp_bigger = sum(1 for c in opp if c.atk and (effective_atk or card.atk) and c.atk > (effective_atk or card.atk))
         score -= opp_bigger * 0.25
 
     # 2. LINK不能守备 (floater豁免) —— IGNITION豁免：跳过
