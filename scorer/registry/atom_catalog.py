@@ -17,6 +17,8 @@ class AtomSpec:
     base_value: float                     # 基准价值
     category: str = ""                    # 分类: removal/summon/draw/search/protection/lock/lp/stat/misc
     produces_events: list[str] = field(default_factory=list)  # 产生的事件（用于SYN TI/TO链）
+    # P52-FIX-2: LP_DAMAGE按伤害量分段因子（用于ATOM_BASE_VALUES扩展列）
+    damage_amount_factor: float | None = None  # 非LP_DAMAGE类型为None，LP_DAMAGE类型为分段缩放因子
 
 
 # ===== 主注册表 =====
@@ -143,13 +145,13 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "TARGET_IMMUNE_AURA":               AtomSpec("TARGET_IMMUNE_AURA", 2.5, "protection", []),
 
     # ── LP ──
-    "LP_DAMAGE":                AtomSpec("LP_DAMAGE", 0.5, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"]),
-    "LP_DAMAGE_EQUAL_TO_ATK":   AtomSpec("LP_DAMAGE_EQUAL_TO_ATK", 1.0, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"]),
-    "LP_DAMAGE_EFFECT":         AtomSpec("LP_DAMAGE_EFFECT", 0.5, "lp", ["ON_EFFECT_DAMAGE"]),
+    "LP_DAMAGE":                AtomSpec("LP_DAMAGE", 0.5, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"], damage_amount_factor=0.5),
+    "LP_DAMAGE_EQUAL_TO_ATK":   AtomSpec("LP_DAMAGE_EQUAL_TO_ATK", 1.0, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"], damage_amount_factor=None),
+    "LP_DAMAGE_EFFECT":         AtomSpec("LP_DAMAGE_EFFECT", 0.5, "lp", ["ON_EFFECT_DAMAGE"], damage_amount_factor=0.5),
     "LP_RECOVER":               AtomSpec("LP_RECOVER", 0.3, "lp", ["ON_LP_CHANGE"]),
     "SELF_LP_DAMAGE":           AtomSpec("SELF_LP_DAMAGE", -0.3, "lp", []),
-    # P52-FIX-2: LP_DAMAGE_AMOUNT——按伤害量分段(实际值由icp.py中damage_amount动态计算)
-    "LP_DAMAGE_SCALED":         AtomSpec("LP_DAMAGE_SCALED", 0.5, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"]),
+    # P52-FIX-2: LP_DAMAGE_AMOUNT——按伤害量分段(实际值由icp.py中damage_amount动态计算；damage_amount_factor列供ATOM_BASE_VALUES扩展表使用)
+    "LP_DAMAGE_SCALED":         AtomSpec("LP_DAMAGE_SCALED", 0.5, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"], damage_amount_factor=0.5),
 
     # ── 数值变更 ──
     "ATK_GAIN":                 AtomSpec("ATK_GAIN", 0.4, "stat", []),
@@ -233,7 +235,15 @@ def build_event_to_atoms() -> dict[str, list[str]]:
     return dict(result)
 
 
+def build_damage_factors() -> dict[str, float | None]:
+    """P52-FIX-2: 从 ATOM_CATALOG 派生 damage_amount_factor 映射表
+    ATOM_BASE_VALUES扩展列——LP_DAMAGE类原子按damage_amount分段缩放时使用
+    """
+    return {k: v.damage_amount_factor for k, v in ATOM_CATALOG.items() if v.damage_amount_factor is not None}
+
+
 # 预计算（模块加载时执行一次）
 ATOM_BASE_VALUES: dict[str, float] = build_base_values()
 ATOM_TO_EVENTS: dict[str, list[str]] = build_atom_to_events()
 EVENT_TO_ATOMS: dict[str, list[str]] = build_event_to_atoms()
+ATOM_DAMAGE_FACTORS: dict[str, float | None] = build_damage_factors()

@@ -220,6 +220,11 @@ def extract_costs(text: str) -> list[CostAtom]:
     # 为每个cost原子填充scope_constraints字段
     _populate_cost_scope_constraints(costs, text)
 
+    # P52-FIX-3: 基于scope_constraints重新计算availability_factor和condition_rarity_penalty
+    # cost_target_availability = product(各scope条件的候选池占比)
+    # scope_constraints越窄→availability_factor越低→condition_rarity_penalty越高
+    _recompute_availability_from_scope(costs)
+
     # P56-FIX-1: 区分deckbuilding_availability和gameplay_availability
     _populate_availability_layers(costs, text)
 
@@ -325,6 +330,53 @@ def _populate_cost_scope_constraints(costs: list[CostAtom], text: str):
 
 
 # ===== P56-FIX-1: availability二维分层 =====
+
+def _recompute_availability_from_scope(costs: list[CostAtom]):
+    """P52-FIX-3: 基于scope_constraints重新计算availability_factor和condition_rarity_penalty
+    
+    cost_target_availability = product(各scope条件的候选池占比)
+    scope_constraints越窄→availability_factor越低→condition_rarity_penalty越高
+    
+    各scope条件类型的默认候选池占比:
+      BATTLE_POSITION FACEUP:    0.70（里侧/表侧约70-30）
+      BATTLE_POSITION FACEDOWN:  0.30
+      CARD_TYPE MONSTER:         0.55（卡组中怪兽约占55%）
+      CARD_TYPE CONTINUOUS_ST:   0.15（永续魔陷占比较低）
+      CARD_TYPE CONTINUOUS_SPELL: 0.08
+      CARD_TYPE CONTINUOUS_TRAP: 0.07
+      CONTROL OWN:               0.50（需要C自身出场控制）
+      CONTROL OPPONENT:          0.10（对方场上满足条件更难）
+      ARCHETYPE:                 0.35（特定字段的候选池占比）
+    """
+    _SCOPE_POOL_RATIO: dict[str, float] = {
+        "BATTLE_POSITION:FACEUP": 0.70,
+        "BATTLE_POSITION:FACEDOWN": 0.30,
+        "CARD_TYPE:MONSTER": 0.55,
+        "CARD_TYPE:CONTINUOUS_ST": 0.15,
+        "CARD_TYPE:CONTINUOUS_SPELL": 0.08,
+        "CARD_TYPE:CONTINUOUS_TRAP": 0.07,
+        "CONTROL:OWN": 0.50,
+        "CONTROL:OPPONENT": 0.10,
+        "ARCHETYPE": 0.35,  # 默认字段候选池
+    }
+    for c in costs:
+        if not c.scope_constraints:
+            continue
+        # 计算product of pool ratios
+        pool_product = 1.0
+        rarity_penalty = 0.0
+        for sc in c.scope_constraints:
+            key = f"{sc.scope_type}:{sc.value}" if sc.value else sc.scope_type
+            ratio = _SCOPE_POOL_RATIO.get(key, _SCOPE_POOL_RATIO.get(sc.scope_type, 0.80))
+            pool_product *= ratio
+            # 越窄的scope→越高的稀缺性惩罚
+            rarity_penalty += (1.0 - ratio) * 0.5
+        # availability_factor = max(原启发值, scope推导值)
+        # 取更保守（更低）的值以反映scope约束的不确定性
+        c.availability_factor = min(c.availability_factor, max(pool_product, 0.15))
+        # condition_rarity_penalty = max(原启发值, scope推导值)
+        c.condition_rarity_penalty = max(c.condition_rarity_penalty, min(rarity_penalty, 0.50))
+
 
 def _populate_availability_layers(costs: list[CostAtom], text: str):
     """P56-FIX-1: 区分deckbuilding_availability（构筑中可得性）和
