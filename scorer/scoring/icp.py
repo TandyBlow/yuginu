@@ -888,11 +888,30 @@ def named_card_dependency_score(card: Card, deck: list[Card]) -> float:
 # ===== P51-ARCH-3: 跨效果约束传播 =====
 
 def _cross_effect_constraint_penalty(card: Card) -> float:
-    """Effect[i]的限制产出→封锁Effect[j]触发条件"""
+    """Effect[i]的限制产出→封锁Effect[j]触发条件
+    
+    P51-ARCH-3: 三类约束传播模式
+    模式1: 攻击限制→攻击宣言触发失效
+    模式2: 条件性自身行为限制/不能发动效果→ON_*触发失效
+    模式3: 召唤限制→召唤触发失效
+    """
     penalty = 0.0
     for i, ei in enumerate(card.effects):
+        # 收集ei的锁类型
+        ei_lock_types = {lock.lock_type for lock in ei.self_lock}
+        has_activation_lock = bool(ei_lock_types & {
+            'LOCK_NO_MONSTER_EFFECT', 'LOCK_ACTIVATE_SPELL',
+            'LOCK_ACTIVATE_TRAP', 'LOCK_ACTIVATE_SPELL_TRAP'
+        })
+        has_summon_lock = bool(ei_lock_types & {
+            'LOCK_NO_SS_AT_ALL', 'LOCK_NO_SS_FROM_DECK',
+            'LOCK_NO_SS_FROM_EXTRA', 'LOCK_NO_SS_FROM_GY',
+            'LOCK_NO_SS_FROM_HAND', 'LOCK_NO_NORMAL_SUMMON'
+        })
+
         for a in ei.atoms:
-            # 自身行为限制→封锁攻击宣言触发
+            # ===== 模式1: 攻击限制→攻击宣言触发失效 =====
+            # SELF_BEHAVIOR_RESTRICTION（条件性不能攻击）
             if a.type == 'SELF_BEHAVIOR_RESTRICTION':
                 for j, ej in enumerate(card.effects):
                     if i == j: continue
@@ -904,6 +923,36 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
                     if i == j: continue
                     if ej.trigger_condition.name == 'ON_ATTACK_DECLARED':
                         penalty += 0.2
+
+        # ===== 模式2: 不能发动效果→ON_*触发失效 =====
+        # 通过self_lock或SELF_BEHAVIOR_RESTRICTION检测
+        blocked_effect_triggers = {
+            'IGNITION', 'CONDITIONAL_IGNITION_FROM_HAND',
+            'CONDITIONAL_IGNITION_FROM_GY', 'CONDITIONAL_IGNITION_FROM_HAND_GY',
+            'CONDITIONAL_IGNITION_FROM_BANISH', 'CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE'
+        }
+        if has_activation_lock:
+            for j, ej in enumerate(card.effects):
+                if i == j: continue
+                if ej.trigger_condition.name in blocked_effect_triggers:
+                    penalty += 0.30
+        # 额外检测: SELF_BEHAVIOR_RESTRICTION涉及'不能发动效果'变体（sub_type=SELF_CANNOT_ACTIVATE）
+        for a in ei.atoms:
+            if a.type == 'SELF_BEHAVIOR_RESTRICTION' and a.sub_type == 'SELF_CANNOT_ACTIVATE':
+                for j, ej in enumerate(card.effects):
+                    if i == j: continue
+                    if ej.trigger_condition.name in blocked_effect_triggers:
+                        penalty += 0.25
+
+        # ===== 模式3: 召唤限制→召唤触发失效 =====
+        blocked_summon_triggers = {
+            'ON_SUMMON', 'ON_SPECIAL_SUMMON', 'ON_NORMAL_SUMMON', 'ON_FLIP_SUMMON'
+        }
+        if has_summon_lock:
+            for j, ej in enumerate(card.effects):
+                if i == j: continue
+                if ej.trigger_condition.name in blocked_summon_triggers:
+                    penalty += 0.40  # 召唤方式被封锁→完全无法触发
     return min(penalty, 1.0)
 
 

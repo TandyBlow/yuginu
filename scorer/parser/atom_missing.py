@@ -52,8 +52,12 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     
     # ===== P51-ARCH-2: SELF_BEHAVIOR_RESTRICTION =====
     # 「自己场上没有其他的「XX」卡存在的场合，这张卡不能攻击」
-    if re.search(r'(?:自己|己方)场上没有其他的?.{0,10}存在的场合[,，]这张卡不能(攻击|发动|作为)', text):
+    m_sbr = re.search(r'(?:自己|己方)场上没有其他的?.{0,10}存在的场合[,，]这张卡不能(攻击|发动|作为)', text)
+    if m_sbr:
+        behavior = m_sbr.group(1)
+        sub_map = {'攻击': 'SELF_CANNOT_ATTACK', '发动': 'SELF_CANNOT_ACTIVATE', '作为': 'SELF_CANNOT_BE_USED_AS_MATERIAL'}
         atoms.append(AtomEffect(type='SELF_BEHAVIOR_RESTRICTION', base_value=-1.2,
+                                sub_type=sub_map.get(behavior, ''),
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== P51-ARCH-1: NORMAL_SUMMON_COST_REDUCTION =====

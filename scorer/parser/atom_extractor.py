@@ -372,7 +372,7 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
                 qty = 3.0 + 2  # 灵摆刻度永远在场→+2
             else:
                 qty = 3.0
-            atoms.append(AtomEffect(type="BOUNCE_MASS", base_value=3.2, quantity=int(qty), scopes_groups=scopes, target_owner="OPPONENT"))
+            atoms.append(AtomEffect(type="BOUNCE_MASS", base_value=3.2, quantity=qty, scopes_groups=scopes, target_owner="OPPONENT"))
         else:
             atoms.append(AtomEffect(type="BOUNCE", base_value=1.5, scopes_groups=scopes, target_owner="OPPONENT"))
     elif '解放' in text and '对方场' in text:

@@ -584,7 +584,7 @@ class AtomEffect:
     type: str  # 如 DRAW, SEARCH, DESTROY, SS_FROM_DECK 等
     sub_type: str = ""
     base_value: float = 0.0
-    quantity: int = 1
+    quantity: float = 1.0
     source_locations: set[str] = field(default_factory=set)
     scopes_groups: list[list[ScopeCondition]] = field(default_factory=list)
     rider: str = ""  # 如 IGNORE_SUMMON_COND
