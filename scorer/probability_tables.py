@@ -350,7 +350,7 @@ def estimate_tributes_for_threshold(threshold_value: int, avg_stat_in_pool: floa
 # ===== P56-ARCH-2: TriggerSubject timing_window修正 =====
 TRIGGER_SUBJECT_TIMING_MODIFIERS: dict[str, float] = {
     "OPPONENT": 1.0,              # 基准（对方回合事件）
-    "SELF_OR_OPPONENT": 1.10,     # 明确定义双方→略宽
+    "SELF_OR_OPPONENT": 1.20,     # 明确定义双方→比OTHER宽0.05
     "OTHER": 1.15,                # "其他卡"→包含双方但比显式OR窄
     "SELF_ONLY": 0.80,            # 仅己方→最窄
 }
