@@ -253,6 +253,11 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None):
     cost_bonus = _calc_cost_synergy_bonus(card, deck)
     pendulum_scale_bonus = _calc_pendulum_scale_synergy(card, deck)
 
+    # P54-ARCH-1: 元效果协同（§2.3.2.5→§5.10 meta_effect_synergy）
+    # C的元效果赋予X属性→X的价值提升反映为C→X的TO（触发出）贡献
+    from scoring.icp import _calc_meta_effect_synergy
+    meta_synergy_bonus = _calc_meta_effect_synergy(card, deck)
+
     from synergy.causal_chain import calculate_chain_bonus
     chain_bonus = calculate_chain_bonus(card, deck, max_depth=3)
 
@@ -261,7 +266,7 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None):
         from synergy.combo_search import combo_bonus_for_card
         combo_bonus = combo_bonus_for_card(card.name, combo_paths)
 
-    syn = 2.5 + ti + to - ns + role_score + trait_syn + cost_bonus + chain_bonus + combo_bonus + pendulum_scale_bonus
+    syn = 2.5 + ti + to - ns + role_score + trait_syn + cost_bonus + chain_bonus + combo_bonus + pendulum_scale_bonus + meta_synergy_bonus
     syn = _sigmoid_scale(syn)
     return round(clamp(syn, 0, 10), 1)
 

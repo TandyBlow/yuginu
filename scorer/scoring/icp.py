@@ -842,17 +842,18 @@ def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
     if tc_name.startswith('ON_'):
         return True
 
-    # 墓地/除外起动效果——升级SS2后对方回合极有用
+    # 起动效果→升级SS2后成为Quick Effect阻抗（§2.3.2.2规范）
+    # 包含：墓地/除外/手卡的起动效果——SS2后在对方回合极有用
     if tc in (TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
               TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
-              TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH):
+              TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
+              TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
+              TriggerCondition.IGNITION_FROM_HAND):
         return True
 
     # 标准起动效果——只能在己方主要阶段发动
     if tc in (TriggerCondition.IGNITION,
-              TriggerCondition.IGNITION_FROM_HAND,
               TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
-              TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
               TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE):
         return False
 
