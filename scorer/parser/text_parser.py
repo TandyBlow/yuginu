@@ -149,15 +149,20 @@ def _filter_psct_notes(text: str) -> str:
     psct = re.compile(
         r'^●?(?:从卡组|从墓地|从手卡|从额外卡组|把场上|把墓地|把额外卡组)'
         r'.{0,30}的效果[。]?\s*$', re.MULTILINE)
+    # 匹配无效果编号标记的纯前导句（如"这个卡名的效果1回合只能使用1次"）
     freq = re.compile(
         r'^[^①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:1回合|只能|最多|各能)'
         r'[^①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:使用|发动|特殊召唤|有)'
         r'[^①②③④⑤⑥⑦⑧⑨⑩\n]*?[。]?\s*$', re.MULTILINE)
-    # 更激进的备用匹配：含"1回合只能"的无效果关键词行
+    # P27/P28: 匹配含效果编号的频率前导句（如"这个卡名的①②③的效果1回合各能使用1次"）
+    freq_effect = re.compile(
+        r'^这个卡名的[\u2460-\u2473]*的?效果1回合(?:各能使用1次|只能使用1次)[。]?\s*$', re.MULTILINE)
+    # 更激进的备用匹配：含"1回合只能"的无效果关键词行（兜底）
     freq2 = re.compile(
         r'^[^\n]*?1回合(?:只能|最多|各能)[^\n]*?(?:使用|发动|次|张)[^\n]*?[。]?\s*$', re.MULTILINE)
     chain_lock = re.compile(r'^同一连锁上不能发动[。]?\s*$', re.MULTILINE)
     text = freq.sub('', text)
+    text = freq_effect.sub('', text)
     text = freq2.sub('', text)
     text = psct.sub('', text)
     text = chain_lock.sub('', text)
@@ -560,12 +565,15 @@ def _extract_selective_hard_opt(text: str) -> dict[int, FrequencyRestriction]:
     P54-FIX-5: 同时提取SHARED_OPT共享OPT声明
     """
     result = {}
-    # P27: HARD_OPT_PER_EFFECT_SELECTIVE——单个编号单向频率限制（如"②的效果1回合只能使用1次"）
-    m = re.search(r'这个卡名的([\u2460-\u2473])的效果1回合只能使用1次', text)
+    # P27: HARD_OPT_PER_EFFECT_SELECTIVE——单个/多个编号单向频率限制（如"②的效果1回合只能使用1次"或"①②的效果1回合只能使用1次"）
+    # 若声明提及多个编号，所有提及编号均受HARD_OPT_PER_EFFECT_SELECTIVE限制
+    m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合只能使用1次', text)
     if m:
-        num = ord(m.group(1)) - ord('\u2460') + 1
-        result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
-    m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合各能使用1次', text)
+        for ch in m.group(1):
+            num = ord(ch) - ord('\u2460') + 1
+            result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
+    # P27: HARD_OPT_PER_EFFECT——支持带「的」和不带「的」两种变体
+    m = re.search(r'这个卡名的([\u2460-\u2473]+)的?效果1回合各能使用1次', text)
     if m:
         for ch in m.group(1):
             num = ord(ch) - ord('\u2460') + 1

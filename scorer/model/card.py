@@ -741,9 +741,9 @@ class SummonMaterialCondition:
 
 @dataclass
 class MaterialRequirement:
-    """P56-FIX-6: 素材需求结构
-    从素材行提取结构化召唤起源约束（如"从额外卡组特殊召唤的怪兽"→SUMMON_ORIGIN:FROM_EXTRA_DECK）
-    与extra_constraints（字符串型兜底字段）的区别：summon_origin_constraints是结构化的ScopeCondition列表
+    """P56-FIX-6/28: 素材需求结构
+    从素材行（超量/融合/链接/同调）提取结构化召唤起源约束。
+    §4.1.2: 供ISD计算使用，不在ICP中生成Effect。
     """
     description: str = ""
     min_count: int = 1
@@ -751,6 +751,22 @@ class MaterialRequirement:
     monsters_only: bool = True
     summon_origin_constraints: list[ScopeCondition] = field(default_factory=list)
     extra_constraints: str = ""  # 字符串型兜底字段
+    # P28: 超量素材字段
+    rank: int | None = None              # 超量等级（第1捕获组）
+    requires_same_level: bool = False    # 超量：要求所有素材同等级（默认True）
+    # P28: 通用约束字段（适用于所有素材类型）
+    attribute_restriction: str = ""      # 属性约束（如"暗"）
+    race_restriction: str = ""           # 种族约束（如"龙族"）
+    archetype_restriction: str = ""      # 字段约束（如"六武众"）
+    # P28: 怪兽卡类型约束（链接/同调）
+    required_monster_card_type: str = "" # 如"LINK" / "SYNCHRO" / "FUSION" / "XYZ" / "PENDULUM" / "RITUAL"
+    # P28: 关系约束（链接素材"卡名不同"）
+    relational_constraints: list[str] = field(default_factory=list)
+    # P28: "至少1只必须满足"约束（如"包含「字段」怪兽"）
+    at_least_one_must_match: str = ""
+    # P28: 同调素材字段
+    requires_tuner: bool = False         # 需要调整怪兽
+    requires_non_tuner: bool = False     # 需要调整以外的怪兽
 
 
 @dataclass
@@ -888,6 +904,8 @@ class Card:
     summon_frequency_restriction: FrequencyRestriction | None = None
     # §2.6: 卡名级发动次数限制——从「XX」在1回合只能发动1张提取的卡名
     frequency_restriction_source: str = ""
+    # P28: 素材需求结构化数据（从超量/融合/链接/同调素材行提取，§4.1.2 供ISD计算）
+    material_requirement: MaterialRequirement | None = None
     # P23: 指名关联参考图边列表
     reference_graph_edges: list = field(default_factory=list)
     # P29: 装备上限限制
