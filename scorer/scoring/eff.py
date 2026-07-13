@@ -24,14 +24,44 @@ def calculate_efficiency(card: Card) -> float:
             cost_weights = {
                 "COST_TRIBUTE": 1.5, "COST_DISCARD": 1.0,
                 "COST_SEND_TO_GY": 1.0, "COST_BANISH": 1.5,
-                "COST_LP": 0.001,  # 每1 LP = 0.001
+                "COST_LP": 0.0005,  # 每1 LP = 0.0005（与icp.py的COST_LP -0.0005绝对值一致）
                 "COST_DETACH_XYZ_MATERIAL": 0.8,
                 "COST_RETURN_TO_HAND": 1.2,
                 "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": 2.0,
+                # P52-FIX-5: 完整cost类型覆盖（与icp.py _calculate_cost_penalty保持一致）
+                "COST_BANISH_FROM_HAND": 1.8, "COST_TRIBUTE_SELF": 1.0,
+                "COST_DESTROY_OWN": 1.2, "COST_REMOVE_COUNTERS": 0.3,
+                "COST_BANISH_SELF": 2.0,
+                "COST_BANISH_SELF_FROM_FIELD": 3.0,  # 从场上除外（活跃资源损失）
+                "COST_BANISH_SELF_FROM_GY": 1.5,     # 从墓地除外（死资源→机会成本低）
+                "COST_TRIBUTE_THRESHOLD": 2.0,        # 每单位期望解放
+                "COST_BANISH_FROM_DECK_NAMED": 3.5,
+                "COST_SELF_LP_HALF": 4.0,             # 基本分变成一半
+                "COST_SEND_SELF_TO_GY_FROM_HAND": 2.0,
             }
             raw_cost = cost_weights.get(cost.type, 0.5) * cost.quantity
             # P52-ARCH-1: cost_effective（含condition_rarity和synergy_rebate修正）
             cost_effective = raw_cost * (1.0 + cost.condition_rarity_penalty) * (1.0 - min(cost.synergy_rebate, 0.40))
+            # P52-ARCH-4: cost_as_effect_flag——"成本即价值"标记
+            if cost.cost_as_effect_flag:
+                cost_effective *= 0.3  # cost=主要战略产出→惩罚大幅降低
+            # P56-FIX-1: deckbuilding_availability/gameplay_availability分层
+            cost_effective *= max(cost.deckbuilding_availability, 0.1) * max(cost.gameplay_availability, 0.05)
+            # P53-ARCH-6: 阈值收敛cost
+            if cost.threshold_converge is not None:
+                tc = cost.threshold_converge
+                cost_effective *= tc.N_expected  # 期望解放数量倍乘
+            # P52-FIX-1: COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY细粒度修正
+            if cost.type == "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY":
+                for sc in cost.scope_constraints:
+                    if sc.scope_type == "BATTLE_POSITION" and sc.value == "FACEUP":
+                        cost_effective *= 1.15
+                    if sc.scope_type == "CARD_TYPE" and sc.value in ("CONTINUOUS_ST", "CONTINUOUS_SPELL", "CONTINUOUS_TRAP"):
+                        cost_effective *= 1.12
+            # P50-FIX-8: COST_BANISH_FROM_DECK_NAMED确定性损失
+            if cost.type == "COST_BANISH_FROM_DECK_NAMED":
+                if cost.scope and cost.scope.scope_type == "EXACT_NAME":
+                    cost_effective *= 1.25  # 额外确定性损失惩罚
             # P52-FIX-5: conditional_cost_penalty
             # 反映"成本不是随时可支付"的经济代价
             # 注：公式使用cost_effective（含所有修正）而非raw_cost

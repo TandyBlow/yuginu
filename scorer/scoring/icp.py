@@ -192,6 +192,7 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
             TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
             TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
             TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE,
         )
         and effect.compound_trigger is None  # 无CompoundTrigger（无需存活到特定阶段）
     )

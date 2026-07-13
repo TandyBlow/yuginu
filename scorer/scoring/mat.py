@@ -270,6 +270,10 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
     # gy_vul仅墓地脆弱性(通用0.65×2.0≈1.3的基础威胁)
     # 场上stat_vul_penalty=0，floodgate_flip_vul_penalty=0
     # 对手去除威胁值×0.20（仅反制"召唤被无效"可影响IGNITION效果）
+    # 关键守卫：无视CompoundTrigger（无需存活到特定阶段）
+    has_compound_trigger = any(
+        e.compound_trigger is not None for e in card.effects
+    )
     is_ignition_only = all(
         e.trigger_condition in (
             TriggerCondition.IGNITION, TriggerCondition.IGNITION_FROM_HAND,
@@ -278,9 +282,10 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
             TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
             TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
             TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE,
         )
         for e in card.effects if e.trigger_condition != TriggerCondition.UNKNOWN
-    ) and len(card.effects) > 0
+    ) and len(card.effects) > 0 and not has_compound_trigger
 
     # 1. ATK脆弱性 —— IGNITION豁免：跳过（效果已经兑现，对手战破无法阻止）
     if card.card_type == CardType.MONSTER and card.atk is not None and not is_ignition_only:
