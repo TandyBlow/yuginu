@@ -275,6 +275,9 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
             # 灵摆怪兽自毁后去额外卡组→可回收→discount=0.55
             if card.pendulum_scale is not None:
                 base *= 0.55  # pendulum_recycle_discount
+            else:
+                # 非灵摆怪兽：永久损失场上存在+墓地资源位置，无回收机制
+                base = -2.5
             # 检查自身其他效果可否再利用自毁后的状态
             has_designed_synergy = _check_post_destruct_synergy(card, atom)
             if has_designed_synergy:
