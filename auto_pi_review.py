@@ -101,33 +101,22 @@ def read_framework_lines(x: int) -> tuple:
 
 def build_task_prompt(x: int, chunk: str) -> str:
     """Build the task prompt for the pi instance."""
-    prompt = f"""Please complete the following code review task carefully:
+    # Only show first 500 chars as preview
+    preview = chunk[:500]
+    prompt = f"""Quick spec-code alignment check:
 
-## Task
-Review the scoring framework spec at {FRAMEWORK_FILE}, lines {x} to {x + STEP}.
-
-The chunk starts with:
+Read ygo_card_scoring_framework.md lines {x} to {x + STEP}. The chunk begins:
 ```
-{chunk[:800]}
+{preview}
 ```
 
-## Requirements
-1. Check EVERY specification, data structure, algorithm, enum value, formula, and parameter described in this chunk.
-2. Find the corresponding implementation in the scorer/ Python code directory.
-3. Identify ALL cases where:
-   - The spec describes something NOT implemented in code
-   - The code implementation differs from the spec
-   - The spec has enum values / fields / functions missing from code
-4. Fix each issue found by modifying the scorer/ Python code.
-5. After all fixes, run: git add -A && git commit -m "fix: spec alignment for lines {x}-{x+STEP}"
+For each spec item in this chunk, verify it exists in scorer/ Python code.
+Focus on: enum values, data class fields, function signatures, formulas.
 
-## IMPORTANT
-- If EVERYTHING in this chunk is already correctly implemented in the code, respond with just: NO_ISSUES_FOUND
-- If you find and fix issues, respond with: ISSUES_FIXED and list what you fixed
-- DO NOT modify ygo_card_scoring_framework.md - only modify scorer/ Python files
-- Ensure your fixes don't break existing functionality
+If ALL are implemented: reply ONLY "NO_ISSUES_FOUND"
+If anything missing/wrong: fix it in scorer/, commit, reply "ISSUES_FIXED: <list>"
 
-Begin review now."""
+DO NOT modify the .md file. Be fast - skip items that clearly exist."""
     return prompt
 
 
@@ -137,6 +126,8 @@ def run_pi_instance(task_prompt: str, x: int, pi_path: str = "pi") -> dict:
     Returns {"issues_found": bool, "output": str, "error": str|None}
     """
     log(f"  [SPAWN] Starting pi instance for x={x}...")
+    start_time = time.time()
+    max_wait = 900  # 15 minutes max per instance
 
     try:
         proc = subprocess.Popen(
@@ -151,64 +142,95 @@ def run_pi_instance(task_prompt: str, x: int, pi_path: str = "pi") -> dict:
             bufsize=1,
         )
 
-        # Send prompt command
+        # Send prompt (do NOT close stdin - pi RPC stays alive for streaming)
         cmd = json.dumps({"type": "prompt", "message": task_prompt}, ensure_ascii=False)
         proc.stdin.write(cmd + "\n")
         proc.stdin.flush()
 
         output_lines = []
         agent_ended = False
+        response_received = False
 
+        # Read stdout line by line until agent_end or timeout
         try:
             for line in proc.stdout:
                 output_lines.append(line)
+                elapsed = time.time() - start_time
+                if elapsed > max_wait:
+                    log(f"  [WARN] Max wait ({max_wait}s) exceeded, killing...")
+                    break
                 try:
                     event = json.loads(line.strip())
-                    if event.get("type") == "agent_end":
+                    ev_type = event.get("type", "")
+                    if ev_type == "response":
+                        response_received = True
+                        if not event.get("success", True):
+                            log(f"  [WARN] pi rejected prompt: {json.dumps(event, ensure_ascii=False)[:200]}")
+                    if ev_type == "agent_end":
                         agent_ended = True
+                        log(f"  [INFO] agent_end received after {elapsed:.0f}s")
                         break
+                    if ev_type == "error":
+                        log(f"  [ERROR] pi error event: {json.dumps(event, ensure_ascii=False)[:300]}")
                 except json.JSONDecodeError:
                     pass
         except Exception as e:
             log(f"  [WARN] stdout read error: {e}")
 
-        # Wait for process to finish
+        # Now close stdin and wait for process
         try:
-            proc.wait(timeout=30)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-            log("  [WARN] Process timed out during wait")
+            proc.stdin.close()
+        except Exception:
+            pass
 
-        # Check for stderr
+        # Ensure process is terminated
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            log("  [WARN] Process did not exit, killing...")
+            proc.kill()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                pass
+
+        # Read stderr
         try:
             stderr_output = proc.stderr.read()
         except Exception:
             stderr_output = ""
 
         full_output = "".join(output_lines)
+        elapsed_total = time.time() - start_time
+        log(f"  [INFO] Instance done in {elapsed_total:.0f}s, agent_ended={agent_ended}, output_lines={len(output_lines)}")
+
+        # Show last few lines of output for debugging
+        if not agent_ended and len(output_lines) > 0:
+            last_lines = output_lines[-3:]
+            log(f"  [DEBUG] Last output lines: {[l.strip()[:150] for l in last_lines]}")
+        if stderr_output and stderr_output.strip():
+            log(f"  [DEBUG] stderr: {str(stderr_output)[:300]}")
 
         # Determine if issues were found:
-        # Method 1: Check output for keywords
         output_lower = full_output.lower()
         explicit_no_issues = (
             "no_issues_found" in output_lower
             or "no issues found" in output_lower
         )
-
-        # Method 2: Check git for changes (most reliable)
         has_git_changes = git_has_changes()
 
-        # Decision logic:
-        # - If git has changes -> issues were found and fixed
-        # - If no git changes AND explicit NO_ISSUES_FOUND -> no issues
-        # - If no git changes but no explicit statement -> ambiguous, treat as no issues
         if has_git_changes:
             issues_found = True
         elif explicit_no_issues:
             issues_found = False
         else:
-            # No changes and no explicit statement - likely no issues
             issues_found = False
+
+        if not agent_ended and not response_received:
+            error_msg = f"pi instance did not respond within {max_wait}s"
+            if stderr_output and str(stderr_output).strip():
+                error_msg += f"; stderr: {str(stderr_output)[:200]}"
+            return {"issues_found": False, "output": full_output[:3000], "stderr": str(stderr_output)[:1000], "agent_ended": False, "error": error_msg}
 
         return {
             "issues_found": issues_found,
@@ -220,19 +242,14 @@ def run_pi_instance(task_prompt: str, x: int, pi_path: str = "pi") -> dict:
 
     except FileNotFoundError:
         return {
-            "issues_found": False,
-            "output": "",
-            "stderr": "",
+            "issues_found": False, "output": "", "stderr": "",
             "agent_ended": False,
             "error": "pi command not found. Make sure pi is installed and in PATH.",
         }
     except Exception as e:
         return {
-            "issues_found": False,
-            "output": "",
-            "stderr": "",
-            "agent_ended": False,
-            "error": str(e),
+            "issues_found": False, "output": "", "stderr": "",
+            "agent_ended": False, "error": str(e),
         }
 
 
