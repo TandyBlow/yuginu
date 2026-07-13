@@ -192,6 +192,12 @@ class AtomEffect:
     target_owner: str = ""  # OWN / OPPONENT / ANY
     battle_position: str = ""
     duration: str = ""
+    # P47-SYSFIX-GAP1: 保护目标的区分——SELF(自身保护) vs SCOPE_OTHERS(授予他人) vs SCOPE_ALL(全体含自身)
+    protection_target: str = "SELF"  # SELF / SCOPE_OTHERS / SCOPE_ALL
+    # P47-SYSFIX-GAP2: 授予型保护上的受益者粒度频率(per-beneficiary per-turn)
+    per_beneficiary_frequency: int = -1  # -1=无此约束, 1=每个受益者每回合1次, 2=每回合2次...
+    # P47-SYSFIX-GAP8: 响应型去除标记——在对方发动效果时响应性去除
+    is_responsive_removal: bool = False
 
 
 @dataclass

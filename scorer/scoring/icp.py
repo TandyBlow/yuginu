@@ -103,6 +103,24 @@ def _calculate_effect_icp(effect: Effect, card: Card) -> float:
         timing_mult = 1.0  # 代破始终适用
         speed_mult = 1.0
 
+    # P47-SYSFIX-GAP14: PASSIVE效果VUL生存联动
+    # 当触发条件是PASSIVE时，timing_window应受C自身VUL影响
+    # C越脆弱，PASSIVE效果的有效持续时间越短
+    if effect.trigger_condition == TriggerCondition.PASSIVE:
+        # 估算VUL因子——基于ATK粗略估算（避免循环依赖）
+        atk = card.atk or 1500
+        if atk >= 3000: vul_factor = 0.95
+        elif atk >= 2500: vul_factor = 0.90
+        elif atk >= 2000: vul_factor = 0.80
+        elif atk >= 1500: vul_factor = 0.70
+        else: vul_factor = 0.55
+        # PASSIVE光环怪兽额外脆弱：被去除=全队失保
+        for a in effect.atoms:
+            if a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
+                vul_factor *= 0.85  # 光环怪兽战略价值高→对手优先去除
+                break
+        timing_mult *= vul_factor
+
     # P44-GAP-3A/B/C: opponent_self_select_discount — 对方自选去除打折
     opponent_self_select = bool(re.search(
         r'对方(?:必须)?从(?:自身|自己)的.{0,10}(?:除外|送去墓地|回到)',
@@ -125,7 +143,7 @@ def _calculate_effect_icp(effect: Effect, card: Card) -> float:
         if atom.rider == "IGNORE_SUMMON_COND":
             base *= 1.5
         if atom.quantity > 1:
-            if atom.quantity >= 99:  # '全部'
+            if atom.quantity >= 99:  # '全部' legacy fallback
                 base *= 2.5  # 期望同时去除2~3张
             elif atom.quantity > 3:
                 # 最多N — 上下界天花板
@@ -137,12 +155,29 @@ def _calculate_effect_icp(effect: Effect, card: Card) -> float:
             else:
                 base *= atom.quantity
 
+        # P47-SYSFIX-GAP1: 授予型保护（光环效果）base_value增强
+        # 当protection_target==SCOPE_OTHERS时，保护价值×1.5~2.0（团队价值）
+        if atom.protection_target == "SCOPE_ALL":
+            base *= 2.0  # 全体保护（含自身）
+        elif atom.protection_target == "SCOPE_OTHERS":
+            base *= 1.6  # 仅保护他人，自身无保护
+        
+        # P47-SYSFIX-GAP2: 授予型保护的per-beneficiary频率折减
+        if atom.per_beneficiary_frequency > 0:
+            # 每个受益者每回合只能享受N次 → 对连续战破场景需打折
+            base *= 0.85  # 非终身免疫，有单回合使用上限
+
+        # P47-SYSFIX-GAP8: 响应型去除——在对方发动效果时响应性破坏
+        # 窗口极窄但打断价值高 → base上调但timing下调
+        if atom.is_responsive_removal:
+            base *= 1.25  # 打断价值溢价
+
         # P42-GAP-5: Spirit回手原子物理频率约束已在_aggregate_frequency中处理
         # P43-GAP-2: Spirit ISD折扣已在acc.py中通过ritual_isd_adjustment处理
 
         atom_value = base * quality * source * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
         # P44-GAP-3: 对方自选去除折扣
-        if atom.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY"):
+        if atom.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
             atom_value *= self_select_discount
         # P45-DIV-FLEX: CHOOSE_ONE模态灵活性溢价
         if effect.frequency_restriction == FrequencyRestriction.CHOOSE_ONE_PER_TURN:
@@ -314,6 +349,16 @@ def _shared_resource_penalty(card: Card) -> float:
     has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.effects)
     if has_sub:
         return -0.3  # 代破可主动牺牲→VUL改善（不脆弱）
+
+    # P47-SYSFIX-GAP14: PASSIVE光环怪兽的存活依赖性——
+    # 当C有授予型PASSIVE保护效果时，C自身的脆弱性反向约束保护的有效持续时间
+    # 此惩罚在ICP计算中通过VUL联动体现（见_calculate_effect_icp中的PASSIVE survival_VUL）
+    for eff in card.effects:
+        if eff.trigger_condition == TriggerCondition.PASSIVE:
+            for a in eff.atoms:
+                if a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
+                    # C是光环怪兽——保护价值受C自身VUL约束
+                    return -0.2  # 微调：光环怪兽比纯自身保护稍脆弱
 
     return 0.0
 

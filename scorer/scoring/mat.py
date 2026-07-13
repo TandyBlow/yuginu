@@ -123,6 +123,23 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
     if not has_any_self_lock and profile["negates"] >= 3:
         score += 0.8  # 无自肃+对方有阻抗→C可灵活应对
 
+    # P47-SYSFIX-GAP17: 主动干扰能力——C对对手施加阻抗的能力
+    # 检测C是否具有对手回合的响应的去除/无效效果
+    active_disruption = 0.0
+    for e in card.effects:
+        if e.spell_speed >= 2:
+            for a in e.atoms:
+                at = a.type or ""
+                # 对方回合响应型去除
+                if at in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", 
+                          "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
+                    if '对方' in (e.condition_text + e.effect_text):
+                        active_disruption += 1.0
+                # 对方回合无效效果
+                if at.startswith("NEGATE"):
+                    active_disruption += 1.5
+    score += min(active_disruption, 2.5)
+
     return clamp(score, 0, 10)
 
 
@@ -223,6 +240,15 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
     # 5. 代破
     has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.effects)
     if has_sub: score += 1.0
+
+    # P47-SYSFIX-GAP13: 光环怪兽死亡连锁反应——C是光环怪兽时，死亡影响全队
+    for e in card.effects:
+        if e.trigger_condition == TriggerCondition.PASSIVE:
+            for a in e.atoms:
+                if a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
+                    # 光环怪兽战略价值高→对手优先去除→VUL降低
+                    score -= 0.8  # 战略级脆弱性
+                    break
 
     # 6. 对手去除密度修正
     if profile["removals"] > 15: score -= 1.5

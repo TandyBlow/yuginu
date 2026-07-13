@@ -22,10 +22,15 @@ def segment_effects(card: Card) -> list[Effect]:
     text = _normalize_newlines(text)
     if card.monster_type == MonsterType.NORMAL:
         return []
+    # P47-SYSFIX-ISSUE5: 提取编号选择性HARD_OPT声明，在过滤前保存
+    selective_hard_opts = _extract_selective_hard_opt(text)
     text = _filter_psct_notes(text)
     text = _strip_preamble(text, card)
     text = re.sub(r'\u300c[^\u300d]+\u300d\u964d\u4e34[\u3002\uff0c]?', '', text).strip()
-    return _segment_text(card, text)
+    effects = _segment_text(card, text)
+    # P47-SYSFIX-ISSUE5: 将选择性HARD_OPT应用到匹配的效果编号
+    _apply_selective_hard_opt(effects, selective_hard_opts)
+    return effects
 
 
 def _normalize_newlines(text: str) -> str:
@@ -137,7 +142,14 @@ def _parse_numbered(card: Card, text: str) -> list[Effect]:
 
 
 def _strip_preamble(text: str, card: Card) -> str:
+    """剥离前导句——仅剥离卡片级别的规则声明与召唤条件，不处理编号效果内的文本。
+    
+    P47-SYSFIX-EMP2: 移除'1回合1次...发动'模式——此模式常出现在编号效果内部
+    (如'②：1回合1次，自己主要阶段才能发动')，剥离会导致IGNITION触发词丢失。
+    频率限制由_frequency()独立处理。
+    """
     patterns = [
+        # === 召唤规则（卡片级前导） ===
         r'这张卡用.+才能从额外卡组特殊召唤[。，]?',
         r'这张卡不能通常召唤[。，]?必须用.+才能特殊召唤[。，]?',
         r'这张卡不能通常召唤[。，]?',
@@ -150,7 +162,18 @@ def _strip_preamble(text: str, card: Card) -> str:
         r'自己·对方回合[，,]把这张卡从手卡送去墓地才能发动[。，]?',
         r'这张卡在灵摆区域存在[，,].{0,30}才能发动[。，]?',
         r'这张卡只要在场上·墓地存在[，,]当作通常怪兽使用[。，]?',
-        r'1回合1次[，,].{0,10}(?:可以|才能).{0,10}发动[。，]?',
+        # === 融合素材行剥离（P47-SYSFIX-INFRA1） ===
+        # 模式A: 「指定卡名」＋「字段」怪兽×N
+        r'\u300c[^\u300d]+\u300d[＋\+](?:\u300c[^\u300d]+\u300d)?(?:.{0,30})?怪兽[×x](\d+)',
+        # 模式B: 「字段」怪兽×N 或 种族族怪兽×N（不指名素材）
+        r'(?:.{0,20}(?:族|属性))?怪兽[×x](\d+)只',
+        # 模式C: 怪兽(等级X)＋怪兽(XX)+... （同调素材行保留给_text_segment处理）
+        # 同调素材行 & 超量素材行 保留（非融合怪兽才有）
+        # 模式D: 链接素材行（已在_segment_text前处理）
+        # === 二重怪兽前导 ===
+        r'●.{0,10}(?:再度召唤|二重召唤).{0,20}[。，]?',
+        # === 灵摆效果文本中的'自己不能灵摆召唤...'前导 ===
+        r'^自己.{0,10}不能(?:灵摆|特殊)召唤[。，]?',
     ]
     for pat in patterns:
         text = re.sub(pat, '', text).strip()
@@ -184,6 +207,27 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     eff.alternative_trigger = _build_alternative_trigger(text)
     eff.atoms = extract_atoms(text, card)
     eff.costs = _extract_costs(text)
+    # P47-SYSFIX-INFRA2: PASSIVE zone限定提取
+    if eff.trigger_condition == T.PASSIVE:
+        if re.search(r'在怪兽(?:卡)?区域存在', text):
+            eff.trigger_constraint = TriggerConstraint(constraint_type="SELF_IN_MONSTER_ZONE")
+    # P47-SYSFIX-INFRA4: ON_OTHER_CARD_ACTIVATE sub_type推断
+    # 注意: 不覆盖已有的FIELD_CONDITION等约束，而是在其基础上添加sub_type
+    if eff.trigger_condition == T.ON_OTHER_CARD_ACTIVATE:
+        sub_type_ct = None
+        if re.search(r'(?:怪兽的效果|怪兽效果)', text):
+            sub_type_ct = "OPPONENT_MONSTER_EFFECT_ACTIVATION"
+        elif re.search(r'魔法卡', text):
+            sub_type_ct = "OPPONENT_SPELL_ACTIVATION"
+        elif re.search(r'陷阱卡', text):
+            sub_type_ct = "OPPONENT_TRAP_ACTIVATION"
+        if sub_type_ct:
+            if eff.trigger_constraint is None:
+                eff.trigger_constraint = TriggerConstraint(constraint_type=sub_type_ct)
+            elif eff.trigger_constraint.constraint_type in ("FIELD_CONDITION", "FIELD_CONDITION_CARDTYPE_COUNT"):
+                # 复合约束: 保留FIELD_CONDITION, 将sub_type存储为scope
+                eff.trigger_constraint.scope = ScopeCondition(
+                    scope_type="TRIGGER_SUBTYPE", value=sub_type_ct)
     if eff.trigger_condition == TriggerCondition.UNKNOWN and not eff.atoms and not eff.costs:
         return None
     return eff
@@ -288,10 +332,14 @@ def _detect_trigger(text: str, card: Card) -> TriggerCondition:
     if re.search(r'(?:可以作为|可以当作)\d+只(?:的)?(?:数量解放|解放|祭品)', text):
         return T.USE_FACILITATION
 
-    # 3. PASSIVE / PASSIVE_SUBSTITUTE
+    # 3. PASSIVE / PASSIVE_SUBSTITUTE — P47-SYSFIX-INFRA2: 提取zone限定
     if ('作为代替' in text or '可以作为代替' in text) and '才能发动' not in text:
         return T.PASSIVE_SUBSTITUTE
     if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text:
+        # 提取passive_zone: MONSTER_ZONE vs FIELD (generic)
+        if re.search(r'在怪兽(?:卡)?区域存在', text):
+            # 标记到effect的passive_zone，在_parse_single_effect中处理
+            pass  # 由调用方设置
         return T.PASSIVE
 
     # 4. FLIP
@@ -311,6 +359,13 @@ def _detect_trigger(text: str, card: Card) -> TriggerCondition:
         if re.search(r'(?:怪兽效果|魔法|陷阱).{0,5}发动', text):
             return T.ON_OTHER_CARD_ACTIVATE
         return T.ON_ANY
+
+    # 6b. P47-SYSFIX-INFRA4: 检测ON_OTHER_CARD_ACTIVATE的子类型
+    # "对方场上的怪兽的效果发动时" → MONSTER_EFFECT_ONLY
+    # "对方把魔法卡发动时" → SPELL_ONLY
+    # "对方把陷阱卡发动时" → TRAP_ONLY
+    if re.search(r'对方.{0,15}(?:怪兽的效果|怪兽效果).{0,5}发动', text):
+        return T.ON_OTHER_CARD_ACTIVATE  # sub_type将在_parse_single_effect中设置
 
     # 7. 召唤事件
     summon = [
@@ -433,6 +488,10 @@ def _detect_trigger(text: str, card: Card) -> TriggerCondition:
         # 默认：魔法·陷阱卡发动 = IGNITION
         return T.IGNITION
 
+    # 14. P47-SYSFIX: 融合素材行未剥离 → 剩余文本为空或纯素材格式 → UNKNOWN
+    if re.match(r'^[\u300c\+×x\d\s怪兽只族属性]+$', text):
+        return T.SUMMON_RULE  # 素材行残余，按召唤规则处理
+
     return T.UNKNOWN
 
 
@@ -455,7 +514,9 @@ def _spell_speed(eff: Effect, card: Card, text: str) -> int:
             if re.search(p, text): return 2
     if tc == T.ON_SPECIAL_SUMMON_ATTEMPT: return 2
     if card.card_type == CardType.MONSTER and '对方' in text:
-        if re.search(r'对方(?:特殊召唤|召唤|把怪兽|把卡|发动|进行)', text): return 2
+        # P47-SYSFIX-EMP3: 允许"对方"与动作词之间有最多15个中间修饰文本
+        # 覆盖"对方场上的怪兽的效果发动时"等语序（"场上"位于"对方"和"发动"之间）
+        if re.search(r'对方.{0,15}(?:特殊召唤|召唤|把怪兽|把卡|发动|进行)', text): return 2
     return 1
 
 
@@ -472,9 +533,46 @@ def _quick_effect(text: str) -> bool:
     return any(re.search(p, text) for p in
                [r'对方回合也能发动', r'自己·对方', r'双方回合', r'任一方的回合'])
 
+# P47-SYSFIX-ISSUE5: 选择性HARD_OPT声明提取与应用
+
+def _extract_selective_hard_opt(text: str) -> dict[int, FrequencyRestriction]:
+    """从卡片文本中提取编号选择性频率声明
+    如 "这个卡名的③的效果1回合只能使用1次" → {3: HARD_OPT_CARDNAME}
+    如 "这个卡名的①②的效果1回合各能使用1次" → {1: HARD_OPT_PER_EFFECT, 2: HARD_OPT_PER_EFFECT}
+    """
+    result = {}
+    # 模式A: "这个卡名的③的效果1回合只能使用1次" (单编号)
+    m = re.search(r'这个卡名的([\u2460-\u2473])的效果1回合只能使用1次', text)
+    if m:
+        num = ord(m.group(1)) - ord('\u2460') + 1
+        result[num] = FrequencyRestriction.HARD_OPT_CARDNAME
+    # 模式B: "这个卡名的①②的效果1回合各能使用1次" (多编号)
+    m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合各能使用1次', text)
+    if m:
+        for ch in m.group(1):
+            num = ord(ch) - ord('\u2460') + 1
+            result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT
+    return result
+
+
+def _apply_selective_hard_opt(effects: list[Effect], selective_map: dict[int, FrequencyRestriction]):
+    """将选择性HARD_OPT应用到对应编号的效果"""
+    if not selective_map:
+        return
+    for eff in effects:
+        if eff.id in selective_map:
+            eff.frequency_restriction = selective_map[eff.id]
+
 def _frequency(text: str, card: Card) -> FrequencyRestriction:
+    # P47-SYSFIX-ISSUE5: 选择性HARD_OPT检测
+    # "这个卡名的③的效果1回合只能使用1次" → 仅③受限制
+    # 此模式在卡片前导中声明（被_filter_psct_notes过滤），不在effect文本内
+    # 若effect_text自身含完整的"这个卡名的X的效果..." → 仍应为HARD_OPT_CARDNAME
     if '这个卡名的效果1回合只能使用1次' in text:
         return FrequencyRestriction.HARD_OPT_CARDNAME
+    # P47-SYSFIX-ISSUE5: 检测"这个卡名的③的效果1回合只能使用1次"（选择性）
+    if re.search(r'这个卡名的[\u2460-\u2473]的效果1回合只能使用1次', text):
+        return FrequencyRestriction.HARD_OPT_CARDNAME  # 该effect文本含自身编号=此effect受限
     if '这个卡名的卡在1回合只能发动1张' in text:
         return FrequencyRestriction.HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF
     if re.search(r'\u300c[^\u300d]+\u300d在1回合只能发动1张', text):
@@ -549,9 +647,17 @@ def _trigger_constraint(text: str) -> Optional[TriggerConstraint]:
         return TriggerConstraint(constraint_type="SELF_MONSTER_IN_BATTLE")
     if re.search(r'这张卡以外的(?:自己)?怪兽', text):
         return TriggerConstraint(constraint_type="EXCLUDES_SELF_AS_PARTICIPANT")
-    # 14. 通用场上条件
-    if re.search(r'(?:自己|对方)场上有.{0,20}(?:存在的场合|时)', text):
-        return TriggerConstraint(constraint_type="FIELD_CONDITION")
+    # 14. 通用场上条件 — P47-SYSFIX-EMP4: 接受逗号/句号/分号结尾，不强制要求"的场合"或"时"
+    if re.search(r'(?:自己|对方)场上有.{0,20}(?:存在的场合|时|存在[，,。；;]|存在$)', text):
+        constraint = TriggerConstraint(constraint_type="FIELD_CONDITION")
+        # P47-SYSFIX-GAP7: 检测"融合怪兽N只以上"等复合条件，细化折扣
+        type_count = re.search(r'(融合|同调|超量|链接|仪式)怪兽(\d+)只以上', text)
+        if type_count:
+            constraint.constraint_type = "FIELD_CONDITION_CARDTYPE_COUNT"
+            constraint.min_value = int(type_count.group(2))
+            constraint.scope = ScopeCondition(scope_type="MONSTER_CARD_TYPE_SINGLE",
+                value={'融合':'FUSION','同调':'SYNCHRO','超量':'XYZ','链接':'LINK','仪式':'RITUAL'}.get(type_count.group(1), ''))
+        return constraint
     return None
 
 def _extract_locks(text: str) -> list[Lock]:
@@ -581,9 +687,12 @@ def _extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     scopes = []
     primary = []
 
-    # SELF_ONLY
-    if re.search(r'(?:这张卡|此卡)(?:自身|本身)', text) or        (re.search(r'(?:这张卡|此卡)', text) and '对方' not in text[:20] and '场上的' not in text[:20]):
-        primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.name))
+    # SELF_ONLY — P47-SYSFIX-EMP5: PASSIVE光环效果中"这张卡"是条件主语非原子目标，抑制SELF_ONLY
+    # 检测"只要这张卡在...存在，[scope]..."模式 → "这张卡"是PASSIVE条件，目标是scope中的其他卡
+    is_passive_aura = bool(re.search(r'(?:只要|若)(?:这张卡|此卡).{0,30}(?:存在|限).{0,10}(?:自己|对方|场上)', text))
+    if not is_passive_aura:
+        if re.search(r'(?:这张卡|此卡)(?:自身|本身)', text) or            (re.search(r'(?:这张卡|此卡)', text) and '对方' not in text[:20] and '场上的' not in text[:20]):
+            primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.name))
 
     # EXACT_NAME
     for m in re.finditer(r'「([^」]+)」', text):
@@ -747,23 +856,36 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if re.search(r'(?:可以作为代替|的代替)', text):
         atoms.append(AtomEffect(type="DESTROY_SUBSTITUTE", base_value=1.8))
 
-    # L. 保护
+    # L. 保护 — P47-SYSFIX-GAP1: 检测授予型保护(光环效果)
+    # 当PASSIVE效果scope不含SELF_ONLY时→protection_target=SCOPE_OTHERS/SCOPE_ALL
+    _is_aura = not any(
+        s.scope_type == 'SELF_ONLY'
+        for sg in (_extract_scope(text, card) or [])
+        for s in sg
+    ) and bool(re.search(r'(?:只要|若).{0,40}(?:存在|限)', text))
+    _prot_target = "SCOPE_ALL" if _is_aura else "SELF"
+    # P47-SYSFIX-GAP2: 检测per-beneficiary频率 "各1回合各有1次"
+    _per_ben_freq = -1
+    _pbf_m = re.search(r'(?:各1回合)?各有(\d)次', text)
+    if _pbf_m:
+        _per_ben_freq = int(_pbf_m.group(1))
+    
     if re.search(r'不会成为(?:效果)?的?对象', text):
-        atoms.append(AtomEffect(type="TARGET_IMMUNE", base_value=1.5))
+        atoms.append(AtomEffect(type="TARGET_IMMUNE", base_value=1.5, protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
     if re.search(r'不能(?:把|选择).{0,10}作为(?:效果)?的?对象', text):
-        atoms.append(AtomEffect(type="TARGET_IMMUNE_CANNOT_BE_TARGETED", base_value=1.6))
+        atoms.append(AtomEffect(type="TARGET_IMMUNE_CANNOT_BE_TARGETED", base_value=1.6, protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
     if re.search(r'不会被效果破坏', text):
-        atoms.append(AtomEffect(type="EFFECT_DESTROY_IMMUNE", base_value=2.0))
+        atoms.append(AtomEffect(type="EFFECT_DESTROY_IMMUNE", base_value=2.0, protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
     if re.search(r'不会被战斗破坏', text):
-        atoms.append(AtomEffect(type="BATTLE_DESTROY_IMMUNE", base_value=1.2))
+        atoms.append(AtomEffect(type="BATTLE_DESTROY_IMMUNE", base_value=1.2, protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
     if re.search(r'不受.{0,10}的效果影响', text):
-        atoms.append(AtomEffect(type="EFFECT_DESTROY_IMMUNE", base_value=2.5))
+        atoms.append(AtomEffect(type="EFFECT_DESTROY_IMMUNE", base_value=2.5, protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
     # 附录A 保护变体
     if re.search(r'不能(?:把|将|选择).{0,5}作为.{0,5}对象', text) and not any(a.type in ('TARGET_IMMUNE','TARGET_IMMUNE_CANNOT_BE_TARGETED') for a in atoms):
-        atoms.append(AtomEffect(type="TARGET_IMMUNE_CANNOT_BE_TARGETED", base_value=1.6))
+        atoms.append(AtomEffect(type="TARGET_IMMUNE_CANNOT_BE_TARGETED", base_value=1.6, protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
     if re.search(r'不会被战斗.{0,3}效果破坏', text):
-        atoms.append(AtomEffect(type="EFFECT_DESTROY_IMMUNE", base_value=2.0))
-        atoms.append(AtomEffect(type="BATTLE_DESTROY_IMMUNE", base_value=1.2))
+        atoms.append(AtomEffect(type="EFFECT_DESTROY_IMMUNE", base_value=2.0, protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
+        atoms.append(AtomEffect(type="BATTLE_DESTROY_IMMUNE", base_value=1.2, protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
     if re.search(r'不会被解放', text):
         atoms.append(AtomEffect(type="TRIBUTE_IMMUNE", base_value=1.5))
     if re.search(r'不能解放', text) and '这张卡' in text:
@@ -807,10 +929,10 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         qty = int(m.group(1)) if (m := re.search(r'(\d+)个', text)) else 1
         atoms.append(AtomEffect(type='COUNTER_REMOVE', base_value=-0.3, quantity=qty))
 
-    # 补充25扩展：BOUNCE简化措辞
-    if not any(a.type == 'BOUNCE' for a in atoms):
+    # 补充25扩展：BOUNCE简化措辞 — P47-SYSFIX: 排除BOUNCE_MASS避免重复
+    if not any(a.type in ('BOUNCE', 'BOUNCE_MASS') for a in atoms):
         if re.search(r'(?:那只|那些|这些|对方场上).{0,10}(?:回到|返回).{0,5}手卡', text):
-            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3))
+            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner="OPPONENT"))
     
     # 补充25扩展：LP_DAMAGE 无具体数值
     if re.search(r'给与.*?(?:伤害|效果伤害)', text) and not any(a.type in ('LP_DAMAGE','LP_DAMAGE_EQUAL_TO_ATK') for a in atoms):
@@ -876,9 +998,9 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type='SPIN', base_value=1.5))
     
     # BARE_BOUNCE: "回到手卡" + 对方
-    if 'BOUNCE' not in existing:
+    if 'BOUNCE' not in existing and 'BOUNCE_MASS' not in existing:
         if re.search(r'(?:回到|返回).{0,5}手卡', text) and '对方' in text:
-            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3))
+            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner="OPPONENT"))
 
 
 def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
@@ -946,18 +1068,31 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
 
 def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: Card):
     if is_negate: return
+    # P47-SYSFIX-EMP1: 否定词预检——"不会/不能/免疫/免受"的保护声明不应提取为去除原子
+    if re.search(r'(?:不会|不能|免疫|免受|防止).{0,10}(?:破坏|除外|回到|解放)', text):
+        return  # 这是保护声明，非去除效果
     scopes = _extract_scope(text, card)
     if '里侧表示除外' in text:
         atoms.append(AtomEffect(type="BANISH_FACEDOWN", base_value=3.2, scopes_groups=scopes))
     elif re.search(r'除外(?!.*无效)', text):
-        atoms.append(AtomEffect(type="BANISH", base_value=2.5, scopes_groups=scopes))
+        qty_all = 3 if '全部' in text else 1  # P47-SYSFIX-GAP4: 全部→期望3
+        atoms.append(AtomEffect(type="BANISH", base_value=2.5, quantity=qty_all, scopes_groups=scopes))
     elif re.search(r'破坏(?!.*无效)', text):
-        qty = 99 if '全部' in text else 1
-        atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=qty, scopes_groups=scopes))
+        # P47-SYSFIX-GAP4: 全部→使用期望值模型
+        if '全部' in text:
+            atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes))
+        else:
+            # P47-SYSFIX-GAP8: 响应型去除检测——"对方...发动时...那只怪兽破坏"
+            is_resp = bool(re.search(r'对方.{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
+            atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp))
     elif re.search(r'(?:回到卡组|返回卡组)', text):
         atoms.append(AtomEffect(type="SPIN", base_value=1.8))
     elif '回到持有者手卡' in text and '对方' in text:
-        atoms.append(AtomEffect(type="BOUNCE", base_value=1.5))
+        # P47-SYSFIX-GAP4/GAP5: 全体BOUNCE使用独立类型，填充target_owner
+        if '全部' in text:
+            atoms.append(AtomEffect(type="BOUNCE_MASS", base_value=3.2, quantity=3, scopes_groups=scopes, target_owner="OPPONENT"))
+        else:
+            atoms.append(AtomEffect(type="BOUNCE", base_value=1.5, scopes_groups=scopes, target_owner="OPPONENT"))
     elif '解放' in text and '对方场' in text:
         atoms.append(AtomEffect(type="TRIBUTE", base_value=2.5))
     elif '送去墓地' in text and '对方' in text and '破坏' not in text:

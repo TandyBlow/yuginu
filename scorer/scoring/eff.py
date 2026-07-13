@@ -5,7 +5,7 @@ scoring/eff.py — D₅ 性价比 (Efficiency)
 EFF = ICP_raw / (显式cost + 隐性cost)
 """
 
-from model.card import Card, CardType
+from model.card import Card, CardType, MonsterType
 from probability_tables import clamp
 from scoring.icp import calculate_icp
 
@@ -34,6 +34,16 @@ def calculate_efficiency(card: Card) -> float:
         implicit_cost = 2.0  # 上级召唤隐性成本
     else:
         implicit_cost = 0.0
+    
+    # P47-SYSFIX-GAP18: 额外卡组出场成本计入EFF分母
+    if card.card_type == CardType.MONSTER and card.monster_type in (
+        MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
+    ):
+        # 素材消耗的隐性成本（至少2张素材 → 等价于2张手卡资源的投入）
+        extra_deck_cost = 2.5  # 基础：2张素材≈2.5手卡资源
+        # 额外卡组卡位机会成本
+        extra_deck_cost += 0.3  # 1/15额外卡组位的占用
+        implicit_cost += extra_deck_cost
     
     total_cost += implicit_cost
     

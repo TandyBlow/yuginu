@@ -107,8 +107,11 @@ def _calc_ti(card: Card, deck: list[Card]) -> float:
 # ===== TO: C的产出触发D中其他卡 =====
 
 def _calc_to(card: Card, deck: list[Card]) -> float:
-    """Trigger-Out: scope-aware — C的原子产出是否在D中其他卡的监听scope内"""
+    """Trigger-Out: scope-aware — C的原子产出是否在D中其他卡的监听scope内
+    P47-SYSFIX-GAP15: 新增Protection-TO路径——C通过PASSIVE/持续效果保护scope内的其他卡
+    """
     score = 0.0
+    # === 传统事件链TO ===
     for eff in card.effects:
         for atom in eff.atoms:
             at = atom.type or ""
@@ -125,6 +128,31 @@ def _calc_to(card: Card, deck: list[Card]) -> float:
                             if _get_atom_scope_specificity(atom) < 0.3:
                                 score = min(score, score - 0.35 + min(0.35, 0.35 * 3))  # 最多等效3次泛用匹配
                             break
+    
+    # P47-SYSFIX-GAP15: Protection-TO — 授予型保护为其他卡提供生存增强
+    # C通过PASSIVE效果保护scope内的队友→提升队友VUL→间接提升ICP
+    for eff in card.effects:
+        if eff.trigger_condition == TriggerCondition.PASSIVE:
+            for atom in eff.atoms:
+                at = atom.type or ""
+                # 检测授予型保护原子
+                if ("IMMUNE" in at or "DESTROY_SUBSTITUTE" == at) and atom.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
+                    # 检查scope内有多少队友受益
+                    beneficiaries = 0
+                    for other in deck:
+                        if other.name == card.name: continue
+                        if _card_in_atom_scope(other, atom):
+                            beneficiaries += 1
+                    # 每个受益队友贡献0.25~0.45 SYN TO分
+                    prot_value = 0.35 if "IMMUNE" in at else 0.25
+                    score += min(beneficiaries * prot_value, 2.0)
+                    # 同字段额外溢价
+                    field_count = sum(1 for other in deck
+                                     if other.name != card.name
+                                     and card.archetypes & other.archetypes
+                                     and _card_in_atom_scope(other, atom))
+                    score += min(field_count * 0.15, 0.6)
+    
     return min(score, 5.0)
 
 
@@ -132,6 +160,7 @@ def _atom_produces_event(atom_type: str, trigger_name: str) -> bool:
     """判断原子产出是否能触发指定事件"""
     event_map = {
         "DESTROY": ["ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED", "ON_SENT_TO_GY"],
+        "DESTROY_MASS": ["ON_DESTROYED", "ON_EFFECT_DESTROYED"],  # P47-SYSFIX
         "BANISH": ["ON_BANISHED"], "BANISH_FACEDOWN": ["ON_BANISHED"],
         "SEND_TO_GY": ["ON_SENT_TO_GY"],
         "SS_FROM_DECK": ["ON_SPECIAL_SUMMON"], "SS_FROM_GY": ["ON_SPECIAL_SUMMON"],
@@ -146,6 +175,7 @@ def _atom_produces_event(atom_type: str, trigger_name: str) -> bool:
         "LP_RECOVER": ["ON_LP_CHANGE"],
         "DRAW_PURE": ["ON_DRAW"], "TRIBUTE": ["ON_TRIBUTED"],
         "SPIN": ["ON_RETURNED_TO_DECK"], "BOUNCE": ["ON_RETURNED_TO_HAND"],
+        "BOUNCE_MASS": ["ON_RETURNED_TO_HAND"],  # P47-SYSFIX
         # 新增类型
         "PLACE_FROM_DECK": ["ON_SPECIAL_SUMMON"],  # 放置到场上类似特召事件
         "PLACE_FROM_GY": ["ON_SPECIAL_SUMMON"],
