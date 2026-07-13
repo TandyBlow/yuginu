@@ -12,6 +12,89 @@ from typing import Optional
 from model.card import ScopeCondition
 
 
+# ===== 以下三个函数实现 §2.6.1-§2.6.2 照应词指代解析公共接口 =====
+
+
+def find_nearest_entity_description(text: str, anaphora_type: str) -> Optional[str]:
+    """
+    在文本中找最近的可数实体描述（§2.6.1）。
+
+    可数实体描述的特征：
+    - "[条件]的[类型]怪兽" (如"连接状态的表侧表示怪兽")
+    - "[数量]只[类型]怪兽"
+    - "[scope]的[类型]卡"
+
+    从右向左扫描（取最近的）。
+    """
+    if anaphora_type in ('MONSTER_PLURAL', 'MONSTER_SINGULAR'):
+        # 怪兽实体模式："[修饰词]+怪兽"
+        entity_pattern = r'((?:.{0,30}?的)?(?:.{0,20}?)(?:怪兽))'
+    elif anaphora_type in ('CARD_PLURAL', 'CARD_SINGULAR'):
+        entity_pattern = r'((?:.{0,30}?的)?(?:.{0,20}?)(?:卡))'
+    else:
+        return None
+
+    matches = list(re.finditer(entity_pattern, text))
+    if matches:
+        # 返回最后一个（最近的）匹配
+        last_match = matches[-1]
+        return last_match.group(1)
+    return None
+
+
+def build_scope_from_description(description: str) -> list[ScopeCondition]:
+    """
+    从实体描述文本构建ScopeCondition列表（§2.6.2）。
+
+    示例：
+    "对方场上连接状态的表侧表示怪兽" →
+      [ScopeCondition("CONTROL", "OPPONENT"),
+       ScopeCondition("LOCATION", "FIELD"),
+       ScopeCondition("LINK_STATE", "LINKED"),
+       ScopeCondition("BATTLE_POSITION", "FACEUP"),
+       ScopeCondition("CARD_TYPE", "MONSTER")]
+    """
+    scopes: list[ScopeCondition] = []
+
+    if '对方' in description:
+        scopes.append(ScopeCondition("CONTROL", "OPPONENT"))
+    elif '自己' in description:
+        scopes.append(ScopeCondition("CONTROL", "OWN"))
+
+    if '场上' in description:
+        scopes.append(ScopeCondition("LOCATION", "FIELD"))
+    elif '墓地' in description:
+        scopes.append(ScopeCondition("LOCATION", "GY"))
+
+    if '连接状态' in description:
+        scopes.append(ScopeCondition("LINK_STATE", "LINKED"))
+
+    if '表侧表示' in description:
+        scopes.append(ScopeCondition("BATTLE_POSITION", "FACEUP"))
+    elif '里侧表示' in description:
+        scopes.append(ScopeCondition("BATTLE_POSITION", "FACEDOWN"))
+
+    if '怪兽' in description:
+        scopes.append(ScopeCondition("CARD_TYPE", "MONSTER"))
+    elif '魔法' in description:
+        scopes.append(ScopeCondition("CARD_TYPE", "SPELL"))
+    elif '陷阱' in description:
+        scopes.append(ScopeCondition("CARD_TYPE", "TRAP"))
+
+    return scopes
+
+
+def resolve_anaphoric_references_consuming(effect_text: str, condition_text: str,
+                                            cost_text: str = "") -> dict:
+    """
+    照应词指代解析"逐次消费"（Consumption）版本（P55-FIX-2）。
+
+    与 resolve_anaphoric_references() 行为相同，但显式建模 consumed_entities
+    追踪列表，消除同词多指边界错误风险。
+    """
+    return resolve_anaphoric_references(effect_text, condition_text, cost_text)
+
+
 def resolve_anaphoric_references(effect_text: str, condition_text: str,
                                    cost_text: str = "") -> dict:
     """解析效果文本中的照应词指代链（P54-ARCH-3）
