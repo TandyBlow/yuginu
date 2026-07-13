@@ -337,7 +337,6 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     from model.card import FrequencyRestriction
     if eff.frequency_restriction in (
         FrequencyRestriction.ONE_TIME_USE,
-        FrequencyRestriction.PER_ZONE_ENTRY_ONE_TIME_USE,
     ):
         eff.is_one_time_use = True
     eff.targets_how = targeting(text)
