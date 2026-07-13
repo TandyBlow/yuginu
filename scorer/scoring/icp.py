@@ -8,6 +8,7 @@ import re
 from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition, TimingWord,
     AtomEffect, CostAtom, FrequencyRestriction, ActivationSource,
+    ScopeCondition, MetaEffectType,
 )
 from probability_tables import (
     TIMING_WORD, SPELL_SPEED, SOURCE_LOCATION, QUALITY, TIMING_WINDOW,
@@ -823,6 +824,251 @@ def _meta_effect_grant_bonus(card: Card) -> float:
                 # 归一化：base × scope质量 × 存活概率 × ICP缩放
                 bonus += base * scope_q * P_affected * 0.6
     return bonus
+
+
+# ===== P54-ARCH-1: 元效果子系统 精确公式（§2.3.2.2规范）=====
+
+def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
+    """判断效果在对方回合是否有用（§2.3.2.2规范）
+
+    - 触发效果(ON_*)→在对方回合触发时天然有用（阻抗/干扰）
+    - IGNITION效果→对方回合无用（只能在己方主要阶段发动）
+    - CONDITIONAL_IGNITION_FROM_GY→升级SS2后在对方回合极其有用（墓地阻抗）
+    """
+    tc = effect.trigger_condition
+    tc_name = tc.name if hasattr(tc, 'name') else str(tc)
+
+    # 触发效果被动反应，天然在对方回合有用
+    if tc_name.startswith('ON_'):
+        return True
+
+    # 墓地/除外起动效果——升级SS2后对方回合极有用
+    if tc in (TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
+              TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
+              TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH):
+        return True
+
+    # 标准起动效果——只能在己方主要阶段发动
+    if tc in (TriggerCondition.IGNITION,
+              TriggerCondition.IGNITION_FROM_HAND,
+              TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
+              TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
+              TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE):
+        return False
+
+    # PASSIVE/AUTO——持续适用，自然有用
+    if tc in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE,
+              TriggerCondition.PASSIVE_META_GRANT,
+              TriggerCondition.AUTO_APPLY_ON_SUMMON,
+              TriggerCondition.SUMMON_RULE):
+        return True
+
+    # SS2/Quick效果天然对方回合可用
+    if effect.spell_speed >= 2:
+        return True
+
+    return False
+
+
+def calculate_reachability(C: Card, X: Card, affected_scope: list[ScopeCondition]) -> float:
+    """计算卡X被C的元效果覆盖到的概率（§2.3.2.2规范）
+
+    - 若affected_scope含FIELD→需要X在场上，reachability = X.ISD / 10.0
+    - 若affected_scope含GY→需要X在墓地，使用墓地到达率
+    - 考虑X的ISD（能否实际出场/进墓）
+    """
+    has_field_loc = any(
+        sc.scope_type == "LOCATION" and sc.value in ("FIELD", "MONSTER_ZONE", "SPELL_TRAP_ZONE")
+        for sc in affected_scope
+    )
+    has_gy_loc = any(
+        sc.scope_type == "LOCATION" and sc.value == "GY"
+        for sc in affected_scope
+    )
+
+    if has_field_loc:
+        # 场上reachability：X越易出场越高
+        atk = X.atk or 1500
+        level = X.level or 4
+        isd_est = min(10.0, 3.0 + atk / 500.0 + level / 2.0)
+        return isd_est / 10.0
+    elif has_gy_loc:
+        # 墓地reachability：怪兽卡更容易进墓
+        if X.card_type == CardType.MONSTER:
+            return 0.65
+        else:
+            return 0.30
+    else:
+        return 0.50
+
+
+def _persistence_factor(C: Card) -> float:
+    """元效果持有卡C在场上的存活因子（§2.3.2.2公式第3步）"""
+    atk = C.atk or 1500
+    if atk >= 3000:
+        return 0.90
+    elif atk >= 2500:
+        return 0.85
+    elif atk >= 2000:
+        return 0.75
+    elif atk >= 1500:
+        return 0.65
+    else:
+        return 0.50
+
+
+def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
+    """检查单张卡X是否匹配单个ScopeCondition（§2.3.2.2 scope_matches）"""
+    st = sc.scope_type
+    sv = sc.value
+    if st == "ARCHETYPE":
+        return sv in X.archetypes
+    elif st == "RACE":
+        return sv == X.race
+    elif st == "ATTRIBUTE":
+        return sv == X.attribute
+    elif st == "EXACT_NAME":
+        return sv == X.name
+    elif st == "CARD_TYPE":
+        if sv in ("LINK", "LINKED"):
+            return X.link_rating is not None and X.link_rating > 0
+        ct_name = X.card_type.name if hasattr(X.card_type, 'name') else str(X.card_type)
+        return sv == ct_name
+    elif st == "MONSTER_CARD_TYPE_SINGLE":
+        if X.monster_type and hasattr(X.monster_type, 'name'):
+            return sv == X.monster_type.name
+        return False
+    elif st == "ABILITY":
+        ability_map = {
+            'SPIRIT': X.is_spirit, 'TUNER': X.is_tuner,
+            'GEMINI': X.is_gemini, 'FLIP': X.is_flip,
+            'TOON': X.is_toon, 'UNION': X.is_union,
+        }
+        return ability_map.get(sv, False)
+    elif st == "LOCATION":
+        return True  # Location是可达性条件，在calculate_reachability中处理
+    elif st == "SELF_ONLY":
+        return sv == X.name
+    elif st == "SELF_EXCLUDED":
+        return True  # 调用时已排除C自身
+    return True
+
+
+def calculate_meta_effect_value(
+    C: Card, D: list[Card],
+    meta_type: MetaEffectType,
+    affected_scope: list[ScopeCondition],
+) -> float:
+    """计算C的元效果对D中其他卡产生的总价值（§2.3.2.2精确公式）
+
+    参数:
+        C: 持有元效果的卡片
+        D: 己方卡组
+        meta_type: 元效果类型（如META_SPELL_SPEED_UPGRADE）
+        affected_scope: 被影响卡的范围条件列表
+
+    返回: 元效果的总ICP贡献
+    """
+    total_value = 0.0
+    affected_cards: list[Card] = []
+
+    # 1. 确定受影响卡集合
+    for X in D:
+        if X.name == C.name:
+            continue  # X != C
+        matches_all = True
+        for sc in affected_scope:
+            if not _scope_condition_matches_card(X, sc):
+                matches_all = False
+                break
+        if matches_all:
+            affected_cards.append(X)
+
+    if not affected_cards:
+        return 0.0
+
+    # 2. 计算每张受影响卡的价值增量
+    for X in affected_cards:
+        reachability = calculate_reachability(C, X, affected_scope)
+
+        if meta_type == MetaEffectType.META_SPELL_SPEED_UPGRADE:
+            # spell_speed升级：X的每个SS1效果→临时变为SS2
+            for effect in X.effects:
+                if effect.spell_speed == 1 and effect_can_be_useful_in_opponent_turn(effect):
+                    icp_before = sum(a.base_value for a in effect.atoms)
+                    # SS1→SS2：speed_mult从1.0→1.3，增量=0.3×ICP_before
+                    value_delta = icp_before * 0.3
+                    total_value += value_delta * reachability
+
+        elif meta_type == MetaEffectType.META_SPELL_SPEED_DOWNGRADE:
+            # 降级：X的每个SS2效果→降到SS1
+            for effect in X.effects:
+                if effect.spell_speed >= 2:
+                    icp_before = sum(a.base_value for a in effect.atoms)
+                    # SS2→SS1：speed_mult从1.3→1.0，降幅≈0.23
+                    value_delta = icp_before * 0.23
+                    total_value += value_delta * reachability
+
+        elif meta_type == MetaEffectType.META_ACTIVATION_TIMING_EXPAND:
+            # 时间窗口扩展：扩展X的可用时间窗口
+            for effect in X.effects:
+                if effect.spell_speed == 1:
+                    icp_before = sum(a.base_value for a in effect.atoms)
+                    # 窗口扩展增量≈20%
+                    value_delta = icp_before * 0.20
+                    total_value += value_delta * reachability
+
+        elif meta_type == MetaEffectType.META_PROTECTION_GRANT:
+            # 保护赋予：X获得额外保护→VUL降低→ICP间接提升
+            atk = X.atk or 1500
+            level = X.level or 4
+            vul_delta = min(3.5, 1.5 + atk / 2000.0 + level / 6.0)
+            total_value += vul_delta * 0.3 * reachability
+
+        elif meta_type == MetaEffectType.META_NEGATION_IMMUNITY_GRANT:
+            # 效果无效化免疫
+            for effect in X.effects:
+                icp_total = sum(a.base_value for a in effect.atoms)
+                total_value += icp_total * 0.15 * reachability
+
+        elif meta_type == MetaEffectType.META_ATK_DEF_AURA:
+            # ATK/DEF光环
+            atk_bonus = 500
+            m = re.search(r'攻击力.{0,5}(?:上升|下降)(\d+)', C.effect_text)
+            if m:
+                atk_bonus = int(m.group(1))
+            combat_value = atk_bonus / 2000.0 * 0.5
+            total_value += combat_value * reachability
+
+        elif meta_type == MetaEffectType.META_COUNTER_PROTECTION:
+            # P57-FIX-3: 反制保护
+            value_delta = 0.35 * 0.85 * 0.5
+            total_value += value_delta * reachability
+
+    # 3. 衰减因子：元效果依赖C在场上存活
+    persistence_factor = _persistence_factor(C)
+    total_value *= persistence_factor
+
+    # 4. 归一化到大卡组
+    total_value /= max(len(D), 1)
+
+    return total_value
+
+
+def _calc_meta_effect_synergy(card: Card, deck: list[Card]) -> float:
+    """SYN阶段完整D-scan元效果价值（§2.3.2.2精确公式）
+
+    遍历card的所有元效果原子，对每个元效果使用calculate_meta_effect_value
+    进行完整的卡组扫描，计算被影响卡的价值增量总和。
+    """
+    total = 0.0
+    for effect in card.effects:
+        for atom in effect.atoms:
+            if atom.meta_effect_type is not None:
+                mt = atom.meta_effect_type
+                scope = atom.meta_effect_scope
+                total += calculate_meta_effect_value(card, deck, mt, scope)
+    return total
 
 
 # ===== P54-FIX-5: 共享OPT max聚合调整 =====
