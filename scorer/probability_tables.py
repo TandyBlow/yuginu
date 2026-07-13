@@ -78,6 +78,8 @@ PROACTIVE_TRIGGERS = {
     "ON_ACTIVATION_CONDITIONAL": 1.5, "ON_ATTACK_DECLARED": 1.5,
     "ON_BATTLE_DESTROYED_OPPONENT_MONSTER": 1.5, "ON_DAMAGE_STEP_START": 1.5,
     "ON_DAMAGE_STEP_CALC": 1.5, "ON_DAMAGE_STEP_AFTER": 1.5, "ON_DAMAGE_STEP_END": 1.5,
+    # P48-FIX-5: 被效果破坏可通过己方主动效果触发（自毁→浮游链）
+    "ON_EFFECT_DESTROYED": 1.5, "ON_DESTROYED": 1.35,
     # Framework-specified exceptions:
     "ON_FLIP": 1.2,  # 不完全可控（需等待翻开）
     "ON_TRIBUTED": 1.5,  # 自身约束时才1.5，泛用0.20无修正

@@ -225,6 +225,22 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
             if any(a.type in recovery_types for a in effect.atoms):
                 mult = min(mult, 1.5)
 
+        # P48-FIX-3: 不可逆离场触发的物理一次性约束
+        # 触发=不可逆离场事件(破坏/送墓/除外/解放/作为素材)且效果不回收自身→×1.0
+        irreversible_triggers = {
+            "ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED",
+            "ON_SENT_TO_GY", "ON_BANISHED", "ON_TRIBUTED", "ON_USED_AS_MATERIAL"
+        }
+        if tc_str in irreversible_triggers:
+            self_recovery_types = {
+                "SS_SELF_FROM_GY", "SS_SELF_FROM_BANISH", "SS_SELF_FROM_HAND_GY",
+                "RECOVER_TO_HAND", "RECOVER_TO_FIELD", "RECOVER_TO_DECK",
+                "SELF_RETURN_TO_HAND"
+            }
+            has_self_recovery = any(a.type in self_recovery_types for a in effect.atoms)
+            if not has_self_recovery:
+                mult = min(mult, 1.0)  # 物理一次性：卡离开原地后不可再次触发
+
     return mult
 
 

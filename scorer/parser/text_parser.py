@@ -402,7 +402,10 @@ def _detect_trigger(text: str, card: Card) -> TriggerCondition:
         (r'从卡组除外', T.ON_BANISHED),
         # -- 通用 --
         (r'被战斗破坏', T.ON_BATTLE_DESTROYED),
-        (r'被(?:对方)?的?效果破坏', T.ON_EFFECT_DESTROYED),
+        # P48-FIX-1: 被效果破坏的句法变体泛化
+        # 原正则 (?:对方)? 仅覆盖空/对方，遗漏被卡/被怪兽/被魔法卡等泛指名词
+        # 泛化后 .{0,8} 接受任意0-8字符的施动者名词嵌入
+        (r'被.{0,8}的?效果破坏', T.ON_EFFECT_DESTROYED),
         (r'被破坏', T.ON_DESTROYED),
         (r'被送去墓地', T.ON_SENT_TO_GY),
         (r'从场上离开', T.ON_LEAVE_FIELD),
@@ -687,25 +690,37 @@ def _extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     scopes = []
     primary = []
 
-    # SELF_ONLY — P47-SYSFIX-EMP5: PASSIVE光环效果中"这张卡"是条件主语非原子目标，抑制SELF_ONLY
-    # 检测"只要这张卡在...存在，[scope]..."模式 → "这张卡"是PASSIVE条件，目标是scope中的其他卡
+    # SELF_ONLY — P48-FIX-7: 触发条件主语不应污染效果scope
+    # "这张卡被破坏时，从卡组特召XXX" — "这张卡"是触发主语，非特召目标
     is_passive_aura = bool(re.search(r'(?:只要|若)(?:这张卡|此卡).{0,30}(?:存在|限).{0,10}(?:自己|对方|场上)', text))
     if not is_passive_aura:
-        if re.search(r'(?:这张卡|此卡)(?:自身|本身)', text) or            (re.search(r'(?:这张卡|此卡)', text) and '对方' not in text[:20] and '场上的' not in text[:20]):
+        # P48-FIX-7: 检测"这张卡"是否为触发条件的主语（被/送去/除外/解放/作为素材/回到）
+        is_trigger_subject = bool(re.search(
+            r'(?:这张卡|此卡).{0,15}(?:被|送去|除外|解放|作为|回到|成为|召唤|特殊召唤|反转)', text))
+        if re.search(r'(?:这张卡|此卡)(?:自身|本身)', text):
             primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.name))
+        elif re.search(r'(?:这张卡|此卡)', text) and '对方' not in text[:20] and '场上的' not in text[:20]:
+            # 仅当"这张卡"不是触发主语时才添加SELF_ONLY
+            if not is_trigger_subject:
+                primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.name))
 
-    # EXACT_NAME
-    for m in re.finditer(r'「([^」]+)」', text):
-        name = m.group(1)
-        if name != card.name:
-            primary.append(ScopeCondition(scope_type="EXACT_NAME", value=name))
-
-    # ARCHETYPE
+    # EXACT_NAME — P48-FIX-8: 字段引用(名字带有「XX」)不应同时加EXACT_NAME
+    # 先检测ARCHETYPE关键词，提取字段引用名，后续EXACT_NAME跳过它们
+    archetype_ref_names: set[str] = set()
     archetype_keywords = ['字段', '卡名带有', '名字带有']
     for kw in archetype_keywords:
         if kw in text:
             for m in re.finditer(r'「([^」]+)」', text):
+                archetype_ref_names.add(m.group(1))
                 primary.append(ScopeCondition(scope_type="ARCHETYPE", value=m.group(1)))
+
+    # EXACT_NAME — 仅当「名称」不是字段引用时才添加
+    for m in re.finditer(r'「([^」]+)」', text):
+        name = m.group(1)
+        if name != card.name and name not in archetype_ref_names:
+            primary.append(ScopeCondition(scope_type="EXACT_NAME", value=name))
+
+    # ARCHETYPE (deduplicated, already added above)
 
     # RACE
     race_patterns = [
@@ -724,10 +739,22 @@ def _extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     if attr_m:
         primary.append(ScopeCondition(scope_type="ATTRIBUTE", value=attr_m.group(1)))
 
-    # LEVEL
+    # LEVEL — P48-FIX-2: 扩展匹配 "X星" 格式（如"5星以上"），补充范围检测
     level_m = re.search(r'(?:等级|星级)(\d+)', text)
     if level_m:
         primary.append(ScopeCondition(scope_type="LEVEL_EXACT", value=level_m.group(1)))
+    elif '星' in text:
+        # 匹配 "X星" 格式：数字前置+星+可选范围后缀
+        star_m = re.search(r'(\d+)星(以上|以下|的)?', text)
+        if star_m:
+            lv = int(star_m.group(1))
+            suffix = star_m.group(2) or ''
+            if '以上' in suffix:
+                primary.append(ScopeCondition(scope_type="LEVEL_RANGE", value={"min": lv, "max": None}))
+            elif '以下' in suffix:
+                primary.append(ScopeCondition(scope_type="LEVEL_RANGE", value={"min": None, "max": lv}))
+            else:
+                primary.append(ScopeCondition(scope_type="LEVEL_EXACT", value=str(lv)))
 
     # MONSTER_CARD_TYPE
     card_type_m = re.search(r'(仪式|融合|同调|超量|链接|灵摆|通常)(?:怪兽|召唤)', text)
@@ -1078,13 +1105,25 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
         qty_all = 3 if '全部' in text else 1  # P47-SYSFIX-GAP4: 全部→期望3
         atoms.append(AtomEffect(type="BANISH", base_value=2.5, quantity=qty_all, scopes_groups=scopes))
     elif re.search(r'破坏(?!.*无效)', text):
-        # P47-SYSFIX-GAP4: 全部→使用期望值模型
-        if '全部' in text:
-            atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes))
+        # P48-FIX-6: 被动被破坏不应提取为主动去除原子
+        # "被...破坏"是自身被破坏(被动语态),非C对目标的去除动作
+        if re.search(r'被.{0,10}破坏', text):
+            # 文本含被动"被破坏"→仅当同时含主动去除的指示词时才提取
+            # (如"这张卡被破坏时，选对方场上1张卡破坏"这种有独立主动去除的)
+            # 保守处理:若破坏前仅出现"被"→视为纯被动，跳过
+            active_destroy = re.search(r'(?<!被)(?:选|选择|把|将|那些|那张|对方场上|自己场上).{0,10}破坏', text)
+            if not active_destroy:
+                pass  # 纯被动被破坏，不提取DESTROY原子
+            else:
+                atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes))
         else:
-            # P47-SYSFIX-GAP8: 响应型去除检测——"对方...发动时...那只怪兽破坏"
-            is_resp = bool(re.search(r'对方.{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
-            atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp))
+            # P47-SYSFIX-GAP4: 全部→使用期望值模型
+            if '全部' in text:
+                atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes))
+            else:
+                # P47-SYSFIX-GAP8: 响应型去除检测
+                is_resp = bool(re.search(r'对方.{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
+                atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp))
     elif re.search(r'(?:回到卡组|返回卡组)', text):
         atoms.append(AtomEffect(type="SPIN", base_value=1.8))
     elif '回到持有者手卡' in text and '对方' in text:

@@ -207,9 +207,29 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
 # ===== VUL: Vulnerability (§6.3) =====
 
 def _calc_vul(card: Card, opp: list[Card]) -> float:
-    """C在对手面前的脆弱性（得分越高越安全）"""
+    """C在对手面前的脆弱性（得分越高越安全）
+    P48-FIX-4: 加入 designed_floater 检测——以"被破坏"为设计意图的浮游卡，
+    其脆弱性不应被完全惩罚（脆弱=获取价值的前提）"""
     profile = _profile_opponent(opp)
     score = 5.0
+
+    # P48-FIX-4: designed_floater 检测
+    # 触发∈{被破坏/送墓/除外/解放} + 产出正面价值(特召/检索/抽卡等) + 自身低ATK/DEF → 设计性脆弱
+    is_designed_floater = False
+    for e in card.effects:
+        tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
+        floater_triggers = {"ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED",
+                           "ON_SENT_TO_GY", "ON_BANISHED", "ON_TRIBUTED"}
+        if tc_name in floater_triggers:
+            positive_atoms = {"SS_FROM_DECK", "SS_FROM_GY", "SS_FROM_BANISH", "SS_SELF_FROM_GY",
+                            "SS_SELF_FROM_BANISH", "SEARCH_EXACT_NAME", "SEARCH_ARCHETYPE",
+                            "SEARCH_ANY_CARD", "DRAW_PURE", "RECOVER_TO_HAND", "RECOVER_TO_FIELD",
+                            "SS_FROM_HAND", "SS_FROM_EXTRA_DECK", "DESTROY", "BANISH", "BOUNCE"}
+            if any(a.type in positive_atoms for a in e.atoms):
+                atk = card.atk or 0
+                if atk < 1500:  # 低ATK = 易被战破，脆弱的本质是帮助触发
+                    is_designed_floater = True
+                    break
 
     # 1. ATK脆弱性
     if card.card_type == CardType.MONSTER and card.atk is not None:
@@ -218,14 +238,20 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         elif atk >= 2500: score += 1.8
         elif atk >= 2000: score += 1.0
         elif atk >= 1500: score += 0.3
-        elif atk < 1000: score -= 1.5
+        elif atk < 1000:
+            # P48-FIX-4: designed_floater 的低ATK不视为纯脆弱性
+            if is_designed_floater:
+                score -= 0.3  # 轻微惩罚（仍需上场被破坏，但脆弱=设计意图）
+            else:
+                score -= 1.5
 
         # 对手有多少怪兽能战破C
         opp_bigger = sum(1 for c in opp if c.atk and card.atk and c.atk > card.atk)
         score -= opp_bigger * 0.25
 
-    # 2. LINK不能守备
-    if card.monster_type == MonsterType.LINK: score -= 1.0
+    # 2. LINK不能守备 (floater豁免)
+    if card.monster_type == MonsterType.LINK and not is_designed_floater:
+        score -= 1.0
 
     # 3. DEF安全度
     if card.def_value and card.def_value >= 2500: score += 1.2
@@ -283,5 +309,10 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
     # §9.8: 衍生物特殊脆弱性
     is_token = card.monster_type and card.monster_type.name == 'TOKEN'
     if is_token: score -= 3.0  # Token离场即消灭，不能回手/回卡组
+
+    # P48-FIX-4: designed_floater VUL修正——浮游卡的脆弱性是设计意图
+    # 被破坏后产生正面价值 → 破坏不应在VUL维度中被过度惩罚
+    if is_designed_floater:
+        score += 1.0  # 浮游设计命意修正：脆弱=价值前提，非纯负面
 
     return clamp(score, 1, 10)
