@@ -390,7 +390,7 @@ def _segment_text(card: Card, text: str) -> list[Effect]:
 
         choose = re.search(r'从以下效果中?(?:选择|选)(\d+)个(?:发动|适用)', seg)
 
-        has_bullets = bool(re.search(r'●', seg))
+        has_bullets = bool(re.search(r'[●\*]', seg))
 
 
 
@@ -464,7 +464,7 @@ def _parse_choose_one(card: Card, text: str, choose_match) -> list[Effect]:
     # §2.6 规则9/P45新增·GAP-1修复: ●bullet CHOOSE_ONE——多选一子Effect
     # 每个●子项视为一个独立子Effect，frequency_restriction强制设为CHOOSE_ONE_PER_TURN
     # ICP聚合时取max(各子项ICP)而非求和
-    bullets = re.findall(r'●(.+?)(?=●|$)', text, re.DOTALL)
+    bullets = re.findall(r'[●\*](.+?)(?=[●\*]|$)', text, re.DOTALL)
 
     if not bullets:
 
@@ -503,15 +503,15 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
     # 解析为 ConditionalAtomGroup 列表，存入单个 Effect.conditional_groups
 
     # 匹配 ●N张以上（或 ●N张）的阈值分支模式
-    bullets = re.findall(r'●(\d+)张(?:以上)?[：:](.+?)(?=●|$)', text, re.DOTALL)
+    bullets = re.findall(r'[●\*](\d+)张(?:以上)?[：:](.+?)(?=[●\*]|$)', text, re.DOTALL)
 
     if bullets:
 
         from model.card import ConditionalAtomGroup
         from parser.atom_extractor import extract_atoms
 
-        # 前段文本：第一个●之前的内容（含"那之后"之前的部分）
-        preceding_text = text.split('●')[0] if '●' in text else text
+        # 前段文本：第一个●/*之前的内容（含"那之后"之前的部分）
+        preceding_text = re.split(r'[●\*]', text)[0] if re.search(r'[●\*]', text) else text
 
         groups = []
         for threshold_str, bt in bullets:
@@ -544,7 +544,7 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
 
     # 普通●bullet（无阈值）
 
-    bullets = re.findall(r'●(.+?)(?=●|$)', text, re.DOTALL)
+    bullets = re.findall(r'[●\*](.+?)(?=[●\*]|$)', text, re.DOTALL)
 
     if not bullets:
 
@@ -1658,7 +1658,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     # §2.6 规则5a/规则10: "那之后，可以"——后段可选（必发/选发混合语义）
     # 拆分前段（必发）和后段（选发）原子，各自赋予对应的is_mandatory
 
-    m = re.search(r'那之后[,，]可以(.+)', text)
+    m = re.search(r'那之后[,，]可以(.+?)(?:。|$)', text)
 
     if m:
 
@@ -2129,9 +2129,9 @@ def _detect_conditional_amplification(eff, card, text):
 
     
 
-    # 跳过●bullet和"再"前缀的ConditionalEnhancement
+    # 跳过●/* bullet和"再"前缀的ConditionalEnhancement
 
-    if '●' in text or (eff.effect_text and '再' in eff.effect_text[:10]):
+    if re.search(r'[●\*]', text) or (eff.effect_text and '再' in eff.effect_text[:10]):
 
         return
 
