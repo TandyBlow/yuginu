@@ -79,12 +79,34 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if re.search(r'攻击力数值的伤害', text): atoms.append(AtomEffect(type="LP_DAMAGE_EQUAL_TO_ATK", base_value=1.0))
 
     # J. ATK/DEF
-    if re.search(r'(?:攻击力|ATK).{0,20}(?:上升|提升|增加|变成|变为)', text) or \
-       re.search(r'(?:上升|提升|增加|变成).{0,20}(?:攻击力|ATK)', text):
+    # P53-ARCH-8: 区分ATK_BECOME/DEF_BECOME（绝对数值"变成N"）和ATK_GAIN/DEF_GAIN（相对增减"上升/下降N"）
+    atk_become = re.search(r'(?:攻击力|ATK).{0,10}(?:变成|变为)(\d+)', text)
+    atk_gain_match = re.search(r'(?:攻击力|ATK).{0,20}(?:上升|提升|增加)(\d+)?', text) or \
+                     re.search(r'(?:上升|提升|增加)(\d+).{0,10}(?:攻击力|ATK)', text)
+    if atk_become:
+        target_val = int(atk_become.group(1))
+        # P53-ARCH-7: 原ATK为None（"?"）→直接使用目标值/500×0.4
+        # P53-ARCH-8: 目标值≥5000→非线性映射在icp.py中处理
+        if card.atk is None:
+            base = target_val / 500 * 0.4  # 直接使用目标值
+        else:
+            base = abs(target_val - card.atk) / 500 * 0.4  # 差值公式
+        atoms.append(AtomEffect(type="ATK_BECOME", base_value=base, quantity=target_val))
+    elif atk_gain_match:
         base = 0.25 if re.search(r'直到(?:回合|结束阶段)', text) else 0.38
         atoms.append(AtomEffect(type="ATK_GAIN", base_value=base))
-    if re.search(r'(?:守备力|DEF).{0,20}(?:上升|提升|增加|变成|变为)', text) or \
-       re.search(r'(?:上升|提升|增加|变成).{0,20}(?:守备力|DEF)', text):
+    
+    def_become = re.search(r'(?:守备力|DEF).{0,10}(?:变成|变为)(\d+)', text)
+    def_gain_match = re.search(r'(?:守备力|DEF).{0,20}(?:上升|提升|增加)(\d+)?', text) or \
+                     re.search(r'(?:上升|提升|增加)(\d+).{0,10}(?:守备力|DEF)', text)
+    if def_become:
+        target_val = int(def_become.group(1))
+        if card.def_value is None:
+            base = target_val / 500 * 0.4
+        else:
+            base = abs(target_val - card.def_value) / 500 * 0.4
+        atoms.append(AtomEffect(type="DEF_BECOME", base_value=base, quantity=target_val))
+    elif def_gain_match:
         base = 0.20 if re.search(r'直到(?:回合|结束阶段)', text) else 0.30
         atoms.append(AtomEffect(type="DEF_GAIN", base_value=base))
 

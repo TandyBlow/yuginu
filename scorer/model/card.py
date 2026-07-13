@@ -377,6 +377,10 @@ class AtomType(Enum):
     COUNTER_PLACE = auto()
     COUNTER_REMOVE = auto()
     # ── 战斗 ──
+    # P53-ARCH-8: ATK/DEF变成（绝对数值变更，区别于GAIN的相对增减）
+    ATK_BECOME = auto()
+    DEF_BECOME = auto()
+    # ── 战斗 ──
     MULTI_ATTACK = auto()
     EXTRA_ATTACK = auto()
     DIRECT_ATTACK = auto()

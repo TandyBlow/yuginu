@@ -156,6 +156,10 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "ATK_GAIN_WHILE_ON_FIELD":  AtomSpec("ATK_GAIN_WHILE_ON_FIELD", 0.38, "stat", []),
     "ATK_GAIN_TEMPORARY":       AtomSpec("ATK_GAIN_TEMPORARY", 0.28, "stat", []),
     "DEF_GAIN":                 AtomSpec("DEF_GAIN", 0.3, "stat", []),
+    # P53-ARCH-8: ATK_BECOME/DEF_BECOME——绝对数值变更（"变成N"），使用非线性映射公式
+    # base_value为占位值，实际由icp.py中的ATK_NORM/DEF_NORM非线性表动态计算
+    "ATK_BECOME":               AtomSpec("ATK_BECOME", 0.4, "stat", []),
+    "DEF_BECOME":               AtomSpec("DEF_BECOME", 0.3, "stat", []),
     "LEVEL_CHANGE":             AtomSpec("LEVEL_CHANGE", 0.5, "stat", ["ON_ANY"]),
     "ATTRIBUTE_GRANT":          AtomSpec("ATTRIBUTE_GRANT", 0.4, "stat", []),
     "RACE_GRANT":               AtomSpec("RACE_GRANT", 0.4, "stat", []),
