@@ -249,11 +249,13 @@ class ReturnPosition(Enum):
 
 class MetaEffectType(Enum):
     """P54-ARCH-1/P57-FIX-3: 元效果类型"""
-    META_SPELL_SPEED_UPGRADE = auto()    # 升级友方效果spell_speed
+    META_SPELL_SPEED_UPGRADE = auto()       # 升级友方效果spell_speed
+    META_SPELL_SPEED_DOWNGRADE = auto()     # 将友方效果spell_speed降级（§2.3.2.1）
     META_ACTIVATION_TIMING_EXPAND = auto()  # 扩展时间窗口
-    META_PROTECTION_GRANT = auto()       # 赋予抗性/免疫
-    META_ATK_DEF_AURA = auto()           # 光环ATK/DEF
-    META_COUNTER_PROTECTION = auto()     # P57-FIX-3: 通过反制主动保护队友
+    META_PROTECTION_GRANT = auto()          # 赋予抗性/免疫
+    META_NEGATION_IMMUNITY_GRANT = auto()   # 赋予效果无效化免疫（§2.3.2.1）
+    META_ATK_DEF_AURA = auto()              # 光环ATK/DEF
+    META_COUNTER_PROTECTION = auto()        # P57-FIX-3: 通过反制主动保护队友
 
 
 # ===== P52-ARCH-5: 文档枚举表对应的代码Enum（供sync_check.py验证） =====

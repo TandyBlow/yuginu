@@ -672,6 +672,7 @@ def _default_meta_base_value(meta_type: MetaEffectType) -> float:
     
     §2.3.2.1规范：
     - META_SPELL_SPEED_UPGRADE: 3.0~5.0
+    - META_SPELL_SPEED_DOWNGRADE: 2.0~3.0
     - META_PROTECTION_GRANT: 1.5~3.5
     - META_ATK_DEF_AURA: 0.5~2.0
     - META_ACTIVATION_TIMING_EXPAND: 2.0~4.0
@@ -680,6 +681,7 @@ def _default_meta_base_value(meta_type: MetaEffectType) -> float:
     """
     defaults = {
         MetaEffectType.META_SPELL_SPEED_UPGRADE: 3.5,
+        MetaEffectType.META_SPELL_SPEED_DOWNGRADE: 2.5,
         MetaEffectType.META_PROTECTION_GRANT: 2.5,
         MetaEffectType.META_ATK_DEF_AURA: 1.0,
         MetaEffectType.META_ACTIVATION_TIMING_EXPAND: 2.5,
