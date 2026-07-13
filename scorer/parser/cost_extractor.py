@@ -16,6 +16,8 @@ def _build_cost_events(cost_type: str, text: str, quantity: int = 1) -> list[Cos
         events.append(CostEvent(event_type="TRIBUTE", target_card_type="MONSTER"))
     elif cost_type == "COST_TRIBUTE_SELF":
         events.append(CostEvent(event_type="TRIBUTE", target_card_type="SELF"))
+    elif cost_type == "COST_TRIBUTE_THRESHOLD":
+        events.append(CostEvent(event_type="TRIBUTE", target_card_type="THRESHOLD"))
     elif cost_type == "COST_DISCARD":
         events.append(CostEvent(event_type="DISCARD", target_card_type="ANY"))
     elif cost_type == "COST_SEND_TO_GY":
@@ -26,43 +28,78 @@ def _build_cost_events(cost_type: str, text: str, quantity: int = 1) -> list[Cos
         events.append(CostEvent(event_type="BANISH", target_card_type="GY"))
     elif cost_type in ("COST_BANISH_SELF",):
         events.append(CostEvent(event_type="BANISH", target_card_type="SELF"))
+    elif cost_type == "COST_BANISH_SELF_FROM_FIELD":
+        events.append(CostEvent(event_type="BANISH", target_card_type="SELF_FIELD"))
+    elif cost_type == "COST_BANISH_SELF_FROM_GY":
+        events.append(CostEvent(event_type="BANISH", target_card_type="SELF_GY"))
     elif cost_type == "COST_BANISH_FROM_HAND":
         events.append(CostEvent(event_type="BANISH", target_card_type="HAND"))
     elif cost_type == "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY":
         events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="CONTINUOUS_ST"))
-    elif cost_type == "COST_TRIBUTE_THRESHOLD":
-        events.append(CostEvent(event_type="TRIBUTE", target_card_type="THRESHOLD"))
     elif cost_type == "COST_BANISH_FROM_DECK_NAMED":
         events.append(CostEvent(event_type="BANISH", target_card_type="DECK_NAMED"))
     elif cost_type == "COST_RETURN_TO_HAND":
         events.append(CostEvent(event_type="RETURN_TO_HAND", target_card_type="SELF"))
+    elif cost_type == "COST_RETURN_TO_DECK":
+        events.append(CostEvent(event_type="RETURN_TO_DECK", target_card_type="SELF"))
     elif cost_type == "COST_DETACH_XYZ_MATERIAL":
         events.append(CostEvent(event_type="DETACH_XYZ_MATERIAL", target_card_type="XYZ"))
     elif cost_type == "COST_REMOVE_COUNTERS":
         events.append(CostEvent(event_type="REMOVE_COUNTERS", target_card_type="COUNTER"))
+    elif cost_type == "COST_SEND_SELF_TO_GY_FROM_HAND":
+        events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="SELF_HAND"))
     return events
 
 
 def extract_costs(text: str) -> list[CostAtom]:
-    """从效果文本提取cost，P52-ARCH-1: 填充availability因子，P52-ARCH-2: 填充triggers_ti_events"""
+    """从效果文本提取cost，P52-ARCH-1: 填充availability因子，P52-ARCH-2: 填充triggers_ti_events
+    P49-FIX-6: COST_BANISH_SELF按来源位置区分(FROM_FIELD vs FROM_GY)
+    """
     costs = []
     has_continuous_st_cost = False  # 标记以避免重复匹配
+    has_send_self_hand = False      # 标记COST_SEND_SELF_TO_GY_FROM_HAND已匹配
+    has_banish_self_location = False  # 标记已匹配具体位置的BANISH_SELF
     has_threshold_cost = False
 
-    # P52-FIX-1: COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY（必须优先检测）
+    # ===== 高优先级：特定模式（必须在泛用模式之前检测） =====
+    
+    # P52-FIX-1: COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY
     if re.search(r'把自己场上.{0,20}(?:永续魔法|永续陷阱|魔法·陷阱).{0,10}送去墓地', text):
         has_continuous_st_cost = True
-        av = 0.60  # 需要场上恰好有永续魔陷
+        av = 0.60
         rp = 0.30
         if re.search(r'表侧表示', text):
-            rp += 0.15  # 表侧表示→可选池进一步缩小
+            rp += 0.15
             av -= 0.08
         if re.search(r'永续魔法或者永续陷阱', text):
-            rp += 0.12  # 仅永续类型
+            rp += 0.12
             av -= 0.08
         costs.append(CostAtom(type="COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY", quantity=1,
                             availability_factor=av, condition_rarity_penalty=rp))
 
+    # COST_SEND_SELF_TO_GY_FROM_HAND: "把手卡的这张卡送去墓地"（必须在泛用"送去墓地"之前）
+    if re.search(r'把手卡的这张卡送去墓地', text):
+        has_send_self_hand = True
+        costs.append(CostAtom(type="COST_SEND_SELF_TO_GY_FROM_HAND", quantity=1,
+                            availability_factor=1.0, condition_rarity_penalty=0.0))
+
+    # P49-FIX-6: COST_BANISH_SELF来源位置区分（必须在泛用"除外"之前检测）
+    if re.search(r'(?:自己)?墓地的这张卡除外', text) or re.search(r'从墓地.{0,5}这张卡除外', text):
+        has_banish_self_location = True
+        costs.append(CostAtom(type="COST_BANISH_SELF_FROM_GY", quantity=1,
+                            availability_factor=0.65, condition_rarity_penalty=0.0))
+    elif re.search(r'(?:自己)?场上的这张卡除外', text):
+        has_banish_self_location = True
+        costs.append(CostAtom(type="COST_BANISH_SELF_FROM_FIELD", quantity=1,
+                            availability_factor=1.0, condition_rarity_penalty=0.0))
+
+    # COST_SELF_LP_HALF: "基本分变成一半"（须在泛用LP支付之前）
+    if re.search(r'基本分变成一半', text):
+        costs.append(CostAtom(type="COST_SELF_LP_HALF", quantity=1,
+                            availability_factor=1.0, condition_rarity_penalty=0.0))
+
+    # ===== 标准cost模式 =====
+    
     if m := re.search(r'(?:把自己场上|把(?:自己|对方)场上)(\d+)只.{0,10}怪兽解放', text):
         costs.append(CostAtom(type="COST_TRIBUTE", quantity=int(m.group(1)),
                             availability_factor=_cost_avail(text, 'field_monster'),
@@ -70,14 +107,17 @@ def extract_costs(text: str) -> list[CostAtom]:
     if m := re.search(r'从手卡(?:把|将)(\d+)张卡?丢弃', text):
         costs.append(CostAtom(type="COST_DISCARD", quantity=int(m.group(1)),
                             availability_factor=0.90, condition_rarity_penalty=0.0))
-    if '送去墓地才能发动' in text and not has_continuous_st_cost:
+    # 泛用"送去墓地才能发动"（跳过已匹配的特定子类型）
+    if '送去墓地才能发动' in text and not has_continuous_st_cost and not has_send_self_hand:
         costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=1,
                             availability_factor=_cost_avail(text, 'send_to_gy'),
                             condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
     if m := re.search(r'支付(\d+)基本分', text):
         costs.append(CostAtom(type="COST_LP", quantity=int(m.group(1)),
                             availability_factor=1.0, condition_rarity_penalty=0.0))
-    if '除外才能发动' in text:
+    # 泛用"除外才能发动"（跳过已匹配的BANISH_SELF位置子类型和自除外模式）
+    is_self_banish = bool(re.search(r'(?:这张卡|此卡).{0,5}(?:从游戏中除外|除外)', text))
+    if '除外才能发动' in text and not has_banish_self_location and not is_self_banish:
         costs.append(CostAtom(type="COST_BANISH", quantity=1,
                             availability_factor=_cost_avail(text, 'banish'),
                             condition_rarity_penalty=_rarity_penalty(text, 'banish')))
@@ -101,15 +141,10 @@ def extract_costs(text: str) -> list[CostAtom]:
     if m := re.search(r'取除(\d+)个.{0,5}指示物', text):
         costs.append(CostAtom(type="COST_REMOVE_COUNTERS", quantity=int(m.group(1)),
                             availability_factor=0.70, condition_rarity_penalty=0.15))
-    if re.search(r'把(?:这张卡|此卡)从游戏中除外', text):
+    if re.search(r'把(?:这张卡|此卡)从游戏中除外', text) and not has_banish_self_location:
+        # 回退：未明确来源→默认从场上（保守估值）
         costs.append(CostAtom(type="COST_BANISH_SELF", quantity=1,
                             availability_factor=1.0, condition_rarity_penalty=0.0))
-    # P49-FIX-6: COST_BANISH_SELF from GY distinction
-    if re.search(r'(?:自己)?墓地的这张卡除外', text):
-        for c in costs:
-            if c.type == "COST_BANISH_SELF":
-                c.availability_factor = 0.65  # 墓地中已有资源
-                break
 
     # P53-ARCH-6: COST_TRIBUTE_THRESHOLD——阈值型解放成本
     # 使用简化但鲁棒的匹配：在解放语境中寻找大数值(4+位)后面跟"以上"/"为止"
@@ -272,6 +307,7 @@ def _populate_availability_layers(costs: list[CostAtom], text: str):
     for c in costs:
         # 手卡cost → 构筑中总可投入，游戏中随时可支付
         if c.type in ("COST_DISCARD", "COST_TRIBUTE_SELF", "COST_BANISH_SELF",
+                       "COST_SEND_SELF_TO_GY_FROM_HAND", "COST_SELF_LP_HALF",
                        "COST_LP"):
             c.deckbuilding_availability = 1.0
             c.gameplay_availability = 1.0
@@ -284,9 +320,13 @@ def _populate_availability_layers(costs: list[CostAtom], text: str):
             c.deckbuilding_availability = 0.67
             c.gameplay_availability = c.availability_factor
         # 墓地cost → 构筑中可投入，游戏中需先送墓
-        elif c.type in ("COST_BANISH",):
+        elif c.type in ("COST_BANISH", "COST_BANISH_SELF_FROM_GY"):
             c.deckbuilding_availability = 1.0
             c.gameplay_availability = 0.65
+        # 场上除外cost → 需先上场再除外
+        elif c.type in ("COST_BANISH_SELF_FROM_FIELD",):
+            c.deckbuilding_availability = 0.67
+            c.gameplay_availability = c.availability_factor
         # 额外cost → 需先出场
         elif c.type in ("COST_DETACH_XYZ_MATERIAL",):
             c.deckbuilding_availability = 0.67

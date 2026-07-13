@@ -13,11 +13,16 @@ COST_VERB_PATTERNS: list[tuple[str, str, float]] = [
     (r'(?:从手卡)?(?:把|将)(\d+)张手卡?送去墓地', "COST_SEND_TO_GY", -1.0),
     (r'(?:从自己|把)墓地的(\d+)张卡?除外', "COST_BANISH", -1.5),
     (r'(?:从手卡|把手卡)(\d+)张卡?除外', "COST_BANISH_FROM_HAND", -1.8),
-    (r'支付(\d+)基本分', "COST_LP", -0.0003),
+    (r'支付(\d+)基本分', "COST_LP", -0.0005),
+    (r'基本分变成一半', "COST_SELF_LP_HALF", -4.0),
     (r'把这张卡解放', "COST_TRIBUTE_SELF", -1.0),
     (r'把自己场上的卡.{0,5}破坏', "COST_DESTROY_OWN", -1.2),
+    (r'把手卡的这张卡送去墓地', "COST_SEND_SELF_TO_GY_FROM_HAND", -2.0),
+    (r'(?:自己)?墓地的这张卡除外', "COST_BANISH_SELF_FROM_GY", -1.5),
+    (r'(?:自己)?场上的这张卡除外', "COST_BANISH_SELF_FROM_FIELD", -3.0),
     (r'把这张卡从游戏中除外', "COST_BANISH_SELF", -2.0),
     (r'回到手卡', "COST_RETURN_TO_HAND", -1.2),
+    (r'回到卡组', "COST_RETURN_TO_DECK", -1.5),
     (r'取除(\d+)个.{0,5}指示物', "COST_REMOVE_COUNTERS", -0.3),
 ]
 

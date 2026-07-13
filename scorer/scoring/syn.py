@@ -449,6 +449,14 @@ def _calc_cost_synergy_bonus(card, deck):
         "COST_DESTROY_OWN": "ON_DESTROYED",
         "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": "ON_SENT_TO_GY",
         "COST_BANISH_SELF": "ON_BANISHED", "COST_TRIBUTE_SELF": "ON_TRIBUTED",
+        # P49-FIX-6: COST_BANISH_SELF来源细分
+        "COST_BANISH_SELF_FROM_FIELD": "ON_BANISHED",
+        "COST_BANISH_SELF_FROM_GY": "ON_BANISHED",
+        # P53-ARCH-6: 阈值解放
+        "COST_TRIBUTE_THRESHOLD": "ON_TRIBUTED",
+        # cost动词模式表补充
+        "COST_SEND_SELF_TO_GY_FROM_HAND": "ON_SENT_TO_GY",
+        "COST_RETURN_TO_DECK": "ON_RETURNED_TO_DECK",
     }
     for eff in card.effects:
         for cost in eff.costs:

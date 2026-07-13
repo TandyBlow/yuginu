@@ -501,21 +501,27 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
     """
     penalties = {
         "COST_TRIBUTE": -1.5, "COST_DISCARD": -1.0, "COST_SEND_TO_GY": -1.0,
-        "COST_BANISH": -1.5, "COST_LP": -0.0003, "COST_DETACH_XYZ_MATERIAL": -0.8,
+        "COST_BANISH": -1.5, "COST_LP": -0.0005, "COST_DETACH_XYZ_MATERIAL": -0.8,
         "COST_RETURN_TO_HAND": -1.2,
         "COST_BANISH_FROM_HAND": -1.8, "COST_TRIBUTE_SELF": -1.0,
         "COST_DESTROY_OWN": -1.2, "COST_REMOVE_COUNTERS": -0.3,
         "COST_BANISH_SELF": -2.0,
+        # P49-FIX-6: COST_BANISH_SELF按来源位置区分
+        "COST_BANISH_SELF_FROM_FIELD": -3.0,  # 从场上除外（活跃资源损失）
+        "COST_BANISH_SELF_FROM_GY": -1.5,     # 从墓地除外（死资源→机会成本低）
         # P52-FIX-1: 新cost类型
         "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": -2.0,
         # P53-ARCH-6: 阈值收敛cost
         "COST_TRIBUTE_THRESHOLD": -2.0,  # 每单位期望解放的基础值
         # P50-FIX-8: 从卡组除外指定卡名
         "COST_BANISH_FROM_DECK_NAMED": -3.5,
+        # cost动词模式表: COST_SELF_LP_HALF / COST_SEND_SELF_TO_GY_FROM_HAND
+        "COST_SELF_LP_HALF": -4.0,             # 基本分变成一半
+        "COST_SEND_SELF_TO_GY_FROM_HAND": -2.0,  # 把手卡的这张卡送去墓地
     }
     base = penalties.get(cost.type, -0.5)
     if cost.type == "COST_LP":
-        return base * cost.quantity  # LP cost = 每点扣0.0003
+        return base * cost.quantity  # LP cost = 每1000点扣0.5 (按spec §3.2.2)
 
     # P52-ARCH-1: 成本二维修正
     effective = base * cost.quantity
@@ -687,27 +693,54 @@ def _post_success_self_destruct_cost(card: Card) -> float:
 def _meta_effect_grant_bonus(card: Card) -> float:
     """计算C通过元效果赋予D中其他卡的价值
     P54-ARCH-1: 精确公式 = Σ(被影响卡i的价值增量 × reachability_i / D_size)
-    由于此函数在ICP阶段调用(D未传入)，使用保守基线。
-    SYN阶段的完整D-scan将给出精确值。
+    P57-FIX-3: META_COUNTER_PROTECTION特殊计算
+    
+    保守基线：在ICP阶段(D未传入)使用默认估值。
+    SYN阶段的完整D-scan通过 _calc_meta_effect_synergy 给出精确值。
     """
     bonus = 0.0
     for effect in card.effects:
         for atom in effect.atoms:
             if atom.meta_effect_type is not None:
                 mt = atom.meta_effect_type.name if hasattr(atom.meta_effect_type, 'name') else str(atom.meta_effect_type)
-                # 基线值 = base_value × scope_quality × P(affected_card_on_field)
                 base = atom.base_value if atom.base_value != 0.0 else 2.5
-                # scope quality: 字段级=0.55, 自己场上=0.70, 自己墓地=0.65
-                scope_q = 0.65  # 默认中等
+                
+                # scope quality: 字段级=0.55, 场上连接怪兽=0.70, 墓地怪兽=0.65
+                scope_q = 0.65
                 if atom.meta_effect_scope:
                     for sc in atom.meta_effect_scope:
                         if sc.scope_type == "ARCHETYPE":
                             scope_q = 0.55
                         elif sc.scope_type == "SELF_ONLY":
                             scope_q = 1.0
-                # 条件满足概率
-                P_affected = 0.70  # 默认70%时间受影响卡在场
-                # 归一化到10
+                        elif sc.scope_type == "CARD_TYPE" and sc.value in ("LINK", "LINKED"):
+                            scope_q = 0.70
+                        elif sc.scope_type == "LOCATION" and sc.value == "GY":
+                            scope_q = 0.65
+                        elif sc.scope_type == "LOCATION" and sc.value == "FIELD":
+                            scope_q = 0.70
+                
+                # P57-FIX-3: META_COUNTER_PROTECTION——通过反制主动保护队友
+                if mt == "META_COUNTER_PROTECTION":
+                    counter_rate = getattr(atom, 'counter_success_rate', 0.85)
+                    # 此处使用ICP阶段保守估值：约1~3只D中卡片受益
+                    expected_beneficiaries = 3
+                    base = expected_beneficiaries * 0.35 * counter_rate / 1.0
+                
+                # condition_satisfaction概率：P(C在场且元效果活跃)
+                atk = card.atk or 1500
+                if atk >= 3000: P_persist = 0.90
+                elif atk >= 2500: P_persist = 0.85
+                elif atk >= 2000: P_persist = 0.75
+                elif atk >= 1500: P_persist = 0.65
+                else: P_persist = 0.50
+                # PASSIVE_META_GRANT: 只要卡在场上一直适用
+                if effect.trigger_condition.name == "PASSIVE_META_GRANT":
+                    P_affected = P_persist  # 持续适用，但C越脆弱有效期越短
+                else:
+                    P_affected = 0.70
+                
+                # 归一化：base × scope质量 × 存活概率 × ICP缩放
                 bonus += base * scope_q * P_affected * 0.6
     return bonus
 
