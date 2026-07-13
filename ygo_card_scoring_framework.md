@@ -2601,6 +2601,14 @@ DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有�
   - 提取规则：效果文本含"双方"且 DESTROY 作用的 scope 涵盖双方 → target_owner=BOTH
   - 提取正则：`双方.{0,10}(全部|所有|破坏)` → BOTH；`自己场上.{0,10}破坏` → OWN；默认 → OPPONENT
 
+**P48新增·DESTROY_MASS/BOUNCE_MASS全体去除原子类型（INFRA-5/GAP-4修复）**：当效果文本含"全部"关键词时（如"对方场上的怪兽全部破坏"），去除作用域覆盖对方场上全体怪兽，不再使用quantity=99的legacy回退。分别映射为独立原子类型：
+- `DESTROY_MASS`：base_value=3.5（单张去除×1.75，反映全体破坏的战略价值高于单张），使用期望值模型 quantity=3（一般对方面场上2~4只怪兽，取中位3）
+- `BOUNCE_MASS`：base_value=3.2（全体弹回），quantity=3，target_owner="OPPONENT"
+- `BANISH_MASS`（合并处理）：当"全部"+"除外"→BANISH原子×quantity=3
+与DESTROY/BANISH/BOUNCE的区别：单张去除使用固定quantity=1，全体去除使用期望quantity=3并通过独立base_value反映战略溢价。两个维度共同作用：(1) base_value更高（3.5 vs 2.0，+75%战略溢价）；(2) quantity从1变为3（覆盖更多目标）。净价值 ≈ 3.5×3×quality × timing × freq ≈ 比单张去除高约5倍，合理反映全体去除的场面影响力
+
+**P48新增·响应型去除检测 is_responsive_removal（GAP-8修复）**：当去除效果在对方发动卡/效果时作为响应发动（如"对方把怪兽的效果发动时，以那只怪兽为对象才能发动。那只怪兽破坏"），标记is_responsive_removal=True。此标记触发：(1) base_value×1.25溢价——响应型去除具有打断对方展开的战略价值；(2) timing_window受ON_OTHER_CARD_ACTIVATE约束（0.40×sub_type折扣）。检测正则：`对方.{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏` |
+
 **P48-FIX-6·被动被破坏不应提取为主动DESTROY原子**：当效果文本中的"破坏"出现在被动语态"被...破坏"中时（如"这张卡被卡的效果破坏送去墓地时"），此"破坏"描述的是C自身被破坏的事件，而非C对目标的主动去除动作。DESTROY原子提取应跳过纯被动破坏上下文，防止浮游/遗言类卡片被虚假高估。检测规则：(1) 若文本匹配 `被.{0,10}破坏` 模式→识别为被动破坏；(2) 检查是否同时存在主动去除指示词（`(?<!被)(?:选|选择|把|将|那些|那张|对方场上|自己场上).{0,10}破坏`）；(3) 若仅有被动破坏而无主动去除指示词→跳过DESTROY原子提取。若同时既有被动被破坏又有主动去除（如"这张卡被破坏时，选对方场上1张卡破坏"）→保留主动DESTROY原子。此修正确保薰风松鼠等仅含被动措辞的浮游卡不被错误附加base_value=2.0的DESTROY原子 |
 
 **GIVE_CONTROL_TO_OPPONENT 提取规则**：
@@ -2841,6 +2849,14 @@ value = base_value × source_filter_multiplier × duration_multiplier × scope_m
 | SELF_ONLY | 1.0 |
 | SELF_AND_OWN_MONSTERS | 1.3 |
 | FIELD_ALL | 1.5 |
+
+**P48新增·protection_target授予型保护vs自身保护区分（INFRA-3/GAP-1修复）**：PASSIVE光环效果的保护目标分为三层语义——(a) SELF：仅保护施放者自身（如"这张卡不会被效果破坏"）；(b) SCOPE_OTHERS：仅保护scope内的其他卡，自身不受保护（如"只要这张卡在场上存在，自己场上的龙族怪兽不会被效果破坏"——其中施放者自身若不是龙族则不受保护）；(c) SCOPE_ALL：保护scope内全体卡含施放者自身（如"只要这张卡在场上存在，自己场上的怪兽不会被战斗破坏"且施放者自身是怪兽）。三层语义对保护价值的折算不同：
+- SCOPE_ALL → base_value ×2.0（全体保护含自身，团队价值最高）
+- SCOPE_OTHERS → base_value ×1.6（仅保护他人，自身暴露——对手可通过去除施放者来瓦解全队保护）
+- SELF → base_value ×1.0（仅自身保护，默认）
+- 判定规则：若PASSIVE效果文本含scope描述（"自己场上的XX怪兽"等）且scope不含"这张卡"→protection_target=SCOPE_OTHERS；若scope含"这张卡"→SCOPE_ALL；若仅有"这张卡"而无scope→SELF
+
+**P48新增·授予型保护的per-beneficiary频率（GAP-2修复）**：部分光环保护效果限定每个受益者每回合只能享受固定次数保护，如"自己场上的怪兽各有1次不会被战斗·效果破坏"。per_beneficiary_frequency字段追踪此约束（-1=无约束，1=每受益者1次，2=每受益者2次...）。提取正则：`各有(\\d)次`。在ICP中：(1) per_beneficiary_frequency>0时base_value×0.85——非终身免疫，有单回合使用上限；(2) 在VUL中：per_beneficiary=1的保护在连续战破场景中仅第一次生效，后续战破不受保护→VUL折扣从全额降为×0.7 |
 
 **保护范围的子集过滤（scope_filter）**：
 当保护效果的覆盖对象有卡牌子集约束时（如"自己场上的仪式怪兽"而非"自己场上的全部怪兽"），使用 scope_filter 做二级过滤：
@@ -8222,6 +8238,8 @@ for each O_j in 对手卡组 O:
 DB = min(10, DB × 5)
 ```
 
+**P48新增·主动干扰DB子维度（GAP-17修复）**：C在对方回合具有响应型去除/无效能力时，C不仅绕过对手阻抗（防御性DB），还对对手形成主动干扰（进攻性DB）。主动干扰价值检测规则：(1) C有spell_speed≥2的效果（Quick Effect/陷阱/速攻魔法）；(2) 该效果含去除原子（DESTROY/BANISH/SPIN/BOUNCE/TRIBUTE/SEND_TO_GY）且触发文本含"对方"→主动干扰+1.0；(3) 该效果含NEGATE原子→主动干扰+1.5（无效比去除的战略打断价值更高）。主动干扰价值上限2.5（防止单一Quick Effect怪兽在DB维度中过度膨胀）。示例：巳剑之尊麁正的效果②（对方回合去除）→主动干扰+1.0；效果③（对方回合无效）→主动干扰+1.5，总计+2.5（触及上限）。影响范围：~80+张具有对方回合干扰能力的Quick Effect怪兽 |
+
 ### 6.2 压制对手核心（Opponent Board Breaking, OBB）
 
 先判定对手卡组 O 中各卡的"核心度"：
@@ -8324,13 +8342,15 @@ OBB = min(10, OBB / max_possible_core_sum × 10)
 3. C.ATK < 1500（低攻击力使其容易被战破，但恰是此"容易"帮助触发效果）
 
 **VUL修正规则**：
-- ATK < 500档位的常规惩罚从 -1.5 降低为 -0.3（designed_floater的脆弱是设计意图，不应在VUL维度中被过度惩罚）
+- ATK < 500档位的常规惩罚从 -1.5 降低为 -0.3
 - ATK 500~1000档位的常规惩罚减半
-- 对手去除密度修正（profile["removals"]）仍正常应用——对方使用去除手段是"被迫触发"C的效果，对C是有利的（对手的去除反而帮C激活价值），但去除来源区分：(a) 效果破坏 → 帮助C触发，VUL不惩罚；(b) 除外/弹回 → 绕过C的触发条件，VUL正常惩罚
-- LINK怪兽的守备不能惩罚（-1.0）对designed_floater豁免（LINK无法守备表示→更容易被战破→帮助触发）
-- 额外VUL加分：浮游设计意图修正 +1.0（"死亡后补偿"使C的脆弱具有战略性价值）
+- LINK怪兽的守备不能惩罚（-1.0）对designed_floater豁免
+- 额外VUL加分：浮游设计意图修正 +1.0
+- 影响范围：~200+张浮游/遗言/复仇类卡片
 
-**典型示例**：薰风松鼠（ATK=0，DEF=1800，触发=ON_EFFECT_DESTROYED，产出=SS_FROM_DECK(薰风Lv5+)）→ designed_floater=True，ATK惩罚从-1.5修正为-0.3，浮游修正+1.0，净VUL≈5.2而非修正前的≈4.0。薰风鹏/薰风隼等同系列浮游下级同理。影响范围：~200+张以"被破坏→补偿"为核心设计的浮游/遗言/复仇类卡片 |
+**P48新增·光环怪兽死亡连锁反应VUL（GAP-13修复）**：当C是光环怪兽（protection_target=SCOPE_OTHERS或SCOPE_ALL）时，C自身的死亡不仅失去自身体力，还导致全队失去保护——对手有强烈动机优先去除C。VUL中追加惩罚：光环怪兽战略级脆弱性 -0.8（对手优先去除序列中排名最高）。若C同时是designed_floater（浮游+光环双重身份）→两者修正叠加但不重复计数（designed_floater的+1.0与光环惩罚-0.8分别作用于不同VUL子维度）。
+
+**P48新增·PASSIVE-VUL生存联动（GAP-14修复）**：PASSIVE效果的有效持续时间受C自身VUL约束——C越脆弱（低ATK/无保护），PASSIVE效果的预期存活回合越短。在ICP的timing_window计算中（§3.3），PASSIVE的默认timing_window=1.0被C的ATK生存因子修正：ATK≥3000→×0.95，ATK≥2500→×0.90，ATK≥2000→×0.80，ATK≥1500→×0.70，ATK<1500→×0.55。若C同时是光环怪兽（protection_target=SCOPE_OTHERS/ALL）→额外×0.85（对手优先去除）。此联动修正将PASSIVE从"永远持续"修正为"受C自身脆弱性约束的有限持续" |
 
 **P36新增·GAP修复：出场即自毁型怪兽 VUL 豁免**：
 对于满足"通常召唤时自身破坏"条件的怪兽（即拥有 ON_SUMMON / ON_NORMAL_SUMMON 触发 + DESTROY+OWN 原子的效果），该怪兽出场后立即离场。这使其在 VUL 计算中的大多数脆弱性维度失去意义：
