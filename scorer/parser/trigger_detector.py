@@ -562,8 +562,9 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
         return FrequencyRestriction.PER_ZONE_ENTRY_ONE_TIME_USE
     if '这个卡名的效果1回合只能使用1次' in text:
         return FrequencyRestriction.HARD_OPT_CARDNAME
+    # P27: HARD_OPT_PER_EFFECT_SELECTIVE——单个编号单向频率限制
     if re.search(r'这个卡名的[\u2460-\u2473]的效果1回合只能使用1次', text):
-        return FrequencyRestriction.HARD_OPT_CARDNAME
+        return FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
     # P54-FIX-5: 共享OPT——"这个卡名的①②的效果1回合只能有1次使用其中任意1个"
     if re.search(r'这个卡名的[\u2460-\u2473]+的效果1回合只能有1次使用其中任意1个', text):
         return FrequencyRestriction.SHARED_OPT
@@ -602,10 +603,6 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     # CHOOSE_ONE_PER_TURN——"1回合1次，从以下效果选择1个发动/适用"
     if re.search(r'1回合1次.*从以下效果(?:选择|选)\d个(?:发动|适用)', text):
         return FrequencyRestriction.CHOOSE_ONE_PER_TURN
-    # P27: HARD_OPT_PER_EFFECT_SELECTIVE——"这个卡名的②的效果1回合只能使用1次"
-    m = re.search(r'这个卡名的([\u2460-\u2473])的效果1回合只能使用1次', text)
-    if m:
-        return FrequencyRestriction.HARD_OPT_PER_EFFECT  # 标记为per-effect，调用方按编号区分
     # SOFT_OPT_VARIANT——"1回合只能使用1次"（不含其他前缀的通用软限制）
     if re.search(r'1回合只能使用1次', text):
         return FrequencyRestriction.SOFT_OPT

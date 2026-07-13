@@ -477,12 +477,19 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
             if not has_self_recovery:
                 mult = min(mult, 1.0)  # 物理一次性：卡离开原地后不可再次触发
 
+        # P47-FIX-6: PASSIVE_SUBSTITUTE（代破）使用RESOURCE_BOUNDED频率模型
+        # ¬2.5: 代破默认max_uses=2 → ×1.3, 受HARD_OPT约束时取min
+        if effect.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
+            resource_bounded_default = FREQUENCY.get("RESOURCE_BOUNDED", 1.3)
+            mult = min(mult, resource_bounded_default)
+
     # P30-GAP-1: PASSIVE 永续效果 frequency_multiplier 显式拦截为 ×1.0
     # PASSIVE 效果持续生效，不存在每回合主动发起的频率概念
+    # 例外(4): DESTROY_SUBSTITUTE → destroy_substitute_score独立路径, 使用RESOURCE_BOUNDED频率模型
+    #   （已在P47-FIX-6的NO_RESTRICTION块中处理, 不适用此拦截）
     if effect.trigger_condition in (
         TriggerCondition.RITUAL_CONDITION,
         TriggerCondition.PASSIVE,
-        TriggerCondition.PASSIVE_SUBSTITUTE,
         TriggerCondition.PASSIVE_META_GRANT,
         TriggerCondition.PENDULUM_SCALE_PASSIVE,
         TriggerCondition.FIELD_ARCHETYPE_LIMIT,

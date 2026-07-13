@@ -536,10 +536,11 @@ def _extract_selective_hard_opt(text: str) -> dict[int, FrequencyRestriction]:
     P54-FIX-5: 同时提取SHARED_OPT共享OPT声明
     """
     result = {}
+    # P27: HARD_OPT_PER_EFFECT_SELECTIVE——单个编号单向频率限制（如"②的效果1回合只能使用1次"）
     m = re.search(r'这个卡名的([\u2460-\u2473])的效果1回合只能使用1次', text)
     if m:
         num = ord(m.group(1)) - ord('\u2460') + 1
-        result[num] = FrequencyRestriction.HARD_OPT_CARDNAME
+        result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
     m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合各能使用1次', text)
     if m:
         for ch in m.group(1):
