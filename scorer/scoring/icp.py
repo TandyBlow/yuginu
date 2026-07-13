@@ -415,8 +415,8 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     freq_str = effect.frequency_restriction.name if hasattr(effect.frequency_restriction, 'name') else str(effect.frequency_restriction)
     mult = FREQUENCY.get(freq_str, 2.0)
 
-    # P45-FIX: HARD_OPT+ONE_TIME_USE取min规则
-    if effect.is_one_time_use and freq_str.startswith("HARD_OPT"):
+    # P45-FIX: 通用min规则——所有频率限制取最严格值
+    if effect.is_one_time_use:
         mult = min(mult, FREQUENCY.get("ONE_TIME_USE", 1.0))
 
     # NO_RESTRICTION → ×2.0
@@ -424,13 +424,19 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
 
     # P35: 自身召唤触发 + 自身约束 → 物理一次性
     if freq_str == "NO_RESTRICTION":
-        physical_one_shot_triggers = {
-            "ON_SUMMON", "ON_NORMAL_SUMMON", "ON_XYZ_SUMMON", "ON_SYNCHRO_SUMMON",
-            "ON_FUSION_SUMMON", "ON_LINK_SUMMON", "ON_RITUAL_SUMMON",
+        # P35基础白名单：额外卡组特殊召唤触发
+        extra_deck_triggers = {
+            "ON_XYZ_SUMMON", "ON_SYNCHRO_SUMMON", "ON_FUSION_SUMMON", "ON_LINK_SUMMON", "ON_RITUAL_SUMMON",
         }
+        # P36扩展·GAP-MEDIUM扩展：ON_SUMMON/ON_NORMAL_SUMMON加入白名单（需额外含"这张卡破坏"）
+        normal_summon_triggers = {
+            "ON_SUMMON", "ON_NORMAL_SUMMON",
+        }
+        physical_one_shot_triggers = extra_deck_triggers | normal_summon_triggers
         tc_str = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
         if tc_str in physical_one_shot_triggers and '这张卡' in (effect.condition_text + effect.effect_text):
-            mult = min(mult, 1.0)
+            if tc_str in extra_deck_triggers or '这张卡破坏' in (effect.condition_text + effect.effect_text):
+                mult = min(mult, 1.0)
 
         # SS_SELF类主动效果默认折扣 ×1.5（P24-G13）
         ss_self_types = {"SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH"}

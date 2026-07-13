@@ -330,9 +330,9 @@ class CardDatabase:
             )
 
         # P49-FIX-4: summon_frequency_restriction——召唤频率限制
-        # "自己对「XX」1回合只能有1次特殊召唤"
+        # "自己对「XX」1回合只能有1次特殊召唤" / "「XX」1回合只能有1次特殊召唤"
         summon_freq = FrequencyRestriction.SUMMON_FREQ_NONE
-        if re.search(r'自己对「[^」]+」1回合只能有1次特殊召唤', desc):
+        if re.search(r'(?:自己对)?「[^」]+」1回合只能有1次特殊召唤', desc):
             summon_freq = FrequencyRestriction.SUMMON_FREQ_HARD_OPT_PER_TURN
         elif re.search(r'「[^」]+」在决斗中只能有1次特殊召唤', desc):
             summon_freq = FrequencyRestriction.SUMMON_FREQ_HARD_OPT_DUEL

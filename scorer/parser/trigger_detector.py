@@ -567,7 +567,16 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     # P54-FIX-5: 共享OPT——"这个卡名的①②的效果1回合只能有1次使用其中任意1个"
     if re.search(r'这个卡名的[\u2460-\u2473]+的效果1回合只能有1次使用其中任意1个', text):
         return FrequencyRestriction.SHARED_OPT
+    # HARD_OPT_CARDNAME_VARIANT——"这个卡名的效果在决斗中只能使用1次"（卡名级决斗限制）
+    if re.search(r'这个卡名的效果在决斗中只能使用1次', text):
+        return FrequencyRestriction.HARD_OPT_DUEL
+    # HARD_OPT_DUEL——"决斗中只能使用1次"（一场决斗一次）
+    if re.search(r'(?:决斗中|在决斗中)只能使用1次', text):
+        return FrequencyRestriction.HARD_OPT_DUEL
     if '这个卡名的卡在1回合只能发动1张' in text:
+        return FrequencyRestriction.HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF
+    # HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF_V2——"这张卡名的卡1回合只能发动1张"（旧式翻译变体）
+    if re.search(r'这张卡名的卡1回合只能发动1张', text):
         return FrequencyRestriction.HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF
     if re.search(r'\u300c[^\u300d]+\u300d在1回合只能发动1张', text):
         return FrequencyRestriction.HARD_OPT_CARDNAME_VARIANT_LAUNCH
@@ -576,11 +585,11 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     # P52-FIX-8: TWICE_PER_TURN——"1回合最多2次"
     if re.search(r'1回合(?:最多|可以)2次', text):
         return FrequencyRestriction.TWICE_PER_TURN
-    # OPT_OPPONENT_TURN——"对方回合也能发动"(仅对方回合适用)
-    if re.search(r'对方回合也能发动', text):
+    # OPT_OPPONENT_TURN——"对方回合1次"（仅在对方回合可用1次）
+    if re.search(r'对方回合1次', text):
         return FrequencyRestriction.OPT_OPPONENT_TURN
     # SOFT_OPT_PER_EFFECT——"这个效果1回合只能使用1次"(单个效果软限制)
-    if re.search(r'这个效果1回合只能使用1次', text):
+    if re.search(r'这个效果1回合只能使用(\d+)次', text):
         return FrequencyRestriction.SOFT_OPT_PER_EFFECT
     # OR_OUTPUT_ONE_PER_TURN——"其中任意1个1回合1次"
     if re.search(r'其中任意1个', text) and '1回合' in text:
@@ -597,6 +606,9 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     m = re.search(r'这个卡名的([\u2460-\u2473])的效果1回合只能使用1次', text)
     if m:
         return FrequencyRestriction.HARD_OPT_PER_EFFECT  # 标记为per-effect，调用方按编号区分
+    # SOFT_OPT_VARIANT——"1回合只能使用1次"（不含其他前缀的通用软限制）
+    if re.search(r'1回合只能使用1次', text):
+        return FrequencyRestriction.SOFT_OPT
     if '1回合1次' in text:
         return FrequencyRestriction.SOFT_OPT
 
