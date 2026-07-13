@@ -223,6 +223,12 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
                 vul_factor *= 0.85  # 光环怪兽战略价值高→对手优先去除
                 break
         timing_mult *= vul_factor
+    # P45-GAP-DIV-5: PASSIVE区域失效场景补充
+    if effect.passive_zone and effect.passive_zone != "FIELD":
+        if effect.passive_zone == "MONSTER_ZONE":
+            timing_mult *= 0.95  # 仅怪兽区→被移动到魔陷区时失效
+        elif effect.passive_zone == "SPELL_TRAP_ZONE":
+            timing_mult *= 0.90  # 仅魔陷区→被移动到怪兽区时失效
 
     # P44-GAP-3A/B/C: opponent_self_select_discount — 对方自选去除打折
     opponent_self_select = bool(re.search(
@@ -370,6 +376,10 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     freq_str = effect.frequency_restriction.name if hasattr(effect.frequency_restriction, 'name') else str(effect.frequency_restriction)
     mult = FREQUENCY.get(freq_str, 2.0)
 
+    # P45-FIX: HARD_OPT+ONE_TIME_USE取min规则
+    if effect.is_one_time_use and freq_str.startswith("HARD_OPT"):
+        mult = min(mult, FREQUENCY.get("ONE_TIME_USE", 1.0))
+
     # NO_RESTRICTION → ×2.0
     # 但物理一次性修正可能降级
 
@@ -439,6 +449,15 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     tc = effect.trigger_condition
     tc_str = tc.name if hasattr(tc, 'name') else str(tc)
     base = TIMING_WINDOW.get(tc_str, 0.50)
+    # P45-FIX: 双方主要阶段timing_window精细化——区分自己/对方/任意主要阶段
+    if tc_str == "ON_MAIN_PHASE":
+        all_text = effect.condition_text + effect.effect_text
+        if re.search(r'任意.*主要阶段|双方.*主要阶段|自己[·.．]?对方.*主要阶段', all_text):
+            base = 1.0  # 任意/双方主要阶段→无窗口限制
+        elif re.search(r'对方.*主要阶段', all_text) and not re.search(r'自己', all_text):
+            base = 0.5  # 仅对方主要阶段→窗口仅一半回合
+        elif re.search(r'自己.*主要阶段', all_text) and not re.search(r'对方|双方|任意', all_text):
+            base = 0.9  # 仅自己主要阶段→窗口略窄
     # §3.3 ON_CHAIN dynamic: 1/(X+2)
     if tc_str == "ON_CHAIN":
         chain_num = 2  # default chain link

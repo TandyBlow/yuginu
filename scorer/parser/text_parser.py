@@ -412,6 +412,9 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
         if re.search(r'在怪兽(?:卡)?区域存在', text):
             from model.card import TriggerConstraint as TC, ScopeCondition as SC
             eff.trigger_constraint = TC(constraint_type="SELF_IN_MONSTER_ZONE")
+            eff.passive_zone = "MONSTER_ZONE"
+        if re.search(r'在(?:魔法·陷阱|魔陷)(?:卡)?区域存在', text):
+            eff.passive_zone = "SPELL_TRAP_ZONE"
         # P26: triggered_passive——"一次性触发→持续生效"复合模式
         # FLIP→WHILE_ON_FIELD / ON_DESTROYED→ON_FIELD 等
         if re.search(r'(?:反转|被破坏|送去墓地|被除外).{0,30}(?:只要|限).{0,20}(?:存在|在场)', text):
