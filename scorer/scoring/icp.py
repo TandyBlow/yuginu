@@ -96,6 +96,9 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
     for effect in card.effects:
         for lock in effect.self_lock:
             penalty = SELF_LOCK_PENALTIES.get(lock.lock_type, -0.5)
+            # §3.2.1 H2: 自肃效果含 is_negation_immune → 不可被无效规避 → 惩罚 ×1.3
+            if effect.is_negation_immune:
+                penalty *= 1.3
             duration_mod = DURATION_MODIFIERS.get(lock.duration, 1.0)
             total += penalty * duration_mod
 
@@ -389,6 +392,10 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
     if (card.is_spirit or card.inferred_spirit):
         if any(a.type == "SELF_RETURN_TO_HAND" for a in effect.atoms):
             total += 1.25
+
+    # §3.2.1 H2: is_negation_immune 效果可靠性溢价 +0.4
+    if effect.is_negation_immune:
+        total += 0.4
 
     return total
 

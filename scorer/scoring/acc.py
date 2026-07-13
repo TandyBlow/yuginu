@@ -14,7 +14,7 @@ from scoring.isd_extensions import (
     gemini_dual_state_isd, union_equip_state_vul, trap_monster_dual_type_icp,
     toon_isd_adjustment, xyz_change_path_bonus, counter_atk_estimate,
     xyz_overlay_alternative_isd, grave_vulnerability_bonus,
-    demand_driven_accessibility_bonus,
+    demand_driven_accessibility_bonus, find_synchro_combinations,
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD
 
@@ -197,6 +197,7 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     base += grave_vulnerability_bonus(card, deck)
     base += demand_driven_accessibility_bonus(card, deck)
     base += counter_atk_estimate(card, deck)
+    base += find_synchro_combinations(card, deck)
     
     # P57-FIX-7: 灵摆效果ISD两阶段出场评估
     # 灵摆效果需要先能放置到灵摆区→stage1(ISD=9.5)×P(effect_available|placed)

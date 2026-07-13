@@ -260,6 +260,27 @@ def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
     return bonus
 
 # §4.2 P39-7: demand_driven_accessibility
+def find_synchro_combinations(card: Card, deck: list[Card]) -> float:
+    """§2.4.1.5b: MATERIAL_ROLE_FLEX — 同调素材角色翻转供给修正
+    若D中有怪兽具有MATERIAL_ROLE_FLEX原子（可当作非调整使用），
+    则为同调怪兽提供等效非调整素材供给，降低出场难度。
+    """
+    if not (card.monster_type and card.monster_type.name == 'SYNCHRO'):
+        return 0.0
+    # 查找D中具有MATERIAL_ROLE_FLEX的怪兽
+    flex_providers = [
+        other for other in deck
+        if other.name != card.name
+        for eff in other.effects
+        for a in eff.atoms
+        if a.type == 'MATERIAL_ROLE_FLEX'
+    ]
+    if not flex_providers:
+        return 0.0
+    # 每个提供者提供约0.3~0.5的等效非调整供给价值，上限1.2
+    return min(len(flex_providers) * 0.4, 1.2)
+
+
 def demand_driven_accessibility_bonus(card: Card, deck: list[Card]) -> float:
     """ACC需求驱动可达性: D中卡是否需要C?"""
     bonus = 0.0
