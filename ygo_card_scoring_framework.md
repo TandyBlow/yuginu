@@ -1,6 +1,29 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P49)**：以淘气仙星·科尔奇卡全维度覆盖分析驱动的全面架构修复——
+> **最新更新 (P50)**：以「罪 虹龙」全维度覆盖分析驱动的状态约束架构修复——
+> 
+> **🔴 架构级修复 (6项)**：
+> ①**状态约束层（State Constraint Layer）**建立（§2.4·§4.3·P50-ARCH-1·~400+卡）——新增FIELD_ARCHETYPE_LIMIT（字段级场上数量锁，如"「罪」怪兽在场上只能有1只"）和FIELD_STATE_CONSTRAINT类型体系，区分场域状态约束与玩家行为自肃；PASSIVE_CONDITIONAL_SELF_DESTROY（状态条件自毁，如"没有场地魔法→破坏"）作为一等公民建模；RULE_DESTROY子类型区分规则破坏与效果破坏
+> ②**卡组建设层（Deckbuilding Layer）**建立（§9.5·P50-ARCH-2·~200+卡）——新增deckbuilding_constraint体系，建模"必须投入特定卡名到卡组"的成本（named_card_must_include）、卡位机会成本（slot_opportunity_cost）、同名卡投入上限；SUMMON_RULE中的指定卡名费用通过named_card_summon_cost参与ICP和EFF计算
+> ③**NEGATIVE_AURA原子类型**（§3.2.1·P50-FIX-1·~80+卡）——覆盖"只要这张卡在怪兽区域存在，其他的自己怪兽不能攻击宣言"等光环型负面PASSIVE，含scope_factor（SELF_OTHER_MONSTERS/ALL_OTHER_MONSTERS）、duration_factor（WHILE_ON_FIELD）、strategic_mitigation（可主动解除折扣）三维建模
+> ④**间接威胁路径（Indirect Threat Vector）**建模（§6.3·P50-FIX-2·~100+卡）——PASSIVE_CONDITIONAL_SELF_DESTROY的卡为对手创造额外去除路径（对手去除场地→C自毁），VUL新增indirect_removal_threat维度
+> ⑤**字段互斥对trait_synergy的负向修正**（§5.6·P50-FIX-3·~50+卡）——当字段内存在"只能有N只表侧表示"约束时，同字段卡之间的overlap乘以field_slot_conflict_discount（×0.4~×0.7），反映共字段怪兽彼此竞争同一出场槽位的负协同
+> ⑥**SUMMON_RULE成本参与EFF/ICP计算**（§3.4·§7·P50-FIX-4·~150+卡）——SUMMON_RULE不再被完全排除在ICP外，其资源成本通过named_card_summon_cost参与cost_atom计分和EFF分母计算
+>
+> **🟡 建模级修复 (4项)**：
+> ⑦**conditional_negative_removability**弹性建模（§3.4.1·P50-FIX-5·~60+卡）——负面PASSIVE若可通过C自身其他效果主动解除（如效果③场地消失→C自毁→解除效果②攻击限制），获得战术弹性折扣（×0.7~×0.85），奖励嵌套设计
+> ⑧**ATK价值的上下文折扣**（§3.4·§6.2·P50-FIX-6·~50+卡）——当C有NEGATIVE_AURA限制其他怪兽攻击时，ATK在OBB/SYN中的"多怪兽压制"价值乘以lone_attacker_discount（×0.65~×0.80），反映C从"额外打点"变为"唯一打点"的语义转变
+> ⑨**ISD中同字段出场冲突修正**（§4.1.1·P50-FIX-7·~30+卡）——若场上已有同字段怪兽且字段含数量锁约束，第二只同字段怪兽的ISD乘以same_archetype_field_conflict_penalty（×0.0~×0.4）
+> ⑩**COST_BANISH_FROM_DECK_NAMED**从卡组除外指定卡名的成本建模（§3.2.2·P50-FIX-8·~30+卡）——区别于COST_BANISH_DECK_TOP（里侧随机除外），指定卡名的表侧除外是确定性损失（若D中仅1张→永久损失），base_cost=-3.5（比COST_BANISH_DECK_TOP的-1.5更重）
+>
+> **🟢 精细化修复 (3项)**：
+> ⑪PASSIVE负面效果的condition_satisfaction_probability（§3.4.1·P50-FIX-9·~40+卡）——"没有场地魔法→破坏"的条件满足概率影响ICP中负面价值扣减，不再当作无条件全场适用
+> ⑫named_card_requirement_ISD_penalty（§4.1.1·P50-FIX-10·~30+卡）——SUMMON_RULE中需要指定卡名作为出场条件时，ISD折扣基于D中目标卡数量（0张→ISD=0，1张→×0.4，3张→×0.8）
+> ⑬设计性负面区分"纯负面"和"可被自身体系利用的负面"（§3.4.1·P50-FIX-11·~30+卡）——负面效果若与C自身其他效果形成因果链（如自毁→触发墓地效果），design_cost×0.6折扣
+>
+> 新增导航锚点：§2.4 PASSIVE_CONDITIONAL_SELF_DESTROY（P50-ARCH-1）、§2.4 FIELD_ARCHETYPE_LIMIT（P50-ARCH-1）、§3.2.1 NEGATIVE_AURA（P50-FIX-1）、§3.2.2 COST_BANISH_FROM_DECK_NAMED（P50-FIX-8）、§3.4.1 conditional_negative_removability（P50-FIX-5/9/11）、§4.1.1 named_card_requirement_ISD_penalty（P50-FIX-10）、§4.1.1 same_archetype_field_conflict（P50-FIX-7）、§4.3 FIELD_STATE_CONSTRAINT（P50-ARCH-1）、§5.6 field_slot_conflict_discount（P50-FIX-3）、§6.3 indirect_removal_threat（P50-FIX-2）、§6.3 conditional_self_destruct_vul（P50-FIX-2）、§6.2 lone_attacker_discount（P50-FIX-6）、§7 summon_rule_cost（P50-FIX-4）、§9.5 deckbuilding_constraints（P50-ARCH-2）
+>
+> **上版更新 (P49)**：以淘气仙星·科尔奇卡全维度覆盖分析驱动的全面架构修复——
 > 
 > **🔴 架构级修复 (4项)**：
 > ①效果发动源位置(activation_source)建模（§2.3·P49-FIX-1·~250+卡）——Effect新增activation_source字段（HAND/FIELD/GY/BANISH/EXTRA_DECK/PENDULUM_ZONE），从条件子句自动提取"这张卡在墓地存在的状态"→GY、"这张卡在除外状态"→BANISH等位置声明，影响VUL(墓地脆弱性替代场上脆弱性)、ISD(需先送墓路径)、DB(墓地反制窗口)
@@ -408,6 +431,17 @@ Card {
         # SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY_SUMMONED
     cannot_be_special_summoned: bool  # P42新增：是否含有"这张卡不能特殊召唤"限制声明（从效果文本前导剥离提取，见§2.6规则2扩展）
     cannot_be_normal_summoned: bool   # 是否含有"这张卡不能通常召唤"限制声明（从效果文本前导剥离提取）
+    # === P50-ARCH-1·状态约束层字段 ===
+    field_slot_limits: Dict[str, int]  # P50新增：字段级场上数量锁。如{"罪": 1}表示"「罪」怪兽在场上只能有1只表侧表示存在"。从FIELD_ARCHETYPE_LIMIT文本提取，空字典表示无限制
+    conditional_self_destruct: ConditionalSelfDestruct | None  # P50新增：状态条件自毁。如"没有场地魔法卡表侧表示存在的场合这张卡破坏"。None=无自毁条件
+    # --- ConditionalSelfDestruct 结构 ---
+    # ConditionalSelfDestruct {
+    #     condition_desc: str           # 条件文本（如"没有场地魔法卡表侧表示存在"）
+    #     required_state_type: Enum     # FIELD_SPELL_ABSENT / FIELD_SPECIFIC_CARD_ABSENT / LP_BELOW / ...
+    #     is_rule_destroy: bool         # True=规则破坏（不进入连锁，不可代破），False=效果破坏
+    #     is_self_triggered: bool       # True="这张卡破坏"（自身），False=可能指他者
+    #     can_be_prevented_by_player: bool  # True=玩家可主动维持条件（如放置场地魔法等），False=被动受制
+    # }
     # === P49-FIX-4·召唤频率限制与效果频率限制分离 ===
     summon_frequency_restriction: Enum | None  # 召唤层面的频率限制（独立于Effect.frequency_restriction）
         # 枚举值：
@@ -710,7 +744,9 @@ Effect {
 | UNKNOWN | 文本不含任何已知触发条件模式、无 PASSIVE、无 IGNITION、无 ON_* 模式匹配，且非 USE_RESTRICTION / SUMMON_RULE / NAME_TREATED_AS_* 等非效果性声明（P37新增） | **无法解析的回退类型**：此枚举作为 trigger_condition 的最保守回退。触发条件判定流程中，若所有已知模式均未命中，则 fallback 到此类型。触发场景包括：(1) 通常怪兽的风味文本（如"用神圣之力守护弱者..."不含任何触发词）→ 不创建无效 Effect；(2) 极罕见的OCG文本格式变体未被现有正则覆盖 → 标记为 UNKNOWN 保留人工审查；(3) 结构化解析失败的非效果性文本。在 ICP 计分中：若 monster_type==NORMAL → 跳过此 Effect（风味文本是正常现象，不需要纠正）；若 monster_type!=NORMAL → 该 Effect 的 ICP 贡献为 0（保守处理，避免虚构效果价值）。此枚举的引入修复了"风味文本被错误当作空 Effect 处理"的缺口——此前无回退枚举，trigger_condition 判定无明确输出，可能导致空 Effect 的 frequency_restriction 被错误传入其他子系统 |
 | USE_RESTRICTION | "把这张卡作为同调素材的场合，不是[约束]的同调召唤不能使用" / "这张卡不能作为[同调/链接/超量/融合]素材" | **使用方式限制**：怪兽自身的素材使用约束，限制该卡能/不能参与哪种召唤、被用于什么用途。非触发条件、非自肃（不限制玩家整回合行为），而是该卡自身的使用规则。spell_speed = N/A（不进入连锁）。在 §4.3 自肃体系中使用专门的 use_restriction_penalty 建模 |
 | USE_FACILITATION | "这张卡可以作为[数字]只的数量解放" / "这张卡可以当作[数字]只的祭品"（P24新增·G11） / "可以把这张卡当作调整以外的怪兽使用"（P27新增·GAP-2） | **使用方式增益**（P24新增·M2·P27扩展·GAP-2）：怪兽自身带有的被动召唤便利性。两种子类型：(1) **祭品倍化**：该卡被用作上级召唤/仪式召唤/融合召唤素材时，可以作为**多隻**的等效素材对待——映射为 TRIBUTE_SUBSTITUTE_DOUBLE 原子（base_value=1.2，见 §3.2.1 U）；(2) **素材角色翻转**（P27新增）：在同调召唤时，该卡可以临时放弃其 Tuner 身份，充当非调整素材使用——映射为 MATERIAL_ROLE_FLEX 原子（base_value=1.3，见 §3.2.1 V）。这是 USE_RESTRICTION 的镜像概念（正面增益 vs 负面限制）。spell_speed = 0（不进入连锁，自动适用），timing_word = N/A。提取正则：(1) `这张卡可以作为(\d+)只的(数量解放|解放|祭品)` / `这张卡可以当作(\d+)只(的)?(祭品|解放)`；(2) P27新增：`(可以)?把这张卡当作调整(以外)?的怪兽使用` / `(可以)?当作(调整|非调整)怪兽使用`。在 ICP 中分别映射为对应原子，在 ISD 中为 D 中其他同调/上级怪兽提供等效素材供给修正 |
-| SUMMON_RULE | "这张卡用[方式]才能从额外卡组特殊召唤" / "这张卡不能通常召唤。必须用[方式]才能特殊召唤" | **召唤规则/正规出场手续**：不是效果，而是卡片自身的出场规则约束。不进入连锁、不需要发动声明。在 ICP 计分中**完全跳过**（不参与原子效果计分），仅在 ISD（§4.1.2）中作为素材约束和替代出场路径禁用依据。spell_speed = 0（不进入连锁），不适用于任何原子效果提取。判定方法：文本含"才能从额外卡组特殊召唤"或"不能通常召唤。必须用"等规则约束模式，且不含"发动""触发"关键词 → SUMMON_RULE |
+| SUMMON_RULE | "这张卡用[方式]才能从额外卡组特殊召唤" / "这张卡不能通常召唤。必须用[方式]才能特殊召唤" | **召唤规则/正规出场手续**：不是效果，而是卡片自身的出场规则约束。不进入连锁、不需要发动声明。**P50-FIX-4更新**：SUMMON_RULE不再被完全排除在ICP外——若SUMMON_RULE包含资源成本（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"），该成本通过named_card_summon_cost参与ICP的cost_atom计分（见§3.2.2 COST_BANISH_FROM_DECK_NAMED）和EFF分母计算（见§7 summon_rule_cost）。ISD约束保留（见§4.1.2）。spell_speed = 0（不进入连锁）。判定方法：文本含"才能从额外卡组特殊召唤"或"不能通常召唤。必须用"或"不能通常召唤。"+"才能特殊召唤"等规则约束模式，且不含"发动""触发"关键词 → SUMMON_RULE |
+| FIELD_ARCHETYPE_LIMIT | "「XX」怪兽在场上只能有N只表侧表示存在" / "「XX」怪兽在场上只能有1只表侧表示存在"（P50新增·ARCH-1） | **P50新增·字段级场上数量锁**：场域状态约束——限制"什么能同时在场"，非玩家行为自肃。与LOCK（限制玩家操作）本质不同。spell_speed=0（永续适用的场域规则，不进入连锁）。提取正则：`「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在`。存入Card.field_slot_limits。在§4.3 FIELD_STATE_CONSTRAINT、§5.6 field_slot_conflict_discount、§4.1.1 same_archetype_field_conflict中联动使用 |
+| PASSIVE_CONDITIONAL_SELF_DESTROY | "没有[条件]的场合这张卡破坏" / "[条件]不存在的场合这张卡破坏"（P50新增·ARCH-1） | **P50新增·状态条件自毁**：环境依赖型持续脆弱性——只要特定游戏状态不满足，C就被规则破坏。区别于ON_DESTROYED（事件触发）：它是在"条件不满足"的持续状态下自动触发的规则破坏（不进入连锁，不可被代破，不可被"不会被效果破坏"免疫）。spell_speed=0（规则破坏，不进入连锁）。存入Card.conditional_self_destruct结构。提取正则：`没有(.+?)表侧表示存在的场合这张卡破坏`。在§6.3 conditional_self_destruct_vul、§3.4.1 conditional_negative_removability中联动使用 |
 | NAME_TREATED_AS_ARCHETYPE | "在规则上也当作「XX」卡使用" | **非效果性规则声明**：该卡在规则上被视为另一个字段的成员。这不是效果，不能被无效化。实际影响：（1）在规则上属于目标字段 → 可被该字段的检索/支援卡触及；（2）可作为仅限该字段召唤的素材。在 ICP 计分中**不参与**原子效果计分；仅在 SYN 的 trait_synergy 中产生字段协同分，以及 SEARCH_ACC 中提升检索可达性。提取后将目标字段追加到 Card.archetypes。spell_speed = 0（不进入连锁）。提取正则：`规则上也当作「([^」]+)」卡使用` |
 | NAME_TREATED_AS_SPECIFIC_CARD | "这张卡的卡名当作「XX」使用" / "这张卡的卡名只要在[区域]存在当作「XX」使用" | **非效果性卡名替代规则声明**：该卡在规则上被视为另一张**具体卡名**的卡。区别于 NAME_TREATED_AS_ARCHETYPE（字段级别），此声明是**卡名级别**的。不是效果、不进入连锁、不能被无效化。实际影响：（1）可被任何检索目标卡名的卡找到 → 提升 SEARCH_ACC；（2）可作为需要目标卡名作为指定素材的召唤素材；（3）可触发/被触发任何涉及目标卡名的效果。提取正则：`(这张卡的)?卡名(只要在[^存]*存在)?当作「([^」]+)」使用`。处理方式：提取目标卡名存入 `Card.treated_as_name`，在 SEARCH_ACC 中为该卡增加等效检索路径，在 trait_synergy 中向目标卡名的字段追加协同分。spell_speed = 0（不进入连锁）。详见 §2.4.1.10 |
 
@@ -2537,6 +2573,7 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 | 子类型 | 价值（每张） | 说明 |
 |--------|------------|------|
 | DESTROY | 2.0 | 破坏（触发遗言，可被代破） |
+| **RULE_DESTROY** | **2.5** | **（P50新增·ARCH-1）规则破坏**：由游戏规则而非效果触发的破坏（如"没有场地魔法→这张卡破坏"）。不进入连锁，不可被代破（DESTROY_SUBSTITUTE），不可被"不会被效果破坏"免疫。base_value=2.5高于普通DESTROY(2.0)因为规则破坏更难防御，但不适用于"被XX破坏时"的遗言触发——产生此破坏的不是任何"效果"或"战斗"。提取条件：文本含PASSIVE_CONDITIONAL_SELF_DESTROY触发条件且is_rule_destroy=True。若C是自身→target_owner=OWN（己方损失），价值应用§3.4.1的设计性负面扣分模型 |
 | BANISH | 2.5 | 表侧除外（绕过破坏抗性，不触发破弃遗言，可被除外回收触及） |
 | BANISH_FACEDOWN | 3.2 | 里侧表示除外（无法被绝大多数回收卡触及，实质永久移除） |
 | BOUNCE | 1.5 | 弹回手卡（不消灭，对方可再出） |
@@ -3070,6 +3107,7 @@ duration_patterns = {
 | LOCK_GRAVEYARD_ACTIVATION | 2.0 | 不能发动墓地卡的效果 |
 | LOCK_BANISH_ACTIVATION | 1.5 | 不能发动除外区卡的效果 |
 | LOCK_DECK_TO_GY | 3.0 | （P31新增·GAP-1）不能从卡组把卡送去墓地（堆墓封锁 / Mill Lock）。如「次元要塞兵器」。堆墓封锁的博弈价值介于 LOCK_SS_FROM_DECK(3.0) 和 LOCK_SS_FROM_EXTRA(2.5) 之间——几乎所有卡组都有某种堆墓需求。若为"双方"对称封禁→价值×0.8（对称惩罚） |
+| **NEGATIVE_AURA** | **-2.0~-4.0** | **（P50新增·FIX-1）光环型负面PASSIVE**：只要C在怪兽区存在，对**己方其他怪兽**施加负面约束。与LOCK（限制玩家操作）不同——NEGATIVE_AURA是"在场时向周围辐射的持续性负面"，仅影响C以外的己方怪兽，C自身不受限。典型文本："只要这张卡在怪兽区域存在，其他的自己怪兽不能攻击宣言"。三维建模：(1) **scope_factor**：SELF_OTHER_MONSTERS（×0.70，仅己方其他怪兽）vs ALL_OTHER_MONSTERS（×0.85，双方其他怪兽）vs SELF_ALL_MONSTERS（×0.55，含自身的全场）；(2) **aura_type**：CANNOT_ATTACK（base=-2.5） / CANNOT_ACTIVATE_EFFECT（base=-3.0） / ATK_DEF_REDUCE（base=-1.5） / CANNOT_BE_USED_AS_MATERIAL（base=-2.0）；(3) **duration_factor**：WHILE_ON_FIELD（×0.9，可被去除解除）vs WHILE_IN_MONSTER_ZONE（×0.85，更窄）vs UNCONDITIONAL_PERMANENT（×1.0）。**strategic_mitigation折扣**：若C自身有其他效果可主动解除NEGATIVE_AURA（如C有PASSIVE_CONDITIONAL_SELF_DESTROY→玩家通过去除场地魔法触发C自毁→解除光环），额外提供conditional_negative_removability折扣（×0.7~×0.85，见§3.4.1 P50-FIX-5）。在ICP中作为负值原子参与计分。提取正则：`只要这张卡在(?:怪兽[卡]?区域|场上)(?:表侧表示)?存在.{0,5}其他的自己怪兽不能(.{0,20})` / `只要这张卡在怪兽区域存在.{0,5}其他的自己怪兽不能攻击宣言` |
 
 **LOCK 效果的范围修饰符**：
 
@@ -4409,6 +4447,7 @@ def model_and_cost_targets(cost_text, C):
 | **COST_BANISH_SELF_FROM_GY** | **-1.5** | **P49-FIX-6·从墓地除外自身**：将自身从墓地除外作为费用。卡在墓地属于"死资源"（已离场、不再占用场上卡位），从墓地除外的机会成本远低于从场上除外——不需要通召权、不需要出场保护、不存在"出场后立即牺牲"的隐性亏损。基准值-1.5（约为FIELD版本的一半）。适用条件：cost_text含"把这张卡除外"且(activation_source=GY 或 condition_text含"这张卡在墓地存在的状态" 或 trigger_condition∈{CONDITIONAL_IGNITION_FROM_GY})。
 > **P49-FIX-6·位置转移价值建模**：若C从GY除外后进入除外区，且：(a) D中存在可从除外区回收/利用"淘气仙星"字段卡的卡→cost扣分额外+0.3修正（除外不是终点，而是中转站）；(b) C自身有ON_BANISHED触发效果→cost扣分额外+0.5修正（除外自身同时触发自身正面效果，形成自洽闭环）。若(a)(b)同时满足→取max修正值（不叠加，因为两者代表同一逻辑的不同侧面） |
 | COST_BANISH_DECK_TOP | -1.5 | 里侧除外卡组上方X张 |
+| **COST_BANISH_FROM_DECK_NAMED** | **-3.5** | **（P50新增·FIX-8）从卡组将指定卡名的卡表侧除外**：与COST_BANISH_DECK_TOP（-1.5，里侧随机除外未知卡）本质不同：(1) 表侧除外（卡仍是"可见"的，可被检索/追踪）；(2) 指定卡名（确定性地失去一张特定卡，损失是确定的而非期望的）；(3) 若D中仅投入1张该卡名→永久损失此资源。base_cost=-3.5（比COST_BANISH_DECK_TOP的-1.5更重，比COST_SEND_SELF_TO_GY的-2.5更重，因为除外比送墓更不可逆，且从卡组直接除外比从场上送墓更隐蔽地消耗资源）。若D中投入≥3张该卡名→cost折扣至-2.0（仍有备份可检索）。此成本也适用于SUMMON_RULE中的资源消耗（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"），通过named_card_summon_cost参与ICP和EFF计算（见§3.4、§7 P50-FIX-4）。提取正则：`从(?:手卡·卡组|卡组)把(\d+)只「([^」]+)」除外`——数量默认为1，卡名从「」提取。在§9.5 deckbuilding_constraints中与此成本联动评估卡组建设约束 |
 | COST_RETURN_TO_DECK | -1.5 | 回卡组1张 |
 | COST_LP | -0.5 / 1000 LP | 支付基本分 |
 | COST_SELF_LP_HALF | -4.0 | LP 减半 |
@@ -5082,6 +5121,107 @@ def spirit_return_contextual_exemption(C, effect):
 - Spirit回手豁免（P42-6）：SELF_RETURN_TO_HAND在结束阶段触发 → 卡已用了一回合 → 负收益打折（0.50），因为回手创造了循环机会
 - 两者都是"设计性负面"，但时间维度不同（立即 vs 延迟）导致折扣率差异
 
+**P50-FIX-9·PASSIVE负面效果的条件满足概率**：
+
+"没有场地魔法→破坏"这类PASSIVE_CONDITIONAL_SELF_DESTROY不是无条件全场适用——其实际惩罚取决于条件不满足的概率。若玩家能主动维持条件（如D中有场地魔法），则负面效果很少触发→ICP扣分应乘以(1-condition_satisfaction_probability)：
+```
+# 条件满足概率 = P(条件被满足|玩家可主动维持)
+if C.conditional_self_destruct and C.conditional_self_destruct.can_be_prevented_by_player:
+    condition_satisfaction_probability = 0.85  # 玩家可主动维持→85%时间条件满足
+else:
+    condition_satisfaction_probability = 0.55  # 玩家被动受制→55%时间条件满足
+# 负面的净扣分 = design_cost × (1 - condition_satisfaction_probability)
+# 反映"大多数时候负面不触发"的现实——不再当作无条件全场适用
+```
+
+**P50-FIX-5·conditional_negative_removability（可主动解除的负面效果弹性）**：
+
+当C同时拥有负面PASSIVE（如效果②"其他怪兽不能攻击"）和可触发C自毁的机制（如效果③"没有场地魔法→破坏"），负面PASSIVE不是无条件永久的——玩家可通过主动操作（去除己方场地魔法→C自毁→解除攻击限制）来终止负面效果。这种"嵌套设计"应获得战术弹性折扣：
+
+```
+# === P50-FIX-5 conditional_negative_removability ===
+conditional_negative_removability_bonus = 0.0
+
+# 检测条件：C有NEGATIVE_AURA原子 且 C有PASSIVE_CONDITIONAL_SELF_DESTROY
+if C has NEGATIVE_AURA atom AND C.conditional_self_destruct is not None:
+    # 玩家可通过让条件不满足（如去除场地魔法→C自毁→解除光环）来主动解除负面
+    
+    # 解除可行性 = P(玩家能主动让条件不满足)
+    removability_feasibility = 0.0
+    csd = C.conditional_self_destruct
+    if csd.required_state_type == FIELD_SPELL_ABSENT:
+        # 玩家可通过发动另一张场地魔法（覆盖旧场地）、用效果破坏己方场地等方式主动解除
+        removability_feasibility = 0.75  # 高可行——玩家控制场地魔法的放置
+    elif csd.required_state_type == FIELD_SPECIFIC_CARD_ABSENT:
+        removability_feasibility = 0.50  # 取决于D中是否有手段去除该特定卡
+    elif csd.required_state_type == LP_BELOW:
+        removability_feasibility = 0.30  # LP只能减不能加（主动降LP风险大）
+    
+    # 通过自毁解除光环的代价：C死亡（失去4000ATK等）——这不是无代价的
+    # 代价抵消部分弹性收益
+    sacrifice_penalty = 0.65  # C的ICP价值越高，牺牲代价越大
+    if C.icp_raw and C.icp_raw > 5.0:
+        sacrifice_penalty = 0.45  # 高价值卡牺牲更不划算
+    
+    # 净弹性bonus
+    removability_net = removability_feasibility × sacrifice_penalty
+    # 映射到ICP加分（反映"可选择何时解除"的战略灵活性）
+    conditional_negative_removability_bonus = removability_net × 0.8
+    # 范围: 0.75×0.65×0.8=0.39（低价值卡）到 0.75×0.45×0.8=0.27（高价值卡）
+
+def detect_negative_aura_removable_by_self(C):
+    """
+    扩展检测：负面PASSIVE是否可通过C自身的其他效果主动解除。
+    不限于NEGATIVE_AURA——任何负面PASSIVE（如限制自身、限制友军）
+    若可通过C自身机制解除，都适用此折扣模型。
+    """
+    has_negative_passive = False
+    has_self_removal_mechanism = False
+    
+    for effect in C.effects:
+        if effect.trigger_condition == PASSIVE and not effect.triggered_passive:
+            if any(atom.value < 0 for atom in effect.atoms):
+                has_negative_passive = True
+    
+    # 自毁型：通过状态条件让C自动离场
+    if C.conditional_self_destruct is not None:
+        has_self_removal_mechanism = True
+    
+    # 主动牺牲型：C有效果可以主动送墓/解放/除外自身
+    for effect in C.effects:
+        if effect.costs:
+            for cost in effect.costs:
+                if cost in {COST_SEND_SELF_TO_GY, COST_TRIBUTE_SELF, COST_BANISH_SELF_FROM_FIELD,
+                            COST_DESTROY_SELF}:
+                    has_self_removal_mechanism = True
+                    break
+    
+    return has_negative_passive and has_self_removal_mechanism
+
+# 通用应用：任何满足"负面PASSIVE + 自身可主动解除"的卡都获得此bonus
+if detect_negative_aura_removable_by_self(C):
+    conditional_negative_removability_bonus = max(
+        conditional_negative_removability_bonus, 
+        0.25  # 最低弹性bonus（即使低可行性也有基本"可解除"的战略选项价值）
+    )
+```
+
+**P50-FIX-11·设计性负面区分"纯负面"和"可被自身体系利用的负面"**：
+```
+# 若负面效果与C自身其他效果形成因果链（如自毁→触发墓地效果），
+# design_cost打折扣——因为负面不是孤立的弱点，而是效果链的必要前置
+if C有design_cost（§3.4.1）:
+    for each negative_effect in C.effects where negative_effect has design_cost:
+        # 检查负面影响是否为另一正面效果的触发前提
+        if 存在其他effect满足：
+            other_effect.trigger_condition == 与negative_effect的产出相关（如ON_DESTROYED与自毁相关）
+            AND other_effect有正面产出（特召/检索/回收等）:
+            # 因果链检测通过→负面是"设计性前置"，cost打折扣
+            design_cost *= 0.6  # P50-FIX-11折扣——"这负面不是bug，是feature"
+            # 备注：self_enabling_chain_bonus（§3.4）已经为有因果链的卡加分，
+            # 此折扣在design_cost层面减少扣分——两者方向一致、维度不同
+```
+
 ### 3.4.2 资源转换效率模型（P36新增·GAP修复）
 
 对于"付出 X → 获得 Y"型的效果链（如废铁金刚：通召权 + 手卡 + 本家破坏效果 → 回收墓地1只废铁怪兽），框架应补充一个**资源转换效率**的度量，量化"投入产出比"。
@@ -5668,6 +5808,55 @@ Lv1怪兽的「一对一」「汪分之一机会」等专属检索/特召卡，�
 
 **特殊召唤怪兽**（文本含"不能通常召唤"/"必须用...才能特殊召唤"）：
 基础 ISD = 3.0，然后根据 D 中是否有满足召唤条件的卡来加分。
+
+**P50-FIX-10·named_card_requirement_ISD_penalty（SUMMON_RULE中指定卡名费用对ISD的影响）**：
+当SUMMON_RULE的出场条件涉及将特定卡名的卡除外/送墓/解放时（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"），ISD受限于D中是否存在目标卡。此约束是**卡组建设层面的硬约束**——若D中不投入目标卡，C完全无法出场：
+```
+# === P50-FIX-10 named_card_requirement_ISD_penalty ===
+if C有SUMMON_RULE且SUMMON_RULE涉及指定卡名费用:
+    target_card_name = extract_named_card_from_summon_rule(C)
+    target_cards_in_D = [card for card in D if card.name == target_card_name]
+    target_count = len(target_cards_in_D)
+    
+    if target_count == 0:
+        # D中无目标卡→C完全无法出场
+        named_card_ISD_penalty = -10.0  # ISD归零
+    elif target_count == 1:
+        # 仅1张→出场即永久损失该资源（该卡从D中被除外后无法再被检索/抽到）
+        named_card_ISD_penalty = -2.0  # ISD大幅折扣
+        # 额外：若目标卡被除外后自身有效果可回收→折扣减轻
+        target_card = target_cards_in_D[0]
+        if target_card有除外区回收/利用效果:
+            named_card_ISD_penalty += 1.0  # 部分减免
+    elif target_count >= 2:
+        # ≥2张→出场后有备份，损失可控
+        named_card_ISD_penalty = -0.5  # 轻微折扣
+        if target_count >= 3:
+            named_card_ISD_penalty = 0.0  # 3张几乎无损失风险
+    
+    ISD += named_card_ISD_penalty
+```
+
+**P50-FIX-7·same_archetype_field_conflict（字段互斥对ISD的影响）**：
+当Card.field_slot_limits非空（字段存在数量锁，如"「罪」怪兽在场上只能有1只"），若场上已有同字段怪兽，第二只同字段怪兽的出场受冲突约束：
+```
+# === P50-FIX-7 same_archetype_field_conflict ===
+if C.field_slot_limits is not empty:
+    for each (arch, limit) in C.field_slot_limits.items():
+        # 检查D中是否投入了其他同字段怪兽（可能同时在场产生冲突）
+        same_arch_in_D = [X for X in D if arch in X.archetypes and X != C]
+        if len(same_arch_in_D) > 0:
+            # 存在冲突可能：若玩家先出了另一只同字段怪兽，C就无法出场
+            # （或出场导致旧卡被规则送墓）
+            conflict_probability = min(0.6, len(same_arch_in_D) / max(len(D), 1) * 3)
+            # 冲突折扣：ISD乘以(1 - conflict_probability × 0.6)
+            # 例：D中有2只其他「罪」怪兽，冲突概率≈0.15→ISD×0.91
+            # 若D中全是同字段怪兽（字段纯卡组），冲突概率≈0.6→ISD×0.64
+            same_archetype_field_conflict_penalty = 1.0 - conflict_probability * 0.6
+            ISD *= same_archetype_field_conflict_penalty
+            # 上限：不使ISD归零（至少可通过牺牲旧卡出场）
+            ISD = max(ISD, 1.5)  # 保底ISD
+```
 
 **事件触发型特殊召唤 ISD 模型（Event-Driven ISD，P17修复）**：
 对于出场方式依赖游戏事件（而非玩家主动发动或静态场上条件）的怪兽，使用独立的 event_driven_ISD 公式：
@@ -7050,6 +7239,29 @@ DDA = min(10, DDA / (deck_size / 40) × 3)
 - 若D中有需要机械族素材的怪兽→ DDA += 0.2（通用素材需求）
 - DDA总贡献 ≈ 1.3/40×3 = 0.10（对ACC仅微幅提升——但诚实反映了"被需求"的价值）
 
+### 4.3.1 FIELD_STATE_CONSTRAINT（场域状态约束·P50新增·ARCH-1）
+
+> **P50-ARCH-1·设计目的**：区分场域状态约束与玩家行为自肃。框架的LOCK体系（§4.3）覆盖了"玩家不能做什么"（如LOCK_SS_ONLY_ARCHETYPE、LOCK_NO_ATTACK），但"场域上能同时存在什么"（如FIELD_ARCHETYPE_LIMIT）是状态层面的约束，非行为层面的自肃。
+
+**FIELD_STATE_CONSTRAINT扣分表**：
+
+| 约束类型 | 扣分 | 说明 |
+|---------|------|------|
+| FIELD_ARCHETYPE_LIMIT（字段数量锁·P50新增） | -1.5 + (limit-1)×0.5 | "「XX」怪兽在场上只能有N只表侧表示存在"。扣分反映字段内怪兽出场互斥的ISD折扣。limit=1时扣分=-1.5（最严——一次只能有1只），limit=2时扣分=-2.0（宽松些），limit≥3时扣分上限-2.5。此扣分独立于自肃惩罚（LOCK_*系列）——两维度叠加 |
+| NAME_ON_FIELD_LIMIT（同名在场限制·P50新增） | -1.0 | "「XX」在场上只能有1张表侧表示存在"。扣分低于字段级限制因为范围更窄（仅同名卡） |
+| CARD_TYPE_ON_FIELD_LIMIT（卡片类型在场限制·P50新增） | -2.0 | "特定类型卡在场上只能有N张"。范围介于字段级和全局级之间 |
+
+**FIELD_STATE_CONSTRAINT与LOCK的区别**：
+| 维度 | LOCK（玩家行为自肃） | FIELD_STATE_CONSTRAINT（场域状态约束） |
+|------|----------------------|---------------------------------------|
+| 约束对象 | 玩家能执行的操作 | 游戏状态的合法性 |
+| 违反后果 | 操作不能执行 | 已有卡被规则送墓 |
+| 可规避性 | 可以通过调整操作顺序 | 无法规避——状态是不可逆的 |
+| ISD影响 | 间接（限制出场后的操作空间） | 直接（限制场上共存可能性） |
+| SYN影响 | 间接（限制协同操作） | 直接（共字段卡互相竞争槽位→负协同） |
+
+**联动说明**：当Card.field_slot_limits非空时：(1) §4.1.1的same_archetype_field_conflict自动应用ISD折扣；(2) §5.6的field_slot_conflict_discount自动调整trait_synergy中的同字段overlap值。FIELD_STATE_CONSTRAINT的扣分反映的是"约束本身"的设计成本，与ISD折扣和SYN折扣是三个独立维度。
+
 ### 4.4 ACC 聚合公式（P39-7更新·新增DDA维度）
 
 ```
@@ -8150,6 +8362,55 @@ trait_synergy = trait_synergy_arch_part * field_cycle_penalty + (trait_synergy�
 
 ---
 
+**P50-FIX-3·field_slot_conflict_discount（字段互斥对trait_synergy的负向修正）**：
+
+当Card.field_slot_limits非空时（字段存在数量锁），同字段卡之间的trait_synergy不能线性加和——因为共字段怪兽彼此竞争同一出场槽位，投入越多冲突越严重，边际协同递减：
+
+```
+# === P50-FIX-3 field_slot_conflict_discount ===
+if C.field_slot_limits is not empty:
+    for each (arch, limit) in C.field_slot_limits.items():
+        # 对D中每张同字段卡X，其overlap贡献乘以冲突折扣
+        # limit=1（只能有1只在场）→冲突最严重→折扣最大
+        # limit=2 →中等冲突→折扣中等
+        # limit≥3 →轻微冲突→折扣最小
+        if limit == 1:
+            conflict_discount = 0.40  # 最严重：同字段卡几乎互斥
+        elif limit == 2:
+            conflict_discount = 0.60
+        elif limit == 3:
+            conflict_discount = 0.75
+        else:
+            conflict_discount = 0.85
+        
+        # 在trait_synergy循环中对同字段overlap应用折扣
+        # for each X in D where arch in X.archetypes and X != C:
+        #    原overlap += 1.0（旧版行为—线性加和）
+        #    → overlap += 1.0 × conflict_discount（新版—冲突折扣）
+```
+
+**P50-FIX-6·lone_attacker_discount（ATK价值的上下文折扣）**：
+当C有NEGATIVE_AURA限制其他怪兽攻击时（如"其他的自己怪兽不能攻击宣言"），C的ATK从"额外打点"变为"唯一打点"——你在场时牺牲了其他怪兽的战斗输出。在OBB和SYN中，ATK的"多怪兽压制"价值需要折扣：
+```
+# === P50-FIX-6 lone_attacker_discount ===
+has_attack_restriction_aura = any(
+    effect.trigger_condition == PASSIVE and 
+    any(atom.type == NEGATIVE_AURA and atom.aura_type == CANNOT_ATTACK for atom in effect.atoms)
+    for effect in C.effects
+)
+if has_attack_restriction_aura:
+    # C在场时其他己方怪兽不能攻击→C的4000ATK从"额外打点"变为"唯一打点"
+    # 此转变削弱了ATK在OBB中的"多怪兽协同压制"价值
+    # 但C自身4000ATK作为"独打手"仍有效——折扣仅针对"多怪兽"维度
+    lone_attacker_discount = 0.75  # ATK的OBB贡献打75折
+    # 若C的ATK≥3000（本身即可独立作为终端），折扣减轻
+    if C.atk and C.atk >= 3000:
+        lone_attacker_discount = 0.85  # 高ATK独打手仍有足够压制力
+    elif C.atk and C.atk >= 2500:
+        lone_attacker_discount = 0.80
+    # 此折扣应用于OBB（§6.2）中ATK战斗去除贡献和SYN（§5.6）中ATK协同贡献
+```
+
 ### 5.6.1 指名关联参考图（Named Reference Graph·P23新增·G6）
 
 框架的字段体系仅依赖 setcode 映射，但大量卡通过效果文本中的精确卡名（而非字段）与其他卡建立关联（如"白色少女"↔"青眼白龙"↔"真正之光"）。这些"软字段"关联在 setcode=0 时完全不可见，导致 SYN 维度系统性低估。
@@ -8722,8 +8983,70 @@ def evaluate_self_departure_vulnerability(C):
     if C.isd_raw and C.isd_raw < 6.0:  # 低ISD = 高可出性 = 出场成本低
         wait_strategy_value *= 0.85  # 出场容易，被回手后也不亏
     
+    # === P50-FIX-2·条件自毁脆弱性（conditional_self_destruct_vul）===
+    # 当C有PASSIVE_CONDITIONAL_SELF_DESTROY（如"没有场地魔法→破坏"）时，
+    # 对手可通过改变游戏状态间接触发C自毁——为对手创造了额外的去除路径
+    if C.conditional_self_destruct is not None:
+        csd = C.conditional_self_destruct
+        # 基础间接威胁：对手去除条件卡（如场地魔法）→C自毁
+        indirect_threat_base = 0.0
+        if csd.required_state_type == FIELD_SPELL_ABSENT:
+            # 对手去除我方场地魔法→C自毁。对手的场地去除卡（旋风、宇宙旋风等）
+            # 现同时成为对C的间接去除卡——为对手创造额外攻击面
+            P_opponent_has_spell_removal = 0.40  # 默认：约40%对局中对手有场地去除
+            indirect_threat_base = P_opponent_has_spell_removal * 2.0  # →约0.8威胁
+            # 修正：若对方场上也有场地魔法（C不自毁，条件为"没有场地魔法"非"没有己方场地魔法"）
+            # C的存活依赖于双方任意一方维持场地→部分不可控→威胁修正×1.15
+            if "没有场地魔法卡" in csd.condition_desc:
+                indirect_threat_base *= 1.15  # 对方的场地也保护C，但对方可主动去除自己的场地→C仍危险
+        elif csd.required_state_type == FIELD_SPECIFIC_CARD_ABSENT:
+            P_opponent_has_removal = 0.35
+            indirect_threat_base = P_opponent_has_removal * 2.5
+        
+        # can_be_prevented_by_player折扣：若玩家可主动维持条件（如放置场地魔法），
+        # 则间接威胁部分可控→惩罚减轻
+        if csd.can_be_prevented_by_player:
+            indirect_threat_base *= 0.75  # 玩家可主动防御间接威胁
+        
+        # is_rule_destroy标志：规则破坏→不可代破、不可免疫→威胁值×1.3
+        if csd.is_rule_destroy:
+            indirect_threat_base *= 1.3
+        
+        # 间接威胁惩罚
+        indirect_removal_vul_penalty = min(2.5, indirect_threat_base)
+    # === P50-FIX-2·条件自毁脆弱性（conditional_self_destruct_vul）===
+    # 当C有PASSIVE_CONDITIONAL_SELF_DESTROY（如"没有场地魔法→破坏"）时，
+    # 对手可通过改变游戏状态间接触发C自毁——为对手创造了额外的去除路径
+    indirect_removal_vul_penalty = 0.0
+    if C.conditional_self_destruct is not None:
+        csd = C.conditional_self_destruct
+        # 基础间接威胁：对手去除条件卡（如场地魔法）→C自毁
+        if csd.required_state_type == FIELD_SPELL_ABSENT:
+            # 对手去除我方场地魔法→C自毁。对手的场地去除卡（旋风、宇宙旋风等）
+            # 现同时成为对C的间接去除卡——为对手创造额外攻击面
+            P_opponent_has_spell_removal = 0.40  # 默认：约40%对局中对手有场地去除
+            indirect_threat_base = P_opponent_has_spell_removal * 2.0  # →约0.8威胁
+            # 修正：若对方场上也有场地魔法（C不自毁，条件为"没有场地魔法"非"没有己方场地魔法"）
+            # C的存活依赖于双方任意一方维持场地→部分不可控→威胁修正×1.15
+            if "没有场地魔法卡" in csd.condition_desc:
+                indirect_threat_base *= 1.15
+        else:
+            P_opponent_has_removal = 0.35
+            indirect_threat_base = P_opponent_has_removal * 2.5
+        
+        # can_be_prevented_by_player折扣：若玩家可主动维持条件（如放置场地魔法），
+        # 则间接威胁部分可控→惩罚减轻
+        if csd.can_be_prevented_by_player:
+            indirect_threat_base *= 0.75
+        
+        # is_rule_destroy标志：规则破坏→不可代破、不可免疫→威胁值×1.3
+        if csd.is_rule_destroy:
+            indirect_threat_base *= 1.3
+        
+        indirect_removal_vul_penalty = min(2.5, indirect_threat_base)
+    
     # === 最终自发离场脆弱性惩罚 ===
-    self_departure_vul_penalty = wait_strategy_value × 3.0  # 映射到VUL扣分
+    self_departure_vul_penalty = wait_strategy_value × 3.0 + indirect_removal_vul_penalty  # 映射到VUL扣分
     # 上限2.5（不超过一次完整去除的等效扣分）
     self_departure_vul_penalty = min(2.5, self_departure_vul_penalty)
     
@@ -9169,6 +9492,10 @@ raw_benefit *= delay_discount  # 对包含延迟收益的卡的整体收益打�
 
 raw_cost = 1  # 基础机会成本（1 张卡位）
     + (1.0 if C.requires_normal_summon else 0)  # 通召权占用
+    # === P50-FIX-4·summon_rule_cost（SUMMON_RULE的成本参与EFF计算）===
+    # SUMMON_RULE中的资源消耗（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"）
+    # 不再被完全排除——其cost纳入EFF分母，反映"出场代价"
+    + (calculate_summon_rule_cost(C, D) if C有SUMMON_RULE且含资源成本 else 0)
     # === 通召权判定修正（P15修复）===
     # 灵摆怪兽可通过放置到灵摆区出场（不占通召权），故 requires_normal_summon = False
     # 若有 IGNITION_FROM_HAND / SS_SELF_FROM_HAND / PENDULUM_PLACEMENT 中任一 → False
@@ -9296,6 +9623,28 @@ EFF = clamp(raw_benefit / max(raw_cost, 0.1) × 2, 0, 10)
 ```
 
 分母 + 0.1 防除零。
+
+**P50-FIX-4·calculate_summon_rule_cost（SUMMON_RULE成本函数）**：
+```
+def calculate_summon_rule_cost(C, D):
+    """计算SUMMON_RULE中资源消耗的EFF成本。与cost_atom体系并轨。"""
+    cost = 0.0
+    sr_text = extract_summon_rule_text(C)
+    # 模式1："从手卡·卡组把1只「XX」除外"→COST_BANISH_FROM_DECK_NAMED
+    if re.search(r'从(?:手卡·卡组|卡组)把(\d+)只「([^」]+)」除外', sr_text):
+        card_name = re.search(r'「([^」]+)」', sr_text).group(1)
+        target_count = sum(1 for card in D if card.name == card_name)
+        if target_count == 0: cost += 5.0  # 无法出场——极端成本
+        elif target_count == 1: cost += 3.5  # 永久损失唯一一张
+        else: cost += 2.0  # 有备份——成本降低
+    # 模式2："从手卡把1只「XX」送去墓地"
+    if re.search(r'从手卡把(\d+)只「([^」]+)」送去墓地', sr_text):
+        cost += 2.0
+    # 模式3："把自己墓地X只「XX」除外"
+    if re.search(r'把自己墓地的.{0,10}「([^」]+)」除外', sr_text):
+        cost += 1.5
+    return cost
+```
 
 **trap_retention_cost（陷阱卡手卡留存成本）定义**：
 
@@ -9582,7 +9931,90 @@ Combo 发现的结果会**回补**到 D₃（SYN）中：若 C 出现在高评�
 | "这张卡召唤·反转召唤·特殊召唤成功时" | 不限召唤方式 | |
 | "这张卡不用...不能特殊召唤。这个方法特殊召唤成功时" | 限定方式但效果绑定 | |
 
-### 9.5 同调素材匹配的穷举
+### 9.5 卡组建设层（Deckbuilding Constraint Layer·P50新增·ARCH-2）
+
+> **P50-ARCH-2·设计目的**：游戏王卡牌中存在大量"游戏前"约束——在游戏开始前就必须满足的卡组建设要求。这些约束不在"游戏内"的资源流动模型中被捕获（场上→墓地→除外，通召权→手卡→检索），但对卡片的实际可用性有决定性影响。
+
+**卡组建设约束类型**：
+
+| 约束类型 | 建模 | 影响维度 |
+|---------|------|---------|
+| **named_card_must_include**（必须投入特定卡名） | 如"罪 虹龙"需要D中投入"究极宝玉神 虹龙"才能出场。若D中不投入→ACC=0（完全不可用）。若仅投入1张→永久损失风险。见§4.1.1 named_card_requirement_ISD_penalty | ACC/ISD |
+| **slot_opportunity_cost**（卡位机会成本） | 在40~60张的卡组中为特定卡保留1~3个卡位本身就是机会成本。每个必投卡名占1~3个卡位，这些卡位本可用于更强力或更通用的卡。成本=必投卡数量/卡组容量×机会价值因子 | EFF |
+| **same_name_limit**（同名卡投入上限） | 最多3张。影响SEARCH_ACC（自检索最多可循环2次）、ISD（被除外后剩余张数）。若已投入3张且1张被除外→ISD_discount（失去1个出场选择） | ACC/EFF |
+| **extra_deck_slot_competition**（额外卡组卡位竞争） | 15张上限。已有建模在§7的calculate_extra_deck_slot_cost中。P50扩展：需考虑"此卡和另一张卡竞争同一额外卡位时两者的边际价值对比" | EFF |
+| **named_card_synergy_density**（指定卡名关联密度） | C需要特定卡名作为素材/条件时，D中该卡名的投入密度直接影响C的可出性。密度 = 目标卡投入数 / 卡组总卡数。密度越高→间接ISD越高 | ACC/SYN |
+
+**named_card_must_include的量化模型**：
+```
+# === P50-ARCH-2 deckbuilding_constraint_cost ===
+def evaluate_deckbuilding_constraint(C, D):
+    """
+    评估C的所有卡组建设层面约束，返回综合成本（用于EFF分母和ACC修正）。
+    """
+    constraint_cost = 0.0
+    
+    # 1. 提取SUMMON_RULE中需要的指定卡名
+    required_cards = []
+    if C有SUMMON_RULE:
+        sr_text = extract_summon_rule_text(C)
+        for each quoted_name in re.findall(r'「([^」]+)」', sr_text):
+            if quoted_name != C.name:  # 排除自身引用
+                required_cards.append(quoted_name)
+    
+    # 2. 提取效果cost/condition中需要的指定卡名（已在named_references中）
+    for each name in C.named_references:
+        if name not in required_cards:
+            required_cards.append(name)
+    
+    # 3. 对每个必须投入的卡名评估
+    for each card_name in required_cards:
+        in_D = [c for c in D if c.name == card_name]
+        count_in_D = len(in_D)
+        
+        if count_in_D == 0:
+            # 致命：D中无此卡→C完全不可用
+            constraint_cost += 8.0  # ACC严重扣分
+            continue
+        
+        # 卡位机会成本：投入count_in_D张此卡占用了count_in_D个卡位
+        # 这些卡位本可用于投入其他卡
+        slot_cost = count_in_D * 0.5  # 每卡位0.5机会成本
+        
+        # 出场后永久损失风险（仅针对SUMMON_RULE中的除外/送墓成本）
+        if C的SUMMON_RULE涉及"除外"该卡名:
+            if count_in_D == 1:
+                slot_cost += 1.5  # 仅1张→出场即永久损失→高风险溢价
+            elif count_in_D == 2:
+                slot_cost += 0.5  # 2张→有备份但仍有风险
+            # 3张→基本无风险
+        
+        constraint_cost += slot_cost
+    
+    # 4. 评级转换
+    if constraint_cost >= 8.0:
+        deckbuilding_feasibility = "IMPOSSIBLE"  # D中缺关键卡→不可用
+    elif constraint_cost >= 3.0:
+        deckbuilding_feasibility = "HEAVILY_CONSTRAINED"  # 需大量卡位投入
+    elif constraint_cost >= 1.0:
+        deckbuilding_feasibility = "MODERATELY_CONSTRAINED"  # 需要适度投入
+    else:
+        deckbuilding_feasibility = "UNCONSTRAINED"  # 无额外约束
+    
+    return constraint_cost, deckbuilding_feasibility
+```
+
+**deckbuilding constraints对ACC的修正**：
+```
+# 卡组建设约束影响ACC的所有子维度
+# ISD_slot_penalty = constraint_cost × 0.3（最高扣2.4分）
+# 若deckbuilding_feasibility == "IMPOSSIBLE" → ACC = 0（完全不可用，覆盖所有子维度）
+# 在EFF分母中：raw_cost += constraint_cost × 0.5（卡组建设的隐性成本）
+```
+
+**与§5.6字段协同的联动**：当C需要的指定卡名属于特定字段时（如"究极宝玉神 虹龙"属于"宝玉兽"系列），C间接与该字段产生正向需求协同——因为玩家本来就可能在D中投入该字段的卡。此协同通过§5.6的trait_synergy（字段匹配）和§5.6.1的reference_graph（指名关联）双重捕获。
+
+### 9.5.1 同调素材匹配的穷举（原§9.5）
 
 调整 + 非调整组合：
 ```
