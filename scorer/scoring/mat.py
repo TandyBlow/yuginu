@@ -131,19 +131,27 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
 
     # P47-SYSFIX-GAP17: 主动干扰能力——C对对手施加阻抗的能力
     # 检测C是否具有对手回合的响应的去除/无效效果
+    from probability_tables import TRIGGER_SUBJECT_SURPRISE_PREMIUM
     active_disruption = 0.0
-    for e in card.effects:
+    all_effs = list(card.effects) + list(card.pendulum_effects)
+    for e in all_effs:
         if e.spell_speed >= 2:
+            # P56-ARCH-2/FIX-7: 根据触发主语类型确定惊喜溢价
+            if e.trigger_subject is not None:
+                subj_key = e.trigger_subject.name if hasattr(e.trigger_subject, 'name') else str(e.trigger_subject)
+                surprise_premium = TRIGGER_SUBJECT_SURPRISE_PREMIUM.get(subj_key, 1.0)
+            else:
+                surprise_premium = 1.0
             for a in e.atoms:
                 at = a.type or ""
                 # 对方回合响应型去除
                 if at in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", 
                           "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
                     if '对方' in (e.condition_text + e.effect_text):
-                        active_disruption += 1.0
+                        active_disruption += 1.0 * surprise_premium
                 # 对方回合无效效果
                 if at.startswith("NEGATE"):
-                    active_disruption += 1.5
+                    active_disruption += 1.5 * surprise_premium
     score += min(active_disruption, 2.5)
 
     return clamp(score, 0, 10)
