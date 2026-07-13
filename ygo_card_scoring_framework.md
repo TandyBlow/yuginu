@@ -69,6 +69,26 @@
 >
 > 新增导航锚点：§2.3.2 MetaEffectGrant（P54-ARCH-1）、§2.3.3 PASSIVE_META_GRANT（P54-FIX-7）、§3.2.1 EE META_SPELL_SPEED_UPGRADE（P54-ARCH-1）、§3.2.1 SS_TOKEN target_owner（P54-FIX-3）、§4.3 self_lock_opportunity_cost（P54-FIX-1）、§4.3 post_activation_lock_extraction（P54-FIX-6）、§4.1.2 XYZ_CHANGE_PATH USE_RESTRICTION exemption（P54-FIX-4）、§5.2 active_utilization_bridge（P54-FIX-2）、§5.9 closed_loop_engine_detection（P54-ARCH-2）、§5.10 meta_effect_synergy（P54-ARCH-1）、§2.6 anaphoric_reference_resolution（P54-ARCH-3）、§2.5 shared_opt_max_aggregation（P54-FIX-5）、§3.4.3 shared_opt_aggregation（P54-FIX-5）、§9.5 deckbuilding_opportunity_cost（P54-FIX-1）、§〇 design_principle_1_revision（P54-ARCH-4）、§3.3 post_activation_timing_word_exemption（P54-FIX-9）、§4.3 lock_opponent_subject_exemption（P54-FIX-8）
 >
+> **最新更新 (P55)**：以「自奏圣乐·管弦乐琴机械乐团」二次覆盖验证驱动的残留缺口全面架构修复——
+>
+> **🔴 架构级修复 (4项)**：
+> ①**LINK_STATE卡片状态条件类型正式建立**（§3.1·§3.1.1·P55-ARCH-1·~500+卡）——§3.1的ScopeCondition类型体系中正式新增LINK_STATE类型（enum: LINK_STATE），与SPATIAL=LINKED_ZONE在概念上完全分离。LINKED_ZONE是空间性的区域属性（链接怪兽箭头指向的区域），LINK_STATE是卡自身的二元状态属性——某只链接怪兽要么处于连接状态，要么不处于。根据OCG完全规则书：(a) "リンク先"（链接端）= link怪兽的箭头所指向的区域；(b) "リンク状態"（连接状态）= 存在另一只link怪兽的箭头指向自己的区域，或自己的箭头指向另一只link怪兽的区域；(c) "相互リンク"（相互连接）= 两只link怪兽互相处于连接状态。三者是不同概念，框架原先将三者混为一个LINKED_ZONE scope类型，对需要区分三者的卡片（如管弦乐琴中"连接状态的这张卡不会被战斗·效果破坏"）造成类别错误——"连接状态"修饰的是保护效果的生效前提（condition_satisfaction_probability），而非scope条件（缩小目标候选池）。LINK_STATE类型定义：(a) type=LINK_STATE, value∈{LINKED, MUTUAL_LINKED, EXTRA_LINKED, NOT_LINKED}；(b) linked_state_condition_multiplier——当用作scope条件时=0.70（仅连接状态的候选，范围约70%链接怪兽处于连接状态），当用作效果生效前提时=不适用quality_multiplier而是condition_satisfaction_probability=P(linked)；(c) 与SPATIAL=LINKED_ZONE的关系——两者在文本中可能同时出现，"连接状态的这张卡所连接区的怪兽"=LINK_STATE:LINKED（卡自身状态）+ SPATIAL:LINKED_ZONE（目标空间位置），此时AND组内两者各自计为独立维度。提取正则：`连接状态` / `リンク状態` → LINK_STATE=LINKED；`互相连接状态` / `相互リンク状態` → LINK_STATE=MUTUAL_LINKED；`额外连接状态` / `エクストラリンク状態` → LINK_STATE=EXTRA_LINKED。此修复纠正了I1（LINKED_ZONE scope类型被错误用于建模"连接状态"的类别错误）并解决了G1（缺少LINK_STATE卡片状态条件类型）
+> ②**ConditionalEffectAmplification效果子结构建立**（§2.3·§2.6·§3.4.1.1·P55-ARCH-2·~300+卡）——新增Effect子结构ConditionalEffectAmplification覆盖"效果总是可发动，但若满足某场上条件则效果增强"的文本模式。与现有条件结构的关键区分：(a) ConditionalAtomGroup（P20）→●bullet子项按数量阈值分支；(b) ConditionalEnhancement（GAP-2）→素材条件满足时"再"追加增强；(c) ConditionalEffectGrant（P35）→素材持续附着时解锁独立Effect；(d) ConditionalEffectAmplification（P55新增）→无条件发动+条件性效果增强。数据结构：base_atoms（总是生效的原子列表）+ amplification_condition（增强触发条件，含condition_text和condition_type枚举）+ amplified_atoms（条件满足时追加的原子列表）+ P_amplification_condition_met（条件满足概率，∈[0,1]，由CoLinkModel或环境矩阵估算）。ICP处理：(a) base_atoms原子价值按正常流程计算（不受条件折扣）；(b) amplified_atoms原子价值×P(amplification_condition_met)作为条件性加分。与ConditionalEnhancement的区别：(a) ConditionalEnhancement的enhanced_atoms是在召唤时一次性判定素材条件——若条件未满足则enhanced_atoms永久无效；(b) ConditionalEffectAmplification的amplified_atoms是在每次效果发动/结算时动态判定——即使本次未满足，下次发动时仍可再判定。管弦乐琴效果②的语义结构：`activation: 可以发动（无条件）→always: 那些怪兽回到卡组→if opponent_has_linked: 那些怪兽ATK/DEF→0，效果无效化`，完美匹配此结构。提取正则：在effect_text中检测"对方场上有[条件]存在的场合，那些怪兽[增强效果]"模式，识别为非●bullet、非"再"前缀、非素材条件→归类为ConditionalEffectAmplification
+> ③**统一共链接概率模型（Unified CoLinkModel）建立**（§3.4.7·§6.3·P55-ARCH-3·~200+卡）——"连接状态"作为链接怪兽独有的运行时动态属性，横跨ICP、VUL、SYN、OBB四维度——每个维度此前独立估算P(linked)导致概念混淆和概率不一致。新增CoLinkModel集中输出统一的P(linked | C在场)和P(mutual_linked | C在场)：(a) P_linked = min(0.95, 0.15 + 0.25×link_arrow_count + 0.30×(D中链接怪兽密度) + 0.15×(EX区占有率期望))；(b) link_arrow_count∈{1,2,3,4}贡献0.25~1.0；(c) D中链接怪兽密度=count_link_monsters_in_D(D)/max(len(D),1)×2（密度翻倍反映"只要有一只共链接怪兽即可"的宽松条件）；(d) 若C的箭头包含↙↓↗↖等对角箭头→额外+0.10（对角箭头更易形成共链接）；(e) 若D中含"I:P伪装舞会莱娜"等对方回合链接召唤手段→P_linked额外+0.10。P_mutual_linked = P_linked × 0.60（互相链接需要双向满足）。各维度统一从此模型取值——ICP中用P(linked)作为condition_satisfaction_probability，VUL中用P(not_linked)=1-P(linked)估算失去保护的概率，OBB中用P(opponent_has_linked)估算压制触发概率，SYN中用P(mutual_linked)估算共链接协同。此修复解决了G4（缺少P(linked)估算模型）并消除了各维度独立估算的矛盾
+> ④**ConditionalEffectAmplification在§2.6效果分段规则中的提取管线**（§2.6·P55-ARCH-4·~100+卡）——§2.6新增规则11：条件性效果增强提取。在效果文本分段后，对每个Effect的effect_text做后处理检测：(a) 扫描effect_text中是否存在"对方场上有[条件]存在的场合，那些怪兽[增强效果]"模式；(b) 检测"那些怪兽"的指代对象是否已在cost_text或condition_text中定义（通过P54-ARCH-3的resolve_anaphoric_reference验证）；(c) 提取base_effect_text（从"才能发动"后的非条件性内容到条件子句之前）和amplification_text（从条件子句到文本末尾）；(d) 构建ConditionalEffectAmplification结构，base_atoms=base_effect_text的原子解析结果，amplified_atoms=amplification_text的原子解析结果（含已解析的照应词scope）；(e) 将amplified_atoms从Effect.atoms主列表中移除，纳入conditional_amplification字段管理。提取优先级：先检测ConditionalEffectAmplification→若匹配，跳过ConditionalEnhancement（两者互斥——"再"前缀优先级更高）、ConditionalAtomGroup（●bullet优先级更高）的检测
+>
+> **🟡 建模级修复 (4项)**：
+> ⑤**VUL新增共链接破坏间接威胁路径（Co-Link Disruption Threat）**（§6.3·P55-FIX-1·~100+卡）——对于有条件性"连接状态"保护的链接怪兽，对手可通过以下方式间接解除保护（而不需要直接对C使用去除卡）：(1)去除/弹回/除外与C共链接的链接怪兽→C不再处于连接状态→保护消失；(2)在C的链接端召唤怪兽→改变共链接状态；(3)翻转与C共链接的怪兽→共链接状态取决于箭头指向区域中是否有表侧表示链接怪兽。此威胁路径不同于现有的removal_threat（直接去除C）和indirect_removal_threat（P50-FIX-2，通过去除条件依赖物如场地魔法间接消灭C）——共链接破坏使C**失去保护但仍留在场上**。VUL新增co_link_disruption_threat = Σ(与C共链接的怪兽i的VUL × co_link_dependency权重)。co_link_dependency权重反映"要解除C的保护至少需要破坏多少只共链接怪兽"——若C仅与1只怪兽共链接→去除那一只即可解除保护→权重=0.8；若与2只以上共链接→需去除至少ceil(N/2)+1只（"连环共链接"结构分析）→权重=0.5。threat_value_co_link = opponent_removal_density × P(co_link_is_single_point_of_failure) × (1 - P(linked))。对于管弦乐琴：4箭头→平均与1.5~2只怪兽共链接→若仅1只共链接怪兽易被去除→co_link_disruption_threat≈1.2~1.8→VUL-1.5。此修复解决了G3（缺少"通过破坏共链接关系间接解除保护"的威胁路径）
+> ⑥**照应词指代解析"逐次消费"语义显式化**（§2.6·P55-FIX-2·~30+卡）——P54-ARCH-3的resolve_anaphoric_reference()函数新增consumed_entities追踪列表：每次成功解析一个照应词后，将其解析依赖的antecedent实体标记为consumed=True，后续照应词回溯时跳过已消费实体。具体规则：(a) 在resolve_anaphoric_reference调用前初始化consumed_entities=[]；(b) 按照应词在effect_text中出现的先后顺序逐一解析；(c) 每次解析时，从condition_text/effect_text中向前回溯最近的可数实体描述，排除consumed_entities中已标记的实体；(d) 解析成功后将antecedent实体加入consumed_entities。管弦乐琴示例：第一个"那些怪兽"→匹配cost_text中"除外的3只自己的机械族怪兽"→consumed_entities[0]={source:cost_text, offset:0, entity_desc:"除外的3只自己的机械族怪兽"}；第二个"那些怪兽"→回溯时跳过consumed_entities[0]→匹配condition_text中"对方场上有连接状态的表侧表示怪兽"→consumed_entities[1]={...}。此显式模型确保"同词多指"的正确解析，消除P54-ARCH-3边界错误风险。同时澄清I2（condition_text/effect_text查找优先级）——搜索优先级：(1)当前effect_text（从照应词位置向前回溯）；(2)condition_text（从末尾向前回溯）；(3)cost_text（从末尾向前回溯）。三个字段的搜索均受consumed_entities状态管理约束
+> ⑦**对方怪兽ATK_BECOME/DEF_BECOME未知变量估算模型**（§3.2.1 K·P55-FIX-3·~50+卡）——当ATK_BECOME/DEF_BECOME原子作用于对方怪兽时（scope含CONTROL:OPPONENT），原始ATK/DEF在解析时不可知，无法直接使用差值公式(最终值-原值)/500×0.4。新增opponent_ATK_estimation规则：(a) 基于环境元知识估计对方怪兽期望ATK：下级怪兽期望ATK≈1800，上级怪兽期望ATK≈2800，链接怪兽期望ATK≈2200（LINK-1~4的加权平均），超量怪兽期望ATK≈2500；(b) 若ATK_BECOME目标=0→ATK_BECOME_value_opponent = -(estimated_ATK/500×0.4)×0.6（×0.6折扣反映"效果不保证对方怪兽有高ATK"——即使归零0 ATK怪兽，效果价值也是0）；(c) 若scope指定对方场上特定类型（如"对方场上的连接状态的表侧表示怪兽"）→使用该类型的期望ATK（链接怪兽≈2200）；(d) DEF_BECOME使用对称逻辑，期望DEF≈1500（下级）~2500（上级）。管弦乐琴示例：ATK_BECOME(0) targeting opponent linked monsters→estimated_ATK=2200→value=-(2200/500×0.4)×0.6=-1.056→归一化后约-0.11（对于3000 ATK的自身身板而言是微小扣减）。此修复解决G6——明确了设计原则1的适用范围边界，标注此值来自"环境估算"而非"文本提取"，维护了原则1的透明度。同时新增ATK_BECOME opponent估算专用的opponent_atk_estimation_source字段，取值ENV_METAKNOWLEDGE或TEXT_EXTRACTABLE，用于透明度标记
+> ⑧**LINK_STATE在保护效果scope体系中的condition_satisfaction_probability双路径**（§3.1·§3.4·P55-FIX-4·~60+卡）——澄清LINK_STATE作用于保护效果时的两种语义路径：(a) 当LINK_STATE修饰保护效果的**目标**时（如"互相连接状态的自己怪兽不会被战斗破坏"→scope=SELF_AND_OWN_MONSTERS+LINK_STATE:MUTUAL_LINKED）→作为scope条件参与quality_multiplier（quality=0.55，因为互相连接状态进一步缩小了候选池）；(b) 当LINK_STATE修饰保护效果的**生效前提**时（如"连接状态的这张卡不会被战斗·效果破坏"→LINK_STATE修饰"这张卡"自身）→不作为scope条件（scope=SELF_ONLY不变），而是在condition_satisfaction_probability中使用P(linked)。区分规则：若scope文本中LINK_STATE出现在"这张卡"之前或紧邻"这张卡"（"连接状态的这张卡"）→类型(b)，LINK_STATE不附着到scope；若LINK_STATE修饰其他怪兽（"互相连接状态的自己怪兽"）→类型(a)，作为scope条件附着。此修复确保管弦乐琴效果①的保护不会被错误地用quality_multiplier打折，而是用P(linked)作为condition_satisfaction_probability
+>
+> **🟢 精细化修复 (2项)**：
+> ⑨**P55版本枚举值快速索引与导航锚点更新**——新增所有P55相关枚举值、函数、维度的索引条目，含LINK_STATE scope type、ConditionalEffectAmplification结构、CoLinkModel函数、co_link_disruption_threat、opponent_ATK_estimation等
+> ⑩**§3.1 SPATIAL scope表新增OCG规则书概念澄清**——在SPATIAL scope表中为LINKED_ZONE新增OCG规则书注释："LINKED_ZONE（链接区/リンク先）≠ 连接状态（リンク状態）。链接区是区域属性（箭头指到哪里），连接状态是卡自身状态（是否有箭头指向或被指向）。两者在规则书上是不同概念，框架已通过P55-ARCH-1的LINK_STATE类型完成区分。"同时在LINK_ARROW_POINTS_TO条目下标注"此枚举为LINKED_ZONE的同义替代表述，非独立概念"
+>
+> 新增导航锚点：§3.1.1 LINK_STATE scope type（P55-ARCH-1）、§2.3 ConditionalEffectAmplification（P55-ARCH-2）、§2.6 Rule 11 conditional_amplification_extraction（P55-ARCH-4）、§3.4.1.1 ConditionalEffectAmplification ICP（P55-ARCH-2）、§3.4.7 CoLinkModel unified P(linked)（P55-ARCH-3）、§6.3 co_link_disruption_threat（P55-FIX-1）、§2.6 anaphoric_consumption_semantics（P55-FIX-2）、§3.2.1 K opponent_ATK_estimation（P55-FIX-3）、§3.1 LINK_STATE condition probability dual-path（P55-FIX-4）、§3.1 SPATIAL OCG rulebook clarification（P55-FIX-10）
+>
 > **上版更新 (P50)**：以「罪 虹龙」全维度覆盖分析驱动的状态约束架构修复——
 > 
 > **🔴 架构级修复 (6项)**：
@@ -702,6 +722,9 @@ Effect {
     conditional_effect_grant: ConditionalEffectGrant | None  # P35新增·GAP-CRITICAL修复：条件性效果获得（见 §2.6 规则8）
         # 若为 None → 无素材条件解锁效果
         # 若非空 → 该效果实际仅在素材条件满足时才可获得（如"这张卡有「XX」在作为超量素材的场合，得到以下效果"）
+    conditional_amplification: ConditionalEffectAmplification | None  # P55新增·ARCH-2：条件性效果增强（见 §2.6 规则11·§3.4.1.1）
+        # 若为 None → 无条件性增强
+        # 若非空 → 效果总是可发动，但若满足场上条件时效果增强/追加额外效果
 }
 
 > **分区域频率限制**（灵摆怪兽）：灵摆卡有两套独立频率限制（灵摆效果 vs 怪兽效果），
@@ -2391,6 +2414,286 @@ effect_text: "那些怪兽攻击力·守备力变成0，效果无效化"
 - 同一效果中可出现多次照应词（如"那之后，那些怪兽..."→按时间顺序依次解析前一个照应词的替换可能改变第二个照应词的搜索域）
 - 若搜索域中找不到可数实体→记录warning，照应词无法解析→该原子的scope为GENERIC_ALL（最宽的默认scope）
 
+**P55-FIX-2·照应词指代解析"逐次消费"（Consumption）语义显式化**：
+
+> **设计目的**：P54-ARCH-3的resolve_anaphoric_reference()在逻辑上能处理管弦乐琴中"同一照应词'那些怪兽'先后指向不同实体"的边缘情况，但依赖于一个未显式声明的假设——照应词解析应该是**按出现顺序逐次消费**候选实体。若此"消费"语义缺失，第二个"那些怪兽"可能错误地再次匹配到第一个antecedent。此修复显式建模consumed_entities追踪列表，消除边界错误风险。
+
+**逐次消费规则**：
+
+```python
+def resolve_anaphoric_references_consuming(effect_text, condition_text, cost_text):
+    """
+    P55-FIX-2升级版解析算法：显式追踪已消费的antecedent实体。
+    """
+    # 初始化已消费实体列表
+    consumed_entities = []  # List[{source, offset, entity_text, entity_scopes}]
+    
+    # 按照应词在effect_text中出现的先后顺序逐一解析
+    anaphora_occurrences = find_all_anaphora_in_order(effect_text)
+    # 示例：[(anaphora="那些怪兽", position=15), (anaphora="那些怪兽", position=68)]
+    
+    for each anaphora in anaphora_occurrences:
+        # === 搜索优先级（P55-FIX-2显式定义）===
+        # 优先级1：当前effect_text中照应词位置之前的部分（前向搜索）
+        # 优先级2：condition_text中从末尾向前搜索
+        # 优先级3：cost_text中从末尾向前搜索
+        # 三个字段的搜索均受consumed_entities约束——跳过已消费实体
+        
+        antecedent = None
+        
+        # 优先级1：effect_text中前向搜索
+        text_before_anaphora = effect_text[:anaphora.position]
+        candidate = find_recent_countable_entity(text_before_anaphora, exclude=consumed_entities)
+        if candidate:
+            antecedent = candidate
+        
+        # 优先级2：condition_text中后向搜索
+        if not antecedent and condition_text:
+            candidate = find_recent_countable_entity(condition_text, search_from_end=True, exclude=consumed_entities)
+            if candidate:
+                antecedent = candidate
+        
+        # 优先级3：cost_text中后向搜索
+        if not antecedent and cost_text:
+            candidate = find_recent_countable_entity(cost_text, search_from_end=True, exclude=consumed_entities)
+            if candidate:
+                antecedent = candidate
+        
+        if antecedent:
+            # 解析成功→标记为已消费
+            consumed_entities.append({
+                'source': antecedent.source_field,  # 'effect_text' | 'condition_text' | 'cost_text'
+                'offset': antecedent.offset,
+                'entity_text': antecedent.text,
+                'entity_scopes': antecedent.scopes
+            })
+            # 替换照应词为原实体的scope条件
+            replace_anaphora_with_scopes(anaphora, antecedent.scopes)
+        else:
+            # 无可用antecedent→warning→使用GENERIC_ALL
+            log_warning(f"Unresolved anaphora '{anaphora.text}' at position {anaphora.position}")
+            replace_anaphora_with_scopes(anaphora, DEFAULT_SCOPE_GENERIC_ALL)
+    
+    return consumed_entities
+
+def find_recent_countable_entity(text, search_from_end=False, exclude=None):
+    """
+    从文本中搜索最近的可数实体描述，排除已消费实体。
+    """
+    # 可数实体描述模式：
+    # - "[数量]只[scope]怪兽" (如"3只自己的机械族怪兽")
+    # - "[数量]张[scope]卡" (如"1张对方场上的魔法卡")
+    # - "[条件]的[类型]怪兽" (如"连接状态的表侧表示怪兽")
+    
+    pattern = r'(?:\d+只)?(?:.{0,30}?)(?:怪兽|卡)(?:之[中内])?'
+    
+    if search_from_end:
+        # 从末尾反向搜索（condition_text和cost_text场景）
+        matches = list(re.finditer(pattern, text))
+        # 从后向前遍历，跳过已消费
+        for m in reversed(matches):
+            entity_info = {'text': m.group(), 'offset': m.start(), 'source_field': '...'}
+            if not is_consumed(entity_info, exclude):
+                return entity_info
+    else:
+        # 前向搜索（effect_text场景）
+        matches = list(re.finditer(pattern, text))
+        # 从后向前遍历（找"最近"的）
+        for m in reversed(matches):
+            entity_info = {'text': m.group(), 'offset': m.start(), 'source_field': '...'}
+            if not is_consumed(entity_info, exclude):
+                return entity_info
+    
+    return None
+
+def is_consumed(entity_info, consumed_entities):
+    """
+    检查实体是否已被之前解析的照应词消费。
+    """
+    for consumed in (consumed_entities or []):
+        # 同一source_field且offset匹配→已消费
+        if (consumed['source'] == entity_info['source_field'] and
+            abs(consumed['offset'] - entity_info['offset']) < 5):  # 5字符容差
+            return True
+    return False
+```
+
+**管弦乐琴逐次消费示例**：
+```
+condition_text: "对方场上有连接状态的表侧表示怪兽存在的场合"
+cost_text: "以除外的3只自己的机械族怪兽为对象"
+effect_text: "那些怪兽回到卡组。对方场上有连接状态的表侧表示怪兽存在的场合，那些怪兽攻击力·守备力变成0，效果无效化"
+
+anaphora_occurrences = [
+    ("那些怪兽", position=0, in="那些怪兽回到卡组"),      # 第一个照应词
+    ("那些怪兽", position=45, in="那些怪兽攻击力·守备力变成0")  # 第二个照应词
+]
+
+# 第1轮解析：第一个"那些怪兽"
+# 优先级1 effect_text前向搜索→text_before=""(空)→无匹配
+# 优先级2 condition_text→"连接状态的表侧表示怪兽"→not consumed→匹配！
+# 但等等——这个condition_text描述的是对方怪兽，而cost_text描述的是己方"除外的3只..."
+# 根据"最近的可数实体"规则——
+# condition_text在文本顺序上出现在cost_text之后？
+# 实际文本结构：条件子句(condition_text) → cost_text → effect_text
+# 第一个"那些怪兽"出现在effect_text的最开头→
+# 回溯：cost_text("以除外的3只自己的机械族怪兽为对象") ← 最近的可数实体
+# → antecedent_1 = cost_text中的"除外的3只自己的机械族怪兽"
+# → consumed_entities[0] = {source:'cost_text', offset: 3, entity:'3只自己的机械族怪兽'}
+
+# 第2轮解析：第二个"那些怪兽"
+# 优先级1 effect_text前向搜索→搜索"那些怪兽回到卡组"→无新实体
+# 优先级2 condition_text→"连接状态的表侧表示怪兽"→not consumed！
+# 因为consumed_entities[0]是cost_text中的实体，非condition_text中的实体
+# → antecedent_2 = condition_text中的"连接状态的表侧表示怪兽"
+# → consumed_entities[1] = {source:'condition_text', offset: 8, entity:'连接状态的表侧表示怪兽'}
+
+# 最终结果：
+# - 原子1（RETURN_TO_DECK）的scope: 除外的3只自己的机械族怪兽
+# - 原子2-4（ATK_BECOME/DEF_BECOME/NEGATE）的scope: 对方场上连接状态的表侧表示怪兽
+# ✓ 正确！
+```
+
+**与P54-ARCH-3原始算法的区别**：
+- P54-ARCH-3：顺序回溯算法（"回溯condition_text/effect_text中最近的可数实体描述"）——逻辑上能处理同词多指，但缺少consumed_entities显式追踪
+- P55-FIX-2：在P54-ARCH-3基础上新增consumed_entities显式追踪，并明确定义了三个字段的搜索优先级和已消费实体的状态管理。此修复同时澄清了I2（condition_text与effect_text的查找优先级）
+
+---
+
+## 2.6.2 条件性效果增强提取规则（ConditionalEffectAmplification Extraction·P55新增·ARCH-4·规则11）
+
+> **设计目的**：在效果文本分段后，对每个Effect的effect_text做后处理检测，识别"无条件发动 + 条件性效果增强"模式并构建ConditionalEffectAmplification结构（见§2.3 P55-ARCH-2）。
+
+**规则11：条件性效果增强提取**
+
+**提取时机**：在效果文本分段（规则1~5）和CHOOSE_ONE/ConditionalAtomGroup/ConditionalEnhancement/ConditionalEffectGrant提取（规则6~10）之后——作为最后一道条件解析。
+
+**提取优先级**（互斥检测顺序）：
+1. 先检测●bullet子项 → 优先ConditionalAtomGroup（规则7）
+2. 再检测"再"前缀 → 优先ConditionalEnhancement（规则6）
+3. 再检测"得到以下效果" → 优先ConditionalEffectGrant（规则8）
+4. 最后检测"对方场上/自己墓地有X存在的场合，那些Y"模式 → ConditionalEffectAmplification（规则11·本规则）
+
+此优先级确保条件分支语义正确——同一条效果文本不会同时被多个条件结构解析。
+
+**检测正则**：
+
+```python
+# 模式1（对方条件增强）
+PATTERN_OPPONENT_AMPLIFICATION = re.compile(
+    r'对方场上.{0,30}存在的场合[,，](?:那些怪兽|那只怪兽|那些卡|它的)'
+    r'(.+?)(?:[。．]|$)'
+)
+# 匹配："对方场上有连接状态的表侧表示怪兽存在的场合，那些怪兽攻击力·守备力变成0，效果无效化"
+# → base_effect部分 = 从"才能发动"后到条件子句之前的文本
+# → amplification_effect部分 = 条件子句后的增强效果文本
+
+# 模式2（自身墓地条件增强）
+PATTERN_SELF_GY_AMPLIFICATION = re.compile(
+    r'自己墓地.{0,30}存在的场合[,，]这个效果变成'
+    r'(.+?)(?:[。．]|$)'
+)
+# 匹配："自己墓地有「闪刀姬」怪兽存在的场合，这个效果变成..."
+# → base_effect部分 = 默认版本的原始效果
+# → amplification_effect部分 = 增强版本的效果（替代base而非追加）
+
+# 模式3（LP条件追加）
+PATTERN_LP_AMPLIFICATION = re.compile(
+    r'自己基本分比对方少的场合[,，](?:可以)?(?:再)?(.+?)(?:[。．]|$)'
+)
+# 匹配："自己基本分比对方少的场合，可以再选场上1张卡破坏"
+# → base_effect部分 = LP条件出现之前的效果
+# → amplification_effect部分 = "可以再"之后的追加效果
+```
+
+**构建流程**：
+
+```python
+def extract_conditional_amplification(effect):
+    """
+    对已分段的Effect做ConditionalEffectAmplification检测。
+    若匹配→构建ConditionalEffectAmplification结构并更新Effect。
+    """
+    # 仅当effect未匹配其他条件结构时触发
+    if effect.conditional_groups or effect.conditional_enhancement or effect.conditional_effect_grant:
+        return  # 已匹配更高优先级的条件结构
+    
+    for pattern, amp_type in [(PATTERN_OPPONENT_AMPLIFICATION, 'OPPONENT_CONDITION'),
+                                (PATTERN_SELF_GY_AMPLIFICATION, 'SELF_GY_CONDITION'),
+                                (PATTERN_LP_AMPLIFICATION, 'LP_CONDITION')]:
+        m = pattern.search(effect.effect_text)
+        if m:
+            # === 分割base和amplification文本 ===
+            split_pos = m.start()  # 条件子句的起始位置
+            base_text = effect.effect_text[:split_pos].rstrip('，。')
+            amplification_text = effect.effect_text[split_pos:]
+            
+            # === 提取amplification条件 ===
+            amp_condition = extract_amplification_condition(amplification_text)
+            # condition_type: OPPONENT_HAS_LINKED_MONSTER / SELF_GY_HAS_ARCHETYPE / LP_COMPARE 等
+            # P_condition_met: 从CoLinkModel或环境矩阵估算
+            
+            # === 原子解析 ===
+            base_atoms = parse_atoms(base_text)
+            amplification_atoms = parse_atoms(amplification_text)
+            
+            # === P54-ARCH-3联动：解析amplification中的照应词 ===
+            # 如"那些怪兽"→照应回condition_text中的antecedent
+            if '那些怪兽' in amplification_text or '那些卡' in amplification_text:
+                amplification_atoms = resolve_anaphoric_references_in_atoms(
+                    amplification_atoms, effect.condition_text, effect.cost_text
+                )
+            
+            # === 构建ConditionalEffectAmplification ===
+            effect.conditional_amplification = ConditionalEffectAmplification(
+                amplification_condition=amp_condition,
+                base_atoms=base_atoms,
+                amplified_atoms=amplification_atoms,
+                P_amplification_condition_met=amp_condition.P_condition_met,
+                is_pre_condition_not_post=True  # "的场合"=发动时判定（默认）
+            )
+            
+            # === 从Effect.atoms主列表中移除amplified_atoms ===
+            # 避免在ICP聚合时重复计值——amplified_atoms通过conditional_amplification管理
+            effect.atoms = [a for a in effect.atoms if a not in amplification_atoms]
+            
+            return  # 匹配成功后退出
+```
+
+**管弦乐琴效果②提取示例**：
+```
+Effect ② (after parsing):
+  condition_text: ""
+  cost_text: "以除外的3只自己的机械族怪兽为对象才能发动"
+  effect_text: "那些怪兽回到卡组。对方场上有连接状态的表侧表示怪兽存在的场合，那些怪兽攻击力·守备力变成0，效果无效化"
+
+Rule 11 detection:
+  1. 无●bullet→跳过ConditionalAtomGroup
+  2. 无"再"前缀→跳过ConditionalEnhancement
+  3. 无"得到以下效果"→跳过ConditionalEffectGrant
+  4. PATTERN_OPPONENT_AMPLIFICATION匹配成功！
+     split_pos = "对方场上有..."的起始位置
+     base_text = "那些怪兽回到卡组"
+     amplification_text = "对方场上有连接状态的表侧表示怪兽存在的场合，那些怪兽攻击力·守备力变成0，效果无效化"
+     
+     → amp_condition = AmplificationCondition(
+         condition_text="对方场上有连接状态的表侧表示怪兽存在的场合",
+         condition_type=OPPONENT_HAS_LINKED_MONSTER,
+         P_condition_met=0.65  # 从CoLinkModel估算
+       )
+     → base_atoms = [RETURN_TO_DECK(scope=cost_targets)]
+     → amplification_atoms = [ATK_BECOME(0), DEF_BECOME(0), NEGATE_EFFECT]
+         (照应词"那些怪兽"已解析为condition_text中的"对方场上连接状态的表侧表示怪兽")
+     
+  5. Effect.atoms = [RETURN_TO_DECK]  # amplified_atoms从主列表移除
+  6. Effect.conditional_amplification = ConditionalEffectAmplification(...)
+  
+ICP处理（§3.4.1.1 P55-ARCH-2）：
+  ICP_effect_② = RETURN_TO_DECK(3 cards) × 1.0
+                + (ATK_BECOME(0) + DEF_BECOME(0) + NEGATE_EFFECT) × P(0.65)
+  # base_atoms总是全额计分；amplified_atoms乘以条件概率折扣
+```
+
 ---
 
 ### 2.7 旧卡文本回退解析器（Legacy Fallback Parser·P52新增·ARCH-3）
@@ -2495,8 +2798,8 @@ def legacy_fallback_parse(effect_text, C):
 
 ```
 ScopeCondition {
-    type: Enum                  # ARCHETYPE / RACE / ATTRIBUTE / LEVEL / ATK_RANGE / DEF_RANGE / CARD_TYPE / MONSTER_CARD_TYPE / SUMMON_TYPE / BATTLE_POSITION / CONTROL / ANY_MONSTER / ANY_CARD / EXACT_NAME / ABILITY / SPATIAL / CHAIN_REFERENCE / ZONE / BATTLE_REFERENCE / ...
-    value: str                  # 具体值（如"雷族"、"光"、"4"、"SPELL"、"FUSION"、"SPECIAL_SUMMONED"、"FACEUP_ATTACK"、"OWN"、"TUNER"、"LINKED_ZONE"、"SAME_COLUMN"、"ADJACENT_ZONE"、"TRIGGERING_CARD"、"MAIN_MONSTER_ZONE"、"EXTRA_MONSTER_ZONE"）。CHAIN_REFERENCE的value取值："TRIGGERING_EFFECT"（触发源效果，即"那个效果"）/ "PREVIOUS_CHAIN_LINK"（前一链块，即"那个效果连锁的卡的效果"·P27新增·GAP-4）。BATTLE_REFERENCE的value取值："BATTLE_PARTICIPANT"（战斗参战怪兽，即触发此效果的那场战斗中的己方参战怪兽，文本模式："那只自己怪兽" / "那只怪兽" 在战斗触发上下文中）。P30新增·GAP-4
+    type: Enum                  # ARCHETYPE / RACE / ATTRIBUTE / LEVEL / ATK_RANGE / DEF_RANGE / CARD_TYPE / MONSTER_CARD_TYPE / SUMMON_TYPE / BATTLE_POSITION / CONTROL / ANY_MONSTER / ANY_CARD / EXACT_NAME / ABILITY / SPATIAL / CHAIN_REFERENCE / ZONE / BATTLE_REFERENCE / LINK_STATE / ...
+    value: str                  # 具体值（如"雷族"、"光"、"4"、"SPELL"、"FUSION"、"SPECIAL_SUMMONED"、"FACEUP_ATTACK"、"OWN"、"TUNER"、"LINKED_ZONE"、"SAME_COLUMN"、"ADJACENT_ZONE"、"TRIGGERING_CARD"、"MAIN_MONSTER_ZONE"、"EXTRA_MONSTER_ZONE"、"LINKED"、"MUTUAL_LINKED"、"EXTRA_LINKED"）。CHAIN_REFERENCE的value取值："TRIGGERING_EFFECT"（触发源效果，即"那个效果"）/ "PREVIOUS_CHAIN_LINK"（前一链块，即"那个效果连锁的卡的效果"·P27新增·GAP-4）。BATTLE_REFERENCE的value取值："BATTLE_PARTICIPANT"（战斗参战怪兽，即触发此效果的那场战斗中的己方参战怪兽，文本模式："那只自己怪兽" / "那只怪兽" 在战斗触发上下文中）。P30新增·GAP-4。LINK_STATE的value取值："LINKED"（连接状态·存在另一只link怪兽的箭头指向自己的区域或自己的箭头指向另一只link怪兽的区域）/ "MUTUAL_LINKED"（互相连接状态·两只link怪兽互相处于连接状态）/ "EXTRA_LINKED"（额外连接状态·3只以上link怪兽的连续连接链覆盖两个EX区）。P55新增·ARCH-1
     operator: Enum              # EQ / NEQ / GT / LT / GTE / LTE（默认 EQ）
     # P36新增：作用域排除修饰器
     exclude_exact_name: str | None  # 排除指定卡名（如"除了「废铁金刚」以外"→ exclude_exact_name="废铁金刚"）。此修饰器并非独立的ScopeCondition type，而是附着在现有scope上的排除声明——先按正常scope条件筛选，再排除匹配该卡名的实例
@@ -2557,6 +2860,15 @@ ConditionalAtomGroup {
 #   - ConditionalEnhancement：召唤时一次性判定素材条件，满足则"再"并行获得额外增强（增强是附加在基础效果之上的）
 #   - ConditionalEffectGrant：素材条件是持续性的前提（素材必须在卡下面持续存在），满足时"解锁"一个完全独立的Effect；素材离场后效果丢失
 #   - ConditionalEffectGrant 在提取时表现为：该Effect是否"实际存在"依赖于material_condition的满足
+# Effect 新增字段：conditional_amplification: ConditionalEffectAmplification | None（P55新增·ARCH-2）
+# 若为 None → 无条件性效果增强
+# 若非空 → 效果总是可发动，但若满足场上条件时效果增强/追加额外效果
+# ConditionalEffectAmplification 与上述三种条件结构的区别：
+#   - ConditionalAtomGroup：●bullet子项按数量阈值分支——条件决定"哪组原子生效"（互斥选择）
+#   - ConditionalEnhancement：素材条件满足时"再"追加增强——召唤时一次性判定
+#   - ConditionalEffectGrant：素材持续附着时解锁独立Effect——素材条件持续存在才有效果
+#   - ConditionalEffectAmplification：无条件发动 + 运行时条件增强——
+#     条件在每次发动/结算时动态判定，不影响发动资格（base_atoms总是可用）
 
 # === ConditionalEffectGrant 结构（P35新增·GAP-CRITICAL修复）===
 # 当效果文本包含"这张卡有「XX」在作为超量素材的场合，得到以下效果"或类似模式时，
@@ -2596,6 +2908,53 @@ ConditionalEffectGrant {
 #   基于期望值 X_exp 的几何分布估计：P(X≥k) = max(0, min(1, (X_exp - k + 1) / X_exp))
 #   例：X_exp=2（双方灵摆区期望卡数）→ P(≥1)=1.0, P(≥2)=1.0, P(≥3)=0.5, P(≥4)=0.25
 }
+
+# === ConditionalEffectAmplification 结构（P55新增·ARCH-2）===
+# 当效果文本呈现"无条件发动 + 条件性效果增强"模式时——
+# 效果总是可发动/结算（只要cost能支付），但若满足某场上条件则效果增强/追加额外效果——
+# 解析为此结构。与现有三种条件结构的关键语义区分：
+#   - ConditionalAtomGroup（P20）：●bullet子项按数量阈值分支——条件决定"哪组原子生效"（互斥选择）
+#   - ConditionalEnhancement（GAP-2）：素材条件满足时"再"追加增强——条件在召唤时一次性判定
+#   - ConditionalEffectGrant（P35）：素材持续附着时解锁独立Effect——条件持续存在才有效果
+#   - ConditionalEffectAmplification（P55新增）：无条件发动 + 运行时条件增强——条件在每次发动/结算时动态判定，不影响发动资格
+ConditionalEffectAmplification {
+    amplification_condition: AmplificationCondition  # 增强触发条件
+        # condition_text: str           # 条件文本（如"对方场上有连接状态的表侧表示怪兽存在的场合"）
+        # condition_type: Enum          # OPPONENT_HAS_LINKED_MONSTER / SELF_HAS_LINKED_MONSTER /
+        #                               # FIELD_HAS_SPECIFIC_CARD / GY_HAS_ARCHETYPE / 等
+        # P_condition_met: float        # 条件满足概率（∈[0,1]，由CoLinkModel或环境矩阵估算·P55-ARCH-3）
+        # is_per_activation: bool       # True=每次发动时重新判定（默认）；False=仅首次判定
+    base_atoms: List[AtomEffect]       # 总是生效的原子列表（无条件部分）
+        # 管弦乐琴效果②：base_atoms=[RETURN_TO_DECK(source=BANISH, target=DECK, scope=RACE+CONTROL)]
+    amplified_atoms: List[AtomEffect]  # 条件满足时追加的原子列表
+        # 管弦乐琴效果②：amplified_atoms=[ATK_BECOME(0), DEF_BECOME(0), NEGATE_EFFECT]
+        # 这些原子的scope通过P54-ARCH-3照应词解析已正确映射（如"那些怪兽"→对方场上连接状态的表侧表示怪兽）
+    P_amplification_condition_met: float  # 条件满足概率（直接从amplification_condition.P_condition_met引用）
+    is_pre_condition_not_post: bool    # True=条件在发动时判定（"的场合"在发动前）；False=在结算时判定（"的场合"在效果处理中·罕见）
+}
+# Extraction rule: 在effect_text中检测以下模式→
+# 模式1（对方条件）："对方场上有[条件]存在的场合，那些怪兽[增强效果]"
+#   例："对方场上有连接状态的表侧表示怪兽存在的场合，那些怪兽攻击力·守备力变成0，效果无效化"
+#   → base_atoms: [前段效果（从"才能发动"后到条件子句之前的部分）]
+#   → amplified_atoms: [条件子句后的增强效果原子，scope已通过照应词解析替换]
+# 模式2（自身条件）："自己墓地有[字段]怪兽存在的场合，这个效果变成[增强后的完整效果描述]"
+#   例："自己墓地有「闪刀姬」怪兽存在的场合，这个效果变成..."
+#   → base_atoms: [默认版本的效果原子]
+#   → amplified_atoms: [增强版本的效果原子（替代base而非追加）]
+# 模式3（数值增强）："自己基本分比对方少的场合，[基础效果]。那之后，[追加效果]"
+#   → 此时追加效果在"那之后"连接——若仅当条件满足时才执行"那之后"部分，归类为此
+# 提取优先级（在§2.6规则11中定义）：
+#   (1) 先检测●bullet子项 → 优先ConditionalAtomGroup
+#   (2) 再检测"再"前缀 → 优先ConditionalEnhancement
+#   (3) 再检测"得到以下效果" → 优先ConditionalEffectGrant
+#   (4) 最后检测"对方场上/自己墓地有X存在的场合，那些Y"模式 → ConditionalEffectAmplification
+#   此优先级确保条件分支语义正确——同一条效果文本不会同时被多个条件结构解析
+# ICP处理（见§3.4.1.1 P55-ARCH-2）：
+#   ICP_contribution = Σ(base_atom_i.value) + Σ(amplified_atom_j.value × P_amplification_condition_met)
+#   区别于 ConditionalEnhancement（enhanced_atoms也在ICP求和后×P_material_satisfied——一次性判定）
+#   ConditionalEffectAmplification的amplified_atoms在每次使用效果时动态判定→
+#   在频率乘数（frequency_multiplier）计算时：若amplified_atoms依赖条件且条件不总是满足→
+#   effective_frequency = frequency_multiplier × P_amplification_condition_met（保守估计）
 
 **source_locations 复合来源取值规则**：
 - 若效果明确从单一位置（如"从手卡"）→ `source_locations = {HAND}`
@@ -2690,6 +3049,53 @@ SPATIAL/ZONE 的 quality_multiplier：
 中文: 额外怪兽(卡)?区域 → ZONE=EXTRA_MONSTER_ZONE
 中文: 灵摆(卡)?区域 → ZONE=PENDULUM_ZONE
 ```
+
+**P55新增·ARCH-1：LINK_STATE ScopeCondition 类型（P55-ARCH-1）**：
+
+> **设计目的**：将"连接状态"（リンク状態）从SPATIAL=LINKED_ZONE（链接区/リンク先）中分离为一等公民的卡片状态条件类型。根据OCG完全规则书：(a) "リンク先"（链接端）= link怪兽的箭头所指向的怪兽区域——这是**区域属性**（zone property）；(b) "リンク状態"（连接状态）= link怪兽处于"有其他link怪兽的箭头指向自己所在的区域"或者"自己的箭头指向其他link怪兽所在的区域"的状态——这是**卡自身状态**（card state property）；(c) "相互リンク"（相互连接）= 两只link怪兽互相处于连接状态——这是**双向连接状态**。P54-ARCH-3在使用照应词解析时已引用LINK_STATE，但未在§3.1中将其形式化定义。本修复将其正式纳入ScopeCondition类型体系。
+
+**LINK_STATE 类型定义**：
+
+| LINK_STATE value | 中文模式 | OCG概念 | 说明 |
+|-----------------|---------|---------|------|
+| LINKED | "连接状态" / "リンク状態" | リンク状態（自连接） | 该link怪兽与至少1只其他link怪兽之间存在连接关系（箭头指向对方或被对方指向）。这是最宽松的连接状态——只要不是孤立无连接，即视为LINKED |
+| MUTUAL_LINKED | "互相连接状态" / "相互リンク状態" / "相互リンク" | 相互リンク | 该link怪兽与另一只link怪兽的箭头互相指向对方。比LINKED更严格的子集——所有MUTUAL_LINKED怪兽必然是LINKED，反之不一定 |
+| EXTRA_LINKED | "额外连接状态" / "エクストラリンク状態" | エクストラリンク | 3只以上link怪兽的连续连接链覆盖两个EX区，两个EX区之间的全部5个主怪兽区被链接怪兽占据。极其罕见的战略状态 |
+
+**LINK_STATE 的 quality_multiplier**：
+- LINK_STATE=LINKED → 0.70（仅连接状态的候选，约70%的链接怪兽在场上至少与一只其他link怪兽有连接关系）
+- LINK_STATE=MUTUAL_LINKED → 0.55（互相连接状态更狭窄——需要箭头互相指向，约40%的连接状态怪兽满足）
+- LINK_STATE=EXTRA_LINKED → 0.20（极罕见，仅在特定展开构筑中可达）
+- LINK_STATE在scope中的语义：当作为scope条件（修饰效果目标）时应用quality_multiplier；当作为效果生效前提（修饰"这张卡"自身）时→不适用quality_multiplier，而是在§3.4的condition_satisfaction_probability中使用P(linked)（见§3.4.7 CoLinkModel·P55-ARCH-3）
+
+**P55-FIX-4：LINK_STATE在保护效果scope中的双路径语义**：
+- **路径A（修饰目标→scope条件）**："互相连接状态的自己怪兽不会被战斗破坏"→LINK_STATE:MUTUAL_LINKED附着在SELF_AND_OWN_MONSTERS的scope上→AND组内 min(scope_multiplier=1.3, LINK_STATE_quality=0.55) × 0.85^(1) = 0.468反映"仅在保护互相连接的己方怪兽"
+- **路径B（修饰自身→生效前提）**："连接状态的这张卡不会被战斗·效果破坏"→LINK_STATE修饰"这张卡"自身→scope=SELF_ONLY不变（scope_multiplier=1.0）→保护价值的生效概率=condition_satisfaction_probability=P(linked)（从CoLinkModel取值）→保护原子价值×P(linked)。此路径不缩小目标候选池（目标只有C自己），而是决定"保护是否在运行时生效"
+- **区分规则**：若LINK_STATE文本出现在"这张卡"/"此卡"之前或紧邻→路径B（自身条件）；若修饰其他怪兽集合（如"自己场上的连接状态的怪兽"、"互相连接状态的自己怪兽"）→路径A（scope条件）。若两者同时出现（如"连接状态的这张卡所连接区的怪兽"）→LINK_STATE同时走两条路径：LINK_STATE:LINKED→路径B（自身条件，P(linked)折扣），SPATIAL:LINKED_ZONE→路径A（scope条件，quality_multiplier折扣）
+
+**LINK_STATE 与 SPATIAL=LINKED_ZONE 的关系**：
+- 两者是**互补但独立**的概念——LINK_STATE描述"卡自身是否处于连接状态"，LINKED_ZONE描述"卡所连接的区域位置"
+- 在文本中可能同时出现："连接状态的这张卡所连接区的怪兽"→LINK_STATE:LINKED（自身条件，用P(linked)折扣）+ SPATIAL:LINKED_ZONE（目标位置，用quality_multiplier=0.65折扣）+ SELF_ONLY（目标池，scope_multiplier=1.0）
+- LINK_ARROW_POINTS_TO 是 LINKED_ZONE 的同义替代表述（非独立概念），P55-FIX-10已更新SPATIAL表标注
+
+**提取正则**：
+```
+中文: 连接状态 → LINK_STATE=LINKED
+中文: 互相连接状态 → LINK_STATE=MUTUAL_LINKED
+中文: 相互リンク状態|相互リンク → LINK_STATE=MUTUAL_LINKED
+中文: 额外连接状态 → LINK_STATE=EXTRA_LINKED
+日文: リンク状態 → LINK_STATE=LINKED
+日文: 相互リンク → LINK_STATE=MUTUAL_LINKED
+英文: linked state → LINK_STATE=LINKED
+英文: co-linked → LINK_STATE=MUTUAL_LINKED
+```
+
+**LINK_STATE 在 OCG 规则书中的权威引证**：
+- リンク先（linked zone）：link怪兽的箭头所指向的怪兽区域（空間的属性）
+- リンク状態（linked state）：link怪兽处于与其他link怪兽有箭头连接的状态（カード自身の状態）
+- 相互リンク（mutual link）：两只link怪兽互相处于连接状态
+- エクストラリンク（extra link）：连续连接链覆盖两个EX区
+以上四个概念在OCG完全规则书第2章"リンクモンスター"节中有明确定义。框架过去将前三者混为一个LINKED_ZONE scope类型，属于**规则书层面的概念分歧**。P55-ARCH-1和P55-FIX-4完成了此分歧的修复。
 
 **scopes_groups 复合筛选取值规则**：
 - 顶层 scopes_groups 列表为 **OR 关系**：任一 ScopeGroup 中的全部条件满足 → 整体满足
@@ -4934,6 +5340,83 @@ LP_DAMAGE_value = dynamic_lp_damage / 1000 × 0.3
 | ATK_BECOME | 依最终值计算。**默认公式**：(最终值 − 原ATK) / 500 × 0.4。正值为加分，负值为扣分。**P53-ARCH-7·"?" ATK处理**：当原ATK=None（数据库raw=−2，"?"）时→使用目标值直接计算：base_value = 目标值 / 500 × 0.4（无需减法，因"?"视为无确定基线）。若目标值≥5000→切换到非线性映射（见§3.2.1 X ATK非线性扩展·P53-ARCH-8）。**P53-ARCH-8·非线性映射**：当最终值≥5000时不再使用线性公式，改为查ATK归一化表：ATK_BECOME_value = ATK_normalized(target) − ATK_normalized(original)，其中ATK_normalized()使用P53扩展的非线性表。此变更反映"变成10000"比"变成3100"有本质不同的战斗溢价。**变形包例外**：若 ATK_BECOME 与 LEVEL_CHANGE（或 LEVEL_CHANGE_SELF）同时出现在同一 Effect 中，且该 Effect 包含 SS_SELF_FROM_HAND 或 SS_SELF_FROM_GY → 视为"战略性变形"，ATK_BECOME 的扣分取消（设为 0，不扣也不加）。判断条件：同一 Effect 内同时存在 (ATK_BECOME → 降低) + (SS_SELF_*) + (LEVEL_CHANGE_*)，则 ATK_BECOME 值 = 0。**P53-FIX-3·身板替代范式**：若同一Effect同时含ATK_BECOME和DEF_BECOME且两者可提取→不独立计分，而是标记为stat_replacement（见§3.2.1 X stat_replacement_paradigm），BATTLE_STAT_VALUE使用resolved值替代原身板，ATK_BECOME和DEF_BECOME原子的ICP贡献设为0（避免重复计算） |
 | ATK_DOUBLE | (原ATK)/500 × 0.4 |
 
+**P55-FIX-3·对方怪兽ATK_BECOME/DEF_BECOME未知变量估算（opponent_ATK_estimation）**：
+
+> **设计目的**：当ATK_BECOME/DEF_BECOME原子作用于对方怪兽时（scope含CONTROL:OPPONENT），对方怪兽的原始ATK/DEF在解析时不可知，无法直接使用差值公式(最终值−原值)/500×0.4。此触及设计原则1的适用范围边界——对方场上怪兽的ATK/DEF既不在C的效果文本中，也不在D中（对方怪兽不属于己方卡组），框架必须接受"基于环境元知识的估算"。
+
+**opponent_ATK_estimation 规则**：
+
+| 怪兽类型 | 期望ATK | 期望DEF | 使用场景 |
+|---------|--------|--------|---------|
+| 下级怪兽（Lv1-4） | 1800 | 1500 | 通用默认值 |
+| 上级怪兽（Lv5-6） | 2500 | 2000 | 祭品召唤的上级 |
+| 最上级怪兽（Lv7+） | 2800 | 2500 | 大型终端 |
+| 链接怪兽（LINK-1~4） | 2200 | N/A | 链接怪兽无DEF |
+| 超量怪兽（RANK 4） | 2500 | 2000 | 标准R4超量 |
+| 超量怪兽（RANK 7+） | 3000 | 2500 | 上位超量终端 |
+| 融合怪兽 | 2800 | 2500 | 融合终端平均 |
+| 同调怪兽（Lv8） | 3000 | 2500 | 标准Lv8同调 |
+
+**计算公式**：
+```
+# ATK_BECOME targeting opponent monsters
+if scope contains CONTROL:OPPONENT:
+    # Step 1: Determine estimated_ATK based on scope qualifiers
+    if scope contains MONSTER_CARD_TYPE:LINK:
+        estimated_ATK = 2200  # Linked monster average
+    elif scope contains MONSTER_CARD_TYPE:XYZ:
+        estimated_ATK = 2500  # Xyz monster average (default R4)
+    elif scope contains MONSTER_CARD_TYPE:SYNCHRO:
+        estimated_ATK = 2800  # Synchro monster average
+    elif scope contains MONSTER_CARD_TYPE:FUSION:
+        estimated_ATK = 2800  # Fusion monster average
+    elif scope contains LEVEL >= 7:
+        estimated_ATK = 2800  # High-level monster
+    elif scope contains LEVEL >= 5:
+        estimated_ATK = 2500  # Mid-level monster
+    else:
+        estimated_ATK = 1800  # Default lower monster
+    
+    # Step 2: Calculate value with opponent discount
+    if target_value == 0:
+        # Value = negative of estimated ATK, discounted by opponent_factor
+        ATK_BECOME_value = -(estimated_ATK / 500 * 0.4) * 0.6
+        # 0.6 discount reflects: "effect value depends on opponent's ATK;
+        # if opponent's monster already had low ATK, gain is minimal"
+    else:
+        ATK_BECOME_value = (target_value - estimated_ATK) / 500 * 0.4
+    
+    # Step 3: Mark estimation source for transparency
+    ATK_BECOME_value.estimation_source = ENV_METAKNOWLEDGE
+    # Distinguishes from TEXT_EXTRACTABLE values (which come from mechanical extraction)
+```
+
+**管弦乐琴示例**：
+```
+# ATK_BECOME(0) targeting "对方场上连接状态的表侧表示怪兽"
+scope = [CONTROL:OPPONENT, LINK_STATE:LINKED, BATTLE_POSITION:FACEUP, MONSTER_CARD_TYPE:LINK]
+→ MONSTER_CARD_TYPE:LINK detected → estimated_ATK = 2200
+→ ATK_BECOME_value = -(2200 / 500 * 0.4) * 0.6 = -1.056
+→ Normalized: -1.056 * 0.1 (PROTECTION scaling) ≈ -0.11
+# Context: Orcustrion's own ATK is 3000 (BATTLE_STAT_VALUE ≈ 3.0)
+# The -0.11 opponent ATK reduction is marginal relative to the card's total ICP
+```
+
+**DEF_BECOME 对称逻辑**：
+```
+# Same logic applied with opponent DEF estimation
+if scope contains CONTROL:OPPONENT:
+    estimated_DEF = ... (same table as above, DEF column)
+    DEF_BECOME_value = -(estimated_DEF / 500 * 0.35) * 0.6
+```
+
+**设计原则1透明度标记**：
+- `opponent_atk_estimation_source` 字段标记估算来源：
+  - `ENV_METAKNOWLEDGE`：基于环境元知识的估算（如"链接怪兽平均ATK≈2200"）——此为默认值
+  - `TEXT_EXTRACTABLE`：从效果文本中可直接提取原ATK（如"以对方场上1只攻击力3000的怪兽为对象"——原ATK=3000是文本显式声明的，非估算）
+- 在最终评分报告中，所有`ENV_METAKNOWLEDGE`标记的值以注释形式标注"[估算]"，维护框架透明度
+- 此边界不是框架设计缺陷——任何纯文本解析系统都会遇到"对方场上未知变量"的问题。框架的处理策略（使用保守默认值+透明标记）是合理的
+
 **ATK_GAIN 永久/临时区分规则**：
 - 检测效果文本中是否包含时间限制关键词：`直到回合结束`、`直到结束阶段`、`直到这个回合的结束`、`这个回合内`、`这回合`、`本次战斗中`、`直到结束流程`
 - 若含上述任一关键词 → 自动归类为 TEMPORARY 子类型（价值 ×0.7）
@@ -6253,6 +6736,79 @@ def extract_self_restriction_type(effect):
 - 两者方向不同：(1) P50-FIX-5奖励"有自毁出口"的设计灵活性；(2) P51扩展核算"限制在条件不满足时确实存在"的现实成本
 - 两者可同时作用于同一张卡（如C同时有PASSIVE_CONDITIONAL_SELF_RESTRICTION和PASSIVE_CONDITIONAL_SELF_DESTROY）
 
+### 3.4.1.1 ConditionalEffectAmplification 的 ICP 聚合处理（P55新增·ARCH-2）
+
+> **设计目的**：当Effect包含ConditionalEffectAmplification结构时（效果总是可发动，但满足条件时效果增强），ICP聚合需要区分base_atoms（无条件部分·全额计分）和amplified_atoms（条件满足时追加·乘以P(amplification_condition_met)折扣）。
+
+**ICP聚合公式**：
+
+```python
+# 对于包含ConditionalEffectAmplification的效果
+if effect.conditional_amplification is not None:
+    amp = effect.conditional_amplification
+    
+    # === base_atoms：总是全额计分 ===
+    icp_base = sum(atom.value for atom in amp.base_atoms)
+    
+    # === amplified_atoms：乘以条件概率折扣 ===
+    P_amp = amp.P_amplification_condition_met  # 从CoLinkModel或环境矩阵取值
+    icp_amplified = sum(atom.value for atom in amp.amplified_atoms) * P_amp
+    
+    # === 总ICP ===
+    icp_effect = icp_base + icp_amplified
+    
+    # === 频率修正 ===
+    # amplified_atoms在每次效果发动时动态判定→
+    # effective_frequency = frequency_multiplier × P_amp（仅对amplified部分）
+    icp_effect_total = icp_base * frequency_multiplier + icp_amplified * frequency_multiplier * P_amp
+```
+
+**与 ConditionalEnhancement 的关键区别**：
+
+| 维度 | ConditionalEnhancement（GAP-2） | ConditionalEffectAmplification（P55-ARCH-2） |
+|------|-------------------------------|---------------------------------------------|
+| 条件判定时机 | 召唤时一次性判定 | 每次效果发动/结算时动态判定 |
+| 条件未满足时 | enhanced_atoms永久无效 | amplified_atoms本次不生效，下次可再判定 |
+| P(条件满足)的影响 | 仅增强部分×P(material_satisfied) | 增强部分×P(amplification_condition_met) |
+| 频率修正 | enhanced部分不额外打折 | amplified部分×P_amp作为effective_frequency |
+| base_atoms | 始终全额计分 | 始终全额计分 |
+| enhanced/amplified | 召唤时满足→后续一直有效 | 每次使用效果时重新判定 |
+
+**管弦乐琴示例**：
+```python
+# Orcustrion Effect ② with ConditionalEffectAmplification
+# base_atoms: [RETURN_TO_DECK(3 cards, scope=MACHINE+OWN from BANISH)]
+#   value = 3 * RETURN_TO_DECK_from_BANISH_base(1.2) = 3.6
+#
+# amplified_atoms: [ATK_BECOME(0, opponent_linked), DEF_BECOME(0), NEGATE_EFFECT(opponent_linked)]
+#   ATK_BECOME: -(2200/500*0.4)*0.6 = -1.056 (P55-FIX-3 opponent estimation)
+#   DEF_BECOME: -(1500/500*0.35)*0.6 = -0.63
+#   NEGATE_EFFECT: base=3.0 * 1.0(permanent) = 3.0
+#   amplified_total = (-1.056) + (-0.63) + 3.0 = 1.314
+#
+# P_amp = P(opponent_has_linked_monster) ≈ 0.65 (环境常数)
+#   Note: 这里不是P(linked)，而是P(对方有连接状态的怪兽)≈
+#   对方卡组中有链接怪兽且处于连接状态的概率
+#
+# icp_effect_② = 3.6 + 1.314 * 0.65 = 3.6 + 0.854 = 4.454
+# icp_effect_②_total = 3.6 * 1.0(HARD_OPT) + 0.854 * 1.0 * 0.65 = 3.6 + 0.555 = 4.155
+```
+
+**P(amplification_condition_met) 估算方法（按条件类型）**：
+
+| 条件类型 | 估算方法 | 默认P值 |
+|---------|---------|--------|
+| OPPONENT_HAS_LINKED_MONSTER | 环境元知识：现代游戏王中链接怪兽极普遍 | 0.65 |
+| OPPONENT_HAS_ANY_MONSTER | 环境元知识 | 0.80 |
+| SELF_GY_HAS_ARCHETYPE | D中字段卡密度 × 送墓概率 | 0.55~0.75 |
+| LP_COMPARE | 50%概率己方LP低于对方（对称假设） | 0.50 |
+| FIELD_HAS_SPECIFIC_CARD | D中该卡的密度 × 出场概率 | 0.30~0.60 |
+
+**与CoLinkModel（§3.4.7·P55-ARCH-3）的联动**：
+- OPPONENT_HAS_LINKED_MONSTER条件：对方有链接状态的怪兽概率=对方卡组中链接怪兽密度×P(对方链接怪兽处于连接状态)
+- 默认使用环境常数0.65（现代环境中约65%的对局对方场上有连接状态的链接怪兽）
+- 若环境数据可用→使用真实统计数据替代默认值
+
 ### 3.4.2 资源转换效率模型（P36新增·GAP修复）
 
 对于"付出 X → 获得 Y"型的效果链（如废铁金刚：通召权 + 手卡 + 本家破坏效果 → 回收墓地1只废铁怪兽），框架应补充一个**资源转换效率**的度量，量化"投入产出比"。
@@ -7009,6 +7565,120 @@ def apply_cost_as_effect_modifications(C, D):
 ```
 
 **影响范围**：~100+张"价值主要通过cost动作触发体系内连锁而非effect产出"的卡片（真龙拳士类的cost→遗言引擎、部分"把自己场上的X送去墓地→触发D中其他卡"模式的卡）。
+
+### 3.4.7 统一共链接概率模型（Unified CoLinkModel·P55新增·ARCH-3）
+
+> **设计目的**："连接状态"（LINK_STATE）作为链接怪兽独有的运行时动态属性，横跨ICP、VUL、SYN、OBB四个维度。此前各维度独立估算P(linked)，导致概念混淆和概率不一致（ICP可能算0.6，VUL可能算0.8）。CoLinkModel为所有维度提供统一的P(linked | C在场)估算，确保框架内概率一致性。
+
+**CoLinkModel 核心公式**：
+
+```python
+def estimate_P_linked(C, D):
+    """
+    估算链接怪兽C处于"连接状态"（LINK_STATE=LINKED）的概率。
+    底层假设：多箭头、高链接怪兽密度、对角箭头布局都增加P(linked)。
+    """
+    if C.monster_type != LINK or C.link_arrow_count is None:
+        return 0.0  # 非链接怪兽，无连接状态概念
+    
+    # === 因素1：链接箭头数量贡献 ===
+    # 箭头越多→越容易指向或被指向→P(linked)越高
+    arrow_factor = min(1.0, C.link_arrow_count * 0.25)
+    # LINK-1: 0.25, LINK-2: 0.50, LINK-3: 0.75, LINK-4: 1.00
+    
+    # === 因素2：D中链接怪兽密度 ===
+    # D中链接怪兽越多→C在场时越可能有其他链接怪兽与之共链接
+    link_monsters_in_D = count_link_monsters_in_D(D)
+    link_density = link_monsters_in_D / max(len(D), 1)
+    # 密度翻倍："只要至少1只共链接怪兽"的宽松条件
+    density_factor = min(1.0, link_density * 2.0)
+    
+    # === 因素3：对角箭头溢价 ===
+    # 对角箭头（↙↗↖↘）比正交箭头（←→↑↓）更易形成共链接
+    diagonal_arrows = {'↙', '↗', '↖', '↘'}
+    has_diagonal = any(a in C.link_arrows for a in diagonal_arrows)
+    diagonal_bonus = 0.10 if has_diagonal else 0.0
+    
+    # === 因素4：对方回合链接召唤能力 ===
+    # 若D中含"I:P伪装舞会莱娜"等可在对方回合链接召唤的卡→
+    # C在对方回合保持连接状态的概率增加
+    has_opponent_turn_link = any(
+        card.has_quick_link_summon_ability for card in D
+    )
+    quick_link_bonus = 0.10 if has_opponent_turn_link else 0.0
+    
+    # === 因素5：EX区域占用率期望 ===
+    # 若D倾向于占据两个EX区域→连接状态更稳定
+    ex_zone_occupancy = estimate_ex_zone_occupancy(D)
+    ex_factor = ex_zone_occupancy * 0.15
+    
+    # === 综合计算 ===
+    P_linked = 0.15 + arrow_factor * 0.30 + density_factor * 0.30 + diagonal_bonus + quick_link_bonus + ex_factor
+    P_linked = min(0.95, max(0.05, P_linked))  # 夹紧到[0.05, 0.95]
+    
+    return P_linked
+
+def estimate_P_mutual_linked(C, D):
+    """
+    估算链接怪兽C处于"互相连接状态"（LINK_STATE=MUTUAL_LINKED）的概率。
+    互相连接需双向箭头指向→比普通连接状态更严格。
+    """
+    P_linked = estimate_P_linked(C, D)
+    # 互相连接是连接状态的子集：需双向箭头满足
+    # 对于有对角箭头的怪兽（↙↗等），形成互相连接的概率更高
+    has_diagonal = any(a in {'↙', '↗', '↖', '↘'} for a in (C.link_arrows or set()))
+    mutual_factor = 0.70 if has_diagonal else 0.50
+    P_mutual_linked = P_linked * mutual_factor
+    return min(0.90, P_mutual_linked)
+
+def estimate_P_extra_linked(C, D):
+    """
+    估算额外连接状态概率（极罕见）。
+    """
+    # 额外连接需3只以上链接怪兽的特殊排列，默认极低
+    link_count = count_link_monsters_in_D(D)
+    if link_count >= 5:
+        return 0.08  # 有足够链接怪兽才可能
+    return 0.02
+```
+
+**各维度统一取值**：
+
+| 维度 | 使用方式 | CoLinkModel取值 |
+|------|---------|---------------|
+| ICP（保护条件） | condition_satisfaction_probability = P(linked) | 保护效果价值 × P(linked) |
+| ICP（效果增强） | P_amplification_condition_met = P(opponent_has_linked) | 对方有链接怪兽≈0.65（现代游戏王环境） |
+| VUL（脆弱性） | P(not_linked) = 1 - P(linked) | 无保护时C的脆弱暴露概率 |
+| VUL（共链接破坏） | co_link_disruption_threat × P(linked) | P(linked)高→共链接破坏的威胁也高（见P55-FIX-1） |
+| OBB（对方压制） | P(opponent_has_linked_monster) | 效果②压制触发概率≈0.65~0.80 |
+| SYN（共链接协同） | P(mutual_linked) | 互相链接提供的额外箭头→link_zone_enabling |
+
+**管弦乐琴示例**：
+```python
+# Orcustrion: LINK-4, arrows={↙, ↓, ↑, ↗}
+# D中链接怪兽密度：自奏圣乐卡组~6/20=0.30
+arrow_factor = min(1.0, 4*0.25) = 1.0
+density_factor = min(1.0, 0.30*2.0) = 0.60
+has_diagonal = True (↙, ↗) → bonus = 0.10
+has_opponent_turn_link = False (自奏圣乐无对方回合链接)
+ex_factor = 0.5 * 0.15 = 0.075
+
+P_linked = 0.15 + 1.0*0.30 + 0.60*0.30 + 0.10 + 0 + 0.075
+         = 0.15 + 0.30 + 0.18 + 0.10 + 0.075 = 0.805
+P_mutual_linked = 0.805 * 0.70 = 0.564
+
+# 效果①保护：condition_satisfaction_probability = 0.805
+# 保护价值 = BATTLE_DESTROY_IMMUNE(3.0独立模式) + EFFECT_DESTROY_IMMUNE(1.0)
+#           = 4.0 * 0.805 = 3.22（实际生效的保护价值）
+# 效果②压制：P(opponent_has_linked) = 0.65（对手有链接怪兽≈环境常数）
+# VUL: P(not_linked) = 1 - 0.805 = 0.195（约20%时间C无保护）
+```
+
+**与 §3.1.1 LINK_STATE 的联动**：
+- LINK_STATE scope条件在AND组内使用quality_multiplier（缩小目标候选池）
+- CoLinkModel输出的P(linked)用于condition_satisfaction_probability（决定保护/增强是否生效）
+- 两者是正交维度——scope quality控制"目标池大小"，P(linked)控制"效果生效概率"
+- 对于路径B（自身条件·P55-FIX-4），仅使用P(linked)而不使用quality_multiplier
 
 ### 3.5 频率限制对 ICP 的处理
 
@@ -11808,6 +12478,86 @@ VUL = min(10, VUL)  # 上限不超10
 if is_link and has_co_linked_bonus:
     VUL += co_linked_survival_bonus × 1.5  # 上限约 +0.84，加成适度
     VUL = min(10, VUL)  # 上限不超 10
+
+# === P55-FIX-1·共链接破坏间接威胁路径（Co-Link Disruption Threat）===
+# 对于有条件性"连接状态"保护的链接怪兽，对手可通过破坏共链接关系
+# 间接解除保护（而不需要直接对C使用去除卡）。
+# 此威胁路径不同于removal_threat（直接去除C）和indirect_removal_threat
+# （P50-FIX-2，通过去除条件依赖物间接消灭C）——
+# 共链接破坏使C失去保护但仍留在场上（C本身未被消灭）。
+#
+# 三种破坏共链接的手段：
+# (1) 去除/弹回/除外与C共链接的链接怪兽→C不再处于连接状态→保护消失
+# (2) 在C的链接端召唤怪兽→改变共链接状态
+# (3) 翻转与C共链接的怪兽→共链接状态取决于箭头指向区域中是否有表侧表示link怪兽
+#
+# 计算：co_link_disruption_threat
+if is_link and C 有 conditional protection based on LINK_STATE:
+    # === 确定C的保护是否依赖连接状态 ===
+    protection_depends_on_link = False
+    co_link_dependency_threshold = 0  # 破坏多少只共链接怪兽可解除保护
+    
+    for each effect in parsed_C.effects:
+        # 检测PASSIVE保护效果中含LINK_STATE自身条件（路径B·P55-FIX-4）
+        if effect.trigger_condition == PASSIVE:
+            # 检测保护效果文本中"连接状态的这张卡"模式
+            if "连接状态" in effect.effect_text and "这张卡" in effect.effect_text:
+                protection_depends_on_link = True
+                # 估算C与几只怪兽共链接
+                # 基于link_arrow_count：平均共链接怪兽数 ≈ min(arrow_count/2, 2)
+                if C.link_arrow_count >= 4:
+                    expected_co_linked_partners = 2.0  # 4箭头→约2只共链接
+                elif C.link_arrow_count >= 3:
+                    expected_co_linked_partners = 1.5
+                elif C.link_arrow_count >= 2:
+                    expected_co_linked_partners = 1.0
+                else:
+                    expected_co_linked_partners = 0.5  # LINK-1几乎不共链接
+                break
+    
+    if protection_depends_on_link:
+        # === 共链接是单点故障吗？===
+        # 若C仅与1只怪兽共链接→去除那一只即可解除保护→高威胁
+        # 若与2只以上共链接→需去除至少ceil(N/2)+1只→中威胁
+        if expected_co_linked_partners <= 1.0:
+            co_link_is_single_point_of_failure = True
+            co_link_dependency_weight = 0.80
+        else:
+            co_link_is_single_point_of_failure = False
+            co_link_dependency_weight = 0.50
+        
+        # === 对手去除能力评估 ===
+        # opponent_removal_density: 对手卡组中有去除效果的卡密度
+        opponent_removal_density = estimate_opponent_removal_density(O)
+        # 默认值≈0.35（现代游戏王环境中约35%的卡有去除/干扰能力）
+        
+        # === 共链接破坏威胁值 ===
+        # P(linked): C处于连接状态的概率（从CoLinkModel取值·P55-ARCH-3）
+        P_linked = estimate_P_linked(C, D)  # 见§3.4.7
+        
+        # 共链接破坏威胁 = 对手有去除能力 × 单点故障权重 × P(连接时保护有价值)
+        co_link_disruption_threat = opponent_removal_density * co_link_dependency_weight * P_linked
+        
+        # 威胁值映射到VUL扣分
+        co_link_disruption_vul_penalty = co_link_disruption_threat * 2.5  # 映射系数
+        co_link_disruption_vul_penalty = min(2.0, co_link_disruption_vul_penalty)  # 上限2.0
+        
+        VUL -= co_link_disruption_vul_penalty  # 降低VUL得分（越脆弱得分越低）
+        VUL = max(0, VUL)  # 下限不低0
+
+# === 管弦乐琴共链接破坏威胁示例 ===
+# Orcustrion: LINK-4, 4箭头, 保护依赖连接状态
+# expected_co_linked_partners = 2.0（4箭头→约2只共链接怪兽）
+# co_link_dependency_weight = 0.50（非单点故障，需去除至少2只）
+# P_linked = 0.805（从CoLinkModel）
+# opponent_removal_density = 0.35
+# co_link_disruption_threat = 0.35 * 0.50 * 0.805 = 0.141
+# co_link_disruption_vul_penalty = 0.141 * 2.5 = 0.352
+# 影响：VUL被扣约-0.35（微小影响——共链接较稳健，4箭头提供冗余）
+#
+# 对比：若C是LINK-2且仅与1只共链接（single_point_of_failure）
+# co_link_dependency_weight = 0.80→threat=0.35*0.80*0.805=0.225→penalty=0.563
+# LINK-2的连接状态保护更脆弱（只需去除1只共链接怪兽即可解除）
 
 # === 自身战力脆弱性修正（Stat-based Vulnerability, P0修复）===
 # 低 ATK/DEF 的怪兽在实战中极易被战斗破坏，即使对手没有去除效果
