@@ -26,7 +26,9 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
     """
     total = 0.0
 
-    # === 怪兽效果 ===
+    # === 怪兽效果（含P45 CHOOSE_ONE max聚合） ===
+    # 先计算所有效果的ICP，再按choose_one_group_id分组
+    _eff_icp_cache: list[tuple[Effect, float]] = []
     for effect in card.effects:
         if effect.trigger_condition in (
             TriggerCondition.RITUAL_CONDITION,
@@ -36,7 +38,25 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
         ):
             continue
         eff_value = calculate_effect_icp(effect, card)
-        total += eff_value
+        _eff_icp_cache.append((effect, eff_value))
+
+    # P45: CHOOSE_ONE_PER_TURN组效应取max聚合，其余正常求和
+    _choose_one_groups: dict[int, list[float]] = {}
+    for effect, eff_value in _eff_icp_cache:
+        gid = effect.choose_one_group_id
+        if gid is not None:
+            _choose_one_groups.setdefault(gid, []).append(eff_value)
+        else:
+            total += eff_value
+
+    for gid, values in _choose_one_groups.items():
+        if len(values) >= 2:
+            # §3.3: max(各子项ICP) + flexibility_bonus
+            # flexibility_bonus = 0.3 × (num_options - 1)
+            flexibility_bonus = 0.3 * (len(values) - 1)
+            total += max(values) + flexibility_bonus
+        elif len(values) == 1:
+            total += values[0]
 
     # P28: USE_RESTRICTION 惩罚（独立于常规ICP，在deck层面计算冲突）
     total += _use_restriction_penalty(card, deck)
@@ -389,7 +409,11 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
     # P45-DIV-FLEX: CHOOSE_ONE模态灵活性溢价
     # §3.3 公式: flexibility_bonus = 0.3 × (num_options - 1)
     # 聚合方式: max(bullet_ICP) + flexibility_bonus
-    if effect.frequency_restriction == FrequencyRestriction.CHOOSE_ONE_PER_TURN and len(effect.atoms) > 1:
+    # P45: 原子级CHOOSE_ONE聚合——仅在Effect非子Effect（无choose_one_group_id）时生效
+    # 子Effect的CHOOSE_ONE聚合由calculate_icp的效果级代码统一处理
+    if (effect.frequency_restriction == FrequencyRestriction.CHOOSE_ONE_PER_TURN
+            and len(effect.atoms) > 1
+            and effect.choose_one_group_id is None):
         n = len(effect.atoms)
         flexibility_bonus = 0.3 * (n - 1)
         total = max_atom_value + flexibility_bonus

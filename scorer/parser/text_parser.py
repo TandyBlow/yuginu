@@ -429,7 +429,9 @@ def _segment_text(card: Card, text: str) -> list[Effect]:
 
 
 def _parse_choose_one(card: Card, text: str, choose_match) -> list[Effect]:
-
+    # §2.6 规则9/P45新增·GAP-1修复: ●bullet CHOOSE_ONE——多选一子Effect
+    # 每个●子项视为一个独立子Effect，frequency_restriction强制设为CHOOSE_ONE_PER_TURN
+    # ICP聚合时取max(各子项ICP)而非求和
     bullets = re.findall(r'●(.+?)(?=●|$)', text, re.DOTALL)
 
     if not bullets:
@@ -440,6 +442,9 @@ def _parse_choose_one(card: Card, text: str, choose_match) -> list[Effect]:
 
     effects = []
 
+    # 使用固定group_id标记同属一个CHOOSE_ONE组的子Effect
+    from model.card import FrequencyRestriction
+    choose_one_group_id = id(text)  # 以text内存地址作为组标识，同段子弹共享同一组ID
     for i, bt in enumerate(bullets):
 
         e = _parse_single_effect(card, bt.strip(), i + 1)
@@ -449,7 +454,9 @@ def _parse_choose_one(card: Card, text: str, choose_match) -> list[Effect]:
             if e.trigger_condition == T.UNKNOWN and preamble_ignition:
 
                 e.trigger_condition = T.IGNITION
-
+            # P45强制设置: CHOOSE_ONE子Effect的频率限制
+            e.frequency_restriction = FrequencyRestriction.CHOOSE_ONE_PER_TURN
+            e.choose_one_group_id = choose_one_group_id
             effects.append(e)
 
     return effects
@@ -1536,8 +1543,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
         if '可以' in post_text:
 
-            from parser.atom_extractor import extract_atoms
-
+            # extract_atoms 已在模块顶部导入，此处使用模块级绑定
             pre_text = text.split('再')[0]
 
             pre_atoms = extract_atoms(pre_text, card)
@@ -1586,7 +1592,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
         from model.card import ConditionalEffectAmplification
 
-        from parser.atom_extractor import extract_atoms
+        # extract_atoms 已在模块顶部导入
         from probability_tables import estimate_P_material
 
         # 从"再Y"部分提取增强原子
@@ -1622,7 +1628,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
         post_text = m.group(1).strip()
         pre_text = text[:m.start()].strip()
-        from parser.atom_extractor import extract_atoms
+        # extract_atoms 已在模块顶部导入
         pre_atoms = extract_atoms(pre_text, card)
         post_atoms = extract_atoms(post_text, card)
 

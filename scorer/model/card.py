@@ -943,6 +943,8 @@ class Effect:
     conditional_groups: list[ConditionalAtomGroup] = field(default_factory=list)
     # P22: 发动时状态条件标记（如互相连接状态/额外连接状态/属性条件）
     has_activation_state_condition: bool = False
+    # P45新增·GAP-1修复: CHOOSE_ONE多选一子Effect的组ID
+    choose_one_group_id: Optional[int] = None
 
 
 @dataclass
