@@ -1,1098 +1,2228 @@
 """
+
 parser/text_parser.py — 效果文本分段入口
+
 委派到 trigger_detector / atom_extractor / scope_extractor / cost_extractor / lock_extractor 子模块。
+
 """
 
+
+
 import re
+
 from typing import Optional
+
 from model.card import (
+
     Card, CardType, MonsterType, Effect, TriggerCondition,
+
     FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
+
 )
 
+
+
 from parser.trigger_detector import (
+
     detect_trigger, detect_rule_declaration,
+
     spell_speed, timing_word, is_mandatory, is_quick_effect,
+
     frequency, targeting, trigger_constraint,
+
     build_compound_trigger, build_alternative_trigger,
+
     parse_effect_parts, classify_trigger_subject,
+
     restriction_duration,
+
 )
+
 from parser.atom_extractor import extract_atoms
+
 from parser.scope_extractor import extract_scope
+
 from parser.cost_extractor import extract_costs
+
 from parser.lock_extractor import extract_locks
+
 from parser.legacy_parser import apply_legacy_fallback
+
 from parser.meta_effect_detector import detect_passive_meta_grant
+
 from model.card import MaterialRequirement
+
+
 
 T = TriggerCondition  # shorthand
 
 
+
+
+
 # ===== 效果文本分段（入口） =====
 
+
+
 def segment_effects(card: Card) -> list[Effect]:
+
     """主入口：将卡片效果文本分段并解析为Effect对象列表
+
     P57-ARCH-1: 同时解析怪兽效果(monster_text)和灵摆效果(pendulum_text)
+
     P53-ARCH-7: 检测并填充stat_resolution_path（"?" ATK/DEF的状态解析链路）
+
     """
+
     # === 解析怪兽效果文本 ===
+
     text = card.effect_text.strip()
+
     monster_effects = _segment_effect_text(card, text, ActivationSource.MONSTER_TEXT)
 
+
+
     # === P57-ARCH-1: 解析灵摆效果文本 ===
+
     pendulum_effects = []
+
     if card.pendulum_effect and card.pendulum_effect.strip():
+
         pendulum_effects = _segment_effect_text(card, card.pendulum_effect.strip(), ActivationSource.PENDULUM_TEXT)
+
         # 标记为灵摆效果
+
         for pe in pendulum_effects:
+
             pe.activation_source = ActivationSource.PENDULUM_ZONE
+
             pe.source = "PENDULUM_TEXT"
 
+
+
     # 灵摆效果存入Card.pendulum_effects独立字段
+
     card.pendulum_effects = pendulum_effects
 
+
+
     # §2.4.1.7: 计算requires_normal_summon
+
     # IGNITION_FROM_HAND 或 isd_modifier="can_activate_from_hand" 的效果使卡片不占通召权
+
     all_eff = monster_effects + pendulum_effects
+
     card.requires_normal_summon = not any(
+
         e.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
+
         or getattr(e, 'isd_modifier', '') == "can_activate_from_hand"
+
         for e in all_eff
+
     )
 
+
+
     # === P53-ARCH-7: stat_resolution_path检测 ===
+
     # 当ATK/DEF为"?"（raw=-2或None）时，扫描效果文本确定真实数值
+
     if card.atk is None and card.card_type == CardType.MONSTER:
+
         _detect_stat_resolution_path(card, monster_effects, pendulum_effects)
+
+
 
     return monster_effects
 
 
+
+
+
 def _detect_stat_resolution_path(card: Card, monster_effects: list[Effect], pendulum_effects: list[Effect]):
+
     """P53-ARCH-7: 扫描所有效果，检测可确定ATK/DEF的原子
+
     填充Card.stat_resolution_path
+
     """
+
     from model.card import StatResolution, SummonOrigin
+
     import re
+
     
+
     all_effects = monster_effects + pendulum_effects
+
     for eff in all_effects:
+
         for atom in eff.atoms:
+
             # ATK_BECOME: "攻击力变成N" → 提取目标值
+
             atk_become = re.search(r'攻击力变[成为]?(\d+)', eff.effect_text)
+
             def_become = re.search(r'守备力变[成为]?(\d+)', eff.effect_text)
+
             # ATK_SET: "攻击力为N" 模式
+
             if not atk_become:
+
                 atk_become = re.search(r'攻击力[为是](\d+)', eff.effect_text)
+
             if not def_become:
+
                 def_become = re.search(r'守备力[为是](\d+)', eff.effect_text)
+
             
+
             if atk_become or def_become:
+
                 resolved_atk = int(atk_become.group(1)) if atk_become else None
+
                 resolved_def = int(def_become.group(1)) if def_become else None
+
                 
+
                 # 条件文本提取
+
                 condition = ""
+
                 if re.search(r'这个方法特殊召唤的', eff.effect_text):
+
                     condition = "这个方法特殊召唤的"
+
                 elif eff.summon_origin_requirement not in (SummonOrigin.ANY, None):
+
                     condition = f"{eff.summon_origin_requirement.name}"
+
                 
+
                 # resolution_probability估算
+
                 # P(SUMMON_RULE条件可满足) × P(出场后在场上存活)
+
                 P_res = 0.4  # 默认0.3~0.5
+
                 if eff.trigger_condition.name == "SUMMON_RULE":
+
                     P_res = 0.35  # 有SUMMON_RULE → 条件更苛刻
+
                 elif '特殊召唤' in eff.effect_text:
+
                     P_res = 0.45  # 通过自身效果特召 → 相对可控
+
                 
+
                 # 检测是否为身板替代型（同时设置ATK和DEF）
+
                 is_replacement = (atk_become is not None and def_become is not None)
+
                 
+
                 card.stat_resolution_path = StatResolution(
+
                     resolved_atk=resolved_atk,
+
                     resolved_def=resolved_def,
+
                     resolution_effect_id=eff.id,
+
                     resolution_condition=condition,
+
                     resolution_probability=P_res,
+
                     is_stat_replacement=is_replacement,
+
                 )
+
                 return  # 找到第一个即可
 
 
+
+
+
 def _segment_effect_text(card: Card, text: str, src: ActivationSource = ActivationSource.MONSTER_TEXT) -> list[Effect]:
+
     """通用效果文本分段管线——怪兽效果和灵摆效果共用"""
+
     if not text:
-        return []
-    text = _normalize_newlines(text)
-    if card.monster_type == MonsterType.NORMAL and src == ActivationSource.MONSTER_TEXT:
+
         return []
 
+    text = _normalize_newlines(text)
+
+    if card.monster_type == MonsterType.NORMAL and src == ActivationSource.MONSTER_TEXT:
+
+        return []
+
+
+
     # 提取选择性HARD_OPT声明
+
     selective_hard_opts = _extract_selective_hard_opt(text)
+
     # §2.6: 提取卡名级发动次数限制前导句→存入card.frequency_restriction_source
+
     text = _extract_cardname_frequency(text, card)
+
     text = _filter_psct_notes(text)
+
     # P28: 提取素材需求结构化数据→存入card.material_requirement（在剥离前进行，因为剥离会移去素材行）
+
     card.material_requirement = _extract_material_requirement(text)
+
     text = _strip_preamble(text, card)
+
     text = re.sub(r'\u300c[^\u300d]+\u300d\u964d\u4e34[\u3002\uff0c]?', '', text).strip()
+
     effects = _segment_text(card, text)
+
     _apply_selective_hard_opt(effects, selective_hard_opts)
+
     return effects
+
+
+
 
 
 def _normalize_newlines(text: str) -> str:
+
     return text.replace('\r\n', '\n').replace('\r', '\n')
 
 
+
+
+
 def _filter_psct_notes(text: str) -> str:
+
     """过滤PSCT附注行、频率声明行、连锁限制行"""
+
     psct = re.compile(
+
         r'^●?(?:从卡组|从墓地|从手卡|从额外卡组|把场上|把墓地|把额外卡组)'
+
         r'.{0,30}的效果[。]?\s*$', re.MULTILINE)
+
     # 匹配无效果编号标记的纯前导句（如"这个卡名的效果1回合只能使用1次"）
+
     freq = re.compile(
+
         r'^[^①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:1回合|只能|最多|各能)'
+
         r'[^①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:使用|发动|特殊召唤|有)'
+
         r'[^①②③④⑤⑥⑦⑧⑨⑩\n]*?[。]?\s*$', re.MULTILINE)
+
     # P27/P28: 匹配含效果编号的频率前导句（如"这个卡名的①②③的效果1回合各能使用1次"）
+
     freq_effect = re.compile(
+
         r'^这个卡名的[\u2460-\u2473]*的?效果1回合(?:各能使用1次|只能使用1次)[。]?\s*$', re.MULTILINE)
+
     # 更激进的备用匹配：含"1回合只能"的无效果关键词行（兜底）
+
     freq2 = re.compile(
+
         r'^[^\n]*?1回合(?:只能|最多|各能)[^\n]*?(?:使用|发动|次|张)[^\n]*?[。]?\s*$', re.MULTILINE)
+
     chain_lock = re.compile(r'^同一连锁上不能发动[。]?\s*$', re.MULTILINE)
+
     text = freq.sub('', text)
+
     text = freq_effect.sub('', text)
+
     text = freq2.sub('', text)
+
     text = psct.sub('', text)
+
     text = chain_lock.sub('', text)
+
     return text.strip()
 
 
+
+
+
 def _segment_text(card: Card, text: str) -> list[Effect]:
+
     """按编号/CHOOSE_ONE/此外分段"""
+
     if not text.strip():
+
         return []
 
+
+
     # 1) 先按编号①-⑳切分
+
     segments = re.split(r'(?=[\u2460-\u2473])', text)
+
     segments = [s.strip() for s in segments if s.strip()]
 
+
+
     if not segments:
+
         # 2) 无编号时尝试"此外"分段
+
         parts = re.split(r'此外[，。]', text)
+
         segments = [p.strip() for p in parts if p.strip()]
 
+
+
     if not segments and text:
+
         segments = [text]
 
+
+
     effects: list[Effect] = []
+
     for idx, seg in enumerate(segments):
+
         choose = re.search(r'从以下(?:效果)?(?:选择|选)(\d+)个(?:发动|适用)', seg)
+
         has_bullets = bool(re.search(r'●', seg))
 
+
+
         if has_bullets and choose:
+
             bullet_effects = _parse_choose_one(card, seg, choose)
+
             for e in bullet_effects:
+
                 e.id = len(effects) + 1
-                effects.append(e)
-        elif has_bullets:
-            bullet_effects = _parse_bullets(card, seg)
-            for e in bullet_effects:
-                e.id = len(effects) + 1
-                effects.append(e)
-        else:
-            e = _parse_single_effect(card, seg, idx + 1)
-            if e:
-                e.id = len(effects) + 1
+
                 effects.append(e)
 
+        elif has_bullets:
+
+            bullet_effects = _parse_bullets(card, seg)
+
+            for e in bullet_effects:
+
+                e.id = len(effects) + 1
+
+                effects.append(e)
+
+        else:
+
+            e = _parse_single_effect(card, seg, idx + 1)
+
+            if e:
+
+                e.id = len(effects) + 1
+
+                effects.append(e)
+
+
+
     return effects
+
+
+
 
 
 def _parse_choose_one(card: Card, text: str, choose_match) -> list[Effect]:
+
     bullets = re.findall(r'●(.+?)(?=●|$)', text, re.DOTALL)
+
     if not bullets:
+
         return _parse_numbered(card, text)
+
     preamble_ignition = bool(re.search(r'(?:才能|可以).{0,40}(?:发动|适用)', text))
+
     effects = []
+
     for i, bt in enumerate(bullets):
+
         e = _parse_single_effect(card, bt.strip(), i + 1)
+
         if e:
+
             if e.trigger_condition == T.UNKNOWN and preamble_ignition:
+
                 e.trigger_condition = T.IGNITION
+
             effects.append(e)
+
     return effects
+
+
+
 
 
 def _parse_bullets(card: Card, text: str) -> list[Effect]:
+
     # §2.6 规则7: 检测●阈值分支——"●N张以上：效果"
+
     bullets = re.findall(r'●(\d+)张以上[：:](.+?)(?=●|$)', text, re.DOTALL)
+
     if bullets:
+
         # 阈值条件分支模式
+
         effects = []
+
         for threshold_str, bt in bullets:
+
             threshold = int(threshold_str)
+
             e = _parse_single_effect(card, bt.strip(), len(effects) + 1)
+
             if e:
+
                 e.trigger_condition = T.ON_ACTIVATION_CONDITIONAL
+
                 effects.append(e)
+
         return effects
+
     
+
     # 普通●bullet（无阈值）
+
     bullets = re.findall(r'●(.+?)(?=●|$)', text, re.DOTALL)
+
     if not bullets:
+
         return _parse_numbered(card, text)
+
     preamble_ignition = bool(re.search(r'(?:才能|可以).{0,40}(?:发动|适用)', text))
+
     effects = []
+
     for i, bt in enumerate(bullets):
+
         e = _parse_single_effect(card, bt.strip(), i + 1)
+
         if e:
+
             if e.trigger_condition == T.UNKNOWN and preamble_ignition:
+
                 e.trigger_condition = T.IGNITION
+
             effects.append(e)
+
     return effects
 
 
+
+
+
 def _parse_numbered(card: Card, text: str) -> list[Effect]:
+
     segments = re.split(r'(?=[\u2460-\u2473])', text)
+
     segments = [s.strip() for s in segments if s.strip()]
+
     if not segments and text:
+
         segments = [text]
+
     return [e for i, s in enumerate(segments)
+
             for e in [_parse_single_effect(card, s, i + 1)] if e]
 
 
+
+
+
 def _strip_preamble(text: str, card: Card) -> str:
+
     """剥离前导句——仅剥离卡片级别的规则声明与召唤条件"""
+
     patterns = [
+
         r'这张卡用.+才能从额外卡组特殊召唤[。，]?',
+
         r'这张卡不能通常召唤[。，]?必须用.+才能特殊召唤[。，]?',
+
         r'这张卡不能通常召唤[。，]?',
+
         r'这张卡不能特殊召唤[。，]?',
+
         r'只要这张卡在场上·墓地存在[，,]当作通常怪兽使用[。，]?',
+
         r'场上的当作通常怪兽使用的这张卡可以作为通常召唤再\d次召唤[。，]?',
+
         r'这张卡(?:也)?可以把自己场上.+?解放[，,]从手卡特殊召唤[。，]?',
+
         r'这张卡也能(?:把自己|通过).{0,30}(?:解放|送去墓地|除外)来发动[。，]?',
+
         r'自己场上没有卡存在的场合[，,]这张卡的发动从手卡也能进行[。，]?',
+
         r'自己·对方回合[，,]把这张卡从手卡送去墓地才能发动[。，]?',
+
         r'这张卡在灵摆区域存在[，,].{0,30}才能发动[。，]?',
+
         r'这张卡只要在场上·墓地存在[，,]当作通常怪兽使用[。，]?',
+
         r'●.{0,10}(?:再度召唤|二重召唤).{0,20}[。，]?',
+
         r'^自己.{0,10}不能(?:灵摆|特殊)召唤[。，]?',
+
         # P28: 超量素材行——跳过可选前缀定位核心关键词
+
         r'^(?:[\u4e00-\u9fff]+属性)?(?:[\u4e00-\u9fff]+族)?(\d+)星(?:「[^」]+」)?(?:通常)?怪兽×?(\d+)(?:以上)?\s*',
+
         # P28: 融合素材行A——「XX」怪兽＋...
+
         r'^「([^」]+)」怪兽[＋+×].+',
+
         # P28: 融合素材行B——种族/属性/通常怪兽＋...
+
         r'^(?:[\u4e00-\u9fff]+族(?:·[\u4e00-\u9fff]+属性)?(?:怪兽)?|通常怪兽|效果怪兽)[＋+×].+',
+
         # P28: 链接素材行——跳过可选前缀定位「怪兽N只」（支持·分隔的属性前缀）
-        r'^(?:[\u4e00-\u9fff]+族)?(?:·?[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:.{0,10}以外的)?(?:.{0,10}召唤的)?(?:卡名不同的)?(?:效果)?怪兽(\d+)只(?:以上)?\s*',
+
+        # P28扩展：支持怪兽卡类型前缀（连接/灵摆/融合/同调/超量/仪式）和第二字段前缀
+
+        r'^(?:[\u4e00-\u9fff]+族)?(?:·?[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:.{0,10}以外的)?(?:.{0,10}召唤的)?(?:「[^」]+」)?(?:卡名不同的)?(?:连接|灵摆|融合|同调|超量|仪式)?(?:效果)?怪兽(\d+)只(?:以上)?\s*',
+
         # P28: 链接素材行·种族OR种族（如"昆虫族·植物族怪兽2只"）
+
         r'^(?:[\u4e00-\u9fff]+族)·[\u4e00-\u9fff]+族怪兽\d+只(?:以上)?\s*',
+
         # P28: 链接素材行·"包含...的怪兽"格式（如"包含「字段」怪兽的怪兽2只"）
+
         r'^包含[^。\n]+的怪兽\d+只(?:以上)?\s*',
+
         # P28: 同调素材行——跳过可选前缀定位「调整」
+
         r'^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:[\u4e00-\u9fff]+怪兽)?调整[＋+].+',
+
     ]
+
     for pat in patterns:
+
         text = re.sub(pat, '', text).strip()
+
     return text
 
 
+
+
+
 def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
+
     """从卡片文本中提取素材需求结构化数据。
+
     P28扩展·GAP-1修复：匹配超量/融合/链接/同调素材行，
+
     提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2）。
+
     返回 MaterialRequirement 或 None（若无匹配）。
+
     注意：此函数仅提取数据，不修改文本。文本剥离由 _strip_preamble 处理。
+
     """
+
     # ---- 1. 超量素材行（优先级最高） ----
+
     # 格式: [属性][种族]N星[「字段」][通常]怪兽×M[以上]
+
     m = re.match(
+
         r'^(?:([\u4e00-\u9fff]+)属性)?'   # 捕获组1: 属性前缀
+
         r'(?:([\u4e00-\u9fff]+)族)?'      # 捕获组2: 种族前缀
+
         r'(\d+)星'                          # 捕获组3: 等级
+
         r'(?:「([^」]+)」)?'                 # 捕获组4: 字段中缀
+
         r'(?:通常)?'                         # 通常怪兽标记
+
         r'怪兽×?(\d+)'                      # 捕获组5: 最小素材数
+
         r'(以上)?',                          # 捕获组6: 以上标记
+
         text, re.MULTILINE
+
     )
+
     if m:
+
         rank = int(m.group(3))
+
         min_count = int(m.group(5))
+
         max_count = None if m.group(6) else min_count
+
         req = MaterialRequirement(
+
             description=m.group(0).strip(),
+
             min_count=min_count,
+
             max_count=max_count,
+
             rank=rank,
+
             requires_same_level=True,
+
             monsters_only=True,
+
         )
+
         if m.group(1):
+
             req.attribute_restriction = m.group(1)
+
         if m.group(2):
+
             req.race_restriction = m.group(2)
+
         if m.group(4):
+
             req.archetype_restriction = m.group(4)
+
         if '通常' in m.group(0) and '通常怪兽' in m.group(0):
+
             req.extra_constraints = '必须是通常怪兽'
+
         return req
+
+
 
     # ---- 2. 链接素材行（优先级次高：包含「怪兽N只」模式，需在融合/同调前检测） ----
-    # 格式: [种族][·属性][「字段」][排除][召唤方式][卡名不同][效果]怪兽N只[以上]
+
+    # 格式: [种族][·属性][「字段」][排除][召唤方式][「第二字段」][卡名不同][怪兽类型][效果]怪兽N只[以上]
+
     # 注意：排除/召唤前缀不可含「＋」字符（含「＋」的文本属于融合或同调素材）
+
     # P28扩展：支持·分隔的种族+属性复合（如"龙族·暗属性怪兽3只"）
+
+    # P28扩展：支持怪兽卡类型前缀（如"电子界族连接怪兽1只"）和第二字段前缀（如"连接怪兽以外的「英雄」怪兽1只"）
+
     m = re.match(
-        r'^(?:([\u4e00-\u9fff]+)族)?'         # 捕获组1: 种族前缀
-        r'(?:·?([\u4e00-\u9fff]+)属性)?'        # 捕获组2: 属性前缀（可选·分隔）
-        r'(?:「([^」]+)」)?'                     # 捕获组3: 字段前缀
-        r'(?:([^「\n\uff0b]{1,20})以外的)?'  # 捕获组4: 排除前缀（排除「＋」以防误匹配同调'调整以外'）
-        r'(?:([^「\n\uff0b]{1,20})召唤的)?' # 捕获组5: 召唤方式前缀
+
+        r'^(?:([一-鿿]+)族)?'         # 捕获组1: 种族前缀
+
+        r'(?:·?([一-鿿]+)属性)?'        # 捕获组2: 属性前缀（可选·分隔）
+
+        r'(?:「([^」]+)」)?'                     # 捕获组3: 第一字段前缀（排除前）
+
+        r'(?:([^「\n＋]{1,20})以外的)?'  # 捕获组4: 排除前缀（排除「＋」以防误匹配同调'调整以外'）
+
+        r'(?:([^「\n＋]{1,20})召唤的)?' # 捕获组5: 召唤方式前缀
+
+        r'(?:「([^」]+)」)?'                     # 捕获组6: 第二字段前缀（排除后，如"以外的「英雄」"）
+
         r'(?:卡名不同的)?'                       # 卡名不同
+
+        r'(?:连接|灵摆|融合|同调|超量|仪式)?'    # 怪兽卡类型前缀（匹配仅，不捕获）
+
         r'(?:效果)?'                             # 效果怪兽
-        r'怪兽(\d+)只'                          # 捕获组6: 素材数
-        r'(以上)?',                              # 捕获组7: 以上标记
+
+        r'怪兽(\d+)只'                          # 捕获组7: 素材数
+
+        r'(以上)?',                              # 捕获组8: 以上标记
+
         text, re.MULTILINE
+
     )
+
     if m:
-        min_count = int(m.group(6))
-        max_count = None if m.group(7) else min_count
+
+        min_count = int(m.group(7))
+
+        max_count = None if m.group(8) else min_count
+
         req = MaterialRequirement(
+
             description=m.group(0).strip(),
+
             min_count=min_count,
+
             max_count=max_count,
+
             monsters_only=True,
+
         )
+
         if m.group(1):
+
             req.race_restriction = m.group(1)
+
         if m.group(2):
+
             req.attribute_restriction = m.group(2)
+
         if m.group(3):
+
             req.archetype_restriction = m.group(3)
+
         if m.group(4):
+
             exclusion = m.group(4).strip()
+
             req.extra_constraints = f'不能使用{exclusion}'
+
         if m.group(5):
+
             summon_method = m.group(5).strip()
+
             existing = req.extra_constraints
+
             req.extra_constraints = (existing + '；' if existing else '') + f'必须是{summon_method}召唤的怪兽'
+
+        # P28扩展：第二字段前缀（排除后的字段，覆盖第一字段）
+
+        if m.group(6):
+
+            req.archetype_restriction = m.group(6)
+
         if '卡名不同的' in m.group(0):
+
             req.relational_constraints.append('DIFFERENT_NAME')
+
         if '效果' in m.group(0) and '效果怪兽' in m.group(0):
+
             existing = req.extra_constraints
+
             req.extra_constraints = (existing + '；' if existing else '') + '必须是效果怪兽（不能是通常怪兽/TOKEN）'
+
+        # P28扩展：怪兽卡类型前缀检测（连接/灵摆/融合/同调/超量/仪式）
+
+        _MONSTER_CARD_TYPE_MAP = {
+
+            '连接': 'LINK', '灵摆': 'PENDULUM', '融合': 'FUSION',
+
+            '同调': 'SYNCHRO', '超量': 'XYZ', '仪式': 'RITUAL',
+
+        }
+
+        for kw, mt in _MONSTER_CARD_TYPE_MAP.items():
+
+            if kw in m.group(0):
+
+                req.required_monster_card_type = mt
+
+                break
+
         return req
+
+
 
     # ---- 2b. 链接素材行·种族OR种族（独立检测，因标准regex不匹配"族·族"模式） ----
+
     # 格式: 种族族·种族族怪兽N只[以上]（如"昆虫族·植物族怪兽2只"）
+
     m = re.match(
+
         r'^(?:([\u4e00-\u9fff]+)族)'            # 捕获组1: 第一种族
+
         r'·([\u4e00-\u9fff]+)族'                  # 捕获组2: 第二种族（OR语义）
+
         r'怪兽(\d+)只'                            # 捕获组3: 素材数
+
         r'(以上)?',                                # 捕获组4: 以上标记
+
         text, re.MULTILINE
+
     )
+
     if m:
+
         min_count = int(m.group(3))
+
         max_count = None if m.group(4) else min_count
+
         req = MaterialRequirement(
+
             description=m.group(0).strip(),
+
             min_count=min_count,
+
             max_count=max_count,
+
             monsters_only=True,
+
             race_alternatives=[m.group(1), m.group(2)],
+
         )
+
         return req
+
+
 
     # ---- 2c. 链接素材行·"包含...的怪兽"格式（独立检测） ----
+
     # 格式: 包含[条件]的怪兽N只[以上]（如"包含「字段」怪兽的怪兽2只"）
+
     m = re.match(
+
         r'^包含(.+?)的怪兽(\d+)只'
+
         r'(以上)?',
+
         text, re.MULTILINE
+
     )
+
     if m:
+
         min_count = int(m.group(2))
+
         max_count = None if m.group(3) else min_count
+
         req = MaterialRequirement(
+
             description=m.group(0).strip(),
+
             min_count=min_count,
+
             max_count=max_count,
+
             monsters_only=True,
+
             at_least_one_must_match=m.group(1).strip(),
+
         )
+
         return req
+
+
 
     # ---- 3. 同调素材行 ----
+
     # 格式: [种族][属性][「字段」][怪兽类型]调整＋...
+
     m = re.match(
+
         r'^(?:([\u4e00-\u9fff]+)族)?'         # 捕获组1: 种族前缀
+
         r'(?:([\u4e00-\u9fff]+)属性)?'        # 捕获组2: 属性前缀
+
         r'(?:「([^」]+)」)?'                     # 捕获组3: 字段前缀
+
         r'(?:([\u4e00-\u9fff]+)怪兽)?'         # 捕获组4: 怪兽类型前缀
+
         r'调整[＋+](.+)',                        # 捕获组5: 调整以外的部分
+
         text, re.MULTILINE
+
     )
+
     if m:
+
         req = MaterialRequirement(
+
             description=m.group(0).strip(),
+
             min_count=2,  # 至少1调整+1非调整
+
             requires_tuner=True,
+
             requires_non_tuner=True,
+
             monsters_only=True,
+
         )
+
         if m.group(1):
+
             req.race_restriction = m.group(1)
+
         if m.group(2):
+
             req.attribute_restriction = m.group(2)
+
         if m.group(3):
+
             req.archetype_restriction = m.group(3)
+
         if m.group(4):
+
             monster_type_str = m.group(4)
+
             type_map = {
+
                 '同调': 'SYNCHRO', '融合': 'FUSION', '超量': 'XYZ',
+
                 '链接': 'LINK', '灵摆': 'PENDULUM', '仪式': 'RITUAL',
+
             }
+
             for kw, enum_val in type_map.items():
+
                 if kw in monster_type_str:
+
                     req.required_monster_card_type = enum_val
+
                     break
+
         # 解析调整以外部分（捕获组5）
+
         after = m.group(5)
+
         # 提取素材数
+
         count_m = re.search(r'(\d+)只(以上)?', after)
+
         if count_m:
+
             non_tuner_count = int(count_m.group(1))
+
             req.min_count = 1 + non_tuner_count
+
             req.max_count = None if count_m.group(2) else req.min_count
+
         # 提取字段约束
+
         arch_m = re.search(r'「([^」]+)」', after)
+
         if arch_m and not req.archetype_restriction:
+
             req.archetype_restriction = arch_m.group(1)
+
         # 提取怪兽类型约束
+
         for kw, enum_val in [('同调怪兽', 'SYNCHRO'), ('融合怪兽', 'FUSION'),
+
                               ('超量怪兽', 'XYZ'), ('链接怪兽', 'LINK'),
+
                               ('灵摆怪兽', 'PENDULUM'), ('仪式怪兽', 'RITUAL')]:
+
             if kw in after and not req.required_monster_card_type:
+
                 req.required_monster_card_type = enum_val
+
                 break
+
         # P28: "包含调整的怪兽" → at_least_one_must_match
+
         if '包含调整的怪兽' in after or '包含调整' in after:
+
             req.at_least_one_must_match = 'ABILITY("TUNER")'
+
         # 提取种族/属性
+
         race_m = re.search(r'([\u4e00-\u9fff]+)族', after)
+
         if race_m and not req.race_restriction:
+
             req.race_restriction = race_m.group(1)
+
         attr_m = re.search(r'([\u4e00-\u9fff]+)属性', after)
+
         if attr_m and not req.attribute_restriction:
+
             req.attribute_restriction = attr_m.group(1)
+
         return req
+
+
 
     # ---- 4. 融合素材行（模式A优先：「XX」怪兽＋...） ----
+
     m = re.match(
+
         r'^「([^」]+)」怪兽[＋+×](.+)',
+
         text, re.MULTILINE
+
     )
+
     if m:
+
         req = MaterialRequirement(
+
             description=m.group(0).strip(),
+
             min_count=2,
+
             monsters_only=True,
+
         )
+
         req.archetype_restriction = m.group(1)
+
         # # 第二段约束提取
+
         _extract_fusion_material2(req, m.group(2))
+
         # # 计算各素材段specificity（供ISD按§4.1.2 fusion公式使用）
+
         seg1_spec = 0.30  # 字段约束
+
         seg2_spec = _compute_segment_specificity(req, exclude_archetype=True)
+
         req.material_specificities = [seg1_spec, seg2_spec]
+
         return req
+
+
 
     # ---- 5. 融合素材行（模式B：种族/属性/通常怪兽[×N] 无加号） ----
+
     # 格式: 「XX」怪兽×N 或 种族族(·属性)怪兽×N 或 通常怪兽×N（单一素材带数量）
+
     m = re.match(
+
         r'^(?:([\u4e00-\u9fff]+)族(?:·([\u4e00-\u9fff]+)属性)?(?:怪兽)?'
+
         r'|通常怪兽|效果怪兽)'
+
         r'[×x](\d+)',
+
         text, re.MULTILINE
+
     )
+
     if m:
+
         req = MaterialRequirement(
+
             description=m.group(0).strip(),
+
             min_count=int(m.group(3)),
+
             monsters_only=True,
+
         )
+
         if m.group(1):
+
             req.race_restriction = m.group(1)
+
         if m.group(2):
+
             req.attribute_restriction = m.group(2)
+
         if '通常怪兽' in m.group(0):
+
             req.extra_constraints = '必须是通常怪兽'
+
         # 单一素材段
+
         req.material_specificities = [req.material_specificity]
+
         return req
 
+
+
     # ---- 6. 融合素材行（模式C：种族/属性/通常怪兽＋... 有加号，两素材） ----
+
     m = re.match(
+
         r'^(?:([\u4e00-\u9fff]+)族(?:·([\u4e00-\u9fff]+)属性)?(?:怪兽)?'
+
         r'|通常怪兽|效果怪兽)'
+
         r'[＋+](.+)',
+
         text, re.MULTILINE
+
     )
+
     if m:
+
         req = MaterialRequirement(
+
             description=m.group(0).strip(),
+
             min_count=2,
+
             monsters_only=True,
+
         )
+
         if m.group(1):
+
             req.race_restriction = m.group(1)
+
         if m.group(2):
+
             req.attribute_restriction = m.group(2)
+
         if '通常怪兽' in m.group(0):
+
             req.extra_constraints = '必须是通常怪兽'
+
         # 计算seg1 specificity（基于第一段设置过的约束字段）
+
         seg1_spec = _compute_segment_specificity(req, exclude_archetype=False)
+
         _extract_fusion_material2(req, m.group(3))
+
         # 计算seg2 specificity（第二段添加的约束）
+
         seg2_spec = _compute_segment_specificity(req, exclude_archetype=bool(req.archetype_restriction))
+
         req.material_specificities = [seg1_spec, seg2_spec]
+
         return req
+
+
 
     return None
 
 
+
+
+
 def _extract_fusion_material2(req: MaterialRequirement, after: str):
+
     """提取融合素材第二段约束（等级/属性/种族等）。
+
     注意：仅在第一段未设置对应约束时填充，避免覆盖第一段的约束。
+
     """
+
     # 等级约束
+
     level_m = re.search(r'(\d+)星(以上|以下)?(的)?', after)
+
     if level_m:
+
         level_val = int(level_m.group(1))
+
         suffix = ''
+
         if level_m.group(2) == '以上':
+
             suffix = '以上'
+
         elif level_m.group(2) == '以下':
+
             suffix = '以下'
+
         req.extra_constraints = (req.extra_constraints + '；' if req.extra_constraints else '') + f'等级{level_val}{suffix}'
+
     # 属性约束（仅第一段未设置时填充）
+
     attr_m = re.search(r'(暗|光|地|水|炎|风|神)属性', after)
+
     if attr_m and not req.attribute_restriction:
+
         req.attribute_restriction = attr_m.group(1)
+
     # 种族约束（仅第一段未设置时填充；若已设则追加到extra_constraints）
+
     race_m = re.search(r'([\u4e00-\u9fff]+)族', after)
+
     if race_m:
+
         if not req.race_restriction:
+
             req.race_restriction = race_m.group(1)
+
         else:
+
             # 两素材不同种族→extra记录
+
             req.extra_constraints = (req.extra_constraints + '；' if req.extra_constraints else '') + f'种族={race_m.group(1)}族'
+
     # 素材数（×N）
+
     count_m = re.search(r'[×x](\d+)', after)
+
     if count_m:
+
         req.min_count = int(count_m.group(1))
+
     # 字段约束（仅第一段未设置时填充）
+
     arch_m = re.search(r'「([^」]+)」', after)
+
     if arch_m and not req.archetype_restriction:
+
         req.archetype_restriction = arch_m.group(1)
 
 
+
+
+
 def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bool = False) -> float:
+
     """计算单一素材段specificity（用于融合材料逐段计算）。
+
     
+
     §4.1.2: 字段约束=0.30，等级范围约束=0.85，属性约束=0.80，种族约束=0.80。
+
     不检查min_count>2（素材数约束在段级聚合时处理）。
+
     若exclude_archetype=True，跳过archetype_restriction（已在另一段计入）。
+
     """
+
     specs = []
+
     if not exclude_archetype and req.archetype_restriction:
+
         specs.append(0.30)
+
     if req.attribute_restriction:
+
         specs.append(0.80)
+
     if req.race_restriction:
+
         specs.append(0.80)
+
     if req.required_monster_card_type:
+
         specs.append(0.50)
+
     # 从extra_constraints中检测等级约束
+
     if '星' in req.extra_constraints:
+
         specs.append(0.85)
+
     if not specs:
+
         return 1.0
+
     base = min(specs)
+
     if len(specs) > 1:
+
         base *= 0.85 ** (len(specs) - 1)
+
     return base
 
 
+
+
+
 def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
+
     """解析单个效果文本为Effect对象（委派到子模块）"""
+
     if not text.strip():
+
         return None
 
+
+
     # 规则声明
+
     rule = detect_rule_declaration(text, card)
+
     if rule:
+
         rule.id = eid
+
         return rule
+
     # §2.4.1.9: NAME_TREATED_AS_ARCHETYPE 非效果，不生成 Effect
+
     if re.search(r'(?:在)?规则上也当作「[^」]+」卡使用', text):
+
         return None
+
+
 
     eff = Effect(id=eid, effect_text=text)
 
+
+
     # 分段条件/效果文本
+
     parse_effect_parts(eff, text)
 
+
+
     # P47: AlternativeTrigger 优先级高于 ON_FLIP 和 ON_* (§2.4.3)
+
     alt = build_alternative_trigger(text, card)
+
     if alt:
+
         eff.alternative_trigger = alt
+
         eff.trigger_condition = T.ON_ANY  # AlternativeTrigger 覆盖具体触发条件
+
     else:
+
         # 触发条件 — 使用原始文本（含"才能发动"等分割关键词）
+
         eff.trigger_condition = detect_trigger(text, card)
 
+
+
     if eff.trigger_condition in (T.RITUAL_CONDITION, T.SUMMON_RULE, T.NAME_TREATED_AS_ARCHETYPE, T.NAME_TREATED_AS_SPECIFIC_CARD):
+
         return eff
 
+
+
     # §2.4.1.7: IGNITION边界——cost含"手卡"来源 且 无显式位置声明
+
     # 例: "把手卡·场上的这张卡送去墓地才能发动"→IGNITION+isd_modifier
+
     if eff.trigger_condition == T.IGNITION:
+
         has_hand_cost = bool(re.search(r'把手卡[^，。]*?(?:送去墓地|解放|除外|丢弃|回到|返回)', text))
+
         has_explicit_position = bool(re.search(r'(?:这张卡|此卡)(?:在手卡|在墓地|在除外|在灵摆)', text))
+
         if has_hand_cost and not has_explicit_position:
+
             eff.isd_modifier = "can_activate_from_hand"
 
+
+
     # 效果属性
+
     eff.spell_speed = spell_speed(eff, card, text)
+
     eff.timing_word = timing_word(text)
+
     eff.is_mandatory = is_mandatory(text, eff.trigger_condition)
+
     eff.is_quick_effect = is_quick_effect(text)
+
     eff.frequency_restriction = frequency(text, card)
+
     from model.card import FrequencyRestriction
+
     if eff.frequency_restriction in (
+
         FrequencyRestriction.ONE_TIME_USE,
+
     ):
+
         eff.is_one_time_use = True
+
     eff.targets_how = targeting(text)
+
     eff.trigger_constraint = trigger_constraint(text)
+
     eff.self_lock = extract_locks(text)
+
     # P28: USE_RESTRICTION 时效维度提取
+
     if eff.trigger_condition == T.USE_RESTRICTION:
+
         eff.restriction_duration = restriction_duration(text)
+
     eff.compound_trigger = build_compound_trigger(text, eff)
+
     eff.alternative_trigger = build_alternative_trigger(text, card)
+
     eff.atoms = extract_atoms(text, card)
+
     # P45-GAP-BULLET: Effect级targets_how下推到每个原子——子项级别取对象附着
+
     from model.card import TargetType
+
     for a in eff.atoms:
+
         if not hasattr(a, 'targets_how') or a.targets_how == TargetType.NOT_APPLICABLE:
+
             a.targets_how = eff.targets_how
+
     eff.costs = extract_costs(text)
+
     # P56-ARCH-2: TriggerSubject分类
+
     eff.trigger_subject = classify_trigger_subject(text)
 
+
+
     # P49-FIX-1: activation_source——效果发动源位置提取
+
     eff.activation_source = _extract_activation_source(text, eff)
 
+
+
     # P54-FIX-7: PASSIVE_META_GRANT自动检测——赋予他者属性的PASSIVE效果
+
     if eff.trigger_condition == TriggerCondition.PASSIVE_META_GRANT:
+
         meta_type, meta_scope, target_type = detect_passive_meta_grant(text)
+
         if meta_type is not None:
+
             # 为PASSIVE_META_GRANT效果构建MetaEffectGrant原子
+
             atom = AtomEffect(
+
                 type='META_EFFECT_GRANT',
+
                 base_value=_default_meta_base_value(meta_type),
+
                 meta_effect_type=meta_type,
+
                 meta_effect_scope=meta_scope,
+
                 meta_effect_target_type=target_type,
+
                 data_source_layer='L0_TEXT_EXTRACTABLE',
+
             )
+
             eff.atoms.append(atom)
 
+
+
     # P52-ARCH-3: 旧卡文本回退解析器
+
     legacy_applied = apply_legacy_fallback(eff, card, text)
+
     if legacy_applied:
+
         # 回退解析成功后，从清理后的effect_text重新提取原子效果
+
         # （原始text混有cost动词，可导致原子误提取或遗漏）
+
         eff.atoms = extract_atoms(eff.effect_text, card)
+
         # 同时重新提取scope（原子可能依赖新的effect_text）
+
         # atoms已通过extract_atoms内部的scope提取重新获得scope信息
 
+
+
     # P21-P22: "再"语义消歧——"用X为素材的场合，再"=素材条件附加（非时序依赖）
+
     if '再' in text:
+
         prefix = text.split('再')[0]
+
         if re.search(r'用.{0,30}为素材', prefix):
+
             eff.no_sequential_discount = True  # 素材条件附加→"再"不触发时序依赖折扣
+
         elif re.search(r'这个效果的发动时.{0,30}的场合', prefix):
+
             eff.no_sequential_discount = True  # 发动时状态条件附加→"再"不触发时序依赖折扣
 
+
+
     # P53-FIX-2: PASSIVE隐式出场条件——"这个方法特殊召唤的这张卡的XX变成N"
+
     from parser.atom_missing import _detect_passive_implicit_summon_condition
+
     from model.card import SummonOrigin
+
     if _detect_passive_implicit_summon_condition(text):
+
         eff.trigger_condition = T.PASSIVE
+
         eff.spell_speed = 0
+
         eff.is_mandatory = True
+
         eff.summon_origin_requirement = SummonOrigin.SPECIAL_SUMMONED_BY_OWN_RULE
 
+
+
     # P55-ARCH-4 规则11: ConditionalEffectAmplification提取
+
     _detect_conditional_amplification(eff, card, text)
 
+
+
     # §2.6 规则6: ConditionalEnhancement——"用X为素材的场合，再Y"
+
     # 将"再"之后的效果标记为素材条件增强
+
     m = re.search(r'用(.+?)为素材(?:作(?:融合|同调|链接|超量|仪式)召唤)?的场合[,，]再(.+)', text)
+
     if m:
+
         from model.card import ConditionalEffectAmplification
+
         if eff.conditional_amplification is None:
+
             eff.conditional_amplification = ConditionalEffectAmplification(
+
                 base_atoms=eff.atoms.copy(),
+
                 amplification_condition=m.group(1),
+
                 amplification_condition_type="MATERIAL_CONDITION",
+
                 amplified_atoms=[],
+
                 P_amplification_condition_met=0.30,
+
             )
 
+
+
     # §2.6 规则10: "那之后，可以"——后段可选，value×0.5
+
     m = re.search(r'那之后[,，]可以(.+)', text)
+
     if m:
+
         # 标记后段原子为可选
+
         for a in eff.atoms:
+
             if hasattr(a, 'is_mandatory'):
+
                 a.is_mandatory = False
+
                 a.base_value *= 0.5  # 可选性折扣
 
+
+
     # §2.6 规则12: OptionalAlternativeActivationCost
+
     m = re.search(r'(?:这张卡|此卡)也能.{0,30}(?:解放|送去墓地|除外)来发动', text)
+
     if m:
+
         if '解放' in m.group(0): extra_cost = 1.5
+
         elif '除外' in m.group(0): extra_cost = 1.5
+
         elif '送去墓地' in m.group(0): extra_cost = 1.0
+
         else: extra_cost = 1.0
+
         for a in eff.atoms:
+
             a.base_value -= extra_cost * 0.5
+
     # §2.6 规则13: ConditionalChoiceUpgrade
+
     m = re.search(r'(?:解放|送去墓地|除外).{0,20}来.{0,10}发动.{0,10}可以选(两方|双方|全部|(\d+)方)(?:适用|发动)', text)
+
     if m:
+
         for a in eff.atoms:
+
             a.base_value *= 1.15
 
+
+
     # PASSIVE zone限定
+
     if eff.trigger_condition == T.PASSIVE:
+
         if re.search(r'在怪兽(?:卡)?区域存在', text):
+
             from model.card import TriggerConstraint as TC, ScopeCondition as SC
+
             eff.trigger_constraint = TC(constraint_type="SELF_IN_MONSTER_ZONE")
+
             eff.passive_zone = "MONSTER_ZONE"
+
         if re.search(r'在(?:魔法·陷阱|魔陷)(?:卡)?区域存在', text):
+
             eff.passive_zone = "SPELL_TRAP_ZONE"
+
         # P26: triggered_passive——"一次性触发→持续生效"复合模式
+
         # FLIP→WHILE_ON_FIELD / ON_DESTROYED→ON_FIELD 等
+
         if re.search(r'(?:反转|被破坏|送去墓地|被除外).{0,30}(?:只要|限).{0,20}(?:存在|在场)', text):
+
             eff.triggered_passive = True
 
+
+
     # ON_OTHER_CARD_ACTIVATE sub_type推断
+
     if eff.trigger_condition == T.ON_OTHER_CARD_ACTIVATE:
+
         sub_type_ct = None
+
         if re.search(r'(?:怪兽的效果|怪兽效果)', text):
+
             sub_type_ct = "OPPONENT_MONSTER_EFFECT_ACTIVATION"
+
         elif re.search(r'魔法卡', text):
+
             sub_type_ct = "OPPONENT_SPELL_ACTIVATION"
+
         elif re.search(r'陷阱卡', text):
+
             sub_type_ct = "OPPONENT_TRAP_ACTIVATION"
+
         if sub_type_ct:
+
             from model.card import ScopeCondition as SC
+
             if eff.trigger_constraint is None:
+
                 from model.card import TriggerConstraint as TC
+
                 eff.trigger_constraint = TC(constraint_type=sub_type_ct)
+
             elif eff.trigger_constraint.constraint_type in ("FIELD_CONDITION", "FIELD_CONDITION_CARDTYPE_COUNT"):
+
                 eff.trigger_constraint.scope = SC(scope_type="TRIGGER_SUBTYPE", value=sub_type_ct)
 
+
+
     # §2.4.0.2: ON_TARGETED 子类型拆分
+
     if eff.trigger_condition == T.ON_TARGETED:
+
         if re.search(r'成为攻击[·.．]?效果的对象|成为攻击或效果的对象|被选择为攻击[·.．]?效果的对象', text):
+
             eff.on_targeted_sub_type = "BOTH"
+
         elif re.search(r'成为攻击的对象|被选择为攻击对象', text):
+
             eff.on_targeted_sub_type = "ATTACK_TARGET"
+
         elif re.search(r'成为效果的对象|被选择为效果的对象', text):
+
             eff.on_targeted_sub_type = "EFFECT_TARGET"
 
+
+
     if eff.trigger_condition == TriggerCondition.UNKNOWN and not eff.atoms and not eff.costs:
+
         return None
+
+
 
     return eff
 
 
+
+
+
 # ===== P49-FIX-1: activation_source提取 =====
 
+
+
 def _extract_activation_source(text: str, eff: Effect) -> ActivationSource:
+
     """从效果文本推断效果发动源位置
+
     P49-FIX-1: 10层优先级规则——从条件子句/trigger_condition推断区域
+
     """
+
     # 规则1: "这张卡在墓地存在的状态" → GY
+
     if re.search(r'这张卡在墓地存在的状态', text):
+
         return ActivationSource.GY
+
     # 规则2: "这张卡在除外状态" → BANISH
+
     if re.search(r'这张卡在除外状态', text):
+
         return ActivationSource.BANISH
+
     # 规则3: "这张卡在手卡存在" → HAND
+
     if re.search(r'这张卡在手卡存在', text):
+
         return ActivationSource.HAND
+
     # 规则4: trigger_condition → GY
+
     if eff.trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,):
+
         return ActivationSource.GY
+
     # 规则5: trigger_condition → BANISH
+
     if eff.trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,):
+
         return ActivationSource.BANISH
+
     # 规则6: trigger_condition → HAND
+
     if eff.trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND, TriggerCondition.IGNITION_FROM_HAND):
+
         return ActivationSource.HAND
+
     # 规则7: trigger_condition → PENDULUM_ZONE
+
     if eff.trigger_condition in (TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
+
                                   TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE):
+
         return ActivationSource.PENDULUM_ZONE
+
     # 规则8: 额外卡组召唤触发→EXTRA_DECK（从额外卡组出场后触发）
+
     if eff.trigger_condition in (TriggerCondition.ON_SYNCHRO_SUMMON, TriggerCondition.ON_FUSION_SUMMON,
+
                                   TriggerCondition.ON_XYZ_SUMMON, TriggerCondition.ON_LINK_SUMMON,
+
                                   TriggerCondition.ON_RITUAL_SUMMON):
+
         if '这张卡' in text:
+
             return ActivationSource.EXTRA_DECK
+
     # 规则9: "这张卡在怪兽区域存在" → FIELD
+
     if re.search(r'(?:这张卡|此卡)在怪兽区域存在', text):
+
         return ActivationSource.FIELD
+
     # 规则10: 默认回退 → FIELD
+
     return ActivationSource.FIELD
+
+
+
 
 
 # ===== 卡名级频率声明前导句提取（§2.6） =====
 
+
+
 def _extract_cardname_frequency(text: str, card: Card) -> str:
+
     """提取卡名级发动次数限制前导句，存入card.frequency_restriction_source。
+
     格式A（标牌）：「XX」在1回合只能发动1张 → 提取卡名
+
     格式B（自指）：这个卡名的卡在1回合只能发动1张 → 不提取（自指）
+
     返回剥离该声明后的文本。
+
     """
+
     # 格式A：标牌格式——「卡名」在1回合只能发动1张
+
     m = re.search(r'「([^」]+)」在1回合只能发动1张', text)
+
     if m:
+
         card.frequency_restriction_source = m.group(1)
+
         text = text.replace(m.group(0), '').strip()
+
         return text
+
     # 格式B：自指格式——这个卡名的卡在1回合只能发动1张 / 这张卡名的卡1回合只能发动1张
+
     # 注意：「在」位置差异：这个卡名的卡在1回合 vs 这张卡名的卡1回合
+
     if re.search(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张', text):
+
         card.frequency_restriction_source = card.name
+
         text = re.sub(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张', '', text).strip()
+
         return text
+
     return text
+
+
+
 
 
 # ===== 选择性HARD_OPT处理 =====
 
+
+
 def _extract_selective_hard_opt(text: str) -> dict[int, FrequencyRestriction]:
+
     """从卡片文本中提取编号选择性频率声明
+
     P54-FIX-5: 同时提取SHARED_OPT共享OPT声明
+
     """
+
     result = {}
+
     # P27: HARD_OPT_PER_EFFECT_SELECTIVE——单个/多个编号单向频率限制（如"②的效果1回合只能使用1次"或"①②的效果1回合只能使用1次"）
+
     # 若声明提及多个编号，所有提及编号均受HARD_OPT_PER_EFFECT_SELECTIVE限制
+
     m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合只能使用1次', text)
+
     if m:
+
         for ch in m.group(1):
+
             num = ord(ch) - ord('\u2460') + 1
+
             result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
+
     # P27: HARD_OPT_PER_EFFECT——支持带「的」和不带「的」两种变体
+
     m = re.search(r'这个卡名的([\u2460-\u2473]+)的?效果1回合各能使用1次', text)
+
     if m:
+
         for ch in m.group(1):
+
             num = ord(ch) - ord('\u2460') + 1
+
             result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT
+
     # P54-FIX-5: SHARED_OPT——"这个卡名的①②的效果1回合只能有1次使用其中任意1个"
+
     # 使用负数标记来区分SHARED_OPT，group_id由编号中的第一个字符确定
+
     m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合只能有1次使用其中任意1个', text)
+
     if m:
+
         # 所有编号效果共享同一OPT组，用-group_id表示SHARED_OPT
+
         shared_group = sum(ord(ch) for ch in m.group(0)[:10]) % 100 + 1  # 唯一group_id
+
         for ch in m.group(1):
+
             num = ord(ch) - ord('\u2460') + 1
+
             result[num] = FrequencyRestriction.SHARED_OPT
+
             result[-num] = shared_group  # 使用负数索引存储group_id
+
     return result
 
 
+
+
+
 def _apply_selective_hard_opt(effects: list[Effect], selective_map: dict[int, FrequencyRestriction]):
+
     """将选择性HARD_OPT应用到对应编号的效果
+
     P54-FIX-5: 同时设置shared_opt_group
+
     """
+
     if not selective_map:
+
         return
+
     # 提取SHARED_OPT分组（若存在）
+
     shared_group_id = None
+
     for k, v in selective_map.items():
+
         if k < 0:  # 负数键存储的是group_id
+
             shared_group_id = v
+
             break
+
     
+
     for eff in effects:
+
         if eff.id in selective_map:
+
             freq = selective_map[eff.id]
+
             if freq == FrequencyRestriction.SHARED_OPT:
+
                 eff.frequency_restriction = FrequencyRestriction.SHARED_OPT
+
                 if shared_group_id is not None:
+
                     eff.shared_opt_group = shared_group_id
+
             else:
+
                 eff.frequency_restriction = freq
+
+
+
 
 
 # ===== P55-ARCH-4 规则11: ConditionalEffectAmplification提取 =====
 
+
+
 def _detect_conditional_amplification(eff, card, text):
+
     """检测条件性效果增强（P55-ARCH-2子结构）
+
     P55-ARCH-4: 从原效果文本中拆分base效果和amplified效果，分别解析原子
+
     
+
     匹配模式:
+
     P1: "对方场上有[条件]存在的场合，那些怪兽[增强效果]"——效果总是可发动，条件满足时增强
+
     P2: "[base效果]。对方场上有[条件]的场合，那些怪兽[增强]"——两段式
+
     P3: "那些怪兽[base效果]。对方场上有[条件]的场合，那些怪兽[amplification]"
+
     """
+
     import re
+
     from model.card import ConditionalEffectAmplification
+
     from parser.atom_extractor import extract_atoms
+
     
+
     # 跳过●bullet和"再"前缀的ConditionalEnhancement
+
     if '●' in text or (eff.effect_text and '再' in eff.effect_text[:10]):
+
         return
+
     
+
     # 检测必要条件：存在照应词指代 + 存在条件子句
+
     has_anaphora = bool(re.search(r'(?:那些|该|那个|这些|这个).{0,5}(?:怪兽|卡)', text))
+
     has_cond = bool(re.search(r'(?:对方|自己|场上).{0,20}的场合', text))
+
     if not has_anaphora or not has_cond:
+
         return
+
     
+
     # 分割策略：找到第二个"的场合"（如果有的话），第一个之前是base，第一个之后第二个之前是condition，第二个之后是amplification
+
     # 更一般的策略：找到所有"的场合"，在最后一个"的场合"之后的"那些怪兽"之前的内容是amplification
+
     
+
     # 找所有"的场合"位置
+
     cond_positions = [m.end() for m in re.finditer(r'的场合', text)]
+
     
+
     # 找所有照应词位置
+
     anaphora_matches = list(re.finditer(r'(?:那些|该|那个).{0,5}(?:怪兽|卡)', text))
+
     
+
     if not cond_positions or not anaphora_matches:
+
         return
+
     
+
     # 策略：找到"的场合"后紧跟"那些怪兽"的模式
+
     # 这样的"的场合"是amplification的条件分界点
+
     amp_cond_end = None
+
     amp_anaphora_start = None
+
     for cond_pos in cond_positions:
+
         for ana_m in anaphora_matches:
+
             if ana_m.start() > cond_pos:
+
                 # 这个"的场合"之后紧接"那些怪兽"→amplification边界
+
                 between = text[cond_pos:ana_m.start()]
+
                 # 之间只允许逗号、空格等非实质内容
+
                 if re.match(r'^[，,、\s]*$', between):
+
                     amp_cond_end = cond_pos
+
                     amp_anaphora_start = ana_m.start()
+
                     break
+
         if amp_cond_end is not None:
+
             break
+
     
+
     if amp_cond_end is None:
+
         # 回退：找最后一个"的场合"，其后的"那些怪兽"是amplification
+
         for ana_m in reversed(anaphora_matches):
+
             for cond_pos in reversed(cond_positions):
+
                 if cond_pos < ana_m.start():
+
                     amp_cond_end = cond_pos
+
                     amp_anaphora_start = ana_m.start()
+
                     break
+
             if amp_cond_end is not None:
+
                 break
+
     
+
     if amp_cond_end is None:
+
         return
+
     
+
     # 提取amplification_condition：在"的场合"之前的条件描述
+
     # 向前查找完整的条件子句
+
     cond_text = text[max(0, amp_cond_end - 60):amp_cond_end]
+
     cond_match = re.search(r'(对方场上有.+?|自己场上有.+?|场上.+?|墓地.+?)的场合$', 
+
                            text[:amp_cond_end] if len(text) >= amp_cond_end else '')
+
     if cond_match:
+
         amp_condition = cond_match.group(1).strip()
+
     else:
+
         # 简单回退："的场合"之前20字符
+
         amp_condition = text[max(0, amp_cond_end - 30):amp_cond_end - 4].strip()
+
     
+
     # base部分：第一个"的场合"之前的内容（去掉amplification condition之前的内容）
+
     base_text = text[:amp_cond_end].strip()
+
     # 去掉结尾的条件子句（"的场合"之前的条件部分）
+
     base_text = re.sub(r'。?(?:对方|自己|场上).{0,40}的场合$', '', base_text).strip()
+
     # 若base_text以句号结尾，去掉
+
     base_text = re.sub(r'[。．.]\s*$', '', base_text)
+
     
+
     # amplification部分：
+
     amp_text = text[amp_anaphora_start:].strip()
+
     if amp_text:
+
         # 去掉照应词前缀（"那些怪兽"）
+
         amp_text = re.sub(r'^(?:那些|该|那个|这些|这个).{0,5}(?:怪兽|卡)\s*', '', amp_text).strip()
+
         # 去掉结尾句号
+
         amp_text = re.sub(r'[。．.]\s*$', '', amp_text)
+
     
+
     if not amp_text or not base_text:
+
         return
+
     
+
     # 从amplified文本中解析增强原子
+
     try:
+
         amplified_atoms = extract_atoms(amp_text, card)
+
     except Exception:
+
         amplified_atoms = []
+
     
+
     # 计算条件满足概率
+
     P_amplification = 0.50
+
     if re.search(r'连接状态', amp_condition):
+
         P_amplification = 0.55
+
     if re.search(r'对方场上', amp_condition):
+
         P_amplification *= 0.85
+
     if re.search(r'自己场上', amp_condition):
+
         P_amplification *= 1.10
+
     
+
     eff.conditional_amplification = ConditionalEffectAmplification(
+
         base_atoms=eff.atoms.copy(),
+
         amplification_condition=amp_condition,
+
         amplification_condition_type="FIELD_CONDITION",
+
         amplified_atoms=amplified_atoms,
+
         P_amplification_condition_met=max(0.1, min(0.9, P_amplification)),
+
     )
+
     eff.amplification_original_text = amp_text
+
+
+
 
 
 # ===== P54-FIX-7: meta-effect base_value默认值 =====
 
+
+
 def _default_meta_base_value(meta_type: MetaEffectType) -> float:
+
     """返回元效果类型的默认base_value
+
     
+
     §2.3.2.1规范：
+
     - META_SPELL_SPEED_UPGRADE: 3.0~5.0
+
     - META_SPELL_SPEED_DOWNGRADE: 2.0~3.0
+
     - META_PROTECTION_GRANT: 1.5~3.5
+
     - META_ATK_DEF_AURA: 0.5~2.0
+
     - META_ACTIVATION_TIMING_EXPAND: 2.0~4.0
+
     - META_COUNTER_PROTECTION: 1.8~3.5
+
     - META_NEGATION_IMMUNITY_GRANT: 2.0~3.0
+
     """
+
     defaults = {
+
         MetaEffectType.META_SPELL_SPEED_UPGRADE: 3.5,
+
         MetaEffectType.META_SPELL_SPEED_DOWNGRADE: 2.5,
+
         MetaEffectType.META_PROTECTION_GRANT: 2.5,
+
         MetaEffectType.META_ATK_DEF_AURA: 1.0,
+
         MetaEffectType.META_ACTIVATION_TIMING_EXPAND: 2.5,
+
         MetaEffectType.META_COUNTER_PROTECTION: 2.5,
+
         MetaEffectType.META_NEGATION_IMMUNITY_GRANT: 2.5,
+
     }
+
     return defaults.get(meta_type, 2.5)
+
