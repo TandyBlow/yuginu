@@ -265,8 +265,25 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
                     is_designed_floater = True
                     break
 
-    # 1. ATK脆弱性
-    if card.card_type == CardType.MONSTER and card.atk is not None:
+    # P52-FIX-4: IGNITION效果"出场即用"VUL豁免——提前检测
+    # 怪兽被召唤后可立即发动效果兑现全部价值，对手即使战破它也无法阻止
+    # gy_vul仅墓地脆弱性(通用0.65×2.0≈1.3的基础威胁)
+    # 场上stat_vul_penalty=0，floodgate_flip_vul_penalty=0
+    # 对手去除威胁值×0.20（仅反制"召唤被无效"可影响IGNITION效果）
+    is_ignition_only = all(
+        e.trigger_condition in (
+            TriggerCondition.IGNITION, TriggerCondition.IGNITION_FROM_HAND,
+            TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
+        )
+        for e in card.effects if e.trigger_condition != TriggerCondition.UNKNOWN
+    ) and len(card.effects) > 0
+
+    # 1. ATK脆弱性 —— IGNITION豁免：跳过（效果已经兑现，对手战破无法阻止）
+    if card.card_type == CardType.MONSTER and card.atk is not None and not is_ignition_only:
         atk = card.atk
         if atk >= 3000: score += 2.5
         elif atk >= 2500: score += 1.8
@@ -283,13 +300,14 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         opp_bigger = sum(1 for c in opp if c.atk and card.atk and c.atk > card.atk)
         score -= opp_bigger * 0.25
 
-    # 2. LINK不能守备 (floater豁免)
-    if card.monster_type == MonsterType.LINK and not is_designed_floater:
+    # 2. LINK不能守备 (floater豁免) —— IGNITION豁免：跳过
+    if card.monster_type == MonsterType.LINK and not is_designed_floater and not is_ignition_only:
         score -= 1.0
 
-    # 3. DEF安全度
-    if card.def_value and card.def_value >= 2500: score += 1.2
-    elif card.def_value and card.def_value >= 2000: score += 0.7
+    # 3. DEF安全度 —— IGNITION豁免：跳过（DEF不影响已兑现效果）
+    if not is_ignition_only:
+        if card.def_value and card.def_value >= 2500: score += 1.2
+        elif card.def_value and card.def_value >= 2000: score += 0.7
 
     # 4. 抗性
     for e in card.effects:
@@ -318,12 +336,13 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         score += 0.3  # 无自肃 = 更灵活，对手更难预测
 
     # 8. P39-1: VUL最优表示形式策略
-    # 高DEF卡可守备表示规避战斗破坏
-    if card.def_value and card.def_value >= 2000 and card.atk and card.atk < 2000:
-        score += 0.5  # 守备表示策略价值
+    # 高DEF卡可守备表示规避战斗破坏（IGNITION豁免：已兑现效果，不需要）
+    if not is_ignition_only:
+        if card.def_value and card.def_value >= 2000 and card.atk and card.atk < 2000:
+            score += 0.5  # 守备表示策略价值
 
-    # 9. P37: DEFENSIVE_BURDEN — 高ATK带来的防御负担
-    if card.atk and card.atk >= 3000:
+    # 9. P37: DEFENSIVE_BURDEN — 高ATK带来的防御负担（IGNITION豁免：效果已兑现）
+    if not is_ignition_only and card.atk and card.atk >= 3000:
         score -= 0.3  # 高ATK = 高价值目标，对手优先去除
 
     # 10. P41-6: 自发离场脆弱性
@@ -345,32 +364,14 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
     if is_designed_floater:
         score += 1.0  # 浮游设计命意修正：脆弱=价值前提，非纯负面
 
-    # P52-FIX-4: IGNITION效果"出场即用"VUL豁免
-    # 怪兽被召唤后可立即发动效果兑现全部价值，对手即使战破它也无法阻止
-    # gy_vul仅墓地脆弱性(通用0.65×2.0≈1.3的基础威胁)
-    # 场上stat_vul_penalty=0，floodgate_flip_vul_penalty=0
-    # 对手去除威胁值×0.20（仅反制"召唤被无效"可影响IGNITION效果）
-    is_ignition_only = all(
-        e.trigger_condition in (
-            TriggerCondition.IGNITION, TriggerCondition.IGNITION_FROM_HAND,
-            TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
-            TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
-            TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
-            TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
-            TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
-        )
-        for e in card.effects if e.trigger_condition != TriggerCondition.UNKNOWN
-    ) and len(card.effects) > 0
+    # P52-FIX-4: IGNITION效果"出场即用"VUL豁免（续）——去除威胁修正
+    # ATK/场地区域惩罚已在前面跳过，此处仅处理去除密度修正
+    # 仅反制"召唤被无效"可影响IGNITION效果→威胁×0.20
     if is_ignition_only:
-        # 场上生存性维度惩罚归零——IGNITION效果兑现不依赖存活
-        # 对手去除威胁×0.20：仅"召唤被无效"可影响
-        # 对手去除密度惩罚大幅降低
         if profile["removals"] > 15:
             score -= 0.3  # 仅0.20×1.5=0.3（大幅降低）
         elif profile["removals"] > 8:
             score -= 0.1  # 仅0.20×0.5=0.1
-        # 战场脆弱性归零——移除ATK相关惩罚
-        score += 0.8  # 恢复ATK部分的惩罚
     else:
         # 正常：对手去除密度修正
         if profile["removals"] > 15: score -= 1.5

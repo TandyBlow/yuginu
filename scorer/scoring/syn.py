@@ -435,12 +435,82 @@ def _calc_trait_synergy(card, deck):
     return min(score, 4.0)
 
 
+# ===== P52-ARCH-1: synergy_rebate填充 =====
+
+def _populate_cost_synergy_rebate(card, deck):
+    """P52-ARCH-1: 为每个CostAtom填充synergy_rebate
+    
+    synergy_rebate ∈ [0, 0.40] 反映"cost动作可触发D中其他卡的TI价值"
+    计算逻辑：
+      1. 检查cost.triggers_ti_events中每个事件的触发类型
+      2. 统计D中有多少卡的ON_*触发条件与此匹配
+      3. 综合匹配密度和scope特异性计算synergy_rebate
+    """
+    if not deck:
+        return
+    
+    # cost→TI触发类型映射
+    cost_event_to_tc = {
+        "TRIBUTE": "ON_TRIBUTED",
+        "SEND_TO_GY": "ON_SENT_TO_GY",
+        "DESTROY": "ON_DESTROYED",
+        "BANISH": "ON_BANISHED",
+        "DISCARD": "ON_DISCARD",
+        "DETACH_XYZ_MATERIAL": "ON_DETACHED_AS_XYZ_MATERIAL",
+        "RETURN_TO_HAND": "ON_RETURNED_TO_HAND",
+        "RETURN_TO_DECK": "ON_RETURNED_TO_DECK",
+        "REMOVE_COUNTERS": "",  # 指示物移除通常不触发其他卡
+    }
+    
+    D_size = max(len(deck), 1)
+    
+    for eff in card.effects:
+        for cost in eff.costs:
+            # synergy_rebate已被cost_as_effect设置的高值覆盖时跳过
+            if cost.synergy_rebate > 0.0:
+                continue
+            
+            matched_count = 0
+            for event in cost.triggers_ti_events:
+                expected_tc = cost_event_to_tc.get(event.event_type, "")
+                if not expected_tc:
+                    continue
+                for other in deck:
+                    if other.name == card.name:
+                        continue
+                    for o_eff in other.effects:
+                        tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, "name") else ""
+                        if tc_name == expected_tc:
+                            # 检查scope匹配
+                            scope_match = True
+                            if event.target_scope:
+                                scope_match = any(
+                                    sc.scope_type == "CARD_TYPE" and sc.value in ("MONSTER", "CONTINUOUS_ST", "CONTINUOUS_SPELL", "CONTINUOUS_TRAP", "ANY")
+                                    for sc in event.target_scope
+                                ) or True  # 若scope过于宽泛也计入
+                            if scope_match:
+                                matched_count += 1
+                                break
+            
+            # 归一化synergy_rebate ∈ [0, 0.40]
+            # matched_count/D_size: 触发密度
+            # 0.40为最大rebate（即成本参与触发其他卡的最大折扣）
+            density = min(matched_count / max(D_size, 1), 0.5)
+            cost.synergy_rebate = min(density * 0.40 * 2.0, 0.40)  # ×2归一化
+
+
+# ===== P52-ARCH-2: cost→TI桥接层 =====
+
 def _calc_cost_synergy_bonus(card, deck):
     """P52-ARCH-2: cost→TI桥接层
     P54-FIX-2: 扩展为同时覆盖主动利用(active_utilization)——
     cost动作使卡移动到D中其他卡可主动操作的位置(如除外区→IGNITION target_in_banish)
+    
+    P52-ARCH-1: 同时填充CostAtom.synergy_rebate（成本可触发D中其他卡的TI价值）
     """
     bonus = 0.0
+    # P52-ARCH-1: 为每个cost原子计算并填充synergy_rebate
+    _populate_cost_synergy_rebate(card, deck)
     cost_trigger_map = {
         "COST_TRIBUTE": "ON_TRIBUTED", "COST_SEND_TO_GY": "ON_SENT_TO_GY",
         "COST_DISCARD": "ON_DISCARD", "COST_BANISH": "ON_BANISHED",

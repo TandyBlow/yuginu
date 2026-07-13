@@ -67,14 +67,9 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     m = re.search(r'给予(?:\D*?)(\d+)伤害', text)
     if m:
         damage = int(m.group(1))
-        # P52-FIX-2: LP_DAMAGE按damage_amount分段
-        scaled = 0.18  # default: <=500
-        if damage >= 5000: scaled = 1.2
-        elif damage >= 4000: scaled = 1.0
-        elif damage >= 2000: scaled = 0.80
-        elif damage >= 1000: scaled = 0.50
-        elif damage >= 500: scaled = 0.30
-        atoms.append(AtomEffect(type="LP_DAMAGE", base_value=scaled, quantity=damage))
+        # P52-FIX-2: LP_DAMAGE按damage_amount分段——分段缩放由icp.py统一处理
+        # 此处仅设置catalog基准值0.5 + 伤害量，避免与icp.py双重应用
+        atoms.append(AtomEffect(type="LP_DAMAGE", base_value=0.5, quantity=damage))
     if '回复' in text and '基本分' in text: atoms.append(AtomEffect(type="LP_RECOVER", base_value=0.3))
     if re.search(r'攻击力数值的伤害', text): atoms.append(AtomEffect(type="LP_DAMAGE_EQUAL_TO_ATK", base_value=1.0))
 
@@ -245,15 +240,11 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
         m = re.search(r'(\d+)', text)
         if m:
             damage = int(m.group(1))
-            scaled = 0.18
-            if damage >= 5000: scaled = 1.2
-            elif damage >= 4000: scaled = 1.0
-            elif damage >= 2000: scaled = 0.80
-            elif damage >= 1000: scaled = 0.50
-            elif damage >= 500: scaled = 0.30
-            atoms.append(AtomEffect(type='LP_DAMAGE', base_value=scaled, quantity=damage))
+            # P52-FIX-2: LP_DAMAGE按damage_amount分段——分段缩放由icp.py统一处理
+            # 此处仅设置catalog基准值0.5 + 伤害量，避免与icp.py双重应用
+            atoms.append(AtomEffect(type='LP_DAMAGE', base_value=0.5, quantity=damage))
         else:
-            atoms.append(AtomEffect(type='LP_DAMAGE', base_value=0.8))
+            atoms.append(AtomEffect(type='LP_DAMAGE', base_value=0.5))
     # LP_RECOVER双向语序
     if (re.search(r'回复.*?基本分', text) or re.search(r'基本分.*?回复', text)) and \
        not any(a.type == 'LP_RECOVER' for a in atoms):
