@@ -526,6 +526,10 @@ def _calc_cost_synergy_bonus(card, deck):
         # cost动词模式表补充
         "COST_SEND_SELF_TO_GY_FROM_HAND": "ON_SENT_TO_GY",
         "COST_RETURN_TO_DECK": "ON_RETURNED_TO_DECK",
+        # P52-FIX: 补充缺失的cost→TI触发映射
+        "COST_BANISH_FROM_DECK_NAMED": "ON_BANISHED",
+        "COST_RETURN_TO_HAND": "ON_RETURNED_TO_HAND",
+        "COST_BANISH_FROM_HAND": "ON_BANISHED",
     }
     # P54-FIX-2: cost→active_utilization映射——cost将卡移至某位置后D中其他卡可主动利用
     cost_active_location_map = {
@@ -534,7 +538,7 @@ def _calc_cost_synergy_bonus(card, deck):
         "COST_BANISH_SELF": ("BANISH", "BANISH"),
         "COST_SEND_SELF_TO_GY_FROM_HAND": ("GY", "GY"),
         "COST_SEND_TO_GY": ("GY", "GY"),
-        "COST_BANISH_FROM_HAND": ("BANISH", "HANISH"),
+        "COST_BANISH_FROM_HAND": ("BANISH", "BANISH"),
         "COST_BANISH_FROM_DECK_NAMED": ("BANISH", "BANISH"),
         "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": ("GY", "GY"),
     }
