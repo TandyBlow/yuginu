@@ -388,7 +388,7 @@ def _segment_text(card: Card, text: str) -> list[Effect]:
 
     for idx, seg in enumerate(segments):
 
-        choose = re.search(r'从以下(?:效果)?(?:选择|选)(\d+)个(?:发动|适用)', seg)
+        choose = re.search(r'从以下效果中?(?:选择|选)(\d+)个(?:发动|适用)', seg)
 
         has_bullets = bool(re.search(r'●', seg))
 

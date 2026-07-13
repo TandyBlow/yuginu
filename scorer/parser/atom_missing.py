@@ -173,7 +173,7 @@ def _extract_missing_atoms(atoms: list, text: str, card):
         atoms.append(AtomEffect(type='MATERIAL_ROLE_FLEX', base_value=1.3,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # 1回合1次，从以下效果选N个发动
-    if re.search(r'1回合1次.*从以下效果(?:选择|选)(\d+)个(?:发动|适用)', text):
+    if re.search(r'1回合1次.*从以下效果中?(?:选择|选)(\d+)个(?:发动|适用)', text):
         atoms.append(AtomEffect(type='CHOOSE_ONE', base_value=0.8,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # 这张卡也能通过...来发动

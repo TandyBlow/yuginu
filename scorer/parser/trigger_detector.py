@@ -613,7 +613,7 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     # P49-FIX-4: SUMMON_FREQ——召唤频率限制由Card.summon_frequency_restriction管理
     # （在card_db.py的Card加载阶段提取，非效果层面）
     # CHOOSE_ONE_PER_TURN——"1回合1次，从以下效果选择1个发动/适用"
-    if re.search(r'1回合1次.*从以下效果(?:选择|选)\d个(?:发动|适用)', text):
+    if re.search(r'1回合1次.*从以下效果中?(?:选择|选)\d个(?:发动|适用)', text):
         return FrequencyRestriction.CHOOSE_ONE_PER_TURN
     # SOFT_OPT_VARIANT——"1回合只能使用1次"（不含其他前缀的通用软限制）
     if re.search(r'1回合只能使用1次', text):
