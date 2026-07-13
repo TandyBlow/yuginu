@@ -213,7 +213,11 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
     # §2.4.1.3: AUTO_APPLY_ON_SUMMON 召唤时自动适用 → timing_word_multiplier=1.0
     if effect.trigger_condition == TriggerCondition.AUTO_APPLY_ON_SUMMON:
         tword_mult = 1.0
-    mandatory_mult = 1.1 if effect.is_mandatory else 1.0
+    # §2.6: is_mandatory——必发效果触发概率=1.0，不受timing_word惩罚
+    # 选发效果触发概率=0.9（默认玩家会在有利时发动），受timing_word惩罚
+    mandatory_mult = 1.0 if effect.is_mandatory else 0.9
+    if effect.is_mandatory:
+        tword_mult = 1.0  # 不受 timing_word 惩罚
 
     # P53-ARCH-9: SPECIALLY_SUMMONED_BY_OWN_RULE出场方式条件折扣×0.7
     # 通过自身SUMMON_RULE特殊召唤的怪兽，其PASSIVE/AUTO_APPLY效果受出场方式条件约束

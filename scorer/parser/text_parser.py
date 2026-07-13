@@ -433,6 +433,18 @@ def _segment_text(card: Card, text: str) -> list[Effect]:
                     r'If this card has "([^"]+)" as (?:Xyz )?material, it gains the following effect\. (.*)',
                     seg, re.DOTALL
                 )
+            if not ceg_match:
+                # 被动语态变体："持有「XX」作为超量素材的这张卡得到以下效果"
+                ceg_match = re.search(
+                    r'持有「([^」]+)」作为超量素材的这张卡得到以下效果[。．.](.*)',
+                    seg, re.DOTALL
+                )
+            if not ceg_match:
+                # 融合素材条件解锁变体："这张卡有「XX」在作为融合素材的场合"
+                ceg_match = re.search(
+                    r'这张卡有「([^」]+)」在作为融合素材的场合[，,](.*)',
+                    seg, re.DOTALL
+                )
             if ceg_match:
                 card_name = ceg_match.group(1).strip()
                 post_text = ceg_match.group(2).strip()

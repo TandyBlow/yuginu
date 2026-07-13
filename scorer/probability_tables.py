@@ -489,9 +489,42 @@ def estimate_P_material(material_condition: str, deck: list | None = None) -> fl
     
     P_material = D 中满足 material_condition 的怪兽密度
     无 D 信息时返回 0.30（默认保守估计）
+    支持指定卡名条件（「XX」），返回 0.50（D中有该卡）/ 0.65（有自身特召能力）/ 0.05（无该卡）
     """
     if not material_condition or not deck:
         return 0.30
+
+    # 指定卡名条件（「XX」）——来自ConditionalEffectGrant
+    import re as _re
+    card_name_match = _re.search(r'「([^」]+)」', material_condition)
+    if card_name_match:
+        target_name = card_name_match.group(1)
+        # 查找D中是否存在该卡名的卡
+        matching_cards = [c for c in deck if getattr(c, 'name', '') == target_name]
+        if not matching_cards:
+            return 0.05  # 极低概率（D中没有该指定素材卡）
+        # 检查该卡是否有自身特召能力
+        has_self_summon = False
+        for c in matching_cards:
+            for e in getattr(c, 'effects', []):
+                tc = getattr(e, 'trigger_condition', None)
+                if tc is not None:
+                    tc_name = tc.name if hasattr(tc, 'name') else str(tc)
+                    self_summon_types = {
+                        'IGNITION', 'IGNITION_FROM_HAND',
+                        'CONDITIONAL_IGNITION_FROM_HAND',
+                        'CONDITIONAL_IGNITION_FROM_GY',
+                        'CONDITIONAL_IGNITION_FROM_HAND_GY',
+                        'CONDITIONAL_IGNITION_FROM_BANISH',
+                        'CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE',
+                        'SELF_SPECIAL_SUMMONS_EXACT_NAME',
+                    }
+                    if tc_name in self_summon_types:
+                        has_self_summon = True
+                        break
+            if has_self_summon:
+                break
+        return 0.65 if has_self_summon else 0.50  # 自身特召能力降低了凑素材的门槛
 
     # 从 material_condition 提取约束，过滤 D 计算密度
     # 支持常见模式：属性条件/卡类型条件/种族条件，复杂约束返回默认值
