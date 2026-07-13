@@ -1,6 +1,31 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P50)**：以「罪 虹龙」全维度覆盖分析驱动的状态约束架构修复——
+> **最新更新 (P52)**：以「板块轰击者」全维度覆盖分析驱动的全面架构修复——
+> 
+> **🔴 架构级修复 (5项)**：
+> ①**成本二维修正模型（Cost 2D Model）**建立（§3.2.2·§3.4.4·P52-ARCH-1·~1000+卡）——成本不再仅用`type×quantity×fixed_penalty`一维建模。新增availability_factor（成本载体可得性，∈[0,1]，基于cost_text中scope约束的条件概率）和synergy_potential（成本动作可触发D中其他卡的TI价值，∈[0,0.40]）。cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)。CostAtom新增scope_constraints、availability_factor、synergy_rebate三个字段；新增cost_condition_rarity_penalty反映"需要场上恰好有特定类型卡"vs"手卡随时可支付"的本质差异
+> ②**成本事件→TI匹配桥接层（Cost-to-TI Bridge）**建立（§5.2·§5.7·P52-ARCH-2·~200+卡）——cost动作注册为CostEvent纳入SYN/TI匹配系统：`C.costs[i] → CostEvent(type, target_scope) → D中其他卡的ON_*触发条件匹配`。板块轰击者的cost（送永续魔陷去墓地）→产生SEND_TO_GY事件→触发D中真龙永续魔陷的ON_SENT_TO_GY遗言。新增cost_event_to_trigger_map映射表，cost_synergy_bonus从仅计算"D中卡想做C的cost行为"扩展为完整的cost→TI事件链。CostAtom新增triggers_ti_events: List[TriggerEvent]字段
+> ③**旧卡文本回退解析器（Legacy Text Fallback Parser）**建立（§2.6·P52-ARCH-3·~500+卡）——新增LegacyCostEffectParser在"才能发动"关键字缺失时，基于句号分隔+主语追踪+已知cost动词模式库（"送去墓地"、"解放"、"丢弃"、"除外"等）重建cost/effect边界。解析流程：主解析器（PSCT模式）→若cost_text为空且effect_text含已知cost动词→触发回退解析器→基于规则重建cost_text和effect_text。CostVerbPattern表收录12种常见cost动词及其默认cost类型映射
+> ④**"成本即价值"型卡片正交建模（Cost-as-Effect Paradigm）**建立（§3.4.4·P52-ARCH-4·~100+卡）——引入cost_as_effect_flag标记"价值通过cost动作（而非effect产出）实现"的卡片。板块轰击者：effect(LP_DAMAGE 0.15~0.25)≈0价值，真正价值= cost(送永续魔陷→触发墓地遗言)。标记后：(1)cost_atom的synergy_rebate=0.8~1.0(cost=主要战略产出)；(2)TI匹配时cost权重≥effect权重；(3)角色分类从默认R0(Generic)变更为R21(SacrificeOutlet)。检测规则：effect产出价值<0.5 且 cost动作可通过TI桥接触发≥2个D中卡
+> ⑤**文档←代码单向同步管线（Doc-Code Sync Pipeline）**建立（§2.0.1·P52-ARCH-5·全局）——定义框架文档中的枚举表（频率限制§2.5、触发条件§2.4、原子类型§3.2.1、cost类型§3.2.2、scope条件§3.1、角色类型§5.5）为Single Source of Truth。代码的Enum和dict通过文档解析器自动生成（非手动同步）。文档中每个枚举表新增code_gen_ident列（程序化标识符），正则提取列的每个模式映射到对应的code_gen_ident。sync_check.py自动比对文档枚举与代码Enum差异，输出缺失/冗余报告
+>
+> **🟡 建模级修复 (5项)**：
+> ⑥**COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY成本类型**（§3.2.2·P52-FIX-1·~80+卡）——新增成本原子覆盖"把自己场上表侧表示的永续魔法/永续陷阱卡送去墓地"。base_cost=-2.0（介于COST_DESTROY_OWN(-1.2，破坏自己怪兽)和COST_SEND_SELF_TO_GY(-2.5，送自身)之间，反映牺牲持续价值流的永续卡比单次怪兽损失更重）。cost经济模型 = card_acquisition_cost(-1.0手卡) + activation_cost(-0.3占魔陷区) + foregone_future_value(-1.0×期望持续回合数)。若cost目标含"表侧表示"限定→额外×1.15（里侧卡不可用，可选池进一步缩小）。若含"永续魔法或者永续陷阱"限定→额外×1.12（仅永续类型，非全部魔陷）
+> ⑦**LP_DAMAGE基准值按damage_amount缩放**（§3.2.1 P·P52-FIX-2·~300+卡）——LP_DAMAGE的base_value从固定0.5改为分段函数：damage≤500→0.18（500/8000=6.25%，微小影响），damage 500~1000→0.30，damage 1000~2000→0.50，damage 2000~4000→0.80，damage≥4000→1.0。修复LP_DAMAGE(500)=0.5系统性高估约177%的问题（0.5 vs 0.18）。考虑到板块轰击者最多2次×500=1000→取1000档位0.30。ATOM_BASE_VALUES表新增damage_amount_factor列
+> ⑧**成本目标scope约束纳入成本修正**（§3.2.2·P52-FIX-3·~200+卡）——CostAtom新增scope_constraints: List[ScopeCondition]字段，从cost_text中提取目标约束（如"表侧表示的永续魔法或者永续陷阱卡"→{CARD_TYPE: {CONTINUOUS_SPELL, CONTINUOUS_TRAP}, BATTLE_POSITION: FACEUP, CONTROL: OWN}）。cost_target_availability = product(各scope条件的候选池占比)。scope_constraints越窄→availability_factor越低→cost_condition_rarity_penalty越高
+> ⑨**IGNITION效果"出场即用"VUL豁免**（§6.3·P52-FIX-4·~500+卡）——增加显式守卫逻辑：当Card的所有效果trigger_condition∈{IGNITION, CONDITIONAL_IGNITION_FROM_*}且无CompoundTrigger（无需存活到特定阶段），VUL中不再应用"场上生存性"维度的惩罚——怪兽被召唤后可立即发动效果兑现全部价值，对手即使战破它也无法阻止。VUL = gy_vul（仅墓地脆弱性，通用0.65×2.0≈1.3的基础威胁）。场上stat_vul_penalty=0，floodgate_flip_vul_penalty=0，对手去除威胁值×0.20（仅反制"召唤被无效"可影响IGNITION效果）。此修正同时防止VUL通过CompoundTrigger的survival链路错误影响IGNITION效果
+> ⑩**EFF分母纳入成本可实现性折扣**（§7·P52-FIX-5·全局）——EFF公式扩展：raw_cost中新增conditional_cost_penalty项。conditional_cost_penalty = Σ(cost_effective × (1 - availability_factor))，反映"成本不是随时可支付"的经济代价。板块轰击者：cost(送永续魔陷)的availability_factor≈0.6（需要场上恰好有且愿意牺牲）→conditional_cost_penalty = -2.0 × (1-0.6) = -0.8。此项确保EFF正确反映"需前置条件的成本比无前置条件的成本更昂贵"
+>
+> **🟢 精细化修复 (5项)**：
+> ⑪**R21 SacrificeOutlet角色类型**（§5.5·P52-FIX-6·~30+卡）——新增角色"永续魔陷牺牲引擎"(Continuous S/T Sacrifice Engine)。定义：以牺牲己方特定卡片类型/位置的卡为cost，通过cost事件触发D中其他卡正面效果的引擎件。角色判定条件：(1)cost动作产生特定TI事件（SEND_TO_GY/DESTROY/TRIBUTE等）；(2)C自身effect产出价值<1.0；(3)D中存在≥2张卡可被cost事件触发。与R1 Starter（自身展开起点）、R20 GenericMaterialFodder（被动素材件）的关键区别：SacrificeOutlet是主动牺牲他者来触发体系内连锁的引擎，价值=触发链条的传导效率
+> ⑫**ACC条件维度纳入cost隐式前置条件**（§4.1·P52-FIX-7·~150+卡）——Conditions子维度新增cost_precondition_detection：扫描所有cost原子，提取其scope_constraints中"需场上存在特定卡"的隐式前提。若cost要求场上存在永续魔陷而D中永续魔陷密度<2→conditions折扣×0.70（条件难以满足）；密度2~5→×0.85；密度≥6→×0.95（几乎总是满足）。检测范围：COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY、COST_TRIBUTE（含scope）、COST_DESTROY_OWN（含scope）等所有要求场上目标的cost类型
+> ⑬**TWICE_PER_TURN频率乘数显式化**（§2.5·P52-FIX-8·~150+卡）——TWICE_PER_TURN在§2.5频率枚举表中补充frequency_multiplier=×1.7。推理：介于ONE_TIME_USE(×1.0，每copy仅1次)和NO_RESTRICTION(×2.0，无限制)之间。公式=(1.0+1.7)/(2)=1.35→取1.7（偏向SOFT_OPT的×1.5加上"每copy可使用2次"的+0.2溢价）。同时补充OPT_OPPONENT_TURN乘数×1.35、SOFT_OPT_PER_EFFECT乘数×1.5、OR_OUTPUT_ONE_PER_TURN乘数×1.3。所有频率枚举在表中显式标注其乘数值
+> ⑭**旧卡文本is_mandatory判定修正**（§2.6·P52-FIX-9·~500+卡）——在LegacyFallbackParser中，对无"可以"关键词的旧卡文本IGNITION效果，默认is_mandatory=False（可选发动）而非True。规则依据：OCG起动效果本质上是玩家选择是否发动的，旧卡文本使用陈述句（"给与对方500分伤害"）是措辞惯例而非必发约束。仅当触发条件为ON_*（被动触发）且无"可以"时默认is_mandatory=True。此修正消除旧卡~2%的mandatory_mult高估（×1.1→×1.0）
+> ⑮**CostAtom.scope_constraints字段**（§3.2.2·P52-FIX-10·~200+卡）——CostAtom数据结构新增scope_constraints: List[ScopeCondition]，用于存储cost动作的目标筛选条件。与Effect的atom scope（效果目标范围）平行但语义不同：(1)atom scope影响"效果能给谁用"→影响quality_multiplier；(2)cost scope影响"费用能否支付"→影响availability_factor和cost_condition_rarity_penalty。提取流程复用§3.1的scope解析器，但额外标记source_location（cost目标必须在场上/手卡/墓地等）和quantity（需要多少张符合条件的目标）
+>
+> 新增导航锚点：§2.0.1 doc_code_sync（P52-ARCH-5）、§2.6 LegacyFallbackParser（P52-ARCH-3）、§3.2.2 COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY（P52-FIX-1）、§3.2.2 CostScopeConstraint（P52-FIX-3/10）、§3.2.1 LP_DAMAGE damage_amount scaling（P52-FIX-2）、§3.4.4 cost_as_effect_paradigm（P52-ARCH-4）、§3.4.4 cost_2d_model（P52-ARCH-1）、§4.1 cost_precondition_detection（P52-FIX-7）、§5.2 cost_event_TI_bridge（P52-ARCH-2）、§5.5 R21 SacrificeOutlet（P52-FIX-6）、§5.7 cost_synergy_chain（P52-ARCH-2）、§6.3 IGNITION VUL豁免（P52-FIX-4）、§7 conditional_cost_penalty（P52-FIX-5）、§2.5 TWICE_PER_TURN乘数（P52-FIX-8）、§2.6 旧卡is_mandatory修正（P52-FIX-9）
+>
+> **上版更新 (P50)**：以「罪 虹龙」全维度覆盖分析驱动的状态约束架构修复——
 > 
 > **🔴 架构级修复 (6项)**：
 > ①**状态约束层（State Constraint Layer）**建立（§2.4·§4.3·P50-ARCH-1·~400+卡）——新增FIELD_ARCHETYPE_LIMIT（字段级场上数量锁，如"「罪」怪兽在场上只能有1只"）和FIELD_STATE_CONSTRAINT类型体系，区分场域状态约束与玩家行为自肃；PASSIVE_CONDITIONAL_SELF_DESTROY（状态条件自毁，如"没有场地魔法→破坏"）作为一等公民建模；RULE_DESTROY子类型区分规则破坏与效果破坏
@@ -384,6 +409,58 @@ S = w₁ × D₁ + w₂ × D₂ + w₃ × D₃ + w₄ × D₄ + w₅ × D₅
 4. **模板生成函数**：`generate_regex(template_id)` 从模板ID自动生成正则，替换 {NAME}/{N}/{选择|选} 等占位符
 5. **P49-FIX-5·FREQ_PER_EFFECT_THAT**："那个效果"指向单效果频率限制——当文本如"那个效果1回合只能使用1次"时（常见于单编号效果卡），此模板匹配后→HARD_OPT_PER_EFFECT_SINGLE（仅约束当前编号效果）。与FREQ_PER_EFFECT_001（各效果独立1次）的区别：前者仅单个效果受限制，后者所有编号效果均受限制；与HARD_OPT_CARDNAME（全卡hard OPT）的区别：前者按效果编号约束，后者按卡名约束
 6. **P49-FIX-4·FREQ_SUMMON_001**：召唤频率限制独立于效果频率——"1回合只能有1次特殊召唤"是卡片的出场层面约束（影响ISD中第二张同名卡能否出场），而非效果发动层面约束（不影响已出场卡的效果使用次数）。两套频率体系分离存储
+
+**P52新增·旧卡cost/effect边界模板（P52-ARCH-3）**：
+以下模板覆盖PSCT标准化前旧卡文本中不使用"才能发动"关键字分隔cost和effect的模式：
+
+| 语义类别 | 模板ID | 标准措辞模板 | 已知变体 | 解析目标 | 优先级 |
+|---------|--------|------------|---------|---------|--------|
+| cost句号分隔 | LEGACY_COST_001 | `{cost动作}。{effect结果}。{频率声明}` | `{cost动作}，{effect结果}` | → cost_text="{cost动作}"，effect_text="{effect结果}" | 高 |
+| cost动词识别 | LEGACY_COST_VERB_001 | `把自己场上存在的{数量}张{scope}送去墓地` | `把自己{scope}解放`、`丢弃{数量}张手卡`、`把自己{scope}除外` | → cost_type从CostVerbPattern表映射 | 高 |
+| 句号+频率 | LEGACY_FREQ_END_001 | `这个效果1回合可以使用最多{N}次` | `这个效果1回合只能使用1次`、`这个效果1回合1次` | → frequency_restriction提取，从effect_text末尾剥离 | 中 |
+
+**CostVerbPattern表（P52新增·ARCH-3补充）**：
+
+| 动词模式 | 匹配正则 | cost_type | base_cost | scope提取 |
+|---------|---------|----------|-----------|----------|
+| 送去墓地 | `把自己场上存在的.{0,20}送去墓地` | COST_SEND_TO_GY或COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY | -1.0/-2.0 | 从"表侧表示的永续魔法或者永续陷阱卡"等scope段提取 |
+| 解放 | `把自己场上.{0,10}解放` | COST_TRIBUTE | -2.0 | 从"怪兽"等scope段提取 |
+| 丢弃 | `丢弃.{0,10}手卡` | COST_DISCARD | -2.5 | 从"1张手卡"等数量段提取 |
+| 除外（自己）| `把自己.{0,10}除外` | COST_BANISH_SELF_FROM_FIELD或COST_BANISH_SELF_FROM_GY | -3.0/-1.5 | 从"场上的这张卡"或"墓地的这张卡"判定来源位置 |
+| 破坏（自己）| `把自己场上.{0,10}破坏` | COST_DESTROY_SELF | -3.0 | 从"1张卡"等scope提取 |
+| 回手（自己）| `让自己场上.{0,10}回到手卡` | COST_RETURN_TO_HAND | -1.2 | 从"1只怪兽"等scope提取 |
+| 取除素材 | `把这张卡.{0,5}超量素材取除` | COST_DETACH_XYZ_MATERIAL | -0.8 | 从"1个"等数量段提取 |
+| 送墓（手卡）| `把手卡的这张卡送去墓地` | COST_SEND_SELF_TO_GY_FROM_HAND | -2.0 | compact模式 |
+| 送墓（场上）| `把场上的这张卡送去墓地` | COST_SEND_SELF_TO_GY | -2.5 | compact模式 |
+| 支付LP | `支付.{0,10}基本分` | COST_LP | -0.5/1000 | 从数值提取 |
+| LP减半 | `基本分变成一半` | COST_SELF_LP_HALF | -4.0 | compact模式 |
+| 回到卡组 | `让自己.{0,10}回到卡组` | COST_RETURN_TO_DECK | -1.5 | 从scope提取 |
+
+**P52新增·文档代码同步管线（§2.0.1·P52-ARCH-5）**：
+
+框架文档中的以下枚举表为**Single Source of Truth**（唯一真源）：
+- §2.4 触发条件枚举表 → 代码枚举 `TriggerCondition`
+- §2.5 频率限制枚举表 → 代码枚举 `FrequencyRestriction`
+- §3.2.1 原子类型枚举表 → 代码枚举 `AtomType`
+- §3.2.2 费用类型枚举表 → 代码枚举 `CostType`
+- §3.1 scope条件类型 → 代码枚举 `ScopeConditionType`
+- §5.5 角色类型枚举表 → 代码枚举 `RoleType`
+
+**sync_check.py 工作原理**：
+1. 解析`ygo_card_scoring_framework.md`中每个枚举表，提取`枚举值`列和`code_gen_ident`列
+2. 提取每个枚举值的`base_value`/`frequency_multiplier`/`quality_multiplier`等数值列
+3. 与代码中对应Python Enum类比对，输出：
+   - `MISSING_IN_CODE`：文档有但代码Enum无的条目
+   - `MISSING_IN_DOC`：代码Enum有但文档无的条目
+   - `VALUE_MISMATCH`：文档数值与代码常量表不一致的条目
+4. 生成`sync_report.json`供人工审查，CI中可配置为阻断合并
+
+**枚举表扩展列规范**（P52新增）：每个被sync_check监控的枚举表必须包含以下扩展列：
+- `code_gen_ident`：代码中Enum成员的标识符字符串
+- `base_value`（如适用）：原子/cost类型的基准分值
+- `frequency_multiplier`（如适用）：频率限制类型的乘数值
+- `quality_multiplier`（如适用）：scope条件的质量乘数值
+- `timing_window_multiplier`（如适用）：触发条件的时机窗口乘数
 
 ---
 
@@ -1261,8 +1338,8 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 | SOFT_OPT_PER_EFFECT | "1回合1次，[效果描述]" | 每个此效果每 copy 各 1 次 |
 | CHOOSE_ONE_PER_TURN | "1回合1次，从以下效果选择1个发动" | 多选一 |
 | OR_OUTPUT_ONE_PER_TURN | "加入手卡或特殊召唤" / "A或B" / "A，或B" | 产出侧二选一（非标准"从以下效果选择"格式）。同一Effect内的多个产出是OR关系，玩家只能选择其一。详见§3.5 ICP聚合中的OR产出处理 |
-| TWICE_PER_TURN | "1回合最多2次" | |
-| OPT_OPPONENT_TURN | "对方回合1次" | |
+| TWICE_PER_TURN | "1回合最多2次" | **P52-FIX-8**：frequency_multiplier=×1.7。介于ONE_TIME_USE(×1.0)和NO_RESTRICTION(×2.0)之间。推理：每copy每回合可最多使用2次=比SOFT_OPT(×1.5，每copy仅1次)多一次使用机会→+0.2溢价。公式=1.0+0.5(SOFT_OPT基础溢价)+0.2(第二次使用溢价)=1.7。若卡的频率声明为TWICE_PER_TURN且实际仅有1个cost可支付（availability_factor<0.5）→有效乘数=1.7×availability_factor |
+| OPT_OPPONENT_TURN | "对方回合1次" | **P52-FIX-8**：frequency_multiplier=×1.35。仅在对方回合可用1次——窗口比SOFT_OPT(任何时机1次)窄但仍有复用价值。公式=1.0+0.35(对方回合专用溢价)=1.35。若卡同时可在己方回合使用（文本为"1回合1次，对方回合也能发动"）→使用SOFT_OPT的×1.5 |
 | **RESOURCE_BOUNDED** | 无频率文本，但效果受隐式资源约束。可用次数 = floor(可用资源量/每次消耗量)。默认 max_uses = 2（超量怪兽代破/取除素材的典型值）。频率乘数 = 1.0 + 0.3×(max_uses - 1)，上限 ×2.0。**P30扩展·GAP-6**：自检范围从"仅代破效果"扩展至**任意消耗有限资源池的效果**——凡 effect 的 cost 或 atoms 中包含：(1) COST_DETACH_XYZ_MATERIAL / COST_DETACH_XYZ_MATERIAL_MULTI（取除超量素材）；(2) 消耗指示物类（"把X个指示物取除"）；(3) 消耗自身 ATK/素材值（"这张卡的攻击力每下降X", 且ATK为有限初始值），且 effect_text 中无任何频率限制声明，则自动标记为 RESOURCE_BOUNDED。max_uses = floor(资源池初始量 / 每次消耗量)。对超量素材：初始量 = Card 出场素材期望数（默认2），每次消耗=1（或 N_estimated），max_uses = 初始量 / 每次消耗。对指示物：需从 effect_text 提取指示物名称和初始放置量，若无法提取初始量 → 默认 max_uses = 2。提取优先级：代破 > 超量素材取除 > 指示物消耗。此扩展修复了效果③（"任意数量取除"无频率文本但受素材约束）被错误归入 NO_RESTRICTION(×2.0) 的高估问题 | 资源约束下的有限复用
 
 **P45新增·频率限制聚合规则（DIV-2修复）**：
@@ -1801,6 +1878,98 @@ patterns = {
 - is_mandatory = True → 效果必然发动，触发概率 = 1.0，不受 timing_word 惩罚
 - is_mandatory = False → 效果可选发动，触发概率 = 0.9（默认玩家会在有利时发动），受 timing_word 惩罚（WHEN × 0.85）
 - 在 TI 匹配（§5.2）中，is_mandatory = True 的原子触发概率 = 1.0；False 的原子 = 0.8
+
+**P52-FIX-9·旧卡文本is_mandatory判定修正**：对于通过LegacyFallbackParser（见下方）解析的旧卡文本IGNITION效果，默认`is_mandatory=False`（可选发动）。规则依据：OCG起动效果本质上是玩家选择是否发动的——旧卡文本使用陈述句（"给与对方500分伤害"而非"可以给与"）是措辞惯例，不代表该效果必发。仅当触发条件为ON_*（被动触发事件）且文本无"可以"时默认`is_mandatory=True`。判定流程：(1) 若文本含"可以"→is_mandatory=False；(2) 若文本不含"可以"且trigger_condition∈{IGNITION, CONDITIONAL_IGNITION_*}→is_mandatory=False（P52修正）；(3) 若文本不含"可以"且trigger_condition∈{ON_*}→is_mandatory=True（被动触发无"可以"关键词=必发）。此修正消除旧卡~2%的mandatory_mult高估
+
+### 2.7 旧卡文本回退解析器（Legacy Fallback Parser·P52新增·ARCH-3）
+
+> **设计目的**：所有2008年PSCT标准化之前的OCG卡片（约占卡池15~20%）不使用"才能发动"关键字分隔cost和effect。这些旧卡使用句号(`。`)或逗号(`,`)分隔cost动作与effect结果。主解析器在"才能发动"缺失时无法分割cost_text和effect_text，需回退到此解析器。
+
+**触发条件**：主解析器`_parse_parts()`执行后，若`cost_text == ""`（未找到"才能发动"关键字）且触发条件判定为`IGNITION`（主动起动效果）——触发LegacyFallbackParser。
+
+**解析流程**：
+
+```python
+def legacy_fallback_parse(effect_text, C):
+    """
+    PSCT前旧卡文本的cost/effect边界重建。
+    输入：完整的效果文本（不含编号、前导声明已剥离）
+    输出：cost_text、effect_text、frequency_restriction
+    """
+    # Step 1：检测频率声明（通常在末尾）
+    freq_match = re.search(
+        r'(?:这个效果|此效果)1回合(?:最多|只能使用|可以)(?:使用)?(\\d+)次。?|'
+        r'(?:这个效果|此效果)1回合1次。?|'
+        r'1回合最多(\\d+)次。?',
+        effect_text
+    )
+    freq_text = freq_match.group(0) if freq_match else ""
+    if freq_match:
+        effect_text = effect_text[:freq_match.start()].rstrip('。')
+    
+    # Step 2：以句号分割段落
+    segments = [s.strip() for s in effect_text.split('。') if s.strip()]
+    
+    if len(segments) < 2:
+        # 无法拆分 → 整段当作effect
+        return {"cost_text": "", "effect_text": effect_text, "frequency": None}
+    
+    # Step 3：用CostVerbPattern表检测第一段是否为cost
+    cost_patterns = [
+        (r'把自己场上(?:存在)?的.{0,30}(?:送去墓地|送入墓地)', 'COST_SEND_TO_GY'),
+        (r'把自己场上.{0,10}(?:解放|作为祭品)', 'COST_TRIBUTE'),
+        (r'丢弃.{0,10}手卡', 'COST_DISCARD'),
+        (r'把自己(?:场上|墓地).{0,10}除外', 'COST_BANISH_SELF'),
+        (r'把自己场上.{0,10}破坏', 'COST_DESTROY_SELF'),
+        (r'支付.{0,10}(?:基本分|生命值)', 'COST_LP'),
+        (r'基本分变成一半', 'COST_SELF_LP_HALF'),
+        (r'让自己(?:场上|手卡).{0,10}回到(?:手卡|卡组)', 'COST_RETURN'),
+        (r'把这张卡.{0,10}(?:超量|XYZ)素材取除', 'COST_DETACH_XYZ_MATERIAL'),
+        (r'把自己场上表侧表示的永续魔法或者永续陷阱卡送去墓地', 'COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY'),
+        (r'把手卡(?:·|的)这张卡送去墓地', 'COST_SEND_SELF_TO_GY_FROM_HAND'),
+        (r'把场上的这张卡送去墓地', 'COST_SEND_SELF_TO_GY'),
+    ]
+    
+    is_cost_segment = False
+    cost_type = None
+    for pattern, ctype in cost_patterns:
+        if re.search(pattern, segments[0]):
+            is_cost_segment = True
+            cost_type = ctype
+            break
+    
+    if is_cost_segment:
+        cost_text = segments[0] + '。'
+        effect_text = '。'.join(segments[1:]) + '。'
+    else:
+        # 第一段不是已知cost动词→整段当作effect
+        cost_text = ""
+        effect_text = '。'.join(segments) + '。'
+    
+    # Step 4：判定is_mandatory（P52-FIX-9）
+    # 旧卡IGNITION效果→默认可选（非必发）
+    if trigger_condition in {IGNITION, CONDITIONAL_IGNITION_FROM_HAND}:
+        is_mandatory = '可以' in effect_text  # 仅文本含"可以"时标记为可选
+        # 但实际上OCG中IGNITION总是可选——陈述句只是措辞惯例
+        is_mandatory = False  # P52修正：旧卡IGNITION统一为可选
+    
+    return {
+        "cost_text": cost_text,
+        "effect_text": effect_text,
+        "frequency_restriction": freq_restriction,
+        "is_mandatory": is_mandatory,
+        "cost_type": cost_type
+    }
+```
+
+**cost scope约束提取（P52-FIX-3联动）**：在LegacyFallbackParser识别出cost_text后，进一步从cost_text中提取目标scope条件（如"表侧表示的永续魔法或者永续陷阱卡"），存入`CostAtom.scope_constraints`用于后续availability_factor计算（见§3.2.2 P52-FIX-3/10）。
+
+**适用范围限制**：
+- 仅当卡片无编号效果（无①②③...）时触发——有编号的效果通常已具备PSCT格式
+- 仅当trigger_condition最终判定为IGNITION/IGNITION_FROM_HAND等主动效果时触发——被动触发的ON_*效果天然使用condition/cost/effect三段式
+- 对于既有句号分隔又有部分PSCT特征的混合文本，主解析器优先（"才能发动"关键字存在时LegacyFallbackParser不触发）
+
+**影响范围**：~500+张PSCT标准化前旧卡。板块轰击者（ID=114932）是此解析器的典型受益者——"把自己场上存在的1张表侧表示的永续魔法或者永续陷阱卡送去墓地。给与对方基本分500分伤害。这个效果1回合可以使用最多2次。"将被正确解析为cost_text="把自己场上存在的1张表侧表示的永续魔法或者永续陷阱卡送去墓地。"和effect_text="给与对方基本分500分伤害。"及frequency_restriction=TWICE_PER_TURN。
 
 ---
 
@@ -4069,7 +4238,7 @@ elif effect.timing_word == WHEN:
 
 | 子类型 | 价值（每 1000 LP） |
 |--------|---------------------|
-| LP_DAMAGE | 0.3 | 对**对方**造成LP伤害的正收益原子。提取正则：`(给予|给与)对方(基本分)?(\d+)伤害` / `对方受到(\d+)伤害`。若文本为"自己受到X伤害"→使用 SELF_LP_DAMAGE 而非此原子（防止语义倒置） |
+| LP_DAMAGE | **P52-FIX-2·按damage_amount分段** | 对**对方**造成LP伤害的正收益原子。**P52修正**：base_value从固定0.5改为按damage_amount分段的动态函数——damage≤500→0.18（500/8000=6.25%，微小影响），damage 501~1000→0.30，damage 1001~2000→0.50，damage 2001~4000→0.80，damage≥4001→1.0。旧固定值0.5对500伤害卡存在约177%系统性高估（0.5 vs 0.18）。**基础值0.3的角色保留**：§3.2.1 J表头的0.3保留为1000 LP伤害档位的base_value（向后兼容），0.18/0.30/0.50/0.80/1.0分别为各档位的替代值。**frequency联动**：若频率限制允许每回合使用多次（如TWICE_PER_TURN×1.7），则总伤害=单次伤害×频率乘数，使用总伤害的对应档位base_value。板块轰击者：500×2次(TWICE_PER_TURN)=1000→取1000档位0.30。提取正则：`(给予|给与)对方(基本分)?(\\d+)伤害` / `对方受到(\\d+)伤害`。若文本为"自己受到X伤害"→使用 SELF_LP_DAMAGE 而非此原子 |
 | **SELF_LP_DAMAGE** | **-0.4 / 1000 LP**（P46新增·GAP-4修复） | **P46新增**：对**自己**造成LP伤害的负收益原子。语义上接近"支付LP作伪费用"（COST_LP = -0.5/1000LP），但以效果形式出现而非费用形式。与LP_DAMAGE（+0.3，对对方）的关键区别：(1) LP_DAMAGE对对方造成伤害→正贡献；(2) SELF_LP_DAMAGE对己方造成伤害→负贡献(-0.4/1000LP)；(3) COST_LP是显式费用(-0.5/1000LP)。SELF_LP_DAMAGE的扣分介于COST_LP和DAMAGE_TO_SELF(-0.3/1000LP)之间——作为"那之后"链条中的前段，自我伤害通常是为解锁后段正收益的必要代价。提取正则：`自己受到(\d+)伤害` / `自己受到(\d+)点伤害`。提取优先级：先检测"自己受到"→SELF_LP_DAMAGE；再检测"对方受到"→LP_DAMAGE。若D中有ON_EFFECT_DAMAGE/ON_LP_CHANGE监听卡，SELF_LP_DAMAGE可通过cost_synergy转化为SYN加分(+0.15~0.25/trigger target) |
 | LP_RECOVER | 0.2 |
 | LP_DAMAGE_EQUAL_TO_ATK | 按 ATK/1000 × 0.3 |
@@ -4564,6 +4733,8 @@ def model_and_cost_targets(cost_text, C):
 | COST_XYZ_MATERIAL_FIELD | -1.0 | 将场上1只怪兽作为超量素材（素材叠在下方可再利用作弹药） |
 | COST_LINK_MATERIAL_FIELD | -1.5 | 将场上1只怪兽作为链接素材 |
 | COST_SEND_SELF_TO_GY | -2.5 | 将自身从场上送去墓地（如"把场上的这张卡送去墓地才能发动"）。区别于 COST_TRIBUTE（-2.0，解放有特定规则语义）和 COST_DESTROY_SELF（-3.0，破坏触发遗言/可被代破规避）。送墓自身是确定性的、不可规避的资源消耗，介于解放和破坏自身之间。若此卡在墓地有正面效果（如 SS_SELF_FROM_GY、RECOVER 等），软费用机制可使扣分减半（-1.25）。提取规则：文本含"把场上的这张卡送去墓地"+"才能发动"→ COST_SEND_SELF_TO_GY |
+| **COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY** | **-2.0** | **P52新增·FIX-1·送永续魔陷去墓地**：将自己场上表侧表示的永续魔法/永续陷阱卡送去墓地作为费用。**经济模型**：牺牲永续卡的完整成本 = card_acquisition_cost（抽到/检索到该永续魔陷的-1.0手卡优势）+ activation_cost（占据一个魔陷区位置，-0.3机会成本）+ foregone_future_value（该永续卡后续每回合将产出的持续价值流，保守估计等于1.0×期望在场回合数1.5=-1.5）。base_cost取-2.0（保守，介于COST_DESTROY_OWN(-1.2，破坏自己怪兽)和COST_SEND_SELF_TO_GY(-2.5，牺牲自身)之间）。**与COST_DESTROY_OWN的区别**："送去墓地"不等于"破坏"——破坏可被代破/不会被破坏免疫阻挡，"送去墓地"不可阻挡。两者的游戏机制不同，不可混用。"送去墓地"是确定性的资源牺牲（无免疫/代破可规避），比"破坏"更重。**scope限制修正**（P52-FIX-3联动）：(1) 若cost_text含"表侧表示"限定→可选池排除里侧永续卡，可选池缩小约30%→cost乘以×1.15；(2) 若含"永续魔法或者永续陷阱"限定→排除通常魔法/装备/场地/反击陷阱等，可选池缩小约50%→cost乘以×1.12（较小修正因永续卡本身在场上占比较高）；(3) 若含"自己场上"限定→仅己方资源，但不影响可选池大小（对方永续卡本就不能被自己作为cost）。复合scope：1.15×1.12≈×1.29→effective_cost≈-2.0×1.29=-2.58。**availability_factor**：cost_target_availability = D中永续魔陷密度 × 平均在场概率。若D中永续魔陷≤2张→availability_factor≈0.3（难以支付）；3~6张→≈0.55；≥7张→≈0.80（几乎总是可支付）。**cost条件稀缺性惩罚**：conditional_cost_penalty = base_cost × (1 - availability_factor)参与EFF分母计算（§7 P52-FIX-5）。提取正则（主解析器）：`把自己场上(?:存在)?的(\\d)张表侧表示的永续魔法或者永续陷阱卡送去墓地`；提取正则（LegacyFallbackParser §2.7）：`把自己场上存在的(\\d)张表侧表示的永续魔法或者永续陷阱卡送去墓地`。覆盖范围：~80+张使用永续魔陷作为cost的卡片（板块轰击者、真龙拳士 雾动轰等） |
+| **CostScopeConstraint** | **（P52新增·FIX-3/10）** | **CostAtom新增字段scope_constraints: List[ScopeCondition]**——存储cost动作的目标筛选条件。与Effect的atom scope（效果目标范围）平行但语义不同：(1) atom scope影响"效果能给谁用"→影响quality_multiplier；(2) cost scope影响"费用能否支付"→影响availability_factor和cost_condition_rarity_penalty。提取流程复用§3.1的scope解析器，但额外标记source_location（cost目标必须在场上/手卡/墓地等）和target_quantity（需要多少张符合条件的目标）。示例：板块轰击者→scope_constraints=[{CARD_TYPE:{CONTINUOUS_SPELL, CONTINUOUS_TRAP}, BATTLE_POSITION:FACEUP, CONTROL:OWN}]。**cost_condition_rarity_penalty公式**：penalty = product(每个scope条件独立缩小因子) - 1.0，其中各scope条件的缩小因子 = 1 / P(该条件在随机场面上满足)。表侧表示→1/0.6≈1.67，永续魔陷→1/0.4≈2.5，自己场上→1/0.9≈1.11，复合≈1.67×2.5×1.11≈4.63→条件极其苛刻。由于"自己场上"和"表侧表示"高度相关（里侧永续卡极少），实际取1.67×1.5≈2.5→cost_condition_rarity_penalty≈1.5（比无条件cost贵1.5倍）。**cost_effective公式**（P52-ARCH-1）：cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)，其中condition_rarity_penalty从scope_constraints计算，synergy_rebate从cost→TI桥接（§5.2 P52-ARCH-2）计算 |
 | COST_SEND_SELF_TO_GY_FROM_HAND | -2.0 | **P23新增**：将自身从手卡送去墓地作为费用（如"把手卡·这张卡送去墓地才能发动"）。比从场上送墓（-2.5）扣分略低，因为手卡中的卡尚未上场（未消耗通召权/出场成本），送墓的"机会成本"更低。若此卡在墓地有正面效果→软费用半减至 -1.0。提取规则：文本含"把手卡·这张卡送去墓地"或"把这张卡从手卡送去墓地"+"才能发动"→ COST_SEND_SELF_TO_GY_FROM_HAND |
 | **COST_SEND_SELF_TO_GY_COMPOUND** | **P23新增·P1**：费用来源为复合位置（如"把手卡·场上的这张卡送去墓地"）时，取 min(abs(cost_hand), abs(cost_field)) = min(2.0, 2.5) = 2.0。玩家会优先从手卡送（代价更低），因此实际cost取两种来源中代价更小的那个。**此 OR 复合取 min 规则适用于所有复合位置的费用原子**（而非取均值或加权和，因为费用是玩家选择的，玩家会选最优方案）。若"手卡"和"场上的"之间有"各"→ 则是 AND 关系（两手卡各送1张到墓地），改用 AND 规则 |
 
@@ -5850,6 +6021,161 @@ NORMAL_MONSTER_ICP = clamp(2.5 + 1.205, 0, 10)
 - BATTLE_STAT_VALUE 在所有怪兽（含效果怪兽）中均计算，是 ICP 的一个常驻子项
 - 效果怪兽的 ICP 通常高于通常怪兽（因为有效果加分），但高 ATK 通常怪兽也可在特定场景下与部分低价值效果怪兽竞争
 
+### 3.4.5 成本二维修正模型（Cost 2D Model·P52新增·ARCH-1）
+
+> **设计目的**：旧版成本模型仅使用一维标量`cost_atom.value = base_penalty × quantity`，不考虑成本的两个关键维度——(1) **可实现性**(availability_factor)：该成本载体在场上的可得概率；(2) **协同潜力**(synergy_rebate)：该成本动作可触发D中其他卡的正面效果（通过cost TI桥接§5.2）。二维模型将成本从纯"减法"扩展为"条件性减法+潜在协同回补"。
+
+**cost_effective公式**：
+
+```python
+def calculate_cost_effective(cost_atom, C, D):
+    """
+    二维成本计算——替代旧版 cost_atom.value = base_penalty × quantity。
+    cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
+    
+    三个因子：
+    1. base_penalty：§3.2.2成本表中的基准扣分（如COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY=-2.0）
+    2. condition_rarity_penalty：成本目标的scope约束产生的可选池缩小惩罚
+    3. synergy_rebate：成本→TI协同的"回血"比例（∈[0, 0.40]）
+    """
+    base = abs(cost_atom.base_value)  # 取绝对值
+    
+    # === 因子1：condition_rarity_penalty ===
+    # 从scope_constraints计算可选池缩小比例
+    rarity_penalty = 0.0
+    if cost_atom.scope_constraints and len(cost_atom.scope_constraints) > 0:
+        # 每个scope条件独立缩小可选池
+        # 计算乘积：(1/P(条件1满足)-1) + (1/P(条件2满足)-1) + ...
+        total_narrowing = 1.0
+        for scope in cost_atom.scope_constraints:
+            scope_prob = estimate_scope_field_probability(scope)  # 该条件在随机场面上满足的概率
+            total_narrowing *= (1.0 / max(0.05, scope_prob))
+        rarity_penalty = total_narrowing - 1.0
+        # 例：表侧(1/0.6≈1.67) × 永续魔陷(1/0.4≈2.5) × 自己场上(1/0.9≈1.11)=4.63→rarity_penalty=3.63
+        # 由于"自己场上"和"表侧"高度相关→实际取1.67×1.5≈2.5→rarity_penalty=1.5→effective×2.5
+    
+    # === 因子2：synergy_rebate ===
+    # 从cost TI桥接（§5.2）计算该成本触发D中其他卡的协同价值
+    synergy_rebate = 0.0
+    if D is not None:
+        cost_ti_score = calculate_cost_ti_score_for_single_cost(cost_atom, C, D)
+        # 将cost TI价值转换为回补比例（上限0.40）
+        synergy_rebate = min(0.40, cost_ti_score / max(1.0, base))
+        # 板块轰击者：若D中有2张真龙遗言卡（总触发价值约1.5），
+        # synergy_rebate = min(0.40, 1.5/2.0) = 0.40（上限）
+    
+    # === 最终有效成本 ===
+    cost_effective = base * (1.0 + rarity_penalty) * (1.0 - synergy_rebate)
+    
+    # 板块轰击者：base=2.0, rarity_penalty≈1.5, synergy_rebate≈0.40
+    # cost_effective = 2.0 × 2.5 × 0.60 = 3.0（比简单的-2.0重50%）
+    # 但若无协同（synergy_rebate=0）→ cost_effective=2.0×2.5=5.0（重150%——没有协同回补的scope窄成本极重）
+    
+    return -cost_effective  # 返回负值（扣分）
+```
+
+**与旧版一维成本的对比**：
+
+| 维度 | 旧版一维模型 | 新版二维模型（P52） |
+|------|-----------|-----------------|
+| cost价值 | `base_penalty × quantity` | `base × (1+rarity_penalty) × (1-synergy_rebate)` |
+| scope约束影响 | 仅通过field_filter_multiplier简单修正（×1.08~×1.16） | 通过scope概率乘积精确建模condition_rarity_penalty |
+| cost→TI协同 | 通过cost_synergy_bonus在SYN中独立加分（双重计数风险） | synergy_rebate直接在cost中回补，SYN中不再重复计数 |
+| 旧卡text兼容 | cost未被提取→整个cost维度缺失 | LegacyFallbackParser确保cost被提取→进入二维模型 |
+| availability_factor | 无 | 隐含在condition_rarity_penalty和EFF的conditional_cost_penalty中 |
+
+**CostAtom数据结构扩展（P52-FIX-10联动）**：
+```python
+CostAtom {
+    type: CostType              # 成本类型枚举（已有）
+    value: float                # 原始扣分值（已有，保持向后兼容）
+    quantity: int               # 数量（已有）
+    # === P52新增字段 ===
+    scope_constraints: List[ScopeCondition] | None  # P52-FIX-3/10：成本目标scope
+    availability_factor: float | None               # 成本可得性因子（∈[0,1]，从scope_constraints计算）
+    synergy_rebate: float                           # 成本→TI协同回补比例（∈[0,0.40]，从cost TI桥接计算）
+    triggers_ti_events: List[CostEvent] | None      # P52-ARCH-2：成本事件列表
+    cost_effective: float | None                    # 二维修正后的有效成本值（缓存）
+}
+
+default_availability_factors = {
+    # 无条件成本→总是可支付
+    COST_DISCARD: 1.0,           # 手上有卡就可行
+    COST_LP: 1.0,                # LP总是可支付（除非LP<成本）
+    COST_DETACH_XYZ_MATERIAL: 0.90,  # 超量素材通常在出场时即存在
+    # 有条件成本→取决于场上/手卡状态
+    COST_TRIBUTE: 'from_scope',  # 取决于scope（场上需有符合条件的怪兽）
+    COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY: 'from_scope',  # P52-FIX-1
+    COST_DESTROY_OWN: 'from_scope',
+    COST_BANISH_SELF_FROM_FIELD: 1.0,  # 自身总是在场上（出场后）
+    COST_SEND_SELF_TO_GY: 1.0,        # 自身总是在场上
+}
+```
+
+### 3.4.6 "成本即价值"型卡片正交建模（Cost-as-Effect Paradigm·P52新增·ARCH-4）
+
+> **设计目的**：板块轰击者代表了框架设计哲学中的根本冲突——原子化分解的"加法假设"（价值=Σeffect产出 - Σcost扣分）在遇到"cost=主要战略产出渠道"的卡片时失效。此类卡的effect产出几乎无价值（LP_DAMAGE 500≈0.18），真正价值通过cost动作触发D中其他卡的连锁反应实现。需要引入正交标记而非重写整个原子分解体系。
+
+**判定条件（三项全部满足→标记cost_as_effect_type）**：
+
+1. **effect产出过低**：C的所有effect原子的ICP贡献总和 < 0.5（effect不是主要价值来源）
+2. **cost动作存在**：C至少有一个cost原子（cost_text非空，已通过主解析器或LegacyFallbackParser提取）
+3. **cost→TI链条存在**：C的cost动作通过cost TI桥接（§5.2）至少能触发D中≥1个卡的正面效果（即cost产生真实协同产出）
+
+**标记后的行为变更**：
+
+```python
+def apply_cost_as_effect_modifications(C, D):
+    """
+    当C被标记为cost_as_effect_type时，对评分管线的多处修改。
+    """
+    if not C.cost_as_effect_flag:
+        return
+    
+    # === 变更1：cost synergy_rebate提升至0.8~1.0 ===
+    # 理由：cost=主要价值产出→"成本"的经济意义反转，
+    # cost实际是"投资"而非"损失"
+    for each cost_atom in C.effects[*].costs:
+        if cost_atom.synergy_rebate:
+            cost_atom.synergy_rebate = max(0.80, cost_atom.synergy_rebate)
+    
+    # === 变更2：TI匹配时cost权重 ≥ effect权重 ===
+    # TI_score = effect_TI × 0.3 + cost_TI × 0.7（反转权重）
+    # 普通卡：TI_score = effect_TI × 0.7 + cost_TI × 0.3
+    C.cost_ti_weight = 0.70  # 默认0.30
+    C.effect_ti_weight = 0.30  # 默认0.70
+    
+    # === 变更3：角色分类优先→R21 SacrificeOutlet ===
+    # 自动跳过R1~R20角色匹配，直接分配到R21
+    C.primary_role = R21_SacrificeOutlet
+    
+    # === 变更4：EFF中的conditional_cost_penalty降低 ===
+    # 理由：cost即是目的→条件性惩罚中的"无法支付=价值损失"逻辑
+    # 变为"支付成本=兑现价值"→条件可实现性已反映在cost_TI中
+    C.eff_conditional_cost_discount = 0.50  # EFF中条件惩罚减半
+```
+
+**检测示例（板块轰击者）**：
+```
+# Step 1：effect产出过低？
+# LP_DAMAGE(500) base=0.18 × TWICE_PER_TURN(1.7) ≈ 0.306 < 0.5 ✓
+
+# Step 2：cost动作存在？
+# COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY提取成功（经过LegacyFallbackParser）✓
+
+# Step 3：cost→TI链条存在？
+# 假设D中有真龙拳士(ON_SENT_TO_GY→检索)和真龙导士(ON_SENT_TO_GY→破坏)
+# cost_TI_score = 1.5+1.8 × 0.30 = 0.99 > 0 → ✓
+
+# → cost_as_effect_flag = True
+# 角色→R21 SacrificeOutlet
+# cost synergy_rebate → max(0.80, 0.40) = 0.80
+# ICP中的cost_effective = 2.0 × 2.5 × (1-0.80) = 1.0（cost大幅减轻）
+# TI_score = effect_TI(0) × 0.3 + cost_TI(0.99) × 0.7 = 0.693
+```
+
+**影响范围**：~100+张"价值主要通过cost动作触发体系内连锁而非effect产出"的卡片（真龙拳士类的cost→遗言引擎、部分"把自己场上的X送去墓地→触发D中其他卡"模式的卡）。
+
 ### 3.5 频率限制对 ICP 的处理
 
 - **HARD_OPT_CARDNAME**：多效果卡 → 全部效果价值求和（因为各效果各1次，不冲突）
@@ -5886,6 +6212,63 @@ NORMAL_MONSTER_ICP = clamp(2.5 + 1.205, 0, 10)
 ---
 
 ## 四、D₂：可出性（Accessibility, ACC）
+
+**P52新增·FIX-7·cost隐式前置条件检测**：
+
+ACC公式为`0.35×ISD + 0.35×Searchability + 0.30×Conditions`。`_calculate_conditions`原本仅处理显式发动条件（CONDITIONAL_IGNITION的场上条件、仪式召唤的仪式魔法需求等）。P52修复增加了对cost动作中**隐式前置条件**的检测——当cost要求场上存在特定类型的卡才能支付时，即使没有显式条件声明，也构成事实上的发动前提。
+
+```python
+def detect_cost_precondition(C, D):
+    """
+    从C的cost原子中提取隐式前置条件（需场上存在特定卡才能支付cost），
+    将cost的可实现性转化为ACC conditions折扣。
+    """
+    precondition_penalty = 0.0
+    
+    for each effect in C.effects:
+        for each cost_atom in effect.costs:
+            if cost_atom.scope_constraints is None:
+                continue
+            
+            # 仅处理"需要场上存在目标"的cost类型
+            if cost_atom.source_location not in [FIELD, None]:
+                continue  # 从手卡/墓地等支付的cost不需要场上条件
+            
+            # 计算cost目标在D中的可得性
+            scope = cost_atom.scope_constraints
+            
+            # 模式1：COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY
+            #   需要场上存在表侧永续魔陷
+            if cost_atom.type == COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY:
+                continuous_count_in_D = count_cards_by_type(D, [CONTINUOUS_SPELL, CONTINUOUS_TRAP])
+                if continuous_count_in_D < 2:
+                    precondition_penalty += 0.30  # 条件极难满足
+                elif continuous_count_in_D <= 5:
+                    precondition_penalty += 0.15  # 条件中等
+                else:
+                    precondition_penalty += 0.05  # 条件几乎总是满足
+            
+            # 模式2：COST_TRIBUTE + scope（需要场上存在特定怪兽）
+            elif cost_atom.type == COST_TRIBUTE:
+                # 使用scope_constraints中的条件计算候选池密度
+                target_density = estimate_scope_density_in_D(scope, D)
+                if target_density < 0.05:  # 极窄scope
+                    precondition_penalty += 0.25
+                elif target_density < 0.15:
+                    precondition_penalty += 0.10
+            
+            # 模式3：COST_DESTROY_OWN + scope
+            elif cost_atom.type == COST_DESTROY_OWN:
+                target_density = estimate_scope_density_in_D(scope, D)
+                if target_density < 0.05:
+                    precondition_penalty += 0.20
+    
+    # 应用折扣到ACC conditions子维度
+    condition_discount = max(0.50, 1.0 - precondition_penalty)
+    return condition_discount
+```
+
+**板块轰击者的应用**：cost要求场上存在"表侧表示的永续魔法或者永续陷阱卡"。若D中永续魔陷≤2张→conditions折扣=1.0-0.30=0.70（条件难以满足，ACC高估修正）。若D中永续魔陷≥7张→折扣=1.0-0.05=0.95（几乎总是满足，ACC准确）。
 
 ### 4.1 召唤/发动固有难度（ISD）
 
@@ -7869,6 +8252,66 @@ for each X in D (X ≠ C):
 | C 的效果触发在对手回合（如"对方回合也能发动"） | 0.6 |
 | C 的效果为复合延迟触发（CompoundTrigger） | compound_trigger_prob（见 §2.4.1） |
 
+**P52新增·ARCH-2·成本事件→TI匹配桥接层（Cost-to-TI Bridge）**：
+
+核心洞察：cost动作在游戏中不仅消耗资源——它还**产生事件**。"把自己场上1张永续魔法送去墓地"这个cost动作同时产生一个SEND_TO_GY事件。此事件可被D中其他卡的ON_SENT_TO_GY触发条件捕获，形成"C支付cost→触发X的遗言效果→C的价值=触发的连锁反应"的协同链条。
+
+**cost_event_to_trigger_map（cost事件→触发条件映射表）**：
+
+| cost类型 | 产生的TI事件类型 | 匹配的触发条件 | 事件参数 |
+|---------|---------------|-------------|---------|
+| COST_SEND_TO_GY | EVENT_SEND_TO_GY | ON_SENT_TO_GY, ON_SENT_TO_GY_BY_OWN | target_card_type(从scope提取), source_location=FIELD |
+| COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY | EVENT_SEND_TO_GY | ON_SENT_TO_GY, ON_SENT_TO_GY_BY_OWN, 以及需检查target的card_type是否为SPELL/TRAP | target_card_type∈{CONTINUOUS_SPELL, CONTINUOUS_TRAP}, source_location=FIELD, owner=OWN |
+| COST_TRIBUTE | EVENT_TRIBUTED | ON_TRIBUTED | target_card_type=MONSTER, source_location=FIELD |
+| COST_DISCARD | EVENT_DISCARD | ON_DISCARD | target_card_type=ANY, source_location=HAND |
+| COST_BANISH_SELF_FROM_FIELD | EVENT_BANISH | ON_BANISHED, ON_BANISHED_FROM_FIELD | target=C自身, source_location=FIELD |
+| COST_BANISH_SELF_FROM_GY | EVENT_BANISH | ON_BANISHED, ON_BANISHED_FROM_GY | target=C自身, source_location=GY |
+| COST_DESTROY_OWN | EVENT_DESTROY | ON_DESTROYED, ON_DESTROYED_BY_OWN | target_card_type(从scope提取), source_location=FIELD, owner=OWN |
+| COST_SEND_SELF_TO_GY | EVENT_SEND_TO_GY | ON_SENT_TO_GY | target=C自身, source_location=FIELD |
+| COST_DETACH_XYZ_MATERIAL | EVENT_DETACH_XYZ_MATERIAL | ON_DETACHED_AS_XYZ_MATERIAL | target=被取除的素材卡, source_location=ATTACHED |
+| COST_RETURN_TO_HAND | EVENT_RETURN_TO_HAND | ON_RETURNED_TO_HAND | target(从scope提取), source_location=FIELD |
+
+**cost TI匹配流程**：
+```python
+def calculate_cost_ti_score(C, D):
+    """计算C的cost动作触发的TI价值"""
+    cost_ti_score = 0.0
+    for each effect in C.effects:
+        for each cost_atom in effect.costs:
+            # 1. 确定cost产生的TI事件类型
+            cost_event_type = cost_event_to_trigger_map.get(cost_atom.type)
+            if not cost_event_type:
+                continue
+            
+            # 2. 提取cost事件的scope参数
+            event_params = {
+                'target_scope': cost_atom.scope_constraints,  # P52-FIX-3/10
+                'source_location': cost_atom.source_location,
+                'owner': 'OWN',  # cost总是对自己场上/手卡的卡操作
+            }
+            
+            # 3. 在D中扫描匹配的触发条件
+            for each X in D (X ≠ C):
+                for each X_effect in X.effects:
+                    # 检查X的trigger_condition是否匹配cost_event_type
+                    if trigger_matches_cost_event(X_effect.trigger_condition, cost_event_type, event_params):
+                        # 检查X的触发约束是否满足
+                        if not violates_cost_event_constraint(X_effect.trigger_constraint, cost_atom):
+                            triggered_value = get_effect_value(X, X_effect)
+                            timing_modifier = 1.0 if X_effect.timing_word == IF else 0.6
+                            # cost→TI加权：cost触发X的概率=1.0(C支付cost必然发生)，
+                            # 但X效果本身的可选性折损
+                            trigger_prob = 0.9 if not X_effect.is_mandatory else 1.0
+                            cost_ti_score += triggered_value × trigger_prob × timing_modifier × 0.30
+                            # 0.30折扣因子：cost→TI是间接价值（cost的主要目的是支付费用，
+                            # 触发他者是"副作用"——但对此类卡这恰是主要价值）
+    return min(3.0, cost_ti_score)
+```
+
+**与现有TI匹配的关系**：cost TI桥接是**附加**在现有TI匹配（effect产出→触发）之上的独立维度。两者并行计算：(1) effect TI = effect产出触发D中卡；(2) cost TI = cost动作触发D中卡。最终TI_score = effect_TI + cost_TI（两者无重复计数风险——effect产出和cost动作是不同的事件源）。
+
+**cost_as_effect_flag联动（P52-ARCH-4）**：当C被标记为cost_as_effect_type时，cost TI的加权从×0.30提升至×0.70（cost=主要战略产出，触发他者的"副作用"实为主要目的）。板块轰击者：cost_TI = Σ(被触发的真龙遗言价值) × 0.70（而非普通卡的0.30）。
+
 ### 5.3 触发出（Trigger-Out, TO）
 
 D 中其他卡的效果是否触发/支援 C？
@@ -8437,6 +8880,44 @@ if C matches TributeFodder:
     else:
         role_score += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
 
+# R21 SacrificeOutlet（永续魔陷牺牲引擎·P52新增·FIX-6）
+# 核心价值：以牺牲己方特定卡片类型/位置的卡为cost，通过cost事件触发D中其他卡的正面效果
+# 板块轰击者是典型R21卡——effect(LP_DAMAGE 500≈0.18)几乎无价值，真正价值=cost送永续魔陷→触发真龙遗言
+if C matches SacrificeOutlet:
+    # 判定条件（全部满足）：
+    # 1. C有至少1个cost原子（cost_type in CostAtom枚举，已通过主解析器或LegacyFallbackParser识别）
+    # 2. 该cost动作产生可触发TI事件（SEND_TO_GY / DESTROY / TRIBUTE / BANISH SELF等）——见§5.2 cost_event_TI_bridge
+    # 3. C自身effect产出价值的ICP < 1.0（effect不是主要战略产出来源）
+    # 4. D中存在≥2张卡可被cost事件触发（cost→TI链条至少2跳）
+    #    检测：遍历D中所有卡的trigger_condition，检查是否有≥2个ON_SENT_TO_GY/ON_DESTROYED等匹配cost事件的正面效果
+    
+    # 角色价值 = 传导效率
+    chain_efficiency = 0.0
+    cost_ti_events = get_cost_ti_events(C)  # C的cost动作产生的TI事件列表
+    
+    for each cost_event in cost_ti_events:
+        for each X in D (X ≠ C):
+            for each trigger_condition in X.effects[*].trigger_condition:
+                if atom_matches_trigger(cost_event, trigger_condition, X):
+                    triggered_value = get_effect_value(X, matched_effect)
+                    trigger_prob = get_trigger_probability(cost_event, trigger_condition)
+                    # 传导效率：cost事件触发X→X产出价值→链式反应
+                    chain_efficiency += triggered_value × trigger_prob × 0.35
+    
+    chain_efficiency = min(3.0, chain_efficiency)  # 上限
+    role_count_in_D = count_cards_with_role(D, SacrificeOutlet)
+    
+    if role_count_in_D == 0:
+        role_score += chain_efficiency * 1.0  # 唯一引擎件
+    elif role_count_in_D <= 3:
+        role_score += chain_efficiency * 0.6
+    else:
+        role_score += chain_efficiency * 0.3  # 引擎件过多→边际价值递减
+    
+    # 板块轰击者示例：假设D中有真龙拳士(ON_SENT_TO_GY触发检索，价值≈1.5)和真龙导士(ON_SENT_TO_GY触发破坏，价值≈1.8)
+    # → chain_efficiency = (1.5 + 1.8) × 0.35 = 1.155
+    # → role_score += 1.155（作为唯一引擎件）
+
 # R20 GenericMaterialFodder（泛用素材件·P37新增·通常怪兽覆盖修复）
 # 核心价值在于无特殊效果但等级/种族/属性适合作为 D 中其他怪兽的素材
 # 对应分析 §3.6 "通常怪兽作为专用素材的特殊价值未建模"
@@ -8568,13 +9049,13 @@ if C 有 SS_TOKEN 原子且生成的token有明确level:
 
 # --- 策略权重修饰 ---
 
-| 策略类型 | Starter 权重 | Extender 权重 | EndBoard 权重 | Searcher 权重 | Handtrap 权重 | BoardBreaker 权重 | Beatstick 权重 | GrudgeFloater 权重 | MillTrigger 权重 | FusionPayout 权重 | LinkClimber 权重 | TributeFodder 权重 | GenericMaterialFodder 权重 |
-|---------|-------------|--------------|--------------|-------------|--------------|-----------------|---------------|-------------------|--------------------|--------------------|-------------------|--------------------------|
-| COMBO | ×1.5 | ×1.5 | ×1.2 | ×1.3 | ×0.8 | ×0.7 | ×0.6 | ×0.8 | ×2.0 | ×1.0 | ×1.5 | ×1.8 | ×1.2 |
-| CONTROL | ×1.0 | ×0.8 | ×1.5 | ×1.2 | ×1.5 | ×1.0 | ×1.0 | ×1.2 | ×0.8 | ×0.8 | ×0.8 | ×0.9 | ×0.8 |
-| AGGRO | ×1.2 | ×1.0 | ×1.0 | ×1.0 | ×0.7 | ×1.3 | ×1.8 | ×0.9 | ×0.6 | ×0.9 | ×1.0 | ×1.5 | ×1.3 |
-| BURN | ×0.8 | ×0.5 | ×0.5 | ×1.0 | ×0.5 | ×0.5 | ×0.8 | ×1.0 | ×0.5 | ×2.0 | ×0.7 | ×0.5 | ×0.6 |
-| MIDRANGE | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.5 | ×1.2 | ×1.3 | ×1.1 |
+| 策略类型 | Starter 权重 | Extender 权重 | EndBoard 权重 | Searcher 权重 | Handtrap 权重 | BoardBreaker 权重 | Beatstick 权重 | GrudgeFloater 权重 | MillTrigger 权重 | FusionPayout 权重 | LinkClimber 权重 | TributeFodder 权重 | GenericMaterialFodder 权重 | **SacrificeOutlet 权重(P52)** |
+|---------|-------------|--------------|--------------|-------------|--------------|-----------------|---------------|-------------------|--------------------|--------------------|-------------------|-----------------------------|--------------------------|
+| COMBO | ×1.5 | ×1.5 | ×1.2 | ×1.3 | ×0.8 | ×0.7 | ×0.6 | ×0.8 | ×2.0 | ×1.0 | ×1.5 | ×1.8 | ×1.2 | **×1.8** |
+| CONTROL | ×1.0 | ×0.8 | ×1.5 | ×1.2 | ×1.5 | ×1.0 | ×1.0 | ×1.2 | ×0.8 | ×0.8 | ×0.8 | ×0.9 | ×0.8 | **×1.5** |
+| AGGRO | ×1.2 | ×1.0 | ×1.0 | ×1.0 | ×0.7 | ×1.3 | ×1.8 | ×0.9 | ×0.6 | ×0.9 | ×1.0 | ×1.5 | ×1.3 | **×0.8** |
+| BURN | ×0.8 | ×0.5 | ×0.5 | ×1.0 | ×0.5 | ×0.5 | ×0.8 | ×1.0 | ×0.5 | ×2.0 | ×0.7 | ×0.5 | ×0.6 | **×2.0** |
+| MIDRANGE | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.0 | ×1.5 | ×1.2 | ×1.3 | ×1.1 | **×1.4** |
 
 **策略权重修饰（ScaleProvider、TunerProvider 列）**：
 
@@ -9501,6 +9982,59 @@ if C 的核心效果（最高价值 atom）的 trigger_condition 来自 {ON_DEST
     # 对自毁型怪兽：场上 VUL ≈ 10（几乎无脆弱性），最终 VUL = gy_vul
 ```
 
+**P52新增·FIX-4·IGNITION效果"出场即用"VUL豁免**：
+
+当卡的所有效果trigger_condition∈{IGNITION, CONDITIONAL_IGNITION_FROM_HAND, CONDITIONAL_IGNITION_FROM_GY, CONDITIONAL_IGNITION_FROM_BANISH}（主动起动类效果）且无CompoundTrigger（无需存活到特定阶段），怪兽被召唤后可在主要阶段**立即发动效果兑现全部价值**。对手即使在此后的战斗阶段将其战破，也无法阻止效果的价值已兑现。这与需要"存活到结束阶段"的CompoundTrigger有本质区别。
+
+```python
+def evaluate_ignition_vul_immunity(C):
+    """
+    检测C的所有效果是否都是IGNITION类型（出场即用），
+    若是→场上VUL惩罚豁免，仅保留墓地脆弱性。
+    """
+    all_ignition = True
+    has_compound_trigger = False
+    
+    for each effect in C.effects:
+        if effect.trigger_condition not in {IGNITION, CONDITIONAL_IGNITION_FROM_HAND,
+                                             CONDITIONAL_IGNITION_FROM_GY, CONDITIONAL_IGNITION_FROM_BANISH,
+                                             CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE, IGNITION_FROM_HAND,
+                                             IGNITION_FROM_PENDULUM_ZONE, PASSIVE, PASSIVE_SUBSTITUTE}:
+            all_ignition = False
+            break
+        if effect.compound_trigger is not None:
+            has_compound_trigger = True
+    
+    if not all_ignition or has_compound_trigger:
+        return None  # 不适用豁免，走标准VUL流程
+    
+    # === 场上脆弱性豁免 ===
+    # (1) stat_vul_penalty = 0：怪兽无需在场存活以等待触发时机
+    stat_vul_penalty = 0.0
+    
+    # (2) floodgate_flip_vul_penalty = 0：不适用PASSIVE封锁的翻转失效风险
+    floodgate_flip_vul_penalty = 0.0
+    
+    # (3) 对手去除威胁大幅折扣：仅"召唤被无效"（神之宣告类）可在效果发动前阻止
+    #     召唤成功→发动效果（chain link 1）→对手在chain link 2+响应对"已被发动的效果"价值有限
+    opponent_removal_threat = base_removal_threat × 0.20
+    # 保留的0.20：仅反制召唤无效（神之宣告/神之警告/雷王等）以及能连锁无效效果发动的卡
+    
+    # (4) 通用墓地脆弱性保留：怪兽进墓后仍受墓地除外/无效威胁
+    gy_vul = evaluate_generic_gy_vulnerability(C, O)  # P39-8通用墓地脆弱性
+    
+    # 最终VUL = gy_vul（墓地脆弱性）
+    VUL = gy_vul  # 约1.3（65%概率对手有墓地干扰×2.0基准）
+    
+    return VUL
+```
+
+**与designed_floater的区别**：designed_floater的VUL豁免基于"低ATK是触发效果的开关"（价值通过被破坏实现），IGNITION豁免基于"效果已兑现，场上存活不再必要"。两者适用不同场景——designed_floater适用于被动触发的浮游卡（ON_DESTROYED等），IGNITION豁免适用于主动起动的IGNITION卡（板块轰击者等）。若一张卡同时满足两者（极罕见：既有IGNITION效果又有ON_DESTROYED浮游效果），取更宽松的豁免（max(designed_floater修正, IGNITION豁免)）。
+
+**与CompoundTrigger survival VUL联动的关系**：P41-9的survival_VUL联动仅适用于CompoundTrigger（需存活的复合触发）。IGNITION豁免明确阻断此链路——IGNITION效果不进入survival计算。
+
+**影响范围**：~500+张仅含IGNITION/CONDITIONAL_IGNITION效果的卡片。板块轰击者（ID=114932）是典型受益者——三行文本全部是主动发动（IGNITION+cost），出场后立即支付cost产生价值，VUL仅~1.3（墓地脆弱性）而非全部场上脆弱性惩罚（否则会被过度惩罚约2~3分）。
+
 **Floodgate-PASSIVE 怪兽翻转连锁脆弱性（P31新增·DISC-1）**：
 
 对于 trigger_condition == PASSIVE 且包含 LOCK 原子（含新增的 LOCK_DECK_TO_GY）的怪兽，其封锁效果仅在"表侧表示存在"时生效。这类怪兽面临特有的**翻转→失效→战破**连锁脆弱性：
@@ -10143,6 +10677,14 @@ raw_benefit *= delay_discount  # 对包含延迟收益的卡的整体收益打�
 
 raw_cost = 1  # 基础机会成本（1 张卡位）
     + (1.0 if C.requires_normal_summon else 0)  # 通召权占用
+    # === P52-FIX-5·conditional_cost_penalty（成本可实现性折扣·EFF分母）===
+    # 核心洞察："从手卡丢弃1张卡"的成本几乎总是可支付的（手上有卡即可），
+    # 而"从场上送1张特定类型的卡"的成本不是随时可支付的（需要场上恰好有且愿意牺牲）。
+    # 后者的成本在EFF中应有更大的分母权重。
+    #
+    # conditional_cost_penalty = Σ(cost_effective × (1 - availability_factor))
+    # 其中availability_factor从CostAtom.scope_constraints（§3.2.2 P52-FIX-3/10）计算
+    + (calculate_conditional_cost_penalty(C, D))
     # === P50-FIX-4·summon_rule_cost（SUMMON_RULE的成本参与EFF计算）===
     # SUMMON_RULE中的资源消耗（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"）
     # 不再被完全排除——其cost纳入EFF分母，反映"出场代价"
@@ -10167,6 +10709,63 @@ raw_cost = 1  # 基础机会成本（1 张卡位）
     # P22修复：根据素材泛用性区分卡位成本——泛用额外怪兽（多卡组可用）的机会成本低于专用件
     + (calculate_extra_deck_slot_cost(C) if C.card_type == MONSTER and C.monster_type in {FUSION, SYNCHRO, XYZ, LINK} and C 作为额外卡组怪兽投入 else 0)
 
+```
+
+**conditional_cost_penalty计算函数（P52新增·FIX-5）**：
+```python
+def calculate_conditional_cost_penalty(C, D):
+    """
+    计算cost动作的"条件可实现性惩罚"——反映成本不是随时可支付的额外经济代价。
+    对cost_effective乘以(1 - availability_factor)后求和，加入EFF分母。
+    
+    板块轰击者示例：cost是送永续魔陷，availability_factor取决于D中永续魔陷密度。
+    若D中仅2张永续魔陷→availability≈0.35→conditional_cost_penalty≈2.0×(1-0.35)=1.3。
+    EFF分母增加1.3，正确反映"需前置条件的成本比无条件成本更贵"的经济事实。
+    """
+    total_penalty = 0.0
+    for each effect in C.effects:
+        for each cost_atom in effect.costs:
+            base_cost = abs(cost_atom.value)  # 取绝对值（cost_atom.value为负数）
+            
+            # 获取availability_factor
+            availability = cost_atom.availability_factor
+            if availability is None:
+                # 从scope_constraints估算
+                availability = estimate_cost_availability(cost_atom, D)
+            
+            # 条件性惩罚：成本×(不出现在场的概率)
+            conditional_penalty = base_cost * (1.0 - availability)
+            
+            # synergy_rebate折扣：若成本可触发TI价值（§5.2 cost TI bridge）
+            synergy_rebate = cost_atom.synergy_rebate if cost_atom.synergy_rebate else 0.0
+            conditional_penalty *= (1.0 - synergy_rebate * 0.5)  # synergy减轻50%的条件惩罚
+            
+            total_penalty += conditional_penalty
+    
+    return total_penalty
+
+def estimate_cost_availability(cost_atom, D):
+    """从scope_constraints估算成本目标的可得性"""
+    if cost_atom.scope_constraints is None or len(cost_atom.scope_constraints) == 0:
+        # 无scope约束→总是可支付（如COST_DISCARD：只要手上有卡→availability=1.0）
+        return 1.0
+    
+    # 对每个scope条件估算场上存在概率
+    availability = 1.0
+    for scope in cost_atom.scope_constraints:
+        scope_availability = estimate_scope_field_availability(scope, D)
+        availability *= scope_availability
+    
+    # 示例：表侧永续魔陷+自己场上→0.6×0.9=0.54
+    # 若D中永续魔陷密度高→上调至0.80
+    if cost_atom.type == COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY:
+        continuous_count = count_cards_by_type(D, [CONTINUOUS_SPELL, CONTINUOUS_TRAP])
+        if continuous_count >= 7:
+            availability = min(0.95, availability * 1.5)
+        elif continuous_count >= 4:
+            availability = min(0.90, availability * 1.3)
+    
+    return min(0.95, max(0.10, availability))
 ```
 
 **额外卡组卡位成本计算函数（P22新增）**：
