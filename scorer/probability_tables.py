@@ -438,3 +438,59 @@ OPPONENT_ATK_ESTIMATES: dict[str, float] = {
     "SYNCHRO_MONSTER": 2600,
 }
 OPPONENT_DEF_ESTIMATE = 1500  # 下级期望守备力
+
+
+# ===== P22: 发动时状态条件概率 P_state 默认估算模型 =====
+
+def estimate_P_state(condition_text: str, deck: list | None = None) -> float:
+    """根据发动时状态条件文本估算 P_state（发动时刻该状态成立的概率）
+    
+    公式见 spec §发动时状态条件概率 P(co-linked) 的默认估算模型（P22新增）
+    """
+    if '互相连接状态' in condition_text:
+        # 互相连接状态 = 该链接怪兽与另一只链接怪兽的箭头互相指向
+        # 需要场上至少有2只链接怪兽且它们的箭头双向对齐
+        if deck:
+            link_count = sum(1 for c in deck if c.card_type.name == 'MONSTER' and getattr(c, 'link_arrow_count', 0) > 0)
+        else:
+            link_count = 3  # 无deck时用保守默认值
+        if link_count >= 5:
+            return 0.55  # 链接密度高，互相连接概率提高
+        elif link_count >= 3:
+            return 0.40  # 中等链接密度
+        elif link_count >= 1:
+            return 0.25  # 低链接密度
+        else:
+            return 0.15  # D中无其他链接怪兽，几乎不可能互相连接
+    elif '额外连接状态' in condition_text:
+        return 0.10  # 额外连接状态极罕见（需3只以上链接怪兽的特定排列）
+    elif '属性怪兽存在的场合' in condition_text and deck:
+        # 属性条件：估算 D 中该属性怪兽的密度
+        attrs = ['光', '暗', '地', '水', '炎', '风', '神']
+        attr_found = ''
+        for a in attrs:
+            if a in condition_text:
+                attr_found = a
+                break
+        if attr_found and deck:
+            count = sum(1 for c in deck if getattr(c, 'attribute', '') == attr_found)
+            arch_density = count / max(len(deck), 1)
+            return min(1.0, 0.30 + 0.40 * min(arch_density, 1.0))
+        return 0.35
+    else:
+        return 0.35  # 通用默认值
+
+
+# ===== P22: 素材条件概率 P_material 默认估算模型 =====
+
+def estimate_P_material(material_condition: str, deck: list | None = None) -> float:
+    """根据素材条件文本和卡组估算 P_material（素材条件满足的概率）
+    
+    P_material = D 中满足 material_condition 的怪兽密度
+    无 D 信息时返回 0.30（默认保守估计）
+    """
+    if not material_condition or not deck:
+        return 0.30
+    # 简化版：暂不支持复杂material_condition解析，返回默认值
+    # TODO: 实现从material_condition提取约束→过滤D→计算密度
+    return 0.30

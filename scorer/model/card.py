@@ -268,6 +268,14 @@ class RestrictionDuration(Enum):
     WHILE_ON_FIELD_THIS_TURN = auto() # 场上+当回合双重限制（×0.25）
 
 
+class ThresholdSource(Enum):
+    """P20修复·新增: ●子弹条件分支的阈值来源类型"""
+    PRECEDING_DESTROY_COUNT = auto()          # 前段破坏数量
+    PRECEDING_SPECIAL_SUMMON_COUNT = auto()   # 前段特殊召唤数量
+    PRECEDING_SENT_TO_GY_COUNT = auto()       # 前段送去墓地数量
+    PRECEDING_COUNT = auto()                  # 默认通用前段数量
+
+
 class MetaEffectType(Enum):
     """P54-ARCH-1/P57-FIX-3: 元效果类型"""
     META_SPELL_SPEED_UPGRADE = auto()       # 升级友方效果spell_speed
@@ -865,6 +873,18 @@ class ConditionalEffectAmplification:
 
 
 @dataclass
+class ConditionalAtomGroup:
+    """P20修复·新增: ●子弹条件分支组
+    对应效果中检测到 ●N张以上：效果 模式时的单个分支。
+    """
+    threshold: int = 0                                  # 条件阈值
+    atoms: list[AtomEffect] = field(default_factory=list)  # 该分支的原子效果列表
+    has_optional: bool = False                          # 是否含"可以"
+    # P20: 阈值来源推断类型
+    threshold_source: str = "PRECEDING_COUNT"  # PRECEDING_DESTROY_COUNT / PRECEDING_SPECIAL_SUMMON_COUNT / PRECEDING_SENT_TO_GY_COUNT / PRECEDING_COUNT
+
+
+@dataclass
 class Effect:
     """解析后的效果对象"""
     id: int = -1
@@ -919,6 +939,10 @@ class Effect:
     restriction_duration: str = "PERMANENT"  # PERMANENT / THIS_TURN / WHILE_ON_FIELD / WHILE_ON_FIELD_THIS_TURN
     # §2.4.1.7: 从手卡发动ISD修正标识（IGNITION边界情况）
     isd_modifier: str = ""  # "" / "can_activate_from_hand"
+    # P20修复·新增: ●子弹条件分支列表（ConditionalAtomGroup条件分支模式）
+    conditional_groups: list[ConditionalAtomGroup] = field(default_factory=list)
+    # P22: 发动时状态条件标记（如互相连接状态/额外连接状态/属性条件）
+    has_activation_state_condition: bool = False
 
 
 @dataclass

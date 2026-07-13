@@ -460,29 +460,42 @@ def _parse_choose_one(card: Card, text: str, choose_match) -> list[Effect]:
 
 def _parse_bullets(card: Card, text: str) -> list[Effect]:
 
-    # §2.6 规则7: 检测●阈值分支——"●N张以上：效果"
+    # §2.6 规则7/P20修复·新增: 检测●阈值分支——"●N张以上：效果"
+    # 解析为 ConditionalAtomGroup 列表，存入单个 Effect.conditional_groups
 
     bullets = re.findall(r'●(\d+)张以上[：:](.+?)(?=●|$)', text, re.DOTALL)
 
     if bullets:
 
-        # 阈值条件分支模式
+        from model.card import ConditionalAtomGroup
+        from parser.atom_extractor import extract_atoms
 
-        effects = []
-
+        groups = []
         for threshold_str, bt in bullets:
-
             threshold = int(threshold_str)
+            atoms = extract_atoms(bt.strip(), card)
+            has_optional = '可以' in bt
+            # 阈值来源推断
+            threshold_source = 'PRECEDING_COUNT'
+            if '破坏' in bt:
+                threshold_source = 'PRECEDING_DESTROY_COUNT'
+            elif '特殊召唤' in bt:
+                threshold_source = 'PRECEDING_SPECIAL_SUMMON_COUNT'
+            elif '送去墓地' in bt:
+                threshold_source = 'PRECEDING_SENT_TO_GY_COUNT'
+            groups.append(ConditionalAtomGroup(
+                threshold=threshold,
+                atoms=atoms,
+                has_optional=has_optional,
+                threshold_source=threshold_source,
+            ))
 
-            e = _parse_single_effect(card, bt.strip(), len(effects) + 1)
-
-            if e:
-
-                e.trigger_condition = T.ON_ACTIVATION_CONDITIONAL
-
-                effects.append(e)
-
-        return effects
+        e = _parse_single_effect(card, text, 1)
+        if e:
+            e.conditional_groups = groups
+            e.atoms = []  # 原子效果移至conditional_groups
+            return [e]
+        return []
 
     
 

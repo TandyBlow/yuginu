@@ -263,116 +263,128 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
     self_select_discount = 0.65 if opponent_self_select else 1.0
     max_atom_value = 0.0
 
-    for atom in effect.atoms:
-        base = atom.base_value
-        if base == 0.0 and atom.type in ATOM_BASE_VALUES:
-            base = ATOM_BASE_VALUES[atom.type]
-        if base == 0.0:
-            continue
+    # P20修复·新增: ConditionalAtomGroup●子弹条件分支ICP聚合
+    # 当 conditional_groups 不为空时，使用多阈值条件分支模式替代传统全加
+    if effect.conditional_groups:
+        # 前段期望产出量估算（简版：基于阈值来源和文本线索）
+        # P(≥k) = max(0, min(1, (expected - k + 1) / expected))
+        expected_count = 2  # 默认期望数量
+        for group in effect.conditional_groups:
+            if group.threshold_source == 'PRECEDING_DESTROY_COUNT':
+                expected_count = 2  # 默认双方灵摆区/场上卡
+            elif group.threshold_source == 'PRECEDING_SPECIAL_SUMMON_COUNT':
+                expected_count = 3  # 默认特殊召唤期望
+            elif group.threshold_source == 'PRECEDING_SENT_TO_GY_COUNT':
+                expected_count = 2
+            k = group.threshold
+            prob = max(0.0, min(1.0, (expected_count - k + 1) / max(expected_count, 1)))
+            # 计算该分支的标准ICP
+            group_icp = 0.0
+            for gatom in group.atoms:
+                gbase = gatom.base_value
+                if gbase == 0.0 and gatom.type in ATOM_BASE_VALUES:
+                    gbase = ATOM_BASE_VALUES[gatom.type]
+                if gbase == 0.0:
+                    continue
+                gquality = _calculate_quality(gatom, card)
+                gsource = _calculate_source(gatom)
+                gval = gbase * gquality * gsource * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
+                if gatom.type in ('DESTROY', 'BANISH', 'BANISH_FACEDOWN', 'SPIN', 'BOUNCE', 'TRIBUTE', 'SEND_TO_GY', 'DESTROY_MASS', 'BOUNCE_MASS'):
+                    gval *= self_select_discount
+                group_icp += gval
+            total += group_icp * prob
+        # 跳过传统原子循环
+    else:
+        for atom in effect.atoms:
+            base = atom.base_value
+            if base == 0.0 and atom.type in ATOM_BASE_VALUES:
+                base = ATOM_BASE_VALUES[atom.type]
+            if base == 0.0:
+                continue
 
-        quality = _calculate_quality(atom, card)
-        source = _calculate_source(atom)
-        if atom.rider == "IGNORE_SUMMON_COND":
-            base *= 1.5
-        if atom.quantity > 1:
-            if atom.quantity >= 99:  # '全部' legacy fallback
-                base *= 2.5  # 期望同时去除2~3张
-            elif atom.quantity > 3:
-                # 最多N — 上下界天花板
-                cautious = max(1, atom.quantity // 2)
-                ceil_ = atom.quantity
-                weight = max(0.15, 0.30 - (atom.quantity - 4) * 0.05)  # N越大上限权重越低
-                expected = 0.7 * cautious + weight * ceil_ + (0.3 - weight) * cautious
-                base *= expected
-            else:
-                base *= atom.quantity
+            quality = _calculate_quality(atom, card)
+            source = _calculate_source(atom)
+            if atom.rider == "IGNORE_SUMMON_COND":
+                base *= 1.5
+            if atom.quantity > 1:
+                if atom.quantity >= 99:
+                    base *= 2.5
+                elif atom.quantity > 3:
+                    cautious = max(1, atom.quantity // 2)
+                    ceil_ = atom.quantity
+                    weight = max(0.15, 0.30 - (atom.quantity - 4) * 0.05)
+                    expected = 0.7 * cautious + weight * ceil_ + (0.3 - weight) * cautious
+                    base *= expected
+                else:
+                    base *= atom.quantity
 
-        # P47-SYSFIX-GAP1: 授予型保护（光环效果）base_value增强
-        # 当protection_target==SCOPE_OTHERS时，保护价值×1.5~2.0（团队价值）
-        if atom.protection_target == "SCOPE_ALL":
-            base *= 2.0  # 全体保护（含自身）
-        elif atom.protection_target == "SCOPE_OTHERS":
-            base *= 1.6  # 仅保护他人，自身无保护
-        
-        # P47-SYSFIX-GAP2: 授予型保护的per-beneficiary频率折减
-        if atom.per_beneficiary_frequency > 0:
-            # 每个受益者每回合只能享受N次 → 对连续战破场景需打折
-            base *= 0.85  # 非终身免疫，有单回合使用上限
+            if atom.protection_target == "SCOPE_ALL":
+                base *= 2.0
+            elif atom.protection_target == "SCOPE_OTHERS":
+                base *= 1.6
 
-        # P57-FIX-2: 效果副作用自毁（post-success self-destruct）
-        if atom.self_destruct_consequence:
-            # 灵摆怪兽自毁后去额外卡组→可回收→discount=0.55
-            if card.pendulum_scale is not None:
-                base *= 0.55  # pendulum_recycle_discount
-            else:
-                # 非灵摆怪兽：永久损失场上存在+墓地资源位置，无回收机制
-                base = -2.5
-            # 检查自身其他效果可否再利用自毁后的状态
-            has_designed_synergy = _check_post_destruct_synergy(card, atom)
-            if has_designed_synergy:
-                base *= 0.75  # designed_synergy_discount
+            if atom.per_beneficiary_frequency > 0:
+                base *= 0.85
 
-        # P56-FIX-2: RETURN_TO_DECK位置子类型折扣
-        if atom.return_position is not None:
-            from probability_tables import RETURN_TO_DECK_POSITION_MODIFIERS
-            pos_key = atom.return_position.name if hasattr(atom.return_position, 'name') else str(atom.return_position)
-            base *= RETURN_TO_DECK_POSITION_MODIFIERS.get(pos_key, 0.60)
+            if atom.self_destruct_consequence:
+                if card.pendulum_scale is not None:
+                    base *= 0.55
+                else:
+                    base = -2.5
+                has_designed_synergy = _check_post_destruct_synergy(card, atom)
+                if has_designed_synergy:
+                    base *= 0.75
 
-        # P54-ARCH-1: 元效果——计算方式不同于普通原子
-        if atom.meta_effect_type is not None:
-            # 元效果价值=Σ(被影响卡i的受影响维度价值增量×reachability_i/D_size)
-            # 实际价值在_meta_effect_grant_bonus中统一计算，此处仅作为标记
-            if atom.type in ATOM_BASE_VALUES:
-                base = ATOM_BASE_VALUES[atom.type]  # 使用注册表中的基准值
+            # P56-FIX-2: RETURN_TO_DECK位置子类型折扣
+            if atom.return_position is not None:
+                from probability_tables import RETURN_TO_DECK_POSITION_MODIFIERS
+                pos_key = atom.return_position.name if hasattr(atom.return_position, 'name') else str(atom.return_position)
+                base *= RETURN_TO_DECK_POSITION_MODIFIERS.get(pos_key, 0.60)
 
-        # P55-FIX-3: 对方怪兽ATK_BECOME/DEF_BECOME未知变量估算
-        if atom.type in ("ATK_BECOME", "DEF_BECOME") and atom.target_owner == "OPPONENT":
-            from probability_tables import OPPONENT_ATK_ESTIMATES, OPPONENT_DEF_ESTIMATE
-            # 从scope推断对方怪兽类型→取期望ATK
-            estimated_stat = OPPONENT_ATK_ESTIMATES.get("LINK_MONSTER", 2200)
-            if atom.type == "DEF_BECOME":
-                estimated_stat = OPPONENT_DEF_ESTIMATE
-            # value = -(estimated_stat/500×0.4)×0.6
-            base = -(estimated_stat / 500 * 0.4) * 0.6
+            # P54-ARCH-1: 元效果——计算方式不同于普通原子
+            if atom.meta_effect_type is not None:
+                if atom.type in ATOM_BASE_VALUES:
+                    base = ATOM_BASE_VALUES[atom.type]
 
-        # P52-FIX-2: LP_DAMAGE按damage_amount分段缩放
-        if atom.type == "LP_DAMAGE" and atom.quantity > 0:
-            from probability_tables import LP_DAMAGE_THRESHOLDS
-            damage = atom.quantity
-            scaled_base = 0.18  # 默认≤500
-            for (hi, lo, val) in LP_DAMAGE_THRESHOLDS:
-                if damage >= hi and (lo is None or damage <= lo):
-                    scaled_base = val
-                    break
-            base *= (scaled_base / 0.5)  # 相对于默认base=0.5的修正比例
+            # P55-FIX-3: 对方怪兽ATK_BECOME/DEF_BECOME未知变量估算
+            if atom.type in ("ATK_BECOME", "DEF_BECOME") and atom.target_owner == "OPPONENT":
+                from probability_tables import OPPONENT_ATK_ESTIMATES, OPPONENT_DEF_ESTIMATE
+                estimated_stat = OPPONENT_ATK_ESTIMATES.get("LINK_MONSTER", 2200)
+                if atom.type == "DEF_BECOME":
+                    estimated_stat = OPPONENT_DEF_ESTIMATE
+                base = -(estimated_stat / 500 * 0.4) * 0.6
 
-        # P53-ARCH-8: ATK_BECOME/DEF_BECOME非线性超量级映射
-        # 当目标ATK/DEF≥5000时，自动切换到非线性映射替代原线性公式
-        if atom.type in ("ATK_BECOME", "DEF_BECOME") and atom.quantity >= 5000:
-            from probability_tables import ATK_NORM, DEF_NORM
-            target_val = atom.quantity
-            norm_table = ATK_NORM if atom.type == "ATK_BECOME" else DEF_NORM
-            nonlinear_val = 0.0
-            for (hi, lo, nv) in norm_table:
-                if target_val >= hi and (lo is None or target_val <= lo):
-                    nonlinear_val = nv
-                    break
-            # 替代线性公式：原值=base，现用非线性映射值×0.4
-            base = nonlinear_val * 0.4
+            # P52-FIX-2: LP_DAMAGE按damage_amount分段缩放
+            if atom.type == "LP_DAMAGE" and atom.quantity > 0:
+                from probability_tables import LP_DAMAGE_THRESHOLDS
+                damage = atom.quantity
+                scaled_base = 0.18
+                for (hi, lo, val) in LP_DAMAGE_THRESHOLDS:
+                    if damage >= hi and (lo is None or damage <= lo):
+                        scaled_base = val
+                        break
+                base *= (scaled_base / 0.5)
 
-        atom_value = base * quality * source * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
-        # §3.4: symmetry_multiplier——双方对称效果→×0.80
-        if re.search(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)', effect.condition_text + effect.effect_text):
-            atom_value *= 0.80
-        # §3.4: sequential_dependency_discount——原子级时序依赖折扣
-        # 由 parser 在"那之后"/隐式时序依赖检测时设置，默认 1.0（无折扣）
-        # 取值："那之后"后段原子=0.85，隐式REMOVAL→LP_DAMAGE=0.85，默认=1.0
-        atom_value *= atom.sequential_dependency_discount
-        # P44-GAP-3: 对方自选去除折扣
-        if atom.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
-            atom_value *= self_select_discount
-        total += atom_value
-        max_atom_value = max(max_atom_value, atom_value)
+            # P53-ARCH-8: ATK_BECOME/DEF_BECOME非线性超量级映射
+            if atom.type in ("ATK_BECOME", "DEF_BECOME") and atom.quantity >= 5000:
+                from probability_tables import ATK_NORM, DEF_NORM
+                target_val = atom.quantity
+                norm_table = ATK_NORM if atom.type == "ATK_BECOME" else DEF_NORM
+                nonlinear_val = 0.0
+                for (hi, lo, nv) in norm_table:
+                    if target_val >= hi and (lo is None or target_val <= lo):
+                        nonlinear_val = nv
+                        break
+                base = nonlinear_val * 0.4
+
+            atom_value = base * quality * source * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
+            if re.search(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)', effect.condition_text + effect.effect_text):
+                atom_value *= 0.80
+            atom_value *= atom.sequential_dependency_discount
+            if atom.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
+                atom_value *= self_select_discount
+            total += atom_value
+            max_atom_value = max(max_atom_value, atom_value)
 
     # P45-DIV-FLEX: CHOOSE_ONE模态灵活性溢价
     # §3.3 公式: flexibility_bonus = 0.3 × (num_options - 1)
@@ -382,16 +394,24 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
         flexibility_bonus = 0.3 * (n - 1)
         total = max_atom_value + flexibility_bonus
 
-    # P55-ARCH-2: ConditionalEffectAmplification——条件性效果增强
+    # P55-ARCH-2/P22: ConditionalEffectAmplification——条件性效果增强
+    # 含发动时状态条件概率(P_state)和素材条件概率(P_amplification_condition_met)的独立/联合估算
     if effect.conditional_amplification is not None:
         ca = effect.conditional_amplification
+        # P22: 当 has_activation_state_condition=True 时，使用 estimate_P_state 估算
+        if effect.has_activation_state_condition:
+            from probability_tables import estimate_P_state
+            P_state = estimate_P_state(effect.condition_text + effect.effect_text)
+            amplification_prob = ca.P_amplification_condition_met * P_state
+        else:
+            amplification_prob = ca.P_amplification_condition_met
         for atom in ca.amplified_atoms:
             a_base = atom.base_value if atom.base_value != 0.0 else ATOM_BASE_VALUES.get(atom.type, 0.0)
             if a_base == 0.0:
                 continue
             a_value = a_base * _calculate_quality(atom, card) * _calculate_source(atom)
             a_value *= speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
-            a_value *= ca.P_amplification_condition_met
+            a_value *= amplification_prob
             total += a_value
 
     for cost in effect.costs:
