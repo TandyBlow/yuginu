@@ -23,6 +23,22 @@
 >
 > 新增导航锚点：§2.4 PASSIVE_CONDITIONAL_SELF_DESTROY（P50-ARCH-1）、§2.4 FIELD_ARCHETYPE_LIMIT（P50-ARCH-1）、§3.2.1 NEGATIVE_AURA（P50-FIX-1）、§3.2.2 COST_BANISH_FROM_DECK_NAMED（P50-FIX-8）、§3.4.1 conditional_negative_removability（P50-FIX-5/9/11）、§4.1.1 named_card_requirement_ISD_penalty（P50-FIX-10）、§4.1.1 same_archetype_field_conflict（P50-FIX-7）、§4.3 FIELD_STATE_CONSTRAINT（P50-ARCH-1）、§5.6 field_slot_conflict_discount（P50-FIX-3）、§6.3 indirect_removal_threat（P50-FIX-2）、§6.3 conditional_self_destruct_vul（P50-FIX-2）、§6.2 lone_attacker_discount（P50-FIX-6）、§7 summon_rule_cost（P50-FIX-4）、§9.5 deckbuilding_constraints（P50-ARCH-2）
 >
+> **最新更新 (P51)**：以「娱乐伙伴 槌子巨象」全维度覆盖分析驱动的全面架构修复——
+> 
+> **🔴 架构级修复 (5项)**：
+> ①**条件性通常召唤规则变更（CONDITIONAL_NORMAL_SUMMON_MODIFICATION）**建立（§2.4·§3.2.1·§4.1.1·P51-ARCH-1·~50+卡）——新增trigger_condition枚举覆盖"自己场上有「XX」卡2张以上存在的场合，这张卡可以不用解放作召唤"等条件性通常召唤手续变更；新增NORMAL_SUMMON_COST_REDUCTION原子类型（Z·base=1.8~2.5）建模自身祭品减免价值；ISD新增conditional_tribute_bypass因子——ISD不再纯静态，条件满足时从基础值跃升（如Lv6从7.0→10.0）乘以条件满足概率
+> ②**条件性自身行为限制（PASSIVE_CONDITIONAL_SELF_RESTRICTION）**建立（§2.4·§3.2.1·§3.4.1·P51-ARCH-2·~120+卡）——新增PASSIVE子类型覆盖"自己场上没有其他的「XX」卡存在的场合，这张卡不能攻击"等条件性负面PASSIVE模式；新增SELF_BEHAVIOR_RESTRICTION原子类型（AA·子类型SELF_CANNOT_ATTACK/SELF_CANNOT_ACTIVATE/SELF_CANNOT_BE_USED_AS_MATERIAL）建模"通过满足正向条件来解除"的行为限制；VUL引入conditionally_passive_behavior_modifier——当C不能攻击时对手应对策略改变（可安全忽视→反而降低去除优先级→VUL反向修正）
+> ③**跨效果约束传播层（Cross-Effect Constraint Propagation）**建立（§3.4.3·P51-ARCH-3·~300+卡）——新增cross_effect_constraint_layer在ICP聚合中扫描Card所有Effect，检测Effect[i]的限制产出→封锁Effect[j]触发条件的因果链；受约束Effect[j]的timing_window乘以constraint_satisfaction_discount（×0.0~×0.85）；detect_cross_effect_constraints()自动识别"攻击限制→攻击宣言触发失效"、"不能发动效果→ON_*触发失效"、"召唤限制→召唤触发失效"三类约束传播模式
+> ④**ISD条件性出场成本因子（ISD Conditional Cost Factor）**建立（§4.1.1·P51-ARCH-4·~80+卡）——ISD公式从纯静态扩展为动态：ISD_effective = max(base_ISD, reduced_ISD × P(condition_met | D))，其中P(condition_met | D)基于D中字段卡密度、检索能力估算；与tribute_ease（D中他者支援）正交区分——conditional_cost_factor是"此卡自己帮自己"的维度
+> ⑤**字段协同不对称性（Synergy Asymmetry）**建模（§5.6·P51-ARCH-5·~5000+卡）——trait_synergy不再对称计算"A与B同字段→互相加分"；新增passive_dependency_factor区分"需要字段队友才能发挥功能"的被动依赖型（×0.55~×0.80折扣，高风险依赖）与"为字段队友提供支援"的主动贡献型（×1.15~×1.30溢价，引擎价值）；引入causal_role_detection从效果文本自动判定卡在字段体系中的功能角色
+>
+> **🟡 建模级修复 (3项)**：
+> ⑥**BOUNCE_MASS按目标卡片类型区分默认quantity**（§3.2.1 F·P51-FIX-1·~100+卡）——S/T-only→quantity=2.5（比怪兽-only的3.0更低，因S/T卡常里侧不可见且可重新盖放）；S/T+Monster→quantity=5.0；PENDULUM opponent→quantity自动+2（灵摆刻度永远在场）；里侧S/T被弹回→战略价值折扣×0.7（对方可重新盖放立即使用）
+> ⑦**攻击宣言时"时"（WHEN）语境豁免**（§3.3·P51-FIX-2·~80+卡）——ON_ATTACK_DECLARED+timing_word=WHEN时，timing_word_multiplier从×0.9修正为×1.0。OCG规则下攻击宣言是一个不可分割的单一事件时点，"攻击宣言时"在此上下文中不会错过时点，WHEN惩罚（×0.9折扣）在此场景是过度惩罚
+> ⑧**攻击宣言触发的物理频率上限**（§2.5·P51-FIX-3·~150+卡）——ON_ATTACK_DECLARED触发且无多攻能力的卡，默认每回合最多攻击1次→频率乘数自动修正为×1.2（上限1次/回合而非NO_RESTRICTION的×2.0）。仅当C有多次攻击能力（如"这张卡在同1次战斗阶段中可以作2次攻击"）时保留NO_RESTRICTION×2.0
+>
+> 新增导航锚点：§2.4 CONDITIONAL_NORMAL_SUMMON_MODIFICATION（P51-ARCH-1）、§2.4 PASSIVE_CONDITIONAL_SELF_RESTRICTION（P51-ARCH-2）、§3.2.1 NORMAL_SUMMON_COST_REDUCTION/Z（P51-ARCH-1）、§3.2.1 SELF_BEHAVIOR_RESTRICTION/AA（P51-ARCH-2）、§3.4.3 cross_effect_constraint_propagation（P51-ARCH-3）、§4.1.1 ISD conditional_cost_factor（P51-ARCH-4）、§5.6 synergy_asymmetry（P51-ARCH-5）、§2.5 ON_ATTACK_DECLARED物理频率（P51-FIX-3）、§3.3 WHEN攻击宣言语境豁免（P51-FIX-2）、§3.2.1 BOUNCE_MASS S/T quantity区分（P51-FIX-1）
+>
 > **上版更新 (P49)**：以淘气仙星·科尔奇卡全维度覆盖分析驱动的全面架构修复——
 > 
 > **🔴 架构级修复 (4项)**：
@@ -724,6 +740,8 @@ Effect {
 2. 控制权转移后→ 若PASSIVE文本含"自己场上"→对方获得控制权后C在对方场上，"自己"的参照从原持有者变为新控制者→需重新判定PASSIVE作用域。
 3. 灵摆怪兽在灵摆区（魔陷区）→被动passive_zone=SPELL_TRAP_ZONE，PENDULUM_SCALE_PASSIVE在此区域生效但怪兽态PASSIVE不生效。
 | PASSIVE_SUBSTITUTE | 文本含"可以作为代替"但无"发动"关键词（如"「...的场合，可以作为代替...」"） | **P47新增·FIX-2**：代破效果专用触发条件枚举。代破效果在规则上是永续效果（spell_speed=0，不进入连锁），但其文本常使用触发效果语言（"的场合"）。PASSIVE_SUBSTITUTE 明确区分代破的"伪触发式文本 + 永续本质"——与 ON_DESTROYED（真正的触发式枚举）和 PASSIVE（传统永续枚举）相区别。判定流程：在触发条件判定中，代破检测（含"作为代替"关键词）必须在 ON_* 匹配之前执行；匹配到代破模式后，trigger_condition 设为 PASSIVE_SUBSTITUTE，而非 ON_DESTROYED。此枚举具有以下规则：(1) spell_speed强制=0；(2) timing_window=1.0（持续适用）；(3) frequency_restriction使用RESOURCE_BOUNDED或卡的频率声明（取min）；(4) timing_word=N/A；(5) 不参与§3.3的时机窗口乘数计算。提取正则：同代破原子提取正则（见 §3.2.1 S）。详见下文 §2.3 代破效果触发判定的优先级规则（P47补充） |
+| **CONDITIONAL_NORMAL_SUMMON_MODIFICATION** | **"自己场上有「XX」卡N张以上存在的场合，这张卡可以不用解放作召唤" / "[条件]的场合，这张卡可以不用解放作召唤"** | **P51新增·ARCH-1**：条件性通常召唤规则变更。语义本质：在特定场上条件下，此卡的通常召唤手续被临时修改（祭品数减少）。此效果既不是效果发动（不进入连锁，spell_speed=0），也不是永续效果（仅在进行通常召唤时适用），更不是SUMMON_RULE（非硬约束）。判定优先级：在触发条件判定中，此枚举在PASSIVE/SUMMON_RULE检测之后、IGNITION/ON_*之前执行。提取正则：`(.+?)的场合[,，]这张卡可以不用解放作召唤` / `(.+?)存在的场合[,，]这张卡可以不用解放作召唤`。条件字段指定数量（如"2张以上"）→提取条件阈值存入condition_threshold字段。spell_speed=0（不进入连锁），timing_window=N/A（非触发式），frequency=N/A。对应原子类型：NORMAL_SUMMON_COST_REDUCTION（§3.2.1 Z）。ISD中的处理见§4.1.1 ISD conditional_cost_factor（P51-ARCH-4）。影响范围：~50+卡（「可变机兽 炮手龙」「神兽王 巴巴罗斯」「雾之王」「神禽王 亚力克特尔」等） |
+| **PASSIVE_CONDITIONAL_SELF_RESTRICTION** | **"自己场上没有其他的「XX」卡存在的场合，这张卡不能攻击" / 「[否定条件]的场合，这张卡不能[行为]」** | **P51新增·ARCH-2**：条件性自身行为限制（PASSIVE子类型）。语义：当条件不满足时，C自身的行为能力被限制（不能攻击/不能发动效果/不能作为素材）。与PASSIVE_CONDITIONAL_SELF_DESTROY（P50-ARCH-1·条件不满足→自毁）的关键区别：此类型是"条件不满足→限制行为"，而非"条件不满足→消灭自身"。与NEGATIVE_AURA（P50-FIX-1·影响其他怪兽的光环型负面）的区别：此类型是对C自身施加的限制。判定流程：在触发条件判定中，先检测"没有...的场合，这张卡不能[攻击/发动/...]"模式→若匹配→trigger_condition=PASSIVE_CONDITIONAL_SELF_RESTRICTION。spell_speed=0（PASSIVE类，不进入连锁），timing_window=1.0（持续适用）。条件满足概率（P(condition_met)）通过condition_satisfaction_probability建模（见§3.4.1 P51扩展）。对应原子类型：SELF_BEHAVIOR_RESTRICTION（§3.2.1 AA）。提取正则：`(?:自己|己方)场上没有其他的?「([^」]+)」卡存在的场合[,，]这张卡不能(攻击|发动|作为.{0,10}素材)` / `没有(.+?)的场合[,，]这张卡不能(.+?)[。．.]`。影响范围：~120+卡（「护封剑之剑士」"不能直接攻击"、「机动要犀 铁犀三角龙」「光道猎犬 雷光」条件性不能攻击等）。详见VUL影响建模（§6.3 P51扩展：条件性行为限制的对手应对策略改变） |
 | IGNITION | 无触发条件，主要阶段主动发动 | 起动效果 |
 | ON_ANY | 无条件，随时可发动（如手坑的"丢弃发动"） | |
 | ON_ACTIVATION_CONDITIONAL | "自己/对方场上有[条件]的场合才能发动" | 魔法/陷阱卡带场上条件才能发动（非怪兽自身存在区域的条件） |
@@ -1229,6 +1247,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 **P36新增·GAP修复**：墓地触发回收效果的物理频率约束——对满足以下全部条件的NO_RESTRICTION RECOVER_* / SEARCH_* 原子，frequency_multiplier 自动降级为 ×1.5（SOFT_OPT等效）：(1) trigger_condition ∈ {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_SENT_TO_GY, ON_BANISHED}（墓地/除外区触发的被动效果）；(2) 效果产出"加入手卡" / "在自己场上特殊召唤"（即回收/再生类原子，卡从墓地/除外区转移到手卡/场上后离开原触发位置）；(3) frequency_restriction == NO_RESTRICTION。理由：墓地触发→回收→卡离开墓地的效果，每次触发后卡已不在原位，要再次触发需要：(i) 卡再次从手卡/场上进入墓地；(ii) 再次满足触发条件。这个"在墓地→触发→离开墓地→再次回墓地→再次触发"的循环需要一个完整回合的周转，物理上无法连续触发。NO_RESTRICTION ×2.0 无视了这种隐式物理约束。此修正与上述物理一次性修正的区别：前者针对"出场即触发→效果后离场"模式（×1.0），此修正针对"在墓地触发→回收后离开墓地→可循环但需周转"模式（×1.5）。若OCG裁定确认该卡可在同一回合内完成循环（需外部数据），可手动覆盖回 ×2.0 |
 **P48-FIX-3·不可逆离场触发物理一次性约束**：对满足以下全部条件的NO_RESTRICTION效果，frequency_multiplier 自动修正为 ×1.0（等效ONE_TIME_USE）：(1) trigger_condition ∈ {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_BATTLE_DESTROYED, ON_SENT_TO_GY, ON_BANISHED, ON_TRIBUTED, ON_USED_AS_MATERIAL}（不可逆离场事件——卡从场上永久移走，同一copy不可能再次经历同类事件）；(2) 效果原子中不存在自我回收类型（SS_SELF_FROM_GY, SS_SELF_FROM_BANISH, SS_SELF_FROM_HAND_GY, RECOVER_TO_HAND, RECOVER_TO_FIELD, RECOVER_TO_DECK, SELF_RETURN_TO_HAND）——即触发后卡留在墓地/除外区，不会回到可再次被破坏的位置；(3) frequency_restriction == NO_RESTRICTION。理由：以薰风松鼠为例——"被卡的效果破坏送去墓地时，从卡组特召1只薰风怪兽"。触发后卡留在墓地，（a）不会自动返回场上；（b）没有"从墓地特召自身"的自我再生能力；（c）要再次触发需要完整的"苏生→再出场→再次被破坏→再次送墓"循环，这需要至少两张外部卡（苏生卡+破坏卡）配合。物理上每copy只能触发一次，不能复用。此修正区别于P36的墓地回收约束（×1.5）——P36针对"触发后卡离开墓地"的回收型效果（卡离开墓地后可能通过其他手段重新回墓地→再触发→有一定循环性），而此修正针对"触发后卡留在墓地"的非回收型效果（卡静止在墓地中，不可能再次经历被破坏事件）。影响范围：~300+张使用"被破坏时从卡组特召其他怪兽"、"被送去墓地时发动"等非自我回收的浮游/遗言效果卡片 |
 **P42新增·GAP-5·Spirit专属**：Spirit怪兽回手效果的物理频率约束——对满足以下全部条件的NO_RESTRICTION SELF_RETURN_TO_HAND 原子，frequency_multiplier 自动修正为 ×1.0（等效ONE_TIME_USE）：(1) C.is_spirit == True 或 C.inferred_spirit == True（该卡为灵魂怪兽）；(2) 效果含 SELF_RETURN_TO_HAND 原子；(3) frequency_restriction == NO_RESTRICTION（文本无频率声明，如灵魂鸟-巫鹤的效果②）。理由：一只Spirit怪兽在一次出场期间只能经历一次"自身召唤的回合的结束阶段"——回合结束回手后卡已不在场上，同一copy不可能再次触发回手效果（除非被重新召唤→再存活一回合→再次到结束阶段，这需要额外通召权+额外回合，是完整循环而非重复触发）。此约束的物理本质是：Spirit回手是"一次出场→一次回手"的一对一关系，每copy每出场一次只发生一次回手，不存在同一copy反复触发的可能。若考虑"回手→下回合再通召→再回手"的循环，此循环速率远低于SOFT_OPT（每回合只能通召一次，Spirit的通召权是竞争性资源），故 ×1.0 是最保守的估计。若OCG裁定确认该Spirit怪兽可通过其他手段（如"二重召唤"）在同一回合重新出场并再次回手（需外部数据），可手动覆盖为 ×1.5。此修正与P35的物理一次性修正（触发条件白名单）和P36的墓地回收物理约束（墓地触发→回收→离开墓地）均不同——GAP-5是Spirit专属的机制性约束，作用于"自身召唤事件→结束阶段回手"的复合触发路径 |
+**P51新增·FIX-3·攻击宣言触发的物理频率上限**：对满足以下全部条件的NO_RESTRICTION效果，frequency_multiplier 自动修正为 ×1.2（而非NO_RESTRICTION默认的×2.0）：(1) trigger_condition == ON_ATTACK_DECLARED（效果在攻击宣言时触发）；(2) 该卡不具备多次攻击能力（effect_text中不含"这张卡在同1次战斗阶段中可以作2次攻击"、"可以向对方怪兽全部各作1次攻击"等多攻声明）；(3) frequency_restriction == NO_RESTRICTION。理由：一只怪兽在没有多攻能力的情况下，每回合默认只能攻击1次→攻击宣言触发效果的最大物理上限=1次/回合。NO_RESTRICTION的×2.0假设了约2次/回合的可复用性，显著高于物理上限。×1.2修正反映"即使无频率声明，每回合最多使用1次"的现实——比ONE_TIME_USE(×1.0)略高（考虑到卡片可连续多回合使用），但远低于自由复用的×2.0。若C具备多攻能力（如装备了"恶魔之斧"类可多攻的卡）→ 保留NO_RESTRICTION×2.0（多攻使每回合可触发多次）。若文本含HARD_OPT声明→ 按min规则取更严格者（×1.0 < ×1.2 → 最终×1.0）。影响范围：~150+张使用ON_ATTACK_DECLARED触发且无频率声明/多攻能力的卡片（如槌子巨象效果③等） |
 | ONE_TIME_USE | 天然一次性（魔法/陷阱卡发动后送墓） | 仅一次性使用，不可循环 |
 | HARD_OPT_CARDNAME | "这个卡名的效果1回合只能使用1次" | 全卡 Hard OPT |
 | HARD_OPT_CARDNAME_VARIANT_LAUNCH | "「XX」在1回合只能发动1张" | 卡名级发动次数限制（与HARD_OPT_CARDNAME同效，frequency_multiplier=1.0） |
@@ -2713,7 +2732,13 @@ DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有�
 **P48新增·DESTROY_MASS/BOUNCE_MASS全体去除原子类型（INFRA-5/GAP-4修复）**：当效果文本含"全部"关键词时（如"对方场上的怪兽全部破坏"），去除作用域覆盖对方场上全体怪兽，不再使用quantity=99的legacy回退。分别映射为独立原子类型：
 - `DESTROY_MASS`：base_value=3.5（单张去除×1.75，反映全体破坏的战略价值高于单张），使用期望值模型 quantity=3（一般对方面场上2~4只怪兽，取中位3）
 - `BOUNCE_MASS`：base_value=3.2（全体弹回），quantity=3，target_owner="OPPONENT"
-- `BANISH_MASS`（合并处理）：当"全部"+"除外"→BANISH原子×quantity=3
+  - **P51-FIX-1·BOUNCE_MASS按目标卡片类型区分默认quantity**：全体弹回的默认quantity应按目标的卡片类型动态调整，而非固定为3（原值基于"对方场上怪兽期望数"假设）：
+    - 目标为**S/T-only**（如"对方场上的魔法·陷阱卡全部回到持有者手卡"）→ quantity=2.5。比怪兽-only更低，因：(1) S/T卡常以里侧形式存在于场上，实际可见/可确认的S/T期望数低于怪兽；(2) 里侧S/T被弹回后对方可立即重新盖放（战略价值折扣×0.7，对方"免费重置使用时机"）
+    - 目标为**Monster-only**（如"对方场上的怪兽全部回到持有者手卡"）→ quantity=3.0（默认值，与原值一致）
+    - 目标为**S/T+Monster**（如"对方场上的卡全部回到持有者手卡"）→ quantity=5.0（怪兽+S/T期望总数）
+    - 目标含**灵摆区**（对方灵摆卡组）→ quantity自动+2（双刻度永远在场，额外增加2张弹回期望）
+    - **里侧S/T弹回折扣**：若scope中包含SPELL/TRAP且不含"表侧表示"限定→弹回quantity中含里侧S/T部分→该部分quantity×0.7折扣（对方可重新盖放立即使用，战略价值下降30%）
+  - 适用范围：~100+张使用"全部回到手卡"/全体弹回效果的卡片。详见§3.3 removal_diminishing_factor中S/T vs Monster的区分处理 |（合并处理）：当"全部"+"除外"→BANISH原子×quantity=3
 与DESTROY/BANISH/BOUNCE的区别：单张去除使用固定quantity=1，全体去除使用期望quantity=3并通过独立base_value反映战略溢价。两个维度共同作用：(1) base_value更高（3.5 vs 2.0，+75%战略溢价）；(2) quantity从1变为3（覆盖更多目标）。净价值 ≈ 3.5×3×quality × timing × freq ≈ 比单张去除高约5倍，合理反映全体去除的场面影响力
 
 **P48新增·响应型去除检测 is_responsive_removal（GAP-8修复）**：当去除效果在对方发动卡/效果时作为响应发动（如"对方把怪兽的效果发动时，以那只怪兽为对象才能发动。那只怪兽破坏"），标记is_responsive_removal=True。此标记触发：(1) base_value×1.25溢价——响应型去除具有打断对方展开的战略价值；(2) timing_window受ON_OTHER_CARD_ACTIVATE约束（0.40×sub_type折扣）。检测正则：`对方.{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏` |
@@ -3108,6 +3133,7 @@ duration_patterns = {
 | LOCK_BANISH_ACTIVATION | 1.5 | 不能发动除外区卡的效果 |
 | LOCK_DECK_TO_GY | 3.0 | （P31新增·GAP-1）不能从卡组把卡送去墓地（堆墓封锁 / Mill Lock）。如「次元要塞兵器」。堆墓封锁的博弈价值介于 LOCK_SS_FROM_DECK(3.0) 和 LOCK_SS_FROM_EXTRA(2.5) 之间——几乎所有卡组都有某种堆墓需求。若为"双方"对称封禁→价值×0.8（对称惩罚） |
 | **NEGATIVE_AURA** | **-2.0~-4.0** | **（P50新增·FIX-1）光环型负面PASSIVE**：只要C在怪兽区存在，对**己方其他怪兽**施加负面约束。与LOCK（限制玩家操作）不同——NEGATIVE_AURA是"在场时向周围辐射的持续性负面"，仅影响C以外的己方怪兽，C自身不受限。典型文本："只要这张卡在怪兽区域存在，其他的自己怪兽不能攻击宣言"。三维建模：(1) **scope_factor**：SELF_OTHER_MONSTERS（×0.70，仅己方其他怪兽）vs ALL_OTHER_MONSTERS（×0.85，双方其他怪兽）vs SELF_ALL_MONSTERS（×0.55，含自身的全场）；(2) **aura_type**：CANNOT_ATTACK（base=-2.5） / CANNOT_ACTIVATE_EFFECT（base=-3.0） / ATK_DEF_REDUCE（base=-1.5） / CANNOT_BE_USED_AS_MATERIAL（base=-2.0）；(3) **duration_factor**：WHILE_ON_FIELD（×0.9，可被去除解除）vs WHILE_IN_MONSTER_ZONE（×0.85，更窄）vs UNCONDITIONAL_PERMANENT（×1.0）。**strategic_mitigation折扣**：若C自身有其他效果可主动解除NEGATIVE_AURA（如C有PASSIVE_CONDITIONAL_SELF_DESTROY→玩家通过去除场地魔法触发C自毁→解除光环），额外提供conditional_negative_removability折扣（×0.7~×0.85，见§3.4.1 P50-FIX-5）。在ICP中作为负值原子参与计分。提取正则：`只要这张卡在(?:怪兽[卡]?区域|场上)(?:表侧表示)?存在.{0,5}其他的自己怪兽不能(.{0,20})` / `只要这张卡在怪兽区域存在.{0,5}其他的自己怪兽不能攻击宣言` |
+| **SELF_BEHAVIOR_RESTRICTION** | **-0.5~-2.5** | **（P51新增·ARCH-2·AA）条件性自身行为限制**：当条件不满足时，C自身的行为能力被限制。与NEGATIVE_AURA（影响其他怪兽的光环负面）的关键区别：(1) 此限制作用于**C自身**而非他者；(2) 此限制是**条件性**的——条件满足时自动解除。子类型：(a) **SELF_CANNOT_ATTACK**（base=-1.8）：条件不满足时此卡不能攻击宣言。核心惩罚：失去攻击能力的怪兽从"可攻可守"降级为"只能防守"——但2600ATK作为墙壁仍有价值。(b) **SELF_CANNOT_DIRECT_ATTACK**（base=-0.6）：仅不能直接攻击，仍可攻击怪兽。(c) **SELF_CANNOT_ACTIVATE**（base=-2.5）：不能发动效果——对效果怪兽而言这是最严厉的惩罚。(d) **SELF_CANNOT_BE_USED_AS_MATERIAL**（base=-1.2）：不能作为融合/同调/链接/超量素材。**condition_satisfaction_adjustment**：condition_satisfaction_probability（见§3.4.1 P51扩展）决定"实际有多少时间限制生效"。净扣分=base_value×(1-P(condition_met))。**VUL修正**：当C因不能攻击而成为被动防御墙时：(1) 对手可安全忽视→降低去除优先级→VUL反向修正+0.3（"不易被针对"）；(2) 但若DEF偏低（<2000）→仍易被战破→VUL-0.5（"被忽视≠安全"）。两者取加权。提取正则见PASSIVE_CONDITIONAL_SELF_RESTRICTION触发条件（§2.4 P51-ARCH-2）。在ICP中作为负值原子参与计分（通过§3.4.1设计性负面扩展路径）。影响范围：~120+卡 |
 
 **LOCK 效果的范围修饰符**：
 
@@ -3711,6 +3737,54 @@ anti_chain_score = base_value × duration_modifier × 0.25（ANTI_CHAIN专用缩
 
 ---
 
+**Z. 自身通常召唤成本减免（NORMAL_SUMMON_COST_REDUCTION·P51新增·ARCH-1）**
+
+判定边界：卡片自身的效果文本声明在特定条件下可以减免自身的通常召唤手续（祭品数量减少）。与TRIBUTE_SUBSTITUTE_DOUBLE（U·§3.2.1·"此卡可作为2只祭品"，方向相反——是为他者提供支援）和tribute_ease（§4.1.1·D中他者提供的支援）的关键区别：此原子是**卡片自身减免自己的出场成本**。
+
+**子类型及基准价值**：
+
+| 子类型 | 价值 | 说明 |
+|--------|------|------|
+| NORMAL_SUMMON_COST_REDUCTION_CONDITIONAL | 2.0 | 条件性减免：需要满足场上条件才能免祭品（如"自己场上有XX卡2张以上存在的场合，这张卡可以不用解放作召唤"）。base=2.0反映"条件满足→Lv5-6从7.0ISD提升至10.0ISD"的价值增量 |
+| NORMAL_SUMMON_COST_REDUCTION_UNCONDITIONAL | 2.5 | 无条件减免（如"这张卡可以不用祭品作通常召唤。那个场合，这张卡的原本攻击力变成1400"）。base=2.5，但因为通常伴有面板惩罚（ATK降低），实际净收益需扣除面板惩罚 |
+| NORMAL_SUMMON_COST_DOUBLE_REDUCTION | 3.5 | 双祭品减免：Lv7+怪兽条件性免2只祭品（如"神兽王 巴巴罗斯"—3只祭品版免2只）。base=3.5，反映"Lv7+从ISD=4.0提升至7.0~10.0"的更大价值增量 |
+
+**关键属性**：
+- `trigger_condition`：CONDITIONAL_NORMAL_SUMMON_MODIFICATION（触发时已正确判定）
+- `spell_speed`：0（不进入连锁——这是通常召唤手续的规则变更，非发动类效果）
+- `condition_threshold`：从条件文本提取的阈值（如"2张以上"）。在ISD conditional_cost_factor中使用
+- `condition_text`：条件文本（如"自己场上有「娱乐伙伴」卡2张以上存在"）。提取条件涉及的字段名用于ISD中P(condition_met|D)的估算
+
+**提取正则（简体中文）**：
+```regex
+# CONDITIONAL_REDUCTION（条件性减免）
+(.+?)的场合[，,]这张卡可以不用解放作召唤
+(.+?)存在的场合[，,]这张卡可以不用解放作召唤
+
+# UNCONDITIONAL_REDUCTION（无条件减免）
+这张卡可以不用(?:解放|祭品)作(?:通常)?召唤
+
+# DOUBLE_REDUCTION（双祭品减免·Lv7+）
+这张卡可以不用(?:解放|祭品)作(?:上级)?召唤  # 对Lv7+卡匹配
+```
+
+**ISD中的处理（见§4.1.1 ISD conditional_cost_factor）**：
+此原子不在ICP中直接贡献价值（它不是"发动→产生收益"），而是在ISD中作为修正因子：
+```
+ISD_effective = max(base_ISD(Lv), reduced_ISD × P(condition_met | D))
+# 例：槌子巨象Lv6 → base_ISD=7.0（需1祭品）
+# 效果①条件下reduced_ISD=10.0（免祭品）
+# P(condition_met | D) = D中EM卡密度估算
+# → ISD_effective = max(7.0, 10.0 × 0.65) = 6.5~10.0
+```
+
+**与VUL的关系**：
+此原子本身不改变VUL（不改变卡在场上的存活性），但间接影响——更高的ISD意味着卡更容易出场→VUL中"出场后存活"的窗口概率略微提升（更快出场=更早开始发挥作用）。
+
+**影响范围**：~50+卡（「可变机兽 炮手龙」「神兽王 巴巴罗斯」「雾之王」「神禽王 亚力克特尔」「娱乐伙伴 槌子巨象」等）
+
+---
+
 **X. 纯战力/身板价值（BATTLE_STAT_VALUE·P37新增·通常怪兽覆盖修复）**
 
 判定边界：怪兽自身的 ATK/DEF/等级赋予其基本的"场上存在价值"——这是一张卡即使没有任何效果文本也能在游戏中发挥的核心功能。此原子不是从效果文本提取，而是从卡片数据库字段（ATK/DEF/Level）通过统计基线模型机械计算。
@@ -3932,6 +4006,29 @@ BATTLE_STAT_VALUE_icp = base_value × quality_multiplier × source_location_mult
 - 在 Effect 对象的 timing_word 字段中：若值为 WHEN（"时"），则该 Effect 的所有原子效果的总价值 × 0.85（比遗言的 0.6 宽松，因普通触发效果通常比离场遗言不易卡时点）
 - 在 ICP 聚合时，timing_word == WHEN 的 Effect 的所有原子价值 × 0.85
 - 对 CONDITIONAL_IGNITION_FROM_* 类型的"时"判定：由于这类效果从手卡/墓地发动，通常不受 chain link 排布影响，不适用此惩罚
+
+**P51-FIX-2·攻击宣言时"时"（WHEN）语境豁免**：
+
+当 trigger_condition == ON_ATTACK_DECLARED 且 timing_word == WHEN 时，timing_word_multiplier 从 ×0.85 修正为 ×1.0。理由：
+
+1. **攻击宣言是单一事件时点**：在OCG规则下，攻击宣言是一个不可分割的单一事件。与"怪兽被破坏时"等可被其他效果插入连锁的复合事件不同，攻击宣言事件本身不会因为其他效果的连锁而"错过"——攻击宣言声明→攻击宣言时点→效果发动→连锁处理，整个流程中攻击宣言事件是确定的
+2. **"攻击宣言时"在此上下文中语义等同于"场合"**：从OCG裁定实践来看，使用"时"字样的攻击宣言触发效果同样不会错过时点（反例：如果此卡因效果不能攻击，则根本不会有攻击宣言——这是物理约束，不是timing问题）
+3. **此前×0.85惩罚是过度保守的**：此惩罚源于对"时"在连锁响应中可能卡时点的假设，但攻击宣言场景不满足此假设的前提
+
+**适用范围**：
+- ON_ATTACK_DECLARED + timing_word == WHEN → ×1.0（豁免）
+- ON_ATTACK_DECLARED + timing_word == IF → ×1.0（本来就无惩罚，不变）
+- 其他 ON_* + timing_word == WHEN → 维持 ×0.85（如 ON_DESTROYED+WHEN 仍有卡时点风险）
+
+**提取逻辑**：
+```python
+if effect.trigger_condition == ON_ATTACK_DECLARED and effect.timing_word == WHEN:
+    timing_word_multiplier = 1.0  # P51-FIX-2豁免
+elif effect.timing_word == WHEN:
+    timing_word_multiplier = 0.85  # 通用WHEN惩罚
+```
+
+影响范围：~80+张使用"攻击宣言时"触发措辞的卡片（如槌子巨象效果③、各种攻击宣言时发动的效果等）。此前×0.85导致这些效果的ICP被系统性低估15%——修复后恢复至正确估值 |
 
 遗言效果的价值 = 遗言产出物的价值 × 触发概率乘数 × 时机乘数。
 
@@ -5222,6 +5319,125 @@ if C有design_cost（§3.4.1）:
             # 此折扣在design_cost层面减少扣分——两者方向一致、维度不同
 ```
 
+**P51扩展·条件性自身行为限制的设计成本建模（ARCH-2补充）**：
+
+P50的设计性负面建模仅覆盖"自毁型负面"（DESTROY+OWN，召唤时触发），未覆盖"条件性自身行为限制"（PASSIVE_CONDITIONAL_SELF_RESTRICTION）这一大类设计成本。P51扩展新增以下检测和评分路径：
+
+```python
+def conditional_self_restriction_design_cost(C):
+    """
+    对PASSIVE_CONDITIONAL_SELF_RESTRICTION类型的负面效果计算设计成本。
+    核心原理："在条件不满足时限制自身行为"是设计者为平衡卡的强度
+    而有意植入的约束——它不是偶然的弱点，而是蓄意的设计成本。
+    """
+    total_cost = 0.0
+    
+    for effect in C.effects:
+        if effect.trigger_condition != PASSIVE_CONDITIONAL_SELF_RESTRICTION:
+            continue
+        
+        # 提取限制类型
+        restriction_type = extract_self_restriction_type(effect)
+        # 可能的子类型：SELF_CANNOT_ATTACK, SELF_CANNOT_ACTIVATE, 
+        #              SELF_CANNOT_BE_USED_AS_MATERIAL, SELF_CANNOT_DIRECT_ATTACK
+        
+        # 提取条件
+        condition_desc = extract_condition_from_effect(effect)
+        # 如："自己场上没有其他的「娱乐伙伴」卡存在"
+        
+        # === 条件满足概率估算 ===
+        # P(条件满足 | D中有足够字段卡密度)
+        archetype_in_condition = extract_archetype_from_condition(condition_desc)
+        if archetype_in_condition:
+            # D中该字段卡密度
+            field_density = count_cards_with_archetype(D, archetype_in_condition) / len(D)
+            # 场上期望已有数 = f(D中检索能力, 展开速度)
+            # 简化：P(条件满足) = min(1.0, field_density × 3.0)
+            # 3.0系数反映"卡组中每1/3比例字段卡≈能铺开1张字段卡在场"
+            p_condition_met = min(1.0, field_density * 3.0)
+        else:
+            # 非字段条件（如"自己场上有怪兽存在"）
+            p_condition_met = 0.80  # 较容易满足
+        
+        # === 基础设计成本 ===
+        # 不同限制类型的成本权重
+        restriction_cost_weights = {
+            SELF_CANNOT_ATTACK: 1.8,          # 攻击是怪兽的基础功能，失去攻击≈半残
+            SELF_CANNOT_DIRECT_ATTACK: 0.6,    # 仅不能直接攻击，仍可攻击怪兽
+            SELF_CANNOT_ACTIVATE: 2.5,         # 不能发动效果≈完全无用
+            SELF_CANNOT_BE_USED_AS_MATERIAL: 1.2,  # 不能作为素材≈功能性受限
+        }
+        base_restriction_cost = restriction_cost_weights.get(restriction_type, 1.5)
+        
+        # === 条件性折扣 ===
+        # 高P(条件满足)→限制很少触发→设计成本低
+        # 低P(条件满足)→限制经常触发→设计成本高
+        condition_discount = 1.0 - p_condition_met  # P(条件不满足)=P(限制生效)
+        
+        # === 可解除性修正 ===
+        # 玩家能否通过主动操作解除限制？
+        # 条件为"有其他XX卡在场"→可通过召唤解除→可解除性高
+        removability = 0.0
+        if "没有其他的" in condition_desc or "不存在" in condition_desc:
+            # 需要满足正向条件→可通过召唤/检索来解除
+            removability = 0.25  # 25%的价值恢复（"虽然有限制但我可以主动解除"）
+        elif "没有" in condition_desc:
+            # 需要消除某个状态→更难主动解除
+            removability = 0.10
+        
+        # === 净设计成本 ===
+        restriction_cost = base_restriction_cost * condition_discount * (1.0 - removability)
+        total_cost += restriction_cost
+        
+        # === P50-FIX-11兼容：因果链折扣 ===
+        # 若此负面与C的其他效果形成因果链（如限制→触发另一效果）
+        # → 负面是"设计性前置"，cost进一步打折扣
+        if has_causal_chain_from_restriction(C, effect):
+            total_cost *= 0.6  # 复用P50-FIX-11的折扣逻辑
+    
+    return total_cost
+
+
+def extract_self_restriction_type(effect):
+    """从效果文本提取自身行为限制的原子子类型"""
+    text = effect.effect_text
+    if "不能攻击" in text:
+        if "直接攻击" in text:
+            return SELF_CANNOT_DIRECT_ATTACK
+        return SELF_CANNOT_ATTACK
+    if "不能发动" in text:
+        return SELF_CANNOT_ACTIVATE
+    if "不能作为" in text and ("素材" in text or "同调" in text or "融合" in text or "链接" in text or "超量" in text):
+        return SELF_CANNOT_BE_USED_AS_MATERIAL
+    return SELF_CANNOT_ATTACK  # 默认fallback
+```
+
+**槌子巨象示例应用**：
+```
+效果②: PASSIVE_CONDITIONAL_SELF_RESTRICTION
+  - restriction_type = SELF_CANNOT_ATTACK
+  - condition_desc = "自己场上没有其他的「娱乐伙伴」卡存在"
+  - archetype_in_condition = "娱乐伙伴"
+  - field_density = 假设D中15/40=0.375（典型EM卡组）
+  - p_condition_met = min(1.0, 0.375 × 3.0) = 1.0（EM卡组中极易满足）
+  - condition_discount = 1.0 - 1.0 = 0.0
+  - 解读：在纯EM卡组中，效果②的限制几乎不触发→设计成本接近0
+  
+  但若在非EM卡组（仅投入此卡，0张其他EM卡）：
+  - field_density = 0.0 → p_condition_met = 0.0
+  - condition_discount = 1.0 → 限制总是生效
+  - restriction_cost = 1.8 × 1.0 × 0.75 = 1.35
+  - 解读：此卡在非EM卡组中是"不能攻击的2600ATK墙壁"→设计成本显著
+  
+  → 框架通过条件概率自然地给出"此卡在EM卡组中价值高于非EM卡组"的评分差异
+```
+
+**与P50-FIX-5 conditional_negative_removability的关系**：
+- P50-FIX-5建模"通过自毁来解除光环负面"的嵌套设计弹性（正面bonus）
+- 本P51扩展建模"通过满足正向条件来解除自身限制"的条件性设计成本（负面cost）
+- 两者方向不同：(1) P50-FIX-5奖励"有自毁出口"的设计灵活性；(2) P51扩展核算"限制在条件不满足时确实存在"的现实成本
+- 两者可同时作用于同一张卡（如C同时有PASSIVE_CONDITIONAL_SELF_RESTRICTION和PASSIVE_CONDITIONAL_SELF_DESTROY）
+
 ### 3.4.2 资源转换效率模型（P36新增·GAP修复）
 
 对于"付出 X → 获得 Y"型的效果链（如废铁金刚：通召权 + 手卡 + 本家破坏效果 → 回收墓地1只废铁怪兽），框架应补充一个**资源转换效率**的度量，量化"投入产出比"。
@@ -5372,7 +5588,151 @@ if 满足上述检测条件:
 
 魔法/陷阱卡：ATK/DEF 视为 0，不贡献 ATK_DEF 分。
 
-### 3.4.3 通常怪兽 ICP 替代计算路径（P37新增·通常怪兽覆盖修复）
+### 3.4.3 跨效果约束传播层（Cross-Effect Constraint Propagation·P51新增·ARCH-3）
+
+**设计背景**：框架的ICP聚合（§3.4）按Effect独立计算——每个Effect有独立的timing_window、frequency、quality乘数，不与其他Effect交互。但现实中的卡牌设计经常让效果间产生条件耦合：一个Effect的限制性产出（如"不能攻击"）直接封锁另一个Effect的触发前提（如"攻击宣言时"）。这种"负面约束传播"在独立计分中被完全忽视，导致整体卡片价值被错误地按各效果独立求和评估。
+
+**核心机制**：cross_effect_constraint_propagation在ICP聚合之后、clamp之前，扫描Card的所有Effect，检测是否存在"Effect[i]的原子产出→限制Effect[j]的触发条件"的因果链。若存在，Effect[j]的timing_window_multiplier乘以约束满足折扣（constraint_satisfaction_discount），反映"必须先解除约束才能触发"的现实。
+
+**三类约束传播模式检测**：
+
+```python
+def detect_cross_effect_constraints(C):
+    """
+    扫描Card的所有Effect，建立约束传播有向图(G=(V,E))。
+    节点V = {Effect[i] for i in range(len(C.effects))}
+    有向边E = {(i,j) | Effect[i]的产出约束Effect[j]的触发条件}
+    """
+    constraints = []
+    
+    for i, eff_i in enumerate(C.effects):
+        for j, eff_j in enumerate(C.effects):
+            if i == j:
+                continue
+            
+            # === 模式1：攻击限制→攻击宣言触发失效 ===
+            # Effect[i]含"不能攻击"限制（SELF_BEHAVIOR_RESTRICTION/SELF_CANNOT_ATTACK
+            # 或RIDER_CANNOT_ATTACK或NEGATIVE_AURA限制自身攻击）
+            # → Effect[j]的trigger_condition=ON_ATTACK_DECLARED
+            if has_attack_restriction(eff_i) and eff_j.trigger_condition == ON_ATTACK_DECLARED:
+                # 检测：限制是否仅针对C自身
+                restriction_scope = get_restriction_scope(eff_i)
+                if restriction_scope == SELF_ONLY or restriction_scope == SELF_CONDITIONAL:
+                    # C自身被限制攻击→无法触发ON_ATTACK_DECLARED
+                    constraints.append(CrossEffectConstraint(
+                        source=i, target=j,
+                        constraint_type=ATTACK_BLOCKED,
+                        satisfaction_discount=calc_attack_constraint_discount(eff_i, C)
+                    ))
+            
+            # === 模式2：条件性自身行为限制→效果发动失效 ===
+            # Effect[i]含SELF_BEHAVIOR_RESTRICTION（如"不能发动效果"子类型）
+            # → Effect[j]的trigger_condition∈{IGNITION, CONDITIONAL_IGNITION_*, ON_*}
+            if has_activation_restriction(eff_i):
+                restricted_triggers = [ON_SUMMON, ON_SPECIAL_SUMMON, IGNITION, 
+                    CONDITIONAL_IGNITION_FROM_HAND, CONDITIONAL_IGNITION_FROM_GY]
+                if eff_j.trigger_condition in restricted_triggers:
+                    constraints.append(CrossEffectConstraint(
+                        source=i, target=j,
+                        constraint_type=ACTIVATION_BLOCKED,
+                        satisfaction_discount=0.0 if is_self_activation(eff_j) else 0.3
+                    ))
+            
+            # === 模式3：召唤限制→召唤触发失效 ===
+            # Effect[i]含"不能特殊召唤"限制（SS_RESTRICTION前导、LOCK_SELF_SS等）
+            # → Effect[j]的trigger_condition∈{ON_SUMMON, ON_SPECIAL_SUMMON, ON_NORMAL_SUMMON}
+            if has_summon_restriction(eff_i):
+                restricted_triggers = [ON_SUMMON, ON_SPECIAL_SUMMON, ON_NORMAL_SUMMON, ON_FLIP_SUMMON]
+                if eff_j.trigger_condition in restricted_triggers:
+                    constraints.append(CrossEffectConstraint(
+                        source=i, target=j,
+                        constraint_type=SUMMON_BLOCKED,
+                        satisfaction_discount=0.0  # 被限制的召唤方式完全无法执行
+                    ))
+    
+    return constraints
+
+
+def calc_attack_constraint_discount(eff_i, C):
+    """
+    计算"不能攻击"约束对攻击宣言触发的折扣。
+    折扣反映"需要有其他方式解除此限制或满足条件"的概率。
+    """
+    # 检测限制的类型
+    if eff_i.trigger_condition == PASSIVE_CONDITIONAL_SELF_RESTRICTION:
+        # 条件性限制：条件满足时解除
+        # 折扣 = P(条件满足|玩家可主动满足)
+        condition_text = eff_i.condition_text
+        
+        # 提取条件："自己场上没有其他的「XX」卡存在的场合"
+        # → 玩家可通过召唤其他XX卡来满足条件
+        archetype_needed = extract_archetype_from_condition(condition_text)
+        if archetype_needed:
+            # 条件为"有其他XX卡在场"→ D中XX卡的密度影响满足概率
+            p_condition_met = estimate_field_archetype_density(D, archetype_needed)
+            return p_condition_met  # 范围: 0.4~0.85
+        else:
+            # 通用条件（如"自己场上有其他怪兽存在"→较容易满足）
+            return 0.75
+    
+    elif has_negative_aura(eff_i):
+        # NEGATIVE_AURA限制自身攻击→可通过让C离场解除
+        # 折扣 = P(C可被主动离场 | 有自毁/代破/解放机制)
+        if C.conditional_self_destruct is not None:
+            return 0.80  # 可通过让条件不满足来让C自毁→解除限制
+        else:
+            return 0.35  # 需外部手段让C离场→较难主动解除
+    
+    else:
+        # RIDER_CANNOT_ATTACK等骑手限制
+        return 0.50  # 中等折扣
+
+
+def apply_cross_effect_constraints(C, effect_icp_contributions):
+    """
+    将跨效果约束传播应用到各Effect的ICP贡献中。
+    effect_icp_contributions: dict[effect_id -> raw_icp_value]
+    返回调整后的dict。
+    """
+    constraints = detect_cross_effect_constraints(C)
+    adjusted = effect_icp_contributions.copy()
+    
+    for constraint in constraints:
+        target_id = constraint.target
+        discount = constraint.satisfaction_discount
+        
+        # 被约束的Effect的timing_window乘以折扣
+        # （本质是该Effect要触发必须先让条件满足）
+        adjusted[target_id] *= discount
+        
+        # 记录约束传播edge用于SYN分析（§5.6）
+        C.cross_effect_constraints.append(constraint)
+    
+    return adjusted
+```
+
+**槌子巨象示例应用**：
+```
+效果②: PASSIVE_CONDITIONAL_SELF_RESTRICTION（没有其他EM卡→不能攻击）
+效果③: ON_ATTACK_DECLARED（攻击宣言→全体魔陷弹回）
+
+→ cross_effect_constraint检测到模式1：效果②的"不能攻击"→封锁效果③的ON_ATTACK_DECLARED触发
+→ constraint_satisfaction_discount = P(D中有其他EM卡同时在场) = ~0.65（娱乐伙伴字段密度中高）
+→ 效果③的ICP贡献 × 0.65（而非原始1.0）
+
+→ 这精确反映了"必须先铺开其他娱乐伙伴卡才能让此卡攻击并触发效果③"的设计要求
+```
+
+**跨效果约束传播与现有机制的关系**：
+- 与self_enabling_chain_bonus（§3.4·P23）互补——前者建模"正面因果链"（A助力B），本层建模"负面约束链"（A封锁B）
+- 与conditional_negative_removability（§3.4.1·P50-FIX-5）正交——前者奖励"可通过自毁解除光环"的设计弹性，本层惩罚"约束无条件封锁其他效果"的刚性
+- 与shared_resource_conflict_penalty（§3.4·P30）类比——两者都是"效果间互斥"的建模，但前者是资源竞争维度，本层是触发条件维度
+
+**约束传播的SYN维度影响（见§5.6 synergy_asymmetry）**：
+- 当C有跨效果约束时，C在SYN中标记为"被动依赖型"（passive_dependent）——它需要字段队友在场才能发挥完整功能
+- 约束传播检测到的archetype_needed（如"娱乐伙伴"）在trait_synergy中转化为字段依赖性标记
+
+### 3.4.4 通常怪兽 ICP 替代计算路径（P37新增·通常怪兽覆盖修复）
 
 当 `monster_type == NORMAL` 且 `effects == []`（或所有 effects 的 atoms 均为空）时，框架启用替代的 ICP 计算路径。此路径不依赖效果文本提取，而是从卡片数据库字段（ATK/DEF/Level/Race/Attribute）通过统计基线模型机械计算。
 
@@ -5572,6 +5932,132 @@ ISD = max(isd_tribute_path, isd_multi_step)
   - 自身有 DESTROY_SUBSTITUTE_BANISH_SELF（可主动创造除外事件）→ banished_isd = 7.0 × 0.25 × 1.5 = 2.625
   - 最终 ISD = max(4.0, 2.625) = 4.0（祭品路径仍然是更可靠的出场手段）
 - 备注：若 D 中有其他卡能将此卡除外（如"封印的黄金柜"类），则 banished_isd 会因 P_banish 提升而显著增加
+
+**P51新增·ARCH-4·ISD条件性出场成本因子（ISD Conditional Cost Factor）**：
+
+当卡片自身的效果文本声明"在条件X下可以不用解放作召唤"时（即包含CONDITIONAL_NORMAL_SUMMON_MODIFICATION触发条件+NORMAL_SUMMON_COST_REDUCTION原子），ISD不再使用纯静态的等级→基础分计算。而是引入condition_dependent_ISD路径：
+
+```python
+def calculate_conditional_ISD(C, D):
+    """
+    计算包含自身祭品减免效果的怪兽的ISD。
+    与tribute_ease（D中他者提供的支援）正交。
+    """
+    # 标准ISD（纯静态等级→基础分）
+    base_isd = get_base_isd_by_level(C.level)  # Lv5-6→7.0, Lv7+→4.0
+    
+    # 检测是否有条件性祭品减免
+    has_conditional_bypass = False
+    conditional_isd_value = base_isd
+    p_condition_met = 0.0
+    
+    for effect in C.effects:
+        if effect.trigger_condition == CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
+            has_conditional_bypass = True
+            
+            # 提取减免后的等效ISD（免祭品→等同Lv4的10.0）
+            # 对于双祭品减免（Lv7+）→等效ISD=7.0（仅需1祭品，而非2只）
+            if C.level >= 7:
+                # 原需2祭品→减免后仅需1祭品（或免祭品，看文本）
+                if "不用解放" in effect.effect_text and "解放" not in effect.effect_text[effect.effect_text.index("不用解放")+4:]:
+                    conditional_isd_value = 10.0  # 完全免祭品
+                else:
+                    conditional_isd_value = 7.0   # 减免1只，仍需1只
+            elif 5 <= C.level <= 6:
+                conditional_isd_value = 10.0  # 原本1祭品→免祭品
+            else:
+                conditional_isd_value = base_isd  # Lv1-4无需祭品，不受影响
+            
+            # === 条件满足概率 P(condition_met | D) ===
+            condition_text = effect.condition_text
+            
+            # 模式1：场上有N张以上字段卡（如"自己场上有「娱乐伙伴」卡2张以上存在"）
+            if "场上有" in condition_text and "以上" in condition_text:
+                # 提取字段名
+                archetype = extract_archetype_from_condition(condition_text)
+                threshold = extract_threshold(condition_text)  # 如2
+                
+                # P(条件满足) = P(D中该字段卡铺开≥threshold张)
+                field_card_count = count_cards_with_archetype(D, archetype)
+                # 简化估算：假设D中每3张该字段卡≈能铺开1张在场
+                expected_on_field = field_card_count / 3.0
+                # 用泊松分布近似估算
+                p_condition_met = 1.0 - poisson_cdf(threshold - 1, expected_on_field)
+                # 范围限制
+                p_condition_met = max(0.05, min(0.95, p_condition_met))
+            
+            # 模式2：通用条件（如"对方场上有怪兽存在"）
+            elif "对方场上有" in condition_text:
+                p_condition_met = 0.85  # 对方场上通常有怪兽
+            elif "自己场上没有怪兽" in condition_text:
+                p_condition_met = 0.60  # 清场后较容易满足
+            else:
+                # 通用估计
+                p_condition_met = 0.50
+            
+            break  # 只处理第一个CONDITIONAL_NORMAL_SUMMON_MODIFICATION效果
+    
+    if has_conditional_bypass:
+        # === 条件性ISD公式 ===
+        # ISD = max(标准路径, 减免路径 × 条件满足概率)
+        isd_conditional = conditional_isd_value * p_condition_met
+        isd_effective = max(base_isd, isd_conditional)
+        
+        # tribute_ease仍然适用（D中他者的支援不受影响）
+        isd_effective += tribute_ease_modifier(C, D)  # 他者支援修正
+        
+        return clamp(isd_effective, 1.0, 10.0)
+    else:
+        # 无条件减免路径→直接返回标准ISD+tribute_ease
+        return base_isd + tribute_ease_modifier(C, D)
+
+def poisson_cdf(k, lambda_):
+    """泊松分布CDF：P(X ≤ k)"""
+    import math
+    cdf = 0.0
+    for i in range(k + 1):
+        cdf += (lambda_ ** i) * math.exp(-lambda_) / math.factorial(i)
+    return cdf
+```
+
+**槌子巨象示例**：
+```
+C.level = 6 → base_isd = 7.0（需1祭品）
+条件："自己场上有「娱乐伙伴」卡2张以上存在"
+  archetype = "娱乐伙伴"
+  field_card_count = 假设D中15张EM卡 → expected_on_field = 5.0
+  threshold = 2 → P(condition_met) = 1 - P(X≤1 | λ=5) ≈ 0.96
+  conditional_isd_value = 10.0（免祭品，等同Lv4）
+  isd_conditional = 10.0 × 0.96 = 9.6
+  isd_effective = max(7.0, 9.6) = 9.6
+  
+→ 解读：在纯EM卡组中，槌子巨象几乎总是可以免祭品出场，ISD≈9.6（接近Lv4的10.0）
+→ 此ISD精确反映了"条件极易满足"的现实
+
+但若在非EM卡组（仅投入此卡，0张其他EM卡）：
+  field_card_count = 0 → expected_on_field = 0
+  p_condition_met = max(0.05, 1 - P(X≤1|λ=0)) = 0.05
+  isd_conditional = 10.0 × 0.05 = 0.5
+  isd_effective = max(7.0, 0.5) = 7.0
+  
+→ 解读：在非EM卡组中条件几乎不可能满足，ISD=7.0（纯静态值）
+→ 框架自然地将"此卡在EM卡组中更好出"编码进了ISD
+```
+
+**与tribute_ease的关系**：
+- tribute_ease：D中**他者**提供的支援（如TRIBUTE_SUBSTITUTE_DOUBLE卡充当2祭品、Token生成卡提供祭品源）
+- conditional_cost_factor：C**自身**的祭品减免能力
+- 两者正交不重复——各自由不同来源驱动，在ISD中逐一叠加
+
+**与IGNITION_FROM_HAND/SS_SELF_FROM_HAND的区分**：
+- IGNITION_FROM_HAND/SS_SELF_FROM_HAND：从手卡特召→不占通召权，ISD直接=10.0（无条件）
+- CONDITIONAL_NORMAL_SUMMON_MODIFICATION：修改通常召唤手续→仍占通召权，但减免祭品
+- 框架对此两条路径分别建模，最终取max（并行可选）
+
+**P51-ARCH-4设计原则**：
+- ISD从纯静态扩展到"静态基础分+条件性动态调整"
+- 条件概率估算来自D的字段卡密度和检索能力——不依赖combo先验知识
+- 使"为何此卡在特定卡组中更好出"的评分差异从隐性变为显性
 
 **仪式怪兽 ISD 模型**（Ritual Monster ISD）：
 
@@ -8234,6 +8720,171 @@ if C.monster_type == NORMAL:
     demand_factor = count_cards_in_D_needing_combo(D, C.race, C.attribute, C.level) / max(len(D), 1)
     trait_synergy += trait_scarcity_bonus × demand_factor
 ```
+
+**P51新增·ARCH-5·字段协同不对称性（Synergy Asymmetry）**：
+
+框架原有的trait_synergy对字段内协同采用**对称计算**："C和X属于同一字段→互相加分"，两者的overlap权重相同。但现实中，字段内各卡的功能角色是不对称的——有些卡是"引擎"（支援其他字段卡），有些卡是"终端"（依赖字段引擎才能发挥价值），有些卡（如槌子巨象）是"条件性终端"（需要字段队友在场才能工作）。P51引入**被动依赖因子（passive_dependency_factor）**来区分这两类协同：
+
+```python
+def calculate_synergy_asymmetry(C, D):
+    """
+    对C的trait_synergy应用不对称修正。
+    C的角色通过causal_role_detection自动判定。
+    """
+    causal_role = detect_causal_role(C)
+    # 可能的值：PASSIVE_DEPENDENT（被动依赖型）、ACTIVE_SUPPORTER（主动贡献型）、
+    #           CONDITIONAL_TERMINAL（条件性终端）、SELF_SUFFICIENT（自足型）、NEUTRAL（中性）
+    
+    # === 被动依赖型折扣 ===
+    if causal_role == PASSIVE_DEPENDENT:
+        # C需要字段队友在场才能工作
+        # → 高分synergy反而暴露C的高风险依赖性
+        # → 折扣trait_synergy（依赖≠优势，是副作用）
+        dependency_severity = estimate_dependency_severity(C)
+        # dependency_severity：1=轻微（如"有其他怪兽在场+300ATK"），
+        #                     2=中度（如"有其他字段卡在场才能攻击"），
+        #                     3=重度（如"没有字段队友→完全不能使用"）
+        if dependency_severity == 1:
+            dependency_discount = 0.85  # 轻微依赖，扣15%
+        elif dependency_severity == 2:
+            dependency_discount = 0.70  # 中度依赖，扣30%
+        else:
+            dependency_discount = 0.55  # 重度依赖，扣45%
+        
+        # 但若D中字段密度高→依赖风险低→折扣减少
+        field_density = count_cards_with_archetype(D, C.archetypes[0]) / len(D)
+        risk_mitigation = min(0.30, field_density * 0.6)
+        dependency_discount += risk_mitigation
+        dependency_discount = min(1.0, dependency_discount)
+        
+        trait_synergy *= dependency_discount
+    
+    # === 主动贡献型溢价 ===
+    elif causal_role == ACTIVE_SUPPORTER:
+        # C为字段队友提供出场/检索/保护支援
+        # → trait_synergy是"引擎价值"——C让队友更好用
+        # → 应获得溢价
+        supporter_scope = estimate_supporter_scope(C, D)
+        # supporter_scope：C支援了多少张同字段卡
+        # 支援1-2张→溢价×1.10（小众支援）
+        # 支援3-5张→溢价×1.20（中等引擎）
+        # 支援6+张→溢价×1.30（泛用引擎）
+        if supporter_scope >= 6:
+            trait_synergy *= 1.30
+        elif supporter_scope >= 3:
+            trait_synergy *= 1.20
+        else:
+            trait_synergy *= 1.10
+    
+    # === 条件性终端折扣 ===
+    elif causal_role == CONDITIONAL_TERMINAL:
+        # C需要条件满足才能发挥完整功能（如槌子巨象）
+        # SYN得分需乘以此条件概率
+        p_condition_met = estimate_condition_satisfaction(C, D)
+        trait_synergy *= (0.5 + 0.5 * p_condition_met)  # 范围0.5~1.0
+    
+    return trait_synergy
+
+
+def detect_causal_role(C):
+    """
+    从C的效果文本和跨效果约束自动判定C在字段体系中的功能角色。
+    判定优先级：PASSIVE_DEPENDENT > ACTIVE_SUPPORTER > CONDITIONAL_TERMINAL > SELF_SUFFICIENT > NEUTRAL
+    """
+    # 检测1：被动依赖型——需要通过条件性自身限制/需要其他怪兽在场
+    has_conditional_self_restriction = any(
+        eff.trigger_condition == PASSIVE_CONDITIONAL_SELF_RESTRICTION 
+        for eff in C.effects
+    )
+    has_cross_effect_constraints = len(C.cross_effect_constraints) > 0
+    has_field_dependency_condition = any(
+        "场上有" in eff.condition_text and "张以上" in eff.condition_text
+        for eff in C.effects if eff.condition_text
+    )
+    
+    if has_conditional_self_restriction or has_field_dependency_condition:
+        return PASSIVE_DEPENDENT
+    
+    # 检测2：主动贡献型——有支援其他字段卡的效果
+    has_search_for_archetype = any(
+        atom.type == SEARCH and 
+        any(scope.type == ARCHETYPE for group in atom.scopes_groups for scope in group)
+        for eff in C.effects for atom in eff.atoms
+    )
+    has_ss_for_archetype = any(
+        atom.type in {SPECIAL_SUMMON, SS_FROM_GY, SS_FROM_DECK} and
+        any(scope.type == ARCHETYPE for group in atom.scopes_groups for scope in group)
+        for eff in C.effects for atom in eff.atoms
+    )
+    has_protection_for_archetype = any(
+        atom.type == PROTECTION and
+        any(scope.type == ARCHETYPE for group in atom.scopes_groups for scope in group)
+        for eff in C.effects for atom in eff.atoms
+    )
+    
+    if has_search_for_archetype or has_ss_for_archetype or has_protection_for_archetype:
+        return ACTIVE_SUPPORTER
+    
+    # 检测3：条件性终端——有CONDITIONAL_NORMAL_SUMMON_MODIFICATION
+    has_conditional_summon = any(
+        eff.trigger_condition == CONDITIONAL_NORMAL_SUMMON_MODIFICATION
+        for eff in C.effects
+    )
+    if has_conditional_summon:
+        return CONDITIONAL_TERMINAL
+    
+    # 检测4：自足型——有self_enabling_chain_bonus
+    if hasattr(C, 'self_enabling_chain_bonus') and C.self_enabling_chain_bonus > 0:
+        return SELF_SUFFICIENT
+    
+    return NEUTRAL
+
+
+def estimate_dependency_severity(C):
+    """
+    估算C对字段队友的依赖程度。
+    """
+    severity = 0
+    
+    for eff in C.effects:
+        if eff.trigger_condition == PASSIVE_CONDITIONAL_SELF_RESTRICTION:
+            if "不能攻击" in eff.effect_text:
+                severity += 1.5  # 核心功能（攻击）受限制
+            if "不能发动" in eff.effect_text:
+                severity += 2.0  # 极度严重——效果怪兽不能发动效果
+        if eff.trigger_condition == CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
+            severity += 0.5  # 出场条件依赖，中低严重度（至少还能通常召唤）
+    
+    # 检查跨效果约束
+    for constraint in getattr(C, 'cross_effect_constraints', []):
+        if constraint.constraint_type == ATTACK_BLOCKED:
+            severity += 1.0  # 攻击触发效果也被封锁
+        if constraint.constraint_type == ACTIVATION_BLOCKED:
+            severity += 1.5
+    
+    return min(3.0, severity)
+```
+
+**槌子巨象示例应用**：
+```
+causal_role = CONDITIONAL_TERMINAL（有条件性通常召唤减免+条件性自身攻击限制）
+→ 同时满足了PASSIVE_DEPENDENT的条件（有条件性自身限制）→ 先判定为PASSIVE_DEPENDENT
+→ dependency_severity = 1.5（不能攻击）+ 0.5（条件性出场）= 2.0 → 中度依赖
+→ dependency_discount = 0.70（扣30%）
+→ 但在纯EM卡组中field_density=0.375 → risk_mitigation=min(0.30, 0.375×0.6)=0.225
+→ dependency_discount = 0.70 + 0.225 = 0.925
+→ trait_synergy最终×0.925（而非×1.0的对称计算）
+
+→ 解读：在纯EM卡组中，槌子巨象的字段协同仍有约92.5%的价值
+→ 但在非EM卡组中field_density=0.0 → dependency_discount=0.70→trait_synergy×0.70
+→ 自然反映"此卡在EM卡组中比在非EM卡组中更有价值"的差异
+```
+
+**设计原则（P51-ARCH-5）**：
+- 对称协同假设"A与B同字段→互相利好"在现实卡牌设计中并不总是成立
+- 引擎卡（如字段检索卡）的价值应**溢于**终端卡（如需要队友才能出场的大怪）
+- 被动依赖不是优势——它暴露了卡的结构性弱点，应在SYN中打折而非加分
+- 条件概率作为SYN的调节器——条件越易满足，依赖风险越低，折扣越轻
 
 **能力标签有效性检测（Ability Tag Contradiction Detection，P17修复）**：
 
