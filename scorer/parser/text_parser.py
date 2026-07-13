@@ -51,6 +51,15 @@ def segment_effects(card: Card) -> list[Effect]:
     # 灵摆效果存入Card.pendulum_effects独立字段
     card.pendulum_effects = pendulum_effects
 
+    # §2.4.1.7: 计算requires_normal_summon
+    # IGNITION_FROM_HAND 或 isd_modifier="can_activate_from_hand" 的效果使卡片不占通召权
+    all_eff = monster_effects + pendulum_effects
+    card.requires_normal_summon = not any(
+        e.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
+        or getattr(e, 'isd_modifier', '') == "can_activate_from_hand"
+        for e in all_eff
+    )
+
     # === P53-ARCH-7: stat_resolution_path检测 ===
     # 当ATK/DEF为"?"（raw=-2或None）时，扫描效果文本确定真实数值
     if card.atk is None and card.card_type == CardType.MONSTER:
@@ -310,6 +319,14 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
     if eff.trigger_condition in (T.RITUAL_CONDITION, T.SUMMON_RULE, T.NAME_TREATED_AS_ARCHETYPE, T.NAME_TREATED_AS_SPECIFIC_CARD):
         return eff
+
+    # §2.4.1.7: IGNITION边界——cost含"手卡"来源 且 无显式位置声明
+    # 例: "把手卡·场上的这张卡送去墓地才能发动"→IGNITION+isd_modifier
+    if eff.trigger_condition == T.IGNITION:
+        has_hand_cost = bool(re.search(r'把手卡[^，。]*?(?:送去墓地|解放|除外|丢弃|回到|返回)', text))
+        has_explicit_position = bool(re.search(r'(?:这张卡|此卡)(?:在手卡|在墓地|在除外|在灵摆)', text))
+        if has_hand_cost and not has_explicit_position:
+            eff.isd_modifier = "can_activate_from_hand"
 
     # 效果属性
     eff.spell_speed = spell_speed(eff, card, text)

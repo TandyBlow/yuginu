@@ -820,6 +820,8 @@ class Effect:
     optional_effect_text: str = ""
     # P28: USE_RESTRICTION 的时效维度
     restriction_duration: str = "PERMANENT"  # PERMANENT / THIS_TURN / WHILE_ON_FIELD / WHILE_ON_FIELD_THIS_TURN
+    # §2.4.1.7: 从手卡发动ISD修正标识（IGNITION边界情况）
+    isd_modifier: str = ""  # "" / "can_activate_from_hand"
 
 
 @dataclass
@@ -875,6 +877,8 @@ class Card:
     field_slot_limits: dict[str, int] = field(default_factory=dict)
     # P50-ARCH-1: 状态条件自毁
     conditional_self_destruct: ConditionalSelfDestruct | None = None
+    # §2.4.1.7: IGNITION_FROM_HAND 不占通召权
+    requires_normal_summon: bool = True
     # P45: 二重怪兽状态 / 同盟装备目标 / 陷阱怪兽数值
     gemini_state: GeminiState | None = None
     union_equipped_to: str | None = None

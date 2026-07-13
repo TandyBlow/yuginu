@@ -81,7 +81,11 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         # 自我出场手段
         for eff in card.effects:
             if eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
-                base = max(base, 7.5)
+                base = max(base, 10.0)
+        # §2.4.1.7: IGNITION边界——cost从手卡发动（ISD≥9.5）
+        for eff in card.effects:
+            if getattr(eff, 'isd_modifier', '') == "can_activate_from_hand":
+                base = max(base, 9.5)
         if card.monster_type == MonsterType.LINK:
             base += 0.5  # 链接召唤素材最灵活
         return base
@@ -154,6 +158,14 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         else:
             base = 5.0
     
+    # §2.4.1.7: IGNITION_FROM_HAND ISD基值=10.0（不占通召权）
+    has_ignition_from_hand = any(
+        eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
+        for eff in card.effects
+    )
+    if has_ignition_from_hand:
+        base = max(base, 10.0)
+
     # 自跳手段覆盖
     has_self_ss = any(
         a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH")
@@ -161,6 +173,13 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     )
     if has_self_ss:
         base = max(base, 8.5)
+    # §2.4.1.7: IGNITION边界——cost从手卡发动（ISD≥9.5）
+    has_hand_modifier = any(
+        getattr(eff, 'isd_modifier', '') == "can_activate_from_hand"
+        for eff in card.effects
+    )
+    if has_hand_modifier:
+        base = max(base, 9.5)
     
     # Spirit折扣
     if card.is_spirit or card.inferred_spirit:
