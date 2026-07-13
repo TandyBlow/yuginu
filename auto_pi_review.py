@@ -75,17 +75,28 @@ def git_has_changes() -> bool:
 
 
 def commit_changes(x: int, iteration: int):
-    """Commit all changes."""
-    # Show what's changed first
-    stat = subprocess.run(
-        ["git", "status", "--porcelain"], capture_output=True, text=True,
+    """Commit scorer/ changes only."""
+    # Stage only scorer directory
+    add_result = subprocess.run(
+        ["git", "add", "scorer/"], capture_output=True, text=True,
         encoding="utf-8", errors="replace", cwd=os.getcwd()
     )
-    changed_files = [l.strip() for l in stat.stdout.strip().split("\n") if l.strip()]
-    log(f"  [COMMIT] Files changed: {changed_files[:10]}")
+    if add_result.returncode != 0:
+        log(f"  [COMMIT] git add failed (rc={add_result.returncode}): {add_result.stderr.strip()[:200]}")
+        return
+
+    # Check what's staged
+    staged = subprocess.run(
+        ["git", "diff", "--cached", "--name-only"], capture_output=True, text=True,
+        encoding="utf-8", errors="replace", cwd=os.getcwd()
+    )
+    staged_files = [l.strip() for l in staged.stdout.strip().split("\n") if l.strip()]
+    log(f"  [COMMIT] Staged: {staged_files}")
     
-    subprocess.run(["git", "add", "-A"], capture_output=True,
-                   encoding="utf-8", errors="replace", cwd=os.getcwd())
+    if not staged_files:
+        log("  [COMMIT] Nothing staged, skipping.")
+        return
+
     msg = f"fix: spec alignment for lines {x}-{x + STEP} (iteration {iteration})"
     result = subprocess.run(
         ["git", "commit", "-m", msg], capture_output=True, text=True,
@@ -94,7 +105,7 @@ def commit_changes(x: int, iteration: int):
     if result.returncode == 0:
         log(f"  [COMMIT] OK: {msg}")
     else:
-        log(f"  [COMMIT] Failed (rc={result.returncode}): stdout={result.stdout.strip()[:200]}, stderr={result.stderr.strip()[:200]}")
+        log(f"  [COMMIT] Failed (rc={result.returncode}): {result.stdout.strip()[:300]} | {result.stderr.strip()[:300]}")
 
 
 def read_framework_lines(x: int) -> tuple:
@@ -109,7 +120,6 @@ def read_framework_lines(x: int) -> tuple:
 
 def build_task_prompt(x: int, chunk: str) -> str:
     """Build the task prompt for the pi instance."""
-    # Only show first 500 chars as preview
     preview = chunk[:500]
     prompt = f"""Quick spec-code alignment check:
 
@@ -122,9 +132,9 @@ For each spec item in this chunk, verify it exists in scorer/ Python code.
 Focus on: enum values, data class fields, function signatures, formulas.
 
 If ALL are implemented: reply ONLY "NO_ISSUES_FOUND"
-If anything missing/wrong: fix it in scorer/, commit, reply "ISSUES_FIXED: <list>"
+If anything missing/wrong: fix it in scorer/ Python files, then reply "ISSUES_FIXED: <list>"
 
-DO NOT modify the .md file. Be fast - skip items that clearly exist."""
+DO NOT modify the .md file. DO NOT run git commands."""
     return prompt
 
 
@@ -210,7 +220,37 @@ def run_pi_instance(task_prompt: str, x: int, pi_path: str = "pi") -> dict:
 
         full_output = "".join(output_lines)
         elapsed_total = time.time() - start_time
-        log(f"  [INFO] Instance done in {elapsed_total:.0f}s, agent_ended={agent_ended}, output_lines={len(output_lines)}")
+
+        # Extract the model's actual text response (delta/content from assistant messages)
+        text_response = ""
+        for line in output_lines:
+            try:
+                ev = json.loads(line.strip())
+                if ev.get("type") == "message_update":
+                    ae = ev.get("assistantMessageEvent", {})
+                    if ae.get("type") == "text_delta":
+                        text_response += ae.get("delta", "")
+                    elif ae.get("type") == "text_end":
+                        text_response = ae.get("content", text_response)
+            except json.JSONDecodeError:
+                pass
+        text_response = text_response.strip()
+
+        # Write output to a per-chunk file for inspection
+        output_dir = "review_outputs"
+        os.makedirs(output_dir, exist_ok=True)
+        output_file = os.path.join(output_dir, f"lines_{x:05d}_{x+STEP:05d}.txt")
+        with open(output_file, "w", encoding="utf-8") as f:
+            f.write(f"=== Review of lines {x}-{x+STEP} ===\n")
+            f.write(f"Elapsed: {elapsed_total:.0f}s, agent_ended={agent_ended}\n")
+            f.write(f"Model response ({len(text_response)} chars):\n")
+            f.write("-" * 60 + "\n")
+            f.write(text_response[:5000] + "\n")
+            f.write("-" * 60 + "\n")
+            f.write(f"\nFull output ({len(full_output)} chars) saved below:\n")
+            f.write(full_output[:20000])
+
+        log(f"  [INFO] Instance done in {elapsed_total:.0f}s, agent_ended={agent_ended}, output_lines={len(output_lines)}, response={len(text_response)} chars")
 
         # Show last few lines of output for debugging
         if not agent_ended and len(output_lines) > 0:
