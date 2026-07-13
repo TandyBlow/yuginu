@@ -126,6 +126,8 @@ def _classify_property(property_desc: str) -> tuple[MetaEffectType, str]:
         return MetaEffectType.META_PROTECTION_GRANT, "PROTECTION"
     if '不会被无效' in p:
         return MetaEffectType.META_NEGATION_IMMUNITY_GRANT, "NEGATION_IMMUNITY"
+    if '上升' in p or '下降' in p:
+        return MetaEffectType.META_ATK_DEF_AURA, "ATK_DEF"
     if '不会被战斗' in p or '不会被效果' in p:
         return MetaEffectType.META_PROTECTION_GRANT, "PROTECTION"
     if '可以在' in p and ('回合' in p or '阶段' in p):
