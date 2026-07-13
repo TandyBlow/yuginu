@@ -12,7 +12,7 @@ from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition as TC,
     FrequencyRestriction, TimingWord, TargetType,
     TriggerConstraint, CompoundTrigger, AlternativeTrigger,
-    ScopeCondition,
+    TriggerOption, ScopeCondition,
 )
 
 T = TC  # shorthand
@@ -422,10 +422,16 @@ def detect_trigger(text: str, card: Card) -> TC:
 # ===== 规则声明检测（独立于规则表） =====
 
 def detect_rule_declaration(text: str, card: Card) -> Optional[Effect]:
-    """检测卡片级的规则声明（卡名替代等）"""
+    """检测卡片级的规则声明（卡名替代等）
+    §2.4.1.9: NAME_TREATED_AS_ARCHETYPE → 追加到 Card.archetypes 标注来源 RULE_OVERRIDE
+    """
     if re.search(r'(?:这张卡的)?卡名(?:只要在[^存]*存在)?当作\u300c([^\u300d]+)\u300d使用', text):
         return Effect(trigger_condition=TC.NAME_TREATED_AS_SPECIFIC_CARD, spell_speed=0, atoms=[])
-    if re.search(r'(?:在)?规则上也当作\u300c([^\u300d]+)\u300d卡使用', text):
+    m = re.search(r'(?:在)?规则上也当作\u300c([^\u300d]+)\u300d卡使用', text)
+    if m:
+        archetype_name = m.group(1)
+        if archetype_name not in card.archetypes:
+            card.archetypes.add(archetype_name)
         return Effect(trigger_condition=TC.NAME_TREATED_AS_ARCHETYPE, spell_speed=0, atoms=[])
     return None
 
@@ -848,6 +854,27 @@ def classify_trigger_subject(text: str):
 
 # ===== CompoundTrigger / AlternativeTrigger 构建 =====
 
+# P28: USE_RESTRICTION 时效维度检测
+_restriction_duration_patterns = [
+    (r'只要这张卡在场上存在', 'WHILE_ON_FIELD'),
+    (r'在(.+?)的回合', 'THIS_TURN'),
+    (r'这个回合', 'THIS_TURN'),
+]
+
+def restriction_duration(text: str) -> str:
+    """P28: 从 USE_RESTRICTION 文本提取时效维度"""
+    # WHILE_ON_FIELD_THIS_TURN: 场上+当回合双重限制
+    has_field = bool(re.search(r'只要这张卡在场上存在', text))
+    has_turn = bool(re.search(r'(?:在.+?的回合|这个回合)', text))
+    if has_field and has_turn:
+        return 'WHILE_ON_FIELD_THIS_TURN'
+    if has_field:
+        return 'WHILE_ON_FIELD'
+    if has_turn:
+        return 'THIS_TURN'
+    return 'PERMANENT'
+
+
 def build_compound_trigger(text, eff):
     """构建 CompoundTrigger 结构
     P42-1: 新增4条自身事件→阶段复合触发
@@ -922,10 +949,16 @@ def build_alternative_trigger(text: str) -> Optional[AlternativeTrigger]:
     option_b = m.group(2).strip()
     return AlternativeTrigger(
         triggers=[
-            {"trigger_condition": "ON_SUMMON" if '召唤' in option_a else "UNKNOWN",
-             "timing_window": 0.45, "spell_speed": 1, "has_self_constraint": '这张卡' in option_a},
-            {"trigger_condition": "ON_TRIBUTED" if '解放' in option_b else "UNKNOWN",
-             "timing_window": 0.25, "spell_speed": 1, "has_self_constraint": '这张卡' in option_b},
+            TriggerOption(
+                trigger_condition="ON_SUMMON" if '召唤' in option_a else "UNKNOWN",
+                timing_window=0.45, spell_speed=1,
+                has_self_constraint='这张卡' in option_a,
+            ),
+            TriggerOption(
+                trigger_condition="ON_TRIBUTED" if '解放' in option_b else "UNKNOWN",
+                timing_window=0.25, spell_speed=1,
+                has_self_constraint='这张卡' in option_b,
+            ),
         ],
         relation="OR"
     )

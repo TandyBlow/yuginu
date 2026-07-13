@@ -33,11 +33,13 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
             TriggerCondition.SUMMON_RULE,
             TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
-            TriggerCondition.USE_RESTRICTION,
         ):
             continue
         eff_value = calculate_effect_icp(effect, card)
         total += eff_value
+
+    # P28: USE_RESTRICTION 惩罚（独立于常规ICP，在deck层面计算冲突）
+    total += _use_restriction_penalty(card, deck)
 
     # === P57-ARCH-1: 灵摆效果独立解析和计分 ===
     for effect in card.pendulum_effects:
@@ -46,7 +48,6 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
             TriggerCondition.SUMMON_RULE,
             TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
-            TriggerCondition.USE_RESTRICTION,
         ):
             continue
         eff_value = calculate_effect_icp(effect, card)
@@ -175,6 +176,9 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
     tword_mult = TIMING_WORD.get(tword_key, 1.0)
     # P51-FIX-2: ON_ATTACK_DECLARED + WHEN → 豁免（攻击宣言是单一事件时点，不会错过）
     if tword_key == "WHEN" and effect.trigger_condition == TriggerCondition.ON_ATTACK_DECLARED:
+        tword_mult = 1.0
+    # §2.4.1.3: AUTO_APPLY_ON_SUMMON 召唤时自动适用 → timing_word_multiplier=1.0
+    if effect.trigger_condition == TriggerCondition.AUTO_APPLY_ON_SUMMON:
         tword_mult = 1.0
     mandatory_mult = 1.1 if effect.is_mandatory else 1.0
 
@@ -552,7 +556,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     if effect.alternative_trigger:
         alt_window = 1.0
         for opt in effect.alternative_trigger.triggers:
-            p = opt.get('timing_window', 0.3)
+            p = opt.timing_window if hasattr(opt, 'timing_window') else opt.get('timing_window', 0.3)
             alt_window *= (1.0 - p)
         base = 1.0 - alt_window
     return clamp(base, 0.05, 1.0)
@@ -745,6 +749,48 @@ def _self_destruct_design_cost(card: Card) -> float:
     if has_negative_aura and has_conditional_destruct:
         return -1.0 * 0.25  # 战术弹性折扣：75%负面减免
     return 0.0
+
+
+# ===== P28: USE_RESTRICTION 惩罚 =====
+
+def _use_restriction_penalty(card: Card, deck: list[Card] | None) -> float:
+    """§4.3: USE_RESTRICTION 使用方式限制惩罚
+    惩罚 = base_penalty × conflict_ratio × duration_modifier
+    基础 = 0.5 + 0.2×禁止方式数（§4.3 公式）
+    """
+    from probability_tables import DURATION_MODIFIERS
+    total_penalty = 0.0
+    for effect in card.effects:
+        if effect.trigger_condition != TriggerCondition.USE_RESTRICTION:
+            continue
+        text = effect.effect_text
+        # 基础惩罚：禁止的召唤方式数
+        forbidden_methods = 0
+        for kw in ['同调素材', '融合素材', '超量素材', '链接素材', 'XYZ素材',
+                    '同调召唤', '融合召唤', '超量召唤', '链接召唤', '连接召唤']:
+            if kw in text:
+                forbidden_methods += 1
+        base_penalty = 0.5 + 0.2 * max(forbidden_methods, 1)
+        # 冲突率：D中有多少卡需要C作为素材
+        conflict = 0.0
+        if deck:
+            for other in deck:
+                if other.name == card.name:
+                    continue
+                for o_eff in other.effects:
+                    tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ''
+                    if tc_name in ("SUMMON_RULE", "RITUAL_CONDITION"):
+                        continue
+                    # 检查other是否可能使用C作为素材
+                    if any(a.type in ("SS_FROM_EXTRA_DECK", "SS_FUSION", "SS_SYNCHRO", "SS_XYZ", "SS_LINK")
+                           for a in o_eff.atoms):
+                        conflict += 0.3
+            conflict = min(conflict / max(len(deck), 1), 1.0)
+        else:
+            conflict = 0.5  # 无deck时使用默认值
+        duration_mod = DURATION_MODIFIERS.get(getattr(effect, 'restriction_duration', 'PERMANENT'), 1.0)
+        total_penalty -= base_penalty * conflict * duration_mod
+    return total_penalty
 
 
 # ===== 资源转换效率bonus（§3.4.2） =====

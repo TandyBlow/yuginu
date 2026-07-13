@@ -279,7 +279,8 @@ SELF_LOCK_PENALTIES: dict[str, float] = {
 }
 DURATION_MODIFIERS: dict[str, float] = {
     "PERMANENT": 1.0, "THIS_TURN": 0.35,
-    "WHILE_ON_FIELD": 0.60, "POST_ACTIVATION": 0.50,
+    "WHILE_ON_FIELD": 0.60, "WHILE_ON_FIELD_THIS_TURN": 0.25,
+    "POST_ACTIVATION": 0.50,
 }
 
 # ICP缩放：将raw contribution映射到0~10

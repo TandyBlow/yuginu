@@ -253,6 +253,14 @@ class ReturnPosition(Enum):
     RANDOM = auto()  # 随机洗回 → ×0.60
 
 
+class RestrictionDuration(Enum):
+    """P28: USE_RESTRICTION 使用限制的时效维度"""
+    PERMANENT = auto()                # 永久性使用限制（全额惩罚）
+    THIS_TURN = auto()                # 仅当前回合生效（×0.35）
+    WHILE_ON_FIELD = auto()           # 只在场上时受限（×0.60）
+    WHILE_ON_FIELD_THIS_TURN = auto() # 场上+当回合双重限制（×0.25）
+
+
 class MetaEffectType(Enum):
     """P54-ARCH-1/P57-FIX-3: 元效果类型"""
     META_SPELL_SPEED_UPGRADE = auto()       # 升级友方效果spell_speed
@@ -593,6 +601,16 @@ class AlternativeTrigger:
 
 
 @dataclass
+class TriggerOption:
+    """P47 §2.4.3: AlternativeTrigger 的子选项"""
+    trigger_condition: str = ""       # 触发条件枚举名（如 ON_SUMMON）
+    timing_window: float = 0.30       # 触发窗口概率
+    spell_speed: int = 1              # 法术速度
+    has_self_constraint: bool = False # 是否限定自身
+    trigger_constraints: list = field(default_factory=list)  # 附加约束
+
+
+@dataclass
 class CompoundTrigger:
     """复合触发"""
     primary_trigger: str = ""
@@ -800,6 +818,8 @@ class Effect:
     no_sequential_discount: bool = False
     # §2.6规则5a: "那之后，可以"——后段可选效果文本
     optional_effect_text: str = ""
+    # P28: USE_RESTRICTION 的时效维度
+    restriction_duration: str = "PERMANENT"  # PERMANENT / THIS_TURN / WHILE_ON_FIELD / WHILE_ON_FIELD_THIS_TURN
 
 
 @dataclass

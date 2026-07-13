@@ -339,6 +339,14 @@ def _calc_to(card, deck):
                     score += min(beneficiaries * prot_value, 2.0)
                     field_count = sum(1 for other in deck if other.name != card.name and card.archetypes & other.archetypes and _card_in_atom_scope(other, atom))
                     score += min(field_count * 0.15, 0.6)
+    # P28: USE_RESTRICTION TO折扣——限制素材路径降级素材中转价值
+    for eff in card.effects:
+        if eff.trigger_condition == TriggerCondition.USE_RESTRICTION:
+            text = eff.effect_text
+            if any(kw in text for kw in ['同调素材', '融合素材', '超量素材', '链接素材', 'XYZ素材',
+                                          '同调召唤', '融合召唤', '超量召唤', '链接召唤', '连接召唤']):
+                score *= 0.7  # TO贡献降低30%
+                break
     return min(score, 5.0)
 
 

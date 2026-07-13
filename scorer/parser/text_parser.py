@@ -16,6 +16,7 @@ from parser.trigger_detector import (
     frequency, targeting, trigger_constraint,
     build_compound_trigger, build_alternative_trigger,
     parse_effect_parts, classify_trigger_subject,
+    restriction_duration,
 )
 from parser.atom_extractor import extract_atoms
 from parser.scope_extractor import extract_scope
@@ -322,6 +323,9 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     eff.targets_how = targeting(text)
     eff.trigger_constraint = trigger_constraint(text)
     eff.self_lock = extract_locks(text)
+    # P28: USE_RESTRICTION 时效维度提取
+    if eff.trigger_condition == T.USE_RESTRICTION:
+        eff.restriction_duration = restriction_duration(text)
     eff.compound_trigger = build_compound_trigger(text, eff)
     eff.alternative_trigger = build_alternative_trigger(text)
     eff.atoms = extract_atoms(text, card)
