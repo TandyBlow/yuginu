@@ -12,7 +12,7 @@ from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition as TC,
     FrequencyRestriction, TimingWord, TargetType,
     TriggerConstraint, CompoundTrigger, AlternativeTrigger,
-    TriggerOption, ScopeCondition,
+    TriggerOption, TriggerRelation, ScopeCondition,
 )
 
 T = TC  # shorthand
@@ -131,6 +131,9 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
 @register_rule("使用限制", 2)
 def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     if re.search(r'(?:不能作为|不能当作).{0,10}(?:素材|召唤)', text):
+        return TC.USE_RESTRICTION
+    # §2.4.1.5: 把这张卡作为[同调/融合/链接/超量]素材的场合...不能使用
+    if re.search(r'作为.{0,15}(?:同调|融合|超量|链接|连接|XYZ)素材.{0,30}不能使用', text):
         return TC.USE_RESTRICTION
     if re.search(r'(?:可以作为|可以当作)\d+只(?:的)?(?:数量解放|解放|祭品)', text):
         return TC.USE_FACILITATION
@@ -967,7 +970,7 @@ def build_alternative_trigger(text: str) -> Optional[AlternativeTrigger]:
                 has_self_constraint='这张卡' in option_b,
             ),
         ],
-        relation="OR"
+        relation=TriggerRelation.OR
     )
 
 

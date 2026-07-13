@@ -253,6 +253,12 @@ class ReturnPosition(Enum):
     RANDOM = auto()  # 随机洗回 → ×0.60
 
 
+class TriggerRelation(Enum):
+    """P47 §2.4.3: AlternativeTrigger 的关系类型"""
+    OR = auto()   # 事件A的场合或者事件B的场合
+    AND = auto()  # 事件A的场合并且事件B的场合
+
+
 class RestrictionDuration(Enum):
     """P28: USE_RESTRICTION 使用限制的时效维度"""
     PERMANENT = auto()                # 永久性使用限制（全额惩罚）
@@ -595,9 +601,9 @@ class TriggerConstraint:
 
 @dataclass
 class AlternativeTrigger:
-    """双事件OR触发 (P47)"""
-    triggers: list[dict] = field(default_factory=list)
-    relation: str = "OR"
+    """双事件OR触发 (P47 §2.4.3)"""
+    triggers: list['TriggerOption'] = field(default_factory=list)
+    relation: TriggerRelation = TriggerRelation.OR
 
 
 @dataclass
