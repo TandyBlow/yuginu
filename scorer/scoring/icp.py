@@ -551,6 +551,14 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
             if sc.scope_type == "CARD_TYPE" and sc.value in ("CONTINUOUS_ST", "CONTINUOUS_SPELL", "CONTINUOUS_TRAP"):
                 effective *= 1.12
 
+    # P50-FIX-8: COST_BANISH_FROM_DECK_NAMED指定卡名→确定性损失
+    # 若scope为指定卡名（EXACT_NAME），且D中仅1张→永久不可逆损失
+    # condition_rarity_penalty=0.40已经包含在cost构建中，此处额外处理确定性损失
+    if cost.type == "COST_BANISH_FROM_DECK_NAMED":
+        if cost.scope and cost.scope.scope_type == "EXACT_NAME":
+            # 指定卡名的除外→永久性不可逆损失（card被除外后不可再用）
+            effective *= 1.25  # 额外确定性损失惩罚
+
     return effective
 
 
@@ -932,3 +940,70 @@ def _detect_cost_as_effect(card: Card):
             for cost in eff.costs:
                 cost.cost_as_effect_flag = True
                 cost.synergy_rebate = 0.85  # cost=主要战略产出→高rebate
+
+
+# ===== P56-FIX-4: scope_driven_named_card_requirement =====
+
+def scope_driven_named_card_requirement(card: Card, deck: list[Card]) -> dict:
+    """P56-FIX-4: 因效果scope指名特定卡名产生的隐式卡组建设成本
+    
+    区别于SUMMON_RULE中的显式named_card_must_include（硬出场条件），
+    此类型覆盖因效果文本中用「卡名」指代了特定卡而在客观上向卡组施加的隐含投入要求。
+    
+    特征：(a) 效果本身是optional（不是SUMMON_RULE硬约束）
+          (b) 效果文本中用「卡名」精确指代特定卡
+          (c) 若这些指名卡片不在D中，该卡价值急剧下降
+    
+    返回: {'penalty': float, 'named_cards_missing': list[str], 'slot_cost': float}
+    """
+    named_card_reqs: dict[str, float] = {}  # 卡名→依赖度
+    
+    # 扫描所有效果的scope中的EXACT_NAME引用
+    for effect in card.effects:
+        # effect scope中的指名卡
+        for atom in effect.atoms:
+            for scopes in atom.scopes_groups:
+                for scope in scopes:
+                    if scope.scope_type == "EXACT_NAME":
+                        val = atom.base_value if atom.base_value != 0.0 else 0.5
+                        named_card_reqs[scope.value] = named_card_reqs.get(scope.value, 0.0) + val
+        # cost scope中的指名卡
+        for cost in effect.costs:
+            if cost.scope and cost.scope.scope_type == "EXACT_NAME":
+                named_card_reqs[cost.scope.value] = named_card_reqs.get(cost.scope.value, 0.0) + 1.0
+            for sc in cost.scope_constraints:
+                if sc.scope_type == "EXACT_NAME":
+                    named_card_reqs[sc.value] = named_card_reqs.get(sc.value, 0.0) + 1.0
+    
+    # SUMMON_RULE中的指名卡从named_references提取（已在card.named_references中）
+    for ref_name in card.named_references:
+        named_card_reqs[ref_name] = named_card_reqs.get(ref_name, 0.0) + 1.5
+    
+    if not named_card_reqs:
+        return {'penalty': 0.0, 'named_cards_missing': [], 'slot_cost': 0.0}
+    
+    # 检查D中是否投入了这些指名卡
+    penalty = 0.0
+    slot_cost = 0.0
+    missing = []
+    
+    for card_name, dependency in named_card_reqs.items():
+        count_in_D = sum(1 for c in deck if c.name == card_name)
+        if count_in_D == 0:
+            # 完全不投入→效果贡献几乎归零
+            # penalty = ICP × (1 - deckbuilding_availability) ≈ ICP × 1.0
+            penalty += dependency * 0.8  # 效果贡献归零的加权惩罚
+            missing.append(card_name)
+        elif count_in_D < 3:
+            # 投入但不全→部分折扣
+            shortfall = (3 - count_in_D) / 3
+            penalty += dependency * shortfall * 0.3
+    
+    # 卡位机会成本（P50-ARCH-2的slot_opportunity_cost概念）
+    slot_cost = sum(0.5 for _ in named_card_reqs)  # 每个指名卡占用0.5卡位成本
+    
+    return {
+        'penalty': min(penalty, 5.0),
+        'named_cards_missing': missing,
+        'slot_cost': min(slot_cost, 3.0),
+    }

@@ -10,7 +10,10 @@ from model.card import Lock
 
 
 def extract_locks(text: str) -> list[Lock]:
-    """从效果文本提取自肃/封锁条件"""
+    """从效果文本提取自肃/封锁条件
+    P54-FIX-6: 后置自肃提取鲁棒性强化——"这个效果的发动后"模式
+    P54-FIX-8: "对方"主语的自肃豁免——"对方不能..."是正面封锁非自肃
+    """
     locks = []
     
     # P54-FIX-8: "对方不能..."→对方行为的封锁(正面效果)，非自肃
@@ -18,6 +21,19 @@ def extract_locks(text: str) -> list[Lock]:
     if re.search(r'对方不能', text):
         return locks  # 正面封锁，非自肃
     
+    # P54-FIX-6: 后置自肃检测——"这个效果的发动后，直到回合结束时"
+    # 此模板始终位于effect_text末尾，作为独立句子
+    post_activation_patterns = [
+        (r'这个效果的发动后[,，]直到回合结束时(?:自己)?不是(.+?)怪兽不能特殊召唤', "LOCK_SS_ONLY_ATTRIBUTE"),
+        (r'这个效果的发动后[,，]直到回合结束时(?:自己)?不能把(.+?)特殊召唤', "LOCK_NO_SS_AT_ALL"),
+        (r'这个效果的发动后[,，]直到回合结束时(?:自己)?不是(.+?)卡不能特殊召唤', "LOCK_ONLY_ARCHETYPE_SS"),
+    ]
+    for pat, lt in post_activation_patterns:
+        if re.search(pat, text):
+            locks.append(Lock(lock_type=lt, duration="POST_ACTIVATION", activation_window="TURN_END"))
+            return locks  # 找到后置自肃即返回
+    
+    # 标准自肃模式
     lp = {
         r'不能把怪兽特殊召唤': "LOCK_NO_SS_AT_ALL",
         r'不能从卡组特殊召唤': "LOCK_NO_SS_FROM_DECK",

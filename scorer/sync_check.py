@@ -142,10 +142,10 @@ def extract_enum_from_code(code_path: str, enum_name: str) -> set[str]:
 # ===== 差异检测 =====
 
 def check_sync(doc_path: str, code_path: str,
-                checks: list[tuple[str, str]]) -> dict:
+                checks: list[tuple[str, str, str]]) -> dict:
     """执行同步检查
     
-    checks: [(doc_section, code_enum_name), ...]
+    checks: [(doc_section, code_enum_name, enum_file_path), ...]
     
     返回: {section: {'missing_in_code': [...], 'missing_in_doc': [...], 'ok': True/False}}
     """

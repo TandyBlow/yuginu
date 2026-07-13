@@ -60,6 +60,7 @@ def extract_costs(text: str) -> list[CostAtom]:
     has_send_self_hand = False      # 标记COST_SEND_SELF_TO_GY_FROM_HAND已匹配
     has_banish_self_location = False  # 标记已匹配具体位置的BANISH_SELF
     has_threshold_cost = False
+    has_deck_named_cost = False     # P50-FIX-8: 标记已匹配指定卡名除外cost
 
     # ===== 高优先级：特定模式（必须在泛用模式之前检测） =====
     
@@ -98,6 +99,30 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_SELF_LP_HALF", quantity=1,
                             availability_factor=1.0, condition_rarity_penalty=0.0))
 
+    # ===== 高优先级：指定卡名cost（须在泛用cost之前检测） =====
+
+    # P50-FIX-8: COST_BANISH_FROM_DECK_NAMED——从卡组除外指定卡名
+    # "从卡组把1张「XX」除外" / "从自己卡组把1张「XX」除外"
+    # 区别于COST_BANISH_DECK_TOP（里侧随机除外→-1.5），指定卡名的表侧除外是确定性永久损失→-3.5
+    # 若D中仅1张该卡名→永久性不可逆损失
+    deck_named_match = re.search(r'从(?:自己)?卡组把(\d+)张?「([^」]+)」除外', text)
+    if deck_named_match:
+        qty = int(deck_named_match.group(1))
+        card_name = deck_named_match.group(2)
+        # 指定卡名cost——若D中仅1张→永久损失，高惩罚
+        costs.append(CostAtom(
+            type="COST_BANISH_FROM_DECK_NAMED", quantity=qty,
+            scope=ScopeCondition(scope_type="EXACT_NAME", value=card_name),
+            availability_factor=0.80,  # 若D中有该卡
+            condition_rarity_penalty=0.40,  # 确定性损失→额外惩罚
+            deckbuilding_availability=0.33,  # 需要投入该卡名
+            gameplay_availability=0.80,  # 在卡组中即可
+        ))
+        # 跳过后续cost匹配，避免重复
+        has_deck_named_cost = True
+    else:
+        has_deck_named_cost = False
+
     # ===== 标准cost模式 =====
     
     if m := re.search(r'(?:把自己场上|把(?:自己|对方)场上)(\d+)只.{0,10}怪兽解放', text):
@@ -105,6 +130,9 @@ def extract_costs(text: str) -> list[CostAtom]:
                             availability_factor=_cost_avail(text, 'field_monster'),
                             condition_rarity_penalty=_rarity_penalty(text, 'field_monster')))
     if m := re.search(r'从手卡(?:把|将)(\d+)张卡?丢弃', text):
+        costs.append(CostAtom(type="COST_DISCARD", quantity=int(m.group(1)),
+                            availability_factor=0.90, condition_rarity_penalty=0.0))
+    elif m := re.search(r'丢弃(\d+)张手卡', text):
         costs.append(CostAtom(type="COST_DISCARD", quantity=int(m.group(1)),
                             availability_factor=0.90, condition_rarity_penalty=0.0))
     # 泛用"送去墓地才能发动"（跳过已匹配的特定子类型）
@@ -115,9 +143,9 @@ def extract_costs(text: str) -> list[CostAtom]:
     if m := re.search(r'支付(\d+)基本分', text):
         costs.append(CostAtom(type="COST_LP", quantity=int(m.group(1)),
                             availability_factor=1.0, condition_rarity_penalty=0.0))
-    # 泛用"除外才能发动"（跳过已匹配的BANISH_SELF位置子类型和自除外模式）
+    # 泛用"除外才能发动"（跳过已匹配的BANISH_SELF位置子类型和自除外模式以及指定卡名除外cost）
     is_self_banish = bool(re.search(r'(?:这张卡|此卡).{0,5}(?:从游戏中除外|除外)', text))
-    if '除外才能发动' in text and not has_banish_self_location and not is_self_banish:
+    if '除外才能发动' in text and not has_banish_self_location and not is_self_banish and not has_deck_named_cost:
         costs.append(CostAtom(type="COST_BANISH", quantity=1,
                             availability_factor=_cost_avail(text, 'banish'),
                             condition_rarity_penalty=_rarity_penalty(text, 'banish')))
@@ -335,6 +363,10 @@ def _populate_availability_layers(costs: list[CostAtom], text: str):
         elif c.type == "COST_TRIBUTE_THRESHOLD":
             c.deckbuilding_availability = 0.67
             c.gameplay_availability = c.availability_factor
+        # P50-FIX-8: 从卡组除外指定卡名→需投入该卡名，在卡组中即可
+        elif c.type == "COST_BANISH_FROM_DECK_NAMED":
+            c.deckbuilding_availability = 0.33  # 需投入指定卡名到卡组
+            c.gameplay_availability = 0.80  # 卡在卡组中即可支付
         else:
             c.deckbuilding_availability = 0.67
             c.gameplay_availability = c.availability_factor

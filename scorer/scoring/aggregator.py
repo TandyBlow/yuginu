@@ -19,10 +19,13 @@ def score_card(card: Card, deck: list[Card],
     """对单张卡评分"""
     icp = calculate_icp(card)
     # P56-ARCH-3: 指名卡依赖度折扣
-    from scoring.icp import named_card_dependency_score
+    from scoring.icp import named_card_dependency_score, scope_driven_named_card_requirement
     dep_discount = named_card_dependency_score(card, deck)
     if dep_discount < 1.0:
         icp *= dep_discount
+    # P56-FIX-4: scope驱动指名卡需求扣分
+    scope_named_req = scope_driven_named_card_requirement(card, deck)
+    icp -= scope_named_req.get('penalty', 0.0)
     acc = calculate_acc(card, deck)
     syn = calculate_syn(card, deck, combo_paths=combo_paths)
     mat = calculate_mat(card, opponent_deck)
