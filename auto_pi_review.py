@@ -29,7 +29,7 @@ MAX_X = 16900
 STEP = 100
 STATE_FILE = "auto_review_state.json"
 LOG_FILE = "auto_review.log"
-TIMEOUT_PER_INSTANCE = 600  # 10 minutes per pi instance
+PI_MODEL = "deepseek-v4-flash"  # Model for pi instances
 # =======================================
 
 
@@ -66,23 +66,24 @@ def check_git_clean() -> bool:
 
 
 def git_has_changes() -> bool:
-    """Check if there are code changes (excluding log/state files)."""
+    """Check if scorer/ code has changes."""
     result = subprocess.run(
-        ["git", "status", "--porcelain"], capture_output=True, text=True,
+        ["git", "status", "--porcelain", "scorer/"], capture_output=True, text=True,
         encoding="utf-8", errors="replace", cwd=os.getcwd()
     )
-    # Filter out auto-generated files (log, state, sync_report)
-    changed = [
-        line for line in result.stdout.strip().split("\n")
-        if line.strip() and not any(
-            skip in line for skip in ["auto_review.log", "auto_review_state.json", "sync_report.json"]
-        )
-    ]
-    return bool(changed)
+    return bool(result.stdout.strip())
 
 
 def commit_changes(x: int, iteration: int):
     """Commit all changes."""
+    # Show what's changed first
+    stat = subprocess.run(
+        ["git", "status", "--porcelain"], capture_output=True, text=True,
+        encoding="utf-8", errors="replace", cwd=os.getcwd()
+    )
+    changed_files = [l.strip() for l in stat.stdout.strip().split("\n") if l.strip()]
+    log(f"  [COMMIT] Files changed: {changed_files[:10]}")
+    
     subprocess.run(["git", "add", "-A"], capture_output=True,
                    encoding="utf-8", errors="replace", cwd=os.getcwd())
     msg = f"fix: spec alignment for lines {x}-{x + STEP} (iteration {iteration})"
@@ -93,7 +94,7 @@ def commit_changes(x: int, iteration: int):
     if result.returncode == 0:
         log(f"  [COMMIT] OK: {msg}")
     else:
-        log(f"  [COMMIT] Skipped: {result.stderr.strip()}")
+        log(f"  [COMMIT] Failed (rc={result.returncode}): stdout={result.stdout.strip()[:200]}, stderr={result.stderr.strip()[:200]}")
 
 
 def read_framework_lines(x: int) -> tuple:
@@ -138,7 +139,7 @@ def run_pi_instance(task_prompt: str, x: int, pi_path: str = "pi") -> dict:
 
     try:
         proc = subprocess.Popen(
-            [pi_path, "--mode", "rpc", "--no-session"],
+            [pi_path, "--mode", "rpc", "--model", PI_MODEL, "--no-session"],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -285,18 +286,8 @@ def main():
 
     consecutive_no_issues = 0
     max_consecutive = 3
-    same_chunk_iterations = 0  # Track iterations on same chunk
-    max_same_chunk = 8          # Max iterations before forced advance
-    last_x = x
 
     while x <= MAX_X:
-        # Detect same-chunk looping
-        if x == last_x:
-            same_chunk_iterations += 1
-        else:
-            same_chunk_iterations = 1
-            last_x = x
-
         log(f"\n{'-' * 40}")
         log(f"[REVIEW] Lines {x}-{x + STEP} ({x}/{MAX_X}, {x / MAX_X * 100:.1f}%)")
 
@@ -329,22 +320,15 @@ def main():
 
         if result["issues_found"]:
             has_code_changes = git_has_changes()
-            log(f"  [FIX] Issues found! (iteration {same_chunk_iterations}/{max_same_chunk}, code_changes={has_code_changes})")
+            log(f"  [FIX] Issues found! (code_changes={has_code_changes})")
             
             if has_code_changes:
                 commit_changes(x, state["total_iterations"])
                 state["total_fixes"] += 1
-            
-            # Forced advance: no actual code changes OR stuck too long
-            if not has_code_changes or same_chunk_iterations >= max_same_chunk:
-                if not has_code_changes:
-                    log("  [WARN] No code changes detected. Likely false positive, advancing...")
-                else:
-                    log(f"  [FORCE] Max iterations ({max_same_chunk}) reached. Advancing...")
-                x += STEP
-                state["current_x"] = x
-                same_chunk_iterations = 0
+                state["current_x"] = x  # re-check same chunk
             else:
+                log("  [WARN] No code changes detected, false positive. Advancing...")
+                x += STEP
                 state["current_x"] = x
             save_state(state)
             consecutive_no_issues = 0
