@@ -276,6 +276,10 @@ SELF_LOCK_PENALTIES: dict[str, float] = {
     # P54-FIX-1: 属性自肃变体
     "LOCK_SS_ONLY_ATTRIBUTE": -0.6,  # 仅限特定属性特殊召唤
     "LOCK_SS_ONLY_ARCHETYPE_CARD": -0.4,  # 仅限字段卡特殊召唤
+    # §2.4.1.4: 灵摆召唤专用自肃（范围仅限灵摆召唤，比全特殊召唤宽松）
+    "LOCK_PENDULUM_SS_ONLY_ATTRIBUTE": -0.3,   # 仅灵摆召唤属性限制
+    "LOCK_PENDULUM_SS_ONLY_ARCHETYPE": -0.25,  # 仅灵摆召唤字段限制
+    "LOCK_NO_PENDULUM_SS_AT_ALL": -1.0,         # 不能灵摆召唤（但仍可其他特殊召唤）
 }
 DURATION_MODIFIERS: dict[str, float] = {
     "PERMANENT": 1.0, "THIS_TURN": 0.35,

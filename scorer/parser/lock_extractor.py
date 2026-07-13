@@ -48,6 +48,11 @@ def extract_locks(text: str) -> list[Lock]:
         r'不是(.+?)怪兽不能特殊召唤': "LOCK_SS_ONLY_ATTRIBUTE",
         # 字段自肃
         r'不是(.+?)卡不能特殊召唤': "LOCK_ONLY_ARCHETYPE_SS",
+        # §2.4.1.4: 灵摆召唤自肃（PENDULUM_SCALE_PASSIVE专用）—— 范围仅限灵摆召唤
+        r'不是(.+?)怪兽不能灵摆召唤': "LOCK_PENDULUM_SS_ONLY_ATTRIBUTE",
+        r'不是(.+?)卡不能灵摆召唤': "LOCK_PENDULUM_SS_ONLY_ARCHETYPE",
+        # §2.4.1.4: 全局灵摆召唤禁止（独立语句，非条件式「不是/没有...不能灵摆召唤」）
+        r'(?:^|[。，])\s*不能灵摆召唤(?!.*才能发动)': "LOCK_NO_PENDULUM_SS_AT_ALL",
     }
     
     for pat, lt in lp.items():
