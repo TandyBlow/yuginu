@@ -466,11 +466,27 @@ def timing_word(text: str) -> TimingWord:
     return TimingWord.IF
 
 
-def is_mandatory(text: str) -> bool:
+def is_mandatory(text: str, trigger_condition=None) -> bool:
     """判定是否强制效果
     P52-FIX-9: 旧卡IGNITION效果default is_mandatory=False
+    仅当触发条件为ON_*（被动触发）且无"可以"时默认is_mandatory=True。
+    IGNITION（主动发动）效果本质上是玩家选择是否发动的，旧卡文本使用陈述句是措辞惯例而非必发约束。
     """
-    return '可以' not in text.split('。')[0]
+    has_optional = '可以' in text.split('。')[0]
+    if has_optional:
+        return False
+    # P52-FIX-9: IGNITION/主动发动效果默认可选（非强制）
+    if trigger_condition is not None:
+        tc_name = trigger_condition.name if hasattr(trigger_condition, 'name') else str(trigger_condition)
+        ignition_types = {
+            'IGNITION', 'IGNITION_FROM_HAND', 'IGNITION_FROM_PENDULUM_ZONE',
+            'CONDITIONAL_IGNITION_FROM_HAND', 'CONDITIONAL_IGNITION_FROM_GY',
+            'CONDITIONAL_IGNITION_FROM_HAND_GY', 'CONDITIONAL_IGNITION_FROM_BANISH',
+            'CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE',
+        }
+        if tc_name in ignition_types:
+            return False
+    return True
 
 
 def is_quick_effect(text: str) -> bool:

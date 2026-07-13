@@ -304,7 +304,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     # 效果属性
     eff.spell_speed = spell_speed(eff, card, text)
     eff.timing_word = timing_word(text)
-    eff.is_mandatory = is_mandatory(text)
+    eff.is_mandatory = is_mandatory(text, eff.trigger_condition)
     eff.is_quick_effect = is_quick_effect(text)
     eff.frequency_restriction = frequency(text, card)
     eff.targets_how = targeting(text)

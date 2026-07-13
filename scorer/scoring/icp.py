@@ -1013,9 +1013,11 @@ def _detect_cost_as_effect(card: Card, deck: list[Card] | None = None):
                     cost.cost_as_effect_flag = True
                     cost.synergy_rebate = 0.85  # cost=主要战略产出→高rebate
     else:
-        # 保守估算（无deck时）：检查cost事件是否映射到≥2种常见触发条件
-        # 每种触发条件对应一类可能被触发的D中卡
-        if len(cost_trigger_conditions) >= 2:
+        # 保守估算（无deck时）：检查是否有≥2种不同cost事件类型
+        # 使用cost_event_types（distinct event types）而非cost_trigger_conditions，
+        # 因为单一cost类型可在_COST_EVENT_TO_COMMON_TRIGGERS中映射到≥3种触发条件，
+        # 导致False Positive。≥2种不同事件类型意味着card确实有复合cost战略。
+        if len(cost_event_types) >= 2:
             for eff in card.effects:
                 for cost in eff.costs:
                     cost.cost_as_effect_flag = True
