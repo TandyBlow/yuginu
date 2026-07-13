@@ -161,6 +161,11 @@ PROACTIVE_TRIGGERS = {
 }
 DEFAULT_PROACTIVE_CORRECTION = 1.5
 
+# ===== PENDULUM_PLACEMENT ISD 路径常量 =====
+# §4.1.1: 灵摆怪兽的第二种出场路径，不受通召权限制，类似于魔法卡直接发动
+PENDULUM_PLACEMENT_ISD = 9.5
+
+
 # ===== CompoundTrigger 阶段存活概率 =====
 PHASE_SURVIVAL: dict[str, float] = {
     "ON_END_PHASE": 0.70, "ON_STANDBY_PHASE": 0.85,

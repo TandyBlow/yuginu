@@ -16,6 +16,7 @@ from scoring.isd_extensions import (
     xyz_overlay_alternative_isd, grave_vulnerability_bonus,
     demand_driven_accessibility_bonus,
 )
+from probability_tables import PENDULUM_PLACEMENT_ISD
 
 
 def calculate_acc(card: Card, deck: list[Card]) -> float:
@@ -201,9 +202,8 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     # 灵摆效果需要先能放置到灵摆区→stage1(ISD=9.5)×P(effect_available|placed)
     if card.pendulum_scale is not None and card.pendulum_effects:
         # 灵摆卡在怪兽区和灵摆区各有独立ISD，取max
-        pendulum_placement_isd = 9.5
-        # S/T去除威胁→刻度存活期望折扣
-        effective_isd = pendulum_placement_isd * 0.75
+        # Use centralized constant from probability_tables.py
+        effective_isd = PENDULUM_PLACEMENT_ISD * 0.75
         base = max(base, effective_isd)
 
     # P50-FIX-7: ISD同字段出场冲突修正

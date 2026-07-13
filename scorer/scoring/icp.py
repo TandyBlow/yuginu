@@ -481,17 +481,19 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
         m = re.search(r'连锁(\d+)以上', effect.condition_text + effect.effect_text)
         if m: chain_num = int(m.group(1))
         base = 1.0 / (chain_num + 2)
-    if tc_str in PROACTIVE_TRIGGERS:
-        base *= PROACTIVE_TRIGGERS.get(tc_str, DEFAULT_PROACTIVE_CORRECTION)
-    if effect.trigger_constraint:
-        ct = effect.trigger_constraint.constraint_type
-        if ct in TRIGGER_CONSTRAINT:
-            base *= TRIGGER_CONSTRAINT[ct]
-        else:
-            base *= TRIGGER_CONSTRAINT.get("GENERIC_TRIGGER_CONSTRAINT", 0.85)
-    # §2.4.1 exact: compound_timing = min(primary_prob, secondary_survival × 0.85)
+    # §2.4.1/P43-ISSUE-1: CompoundTrigger复合概率直接替代标准timing_window
+    # compound_timing_window = min(primary_trigger_prob, secondary_survival_prob)
+    # 必须在proactive/constraint调整之前执行，因为compound值替代的是§3.3的标准窗口值
     if effect.compound_trigger:
         from probability_tables import PHASE_SURVIVAL
+        primary_prob = base  # raw primary trigger probability from TIMING_WINDOW
+        # ON_SELF_SUMMONED_*: 自身召唤是确定性事件，prob=1.0
+        self_summon_primaries = {
+            'ON_SELF_SUMMONED', 'ON_SELF_SUMMONED_OR_FLIPPED',
+            'ON_SELF_SUMMONED_OR_SS', 'ON_SELF_SUMMONED_OR_FLIP_SUMMONED_OR_SS',
+        }
+        if effect.compound_trigger.primary_trigger in self_summon_primaries:
+            primary_prob = 1.0
         phase = effect.compound_trigger.secondary_constraint
         survival = PHASE_SURVIVAL.get(phase, 0.70)
         # P41-9: survival_VUL联动——VUL越低存活越难
@@ -502,7 +504,15 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
         elif atk >= 1500: vul_est = 7.0
         else: vul_est = 5.5
         survival *= (vul_est / 10.0)
-        base = min(base, survival * 0.85)
+        base = min(primary_prob, survival)  # 瓶颈原则，无×0.85因子
+    if tc_str in PROACTIVE_TRIGGERS:
+        base *= PROACTIVE_TRIGGERS.get(tc_str, DEFAULT_PROACTIVE_CORRECTION)
+    if effect.trigger_constraint:
+        ct = effect.trigger_constraint.constraint_type
+        if ct in TRIGGER_CONSTRAINT:
+            base *= TRIGGER_CONSTRAINT[ct]
+        else:
+            base *= TRIGGER_CONSTRAINT.get("GENERIC_TRIGGER_CONSTRAINT", 0.85)
     # P18修复: 召唤触发自身约束——"这张卡XX召唤成功时"→×0.65
     summon_tcs = {"ON_SUMMON", "ON_NORMAL_SUMMON", "ON_SYNCHRO_SUMMON", "ON_FUSION_SUMMON",
                   "ON_XYZ_SUMMON", "ON_LINK_SUMMON", "ON_RITUAL_SUMMON", "ON_SPECIAL_SUMMON"}
