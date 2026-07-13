@@ -216,7 +216,7 @@ def _rule_opponent_activate_subtype(rule: TriggerRule, text: str, card: Card) ->
     return None
 
 
-@register_rule("SELF_SPECIAL_SUMMONS_EXACT_NAME", 9)  # P23
+@register_rule("SELF_SPECIAL_SUMMONS_EXACT_NAME", 7)  # P23: 必须在召唤事件(8)之前匹配
 def _rule_self_ss_exact_name(rule, text, card):
     """自己把「XX」特殊召唤的场合"""
     if re.search(r'自己把「([^」]+)」特殊召唤的场合', text):
@@ -238,7 +238,7 @@ def _rule_quick_both_turns(rule, text, card):
 def _rule_field_archetype_limit(rule, text, card):
     """「XX」怪兽在场上只能有N只表侧表示存在"""
     if re.search(r'「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在', text):
-        return TC.PASSIVE  # 场域约束，PASSIVE类
+        return TC.FIELD_ARCHETYPE_LIMIT  # P50新增·字段级场上数量锁
     return None
 
 

@@ -129,6 +129,8 @@ TIMING_WINDOW: dict[str, float] = {
     "CONDITIONAL_NORMAL_SUMMON_MODIFICATION": 0.60,
     "PASSIVE_CONDITIONAL_SELF_RESTRICTION": 0.55,
     "PASSIVE_META_GRANT": 1.0,
+    # P50-ARCH-1: 字段级场上数量锁（永续场域约束，spell_speed=0）
+    "FIELD_ARCHETYPE_LIMIT": 1.0,
     # CONDITIONAL_IGNITION 变体：基础窗口1.0 × 条件满足概率
     "CONDITIONAL_IGNITION_FROM_HAND": 0.75,
     "CONDITIONAL_IGNITION_FROM_GY": 0.65,
@@ -136,6 +138,18 @@ TIMING_WINDOW: dict[str, float] = {
     "CONDITIONAL_IGNITION_FROM_BANISH": 0.60,
     "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE": 0.70,
     "UNKNOWN": 0.50,
+
+    # P23/SELF_SPECIAL_SUMMONS_EXACT_NAME: 派生自ON_SPECIAL_SUMMON
+    # 公式: 0.45 (特召触发) × 0.60 (精确卡名) × 0.80 (自身特召) = 0.216
+    "SELF_SPECIAL_SUMMONS_EXACT_NAME": 0.216,
+
+    # AUTO_APPLY_ON_SUMMON: 召唤时自动适用的永续/临时效果
+    # 召唤瞬间自动适用，不依赖触发窗口，值为1.0
+    "AUTO_APPLY_ON_SUMMON": 1.0,
+
+    # AUTO_APPLY_FLAG_THEN_TRIGGER: 复合触发（一级事件标记+二级阶段触发）
+    # 基础值1.0，实际窗口由CompoundTrigger复合概率在ICP中计算
+    "AUTO_APPLY_FLAG_THEN_TRIGGER": 1.0,
 }
 # 可主动触发的修正
 PROACTIVE_TRIGGERS = {

@@ -447,6 +447,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
         TriggerCondition.PASSIVE_SUBSTITUTE,
         TriggerCondition.PASSIVE_META_GRANT,
         TriggerCondition.PENDULUM_SCALE_PASSIVE,
+        TriggerCondition.FIELD_ARCHETYPE_LIMIT,
     ):
         mult = min(mult, 1.0)
 
@@ -487,14 +488,27 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     # 必须在proactive/constraint调整之前执行，因为compound值替代的是§3.3的标准窗口值
     if effect.compound_trigger:
         from probability_tables import PHASE_SURVIVAL
-        primary_prob = base  # raw primary trigger probability from TIMING_WINDOW
-        # ON_SELF_SUMMONED_*: 自身召唤是确定性事件，prob=1.0
-        self_summon_primaries = {
-            'ON_SELF_SUMMONED', 'ON_SELF_SUMMONED_OR_FLIPPED',
-            'ON_SELF_SUMMONED_OR_SS', 'ON_SELF_SUMMONED_OR_FLIP_SUMMONED_OR_SS',
+        # §2.4.1/P43-ISSUE-1: CompoundTrigger复合概率
+        # compound_timing_window = min(primary_trigger_prob, secondary_survival_prob)
+        # primary_trigger 可能是:
+        #   - TIMING_WINDOW 已有键 (如 "ON_SYNCHRO_SUMMON")
+        #   - 中文被动事件字符串 (如 "被送去墓地", "被破坏", "被除外")
+        #   - 自身召唤事件 (如 "ON_SELF_SUMMONED")
+        _primary_map = {
+            '被送去墓地': 'ON_SENT_TO_GY', '被破坏': 'ON_DESTROYED',
+            '被除外': 'ON_BANISHED', '被解放': 'ON_TRIBUTED',
+            '被特殊召唤': 'ON_SPECIAL_SUMMON',
         }
-        if effect.compound_trigger.primary_trigger in self_summon_primaries:
-            primary_prob = 1.0
+        pt = effect.compound_trigger.primary_trigger
+        if pt in _primary_map:
+            primary_prob = TIMING_WINDOW.get(_primary_map[pt], 0.50)
+        elif pt in TIMING_WINDOW:
+            primary_prob = TIMING_WINDOW[pt]
+        elif pt in ('ON_SELF_SUMMONED', 'ON_SELF_SUMMONED_OR_FLIPPED',
+                     'ON_SELF_SUMMONED_OR_SS', 'ON_SELF_SUMMONED_OR_FLIP_SUMMONED_OR_SS'):
+            primary_prob = 1.0  # 自身召唤是确定性事件
+        else:
+            primary_prob = base  # fallback: use trigger_condition's own window
         phase = effect.compound_trigger.secondary_constraint
         survival = PHASE_SURVIVAL.get(phase, 0.70)
         # P41-9: survival_VUL联动——VUL越低存活越难
@@ -872,6 +886,7 @@ def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
     if tc in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE,
               TriggerCondition.PASSIVE_META_GRANT,
               TriggerCondition.PENDULUM_SCALE_PASSIVE,
+              TriggerCondition.FIELD_ARCHETYPE_LIMIT,
               TriggerCondition.AUTO_APPLY_ON_SUMMON,
               TriggerCondition.SUMMON_RULE):
         return True

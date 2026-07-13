@@ -113,6 +113,8 @@ class TriggerCondition(Enum):
     AUTO_APPLY_ON_SUMMON = auto()
     AUTO_APPLY_FLAG_THEN_TRIGGER = auto()
     PENDULUM_SCALE_PASSIVE = auto()
+    # P50-ARCH-1: 字段级场上数量锁（场域状态约束，spell_speed=0）
+    FIELD_ARCHETYPE_LIMIT = auto()
     SUMMON_RULE = auto()
     USE_RESTRICTION = auto()
     USE_FACILITATION = auto()
