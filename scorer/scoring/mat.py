@@ -224,6 +224,28 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
     其脆弱性不应被完全惩罚（脆弱=获取价值的前提）"""
     profile = _profile_opponent(opp)
     score = 5.0
+    
+    # P57-FIX-5: 灵摆对局特性——灵摆区卡片脆弱性与怪兽区不同
+    is_pendulum = card.pendulum_scale is not None
+    if is_pendulum:
+        # 灵摆区卡片不受怪兽战斗/效果影响，但可被S/T去除
+        # 对手S/T去除密度影响
+        st_removal_density = profile.get("spell_count", 0) / max(len(opp), 1)
+        score -= st_removal_density * 0.5  # S/T去除威胁
+        # 灵摆怪兽离场去额外卡组→对墓地除外/封印免疫
+        has_gy_hate = any(
+            "墓地" in (e.effect_text + e.condition_text) and ("除外" in e.effect_text or "不能" in e.effect_text)
+            for c in opp for e in c.effects
+        )
+        if has_gy_hate:
+            score += 0.8  # 灵摆离场去额外→免疫墓地针对
+        # 对手有"增殖的G"类手坑→灵摆召唤更危险
+        has_maxx_c_like = any(
+            "抽" in (e.effect_text + e.condition_text) and "特殊召唤" in (e.effect_text + e.condition_text)
+            for c in opp for e in c.effects if e.spell_speed >= 2
+        )
+        if has_maxx_c_like:
+            score -= 1.5  # 灵摆一次性铺场→对手抽更多
 
     # P48-FIX-4: designed_floater 检测
     # 触发∈{被破坏/送墓/除外/解放} + 产出正面价值(特召/检索/抽卡等) + 自身低ATK/DEF → 设计性脆弱
@@ -367,6 +389,7 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         for a in e.atoms:
             if a.type == 'PASSIVE_CONDITIONAL_SELF_DESTROY':
                 # 对手可通过去除条件依赖物（如场地魔法）间接消灭C
+                opponent_removal_density = profile["removals"] / max(len(opp), 1)
                 score -= min(opponent_removal_density * 0.5, 1.5)
                 break
 

@@ -7,7 +7,6 @@ EFF = ICP_raw / (显式cost + 隐性cost)
 
 from model.card import Card, CardType, MonsterType
 from utils import clamp
-from scoring.icp import calculate_icp
 
 
 def calculate_efficiency(card: Card) -> float:
@@ -19,7 +18,8 @@ def calculate_efficiency(card: Card) -> float:
     # 总的显式cost
     total_cost = 0.0
     
-    for eff in card.effects:
+    all_effects = list(card.effects) + list(card.pendulum_effects)
+    for eff in all_effects:
         for cost in eff.costs:
             cost_weights = {
                 "COST_TRIBUTE": 1.5, "COST_DISCARD": 1.0,
@@ -71,9 +71,12 @@ def calculate_efficiency(card: Card) -> float:
 
 
 def _calculate_icp_raw(card: Card) -> float:
-    """计算未缩放的ICP raw值（复用ICP逻辑）"""
-    from scoring.icp import calculate_effect_icp
-    total = 0.0
-    for eff in card.effects:
-        total += calculate_effect_icp(eff, card)
-    return max(total, 0.5)
+    """计算未缩放的ICP raw值
+    
+    通过ICP_SCALE_FACTOR反推calculate_icp的原始值，
+    用于EFF分母中的收益计算，与calculate_icp保持完全一致的组件覆盖。
+    """
+    from scoring.icp import calculate_icp
+    from probability_tables import ICP_SCALE_FACTOR
+    icp = calculate_icp(card)
+    return max(icp / ICP_SCALE_FACTOR, 0.5)

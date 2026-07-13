@@ -409,12 +409,6 @@ def _calc_role_score(card, deck):
 
 def _calc_trait_synergy(card, deck):
     score = 0.0
-    for other in deck:
-        if other.name == card.name: continue
-   
-
-def _calc_trait_synergy(card, deck):
-    score = 0.0
     # P50-FIX-3: field_slot_conflict_discount——同字段怪兽竞争出场槽位
     has_field_limit = card.field_slot_limits and any(
         archetype in card.field_slot_limits

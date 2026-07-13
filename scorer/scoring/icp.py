@@ -156,7 +156,7 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
     """计算单个Effect的ICP贡献（公开接口，eff.py 复用）"""
     total = 0.0
     freq_mult = _aggregate_frequency(effect, card)
-    timing_mult = _get_timing_window(effect)
+    timing_mult = _get_timing_window(effect, card)
     speed_mult = SPELL_SPEED.get(effect.spell_speed, 1.0)
     # P45-GAP-SURPRISE: 对方回合惊喜/干扰溢价
     if effect.spell_speed >= 2 and card.card_type == CardType.MONSTER:
@@ -281,9 +281,8 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
         if atom.meta_effect_type is not None:
             # 元效果价值=Σ(被影响卡i的受影响维度价值增量×reachability_i/D_size)
             # 实际价值在_meta_effect_grant_bonus中统一计算，此处仅作为标记
-            from probability_tables import ATOM_BASE_VALUES as ABV
-            if atom.type in ABV:
-                base = ABV[atom.type]  # 使用注册表中的基准值
+            if atom.type in ATOM_BASE_VALUES:
+                base = ATOM_BASE_VALUES[atom.type]  # 使用注册表中的基准值
 
         # P55-FIX-3: 对方怪兽ATK_BECOME/DEF_BECOME未知变量估算
         if atom.type in ("ATK_BECOME", "DEF_BECOME") and atom.target_owner == "OPPONENT":
@@ -400,7 +399,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     return mult
 
 
-def _get_timing_window(effect: Effect) -> float:
+def _get_timing_window(effect: Effect, card: Card) -> float:
     """时机窗口乘数"""
     tc = effect.trigger_condition
     tc_str = tc.name if hasattr(tc, 'name') else str(tc)
@@ -763,7 +762,6 @@ def _shared_opt_adjustment(card: Card) -> float:
     for effect in card.effects:
         if effect.shared_opt_group is not None:
             # 计算该effect的ICP贡献
-            from scoring.icp import calculate_effect_icp
             try:
                 eff_val = calculate_effect_icp(effect, card)
             except:

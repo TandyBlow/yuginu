@@ -5,6 +5,8 @@ scoring/acc.py — D₂ 可出性 (Accessibility)
 ACC = 0.35 × ISD + 0.35 × Searchability + 0.30 × Conditions
 """
 
+import re
+
 from model.card import Card, CardType, MonsterType, TriggerCondition
 from utils import clamp
 from scoring.isd_extensions import (
