@@ -45,6 +45,30 @@
 >
 > 新增导航锚点：§3.2.2 COST_TRIBUTE_THRESHOLD（P53-ARCH-6）、§3.4.5 threshold_converge_cost（P53-ARCH-6）、§2.2 stat_resolution_path（P53-ARCH-7）、§3.2.1 X stat_resolution fallback（P53-ARCH-7）、§3.2.1 K ATK_BECOME None handling（P53-ARCH-7）、§3.2.1 X ATK非线性扩展（P53-ARCH-8）、§6.2 ATK extreme outlier OBB（P53-ARCH-8）、§6.3 ATK extreme outlier VUL（P53-ARCH-8）、§2.2 SPECIAL_SUMMONED_BY_OWN_RULE（P53-ARCH-9）、§2.4 SUMMON_RULE自身特召枚举（P53-ARCH-9）、§4.1.1 SUMMON_RULE_SELF ISD路径（P53-ARCH-9）、§2.4.1.2 SUMMON_RULE场合才能识别（P53-FIX-1）、§2.3 PASSIVE隐式出场条件检测（P53-FIX-2）、§3.2.1 K stat_replacement_paradigm（P53-FIX-3）、§3.2.1 X stat_replacement BATTLE_STAT（P53-FIX-3）、§4.1.1 summon_rule_cost_ease（P53-FIX-4）、§3.2.2万物创世龙阈值成本示例（P53-FIX-5）、§3.2.1 X resolution_probability折扣（P53-FIX-6）
 >
+> **最新更新 (P54)**：以「自奏圣乐·管弦乐琴机械乐团」全维度覆盖分析驱动的全面架构修复——
+>
+> **🔴 架构级修复 (4项)**：
+> ①**元效果子系统（Meta-Effect Subsystem）**建立（§2.3.2·§2.3.3·§3.2.1·§5.10·P54-ARCH-1·~500+卡）——效果不再仅从自身文本中提取静态属性。新增MetaEffectGrant原子类型（EE）覆盖"改变其他卡效果属性"的效果——典型如通天塔（Babel）的"自己场上的连接怪兽以及自己墓地的怪兽发动的效果变成对方回合也能发动"：此效果修改了其他卡效果的spell_speed属性。Meta-Effect子系统包含：(a) META_SPELL_SPEED_UPGRADE——将其他卡效果的spell_speed从SS1升级为SS2（base=3.0~5.0，取决于被升级卡的数量与价值）；(b) META_ACTIVATION_TIMING_EXPAND——扩展其他效果的可用时间窗口；(c) META_PROTECTION_GRANT——赋予其他卡免疫/抗性（与H2自免疫区分——此维度建模"赋予他者抗性"而非"自身抗性"）；(d) META_ATK_DEF_AURA——光环型ATK/DEF修改（原PASSIVE ATK_GAIN的通用化升级）。元效果的价值 = Σ(被影响卡i的受影响维度价值增量 × reachability_i / D_size)。此子系统使框架从"一切变量均可从效果文本机械提取"升级为"一切变量可从效果文本提取，元效果通过D中受影响卡的属性重新计算"——不违背设计原则1，因为元效果的价值仍从被影响卡的可解析属性导出。
+> ②**资源循环闭合环检测（Closed-Loop Engine Detection）**建立（§5.9·P54-ARCH-2·~300+卡）——框架的SYN维度（§5）原仅建模成对（pairwise）协同关系（TI/TO），对于自奏圣乐类"墓地除外→特召→链接召唤→回收除外区→再送墓→再除外"的3+卡闭合循环会造成系统性低估。新增closed_loop_detector()在SYN因果图中搜索有向闭环：A产出事件E₁→触发B→B产出事件E₂→触发C→C产出事件E₃→触发A（或让A的资源回到可再次被使用的位置）。检测到闭环后：(a) 环路中的每张卡获得loop_position_bonus=环路总价值/环路长度×0.3（反映每张卡在循环中的位置溢价）；(b) 环路整体获得loop_closure_bonus=环路总价值×0.15（反映闭合带来的"无限资源"涌现价值）；(c) loop_stability评估：环路对中断的鲁棒性（对手可干扰环路的哪些节点？→环路的VUL加权平均）。loop_bonus在SYN聚合公式中作为独立项loop_bonus加入。闭环满足条件：环长≥3张不同卡，环中每步的TI匹配概率>0，环路的"资源守恒性"≥0.5（产出≥消耗）。
+> ③**效果文本照应词指代链解析（Anaphoric Reference Resolution）**建立（§2.6·§3.1·P54-ARCH-3·~80+卡）——部分效果文本使用"那些怪兽"等照应词回指条件子句中的实体，导致scope提取丢失目标。典型如管弦乐琴机械乐团效果②："对方场上有连接状态的表侧表示怪兽存在的场合，那些怪兽攻击力·守备力变成0，效果无效化"——"那些怪兽"指代的是条件中"对方场上连接状态的表侧表示怪兽"，而非一个新独立的scope约束。新增resolve_anaphoric_reference()函数：(a) 在效果文本中检测"那些"+实体词（"那些怪兽"、"那些卡"、"那个怪兽"等）；(b) 回溯condition_text/effect_text中最近的可数实体描述；(c) 将照应词替换为原实体的scope条件（含LINKED_STATE、CONTROL:OPPONENT、BATTLE_POSITION:FACEUP）。此修复同时解决"那之后，那些怪兽..."等异段照应。
+> ④**设计原则1修订：静态解析→上下文感知解析（§〇设计原则·P54-ARCH-4·全局）**——原设计原则1"一切变量均可从效果文本机械提取"修订为"一切变量均可从效果文本提取，元效果/跨卡属性的价值通过D中受影响卡的可解析属性重新计算"。此修订保留"机械提取"的核心理念（不依赖主观判断），但承认部分卡的价值无法仅从自身文本评估——如通天塔的价值来自被它升级了spell_speed的那些自奏怪兽的DB增量。这不是违背设计原则1，而是对其适用范围的精确化：单卡的基础价值（base ICP）=仅从自身文本提取；单卡的总价值（final ICP）=基础价值 + D中其他卡赋予的元效果价值 + 赋予D中其他卡的元效果价值。
+>
+> **🟡 建模级修复 (7项)**：
+> ⑤**自肃构筑机会成本（Self-Lock Deckbuilding Opportunity Cost）**建立（§4.3·§9.5·P54-FIX-1·~500+卡）——自肃惩罚从仅计算D内冲突（conflict_ratio）扩展为二维模型：lock_penalty = conflict_ratio × 2.0 + opportunity_cost。opportunity_cost反映"因自肃而无法投入的泛用卡的平均价值"——即使D中所有卡都满足自肃（conflict_ratio=0），自肃仍排除了D外的高价值泛用卡（如灰流丽、增殖的G等）。opportunity_cost = Σ(被排除的泛用卡i的环境出场率 × i的ICP中位数) × archetype_purity_discount。archetype_purity_discount反映"纯字段卡组本来就不投入多少泛用卡"→纯字段折扣×0.3~×0.5；混字段/均卡卡组→折扣×0.8~×1.0。对于自奏圣乐的暗属性自肃：conflict_ratio=0（纯暗属性卡组），但被排除的泛用卡（灰流丽·炎、增殖的G·地、原始生命态尼比鲁·光等）的环境出场率高→opportunity_cost≈1.0~1.5→正确反映"暗属性自肃即使不冲突D中卡，仍付出了排斥强力手坑的代价"。
+> ⑥**Cost TI主动利用桥接（Cost TI Active Utilization Bridge）**建立（§5.2·P54-FIX-2·~120+卡）——扩展cost TI桥接层（P52-ARCH-2）从仅覆盖"被动触发"（cost事件→D中ON_*触发）到同时覆盖"主动利用"（cost动作→使卡移动到D中其他卡可主动操作的位置）。对于COST_BANISH_SELF_FROM_GY：原cost TI仅检测D中是否有ON_BANISHED触发器（被动→被动）。新增active_utilization_path：若C的cost将卡移动到某位置，且D中存在IGNITION/CONDITIONAL_IGNITION_FROM_*效果以该位置为source_location，则C在客观上为D中其他卡"创造了可利用目标"：(a) 搜索D中所有activation_source=该位置的效果（如除外区回收效果IGNITION with target_in_banish）；(b) 计算"若C未做此cost，该效果的可利用目标池少了一个→C的贡献=该效果价值的1/N（N=该效果潜在目标总数）"。对于自奏圣乐：下级怪兽COST_BANISH_SELF_FROM_GY→将自身从墓地移至除外区→为伽拉忒亚的"以除外区机械族为对象回卡组"效果增加了一个可利用目标→产生active_utilization_synergy。active_utilization_bonus = Σ(受益效果的ICP × 1/N_expected_targets)。
+> ⑦**SS_TOKEN对手获益建模（SS_TOKEN target_owner Field）**（§3.2.1·P54-FIX-3·~60+卡）——SS_TOKEN原子新增target_owner字段（SELF/OPPONENT/BOTH）。当token被召唤到对方场上时（如吉尔苏效果②"在双方场上把「星遗物衍生物」各1只守备表示特殊召唤"）：(a) SELF token→value=1.3（正收益，为己方提供素材/祭品）；(b) OPPONENT token→value=-0.5×opponent_util_factor（负收益，为对方提供链接/同调/超量素材）。opponent_util_factor基于对手卡组类型：对手为链接卡组→×2.0（尤其危险，等于送Link-1），对手为融合/仪式卡组→×0.5（利用Token能力弱）。默认opponent_util_factor取0.8（中等威胁）。SELF+OPPONENT(BOTH)→value=1.3 + (-0.5×0.8)=0.9（净收益，反映给对方Token的负面抵消了部分自身Token价值）。
+> ⑧**USE_RESTRICTION与XYZ_CHANGE_PATH交互澄清**（§4.1.2·P54-FIX-4·~20+卡）——澄清USE_RESTRICTION（"不能作为超量素材"）不阻止XYZ_CHANGE_PATH（叠放召唤/stack summon）：OCG规则中，"在上面重叠来超量召唤"不经过标准超量召唤流程（宣言XYZ召唤→选择素材→送墓素材→叠放XYZ怪兽），因此"不能作为超量召唤的素材"不适用。在USE_RESTRICTION的penalty计算中新增xyz_change_path_exemption标记：当C有XYZ_CHANGE_PATH且use_restriction类型为"不能作为XYZ素材"时→use_restriction_penalty不影响XYZ_CHANGE_PATH的ISD计算（ISD_XYZ_CHANGE保留9.5高分），仅影响标准XYZ素材路径（ISD_material）。实现：在ISD计算前检查所有USE_RESTRICTION项，若restriction_type=XYZ_MATERIAL且存在XYZ_CHANGE_PATH→该restriction的scope中exclude XYZ_CHANGE_PATH=True。
+> ⑨**共享OPT多效果ICP聚合max规则显式化**（§2.5·§3.4.3·P54-FIX-5·~50+卡）——当频率声明为"这个卡名的①②的效果1回合只能有1次使用其中任意1个"（HARD_OPT_PER_EFFECT_VARIANT3共享OPT）时，框架原可能默认对两个效果的ICP求和→造成约2倍高估。新增shared_opt_aggregation规则：对于shared_opt标记为True的效果组，ICP聚合 = max(各效果的ICP) + flexibility_bonus(+0.3~0.5，因可以选择更优项)。在§3.4.3跨效果约束传播层中新增shared_opt_detected标记，聚合时自动切换为max模式。与CHOOSE_ONE_PER_TURN的区别：(a) CHOOSE_ONE是同一效果的多个选项（●bullet）；(b) shared_opt是多个独立编号效果之间的共享频率限制。两者均使用max+flexibility_bonus聚合，但flexibility_bonus计算方式不同——shared_opt因各效果独立触发条件不同，flexibility_bonus=+0.5（比CHOOSE_ONE的+0.3更高，因为可选池更宽）。
+> ⑩**"这个效果的发动后"后置自肃提取鲁棒性强化**（§2.6·§4.3·P54-FIX-6·~100+卡）——自肃正则扩展覆盖"这个效果的发动后，直到回合结束时[自肃内容]"模板：(a) 自肃前置引导词："这个效果的发动后"→POST_ACTIVATION timing；(b) 自肃时间窗："直到回合结束时"→TURN_END duration；(c) 自肃内容："不是暗属性怪兽不能特殊召唤"→LOCK_SS_ONLY_ATTRIBUTE(暗)；(d) 自肃位置检测：此模板始终位于效果文本的effect_text末尾，在effect_text被分句时作为独立句子提取→正确关联到所属Effect而非下一个Effect。修复：(1) 在§2.6效果分段规则中新增后置自肃剥离规则——若effect_text以"这个效果的发动后"开头→从effect_text末尾剥离为self_lock_raw；(2) 在§4.3自肃提取中为"这个效果的发动后"模式分配独立正则（优先级高于通用自肃正则）；(3) 上例完整正则：`这个效果的发动后[,，]直到回合结束时(?:自己)?不是(.+?)怪兽不能特殊召唤`→LOCK_SS_ONLY_ATTRIBUTE(attr)+POST_ACTIVATION+TURN_END。
+> ⑪**PASSIVE效果隐式赋予他者属性的检测扩展**（§2.3.2·P54-FIX-7·~40+卡）——原PASSIVE效果检测仅覆盖"这张卡的[属性]变成[值]"（自身属性修改），未覆盖"自己场上的[scope]怪兽发动的效果变成[属性]"（赋予他者属性）。新增PASSIVE_GRANT_DETECTION：(a) 检测effect_text中的赋予他者模式："自己场上的[scope]怪兽发动的效果变成[属性]" / "自己墓地的[scope]怪兽发动的效果变成[属性]"；(b) 提取被赋予的scope（LINKED_MONSTER/MONSTER_IN_GY等）和属性类型（可在对方回合发动/不会被无效化/ATK上升等）；(c) 标记trigger_condition=PASSIVE_META_GRANT（PASSIVE的子类型），关联Meta-Effect子系统（P54-ARCH-1）计算价值。示例：通天塔"自己场上的连接怪兽以及自己墓地的怪兽发动的效果变成对方回合也能发动"→PASSIVE_META_GRANT(spell_speed_upgrade, scope=[FIELD_LINKED_MONSTER, GY_OWN_MONSTER])。
+>
+> **🟢 精细化修复 (3项)**：
+> ⑫**自肃冲突检测中"对方"主语的自肃豁免**（§4.3·P54-FIX-8·~15+卡）——部分LOCK文本使用"对方不能特殊召唤"主语（限制对方行为→这是封锁/压制，非自肃）。自肃提取时若LOCK文本的主语为"对方"→不归类为self_lock（自肃），而是归类为LOCK_SCOPE(OPPONENT)正面原子（封锁对方行为的正面效果）。现有自肃正则可能将"对方不能特殊召唤"误提取为"不能特殊召唤"自肃→造成正面封锁被当作负面自肃扣分。修复：在自肃提取前增加主语检测——若LOCK文本含"对方"且非"自己不是...对方..."等复合主语→标记为scope=OPPONENT的LOCK正面原子。
+> ⑬**P54版本枚举值快速索引与导航锚点更新**——新增所有P54相关枚举值、函数、维度的索引条目。
+> ⑭**TIMING_WORD "之际"对POST_ACTIVATION自肃的豁免**（§3.3·P54-FIX-9·~10+卡）——"之际"（AT_THE_MOMENT_OF）timing_word在自肃上下文中无实际影响——后置自肃是对玩家后续行为的时间窗约束，timing_word仅影响效果自身的发动时机（能否连锁/错过时点），对自肃的时间窗无影响。若LOCK的timing=POST_ACTIVATION→自肃惩罚不受Effect.timing_word影响。
+>
+> 新增导航锚点：§2.3.2 MetaEffectGrant（P54-ARCH-1）、§2.3.3 PASSIVE_META_GRANT（P54-FIX-7）、§3.2.1 EE META_SPELL_SPEED_UPGRADE（P54-ARCH-1）、§3.2.1 SS_TOKEN target_owner（P54-FIX-3）、§4.3 self_lock_opportunity_cost（P54-FIX-1）、§4.3 post_activation_lock_extraction（P54-FIX-6）、§4.1.2 XYZ_CHANGE_PATH USE_RESTRICTION exemption（P54-FIX-4）、§5.2 active_utilization_bridge（P54-FIX-2）、§5.9 closed_loop_engine_detection（P54-ARCH-2）、§5.10 meta_effect_synergy（P54-ARCH-1）、§2.6 anaphoric_reference_resolution（P54-ARCH-3）、§2.5 shared_opt_max_aggregation（P54-FIX-5）、§3.4.3 shared_opt_aggregation（P54-FIX-5）、§9.5 deckbuilding_opportunity_cost（P54-FIX-1）、§〇 design_principle_1_revision（P54-ARCH-4）、§3.3 post_activation_timing_word_exemption（P54-FIX-9）、§4.3 lock_opponent_subject_exemption（P54-FIX-8）
+>
 > **上版更新 (P50)**：以「罪 虹龙」全维度覆盖分析驱动的状态约束架构修复——
 > 
 > **🔴 架构级修复 (6项)**：
@@ -364,6 +388,7 @@
 3. **一切公式必须可计算**：变量名、运算规则、归一化方式必须明确，可直接转为程序代码。
 4. **覆盖所有卡片类型**：主卡组怪兽、额外卡组怪兽（融合/同调/超量/链接）、魔法卡（通常/速攻/永续/装备/场地/仪式）、陷阱卡（通常/永续/反击）、灵摆怪兽（含灵摆效果文本）。
 5. **不依赖 combo 先验知识**：Combo 必须通过因果图搜索自行发现（见第八节），而非预设"某卡组的典型展开路线"。
+6. **（P54-ARCH-4修订）上下文感知解析**：一切变量均可从效果文本提取，但元效果/跨卡属性的价值通过D中受影响卡的可解析属性重新计算。此修订保留"机械提取"的核心理念（不依赖主观判断），但承认部分卡的价值无法仅从自身文本评估——如通天塔的价值来自被它升级了spell_speed的那些自奏怪兽的DB增量。单卡的基础价值（base ICP）=仅从自身文本提取；单卡的总价值（final ICP）=基础价值 + D中其他卡赋予的元效果价值 + 赋予D中其他卡的元效果价值。元效果子系统（§2.3.2）提供了这一计算框架。
 
 ---
 
@@ -779,6 +804,220 @@ Effect {
 | ON_BANISHED_FROM_FIELD | "从场上除外的场合" | 仅当卡从场上除外的场合触发。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.35（场上除外最常见，因"大逮捕"类、墓穴类、除外系去除等）。提取正则：`从场上除外的场合` / `从自己场上除外的场合` |
 | ON_BANISHED_FROM_DECK | "从卡组除外的场合" | 极罕见触发条件（如被"强欲而贪欲之壶"里侧除外）。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.10（极窄窗口）。提取正则：`从卡组除外的场合` / `从卡组(被)?里侧除外的场合` |
 | ON_BANISHED | "被除外时/场合"（无来源限定） | 默认泛用匹配，覆盖所有除外事件。spell_speed=1（怪兽诱发效果）。若文本含"对方"→ spell_speed=2。timing_window_multiplier = 0.30（泛用除外触发）。若文本含"从手卡·墓地除外的场合"等来源限定 → 自动匹配更具体的 sub_type；若无来源限定 → 使用泛用 ON_BANISHED。判定优先级：来源限定模式 > 泛用 ON_BANISHED 模式 |
+
+#### 2.3.2 元效果子系统（Meta-Effect Subsystem·P54新增·ARCH-1）
+
+> **设计目的**：框架的spell_speed推演规则（§2.3.1）将spell_speed建模为每张卡独立、解析时静态确定的属性。但部分效果（如自奏圣乐·通天塔的"自己场上的连接怪兽以及自己墓地的怪兽发动的效果变成对方回合也能发动"）在运行时修改其他卡效果的属性。此类"元效果"（Meta-Effect）——即"效果的效果"——需要对框架的spell_speed模型进行根本性扩展，使其从静态属性变为可被运行时修改的属性。
+
+##### 2.3.2.1 元效果类型枚举
+
+| 元效果类型 | 枚举值 | 说明 | base_value |
+|-----------|--------|------|-----------|
+| **spell_speed升级** | `META_SPELL_SPEED_UPGRADE` | 将其他卡效果从SS1升级为SS2（"变成对方回合也能发动"）。这是自奏圣乐通天塔的典范元效果。 | 3.0~5.0（取决于被升级卡的数量与价值） |
+| **spell_speed降级** | `META_SPELL_SPEED_DOWNGRADE` | 将其他卡效果从SS2降为SS1（"不能对应这张卡的效果发动把效果发动"等反制类）。 | 2.0~3.0 |
+| **激活时机扩展** | `META_ACTIVATION_TIMING_EXPAND` | 扩展其他效果的可用时间窗口（如在对方回合、战斗阶段等也可发动）。与spell_speed升级有重叠但更广义——可影响"仅在自己主要阶段"→"双方主要阶段"等。 | 2.0~4.0 |
+| **保护/免疫赋予** | `META_PROTECTION_GRANT` | 赋予其他卡免疫/抗性/不可被取对象等保护属性（区别于H2自免疫——此维度建模"赋予他者抗性"而非"自身抗性"）。如"只要这张卡在场上存在，自己场上的XX怪兽不会成为对方效果的对象"。 | 1.5~3.5 |
+| **ATK/DEF光环** | `META_ATK_DEF_AURA` | 光环型ATK/DEF修改——影响场上满足scope的其他怪兽的ATK/DEF。原PASSIVE ATK_GAIN的通用化升级。如"自己场上的暗属性怪兽攻击力上升500"。 | 0.5~2.0 |
+| **效果无效化免疫赋予** | `META_NEGATION_IMMUNITY_GRANT` | 赋予其他卡"效果不会被无效化"的属性。与META_PROTECTION_GRANT的子类型。 | 2.0~3.0 |
+
+##### 2.3.2.2 元效果价值计算
+
+元效果的价值**不由自身文本决定**，而由**被影响的卡片集合的价值增量**决定。计算流程：
+
+```python
+def calculate_meta_effect_value(C, D, meta_type, affected_scope):
+    """
+    计算C的元效果对D中其他卡产生的总价值。
+
+    参数:
+        C: 持有元效果的卡片
+        D: 己方卡组
+        meta_type: 元效果类型（如META_SPELL_SPEED_UPGRADE）
+        affected_scope: 被影响卡的范围描述（如"自己场上的连接怪兽"+"自己墓地的自奏怪兽"）
+
+    返回: 元效果的总ICP贡献
+    """
+    total_value = 0.0
+    affected_cards = []
+
+    # 1. 确定受影响卡集合
+    for each card X in D (X != C):
+        if scope_matches(X, affected_scope):
+            affected_cards.append(X)
+
+    # 2. 计算每张受影响卡的价值增量
+    for each X in affected_cards:
+        if meta_type == META_SPELL_SPEED_UPGRADE:
+            # spell_speed升级：X的每个SS1效果→临时变为SS2
+            for each effect in X.effects:
+                if effect.spell_speed == 1:
+                    # SS1→SS2：speed_multiplier从1.0→1.3，增量=0.3
+                    # 但实际中并非所有效果都受益——仅对方回合有意义的受惠
+                    if effect_can_be_useful_in_opponent_turn(effect):
+                        value_delta = effect.ICP_before_speed_mult * 0.3
+                        # 乘以可达性：X被C的元效果覆盖到的概率
+                        reachability = calculate_reachability(C, X, affected_scope)
+                        total_value += value_delta * reachability
+
+        elif meta_type == META_PROTECTION_GRANT:
+            # 保护赋予：X获得额外保护→X的VUL降低
+            vul_delta = calculate_vul_improvement(X, meta_type)
+            # VUL提升→ICP间接提升（VUL每降低1点≈ICP提升0.3）
+            total_value += vul_delta * 0.3 * reachability
+
+        elif meta_type == META_ATK_DEF_AURA:
+            # ATK/DEF光环：直接影响OBB和MAT维度
+            combat_value_added = calculate_aura_combat_value(X, C)
+            total_value += combat_value_added * reachability
+
+    # 3. 衰减因子：元效果依赖C在场上存活
+    persistence_factor = calculate_persistence_factor(C)  # 基于C的VUL
+    total_value *= persistence_factor
+
+    # 4. 归一化到大卡组
+    total_value /= max(len(D), 1)
+
+    return total_value
+
+def calculate_reachability(C, X, affected_scope):
+    """
+    计算卡X被C的元效果覆盖到的概率：
+    - 若affected_scope=FIELD_LINKED_MONSTER→需要X在场上且是链接怪兽
+    - 若affected_scope=GY_MONSTER→需要X在墓地
+    - 考虑X的ISD（能否实际出场/进墓）
+    """
+    if affected_scope.location == FIELD:
+        return X.ISD / 10.0  # ISD越高，X越容易在场上
+    elif affected_scope.location == GY:
+        return X.gy_path_reachability  # 进入墓地的概率
+    else:
+        return 0.5  # 默认
+
+def effect_can_be_useful_in_opponent_turn(effect):
+    """
+    判断效果在对方回合是否有用：
+    - 触发效果(ON_*)→在对方回合触发时天然有用（阻抗/干扰）
+    - IGNITION效果→对方回合无用（只能在己方主要阶段发动）
+    - CONDITIONAL_IGNITION_FROM_GY→升级SS2后在对方回合极其有用（墓地阻抗）
+    """
+    if effect.trigger_condition in [
+        'CONDITIONAL_IGNITION_FROM_GY', 'CONDITIONAL_IGNITION_FROM_BANISH',
+        'CONDITIONAL_IGNITION_FROM_HAND', 'IGNITION_FROM_HAND'
+    ]:
+        return True  # 起动效果→SS2后成为Quick Effect阻抗
+    elif effect.trigger_condition and effect.trigger_condition.startswith('ON_'):
+        return True  # 触发效果在对方回合发动也是阻抗
+    else:
+        return False
+```
+
+##### 2.3.2.3 通天塔（Babel）实例计算
+
+以自奏圣乐·通天塔为典范示例：
+
+```
+C = 通天塔（场地魔法）
+affected_scope = {
+    scope_1: FIELD_LINKED_MONSTER（自己场上的连接怪兽）,
+    scope_2: GY_MONSTER_WITH_ARCHETYPE（自己墓地的自奏圣乐怪兽）
+}
+meta_type = META_SPELL_SPEED_UPGRADE
+
+# 假设D中有以下被影响卡：
+# - 伽拉忒亚(Link-2, 场上) → 效果①:SS2已有(I:P在场时)→不受益
+#                                      效果②:SS1→升级到SS2→DB增量=
+# - 嬉游曲恶魔(墓地) → CONDITIONAL_IGNITION_FROM_GY→SS1→升级到SS2
+#   → speed_multiplier: 1.0→1.3, DB维度从≈0（仅己方回合可用）→≈3.0（对方回合阻抗）
+# - 卡农曲大炮(墓地) → 同上
+# - 谐谑曲骷髅(墓地) → 同上
+
+# 总价值计算：
+total_value = sum([
+    X.delta_DB × reachability for X in affected_cards
+]) × persistence_factor
+# ≈ (3.0×0.7 + 3.0×0.65 + 3.0×0.65 + 3.0×0.65) × 0.85 / len(D)
+# ≈ 7.95 × 0.85 / 20 ≈ 0.338
+
+# 此价值纳入通天塔的ICP：通天塔自身effect原子≈0（PASSIVE无正收益原子），
+# 但MetaEffectGrant贡献≈3.5（归一化后），使其ICP从"近乎0"变为"合理高分"
+```
+
+##### 2.3.2.4 MetaEffectGrant 原子类型
+
+在§3.2.1原子类型枚举中新增EE类型——MetaEffectGrant：
+
+```
+MetaEffectGrant {
+    atom_type: EE
+    meta_type: Enum  # META_SPELL_SPEED_UPGRADE / META_ACTIVATION_TIMING_EXPAND / META_PROTECTION_GRANT / META_ATK_DEF_AURA / META_NEGATION_IMMUNITY_GRANT
+    affected_scope: List[ScopeCondition]  # 被影响卡的范围条件
+    grant_value: float  # 赋予的每张受影响卡的平均价值增量（从计算流程得出）
+    persistence_factor: float  # 元效果持续期间C的存活概率（基于C的VUL）
+    is_passive: bool  # True=永续型(PASSIVE_META_GRANT)，False=一次性赋予
+    spell_speed: int  # 0（不进入连锁，永续适用）
+}
+
+base_value = grant_value × num_affected_cards_expected × persistence_factor
+# 归一化：除以D大小以反映"在大卡组中的相对价值"
+# META_SPELL_SPEED_UPGRADE的典型base_value: 3.0~5.0
+# META_PROTECTION_GRANT的典型base_value: 1.5~3.5
+# META_ATK_DEF_AURA的典型base_value: 0.5~2.0
+```
+
+##### 2.3.2.5 元效果与SYN/DB维度的联动
+
+元效果的价值在ICP中直接体现（作为MetaEffectGrant原子的ICP贡献），同时联动以下维度：
+
+- **SYN维度（§5.10）**：新增meta_effect_synergy——C的元效果赋予X属性→X的价值提升反映为C→X的TO（触发出）贡献。元效果是"赋能型"TO——C不是直接触发X的效果，而是让X的效果变得更有价值。
+- **DB维度（§6.1）**：META_SPELL_SPEED_UPGRADE直接影响被升级卡的DB值——SS1→SS2使原本"仅己方回合可用"的效果变为"对方回合阻抗"，DB值从几乎0跃升到可观的干扰值。这是通天塔在DB维度上最重要的贡献。
+- **MAT维度（§6.4）**：元效果在对手卡组已知时，评估对手是否有应对C的手段（如去除场地魔法→通天塔失效→所有升级全部回退）。
+
+#### 2.3.3 PASSIVE_META_GRANT 触发条件（P54新增·FIX-7）
+
+> PASSIVE_META_GRANT是PASSIVE的子类型——元效果以永续方式持续赋予其他卡属性，不进入连锁。
+
+**检测规则**：
+
+```python
+def detect_passive_meta_grant(effect_text):
+    """
+    检测效果文本中的"赋予他者属性"模式（区别于"自身属性修改"的PASSIVE）
+    """
+    patterns = [
+        # 模式1：自己场上/墓地的[scope]怪兽发动的效果变成[属性]
+        (r'自己场上的(.+?)怪兽发动的效果变[成为](.+?)[。．.]', 'FIELD'),
+        (r'自己墓地的(.+?)怪兽发动的效果变[成为](.+?)[。．.]', 'GY'),
+        # 模式2：只要这张卡在[区域]存在，自己场上的[scope]怪兽[获得属性]
+        (r'自己场上的(.+?)怪兽(?:不?会?)(?:成为|被)(.+?)[。．.]', 'FIELD'),
+        # 模式3：自己场上的[scope]怪兽的攻击力·守备力上升[数值]
+        (r'自己场上的(.+?)怪兽的攻击力(?:·守备力)?上升(\d+)', 'FIELD_ATK_AURA'),
+    ]
+
+    for pattern, location_hint in patterns:
+        match = re.search(pattern, effect_text)
+        if match:
+            scope_desc = match.group(1)
+            property_desc = match.group(2) if len(match.groups()) >= 2 else match.group(0)
+            # 解析property_desc确定meta_type
+            if '对方回合也能发动' in property_desc or '变成.*回合.*发动' in property_desc:
+                meta_type = META_SPELL_SPEED_UPGRADE
+            elif '不会成为' in property_desc or '不能成为' in property_desc:
+                meta_type = META_PROTECTION_GRANT
+            elif '不会被无效' in property_desc:
+                meta_type = META_NEGATION_IMMUNITY_GRANT
+            elif '上升' in property_desc or '下降' in property_desc:
+                meta_type = META_ATK_DEF_AURA
+            else:
+                meta_type = META_ACTIVATION_TIMING_EXPAND  # 默认
+
+            return PASSIVE_META_GRANT(meta_type, scope_desc, location_hint)
+
+    return None  # 非元效果
+```
+
+PASSIVE_META_GRANT的spell_speed=0（不进入连锁），timing_window=1.0（持续适用，但受C自身VUL折扣）。
+
+---
 
 ### 2.4.0.3 ON_DESTROYED / ON_SENT_TO_GY / ON_BANISHED owner 细分（P45新增·GAP-7修复）
 
@@ -1449,6 +1688,85 @@ patterns = {
 }
 ```
 
+**P54新增·FIX-5·共享OPT（HARD_OPT_PER_EFFECT_VARIANT3）的ICP聚合max规则**：
+
+> **问题**：HARD_OPT_PER_EFFECT_VARIANT3（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）是两个独立编号效果之间的**共享频率限制**——每回合只能选①或②之一发动，不能两者都发动。若框架的默认ICP聚合对两个效果求和→造成约2倍系统性高估。
+
+**修复规则**：
+
+```python
+def apply_shared_opt_aggregation(C):
+    """
+    对共享OPT的效果组使用max聚合而非sum。
+
+    共享OPT的特征：
+    - 多个编号效果（如①和②）
+    - 频率声明为HARD_OPT_PER_EFFECT_VARIANT3：
+      "这个卡名的①②的效果1回合只能有1次使用其中任意1个"
+    - 每回合玩家只能从{①,②}中选择1个发动
+    """
+    for card in D:
+        # 检测共享OPT模式
+        shared_opt_groups = detect_shared_opt_effects(card)
+        # 返回如 [(eff_1, eff_2)] 列表
+
+        for group in shared_opt_groups:
+            # 计算各效果ICP
+            individual_icps = [calculate_effect_icp(eff) for eff in group]
+
+            # 共享OPT聚合 = max(各效果ICP) + flexibility_bonus
+            max_icp = max(individual_icps)
+
+            # flexibility_bonus：因可以选择更优项而产生的灵活性溢价
+            # 各效果的trigger_condition不同→在不同对局状态下不同项更优
+            # shared_opt的flexibility_bonus高于CHOOSE_ONE（+0.5 vs +0.3）
+            # 因为各效果有独立触发条件，可选池更宽
+            flexibility_bonus = 0.5
+
+            # 各效果的unused价值不计入ICP（取max而非sum）
+            group_aggregated_icp = max_icp + flexibility_bonus
+
+            # 用此聚合值替代原位各效果的ICP之和
+            card.effect_group_icp[group_id] = group_aggregated_icp
+
+def detect_shared_opt_effects(card):
+    """
+    检测卡片的共享OPT效果组。
+    例：自奏之阶（Crescendo）→ ①和②共享OPT
+    """
+    if card.frequency_restriction == 'HARD_OPT_PER_EFFECT_VARIANT3':
+        # 从频率声明文本中提取受影响的编号
+        # "这个卡名的①②的效果1回合只能有1次使用其中任意1个"
+        # → affected_numbers = [1, 2]
+        affected_numbers = extract_affected_effect_numbers(card)
+        affected_effects = [card.effects[n-1] for n in affected_numbers]
+        return [(affected_effects)]  # 一组共享OPT
+    return []
+```
+
+**与CHOOSE_ONE_PER_TURN的区别**：
+
+| 维度 | CHOOSE_ONE_PER_TURN | shared_opt (HARD_OPT_PER_EFFECT_VARIANT3) |
+|------|--------------------|------------------------------------------|
+| 作用层级 | 同一Effect内的多个●子项 | 多个独立Effect（不同编号）之间 |
+| 聚合方式 | max(各●ICP) + flexibility_bonus(+0.3) | max(各Effect.ICP) + flexibility_bonus(+0.5) |
+| flexibility_bonus差异 | +0.3（子项在同一触发时机下选择） | +0.5（各Effect有独立触发条件，选择空间更大） |
+| 文本特征 | "从以下效果选择1个发动" | "①②的效果1回合只能有1次使用其中任意1个" |
+
+**自奏之阶（Crescendo）实例**：
+```
+效果①: 对方效果发动时,除外墓地的此卡→无效并破坏（NEGATE+DESTROY）
+       ICP≈2.8
+效果②: 自己主要阶段,除外墓地的此卡→从手卡特召自奏怪兽（SS_FROM_HAND）
+       ICP≈1.5
+
+共享OPT聚合:
+  max(2.8, 1.5) + 0.5 = 3.3
+  而非错误求和: 2.8 + 1.5 = 4.3（≈23%高估）
+```
+
+---
+
 ### 2.6 效果文本分段
 
 **P48新增·前导剥离规则精化（EMP-2/INFRA-1修复）**：`_strip_preamble`仅剥离**卡片级别**的规则声明与召唤条件，不处理编号效果内部文本。关键修正：(1) 移除对`1回合1次...发动`模式的剥离——此模式常出现在编号效果内部（如"②：1回合1次，自己主要阶段才能发动"），剥离会导致IGNITION触发词丢失，频率限制由`_frequency()`独立处理。影响~500+卡。(2) 新增融合素材行剥离正则——4种模式覆盖「指定卡名」＋怪兽×N、种族/属性怪兽×N、怪兽×N只等格式，剥离后素材行不参与效果段落解析。(3) 新增`●.{0,10}(?:再度召唤|二重召唤)`二重怪兽前导和`自己...不能(?:灵摆|特殊)召唤`灵摆自肃前导剥离。详见代码中`_strip_preamble`函数注释 |
@@ -1924,6 +2242,156 @@ patterns = {
 - 在 TI 匹配（§5.2）中，is_mandatory = True 的原子触发概率 = 1.0；False 的原子 = 0.8
 
 **P52-FIX-9·旧卡文本is_mandatory判定修正**：对于通过LegacyFallbackParser（见下方）解析的旧卡文本IGNITION效果，默认`is_mandatory=False`（可选发动）。规则依据：OCG起动效果本质上是玩家选择是否发动的——旧卡文本使用陈述句（"给与对方500分伤害"而非"可以给与"）是措辞惯例，不代表该效果必发。仅当触发条件为ON_*（被动触发事件）且文本无"可以"时默认`is_mandatory=True`。判定流程：(1) 若文本含"可以"→is_mandatory=False；(2) 若文本不含"可以"且trigger_condition∈{IGNITION, CONDITIONAL_IGNITION_*}→is_mandatory=False（P52修正）；(3) 若文本不含"可以"且trigger_condition∈{ON_*}→is_mandatory=True（被动触发无"可以"关键词=必发）。此修正消除旧卡~2%的mandatory_mult高估
+
+#### 2.6.1 效果文本照应词指代链解析（Anaphoric Reference Resolution·P54新增·ARCH-3）
+
+> **设计目的**：部分效果文本使用"那些怪兽"、"那只怪兽"、"那些卡"等照应词（anaphora）回指条件子句或前文中描述的实体。若scope提取器不能解析此类照应指代，会导致效果目标丢失——如管弦乐琴机械乐团效果②的"那些怪兽攻击力·守备力变成0，效果无效化"中的"那些怪兽"无法被解析为"对方场上连接状态的表侧表示怪兽"，导致ATK_BECOME/DEF_BECOME/NEGATE_EFFECT原子的scope条件丢失。
+
+**照应词类型表**：
+
+| 照应词 | 指代范围 | 示例 | 解析方法 |
+|--------|---------|------|---------|
+| "那些怪兽" | 条件子句中最近一次提到的怪兽集合 | 管弦乐琴:"对方场上有连接状态的表侧表示怪兽存在的场合，那些怪兽攻击力·守备力变成0" | 回溯condition_text，提取最近可数怪兽实体→替换照应词 |
+| "那只怪兽" | 条件子句中最近一次提到的单只怪兽 | "对方召唤怪兽时，那只怪兽破坏" | 同上，单数版本 |
+| "那些卡" | 条件子句中最近一次提到的卡集合 | "对方把卡盖放时，那些卡破坏" | 回溯condition_text，提取最近可数卡实体 |
+| "那个怪兽" | 条件子句中最近一次提到的单只怪兽（日式措辞） | "对方场上有怪兽召唤时，那个怪兽破坏" | 同"那只怪兽" |
+| "那之后" | 前一个效果结算完成后的时序连接词 | 非照应词——这是时序连接词，不需要scope解析 | N/A（已在§2.6效果分段中处理） |
+
+**解析算法**：
+
+```python
+def resolve_anaphoric_references(effect_text, condition_text):
+    """
+    解析效果文本中的照应词指代链。
+
+    算法：
+    1. 扫描effect_text中的照应词
+    2. 回溯condition_text（或effect_text前半段）找最近的可数实体描述
+    3. 将照应词替换为原实体的scope条件
+    """
+    # 照应词正则（按优先级）
+    anaphora_patterns = [
+        (r'那些怪兽', 'MONSTER_PLURAL'),
+        (r'那只怪兽', 'MONSTER_SINGULAR'),
+        (r'那个怪兽', 'MONSTER_SINGULAR'),
+        (r'那些卡', 'CARD_PLURAL'),
+        (r'那张卡', 'CARD_SINGULAR'),
+        (r'那个效果', 'EFFECT_SINGULAR'),  # "那个效果无效" → 指代前文提到的卡的效果
+    ]
+
+    for pattern, anaphora_type in anaphora_patterns:
+        match = re.search(pattern, effect_text)
+        if match:
+            # 1. 确定回溯搜索域
+            search_domain = condition_text + ' ' + effect_text[:match.start()]
+
+            # 2. 在搜索域中找最近的可数实体描述
+            antecedent = find_nearest_entity_description(search_domain, anaphora_type)
+
+            if antecedent:
+                # 3. 构建scope条件
+                scope_conditions = build_scope_from_description(antecedent)
+                # 示例："对方场上连接状态的表侧表示怪兽"
+                # → [CONTROL:OPPONENT, LOCATION:FIELD, LINK_STATE:LINKED, BATTLE_POSITION:FACEUP, CARD_TYPE:MONSTER]
+
+                # 4. 替换——将照应词替换为空字符串，scope条件设为原子目标的scope
+                return {
+                    'resolved_scope': scope_conditions,
+                    'apply_to_atoms_after_position': match.start(),
+                    # 照应词后的所有原子都受此scope约束
+                }
+
+    return None  # 无照应词
+
+
+def find_nearest_entity_description(text, anaphora_type):
+    """
+    在文本中找最近的可数实体描述。
+
+    可数实体描述的特征：
+    - "[条件]的[类型]怪兽" (如"连接状态的表侧表示怪兽")
+    - "[数量]只[类型]怪兽"
+    - "[scope]的[类型]卡"
+    """
+    # 从右向左扫描（取最近的）
+    if anaphora_type in ('MONSTER_PLURAL', 'MONSTER_SINGULAR'):
+        # 怪兽实体模式："[修饰词]+怪兽"
+        entity_pattern = r'((?:.{0,30}?的)?(?:.{0,20}?)(?:怪兽))'
+    elif anaphora_type in ('CARD_PLURAL', 'CARD_SINGULAR'):
+        entity_pattern = r'((?:.{0,30}?的)?(?:.{0,20}?)(?:卡))'
+    else:
+        return None
+
+    matches = list(re.finditer(entity_pattern, text))
+    if matches:
+        # 返回最后一个（最近的）匹配
+        last_match = matches[-1]
+        return last_match.group(1)
+    return None
+
+
+def build_scope_from_description(description):
+    """
+    从实体描述文本构建ScopeCondition列表。
+
+    示例：
+    "对方场上连接状态的表侧表示怪兽" →
+      [ScopeCondition(CONTROL, OPPONENT),
+       ScopeCondition(LOCATION, FIELD),
+       ScopeCondition(LINK_STATE, LINKED),
+       ScopeCondition(BATTLE_POSITION, FACEUP),
+       ScopeCondition(CARD_TYPE, MONSTER)]
+    """
+    scopes = []
+
+    if '对方' in description:
+        scopes.append(ScopeCondition(CONTROL, OPPONENT))
+    elif '自己' in description:
+        scopes.append(ScopeCondition(CONTROL, OWN))
+
+    if '场上' in description:
+        scopes.append(ScopeCondition(LOCATION, FIELD))
+    elif '墓地' in description:
+        scopes.append(ScopeCondition(LOCATION, GY))
+
+    if '连接状态' in description:
+        scopes.append(ScopeCondition(LINK_STATE, LINKED))
+
+    if '表侧表示' in description:
+        scopes.append(ScopeCondition(BATTLE_POSITION, FACEUP))
+    elif '里侧表示' in description:
+        scopes.append(ScopeCondition(BATTLE_POSITION, FACEDOWN))
+
+    if '怪兽' in description:
+        scopes.append(ScopeCondition(CARD_TYPE, MONSTER))
+    elif '魔法' in description:
+        scopes.append(ScopeCondition(CARD_TYPE, SPELL))
+    elif '陷阱' in description:
+        scopes.append(ScopeCondition(CARD_TYPE, TRAP))
+
+    return scopes
+```
+
+**管弦乐琴机械乐团实例**：
+
+```
+condition_text: "对方场上有连接状态的表侧表示怪兽存在的场合"
+effect_text: "那些怪兽攻击力·守备力变成0，效果无效化"
+
+解析步骤：
+1. 检测照应词"那些怪兽"→ anaphora_type=MONSTER_PLURAL
+2. 回溯condition_text找"连接状态的表侧表示怪兽"→ antecedent
+3. 构建scope: [CONTROL:OPPONENT, LOCATION:FIELD, LINK_STATE:LINKED, BATTLE_POSITION:FACEUP, CARD_TYPE:MONSTER]
+4. 将scope应用到ATK_BECOME(0), DEF_BECOME(0), NEGATE_EFFECT三个原子
+5. 结果：这三个原子的目标正确解析为"对方场上连接状态的表侧表示怪兽"
+```
+
+**注意事项**：
+- 照应词不覆盖cost_text中的实体——cost中的"把自己场上1只怪兽解放"的"怪兽"是cost目标，不通过照应词索引
+- 同一效果中可出现多次照应词（如"那之后，那些怪兽..."→按时间顺序依次解析前一个照应词的替换可能改变第二个照应词的搜索域）
+- 若搜索域中找不到可数实体→记录warning，照应词无法解析→该原子的scope为GENERIC_ALL（最宽的默认scope）
+
+---
 
 ### 2.7 旧卡文本回退解析器（Legacy Fallback Parser·P52新增·ARCH-3）
 
@@ -2563,7 +3031,7 @@ def marginal_factor(N, target_location):
 | SS_SELF_FROM_HAND_GY | 1.5 | 自身从手卡或墓地特召（取最优区域，即 GY 价值 1.5） |
 | SS_SELF_FROM_BANISH | 1.8 | 自身从除外区特召。**P25新增·GAP-4修复**：除外区是比墓地更"远"的资源区——卡被除外后通常更难回收，从除外区自行返回场上的能力价值更高。base_value = 1.8（介于 SS_SELF_FROM_GY 1.5 和 SS_FROM_BANISH 通用回收 1.8 之间，但自身回收比他人回收更具自足性，取等同值）。若此特召同时从手卡·墓地除外触发（如"这张卡从手卡·墓地除外的场合才能发动。这张卡守备表示特殊召唤"），则额外判定为 ON_BANISHED_FROM_HAND_GY 触发条件，且 ISD 可使用多步路径（见 §4.1.1 ISD 多步出场路径） |
 | SS_SELF_FROM_PENDULUM_ZONE | 1.1 | 自身从灵摆区特召到怪兽区。价值介于 SS_SELF_FROM_HAND(0.8) 和 SS_SELF_FROM_GY(1.5) 之间：前提是此卡已被放置到灵摆区（消耗一次灵摆放置机会），但召唤出的怪兽本身不消耗通召权 |
-| SS_TOKEN | 1.3 | 生成衍生物 |
+| SS_TOKEN | 1.3（SELF）/ 0.9（BOTH）/ -0.4（OPPONENT） | 生成衍生物。**P54新增·FIX-3·target_owner字段**：SS_TOKEN原子新增target_owner维度区分token被放置到谁的场上：(a) **target_owner=SELF**→token放置到己方场上，value=1.3（正收益，为己方提供链接/同调/超量素材或祭品）；(b) **target_owner=OPPONENT**→token放置到对方场上，value=-0.5×opponent_util_factor（负收益，为对方提供免费素材）。opponent_util_factor基于对手卡组类型：对手为链接卡组→×2.0（token=免费Link-1，极其危险）；对手为同调/超量卡组→×1.0；对手为融合/仪式卡组→×0.5（利用token能力弱）。默认opponent_util_factor=0.8。value示例：opponent_util_factor=0.8→SS_TOKEN(OPPONENT)=-0.4；(c) **target_owner=BOTH**→token同时在双方场上生成（如吉尔苏效果②）。此时复合value = SS_TOKEN(SELF) + SS_TOKEN(OPPONENT) = 1.3 + (-0.4) = 0.9（净收益≈0.9，反映给对方token的负面抵消了部分价值）。在SYN维度中，给己方token的value纳入正TI（产生token可触发D中的ON_SPECIAL_SUMMON），给对方的token在MAT维度中产生负面OBB修正（为对手提供了额外的链接素材路径）。提取规则：从effect_text中检测token的放置位置——含"在双方场上"→target_owner=BOTH；含"在对方场上"→target_owner=OPPONENT；默认→target_owner=SELF。在scope解析中，SS_TOKEN原子的source_locations从"从手卡/卡组/墓地/除外区"特召到"场上(token zone)"→source_location_discount=1.0（token不以手卡/墓地等常规区域为源）。 |
 
 **特殊召唤时的初始表示形式（battle_position·新增）**：
 若效果文本指定了特殊召唤的表示形式（如"守备表示特殊召唤"、"里侧守备表示特殊召唤"），在对应的 SPECIAL_SUMMON 原子中设置 `battle_position` 字段：
@@ -4729,6 +5197,24 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 - 价值不应等同于 REMOVAL（不是去除），也不等同于 SPECIAL_SUMMON（不是特召）
 - 基准乘数 0.7：叠放的单卡价值低于直接上场/检索，但高于纯堆墓
 
+**EE. 元效果赋予（MetaEffectGrant·P54新增·ARCH-1）**
+
+| 子类型 | base_value | 说明 |
+|--------|-----------|------|
+| META_SPELL_SPEED_UPGRADE | 3.0~5.0 | 将其他卡效果从SS1升级为SS2（"变成对方回合也能发动"） |
+| META_SPELL_SPEED_DOWNGRADE | 2.0~3.0 | 将其他卡效果从SS2降级为SS1 |
+| META_ACTIVATION_TIMING_EXPAND | 2.0~4.0 | 扩展其他效果的可用时间窗口 |
+| META_PROTECTION_GRANT | 1.5~3.5 | 赋予其他卡免疫/抗性（区别于H2自免疫） |
+| META_ATK_DEF_AURA | 0.5~2.0 | 光环型ATK/DEF修改 |
+| META_NEGATION_IMMUNITY_GRANT | 2.0~3.0 | 赋予其他卡"效果不会被无效化"的属性 |
+
+元效果的价值公式：`value = Σ(被影响卡i的受影响维度价值增量 × reachability_i) / len(D)`。
+具体计算流程见§2.3.2（Meta-Effect Subsystem）。
+
+提取正则：从PASSIVE_META_GRANT触发条件（§2.3.3）的效果文本中自动检测"赋予他者属性"模式。
+
+---
+
 #### 3.2.2 负收益原子（费用与自我惩罚）
 
 **O. 费用（COST）**
@@ -5034,6 +5520,34 @@ opponent_turn_surprise = 1.0 + 0.10（基础惊喜溢价）× filter_factor
 - 文本含"陷阱卡"且不含"魔法" → quality=CARD_TYPE_TRAP = 0.65
 - 文本含"怪兽卡"或"怪兽"（作为目标描述）→ quality=CARD_TYPE_MONSTER = 0.85
 - 优先级："魔法·陷阱卡"（中点复合）优先于单独的"魔法卡"/"陷阱卡"，因为中点明确表示复合类型
+
+**P54新增·FIX-9·timing_word对POST_ACTIVATION自肃的豁免规则**：
+
+当LOCK的timing=POST_ACTIVATION（"这个效果的发动后"）时，自肃的时间窗约束不受Effect.timing_word（"时"/"场合"/"之际"）影响。理由：
+- timing_word仅影响效果自身的发动时机（能否连锁/错过时点）
+- 后置自肃是对玩家后续行为的时间窗约束——效果已经发动完毕，timing_word已不再相关
+- 若Effect.timing_word="之际"（AT_THE_MOMENT_OF），不应将×1.0的timing_word_multiplier错误应用于自肃惩罚
+
+```python
+def apply_timing_word_to_lock(lock, effect):
+    """
+    自肃惩罚中timing_word的处理规则。
+    返回: 调整后的lock_penalty（不受timing_word影响）
+    """
+    if lock.timing == 'POST_ACTIVATION':
+        # 后置自肃：timing_word无影响
+        # "这个效果的发动后，直到回合结束时不能特殊召唤"
+        # → "发动后"是确定性的——效果已发动，自肃一定生效
+        return lock.base_penalty  # 不乘timing_word_multiplier
+
+    elif lock.timing == 'PERMANENT':
+        # 永久自肃（如PASSIVE的自肃）：timing_word无影响
+        return lock.base_penalty
+
+    else:
+        # 其他情况（如条件性自肃）→正常应用timing_word_multiplier
+        return lock.base_penalty * effect.timing_word_multiplier
+```
 
 ---
 
@@ -6032,6 +6546,54 @@ def apply_cross_effect_constraints(C, effect_icp_contributions):
 **约束传播的SYN维度影响（见§5.6 synergy_asymmetry）**：
 - 当C有跨效果约束时，C在SYN中标记为"被动依赖型"（passive_dependent）——它需要字段队友在场才能发挥完整功能
 - 约束传播检测到的archetype_needed（如"娱乐伙伴"）在trait_synergy中转化为字段依赖性标记
+
+**P54新增·FIX-5·shared_opt_aggregation（共享OPT的ICP聚合模式）**：
+
+在跨效果约束传播层中，HARD_OPT_PER_EFFECT_VARIANT3（共享OPT）是另一种"效果间互斥"约束——多个效果竞争同一个每回合使用限额。
+
+```python
+def detect_shared_opt_in_cross_effect_layer(C):
+    """
+    在跨效果约束传播层中检测共享OPT，并设置ICP聚合模式。
+
+    共享OPT（HARD_OPT_PER_EFFECT_VARIANT3）的特征：
+    - 多个编号效果（①②等）共享同一个"每回合1次"的配额
+    - 文本模板："这个卡名的①②的效果1回合只能有1次使用其中任意1个"
+    - 与CHOOSE_ONE（同一效果内的●子项选择）不同——
+      共享OPT的各效果有独立的trigger_condition/scope/原子
+    """
+    for card in D:
+        if card.frequency_restriction == 'HARD_OPT_PER_EFFECT_VARIANT3':
+            # 标记为shared_opt模式
+            card.shared_opt_detected = True
+
+            # 提取受影响的效果编号
+            affected_numbers = extract_affected_numbers_from_freq_text(card)
+            # 如"①②" → [1, 2]
+
+            # 设置聚合模式：max而非sum
+            card.icp_aggregation_mode = 'SHARED_OPT_MAX'
+            card.shared_opt_group = affected_numbers
+
+            # 标记：这些效果在ICP聚合中不能求和
+            for eff_num in affected_numbers:
+                if eff_num <= len(card.effects):
+                    card.effects[eff_num-1].aggregation_mode = 'MAX_IN_GROUP'
+```
+
+**在ICP聚合公式中的处理**（§3.4）：
+
+```
+# 正常模式（默认）：
+ICP = Σ(effect_i.ICP) for all effect_i in C.effects
+
+# 共享OPT模式：
+shared_group_icp = max(effect_i.ICP for effect_i in shared_opt_group) + flexibility_bonus(+0.5)
+other_effects_icp = Σ(effect_j.ICP for effect_j not in shared_opt_group)
+ICP = shared_group_icp + other_effects_icp
+```
+
+---
 
 ### 3.4.4 通常怪兽 ICP 替代计算路径（P37新增·通常怪兽覆盖修复）
 
@@ -7196,6 +7758,40 @@ if card 有叠放召唤替代路径:
 ```
 
 此路径也适用于Rank-Up Magic类效果（升阶魔法），以及"以这张卡为超量素材来超量召唤"等指定素材形式。提取正则：`(叠放|重叠).{0,10}(超量召唤|XYZ召唤)` 或 `以.{0,10}作为超量素材(来|进行)超量召唤`。
+
+**P54新增·FIX-4·USE_RESTRICTION与XYZ_CHANGE_PATH交互澄清**：
+
+当C同时有USE_RESTRICTION（"不能作为超量素材"）和XYZ_CHANGE_PATH（"在上面重叠来超量召唤"）时，需澄清两者的交互关系。根据OCG规则：
+- **"在上面重叠来超量召唤"（stack summon）不经过标准超量召唤流程**——宣言XYZ召唤→选择素材→送墓素材→叠放XYZ怪兽——因此"不能作为超量召唤的素材"的USE_RESTRICTION不适用
+- XYZ_CHANGE_PATH的出场方式**绕过**了素材选择步骤：被叠放的怪兽保留在场上（作为"基座"），不被送墓，不被计入"素材"
+- 因此：伽拉忒亚i的"不能作为超量召唤的素材"不阻止丁吉尔苏在伽拉忒亚i上stack summon
+
+```python
+def apply_use_restriction_with_xyz_change_exemption(C):
+    """
+    在ISD计算前检查USE_RESTRICTION是否影响XYZ_CHANGE_PATH。
+    若受影响→从XYZ_CHANGE_PATH中豁免该限制。
+    """
+    for restriction in C.use_restrictions:
+        if restriction.type == 'CANNOT_BE_XYZ_MATERIAL' and C.has_xyz_change_path():
+            # XYZ_CHANGE_PATH（叠放召唤）绕过素材限制
+            restriction.add_exemption('XYZ_CHANGE_PATH')
+            # ISD_XYZ_CHANGE保持9.5高分不受影响
+            # 仅标准XYZ素材路径（ISD_material）受限制影响
+            
+    # 同时检查反向：如果C是"被叠放"的目标（底下的怪兽）
+    # 伽拉忒亚i作为被叠放基座时，其USE_RESTRICTION同样豁免
+    for card_in_D in D:
+        if card_in_D.has_xyz_change_path_targeting(C):
+            for restriction in C.use_restrictions:
+                if restriction.type == 'CANNOT_BE_XYZ_MATERIAL':
+                    restriction.add_exemption('BEING_STACKED_BY_XYZ_CHANGE')
+                    # 被叠放作为基座 ≠ 作为素材送墓
+
+# 规则依据：OCG公式数据库裁定——
+# "在上面重叠来超量召唤"的怪兽不是作为"超量素材"被使用，
+# 而是作为"叠放目标"。两者在规则上不同。
+```
 
 **P45新增·仪式素材来源受限ISD修正（ritual_source_restriction·DIV-4修复）**：
 
@@ -8444,6 +9040,228 @@ DDA = min(10, DDA / (deck_size / 40) × 3)
 - 若D中有需要机械族素材的怪兽→ DDA += 0.2（通用素材需求）
 - DDA总贡献 ≈ 1.3/40×3 = 0.10（对ACC仅微幅提升——但诚实反映了"被需求"的价值）
 
+#### 4.3.0.1 自肃构筑机会成本（Self-Lock Deckbuilding Opportunity Cost·P54新增·FIX-1）
+
+> **设计目的**：框架的自肃建模（§4.3）通过conflict_ratio计算自肃与D中其他卡的冲突程度。当D中所有卡都满足自肃时（如纯暗属性卡组中的暗属性自肃→conflict_ratio=0），lock_penalty≈0。但这忽略了自肃的"构筑机会成本"——自肃即使在D内无冲突，仍排斥了D外的高价值泛用卡。
+
+**机会成本模型**：
+
+```python
+def calculate_self_lock_opportunity_cost(C, D, lock_type, lock_attribute):
+    """
+    计算自肃在构筑层面的机会成本。
+    
+    对于LOCK_SS_ONLY_ATTRIBUTE(暗)类型的自肃：
+    - D内冲突: conflict_ratio = D中非暗属性怪兽占比
+    - D外机会成本: 被排斥的强力泛用卡的环境出场率 × 其ICP中位数
+    """
+    # 1. D内冲突（现有模型）
+    conflict_ratio = calculate_conflict_ratio(C, D, lock_type, lock_attribute)
+    
+    # 2. D外机会成本（P54新增）
+    # 定义"被自肃排斥的泛用卡池"
+    excluded_pool = get_excluded_staples(lock_type, lock_attribute)
+    # 对于LOCK_SS_ONLY_ATTRIBUTE(暗)：
+    # excluded_pool = [灰流丽(炎), 增殖的G(地), 原始生命态尼比鲁(光),
+    #                  无限泡影(陷阱/非怪兽), 墓穴的指名者(速攻魔法/非怪兽), ...]
+    
+    opportunity_cost = 0.0
+    for staple in excluded_pool:
+        # 该泛用卡在环境中的出场率（默认从环境数据获取，无数据时用默认值）
+        play_rate = staple.default_play_rate  # 灰流丽≈0.95, 增殖的G≈0.90, 尼比鲁≈0.55
+        # 该泛用卡在一般卡组中的ICP贡献
+        staple_icp = staple.default_icp  # 灰流丽≈7.5, 增殖的G≈8.0, 尼比鲁≈6.0
+        # 贡献 = 出场率 × ICP × 该卡被自肃排斥的程度
+        # 被排斥程度：若泛用卡与自肃完全冲突→1.0；若可部分使用→0.5
+        exclusion_degree = get_exclusion_degree(staple, lock_type, lock_attribute)
+        opportunity_cost += play_rate × staple_icp × exclusion_degree
+    
+    # 3. archetype_purity_discount：纯字段卡组本来就不投入很多泛用卡
+    archetype_purity = calculate_archetype_purity(D)  # D中同字段卡占比
+    if archetype_purity >= 0.8:  # 几乎纯字段
+        purity_discount = 0.3  # 大幅度折扣（纯字段卡组本就不带多少泛用）
+    elif archetype_purity >= 0.5:
+        purity_discount = 0.6
+    else:
+        purity_discount = 0.9  # 混字段/均卡，泛用卡很重要
+    
+    opportunity_cost *= purity_discount
+    
+    # 4. 归一化（机会成本以ICP单位表达）
+    opportunity_cost_normalized = opportunity_cost / 10.0  # 映射到0~1范围
+    
+    return opportunity_cost_normalized
+
+def get_excluded_staples(lock_type, lock_attribute):
+    """
+    根据自肃类型返回被排斥的泛用卡列表。
+    此数据来源：(1) 环境统计数据库；(2) 默认硬编码列表（无环境数据时）。
+    """
+    if lock_type == 'LOCK_SS_ONLY_ATTRIBUTE':
+        excluded_attr = lock_attribute  # 如"暗"
+        # 所有属性≠excluded_attr的常用手坑/泛用怪兽
+        return [
+            StapleCard('灰流丽', attribute='炎', play_rate=0.95, icp=7.5),
+            StapleCard('增殖的G', attribute='地', play_rate=0.90, icp=8.0),
+            StapleCard('原始生命态尼比鲁', attribute='光', play_rate=0.55, icp=6.0),
+            StapleCard('效果遮蒙者', attribute='光', play_rate=0.45, icp=6.5),
+            StapleCard('屋敷童', attribute='地', play_rate=0.30, icp=5.5),
+            StapleCard('幽鬼兔', attribute='光', play_rate=0.25, icp=5.0),
+            # ... 更多泛用卡
+        ]
+    elif lock_type == 'LOCK_SS_ONLY_ARCHETYPE':
+        # 字段自肃→所有非该字段的怪兽被排斥
+        return [所有非archetype的常用泛用怪兽]
+    # ... 其他自肃类型
+    return []
+```
+
+**自奏圣乐暗属性自肃示例**：
+
+```
+lock_type = LOCK_SS_ONLY_ATTRIBUTE
+lock_attribute = 暗
+timing = POST_ACTIVATION, TURN_END
+
+# 1. D内冲突：纯暗属性卡组 → conflict_ratio ≈ 0
+#    lock_penalty(D内) ≈ 0（现有模型结果）
+
+# 2. D外机会成本：
+#    被排斥泛用卡：灰流丽(炎, 0.95×7.5=7.13),
+#                   增殖的G(地, 0.90×8.0=7.20),
+#                   尼比鲁(光, 0.55×6.0=3.30),
+#                   效果遮蒙者(光, 0.45×6.5=2.93),
+#                   ...
+#    ∑(play_rate × ICP × exclusion_degree) ≈ 7.13+7.20+3.30+2.93+... ≈ 25.0
+#    archetype_purity ≈ 0.7（自奏圣乐卡组虽以本家为主但仍有空间）
+#    purity_discount ≈ 0.6
+#    opportunity_cost = 25.0 × 0.6 / 10.0 = 1.5
+
+# 3. 总lock_penalty = D内冲突 + 机会成本 = 0 + 1.5 = 1.5
+#    此1.5在ICP聚合中作为self_lock扣除——正确反映"暗属性自肃即使不冲突D中卡，
+#    仍付出了排斥强力手坑的代价"
+```
+
+**与§9.5 deckbuilding_constraints的联动**：自肃机会成本维度从属于deckbuilding_constraints体系——它建模的不是"单卡自身的限制"，而是"这张卡对构筑的约束"。在EFF维度（§7）中，self_lock_opportunity_cost作为隐式成本纳入分母（反映"带这张卡→不能带某些强力泛用卡→EFF降低"）。
+
+#### 4.3.0.2 "这个效果的发动后"后置自肃提取鲁棒性强化（P54新增·FIX-6）
+
+> **问题**：自奏圣乐下级怪兽的自肃位于效果文本末尾，格式为"这个效果的发动后，直到回合结束时自己不是暗属性怪兽不能特殊召唤"。若效果分段（§2.6）或scope提取不精确，自肃可能被漏提取或关联到错误的Effect。
+
+**增强正则**：
+
+```python
+# P54增强·后置自肃精确提取
+POST_ACTIVATION_LOCK_PATTERNS = [
+    # 模式1："这个效果的发动后，直到回合结束时[自肃内容]"（自奏标准模板）
+    (r'这个效果的发动后[,，]直到回合结束时(.+?)(?:。|$)',
+     'POST_ACTIVATION', 'TURN_END'),
+    
+    # 模式2："这个效果的发动后，[自肃内容]"（不含时间窗声明）
+    (r'这个效果的发动后[,，](.+?)(?:。|$)',
+     'POST_ACTIVATION', 'IMPLICIT_PERMANENT'),
+    
+    # 模式3："发动后，这个回合[自肃内容]"（旧式措辞）
+    (r'(?:效果)?发动后[,，](?:这个回合|直到回合结束时)(.+?)(?:。|$)',
+     'POST_ACTIVATION', 'TURN_END'),
+]
+
+def extract_post_activation_lock(effect_text):
+    """
+    从效果文本末尾提取后置自肃。
+
+    关键规则：
+    1. 后置自肃始终位于effect_text的**末尾**（在效果产出描述之后）
+    2. 以"这个效果的发动后"或"发动后"开头
+    3. 与效果本体的正收益产出独立——不在同一句号内
+    """
+    for pattern, timing, duration in POST_ACTIVATION_LOCK_PATTERNS:
+        match = re.search(pattern, effect_text)
+        if match:
+            lock_raw_text = match.group(1)
+
+            # 从lock_raw_text中提取自肃类型
+            lock_type = classify_lock_from_text(lock_raw_text)
+            # "不是暗属性怪兽不能特殊召唤" → LOCK_SS_ONLY_ATTRIBUTE(暗)
+
+            return {
+                'lock_type': lock_type,
+                'timing': timing,      # POST_ACTIVATION
+                'duration': duration,  # TURN_END
+                'raw_text': lock_raw_text,
+                'position_in_effect': 'TAIL',  # 位于效果末尾
+            }
+    return None  # 无后置自肃
+
+def classify_lock_from_text(lock_text):
+    """
+    从自肃文本中分类自肃类型。
+    例：
+    - "不是暗属性怪兽不能特殊召唤" → LOCK_SS_ONLY_ATTRIBUTE(暗)
+    - "不是「自奏圣乐」怪兽不能特殊召唤" → LOCK_SS_ONLY_ARCHETYPE(自奏圣乐)
+    - "不能特殊召唤" → LOCK_SS_ALL
+    """
+    # 属性自肃："不是[属性]怪兽不能特殊召唤"
+    attr_match = re.search(r'不是(.+?)怪兽不能特殊召唤', lock_text)
+    if attr_match:
+        attr_name = attr_match.group(1).strip()
+        if attr_name in {'光', '暗', '地', '水', '炎', '风', '神'}:
+            return ('LOCK_SS_ONLY_ATTRIBUTE', attr_name)
+
+    # 字段自肃："不是「[字段]」怪兽不能特殊召唤"
+    arch_match = re.search(r'不是「([^」]+)」怪兽不能特殊召唤', lock_text)
+    if arch_match:
+        return ('LOCK_SS_ONLY_ARCHETYPE', arch_match.group(1))
+
+    # 纯文本自肃："不能特殊召唤"（无修饰）
+    if '不能特殊召唤' in lock_text:
+        return ('LOCK_SS_ALL', None)
+
+    # ... 更多自肃类型
+    return ('UNKNOWN_LOCK', lock_text)
+```
+
+**提取流程中的地位**：后置自肃提取在§2.6效果分段之后、§4.3自肃扣分之前执行。提取成功后：(1) 自肃文本从effect_text中剥离（不影响正收益原子的提取）；(2) 自肃关联到正确的Effect编号；(3) timing=POST_ACTIVATION自动设置对应的灵活性折扣（×0.7）。
+
+#### 4.3.0.3 LOCK主语检测——"对方"自肃豁免（P54新增·FIX-8）
+
+> **问题**：部分LOCK文本使用"对方不能特殊召唤"主语（限制对方行为→这是封锁/压制，非自肃）。若自肃提取正则将"对方不能特殊召唤"错误匹配为self_lock（自肃），会造成正面封锁被当作负面自肃扣分。
+
+**修复规则**：在自肃提取前增加主语方向检测：
+
+```python
+def detect_lock_subject(lock_text):
+    """
+    检测LOCK文本的主语方向。
+    返回: 'SELF'（自肃）、'OPPONENT'（封锁对方）、'BOTH'（双方）
+    """
+    # 若LOCK文本含"对方"且非"自己不是...对方..."等复合主语
+    if '对方' in lock_text:
+        if '自己' not in lock_text:
+            return 'OPPONENT'  # 纯对方封锁 → 正面LOCK原子
+        elif lock_text.index('对方') < lock_text.index('自己'):
+            return 'OPPONENT'  # 主语是对方 → 正面LOCK原子
+
+    # 若LOCK文本含"自己"或"这张卡"
+    if '自己' in lock_text or '这张卡' in lock_text:
+        return 'SELF'  # 自肃
+
+    # 默认（无主语）→ 自肃
+    return 'SELF'
+
+# 使用规则：
+subject = detect_lock_subject(lock_text)
+if subject == 'OPPONENT':
+    # 这不是自肃！是正面LOCK原子（LOCK_SCOPE: OPPONENT）
+    # → 归类为§3.2.1的LOCK正面原子（非self_lock扣除）
+    return ('LOCK_POSITIVE', classifiy_opponent_lock(lock_text))
+elif subject == 'SELF':
+    # 自肃 → 按§4.3常规流程处理
+    return ('SELF_LOCK', classify_self_lock(lock_text))
+```
+
+---
+
 ### 4.3.1 FIELD_STATE_CONSTRAINT（场域状态约束·P50新增·ARCH-1）
 
 > **P50-ARCH-1·设计目的**：区分场域状态约束与玩家行为自肃。框架的LOCK体系（§4.3）覆盖了"玩家不能做什么"（如LOCK_SS_ONLY_ARCHETYPE、LOCK_NO_ATTACK），但"场域上能同时存在什么"（如FIELD_ARCHETYPE_LIMIT）是状态层面的约束，非行为层面的自肃。
@@ -8647,6 +9465,97 @@ def calculate_cost_ti_score(C, D):
 **与现有TI匹配的关系**：cost TI桥接是**附加**在现有TI匹配（effect产出→触发）之上的独立维度。两者并行计算：(1) effect TI = effect产出触发D中卡；(2) cost TI = cost动作触发D中卡。最终TI_score = effect_TI + cost_TI（两者无重复计数风险——effect产出和cost动作是不同的事件源）。
 
 **cost_as_effect_flag联动（P52-ARCH-4）**：当C被标记为cost_as_effect_type时，cost TI的加权从×0.30提升至×0.70（cost=主要战略产出，触发他者的"副作用"实为主要目的）。板块轰击者：cost_TI = Σ(被触发的真龙遗言价值) × 0.70（而非普通卡的0.30）。
+
+**P54新增·FIX-2·Cost TI主动利用桥接（Active Utilization Bridge）**：
+
+原cost TI桥接（P52-ARCH-2）仅覆盖"被动触发"路径——cost事件→D中ON_*触发条件匹配。但还有一条重要路径：cost动作将卡移动到某个位置→为D中其他卡**创造可利用目标**（主动利用，非被动触发）。
+
+```python
+def calculate_active_utilization_synergy(C, D):
+    """
+    计算C的cost动作使目标卡移动到特定位置后，
+    D中其他卡可利用该位置目标的额外价值。
+
+    典型场景：
+    - 自奏下级怪兽COST_BANISH_SELF_FROM_GY → 将自己从墓地移至除外区
+      → 为伽拉忒亚的"以除外区机械族为对象回卡组"效果增加了一个可利用目标
+    - COST_SEND_TO_GY（从场上）→ 为D中墓地苏生效果增加了一个苏生目标
+    - COST_DISCARD → 为D中墓地回收效果增加了一个目标
+    """
+    active_util_score = 0.0
+
+    for cost in C.costs:
+        # 确定cost产生的"可利用目标"的位置和属性
+        target_location = get_cost_target_location(cost)  # GY/BANISH/HAND等
+        target_card_info = extract_target_card_info_from_cost(cost, C)
+        # target_card_info包含：card_name, race, attribute, level, archetype等
+
+        # 搜索D中所有可利用该位置目标的IGNITION/CONDITIONAL_IGNITION_FROM_*效果
+        for X in D:
+            if X == C:
+                continue
+            for effect in X.effects:
+                # 检测X是否有以该位置为source_location的效果
+                if effect_uses_location_as_source(effect, target_location):
+                    # 检查X的效果scope是否匹配C被移动的卡
+                    if scope_matches_target_card(effect.scope, target_card_info):
+                        # C的cost为X的效果贡献了1个额外目标
+                        # X效果的潜在目标总数N_expected = 估计D中满足scope的卡在该位置的期望数量
+                        N_expected = estimate_expected_targets(effect, target_location, D)
+                        if N_expected > 0:
+                            # C的贡献 = X效果价值的1/N（每增加一个目标，边际价值递减）
+                            contribution = effect.ICP / N_expected
+                            contribution *= calculate_reachability_for_target(
+                                C, target_location, effect
+                            )
+                            active_util_score += contribution * 0.25  # 主动利用折扣（不如被动触发直接）
+
+    return min(2.0, active_util_score)
+
+def effect_uses_location_as_source(effect, location):
+    """
+    判断效果是否以指定位置为操作源。
+    例：伽拉忒亚效果②"以自己除外状态的1只机械族怪兽为对象"
+    → source_location=BANISH, target_scope=RACE:机械族
+    """
+    for atom in effect.atoms:
+        if hasattr(atom, 'source_locations') and location in atom.source_locations:
+            return True
+        # 检测取对象路径："以[N区域]的[scope]为对象"
+        if atom.targets_how == OBJECT and location in get_scope_locations(atom.scopes_groups):
+            return True
+    return False
+
+def estimate_expected_targets(effect, location, D):
+    """
+    估算D中满足effect的scope且在指定位置存在的卡的期望数量。
+    对于自奏圣乐：伽拉忒亚回收除外区机械族→D中机械族怪兽约15张，
+    期望在除外区的约2~3张（考虑自奏下级自除外行为），N_expected≈3
+    """
+    matching_cards = [c for c in D if scope_matches_target_card(effect.scope, c)]
+    # 默认期望：D中满足scope的卡 × (1/3)（约1/3的此类卡可能在该位置）
+    return max(1, len(matching_cards) / 3.0)
+```
+
+**自奏圣乐实例**：
+
+```
+C = 嬉游曲恶魔（墓地除外自身发动效果）
+cost: COST_BANISH_SELF_FROM_GY → target_location=BANISH, target_card=嬉游曲恶魔(机械族,暗,自奏)
+
+D中主动利用者：
+1. 伽拉忒亚 效果②：以除外区机械族为对象回卡组
+   → effect.ICP≈2.5（回收价值）, N_expected≈3（D中期望有3个除外区机械族）
+   → contribution = 2.5 / 3 ≈ 0.83 × 0.25折扣 ≈ 0.21
+2. 朗吉尔苏 效果①：以除外区自奏怪兽为对象回卡组
+   → effect.ICP≈3.0, N_expected≈2, contribution = 3.0/2 × 0.25 = 0.375
+
+active_util_score ≈ 0.21 + 0.375 = 0.585
+```
+
+此active_util_score在SYN维度中作为cost_TI的附加项加入：`total_cost_TI = passive_trigger_TI + active_util_score`。
+
+---
 
 ### 5.3 触发出（Trigger-Out, TO）
 
@@ -9959,6 +10868,242 @@ trait_synergy += named_reference_synergy / max(len(D) - 1, 1)
 - 白色少女 → "青眼白龙"（TO:SS_FROM_GY, NAMED_REF） → 青眼白龙有字段"青眼"（查 setcode）→ 白色少女间接获得"青眼"字段协同
 - 白色少女 → "真正之光"（TO:PLACE, NAMED_REF） → 真正之光可能无字段归属（setcode=0），但指名关联使白色少女与真正之光之间产生双向协同
 - 黑魔术师体系：多张卡指名"黑魔术师"，reference_graph 自动发现所有指向该卡名的卡并建立协同网络
+
+---
+
+### 5.9 资源循环闭合环检测（Closed-Loop Engine Detection·P54新增·ARCH-2）
+
+> **设计目的**：框架的SYN维度（§5.1~§5.6）将协同价值建模为成对（pairwise）关系——TI（C的产出触发X）和TO（C被D中其他卡支援）。这种方法对于线性展开型卡组（A检索B、B检索C的简单链）足够，但对于存在"A→B→C→A"闭合循环的资源引擎卡组会系统性低估总协同价值。闭合循环产生"涌现价值"（emergent value）——3张卡协同产生的价值 > A-B协同 + B-C协同 + A-C协同。本节新增闭环检测机制，对检测到的闭合环赋予额外的loop_bonus。
+
+#### 5.9.1 闭环定义
+
+```python
+@dataclass
+class ClosedLoop:
+    """
+    闭合资源循环的定义。
+    满足以下条件的3+张卡构成一个闭合环：
+    1. 环长≥3张不同的卡
+    2. 每步的TI匹配概率>0（A的产出事件可触发B的触发条件）
+    3. 环路的"资源守恒性"≥0.5（产出≥消耗，环可持续运转）
+    """
+    cards: List[Card]           # 环中卡片列表（有序，A→B→C→...→A）
+    edges: List[LoopEdge]       # 环中每条边的TI/TO匹配信息
+    loop_length: int             # 环长
+    total_loop_value: float      # 环中所有卡效果价值的加权和
+    resource_conservation: float  # 资源守恒性 ∈ [0,1]
+    loop_stability: float        # 环的鲁棒性（对手可干扰哪些节点？）
+    is_closed: bool              # True=环完全闭合（最后一步回到第一步的资源状态）
+```
+
+#### 5.9.2 闭环检测算法
+
+```python
+def detect_closed_loops(D):
+    """
+    在D的因果图（§8.1）中检测所有闭合环。
+
+    方法：对每张卡A，从A出发在TI因果图中做BFS，检查是否存在
+    路径A → B₁ → B₂ → ... → Bₙ → A（回到A，且A的资源状态可恢复）。
+
+    环的"可恢复性"要求：
+    - 若A从墓地除外→链接回收→回卡组→再送墓→再除外，则A的初始状态（墓地）
+      可通过环恢复→环闭合
+    - 若A被cost除外且无回收路径回到可用状态，则环不闭合
+    """
+    loops = []
+
+    for each card A in D:
+        # 从A出发，搜索所有以A为起点的因果路径
+        for each resource_state of A (e.g., A_IN_GY, A_IN_BANISH, A_IN_HAND):
+            paths = bfs_causal_paths(A, resource_state, D, max_depth=6)
+            for path in paths:
+                if path.last_card == A and len(path) >= 3:
+                    # 检查环的闭合性：最后一步是否让A回到初始资源状态
+                    if restores_resource_state(path, initial_state):
+                        loop = build_closed_loop(path)
+                        loops.append(loop)
+
+    return deduplicate_loops(loops)  # 去除循环排列的重复项
+
+def bfs_causal_paths(start_card, start_state, D, max_depth):
+    """
+    从start_card在start_state下出发，使用BFS搜索所有因果路径。
+    每一步：card_i的effect产出事件 → 触发card_j的trigger_condition →
+    card_j的effect产出下一个事件 → ...
+    """
+    # 使用TI匹配表（§5.2 atom_matches_trigger）判断卡间因果
+    queue = [(start_card, start_state, [])]
+    all_paths = []
+
+    while queue:
+        card, state, path = queue.pop(0)
+        if len(path) >= max_depth:
+            continue
+
+        # 搜索D中所有可被card的事件触发的卡
+        for other_card in D:
+            if other_card == card and len(path) > 0:
+                continue  # 不回访（除了检测环闭合时）
+
+            for effect in card.effects:
+                # 检查effect的产出事件是否可触发other_card
+                for atom in effect.atoms:
+                    ti_match = check_ti_match(atom, other_card)
+                    if ti_match and ti_match.probability > 0:
+                        new_path = path + [(card, other_card, ti_match)]
+                        if other_card == start_card:
+                            all_paths.append(new_path)  # 找到环
+                        else:
+                            queue.append((other_card, get_new_state(other_card, ti_match), new_path))
+
+    return all_paths
+```
+
+#### 5.9.3 闭环价值计算
+
+```python
+def calculate_loop_bonus(loop, D):
+    """
+    计算检测到的闭合循环的额外协同价值。
+
+    环的涌现价值来自三个方面：
+    (1) 位置溢价（position premium）：每张卡在闭环中的"不可替代性"
+    (2) 闭合溢价（closure premium）：闭环带来的"无限资源"特性
+    (3) 稳定性溢价（stability premium）：环对中断的鲁棒性
+    """
+    # 1. 环的基础价值 = 环中所有卡的ICP加权和
+    loop_base_value = sum(card.ICP for card in loop.cards) / loop.loop_length
+
+    # 2. 位置溢价：每张卡在环中的贡献 = 该卡产生的TI价值/环总TI价值
+    position_bonus = 0.0
+    for card in loop.cards:
+        card_ti_contribution = calculate_card_ti_in_loop(card, loop)
+        position_bonus += card_ti_contribution * 0.3  # 位置溢价系数
+
+    # 3. 闭合溢价：环闭合带来的"无限资源"涌现
+    #    （如自奏圣乐的墓地除外→回收→再送墓→再除外，形成永不枯竭的资源循环）
+    if loop.resource_conservation >= 0.7:  # 高度资源守恒
+        closure_premium = loop_base_value * 0.15  # 闭合溢价
+    elif loop.resource_conservation >= 0.5:
+        closure_premium = loop_base_value * 0.08
+    else:
+        closure_premium = 0.0
+
+    # 4. 稳定性溢价：环的鲁棒性
+    #    loop_stability = 1 - 对手能打断环的概率
+    #    对手能打断环 = 在对手回合有一个可被去除的薄弱节点
+    stability_premium = loop.loop_stability * loop_base_value * 0.05
+
+    # 5. 总loop bonus
+    loop_bonus = position_bonus + closure_premium + stability_premium
+
+    # 6. 归一化到大卡组
+    loop_bonus /= max(len(D), 1)
+
+    return loop_bonus
+
+def calculate_card_ti_in_loop(card, loop):
+    """计算某张卡在闭环中的TI贡献份额"""
+    # card的产出事件对loop中下一步的触发价值
+    next_card = loop.cards[(loop.cards.index(card) + 1) % loop.loop_length]
+    ti_value = calculate_pairwise_ti(card, next_card)
+    # 归一化：card的TI贡献/环中所有TI的总和
+    total_ti = sum(calculate_pairwise_ti(c1, c2) for c1, c2 in zip(loop.cards, loop.cards[1:] + loop.cards[:1]))
+    return ti_value / max(total_ti, 0.01)
+```
+
+#### 5.9.4 自奏圣乐闭环示例
+
+以自奏圣乐系列典型闭环为示例：
+
+```
+闭环：嬉游曲恶魔(A) → 伽拉忒亚(B) → 朗吉尔苏(C) → 嬉游曲恶魔(A)
+
+步骤详解：
+A(嬉游曲恶魔·墓地): COST_BANISH_SELF_FROM_GY → 从卡组特召卡农曲大炮
+    → 产生TI事件：自身除外(EVENT_BANISH) + 特召(EVENT_SS)
+    → 触发B(伽拉忒亚)的什么？
+    → 实际上A的特召为B提供了链接素材（A+特召的卡农曲大炮→链接召唤B）
+    → 这是"素材供给"路径（TO匹配，非TI触发）
+
+B(伽拉忒亚·场上): 效果②以除外区机械族为对象回卡组
+    → 选择目标：被除外的A（嬉游曲恶魔）
+    → 产生TI事件：卡回卡组(EVENT_RETURN_TO_DECK) + 触发A回到可再次利用状态
+    → A已回到主卡组，可通过其他手段（吉尔苏/主音/合奏起音等）再次送墓
+
+(辅助步) C(吉尔苏/主音): 将A从卡组送去墓地
+    → 产生TI事件：送墓(EVENT_SEND_TO_GY)
+
+A(嬉游曲恶魔·回到墓地): COST_BANISH_SELF_FROM_GY → ... 循环继续
+
+环评估：
+- loop_length=4（含辅助送墓步）
+- resource_conservation=0.85（墓地→除外→回卡组→送墓→回墓地，资源几乎完全守恒）
+- loop_stability=0.6（对手可打断点：①去除伽拉忒亚防止回收；②对墓地使用DD乌鸦在A除外前抢先除外）
+- loop_base_value=(A.ICP + B.ICP + C.ICP + A'.ICP) / 4 ≈ (8.0+7.5+6.5+8.0)/4 = 7.5
+- position_bonus = Σ(card_ti_contribution × 0.3) ≈ 7.5 × 0.3 × 4/4 = 2.25
+- closure_premium = 7.5 × 0.15 = 1.125
+- stability_premium = 7.5 × 0.6 × 0.05 = 0.225
+- total_loop_bonus ≈ 2.25 + 1.125 + 0.225 = 3.6 / len(D)=20 → 0.18 per card
+
+此loop_bonus在实际SYN聚合中加到每张环中卡的SYN得分中——
+反映"这张卡不仅是好卡，它在闭环中占据不可替代的位置"。
+```
+
+#### 5.9.5 闭环与现有SYN维度的关系
+
+- **TI/TO**：闭环检测**构建在**现有TI/TO匹配之上——每步"A的产出触发B"本身就是一个TI匹配
+- **trait_synergy（§5.6）**：闭环中的卡通常属于同一字段（自奏圣乐），trait_synergy的字段协同分照常计算，不重复
+- **loop_bonus是增量**：loop_bonus = 环的涌现价值 - 已由成对TI/TO捕获的部分。若TI/TO已完全捕获（如简单A→B链），loop_bonus≈0；若TI/TO只能捕获30%（如复杂闭环），loop_bonus补充剩余的70%
+- **避免重复**：loop_bonus在加入SYN得分前减去已在TI_score中计分的那部分（通过环中每对卡的双向TI/TO去重）
+
+---
+
+### 5.10 元效果协同（Meta-Effect Synergy·P54新增·ARCH-1）
+
+> 元效果（§2.3.2）的SYN影响：C的元效果赋予X属性→X的价值提升反映为C→X的特殊TO（赋能型TO）。
+
+```python
+def calculate_meta_effect_synergy(C, D):
+    """
+    计算C的元效果对D中其他卡的协同贡献。
+
+    元效果是"赋能型"TO——C不是直接触发X的效果，
+    而是让X的效果变得更有价值。这不同于传统TO的"C对X提供支援/检索/苏生"。
+    """
+    meta_synergy = 0.0
+
+    for effect in C.effects:
+        if effect.trigger_condition == PASSIVE_META_GRANT:
+            # 提取元效果的affected_scope
+            meta = parse_meta_effect_grant(effect)
+
+            for X in D:
+                if X == C:
+                    continue
+
+                if scope_matches(X, meta.affected_scope):
+                    # X受C的元效果赋能
+                    if meta.meta_type == META_SPELL_SPEED_UPGRADE:
+                        # X的效果从SS1→SS2，在DB维度上产生增量
+                        db_delta = estimate_db_delta_from_ss_upgrade(X)
+                        meta_synergy += db_delta * calculate_reachability(C, X, meta.affected_scope)
+
+                    elif meta.meta_type == META_PROTECTION_GRANT:
+                        # X获得保护→VUL降低→价值提升
+                        vul_improvement = estimate_vul_improvement(X, meta)
+                        meta_synergy += vul_improvement * 0.5
+
+                    elif meta.meta_type == META_ATK_DEF_AURA:
+                        # X的ATK/DEF提升→OBB战斗价值提升
+                        combat_gain = estimate_combat_value_gain(X, meta)
+                        meta_synergy += combat_gain * 0.3
+
+    # 归一化
+    meta_synergy /= max(len(D), 1)
+    return meta_synergy
+```
 
 ---
 
@@ -11599,6 +12744,62 @@ def evaluate_deckbuilding_constraint(C, D):
 ```
 
 **与§5.6字段协同的联动**：当C需要的指定卡名属于特定字段时（如"究极宝玉神 虹龙"属于"宝玉兽"系列），C间接与该字段产生正向需求协同——因为玩家本来就可能在D中投入该字段的卡。此协同通过§5.6的trait_synergy（字段匹配）和§5.6.1的reference_graph（指名关联）双重捕获。
+
+**P54新增·FIX-1·自肃构筑机会成本在deckbuilding_constraints中的显式化**：
+
+自肃的构筑机会成本（§4.3.0.1）属于deckbuilding_constraints维度——它建模的不是"C自身的效果限制"，而是"C对卡组构筑空间的压缩"。在deckbuilding_constraints体系中新增`lock_opportunity_cost`约束类型：
+
+```python
+@dataclass
+class LockOpportunityConstraint:
+    """自肃导致的构筑机会成本约束"""
+    constraint_type: str = 'LOCK_OPPORTUNITY_COST'
+    lock_type: str               # LOCK_SS_ONLY_ATTRIBUTE / LOCK_SS_ONLY_ARCHETYPE / ...
+    lock_attribute: str          # 被锁定的属性/字段等（如"暗"）
+    excluded_staple_count: int   # 被排斥的泛用卡数量
+    opportunity_cost: float      # 机会成本值（ICP单位）
+    archetype_purity_discount: float  # 纯字段折扣
+
+    def get_constraint_cost(self):
+        """
+        自肃机会成本在deckbuilding_constraints中的代价。
+        此代价参与EFF分母计算（§7），反映"带这张卡→限制卡组构筑→性价比降低"
+        """
+        # 机会成本越高→约束越昂贵
+        return self.opportunity_cost * 2.0  # 乘以2映射到constraint_cost体系
+
+    def get_feasibility_penalty(self):
+        """
+        若机会成本极高（排斥了大量泛用卡）→deckbuilding_feasibility降低
+        """
+        if self.opportunity_cost > 2.5:
+            return 0.3  # 极昂贵——几乎强迫纯字段构筑
+        elif self.opportunity_cost > 1.5:
+            return 0.5
+        elif self.opportunity_cost > 0.5:
+            return 0.7
+        else:
+            return 0.9  # 几乎无影响
+```
+
+**自奏圣乐暗属性自肃的deckbuilding_constraints评估**：
+
+```
+constraint_type = LOCK_OPPORTUNITY_COST
+lock_type = LOCK_SS_ONLY_ATTRIBUTE
+lock_attribute = 暗
+excluded_staple_count ≈ 6（灰流丽、增殖的G、尼比鲁、效果遮蒙者、屋敷童、幽鬼兔）
+opportunity_cost = 1.5（来自§4.3.0.1计算）
+archetype_purity_discount = 0.6
+
+→ constraint_cost = 1.5 × 2.0 = 3.0
+→ deckbuilding_feasibility_penalty = 0.7（中等约束）
+
+在EFF分母中：raw_cost += 3.0 × 0.5 = 1.5
+反映：带自奏下级怪兽→放弃强力手坑→"带这张卡的代价"增加了1.5单位
+```
+
+---
 
 ### 9.5.1 同调素材匹配的穷举（原§9.5）
 
