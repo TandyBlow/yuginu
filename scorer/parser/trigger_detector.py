@@ -135,7 +135,10 @@ def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[
     if re.search(r'(?:可以作为|可以当作)\d+只(?:的)?(?:数量解放|解放|祭品)', text):
         return TC.USE_FACILITATION
     # P27新增·GAP-2 MATERIAL_ROLE_FLEX: 素材角色翻转——当作调整以外的怪兽使用
-    m = re.search(r'(?:可以)?把这张卡当作调整(?:以外)?的怪兽使用', text)
+    # §2.4.1.5b: 正则覆盖「把这张卡当作调整以外的怪兽使用」「可以当作调整怪兽使用/作为素材」
+    m = re.search(r'(?:可以)?(?:把这张卡)?当作调整(?:以外)?的怪兽使用', text)
+    if not m:
+        m = re.search(r'(?:可以)?当作(?:调整|非调整)怪兽(?:使用|作为素材)', text)
     if m:
         preceding = text[:m.start()]
         if '不能' not in preceding:
@@ -388,6 +391,9 @@ def _rule_conditional_ignition(rule: TriggerRule, text: str, card: Card) -> Opti
             return TC.IGNITION_FROM_PENDULUM_ZONE
         if re.search(r'(?:自己|对方)场上.{0,15}的场合才能发动', text):
             return TC.ON_ACTIVATION_CONDITIONAL
+        # §2.4.1.7: IGNITION_FROM_HAND 优先于 IGNITION——「从手卡特殊召唤」无触发词
+        if re.search(r'(?:这张卡|此卡).{0,10}从手卡特殊召唤', text) and not re.search(r'(?:场合|时|召唤成功)', text):
+            return TC.IGNITION_FROM_HAND
         return TC.IGNITION
     return None
 
@@ -432,7 +438,8 @@ def detect_rule_declaration(text: str, card: Card) -> Optional[Effect]:
         archetype_name = m.group(1)
         if archetype_name not in card.archetypes:
             card.archetypes.add(archetype_name)
-        return Effect(trigger_condition=TC.NAME_TREATED_AS_ARCHETYPE, spell_speed=0, atoms=[])
+        # §2.4.1.9: 不生成 Effect 对象（非效果，不属于效果文本分段）
+        return None
     return None
 
 

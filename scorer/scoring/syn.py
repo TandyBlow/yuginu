@@ -445,8 +445,8 @@ def _calc_trait_synergy(card, deck):
         if card.level and card.level == other.level: score += 0.10
         if card.is_tuner and other.monster_type == 5: score += 0.25
         if other.is_tuner and card.monster_type == 5: score += 0.25
-        for eff in other.effects:
-            if eff.trigger_condition.name == "NAME_TREATED_AS_ARCHETYPE": score += 0.2
+        # §2.4.1.9: RULE_OVERRIDE 字段已加入 other.archetypes，
+        # 通过 shared 交集自然反映协同，无需额外加分
     return min(score, 4.0)
 
 

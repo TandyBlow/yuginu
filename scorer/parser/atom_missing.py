@@ -144,11 +144,9 @@ def _extract_missing_atoms(atoms: list, text: str, card):
         atoms.append(AtomEffect(type='SET_IN_SLOT', base_value=1.2,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
-    # ===== MATERIAL_ROLE_FLEX =====
-    # 「这张卡在规则上也当作「XX」卡使用」——素材角色弹性
-    if re.search(r'规则上也当作.{0,10}使用', text) and card.card_type == CardType.MONSTER:
-        atoms.append(AtomEffect(type='MATERIAL_ROLE_FLEX', base_value=1.3,
-                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # ===== MATERIAL_ROLE_FLEX 由下方正则匹配（# 可以当作调整以外的怪兽使用）=====
+    # NOTE: "在规则上也当作「XX」卡使用" 是 NAME_TREATED_AS_ARCHETYPE 字段声明，
+    #       非 MATERIAL_ROLE_FLEX 素材角色翻转（§2.4.1.9 vs §2.4.1.5b）
     
     # P50-ARCH-1: PASSIVE_CONDITIONAL_SELF_DESTROY——"没有场地魔法存在的场合这张卡破坏"
     if re.search(r'没有(.+?)表侧表示存在的场合这张卡破坏', text):
@@ -167,8 +165,11 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     if m:
         atoms.append(AtomEffect(type='TRIBUTE_SUBSTITUTE_DOUBLE', base_value=1.2,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
-    # 可以当作调整以外的怪兽使用
-    if re.search(r'(?:可以)?(?:把这张卡)?当作调整(?:以外)?的怪兽使用', text):
+    # MATERIAL_ROLE_FLEX: 素材角色翻转——§2.4.1.5b 子类型B
+    # 模式1: 「可以当作调整以外的怪兽使用」「把这张卡当作调整以外的怪兽使用」
+    # 模式2: 「可以当作调整怪兽使用/当作非调整怪兽使用/作为素材」
+    if (re.search(r'(?:可以)?(?:把这张卡)?当作调整(?:以外)?的怪兽使用', text)
+            or re.search(r'(?:可以)?当作(?:调整|非调整)怪兽(?:使用|作为素材)', text)):
         atoms.append(AtomEffect(type='MATERIAL_ROLE_FLEX', base_value=1.3,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # 1回合1次，从以下效果选N个发动

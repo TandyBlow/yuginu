@@ -290,6 +290,9 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     if rule:
         rule.id = eid
         return rule
+    # §2.4.1.9: NAME_TREATED_AS_ARCHETYPE 非效果，不生成 Effect
+    if re.search(r'(?:在)?规则上也当作「[^」]+」卡使用', text):
+        return None
 
     eff = Effect(id=eid, effect_text=text)
 
