@@ -406,8 +406,14 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
     """判定效果的法术速度
     P56-ARCH-2: TriggerSubjectClassifier——"其他卡"主语→SS2
     P57-FIX-1: 灵摆效果spell_speed规则（魔法卡规则→SS2/SS1/SS0）
+    P30-GAP-2: ON_DAMAGE_STEP及其子类型(CALC/START/AFTER/END)继承统一spell_speed逻辑
+    伤害步骤内可发动的效果受游戏规则限制（仅反击陷阱SS3、ATK/DEF变更即时效果SS2、
+    必发诱发效果SS1可发动），但不影响spell_speed的判定——spell_speed由效果本身的
+    卡牌类型和文本特征决定，damage_step阶段的额外限制由TIMING_WINDOW表中的
+    低窗口值（0.10~0.30）统一体现。
     """
     tc = eff.trigger_condition
+    # P30-GAP-2: ON_DAMAGE_STEP子类型从底层触发条件逻辑继承，spell_speed判定路径与普通触发一致
     if tc in (TC.PASSIVE, TC.PASSIVE_SUBSTITUTE, TC.SUMMON_RULE, TC.AUTO_APPLY_ON_SUMMON,
               TC.USE_RESTRICTION, TC.USE_FACILITATION, TC.PASSIVE_META_GRANT,
               TC.NAME_TREATED_AS_ARCHETYPE, TC.NAME_TREATED_AS_SPECIFIC_CARD):

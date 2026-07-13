@@ -569,6 +569,8 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
         # P49-FIX-6: COST_BANISH_SELF按来源位置区分
         "COST_BANISH_SELF_FROM_FIELD": -3.0,  # 从场上除外（活跃资源损失）
         "COST_BANISH_SELF_FROM_GY": -1.5,     # 从墓地除外（死资源→机会成本低）
+        # P30-GAP-3: COST_DETACH_XYZ_MATERIAL_MULTI「任意数量」期望策略估值
+        "COST_DETACH_XYZ_MATERIAL_MULTI": -1.2,  # 一般取除2个超量素材
         # P52-FIX-1: 新cost类型
         "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": -2.0,
         # P53-ARCH-6: 阈值收敛cost

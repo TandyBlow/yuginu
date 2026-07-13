@@ -49,6 +49,8 @@ def _build_cost_events(cost_type: str, text: str, quantity: int = 1,
         events.append(CostEvent(event_type="RETURN_TO_DECK", target_card_type="SELF", target_scope=target_scope))
     elif cost_type == "COST_DETACH_XYZ_MATERIAL":
         events.append(CostEvent(event_type="DETACH_XYZ_MATERIAL", target_card_type="XYZ", target_scope=target_scope))
+    elif cost_type == "COST_DETACH_XYZ_MATERIAL_MULTI":
+        events.append(CostEvent(event_type="DETACH_XYZ_MATERIAL", target_card_type="XYZ", target_scope=target_scope))
     elif cost_type == "COST_REMOVE_COUNTERS":
         events.append(CostEvent(event_type="REMOVE_COUNTERS", target_card_type="COUNTER", target_scope=target_scope))
     elif cost_type == "COST_SEND_SELF_TO_GY_FROM_HAND":
@@ -154,10 +156,20 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_BANISH", quantity=1,
                             availability_factor=_cost_avail(text, 'banish'),
                             condition_rarity_penalty=_rarity_penalty(text, 'banish')))
-    if re.search(r'(?:把超量素材取除|把这张卡的超量素材)', text):
+    # P30-GAP-3: COST_DETACH_XYZ_MATERIAL_MULTI「任意数量」期望策略估值模型
+    # 正则覆盖: 把超量素材取除 / 把超量素材2个取除 / 把超量素材任意数量取除 / 把这张卡的超量素材取除
+    if re.search(r'(?:把(?:这张卡的)?超量素材(?:\d+个|任意数量)?取除)', text):
         m = re.search(r'(\d+)个取除', text)
-        costs.append(CostAtom(type="COST_DETACH_XYZ_MATERIAL", quantity=int(m.group(1)) if m else 1,
-                            availability_factor=0.85, condition_rarity_penalty=0.0))
+        if m:
+            costs.append(CostAtom(type="COST_DETACH_XYZ_MATERIAL", quantity=int(m.group(1)),
+                                availability_factor=0.85, condition_rarity_penalty=0.0))
+        elif re.search(r'任意数量', text):
+            # 「任意数量」取除——期望策略估值：玩家通常取除2个(效益曲线顶峰)
+            costs.append(CostAtom(type="COST_DETACH_XYZ_MATERIAL_MULTI", quantity=2,
+                                availability_factor=0.85, condition_rarity_penalty=0.0))
+        else:
+            costs.append(CostAtom(type="COST_DETACH_XYZ_MATERIAL", quantity=1,
+                                availability_factor=0.85, condition_rarity_penalty=0.0))
     if re.search(r'(?:自己场上|这张卡)(?:的)?回到手卡才能发动', text):
         costs.append(CostAtom(type="COST_RETURN_TO_HAND", quantity=1,
                             availability_factor=0.75, condition_rarity_penalty=0.1))
@@ -414,7 +426,7 @@ def _populate_availability_layers(costs: list[CostAtom], text: str):
             c.deckbuilding_availability = 0.67
             c.gameplay_availability = c.availability_factor
         # 额外cost → 需先出场
-        elif c.type in ("COST_DETACH_XYZ_MATERIAL",):
+        elif c.type in ("COST_DETACH_XYZ_MATERIAL", "COST_DETACH_XYZ_MATERIAL_MULTI"):
             c.deckbuilding_availability = 0.67
             c.gameplay_availability = 0.85
         # 阈值解放cost

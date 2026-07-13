@@ -35,6 +35,7 @@ def calculate_efficiency(card: Card, deck: list[Card] | None = None) -> float:
                 "COST_SEND_TO_GY": 1.0, "COST_BANISH": 1.5,
                 "COST_LP": 0.0005,  # 每1 LP = 0.0005（与icp.py的COST_LP -0.0005绝对值一致）
                 "COST_DETACH_XYZ_MATERIAL": 0.8,
+                "COST_DETACH_XYZ_MATERIAL_MULTI": 1.2,
                 "COST_RETURN_TO_HAND": 1.2,
                 "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": 2.0,
                 # P52-FIX-5: 完整cost类型覆盖（与icp.py _calculate_cost_penalty保持一致）
