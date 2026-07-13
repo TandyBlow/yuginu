@@ -523,11 +523,11 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
     if cost.type == "COST_LP":
         return base * cost.quantity  # LP cost = 每1000点扣0.5 (按spec §3.2.2)
 
-    # P52-ARCH-1: 成本二维修正
+    # P52-ARCH-1: 成本二维修正模型
+    # cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
+    # 注：availability_factor 不在此处应用，而是通过 P52-FIX-5 的 conditional_cost_penalty
+    # 在 EFF 维度（eff.py）中单独处理
     effective = base * cost.quantity
-    # availability_factor反映"cost不是随时可支付"的经济代价
-    if cost.availability_factor < 1.0:
-        effective *= (2.0 - cost.availability_factor)  # 低可得性→更昂贵
     # condition_rarity_penalty反映"需前置条件"vs"手卡随时可付"的差异
     effective *= (1.0 + cost.condition_rarity_penalty)
     # synergy_rebate反映"cost可触发D中其他卡的TI价值"
