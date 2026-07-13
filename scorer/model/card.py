@@ -764,6 +764,10 @@ class MaterialRequirement:
     relational_constraints: list[str] = field(default_factory=list)
     # P28: "至少1只必须满足"约束（如"包含「字段」怪兽"）
     at_least_one_must_match: str = ""
+    # P28: 种族OR种族替代列表（如"昆虫族·植物族怪兽"→[昆虫族, 植物族]）
+    race_alternatives: list[str] = field(default_factory=list)
+    # P28: 各素材段独立specificity数组（融合素材逐段计算）
+    material_specificities: list[float] = field(default_factory=list)
     # P28: 同调素材字段
     requires_tuner: bool = False         # 需要调整怪兽
     requires_non_tuner: bool = False     # 需要调整以外的怪兽
@@ -785,6 +789,11 @@ class MaterialRequirement:
         # 种族约束
         if self.race_restriction:
             constraint_specificities.append(0.80)
+        # 种族替代约束（OR型：任意满足即可，比单种族更宽松）
+        if self.race_alternatives:
+            n_alt = len(self.race_alternatives)
+            alt_spec = 0.80 + (1.0 - 0.80) * (1.0 - 0.5 ** n_alt)  # 2种→0.90, 3+→~0.95
+            constraint_specificities.append(alt_spec)
         # 字段约束
         if self.archetype_restriction:
             constraint_specificities.append(0.30)

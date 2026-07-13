@@ -48,7 +48,13 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         # P28: 使用MaterialRequirement约束（若已提取）
         mat = card.material_requirement
         if mat is not None:
-            spec = mat.material_specificity
+            # P28扩展·§4.1.2: fusion使用素材段independent specificity
+            if card.monster_type == MonsterType.FUSION and mat.material_specificities:
+                # 复合specificity = min(各素材specificity) × 0.95^(n-1)
+                n_seg = len(mat.material_specificities)
+                spec = min(mat.material_specificities) * (0.95 ** (n_seg - 1))
+            else:
+                spec = mat.material_specificity
             # specificity∈[0,1]，值越低约束越具体→ISD惩罚越大
             # ❌ 无约束(spec=1.0) → base无变化
             # 🔒 高约束(spec接近0) → ISD大幅降低

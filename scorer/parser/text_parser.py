@@ -289,8 +289,12 @@ def _strip_preamble(text: str, card: Card) -> str:
         r'^「([^」]+)」怪兽[＋+×].+',
         # P28: 融合素材行B——种族/属性/通常怪兽＋...
         r'^(?:[\u4e00-\u9fff]+族(?:·[\u4e00-\u9fff]+属性)?(?:怪兽)?|通常怪兽|效果怪兽)[＋+×].+',
-        # P28: 链接素材行——跳过可选前缀定位「怪兽N只」
-        r'^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:.{0,10}以外的)?(?:.{0,10}召唤的)?(?:卡名不同的)?(?:效果)?怪兽(\d+)只(?:以上)?\s*',
+        # P28: 链接素材行——跳过可选前缀定位「怪兽N只」（支持·分隔的属性前缀）
+        r'^(?:[\u4e00-\u9fff]+族)?(?:·?[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:.{0,10}以外的)?(?:.{0,10}召唤的)?(?:卡名不同的)?(?:效果)?怪兽(\d+)只(?:以上)?\s*',
+        # P28: 链接素材行·种族OR种族（如"昆虫族·植物族怪兽2只"）
+        r'^(?:[\u4e00-\u9fff]+族)·[\u4e00-\u9fff]+族怪兽\d+只(?:以上)?\s*',
+        # P28: 链接素材行·"包含...的怪兽"格式（如"包含「字段」怪兽的怪兽2只"）
+        r'^包含[^。\n]+的怪兽\d+只(?:以上)?\s*',
         # P28: 同调素材行——跳过可选前缀定位「调整」
         r'^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:[\u4e00-\u9fff]+怪兽)?调整[＋+].+',
     ]
@@ -341,11 +345,12 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
         return req
 
     # ---- 2. 链接素材行（优先级次高：包含「怪兽N只」模式，需在融合/同调前检测） ----
-    # 格式: [种族][属性][「字段」][排除][召唤方式][卡名不同][效果]怪兽N只[以上]
+    # 格式: [种族][·属性][「字段」][排除][召唤方式][卡名不同][效果]怪兽N只[以上]
     # 注意：排除/召唤前缀不可含「＋」字符（含「＋」的文本属于融合或同调素材）
+    # P28扩展：支持·分隔的种族+属性复合（如"龙族·暗属性怪兽3只"）
     m = re.match(
         r'^(?:([\u4e00-\u9fff]+)族)?'         # 捕获组1: 种族前缀
-        r'(?:([\u4e00-\u9fff]+)属性)?'        # 捕获组2: 属性前缀
+        r'(?:·?([\u4e00-\u9fff]+)属性)?'        # 捕获组2: 属性前缀（可选·分隔）
         r'(?:「([^」]+)」)?'                     # 捕获组3: 字段前缀
         r'(?:([^「\n\uff0b]{1,20})以外的)?'  # 捕获组4: 排除前缀（排除「＋」以防误匹配同调'调整以外'）
         r'(?:([^「\n\uff0b]{1,20})召唤的)?' # 捕获组5: 召唤方式前缀
@@ -382,6 +387,46 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
         if '效果' in m.group(0) and '效果怪兽' in m.group(0):
             existing = req.extra_constraints
             req.extra_constraints = (existing + '；' if existing else '') + '必须是效果怪兽（不能是通常怪兽/TOKEN）'
+        return req
+
+    # ---- 2b. 链接素材行·种族OR种族（独立检测，因标准regex不匹配"族·族"模式） ----
+    # 格式: 种族族·种族族怪兽N只[以上]（如"昆虫族·植物族怪兽2只"）
+    m = re.match(
+        r'^(?:([\u4e00-\u9fff]+)族)'            # 捕获组1: 第一种族
+        r'·([\u4e00-\u9fff]+)族'                  # 捕获组2: 第二种族（OR语义）
+        r'怪兽(\d+)只'                            # 捕获组3: 素材数
+        r'(以上)?',                                # 捕获组4: 以上标记
+        text, re.MULTILINE
+    )
+    if m:
+        min_count = int(m.group(3))
+        max_count = None if m.group(4) else min_count
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=min_count,
+            max_count=max_count,
+            monsters_only=True,
+            race_alternatives=[m.group(1), m.group(2)],
+        )
+        return req
+
+    # ---- 2c. 链接素材行·"包含...的怪兽"格式（独立检测） ----
+    # 格式: 包含[条件]的怪兽N只[以上]（如"包含「字段」怪兽的怪兽2只"）
+    m = re.match(
+        r'^包含(.+?)的怪兽(\d+)只'
+        r'(以上)?',
+        text, re.MULTILINE
+    )
+    if m:
+        min_count = int(m.group(2))
+        max_count = None if m.group(3) else min_count
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=min_count,
+            max_count=max_count,
+            monsters_only=True,
+            at_least_one_must_match=m.group(1).strip(),
+        )
         return req
 
     # ---- 3. 同调素材行 ----
@@ -437,6 +482,9 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
             if kw in after and not req.required_monster_card_type:
                 req.required_monster_card_type = enum_val
                 break
+        # P28: "包含调整的怪兽" → at_least_one_must_match
+        if '包含调整的怪兽' in after or '包含调整' in after:
+            req.at_least_one_must_match = 'ABILITY("TUNER")'
         # 提取种族/属性
         race_m = re.search(r'([\u4e00-\u9fff]+)族', after)
         if race_m and not req.race_restriction:
@@ -458,8 +506,12 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
             monsters_only=True,
         )
         req.archetype_restriction = m.group(1)
-        # 第二段约束提取
+        # # 第二段约束提取
         _extract_fusion_material2(req, m.group(2))
+        # # 计算各素材段specificity（供ISD按§4.1.2 fusion公式使用）
+        seg1_spec = 0.30  # 字段约束
+        seg2_spec = _compute_segment_specificity(req, exclude_archetype=True)
+        req.material_specificities = [seg1_spec, seg2_spec]
         return req
 
     # ---- 5. 融合素材行（模式B：种族/属性/通常怪兽[×N] 无加号） ----
@@ -482,6 +534,8 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
             req.attribute_restriction = m.group(2)
         if '通常怪兽' in m.group(0):
             req.extra_constraints = '必须是通常怪兽'
+        # 单一素材段
+        req.material_specificities = [req.material_specificity]
         return req
 
     # ---- 6. 融合素材行（模式C：种族/属性/通常怪兽＋... 有加号，两素材） ----
@@ -503,7 +557,12 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
             req.attribute_restriction = m.group(2)
         if '通常怪兽' in m.group(0):
             req.extra_constraints = '必须是通常怪兽'
+        # 计算seg1 specificity（基于第一段设置过的约束字段）
+        seg1_spec = _compute_segment_specificity(req, exclude_archetype=False)
         _extract_fusion_material2(req, m.group(3))
+        # 计算seg2 specificity（第二段添加的约束）
+        seg2_spec = _compute_segment_specificity(req, exclude_archetype=bool(req.archetype_restriction))
+        req.material_specificities = [seg1_spec, seg2_spec]
         return req
 
     return None
@@ -543,6 +602,33 @@ def _extract_fusion_material2(req: MaterialRequirement, after: str):
     arch_m = re.search(r'「([^」]+)」', after)
     if arch_m and not req.archetype_restriction:
         req.archetype_restriction = arch_m.group(1)
+
+
+def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bool = False) -> float:
+    """计算单一素材段specificity（用于融合材料逐段计算）。
+    
+    §4.1.2: 字段约束=0.30，等级范围约束=0.85，属性约束=0.80，种族约束=0.80。
+    不检查min_count>2（素材数约束在段级聚合时处理）。
+    若exclude_archetype=True，跳过archetype_restriction（已在另一段计入）。
+    """
+    specs = []
+    if not exclude_archetype and req.archetype_restriction:
+        specs.append(0.30)
+    if req.attribute_restriction:
+        specs.append(0.80)
+    if req.race_restriction:
+        specs.append(0.80)
+    if req.required_monster_card_type:
+        specs.append(0.50)
+    # 从extra_constraints中检测等级约束
+    if '星' in req.extra_constraints:
+        specs.append(0.85)
+    if not specs:
+        return 1.0
+    base = min(specs)
+    if len(specs) > 1:
+        base *= 0.85 ** (len(specs) - 1)
+    return base
 
 
 def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
