@@ -43,6 +43,7 @@ class TriggerCondition(Enum):
     IGNITION = auto()
     IGNITION_FROM_HAND = auto()
     IGNITION_FROM_PENDULUM_ZONE = auto()
+    ON_ACTIVATION = auto()
     ON_ACTIVATION_CONDITIONAL = auto()
     ON_SUMMON = auto()
     ON_NORMAL_SUMMON = auto()
@@ -59,6 +60,7 @@ class TriggerCondition(Enum):
     ON_DESTROYED = auto()
     ON_BATTLE_DESTROYED = auto()
     ON_EFFECT_DESTROYED = auto()
+    ON_DESTROYED_BY_OPPONENT = auto()
     ON_DESTROYED_BY_OPPONENT_EFFECT = auto()
     ON_DESTROYED_BY_OPPONENT_BATTLE = auto()
     ON_DESTROYED_BY_OWN = auto()
@@ -141,6 +143,9 @@ class FrequencyRestriction(Enum):
     HARD_OPT_CARDNAME_VARIANT_LAUNCH = auto()
     HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF = auto()
     HARD_OPT_PER_EFFECT = auto()
+    HARD_OPT_PER_EFFECT_SINGLE = auto()
+    HARD_OPT_PER_EFFECT_SELECTIVE = auto()  # §2.5: 选择性HARD_OPT（从多个编号中选）
+    HARD_OPT_DUEL = auto()                  # §2.5: 决斗中只能使用1次
     CHOOSE_ONE_PER_TURN = auto()
     SOFT_OPT = auto()
     RESOURCE_BOUNDED = auto()
@@ -237,6 +242,286 @@ class MetaEffectType(Enum):
     META_PROTECTION_GRANT = auto()       # 赋予抗性/免疫
     META_ATK_DEF_AURA = auto()           # 光环ATK/DEF
     META_COUNTER_PROTECTION = auto()     # P57-FIX-3: 通过反制主动保护队友
+
+
+# ===== P52-ARCH-5: 文档枚举表对应的代码Enum（供sync_check.py验证） =====
+
+class AtomType(Enum):
+    """§3.2.1: 原子效果类型枚举
+    值来自 registry/atom_catalog.py 的 ATOM_CATALOG keys
+    """
+    # ── 抽卡 / 检索 ──
+    DRAW_PURE = auto()
+    DRAW_AND_REVEAL = auto()
+    DRAW_THEN_REVEAL = auto()
+    DRAW_THEN_DISCARD = auto()
+    DRAW_THEN_RETURN = auto()
+    DRAW_THEN_BANISH = auto()
+    DRAW_UNTIL = auto()
+    PER_TURN_DRAW = auto()
+    DRAW_PER_TURN = auto()
+    TRIGGER_DRAW = auto()
+    OPPONENT_DRAW = auto()
+    BOTH_DRAW = auto()
+    SEARCH_EXACT_NAME = auto()
+    SEARCH_ARCHETYPE = auto()
+    SEARCH_RACE = auto()
+    SEARCH_ATTRIBUTE = auto()
+    SEARCH_LEVEL = auto()
+    SEARCH_ATK_DEF = auto()
+    SEARCH_ANY_MONSTER = auto()
+    SEARCH_BY_MONSTER_CARD_TYPE = auto()
+    SEARCH_ANY_CARD = auto()
+    SEARCH_MULTI = auto()
+    SELECT_ADD_TO_HAND = auto()
+    # ── 堆墓 ──
+    MILL_DECK_EXACT = auto()
+    MILL_DECK_RANGE = auto()
+    MILL_DECK_TOP = auto()
+    MILL_HAND = auto()
+    MILL_OPPONENT_DECK = auto()
+    # ── 回收 ──
+    RECOVER_TO_HAND = auto()
+    RECOVER_TO_FIELD = auto()
+    RECOVER_TO_DECK = auto()
+    RECOVER_TO_EXTRA = auto()
+    RECOVER_BANISH_TO_GY = auto()
+    RETURN_TO_EXTRA_DECK = auto()
+    # ── 特殊召唤 ──
+    SS_FROM_DECK = auto()
+    SS_FROM_GY = auto()
+    SS_FROM_BANISH = auto()
+    SS_FROM_HAND = auto()
+    SS_FROM_EXTRA_DECK = auto()
+    SS_UNSPECIFIED = auto()
+    SS_SELF_FROM_HAND = auto()
+    SS_SELF_FROM_GY = auto()
+    SS_SELF_FROM_HAND_GY = auto()
+    SS_SELF_FROM_BANISH = auto()
+    SS_SELF_FROM_PENDULUM_ZONE = auto()
+    SS_TOKEN = auto()
+    FUSION_SUMMON = auto()
+    SYNCHRO_SUMMON = auto()
+    XYZ_SUMMON = auto()
+    LINK_SUMMON = auto()
+    SS_RITUAL_FROM_HAND = auto()
+    SS_RITUAL_FROM_HAND_NO_SPELL = auto()
+    SS_RITUAL_FROM_DECK = auto()
+    PLACE_FROM_DECK = auto()
+    PLACE_FROM_GY = auto()
+    PLACE_FROM_HAND = auto()
+    # ── 去除 ──
+    DESTROY = auto()
+    DESTROY_MASS = auto()
+    DESTROY_MULTI = auto()
+    BANISH = auto()
+    BANISH_FACEDOWN = auto()
+    BOUNCE = auto()
+    BOUNCE_MASS = auto()
+    SPIN = auto()
+    SPIN_TO_BOTTOM = auto()
+    SEND_TO_GY = auto()
+    TRIBUTE = auto()
+    TAKE_CONTROL_FROM_OPPONENT = auto()
+    SELF_RETURN_TO_HAND = auto()
+    GIVE_CONTROL_TO_OPPONENT = auto()
+    SET_FACEDOWN = auto()
+    # ── 无效 / 阻抗 ──
+    NEGATE_EFFECT_AND_DESTROY = auto()
+    NEGATE_ACTIVATION_AND_DESTROY = auto()
+    NEGATE_EFFECT_ONLY = auto()
+    NEGATE_EFFECT_PERMANENTLY = auto()
+    NEGATE_SUMMON = auto()
+    NEGATE_ATTACK = auto()
+    ANTI_CHAIN = auto()
+    # ── 封锁 ──
+    LOCK_SEARCH_DECK = auto()
+    LOCK_SS_FROM_DECK = auto()
+    LOCK_SS_FROM_EXTRA = auto()
+    LOCK_SS_FROM_GY = auto()
+    LOCK_DECK_TO_GY = auto()
+    LOCK_ACTIVATE_SPELL = auto()
+    LOCK_ACTIVATE_TRAP = auto()
+    LOCK_ACTIVATE_SPELL_TRAP = auto()
+    LOCK_NO_SS_AT_ALL = auto()
+    ATTACK_LOCK_TARGET = auto()
+    # ── 保护 ──
+    TARGET_IMMUNE = auto()
+    TARGET_IMMUNE_CANNOT_BE_TARGETED = auto()
+    EFFECT_DESTROY_IMMUNE = auto()
+    BATTLE_DESTROY_IMMUNE = auto()
+    UNAFFECTED_BY_SPECIFIC_CARD = auto()
+    UNAFFECTED_BY_EFFECTS = auto()
+    TRIBUTE_IMMUNE = auto()
+    CANNOT_BE_ATTACK_TARGET = auto()
+    DESTROY_SUBSTITUTE = auto()
+    TRIBUTE_SUBSTITUTE_DOUBLE = auto()
+    BATTLE_DESTROY_IMMUNE_AURA = auto()
+    EFFECT_DESTROY_IMMUNE_AURA = auto()
+    TARGET_IMMUNE_AURA = auto()
+    # ── LP ──
+    LP_DAMAGE = auto()
+    LP_DAMAGE_EQUAL_TO_ATK = auto()
+    LP_DAMAGE_EFFECT = auto()
+    LP_RECOVER = auto()
+    SELF_LP_DAMAGE = auto()
+    LP_DAMAGE_SCALED = auto()
+    # ── 数值变更 ──
+    ATK_GAIN = auto()
+    ATK_GAIN_WHILE_ON_FIELD = auto()
+    ATK_GAIN_TEMPORARY = auto()
+    DEF_GAIN = auto()
+    LEVEL_CHANGE = auto()
+    ATTRIBUTE_GRANT = auto()
+    RACE_GRANT = auto()
+    COUNTER_PLACE = auto()
+    COUNTER_REMOVE = auto()
+    # ── 战斗 ──
+    MULTI_ATTACK = auto()
+    EXTRA_ATTACK = auto()
+    DIRECT_ATTACK = auto()
+    PIERCING_DAMAGE = auto()
+    CHANGE_BATTLE_POSITION = auto()
+    BATTLE_POSITION_CHANGE = auto()
+    # ── 装备 ──
+    EQUIP_OPPONENT = auto()
+    EQUIP_FROM_FIELD_TO_SELF = auto()
+    EQUIP_TRANSFER = auto()
+    SET_IN_SLOT = auto()
+    # ── 杂项 ──
+    NAME_CHANGE = auto()
+    MATERIAL_ROLE_FLEX = auto()
+    DICE_ROLL = auto()
+    COIN_TOSS = auto()
+    SHUFFLE_INTO_DECK = auto()
+    CONFIRM_DECK_TOP = auto()
+    DECK_SHUFFLE = auto()
+    COST_TRIBUTE_VARIABLE_EXPECTED = auto()
+    SELF_DESTRUCT_AS_CONSEQUENCE = auto()
+    NORMAL_SUMMON_COST_REDUCTION = auto()
+    SELF_BEHAVIOR_RESTRICTION = auto()
+    META_SPELL_SPEED_UPGRADE = auto()
+    META_ACTIVATION_TIMING_EXPAND = auto()
+    META_PROTECTION_GRANT = auto()
+    META_ATK_DEF_AURA = auto()
+    META_COUNTER_PROTECTION = auto()
+    NEGATIVE_AURA = auto()
+    PASSIVE_CONDITIONAL_SELF_DESTROY = auto()
+    RIDER_CANNOT_DIRECT_ATTACK = auto()
+
+
+class CostType(Enum):
+    """§3.2.2: cost类型枚举"""
+    COST_TRIBUTE = auto()
+    COST_TRIBUTE_SELF = auto()
+    COST_TRIBUTE_OPPONENT = auto()
+    COST_TRIBUTE_THRESHOLD = auto()
+    COST_DISCARD = auto()
+    COST_DISCARD_SPECIFIC = auto()
+    COST_DISCARD_WITH_RACE = auto()
+    COST_DISCARD_WITH_ATTRIBUTE = auto()
+    COST_DISCARD_WITH_ARCHETYPE = auto()
+    COST_DISCARD_WITH_TYPE = auto()
+    COST_SEND_TO_GY = auto()
+    COST_SEND_TO_GY_FROM_DECK = auto()
+    COST_SEND_SELF_TO_GY = auto()
+    COST_SEND_SELF_TO_GY_FROM_HAND = auto()
+    COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY = auto()
+    COST_BANISH = auto()
+    COST_BANISH_FROM_HAND = auto()
+    COST_BANISH_SELF = auto()
+    COST_BANISH_SELF_FROM_FIELD = auto()
+    COST_BANISH_SELF_FROM_GY = auto()
+    COST_BANISH_DECK_TOP = auto()
+    COST_BANISH_FROM_DECK_NAMED = auto()
+    COST_LP = auto()
+    COST_SELF_LP_HALF = auto()
+    COST_NO_BATTLE_DAMAGE = auto()
+    COST_DETACH_XYZ_MATERIAL = auto()
+    COST_DETACH_XYZ_MATERIAL_MULTI = auto()
+    COST_DESTROY_SELF = auto()
+    COST_DESTROY_OWN = auto()
+    COST_RETURN_TO_DECK = auto()
+    COST_RETURN_TO_HAND = auto()
+    COST_REMOVE_COUNTERS = auto()
+    COST_FUSION_MATERIAL_DECK = auto()
+    COST_FUSION_MATERIAL_FIELD = auto()
+    COST_FUSION_MATERIAL_HAND = auto()
+    COST_SYNCHRO_MATERIAL_FIELD = auto()
+    COST_SYNCHRO_MATERIAL_HAND = auto()
+    COST_XYZ_MATERIAL_FIELD = auto()
+    COST_LINK_MATERIAL_FIELD = auto()
+    COST_SKIP_DRAW_PHASE = auto()
+    COST_SKIP_MAIN_PHASE = auto()
+    COST_SKIP_BATTLE_PHASE = auto()
+    COST_END_BATTLE_PHASE = auto()
+
+
+class ScopeConditionType(Enum):
+    """§3.1: scope条件类型枚举"""
+    SELF_ONLY = auto()
+    EXACT_NAME = auto()
+    ARCHETYPE = auto()
+    ARCHETYPE_MONSTER = auto()
+    ARCHETYPE_CARD = auto()
+    RACE = auto()
+    ATTRIBUTE = auto()
+    LEVEL_EXACT = auto()
+    LEVEL_RANGE = auto()
+    ATK_RANGE = auto()
+    MONSTER_CARD_TYPE_SINGLE = auto()
+    ABILITY = auto()
+    CARD_TYPE = auto()
+    ANY_MONSTER = auto()
+    ANY_CARD = auto()
+    LINK_STATE = auto()
+    LINKED_ZONE = auto()
+    LINK_ARROW_POINTS_TO = auto()
+    SPATIAL = auto()
+    SUMMON_ORIGIN = auto()
+    BATTLE_POSITION = auto()
+    CONTROL = auto()
+    LOCATION = auto()
+    BATTLE_REFERENCE = auto()
+    NAME_CONTAINS = auto()
+
+
+class RoleType(Enum):
+    """§5.5: 角色类型枚举
+    卡片在卡组体系中的功能角色分类
+    """
+    R0_GENERIC = auto()             # 通用/无特殊角色
+    R1_STARTER = auto()             # 启动点（自身展开起点）
+    R2_PROTECTOR = auto()           # 自身保护型
+    R3_SEARCHER = auto()            # 检索件
+    R4_EXTENDER = auto()            # 展开延伸件
+    R5_REMOVAL = auto()             # 去除件
+    R6_NEGATE = auto()              # 无效/阻抗件
+    R7_LOCK = auto()                # 封锁件
+    R8_RECOVERY = auto()            # 回收件
+    R9_FLOATER = auto()             # 浮游客（被破坏后触发）
+    R10_FINISHER = auto()           # 终结者/OTK件
+    R11_HANDTRAP = auto()           # 手坑
+    R12_BOARDBREAKER = auto()       # 解场件
+    R13_ENGINE_REQUIREMENT = auto() # 引擎必需品（指名卡依赖）
+    R14_TOOLBOX = auto()            # 工具箱/万能件
+    R15_END_BOARD = auto()          # 终端/压制件
+    R16_COMBO_PIECE = auto()        # 组合件
+    R17_RESOURCE_GENERATOR = auto() # 资源产生件
+    R18_DISRUPTION = auto()         # 干扰件
+    R19_SETUP = auto()              # 铺垫/准备件
+    R20_GENERIC_MATERIAL_FODDER = auto()  # 被动素材件
+    R21_SACRIFICE_OUTLET = auto()   # P52-FIX-6: 永续魔陷牺牲引擎
+    R22_SELF_SACRIFICING_PROTECTOR = auto()  # P57-FIX-4: 自毁型保护者
+
+
+# ===== ScopeCondition输入格式兼容函数 =====
+def _normalize_scope_key(v: str) -> str:
+    """将字符串scope_type转为ScopeConditionType枚举名（兼容函数）"""
+    try:
+        return ScopeConditionType[v].name
+    except KeyError:
+        return v
 
 
 @dataclass

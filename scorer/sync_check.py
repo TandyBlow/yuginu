@@ -36,12 +36,17 @@ SECTION_MAP = {
         r'###\s+3\.2\.2\s+cost类型枚举',
     ],
     "§3.1 scope条件枚举": [
+        r'###\s+3\.1\s+ScopeCondition',
+        r'###\s+3\.1\.1',
         r'###\s+3\.1',
-        r'###\s+3\.1\s+scope条件',
+        r'scope条件',
+        r'ScopeCondition',
     ],
     "§5.5 角色类型枚举": [
-        r'###\s+5\.5',
         r'###\s+5\.5\s+角色类型枚举',
+        r'###\s+5\.5\s+卡片角色',
+        r'###\s+5\.5',
+        r'角色类型',
     ],
 }
 
@@ -96,23 +101,55 @@ def extract_enum_from_doc(doc_path: str, section: str) -> list[tuple[str, str]]:
     # 格式A（有code_gen_ident列）：| ENUM_VALUE | 中文文本模式 | 说明 |
     # 格式B（无code_gen_ident列）：直接将第一列作为code_gen_ident
     table_pattern = r'\|\s*([A-Za-z_][A-Za-z0-9_]*)\s*\|\s*([^|\n]+?)\s*\|'
+    # 需要跳过的表头关键词
+    SKIP_HEADERS = {
+        '枚举值', '值', 'code_gen_ident', 'Value',
+        '------', '-----', '----',
+        '语义类别', '模板ID', '标准措辞模板',
+        '现行OCG术语', '来源', '方法', '说明',
+        '枚举值', '中文文本模式',
+        # 假阳性：表列名被误提取为枚举值
+        'timing_window_multiplier', 'marginal_factor',
+        'frequency_multiplier', 'quality_multiplier',
+        'base_value', 'quantity', 'scope_type',
+    }
     for m in re.finditer(table_pattern, section_content):
         ident = m.group(1).strip()
         desc = m.group(2).strip()
         # 跳过表格标题行和无关行
-        if ident and ident not in (
-            '枚举值', '值', 'code_gen_ident', 'Value',
-            '------', '-----', '----',
-            '语义类别', '模板ID', '标准措辞模板',
-            '现行OCG术语', '来源', '方法', '说明',
-            '枚举值', '中文文本模式',
-        ):
+        if ident and ident not in SKIP_HEADERS:
             entries.append((ident, desc))
     
     return entries
 
 
 # ===== 代码Enum提取 =====
+
+def _extract_enum_from_code_or_catalog(code_path: str, enum_name: str) -> set[str]:
+    """从代码中提取枚举成员，若Enum不存在则回退到atom_catalog.py的dict
+    
+    P52-ARCH-5: AtomType可能以dict形式存在于registry/atom_catalog.py中
+    """
+    members = extract_enum_from_code(code_path, enum_name)
+    if members:
+        return members
+    
+    # 回退：检查atom_catalog.py中的ATOM_CATALOG dict
+    if enum_name == "AtomType":
+        catalog_path = os.path.join(os.path.dirname(code_path), 'registry', 'atom_catalog.py')
+        if not os.path.exists(catalog_path):
+            catalog_path = os.path.join(os.path.dirname(__file__), 'registry', 'atom_catalog.py')
+        if os.path.exists(catalog_path):
+            with open(catalog_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+            # 匹配 ATOM_CATALOG dict 中的键
+            catalog_members = set()
+            for m in re.finditer(r'"([A-Z][A-Z0-9_]+)"\s*:\s*AtomSpec\(', content):
+                catalog_members.add(m.group(1))
+            return catalog_members
+    
+    return members
+
 
 def extract_enum_from_code(code_path: str, enum_name: str) -> set[str]:
     """从Python代码中提取指定Enum的成员名"""
@@ -131,10 +168,13 @@ def extract_enum_from_code(code_path: str, enum_name: str) -> set[str]:
         m = re.match(r'\s+([A-Z][A-Z0-9_]+)\s*=', line)
         if m:
             members.add(m.group(1))
-        # 处理注释中声明的值
+        # 处理注释中声明的值（仅当不以# P数字开头时——版本号不算枚举值）
         m2 = re.match(r'\s+#\s+([A-Z][A-Z0-9_]+)', line)
         if m2:
-            members.add(m2.group(1))
+            val = m2.group(1)
+            # 过滤版本标记（P49, P50, P51, P52, P53, P54, P55, P56, P57等）
+            if not re.match(r'^P\d+$', val):
+                members.add(val)
     
     return members
 
@@ -153,9 +193,12 @@ def check_sync(doc_path: str, code_path: str,
     
     for doc_section, enum_name, enum_file in checks:
         doc_entries = extract_enum_from_doc(doc_path, doc_section)
-        # 尝试从指定文件提取枚举，回退到code_path
+        # 尝试从指定文件提取枚举，若为空则回退到atom_catalog
         actual_file = enum_file if os.path.exists(enum_file) else code_path
-        code_members = extract_enum_from_code(actual_file, enum_name)
+        code_members = _extract_enum_from_code_or_catalog(actual_file, enum_name)
+        if not code_members:
+            # 回退到标准提取
+            code_members = extract_enum_from_code(actual_file, enum_name)
         
         doc_idents = {ident for ident, _ in doc_entries}
         
