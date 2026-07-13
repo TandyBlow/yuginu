@@ -422,6 +422,15 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
             if not has_self_recovery:
                 mult = min(mult, 1.0)  # 物理一次性：卡离开原地后不可再次触发
 
+    # P30-GAP-1: PASSIVE 永续效果 frequency_multiplier 显式拦截为 ×1.0
+    # PASSIVE 效果持续生效，不存在每回合主动发起的频率概念
+    if effect.trigger_condition in (
+        TriggerCondition.PASSIVE,
+        TriggerCondition.PASSIVE_SUBSTITUTE,
+        TriggerCondition.PASSIVE_META_GRANT,
+    ):
+        mult = min(mult, 1.0)
+
     return mult
 
 
