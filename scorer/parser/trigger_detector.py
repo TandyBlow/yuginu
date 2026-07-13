@@ -9,7 +9,7 @@ from typing import Optional, Callable
 from dataclasses import dataclass, field
 
 from model.card import (
-    Card, CardType, MonsterType, Effect, TriggerCondition as TC,
+    Card, CardType, MonsterType, SpellType, TrapType, Effect, TriggerCondition as TC,
     FrequencyRestriction, TimingWord, TargetType,
     TriggerConstraint, CompoundTrigger, AlternativeTrigger,
     TriggerOption, TriggerRelation, ScopeCondition,
@@ -562,6 +562,9 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
         return FrequencyRestriction.PER_ZONE_ENTRY_ONE_TIME_USE
     if '这个卡名的效果1回合只能使用1次' in text:
         return FrequencyRestriction.HARD_OPT_CARDNAME
+    # HARD_OPT_CARDNAME_VARIANT2——全卡选发HARD OPT（"这个卡名的效果1回合只能有1次使用其中任意1个"）
+    if re.search(r'这个卡名的效果1回合只能有1次使用其中任意1个', text):
+        return FrequencyRestriction.HARD_OPT_CARDNAME
     # P27: HARD_OPT_PER_EFFECT_SELECTIVE——单个编号单向频率限制
     if re.search(r'这个卡名的[\u2460-\u2473]的效果1回合只能使用1次', text):
         return FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
@@ -583,6 +586,9 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
         return FrequencyRestriction.HARD_OPT_CARDNAME_VARIANT_LAUNCH
     if re.search(r'这个卡名的[\u2460-\u2473]+效果1回合各能使用1次', text):
         return FrequencyRestriction.HARD_OPT_PER_EFFECT
+    # HARD_OPT_PER_EFFECT_VARIANT——"可以各使用1次"措辞变体（交换"各"位置）
+    if re.search(r'这个卡名的[\u2460-\u2473]+效果1回合可以各使用1次', text):
+        return FrequencyRestriction.HARD_OPT_PER_EFFECT
     # P52-FIX-8: TWICE_PER_TURN——"1回合最多2次"
     if re.search(r'1回合(?:最多|可以)2次', text):
         return FrequencyRestriction.TWICE_PER_TURN
@@ -597,6 +603,9 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
         return FrequencyRestriction.OR_OUTPUT_ONE_PER_TURN
     # P49-FIX-5: HARD_OPT_PER_EFFECT_SINGLE——"那个效果1回合只能使用1次"
     if re.search(r'那个效果1回合只能使用1次', text):
+        return FrequencyRestriction.HARD_OPT_PER_EFFECT_SINGLE
+    # P49-FIX-5 变体："那个效果1回合只能有1次使用"（措辞变体）
+    if re.search(r'那个效果1回合只能有1次使用', text):
         return FrequencyRestriction.HARD_OPT_PER_EFFECT_SINGLE
     # P49-FIX-4: SUMMON_FREQ——召唤频率限制由Card.summon_frequency_restriction管理
     # （在card_db.py的Card加载阶段提取，非效果层面）
@@ -618,8 +627,14 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     if re.search(r'丢弃.{0,10}(?:作为|才能)', text):
         return FrequencyRestriction.RESOURCE_BOUNDED
 
-    if card.card_type in (CardType.SPELL, CardType.TRAP):
-        return FrequencyRestriction.ONE_TIME_USE
+    # ONE_TIME_USE 自动判定规则（§2.5）：仅对NORMAL/QUICKPLAY/RITUAL魔法和NORMAL陷阱自动标记
+    # 永续魔法·场地魔法·装备魔法·永续陷阱·反击陷阱发动后留在场上→不在此列
+    if card.card_type == CardType.SPELL:
+        if card.spell_type in (SpellType.NORMAL, SpellType.QUICKPLAY, SpellType.RITUAL):
+            return FrequencyRestriction.ONE_TIME_USE
+    elif card.card_type == CardType.TRAP:
+        if card.trap_type == TrapType.NORMAL:
+            return FrequencyRestriction.ONE_TIME_USE
     return FrequencyRestriction.NO_RESTRICTION
 
 
