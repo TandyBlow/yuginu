@@ -165,6 +165,12 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     if card.is_spirit or card.inferred_spirit:
         base -= 0.5
     
+    # P26-I3: FLIP怪兽 ISD ×0.75 修正
+    # FLIP怪兽需要出场后存在至少1回合才能被翻开（除非被对手攻击翻开或效果翻开）
+    # 效果价值释放需对方配合→ISD打75折
+    if card.is_flip:
+        base *= 0.75
+    
     # D中祭品供给修正
     tribute_support = sum(
         1 for other in deck

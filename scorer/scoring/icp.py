@@ -448,6 +448,15 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     ):
         mult = min(mult, 1.0)
 
+    # P26-I2: FLIP 怪兽 frequency_multiplier 自动修正 ×1.5
+    # FLIP怪兽效果可通过重新盖放→翻开多次重复使用被翻开的场合效果
+    # 频率上限比普通怪兽高50%（×1.5 vs ×1.0），但不高于硬性频率限制
+    if card.is_flip and effect.trigger_condition in (
+        TriggerCondition.ON_FLIP,
+        TriggerCondition.ON_FLIP_SUMMON,
+    ):
+        mult = min(mult, 1.5)
+
     return mult
 
 

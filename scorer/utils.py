@@ -31,6 +31,35 @@ def lookup_norm(table: list[tuple], val: int | None) -> float:
     return 0.0
 
 
+def resolve_mid_dot(text: str) -> str:
+    """P23-P2: 统一 '·' 消歧函数——将卡名/效果间的中点统一处理
+    
+    '·' 在中文/日文YGO文本中有多重含义，需根据上下文消歧：
+    - 手卡·墓地 → 分离两项（AND）
+    - 魔法·陷阱 → 并列
+    - 攻击力·守备力 → 复合属性
+    - 卡名中的· → 专有部分，不应拆分
+    
+    返回: 根据上下文替换后的文本
+    """
+    # 卡名中的·不处理（已被「」保护）
+    # 在其他位置，统一替换为统一分隔符
+    import re
+    # 先从「」提取卡名，保护卡名中的·
+    named_parts = re.findall(r'\u300c[^\u300d]+\u300d', text)
+    placeholders = {}
+    for i, part in enumerate(named_parts):
+        ph = f'__NAMED_{i}__'
+        placeholders[ph] = part
+        text = text.replace(part, ph)
+    # 在非卡名部分替换·为统一分隔符
+    text = text.replace('·', ' / ')
+    # 恢复卡名
+    for ph, part in placeholders.items():
+        text = text.replace(ph, part)
+    return text
+
+
 def resolve_unknown_atk(atk: int | None, effect_text: str) -> int:
     """处理 ATK='?' 的卡片，尝试从效果文本推断"""
     if atk is not None:
