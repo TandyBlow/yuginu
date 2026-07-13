@@ -3,7 +3,8 @@
 sync_check.py — 文档←代码单向同步管线（P52-ARCH-5）
 
 自动比对框架文档中的枚举表与代码中Enum的差异，输出缺失/冗余报告。
-文档中的枚举表为Single Source of Truth，代码Enum通过此工具自动验证一致性。
+文档枚举表的第一列（枚举值）作为code_gen_ident与代码Enum成员名进行比对。
+支持文档中三级(###)和四级(####)标题的自动定位。
 """
 
 import re
@@ -14,39 +15,39 @@ from collections import defaultdict
 # ===== 节名与文档标题映射 =====
 
 # sync_check.py用简短的§标记名指代文档中实际的markdown标题
+# 每个section_key对应文档中的标题正则列表，按优先级匹配
 SECTION_MAP = {
-    # §标记名 → 文档标题正则（按优先级匹配）
+    # §2.4触发条件分布在多个小节中，通过搜索枚举值表格定位
     "§2.4 触发条件枚举": [
-        r'###\s+2\.4\.0\.3',           # ON_DESTROYED owner细分
-        r'###\s+2\.4\.1',               # CompoundTrigger  
-        r'###\s+2\.4\.3',               # AlternativeTrigger
-        r'###\s+2\.4\.2',               # TriggerConstraint
-        # 通用回退：找"枚举值 | 中文文本模式"表格
-        r'\|\s*枚举值\s*\|\s*中文文本模式\s*\|',
+        r'#{2,4}\s+2\.4\.0\.3',        # ON_DESTROYED / ON_SENT_TO_GY / ON_BANISHED owner 细分
+        r'#{2,4}\s+2\.4\.1(?!\.)',     # 复合触发条件（CompoundTrigger）
+        r'#{2,4}\s+2\.4\.3',            # 双事件OR触发
+        r'#{2,4}\s+2\.4\.2',            # 触发条件的附加约束
+        # 回退：直接在文档中搜索TriggerCondition相关表格
     ],
     "§2.5 频率限制枚举": [
-        r'###\s+2\.5\s+频率限制类型枚举',
+        r'#{2,4}\s+2\.5\s+频率限制类型枚举',
     ],
     "§3.2.1 原子类型枚举": [
-        r'###\s+3\.2\.1',
-        r'###\s+3\.2\.1\s+原子类型枚举',
+        r'#{2,4}\s+3\.2\.1\s+正收益原子',
+        r'#{2,4}\s+3\.2\.1(?!\.)',
+        r'#{2,3}\s+3\.2\s+原子类型枚举',
     ],
     "§3.2.2 cost类型枚举": [
-        r'###\s+3\.2\.2',
-        r'###\s+3\.2\.2\s+cost类型枚举',
+        r'#{2,4}\s+3\.2\.2\s+负收益原子',
+        r'#{2,4}\s+3\.2\.2(?!\.)',
     ],
     "§3.1 scope条件枚举": [
-        r'###\s+3\.1\s+ScopeCondition',
-        r'###\s+3\.1\.1',
-        r'###\s+3\.1',
-        r'scope条件',
-        r'ScopeCondition',
+        r'#{2,4}\s+3\.1\.1\s+[Ss]cope',
+        r'#{2,4}\s+3\.1\s+[Ss]cope[Cc]ondition',
+        r'#{2,4}\s+3\.1\s+原子效果提取',
+        r'\|\s*scope_type\s*\|',
     ],
     "§5.5 角色类型枚举": [
-        r'###\s+5\.5\s+角色类型枚举',
-        r'###\s+5\.5\s+卡片角色',
-        r'###\s+5\.5',
-        r'角色类型',
+        r'#{2,4}\s+5\.5\s+战术角色匹配',
+        r'#{2,4}\s+5\.5\s+角色类型枚举',
+        r'#{2,4}\s+5\.5\s+卡片角色',
+        r'#{2,4}\s+5\.5(?!\.)',
     ],
 }
 
@@ -55,7 +56,7 @@ def _find_section_start(content: str, section_key: str) -> int:
     """在文档中找到对应节名的起始位置
     
     使用SECTION_MAP中的正则模式按优先级匹配，
-    找到后返回表格区域起始位置（标题后的第一个"|"字符偏移）
+    找到后返回表格区域起始位置（标题后的第一个表格分隔行"|---"的偏移）
     """
     if section_key not in SECTION_MAP:
         # 回退：直接搜索原始节名
@@ -66,10 +67,15 @@ def _find_section_start(content: str, section_key: str) -> int:
     for pattern in SECTION_MAP[section_key]:
         m = re.search(pattern, content)
         if m:
-            # 从匹配点向后找到第一个表格行"| 枚举值 |"或"| 值 |"或"| code_gen_ident |"
-            after = content[m.end():m.end() + 8000]
-            # 找枚举表的实际起始（第一个非标题的表格行）
-            table_start = re.search(r'\|\s*([A-Za-z_\u4e00-\u9fff][^|]*?)\s*\|', after)
+            # 从匹配点向后找到第一个表格分隔行 "|---" 或第一个表格数据行
+            after = content[m.end():m.end() + 15000]
+            # 找到表格区域的起始："|---...---|" 或直接找第一个 "| 枚举值 |" 行
+            table_sep = re.search(r'\|[\s\-]+\|', after)
+            if table_sep:
+                # 表格分隔行之后就是表格数据
+                return m.end() + table_sep.end()
+            # 回退：找第一个看起来像枚举表行的内容
+            table_start = re.search(r'\|\s*([A-Z][A-Z0-9_]+)\s*\|', after)
             if table_start:
                 return m.end() + table_start.start()
             return m.end()
@@ -96,28 +102,32 @@ def extract_enum_from_doc(doc_path: str, section: str) -> list[tuple[str, str]]:
     section_content = content[start:start + 8000]  # 取足够大的范围
     
     entries = []
-    # 匹配表格行: | CODE_IDENT | description | ...
-    # 支持两种格式：
-    # 格式A（有code_gen_ident列）：| ENUM_VALUE | 中文文本模式 | 说明 |
-    # 格式B（无code_gen_ident列）：直接将第一列作为code_gen_ident
-    table_pattern = r'\|\s*([A-Za-z_][A-Za-z0-9_]*)\s*\|\s*([^|\n]+?)\s*\|'
-    # 需要跳过的表头关键词
+    # 匹配表格行: | ENUM_VALUE | 描述 | ...
+    # 文档中第一列（枚举值）即为code_gen_ident，直接与代码Enum成员比对
+    # 仅匹配以大写字母+下划线+数字组成的全大写标识符开头的表格行
+    table_pattern = r'\|\s*([A-Z][A-Z0-9_]{2,})\s*\|\s*([^|\n]*?)\s*\|'
+    # 需要跳过的表头关键词和假阳性
     SKIP_HEADERS = {
         '枚举值', '值', 'code_gen_ident', 'Value',
-        '------', '-----', '----',
         '语义类别', '模板ID', '标准措辞模板',
         '现行OCG术语', '来源', '方法', '说明',
-        '枚举值', '中文文本模式',
-        # 假阳性：表列名被误提取为枚举值
+        '中文文本模式',
+        # 假阳性：非枚举值的全大写词（表列名、标题缩写等）
+        'ATK', 'DEF', 'ICP', 'SYN', 'EFF', 'ACC', 'VUL',
+        'ISD', 'MAT', 'OBB', 'ICP_TOTAL',
+        'ON', 'OR', 'AND', 'NOT', 'IF',
+        'COST', 'LOCK', 'AUTO',
         'timing_window_multiplier', 'marginal_factor',
         'frequency_multiplier', 'quality_multiplier',
         'base_value', 'quantity', 'scope_type',
     }
+    seen = set()
     for m in re.finditer(table_pattern, section_content):
         ident = m.group(1).strip()
         desc = m.group(2).strip()
-        # 跳过表格标题行和无关行
-        if ident and ident not in SKIP_HEADERS:
+        # 跳过表格标题行和无关行；去重
+        if ident and ident not in SKIP_HEADERS and ident not in seen:
+            seen.add(ident)
             entries.append((ident, desc))
     
     return entries
