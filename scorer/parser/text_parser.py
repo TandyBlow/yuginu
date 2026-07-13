@@ -309,7 +309,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     parse_effect_parts(eff, text)
 
     # P47: AlternativeTrigger 优先级高于 ON_FLIP 和 ON_* (§2.4.3)
-    alt = build_alternative_trigger(text)
+    alt = build_alternative_trigger(text, card)
     if alt:
         eff.alternative_trigger = alt
         eff.trigger_condition = T.ON_ANY  # AlternativeTrigger 覆盖具体触发条件
@@ -347,7 +347,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     if eff.trigger_condition == T.USE_RESTRICTION:
         eff.restriction_duration = restriction_duration(text)
     eff.compound_trigger = build_compound_trigger(text, eff)
-    eff.alternative_trigger = build_alternative_trigger(text)
+    eff.alternative_trigger = build_alternative_trigger(text, card)
     eff.atoms = extract_atoms(text, card)
     # P45-GAP-BULLET: Effect级targets_how下推到每个原子——子项级别取对象附着
     from model.card import TargetType

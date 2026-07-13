@@ -724,9 +724,14 @@ class ConditionalEffectGrant:
 
 
 @dataclass
+@dataclass
 class SummonMaterialCondition:
     """召唤素材条件限制"""
-    material_filter_type: str = ""  # ALL_RITUAL_MONSTERS / ALL_ARCHETYPE etc.
+    # ALL_RITUAL_MONSTERS（全部素材必须是仪式怪兽）
+    # ALL_NORMAL_MONSTERS（全部素材必须是通常怪兽）
+    # ALL_EFFECT_MONSTERS（全部素材必须是效果怪兽）
+    # ALL_ARCHETYPE（全部素材必须是字段怪兽）
+    material_filter_type: str = ""
     filter_value: str = ""
 
 

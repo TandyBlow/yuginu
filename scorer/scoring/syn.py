@@ -281,29 +281,35 @@ def _calc_ti(card, deck):
     score = 0.0
     from registry.atom_catalog import EVENT_TO_ATOMS
     for eff in card.effects:
-        tc_name = eff.trigger_condition.name if hasattr(eff.trigger_condition, 'name') else ""
-        if tc_name in {"IGNITION", "IGNITION_FROM_HAND", "IGNITION_FROM_PENDULUM_ZONE",
-                       "PASSIVE", "PASSIVE_SUBSTITUTE", "PENDULUM_SCALE_PASSIVE",
-                       "UNKNOWN", "SUMMON_RULE", "ON_SUMMON", "ON_NORMAL_SUMMON", "ON_ANY",
-                       "ON_ACTIVATION_CONDITIONAL", "ON_END_PHASE", "ON_STANDBY_PHASE",
-                       "ON_MAIN_PHASE", "ON_BATTLE_PHASE", "CONDITIONAL_IGNITION_FROM_HAND",
-                       "CONDITIONAL_IGNITION_FROM_GY", "CONDITIONAL_IGNITION_FROM_HAND_GY",
-                       "CONDITIONAL_IGNITION_FROM_BANISH",
-                       "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE"}:
-            continue
-        expected_atoms = EVENT_TO_ATOMS.get(tc_name, [])
-        for other in deck:
-            if other.name == card.name: continue
-            for o_eff in other.effects:
-                for atom in o_eff.atoms:
-                    if (atom.type or "") in expected_atoms:
-                        if _card_in_atom_scope(card, atom):
-                            spec = _get_atom_scope_specificity(atom)
-                            score += 0.4 * spec
-                            if card.archetypes & other.archetypes: score += 0.2
-                            if _get_atom_scope_specificity(atom) < 0.3:
-                                score = min(score, score - 0.35 + min(0.35, 0.35 * 3))
-                            break
+        # §2.4.3: AlternativeTrigger各子选项分别作为独立事件入口
+        if eff.alternative_trigger:
+            tc_names = [opt.trigger_condition for opt in eff.alternative_trigger.triggers]
+        else:
+            tc_name = eff.trigger_condition.name if hasattr(eff.trigger_condition, 'name') else ""
+            tc_names = [tc_name]
+        for tc_name in tc_names:
+            if tc_name in {"IGNITION", "IGNITION_FROM_HAND", "IGNITION_FROM_PENDULUM_ZONE",
+                           "PASSIVE", "PASSIVE_SUBSTITUTE", "PENDULUM_SCALE_PASSIVE",
+                           "UNKNOWN", "SUMMON_RULE", "ON_SUMMON", "ON_NORMAL_SUMMON", "ON_ANY",
+                           "ON_ACTIVATION_CONDITIONAL", "ON_END_PHASE", "ON_STANDBY_PHASE",
+                           "ON_MAIN_PHASE", "ON_BATTLE_PHASE", "CONDITIONAL_IGNITION_FROM_HAND",
+                           "CONDITIONAL_IGNITION_FROM_GY", "CONDITIONAL_IGNITION_FROM_HAND_GY",
+                           "CONDITIONAL_IGNITION_FROM_BANISH",
+                           "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE"}:
+                continue
+            expected_atoms = EVENT_TO_ATOMS.get(tc_name, [])
+            for other in deck:
+                if other.name == card.name: continue
+                for o_eff in other.effects:
+                    for atom in o_eff.atoms:
+                        if (atom.type or "") in expected_atoms:
+                            if _card_in_atom_scope(card, atom):
+                                spec = _get_atom_scope_specificity(atom)
+                                score += 0.4 * spec
+                                if card.archetypes & other.archetypes: score += 0.2
+                                if _get_atom_scope_specificity(atom) < 0.3:
+                                    score = min(score, score - 0.35 + min(0.35, 0.35 * 3))
+                                break
     generic_matches = sum(1 for other in deck if other.name != card.name
                          for o_eff in other.effects for atom in o_eff.atoms
                          if _get_atom_scope_specificity(atom) < 0.3)
@@ -320,15 +326,20 @@ def _calc_to(card, deck):
             for other in deck:
                 if other.name == card.name: continue
                 for o_eff in other.effects:
-                    tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
-                    if _atom_produces_event(at, tc_name):
-                        if _card_in_atom_scope(other, atom):
-                            spec = _get_atom_scope_specificity(atom)
-                            score += 0.3 * spec
-                            if card.archetypes & other.archetypes: score += 0.2
-                            if _get_atom_scope_specificity(atom) < 0.3:
-                                score = min(score, score - 0.35 + min(0.35, 0.35 * 3))
-                            break
+                    # §2.4.3: AlternativeTrigger各子选项分别作为独立事件入口
+                    if o_eff.alternative_trigger:
+                        tc_names = [opt.trigger_condition for opt in o_eff.alternative_trigger.triggers]
+                    else:
+                        tc_names = [o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""]
+                    for tc_name in tc_names:
+                        if _atom_produces_event(at, tc_name):
+                            if _card_in_atom_scope(other, atom):
+                                spec = _get_atom_scope_specificity(atom)
+                                score += 0.3 * spec
+                                if card.archetypes & other.archetypes: score += 0.2
+                                if _get_atom_scope_specificity(atom) < 0.3:
+                                    score = min(score, score - 0.35 + min(0.35, 0.35 * 3))
+                                break
     for eff in card.effects:
         if eff.trigger_condition == TriggerCondition.PASSIVE:
             for atom in eff.atoms:

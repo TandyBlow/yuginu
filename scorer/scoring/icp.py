@@ -168,9 +168,15 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
     total = 0.0
     freq_mult = _aggregate_frequency(effect, card)
     timing_mult = _get_timing_window(effect, card)
-    speed_mult = SPELL_SPEED.get(effect.spell_speed, 1.0)
+    # §2.4.3: AlternativeTrigger的spell_speed = max(各子选项spell_speed)
+    if effect.alternative_trigger and effect.alternative_trigger.triggers:
+        alt_ss = max(opt.spell_speed for opt in effect.alternative_trigger.triggers)
+        effective_spell_speed = max(effect.spell_speed, alt_ss)
+    else:
+        effective_spell_speed = effect.spell_speed
+    speed_mult = SPELL_SPEED.get(effective_spell_speed, 1.0)
     # P45-GAP-SURPRISE: 对方回合惊喜/干扰溢价
-    if effect.spell_speed >= 2 and card.card_type == CardType.MONSTER:
+    if effective_spell_speed >= 2 and card.card_type == CardType.MONSTER:
         speed_mult *= 1.12  # 怪兽Quick Effect额外溢价
 
     tword_key = "IF"
