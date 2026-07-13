@@ -178,17 +178,18 @@ def _rule_flip(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
 @register_rule("复合触发(阶段)", 5)
 def _rule_compound_phase(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     # §2.4.1: 被动事件→阶段复合触发（"被送去墓地的回合的结束阶段才能发动"）
-    if re.search(r'(?:被[^的]+)的回合的(?:结束阶段|准备阶段)才能发动', text):
+    # 匹配所有4个阶段：结束阶段、准备阶段、战斗阶段、主要阶段
+    if re.search(r'(?:被[^的]+)的回合的(?:结束阶段|准备阶段|战斗阶段|主要阶段)才能发动', text):
         return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
     # P17修复: 非被动召唤事件→阶段复合触发
     # 如"同调召唤的回合的结束阶段才能发动"、"特殊召唤的回合的结束阶段才能发动"
-    if re.search(r'(?:同调召唤|融合召唤|超量召唤|链接召唤|连接召唤|仪式召唤|特殊召唤)的回合的(?:结束阶段|准备阶段)才能发动', text):
+    if re.search(r'(?:同调召唤|融合召唤|超量召唤|链接召唤|连接召唤|仪式召唤|特殊召唤)的回合的(?:结束阶段|准备阶段|战斗阶段|主要阶段)才能发动', text):
         return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
     # P42-1: 自身事件→阶段复合触发（Spirit回手等，可能无"才能发动"但含"发动"）
-    if re.search(r'(?:这张卡|此卡)(?:召唤·反转|召唤·特殊召唤|召唤·反转召唤·特殊召唤|召唤)的回合的(?:结束阶段|准备阶段)', text):
+    if re.search(r'(?:这张卡|此卡)(?:召唤·反转|召唤·特殊召唤|召唤·反转召唤·特殊召唤|召唤)的回合的(?:结束阶段|准备阶段|战斗阶段|主要阶段)', text):
         return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
-    # 下个准备阶段模式
-    if re.search(r'(?:被[^的]+)的下(?:个|一)(?:准备阶段|结束阶段)才能发动', text):
+    # 下个准备阶段/结束阶段/战斗阶段/主要阶段模式
+    if re.search(r'(?:被[^的]+)的下(?:个|一)(?:准备阶段|结束阶段|战斗阶段|主要阶段)才能发动', text):
         return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
     return None
 
