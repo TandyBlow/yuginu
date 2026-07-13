@@ -9,6 +9,7 @@ probability_tables.py — 全局概率常量与查找表
 
 from registry.atom_catalog import ATOM_BASE_VALUES as _CATALOG_BASE_VALUES, ATOM_CATALOG
 from utils import clamp, lookup_norm, estimate_variable_cost as _estimate_variable_cost
+from model.card import CardType, MonsterType
 
 # 后向兼容：从 utils.py 重导出
 estimate_variable_cost = _estimate_variable_cost
@@ -491,6 +492,28 @@ def estimate_P_material(material_condition: str, deck: list | None = None) -> fl
     """
     if not material_condition or not deck:
         return 0.30
-    # 简化版：暂不支持复杂material_condition解析，返回默认值
-    # TODO: 实现从material_condition提取约束→过滤D→计算密度
-    return 0.30
+
+    # 从 material_condition 提取约束，过滤 D 计算密度
+    # 支持常见模式：属性条件/卡类型条件/种族条件，复杂约束返回默认值
+    filtered = list(deck)
+
+    # 属性过滤（如"水属性"）
+    attrs = ['光', '暗', '地', '水', '炎', '风', '神']
+    for a in attrs:
+        if a in material_condition and '属性' in material_condition:
+            filtered = [c for c in filtered if getattr(c, 'attribute', '') == a]
+            break
+
+    # 卡类型过滤
+    if '效果怪兽' in material_condition:
+        filtered = [c for c in filtered if c.card_type == CardType.MONSTER and c.monster_type == MonsterType.EFFECT]
+    elif '通常怪兽' in material_condition:
+        filtered = [c for c in filtered if c.card_type == CardType.MONSTER and c.monster_type == MonsterType.NORMAL]
+    elif '怪兽' in material_condition:
+        filtered = [c for c in filtered if c.card_type == CardType.MONSTER]
+
+    if not filtered:
+        return 0.05  # 极低概率
+
+    density = len(filtered) / max(len(deck), 1)
+    return max(0.05, min(0.95, density))

@@ -463,25 +463,29 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
     # §2.6 规则7/P20修复·新增: 检测●阈值分支——"●N张以上：效果"
     # 解析为 ConditionalAtomGroup 列表，存入单个 Effect.conditional_groups
 
-    bullets = re.findall(r'●(\d+)张以上[：:](.+?)(?=●|$)', text, re.DOTALL)
+    # 匹配 ●N张以上（或 ●N张）的阈值分支模式
+    bullets = re.findall(r'●(\d+)张(?:以上)?[：:](.+?)(?=●|$)', text, re.DOTALL)
 
     if bullets:
 
         from model.card import ConditionalAtomGroup
         from parser.atom_extractor import extract_atoms
 
+        # 前段文本：第一个●之前的内容（含"那之后"之前的部分）
+        preceding_text = text.split('●')[0] if '●' in text else text
+
         groups = []
         for threshold_str, bt in bullets:
             threshold = int(threshold_str)
             atoms = extract_atoms(bt.strip(), card)
             has_optional = '可以' in bt
-            # 阈值来源推断
+            # 阈值来源推断：检查前段文本（"那之后"之前），而非子弹文本
             threshold_source = 'PRECEDING_COUNT'
-            if '破坏' in bt:
+            if '破坏' in preceding_text:
                 threshold_source = 'PRECEDING_DESTROY_COUNT'
-            elif '特殊召唤' in bt:
+            elif '特殊召唤' in preceding_text:
                 threshold_source = 'PRECEDING_SPECIAL_SUMMON_COUNT'
-            elif '送去墓地' in bt:
+            elif '送去墓地' in preceding_text:
                 threshold_source = 'PRECEDING_SENT_TO_GY_COUNT'
             groups.append(ConditionalAtomGroup(
                 threshold=threshold,
