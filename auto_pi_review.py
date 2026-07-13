@@ -52,8 +52,11 @@ def load_state() -> dict:
 
 
 def save_state(state: dict):
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
+    """Atomic save to prevent corruption on Ctrl+C."""
+    tmp = STATE_FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, STATE_FILE)  # atomic on Windows/Linux
 
 
 def check_git_clean() -> bool:
