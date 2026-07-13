@@ -1,6 +1,27 @@
 # 游戏王卡片量化评分框架（完整可编程版）
 
-> **最新更新 (P48)**：以薰风松鼠全维度覆盖分析驱动的系统性架构修复——
+> **最新更新 (P49)**：以淘气仙星·科尔奇卡全维度覆盖分析驱动的全面架构修复——
+> 
+> **🔴 架构级修复 (4项)**：
+> ①效果发动源位置(activation_source)建模（§2.3·P49-FIX-1·~250+卡）——Effect新增activation_source字段（HAND/FIELD/GY/BANISH/EXTRA_DECK/PENDULUM_ZONE），从条件子句自动提取"这张卡在墓地存在的状态"→GY、"这张卡在除外状态"→BANISH等位置声明，影响VUL(墓地脆弱性替代场上脆弱性)、ISD(需先送墓路径)、DB(墓地反制窗口)
+> ②非自身主语战斗破坏触发条件扩展（§2.4·P49-FIX-2·~150+卡）——新增ON_BATTLE_DESTROYED_MONSTER_ALL（"怪兽的战斗让怪兽被破坏时"/"怪兽战斗破坏怪兽时"）和ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER（"自己的「XX」怪兽的战斗让怪兽被破坏时"）两种非自身主语触发枚举，覆盖第12期OCG使役式措辞和字段约束scope变体
+> ③ACC两段式出场路径建模（§4.1·P49-FIX-3·~80+卡）——activation_source∈{GY,BANISH}的卡需ISD_two_stage = ISD_stage1(上场) × gy_path_reachability(送墓路径可达性)，反映"上场→进墓→触发"的双阶段可达性要求
+> ④召唤频率限制与效果频率限制分离（§2.5·P49-FIX-4·~40+卡）——Card新增summon_frequency_restriction字段，独立建模"1回合只能有1次特殊召唤"等召唤层面频率限制，与Effect.frequency_restriction分立；ISD计算中第二张同名卡的出场概率受此约束
+> 
+> **🟡 建模级修复 (4项)**：
+> ⑤"那个效果"频率声明变体识别（§2.0/§2.5·P49-FIX-5·~25+卡）——新增FREQ_PER_EFFECT_THAT模板匹配"那个效果1回合只能使用1次"，等价于HARD_OPT_PER_EFFECT_SINGLE，指向单个编号效果的频率限制
+> ⑥COST_BANISH_SELF按来源位置区分（§3.2.2·P49-FIX-6·~120+卡）——COST_BANISH_SELF_FROM_FIELD(-3.0) vs COST_BANISH_SELF_FROM_GY(-1.5)，反映从场上除外（活跃资源损失）vs从墓地除外（死资源，机会成本更低）的本质差异；新增"位置转移价值"建模——若GY→除外区可直接触发ON_BANISHED或配合除外区回收卡→额外修正+0.3~0.5
+> ⑦designed_floater判定条件扩展（§6.3·P49-FIX-7·~40+卡）——原仅覆盖"自身被破坏→触发"模式，新增"低ATK→快速进墓→在墓地监视他人事件触发"模式（GY-watcher），判定条件从trigger∈被破坏类扩展至含SELF_IN_GY+非自身主语触发+低ATK<1500+正面产出
+> ⑧LP_DAMAGE→ON_EFFECT_DAMAGE的TI映射补充（§5.2·P49-FIX-8·~60+卡）——atom_matches_trigger表新增LP_DAMAGE→ON_EFFECT_DAMAGE行，使烧血效果可触发D中监听"效果伤害"的卡
+> 
+> **🟢 精细化修复 (3项)**：
+> ⑨BATTLE_REFERENCE scope识别明确化（§3.1·P49-FIX-9·~35+卡）——"以那1只破坏的怪兽为对象"等战斗上下文指代明确映射为BATTLE_REFERENCE ScopeCondition（quality=0.95），不尝试匹配CARD_TYPE/RACE等常规scope
+> ⑩触发源字段scope约束quality_multiplier建模（§2.4.2·P49-FIX-10·~50+卡）——"自己的「淘气仙星」怪兽"在触发源约束中解析为ARCHETYPE scope（×0.65），区别于效果目标scope
+> ⑪"怪兽的战斗让怪兽被破坏"OCG第12期标准措辞正则补充（§2.4·P49-FIX-11·~50+卡）——在ON_BATTLE_DESTROYED_MONSTER_ALL正则中同时覆盖直陈式"战斗破坏"和使役式"的战斗让...被破坏"两种句式
+> 
+> 新增导航锚点：§2.3 activation_source（P49-FIX-1）、§2.4 ON_BATTLE_DESTROYED_MONSTER_ALL/ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER（P49-FIX-2/11）、§2.5 FREQ_PER_EFFECT_THAT/SUMMON_FREQ（P49-FIX-4/5）、§3.2.2 COST_BANISH_SELF_FROM_FIELD/FROM_GY（P49-FIX-6）、§4.1 ISD_two_stage（P49-FIX-3）、§5.2 LP_DAMAGE→ON_EFFECT_DAMAGE（P49-FIX-8）、§6.3 GY-watcher designed_floater（P49-FIX-7）、§3.1 BATTLE_REFERENCE（P49-FIX-9）、§2.4.2 trigger_source_archetype_scope（P49-FIX-10）
+>
+> **上版更新 (P48)**：以薰风松鼠全维度覆盖分析驱动的系统性架构修复——
 > 
 > **🔴 架构级修复 (3项)**：
 > ①被效果破坏触发条件正则句法泛化（§2.4·P48-FIX-1·~100+卡）——`被(?:对方)?的?效果破坏`→`被.{0,8}的?效果破坏`，覆盖"被卡的效果破坏"/"被怪兽的效果破坏"/"被魔法卡的效果破坏"等全部施动者名词变体
@@ -302,7 +323,11 @@ S = w₁ × D₁ + w₂ × D₂ + w₃ × D₃ + w₄ × D₄ + w₅ × D₅
 | 频率-魔陷自指 | FREQ_LAUNCH_002 | `这个卡名的卡在1回合只能发动1张` | `这张卡名的卡1回合只能发动1张` | → `HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF` | 高 |
 | 频率-怪兽效果 | FREQ_CARDNAME_001 | `这个卡名的效果1回合只能使用1次` | — | → `HARD_OPT_CARDNAME` | 高 |
 | 频率-各效果独立 | FREQ_PER_EFFECT_001 | `这个卡名的{①②③}效果1回合各能使用1次` | `1回合可以各使用1次` | → `HARD_OPT_PER_EFFECT` | 高 |
+| **频率-"那个效果"** | **FREQ_PER_EFFECT_THAT_001** | **`那个效果1回合只能使用1次`** | **`那些效果各自1回合1次`** | **→ `HARD_OPT_PER_EFFECT_SINGLE`·P49-FIX-5** | **高** |
 | 频率-多选一 | FREQ_CHOOSE_001 | `1回合1次，从以下效果{选择|选}{N}个{发动|适用}` | 无"1回合1次"时文本兜底 | → `CHOOSE_ONE_PER_TURN` | 高 |
+| 频率-召唤限制 | **FREQ_SUMMON_001** | **`「{NAME}」1回合只能有1次特殊召唤`** | **`自己对「{NAME}」1回合只能有1次特殊召唤`** | **→ `SUMMON_FREQ_HARD_OPT_PER_TURN`·P49-FIX-4** | **高** |
+| 触发-非自身战破 | **TRIG_BATTLE_DESTROYED_OTHER_001** | **`{scope}怪兽的战斗让怪兽被破坏时/场合`** | **`{scope}怪兽战斗破坏怪兽时/场合`** | **→ `ON_BATTLE_DESTROYED_MONSTER_ALL`·P49-FIX-2** | **高** |
+| 触发-字段战破 | **TRIG_BATTLE_DESTROYED_ARCH_001** | **`自己的「{ARCHETYPE}」怪兽的战斗让怪兽被破坏时/场合`** | **`自己的「{ARCHETYPE}」怪兽战斗破坏怪兽时/场合`** | **→ `ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER`·P49-FIX-2** | **高** |
 | CHOOSE_ONE声明 | CHOOSE_001 | `从以下效果{选择|选}{N}个{发动|适用}` | — | → CHOOSE_ONE关系标记 | 高 |
 | CHOOSE_ONE升级 | CHOOSE_UPGRADE_001 | `{cost描述}来发动的场合，可以选{两方|N方}适用` | — | → `ConditionalChoiceUpgrade` | 中 |
 | 可选替代费用 | OPT_COST_001 | `这张卡也能{把自己...}{解放|送去墓地|除外}来发动` | `也能通过...来发动` | → `OptionalAlternativeActivationCost` | 中 |
@@ -318,6 +343,8 @@ S = w₁ × D₁ + w₂ × D₂ + w₃ × D₃ + w₄ × D₄ + w₅ × D₅
 2. **变体添加流程**：发现新文本变体 → 在模板表中添加一行 → 正则自动生成
 3. **单卡例外**：极少数不遵循任何模板的卡使用手工覆写文件
 4. **模板生成函数**：`generate_regex(template_id)` 从模板ID自动生成正则，替换 {NAME}/{N}/{选择|选} 等占位符
+5. **P49-FIX-5·FREQ_PER_EFFECT_THAT**："那个效果"指向单效果频率限制——当文本如"那个效果1回合只能使用1次"时（常见于单编号效果卡），此模板匹配后→HARD_OPT_PER_EFFECT_SINGLE（仅约束当前编号效果）。与FREQ_PER_EFFECT_001（各效果独立1次）的区别：前者仅单个效果受限制，后者所有编号效果均受限制；与HARD_OPT_CARDNAME（全卡hard OPT）的区别：前者按效果编号约束，后者按卡名约束
+6. **P49-FIX-4·FREQ_SUMMON_001**：召唤频率限制独立于效果频率——"1回合只能有1次特殊召唤"是卡片的出场层面约束（影响ISD中第二张同名卡能否出场），而非效果发动层面约束（不影响已出场卡的效果使用次数）。两套频率体系分离存储
 
 ---
 
@@ -381,6 +408,20 @@ Card {
         # SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY_SUMMONED
     cannot_be_special_summoned: bool  # P42新增：是否含有"这张卡不能特殊召唤"限制声明（从效果文本前导剥离提取，见§2.6规则2扩展）
     cannot_be_normal_summoned: bool   # 是否含有"这张卡不能通常召唤"限制声明（从效果文本前导剥离提取）
+    # === P49-FIX-4·召唤频率限制与效果频率限制分离 ===
+    summon_frequency_restriction: Enum | None  # 召唤层面的频率限制（独立于Effect.frequency_restriction）
+        # 枚举值：
+        #   SUMMON_FREQ_NONE（默认，无召唤频率限制）
+        #   SUMMON_FREQ_HARD_OPT_PER_TURN（"1回合只能有1次特殊召唤"→同名卡每回合最多出场1次）
+        #   SUMMON_FREQ_HARD_OPT_DUEL（"决斗中只能有1次特殊召唤"→同名卡整场决斗最多出场1次）
+        # 提取正则：
+        #   自己对「XX」1回合只能有1次特殊召唤 → SUMMON_FREQ_HARD_OPT_PER_TURN
+        #   「XX」1回合只能有1次特殊召唤 → SUMMON_FREQ_HARD_OPT_PER_TURN
+        # 影响维度：ISD（§4.1）——第二张同名卡出场概率受此约束（ISD_two_stage若已有同名在场上→第二张出场ISD×0）
+        # 与Effect.frequency_restriction的区别：
+        #   - summon_frequency_restriction限制的是"这张卡作为实体被召唤到场上"的频次
+        #   - frequency_restriction限制的是"这张卡的效果被发动/适用"的频次
+        #   - 两者独立存储，不互相替代。科尔奇卡同时有两者：召唤限制（SUMMON_FREQ_HARD_OPT_PER_TURN）+效果频率（HARD_OPT_PER_EFFECT_SINGLE）
     # === P45新增·特殊怪兽类型状态追踪 ===
     is_gemini: bool                   # 是否二重怪兽（type bitmask 0x80）
     gemini_state: Enum | None         # 二重怪兽当前状态：NORMAL_STATE（视为通常怪兽）/ EFFECT_STATE（再度召唤后获得效果）
@@ -440,6 +481,24 @@ Effect {
     targets_how: Enum            # OBJECT / NON_OBJECT / NOT_APPLICABLE
     frequency_restriction: Enum  # 频率限制（见 §2.5）
     is_one_time_use: bool        # 天然一次性（魔陷自动判定）
+    # === P49-FIX-1·activation_source：效果发动源位置 ===
+    activation_source: Enum | None  # 效果从哪个区域发动/触发（HAND / FIELD / GY / BANISH / EXTRA_DECK / PENDULUM_ZONE）
+        # 提取规则（按优先级）：
+        # 1. 条件子句含"这张卡在墓地存在的状态" → activation_source=GY
+        # 2. 条件子句含"这张卡在除外状态" → activation_source=BANISH
+        # 3. 条件子句含"这张卡在手卡存在" → activation_source=HAND
+        # 4. 条件子句含"这张卡在怪兽区域存在" → activation_source=FIELD
+        # 5. trigger_condition ∈ {CONDITIONAL_IGNITION_FROM_GY} → activation_source=GY
+        # 6. trigger_condition ∈ {CONDITIONAL_IGNITION_FROM_BANISH} → activation_source=BANISH
+        # 7. trigger_condition ∈ {CONDITIONAL_IGNITION_FROM_HAND, IGNITION_FROM_HAND} → activation_source=HAND
+        # 8. trigger_condition ∈ {IGNITION_FROM_PENDULUM_ZONE, CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE} → activation_source=PENDULUM_ZONE
+        # 9. trigger_condition ∈ {ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON, ON_XYZ_SUMMON, ON_LINK_SUMMON}且effect含自身约束 → activation_source=EXTRA_DECK（从额外卡组出场后立即在场上触发，但源出自额外卡组）
+        # 10. 默认回退 → activation_source=FIELD（大多数怪兽效果在场上发动）
+        # 影响维度：
+        #   - VUL（§6.3）：GY/BANISH→VUL移至墓地/除外区脆弱性子系统，场上脆弱性不适用
+        #   - ISD（§4.1）：GY/BANISH→需两段式出场路径（上场→送墓/除外），见P49-FIX-3
+        #   - DB（§6.1）：GY/BANISH→对手干扰窗口从"召唤时反制"变为"墓地/除外区反制"
+        #   - COST价值（§3.2.2）：COST_BANISH_SELF从GY发动→使用GY折扣(-1.5)非FIELD折扣(-3.0)，见P49-FIX-6
     triggered_passive: bool      # P26新增·I1修复：标记"由一次性触发开启的持续效果"模式（如FLIP→WHILE_ON_FIELD持续）。当True时：(1) timing_window_multiplier按触发源（如ON_FLIP）计算；(2) duration_multiplier按持续类型（如WHILE_ON_FIELD）计算；(3) 两者均适用而非互斥。默认False（传统模式：触发和持续二选一）
     self_lock: List[Lock]        # 自肃列表（见 §6.2.3）
     summon_origin_requirement: Enum | None  # PASSIVE/AUTO_APPLY 效果的前置出场方式条件
@@ -542,6 +601,11 @@ Effect {
 | ON_BATTLE_DESTROYED | "被战斗破坏时/场合" | |
 | ON_EFFECT_DESTROYED | "被效果破坏时/场合" | **P48-FIX-1·正则句法泛化**："被效果破坏"的文本模式包含多种施动者名词变体，框架使用泛化正则 `被.{0,8}的?效果破坏` 覆盖全部变体：(a) `被效果破坏`（无施动者）；(b) `被对方的效果破坏`（对方施动）；(c) `被卡的效果破坏`（泛指名词"卡"施动，如薰风松鼠全系列）；(d) `被怪兽的效果破坏`（泛指"怪兽"施动）；(e) `被魔法卡的效果破坏`； (f) `被陷阱卡的效果破坏`。泛化后.{0,8}接受任意0~8字符的施动者名词嵌入，确保早期OCG非PSCT格式卡片不被错误回退为IGNITION。影响范围：~100+张。**P48-FIX-5·主动触发修正**：ON_EFFECT_DESTROYED添加可主动触发修正×1.5——玩家可通过使用己方卡的效果主动破坏C来触发（自毁→浮游链），不依赖对手的去除行为。此修正与timing_window基础值（0.35）相乘→0.525。若同时考虑对手效果破坏的被动路径（对方去除C），综合触发概率=1-(1-0.525)×(1-0.35)=0.691。详见§3.3时机窗口的PROACTIVE_TRIGGERS表 |
 | ON_BATTLE_DESTROYED_OPPONENT_MONSTER | "这张卡战斗破坏对方怪兽时/场合" / "战斗破坏对方怪兽时" | **主动触发**：自己战斗破坏对方怪兽（非被动被战破）。玩家可选择攻击目标，故有主动性。spell_speed=1（默认在己方回合攻击时触发，若文本含"对方回合也能发动"则为2）。timing_window_multiplier=0.35（战斗破坏窗口）。可主动触发修正 ×1.5。区别于 ON_BATTLE_DESTROYED（被动被战斗破坏）和 ON_DAMAGE_STEP_AFTER（伤害计算后，窗口类似但触发条件完全不同）。正则：`这张卡战斗破坏(对方)?怪兽时/场合` / `(自己的)?怪兽战斗破坏对方怪兽时/场合` |
+| **ON_BATTLE_DESTROYED_MONSTER_ALL** | **"怪兽的战斗让怪兽被破坏时/场合" / "怪兽战斗破坏怪兽时/场合"** | **P49-FIX-2·非自身主语战破触发——泛用版**：触发事件的主体不是"这张卡"，而是"任意（或满足scope的）怪兽"。覆盖第12期OCG使役式措辞"X的战斗让Y被破坏"和直陈式"X战斗破坏Y"两种句式。此枚举的核心区别：(1) 触发主语非C自身——C仅为监视者；(2) 被破坏对象不限owner——可以是对方怪兽也可以是己方怪兽；(3) 须配合TriggerConstraint/scope进一步限缩触发源（如字段、种族等）。timing_window_multiplier=0.30（任意怪兽战破的窗口，比自身作为参战方的ON_BATTLE_DESTROYED_OPPONENT_MONSTER的0.35略低，因为触发更被动——依赖他人行动）。可主动触发修正×1.35（玩家可通过己方怪兽选择攻击目标来创造此事件）。提取正则：
+> - 使役式（第12期）：`(\S+?)的战斗让怪兽被破坏(?:送去墓地)?的?时/?(?:场合)` / `(\S+?)怪兽的战斗让(?:对方)?怪兽被破坏(?:的)?场合`
+> - 直陈式（通用）：`(\S+?)怪兽战斗破坏(?:对方)?怪兽时/场合`
+> - 提取scope规则：若触发源主语前有字段「XX」→ 结合ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER；若触发源主语前有种族名→结合TRIGGER_SOURCE_SCOPE(RACE)；若有"自己的"→附加OWN_MONSTER TriggerConstraint（timing_window额外×0.85，仅己方怪兽战破才触发）。详见P49-FIX-11 |
+| **ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER** | **"自己的「XX」怪兽的战斗让怪兽被破坏时/场合" / "自己的「XX」怪兽战斗破坏怪兽时/场合"** | **P49-FIX-2·字段约束版**：ON_BATTLE_DESTROYED_MONSTER_ALL的子类型——触发源被限定为特定字段的己方怪兽。timing_window = 0.30 × ARCHETYPE scope quality(×0.65) × OWN_MONSTER(×0.85) ≈ 0.166。可主动触发修正×1.35→约0.224。此枚举用于精确匹配"自己的「淘气仙星」怪兽的战斗让怪兽被破坏时"等字段约束战破触发。提取正则：`自己的「([^」]+)」怪兽的战斗让怪兽被破坏(?:的)?时/?(?:场合)` / `自己的「([^」]+)」怪兽战斗破坏(?:对方)?怪兽时/场合`。scope部分存入trigger_source_scope（ARCHETYPE,"淘气仙星"），quality_multiplier=×0.65（见P49-FIX-10） |
 | ON_DESTROYED_BY_OPPONENT_EFFECT | "被对方的效果破坏时/场合" | 仅对方效果破坏 |
 | ON_DESTROYED_BY_OPPONENT_BATTLE | "被对方战斗破坏时/场合" | 仅对方战斗破坏 |
 | ON_LEFT_FIELD_BY_OPPONENT | "因对方从场上离开时/场合" | 因对方行为离场 |
@@ -1049,7 +1113,7 @@ SummonMaterialCondition {
 | AFTER_CHAIN_LINK | "连锁X以上" | 需要在指定连锁位置 |
 | OPPONENT_TURN | "对方回合" | 仅在对方回合可发动（如陷阱卡或手坑的回合限制）|
 | OWN_TURN | "自己回合" / "自己主要阶段" | 仅在自己回合可发动 |
-| SELF_IN_GY | "这张卡在墓地存在的状态"（P23新增） | **自身在墓地作为触发前提状态**：该效果触发时此卡必须已在墓地。这不是"从墓地发动"（CONDITIONAL_IGNITION_FROM_GY），而是"事件发生时卡在墓地"的状态检查。常见于墓地诱发效果："这张卡在墓地存在的状态，当[事件X]发生的场合才能发动"。timing_window_multiplier 额外 ×0.85（附加状态约束）。此约束与 SELF_SPECIAL_SUMMONS_EXACT_NAME 等事件触发条件搭配使用，不可单独存在 |
+| SELF_IN_GY | "这张卡在墓地存在的状态"（P23新增） | **自身在墓地作为触发前提状态**：该效果触发时此卡必须已在墓地。这不是"从墓地发动"（CONDITIONAL_IGNITION_FROM_GY），而是"事件发生时卡在墓地"的状态检查。常见于墓地诱发效果："这张卡在墓地存在的状态，当[事件X]发生的场合才能发动"。timing_window_multiplier 额外 ×0.85（附加状态约束）。此约束与触发条件搭配使用，不可单独存在。**P49-FIX-2扩展兼容触发条件列表**：SELF_IN_GY可与以下触发条件组合——(a) ON_BATTLE_DESTROYED_MONSTER_ALL / ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER（"墓地监视战破"模式，如科尔奇卡）；(b) ON_DESTROYED / ON_EFFECT_DESTROYED（自身已在墓地，监视其他卡被破坏）；(c) ON_SENT_TO_GY（自身已在墓地，监视其他卡送墓）；(d) ON_EFFECT_DAMAGE（自身已在墓地，监视效果伤害事件）；(e) ON_SPECIAL_SUMMON（监视场上特召事件）。当SELF_IN_GY与"非自身主语触发"组合时（如科尔奇卡），timing_window复合公式 = 基础窗口 × SELF_IN_GY(×0.85) × 触发源scope quality（如有）。见P49-FIX-7 GY-watcher模式 |
 | SELF_IN_BANISH | "这张卡在除外状态"（P23新增） | **自身在除外区作为触发前提状态**：同 SELF_IN_GY 但位置为除外区。timing_window_multiplier 额外 ×0.80（除外区触发比墓地更罕见） |
 | SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT | "自己把「XX」特殊召唤"（P23新增） | **自己特召特定卡名怪兽的过滤约束**：当 trigger_condition 回退为 ON_SPECIAL_SUMMON 但 condition_text 实际描述的是"自己把「XX」特殊召唤的场合"时，通过此 TriggerConstraint 收窄触发窗口。timing_window_multiplier 额外 ×0.60（精确卡名+自身操作双重约束） |
 | BATTLE_OPPONENT_ATK_RANGE | "和攻击力X以上的怪兽进行战斗" | 战斗触发 + 对手攻击怪兽的ATK在指定范围内。提取 min_atk（如"攻击力2200以上"→ min=2200）和 max_atk（如"攻击力X以下"→ max=X，无上限则为None）。此约束直接影响：（1）timing_window_multiplier 额外 ×0.85；（2）在 TI 匹配时作为 AND 条件检查，D 中若对方无 ATK≥X 的怪兽则该效果的 MAT/DB=0；（3）在 MAT DB 计算中，若对手卡组 ATK 中位数 < min_atk，则该效果触发概率急剧下降 |
@@ -1135,6 +1199,8 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 | **HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF** | "这个卡名的卡在1回合只能发动1张"（P46新增·GAP-1修复） | **P46新增**：自指格式的卡名级发动次数限制——使用"这个卡名的卡"代替「XX」括号格式。语义与标牌格式完全相同（frequency_multiplier=1.0）。提取正则：`这个卡名的卡在1回合只能发动1张` / `这张卡名的卡1回合只能发动1张`。覆盖~50+张使用自指格式的魔法·陷阱卡。处理方式：(1) 频率限制标记为此枚举；(2) 在§2.6规则4中剥离；(3) 与ONE_TIME_USE聚合时取min |
 | HARD_OPT_PER_EFFECT | "这个卡名的①②效果1回合各能使用1次" | 每个编号效果独立 Hard OPT |
 | HARD_OPT_PER_EFFECT_SELECTIVE | "这个卡名的②的效果1回合只能使用1次"（P27新增·ISSUE-3修复） | **特定编号单向频率限制**：仅指定编号效果受 Hard OPT 限制，其余效果无限制。与 HARD_OPT_PER_EFFECT（全部编号效果均受限制）的关键区别：未提及的编号效果 frequency_multiplier = NO_RESTRICTION ×2.0。此模式常见于"被动增益+主动效果"混合卡（如本卡：效果①为被动增益无限制，效果②有 HARD OPT）。提取正则：`这个卡名的([①②③④⑤])的效果1回合只能使用1次`。frequency_multiplier：受限制编号效果 ×1.0，未提及编号效果 ×2.0（NO_RESTRICTION）。详见 §2.6 剥离规则 |
+| **HARD_OPT_PER_EFFECT_SINGLE** | **"那个效果1回合只能使用1次"（P49-FIX-5）** | **P49新增·"那个效果"措辞变体**：使用"那个效果"（而非"这个卡名的X效果"）指代当前编号效果的频率限制。语法上"那个效果"=指定效果（仅指代当前效果），语义等价于 HARD_OPT_PER_EFFECT_SELECTIVE（单效果hard OPT）。但措辞形式不同——"那个效果"不必显式声明编号，因为文本中该声明紧挨着或被引用的就是当前效果。frequency_multiplier=×1.0。提取正则：`那个效果1回合只能使用1次` / `那个效果1回合只能有1次使用`。与HARD_OPT_CARDNAME（全卡hard OPT）的关键区别：此限制仅约束单个效果，卡的其他效果（如PASSIVE、无频率声明的其他编号效果）不受影响。常见于单效果怪兽（仅①效果且文本中只有这一个效果）——"那个效果"自然指代唯一的①效果。覆盖~25+张使用此措辞的卡（如淘气仙星·科尔奇卡） |
+| **SUMMON_FREQ_HARD_OPT_PER_TURN** | **"自己对「XX」1回合只能有1次特殊召唤" / "「XX」1回合只能有1次特殊召唤"（P49-FIX-4）** | **P49新增·召唤频率限制（独立于效果频率）**：这是卡片的**出场层面**频率约束——限制该卡名每回合能被特殊召唤的次数（通常1次）。与Effect.frequency_restriction的区别：(1) 召唤限制→影响ISD（第二张同名卡出场概率）；(2) 效果限制→影响ICP（已出场情况下效果可发动次数）。一张卡可同时拥有两者（如科尔奇卡：召唤限制+效果频率限制）。提取正则：`自己对「([^」]+)」1回合只能有1次特殊召唤` / `「([^」]+)」1回合只能有1次特殊召唤`。存储为Card.summon_frequency_restriction。frequency_multiplier影响ISD而非ICP：第二张同名卡在已有第一张在场时的ISD出场概率×0（直接禁止），第一张卡本身的ISD不受影响。若"1回合只能有1次特殊召唤"声明后还紧跟效果频率声明（如"，那个效果1回合只能使用1次"）→两者独立提取，分别存储 |
 | HARD_OPT_DUEL | "决斗中只能使用1次" | 一场决斗一次 |
 | SOFT_OPT | "1回合1次"（不含"这个卡名"） | 每张同名 copy 均可使用 1 次 |
 | SOFT_OPT_PER_EFFECT | "1回合1次，[效果描述]" | 每个此效果每 copy 各 1 次 |
@@ -1188,6 +1254,8 @@ patterns = {
     "HARD_OPT_PER_EFFECT_VARIANT2": r"这个卡名的[①②③④⑤]的效果1回合各能使用1次",     # 如"这个卡名的①②的效果1回合各能使用1次"
     "HARD_OPT_PER_EFFECT_VARIANT3": r"这个卡名的[①②③④⑤]的效果1回合只能有1次使用其中任意1个",  # 选发HARD OPT
     "HARD_OPT_PER_EFFECT_SELECTIVE": r"这个卡名的([①②③④⑤])的效果1回合只能使用1次",  # P27新增·ISSUE-3修复：特定编号单向频率限制（如"这个卡名的②的效果1回合只能使用1次"）
+    "HARD_OPT_PER_EFFECT_SINGLE": r"那个效果1回合只能使用1次",  # P49新增·FIX-5："那个效果"措辞变体——指代当前编号效果的单效果HARD OPT
+    "SUMMON_FREQ_HARD_OPT_PER_TURN": r"(?:自己对)?「([^」]+)」1回合只能有1次特殊召唤",  # P49新增·FIX-4：召唤频率限制（独立于效果频率），提取卡名确认与自身卡名匹配
     "HARD_OPT_CARDNAME_VARIANT2": r"这个卡名的效果1回合只能有1次使用其中任意1个",          # 全卡选发HARD OPT
     "HARD_OPT_DUEL": r"(决斗中|在决斗中)只能使用1次",
     "SOFT_OPT_PER_EFFECT_VARIANT": r"这个效果1回合只能使用1次",
@@ -2777,8 +2845,9 @@ for each atom in parsed_C.effects[*].atoms:
   - CHAIN_REFERENCE 指代链式处理中的卡/效果（响应式交互）
   - BATTLE_REFERENCE 指代战斗事件中的参战怪兽（战斗式交互）
   - 两者均为"上下文指代"而非"池筛选"，故 quality_multiplier 都接近 1.0（高可达性，但范围严格限定）
-- 提取正则：在战斗触发（ON_DAMAGE_STEP / ON_DAMAGE_STEP_START / ON_ATTACK_DECLARED / ON_BATTLE_DESTROYED 等）的效果文本中，检测：`那只(自己)?怪兽` / `进行战斗的(那只|那体|此)怪兽` / `那只(自己|此)怪兽`（指代战斗参战方）
-- 在 scopes_groups 中：BATTLE_REFERENCE 作为独立的 ScopeGroup（`[ScopeGroup([ScopeCondition(BATTLE_REFERENCE, "BATTLE_PARTICIPANT")])]`），OR 于其他可能的 scope 约束（如果存在的话）
+- 提取正则：在战斗触发（ON_DAMAGE_STEP / ON_DAMAGE_STEP_START / ON_ATTACK_DECLARED / ON_BATTLE_DESTROYED / ON_BATTLE_DESTROYED_MONSTER_ALL / ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER 等）的效果文本中，检测：`那只(自己)?怪兽` / `进行战斗的(那只|那体|此)怪兽` / `那只(自己|此)怪兽`（指代战斗参战方）。**P49-FIX-9扩展**：`那1只破坏的怪兽` / `那1只被破坏的怪兽`——当效果文本含此模式且trigger_condition为战破类（ON_BATTLE_DESTROYED_*序列），自动识别为BATTLE_REFERENCE，value="BATTLE_DESTROYED_TARGET"。quality_multiplier=0.95（战斗中刚被破坏的怪兽确定存在且可被指代——只要触发条件满足，被破坏的怪兽必然刚发生过破坏事件，成为明确的指代目标）
+- 在 scopes_groups 中：BATTLE_REFERENCE 作为独立的 ScopeGroup（`[ScopeGroup([ScopeCondition(BATTLE_REFERENCE, "BATTLE_PARTICIPANT")])]` 或 `[ScopeGroup([ScopeCondition(BATTLE_REFERENCE, "BATTLE_DESTROYED_TARGET")])]`），OR 于其他可能的 scope 约束（如果存在的话）
+- **P49-FIX-9·"那1只破坏的怪兽"识别规则**：(1) 先检查targets_how是否为OBJECT（取对象）→若is_targeting=True且对象为"那1只破坏的怪兽"→scope自动设为BATTLE_REFERENCE而非CARD_TYPE/RACE等池筛选；(2) 若is_targeting=False但文本含"选那1只破坏的怪兽"（非取对象选择）→同样使用BATTLE_REFERENCE。此规则防止框架错误地将"那1只破坏的怪兽"匹配为ANY_MONSTER(quality=1.1)而高估可达性——BATTLE_REFERENCE的0.95严格精确：目标确定存在（只要触发条件满足）
 - 被隐式无效的卡在规则上"不视为在场上发动"→ 不被计算为"场上的卡被破坏"（对遗言类TI触发无贡献，但卡本身会因被破坏而触发"被破坏时"的遗言）
 
 **H. 抗性（PROTECTION）**
@@ -4238,7 +4307,7 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 1. **堆墓型费用**（COST_SEND_TO_GY_FROM_DECK）：若被送墓的卡属于 D 中存在 ≥1 张可被此操作触发正面墓地效果的卡 → cost扣分减半（如 -1.0 → -0.5）
 2. **丢弃型费用**（COST_DISCARD）：若 D 中存在 ≥1 张被丢弃时触发正面效果（ON_DISCARD）的卡 → cost扣分减半（如 -2.5 → -1.25）
 3. **解放型费用**（COST_TRIBUTE）：若被解放的怪兽在 D 中存在 ≥1 张被解放时触发正面效果（ON_TRIBUTED）的卡 → cost扣分减半（如 -2.0 → -1.0）
-4. **除外型费用**（COST_BANISH_SELF）：若 D 中存在 ≥1 张被除外时触发正面效果的卡 → cost扣分减半
+4. **除外型费用**（COST_BANISH_SELF_FROM_FIELD / COST_BANISH_SELF_FROM_GY）：若 D 中存在 ≥1 张被除外时触发正面效果的卡 → cost扣分减半。**P49-FIX-6细化**：软费用半减规则分别应用于两个子类型——COST_BANISH_SELF_FROM_FIELD半减后=-1.5，COST_BANISH_SELF_FROM_GY半减后=-0.75。若C的activation_source=GY且自身是"从墓地除外以触发效果"的模式（如科尔奇卡），则COST_BANISH_SELF_FROM_GY的软费用判定还应检查：C除外后自身是否进入可触发其他效果的位置（如C有除外区联动效果）→若有，扣分进一步减至1/3（-0.5）
 5. **自身送墓型费用**（COST_SEND_SELF_TO_GY）：若该卡在墓地有正面效果（如可从墓地 SS_SELF_FROM_GY、RECOVER 等）→ cost扣分减半（如 -2.5 → -1.25）。判定：检查 parsed_C.effects 中是否有 source_locations 含 GY 的正收益原子 → 若有，此费用具有"转化价值"（送墓不是纯亏，而是将卡移动到可利用的位置）
 
 软费用的"半减"仅应用于 ICP 中的 cost_atom 价值，不改变 cost 的语法标签。
@@ -4336,7 +4405,9 @@ def model_and_cost_targets(cost_text, C):
 | COST_TRIBUTE_OPPONENT | +2.0 | 解放对方怪兽（这是正收益） |
 | **COST_TRIBUTE_VARIABLE** | **-2.0×N_expected** | **（P45新增·GAP-4修复）**可变数量的解放费用——当文本含"等级合计直到变成...为止，把自己场上的怪兽解放"时，解放数量取决于目标怪兽的等级和场上现有怪兽的等级。N_expected = max(1, ceil(target_ritual_level / expected_field_monster_level))。对巳剑之勾玉bullet2：目标Lv8，场上巳剑下级Lv4→N_expected=ceil(8/4)=2→cost=-4.0。期望值估算模型：expected_field_monster_level默认取D中怪兽等级中位数（若无D→默认4） |
 | COST_DESTROY_SELF | -3.0 | 破坏自己场上1张卡 |
-| COST_BANISH_SELF | -3.0 | 除外自己场上/墓地1张卡 |
+| **COST_BANISH_SELF_FROM_FIELD** | **-3.0** | **P49-FIX-6·从场上除外自身**：将自身从场上除外作为费用。卡在场上属于"活跃资源"（已消耗通召权/出场成本），除外意味着完全损失此资源（不能送墓触发遗言、不能回额外卡组再利用）。基准值-3.0（等同COST_DESTROY_SELF，因除外比破坏更不可逆——除外后无法被墓地苏生/回收）。适用条件：cost_text含"把这张卡除外"且activation_source∈{FIELD}（或未声明activation_source且cost_text中无"从墓地"限定） |
+| **COST_BANISH_SELF_FROM_GY** | **-1.5** | **P49-FIX-6·从墓地除外自身**：将自身从墓地除外作为费用。卡在墓地属于"死资源"（已离场、不再占用场上卡位），从墓地除外的机会成本远低于从场上除外——不需要通召权、不需要出场保护、不存在"出场后立即牺牲"的隐性亏损。基准值-1.5（约为FIELD版本的一半）。适用条件：cost_text含"把这张卡除外"且(activation_source=GY 或 condition_text含"这张卡在墓地存在的状态" 或 trigger_condition∈{CONDITIONAL_IGNITION_FROM_GY})。
+> **P49-FIX-6·位置转移价值建模**：若C从GY除外后进入除外区，且：(a) D中存在可从除外区回收/利用"淘气仙星"字段卡的卡→cost扣分额外+0.3修正（除外不是终点，而是中转站）；(b) C自身有ON_BANISHED触发效果→cost扣分额外+0.5修正（除外自身同时触发自身正面效果，形成自洽闭环）。若(a)(b)同时满足→取max修正值（不叠加，因为两者代表同一逻辑的不同侧面） |
 | COST_BANISH_DECK_TOP | -1.5 | 里侧除外卡组上方X张 |
 | COST_RETURN_TO_DECK | -1.5 | 回卡组1张 |
 | COST_LP | -0.5 / 1000 LP | 支付基本分 |
@@ -5652,6 +5723,68 @@ ISD_event = base_availability × P(event_occurs) × P(card_survives_until_event)
 不需要上场即可使用 → ISD = 10.0（随时可用）。
 
 #### 4.1.2 额外卡组怪兽
+
+**P49-FIX-3·两段式出场路径（GY/BANISH激活卡专用）**：
+
+当C的任一效果满足`activation_source ∈ {GY, BANISH}`时，C的"可出性"不是"上场即达成"，而是"上场→进目标区域→满足触发条件"的三阶段链条。框架引入两段式ACC建模：
+
+```
+# === P49-FIX-3 两段式ACC ===
+if any(effect.activation_source in {GY, BANISH} for effect in C.effects):
+    # 第一段：ISD_stage1 = 标准ISD（到场上），使用原有ISD_ED公式
+    ISD_stage1 = material_availability × 10  # 标准出场难度
+    
+    # 第二段：gy_path_reachability = 从场上到目标区域的路径可达性
+    # 评分体系（累加后归一化到0.30~1.00）
+    gy_path_raw = 5.0  # 基础分：卡在场上"终有一天会进墓"的保底概率
+    # 加分项
+    if C自身有送墓/解放/破坏自身的效果: gy_path_raw += 6.0
+    if C可作为链接素材: gy_path_raw += 5.0  # 玩家主动选择→近乎确定
+    if C是调整怪兽: gy_path_raw += 4.0
+    if C.atk is not None and C.atk < 1500: gy_path_raw += 2.5
+    elif C.atk is not None and C.atk < 2000: gy_path_raw += 1.5
+    elif C.atk is not None and C.atk < 2500: gy_path_raw += 0.5
+    gy_path_raw += min(3.0, count_cards_in_D_that_can_send_to_gy(C) * 1.0)
+    # 扣分项
+    if C.monster_type in {FUSION, SYNCHRO, XYZ, LINK} and C.atk is not None and C.atk >= 2500:
+        gy_path_raw -= 1.5  # 高ATK额外怪兽对手可能绕开送墓
+    if C有"不会被战斗破坏"保护: gy_path_raw -= 4.0
+    if C有"不会被效果破坏"保护: gy_path_raw -= 3.0
+    # 归一化：raw∈[-∞,12] → [0.30, 1.00]
+    gy_path_reachability = 0.30 + 0.70 * min(1.0, max(0.0, gy_path_raw / 12.0))
+    gy_path_reachability = min(1.0, max(0.30, gy_path_reachability))
+    
+    # 两段合成：ISD = ISD_stage1 * gy_path_reachability
+    ISD_ED = ISD_stage1 * gy_path_reachability
+    # 示例（科尔奇卡）：raw=5.0(base)+5.0(Link)+2.5(ATK=200<1500)=12.5→reachability=1.0→ISD=9.5×1.0=9.5 ✅
+    # 示例（仅保底的卡）：raw=5.0→reachability=0.30+0.70×0.417=0.592→ISD折损约40%
+else:
+    # 传统ACC模型：上场即达成
+    ISD_ED = material_availability × 10
+```
+
+**gy_path_reachability 评分体系**（累加后归一化到0.30~1.00）：
+
+| 因素 | 分值 | 说明 |
+|------|------|------|
+| 基础保底分 | +5.0 | 场上怪兽终将被去除/作为素材（战斗/效果/规则） |
+| 自身有送墓/解放/破坏自身的效果 | +6.0 | 100%主动可控送墓 |
+| 可作为链接素材 | +5.0 | Link召唤是游戏中最频繁的送墓路径 |
+| 可作为同调素材（含调整） | +4.0 | 同调送墓可控 |
+| ATK < 1500（极低→高概率被战破） | +2.5 | 对方回合几乎必定发生 |
+| ATK 1500~2000 | +1.5 | |
+| ATK 2000~2500 | +0.5 | |
+| D中可送墓/破坏己方卡（每张+1.0，上限+3.0） | +0~3.0 | 己方主动控制 |
+| 额外怪兽ATK ≥ 2500 | -1.5 | 对手可能用非破坏去除绕开送墓 |
+| 有"不会被战斗破坏"保护 | -4.0 | 战破路径完全关闭 |
+| 有"不会被效果破坏"保护 | -3.0 | 效果破坏路径关闭 |
+
+**归一化公式**：`gy_path_reachability = 0.30 + 0.70 × min(1.0, max(0.0, raw / 12.0))`
+- 满分12（自送墓+可Link+低ATK）→ 1.00
+- 仅保底5.0 → 0.30 + 0.70×0.417 = 0.592
+- 负分（极难送墓）→ floor 0.30
+
+**对于activation_source=GY的卡（如科尔奇卡）**，gy_path_reachability通常接近1.0（因为Link怪兽天然可通过做更高Link值怪兽送墓，路径丰富且可控）。此模型主要惩罚的是"需要被对方特定方式送墓/除外"且无自送墓能力的卡。
 
 ```
 ISD_ED = material_availability × 10
@@ -6998,6 +7131,8 @@ for each X in D (X ≠ C):
 | ATTACH_AS_XYZ_MATERIAL（将卡叠放为素材） | ON_ATTACHED_AS_XYZ_MATERIAL |
 | COST_DETACH_XYZ_MATERIAL（取除超量素材） | ON_DETACHED_AS_XYZ_MATERIAL（取除后触发素材自身效果） |
 | 等级变更（LEVEL_CHANGE_*） | 无直接触发条件（但可间接触发等级相关的条件效果） |
+| 给予效果伤害（LP_DAMAGE / LP_DAMAGE_EQUAL_TO_ATK） | **ON_EFFECT_DAMAGE（P49-FIX-8）**。当C的产出为效果伤害时（LP_DAMAGE原子或LP_DAMAGE_EQUAL_TO_ATK原子），可触发D中监听"受到效果伤害时/场合"的卡。例：淘气仙星·科尔奇卡的效果伤害可触发淘气仙星·坎蒂娜等监听效果伤害的淘气仙星下级怪兽（对方受到效果伤害→坎蒂娜从手卡特召）。此映射此前缺失，导致~60+张烧血→触发链条断开。LP_DAMAGE与LP_DAMAGE_EQUAL_TO_ATK在TI映射中等价——两者均产生"对方受到效果伤害"这一事件，均匹配ON_EFFECT_DAMAGE触发条件 |
+| 给予战斗伤害（LP_BATTLE_DAMAGE） | ON_BATTLE_DAMAGE。战斗伤害触发（区别于效果伤害），仅匹配监听"给予战斗伤害时"的卡 |
 | 表示形式变更（BATTLE_POSITION_CHANGE） | 无直接触发条件（但可间接触发表示形式相关的效果，如"这张卡变成守备表示时"等） |
 | 属性赋予/变更（ATTRIBUTE_CHANGE） | 无直接触发条件（但可间接触发属性相关效果） |
 | 种族赋予/变更（RACE_CHANGE） | 无直接触发条件（但可间接触发种族相关效果） |
@@ -8347,16 +8482,24 @@ OBB = min(10, OBB / max_possible_core_sum × 10)
 **P48-FIX-4·设计性脆弱（designed_floater）建模**：部分卡片的低ATK/低DEF并非"设计缺陷"，而是其价值获取机制的**必要前提**——卡片需要被破坏/送墓才能触发浮游/遗言效果产生正面价值。对于此类卡片，VUL维度中的低ATK惩罚应被修正——脆弱性在此情境下不是纯负面，而是"价值触发器的开关"。
 
 **designed_floater 判定条件**（全部满足才标记）：
-1. trigger_condition ∈ {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_BATTLE_DESTROYED, ON_SENT_TO_GY, ON_BANISHED, ON_TRIBUTED}（触发事件为离场/送墓/除外等不可逆事件）
-2. 效果原子中含正面产出——SS_FROM_DECK, SS_FROM_GY, SS_FROM_BANISH, SEARCH_*, DRAW_PURE, RECOVER_*, DESTROY(对方), BANISH(对方), BOUNCE等任何base_value > 0的原子类型
+1. trigger_condition ∈ {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_BATTLE_DESTROYED, ON_SENT_TO_GY, ON_BANISHED, ON_TRIBUTED}（触发事件为离场/送墓/除外等不可逆事件）**——P49-FIX-7扩展**：或 activation_source=GY且trigger_condition为非自身主语触发（如ON_BATTLE_DESTROYED_MONSTER_ALL, ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER）+ trigger_constraint含SELF_IN_GY（"墓地监视"模式）
+2. 效果原子中含正面产出——SS_FROM_DECK, SS_FROM_GY, SS_FROM_BANISH, SEARCH_*, DRAW_PURE, RECOVER_*, DESTROY(对方), BANISH(对方), BOUNCE, **LP_DAMAGE**, LP_DAMAGE_EQUAL_TO_ATK等任何base_value > 0的原子类型（P49-FIX-7扩展：烧血也是正面产出）
 3. C.ATK < 1500（低攻击力使其容易被战破，但恰是此"容易"帮助触发效果）
+
+**P49-FIX-7·GY-watcher（墓地监视者）子模式**——以下条件全部满足即标记为designed_floater的GY-watcher子类型：
+- 3a. activation_source = GY（效果从墓地发动/触发）
+- 3b. trigger_condition为"非自身主语"类型——触发事件的主体不是C自身，而是其他怪兽（如其他淘气仙星怪兽战破对方怪兽）
+- 3c. 触发事件类型为"战斗/破坏/送墓"等通常需要卡在场上才能参与的事件——C已不在场上，纯为监视者
+- 3d. C.ATK < 1500（低ATK非设计缺陷，而是"尽快送墓"的手段——低ATK使C上场后极易被战破或作为Link素材送墓，从而快速进入墓地激活监视模式）
+- 此模式与原有的"自身被破坏→触发"模式共享designed_floater的VUL修正，但额外增加GY-watcher_specific_bonus +0.3（墓地监视模式的"设计优雅度"溢价——设计师刻意让卡低ATK以加速进墓，而非被动等待被破坏）
 
 **VUL修正规则**：
 - ATK < 500档位的常规惩罚从 -1.5 降低为 -0.3
 - ATK 500~1000档位的常规惩罚减半
 - LINK怪兽的守备不能惩罚（-1.0）对designed_floater豁免
 - 额外VUL加分：浮游设计意图修正 +1.0
-- 影响范围：~200+张浮游/遗言/复仇类卡片
+- **P49-FIX-7新增**：GY-watcher子类型额外+0.3（墓地监视设计溢价）
+- 影响范围：~200+张浮游/遗言/复仇类卡片 + ~40张GY-watcher模式卡片
 
 **P48新增·光环怪兽死亡连锁反应VUL（GAP-13修复）**：当C是光环怪兽（protection_target=SCOPE_OTHERS或SCOPE_ALL）时，C自身的死亡不仅失去自身体力，还导致全队失去保护——对手有强烈动机优先去除C。VUL中追加惩罚：光环怪兽战略级脆弱性 -0.8（对手优先去除序列中排名最高）。若C同时是designed_floater（浮游+光环双重身份）→两者修正叠加但不重复计数（designed_floater的+1.0与光环惩罚-0.8分别作用于不同VUL子维度）。
 
