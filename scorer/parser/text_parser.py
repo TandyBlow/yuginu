@@ -336,7 +336,13 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
             eff.atoms.append(atom)
 
     # P52-ARCH-3: 旧卡文本回退解析器
-    apply_legacy_fallback(eff, card, text)
+    legacy_applied = apply_legacy_fallback(eff, card, text)
+    if legacy_applied:
+        # 回退解析成功后，从清理后的effect_text重新提取原子效果
+        # （原始text混有cost动词，可导致原子误提取或遗漏）
+        eff.atoms = extract_atoms(eff.effect_text, card)
+        # 同时重新提取scope（原子可能依赖新的effect_text）
+        # atoms已通过extract_atoms内部的scope提取重新获得scope信息
 
     # P21-P22: "再"语义消歧——"用X为素材的场合，再"=素材条件附加（非时序依赖）
     if '再' in text:

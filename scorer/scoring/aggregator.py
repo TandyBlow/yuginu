@@ -28,6 +28,11 @@ def score_card(card: Card, deck: list[Card],
     icp -= scope_named_req.get('penalty', 0.0)
     acc = calculate_acc(card, deck)
     syn = calculate_syn(card, deck, combo_paths=combo_paths)
+    # P52-ARCH-4: deck-aware cost_as_effect re-evaluation
+    # _detect_cost_as_effect在ICP阶段已做保守估算（无deck），
+    # 此处用deck进行精确的D中卡匹配，可在SYN之后覆盖标记
+    from scoring.icp import _detect_cost_as_effect
+    _detect_cost_as_effect(card, deck)
     mat = calculate_mat(card, opponent_deck)
     eff = calculate_efficiency(card)
     roles = classify_roles_full(card, deck)

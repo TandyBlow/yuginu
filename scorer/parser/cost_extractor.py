@@ -9,45 +9,50 @@ from model.card import CostAtom, CostEvent, ScopeCondition, ThresholdConvergeInf
 
 
 # P52-ARCH-2: cost事件类型映射表
-def _build_cost_events(cost_type: str, text: str, quantity: int = 1) -> list[CostEvent]:
-    """根据cost类型和文本，生成对应的TI事件列表"""
+def _build_cost_events(cost_type: str, text: str, quantity: int = 1,
+                       scope_constraints: list[ScopeCondition] | None = None) -> list[CostEvent]:
+    """根据cost类型和文本，生成对应的TI事件列表
+    P52-ARCH-2: 将scope_constraints复制到CostEvent.target_scope，
+    使cost→TI桥接层能在匹配D中卡时使用精确的scope过滤。
+    """
     events = []
+    target_scope = list(scope_constraints) if scope_constraints else []
     if cost_type == "COST_TRIBUTE":
-        events.append(CostEvent(event_type="TRIBUTE", target_card_type="MONSTER"))
+        events.append(CostEvent(event_type="TRIBUTE", target_card_type="MONSTER", target_scope=target_scope))
     elif cost_type == "COST_TRIBUTE_SELF":
-        events.append(CostEvent(event_type="TRIBUTE", target_card_type="SELF"))
+        events.append(CostEvent(event_type="TRIBUTE", target_card_type="SELF", target_scope=target_scope))
     elif cost_type == "COST_TRIBUTE_THRESHOLD":
-        events.append(CostEvent(event_type="TRIBUTE", target_card_type="THRESHOLD"))
+        events.append(CostEvent(event_type="TRIBUTE", target_card_type="THRESHOLD", target_scope=target_scope))
     elif cost_type == "COST_DISCARD":
-        events.append(CostEvent(event_type="DISCARD", target_card_type="ANY"))
+        events.append(CostEvent(event_type="DISCARD", target_card_type="ANY", target_scope=target_scope))
     elif cost_type == "COST_SEND_TO_GY":
-        events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="MONSTER"))
+        events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="MONSTER", target_scope=target_scope))
     elif cost_type in ("COST_DESTROY_OWN",):
-        events.append(CostEvent(event_type="DESTROY", target_card_type="OWN_FIELD"))
+        events.append(CostEvent(event_type="DESTROY", target_card_type="OWN_FIELD", target_scope=target_scope))
     elif cost_type == "COST_BANISH":
-        events.append(CostEvent(event_type="BANISH", target_card_type="GY"))
+        events.append(CostEvent(event_type="BANISH", target_card_type="GY", target_scope=target_scope))
     elif cost_type in ("COST_BANISH_SELF",):
-        events.append(CostEvent(event_type="BANISH", target_card_type="SELF"))
+        events.append(CostEvent(event_type="BANISH", target_card_type="SELF", target_scope=target_scope))
     elif cost_type == "COST_BANISH_SELF_FROM_FIELD":
-        events.append(CostEvent(event_type="BANISH", target_card_type="SELF_FIELD"))
+        events.append(CostEvent(event_type="BANISH", target_card_type="SELF_FIELD", target_scope=target_scope))
     elif cost_type == "COST_BANISH_SELF_FROM_GY":
-        events.append(CostEvent(event_type="BANISH", target_card_type="SELF_GY"))
+        events.append(CostEvent(event_type="BANISH", target_card_type="SELF_GY", target_scope=target_scope))
     elif cost_type == "COST_BANISH_FROM_HAND":
-        events.append(CostEvent(event_type="BANISH", target_card_type="HAND"))
+        events.append(CostEvent(event_type="BANISH", target_card_type="HAND", target_scope=target_scope))
     elif cost_type == "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY":
-        events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="CONTINUOUS_ST"))
+        events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="CONTINUOUS_ST", target_scope=target_scope))
     elif cost_type == "COST_BANISH_FROM_DECK_NAMED":
-        events.append(CostEvent(event_type="BANISH", target_card_type="DECK_NAMED"))
+        events.append(CostEvent(event_type="BANISH", target_card_type="DECK_NAMED", target_scope=target_scope))
     elif cost_type == "COST_RETURN_TO_HAND":
-        events.append(CostEvent(event_type="RETURN_TO_HAND", target_card_type="SELF"))
+        events.append(CostEvent(event_type="RETURN_TO_HAND", target_card_type="SELF", target_scope=target_scope))
     elif cost_type == "COST_RETURN_TO_DECK":
-        events.append(CostEvent(event_type="RETURN_TO_DECK", target_card_type="SELF"))
+        events.append(CostEvent(event_type="RETURN_TO_DECK", target_card_type="SELF", target_scope=target_scope))
     elif cost_type == "COST_DETACH_XYZ_MATERIAL":
-        events.append(CostEvent(event_type="DETACH_XYZ_MATERIAL", target_card_type="XYZ"))
+        events.append(CostEvent(event_type="DETACH_XYZ_MATERIAL", target_card_type="XYZ", target_scope=target_scope))
     elif cost_type == "COST_REMOVE_COUNTERS":
-        events.append(CostEvent(event_type="REMOVE_COUNTERS", target_card_type="COUNTER"))
+        events.append(CostEvent(event_type="REMOVE_COUNTERS", target_card_type="COUNTER", target_scope=target_scope))
     elif cost_type == "COST_SEND_SELF_TO_GY_FROM_HAND":
-        events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="SELF_HAND"))
+        events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="SELF_HAND", target_scope=target_scope))
     return events
 
 
@@ -219,9 +224,10 @@ def extract_costs(text: str) -> list[CostAtom]:
     _populate_availability_layers(costs, text)
 
     # P52-ARCH-2: 为每个cost原子填充triggers_ti_events
+    # 将scope_constraints传入以填充CostEvent.target_scope
     for c in costs:
         if not c.triggers_ti_events:
-            c.triggers_ti_events = _build_cost_events(c.type, text, c.quantity)
+            c.triggers_ti_events = _build_cost_events(c.type, text, c.quantity, c.scope_constraints)
     
     return costs
 
