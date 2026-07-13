@@ -473,6 +473,15 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
             elif eff.trigger_constraint.constraint_type in ("FIELD_CONDITION", "FIELD_CONDITION_CARDTYPE_COUNT"):
                 eff.trigger_constraint.scope = SC(scope_type="TRIGGER_SUBTYPE", value=sub_type_ct)
 
+    # §2.4.0.2: ON_TARGETED 子类型拆分
+    if eff.trigger_condition == T.ON_TARGETED:
+        if re.search(r'成为攻击[·.．]?效果的对象|成为攻击或效果的对象|被选择为攻击[·.．]?效果的对象', text):
+            eff.on_targeted_sub_type = "BOTH"
+        elif re.search(r'成为攻击的对象|被选择为攻击对象', text):
+            eff.on_targeted_sub_type = "ATTACK_TARGET"
+        elif re.search(r'成为效果的对象|被选择为效果的对象', text):
+            eff.on_targeted_sub_type = "EFFECT_TARGET"
+
     if eff.trigger_condition == TriggerCondition.UNKNOWN and not eff.atoms and not eff.costs:
         return None
 

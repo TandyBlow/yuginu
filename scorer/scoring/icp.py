@@ -186,6 +186,10 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
     # P51-FIX-2: ON_ATTACK_DECLARED + WHEN → 豁免（攻击宣言是单一事件时点，不会错过）
     if tword_key == "WHEN" and effect.trigger_condition == TriggerCondition.ON_ATTACK_DECLARED:
         tword_mult = 1.0
+    # §2.4.0.2: ON_TARGETED + WHEN — 子类型拆分WHEN乘数
+    if tword_key == "WHEN" and effect.trigger_condition == TriggerCondition.ON_TARGETED:
+        if hasattr(effect, 'on_targeted_sub_type') and effect.on_targeted_sub_type in ("ATTACK_TARGET", "BOTH"):
+            tword_mult = 0.95  # 攻击步骤不可跳过，miss timing概率极低
     # §2.4.1.3: AUTO_APPLY_ON_SUMMON 召唤时自动适用 → timing_word_multiplier=1.0
     if effect.trigger_condition == TriggerCondition.AUTO_APPLY_ON_SUMMON:
         tword_mult = 1.0
@@ -497,6 +501,11 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     tc = effect.trigger_condition
     tc_str = tc.name if hasattr(tc, 'name') else str(tc)
     base = TIMING_WINDOW.get(tc_str, 0.50)
+    # §2.4.0.2: ON_TARGETED 子类型 timing_window 覆写
+    if tc_str == "ON_TARGETED" and hasattr(effect, 'on_targeted_sub_type') and effect.on_targeted_sub_type:
+        sub_tw_key = f"ON_TARGETED_{effect.on_targeted_sub_type}"
+        if sub_tw_key in TIMING_WINDOW:
+            base = TIMING_WINDOW[sub_tw_key]
     # P45-FIX: 双方主要阶段timing_window精细化——区分自己/对方/任意主要阶段
     if tc_str == "ON_MAIN_PHASE":
         all_text = effect.condition_text + effect.effect_text
@@ -557,7 +566,18 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
         base *= PROACTIVE_TRIGGERS.get(tc_str, DEFAULT_PROACTIVE_CORRECTION)
     if effect.trigger_constraint:
         ct = effect.trigger_constraint.constraint_type
-        if ct in TRIGGER_CONSTRAINT:
+        # P43新增·GAP-1: TRIGGER_SOURCE_SCOPE 使用 scope quality_multiplier（不用通用惩罚）
+        if ct == "TRIGGER_SOURCE_SCOPE" and effect.trigger_constraint.scope:
+            from probability_tables import QUALITY
+            s = effect.trigger_constraint.scope
+            st = s.scope_type if hasattr(s, 'scope_type') else ""
+            sv = s.value if hasattr(s, 'value') and s.value else ""
+            lookup_key = st
+            composite_key = f"{st}_{sv}" if sv else ""
+            if composite_key and composite_key in QUALITY:
+                lookup_key = composite_key
+            base *= QUALITY.get(lookup_key, 0.85)
+        elif ct in TRIGGER_CONSTRAINT:
             base *= TRIGGER_CONSTRAINT[ct]
         else:
             base *= TRIGGER_CONSTRAINT.get("GENERIC_TRIGGER_CONSTRAINT", 0.85)

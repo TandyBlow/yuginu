@@ -670,6 +670,12 @@ def _crule_ss_exact_one(rule: ConstraintRule, text: str) -> Optional[TriggerCons
         return TriggerConstraint(constraint_type="OPPONENT_SS_EXACTLY_ONE")
     return None
 
+@register_constraint("对方怪兽是特殊召唤的", 4.5)
+def _crule_opponent_monster_ss(rule: ConstraintRule, text: str) -> Optional[TriggerConstraint]:
+    if re.search(r'和特殊召唤的怪兽进行战斗', text):
+        return TriggerConstraint(constraint_type="OPPONENT_MONSTER_IS_SPECIAL_SUMMONED")
+    return None
+
 @register_constraint("召唤方式过滤", 5)
 def _crule_summon_type(rule: ConstraintRule, text: str) -> Optional[TriggerConstraint]:
     if re.search(r'(?:同调召唤成功|融合召唤成功|超量召唤成功|链接召唤成功|仪式召唤成功)', text):
@@ -744,6 +750,12 @@ def _crule_source_scope(rule, text):
     if arch_match:
         return TriggerConstraint(constraint_type="TRIGGER_SOURCE_SCOPE",
             scope=ScopeCondition(scope_type="ARCHETYPE", value=arch_match.group(1)))
+    return None
+
+@register_constraint("非自身效果特殊召唤", 10.5)
+def _crule_not_self_activated(rule: ConstraintRule, text: str) -> Optional[TriggerConstraint]:
+    if re.search(r'自己不是因自身效果特殊召唤的场合', text):
+        return TriggerConstraint(constraint_type="NOT_SELF_ACTIVATED")
     return None
 
 @register_constraint("回合限定", 11)

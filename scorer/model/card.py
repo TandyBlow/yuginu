@@ -3,7 +3,7 @@ model/card.py — Card 及相关数据类
 """
 
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Optional, List
 from enum import Enum, auto
 
 
@@ -730,9 +730,12 @@ class SummonMaterialCondition:
     # ALL_RITUAL_MONSTERS（全部素材必须是仪式怪兽）
     # ALL_NORMAL_MONSTERS（全部素材必须是通常怪兽）
     # ALL_EFFECT_MONSTERS（全部素材必须是效果怪兽）
-    # ALL_ARCHETYPE（全部素材必须是字段怪兽）
+    # ALL_ARCHETYPE（全部素材必须是某字段怪兽）
+    # ALL_ATTRIBUTE（全部素材必须是某属性怪兽）
+    # ALL_RACE（全部素材必须是某种族怪兽）
     material_filter_type: str = ""
-    filter_value: str = ""
+    filter_value: Optional[str] = None
+    applies_to: Optional[List[int]] = None  # 仅适用于哪些 PASSIVE 效果的 id 列表
 
 
 @dataclass
@@ -816,6 +819,8 @@ class Effect:
     # P54-FIX-5: 共享OPT标记
     shared_opt_group: Optional[int] = None  # 共享OPT的编号组
     # P54-FIX-7: PASSIVE_META_GRANT检测
+    # §2.4.0.2: ON_TARGETED 子类型（ATTACK_TARGET / EFFECT_TARGET / BOTH）
+    on_targeted_sub_type: str = ""
     passive_zone: str = ""  # "FIELD" / "MONSTER_ZONE" / "SPELL_TRAP_ZONE"
     # P57-ARCH-1: 分区域频率限制（灵摆怪兽）：灵摆效果 vs 怪兽效果独立频率
     # PENDULUM_ZONE → 灵摆效果的频率限制，MONSTER_ZONE → 怪兽效果的频率限制
