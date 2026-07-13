@@ -316,6 +316,9 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     # P56-ARCH-2: TriggerSubject分类
     eff.trigger_subject = classify_trigger_subject(text)
 
+    # P49-FIX-1: activation_source——效果发动源位置提取
+    eff.activation_source = _extract_activation_source(text, eff)
+
     # P52-ARCH-3: 旧卡文本回退解析器
     apply_legacy_fallback(eff, card, text)
 
@@ -410,10 +413,53 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     return eff
 
 
+# ===== P49-FIX-1: activation_source提取 =====
+
+def _extract_activation_source(text: str, eff: Effect) -> ActivationSource:
+    """从效果文本推断效果发动源位置
+    P49-FIX-1: 10层优先级规则——从条件子句/trigger_condition推断区域
+    """
+    # 规则1: "这张卡在墓地存在的状态" → GY
+    if re.search(r'这张卡在墓地存在的状态', text):
+        return ActivationSource.GY
+    # 规则2: "这张卡在除外状态" → BANISH
+    if re.search(r'这张卡在除外状态', text):
+        return ActivationSource.BANISH
+    # 规则3: "这张卡在手卡存在" → HAND
+    if re.search(r'这张卡在手卡存在', text):
+        return ActivationSource.HAND
+    # 规则4: trigger_condition → GY
+    if eff.trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,):
+        return ActivationSource.GY
+    # 规则5: trigger_condition → BANISH
+    if eff.trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,):
+        return ActivationSource.BANISH
+    # 规则6: trigger_condition → HAND
+    if eff.trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND, TriggerCondition.IGNITION_FROM_HAND):
+        return ActivationSource.HAND
+    # 规则7: trigger_condition → PENDULUM_ZONE
+    if eff.trigger_condition in (TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
+                                  TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE):
+        return ActivationSource.PENDULUM_ZONE
+    # 规则8: 额外卡组召唤触发→EXTRA_DECK（从额外卡组出场后触发）
+    if eff.trigger_condition in (TriggerCondition.ON_SYNCHRO_SUMMON, TriggerCondition.ON_FUSION_SUMMON,
+                                  TriggerCondition.ON_XYZ_SUMMON, TriggerCondition.ON_LINK_SUMMON,
+                                  TriggerCondition.ON_RITUAL_SUMMON):
+        if '这张卡' in text:
+            return ActivationSource.EXTRA_DECK
+    # 规则9: "这张卡在怪兽区域存在" → FIELD
+    if re.search(r'(?:这张卡|此卡)在怪兽区域存在', text):
+        return ActivationSource.FIELD
+    # 规则10: 默认回退 → FIELD
+    return ActivationSource.FIELD
+
+
 # ===== 选择性HARD_OPT处理 =====
 
 def _extract_selective_hard_opt(text: str) -> dict[int, FrequencyRestriction]:
-    """从卡片文本中提取编号选择性频率声明"""
+    """从卡片文本中提取编号选择性频率声明
+    P54-FIX-5: 同时提取SHARED_OPT共享OPT声明
+    """
     result = {}
     m = re.search(r'这个卡名的([\u2460-\u2473])的效果1回合只能使用1次', text)
     if m:
@@ -424,16 +470,41 @@ def _extract_selective_hard_opt(text: str) -> dict[int, FrequencyRestriction]:
         for ch in m.group(1):
             num = ord(ch) - ord('\u2460') + 1
             result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT
+    # P54-FIX-5: SHARED_OPT——"这个卡名的①②的效果1回合只能有1次使用其中任意1个"
+    # 使用负数标记来区分SHARED_OPT，group_id由编号中的第一个字符确定
+    m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合只能有1次使用其中任意1个', text)
+    if m:
+        # 所有编号效果共享同一OPT组，用-group_id表示SHARED_OPT
+        shared_group = sum(ord(ch) for ch in m.group(0)[:10]) % 100 + 1  # 唯一group_id
+        for ch in m.group(1):
+            num = ord(ch) - ord('\u2460') + 1
+            result[num] = FrequencyRestriction.SHARED_OPT
+            result[-num] = shared_group  # 使用负数索引存储group_id
     return result
 
 
 def _apply_selective_hard_opt(effects: list[Effect], selective_map: dict[int, FrequencyRestriction]):
-    """将选择性HARD_OPT应用到对应编号的效果"""
+    """将选择性HARD_OPT应用到对应编号的效果
+    P54-FIX-5: 同时设置shared_opt_group
+    """
     if not selective_map:
         return
+    # 提取SHARED_OPT分组（若存在）
+    shared_group_id = None
+    for k, v in selective_map.items():
+        if k < 0:  # 负数键存储的是group_id
+            shared_group_id = v
+            break
+    
     for eff in effects:
         if eff.id in selective_map:
-            eff.frequency_restriction = selective_map[eff.id]
+            freq = selective_map[eff.id]
+            if freq == FrequencyRestriction.SHARED_OPT:
+                eff.frequency_restriction = FrequencyRestriction.SHARED_OPT
+                if shared_group_id is not None:
+                    eff.shared_opt_group = shared_group_id
+            else:
+                eff.frequency_restriction = freq
 
 
 # ===== P55-ARCH-4 规则11: ConditionalEffectAmplification提取 =====

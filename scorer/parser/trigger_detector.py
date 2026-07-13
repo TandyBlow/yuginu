@@ -113,9 +113,9 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
         return TC.SUMMON_RULE
     if re.search(r'(?:解放|除外|送去墓地).{0,20}的场合才能(?:特殊召唤|通常召唤|召唤)', text):
         return TC.SUMMON_RULE
-    # P53-FIX-1: "把.{0,50}]的场合才能特殊召唤"——万物创世龙变体
+    # P53-FIX-1: "把.{0,50}」的场合才能特殊召唤"——万物创世龙变体
     # "场合"不代表触发式效果，整句语义是"只有通过解放满足条件才能特殊召唤"
-    if re.search(r'把.{0,50}\]的场合才能特殊召唤', text):
+    if re.search(r'把.{0,50}」的场合才能特殊召唤', text):
         # 确保前面无"发动"关键词
         prefix = text[:text.find('的场合才能特殊召唤')] if '的场合才能特殊召唤' in text else ''
         if '发动' not in prefix:
@@ -308,6 +308,8 @@ def _rule_leave_field_events(rule, text, card):
         # P57-ARCH-2: 观察者型触发条件——以字段卡为对象的效果发动时
         (r'以这张卡以外的自己场上.{0,15}为对象.{0,15}发动', TC.ON_EFFECT_TARGETING_ARCHETYPE),
         (r'以.{0,20}为对象.{0,10}(?:发动的效果|魔法.{0,3}陷阱卡.{0,3}发动|怪兽效果)', TC.ON_ANY_EFFECT_TARGETING),
+        # P57-ARCH-2: ON_EFFECT_TARGETING_EXACT_NAME——以指定卡名为对象的效果发动
+        (r'以「([^」]+)」为对象.{0,10}发动', TC.ON_EFFECT_TARGETING_EXACT_NAME),
         (r'以这张卡以外的.{0,30}为对象的效果.{0,10}发动', TC.ON_EFFECT_TARGETING_CARD_TYPE),
         (r'连锁\d+以上', TC.ON_CHAIN),
         (r'受到.{0,5}效果伤害', TC.ON_EFFECT_DAMAGE),
@@ -411,7 +413,8 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
               TC.NAME_TREATED_AS_ARCHETYPE, TC.NAME_TREATED_AS_SPECIFIC_CARD):
         return 0
     # P57-FIX-1: 灵摆效果spell_speed推演
-    if eff.activation_source.name == "PENDULUM_ZONE" if hasattr(eff.activation_source, 'name') else False:
+    is_pendulum_zone = (hasattr(eff.activation_source, 'name') and eff.activation_source.name == "PENDULUM_ZONE")
+    if is_pendulum_zone:
         if tc in (TC.ON_EFFECT_TARGETING_ARCHETYPE, TC.ON_EFFECT_TARGETING_EXACT_NAME,
                   TC.ON_EFFECT_TARGETING_CARD_TYPE, TC.ON_ANY_EFFECT_TARGETING,
                   TC.ON_OTHER_CARD_ACTIVATE):
@@ -511,9 +514,8 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     # P49-FIX-5: HARD_OPT_PER_EFFECT_SINGLE——"那个效果1回合只能使用1次"
     if re.search(r'那个效果1回合只能使用1次', text):
         return FrequencyRestriction.HARD_OPT_PER_EFFECT_SINGLE
-    # P49-FIX-4: SUMMON_FREQ——"自己对「XX」1回合只能有1次特殊召唤"
-    if re.search(r'(?:自己)?对「[^」]+」1回合只能有1次特殊召唤', text):
-        return FrequencyRestriction.SUMMON_FREQ_HARD_OPT_PER_TURN
+    # P49-FIX-4: SUMMON_FREQ——召唤频率限制由Card.summon_frequency_restriction管理
+    # （在card_db.py的Card加载阶段提取，非效果层面）
     # CHOOSE_ONE_PER_TURN——"1回合1次，从以下效果选择1个发动/适用"
     if re.search(r'1回合1次.*从以下效果(?:选择|选)\d个(?:发动|适用)', text):
         return FrequencyRestriction.CHOOSE_ONE_PER_TURN

@@ -10,6 +10,7 @@ from model.card import (
     TriggerCondition, FrequencyRestriction, TimingWord, TargetType,
     SummonOrigin, AtomEffect, CostAtom, Lock, ScopeCondition,
     TriggerConstraint, CompoundTrigger, AlternativeTrigger,
+    ConditionalSelfDestruct,
 )
 
 
@@ -301,7 +302,49 @@ class CardDatabase:
                 inferred_spirit = True
             elif "召唤·特殊召唤的回合的结束阶段" in desc and "回到手卡" in desc:
                 inferred_spirit = True
-        
+
+        # P50-ARCH-1: field_slot_limits——字段级场上数量锁
+        # "「XX」怪兽在场上只能有N只表侧表示存在"
+        field_slot_limits: dict[str, int] = {}
+        for fl_match in re.finditer(r'「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在', desc):
+            field_slot_limits[fl_match.group(1)] = int(fl_match.group(2))
+
+        # P50-ARCH-1: conditional_self_destruct——状态条件自毁
+        # "没有场地魔法卡表侧表示存在的场合这张卡破坏"
+        cond_self_destruct = None
+        csd_match = re.search(r'没有(.{0,30})(?:的场合|时).{0,5}这张卡破坏', desc)
+        if csd_match and '才能发动' not in desc:
+            cond_desc = csd_match.group(1).strip()
+            required_state = "FIELD_SPELL_ABSENT"
+            if '场地魔法' in cond_desc:
+                required_state = "FIELD_SPELL_ABSENT"
+            elif re.search(r'怪兽|魔法|陷阱', cond_desc):
+                required_state = "FIELD_SPECIFIC_CARD_ABSENT"
+            is_rule = '不进入连锁' not in desc
+            cond_self_destruct = ConditionalSelfDestruct(
+                condition_desc=cond_desc,
+                required_state_type=required_state,
+                is_rule_destroy=is_rule,
+                is_self_triggered=True,
+                can_be_prevented_by_player=('场地魔法' in cond_desc),
+            )
+
+        # P49-FIX-4: summon_frequency_restriction——召唤频率限制
+        # "自己对「XX」1回合只能有1次特殊召唤"
+        summon_freq = FrequencyRestriction.SUMMON_FREQ_NONE
+        if re.search(r'自己对「[^」]+」1回合只能有1次特殊召唤', desc):
+            summon_freq = FrequencyRestriction.SUMMON_FREQ_HARD_OPT_PER_TURN
+        elif re.search(r'「[^」]+」在决斗中只能有1次特殊召唤', desc):
+            summon_freq = FrequencyRestriction.SUMMON_FREQ_HARD_OPT_DUEL
+
+        # P29: equipment_cap——装备上限限制
+        # "「XX」在场上只能有1张表侧表示存在"或"只能装备1张「XX」"
+        equipment_cap: dict[str, int] = {}
+        for ec_match in re.finditer(r'只能装备(\d+)张?「([^」]+)」', desc):
+            equipment_cap[ec_match.group(2)] = int(ec_match.group(1))
+        for ec_match in re.finditer(r'「([^」]+)」在(?:自己|场上).{0,10}只能有(\d+)张', desc):
+            equipment_cap[ec_match.group(1)] = int(ec_match.group(2))
+
         card = Card(
             id=cid, name=name, card_type=card_type,
             monster_type=monster_type, spell_type=spell_type, trap_type=trap_type,
@@ -321,6 +364,10 @@ class CardDatabase:
             treated_as_name=treated_as_name,
             cannot_be_special_summoned=cannot_be_ss,
             cannot_be_normal_summoned=cannot_be_ns,
+            field_slot_limits=field_slot_limits,
+            conditional_self_destruct=cond_self_destruct,
+            summon_frequency_restriction=summon_freq,
+            equipment_cap=equipment_cap,
         )
         return card
     
