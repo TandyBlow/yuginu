@@ -189,6 +189,7 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     base += xyz_overlay_alternative_isd(card, deck)
     base += grave_vulnerability_bonus(card, deck)
     base += demand_driven_accessibility_bonus(card, deck)
+    base += counter_atk_estimate(card, deck)
     
     # P57-FIX-7: 灵摆效果ISD两阶段出场评估
     # 灵摆效果需要先能放置到灵摆区→stage1(ISD=9.5)×P(effect_available|placed)
