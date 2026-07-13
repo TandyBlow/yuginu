@@ -274,14 +274,13 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
     
     # P52-FIX-7: cost隐式前置条件检测
     # 扫描所有cost原子，提取其scope_constraints中"需场上存在特定卡"的隐式前提
+    # 取所有cost中最窄的matching_in_D决定单一折扣，避免多cost重复惩罚
+    global_min_matching = 999
     for eff in card.effects:
         for cost in eff.costs:
             if cost.type in ("COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY", "COST_TRIBUTE",
                            "COST_DESTROY_OWN", "COST_TRIBUTE_THRESHOLD"):
-                # 检查cost scope_constraints是否要求场上存在特定卡
                 if cost.scope_constraints:
-                    # 用scope约束估算D中符合条件的卡密度
-                    # 匹配ARCHETYPE约束
                     archetype_match = sum(
                         1 for other in deck if other.name != card.name
                         and any(
@@ -289,7 +288,6 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
                             for sc in cost.scope_constraints
                         )
                     )
-                    # 匹配CARD_TYPE约束（如CONTINUOUS_ST, CONTINUOUS_SPELL, CONTINUOUS_TRAP）
                     card_type_match = sum(
                         1 for other in deck if other.name != card.name
                         and any(
@@ -302,13 +300,15 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
                         )
                     )
                     matching_in_D = max(archetype_match, card_type_match)
-                    # §4.1 P52-FIX-7: 若cost要求场上存在永续魔陷而D中密度不足→折扣
-                    if matching_in_D < 2:
-                        base *= 0.70  # 条件难以满足→×0.70
-                    elif matching_in_D <= 5:
-                        base *= 0.85  # 条件中等→×0.85
-                    else:
-                        base *= 0.95  # ≥6→几乎总是满足→×0.95
+                    global_min_matching = min(global_min_matching, matching_in_D)
+    # §4.1 P52-FIX-7: 取最窄匹配密度决定单一折扣（避免多cost重复惩罚）
+    if global_min_matching < 999:
+        if global_min_matching < 2:
+            base *= 0.70
+        elif global_min_matching <= 5:
+            base *= 0.85
+        else:
+            base *= 0.95
     
     # 自肃扣分
     for eff in card.effects:

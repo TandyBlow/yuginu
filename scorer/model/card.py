@@ -473,6 +473,7 @@ class ScopeConditionType(Enum):
     LEVEL_EXACT = auto()
     LEVEL_RANGE = auto()
     ATK_RANGE = auto()
+    DEF_RANGE = auto()               # P52: 守备力范围约束（文档§3.1 DEF_RANGE）
     MONSTER_CARD_TYPE_SINGLE = auto()
     ABILITY = auto()
     CARD_TYPE = auto()
@@ -486,7 +487,9 @@ class ScopeConditionType(Enum):
     BATTLE_POSITION = auto()
     CONTROL = auto()
     LOCATION = auto()
+    ZONE = auto()                    # P52: 区域类型（MAIN_MONSTER_ZONE / EXTRA_MONSTER_ZONE等）
     BATTLE_REFERENCE = auto()
+    CHAIN_REFERENCE = auto()         # P52: 连锁上下文指代（TRIGGERING_EFFECT / PREVIOUS_CHAIN_LINK）
     NAME_CONTAINS = auto()
 
 

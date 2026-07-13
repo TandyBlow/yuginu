@@ -38,16 +38,18 @@ SECTION_MAP = {
         r'#{2,4}\s+3\.2\.2(?!\.)',
     ],
     "§3.1 scope条件枚举": [
+        r'type:\s*Enum\s*#\s*ARCHETYPE',  # 代码块中的scope类型注释行（优先匹配，在§3.1节的代码块中）
         r'#{2,4}\s+3\.1\.1\s+[Ss]cope',
         r'#{2,4}\s+3\.1\s+[Ss]cope[Cc]ondition',
         r'#{2,4}\s+3\.1\s+原子效果提取',
-        r'\|\s*scope_type\s*\|',
     ],
     "§5.5 角色类型枚举": [
         r'#{2,4}\s+5\.5\s+战术角色匹配',
         r'#{2,4}\s+5\.5\s+角色类型枚举',
         r'#{2,4}\s+5\.5\s+卡片角色',
-        r'#{2,4}\s+5\.5(?!\.)',
+        r'#{2,4}\s+5\.5\s+战术角色',
+        # 注：§5.5无传统markdown枚举表（角色以段落文本描述），
+        # 若匹配到§5.5标题后无枚举表则返回-1，避免跨节误匹配
     ],
 }
 
@@ -57,6 +59,7 @@ def _find_section_start(content: str, section_key: str) -> int:
     
     使用SECTION_MAP中的正则模式按优先级匹配，
     找到后返回表格区域起始位置（标题后的第一个表格分隔行"|---"的偏移）
+    对§3.1等代码块枚举，返回代码块中 type: Enum 注释行的偏移
     """
     if section_key not in SECTION_MAP:
         # 回退：直接搜索原始节名
@@ -67,8 +70,15 @@ def _find_section_start(content: str, section_key: str) -> int:
     for pattern in SECTION_MAP[section_key]:
         m = re.search(pattern, content)
         if m:
+            # P52-ARCH-5: 检查是否匹配到代码块中的type: Enum注释行
+            if 'type:' in pattern and 'Enum' in pattern:
+                # 代码块枚举行——返回该行起始位置
+                line_start = content.rfind('\n', 0, m.start()) + 1
+                return line_start if line_start > 0 else m.start()
             # 从匹配点向后找到第一个表格分隔行 "|---" 或第一个表格数据行
-            after = content[m.end():m.end() + 15000]
+            # 限制搜索范围：对于无表格的§5.5等章节，用较小窗口避免跨节误匹配
+            search_limit = 3000 if '战术角色匹配' in pattern or '角色类型枚举' in pattern or '卡片角色' in pattern or '战术角色' in pattern else 15000
+            after = content[m.end():m.end() + search_limit]
             # 找到表格区域的起始："|---...---|" 或直接找第一个 "| 枚举值 |" 行
             table_sep = re.search(r'\|[\s\-]+\|', after)
             if table_sep:
@@ -99,20 +109,14 @@ def extract_enum_from_doc(doc_path: str, section: str) -> list[tuple[str, str]]:
         return []
     
     # 从该节开始提取表格行
-    section_content = content[start:start + 8000]  # 取足够大的范围
+    section_content = content[start:start + 8000]
     
-    entries = []
-    # 匹配表格行: | ENUM_VALUE | 描述 | ...
-    # 文档中第一列（枚举值）即为code_gen_ident，直接与代码Enum成员比对
-    # 仅匹配以大写字母+下划线+数字组成的全大写标识符开头的表格行
-    table_pattern = r'\|\s*([A-Z][A-Z0-9_]{2,})\s*\|\s*([^|\n]*?)\s*\|'
     # 需要跳过的表头关键词和假阳性
     SKIP_HEADERS = {
         '枚举值', '值', 'code_gen_ident', 'Value',
         '语义类别', '模板ID', '标准措辞模板',
         '现行OCG术语', '来源', '方法', '说明',
         '中文文本模式',
-        # 假阳性：非枚举值的全大写词（表列名、标题缩写等）
         'ATK', 'DEF', 'ICP', 'SYN', 'EFF', 'ACC', 'VUL',
         'ISD', 'MAT', 'OBB', 'ICP_TOTAL',
         'ON', 'OR', 'AND', 'NOT', 'IF',
@@ -120,12 +124,35 @@ def extract_enum_from_doc(doc_path: str, section: str) -> list[tuple[str, str]]:
         'timing_window_multiplier', 'marginal_factor',
         'frequency_multiplier', 'quality_multiplier',
         'base_value', 'quantity', 'scope_type',
+        'SPIRIT', 'UNION', 'GEMINI', 'FLIP', 'TOON', 'TUNER',
+        'MAIN_MONSTER_ZONE', 'EXTRA_MONSTER_ZONE', 'SAME_COLUMN',
+        'LINKED', 'MUTUAL_LINKED', 'EXTRA_LINKED', 'NOT_LINKED',
+        'FROM_EXTRA_DECK', 'FROM_HAND', 'FROM_GY', 'FROM_BANISH',
+        'FROM_MAIN_DECK', 'RITUAL_SUMMONED',
+        'MIDRANGE', 'AGGRO', 'BURN', 'COMBO',
+        'ADJACENT_ZONE', 'PENDULUM_ZONE',
     }
+    
+    entries = []
+    
+    # P52-ARCH-5: §3.1的scope类型枚举在代码块注释中（非markdown表格）
+    code_block_enum = re.search(
+        r'type:\s*Enum\s*#\s*([^\n]+)',
+        section_content
+    )
+    if code_block_enum:
+        comment_line = code_block_enum.group(1)
+        for ident in re.findall(r'([A-Z][A-Z0-9_]{2,})', comment_line):
+            if ident and ident not in SKIP_HEADERS:
+                entries.append((ident, ''))
+        return entries
+    
+    # 匹配表格行: | ENUM_VALUE | 描述 | ...
+    table_pattern = r'\|\s*([A-Z][A-Z0-9_]{2,})\s*\|\s*([^|\n]*?)\s*\|'
     seen = set()
     for m in re.finditer(table_pattern, section_content):
         ident = m.group(1).strip()
         desc = m.group(2).strip()
-        # 跳过表格标题行和无关行；去重
         if ident and ident not in SKIP_HEADERS and ident not in seen:
             seen.add(ident)
             entries.append((ident, desc))
