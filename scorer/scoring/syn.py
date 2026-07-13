@@ -5,6 +5,7 @@ scoring/syn.py 角色分类 —— §5.5 精确实现
 
 from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, CostAtom
 from utils import clamp
+import re
 
 
 def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
@@ -435,6 +436,10 @@ def _calc_trait_synergy(card, deck):
 
 
 def _calc_cost_synergy_bonus(card, deck):
+    """P52-ARCH-2: cost→TI桥接层
+    P54-FIX-2: 扩展为同时覆盖主动利用(active_utilization)——
+    cost动作使卡移动到D中其他卡可主动操作的位置(如除外区→IGNITION target_in_banish)
+    """
     bonus = 0.0
     cost_trigger_map = {
         "COST_TRIBUTE": "ON_TRIBUTED", "COST_SEND_TO_GY": "ON_SENT_TO_GY",
@@ -452,20 +457,56 @@ def _calc_cost_synergy_bonus(card, deck):
         "COST_SEND_SELF_TO_GY_FROM_HAND": "ON_SENT_TO_GY",
         "COST_RETURN_TO_DECK": "ON_RETURNED_TO_DECK",
     }
+    # P54-FIX-2: cost→active_utilization映射——cost将卡移至某位置后D中其他卡可主动利用
+    cost_active_location_map = {
+        "COST_BANISH_SELF_FROM_GY": ("BANISH", "BANISH"),  # (target_location, activation_source_filter)
+        "COST_BANISH_SELF_FROM_FIELD": ("BANISH", "BANISH"),
+        "COST_BANISH_SELF": ("BANISH", "BANISH"),
+        "COST_SEND_SELF_TO_GY_FROM_HAND": ("GY", "GY"),
+        "COST_SEND_TO_GY": ("GY", "GY"),
+        "COST_BANISH_FROM_HAND": ("BANISH", "HANISH"),
+        "COST_BANISH_FROM_DECK_NAMED": ("BANISH", "BANISH"),
+        "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": ("GY", "GY"),
+    }
     for eff in card.effects:
         for cost in eff.costs:
+            # === 被动触发路径（原有） ===
             expected_tc = cost_trigger_map.get(cost.type)
-            if not expected_tc: continue
-            for other in deck:
-                if other.name == card.name: continue
-                for o_eff in other.effects:
-                    tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, "name") else ""
-                    if tc_name == expected_tc:
-                        bb = 0.20
-                        if card.archetypes & other.archetypes: bb += 0.10
-                        if cost.type in ("COST_BANISH_SELF", "COST_SEND_TO_GY"): bb += 0.08
-                        bonus += bb
-                        break
+            if expected_tc:
+                for other in deck:
+                    if other.name == card.name: continue
+                    for o_eff in other.effects:
+                        tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, "name") else ""
+                        if tc_name == expected_tc:
+                            bb = 0.20
+                            if card.archetypes & other.archetypes: bb += 0.10
+                            if cost.type in ("COST_BANISH_SELF", "COST_SEND_TO_GY"): bb += 0.08
+                            bonus += bb
+                            break
+            
+            # === P54-FIX-2: 主动利用路径（新增） ===
+            if cost.type in cost_active_location_map:
+                target_loc, activation_filter = cost_active_location_map[cost.type]
+                for other in deck:
+                    if other.name == card.name: continue
+                    for o_eff in other.effects:
+                        # 搜索D中以该位置为效果源的效果（如IGNITION target_in_banish）
+                        o_eff_text = o_eff.effect_text + o_eff.condition_text
+                        has_gy_active = target_loc == "GY" and (
+                            re.search(r'(?:墓地|从墓地).{0,15}(?:特殊召唤|加入手卡|除外|回到)', o_eff_text) is not None
+                        )
+                        has_banish_active = target_loc == "BANISH" and (
+                            re.search(r'(?:除外|从除外).{0,15}(?:特殊召唤|加入手卡|回到|回收)', o_eff_text) is not None
+                        )
+                        if has_gy_active or has_banish_active:
+                            # 计算C的贡献=该效果价值的1/N（N=潜在目标总数）
+                            n_targets_estimate = max(sum(1 for d in deck
+                                if d.card_type.name == "MONSTER"), 1)
+                            atom_val = sum(abs(a.base_value) if a.base_value != 0.0 else 0.5
+                                           for a in o_eff.atoms)
+                            active_contrib = atom_val * 0.3 / n_targets_estimate
+                            bonus += min(active_contrib, 0.15)
+                            break
     return min(bonus, 2.0)
 
 

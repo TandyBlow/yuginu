@@ -32,15 +32,28 @@ def detect_legacy_cost_need(effect_text: str, cost_text: str, full_text: str = "
     
     关键保护：若完整文本含"才能发动"，说明已按PSCT正确split，
     效果文本中的动词（如"回到手卡"）属于效果内容而非cost，不应回退。
+    
+    P54-FIX-10: 修正保护逻辑——仅当cost_text已被正确填充时才跳过回退。
+    若"才能发动"存在于完整文本但cost_text仍为空，说明PSCT分割失败
+    （如旧卡效果文本无"才能发动"但被条件检测误分割），此时仍需回退。
     """
     if cost_text and cost_text.strip():
-        return False
+        return False  # cost_text已被正确解析，不需回退
     if not effect_text:
         return False
-    # 关键：检查完整文本（condition_text + effect_text）而非仅effect_text
+    # P54-FIX-10: 修正保护——仅当完整文本含"才能发动"且effect_text中仍有cost动词
+    # 的歧义场景才保护。若effect_text以cost动词开头（如"把自己场上...送去墓地"），
+    # 说明PSCT分割失败——效果文本被错误包含在effect_text中，需要回退。
     search_text = full_text if full_text else effect_text
     if '才能发动' in search_text:
-        return False  # PSCT已正确split，不回退
+        # 检查effect_text是否以cost动词开头（PSCT分割失败特征）
+        effect_starts_with_cost = any(
+            re.match(pattern, effect_text.strip())
+            for pattern, _, _ in COST_VERB_PATTERNS
+        )
+        if not effect_starts_with_cost:
+            return False  # PSCT已正确split，不回退
+        # 否则effect_text以cost动词开头→PSCT分割失败→仍需回退
     for pattern, _, _ in COST_VERB_PATTERNS:
         if re.search(pattern, effect_text):
             return True

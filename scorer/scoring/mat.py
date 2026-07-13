@@ -374,6 +374,28 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         if P_not_linked > 0.3:
             score -= min(P_not_linked * 1.5, 1.5)
 
+        # P55-FIX-1: co_link_disruption_threat——通过破坏共链接关系间接解除保护
+        # 对手可通过去除与C共链接的怪兽来间接解除C的连接状态保护
+        # 威胁值 = opponent_removal_density × P(co_link_is_single_point_of_failure) × (1 - P_linked)
+        # 若C仅与1只怪兽共链接→去除那一只即可解除保护→权重=0.8
+        # 若与2只以上共链接→需去除至少ceil(N/2)+1只→权重=0.5
+        has_link_state_protection = any(
+            re.search(r'连接状态', e.effect_text) and re.search(r'(?:不会|不被)(?:战斗|效果|成为)', e.effect_text)
+            for e in card.effects
+        )
+        if has_link_state_protection:
+            # 估算C的共链接怪兽数量
+            est_co_linked = max(1, int(card.link_arrow_count * 0.5))  # 箭头指向自身的怪兽≈箭头数/2
+            # co_link_dependency权重
+            if est_co_linked == 1:
+                co_link_weight = 0.8  # 仅1只共链接→去除即可解除
+            else:
+                co_link_weight = 0.5  # 多只→需去除半数以上
+            
+            opponent_removal_density = profile["removals"] / max(len(opp), 1)
+            co_link_threat = opponent_removal_density * co_link_weight * (1.0 - P_linked) * 3.0
+            score -= min(co_link_threat, 2.5)
+
     # P53-ARCH-8: 超高ATK/DEF反向保护
     if card.atk and card.atk >= 5000:
         score += 1.5
