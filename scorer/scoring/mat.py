@@ -14,6 +14,12 @@ def calculate_mat(card: Card, opponent_deck: list[Card] | None) -> float | None:
     obb = _calc_obb(card, opponent_deck)
     vul = _calc_vul(card, opponent_deck)
     mat = 0.35 * db + 0.35 * obb + 0.30 * vul
+
+    # P57-FIX-5: 灵摆对局特性独立修正因子
+    pendulum_factor = _calc_pendulum_matchup_factor(card, opponent_deck)
+    if pendulum_factor is not None:
+        mat *= pendulum_factor
+
     return round(clamp(mat, 0, 10), 1)
 
 
@@ -434,3 +440,59 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
                 break
 
     return clamp(score, 1, 10)
+
+
+# ===== P57-FIX-5: 灵摆对局特性因子 =====
+
+def _calc_pendulum_matchup_factor(card: Card, opp: list[Card]) -> float | None:
+    """P57-FIX-5: 灵摆卡对局相性独立修正系数
+
+    由四个子因素综合计算：
+    (a) 灵摆区卡片脆弱性——对手S/T去除密度
+    (b) 灵摆怪兽离场去额外卡组——免疫墓地除外/封印
+    (c) 灵摆召唤的场面爆发——对手有"增殖的G"等手坑时额外惩罚
+    (d) 灵摆刻度被去除的连环影响——刻度存活期望
+
+    返回: pendulum_matchup_factor ∈ [0.8, 1.2]，非灵摆卡返回None
+    """
+    if card.pendulum_scale is None:
+        return None
+
+    profile = _profile_opponent(opp)
+    factor = 1.0
+
+    # (a) 灵摆区卡片脆弱性
+    # 灵摆区不受怪兽战斗/效果影响，但可被S/T去除
+    st_removal_density = profile.get("spell_count", 0) / max(len(opp), 1)
+    # target_type_factor: S/T去除类=0.7, 通用去除类=0.3
+    # 对手去除中约60%为S/T可去除，40%为通用
+    st_target_ratio = 0.6
+    st_removal_threat = st_removal_density * st_target_ratio * 1.5
+    factor -= min(st_removal_threat, 0.15)  # 最多-0.15
+
+    # (b) 灵摆离场去额外→免疫墓地除外/封印
+    has_gy_hate = any(
+        ("墓地" in (e.effect_text + e.condition_text) and
+         ("除外" in e.effect_text or "不能" in e.effect_text))
+        for c in opp for e in c.effects
+    )
+    if has_gy_hate:
+        factor += 0.05  # 额外免疫溢价
+
+    # (c) 灵摆召唤场面爆发→对手有"增殖的G"类手坑
+    has_maxx_c_like = any(
+        "抽" in (e.effect_text + e.condition_text) and
+        "特殊召唤" in (e.effect_text + e.condition_text)
+        for c in opp for e in c.effects if e.spell_speed >= 2
+    )
+    if has_maxx_c_like:
+        factor -= 0.10  # 对手有召唤响应型手坑→额外惩罚
+
+    # (d) 灵摆刻度被去除的连环影响
+    # 对手S/T去除密度高→刻度期望存活时间缩短
+    if st_removal_density > 0.3:
+        factor -= 0.05  # 高S/T去除环境→刻度脆弱
+    elif st_removal_density > 0.15:
+        factor -= 0.02
+
+    return clamp(factor, 0.8, 1.2)
