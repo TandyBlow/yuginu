@@ -440,8 +440,10 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
               TC.ON_EFFECT_TARGETING_CARD_TYPE, TC.ON_ANY_EFFECT_TARGETING):
         return 2
     if card.card_type == CardType.MONSTER:
+        # P32-G1/P1: 回合/阶段/步骤通配扩展：覆盖伤害步骤/结束阶段/准备阶段/抽卡阶段
         quick = [r'对方回合也能发动', r'自己·对方回合', r'双方回合',
-                 r'任一方的回合', r'自己·对方的(?:回合|主要阶段|战斗阶段)']
+                 r'任一方的回合',
+                 r'自己·对方的(?:回合|主要阶段|战斗阶段|伤害步骤|结束阶段|准备阶段|抽卡阶段)(?:也)?(?:才)?能发动']
         for p in quick:
             if re.search(p, text):
                 return 2
@@ -498,7 +500,8 @@ def is_mandatory(text: str, trigger_condition=None) -> bool:
 def is_quick_effect(text: str) -> bool:
     """判定是否Quick Effect"""
     return any(re.search(p, text) for p in
-               [r'对方回合也能发动', r'自己·对方', r'双方回合', r'任一方的回合'])
+               [r'对方回合也能发动', r'自己·对方', r'双方回合', r'任一方的回合',
+                r'自己·对方的(?:回合|主要阶段|战斗阶段|伤害步骤|结束阶段|准备阶段|抽卡阶段)(?:也)?(?:才)?能发动'])
 
 
 def frequency(text: str, card: Card) -> FrequencyRestriction:

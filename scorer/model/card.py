@@ -210,6 +210,12 @@ class ActivationSource(Enum):
     SELF_LOCK_EXTRACTED = auto()
 
 
+class EffectSourceZone(Enum):
+    """分区域频率限制的键类型：灵摆怪兽的灵摆效果 vs 怪兽效果"""
+    PENDULUM_ZONE = auto()   # 灵摆效果的频率限制
+    MONSTER_ZONE = auto()    # 怪兽效果的频率限制
+
+
 class LinkState(Enum):
     """P55-ARCH-1: LINK_STATE卡片状态条件"""
     LINKED = auto()           # 连接状态
@@ -773,8 +779,10 @@ class Effect:
     shared_opt_group: Optional[int] = None  # 共享OPT的编号组
     # P54-FIX-7: PASSIVE_META_GRANT检测
     passive_zone: str = ""  # "FIELD" / "MONSTER_ZONE" / "SPELL_TRAP_ZONE"
-    # P57-ARCH-1: 灵摆频率独立（仅灵摆效果使用）
-    pendulum_frequency: FrequencyRestriction | None = None
+    # P57-ARCH-1: 分区域频率限制（灵摆怪兽）：灵摆效果 vs 怪兽效果独立频率
+    # PENDULUM_ZONE → 灵摆效果的频率限制，MONSTER_ZONE → 怪兽效果的频率限制
+    # 非灵摆怪兽使用单个 frequency_restriction 字段（向后兼容）
+    frequency_restrictions: dict[EffectSourceZone, FrequencyRestriction] = field(default_factory=dict)
     # P54-FIX-7: 效果不会被无效化
     is_negation_immune: bool = False
     # P35: 条件性效果获得
