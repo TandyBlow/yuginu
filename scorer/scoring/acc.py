@@ -44,39 +44,52 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
                                MonsterType.XYZ, MonsterType.LINK):
         # 额外卡组怪兽 — 基于素材数量/约束粗略判断
         base = 5.0
-        # P47-SYSFIX-GAP11: 融合怪兽ISD根据素材约束细化
-        if card.monster_type == MonsterType.FUSION:
-            # 从效果文本中检测素材行特征
-            et = card.effect_text
-            # 精确卡名素材（如"「双天脚之鸿鹄」"）→ 每张-1.0
-            exact_names = len(re.findall(r'\u300c([^\u300d]+)\u300d', et.split('\u3000')[0] if '\u3000' in et else et[:100]))
-            # 字段约束素材（如"「双天」怪兽"）→ 每张-0.5
-            archetype_mats = len(re.findall(r'\u300c[^\u300d]+\u300d怪兽', et))
-            # 素材总数
-            m_count = re.search(r'[×x](\d+)', et)
-            mat_total = int(m_count.group(1)) if m_count else 2
+        
+        # P28: 使用MaterialRequirement约束（若已提取）
+        mat = card.material_requirement
+        if mat is not None:
+            spec = mat.material_specificity
+            # specificity∈[0,1]，值越低约束越具体→ISD惩罚越大
+            # ❌ 无约束(spec=1.0) → base无变化
+            # 🔒 高约束(spec接近0) → ISD大幅降低
+            base = 3.0 + 7.0 * spec  # 映射到[3.0, 10.0]
             
-            # 精确卡名素材惩罚
-            base -= exact_names * 1.0
-            # 字段约束素材惩罚（比泛用素材更窄）
-            base -= min(archetype_mats * 0.5, 1.5)
-            # 素材总数惩罚
-            if mat_total >= 3:
-                base -= (mat_total - 2) * 0.8
-            
-            # P47-SYSFIX-GAP12: 融合魔法可达性——D中是否有融合手段
-            fusion_enablers = sum(1 for other in deck
-                                 if other.name != card.name
-                                 for eff in other.effects
-                                 for a in eff.atoms
-                                 if a.type in ("FUSION_SUMMON",) or 
-                                    ('融合' in (eff.effect_text + eff.condition_text)))
-            has_fusion_spell = any(
-                '融合' in (other.effect_text) or '融合' in other.name
-                for other in deck if other.name != card.name
-            )
-            if fusion_enablers > 0 or has_fusion_spell:
-                base += min(fusion_enablers * 0.3 + (0.5 if has_fusion_spell else 0), 1.5)
+            # 素材数惩罚（与specificity互补）
+            if mat.min_count >= 4:
+                base -= 1.5
+            elif mat.min_count == 3:
+                base -= 0.8
+        else:
+            # 回退：从效果文本中粗略提取素材约束（原有逻辑）
+            # P47-SYSFIX-GAP11: 融合怪兽ISD根据素材约束细化
+            if card.monster_type == MonsterType.FUSION:
+                et = card.effect_text
+                exact_names = len(re.findall(r'\u300c([^\u300d]+)\u300d', et.split('\u3000')[0] if '\u3000' in et else et[:100]))
+                archetype_mats = len(re.findall(r'\u300c[^\u300d]+\u300d怪兽', et))
+                m_count = re.search(r'[×x](\d+)', et)
+                mat_total = int(m_count.group(1)) if m_count else 2
+                base -= exact_names * 1.0
+                base -= min(archetype_mats * 0.5, 1.5)
+                if mat_total >= 3:
+                    base -= (mat_total - 2) * 0.8
+                # P47-SYSFIX-GAP12: 融合魔法可达性
+                fusion_enablers = sum(1 for other in deck
+                                     if other.name != card.name
+                                     for eff in other.effects
+                                     for a in eff.atoms
+                                     if a.type in ("FUSION_SUMMON",) or 
+                                        ('融合' in (eff.effect_text + eff.condition_text)))
+                has_fusion_spell = any(
+                    '融合' in (other.effect_text) or '融合' in other.name
+                    for other in deck if other.name != card.name
+                )
+                if fusion_enablers > 0 or has_fusion_spell:
+                    base += min(fusion_enablers * 0.3 + (0.5 if has_fusion_spell else 0), 1.5)
+            elif card.monster_type == MonsterType.SYNCHRO:
+                # 同调：粗略估算素材约束
+                base -= 0.0  # 同调素材相对宽松，不额外惩罚
+            elif card.monster_type == MonsterType.LINK:
+                base += 0.5  # 链接召唤素材最灵活
         
         # 自我出场手段
         for eff in card.effects:
@@ -86,8 +99,8 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         for eff in card.effects:
             if getattr(eff, 'isd_modifier', '') == "can_activate_from_hand":
                 base = max(base, 9.5)
-        if card.monster_type == MonsterType.LINK:
-            base += 0.5  # 链接召唤素材最灵活
+        if card.monster_type == MonsterType.LINK and mat is None:
+            base += 0.5  # 链接召唤素材最灵活（仅当未用MaterialRequirement时）
         return base
     
     # 主卡组怪兽

@@ -768,6 +768,48 @@ class MaterialRequirement:
     requires_tuner: bool = False         # 需要调整怪兽
     requires_non_tuner: bool = False     # 需要调整以外的怪兽
 
+    @property
+    def material_specificity(self) -> float:
+        """§4.1.2: 计算素材约束specificity（约束越具体→值越小→ISD越低）。
+        用于ISD计算中体现素材约束带来的出场难度。
+        specificity ∈ [0.0, 1.0]，值越低表示约束越具体（更难满足）。
+        参考值：字段约束=0.30，等级范围约束=0.85，属性约束=0.80，种族约束=0.80
+        """
+        constraint_specificities = []
+        # 超量素材：等级约束
+        if self.rank is not None:
+            constraint_specificities.append(0.75)  # 等级范围约束
+        # 属性约束
+        if self.attribute_restriction:
+            constraint_specificities.append(0.80)
+        # 种族约束
+        if self.race_restriction:
+            constraint_specificities.append(0.80)
+        # 字段约束
+        if self.archetype_restriction:
+            constraint_specificities.append(0.30)
+        # 怪兽卡类型约束
+        if self.required_monster_card_type:
+            constraint_specificities.append(0.50)
+        # 同调：调整约束
+        if self.requires_tuner:
+            constraint_specificities.append(0.60)
+        # 素材数要求
+        if self.min_count > 2:
+            constraint_specificities.append(0.60)  # 3只以上素材
+
+        if not constraint_specificities:
+            return 1.0  # 无约束→没有障碍
+
+        # 取最严格约束（最低specificity）为基础
+        base = min(constraint_specificities)
+        # 复合约束取瓶颈×compact_penalty
+        n_constraints = len(constraint_specificities)
+        if n_constraints >= 2:
+            compact_penalty = 0.85 ** (n_constraints - 1)
+            base = base * compact_penalty
+        return base
+
 
 @dataclass
 class ConditionalSelfDestruct:

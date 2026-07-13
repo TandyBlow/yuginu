@@ -24,6 +24,7 @@ from parser.cost_extractor import extract_costs
 from parser.lock_extractor import extract_locks
 from parser.legacy_parser import apply_legacy_fallback
 from parser.meta_effect_detector import detect_passive_meta_grant
+from model.card import MaterialRequirement
 
 T = TriggerCondition  # shorthand
 
@@ -133,6 +134,8 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
     # §2.6: 提取卡名级发动次数限制前导句→存入card.frequency_restriction_source
     text = _extract_cardname_frequency(text, card)
     text = _filter_psct_notes(text)
+    # P28: 提取素材需求结构化数据→存入card.material_requirement（在剥离前进行，因为剥离会移去素材行）
+    card.material_requirement = _extract_material_requirement(text)
     text = _strip_preamble(text, card)
     text = re.sub(r'\u300c[^\u300d]+\u300d\u964d\u4e34[\u3002\uff0c]?', '', text).strip()
     effects = _segment_text(card, text)
@@ -294,6 +297,252 @@ def _strip_preamble(text: str, card: Card) -> str:
     for pat in patterns:
         text = re.sub(pat, '', text).strip()
     return text
+
+
+def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
+    """从卡片文本中提取素材需求结构化数据。
+    P28扩展·GAP-1修复：匹配超量/融合/链接/同调素材行，
+    提取为 MaterialRequirement，存于 Card 对象中供 ISD 计算（§4.1.2）。
+    返回 MaterialRequirement 或 None（若无匹配）。
+    注意：此函数仅提取数据，不修改文本。文本剥离由 _strip_preamble 处理。
+    """
+    # ---- 1. 超量素材行（优先级最高） ----
+    # 格式: [属性][种族]N星[「字段」][通常]怪兽×M[以上]
+    m = re.match(
+        r'^(?:([\u4e00-\u9fff]+)属性)?'   # 捕获组1: 属性前缀
+        r'(?:([\u4e00-\u9fff]+)族)?'      # 捕获组2: 种族前缀
+        r'(\d+)星'                          # 捕获组3: 等级
+        r'(?:「([^」]+)」)?'                 # 捕获组4: 字段中缀
+        r'(?:通常)?'                         # 通常怪兽标记
+        r'怪兽×?(\d+)'                      # 捕获组5: 最小素材数
+        r'(以上)?',                          # 捕获组6: 以上标记
+        text, re.MULTILINE
+    )
+    if m:
+        rank = int(m.group(3))
+        min_count = int(m.group(5))
+        max_count = None if m.group(6) else min_count
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=min_count,
+            max_count=max_count,
+            rank=rank,
+            requires_same_level=True,
+            monsters_only=True,
+        )
+        if m.group(1):
+            req.attribute_restriction = m.group(1)
+        if m.group(2):
+            req.race_restriction = m.group(2)
+        if m.group(4):
+            req.archetype_restriction = m.group(4)
+        if '通常' in m.group(0) and '通常怪兽' in m.group(0):
+            req.extra_constraints = '必须是通常怪兽'
+        return req
+
+    # ---- 2. 链接素材行（优先级次高：包含「怪兽N只」模式，需在融合/同调前检测） ----
+    # 格式: [种族][属性][「字段」][排除][召唤方式][卡名不同][效果]怪兽N只[以上]
+    # 注意：排除/召唤前缀不可含「＋」字符（含「＋」的文本属于融合或同调素材）
+    m = re.match(
+        r'^(?:([\u4e00-\u9fff]+)族)?'         # 捕获组1: 种族前缀
+        r'(?:([\u4e00-\u9fff]+)属性)?'        # 捕获组2: 属性前缀
+        r'(?:「([^」]+)」)?'                     # 捕获组3: 字段前缀
+        r'(?:([^「\n\uff0b]{1,20})以外的)?'  # 捕获组4: 排除前缀（排除「＋」以防误匹配同调'调整以外'）
+        r'(?:([^「\n\uff0b]{1,20})召唤的)?' # 捕获组5: 召唤方式前缀
+        r'(?:卡名不同的)?'                       # 卡名不同
+        r'(?:效果)?'                             # 效果怪兽
+        r'怪兽(\d+)只'                          # 捕获组6: 素材数
+        r'(以上)?',                              # 捕获组7: 以上标记
+        text, re.MULTILINE
+    )
+    if m:
+        min_count = int(m.group(6))
+        max_count = None if m.group(7) else min_count
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=min_count,
+            max_count=max_count,
+            monsters_only=True,
+        )
+        if m.group(1):
+            req.race_restriction = m.group(1)
+        if m.group(2):
+            req.attribute_restriction = m.group(2)
+        if m.group(3):
+            req.archetype_restriction = m.group(3)
+        if m.group(4):
+            exclusion = m.group(4).strip()
+            req.extra_constraints = f'不能使用{exclusion}'
+        if m.group(5):
+            summon_method = m.group(5).strip()
+            existing = req.extra_constraints
+            req.extra_constraints = (existing + '；' if existing else '') + f'必须是{summon_method}召唤的怪兽'
+        if '卡名不同的' in m.group(0):
+            req.relational_constraints.append('DIFFERENT_NAME')
+        if '效果' in m.group(0) and '效果怪兽' in m.group(0):
+            existing = req.extra_constraints
+            req.extra_constraints = (existing + '；' if existing else '') + '必须是效果怪兽（不能是通常怪兽/TOKEN）'
+        return req
+
+    # ---- 3. 同调素材行 ----
+    # 格式: [种族][属性][「字段」][怪兽类型]调整＋...
+    m = re.match(
+        r'^(?:([\u4e00-\u9fff]+)族)?'         # 捕获组1: 种族前缀
+        r'(?:([\u4e00-\u9fff]+)属性)?'        # 捕获组2: 属性前缀
+        r'(?:「([^」]+)」)?'                     # 捕获组3: 字段前缀
+        r'(?:([\u4e00-\u9fff]+)怪兽)?'         # 捕获组4: 怪兽类型前缀
+        r'调整[＋+](.+)',                        # 捕获组5: 调整以外的部分
+        text, re.MULTILINE
+    )
+    if m:
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=2,  # 至少1调整+1非调整
+            requires_tuner=True,
+            requires_non_tuner=True,
+            monsters_only=True,
+        )
+        if m.group(1):
+            req.race_restriction = m.group(1)
+        if m.group(2):
+            req.attribute_restriction = m.group(2)
+        if m.group(3):
+            req.archetype_restriction = m.group(3)
+        if m.group(4):
+            monster_type_str = m.group(4)
+            type_map = {
+                '同调': 'SYNCHRO', '融合': 'FUSION', '超量': 'XYZ',
+                '链接': 'LINK', '灵摆': 'PENDULUM', '仪式': 'RITUAL',
+            }
+            for kw, enum_val in type_map.items():
+                if kw in monster_type_str:
+                    req.required_monster_card_type = enum_val
+                    break
+        # 解析调整以外部分（捕获组5）
+        after = m.group(5)
+        # 提取素材数
+        count_m = re.search(r'(\d+)只(以上)?', after)
+        if count_m:
+            non_tuner_count = int(count_m.group(1))
+            req.min_count = 1 + non_tuner_count
+            req.max_count = None if count_m.group(2) else req.min_count
+        # 提取字段约束
+        arch_m = re.search(r'「([^」]+)」', after)
+        if arch_m and not req.archetype_restriction:
+            req.archetype_restriction = arch_m.group(1)
+        # 提取怪兽类型约束
+        for kw, enum_val in [('同调怪兽', 'SYNCHRO'), ('融合怪兽', 'FUSION'),
+                              ('超量怪兽', 'XYZ'), ('链接怪兽', 'LINK'),
+                              ('灵摆怪兽', 'PENDULUM'), ('仪式怪兽', 'RITUAL')]:
+            if kw in after and not req.required_monster_card_type:
+                req.required_monster_card_type = enum_val
+                break
+        # 提取种族/属性
+        race_m = re.search(r'([\u4e00-\u9fff]+)族', after)
+        if race_m and not req.race_restriction:
+            req.race_restriction = race_m.group(1)
+        attr_m = re.search(r'([\u4e00-\u9fff]+)属性', after)
+        if attr_m and not req.attribute_restriction:
+            req.attribute_restriction = attr_m.group(1)
+        return req
+
+    # ---- 4. 融合素材行（模式A优先：「XX」怪兽＋...） ----
+    m = re.match(
+        r'^「([^」]+)」怪兽[＋+×](.+)',
+        text, re.MULTILINE
+    )
+    if m:
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=2,
+            monsters_only=True,
+        )
+        req.archetype_restriction = m.group(1)
+        # 第二段约束提取
+        _extract_fusion_material2(req, m.group(2))
+        return req
+
+    # ---- 5. 融合素材行（模式B：种族/属性/通常怪兽[×N] 无加号） ----
+    # 格式: 「XX」怪兽×N 或 种族族(·属性)怪兽×N 或 通常怪兽×N（单一素材带数量）
+    m = re.match(
+        r'^(?:([\u4e00-\u9fff]+)族(?:·([\u4e00-\u9fff]+)属性)?(?:怪兽)?'
+        r'|通常怪兽|效果怪兽)'
+        r'[×x](\d+)',
+        text, re.MULTILINE
+    )
+    if m:
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=int(m.group(3)),
+            monsters_only=True,
+        )
+        if m.group(1):
+            req.race_restriction = m.group(1)
+        if m.group(2):
+            req.attribute_restriction = m.group(2)
+        if '通常怪兽' in m.group(0):
+            req.extra_constraints = '必须是通常怪兽'
+        return req
+
+    # ---- 6. 融合素材行（模式C：种族/属性/通常怪兽＋... 有加号，两素材） ----
+    m = re.match(
+        r'^(?:([\u4e00-\u9fff]+)族(?:·([\u4e00-\u9fff]+)属性)?(?:怪兽)?'
+        r'|通常怪兽|效果怪兽)'
+        r'[＋+](.+)',
+        text, re.MULTILINE
+    )
+    if m:
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=2,
+            monsters_only=True,
+        )
+        if m.group(1):
+            req.race_restriction = m.group(1)
+        if m.group(2):
+            req.attribute_restriction = m.group(2)
+        if '通常怪兽' in m.group(0):
+            req.extra_constraints = '必须是通常怪兽'
+        _extract_fusion_material2(req, m.group(3))
+        return req
+
+    return None
+
+
+def _extract_fusion_material2(req: MaterialRequirement, after: str):
+    """提取融合素材第二段约束（等级/属性/种族等）。
+    注意：仅在第一段未设置对应约束时填充，避免覆盖第一段的约束。
+    """
+    # 等级约束
+    level_m = re.search(r'(\d+)星(以上|以下)?(的)?', after)
+    if level_m:
+        level_val = int(level_m.group(1))
+        suffix = ''
+        if level_m.group(2) == '以上':
+            suffix = '以上'
+        elif level_m.group(2) == '以下':
+            suffix = '以下'
+        req.extra_constraints = (req.extra_constraints + '；' if req.extra_constraints else '') + f'等级{level_val}{suffix}'
+    # 属性约束（仅第一段未设置时填充）
+    attr_m = re.search(r'(暗|光|地|水|炎|风|神)属性', after)
+    if attr_m and not req.attribute_restriction:
+        req.attribute_restriction = attr_m.group(1)
+    # 种族约束（仅第一段未设置时填充；若已设则追加到extra_constraints）
+    race_m = re.search(r'([\u4e00-\u9fff]+)族', after)
+    if race_m:
+        if not req.race_restriction:
+            req.race_restriction = race_m.group(1)
+        else:
+            # 两素材不同种族→extra记录
+            req.extra_constraints = (req.extra_constraints + '；' if req.extra_constraints else '') + f'种族={race_m.group(1)}族'
+    # 素材数（×N）
+    count_m = re.search(r'[×x](\d+)', after)
+    if count_m:
+        req.min_count = int(count_m.group(1))
+    # 字段约束（仅第一段未设置时填充）
+    arch_m = re.search(r'「([^」]+)」', after)
+    if arch_m and not req.archetype_restriction:
+        req.archetype_restriction = arch_m.group(1)
 
 
 def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
