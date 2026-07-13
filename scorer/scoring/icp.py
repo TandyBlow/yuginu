@@ -561,6 +561,9 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
             base *= TRIGGER_CONSTRAINT[ct]
         else:
             base *= TRIGGER_CONSTRAINT.get("GENERIC_TRIGGER_CONSTRAINT", 0.85)
+        # §2.4.2: trigger_source_self_excluded — 触发源中排除自身，×0.92
+        if effect.trigger_constraint.trigger_source_self_excluded:
+            base *= 0.92
     # P18修复: 召唤触发自身约束——"这张卡XX召唤成功时"→×0.65
     summon_tcs = {"ON_SUMMON", "ON_NORMAL_SUMMON", "ON_SYNCHRO_SUMMON", "ON_FUSION_SUMMON",
                   "ON_XYZ_SUMMON", "ON_LINK_SUMMON", "ON_RITUAL_SUMMON", "ON_SPECIAL_SUMMON"}
