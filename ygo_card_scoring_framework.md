@@ -540,7 +540,7 @@ Effect {
 | ON_SENT_TO_GY | "被送去墓地时/场合" | 从场上 |
 | ON_DESTROYED | "被破坏时/场合" | 区分战斗破坏和效果破坏 |
 | ON_BATTLE_DESTROYED | "被战斗破坏时/场合" | |
-| ON_EFFECT_DESTROYED | "被效果破坏时/场合" | |
+| ON_EFFECT_DESTROYED | "被效果破坏时/场合" | **P48-FIX-1·正则句法泛化**："被效果破坏"的文本模式包含多种施动者名词变体，框架使用泛化正则 `被.{0,8}的?效果破坏` 覆盖全部变体：(a) `被效果破坏`（无施动者）；(b) `被对方的效果破坏`（对方施动）；(c) `被卡的效果破坏`（泛指名词"卡"施动，如薰风松鼠全系列）；(d) `被怪兽的效果破坏`（泛指"怪兽"施动）；(e) `被魔法卡的效果破坏`； (f) `被陷阱卡的效果破坏`。泛化后.{0,8}接受任意0~8字符的施动者名词嵌入，确保早期OCG非PSCT格式卡片不被错误回退为IGNITION。影响范围：~100+张。**P48-FIX-5·主动触发修正**：ON_EFFECT_DESTROYED添加可主动触发修正×1.5——玩家可通过使用己方卡的效果主动破坏C来触发（自毁→浮游链），不依赖对手的去除行为。此修正与timing_window基础值（0.35）相乘→0.525。若同时考虑对手效果破坏的被动路径（对方去除C），综合触发概率=1-(1-0.525)×(1-0.35)=0.691。详见§3.3时机窗口的PROACTIVE_TRIGGERS表 |
 | ON_BATTLE_DESTROYED_OPPONENT_MONSTER | "这张卡战斗破坏对方怪兽时/场合" / "战斗破坏对方怪兽时" | **主动触发**：自己战斗破坏对方怪兽（非被动被战破）。玩家可选择攻击目标，故有主动性。spell_speed=1（默认在己方回合攻击时触发，若文本含"对方回合也能发动"则为2）。timing_window_multiplier=0.35（战斗破坏窗口）。可主动触发修正 ×1.5。区别于 ON_BATTLE_DESTROYED（被动被战斗破坏）和 ON_DAMAGE_STEP_AFTER（伤害计算后，窗口类似但触发条件完全不同）。正则：`这张卡战斗破坏(对方)?怪兽时/场合` / `(自己的)?怪兽战斗破坏对方怪兽时/场合` |
 | ON_DESTROYED_BY_OPPONENT_EFFECT | "被对方的效果破坏时/场合" | 仅对方效果破坏 |
 | ON_DESTROYED_BY_OPPONENT_BATTLE | "被对方战斗破坏时/场合" | 仅对方战斗破坏 |
@@ -1125,6 +1125,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 | NO_RESTRICTION | 无限制文本 | 可无限次使用（受其他约束）。**P24修复·G13**：对包含 SS_SELF_FROM_HAND / SS_SELF_FROM_GY / SS_SELF_FROM_HAND_GY / SS_SELF_FROM_BANISH 原子的怪兽效果，若文本中无任何频率限制声明（即匹配到 NO_RESTRICTION），则这些 SS_SELF 原子的 frequency_multiplier 自动降级为 1.5（SOFT_OPT 等效），而非默认的 2.0。理由：现代游戏王中几乎所有"从手卡自身特召"的效果都有 Hard OPT 或 Soft OPT，"完全无限制从手卡特召"在现代卡中极为罕见（仅存在于极少数早期旧卡）。此默认折扣仅适用于怪兽卡的 SS_SELF 类原子（魔陷天然 ONE_TIME_USE 不受影响）。若 OCG 裁定确认该卡确实无频率限制（需外部数据，非文本推断），可手动覆盖为 2.0。\n**P35新增·GAP-MEDIUM修复**：物理一次性触发自动修正——对满足以下全部条件的NO_RESTRICTION效果，frequency_multiplier 自动修正为 1.0（等效ONE_TIME_USE，因为该效果物理上每copy只能触发一次，不因文本未声明频率限制而可复用）：(1) trigger_condition ∈ {ON_XYZ_SUMMON, ON_SYNCHRO_SUMMON, ON_FUSION_SUMMON, ON_LINK_SUMMON, ON_RITUAL_SUMMON}；(2) 文本含"这张卡"（自身约束——效果仅在自身被该方式召唤时触发，而非任意同调/超量等召唤事件）；(3) frequency_restriction == NO_RESTRICTION（文本无频率声明）。理由：一只怪兽在一次决斗中通常只能被特定方式召唤一次（除非被弹回额外卡组后重新召唤，但这需要额外手段+额外资源，正常对局中几乎不会发生），其ON_*_SUMMON触发效果物理上等价于ONE_TIME_USE。若OCG裁定确认该卡可被弹回后重新触发（需外部数据），可手动覆盖为 SOFT_OPT ×1.5。此修正与P24的G13修正不冲突——G13针对SS_SELF类主动效果，此修正针对ON_*_SUMMON被动触发效果——两者作用于不同的效果类型。
 **P36扩展·GAP-MEDIUM扩展**：物理一次性触发修正白名单扩展——新增 trigger_condition ∈ {ON_SUMMON, ON_NORMAL_SUMMON} 进入白名单（原白名单仅含额外卡组特殊召唤触发）。扩展条件：除满足原规则(2)(3)外，额外要求效果文本含"这张卡破坏"（即效果本身导致自身离场，而非仅触发后留在场上）。理由：废铁金刚等怪兽在通常召唤成功时触发自身破坏——该怪兽召唤后立即离场，同一copy不可能再次触发召唤时效果（除非被回收后重新召唤，但这需要额外资源循环）。若效果文本含"那张卡破坏"或"那些怪兽破坏"但不含"这张卡"×"破坏"的组合（即破坏的是其他卡而非自身）→ 不适用此修正（破坏其他卡不导致自身离场，理论上可多次使用该copy召唤其他同名卡）。
 **P36新增·GAP修复**：墓地触发回收效果的物理频率约束——对满足以下全部条件的NO_RESTRICTION RECOVER_* / SEARCH_* 原子，frequency_multiplier 自动降级为 ×1.5（SOFT_OPT等效）：(1) trigger_condition ∈ {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_SENT_TO_GY, ON_BANISHED}（墓地/除外区触发的被动效果）；(2) 效果产出"加入手卡" / "在自己场上特殊召唤"（即回收/再生类原子，卡从墓地/除外区转移到手卡/场上后离开原触发位置）；(3) frequency_restriction == NO_RESTRICTION。理由：墓地触发→回收→卡离开墓地的效果，每次触发后卡已不在原位，要再次触发需要：(i) 卡再次从手卡/场上进入墓地；(ii) 再次满足触发条件。这个"在墓地→触发→离开墓地→再次回墓地→再次触发"的循环需要一个完整回合的周转，物理上无法连续触发。NO_RESTRICTION ×2.0 无视了这种隐式物理约束。此修正与上述物理一次性修正的区别：前者针对"出场即触发→效果后离场"模式（×1.0），此修正针对"在墓地触发→回收后离开墓地→可循环但需周转"模式（×1.5）。若OCG裁定确认该卡可在同一回合内完成循环（需外部数据），可手动覆盖回 ×2.0 |
+**P48-FIX-3·不可逆离场触发物理一次性约束**：对满足以下全部条件的NO_RESTRICTION效果，frequency_multiplier 自动修正为 ×1.0（等效ONE_TIME_USE）：(1) trigger_condition ∈ {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_BATTLE_DESTROYED, ON_SENT_TO_GY, ON_BANISHED, ON_TRIBUTED, ON_USED_AS_MATERIAL}（不可逆离场事件——卡从场上永久移走，同一copy不可能再次经历同类事件）；(2) 效果原子中不存在自我回收类型（SS_SELF_FROM_GY, SS_SELF_FROM_BANISH, SS_SELF_FROM_HAND_GY, RECOVER_TO_HAND, RECOVER_TO_FIELD, RECOVER_TO_DECK, SELF_RETURN_TO_HAND）——即触发后卡留在墓地/除外区，不会回到可再次被破坏的位置；(3) frequency_restriction == NO_RESTRICTION。理由：以薰风松鼠为例——"被卡的效果破坏送去墓地时，从卡组特召1只薰风怪兽"。触发后卡留在墓地，（a）不会自动返回场上；（b）没有"从墓地特召自身"的自我再生能力；（c）要再次触发需要完整的"苏生→再出场→再次被破坏→再次送墓"循环，这需要至少两张外部卡（苏生卡+破坏卡）配合。物理上每copy只能触发一次，不能复用。此修正区别于P36的墓地回收约束（×1.5）——P36针对"触发后卡离开墓地"的回收型效果（卡离开墓地后可能通过其他手段重新回墓地→再触发→有一定循环性），而此修正针对"触发后卡留在墓地"的非回收型效果（卡静止在墓地中，不可能再次经历被破坏事件）。影响范围：~300+张使用"被破坏时从卡组特召其他怪兽"、"被送去墓地时发动"等非自我回收的浮游/遗言效果卡片 |
 **P42新增·GAP-5·Spirit专属**：Spirit怪兽回手效果的物理频率约束——对满足以下全部条件的NO_RESTRICTION SELF_RETURN_TO_HAND 原子，frequency_multiplier 自动修正为 ×1.0（等效ONE_TIME_USE）：(1) C.is_spirit == True 或 C.inferred_spirit == True（该卡为灵魂怪兽）；(2) 效果含 SELF_RETURN_TO_HAND 原子；(3) frequency_restriction == NO_RESTRICTION（文本无频率声明，如灵魂鸟-巫鹤的效果②）。理由：一只Spirit怪兽在一次出场期间只能经历一次"自身召唤的回合的结束阶段"——回合结束回手后卡已不在场上，同一copy不可能再次触发回手效果（除非被重新召唤→再存活一回合→再次到结束阶段，这需要额外通召权+额外回合，是完整循环而非重复触发）。此约束的物理本质是：Spirit回手是"一次出场→一次回手"的一对一关系，每copy每出场一次只发生一次回手，不存在同一copy反复触发的可能。若考虑"回手→下回合再通召→再回手"的循环，此循环速率远低于SOFT_OPT（每回合只能通召一次，Spirit的通召权是竞争性资源），故 ×1.0 是最保守的估计。若OCG裁定确认该Spirit怪兽可通过其他手段（如"二重召唤"）在同一回合重新出场并再次回手（需外部数据），可手动覆盖为 ×1.5。此修正与P35的物理一次性修正（触发条件白名单）和P36的墓地回收物理约束（墓地触发→回收→离开墓地）均不同——GAP-5是Spirit专属的机制性约束，作用于"自身召唤事件→结束阶段回手"的复合触发路径 |
 | ONE_TIME_USE | 天然一次性（魔法/陷阱卡发动后送墓） | 仅一次性使用，不可循环 |
 | HARD_OPT_CARDNAME | "这个卡名的效果1回合只能使用1次" | 全卡 Hard OPT |
@@ -2599,6 +2600,8 @@ DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有�
   - 对称惩罚已在 symmetry_multiplier (§3.4, ×0.80) 中应用
   - 提取规则：效果文本含"双方"且 DESTROY 作用的 scope 涵盖双方 → target_owner=BOTH
   - 提取正则：`双方.{0,10}(全部|所有|破坏)` → BOTH；`自己场上.{0,10}破坏` → OWN；默认 → OPPONENT
+
+**P48-FIX-6·被动被破坏不应提取为主动DESTROY原子**：当效果文本中的"破坏"出现在被动语态"被...破坏"中时（如"这张卡被卡的效果破坏送去墓地时"），此"破坏"描述的是C自身被破坏的事件，而非C对目标的主动去除动作。DESTROY原子提取应跳过纯被动破坏上下文，防止浮游/遗言类卡片被虚假高估。检测规则：(1) 若文本匹配 `被.{0,10}破坏` 模式→识别为被动破坏；(2) 检查是否同时存在主动去除指示词（`(?<!被)(?:选|选择|把|将|那些|那张|对方场上|自己场上).{0,10}破坏`）；(3) 若仅有被动破坏而无主动去除指示词→跳过DESTROY原子提取。若同时既有被动被破坏又有主动去除（如"这张卡被破坏时，选对方场上1张卡破坏"）→保留主动DESTROY原子。此修正确保薰风松鼠等仅含被动措辞的浮游卡不被错误附加base_value=2.0的DESTROY原子 |
 
 **GIVE_CONTROL_TO_OPPONENT 提取规则**：
 - 中文模式：`控制权移给对方` / `控制权交给对方` / `得到...的控制权`（主语为自己怪兽转移给对方时）→ GIVE_CONTROL_TO_OPPONENT
@@ -4423,6 +4426,7 @@ rider_patterns = {
 | ATTRIBUTE | 0.8 | 效果指定了属性 |
 | LEVEL_RANGE | 0.75 | 效果指定了等级范围 |
 | LEVEL_EXACT | 0.70 | **P28新增·ISSUE-3修复**：效果指定了精确等级（如"4星"而非"4星以下"）。精确等级的目标池比等级范围窄（无"以下"/"以上"修饰时，只能选取恰好该等级的怪兽），quality 应更低。比 LEVEL_RANGE(0.75) 窄约7%。判定：文本含等级数字但无"以上"/"以下"/"为止"等范围修饰词 → 使用 LEVEL_EXACT。若含范围词 → 回退 LEVEL_RANGE(0.75) |
+| **P48-FIX-2·LEVEL "X星"格式** | （同上乘数） | **P48新增**：部分卡片使用数字前置的"X星"格式（如"5星以上"、"4星以下"）而非"等级X"或"星级X"。此格式中"星"是口语化简写，与"等级"/"星级"语义完全等价。提取正则扩展：`(\\d+)星(以上|以下|的)?`。数字部分为等级值，后缀"以上"→LEVEL_RANGE(min=N,max=None)，"以下"→LEVEL_RANGE(min=None,max=N)，无后缀→LEVEL_EXACT。影响~50+张使用"X星"简短措辞的卡片（以早期OCG第9期前卡片为主）。 |
 | ATK_DEF_RANGE | 0.7 | 效果指定了攻守范围 |
 | CARD_TYPE | 见子类型表 | 效果指定了卡片类型（怪兽/魔法/陷阱）。**P22修复**：细化为子类型乘数，不再统一 0.85。子类型："魔法·陷阱卡"（复合）=1.0，"怪兽卡"/"怪兽"=0.85，"魔法卡"=0.75，"陷阱卡"=0.65。"魔法·陷阱卡"覆盖场上约50%的卡（排除怪兽），比仅"魔法卡"（约30%）或仅"陷阱卡"（约15%）广，故乘数更高。见下表 |
 | MONSTER_CARD_TYPE | 0.75 | 效果指定了怪兽卡类型（通常/效果/融合/同调/超量/链接），如"融合怪兽" |
@@ -4441,7 +4445,8 @@ rider_patterns = {
 | OPPONENT_ALL_MONSTERS | 1.2 | 对方场上全部怪兽 |
 | WHOLE_FIELD | 1.3 | 整场效果（含双方全部卡） |
 | SELF_ALL_CARDS | 1.35 | 自己场上全部卡（怪兽+魔陷+场地） |
-| SELF_ONLY | 1.0 | 效果仅作用于自身（如"这张卡的攻击力上升X"）。等效于无范围约束的基础情况，不施加任何范围加成或惩罚 |
+| SELF_ONLY | 1.0 | 效果仅作用于自身（如"这张卡的攻击力上升X"）。等效于无范围约束的基础情况，不施加任何范围加成或惩罚。**P48-FIX-7·触发主语抑制**：当"这张卡"作为触发条件的主语而非效果目标时（如"这张卡被破坏时，从卡组特召1只XX怪兽"），"这张卡"是触发事件的承受者，不是效果的作用目标——SELF_ONLY scope不应附着于此类效果。检测规则：若文本匹配触发主语模式 `(?:这张卡|此卡).{0,15}(?:被|送去|除外|解放|作为|回到|成为|召唤|特殊召唤|反转)`，则"这张卡"判定为触发主语，SELF_ONLY scope被抑制。此修正确保浮游/遗言类效果的scope不被自身污染，quality_multiplier从错误的×1.0（SELF_ONLY）恢复为正确的基于实际scope（ARCHETYPE/LEVEL_RANGE等）的计算值 |
+| **P48-FIX-8·字段引用scope去重** | — | **P48新增**：当文本中同时出现字段引用关键词（"名字带有"/"字段"/"卡名带有"）和「」括号时，「」中的名称应仅标记为ARCHETYPE scope，不应重复添加EXACT_NAME scope。理由："名字带有「薰风」的怪兽"中"薰风"是字段名，不是精确卡名——EXACT_NAME scope（×0.90）错误高估了目标池的收窄程度，正确应仅用ARCHETYPE（×0.65）。检测规则：先扫描全文中ARCHETYPE关键词（"名字带有"/"字段"/"卡名带有"），提取其后的「」名称为字段引用名集合；再扫描全文中「」名称，若某名称已在字段引用名集合中→跳过EXACT_NAME标记，仅保留ARCHETYPE标记。此修正常见scope质量高估约20%（0.90×0.65复合→0.65单独），影响所有使用"名字带有「XX」"措辞的卡片 |
 | **OPPONENT_SELF_SELECT_QUALITY** | 0.55~0.70（独立修正因子，非独立scope类型） | **P44新增·DIV-4修复 — 对方自选对quality_multiplier的影响**：当去除效果的选择权在对方（见§3.2.1 F opponent_self_select_discount）时，不仅效果的整体价值需乘以self_select折扣，目标的quality_multiplier也需独立调整。常规quality_multiplier（如ANY=1.1）假设发动方选择最优目标——即发动方会在所有可选目标中挑选价值最高的。但当对方选择时，对方会挑选**价值最低**的目标。quality_multiplier应反向调整：不是缩小目标池（对方选择时全池仍是可选的），而是降低"有效目标质量"——被选中的卡的平均价值是全池最低端的。修正规则：(1) 对opponent_self_select效果，其原子的quality_multiplier乘以 opponent_self_select_quality_discount ≈ 0.55~0.70（与self_select_discount相同量级，但独立应用——两者作用于不同计分维度）；(2) 若scope为ANY(1.1)→实际effect_quality=1.1×0.65≈0.715（略低于RACE等级的quality）；(3) 若scope为OPPONENT_ALL_MONSTERS(1.2)→effect_quality=1.2×0.65≈0.78。此修正确保"对方从自身全部卡中选择8张除外"的"任意卡"范围虽然广（quality本该高），但因选择权在对方而实际被选中的是最低价值卡。见§3.2.1 F opponent_self_select_discount与本节quality_multiplier的联动关系——两者均为乘法关系，最终效果价值 = base_value × N × (quality × opponent_self_select_quality_discount) × timing × (非取对象加成 × 对方自选修正降为1.05) × frequency × opponent_self_select_discount（重复应用但作用于不同层面：quality层面反映目标池质量，效果层面反映整体决策权折损） |
 
 **P45新增·CHOOSE_ONE子项的P(option_usable)可用概率建模（GAP-3修复）**：
@@ -8310,6 +8315,22 @@ OBB = min(10, OBB / max_possible_core_sum × 10)
 ```
 
 ### 6.3 自身脆弱性（Vulnerability, VUL）
+
+**P48-FIX-4·设计性脆弱（designed_floater）建模**：部分卡片的低ATK/低DEF并非"设计缺陷"，而是其价值获取机制的**必要前提**——卡片需要被破坏/送墓才能触发浮游/遗言效果产生正面价值。对于此类卡片，VUL维度中的低ATK惩罚应被修正——脆弱性在此情境下不是纯负面，而是"价值触发器的开关"。
+
+**designed_floater 判定条件**（全部满足才标记）：
+1. trigger_condition ∈ {ON_DESTROYED, ON_EFFECT_DESTROYED, ON_BATTLE_DESTROYED, ON_SENT_TO_GY, ON_BANISHED, ON_TRIBUTED}（触发事件为离场/送墓/除外等不可逆事件）
+2. 效果原子中含正面产出——SS_FROM_DECK, SS_FROM_GY, SS_FROM_BANISH, SEARCH_*, DRAW_PURE, RECOVER_*, DESTROY(对方), BANISH(对方), BOUNCE等任何base_value > 0的原子类型
+3. C.ATK < 1500（低攻击力使其容易被战破，但恰是此"容易"帮助触发效果）
+
+**VUL修正规则**：
+- ATK < 500档位的常规惩罚从 -1.5 降低为 -0.3（designed_floater的脆弱是设计意图，不应在VUL维度中被过度惩罚）
+- ATK 500~1000档位的常规惩罚减半
+- 对手去除密度修正（profile["removals"]）仍正常应用——对方使用去除手段是"被迫触发"C的效果，对C是有利的（对手的去除反而帮C激活价值），但去除来源区分：(a) 效果破坏 → 帮助C触发，VUL不惩罚；(b) 除外/弹回 → 绕过C的触发条件，VUL正常惩罚
+- LINK怪兽的守备不能惩罚（-1.0）对designed_floater豁免（LINK无法守备表示→更容易被战破→帮助触发）
+- 额外VUL加分：浮游设计意图修正 +1.0（"死亡后补偿"使C的脆弱具有战略性价值）
+
+**典型示例**：薰风松鼠（ATK=0，DEF=1800，触发=ON_EFFECT_DESTROYED，产出=SS_FROM_DECK(薰风Lv5+)）→ designed_floater=True，ATK惩罚从-1.5修正为-0.3，浮游修正+1.0，净VUL≈5.2而非修正前的≈4.0。薰风鹏/薰风隼等同系列浮游下级同理。影响范围：~200+张以"被破坏→补偿"为核心设计的浮游/遗言/复仇类卡片 |
 
 **P36新增·GAP修复：出场即自毁型怪兽 VUL 豁免**：
 对于满足"通常召唤时自身破坏"条件的怪兽（即拥有 ON_SUMMON / ON_NORMAL_SUMMON 触发 + DESTROY+OWN 原子的效果），该怪兽出场后立即离场。这使其在 VUL 计算中的大多数脆弱性维度失去意义：
