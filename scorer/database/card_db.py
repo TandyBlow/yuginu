@@ -1,0 +1,377 @@
+"""
+database/card_db.py — 从 cards.cdb 和 strings.conf 加载卡片数据
+"""
+
+import sqlite3
+import re
+from typing import Optional
+from model.card import (
+    Card, CardType, MonsterType, SpellType, TrapType, Effect,
+    TriggerCondition, FrequencyRestriction, TimingWord, TargetType,
+    SummonOrigin, AtomEffect, CostAtom, Lock, ScopeCondition,
+    TriggerConstraint, CompoundTrigger, AlternativeTrigger,
+)
+
+
+# —————— 位掩码常量 ——————
+TYPE_MONSTER      = 0x1
+TYPE_SPELL        = 0x2
+TYPE_TRAP         = 0x4
+TYPE_NORMAL       = 0x10
+TYPE_EFFECT       = 0x20
+TYPE_FUSION       = 0x40
+TYPE_RITUAL       = 0x80
+TYPE_TRAP_MONSTER = 0x100
+TYPE_SPIRIT       = 0x200
+TYPE_UNION        = 0x400
+TYPE_GEMINI       = 0x800
+TYPE_TUNER        = 0x1000
+TYPE_SYNCHRO      = 0x2000
+TYPE_TOKEN        = 0x4000
+TYPE_QUICKPLAY    = 0x10000
+TYPE_CONTINUOUS   = 0x20000
+TYPE_EQUIP        = 0x40000
+TYPE_FIELD        = 0x80000
+TYPE_COUNTER      = 0x100000
+TYPE_FLIP         = 0x200000
+TYPE_TOON         = 0x400000
+TYPE_XYZ          = 0x800000
+TYPE_PENDULUM     = 0x1000000
+TYPE_LINK         = 0x4000000
+
+# 属性位掩码
+ATTR_EARTH  = 0x01
+ATTR_WATER  = 0x02
+ATTR_FIRE   = 0x04
+ATTR_WIND   = 0x08
+ATTR_LIGHT  = 0x10
+ATTR_DARK   = 0x20
+ATTR_DIVINE = 0x40
+
+ATTRIBUTE_MAP = {
+    ATTR_EARTH: "地", ATTR_WATER: "水", ATTR_FIRE: "炎",
+    ATTR_WIND: "风", ATTR_LIGHT: "光", ATTR_DARK: "暗", ATTR_DIVINE: "神",
+}
+
+# 种族映射
+RACE_MAP = {
+    0x1: "战士族", 0x2: "魔法师族", 0x4: "天使族", 0x8: "恶魔族",
+    0x10: "不死族", 0x20: "机械族", 0x40: "水族", 0x80: "炎族",
+    0x100: "岩石族", 0x200: "鸟兽族", 0x400: "植物族", 0x800: "昆虫族",
+    0x1000: "雷族", 0x2000: "龙族", 0x4000: "兽族", 0x8000: "兽战士族",
+    0x10000: "恐龙族", 0x20000: "鱼族", 0x40000: "海龙族",
+    0x80000: "爬虫类族", 0x100000: "念动力族", 0x200000: "幻神兽族",
+    0x400000: "创造神族", 0x800000: "幻龙族", 0x1000000: "电子界族",
+    0x2000000: "幻想魔族",
+}
+
+
+class StringTable:
+    """解析 strings.conf"""
+    
+    def __init__(self, path: str):
+        self.setnames: dict[int, str] = {}
+        self._parse(path)
+    
+    def _parse(self, path: str):
+        """解析 !setname 行"""
+        with open(path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("!setname"):
+                    # 格式: !setname 0xXXX 字段名
+                    m = re.match(r'!setname\s+(0x[0-9a-fA-F]+)\s+(.+)', line)
+                    if m:
+                        code = int(m.group(1), 16)
+                        name_part = m.group(2)
+                        # 取第一个名字（|分隔多个）
+                        name = name_part.split("|")[0].split("\t")[0].strip()
+                        self.setnames[code] = name
+    
+    def get_setname(self, setcode: int) -> str:
+        return self.setnames.get(setcode, "")
+
+
+class CardDatabase:
+    """卡片数据库"""
+    
+    def __init__(self, cdb_path: str, strings_path: str):
+        self.conn = sqlite3.connect(cdb_path)
+        self.string_table = StringTable(strings_path)
+        self._cache: dict[int, Card] = {}
+    
+    def resolve_alias(self, card_id: int) -> int:
+        cur = self.conn.execute("SELECT alias FROM datas WHERE id=?", (card_id,))
+        row = cur.fetchone()
+        if row and row[0] != 0:
+            return row[0]
+        return card_id
+    
+    def get_card(self, card_id: int) -> Optional[Card]:
+        """获取卡片（含别名解析+缓存）"""
+        card_id = self.resolve_alias(card_id)
+        if card_id in self._cache:
+            return self._cache[card_id]
+        
+        card = self._load_card(card_id)
+        if card:
+            self._cache[card_id] = card
+        return card
+    
+    def _load_card(self, card_id: int) -> Optional[Card]:
+        cur = self.conn.execute(
+            "SELECT d.id, d.ot, d.alias, d.setcode, d.type, d.atk, d.def, "
+            "d.level, d.race, d.attribute, d.category, "
+            "t.name, t.desc, t.str1 "
+            "FROM datas d LEFT JOIN texts t ON d.id=t.id "
+            "WHERE d.id=?",
+            (card_id,)
+        )
+        row = cur.fetchone()
+        if not row:
+            return None
+        
+        type_val = row[4]
+        atk_raw = row[5]
+        def_raw = row[6]
+        level_raw = row[7]
+        race_code = row[8]
+        attr_code = row[9]
+        name = row[11] or ""
+        desc = row[12] or ""
+        pend_effect = row[13] or ""
+        
+        return self._build_card(
+            card_id, name, type_val, atk_raw, def_raw, level_raw,
+            race_code, attr_code, desc, pend_effect, row[3]  # setcode
+        )
+    
+    def _build_card(self, cid: int, name: str, type_val: int,
+                    atk_raw: int, def_raw: int, level_raw: int,
+                    race_code: int, attr_code: int,
+                    desc: str, pend_effect: str, setcode: int) -> Card:
+        """从原始数据构建Card对象"""
+        
+        # 卡片大类
+        if type_val & TYPE_MONSTER:
+            card_type = CardType.MONSTER
+        elif type_val & TYPE_SPELL:
+            card_type = CardType.SPELL
+        elif type_val & TYPE_TRAP:
+            card_type = CardType.TRAP
+        else:
+            card_type = CardType.MONSTER  # fallback
+        
+        # 怪兽子类型
+        monster_type = None
+        spell_type = None
+        trap_type = None
+        
+        if card_type == CardType.MONSTER:
+            if type_val & TYPE_LINK: monster_type = MonsterType.LINK
+            elif type_val & TYPE_XYZ: monster_type = MonsterType.XYZ
+            elif type_val & TYPE_SYNCHRO: monster_type = MonsterType.SYNCHRO
+            elif type_val & TYPE_FUSION: monster_type = MonsterType.FUSION
+            elif type_val & TYPE_RITUAL: monster_type = MonsterType.RITUAL
+            elif type_val & TYPE_PENDULUM: monster_type = MonsterType.PENDULUM
+            elif type_val & TYPE_EFFECT: monster_type = MonsterType.EFFECT
+            elif type_val & TYPE_NORMAL: monster_type = MonsterType.NORMAL
+            else: monster_type = MonsterType.EFFECT
+        elif card_type == CardType.SPELL:
+            if type_val & TYPE_QUICKPLAY: spell_type = SpellType.QUICKPLAY
+            elif type_val & TYPE_RITUAL: spell_type = SpellType.RITUAL
+            elif type_val & TYPE_CONTINUOUS: spell_type = SpellType.CONTINUOUS
+            elif type_val & TYPE_EQUIP: spell_type = SpellType.EQUIP
+            elif type_val & TYPE_FIELD: spell_type = SpellType.FIELD
+            else: spell_type = SpellType.NORMAL
+        elif card_type == CardType.TRAP:
+            if type_val & TYPE_COUNTER: trap_type = TrapType.COUNTER
+            elif type_val & TYPE_CONTINUOUS: trap_type = TrapType.CONTINUOUS
+            else: trap_type = TrapType.NORMAL
+        
+        # ATK/DEF
+        atk = self._normalize_atk(atk_raw, monster_type)
+        def_ = self._normalize_def(def_raw, monster_type)
+        
+        # 等级/阶级/灵摆刻度/LINK
+        level = None
+        rank = None
+        link_rating = None
+        pendulum_scale = None
+        
+        level_or_rank = level_raw & 0xFF
+        if monster_type == MonsterType.LINK:
+            link_rating = level_or_rank
+        elif monster_type == MonsterType.XYZ:
+            rank = level_or_rank
+        else:
+            level = level_or_rank if level_or_rank > 0 else None
+        
+        if type_val & TYPE_PENDULUM:
+            left_scale = (level_raw >> 24) & 0xFF
+            right_scale = (level_raw >> 16) & 0xFF
+            pendulum_scale = left_scale or right_scale
+        
+        # 链接箭头
+        link_arrows = set()
+        link_arrow_count = 0
+        if monster_type == MonsterType.LINK and def_raw > 0:
+            arrow_map = {
+                0x1: "↙", 0x2: "↓", 0x4: "↘",
+                0x8: "←", 0x20: "→",
+                0x40: "↖", 0x80: "↑", 0x100: "↗",
+            }
+            for mask, arrow in arrow_map.items():
+                if def_raw & mask:
+                    link_arrows.add(arrow)
+            link_arrow_count = len(link_arrows)
+        
+        # 属性
+        attribute = ""
+        for mask, attr_name in sorted(ATTRIBUTE_MAP.items(), reverse=True):
+            if attr_code & mask:
+                attribute = attr_name
+                break
+        
+        # 种族
+        race = RACE_MAP.get(race_code, "")
+        
+        # 特性标记
+        is_tuner = bool(type_val & TYPE_TUNER)
+        is_gemini = bool(type_val & TYPE_GEMINI)
+        is_spirit = bool(type_val & TYPE_SPIRIT)
+        is_flip = bool(type_val & TYPE_FLIP)
+        is_toon = bool(type_val & TYPE_TOON)
+        is_union = bool(type_val & TYPE_UNION)
+        is_trap_monster = bool(type_val & TYPE_TRAP_MONSTER)
+        
+        # 字段（setcode是64位整数，每16位一组，最多4个字段）
+        archetypes = set()
+        for i in range(4):
+            sc = (setcode >> (16 * i)) & 0xFFFF
+            if sc == 0:
+                continue
+            archetype_name = self.string_table.setnames.get(sc, "")
+            if archetype_name:
+                archetypes.add(archetype_name)
+        
+        # 仪式魔法卡名
+        ritual_spell_required = ""
+        rm = re.search(r'「([^」]+)」降临', desc)
+        if rm:
+            ritual_spell_required = rm.group(1)
+        
+        # 卡名替代
+        treated_as_name = ""
+        tm = re.search(r'(?:这张卡的)?卡名(?:只要在[^存]*存在)?当作「([^」]+)」使用', desc)
+        if tm:
+            treated_as_name = tm.group(1)
+        
+        # P44-GAP-4: named_references from cost_text too
+        # extract cost_text by finding effects with cost patterns
+        cost_text = ''
+        for line in desc.split(chr(10)):
+            if re.search(r'(?:解放|丢弃|送去墓地|除外|回到手卡).{0,10}才能发动', line):
+                cost_text += line
+        
+        # named_references（出现在「」中的卡名引用，扫描完整文本含cost_text）
+        named_refs = set()
+        field_refs = set()
+        full_text = desc + cost_text
+        for ref_match in re.finditer(r'「([^」]+)」', full_text):
+            ref_name = ref_match.group(1)
+            if ref_name == name or ref_name == ritual_spell_required:
+                continue
+            # 检查是否是字段名
+            is_archetype = any(ref_name in an for an in archetypes) or \
+                           any(ref_name in sn for sn in self.string_table.setnames.values())
+            if is_archetype:
+                field_refs.add(ref_name)
+            else:
+                named_refs.add(ref_name)
+        
+        # cannot_be_special_summoned / cannot_be_normal_summoned
+        cannot_be_ss = "不能特殊召唤" in desc
+        cannot_be_ns = "不能通常召唤" in desc
+        
+        # 效果文本推断Spirit（P41-2）
+        inferred_spirit = False
+        if not is_spirit and monster_type in (MonsterType.EFFECT, MonsterType.NORMAL):
+            if "召唤·反转的回合的结束阶段" in desc and "回到持有者手卡" in desc:
+                inferred_spirit = True
+            elif "召唤·特殊召唤的回合的结束阶段" in desc and "回到手卡" in desc:
+                inferred_spirit = True
+        
+        card = Card(
+            id=cid, name=name, card_type=card_type,
+            monster_type=monster_type, spell_type=spell_type, trap_type=trap_type,
+            attribute=attribute, race=race, level=level, rank=rank,
+            link_rating=link_rating, link_arrows=link_arrows,
+            link_arrow_count=link_arrow_count,
+            pendulum_scale=pendulum_scale, atk=atk, def_=def_,
+            effect_text=desc, pendulum_effect=pend_effect,
+            archetypes=archetypes,
+            named_references=named_refs,
+            field_references=field_refs,
+            is_tuner=is_tuner, is_gemini=is_gemini, is_spirit=is_spirit,
+            inferred_spirit=inferred_spirit,
+            is_flip=is_flip, is_toon=is_toon, is_union=is_union,
+            is_trap_monster=is_trap_monster,
+            ritual_spell_required=ritual_spell_required,
+            treated_as_name=treated_as_name,
+            cannot_be_special_summoned=cannot_be_ss,
+            cannot_be_normal_summoned=cannot_be_ns,
+        )
+        return card
+    
+    @staticmethod
+    def _normalize_atk(raw: int, monster_type) -> Optional[int]:
+        if raw < 0: return None
+        return raw
+    
+    @staticmethod
+    def _normalize_def(raw: int, monster_type) -> Optional[int]:
+        if monster_type == MonsterType.LINK: return None
+        if raw < 0: return None
+        return raw
+    
+    def get_card_by_name(self, name: str) -> Optional[Card]:
+        """根据卡名查找卡片"""
+        cur = self.conn.execute(
+            "SELECT d.id FROM datas d JOIN texts t ON d.id=t.id WHERE t.name=?",
+            (name,)
+        )
+        row = cur.fetchone()
+        if row:
+            return self.get_card(row[0])
+        return None
+    
+    def load_deck(self, deck_path: str) -> list[Card]:
+        """
+        加载卡组文件（YDK格式或每行一个卡号）
+        返回 Card 对象列表
+        """
+        cards = []
+        with open(deck_path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or line.startswith("!"):
+                    continue
+                try:
+                    card_id = int(line)
+                    card = self.get_card(card_id)
+                    if card:
+                        cards.append(card)
+                except ValueError:
+                    # 可能是卡名，跳过
+                    pass
+        return cards
+    
+    def load_deck_by_names(self, names: list[str]) -> list[Card]:
+        """根据卡名列表加载卡组"""
+        cards = []
+        for name in names:
+            card = self.get_card_by_name(name)
+            if card:
+                cards.append(card)
+        return cards

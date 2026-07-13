@@ -1,0 +1,261 @@
+"""
+scoring/mat.py v3 — D₄ 对局相性（完整对手卡组分析）
+含§6.1-6.3全部内容 + P39修复项
+"""
+
+from model.card import Card, CardType, MonsterType, Effect, TriggerCondition
+from probability_tables import clamp
+
+
+def calculate_mat(card: Card, opponent_deck: list[Card] | None) -> float | None:
+    if opponent_deck is None:
+        return None
+    db = _calc_db(card, opponent_deck)
+    obb = _calc_obb(card, opponent_deck)
+    vul = _calc_vul(card, opponent_deck)
+    mat = 0.35 * db + 0.35 * obb + 0.30 * vul
+    return round(clamp(mat, 0, 10), 1)
+
+
+# ===== 对手卡组画像 =====
+
+def _profile_opponent(opp: list[Card]) -> dict:
+    """构建对手卡组画像"""
+    monsters = [c for c in opp if c.card_type == CardType.MONSTER]
+    spells = [c for c in opp if c.card_type == CardType.SPELL]
+    traps = [c for c in opp if c.card_type == CardType.TRAP]
+
+    return {
+        "monster_count": len(monsters),
+        "spell_count": len(spells),
+        "trap_count": len(traps),
+        "avg_atk": sum(c.atk for c in monsters if c.atk) / max(len([c for c in monsters if c.atk]), 1),
+        "max_atk": max((c.atk for c in monsters if c.atk), default=0),
+        "handtraps": sum(1 for c in opp for e in c.effects
+                         if e.spell_speed >= 2 and '手卡' in (e.condition_text + e.effect_text)),
+        "negates": sum(1 for c in opp for e in c.effects
+                       for a in e.atoms if a.type and a.type.startswith("NEGATE")),
+        "removals": sum(1 for c in opp for e in c.effects
+                        for a in e.atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN",
+                                                       "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY")),
+        "floodgates": sum(1 for c in opp for e in c.effects
+                          for a in e.atoms if a.type and a.type.startswith("LOCK")),
+        "has_counter_trap": any(c.trap_type and c.trap_type.name == "COUNTER" for c in traps),
+        "archetypes": set().union(*(c.archetypes for c in opp)),
+    }
+
+
+# ===== DB: Disruption Bypass (§6.1) =====
+
+def _calc_db(card: Card, opp: list[Card]) -> float:
+    """C能否绕过对手的阻抗体系"""
+    profile = _profile_opponent(opp)
+    score = 5.0
+    total_threats = profile["handtraps"] + profile["negates"] + profile["removals"] + profile["floodgates"]
+
+    # 1. Spell Speed优势
+    max_ss = max((e.spell_speed for e in card.effects), default=1)
+    score += (max_ss - 1) * 0.8
+
+    # SS3对SS2的绝对优势
+    if max_ss == 3:
+        score += 1.5
+
+    # 2. 抗性检测
+    immunities = 0
+    for e in card.effects:
+        for a in e.atoms:
+            at = a.type or ""
+            if at == "TARGET_IMMUNE" or at == "TARGET_IMMUNE_CANNOT_BE_TARGETED":
+                immunities += 1
+                score += 1.2
+            elif at == "EFFECT_DESTROY_IMMUNE":
+                immunities += 1
+                score += 1.5
+            elif at == "BATTLE_DESTROY_IMMUNE":
+                immunities += 1
+                score += 0.8
+            elif at == "UNAFFECTED_BY_SPECIFIC_CARD":
+                immunities += 1
+                score += 0.6
+            elif at == "TRIBUTE_IMMUNE":
+                immunities += 1
+                score += 0.5
+
+    # 3. 代破 = 软阻抗绕过
+    has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.effects)
+    if has_sub: score += 0.8
+
+    # 4. 手坑检测 — C能否从手卡发动（最佳DB方式）
+    has_hand_activation = any(
+        '手卡' in (e.condition_text + e.effect_text) and e.spell_speed >= 2
+        for e in card.effects
+    )
+    if has_hand_activation: score += 1.5
+
+    # 5. 反制免疫（ANTI_CHAIN）
+    has_anti_chain = any(a.type == "ANTI_CHAIN" for e in card.effects for a in e.atoms)
+    if has_anti_chain: score += 2.0
+
+    # 6. 通常怪兽天生免疫效果无效化（P37）
+    if card.monster_type == MonsterType.NORMAL:
+        score += 0.5
+
+    # 7. 对手威胁密度修正
+    if total_threats > 20: score -= 1.5
+    elif total_threats > 10: score -= 0.5
+    elif total_threats < 5: score += 1.0
+
+    # 8. 对手有反击陷阱→更难绕过
+    if profile["has_counter_trap"]:
+        score -= 0.5
+
+    # P28-ISSUE-4: 死后拉怪补偿威慑
+    has_float = any(
+        e.trigger_condition.name in ('ON_DESTROYED','ON_SENT_TO_GY','ON_BANISHED','ON_TRIBUTED')
+        and any(a.type and a.type.startswith('SS_') for a in e.atoms)
+        for e in card.effects
+    )
+    if has_float: score += 0.6  # 死后拉怪=对手不敢随意去除
+
+    # P39-6: 零自肃概率期望阈值
+    has_any_self_lock = any(e.self_lock for e in card.effects)
+    if not has_any_self_lock and profile["negates"] >= 3:
+        score += 0.8  # 无自肃+对方有阻抗→C可灵活应对
+
+    return clamp(score, 0, 10)
+
+
+# ===== OBB: Opponent Board Breaking (§6.2) =====
+
+def _calc_obb(card: Card, opp: list[Card]) -> float:
+    """C能否解对手场面"""
+    profile = _profile_opponent(opp)
+    score = 5.0
+
+    # 1. 去除能力统计
+    removal_power = 0.0
+    for e in card.effects:
+        for a in e.atoms:
+            at = a.type or ""
+            removal_values = {
+                "DESTROY": 2.0, "BANISH": 2.5, "BANISH_FACEDOWN": 3.2,
+                "SPIN": 1.8, "SPIN_TO_BOTTOM": 1.9, "BOUNCE": 1.5,
+                "TRIBUTE": 2.5, "SEND_TO_GY": 2.0, "TAKE_CONTROL_FROM_OPPONENT": 2.5,
+            }
+            if at in removal_values:
+                qty = a.quantity if a.quantity < 99 else 3  # '全部'按3张估算
+                removal_power += removal_values[at] * qty
+
+    # 2. 非取对象溢价
+    has_non_target = any(
+        hasattr(e, 'targets_how') and e.targets_how.name == "NON_OBJECT"
+        for e in card.effects
+    )
+    if has_non_target:
+        removal_power *= 1.3
+
+    # 3. 去除效率评分
+    if removal_power > 8: score += 3.5
+    elif removal_power > 5: score += 2.5
+    elif removal_power > 2: score += 1.5
+    elif removal_power > 0: score += 0.5
+
+    # 4. 针对高ATK终端
+    opp_max_atk = profile["max_atk"]
+    if card.atk and card.atk >= opp_max_atk:
+        score += 1.0  # C能战破对手最大怪兽
+    elif card.atk and card.atk >= 2500:
+        score += 0.5
+
+    # 5. 贯穿能力
+    has_piercing = any(a.type == "PIERCING_DAMAGE" for e in card.effects for a in e.atoms)
+    if has_piercing: score += 0.5
+
+    # 6. 对手有封锁→解场难度增加
+    if profile["floodgates"] >= 2: score -= 0.5
+    if profile["floodgates"] >= 4: score -= 1.0
+
+    # 7. 直接攻击能力
+    has_direct = any(a.type == "DIRECT_ATTACK" for e in card.effects for a in e.atoms)
+    if has_direct: score += 0.3
+
+    # 8. 多次攻击
+    has_multi = any(a.type == "MULTI_ATTACK" for e in card.effects for a in e.atoms)
+    if has_multi: score += 0.5
+
+    return clamp(score, 0, 10)
+
+
+# ===== VUL: Vulnerability (§6.3) =====
+
+def _calc_vul(card: Card, opp: list[Card]) -> float:
+    """C在对手面前的脆弱性（得分越高越安全）"""
+    profile = _profile_opponent(opp)
+    score = 5.0
+
+    # 1. ATK脆弱性
+    if card.card_type == CardType.MONSTER and card.atk is not None:
+        atk = card.atk
+        if atk >= 3000: score += 2.5
+        elif atk >= 2500: score += 1.8
+        elif atk >= 2000: score += 1.0
+        elif atk >= 1500: score += 0.3
+        elif atk < 1000: score -= 1.5
+
+        # 对手有多少怪兽能战破C
+        opp_bigger = sum(1 for c in opp if c.atk and card.atk and c.atk > card.atk)
+        score -= opp_bigger * 0.25
+
+    # 2. LINK不能守备
+    if card.monster_type == MonsterType.LINK: score -= 1.0
+
+    # 3. DEF安全度
+    if card.def_value and card.def_value >= 2500: score += 1.2
+    elif card.def_value and card.def_value >= 2000: score += 0.7
+
+    # 4. 抗性
+    for e in card.effects:
+        for a in e.atoms:
+            at = a.type or ""
+            if "IMMUNE" in at: score += 0.8
+
+    # 5. 代破
+    has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.effects)
+    if has_sub: score += 1.0
+
+    # 6. 对手去除密度修正
+    if profile["removals"] > 15: score -= 1.5
+    elif profile["removals"] > 8: score -= 0.5
+
+    # 7. P39-6: 零自肃概率期望阈值
+    has_self_lock = any(
+        e.self_lock for e in card.effects
+    )
+    if not has_self_lock:
+        score += 0.3  # 无自肃 = 更灵活，对手更难预测
+
+    # 8. P39-1: VUL最优表示形式策略
+    # 高DEF卡可守备表示规避战斗破坏
+    if card.def_value and card.def_value >= 2000 and card.atk and card.atk < 2000:
+        score += 0.5  # 守备表示策略价值
+
+    # 9. P37: DEFENSIVE_BURDEN — 高ATK带来的防御负担
+    if card.atk and card.atk >= 3000:
+        score -= 0.3  # 高ATK = 高价值目标，对手优先去除
+
+    # 10. P41-6: 自发离场脆弱性
+    has_self_return = any(a.type == "SELF_RETURN_TO_HAND" for e in card.effects for a in e.atoms)
+    if has_self_return: score += 0.5  # 回手=避免被去除
+    has_self_destruct = any(
+        a.type == "DESTROY" and e.is_mandatory
+        for e in card.effects for a in e.atoms
+        if e.trigger_condition.name in ("ON_SUMMON", "ON_NORMAL_SUMMON")
+    )
+    if has_self_destruct: score -= 2.0  # 出场即自毁 = 极脆弱
+
+    # §9.8: 衍生物特殊脆弱性
+    is_token = card.monster_type and card.monster_type.name == 'TOKEN'
+    if is_token: score -= 3.0  # Token离场即消灭，不能回手/回卡组
+
+    return clamp(score, 1, 10)
