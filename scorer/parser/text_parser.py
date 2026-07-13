@@ -295,8 +295,14 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     # 分段条件/效果文本
     parse_effect_parts(eff, text)
 
-    # 触发条件 — 使用原始文本（含"才能发动"等分割关键词）
-    eff.trigger_condition = detect_trigger(text, card)
+    # P47: AlternativeTrigger 优先级高于 ON_FLIP 和 ON_* (§2.4.3)
+    alt = build_alternative_trigger(text)
+    if alt:
+        eff.alternative_trigger = alt
+        eff.trigger_condition = T.ON_ANY  # AlternativeTrigger 覆盖具体触发条件
+    else:
+        # 触发条件 — 使用原始文本（含"才能发动"等分割关键词）
+        eff.trigger_condition = detect_trigger(text, card)
 
     if eff.trigger_condition in (T.SUMMON_RULE, T.NAME_TREATED_AS_ARCHETYPE, T.NAME_TREATED_AS_SPECIFIC_CARD):
         return eff
