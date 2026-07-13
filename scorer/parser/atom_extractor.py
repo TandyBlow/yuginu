@@ -301,7 +301,20 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     # Token / 衍生物
     elif '衍生物' in text or 'token' in text.lower():
         qty = int(m.group(1)) if (m := re.search(r'(\d+)只', text)) else 1
-        atoms.append(AtomEffect(type="SS_TOKEN", base_value=1.3, quantity=qty, scopes_groups=scopes))
+        # P54-FIX-3: SS_TOKEN target_owner——区分己方/对方/双方token
+        token_value = 1.3  # 默认：己方token
+        target_owner = "SELF"
+        if re.search(r'在双方场上', text) or re.search(r'各自.*?只', text):
+            # BOTH: 对方token的负面抵消部分自身价值
+            # opponent_util_factor默认0.8（中等威胁）
+            token_value = 1.3 + (-0.5 * 0.8)  # = 0.9
+            target_owner = "BOTH"
+        elif re.search(r'在对方场上', text):
+            # 仅在对方场上特召→负收益（为对方提供素材/祭品）
+            token_value = -0.5 * 0.8  # = -0.4
+            target_owner = "OPPONENT"
+        atoms.append(AtomEffect(type="SS_TOKEN", base_value=token_value, quantity=qty,
+                                scopes_groups=scopes, target_owner=target_owner))
 
     # 守备表示特召
     if '守备表示特殊召唤' in text and atoms:

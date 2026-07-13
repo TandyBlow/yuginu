@@ -171,6 +171,12 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
         tword_mult = 1.0
     mandatory_mult = 1.1 if effect.is_mandatory else 1.0
 
+    # P53-ARCH-9: SPECIALLY_SUMMONED_BY_OWN_RULE出场方式条件折扣×0.7
+    # 通过自身SUMMON_RULE特殊召唤的怪兽，其PASSIVE/AUTO_APPLY效果受出场方式条件约束
+    from model.card import SummonOrigin
+    if effect.summon_origin_requirement == SummonOrigin.SPECIAL_SUMMONED_BY_OWN_RULE:
+        timing_mult *= 0.70  # 出场方式条件折扣
+
     # PASSIVE_SUBSTITUTE 特殊处理
     if effect.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
         timing_mult = 1.0  # 代破始终适用
@@ -304,6 +310,20 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
                     scaled_base = val
                     break
             base *= (scaled_base / 0.5)  # 相对于默认base=0.5的修正比例
+
+        # P53-ARCH-8: ATK_BECOME/DEF_BECOME非线性超量级映射
+        # 当目标ATK/DEF≥5000时，自动切换到非线性映射替代原线性公式
+        if atom.type in ("ATK_BECOME", "DEF_BECOME") and atom.quantity >= 5000:
+            from probability_tables import ATK_NORM, DEF_NORM
+            target_val = atom.quantity
+            norm_table = ATK_NORM if atom.type == "ATK_BECOME" else DEF_NORM
+            nonlinear_val = 0.0
+            for (hi, lo, nv) in norm_table:
+                if target_val >= hi and (lo is None or target_val <= lo):
+                    nonlinear_val = nv
+                    break
+            # 替代线性公式：原值=base，现用非线性映射值×0.4
+            base = nonlinear_val * 0.4
 
         atom_value = base * quality * source * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
         # §3.4: symmetry_multiplier——双方对称效果→×0.80

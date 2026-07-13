@@ -30,12 +30,15 @@ def calculate_efficiency(card: Card) -> float:
                 "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": 2.0,
             }
             raw_cost = cost_weights.get(cost.type, 0.5) * cost.quantity
+            # P52-ARCH-1: cost_effective（含condition_rarity和synergy_rebate修正）
+            cost_effective = raw_cost * (1.0 + cost.condition_rarity_penalty) * (1.0 - min(cost.synergy_rebate, 0.40))
             # P52-FIX-5: conditional_cost_penalty
             # 反映"成本不是随时可支付"的经济代价
+            # 注：公式使用cost_effective（含所有修正）而非raw_cost
             if cost.availability_factor < 1.0:
-                conditional_penalty = raw_cost * (1.0 - cost.availability_factor)
-                raw_cost += conditional_penalty
-            total_cost += raw_cost
+                conditional_penalty = cost_effective * (1.0 - cost.availability_factor)
+                cost_effective += conditional_penalty
+            total_cost += cost_effective
     
     # 隐性cost：通召权消耗
     if card.card_type == CardType.MONSTER and card.level and card.level <= 4:

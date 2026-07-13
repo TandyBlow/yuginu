@@ -106,17 +106,27 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         ) if any(eff.costs for eff in card.effects) else 1.0
         base = clamp(3.0 + rule_cost * 2.0, 1.0, 9.0)
         # P53-FIX-4: summon_rule_cost_ease
-        has_ss_enablers = any(
-            a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY")
+        # 公式: min(1.0, 0.15 + 0.3×(D中增加通召权卡数/40) + 0.6×(D中"可以作为N只解放"卡数/40) + 0.8×(D中能产生衍生物卡数/40))
+        has_extra_ns = any(
+            a.type == "NORMAL_SUMMON_COST_REDUCTION"
             for other in deck if other.name != card.name
             for eff in other.effects for a in eff.atoms
+        )
+        double_tribute_support = sum(
+            1 for other in deck if other.name != card.name
+            for eff in other.effects for a in eff.atoms
+            if a.type == "TRIBUTE_SUBSTITUTE_DOUBLE"
         )
         token_support = sum(
             1 for other in deck if other.name != card.name
             for eff in other.effects for a in eff.atoms if a.type == "SS_TOKEN"
         )
-        tribute_ease = min(1.0, 0.15 + 0.3 * (has_ss_enablers * 2 / max(len(deck), 1))
-                           + 0.6 * (token_support / max(len(deck), 1)))
+        d_size = max(len(deck), 1)
+        tribute_ease = min(1.0,
+                           0.15
+                           + 0.3 * (min(1, has_extra_ns * 2) / max(d_size / 40.0, 1))
+                           + 0.6 * (double_tribute_support / max(d_size / 40.0, 1))
+                           + 0.8 * (token_support / max(d_size / 40.0, 1)))
         base += tribute_ease * 1.5
         return clamp(base, 1, 10)
     

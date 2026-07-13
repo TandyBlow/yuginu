@@ -195,11 +195,25 @@ def toon_isd_adjustment(card: Card, deck: list[Card]) -> float:
 def xyz_change_path_bonus(card: Card, deck: list[Card]) -> float:
     if card.monster_type and card.monster_type.name != 'XYZ': return 0.0
     bonus = 0.0
+    # 检查是否有USE_RESTRICTION（"不能作为超量素材"）
+    # P54-FIX-4: USE_RESTRICTION不阻止XYZ_CHANGE_PATH（叠放召唤不经过标准超量召唤流程）
+    # 若C有XYZ_CHANGE_PATH且use_restriction类型为"不能作为XYZ素材"→该restriction不降低ISD
+    has_xyz_material_restriction = any(
+        e.trigger_condition.name == 'USE_RESTRICTION' and ('超量素材' in e.effect_text or 'XYZ素材' in e.effect_text)
+        for e in card.effects
+    )
     # 检查D中是否有可叠放的同阶级怪兽
+    has_same_rank_xyz = False
     for other in deck:
         if other.monster_type and other.monster_type.name == 'XYZ' and other.rank == card.rank:
-            bonus += 0.8  # 可叠放 = ISD降低
+            has_same_rank_xyz = True
             break
+    if has_same_rank_xyz:
+        if has_xyz_material_restriction:
+            # XYZ_CHANGE_PATH豁免："不能作为超量素材"不影响叠放召唤
+            bonus += 0.8  # 叠放路径仍可用，不降低
+        else:
+            bonus += 0.8  # 可叠放 = ISD降低
     return bonus
 
 # P45-GAP-COUNTERATK: 指示物驱动动态ATK估算

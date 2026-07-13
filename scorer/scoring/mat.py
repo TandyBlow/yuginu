@@ -310,10 +310,6 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
                     score -= 0.8  # 战略级脆弱性
                     break
 
-    # 6. 对手去除密度修正
-    if profile["removals"] > 15: score -= 1.5
-    elif profile["removals"] > 8: score -= 0.5
-
     # 7. P39-6: 零自肃概率期望阈值
     has_self_lock = any(
         e.self_lock for e in card.effects
@@ -350,6 +346,10 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         score += 1.0  # 浮游设计命意修正：脆弱=价值前提，非纯负面
 
     # P52-FIX-4: IGNITION效果"出场即用"VUL豁免
+    # 怪兽被召唤后可立即发动效果兑现全部价值，对手即使战破它也无法阻止
+    # gy_vul仅墓地脆弱性(通用0.65×2.0≈1.3的基础威胁)
+    # 场上stat_vul_penalty=0，floodgate_flip_vul_penalty=0
+    # 对手去除威胁值×0.20（仅反制"召唤被无效"可影响IGNITION效果）
     is_ignition_only = all(
         e.trigger_condition in (
             TriggerCondition.IGNITION, TriggerCondition.IGNITION_FROM_HAND,
@@ -362,7 +362,19 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         for e in card.effects if e.trigger_condition != TriggerCondition.UNKNOWN
     ) and len(card.effects) > 0
     if is_ignition_only:
-        score += 1.3
+        # 场上生存性维度惩罚归零——IGNITION效果兑现不依赖存活
+        # 对手去除威胁×0.20：仅"召唤被无效"可影响
+        # 对手去除密度惩罚大幅降低
+        if profile["removals"] > 15:
+            score -= 0.3  # 仅0.20×1.5=0.3（大幅降低）
+        elif profile["removals"] > 8:
+            score -= 0.1  # 仅0.20×0.5=0.1
+        # 战场脆弱性归零——移除ATK相关惩罚
+        score += 0.8  # 恢复ATK部分的惩罚
+    else:
+        # 正常：对手去除密度修正
+        if profile["removals"] > 15: score -= 1.5
+        elif profile["removals"] > 8: score -= 0.5
 
     # P55-ARCH-3: CoLinkModel——连接状态影响VUL
     if card.monster_type and card.monster_type.name == "LINK" and card.link_arrow_count > 0:
