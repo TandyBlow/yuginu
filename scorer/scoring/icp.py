@@ -450,6 +450,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
         TriggerCondition.PASSIVE_META_GRANT,
         TriggerCondition.PENDULUM_SCALE_PASSIVE,
         TriggerCondition.FIELD_ARCHETYPE_LIMIT,
+        TriggerCondition.PASSIVE_CONDITIONAL_SELF_DESTROY,
     ):
         mult = min(mult, 1.0)
 
@@ -889,6 +890,7 @@ def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
               TriggerCondition.PASSIVE_META_GRANT,
               TriggerCondition.PENDULUM_SCALE_PASSIVE,
               TriggerCondition.FIELD_ARCHETYPE_LIMIT,
+              TriggerCondition.PASSIVE_CONDITIONAL_SELF_DESTROY,
               TriggerCondition.AUTO_APPLY_ON_SUMMON,
               TriggerCondition.SUMMON_RULE):
         return True

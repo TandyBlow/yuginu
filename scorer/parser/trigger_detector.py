@@ -88,7 +88,7 @@ def _rule_conditional_self_destroy(rule, text, card):
     """「没有场地魔法存在的场合这张卡破坏」"""
     if re.search(r'(?:没有|不存在).{0,20}(?:场合|时).{0,5}这张卡破坏', text):
         if not re.search(r'才能发动|的场合才能', text):
-            return TC.PASSIVE
+            return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
     return None
 
 
@@ -152,7 +152,7 @@ def _rule_passive(rule, text, card):
         return TC.PASSIVE
     # PASSIVE_CONDITIONAL_SELF_DESTROY: "没有XX的场合这张卡破坏"
     if re.search(r'没有.{0,30}(?:的场合|时).{0,5}这张卡破坏', text) and '才能发动' not in text:
-        return TC.PASSIVE
+        return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
     # AUTO_APPLY stat: "用原本攻击力上升" / "用原本攻击力和原本守备力上升"
     if re.search(r'用原本(?:攻击力|守备力|攻击力和原本守备力)(?:上升|变成)', text) and '才能发动' not in text:
         return TC.PASSIVE
@@ -446,7 +446,7 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
     if tc in (TC.PASSIVE, TC.PASSIVE_SUBSTITUTE, TC.SUMMON_RULE, TC.AUTO_APPLY_ON_SUMMON,
               TC.USE_RESTRICTION, TC.USE_FACILITATION, TC.PASSIVE_META_GRANT,
               TC.NAME_TREATED_AS_ARCHETYPE, TC.NAME_TREATED_AS_SPECIFIC_CARD,
-              TC.PENDULUM_SCALE_PASSIVE):
+              TC.PENDULUM_SCALE_PASSIVE, TC.PASSIVE_CONDITIONAL_SELF_DESTROY):
         return 0
     # P57-FIX-1: 灵摆效果spell_speed推演
     is_pendulum_zone = (hasattr(eff.activation_source, 'name') and eff.activation_source.name == "PENDULUM_ZONE")
@@ -457,7 +457,7 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
             return 2  # 响应型灵摆效果=魔法卡效果→SS2
         if tc in (TC.IGNITION, TC.IGNITION_FROM_PENDULUM_ZONE):
             return 1  # 灵摆区起动效果→效仿通常魔法
-        if tc in (TC.PASSIVE, TC.PASSIVE_META_GRANT):
+        if tc in (TC.PASSIVE, TC.PASSIVE_META_GRANT, TC.PASSIVE_CONDITIONAL_SELF_DESTROY):
             return 0
     if card.card_type == CardType.TRAP and card.trap_type and card.trap_type.name == "COUNTER":
         return 3

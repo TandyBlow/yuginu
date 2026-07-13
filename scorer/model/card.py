@@ -133,6 +133,8 @@ class TriggerCondition(Enum):
     CONDITIONAL_NORMAL_SUMMON_MODIFICATION = auto()
     # P51-ARCH-2: 条件性自身行为限制
     PASSIVE_CONDITIONAL_SELF_RESTRICTION = auto()
+    # P50-ARCH-1: 状态条件自毁（环境依赖型持续脆弱性——spell_speed=0）
+    PASSIVE_CONDITIONAL_SELF_DESTROY = auto()
     # P54-FIX-7: PASSIVE赋予他者属性
     PASSIVE_META_GRANT = auto()
     UNKNOWN = auto()
