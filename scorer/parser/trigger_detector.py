@@ -766,6 +766,14 @@ def _crule_turn(rule: ConstraintRule, text: str) -> Optional[TriggerConstraint]:
         return TriggerConstraint(constraint_type="OWN_TURN")
     return None
 
+@register_constraint("连锁位置限定", 11.5)
+def _crule_chain_link(rule: ConstraintRule, text: str) -> Optional[TriggerConstraint]:
+    """AFTER_CHAIN_LINK——需要指定连锁位置"""
+    m = re.search(r'连锁(\d+)以上', text)
+    if m:
+        return TriggerConstraint(constraint_type="AFTER_CHAIN_LINK", min_value=int(m.group(1)))
+    return None
+
 @register_constraint("自身位置约束", 12)
 def _crule_self_pos(rule, text):
     if re.search(r'这张卡在墓地存在的', text):
@@ -785,6 +793,9 @@ def _crule_battle(rule, text):
     m = re.search(r'攻击力(\d+)以上.{0,10}(?:怪兽|进行战斗)', text)
     if m:
         return TriggerConstraint(constraint_type="BATTLE_OPPONENT_ATK_RANGE", min_value=int(m.group(1)))
+    # §2.4.2 提取规则10: "这张卡以外的自己怪兽进行战斗" → 复合约束
+    if re.search(r'这张卡以外的自己怪兽进行战斗', text):
+        return TriggerConstraint(constraint_type="SELF_MONSTER_AND_EXCLUDES_SELF")
     if re.search(r'自己怪兽进行战斗', text):
         return TriggerConstraint(constraint_type="SELF_MONSTER_IN_BATTLE")
     if re.search(r'这张卡以外的(?:自己)?怪兽', text):

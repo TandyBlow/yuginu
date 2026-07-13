@@ -222,6 +222,7 @@ TRIGGER_CONSTRAINT: dict[str, float] = {
     "OPPONENT_TURN": 0.70,
     "OWN_TURN": 0.80,
     "BATTLE_OPPONENT_ATK_RANGE": 0.85,
+    "AFTER_CHAIN_LINK": 0.70,
     "GENERIC_TRIGGER_CONSTRAINT": 0.85,
     # P57-ARCH-3: 场上统计比较条件
     "FIELD_STAT_COMPARISON": 0.55,  # 默认P(条件满足)

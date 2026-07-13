@@ -577,6 +577,8 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
             if composite_key and composite_key in QUALITY:
                 lookup_key = composite_key
             base *= QUALITY.get(lookup_key, 0.85)
+        elif ct == "AFTER_CHAIN_LINK" and tc_str == "ON_CHAIN":
+            pass  # ON_CHAIN 已通过 1/(X+2) 公式处理连锁折扣，避免重复
         elif ct in TRIGGER_CONSTRAINT:
             base *= TRIGGER_CONSTRAINT[ct]
         else:
