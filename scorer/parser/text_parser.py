@@ -130,6 +130,8 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
 
     # 提取选择性HARD_OPT声明
     selective_hard_opts = _extract_selective_hard_opt(text)
+    # §2.6: 提取卡名级发动次数限制前导句→存入card.frequency_restriction_source
+    text = _extract_cardname_frequency(text, card)
     text = _filter_psct_notes(text)
     text = _strip_preamble(text, card)
     text = re.sub(r'\u300c[^\u300d]+\u300d\u964d\u4e34[\u3002\uff0c]?', '', text).strip()
@@ -526,6 +528,29 @@ def _extract_activation_source(text: str, eff: Effect) -> ActivationSource:
         return ActivationSource.FIELD
     # 规则10: 默认回退 → FIELD
     return ActivationSource.FIELD
+
+
+# ===== 卡名级频率声明前导句提取（§2.6） =====
+
+def _extract_cardname_frequency(text: str, card: Card) -> str:
+    """提取卡名级发动次数限制前导句，存入card.frequency_restriction_source。
+    格式A（标牌）：「XX」在1回合只能发动1张 → 提取卡名
+    格式B（自指）：这个卡名的卡在1回合只能发动1张 → 不提取（自指）
+    返回剥离该声明后的文本。
+    """
+    # 格式A：标牌格式——「卡名」在1回合只能发动1张
+    m = re.search(r'「([^」]+)」在1回合只能发动1张', text)
+    if m:
+        card.frequency_restriction_source = m.group(1)
+        text = text.replace(m.group(0), '').strip()
+        return text
+    # 格式B：自指格式——这个卡名的卡在1回合只能发动1张 / 这张卡名的卡1回合只能发动1张
+    # 注意：「在」位置差异：这个卡名的卡在1回合 vs 这张卡名的卡1回合
+    if re.search(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张', text):
+        card.frequency_restriction_source = card.name
+        text = re.sub(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张', '', text).strip()
+        return text
+    return text
 
 
 # ===== 选择性HARD_OPT处理 =====

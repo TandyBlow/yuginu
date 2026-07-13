@@ -886,6 +886,8 @@ class Card:
     summon_origin_requirement: SummonOrigin = SummonOrigin.ANY
     # P49-FIX-4: 召唤频率限制（独立于效果频率）
     summon_frequency_restriction: FrequencyRestriction | None = None
+    # §2.6: 卡名级发动次数限制——从「XX」在1回合只能发动1张提取的卡名
+    frequency_restriction_source: str = ""
     # P23: 指名关联参考图边列表
     reference_graph_edges: list = field(default_factory=list)
     # P29: 装备上限限制
