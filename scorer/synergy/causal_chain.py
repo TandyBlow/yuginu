@@ -212,14 +212,28 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                             loop_edges[(c.name, other.name)] = f"TI_{ct}->{card_types.get(other.name, 'MONSTER')}"
     
     # P57-ARCH-4: 灵摆怪兽的额外卡组闭环
+    # pendulum_loop_stability评估上下文
+    pendulum_density = sum(1 for c2 in deck if c2.pendulum_scale is not None) / max(len(deck), 1)
     for c in deck:
         if c.pendulum_scale is not None:
             # 灵摆怪兽从场上破坏→去额外卡组（非墓地）
             # →通过灵摆召唤回场上→形成EXTRA_DECK闭环
             graph.setdefault(c.name + "@EXTRA", set())
-            graph[c.name].add(c.name + "@EXTRA")  # 场上→额外
+            graph[c.name].add(c.name + "@EXTRA")  # TI_MONSTER→EXTRA_DECK
+            loop_edges[(c.name, c.name + "@EXTRA")] = "TI_MONSTER->EXTRA_DECK"
+            # P57-ARCH-4: PENDULUM_PLACEMENT→PENDULUM_ZONE边
+            graph.setdefault(c.name + "@PENDULUM_ZONE", set())
+            graph[c.name].add(c.name + "@PENDULUM_ZONE")  # TI_MONSTER→PENDULUM_ZONE
+            loop_edges[(c.name, c.name + "@PENDULUM_ZONE")] = "TI_MONSTER->PENDULUM_ZONE"
+            # 灵摆区自毁→去额外卡组
+            graph[c.name + "@PENDULUM_ZONE"].add(c.name + "@EXTRA")  # TI_PENDULUM_ZONE→EXTRA_DECK
+            loop_edges[(c.name + "@PENDULUM_ZONE", c.name + "@EXTRA")] = "TI_PENDULUM_ZONE->EXTRA_DECK"
             if any(other.pendulum_scale is not None for other in deck if other.name != c.name):
-                graph[c.name + "@EXTRA"].add(c.name)  # 额外→场上（灵摆召唤）
+                graph[c.name + "@EXTRA"].add(c.name)  # TI_EXTRA_DECK→MONSTER（灵摆召唤）
+                loop_edges[(c.name + "@EXTRA", c.name)] = "TI_EXTRA_DECK->MONSTER"
+    
+    # P57-ARCH-4: pendulum_loop_stability评估
+    pendulum_stability = _evaluate_pendulum_loop_stability(deck)
     
     # DFS搜索≥3张卡的有向闭环
     total_loop_bonus = 0.0
@@ -251,12 +265,19 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                         edge_types_in_loop.add(loop_edges[(from_base, to_base)])
                     elif (from_base, to_node) in loop_edges:  # also check with @ suffix
                         edge_types_in_loop.add(loop_edges[(from_base, to_node)])
+                    # P57-ARCH-4: also check full node names (for EXTRA/PENDULUM_ZONE edges)
+                    if (from_node, to_node) in loop_edges:
+                        edge_types_in_loop.add(loop_edges[(from_node, to_node)])
+                    elif (from_node, to_base) in loop_edges:
+                        edge_types_in_loop.add(loop_edges[(from_node, to_base)])
                 # cross_type_loop_bonus requires at least 1 cross-type edge
                 has_cross_type_edge = any(
                     "MONSTER->SPELL" in e or "SPELL->MONSTER" in e or 
                     "MONSTER->TRAP" in e or "TRAP->MONSTER" in e or
                     "SPELL->TRAP" in e or "TRAP->SPELL" in e or
-                    "PENDULUM->SPELL" in e or "PENDULUM->TRAP" in e
+                    "PENDULUM->SPELL" in e or "PENDULUM->TRAP" in e or
+                    # P57-ARCH-4: EXTRA_DECK / PENDULUM_ZONE跨区域边
+                    "EXTRA_DECK" in e or "PENDULUM_ZONE" in e
                     for e in edge_types_in_loop
                 )
                 if has_cross_type_edge and len(types_in_loop) < 2:
@@ -265,11 +286,59 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                 
                 # P57-ARCH-4: 跨区域环路额外bonus
                 if any("@EXTRA" in n for n in loop):
-                    loop_value += loop_value * 0.20  # cross_zone_loop_bonus
+                    loop_value += loop_value * 0.20 * pendulum_stability  # cross_zone_loop_bonus × stability
                 
                 total_loop_bonus += loop_value
     
     return min(total_loop_bonus, 1.5)
+
+
+def _evaluate_pendulum_loop_stability(deck: list[Card]) -> float:
+    """P57-ARCH-4: 评估灵摆资源闭环的稳定性
+    
+    三个子因素：
+    (a) 另一刻度的可用性——D中灵摆卡密度
+    (b) 对手去除灵摆刻度的威胁——基于环境S/T去除密度
+    (c) EX区的可用性——取决于是否有链接怪兽解锁额外怪兽区
+    
+    返回: stability ∈ [0.3, 1.0]
+    """
+    pendulum_cards = [c for c in deck if c.pendulum_scale is not None]
+    n_pend = len(pendulum_cards)
+    n_total = max(len(deck), 1)
+    
+    # (a) 另一刻度的可用性：D中灵摆卡密度
+    # 至少2张灵摆卡才能形成完整刻度→需要密度≥10%才有合理可用性
+    density = n_pend / n_total
+    if n_pend < 2:
+        scale_availability = 0.0  # 无法形成双刻度
+    else:
+        scale_availability = min(density * 10.0, 1.0)  # 10%密度=1.0，线性缩放
+    
+    # (b) 对手去除灵摆刻度的威胁
+    # 基于D中对手的S/T去除密度估算（典型环境S/T去除密度≈0.3）
+    # 此处在离线评估中使用保守默认值，在线评估可从环境数据获取
+    opponent_st_removal_threat = 0.30  # 默认对手S/T去除密度
+    # 灵摆刻度存活概率：越低threat→越低稳定性
+    scale_survival = 1.0 - opponent_st_removal_threat * 0.8  # S/T去除主要威胁
+    scale_survival = max(scale_survival, 0.40)
+    
+    # (c) EX区可用性
+    # 默认仅有1个EX怪兽区；若D中有链接怪兽（link_rating≥2）→可解锁额外区
+    has_link_unlocker = any(
+        c.card_type and c.card_type.name == "LINK" and (c.link_rating or 0) >= 2
+        for c in deck
+    )
+    ex_zone_availability = 0.65 if has_link_unlocker else 0.50  # 单EX区=0.50，链接解锁=0.65
+    
+    # 综合稳定性 = 加权调和平均
+    weights = (0.50, 0.25, 0.25)  # 刻度可用性权重最高
+    components = (scale_availability, scale_survival, ex_zone_availability)
+    if sum(components) == 0:
+        return 0.3  # 最低稳定性底线
+    weighted_harmonic = sum(weights) / sum(w / max(c, 0.05) for w, c in zip(weights, components))
+    
+    return clamp(weighted_harmonic, 0.3, 1.0)
 
 
 def _find_all_cycles(graph: dict[str, set[str]], current: str,
