@@ -71,6 +71,14 @@ def detect_passive_meta_grant(effect_text: str) -> tuple[MetaEffectType | None, 
         scope = _parse_scope_from_desc(scope_desc, "FIELD")
         return MetaEffectType.META_COUNTER_PROTECTION, scope, "COUNTER"
 
+    # 模式7（§2.3.2.1 SYNC）：spell_speed降级——不能对应这张卡的效果发动把效果发动
+    # 示例："不能对应这张卡的效果的发动把效果发动"、"不能对应这个效果把效果发动"
+    # 反制类效果将其他卡效果从SS2降为SS1（在连锁中无法响应）
+    if re.search(r'不能对应.{0,15}发动', effect_text):
+        scope = [ScopeCondition(scope_type="LOCATION", value="FIELD"),
+                 ScopeCondition(scope_type="OPPONENT_ONLY", value="true")]
+        return MetaEffectType.META_SPELL_SPEED_DOWNGRADE, scope, "SPELL_SPEED"
+
     return None, [], ""
 
 

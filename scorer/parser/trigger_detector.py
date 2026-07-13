@@ -455,7 +455,8 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
             return 2
     if card.card_type == CardType.MONSTER and '对方' in text:
         # P48-EMP-3: 放宽为30字符以覆盖长状语
-        if re.search(r'对方.{0,30}(?:特殊召唤|召唤|把怪兽|把卡|发动|进行)', text):
+        # PXX-SYNC: 扩展动作动词集以覆盖除外/破坏/送去墓地/回到等触发事件（§2.3.1 banished triggers）
+        if re.search(r'对方.{0,30}(?:特殊召唤|召唤|把怪兽|把卡|发动|进行|除外|破坏|送去墓地|回到|返回)', text):
             return 2
     # ON_OTHER_CARD_ACTIVATE + 手卡发动 = 天然SS2（灰流丽/屋敷童型）
     if tc == TC.ON_OTHER_CARD_ACTIVATE and re.search(r'(?:从手卡|把这张卡从手卡).{0,10}(?:丢弃|送去墓地)', text):
