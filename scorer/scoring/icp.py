@@ -1223,9 +1223,39 @@ def _calc_meta_effect_synergy(card: Card, deck: list[Card]) -> float:
 
 # ===== P54-FIX-5: 共享OPT max聚合调整 =====
 
+# ===== 共享OPT检测辅助函数（§2.5 spec对齐） =====
+
+def detect_shared_opt_effects(card: Card) -> list[list[Effect]]:
+    """检测卡片的共享OPT效果组，返回效果组列表。
+    每组中所有effect共享同一次使用次数（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）。
+    例：自奏之阶（Crescendo）→ ①和②共享OPT → [[eff_1, eff_2]]
+    """
+    shared_groups: dict[int, list[Effect]] = {}
+    for eff in card.effects:
+        if eff.shared_opt_group is not None:
+            gid = eff.shared_opt_group
+            shared_groups.setdefault(gid, []).append(eff)
+    return list(shared_groups.values())
+
+
+def extract_affected_effect_numbers(card: Card) -> list[int]:
+    """从卡片文本中提取共享OPT声明的受影响的编号列表。
+    如"这个卡名的①②的效果1回合只能有1次使用其中任意1个" → [1, 2]
+    """
+    m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合只能有1次使用其中任意1个', card.effect_text)
+    if m:
+        numbers = []
+        for ch in m.group(1):
+            num = ord(ch) - ord('\u2460') + 1
+            numbers.append(num)
+        return numbers
+    return []
+
+
 def _shared_opt_adjustment(card: Card) -> float:
     """共享OPT（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）
-    效果组使用max聚合+flexibility_bonus而非求和
+    效果组使用max聚合+flexibility_bonus而非求和。
+    同时填充card.effect_group_icp[group_id] = aggregated_value。
     """
     shared_groups: dict[int, list[float]] = {}
     for effect in card.effects:
@@ -1239,12 +1269,15 @@ def _shared_opt_adjustment(card: Card) -> float:
             shared_groups.setdefault(gid, []).append(eff_val)
 
     adjustment = 0.0
+    card.effect_group_icp.clear()
     for gid, values in shared_groups.items():
         if len(values) >= 2:
             sum_val = sum(values)
             max_val = max(values)
             flexibility_bonus = 0.5  # 可选更优项
             adjusted = max_val + flexibility_bonus
+            # 存储聚合值到effect_group_icp（§2.5 spec对齐）
+            card.effect_group_icp[gid] = adjusted
             # 从原始sum中减去过度计分的部分
             overcount = sum_val - adjusted
             adjustment -= overcount

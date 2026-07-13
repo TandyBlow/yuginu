@@ -164,6 +164,7 @@ class FrequencyRestriction(Enum):
     PER_ZONE_ENTRY_ONE_TIME_USE = auto()  # ×1.25
     # P54-FIX-5: 共享OPT（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）
     SHARED_OPT = auto()              # max聚合模式
+    HARD_OPT_PER_EFFECT_VARIANT3 = auto()  # §2.5: 共享OPT变体3（与SHARED_OPT同语义的命名别名）
     # P49-FIX-4: 召唤频率限制（独立于效果频率）
     SUMMON_FREQ_NONE = auto()            # 无召唤频率限制
     SUMMON_FREQ_HARD_OPT_PER_TURN = auto()  # "1回合只能有1次特殊召唤"
@@ -895,6 +896,8 @@ class Card:
     conditional_self_destruct: ConditionalSelfDestruct | None = None
     # §2.4.1.7: IGNITION_FROM_HAND 不占通召权
     requires_normal_summon: bool = True
+    # P54-FIX-5: 共享OPT各效果组max聚合ICP值（由_shared_opt_adjustment填充）
+    effect_group_icp: dict[int, float] = field(default_factory=dict)
     # P45: 二重怪兽状态 / 同盟装备目标 / 陷阱怪兽数值
     gemini_state: GeminiState | None = None
     union_equipped_to: str | None = None
