@@ -758,6 +758,9 @@ class MaterialRequirement:
     attribute_restriction: str = ""      # 属性约束（如"暗"）
     race_restriction: str = ""           # 种族约束（如"龙族"）
     archetype_restriction: str = ""      # 字段约束（如"六武众"）
+    # P28: 等级范围约束（融合/同调素材）
+    level_min: int | None = None        # 最小等级（如"5星以上"→5）
+    level_max: int | None = None        # 最大等级（如"4星以下"→4）
     # P28: 怪兽卡类型约束（链接/同调）
     required_monster_card_type: str = "" # 如"LINK" / "SYNCHRO" / "FUSION" / "XYZ" / "PENDULUM" / "RITUAL"
     # P28: 关系约束（链接素材"卡名不同"）
@@ -783,6 +786,9 @@ class MaterialRequirement:
         # 超量素材：等级约束
         if self.rank is not None:
             constraint_specificities.append(0.75)  # 等级范围约束
+        # 等级范围约束（融合/同调）
+        if self.level_min is not None or self.level_max is not None:
+            constraint_specificities.append(0.85)  # 等级范围约束
         # 属性约束
         if self.attribute_restriction:
             constraint_specificities.append(0.80)

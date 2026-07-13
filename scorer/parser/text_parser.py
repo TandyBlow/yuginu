@@ -1186,17 +1186,23 @@ def _extract_fusion_material2(req: MaterialRequirement, after: str):
 
         level_val = int(level_m.group(1))
 
-        suffix = ''
-
         if level_m.group(2) == '以上':
 
-            suffix = '以上'
+            req.level_min = level_val
+
+            req.level_max = None
 
         elif level_m.group(2) == '以下':
 
-            suffix = '以下'
+            req.level_min = None
 
-        req.extra_constraints = (req.extra_constraints + '；' if req.extra_constraints else '') + f'等级{level_val}{suffix}'
+            req.level_max = level_val
+
+        else:
+
+            req.level_min = level_val
+
+            req.level_max = level_val
 
     # 属性约束（仅第一段未设置时填充）
 
@@ -1274,9 +1280,9 @@ def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bo
 
         specs.append(0.50)
 
-    # 从extra_constraints中检测等级约束
+    # 从level_min/level_max字段检测等级约束
 
-    if '星' in req.extra_constraints:
+    if req.level_min is not None or req.level_max is not None:
 
         specs.append(0.85)
 
