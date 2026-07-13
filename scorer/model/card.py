@@ -423,6 +423,7 @@ class AtomType(Enum):
     META_PROTECTION_GRANT = auto()
     META_ATK_DEF_AURA = auto()
     META_COUNTER_PROTECTION = auto()
+    META_EFFECT_GRANT = auto()
     NEGATIVE_AURA = auto()
     PASSIVE_CONDITIONAL_SELF_DESTROY = auto()
     RIDER_CANNOT_DIRECT_ATTACK = auto()

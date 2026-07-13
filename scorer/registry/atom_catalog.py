@@ -204,6 +204,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "META_ATK_DEF_AURA":             AtomSpec("META_ATK_DEF_AURA", 1.5, "meta", []),
     # ── P57-FIX-3: 元反制保护 ──
     "META_COUNTER_PROTECTION":       AtomSpec("META_COUNTER_PROTECTION", 2.5, "meta", []),
+    # ── EE umbrella (对应 §2.3.2.4 MetaEffectGrant) ──
+    "META_EFFECT_GRANT":              AtomSpec("META_EFFECT_GRANT", 3.0, "meta", []),
     # ── P50-FIX-1: 光环型负面PASSIVE ──
     "NEGATIVE_AURA":                 AtomSpec("NEGATIVE_AURA", -1.5, "misc", []),
     # ── P50-ARCH-1: 状态条件自毁 ──
