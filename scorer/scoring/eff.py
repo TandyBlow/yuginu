@@ -9,10 +9,11 @@ from model.card import Card, CardType, MonsterType
 from utils import clamp
 
 
-def calculate_efficiency(card: Card) -> float:
+def calculate_efficiency(card: Card, deck: list[Card] | None = None) -> float:
     """计算D₅ EFF (0~10)
     P52-FIX-5: EFF分母纳入conditional_cost_penalty
     cost_effective × (1 - availability_factor)
+    P52-ARCH-4: deck参数用于cost_as_effect_flag检测传递
     """
     
     # 总的显式cost
@@ -91,7 +92,7 @@ def calculate_efficiency(card: Card) -> float:
     total_cost += implicit_cost
     
     # 收益：ICP raw（未缩放到0~10前的值）
-    icp_raw = _calculate_icp_raw(card)
+    icp_raw = _calculate_icp_raw(card, deck)
     
     if total_cost < 0.5:
         total_cost = 0.5  # 最低成本
@@ -103,7 +104,7 @@ def calculate_efficiency(card: Card) -> float:
     return round(clamp(eff, 0, 10), 1)
 
 
-def _calculate_icp_raw(card: Card) -> float:
+def _calculate_icp_raw(card: Card, deck: list[Card] | None = None) -> float:
     """计算未缩放的ICP raw值
     
     通过ICP_SCALE_FACTOR反推calculate_icp的原始值，
@@ -111,5 +112,5 @@ def _calculate_icp_raw(card: Card) -> float:
     """
     from scoring.icp import calculate_icp
     from probability_tables import ICP_SCALE_FACTOR
-    icp = calculate_icp(card)
+    icp = calculate_icp(card, deck)
     return max(icp / ICP_SCALE_FACTOR, 0.5)

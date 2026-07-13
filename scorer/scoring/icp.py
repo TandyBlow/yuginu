@@ -19,8 +19,10 @@ from probability_tables import (
 from utils import clamp, lookup_norm
 
 
-def calculate_icp(card: Card) -> float:
-    """计算D₁ ICP（0~10）"""
+def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
+    """计算D₁ ICP（0~10）
+    P52-ARCH-4: deck参数用于cost_as_effect_flag的精确检测
+    """
     total = 0.0
 
     # === 怪兽效果 ===
@@ -99,7 +101,7 @@ def calculate_icp(card: Card) -> float:
 
     # P52-ARCH-4: cost_as_effect_flag自动检测
     # 检测规则：effect产出价值<0.5 且 cost动作可通过TI桥接触发≥2个D中卡
-    _detect_cost_as_effect(card)
+    _detect_cost_as_effect(card, deck)
 
     icp = clamp(total * ICP_SCALE_FACTOR, 0, 10)
     return round(icp, 1)

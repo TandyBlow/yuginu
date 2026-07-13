@@ -17,7 +17,7 @@ def score_card(card: Card, deck: list[Card],
                opponent_deck: list[Card] | None = None,
                combo_paths: list | None = None) -> dict:
     """对单张卡评分"""
-    icp = calculate_icp(card)
+    icp = calculate_icp(card, deck)
     # P56-ARCH-3: 指名卡依赖度折扣
     from scoring.icp import named_card_dependency_score, scope_driven_named_card_requirement
     dep_discount = named_card_dependency_score(card, deck)
@@ -34,7 +34,7 @@ def score_card(card: Card, deck: list[Card],
     from scoring.icp import _detect_cost_as_effect
     _detect_cost_as_effect(card, deck)
     mat = calculate_mat(card, opponent_deck)
-    eff = calculate_efficiency(card)
+    eff = calculate_efficiency(card, deck)
     roles = classify_roles_full(card, deck)
 
     if mat is not None:

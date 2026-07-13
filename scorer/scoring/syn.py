@@ -540,6 +540,9 @@ def _calc_cost_synergy_bonus(card, deck):
     }
     for eff in card.effects:
         for cost in eff.costs:
+            # P52-ARCH-4: cost_as_effect_flag——"成本即价值"标记
+            # (2) TI匹配时cost权重≥effect权重
+            cost_weight_boost = 1.5 if cost.cost_as_effect_flag else 1.0
             # === 被动触发路径（原有） ===
             expected_tc = cost_trigger_map.get(cost.type)
             if expected_tc:
@@ -551,7 +554,7 @@ def _calc_cost_synergy_bonus(card, deck):
                             bb = 0.20
                             if card.archetypes & other.archetypes: bb += 0.10
                             if cost.type in ("COST_BANISH_SELF", "COST_SEND_TO_GY"): bb += 0.08
-                            bonus += bb
+                            bonus += bb * cost_weight_boost
                             break
             
             # === P54-FIX-2: 主动利用路径（新增） ===

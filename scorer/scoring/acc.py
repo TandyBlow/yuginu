@@ -281,18 +281,34 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
                 # 检查cost scope_constraints是否要求场上存在特定卡
                 if cost.scope_constraints:
                     # 用scope约束估算D中符合条件的卡密度
-                    matching_in_D = sum(
+                    # 匹配ARCHETYPE约束
+                    archetype_match = sum(
                         1 for other in deck if other.name != card.name
                         and any(
                             sc.scope_type == "ARCHETYPE" and sc.value in other.archetypes
                             for sc in cost.scope_constraints
                         )
                     )
+                    # 匹配CARD_TYPE约束（如CONTINUOUS_ST, CONTINUOUS_SPELL, CONTINUOUS_TRAP）
+                    card_type_match = sum(
+                        1 for other in deck if other.name != card.name
+                        and any(
+                            sc.scope_type == "CARD_TYPE" and (
+                                (sc.value in ("CONTINUOUS_ST", "CONTINUOUS_SPELL", "SPELL") and other.card_type.name == "SPELL")
+                                or (sc.value in ("CONTINUOUS_ST", "CONTINUOUS_TRAP", "TRAP") and other.card_type.name == "TRAP")
+                                or (sc.value == "MONSTER" and other.card_type.name == "MONSTER")
+                            )
+                            for sc in cost.scope_constraints
+                        )
+                    )
+                    matching_in_D = max(archetype_match, card_type_match)
+                    # §4.1 P52-FIX-7: 若cost要求场上存在永续魔陷而D中密度不足→折扣
                     if matching_in_D < 2:
-                        base -= 1.5  # 条件难以满足→×0.70
+                        base *= 0.70  # 条件难以满足→×0.70
                     elif matching_in_D <= 5:
-                        base -= 0.8  # 条件中等→×0.85
-                    # ≥6→几乎总是满足→×0.95（无扣分）
+                        base *= 0.85  # 条件中等→×0.85
+                    else:
+                        base *= 0.95  # ≥6→几乎总是满足→×0.95
     
     # 自肃扣分
     for eff in card.effects:
