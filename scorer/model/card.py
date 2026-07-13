@@ -735,6 +735,31 @@ class ConditionalEffectGrant:
 
 
 @dataclass
+class OptionalAlternativeActivationCost:
+    """P46新增·GAP-6修复: 可选替代激活费用
+    该卡存在两种发动模式：(A) 免费发动 (baseline); (B) 支付追加cost发动 (enhanced)
+    ICP取max(baseline_icp, enhanced_icp - cost_penalty)
+    """
+    cost_text: str = ""                           # 追加cost的文本
+    cost_atoms: list = field(default_factory=list) # 解析后的费用原子列表
+    enhancement_effect_id: int = 0                 # 解锁的增强效果编号
+    enhancement_type: str = "EFFECT_BOOST"         # CHOOSE_ONE_UPGRADE / EFFECT_BOOST / UNLOCK_ADDITIONAL_EFFECT
+    baseline_icp: float = 0.0                      # 免费路径ICP
+    enhanced_icp: float = 0.0                      # 增强路径ICP（含cost_penalty前）
+    cost_penalty: float = 0.0                      # 追加cost的penalty值
+
+
+@dataclass
+class ConditionalChoiceUpgrade:
+    """P46新增·GAP-3修复: 条件性CHOOSE_ONE升级
+    CHOOSE_ONE的选择数可在满足条件时升级（从"选1个"→"选两方"）
+    """
+    condition: str = ""                            # 升级条件描述
+    condition_cost: str = ""                       # 条件对应的cost类型
+    upgraded_count: int = 2                         # 升级后的可选数量
+    baseline_count: int = 1                         # 基础可选数量
+
+
 @dataclass
 class SummonMaterialCondition:
     """召唤素材条件限制"""
@@ -945,6 +970,10 @@ class Effect:
     has_activation_state_condition: bool = False
     # P45新增·GAP-1修复: CHOOSE_ONE多选一子Effect的组ID
     choose_one_group_id: Optional[int] = None
+    # P46新增·GAP-6修复: 可选替代激活费用
+    optional_alt_cost: Optional[OptionalAlternativeActivationCost] = None
+    # P46新增·GAP-3修复: 条件性CHOOSE_ONE升级
+    conditional_choice_upgrade: Optional[ConditionalChoiceUpgrade] = None
 
 
 @dataclass

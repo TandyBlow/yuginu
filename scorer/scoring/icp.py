@@ -451,6 +451,45 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
     if effect.is_negation_immune:
         total += 0.4
 
+    # §2.6 规则8: ConditionalEffectGrant（P35新增·GAP-CRITICAL修复）——素材条件满足折扣
+    if effect.conditional_effect_grant is not None:
+        ceg = effect.conditional_effect_grant
+        total *= ceg.P_material_satisfied  # P(素材条件满足) 折扣
+
+    # P46新增·GAP-6修复: OptionalAlternativeActivationCost——双路径取max
+    if effect.optional_alt_cost is not None:
+        alt = effect.optional_alt_cost
+        alt.baseline_icp = total  # baseline路径即为已计算的ICP
+        # enhanced路径：若为CHOOSE_ONE_UPGRADE，原子取和（而非max）
+        if alt.enhancement_type == 'CHOOSE_ONE_UPGRADE':
+            enhanced_sum = sum(
+                a.base_value for a in effect.atoms if a.base_value > 0
+            )
+            enhanced_flex = 0.5  # enhanced flexibility bonus（§3.3）
+            alt.enhanced_icp = enhanced_sum + enhanced_flex
+        else:
+            alt.enhanced_icp = total  # 非CHOOSE_ONE模式采用baseline值
+        total = max(alt.baseline_icp, alt.enhanced_icp - alt.cost_penalty)
+
+    # P46新增·GAP-3修复: ConditionalChoiceUpgrade——条件性升级路径取max
+    if effect.conditional_choice_upgrade is not None:
+        upgrade = effect.conditional_choice_upgrade
+        upgrade_base = total  # baseline = 已有total
+        # enhanced路径：Σ(各bullet ICP) - condition_cost + enhanced_flex(0.5)
+        enhanced_sum = sum(
+            a.base_value for a in effect.atoms if a.base_value > 0
+        )
+        condition_cost_penalty = 2.0  # 默认解放cost
+        if upgrade.condition_cost == 'COST_LP':
+            condition_cost_penalty = 4.0
+        elif upgrade.condition_cost == 'COST_BANISH':
+            condition_cost_penalty = 1.5
+        elif upgrade.condition_cost == 'COST_SEND_TO_GY':
+            condition_cost_penalty = 1.0
+        enhanced_total = enhanced_sum - condition_cost_penalty + 0.5
+        if enhanced_total > upgrade_base:
+            total = enhanced_total
+
     return total
 
 

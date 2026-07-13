@@ -1138,7 +1138,13 @@ def build_alternative_trigger(text: str, card: Optional[Card] = None) -> Optiona
 # ===== 效果文本分段辅助 =====
 
 def parse_effect_parts(eff: Effect, text: str):
-    """§2.6规则4-10: 效果文本分段边界情况"""
+    """§2.6规则4-10: 效果文本分段边界情况
+    
+    P45新增·GAP-18修复: cost/effect边界无"才能发动"歧义处理
+    - 若文本含"丢弃N张手卡，那之后..."且无"才能发动" → "丢弃"是effect的一部分，不计为cost
+    - 判定流程：先检测"才能发动"定位cost/effect边界 → 若无"才能发动" → 整段视为effect
+    - 若有"丢弃"+"那之后/再"+"可以"→检测"可以"前的"才能发动"→若无→整段effect
+    """
     # 规则4: '才能发动'分割
     if '才能发动' in text:
         parts = text.split('才能发动', 1)
@@ -1158,3 +1164,11 @@ def parse_effect_parts(eff: Effect, text: str):
         eff.effect_text = m.group(2)
     else:
         eff.effect_text = text
+    # P45新增·GAP-18修复: 无"才能发动"且含"丢弃"+"那之后/再"+"可以" → 整段视为effect
+    if '才能发动' not in text and '丢弃' in text and ('那之后' in text or '再' in text) and '可以' in text:
+        # 检查"可以"之前是否有"才能发动"
+        can_pos = text.find('可以')
+        pre_can = text[:can_pos] if can_pos >= 0 else ''
+        if '才能发动' not in pre_can:
+            # 确认无cost边界 → 整段视为effect，使用特殊标记指示不计cost
+            eff.cost_text = 'GAP18_NO_COST'  # 特殊标记：明确无cost

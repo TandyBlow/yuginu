@@ -18,6 +18,10 @@ from model.card import (
 
     FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
 
+    OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
+
+    ConditionalEffectGrant, CostAtom,
+
 )
 
 
@@ -411,14 +415,42 @@ def _segment_text(card: Card, text: str) -> list[Effect]:
                 effects.append(e)
 
         else:
-
-            e = _parse_single_effect(card, seg, idx + 1)
-
-            if e:
-
-                e.id = len(effects) + 1
-
-                effects.append(e)
+            # §2.6 规则8: ConditionalEffectGrant（P35新增·GAP-CRITICAL修复）
+            # 检测素材条件解锁模式："这张卡有「XX」在作为超量素材的场合，得到以下效果"
+            ceg_match = re.search(
+                r'这张卡有「([^」]+)」在作为超量素材的场合，得到以下效果[。．.](.*)',
+                seg, re.DOTALL
+            )
+            if not ceg_match:
+                # 日文模式
+                ceg_match = re.search(
+                    r'このカードが「([^」]+)」を(?:Ｘ|エクシーズ)素材としている場合、以下の効果を得る[。](.*)',
+                    seg, re.DOTALL
+                )
+            if not ceg_match:
+                # 英文模式
+                ceg_match = re.search(
+                    r'If this card has "([^"]+)" as (?:Xyz )?material, it gains the following effect\. (.*)',
+                    seg, re.DOTALL
+                )
+            if ceg_match:
+                card_name = ceg_match.group(1).strip()
+                post_text = ceg_match.group(2).strip()
+                # 将"得到以下效果"之后的文本拆分为独立Effect
+                granted_eff = _parse_single_effect(card, post_text, idx + 1)
+                if granted_eff:
+                    granted_eff.conditional_effect_grant = ConditionalEffectGrant(
+                        material_condition=card_name,
+                        granted_effects=[granted_eff],
+                        P_material_satisfied=0.50,  # 默认中等概率
+                    )
+                    granted_eff.id = len(effects) + 1
+                    effects.append(granted_eff)
+            else:
+                e = _parse_single_effect(card, seg, idx + 1)
+                if e:
+                    e.id = len(effects) + 1
+                    effects.append(e)
 
 
 
@@ -1461,7 +1493,11 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
             a.targets_how = eff.targets_how
 
-    eff.costs = extract_costs(text)
+    # P45新增·GAP-18修复: 使用cost_text（如有）或特殊标记无cost时跳过cost提取
+    if eff.cost_text == 'GAP18_NO_COST':
+        eff.costs = []
+    else:
+        eff.costs = extract_costs(eff.cost_text if eff.cost_text else text)
 
     # P56-ARCH-2: TriggerSubject分类
 
@@ -1634,6 +1670,8 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
         for a in post_atoms:
             a.is_mandatory = False
+            # §2.6 规则5a/规则10: 可选后续——后段原子 ×0.5（可选性折扣，玩家50%场景选择执行）
+            a.base_value *= 0.5
             # §2.6 规则5c: 时序依赖——"那之后"后段原子 ×0.85
             a.sequential_dependency_discount = 0.85
 
@@ -1671,33 +1709,61 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
 
 
-    # §2.6 规则12: OptionalAlternativeActivationCost
-
-    m = re.search(r'(?:这张卡|此卡)也能.{0,30}(?:解放|送去墓地|除外)来发动', text)
-
+    # §2.6 规则12: OptionalAlternativeActivationCost（P46新增·GAP-6修复）
+    # 检测两种发动模式：(A) 免费发动(baseline); (B) 支付追加cost发动(enhanced)
+    # 最终ICP = max(baseline_icp, enhanced_icp - cost_penalty)
+    m = re.search(r'(?:这张卡|此卡)也能(.{0,40}(?:解放|送去墓地|除外))来发动', text)
+    if not m:
+        m = re.search(r'也能通过(.{0,20})来发动', text)
     if m:
+        cost_text_raw = m.group(1).strip()
+        if '解放' in cost_text_raw:
+            cost_penalty = 2.0
+            cost_type = 'COST_TRIBUTE'
+        elif '除外' in cost_text_raw:
+            cost_penalty = 1.5
+            cost_type = 'COST_BANISH'
+        else:
+            cost_penalty = 1.0
+            cost_type = 'COST_SEND_TO_GY'
+        # 解析enhancement_type：如果是CHOOSE_ONE模式，标记为CHOOSE_ONE_UPGRADE
+        enh_type = 'EFFECT_BOOST'
+        if re.search(r'(?:选择|选).*(?:两方|双方|全部|适用)', text):
+            enh_type = 'CHOOSE_ONE_UPGRADE'
+        eff.optional_alt_cost = OptionalAlternativeActivationCost(
+            cost_text=cost_text_raw,
+            cost_atoms=[CostAtom(type=cost_type, quantity=1)],
+            enhancement_effect_id=eff.id,
+            enhancement_type=enh_type,
+            baseline_icp=0.0,  # 由ICP计算阶段填充
+            enhanced_icp=0.0,  # 由ICP计算阶段填充
+            cost_penalty=cost_penalty,
+        )
+        # baseline路径：已计算的eff.atoms即为免费路径原子
+        # enhanced路径：若为CHOOSE_ONE_UPGRADE，各bullet无需取max，可直接求和
+        # 具体ICP计算在scoring/icp.py中处理
 
-        if '解放' in m.group(0): extra_cost = 1.5
-
-        elif '除外' in m.group(0): extra_cost = 1.5
-
-        elif '送去墓地' in m.group(0): extra_cost = 1.0
-
-        else: extra_cost = 1.0
-
-        for a in eff.atoms:
-
-            a.base_value -= extra_cost * 0.5
-
-    # §2.6 规则13: ConditionalChoiceUpgrade
-
-    m = re.search(r'(?:解放|送去墓地|除外).{0,20}来.{0,10}发动.{0,10}可以选(两方|双方|全部|(\d+)方)(?:适用|发动)', text)
-
+    # §2.6 规则13: ConditionalChoiceUpgrade（P46新增·GAP-3修复）
+    # CHOOSE_ONE的选择数可在满足条件时升级（从"选1个"→"选两方"/"选全部"）
+    # 增强路径 ICP = Σ(各bullet ICP) - condition_cost + enhanced_flexibility_bonus(+0.5)
+    m = re.search(r'(?:(把.{0,20}(?:解放|送去墓地|除外)来|支付.{0,20}来)).{0,20}(?:发动|把这张卡发动)的场合.{0,10}可以选(两方|双方|全部|(\d+)方)(?:适用|发动)', text)
     if m:
-
-        for a in eff.atoms:
-
-            a.base_value *= 1.15
+        cond_desc = m.group(1).strip() if m.group(1) else ''
+        upgraded = 2 if m.group(2) == '' or m.group(2) is None else int(m.group(2))
+        # 检测condition对应的cost类型
+        cond_cost = 'COST_TRIBUTE'
+        if '支付' in cond_desc:
+            cond_cost = 'COST_LP'
+        elif '除外' in cond_desc:
+            cond_cost = 'COST_BANISH'
+        elif '送去墓地' in cond_desc:
+            cond_cost = 'COST_SEND_TO_GY'
+        eff.conditional_choice_upgrade = ConditionalChoiceUpgrade(
+            condition=cond_desc,
+            condition_cost=cond_cost,
+            upgraded_count=upgraded,
+            baseline_count=1,
+        )
 
 
 
