@@ -131,6 +131,8 @@ TIMING_WINDOW: dict[str, float] = {
     "PASSIVE_META_GRANT": 1.0,
     # P50-ARCH-1: 字段级场上数量锁（永续场域约束，spell_speed=0）
     "FIELD_ARCHETYPE_LIMIT": 1.0,
+    # P24/P27: 使用方式增益（祭品倍化/素材角色翻转）——spell_speed=0不进入连锁，自动适用
+    "USE_FACILITATION": 1.0,
     # CONDITIONAL_IGNITION 变体：基础窗口1.0 × 条件满足概率
     "CONDITIONAL_IGNITION_FROM_HAND": 0.75,
     "CONDITIONAL_IGNITION_FROM_GY": 0.65,

@@ -32,6 +32,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
             TriggerCondition.SUMMON_RULE,
             TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
+            TriggerCondition.USE_RESTRICTION,
         ):
             continue
         eff_value = calculate_effect_icp(effect, card)
@@ -43,6 +44,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
             TriggerCondition.SUMMON_RULE,
             TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
+            TriggerCondition.USE_RESTRICTION,
         ):
             continue
         eff_value = calculate_effect_icp(effect, card)
