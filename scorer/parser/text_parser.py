@@ -307,6 +307,12 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     eff.is_mandatory = is_mandatory(text, eff.trigger_condition)
     eff.is_quick_effect = is_quick_effect(text)
     eff.frequency_restriction = frequency(text, card)
+    from model.card import FrequencyRestriction
+    if eff.frequency_restriction in (
+        FrequencyRestriction.ONE_TIME_USE,
+        FrequencyRestriction.PER_ZONE_ENTRY_ONE_TIME_USE,
+    ):
+        eff.is_one_time_use = True
     eff.targets_how = targeting(text)
     eff.trigger_constraint = trigger_constraint(text)
     eff.self_lock = extract_locks(text)
