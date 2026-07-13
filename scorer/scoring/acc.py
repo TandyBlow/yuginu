@@ -6,7 +6,7 @@ ACC = 0.35 × ISD + 0.35 × Searchability + 0.30 × Conditions
 """
 
 from model.card import Card, CardType, MonsterType, TriggerCondition
-from probability_tables import clamp
+from utils import clamp
 from scoring.isd_extensions import (
     ritual_isd_adjustment, token_closed_loop_bonus,
     gemini_dual_state_isd, union_equip_state_vul, trap_monster_dual_type_icp,
@@ -86,6 +86,38 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     # 主卡组怪兽
     level = card.level or 4
     
+    # P53-ARCH-9: SUMMON_RULE_SELF ISD路径
+    # 适用于"不能通常召唤。满足条件X才能特殊召唤"且非额外卡组怪兽
+    # 使用SummonOrigin.SPECIAL_SUMMONED_BY_OWN_RULE标记
+    is_summon_rule_self = any(
+        eff.trigger_condition == TriggerCondition.SUMMON_RULE
+        for eff in card.effects
+    )
+    if is_summon_rule_self and card.monster_type not in (
+        MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
+    ):
+        # SUMMON_RULE主卡组特殊召唤怪兽
+        # ISD = 3.0 + cost_difficulty × 2.0
+        rule_cost = sum(
+            abs(c.base_value if hasattr(c, 'base_value') else 1.0)
+            for eff in card.effects for c in eff.costs
+        ) if any(eff.costs for eff in card.effects) else 1.0
+        base = clamp(3.0 + rule_cost * 2.0, 1.0, 9.0)
+        # P53-FIX-4: summon_rule_cost_ease
+        has_ss_enablers = any(
+            a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY")
+            for other in deck if other.name != card.name
+            for eff in other.effects for a in eff.atoms
+        )
+        token_support = sum(
+            1 for other in deck if other.name != card.name
+            for eff in other.effects for a in eff.atoms if a.type == "SS_TOKEN"
+        )
+        tribute_ease = min(1.0, 0.15 + 0.3 * (has_ss_enablers * 2 / max(len(deck), 1))
+                           + 0.6 * (token_support / max(len(deck), 1)))
+        base += tribute_ease * 1.5
+        return clamp(base, 1, 10)
+    
     # P30-ISSUE-3: 低等级固定密度分化修正
     if level == 1: level_isd_bonus = 1.0  # Lv1独享专属支援
     elif level == 2: level_isd_bonus = 0.5
@@ -146,6 +178,31 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     base += grave_vulnerability_bonus(card, deck)
     base += demand_driven_accessibility_bonus(card, deck)
     
+    # P57-FIX-7: 灵摆效果ISD两阶段出场评估
+    # 灵摆效果需要先能放置到灵摆区→stage1(ISD=9.5)×P(effect_available|placed)
+    if card.pendulum_scale is not None and card.pendulum_effects:
+        # 灵摆卡在怪兽区和灵摆区各有独立ISD，取max
+        pendulum_placement_isd = 9.5
+        # S/T去除威胁→刻度存活期望折扣
+        effective_isd = pendulum_placement_isd * 0.75
+        base = max(base, effective_isd)
+
+    # P50-FIX-7: ISD同字段出场冲突修正
+    for archetype in card.archetypes:
+        if archetype in card.field_slot_limits:
+            limit = card.field_slot_limits[archetype]
+            field_count = sum(1 for other in deck if other.name != card.name and archetype in other.archetypes)
+            if field_count >= limit:
+                base *= 0.2
+
+    # P51-ARCH-4: ISD条件性成本因子
+    for e in card.effects:
+        if e.trigger_condition.name == "CONDITIONAL_NORMAL_SUMMON_MODIFICATION":
+            conditional_isd = base + 3.0
+            field_density = sum(1 for o in deck if card.archetypes & o.archetypes) / max(len(deck), 1)
+            base = max(base, conditional_isd * min(0.85, 0.3 + field_density * 2))
+            break
+
     return clamp(base, 1, 10)
 
 
@@ -187,7 +244,9 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
 
 
 def _calculate_conditions(card: Card, deck: list[Card]) -> float:
-    """条件约束扣分 — 效果发动所需的场上/墓地/手卡条件"""
+    """条件约束扣分 — 效果发动所需的场上/墓地/手卡条件
+    P52-FIX-7: cost_precondition_detection——cost隐式前置条件
+    """
     base = 10.0
     
     for eff in card.effects:
@@ -201,9 +260,89 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
         if eff.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH:
             base -= 2.0
     
+    # P52-FIX-7: cost隐式前置条件检测
+    # 扫描所有cost原子，提取其scope_constraints中"需场上存在特定卡"的隐式前提
+    for eff in card.effects:
+        for cost in eff.costs:
+            if cost.type in ("COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY", "COST_TRIBUTE",
+                           "COST_DESTROY_OWN", "COST_TRIBUTE_THRESHOLD"):
+                # 检查cost scope_constraints是否要求场上存在特定卡
+                if cost.scope_constraints:
+                    # 用scope约束估算D中符合条件的卡密度
+                    matching_in_D = sum(
+                        1 for other in deck if other.name != card.name
+                        and any(
+                            sc.scope_type == "ARCHETYPE" and sc.value in other.archetypes
+                            for sc in cost.scope_constraints
+                        )
+                    )
+                    if matching_in_D < 2:
+                        base -= 1.5  # 条件难以满足→×0.70
+                    elif matching_in_D <= 5:
+                        base -= 0.8  # 条件中等→×0.85
+                    # ≥6→几乎总是满足→×0.95（无扣分）
+    
     # 自肃扣分
     for eff in card.effects:
         for lock in eff.self_lock:
             base -= 0.5
     
+    # P54-FIX-1: self_lock_opportunity_cost
+    # opportunity_cost反映\"因自肃而无法投入的泛用卡的平均价值\"
+    # 即使D中所有卡都满足自肃（conflict_ratio=0），自肃仍排除了D外的高价值泛用卡
+    base -= _calculate_lock_opportunity_cost(card, deck)
+    
     return clamp(base, 0, 10)
+
+
+def _calculate_lock_opportunity_cost(card: Card, deck: list[Card]) -> float:
+    """P54-FIX-1: 自肃构筑机会成本
+    lock_penalty = conflict_ratio × 2.0 + opportunity_cost
+    
+    opportunity_cost反映\"因自肃而无法投入的泛用卡的平均价值\"
+    - 即使D中所有卡都满足自肃（conflict_ratio=0），自肃仍排除了D外的高价值泛用卡
+    - 如灰流丽、增殖的G等泛用手坑的环境出场率高
+    
+    opportunity_cost = Σ(被排除的泛用卡i的环境出场率 × i的ICP中位数) × archetype_purity_discount
+    """
+    # 收集该卡的所有自肃类型
+    lock_types = set()
+    for eff in card.effects:
+        for lock in eff.self_lock:
+            lock_types.add(lock.lock_type)
+    
+    if not lock_types:
+        return 0.0
+    
+    # 默认泛用卡出场率与ICP估算（L2_ENV_ESTIMATED）
+    # 灰流丽: 出场率~80%, ICP~4.0
+    # 增殖的G: 出场率~75%, ICP~5.0
+    # 原始生命态尼比鲁: 出场率~40%, ICP~2.5
+    generic_staples_value = 0.0
+    if any("SS" in lt for lt in lock_types):
+        # 特殊召唤自肃→排除灰流丽(炎)、增殖的G(地)、尼比鲁(光)等
+        generic_staples_value = 0.80 * 4.0 + 0.75 * 5.0 + 0.40 * 2.5
+        generic_staples_value = generic_staples_value * 0.15  # 归一化折扣
+    if "LOCK_NO_MONSTER_EFFECT" in lock_types:
+        # 怪兽效果自肃→排除几乎所有手坑
+        generic_staples_value += 1.5
+    if "LOCK_NO_SPELL_TRAP" in lock_types:
+        generic_staples_value += 0.8
+    
+    # archetype_purity_discount: 纯字段卡组→折扣×0.3~×0.5
+    # 混字段/均卡卡组→折扣×0.8~×1.0
+    if deck:
+        archetype_density = sum(
+            1 for other in deck if other.name != card.name
+            and card.archetypes & other.archetypes
+        ) / max(len(deck) - 1, 1)
+        if archetype_density > 0.7:
+            purity_discount = 0.35  # 纯字段→高折扣
+        elif archetype_density > 0.4:
+            purity_discount = 0.6
+        else:
+            purity_discount = 0.9  # 均卡→低折扣
+    else:
+        purity_discount = 0.6  # 默认中等
+    
+    return generic_staples_value * purity_discount

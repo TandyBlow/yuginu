@@ -1,0 +1,105 @@
+"""
+parser/legacy_parser.py — 旧卡文本回退解析器（P52-ARCH-3）
+"""
+
+import re
+from model.card import Card, Effect, TriggerCondition, CostAtom
+
+
+COST_VERB_PATTERNS: list[tuple[str, str, float]] = [
+    (r'把自己场上.{0,10}(?:永续魔法|永续陷阱|魔法·陷阱).{0,10}送去墓地', "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY", -2.0),
+    (r'(?:把自己场上|把(?:自己|对方)场上)(\d+)只怪兽解放', "COST_TRIBUTE", -1.5),
+    (r'从手卡(?:把|将)(\d+)张卡?丢弃', "COST_DISCARD", -1.0),
+    (r'(?:从手卡)?(?:把|将)(\d+)张手卡?送去墓地', "COST_SEND_TO_GY", -1.0),
+    (r'(?:从自己|把)墓地的(\d+)张卡?除外', "COST_BANISH", -1.5),
+    (r'(?:从手卡|把手卡)(\d+)张卡?除外', "COST_BANISH_FROM_HAND", -1.8),
+    (r'支付(\d+)基本分', "COST_LP", -0.0003),
+    (r'把这张卡解放', "COST_TRIBUTE_SELF", -1.0),
+    (r'把自己场上的卡.{0,5}破坏', "COST_DESTROY_OWN", -1.2),
+    (r'把这张卡从游戏中除外', "COST_BANISH_SELF", -2.0),
+    (r'回到手卡', "COST_RETURN_TO_HAND", -1.2),
+    (r'取除(\d+)个.{0,5}指示物', "COST_REMOVE_COUNTERS", -0.3),
+]
+
+
+def detect_legacy_cost_need(effect_text: str, cost_text: str, full_text: str = "") -> bool:
+    """P52-ARCH-3: 仅在PSCT无法解析时才回退。
+    
+    关键保护：若完整文本含"才能发动"，说明已按PSCT正确split，
+    效果文本中的动词（如"回到手卡"）属于效果内容而非cost，不应回退。
+    """
+    if cost_text and cost_text.strip():
+        return False
+    if not effect_text:
+        return False
+    # 关键：检查完整文本（condition_text + effect_text）而非仅effect_text
+    search_text = full_text if full_text else effect_text
+    if '才能发动' in search_text:
+        return False  # PSCT已正确split，不回退
+    for pattern, _, _ in COST_VERB_PATTERNS:
+        if re.search(pattern, effect_text):
+            return True
+    return False
+
+
+def legacy_parse_cost_effect(effect_text: str) -> tuple[str, str, list[CostAtom]]:
+    costs: list[CostAtom] = []
+    sentences = re.split(r'[。，]', effect_text)
+    cost_text_parts = []
+    effect_text_parts = []
+    found_cost = False
+    for sent in sentences:
+        sent = sent.strip()
+        if not sent:
+            continue
+        is_cost = False
+        for pattern, cost_type, base_cost in COST_VERB_PATTERNS:
+            m = re.search(pattern, sent)
+            if m:
+                qty = 1
+                if m.lastindex and m.lastindex >= 1:
+                    try:
+                        qty = int(m.group(1))
+                    except (ValueError, IndexError):
+                        qty = 1
+                costs.append(CostAtom(type=cost_type, quantity=qty))
+                is_cost = True
+                break
+        if is_cost:
+            cost_text_parts.append(sent)
+            found_cost = True
+        elif not found_cost or re.search(r'(?:发动|使用|适用|效果|伤害|破坏|特殊召唤|加入手卡|抽卡)', sent):
+            effect_text_parts.append(sent)
+    cost_text = '。'.join(cost_text_parts)
+    remaining_effect = '。'.join(effect_text_parts)
+    return cost_text, remaining_effect, costs
+
+
+def legacy_is_mandatory(trigger_condition: TriggerCondition, text: str) -> bool:
+    has_optional = '可以' in text
+    if has_optional:
+        return False
+    if trigger_condition in (
+        TriggerCondition.IGNITION, TriggerCondition.IGNITION_FROM_HAND,
+        TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
+        TriggerCondition.UNKNOWN,
+    ):
+        return False
+    return True
+
+
+def apply_legacy_fallback(effect: Effect, card, full_text: str = "") -> bool:
+    """对Effect应用旧卡回退解析。返回True表示已应用。"""
+    if not detect_legacy_cost_need(effect.effect_text, effect.cost_text, full_text):
+        return False
+    cost_text, effect_text, costs = legacy_parse_cost_effect(effect.effect_text)
+    if costs:
+        effect.cost_text = cost_text
+        effect.effect_text = effect_text
+        effect.costs = costs
+        effect.is_mandatory = legacy_is_mandatory(effect.trigger_condition, effect.effect_text)
+    return True

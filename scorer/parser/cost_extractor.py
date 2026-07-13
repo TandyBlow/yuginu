@@ -1,0 +1,300 @@
+"""
+parser/cost_extractor.py — 费用提取（含P52-ARCH-1成本二维修正+P52-ARCH-2 Cost-to-TI桥接）
+从卡片效果文本中提取 CostAtom 列表，并计算 availability_factor 和 condition_rarity_penalty。
+P52-ARCH-2: 为每个cost原子填充 triggers_ti_events（cost动作注册为CostEvent纳入SYN/TI匹配）
+"""
+
+import re
+from model.card import CostAtom, CostEvent, ScopeCondition, ThresholdConvergeInfo
+
+
+# P52-ARCH-2: cost事件类型映射表
+def _build_cost_events(cost_type: str, text: str, quantity: int = 1) -> list[CostEvent]:
+    """根据cost类型和文本，生成对应的TI事件列表"""
+    events = []
+    if cost_type == "COST_TRIBUTE":
+        events.append(CostEvent(event_type="TRIBUTE", target_card_type="MONSTER"))
+    elif cost_type == "COST_TRIBUTE_SELF":
+        events.append(CostEvent(event_type="TRIBUTE", target_card_type="SELF"))
+    elif cost_type == "COST_DISCARD":
+        events.append(CostEvent(event_type="DISCARD", target_card_type="ANY"))
+    elif cost_type == "COST_SEND_TO_GY":
+        events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="MONSTER"))
+    elif cost_type in ("COST_DESTROY_OWN",):
+        events.append(CostEvent(event_type="DESTROY", target_card_type="OWN_FIELD"))
+    elif cost_type == "COST_BANISH":
+        events.append(CostEvent(event_type="BANISH", target_card_type="GY"))
+    elif cost_type in ("COST_BANISH_SELF",):
+        events.append(CostEvent(event_type="BANISH", target_card_type="SELF"))
+    elif cost_type == "COST_BANISH_FROM_HAND":
+        events.append(CostEvent(event_type="BANISH", target_card_type="HAND"))
+    elif cost_type == "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY":
+        events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="CONTINUOUS_ST"))
+    elif cost_type == "COST_TRIBUTE_THRESHOLD":
+        events.append(CostEvent(event_type="TRIBUTE", target_card_type="THRESHOLD"))
+    elif cost_type == "COST_BANISH_FROM_DECK_NAMED":
+        events.append(CostEvent(event_type="BANISH", target_card_type="DECK_NAMED"))
+    elif cost_type == "COST_RETURN_TO_HAND":
+        events.append(CostEvent(event_type="RETURN_TO_HAND", target_card_type="SELF"))
+    elif cost_type == "COST_DETACH_XYZ_MATERIAL":
+        events.append(CostEvent(event_type="DETACH_XYZ_MATERIAL", target_card_type="XYZ"))
+    elif cost_type == "COST_REMOVE_COUNTERS":
+        events.append(CostEvent(event_type="REMOVE_COUNTERS", target_card_type="COUNTER"))
+    return events
+
+
+def extract_costs(text: str) -> list[CostAtom]:
+    """从效果文本提取cost，P52-ARCH-1: 填充availability因子，P52-ARCH-2: 填充triggers_ti_events"""
+    costs = []
+    has_continuous_st_cost = False  # 标记以避免重复匹配
+    has_threshold_cost = False
+
+    # P52-FIX-1: COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY（必须优先检测）
+    if re.search(r'把自己场上.{0,20}(?:永续魔法|永续陷阱|魔法·陷阱).{0,10}送去墓地', text):
+        has_continuous_st_cost = True
+        av = 0.60  # 需要场上恰好有永续魔陷
+        rp = 0.30
+        if re.search(r'表侧表示', text):
+            rp += 0.15  # 表侧表示→可选池进一步缩小
+            av -= 0.08
+        if re.search(r'永续魔法或者永续陷阱', text):
+            rp += 0.12  # 仅永续类型
+            av -= 0.08
+        costs.append(CostAtom(type="COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY", quantity=1,
+                            availability_factor=av, condition_rarity_penalty=rp))
+
+    if m := re.search(r'(?:把自己场上|把(?:自己|对方)场上)(\d+)只.{0,10}怪兽解放', text):
+        costs.append(CostAtom(type="COST_TRIBUTE", quantity=int(m.group(1)),
+                            availability_factor=_cost_avail(text, 'field_monster'),
+                            condition_rarity_penalty=_rarity_penalty(text, 'field_monster')))
+    if m := re.search(r'从手卡(?:把|将)(\d+)张卡?丢弃', text):
+        costs.append(CostAtom(type="COST_DISCARD", quantity=int(m.group(1)),
+                            availability_factor=0.90, condition_rarity_penalty=0.0))
+    if '送去墓地才能发动' in text and not has_continuous_st_cost:
+        costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=1,
+                            availability_factor=_cost_avail(text, 'send_to_gy'),
+                            condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
+    if m := re.search(r'支付(\d+)基本分', text):
+        costs.append(CostAtom(type="COST_LP", quantity=int(m.group(1)),
+                            availability_factor=1.0, condition_rarity_penalty=0.0))
+    if '除外才能发动' in text:
+        costs.append(CostAtom(type="COST_BANISH", quantity=1,
+                            availability_factor=_cost_avail(text, 'banish'),
+                            condition_rarity_penalty=_rarity_penalty(text, 'banish')))
+    if re.search(r'(?:把超量素材取除|把这张卡的超量素材)', text):
+        m = re.search(r'(\d+)个取除', text)
+        costs.append(CostAtom(type="COST_DETACH_XYZ_MATERIAL", quantity=int(m.group(1)) if m else 1,
+                            availability_factor=0.85, condition_rarity_penalty=0.0))
+    if re.search(r'(?:自己场上|这张卡)(?:的)?回到手卡才能发动', text):
+        costs.append(CostAtom(type="COST_RETURN_TO_HAND", quantity=1,
+                            availability_factor=0.75, condition_rarity_penalty=0.1))
+    if m := re.search(r'(?:从手卡|把手卡).{0,5}(\d+)张.{0,5}(?:除外|从游戏中除外)', text):
+        costs.append(CostAtom(type="COST_BANISH_FROM_HAND", quantity=int(m.group(1)),
+                            availability_factor=0.80, condition_rarity_penalty=0.0))
+    if re.search(r'把(?:这张卡|此卡)解放', text):
+        costs.append(CostAtom(type="COST_TRIBUTE_SELF", quantity=1,
+                            availability_factor=1.0, condition_rarity_penalty=0.0))
+    if re.search(r'把自己场上的卡.{0,5}破坏', text):
+        costs.append(CostAtom(type="COST_DESTROY_OWN", quantity=1,
+                            availability_factor=_cost_avail(text, 'destroy_own'),
+                            condition_rarity_penalty=_rarity_penalty(text, 'destroy_own')))
+    if m := re.search(r'取除(\d+)个.{0,5}指示物', text):
+        costs.append(CostAtom(type="COST_REMOVE_COUNTERS", quantity=int(m.group(1)),
+                            availability_factor=0.70, condition_rarity_penalty=0.15))
+    if re.search(r'把(?:这张卡|此卡)从游戏中除外', text):
+        costs.append(CostAtom(type="COST_BANISH_SELF", quantity=1,
+                            availability_factor=1.0, condition_rarity_penalty=0.0))
+    # P49-FIX-6: COST_BANISH_SELF from GY distinction
+    if re.search(r'(?:自己)?墓地的这张卡除外', text):
+        for c in costs:
+            if c.type == "COST_BANISH_SELF":
+                c.availability_factor = 0.65  # 墓地中已有资源
+                break
+
+    # P53-ARCH-6: COST_TRIBUTE_THRESHOLD——阈值型解放成本
+    # 使用简化但鲁棒的匹配：在解放语境中寻找大数值(4+位)后面跟"以上"/"为止"
+    # 对于等级阈值，使用更宽松的匹配(等级通常为个位数)
+    # 模式1: "解放怪兽直到攻击力·守备力合计变成10000以上为止"
+    # 模式2: "攻击力·守备力合计直到10000以上为止把自己场上怪兽解放"
+    thresh_match = re.search(
+        r'(?:攻击力|守备力|ATK|DEF).{0,30}?(?:合计|之和)?.{0,20}?(\d{4,})(?:以上|为止)', text)
+    if not thresh_match:
+        # 等级阈值：等级数值通常较小，用不同的匹配策略
+        thresh_match = re.search(
+            r'等级.{0,20}?(?:合计|之和)?.{0,15}?(\d+)(?:以上|为止)', text)
+    if thresh_match:
+        threshold_val = int(thresh_match.group(1))
+        if threshold_val > 0 and ('解放' in text or '把' in text):  # 有效阈值且在解放语境中
+            # 推断threshold_type
+            if '攻击力' in text and '守备力' in text:
+                th_type = "ATK_DEF_SUM"
+            elif '等级' in text:
+                th_type = "LEVEL_SUM"
+            elif '守备力' in text:
+                th_type = "DEF_SUM"
+            else:
+                th_type = "ATK_SUM"
+            tc_info = ThresholdConvergeInfo(
+                threshold_type=th_type,
+                threshold_value=threshold_val,
+                stat_function=th_type,
+                stat_pool_info="D中场上怪兽统计分布",
+                N_expected=_estimate_tributes_for_threshold(threshold_val, th_type),
+            )
+            av = 0.75  # 解放目标需在场上
+            rp = 0.30  # 阈值型约束额外惩罚
+            costs.append(CostAtom(type="COST_TRIBUTE_THRESHOLD", quantity=1,
+                                 availability_factor=av, condition_rarity_penalty=rp,
+                                 threshold_converge=tc_info))
+            has_threshold_cost = True
+
+    # P52-FIX-3: 从cost_text中提取scope_constraints（目标约束）
+    # 为每个cost原子填充scope_constraints字段
+    _populate_cost_scope_constraints(costs, text)
+
+    # P56-FIX-1: 区分deckbuilding_availability和gameplay_availability
+    _populate_availability_layers(costs, text)
+
+    # P52-ARCH-2: 为每个cost原子填充triggers_ti_events
+    for c in costs:
+        if not c.triggers_ti_events:
+            c.triggers_ti_events = _build_cost_events(c.type, text, c.quantity)
+    
+    return costs
+
+
+def _cost_avail(text: str, cost_type: str) -> float:
+    """估算cost的可得性因子 P52-ARCH-1"""
+    # 手卡cost → 天然高可得性
+    if cost_type in ('discard',):
+        return 0.90
+    # 场上cost → 需要先上场
+    if cost_type in ('field_monster', 'destroy_own', 'send_to_gy'):
+        base = 0.70
+        if re.search(r'表侧表示', text):
+            base -= 0.10  # 限定表侧→窄化
+        if re.search(r'(?:永续魔法|永续陷阱|特定)', text):
+            base -= 0.10  # 限定类型→窄化
+        return max(base, 0.30)
+    # 墓地cost
+    if cost_type in ('banish',):
+        return 0.65
+    return 0.80
+
+
+def _rarity_penalty(text: str, cost_type: str) -> float:
+    """计算cost条件稀缺性惩罚 P52-FIX-3"""
+    penalty = 0.0
+    if re.search(r'表侧表示', text):
+        penalty += 0.10
+    if re.search(r'永续魔法|永续陷阱', text):
+        penalty += 0.12
+    if re.search(r'自己场上', text):
+        penalty += 0.05  # 场上存在→需要先出
+    return min(penalty, 0.50)
+
+
+# ===== P53-ARCH-6: 阈值解放成本估算 =====
+
+def _estimate_tributes_for_threshold(threshold: int, threshold_type: str) -> int:
+    """P53-ARCH-6: 估算阈值型解放cost所需的期望解放数量
+    N_expected = ceil(threshold / avg_stat_in_pool)
+    
+    默认D中怪兽ATK+DEF期望≈3000（覆盖下级~2800~3200）
+    等级期望≈4（下级为主）
+    """
+    if threshold_type == "ATK_DEF_SUM":
+        avg_stat = 3000  # 默认D中怪兽ATK+DEF中位估计
+        import math
+        return max(1, math.ceil(threshold / avg_stat))
+    elif threshold_type == "LEVEL_SUM":
+        avg_level = 4  # 默认等级期望
+        import math
+        return max(1, math.ceil(threshold / avg_level))
+    elif threshold_type == "DEF_SUM":
+        avg_def = 1500
+        import math
+        return max(1, math.ceil(threshold / avg_def))
+    elif threshold_type == "ATK_SUM":
+        avg_atk = 1500
+        import math
+        return max(1, math.ceil(threshold / avg_atk))
+    return 1
+
+
+# ===== P52-FIX-3: scope_constraints填充 =====
+
+def _populate_cost_scope_constraints(costs: list[CostAtom], text: str):
+    """P52-FIX-3/10: 从cost_text中提取目标scope约束
+    为每个cost原子填充scope_constraints字段
+    """
+    for c in costs:
+        scopes: list[ScopeCondition] = []
+        # 提取cost目标修饰词
+        if re.search(r'表侧表示', text):
+            scopes.append(ScopeCondition(scope_type="BATTLE_POSITION", value="FACEUP"))
+        if re.search(r'里侧表示', text):
+            scopes.append(ScopeCondition(scope_type="BATTLE_POSITION", value="FACEDOWN"))
+        if re.search(r'永续魔法', text) and re.search(r'永续陷阱', text):
+            scopes.append(ScopeCondition(scope_type="CARD_TYPE", value="CONTINUOUS_ST"))
+        elif re.search(r'永续魔法', text):
+            scopes.append(ScopeCondition(scope_type="CARD_TYPE", value="CONTINUOUS_SPELL"))
+        elif re.search(r'永续陷阱', text):
+            scopes.append(ScopeCondition(scope_type="CARD_TYPE", value="CONTINUOUS_TRAP"))
+        if re.search(r'自己场上', text):
+            scopes.append(ScopeCondition(scope_type="CONTROL", value="OWN"))
+        elif re.search(r'对方场上', text):
+            scopes.append(ScopeCondition(scope_type="CONTROL", value="OPPONENT"))
+        if re.search(r'怪兽', text) and '永续' not in text:
+            scopes.append(ScopeCondition(scope_type="CARD_TYPE", value="MONSTER"))
+        # 字段约束
+        field_m = re.search(r'「([^」]+)」', text)
+        if field_m:
+            scopes.append(ScopeCondition(scope_type="ARCHETYPE", value=field_m.group(1)))
+        if scopes:
+            c.scope_constraints = scopes
+
+
+# ===== P56-FIX-1: availability二维分层 =====
+
+def _populate_availability_layers(costs: list[CostAtom], text: str):
+    """P56-FIX-1: 区分deckbuilding_availability（构筑中可得性）和
+    gameplay_availability（游戏中动态可得性）
+    
+    deckbuilding_availability ∈ {0.0, 0.33, 0.67, 1.0}:
+      0.0 = 完全不可得（如cost要求特定卡名但D中无该卡）
+      0.33 = 难得（如cost要求稀有类型卡）
+      0.67 = 中等（如cost要求常见场上类型）
+      1.0 = 完全可得（如cost仅需自身或手卡资源）
+    
+    gameplay_availability: 游戏中该cost实际可被支付的动态概率
+    """
+    for c in costs:
+        # 手卡cost → 构筑中总可投入，游戏中随时可支付
+        if c.type in ("COST_DISCARD", "COST_TRIBUTE_SELF", "COST_BANISH_SELF",
+                       "COST_LP"):
+            c.deckbuilding_availability = 1.0
+            c.gameplay_availability = 1.0
+        # 场上特定类型cost → 构筑中需投入该类型卡，游戏中需先出场
+        elif c.type in ("COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY",):
+            c.deckbuilding_availability = 0.67  # 需投入永续魔陷
+            c.gameplay_availability = c.availability_factor  # 场上存在概率
+        # 场上任意怪兽cost → 构筑中总是有怪兽
+        elif c.type in ("COST_TRIBUTE", "COST_DESTROY_OWN"):
+            c.deckbuilding_availability = 0.67
+            c.gameplay_availability = c.availability_factor
+        # 墓地cost → 构筑中可投入，游戏中需先送墓
+        elif c.type in ("COST_BANISH",):
+            c.deckbuilding_availability = 1.0
+            c.gameplay_availability = 0.65
+        # 额外cost → 需先出场
+        elif c.type in ("COST_DETACH_XYZ_MATERIAL",):
+            c.deckbuilding_availability = 0.67
+            c.gameplay_availability = 0.85
+        # 阈值解放cost
+        elif c.type == "COST_TRIBUTE_THRESHOLD":
+            c.deckbuilding_availability = 0.67
+            c.gameplay_availability = c.availability_factor
+        else:
+            c.deckbuilding_availability = 0.67
+            c.gameplay_availability = c.availability_factor

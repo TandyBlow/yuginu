@@ -1,0 +1,231 @@
+"""
+registry/atom_catalog.py — 原子效果注册表（单一数据源）
+
+所有原子效果类型在此统一定义：基准价值 + 产生的事件类型。
+probability_tables、syn.py、causal_chain.py 均从此读取，
+新增效果类型只需在此添加一行 + atom_extractor.py 加检测逻辑。
+"""
+
+from dataclasses import dataclass, field
+from collections import defaultdict
+
+
+@dataclass
+class AtomSpec:
+    """原子效果规格定义"""
+    type: str                             # 原子类型名
+    base_value: float                     # 基准价值
+    category: str = ""                    # 分类: removal/summon/draw/search/protection/lock/lp/stat/misc
+    produces_events: list[str] = field(default_factory=list)  # 产生的事件（用于SYN TI/TO链）
+
+
+# ===== 主注册表 =====
+# 在此添加新效果类型：一行定义，三处（base_value / event mapping）自动生效
+
+ATOM_CATALOG: dict[str, AtomSpec] = {
+    # ── 抽卡 / 检索 ──
+    "DRAW_PURE":             AtomSpec("DRAW_PURE", 2.0, "draw", ["ON_DRAW"]),
+    "DRAW_AND_REVEAL":       AtomSpec("DRAW_AND_REVEAL", 1.5, "draw", ["ON_DRAW"]),
+    "DRAW_THEN_DISCARD":     AtomSpec("DRAW_THEN_DISCARD", 1.2, "draw", ["ON_DRAW"]),
+    "DRAW_UNTIL":            AtomSpec("DRAW_UNTIL", 1.2, "draw", ["ON_DRAW"]),
+    "PER_TURN_DRAW":         AtomSpec("PER_TURN_DRAW", 1.8, "draw", ["ON_DRAW"]),
+    "TRIGGER_DRAW":          AtomSpec("TRIGGER_DRAW", 0.8, "draw", ["ON_DRAW"]),
+    "OPPONENT_DRAW":         AtomSpec("OPPONENT_DRAW", -0.3, "draw", []),
+    "BOTH_DRAW":             AtomSpec("BOTH_DRAW", 0.5, "draw", ["ON_DRAW"]),
+
+    "SEARCH_EXACT_NAME":     AtomSpec("SEARCH_EXACT_NAME", 1.5, "search", []),
+    "SEARCH_ARCHETYPE":      AtomSpec("SEARCH_ARCHETYPE", 1.8, "search", []),
+    "SEARCH_RACE":           AtomSpec("SEARCH_RACE", 1.3, "search", []),
+    "SEARCH_ATTRIBUTE":      AtomSpec("SEARCH_ATTRIBUTE", 1.3, "search", []),
+    "SEARCH_LEVEL":          AtomSpec("SEARCH_LEVEL", 1.2, "search", []),
+    "SEARCH_ATK_DEF":        AtomSpec("SEARCH_ATK_DEF", 1.0, "search", []),
+    "SEARCH_ANY_MONSTER":    AtomSpec("SEARCH_ANY_MONSTER", 1.5, "search", []),
+    "SEARCH_BY_MONSTER_CARD_TYPE": AtomSpec("SEARCH_BY_MONSTER_CARD_TYPE", 1.55, "search", []),
+    "SEARCH_ANY_CARD":       AtomSpec("SEARCH_ANY_CARD", 1.6, "search", []),
+    "SEARCH_MULTI":          AtomSpec("SEARCH_MULTI", 1.6, "search", []),
+    "SELECT_ADD_TO_HAND":    AtomSpec("SELECT_ADD_TO_HAND", 1.0, "search", []),
+
+    # ── 堆墓 ──
+    "MILL_DECK_EXACT":       AtomSpec("MILL_DECK_EXACT", 1.5, "mill", ["ON_SENT_TO_GY"]),
+    "MILL_DECK_RANGE":       AtomSpec("MILL_DECK_RANGE", 1.2, "mill", ["ON_SENT_TO_GY"]),
+    "MILL_DECK_TOP":         AtomSpec("MILL_DECK_TOP", 0.6, "mill", ["ON_SENT_TO_GY"]),
+    "MILL_HAND":             AtomSpec("MILL_HAND", 0.3, "mill", []),
+    "MILL_OPPONENT_DECK":    AtomSpec("MILL_OPPONENT_DECK", 1.8, "mill", []),
+
+    # ── 回收 ──
+    "RECOVER_TO_HAND":       AtomSpec("RECOVER_TO_HAND", 1.5, "recovery", []),
+    "RECOVER_TO_FIELD":      AtomSpec("RECOVER_TO_FIELD", 2.0, "recovery", []),
+    "RECOVER_TO_DECK":       AtomSpec("RECOVER_TO_DECK", 0.8, "recovery", []),
+    "RECOVER_TO_EXTRA":      AtomSpec("RECOVER_TO_EXTRA", 1.0, "recovery", []),
+    "RECOVER_BANISH_TO_GY":  AtomSpec("RECOVER_BANISH_TO_GY", 1.2, "recovery", []),
+    "RETURN_TO_EXTRA_DECK":  AtomSpec("RETURN_TO_EXTRA_DECK", 1.5, "recovery", []),
+
+    # ── 特殊召唤 ──
+    "SS_FROM_DECK":          AtomSpec("SS_FROM_DECK", 2.5, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_FROM_GY":            AtomSpec("SS_FROM_GY", 2.0, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_FROM_BANISH":        AtomSpec("SS_FROM_BANISH", 1.8, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_FROM_HAND":          AtomSpec("SS_FROM_HAND", 1.0, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_FROM_EXTRA_DECK":    AtomSpec("SS_FROM_EXTRA_DECK", 2.2, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_UNSPECIFIED":        AtomSpec("SS_UNSPECIFIED", 1.0, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_SELF_FROM_HAND":     AtomSpec("SS_SELF_FROM_HAND", 0.8, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_SELF_FROM_GY":       AtomSpec("SS_SELF_FROM_GY", 1.5, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_SELF_FROM_HAND_GY":  AtomSpec("SS_SELF_FROM_HAND_GY", 1.5, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_SELF_FROM_BANISH":   AtomSpec("SS_SELF_FROM_BANISH", 1.8, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_SELF_FROM_PENDULUM_ZONE": AtomSpec("SS_SELF_FROM_PENDULUM_ZONE", 1.1, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_TOKEN":              AtomSpec("SS_TOKEN", 1.3, "summon", ["ON_SPECIAL_SUMMON"]),
+    "FUSION_SUMMON":         AtomSpec("FUSION_SUMMON", 1.8, "summon", ["ON_FUSION_SUMMON", "ON_SPECIAL_SUMMON"]),
+    "SYNCHRO_SUMMON":        AtomSpec("SYNCHRO_SUMMON", 1.8, "summon", ["ON_SYNCHRO_SUMMON", "ON_SPECIAL_SUMMON"]),
+    "XYZ_SUMMON":            AtomSpec("XYZ_SUMMON", 2.0, "summon", ["ON_XYZ_SUMMON", "ON_SPECIAL_SUMMON"]),
+    "LINK_SUMMON":           AtomSpec("LINK_SUMMON", 1.8, "summon", ["ON_LINK_SUMMON", "ON_SPECIAL_SUMMON"]),
+    "SS_RITUAL_FROM_HAND":   AtomSpec("SS_RITUAL_FROM_HAND", 1.8, "summon", ["ON_RITUAL_SUMMON", "ON_SPECIAL_SUMMON"]),
+    "SS_RITUAL_FROM_HAND_NO_SPELL": AtomSpec("SS_RITUAL_FROM_HAND_NO_SPELL", 2.0, "summon", ["ON_RITUAL_SUMMON"]),
+    "SS_RITUAL_FROM_DECK":   AtomSpec("SS_RITUAL_FROM_DECK", 2.2, "summon", ["ON_RITUAL_SUMMON", "ON_SPECIAL_SUMMON"]),
+    "PLACE_FROM_DECK":       AtomSpec("PLACE_FROM_DECK", 2.2, "summon", ["ON_SPECIAL_SUMMON"]),
+    "PLACE_FROM_GY":         AtomSpec("PLACE_FROM_GY", 2.0, "summon", ["ON_SPECIAL_SUMMON"]),
+    "PLACE_FROM_HAND":       AtomSpec("PLACE_FROM_HAND", 1.5, "summon", ["ON_SPECIAL_SUMMON"]),
+
+    # ── 去除 ──
+    "DESTROY":               AtomSpec("DESTROY", 2.0, "removal", ["ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED", "ON_SENT_TO_GY"]),
+    "DESTROY_MASS":          AtomSpec("DESTROY_MASS", 3.5, "removal", ["ON_DESTROYED", "ON_EFFECT_DESTROYED"]),
+    "DESTROY_MULTI":         AtomSpec("DESTROY_MULTI", 2.0, "removal", ["ON_DESTROYED"]),
+    "BANISH":                AtomSpec("BANISH", 2.5, "removal", ["ON_BANISHED"]),
+    "BANISH_FACEDOWN":       AtomSpec("BANISH_FACEDOWN", 3.2, "removal", ["ON_BANISHED"]),
+    "BOUNCE":                AtomSpec("BOUNCE", 1.5, "removal", ["ON_RETURNED_TO_HAND"]),
+    "BOUNCE_MASS":           AtomSpec("BOUNCE_MASS", 3.2, "removal", ["ON_RETURNED_TO_HAND"]),
+    "SPIN":                  AtomSpec("SPIN", 1.8, "removal", ["ON_RETURNED_TO_DECK"]),
+    "SPIN_TO_BOTTOM":        AtomSpec("SPIN_TO_BOTTOM", 1.9, "removal", ["ON_RETURNED_TO_DECK"]),
+    "SEND_TO_GY":            AtomSpec("SEND_TO_GY", 2.0, "removal", ["ON_SENT_TO_GY"]),
+    "TRIBUTE":               AtomSpec("TRIBUTE", 2.5, "removal", ["ON_TRIBUTED"]),
+    "TAKE_CONTROL_FROM_OPPONENT": AtomSpec("TAKE_CONTROL_FROM_OPPONENT", 2.5, "removal", []),
+    "SELF_RETURN_TO_HAND":   AtomSpec("SELF_RETURN_TO_HAND", -2.5, "removal", ["ON_RETURNED_TO_HAND"]),
+    "GIVE_CONTROL_TO_OPPONENT": AtomSpec("GIVE_CONTROL_TO_OPPONENT", -0.5, "removal", []),
+    "SET_FACEDOWN":          AtomSpec("SET_FACEDOWN", 1.2, "removal", []),
+
+    # ── 无效 / 阻抗 ──
+    "NEGATE_EFFECT_AND_DESTROY":    AtomSpec("NEGATE_EFFECT_AND_DESTROY", 3.5, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
+    "NEGATE_ACTIVATION_AND_DESTROY": AtomSpec("NEGATE_ACTIVATION_AND_DESTROY", 4.0, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
+    "NEGATE_EFFECT_ONLY":           AtomSpec("NEGATE_EFFECT_ONLY", 2.5, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
+    "NEGATE_EFFECT_PERMANENTLY":    AtomSpec("NEGATE_EFFECT_PERMANENTLY", 3.0, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
+    "NEGATE_SUMMON":                AtomSpec("NEGATE_SUMMON", 3.5, "negate", ["ON_SPECIAL_SUMMON_ATTEMPT"]),
+    "NEGATE_ATTACK":                AtomSpec("NEGATE_ATTACK", 1.5, "negate", []),
+    "ANTI_CHAIN":                   AtomSpec("ANTI_CHAIN", 3.5, "negate", []),
+
+    # ── 封锁 ──
+    "LOCK_SEARCH_DECK":         AtomSpec("LOCK_SEARCH_DECK", 2.5, "lock", []),
+    "LOCK_SS_FROM_DECK":        AtomSpec("LOCK_SS_FROM_DECK", 2.5, "lock", []),
+    "LOCK_SS_FROM_EXTRA":       AtomSpec("LOCK_SS_FROM_EXTRA", 3.0, "lock", []),
+    "LOCK_SS_FROM_GY":          AtomSpec("LOCK_SS_FROM_GY", 2.0, "lock", []),
+    "LOCK_DECK_TO_GY":          AtomSpec("LOCK_DECK_TO_GY", 2.0, "lock", []),
+    "LOCK_ACTIVATE_SPELL":      AtomSpec("LOCK_ACTIVATE_SPELL", 2.0, "lock", []),
+    "LOCK_ACTIVATE_TRAP":       AtomSpec("LOCK_ACTIVATE_TRAP", 2.0, "lock", []),
+    "LOCK_ACTIVATE_SPELL_TRAP": AtomSpec("LOCK_ACTIVATE_SPELL_TRAP", 3.0, "lock", []),
+    "LOCK_NO_SS_AT_ALL":        AtomSpec("LOCK_NO_SS_AT_ALL", 4.0, "lock", []),
+    "ATTACK_LOCK_TARGET":       AtomSpec("ATTACK_LOCK_TARGET", 1.2, "lock", ["ON_ATTACK_DECLARED"]),
+
+    # ── 保护 ──
+    "TARGET_IMMUNE":                    AtomSpec("TARGET_IMMUNE", 1.5, "protection", []),
+    "TARGET_IMMUNE_CANNOT_BE_TARGETED": AtomSpec("TARGET_IMMUNE_CANNOT_BE_TARGETED", 1.6, "protection", []),
+    "EFFECT_DESTROY_IMMUNE":            AtomSpec("EFFECT_DESTROY_IMMUNE", 2.0, "protection", []),
+    "BATTLE_DESTROY_IMMUNE":            AtomSpec("BATTLE_DESTROY_IMMUNE", 1.2, "protection", []),
+    "UNAFFECTED_BY_SPECIFIC_CARD":      AtomSpec("UNAFFECTED_BY_SPECIFIC_CARD", 2.0, "protection", []),
+    "UNAFFECTED_BY_EFFECTS":            AtomSpec("UNAFFECTED_BY_EFFECTS", 3.0, "protection", []),
+    "TRIBUTE_IMMUNE":                   AtomSpec("TRIBUTE_IMMUNE", 1.5, "protection", []),
+    "CANNOT_BE_ATTACK_TARGET":          AtomSpec("CANNOT_BE_ATTACK_TARGET", 0.8, "protection", []),
+    "DESTROY_SUBSTITUTE":               AtomSpec("DESTROY_SUBSTITUTE", 1.8, "protection", []),
+    "TRIBUTE_SUBSTITUTE_DOUBLE":        AtomSpec("TRIBUTE_SUBSTITUTE_DOUBLE", 1.2, "protection", []),
+    # 光环型保护（授予他人）
+    "BATTLE_DESTROY_IMMUNE_AURA":       AtomSpec("BATTLE_DESTROY_IMMUNE_AURA", 2.2, "protection", []),
+    "EFFECT_DESTROY_IMMUNE_AURA":       AtomSpec("EFFECT_DESTROY_IMMUNE_AURA", 3.0, "protection", []),
+    "TARGET_IMMUNE_AURA":               AtomSpec("TARGET_IMMUNE_AURA", 2.5, "protection", []),
+
+    # ── LP ──
+    "LP_DAMAGE":                AtomSpec("LP_DAMAGE", 0.5, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"]),
+    "LP_DAMAGE_EQUAL_TO_ATK":   AtomSpec("LP_DAMAGE_EQUAL_TO_ATK", 1.0, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"]),
+    "LP_DAMAGE_EFFECT":         AtomSpec("LP_DAMAGE_EFFECT", 0.5, "lp", ["ON_EFFECT_DAMAGE"]),
+    "LP_RECOVER":               AtomSpec("LP_RECOVER", 0.3, "lp", ["ON_LP_CHANGE"]),
+    "SELF_LP_DAMAGE":           AtomSpec("SELF_LP_DAMAGE", -0.3, "lp", []),
+    # P52-FIX-2: LP_DAMAGE_AMOUNT——按伤害量分段(实际值由icp.py中damage_amount动态计算)
+    "LP_DAMAGE_SCALED":         AtomSpec("LP_DAMAGE_SCALED", 0.5, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"]),
+
+    # ── 数值变更 ──
+    "ATK_GAIN":                 AtomSpec("ATK_GAIN", 0.4, "stat", []),
+    "ATK_GAIN_WHILE_ON_FIELD":  AtomSpec("ATK_GAIN_WHILE_ON_FIELD", 0.38, "stat", []),
+    "ATK_GAIN_TEMPORARY":       AtomSpec("ATK_GAIN_TEMPORARY", 0.28, "stat", []),
+    "DEF_GAIN":                 AtomSpec("DEF_GAIN", 0.3, "stat", []),
+    "LEVEL_CHANGE":             AtomSpec("LEVEL_CHANGE", 0.5, "stat", ["ON_ANY"]),
+    "ATTRIBUTE_GRANT":          AtomSpec("ATTRIBUTE_GRANT", 0.4, "stat", []),
+    "RACE_GRANT":               AtomSpec("RACE_GRANT", 0.4, "stat", []),
+    "COUNTER_PLACE":            AtomSpec("COUNTER_PLACE", 0.3, "stat", ["ON_ANY"]),
+    "COUNTER_REMOVE":           AtomSpec("COUNTER_REMOVE", -0.3, "stat", []),
+
+    # ── 战斗 ──
+    "MULTI_ATTACK":             AtomSpec("MULTI_ATTACK", 1.5, "battle", []),
+    "EXTRA_ATTACK":             AtomSpec("EXTRA_ATTACK", 1.5, "battle", []),
+    "DIRECT_ATTACK":            AtomSpec("DIRECT_ATTACK", 1.0, "battle", []),
+    "PIERCING_DAMAGE":          AtomSpec("PIERCING_DAMAGE", 0.5, "battle", []),
+    "CHANGE_BATTLE_POSITION":   AtomSpec("CHANGE_BATTLE_POSITION", 0.8, "battle", ["ON_BATTLE_PHASE"]),
+    "BATTLE_POSITION_CHANGE":   AtomSpec("BATTLE_POSITION_CHANGE", 0.6, "battle", []),
+
+    # ── 装备 ──
+    "EQUIP_OPPONENT":           AtomSpec("EQUIP_OPPONENT", 1.5, "equip", []),
+    "EQUIP_FROM_FIELD_TO_SELF": AtomSpec("EQUIP_FROM_FIELD_TO_SELF", 1.0, "equip", ["ON_EQUIPPED"]),
+    "EQUIP_TRANSFER":           AtomSpec("EQUIP_TRANSFER", 1.5, "equip", ["ON_EQUIPPED"]),
+    "SET_IN_SLOT":              AtomSpec("SET_IN_SLOT", 1.2, "equip", []),
+
+    # ── 杂项 ──
+    "NAME_CHANGE":              AtomSpec("NAME_CHANGE", 1.0, "misc", []),
+    "MATERIAL_ROLE_FLEX":       AtomSpec("MATERIAL_ROLE_FLEX", 1.3, "misc", []),
+    "DICE_ROLL":                AtomSpec("DICE_ROLL", 0.4, "misc", []),
+    "COIN_TOSS":                AtomSpec("COIN_TOSS", 0.4, "misc", []),
+    "SHUFFLE_INTO_DECK":        AtomSpec("SHUFFLE_INTO_DECK", 0.5, "misc", []),
+    "CONFIRM_DECK_TOP":         AtomSpec("CONFIRM_DECK_TOP", 0.2, "misc", []),
+    "DECK_SHUFFLE":             AtomSpec("DECK_SHUFFLE", 0.1, "misc", []),
+    "COST_TRIBUTE_VARIABLE_EXPECTED": AtomSpec("COST_TRIBUTE_VARIABLE_EXPECTED", 1.5, "misc", []),
+    # ── P57-FIX-2: 效果副作用自毁 ──
+    "SELF_DESTRUCT_AS_CONSEQUENCE": AtomSpec("SELF_DESTRUCT_AS_CONSEQUENCE", -1.5, "misc", ["ON_DESTROYED"]),
+    # ── P51-ARCH-1: 条件性通常召唤成本减免 ──
+    "NORMAL_SUMMON_COST_REDUCTION":  AtomSpec("NORMAL_SUMMON_COST_REDUCTION", 2.0, "summon", []),
+    # ── P51-ARCH-2: 条件性自身行为限制 ──
+    "SELF_BEHAVIOR_RESTRICTION":     AtomSpec("SELF_BEHAVIOR_RESTRICTION", -1.2, "misc", []),
+    # ── P54-ARCH-1: 元效果类型 ──
+    "META_SPELL_SPEED_UPGRADE":      AtomSpec("META_SPELL_SPEED_UPGRADE", 4.0, "meta", []),
+    "META_ACTIVATION_TIMING_EXPAND":  AtomSpec("META_ACTIVATION_TIMING_EXPAND", 3.0, "meta", []),
+    "META_PROTECTION_GRANT":         AtomSpec("META_PROTECTION_GRANT", 2.5, "meta", []),
+    "META_ATK_DEF_AURA":             AtomSpec("META_ATK_DEF_AURA", 1.5, "meta", []),
+    # ── P57-FIX-3: 元反制保护 ──
+    "META_COUNTER_PROTECTION":       AtomSpec("META_COUNTER_PROTECTION", 2.5, "meta", []),
+    # ── P50-FIX-1: 光环型负面PASSIVE ──
+    "NEGATIVE_AURA":                 AtomSpec("NEGATIVE_AURA", -1.5, "misc", []),
+    # ── P50-ARCH-1: 状态条件自毁 ──
+    "PASSIVE_CONDITIONAL_SELF_DESTROY": AtomSpec("PASSIVE_CONDITIONAL_SELF_DESTROY", -2.0, "misc", ["ON_DESTROYED"]),
+    # ── P46-GAP-5: 不能直接攻击 ──
+    "RIDER_CANNOT_DIRECT_ATTACK":   AtomSpec("RIDER_CANNOT_DIRECT_ATTACK", -0.8, "misc", []),
+}
+
+
+# ===== 派生数据 =====
+
+def build_base_values() -> dict[str, float]:
+    """从 ATOM_CATALOG 派生 ATOM_BASE_VALUES"""
+    return {k: v.base_value for k, v in ATOM_CATALOG.items()}
+
+
+def build_atom_to_events() -> dict[str, list[str]]:
+    """从 ATOM_CATALOG 派生 原子→事件 映射"""
+    return {k: v.produces_events for k, v in ATOM_CATALOG.items() if v.produces_events}
+
+
+def build_event_to_atoms() -> dict[str, list[str]]:
+    """从 ATOM_CATALOG 派生 事件→原子 映射（反向索引）"""
+    result: dict[str, list[str]] = defaultdict(list)
+    for name, spec in ATOM_CATALOG.items():
+        for event in spec.produces_events:
+            if name not in result[event]:
+                result[event].append(name)
+    return dict(result)
+
+
+# 预计算（模块加载时执行一次）
+ATOM_BASE_VALUES: dict[str, float] = build_base_values()
+ATOM_TO_EVENTS: dict[str, list[str]] = build_atom_to_events()
+EVENT_TO_ATOMS: dict[str, list[str]] = build_event_to_atoms()

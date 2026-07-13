@@ -6,12 +6,15 @@ EFF = ICP_raw / (显式cost + 隐性cost)
 """
 
 from model.card import Card, CardType, MonsterType
-from probability_tables import clamp
+from utils import clamp
 from scoring.icp import calculate_icp
 
 
 def calculate_efficiency(card: Card) -> float:
-    """计算D₅ EFF (0~10)"""
+    """计算D₅ EFF (0~10)
+    P52-FIX-5: EFF分母纳入conditional_cost_penalty
+    cost_effective × (1 - availability_factor)
+    """
     
     # 总的显式cost
     total_cost = 0.0
@@ -24,8 +27,15 @@ def calculate_efficiency(card: Card) -> float:
                 "COST_LP": 0.001,  # 每1 LP = 0.001
                 "COST_DETACH_XYZ_MATERIAL": 0.8,
                 "COST_RETURN_TO_HAND": 1.2,
+                "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": 2.0,
             }
-            total_cost += cost_weights.get(cost.type, 0.5) * cost.quantity
+            raw_cost = cost_weights.get(cost.type, 0.5) * cost.quantity
+            # P52-FIX-5: conditional_cost_penalty
+            # 反映"成本不是随时可支付"的经济代价
+            if cost.availability_factor < 1.0:
+                conditional_penalty = raw_cost * (1.0 - cost.availability_factor)
+                raw_cost += conditional_penalty
+            total_cost += raw_cost
     
     # 隐性cost：通召权消耗
     if card.card_type == CardType.MONSTER and card.level and card.level <= 4:
@@ -62,8 +72,8 @@ def calculate_efficiency(card: Card) -> float:
 
 def _calculate_icp_raw(card: Card) -> float:
     """计算未缩放的ICP raw值（复用ICP逻辑）"""
-    from scoring.icp import _calculate_effect_icp
+    from scoring.icp import calculate_effect_icp
     total = 0.0
     for eff in card.effects:
-        total += _calculate_effect_icp(eff, card)
+        total += calculate_effect_icp(eff, card)
     return max(total, 0.5)

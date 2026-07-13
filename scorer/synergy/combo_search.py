@@ -8,7 +8,7 @@ from typing import Optional
 import random
 
 from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect
-from probability_tables import clamp
+from utils import clamp
 
 
 @dataclass

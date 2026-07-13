@@ -1,0 +1,527 @@
+"""
+parser/atom_extractor.py — 原子效果提取
+从卡片效果文本中提取 AtomEffect 列表。
+"""
+
+import re
+from model.card import Card, CardType, AtomEffect, ScopeCondition
+from parser.scope_extractor import extract_scope
+from parser.anaphoric_resolver import resolve_anaphoric_reference, extract_antecedent_scope
+
+
+def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
+    """从效果文本中提取所有原子效果
+    P54-ARCH-3: 照应词指代链解析——在scope提取前解析"那些怪兽"等指代
+    """
+    atoms: list[AtomEffect] = []
+
+    # P54-ARCH-3: 解析照应词指代
+    resolved_text, anaphoric_info = resolve_anaphoric_reference(text, text, "")
+    if anaphoric_info.get("consumed_count", 0) > 0:
+        text = resolved_text  # 使用解析后的文本
+
+    is_negate = _is_negate_context(text)
+
+    # A. 抽卡
+    m = re.search(r'(?:从(?:自己)?卡组)?(?:抽|抽出|抽取)(\d+)张', text)
+    if m and not is_negate:
+        scopes = extract_scope(text, card)
+        atoms.append(AtomEffect(type="DRAW_PURE", base_value=1.0, quantity=int(m.group(1)), scopes_groups=scopes))
+
+    # B. 检索
+    if re.search(r'(?:从卡组).{0,15}(?:加入手卡)', text) and not is_negate:
+        st = "SEARCH_ANY_CARD"; base = 1.6
+        if re.search(r'\u300c[^\u300d]+\u300d', text): st = "SEARCH_EXACT_NAME"; base = 1.5
+        qty = int(m.group(1)) if (m := re.search(r'(\d+)张', text)) else 1
+        scopes = extract_scope(text, card)
+        atoms.append(AtomEffect(type=st, base_value=base, quantity=qty, source_locations={"DECK"}, scopes_groups=scopes))
+
+    # C. 堆墓
+    if re.search(r'从卡组.{0,20}(?:送去墓地|送入墓地)', text) and '不能' not in text[:30]:
+        qty = int(m.group(1)) if (m := re.search(r'(\d+)张', text)) else 1
+        atoms.append(AtomEffect(type="MILL_DECK_TOP", base_value=0.6, quantity=qty))
+
+    # D. 回收
+    if re.search(r'从(?:自己)?墓地.{0,20}(?:加入手卡|回到手卡)', text):
+        atoms.append(AtomEffect(type="RECOVER_TO_HAND", base_value=1.5, source_locations={"GY"}))
+    elif re.search(r'从除外.{0,20}(?:加入手卡|回到手卡)', text):
+        atoms.append(AtomEffect(type="RECOVER_TO_HAND", base_value=1.5, source_locations={"BANISH"}))
+    elif re.search(r'从(?:自己)?墓地.{0,20}(?:回到卡组|返回卡组)', text):
+        atoms.append(AtomEffect(type="RECOVER_TO_DECK", base_value=0.8, source_locations={"GY"}))
+
+    # E. 特殊召唤
+    if '特殊召唤' in text:
+        if not is_negate:
+            _extract_ss(atoms, text, card)
+
+    # F. 去除
+    _extract_removal(atoms, text, is_negate, card)
+
+    # G. 无效
+    _extract_negate(atoms, text, card)
+
+    # H. 封锁
+    _extract_lock(atoms, text, card)
+
+    # I. LP
+    m = re.search(r'给予(?:\D*?)(\d+)伤害', text)
+    if m:
+        damage = int(m.group(1))
+        # P52-FIX-2: LP_DAMAGE按damage_amount分段
+        scaled = 0.18  # default: <=500
+        if damage >= 5000: scaled = 1.2
+        elif damage >= 4000: scaled = 1.0
+        elif damage >= 2000: scaled = 0.80
+        elif damage >= 1000: scaled = 0.50
+        elif damage >= 500: scaled = 0.30
+        atoms.append(AtomEffect(type="LP_DAMAGE", base_value=scaled, quantity=damage))
+    if '回复' in text and '基本分' in text: atoms.append(AtomEffect(type="LP_RECOVER", base_value=0.3))
+    if re.search(r'攻击力数值的伤害', text): atoms.append(AtomEffect(type="LP_DAMAGE_EQUAL_TO_ATK", base_value=1.0))
+
+    # J. ATK/DEF
+    if re.search(r'(?:攻击力|ATK).{0,20}(?:上升|提升|增加|变成|变为)', text) or \
+       re.search(r'(?:上升|提升|增加|变成).{0,20}(?:攻击力|ATK)', text):
+        base = 0.25 if re.search(r'直到(?:回合|结束阶段)', text) else 0.38
+        atoms.append(AtomEffect(type="ATK_GAIN", base_value=base))
+    if re.search(r'(?:守备力|DEF).{0,20}(?:上升|提升|增加|变成|变为)', text) or \
+       re.search(r'(?:上升|提升|增加|变成).{0,20}(?:守备力|DEF)', text):
+        base = 0.20 if re.search(r'直到(?:回合|结束阶段)', text) else 0.30
+        atoms.append(AtomEffect(type="DEF_GAIN", base_value=base))
+
+    # K. 代破
+    if re.search(r'(?:可以作为代替|的代替)', text):
+        atoms.append(AtomEffect(type="DESTROY_SUBSTITUTE", base_value=1.8))
+
+    # L. 保护（含授予型光环检测）
+    _extract_protection(atoms, text, card)
+
+    # M. 控制权
+    if re.search(r'(?:得到|获得).{0,10}控制权|控制权.{0,10}(?:得到|获得)', text) and '对方' in text:
+        atoms.append(AtomEffect(type="TAKE_CONTROL_FROM_OPPONENT", base_value=2.5))
+    elif re.search(r'(?:控制权|得到这张卡).{0,10}对方', text):
+        atoms.append(AtomEffect(type="GIVE_CONTROL_TO_OPPONENT", base_value=-0.5))
+
+    # N. 卡名变更
+    if re.search(r'(?:这张卡的)?卡名当作\u300c([^\u300d]+)\u300d使用', text):
+        atoms.append(AtomEffect(type="NAME_CHANGE", base_value=1.0))
+
+    # O. 补充24：新增原子类型
+    _extract_misc_atoms(atoms, text, card)
+
+    # 补充25扩展：简化措辞
+    _extract_bare_atoms(atoms, text, card)
+
+    # P50-P57: 补完所有缺失的15个原子提取
+    from parser.atom_missing import _extract_missing_atoms
+    _extract_missing_atoms(atoms, text, card)
+
+    # P57-FIX-2: 效果副作用自毁——"那之后，这张卡破坏"
+    _extract_self_destruct_consequence(atoms, text, card)
+
+    # P56-FIX-2: RETURN_TO_DECK 位置子类型标记
+    _annotate_return_position(atoms, text)
+
+    # P56-ARCH-4: 后处理：为原子标记数据来源层级
+    annotate_data_source(atoms)
+
+    return atoms
+
+
+def _is_negate_context(text: str) -> bool:
+    """精确判定否定语义上下文"""
+    if re.search(r'(?:那个|该|那次).{0,5}(?:效果|发动|召唤).{0,5}无效', text):
+        if re.search(r'破坏', text):
+            return True
+    if re.search(r'(?:无效|不能发动).{0,10}(?:那个|该|那次)', text):
+        return True
+    if re.search(r'(?:那次|那个).{0,5}(?:特殊召唤|召唤).{0,5}无效', text):
+        return True
+    if re.search(r'不能对应.{0,10}发动', text):
+        return True
+    return False
+
+
+def _extract_protection(atoms: list[AtomEffect], text: str, card: Card):
+    """提取保护型原子效果（含授予型光环的区分）"""
+    _is_aura = not any(
+        s.scope_type == 'SELF_ONLY'
+        for sg in (extract_scope(text, card) or [])
+        for s in sg
+    ) and bool(re.search(r'(?:只要|若).{0,40}(?:存在|限)', text))
+    _prot_target = "SCOPE_ALL" if _is_aura else "SELF"
+
+    _per_ben_freq = -1
+    _pbf_m = re.search(r'(?:各1回合)?各有(\d)次', text)
+    if _pbf_m:
+        _per_ben_freq = int(_pbf_m.group(1))
+
+    if re.search(r'不会成为(?:效果)?的?对象', text):
+        atoms.append(AtomEffect(type="TARGET_IMMUNE", base_value=1.5,
+                                protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
+    if re.search(r'不能(?:把|选择).{0,10}作为(?:效果)?的?对象', text):
+        atoms.append(AtomEffect(type="TARGET_IMMUNE_CANNOT_BE_TARGETED", base_value=1.6,
+                                protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
+    if re.search(r'不会被效果破坏', text):
+        atoms.append(AtomEffect(type="EFFECT_DESTROY_IMMUNE", base_value=2.0,
+                                protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
+    if re.search(r'不会被战斗破坏', text):
+        atoms.append(AtomEffect(type="BATTLE_DESTROY_IMMUNE", base_value=1.2,
+                                protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
+    if re.search(r'不受.{0,10}的效果影响', text):
+        atoms.append(AtomEffect(type="EFFECT_DESTROY_IMMUNE", base_value=2.5,
+                                protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
+    if re.search(r'不能(?:把|将|选择).{0,5}作为.{0,5}对象', text) and not any(
+        a.type in ('TARGET_IMMUNE', 'TARGET_IMMUNE_CANNOT_BE_TARGETED') for a in atoms):
+        atoms.append(AtomEffect(type="TARGET_IMMUNE_CANNOT_BE_TARGETED", base_value=1.6,
+                                protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
+    if re.search(r'不会被战斗.{0,3}效果破坏', text):
+        atoms.append(AtomEffect(type="EFFECT_DESTROY_IMMUNE", base_value=2.0,
+                                protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
+        atoms.append(AtomEffect(type="BATTLE_DESTROY_IMMUNE", base_value=1.2,
+                                protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
+    if re.search(r'不会被解放', text):
+        atoms.append(AtomEffect(type="TRIBUTE_IMMUNE", base_value=1.5))
+    if re.search(r'不能解放', text) and '这张卡' in text:
+        atoms.append(AtomEffect(type="TRIBUTE_IMMUNE", base_value=1.5))
+
+
+def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
+    """补充24：提取杂项原子类型"""
+    # LEVEL_CHANGE
+    if re.search(r'(?:等级|星级).{0,5}(?:变成|上升|下降|变化|变更)', text) or \
+       re.search(r'(?:变成|变为).{0,5}(?:等级|星级)', text):
+        atoms.append(AtomEffect(type='LEVEL_CHANGE', base_value=0.5))
+    # SET_FACEDOWN
+    if re.search(r'变成里侧', text):
+        atoms.append(AtomEffect(type='SET_FACEDOWN', base_value=1.2))
+    # RETURN_TO_EXTRA_DECK
+    if re.search(r'回到(?:持有者)?(?:的)?额外卡组', text):
+        atoms.append(AtomEffect(type='RETURN_TO_EXTRA_DECK', base_value=1.5))
+    # DICE_ROLL / COIN_TOSS
+    if re.search(r'掷.*?骰子', text):
+        atoms.append(AtomEffect(type='DICE_ROLL', base_value=0.4))
+    if re.search(r'投.*?硬币', text):
+        atoms.append(AtomEffect(type='COIN_TOSS', base_value=0.4))
+    # BATTLE_POSITION_CHANGE
+    if re.search(r'变成(?:表侧攻击|表侧守备|里侧守备|攻击表示|守备表示)', text):
+        atoms.append(AtomEffect(type='BATTLE_POSITION_CHANGE', base_value=0.6))
+    # COUNTER_PLACE
+    if re.search(r'放置.*?指示物', text) and not any(a.type == 'COUNTER_PLACE' for a in atoms):
+        qty = int(m.group(1)) if (m := re.search(r'(\d+)个', text)) else 1
+        atoms.append(AtomEffect(type='COUNTER_PLACE', base_value=0.3, quantity=qty))
+    # COUNTER_REMOVE
+    if re.search(r'取除.*?指示物', text):
+        qty = int(m.group(1)) if (m := re.search(r'(\d+)个', text)) else 1
+        atoms.append(AtomEffect(type='COUNTER_REMOVE', base_value=-0.3, quantity=qty))
+    # BOUNCE简化措辞
+    if not any(a.type in ('BOUNCE', 'BOUNCE_MASS') for a in atoms):
+        if re.search(r'(?:那只|那些|这些|对方场上).{0,10}(?:回到|返回).{0,5}手卡', text):
+            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner="OPPONENT"))
+    # LP_DAMAGE无具体数值
+    if re.search(r'给与.*?(?:伤害|效果伤害)', text) and not any(
+        a.type in ('LP_DAMAGE', 'LP_DAMAGE_EQUAL_TO_ATK') for a in atoms):
+        m = re.search(r'(\d+)', text)
+        if m:
+            damage = int(m.group(1))
+            scaled = 0.18
+            if damage >= 5000: scaled = 1.2
+            elif damage >= 4000: scaled = 1.0
+            elif damage >= 2000: scaled = 0.80
+            elif damage >= 1000: scaled = 0.50
+            elif damage >= 500: scaled = 0.30
+            atoms.append(AtomEffect(type='LP_DAMAGE', base_value=scaled, quantity=damage))
+        else:
+            atoms.append(AtomEffect(type='LP_DAMAGE', base_value=0.8))
+    # LP_RECOVER双向语序
+    if (re.search(r'回复.*?基本分', text) or re.search(r'基本分.*?回复', text)) and \
+       not any(a.type == 'LP_RECOVER' for a in atoms):
+        atoms.append(AtomEffect(type='LP_RECOVER', base_value=0.3))
+    # PIERCING_DAMAGE
+    if (re.search(r'贯穿', text) or re.search(r'(?:守备力|守备|防御).{0,10}(?:超过|大于|高于).{0,10}(?:给与|给予)', text)) and \
+       not any(a.type == 'PIERCING_DAMAGE' for a in atoms):
+        atoms.append(AtomEffect(type='PIERCING_DAMAGE', base_value=0.5))
+    # DIRECT_ATTACK
+    if (re.search(r'可以直接攻击', text) or re.search(r'直接攻击(?:对方)?(?:玩家)?', text)) and \
+       not any(a.type == 'DIRECT_ATTACK' for a in atoms):
+        atoms.append(AtomEffect(type='DIRECT_ATTACK', base_value=0.3))
+    # MULTI_ATTACK
+    if re.search(r'(?:向|对).{0,5}(?:怪兽|对方).{0,5}(?:攻击|次).{0,5}(?:2|两|3|三|多)', text) and \
+       not any(a.type == 'MULTI_ATTACK' for a in atoms):
+        atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=0.5))
+
+
+def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
+    """完整特殊召唤子类型区分"""
+    scopes = extract_scope(text, card)
+
+    # 正规召唤（优先级最高）
+    if '融合召唤' in text and '无视召唤条件' not in text:
+        atoms.append(AtomEffect(type="FUSION_SUMMON", base_value=1.8, scopes_groups=scopes))
+    elif '同调召唤' in text and '无视召唤条件' not in text:
+        atoms.append(AtomEffect(type="SYNCHRO_SUMMON", base_value=1.8, scopes_groups=scopes))
+    elif '超量召唤' in text and '无视召唤条件' not in text:
+        atoms.append(AtomEffect(type="XYZ_SUMMON", base_value=2.0, scopes_groups=scopes))
+    elif re.search(r'(?:链接召唤|连接召唤)', text) and '无视召唤条件' not in text:
+        atoms.append(AtomEffect(type="LINK_SUMMON", base_value=1.8, scopes_groups=scopes))
+    elif '仪式召唤' in text and '无视召唤条件' not in text:
+        if '从手卡' in text or re.search(r'(?:这张卡|此卡).{0,10}(?:仪式|仪式召唤)', text):
+            atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND", base_value=1.8, scopes_groups=scopes))
+        elif '从卡组' in text:
+            atoms.append(AtomEffect(type="SS_RITUAL_FROM_DECK", base_value=2.2, scopes_groups=scopes))
+        elif '无需' in text and '仪式魔法' in text:
+            atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND_NO_SPELL", base_value=2.0, scopes_groups=scopes))
+        else:
+            atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND", base_value=1.8, scopes_groups=scopes))
+    # 非正规召唤 — 按来源区分
+    elif re.search(r'从(?:自己)?卡组.{0,20}特殊召唤', text):
+        atoms.append(AtomEffect(type="SS_FROM_DECK", base_value=2.5, source_locations={"DECK"}, scopes_groups=scopes))
+    elif re.search(r'(?:从|以)(?:自己|对方)?墓地.{0,20}特殊召唤', text):
+        atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes))
+    elif '在自己场上特殊召唤' in text and ('墓地' in text or '墓' in text):
+        atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes))
+    elif re.search(r'从除外.{0,20}特殊召唤', text):
+        atoms.append(AtomEffect(type="SS_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes))
+    elif re.search(r'从额外卡组.{0,20}特殊召唤', text):
+        rider = "IGNORE_SUMMON_COND" if '无视召唤条件' in text else ""
+        atoms.append(AtomEffect(type="SS_FROM_EXTRA_DECK", base_value=2.2, source_locations={"EXTRA_DECK"}, scopes_groups=scopes, rider=rider))
+    elif re.search(r'从手卡.{0,20}特殊召唤', text) and not re.search(r'(?:这张卡|此卡).{0,5}从手卡', text):
+        atoms.append(AtomEffect(type="SS_FROM_HAND", base_value=1.0, source_locations={"HAND"}, scopes_groups=scopes))
+    # 自身特召（从手卡/墓地/除外）
+    elif re.search(r'(?:这张卡|此卡).{0,15}(?:从手卡|可以).{0,10}特殊召唤', text):
+        if '手卡·墓地' in text or ('手卡' in text and '墓地' in text):
+            atoms.append(AtomEffect(type="SS_SELF_FROM_HAND_GY", base_value=1.5, source_locations={"HAND", "GY"}, scopes_groups=scopes))
+        elif '墓地' in text:
+            atoms.append(AtomEffect(type="SS_SELF_FROM_GY", base_value=1.5, source_locations={"GY"}, scopes_groups=scopes))
+        elif '除外' in text:
+            atoms.append(AtomEffect(type="SS_SELF_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes))
+        elif '灵摆区域' in text or '灵摆区' in text:
+            atoms.append(AtomEffect(type="SS_SELF_FROM_PENDULUM_ZONE", base_value=1.1, source_locations={"FIELD"}, scopes_groups=scopes))
+        else:
+            atoms.append(AtomEffect(type="SS_SELF_FROM_HAND", base_value=0.8, source_locations={"HAND"}, scopes_groups=scopes))
+    # Token / 衍生物
+    elif '衍生物' in text or 'token' in text.lower():
+        qty = int(m.group(1)) if (m := re.search(r'(\d+)只', text)) else 1
+        atoms.append(AtomEffect(type="SS_TOKEN", base_value=1.3, quantity=qty, scopes_groups=scopes))
+
+    # 守备表示特召
+    if '守备表示特殊召唤' in text and atoms:
+        atoms[-1].battle_position = "FACEUP_DEFENSE"
+    elif '里侧守备表示特殊召唤' in text and atoms:
+        atoms[-1].battle_position = "FACEDOWN_DEFENSE"
+
+
+def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: Card):
+    """提取去除型原子效果"""
+    if is_negate:
+        return
+    if re.search(r'(?:不会|不能|免疫|免受|防止).{0,10}(?:破坏|除外|回到|解放)', text):
+        return  # 保护声明，非去除效果
+    scopes = extract_scope(text, card)
+    if '里侧表示除外' in text:
+        atoms.append(AtomEffect(type="BANISH_FACEDOWN", base_value=3.2, scopes_groups=scopes))
+    elif re.search(r'除外(?!.*无效)', text):
+        qty_all = 3 if '全部' in text else 1
+        atoms.append(AtomEffect(type="BANISH", base_value=2.5, quantity=qty_all, scopes_groups=scopes))
+    elif re.search(r'破坏(?!.*无效)', text):
+        if re.search(r'被.{0,10}破坏', text):
+            active_destroy = re.search(r'(?<!被)(?:选|选择|把|将|那些|那张|对方场上|自己场上).{0,10}破坏', text)
+            if active_destroy:
+                atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes))
+        else:
+            if '全部' in text:
+                atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes))
+            else:
+                # P56-ARCH-2: is_responsive_removal正则从仅"对方"扩展至"其他卡"
+                is_resp = bool(re.search(
+                    r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
+                atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp))
+    elif re.search(r'(?:回到卡组|返回卡组)', text):
+        atoms.append(AtomEffect(type="SPIN", base_value=1.8))
+    elif '回到持有者手卡' in text and '对方' in text:
+        if '全部' in text:
+            # P51-FIX-1: S/T-only → quantity=2.5, 怪兽-only → 3.0
+            if re.search(r'魔法.{0,3}陷阱', text) and not re.search(r'怪兽', text):
+                qty = 2.5  # S/T常里侧不可见
+            elif re.search(r'灵摆', text):
+                qty = 3.0 + 2  # 灵摆刻度永远在场→+2
+            else:
+                qty = 3.0
+            atoms.append(AtomEffect(type="BOUNCE_MASS", base_value=3.2, quantity=int(qty), scopes_groups=scopes, target_owner="OPPONENT"))
+        else:
+            atoms.append(AtomEffect(type="BOUNCE", base_value=1.5, scopes_groups=scopes, target_owner="OPPONENT"))
+    elif '解放' in text and '对方场' in text:
+        atoms.append(AtomEffect(type="TRIBUTE", base_value=2.5))
+    elif '送去墓地' in text and '对方' in text and '破坏' not in text:
+        atoms.append(AtomEffect(type="SEND_TO_GY", base_value=2.0))
+    if re.search(r'(?:这张卡|此卡).{0,10}(?:回到持有者手卡|返回手卡)', text) and '才能发动' not in text:
+        atoms.append(AtomEffect(type="SELF_RETURN_TO_HAND", base_value=-2.5))
+
+
+def _extract_negate(atoms: list[AtomEffect], text: str, card: Card):
+    """提取无效型原子效果"""
+    if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text and '的场合' not in text:
+        return
+    if ('作为代替' in text or '可以作为代替' in text) and '才能发动' not in text:
+        return
+
+    scopes = extract_scope(text, card)
+    if re.search(r'(?:无效|不能发动)', text) and '发动' in text:
+        if re.search(r'(?:那次|这个)(?:特殊召唤|召唤)无效.{0,10}破坏', text):
+            atoms.append(AtomEffect(type="NEGATE_SUMMON", base_value=3.5, scopes_groups=scopes))
+        elif '破坏' in text:
+            atoms.append(AtomEffect(type="NEGATE_EFFECT_AND_DESTROY", base_value=3.5, scopes_groups=scopes))
+        elif re.search(r'那个(?:效果|发动).{0,5}无效', text):
+            atoms.append(AtomEffect(type="NEGATE_EFFECT_ONLY", base_value=2.5, scopes_groups=scopes))
+        else:
+            atoms.append(AtomEffect(type="NEGATE_EFFECT_ONLY", base_value=2.5, scopes_groups=scopes))
+
+
+def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
+    """提取封锁型原子效果"""
+    locks = [
+        (r'不能从卡组把卡加入手卡', "LOCK_SEARCH_DECK", 2.5),
+        (r'不能从卡组特殊召唤', "LOCK_SS_FROM_DECK", 2.5),
+        (r'不能从额外卡组特殊召唤', "LOCK_SS_FROM_EXTRA", 3.0),
+        (r'不能从墓地特殊召唤', "LOCK_SS_FROM_GY", 2.0),
+        (r'不能从卡组把卡送去墓地', "LOCK_DECK_TO_GY", 2.0),
+        (r'不能把.{0,5}魔法卡发动', "LOCK_ACTIVATE_SPELL", 2.0),
+        (r'不能把.{0,5}陷阱卡发动', "LOCK_ACTIVATE_TRAP", 2.0),
+        (r'不能把魔法.{0,3}陷阱卡发动', "LOCK_ACTIVATE_SPELL_TRAP", 3.0),
+        (r'不能把怪兽特殊召唤', "LOCK_NO_SS_AT_ALL", 4.0),
+    ]
+    scopes = extract_scope(text, card)
+    for pat, lt, bv in locks:
+        if re.search(pat, text):
+            atoms.append(AtomEffect(type=lt, base_value=bv, scopes_groups=scopes))
+    if re.search(r'不能(?:向|对).{0,5}(?:直接|玩家)攻击', text):
+        atoms.append(AtomEffect(type="RIDER_CANNOT_DIRECT_ATTACK", base_value=-0.8))
+    elif '不能攻击' in text and '直接攻击' not in text:
+        atoms.append(AtomEffect(type="ATTACK_LOCK_TARGET", base_value=1.2))
+
+
+def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
+    """提取简化措辞的原子（bare destruction/search/SS等）"""
+    existing = {a.type for a in atoms if a.type}
+
+    if 'DESTROY' not in existing:
+        if re.search(r'(?:那张|那些|这些|场上的|对方场上|自己场上).{0,10}破坏', text):
+            atoms.append(AtomEffect(type='DESTROY', base_value=1.8))
+
+    if not any(t and t.startswith('SEARCH') for t in existing):
+        if re.search(r'(?:加入手卡|加入到手卡|拿回手卡)', text) and '从卡组' not in text:
+            atoms.append(AtomEffect(type='SEARCH_ANY_CARD', base_value=1.2))
+
+    if not any(t and (t.startswith('SS_') or 'SUMMON' in t) for t in existing):
+        if '特殊召唤' in text and not re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组)', text):
+            if '自己场上' in text:
+                atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=0.8, source_locations={'HAND'}))
+            elif '对方场上' in text:
+                atoms.append(AtomEffect(type='SS_FROM_GY', base_value=0.6, source_locations={'GY'}))
+            else:
+                atoms.append(AtomEffect(type='SS_UNSPECIFIED', base_value=1.0, source_locations={'UNKNOWN'}))
+
+    if 'SPIN' not in existing:
+        if re.search(r'(?:回到|返回)卡组', text):
+            atoms.append(AtomEffect(type='SPIN', base_value=1.5))
+
+    if 'BOUNCE' not in existing and 'BOUNCE_MASS' not in existing:
+        # P56-ARCH-2 修复：BOUNCE需要"回到手卡"的上下文中有"对方"说明是对方卡
+        m = re.search(r'(?:对方.{0,10}|.{0,10}对方).{0,10}(?:回到|返回).{0,5}手卡', text)
+        if not m:
+            m = re.search(r'(?:回到|返回).{0,5}手卡', text)
+            if m:
+                # 检查"对方"是否在回到手卡的附近（20字内），而非散落在文本别处
+                nearby = text[max(0, m.start()-20):m.end()+10]
+                if '对方' not in nearby:
+                    m = None  # 不匹配——"对方"与"回到手卡"无关
+        if m:
+            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner="OPPONENT"))
+
+
+# ===== P57-FIX-2: 效果副作用自毁提取 =====
+
+def _extract_self_destruct_consequence(atoms: list, text: str, card):
+    """提取"那之后，这张卡破坏"——post-success self-destruct
+    
+    框架指定的精确正则：
+    - 那之后，这张卡破坏
+    - 那之后，那些怪兽破坏  
+    - 发动后这张卡破坏
+    - 那之后，这张卡破坏，对方不能...
+    """
+    patterns = [
+        r'那之后[,，]这张卡破坏',
+        r'那之后[,，]那些怪兽破坏',
+        r'发动后这张卡破坏',
+        r'那之后[,，]这张卡破坏[,，]',
+    ]
+    for pat in patterns:
+        if re.search(pat, text):
+            # 确认主语为C自身（避免误判"那些怪兽破坏"为主动DESTROY）
+            if '这张卡' in pat or ('这张卡' in text[:text.find('破坏')] if '破坏' in text else True):
+                atoms.append(AtomEffect(
+                    type='SELF_DESTRUCT_AS_CONSEQUENCE',
+                    base_value=-1.5,
+                    self_destruct_consequence=True,
+                    data_source_layer='L0_TEXT_EXTRACTABLE'
+                ))
+                return
+
+
+# ===== P56-FIX-2: RETURN_TO_DECK 位置子类型标记 =====
+
+def _annotate_return_position(atoms: list, text: str):
+    """为 RETURN_TO_DECK 类型原子标记精确位置子类型
+    
+    框架指定的精确正则：
+    - 回到卡组最上面 / 返回卡组最上方 / 在卡组最上面放置 → TOP (×0.75)
+    - 回到卡组最下面 / 返回卡组最下方 → BOTTOM (×0.45)
+    - 无位置修饰 → RANDOM (×0.60)
+    """
+    from model.card import ReturnPosition
+    for atom in atoms:
+        if atom.type in ('SPIN', 'SPIN_TO_BOTTOM', 'RETURN_TO_EXTRA_DECK', 'RECOVER_TO_DECK'):
+            if re.search(r'回到卡组最上面|返回卡组最上方|在卡组最上面放置', text):
+                atom.return_position = ReturnPosition.TOP
+            elif re.search(r'回到卡组最下面|返回卡组最下方', text):
+                atom.return_position = ReturnPosition.BOTTOM
+                if atom.type == 'SPIN':
+                    atom.type = 'SPIN_TO_BOTTOM'
+            elif re.search(r'(?:回到|返回)卡组(?!最)', text):
+                atom.return_position = ReturnPosition.RANDOM
+
+
+# ===== P56-ARCH-4: L0/L1/L2透明度标记后处理 =====
+
+_ATOM_SOURCE_LAYERS: dict[str, str] = {
+    # L0: 直接从C的效果文本机械提取
+    "DRAW_PURE": "L0_TEXT_EXTRACTABLE", "SEARCH_EXACT_NAME": "L0_TEXT_EXTRACTABLE",
+    "DESTROY": "L0_TEXT_EXTRACTABLE", "BANISH": "L0_TEXT_EXTRACTABLE",
+    "NEGATE_EFFECT_AND_DESTROY": "L0_TEXT_EXTRACTABLE",
+    "SS_FROM_DECK": "L0_TEXT_EXTRACTABLE", "SS_FROM_GY": "L0_TEXT_EXTRACTABLE",
+    "SS_SELF_FROM_HAND": "L0_TEXT_EXTRACTABLE", "SS_TOKEN": "L0_TEXT_EXTRACTABLE",
+    "LP_DAMAGE": "L0_TEXT_EXTRACTABLE", "LP_RECOVER": "L0_TEXT_EXTRACTABLE",
+    "ATK_GAIN": "L0_TEXT_EXTRACTABLE", "DEF_GAIN": "L0_TEXT_EXTRACTABLE",
+    "TARGET_IMMUNE": "L0_TEXT_EXTRACTABLE", "EFFECT_DESTROY_IMMUNE": "L0_TEXT_EXTRACTABLE",
+    "DESTROY_SUBSTITUTE": "L0_TEXT_EXTRACTABLE",
+    # L1: 通过D扫描重新计算
+    "META_SPELL_SPEED_UPGRADE": "L1_D_COMPUTABLE",
+    "META_PROTECTION_GRANT": "L1_D_COMPUTABLE",
+    "META_ATK_DEF_AURA": "L1_D_COMPUTABLE",
+    "META_COUNTER_PROTECTION": "L1_D_COMPUTABLE",
+    "META_ACTIVATION_TIMING_EXPAND": "L1_D_COMPUTABLE",
+    "COUNTER_PLACE": "L1_D_COMPUTABLE",
+    # L2: 基于环境元知识的估算
+    "LP_DAMAGE_EQUAL_TO_ATK": "L2_ENV_ESTIMATED",
+    "OPPONENT_DRAW": "L2_ENV_ESTIMATED",
+    "DICE_ROLL": "L2_ENV_ESTIMATED",
+    "COIN_TOSS": "L2_ENV_ESTIMATED",
+}
+
+def annotate_data_source(atoms: list) -> list:
+    """后处理：为原子标记数据来源层级"""
+    from model.card import AtomEffect
+    for atom in atoms:
+        if isinstance(atom, AtomEffect) and atom.data_source_layer == "L0_TEXT_EXTRACTABLE":
+            atom.data_source_layer = _ATOM_SOURCE_LAYERS.get(atom.type, "L0_TEXT_EXTRACTABLE")
+    return atoms

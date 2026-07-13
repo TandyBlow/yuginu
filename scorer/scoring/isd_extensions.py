@@ -2,8 +2,10 @@
 scoring/isd_extensions.py — ISD扩展：仪式双通道、Token闭环、二重/同盟双态
 """
 
+import re
+
 from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect
-from probability_tables import clamp
+from utils import clamp
 
 
 def ritual_isd_adjustment(card: Card, deck: list[Card]) -> float:
@@ -57,9 +59,6 @@ def ritual_isd_adjustment(card: Card, deck: list[Card]) -> float:
         bonus -= 0.8  # 仅场上素材 = 更难
     
     return bonus
-
-
-import re
 
 
 def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:

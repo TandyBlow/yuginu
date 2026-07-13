@@ -5,47 +5,19 @@ synergy/causal_chain.py — TI/TO 多层因果链搜索
 
 from typing import Optional
 from model.card import Card, Effect, AtomEffect, TriggerCondition
-from probability_tables import clamp
+from utils import clamp
+from registry.atom_catalog import ATOM_TO_EVENTS
 
 
-# 原子→事件的映射表
-ATOM_TO_EVENT = {
-    "SS_FROM_DECK": "ON_SPECIAL_SUMMON",
-    "SS_FROM_GY": "ON_SPECIAL_SUMMON",
-    "SS_FROM_HAND": "ON_SPECIAL_SUMMON",
-    "SS_FROM_EXTRA_DECK": "ON_SPECIAL_SUMMON",
-    "SS_SELF_FROM_HAND": "ON_SPECIAL_SUMMON",
-    "SS_SELF_FROM_GY": "ON_SPECIAL_SUMMON",
-    "SS_TOKEN": "ON_SPECIAL_SUMMON",
-    "FUSION_SUMMON": "ON_FUSION_SUMMON",
-    "SYNCHRO_SUMMON": "ON_SYNCHRO_SUMMON",
-    "XYZ_SUMMON": "ON_XYZ_SUMMON",
-    "LINK_SUMMON": "ON_LINK_SUMMON",
-    "SS_RITUAL_FROM_HAND": "ON_RITUAL_SUMMON",
-    "DESTROY": "ON_DESTROYED",
-    "BANISH": "ON_BANISHED",
-    "BANISH_FACEDOWN": "ON_BANISHED",
-    "TRIBUTE": "ON_TRIBUTED",
-    "SEND_TO_GY": "ON_SENT_TO_GY",
-    "SPIN": "ON_RETURNED_TO_DECK",
-    "SPIN_TO_BOTTOM": "ON_RETURNED_TO_DECK",
-    "BOUNCE": "ON_RETURNED_TO_HAND",
-    "SELF_RETURN_TO_HAND": "ON_RETURNED_TO_HAND",
-    "LP_DAMAGE": "ON_EFFECT_DAMAGE",
-    "LP_DAMAGE_EQUAL_TO_ATK": "ON_EFFECT_DAMAGE",
-    "LP_RECOVER": "ON_LP_CHANGE",
-    "DRAW_PURE": "ON_DRAW",
-    "NEGATE_EFFECT_AND_DESTROY": "ON_OTHER_CARD_ACTIVATE",
-    "NEGATE_EFFECT_ONLY": "ON_OTHER_CARD_ACTIVATE",
-    "NEGATE_SUMMON": "ON_SPECIAL_SUMMON_ATTEMPT",
-    "EQUIP_FROM_FIELD_TO_SELF": "ON_EQUIPPED",
-    "EQUIP_TRANSFER": "ON_EQUIPPED",
-    "ATTACK_LOCK_TARGET": "ON_ATTACK_DECLARED",
+# 单事件映射（causal_chain 使用首事件）
+ATOM_TO_EVENT: dict[str, str] = {
+    k: v[0] for k, v in ATOM_TO_EVENTS.items() if v
 }
 
-EVENT_TO_ATOMS = {}
-for atom, event in ATOM_TO_EVENT.items():
-    EVENT_TO_ATOMS.setdefault(event, []).append(atom)
+EVENT_TO_ATOMS: dict[str, list[str]] = {}
+for atom, events in ATOM_TO_EVENTS.items():
+    for event in events:
+        EVENT_TO_ATOMS.setdefault(event, []).append(atom)
 
 
 def find_causal_chains(source_card: Card, target_card: Card,
@@ -106,6 +78,7 @@ def calculate_chain_bonus(card: Card, deck: list[Card], max_depth: int = 3) -> f
     直达链(1-hop): +0.3/条
     二步链(2-hop): +0.5/条
     三步链(3-hop): +0.7/条
+    P54-ARCH-2: 闭合环检测loop_bonus
     """
     bonus = 0.0
     chain_count = 0
@@ -140,6 +113,110 @@ def calculate_chain_bonus(card: Card, deck: list[Card], max_depth: int = 3) -> f
             chains_out = find_causal_chains(card, other, 2)
             chains_in = find_causal_chains(other, card, 2)
             arch_chains = len(chains_out) + len(chains_in)
-            bonus += arch_chains * 0.2  # 同字段链条额外价值
+            bonus += arch_chains * 0.2
+    
+    # P54-ARCH-2: 闭合环检测
+    loop_bonus = detect_closed_loops(card, deck)
+    bonus += loop_bonus
     
     return clamp(bonus, 0.0, 3.0)
+
+
+# ===== P54-ARCH-2: 资源循环闭合环检测 =====
+
+def detect_closed_loops(card: Card, deck: list[Card]) -> float:
+    """
+    在SYN因果图中搜索有向闭环。
+    A产出事件E₁→触发B→B产出事件E₂→触发C→C产出事件E₃→触发A
+    环长≥3张不同卡，环中每步TI匹配概率>0
+    
+    P56-FIX-3: 跨卡片类型闭环检测增强（怪兽↔魔法/陷阱）
+    P57-ARCH-4: 灵摆资源闭环检测增强（EXTRA_DECK节点）
+    """
+    # 构建因果图
+    graph: dict[str, set[str]] = {}  # card_name -> set of triggered card names
+    card_types: dict[str, str] = {}  # card_name -> "MONSTER" / "SPELL" / "TRAP" / "PENDULUM"
+    
+    for c in deck:
+        graph.setdefault(c.name, set())
+        ct = "MONSTER"
+        if c.card_type.name == "SPELL":
+            ct = "SPELL"
+        elif c.card_type.name == "TRAP":
+            ct = "TRAP"
+        # P57-ARCH-4: 灵摆标记
+        if c.pendulum_scale is not None:
+            ct = "PENDULUM"
+        card_types[c.name] = ct
+        
+        for eff in c.effects:
+            for atom in eff.atoms:
+                events = ATOM_TO_EVENTS.get(atom.type or "", [])
+                for event in events:
+                    # 查找D中监听此事件的其他卡
+                    for other in deck:
+                        if other.name == c.name:
+                            continue
+                        for o_eff in other.effects:
+                            tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
+                            if tc_name == event:
+                                graph[c.name].add(other.name)
+    
+    # P57-ARCH-4: 灵摆怪兽的额外卡组闭环
+    for c in deck:
+        if c.pendulum_scale is not None:
+            # 灵摆怪兽从场上破坏→去额外卡组（非墓地）
+            # →通过灵摆召唤回场上→形成EXTRA_DECK闭环
+            graph.setdefault(c.name + "@EXTRA", set())
+            graph[c.name].add(c.name + "@EXTRA")  # 场上→额外
+            if any(other.pendulum_scale is not None for other in deck if other.name != c.name):
+                graph[c.name + "@EXTRA"].add(c.name)  # 额外→场上（灵摆召唤）
+    
+    # DFS搜索≥3张卡的有向闭环
+    total_loop_bonus = 0.0
+    all_cards = list(graph.keys())
+    
+    for start in all_cards:
+        loops = _find_all_cycles(graph, start, set(), [], start, 3)
+        for loop in loops:
+            if len(loop) >= 3:
+                loop_value = 0.0
+                # 环中每张卡的位置溢价
+                loop_value += 2.0 * 0.3  # 环总价值×0.3/环长
+                # 环闭合bonus
+                loop_value += 2.0 * 0.15  # 环总价值×0.15
+                
+                # P56-FIX-3: 跨类型环路额外bonus
+                types_in_loop = {card_types.get(n.split("@")[0], "MONSTER") for n in loop}
+                if len(types_in_loop) >= 2:
+                    loop_value += loop_value * 0.10  # cross_type_loop_bonus
+                
+                # P57-ARCH-4: 跨区域环路额外bonus
+                if any("@EXTRA" in n for n in loop):
+                    loop_value += loop_value * 0.20  # cross_zone_loop_bonus
+                
+                total_loop_bonus += loop_value
+    
+    return min(total_loop_bonus, 1.5)
+
+
+def _find_all_cycles(graph: dict[str, set[str]], current: str,
+                      visited: set[str], path: list[str],
+                      start: str, max_depth: int) -> list[list[str]]:
+    """DFS查找所有从start出发经过current回到start的环"""
+    cycles = []
+    if len(path) >= max_depth:
+        return cycles
+    
+    new_visited = visited | {current}
+    new_path = path + [current]
+    
+    for neighbor in graph.get(current, set()):
+        if neighbor == start and len(new_path) >= 2:
+            # 找到闭合环
+            cycles.append(new_path)
+        elif neighbor not in new_visited and len(new_path) < max_depth:
+            sub_cycles = _find_all_cycles(graph, neighbor, new_visited, new_path, start, max_depth)
+            cycles.extend(sub_cycles)
+    
+    return cycles

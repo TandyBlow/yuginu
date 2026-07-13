@@ -4,7 +4,7 @@ scoring/mat.py v3 — D₄ 对局相性（完整对手卡组分析）
 """
 
 from model.card import Card, CardType, MonsterType, Effect, TriggerCondition
-from probability_tables import clamp
+from utils import clamp
 
 
 def calculate_mat(card: Card, opponent_deck: list[Card] | None) -> float | None:
@@ -180,8 +180,20 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
 
     # 4. 针对高ATK终端
     opp_max_atk = profile["max_atk"]
+    atk_mult = 1.0
+    # P50-FIX-6: ATK lone_attacker_discount——C限制其他怪兽攻击时，ATK价值折扣
+    for e in card.effects:
+        for a in e.atoms:
+            if a.type == 'NEGATIVE_AURA':
+                atk_mult = 0.70  # 从"额外打点"变为"唯一打点"→贬值
+                break
     if card.atk and card.atk >= opp_max_atk:
-        score += 1.0  # C能战破对手最大怪兽
+        score += 1.0 * atk_mult
+        # P53-ARCH-8: 超高ATK战斗压制路径
+        if card.atk >= 8000:
+            score += 2.0  # "一击致命"溢价
+        elif card.atk >= 5000:
+            score += 1.5  # "几乎无人能挡"溢价
     elif card.atk and card.atk >= 2500:
         score += 0.5
 
@@ -314,5 +326,48 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
     # 被破坏后产生正面价值 → 破坏不应在VUL维度中被过度惩罚
     if is_designed_floater:
         score += 1.0  # 浮游设计命意修正：脆弱=价值前提，非纯负面
+
+    # P52-FIX-4: IGNITION效果"出场即用"VUL豁免
+    is_ignition_only = all(
+        e.trigger_condition in (
+            TriggerCondition.IGNITION, TriggerCondition.IGNITION_FROM_HAND,
+            TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
+        )
+        for e in card.effects if e.trigger_condition != TriggerCondition.UNKNOWN
+    ) and len(card.effects) > 0
+    if is_ignition_only:
+        score += 1.3
+
+    # P55-ARCH-3: CoLinkModel——连接状态影响VUL
+    if card.monster_type and card.monster_type.name == "LINK" and card.link_arrow_count > 0:
+        from probability_tables import estimate_linked_probability
+        P_linked = estimate_linked_probability(card.link_arrow_count, 0.3)
+        if P_linked > 0.5:
+            score += min((P_linked - 0.5) * 2.0, 1.0)
+        P_not_linked = 1.0 - P_linked
+        if P_not_linked > 0.3:
+            score -= min(P_not_linked * 1.5, 1.5)
+
+    # P53-ARCH-8: 超高ATK/DEF反向保护
+    if card.atk and card.atk >= 5000:
+        score += 1.5
+    elif card.atk and card.atk >= 3000:
+        score += 0.3
+    if card.def_value and card.def_value >= 5000:
+        score += 1.0
+    elif card.def_value and card.def_value >= 3000:
+        score += 0.3
+
+    # P50-FIX-2: Indirect Threat Vector——条件自毁为对手创造额外去除路径
+    for e in card.effects:
+        for a in e.atoms:
+            if a.type == 'PASSIVE_CONDITIONAL_SELF_DESTROY':
+                # 对手可通过去除条件依赖物（如场地魔法）间接消灭C
+                score -= min(opponent_removal_density * 0.5, 1.5)
+                break
 
     return clamp(score, 1, 10)

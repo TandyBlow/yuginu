@@ -1,0 +1,81 @@
+"""
+utils.py — 全局工具函数
+从 probability_tables.py 迁移而来，避免评分模块直接依赖概率表。
+"""
+
+import re
+
+
+def estimate_variable_cost(text: str, cost_type: str) -> float:
+    """P45-GAP-VARCOST: 可变费用估算函数"""
+    m = re.search(r'(?:最多|至多)(\d+)只', text)
+    if m:
+        return int(m.group(1)) * 0.6  # '最多N' → 期望0.6N
+    m = re.search(r'(\d+)只以上', text)
+    if m:
+        return int(m.group(1)) + 0.5  # 'N只以上' → 期望N+0.5
+    return 2.0  # 默认
+
+
+def clamp(value: float, lo: float = 0.0, hi: float = 10.0) -> float:
+    return max(lo, min(hi, value))
+
+
+def lookup_norm(table: list[tuple], val: int | None) -> float:
+    """在归一化查找表中查找值"""
+    if val is None:
+        return 0.0
+    for lo, hi, v in table:
+        if val >= lo and (hi is None or val <= hi):
+            return v
+    return 0.0
+
+
+def resolve_unknown_atk(atk: int | None, effect_text: str) -> int:
+    """处理 ATK='?' 的卡片，尝试从效果文本推断"""
+    if atk is not None:
+        return atk
+    m = re.search(r'攻击力[变成|变为|是](\d+)', effect_text)
+    if m:
+        return int(m.group(1))
+    m = re.search(r'攻击力[·･]守备力[变成|变为|是].{0,10}(\d+)', effect_text)
+    if m:
+        return int(m.group(1))
+    return 1500  # 全局中位数
+
+
+def expected_uses_per_turn(freq: str, copies_in_deck: int, recovery_count: int) -> float:
+    """计算同名卡每回合期望使用次数"""
+    if freq in ('HARD_OPT_CARDNAME', 'HARD_OPT_PER_EFFECT', 'HARD_OPT_PER_EFFECT_SINGLE'):
+        return 1.0
+    if freq == 'SOFT_OPT':
+        return min(copies_in_deck, 1.0 + 0.3 * recovery_count / 10)
+    if freq == 'CHOOSE_ONE_PER_TURN':
+        return 1.0
+    if freq == 'TWICE_PER_TURN':
+        return min(copies_in_deck, 1.7)  # P52-FIX-8: ×1.7
+    if freq == 'PER_ZONE_ENTRY_ONE_TIME_USE':
+        return min(copies_in_deck, 1.25)  # P57-FIX-6: ×1.25
+    if freq == 'SHARED_OPT':
+        return 1.0  # P54-FIX-5: max聚合
+    return min(copies_in_deck, 2.0)
+
+
+def estimate_tributes_for_threshold(threshold: int, threshold_type: str = "ATK_DEF_SUM") -> int:
+    """P53-ARCH-6: 估算阈值型解放cost所需的期望解放数量
+    N_expected = ceil(threshold / avg_stat_in_pool)
+    
+    默认D中怪兽ATK+DEF期望≈3000（覆盖下级~2800~3200）
+    """
+    import math
+    if threshold_type == "ATK_DEF_SUM":
+        avg_stat = 3000  # 默认D中怪兽ATK+DEF中位估计
+    elif threshold_type == "LEVEL_SUM":
+        avg_stat = 4  # 默认等级期望
+    elif threshold_type == "DEF_SUM":
+        avg_stat = 1500
+    elif threshold_type == "ATK_SUM":
+        avg_stat = 1500
+    else:
+        avg_stat = 3000
+    return max(1, math.ceil(threshold / avg_stat))

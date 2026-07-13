@@ -73,18 +73,28 @@ def main():
     # 解析效果文本
     print("\n解析效果文本...")
     for card in deck:
-        card.effects = segment_effects(card)
+        card.effects = segment_effects(card)  # 同时解析怪兽效果+灵摆效果
         if args.verbose:
             print(f"  {card.name} ({card.card_type.name}/{card.monster_type.name if card.monster_type else '-'})")
             print(f"    等级={card.level} ATK={card.atk} DEF={card.def_value}")
             print(f"    字段={card.archetypes}")
+            if card.pendulum_scale:
+                print(f"    灵摆刻度={card.pendulum_scale}")
             for eff in card.effects:
                 tc = eff.trigger_condition.name if eff.trigger_condition else "?"
                 atoms_str = ", ".join(
                     f"{a.type}(v={a.base_value:.1f},q={a.quantity})"
                     for a in eff.atoms
                 ) or "无"
-                print(f"    [{eff.id}] {tc} | {atoms_str}")
+                print(f"    [E{eff.id}] {tc} | {atoms_str}")
+            # P57-ARCH-1: 显示灵摆效果
+            for eff in card.pendulum_effects:
+                tc = eff.trigger_condition.name if eff.trigger_condition else "?"
+                atoms_str = ", ".join(
+                    f"{a.type}(v={a.base_value:.1f},q={a.quantity})"
+                    for a in eff.atoms
+                ) or "无"
+                print(f"    [P{eff.id}] {tc} | {atoms_str}")
     
     # 加载对手卡组
     opponent_decks = []

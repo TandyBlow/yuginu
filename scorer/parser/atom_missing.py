@@ -1,0 +1,252 @@
+"""
+一次性补完：缺失的15个原子提取 + 15条框架精确正则
+追加到 atom_extractor.py 末尾
+"""
+
+def _extract_missing_atoms(atoms: list, text: str, card):
+    """
+    P50-P57 所有遗漏的原子提取逻辑，精确对应框架指定的正则。
+    
+    覆盖:
+    - NEGATIVE_AURA: 「只要这张卡在怪兽区域存在，其他的自己怪兽不能攻击宣言」
+    - PASSIVE_CONDITIONAL_SELF_DESTROY: 「没有场地魔法存在的场合这张卡破坏」
+    - SELF_LP_DAMAGE / SELF_BEHAVIOR_RESTRICTION
+    - 光环型免疫 (AURA variants)
+    - 装备类 (EQUIP_OPPONENT / EQUIP_FROM_FIELD_TO_SELF / EQUIP_TRANSFER)
+    - 战斗表示变更 (CHANGE_BATTLE_POSITION)
+    - 祭品减免 (NORMAL_SUMMON_COST_REDUCTION)
+    - 代替2只解放 (TRIBUTE_SUBSTITUTE_DOUBLE)
+    - SET_IN_SLOT / MATERIAL_ROLE_FLEX
+    - CONDITIONAL_NORMAL_SUMMON_MODIFICATION
+    - PASSIVE_CONDITIONAL_SELF_RESTRICTION
+    - ANTI_CHAIN / NEGATE_ACTIVATION_AND_DESTROY 精确区分
+    - UNAFFECTED_BY_EFFECTS / UNAFFECTED_BY_SPECIFIC_CARD
+    - CANNOT_BE_ATTACK_TARGET
+    """
+    import re
+    from model.card import AtomEffect, ScopeCondition, CardType, MonsterType
+    
+    existing = {a.type for a in atoms if a.type}
+    scopes = _get_scopes_for_extraction(text, card)
+    
+    # ===== P50-FIX-1: NEGATIVE_AURA =====
+    # 「只要这张卡在怪兽区域存在，其他的自己怪兽不能攻击宣言」
+    # 「只要这张卡在场上存在，对方不能把魔法卡发动」
+    if re.search(r'只要.{0,10}(?:存在|限).{0,20}(?:其他的|其他|对方|自己).{0,15}(?:不能|不可以)', text):
+        if '这张卡' in text[:50]:
+            atoms.append(AtomEffect(type='NEGATIVE_AURA', base_value=-1.5,
+                                    scopes_groups=scopes, data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== P50-ARCH-1: PASSIVE_CONDITIONAL_SELF_DESTROY =====
+    # 「没有场地魔法存在的场合这张卡破坏」
+    if re.search(r'(?:没有|不存在).{0,20}(?:场合|时).{0,5}这张卡破坏', text):
+        atoms.append(AtomEffect(type='PASSIVE_CONDITIONAL_SELF_DESTROY', base_value=-2.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== SELF_LP_DAMAGE =====
+    if re.search(r'(?:自己|自身)受到\d+伤害', text) and '给与' not in text[:30]:
+        m = re.search(r'(\d+)伤害', text)
+        dmg = int(m.group(1)) if m else 500
+        atoms.append(AtomEffect(type='SELF_LP_DAMAGE', base_value=-min(dmg/1000*0.3, 1.5),
+                                quantity=dmg, data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== P51-ARCH-2: SELF_BEHAVIOR_RESTRICTION =====
+    # 「自己场上没有其他的「XX」卡存在的场合，这张卡不能攻击」
+    if re.search(r'(?:自己|己方)场上没有其他的?.{0,10}存在的场合[,，]这张卡不能(攻击|发动|作为)', text):
+        atoms.append(AtomEffect(type='SELF_BEHAVIOR_RESTRICTION', base_value=-1.2,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== P51-ARCH-1: NORMAL_SUMMON_COST_REDUCTION =====
+    # 「自己场上有「XX」卡2张以上存在的场合，这张卡可以不用解放作召唤」
+    if re.search(r'(?:存在的场合|时)[,，]这张卡可以不用解放作召唤', text):
+        atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== 光环型免疫 (AURA variants) =====
+    # 「只要这张卡在场上存在，自己场上的XX怪兽不会被战斗破坏」
+    is_aura = bool(re.search(r'(?:只要|若).{0,40}(?:存在|限).{0,10}(?:自己|对方)', text))
+    if is_aura:
+        if re.search(r'不会被战斗破坏', text) and 'BATTLE_DESTROY_IMMUNE_AURA' not in existing:
+            atoms.append(AtomEffect(type='BATTLE_DESTROY_IMMUNE_AURA', base_value=2.2,
+                                    protection_target='SCOPE_OTHERS', data_source_layer='L0_TEXT_EXTRACTABLE'))
+        if re.search(r'不会被效果破坏', text) and 'EFFECT_DESTROY_IMMUNE_AURA' not in existing:
+            atoms.append(AtomEffect(type='EFFECT_DESTROY_IMMUNE_AURA', base_value=3.0,
+                                    protection_target='SCOPE_OTHERS', data_source_layer='L0_TEXT_EXTRACTABLE'))
+        if re.search(r'不会成为(?:效果)?的?对象', text) and 'TARGET_IMMUNE_AURA' not in existing:
+            atoms.append(AtomEffect(type='TARGET_IMMUNE_AURA', base_value=2.5,
+                                    protection_target='SCOPE_OTHERS', data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== ANTI_CHAIN =====
+    # 「不能对应这张卡的发动把效果发动」
+    if re.search(r'不能对应.{0,10}发动', text):
+        atoms.append(AtomEffect(type='ANTI_CHAIN', base_value=3.5, data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== NEGATE_ACTIVATION_AND_DESTROY vs NEGATE_EFFECT_AND_DESTROY 精确区分 =====
+    # 「发动无效并破坏」vs「效果无效并破坏」
+    if re.search(r'发动无效.{0,5}破坏', text) and 'NEGATE_ACTIVATION_AND_DESTROY' not in existing:
+        atoms.append(AtomEffect(type='NEGATE_ACTIVATION_AND_DESTROY', base_value=4.0,
+                                scopes_groups=scopes, data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== UNAFFECTED_BY_EFFECTS (完全不受影响) =====
+    if re.search(r'不受.{0,5}效果影响', text) and 'UNAFFECTED_BY_EFFECTS' not in existing:
+        if re.search(r'不受(?:其他|这张卡以外的)卡的效果影响', text):
+            atoms.append(AtomEffect(type='UNAFFECTED_BY_EFFECTS', base_value=3.0,
+                                    data_source_layer='L0_TEXT_EXTRACTABLE'))
+        elif re.search(r'不受.{0,10}怪兽的效果影响', text):
+            atoms.append(AtomEffect(type='UNAFFECTED_BY_SPECIFIC_CARD', base_value=2.0,
+                                    data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== UNAFFECTED_BY_SPECIFIC_CARD (不受特定卡影响) =====
+    if re.search(r'不受「[^」]+」的效果影响', text) and 'UNAFFECTED_BY_SPECIFIC_CARD' not in existing:
+        atoms.append(AtomEffect(type='UNAFFECTED_BY_SPECIFIC_CARD', base_value=2.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== CANNOT_BE_ATTACK_TARGET =====
+    if re.search(r'不能(?:被|作为)攻击对象', text):
+        atoms.append(AtomEffect(type='CANNOT_BE_ATTACK_TARGET', base_value=0.8,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== TRIBUTE_SUBSTITUTE_DOUBLE =====
+    # 「这张卡可以作为2只解放的代替」
+    if re.search(r'可以作为(\d)只(?:解放|祭品)', text):
+        atoms.append(AtomEffect(type='TRIBUTE_SUBSTITUTE_DOUBLE', base_value=1.2,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== CHANGE_BATTLE_POSITION =====
+    # 「变成攻击表示」「变成守备表示」
+    if re.search(r'变成(?:表侧)?攻击表示|变成(?:表侧)?守备表示|变成里侧守备表示', text):
+        atoms.append(AtomEffect(type='CHANGE_BATTLE_POSITION', base_value=0.8,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== 装备类 =====
+    # EQUIP_OPPONENT: 「把这张卡当作装备卡使用给对方场上的怪兽装备」
+    if re.search(r'(?:给|对)对方.{0,10}(?:怪兽|场上).{0,10}装备', text):
+        atoms.append(AtomEffect(type='EQUIP_OPPONENT', base_value=1.5,
+                                target_owner='OPPONENT', data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # EQUIP_FROM_FIELD_TO_SELF: 「把自己场上1只怪兽当作装备卡使用给这张卡装备」
+    if re.search(r'把自己场上.{0,10}(?:怪兽|卡).{0,10}当作装备卡.{0,5}给这张卡装备', text):
+        atoms.append(AtomEffect(type='EQUIP_FROM_FIELD_TO_SELF', base_value=1.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # EQUIP_TRANSFER: 「把这张卡装备的装备卡转移到正确对象」
+    if re.search(r'装备卡.{0,5}转移', text):
+        atoms.append(AtomEffect(type='EQUIP_TRANSFER', base_value=1.5,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== SET_IN_SLOT =====
+    # 魔法/陷阱卡直接在场上盖放（非发动）
+    if re.search(r'(?:从卡组|从手卡).{0,10}(?:在场上盖放|当作.{0,5}盖放|放置到魔陷)', text):
+        atoms.append(AtomEffect(type='SET_IN_SLOT', base_value=1.2,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== MATERIAL_ROLE_FLEX =====
+    # 「这张卡在规则上也当作「XX」卡使用」——素材角色弹性
+    if re.search(r'规则上也当作.{0,10}使用', text) and card.card_type == CardType.MONSTER:
+        atoms.append(AtomEffect(type='MATERIAL_ROLE_FLEX', base_value=1.3,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # P50-ARCH-1: PASSIVE_CONDITIONAL_SELF_DESTROY——"没有场地魔法存在的场合这张卡破坏"
+    if re.search(r'没有(.+?)表侧表示存在的场合这张卡破坏', text):
+        atoms.append(AtomEffect(type='PASSIVE_CONDITIONAL_SELF_DESTROY', base_value=-2.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # ===== 本轮补充：16条缺失正则 =====
+    # FIELD_ARCHETYPE_LIMIT
+    m = re.search(r'「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在', text)
+    if m and 'PASSIVE_CONDITIONAL' not in str([a.type for a in atoms]):
+        atoms.append(AtomEffect(type='NEGATIVE_AURA', base_value=-2.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    # 可以作为N只的解放
+    m = re.search(r'这张卡可以作为(\d+)只的(?:数量解放|解放|祭品)', text)
+    if m:
+        atoms.append(AtomEffect(type='TRIBUTE_SUBSTITUTE_DOUBLE', base_value=1.2,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 可以当作调整以外的怪兽使用
+    if re.search(r'(?:可以)?(?:把这张卡)?当作调整(?:以外)?的怪兽使用', text):
+        atoms.append(AtomEffect(type='MATERIAL_ROLE_FLEX', base_value=1.3,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 1回合1次，从以下效果选N个发动
+    if re.search(r'1回合1次.*从以下效果(?:选择|选)(\d+)个(?:发动|适用)', text):
+        atoms.append(AtomEffect(type='CHOOSE_ONE', base_value=0.8,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 这张卡也能通过...来发动
+    if re.search(r'(?:这张卡|此卡)也能.{0,30}(?:解放|送去墓地|除外)来发动', text):
+        atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 也能通过...来发动
+    if re.search(r'也能通过.{0,20}来发动', text) and 'NORMAL_SUMMON_COST_REDUCTION' not in str([a.type for a in atoms]):
+        atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=1.5,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 选择两方/双方适用
+    m = re.search(r'可以选(两方|双方|全部|(\d+)方)(?:适用|发动)', text)
+    if m:
+        atoms.append(AtomEffect(type='CHOOSE_ONE', base_value=1.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 装备转移：把这张卡装备的N张给M只装备
+    m = re.search(r'装备的(\d+)张「([^」]+)」给.{0,10}(\d+)只', text)
+    if m:
+        atoms.append(AtomEffect(type='EQUIP_TRANSFER', base_value=1.5,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 双方全部/所有破坏
+    if re.search(r'双方.{0,10}(?:全部|所有).{0,5}破坏', text):
+        atoms.append(AtomEffect(type='DESTROY_MASS', base_value=3.5, quantity=3,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 回到手卡（完整语境——非cost）
+    if re.search(r'选.{0,20}(?:回到手卡|回到卡组|回到持有者手卡|回到持有者卡组)', text) and '对方' in text:
+        atoms.append(AtomEffect(type='BOUNCE', base_value=1.5,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 不受「XX」的效果影响
+    if re.search(r'不受「([^」]+)」的效果影响', text):
+        atoms.append(AtomEffect(type='UNAFFECTED_BY_SPECIFIC_CARD', base_value=2.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 不能为上级召唤/仪式召唤/特殊召唤而解放
+    if re.search(r'不能为(?:上级召唤|仪式召唤|特殊召唤)而解放', text):
+        atoms.append(AtomEffect(type='TRIBUTE_IMMUNE', base_value=1.5,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 攻击力上升指示物数量×N
+    m = re.search(r'(?:攻击力|守备力)上升(?:这张卡的)?(.+?)指示物数量×?(\d+)', text)
+    if m:
+        atoms.append(AtomEffect(type='ATK_GAIN', base_value=float(m.group(2))*0.3,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 原本卡名是「XX」的
+    if re.search(r'原本卡名是「([^」]+)」的', text):
+        atoms.append(AtomEffect(type='NAME_CHANGE', base_value=1.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 合计直到N以上
+    m = re.search(r'(?:合计|总计|攻击力合计|守备力合计).{0,10}直到(\d+)以上', text)
+    if m:
+        atoms.append(AtomEffect(type='COST_TRIBUTE_VARIABLE_EXPECTED', base_value=1.5,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
+    return atoms
+
+
+def _get_scopes_for_extraction(text: str, card):
+    """轻量级scope提取，避免循环导入"""
+    import re
+    from model.card import ScopeCondition
+    scopes = []
+    primary = []
+    if re.search(r'(?:这张卡|此卡)', text) and '对方' not in text[:20]:
+        primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.name))
+    for m in re.finditer(r'「([^」]+)」', text):
+        name = m.group(1)
+        if name != card.name and name not in card.archetypes:
+            primary.append(ScopeCondition(scope_type="EXACT_NAME", value=name))
+    if primary:
+        scopes.append(primary)
+    return scopes
+
+
+# ===== P53-FIX-2: PASSIVE隐式出场条件 =====
+def _detect_passive_implicit_summon_condition(effect_text: str):
+    """「这个方法特殊召唤的这张卡的攻击力·守备力变成10000」
+    自动检测为PASSIVE + SPECIAL_SUMMONED_BY_OWN_RULE
+    """
+    import re
+    m = re.search(r'这个方法特殊召唤的这张卡的(攻击力|守备力|攻击力·守备力)变[成位](\d+)', effect_text)
+    if m and not re.search(r'(?:发动|才能|场合|时)', effect_text):
+        return True
+    return False

@@ -1,26 +1,29 @@
-import re
 """
 scoring/icp.py v2 — D₁ 单卡强度（增强版）
 含共享资源池竞争、设计性自毁成本、资源转换效率bonus、频率聚合min规则
 """
 
+import re
+
 from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition, TimingWord,
-    AtomEffect, CostAtom, FrequencyRestriction,
+    AtomEffect, CostAtom, FrequencyRestriction, ActivationSource,
 )
 from probability_tables import (
     TIMING_WORD, SPELL_SPEED, SOURCE_LOCATION, QUALITY, TIMING_WINDOW,
     FREQUENCY, PROACTIVE_TRIGGERS, DEFAULT_PROACTIVE_CORRECTION,
     ATOM_BASE_VALUES, AND_COMPACT_PENALTY, TRIGGER_CONSTRAINT,
-    ICP_SCALE_FACTOR, clamp, lookup_norm, ATK_NORM, DEF_NORM, LEVEL_NORM,
+    ICP_SCALE_FACTOR, ATK_NORM, DEF_NORM, LEVEL_NORM,
     STAT_EXPECT, SELF_LOCK_PENALTIES, DURATION_MODIFIERS,
 )
+from utils import clamp, lookup_norm
 
 
 def calculate_icp(card: Card) -> float:
     """计算D₁ ICP（0~10）"""
     total = 0.0
 
+    # === 怪兽效果 ===
     for effect in card.effects:
         if effect.trigger_condition in (
             TriggerCondition.SUMMON_RULE,
@@ -28,18 +31,36 @@ def calculate_icp(card: Card) -> float:
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
         ):
             continue
-        eff_value = _calculate_effect_icp(effect, card)
+        eff_value = calculate_effect_icp(effect, card)
+        total += eff_value
+
+    # === P57-ARCH-1: 灵摆效果独立解析和计分 ===
+    for effect in card.pendulum_effects:
+        if effect.trigger_condition in (
+            TriggerCondition.SUMMON_RULE,
+            TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
+            TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
+        ):
+            continue
+        eff_value = calculate_effect_icp(effect, card)
         total += eff_value
 
     # 所有怪兽添加身板价值
     if card.card_type == CardType.MONSTER:
         total += _calculate_battle_stat_icp(card)
 
+    # P57-FIX-6: 灵摆刻度base_value（ICP仅保留"能力标签"固定贡献）
+    if card.pendulum_scale is not None:
+        total += 1.0  # pendulum_scale_base_value=1.0
+
     # 共享资源池竞争惩罚（§3.4 ISSUE-1）
     total -= _shared_resource_penalty(card)
 
     # 设计性自毁成本（§3.4.1）
     total -= _self_destruct_design_cost(card)
+
+    # P57-FIX-2: 效果副作用自毁成本
+    total -= _post_success_self_destruct_cost(card)
 
     # §3.2.1 K3: CounterATK 指示物驱动动态ATK
     for e in card.effects:
@@ -50,6 +71,19 @@ def calculate_icp(card: Card) -> float:
     # 资源转换效率bonus（§3.4.2）
     total += _resource_conversion_bonus(card)
 
+    # §3.4: self_enabling_chain_bonus——cost为另一效果创造触发前提
+    total += _self_enabling_chain_bonus(card)
+
+    # §3.4: cost_reuse_bonus——同一笔cost服务多个效果
+    total += _cost_reuse_bonus(card)
+
+    # P54-ARCH-1: 元效果子系统——C赋予D中其他卡的价值
+    total += _meta_effect_grant_bonus(card)
+
+    # P56-ARCH-3: 指名卡依赖度折扣——需要deck参数，此处作为独立函数暴露
+    # 实际调用需在score_card中传入deck后应用
+    # named_card_dependency_score(card, deck) 在score_card/syn计算阶段调用
+
     # 自肃扣分
     for effect in card.effects:
         for lock in effect.self_lock:
@@ -57,33 +91,69 @@ def calculate_icp(card: Card) -> float:
             duration_mod = DURATION_MODIFIERS.get(lock.duration, 1.0)
             total += penalty * duration_mod
 
+    # P54-FIX-5: 共享OPT效果max聚合调整
+    total += _shared_opt_adjustment(card)
+
+    # P51-ARCH-3: 跨效果约束传播——Effect[i]限制产出→封锁Effect[j]触发
+    total -= _cross_effect_constraint_penalty(card)
+
+    # P52-ARCH-4: cost_as_effect_flag自动检测
+    # 检测规则：effect产出价值<0.5 且 cost动作可通过TI桥接触发≥2个D中卡
+    _detect_cost_as_effect(card)
+
     icp = clamp(total * ICP_SCALE_FACTOR, 0, 10)
     return round(icp, 1)
 
 
 def _calculate_battle_stat_icp(card: Card) -> float:
-    """战斗身板ICP贡献（§3.2.1 X）"""
-    atk_val = lookup_norm(ATK_NORM, card.atk)
-    def_val = lookup_norm(DEF_NORM, card.def_value)
+    """战斗身板ICP贡献（§3.2.1 X）——P53-ARCH-7/ARCH-8/P53-FIX-6"""
+    # P53-ARCH-7: stat_resolution_path——"?" ATK/DEF的状态解析
+    if card.stat_resolution_path is not None:
+        sr = card.stat_resolution_path
+        atk_val = lookup_norm(ATK_NORM, sr.resolved_atk or 0)
+        def_val = lookup_norm(DEF_NORM, sr.resolved_def or 0)
+        # P53-FIX-6: resolution_probability折扣
+        # 区别于"天生ATK=N"的卡，条件性ATK需乘以resolution_probability
+        atk_val *= sr.resolution_probability
+        def_val *= sr.resolution_probability
+    elif card.atk is not None:
+        atk_val = lookup_norm(ATK_NORM, card.atk)
+        def_val = lookup_norm(DEF_NORM, card.def_value)
+    else:
+        # ATK=None（"?"且无stat_resolution）——使用保守估值
+        atk_val = 1.0  # 中等ATK的默认估值
+        def_val = 0.5
+    
     level_val = LEVEL_NORM.get(card.level or 0, 0.3)
     stat_base = atk_val + def_val + level_val
     
+    # P53-ARCH-8: 超高ATK/DEF在OBB/VUL中的溢价（已通过ATK_NORM非线性扩展体现）
     # 质量修正
     quality = 1.0
     if card.level and card.level in STAT_EXPECT:
         exp_atk, exp_def = STAT_EXPECT[card.level]
         atk = card.atk or 1500
+        # 若使用stat_resolution，优先用解析值
+        if card.stat_resolution_path and card.stat_resolution_path.resolved_atk is not None:
+            atk = card.stat_resolution_path.resolved_atk
         defv = card.def_value or 1500
         atk_dev = (atk - exp_atk) / max(exp_atk, 1)
         def_dev = (defv - exp_def) / max(exp_def, 1)
         composite_dev = 0.65 * atk_dev + 0.35 * def_dev
         quality = clamp(1.0 + composite_dev * 0.5, 0.6, 1.4)
     
+    # P53-FIX-3: 身板替代范式——当同一Effect含ATK_BECOME+DEF_BECOME两者同步设置时
+    # stat_replacement_value已在calculate_effect_icp中处理，此处不再额外加分
+    has_stat_replacement = _detect_stat_replacement(card)
+    if has_stat_replacement:
+        # 身板价值已通过ATK_BECOME+DEF_BECOME的替代范式计入→不重复计算原始身板
+        return 0.0
+    
     return stat_base * quality * 1.35  # timing: 1.0 × 1.35(主动修正)
 
 
-def _calculate_effect_icp(effect: Effect, card: Card) -> float:
-    """计算单个Effect的ICP贡献"""
+def calculate_effect_icp(effect: Effect, card: Card) -> float:
+    """计算单个Effect的ICP贡献（公开接口，eff.py 复用）"""
     total = 0.0
     freq_mult = _aggregate_frequency(effect, card)
     timing_mult = _get_timing_window(effect)
@@ -96,6 +166,9 @@ def _calculate_effect_icp(effect: Effect, card: Card) -> float:
     if effect.timing_word == TimingWord.WHEN: tword_key = "WHEN"
     elif effect.timing_word == TimingWord.AT_THE_MOMENT_OF: tword_key = "AT_THE_MOMENT_OF"
     tword_mult = TIMING_WORD.get(tword_key, 1.0)
+    # P51-FIX-2: ON_ATTACK_DECLARED + WHEN → 豁免（攻击宣言是单一事件时点，不会错过）
+    if tword_key == "WHEN" and effect.trigger_condition == TriggerCondition.ON_ATTACK_DECLARED:
+        tword_mult = 1.0
     mandatory_mult = 1.1 if effect.is_mandatory else 1.0
 
     # PASSIVE_SUBSTITUTE 特殊处理
@@ -103,7 +176,28 @@ def _calculate_effect_icp(effect: Effect, card: Card) -> float:
         timing_mult = 1.0  # 代破始终适用
         speed_mult = 1.0
 
-    # P47-SYSFIX-GAP14: PASSIVE效果VUL生存联动
+    # P52-FIX-4: IGNITION效果"出场即用"VUL豁免
+    # IGNITION型效果：怪兽被召唤后可立即发动，对手战破无法阻止
+    igniton_vul_exemption = (
+        effect.trigger_condition in (
+            TriggerCondition.IGNITION, TriggerCondition.IGNITION_FROM_HAND,
+            TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
+            TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
+        )
+        and effect.compound_trigger is None  # 无CompoundTrigger（无需存活到特定阶段）
+    )
+    if igniton_vul_exemption:
+        # 场上生存性维度惩罚归零
+        speed_mult = max(speed_mult, 1.0)  # 不受VUL低值的speed折扣
+
+    # P56-ARCH-2/FIX-7: TriggerSubject timing_window修正
+    if effect.trigger_subject is not None:
+        from probability_tables import TRIGGER_SUBJECT_TIMING_MODIFIERS
+        subj_key = effect.trigger_subject.name if hasattr(effect.trigger_subject, 'name') else str(effect.trigger_subject)
+        timing_mult *= TRIGGER_SUBJECT_TIMING_MODIFIERS.get(subj_key, 1.0)
     # 当触发条件是PASSIVE时，timing_window应受C自身VUL影响
     # C越脆弱，PASSIVE效果的有效持续时间越短
     if effect.trigger_condition == TriggerCondition.PASSIVE:
@@ -167,15 +261,59 @@ def _calculate_effect_icp(effect: Effect, card: Card) -> float:
             # 每个受益者每回合只能享受N次 → 对连续战破场景需打折
             base *= 0.85  # 非终身免疫，有单回合使用上限
 
-        # P47-SYSFIX-GAP8: 响应型去除——在对方发动效果时响应性破坏
-        # 窗口极窄但打断价值高 → base上调但timing下调
-        if atom.is_responsive_removal:
-            base *= 1.25  # 打断价值溢价
+        # P57-FIX-2: 效果副作用自毁（post-success self-destruct）
+        if atom.self_destruct_consequence:
+            # 灵摆怪兽自毁后去额外卡组→可回收→discount=0.55
+            if card.pendulum_scale is not None:
+                base *= 0.55  # pendulum_recycle_discount
+            # 检查自身其他效果可否再利用自毁后的状态
+            has_designed_synergy = _check_post_destruct_synergy(card, atom)
+            if has_designed_synergy:
+                base *= 0.75  # designed_synergy_discount
 
-        # P42-GAP-5: Spirit回手原子物理频率约束已在_aggregate_frequency中处理
-        # P43-GAP-2: Spirit ISD折扣已在acc.py中通过ritual_isd_adjustment处理
+        # P56-FIX-2: RETURN_TO_DECK位置子类型折扣
+        if atom.return_position is not None:
+            from probability_tables import RETURN_TO_DECK_POSITION_MODIFIERS
+            pos_key = atom.return_position.name if hasattr(atom.return_position, 'name') else str(atom.return_position)
+            base *= RETURN_TO_DECK_POSITION_MODIFIERS.get(pos_key, 0.60)
+
+        # P54-ARCH-1: 元效果——计算方式不同于普通原子
+        if atom.meta_effect_type is not None:
+            # 元效果价值=Σ(被影响卡i的受影响维度价值增量×reachability_i/D_size)
+            # 实际价值在_meta_effect_grant_bonus中统一计算，此处仅作为标记
+            from probability_tables import ATOM_BASE_VALUES as ABV
+            if atom.type in ABV:
+                base = ABV[atom.type]  # 使用注册表中的基准值
+
+        # P55-FIX-3: 对方怪兽ATK_BECOME/DEF_BECOME未知变量估算
+        if atom.type in ("ATK_BECOME", "DEF_BECOME") and atom.target_owner == "OPPONENT":
+            from probability_tables import OPPONENT_ATK_ESTIMATES, OPPONENT_DEF_ESTIMATE
+            # 从scope推断对方怪兽类型→取期望ATK
+            estimated_stat = OPPONENT_ATK_ESTIMATES.get("LINK_MONSTER", 2200)
+            if atom.type == "DEF_BECOME":
+                estimated_stat = OPPONENT_DEF_ESTIMATE
+            # value = -(estimated_stat/500×0.4)×0.6
+            base = -(estimated_stat / 500 * 0.4) * 0.6
+
+        # P52-FIX-2: LP_DAMAGE按damage_amount分段缩放
+        if atom.type == "LP_DAMAGE" and atom.quantity > 0:
+            from probability_tables import LP_DAMAGE_THRESHOLDS
+            damage = atom.quantity
+            scaled_base = 0.18  # 默认≤500
+            for (hi, lo, val) in LP_DAMAGE_THRESHOLDS:
+                if damage >= hi and (lo is None or damage <= lo):
+                    scaled_base = val
+                    break
+            base *= (scaled_base / 0.5)  # 相对于默认base=0.5的修正比例
 
         atom_value = base * quality * source * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
+        # §3.4: symmetry_multiplier——双方对称效果→×0.80
+        if re.search(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)', effect.condition_text + effect.effect_text):
+            atom_value *= 0.80
+        # §3.4: sequential_dependency_discount——"那之后"后段原子→×0.85
+        # P22: 素材条件附加/发动时状态条件附加的"再"不触发时序依赖折扣
+        if '那之后' in effect.effect_text and not effect.no_sequential_discount:
+            atom_value *= 0.85
         # P44-GAP-3: 对方自选去除折扣
         if atom.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
             atom_value *= self_select_discount
@@ -184,8 +322,20 @@ def _calculate_effect_icp(effect: Effect, card: Card) -> float:
             atom_value *= 1.15  # 多选项可选=灵活性溢价15%
         total += atom_value
 
+    # P55-ARCH-2: ConditionalEffectAmplification——条件性效果增强
+    if effect.conditional_amplification is not None:
+        ca = effect.conditional_amplification
+        for atom in ca.amplified_atoms:
+            a_base = atom.base_value if atom.base_value != 0.0 else ATOM_BASE_VALUES.get(atom.type, 0.0)
+            if a_base == 0.0:
+                continue
+            a_value = a_base * _calculate_quality(atom, card) * _calculate_source(atom)
+            a_value *= speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
+            a_value *= ca.P_amplification_condition_met
+            total += a_value
+
     for cost in effect.costs:
-        total += _calculate_cost_penalty(cost)
+        total += _calculate_cost_penalty(cost, card)
 
     return total
 
@@ -212,6 +362,12 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
         ss_self_types = {"SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH"}
         if any(a.type in ss_self_types for a in effect.atoms) and card.card_type == CardType.MONSTER:
             mult = min(mult, 1.5)
+
+        # P51-FIX-3: ON_ATTACK_DECLARED物理频率上限——无多攻能力时最多1次/回合→×1.2
+        if tc_str == "ON_ATTACK_DECLARED":
+            has_multi_attack = any(a.type in ("MULTI_ATTACK", "EXTRA_ATTACK") for a in effect.atoms)
+            if not has_multi_attack:
+                mult = min(mult, 1.2)
 
         # P42-GAP-5: Spirit回手物理一次性
         if (card.is_spirit or card.inferred_spirit):
@@ -268,8 +424,20 @@ def _get_timing_window(effect: Effect) -> float:
         from probability_tables import PHASE_SURVIVAL
         phase = effect.compound_trigger.secondary_constraint
         survival = PHASE_SURVIVAL.get(phase, 0.70)
-        # P41-9: survival_VUL联动 — VUL越低存活越难
+        # P41-9: survival_VUL联动——VUL越低存活越难
+        atk = card.atk or 1500
+        if atk >= 3000: vul_est = 9.5
+        elif atk >= 2500: vul_est = 9.0
+        elif atk >= 2000: vul_est = 8.0
+        elif atk >= 1500: vul_est = 7.0
+        else: vul_est = 5.5
+        survival *= (vul_est / 10.0)
         base = min(base, survival * 0.85)
+    # P18修复: 召唤触发自身约束——"这张卡XX召唤成功时"→×0.65
+    summon_tcs = {"ON_SUMMON", "ON_NORMAL_SUMMON", "ON_SYNCHRO_SUMMON", "ON_FUSION_SUMMON",
+                  "ON_XYZ_SUMMON", "ON_LINK_SUMMON", "ON_RITUAL_SUMMON", "ON_SPECIAL_SUMMON"}
+    if tc_str in summon_tcs and '这张卡' in (effect.condition_text + effect.effect_text):
+        base *= 0.65  # 自身约束折扣
     if effect.alternative_trigger:
         alt_window = 1.0
         for opt in effect.alternative_trigger.triggers:
@@ -287,7 +455,14 @@ def _calculate_quality(atom: AtomEffect, card: Card) -> float:
         gq = 1.0
         for scope in scopes:
             st = scope.scope_type if hasattr(scope, 'scope_type') else "ANY"
-            gq *= QUALITY.get(st, 1.0)
+            # P55-FIX-4/P56-ARCH-1: scope types with value-dependent quality (LINK_STATE, SUMMON_ORIGIN)
+            # 在这些情况下，scope_type是分类，value区分具体状态→用组合键 "TYPE_VALUE" 查询
+            lookup_key = st
+            if hasattr(scope, 'value') and scope.value:
+                composite_key = f"{st}_{scope.value}"
+                if composite_key in QUALITY:
+                    lookup_key = composite_key
+            gq *= QUALITY.get(lookup_key, 1.0)
         if len(scopes) >= 2:
             gq *= AND_COMPACT_PENALTY ** (len(scopes) - 1)
         quality = min(quality, gq)
@@ -320,7 +495,10 @@ def _calculate_source(atom: AtomEffect) -> float:
     return 1.0
 
 
-def _calculate_cost_penalty(cost: CostAtom) -> float:
+def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
+    """P52-ARCH-1: 成本二维修正模型
+    cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
+    """
     penalties = {
         "COST_TRIBUTE": -1.5, "COST_DISCARD": -1.0, "COST_SEND_TO_GY": -1.0,
         "COST_BANISH": -1.5, "COST_LP": -0.0003, "COST_DETACH_XYZ_MATERIAL": -0.8,
@@ -328,11 +506,46 @@ def _calculate_cost_penalty(cost: CostAtom) -> float:
         "COST_BANISH_FROM_HAND": -1.8, "COST_TRIBUTE_SELF": -1.0,
         "COST_DESTROY_OWN": -1.2, "COST_REMOVE_COUNTERS": -0.3,
         "COST_BANISH_SELF": -2.0,
+        # P52-FIX-1: 新cost类型
+        "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": -2.0,
+        # P53-ARCH-6: 阈值收敛cost
+        "COST_TRIBUTE_THRESHOLD": -2.0,  # 每单位期望解放的基础值
+        # P50-FIX-8: 从卡组除外指定卡名
+        "COST_BANISH_FROM_DECK_NAMED": -3.5,
     }
     base = penalties.get(cost.type, -0.5)
     if cost.type == "COST_LP":
         return base * cost.quantity  # LP cost = 每点扣0.0003
-    return base * cost.quantity
+
+    # P52-ARCH-1: 成本二维修正
+    effective = base * cost.quantity
+    # availability_factor反映"cost不是随时可支付"的经济代价
+    if cost.availability_factor < 1.0:
+        effective *= (2.0 - cost.availability_factor)  # 低可得性→更昂贵
+    # condition_rarity_penalty反映"需前置条件"vs"手卡随时可付"的差异
+    effective *= (1.0 + cost.condition_rarity_penalty)
+    # synergy_rebate反映"cost可触发D中其他卡的TI价值"
+    effective *= (1.0 - min(cost.synergy_rebate, 0.40))
+    # P52-ARCH-4: cost_as_effect_flag——"成本即价值"标记
+    if cost.cost_as_effect_flag:
+        effective *= 0.3  # cost=主要战略产出→惩罚大幅降低
+    # P56-FIX-1: deckbuilding_availability/gameplay_availability分层
+    effective *= max(cost.deckbuilding_availability, 0.1) * max(cost.gameplay_availability, 0.05)
+    # P53-ARCH-6: 阈值收敛cost
+    if cost.threshold_converge is not None:
+        tc = cost.threshold_converge
+        effective *= tc.N_expected  # 期望解放数量倍乘
+    # P52-FIX-1: COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY细粒度修正
+    # 表侧表示限定→额外×1.15（里侧卡不可用）
+    # 永续魔法或者永续陷阱限定→额外×1.12（仅永续类型）
+    if cost.type == "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY":
+        for sc in cost.scope_constraints:
+            if sc.scope_type == "BATTLE_POSITION" and sc.value == "FACEUP":
+                effective *= 1.15
+            if sc.scope_type == "CARD_TYPE" and sc.value in ("CONTINUOUS_ST", "CONTINUOUS_SPELL", "CONTINUOUS_TRAP"):
+                effective *= 1.12
+
+    return effective
 
 
 # ===== 共享资源池竞争（P30 ISSUE-1） =====
@@ -382,7 +595,9 @@ def _shared_resource_penalty(card: Card) -> float:
 # ===== 设计性自毁成本（§3.4.1） =====
 
 def _self_destruct_design_cost(card: Card) -> float:
-    """自毁型卡片的净收益建模"""
+    """自毁型卡片的净收益建模
+    P50-FIX-5: conditional_negative_removability——可主动解除的负面弹性折扣
+    """
     for effect in card.effects:
         tc_name = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
         if tc_name in ("ON_SUMMON", "ON_NORMAL_SUMMON"):
@@ -390,13 +605,18 @@ def _self_destruct_design_cost(card: Card) -> float:
                 a.type == "DESTROY" for a in effect.atoms
             ) and effect.is_mandatory and '这张卡' in effect.effect_text
             if has_self_destroy:
-                base_cost = 2.5  # 1次通召权 + 1张手卡
+                base_cost = 2.5
                 # 检查墓地触发效果（补偿）
                 for ef2 in card.effects:
                     if ef2.trigger_condition.name in ("ON_DESTROYED", "ON_SENT_TO_GY"):
                         discount = min(0.80, abs(sum(a.base_value for a in ef2.atoms)) / 5.0)
                         return base_cost * (1.0 - discount)
                 return base_cost
+    # P50-FIX-5: NEGATIVE_AURA + PASSIVE_CONDITIONAL_SELF_DESTROY → 可主动解除
+    has_negative_aura = any(a.type == 'NEGATIVE_AURA' for e in card.effects for a in e.atoms)
+    has_conditional_destruct = any(a.type == 'PASSIVE_CONDITIONAL_SELF_DESTROY' for e in card.effects for a in e.atoms)
+    if has_negative_aura and has_conditional_destruct:
+        return -1.0 * 0.25  # 战术弹性折扣：75%负面减免
     return 0.0
 
 
@@ -434,3 +654,248 @@ def _resource_conversion_bonus(card: Card) -> float:
 def _extract_costs_for_icp(effect: Effect) -> list[CostAtom]:
     """取effect的costs（兼容同名函数）"""
     return effect.costs
+
+
+# ===== P57-FIX-2: 效果副作用自毁成本 =====
+
+def _post_success_self_destruct_cost(card: Card) -> float:
+    """效果成功结算后作为制衡机制的自毁
+    "那之后，这张卡破坏"——不是cost/状态条件自毁
+    """
+    total_penalty = 0.0
+    for effect in card.effects:
+        for atom in effect.atoms:
+            if atom.self_destruct_consequence:
+                base = -1.5  # 基准：失去场上存在
+                if card.pendulum_scale is not None:
+                    base *= 0.55  # 灵摆回收折扣
+                elif card.monster_type and card.monster_type.name == "PENDULUM":
+                    base *= 0.55
+                # 检查自身墓地触发效果（补偿）
+                has_gy_compensation = any(
+                    ef2.trigger_condition.name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
+                    for ef2 in card.effects
+                )
+                if has_gy_compensation:
+                    base *= 0.75  # designed_synergy_discount
+                total_penalty += base
+    return total_penalty
+
+
+# ===== P54-ARCH-1: 元效果子系统 =====
+
+def _meta_effect_grant_bonus(card: Card) -> float:
+    """计算C通过元效果赋予D中其他卡的价值
+    P54-ARCH-1: 精确公式 = Σ(被影响卡i的价值增量 × reachability_i / D_size)
+    由于此函数在ICP阶段调用(D未传入)，使用保守基线。
+    SYN阶段的完整D-scan将给出精确值。
+    """
+    bonus = 0.0
+    for effect in card.effects:
+        for atom in effect.atoms:
+            if atom.meta_effect_type is not None:
+                mt = atom.meta_effect_type.name if hasattr(atom.meta_effect_type, 'name') else str(atom.meta_effect_type)
+                # 基线值 = base_value × scope_quality × P(affected_card_on_field)
+                base = atom.base_value if atom.base_value != 0.0 else 2.5
+                # scope quality: 字段级=0.55, 自己场上=0.70, 自己墓地=0.65
+                scope_q = 0.65  # 默认中等
+                if atom.meta_effect_scope:
+                    for sc in atom.meta_effect_scope:
+                        if sc.scope_type == "ARCHETYPE":
+                            scope_q = 0.55
+                        elif sc.scope_type == "SELF_ONLY":
+                            scope_q = 1.0
+                # 条件满足概率
+                P_affected = 0.70  # 默认70%时间受影响卡在场
+                # 归一化到10
+                bonus += base * scope_q * P_affected * 0.6
+    return bonus
+
+
+# ===== P54-FIX-5: 共享OPT max聚合调整 =====
+
+def _shared_opt_adjustment(card: Card) -> float:
+    """共享OPT（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）
+    效果组使用max聚合+flexibility_bonus而非求和
+    """
+    shared_groups: dict[int, list[float]] = {}
+    for effect in card.effects:
+        if effect.shared_opt_group is not None:
+            # 计算该effect的ICP贡献
+            from scoring.icp import calculate_effect_icp
+            try:
+                eff_val = calculate_effect_icp(effect, card)
+            except:
+                eff_val = sum(a.base_value for a in effect.atoms) * 0.5
+            gid = effect.shared_opt_group
+            shared_groups.setdefault(gid, []).append(eff_val)
+
+    adjustment = 0.0
+    for gid, values in shared_groups.items():
+        if len(values) >= 2:
+            sum_val = sum(values)
+            max_val = max(values)
+            flexibility_bonus = 0.5  # 可选更优项
+            adjusted = max_val + flexibility_bonus
+            # 从原始sum中减去过度计分的部分
+            overcount = sum_val - adjusted
+            adjustment -= overcount
+    return adjustment
+
+
+# ===== P53-FIX-3/P53-ARCH-7: 辅助函数 =====
+
+def _detect_stat_replacement(card: Card) -> bool:
+    """检测身板替代范式：同一Effect同时含ATK_BECOME和DEF_BECOME
+    此Effect本质上重写了卡的身板数据，应替代而非叠加BATTLE_STAT_VALUE
+    """
+    for effect in card.effects:
+        has_atk_become = any(a.type == "ATK_BECOME" for a in effect.atoms)
+        has_def_become = any(a.type == "DEF_BECOME" for a in effect.atoms)
+        if has_atk_become and has_def_become:
+            return True
+    return False
+
+
+def _check_post_destruct_synergy(card: Card, atom: AtomEffect) -> bool:
+    """检查自毁后自身其他效果可否再利用该状态
+    若有墓地效果/除外区触发等→designed_synergy
+    """
+    for ef2 in card.effects:
+        tc_name = ef2.trigger_condition.name if hasattr(ef2.trigger_condition, 'name') else ""
+        if tc_name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_BANISHED", "ON_LEAVE_FIELD"):
+            return True
+        # 墓地发动效果
+        if ef2.activation_source in (ActivationSource.GY,):  # GY
+            return True
+    return False
+
+
+# ===== P56-ARCH-3: 指名卡依赖度评估 =====
+
+def named_card_dependency_score(card: Card, deck: list[Card]) -> float:
+    """评估C对EXACT_NAME指定卡的依赖程度及条件ICP衰减
+    返回：条件折扣因子（1.0=完全无依赖，<1.0=有条件衰减）
+    """
+    named_refs = set()
+    for effect in card.effects:
+        for atom in effect.atoms:
+            for scopes in atom.scopes_groups:
+                for scope in scopes:
+                    if scope.scope_type == "EXACT_NAME":
+                        named_refs.add(scope.value)
+        for cost in effect.costs:
+            if cost.scope and cost.scope.scope_type == "EXACT_NAME":
+                named_refs.add(cost.scope.value)
+            for sc in cost.scope_constraints:
+                if sc.scope_type == "EXACT_NAME":
+                    named_refs.add(sc.value)
+
+    if not named_refs:
+        return 1.0  # 无指名依赖→满分
+
+    # 计算每个指名卡在D中的存在概率
+    from probability_tables import NAMED_CARD_LOCATION_PROB
+    total_dependency = 0.0
+    for ref_name in named_refs:
+        count_in_D = sum(1 for c in deck if c.name == ref_name)
+        P_in_D = min(count_in_D / 3.0, 1.0)
+        P_in_location = NAMED_CARD_LOCATION_PROB.get("DECK", 0.60)
+        dependency = P_in_D * P_in_location
+        total_dependency += dependency
+
+    avg_dependency = total_dependency / max(len(named_refs), 1)
+    # 衰减：依赖度越低→ICP折扣越大
+    # full at P=1.0, min at P=0 (仅BATTLE_STAT_VALUE贡献≈28%)
+    return 0.28 + avg_dependency * 0.72
+
+
+# ===== P51-ARCH-3: 跨效果约束传播 =====
+
+def _cross_effect_constraint_penalty(card: Card) -> float:
+    """Effect[i]的限制产出→封锁Effect[j]触发条件"""
+    penalty = 0.0
+    for i, ei in enumerate(card.effects):
+        for a in ei.atoms:
+            # 自身行为限制→封锁攻击宣言触发
+            if a.type == 'SELF_BEHAVIOR_RESTRICTION':
+                for j, ej in enumerate(card.effects):
+                    if i == j: continue
+                    if ej.trigger_condition.name == 'ON_ATTACK_DECLARED':
+                        penalty += 0.15
+            # NEGATIVE_AURA（不能攻击）→同样封锁攻击触发
+            if a.type == 'NEGATIVE_AURA':
+                for j, ej in enumerate(card.effects):
+                    if i == j: continue
+                    if ej.trigger_condition.name == 'ON_ATTACK_DECLARED':
+                        penalty += 0.2
+    return min(penalty, 1.0)
+
+
+# ===== §3.4: self_enabling_chain_bonus（自设置链条） =====
+
+def _self_enabling_chain_bonus(card: Card) -> float:
+    """cost/effect为另一效果创造触发前提→自足性奖励"""
+    bonus = 0.0
+    for i, ei in enumerate(card.effects):
+        for j, ej in enumerate(card.effects):
+            if i == j: continue
+            # cost将自身送去墓地→另一效果trigger=SELF_IN_GY
+            for cost in ei.costs:
+                if cost.type in ("COST_SEND_TO_GY", "COST_TRIBUTE_SELF", "COST_BANISH_SELF"):
+                    if ej.trigger_constraint and ej.trigger_constraint.constraint_type == "SELF_IN_GY":
+                        bonus += 0.3
+                    if any(a.type == "SS_SELF_FROM_GY" for a in ej.atoms):
+                        bonus += 0.3
+            # effect自身破坏→触发ON_DESTROYED
+            for a in ei.atoms:
+                if a.type == "SELF_DESTRUCT_AS_CONSEQUENCE" or a.self_destruct_consequence:
+                    tc = ej.trigger_condition.name if ej.trigger_condition else ""
+                    if tc in ("ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_SENT_TO_GY"):
+                        bonus += 0.35
+    return min(bonus, 1.5)
+
+
+# ===== §3.4: cost_reuse_bonus（cost复用效率） =====
+
+def _cost_reuse_bonus(card: Card) -> float:
+    """同一笔cost服务多个效果→每额外服务+0.3"""
+    bonus = 0.0
+    cost_types = {}
+    for eff in card.effects:
+        for cost in eff.costs:
+            cost_types[cost.type] = cost_types.get(cost.type, 0) + 1
+    for ct, count in cost_types.items():
+        if count >= 2:
+            bonus += 0.3 * (count - 1)  # 第二个起每个额外+0.3
+    return min(bonus, 1.0)
+
+
+# ===== P52-ARCH-4: cost_as_effect自动检测 =====
+
+def _detect_cost_as_effect(card: Card):
+    """P52-ARCH-4: "成本即价值"型卡片检测
+    检测规则：effect产出价值<0.5 且 cost动作可通过TI桥接触发≥2个D中卡
+    
+    标记后：(1)cost_atom的synergy_rebate=0.8~1.0(cost=主要战略产出)
+            (2)TI匹配时cost权重≥effect权重
+            (3)角色分类从默认R0(Generic)变更为R21(SacrificeOutlet)
+    """
+    # 计算effect产出价值
+    effect_value = 0.0
+    for eff in card.effects:
+        for atom in eff.atoms:
+            effect_value += abs(atom.base_value) if atom.base_value != 0.0 else 0.5
+    
+    # 统计cost触发的TI事件数量
+    cost_ti_count = 0
+    for eff in card.effects:
+        for cost in eff.costs:
+            cost_ti_count += len(cost.triggers_ti_events)
+    
+    # 检测条件：effect产出价值<0.5 且 cost动作可通过TI桥接触发≥2个事件
+    if effect_value < 0.5 and cost_ti_count >= 2:
+        for eff in card.effects:
+            for cost in eff.costs:
+                cost.cost_as_effect_flag = True
+                cost.synergy_rebate = 0.85  # cost=主要战略产出→高rebate

@@ -3,7 +3,8 @@ scoring/aggregator.py v2 — 五维加权聚合 + 卡组总分 + Combo集成
 """
 
 from model.card import Card, TriggerCondition
-from probability_tables import WEIGHTS_WITH_OPPONENT, WEIGHTS_WITHOUT_OPPONENT, clamp
+from probability_tables import WEIGHTS_WITH_OPPONENT, WEIGHTS_WITHOUT_OPPONENT
+from utils import clamp
 from scoring.icp import calculate_icp
 from scoring.acc import calculate_acc
 from scoring.syn import calculate_syn, classify_roles_full
@@ -17,6 +18,11 @@ def score_card(card: Card, deck: list[Card],
                combo_paths: list | None = None) -> dict:
     """对单张卡评分"""
     icp = calculate_icp(card)
+    # P56-ARCH-3: 指名卡依赖度折扣
+    from scoring.icp import named_card_dependency_score
+    dep_discount = named_card_dependency_score(card, deck)
+    if dep_discount < 1.0:
+        icp *= dep_discount
     acc = calculate_acc(card, deck)
     syn = calculate_syn(card, deck, combo_paths=combo_paths)
     mat = calculate_mat(card, opponent_deck)
