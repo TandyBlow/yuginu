@@ -25,6 +25,26 @@
 >
 > 新增导航锚点：§2.0.1 doc_code_sync（P52-ARCH-5）、§2.6 LegacyFallbackParser（P52-ARCH-3）、§3.2.2 COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY（P52-FIX-1）、§3.2.2 CostScopeConstraint（P52-FIX-3/10）、§3.2.1 LP_DAMAGE damage_amount scaling（P52-FIX-2）、§3.4.4 cost_as_effect_paradigm（P52-ARCH-4）、§3.4.4 cost_2d_model（P52-ARCH-1）、§4.1 cost_precondition_detection（P52-FIX-7）、§5.2 cost_event_TI_bridge（P52-ARCH-2）、§5.5 R21 SacrificeOutlet（P52-FIX-6）、§5.7 cost_synergy_chain（P52-ARCH-2）、§6.3 IGNITION VUL豁免（P52-FIX-4）、§7 conditional_cost_penalty（P52-FIX-5）、§2.5 TWICE_PER_TURN乘数（P52-FIX-8）、§2.6 旧卡is_mandatory修正（P52-FIX-9）
 >
+> **最新更新 (P53)**：以「万物创世龙」全维度覆盖分析驱动的全面架构修复——
+>
+> **🔴 架构级修复 (4项)**：
+> ①**成本阈值收敛模型（Threshold-Convergent Cost Model）**建立（§3.2.2·§3.4.5·§7·P53-ARCH-6·~80+卡）——成本体系从`COST × quantity`的离散算术扩展为`COST × converge_to(threshold, stat_function, stat_pool)`的阈值收敛模型。新增COST_TRIBUTE_THRESHOLD成本类型覆盖"解放怪兽直到ATK+DEF合计≥N为止"等阈值型解放成本。estimate_tributes_for_threshold()估算函数：N_expected = ceil(threshold / avg_stat_in_pool)，默认D中怪兽ATK+DEF期望≈3000→10000阈值约需4只解放。threshold_converge_info结构（threshold_type: ATK_DEF_SUM/LEVEL_SUM/DEF_SUM/ATK_SUM, threshold_value, stat_function, stat_pool_info）。SUMMON_RULE中的非固定数量泛用解放费用通过此模型纳入cost_atom计分和EFF分母计算。修复万物创世龙出场成本从"完全无模型"到"可量化评估≈-8.0~-12.0"
+> ②**"?"数值状态解析链路（Stat Resolution Chain）**建立（§2.2·§3.2.1 X·§3.2.1 K·P53-ARCH-7·~50+卡）——为原始ATK/DEF为"?"（数据库raw=-2）的卡引入stat_resolution_path概念：扫描卡片所有效果，检测是否存在可确定ATK/DEF的原子（ATK_BECOME/DEF_BECOME等），若存在→该卡的"已解析状态"替代"未知状态"。Card新增stat_resolution_path字段（Optional[StatResolution]），含resolved_atk/resolved_def/resolution_effect_id/resolution_condition/resolution_probability。BATTLE_STAT_VALUE在计算时：若atk=None且stat_resolution存在→使用resolved_atk×P(condition_met)作为计算基础。ATK_BECOME公式新增"原ATK为None"分支：base_value=目标值/500×0.4（直接使用目标值而非差值）。修复万物创世龙ICP从"?→0分"到"正确评估10000 ATK/DEF身板价值"
+> ③**数值效果超量级非线性建模（Nonlinear Extreme Outlier Modeling）**建立（§3.2.1 X·§6.2·§6.3·P53-ARCH-8·~200+卡）——ATK归一化表在3000处不再截断，扩展为分段非线性映射：ATK≥3000→3.0（基准上级）、ATK≥4000→3.8（可战破几乎所有下级+中上级）、ATK≥5000→4.5（OTK门槛·一次攻击过半LP）、ATK≥8000→6.0（致命一击·单次攻击可结束游戏）。DEF归一化表对称扩展：DEF≥3000→2.5、DEF≥4000→3.2、DEF≥5000→4.0。ATK_BECOME/DEF_BECOME的效果值使用相同非线性映射替代原线性公式`(最终值-原值)/500×0.4`（当最终值≥5000时自动切换到非线性映射）。OBB战斗压制路径中：ATK≥5000的怪兽获得"几乎无人能挡"溢价（×1.5），ATK≥8000获得"一击致命"溢价（×2.0）。VUL中高ATK/DEF带来的反向保护修正：ATK≥5000→对手只能用效果去除而非战斗→去除优先级折扣；DEF≥5000→"不可逾越之壁"→对手攻击路径被封锁
+> ④**SUMMON_RULE自身规则特召路径枚举（SUMMON_RULE_SELF Summon Pathway）**建立（§2.2·§2.4·§4.1.1·P53-ARCH-9·~60+卡）——summon_origin_requirement枚举新增SPECIAL_SUMMONED_BY_OWN_RULE（通过自身的SUMMON_RULE文本特殊召唤），与RITUAL_SUMMONED/FUSION_SUMMONED等并列。PASSIVE/AUTO_APPLY效果的前置出场方式条件新增检测模式"这个方法特殊召唤的这张卡"→summon_origin_requirement=SPECIAL_SUMMONED_BY_OWN_RULE→效果价值×0.7（出场方式条件折扣）。ISD新增SUMMON_RULE_SELF出场路径分支——适用于"不能通常召唤。满足条件X才能特殊召唤"且非额外卡组怪兽（主卡组特殊召唤怪兽）的场景：ISD=3.0（基础值）+cost_difficulty（从SUMMON_RULE的cost估算）×2.0，与仪式召唤ISD（需仪式魔法+素材）平行但成本不同。此枚举补全了"无分类特殊召唤"（OCG规则书中分类のない特殊召喚）在框架中的空白
+>
+> **🟡 建模级修复 (4项)**：
+> ⑤**SUMMON_RULE"解放的场合才能"文本模式识别**（§2.4.1.2·P53-FIX-1·~30+卡）——SUMMON_RULE判定正则从"必须用[方式]才能特殊召唤"扩展至同时识别"[动作]的场合才能特殊召唤"变体（如万物创世龙"解放的场合才能特殊召唤"）。新增正则：`把.{0,50}\]的场合才能特殊召唤`——匹配"的动作→解放"→才可特召"的常规SUMMON_RULE句式。"场合"在此上下文中不代表触发式效果（整句语义是"只有通过解放满足条件这一途径才能特殊召唤"），判定优先级：SUMMON_RULE检测中先检测"的场合才能特殊召唤"模式→若匹配且前面无"发动"关键词→归类为SUMMON_RULE而非ON_*触发式效果
+> ⑥**PASSIVE效果隐式出场条件自动检测**（§2.3·§2.4·P53-FIX-2·~40+卡）——效果文本中"这个方法特殊召唤的这张卡的[属性]变成[值]"模式自动检测：提取"这个方法特殊召唤的"作为隐含的summon_origin_requirement=SPECIAL_SUMMONED_BY_OWN_RULE，效果自动标记为PASSIVE类（spell_speed=0，不进入连锁，持续适用）。此检测补齐了无"只要...存在"/"才能发动"/"时/场合"关键词但实际是永续效果的效果文本模式的判定空白。具体规则：当effect_text匹配"这个方法特殊召唤的这张卡"+数值变化动词（"变成"/"变为"）→trigger_condition=PASSIVE, summon_origin_requirement=SPECIAL_SUMMONED_BY_OWN_RULE, spell_speed=0, timing_window=1.0（持续适用，但×出场条件折扣0.7）, is_mandatory=True（自动适用，非玩家选择），不参与ON_*触发条件匹配
+> ⑦**ATK+DEF同步设置的身板替代范式（Stat Replacement Paradigm）**（§3.2.1 K·§3.2.1 X·P53-FIX-3·~30+卡）——当同一Effect同时含ATK_BECOME和DEF_BECOME且两者目标值可提取时（如"攻击力·守备力变成10000"），此Effect不再作为两个独立原子分别计分，而是视为"身板替代型效果"：该效果本质上改写了卡的身板数据，应**替代**（而非叠加）BATTLE_STAT_VALUE的计算基础。处理方式：(1) 提取resolve_stat_atk和resolve_stat_def→计算stat_replacement_value=ATK_norm(resolved_atk)+DEF_norm(resolved_def)→此为"出场后的真实身板价值"；(2) BATTLE_STAT_VALUE在计算时检测stat_resolution_path→若存在→用stat_replacement_value替代原atk/def的归一化；(3) ATK_BECOME和DEF_BECOME原子不再独立贡献ICP（避免与BATTLE_STAT_VALUE的身板价值重复计算）。此范式防止万物创世龙ATK_BECOME×1+DEF_BECOME×1双重计值导致ICP溢出
+> ⑧**ISD中SUMMON_RULE成本参与tribute_ease机会成本修正**（§4.1.1·P53-FIX-4·~30+卡）——tribute_ease公式扩展适用SUMMON_RULE场景：当C有SUMMON_RULE且成本为场上怪兽解放（COST_TRIBUTE_THRESHOLD或COST_TRIBUTE），tribute_ease公式中的"代替祭品"和"增加通召权"因子同样可用于降低SUMMON_RULE的实际解放成本。新增summon_rule_cost_ease = min(1.0, 0.15 + 0.3×(D中增加通召权卡数/40) + 0.6×(D中"可以作为N只解放"卡数/40) + 0.8×(D中能产生衍生物卡数/40))。与通常召唤的tribute_ease平行但基础值更低（0.15 vs 0.2），因为SUMMON_RULE的解放成本通常比上级召唤的祭品成本更重
+>
+> **🟢 精细化修复 (2项)**：
+> ⑨**万物创世龙SUMMON_RULE成本精确估算**（§3.2.2·§4.1.1·P53-FIX-5·demo）——具体应用阈值收敛模型：threshold_type=ATK_DEF_SUM, threshold_value=10000, stat_pool=D中场上怪兽的ATK+DEF分布。N_expected=ceil(10000/3000)=4（默认D中怪兽ATK+DEF期望≈3000，覆盖下级~2800~3200）。若D中ATK+DEF中位数更高（如5000+）→N_expected降至2。cost_effective=-2.0×4=-8.0（基准），乘以availability_factor（解放目标需在场上→0.75）×condition_rarity_penalty（"ATK+DEF合计≥10000"→阈值型约束→+0.3修正）→最终≈-8.0×0.75×1.3=-7.8。此cost参与ICP的cost_atom计分和EFF分母计算，使万物创世龙的EFF能正确反映"极高成本→极低性价比"
+> ⑩**BATTLE_STAT_VALUE对"?"ATK的推定值品质折扣**（§3.2.1 X·P53-FIX-6·~30+卡）——当使用stat_resolution_path推算"?"ATK卡的身板价值时，乘以resolution_probability反映"必须通过自身SUMMON_RULE成功出场才能获得该身板"的条件不确定性：P(resolution)=P(SUMMON_RULE条件可满足)×P(出场后在场上存活)。默认P(resolution)≈0.3~0.5（取决于成本难度）。stat_replacement_value最终乘以P(resolution)而非直接用满值，区别于"天生ATK=10000"的卡（无条件满ATK）。此折扣确保"条件性10000 ATK"（万物创世龙）与"无条件10000 ATK"（若存在）在身板价值上有本质区分
+>
+> 新增导航锚点：§3.2.2 COST_TRIBUTE_THRESHOLD（P53-ARCH-6）、§3.4.5 threshold_converge_cost（P53-ARCH-6）、§2.2 stat_resolution_path（P53-ARCH-7）、§3.2.1 X stat_resolution fallback（P53-ARCH-7）、§3.2.1 K ATK_BECOME None handling（P53-ARCH-7）、§3.2.1 X ATK非线性扩展（P53-ARCH-8）、§6.2 ATK extreme outlier OBB（P53-ARCH-8）、§6.3 ATK extreme outlier VUL（P53-ARCH-8）、§2.2 SPECIAL_SUMMONED_BY_OWN_RULE（P53-ARCH-9）、§2.4 SUMMON_RULE自身特召枚举（P53-ARCH-9）、§4.1.1 SUMMON_RULE_SELF ISD路径（P53-ARCH-9）、§2.4.1.2 SUMMON_RULE场合才能识别（P53-FIX-1）、§2.3 PASSIVE隐式出场条件检测（P53-FIX-2）、§3.2.1 K stat_replacement_paradigm（P53-FIX-3）、§3.2.1 X stat_replacement BATTLE_STAT（P53-FIX-3）、§4.1.1 summon_rule_cost_ease（P53-FIX-4）、§3.2.2万物创世龙阈值成本示例（P53-FIX-5）、§3.2.1 X resolution_probability折扣（P53-FIX-6）
+>
 > **上版更新 (P50)**：以「罪 虹龙」全维度覆盖分析驱动的状态约束架构修复——
 > 
 > **🔴 架构级修复 (6项)**：
@@ -521,9 +541,23 @@ Card {
     equipment_cap: Dict[str, int]  # （P29新增·缺口5补充）装备上限限制，如 {"打火石": 1} 表示最多装备1张打火石。从规则性装备上限声明中提取。空字典表示无限制
     summon_origin_requirement: Enum | None  # PASSIVE/AUTO_APPLY效果的前置出场方式条件
         # RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED / LINK_SUMMONED /
-        # SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY_SUMMONED
+        # SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY_SUMMONED / SPECIAL_SUMMONED_BY_OWN_RULE
+        # P53-ARCH-9新增：SPECIAL_SUMMONED_BY_OWN_RULE——通过自身的SUMMON_RULE文本特殊召唤（"这个方法特殊召唤的这张卡"）
     cannot_be_special_summoned: bool  # P42新增：是否含有"这张卡不能特殊召唤"限制声明（从效果文本前导剥离提取，见§2.6规则2扩展）
     cannot_be_normal_summoned: bool   # 是否含有"这张卡不能通常召唤"限制声明（从效果文本前导剥离提取）
+    # === P53-ARCH-7·stat_resolution_path："?"数值的状态解析链路 ===
+    stat_resolution_path: StatResolution | None  # P53新增：当ATK/DEF为"?"时，扫描效果文本确定真实数值的链路
+    # --- StatResolution 结构 ---
+    # StatResolution {
+    #     resolved_atk: int | None           # 若效果文本可确定ATK→填入目标值（如10000）
+    #     resolved_def: int | None           # 若效果文本可确定DEF→填入目标值
+    #     resolution_effect_id: int          # 确定此值的Effect编号（如效果①）
+    #     resolution_condition: str          # 前提条件文本（如"这个方法特殊召唤的"）
+    #     resolution_probability: float      # 条件满足概率（∈[0,1]，考虑出场难度和存活概率）
+    #     is_stat_replacement: bool          # True=此效果是"身板替代型"（改写ATK/DEF而非增益），应替代BATTLE_STAT_VALUE的计算基础而非叠加
+    # }
+    # 检测规则：扫描C的所有Effect，若atk/def为None且存在ATK_BECOME/DEF_BECOME/ATK_SET等可确定数值的原子→填充stat_resolution_path
+    # 影响维度：ICP（BATTLE_STAT_VALUE使用resolved值）、EFF（resolved身板作为收益被正确量化）
     # === P50-ARCH-1·状态约束层字段 ===
     field_slot_limits: Dict[str, int]  # P50新增：字段级场上数量锁。如{"罪": 1}表示"「罪」怪兽在场上只能有1只表侧表示存在"。从FIELD_ARCHETYPE_LIMIT文本提取，空字典表示无限制
     conditional_self_destruct: ConditionalSelfDestruct | None  # P50新增：状态条件自毁。如"没有场地魔法卡表侧表示存在的场合这张卡破坏"。None=无自毁条件
@@ -630,8 +664,10 @@ Effect {
     self_lock: List[Lock]        # 自肃列表（见 §6.2.3）
     summon_origin_requirement: Enum | None  # PASSIVE/AUTO_APPLY 效果的前置出场方式条件
         # RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED /
-        # LINK_SUMMONED / SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY
+        # LINK_SUMMONED / SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY / SPECIAL_SUMMONED_BY_OWN_RULE
+        # P53-ARCH-9新增：SPECIAL_SUMMONED_BY_OWN_RULE——通过自身的SUMMON_RULE文本特殊召唤
         # 若非 ANY → 该效果仅在卡以指定方式出场后适用，保护/增益价值 × sumon_origin_discount
+        # P53-FIX-2："这个方法特殊召唤的这张卡"→自动检测为SPECIAL_SUMMONED_BY_OWN_RULE
     summon_material_condition: SummonMaterialCondition | None  
         # 召唤时的素材条件限制（如"只使用仪式怪兽作仪式召唤的这张卡"）
         # 此条件比 summon_origin_requirement 更苛刻——不仅要求"仪式召唤"，还要求
@@ -809,7 +845,7 @@ Effect {
 | ON_LP_CHANGE | "基本分变化时/场合" | |
 | ON_EFFECT_DAMAGE | "受到效果伤害时/场合" / "对方受到效果伤害时/场合" | **效果伤害触发（GAP-3修复·新增）**：区别于 ON_BATTLE_DAMAGE（仅战斗伤害）和 ON_LP_CHANGE（任意LP变化）。当卡的产出是 LP_DAMAGE 类型（效果伤害）时，可触发 D 中监听"效果伤害"的卡。timing_window_multiplier = 0.35（效果伤害的窗口）。spell_speed：默认 spell_speed=1，若文本含"对方回合也能发动"→ spell_speed=2。正则：`受到(对方)?效果伤害时/场合` / `对方受到(自己的)?效果伤害时/场合` |
 | ON_CHAIN | "连锁X以上" / "连锁卡的效果的发动让...发动时"（P27扩展·GAP-3·P42修正） | **连锁触发条件**（P27重构·GAP-3修复）：ON_CHAIN 拆分为两个子类型以覆盖丰富的链式触发语义。sub_type 枚举：(1) **CHAIN_LINK_N_PLUS**（数值型，如"连锁3以上"）→ timing_window_multiplier = 1/(X+2)（连锁越长越罕见，"连锁2以上"≈0.35，"连锁3以上"≈0.20，"连锁4以上"≈0.10）；(2) **WHEN_CHAINING_TO_CARD_EFFECT**（描述型·P27新增，如"连锁卡的效果的发动让魔法·陷阱·怪兽的效果发动时"）→ 触发窗口：在对方发动卡/效果时连锁发动，chain link ≥ 2（不能在 chain link 1 发动），总是响应对方（而非己方）。基础窗口 = ON_OTHER_CARD_ACTIVATE 窗口(0.40) × 必须在连锁上的概率(0.65，因为 chain link 1 不能发动) × 响应"对方"的折扣(0.90) ≈ 0.234。提取正则：(1) `连锁(\d+)以上`；(2) `连锁.{0,10}(发动|让.{0,10}发动)` / `连锁.{0,15}(才能发动|的场合)`。spell_speed 自动推演 ≥ 2（响应对方发动，且文本含"对方"或"连锁"关键词确认对方回合触发） |
-| PASSIVE | "只要这张卡在场上/墓地存在" / "只要这张卡在怪兽区域存在" | 永续类效果，不触发。若限定为"怪兽区域"（而非泛指"场上"），则效果在卡被移动到魔陷区（如被当作装备卡）后失效。框架默认 PASSIVE 效果域为"场上"，若文本明确写"怪兽区域"→ 在Effect对象中添加 `passive_zone: Enum = MONSTER_ZONE`（枚举: FIELD / MONSTER_ZONE / SPELL_TRAP_ZONE），在 timing 和 vulnerability 中分别评分。"场上"包含怪兽区+魔陷区+场地区；"怪兽区域"仅怪兽区。对大多数卡而言影响微小（仅在被移动到非怪兽区时产生差异），但在精确计分中需保留此区分。\n\n**PASSIVE 效果的前置出场方式条件**（summon_origin_requirement）：部分 PASSIVE 效果带有隐含前提——该怪兽必须通过特定方式出场才适用。如"仪式召唤的这张卡在怪兽区域存在"中"仪式召唤的"条件。框架在 Effect 对象中添加 `summon_origin_requirement` 字段（取值: RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED / LINK_SUMMONED / SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY），默认 ANY 表示无视出场方式。若为非 ANY 值 → 该 PASSIVE 效果的保护/增益价值 ×0.7（出场方式条件折扣），且在 ISD 中该条件增加了实际上场难度。详见 §3.2.1 H3\n\n**triggered_passive 复合模式（P26新增·I1修复）**：当效果结构为"一次性触发 → 持续生效"（如暗眼幻想师的"反转→永续不能攻击"、某些卡"被破坏送入墓地后→只要此卡在墓地存在就适用XX效果"），标记 `triggered_passive = True`：(1) `timing_window_multiplier` 按触发源（如 ON_FLIP×0.42）计算而非 PASSIVE 默认的 ×1.0；(2) `duration_multiplier` 按持续类型（如 WHILE_ON_FIELD×1.0）计算；(3) 两者同时适用。此字段防止将 FLIP→PASSIVE 复合效果误当作纯 PASSIVE（不计触发概率）或纯 ON_FLIP（计触发但不计持续性），漏掉一端的价值。详见 §3.2.1 G1 LOCK 的持续时间 → triggered_passive 联动 |
+| PASSIVE | "只要这张卡在场上/墓地存在" / "只要这张卡在怪兽区域存在" / "这个方法特殊召唤的这张卡的[属性]变成[值]"（P53-FIX-2新增） | 永续类效果，不触发。若限定为"怪兽区域"（而非泛指"场上"），则效果在卡被移动到魔陷区（如被当作装备卡）后失效。框架默认 PASSIVE 效果域为"场上"，若文本明确写"怪兽区域"→ 在Effect对象中添加 `passive_zone: Enum = MONSTER_ZONE`（枚举: FIELD / MONSTER_ZONE / SPELL_TRAP_ZONE），在 timing 和 vulnerability 中分别评分。"场上"包含怪兽区+魔陷区+场地区；"怪兽区域"仅怪兽区。对大多数卡而言影响微小（仅在被移动到非怪兽区时产生差异），但在精确计分中需保留此区分。\n\n**P53-FIX-2·PASSIVE效果隐式出场条件自动检测**（"这个方法特殊召唤的这张卡"模式）：当effect_text匹配"这个方法特殊召唤的这张卡的[属性]变成[值]"且不含"发动""时/场合""只要...存在"等关键词→自动检测为PASSIVE效果：(1) trigger_condition=PASSIVE；(2) spell_speed=0（不进入连锁，持续适用）；(3) summon_origin_requirement=SPECIAL_SUMMONED_BY_OWN_RULE（出场方式条件折扣×0.7）；(4) timing_window=1.0（持续适用，但受出场条件约束）；(5) is_mandatory=True（自动适用，非玩家选择）。检测正则：`这个方法特殊召唤的这张卡的(攻击力|守备力|攻击力·守备力)变[成位]\d+`。此检测补齐了无传统PASSIVE关键词但实际是永续效果的效果文本模式的判定空白。\n\n**PASSIVE 效果的前置出场方式条件**（summon_origin_requirement）：部分 PASSIVE 效果带有隐含前提——该怪兽必须通过特定方式出场才适用。如"仪式召唤的这张卡在怪兽区域存在"中"仪式召唤的"条件。框架在 Effect 对象中添加 `summon_origin_requirement` 字段（取值: RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED / LINK_SUMMONED / SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY / SPECIAL_SUMMONED_BY_OWN_RULE），默认 ANY 表示无视出场方式。若为非 ANY 值 → 该 PASSIVE 效果的保护/增益价值 ×0.7（出场方式条件折扣），且在 ISD 中该条件增加了实际上场难度。详见 §3.2.1 H3\n\n**triggered_passive 复合模式（P26新增·I1修复）**：当效果结构为"一次性触发 → 持续生效"（如暗眼幻想师的"反转→永续不能攻击"、某些卡"被破坏送入墓地后→只要此卡在墓地存在就适用XX效果"），标记 `triggered_passive = True`：(1) `timing_window_multiplier` 按触发源（如 ON_FLIP×0.42）计算而非 PASSIVE 默认的 ×1.0；(2) `duration_multiplier` 按持续类型（如 WHILE_ON_FIELD×1.0）计算；(3) 两者同时适用。此字段防止将 FLIP→PASSIVE 复合效果误当作纯 PASSIVE（不计触发概率）或纯 ON_FLIP（计触发但不计持续性），漏掉一端的价值。详见 §3.2.1 G1 LOCK 的持续时间 → triggered_passive 联动 |
 
 **P45新增·PASSIVE区域失效场景补充（DIV-5修复）**：
 永续效果在"卡存在于指定区域时持续适用"。当怪兽被移动到非怪兽区（如被当作装备卡移到魔陷区、控制权变更等）时，永续效果失效。框架新增以下场景建模：
@@ -839,7 +875,7 @@ Effect {
 | UNKNOWN | 文本不含任何已知触发条件模式、无 PASSIVE、无 IGNITION、无 ON_* 模式匹配，且非 USE_RESTRICTION / SUMMON_RULE / NAME_TREATED_AS_* 等非效果性声明（P37新增） | **无法解析的回退类型**：此枚举作为 trigger_condition 的最保守回退。触发条件判定流程中，若所有已知模式均未命中，则 fallback 到此类型。触发场景包括：(1) 通常怪兽的风味文本（如"用神圣之力守护弱者..."不含任何触发词）→ 不创建无效 Effect；(2) 极罕见的OCG文本格式变体未被现有正则覆盖 → 标记为 UNKNOWN 保留人工审查；(3) 结构化解析失败的非效果性文本。在 ICP 计分中：若 monster_type==NORMAL → 跳过此 Effect（风味文本是正常现象，不需要纠正）；若 monster_type!=NORMAL → 该 Effect 的 ICP 贡献为 0（保守处理，避免虚构效果价值）。此枚举的引入修复了"风味文本被错误当作空 Effect 处理"的缺口——此前无回退枚举，trigger_condition 判定无明确输出，可能导致空 Effect 的 frequency_restriction 被错误传入其他子系统 |
 | USE_RESTRICTION | "把这张卡作为同调素材的场合，不是[约束]的同调召唤不能使用" / "这张卡不能作为[同调/链接/超量/融合]素材" | **使用方式限制**：怪兽自身的素材使用约束，限制该卡能/不能参与哪种召唤、被用于什么用途。非触发条件、非自肃（不限制玩家整回合行为），而是该卡自身的使用规则。spell_speed = N/A（不进入连锁）。在 §4.3 自肃体系中使用专门的 use_restriction_penalty 建模 |
 | USE_FACILITATION | "这张卡可以作为[数字]只的数量解放" / "这张卡可以当作[数字]只的祭品"（P24新增·G11） / "可以把这张卡当作调整以外的怪兽使用"（P27新增·GAP-2） | **使用方式增益**（P24新增·M2·P27扩展·GAP-2）：怪兽自身带有的被动召唤便利性。两种子类型：(1) **祭品倍化**：该卡被用作上级召唤/仪式召唤/融合召唤素材时，可以作为**多隻**的等效素材对待——映射为 TRIBUTE_SUBSTITUTE_DOUBLE 原子（base_value=1.2，见 §3.2.1 U）；(2) **素材角色翻转**（P27新增）：在同调召唤时，该卡可以临时放弃其 Tuner 身份，充当非调整素材使用——映射为 MATERIAL_ROLE_FLEX 原子（base_value=1.3，见 §3.2.1 V）。这是 USE_RESTRICTION 的镜像概念（正面增益 vs 负面限制）。spell_speed = 0（不进入连锁，自动适用），timing_word = N/A。提取正则：(1) `这张卡可以作为(\d+)只的(数量解放|解放|祭品)` / `这张卡可以当作(\d+)只(的)?(祭品|解放)`；(2) P27新增：`(可以)?把这张卡当作调整(以外)?的怪兽使用` / `(可以)?当作(调整|非调整)怪兽使用`。在 ICP 中分别映射为对应原子，在 ISD 中为 D 中其他同调/上级怪兽提供等效素材供给修正 |
-| SUMMON_RULE | "这张卡用[方式]才能从额外卡组特殊召唤" / "这张卡不能通常召唤。必须用[方式]才能特殊召唤" | **召唤规则/正规出场手续**：不是效果，而是卡片自身的出场规则约束。不进入连锁、不需要发动声明。**P50-FIX-4更新**：SUMMON_RULE不再被完全排除在ICP外——若SUMMON_RULE包含资源成本（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"），该成本通过named_card_summon_cost参与ICP的cost_atom计分（见§3.2.2 COST_BANISH_FROM_DECK_NAMED）和EFF分母计算（见§7 summon_rule_cost）。ISD约束保留（见§4.1.2）。spell_speed = 0（不进入连锁）。判定方法：文本含"才能从额外卡组特殊召唤"或"不能通常召唤。必须用"或"不能通常召唤。"+"才能特殊召唤"等规则约束模式，且不含"发动""触发"关键词 → SUMMON_RULE |
+| SUMMON_RULE | "这张卡用[方式]才能从额外卡组特殊召唤" / "这张卡不能通常召唤。必须用[方式]才能特殊召唤" / "[动作]的场合才能特殊召唤" | **召唤规则/正规出场手续**：不是效果，而是卡片自身的出场规则约束。不进入连锁、不需要发动声明。**P50-FIX-4更新**：SUMMON_RULE不再被完全排除在ICP外——若SUMMON_RULE包含资源成本（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"），该成本通过named_card_summon_cost参与ICP的cost_atom计分（见§3.2.2 COST_BANISH_FROM_DECK_NAMED）和EFF分母计算（见§7 summon_rule_cost）。**P53-FIX-1更新**：扩展判定正则覆盖"[动作]的场合才能特殊召唤"变体（如万物创世龙"解放的场合才能特殊召唤"）——当文本含"不能通常召唤"+"的场合才能特殊召唤"且不含"发动"时→SUMMON_RULE。"场合"在此上下文中不代表触发式效果（整句语义是"只有通过解放满足条件这一途径才能特殊召唤"）。ISD约束保留（见§4.1.2）。spell_speed = 0（不进入连锁）。判定方法：文本含"才能从额外卡组特殊召唤"或"不能通常召唤。必须用"或"不能通常召唤。"+"才能特殊召唤"或"的场合才能特殊召唤"等规则约束模式，且不含"发动""触发"关键词 → SUMMON_RULE |
 | FIELD_ARCHETYPE_LIMIT | "「XX」怪兽在场上只能有N只表侧表示存在" / "「XX」怪兽在场上只能有1只表侧表示存在"（P50新增·ARCH-1） | **P50新增·字段级场上数量锁**：场域状态约束——限制"什么能同时在场"，非玩家行为自肃。与LOCK（限制玩家操作）本质不同。spell_speed=0（永续适用的场域规则，不进入连锁）。提取正则：`「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在`。存入Card.field_slot_limits。在§4.3 FIELD_STATE_CONSTRAINT、§5.6 field_slot_conflict_discount、§4.1.1 same_archetype_field_conflict中联动使用 |
 | PASSIVE_CONDITIONAL_SELF_DESTROY | "没有[条件]的场合这张卡破坏" / "[条件]不存在的场合这张卡破坏"（P50新增·ARCH-1） | **P50新增·状态条件自毁**：环境依赖型持续脆弱性——只要特定游戏状态不满足，C就被规则破坏。区别于ON_DESTROYED（事件触发）：它是在"条件不满足"的持续状态下自动触发的规则破坏（不进入连锁，不可被代破，不可被"不会被效果破坏"免疫）。spell_speed=0（规则破坏，不进入连锁）。存入Card.conditional_self_destruct结构。提取正则：`没有(.+?)表侧表示存在的场合这张卡破坏`。在§6.3 conditional_self_destruct_vul、§3.4.1 conditional_negative_removability中联动使用 |
 | NAME_TREATED_AS_ARCHETYPE | "在规则上也当作「XX」卡使用" | **非效果性规则声明**：该卡在规则上被视为另一个字段的成员。这不是效果，不能被无效化。实际影响：（1）在规则上属于目标字段 → 可被该字段的检索/支援卡触及；（2）可作为仅限该字段召唤的素材。在 ICP 计分中**不参与**原子效果计分；仅在 SYN 的 trait_synergy 中产生字段协同分，以及 SEARCH_ACC 中提升检索可达性。提取后将目标字段追加到 Card.archetypes。spell_speed = 0（不进入连锁）。提取正则：`规则上也当作「([^」]+)」卡使用` |
@@ -1014,7 +1050,15 @@ if C.atk and C.atk >= 2500 and C.monster_type != "LINK":
 
 #### 2.4.1.2 SUMMON_RULE（召唤规则）
 
-文本含"才能从额外卡组特殊召唤"或"不能通常召唤。必须用[方式]才能特殊召唤"。spell_speed=0，不进入连锁，atoms 强制为空。仅在 ISD（§4.1.2）中作为"禁止替代出场路径"约束使用。
+文本含"才能从额外卡组特殊召唤"或"不能通常召唤。必须用[方式]才能特殊召唤"或"[动作]的场合才能特殊召唤"（P53-FIX-1新增）。spell_speed=0，不进入连锁，atoms 强制为空。仅在 ISD（§4.1.2）中作为"禁止替代出场路径"约束使用。
+
+**P53-FIX-1·"解放的场合才能"模式识别**：
+当文本为"把[条件]的场合才能特殊召唤"时（如万物创世龙"把攻击力合计和守备力合计的总计直到10000以上的自己场上的怪兽解放的场合才能特殊召唤"）：
+1. 先检测"不能通常召唤"前缀→确认这是SUMMON_RULE范畴
+2. 提取"的场合才能特殊召唤"前的动作描述作为SUMMON_RULE的cost部分
+3. "场合"在此上下文中不代表触发式效果——整句语义是"只有通过解放满足条件这一途径才能特殊召唤"，是出场条件声明，非效果触发声明
+4. 判定优先级：SUMMON_RULE检测中先检测"的场合才能特殊召唤"模式→若匹配且前面无"发动"关键词→归类为SUMMON_RULE而非ON_*触发式效果
+5. 提取的cost部分参与cost_atom计分（COST_TRIBUTE_THRESHOLD，见§3.2.2·P53-ARCH-6）
 
 #### 2.4.1.3 AUTO_APPLY_ON_SUMMON（自动适用效果）
 
@@ -3972,10 +4016,13 @@ ISD_effective = max(base_ISD(Lv), reduced_ISD × P(condition_met | D))
 BATTLE_STAT_VALUE_base = ATK_normalized_value + DEF_normalized_value + LEVEL_normalized_value
 ```
 
-**ATK 归一化价值**（基于 cards.cdb 全局统计基线·P39细粒度拆分）：
+**ATK 归一化价值**（基于 cards.cdb 全局统计基线·P39细粒度拆分·P53非线性扩展）：
 
 | ATK 范围 | 等级基准 | 归一化价值 | 说明 |
 |----------|---------|-----------|------|
+| ATK ≥ 8000 | 超上级·致命级 | 6.0 | **P53新增·ARCH-8**：OTK级致命打点，单次直接攻击可结束游戏（8000=满LP）。战斗中绝对无敌（除非对手有ATK≥8000或战破免疫）。非线性溢价×2.0相对3000基准 |
+| 5000 ≤ ATK < 8000 | 超上级·碾压级 | 4.5 | **P53新增·ARCH-8**：一次攻击过半LP（5000/8000=62.5%），战斗中几乎无人能挡。对手只能通过效果去除处理，不能依赖战斗破坏 |
+| 4000 ≤ ATK < 5000 | 超上级·准碾压级 | 3.8 | **P53新增·ARCH-8**：可战破几乎所有下级+中上级+大部分上级（除少数4000+ATK终端）。战斗中天敌极少 |
 | ATK ≥ 3000 | 远高于同等级期望 | 3.0 | 终端级打点，战斗中几乎无天敌 |
 | 2500 ≤ ATK < 3000 | 高于同等级期望 | 2.2 | 上级怪兽标准打点，可战破绝大多数下级 |
 | 2000 ≤ ATK < 2500 | 同等级中上 | 1.5 | 超过多数下级怪兽（常见下级 ATK 1800~2000） |
@@ -3993,10 +4040,13 @@ BATTLE_STAT_VALUE_base = ATK_normalized_value + DEF_normalized_value + LEVEL_nor
 
 **「逆转之女神」示例**：ATK 1800 → "1600~2000"档 → 归一化价值 = 0.7
 
-**DEF 归一化价值**（守备表示的防御能力）：
+**DEF 归一化价值**（守备表示的防御能力·P53非线性扩展）：
 
 | DEF 范围 | 归一化价值 | 说明 |
 |----------|-----------|------|
+| DEF ≥ 5000 | 4.0 | **P53新增·ARCH-8**：不可逾越之壁——守备表示时对手无法通过战斗突破，只能依赖效果去除或贯通伤害 |
+| 4000 ≤ DEF < 5000 | 3.2 | **P53新增·ARCH-8**：准不可逾越之壁——极少数怪兽能战破此DEF（需ATK≥4000） |
+| 3000 ≤ DEF < 4000 | 2.5 | **P53新增·ARCH-8**：强化铁壁——只有上级/终端级怪兽能战破 |
 | DEF ≥ 2500 | 2.0 | 铁壁级防御，可阻挡几乎所有下级攻击 |
 | 2000 ≤ DEF < 2500 | 1.2 | 坚壁级防御（2000 DEF 是常见"高 DEF 守备怪兽"基准线） |
 | 1500 ≤ DEF < 2000 | 0.6 | 中等防御，可阻挡部分下级 |
@@ -4088,6 +4138,85 @@ BATTLE_STAT_VALUE_icp = base_value × quality_multiplier × source_location_mult
                      ≈ 3.08
 ```
 此值 3.08 是通常怪兽在 ICP 维度上的合理估计——反映其 1800 ATK / 2000 DEF / Lv6 的纯身板价值（P39 ATK细粒度分档后从 3.21→3.08，因1600~2000档从0.8降至0.7，更准确反映"可战破低ATK但被多数下级压制"的定位）。
+
+**P53-ARCH-7·BATTLE_STAT_VALUE对"?"ATK/DEF的状态解析链路回退**：
+
+当卡片的原始ATK/DEF为"?"（数据库raw=−2，_normalize_atk返回None）时，旧版将此归入ATK<500档（0分），导致"出场后10000 ATK"的万物创世龙身板被完全低估。修复规则：
+
+```
+# === P53-ARCH-7：BATTLE_STAT_VALUE的"?" ATK/DEF处理 ===
+def compute_battle_stat_value(C):
+    if C.atk is None and C.stat_resolution_path is not None:
+        # 有stat_resolution_path → 使用已解析的值
+        resolved_atk = C.stat_resolution_path.resolved_atk
+        resolution_prob = C.stat_resolution_path.resolution_probability
+        # 使用resolved_atk查ATK归一化表，再×条件满足概率
+        atk_normalized = ATK_NORM_TABLE.lookup(resolved_atk)  # P53非线性表
+        atk_contribution = atk_normalized × resolution_prob
+        # 不适用quality_multiplier的atk_deviation修正（resolved值是绝对目标值，非"偏离期望"）
+    elif C.atk is None:
+        # 无stat_resolution_path且atk=None → 真正未知（如某些始终无法确定ATK的卡）
+        atk_contribution = 0.0  # 保守：不可评估→0分
+    else:
+        atk_contribution = ATK_NORM_TABLE.lookup(C.atk)  # 正常查表
+    
+    # 同理处理DEF
+    ...
+```
+
+**万物创世龙示例**：atk=None, stat_resolution_path.resolved_atk=10000, resolution_prob=0.35（须成功通过SUMMON_RULE出场+存活）→ atk_contribution=6.0×0.35=2.1（旧版=0.0）。同理def_contribution=4.0×0.35=1.4。BATTLE_STAT_VALUE_base=2.1+1.4+0.2(Lv10)=3.7（旧版=0.0+0.0+0.2=0.2）。此值3.7合理反映"条件性10000 ATK/DEF"的期望身板价值——比天生3000 ATK（3.0分）略高但不会溢出。
+
+**P53-FIX-3·身板替代范式（Stat Replacement Paradigm）**：
+
+当同一Effect同时含ATK_BECOME和DEF_BECOME（如万物创世龙效果①"攻击力·守备力变成10000"），此Effect被视为"身板替代型效果"——其本质是改写C的身板数据，而非在原有身板上叠加ATK/DEF增益。处理规则：
+
+```
+# === P53-FIX-3：身板替代范式的检测与处理 ===
+def detect_stat_replacement(effect):
+    """检测Effect是否同时设定ATK和DEF（身板替代型）"""
+    has_atk_become = any(a.type == ATK_BECOME for a in effect.atoms)
+    has_def_become = any(a.type == DEF_BECOME for a in effect.atoms)
+    if has_atk_become and has_def_become:
+        # 提取目标值
+        atk_target = extract_atk_become_value(effect)  # 10000
+        def_target = extract_def_become_value(effect)   # 10000
+        # 标记为身板替代
+        C.stat_resolution_path = StatResolution(
+            resolved_atk=atk_target,
+            resolved_def=def_target,
+            resolution_effect_id=effect.id,
+            resolution_condition=extract_condition(effect),  # "这个方法特殊召唤的"
+            resolution_probability=estimate_resolution_prob(C, effect),
+            is_stat_replacement=True  # ← 关键标记
+        )
+        # ATK_BECOME和DEF_BECOME原子的ICP贡献设为0
+        # （BATTLE_STAT_VALUE将使用resolved值替代原身板计算，
+        #   避免"原身板+ATK_BECOME增益+DEF_BECOME增益"的三重计数）
+        for atom in effect.atoms:
+            if atom.type in (ATK_BECOME, DEF_BECOME):
+                atom.skip_in_icp = True  # 不独立计分
+```
+
+**身板替代范式的价值计算**：
+- stat_replacement_value = ATK_norm(resolved_atk) + DEF_norm(resolved_def)
+- 此值×resolution_probability×timing_window(=1.0 for PASSIVE)→BATTLE_STAT_VALUE的最终ICP贡献
+- 万物创世龙：ATK_norm(10000)=6.0, DEF_norm(10000)=4.0, stat_replacement_value=10.0, ×0.35=3.5（身板替代值）
+- 对比：如果不使用身板替代范式，旧逻辑会是 BATTLE_STAT_VALUE(0.2)+ATK_BECOME(6.0)+DEF_BECOME(4.0)=10.2——严重溢出
+- 新范式正确反映"卡的唯一价值就是出场后的大身板"这一设计意图
+
+**P53-FIX-6·resolution_probability的构成**：
+
+对于"?" ATK卡通过SUMMON_RULE出场获得身板的场景：
+```
+resolution_probability = P(SUMMON_RULE条件可满足) × P(出场后在场上存活)
+                     = summon_condition_feasibility × survival_to_next_phase
+# summon_condition_feasibility = 1 / (1 + N_expected × 0.5)
+#   万物创世龙：N_expected=4 → feasibility = 1/(1+2) = 0.333
+# survival_to_next_phase ≈ 0.65（基于VUL估算，10000 DEF提供额外生存修正+0.15）
+#   → survival ≈ 0.80
+# resolution_probability = 0.333 × 0.80 ≈ 0.27（保守取0.30~0.35）
+# 此折扣确保"条件性10000 ATK"与"天生10000 ATK"有本质区分
+```
 
 ---
 
@@ -4334,7 +4463,7 @@ LP_DAMAGE_value = dynamic_lp_damage / 1000 × 0.3
 | DEF_GAIN_PERMANENT | 0.2 | 永久DEF上升 |
 | DEF_GAIN_TEMPORARY | 0.14 | 临时DEF上升（价值×0.7） |
 | DEF_LOSE_OPPONENT | 0.3 |
-| ATK_BECOME | 依最终值计算。默认公式：(最终值 - 原ATK) / 500 × 0.4。正值为加分，负值为扣分。**变形包例外**：若 ATK_BECOME 与 LEVEL_CHANGE（或 LEVEL_CHANGE_SELF）同时出现在同一 Effect 中，且该 Effect 包含 SS_SELF_FROM_HAND 或 SS_SELF_FROM_GY → 视为"战略性变形"，ATK_BECOME 的扣分取消（设为 0，不扣也不加）。判断条件：同一 Effect 内同时存在 (ATK_BECOME → 降低) + (SS_SELF_*) + (LEVEL_CHANGE_*)，则 ATK_BECOME 值 = 0 |
+| ATK_BECOME | 依最终值计算。**默认公式**：(最终值 − 原ATK) / 500 × 0.4。正值为加分，负值为扣分。**P53-ARCH-7·"?" ATK处理**：当原ATK=None（数据库raw=−2，"?"）时→使用目标值直接计算：base_value = 目标值 / 500 × 0.4（无需减法，因"?"视为无确定基线）。若目标值≥5000→切换到非线性映射（见§3.2.1 X ATK非线性扩展·P53-ARCH-8）。**P53-ARCH-8·非线性映射**：当最终值≥5000时不再使用线性公式，改为查ATK归一化表：ATK_BECOME_value = ATK_normalized(target) − ATK_normalized(original)，其中ATK_normalized()使用P53扩展的非线性表。此变更反映"变成10000"比"变成3100"有本质不同的战斗溢价。**变形包例外**：若 ATK_BECOME 与 LEVEL_CHANGE（或 LEVEL_CHANGE_SELF）同时出现在同一 Effect 中，且该 Effect 包含 SS_SELF_FROM_HAND 或 SS_SELF_FROM_GY → 视为"战略性变形"，ATK_BECOME 的扣分取消（设为 0，不扣也不加）。判断条件：同一 Effect 内同时存在 (ATK_BECOME → 降低) + (SS_SELF_*) + (LEVEL_CHANGE_*)，则 ATK_BECOME 值 = 0。**P53-FIX-3·身板替代范式**：若同一Effect同时含ATK_BECOME和DEF_BECOME且两者可提取→不独立计分，而是标记为stat_replacement（见§3.2.1 X stat_replacement_paradigm），BATTLE_STAT_VALUE使用resolved值替代原身板，ATK_BECOME和DEF_BECOME原子的ICP贡献设为0（避免重复计算） |
 | ATK_DOUBLE | (原ATK)/500 × 0.4 |
 
 **ATK_GAIN 永久/临时区分规则**：
@@ -4708,6 +4837,7 @@ def model_and_cost_targets(cost_text, C):
 | COST_TRIBUTE | -2.0 | 解放自己场上1只怪兽 |
 | COST_TRIBUTE_OPPONENT | +2.0 | 解放对方怪兽（这是正收益） |
 | **COST_TRIBUTE_VARIABLE** | **-2.0×N_expected** | **（P45新增·GAP-4修复）**可变数量的解放费用——当文本含"等级合计直到变成...为止，把自己场上的怪兽解放"时，解放数量取决于目标怪兽的等级和场上现有怪兽的等级。N_expected = max(1, ceil(target_ritual_level / expected_field_monster_level))。对巳剑之勾玉bullet2：目标Lv8，场上巳剑下级Lv4→N_expected=ceil(8/4)=2→cost=-4.0。期望值估算模型：expected_field_monster_level默认取D中怪兽等级中位数（若无D→默认4） |
+| **COST_TRIBUTE_THRESHOLD** | **-2.0×N_expected×converge_factor** | **（P53新增·ARCH-6）阈值收敛型解放费用**——当解放数量不是固定值，而是"直到满足条件X为止"时（如万物创世龙"把攻击力合计和守备力合计的总计直到10000以上的自己场上的怪兽解放"）。cost=base(-2.0)×N_expected×converge_factor，其中：(1) N_expected = ceil(threshold / avg_stat_in_pool)——threshold为阈值（如10000），avg_stat_in_pool为D中怪兽的stat期望值（默认ATK+DEF≈3000→N_expected=4）；(2) converge_factor = 1.0 + 0.1×floor(threshold/2500)——阈值越高，收敛越难（10000→converge_factor=1.4，5000→1.2）。threshold_type枚举：ATK_DEF_SUM（ATK+DEF合计≥X）/ ATK_SUM（ATK合计≥X）/ DEF_SUM（DEF合计≥X）/ LEVEL_SUM（等级合计≥X）。stat_function从cost_text自动提取。与COST_TRIBUTE_VARIABLE（P45）的区别：后者解放数量由目标仪式怪兽等级决定（确定性公式），前者由解放对象的属性值累计决定（需要统计估算）。提取正则：`(?:把|将)(?:攻击力合计|守备力合计|攻击力合计和守备力合计).*?直到(\d+)以上` / `(?:合计|总计)(?:直到|达到|变成)(\d+)以上`。存入threshold_converge_info结构。成本参与ICP cost_atom计分和EFF分母计算（见§3.4.5 threshold_converge_cost·P53-ARCH-6）。**万物创世龙示例**：threshold=10000, threshold_type=ATK_DEF_SUM, N_expected=ceil(10000/3000)=4, converge_factor=1.0+0.1×4=1.4, cost=-2.0×4×1.4=-11.2（基准），乘以availability_factor(0.75)→≈-8.4。此成本反映了"需要凑齐10000 ATK+DEF总和的场上怪兽"的巨大门槛 |
 | COST_DESTROY_SELF | -3.0 | 破坏自己场上1张卡 |
 | **COST_BANISH_SELF_FROM_FIELD** | **-3.0** | **P49-FIX-6·从场上除外自身**：将自身从场上除外作为费用。卡在场上属于"活跃资源"（已消耗通召权/出场成本），除外意味着完全损失此资源（不能送墓触发遗言、不能回额外卡组再利用）。基准值-3.0（等同COST_DESTROY_SELF，因除外比破坏更不可逆——除外后无法被墓地苏生/回收）。适用条件：cost_text含"把这张卡除外"且activation_source∈{FIELD}（或未声明activation_source且cost_text中无"从墓地"限定） |
 | **COST_BANISH_SELF_FROM_GY** | **-1.5** | **P49-FIX-6·从墓地除外自身**：将自身从墓地除外作为费用。卡在墓地属于"死资源"（已离场、不再占用场上卡位），从墓地除外的机会成本远低于从场上除外——不需要通召权、不需要出场保护、不存在"出场后立即牺牲"的隐性亏损。基准值-1.5（约为FIELD版本的一半）。适用条件：cost_text含"把这张卡除外"且(activation_source=GY 或 condition_text含"这张卡在墓地存在的状态" 或 trigger_condition∈{CONDITIONAL_IGNITION_FROM_GY})。
@@ -6112,6 +6242,148 @@ default_availability_factors = {
 }
 ```
 
+### 3.4.5 阈值收敛成本模型（Threshold-Convergent Cost Model·P53新增·ARCH-6）
+
+> **设计目的**：万物创世龙暴露了成本体系的根本结构性缺口——现有所有COST类型使用`base_value × quantity`的一维乘法模型，quantity要么从文本提取固定数字（如"把1只怪兽解放"），要么通过简单公式推算（如COST_TRIBUTE_VARIABLE的等级合计）。但"解放怪兽直到ATK+DEF合计≥10000为止"这类阈值型成本不能用"多少只"建模——解放数量是解放对象属性值的函数，而非固定值。此模型将成本体系从"离散算术"扩展为"阈值收敛"。
+
+**threshold_converge_info 结构**：
+
+```
+ThresholdConvergeInfo {
+    threshold_type: Enum       # ATK_DEF_SUM / ATK_SUM / DEF_SUM / LEVEL_SUM / COUNT_MULTIPLY
+    threshold_value: int       # 目标阈值（如10000）
+    stat_function: str         # 从消耗对象提取统计值的函数表达式（如"atk + def"）
+    stat_pool_source: Enum     # 消耗对象的来源（FIELD / HAND / GY / DECK / HAND_FIELD）
+    stat_pool_scope: str       # 消耗对象的可选范围约束（如"自己场上的怪兽"→OWN_FIELD_MONSTER）
+}
+```
+
+**threshold_type 枚举**：
+
+| 枚举值 | 说明 | 典型卡片 | 提取正则 |
+|--------|------|---------|---------|
+| ATK_DEF_SUM | ATK+DEF合计≥X | 万物创世龙(10000) | `攻击力合计和守备力合计.*?直到(\d+)以上` |
+| ATK_SUM | ATK合计≥X | "攻击力合计直到X以上"类卡 | `攻击力合计.*?直到(\d+)以上` |
+| DEF_SUM | DEF合计≥X | "守备力合计直到X以上"类卡 | `守备力合计.*?直到(\d+)以上` |
+| LEVEL_SUM | 等级合计≥X | 仪式魔法"直到合计等级X以上" | `直到合计(?:等级|星级)(\d+)以上` |
+| COUNT_MULTIPLY | 数量×系数≥X | "墓地的爬虫类族怪兽数量×500" | `(\S+?)数量×?(\d+)` |
+
+**N_expected 估算函数**：
+
+```
+# === P53-ARCH-6：阈值收敛的N_expected估算 ===
+def estimate_tributes_for_threshold(threshold_info, D):
+    """
+    估算达到阈值需要消耗多少只怪兽。
+    
+    核心思想：扫描D中可作为消耗对象的怪兽，计算其stat_function的分布，
+    然后按从大到小贪心凑阈值。
+    """
+    threshold = threshold_info.threshold_value
+    stat_func = threshold_info.stat_function  # 如 "atk + def"
+    
+    # 从D中收集可消耗对象的stat值
+    candidates = []
+    for card in D:
+        if matches_pool_scope(card, threshold_info.stat_pool_scope):
+            stat_val = evaluate_stat_function(card, stat_func)
+            if stat_val is not None:
+                candidates.append(stat_val)
+    
+    # 若无D信息→使用默认统计值
+    if not candidates:
+        if stat_func == "atk + def":
+            avg_stat = 3000  # 默认下级怪兽ATK+DEF≈3000
+        elif stat_func == "atk":
+            avg_stat = 1500
+        elif stat_func == "def":
+            avg_stat = 1200
+        elif stat_func == "level":
+            avg_stat = 4
+        else:
+            avg_stat = threshold / 4  # 保守：假设4只能凑满
+        return ceil(threshold / max(1, avg_stat))
+    
+    # 贪心：从大到小凑阈值
+    candidates.sort(reverse=True)
+    accumulated = 0
+    count = 0
+    for val in candidates:
+        accumulated += val
+        count += 1
+        if accumulated >= threshold:
+            break
+    
+    # 若所有候选都不够
+    if accumulated < threshold:
+        count = ceil(threshold / (accumulated / max(1, count)))
+    
+    return max(1, count)
+
+# 万物创世龙示例：threshold=10000, stat_func="atk+def"
+# D中怪兽ATK+DEF：假设[3500, 2800, 2400, 1800, 1600, 1400, ...]
+# 贪心：3500+2800+2400+1800=10500≥10000→N_expected=4
+# 若无D→默认avg_stat=3000→N_expected=ceil(10000/3000)=4
+```
+
+**converge_factor（收敛难度修正）**：
+
+```
+# 阈值越高，不仅需要更多怪兽，且每只怪兽的边际贡献越难以"刚好达标"
+converge_factor = 1.0 + 0.1 × floor(threshold / 2500)
+# threshold=5000 → converge_factor=1.2
+# threshold=10000 → converge_factor=1.4
+# threshold=15000 → converge_factor=1.6
+```
+
+**cost_effective 公式**：
+
+```
+# COST_TRIBUTE_THRESHOLD的effective cost计算
+N = estimate_tributes_for_threshold(threshold_info, D)
+base_cost = -2.0 × N × converge_factor
+
+# availability_factor：消耗对象在场上且满足scope约束的概率
+# 对"自己场上怪兽"：availability = 场上怪兽存在概率≈0.85（通常自己回合总有怪兽）
+# 对"ATK+DEF合计≥10000"：需场上怪兽满足高数值条件→额外折扣
+availability_factor = 0.85 × (min(1.0, N / max(1, D中平均场上怪兽数)))
+
+cost_effective = base_cost × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
+# condition_rarity_penalty 反映"需要特定数值条件"的额外难度
+# 默认 condition_rarity_penalty = 0.15 + 0.05 × floor(N/2)
+# N=4 → penalty=0.25
+```
+
+**万物创世龙成本计算**：
+```
+threshold=10000, N_expected=4, converge_factor=1.4
+base_cost = -2.0 × 4 × 1.4 = -11.2
+availability_factor = 0.85 × (4/5) = 0.68  # D中平均场上怪兽假设5只
+condition_rarity_penalty = 0.15 + 0.05×2 = 0.25
+cost_effective = -11.2 × 1.25 × 1.0 = -14.0（基准）
+乘以availability_factor: cost_actual = -14.0 × 0.68 = -9.52
+此值 -9.52 反映了"需要凑齐10000 ATK+DEF总和的场上怪兽"的巨大门槛——
+远重于通常的COST_TRIBUTE(-2.0×1=-2.0)甚至COST_TRIBUTE_VARIABLE(-4.0)
+```
+
+**与COST_TRIBUTE_VARIABLE的区别**：
+
+| 维度 | COST_TRIBUTE_VARIABLE（P45） | COST_TRIBUTE_THRESHOLD（P53） |
+|------|---------------------------|----------------------------|
+| 解放数量 | 由目标等级决定（确定性公式） | 由解放对象属性值累计决定（统计估算） |
+| N_expected | ceil(target_level / expected_level) | ceil(threshold / avg_stat) |
+| 不确定性 | 低（等级公式固定） | 高（取决于场上怪兽分布） |
+| 典型场景 | 仪式召唤素材凑星 | "直到满足条件X为止"型出场条件 |
+| 典型卡片 | 仪式怪兽、巳剑之勾玉 | 万物创世龙、究极封印神 艾克佐迪奥斯 |
+
+**在SUMMON_RULE中的应用**：
+
+当SUMMON_RULE的cost部分匹配COST_TRIBUTE_THRESHOLD模式时：
+1. cost被提取为CostAtom(type=COST_TRIBUTE_THRESHOLD, threshold_converge_info=...)
+2. ICP中：cost_effective参与cost_atom扣分（负贡献）
+3. EFF中：cost_actual参与raw_cost总和（分母增大，EFF降低）
+4. ISD中：N_expected和availability_factor用于计算summon_rule_cost_feasibility（见§4.1.1 P53-ARCH-9）
+
 ### 3.4.6 "成本即价值"型卡片正交建模（Cost-as-Effect Paradigm·P52新增·ARCH-4）
 
 > **设计目的**：板块轰击者代表了框架设计哲学中的根本冲突——原子化分解的"加法假设"（价值=Σeffect产出 - Σcost扣分）在遇到"cost=主要战略产出渠道"的卡片时失效。此类卡的effect产出几乎无价值（LP_DAMAGE 500≈0.18），真正价值通过cost动作触发D中其他卡的连锁反应实现。需要引入正交标记而非重写整个原子分解体系。
@@ -6576,6 +6848,70 @@ def tribute_accessibility_dual_channel(C, D, ritual_spell):
 
 **Spirit 怪兽 ISD 修正（P43新增·GAP-2修复）**：
 若 C.is_spirit == True 或 C.inferred_spirit == True → ISD = ISD × 0.80（Spirit怪兽循环出场成本折扣）。Spirit怪兽的实际可出性比同级普通怪兽更低，因为：(1) Spirit怪兽在结束阶段必然回手，每次出场仅持续1回合；(2) 下回合需重新消耗通召权才能再次出场——3回合内占用3次通召权；(3) 若通召权被其他怪兽占用，Spirit怪兽只能留手等待下一回合；(4) 对手可在Spirit怪兽回手前将其破坏/除外，使其连1回合的价值都无法兑现（虽然这不影响"能不能出场"，但影响"出场后能否有效"——ISD衡量的是出场难度与有效出场预期的复合）。此修正比FLIP（×0.75）略宽松，因为：(a) Spirit怪兽可表侧攻击表示出场立即利用效果，无需等待（不像FLIP需盖放1回合）；(b) 回手后Spirit在手卡中是安全的（不消耗资源，不像FLIP盖放后被破坏是永久损失）；(c) Spirit的"循环使用"在长远来看是一种资源复用能力（每回合可重新出场利用效果），而FLIP一旦翻开就失去反转能力（除非被重新盖放）。但Spirit的通召权持续消耗使"长期可出性"仍低于普通怪兽。此修正对is_spirit=True或inferred_spirit=True的所有怪兽自动应用（含仪式灵魂怪兽如"灵魂鸟神-彦孔雀"——仪式怪兽ISD中此折扣应用在仪式ISD路径上）。若C另有IGNITION_FROM_HAND或SS_SELF等可绕过通召的出场方式 → 仅对通常召唤路径的ISD应用修正（自身特召路径的ISD不受影响），最终ISD = max(tribute_isd × 0.80, ss_self_isd)。注：此折扣与FLIP折扣互斥——同时满足FLIP和Spirit的卡极为罕见（目前无此类卡），若存在则取更严厉的折扣（min(0.75, 0.80)=0.75）
+
+**P53-ARCH-9·SUMMON_RULE自身规则特召的ISD路径（主卡组特殊召唤怪兽·无分类特殊召唤）**：
+
+对于满足以下条件的怪兽，使用独立的SUMMON_RULE_SELF ISD公式：
+- `cannot_be_normal_summoned == True`（"这张卡不能通常召唤"）
+- `monster_type` 非额外卡组类型（非FUSION/SYNCHRO/XYZ/LINK）
+- 效果文本含SUMMON_RULE（"才能特殊召唤"）
+
+此类怪兽的出场方式是OCG规则书中的"无分类特殊召唤"（分類のない特殊召喚）——既不是融合/同调/超量/链接/仪式召唤，也不是通常召唤，而是通过自身规则文本定义的特殊召唤手续。代表卡片：万物创世龙、究极封印神 艾克佐迪奥斯、毒蛇神 维诺米纳迦等。
+
+```
+ISD_summon_rule_self = clamp(
+    3.0  # 基础分：特殊召唤怪兽的共同基准（不能通召）
+    + summon_rule_cost_feasibility × 4.0  # 出场条件的可达性
+    + tribute_accessibility × 3.0         # 解放素材可达性（若cost为解放型）
+    , 1.0, 10.0
+)
+```
+
+**summon_rule_cost_feasibility**：
+- 从SUMMON_RULE的cost部分提取资源条件类型：
+  - 若cost为COST_TRIBUTE_THRESHOLD（阈值型解放）→ feasibility基于N_expected估算：
+    - N_expected ≤ 2 → feasibility=0.90（2只解放容易达成）
+    - N_expected ≤ 4 → feasibility=0.55（4只解放难度中高）
+    - N_expected > 4 → feasibility=0.25（5只以上极难）
+    - 万物创世龙：N_expected=4→feasibility=0.55
+  - 若cost为COST_BANISH_FROM_DECK_NAMED等→ feasibility基于D中目标卡密度（见P50-FIX-10）
+  - 若cost为文本型（无具体数值）→ feasibility=0.50（默认，保守估计）
+- tribute_accessibility 复用仪式ISD的素材可达性公式，但针对SUMMON_RULE场景：
+  - 扫描D中怪兽的ATK+DEF分布以估算N_expected
+  - 若D中有高ATK/DEF怪兽（≥2500）→N_expected可能降低→tribute_accessibility提高
+
+**万物创世龙ISD示例**：
+- summon_rule_cost_feasibility = 0.55（需约4只怪兽解放以达到ATK+DEF≥10000）
+- tribute_accessibility = min(1.0, D中可解放怪兽数/10) × avg_stat_feasibility ≈ 0.6
+- ISD = 3.0 + 0.55×4.0 + 0.6×3.0 = 3.0 + 2.2 + 1.8 = 7.0
+- 此ISD=7.0反映"出场极其困难但仍理论可行"的定位（对比：通常召唤Lv4怪兽ISD≈9.0~10.0，仪式怪兽ISD≈8.0~9.5）
+
+**与仪式怪兽ISD的区分**：
+- 仪式怪兽：依赖特定仪式魔法卡（外部卡）→ ritual_spell_accessibility主导ISD
+- SUMMON_RULE_SELF：依赖自身规则文本定义的cost条件→ summon_rule_cost_feasibility主导ISD
+- 两者都"不能通常召唤"，但出场路径不同→ISD模型需各自独立公式
+
+**P53-FIX-4·summon_rule_cost_ease（SUMMON_RULE成本的支援修正）**：
+
+对于SUMMON_RULE涉及场上怪兽解放的场景，D中提供祭品支援的卡同样可以降低实际出场难度：
+
+```
+# === P53-FIX-4：SUMMON_RULE的tribute_ease修正 ===
+summon_rule_cost_ease = min(1.0,
+    0.15  # 基础值（比通常召唤tribute_ease的0.20更低，
+          #   因SUMMON_RULE的解放通常无"代替祭品"类支援卡的通用设计）
+    + 0.25 × (D中增加通召权的卡数 / 40)
+    + 0.45 × (D中"可以作为N只解放"的卡数 / 40)
+    + 0.55 × (D中能产生衍生物的卡的平均每回合衍生物产量 / 2)
+    + 0.20 × (D中ATK≥2500怪兽数 / max(5, D中怪兽总数))
+)
+# effective_feasibility = summon_rule_cost_feasibility × (1 + summon_rule_cost_ease × 0.3)
+```
+
+**与通常召唤tribute_ease的正交性**：
+- 通常召唤tribute_ease：降低上级召唤的祭品负担
+- SUMMON_RULE cost_ease：降低SUMMON_RULE出场条件的解放负担
+- 两者共享部分支援卡池，但SUMMON_RULE的基础值更低（0.15 vs 0.20），因为其解放设计上比上级召唤更严格
 
 **P36新增·GAP修复：出场即自毁型怪兽 ISD 折扣**：
 若 C 有 ON_SUMMON / ON_NORMAL_SUMMON 触发效果且效果原子含 DESTROY+OWN（即通常召唤成功时自身破坏），则 C 出场后立即离场，其在场的"可用性"为 0。ISD 计算的"卡出场后留在场上产生价值"的前提已不成立——此卡真正的"有效出场"需要通过效果②（在墓地触发的回收效果）来兑现。对满足此条件的怪兽：
@@ -11514,6 +11850,7 @@ def score_card(C, deck_D, opponent_deck_O=None):
 中文: 链接召唤的这张卡  → summon_origin_requirement = LINK_SUMMONED
 中文: 从额外卡组特殊召唤的这张卡 → summon_origin_requirement = SPECIAL_SUMMONED_FROM_EXTRA
 中文: 通常召唤的这张卡    → summon_origin_requirement = NORMAL_SUMMONED
+中文: 这个方法特殊召唤的这张卡 → summon_origin_requirement = SPECIAL_SUMMONED_BY_OWN_RULE  # P53-ARCH-9新增
 
 # === 召唤素材条件（summon_material_condition）===
 中文: 只使用仪式怪兽作仪式召唤的这张卡 → SummonMaterialCondition(material_filter_type=ALL_RITUAL_MONSTERS)
