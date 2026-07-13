@@ -521,7 +521,7 @@ Effect {
    - 默认 spell_speed=1（怪兽诱发效果），若文本含Quick Effect关键词 → spell_speed=2
    - ON_RITUAL_SUMMON: 默认 spell_speed=1（仪式召唤始终在己方回合）
    - ON_PENDULUM_SUMMON: 默认 spell_speed=1（灵摆召唤仅在己方主要阶段）
-   - **"对方"关键词检测规则**（P16修复）：若触发条件文本中含有"对方"（如"对方特殊召唤之际"、"对方怪兽召唤时"等），且该事件天然发生在对方回合（如召唤、攻击宣言、效果发动等对方主动操作），则**直接推演 spell_speed≥2**。判定方式：(1) 提取 condition_text 中是否含"对方"；(2) 判断该触发事件是否由对方主动行为引发；(3) 若是 → spell_speed = 2（或3，若文本含"才能发动"且卡为反击陷阱）
+   - **"对方"关键词检测规则**（P16修复·P48增强·EMP-3）**：若触发条件文本中含有"对方"（如"对方特殊召唤之际"、"对方怪兽召唤时"等），且该事件天然发生在对方回合（如召唤、攻击宣言、效果发动等对方主动操作），则**直接推演 spell_speed≥2**。判定方式：(1) 提取 condition_text 中是否含"对方"；(2) 判断该触发事件是否由对方主动行为引发；(3) 若是 → spell_speed = 2（或3，若文本含"才能发动"且卡为反击陷阱）。**P48增强（EMP-3）**：正则从 `对方(?:特殊召唤|召唤|把怪兽|把卡|发动|进行)` 放宽为 `对方.{0,15}(?:特殊召唤|召唤|把怪兽|把卡|发动|进行)`——允许"对方"与动作词之间最多15个字符的中间修饰文本，覆盖"对方场上的怪兽的效果发动时"等语序（"场上"位于"对方"和"发动"之间）。影响~50+张使用复杂状语修饰的Quick Effect卡片 |
 
 | 枚举值 | 中文文本模式 | 说明 |
 |--------|-------------|------|
@@ -1040,7 +1040,9 @@ SummonMaterialCondition {
 | OPPONENT_SS_EXACTLY_ONE | "对方只把怪兽1只" / "只把怪兽1只特殊召唤" | 对手恰好特召1只怪兽时才能触发。当对方用灵摆召唤（一次特召多只）或连串SS时无法响应，极大收窄触发面。timing_window_multiplier 额外 ×0.75（约25%的特殊召唤是复数召唤） |
 | SUMMON_TYPE_FILTER | "同调召唤成功时" / "融合召唤成功时" / "超量召唤成功时" / "链接召唤成功时" / "仪式召唤成功时" | **召唤方式过滤约束**（P17修复·P32扩展）：基础的 ON_SPECIAL_SUMMON 或 ON_USED_AS_MATERIAL 触发被进一步限制为仅特定召唤方式才能触发。此约束将触发窗口从"任意特殊召唤/任意素材消耗"收窄到"仅指定召唤方式的特殊召唤/素材消耗"，显著降低触发概率。value 取值: SYNCHRO / FUSION / XYZ / LINK / RITUAL / PENDULUM。timing_window_multiplier 额外 × 触发概率比率（见对应 ON_* 枚举的触发概率说明）。**P32扩展**：此约束同样适用于 ON_USED_AS_MATERIAL——当文本为「作为融合召唤的素材送去墓地的场合」时，(1) trigger_condition=ON_USED_AS_MATERIAL（timing_window=0.45）；(2) TriggerConstraint SUMMON_TYPE_FILTER(FUSION) → timing_window额外×0.38（融合比率折扣）；(3) 复合timing_window=0.45×0.38=0.171，再×可主动触发修正1.5→0.257（上限1.0）。若卡片的 trigger_condition 可直接匹配更精确的枚举（如 ON_FUSION_SUMMON），则不需要此约束；此约束用于回退情况 |
 | SELF_LP_LOWER | "自己基本分比对方少的场合" | 需LP条件满足才触发 |
-| FIELD_CONDITION | "自己场上有[X]只以上[Y]族怪兽的场合" | 场上条件约束 |
+| FIELD_CONDITION | "自己场上有[X]只以上[Y]族怪兽的场合" | 场上条件约束。**P48增强（EMP-4/GAP-7）**：正则接受逗号/句号/分号结尾（不强制要求"的场合"或"时"），覆盖"自己场上有...存在，"等自然语序结尾。同时新增子类型 `FIELD_CONDITION_CARDTYPE_COUNT`——当场上条件同时包含卡片类型+数量约束时（如"融合怪兽2只以上"），使用更严厉的折扣×0.55（比通用FIELD_CONDITION×0.85更窄）。提取正则：`(?:自己|对方)场上有.{0,20}(?:存在的场合|时|存在[，,。；;]|存在$)` → 检测到类型+数量模式后→constraint_type=FIELD_CONDITION_CARDTYPE_COUNT，scope=MONSTER_CARD_TYPE_SINGLE(对应类型)，min_value=数量 |
+**P48新增·PASSIVE zone限定提取（INFRA-2）**：PASSIVE效果若限定为"在怪兽区域存在"（而非泛指"场上"），则触发约束标记为SELF_IN_MONSTER_ZONE——当卡被移动到魔陷区/灵摆区时PASSIVE失效。提取正则：`在怪兽(?:卡)?区域存在`→在`_parse_single_effect`中设置TriggerConstraint(constraint_type="SELF_IN_MONSTER_ZONE") |
+**P48新增·ON_OTHER_CARD_ACTIVATE sub_type推断（INFRA-4）**：当trigger_condition=ON_OTHER_CARD_ACTIVATE时，从文本自动推断响应对象子类型——"怪兽的效果"→OPPONENT_MONSTER_EFFECT_ACTIVATION，"魔法卡"→OPPONENT_SPELL_ACTIVATION，"陷阱卡"→OPPONENT_TRAP_ACTIVATION。子类型存储在TriggerConstraint中（若已有FIELD_CONDITION等约束则作为复合约束的scope）。此信息用于：(1)窄化timing_window折扣（MONSTER_EFFECT×0.85, SPELL×0.75, TRAP×0.65）；(2) TI/TO匹配中精确过滤事件类型 |
 | FIELD_HAS_SPECIFIC_CARD | "场上有表侧表示的「XX」存在的场合"（P29新增·缺口6修复） | **场上存在特定卡名约束**：该效果的发动/适用以场上存在一张特定卡名的卡为前提。比通用 FIELD_CONDITION（数量+种族/属性筛选）更窄——制约条件限定为仅1张指定卡名。specificity 极高（卡池中仅1张），timing_window_multiplier 额外 ×0.60（比 FIELD_CONDITION 的 ×0.85 更严厉的折扣）。此约束与 FIELD_CONDITION 的区别：(1) FIELD_CONDITION 是数量+类型过滤（"有X只Y族怪兽"），范围宽泛 → ×0.85；(2) FIELD_HAS_SPECIFIC_CARD 是存在性检查（"有「打火石」存在"），仅1张指定卡名 → ×0.60；(3) 若场上需要同时满足两个条件（例如"有「A」存在 且 有2只以上X族怪兽"），则生成两个 TriggerConstraint（FIELD_HAS_SPECIFIC_CARD + FIELD_CONDITION），复合折扣取两者乘积 → ×0.60×0.85=×0.51。提取正则：`场上.{0,5}有表侧表示的「([^」]+)」存在的场合` / `(自己|对方)场上有「([^」]+)」存在的场合`。提取后：(1) constraint_type=FIELD_HAS_SPECIFIC_CARD；(2) scope=ScopeCondition(EXACT_NAME, 提取的卡名)；(3) relation=AND（默认）。此约束在 TI 匹配（§5.2）中也作为 AND 条件检查——需要 D 中有手段将该特定卡名放置在场上方可满足 |
 | **GY_HAS_ARCHETYPE_CARDTYPE** | "自己墓地有「字段」仪式魔法卡存在的场合" / "自己墓地有「字段」[卡片类型]卡存在的场合"（P44新增·GAP-1修复） | **P44新增·墓地特定字段+卡片类型的条件约束**：该效果的发动前提是墓地中存在特定字段且特定卡片类型的卡。此约束是FIELD_CONDITION（场上条件）和SELF_IN_GY（自身位置）之外的第三种条件位置约束——不是"自身"在墓地，而是"另一张特定卡"在墓地。timing_window_multiplier 额外 ×0.65～0.75（字段+类型的双层过滤）。scope部分支持：(1) ARCHETYPE——字段约束（「巳剑」→ARCHETYPE:"巳剑"）；(2) CARD_TYPE或CARD_TYPE子类型——卡片类型约束（"仪式魔法卡"→子类型RITUAL_SPELL）。两项为AND复合——两者必须同时满足。复合折扣 = ARCHETYPE quality(×0.65) × CARD_TYPE 因子(×0.85) × AND_compact_penalty(0.95) ≈ 0.525。但实际中字段内相关卡的数量占比通常高于跨字段随机概率（字段卡组中字段卡密度高），故取保守值 ×0.70（介于纯字段折扣和全卡池概率之间）。提取正则：`自己墓地有「([^」]+)」([^卡的]+)(?:存在)?的场合` / `自己墓地有「([^」]+)」(.{0,15})卡存在的场合`。提取步骤：(a) 从condition_text中检测"自己墓地有"；(b) 提取「」中的字段名→ScopeCondition(ARCHETYPE,字段)；(c) 提取后续的卡片类型描述→ScopeCondition(CARD_TYPE或子类型,对应枚举)；(d) 设置constraint_type=GY_HAS_ARCHETYPE_CARDTYPE；(e) relation=AND。此约束在TI匹配（§5.2）中也作为AND条件检查——需要D中存在至少1张同时满足字段和卡片类型的卡，且该卡已被发动/送墓。若D中无满足条件的卡→timing_window=0（该效果在此卡组中永远无法发动）。示例（八云断巳剑）：条件"自己墓地有「巳剑」仪式魔法卡存在的场合"→ GY_HAS_ARCHETYPE_CARDTYPE(ARCHETYPE="巳剑", CARD_TYPE_SUB=RITUAL_SPELL)→timing_window ×0.70。详解见§4.3 COND扣分表中的对应条目 |
 | NOT_SELF_ACTIVATED | "自己不是因自身效果特殊召唤的场合" | 排除自身触发 |
@@ -1204,6 +1206,8 @@ patterns = {
 ```
 
 ### 2.6 效果文本分段
+
+**P48新增·前导剥离规则精化（EMP-2/INFRA-1修复）**：`_strip_preamble`仅剥离**卡片级别**的规则声明与召唤条件，不处理编号效果内部文本。关键修正：(1) 移除对`1回合1次...发动`模式的剥离——此模式常出现在编号效果内部（如"②：1回合1次，自己主要阶段才能发动"），剥离会导致IGNITION触发词丢失，频率限制由`_frequency()`独立处理。影响~500+卡。(2) 新增融合素材行剥离正则——4种模式覆盖「指定卡名」＋怪兽×N、种族/属性怪兽×N、怪兽×N只等格式，剥离后素材行不参与效果段落解析。(3) 新增`●.{0,10}(?:再度召唤|二重召唤)`二重怪兽前导和`自己...不能(?:灵摆|特殊)召唤`灵摆自肃前导剥离。详见代码中`_strip_preamble`函数注释 |
 
 将 effect_text 按以下规则拆分为多个 Effect：
 
@@ -5749,6 +5753,10 @@ MaterialRequirement {
     - composite_specificity = at_least_one_spec × 0.5 + free_slot_spec × 0.5（至少要1只满足约束 + 其余任意，取加权平均）
     - 例如「科技属」调整(0.3) + 效果怪兽(0.75) → AND复合 ≈ 0.3 × 0.85¹ = 0.255，混合 specificity = 0.255 × 0.5 + 1.0 × 0.5 = 0.628
     - 提取正则：`包含「([^」]+)」调整的效果怪兽` / `包含.{0,10}调整.{0,10}效果怪兽`
+
+**P48新增·融合ISD素材约束细化与融合魔法可达性（GAP-11/GAP-12修复）**：融合怪兽的ISD不仅取决于素材specificity，还需考虑：(1) 精确卡名素材惩罚——每张指定卡名素材ISD-1.0（从effect_text前段素材行提取「」括号数）；(2) 字段约束素材惩罚——每张字段约束素材ISD-0.5；(3) 素材总数惩罚——素材≥3时每多1张-0.8。同时检测D中是否有融合手段：(a) 有FUSION_SUMMON原子的效果卡→+0.3/张；(b) 有含"融合"关键词的卡→+0.5。融合魔法可达性bonus上限1.5。详见代码acc.py中`_calculate_isd`的FUSION分支 |
+
+**P48新增·额外卡组出场成本计入EFF（GAP-18/INFRA-6修复）**：额外卡组怪兽（融合/同调/超量/链接）的EFF分母中计入隐性成本：(1) 素材消耗基础成本2.5（至少2张素材≈2.5手卡资源）；(2) 卡位机会成本0.3（1/15额外卡组位占用）。合计额外成本+2.8计入EFF分母，降低额外卡组怪兽的"性价比"评分——反映"需要投入主卡组资源+额外卡组卡位"的隐性门槛 |
 - 素材要求"攻击力2500以上"（ATK范围约束）→ 0.80（比等级范围略窄，高ATK怪兽数量少于低ATK）
 - 素材要求"攻击力X以下"（ATK范围约束）→ 0.90（低ATK怪兽更多，范围更宽）
 - 素材要求"守备力X以上/以下" → 类比 ATK 范围，0.85~0.90
@@ -7161,6 +7169,8 @@ for each X in D (X ≠ C):
                 if 被回收的调整等级 + D中某非调整等级 == Synchro.level:
                     TO_score += min(Synchro.ICP_atom_sum, 5.0) × 0.05  # 5% 折扣率
 ```
+
+**P48新增·Protection-TO协同路径（GAP-15修复）**：C通过PASSIVE效果为scope内的其他卡提供保护时，产生非事件链的"生存增强"型TO协同——C的保护使队友更难被去除，间接提升队友的ICP和VUL。TO加分规则：(1) 检测C是否有PASSIVE效果且protection_target∈{SCOPE_OTHERS, SCOPE_ALL}；(2) 对D中每个被保护覆盖的队友：免疫类保护(IMMUNE)→+0.35/队友，代破类(DESTROY_SUBSTITUTE)→+0.25/队友；(3) 同字段额外溢价：+0.15/同字段受益队友；(4) 受益队友计数上限2.0，字段溢价上限0.6。此路径独立于传统的事件链TO（传统TO基于"C的原子产出→触发X的监听事件"），保护性TO基于"C的存在→降低X的VUL→X活得更久→产生更多ICP"的间接因果链 |
 
 ### 5.4 负协同（Negative Synergy, NS）
 
