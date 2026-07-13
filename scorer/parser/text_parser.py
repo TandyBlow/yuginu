@@ -1505,6 +1505,26 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
             eff.no_sequential_discount = True  # 发动时状态条件附加→"再"不触发时序依赖折扣
 
+        # P22: "再"后接"可以"→后段原子选发（is_mandatory=False）
+
+        post_text = text.split('再', 1)[1] if '再' in text else ''
+
+        if '可以' in post_text:
+
+            from parser.atom_extractor import extract_atoms
+
+            pre_text = text.split('再')[0]
+
+            pre_atoms = extract_atoms(pre_text, card)
+
+            post_atoms = extract_atoms(post_text, card)
+
+            for a in post_atoms:
+
+                a.is_mandatory = False
+
+            eff.atoms = pre_atoms + post_atoms
+
 
 
     # P53-FIX-2: PASSIVE隐式出场条件——"这个方法特殊召唤的这张卡的XX变成N"
@@ -1541,6 +1561,14 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
         from model.card import ConditionalEffectAmplification
 
+        from parser.atom_extractor import extract_atoms
+
+        # 从"再Y"部分提取增强原子
+
+        zaipart = m.group(2).strip()
+
+        amplified_atoms = extract_atoms(zaipart, card)
+
         if eff.conditional_amplification is None:
 
             eff.conditional_amplification = ConditionalEffectAmplification(
@@ -1551,7 +1579,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
                 amplification_condition_type="MATERIAL_CONDITION",
 
-                amplified_atoms=[],
+                amplified_atoms=amplified_atoms,
 
                 P_amplification_condition_met=0.30,
 
@@ -1559,21 +1587,55 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
 
 
-    # §2.6 规则10: "那之后，可以"——后段可选，value×0.5
+    # §2.6 规则5a/规则10: "那之后，可以"——后段可选（必发/选发混合语义）
+    # 拆分前段（必发）和后段（选发）原子，各自赋予对应的is_mandatory
 
     m = re.search(r'那之后[,，]可以(.+)', text)
 
     if m:
 
-        # 标记后段原子为可选
+        post_text = m.group(1).strip()
+        pre_text = text[:m.start()].strip()
+        from parser.atom_extractor import extract_atoms
+        pre_atoms = extract_atoms(pre_text, card)
+        post_atoms = extract_atoms(post_text, card)
 
-        for a in eff.atoms:
+        for a in post_atoms:
+            a.is_mandatory = False
+            # §2.6 规则5c: 时序依赖——"那之后"后段原子 ×0.85
+            a.sequential_dependency_discount = 0.85
 
-            if hasattr(a, 'is_mandatory'):
+        eff.atoms = pre_atoms + post_atoms
 
-                a.is_mandatory = False
 
-                a.base_value *= 0.5  # 可选性折扣
+
+    # §2.6 规则5c-2: 隐式时序依赖检测（P21修复）
+
+    # 检测模式：atom[i].type ∈ REMOVAL 且 atom[i+1].type ∈ {LP_DAMAGE, LP_DAMAGE_EQUAL_TO_ATK}
+
+    # 且后段文本含指代（"那只怪兽"/"那些卡"/"那张卡"）
+
+    _REMOVAL_TYPES = {"DESTROY", "BANISH", "BOUNCE", "SEND_TO_GY", "SPIN", "TRIBUTE", "DESTROY_MASS", "BOUNCE_MASS", "BANISH_FACEDOWN", "SPIN_TO_BOTTOM"}
+
+    _LP_TYPES = {"LP_DAMAGE", "LP_DAMAGE_EQUAL_TO_ATK"}
+
+    _PRONOUN_RE = re.compile(r'(?:那只怪兽|那些卡|那张卡|那只|那些|那张)')
+
+    if '那之后' not in text:
+
+        # 仅当无显式"那之后"标记时，才应用隐式时序依赖检测
+
+        # 显式"那之后"匹配优先（5a/5b/5c），避免双重折扣
+
+        for i in range(len(eff.atoms) - 1):
+
+            if eff.atoms[i].type in _REMOVAL_TYPES and eff.atoms[i+1].type in _LP_TYPES:
+
+                if eff.atoms[i+1].sequential_dependency_discount == 1.0:
+
+                    if _PRONOUN_RE.search(text):
+
+                        eff.atoms[i+1].sequential_dependency_discount = 0.85
 
 
 

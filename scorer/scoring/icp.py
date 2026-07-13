@@ -364,10 +364,10 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
         # §3.4: symmetry_multiplier——双方对称效果→×0.80
         if re.search(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)', effect.condition_text + effect.effect_text):
             atom_value *= 0.80
-        # §3.4: sequential_dependency_discount——"那之后"后段原子→×0.85
-        # P22: 素材条件附加/发动时状态条件附加的"再"不触发时序依赖折扣
-        if '那之后' in effect.effect_text and not effect.no_sequential_discount:
-            atom_value *= 0.85
+        # §3.4: sequential_dependency_discount——原子级时序依赖折扣
+        # 由 parser 在"那之后"/隐式时序依赖检测时设置，默认 1.0（无折扣）
+        # 取值："那之后"后段原子=0.85，隐式REMOVAL→LP_DAMAGE=0.85，默认=1.0
+        atom_value *= atom.sequential_dependency_discount
         # P44-GAP-3: 对方自选去除折扣
         if atom.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
             atom_value *= self_select_discount

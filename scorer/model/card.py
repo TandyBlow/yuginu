@@ -666,6 +666,8 @@ class AtomEffect:
     source_locations_and: bool = False  # source_locations间是AND关系
     # P45-GAP-BULLET: is_targeting在bullet子项上的附着粒度——继承Effect级targets_how
     targets_how: TargetType = TargetType.NOT_APPLICABLE
+    # P21/P28: 时序依赖折扣（"那之后"后段原子 ×0.85 / 隐式时序依赖 ×0.85）
+    sequential_dependency_discount: float = 1.0
 
 
 @dataclass
