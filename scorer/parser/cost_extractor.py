@@ -428,3 +428,5 @@ def _populate_availability_layers(costs: list[CostAtom], text: str):
         else:
             c.deckbuilding_availability = 0.67
             c.gameplay_availability = c.availability_factor
+        # P56-FIX-1: availability_factor = deckbuilding_availability × gameplay_availability
+        c.availability_factor = c.deckbuilding_availability * c.gameplay_availability
