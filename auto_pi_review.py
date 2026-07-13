@@ -66,12 +66,19 @@ def check_git_clean() -> bool:
 
 
 def git_has_changes() -> bool:
-    """Check if there are any unstaged or staged changes."""
+    """Check if there are code changes (excluding log/state files)."""
     result = subprocess.run(
         ["git", "status", "--porcelain"], capture_output=True, text=True,
         encoding="utf-8", errors="replace", cwd=os.getcwd()
     )
-    return bool(result.stdout.strip())
+    # Filter out auto-generated files (log, state, sync_report)
+    changed = [
+        line for line in result.stdout.strip().split("\n")
+        if line.strip() and not any(
+            skip in line for skip in ["auto_review.log", "auto_review_state.json", "sync_report.json"]
+        )
+    ]
+    return bool(changed)
 
 
 def commit_changes(x: int, iteration: int):
@@ -278,8 +285,18 @@ def main():
 
     consecutive_no_issues = 0
     max_consecutive = 3
+    same_chunk_iterations = 0  # Track iterations on same chunk
+    max_same_chunk = 8          # Max iterations before forced advance
+    last_x = x
 
     while x <= MAX_X:
+        # Detect same-chunk looping
+        if x == last_x:
+            same_chunk_iterations += 1
+        else:
+            same_chunk_iterations = 1
+            last_x = x
+
         log(f"\n{'-' * 40}")
         log(f"[REVIEW] Lines {x}-{x + STEP} ({x}/{MAX_X}, {x / MAX_X * 100:.1f}%)")
 
@@ -311,11 +328,24 @@ def main():
         log(f"  Instance done (agent_ended={result['agent_ended']})")
 
         if result["issues_found"]:
-            log("  [FIX] Issues found and fixed! Re-reviewing same chunk...")
-            if git_has_changes():
+            has_code_changes = git_has_changes()
+            log(f"  [FIX] Issues found! (iteration {same_chunk_iterations}/{max_same_chunk}, code_changes={has_code_changes})")
+            
+            if has_code_changes:
                 commit_changes(x, state["total_iterations"])
                 state["total_fixes"] += 1
-            state["current_x"] = x
+            
+            # Forced advance: no actual code changes OR stuck too long
+            if not has_code_changes or same_chunk_iterations >= max_same_chunk:
+                if not has_code_changes:
+                    log("  [WARN] No code changes detected. Likely false positive, advancing...")
+                else:
+                    log(f"  [FORCE] Max iterations ({max_same_chunk}) reached. Advancing...")
+                x += STEP
+                state["current_x"] = x
+                same_chunk_iterations = 0
+            else:
+                state["current_x"] = x
             save_state(state)
             consecutive_no_issues = 0
             time.sleep(5)
