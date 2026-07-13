@@ -89,6 +89,28 @@
 >
 > 新增导航锚点：§3.1.1 LINK_STATE scope type（P55-ARCH-1）、§2.3 ConditionalEffectAmplification（P55-ARCH-2）、§2.6 Rule 11 conditional_amplification_extraction（P55-ARCH-4）、§3.4.1.1 ConditionalEffectAmplification ICP（P55-ARCH-2）、§3.4.7 CoLinkModel unified P(linked)（P55-ARCH-3）、§6.3 co_link_disruption_threat（P55-FIX-1）、§2.6 anaphoric_consumption_semantics（P55-FIX-2）、§3.2.1 K opponent_ATK_estimation（P55-FIX-3）、§3.1 LINK_STATE condition probability dual-path（P55-FIX-4）、§3.1 SPATIAL OCG rulebook clarification（P55-FIX-10）
 >
+> **最新更新 (P56)**：以「后援魔投手 马格努姆」全维度覆盖分析驱动的全面架构修复——
+> 
+> **🔴 架构级修复 (4项)**：
+> ①**SUMMON_ORIGIN素材约束条件类型正式建立**（§3.1·§4.1.2·P56-ARCH-1·~300+卡）——§3.1的ScopeCondition类型体系中正式新增SUMMON_ORIGIN类型（enum: SUMMON_ORIGIN），独立于静态的CARD_TYPE体系。"从额外卡组特殊召唤的怪兽"描述的是怪兽的召唤起源（summon origin）——一个历史/过程属性，而非静态卡片类型——同一张融合怪兽既可"从额外卡组融合召唤"（满足条件），也可"从墓地苏生"（不满足）。ScopeCondition新增type=SUMMON_ORIGIN，value∈{FROM_EXTRA_DECK, FROM_HAND, FROM_GY, FROM_BANISH, FROM_MAIN_DECK, RITUAL_SUMMONED}。(a) 当SUMMON_ORIGIN作为素材scope条件时：quality_multiplier取决于该起源的怪兽在场上出现的占比——FROM_EXTRA_DECK≈0.65（大多数额外卡组怪兽确实是正规出场的），FROM_GY≈0.25（苏生怪兽较罕见），FROM_HAND≈0.80；(b) 当SUMMON_ORIGIN作为效果生效前提时（如"这个方法特殊召唤的这张卡"→P53-ARCH-9已有部分覆盖），通过condition_satisfaction_probability判定；(c) 与CARD_TYPE的关系——SUMMON_ORIGIN和CARD_TYPE是正交条件（AND关系），"从额外卡组特殊召唤的怪兽" = SUMMON_ORIGIN:FROM_EXTRA_DECK AND CARD_TYPE:MONSTER，而非CARD_TYPE∈{FUSION,SYNCHRO,XYZ,LINK}（后者即使在苏生后仍是额外卡组类型的怪兽但不再是"从额外卡组特殊召唤"的）。此修复解决G1/I1——素材scope体系缺失的SUMMON_ORIGIN维度。影响范围：所有包含召唤起源约束的融合/仪式/链接素材行（如马格努姆"从额外卡组特殊召唤的怪兽＋手卡的怪兽"、部分链接怪兽的"从额外卡组特殊召唤的怪兽2只"等）
+> ②**触发效果主语分类器（Trigger Subject Classifier）**建立（§2.3.1·§2.4·§6.1·P56-ARCH-2·~500+卡）——框架原有的spell_speed推演和响应型去除检测几乎全部围绕"对方"关键词展开，遗漏了OCG中关键的第三类文本模式："其他卡"（other card）作为中性主语。"其他卡的效果发动时才能发动"在OCG中与"对方把卡的效果发动时"+"自己把卡的效果发动时"的OR是等价的——事件天然可在双方回合发生，效果实质上是Quick Effect（spell_speed=2）。新增TriggerSubjectClassifier：(a) 在触发条件文本中检测主语类型——OPPONENT（"对方"）、SELF_OR_OPPONENT（"自己·对方"或"双方"）、OTHER（"其他卡"、"另外的"）、SELF_ONLY（"自己"或无标记者）；(b) OTHER主语自动推演spell_speed=2（因为"其他卡"包含对方但不限于对方，触发事件在双方回合均可发生）；(c) 响应型去除溢价（§6.1 is_responsive_removal）的正则从仅检测"对方"扩展为同时检测"其他卡"——`(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏`。DB维度中的主动干扰子维度同样扩展主语检测。此修复解决G2/I2——"其他卡"措辞在框架中的系统性盲区，影响~100+张使用"其他卡"作为触发主语的卡片。同时澄清：OTHER主语的timing_window比OPPONENT更宽（双方操作均可触发→+0.15溢价），因为包括自己连锁自己的效果这种对方回合无法触发的路径
+> ③**指名卡依赖度评估模型（Named-Card Dependency Model）**建立（§3.2.2·§9.5·§3.4.6·P56-ARCH-3·~200+卡）——效果文本中用「卡名」精确指代了一张或多张其他卡片（如马格努姆依赖"融合"魔法卡），这类"指名卡依赖型引擎"（Named-Card-Dependent Engine）的建模之前分散于cost availability、deckbuilding constraint、scope quality三个维度且缺乏统一出口。新增集中评估函数named_card_dependency_score(C, D)：(a) 扫描C的全部效果文本，提取所有EXACT_NAME scope（含cost scope和effect scope）；(b) 对每个指名卡名，计算dependency_index = (cost路径的availability_factor + effect路径的quality_multiplier加权) / 2；(c) 计算D中该指名卡的存在概率——P(in_D) = min(1.0, count_in_D / 3)；P(in_required_location | in_D) = 基于位置的条件概率（如墓地≈0.4~0.7，场上≈0.6~0.9，手卡≈0.3~0.5）；(d) 输出条件ICP衰减曲线——给定P(in_required_location)=p时，C的ICP从完整值（p=1.0时的满分）衰减至p=0时的极低保底值（仅有BATTLE_STAT_VALUE等不依赖指名卡的基础贡献）。马格努姆示例：D含3张"融合"→P(in_GY | in_D)≈0.55→条件ICP=完整价值的55%；D含0张"融合"→条件ICP≈仅BATTLE_STAT_VALUE+融合素材ISD贡献→约28%完整价值。此模型使框架能够输出两种评分：(1) 独立价值（standalone ICP，p=0时）；(2) 条件价值（conditional ICP，给定D中的指名卡密度时的期望价值）。让玩家根据自身卡组选择是正确的
+> ④**设计原则1适用范围边界显式化：文本提取→环境估算的透明度标记**（§〇设计原则·P56-ARCH-4·全局）——P54-ARCH-4将设计原则1从"一切变量均可从效果文本机械提取"修订为"一切变量可从效果文本提取，元效果/跨卡属性的价值通过D中受影响卡的可解析属性重新计算"。P56进一步精确化适用范围边界：将框架中的所有变量按数据来源分为三层——(a) L0_TEXT_EXTRACTABLE：直接从C的效果文本提取（如原子类型、scope条件、cost类型、频率限制等），标记为TEXT_SOURCE；(b) L1_D_COMPUTABLE：通过扫描D中卡片属性重新计算（如元效果价值、指名卡密度、字段密度、TI匹配概率等），标记为DE_COMPUTABLE；(c) L2_ENV_ESTIMATED：基于环境元知识的估算（如对方怪兽期望ATK、对手卡组类型分布、环境泛用卡出场率等），标记为ENV_ESTIMATED。每个参与ICP/EFF/SYN计算的变量必须显式标注其数据来源层级，确保评分的透明度——用户知道哪些值来自"机械提取"（高置信度），哪些来自"环境估算"（需根据环境调整）。此修订不是削弱设计原则1，而是使其适用范围更精确、更可审计。L2估算值均提供默认参数和环境调节接口，用户可根据当前环境覆盖默认值
+>
+> **🟡 建模级修复 (5项)**：
+> ⑤**cost availability的deckbuilding维度与gameplay维度分层**（§3.2.2·P56-FIX-1·~150+卡）——CostAtom的availability_factor从原先的单一标量拆分为二维：(a) deckbuilding_availability——在DECKBUILDING阶段就已确定的可得性，∈{0.0, 0.33, 0.67, 1.0}，取决于D中是否投入了cost所需的指名卡及投入数量（0张→0.0，1张→0.33，2张→0.67，3张→1.0）；(b) gameplay_availability——在游戏中由于位置/状态条件引起的动态可得性，∈[0,1]，如"是否在墓地"、"是否表侧表示"等。两者是乘法关系：availability_factor = deckbuilding_availability × gameplay_availability。此分层解决了I3——对于马格努姆，若D中无"融合"→deckbuilding_availability=0→整个cost永远不可用→两个效果完全不可发动→ICP应几乎仅剩身板价值。而在此之前框架的availability_factor仅考虑gameplay维度（"墓地中是否有融合"），即使D中无"融合"也会被非零默认值高估。分层后：(1) 在deckbuilding数据不可得时（对局外评分），deckbuilding_availability使用保守默认值0.67（假设"通常会投入"）；(2) 在deckbuilding数据可得时（对D的针对性评分），使用精确值
+> ⑥**RETURN_TO_DECK位置子类型（TOP/BOTTOM/RANDOM）**（§3.2.1 F·P56-FIX-2·~80+卡）——RETURN_TO_DECK原子类型新增return_position字段（Enum: TOP/BOTTOM/RANDOM），区分回卡组的不同物理位置。三种位置的战术语义差异：(a) TOP（回卡组最上方）——卡被放置到卡组物理最顶部，玩家知道其精确位置。资源价值×0.75（因为下次抽卡时必定抽到→等效于"延迟检索"，比直接检索弱但比随机回收强），但同时可被"从卡组最上方抽"效果利用；(b) BOTTOM（回卡组最下面）——卡被移至一个稳定不可立即获取的缓存区，除非卡组被大幅操作（检索/抽牌/送墓等洗牌），否则长期无法再使用。资源价值×0.45（"半永久回收但暂时不可用"），可被"从卡组最下面抽卡"或"卡组反转"效果利用；(c) RANDOM（随机洗回）——默认值，卡被洗入卡组后位置随机，下次抽到的时间不可预测。资源价值×0.60（回归可获取资源池但时机不确定）。提取正则：`回到卡组最上面`/`返回卡组最上方`/`在卡组最上面放置`→TOP；`回到卡组最下面`/`返回卡组最下方`→BOTTOM；无位置修饰→默认RANDOM。马格努姆效果①"回到卡组最下面"→BOTTOM→价值=0.80(base)×0.45(BOTTOM折扣)=0.36。影响范围：~100+张使用回卡组位置的卡片
+> ⑦**跨卡片类型闭环检测增强（Cross-Card-Type Loop Detection）**（§5.9·P56-FIX-3·~60+卡）——P54-ARCH-2的闭环检测器（closed_loop_detector）在因果图构建时主要搜索怪兽→怪兽间的TI/TO因果链（effect事件→trigger条件匹配），对"怪兽→魔法卡→怪兽"这种跨卡片类型的资源闭环检测灵敏度不足。增强：(a) 在构建因果图时，将魔法卡（使用后进墓地的通常/速攻/仪式/永续/装备/场地魔法）和陷阱卡（使用后进墓地的通常/永续/反击陷阱）也纳入TI/TO节点——魔法/陷阱卡的使用与消耗同样产生事件（SPELL_ACTIVATED_IN_GY, TRAP_ACTIVATED_IN_GY），可作为D中怪兽的ON_*触发条件的目标；(b) 新增魔陷→怪兽的回收路径检测——若C的effect含RETURN_TO_DECK（source_location=GY, scope=EXACT_NAME+SPELL），则C能将指定魔法卡从墓地回收→形成"魔法卡进墓地→C回收魔法卡→再次使用魔法卡→魔法卡再进墓地"的跨类型闭环；(c) loop_edge类型从仅TI_MONSTER→MONSTER扩展为TI_MONSTER→MONSTER | TI_MONSTER→SPELL | TI_SPELL→MONSTER | TI_SPELL→SPELL四种类型，环长≥3张不同卡且含至少1种跨类型边时→赋予cross_type_loop_bonus=loop_base_value×0.10（跨类型环路的涌现价值略低但不可忽略，因为魔法卡通常是"消耗品"而非"可循环资源"）。马格努姆示例："融合"（魔法卡）→融合召唤→"融合"进墓地→马格努姆效果①回收"融合"→"融合"再次可被检索/抽到→形成怪兽↔魔法卡闭环。此环的跨类型bonus确保马格努姆作为"融合卡组的引擎核心"价值不被低估
+> ⑧**因效果scope指名特定卡名产生的隐式卡组建设成本**（§9.5·P56-FIX-4·~100+卡）——deckbuilding_constraints体系（P50-ARCH-2）新增scope_driven_named_card_requirement约束类型——区别于SUMMON_RULE中的显式named_card_must_include（"必须用[方式]才能特殊召唤"），此类型覆盖因效果文本中用「卡名」指代了特定卡而在客观上向卡组施加的隐含投入要求。特征：(a) 效果本身是optional/可发动的（不是SUMMON_RULE那样的硬出场条件）；(b) 效果文本中用「卡名」精确指代了一张或多张其他卡片；(c) 若这些指名卡片不在D中或不在所需位置，该卡的价值急剧下降。量化模型：(1) 提取C的所有EXACT_NAME scope中涉及的卡名；(2) 对每个卡名，检查D中是否有投入→若count=0→named_card_absence_penalty=ICP×(1-deckbuilding_availability)≈ICP×1.0（效果贡献完全归零）；(3) 若count≥1但max=3→penalty递减；(4) 在EFF分母中增加named_card_slot_cost=Σ(投入的指名卡数量×0.5)（卡位机会成本）。马格努姆示例：卡组需投入"融合"→若未投入→马格努姆的两个效果完全不可用→ICP扣除约70%效果贡献。此约束与SUMMON_RULE的named_card_must_include的区别：后者是不可违反的硬约束（不投入→无法出场→ACC=0），前者是"不投入→效果不可用但卡仍可出场"的软约束。因此前者使用ACC=0而后者使用ICP折扣，两者作用于不同评分维度
+> ⑨**cost availability对指名卡依赖的联动折扣（Named-Card Cost Dependency Discount）**（§3.2.2·§7·P56-FIX-5·~80+卡）——当cost的scope约束为EXACT_NAME类型（如"从自己墓地把1张「融合」魔法卡除外"），cost的availability因子必须同时反映：(a) 该指名卡是否在D中（deckbuilding层）；(b) 该指名卡是否在所需位置（gameplay层）；(c) 该指名卡在该位置上的数量（若仅1张且已被消耗→cost不可用）。新增named_card_cost_dependency函数：P(cost_available) = P(card_in_D) × P(card_in_location | card_in_D) × P(card_not_yet_consumed | card_in_D)。马格努姆效果②cost：P(cost_available) ≈ (3/3=1.0, D中3张"融合") × 0.55（至少1张已在墓地） × 0.80（该张未被消耗）≈ 0.44。此值远低于通用cost的availability_factor（如"丢弃1张手卡"≈0.90），正确反映了"指名卡特定位置cost"的极端窄化约束。此折扣同时联动EFF的conditional_cost_penalty（P52-FIX-5）和ACC的cost_precondition_detection（P52-FIX-7）
+>
+> **🟢 精细化修复 (3项)**：
+> ⑩**P56版本枚举值快速索引与导航锚点更新**——新增所有P56相关枚举值、函数、维度的索引条目，含SUMMON_ORIGIN scope type、TriggerSubjectClassifier、named_card_dependency_score、RETURN_TO_DECK position subtypes、cross_type_loop_bonus、scope_driven_named_card_requirement、deckbuilding_availability/gameplay_availability分层、design_principle_1_l0_l1_l2_transparency等
+> ⑪**§4.1.2 MaterialRequirement结构新增summon_origin_constraints字段**（P56-FIX-6·~30+卡）——MaterialRequirement新增summon_origin_constraints: List[ScopeCondition]字段，从素材行提取召唤起源约束（如"从额外卡组特殊召唤的怪兽"→SUMMON_ORIGIN:FROM_EXTRA_DECK）。与extra_constraints（字符串型兜底字段）的区别：summon_origin_constraints是结构化的ScopeCondition列表，可参与specificity计算和material_availability的定量估算。提取正则：`从额外卡组特殊召唤的怪兽`→SUMMON_ORIGIN:FROM_EXTRA_DECK；`从手卡特殊召唤的怪兽`→SUMMON_ORIGIN:FROM_HAND；`仪式召唤的怪兽`→SUMMON_ORIGIN:RITUAL_SUMMONED。素材specificity受SUMMON_ORIGIN约束的影响：FROM_EXTRA_DECK→quality×0.65（约65%的场上额外卡组怪兽是正规出场的），FROM_GY→quality×0.25
+> ⑫**§2.4 ON_OTHER_CARD_ACTIVATE触发条件主语类型枚举扩展**（P56-FIX-7·~40+卡）——ON_OTHER_CARD_ACTIVATE触发条件的Condition结构中新增trigger_subject: TriggerSubject字段（OPPONENT/SELF_OR_OPPONENT/OTHER/SELF_ONLY）。TriggerSubject影响：(a) spell_speed推演——OTHER→SS2（与OPPONENT等价）；(b) timing_window——OTHER比OPPONENT宽（+0.15，因为可连锁自己效果→自己回合也可能触发），但比SELF_OR_OPPONENT（明确双主语）窄（-0.05，因为"其他卡"的字面约束排除了"自身"）；(c) DB维度中active_disruption子维度——OTHER主语的触发窗口包含自己回合→自己不能对自己产生"惊喜阻抗"→opponent_turn_surprise溢价从×1.10降为×1.05
+>
+> 新增导航锚点：§3.1 SUMMON_ORIGIN scope type（P56-ARCH-1）、§4.1.2 summon_origin_constraints（P56-FIX-6）、§2.3.1 TriggerSubjectClassifier OTHER detection（P56-ARCH-2）、§6.1 is_responsive_removal 其他卡 detection（P56-ARCH-2）、§2.4 trigger_subject field（P56-FIX-7）、§3.2.2 deckbuilding_availability vs gameplay_availability（P56-FIX-1）、§3.4.6 named_card_dependency_score（P56-ARCH-3）、§3.2.1 F RETURN_TO_DECK position subtypes（P56-FIX-2）、§5.9 cross_type_loop_detection（P56-FIX-3）、§9.5 scope_driven_named_card_requirement（P56-FIX-4）、§3.2.2 named_card_cost_dependency（P56-FIX-5）、§〇 design_principle_1_l0_l1_l2_transparency（P56-ARCH-4）
+>
 > **上版更新 (P50)**：以「罪 虹龙」全维度覆盖分析驱动的状态约束架构修复——
 > 
 > **🔴 架构级修复 (6项)**：
@@ -409,6 +431,7 @@
 4. **覆盖所有卡片类型**：主卡组怪兽、额外卡组怪兽（融合/同调/超量/链接）、魔法卡（通常/速攻/永续/装备/场地/仪式）、陷阱卡（通常/永续/反击）、灵摆怪兽（含灵摆效果文本）。
 5. **不依赖 combo 先验知识**：Combo 必须通过因果图搜索自行发现（见第八节），而非预设"某卡组的典型展开路线"。
 6. **（P54-ARCH-4修订）上下文感知解析**：一切变量均可从效果文本提取，但元效果/跨卡属性的价值通过D中受影响卡的可解析属性重新计算。此修订保留"机械提取"的核心理念（不依赖主观判断），但承认部分卡的价值无法仅从自身文本评估——如通天塔的价值来自被它升级了spell_speed的那些自奏怪兽的DB增量。单卡的基础价值（base ICP）=仅从自身文本提取；单卡的总价值（final ICP）=基础价值 + D中其他卡赋予的元效果价值 + 赋予D中其他卡的元效果价值。元效果子系统（§2.3.2）提供了这一计算框架。
+7. **（P56-ARCH-4新增）数据来源三层透明度标记**：框架中的所有变量按数据来源分为三层，每一层显式标注以确保评分透明度：(a) L0_TEXT_EXTRACTABLE——直接从C的效果文本机械提取（如原子类型、scope条件、cost类型、频率限制等），标记为`TEXT_SOURCE`，置信度最高；(b) L1_D_COMPUTABLE——通过扫描D中卡片属性重新计算（如元效果价值、指名卡密度、字段密度、TI匹配概率、P(linked)等），标记为`DE_COMPUTABLE`，置信度中等（依赖于D的准确性）；(c) L2_ENV_ESTIMATED——基于环境元知识的估算（如对方怪兽期望ATK、对手卡组类型分布、环境泛用卡出场率等），标记为`ENV_ESTIMATED`，置信度最低（需根据当前环境调整）。每个参与ICP/EFF/SYN计算的变量必须显式标注其L层级（如ATK_BECOME作用于对方怪兽时的opponent_atk_estimation_source=ENV_METAKNOWLEDGE标记为L2）。此修订不是削弱设计原则1，而是使其适用范围更精确、更可审计——L2值均提供默认参数和环境调节接口，用户可根据当前环境覆盖默认值。此分层同时澄清了马格努姆分析中"框架可评估给定条件下的价值但无法替代deckbuilding选择"这一根本张力——deckbuilding选择属于L2层（玩家行为估算），框架在L1层输出条件价值曲线供玩家参考，但不做L2层的deckbuilding决策。
 
 ---
 
@@ -682,6 +705,8 @@ Effect {
     compound_trigger: CompoundTrigger | None      # 复合触发（见 §2.4.1）
     alternative_trigger: AlternativeTrigger | None  # P47新增·双事件OR触发（见 §2.4.3·P47-GAP-1修复）。若为None→传统单枚举触发模式。若非空→包含≥2个独立触发选项的OR组合
     trigger_constraint: TriggerConstraint | None  # 触发附加约束（见 §2.4.2）
+    # === P56新增（ARCH-2/FIX-7） ===
+    trigger_subject: Enum | None   # P56-ARCH-2/FIX-7：触发效果主语类型（OPPONENT/SELF_OR_OPPONENT/OTHER/SELF_ONLY）。从condition_text中提取触发事件的主语——"对方"→OPPONENT；"自己·对方"→SELF_OR_OPPONENT；"其他卡"→OTHER；"自己"或无标记者→SELF_ONLY。TriggerSubject影响：(a) spell_speed推演——OTHER→SS2（等价于OPPONENT，因事件天然可在双方回合发生）；(b) timing_window——OTHER比OPPONENT宽（+0.15，可连锁自己效果），但比SELF_OR_OPPONENT窄（-0.05，"其他卡"的字面约束排除了"自身"）；(c) DB维度opponent_turn_surprise溢价——OTHER主语×1.05（vs OPPONENT的×1.10）；(d) is_responsive_removal检测正则接受OTHER主语。若condition_text不含任何明确的触发主语句→根据trigger_condition推断默认值（ON_OTHER_CARD_ACTIVATE→默认OPPONENT，ON_SELF_*→默认SELF_ONLY等）。P56新增
     is_negation_immune: bool     # "不会被无效化"元属性（见 §3.2.1 H2）
     timing_word: Enum            # IF（"场合"）/ WHEN（"时"）/ AT_THE_MOMENT_OF（"之际"）
     targets_how: Enum            # OBJECT / NON_OBJECT / NOT_APPLICABLE
@@ -765,6 +790,7 @@ Effect {
    - **"对方"关键词检测**（§2.3.1 规则P16）：触发条件含"对方"且事件天然发生在对方回合→ spell_speed=2
    - **ON_SPECIAL_SUMMON_ATTEMPT**：召唤无效窗口效果 → 始终 spell_speed≥2（OCG规则要求）
    - **ON_OTHER_CARD_ACTIVATE**：对方发动卡/效果时响应（如手坑）→ 需检测文本含"对方"且无"自己回合"限定 → spell_speed=2
+   - **（P56新增·ARCH-2）"其他卡"主语等价检测**：当触发条件文本以"其他卡"（other card）为主语时（如"其他卡的效果发动时才能发动"、"其他卡的效果发动时，...才能发动"），此表述在OCG中与"对方把卡的效果发动时"和"自己把卡的效果发动时"的OR是等价的——事件天然可在双方回合发生，效果实质上是Quick Effect。新增检测规则：(a) 在trigger_condition判定为ON_OTHER_CARD_ACTIVATE后，提取condition_text中的触发主语；(b) 若主语为"其他卡"（而非仅"对方"）→ 自动推演spell_speed=2，不要求"自己回合"豁免检查（因为"其他卡"自身不排除对方，天然包含对方回合事件）；(c) 触发主语分类使用TriggerSubjectClassifier（P56-ARCH-2}）：OPPONENT（"对方"）→ spell_speed=2（对方回合事件天然存在于对方的回合操作中）；OTHER（"其他卡"）→ spell_speed=2（事件在双方回合均可发生）；SELF_OR_OPPONENT（"自己·对方"）→ spell_speed=2；SELF_ONLY→ spell_speed=1。区分规则：扫描condition_text中"其他卡"+"发动"+"时/场合"→若"其他卡"出现在触发事件主语位置→TriggerSubject=OTHER；(d) 此规则同时影响DB维度的响应型去除检测正则（见§6.1/§3.2.1 F is_responsive_removal的正则扩展）——从仅检测"对方"扩展为同时检测"其他卡"。影响范围：~100+张使用"其他卡"作为触发主语的Quick Effect怪兽（如马格努姆效果②、DDD怒涛大王凯撒等）。timing_window修正：OTHER主语比OPPONENT更宽（可连锁自己效果→+0.15 timing_window溢价），但比SELF_OR_OPPONENT窄（明确双主语的OR逻辑正式声明了双方均可→OTHER的隐含等价性比显式声明略保守，-0.05）
 
    > **P42修正说明**：旧版白名单（§2.3.1 规则2）将大量触发条件（ON_DESTROYED, ON_SENT_TO_GY, ON_BANISHED, ON_DAMAGE_STEP等）自动推演为spell_speed=2，理由是"触发事件在双方回合均可发生"。这与OCG规则书**直接矛盾**——怪兽的诱发效果始终是SS1，"触发事件可发生在对方回合"≠"该效果是Quick Effect"。此修正确保怪兽诱发效果不再被系统性高估30%（speed_multiplier从1.3恢复为1.0）。
 
@@ -2798,8 +2824,8 @@ def legacy_fallback_parse(effect_text, C):
 
 ```
 ScopeCondition {
-    type: Enum                  # ARCHETYPE / RACE / ATTRIBUTE / LEVEL / ATK_RANGE / DEF_RANGE / CARD_TYPE / MONSTER_CARD_TYPE / SUMMON_TYPE / BATTLE_POSITION / CONTROL / ANY_MONSTER / ANY_CARD / EXACT_NAME / ABILITY / SPATIAL / CHAIN_REFERENCE / ZONE / BATTLE_REFERENCE / LINK_STATE / ...
-    value: str                  # 具体值（如"雷族"、"光"、"4"、"SPELL"、"FUSION"、"SPECIAL_SUMMONED"、"FACEUP_ATTACK"、"OWN"、"TUNER"、"LINKED_ZONE"、"SAME_COLUMN"、"ADJACENT_ZONE"、"TRIGGERING_CARD"、"MAIN_MONSTER_ZONE"、"EXTRA_MONSTER_ZONE"、"LINKED"、"MUTUAL_LINKED"、"EXTRA_LINKED"）。CHAIN_REFERENCE的value取值："TRIGGERING_EFFECT"（触发源效果，即"那个效果"）/ "PREVIOUS_CHAIN_LINK"（前一链块，即"那个效果连锁的卡的效果"·P27新增·GAP-4）。BATTLE_REFERENCE的value取值："BATTLE_PARTICIPANT"（战斗参战怪兽，即触发此效果的那场战斗中的己方参战怪兽，文本模式："那只自己怪兽" / "那只怪兽" 在战斗触发上下文中）。P30新增·GAP-4。LINK_STATE的value取值："LINKED"（连接状态·存在另一只link怪兽的箭头指向自己的区域或自己的箭头指向另一只link怪兽的区域）/ "MUTUAL_LINKED"（互相连接状态·两只link怪兽互相处于连接状态）/ "EXTRA_LINKED"（额外连接状态·3只以上link怪兽的连续连接链覆盖两个EX区）。P55新增·ARCH-1
+    type: Enum                  # ARCHETYPE / RACE / ATTRIBUTE / LEVEL / ATK_RANGE / DEF_RANGE / CARD_TYPE / MONSTER_CARD_TYPE / SUMMON_TYPE / BATTLE_POSITION / CONTROL / ANY_MONSTER / ANY_CARD / EXACT_NAME / ABILITY / SPATIAL / CHAIN_REFERENCE / ZONE / BATTLE_REFERENCE / LINK_STATE / SUMMON_ORIGIN / ...
+    value: str                  # 具体值（如"雷族"、"光"、"4"、"SPELL"、"FUSION"、"SPECIAL_SUMMONED"、"FACEUP_ATTACK"、"OWN"、"TUNER"、"LINKED_ZONE"、"SAME_COLUMN"、"ADJACENT_ZONE"、"TRIGGERING_CARD"、"MAIN_MONSTER_ZONE"、"EXTRA_MONSTER_ZONE"、"LINKED"、"MUTUAL_LINKED"、"EXTRA_LINKED"、"FROM_EXTRA_DECK"、"FROM_HAND"、"FROM_GY"、"FROM_BANISH"、"FROM_MAIN_DECK"、"RITUAL_SUMMONED"）。CHAIN_REFERENCE的value取值："TRIGGERING_EFFECT"（触发源效果，即"那个效果"）/ "PREVIOUS_CHAIN_LINK"（前一链块，即"那个效果连锁的卡的效果"·P27新增·GAP-4）。BATTLE_REFERENCE的value取值："BATTLE_PARTICIPANT"（战斗参战怪兽，即触发此效果的那场战斗中的己方参战怪兽，文本模式："那只自己怪兽" / "那只怪兽" 在战斗触发上下文中）。P30新增·GAP-4。LINK_STATE的value取值："LINKED"（连接状态·存在另一只link怪兽的箭头指向自己的区域或自己的箭头指向另一只link怪兽的区域）/ "MUTUAL_LINKED"（互相连接状态·两只link怪兽互相处于连接状态）/ "EXTRA_LINKED"（额外连接状态·3只以上link怪兽的连续连接链覆盖两个EX区）。P55新增·ARCH-1。SUMMON_ORIGIN的value取值："FROM_EXTRA_DECK"（从额外卡组特殊召唤的怪兽·P56新增·ARCH-1）/ "FROM_HAND"（从手卡特殊召唤的怪兽）/ "FROM_GY"（从墓地特殊召唤的怪兽）/ "FROM_BANISH"（从除外区特殊召唤的怪兽）/ "FROM_MAIN_DECK"（从主卡组特殊召唤的怪兽）/ "RITUAL_SUMMONED"（仪式召唤的怪兽）。SUMMON_ORIGIN描述的是怪兽当前在场上的"来源历史"（如何来到场上），是独立于静态CARD_TYPE的过程/历史属性——同一张融合怪兽既可"从额外卡组融合召唤"（满足FROM_EXTRA_DECK），也可"从墓地苏生"（不满足FROM_EXTRA_DECK但可能是FROM_GY）。当SUMMON_ORIGIN作为素材scope条件时：quality_multiplier取决于该起源的怪兽在场上出现的占比——FROM_EXTRA_DECK≈0.65（大多数额外卡组怪兽确实是正规出场的），FROM_GY≈0.25（苏生怪兽较罕见）；当SUMMON_ORIGIN作为效果生效前提时通过condition_satisfaction_probability判定（P55-FIX-4双路径模型）。P56新增·ARCH-1
     operator: Enum              # EQ / NEQ / GT / LT / GTE / LTE（默认 EQ）
     # P36新增：作用域排除修饰器
     exclude_exact_name: str | None  # 排除指定卡名（如"除了「废铁金刚」以外"→ exclude_exact_name="废铁金刚"）。此修饰器并非独立的ScopeCondition type，而是附着在现有scope上的排除声明——先按正常scope条件筛选，再排除匹配该卡名的实例
@@ -3828,7 +3854,7 @@ DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有�
   - 适用范围：~100+张使用"全部回到手卡"/全体弹回效果的卡片。详见§3.3 removal_diminishing_factor中S/T vs Monster的区分处理 |（合并处理）：当"全部"+"除外"→BANISH原子×quantity=3
 与DESTROY/BANISH/BOUNCE的区别：单张去除使用固定quantity=1，全体去除使用期望quantity=3并通过独立base_value反映战略溢价。两个维度共同作用：(1) base_value更高（3.5 vs 2.0，+75%战略溢价）；(2) quantity从1变为3（覆盖更多目标）。净价值 ≈ 3.5×3×quality × timing × freq ≈ 比单张去除高约5倍，合理反映全体去除的场面影响力
 
-**P48新增·响应型去除检测 is_responsive_removal（GAP-8修复）**：当去除效果在对方发动卡/效果时作为响应发动（如"对方把怪兽的效果发动时，以那只怪兽为对象才能发动。那只怪兽破坏"），标记is_responsive_removal=True。此标记触发：(1) base_value×1.25溢价——响应型去除具有打断对方展开的战略价值；(2) timing_window受ON_OTHER_CARD_ACTIVATE约束（0.40×sub_type折扣）。检测正则：`对方.{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏` |
+**P48新增·响应型去除检测 is_responsive_removal（GAP-8修复·P56扩展）**：当去除效果在对方发动卡/效果时作为响应发动（如"对方把怪兽的效果发动时，以那只怪兽为对象才能发动。那只怪兽破坏"），标记is_responsive_removal=True。此标记触发：(1) base_value×1.25溢价——响应型去除具有打断对方展开的战略价值；(2) timing_window受ON_OTHER_CARD_ACTIVATE约束（0.40×sub_type折扣）。检测正则：`(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏`。**P56扩展（ARCH-2）**：正则从仅检测"对方"扩展为同时检测"其他卡"——当去除效果的触发主语为"其他卡"（如马格努姆效果②"其他卡的效果发动时，从自己墓地把1张「融合」魔法卡除外，以场上1张卡为对象才能发动。那张卡破坏"），"其他卡"包含对方但不限于对方，该效果同样可在对方回合作为响应型去除使用→应获得is_responsive_removal溢价。与TriggerSubjectClassifier（P56-ARCH-2）的一致性：OTHER主语→spell_speed=2（可在对方回合发动）→DB维度中is_responsive_removal=True。影响范围：~30+张使用"其他卡"作为触发主语并含去除原子的Quick Effect怪兽 |
 
 **P48-FIX-6·被动被破坏不应提取为主动DESTROY原子**：当效果文本中的"破坏"出现在被动语态"被...破坏"中时（如"这张卡被卡的效果破坏送去墓地时"），此"破坏"描述的是C自身被破坏的事件，而非C对目标的主动去除动作。DESTROY原子提取应跳过纯被动破坏上下文，防止浮游/遗言类卡片被虚假高估。检测规则：(1) 若文本匹配 `被.{0,10}破坏` 模式→识别为被动破坏；(2) 检查是否同时存在主动去除指示词（`(?<!被)(?:选|选择|把|将|那些|那张|对方场上|自己场上).{0,10}破坏`）；(3) 若仅有被动破坏而无主动去除指示词→跳过DESTROY原子提取。若同时既有被动被破坏又有主动去除（如"这张卡被破坏时，选对方场上1张卡破坏"）→保留主动DESTROY原子。此修正确保薰风松鼠等仅含被动措辞的浮游卡不被错误附加base_value=2.0的DESTROY原子 |
 
@@ -3843,6 +3869,14 @@ DESTROY 原子新增 `target_owner: Enum` 字段，区分破坏对象的所有�
 
 **SPIN_TO_BOTTOM 提取规则**：
 文本含"回到卡组最下面" / "返回卡组最下方" → SPIN_TO_BOTTOM
+
+**P56新增·FIX-2·RETURN_TO_DECK位置子类型（TOP/BOTTOM/RANDOM）**：
+RETURN_TO_DECK原子类型新增`return_position: Enum`字段（TOP/BOTTOM/RANDOM），区分回卡组的不同物理位置。三种位置的战术语义差异：
+- `TOP`（回卡组最上方）：卡被放置到卡组物理最顶部，玩家知道其精确位置。资源价值×0.75（下次抽卡时必定抽到→等效于"延迟检索"）。提取正则：`回到卡组最上面`/`返回卡组最上方`/`在卡组最上面放置`。
+- `BOTTOM`（回卡组最下面）：卡被移至一个稳定不可立即获取的缓存区，除非卡组被大幅操作（检索/抽牌/送墓等洗牌），否则长期无法再使用。资源价值×0.45（"半永久回收但暂时不可用"）。可被"从卡组最下面抽卡"或"卡组反转"效果利用。提取正则：`回到卡组最下面`/`返回卡组最下方`。
+- `RANDOM`（随机洗回/默认值）：卡被洗入卡组后位置随机。资源价值×0.60（回归可获取资源池但时机不确定）。
+
+影响范围：~100+张使用回卡组位置的卡片。马格努姆效果①"回到卡组最下面"→BOTTOM→回收价值=0.80(base)×0.45(BOTTOM折扣)=0.36。注意：SPIN_TO_BOTTOM（§3.2.1 F去除表）是独立的去除原子类型（适用于将对方卡弹回卡组最下方），与RETURN_TO_DECK的BOTTOM位置子类型（适用于己方回收卡片）是两个不同原子——前者是去除行为的精细化，后者是回收行为的精细化。
 
 若去除为**非取对象**（文本中无"以...为对象"），× 1.3。
 
@@ -5834,6 +5868,7 @@ def model_and_cost_targets(cost_text, C):
 | COST_SEND_SELF_TO_GY | -2.5 | 将自身从场上送去墓地（如"把场上的这张卡送去墓地才能发动"）。区别于 COST_TRIBUTE（-2.0，解放有特定规则语义）和 COST_DESTROY_SELF（-3.0，破坏触发遗言/可被代破规避）。送墓自身是确定性的、不可规避的资源消耗，介于解放和破坏自身之间。若此卡在墓地有正面效果（如 SS_SELF_FROM_GY、RECOVER 等），软费用机制可使扣分减半（-1.25）。提取规则：文本含"把场上的这张卡送去墓地"+"才能发动"→ COST_SEND_SELF_TO_GY |
 | **COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY** | **-2.0** | **P52新增·FIX-1·送永续魔陷去墓地**：将自己场上表侧表示的永续魔法/永续陷阱卡送去墓地作为费用。**经济模型**：牺牲永续卡的完整成本 = card_acquisition_cost（抽到/检索到该永续魔陷的-1.0手卡优势）+ activation_cost（占据一个魔陷区位置，-0.3机会成本）+ foregone_future_value（该永续卡后续每回合将产出的持续价值流，保守估计等于1.0×期望在场回合数1.5=-1.5）。base_cost取-2.0（保守，介于COST_DESTROY_OWN(-1.2，破坏自己怪兽)和COST_SEND_SELF_TO_GY(-2.5，牺牲自身)之间）。**与COST_DESTROY_OWN的区别**："送去墓地"不等于"破坏"——破坏可被代破/不会被破坏免疫阻挡，"送去墓地"不可阻挡。两者的游戏机制不同，不可混用。"送去墓地"是确定性的资源牺牲（无免疫/代破可规避），比"破坏"更重。**scope限制修正**（P52-FIX-3联动）：(1) 若cost_text含"表侧表示"限定→可选池排除里侧永续卡，可选池缩小约30%→cost乘以×1.15；(2) 若含"永续魔法或者永续陷阱"限定→排除通常魔法/装备/场地/反击陷阱等，可选池缩小约50%→cost乘以×1.12（较小修正因永续卡本身在场上占比较高）；(3) 若含"自己场上"限定→仅己方资源，但不影响可选池大小（对方永续卡本就不能被自己作为cost）。复合scope：1.15×1.12≈×1.29→effective_cost≈-2.0×1.29=-2.58。**availability_factor**：cost_target_availability = D中永续魔陷密度 × 平均在场概率。若D中永续魔陷≤2张→availability_factor≈0.3（难以支付）；3~6张→≈0.55；≥7张→≈0.80（几乎总是可支付）。**cost条件稀缺性惩罚**：conditional_cost_penalty = base_cost × (1 - availability_factor)参与EFF分母计算（§7 P52-FIX-5）。提取正则（主解析器）：`把自己场上(?:存在)?的(\\d)张表侧表示的永续魔法或者永续陷阱卡送去墓地`；提取正则（LegacyFallbackParser §2.7）：`把自己场上存在的(\\d)张表侧表示的永续魔法或者永续陷阱卡送去墓地`。覆盖范围：~80+张使用永续魔陷作为cost的卡片（板块轰击者、真龙拳士 雾动轰等） |
 | **CostScopeConstraint** | **（P52新增·FIX-3/10）** | **CostAtom新增字段scope_constraints: List[ScopeCondition]**——存储cost动作的目标筛选条件。与Effect的atom scope（效果目标范围）平行但语义不同：(1) atom scope影响"效果能给谁用"→影响quality_multiplier；(2) cost scope影响"费用能否支付"→影响availability_factor和cost_condition_rarity_penalty。提取流程复用§3.1的scope解析器，但额外标记source_location（cost目标必须在场上/手卡/墓地等）和target_quantity（需要多少张符合条件的目标）。示例：板块轰击者→scope_constraints=[{CARD_TYPE:{CONTINUOUS_SPELL, CONTINUOUS_TRAP}, BATTLE_POSITION:FACEUP, CONTROL:OWN}]。**cost_condition_rarity_penalty公式**：penalty = product(每个scope条件独立缩小因子) - 1.0，其中各scope条件的缩小因子 = 1 / P(该条件在随机场面上满足)。表侧表示→1/0.6≈1.67，永续魔陷→1/0.4≈2.5，自己场上→1/0.9≈1.11，复合≈1.67×2.5×1.11≈4.63→条件极其苛刻。由于"自己场上"和"表侧表示"高度相关（里侧永续卡极少），实际取1.67×1.5≈2.5→cost_condition_rarity_penalty≈1.5（比无条件cost贵1.5倍）。**cost_effective公式**（P52-ARCH-1）：cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)，其中condition_rarity_penalty从scope_constraints计算，synergy_rebate从cost→TI桥接（§5.2 P52-ARCH-2）计算 |
+| **NamedCardCostDependency** | **（P56新增·FIX-5）** | **当cost的scope约束为EXACT_NAME类型时，cost的availability因子必须同时反映deckbuilding层和gameplay层的联合概率**。新增named_card_cost_dependency(C, cost_atom, D)函数：(a) 从cost_atom.scope_constraints中提取EXACT_NAME scope→识别指名卡名；(b) 计算P(card_in_D) = min(1.0, count_in_D/3)（deckbuilding层）；(c) 计算P(card_in_location | card_in_D) = 基于cost的source_location的条件概率（GY≈0.55, FIELD≈0.70, HAND≈0.45, BANISH≈0.15）（gameplay层）；(d) 计算P(card_not_yet_consumed | card_in_D) = 若D中仅1张该卡名→被消耗后二次可用概率≈0.5（需回收手段）；若≥2张→≈0.85；(e) 综合：P(cost_available) = P(in_D) × P(in_location | in_D) × P(not_consumed | in_D)。马格努姆效果②cost例：P(available) ≈ 1.0 × 0.55 × 0.80 ≈ 0.44（远低于"丢弃1张手卡"的≈0.90）。此值替代CostAtom.availability_factor的通用计算，成为EFF的conditional_cost_penalty（P52-FIX-5）和ACC的cost_precondition_detection（P52-FIX-7）的输入。与P56-FIX-1的deckbuilding_availability/gameplay_availability分层联动。覆盖范围：~200+张使用指名卡作为cost的卡片 |
 | COST_SEND_SELF_TO_GY_FROM_HAND | -2.0 | **P23新增**：将自身从手卡送去墓地作为费用（如"把手卡·这张卡送去墓地才能发动"）。比从场上送墓（-2.5）扣分略低，因为手卡中的卡尚未上场（未消耗通召权/出场成本），送墓的"机会成本"更低。若此卡在墓地有正面效果→软费用半减至 -1.0。提取规则：文本含"把手卡·这张卡送去墓地"或"把这张卡从手卡送去墓地"+"才能发动"→ COST_SEND_SELF_TO_GY_FROM_HAND |
 | **COST_SEND_SELF_TO_GY_COMPOUND** | **P23新增·P1**：费用来源为复合位置（如"把手卡·场上的这张卡送去墓地"）时，取 min(abs(cost_hand), abs(cost_field)) = min(2.0, 2.5) = 2.0。玩家会优先从手卡送（代价更低），因此实际cost取两种来源中代价更小的那个。**此 OR 复合取 min 规则适用于所有复合位置的费用原子**（而非取均值或加权和，因为费用是玩家选择的，玩家会选最优方案）。若"手卡"和"场上的"之间有"各"→ 则是 AND 关系（两手卡各送1张到墓地），改用 AND 规则 |
 
@@ -7341,6 +7376,12 @@ CostAtom {
     # === P52新增字段 ===
     scope_constraints: List[ScopeCondition] | None  # P52-FIX-3/10：成本目标scope
     availability_factor: float | None               # 成本可得性因子（∈[0,1]，从scope_constraints计算）
+    # === P56新增字段（FIX-1） ===
+    deckbuilding_availability: float                 # P56-FIX-1：DECKBUILDING阶段的可得性（∈{0.0, 0.33, 0.67, 1.0}，取决于D中是否投入指名卡及数量）
+    gameplay_availability: float                     # P56-FIX-1：GAMEPLAY阶段的可得性（∈[0,1]，位置/状态条件）
+    # availability_factor = deckbuilding_availability × gameplay_availability（两者乘法关系）
+    # deckbuilding_availability的取值：(a) 0.0=D中无cost所需的指名卡→cost永远不可用→两个效果完全不可发动（如马格努姆D中无"融合"）；(b) 0.33=D中1张→低密度高波动；(c) 0.67=D中2张→中等密度；(d) 1.0=D中3张→满投入保证可用。若cost scope不是EXACT_NAME类型（泛指型cost如"丢弃1张手卡"）→deckbuilding_availability=1.0（不依赖指名卡）
+    # 分层解决I3（成本可用性的deckbuilding vs gameplay维度混淆）——在deckbuilding数据不可得时使用保守默认值0.67（假设"通常会投入指名卡"），在deckbuilding数据可得时使用精确值
     synergy_rebate: float                           # 成本→TI协同回补比例（∈[0,0.40]，从cost TI桥接计算）
     triggers_ti_events: List[CostEvent] | None      # P52-ARCH-2：成本事件列表
     cost_effective: float | None                    # 二维修正后的有效成本值（缓存）
@@ -7679,6 +7720,106 @@ P_mutual_linked = 0.805 * 0.70 = 0.564
 - CoLinkModel输出的P(linked)用于condition_satisfaction_probability（决定保护/增强是否生效）
 - 两者是正交维度——scope quality控制"目标池大小"，P(linked)控制"效果生效概率"
 - 对于路径B（自身条件·P55-FIX-4），仅使用P(linked)而不使用quality_multiplier
+
+### 3.4.8 指名卡依赖度评估模型（Named-Card Dependency Model·P56新增·ARCH-3）
+
+> **设计目的**：效果文本中用「卡名」精确指代了一张或多张其他卡片（如马格努姆依赖"融合"魔法卡）时，卡片的ICP不是单一固定值，而是对D中指名卡存在性的条件概率分布——有指名卡时的满分价值 vs 无指名卡时几乎归零的白板价值可能差5倍以上。此模型统一评估"指名卡依赖型引擎"（Named-Card-Dependent Engine）的依赖度，输出独立价值和条件价值两种指标。
+
+**评估函数**：
+
+```python
+@dataclass
+class NamedCardDependencyProfile:
+    """指名卡依赖档案"""
+    dependent_card: str                # 当前被评估的卡C
+    named_card: str                    # 被依赖的指名卡名（如"融合"）
+    dependency_severity: float         # 依赖严重度 ∈ [0,1]（1=完全依赖，0=无依赖）
+    # dependency_severity = Σ(依赖此卡名的效果原子价值) / 总ICP
+    p_in_D: float                      # P(提名卡在D中) = min(1.0, count_in_D / 3)
+    p_in_location_given_in_D: float    # P(提名卡在所需位置 | 在D中)
+    # 位置条件概率：墓地≈0.55，场上≈0.70，手卡≈0.45，除外区≈0.15
+    standalone_ICP: float              # 独立价值（p=0时的极低保底值→仅BATTLE_STAT_VALUE+ISD贡献）
+    conditional_ICP: float             # 条件价值（给定D中指名卡密度时的期望价值）
+
+def named_card_dependency_score(C, D):
+    """
+    评估C对每张指名卡的依赖程度。
+    扫描C的全部效果文本，提取所有EXACT_NAME scope（含cost scope和effect scope）。
+    对每个指名卡名，计算依赖度和条件价值。
+    """
+    profiles = []
+    base_ICP = compute_base_ICP(C)  # C在不考虑任何指名卡依赖时的完整ICP
+    
+    # 1. 扫描所有指名卡引用
+    all_named_refs = set()
+    for effect in C.effects:
+        if effect.cost_text:
+            for name in extract_exact_names(effect.cost_text):
+                all_named_refs.add(name)
+        for atom in effect.atoms:
+            for scope_group in atom.scopes_groups:
+                for scope in scope_group.scopes:
+                    if scope.type == 'EXACT_NAME':
+                        all_named_refs.add(scope.value)
+    
+    # 2. 对每个指名卡评估
+    for card_name in all_named_refs:
+        if card_name == C.name:
+            continue  # 跳过自身引用
+        
+        # 计算依赖严重度
+        dependent_value = sum(effect_icp for effect in C.effects
+                             if card_name in extract_exact_names(effect.effect_text + effect.cost_text))
+        severity = dependent_value / max(base_ICP, 0.1)
+        
+        # D中的可得性
+        count_in_D = sum(1 for c in D if c.name == card_name)
+        p_in_D = min(1.0, count_in_D / 3)
+        
+        # 所需位置的概率（从cost/effect的source_location推断）
+        required_loc = infer_required_location(C, card_name)
+        p_location = DEFAULT_LOCATION_PROBS.get(required_loc, 0.5)
+        
+        # 计算条件价值
+        # conditional_ICP = standalone_ICP + dependent_value × P(in_location)
+        # 其中 P(in_location) = p_in_D × p_in_location_given_in_D
+        standalone = base_ICP - dependent_value  # 移除依赖部分后的价值
+        p_available = p_in_D * p_location
+        conditional = standalone + dependent_value * p_available
+        
+        profiles.append(NamedCardDependencyProfile(
+            dependent_card=C.name,
+            named_card=card_name,
+            dependency_severity=severity,
+            p_in_D=p_in_D,
+            p_in_location_given_in_D=p_location,
+            standalone_ICP=standalone,
+            conditional_ICP=conditional
+        ))
+    
+    return profiles
+
+# 位置条件概率默认值
+DEFAULT_LOCATION_PROBS = {
+    'GY': 0.55,       # 通常魔法/速攻魔法使用后自然进墓地
+    'FIELD': 0.70,    # 场上怪兽极易存在
+    'HAND': 0.45,     # 手卡资源是不确定的
+    'BANISH': 0.15,   # 除外区通常为空
+    'DECK': 0.90,     # 卡组中最容易存在（检索即可）
+}
+```
+
+**马格努姆示例**：
+- 依赖卡名："融合"（P(融合)魔法卡）
+- dependency_severity：0.72（两个效果均依赖"融合"→约72%的ICP来自"融合"依赖部分）
+- p_in_D（D含3张"融合"）：1.0
+- p_location（GY）：0.55
+- p_available：1.0×0.55=0.55
+- standalone_ICP：约2.8（仅BATTLE_STAT_VALUE+融合素材ISD贡献）
+- conditional_ICP：2.8+5.0×0.55=5.55（D含3张"融合"时的条件价值）
+- 若D含0张"融合"→p_available=0→conditional_ICP回到standalone_ICP=2.8
+
+此模型使框架能输出两种评分：独立价值（standalone→不加任何外部假设时该卡的最小价值）和条件价值（conditional→给定D中指名卡密度时的最优估计）。让玩家根据自身卡组做出选择。与P56-FIX-1的deckbuilding_availability/gameplay_availability分层协同——cost atom的availability_factor在deckbuilding层使用此模型的p_in_D。
 
 ### 3.5 频率限制对 ICP 的处理
 
@@ -8507,6 +8648,8 @@ MaterialRequirement {
     level_min: int | None      # 素材等级下限约束
     level_max: int | None      # 素材等级上限约束
     extra_constraints: List[str] # 其他文本约束（无法结构化的条件，如"从额外卡组特殊召唤的怪兽"等）
+    # === P56新增（FIX-6） ===
+    summon_origin_constraints: List[ScopeCondition]  # P56-FIX-6：召唤起源约束（如"从额外卡组特殊召唤的怪兽"→SUMMON_ORIGIN:FROM_EXTRA_DECK）。与extra_constraints（字符串型兜底字段）的区别：summon_origin_constraints是结构化的ScopeCondition列表，可参与specificity计算和material_availability的定量估算。提取正则：`从额外卡组特殊召唤的怪兽`→SUMMON_ORIGIN:FROM_EXTRA_DECK；`从手卡特殊召唤的怪兽`→SUMMON_ORIGIN:FROM_HAND；`仪式召唤的怪兽`→SUMMON_ORIGIN:RITUAL_SUMMONED。素材specificity受SUMMON_ORIGIN约束的影响：FROM_EXTRA_DECK→quality×0.65（约65%的场上额外卡组怪兽是正规出场的），FROM_GY→quality×0.25。P56新增·ARCH-1/FIX-6
     relational_constraints: List[RelationalConstraint]  # 素材间关系性约束（如"相同种族""属性不同""等级合计为X"等）
 }
 ```
@@ -11541,9 +11684,11 @@ trait_synergy += named_reference_synergy / max(len(D) - 1, 1)
 
 ---
 
-### 5.9 资源循环闭合环检测（Closed-Loop Engine Detection·P54新增·ARCH-2）
+### 5.9 资源循环闭合环检测（Closed-Loop Engine Detection·P54新增·P56增强·ARCH-2/FIX-3）
 
 > **设计目的**：框架的SYN维度（§5.1~§5.6）将协同价值建模为成对（pairwise）关系——TI（C的产出触发X）和TO（C被D中其他卡支援）。这种方法对于线性展开型卡组（A检索B、B检索C的简单链）足够，但对于存在"A→B→C→A"闭合循环的资源引擎卡组会系统性低估总协同价值。闭合循环产生"涌现价值"（emergent value）——3张卡协同产生的价值 > A-B协同 + B-C协同 + A-C协同。本节新增闭环检测机制，对检测到的闭合环赋予额外的loop_bonus。
+
+> **P56新增·FIX-3·跨卡片类型闭环检测增强**：P54-ARCH-2的闭环检测器在因果图构建时主要搜索怪兽→怪兽间的TI/TO因果链，对"怪兽→魔法卡→怪兽"这种跨卡片类型的资源闭环检测灵敏度不足。增强：(a) 在构建因果图时，将魔法卡（使用后进墓地的通常/速攻/仪式/永续/装备/场地魔法）和陷阱卡（使用后进墓地的通常/永续/反击陷阱）也纳入TI/TO节点——魔法/陷阱卡的使用与消耗同样产生事件（SPELL_ACTIVATED_IN_GY, TRAP_ACTIVATED_IN_GY），可作为D中怪兽的ON_*触发条件的目标；(b) 新增魔陷→怪兽的回收路径检测——若C的effect含RETURN_TO_DECK（source_location=GY, scope=EXACT_NAME+SPELL），则C能将指定魔法卡从墓地回收→形成"魔法卡进墓地→C回收魔法卡→再次使用魔法卡→魔法卡再进墓地"的跨类型闭环；(c) loop_edge类型从仅TI_MONSTER→MONSTER扩展为4种类型：TI_MONSTER→MONSTER | TI_MONSTER→SPELL | TI_SPELL→MONSTER | TI_SPELL→SPELL。检测到跨类型闭环时→若环含≥1条跨类型边→赋予cross_type_loop_bonus=loop_base_value×0.10（跨类型环路的涌现价值略低但不可忽略，因为魔法卡通常是"消耗品"而非"可循环资源"）。马格努姆示例："融合"（魔法卡）→融合召唤→"融合"进墓地→马格努姆效果①回收→"融合"再次可用→形成怪兽↔魔法卡闭环。
 
 #### 5.9.1 闭环定义
 
@@ -11927,7 +12072,7 @@ for each O_j in 对手卡组 O:
 DB = min(10, DB × 5)
 ```
 
-**P48新增·主动干扰DB子维度（GAP-17修复）**：C在对方回合具有响应型去除/无效能力时，C不仅绕过对手阻抗（防御性DB），还对对手形成主动干扰（进攻性DB）。主动干扰价值检测规则：(1) C有spell_speed≥2的效果（Quick Effect/陷阱/速攻魔法）；(2) 该效果含去除原子（DESTROY/BANISH/SPIN/BOUNCE/TRIBUTE/SEND_TO_GY）且触发文本含"对方"→主动干扰+1.0；(3) 该效果含NEGATE原子→主动干扰+1.5（无效比去除的战略打断价值更高）。主动干扰价值上限2.5（防止单一Quick Effect怪兽在DB维度中过度膨胀）。示例：巳剑之尊麁正的效果②（对方回合去除）→主动干扰+1.0；效果③（对方回合无效）→主动干扰+1.5，总计+2.5（触及上限）。影响范围：~80+张具有对方回合干扰能力的Quick Effect怪兽 |
+**P48新增·主动干扰DB子维度（GAP-17修复·P56扩展）**：C在对方回合具有响应型去除/无效能力时，C不仅绕过对手阻抗（防御性DB），还对对手形成主动干扰（进攻性DB）。主动干扰价值检测规则：(1) C有spell_speed≥2的效果（Quick Effect/陷阱/速攻魔法）；(2) 该效果含去除原子（DESTROY/BANISH/SPIN/BOUNCE/TRIBUTE/SEND_TO_GY）且触发文本含"对方"或"其他卡"（P56扩展·ARCH-2）→主动干扰+1.0；(3) 该效果含NEGATE原子→主动干扰+1.5（无效比去除的战略打断价值更高）。主动干扰价值上限2.5（防止单一Quick Effect怪兽在DB维度中过度膨胀）。**P56扩展（ARCH-2）**：触发主语检测从仅"对方"扩展为同时接受"其他卡"——若去除原子的触发主语为OTHER（见TriggerSubjectClassifier），该效果同样可在对方回合作为阻抗使用→应获得主动干扰加分。但OTHER主语的opponent_turn_surprise溢价从×1.10降为×1.05（因为"其他卡"也包含自己→自己不能对自己产生"惊喜"阻抗）。示例：马格努姆效果②（其他卡发动时→场上1张卡破坏，spell_speed=2）→主动干扰+1.0（Quick Effect去除），opponent_turn_surprise=×1.05（OTHER主语→溢价减半）。影响范围：~100+张具有对方回合干扰能力的Quick Effect怪兽（含"其他卡"主语变体） |
 
 ### 6.2 压制对手核心（Opponent Board Breaking, OBB）
 
@@ -13425,6 +13570,7 @@ Combo 发现的结果会**回补**到 D₃（SYN）中：若 C 出现在高评�
 | **same_name_limit**（同名卡投入上限） | 最多3张。影响SEARCH_ACC（自检索最多可循环2次）、ISD（被除外后剩余张数）。若已投入3张且1张被除外→ISD_discount（失去1个出场选择） | ACC/EFF |
 | **extra_deck_slot_competition**（额外卡组卡位竞争） | 15张上限。已有建模在§7的calculate_extra_deck_slot_cost中。P50扩展：需考虑"此卡和另一张卡竞争同一额外卡位时两者的边际价值对比" | EFF |
 | **named_card_synergy_density**（指定卡名关联密度） | C需要特定卡名作为素材/条件时，D中该卡名的投入密度直接影响C的可出性。密度 = 目标卡投入数 / 卡组总卡数。密度越高→间接ISD越高 | ACC/SYN |
+| **scope_driven_named_card_requirement**（效果scope驱动的隐式指名卡投入要求·P56新增·FIX-4） | 区别于SUMMON_RULE中的显式named_card_must_include（"必须用[方式]才能特殊召唤"），此类型覆盖因效果文本中用「卡名」指代了特定卡而在客观上向卡组施加的隐含投入要求。特征：(a) 效果本身是optional/可发动的（非硬出场条件）；(b) 效果文本中用「卡名」精确指代了一张或多张其他卡片；(c) 若这些指名卡不在D中或不在所需位置，该卡的价值急剧下降（如马格努姆依赖"融合"→若无"融合"→两个效果不可用→ICP暴跌至仅身板价值）。量化模型：(1) 提取C的所有EXACT_NAME scope中涉及的卡名；(2) 对每个卡名，检查D中是否有投入→若count=0→named_card_absence_penalty=ICP×(1-deckbuilding_availability)≈ICP完全折扣；(3) 若count≥1但<3→penalty递减。在EFF分母中增加named_card_slot_cost=Σ(投入的指名卡数量×0.5)。与named_card_must_include的区别：后者是硬约束（不投入→ACC=0），前者是软约束（不投入→ICP大幅折扣但卡仍可出场） | ICP/EFF |
 
 **named_card_must_include的量化模型**：
 ```
