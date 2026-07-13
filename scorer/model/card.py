@@ -617,6 +617,8 @@ class AtomEffect:
     is_token: bool = False     # 是否涉及衍生物
     restriction: str | None = None  # 额外限制描述
     source_locations_and: bool = False  # source_locations间是AND关系
+    # P45-GAP-BULLET: is_targeting在bullet子项上的附着粒度——继承Effect级targets_how
+    targets_how: TargetType = TargetType.NOT_APPLICABLE
 
 
 @dataclass

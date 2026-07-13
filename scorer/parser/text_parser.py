@@ -313,6 +313,11 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     eff.compound_trigger = build_compound_trigger(text, eff)
     eff.alternative_trigger = build_alternative_trigger(text)
     eff.atoms = extract_atoms(text, card)
+    # P45-GAP-BULLET: Effect级targets_how下推到每个原子——子项级别取对象附着
+    from model.card import TargetType
+    for a in eff.atoms:
+        if not hasattr(a, 'targets_how') or a.targets_how == TargetType.NOT_APPLICABLE:
+            a.targets_how = eff.targets_how
     eff.costs = extract_costs(text)
     # P56-ARCH-2: TriggerSubject分类
     eff.trigger_subject = classify_trigger_subject(text)
