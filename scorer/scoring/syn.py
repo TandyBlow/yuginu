@@ -282,12 +282,14 @@ def _calc_ti(card, deck):
     from registry.atom_catalog import EVENT_TO_ATOMS
     for eff in card.effects:
         tc_name = eff.trigger_condition.name if hasattr(eff.trigger_condition, 'name') else ""
-        if tc_name in {"IGNITION", "IGNITION_FROM_HAND", "PASSIVE", "PASSIVE_SUBSTITUTE",
+        if tc_name in {"IGNITION", "IGNITION_FROM_HAND", "IGNITION_FROM_PENDULUM_ZONE",
+                       "PASSIVE", "PASSIVE_SUBSTITUTE", "PENDULUM_SCALE_PASSIVE",
                        "UNKNOWN", "SUMMON_RULE", "ON_SUMMON", "ON_NORMAL_SUMMON", "ON_ANY",
                        "ON_ACTIVATION_CONDITIONAL", "ON_END_PHASE", "ON_STANDBY_PHASE",
                        "ON_MAIN_PHASE", "ON_BATTLE_PHASE", "CONDITIONAL_IGNITION_FROM_HAND",
                        "CONDITIONAL_IGNITION_FROM_GY", "CONDITIONAL_IGNITION_FROM_HAND_GY",
-                       "CONDITIONAL_IGNITION_FROM_BANISH"}:
+                       "CONDITIONAL_IGNITION_FROM_BANISH",
+                       "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE"}:
             continue
         expected_atoms = EVENT_TO_ATOMS.get(tc_name, [])
         for other in deck:

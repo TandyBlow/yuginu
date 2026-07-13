@@ -134,6 +134,12 @@ def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[
         return TC.USE_RESTRICTION
     if re.search(r'(?:可以作为|可以当作)\d+只(?:的)?(?:数量解放|解放|祭品)', text):
         return TC.USE_FACILITATION
+    # P27新增·GAP-2 MATERIAL_ROLE_FLEX: 素材角色翻转——当作调整以外的怪兽使用
+    m = re.search(r'(?:可以)?把这张卡当作调整(?:以外)?的怪兽使用', text)
+    if m:
+        preceding = text[:m.start()]
+        if '不能' not in preceding:
+            return TC.USE_FACILITATION
     return None
 
 
@@ -153,6 +159,12 @@ def _rule_passive(rule, text, card):
     # 条件性自肃: "没有...的场合，这张卡不能攻击"
     if re.search(r'没有.{0,20}(?:的场合|时).{0,5}这张卡不能', text) and '才能发动' not in text:
         return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+    # PENDULUM_SCALE_PASSIVE: 灵摆区持续自肃效果（无"发动"关键词、无触发条件）
+    # 如"自己不是X属性怪兽不能灵摆召唤"、"自己不是X属性不能灵摆召唤"
+    if (card.pendulum_scale is not None
+        and '发动' not in text
+        and re.search(r'(?:不是|没有).{0,20}(?:不能灵摆召唤|不能特殊召唤|不能召唤)', text)):
+        return TC.PENDULUM_SCALE_PASSIVE
     return None
 
 
@@ -165,7 +177,18 @@ def _rule_flip(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
 
 @register_rule("复合触发(阶段)", 5)
 def _rule_compound_phase(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
+    # §2.4.1: 被动事件→阶段复合触发（"被送去墓地的回合的结束阶段才能发动"）
     if re.search(r'(?:被[^的]+)的回合的(?:结束阶段|准备阶段)才能发动', text):
+        return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
+    # P17修复: 非被动召唤事件→阶段复合触发
+    # 如"同调召唤的回合的结束阶段才能发动"、"特殊召唤的回合的结束阶段才能发动"
+    if re.search(r'(?:同调召唤|融合召唤|超量召唤|链接召唤|连接召唤|仪式召唤|特殊召唤)的回合的(?:结束阶段|准备阶段)才能发动', text):
+        return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
+    # P42-1: 自身事件→阶段复合触发（Spirit回手等，可能无"才能发动"但含"发动"）
+    if re.search(r'(?:这张卡|此卡)(?:召唤·反转|召唤·特殊召唤|召唤·反转召唤·特殊召唤|召唤)的回合的(?:结束阶段|准备阶段)', text):
+        return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
+    # 下个准备阶段模式
+    if re.search(r'(?:被[^的]+)的下(?:个|一)(?:准备阶段|结束阶段)才能发动', text):
         return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
     return None
 
@@ -356,6 +379,12 @@ def _rule_conditional_ignition(rule: TriggerRule, text: str, card: Card) -> Opti
             return TC.CONDITIONAL_IGNITION_FROM_BANISH
         if re.search(r'这张卡在灵摆区域存在', text):
             return TC.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE
+        # IGNITION_FROM_PENDULUM_ZONE: 灵摆区无条件起动效果（自身从灵摆区特召）
+        # 灵摆效果文本含"这张卡特殊召唤"，无"时/场合"触发词和场上条件
+        if (re.search(r'(?:这张卡|此卡).{0,10}(?:特殊召唤|从灵摆区)', text)
+            and not re.search(r'(?:场合|时)', text)
+            and card.pendulum_scale is not None):
+            return TC.IGNITION_FROM_PENDULUM_ZONE
         if re.search(r'(?:自己|对方)场上.{0,15}的场合才能发动', text):
             return TC.ON_ACTIVATION_CONDITIONAL
         return TC.IGNITION
@@ -416,7 +445,8 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
     # P30-GAP-2: ON_DAMAGE_STEP子类型从底层触发条件逻辑继承，spell_speed判定路径与普通触发一致
     if tc in (TC.PASSIVE, TC.PASSIVE_SUBSTITUTE, TC.SUMMON_RULE, TC.AUTO_APPLY_ON_SUMMON,
               TC.USE_RESTRICTION, TC.USE_FACILITATION, TC.PASSIVE_META_GRANT,
-              TC.NAME_TREATED_AS_ARCHETYPE, TC.NAME_TREATED_AS_SPECIFIC_CARD):
+              TC.NAME_TREATED_AS_ARCHETYPE, TC.NAME_TREATED_AS_SPECIFIC_CARD,
+              TC.PENDULUM_SCALE_PASSIVE):
         return 0
     # P57-FIX-1: 灵摆效果spell_speed推演
     is_pendulum_zone = (hasattr(eff.activation_source, 'name') and eff.activation_source.name == "PENDULUM_ZONE")
@@ -819,16 +849,48 @@ def classify_trigger_subject(text: str):
 def build_compound_trigger(text, eff):
     """构建 CompoundTrigger 结构
     P42-1: 新增4条自身事件→阶段复合触发
+    §2.4.1: 扩展非被动召唤事件（同调召唤·融合召唤·超量召唤·链接召唤·特殊召唤）的回合复合触发（P17修复）
+    以及「下个准备阶段」NEXT_TURN 时序模式
     """
+    phase_map = {'结束阶段': 'ON_END_PHASE', '准备阶段': 'ON_STANDBY_PHASE',
+                 '战斗阶段': 'ON_BATTLE_PHASE', '主要阶段': 'ON_MAIN_PHASE'}
+    
+    # 被动事件→阶段复合触发（如 "被送去墓地的回合的结束阶段"）
     m = re.search(r'(被[^的]+)的回合的(结束阶段|准备阶段|战斗阶段|主要阶段)', text)
     if m:
-        phase_map = {'结束阶段': 'ON_END_PHASE', '准备阶段': 'ON_STANDBY_PHASE',
-                     '战斗阶段': 'ON_BATTLE_PHASE', '主要阶段': 'ON_MAIN_PHASE'}
         return CompoundTrigger(
             primary_trigger=m.group(1),
             secondary_constraint=phase_map.get(m.group(2), 'ON_END_PHASE'),
             temporal_relation="SAME_TURN"
         )
+    
+    # P17修复: 非被动召唤事件→阶段复合触发（如 "同调召唤的回合的结束阶段"）
+    summon_event_patterns = [
+        (r'(?:同调召唤|シンクロ召喚)的回合的', 'ON_SYNCHRO_SUMMON'),
+        (r'(?:融合召唤|フュージョン召喚)的回合的', 'ON_FUSION_SUMMON'),
+        (r'(?:超量召唤|エクシーズ召喚|XYZ召唤)的回合的', 'ON_XYZ_SUMMON'),
+        (r'(?:链接召唤|リンク召喚|连接召唤)的回合的', 'ON_LINK_SUMMON'),
+        (r'(?:仪式召唤|リチュー召喚)的回合的', 'ON_RITUAL_SUMMON'),
+        (r'特殊召唤的回合的', 'ON_SPECIAL_SUMMON'),
+    ]
+    for pat, primary in summon_event_patterns:
+        ms = re.search(pat + r'(结束阶段|准备阶段|战斗阶段|主要阶段)', text)
+        if ms:
+            return CompoundTrigger(
+                primary_trigger=primary,
+                secondary_constraint=phase_map.get(ms.group(1), 'ON_END_PHASE'),
+                temporal_relation="SAME_TURN"
+            )
+    
+    # 下个准备阶段/下个XXX阶段（NEXT_TURN 时序）
+    m_next = re.search(r'(被[^的]+)的下(?:个|一)(准备阶段|结束阶段|战斗阶段|主要阶段)', text)
+    if m_next:
+        return CompoundTrigger(
+            primary_trigger=m_next.group(1),
+            secondary_constraint=phase_map.get(m_next.group(2), 'ON_STANDBY_PHASE'),
+            temporal_relation="NEXT_TURN"
+        )
+    
     # P42-1: 自身事件→阶段复合触发（Spirit回手等）
     self_patterns = [
         (r'(?:这张卡|此卡)(?:召唤·反转)的回合的(结束阶段|准备阶段|战斗阶段|主要阶段)', 'ON_SELF_SUMMONED_OR_FLIPPED'),
@@ -839,8 +901,6 @@ def build_compound_trigger(text, eff):
     for pat, primary in self_patterns:
         m2 = re.search(pat, text)
         if m2:
-            phase_map = {'结束阶段': 'ON_END_PHASE', '准备阶段': 'ON_STANDBY_PHASE',
-                         '战斗阶段': 'ON_BATTLE_PHASE', '主要阶段': 'ON_MAIN_PHASE'}
             return CompoundTrigger(
                 primary_trigger=primary,
                 secondary_constraint=phase_map.get(m2.group(1), 'ON_END_PHASE'),
