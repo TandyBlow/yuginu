@@ -7,7 +7,7 @@ import re
 from typing import Optional
 from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition,
-    FrequencyRestriction, ActivationSource,
+    FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
 )
 
 from parser.trigger_detector import (
@@ -22,6 +22,7 @@ from parser.scope_extractor import extract_scope
 from parser.cost_extractor import extract_costs
 from parser.lock_extractor import extract_locks
 from parser.legacy_parser import apply_legacy_fallback
+from parser.meta_effect_detector import detect_passive_meta_grant
 
 T = TriggerCondition  # shorthand
 
@@ -319,6 +320,21 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     # P49-FIX-1: activation_source——效果发动源位置提取
     eff.activation_source = _extract_activation_source(text, eff)
 
+    # P54-FIX-7: PASSIVE_META_GRANT自动检测——赋予他者属性的PASSIVE效果
+    if eff.trigger_condition == TriggerCondition.PASSIVE_META_GRANT:
+        meta_type, meta_scope, target_type = detect_passive_meta_grant(text)
+        if meta_type is not None:
+            # 为PASSIVE_META_GRANT效果构建MetaEffectGrant原子
+            atom = AtomEffect(
+                type='META_EFFECT_GRANT',
+                base_value=_default_meta_base_value(meta_type),
+                meta_effect_type=meta_type,
+                meta_effect_scope=meta_scope,
+                meta_effect_target_type=target_type,
+                data_source_layer='L0_TEXT_EXTRACTABLE',
+            )
+            eff.atoms.append(atom)
+
     # P52-ARCH-3: 旧卡文本回退解析器
     apply_legacy_fallback(eff, card, text)
 
@@ -571,3 +587,27 @@ def _detect_conditional_amplification(eff, card, text):
         P_amplification_condition_met=max(0.1, min(0.9, P_amplification)),
     )
     eff.amplification_original_text = amp_text
+
+
+# ===== P54-FIX-7: meta-effect base_value默认值 =====
+
+def _default_meta_base_value(meta_type: MetaEffectType) -> float:
+    """返回元效果类型的默认base_value
+    
+    §2.3.2.1规范：
+    - META_SPELL_SPEED_UPGRADE: 3.0~5.0
+    - META_PROTECTION_GRANT: 1.5~3.5
+    - META_ATK_DEF_AURA: 0.5~2.0
+    - META_ACTIVATION_TIMING_EXPAND: 2.0~4.0
+    - META_COUNTER_PROTECTION: 1.8~3.5
+    - META_NEGATION_IMMUNITY_GRANT: 2.0~3.0
+    """
+    defaults = {
+        MetaEffectType.META_SPELL_SPEED_UPGRADE: 3.5,
+        MetaEffectType.META_PROTECTION_GRANT: 2.5,
+        MetaEffectType.META_ATK_DEF_AURA: 1.0,
+        MetaEffectType.META_ACTIVATION_TIMING_EXPAND: 2.5,
+        MetaEffectType.META_COUNTER_PROTECTION: 2.5,
+        MetaEffectType.META_NEGATION_IMMUNITY_GRANT: 2.5,
+    }
+    return defaults.get(meta_type, 2.5)

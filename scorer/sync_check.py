@@ -8,7 +8,69 @@ sync_check.py — 文档←代码单向同步管线（P52-ARCH-5）
 
 import re
 import sys
+import os
 from collections import defaultdict
+
+# ===== 节名与文档标题映射 =====
+
+# sync_check.py用简短的§标记名指代文档中实际的markdown标题
+SECTION_MAP = {
+    # §标记名 → 文档标题正则（按优先级匹配）
+    "§2.4 触发条件枚举": [
+        r'###\s+2\.4\.0\.3',           # ON_DESTROYED owner细分
+        r'###\s+2\.4\.1',               # CompoundTrigger  
+        r'###\s+2\.4\.3',               # AlternativeTrigger
+        r'###\s+2\.4\.2',               # TriggerConstraint
+        # 通用回退：找"枚举值 | 中文文本模式"表格
+        r'\|\s*枚举值\s*\|\s*中文文本模式\s*\|',
+    ],
+    "§2.5 频率限制枚举": [
+        r'###\s+2\.5\s+频率限制类型枚举',
+    ],
+    "§3.2.1 原子类型枚举": [
+        r'###\s+3\.2\.1',
+        r'###\s+3\.2\.1\s+原子类型枚举',
+    ],
+    "§3.2.2 cost类型枚举": [
+        r'###\s+3\.2\.2',
+        r'###\s+3\.2\.2\s+cost类型枚举',
+    ],
+    "§3.1 scope条件枚举": [
+        r'###\s+3\.1',
+        r'###\s+3\.1\s+scope条件',
+    ],
+    "§5.5 角色类型枚举": [
+        r'###\s+5\.5',
+        r'###\s+5\.5\s+角色类型枚举',
+    ],
+}
+
+
+def _find_section_start(content: str, section_key: str) -> int:
+    """在文档中找到对应节名的起始位置
+    
+    使用SECTION_MAP中的正则模式按优先级匹配，
+    找到后返回表格区域起始位置（标题后的第一个"|"字符偏移）
+    """
+    if section_key not in SECTION_MAP:
+        # 回退：直接搜索原始节名
+        pattern = re.escape(section_key)
+        m = re.search(pattern, content)
+        return m.end() if m else -1
+    
+    for pattern in SECTION_MAP[section_key]:
+        m = re.search(pattern, content)
+        if m:
+            # 从匹配点向后找到第一个表格行"| 枚举值 |"或"| 值 |"或"| code_gen_ident |"
+            after = content[m.end():m.end() + 8000]
+            # 找枚举表的实际起始（第一个非标题的表格行）
+            table_start = re.search(r'\|\s*([A-Za-z_\u4e00-\u9fff][^|]*?)\s*\|', after)
+            if table_start:
+                return m.end() + table_start.start()
+            return m.end()
+    
+    return -1
+
 
 # ===== 文档枚举表提取 =====
 
@@ -21,22 +83,30 @@ def extract_enum_from_doc(doc_path: str, section: str) -> list[tuple[str, str]]:
         content = f.read()
     
     # 查找对应节
-    section_pattern = re.escape(section)
-    section_match = re.search(rf'{section_pattern}', content)
-    if not section_match:
+    start = _find_section_start(content, section)
+    if start < 0:
         return []
     
     # 从该节开始提取表格行
-    start = section_match.end()
-    section_content = content[start:start + 5000]  # 取足够大的范围
+    section_content = content[start:start + 8000]  # 取足够大的范围
     
     entries = []
-    # 匹配表格行: | code_gen_ident | description | ...
+    # 匹配表格行: | CODE_IDENT | description | ...
+    # 支持两种格式：
+    # 格式A（有code_gen_ident列）：| ENUM_VALUE | 中文文本模式 | 说明 |
+    # 格式B（无code_gen_ident列）：直接将第一列作为code_gen_ident
     table_pattern = r'\|\s*([A-Za-z_][A-Za-z0-9_]*)\s*\|\s*([^|\n]+?)\s*\|'
     for m in re.finditer(table_pattern, section_content):
         ident = m.group(1).strip()
         desc = m.group(2).strip()
-        if ident and ident not in ('enum', '值', 'code_gen_ident', 'Value'):
+        # 跳过表格标题行和无关行
+        if ident and ident not in (
+            '枚举值', '值', 'code_gen_ident', 'Value',
+            '------', '-----', '----',
+            '语义类别', '模板ID', '标准措辞模板',
+            '现行OCG术语', '来源', '方法', '说明',
+            '枚举值', '中文文本模式',
+        ):
             entries.append((ident, desc))
     
     return entries
@@ -81,9 +151,11 @@ def check_sync(doc_path: str, code_path: str,
     """
     results = {}
     
-    for doc_section, enum_name in checks:
+    for doc_section, enum_name, enum_file in checks:
         doc_entries = extract_enum_from_doc(doc_path, doc_section)
-        code_members = extract_enum_from_code(code_path, enum_name)
+        # 尝试从指定文件提取枚举，回退到code_path
+        actual_file = enum_file if os.path.exists(enum_file) else code_path
+        code_members = extract_enum_from_code(actual_file, enum_name)
         
         doc_idents = {ident for ident, _ in doc_entries}
         
@@ -127,15 +199,15 @@ def main():
         print(f"Warning: model/card.py not found at {code_path}")
         code_path = os.path.join(os.path.dirname(__file__), '..', 'scorer', 'model', 'card.py')
     
-    # 定义检查项：(文档§节, 代码Enum名)
+    # 定义检查项：(文档§节key, 代码Enum名, 代码文件路径)
     checks = [
         # P52-ARCH-5规范：枚举表需含code_gen_ident列
-        ("§2.4 触发条件枚举", "TriggerCondition"),
-        ("§2.5 频率限制枚举", "FrequencyRestriction"),
-        ("§3.2.1 原子类型枚举", "AtomEffect"),  # ATOM_CATALOG keys
-        ("§3.2.2 cost类型枚举", "CostAtom"),     # COST_* types
-        ("§3.1 scope条件枚举", "ScopeCondition"),
-        ("§5.5 角色类型枚举", "role_scores"),    # classify_roles_full
+        ("§2.4 触发条件枚举", "TriggerCondition", code_path),
+        ("§2.5 频率限制枚举", "FrequencyRestriction", code_path),
+        ("§3.2.1 原子类型枚举", "AtomType", code_path),
+        ("§3.2.2 cost类型枚举", "CostType", code_path),
+        ("§3.1 scope条件枚举", "ScopeConditionType", code_path),
+        ("§5.5 角色类型枚举", "RoleType", code_path),
     ]
     
     if not os.path.exists(doc_path) or not os.path.exists(code_path):
