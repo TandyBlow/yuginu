@@ -239,6 +239,7 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
         effect.condition_text + effect.effect_text
     ))
     self_select_discount = 0.65 if opponent_self_select else 1.0
+    max_atom_value = 0.0
 
     for atom in effect.atoms:
         base = atom.base_value
@@ -348,10 +349,16 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
         # P44-GAP-3: 对方自选去除折扣
         if atom.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
             atom_value *= self_select_discount
-        # P45-DIV-FLEX: CHOOSE_ONE模态灵活性溢价
-        if effect.frequency_restriction == FrequencyRestriction.CHOOSE_ONE_PER_TURN:
-            atom_value *= 1.15  # 多选项可选=灵活性溢价15%
         total += atom_value
+        max_atom_value = max(max_atom_value, atom_value)
+
+    # P45-DIV-FLEX: CHOOSE_ONE模态灵活性溢价
+    # §3.3 公式: flexibility_bonus = 0.3 × (num_options - 1)
+    # 聚合方式: max(bullet_ICP) + flexibility_bonus
+    if effect.frequency_restriction == FrequencyRestriction.CHOOSE_ONE_PER_TURN and len(effect.atoms) > 1:
+        n = len(effect.atoms)
+        flexibility_bonus = 0.3 * (n - 1)
+        total = max_atom_value + flexibility_bonus
 
     # P55-ARCH-2: ConditionalEffectAmplification——条件性效果增强
     if effect.conditional_amplification is not None:
