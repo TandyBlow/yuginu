@@ -305,7 +305,10 @@ def _calc_ti(card, deck):
                         if (atom.type or "") in expected_atoms:
                             if _card_in_atom_scope(card, atom):
                                 spec = _get_atom_scope_specificity(atom)
-                                score += 0.4 * spec
+                                # §2.6 is_mandatory 对 TO 匹配的影响：
+                                # D中触发源的is_mandatory决定触发概率
+                                trigger_prob = 1.0 if o_eff.is_mandatory else 0.8
+                                score += 0.4 * spec * trigger_prob
                                 if card.archetypes & other.archetypes: score += 0.2
                                 if _get_atom_scope_specificity(atom) < 0.3:
                                     score = min(score, score - 0.35 + min(0.35, 0.35 * 3))
@@ -323,6 +326,9 @@ def _calc_to(card, deck):
     for eff in card.effects:
         for atom in eff.atoms:
             at = atom.type or ""
+            # §2.6 is_mandatory 对 TI 匹配的影响：
+            # is_mandatory=True 的原子触发概率 = 1.0；False = 0.8
+            trigger_prob = 1.0 if eff.is_mandatory else 0.8
             for other in deck:
                 if other.name == card.name: continue
                 for o_eff in other.effects:
@@ -335,7 +341,7 @@ def _calc_to(card, deck):
                         if _atom_produces_event(at, tc_name):
                             if _card_in_atom_scope(other, atom):
                                 spec = _get_atom_scope_specificity(atom)
-                                score += 0.3 * spec
+                                score += 0.3 * spec * trigger_prob
                                 if card.archetypes & other.archetypes: score += 0.2
                                 if _get_atom_scope_specificity(atom) < 0.3:
                                     score = min(score, score - 0.35 + min(0.35, 0.35 * 3))

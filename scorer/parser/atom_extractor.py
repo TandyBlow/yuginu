@@ -6,7 +6,7 @@ parser/atom_extractor.py — 原子效果提取
 import re
 from model.card import Card, CardType, AtomEffect, ScopeCondition
 from parser.scope_extractor import extract_scope
-from parser.anaphoric_resolver import resolve_anaphoric_reference, extract_antecedent_scope
+from parser.anaphoric_resolver import resolve_anaphoric_references, extract_antecedent_scope
 
 
 def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
@@ -16,9 +16,15 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     atoms: list[AtomEffect] = []
 
     # P54-ARCH-3: 解析照应词指代
-    resolved_text, anaphoric_info = resolve_anaphoric_reference(text, text, "")
-    if anaphoric_info.get("consumed_count", 0) > 0:
-        text = resolved_text  # 使用解析后的文本
+    anaphoric_result = resolve_anaphoric_references(text, text, "")
+    if anaphoric_result["consumed_count"] > 0:
+        text = anaphoric_result["modified_text"]  # 使用解析后的文本（照应词已被替换标记）
+        # 若照应词解析出scope条件，附加到后续原子的scope提取
+        _anaphoric_scope = anaphoric_result.get("resolved_scope", [])
+        _anaphoric_pos = anaphoric_result.get("apply_to_atoms_after_position", -1)
+    else:
+        _anaphoric_scope = []
+        _anaphoric_pos = -1
 
     is_negate = _is_negate_context(text)
 
@@ -137,6 +143,18 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
 
     # P56-FIX-2: RETURN_TO_DECK 位置子类型标记
     _annotate_return_position(atoms, text)
+
+    # P54-ARCH-3: 照应词scope注入——将解析出的scope附加到所有原子
+    if _anaphoric_scope:
+        for atom in atoms:
+            if not hasattr(atom, 'scopes_groups') or not atom.scopes_groups:
+                atom.scopes_groups = [_anaphoric_scope] if _anaphoric_scope else []
+            else:
+                # 将anaphoric scope添加到第一组scope中
+                for sg in atom.scopes_groups:
+                    for s in _anaphoric_scope:
+                        if s not in sg:
+                            sg.append(s)
 
     # P56-ARCH-4: 后处理：为原子标记数据来源层级
     annotate_data_source(atoms)
