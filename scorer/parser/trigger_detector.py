@@ -584,10 +584,10 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
         return FrequencyRestriction.HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF
     if re.search(r'\u300c[^\u300d]+\u300d在1回合只能发动1张', text):
         return FrequencyRestriction.HARD_OPT_CARDNAME_VARIANT_LAUNCH
-    if re.search(r'这个卡名的[\u2460-\u2473]+效果1回合各能使用1次', text):
+    if re.search(r'这个卡名的[\u2460-\u2473]+的?效果1回合各能使用1次', text):
         return FrequencyRestriction.HARD_OPT_PER_EFFECT
     # HARD_OPT_PER_EFFECT_VARIANT——"可以各使用1次"措辞变体（交换"各"位置）
-    if re.search(r'这个卡名的[\u2460-\u2473]+效果1回合可以各使用1次', text):
+    if re.search(r'这个卡名的[\u2460-\u2473]+的?效果1回合可以各使用1次', text):
         return FrequencyRestriction.HARD_OPT_PER_EFFECT
     # P52-FIX-8: TWICE_PER_TURN——"1回合最多2次"
     if re.search(r'1回合(?:最多|可以)2次', text):
@@ -598,8 +598,11 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     # SOFT_OPT_PER_EFFECT——"这个效果1回合只能使用1次"(单个效果软限制)
     if re.search(r'这个效果1回合只能使用(\d+)次', text):
         return FrequencyRestriction.SOFT_OPT_PER_EFFECT
-    # OR_OUTPUT_ONE_PER_TURN——"其中任意1个1回合1次"
-    if re.search(r'其中任意1个', text) and '1回合' in text:
+    # OR_OUTPUT_ONE_PER_TURN——产出侧二选一（"加入手卡或特殊召唤"等，非"从以下效果选择"格式）
+    # §2.5: 匹配A或B模式（A=动作/产出, B=动作/产出），排除scopes的"从A或B"来源选择
+    # 需二次确认——要求"或"前后均为动作词（特殊召唤/加入手卡/送去墓地/除外/回到/破坏等），
+    # 而非位置词（手卡/墓地/卡组/场上等），以区分"从手卡或墓地"这类来源选择
+    if re.search(r'(加入手卡或特殊召唤|(?:特殊召唤|加入手卡|送去墓地|除外|回到|破坏|解放|丢弃|抽卡).*?或.*?(?:特殊召唤|加入手卡|送去墓地|除外|回到|破坏|解放|丢弃|抽卡))', text):
         return FrequencyRestriction.OR_OUTPUT_ONE_PER_TURN
     # P49-FIX-5: HARD_OPT_PER_EFFECT_SINGLE——"那个效果1回合只能使用1次"
     if re.search(r'那个效果1回合只能使用1次', text):
