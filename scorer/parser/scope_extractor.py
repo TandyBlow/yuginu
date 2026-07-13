@@ -133,6 +133,15 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     if re.search(r'仪式召唤的怪兽', text):
         primary.append(ScopeCondition(scope_type="SUMMON_ORIGIN", value="RITUAL_SUMMONED"))
 
+    # P30-GAP-4: BATTLE_REFERENCE 战斗上下文指代 ScopeCondition 类型
+    # 战斗触发（ON_DAMAGE_STEP / ON_BATTLE_DESTROYED 等）的效果文本中检测战斗参战指代
+    # 文本模式：「那只自己怪兽」「那只怪兽」「进行战斗的那只怪兽」「那只此怪兽」
+    if re.search(r'(?:进行战斗的)?那只(?:自己|此)?怪兽', text):
+        primary.append(ScopeCondition(scope_type="BATTLE_REFERENCE", value="BATTLE_PARTICIPANT"))
+    # P49-FIX-9扩展：「那1只破坏的怪兽」「那1只被破坏的怪兽」
+    if re.search(r'那1只(?:被)?破坏的怪兽', text):
+        primary.append(ScopeCondition(scope_type="BATTLE_REFERENCE", value="BATTLE_DESTROYED_TARGET"))
+
     if primary:
         scopes.append(primary)
 
