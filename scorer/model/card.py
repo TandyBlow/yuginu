@@ -218,6 +218,12 @@ class LinkState(Enum):
     NOT_LINKED = auto()       # 非连接状态
 
 
+class GeminiState(Enum):
+    """P45: 二重怪兽当前状态"""
+    NORMAL_STATE = auto()    # 视为通常怪兽
+    EFFECT_STATE = auto()    # 再度召唤后获得效果
+
+
 class SummonOriginScope(Enum):
     """P56-ARCH-1: SUMMON_ORIGIN素材约束"""
     FROM_EXTRA_DECK = auto()
@@ -833,7 +839,7 @@ class Card:
     # P50-ARCH-1: 状态条件自毁
     conditional_self_destruct: ConditionalSelfDestruct | None = None
     # P45: 二重怪兽状态 / 同盟装备目标 / 陷阱怪兽数值
-    gemini_state: str | None = None  # "NORMAL_STATE" / "EFFECT_STATE"
+    gemini_state: GeminiState | None = None
     union_equipped_to: str | None = None
     trap_monster_atk: int | None = None
     trap_monster_def: int | None = None
