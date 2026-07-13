@@ -702,14 +702,15 @@ def _post_success_self_destruct_cost(card: Card) -> float:
     "那之后，这张卡破坏"——不是cost/状态条件自毁
     """
     total_penalty = 0.0
-    for effect in card.effects:
+    for effect in (card.effects + card.pendulum_effects):
         for atom in effect.atoms:
             if atom.self_destruct_consequence:
-                base = -1.5  # 基准：失去场上存在
-                if card.pendulum_scale is not None:
-                    base *= 0.55  # 灵摆回收折扣
-                elif card.monster_type and card.monster_type.name == "PENDULUM":
-                    base *= 0.55
+                is_pendulum = (card.pendulum_scale is not None
+                               or (card.monster_type and card.monster_type.name == "PENDULUM"))
+                if is_pendulum:
+                    base = -1.5 * 0.55  # 灵摆：表侧进额外→可回收，net≈-0.83
+                else:
+                    base = -2.5  # 非灵摆：永久损失场上存在+墓地资源位置
                 # 检查自身墓地触发效果（补偿）
                 has_gy_compensation = any(
                     ef2.trigger_condition.name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
