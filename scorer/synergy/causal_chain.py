@@ -136,6 +136,8 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
     # 构建因果图
     graph: dict[str, set[str]] = {}  # card_name -> set of triggered card names
     card_types: dict[str, str] = {}  # card_name -> "MONSTER" / "SPELL" / "TRAP" / "PENDULUM"
+    # P56-FIX-3: loop_edge types: record which edge types exist
+    loop_edges: dict[tuple[str, str], str] = {}  # (from, to) -> edge_type
     
     for c in deck:
         graph.setdefault(c.name, set())
@@ -161,6 +163,53 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                             tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
                             if tc_name == event:
                                 graph[c.name].add(other.name)
+                                # P56-FIX-3: classify loop edge type
+                                from_ct = card_types.get(c.name, "MONSTER")
+                                to_ct = card_types.get(other.name, "MONSTER")
+                                edge_type = f"TI_{from_ct}->{to_ct}"
+                                loop_edges[(c.name, other.name)] = edge_type
+        
+        # P56-FIX-3(b): 魔陷→怪兽的回收路径检测
+        # 若C怪兽的effect含RETURN_TO_DECK（source_location=GY, scope=EXACT_NAME+SPELL）
+        # 则C能将指定魔法卡从墓地回收→形成"魔法卡进墓地→C回收魔法卡"跨类型闭环
+        for eff in c.effects:
+            for atom in eff.atoms:
+                if atom.type in ("RECOVER_TO_DECK", "RECOVER_TO_HAND", "RECOVER_TO_FIELD"):
+                    for scopes in atom.scopes_groups:
+                        for scope in scopes:
+                            if scope.scope_type == "EXACT_NAME":
+                                # 检查被回收的卡是否为魔陷
+                                target_name = scope.value
+                                for other in deck:
+                                    if other.name == target_name and other.card_type.name in ("SPELL", "TRAP"):
+                                        # 怪兽→魔陷的回收路径
+                                        graph[c.name].add(other.name)
+                                        loop_edges[(c.name, other.name)] = "TI_MONSTER->SPELL"
+        
+        # P56-FIX-3(a): 魔法/陷阱卡使用后进墓地产生事件
+        # SPELL_ACTIVATED_IN_GY / TRAP_ACTIVATED_IN_GY
+        if c.card_type.name in ("SPELL", "TRAP"):
+            # 魔法/陷阱卡使用后进墓地→可作为D中怪兽的ON_*触发条件目标
+            spell_trap_events = []
+            if c.card_type.name == "SPELL":
+                spell_trap_events.append("SPELL_ACTIVATED_IN_GY")
+                # 特定类型魔法的细化
+                if c.spell_type and c.spell_type.name in ("NORMAL", "QUICKPLAY", "RITUAL"):
+                    spell_trap_events.append("ON_SENT_TO_GY")  # 通常/速攻/仪式魔法使用后进墓
+            elif c.card_type.name == "TRAP":
+                spell_trap_events.append("TRAP_ACTIVATED_IN_GY")
+                if c.trap_type and c.trap_type.name in ("NORMAL", "COUNTER"):
+                    spell_trap_events.append("ON_SENT_TO_GY")  # 通常/反击陷阱使用后进墓
+            
+            for sp_event in spell_trap_events:
+                for other in deck:
+                    if other.name == c.name:
+                        continue
+                    for o_eff in other.effects:
+                        tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
+                        if tc_name == sp_event or tc_name == "ON_ANY":
+                            graph[c.name].add(other.name)
+                            loop_edges[(c.name, other.name)] = f"TI_{ct}->{card_types.get(other.name, 'MONSTER')}"
     
     # P57-ARCH-4: 灵摆怪兽的额外卡组闭环
     for c in deck:
@@ -190,6 +239,29 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                 types_in_loop = {card_types.get(n.split("@")[0], "MONSTER") for n in loop}
                 if len(types_in_loop) >= 2:
                     loop_value += loop_value * 0.10  # cross_type_loop_bonus
+                
+                # P56-FIX-3(c): loop_edge types check — 需要含至少1种跨类型边
+                edge_types_in_loop: set[str] = set()
+                for i in range(len(loop)):
+                    from_node = loop[i]
+                    to_node = loop[(i + 1) % len(loop)]
+                    from_base = from_node.split("@")[0]
+                    to_base = to_node.split("@")[0]
+                    if (from_base, to_base) in loop_edges:
+                        edge_types_in_loop.add(loop_edges[(from_base, to_base)])
+                    elif (from_base, to_node) in loop_edges:  # also check with @ suffix
+                        edge_types_in_loop.add(loop_edges[(from_base, to_node)])
+                # cross_type_loop_bonus requires at least 1 cross-type edge
+                has_cross_type_edge = any(
+                    "MONSTER->SPELL" in e or "SPELL->MONSTER" in e or 
+                    "MONSTER->TRAP" in e or "TRAP->MONSTER" in e or
+                    "SPELL->TRAP" in e or "TRAP->SPELL" in e or
+                    "PENDULUM->SPELL" in e or "PENDULUM->TRAP" in e
+                    for e in edge_types_in_loop
+                )
+                if has_cross_type_edge and len(types_in_loop) < 2:
+                    # Force cross-type bonus when there are cross-type edges
+                    loop_value += loop_value * 0.10
                 
                 # P57-ARCH-4: 跨区域环路额外bonus
                 if any("@EXTRA" in n for n in loop):

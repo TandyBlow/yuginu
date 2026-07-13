@@ -1089,3 +1089,154 @@ def scope_driven_named_card_requirement(card: Card, deck: list[Card]) -> dict:
         'named_cards_missing': missing,
         'slot_cost': min(slot_cost, 3.0),
     }
+
+
+# ===== P56-FIX-5: named_card_cost_dependency =====
+
+def named_card_cost_dependency(card: Card, deck: list[Card]) -> dict[str, float]:
+    """P56-FIX-5: cost availability对指名卡依赖的联动折扣
+    
+    当cost的scope约束为EXACT_NAME类型时，cost的availability因子必须同时反映：
+    (a) 该指名卡是否在D中（deckbuilding层）
+    (b) 该指名卡是否在所需位置（gameplay层）
+    (c) 该指名卡在该位置上的数量（若仅1张且已被消耗→cost不可用）
+    
+    公式：P(cost_available) = P(card_in_D) × P(card_in_location | card_in_D) × P(card_not_yet_consumed | card_in_D)
+    
+    返回: dict[cost_type_or_name -> P(cost_available)]
+    """
+    from probability_tables import NAMED_CARD_LOCATION_PROB
+    
+    result: dict[str, float] = {}
+    
+    for effect in card.effects:
+        for cost in effect.costs:
+            # 收集此cost涉及的所有指名卡
+            named_cards: set[str] = set()
+            target_location: str = "DECK"  # 默认所需位置
+            
+            if cost.scope and cost.scope.scope_type == "EXACT_NAME":
+                named_cards.add(cost.scope.value)
+            for sc in cost.scope_constraints:
+                if sc.scope_type == "EXACT_NAME":
+                    named_cards.add(sc.value)
+                if sc.scope_type == "LOCATION":
+                    target_location = sc.value
+            
+            # 推断cost所需位置
+            if cost.type in ("COST_BANISH_FROM_DECK_NAMED",):
+                target_location = "DECK"
+            elif cost.type in ("COST_BANISH", "COST_BANISH_SELF_FROM_GY"):
+                target_location = "GY"
+            elif cost.type in ("COST_BANISH_SELF", "COST_BANISH_SELF_FROM_FIELD"):
+                target_location = "FIELD"
+            elif cost.type == "COST_BANISH_FROM_HAND":
+                target_location = "HAND"
+            elif cost.type == "COST_DISCARD":
+                target_location = "HAND"
+            elif cost.type in ("COST_BANISH_SELF", "COST_TRIBUTE_SELF"):
+                target_location = "FIELD"
+            
+            if not named_cards:
+                # 非指名cost→使用通用availability（已在populate中设置）
+                result[cost.type] = cost.deckbuilding_availability * cost.gameplay_availability
+                continue
+            
+            # 对每个指名卡计算三级概率
+            for card_name in named_cards:
+                # (a) P(card_in_D): 该指名片是否在D中
+                count_in_D = sum(1 for c in deck if c.name == card_name)
+                deck_counts = {0: 0.0, 1: 0.33, 2: 0.67, 3: 1.0}
+                P_in_D = deck_counts.get(min(count_in_D, 3), 1.0)
+                
+                # (b) P(card_in_location | card_in_D): 该指名卡在该位置上的概率
+                P_in_location = NAMED_CARD_LOCATION_PROB.get(target_location, 0.60)
+                
+                # (c) P(card_not_yet_consumed | card_in_D): 该卡尚未被消耗
+                # 若仅1张且消耗型cost→不可用；2~3张→部分可用
+                if cost.type in ("COST_BANISH", "COST_DESTROY_OWN", "COST_TRIBUTE",
+                                 "COST_BANISH_FROM_DECK_NAMED", "COST_SEND_TO_GY"):
+                    # 消耗型cost：复数copy增加可用概率
+                    P_not_consumed = min(count_in_D / 3.0, 1.0) if count_in_D > 0 else 0.0
+                else:
+                    P_not_consumed = 0.80  # 非消耗型cost默认高可用
+                
+                # 合成：P(cost_available)
+                P_cost_available = P_in_D * P_in_location * P_not_consumed
+                key = f"{cost.type}:{card_name}"
+                result[key] = min(P_cost_available, 1.0)
+    
+    return result
+
+
+# ===== P56-FIX-1: deckbuilding_availability recompute from D =====
+
+def recompute_deckbuilding_availability_from_deck(card: Card, deck: list[Card]):
+    """P56-FIX-1/P56-FIX-5: 当D数据可得时，重新计算CostAtom的deckbuilding_availability
+    
+    对于scope为EXACT_NAME的cost，基于D中实际卡数设置精确值：
+      0张 → 0.0（cost完全不可用）
+      1张 → 0.33
+      2张 → 0.67
+      3张 → 1.0
+    
+    对于非指名cost，保持parse-time默认值（保守估计0.67）
+    """
+    deck_counts_map = {0: 0.0, 1: 0.33, 2: 0.67, 3: 1.0}
+    
+    all_effects = list(card.effects) + list(card.pendulum_effects)
+    for effect in all_effects:
+        for cost in effect.costs:
+            # 收集指名卡
+            named_cards: set[str] = set()
+            if cost.scope and cost.scope.scope_type == "EXACT_NAME":
+                named_cards.add(cost.scope.value)
+            for sc in cost.scope_constraints:
+                if sc.scope_type == "EXACT_NAME":
+                    named_cards.add(sc.value)
+            
+            if named_cards:
+                # 取所有指名卡中count的最小值（最保守估计——"最缺的那个card"决定可得性）
+                min_count = 3
+                for card_name in named_cards:
+                    count_in_D = sum(1 for c in deck if c.name == card_name)
+                    min_count = min(min_count, count_in_D)
+                cost.deckbuilding_availability = deck_counts_map.get(min(min_count, 3), 0.0)
+            # 非指名cost保持parse-time默认值不变
+
+
+# ===== P56-FIX-5 helper: 更新CostAtom的gameplay_availability =====
+
+def recompute_gameplay_availability_for_named_costs(card: Card):
+    """P56-FIX-5: 对于指名卡cost，精细计算gameplay_availability
+    
+    基于cost类型和所需位置推断gameplay层动态可得性。
+    
+    通用cost（如"丢弃1张手卡"≈0.90）远高于指名卡特定位置cost（如"除外墓地的「融合」"≈0.44）
+    """
+    from probability_tables import NAMED_CARD_LOCATION_PROB
+    
+    all_effects = list(card.effects) + list(card.pendulum_effects)
+    for effect in all_effects:
+        for cost in effect.costs:
+            # 检测是否有EXACT_NAME scope
+            has_named = bool(cost.scope and cost.scope.scope_type == "EXACT_NAME")
+            if not has_named:
+                has_named = any(sc.scope_type == "EXACT_NAME" for sc in cost.scope_constraints)
+            
+            if has_named:
+                # 推断所需位置
+                target_location = "GY"  # 默认墓地（最常见的指名cost位置）
+                if cost.type in ("COST_BANISH_FROM_DECK_NAMED",):
+                    target_location = "DECK"
+                elif cost.type in ("COST_BANISH_SELF", "COST_TRIBUTE_SELF", "COST_BANISH_SELF_FROM_FIELD"):
+                    target_location = "FIELD"
+                elif cost.type == "COST_DISCARD":
+                    target_location = "HAND"
+                elif cost.type == "COST_BANISH_FROM_HAND":
+                    target_location = "HAND"
+                
+                # P(card_in_location | card_in_D) × P(card_not_yet_consumed)
+                P_in_location = NAMED_CARD_LOCATION_PROB.get(target_location, 0.55)
+                P_not_consumed = 0.80  # 默认80%未被消耗
+                cost.gameplay_availability = min(P_in_location * P_not_consumed, 0.95)

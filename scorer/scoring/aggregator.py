@@ -17,6 +17,12 @@ def score_card(card: Card, deck: list[Card],
                opponent_deck: list[Card] | None = None,
                combo_paths: list | None = None) -> dict:
     """对单张卡评分"""
+    # P56-FIX-1: 用D数据重新计算deckbuilding_availability和gameplay_availability
+    from scoring.icp import (recompute_deckbuilding_availability_from_deck,
+                             recompute_gameplay_availability_for_named_costs)
+    recompute_deckbuilding_availability_from_deck(card, deck)
+    recompute_gameplay_availability_for_named_costs(card)
+
     icp = calculate_icp(card, deck)
     # P56-ARCH-3: 指名卡依赖度折扣
     from scoring.icp import named_card_dependency_score, scope_driven_named_card_requirement

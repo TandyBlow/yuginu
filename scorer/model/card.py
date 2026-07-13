@@ -683,6 +683,20 @@ class SummonMaterialCondition:
 
 
 @dataclass
+class MaterialRequirement:
+    """P56-FIX-6: 素材需求结构
+    从素材行提取结构化召唤起源约束（如"从额外卡组特殊召唤的怪兽"→SUMMON_ORIGIN:FROM_EXTRA_DECK）
+    与extra_constraints（字符串型兜底字段）的区别：summon_origin_constraints是结构化的ScopeCondition列表
+    """
+    description: str = ""
+    min_count: int = 1
+    max_count: int | None = None
+    monsters_only: bool = True
+    summon_origin_constraints: list[ScopeCondition] = field(default_factory=list)
+    extra_constraints: str = ""  # 字符串型兜底字段
+
+
+@dataclass
 class ConditionalSelfDestruct:
     """P50-ARCH-1: 状态条件自毁"""
     condition_desc: str = ""

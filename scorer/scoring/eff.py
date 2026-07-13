@@ -14,7 +14,15 @@ def calculate_efficiency(card: Card, deck: list[Card] | None = None) -> float:
     P52-FIX-5: EFF分母纳入conditional_cost_penalty
     cost_effective × (1 - availability_factor)
     P52-ARCH-4: deck参数用于cost_as_effect_flag检测传递
+    P56-FIX-4: EFF分母纳入named_card_slot_cost（卡位机会成本）
     """
+    
+    # P56-FIX-4: 计算指名卡卡位机会成本
+    named_card_slot_cost = 0.0
+    if deck is not None:
+        from scoring.icp import scope_driven_named_card_requirement
+        scope_named_req = scope_driven_named_card_requirement(card, deck)
+        named_card_slot_cost = scope_named_req.get('slot_cost', 0.0)
     
     # 总的显式cost
     total_cost = 0.0
@@ -90,6 +98,9 @@ def calculate_efficiency(card: Card, deck: list[Card] | None = None) -> float:
         implicit_cost += extra_deck_cost
     
     total_cost += implicit_cost
+    
+    # P56-FIX-4: 指名卡卡位机会成本加入EFF分母
+    total_cost += named_card_slot_cost
     
     # 收益：ICP raw（未缩放到0~10前的值）
     icp_raw = _calculate_icp_raw(card, deck)
