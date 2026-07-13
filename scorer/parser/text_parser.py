@@ -794,9 +794,9 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
         _MONSTER_CARD_TYPE_MAP = {
 
-            '连接': 'LINK', '灵摆': 'PENDULUM', '融合': 'FUSION',
+            '连接': MonsterType.LINK, '灵摆': MonsterType.PENDULUM, '融合': MonsterType.FUSION,
 
-            '同调': 'SYNCHRO', '超量': 'XYZ', '仪式': 'RITUAL',
+            '同调': MonsterType.SYNCHRO, '超量': MonsterType.XYZ, '仪式': MonsterType.RITUAL,
 
         }
 
@@ -805,7 +805,8 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
             if kw in m.group(0):
 
                 req.required_monster_card_type = mt
-
+                if mt in (MonsterType.SYNCHRO, MonsterType.FUSION, MonsterType.XYZ, MonsterType.LINK):
+                    req.requires_extra_deck_monster = True
                 break
 
         return req
@@ -875,22 +876,18 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
         max_count = None if m.group(3) else min_count
 
         req = MaterialRequirement(
-
             description=m.group(0).strip(),
-
             min_count=min_count,
-
             max_count=max_count,
-
             monsters_only=True,
-
-            at_least_one_must_match=m.group(1).strip(),
-
         )
-
+        cond = m.group(1).strip()
+        # 包含调整 → ABILITY("TUNER") 標準化
+        if cond == "调整":
+            cond = 'ABILITY("TUNER")'
+        req.material_specificities = []
+        req.at_least_one_must_match = cond
         return req
-
-
 
     # ---- 3. 同调素材行 ----
 
@@ -946,9 +943,9 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
             type_map = {
 
-                '同调': 'SYNCHRO', '融合': 'FUSION', '超量': 'XYZ',
+                '同调': MonsterType.SYNCHRO, '融合': MonsterType.FUSION, '超量': MonsterType.XYZ,
 
-                '链接': 'LINK', '灵摆': 'PENDULUM', '仪式': 'RITUAL',
+                '链接': MonsterType.LINK, '灵摆': MonsterType.PENDULUM, '仪式': MonsterType.RITUAL,
 
             }
 
@@ -957,7 +954,8 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
                 if kw in monster_type_str:
 
                     req.required_monster_card_type = enum_val
-
+                    if enum_val in (MonsterType.SYNCHRO, MonsterType.FUSION, MonsterType.XYZ, MonsterType.LINK):
+                        req.requires_extra_deck_monster = True
                     break
 
         # 解析调整以外部分（捕获组5）
@@ -986,16 +984,17 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
         # 提取怪兽类型约束
 
-        for kw, enum_val in [('同调怪兽', 'SYNCHRO'), ('融合怪兽', 'FUSION'),
+        for kw, enum_val in [('同调怪兽', MonsterType.SYNCHRO), ('融合怪兽', MonsterType.FUSION),
 
-                              ('超量怪兽', 'XYZ'), ('链接怪兽', 'LINK'),
+                              ('超量怪兽', MonsterType.XYZ), ('链接怪兽', MonsterType.LINK),
 
-                              ('灵摆怪兽', 'PENDULUM'), ('仪式怪兽', 'RITUAL')]:
+                              ('灵摆怪兽', MonsterType.PENDULUM), ('仪式怪兽', MonsterType.RITUAL)]:
 
-            if kw in after and not req.required_monster_card_type:
+            if kw in after and req.required_monster_card_type is None:
 
                 req.required_monster_card_type = enum_val
-
+                if enum_val in (MonsterType.SYNCHRO, MonsterType.FUSION, MonsterType.XYZ, MonsterType.LINK):
+                    req.requires_extra_deck_monster = True
                 break
 
         # P28: "包含调整的怪兽" → at_least_one_must_match
@@ -1276,7 +1275,7 @@ def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bo
 
         specs.append(0.80)
 
-    if req.required_monster_card_type:
+    if req.required_monster_card_type is not None:
 
         specs.append(0.50)
 
@@ -1287,14 +1286,14 @@ def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bo
         specs.append(0.85)
 
     if not specs:
-
-        return 1.0
-
-    base = min(specs)
-
-    if len(specs) > 1:
-
-        base *= 0.85 ** (len(specs) - 1)
+        base = 1.0
+    else:
+        base = min(specs)
+        if len(specs) > 1:
+            base *= 0.85 ** (len(specs) - 1)
+    # 额外卡组素材阶跃惩罚（§2.6 规则4b）
+    if req.requires_extra_deck_monster:
+        base *= 0.50
 
     return base
 

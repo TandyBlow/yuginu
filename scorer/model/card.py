@@ -762,7 +762,7 @@ class MaterialRequirement:
     level_min: int | None = None        # 最小等级（如"5星以上"→5）
     level_max: int | None = None        # 最大等级（如"4星以下"→4）
     # P28: 怪兽卡类型约束（链接/同调）
-    required_monster_card_type: str = "" # 如"LINK" / "SYNCHRO" / "FUSION" / "XYZ" / "PENDULUM" / "RITUAL"
+    required_monster_card_type: MonsterType | None = None
     # P28: 关系约束（链接素材"卡名不同"）
     relational_constraints: list[str] = field(default_factory=list)
     # P28: "至少1只必须满足"约束（如"包含「字段」怪兽"）
@@ -774,6 +774,8 @@ class MaterialRequirement:
     # P28: 同调素材字段
     requires_tuner: bool = False         # 需要调整怪兽
     requires_non_tuner: bool = False     # 需要调整以外的怪兽
+    # P28: 额外卡组素材阶跃惩罚标记
+    requires_extra_deck_monster: bool = False
 
     @property
     def material_specificity(self) -> float:
@@ -804,7 +806,7 @@ class MaterialRequirement:
         if self.archetype_restriction:
             constraint_specificities.append(0.30)
         # 怪兽卡类型约束
-        if self.required_monster_card_type:
+        if self.required_monster_card_type is not None:
             constraint_specificities.append(0.50)
         # 同调：调整约束
         if self.requires_tuner:
@@ -814,15 +816,18 @@ class MaterialRequirement:
             constraint_specificities.append(0.60)  # 3只以上素材
 
         if not constraint_specificities:
-            return 1.0  # 无约束→没有障碍
-
-        # 取最严格约束（最低specificity）为基础
-        base = min(constraint_specificities)
-        # 复合约束取瓶颈×compact_penalty
-        n_constraints = len(constraint_specificities)
-        if n_constraints >= 2:
-            compact_penalty = 0.85 ** (n_constraints - 1)
-            base = base * compact_penalty
+            base = 1.0  # 无约束→没有障碍
+        else:
+            # 取最严格约束（最低specificity）为基础
+            base = min(constraint_specificities)
+            # 复合约束取瓶颈×compact_penalty
+            n_constraints = len(constraint_specificities)
+            if n_constraints >= 2:
+                compact_penalty = 0.85 ** (n_constraints - 1)
+                base = base * compact_penalty
+        # 额外卡组素材阶跃惩罚（§2.6 规则4b）
+        if self.requires_extra_deck_monster:
+            base *= 0.50
         return base
 
 
