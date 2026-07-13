@@ -77,8 +77,8 @@ for i, cid in enumerate(all_ids):
 
         # --- E: 有效果文本但0原子 ---
         if not atom_types and not cost_types and tc_name not in (
-            "SUMMON_RULE", "PASSIVE", "PASSIVE_SUBSTITUTE", "AUTO_APPLY_ON_SUMMON",
-            "USE_RESTRICTION", "USE_FACILITATION",
+            "RITUAL_CONDITION", "SUMMON_RULE", "PASSIVE", "PASSIVE_SUBSTITUTE",
+            "AUTO_APPLY_ON_SUMMON", "USE_RESTRICTION", "USE_FACILITATION",
             "NAME_TREATED_AS_ARCHETYPE", "NAME_TREATED_AS_SPECIFIC_CARD",
             "AUTO_APPLY_FLAG_THEN_TRIGGER",
         ):

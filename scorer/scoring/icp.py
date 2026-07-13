@@ -29,6 +29,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
     # === 怪兽效果 ===
     for effect in card.effects:
         if effect.trigger_condition in (
+            TriggerCondition.RITUAL_CONDITION,
             TriggerCondition.SUMMON_RULE,
             TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
@@ -41,6 +42,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
     # === P57-ARCH-1: 灵摆效果独立解析和计分 ===
     for effect in card.pendulum_effects:
         if effect.trigger_condition in (
+            TriggerCondition.RITUAL_CONDITION,
             TriggerCondition.SUMMON_RULE,
             TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
@@ -378,6 +380,12 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
     for cost in effect.costs:
         total += _calculate_cost_penalty(cost, card)
 
+    # P42-GAP-5/Spirit豁免: Spirit怪兽的强制性回手效果获得+1.25豁免（§3.3示例）
+    # Spirit回手是种族机制的一部分，不是纯负面cost
+    if (card.is_spirit or card.inferred_spirit):
+        if any(a.type == "SELF_RETURN_TO_HAND" for a in effect.atoms):
+            total += 1.25
+
     return total
 
 
@@ -445,6 +453,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     # P30-GAP-1: PASSIVE 永续效果 frequency_multiplier 显式拦截为 ×1.0
     # PASSIVE 效果持续生效，不存在每回合主动发起的频率概念
     if effect.trigger_condition in (
+        TriggerCondition.RITUAL_CONDITION,
         TriggerCondition.PASSIVE,
         TriggerCondition.PASSIVE_SUBSTITUTE,
         TriggerCondition.PASSIVE_META_GRANT,
@@ -890,7 +899,8 @@ def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
         return False
 
     # PASSIVE/AUTO——持续适用，自然有用
-    if tc in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE,
+    if tc in (TriggerCondition.RITUAL_CONDITION,
+              TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE,
               TriggerCondition.PASSIVE_META_GRANT,
               TriggerCondition.PENDULUM_SCALE_PASSIVE,
               TriggerCondition.FIELD_ARCHETYPE_LIMIT,

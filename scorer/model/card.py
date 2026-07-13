@@ -113,6 +113,8 @@ class TriggerCondition(Enum):
     AUTO_APPLY_ON_SUMMON = auto()
     AUTO_APPLY_FLAG_THEN_TRIGGER = auto()
     PENDULUM_SCALE_PASSIVE = auto()
+    # §2.4.0.0: 仪式召唤条件预处理（「XX」降临）→ 预处理剥离，不生成Effect
+    RITUAL_CONDITION = auto()
     # P50-ARCH-1: 字段级场上数量锁（场域状态约束，spell_speed=0）
     FIELD_ARCHETYPE_LIMIT = auto()
     SUMMON_RULE = auto()

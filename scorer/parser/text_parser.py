@@ -304,7 +304,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
         # 触发条件 — 使用原始文本（含"才能发动"等分割关键词）
         eff.trigger_condition = detect_trigger(text, card)
 
-    if eff.trigger_condition in (T.SUMMON_RULE, T.NAME_TREATED_AS_ARCHETYPE, T.NAME_TREATED_AS_SPECIFIC_CARD):
+    if eff.trigger_condition in (T.RITUAL_CONDITION, T.SUMMON_RULE, T.NAME_TREATED_AS_ARCHETYPE, T.NAME_TREATED_AS_SPECIFIC_CARD):
         return eff
 
     # 效果属性

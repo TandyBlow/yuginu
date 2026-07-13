@@ -95,7 +95,7 @@ def _rule_conditional_self_destroy(rule, text, card):
 @register_rule("仪式召唤条件", 0)
 def _rule_ritual(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     if re.search(r'\u300c[^\u300d]+\u300d\u964d\u4e34', text):
-        return TC.SUMMON_RULE
+        return TC.RITUAL_CONDITION
     return None
 
 
@@ -444,10 +444,11 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
     """
     tc = eff.trigger_condition
     # P30-GAP-2: ON_DAMAGE_STEP子类型从底层触发条件逻辑继承，spell_speed判定路径与普通触发一致
-    if tc in (TC.PASSIVE, TC.PASSIVE_SUBSTITUTE, TC.SUMMON_RULE, TC.AUTO_APPLY_ON_SUMMON,
-              TC.USE_RESTRICTION, TC.USE_FACILITATION, TC.PASSIVE_META_GRANT,
-              TC.NAME_TREATED_AS_ARCHETYPE, TC.NAME_TREATED_AS_SPECIFIC_CARD,
-              TC.PENDULUM_SCALE_PASSIVE, TC.PASSIVE_CONDITIONAL_SELF_DESTROY):
+    if tc in (TC.PASSIVE, TC.PASSIVE_SUBSTITUTE, TC.RITUAL_CONDITION, TC.SUMMON_RULE,
+              TC.AUTO_APPLY_ON_SUMMON, TC.USE_RESTRICTION, TC.USE_FACILITATION,
+              TC.PASSIVE_META_GRANT, TC.NAME_TREATED_AS_ARCHETYPE,
+              TC.NAME_TREATED_AS_SPECIFIC_CARD, TC.PENDULUM_SCALE_PASSIVE,
+              TC.PASSIVE_CONDITIONAL_SELF_DESTROY):
         return 0
     # P57-FIX-1: 灵摆效果spell_speed推演
     is_pendulum_zone = (hasattr(eff.activation_source, 'name') and eff.activation_source.name == "PENDULUM_ZONE")
