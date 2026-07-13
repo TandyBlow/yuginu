@@ -789,10 +789,20 @@ def _crule_self_pos(rule, text):
 
 @register_constraint("战斗相关", 13)
 def _crule_battle(rule, text):
-    """框架指定: BATTLE_OPPONENT_ATK_RANGE——提取min_atk; SELF_MONSTER_IN_BATTLE; EXCLUDES_SELF"""
-    m = re.search(r'攻击力(\d+)以上.{0,10}(?:怪兽|进行战斗)', text)
+    """框架指定: BATTLE_OPPONENT_ATK_RANGE——提取min_atk/max_atk; SELF_MONSTER_IN_BATTLE; EXCLUDES_SELF"""
+    # §2.4.2 提取规则8 + §4.3 双惩罚说明: 提取min_atk(攻击力X以上)和max_atk(攻击力X以下)
+    # 主模式: "攻击力X以上Y以下" (双端) 或 "攻击力X以上" (仅下限)
+    m = re.search(r'攻击力(\d+)以上(?:(\d+)以下)?.{0,10}(?:怪兽|进行战斗)', text)
     if m:
-        return TriggerConstraint(constraint_type="BATTLE_OPPONENT_ATK_RANGE", min_value=int(m.group(1)))
+        min_val = int(m.group(1))
+        max_val = int(m.group(2)) if m.group(2) else None
+        return TriggerConstraint(constraint_type="BATTLE_OPPONENT_ATK_RANGE",
+                                  min_value=min_val, max_value=max_val)
+    # 单独的攻击力X以下模式（仅上限，无以上限定）
+    m2 = re.search(r'攻击力(\d+)以下.{0,10}(?:怪兽|进行战斗)', text)
+    if m2:
+        return TriggerConstraint(constraint_type="BATTLE_OPPONENT_ATK_RANGE",
+                                  min_value=0, max_value=int(m2.group(1)))
     # §2.4.2 提取规则10: "这张卡以外的自己怪兽进行战斗" → 复合约束
     if re.search(r'这张卡以外的自己怪兽进行战斗', text):
         return TriggerConstraint(constraint_type="SELF_MONSTER_AND_EXCLUDES_SELF")

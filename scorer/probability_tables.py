@@ -226,6 +226,8 @@ TRIGGER_CONSTRAINT: dict[str, float] = {
     "GENERIC_TRIGGER_CONSTRAINT": 0.85,
     # P57-ARCH-3: 场上统计比较条件
     "FIELD_STAT_COMPARISON": 0.55,  # 默认P(条件满足)
+    # P23: SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT — 自己特召特定卡名的过滤约束（见§2.4.2）
+    "SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT": 0.60,
 }
 
 # ===== ATK/DEF归一化（P53-ARCH-8: 超量级非线性扩展） =====
@@ -244,6 +246,7 @@ ATK_NORM = [
     (500, 999, 0.12),
     (0, 499, 0.0),
 ]
+
 DEF_NORM = [
     (5000, None, 4.0),   # 不可逾越之壁
     (4000, 4999, 3.2),

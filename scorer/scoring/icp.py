@@ -586,6 +586,13 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
         # §2.4.2: trigger_source_self_excluded — 触发源中排除自身，×0.92
         if effect.trigger_constraint.trigger_source_self_excluded:
             base *= 0.92
+    # §4.3 BATTLE_OPPONENT_ATK_RANGE 双惩罚说明: 自身参战怪兽 → ×0.9
+    if effect.trigger_constraint and effect.trigger_constraint.constraint_type == "BATTLE_OPPONENT_ATK_RANGE":
+        # BATTLE_OPPONENT_ATK_RANGE 隐含 card 自身是参战怪兽
+        battle_tcs = {"ON_ATTACK_DECLARED", "ON_DAMAGE_STEP", "ON_DAMAGE_STEP_START",
+                      "ON_DAMAGE_STEP_CALC", "ON_DAMAGE_STEP_AFTER", "ON_DAMAGE_STEP_END"}
+        if tc_str in battle_tcs:
+            base *= 0.9
     # P18修复: 召唤触发自身约束——"这张卡XX召唤成功时"→×0.65
     summon_tcs = {"ON_SUMMON", "ON_NORMAL_SUMMON", "ON_SYNCHRO_SUMMON", "ON_FUSION_SUMMON",
                   "ON_XYZ_SUMMON", "ON_LINK_SUMMON", "ON_RITUAL_SUMMON", "ON_SPECIAL_SUMMON"}
