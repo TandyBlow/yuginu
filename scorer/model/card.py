@@ -412,6 +412,7 @@ class AtomType(Enum):
     NEGATIVE_AURA = auto()
     PASSIVE_CONDITIONAL_SELF_DESTROY = auto()
     RIDER_CANNOT_DIRECT_ATTACK = auto()
+    RIDER_CANNOT_ATTACK = auto()
 
 
 class CostType(Enum):

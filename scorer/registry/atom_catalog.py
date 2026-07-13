@@ -210,6 +210,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "PASSIVE_CONDITIONAL_SELF_DESTROY": AtomSpec("PASSIVE_CONDITIONAL_SELF_DESTROY", -2.0, "misc", ["ON_DESTROYED"]),
     # ── P46-GAP-5: 不能直接攻击 ──
     "RIDER_CANNOT_DIRECT_ATTACK":   AtomSpec("RIDER_CANNOT_DIRECT_ATTACK", -0.8, "misc", []),
+    "RIDER_CANNOT_ATTACK":          AtomSpec("RIDER_CANNOT_ATTACK", -1.2, "misc", []),
 }
 
 

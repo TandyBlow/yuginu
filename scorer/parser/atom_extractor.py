@@ -419,9 +419,15 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
     for pat, lt, bv in locks:
         if re.search(pat, text):
             atoms.append(AtomEffect(type=lt, base_value=bv, scopes_groups=scopes))
+    # ── 骑誓效果：效果特殊召唤的怪兽不能攻击 / 不能直接攻击 ──
+    # §2.0 RIDER_DIRECT_001 / RIDER_ATTACK_001 模板
+    rider_cannot_attack_pat = r'(?:这个|此)效果特殊召唤的怪兽不能攻击'
     if re.search(r'不能(?:向|对).{0,5}(?:直接|玩家)攻击', text):
         atoms.append(AtomEffect(type="RIDER_CANNOT_DIRECT_ATTACK", base_value=-0.8))
-    elif '不能攻击' in text and '直接攻击' not in text:
+    elif re.search(rider_cannot_attack_pat, text):
+        atoms.append(AtomEffect(type="RIDER_CANNOT_ATTACK", base_value=-1.2))
+    elif '不能攻击' in text and '直接攻击' not in text and '对方' in text:
+        # 对方攻击封锁（区别于骑誓自肃）
         atoms.append(AtomEffect(type="ATTACK_LOCK_TARGET", base_value=1.2))
 
 
