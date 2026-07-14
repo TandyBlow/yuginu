@@ -1661,10 +1661,19 @@ def _persistence_factor(C: Card) -> float:
 
 
 def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
-    """检查单张卡X是否匹配单个ScopeCondition（§2.3.2.2 scope_matches）"""
+    """检查单张卡X是否匹配单个ScopeCondition（§2.3.2.2 scope_matches）
+
+    支持scope_type:
+      ARCHETYPE / ARCHETYPE_MONSTER / ARCHETYPE_CARD, RACE, ATTRIBUTE,
+      EXACT_NAME, CARD_TYPE, MONSTER_CARD_TYPE / MONSTER_CARD_TYPE_SINGLE,
+      ABILITY, LEVEL (with LTE/GTE/EQ), ATK_RANGE, LOCATION, SELF_ONLY, SELF_EXCLUDED
+    """
     st = sc.scope_type
     sv = sc.value
-    if st == "ARCHETYPE":
+    if st in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD"):
+        # ARCHETYPE_MONSTER 额外检查必须是怪兽，ARCHETYPE_CARD 无额外限制
+        if st == "ARCHETYPE_MONSTER" and X.card_type != CardType.MONSTER:
+            return False
         return sv in X.archetypes
     elif st == "RACE":
         return sv == X.race
@@ -1673,14 +1682,34 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
     elif st == "EXACT_NAME":
         return sv == X.name
     elif st == "CARD_TYPE":
+        # spec line 9185-9197: CARD_TYPE中文值匹配
         if sv in ("LINK", "LINKED"):
             return X.link_rating is not None and X.link_rating > 0
         ct_name = X.card_type.name if hasattr(X.card_type, 'name') else str(X.card_type)
-        return sv == ct_name
-    elif st == "MONSTER_CARD_TYPE_SINGLE":
-        if X.monster_type and hasattr(X.monster_type, 'name'):
-            return sv == X.monster_type.name
+        if sv in ("魔法·陷阱卡", "魔法卡或陷阱卡"):
+            return ct_name in ("SPELL", "TRAP")
+        elif sv in ("魔法卡",):
+            return ct_name == "SPELL"
+        elif sv in ("陷阱卡",):
+            return ct_name == "TRAP"
+        elif sv in ("怪兽卡", "怪兽"):
+            return ct_name == "MONSTER"
+        if sv in ("MONSTER", "SPELL", "TRAP"):
+            return sv == ct_name
         return False
+    elif st in ("MONSTER_CARD_TYPE", "MONSTER_CARD_TYPE_SINGLE"):
+        # spec line 9195-9208: MONSTER_CARD_TYPE中文→枚举映射
+        if X.monster_type is None:
+            return False
+        MONSTER_TYPE_CN_TO_ENUM = {
+            "通常怪兽": "NORMAL", "效果怪兽": "EFFECT",
+            "融合怪兽": "FUSION", "同调怪兽": "SYNCHRO",
+            "超量怪兽": "XYZ", "链接怪兽": "LINK",
+            "连接怪兽": "LINK", "仪式怪兽": "RITUAL",
+            "灵摆怪兽": "PENDULUM",
+        }
+        enum_value = MONSTER_TYPE_CN_TO_ENUM.get(sv, sv.upper())
+        return X.monster_type.name == enum_value
     elif st == "ABILITY":
         ability_map = {
             'SPIRIT': X.is_spirit or X.inferred_spirit, 'TUNER': X.is_tuner,
@@ -1688,6 +1717,34 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
             'TOON': X.is_toon, 'UNION': X.is_union,
         }
         return ability_map.get(sv, False)
+    elif st == "LEVEL":
+        # spec line 9172-9179: LEVEL with operators LTE/GTE/EQ
+        lv = getattr(X, 'level', None) or 0
+        try:
+            val = int(sv)
+        except (ValueError, TypeError):
+            return False
+        op = getattr(sc, 'operator', 'EQ')
+        if op == 'LTE':
+            return lv <= val
+        elif op == 'GTE':
+            return lv >= val
+        else:
+            return lv == val
+    elif st == "LEVEL_EXACT":
+        lv = getattr(X, 'level', None) or getattr(X, 'rank', None) or 0
+        try:
+            return lv == int(sv)
+        except (ValueError, TypeError):
+            return False
+    elif st == "ATK_RANGE":
+        atk = getattr(X, 'atk', None) or 0
+        try:
+            min_val = int(getattr(sc, 'min', 0) or 0)
+            max_val = int(getattr(sc, 'max', 99999) or 99999)
+        except (ValueError, TypeError):
+            min_val, max_val = 0, 99999
+        return min_val <= atk <= max_val
     elif st == "LOCATION":
         return True  # Location是可达性条件，在calculate_reachability中处理
     elif st == "SELF_ONLY":
@@ -1706,6 +1763,37 @@ def match_single_scope(scope_cond: ScopeCondition, card: Card) -> bool:
     card.is_gemini 对应 GEMINI 等）。
     """
     return _scope_condition_matches_card(card, scope_cond)
+
+
+def matches(card_in_deck: Card, scopes_groups: list[list[ScopeCondition]]) -> bool:
+    """
+    检查card_in_deck是否匹配scopes_groups中的任一ScopeGroup（OR语义）。
+
+    ScopeGroup之间为OR关系，任一ScopeGroup全部满足 → 整体满足。
+    空scopes_groups = 无限制 → 返回True。
+
+    spec line 9141-9147: matches函数
+    """
+    if not scopes_groups:
+        return True
+    for group in scopes_groups:
+        if matches_group(card_in_deck, group):
+            return True
+    return False
+
+
+def matches_group(card_in_deck: Card, group: list[ScopeCondition]) -> bool:
+    """
+    检查card_in_deck是否满足group内所有scope条件（AND语义）。
+
+    spec line 9149-9155: matches_group函数
+    """
+    if not group:
+        return True
+    for scope in group:
+        if not match_single_scope(scope, card_in_deck):
+            return False
+    return True
 
 
 def calculate_meta_effect_value(

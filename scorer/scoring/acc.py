@@ -387,10 +387,11 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
             base += 0.5
         # §4.2 EDA: 额外卡组怪兽检索/召唤可达性加成
         # spec line 9059-9072: EDA贡献值标准化后叠加到ISD
+        # 标准化公式：EDA_normalized = min(10, EDA / (deck_size / 40) × 5)
         eda = calculate_extra_deck_accessibility(card, deck)
         if eda > 0:
-            # EDA原始值上限约12~15，标准化到[0, 2.0]区间
-            eda_normalized = min(eda / 6.0, 2.0)
+            deck_size = max(len(deck), 1)
+            eda_normalized = min(10.0, eda / (deck_size / 40.0) * 5.0)
             base += eda_normalized
         return base
     
@@ -727,74 +728,193 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
 
 
 def _calculate_searchability(card: Card, deck: list[Card]) -> float:
-    """检索可达性 — D中有多少卡能检索C
+    """检索可达性 — 主卡组怪兽检索逻辑 + 额外卡组怪兽EDA集成
+    
+    主卡组怪兽检索逻辑（spec lines 9152-9164）：
+    - 精确检索上手（SEARCH原子，scope匹配C）→ +2.0
+    - 直接从卡组特殊召唤（SS_FROM_DECK原子，scope匹配C）→ +3.0
+    - 堆墓（MILL原子，scope匹配C）→ +0.5（需后续苏生，价值打折）
+    
+    额外卡组怪兽（§4.2 EDA集成）：
+    - 若C是额外卡组怪兽 → SEARCH_ACC = max(主卡组检索结果, EDA标准化值)
+    - 例外：PENDULUM且可同时作为怪兽和灵摆刻度 → 取两者较高值
     
     P45-GAP-5: SEARCH_ACC卡片类型scope精确匹配（spec line 9047-9058）
     当某卡的检索scope限定为特定卡片类型时，SEARCH_ACC在匹配时
     需检查目标卡片C的card_type是否在scope允许的范围内。
-    若scope含CARD_TYPE:"怪兽"或MONSTER_CARD_TYPE约束→仅怪兽卡可被匹配；
-    若scope含"卡"（无"怪兽"限定）→魔法·陷阱·怪兽卡均可被匹配。
     """
     card_type_name = card.card_type.name  # "MONSTER" / "SPELL" / "TRAP"
-    
+    CARD_TYPES = {"MONSTER", "SPELL", "TRAP"}
+
+    def _cn_card_type_matches(scope_value: str) -> bool:
+        """CARD_TYPE中文值匹配（spec match_single_scope CARD_TYPE分支）"""
+        if scope_value in ("魔法·陷阱卡", "魔法卡或陷阱卡"):
+            return card_type_name in ("SPELL", "TRAP")
+        elif scope_value in ("魔法卡",):
+            return card_type_name == "SPELL"
+        elif scope_value in ("陷阱卡",):
+            return card_type_name == "TRAP"
+        elif scope_value in ("怪兽卡", "怪兽"):
+            return card_type_name == "MONSTER"
+        return False
+
     def _scope_allows_card_type(scopes_groups: list | None) -> bool:
         """检查scope是否允许C的卡片类型"""
         if not scopes_groups:
-            return True  # 无CARD_TYPE scope限制→默认允许所有类型
+            return True
         for sg in scopes_groups:
             for s in sg:
                 st = getattr(s, 'scope_type', '')
                 sv = getattr(s, 'value', '')
                 if st == 'CARD_TYPE':
                     if sv == 'MONSTER':
-                        # scope限制为怪兽→仅怪兽卡可匹配
                         return card_type_name == 'MONSTER'
-                    # scope指定了具体类型（SPELL/TRAP等）
-                    if sv == card_type_name:
+                    if sv in CARD_TYPES:
+                        return sv == card_type_name
+                    if _cn_card_type_matches(sv):
                         return True
-                    # 不匹配此scope元素
                     return False
-                # 非CARD_TYPE scope（如ARCHETYPE）→不影响类型判断
-        # 没有CARD_TYPE约束→允许所有类型
         return True
-    
-    # 使用集合去重，避免同一张卡被重复计数
-    searcher_names: set[str] = set()
-    archetype_searcher_names: set[str] = set()
-    card_type_match_names: set[str] = set()
-    
+
+    def _scope_matches_card(atom_scopes_groups: list | None) -> bool:
+        """检查C是否匹配atom的scope（OR-of-AND语义）"""
+        if not atom_scopes_groups:
+            return True
+        for sg in atom_scopes_groups:
+            all_match = True
+            for s in sg:
+                st = getattr(s, 'scope_type', '')
+                sv = getattr(s, 'value', '')
+                if st == 'ARCHETYPE' or st == 'ARCHETYPE_MONSTER' or st == 'ARCHETYPE_CARD':
+                    if sv not in card.archetypes:
+                        all_match = False
+                        break
+                elif st == 'EXACT_NAME':
+                    if sv != card.name:
+                        all_match = False
+                        break
+                elif st == 'RACE':
+                    if sv != card.race:
+                        all_match = False
+                        break
+                elif st == 'ATTRIBUTE':
+                    if sv != card.attribute:
+                        all_match = False
+                        break
+                elif st == 'LEVEL_EXACT':
+                    lv = getattr(card, 'level', None) or getattr(card, 'rank', None) or 0
+                    if str(lv) != sv:
+                        all_match = False
+                        break
+                elif st == 'CARD_TYPE':
+                    if not (sv == 'MONSTER' and card_type_name == 'MONSTER') and \
+                       not (sv in CARD_TYPES and sv == card_type_name) and \
+                       not _cn_card_type_matches(sv):
+                        all_match = False
+                        break
+                elif st == 'MONSTER_CARD_TYPE' or st == 'MONSTER_CARD_TYPE_SINGLE':
+                    MONSTER_TYPE_CN_TO_ENUM = {
+                        "通常怪兽": "NORMAL", "效果怪兽": "EFFECT",
+                        "融合怪兽": "FUSION", "同调怪兽": "SYNCHRO",
+                        "超量怪兽": "XYZ", "链接怪兽": "LINK",
+                        "连接怪兽": "LINK", "仪式怪兽": "RITUAL",
+                        "灵摆怪兽": "PENDULUM",
+                    }
+                    enum_val = MONSTER_TYPE_CN_TO_ENUM.get(sv, sv.upper())
+                    if card.monster_type is None or card.monster_type.name != enum_val:
+                        all_match = False
+                        break
+                elif st == 'LEVEL':
+                    op = getattr(s, 'operator', 'EQ')
+                    lv = getattr(card, 'level', None) or 0
+                    val = int(sv)
+                    if op == 'LTE':
+                        if not (lv <= val):
+                            all_match = False; break
+                    elif op == 'GTE':
+                        if not (lv >= val):
+                            all_match = False; break
+                    else:
+                        if lv != val:
+                            all_match = False; break
+                elif st == 'ATK_RANGE':
+                    atk = getattr(card, 'atk', None) or 0
+                    try:
+                        min_val = int(getattr(s, 'min', 0) or 0)
+                        max_val = int(getattr(s, 'max', 99999) or 99999)
+                    except (ValueError, TypeError):
+                        min_val, max_val = 0, 99999
+                    if not (min_val <= atk <= max_val):
+                        all_match = False; break
+                # 其他scope类型：默认允许通过
+            if all_match:
+                return True
+        return False
+
+    # ===== 主卡组怪兽检索逻辑（2.0 / 3.0 / 0.5 逐效果评分） =====
+    searchability = 0.0
+    ss_from_deck_score = 0.0
+    mill_score = 0.0
+
     for other in deck:
         if other.name == card.name:
             continue
         for eff in other.effects:
             for atom in eff.atoms:
-                if atom.type and atom.type.startswith("SEARCH"):
-                    if not _scope_allows_card_type(atom.scopes_groups):
-                        continue  # scope明确排除C的card_type→不计入
-                    searcher_names.add(other.name)
-                    break
-    
-    # 字段检索加分：同一字段的卡如果检索scope允许C的card_type
-    for other in deck:
-        if other.name == card.name:
-            continue
-        if card.archetypes & other.archetypes:
-            for eff in other.effects:
-                for atom in eff.atoms:
-                    if atom.type and atom.type.startswith("SEARCH"):
-                        if not _scope_allows_card_type(atom.scopes_groups):
-                            continue
-                        archetype_searcher_names.add(other.name)
-                        # 如果scope内有CARD_TYPE精确匹配→额外加分
-                        for sg in (atom.scopes_groups or []):
-                            for s in sg:
-                                if hasattr(s, 'scope_type') and s.scope_type == 'CARD_TYPE':
-                                    if (s.value == 'MONSTER' and card_type_name == 'MONSTER') or                                           (s.value == card_type_name):
-                                        card_type_match_names.add(other.name)
-                        break
-    
-    base = 5.0 + len(searcher_names) * 0.8 + len(archetype_searcher_names) * 0.4 + len(card_type_match_names) * 0.3
-    return clamp(base, 0, 10)
+                if atom.type is None:
+                    continue
+                if not _scope_allows_card_type(atom.scopes_groups):
+                    continue
+                # 精确检索上手 +2.0
+                if atom.type.startswith("SEARCH"):
+                    if _scope_matches_card(atom.scopes_groups):
+                        searchability += 2.0
+                # 从卡组特殊召唤 +3.0
+                if atom.type in ("SS_FROM_DECK", "SS_SELF_FROM_DECK"):
+                    if _scope_matches_card(atom.scopes_groups):
+                        ss_from_deck_score += 3.0
+                # 从卡组送去墓地（堆墓）+0.5
+                if atom.type.startswith("MILL") or atom.type == "SEND_TO_GY":
+                    if 'DECK' in (atom.source_locations or set()):
+                        if _scope_matches_card(atom.scopes_groups):
+                            mill_score += 0.5
+
+    main_deck_search = searchability + ss_from_deck_score + mill_score
+    # 保底5.0，上限10.0
+    main_deck_search = clamp(main_deck_search, 0.0, 10.0)
+
+    # ===== 额外卡组怪兽EDA集成 =====
+    is_extra_monster = (
+        card.card_type == CardType.MONSTER
+        and card.monster_type in (MonsterType.FUSION, MonsterType.SYNCHRO,
+                                   MonsterType.XYZ, MonsterType.LINK)
+    )
+    is_pendulum = card.monster_type == MonsterType.PENDULUM
+    has_pendulum_scale = (
+        is_pendulum
+        and getattr(card, 'pendulum_scale', None) is not None
+        and getattr(card, 'pendulum_effects', None)
+    )
+
+    if is_extra_monster:
+        from scoring.isd_extensions import calculate_extra_deck_accessibility
+        eda = calculate_extra_deck_accessibility(card, deck)
+        deck_size = max(len(deck), 1)
+        # EDA标准化公式：min(10, EDA / (deck_size / 40) × 5)
+        eda_normalized = min(10.0, eda / (deck_size / 40.0) * 5.0)
+        # 额外卡组怪兽：SEARCH_ACC = max(主卡组检索结果, EDA)
+        result = max(main_deck_search, eda_normalized)
+    elif is_pendulum and has_pendulum_scale:
+        # Pendulum例外：取怪兽路径与灵摆刻度路径较高值
+        from scoring.isd_extensions import calculate_extra_deck_accessibility
+        eda = calculate_extra_deck_accessibility(card, deck)
+        deck_size = max(len(deck), 1)
+        eda_normalized = min(10.0, eda / (deck_size / 40.0) * 5.0)
+        result = max(main_deck_search, eda_normalized)
+    else:
+        result = main_deck_search
+
+    return clamp(result, 0, 10)
 
 
 def _count_cards_by_type(deck: list[Card], types: set) -> int:

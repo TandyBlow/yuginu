@@ -1791,20 +1791,33 @@ def calculate_extra_deck_accessibility(card: Card, deck: list[Card]) -> float:
                     eda += 0.3
 
     if is_synchro:
-        # 调整怪兽（Tuner）：每张可在场/墓地被利用的调整 +0.3
+        # 调整怪兽（Tuner）：每张调整若能在D中找到另一张卡凑出C的等级，EDA += 0.3
         # 非调整素材：每张同等级/同种族可做素材的怪兽 +0.3
         mat = card.material_requirement
         if mat is not None:
+            c_level = getattr(card, 'level', None) or 0
             for other in deck:
                 if other.name == card.name:
                     continue
                 if other.card_type != CardType.MONSTER:
                     continue
-                # Tuner素材
+                # Tuner素材：检查该调整能否与D中某卡凑出C的等级
                 if getattr(other, 'is_tuner', False) and other.monster_type not in (
                     MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
                 ):
-                    eda += 0.3
+                    tuner_level = getattr(other, 'level', None)
+                    if tuner_level is not None and c_level > 0:
+                        # 检查D中是否存在另一张卡，其等级 + tuner_level == c_level
+                        need = c_level - tuner_level
+                        if need > 0:
+                            has_matching = any(
+                                x.name != other.name and x.name != card.name
+                                and x.card_type == CardType.MONSTER
+                                and getattr(x, 'level', 0) == need
+                                for x in deck
+                            )
+                            if has_matching:
+                                eda += 0.3
                 # 非调整素材：同种族
                 if mat.race_restriction and other.race == mat.race_restriction:
                     if not getattr(other, 'is_tuner', False):
