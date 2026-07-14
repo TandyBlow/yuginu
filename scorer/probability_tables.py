@@ -193,6 +193,19 @@ TIMING_WINDOW: dict[str, float] = {
     # 基础值1.0，实际窗口由CompoundTrigger复合概率在ICP中计算
     "AUTO_APPLY_FLAG_THEN_TRIGGER": 1.0,
 }
+
+# ===== P39-8 通用墓地脆弱性威胁等级 =====
+# 对手可通过以下泛用手段干扰墓地中的任何怪兽：
+# 1. 墓地除外系（D.D.乌鸦、墓穴的指名者等）→ 将C从墓地除外
+# 2. 墓地效果无效系（墓穴的指名者、技能抽取等适用墓地的无效类）→ 无效墓地效果
+# 3. 墓地封锁系（王家之谷等）→ 禁止墓地卡的效果发动/特殊召唤
+GENERIC_GY_THREAT_LEVELS: dict[str, float] = {
+    "D.D.乌鸦类手坑除外": 0.25,      # 泛用side卡，环境出现率约25%
+    "墓穴的指名者": 0.40,            # 主流泛用卡，出现率约40%
+    "王家之谷等墓地封锁": 0.15,      # 特定卡组side，出现率约15%
+    "屋敷童等墓地效果无效": 0.20,    # 泛用手坑，出现率约20%
+}
+
 # 可主动触发的修正
 PROACTIVE_TRIGGERS = {
     "IGNITION": 1.5, "IGNITION_FROM_HAND": 1.5, "IGNITION_FROM_PENDULUM_ZONE": 1.5,

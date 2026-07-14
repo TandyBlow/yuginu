@@ -848,15 +848,15 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
 
     # P39-8: 通用墓地脆弱性评估（全怪兽覆盖）
     # 对手可通过D.D.乌鸦、墓穴的指名者、王家之谷、屋敷童等手段干扰墓地中的任何怪兽
+    # spec: P_any_gy_threat = 1 - ∏(1-p) → ~0.69
+    from probability_tables import GENERIC_GY_THREAT_LEVELS
     if card.card_type == CardType.MONSTER:
-        generic_gy_threat_levels = {
-            "D.D.乌鸦类手坑除外": 0.25,
-            "墓穴的指名者": 0.40,
-            "王家之谷等墓地封锁": 0.15,
-            "屋敷童等墓地效果无效": 0.20,
-        }
-        # 基数威胁 = 各威胁项的加权和
-        base_gy_threat = sum(generic_gy_threat_levels.values())  # ≈ 1.00
+        # 计算对手有至少1张墓地干扰卡的概率（使用乘积公式，spec §P39-8）
+        P_none = 1.0
+        for p in GENERIC_GY_THREAT_LEVELS.values():
+            P_none *= (1.0 - p)
+        P_any_gy_threat = 1.0 - P_none  # ≈ 0.69
+        base_gy_threat = P_any_gy_threat
         # 检查C在墓地中是否有保护效果
         has_gy_protection = False
         for e in card.effects:

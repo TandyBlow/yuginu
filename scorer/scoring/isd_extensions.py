@@ -642,19 +642,58 @@ def xyz_overlay_alternative_isd(card: Card, deck: list[Card]) -> float:
 
 # §6.3 P39-8: 墓地脆弱性全怪兽扩展
 def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
-    """所有怪兽在墓地都可能被对方利用→墓地脆弱性建模"""
-    if card.card_type.name != 'MONSTER': return 0.0
-    bonus = 0.0
-    # 高价值怪兽在墓地更危险(对方可能苏生)
-    if card.atk and card.atk >= 2500:
-        bonus -= 0.3  # 高ATK在墓地是对方苏生目标
-    # 有效果的怪兽在墓地仍有价值
-    has_grave_effect = any(
-        e.trigger_condition.name in ('ON_SENT_TO_GY','ON_DESTROYED','ON_BANISHED')
-        for e in card.effects
-    )
-    if has_grave_effect: bonus += 0.5  # 墓地效果=对手不敢随意送墓
-    return bonus
+    """P39-8 通用墓地脆弱性（全怪兽覆盖）
+    评估C在墓地中暴露于对手干扰手段的脆弱性。
+    返回值是ISD惩罚（负数），脆弱性越高惩罚越大。
+
+    对手可通过以下泛用手段干扰墓地中的任何怪兽：
+    1. 墓地除外系（D.D.乌鸦、墓穴的指名者等）→ 将C从墓地除外
+    2. 墓地效果无效系（墓穴的指名者、技能抽取等适用墓地的无效类）→ 无效墓地效果
+    3. 墓地封锁系（王家之谷等）→ 禁止墓地卡的效果发动/特殊召唤
+    """
+    if card.card_type.name != 'MONSTER':
+        return 0.0
+
+    # 1. 检查C在墓地中是否有保护效果
+    has_gy_protection = False
+    for eff in card.effects:
+        # 检查原子级保护（DESTROY_SUBSTITUTE在墓地适用等）
+        for a in eff.atoms:
+            if a.type == 'DESTROY_SUBSTITUTE':
+                source_locs = a.source_locations or set()
+                if 'GY' in source_locs or 'HAND_GY' in source_locs:
+                    has_gy_protection = True
+                    break
+            if a.type in ('BANISH_IMMUNE', 'IMMUNE_ACTIVATED_EFFECTS'):
+                # 墓地中也能适用的保护
+                tc_name = eff.trigger_condition.name if hasattr(eff.trigger_condition, 'name') else str(eff.trigger_condition)
+                if tc_name in ('PASSIVE', 'PASSIVE_SUBSTITUTE'):
+                    has_gy_protection = True
+                    break
+        if has_gy_protection:
+            break
+        # 检查效果文本中的墓地保护关键词
+        eff_text = (eff.effect_text or '') + (eff.condition_text or '')
+        if any(kw in eff_text for kw in ['不会从墓地除外', '在墓地存在时不能被除外', '不会被除外']):
+            has_gy_protection = True
+            break
+
+    if has_gy_protection:
+        base_gy_vul = 0.5  # 有保护 → 低脆弱
+    else:
+        # 无保护 → 评估威胁暴露
+        # 保守估计：对手有至少1张墓地干扰卡的概率
+        from probability_tables import GENERIC_GY_THREAT_LEVELS
+        P_any_gy_threat = 1.0
+        for p in GENERIC_GY_THREAT_LEVELS.values():
+            P_any_gy_threat *= (1.0 - p)
+        P_any_gy_threat = 1.0 - P_any_gy_threat
+        # P_any_gy_threat ≈ 0.69（约69%的对局中对手有墓地干扰手段）
+        base_gy_vul = P_any_gy_threat * 2.0  # → ~1.38
+
+    # 返回负值作为ISD惩罚（脆弱性越高，ISD越低）
+    return -base_gy_vul
+
 
 # §4.2 P39-7: demand_driven_accessibility
 def find_synchro_combinations(card: Card, deck: list[Card]) -> float:
