@@ -128,7 +128,9 @@ def segment_effects(card: Card) -> list[Effect]:
         a.type == "SS_SELF_FROM_HAND" and "HAND" in a.source_locations
         for e in all_eff for a in e.atoms
     )
-    card.requires_normal_summon = not (has_ignition_from_hand or has_ss_self_from_hand)
+    # P10/P15修复: 灵摆怪兽可通过放置到灵摆区出场（不占通召权）
+    is_pendulum = card.pendulum_scale is not None
+    card.requires_normal_summon = not (has_ignition_from_hand or has_ss_self_from_hand or is_pendulum)
 
 
 

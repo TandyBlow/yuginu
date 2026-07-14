@@ -188,6 +188,10 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         if synchro_count >= 3:
             base += 0.5
     
+    # 保存tribute路径ISD（不含SS_SELF覆盖）用于P36自毁折扣
+    # spec §4.1.1 P36: 自毁折扣仅作用于通常召唤路径，SS_SELF路径不受影响
+    _isd_tribute_base = base
+
     # §2.4.1.7: IGNITION_FROM_HAND ISD基值=10.0（不占通召权）
     # 放置在Spirit/FLIP折扣之后，以自跳路径覆盖上述折扣：
     # ISD = max(discounted_tribute_path × 折扣, ss_self_isd)
@@ -226,6 +230,7 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     # P39-4: tribute_ease公式（替换旧版简化tribute_support修正）
     # spec §4.1.1 P39-4修复
     import re as _re_acc
+    _tribute_ease_val = 0.0  # 保存供P36自毁折扣重建tribute路径用
     if level and level >= 5 and not card.cannot_be_normal_summoned:
         # 仅对可通常召唤（上级召唤）的怪兽应用tribute_ease修正
         # 计算tribute_ease
@@ -251,6 +256,7 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
             + 0.5 * (tribute_substitute_count / 40.0)
             + 0.7 * (token_per_turn_estimate / 2.0)
         )
+        _tribute_ease_val = tribute_ease  # 保存供P36重建tribute路径ISD用
         
         # P39-4新增·隐性机会成本因子（仅适用于通常怪兽或低价值怪兽）
         if card.monster_type == MonsterType.NORMAL and level >= 5:
@@ -267,6 +273,7 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
                     icp_deficit_ratio = (median_icp - card_icp) / max(median_icp, 0.1)
                     opportunity_discount = max(0.5, 1.0 - icp_deficit_ratio * 0.5)
                     tribute_ease *= opportunity_discount
+                    _tribute_ease_val = tribute_ease  # 更新折扣后的值
         
         # 应用tribute_ease到base（仅影响上级召唤路径，自跳路径由后续max覆盖）
         # 按spec: ISD = base + (10.0 - base) × tribute_ease
@@ -362,11 +369,24 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
             # 无墓地效果 → 出场完全是一次性损失，ISD 严重折扣
             self_destruct_discount = 0.65
         
-        # 此折扣仅作用于通常召唤路径ISD（自跳路径由后续max覆盖不受影响）
-        # 由于IGNITION_FROM_HAND/SS_SELF的max已经应用，此处的base是最终值
-        # 但如果base已被自跳路径取代（>=9.0），不应用折扣
-        if base < 9.0:
+        # 按spec §4.1.1 P36公式:
+        # 最终 ISD = max(tribute_isd × self_destruct_discount, ss_self_isd)
+        # tribute_isd = 通常召唤路径ISD（含tribute_ease）
+        # ss_self_isd = 自身特召路径ISD（不受折扣影响）
+        has_ss_path = (has_ignition_from_hand or has_ss_self_from_hand
+                       or has_self_ss or has_hand_modifier)
+        if not has_ss_path:
+            # 仅有通常召唤路径 → 直接应用折扣
             base *= self_destruct_discount
+        else:
+            # 存在SS_SELF路径 → 重建tribute路径ISD并应用折扣，取max
+            # tribute_isd = _isd_tribute_base（保存在SS_SELF覆盖前） + tribute_ease调整
+            tribute_isd = _isd_tribute_base
+            if level and level >= 5 and not card.cannot_be_normal_summoned:
+                tribute_isd = tribute_isd + (10.0 - tribute_isd) * _tribute_ease_val
+            discounted_tribute = tribute_isd * self_destruct_discount
+            # base已是SS_SELF路径ISD（含可能应用的tribute_ease）
+            base = max(discounted_tribute, base)
 
     return clamp(base, 1, 10)
 
