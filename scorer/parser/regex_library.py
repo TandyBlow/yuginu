@@ -44,6 +44,10 @@ REGEX_ZH: dict[str, str] = {
     'PASSIVE': r'(?:只要|若).{0,40}(?:存在|限)',
     'FLIP': r'^反转[：:]',
     'SUMMON_RULE': r'(?:才能从额外卡组特殊召唤|不能通常召唤.{0,20}必须用)',
+    # P39-4/P53-FIX-4: 增加通召权文本模式
+    'EXTRA_NORMAL_SUMMON': r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤|召唤(?:手续|条件)不需要)',
+    # P39-4: 代替祭品文本模式
+    'TRIBUTE_SUBSTITUTE': r'(?:可以作为\d只解放的代替|当作\d只(?:的)?解放|可以(?:把|将).*作为解放的代替|不需要解放|可以作为\d只的数量解放|可以作为\d只的(?:数量)?(?:解放|祭品))',
     'RITUAL_CONDITION': r'「[^」]+」降临',
     'NAME_TREATED': r'(?:这张卡的)?卡名(?:只要在[^存]*存在)?当作「([^」]+)」使用',
     'ARCHETYPE_RULE': r'(?:在)?规则上也当作「([^」]+)」卡使用',
@@ -115,6 +119,8 @@ REGEX_ZH: dict[str, str] = {
     'OPPONENT_ALL_MONSTERS': r'对方场上(?:的全部怪兽|所有怪兽)',
     'ALL_CARDS_ON_FIELD': r'场上(?:的全部卡|所有卡)',
     # 条件式起动
+    # P39-4: 衍生物产量检测模式
+    'TOKEN_PRODUCE': r'(?:衍生物|token|Token|TOKEN)',
     'CONDITIONAL_IGNITION_HAND': r'这张卡在(?:手卡|手牌).{0,10}存在.{0,10}才能发动',
     'CONDITIONAL_IGNITION_GY': r'这张卡在墓地.{0,10}存在.{0,10}才能发动',
     'CONDITIONAL_IGNITION_HAND_GY': r'这张卡在手卡·墓地存在.{0,10}才能发动',

@@ -612,8 +612,10 @@ def _populate_availability_layers(costs: list[CostAtom], text: str):
         elif c.type == "COST_BANISH_FROM_DECK_NAMED":
             c.deckbuilding_availability = 0.33  # 需投入指定卡名到卡组
             c.gameplay_availability = 0.80  # 卡在卡组中即可支付
+        # P52-FIX-10: 文本型cost（无具体数值/未归类）→ 保守估计0.50
+        # spec §4.1.1: 若cost为文本型（无具体数值）→ feasibility=0.50（默认，保守估计）
         else:
-            c.deckbuilding_availability = 0.67
-            c.gameplay_availability = c.availability_factor
+            c.deckbuilding_availability = 0.50  # 保守估计
+            c.gameplay_availability = 0.50      # 保守估计
         # P56-FIX-1: availability_factor = deckbuilding_availability × gameplay_availability
         c.availability_factor = c.deckbuilding_availability * c.gameplay_availability

@@ -15,7 +15,9 @@ from scoring.isd_extensions import (
     toon_isd_adjustment, xyz_change_path_bonus, counter_atk_estimate,
     xyz_overlay_alternative_isd, grave_vulnerability_bonus,
     demand_driven_accessibility_bonus, find_synchro_combinations,
-    summon_rule_cost_feasibility, tribute_accessibility, banished_multi_step_isd, calculate_conditional_ISD,
+    summon_rule_cost_feasibility, summon_rule_cost_ease,
+    tribute_accessibility, tribute_accessibility_by_atk_def,
+    banished_multi_step_isd, calculate_conditional_ISD,
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD
 
@@ -132,9 +134,14 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         #     3.0 + summon_rule_cost_feasibility × 4.0 + tribute_accessibility × 3.0,
         #     1.0, 10.0
         # )
-        cost_feasibility = summon_rule_cost_feasibility(card)
-        ta = tribute_accessibility(card, deck)
+        cost_feasibility = summon_rule_cost_feasibility(card, deck)
+        # SUMMON_RULE场景使用ATK+DEF分布的tribute_accessibility
+        ta = tribute_accessibility_by_atk_def(card, deck)
         base = clamp(3.0 + cost_feasibility * 4.0 + ta * 3.0, 1.0, 10.0)
+        # P53-FIX-4: summon_rule_cost_ease修正
+        ease = summon_rule_cost_ease(card, deck)
+        effective_feasibility = cost_feasibility * (1.0 + ease * 0.3)
+        base = clamp(3.0 + effective_feasibility * 4.0 + ta * 3.0, 1.0, 10.0)
         return base
     
     # P30-ISSUE-3: 低等级固定密度分化修正
@@ -216,17 +223,56 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     if has_hand_modifier:
         base = max(base, 9.5)
     
-    # D中祭品供给修正
-    tribute_support = sum(
-        1 for other in deck
-        if other.name != card.name
-        for eff in other.effects
-        for a in eff.atoms
-        if a.type == "SS_TOKEN"
-    )
+    # P39-4: tribute_ease公式（替换旧版简化tribute_support修正）
+    # spec §4.1.1 P39-4修复
+    import re as _re_acc
+    if level and level >= 5 and not card.cannot_be_normal_summoned:
+        # 仅对可通常召唤（上级召唤）的怪兽应用tribute_ease修正
+        # 计算tribute_ease
+        extra_normal_count = 0
+        tribute_substitute_count = 0
+        token_per_turn_estimate = 0.0
+        for other in deck:
+            if other.name == card.name:
+                continue
+            effect_text = (other.desc or '') + ' ' + (other.effect_text or '')
+            if _re_acc.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤|召唤(?:手续|条件)不需要)', effect_text):
+                extra_normal_count += 1
+            if _re_acc.search(r'(?:可以作为\d只解放的代替|当作\d只(?:的)?解放|可以(?:把|将).*作为解放的代替|不需要解放|可以作为\d只的数量解放|可以作为\d只的(?:数量)?(?:解放|祭品))', effect_text):
+                tribute_substitute_count += 1
+            # 衍生物产量估算：检查SS_TOKEN原子
+            has_token = any(a.type == "SS_TOKEN" for eff in other.effects for a in eff.atoms)
+            if has_token:
+                token_per_turn_estimate += 1.0  # 每张产token卡平均每回合1次
+        
+        tribute_ease = min(1.0,
+            0.2  # P39-4: 下限从0.5降至0.2
+            + 0.3 * (extra_normal_count / 40.0)
+            + 0.5 * (tribute_substitute_count / 40.0)
+            + 0.7 * (token_per_turn_estimate / 2.0)
+        )
+        
+        # P39-4新增·隐性机会成本因子（仅适用于通常怪兽或低价值怪兽）
+        if card.monster_type == MonsterType.NORMAL and level >= 5:
+            monster_icps = []
+            for m in deck:
+                if m.card_type == CardType.MONSTER:
+                    icp_val = getattr(m, 'icp_raw', None) or getattr(m, 'conditional_ICP', None) or 0.0
+                    monster_icps.append(icp_val)
+            if monster_icps:
+                sorted_icps = sorted(monster_icps)
+                median_icp = sorted_icps[len(sorted_icps) // 2] if sorted_icps else 0.0
+                card_icp = getattr(card, 'icp_raw', None) or getattr(card, 'conditional_ICP', None) or 0.0
+                if card_icp < median_icp:
+                    icp_deficit_ratio = (median_icp - card_icp) / max(median_icp, 0.1)
+                    opportunity_discount = max(0.5, 1.0 - icp_deficit_ratio * 0.5)
+                    tribute_ease *= opportunity_discount
+        
+        # 应用tribute_ease到base（仅影响上级召唤路径，自跳路径由后续max覆盖）
+        # 按spec: ISD = base + (10.0 - base) × tribute_ease
+        # 其中base为未含tribute支援的原始值（Lv5-6=7.0, Lv7+=5.0）
+        base = base + (10.0 - base) * tribute_ease
     base += level_isd_bonus
-    if level and level >= 5:
-        base += min(tribute_support * 0.3, 1.5)
     
     # ISD扩展修正
     # P41-5/P45-GAP-RITUAL: 仪式怪兽使用独立ISD公式（spec §4.1.1）
@@ -283,6 +329,44 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     conditional_isd = calculate_conditional_ISD(card, deck)
     if conditional_isd > 0:
         base = max(base, conditional_isd)
+
+    # P36新增·GAP修复：出场即自毁型怪兽 ISD 折扣
+    # spec §4.1.1 line 8380-8420
+    # 检测：ON_SUMMON/ON_NORMAL_SUMMON触发效果且含DESTROY+OWN原子
+    has_self_destruct_on_summon = False
+    has_grave_trigger_for_value = False
+    for eff in card.effects:
+        if eff.trigger_condition in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
+            for atom in eff.atoms:
+                if atom.type in ("DESTROY", "DESTROY_MASS") and atom.target_owner.name == "OWN":
+                    has_self_destruct_on_summon = True
+                    break
+            if has_self_destruct_on_summon:
+                break
+    if has_self_destruct_on_summon:
+        # 检查是否有墓地触发效果作为价值的转化出口
+        for eff in card.effects:
+            if eff.trigger_condition in (
+                TriggerCondition.ON_DESTROYED,
+                TriggerCondition.ON_SENT_TO_GY,
+                TriggerCondition.ON_DESTROYED_BY_OWN,
+                TriggerCondition.ON_SENT_TO_GY_BY_OWN,
+            ):
+                has_grave_trigger_for_value = True
+                break
+        
+        if has_grave_trigger_for_value:
+            # 有墓地效果作为"出场价值的转化出口"→ 折扣部分减轻
+            self_destruct_discount = 0.80
+        else:
+            # 无墓地效果 → 出场完全是一次性损失，ISD 严重折扣
+            self_destruct_discount = 0.65
+        
+        # 此折扣仅作用于通常召唤路径ISD（自跳路径由后续max覆盖不受影响）
+        # 由于IGNITION_FROM_HAND/SS_SELF的max已经应用，此处的base是最终值
+        # 但如果base已被自跳路径取代（>=9.0），不应用折扣
+        if base < 9.0:
+            base *= self_destruct_discount
 
     return clamp(base, 1, 10)
 

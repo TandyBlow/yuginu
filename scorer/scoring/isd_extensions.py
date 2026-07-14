@@ -160,6 +160,70 @@ def tribute_accessibility(card: Card, deck: list[Card]) -> float:
     return calculate_tribute_feasibility(required_level, deck)
 
 
+def tribute_accessibility_by_atk_def(card: Card, deck: list[Card]) -> float:
+    """
+    基于ATK+DEF分布的解放素材可达性（SUMMON_RULE场景专用）。
+    spec §4.1.1 line 8302-8305:
+    - 扫描D中怪兽的ATK+DEF分布以估算N_expected
+    - 若D中有高ATK/DEF怪兽（≥2500）→N_expected可能降低→tribute_accessibility提高
+    """
+    qualifying = [
+        m for m in deck
+        if m.card_type == CardType.MONSTER
+        and (m.atk is not None or m.def_ is not None)
+    ]
+    if not qualifying:
+        return 0.0
+    
+    # 按ATK+DEF总和从高到低排序
+    sorted_by_stat = sorted(
+        qualifying,
+        key=lambda m: max(m.atk or 0, 0) + max(m.def_ or 0, 0),
+        reverse=True
+    )
+    
+    cumulative_stat = 0
+    count = 0
+    # 估算所需总ATK+DEF阈值（默认10000，参考万物创世龙示例）
+    # 若card有COST_TRIBUTE_THRESHOLD，取其threshold_value
+    threshold = 10000  # 默认阈值
+    for eff in card.effects:
+        for cost in eff.costs:
+            if cost.type == "COST_TRIBUTE_THRESHOLD" and cost.threshold_converge is not None:
+                threshold = max(threshold, cost.threshold_converge.threshold_value)
+    
+    for m in sorted_by_stat:
+        stat = max(m.atk or 0, 0) + max(m.def_ or 0, 0)
+        cumulative_stat += stat
+        count += 1
+        if cumulative_stat >= threshold:
+            break
+    
+    if cumulative_stat < threshold:
+        # 全部怪兽凑齐也不够阈值
+        # 若D中有高ATK/DEF怪兽（≥2500）→ 部分可用
+        high_stat_count = sum(
+            1 for m in qualifying
+            if (m.atk or 0) >= 2500 or (m.def_ or 0) >= 2500
+        )
+        if high_stat_count >= 3:
+            return 0.4  # 有足够高攻辅助
+        return 0.2
+    
+    # 3只以下解放=容易，否则=困难
+    tribute_feasibility = 1.0 if count <= 3 else 0.6
+    # 密度因子
+    density_factor = min(1.0, len(qualifying) / 10.0)
+    # 高ATK/DEF加成
+    high_stat_ratio = sum(
+        1 for m in qualifying
+        if (m.atk or 0) >= 2500 or (m.def_ or 0) >= 2500
+    ) / max(len(qualifying), 1)
+    high_stat_bonus = min(0.2, high_stat_ratio * 0.3)
+    
+    return min(1.0, tribute_feasibility * density_factor + high_stat_bonus)
+
+
 def tribute_accessibility_dual_channel(
     card: Card, deck: list[Card], ritual_spell: Card | None = None
 ) -> float:
@@ -564,7 +628,7 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
     return max_banished_isd
 
 
-def summon_rule_cost_feasibility(card: Card) -> float:
+def summon_rule_cost_feasibility(card: Card, deck: list[Card] | None = None) -> float:
     """P53-ARCH-6/P53-ARCH-9: 召唤规则成本可行性
     基于 COST_TRIBUTE_THRESHOLD 的 N_expected 使用离散层级估算
     满足阈值型解放条件的难度。
@@ -575,6 +639,8 @@ def summon_rule_cost_feasibility(card: Card) -> float:
     - N_expected ≤ 2 → feasibility=0.90
     - N_expected ≤ 4 → feasibility=0.55
     - N_expected > 4 → feasibility=0.25
+    - COST_BANISH_FROM_DECK_NAMED等→ feasibility基于D中目标卡密度
+    - 文本型（无具体数值）→ feasibility=0.50
     """
     worst = 1.0
     for eff in card.effects:
@@ -590,7 +656,88 @@ def summon_rule_cost_feasibility(card: Card) -> float:
                 else:
                     feasibility = 0.25
                 worst = min(worst, max(feasibility, 0.01))
+            elif cost.type == "COST_BANISH_FROM_DECK_NAMED":
+                # P50-FIX-10: feasibility基于D中目标卡密度
+                if deck is not None and cost.scope and cost.scope.scope_type == "EXACT_NAME":
+                    target_name = cost.scope.value
+                    count_in_D = sum(1 for c in deck if c.name == target_name)
+                    # 密度映射：0→0.0, 1→0.33, 2→0.67, 3+→1.0
+                    density_feasibility = {0: 0.0, 1: 0.33, 2: 0.67}.get(min(count_in_D, 3), 1.0)
+                    feasibility = max(density_feasibility, 0.01)
+                else:
+                    # 无D信息时使用默认保守估计
+                    feasibility = 0.50
+                worst = min(worst, feasibility)
+    # 若无任何匹配cost类型 → 返回默认保守估计0.50
+    if worst == 1.0:
+        return 0.50
     return worst
+
+
+def summon_rule_cost_ease(card: Card, deck: list[Card]) -> float:
+    """P53-FIX-4: SUMMON_RULE的tribute_ease修正
+    
+    对于SUMMON_RULE涉及场上怪兽解放的场景，D中提供祭品支援的卡
+    同样可以降低实际出场难度。
+    
+    返回值 ∈ [0, 1)，值越大表示支援越充分。
+    effective_feasibility = summon_rule_cost_feasibility × (1 + summon_rule_cost_ease × 0.3)
+    """
+    import re as _re
+    
+    # D中能增加通召权的卡数
+    extra_normal_count = 0
+    # D中"可以作为N只解放"的卡数
+    tribute_substitute_count = 0
+    # D中能产生衍生物的卡数
+    token_produce_count = 0
+    # D中ATK≥2500怪兽数
+    high_atk_count = 0
+    # D中怪兽总数
+    total_monsters = sum(1 for m in deck if m.card_type == CardType.MONSTER)
+    
+    for other in deck:
+        effect_text = (other.desc or '') + ' ' + (other.effect_text or '')
+        
+        # 检测增加通召权
+        if _re.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤|召唤(?:手续|条件)不需要)', effect_text):
+            extra_normal_count += 1
+        
+        # 检测代替祭品
+        if _re.search(r'(?:可以作为\d只解放的代替|当作\d只(?:的)?解放|可以(?:把|将).*作为解放的代替|不需要解放|可以作为\d只的数量解放|可以作为\d只的(?:数量)?(?:解放|祭品))', effect_text):
+            # 检查是否已通过原子提取为TRIBUTE_SUBSTITUTE_DOUBLE
+            has_sub_atom = any(
+                a.type == 'TRIBUTE_SUBSTITUTE_DOUBLE'
+                for eff in other.effects for a in eff.atoms
+            )
+            if not has_sub_atom:
+                # 未提取但文本匹配，仍计入
+                pass
+            tribute_substitute_count += 1
+        
+        # 检测衍生物产量
+        if _re.search(r'(?:衍生物|token|Token|TOKEN)', effect_text):
+            # 检查是否有SS_TOKEN原子
+            has_token_atom = any(
+                a.type == 'SS_TOKEN'
+                for eff in other.effects for a in eff.atoms
+            )
+            if has_token_atom:
+                token_produce_count += 1
+        
+        # 高ATK怪兽
+        if hasattr(other, 'atk') and other.atk is not None and other.atk >= 2500:
+            high_atk_count += 1
+    
+    # P53-FIX-4 公式
+    ease = min(1.0,
+        0.15  # 基础值（比通常召唤tribute_ease的0.20更低）
+        + 0.25 * (extra_normal_count / 40.0)
+        + 0.45 * (tribute_substitute_count / 40.0)
+        + 0.55 * (token_produce_count / 2.0)  # 平均每回合衍生物产量≈count/1
+        + 0.20 * (high_atk_count / max(5, total_monsters))
+    )
+    return ease
 
 
 def poisson_cdf(k: int, lambda_: float) -> float:
