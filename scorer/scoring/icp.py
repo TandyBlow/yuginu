@@ -582,11 +582,22 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
                         break
                 base = nonlinear_val * 0.4
 
+            # placement_face_down_multiplier（P59新增·PLACE放置方向折扣）
+            # 在 source_location_multiplier 之后、quality_multiplier 之前应用
+            placement_fd_mult = 1.0
+            if atom.placement_face_down is True:
+                placement_fd_mult = 0.80  # 盖放延迟使用成本
+            elif atom.placement_face_down is False:
+                placement_fd_mult = 1.0   # 表侧表示放置，立即适用
+            elif atom.placement_face_down is None and atom.type.startswith("PLACE"):
+                # 未明确指定方向：保守折中
+                placement_fd_mult = 0.90
+
             # P20修复·SEARCH原子使用search_precision_multiplier替代quality_multiplier
             _eff_quality = quality
             if atom.type and atom.type.startswith("SEARCH") and atom.search_precision_multiplier > 0:
                 _eff_quality = atom.search_precision_multiplier
-            atom_value = base * _eff_quality * source * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
+            atom_value = base * _eff_quality * source * placement_fd_mult * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
             if re.search(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)', effect.condition_text + effect.effect_text):
                 atom_value *= 0.80
             atom_value *= atom.sequential_dependency_discount
@@ -1044,6 +1055,18 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
         # cost动词模式表: COST_SELF_LP_HALF / COST_SEND_SELF_TO_GY_FROM_HAND
         "COST_SELF_LP_HALF": -4.0,             # 基本分变成一半
         "COST_SEND_SELF_TO_GY_FROM_HAND": -2.0,  # 把手卡的这张卡送去墓地
+        # P59新增·素材消耗成本（融合/同调/超量/链接素材）
+        # 每消耗1只场上怪兽作为融合/同调/链接素材 → -1.5
+        "COST_FUSION_MATERIAL_FIELD": -1.5,
+        "COST_SYNCHRO_MATERIAL_FIELD": -1.5,
+        "COST_LINK_MATERIAL_FIELD": -1.5,
+        # 每消耗1只手上怪兽作为融合素材 → -2.0（类似丢弃但融合作战是资源转化非纯亏）
+        "COST_FUSION_MATERIAL_HAND": -2.0,
+        "COST_SYNCHRO_MATERIAL_HAND": -2.0,
+        # 超量素材消耗 → -1.0（素材叠在下方可再利用，代价更小）
+        "COST_XYZ_MATERIAL_FIELD": -1.0,
+        # 从卡组取素材 → 素材消耗扣分减半
+        "COST_FUSION_MATERIAL_DECK": -0.75,
     }
     base = penalties.get(cost.type, -0.5)
     if cost.type == "COST_LP":

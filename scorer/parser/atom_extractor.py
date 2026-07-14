@@ -214,6 +214,10 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         if not is_negate:
             _extract_ss(atoms, text, card)
 
+    # E2. 放置（PLACE_CARD_TO_FIELD）
+    if re.search(r'(?:表侧表示放置|盖放|放置).{0,10}(?:魔法与陷阱区域|魔陷区|场上)', text):
+        _extract_place(atoms, text, card)
+
     # F. 去除
     _extract_removal(atoms, text, is_negate, card)
 
@@ -435,19 +439,86 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=0.5))
 
 
+def _extract_place(atoms: list[AtomEffect], text: str, card: Card):
+    """提取 PLACE_CARD_TO_FIELD 原子效果
+
+    将魔法/陷阱卡从手卡/卡组/墓地直接放置到魔法与陷阱区域（表侧表示或里侧盖放）。
+    区别于 SEARCH（加入手卡）和 SPECIAL_SUMMON（怪兽上场）以及 ACTIVATE（发动）。
+    """
+    scopes = extract_scope(text, card)
+
+    # 判断放置方向（face-up/face-down）
+    placement_face_down = None
+    if '表侧表示放置' in text:
+        placement_face_down = False  # face-up
+    elif '盖放' in text or '里侧表示' in text:
+        placement_face_down = True   # face-down
+    # 未明确指定时，placement_face_down 保持 None，后续 ICP 默认 ×0.90
+
+    # 判断来源并按优先级选择子类型
+    from_hand = '从手卡' in text or '手卡' in text
+    from_deck = '从卡组' in text or '卡组' in text
+    from_gy = '从墓地' in text or '墓地' in text
+
+    # 记录来源用于 PLACE_FROM_DECK_GY / PLACE_FROM_HAND_DECK_GY 概率加权
+    sources = []
+    if from_deck:
+        sources.append('DECK')
+    if from_gy:
+        sources.append('GY')
+    if from_hand:
+        sources.append('HAND')
+
+    if not sources:
+        # 未明确指定来源，保守使用 PLACE_FROM_HAND
+        atoms.append(AtomEffect(type='PLACE_FROM_HAND', base_value=1.5, scopes_groups=scopes,
+                                placement_face_down=placement_face_down))
+    elif len(sources) == 1:
+        src = sources[0]
+        if src == 'DECK':
+            atoms.append(AtomEffect(type='PLACE_FROM_DECK', base_value=2.2, source_locations={'DECK'},
+                                    scopes_groups=scopes, placement_face_down=placement_face_down))
+        elif src == 'GY':
+            atoms.append(AtomEffect(type='PLACE_FROM_GY', base_value=2.0, source_locations={'GY'},
+                                    scopes_groups=scopes, placement_face_down=placement_face_down))
+        else:  # HAND
+            atoms.append(AtomEffect(type='PLACE_FROM_HAND', base_value=1.5, source_locations={'HAND'},
+                                    scopes_groups=scopes, placement_face_down=placement_face_down))
+    else:
+        # 复合来源：使用概率加权和
+        source_set = set(sources)
+        if source_set == {'DECK', 'GY'}:
+            atoms.append(AtomEffect(type='PLACE_FROM_DECK_GY', base_value=2.0,
+                                    source_locations=source_set,
+                                    scopes_groups=scopes, placement_face_down=placement_face_down))
+        elif source_set == {'HAND', 'DECK', 'GY'}:
+            atoms.append(AtomEffect(type='PLACE_FROM_HAND_DECK_GY', base_value=1.9,
+                                    source_locations=source_set,
+                                    scopes_groups=scopes, placement_face_down=placement_face_down))
+        else:
+            # HAND+DECK 或 HAND+GY 等二元但不属于标准模板的组合，使用加权平均
+            weights = {'DECK': 1.6, 'GY': 1.5, 'HAND': 0.8}
+            weighted = sum(weights[s] for s in sources) / len(sources)
+            norm_val = 1.5 * (weighted / 1.3)  # 以 PLACE_FROM_HAND 为基准缩放
+            atoms.append(AtomEffect(type='PLACE_FROM_HAND_DECK_GY', base_value=round(norm_val, 2),
+                                    source_locations=source_set,
+                                    scopes_groups=scopes, placement_face_down=placement_face_down))
+
+
 def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     """完整特殊召唤子类型区分"""
     scopes = extract_scope(text, card)
 
     # 正规召唤（优先级最高）
+    # 使用 EXTRA_DECK_FORMAL 乘数（1.2），区别于 SS_FROM_EXTRA_DECK 的 EXTRA_DECK（1.6）
     if '融合召唤' in text and '无视召唤条件' not in text:
-        atoms.append(AtomEffect(type="FUSION_SUMMON", base_value=1.8, scopes_groups=scopes))
+        atoms.append(AtomEffect(type="FUSION_SUMMON", base_value=1.8, source_locations={"EXTRA_DECK_FORMAL"}, scopes_groups=scopes))
     elif '同调召唤' in text and '无视召唤条件' not in text:
-        atoms.append(AtomEffect(type="SYNCHRO_SUMMON", base_value=1.8, scopes_groups=scopes))
+        atoms.append(AtomEffect(type="SYNCHRO_SUMMON", base_value=1.8, source_locations={"EXTRA_DECK_FORMAL"}, scopes_groups=scopes))
     elif '超量召唤' in text and '无视召唤条件' not in text:
-        atoms.append(AtomEffect(type="XYZ_SUMMON", base_value=2.0, scopes_groups=scopes))
+        atoms.append(AtomEffect(type="XYZ_SUMMON", base_value=2.0, source_locations={"EXTRA_DECK_FORMAL"}, scopes_groups=scopes))
     elif re.search(r'(?:链接召唤|连接召唤)', text) and '无视召唤条件' not in text:
-        atoms.append(AtomEffect(type="LINK_SUMMON", base_value=1.8, scopes_groups=scopes))
+        atoms.append(AtomEffect(type="LINK_SUMMON", base_value=1.8, source_locations={"EXTRA_DECK_FORMAL"}, scopes_groups=scopes))
     elif '仪式召唤' in text and '无视召唤条件' not in text:
         if '从手卡' in text or re.search(r'(?:这张卡|此卡).{0,10}(?:仪式|仪式召唤)', text):
             atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND", base_value=1.8, scopes_groups=scopes))
@@ -457,6 +528,12 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND_NO_SPELL", base_value=2.0, scopes_groups=scopes))
         else:
             atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND", base_value=1.8, scopes_groups=scopes))
+    # 无视召唤条件 + 召唤关键词 → 视为普通 SS_FROM_EXTRA_DECK + RIDER_IGNORE_SUMMON_COND
+    elif '无视召唤条件' in text and \
+         any(kw in text for kw in ['融合召唤', '同调召唤', '超量召唤', '链接召唤', '连接召唤', '仪式召唤']):
+        rider = Rider.RIDER_IGNORE_SUMMON_COND
+        atoms.append(AtomEffect(type="SS_FROM_EXTRA_DECK", base_value=2.2,
+                                source_locations={"EXTRA_DECK"}, scopes_groups=scopes, rider=rider))
     # 非正规召唤 — 按来源区分
     elif re.search(r'从(?:自己)?卡组.{0,20}特殊召唤', text):
         rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None

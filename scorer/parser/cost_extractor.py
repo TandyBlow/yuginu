@@ -231,6 +231,81 @@ def extract_costs(text: str) -> list[CostAtom]:
                                  threshold_converge=tc_info))
             has_threshold_cost = True
 
+    # ===== 素材消耗cost（融合/同调/超量/链接素材） =====
+    # 从效果文本中提取融合/同调/超量/链接召唤的素材消耗信息
+    # 用于 FUSION_SUMMON / SYNCHRO_SUMMON / XYZ_SUMMON / LINK_SUMMON 等正规召唤的素材成本建模
+    if ('融合召唤' in text or '同调召唤' in text or '超量召唤' in text or '链接召唤' in text or '连接召唤' in text) \
+       and '无视召唤条件' not in text:
+
+        # 判断素材来源和数量
+        # 默认：手卡·场上各1只（总和2只）
+        has_hand = '手卡' in text
+        has_field = '场上' in text
+        has_deck = '卡组' in text
+
+        # 提取素材数量
+        qty_match = re.search(r'(?:作为素材|把)(?:自己|对方)?(?:的)?(?:手卡·场上|手卡|场上).{0,5}(?:的)?(?:\d+)只?', text)
+        qty = 2  # 默认2只
+        if qty_match:
+            num_m = re.search(r'(\d+)只', qty_match.group())
+            if num_m:
+                qty = int(num_m.group(1))
+        elif re.search(r'1只', text):
+            qty = 1
+        elif re.search(r'2只|两只', text):
+            qty = 2
+        elif re.search(r'3只|三只', text):
+            qty = 3
+
+        # 单独'从手卡'或'从场上'模式
+        if has_deck:
+            # 从卡组取素材 → 素材消耗扣分减半（对应penalty中量减半）
+            if '手卡' in text:
+                # 手卡+卡组素材
+                costs.append(CostAtom(type="COST_FUSION_MATERIAL_HAND" if '融合' in text else "COST_SYNCHRO_MATERIAL_HAND",
+                                     quantity=max(1, qty // 2),
+                                     availability_factor=0.70, condition_rarity_penalty=0.15))
+            if '场上' in text:
+                costs.append(CostAtom(type="COST_FUSION_MATERIAL_FIELD" if '融合' in text else
+                                       ("COST_SYNCHRO_MATERIAL_FIELD" if '同调' in text else
+                                        "COST_LINK_MATERIAL_FIELD" if ('链接' in text or '连接' in text) else "COST_FUSION_MATERIAL_FIELD"),
+                                     quantity=max(1, qty // 2),
+                                     availability_factor=0.65, condition_rarity_penalty=0.20))
+            if not has_hand and not has_field:
+                # 仅从卡组取素材
+                costs.append(CostAtom(type="COST_FUSION_MATERIAL_DECK",
+                                     quantity=qty,
+                                     availability_factor=0.50, condition_rarity_penalty=0.30))
+        else:
+            # 正常素材消耗
+            if has_hand:
+                costs.append(CostAtom(type="COST_FUSION_MATERIAL_HAND" if '融合' in text else "COST_SYNCHRO_MATERIAL_HAND",
+                                     quantity=qty // 2 if has_field else qty,
+                                     availability_factor=0.85, condition_rarity_penalty=0.10))
+            if has_field:
+                cost_type = "COST_FUSION_MATERIAL_FIELD"
+                if '同调' in text:
+                    cost_type = "COST_SYNCHRO_MATERIAL_FIELD"
+                elif '超量' in text:
+                    cost_type = "COST_XYZ_MATERIAL_FIELD"
+                elif '链接' in text or '连接' in text:
+                    cost_type = "COST_LINK_MATERIAL_FIELD"
+                costs.append(CostAtom(type=cost_type,
+                                     quantity=qty // 2 if has_hand else qty,
+                                     availability_factor=0.75, condition_rarity_penalty=0.15))
+            if not has_hand and not has_field:
+                # 未指定来源，默认场上
+                cost_type = "COST_FUSION_MATERIAL_FIELD"
+                if '同调' in text:
+                    cost_type = "COST_SYNCHRO_MATERIAL_FIELD"
+                elif '超量' in text:
+                    cost_type = "COST_XYZ_MATERIAL_FIELD"
+                elif '链接' in text or '连接' in text:
+                    cost_type = "COST_LINK_MATERIAL_FIELD"
+                costs.append(CostAtom(type=cost_type,
+                                     quantity=qty,
+                                     availability_factor=0.75, condition_rarity_penalty=0.15))
+
     # P52-FIX-3: 从cost_text中提取scope_constraints（目标约束）
     # 为每个cost原子填充scope_constraints字段
     _populate_cost_scope_constraints(costs, text)

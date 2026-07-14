@@ -409,6 +409,8 @@ class AtomType(Enum):
     PLACE_FROM_DECK = auto()
     PLACE_FROM_GY = auto()
     PLACE_FROM_HAND = auto()
+    PLACE_FROM_DECK_GY = auto()
+    PLACE_FROM_HAND_DECK_GY = auto()
     # ── 去除 ──
     DESTROY = auto()
     DESTROY_MASS = auto()
@@ -764,6 +766,8 @@ class AtomEffect:
     quantity_estimate: float = 0.0     # 中位评分 = 0.7*下界 + 0.3*上界（带边际递减）
     # P41-7新增·SEARCH precision multiplier替代quality_multiplier
     search_precision_multiplier: float = 0.0  # 0.0=未设置, 否则=SEARCH子类型乘数/1.5
+    # P59新增·PLACE放置方向乘数（placement_face_down_multiplier）
+    placement_face_down: bool | None = None  # True=盖放, False=表侧表示放置, None=未明确默认折中
 
 
 @dataclass

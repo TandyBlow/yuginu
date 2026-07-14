@@ -89,6 +89,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "PLACE_FROM_DECK":       AtomSpec("PLACE_FROM_DECK", 2.2, "summon", ["ON_SPECIAL_SUMMON"]),
     "PLACE_FROM_GY":         AtomSpec("PLACE_FROM_GY", 2.0, "summon", ["ON_SPECIAL_SUMMON"]),
     "PLACE_FROM_HAND":       AtomSpec("PLACE_FROM_HAND", 1.5, "summon", ["ON_SPECIAL_SUMMON"]),
+    "PLACE_FROM_DECK_GY":    AtomSpec("PLACE_FROM_DECK_GY", 2.0, "summon", ["ON_SPECIAL_SUMMON"]),
+    "PLACE_FROM_HAND_DECK_GY": AtomSpec("PLACE_FROM_HAND_DECK_GY", 1.9, "summon", ["ON_SPECIAL_SUMMON"]),
 
     # ── 去除 ──
     "DESTROY":               AtomSpec("DESTROY", 2.0, "removal", ["ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED", "ON_SENT_TO_GY"]),
