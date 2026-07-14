@@ -109,7 +109,9 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
     )
     if removal_count >= 2 or has_mass:
         roles.append("BoardBreaker")
-    elif has_removal and has_non_target and (has_mass or has_any_card_scope):
+    elif has_removal and has_non_target and has_mass:
+        roles.append("BoardBreaker")
+    elif has_removal and has_any_card_scope:
         roles.append("BoardBreaker")
     
     # ============ R8: Garnet ============
@@ -120,7 +122,8 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
     
     # ============ R9: Buffer ============
     # §5.5 R9: ATK_GAIN ≥ 1 OR DEF_GAIN ≥ 1
-    if has_atk_gain or has_def_gain:
+    # 注意：若C已被归类为其他角色（R1~R8）→优先保留已有角色，Buffer仅用于未被R1~R8覆盖的卡
+    if (has_atk_gain or has_def_gain) and not any(r in roles for r in ("Starter", "Extender", "Searcher", "EndBoard", "Handtrap", "Recovery", "BoardBreaker", "Garnet")):
         roles.append("Buffer")
     
     # ============ R10: Utility ============
@@ -140,7 +143,7 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
     #           AND has SEARCH/SS/RECOVER (非自身特召) AND not R5(Handtrap) or R4(EndBoard)
     for e in card.effects:
         tc = e.trigger_condition
-        if tc in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER):
+        if tc in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.FLOAT_SENT_TO_GY, TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER):
             # 非自身特召：排除 SS_SELF_* 类型原子
             has_resource = any(
                 a.type and (
@@ -180,7 +183,11 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
     
     # ============ R15: MillTrigger ============
     # §5.5 R15: MILL atom (source_locations含DECK) AND can trigger D中ON_SENT_TO_GY/ON_DESTROYED
-    has_mill = any(a.type and a.type.startswith("MILL") for a in all_atoms)
+    has_mill = any(
+        a.type and a.type.startswith("MILL")
+        and ("DECK" in {loc.upper() for loc in a.source_locations} if a.source_locations else True)
+        for a in all_atoms
+    )
     if has_mill:
         # 检查该 MILL 可触发 D 中 ≥ 1 张卡的 ON_SENT_TO_GY 或 ON_DESTROYED 效果
         can_trigger_D = False
@@ -649,7 +656,7 @@ def _calc_role_score(card, deck):
         "Starter": 1.8, "Extender": 1.2, "Searcher": 1.5,
         "EndBoard": 2.5, "Handtrap": 2.2, "Recovery": 1.0,
         "BoardBreaker": 1.5, "Garnet": -0.8, "Buffer": 0.5,
-        "Utility": 0.3, "Beatstick": 2.0, "GrudgeFloater": 2.5,
+        "Utility": 1.0, "Beatstick": 2.0, "GrudgeFloater": 2.5,
         "Floater": 0.8,
         "ScaleProvider": 2.5, "TunerProvider": 2.0, "MillTrigger": 2.5,
         "BattlePositionChanger": 1.5, "FusionPayout": 2.0, "LinkClimber": 2.0,
@@ -804,6 +811,144 @@ def _calc_role_score(card, deck):
         non_endboard = base - endboard_component
         adjusted_endboard = endboard_component * (0.25 + 0.75 * coverage_multiplier)
         base = non_endboard + adjusted_endboard
+
+    # ===== R11~R17 附加调整 =====
+
+    # --- R11 Beatstick: 若同时匹配 R9 (Buffer) 且 ATK ≥ 3000 → +0.5 ---
+    if "Beatstick" in roles and "Buffer" in roles and card.atk and card.atk >= 3000:
+        base += 0.5
+
+    # --- R12 GrudgeFloater: AUTO_APPLY_FLAG_THEN_TRIGGER → ×0.8 ---
+    if "GrudgeFloater" in roles:
+        has_auto_apply_grudge = any(
+            e.trigger_condition == TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER
+            for e in card.effects
+            for a in e.atoms
+            if a.type and (a.type.startswith("SEARCH") or a.type.startswith("RECOVER") or (a.type.startswith("SS_") and "SELF" not in a.type))
+        )
+        if has_auto_apply_grudge:
+            base -= role_scores.get("GrudgeFloater", 2.5) * 0.2  # ×0.8 = remove 20%
+
+    # --- R13 ScaleProvider: 极端刻度 +3.0, D中≥3张同侧刻度 → ×0.5 ---
+    if "ScaleProvider" in roles and card.pendulum_scale is not None:
+        # 跟踪当前ScaleProvider的实际贡献值
+        cur_scale_val = role_scores.get("ScaleProvider", 2.5)
+        scale_adj = card.pendulum_scale
+        if scale_adj <= 1 or scale_adj >= 8:
+            base += 0.5
+            cur_scale_val = 3.0  # 从+2.5提升到+3.0
+        # D中已有≥3张同侧刻度的灵摆卡 → role_score ×0.5
+        low_scales = sum(1 for c in deck if c.name != card.name and c.pendulum_scale is not None and c.pendulum_scale <= 2)
+        high_scales = sum(1 for c in deck if c.name != card.name and c.pendulum_scale is not None and c.pendulum_scale >= 7)
+        if (scale_adj <= 2 and low_scales >= 3) or (scale_adj >= 7 and high_scales >= 3):
+            base -= cur_scale_val * 0.5  # ×0.5
+
+    # --- R14 TunerProvider: D中同调怪兽≥5 → +0.5, 调整怪兽≥5 → ×0.5 ---
+    if "TunerProvider" in roles:
+        cur_tuner_val = role_scores.get("TunerProvider", 2.0)
+        synchro_count = sum(1 for c in deck if c.monster_type and c.monster_type.name == "SYNCHRO")
+        tuner_count = sum(1 for c in deck if c.is_tuner and c.name != card.name)
+        if synchro_count >= 5:
+            base += 0.5
+            cur_tuner_val += 0.5
+        if tuner_count >= 5:
+            base -= cur_tuner_val * 0.5  # ×0.5（针对当前值，含synchro bonus）
+
+    # --- R15 MillTrigger: 频率无限制或SOFT_OPT → +1.0, 触发D中≥3张卡 → +1.0 ---
+    if "MillTrigger" in roles:
+        # 频率无限制或SOFT_OPT
+        has_loose_freq = any(
+            e.frequency_restriction in (None, "", "NO_RESTRICTION", "SOFT_OPT")
+            or (hasattr(e.frequency_restriction, 'name') and e.frequency_restriction.name in ("NO_RESTRICTION", "SOFT_OPT"))
+            for e in card.effects
+            for a in e.atoms if a.type and a.type.startswith("MILL")
+        )
+        if has_loose_freq:
+            base += 1.0
+        # D中≥3张卡可被此MILL触发
+        mill_triggerable = 0
+        for other in deck:
+            if other.name == card.name:
+                continue
+            for o_eff in other.effects:
+                if o_eff.trigger_condition in (
+                    TriggerCondition.ON_SENT_TO_GY,
+                    TriggerCondition.ON_DESTROYED,
+                    TriggerCondition.ON_DESTROYED_BY_OPPONENT,
+                    TriggerCondition.ON_SENT_TO_GY_BY_OPPONENT,
+                    TriggerCondition.ON_SENT_TO_GY_BY_OWN,
+                ):
+                    mill_triggerable += 1
+                    break
+        if mill_triggerable >= 3:
+            base += 1.0
+
+    # --- R16 BattlePositionChanger: TO_DEFENSE_OPPONENT_ALL → 2.5, 双向 → +0.5, spell_speed≥2 → +1.0 ---
+    if "BattlePositionChanger" in roles:
+        has_to_defense_all = any(
+            a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE")
+            and a.sub_type and "TO_DEFENSE_OPPONENT_ALL" in a.sub_type.upper()
+            for e in card.effects for a in e.atoms
+        )
+        if has_to_defense_all:
+            # 从+1.5提升到+2.5 = 额外+1.0
+            base += 1.0
+        # 双向：既有TO_DEFENSE又有TO_ATTACK
+        has_to_defense = any(
+            a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE")
+            and a.sub_type and "TO_DEFENSE" in a.sub_type.upper()
+            for e in card.effects for a in e.atoms
+        )
+        has_to_attack = any(
+            a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE")
+            and a.sub_type and "TO_ATTACK" in a.sub_type.upper()
+            for e in card.effects for a in e.atoms
+        )
+        if has_to_defense and has_to_attack:
+            base += 0.5
+        # spell_speed ≥ 2
+        has_quick_pos = any(
+            a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE")
+            and e.spell_speed >= 2
+            for e in card.effects for a in e.atoms
+        )
+        if has_quick_pos:
+            base += 1.0
+
+    # --- R17 FusionPayout: 按产出类型数分级 ---
+    # spec：具体值由产出原子总数决定：2类→2.0, 3类→2.5, 4类以上→3.0（替换基础2.0）
+    if "FusionPayout" in roles:
+        payout_type_count = 0
+        for e in card.effects:
+            if e.trigger_condition == TriggerCondition.ON_FUSION_SUMMON:
+                payout_types = set()
+                for a in e.atoms:
+                    at = a.type or ""
+                    if at.startswith("LP_DAMAGE"): payout_types.add("burn")
+                    if at in ("DESTROY", "BANISH", "BOUNCE", "SEND_TO_GY"): payout_types.add("removal")
+                    if at.startswith("SEARCH") or at.startswith("DRAW"): payout_types.add("search")
+                    if at.startswith("SS_"): payout_types.add("summon")
+                    if at.startswith("RECOVER"): payout_types.add("recover")
+                payout_type_count = len(payout_types)
+                break
+        fp_graded = 2.0
+        if payout_type_count == 2:
+            fp_graded = 2.0
+        elif payout_type_count == 3:
+            fp_graded = 2.5
+            base += 0.5  # +0.5 vs base 2.0
+        elif payout_type_count >= 4:
+            fp_graded = 3.0
+            base += 1.0  # +1.0 vs base 2.0
+
+    # --- FusionPayout与Beatstick非叠加规则（取最高role_score，避免重复计分）---
+    # spec §5.5 R17: 若同时满足FusionPayout和Beatstick → 取两者最高role_score（非叠加）
+    if "FusionPayout" in roles and "Beatstick" in roles:
+        bs_score = role_scores.get("Beatstick", 2.0)
+        if bs_score > fp_graded:
+            base -= fp_graded  # keep Beatstick, remove FusionPayout
+        else:
+            base -= bs_score  # keep FusionPayout, remove Beatstick
 
     return base
 

@@ -69,6 +69,7 @@ class TriggerCondition(Enum):
     ON_BANISHED_BY_OPPONENT = auto()
     ON_LEFT_FIELD_BY_OPPONENT = auto()
     ON_SENT_TO_GY = auto()
+    FLOAT_SENT_TO_GY = auto()  # spec §5.5 R12: 遗言型送墓触发（浮游送墓）
     ON_LEAVE_FIELD = auto()
     ON_BANISHED = auto()
     ON_BANISHED_FROM_HAND = auto()
