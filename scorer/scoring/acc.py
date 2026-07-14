@@ -247,7 +247,10 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     base += demand_driven_accessibility_bonus(card, deck)
     base += counter_atk_estimate(card, deck)
     base += find_synchro_combinations(card, deck)
-    base += banished_multi_step_isd(card, deck)
+    # P25-ISSUE-3: 多步出场路径ISD与祭品路径取max（spec §4.1.1）
+    multi_step_isd = banished_multi_step_isd(card, deck)
+    if multi_step_isd > 0:
+        base = max(base, multi_step_isd)
     
     # P57-FIX-7: 灵摆效果ISD两阶段出场评估
     # 灵摆效果需要先能放置到灵摆区→stage1(ISD=9.5)×P(effect_available|placed)
@@ -313,6 +316,106 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
     return clamp(base, 0, 10)
 
 
+def _count_cards_by_type(deck: list[Card], types: set) -> int:
+    """统计D中指定卡片类型的卡数量（内部辅助函数）"""
+    count = 0
+    for c in deck:
+        if c.card_type.name == 'SPELL' and hasattr(c, 'spell_type') and c.spell_type:
+            if c.spell_type.name in types:
+                count += 1
+        elif c.card_type.name == 'TRAP' and hasattr(c, 'trap_type') and c.trap_type:
+            if c.trap_type.name in types:
+                count += 1
+    return count
+
+
+def _estimate_scope_density_in_D(scope_constraints: list, deck: list[Card]) -> float:
+    """估算scope约束在D中的匹配密度（内部辅助函数）"""
+    if not scope_constraints or not deck:
+        return 1.0
+    matches = 0
+    for other in deck:
+        for sc in scope_constraints:
+            st = getattr(sc, 'scope_type', '')
+            sv = getattr(sc, 'value', '')
+            if st == 'ARCHETYPE' and sv in other.archetypes:
+                matches += 1
+                break
+            elif st == 'CARD_TYPE':
+                if sv == 'MONSTER' and other.card_type.name == 'MONSTER':
+                    matches += 1
+                    break
+                elif sv in ('CONTINUOUS_SPELL', 'CONTINUOUS_ST', 'SPELL') and other.card_type.name == 'SPELL':
+                    matches += 1
+                    break
+                elif sv in ('CONTINUOUS_TRAP', 'TRAP') and other.card_type.name == 'TRAP':
+                    matches += 1
+                    break
+            elif st == 'RACE' and sv == other.race:
+                matches += 1
+                break
+            elif st == 'LEVEL_EXACT' and sv == str(getattr(other, 'level', 0) or 0):
+                matches += 1
+                break
+    return matches / max(len(deck), 1)
+
+
+def detect_cost_precondition(card: Card, deck: list[Card]) -> float:
+    """
+    P52新增·FIX-7: 从C的cost原子中提取隐式前置条件（需场上存在特定卡才能支付cost），
+    将cost的可实现性转化为ACC conditions折扣。
+
+    spec §4 (ACC) P52-FIX-7 完整算法实现：
+    - COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY: 按永续魔陷绝对数量分档
+    - COST_TRIBUTE + scope: 按scope密度分档
+    - COST_DESTROY_OWN + scope: 按scope密度分档
+    - COST_TRIBUTE_THRESHOLD + scope: 同COST_TRIBUTE处理
+
+    返回: condition_discount ∈ [0.50, 1.0]，越小表示条件越苛刻。
+    """
+    precondition_penalty = 0.0
+
+    for eff in card.effects:
+        for cost in eff.costs:
+            if not cost.scope_constraints:
+                continue
+
+            # 模式1：COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY
+            if cost.type == 'COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY':
+                continuous_count = _count_cards_by_type(deck, {'CONTINUOUS_SPELL', 'CONTINUOUS_TRAP'})
+                if continuous_count < 2:
+                    precondition_penalty += 0.30
+                elif continuous_count <= 5:
+                    precondition_penalty += 0.15
+                else:
+                    precondition_penalty += 0.05
+
+            # 模式2：COST_TRIBUTE + scope（需要场上存在特定怪兽）
+            elif cost.type == 'COST_TRIBUTE':
+                target_density = _estimate_scope_density_in_D(cost.scope_constraints, deck)
+                if target_density < 0.05:
+                    precondition_penalty += 0.25
+                elif target_density < 0.15:
+                    precondition_penalty += 0.10
+
+            # 模式3：COST_DESTROY_OWN + scope
+            elif cost.type == 'COST_DESTROY_OWN':
+                target_density = _estimate_scope_density_in_D(cost.scope_constraints, deck)
+                if target_density < 0.05:
+                    precondition_penalty += 0.20
+
+            # 模式4：COST_TRIBUTE_THRESHOLD + scope（阈值型解放）
+            elif cost.type == 'COST_TRIBUTE_THRESHOLD':
+                target_density = _estimate_scope_density_in_D(cost.scope_constraints, deck)
+                if target_density < 0.05:
+                    precondition_penalty += 0.25
+                elif target_density < 0.15:
+                    precondition_penalty += 0.10
+
+    condition_discount = max(0.50, 1.0 - precondition_penalty)
+    return condition_discount
+
+
 def _calculate_conditions(card: Card, deck: list[Card]) -> float:
     """条件约束扣分 — 效果发动所需的场上/墓地/手卡条件
     P52-FIX-7: cost_precondition_detection——cost隐式前置条件
@@ -331,42 +434,10 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
             base -= 2.0
     
     # P52-FIX-7: cost隐式前置条件检测
-    # 扫描所有cost原子，提取其scope_constraints中"需场上存在特定卡"的隐式前提
-    # 取所有cost中最窄的matching_in_D决定单一折扣，避免多cost重复惩罚
-    global_min_matching = 999
-    for eff in card.effects:
-        for cost in eff.costs:
-            if cost.type in ("COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY", "COST_TRIBUTE",
-                           "COST_DESTROY_OWN", "COST_TRIBUTE_THRESHOLD"):
-                if cost.scope_constraints:
-                    archetype_match = sum(
-                        1 for other in deck if other.name != card.name
-                        and any(
-                            sc.scope_type == "ARCHETYPE" and sc.value in other.archetypes
-                            for sc in cost.scope_constraints
-                        )
-                    )
-                    card_type_match = sum(
-                        1 for other in deck if other.name != card.name
-                        and any(
-                            sc.scope_type == "CARD_TYPE" and (
-                                (sc.value in ("CONTINUOUS_ST", "CONTINUOUS_SPELL", "SPELL") and other.card_type.name == "SPELL")
-                                or (sc.value in ("CONTINUOUS_ST", "CONTINUOUS_TRAP", "TRAP") and other.card_type.name == "TRAP")
-                                or (sc.value == "MONSTER" and other.card_type.name == "MONSTER")
-                            )
-                            for sc in cost.scope_constraints
-                        )
-                    )
-                    matching_in_D = max(archetype_match, card_type_match)
-                    global_min_matching = min(global_min_matching, matching_in_D)
-    # §4.1 P52-FIX-7: 取最窄匹配密度决定单一折扣（避免多cost重复惩罚）
-    if global_min_matching < 999:
-        if global_min_matching < 2:
-            base *= 0.70
-        elif global_min_matching <= 5:
-            base *= 0.85
-        else:
-            base *= 0.95
+    # 使用 spec §4 定义的 detect_cost_precondition 函数（P52新增·FIX-7）
+    condition_discount = detect_cost_precondition(card, deck)
+    if condition_discount < 1.0:
+        base *= condition_discount
     
     # 自肃扣分
     for eff in card.effects:
@@ -374,7 +445,7 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
             base -= 0.5
     
     # P54-FIX-1: self_lock_opportunity_cost
-    # opportunity_cost反映\"因自肃而无法投入的泛用卡的平均价值\"
+    # opportunity_cost反映"因自肃而无法投入的泛用卡的平均价值"
     # 即使D中所有卡都满足自肃（conflict_ratio=0），自肃仍排除了D外的高价值泛用卡
     base -= _calculate_lock_opportunity_cost(card, deck)
     

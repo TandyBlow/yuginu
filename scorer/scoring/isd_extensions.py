@@ -312,13 +312,17 @@ def demand_driven_accessibility_bonus(card: Card, deck: list[Card]) -> float:
 
 
 def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
-    """PXX: 多步出场路径 ISD — 被除外→自身特召
+    """PXX/P25-ISSUE-3: 多步出场路径 ISD — 被除外→自身特召
 
     部分怪兽不通过直接祭品召唤出场，而是依赖
     "触发事件→自身特召"的多步路径。例如：卡从手卡·墓地除外时（代破代价或被对手除外）→
     触发 ON_BANISHED_FROM_HAND_GY → SS_SELF_FROM_BANISH 自身特召。
+
+    spec §4.1.1 P25新增·ISSUE-3修复:
+    返回多步路径独立ISD值（而非相对于7.0的增量），
+    由调用方与祭品路径ISD取max。
     """
-    isd_bonus = 0.0
+    max_banished_isd = 0.0
     for eff in card.effects:
         tc = eff.trigger_condition
         if tc in (
@@ -333,16 +337,19 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
                 from probability_tables import TIMING_WINDOW
                 tc_str = tc.name if hasattr(tc, 'name') else str(tc)
                 P_banish = TIMING_WINDOW.get(tc_str, 0.30)
+                # §4.1.1: banished_isd = 7.0 × P_banish（基础分7.0，条件触发，不需通召/祭品）
                 banished_isd = 7.0 * P_banish
                 # 若C有效果可将自身除外（如代破代价），P_banish额外提升
+                # §4.1.1: if C has DESTROY_SUBSTITUTE_BANISH_SELF atom → banished_isd = min(10.0, banished_isd × 1.5)
+                # 代码中等效检查self_banish cost类型
                 has_self_banish_cost = any(
                     c.type in ('COST_BANISH_SELF', 'COST_BANISH_SELF_FROM_FIELD', 'COST_BANISH_SELF_FROM_GY')
                     for eff2 in card.effects for c in eff2.costs
                 )
                 if has_self_banish_cost:
                     banished_isd = min(10.0, banished_isd * 1.5)
-                isd_bonus = max(isd_bonus, banished_isd - 7.0)
-    return isd_bonus
+                max_banished_isd = max(max_banished_isd, banished_isd)
+    return max_banished_isd
 
 
 def summon_rule_cost_feasibility(card: Card) -> float:
