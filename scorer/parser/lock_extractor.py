@@ -94,6 +94,16 @@ def extract_locks(text: str) -> list[Lock]:
         locks.append(Lock(lock_type=lt, duration=dur, timing=timing,
                           activation_window="TURN_END"))
         return locks
+    # 模式A2：后置额外卡组类型自肃——"不是[融合/同调/...]怪兽不能从额外卡组特殊召唤"
+    m = re.search(
+        r'这个效果的发动后[,，]直到回合结束时(?:自己)?不是(.+?)怪兽不能从额外卡组特殊召唤',
+        text
+    )
+    if m:
+        dur, timing = _parse_duration_and_timing(text)
+        locks.append(Lock(lock_type="LOCK_SS_FROM_ED_ONLY_TYPE", duration=dur, timing=timing,
+                          activation_window="TURN_END"))
+        return locks
     # 模式B："不能把X特殊召唤" → 泛用禁止
     if re.search(r'这个效果的发动后[,，]直到回合结束时(?:自己)?不能把(.+?)特殊召唤', text):
         dur, timing = _parse_duration_and_timing(text)
@@ -106,10 +116,18 @@ def extract_locks(text: str) -> list[Lock]:
         locks.append(Lock(lock_type="LOCK_ONLY_ARCHETYPE_SS", duration=dur, timing=timing,
                           activation_window="TURN_END"))
         return locks
+    # 模式D：后置召唤·特殊召唤双重自肃——"不能把怪兽召唤·特殊召唤"
+    if re.search(r'这个效果的发动后[,，]直到回合结束时(?:自己)?不能把怪兽召唤[·.．]特殊召唤', text):
+        dur, timing = _parse_duration_and_timing(text)
+        locks.append(Lock(lock_type="LOCK_NO_NS_SS_THIS_TURN", duration=dur, timing=timing,
+                          activation_window="TURN_END"))
+        return locks
     
     # 标准自肃模式
     # 按特化→通用顺序匹配，确保LOCK_SS_ONLY_ARCHETYPE/TYPE/RACE先于LOCK_SS_ONLY_ATTRIBUTE
     lp = [
+        # §4.3: 召唤·特殊召唤双重自肃——"这个回合不能把怪兽召唤·特殊召唤"
+        (r'这个回合不能把怪兽召唤[·.．]特殊召唤', "LOCK_NO_NS_SS_THIS_TURN"),
         (r'不能把怪兽特殊召唤', "LOCK_NO_SS_AT_ALL"),
         (r'不能从卡组特殊召唤', "LOCK_NO_SS_FROM_DECK"),
         (r'不能从额外卡组特殊召唤', "LOCK_NO_SS_FROM_EXTRA"),
@@ -118,7 +136,12 @@ def extract_locks(text: str) -> list[Lock]:
         (r'不能发动怪兽的效果', "LOCK_NO_MONSTER_EFFECT"),
         (r'不能把魔法.{0,3}陷阱卡发动', "LOCK_NO_SPELL_TRAP"),
         (r'不能攻击', "LOCK_NO_ATTACK"),
+        # §4.3: 战斗伤害封锁——"这个回合造成的战斗伤害变成0" / "这个回合对方受到的效果伤害变成0"
+        (r'这个回合[造成的]*战斗伤害变成0', "LOCK_NO_BATTLE_DAMAGE"),
+        (r'这个回合对方受到的效果伤害变成0', "LOCK_NO_EFFECT_DAMAGE"),
         (r'不能通常召唤', "LOCK_NO_NORMAL_SUMMON"),
+        # §4.3: 额外卡组类型自肃——"不是[融合/同调/...]怪兽不能从额外卡组特殊召唤"
+        (r'不是(?:融合|同调|超量|链接|エクシーズ|シンクロ)怪兽不能从额外卡组特殊召唤', "LOCK_SS_FROM_ED_ONLY_TYPE"),
         # §4.3: 类型自肃——"不是[融合/同调/超量/链接]怪兽不能特殊召唤"
         (r'不是(?:融合|同调|超量|链接|エクシーズ|シンクロ)怪兽不能特殊召唤', "LOCK_SS_ONLY_TYPE"),
         # §4.3: 种族自肃——"不是[种族]族怪兽不能特殊召唤"
@@ -129,10 +152,15 @@ def extract_locks(text: str) -> list[Lock]:
         (r'不是(?!「[^」]+」|(?:融合|同调|超量|链接|エクシーズ|シンクロ)|.{1,4}族)(.+?)怪兽不能特殊召唤', "LOCK_SS_ONLY_ATTRIBUTE"),
         # 字段卡自肃
         (r'不是(.+?)卡不能特殊召唤', "LOCK_ONLY_ARCHETYPE_SS"),
-        # §2.4.1.4: 灵摆召唤自肃
-        (r'不是(.+?)怪兽不能灵摆召唤', "LOCK_PENDULUM_SS_ONLY_ATTRIBUTE"),
-        (r'不是(.+?)卡不能灵摆召唤', "LOCK_PENDULUM_SS_ONLY_ARCHETYPE"),
+        # §2.4.1.4 / §4.3: 灵摆召唤自肃
+        (r'不是.{1,4}族怪兽不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_RACE"),
+        (r'不是(.+?)怪兽不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_ATTRIBUTE"),
+        (r'不是(.+?)卡不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE"),
         (r'(?:^|[。，])\s*不能灵摆召唤(?!.*才能发动)', "LOCK_NO_PENDULUM_SS_AT_ALL"),
+        # §4.3: 使用方式限制——"这张卡不能作为[XX]素材"
+        (r'这张卡不能作为.{0,6}素材', "LOCK_USE_AS_MATERIAL_RESTRICTION"),
+        # §4.3: 1回合效果发动次数限制——"这个回合只能有1次把效果发动"
+        (r'这个回合只能有1次把效果发动', "LOCK_ONLY_ONE_EFFECT_PER_TURN"),
     ]
     
     for pat, lt in lp:
