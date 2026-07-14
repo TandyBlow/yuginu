@@ -1978,10 +1978,11 @@ def calculate_meta_effect_value(
 
         elif meta_type == MetaEffectType.META_PROTECTION_GRANT:
             # 保护赋予：X获得额外保护→VUL降低→ICP间接提升
+            # §5.10 spec系数: vul_improvement × 0.5
             atk = X.atk or 1500
             level = X.level or 4
             vul_delta = min(3.5, 1.5 + atk / 2000.0 + level / 6.0)
-            total_value += vul_delta * 0.3 * reachability
+            total_value += vul_delta * 0.5 * reachability
 
         elif meta_type == MetaEffectType.META_NEGATION_IMMUNITY_GRANT:
             # 效果无效化免疫
@@ -1991,12 +1992,13 @@ def calculate_meta_effect_value(
 
         elif meta_type == MetaEffectType.META_ATK_DEF_AURA:
             # ATK/DEF光环
+            # §5.10 spec系数: combat_gain × 0.3
             atk_bonus = 500
             m = re.search(r'攻击力.{0,5}(?:上升|下降)(\d+)', C.effect_text)
             if m:
                 atk_bonus = int(m.group(1))
-            combat_value = atk_bonus / 2000.0 * 0.5
-            total_value += combat_value * reachability
+            combat_gain = atk_bonus / 2000.0
+            total_value += combat_gain * 0.3 * reachability
 
         elif meta_type == MetaEffectType.META_COUNTER_PROTECTION:
             # P57-FIX-3: 反制保护
@@ -2027,6 +2029,17 @@ def _calc_meta_effect_synergy(card: Card, deck: list[Card]) -> float:
                 scope = atom.meta_effect_scope
                 total += calculate_meta_effect_value(card, deck, mt, scope)
     return total
+
+
+def calculate_meta_effect_synergy(C: Card, D: list[Card]) -> float:
+    """§5.10: 计算C的元效果对D中其他卡的协同贡献（spec公开接口）
+
+    元效果是"赋能型"TO——C不是直接触发X的效果，
+    而是让X的效果变得更有价值。这不同于传统TO的"C对X提供支援/检索/苏生"。
+
+    This is the public spec-aligned entry point, delegates to _calc_meta_effect_synergy.
+    """
+    return _calc_meta_effect_synergy(C, D)
 
 
 # ===== P54-FIX-5: 共享OPT max聚合调整 =====

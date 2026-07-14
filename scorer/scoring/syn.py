@@ -350,6 +350,8 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     self_link_zone_synergy = 0.0
     if card.monster_type == MonsterType.LINK and card.link_arrows:
         for eff in card.effects:
+            # 每效果最多 +0.2（§5.7 spec：上限 0.2，避免多效果重复叠加过高）
+            eff_bonus = 0.0
             for atom in eff.atoms:
                 if atom.scopes_groups:
                     has_linked_zone = any(
@@ -359,8 +361,8 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
                     )
                     if has_linked_zone:
                         arrow_count = len(card.link_arrows)
-                        self_link_zone_synergy += 0.2 * min(arrow_count / 3.0, 1.0)
-    self_link_zone_synergy = min(self_link_zone_synergy, 1.0)  # cap at 1.0
+                        eff_bonus += 0.2 * min(arrow_count / 3.0, 1.0)
+            self_link_zone_synergy += min(eff_bonus, 0.2)  # per-effect cap at 0.2
 
     syn = (
         2.5
