@@ -900,7 +900,7 @@ class LockTiming(Enum):
 class Lock:
     """封锁/自肃"""
     lock_type: str
-    duration: str = "THIS_TURN"  # TURN_END, THIS_TURN, WHILE_ON_FIELD, DUEL, PERMANENT, POST_ACTIVATION, WHILE_ON_FIELD_THIS_TURN
+    duration: str = "THIS_TURN"  # TURN_END, THIS_TURN, WHILE_ON_FIELD, DUEL, PERMANENT, WHILE_ON_FIELD_THIS_TURN
     timing: str = "IMMEDIATE"    # POST_ACTIVATION, TURN_LOCK, IMMEDIATE — 自肃何时开始生效
     scope: str = "OPPONENT_ONLY"  # BOTH_PLAYERS, OPPONENT_ONLY, DECK_WIDE
     activation_window: str = ""  # 条件性LOCK窗口

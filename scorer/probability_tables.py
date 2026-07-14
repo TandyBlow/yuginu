@@ -331,7 +331,7 @@ SELF_LOCK_PENALTIES: dict[str, float] = {
 DURATION_MODIFIERS: dict[str, float] = {
     "PERMANENT": 1.0, "TURN_END": 0.8, "THIS_TURN": 1.0,
     "WHILE_ON_FIELD": 0.9, "WHILE_ON_FIELD_THIS_TURN": 0.25,
-    "DUEL": 1.5, "POST_ACTIVATION": 0.50,
+    "DUEL": 1.5,
 }
 
 # §4.3: 自肃时间窗口乘数（timing字段的折扣系数）
