@@ -106,7 +106,14 @@ def calculate_efficiency(card: Card, deck: list[Card] | None = None) -> float:
     
     # P56-FIX-4: 指名卡卡位机会成本加入EFF分母
     total_cost += named_card_slot_cost
-    
+
+    # §4.3.0.1 / P54-FIX-1: 自肃构筑机会成本加入EFF分母
+    # 反映"带这张卡→不能带某些强力泛用卡→EFF降低"
+    if deck is not None and card.effects:
+        # 使用延迟导入避免与acc.py的循环依赖（acc.py已导入eff）
+        from scoring.acc import _calculate_lock_opportunity_cost
+        total_cost += _calculate_lock_opportunity_cost(card, deck)
+
     # 收益：ICP raw（未缩放到0~10前的值）
     icp_raw = _calculate_icp_raw(card, deck)
     

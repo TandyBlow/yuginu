@@ -7,7 +7,146 @@ P18: 自肃时间窗口提取——duration + timing 双维度提取
 """
 
 import re
+from typing import Optional
 from model.card import Lock
+
+# P54增强·后置自肃精确提取
+# 与§4.3.0.2 spec完全对齐
+POST_ACTIVATION_LOCK_PATTERNS = [
+    # 模式1："这个效果的发动后，直到回合结束时[自肃内容]"（自奏标准模板）
+    (r'这个效果的发动后[,，]直到回合结束时(.+?)(?:。|$)',
+     'POST_ACTIVATION', 'TURN_END'),
+
+    # 模式2："这个效果的发动后，[自肃内容]"（不含时间窗声明）
+    (r'这个效果的发动后[,，](.+?)(?:。|$)',
+     'POST_ACTIVATION', 'IMPLICIT_PERMANENT'),
+
+    # 模式3："发动后，这个回合[自肃内容]"（旧式措辞）
+    (r'(?:效果)?发动后[,，](?:这个回合|直到回合结束时)(.+?)(?:。|$)',
+     'POST_ACTIVATION', 'TURN_END'),
+]
+
+
+def classify_lock_from_text(lock_text: str) -> tuple:
+    """
+    §4.3.0.2: 从自肃文本中分类自肃类型。
+    例：
+    - "不是暗属性怪兽不能特殊召唤" → ('LOCK_SS_ONLY_ATTRIBUTE', '暗')
+    - "不是「自奏圣乐」怪兽不能特殊召唤" → ('LOCK_SS_ONLY_ARCHETYPE', '自奏圣乐')
+    - "不是融合怪兽不能特殊召唤" → ('LOCK_SS_ONLY_TYPE', '融合')
+    - "不能特殊召唤" → ('LOCK_SS_ALL', None)
+    """
+    # 字段自肃（卡名级，优先于属性）
+    arch_match = re.search(r'不是「([^」]+)」怪兽不能特殊召唤', lock_text)
+    if arch_match:
+        return ('LOCK_SS_ONLY_ARCHETYPE', arch_match.group(1))
+
+    # 额外卡组类型自肃："不是[融合/同调/超量/链接]怪兽不能从额外卡组特殊召唤"
+    ed_type_match = re.search(r'不是(融合|同调|超量|链接|エクシーズ|シンクロ)怪兽不能从额外卡组特殊召唤', lock_text)
+    if ed_type_match:
+        return ('LOCK_SS_FROM_ED_ONLY_TYPE', ed_type_match.group(1))
+
+    # 类型自肃："不是[融合/同调/超量/链接]怪兽不能特殊召唤"
+    type_match = re.search(r'不是(融合|同调|超量|链接|エクシーズ|シンクロ)怪兽不能特殊召唤', lock_text)
+    if type_match:
+        return ('LOCK_SS_ONLY_TYPE', type_match.group(1))
+
+    # 种族自肃："不是[种族]族怪兽不能特殊召唤"
+    race_match = re.search(r'不是(.{1,4})族怪兽不能特殊召唤', lock_text)
+    if race_match:
+        return ('LOCK_SS_ONLY_RACE', race_match.group(1).strip())
+
+    # 属性自肃："不是[属性]属性][怪兽不能特殊召唤"（排除已被ARCHETYPE/TYPE/RACE匹配的文本）
+    attr_match = re.search(r'不是(?!「[^」]+」|(?:融合|同调|超量|链接|エクシーズ|シンクロ)|.{1,4}族)(.+?)怪兽不能特殊召唤', lock_text)
+    if attr_match:
+        attr_name_raw = attr_match.group(1).strip()
+        # 去除"属性"后缀（"暗属性"→"暗"）
+        attr_name = attr_name_raw.replace('属性', '').strip()
+        if attr_name in {'光', '暗', '地', '水', '炎', '风', '神'}:
+            return ('LOCK_SS_ONLY_ATTRIBUTE', attr_name)
+
+    # 字段卡自肃："不是[字段]卡不能特殊召唤"
+    card_arch_match = re.search(r'不是(.+?)卡不能特殊召唤', lock_text)
+    if card_arch_match:
+        return ('LOCK_ONLY_ARCHETYPE_SS', card_arch_match.group(1).strip())
+
+    # 不能把怪兽特殊召唤
+    if re.search(r'不能把怪兽特殊召唤', lock_text):
+        return ('LOCK_NO_SS_AT_ALL', None)
+
+    # 纯文本自肃："不能特殊召唤"（无修饰）
+    if '不能特殊召唤' in lock_text:
+        return ('LOCK_SS_ALL', None)
+
+    # 召唤·特殊召唤双重自肃
+    if re.search(r'不能把怪兽召唤[·.．]特殊召唤', lock_text):
+        return ('LOCK_NO_NS_SS_THIS_TURN', None)
+
+    # 1回合效果发动次数限制
+    if re.search(r'只能有1次把效果发动', lock_text):
+        return ('LOCK_ONLY_ONE_EFFECT_PER_TURN', None)
+
+    return ('UNKNOWN_LOCK', lock_text)
+
+
+def detect_lock_subject(lock_text: str) -> str:
+    """
+    §4.3.0.3: 检测LOCK文本的主语方向。
+    返回: 'SELF'（自肃）、'OPPONENT'（封锁对方）、'BOTH'（双方）
+    """
+    # P54-FIX-8: "对方不能特殊召唤"→封锁对方，非自肃
+    if re.search(r'^对方不能|对方[是将].*不能', lock_text):
+        return 'OPPONENT'
+    # "双方不能"→双方封锁
+    if re.search(r'双方不能|各自不能', lock_text):
+        return 'BOTH'
+    return 'SELF'
+
+
+def extract_post_activation_lock(effect_text: str) -> Optional[dict]:
+    """
+    §4.3.0.2: 从效果文本末尾提取后置自肃。
+
+    关键规则：
+    1. 后置自肃始终位于effect_text的**末尾**（在效果产出描述之后）
+    2. 以"这个效果的发动后"或"发动后"开头
+    3. 与效果本体的正收益产出独立——不在同一句号内
+
+    Returns:
+        如果未找到后置自肃则返回None，否则返回包含以下键的字典：
+        - lock_type: 自肃类型
+        - lock_value: 自肃取值
+        - timing: 时间窗口（POST_ACTIVATION）
+        - duration: 持续时间（TURN_END等）
+        - raw_text: 原始自肃文本
+        - position_in_effect: 'TAIL'
+    """
+    for pattern, timing, duration in POST_ACTIVATION_LOCK_PATTERNS:
+        match = re.search(pattern, effect_text)
+        if match:
+            lock_raw_text = match.group(1)
+
+            # 主语方向检测：若是"对方"自肃则豁免（返回None）
+            subject = detect_lock_subject(lock_raw_text)
+            if subject == 'OPPONENT':
+                return None
+
+            # 从lock_raw_text中提取自肃类型
+            lock_type, lock_value = classify_lock_from_text(lock_raw_text)
+            # 若无法分类则添加默认
+            if lock_type == 'UNKNOWN_LOCK':
+                lock_type = 'LOCK_SS_ONLY_ATTRIBUTE'
+                lock_value = lock_raw_text
+
+            return {
+                'lock_type': lock_type,
+                'lock_value': lock_value,
+                'timing': timing,          # POST_ACTIVATION
+                'duration': duration,      # TURN_END / IMPLICIT_PERMANENT
+                'raw_text': lock_raw_text,
+                'position_in_effect': 'TAIL',  # 位于效果末尾
+            }
+    return None  # 无后置自肃
 
 
 def _parse_duration(text: str) -> str:
@@ -71,7 +210,9 @@ def extract_locks(text: str) -> list[Lock]:
     locks = []
     
     # P54-FIX-8: "对方不能..."→对方行为的封锁(正面效果)，非自肃
-    if re.search(r'对方不能', text):
+    # 使用§4.3.0.3 detect_lock_subject增强检测
+    lock_subject = detect_lock_subject(text)
+    if lock_subject == 'OPPONENT':
         return locks
     
     # P54-FIX-6: 后置自肃检测——"这个效果的发动后，直到回合结束时"
@@ -128,6 +269,19 @@ def extract_locks(text: str) -> list[Lock]:
                           activation_window="TURN_END"))
         return locks
     
+    # §4.3.0.2 P54-FIX-6增强: 后置自肃精确提取（补充覆盖特定模式A-D未匹配的情况）
+    # 使用extract_post_activation_lock匹配模式2（无时间窗）和模式3（旧式措辞）
+    # 若匹配成功则直接返回（避免与标准模式重复——后置自肃文本应从effect_text中剥离后再进入标准模式）
+    post_lock = extract_post_activation_lock(text)
+    if post_lock is not None:
+        locks.append(Lock(
+            lock_type=post_lock['lock_type'],
+            lock_value=post_lock['lock_value'],
+            duration=post_lock['duration'],
+            timing=post_lock['timing'],
+        ))
+        return locks
+
     # 标准自肃模式
     # 按特化→通用顺序匹配，确保LOCK_SS_ONLY_ARCHETYPE/TYPE/RACE先于LOCK_SS_ONLY_ATTRIBUTE
     lp = [
