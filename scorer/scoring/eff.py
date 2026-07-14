@@ -6,7 +6,7 @@ EFF = ICP_raw / (显式cost + 隐性cost)
 """
 
 from model.card import Card, CardType, MonsterType
-from utils import clamp
+from utils import clamp, converge_factor_for_threshold
 
 
 def calculate_efficiency(card: Card, deck: list[Card] | None = None) -> float:
@@ -61,6 +61,8 @@ def calculate_efficiency(card: Card, deck: list[Card] | None = None) -> float:
             if cost.threshold_converge is not None:
                 tc = cost.threshold_converge
                 cost_effective *= tc.N_expected  # 期望解放数量倍乘
+                # P53-ARCH-6-SPEC: converge_factor 收敛难度修正
+                cost_effective *= converge_factor_for_threshold(tc.threshold_value)
             # P52-FIX-1: COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY细粒度修正
             if cost.type == "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY":
                 for sc in cost.scope_constraints:

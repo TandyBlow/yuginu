@@ -5,6 +5,7 @@ P52-ARCH-2: 为每个cost原子填充 triggers_ti_events（cost动作注册为Co
 """
 
 import re
+from typing import Optional
 from model.card import CostAtom, CostEvent, ScopeCondition, ThresholdConvergeInfo
 
 
@@ -245,16 +246,20 @@ def extract_costs(text: str) -> list[CostAtom]:
                 th_type = "DEF_SUM"
             else:
                 th_type = "ATK_SUM"
+            n_exp = _estimate_tributes_for_threshold(threshold_val, th_type)
             tc_info = ThresholdConvergeInfo(
                 threshold_type=th_type,
                 threshold_value=threshold_val,
                 stat_function=th_type,
                 stat_pool_source="FIELD",
                 stat_pool_scope="OWN_FIELD_MONSTER",
-                N_expected=_estimate_tributes_for_threshold(threshold_val, th_type),
+                N_expected=n_exp,
             )
-            av = 0.75  # 解放目标需在场上
-            rp = 0.30  # 阈值型约束额外惩罚
+            # P53-ARCH-6-SPEC: 按公式计算 availability_factor 和 condition_rarity_penalty
+            # availability_factor = 0.85 × min(1.0, N/avg_field_monsters)  默认avg_field_monsters=5
+            # condition_rarity_penalty = 0.15 + 0.05 × floor(N/2)
+            av = 0.85 * min(1.0, n_exp / 5.0)
+            rp = 0.15 + 0.05 * (n_exp // 2)
             costs.append(CostAtom(type="COST_TRIBUTE_THRESHOLD", quantity=1,
                                  availability_factor=av, condition_rarity_penalty=rp,
                                  threshold_converge=tc_info))
@@ -413,35 +418,51 @@ def _rarity_penalty(text: str, cost_type: str) -> float:
 
 # ===== P53-ARCH-6: 阈值解放成本估算 =====
 
-def _estimate_tributes_for_threshold(threshold: int, threshold_type: str) -> int:
+def _estimate_tributes_for_threshold(threshold: int, threshold_type: str,
+                                     candidates: Optional[list[int]] = None) -> int:
     """P53-ARCH-6: 估算阈值型解放cost所需的期望解放数量
     N_expected = ceil(threshold / avg_stat_in_pool)
     
     默认D中怪兽ATK+DEF期望≈3000（覆盖下级~2800~3200）
     等级期望≈4（下级为主）
     COUNT_MULTIPLY: 数量×系数≥X → N_expected = ceil(threshold / coefficient)
+    
+    当提供candidates时使用贪心算法（从大到小凑阈值）；否则使用默认统计值。
+    对应spec §3.4.5 estimate_tributes_for_threshold(threshold_info, D).
     """
     import math
+    # 若有候选数据→贪心算法（spec §3.4.5 贪心：从大到小凑阈值）
+    if candidates is not None and len(candidates) > 0:
+        candidates.sort(reverse=True)
+        accumulated = 0
+        count = 0
+        for val in candidates:
+            accumulated += val
+            count += 1
+            if accumulated >= threshold:
+                break
+        if accumulated < threshold:
+            avg = accumulated / max(1, count)
+            count = math.ceil(threshold / max(1, avg))
+        return max(1, count)
+    
+    # 无D信息→使用默认统计值（spec §3.4.5）
     if threshold_type == "ATK_DEF_SUM":
-        avg_stat = 3000  # 默认D中怪兽ATK+DEF中位估计
-        return max(1, math.ceil(threshold / avg_stat))
+        avg_stat = 3000  # 默认下级怪兽ATK+DEF≈3000
     elif threshold_type == "LEVEL_SUM":
-        avg_level = 4  # 默认等级期望
-        return max(1, math.ceil(threshold / avg_level))
+        avg_stat = 4  # 默认等级期望
     elif threshold_type == "DEF_SUM":
-        avg_def = 1500
-        return max(1, math.ceil(threshold / avg_def))
+        avg_stat = 1200  # spec: 默认守备力期望1200
     elif threshold_type == "ATK_SUM":
-        avg_atk = 1500
-        return max(1, math.ceil(threshold / avg_atk))
+        avg_stat = 1500
     elif threshold_type == "COUNT_MULTIPLY":
         # threshold存储为系数（如500），期望数为该系数在卡组中的可支付次数
         # 默认假设D中有3张可消耗卡，每张提供1个单位
-        # 实际N_expected = min(D中可用卡数量, ceil(阈值总量 / coefficient))
-        # 保守默认：系数为threshold，期望=ceil(threshold/500)
         coefficient = max(threshold, 1)
         return max(1, min(3, math.ceil(5000 / coefficient)))
-    return 1
+    else:
+        avg_stat = threshold / 4  # 保守：假设4只能凑满
+    return max(1, math.ceil(threshold / max(1, avg_stat)))
 
 
 # ===== P52-FIX-3: scope_constraints填充 =====

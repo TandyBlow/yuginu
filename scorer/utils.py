@@ -17,6 +17,14 @@ def estimate_variable_cost(text: str, cost_type: str) -> float:
     return 2.0  # 默认
 
 
+def converge_factor_for_threshold(threshold: int) -> float:
+    """P53-ARCH-6-SPEC: 收敛难度修正系数
+    converge_factor = 1.0 + 0.1 × floor(threshold / 2500)
+    threshold=5000 → 1.2, threshold=10000 → 1.4, threshold=15000 → 1.6
+    """
+    return 1.0 + 0.1 * (threshold // 2500)
+
+
 def clamp(value: float, lo: float = 0.0, hi: float = 10.0) -> float:
     return max(lo, min(hi, value))
 
@@ -96,14 +104,15 @@ def estimate_tributes_for_threshold(threshold: int, threshold_type: str = "ATK_D
     
     默认D中怪兽ATK+DEF期望≈3000（覆盖下级~2800~3200）
     COUNT_MULTIPLY: 数量×系数≥X → N_expected = ceil(threshold / coefficient)
+    对应spec §3.4.5 estimate_tributes_for_threshold(threshold_info, D).
     """
     import math
     if threshold_type == "ATK_DEF_SUM":
-        avg_stat = 3000  # 默认D中怪兽ATK+DEF中位估计
+        avg_stat = 3000  # 默认下级怪兽ATK+DEF≈3000
     elif threshold_type == "LEVEL_SUM":
         avg_stat = 4  # 默认等级期望
     elif threshold_type == "DEF_SUM":
-        avg_stat = 1500
+        avg_stat = 1200  # spec: 默认守备力期望1200
     elif threshold_type == "ATK_SUM":
         avg_stat = 1500
     elif threshold_type == "COUNT_MULTIPLY":
@@ -111,5 +120,5 @@ def estimate_tributes_for_threshold(threshold: int, threshold_type: str = "ATK_D
         coefficient = max(threshold, 1)
         return max(1, min(3, math.ceil(5000 / coefficient)))
     else:
-        avg_stat = 3000
-    return max(1, math.ceil(threshold / avg_stat))
+        avg_stat = threshold / 4  # 保守：假设4只能凑满
+    return max(1, math.ceil(threshold / max(1, avg_stat)))

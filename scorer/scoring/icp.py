@@ -8,6 +8,7 @@ import re
 from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition, TimingWord,
     AtomEffect, CostAtom, FrequencyRestriction, ActivationSource,
+    ThresholdConvergeInfo,
     ScopeCondition, MetaEffectType, Rider, BattlePosition, ThresholdSource, TargetOwner,
     TargetType,
 )
@@ -1261,6 +1262,9 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
     if cost.threshold_converge is not None:
         tc = cost.threshold_converge
         effective *= tc.N_expected  # 期望解放数量倍乘
+        # P53-ARCH-6-SPEC: converge_factor 收敛难度修正
+        from utils import converge_factor_for_threshold
+        effective *= converge_factor_for_threshold(tc.threshold_value)
     # P52-FIX-1: COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY细粒度修正
     # 表侧表示限定→额外×1.15（里侧卡不可用）
     # 永续魔法或者永续陷阱限定→额外×1.12（仅永续类型）
