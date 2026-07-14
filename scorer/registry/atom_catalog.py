@@ -170,6 +170,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "ATK_BECOME":               AtomSpec("ATK_BECOME", 0.4, "stat", []),
     "DEF_BECOME":               AtomSpec("DEF_BECOME", 0.3, "stat", []),
     "LEVEL_CHANGE":             AtomSpec("LEVEL_CHANGE", 0.5, "stat", ["ON_ANY"]),
+    "LEVEL_CHANGE_SELF":        AtomSpec("LEVEL_CHANGE_SELF", 0.5, "stat", ["ON_ANY"]),
+    "LEVEL_CHANGE_OTHER":       AtomSpec("LEVEL_CHANGE_OTHER", 0.3, "stat", ["ON_ANY"]),
     "ATTRIBUTE_GRANT":          AtomSpec("ATTRIBUTE_GRANT", 0.4, "stat", []),
     "RACE_GRANT":               AtomSpec("RACE_GRANT", 0.4, "stat", []),
     "COUNTER_PLACE":            AtomSpec("COUNTER_PLACE", 0.3, "stat", ["ON_ANY"]),

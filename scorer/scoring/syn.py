@@ -315,7 +315,7 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
 
 # ===== 以下为 syn.py 原有函数（保留） =====
 
-def calculate_syn(card, deck, icp_scores=None, combo_paths=None):
+def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     """计算D3 SYN (0~10)"""
     if icp_scores is None:
         icp_scores = {}
@@ -324,7 +324,7 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None):
     to = _calc_to(card, deck)
     ns = _calc_ns(card, deck)
     role_score = _calc_role_score(card, deck)
-    trait_syn = _calc_trait_synergy(card, deck)
+    trait_syn = _calc_trait_synergy(card, deck, card_db=card_db)
     cost_bonus = _calc_cost_synergy_bonus(card, deck)
     pendulum_scale_bonus = _calc_pendulum_scale_synergy(card, deck)
 
@@ -1515,37 +1515,281 @@ def _calc_role_score(card, deck):
     return base
 
 
-def _calc_trait_synergy(card, deck):
-    score = 0.0
-    # P50-FIX-3: field_slot_conflict_discount——同字段怪兽竞争出场槽位
+def _calc_trait_synergy(card, deck, card_db=None):
+    """§5.6 trait_synergy 计算（精确对应 spec 第 11201-11301 行）
+
+    trait_synergy = Σ_overlap / max(len(D)-1, 1) + archetype_synergy_bonus / max(len(D)-1, 1) + trait_scarcity_bonus
+    
+    每个 X ∈ D (X ≠ C)：
+      - 字段匹配：每共享一个字段 +1.0
+      - 卡名级别协同（treated_as_name）：如卡名被当作特定卡名使用，检查X的效果文本或名称
+      - 基本属性匹配：种族/属性/等级/阶级
+      - 调整兼容性
+      - 等级变更协同（LEVEL_CHANGE_SELF / LEVEL_CHANGE_OTHER）
+    """
+    from model.card import MonsterType
+
+    D_size = len(deck)
+    if D_size <= 1:
+        return 0.0
+
+    # === P50-FIX-3: 同字段怪兽竞争出场槽位 ===
     has_field_limit = card.field_slot_limits and any(
         archetype in card.field_slot_limits
         for archetype in card.archetypes
     )
-    slot_conflict_discount = 0.55 if has_field_limit else 1.0  # 竞争槽位→协同折扣
-    
-    # P41-12: Spirit矛盾检测——inferred_spirit同样触发"高出场成本+回合结束回手"的矛盾检查
+    slot_conflict_discount = 0.55 if has_field_limit else 1.0
+
+    # === P41-12: Spirit矛盾检测 ===
     is_spirit_eff = card.is_spirit or card.inferred_spirit
-    if is_spirit_eff:
-        # 灵魂怪兽的回合结束回手机制带来高出场成本，削弱长期协同
-        score -= 0.35
+    spirit_penalty = -0.35 if is_spirit_eff else 0.0
+
+    # 收集C的所有原子类型（用于LEVEL_CHANGE路径）
+    all_atom_types = set()
+    for eff in card.effects:
+        for atom in eff.atoms:
+            if atom.type:
+                all_atom_types.add(atom.type)
     
-    for other in deck:
-        if other.name == card.name: continue
-        shared = card.archetypes & other.archetypes
-        # P51-ARCH-5: 协同不对称性——被动依赖型vs主动贡献型
-        has_self_ss = any(a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY") for eff in other.effects for a in eff.atoms)
-        dependency_factor = 0.75 if not has_self_ss and shared else 1.0  # 无自跳→被动依赖
-        contribution_factor = 1.20 if has_self_ss and shared else 1.0   # 有自跳→主动贡献
-        score += len(shared) * 0.35 * max(dependency_factor * contribution_factor * slot_conflict_discount, 0.3)
-        if card.race and card.race == other.race: score += 0.18
-        if card.attribute and card.attribute == other.attribute: score += 0.12
-        if card.level and card.level == other.level: score += 0.10
-        if card.is_tuner and other.monster_type == 5: score += 0.25
-        if other.is_tuner and card.monster_type == 5: score += 0.25
-        # §2.4.1.9: RULE_OVERRIDE 字段已加入 other.archetypes，
-        # 通过 shared 交集自然反映协同，无需额外加分
-    return min(score, 4.0)
+    has_level_change_self = "LEVEL_CHANGE_SELF" in all_atom_types
+    has_level_change_other = "LEVEL_CHANGE_OTHER" in all_atom_types
+
+    # 提取等级变化量
+    def _extract_delta_level(card_obj):
+        """从LEVEL_CHANGE_SELF原子中提取等级变化量（上升为正，下降为负）"""
+        for eff in card_obj.effects:
+            for atom in eff.atoms:
+                if atom.type == "LEVEL_CHANGE_SELF":
+                    if hasattr(atom, 'quantity') and atom.quantity:
+                        return int(atom.quantity)
+                    if hasattr(atom, 'base_value') and atom.base_value:
+                        return int(atom.base_value)
+        return 0
+
+    delta_level = _extract_delta_level(card) if has_level_change_self else 0
+
+    # 收集D中的调整怪兽和非调整怪兽（用于LEVEL_CHANGE_SELF路径）
+    d_tuners = [X for X in deck if X.name != card.name and X.is_tuner and X.level is not None]
+    d_synchros = [X for X in deck if X.name != card.name
+                  and X.monster_type is not None
+                  and X.monster_type.name == "SYNCHRO"
+                  and X.level is not None]
+
+    # ==================== 主循环 ====================
+    total_overlap = 0.0
+
+    for X in deck:
+        if X.name == card.name:
+            continue
+
+        overlap = 0.0
+
+        # 1. 字段匹配（共字段）
+        for arch in card.archetypes:
+            if arch in X.archetypes:
+                overlap += 1.0
+
+        # 2. 卡名级别协同（NAME_TREATED_AS_SPECIFIC_CARD 的协同路径）
+        if card.treated_as_name:
+            # 2a. C的卡名被当作treated_as_name使用，检查X的效果文本是否涉及treated_as_name
+            x_effect_text = (X.effect_text or "")
+            if card.treated_as_name in x_effect_text or X.name == card.treated_as_name:
+                overlap += 0.6  # 卡名级别的间接协同
+            # 2b. 若X能检索treated_as_name（精确卡名检索），则X也能检索C
+            for x_eff in X.effects:
+                for x_atom in x_eff.atoms:
+                    if x_atom.type and x_atom.type.startswith("SEARCH"):
+                        for sg in (x_atom.scopes_groups or []):
+                            for sc in sg:
+                                if getattr(sc, 'scope_type', None) == "EXACT_NAME" \
+                                        and getattr(sc, 'value', None) == card.treated_as_name:
+                                    overlap += 1.2  # 精确卡名检索的协同价值
+            # 2c. 若X能检索treated_as_name所属字段，则间接覆盖C
+            if card.treated_as_archetypes:
+                for arch in card.treated_as_archetypes:
+                    if arch in X.archetypes:
+                        overlap += 0.3  # 间接字段协同
+
+        # 3. 基本属性匹配
+        if card.race and X.race and card.race == X.race:
+            overlap += 0.5  # 共种族
+        if card.attribute and X.attribute and card.attribute == X.attribute:
+            overlap += 0.5  # 共属性
+        # 等级/阶级交叉匹配
+        if card.level is not None and X.level is not None and card.level == X.level:
+            overlap += 0.8  # 共等级（同调素材兼容、仪式解放兼容）
+        if card.rank is not None and X.level is not None and card.rank == X.level:
+            overlap += 0.8  # 超量怪兽阶级=主卡组怪兽等级（超量素材兼容）
+        if card.level is not None and X.rank is not None and card.level == X.rank:
+            overlap += 0.8  # 主卡组怪兽等级=超量怪兽阶级（反向素材兼容）
+        if card.rank is not None and X.rank is not None and card.rank == X.rank:
+            overlap += 0.6  # 同阶级超量怪兽（可叠放升阶）
+
+        # 4. 调整兼容性
+        if card.is_tuner and not X.is_tuner:
+            c_lv = card.level
+            x_lv = X.level
+            if c_lv is not None and x_lv is not None and c_lv + x_lv <= 12:
+                overlap += 0.5  # 同调兼容
+
+        # 5. 等级变更协同（LEVEL_CHANGE_SELF）
+        if has_level_change_self and delta_level != 0:
+            c_lv = card.level
+            if c_lv is not None:
+                for synchro_card in d_synchros:
+                    target_level = synchro_card.level
+                    if target_level is None:
+                        continue
+                    for tuner_card in d_tuners:
+                        t_lv = tuner_card.level
+                        if t_lv is None:
+                            continue
+                        base_sum = c_lv + t_lv  # 自然等级和
+                        adjusted_sum = (c_lv + delta_level) + t_lv  # 变更后等级和
+                        # 若自然等级无法凑出目标，但变更后等级可以→关键等级对齐协同
+                        if base_sum != target_level and adjusted_sum == target_level:
+                            overlap += 0.6
+                        # 若自然等级可以凑出目标，变更后也可以→冗余但保留等级灵活性
+                        elif base_sum == target_level and adjusted_sum == target_level:
+                            overlap += 0.2
+
+        # 6. 等级变更协同（LEVEL_CHANGE_OTHER）
+        if has_level_change_other:
+            for X2 in deck:
+                if X2.name == card.name or X2.name == X.name:
+                    continue
+                if X2.is_tuner or (
+                    X2.monster_type is not None
+                    and X2.monster_type.name in {"SYNCHRO", "XYZ"}
+                ):
+                    overlap += 0.3  # 等级操作支援协同
+
+        total_overlap += overlap
+
+    # ==================== 归一化 ====================
+    trait_synergy = total_overlap / max(D_size - 1, 1)
+
+    # ==================== P38新增·archetype_synergy_bonus ====================
+    # 字段归属赋予该卡可被字段检索卡触及、可作为字段限定素材使用的潜在价值
+    archetype_synergy_bonus = 0.0
+    if len(card.archetypes) > 0:
+        for arch in card.archetypes:
+            # 检查D中是否有卡能从卡组检索该字段的卡
+            searcher_count = 0
+            user_count = 0
+            for X in deck:
+                if X.name == card.name:
+                    continue
+                for eff in X.effects:
+                    for atom in eff.atoms:
+                        if atom.type and atom.type.startswith("SEARCH"):
+                            for sg in (atom.scopes_groups or []):
+                                for sc in sg:
+                                    if getattr(sc, 'scope_type', None) == "ARCHETYPE" \
+                                            and getattr(sc, 'value', None) == arch:
+                                        searcher_count += 1
+                                        break
+                                else:
+                                    continue
+                                break
+                        # 检查D中是否有卡的效果以该字段怪兽为对象/素材
+                        if atom.type and atom.type in ("SS_FROM_DECK", "SS_FROM_GY", "RECOVER_TO_FIELD",
+                                                       "RECOVER_TO_HAND", "DESTROY", "BOUNCE", "BANISH"):
+                            for sg in (atom.scopes_groups or []):
+                                for sc in sg:
+                                    if getattr(sc, 'scope_type', None) == "ARCHETYPE" \
+                                            and getattr(sc, 'value', None) == arch:
+                                        user_count += 1
+                                        break
+                                else:
+                                    continue
+                                break
+            if searcher_count + user_count > 0:
+                archetype_synergy_bonus += 0.5  # 字段在D中确实有协同价值
+            else:
+                archetype_synergy_bonus += 0.15  # 字段存在于D外也有潜在价值（备牌/跨系列）
+        archetype_synergy_bonus = min(1.5, archetype_synergy_bonus)
+
+    trait_synergy += archetype_synergy_bonus / max(D_size - 1, 1)
+
+    # ==================== P38新增·trait_scarcity_bonus ====================
+    if hasattr(card, 'monster_type') and card.monster_type is not None \
+            and card.monster_type.name == "NORMAL":
+        trait_scarcity_bonus = 0.0
+        rarity_count = 999  # fallback: 不稀缺
+
+        # 尝试从 card_db 查询稀有度（若可用）
+        if card_db is not None:
+            try:
+                from database.card_search import CardSearchCriteria
+                criteria = CardSearchCriteria(
+                    race=card.race,
+                    attribute=card.attribute,
+                    level=card.level,
+                    monster_type="NORMAL",
+                )
+                results = card_db.search_ids(criteria)
+                rarity_count = len(results)
+            except Exception:
+                rarity_count = 999
+        else:
+            # 无可用的 card_db，根据deck估计
+            rarity_count = sum(
+                1 for c in deck
+                if c.name != card.name
+                and c.monster_type is not None
+                and c.monster_type.name == "NORMAL"
+                and c.race == card.race
+                and c.attribute == card.attribute
+                and c.level == card.level
+            )
+            rarity_count = max(rarity_count, 1)
+
+        if rarity_count == 1:
+            trait_scarcity_bonus = 1.0  # 唯一组合——无可替代的素材身份
+        elif rarity_count <= 3:
+            trait_scarcity_bonus = 0.5  # 稀缺组合——替代品极少
+        elif rarity_count <= 10:
+            trait_scarcity_bonus = 0.2  # 较常见但仍有局限性
+        else:
+            trait_scarcity_bonus = 0.0
+
+        # 此bonus还需乘以D中对该组合的需求度
+        demand_count = 0
+        for X in deck:
+            if X.name == card.name:
+                continue
+            mr = getattr(X, 'material_requirement', None)
+            if mr is not None:
+                if mr.race_restriction and mr.race_restriction == card.race:
+                    demand_count += 1
+                    continue
+                if mr.attribute_restriction and mr.attribute_restriction == card.attribute:
+                    demand_count += 1
+                    continue
+                if mr.level_min is not None and card.level is not None and card.level >= mr.level_min:
+                    if mr.level_max is None or card.level <= mr.level_max:
+                        demand_count += 1
+                        continue
+                if mr.archetype_restriction and mr.archetype_restriction in card.archetypes:
+                    demand_count += 1
+                    continue
+                if mr.rank is not None and card.level is not None and card.level == mr.rank:
+                    demand_count += 1
+                    continue
+                if mr.named_material and mr.named_material == card.name:
+                    demand_count += 1
+                    continue
+                if mr.named_materials and card.name in mr.named_materials:
+                    demand_count += 1
+                    continue
+        demand_factor = demand_count / D_size
+        trait_synergy += trait_scarcity_bonus * demand_factor
+
+    # ==================== 叠加Spirit折扣 ====================
+    trait_synergy += spirit_penalty
+
+    return max(trait_synergy, 0.0)
 
 
 # ===== P52-ARCH-1: synergy_rebate填充 =====
@@ -1942,6 +2186,8 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
     "PASSIVE_CONDITIONAL_SELF_DESTROY": ["ON_DESTROYED"],
     # 其他（无直接触发条件）
     "LEVEL_CHANGE": [],
+    "LEVEL_CHANGE_SELF": [],
+    "LEVEL_CHANGE_OTHER": [],
     "BATTLE_POSITION_CHANGE": [],
     "ATTRIBUTE_GRANT": [],
     "RACE_GRANT": [],

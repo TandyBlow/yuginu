@@ -516,6 +516,8 @@ class AtomType(Enum):
     ATK_GAIN_TEMPORARY = auto()
     DEF_GAIN = auto()
     LEVEL_CHANGE = auto()
+    LEVEL_CHANGE_SELF = auto()
+    LEVEL_CHANGE_OTHER = auto()
     ATTRIBUTE_GRANT = auto()
     RACE_GRANT = auto()
     COUNTER_PLACE = auto()
@@ -1394,6 +1396,8 @@ class Card:
     is_trap_monster: bool = False
     ritual_spell_required: str = ""
     treated_as_name: str = ""
+    # 被当作特定卡名使用时，该卡名所属的字段（从 strings.conf setcode 映射）
+    treated_as_archetypes: set[str] = field(default_factory=set)
     cannot_be_special_summoned: bool = False
     cannot_be_normal_summoned: bool = False
     # P53-ARCH-7: "?" ATK/DEF状态解析
