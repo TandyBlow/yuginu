@@ -20,6 +20,7 @@ from scoring.isd_extensions import (
     banished_multi_step_isd, calculate_conditional_ISD,
     event_driven_isd,
     named_card_requirement_isd_penalty,
+    two_stage_gy_banish_isd,
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD
 
@@ -417,6 +418,12 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
             base *= low_value_discount
     except ImportError:
         pass
+
+    # P49-FIX-3·两段式出场路径（GY/BANISH激活卡专用）
+    # 当C的任一效果满足 activation_source ∈ {GY, BANISH} 时，
+    # C的'可出性'需考虑'上场→进目标区域→满足触发条件'的三阶段链条
+    # ISD = ISD_stage1 × gy_path_reachability
+    base = two_stage_gy_banish_isd(card, deck, base)
 
     # P17修复·事件触发型特殊召唤 ISD 模型（Event-Driven ISD）
     # spec §4.1.1: 出场方式依赖游戏事件的怪兽使用独立公式
