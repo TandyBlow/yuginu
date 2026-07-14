@@ -251,10 +251,45 @@ def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck:
         return current_base * 1.15
 
 
+def dynamic_body_baseline(card: Card) -> float:
+    """动态身板基线（§3.4.4 P38新增·I1修复）
+    反映卡在场上作为一个怪兽身体的基础存在价值。
+    基于等级分档，而非旧硬编码5。
+    """
+    level = card.level or 0
+    if level <= 4:
+        return 2.5
+    elif level <= 6:
+        return 1.5
+    elif level <= 8:
+        return 1.0
+    else:  # level >= 9
+        return 0.5
+
+
+def normal_monster_icp_path(card: Card) -> float:
+    """通常怪兽替代ICP计算路径（§3.4.4 P37新增·通常怪兽覆盖修复）
+    不依赖效果文本提取，从ATK/DEF/Level/Race/Attribute通过统计基线模型机械计算。
+    """
+    baseline = dynamic_body_baseline(card)
+    battle_stat = _calculate_battle_stat_icp(card)
+    raw = baseline + battle_stat
+    return round(clamp(raw, 0, 10), 1)
+
+
 def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
     """计算D₁ ICP（0~10）
     P52-ARCH-4: deck参数用于cost_as_effect_flag的精确检测
+    P37-FIX: 通常怪兽替代ICP路径（§3.4.4）
     """
+    # §3.4.4: 通常怪兽替代ICP计算路径
+    if card.monster_type == MonsterType.NORMAL:
+        has_non_empty_effects = any(
+            eff.atoms for eff in card.effects if eff.atoms
+        )
+        if not has_non_empty_effects:
+            return normal_monster_icp_path(card)
+
     total = 0.0
 
     # === 怪兽效果（含P45 CHOOSE_ONE max聚合） ===
@@ -353,7 +388,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
             duration_mod = DURATION_MODIFIERS.get(lock.duration, 1.0)
             total += penalty * duration_mod
 
-    # P54-FIX-5: 共享OPT效果max聚合调整
+    # P54-FIX-5: 共享OPT效果max聚合调整（§2.5 spec对齐：SHARED_OPT_MAX模式）
     total += _shared_opt_adjustment(card)
 
     # P51-ARCH-3: 跨效果约束传播——Effect[i]限制产出→封锁Effect[j]触发
@@ -1773,25 +1808,43 @@ def extract_affected_effect_numbers(card: Card) -> list[int]:
     return []
 
 
+# §2.5 spec对齐: extract_affected_numbers_from_freq_text 作为同一函数的别名
+extract_affected_numbers_from_freq_text = extract_affected_effect_numbers
+
+
 def _shared_opt_adjustment(card: Card) -> float:
     """共享OPT（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）
     效果组使用max聚合+flexibility_bonus而非求和。
     同时填充card.effect_group_icp[group_id] = aggregated_value。
+    §2.5 spec对齐: 设置shared_opt_detected/icp_aggregation_mode/aggregation_mode。
     """
-    shared_groups: dict[int, list[float]] = {}
+    shared_groups: dict[int, list[Effect]] = {}
     for effect in card.effects:
         if effect.shared_opt_group is not None:
+            gid = effect.shared_opt_group
+            shared_groups.setdefault(gid, []).append(effect)
+
+    if not shared_groups:
+        return 0.0
+
+    # §2.5 spec对齐: 标记共享OPT模式
+    card.shared_opt_detected = True
+    card.icp_aggregation_mode = 'SHARED_OPT_MAX'
+
+    adjustment = 0.0
+    card.effect_group_icp.clear()
+    for gid, effects in shared_groups.items():
+        values = []
+        for effect in effects:
+            # §2.5 spec对齐: 标记组内效果为MAX_IN_GROUP聚合模式
+            effect.aggregation_mode = 'MAX_IN_GROUP'
             # 计算该effect的ICP贡献
             try:
                 eff_val = calculate_effect_icp(effect, card, deck)
             except:
                 eff_val = sum(a.base_value for a in effect.atoms) * 0.5
-            gid = effect.shared_opt_group
-            shared_groups.setdefault(gid, []).append(eff_val)
+            values.append(eff_val)
 
-    adjustment = 0.0
-    card.effect_group_icp.clear()
-    for gid, values in shared_groups.items():
         if len(values) >= 2:
             sum_val = sum(values)
             max_val = max(values)

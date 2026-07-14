@@ -1082,6 +1082,8 @@ class Effect:
     amplification_original_text: str = ""
     # P54-FIX-5: 共享OPT标记
     shared_opt_group: Optional[int] = None  # 共享OPT的编号组
+    # §2.5 spec对齐: 聚合模式（SUM / MAX_IN_GROUP）
+    aggregation_mode: str = ""  # ""=默认求和, "MAX_IN_GROUP"=组内取max
     # P54-FIX-7: PASSIVE_META_GRANT检测
     # §2.4.0.2: ON_TARGETED 子类型（ATTACK_TARGET / EFFECT_TARGET / BOTH）
     on_targeted_sub_type: str = ""
@@ -1173,6 +1175,10 @@ class Card:
     conditional_self_destruct: ConditionalSelfDestruct | None = None
     # §2.4.1.7: IGNITION_FROM_HAND 不占通召权
     requires_normal_summon: bool = True
+    # §2.5 spec对齐: 是否检测到共享OPT模式
+    shared_opt_detected: bool = False
+    # §2.5 spec对齐: ICP聚合模式（"" / "SHARED_OPT_MAX"）
+    icp_aggregation_mode: str = ""
     # P54-FIX-5: 共享OPT各效果组max聚合ICP值（由_shared_opt_adjustment填充）
     effect_group_icp: dict[int, float] = field(default_factory=dict)
     # P45: 二重怪兽状态 / 同盟装备目标 / 陷阱怪兽数值
