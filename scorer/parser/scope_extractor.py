@@ -5,7 +5,7 @@ parser/scope_extractor.py — 作用域条件提取
 
 import re
 from typing import List
-from model.card import Card, CardType, ScopeCondition
+from model.card import Card, CardType, ScopeCondition, ScopeGroup
 
 
 # ===== Scope 提取正则库（简体中文 + 英文 + 日文）=====
@@ -34,10 +34,29 @@ ARCHETYPE_PATTERNS = [
     r'「([^」]+)」',                                        # 日文
 ]
 
+# === P35新增：Scope 提取正则（用于 extract_scopes_from_part 逐类型提取）===
+ABILITY_PATTERNS = [
+    r'(调整|二重|灵魂|反转|卡通|同盟)',
+]
+CARD_TYPE_PATTERNS = [
+    r'(魔法·陷阱卡|魔法卡|陷阱卡|怪兽卡|怪兽)',
+]
+MONSTER_CARD_TYPE_PATTERNS = [
+    r'(融合怪兽|同调怪兽|超量怪兽|链接怪兽|仪式怪兽|通常怪兽|效果怪兽)',
+]
+SUMMON_TYPE_PATTERNS = [
+    r'(特殊召唤的怪兽|通常召唤的怪兽)',
+]
+BATTLE_POSITION_PATTERNS = [
+    r'(攻击表示|守备表示|里侧守备表示|表侧攻击表示|表侧守备表示)',
+]
+CONTROL_PATTERNS = [
+    r'(自己|对方)',
+]
+
 COMPOSITE_SCOPE_PATTERN = r'([·\u30fb].+?)怪兽'
 
-# 类型别名：ScopeGroup = list[ScopeCondition]
-# spec 中的 ScopeGroup 对应 list[ScopeCondition]
+# ScopeGroup 对应 spec §3.1 的 ScopeGroup 类，定义于 model/card.py
 
 # 空卡片常量，供 extract_scopes / extract_scopes_from_part 在无 Card 参数时使用
 _DUMMY_CARD = Card(id=0, name="", card_type=CardType.MONSTER, monster_type=None)
@@ -191,6 +210,46 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     if re.search(r'怪兽卡|怪兽', text) and not any(s.scope_type == "CARD_TYPE" for s in primary):
         primary.append(ScopeCondition(scope_type="CARD_TYPE", value="MONSTER"))
 
+    # P35新增：SUMMON_TYPE 召唤类型约束
+    for pattern in SUMMON_TYPE_PATTERNS:
+        match = re.search(pattern, text)
+        if match:
+            primary.append(ScopeCondition(scope_type="SUMMON_TYPE", value=match.group(1)))
+            break
+
+    # P35新增：BATTLE_POSITION 表示形式约束
+    for pattern in BATTLE_POSITION_PATTERNS:
+        match = re.search(pattern, text)
+        if match:
+            raw_val = match.group(1)
+            # 值映射（P35 BATTLE_POSITION子类型映射）：
+            # "攻击表示" / "表侧攻击表示" → FACEUP_ATTACK
+            # "守备表示" → ANY_DEFENSE（含表侧+里侧守备）
+            # "表侧守备表示" → FACEUP_DEFENSE
+            # "里侧守备表示" → FACEDOWN_DEFENSE
+            pos_map = {
+                '攻击表示': 'FACEUP_ATTACK',
+                '表侧攻击表示': 'FACEUP_ATTACK',
+                '守备表示': 'ANY_DEFENSE',
+                '表侧守备表示': 'FACEUP_DEFENSE',
+                '里侧守备表示': 'FACEDOWN_DEFENSE',
+            }
+            primary.append(ScopeCondition(scope_type="BATTLE_POSITION", value=pos_map.get(raw_val, raw_val)))
+            break
+
+    # P35新增：CONTROL 控制者约束
+    for pattern in CONTROL_PATTERNS:
+        match = re.search(pattern, text)
+        if match:
+            ctrl_val = match.group(1)
+            # 消歧：排除字段名内的「自己」「对方」（如「自己モンスターゾーン」等非控制者语义）
+            # 简单策略：仅在「场上的」「的怪兽」「的卡」等语境匹配
+            context_ok = bool(re.search(r'场上的.{0,5}' + re.escape(ctrl_val), text) or
+                             re.search(re.escape(ctrl_val) + r'.{0,5}(?:怪兽|卡)', text))
+            if context_ok:
+                primary.append(ScopeCondition(scope_type="CONTROL", value=ctrl_val))
+                break
+
     # self_excluded检测
     if re.search(r'(?:这张卡|此卡)以外', text):
         for s in primary:
@@ -260,46 +319,48 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     return scopes if scopes else []
 
 
-def extract_scopes(effect_text: str, card: Card | None = None) -> list[list[ScopeCondition]]:
+def extract_scopes(effect_text: str, card: Card | None = None) -> list[ScopeGroup]:
     """
     extract_scopes — spec §3.1 作用域提取（OR分割封装）
 
     与 extract_scope 功能相同，但额外处理「或者」OR语义分割。
     若 effect_text 含「或者」，则分割为多个 ScopeGroup（OR 语义）；
-    否则直接委托给 extract_scope。
+    否则直接委托给 extract_scopes_from_part。
 
-    返回 scopes_groups（组间OR，组内AND）。
+    返回 list[ScopeGroup]（组间OR，组内AND）。
     """
+    # 先检查是否有 OR 语义
     if '或者' not in effect_text:
-        return extract_scope(effect_text, card or _DUMMY_CARD)
+        scopes = extract_scopes_from_part(effect_text, card)
+        return [ScopeGroup(scopes=scopes)] if scopes else [ScopeGroup(scopes=[])]
 
     # 检测「或者」是否位于「」字段引用内部（如「A或者B」是字段名的一部分，非OR语义）
     # 简单检测：若「或者」两侧有「」引用，则可能是字段名的一部分
     parts = re.split(r'(?<=[^」])或者(?=[^「])', effect_text)
     if len(parts) <= 1:
         # 「或者」可能在字段引用内部，按单一段落处理
-        return extract_scope(effect_text, card or _DUMMY_CARD)
+        scopes = extract_scopes_from_part(effect_text, card)
+        return [ScopeGroup(scopes=scopes)] if scopes else [ScopeGroup(scopes=[])]
 
-    groups: list[list[ScopeCondition]] = []
+    groups: list[ScopeGroup] = []
     for part in parts:
         part = part.strip()
         if part:
-            scopes = extract_scope(part, card or _DUMMY_CARD)
+            scopes = extract_scopes_from_part(part, card)
             if scopes:
-                for sg in scopes:
-                    if sg:
-                        groups.append(sg)
-    return groups if groups else []
+                groups.append(ScopeGroup(scopes=scopes))
+    return groups if groups else [ScopeGroup(scopes=[])]
 
 
-def extract_scopes_from_part(part: str, card: Card | None = None) -> list[ScopeCondition]:
+def extract_scopes_from_part(text: str, card: Card | None = None) -> list[ScopeCondition]:
     """
     extract_scopes_from_part — spec §3.1 OR分割子段处理
 
-    对 OR 分割后的单段文本提取 scope 条件列表（段内AND）。
+    对单段文本提取 scope 条件列表（段内AND）。
     由 extract_scopes 在「或者」分割后调用。
+    委托给 extract_scope 完成实际提取。
     """
-    scopes = extract_scope(part, card or _DUMMY_CARD)
+    scopes = extract_scope(text, card or _DUMMY_CARD)
     if scopes and scopes[0]:
         return scopes[0]
     return []

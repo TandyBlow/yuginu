@@ -303,6 +303,7 @@ class BattlePosition(Enum):
     FACEUP_ATTACK = auto()      # 表侧攻击表示
     FACEUP_DEFENSE = auto()     # 表侧守备表示
     FACEDOWN_DEFENSE = auto()   # 里侧守备表示
+    ANY_DEFENSE = auto()        # 守备表示（含表侧+里侧），P35新增
 
 
 class Rider(Enum):
@@ -685,6 +686,13 @@ def _normalize_scope_key(v: str) -> str:
         return ScopeConditionType[v].name
     except KeyError:
         return v
+
+
+@dataclass
+@dataclass
+class ScopeGroup:
+    """作用域组（组内AND语义），与 spec §3.1 ScopeGroup 对应"""
+    scopes: list['ScopeCondition'] = field(default_factory=list)
 
 
 @dataclass
