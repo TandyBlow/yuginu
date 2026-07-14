@@ -371,7 +371,7 @@ def bfs_causal_paths(start_card: Card, start_state: str, deck: list[Card],
     每一步：card_i的effect产出事件 → 触发card_j的trigger_condition →
     card_j的effect产出下一个事件 → ...
     
-    使用TI匹配表（§5.2 atom_matches_trigger）判断卡间因果。
+    使用TI匹配表（§5.2 atom_matches_trigger → check_ti_match）判断卡间因果。
     
     Args:
         start_card: 起点卡片
@@ -397,22 +397,18 @@ def bfs_causal_paths(start_card: Card, start_state: str, deck: list[Card],
         if current_card is None:
             continue
         
-        # 获取当前卡产出的事件
-        for eff in current_card.effects:
-            for atom in eff.atoms:
-                events = ATOM_TO_EVENTS.get(atom.type or "", [])
-                for event in events:
-                    # 查找deck中监听此事件的其他卡
-                    for other in deck:
-                        if other.name == current_name:
-                            continue
-                        for o_eff in other.effects:
-                            tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
-                            if tc_name == event:
-                                new_path = path + [other.name]
-                                if other.name not in visited:
-                                    paths.append(new_path)
-                                    queue.append(new_path)
+        # 使用check_ti_match（§5.2 atom_matches_trigger）判断卡间因果
+        for other in deck:
+            if other.name == current_name:
+                continue
+            for eff in current_card.effects:
+                for atom in eff.atoms:
+                    ti_match = check_ti_match(atom, other)
+                    if ti_match and ti_match.probability > 0:
+                        if other.name not in visited:
+                            new_path = path + [other.name]
+                            paths.append(new_path)
+                            queue.append(new_path)
         
         visited.add(current_name)
     
@@ -616,8 +612,8 @@ def calculate_loop_bonus(loop: ClosedLoop, deck: List[Card]) -> float:
     Returns:
         float: 闭环的额外协同价值
     """
-    # 1. 环的基础价值 = 环中所有卡效果价值的加权和 / 环长
-    loop_base_value = loop.total_loop_value / max(loop.loop_length, 1)
+    # 1. 环的基础价值 = 环中所有卡的ICP加权和 / 环长（§5.9.3）
+    loop_base_value = sum(card.icp for card in loop.cards) / max(loop.loop_length, 1)
 
     # 2. 位置溢价：每张卡在环中的贡献 = 该卡产生的TI价值 / 环总TI价值
     position_bonus = 0.0

@@ -1439,6 +1439,8 @@ class Card:
     icp_aggregation_mode: str = ""
     # P54-FIX-5: 共享OPT各效果组max聚合ICP值（由_shared_opt_adjustment填充）
     effect_group_icp: dict[int, float] = field(default_factory=dict)
+    # §5.9.3: 卡片的ICP值（由scoring pipeline填充，供calculate_loop_bonus使用）
+    icp: float = 0.0
     # P45: 二重怪兽状态 / 同盟装备目标 / 陷阱怪兽数值
     gemini_state: GeminiState | None = None
     union_equipped_to: str | None = None

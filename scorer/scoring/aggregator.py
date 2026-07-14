@@ -24,6 +24,8 @@ def score_card(card: Card, deck: list[Card],
     recompute_gameplay_availability_for_named_costs(card)
 
     icp = calculate_icp(card, deck)
+    # §5.9.3: 存储ICP到card，供calculate_loop_bonus等函数使用
+    card.icp = icp
     # P56-ARCH-3: 指名卡依赖度折扣
     from scoring.icp import named_card_dependency_score, scope_driven_named_card_requirement
     profiles = named_card_dependency_score(card, deck)
