@@ -491,6 +491,8 @@ class AtomType(Enum):
     # ── 保护 ──
     TARGET_IMMUNE = auto()
     TARGET_IMMUNE_CANNOT_BE_TARGETED = auto()
+    IMMUNE_ACTIVATED_EFFECTS = auto()  # §6.1: 免疫发动效果（对应IMMUNE_ACTIVATED_EFFECTS）
+    BANISH_IMMUNE = auto()             # §6.1: 除外免疫
     EFFECT_DESTROY_IMMUNE = auto()
     BATTLE_DESTROY_IMMUNE = auto()
     UNAFFECTED_BY_SPECIFIC_CARD = auto()
@@ -1465,6 +1467,10 @@ class Card:
     indirect_searchability: float = 0.0
     # P23-G6: COND扣分减轻（§5.6.2 COND修正）
     COND_penalty_relief: float = 0.0
+    # §6.1 DB: 参数化保护标记（spec §3.2.1 H ParameterizedProtection）
+    has_parameterized_protection: bool = False
+    # §6.1 DB: 参数化保护列表（由parser填充，供DB的source_filter检查使用）
+    parameterized_protections: list[ParameterizedProtection] = field(default_factory=list)
 
     @property
     def def_value(self) -> Optional[int]:

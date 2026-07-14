@@ -327,7 +327,7 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     raw_trait_syn = _calc_trait_synergy(card, deck, card_db=card_db)
     # P51-ARCH-5: 字段协同不对称修正
     asymmetry_mult = calculate_synergy_asymmetry(card, deck)
-    trait_syn = raw_trait_syn * asymmetry_mult
+    trait_synergy = raw_trait_syn * asymmetry_mult
     cost_bonus = _calc_cost_synergy_bonus(card, deck)
     pendulum_scale_bonus = _calc_pendulum_scale_synergy(card, deck)
 
@@ -377,7 +377,7 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
         5.0
         + ti_norm + to_norm - ns_norm
         + role_score * 0.3
-        + trait_syn * 2.0
+        + trait_synergy * 2.0
         + cost_bonus
         + chain_bonus
         + combo_bonus

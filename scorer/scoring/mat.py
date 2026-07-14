@@ -4,10 +4,60 @@ scoring/mat.py v3 — D₄ 对局相性（完整对手卡组分析）
 """
 
 import re
+from math import comb
 
 from model.card import Card, CardType, MonsterType, Effect, TriggerCondition
 from utils import clamp
 from scoring.isd_extensions import toon_obb_bonus
+
+
+# ===== §6.1 DB 辅助函数 =====
+
+def get_disruption_power(card: Card) -> float:
+    """get_disruption_power(O_j) — 计算对手卡O_j的干扰价值
+
+    取O_j的ICP原子中与干扰相关的原子价值之和：
+    - NEGATE* 原子: 2.0
+    - DESTROY/SPIN/BANISH/BOUNCE/SEND_TO_GY 原子: 1.5
+    - LOCK* 原子: 1.5
+    - spell_speed ≥ 2 的Quick Effect: +0.5
+    - 手坑（从手卡发动）: +1.0
+    """
+    disrupt_value = 0.0
+    for eff in card.effects:
+        for a in eff.atoms:
+            at = a.type or ""
+            if at.startswith("NEGATE"):
+                disrupt_value += 2.0
+            elif at in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI",
+                        "SPIN", "SPIN_TO_BOTTOM",
+                        "BANISH", "BANISH_FACEDOWN",
+                        "BOUNCE", "BOUNCE_MASS",
+                        "SEND_TO_GY", "TRIBUTE"):
+                disrupt_value += 1.5
+            if at.startswith("LOCK"):
+                disrupt_value += 1.5
+        if eff.spell_speed >= 2:
+            disrupt_value += 0.5
+        full_text = eff.condition_text + eff.cost_text + eff.effect_text
+        if "从手卡" in full_text or "手卡" in full_text[:50]:
+            disrupt_value += 1.0
+            break
+    return disrupt_value
+
+
+def expected_hand_prob(count_in_deck: int, deck_size: int = 40, hand_size: int = 5) -> float:
+    """§6.1: 计算对手在初始手牌中至少持有1张特定卡的概率
+
+    expected_hand_prob = 1 - C(deck_size - count_in_deck, hand_size) / C(deck_size, hand_size)
+
+    默认40卡构筑、先攻5张手牌。
+    """
+    if count_in_deck <= 0 or count_in_deck > deck_size:
+        return 0.0
+    if count_in_deck > deck_size - hand_size:
+        return 1.0
+    return 1.0 - comb(deck_size - count_in_deck, hand_size) / comb(deck_size, hand_size)
 
 
 def calculate_mat(card: Card, opponent_deck: list[Card] | None) -> float | None:
@@ -78,12 +128,18 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
             if at == "UNAFFECTED_BY_EFFECTS":
                 immunities += 1
                 score += 2.0  # spec: IMMUNE_ALL_EFFECTS → 2.0
+            elif at == "IMMUNE_ACTIVATED_EFFECTS":
+                immunities += 1
+                score += 1.5  # spec: IMMUNE_ACTIVATED_EFFECTS → 1.5
             elif at == "TARGET_IMMUNE" or at == "TARGET_IMMUNE_CANNOT_BE_TARGETED":
                 immunities += 1
                 score += 1.5  # spec: TARGET_IMMUNE → 1.5 (fix: was 1.2)
             elif at == "EFFECT_DESTROY_IMMUNE":
                 immunities += 1
                 score += 1.0  # spec: DESTROY_IMMUNE_EFFECT → 1.0 (fix: was 1.5)
+            elif at == "BANISH_IMMUNE":
+                immunities += 1
+                score += 1.0  # spec: BANISH_IMMUNE → 1.0
             elif at == "BATTLE_DESTROY_IMMUNE":
                 immunities += 1
                 score += 0.8
@@ -192,6 +248,31 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
         has_neg_immune = any(e.is_negation_immune for e in card.effects)
         if not has_immune and not has_neg_immune:
             score -= 1.0  # 陷阱卡无法响应反击陷阱
+
+    # === 来源敏感保护（Parameterized Protection, §6.1 P12修复）===
+    # 若C的保护是参数化保护，检查source_filter是否覆盖对手卡
+    if hasattr(card, 'has_parameterized_protection') and card.has_parameterized_protection:
+        if card.parameterized_protections:
+            prot = card.parameterized_protections[0]
+            # 检查source_filter——若保护仅覆盖特定来源，且对手阻抗不属于该来源，bypass降低
+            if prot.source_filter == "EXTRA_DECK_MONSTER":
+                # 保护仅针对额外卡组怪兽→主卡组怪兽的阻抗不触发保护
+                extra_deck_ratio = sum(1 for c in opp if c.monster_type in (
+                    MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ,
+                    MonsterType.LINK, MonsterType.RITUAL
+                )) / max(len(opp), 1)
+                score -= (1.0 - extra_deck_ratio) * 0.5
+            elif prot.source_filter == "MAIN_DECK_MONSTER":
+                main_deck_ratio = sum(1 for c in opp if c.monster_type and c.monster_type.name in (
+                    'NORMAL', 'EFFECT', 'PENDULUM', 'TOKEN'
+                )) / max(len(opp), 1)
+                score -= (1.0 - main_deck_ratio) * 0.5
+            elif prot.source_filter == "OPPONENT_EXTRA_DECK_MONSTER":
+                # 精确覆盖对方额外卡组怪兽
+                pass  # 对手阻抗多来自额外卡组怪兽，按原值
+            # duration 影响：若保护已过期（THIS_TURN 且已经过了召唤回合），bypass 降低
+            if prot.duration == "THIS_TURN":
+                score *= 0.9  # 仅在当回合有效
 
     # P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_any_self_lock = any(

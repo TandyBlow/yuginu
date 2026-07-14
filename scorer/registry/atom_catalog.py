@@ -137,6 +137,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     # ── 保护 ──
     "TARGET_IMMUNE":                    AtomSpec("TARGET_IMMUNE", 1.5, "protection", []),
     "TARGET_IMMUNE_CANNOT_BE_TARGETED": AtomSpec("TARGET_IMMUNE_CANNOT_BE_TARGETED", 1.6, "protection", []),
+    "IMMUNE_ACTIVATED_EFFECTS":         AtomSpec("IMMUNE_ACTIVATED_EFFECTS", 2.0, "protection", []),  # §6.1: 免疫发动效果
+    "BANISH_IMMUNE":                    AtomSpec("BANISH_IMMUNE", 1.5, "protection", []),                # §6.1: 除外免疫
     "EFFECT_DESTROY_IMMUNE":            AtomSpec("EFFECT_DESTROY_IMMUNE", 2.0, "protection", []),
     "BATTLE_DESTROY_IMMUNE":            AtomSpec("BATTLE_DESTROY_IMMUNE", 1.2, "protection", []),
     "UNAFFECTED_BY_SPECIFIC_CARD":      AtomSpec("UNAFFECTED_BY_SPECIFIC_CARD", 2.0, "protection", []),
