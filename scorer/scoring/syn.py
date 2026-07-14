@@ -1161,6 +1161,7 @@ def _calc_role_score(card, deck):
     # --- R17 FusionPayout: 按产出类型数分级 ---
     # spec：具体值由产出原子总数决定：2类→2.0, 3类→2.5, 4类以上→3.0（替换基础2.0）
     fp_component = 0.0
+    fp_contribution = 0.0
     if "FusionPayout" in roles:
         # 先移除R9+阶段已加的flat值（2.0），后续以精确计算替换
         base -= other_role_scores.get("FusionPayout", 2.0)
@@ -1191,13 +1192,23 @@ def _calc_role_score(card, deck):
         if _has_self_constraint_trigger(card, TriggerCondition.ON_FUSION_SUMMON):
             fp_component *= 0.85
         
-        base += fp_component
+        # --- FusionPayout count-based scoring（ISSUE-8修复·新增）---
+        fp_role_count = _count_cards_with_role(deck, "FusionPayout", exclude_name=card.name)
+        if fp_role_count == 0:
+            fp_contribution = fp_component
+        elif fp_role_count <= 2:
+            fp_contribution = fp_component * 0.6
+        elif fp_role_count <= 4:
+            fp_contribution = fp_component * 0.3
+        else:
+            fp_contribution = 0.10 * fp_component  # P20修复：溢出时最低10%保底
+        base += fp_contribution
 
     # --- FusionPayout与Beatstick非叠加规则（取最高role_score，避免重复计分）---
     # spec §5.5 R17: 若同时满足FusionPayout和Beatstick → 取两者最高role_score（非叠加）
     if "FusionPayout" in roles and "Beatstick" in roles:
-        if bs_component > fp_component:
-            base -= fp_component  # keep Beatstick, remove FusionPayout
+        if bs_component > fp_contribution:
+            base -= fp_contribution  # keep Beatstick, remove FusionPayout
         else:
             base -= bs_component  # keep FusionPayout, remove Beatstick
 
@@ -1264,8 +1275,67 @@ def _calc_role_score(card, deck):
         multiplier = strategy_multipliers.get(strategy, 1.0)
         lc_component *= multiplier
         
-        # Add the final LinkClimber component to base
-        base += lc_component
+        # --- LinkClimber count-based scoring ---
+        lc_role_count = _count_cards_with_role(deck, "LinkClimber", exclude_name=card.name)
+        if lc_role_count == 0:
+            base += lc_component
+        elif lc_role_count <= 2:
+            base += lc_component * 0.6
+        elif lc_role_count <= 4:
+            base += lc_component * 0.3
+        else:
+            base += 0.10 * lc_component  # P20修复：溢出时最低10%保底
+
+    # ===== R19: TributeFodder（祭品提供件）角色匹配（ISSUE-8修复·新增）=====
+    if "TributeFodder" in roles:
+        # 先移除R9+阶段已加的flat值（1.2），后续以精确计算替换
+        base -= other_role_scores.get("TributeFodder", 1.2)
+
+        # 提取TRIBUTE_SUBSTITUTE_DOUBLE原子的倍率（默认2）
+        tf_all_atoms = [a for e in card.effects for a in e.atoms]
+        tribute_count = 2
+        for a in tf_all_atoms:
+            if a.type == "TRIBUTE_SUBSTITUTE_DOUBLE":
+                try:
+                    tribute_count = int(a.quantity) if a.quantity else 2
+                except (ValueError, TypeError):
+                    tribute_count = 2
+                break
+
+        # 基础加成（由"可作为N只解放"决定）
+        if tribute_count >= 3:
+            base_bonus = 2.0
+        else:
+            base_bonus = 1.5
+
+        # 自身特召可用性：若该卡可从手卡自跳（SS_SELF_FROM_HAND）→ 无需消耗通召即可成为祭品
+        has_self_ss_fodder = any(
+            a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "IGNITION_FROM_HAND")
+            for a in tf_all_atoms
+        ) or any(
+            e.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
+            for e in card.effects
+        )
+        if has_self_ss_fodder:
+            base_bonus *= 1.5  # 自跳后立即充当祭品，战略价值倍增
+
+        # D中上级怪兽密度：无"被服务对象"则此角色价值缩水
+        lv5plus_count = sum(1 for c in deck if c.card_type == CardType.MONSTER and c.level is not None and c.level >= 5)
+        if lv5plus_count < 2:
+            base_bonus *= 0.3  # 几乎无人利用此属性
+        elif lv5plus_count < 4:
+            base_bonus *= 0.7
+
+        # Count-based scoring
+        tf_role_count = _count_cards_with_role(deck, "TributeFodder", exclude_name=card.name)
+        if tf_role_count == 0:
+            base += base_bonus
+        elif tf_role_count <= 2:
+            base += base_bonus * 0.6
+        elif tf_role_count <= 4:
+            base += base_bonus * 0.3
+        else:
+            base += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
 
     return base
 
