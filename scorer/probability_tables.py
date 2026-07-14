@@ -99,7 +99,7 @@ FREQUENCY: dict[str, float] = {
     "SUMMON_FREQ_HARD_OPT_PER_TURN": 1.0,
     "SUMMON_FREQ_HARD_OPT_DUEL": 1.0,
     "ONE_TIME_USE": 1.0, "SOFT_OPT": 1.5, "NO_RESTRICTION": 2.0,
-    "RESOURCE_BOUNDED": 1.3,  # §2.5: 1.0 + 0.3×(max_uses-1), 默认max_uses=2→×1.3
+    "RESOURCE_BOUNDED": 1.3,  # §2.5: 1.0 + 0.3×(max_uses-1), 默认max_uses=2→×1.3, 动态计算见 _aggregate_frequency
     # P52-FIX-8: 频率乘数显式化
     "TWICE_PER_TURN": 1.7,            # 介于ONE_TIME_USE(×1.0)和NO_RESTRICTION(×2.0)之间
     "OPT_OPPONENT_TURN": 1.35,        # 对方回合也可使用

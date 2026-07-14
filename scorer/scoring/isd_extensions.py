@@ -311,6 +311,40 @@ def demand_driven_accessibility_bonus(card: Card, deck: list[Card]) -> float:
     return min(bonus, 2.0)
 
 
+def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
+    """PXX: 多步出场路径 ISD — 被除外→自身特召
+
+    部分怪兽不通过直接祭品召唤出场，而是依赖
+    "触发事件→自身特召"的多步路径。例如：卡从手卡·墓地除外时（代破代价或被对手除外）→
+    触发 ON_BANISHED_FROM_HAND_GY → SS_SELF_FROM_BANISH 自身特召。
+    """
+    isd_bonus = 0.0
+    for eff in card.effects:
+        tc = eff.trigger_condition
+        if tc in (
+            TriggerCondition.ON_BANISHED,
+            TriggerCondition.ON_BANISHED_FROM_HAND,
+            TriggerCondition.ON_BANISHED_FROM_GY,
+            TriggerCondition.ON_BANISHED_FROM_HAND_GY,
+            TriggerCondition.ON_BANISHED_FROM_FIELD,
+        ):
+            has_ss_self_from_banish = any(a.type == 'SS_SELF_FROM_BANISH' for a in eff.atoms)
+            if has_ss_self_from_banish:
+                from probability_tables import TIMING_WINDOW
+                tc_str = tc.name if hasattr(tc, 'name') else str(tc)
+                P_banish = TIMING_WINDOW.get(tc_str, 0.30)
+                banished_isd = 7.0 * P_banish
+                # 若C有效果可将自身除外（如代破代价），P_banish额外提升
+                has_self_banish_cost = any(
+                    c.type in ('COST_BANISH_SELF', 'COST_BANISH_SELF_FROM_FIELD', 'COST_BANISH_SELF_FROM_GY')
+                    for eff2 in card.effects for c in eff2.costs
+                )
+                if has_self_banish_cost:
+                    banished_isd = min(10.0, banished_isd * 1.5)
+                isd_bonus = max(isd_bonus, banished_isd - 7.0)
+    return isd_bonus
+
+
 def summon_rule_cost_feasibility(card: Card) -> float:
     """P53-ARCH-6/P53-ARCH-9: 召唤规则成本可行性
     基于 COST_TRIBUTE_THRESHOLD 的 N_expected 和 availability_factor

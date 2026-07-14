@@ -865,6 +865,20 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     if effect.is_one_time_use:
         mult = min(mult, FREQUENCY.get("ONE_TIME_USE", 1.0))
 
+    # RESOURCE_BOUNDED: 动态公式 1.0 + 0.3 × (max_uses - 1), 上限 ×2.0
+    # 默认 max_uses=2 → ×1.3; 尝试从效果文本提取 max_uses
+    # spec: 代破 max_uses=2→×1.3, 3→×1.6, 4+→×2.0
+    if effect.frequency_restriction == FrequencyRestriction.RESOURCE_BOUNDED:
+        # 从效果文本中提取最大使用次数
+        max_uses = 2  # 默认值
+        m_max = re.search(r'最多[まで]?(\d+)', effect.effect_text + effect.condition_text)
+        if m_max:
+            max_uses = max(int(m_max.group(1)), 2)
+        # 计算动态乘数
+        resource_mult = 1.0 + 0.3 * (max_uses - 1)
+        resource_mult = min(resource_mult, 2.0)  # 上限 ×2.0
+        mult = min(mult, resource_mult)
+
     # NO_RESTRICTION → ×2.0
     # 但物理一次性修正可能降级
 
@@ -924,22 +938,38 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
                 mult = min(mult, 1.0)  # 物理一次性：卡离开原地后不可再次触发
 
         # P47-FIX-6: PASSIVE_SUBSTITUTE（代破）使用RESOURCE_BOUNDED频率模型
-        # ¬2.5: 代破默认max_uses=2 → ×1.3, 受HARD_OPT约束时取min
+        # §2.5: 代破默认max_uses=2 → ×1.3, 受HARD_OPT约束时取min
         if effect.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
-            resource_bounded_default = FREQUENCY.get("RESOURCE_BOUNDED", 1.3)
-            mult = min(mult, resource_bounded_default)
+            # 从效果文本提取max_uses（代破默认2）
+            max_uses = 2
+            m_max = re.search(r'最多[まで]?(\d+)', effect.effect_text + effect.condition_text)
+            if m_max:
+                max_uses = max(int(m_max.group(1)), 1)
+            resource_mult = 1.0 + 0.3 * (max_uses - 1)
+            resource_mult = min(resource_mult, 2.0)  # 上限 ×2.0
+            mult = min(mult, resource_mult)
 
     # P30-GAP-1: PASSIVE 永续效果 frequency_multiplier 显式拦截为 ×1.0
     # PASSIVE 效果持续生效，不存在每回合主动发起的频率概念
-    # 例外(4): DESTROY_SUBSTITUTE → destroy_substitute_score独立路径, 使用RESOURCE_BOUNDED频率模型
+    # 例外(1): triggered_passive == True → 按触发源的频率规则处理（不应用此拦截）
+    # 例外(2): LOCK 原子 → 通过 lock_score 独立路径计分，不适用此拦截
+    # 例外(3): FLOATING 原子 → 通过 floating_score 独立路径计分，不适用此拦截
+    # 例外(4): DESTROY_SUBSTITUTE 原子 → 通过 destroy_substitute_score 独立路径, 使用RESOURCE_BOUNDED频率模型
     #   （已在P47-FIX-6的NO_RESTRICTION块中处理, 不适用此拦截）
-    if effect.trigger_condition in (
-        TriggerCondition.RITUAL_CONDITION,
-        TriggerCondition.PASSIVE,
-        TriggerCondition.PASSIVE_META_GRANT,
-        TriggerCondition.PENDULUM_SCALE_PASSIVE,
-        TriggerCondition.FIELD_ARCHETYPE_LIMIT,
-        TriggerCondition.PASSIVE_CONDITIONAL_SELF_DESTROY,
+    has_lock_atom = any(a.type.startswith('LOCK_') for a in effect.atoms)
+    has_destroy_substitute_atom = any(a.type == 'DESTROY_SUBSTITUTE' for a in effect.atoms)
+    if (
+        not effect.triggered_passive
+        and not has_lock_atom
+        and not has_destroy_substitute_atom
+        and effect.trigger_condition in (
+            TriggerCondition.RITUAL_CONDITION,
+            TriggerCondition.PASSIVE,
+            TriggerCondition.PASSIVE_META_GRANT,
+            TriggerCondition.PENDULUM_SCALE_PASSIVE,
+            TriggerCondition.FIELD_ARCHETYPE_LIMIT,
+            TriggerCondition.PASSIVE_CONDITIONAL_SELF_DESTROY,
+        )
     ):
         mult = min(mult, 1.0)
 
