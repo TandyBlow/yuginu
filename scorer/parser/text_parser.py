@@ -1624,12 +1624,6 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
 
 
-    # P55-ARCH-4 规则11: ConditionalEffectAmplification提取
-
-    _detect_conditional_amplification(eff, card, text)
-
-
-
     # §2.6 规则6: ConditionalEnhancement——"用X为素材的场合，再Y"
 
     # 将"再"之后的效果标记为素材条件增强
@@ -1665,6 +1659,12 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
             )
 
+
+
+    # P55-ARCH-4 规则11: ConditionalEffectAmplification提取
+    # 优先级4（最低）：检测"对方场上/自己墓地有X存在的场合，那些Y"模式
+    # 仅当未匹配更高优先级的条件结构时触发
+    extract_conditional_amplification(eff, card)
 
 
     # §2.6 规则5a/规则10: "那之后，可以"——后段可选（必发/选发混合语义）
@@ -2115,241 +2115,125 @@ def _apply_selective_hard_opt(effects: list[Effect], selective_map: dict[int, Fr
 
 
 
-def _detect_conditional_amplification(eff, card, text):
-
-    """检测条件性效果增强（P55-ARCH-2子结构）
-
-    P55-ARCH-4: 从原效果文本中拆分base效果和amplified效果，分别解析原子
-
-    
-
-    匹配模式:
-
-    P1: "对方场上有[条件]存在的场合，那些怪兽[增强效果]"——效果总是可发动，条件满足时增强
-
-    P2: "[base效果]。对方场上有[条件]的场合，那些怪兽[增强]"——两段式
-
-    P3: "那些怪兽[base效果]。对方场上有[条件]的场合，那些怪兽[amplification]"
-
+def extract_conditional_amplification(effect, card):
     """
+    P55-ARCH-4 规则11: 条件性效果增强提取（ConditionalEffectAmplification Extraction）
 
+    对已分段的Effect做ConditionalEffectAmplification检测。
+    若匹配→构建ConditionalEffectAmplification结构并更新Effect。
+
+    提取优先级（互斥检测顺序）：
+    1. 先检测●bullet子项 → 优先ConditionalAtomGroup（规则7）
+    2. 再检测"再"前缀 → 优先ConditionalEnhancement（规则6）
+    3. 再检测"得到以下效果" → 优先ConditionalEffectGrant（规则8）
+    4. 最后检测"对方场上/自己墓地有X存在的场合，那些Y"模式 → 本规则
+
+    Args:
+        effect: Effect对象（使用effect.effect_text检测）
+        card: Card对象（用于解析原子）
+    """
     import re
-
     from model.card import ConditionalEffectAmplification
-
     from parser.atom_extractor import extract_atoms
-
-    
-
-    # 跳过●/* bullet和"再"前缀的ConditionalEnhancement
-
-    if re.search(r'[●\*]', text) or (eff.effect_text and '再' in eff.effect_text[:10]):
-
-        return
-
-    
-
-    # 检测必要条件：存在照应词指代 + 存在条件子句
-
-    has_anaphora = bool(re.search(r'(?:那些|该|那个|这些|这个).{0,5}(?:怪兽|卡)', text))
-
-    has_cond = bool(re.search(r'(?:对方|自己|场上).{0,20}的场合', text))
-
-    if not has_anaphora or not has_cond:
-
-        return
-
-    
-
-    # 分割策略：找到第二个"的场合"（如果有的话），第一个之前是base，第一个之后第二个之前是condition，第二个之后是amplification
-
-    # 更一般的策略：找到所有"的场合"，在最后一个"的场合"之后的"那些怪兽"之前的内容是amplification
-
-    
-
-    # 找所有"的场合"位置
-
-    cond_positions = [m.end() for m in re.finditer(r'的场合', text)]
-
-    
-
-    # 找所有照应词位置
-
-    anaphora_matches = list(re.finditer(r'(?:那些|该|那个).{0,5}(?:怪兽|卡)', text))
-
-    
-
-    if not cond_positions or not anaphora_matches:
-
-        return
-
-    
-
-    # 策略：找到"的场合"后紧跟"那些怪兽"的模式
-
-    # 这样的"的场合"是amplification的条件分界点
-
-    amp_cond_end = None
-
-    amp_anaphora_start = None
-
-    for cond_pos in cond_positions:
-
-        for ana_m in anaphora_matches:
-
-            if ana_m.start() > cond_pos:
-
-                # 这个"的场合"之后紧接"那些怪兽"→amplification边界
-
-                between = text[cond_pos:ana_m.start()]
-
-                # 之间只允许逗号、空格等非实质内容
-
-                if re.match(r'^[，,、\s]*$', between):
-
-                    amp_cond_end = cond_pos
-
-                    amp_anaphora_start = ana_m.start()
-
-                    break
-
-        if amp_cond_end is not None:
-
-            break
-
-    
-
-    if amp_cond_end is None:
-
-        # 回退：找最后一个"的场合"，其后的"那些怪兽"是amplification
-
-        for ana_m in reversed(anaphora_matches):
-
-            for cond_pos in reversed(cond_positions):
-
-                if cond_pos < ana_m.start():
-
-                    amp_cond_end = cond_pos
-
-                    amp_anaphora_start = ana_m.start()
-
-                    break
-
-            if amp_cond_end is not None:
-
-                break
-
-    
-
-    if amp_cond_end is None:
-
-        return
-
-    
-
-    # 提取amplification_condition：在"的场合"之前的条件描述
-
-    # 向前查找完整的条件子句
-
-    cond_text = text[max(0, amp_cond_end - 60):amp_cond_end]
-
-    cond_match = re.search(r'(对方场上有.+?|自己场上有.+?|场上.+?|墓地.+?)的场合$', 
-
-                           text[:amp_cond_end] if len(text) >= amp_cond_end else '')
-
-    if cond_match:
-
-        amp_condition = cond_match.group(1).strip()
-
-    else:
-
-        # 简单回退："的场合"之前20字符
-
-        amp_condition = text[max(0, amp_cond_end - 30):amp_cond_end - 4].strip()
-
-    
-
-    # base部分：第一个"的场合"之前的内容（去掉amplification condition之前的内容）
-
-    base_text = text[:amp_cond_end].strip()
-
-    # 去掉结尾的条件子句（"的场合"之前的条件部分）
-
-    base_text = re.sub(r'。?(?:对方|自己|场上).{0,40}的场合$', '', base_text).strip()
-
-    # 若base_text以句号结尾，去掉
-
-    base_text = re.sub(r'[。．.]\s*$', '', base_text)
-
-    
-
-    # amplification部分：
-
-    amp_text = text[amp_anaphora_start:].strip()
-
-    if amp_text:
-
-        # 去掉照应词前缀（"那些怪兽"）
-
-        amp_text = re.sub(r'^(?:那些|该|那个|这些|这个).{0,5}(?:怪兽|卡)\s*', '', amp_text).strip()
-
-        # 去掉结尾句号
-
-        amp_text = re.sub(r'[。．.]\s*$', '', amp_text)
-
-    
-
-    if not amp_text or not base_text:
-
-        return
-
-    
-
-    # 从amplified文本中解析增强原子
-
-    try:
-
-        amplified_atoms = extract_atoms(amp_text, card)
-
-    except Exception:
-
-        amplified_atoms = []
-
-    
-
-    # 计算条件满足概率
-
-    P_amplification = 0.50
-
-    if re.search(r'连接状态', amp_condition):
-
-        P_amplification = 0.55
-
-    if re.search(r'对方场上', amp_condition):
-
-        P_amplification *= 0.85
-
-    if re.search(r'自己场上', amp_condition):
-
-        P_amplification *= 1.10
-
-    
-
-    eff.conditional_amplification = ConditionalEffectAmplification(
-
-        base_atoms=eff.atoms.copy(),
-
-        amplification_condition=amp_condition,
-
-        amplification_condition_type="FIELD_CONDITION",
-
-        amplified_atoms=amplified_atoms,
-
-        P_amplification_condition_met=max(0.1, min(0.9, P_amplification)),
-
+    from parser.regex_library import (
+        PATTERN_OPPONENT_AMPLIFICATION,
+        PATTERN_SELF_GY_AMPLIFICATION,
+        PATTERN_LP_AMPLIFICATION,
     )
 
-    eff.amplification_original_text = amp_text
+    # 仅当effect未匹配其他条件结构时触发（优先级互斥）
+    if (effect.conditional_groups
+            or effect.conditional_effect_grant
+            or effect.conditional_amplification is not None):
+        return  # 已匹配更高优先级的条件结构
+
+    for pattern, amp_type in [
+        (PATTERN_OPPONENT_AMPLIFICATION, 'OPPONENT_CONDITION'),
+        (PATTERN_SELF_GY_AMPLIFICATION, 'SELF_GY_CONDITION'),
+        (PATTERN_LP_AMPLIFICATION, 'LP_CONDITION'),
+    ]:
+        m = pattern.search(effect.effect_text)
+        if m:
+            # === 分割base和amplification文本 ===
+            split_pos = m.start()  # 条件子句的起始位置
+            base_text = effect.effect_text[:split_pos].rstrip('，。')
+            amplification_text = effect.effect_text[split_pos:]
+
+            # === 提取amplification条件 ===
+            # 从amplification_text中提取"的场合"之前的条件描述
+            amp_cond_match = re.search(
+                r'(对方场上有.+?|自己墓地.+?|自己基本分[^，]+?)(?:的场合)',
+                amplification_text
+            )
+            if amp_cond_match:
+                amp_condition = amp_cond_match.group(1).strip()
+            else:
+                # 回退："的场合"之前的文本
+                cond_end = amplification_text.find('的场合')
+                if cond_end > 0:
+                    amp_condition = amplification_text[:cond_end].strip()
+                else:
+                    amp_condition = amplification_text[:60].strip()
+
+            # === 原子解析 ===
+            try:
+                base_atoms = extract_atoms(base_text, card) if base_text else []
+            except Exception:
+                base_atoms = []
+            try:
+                amplification_atoms = extract_atoms(amplification_text, card)
+            except Exception:
+                amplification_atoms = []
+
+            # === P54-ARCH-3联动：解析amplification中的照应词 ===
+            # 如"那些怪兽"→照应回condition_text中的antecedent
+            if any(phrase in amplification_text for phrase in ['那些怪兽', '那些卡', '那只怪兽']):
+                from parser.anaphoric_resolver import resolve_anaphoric_references_consuming
+                try:
+                    resolve_anaphoric_references_consuming(
+                        amplification_text, effect.condition_text, effect.cost_text
+                    )
+                except Exception:
+                    pass
+
+            # === 计算条件满足概率 ===
+            P_amplification = 0.50
+            if re.search(r'连接状态', amp_condition):
+                P_amplification = 0.55
+            if re.search(r'对方场上', amp_condition):
+                P_amplification *= 0.85
+            if re.search(r'自己场上', amp_condition):
+                P_amplification *= 1.10
+            if re.search(r'自己墓地', amp_condition):
+                P_amplification *= 0.75
+            if re.search(r'自己基本分.*少', amp_condition):
+                P_amplification *= 0.50
+
+            # === 构建ConditionalEffectAmplification ===
+            effect.conditional_amplification = ConditionalEffectAmplification(
+                base_atoms=base_atoms,
+                amplification_condition=amp_condition,
+                amplification_condition_type=amp_type,
+                amplified_atoms=amplification_atoms,
+                P_amplification_condition_met=max(0.1, min(0.9, P_amplification)),
+            )
+            effect.amplification_original_text = amplification_text
+
+            # === 从Effect.atoms主列表中移除amplified_atoms ===
+            # 避免在ICP聚合时重复计值
+            effect.atoms = [a for a in effect.atoms if a not in amplification_atoms]
+
+            return  # 匹配成功后退出
+
+
+def _detect_conditional_amplification(eff, card, text):
+    """
+    向后兼容包装器，委托给 extract_conditional_amplification。
+
+    P55-ARCH-4 规则11: 条件性效果增强提取
+    注意：此函数由 _parse_single_effect 调用，但新代码应使用 extract_conditional_amplification。
+    """
+    extract_conditional_amplification(eff, card)
 
 
 

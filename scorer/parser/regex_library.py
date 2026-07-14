@@ -3,6 +3,8 @@ parser/regex_library.py — 三语正则库（中文/英文/日文）
 从 probability_tables.py 迁移而来，属于 parser 层。
 """
 
+import re
+
 # ===== 中文正则库 (REGEX_ZH) =====
 REGEX_ZH: dict[str, str] = {
     'DRAW': r'(?:从(?:自己)?卡组)?(?:抽|抽出|抽取)(\d+)张',
@@ -125,9 +127,36 @@ REGEX_ZH: dict[str, str] = {
     # LINK互相连接
     'MUTUAL_LINK': r'互相连接(?:状态)?',
     'EXTRA_LINK': r'额外连接(?:状态)?',
+    # P55-ARCH-4 规则11: ConditionalEffectAmplification 模式
+    'OPPONENT_AMPLIFICATION': r'对方场上.{0,30}存在的场合[,，](?:那些怪兽|那只怪兽|那些卡|它的)'
+        r'(.+?)(?:[。．]|$)',
+    'SELF_GY_AMPLIFICATION': r'自己墓地.{0,30}存在的场合[,，]这个效果变成'
+        r'(.+?)(?:[。．]|$)',
+    'LP_AMPLIFICATION': r'自己基本分比对方少的场合[,，](?:可以)?(?:再)?(.+?)(?:[。．]|$)',
 }
 
+# ===== 命名正则常量（供规则11直接导入使用） =====
+
+PATTERN_OPPONENT_AMPLIFICATION = re.compile(
+    r'对方场上.{0,30}存在的场合[,，](?:那些怪兽|那只怪兽|那些卡|它的)'
+    r'(.+?)(?:[。．]|$)'
+)
+"""模式1（对方条件增强）：检测'对方场上...存在的场合，那些怪兽...'"""
+
+PATTERN_SELF_GY_AMPLIFICATION = re.compile(
+    r'自己墓地.{0,30}存在的场合[,，]这个效果变成'
+    r'(.+?)(?:[。．]|$)'
+)
+"""模式2（自身墓地条件增强）：检测'自己墓地...存在的场合，这个效果变成...'"""
+
+PATTERN_LP_AMPLIFICATION = re.compile(
+    r'自己基本分比对方少的场合[,，](?:可以)?(?:再)?(.+?)(?:[。．]|$)'
+)
+"""模式3（LP条件追加）：检测'自己基本分比对方少的场合，可以再...'"""
+
 # ===== 英文正则库 (REGEX_EN) =====
+
+
 REGEX_EN: dict[str, str] = {
     'DRAW': r'draw (\d+) card',
     'SEARCH': r'add.*from.*[Dd]eck.*to.*hand',
