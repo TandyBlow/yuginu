@@ -898,9 +898,22 @@ class LockTiming(Enum):
 
 
 @dataclass
+class StapleCard:
+    """P54-FIX-1: 泛用卡数据类——用于自肃构筑机会成本计算"""
+    name: str = ""
+    attribute: str = ""
+    race: str = ""
+    archetype: str = ""
+    card_type: str = ""  # MONSTER / SPELL / TRAP
+    play_rate: float = 0.0    # 环境出场率
+    icp: float = 0.0          # 一般卡组中ICP贡献
+
+
+@dataclass
 class Lock:
     """封锁/自肃"""
     lock_type: str
+    lock_value: str = ""      # P54-FIX-1: 自肃的取值（如暗属性自肃→"暗"，自奏字段自肃→"自奏圣乐"）
     duration: str = "THIS_TURN"  # TURN_END, THIS_TURN, WHILE_ON_FIELD, DUEL, PERMANENT, WHILE_ON_FIELD_THIS_TURN
     timing: str = "IMMEDIATE"    # POST_ACTIVATION, TURN_LOCK, IMMEDIATE — 自肃何时开始生效
     scope: str = "OPPONENT_ONLY"  # BOTH_PLAYERS, OPPONENT_ONLY, DECK_WIDE

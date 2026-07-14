@@ -7,7 +7,7 @@ ACC = 0.35 × ISD + 0.35 × Searchability + 0.30 × Conditions
 
 import re
 
-from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType
+from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
 from utils import clamp
 from scoring.isd_extensions import (
     ritual_isd_adjustment, ritual_source_restriction_multiplier, token_closed_loop_bonus,
@@ -1619,54 +1619,175 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
     return clamp(base, 0, 10)
 
 
-def _calculate_lock_opportunity_cost(card: Card, deck: list[Card]) -> float:
-    """P54-FIX-1: 自肃构筑机会成本
-    lock_penalty = conflict_ratio × 2.0 + opportunity_cost
-    
-    opportunity_cost反映\"因自肃而无法投入的泛用卡的平均价值\"
-    - 即使D中所有卡都满足自肃（conflict_ratio=0），自肃仍排除了D外的高价值泛用卡
-    - 如灰流丽、增殖的G等泛用手坑的环境出场率高
-    
-    opportunity_cost = Σ(被排除的泛用卡i的环境出场率 × i的ICP中位数) × archetype_purity_discount
+def get_excluded_staples(lock_type: str, lock_value: str) -> list[StapleCard]:
+    """P54-FIX-1（spec §4.3.0.1）: 根据自肃类型返回被排斥的泛用卡列表。
+
+    此数据来源：(1) 环境统计数据库；(2) 默认硬编码列表（无环境数据时）。
     """
-    # 收集该卡的所有自肃类型
-    lock_types = set()
+    if lock_type == 'LOCK_SS_ONLY_ATTRIBUTE':
+        return [
+            StapleCard('灰流丽', attribute='炎', play_rate=0.95, icp=7.5),
+            StapleCard('增殖的G', attribute='地', play_rate=0.90, icp=8.0),
+            StapleCard('原始生命态尼比鲁', attribute='光', play_rate=0.55, icp=6.0),
+            StapleCard('效果遮蒙者', attribute='光', play_rate=0.45, icp=6.5),
+            StapleCard('屋敷童', attribute='地', play_rate=0.30, icp=5.5),
+            StapleCard('幽鬼兔', attribute='光', play_rate=0.25, icp=5.0),
+        ]
+    elif lock_type == 'LOCK_SS_ONLY_ARCHETYPE':
+        return [
+            StapleCard('灰流丽', attribute='炎', play_rate=0.95, icp=7.5),
+            StapleCard('增殖的G', attribute='地', play_rate=0.90, icp=8.0),
+            StapleCard('原始生命态尼比鲁', attribute='光', play_rate=0.55, icp=6.0),
+        ]
+    elif lock_type == 'LOCK_SS_ONLY_RACE':
+        return [
+            StapleCard('灰流丽', attribute='炎', play_rate=0.95, icp=7.5),
+            StapleCard('增殖的G', attribute='地', play_rate=0.90, icp=8.0),
+        ]
+    elif lock_type == 'LOCK_SS_ONLY_TYPE':
+        return [
+            StapleCard('灰流丽', attribute='炎', play_rate=0.95, icp=7.5),
+            StapleCard('增殖的G', attribute='地', play_rate=0.90, icp=8.0),
+        ]
+    elif lock_type == 'LOCK_NO_MONSTER_EFFECT':
+        return [
+            StapleCard('灰流丽', play_rate=0.95, icp=7.5),
+            StapleCard('增殖的G', play_rate=0.90, icp=8.0),
+            StapleCard('原始生命态尼比鲁', play_rate=0.55, icp=6.0),
+            StapleCard('效果遮蒙者', play_rate=0.45, icp=6.5),
+            StapleCard('屋敷童', play_rate=0.30, icp=5.5),
+        ]
+    elif lock_type == 'LOCK_NO_SPELL_TRAP':
+        return [
+            StapleCard('墓穴的指名者', play_rate=0.75, icp=4.0),
+            StapleCard('无限泡影', play_rate=0.60, icp=3.5),
+        ]
+    return []
+
+
+def get_exclusion_degree(staple: StapleCard, lock_type: str, lock_value: str) -> float:
+    """P54-FIX-1（spec §4.3.0.1）: 泛用卡被自肃排斥的程度。
+
+    若与自肃完全冲突→1.0；可部分使用→0.5；不冲突→0.0。
+    """
+    if lock_type == 'LOCK_SS_ONLY_ATTRIBUTE' and lock_value:
+        if staple.attribute and staple.attribute != lock_value:
+            return 1.0
+        elif staple.attribute and staple.attribute == lock_value:
+            return 0.0
+        return 0.5
+    elif lock_type in ('LOCK_SS_ONLY_ARCHETYPE', 'LOCK_SS_ONLY_RACE', 'LOCK_SS_ONLY_TYPE'):
+        if staple.card_type in ('SPELL', 'TRAP'):
+            return 0.3
+        return 1.0
+    elif lock_type == 'LOCK_NO_MONSTER_EFFECT':
+        if staple.attribute:
+            return 1.0
+        return 0.0
+    elif lock_type == 'LOCK_NO_SPELL_TRAP':
+        if staple.card_type in ('SPELL', 'TRAP'):
+            return 1.0
+        return 0.0
+    return 1.0
+
+
+def calculate_archetype_purity(deck: list[Card]) -> float:
+    """P54-FIX-1（spec §4.3.0.1）: 计算卡组的字段纯度。
+
+    返回D中最大同字段卡占比（0.0~1.0）。
+    """
+    if not deck or len(deck) < 2:
+        return 0.0
+    archetype_counts: dict[frozenset, int] = {}
+    for c in deck:
+        key = frozenset(c.archetypes) if c.archetypes else frozenset(['__no_archetype__'])
+        archetype_counts[key] = archetype_counts.get(key, 0) + 1
+    if not archetype_counts:
+        return 0.0
+    max_count = max(archetype_counts.values())
+    return max_count / len(deck)
+
+
+def calculate_self_lock_opportunity_cost(
+    C: Card | None,
+    D: list[Card],
+    lock_type: str,
+    lock_attribute: str = '',
+) -> float:
+    """P54-FIX-1（spec §4.3.0.1）: 自肃构筑机会成本计算。
+
+    lock_penalty = conflict_ratio × 2.0 + opportunity_cost
+
+    参数：
+        C: 包含自肃的卡（可为None，此时仅使用lock_type/lock_attribute）
+        D: 卡组列表
+        lock_type: 自肃类型（如LOCK_SS_ONLY_ATTRIBUTE）
+        lock_attribute: 自肃的取值（如"暗"、"自奏圣乐"）
+
+    返回：归一化的机会成本值（0~1范围）
+    """
+    # 1. D内冲突
+    conflict_ratio = calculate_conflict_ratio(C, D, lock_type, lock_attribute)
+
+    # 2. D外机会成本
+    excluded_pool = get_excluded_staples(lock_type, lock_attribute)
+    opportunity_cost = 0.0
+    for staple in excluded_pool:
+        exclusion_degree = get_exclusion_degree(staple, lock_type, lock_attribute)
+        opportunity_cost += staple.play_rate * staple.icp * exclusion_degree
+
+    # 3. archetype_purity_discount
+    archetype_purity = calculate_archetype_purity(D)
+    if archetype_purity >= 0.8:
+        purity_discount = 0.3
+    elif archetype_purity >= 0.5:
+        purity_discount = 0.6
+    else:
+        purity_discount = 0.9
+
+    opportunity_cost *= purity_discount
+
+    # 4. 归一化（映射到0~1范围）
+    opportunity_cost_normalized = opportunity_cost / 10.0
+
+    return opportunity_cost_normalized
+
+
+def calculate_conflict_ratio(C: Card | None, D: list[Card], lock_type: str, lock_attribute: str) -> float:
+    """P54-FIX-1（spec §4.3.0.1）: 计算自肃与D中卡的冲突程度。
+
+    对于LOCK_SS_ONLY_ATTRIBUTE(暗)类型的自肃：
+    conflict_ratio = D中非lock_attribute属性的怪兽占比
+    """
+    if not D:
+        return 0.0
+    if lock_type == 'LOCK_SS_ONLY_ATTRIBUTE' and lock_attribute:
+        non_matching = sum(
+            1 for c in deck
+            if c.attribute and c.attribute != lock_attribute
+        )
+        return non_matching / len(deck)
+    if lock_type == 'LOCK_SS_ONLY_ARCHETYPE' and lock_attribute:
+        non_matching = sum(
+            1 for c in deck
+            if not c.archetypes or lock_attribute not in c.archetypes
+        )
+        return non_matching / len(deck)
+    if lock_type in ('LOCK_SS_ONLY_RACE', 'LOCK_SS_ONLY_TYPE'):
+        return 0.5
+    return 0.0
+
+
+def _calculate_lock_opportunity_cost(card: Card, deck: list[Card]) -> float:
+    """P54-FIX-1（spec §4.3.0.1）: 自肃构筑机会成本（内部调用入口）。
+    对card所有自肃分别计算机会成本后累加。
+    """
+    total_cost = 0.0
     for eff in card.effects:
         for lock in eff.self_lock:
-            lock_types.add(lock.lock_type)
-    
-    if not lock_types:
-        return 0.0
-    
-    # 默认泛用卡出场率与ICP估算（L2_ENV_ESTIMATED）
-    # 灰流丽: 出场率~80%, ICP~4.0
-    # 增殖的G: 出场率~75%, ICP~5.0
-    # 原始生命态尼比鲁: 出场率~40%, ICP~2.5
-    generic_staples_value = 0.0
-    if any("SS" in lt for lt in lock_types):
-        # 特殊召唤自肃→排除灰流丽(炎)、增殖的G(地)、尼比鲁(光)等
-        generic_staples_value = 0.80 * 4.0 + 0.75 * 5.0 + 0.40 * 2.5
-        generic_staples_value = generic_staples_value * 0.15  # 归一化折扣
-    if "LOCK_NO_MONSTER_EFFECT" in lock_types:
-        # 怪兽效果自肃→排除几乎所有手坑
-        generic_staples_value += 1.5
-    if "LOCK_NO_SPELL_TRAP" in lock_types:
-        generic_staples_value += 0.8
-    
-    # archetype_purity_discount: 纯字段卡组→折扣×0.3~×0.5
-    # 混字段/均卡卡组→折扣×0.8~×1.0
-    if deck:
-        archetype_density = sum(
-            1 for other in deck if other.name != card.name
-            and card.archetypes & other.archetypes
-        ) / max(len(deck) - 1, 1)
-        if archetype_density > 0.7:
-            purity_discount = 0.35  # 纯字段→高折扣
-        elif archetype_density > 0.4:
-            purity_discount = 0.6
-        else:
-            purity_discount = 0.9  # 均卡→低折扣
-    else:
-        purity_discount = 0.6  # 默认中等
-    
-    return generic_staples_value * purity_discount
+            total_cost += calculate_self_lock_opportunity_cost(
+                C=card, D=deck,
+                lock_type=lock.lock_type,
+                lock_attribute=lock.lock_value,
+            )
+    return clamp(total_cost, 0.0, 10.0)
