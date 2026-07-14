@@ -566,13 +566,15 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
 
 def summon_rule_cost_feasibility(card: Card) -> float:
     """P53-ARCH-6/P53-ARCH-9: 召唤规则成本可行性
-    基于 COST_TRIBUTE_THRESHOLD 的 N_expected 和 availability_factor
-    计算满足阈值型解放条件的难度。
+    基于 COST_TRIBUTE_THRESHOLD 的 N_expected 使用离散层级估算
+    满足阈值型解放条件的难度。
     返回值 ∈ (0, 1]，值越大表示成本越容易满足。
     用于 ISD（整合战略深度）评分中的召唤规则成本修正。
 
-    对应 spec §3.4.5 SUMMON_RULE 应用项 4:
-    "ISD中：N_expected和availability_factor用于计算summon_rule_cost_feasibility"
+    对应 spec §4.1.1 line 8295-8301:
+    - N_expected ≤ 2 → feasibility=0.90
+    - N_expected ≤ 4 → feasibility=0.55
+    - N_expected > 4 → feasibility=0.25
     """
     worst = 1.0
     for eff in card.effects:
@@ -580,13 +582,13 @@ def summon_rule_cost_feasibility(card: Card) -> float:
             if cost.type == "COST_TRIBUTE_THRESHOLD" and cost.threshold_converge is not None:
                 tc = cost.threshold_converge
                 n_exp = max(tc.N_expected, 1)
-                # 核心公式: feasibility = availability_factor / N_expected
-                # availability_factor ∈ [0,1]: cost载体可得性越高越容易
-                # N_expected: 需要消耗的怪兽数量越多越难
-                base_feasibility = cost.availability_factor / n_exp
-                # 阈值收敛惩罚：阈值越高，边际越难"刚好达标"
-                converge = 1.0 + 0.1 * (tc.threshold_value // 2500)
-                feasibility = base_feasibility / converge
+                # spec §4.1.1: 离散层级替代连续公式
+                if n_exp <= 2:
+                    feasibility = 0.90
+                elif n_exp <= 4:
+                    feasibility = 0.55
+                else:
+                    feasibility = 0.25
                 worst = min(worst, max(feasibility, 0.01))
     return worst
 

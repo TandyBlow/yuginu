@@ -120,7 +120,11 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         eff.trigger_condition == TriggerCondition.SUMMON_RULE
         for eff in card.effects
     )
-    if is_summon_rule_self and card.monster_type not in (
+    # spec: 三条伴必须同时满足
+    #   (1) cannot_be_normal_summoned == True
+    #   (2) monster_type 非额外卡组类型
+    #   (3) 效果文本含 SUMMON_RULE
+    if is_summon_rule_self and card.cannot_be_normal_summoned and card.monster_type not in (
         MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
     ):
         # P53-ARCH-9: SUMMON_RULE自身规则特召ISD (spec §4.1.1 line 8292-8301)
