@@ -877,6 +877,17 @@ class CostAtom:
     # P52-二维修正后的有效成本值（缓存，由scoring/efficiency层计算后回写）
     cost_effective: Optional[float] = None
 
+    @property
+    def exact_name_targets(self) -> list[str]:
+        """收集cost原子中所有EXACT_NAME类型的scope目标卡名"""
+        targets = []
+        if self.scope and getattr(self.scope, 'scope_type', None) == 'EXACT_NAME':
+            targets.append(self.scope.value)
+        for sc in getattr(self, 'scope_constraints', []):
+            if getattr(sc, 'scope_type', None) == 'EXACT_NAME':
+                targets.append(sc.value)
+        return targets
+
 
 @dataclass
 class Lock:

@@ -1216,31 +1216,26 @@ def detect_cross_card_prerequisites(C: Card, D: list[Card]) -> tuple[float, list
                             'acc_penalty': -(1.5 + (1.0 - p_sent_to_gy) * 2.5)
                         })
 
-        # 类型2：检测cost中的EXACT_NAME要求（通过cost_atom.scope / scope_constraints）
+        # 类型2：检测cost中的EXACT_NAME要求（对方需要特定卡在场）
         for cost_atom in effect.costs:
-            exact_name_targets = []
-            if cost_atom.scope and cost_atom.scope.scope_type == 'EXACT_NAME':
-                exact_name_targets.append(cost_atom.scope.value)
-            for sc in cost_atom.scope_constraints:
-                if sc.scope_type == 'EXACT_NAME':
-                    exact_name_targets.append(sc.value)
-            for target_name in exact_name_targets:
-                matching = [c for c in D if c.name == target_name]
-                if not matching:
-                    prerequisites.append({
-                        'type': 'MISSING_COST_TARGET',
-                        'card_name': target_name,
-                        'is_satisfiable': False,
-                        'acc_penalty': -5.0
-                    })
-                else:
-                    prerequisites.append({
-                        'type': 'COST_TARGET_EXISTS',
-                        'card_name': target_name,
-                        'matching_count': len(matching),
-                        'is_satisfiable': True,
-                        'acc_penalty': 0.0
-                    })
+            if hasattr(cost_atom, 'exact_name_targets'):
+                for target_name in cost_atom.exact_name_targets:
+                    matching = [c for c in D if c.name == target_name]
+                    if not matching:
+                        prerequisites.append({
+                            'type': 'MISSING_COST_TARGET',
+                            'card_name': target_name,
+                            'is_satisfiable': False,
+                            'acc_penalty': -5.0
+                        })
+                    else:
+                        prerequisites.append({
+                            'type': 'COST_TARGET_EXISTS',
+                            'card_name': target_name,
+                            'matching_count': len(matching),
+                            'is_satisfiable': True,
+                            'acc_penalty': 0.0
+                        })
 
         # 类型3：事件触发依赖 - 效果依赖于某事件，检查D中是否有对应能力
         event_dependency_map = {
