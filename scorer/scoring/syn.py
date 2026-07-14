@@ -1771,7 +1771,7 @@ def _calc_trait_synergy(card, deck, card_db=None):
         trait_synergy += trait_scarcity_bonus * demand_factor
 
     # ==================== 能力标签矛盾惩罚（P17修复） ====================
-    ability_tag_penalty = calc_ability_tag_contradiction_penalty(card)
+    ability_tag_penalty = calc_ability_tag_contradiction_penalty(card, deck)
     if ability_tag_penalty < 1.0:
         tuner_part = tuner_overlap / max(D_size - 1, 1)
         ability_contribution = tuner_part
@@ -1785,7 +1785,7 @@ def _calc_trait_synergy(card, deck, card_db=None):
 
 # ===== P51-ARCH-5: 字段协同不对称性（Synergy Asymmetry） =====
 
-def calc_ability_tag_contradiction_penalty(card):
+def calc_ability_tag_contradiction_penalty(card, deck=None):
     """
     能力标签有效性检测（Ability Tag Contradiction Detection，P17修复）。
     当能力标签的正常使用前提与出场条件存在逻辑矛盾时，该能力标签的协同贡献应打折。
@@ -1814,9 +1814,10 @@ def calc_ability_tag_contradiction_penalty(card):
         )
         if field_dependency:
             pf = 0.6
-            # 矛盾类型2b：Spirit-like仪式怪兽的特殊矛盾
+            # P41-12新增·矛盾类型2b：Spirit-like仪式怪兽的特殊矛盾
             if card.monster_type == MonsterType.RITUAL:
                 pf = min(pf, 0.45)
+                # 但若C有死后遗产（如token/墓地效果）来弥补短命损失→部分豁免
                 has_post_departure = any(
                     atom.type == "SS_TOKEN"
                     or eff.trigger_condition in (
@@ -1828,12 +1829,16 @@ def calc_ability_tag_contradiction_penalty(card):
                     for atom in eff.atoms
                 )
                 if has_post_departure:
-                    pf = 0.55
+                    pf = 0.55  # 有死后遗产→惩罚部分缓解
             penalty = min(penalty, pf)
 
     # 矛盾类型3：二重怪兽但出场条件苛刻
     if card.is_gemini:
-        if card.cannot_be_normal_summoned or card.cannot_be_special_summoned:
+        if deck is not None:
+            from scoring.acc import _calculate_isd
+            if _calculate_isd(card, deck) < 4.0:
+                penalty = min(penalty, 0.7)
+        elif card.cannot_be_normal_summoned or card.cannot_be_special_summoned:
             penalty = min(penalty, 0.7)
 
     # 矛盾类型4：同盟怪兽但自身不能通常召唤

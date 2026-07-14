@@ -408,6 +408,9 @@ def _find_nearest_entity_description(search_domain: str, anaphora_type: str,
         matches = list(re.finditer(entity_re, search_domain))
         for m in matches:
             entity_desc = m.group(0)
+            # P54-ARCH-3 FIX: 排除照应词前缀（如"这张卡"→"这张"为自我指代，非前置实体）
+            if any(entity_desc.startswith(prefix) for prefix in ANAPHORA_PREFIXES):
+                continue
             already_consumed = any(
                 c.get("entity_desc") == entity_desc and c.get("offset") == m.start()
                 for c in consumed
