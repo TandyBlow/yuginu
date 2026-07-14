@@ -464,6 +464,9 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         )
         o_j_has_battle_immune = any(
             a.type == "BATTLE_DESTROY_IMMUNE" for e in o_j.effects for a in e.atoms
+        ) or any(
+            # P49-FIX-7: DESTROY_SUBSTITUTE（代破）覆盖战斗破坏→O_j战斗免疫
+            a.type == "DESTROY_SUBSTITUTE" for e in o_j.effects for a in e.atoms
         )
 
         # 根据免疫类型调整bypass
@@ -557,16 +560,29 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         if removal_feasible:
             obb_score += core_scores.get(o_j.name, 0) * bypass
 
-        # ===== P37新增·战斗去除路径 =====
+        # ===== P37新增·战斗去除路径（含battle_bypass ATK压制溢价） =====
         if not removal_feasible and card.card_type == CardType.MONSTER and o_j.card_type == CardType.MONSTER:
             if card.atk is not None and card.atk != -1 and o_j.atk is not None and o_j.atk != -1:
                 if card.atk >= o_j.atk and not o_j_has_battle_immune:
-                    obb_score += core_scores.get(o_j.name, 0) * 0.8  # 战斗去除折价
+                    # battle_bypass: 战斗去除价值 = 效果去除的 60%
+                    battle_bypass = 0.6
+                    atk_diff = card.atk - o_j.atk
+                    if atk_diff >= 1000:
+                        battle_bypass = 0.8  # 显著 ATK 压制，战斗去除更可靠
+                    elif atk_diff >= 500:
+                        battle_bypass = 0.7
+                    obb_score += core_scores.get(o_j.name, 0) * battle_bypass
 
-    # ===== 4. 合并到基础分 =====
+    # ===== 4. OBB归一化（spec §6.2: OBB = min(10, OBB / max_possible_core_sum × 10)）=====
+    max_possible_core_sum = sum(core_scores.values()) if core_scores else 1.0
+    if max_possible_core_sum > 0:
+        obb_score = min(10.0, obb_score / max_possible_core_sum * 10.0)
+    else:
+        obb_score = 0.0
+
     profile = _profile_opponent(opp)
     score = 5.0
-    score += min(obb_score, 5.0)
+    score += obb_score * 0.5  # OBB贡献上限5.0（归一化后×0.5保持[0,10]范围）
 
     # ATK lone_attacker_discount / 超高ATK
     has_attack_restriction_aura = any(
@@ -644,16 +660,26 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
 
     # P48-FIX-4: designed_floater 检测
     # 触发∈{被破坏/送墓/除外/解放} + 产出正面价值(特召/检索/抽卡等) + 自身低ATK/DEF → 设计性脆弱
+    # P49-FIX-7扩展：GY-watcher模式（activation_source=GY + 非自身主语触发）也属于designed_floater
     is_designed_floater = False
     for e in card.effects:
         tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
         floater_triggers = {"ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED",
                            "ON_SENT_TO_GY", "ON_BANISHED", "ON_TRIBUTED"}
-        if tc_name in floater_triggers:
+        # P49-FIX-7: 检查标准离场触发 或 GY-watcher模式（非自身主语触发+GY发动源）
+        gy_watcher_triggers = {"ON_BATTLE_DESTROYED_MONSTER_ALL",
+                               "ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER"}
+        is_gy_watcher_trigger = (
+            hasattr(e, 'activation_source') and e.activation_source == 'GY'
+            and tc_name in gy_watcher_triggers
+        )
+        if tc_name in floater_triggers or is_gy_watcher_trigger:
             positive_atoms = {"SS_FROM_DECK", "SS_FROM_GY", "SS_FROM_BANISH", "SS_SELF_FROM_GY",
                             "SS_SELF_FROM_BANISH", "SEARCH_EXACT_NAME", "SEARCH_ARCHETYPE",
                             "SEARCH_ANY_CARD", "DRAW_PURE", "RECOVER_TO_HAND", "RECOVER_TO_FIELD",
-                            "SS_FROM_HAND", "SS_FROM_EXTRA_DECK", "DESTROY", "BANISH", "BOUNCE"}
+                            "SS_FROM_HAND", "SS_FROM_EXTRA_DECK", "DESTROY", "BANISH", "BOUNCE",
+                            # P49-FIX-7: 烧血也是正面产出（浮游设计意图）
+                            "LP_DAMAGE", "LP_DAMAGE_EQUAL_TO_ATK"}
             if any(a.type in positive_atoms for a in e.atoms):
                 atk = card.atk or 0
                 if atk < 1500:  # 低ATK = 易被战破，脆弱的本质是帮助触发
@@ -682,6 +708,34 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         for e in card.effects if e.trigger_condition != TriggerCondition.UNKNOWN
     ) and len(card.effects) > 0 and not has_compound_trigger
 
+    # P36新增·GAP修复：出场即自毁型怪兽 VUL 豁免检测
+    # 条件：ON_SUMMON/ON_NORMAL_SUMMON触发 + DESTROY+OWN原子 + is_mandatory
+    # 该怪兽出场后立即离场→场上脆弱性维度失去意义
+    has_self_destruct_on_summon = False
+    self_destruct_is_mandatory = False
+    self_destruct_has_grave_outlet = False
+    for e in card.effects:
+        if e.trigger_condition in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
+            for a in e.atoms:
+                if a.type in ("DESTROY", "DESTROY_MASS"):
+                    target_own = getattr(a, 'target_owner', None)
+                    if target_own == 'OWN':
+                        has_self_destruct_on_summon = True
+                        self_destruct_is_mandatory = getattr(e, 'is_mandatory', False)
+                        break
+            if has_self_destruct_on_summon:
+                break
+    if has_self_destruct_on_summon:
+        # 检查是否有墓地触发效果作为价值的转化出口
+        for e in card.effects:
+            if e.trigger_condition in (
+                TriggerCondition.ON_DESTROYED,
+                TriggerCondition.ON_SENT_TO_GY,
+                TriggerCondition.ON_DESTROYED_BY_OWN,
+            ):
+                self_destruct_has_grave_outlet = True
+                break
+
     # P30-ISSUE-2: 计算有效ATK——纳入PASSIVE ATK增益（永续攻击力上升效果）
     # 当C有PASSIVE ATK_GAIN效果时，有效ATK = 基础ATK + PASSIVE增益
     effective_atk = card.atk
@@ -700,8 +754,9 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
 
     # P31-DISC-1: Floodgate-PASSIVE怪兽翻转连锁脆弱性检测
     # 低DEF + PASSIVE封锁卡被翻转→效果失效→战破的复合风险
+    # P36豁免：出场即自毁怪兽不在场上持续存在，无LOCK效果可被翻转解除
     is_floodgate_flip_vul = False
-    if card.card_type == CardType.MONSTER and not is_ignition_only:
+    if card.card_type == CardType.MONSTER and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
         has_passive_lock = any(
             e.trigger_condition in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE)
             for e in card.effects
@@ -739,8 +794,8 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
                 ):
                     score -= 0.4  # 仅发动回合保护
 
-    # 1. ATK脆弱性 —— IGNITION豁免：跳过（效果已经兑现，对手战破无法阻止）
-    if card.card_type == CardType.MONSTER and card.atk is not None and not is_ignition_only:
+    # 1. ATK脆弱性 —— IGNITION豁免 / P36自毁豁免：跳过
+    if card.card_type == CardType.MONSTER and card.atk is not None and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
         atk = effective_atk or card.atk
         if atk >= 3000: score += 2.5
         elif atk >= 2500: score += 1.8
@@ -749,7 +804,10 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         elif atk < 1000:
             # P48-FIX-4: designed_floater 的低ATK不视为纯脆弱性
             if is_designed_floater:
-                score -= 0.3  # 轻微惩罚（仍需上场被破坏，但脆弱=设计意图）
+                if atk < 500:
+                    score -= 0.3  # ATK<500: 常规惩罚从 -1.5 → -0.3
+                else:
+                    score -= 0.75  # ATK 500~1000: 常规惩罚减半
             else:
                 score -= 1.5
 
@@ -785,6 +843,48 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
                     score -= 0.8  # 战略级脆弱性
                     break
 
+    # P39-8: 通用墓地脆弱性评估（全怪兽覆盖）
+    # 对手可通过D.D.乌鸦、墓穴的指名者、王家之谷、屋敷童等手段干扰墓地中的任何怪兽
+    if card.card_type == CardType.MONSTER:
+        generic_gy_threat_levels = {
+            "D.D.乌鸦类手坑除外": 0.25,
+            "墓穴的指名者": 0.40,
+            "王家之谷等墓地封锁": 0.15,
+            "屋敷童等墓地效果无效": 0.20,
+        }
+        # 基数威胁 = 各威胁项的加权和
+        base_gy_threat = sum(generic_gy_threat_levels.values())  # ≈ 1.00
+        # 检查C在墓地中是否有保护效果
+        has_gy_protection = False
+        for e in card.effects:
+            for a in e.atoms:
+                if a.type in ("DESTROY_SUBSTITUTE", "BANISH_IMMUNE", "IMMUNE_ACTIVATED_EFFECTS"):
+                    if hasattr(e, 'activation_source') and e.activation_source == 'GY':
+                        has_gy_protection = True
+                        break
+                    # 墓地中也能适用的保护
+                    tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
+                    if tc_name in ("PASSIVE", "PASSIVE_SUBSTITUTE"):
+                        has_gy_protection = True
+                        break
+        if has_gy_protection:
+            base_gy_threat *= 0.4  # 有保护时威胁降低60%
+        # 根据ATK/DEF调整——高ATK怪兽在墓地是对方苏生目标
+        if card.atk and card.atk >= 2500:
+            base_gy_threat += 0.3
+        # 有效果在墓地中发动的怪兽→对手更谨慎
+        has_grave_activate = any(
+            hasattr(e, 'activation_source') and e.activation_source == 'GY'
+            for e in card.effects
+        )
+        if has_grave_activate:
+            base_gy_threat *= 0.7  # 对手不敢随意送墓
+        # 灵摆怪兽特殊处理：离场去额外→免疫墓地干扰
+        if card.pendulum_scale is not None:
+            base_gy_threat = 0.0
+        gy_vul_penalty = base_gy_threat * 0.5  # 缩放为VUL影响值
+        score -= gy_vul_penalty
+
     # 7. P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_self_lock = any(
         lock for e in card.effects for lock in e.self_lock if lock.scope != 'OPPONENT_ONLY'
@@ -805,12 +905,12 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
     # 10. P41-6: 自发离场脆弱性
     has_self_return = any(a.type == "SELF_RETURN_TO_HAND" for e in card.effects for a in e.atoms)
     if has_self_return: score += 0.5  # 回手=避免被去除
-    has_self_destruct = any(
-        a.type == "DESTROY" and e.is_mandatory
-        for e in card.effects for a in e.atoms
-        if e.trigger_condition.name in ("ON_SUMMON", "ON_NORMAL_SUMMON")
-    )
-    if has_self_destruct: score -= 2.0  # 出场即自毁 = 极脆弱
+    # P36: 出场即自毁型怪兽 VUL 豁免——已在上方ATK/floodgate跳过惩罚
+    # 必发自毁时，对手去除威胁值×0.15（仅召唤被无效可影响）
+    if has_self_destruct_on_summon:
+        if self_destruct_is_mandatory:
+            pass  # 场上stat_vul=0、floodgate_vul=0已在上面跳过
+            # 保留的脆弱性维度：仅
 
     # §9.8: 衍生物特殊脆弱性
     is_token = card.monster_type and card.monster_type.name == 'TOKEN'
@@ -821,6 +921,32 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
     if is_designed_floater:
         score += 1.0  # 浮游设计命意修正：脆弱=价值前提，非纯负面
 
+    # P49-FIX-7: GY-watcher（墓地监视者）子模式检测与额外溢价
+    # 条件：activation_source=GY + 非自身主语触发 + 战斗/破坏/送墓事件 + ATK<1500
+    is_gy_watcher = False
+    if is_designed_floater:
+        for e in card.effects:
+            if hasattr(e, 'activation_source') and e.activation_source == 'GY':
+                tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
+                # 非自身主语触发：触发事件的主体不是C自身
+                non_self_triggers = {
+                    "ON_BATTLE_DESTROYED_MONSTER_ALL",
+                    "ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER",
+                    "ON_BATTLE_DESTROYED_OPPONENT_MONSTER",
+                }
+                if tc_name in non_self_triggers:
+                    # 检查trigger_constraint含SELF_IN_GY（墓地监视模式）
+                    has_self_in_gy = False
+                    if e.trigger_constraint is not None:
+                        tc_str = e.trigger_constraint.name if hasattr(e.trigger_constraint, 'name') else str(e.trigger_constraint)
+                        if 'SELF_IN_GY' in tc_str or 'GY' in tc_str:
+                            has_self_in_gy = True
+                    if has_self_in_gy or any('墓地' in (e.condition_text + e.effect_text) for e in card.effects):
+                        is_gy_watcher = True
+                        break
+    if is_gy_watcher:
+        score += 0.3  # GY-watcher子类型额外溢价（墓地监视设计优雅度）
+
     # P52-FIX-4: IGNITION效果"出场即用"VUL豁免（续）——去除威胁修正
     # ATK/场地区域惩罚已在前面跳过，此处仅处理去除密度修正
     # 仅反制"召唤被无效"可影响IGNITION效果→威胁×0.20
@@ -829,6 +955,15 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
             score -= 0.3  # 仅0.20×1.5=0.3（大幅降低）
         elif profile["removals"] > 8:
             score -= 0.1  # 仅0.20×0.5=0.1
+    elif has_self_destruct_on_summon and self_destruct_is_mandatory:
+        # P36: 出场即自毁→对手仅在召唤无效窗口能干扰
+        # 对手去除威胁值×0.15
+        removal_threat = 0.0
+        if profile["removals"] > 15:
+            removal_threat = 1.5
+        elif profile["removals"] > 8:
+            removal_threat = 0.5
+        score -= removal_threat * 0.15  # 仅15%威胁生效
     else:
         # 正常：对手去除密度修正
         if profile["removals"] > 15: score -= 1.5
