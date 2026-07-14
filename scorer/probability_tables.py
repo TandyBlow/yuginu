@@ -700,5 +700,5 @@ ZONE_OCCUPANCY_PROBS: dict[str, float] = {
     "FIELD_MONSTER": 0.90,       # 几乎每局都有怪兽在场
     "BOTH_FIELD_MONSTER": 0.80,  # 双方场上都有怪兽
     "FIELD": 0.90,               # 己方场上有卡（通用）
-    "SPELL_TRAP_ZONE": 0.85,     # 魔法陷阱区通常有卡
+    "SPELL_TRAP_ZONE": 0.60,     # 魔法陷阱区通常有卡（spec: 魔陷区=0.60）
 }
