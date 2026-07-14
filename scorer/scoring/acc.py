@@ -875,6 +875,14 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
                     if not ability_map.get(sv, False):
                         all_match = False
                         break
+                elif st == 'ANY_MONSTER':
+                    # spec: 必须为怪兽卡
+                    if card_type_name != 'MONSTER':
+                        all_match = False
+                        break
+                elif st == 'ANY_CARD':
+                    # spec: 任意卡片均匹配 → 通过
+                    pass
                 # 其他scope类型：默认允许通过
             if all_match:
                 return True
