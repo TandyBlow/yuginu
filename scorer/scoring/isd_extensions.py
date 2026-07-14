@@ -204,6 +204,15 @@ def tribute_accessibility_dual_channel(
     if channel_A > 0 and channel_B > 0:
         tribute_accessibility_val = min(1.0, tribute_accessibility_val + 0.05)
 
+    # P39-4: 双通道机会成本减免（spec §4.1.1 / 联动P39-4）
+    # 当channel_B（墓地除外替代）可用且优于channel_A时，
+    # 解放素材的机会成本降低——因墓地资源不占用通召权且已在墓地中"闲置"。
+    # 减免规则：若channel_B > channel_A → opportunity_discount = max(0.75, original_discount)
+    # 即机会成本惩罚最多减25%，反映在ISD上为ta的小幅提升
+    if channel_B > channel_A:
+        # 等效ta提升：对应25%的惩罚减免×0.2（ta在ISD中的线性权重3.0的映射）
+        tribute_accessibility_val = min(1.0, tribute_accessibility_val + 0.05)
+
     return tribute_accessibility_val
 
 

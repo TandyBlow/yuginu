@@ -185,7 +185,30 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         else:
             base = 5.0
     
+    # P43-GAP-2: Spirit怪兽 ISD ×0.80 修正（spec §4.1.1）
+    # Spirit怪兽每次出场仅持续1回合（结束阶段回手），下回合需重新消耗通召权
+    # 在ISD中反映其"循环出场成本"（比普通怪兽更难维持在场）
+    # 使用乘法修正而非减法，确保低ISD基数下折扣影响合理
+    if card.is_spirit or card.inferred_spirit:
+        base *= 0.80
+    
+    # P26-I3: FLIP怪兽 ISD ×0.75 修正
+    # FLIP怪兽需要出场后存在至少1回合才能被翻开（除非被对手攻击翻开或效果翻开）
+    # 效果价值释放需对方配合→ISD打75折
+    if card.is_flip:
+        base *= 0.75
+    
+    # P23-G8: TUNER标签ISD加成（spec §4.1.1）
+    # 若C是调整且D中有≥3张同调怪兽 → ISD额外+0.5
+    # 调整在同调卡组中是必需品，被主动检索和调度的目标，天然更易出场
+    if card.is_tuner:
+        synchro_count = sum(1 for m in deck if m.monster_type == MonsterType.SYNCHRO)
+        if synchro_count >= 3:
+            base += 0.5
+    
     # §2.4.1.7: IGNITION_FROM_HAND ISD基值=10.0（不占通召权）
+    # 放置在Spirit/FLIP折扣之后，以自跳路径覆盖上述折扣：
+    # ISD = max(discounted_tribute_path × 折扣, ss_self_isd)
     has_ignition_from_hand = any(
         eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
         for eff in card.effects
@@ -208,16 +231,6 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     if has_hand_modifier:
         base = max(base, 9.5)
     
-    # Spirit折扣
-    if card.is_spirit or card.inferred_spirit:
-        base -= 0.5
-    
-    # P26-I3: FLIP怪兽 ISD ×0.75 修正
-    # FLIP怪兽需要出场后存在至少1回合才能被翻开（除非被对手攻击翻开或效果翻开）
-    # 效果价值释放需对方配合→ISD打75折
-    if card.is_flip:
-        base *= 0.75
-    
     # D中祭品供给修正
     tribute_support = sum(
         1 for other in deck
@@ -237,6 +250,15 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         base = ritual_isd_adjustment(card, deck)
         # P45-DIV-4: 仪式素材来源受限ISD乘数（×0.85 multiplicative）
         base *= ritual_source_restriction_multiplier(card)
+        # P43-GAP-2: 仪式灵魂怪兽的Spirit折扣（×0.80 multiplicative）
+        # 在仪式ISD上应用，因仪式怪兽的tribute路径受Spirit回手约束影响
+        if card.is_spirit or card.inferred_spirit:
+            base *= 0.80
+        # §4.1.1: 仪式怪兽有IGNITION_FROM_HAND/SS_SELF → 绕过仪式魔法要求，ISD取max
+        if has_ignition_from_hand:
+            base = max(base, 10.0)
+        elif has_self_ss:
+            base = max(base, 8.5)
     else:
         base += 0.0  # 非仪式怪兽无调整
     base += token_closed_loop_bonus(card, deck)
