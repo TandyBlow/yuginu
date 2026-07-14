@@ -313,6 +313,7 @@ class Rider(Enum):
     RIDER_DESTROY_ON_LEAVE = auto()        # 离场时破坏
     RIDER_CANNOT_DIRECT_ATTACK = auto()    # 不能直接攻击
     RIDER_CANNOT_ATTACK = auto()           # 不能攻击
+    RIDER_CONDITIONAL_LEAVE_MODIFY = auto()  # 条件性离场修改：前置条件满足时将"送墓"替换为"除外/回卡组/回手"
 
 
 class MaterialConditionType(Enum):

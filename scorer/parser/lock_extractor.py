@@ -161,6 +161,8 @@ def extract_locks(text: str) -> list[Lock]:
         (r'这张卡不能作为.{0,6}素材', "LOCK_USE_AS_MATERIAL_RESTRICTION"),
         # §4.3: 1回合效果发动次数限制——"这个回合只能有1次把效果发动"
         (r'这个回合只能有1次把效果发动', "LOCK_ONLY_ONE_EFFECT_PER_TURN"),
+        # §4.3: 条件性离场方式修改——"从额外卡组特殊召唤的这张卡被同调召唤使用的场合除外"
+        (r'从额外卡组特殊召唤的这张卡被(?:同调|融合|链接|超量)召唤使用的场合除外', "LOCK_LEAVE_FIELD_MODIFY"),
     ]
     
     for pat, lt in lp:
