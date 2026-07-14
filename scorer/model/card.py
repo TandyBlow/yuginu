@@ -516,6 +516,7 @@ class ScopeConditionType(Enum):
     RACE = auto()
     ATTRIBUTE = auto()
     LEVEL_EXACT = auto()
+    SUMMON_TYPE = auto()           # §3.1: 召唤类型约束（如通常召唤/特殊召唤/翻转召唤等）
     LEVEL_RANGE = auto()
     ATK_RANGE = auto()
     DEF_RANGE = auto()               # P52: 守备力范围约束（文档§3.1 DEF_RANGE）
@@ -594,6 +595,8 @@ class ScopeCondition:
     """作用域条件"""
     scope_type: str  # SELF_ONLY, EXACT_NAME, ARCHETYPE, RACE, ATTRIBUTE, etc.
     value: str = ""
+    operator: str = "EQ"          # EQ / NEQ / GT / LT / GTE / LTE（默认 EQ）
+    exclude_exact_name: str | None = None  # 排除指定卡名（如「废铁金刚」以外）
     self_excluded: bool = False
 
 
@@ -689,6 +692,8 @@ class AtomEffect:
     targets_how: TargetType = TargetType.NOT_APPLICABLE
     # P21/P28: 时序依赖折扣（"那之后"后段原子 ×0.85 / 隐式时序依赖 ×0.85）
     sequential_dependency_discount: float = 1.0
+    # §3.1: 目标位置（如DECK/GY/HAND/FIELD/BANISH/EXTRA_DECK等）
+    target_location: str = ""
 
 
 @dataclass
