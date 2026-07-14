@@ -387,6 +387,9 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
     # )
     for effect in card.effects:
         for lock in effect.self_lock:
+            # §4.3.0.3: OPPONENT_ONLY scope的LOCK是正面封锁（非自肃），跳过扣分
+            if lock.scope == 'OPPONENT_ONLY':
+                continue
             penalty = SELF_LOCK_PENALTIES.get(lock.lock_type, -0.5)
             # §3.2.1 H2: 自肃效果含 is_negation_immune → 不可被无效规避 → 惩罚 ×1.3
             if effect.is_negation_immune:
@@ -2354,7 +2357,7 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
     penalty = 0.0
     for i, ei in enumerate(card.effects):
         # 收集ei的锁类型
-        ei_lock_types = {lock.lock_type for lock in ei.self_lock}
+        ei_lock_types = {lock.lock_type for lock in ei.self_lock if lock.scope != 'OPPONENT_ONLY'}
         has_activation_lock = bool(ei_lock_types & {
             'LOCK_NO_MONSTER_EFFECT', 'LOCK_ACTIVATE_SPELL',
             'LOCK_ACTIVATE_TRAP', 'LOCK_ACTIVATE_SPELL_TRAP'

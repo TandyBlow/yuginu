@@ -262,8 +262,8 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
                     base = 10.0
                     trap_adj = 0.0
             # 原有修正（叠加在上述情境修正之上）
-            # 自肃惩罚
-            has_self_lock = any(lock for eff in card.effects for lock in eff.self_lock)
+            # 自肃惩罚（排除OPPONENT_ONLY正面封锁）
+            has_self_lock = any(lock for eff in card.effects for lock in eff.self_lock if lock.scope != 'OPPONENT_ONLY')
             if has_self_lock:
                 trap_adj -= 1.0
             # 反击陷阱 → +1.0（Spell Speed 3）
@@ -1622,9 +1622,11 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
             penalty = pr.get('acc_penalty', 0.0) * (1.0 - p_sent_to_gy)  # 负值×(1-p)→仍为负
             base += penalty
 
-    # 自肃扣分
+    # 自肃扣分（排除OPPONENT_ONLY正面封锁）
     for eff in card.effects:
         for lock in eff.self_lock:
+            if lock.scope == 'OPPONENT_ONLY':
+                continue
             base -= 0.5
 
     # P54-FIX-1: self_lock_opportunity_cost
@@ -1808,6 +1810,8 @@ def _calculate_lock_opportunity_cost(card: Card, deck: list[Card]) -> float:
     total_cost = 0.0
     for eff in card.effects:
         for lock in eff.self_lock:
+            if lock.scope == 'OPPONENT_ONLY':
+                continue
             total_cost += calculate_self_lock_opportunity_cost(
                 C=card, D=deck,
                 lock_type=lock.lock_type,

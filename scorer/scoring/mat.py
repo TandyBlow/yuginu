@@ -127,8 +127,10 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
     )
     if has_float: score += 0.6  # 死后拉怪=对手不敢随意去除
 
-    # P39-6: 零自肃概率期望阈值
-    has_any_self_lock = any(e.self_lock for e in card.effects)
+    # P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
+    has_any_self_lock = any(
+        lock for e in card.effects for lock in e.self_lock if lock.scope != 'OPPONENT_ONLY'
+    )
     if not has_any_self_lock and profile["negates"] >= 3:
         score += 0.8  # 无自肃+对方有阻抗→C可灵活应对
 
@@ -423,9 +425,9 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
                     score -= 0.8  # 战略级脆弱性
                     break
 
-    # 7. P39-6: 零自肃概率期望阈值
+    # 7. P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_self_lock = any(
-        e.self_lock for e in card.effects
+        lock for e in card.effects for lock in e.self_lock if lock.scope != 'OPPONENT_ONLY'
     )
     if not has_self_lock:
         score += 0.3  # 无自肃 = 更灵活，对手更难预测

@@ -166,21 +166,32 @@ def extract_post_activation_lock(effect_text: str) -> Optional[dict]:
         if match:
             lock_raw_text = match.group(1)
 
-            # 主语方向检测：若是"对方"自肃则豁免（返回None）
+            # §4.3.0.3 主语方向检测
             subject = detect_lock_subject(lock_raw_text)
             if subject == 'OPPONENT':
-                return None
+                # 正面LOCK原子（非自肃）→ 使用classifiy_opponent_lock分类并返回
+                lock_type = classifiy_opponent_lock(lock_raw_text)
+                return {
+                    'lock_type': lock_type,
+                    'lock_value': lock_raw_text,
+                    'timing': timing,
+                    'duration': duration,
+                    'raw_text': lock_raw_text,
+                    'position_in_effect': 'TAIL',
+                    'scope': 'OPPONENT_ONLY',
+                }
 
-            # 从lock_raw_text中提取自肃类型
-            lock_type, lock_value = classify_lock_from_text(lock_raw_text)
-            # 若无法分类则添加默认
-            if lock_type == 'UNKNOWN_LOCK':
-                lock_type = 'LOCK_SS_ONLY_ATTRIBUTE'
+            # 自肃 → 使用classify_self_lock精确分类
+            lock_type = classify_self_lock(lock_raw_text)
+            # 同时获取lock_value（classify_self_lock仅返回type，需从原始分类获取value）
+            _, lock_value = classify_lock_from_text(lock_raw_text)
+            if lock_value is None:
                 lock_value = lock_raw_text
 
             return {
                 'lock_type': lock_type,
                 'lock_value': lock_value,
+                'scope': 'SELF',
                 'timing': timing,          # POST_ACTIVATION
                 'duration': duration,      # TURN_END / IMPLICIT_PERMANENT
                 'raw_text': lock_raw_text,
@@ -251,8 +262,18 @@ def extract_locks(text: str) -> list[Lock]:
     
     # P54-FIX-8: "对方不能..."→对方行为的封锁(正面效果)，非自肃
     # 使用§4.3.0.3 detect_lock_subject增强检测
+    # spec §4.3.0.3 使用规则：
+    #   subject=OPPONENT → 正面LOCK原子，调用classifiy_opponent_lock分类
+    #   subject=SELF     → 自肃，按§4.3常规流程处理
     lock_subject = detect_lock_subject(text)
     if lock_subject == 'OPPONENT':
+        # 正面LOCK原子（非自肃）→ 归类为LOCK_POSITIVE
+        lock_type = classifiy_opponent_lock(text)
+        # 作为Lock返回（scope=OPPONENT_ONLY标记对手向封锁）
+        # 注：此Lock被标记为对手向，ICP扣分循环中会跳过
+        dur, timing = _parse_duration_and_timing(text)
+        locks.append(Lock(lock_type=lock_type, lock_value='',
+                          duration=dur, timing=timing, scope='OPPONENT_ONLY'))
         return locks
     
     # P54-FIX-6: 后置自肃检测——"这个效果的发动后，直到回合结束时"
@@ -319,6 +340,7 @@ def extract_locks(text: str) -> list[Lock]:
             lock_value=post_lock['lock_value'],
             duration=post_lock['duration'],
             timing=post_lock['timing'],
+            scope=post_lock.get('scope', 'SELF'),
         ))
         return locks
 
@@ -373,5 +395,11 @@ def extract_locks(text: str) -> list[Lock]:
             else:
                 lock_val = ''
             locks.append(Lock(lock_type=lt, lock_value=lock_val, duration=dur, timing=timing))
-    
+
+    # §4.3.0.3 fallback: 无模式匹配时使用classify_self_lock兜底
+    if not locks:
+        lt = classify_self_lock(text)
+        dur, timing = _parse_duration_and_timing(text)
+        locks.append(Lock(lock_type=lt, duration=dur, timing=timing, scope='SELF'))
+
     return locks
