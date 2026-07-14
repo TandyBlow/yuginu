@@ -543,14 +543,16 @@ TRIGGER_SUBJECT_SURPRISE_PREMIUM: dict[str, float] = {
 
 
 # ===== P56-ARCH-3: 指名卡位置条件概率 =====
-NAMED_CARD_LOCATION_PROB: dict[str, float] = {
-    "GY": 0.55,        # 默认≈0.4~0.7
-    "FIELD": 0.75,     # 默认≈0.6~0.9
-    "HAND": 0.40,      # 默认≈0.3~0.5
-    "DECK": 0.60,
-    "BANISH": 0.35,
-    "EXTRA_DECK": 0.50,
+DEFAULT_LOCATION_PROBS: dict[str, float] = {
+    'GY': 0.55,       # 通常魔法/速攻魔法使用后自然进墓地
+    'FIELD': 0.70,    # 场上怪兽极易存在
+    'HAND': 0.45,     # 手卡资源是不确定的
+    'BANISH': 0.15,   # 除外区通常为空
+    'DECK': 0.90,     # 卡组中最容易存在（检索即可）
 }
+
+NAMED_CARD_LOCATION_PROB: dict[str, float] = dict(DEFAULT_LOCATION_PROBS)
+NAMED_CARD_LOCATION_PROB["EXTRA_DECK"] = 0.50
 
 
 # ===== P56-ARCH-1: SUMMON_ORIGIN quality multipliers =====

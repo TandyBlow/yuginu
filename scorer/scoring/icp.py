@@ -1893,56 +1893,194 @@ def _check_post_destruct_synergy(card: Card, atom: AtomEffect) -> bool:
 
 # ===== P56-ARCH-3: 指名卡依赖度评估 =====
 
+# ===== §3.4.4 P56-ARCH-3: 指名卡依赖度评估 =====
+
+
+def extract_exact_names(text: str) -> set[str]:
+    """从效果/成本文本中提取精确卡名引用（「XX」格式）
+
+    排除字段引用模式：「XX」后跟怪兽/卡/魔法/陷阱等→字段引用而非精确卡名。
+
+    Args:
+        text: 效果或成本文本
+
+    Returns:
+        精确卡名集合
+    """
+    names = set()
+    for m in re.finditer(r'「([^」]+)」', text):
+        name = m.group(1)
+        # 排除字段引用模式
+        after = text[m.end():m.end()+5]
+        if re.match(r'(?:怪兽|卡|魔法|陷阱|字段)', after):
+            continue
+        names.add(name)
+    return names
+
+
+def compute_base_ICP(card: Card, deck: list[Card] | None = None) -> float:
+    """计算C在不考虑任何指名卡依赖时的完整ICP
+
+    与calculate_icp同义——ICP计算本身不内嵌指名卡依赖折扣
+    （指名卡折扣在aggregator.score_card中外部调用）。
+
+    Args:
+        card: 待评估卡片
+        deck: 卡组列表（可选，用于精准检测）
+
+    Returns:
+        ICP值（0~10）
+    """
+    return calculate_icp(card, deck)
+
+
+def infer_required_location(card: Card, card_name: str) -> str:
+    """推断指名卡在cost/effect中所需的区域位置
+
+    基于启发式规则：
+    1. 检查cost scope约束中的LOCATION类型
+    2. 检查cost type推断位置
+    3. 检查effect atom的source_locations
+    4. 默认DECK
+
+    Args:
+        card: 当前被评估的卡片
+        card_name: 指名卡名
+
+    Returns:
+        位置字符串: GY / FIELD / HAND / BANISH / DECK
+    """
+    for effect in card.effects:
+        # 1. 检查cost scope指向此card_name的位置
+        for cost in effect.costs:
+            # 检查scope_constraints中的LOCATION
+            for sc in cost.scope_constraints:
+                if sc.scope_type == "LOCATION":
+                    val = sc.value.upper()
+                    if val in ("GY", "FIELD", "HAND", "BANISH", "DECK"):
+                        return val
+            # 检查cost是否指向此card_name
+            is_named_cost = (
+                (cost.scope and cost.scope.scope_type == "EXACT_NAME" and cost.scope.value == card_name)
+                or any(sc.scope_type == "EXACT_NAME" and sc.value == card_name for sc in cost.scope_constraints)
+            )
+            if is_named_cost:
+                if cost.type in ("COST_BANISH_FROM_DECK_NAMED",):
+                    return "DECK"
+                elif cost.type in ("COST_BANISH", "COST_BANISH_SELF_FROM_GY",
+                                   "COST_SEND_TO_GY", "COST_SEND_SELF_TO_GY",
+                                   "COST_SEND_SELF_TO_GY_FROM_HAND"):
+                    return "GY"
+                elif cost.type in ("COST_BANISH_SELF", "COST_BANISH_SELF_FROM_FIELD",
+                                   "COST_TRIBUTE_SELF", "COST_DESTROY_OWN",
+                                   "COST_DESTROY_SELF", "COST_TRIBUTE"):
+                    return "FIELD"
+                elif cost.type == "COST_BANISH_FROM_HAND":
+                    return "HAND"
+                elif cost.type == "COST_DISCARD":
+                    return "HAND"
+                elif cost.type in ("COST_FUSION_MATERIAL_DECK", "COST_FUSION_MATERIAL_HAND",
+                                   "COST_SYNCHRO_MATERIAL_FIELD", "COST_SYNCHRO_MATERIAL_HAND",
+                                   "COST_XYZ_MATERIAL_FIELD", "COST_LINK_MATERIAL_FIELD"):
+                    return "FIELD"
+                return "GY"
+
+        # 2. 检查effect atoms中scope指向此card_name的位置
+        for atom in effect.atoms:
+            for scopes in atom.scopes_groups:
+                for scope in scopes:
+                    if scope.scope_type == "EXACT_NAME" and scope.value == card_name:
+                        # 从atom的source_locations推断
+                        if atom.source_locations:
+                            first_loc = next(iter(atom.source_locations))
+                            if first_loc in ("GY", "FIELD", "HAND", "BANISH", "DECK"):
+                                return first_loc
+                        # 从atom type推断位置
+                        if atom.type and atom.type.startswith("SS_FROM"):
+                            return "DECK"      # 特殊召唤→卡需在卡组
+                        if atom.type and atom.type.startswith("SEARCH"):
+                            return "DECK"      # 检索→卡需在卡组
+                        if atom.type and atom.type.startswith("RECOVER"):
+                            return "GY"        # 回收→卡需在墓地
+                        if atom.type in ("DESTROY", "BOUNCE", "SPIN",
+                                         "SEND_TO_GY", "BANISH", "TRIBUTE"):
+                            return "FIELD"     # 去除→需在场上
+                        if atom.type == "DRAW":
+                            return "DECK"      # 抽卡→卡在卡组
+                        if atom.type in ("LP_DAMAGE", "LP_DAMAGE_EQUAL_TO_ATK",
+                                         "ATK_GAIN", "DEF_GAIN", "ATK_BECOME", "DEF_BECOME"):
+                            return "FIELD"     # 数值变更→需在场上
+                        break  # 使用第一个匹配的atom
+
+    return "DECK"  # 默认
+
+
 def named_card_dependency_score(card: Card, deck: list[Card]) -> list[NamedCardDependencyProfile]:
-    """评估C对EXACT_NAME指定卡的依赖程度及条件ICP衰减
-    扫描C的全部效果文本，提取所有EXACT_NAME scope（含cost scope和effect scope）。
-    对每个指名卡名，计算依赖度和条件价值。
+    """评估C对EXACT_NAME指定卡的依赖程度及条件ICP衰减（§3.4.4 spec）
+
+    扫描C的全部效果文本：
+    1. 从cost_text和atom scopes_groups中提取所有EXACT_NAME引用
+    2. 对每个指名卡名，计算：
+       - dependent_value = 引用该卡名的效果的effect_ICP之和
+       - severity = dependent_value / max(base_ICP, 0.1)
+       - 条件价值 = standalone + dependent_value × P(available)
+
     返回：NamedCardDependencyProfile列表
     """
-    # 收集所有指名卡引用及频次
-    named_refs = {}
-    total_scope_count = 0
+    from probability_tables import DEFAULT_LOCATION_PROBS
+
+    # 1. 扫描所有指名卡引用（含cost_text和scope）
+    all_named_refs = set()
     for effect in card.effects:
+        if effect.cost_text:
+            for name in extract_exact_names(effect.cost_text):
+                all_named_refs.add(name)
         for atom in effect.atoms:
             for scopes in atom.scopes_groups:
                 for scope in scopes:
                     if scope.scope_type == "EXACT_NAME":
-                        named_refs[scope.value] = named_refs.get(scope.value, 0) + 1
-                        total_scope_count += 1
-        for cost in effect.costs:
-            if cost.scope and cost.scope.scope_type == "EXACT_NAME":
-                named_refs[cost.scope.value] = named_refs.get(cost.scope.value, 0) + 1
-                total_scope_count += 1
-            for sc in cost.scope_constraints:
-                if sc.scope_type == "EXACT_NAME":
-                    named_refs[sc.value] = named_refs.get(sc.value, 0) + 1
-                    total_scope_count += 1
+                        all_named_refs.add(scope.value)
 
-    if not named_refs:
+    if not all_named_refs:
         return []  # 无指名依赖→空列表
 
-    from probability_tables import NAMED_CARD_LOCATION_PROB
+    # 计算完整ICP（不考虑指名卡依赖作为baseline）
+    base_ICP = compute_base_ICP(card, deck)
+
+    # 预计算每个effect的ICP用于dependent_value
+    effect_icp_map: dict[int, float] = {}
+    for effect in card.effects:
+        if effect.id >= 0:
+            effect_icp_map[effect.id] = calculate_effect_icp(effect, card, deck)
+
     profiles = []
 
-    total_base_icp = max(sum(getattr(a, 'base_value', 1.0) for e in card.effects for a in e.atoms), 1.0)
-
-    for ref_name, ref_count in named_refs.items():
+    for ref_name in all_named_refs:
         if ref_name == card.name:
             continue  # 跳过自身引用
 
-        # 依赖严重度 = 引用此卡名的scope数量 / 总scope数
-        severity = min(1.0, ref_count / max(total_scope_count, 1))
+        # 计算依赖严重度 = 引用此卡名的effect_ICP之和 / base_ICP
+        dependent_value = 0.0
+        for effect in card.effects:
+            all_text = (effect.effect_text or "") + (effect.cost_text or "")
+            if ref_name in extract_exact_names(all_text):
+                if effect.id >= 0 and effect.id in effect_icp_map:
+                    dependent_value += effect_icp_map[effect.id]
+                else:
+                    dependent_value += calculate_effect_icp(effect, card, deck)
+        severity = dependent_value / max(base_ICP, 0.1)
+        severity = min(1.0, severity)  # 夹紧到[0,1]
 
         # D中的可得性
         count_in_D = sum(1 for c in deck if c.name == ref_name)
         p_in_D = min(1.0, count_in_D / 3.0)
 
-        # 所需位置的概率（默认使用DECK位置概率）
-        p_location = NAMED_CARD_LOCATION_PROB.get("DECK", 0.60)
+        # 所需位置的概率（从cost/effect的source_location推断）
+        required_loc = infer_required_location(card, ref_name)
+        p_location = DEFAULT_LOCATION_PROBS.get(required_loc, 0.5)
 
         # 计算条件价值
-        dependent_value = severity * total_base_icp
-        standalone = total_base_icp - dependent_value
+        standalone = base_ICP - dependent_value
         p_available = p_in_D * p_location
         conditional = standalone + dependent_value * p_available
 
