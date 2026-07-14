@@ -859,7 +859,8 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
         if '卡名不同的' in m.group(0):
 
-            req.relational_constraints.append('DIFFERENT_NAME')
+            from model.card import RelationalConstraint, RelationalConstraintType
+            req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_SAME_RACE))
 
         if '效果' in m.group(0) and '效果怪兽' in m.group(0):
 
@@ -1326,38 +1327,52 @@ def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bo
 
     """计算单一素材段specificity（用于融合材料逐段计算）。
 
-    
-
-    §4.1.2: 字段约束=0.30，等级范围约束=0.85，属性约束=0.80，种族约束=0.80。
-
+    P56-FIX-6: 对齐material_specificity property——精确卡名=0.10，字段=0.30，
+    种族+属性联合=0.50，仅种族=0.55，种族替代OR=0.60基准，等级范围=0.85。
     不检查min_count>2（素材数约束在段级聚合时处理）。
-
     若exclude_archetype=True，跳过archetype_restriction（已在另一段计入）。
 
     """
 
     specs = []
 
-    if not exclude_archetype and req.archetype_restriction:
+    # P56-FIX-6: 精确卡名素材约束
+    if req.named_material is not None or req.named_materials:
+        specs.append(0.10)
 
+    if not exclude_archetype and req.archetype_restriction:
         specs.append(0.30)
 
-    if req.attribute_restriction:
-
+    # P56-FIX-6: 种族+属性联合约束
+    if req.attribute_restriction and req.race_restriction:
+        specs.append(0.50)
+    elif req.attribute_restriction and not req.race_restriction:
         specs.append(0.80)
+    elif req.race_restriction:
+        # P28 GAP-3: 仅种族约束→0.55
+        specs.append(0.55)
 
-    if req.race_restriction:
-
-        specs.append(0.80)
+    if req.race_alternatives:
+        n_alt = len(req.race_alternatives)
+        alt_spec = 0.60 + (1.0 - 0.60) * (1.0 - 0.5 ** n_alt)  # 2种→0.70, 3+→~0.80
+        specs.append(alt_spec)
 
     if req.required_monster_card_type is not None:
-
         specs.append(0.50)
 
     # 从level_min/level_max字段检测等级约束
-
     if req.level_min is not None or req.level_max is not None:
+        specs.append(0.85)
 
+    # P56-FIX-6: ATK范围约束
+    if req.atk_min is not None and req.atk_max is not None:
+        specs.append(0.85)
+    elif req.atk_min is not None:
+        specs.append(0.80)
+    elif req.atk_max is not None:
+        specs.append(0.90)
+    # P56-FIX-6: DEF范围约束
+    if req.def_min is not None or req.def_max is not None:
         specs.append(0.85)
 
     if not specs:
@@ -1366,9 +1381,18 @@ def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bo
         base = min(specs)
         if len(specs) > 1:
             base *= 0.85 ** (len(specs) - 1)
-    # 额外卡组素材阶跃惩罚（§2.6 规则4b）
+    # P30: 等级密度分化修正（对齐material_specificity property）
+    if req.rank is not None:
+        level_density_factor = {1: 0.85, 2: 0.92, 3: 0.97, 4: 1.0}.get(req.rank, 1.02)
+        base *= level_density_factor
+    # P35: min_monsters数量折扣
+    if req.min_count >= 2:
+        quantity_factor = 2.0 / max(req.min_count, 2)
+        quantity_factor = max(quantity_factor, 0.25)
+        base *= quantity_factor
+    # 额外卡组素材阶跃惩罚（§2.6 规则4b）→ 对齐material_specificity使用min(base, 0.35)
     if req.requires_extra_deck_monster:
-        base *= 0.50
+        base = min(base, 0.35)
 
     return base
 

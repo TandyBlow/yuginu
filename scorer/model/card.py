@@ -256,6 +256,26 @@ class SummonOriginScope(Enum):
     RITUAL_SUMMONED = auto()
 
 
+class RelationalConstraintType(Enum):
+    """P56-FIX-6: 素材间关系性约束类型"""
+    RELATION_SAME_RACE = auto()           # 种族相同
+    RELATION_DIFFERENT_ATTRIBUTE = auto() # 属性不同
+    RELATION_SAME_ATTRIBUTE = auto()      # 属性相同
+    RELATION_DIFFERENT_RACE = auto()      # 种族不同
+    RELATION_SAME_LEVEL = auto()          # 等级相同
+    RELATION_LEVEL_SUM_EQ = auto()        # 等级合计 = X
+    RELATION_LEVEL_SUM_GE = auto()        # 等级合计 ≥ X
+    RELATION_LEVEL_SUM_LE = auto()        # 等级合计 ≤ X
+    RELATION_ATK_SUM_GE = auto()          # 攻击力合计 ≥ X
+
+
+@dataclass
+class RelationalConstraint:
+    """P56-FIX-6: 素材间关系性约束"""
+    constraint_type: RelationalConstraintType = RelationalConstraintType.RELATION_SAME_RACE
+    sum_value: int | None = None
+
+
 class ReturnPosition(Enum):
     """P56-FIX-2: RETURN_TO_DECK位置子类型"""
     TOP = auto()     # 回卡组最上面 → ×0.75
@@ -938,8 +958,8 @@ class MaterialRequirement:
     level_max: int | None = None        # 最大等级（如"4星以下"→4）
     # P28: 怪兽卡类型约束（链接/同调）
     required_monster_card_type: MonsterType | None = None
-    # P28: 关系约束（链接素材"卡名不同"）
-    relational_constraints: list[str] = field(default_factory=list)
+    # P28: 关系约束（链接素材"卡名不同"等）
+    relational_constraints: list[RelationalConstraint] = field(default_factory=list)
     # P28: "至少1只必须满足"约束（如"包含「字段」怪兽"）
     at_least_one_must_match: str | None = None  # spec: ScopeCondition | None, 当前parser暂输出str
     # P28: 种族OR种族替代列表（如"昆虫族·植物族怪兽"→[昆虫族, 植物族]）
@@ -976,25 +996,36 @@ class MaterialRequirement:
         """§4.1.2: 计算素材约束specificity（约束越具体→值越小→ISD越低）。
         用于ISD计算中体现素材约束带来的出场难度。
         specificity ∈ [0.0, 1.0]，值越低表示约束越具体（更难满足）。
-        参考值：字段约束=0.30，等级范围约束=0.85，属性约束=0.80，种族约束=0.80
+        P56-FIX-6: 参考值——精确卡名=0.10，字段=0.30，种族+属性=0.50，仅种族=0.55（P28 GAP-3），
+        种族或属性=0.60，等级范围=0.85，ATK范围=0.80~0.90，任意怪兽=1.0。
+        P30: 等级密度分化修正。P35: min_monsters数量折扣。
         """
         constraint_specificities = []
+        # P56-FIX-6: 精确卡名素材约束（指定卡名→0.1，极难凑）
+        if self.named_material is not None or self.named_materials:
+            constraint_specificities.append(0.10)
         # 超量素材：等级约束
         if self.rank is not None:
-            constraint_specificities.append(0.75)  # 等级范围约束
+            constraint_specificities.append(0.75)  # 固定等级N→0.75
         # 等级范围约束（融合/同调）
         if self.level_min is not None or self.level_max is not None:
             constraint_specificities.append(0.85)  # 等级范围约束
-        # 属性约束
-        if self.attribute_restriction:
-            constraint_specificities.append(0.80)
-        # 种族约束
-        if self.race_restriction:
-            constraint_specificities.append(0.80)
+        # P56-FIX-6: 属性+种族联合约束→0.5（仅当无字段干扰时）
+        if self.attribute_restriction and self.race_restriction:
+            # 种族+属性联合：比各自独立更严格
+            constraint_specificities.append(0.50)
+        elif self.attribute_restriction and not self.race_restriction:
+            constraint_specificities.append(0.80)  # 仅属性→0.80
+        elif self.race_restriction and not self.attribute_restriction and not self.archetype_restriction:
+            # P28 GAP-3: 仅种族约束（无属性/字段）→0.55（介于种族+属性0.5和种族或属性0.6之间）
+            constraint_specificities.append(0.55)
+        elif self.race_restriction and not self.attribute_restriction:
+            # 有种族+字段时，依然视为纯种族，使用0.55
+            constraint_specificities.append(0.55)
         # 种族替代约束（OR型：任意满足即可，比单种族更宽松）
         if self.race_alternatives:
             n_alt = len(self.race_alternatives)
-            alt_spec = 0.80 + (1.0 - 0.80) * (1.0 - 0.5 ** n_alt)  # 2种→0.90, 3+→~0.95
+            alt_spec = 0.60 + (1.0 - 0.60) * (1.0 - 0.5 ** n_alt)  # 2种→0.70, 3+→~0.80；对齐"种族或属性"0.6基准
             constraint_specificities.append(alt_spec)
         # 字段约束
         if self.archetype_restriction:
@@ -1005,9 +1036,21 @@ class MaterialRequirement:
         # 同调：调整约束
         if self.requires_tuner:
             constraint_specificities.append(0.60)
-        # 素材数要求
-        if self.min_count > 2:
-            constraint_specificities.append(0.60)  # 3只以上素材
+        # P56-FIX-6: ATK范围约束
+        if self.atk_min is not None and self.atk_max is not None:
+            # 双端ATK约束（如"攻击力2000~2500"）→介于0.80~0.90之间
+            constraint_specificities.append(0.85)
+        elif self.atk_min is not None:
+            # ATK下限（如"攻击力2500以上"）→0.80（高ATK怪兽数量较少）
+            constraint_specificities.append(0.80)
+        elif self.atk_max is not None:
+            # ATK上限（如"攻击力1500以下"）→0.90（低ATK怪兽更多，范围更宽）
+            constraint_specificities.append(0.90)
+        # P56-FIX-6: DEF范围约束
+        if self.def_min is not None or self.def_max is not None:
+            constraint_specificities.append(0.85)  # 守备力范围：类比ATK范围，0.85~0.90
+        # 素材数要求——移除此处的固定0.60，由下方的P35 min_monsters折扣统一处理
+        # （P35公式 final_specificity = static_specificity × (2 / max(min_monsters, 2)) 覆盖此场景）
 
         if not constraint_specificities:
             base = 1.0  # 无约束→没有障碍
@@ -1019,9 +1062,28 @@ class MaterialRequirement:
             if n_constraints >= 2:
                 compact_penalty = 0.85 ** (n_constraints - 1)
                 base = base * compact_penalty
-        # 额外卡组素材阶跃惩罚（§2.6 规则4b）
+
+        # P30: 等级密度分化修正——固定等级N的全局卡池占比修正
+        if self.rank is not None:
+            # P30: Lv1×0.85, Lv2×0.92, Lv3×0.97, Lv4×1.0, Lv5+×1.02
+            level_density_factor = {
+                1: 0.85, 2: 0.92, 3: 0.97, 4: 1.0,
+            }.get(self.rank, 1.02)
+            base *= level_density_factor
+
+        # P35: min_monsters数量折扣——在等级密度分化修正之后叠加
+        if self.min_count >= 2:
+            # M=2（标准门槛）→不额外折扣；M≥3→×(2/M)，下限×0.25
+            quantity_factor = 2.0 / max(self.min_count, 2)
+            quantity_factor = max(quantity_factor, 0.25)  # 下限×0.25（对应M=8+）
+            base *= quantity_factor
+
+        # P56-FIX-6: 额外卡组素材阶跃惩罚（§2.6 规则4b）
+        # 同调怪兽1只以上等单一额外卡组怪兽素材→0.35；多个额外卡组怪兽素材→0.20
+        # 当前以0.35为默认（单一）
         if self.requires_extra_deck_monster:
-            base *= 0.50
+            base = min(base, 0.35)
+
         return base
 
 
