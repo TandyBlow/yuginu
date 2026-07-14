@@ -16,6 +16,7 @@ from probability_tables import (
     ATOM_BASE_VALUES, AND_COMPACT_PENALTY, TRIGGER_CONSTRAINT,
     ICP_SCALE_FACTOR, ATK_NORM, DEF_NORM, LEVEL_NORM,
     STAT_EXPECT, SELF_LOCK_PENALTIES, DURATION_MODIFIERS,
+    OPPONENT_ZONE_PREFERENCE,
 )
 from utils import clamp, lookup_norm
 
@@ -277,6 +278,7 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
             timing_mult *= 0.90  # 仅魔陷区→被移动到怪兽区时失效
 
     # P44-GAP-3A/B/C: opponent_self_select_discount — 对方自选去除打折
+    # P44-GAP-3C增强: 多区域OR选择时按对手偏好重新加权（§3.4.1.1）
     opponent_self_select = bool(re.search(
         r'对方(?:必须)?从(?:自身|自己)的.{0,10}(?:除外|送去墓地|回到)',
         effect.condition_text + effect.effect_text
@@ -284,7 +286,38 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
         r'对方(?:必须)?选.{0,10}(?:除外|破坏|回到)',
         effect.condition_text + effect.effect_text
     ))
-    self_select_discount = 0.65 if opponent_self_select else 1.0
+    if opponent_self_select:
+        # P44-GAP-3C: 从文本中检测涉及的区域，按对手偏好加权
+        all_text = effect.condition_text + effect.effect_text
+        zone_keywords = {
+            '额外卡组': 'OPPONENT_EXTRA_DECK',
+            '场上': 'OPPONENT_FIELD',
+            '手卡': 'OPPONENT_HAND',
+            '墓地': 'OPPONENT_GY',
+        }
+        detected_zones = [
+            pref_key for kw, pref_key in zone_keywords.items()
+            if kw in all_text
+        ]
+        if len(detected_zones) >= 2:
+            # 多区域：按对手偏好取加权平均
+            zone_values = [
+                OPPONENT_ZONE_PREFERENCE.get(z, 0.65) for z in detected_zones
+            ]
+            # 区域数≥4时启用完整加权（对手有优化空间）
+            if len(detected_zones) >= 4:
+                # 完整加权 = Σ(每区域权重) / N
+                # 此处简化：各区域等权但用偏好值作为折扣基准
+                self_select_discount = sum(zone_values) / len(zone_values)
+            else:
+                # N<4时对手可能仅需牺牲1~2个区域，取首部低值区域为主
+                sorted_values = sorted(zone_values)
+                high_priority = sorted_values[:2]
+                self_select_discount = sum(high_priority) / len(high_priority)
+        else:
+            self_select_discount = 0.65
+    else:
+        self_select_discount = 1.0
     max_atom_value = 0.0
 
     # P20修复·新增: ConditionalAtomGroup●子弹条件分支ICP聚合
