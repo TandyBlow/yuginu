@@ -9,6 +9,7 @@ from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition, TimingWord,
     AtomEffect, CostAtom, FrequencyRestriction, ActivationSource,
     ScopeCondition, MetaEffectType, Rider, BattlePosition, ThresholdSource, TargetOwner,
+    TargetType,
 )
 from probability_tables import (
     TIMING_WORD, SPELL_SPEED, SOURCE_LOCATION, QUALITY, TIMING_WINDOW,
@@ -563,7 +564,12 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
                 if gatom.type and gatom.type.startswith("SEARCH") and gatom.search_precision_multiplier > 0:
                     _eff_gquality = gatom.search_precision_multiplier
                 gval = gbase * _eff_gquality * gsource * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
-                if gatom.type in ('DESTROY', 'BANISH', 'BANISH_FACEDOWN', 'SPIN', 'BOUNCE', 'TRIBUTE', 'SEND_TO_GY', 'DESTROY_MASS', 'BOUNCE_MASS'):
+                _g_removal_set = frozenset({'DESTROY', 'BANISH', 'BANISH_FACEDOWN', 'SPIN', 'BOUNCE', 'TRIBUTE', 'SEND_TO_GY', 'DESTROY_MASS', 'BOUNCE_MASS'})
+                if gatom.type in _g_removal_set:
+                    # §3.3: 非取对象加成 — 对方自选时从×1.3降为×1.05
+                    _g_non_target = hasattr(gatom, 'targets_how') and gatom.targets_how == TargetType.NON_OBJECT
+                    if _g_non_target:
+                        gval *= 1.05 if opponent_self_select else 1.3
                     # P44-GAP-3B: 边际递减 × 对方自选折扣（复合乘法）
                     if gatom.quantity >= 4:
                         gval *= removal_diminishing_factor(gatom.quantity, gatom.type)
@@ -686,8 +692,12 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
             atom_value = base * _eff_quality * source * placement_fd_mult * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
             if re.search(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)', effect.condition_text + effect.effect_text):
                 atom_value *= 0.80
+            # §3.3: 非取对象加成 — 对方自选时从×1.3降为×1.05
+            _atom_removal_set = frozenset({'DESTROY', 'BANISH', 'BANISH_FACEDOWN', 'SPIN', 'BOUNCE', 'TRIBUTE', 'SEND_TO_GY', 'DESTROY_MASS', 'BOUNCE_MASS', 'SPIN_TO_BOTTOM'})
+            if atom.type in _atom_removal_set and hasattr(atom, 'targets_how') and atom.targets_how == TargetType.NON_OBJECT:
+                atom_value *= 1.05 if opponent_self_select else 1.3
             atom_value *= atom.sequential_dependency_discount
-            if atom.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
+            if atom.type in _atom_removal_set:
                 atom_value *= self_select_discount
             # P20修复·自我检索/自指循环检测：自维持溢价 ×1.3 + 闭环价值
             if atom.is_self_search:

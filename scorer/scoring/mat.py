@@ -3,6 +3,8 @@ scoring/mat.py v3 — D₄ 对局相性（完整对手卡组分析）
 含§6.1-6.3全部内容 + P39修复项
 """
 
+import re
+
 from model.card import Card, CardType, MonsterType, Effect, TriggerCondition
 from utils import clamp
 
@@ -178,13 +180,25 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
                 qty = a.quantity if a.quantity < 99 else 3  # '全部'按3张估算
                 removal_power += removal_values[at] * qty
 
-    # 2. 非取对象溢价
+    # 2. 非取对象溢价 — 对方自选时从×1.3降为×1.05
     has_non_target = any(
         hasattr(e, 'targets_how') and e.targets_how.name == "NON_OBJECT"
         for e in card.effects
     )
+    # P44-GAP-3A: 检测对方自选去除效果
+    _mat_self_select_patterns = [
+        r'对方(?:必须)?从(?:自身|自己)的',
+        r'对方(?:必须)?选',
+        r'由对方(?:选择|挑选)',
+        r'对方(?:把|将).{0,10}自身选',
+    ]
+    _all_text = ' '.join(e.condition_text + e.effect_text for e in card.effects)
+    _mat_opponent_self_select = any(
+        bool(re.search(pattern, _all_text))
+        for pattern in _mat_self_select_patterns
+    )
     if has_non_target:
-        removal_power *= 1.3
+        removal_power *= 1.05 if _mat_opponent_self_select else 1.3
 
     # 3. 去除效率评分
     if removal_power > 8: score += 3.5
