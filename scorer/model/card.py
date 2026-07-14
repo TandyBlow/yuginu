@@ -664,6 +664,17 @@ class AmplificationConditionType(Enum):
     MATERIAL_CONDITION = auto()           # 素材条件增强
 
 
+class CausalRole(Enum):
+    """P51-ARCH-5: 因果角色枚举
+    卡片在字段体系中的功能角色分类，用于字段协同不对称计算。
+    """
+    PASSIVE_DEPENDENT = auto()      # 被动依赖型——需要字段队友在场才能工作
+    ACTIVE_SUPPORTER = auto()       # 主动贡献型——为字段队友提供支援
+    CONDITIONAL_TERMINAL = auto()   # 条件性终端——需要条件满足才能发挥完整功能
+    SELF_SUFFICIENT = auto()        # 自足型——有self_enabling_chain_bonus
+    NEUTRAL = auto()                # 中性——无显著依赖/贡献
+
+
 class RoleType(Enum):
     """§5.5: 角色类型枚举
     卡片在卡组体系中的功能角色分类
@@ -1432,6 +1443,10 @@ class Card:
     trap_monster_atk: int | None = None
     trap_monster_def: int | None = None
     trap_monster_level: int | None = None
+    # P51-ARCH-5: 跨效果约束列表（如ATTACK_BLOCKED/ACTIVATION_BLOCKED）
+    cross_effect_constraints: list = field(default_factory=list)
+    # P51-ARCH-5: 自设置链条bonus（由_self_enabling_chain_bonus计算缓存）
+    self_enabling_chain_bonus: float = 0.0
     # P52-ARCH-4: 成本即价值标记（Card级别，区别于CostAtom级别的同名字段）
     cost_as_effect_flag: bool = False
     # P52-ARCH-4: TI匹配时cost权重（默认0.30，标记后→0.70）

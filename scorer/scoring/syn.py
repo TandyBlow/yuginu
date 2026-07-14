@@ -324,7 +324,10 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     to = _calc_to(card, deck)
     ns = _calc_ns(card, deck)
     role_score = _calc_role_score(card, deck)
-    trait_syn = _calc_trait_synergy(card, deck, card_db=card_db)
+    raw_trait_syn = _calc_trait_synergy(card, deck, card_db=card_db)
+    # P51-ARCH-5: 字段协同不对称修正
+    asymmetry_mult = calculate_synergy_asymmetry(card, deck)
+    trait_syn = raw_trait_syn * asymmetry_mult
     cost_bonus = _calc_cost_synergy_bonus(card, deck)
     pendulum_scale_bonus = _calc_pendulum_scale_synergy(card, deck)
 
@@ -1790,6 +1793,227 @@ def _calc_trait_synergy(card, deck, card_db=None):
     trait_synergy += spirit_penalty
 
     return max(trait_synergy, 0.0)
+
+
+# ===== P51-ARCH-5: 字段协同不对称性（Synergy Asymmetry） =====
+
+def count_cards_in_D_needing_combo(D, race, attribute, level, archetypes=None, card_name=None):
+    """
+    统计卡组D中需要指定（种族, 属性, 等级）组合作为素材的卡的数量。
+    从material_requirement中检查各约束维度。
+    符合 spec 签名：count_cards_in_D_needing_combo(D, C.race, C.attribute, C.level)
+    """
+    count = 0
+    for X in D:
+        mr = getattr(X, 'material_requirement', None)
+        if mr is None:
+            continue
+        if mr.race_restriction and mr.race_restriction == race:
+            count += 1
+            continue
+        if mr.attribute_restriction and mr.attribute_restriction == attribute:
+            count += 1
+            continue
+        if mr.level_min is not None and level is not None and level >= mr.level_min:
+            if mr.level_max is None or level <= mr.level_max:
+                count += 1
+                continue
+        if mr.rank is not None and level is not None and level == mr.rank:
+            count += 1
+            continue
+        if archetypes and mr.archetype_restriction and mr.archetype_restriction in archetypes:
+            count += 1
+            continue
+        if card_name and mr.named_material and mr.named_material == card_name:
+            count += 1
+            continue
+        if card_name and mr.named_materials and card_name in mr.named_materials:
+            count += 1
+            continue
+    return count
+
+
+def detect_causal_role(C):
+    """
+    P51-ARCH-5: 从C的效果文本和跨效果约束自动判定C在字段体系中的功能角色。
+    判定优先级：PASSIVE_DEPENDENT > ACTIVE_SUPPORTER > CONDITIONAL_TERMINAL > SELF_SUFFICIENT > NEUTRAL
+    """
+    from model.card import CausalRole
+
+    # 检测1：被动依赖型——需要通过条件性自身限制/需要其他怪兽在场
+    has_conditional_self_restriction = any(
+        eff.trigger_condition == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+        for eff in C.effects
+    )
+    has_cross_effect_constraints = len(getattr(C, 'cross_effect_constraints', [])) > 0
+    has_field_dependency_condition = any(
+        "场上有" in (eff.condition_text or "") and "张以上" in (eff.condition_text or "")
+        for eff in C.effects if eff.condition_text
+    )
+
+    if has_conditional_self_restriction or has_field_dependency_condition:
+        return CausalRole.PASSIVE_DEPENDENT
+
+    # 检测2：主动贡献型——有支援其他字段卡的效果
+    has_search_for_archetype = any(
+        atom.type and atom.type.startswith("SEARCH") and
+        any(scope.scope_type == "ARCHETYPE" for group in atom.scopes_groups for scope in group)
+        for eff in C.effects for atom in eff.atoms
+    )
+    has_ss_for_archetype = any(
+        atom.type in {"SPECIAL_SUMMON", "SS_FROM_GY", "SS_FROM_DECK"} and
+        any(scope.scope_type == "ARCHETYPE" for group in atom.scopes_groups for scope in group)
+        for eff in C.effects for atom in eff.atoms
+    )
+    has_protection_for_archetype = any(
+        atom.type and atom.type.startswith(("IMMUNE", "UNAFFECTED", "DESTROY_SUBSTITUTE")) and
+        any(scope.scope_type == "ARCHETYPE" for group in atom.scopes_groups for scope in group)
+        for eff in C.effects for atom in eff.atoms
+    )
+
+    if has_search_for_archetype or has_ss_for_archetype or has_protection_for_archetype:
+        return CausalRole.ACTIVE_SUPPORTER
+
+    # 检测3：条件性终端——有CONDITIONAL_NORMAL_SUMMON_MODIFICATION
+    has_conditional_summon = any(
+        eff.trigger_condition == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION
+        for eff in C.effects
+    )
+    if has_conditional_summon:
+        return CausalRole.CONDITIONAL_TERMINAL
+
+    # 检测4：自足型——有self_enabling_chain_bonus
+    # 若Card字段已缓存则直接读取，否则调用icp中的计算函数
+    self_bonus = getattr(C, 'self_enabling_chain_bonus', 0.0)
+    if self_bonus > 0:
+        return CausalRole.SELF_SUFFICIENT
+    try:
+        from scoring.icp import _self_enabling_chain_bonus as _calc_self_bonus
+        if _calc_self_bonus(C) > 0:
+            C.self_enabling_chain_bonus = _calc_self_bonus(C)
+            return CausalRole.SELF_SUFFICIENT
+    except Exception:
+        pass
+
+    return CausalRole.NEUTRAL
+
+
+def estimate_dependency_severity(C):
+    """
+    P51-ARCH-5: 估算C对字段队友的依赖程度。
+    返回 1（轻微）到 3（重度）。
+    """
+    severity = 0.0
+
+    for eff in C.effects:
+        if eff.trigger_condition == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION:
+            if "不能攻击" in eff.effect_text:
+                severity += 1.5
+            if "不能发动" in eff.effect_text:
+                severity += 2.0
+        if eff.trigger_condition == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
+            severity += 0.5
+
+    # 检查跨效果约束
+    for constraint in getattr(C, 'cross_effect_constraints', []):
+        ct = constraint.constraint_type if hasattr(constraint, 'constraint_type') else str(constraint)
+        if ct == "ATTACK_BLOCKED":
+            severity += 1.0
+        if ct == "ACTIVATION_BLOCKED":
+            severity += 1.5
+
+    return min(3.0, severity)
+
+
+def estimate_supporter_scope(C, D):
+    """
+    P51-ARCH-5: 估算C支援了多少张同字段卡。
+    通过C的SEARCH/SS/PROTECTION原子检查scope中ARCHETYPE类型的范围。
+    """
+    supported_archetypes = set()
+    for eff in C.effects:
+        for atom in eff.atoms:
+            if atom.type and (atom.type.startswith("SEARCH") or
+                              atom.type in {"SS_FROM_DECK", "SS_FROM_GY", "SS_FROM_BANISH"} or
+                              atom.type.startswith(("IMMUNE", "UNAFFECTED", "DESTROY_SUBSTITUTE"))):
+                for group in (atom.scopes_groups or []):
+                    for scope in group:
+                        if scope.scope_type == "ARCHETYPE" and scope.value:
+                            supported_archetypes.add(scope.value)
+
+    # 统计D中属于这些字段的卡数量（排除C自身）
+    count = 0
+    for X in D:
+        if X.name == C.name:
+            continue
+        if X.archetypes & supported_archetypes:
+            count += 1
+    return count
+
+
+def estimate_condition_satisfaction(C, D):
+    """
+    P51-ARCH-5: 估算C的条件满足概率。
+    基于字段密度和冲突环境的默认概率。
+    """
+    if not D:
+        return 0.5
+    # 统计C的字段在D中的密度
+    if C.archetypes:
+        field_density = sum(1 for X in D if X.name != C.name and X.archetypes & C.archetypes) / max(len(D), 1)
+    else:
+        field_density = 0.0
+    # 基础概率0.5 + 字段密度溢价（最大+0.5）
+    return min(1.0, 0.5 + field_density * 0.8)
+
+
+def calculate_synergy_asymmetry(C, D):
+    """
+    P51-ARCH-5: 对C的trait_synergy应用不对称修正。
+    C的角色通过causal_role_detection自动判定。
+    返回修正乘数 ≥ 0，直接与trait_synergy相乘。
+    """
+    from model.card import CausalRole
+
+    causal_role = detect_causal_role(C)
+
+    # === 被动依赖型折扣 ===
+    if causal_role == CausalRole.PASSIVE_DEPENDENT:
+        dependency_severity = estimate_dependency_severity(C)
+        if dependency_severity <= 1:
+            dependency_discount = 0.85
+        elif dependency_severity <= 2:
+            dependency_discount = 0.70
+        else:
+            dependency_discount = 0.55
+
+        # 若D中字段密度高→依赖风险低→折扣减少
+        field_density = 0.0
+        if C.archetypes and D:
+            field_density = sum(1 for X in D if X.name != C.name and X.archetypes & C.archetypes) / len(D)
+        risk_mitigation = min(0.30, field_density * 0.6)
+        dependency_discount += risk_mitigation
+        dependency_discount = min(1.0, dependency_discount)
+
+        return dependency_discount
+
+    # === 主动贡献型溢价 ===
+    elif causal_role == CausalRole.ACTIVE_SUPPORTER:
+        supporter_scope = estimate_supporter_scope(C, D)
+        if supporter_scope >= 6:
+            return 1.30
+        elif supporter_scope >= 3:
+            return 1.20
+        else:
+            return 1.10
+
+    # === 条件性终端折扣 ===
+    elif causal_role == CausalRole.CONDITIONAL_TERMINAL:
+        p_condition_met = estimate_condition_satisfaction(C, D)
+        return 0.5 + 0.5 * p_condition_met
+
+    # === 自足型 / 中性：无不对称修正 ===
+    return 1.0
 
 
 # ===== P52-ARCH-1: synergy_rebate填充 =====
