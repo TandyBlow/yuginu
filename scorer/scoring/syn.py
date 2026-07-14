@@ -237,12 +237,24 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
     
     # ============ R18: LinkClimber ============
     # §5.5 R18: LINK + link_rating ≤ 3 + (ON_LINK_SUMMON + REMOVAL/SEARCH)
+    # 两种并列条件：
+    #   a. 素材转化+去除：ON_LINK_SUMMON + REMOVAL ≥ 1 + specificity ≥ 0.4（素材要求不苛刻）
+    #   b. 素材转化+资源：ON_LINK_SUMMON + DRAW/SEARCH/RECOVER ≥ 1
+    _lc_removal_types = {"DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"}
     if card.monster_type and card.monster_type.name == "LINK" and card.link_rating and card.link_rating <= 3:
         for e in card.effects:
             if e.trigger_condition == TriggerCondition.ON_LINK_SUMMON:
-                has_lc_value = any(a.type in ("DESTROY", "BANISH", "BOUNCE") for a in e.atoms) or \
-                               any(a.type and (a.type.startswith("SEARCH") or a.type.startswith("DRAW") or a.type.startswith("RECOVER")) for a in e.atoms)
-                if has_lc_value:
+                # 条件a：去除 + 素材要求不苛刻（specificity ≥ 0.4）
+                has_removal_lc = any(a.type in _lc_removal_types for a in e.atoms)
+                spec_ok = False
+                try:
+                    spec_ok = card.material_specificity >= 0.4
+                except Exception:
+                    spec_ok = True  # 无法获取specificity时不阻断
+                cond_a = has_removal_lc and spec_ok
+                # 条件b：DRAW/SEARCH/RECOVER ≥ 1
+                cond_b = any(a.type and (a.type.startswith("SEARCH") or a.type.startswith("DRAW") or a.type.startswith("RECOVER")) for a in e.atoms)
+                if cond_a or cond_b:
                     roles.append("LinkClimber")
                     break
     
@@ -1163,7 +1175,7 @@ def _calc_role_score(card, deck):
         material_req = getattr(card, 'material_requirement', None)
         if material_req is not None:
             try:
-                spec = card.material_specificity()
+                spec = card.material_specificity
                 if spec >= 0.7:
                     lc_component *= 1.1
             except Exception:
