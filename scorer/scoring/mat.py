@@ -278,11 +278,15 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
                 )) / max(len(opp), 1)
                 score -= (1.0 - main_deck_ratio) * 0.5
             elif prot.source_filter == "OPPONENT_EXTRA_DECK_MONSTER":
-                # 精确覆盖对方额外卡组怪兽
-                pass  # 对手阻抗多来自额外卡组怪兽，按原值
+                # 精确覆盖对方额外卡组怪兽（spec: bypass_value=1.5）
+                opp_extra_ratio = sum(1 for c in opp if c.monster_type in (
+                    MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ,
+                    MonsterType.LINK
+                )) / max(len(opp), 1)
+                score -= (1.0 - opp_extra_ratio) * 1.5  # 非额外卡组怪兽比例越大→折扣越大
             # duration 影响：若保护已过期（THIS_TURN 且已经过了召唤回合），bypass 降低
             if prot.duration == "THIS_TURN":
-                score *= 0.9  # 仅在当回合有效
+                score *= 0.5  # spec: bypass_value *= 0.5（仅在融合召唤回合有效）
 
     # P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_any_self_lock = any(

@@ -69,6 +69,9 @@ def detect_legacy_cost_need(effect_text: str, cost_text: str, full_text: str = "
         return False  # cost_text已被正确解析，不需回退
     if not effect_text:
         return False
+    # P??-FIX: 代替效果保护——"可以作为代替"后的动作是代替效果内容，非cost
+    if '可以作为代替' in effect_text:
+        return False
     # P54-FIX-10: 修正保护——仅当完整文本含"才能发动"且effect_text中仍有cost动词
     # 的歧义场景才保护。若effect_text以cost动词开头（如"把自己场上...送去墓地"），
     # 说明PSCT分割失败——效果文本被错误包含在effect_text中，需要回退。
