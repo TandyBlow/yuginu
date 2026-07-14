@@ -95,6 +95,7 @@ def estimate_tributes_for_threshold(threshold: int, threshold_type: str = "ATK_D
     N_expected = ceil(threshold / avg_stat_in_pool)
     
     默认D中怪兽ATK+DEF期望≈3000（覆盖下级~2800~3200）
+    COUNT_MULTIPLY: 数量×系数≥X → N_expected = ceil(threshold / coefficient)
     """
     import math
     if threshold_type == "ATK_DEF_SUM":
@@ -105,6 +106,10 @@ def estimate_tributes_for_threshold(threshold: int, threshold_type: str = "ATK_D
         avg_stat = 1500
     elif threshold_type == "ATK_SUM":
         avg_stat = 1500
+    elif threshold_type == "COUNT_MULTIPLY":
+        # threshold作为系数（如500），默认3张可消耗卡
+        coefficient = max(threshold, 1)
+        return max(1, min(3, math.ceil(5000 / coefficient)))
     else:
         avg_stat = 3000
     return max(1, math.ceil(threshold / avg_stat))

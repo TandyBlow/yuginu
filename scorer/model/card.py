@@ -812,10 +812,11 @@ class CostEvent:
 @dataclass
 class ThresholdConvergeInfo:
     """P53-ARCH-6: 阈值收敛成本信息"""
-    threshold_type: str = ""     # ATK_DEF_SUM / LEVEL_SUM / DEF_SUM / ATK_SUM
+    threshold_type: str = ""     # ATK_DEF_SUM / LEVEL_SUM / DEF_SUM / ATK_SUM / COUNT_MULTIPLY
     threshold_value: int = 0
     stat_function: str = ""      # ATK+DEF的函数描述
-    stat_pool_info: str = ""     # 统计池描述
+    stat_pool_source: str = ""   # 消耗对象的来源（FIELD / HAND / GY / DECK / HAND_FIELD）
+    stat_pool_scope: str = ""    # 消耗对象的可选范围约束（如「自己场上的怪兽」→OWN_FIELD_MONSTER）
     N_expected: int = 1          # 期望解放数量
 
 
@@ -823,6 +824,7 @@ class ThresholdConvergeInfo:
 class CostAtom:
     """费用原子"""
     type: str
+    value: float = 0.0            # 原始扣分值（从cost类型权重表查得，保持向后兼容）
     quantity: int = 1
     scope: Optional[ScopeCondition] = None
     # P52-FIX-10/P52-ARCH-1: 成本二维修正模型字段
@@ -838,6 +840,8 @@ class CostAtom:
     gameplay_availability: float = 1.0       # 游戏中动态可得性
     # P53-ARCH-6: 阈值收敛
     threshold_converge: Optional[ThresholdConvergeInfo] = None
+    # P52-二维修正后的有效成本值（缓存，由scoring/efficiency层计算后回写）
+    cost_effective: Optional[float] = None
 
 
 @dataclass

@@ -8,6 +8,34 @@ import re
 from model.card import CostAtom, CostEvent, ScopeCondition, ThresholdConvergeInfo
 
 
+# P52-FIX-10: 默认成本可得性因子表
+# 无条件成本→总是可支付；有条件成本→'from_scope'表示取决于scope_constraints
+DEFAULT_AVAILABILITY_FACTORS: dict[str, float | str] = {
+    "COST_DISCARD": 1.0,                                # 手上有卡就可行
+    "COST_LP": 1.0,                                     # LP总是可支付（除非LP<成本）
+    "COST_SELF_LP_HALF": 1.0,                           # LP总是可支付
+    "COST_DETACH_XYZ_MATERIAL": 0.90,                   # 超量素材通常在出场时即存在
+    "COST_DETACH_XYZ_MATERIAL_MULTI": 0.85,             # 多素材移除
+    "COST_TRIBUTE": 'from_scope',                       # 取决于scope（场上需有符合条件的怪兽）
+    "COST_TRIBUTE_SELF": 1.0,                           # 自身总是在场上
+    "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": 'from_scope',  # P52-FIX-1
+    "COST_DESTROY_OWN": 'from_scope',
+    "COST_BANISH_SELF_FROM_FIELD": 1.0,                 # 自身总是在场上（出场后）
+    "COST_SEND_SELF_TO_GY": 1.0,                        # 自身总是在场上
+    "COST_SEND_SELF_TO_GY_FROM_HAND": 1.0,              # 手卡可付
+    "COST_BANISH_SELF": 1.0,
+    "COST_BANISH_SELF_FROM_GY": 0.65,                   # 需先送墓
+    "COST_BANISH": 0.65,                                # 墓地cost
+    "COST_BANISH_FROM_HAND": 0.80,
+    "COST_SEND_TO_GY": 'from_scope',
+    "COST_RETURN_TO_HAND": 0.75,
+    "COST_RETURN": 0.75,
+    "COST_REMOVE_COUNTERS": 0.70,
+    "COST_TRIBUTE_THRESHOLD": 'from_scope',
+    "COST_BANISH_FROM_DECK_NAMED": 0.50,                # 需在卡组中
+}
+
+
 # P52-ARCH-2: cost事件类型映射表
 def _build_cost_events(cost_type: str, text: str, quantity: int = 1,
                        scope_constraints: list[ScopeCondition] | None = None) -> list[CostEvent]:
@@ -221,7 +249,8 @@ def extract_costs(text: str) -> list[CostAtom]:
                 threshold_type=th_type,
                 threshold_value=threshold_val,
                 stat_function=th_type,
-                stat_pool_info="D中场上怪兽统计分布",
+                stat_pool_source="FIELD",
+                stat_pool_scope="OWN_FIELD_MONSTER",
                 N_expected=_estimate_tributes_for_threshold(threshold_val, th_type),
             )
             av = 0.75  # 解放目标需在场上
@@ -230,6 +259,30 @@ def extract_costs(text: str) -> list[CostAtom]:
                                  availability_factor=av, condition_rarity_penalty=rp,
                                  threshold_converge=tc_info))
             has_threshold_cost = True
+
+    # P53-ARCH-6: COUNT_MULTIPLY——数量×系数阈值检测
+    # 模式: "墓地的爬虫类族怪兽数量×500" → 数量×系数≥X
+    count_multiply_match = re.search(r'(\S+?)数量×?(\d+)', text)
+    if count_multiply_match:
+        count_desc = count_multiply_match.group(1)
+        coefficient = int(count_multiply_match.group(2))
+        # 期望 N_expected = ceil(阈值总量 / coefficient)
+        # 假设默认阈值总量为5000 LP的价值量
+        th_type = "COUNT_MULTIPLY"
+        tc_info = ThresholdConvergeInfo(
+            threshold_type=th_type,
+            threshold_value=coefficient,
+            stat_function="count_x_coefficient",
+            stat_pool_source="GY",
+            stat_pool_scope=count_desc.strip("「」'"),
+            N_expected=_estimate_tributes_for_threshold(coefficient, th_type),
+        )
+        costs.append(CostAtom(
+            type="COST_TRIBUTE_THRESHOLD", quantity=1,
+            availability_factor=0.70, condition_rarity_penalty=0.25,
+            threshold_converge=tc_info,
+        ))
+        has_threshold_cost = True
 
     # ===== 素材消耗cost（融合/同调/超量/链接素材） =====
     # 从效果文本中提取融合/同调/超量/链接召唤的素材消耗信息
@@ -366,23 +419,28 @@ def _estimate_tributes_for_threshold(threshold: int, threshold_type: str) -> int
     
     默认D中怪兽ATK+DEF期望≈3000（覆盖下级~2800~3200）
     等级期望≈4（下级为主）
+    COUNT_MULTIPLY: 数量×系数≥X → N_expected = ceil(threshold / coefficient)
     """
+    import math
     if threshold_type == "ATK_DEF_SUM":
         avg_stat = 3000  # 默认D中怪兽ATK+DEF中位估计
-        import math
         return max(1, math.ceil(threshold / avg_stat))
     elif threshold_type == "LEVEL_SUM":
         avg_level = 4  # 默认等级期望
-        import math
         return max(1, math.ceil(threshold / avg_level))
     elif threshold_type == "DEF_SUM":
         avg_def = 1500
-        import math
         return max(1, math.ceil(threshold / avg_def))
     elif threshold_type == "ATK_SUM":
         avg_atk = 1500
-        import math
         return max(1, math.ceil(threshold / avg_atk))
+    elif threshold_type == "COUNT_MULTIPLY":
+        # threshold存储为系数（如500），期望数为该系数在卡组中的可支付次数
+        # 默认假设D中有3张可消耗卡，每张提供1个单位
+        # 实际N_expected = min(D中可用卡数量, ceil(阈值总量 / coefficient))
+        # 保守默认：系数为threshold，期望=ceil(threshold/500)
+        coefficient = max(threshold, 1)
+        return max(1, min(3, math.ceil(5000 / coefficient)))
     return 1
 
 
