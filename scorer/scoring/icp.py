@@ -1253,10 +1253,9 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
     # condition_rarity_penalty反映"需前置条件"vs"手卡随时可付"的差异
     effective *= (1.0 + cost.condition_rarity_penalty)
     # synergy_rebate反映"cost可触发D中其他卡的TI价值"
-    effective *= (1.0 - min(cost.synergy_rebate, 0.40))
-    # P52-ARCH-4: cost_as_effect_flag——"成本即价值"标记
-    if cost.cost_as_effect_flag:
-        effective *= 0.3  # cost=主要战略产出→惩罚大幅降低
+    # P52-ARCH-4: cost_as_effect时cap=1.0（使synergy_rebate≥0.80~1.0完整生效）
+    rebate_cap = 1.0 if cost.cost_as_effect_flag else 0.40
+    effective *= (1.0 - min(cost.synergy_rebate, rebate_cap))
     # P56-FIX-1: deckbuilding_availability/gameplay_availability分层
     effective *= max(cost.deckbuilding_availability, 0.1) * max(cost.gameplay_availability, 0.05)
     # P53-ARCH-6: 阈值收敛cost
