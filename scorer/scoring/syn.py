@@ -650,13 +650,193 @@ def _calc_ns(card, deck):
     return ns
 
 
+# ===== 角色质量评估函数（§5.5 P20修复） =====
+# 当角色计数溢出时，仍保留最低质量保底，防止独特能力被完全忽略
+# 每个角色的"溢出"分支不再返回 0，而是返回 quality_bonus（最低 0.15 × base_bonus）
+
+def _count_cards_with_role(deck: list[Card], role: str, exclude_name: str = "") -> int:
+    """统计 D 中（不含排除卡）拥有指定角色的卡数"""
+    count = 0
+    for c in deck:
+        if c.name == exclude_name:
+            continue
+        c_roles = classify_roles_full(c, deck)
+        if role in c_roles:
+            count += 1
+    return count
+
+
+def _assess_searcher_quality(card: Card) -> float:
+    """评估检索件的质量（精确度+自指溢价+范围广度）"""
+    # §5.5 spec: SEARCH_ARCHETYPE=1.8, SEARCH_EXACT_NAME=1.5, SEARCH_BY_MONSTER_CARD_TYPE=1.55, SEARCH_ANY_MONSTER=1.5, SEARCH_RACE=1.3
+    SEARCH_PRECISION_MAP = {
+        "SEARCH_ARCHETYPE": 1.8,
+        "SEARCH_EXACT_NAME": 1.5,
+        "SEARCH_BY_MONSTER_CARD_TYPE": 1.55,
+        "SEARCH_ANY_MONSTER": 1.5,
+        "SEARCH_RACE": 1.3,
+        "SEARCH_ATTRIBUTE": 1.3,
+    }
+    quality = 0.0
+    atom_count = 0
+    for e in card.effects:
+        for a in e.atoms:
+            if a.type and a.type.startswith("SEARCH"):
+                atom_count += 1
+                precision_score = SEARCH_PRECISION_MAP.get(a.sub_type, 1.0)
+                self_search_bonus = 0.3 if (a.sub_type == "SEARCH_EXACT_NAME" and a.is_self_search) else 0.0
+                or_bonus = 0.2 if len(a.scopes_groups) > 1 else 0.0
+                quality += precision_score + self_search_bonus + or_bonus
+    return quality / max(1, atom_count)
+
+
+def _assess_endboard_quality(card: Card) -> float:
+    """评估终端的质量（阻抗覆盖面+原子价值总和）"""
+    # counter_coverage 见 §5.5 R4 覆盖面评估
+    coverage = 0.0
+    all_atom_types = {a.type for e in card.effects for a in e.atoms if a.type}
+    has_ss2 = any(e.spell_speed >= 2 for e in card.effects)
+    is_trap = card.card_type == CardType.TRAP
+    can_activate_opponent_turn = has_ss2 or is_trap
+    if can_activate_opponent_turn:
+        has_negate_activation = any(t in ("NEGATE_ACTIVATION", "NEGATE_ACTIVATION_AND_DESTROY", "NEGATE_EFFECT_AND_DESTROY") for t in all_atom_types)
+        has_negate_any = any(t and t.startswith("NEGATE") for t in all_atom_types)
+        has_removal_ss2 = any(
+            a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS")
+            for e in card.effects if e.spell_speed >= 2 or (is_trap and e.spell_speed >= 1)
+            for a in e.atoms if a.type
+        )
+        has_lock = any(t and t.startswith("LOCK") for t in all_atom_types)
+        if has_negate_any or has_removal_ss2:
+            coverage += 1.0
+        if has_negate_activation or has_negate_any:
+            coverage += 0.8
+        if has_negate_activation or has_negate_any:
+            coverage += 0.6
+        has_summon_response = any(t == "NEGATE_SUMMON" for t in all_atom_types) or (
+            has_removal_ss2 and any(
+                e.trigger_condition in (
+                    TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON,
+                    TriggerCondition.ON_SPECIAL_SUMMON, TriggerCondition.ON_SYNCHRO_SUMMON,
+                    TriggerCondition.ON_FUSION_SUMMON, TriggerCondition.ON_XYZ_SUMMON,
+                    TriggerCondition.ON_LINK_SUMMON, TriggerCondition.ON_PENDULUM_SUMMON,
+                    TriggerCondition.ON_FLIP_SUMMON, TriggerCondition.ON_ANY,
+                )
+                for e in card.effects
+            )
+        )
+        if has_summon_response:
+            coverage += 1.0
+        has_attack_response = any(
+            e.trigger_condition == TriggerCondition.ON_ATTACK_DECLARED
+            for e in card.effects
+        ) or any(t in ("NEGATE_ATTACK", "DESTROY_ATTACKING") for t in all_atom_types)
+        if has_attack_response:
+            coverage += 0.5
+        if has_lock:
+            coverage += 1.5
+        coverage = min(coverage, 5.4)
+    negation_value = sum(a.base_value for e in card.effects for a in e.atoms if a.type and a.type.startswith("NEGATE"))
+    removal_value = sum(a.base_value for e in card.effects for a in e.atoms if a.type and a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"))
+    lock_value = sum(a.base_value for e in card.effects for a in e.atoms if a.type and a.type.startswith("LOCK"))
+    return (coverage / 5.4) * 3.0 + (negation_value + removal_value + lock_value) * 0.5
+
+
+def _assess_breaker_quality(card: Card) -> float:
+    """评估解场件的质量（去除原子价值+非取对象+scope广度）"""
+    quality = 0.0
+    for e in card.effects:
+        for a in e.atoms:
+            if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
+                quality += a.base_value
+                if not a.is_targeting:
+                    quality += 1.0  # 非取对象加成
+                for sg in a.scopes_groups:
+                    for s in sg:
+                        if s.scope_type == "ANY" or s.value == "全部":
+                            quality += 0.5  # 全场去除加成
+                            break
+                    else:
+                        continue
+                    break
+    return quality
+
+
+def _assess_generic_role_quality(card: Card, role: str) -> float:
+    """评估卡在指定角色上的通用质量（P20修复）"""
+    if role == "Searcher":
+        return _assess_searcher_quality(card)
+    elif role == "EndBoard":
+        return _assess_endboard_quality(card)
+    elif role == "BoardBreaker":
+        return _assess_breaker_quality(card)
+    elif role == "Starter":
+        # Starter质量：自跳原子价值总和
+        return float(sum(a.base_value for e in card.effects for a in e.atoms if a.type and a.type.startswith("SS_SELF")))
+    elif role == "Extender":
+        # Extender质量：SS类原子价值总和
+        return float(sum(a.base_value for e in card.effects for a in e.atoms if a.type and a.type.startswith("SS_")))
+    elif role == "Handtrap":
+        # Handtrap质量：手坑阻抗原子价值
+        return float(sum(a.base_value for e in card.effects for a in e.atoms if a.type and (a.type.startswith("NEGATE") or a.type in ("DESTROY", "BANISH", "BOUNCE", "SPIN", "SEND_TO_GY"))))
+    elif role == "Recovery":
+        # Recovery质量：RECOVER/SS_FROM_GY原子价值
+        return float(sum(a.base_value for e in card.effects for a in e.atoms if a.type and (a.type.startswith("RECOVER") or a.type == "SS_FROM_GY")))
+    return 1.0
+
+
+def _has_self_constraint_trigger(card: Card, target_tc: TriggerCondition) -> bool:
+    """检查卡是否包含指定触发条件的自身约束版本（文本含"这张卡"）"""
+    for e in card.effects:
+        if e.trigger_condition == target_tc:
+            # 检查替代触发中的has_self_constraint
+            if e.alternative_trigger:
+                for opt in e.alternative_trigger.triggers:
+                    if opt.has_self_constraint:
+                        return True
+            # 检查效果/条件文本中是否含"这张卡"（自身约束的近似判定）
+            if "这张卡" in e.condition_text or "这张卡" in e.effect_text:
+                return True
+    return False
+
+
+# ===== §5.5 角色匹配得分（含P20修复：溢出分支加入质量保底） =====
+
 def _calc_role_score(card, deck):
     roles = classify_roles_full(card, deck)
-    role_scores = {
-        "Starter": 1.8, "Extender": 1.2, "Searcher": 1.5,
-        "EndBoard": 2.5, "Handtrap": 2.2, "Recovery": 1.0,
-        "BoardBreaker": 1.5, "Garnet": -0.8, "Buffer": 0.5,
-        "Utility": 1.0, "Beatstick": 2.0, "GrudgeFloater": 2.5,
+    
+    # R1~R8 核心角色列表（P20修复：溢出分支加入质量保底）
+    core_roles = ["Starter", "Extender", "Searcher", "EndBoard", "Handtrap", "Recovery", "BoardBreaker"]
+    base = 0.0
+    
+    # === R1~R8 角色匹配：count-based scoring with overflow quality floor ===
+    for role in core_roles:
+        if role in roles:
+            role_count_in_D = _count_cards_with_role(deck, role, exclude_name=card.name)
+            if role_count_in_D == 0:
+                base += 3.0   # 填补空白
+            elif role_count_in_D <= 2:
+                base += 1.5   # 增强薄弱环节
+            elif role_count_in_D <= 5:
+                base += 0.5   # 常规补充
+            else:
+                # P20修复：溢出时不再返回0，而是质量保底 + 质量加成
+                quality_scores_D = []
+                for X in deck:
+                    if X.name == card.name:
+                        continue
+                    X_roles = classify_roles_full(X, deck)
+                    if role in X_roles:
+                        quality_scores_D.append(_assess_generic_role_quality(X, role))
+                quality_scores_D.sort()
+                median_quality = quality_scores_D[len(quality_scores_D) // 2] if quality_scores_D else 0.0
+                C_quality = _assess_generic_role_quality(card, role)
+                quality_bonus = max(0.0, C_quality - median_quality) * 0.5
+                base += max(0.15, quality_bonus)  # 最少15%保底
+    
+    # === R9+ 角色：flat sum ===
+    other_role_scores = {
+        "Buffer": 0.5, "Utility": 1.0, "Beatstick": 2.0, "GrudgeFloater": 2.5,
         "Floater": 0.8,
         "ScaleProvider": 2.5, "TunerProvider": 2.0, "MillTrigger": 2.5,
         "BattlePositionChanger": 1.5, "FusionPayout": 2.0, "LinkClimber": 2.0,
@@ -666,7 +846,9 @@ def _calc_role_score(card, deck):
         "DrawEngine": 1.0, "Floodgate": 1.5, "RateLimiter": 0.8,
         "SpellTrapRemoval": 1.0,
     }
-    base = sum(role_scores.get(r, 0.0) for r in roles)
+    for role in roles:
+        if role not in core_roles:
+            base += other_role_scores.get(role, 0.0)
 
     # §5.5 R4软终端：PASSIVE保护效果覆盖其他怪兽时的附加role_score
     # spec: 每个保护性PASSIVE效果+0.5，上限+1.5
@@ -807,7 +989,7 @@ def _calc_role_score(card, deck):
             coverage_multiplier = 0.0
 
         # 覆盖面乘数只应用于 EndBoard 部分，不调整其他角色的 role_score
-        endboard_component = role_scores.get("EndBoard", 2.5)
+        endboard_component = other_role_scores.get("EndBoard", 2.5)
         non_endboard = base - endboard_component
         adjusted_endboard = endboard_component * (0.25 + 0.75 * coverage_multiplier)
         base = non_endboard + adjusted_endboard
@@ -827,12 +1009,12 @@ def _calc_role_score(card, deck):
             if a.type and (a.type.startswith("SEARCH") or a.type.startswith("RECOVER") or (a.type.startswith("SS_") and "SELF" not in a.type))
         )
         if has_auto_apply_grudge:
-            base -= role_scores.get("GrudgeFloater", 2.5) * 0.2  # ×0.8 = remove 20%
+            base -= other_role_scores.get("GrudgeFloater", 2.5) * 0.2  # ×0.8 = remove 20%
 
     # --- R13 ScaleProvider: 极端刻度 +3.0, D中≥3张同侧刻度 → ×0.5 ---
     if "ScaleProvider" in roles and card.pendulum_scale is not None:
         # 跟踪当前ScaleProvider的实际贡献值
-        cur_scale_val = role_scores.get("ScaleProvider", 2.5)
+        cur_scale_val = other_role_scores.get("ScaleProvider", 2.5)
         scale_adj = card.pendulum_scale
         if scale_adj <= 1 or scale_adj >= 8:
             base += 0.5
@@ -845,7 +1027,7 @@ def _calc_role_score(card, deck):
 
     # --- R14 TunerProvider: D中同调怪兽≥5 → +0.5, 调整怪兽≥5 → ×0.5 ---
     if "TunerProvider" in roles:
-        cur_tuner_val = role_scores.get("TunerProvider", 2.0)
+        cur_tuner_val = other_role_scores.get("TunerProvider", 2.0)
         synchro_count = sum(1 for c in deck if c.monster_type and c.monster_type.name == "SYNCHRO")
         tuner_count = sum(1 for c in deck if c.is_tuner and c.name != card.name)
         if synchro_count >= 5:
@@ -917,7 +1099,10 @@ def _calc_role_score(card, deck):
 
     # --- R17 FusionPayout: 按产出类型数分级 ---
     # spec：具体值由产出原子总数决定：2类→2.0, 3类→2.5, 4类以上→3.0（替换基础2.0）
+    fp_component = 0.0
     if "FusionPayout" in roles:
+        # 先移除R9+阶段已加的flat值（2.0），后续以精确计算替换
+        base -= other_role_scores.get("FusionPayout", 2.0)
         payout_type_count = 0
         for e in card.effects:
             if e.trigger_condition == TriggerCondition.ON_FUSION_SUMMON:
@@ -931,24 +1116,96 @@ def _calc_role_score(card, deck):
                     if at.startswith("RECOVER"): payout_types.add("recover")
                 payout_type_count = len(payout_types)
                 break
-        fp_graded = 2.0
+        fp_component = 2.0
         if payout_type_count == 2:
-            fp_graded = 2.0
+            fp_component = 2.0
         elif payout_type_count == 3:
-            fp_graded = 2.5
-            base += 0.5  # +0.5 vs base 2.0
+            fp_component = 2.5
         elif payout_type_count >= 4:
-            fp_graded = 3.0
-            base += 1.0  # +1.0 vs base 2.0
+            fp_component = 3.0
+
+        # --- FusionPayout自身约束折扣 ---
+        # spec: 若融合召唤的触发是"自身约束"（文本含"这张卡融合召唤成功时"）→ role_score ×0.85
+        # 仅作用于FusionPayout组件，不影响其他角色贡献
+        if _has_self_constraint_trigger(card, TriggerCondition.ON_FUSION_SUMMON):
+            fp_component *= 0.85
+        
+        base += fp_component
 
     # --- FusionPayout与Beatstick非叠加规则（取最高role_score，避免重复计分）---
     # spec §5.5 R17: 若同时满足FusionPayout和Beatstick → 取两者最高role_score（非叠加）
     if "FusionPayout" in roles and "Beatstick" in roles:
-        bs_score = role_scores.get("Beatstick", 2.0)
-        if bs_score > fp_graded:
-            base -= fp_graded  # keep Beatstick, remove FusionPayout
+        bs_score = other_role_scores.get("Beatstick", 2.0)
+        if bs_score > fp_component:
+            base -= fp_component  # keep Beatstick, remove FusionPayout
         else:
             base -= bs_score  # keep FusionPayout, remove Beatstick
+
+    # ===== R18: LinkClimber 链接攀爬中转件 =====
+    # spec §5.5 R18: 具体值由素材阀值决定：C.link_rating == 1 → +2.5, == 2 → +2.0, == 3 → +1.5
+    if "LinkClimber" in roles:
+        # 先移除R9+阶段已加的flat值（2.0），后续以精确计算替换
+        base -= other_role_scores.get("LinkClimber", 2.0)
+        lr = card.link_rating or 2
+        lc_component = 2.0
+        if lr == 1:
+            lc_component = 2.5
+        elif lr == 3:
+            lc_component = 1.5
+        
+        # --- LinkClimber自身约束折扣 ---
+        # spec: 若触发条件为"自身约束"（文本含"这张卡连接召唤成功时"）→ role_score ×0.85
+        if _has_self_constraint_trigger(card, TriggerCondition.ON_LINK_SUMMON):
+            lc_component *= 0.85
+        
+        # --- LinkClimber泛用素材溢价 ---
+        # spec: 若素材要求宽松（任意怪兽×N，specificity ≥ 0.7）→ role_score ×1.1
+        material_req = getattr(card, 'material_requirement', None)
+        if material_req is not None:
+            try:
+                spec = card.material_specificity()
+                if spec >= 0.7:
+                    lc_component *= 1.1
+            except Exception:
+                pass
+        
+        # --- LinkClimber vs BoardBreaker 非叠加规则 ---
+        # spec: 若同时满足LinkClimber和BoardBreaker → 取两者最高role_score
+        if "BoardBreaker" in roles:
+            bb_contribution = 0.0
+            if "BoardBreaker" in core_roles:
+                bb_count = _count_cards_with_role(deck, "BoardBreaker", exclude_name=card.name)
+                if bb_count == 0:
+                    bb_contribution = 3.0
+                elif bb_count <= 2:
+                    bb_contribution = 1.5
+                elif bb_count <= 5:
+                    bb_contribution = 0.5
+                else:
+                    bb_contribution = 0.15
+            else:
+                bb_contribution = other_role_scores.get("BoardBreaker", 1.5)
+            if bb_contribution > lc_component:
+                lc_component = 0.0  # keep BoardBreaker, remove LinkClimber
+            else:
+                base -= bb_contribution  # keep LinkClimber, remove BoardBreaker
+        
+        # ===== LinkClimber 策略权重修饰（spec §5.5 R18策略权重表）=====
+        # 仅作用于 LinkClimber 自身的贡献部分，不影响其他角色
+        strategy = classify_deck_strategy(deck)
+        strategy_multipliers = {
+            "COMBO": 1.5,
+            "CONTROL": 0.8,
+            "AGGRO": 1.0,
+            "BURN": 0.7,
+            "MILL_STRATEGY": 1.0,
+            "MIDRANGE": 1.2,
+        }
+        multiplier = strategy_multipliers.get(strategy, 1.0)
+        lc_component *= multiplier
+        
+        # Add the final LinkClimber component to base
+        base += lc_component
 
     return base
 
