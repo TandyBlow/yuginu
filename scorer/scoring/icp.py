@@ -578,9 +578,9 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
         TriggerCondition.ON_ACTIVATION_CONDITIONAL,
     })
     if effect.trigger_condition in _cond_timing_triggers:
-        # 估算cond_penalty（spec负值约定：penalty = -(trigger_condition扣分 + condition_text扣分)）
-        # trigger_condition基础扣分：CONDITIONAL_IGNITION_FROM_* / ON_ACTIVATION_CONDITIONAL = -1.5
-        cond_penalty_est = -1.5
+        # 估算cond_penalty（spec §4.3：COND扣分 = 条件文本扣分，不含trigger_condition基础扣分）
+        # trigger_condition基础扣分(-1.5)已在acc.py的COND扣分表中处理，此处只取条件文本扣分
+        cond_penalty_est = 0
         if effect.condition_text:
             ct = effect.condition_text
             # 自己场上没有怪兽存在的场合才能发动 → -1.0
@@ -592,9 +592,9 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
             # 自己场上有「字段」怪兽存在的场合才能发动 → -2.0 + D密度×2.0
             elif re.search(r'自己场上有「[^」]+」怪兽存在的场合才能发动', ct):
                 cond_penalty_est += -2.0
-            # 自己墓地有「字段」仪式魔法卡存在的场合 → -2.5（保守估计，无D信息时取中间值）
+            # 自己墓地有「字段」仪式魔法卡存在的场合 → -2.4（spec line 9703）
             elif re.search(r'自己墓地有「[^」]+」', ct):
-                cond_penalty_est += -2.5
+                cond_penalty_est += -2.4
             # 自己手卡是0张的场合才能发动 → -3.0
             elif re.search(r'自己手卡[是]?0张的场合才能发动', ct):
                 cond_penalty_est += -3.0
