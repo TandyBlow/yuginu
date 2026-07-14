@@ -1656,13 +1656,13 @@ def _calc_trait_synergy(card, deck, card_db=None):
         # 6. 等级变更协同（LEVEL_CHANGE_OTHER）
         if has_level_change_other:
             for X2 in deck:
-                if X2.name == card.name or X2.name == X.name:
+                if X2.name == card.name:
                     continue
                 if X2.is_tuner or (
                     X2.monster_type is not None
                     and X2.monster_type.name in {"SYNCHRO", "XYZ"}
                 ):
-                    overlap += 0.3  # 等级操作支援协同
+                    overlap += 0.3  # 等级操作支援协同（spec: X2 ≠ C 仅排除C，含当前X自身）
 
         total_overlap += overlap
 
