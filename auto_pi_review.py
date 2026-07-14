@@ -77,18 +77,26 @@ def git_has_changes() -> bool:
     return bool(result.stdout.strip())
 
 
-def commit_changes(x: int, iteration: int):
-    """Commit scorer/ changes only."""
-    # Stage only scorer directory
+def commit_changes(x: int, iteration: int) -> bool:
+    """Commit scorer/ changes. Returns True on success."""
+    # Remove stale lock file if present
+    lock_file = os.path.join(os.getcwd(), ".git", "index.lock")
+    if os.path.exists(lock_file):
+        log("  [COMMIT] Removing stale .git/index.lock")
+        try:
+            os.remove(lock_file)
+        except Exception as e:
+            log(f"  [COMMIT] Cannot remove lock: {e}")
+            return False
+
     add_result = subprocess.run(
         ["git", "add", "scorer/"], capture_output=True, text=True,
         encoding="utf-8", errors="replace", cwd=os.getcwd()
     )
     if add_result.returncode != 0:
         log(f"  [COMMIT] git add failed (rc={add_result.returncode}): {add_result.stderr.strip()[:200]}")
-        return
+        return False
 
-    # Check what's staged
     staged = subprocess.run(
         ["git", "diff", "--cached", "--name-only"], capture_output=True, text=True,
         encoding="utf-8", errors="replace", cwd=os.getcwd()
@@ -98,7 +106,7 @@ def commit_changes(x: int, iteration: int):
     
     if not staged_files:
         log("  [COMMIT] Nothing staged, skipping.")
-        return
+        return False
 
     msg = f"fix: spec alignment for lines {x}-{x + STEP} (iteration {iteration})"
     result = subprocess.run(
@@ -107,8 +115,10 @@ def commit_changes(x: int, iteration: int):
     )
     if result.returncode == 0:
         log(f"  [COMMIT] OK: {msg}")
+        return True
     else:
         log(f"  [COMMIT] Failed (rc={result.returncode}): {result.stdout.strip()[:300]} | {result.stderr.strip()[:300]}")
+        return False
 
 
 def read_framework_lines(x: int) -> tuple:
@@ -366,9 +376,14 @@ def main():
             log(f"  [FIX] Issues found! (code_changes={has_code_changes})")
             
             if has_code_changes:
-                commit_changes(x, state["total_iterations"])
-                state["total_fixes"] += 1
-                state["current_x"] = x  # re-check same chunk
+                ok = commit_changes(x, state["total_iterations"])
+                if ok:
+                    state["total_fixes"] += 1
+                    state["current_x"] = x  # re-check same chunk
+                else:
+                    log("  [WARN] Commit failed, advancing to avoid loop.")
+                    x += STEP
+                    state["current_x"] = x
             else:
                 log("  [WARN] No code changes detected, false positive. Advancing...")
                 x += STEP
