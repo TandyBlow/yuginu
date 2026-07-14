@@ -101,9 +101,15 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
     removal_count = sum(a.quantity for a in all_atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"))
     has_mass = any(a.type in ("DESTROY_MASS", "BOUNCE_MASS") for a in all_atoms)
     has_non_target = any(hasattr(e, 'targets_how') and e.targets_how.name == "NON_OBJECT" for e in card.effects)
+    # 检查 scope 中是否包含 ANY_CARD（场上任意1张，泛用单点去除）
+    has_any_card_scope = any(
+        any(s.scope_type in ("ANY_CARD", "ANY_MONSTER") for s in sg)
+        for e in card.effects for a in e.atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY")
+        for sg in (a.scopes_groups or [])
+    )
     if removal_count >= 2 or has_mass:
         roles.append("BoardBreaker")
-    elif has_removal and has_non_target:
+    elif has_removal and has_non_target and (has_mass or has_any_card_scope):
         roles.append("BoardBreaker")
     
     # ============ R8: Garnet ============
@@ -130,14 +136,24 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
                 roles.append("Beatstick")
     
     # ============ R12: GrudgeFloater ============
-    # §5.5 R12: trigger ∈ {ON_SENT_TO_GY, etc} AND has SEARCH/SS/RECOVER (非自身特召)
+    # §5.5 R12: trigger ∈ {ON_SENT_TO_GY, FLOAT_SENT_TO_GY, AUTO_APPLY_FLAG_THEN_TRIGGER}
+    #           AND has SEARCH/SS/RECOVER (非自身特召) AND not R5(Handtrap) or R4(EndBoard)
     for e in card.effects:
         tc = e.trigger_condition
-        if tc in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.ON_DESTROYED, TriggerCondition.ON_BATTLE_DESTROYED, TriggerCondition.ON_EFFECT_DESTROYED):
-            has_resource = any(a.type and (a.type.startswith("SEARCH") or a.type.startswith("SS_") or a.type.startswith("RECOVER")) for a in e.atoms)
+        if tc in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER):
+            # 非自身特召：排除 SS_SELF_* 类型原子
+            has_resource = any(
+                a.type and (
+                    a.type.startswith("SEARCH") or
+                    a.type.startswith("RECOVER") or
+                    (a.type.startswith("SS_") and "SELF" not in a.type)
+                )
+                for a in e.atoms
+            )
             if has_resource and "Handtrap" not in roles and "EndBoard" not in roles:
-                roles.append("Floater")
+                roles.append("GrudgeFloater")
                 break
+
     
     # ============ R13: ScaleProvider ============
     # §5.5 R13: PENDULUM AND (scale ≤ 2 OR scale ≥ 7)
@@ -146,19 +162,52 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
             roles.append("ScaleProvider")
     
     # ============ R14: TunerProvider ============
-    # §5.5 R14: is_tuner AND level can combo with D
-    if card.is_tuner:
-        roles.append("TunerProvider")
+    # §5.5 R14: is_tuner AND level can combo with D（能凑出至少1个合法同调等级）
+    if card.is_tuner and card.level is not None:
+        # 检查 D 中非调整怪兽的等级能否与 C.level 凑出合法同调等级
+        can_synchro = False
+        for other in deck:
+            if other.name == card.name:
+                continue
+            if other.card_type == CardType.MONSTER and not other.is_tuner and other.level is not None:
+                # 同调召唤要求：调整 + 非调整 × N，总星级 = 同调怪兽星级
+                # 只要调整 + 非调整的级数 ≤ 12（同调怪兽最大星级）即可认为可凑出
+                if card.level + other.level <= 12:
+                    can_synchro = True
+                    break
+        if can_synchro:
+            roles.append("TunerProvider")
     
     # ============ R15: MillTrigger ============
-    # §5.5 R15: MILL atom (source_locations含DECK) AND can trigger D中ON_SENT_TO_GY
+    # §5.5 R15: MILL atom (source_locations含DECK) AND can trigger D中ON_SENT_TO_GY/ON_DESTROYED
     has_mill = any(a.type and a.type.startswith("MILL") for a in all_atoms)
     if has_mill:
-        roles.append("MillTrigger")
+        # 检查该 MILL 可触发 D 中 ≥ 1 张卡的 ON_SENT_TO_GY 或 ON_DESTROYED 效果
+        can_trigger_D = False
+        for other in deck:
+            if other.name == card.name:
+                continue
+            for o_eff in other.effects:
+                if o_eff.trigger_condition in (
+                    TriggerCondition.ON_SENT_TO_GY,
+                    TriggerCondition.ON_DESTROYED,
+                    TriggerCondition.ON_DESTROYED_BY_OPPONENT,
+                    TriggerCondition.ON_SENT_TO_GY_BY_OPPONENT,
+                    TriggerCondition.ON_SENT_TO_GY_BY_OWN,
+                ):
+                    can_trigger_D = True
+                    break
+            if can_trigger_D:
+                break
+        if can_trigger_D:
+            roles.append("MillTrigger")
     
     # ============ R16: BattlePositionChanger ============
-    # §5.5 R16: BATTLE_POSITION_CHANGE atom
-    has_pos_change = any(a.type == "CHANGE_BATTLE_POSITION" or a.type == "BATTLE_POSITION_CHANGE" for a in all_atoms)
+    # §5.5 R16: BATTLE_POSITION_CHANGE atom（任何子类型）且价值 ≥ 0.8
+    has_pos_change = any(
+        a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE") and abs(a.base_value) >= 0.8
+        for a in all_atoms
+    )
     if has_pos_change:
         roles.append("BattlePositionChanger")
     
@@ -600,7 +649,8 @@ def _calc_role_score(card, deck):
         "Starter": 1.8, "Extender": 1.2, "Searcher": 1.5,
         "EndBoard": 2.5, "Handtrap": 2.2, "Recovery": 1.0,
         "BoardBreaker": 1.5, "Garnet": -0.8, "Buffer": 0.5,
-        "Utility": 0.3, "Beatstick": 2.0, "Floater": 0.8,
+        "Utility": 0.3, "Beatstick": 2.0, "GrudgeFloater": 2.5,
+        "Floater": 0.8,
         "ScaleProvider": 2.5, "TunerProvider": 2.0, "MillTrigger": 2.5,
         "BattlePositionChanger": 1.5, "FusionPayout": 2.0, "LinkClimber": 2.0,
         "TributeFodder": 1.2, "GenericMaterialFodder": 0.8,
@@ -614,17 +664,146 @@ def _calc_role_score(card, deck):
     # §5.5 R4软终端：PASSIVE保护效果覆盖其他怪兽时的附加role_score
     # spec: 每个保护性PASSIVE效果+0.5，上限+1.5
     # 仅在真正的EndBoard角色（NEGATE/REMOVAL/LOCK）不匹配时生效
+    # "其他怪兽"判定：scope != SELF_ONLY 或 scopes_groups 中包含 ARCHETYPE/RACE/MONSTER_CARD_TYPE
+    def _covers_other_monsters(atom: AtomEffect) -> bool:
+        """其他怪兽判定（spec §5.5 R4）"""
+        if atom.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
+            return True
+        # fallback: 直接检查 scope 条件
+        if atom.scopes_groups:
+            for sg in atom.scopes_groups:
+                for s in sg:
+                    st = s.scope_type if hasattr(s, 'scope_type') else ''
+                    if st in ("ARCHETYPE", "RACE", "MONSTER_CARD_TYPE", "MONSTER_CARD_TYPE_SINGLE",
+                              "ATTRIBUTE", "LEVEL_RANGE", "ATK_RANGE", "ANY_MONSTER", "ANY_CARD"):
+                        return True
+                    if st != "SELF_ONLY":
+                        return True
+        return False
+
     if "EndBoard" not in roles:
         soft_bonus = 0.0
         for e in card.effects:
             if e.trigger_condition == TriggerCondition.PASSIVE:
                 for a in e.atoms:
                     if a.type and ("IMMUNE" in a.type or "UNAFFECTED" in a.type or a.type == "DESTROY_SUBSTITUTE") \
-                            and a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
+                            and _covers_other_monsters(a):
                         soft_bonus += 0.5
                         break  # 每个效果只计一次
         soft_bonus = min(soft_bonus, 1.5)
         base += soft_bonus
+
+    # --- PASSIVE 型封锁（Floodgate）+ LOCK 原子：+0.5 / 每个 LOCK 原子 ---
+    # 当 Card 有 PASSIVE + LOCK 原子时（已在 classify_roles_full 中被标记为 EndBoard）
+    # role_score 贡献 +0.5 per LOCK 原子
+    for e in card.effects:
+        if e.trigger_condition == TriggerCondition.PASSIVE:
+            for a in e.atoms:
+                if a.type and a.type.startswith("LOCK"):
+                    base += 0.5
+
+    # --- 代破效果（DESTROY_SUBSTITUTE）：+0.5 / 每个 DESTROY_SUBSTITUTE 原子 ---
+    # spec: 每个 DESTROY_SUBSTITUTE 原子视为"软阻抗"，role_score 附加 +0.5
+    for e in card.effects:
+        for a in e.atoms:
+            if a.type == "DESTROY_SUBSTITUTE":
+                base += 0.5
+
+    # --- 事件触发型出场卡的 EndBoard 隐性贡献（P17修复）：+0.3 ---
+    # 若 C 的出场是事件触发型（ON_SYNCHRO_SUMMON / ON_FUSION_SUMMON /
+    # ON_XYZ_SUMMON / ON_LINK_SUMMON 等），其出场本身不产生阻抗但出场后的
+    # 存在可成为对手需要处理的"场面威胁" → role_score 附加 +0.3
+    # 在 D 中存在同调/融合/超量/链接等展开手段时生效
+    event_summon_tcs_map = {
+        TriggerCondition.ON_SYNCHRO_SUMMON: MonsterType.SYNCHRO,
+        TriggerCondition.ON_FUSION_SUMMON: MonsterType.FUSION,
+        TriggerCondition.ON_XYZ_SUMMON: MonsterType.XYZ,
+        TriggerCondition.ON_LINK_SUMMON: MonsterType.LINK,
+        TriggerCondition.ON_RITUAL_SUMMON: MonsterType.RITUAL,
+        TriggerCondition.ON_PENDULUM_SUMMON: None,  # special: check any ED monster
+    }
+    eff_tcs = {e.trigger_condition for e in card.effects}
+    matched_event_tc = next((tc for tc in event_summon_tcs_map if tc in eff_tcs), None)
+    if matched_event_tc is not None:
+        expected_mt = event_summon_tcs_map[matched_event_tc]
+        if expected_mt is None:
+            # 灵摆/仪式召唤：检查 D 中有任意额外卡组怪兽
+            d_has_summon_means = any(
+                c.monster_type in (MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK)
+                for c in deck
+            )
+        else:
+            d_has_summon_means = any(c.monster_type == expected_mt for c in deck)
+        if d_has_summon_means:
+            base += 0.3
+
+    # --- 覆盖面评估（Coverage Spectrum，P0修复）---
+    # EndBoard 角色的阻抗覆盖面决定其作为终端的实际价值。
+    # counter_coverage 统计 C 的阻抗能响应哪些对方操作类型
+    if "EndBoard" in roles:
+        has_ss2 = any(e.spell_speed >= 2 for e in card.effects)
+        is_trap = card.card_type == CardType.TRAP
+        can_activate_opponent_turn = has_ss2 or is_trap
+
+        counter_coverage = 0.0
+
+        if can_activate_opponent_turn:
+            all_atom_types = {a.type for e in card.effects for a in e.atoms if a.type}
+            has_negate_activation = any(t in ("NEGATE_ACTIVATION", "NEGATE_ACTIVATION_AND_DESTROY", "NEGATE_EFFECT_AND_DESTROY") for t in all_atom_types)
+            has_negate_any = any(t and t.startswith("NEGATE") for t in all_atom_types)
+            has_removal = any(
+                a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS")
+                for e in card.effects if e.spell_speed >= 2 or (is_trap and e.spell_speed >= 1)
+                for a in e.atoms if a.type
+            )
+            has_lock = any(t and t.startswith("LOCK") for t in all_atom_types)
+
+            # 能响应怪兽效果发动 → +1.0
+            if has_negate_any or has_removal:
+                counter_coverage += 1.0
+            # 能响应魔法卡发动 → +0.8
+            if has_negate_activation or has_negate_any:
+                counter_coverage += 0.8
+            # 能响应陷阱卡发动 → +0.6
+            if has_negate_activation or has_negate_any:
+                counter_coverage += 0.6
+            # 能响应怪兽召唤/特殊召唤 → +1.0
+            has_summon_response = any(t == "NEGATE_SUMMON" for t in all_atom_types) or (
+                has_removal and any(
+                    e.trigger_condition in (
+                        TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON,
+                        TriggerCondition.ON_SPECIAL_SUMMON, TriggerCondition.ON_SYNCHRO_SUMMON,
+                        TriggerCondition.ON_FUSION_SUMMON, TriggerCondition.ON_XYZ_SUMMON,
+                        TriggerCondition.ON_LINK_SUMMON, TriggerCondition.ON_PENDULUM_SUMMON,
+                        TriggerCondition.ON_FLIP_SUMMON, TriggerCondition.ON_ANY,
+                    )
+                    for e in card.effects
+                )
+            )
+            if has_summon_response:
+                counter_coverage += 1.0
+            # 能响应攻击宣言 → +0.5
+            has_attack_response = any(
+                e.trigger_condition == TriggerCondition.ON_ATTACK_DECLARED
+                for e in card.effects
+            ) or any(t in ("NEGATE_ATTACK", "DESTROY_ATTACKING") for t in all_atom_types)
+            if has_attack_response:
+                counter_coverage += 0.5
+            # 持续型封锁（LOCK 原子）→ +1.5
+            if has_lock:
+                counter_coverage += 1.5
+
+            counter_coverage = min(counter_coverage, 5.4)
+            coverage_multiplier = counter_coverage / 5.4
+
+        else:
+            coverage_multiplier = 0.0
+
+        # 覆盖面乘数只应用于 EndBoard 部分，不调整其他角色的 role_score
+        endboard_component = role_scores.get("EndBoard", 2.5)
+        non_endboard = base - endboard_component
+        adjusted_endboard = endboard_component * (0.25 + 0.75 * coverage_multiplier)
+        base = non_endboard + adjusted_endboard
 
     return base
 
