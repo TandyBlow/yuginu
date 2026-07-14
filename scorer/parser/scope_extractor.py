@@ -5,7 +5,7 @@ parser/scope_extractor.py — 作用域条件提取
 
 import re
 from typing import List
-from model.card import Card, CardType, ScopeCondition, ScopeGroup
+from model.card import Card, ScopeCondition, ScopeGroup
 
 
 # ===== Scope 提取正则库（简体中文 + 英文 + 日文）=====
@@ -57,10 +57,6 @@ CONTROL_PATTERNS = [
 COMPOSITE_SCOPE_PATTERN = r'([·\u30fb].+?)怪兽'
 
 # ScopeGroup 对应 spec §3.1 的 ScopeGroup 类，定义于 model/card.py
-
-# 空卡片常量，供 extract_scopes / extract_scopes_from_part 在无 Card 参数时使用
-_DUMMY_CARD = Card(id=0, name="", card_type=CardType.MONSTER, monster_type=None)
-
 
 def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     """从文本中提取作用域条件（§3.1）"""
@@ -331,7 +327,7 @@ def extract_scopes(effect_text: str, card: Card | None = None) -> list[ScopeGrou
     """
     # 先检查是否有 OR 语义
     if '或者' not in effect_text:
-        scopes = extract_scopes_from_part(effect_text, card)
+        scopes = extract_scopes_from_part(effect_text)
         return [ScopeGroup(scopes=scopes)] if scopes else [ScopeGroup(scopes=[])]
 
     # 检测「或者」是否位于「」字段引用内部（如「A或者B」是字段名的一部分，非OR语义）
@@ -339,20 +335,20 @@ def extract_scopes(effect_text: str, card: Card | None = None) -> list[ScopeGrou
     parts = re.split(r'(?<=[^」])或者(?=[^「])', effect_text)
     if len(parts) <= 1:
         # 「或者」可能在字段引用内部，按单一段落处理
-        scopes = extract_scopes_from_part(effect_text, card)
+        scopes = extract_scopes_from_part(effect_text)
         return [ScopeGroup(scopes=scopes)] if scopes else [ScopeGroup(scopes=[])]
 
     groups: list[ScopeGroup] = []
     for part in parts:
         part = part.strip()
         if part:
-            scopes = extract_scopes_from_part(part, card)
+            scopes = extract_scopes_from_part(part)
             if scopes:
                 groups.append(ScopeGroup(scopes=scopes))
     return groups if groups else [ScopeGroup(scopes=[])]
 
 
-def extract_scopes_from_part(text: str, card: Card | None = None) -> list[ScopeCondition]:
+def extract_scopes_from_part(text: str) -> list[ScopeCondition]:
     """
     extract_scopes_from_part — spec §3.1 OR分割子段处理
 
