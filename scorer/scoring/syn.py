@@ -66,15 +66,9 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
     is_endboard = False
     if (has_quick or has_quick_effect or is_trap) and (has_negate or has_removal or has_lock):
         is_endboard = True
-    # PASSIVE保护效果覆盖其他怪兽 → 软终端
+    # PASSIVE + LOCK = Floodgate → EndBoard（软终端判定移至_calc_role_score）
     for e in card.effects:
         if e.trigger_condition == TriggerCondition.PASSIVE:
-            for a in e.atoms:
-                if a.type == "DESTROY_SUBSTITUTE":
-                    is_endboard = True
-                if a.type and ("IMMUNE" in a.type or "UNAFFECTED" in a.type) and a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
-                    is_endboard = True
-            # PASSIVE + LOCK = Floodgate → EndBoard
             for a in e.atoms:
                 if a.type and a.type.startswith("LOCK"):
                     is_endboard = True
@@ -373,6 +367,112 @@ def _calc_to(card, deck):
                     score += min(beneficiaries * prot_value, 2.0)
                     field_count = sum(1 for other in deck if other.name != card.name and card.archetypes & other.archetypes and _card_in_atom_scope(other, atom))
                     score += min(field_count * 0.15, 0.6)
+
+    # === 双向检测：X 的装备操作能否触发 C 的 ON_EQUIPPED ===
+    # 反向TO：X的效果包含装备原子（EQUIP_FROM_FIELD_TO_SELF / EQUIP_TRANSFER），
+    # 且C有ON_EQUIPPED触发条件时，C可从X的装备操作中受益
+    for other in deck:
+        if other.name == card.name:
+            continue
+        for x_eff in other.effects:
+            for x_atom in x_eff.atoms:
+                if x_atom.type in ("EQUIP_FROM_FIELD_TO_SELF", "EQUIP_TRANSFER"):
+                    for c_eff in card.effects:
+                        tc_name = c_eff.trigger_condition.name if hasattr(c_eff.trigger_condition, 'name') else ""
+                        if tc_name == "ON_EQUIPPED":
+                            score += 0.5
+                            break
+
+    # === 自我检索闭环检测（P20修复） ===
+    # 若C有效果检索自身同名卡（SEARCH + is_self_search=True），
+    # 且D中C的数量≥2，则形成自维持闭环
+    for c_eff in card.effects:
+        for atom in c_eff.atoms:
+            if atom.type and atom.type.startswith("SEARCH") and atom.is_self_search:
+                copies_in_D = sum(1 for c2 in deck if c2.name == card.name)
+                if copies_in_D >= 2:
+                    loop_value = atom.base_value * (copies_in_D - 1) * 0.15
+                    score += min(loop_value, atom.base_value)
+
+    # === X清除对手场面为C创造安全出场环境 ===
+    removal_types = {"DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"}
+    for other in deck:
+        if other.name == card.name:
+            continue
+        for x_eff in other.effects:
+            has_removal = any(a.type in removal_types for a in x_eff.atoms)
+            if not has_removal:
+                continue
+            # X清除阻抗后，C的通召更安全
+            if card.requires_normal_summon:
+                score += 0.5
+                break
+        else:
+            continue
+        # 已处理过此X，跳出外层
+        continue
+    # 额外卡组怪兽 + ISD < 6 → 素材更安全出场加权
+    ed_types = {"FUSION", "SYNCHRO", "XYZ", "LINK"}
+    if card.monster_type and card.monster_type.name in ed_types:
+        from scoring.acc import _calculate_isd
+        card_isd = _calculate_isd(card, deck)
+        if card_isd < 6.0:
+            for other in deck:
+                if other.name == card.name:
+                    continue
+                for x_eff in other.effects:
+                    if any(a.type in removal_types for a in x_eff.atoms):
+                        score += 0.3
+                        break
+
+    # === 间接资源路径（二层递推） ===
+    # X回收魔陷 → 魔陷帮助其他怪兽 → 其他怪兽帮助C
+    for other in deck:
+        if other.name == card.name:
+            continue
+        for x_eff in other.effects:
+            for x_atom in x_eff.atoms:
+                if x_atom.type and x_atom.type.startswith("RECOVER"):
+                    # 检查scope是否匹配魔陷
+                    scope_matches_st = False
+                    scope_matches_tuner = False
+                    if x_atom.scopes_groups:
+                        for scopes in x_atom.scopes_groups:
+                            for scope in scopes:
+                                if scope.scope_type == "CARD_TYPE" and scope.value in ("SPELL", "TRAP", "魔法·陷阱卡"):
+                                    scope_matches_st = True
+                                if scope.scope_type == "ABILITY" and scope.value == "TUNER":
+                                    scope_matches_tuner = True
+                    # RECOVER 魔法·陷阱卡 → 第一层Y检查
+                    if scope_matches_st:
+                        for Y in deck:
+                            if Y.name in (card.name, other.name):
+                                continue
+                            if Y.effects:
+                                score += 0.3  # 第一层间接路径
+                                # 第二层Z
+                                for Z in deck:
+                                    if Z.name in (card.name, other.name, Y.name):
+                                        continue
+                                    if Z.effects:
+                                        score += 0.1  # 二层间接路径
+                                        break
+                    # RECOVER 调整怪兽 → 调谐价值
+                    if scope_matches_tuner:
+                        score += 0.3  # 第一层：回收调整帮助同调召唤
+                        # 第二层：统计D中可被此调整参与召唤的同调怪兽
+                        for synchro in deck:
+                            if synchro.name == card.name:
+                                continue
+                            if synchro.monster_type and synchro.monster_type.name == "SYNCHRO":
+                                synchro_icp = sum(
+                                    abs(a.base_value)
+                                    for syn_eff in synchro.effects
+                                    for a in syn_eff.atoms
+                                    if a.type and a.base_value != 0.0
+                                )
+                                score += min(synchro_icp, 5.0) * 0.05
+
     # P28: USE_RESTRICTION TO折扣——限制素材路径降级素材中转价值
     for eff in card.effects:
         if eff.trigger_condition == TriggerCondition.USE_RESTRICTION:
@@ -429,13 +529,68 @@ def _get_atom_scope_specificity(atom):
 
 
 def _calc_ns(card, deck):
+    """§5.4 负协同（Negative Synergy, NS）
+    精确对应spec公式：
+      - 通召权冲突：+1.0（两者争夺同一次通召权）
+      - 自肃冲突：+2.0（C的自肃封锁了X的核心效果）
+      - 资源冲突：+1.5（C和X竞争同一类资源）
+    """
     ns = 0.0
-    if card.card_type == CardType.MONSTER and card.level and card.level <= 4:
-        n_competing = sum(1 for other in deck
-            if other.name != card.name and other.card_type == CardType.MONSTER
-            and other.level and other.level <= 4
-            and not any(a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY") for eff in other.effects for a in eff.atoms))
-        ns += min(n_competing * 0.15, 1.5)
+    # 检查C是否需要通常召唤
+    c_needs_ns = getattr(card, 'requires_normal_summon', True)
+    # 收集C的自肃（LOCK原子）
+    c_locks = []
+    for eff in card.effects:
+        for atom in eff.atoms:
+            if atom.type and atom.type.startswith("LOCK"):
+                c_locks.append(atom.type)
+
+    for other in deck:
+        if other.name == card.name:
+            continue
+
+        # 通召权冲突
+        other_needs_ns = getattr(other, 'requires_normal_summon', True)
+        if c_needs_ns and other_needs_ns:
+            ns += 1.0  # 两者争夺同一次通召权
+
+        # 自肃冲突：C的LOCK封锁了X的核心效果
+        if c_locks:
+            for o_eff in other.effects:
+                for o_atom in o_eff.atoms:
+                    if o_atom.type and o_atom.type.startswith("SS_") and any(
+                        lock_type in ("LOCK_SS_FROM_DECK", "LOCK_SS_FROM_EXTRA", "LOCK_SS_FROM_GY", "LOCK_NO_SS_AT_ALL", "LOCK_SEARCH_DECK")
+                        for lock_type in c_locks
+                    ):
+                        ns += 2.0  # C的自肃封锁了X的核心效果
+                        break
+                else:
+                    continue
+                break
+
+        # 资源冲突：C和X竞争同一类资源
+        # （简化检测：双方都需要除外/送墓/丢弃同类资源）
+        c_resources = set()
+        for eff in card.effects:
+            for cost in eff.costs:
+                if "BANISH" in cost.type:
+                    c_resources.add("BANISH")
+                if "SEND_TO_GY" in cost.type or "DISCARD" in cost.type:
+                    c_resources.add("GY")
+                if "TRIBUTE" in cost.type:
+                    c_resources.add("TRIBUTE")
+        o_resources = set()
+        for eff in other.effects:
+            for cost in eff.costs:
+                if "BANISH" in cost.type:
+                    o_resources.add("BANISH")
+                if "SEND_TO_GY" in cost.type or "DISCARD" in cost.type:
+                    o_resources.add("GY")
+                if "TRIBUTE" in cost.type:
+                    o_resources.add("TRIBUTE")
+        if c_resources & o_resources:
+            ns += 1.5  # 资源竞争
+
     return ns
 
 
@@ -454,7 +609,24 @@ def _calc_role_score(card, deck):
         "DrawEngine": 1.0, "Floodgate": 1.5, "RateLimiter": 0.8,
         "SpellTrapRemoval": 1.0,
     }
-    return sum(role_scores.get(r, 0.0) for r in roles)
+    base = sum(role_scores.get(r, 0.0) for r in roles)
+
+    # §5.5 R4软终端：PASSIVE保护效果覆盖其他怪兽时的附加role_score
+    # spec: 每个保护性PASSIVE效果+0.5，上限+1.5
+    # 仅在真正的EndBoard角色（NEGATE/REMOVAL/LOCK）不匹配时生效
+    if "EndBoard" not in roles:
+        soft_bonus = 0.0
+        for e in card.effects:
+            if e.trigger_condition == TriggerCondition.PASSIVE:
+                for a in e.atoms:
+                    if a.type and ("IMMUNE" in a.type or "UNAFFECTED" in a.type or a.type == "DESTROY_SUBSTITUTE") \
+                            and a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
+                        soft_bonus += 0.5
+                        break  # 每个效果只计一次
+        soft_bonus = min(soft_bonus, 1.5)
+        base += soft_bonus
+
+    return base
 
 
 def _calc_trait_synergy(card, deck):
