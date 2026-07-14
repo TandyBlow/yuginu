@@ -346,41 +346,89 @@ def ritual_source_restriction_multiplier(card: Card) -> float:
     return 1.0
 
 
+def extract_token_level(card: Card) -> int:
+    """
+    P41-10: 从C的SS_TOKEN原子中提取衍生物等级。
+    若C有多个SS_TOKEN原子，返回第一个有明确等级的；
+    若均无明确等级，返回0。
+    """
+    for eff in card.effects:
+        for a in eff.atoms:
+            if a.type == "SS_TOKEN" and a.token_level > 0:
+                return a.token_level
+    return 0
+
+
+def extract_token_count(card: Card) -> float:
+    """
+    P41-10: 从C的SS_TOKEN原子中提取衍生物生成数量。
+    若C有多个SS_TOKEN原子，求和。
+    """
+    total = 0.0
+    for eff in card.effects:
+        for a in eff.atoms:
+            if a.type == "SS_TOKEN":
+                total += a.quantity
+    return total
+
+
 def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:
     """
     Token→仪式解放闭环建模 (P41-10):
-    如果D中有Token生成卡 + C需要解放 → 形成闭环
+    如果C有SS_TOKEN原子且生成的token有明确level，
+    则检查D中的仪式怪兽和上级召唤怪兽是否能被这些token满足解放/祭品需求。
+    形成"仪式出场→弹怪→结束阶段回手+生token→下回合用token再次仪式召唤"的封闭循环。
+    
+    返回值合并到ACC score，对应spec中的TO_score。
     """
     if card.card_type != CardType.MONSTER:
         return 0.0
-    
+
+    # 检查C是否有SS_TOKEN原子且token有明确等级
+    generates_tokens = False
+    token_level = 0
+    token_count = 0.0
+    for eff in card.effects:
+        for a in eff.atoms:
+            if a.type == "SS_TOKEN":
+                generates_tokens = True
+                if a.token_level > 0:
+                    token_level = a.token_level
+                token_count += a.quantity
+
+    if not generates_tokens or token_level == 0:
+        return 0.0
+
     bonus = 0.0
-    
-    # C是否需要解放（上级召唤、仪式等）
-    needs_tribute = (
-        (card.level and card.level >= 5) or
-        card.monster_type == MonsterType.RITUAL
-    )
-    
-    if needs_tribute:
-        token_count = sum(
-            1 for other in deck if other.name != card.name
-            for eff in other.effects
-            for a in eff.atoms
-            if a.type == "SS_TOKEN"
-        )
-        if token_count >= 2:
-            bonus += 0.8  # 稳定Token供给
-    
-    # C自身是否生成Token（闭环：C→Token→仪式解放→C）
-    generates_tokens = any(
-        a.type == "SS_TOKEN"
-        for eff in card.effects
-        for a in eff.atoms
-    )
-    if generates_tokens and card.monster_type == MonsterType.RITUAL:
-        bonus += 1.5  # 自产Token→自我解放→循环
-    
+
+    # 遍历D中的仪式怪兽
+    for ritual in deck:
+        if ritual.monster_type != MonsterType.RITUAL:
+            continue
+        # 检查是否需要仪式魔法（ritual_spell_required为非空字符串=有指定仪式魔法）
+        if not ritual.ritual_spell_required:
+            continue
+        required_level_sum = ritual.level or 0
+        if required_level_sum <= 0:
+            continue
+        if token_level * token_count >= required_level_sum:
+            closed_loop_bonus = min(1.5, (token_level * token_count) / required_level_sum * 0.8)
+            # 自我闭环额外溢价：C→token→C再次出场
+            if ritual.name == card.name:
+                closed_loop_bonus += 0.5
+            bonus += closed_loop_bonus * 0.8
+            break
+
+    # 遍历D中的上级召唤地狱怪兽（token作为祭品的通用价值）
+    # spec: for each tribute_monster in D where tribute_monster.level >= 5
+    for tribute_monster in deck:
+        tribute_level = tribute_monster.level or 0
+        if tribute_level < 5:
+            continue
+        if token_level * token_count >= tribute_level:
+            bonus += 0.3
+            break
+
     return bonus
 
 

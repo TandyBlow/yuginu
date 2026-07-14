@@ -589,8 +589,17 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
             # 仅在对方场上特召→负收益（为对方提供素材/祭品）
             token_value = -0.5 * 0.8  # = -0.4
             target_owner = TargetOwner.OPPONENT
+        # P41-10: 提取衍生物等级（星N/Level N/LvN/レベルN）
+        token_level = 0
+        level_m = re.search(r'[星L星](\d+)', text) or \
+                  re.search(r'Level[\s:]*?(\d+)', text, re.I) or \
+                  re.search(r'Lv\.?\s*(\d+)', text, re.I) or \
+                  re.search(r'レベル[\s:]*?(\d+)', text)
+        if level_m:
+            token_level = int(level_m.group(1))
         atoms.append(AtomEffect(type="SS_TOKEN", base_value=token_value, quantity=qty,
-                                scopes_groups=scopes, target_owner=target_owner))
+                                scopes_groups=scopes, target_owner=target_owner,
+                                token_level=token_level))
 
     # 守备表示特召
     if '守备表示特殊召唤' in text and atoms:

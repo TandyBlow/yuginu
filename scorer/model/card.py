@@ -822,6 +822,7 @@ class AtomEffect:
     # 原子粒度强制/可选标记
     is_mandatory: bool = True  # P20：原子粒度，默认继承Effect.is_mandatory
     is_token: bool = False     # 是否涉及衍生物
+    token_level: int = 0         # P41-10: 衍生物等级（0=未明确指定）
     restriction: str | None = None  # 额外限制描述
     source_locations_and: bool = False  # source_locations间是AND关系
     source_probabilities: dict[str, float] = field(default_factory=dict)  # P60: 非等权来源概率, key=来源名, value=P(source_i), 空=等权
