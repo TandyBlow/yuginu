@@ -76,6 +76,11 @@ QUALITY: dict[str, float] = {
     "ZONE_MAIN_MONSTER_ZONE": 0.95,
     "ZONE_EXTRA_MONSTER_ZONE": 0.50,
     "ZONE_PENDULUM_ZONE": 0.60,
+    # BATTLE_POSITION scope quality (spec §3.1)
+    "BATTLE_POSITION_FACEUP_DEFENSE": 0.75,
+    "BATTLE_POSITION_FACEDOWN_DEFENSE": 0.65,
+    "BATTLE_POSITION_ANY_DEFENSE": 0.70,
+    "BATTLE_POSITION_FACEUP_ATTACK": 1.0,
     # backward compatibility (direct scope_type keys)
     "LINKED_ZONE": 0.65,
     "LINK_ARROW_POINTS_TO": 0.65,

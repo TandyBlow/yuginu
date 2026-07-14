@@ -646,11 +646,11 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
             if atom.rider == Rider.RIDER_IGNORE_SUMMON_COND:
                 base = adjust_ignore_summon_cond_bonus(atom, base, deck)
 
-            # P41-8: battle_position ICP调整
+            # P41-8: battle_position ICP调整（spec §3.1: FACEUP_DEFENSE=0.75, FACEDOWN_DEFENSE=0.65）
             if atom.battle_position == BattlePosition.FACEUP_DEFENSE:
-                base *= 0.95
+                base *= 0.75
             elif atom.battle_position == BattlePosition.FACEDOWN_DEFENSE:
-                base *= 0.90
+                base *= 0.65
             # P19-FIX: RECOVER多张边际递减模型
             # RECOVER各目标位置使用marginal_factor替代线性累乘
             if atom.type and atom.type.startswith("RECOVER") and atom.quantity > 1:
