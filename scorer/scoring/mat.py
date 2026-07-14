@@ -279,14 +279,18 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
                 score -= (1.0 - main_deck_ratio) * 0.5
             elif prot.source_filter == "OPPONENT_EXTRA_DECK_MONSTER":
                 # 精确覆盖对方额外卡组怪兽（spec: bypass_value=1.5）
-                opp_extra_ratio = sum(1 for c in opp if c.monster_type in (
+                # 公式: DB += bypass_value × expected_hand_prob × count_in_O / 3
+                bypass_value = 1.5
+                # count_in_O: 对方额外卡组怪兽数量
+                count_in_O = sum(1 for c in opp if c.monster_type in (
                     MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ,
                     MonsterType.LINK
-                )) / max(len(opp), 1)
-                score -= (1.0 - opp_extra_ratio) * 1.5  # 非额外卡组怪兽比例越大→折扣越大
-            # duration 影响：若保护已过期（THIS_TURN 且已经过了召唤回合），bypass 降低
-            if prot.duration == "THIS_TURN":
-                score *= 0.5  # spec: bypass_value *= 0.5（仅在融合召唤回合有效）
+                ))
+                # duration 影响：若保护已过期，bypass 降低
+                if prot.duration == "THIS_TURN":
+                    bypass_value *= 0.5  # 仅在融合召唤回合有效
+                prob = expected_hand_prob(count_in_O, 40, 5)
+                score += bypass_value * prob * count_in_O / 3.0
 
     # P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_any_self_lock = any(
@@ -364,30 +368,68 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
 # ===== OBB: Opponent Board Breaking (§6.2) =====
 
 def _calc_obb(card: Card, opp: list[Card]) -> float:
-    """C能否解对手场面"""
-    profile = _profile_opponent(opp)
-    score = 5.0
+    """C能否解对手场面（§6.2）
 
-    # 1. 去除能力统计
-    removal_power = 0.0
+    按spec伪代码实现核心度→去除路径→战斗去除路径的完整算法。
+    """
+    # ===== 1. 计算对手卡组中各卡的核心度（core_score） =====
+    # spec: 先判定对手卡组 O 中各卡的"核心度"
+    # for each O_j in O: score = f(O_k检索/素材需求/墓地苏生/文本提及)
+    core_scores: dict[str, float] = {}
+    for o_j in opp:
+        cs = 0.0
+        for o_k in opp:
+            if o_k.name == o_j.name:
+                continue
+            for e in o_k.effects:
+                full_text = e.condition_text + e.effect_text
+                for a in e.atoms:
+                    at = a.type or ""
+                    # 精确检索卡名
+                    if at == "SEARCH_EXACT_NAME" and a.scopes_groups:
+                        for sg in (a.scopes_groups or []):
+                            sv = sg.value if hasattr(sg, 'value') else str(sg)
+                            if sv == o_j.name:
+                                cs += 3.0
+                    # 检索字段
+                    if at in ("SEARCH_ARCHETYPE", "SEARCH_ANY_CARD") and o_j.archetypes:
+                        for arch in o_j.archetypes:
+                            if arch in full_text:
+                                cs += 2.0
+                                break
+                    # 需要作为素材/条件
+                    if at.startswith("SS_") and a.scopes_groups:
+                        for sg in (a.scopes_groups or []):
+                            if o_j.name in str(sg):
+                                cs += 2.0
+                    # 从墓地特殊召唤
+                    if at in ("SS_FROM_GY", "SS_SELF_FROM_GY") and a.scopes_groups:
+                        for sg in (a.scopes_groups or []):
+                            if o_j.name in str(sg):
+                                cs += 1.0
+                # 效果文本中出现卡名
+                if o_j.name in full_text:
+                    cs += 1.0
+        core_scores[o_j.name] = cs
+
+    # ===== 2. 收集C的所有去除/无效原子（含scope信息）=====
+    c_removal_atoms: list[tuple[str, object, object]] = []  # (type, atom, effect)
+    c_negate_atoms: list[tuple[str, object, object]] = []
+    c_has_non_target = False
     for e in card.effects:
         for a in e.atoms:
             at = a.type or ""
-            removal_values = {
-                "DESTROY": 2.0, "BANISH": 2.5, "BANISH_FACEDOWN": 3.2,
-                "SPIN": 1.8, "SPIN_TO_BOTTOM": 1.9, "BOUNCE": 1.5,
-                "TRIBUTE": 2.5, "SEND_TO_GY": 2.0, "TAKE_CONTROL_FROM_OPPONENT": 2.5,
-            }
-            if at in removal_values:
-                qty = a.quantity if a.quantity < 99 else 3  # '全部'按3张估算
-                removal_power += removal_values[at] * qty
+            if at in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "SPIN_TO_BOTTOM",
+                      "BOUNCE", "BOUNCE_MASS", "TRIBUTE", "SEND_TO_GY",
+                      "DESTROY_MASS", "DESTROY_MULTI",
+                      "TAKE_CONTROL_FROM_OPPONENT"):
+                c_removal_atoms.append((at, a, e))
+            if at.startswith("NEGATE"):
+                c_negate_atoms.append((at, a, e))
+        if hasattr(e, 'targets_how') and hasattr(e.targets_how, 'name') and e.targets_how.name == "NON_OBJECT":
+            c_has_non_target = True
 
-    # 2. 非取对象溢价 — 对方自选时从×1.3降为×1.05
-    has_non_target = any(
-        hasattr(e, 'targets_how') and e.targets_how.name == "NON_OBJECT"
-        for e in card.effects
-    )
-    # P44-GAP-3A: 检测对方自选去除效果
+    # P44-GAP-3A: 对方自选去除检测
     _mat_self_select_patterns = [
         r'对方(?:必须)?从(?:自身|自己)的',
         r'对方(?:必须)?选',
@@ -399,26 +441,124 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         bool(re.search(pattern, _all_text))
         for pattern in _mat_self_select_patterns
     )
-    if has_non_target:
-        removal_power *= 1.05 if _mat_opponent_self_select else 1.3
 
-    # 3. 去除效率评分
-    if removal_power > 8: score += 3.5
-    elif removal_power > 5: score += 2.5
-    elif removal_power > 2: score += 1.5
-    elif removal_power > 0: score += 0.5
+    # ===== 3. 遍历高核心对手卡，评估去除可行性 =====
+    obb_score = 0.0
+    for o_j in opp:
+        if core_scores.get(o_j.name, 0) < 5.0:
+            continue
 
-    # 4. 针对高ATK终端
-    opp_max_atk = profile["max_atk"]
-    atk_mult = 1.0
-    # P50-FIX-6: ATK lone_attacker_discount——C限制其他怪兽攻击时，ATK价值折扣
-    # spec: NEGATIVE_AURA + CANNOT_ATTACK → C的ATK从"额外打点"变为"唯一打点"
-    # 在场时牺牲了其他怪兽的战斗输出，ATK的OBB贡献打折
+        # 检查C是否能去除/无效 O_j
+        bypass = 1.0
+
+        # 检查O_j的免疫类型
+        o_j_has_destroy_immune = any(
+            a.type == "EFFECT_DESTROY_IMMUNE" for e in o_j.effects for a in e.atoms
+        )
+        o_j_has_target_immune = any(
+            a.type in ("TARGET_IMMUNE", "TARGET_IMMUNE_CANNOT_BE_TARGETED")
+            for e in o_j.effects for a in e.atoms
+        )
+        o_j_has_all_immune = any(
+            a.type == "UNAFFECTED_BY_EFFECTS" for e in o_j.effects for a in e.atoms
+        )
+        o_j_has_battle_immune = any(
+            a.type == "BATTLE_DESTROY_IMMUNE" for e in o_j.effects for a in e.atoms
+        )
+
+        # 根据免疫类型调整bypass
+        c_uses_destroy = any(at == "DESTROY" for at, _, _ in c_removal_atoms)
+        c_uses_target = not c_has_non_target and any(
+            hasattr(e, 'targets_how') and hasattr(e.targets_how, 'name') and e.targets_how.name == "OBJECT"
+            for _, _, e in c_removal_atoms
+        )
+        c_uses_non_target_non_destroy = c_has_non_target and any(
+            at not in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI")
+            for at, _, _ in c_removal_atoms
+        )
+
+        if o_j_has_all_immune:
+            uses_tribute = any(at == "TRIBUTE" for at, _, _ in c_removal_atoms)
+            if not uses_tribute and card.card_type != CardType.MONSTER:
+                bypass = 0.0
+        elif o_j_has_destroy_immune and c_uses_destroy:
+            bypass = 0.0
+        elif o_j_has_target_immune and c_uses_target:
+            bypass = 0.0
+        elif c_uses_non_target_non_destroy:
+            bypass = 1.5
+
+        # ===== 去除路径可行性检查 =====
+        removal_feasible = False
+        for at, a, e in c_removal_atoms + c_negate_atoms:
+            # 1. 检查scope卡片类型匹配
+            scope_limits_monster = False
+            scope_limits_spell = False
+            scope_limits_trap = False
+            if a.scopes_groups:
+                for sg in (a.scopes_groups or []):
+                    sg_str = str(sg)
+                    if '怪兽' in sg_str:
+                        scope_limits_monster = True
+                    if '魔法' in sg_str and '魔法陷阱' not in sg_str:
+                        scope_limits_spell = True
+                    if '陷阱' in sg_str and '魔法陷阱' not in sg_str:
+                        scope_limits_trap = True
+                if scope_limits_monster and o_j.card_type != CardType.MONSTER:
+                    continue
+                if scope_limits_spell and o_j.card_type != CardType.SPELL:
+                    continue
+                if scope_limits_trap and o_j.card_type != CardType.TRAP:
+                    continue
+
+            # 2. 检查触发时机（ON_OTHER_CARD_ACTIVATE不能去除未发动的怪兽）
+            if e.trigger_condition is not None:
+                tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
+                if tc_name == "ON_OTHER_CARD_ACTIVATE" and o_j.card_type == CardType.MONSTER:
+                    continue
+
+            # 3. 检查O_j的保护
+            o_j_protected = False
+            for pe in o_j.effects:
+                for pa in pe.atoms:
+                    pat = pa.type or ""
+                    if pat == "UNAFFECTED_BY_EFFECTS":
+                        o_j_protected = True
+                        break
+                    if pat == "EFFECT_DESTROY_IMMUNE" and at in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI"):
+                        o_j_protected = True
+                        break
+                    if pat in ("TARGET_IMMUNE", "TARGET_IMMUNE_CANNOT_BE_TARGETED") and at.startswith("NEGATE"):
+                        o_j_protected = True
+                        break
+                if o_j_protected:
+                    break
+            if o_j_protected:
+                continue
+
+            removal_feasible = True
+            break
+
+        if removal_feasible:
+            obb_score += core_scores.get(o_j.name, 0) * bypass
+
+        # ===== P37新增·战斗去除路径 =====
+        if not removal_feasible and card.card_type == CardType.MONSTER and o_j.card_type == CardType.MONSTER:
+            if card.atk is not None and card.atk != -1 and o_j.atk is not None and o_j.atk != -1:
+                if card.atk >= o_j.atk and not o_j_has_battle_immune:
+                    obb_score += core_scores.get(o_j.name, 0) * 0.8  # 战斗去除折价
+
+    # ===== 4. 合并到基础分 =====
+    profile = _profile_opponent(opp)
+    score = 5.0
+    score += min(obb_score, 5.0)
+
+    # ATK lone_attacker_discount / 超高ATK
     has_attack_restriction_aura = any(
         a.type == 'NEGATIVE_AURA' and a.aura_type == 'CANNOT_ATTACK'
-        for e in card.effects
-        for a in e.atoms
+        for e in card.effects for a in e.atoms
     )
+    atk_mult = 1.0
     if has_attack_restriction_aura:
         lone_attacker_discount = 0.75
         if card.atk and card.atk >= 3000:
@@ -426,34 +566,31 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         elif card.atk and card.atk >= 2500:
             lone_attacker_discount = 0.80
         atk_mult = lone_attacker_discount
+    opp_max_atk = profile["max_atk"]
     if card.atk and card.atk >= opp_max_atk:
         score += 1.0 * atk_mult
-        # P53-ARCH-8: 超高ATK战斗压制路径
         if card.atk >= 8000:
-            score += 2.0  # "一击致命"溢价
+            score += 2.0
         elif card.atk >= 5000:
-            score += 1.5  # "几乎无人能挡"溢价
+            score += 1.5
     elif card.atk and card.atk >= 2500:
         score += 0.5
 
-    # 5. 贯穿能力
     has_piercing = any(a.type == "PIERCING_DAMAGE" for e in card.effects for a in e.atoms)
-    if has_piercing: score += 0.5
-
-    # 6. 对手有封锁→解场难度增加
-    if profile["floodgates"] >= 2: score -= 0.5
-    if profile["floodgates"] >= 4: score -= 1.0
-
-    # 7. 直接攻击能力
+    if has_piercing:
+        score += 0.5
+    if profile["floodgates"] >= 2:
+        score -= 0.5
+    if profile["floodgates"] >= 4:
+        score -= 1.0
     has_direct = any(a.type == "DIRECT_ATTACK" for e in card.effects for a in e.atoms)
-    if has_direct: score += 0.3
-
-    # 8. 多次攻击
+    if has_direct:
+        score += 0.3
     has_multi = any(a.type == "MULTI_ATTACK" for e in card.effects for a in e.atoms)
-    if has_multi: score += 0.5
+    if has_multi:
+        score += 0.5
 
-    # P45-GAP-TOON: Toon直接攻击溢价（GAP-15修复）
-    # spec: toon_direct_attack_bonus = 当对方无卡通怪兽时+0.5
+    # Toon直接攻击溢价
     score += toon_obb_bonus(card, opp)
 
     return clamp(score, 0, 10)

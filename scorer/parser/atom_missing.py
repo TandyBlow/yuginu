@@ -64,7 +64,8 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     
     # ===== P51-ARCH-2: SELF_BEHAVIOR_RESTRICTION =====
     # 「自己场上没有其他的「XX」卡存在的场合，这张卡不能攻击」
-    m_sbr = re.search(r'(?:自己|己方)场上没有其他的?.{0,10}存在的场合[,，]这张卡不能(攻击|发动|作为)', text)
+    # 注意：照应词解析器可能已移去 "这张卡" （P54-ARCH-3），因此用 (?:这张卡)? 使其可选
+    m_sbr = re.search(r'(?:自己|己方)场上没有其他的?.{0,10}存在的场合[,，](?:这张卡)?不能(攻击|发动|作为)', text)
     if m_sbr:
         behavior = m_sbr.group(1)
         sub_map = {'攻击': 'SELF_CANNOT_ATTACK', '发动': 'SELF_CANNOT_ACTIVATE', '作为': 'SELF_CANNOT_BE_USED_AS_MATERIAL'}
@@ -74,7 +75,8 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     
     # ===== P51-ARCH-1: NORMAL_SUMMON_COST_REDUCTION =====
     # 「自己场上有「XX」卡2张以上存在的场合，这张卡可以不用解放作召唤」
-    if re.search(r'(?:存在的场合|时)[,，]这张卡可以不用解放作召唤', text):
+    # 注意：照应词解析器可能已移去 "这张卡" （P54-ARCH-3），因此用 (?:这张卡)? 使其可选
+    if re.search(r'(?:存在的场合|时)[,，](?:这张卡)?可以不用解放作召唤', text):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
