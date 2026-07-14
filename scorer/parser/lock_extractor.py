@@ -12,8 +12,8 @@ from model.card import Lock
 
 def _parse_duration(text: str) -> str:
     """§4.3: 从自肃文本提取持续时间（duration）
-    
-    返回 TURN_END / THIS_TURN / WHILE_ON_FIELD / DUEL / POST_ACTIVATION
+
+    返回 TURN_END / THIS_TURN / WHILE_ON_FIELD / DUEL
     """
     if re.search(r'直到回合结束时|直到结束阶段', text):
         return "TURN_END"
@@ -28,14 +28,23 @@ def _parse_duration(text: str) -> str:
 
 def _parse_timing(text: str) -> str:
     """§4.3: 从自肃文本提取时间窗口（timing）
-    
+
     返回 POST_ACTIVATION / TURN_LOCK / IMMEDIATE
+
+    提取规则（§4.3 / P18修复）：
+    - "这个效果的发动后" → POST_ACTIVATION（发动后开始生效，可在发动前先做其他操作）
+    - "发动的回合" / "这个回合" → TURN_LOCK（全局回合锁定，无顺序灵活性）
+    - "直到回合结束时" / "直到结束阶段"（且无"发动后"）→ TURN_LOCK（回合约束）
+    - 其余 → IMMEDIATE（立即生效）
     """
     if re.search(r'这个效果的发动后', text):
         return "POST_ACTIVATION"
     if re.search(r'发动的回合', text):
         return "TURN_LOCK"
     if re.search(r'这个回合', text):
+        return "TURN_LOCK"
+    # P18: "仅含'直到回合结束时'且无'发动后'→ timing=TURN_LOCK"
+    if re.search(r'直到回合结束时|直到结束阶段', text):
         return "TURN_LOCK"
     return "IMMEDIATE"  # 默认
 
