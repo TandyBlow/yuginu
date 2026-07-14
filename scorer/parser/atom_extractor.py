@@ -71,8 +71,8 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             until_m = re.search(r'直到手卡变成(\d+)张', text)
             if until_m:
                 target = int(until_m.group(1))
-                assume_hand = 4
-                qty = max(target - assume_hand, 1)
+                assume_hand_size = 4
+                qty = max(target - assume_hand_size, 1)
             atoms.append(AtomEffect(type=draw_type, base_value=base_val * qty,
                                     quantity=qty, scopes_groups=scopes))
 
@@ -126,7 +126,16 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         if max_m:
             atom.quantity_lower_bound = cautious_estimate
             atom.quantity_upper_bound = ceil_estimate
-            atom.quantity_estimate = 0.7 * cautious_estimate + 0.3 * ceil_estimate
+            # P41-7: 天花板评分的边际递减（N越大同时弹回全部的概率越低）
+            if max_q >= 6:
+                _ceil_weight = 0.15
+            elif max_q >= 5:
+                _ceil_weight = 0.20
+            elif max_q >= 4:
+                _ceil_weight = 0.25
+            else:
+                _ceil_weight = 0.30
+            atom.quantity_estimate = (1 - _ceil_weight) * cautious_estimate + _ceil_weight * ceil_estimate
         # P20修复·自我检索/自指循环检测
         if _orig_st == "SEARCH_EXACT_NAME":
             name_m = re.search(r'\u300c([^\u300d]+)\u300d', text)
