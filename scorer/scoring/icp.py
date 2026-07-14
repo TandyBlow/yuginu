@@ -11,6 +11,7 @@ from model.card import (
     ThresholdConvergeInfo,
     ScopeCondition, MetaEffectType, Rider, BattlePosition, ThresholdSource, TargetOwner,
     TargetType, RoleType,
+    NamedCardDependencyProfile,
 )
 from probability_tables import (
     TIMING_WORD, SPELL_SPEED, SOURCE_LOCATION, QUALITY, TIMING_WINDOW,
@@ -1892,41 +1893,70 @@ def _check_post_destruct_synergy(card: Card, atom: AtomEffect) -> bool:
 
 # ===== P56-ARCH-3: 指名卡依赖度评估 =====
 
-def named_card_dependency_score(card: Card, deck: list[Card]) -> float:
+def named_card_dependency_score(card: Card, deck: list[Card]) -> list[NamedCardDependencyProfile]:
     """评估C对EXACT_NAME指定卡的依赖程度及条件ICP衰减
-    返回：条件折扣因子（1.0=完全无依赖，<1.0=有条件衰减）
+    扫描C的全部效果文本，提取所有EXACT_NAME scope（含cost scope和effect scope）。
+    对每个指名卡名，计算依赖度和条件价值。
+    返回：NamedCardDependencyProfile列表
     """
-    named_refs = set()
+    # 收集所有指名卡引用及频次
+    named_refs = {}
+    total_scope_count = 0
     for effect in card.effects:
         for atom in effect.atoms:
             for scopes in atom.scopes_groups:
                 for scope in scopes:
                     if scope.scope_type == "EXACT_NAME":
-                        named_refs.add(scope.value)
+                        named_refs[scope.value] = named_refs.get(scope.value, 0) + 1
+                        total_scope_count += 1
         for cost in effect.costs:
             if cost.scope and cost.scope.scope_type == "EXACT_NAME":
-                named_refs.add(cost.scope.value)
+                named_refs[cost.scope.value] = named_refs.get(cost.scope.value, 0) + 1
+                total_scope_count += 1
             for sc in cost.scope_constraints:
                 if sc.scope_type == "EXACT_NAME":
-                    named_refs.add(sc.value)
+                    named_refs[sc.value] = named_refs.get(sc.value, 0) + 1
+                    total_scope_count += 1
 
     if not named_refs:
-        return 1.0  # 无指名依赖→满分
+        return []  # 无指名依赖→空列表
 
-    # 计算每个指名卡在D中的存在概率
     from probability_tables import NAMED_CARD_LOCATION_PROB
-    total_dependency = 0.0
-    for ref_name in named_refs:
-        count_in_D = sum(1 for c in deck if c.name == ref_name)
-        P_in_D = min(count_in_D / 3.0, 1.0)
-        P_in_location = NAMED_CARD_LOCATION_PROB.get("DECK", 0.60)
-        dependency = P_in_D * P_in_location
-        total_dependency += dependency
+    profiles = []
 
-    avg_dependency = total_dependency / max(len(named_refs), 1)
-    # 衰减：依赖度越低→ICP折扣越大
-    # full at P=1.0, min at P=0 (仅BATTLE_STAT_VALUE贡献≈28%)
-    return 0.28 + avg_dependency * 0.72
+    total_base_icp = max(sum(getattr(a, 'base_value', 1.0) for e in card.effects for a in e.atoms), 1.0)
+
+    for ref_name, ref_count in named_refs.items():
+        if ref_name == card.name:
+            continue  # 跳过自身引用
+
+        # 依赖严重度 = 引用此卡名的scope数量 / 总scope数
+        severity = min(1.0, ref_count / max(total_scope_count, 1))
+
+        # D中的可得性
+        count_in_D = sum(1 for c in deck if c.name == ref_name)
+        p_in_D = min(1.0, count_in_D / 3.0)
+
+        # 所需位置的概率（默认使用DECK位置概率）
+        p_location = NAMED_CARD_LOCATION_PROB.get("DECK", 0.60)
+
+        # 计算条件价值
+        dependent_value = severity * total_base_icp
+        standalone = total_base_icp - dependent_value
+        p_available = p_in_D * p_location
+        conditional = standalone + dependent_value * p_available
+
+        profiles.append(NamedCardDependencyProfile(
+            dependent_card=card.name,
+            named_card=ref_name,
+            dependency_severity=severity,
+            p_in_D=p_in_D,
+            p_in_location_given_in_D=p_location,
+            standalone_ICP=standalone,
+            conditional_ICP=conditional
+        ))
+
+    return profiles
 
 
 # ===== P51-ARCH-3: 跨效果约束传播 =====

@@ -467,7 +467,22 @@ def estimate_P_mutual_linked(C, D):
     """
     P_linked = estimate_P_linked(C, D)
     # 互相连接是连接状态的子集：需双向箭头满足
-    return P_linked * 0.60
+    # 对于有对角箭头的怪兽（↙↗等），形成互相连接的概率更高
+    c_arrows = getattr(C, 'link_arrows', set()) or set()
+    has_diagonal = any(a in DIAGONAL_ARROWS for a in c_arrows)
+    mutual_factor = 0.70 if has_diagonal else 0.50
+    P_mutual_linked = P_linked * mutual_factor
+    return min(0.90, P_mutual_linked)
+
+
+def estimate_P_extra_linked(C, D):
+    """估算额外连接状态概率（极罕见）。
+    额外连接需3只以上链接怪兽的特殊排列，默认极低。
+    """
+    link_count = _count_link_monsters_in_D(D)
+    if link_count >= 5:
+        return 0.08  # 有足够链接怪兽才可能
+    return 0.02
 
 
 # ===== P57-FIX-5: 灵摆对局特性因子 =====

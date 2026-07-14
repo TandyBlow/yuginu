@@ -1121,6 +1121,18 @@ class Effect:
 
 
 @dataclass
+class NamedCardDependencyProfile:
+    """指名卡依赖档案（P56-ARCH-3）"""
+    dependent_card: str = ""                # 当前被评估的卡C
+    named_card: str = ""                    # 被依赖的指名卡名（如"融合"）
+    dependency_severity: float = 0.0         # 依赖严重度 ∈ [0,1]（1=完全依赖，0=无依赖）
+    p_in_D: float = 0.0                     # P(提名卡在D中) = min(1.0, count_in_D / 3)
+    p_in_location_given_in_D: float = 0.0    # P(提名卡在所需位置 | 在D中)
+    standalone_ICP: float = 0.0              # 独立价值（p=0时的极低保底值）
+    conditional_ICP: float = 0.0             # 条件价值（给定D中指名卡密度时的期望价值）
+
+
+@dataclass
 class Card:
     """完整的卡片数据结构"""
     id: int

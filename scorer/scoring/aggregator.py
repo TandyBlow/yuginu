@@ -26,9 +26,17 @@ def score_card(card: Card, deck: list[Card],
     icp = calculate_icp(card, deck)
     # P56-ARCH-3: 指名卡依赖度折扣
     from scoring.icp import named_card_dependency_score, scope_driven_named_card_requirement
-    dep_discount = named_card_dependency_score(card, deck)
-    if dep_discount < 1.0:
-        icp *= dep_discount
+    profiles = named_card_dependency_score(card, deck)
+    if profiles:
+        # 从profiles计算条件折扣因子：conditional / standalone 的均值
+        ratios = [
+            min(1.0, p.conditional_ICP / max(p.standalone_ICP, 0.1))
+            for p in profiles
+        ]
+        dep_discount = sum(ratios) / max(len(ratios), 1)
+        dep_discount = max(0.28, min(1.0, dep_discount))
+        if dep_discount < 1.0:
+            icp *= dep_discount
     # P56-FIX-4: scope驱动指名卡需求扣分
     scope_named_req = scope_driven_named_card_requirement(card, deck)
     icp -= scope_named_req.get('penalty', 0.0)
