@@ -863,6 +863,18 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
                         min_val, max_val = 0, 99999
                     if not (min_val <= atk <= max_val):
                         all_match = False; break
+                elif st == 'ABILITY':
+                    ability_map = {
+                        'SPIRIT': getattr(card, 'is_spirit', False) or getattr(card, 'inferred_spirit', False),
+                        'TUNER': getattr(card, 'is_tuner', False),
+                        'GEMINI': getattr(card, 'is_gemini', False),
+                        'FLIP': getattr(card, 'is_flip', False),
+                        'TOON': getattr(card, 'is_toon', False),
+                        'UNION': getattr(card, 'is_union', False),
+                    }
+                    if not ability_map.get(sv, False):
+                        all_match = False
+                        break
                 # 其他scope类型：默认允许通过
             if all_match:
                 return True
