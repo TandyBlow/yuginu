@@ -1911,12 +1911,12 @@ def detect_causal_role(C):
         for eff in C.effects for atom in eff.atoms
     )
     has_ss_for_archetype = any(
-        atom.type in {"SPECIAL_SUMMON", "SS_FROM_GY", "SS_FROM_DECK"} and
+        atom.type and atom.type.startswith("SS_") and
         any(scope.scope_type == "ARCHETYPE" for group in atom.scopes_groups for scope in group)
         for eff in C.effects for atom in eff.atoms
     )
     has_protection_for_archetype = any(
-        atom.type and atom.type.startswith(("IMMUNE", "UNAFFECTED", "DESTROY_SUBSTITUTE")) and
+        atom.type and ("IMMUNE" in atom.type or "UNAFFECTED" in atom.type or atom.type.startswith("DESTROY_SUBSTITUTE")) and
         any(scope.scope_type == "ARCHETYPE" for group in atom.scopes_groups for scope in group)
         for eff in C.effects for atom in eff.atoms
     )
@@ -1984,8 +1984,8 @@ def estimate_supporter_scope(C, D):
     for eff in C.effects:
         for atom in eff.atoms:
             if atom.type and (atom.type.startswith("SEARCH") or
-                              atom.type in {"SS_FROM_DECK", "SS_FROM_GY", "SS_FROM_BANISH"} or
-                              atom.type.startswith(("IMMUNE", "UNAFFECTED", "DESTROY_SUBSTITUTE"))):
+                              atom.type.startswith("SS_") or
+                              ("IMMUNE" in atom.type or "UNAFFECTED" in atom.type or atom.type.startswith("DESTROY_SUBSTITUTE"))):
                 for group in (atom.scopes_groups or []):
                     for scope in group:
                         if scope.scope_type == "ARCHETYPE" and scope.value:
