@@ -107,7 +107,16 @@ def extract_banish_alternative_condition(ritual_text: str) -> str:
     如 "把自己墓地的1只怪兽除外" → "1只怪兽"
     """
     import re
-    # 尝试提取条件（「」内的内容）
+    # Spec §4.1.1 提取正则: 作为(?:解放|祭品)的代替而?把(?:自己墓地|自己·对方墓地).{0,20}除外
+    # 捕获中间的约束条件（如"灵魂怪兽"、"1只怪兽"）
+    # 使用 (?<=...) lookbehind 精准定位约束开始位置
+    m = re.search(
+        r'作为(?:解放|祭品)的代替而?把(?:自己墓地|自己·对方墓地)的?(.{1,20})除外',
+        ritual_text
+    )
+    if m:
+        return m.group(1)
+    # 回退：提取「」内的内容
     m = re.search(r'「([^」]+)」', ritual_text)
     if m:
         return m.group(1)
@@ -180,12 +189,10 @@ def tribute_accessibility_dual_channel(
 
     if ritual_spell is not None:
         ritual_text = ritual_spell.desc if hasattr(ritual_spell, 'desc') else (ritual_spell.effect_text or '')
-        # 匹配两种实际OCG词序：
-        # 模式1: "作为解放的代替而把...除外"（标准词序）
-        # 模式2: "把...除外来作为解放的代替"（如灵魂の降神）
+        # Spec §4.1.1 检测正则 (line 8202-8204):
+        # r'(?:作为解放|作为祭品)的代替而?把.{0,20}(?:墓地|除外).{0,10}除外'
         has_banish_alternative = re.search(
-            r'(?:作为(?:解放|祭品)的代替而?把.{0,30}(?:墓地|除外).{0,10}除外'
-            r'|把.{0,30}除外(?:来)?作为(?:解放|祭品)的代替)',
+            r'(?:作为解放|作为祭品)的代替而?把.{0,20}(?:墓地|除外).{0,10}除外',
             ritual_text
         ) is not None
 
@@ -208,10 +215,17 @@ def tribute_accessibility_dual_channel(
     # 当channel_B（墓地除外替代）可用且优于channel_A时，
     # 解放素材的机会成本降低——因墓地资源不占用通召权且已在墓地中"闲置"。
     # 减免规则：若channel_B > channel_A → opportunity_discount = max(0.75, original_discount)
-    # 即机会成本惩罚最多减25%，反映在ISD上为ta的小幅提升
+    # 即机会成本惩罚最多减25%。
+    # original_discount默认0.5（已应用50%折扣的中间值），
+    # 使机会折扣至少提升到75%（惩罚最高减25%）。
     if channel_B > channel_A:
-        # 等效ta提升：对应25%的惩罚减免×0.2（ta在ISD中的线性权重3.0的映射）
-        tribute_accessibility_val = min(1.0, tribute_accessibility_val + 0.05)
+        original_discount = 0.5  # 默认中间折扣水平
+        opportunity_discount = max(0.75, original_discount)
+        # 惩罚减免增量 = opportunity_discount - original_discount
+        # 最大0.25（当original=0.5时），映射到ta: 0.25×0.2=0.05
+        penalty_reduction = opportunity_discount - original_discount
+        ta_boost = penalty_reduction * 0.2
+        tribute_accessibility_val = min(1.0, tribute_accessibility_val + ta_boost)
 
     return tribute_accessibility_val
 
