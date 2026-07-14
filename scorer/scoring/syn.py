@@ -690,6 +690,11 @@ def _count_cards_with_role(deck: list[Card], role: str, exclude_name: str = "") 
     return count
 
 
+def count_cards_with_role(deck: list[Card], role: str, exclude_name: str = "") -> int:
+    """统计 D 中（不含排除卡）拥有指定角色的卡数（公开别名）"""
+    return _count_cards_with_role(deck, role, exclude_name)
+
+
 def count_synchro_in_D(deck: list[Card]) -> int:
     """§5.5 R14: 统计 D 中同调怪兽的数量"""
     return sum(1 for c in deck if c.monster_type and c.monster_type.name == "SYNCHRO")
@@ -2442,9 +2447,8 @@ def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
     - trigger_matches_cost_event + event_params → 匹配cost事件类型与X的触发条件
     - violates_cost_event_constraint → 检查X的触发约束是否被cost违反
     - get_effect_value → 估算触发效果的ICP价值
-    - timing_modifier: 场合(IF)=1.0, 时(WHEN)=0.6
-    - trigger_prob: 必发=1.0, 选发=0.9（spec伪码）
-    - cost_weight: 普通×0.30, cost_as_effect×0.70
+    - get_trigger_probability → 估算触发概率（spec对齐）
+    - cost_weight: 固定0.35（spec §2.4.2）
 
     Args:
         card: 目标卡C
@@ -2453,8 +2457,6 @@ def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
     Returns:
         cost_ti_score ∈ [0.0, 3.0]
     """
-    from probability_tables import TI_TIMING_MODIFIER
-
     cost_ti_score = 0.0
     if not deck:
         return 0.0
@@ -2508,18 +2510,11 @@ def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
                 # 估算触发价值（复用get_effect_value）
                 triggered_value = get_effect_value(other, o_eff)
 
-                # timing_modifier: 场合(IF)→1.0, 时(WHEN)→0.6
-                tw = o_eff.timing_word.name if hasattr(o_eff.timing_word, 'name') else ''
-                timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)
+                # trigger_prob: spec对齐—调用get_trigger_probability估算触发概率
+                trigger_prob = get_trigger_probability('', o_eff)
 
-                # trigger_prob: 必发→1.0, 选发→0.9（spec伪码对齐）
-                trigger_prob = 1.0 if o_eff.is_mandatory else 0.9
-
-                # cost_as_effect_flag加权（P52-ARCH-4：普通cost×0.30，cost即价值×0.70）
-                cost_weight = 0.70 if cost.cost_as_effect_flag else 0.30
-
-                # 传导效率公式：chain_efficiency += triggered_value × trigger_prob × cost_weight
-                cost_ti_score += triggered_value * trigger_prob * timing_mod * cost_weight
+                # 传导效率公式：chain_efficiency += triggered_value × trigger_prob × 0.35（spec §2.4.2）
+                cost_ti_score += triggered_value * trigger_prob * 0.35
 
                 # 每对cost_event-other只计一次
                 break
