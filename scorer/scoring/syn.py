@@ -802,13 +802,13 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
     "SS_FROM_BANISH": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
     "SS_FROM_HAND": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
     "SS_FROM_EXTRA_DECK": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
-    "SS_SELF_FROM_HAND": ["ON_SPECIAL_SUMMON"],
-    "SS_SELF_FROM_GY": ["ON_SPECIAL_SUMMON"],
-    "SS_SELF_FROM_HAND_GY": ["ON_SPECIAL_SUMMON"],
-    "SS_SELF_FROM_BANISH": ["ON_SPECIAL_SUMMON"],
-    "SS_SELF_FROM_PENDULUM_ZONE": ["ON_SPECIAL_SUMMON"],
-    "SS_TOKEN": ["ON_SPECIAL_SUMMON"],
-    "SS_UNSPECIFIED": ["ON_SPECIAL_SUMMON"],
+    "SS_SELF_FROM_HAND": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "SS_SELF_FROM_GY": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "SS_SELF_FROM_HAND_GY": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "SS_SELF_FROM_BANISH": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "SS_SELF_FROM_PENDULUM_ZONE": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "SS_TOKEN": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "SS_UNSPECIFIED": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
     # 特定召唤方式 → 同时匹配泛用和具体
     "FUSION_SUMMON": ["ON_SPECIAL_SUMMON", "ON_SUMMON", "ON_FUSION_SUMMON"],
     "SYNCHRO_SUMMON": ["ON_SPECIAL_SUMMON", "ON_SUMMON", "ON_SYNCHRO_SUMMON"],
@@ -818,7 +818,7 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
     "SS_RITUAL_FROM_HAND_NO_SPELL": ["ON_RITUAL_SUMMON"],
     "SS_RITUAL_FROM_DECK": ["ON_SPECIAL_SUMMON", "ON_SUMMON", "ON_RITUAL_SUMMON"],
     # 去除
-    "DESTROY": ["ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_SENT_TO_GY"],
+    "DESTROY": ["ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED", "ON_BATTLE_DESTROYED_OPPONENT_MONSTER", "ON_SENT_TO_GY"],
     "DESTROY_MASS": ["ON_DESTROYED", "ON_EFFECT_DESTROYED"],
     "DESTROY_MULTI": ["ON_DESTROYED"],
     "BANISH": ["ON_BANISHED"],
@@ -843,7 +843,10 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
     "SEARCH_ANY_MONSTER": ["ON_ADDED_TO_HAND"],
     "SEARCH_ANY_CARD": ["ON_ADDED_TO_HAND"],
     "SELECT_ADD_TO_HAND": ["ON_ADDED_TO_HAND"],
-    # 丢弃
+    "SEARCH_ATK_DEF": ["ON_ADDED_TO_HAND"],
+    "SEARCH_MULTI": ["ON_ADDED_TO_HAND"],
+    "SEARCH_BY_MONSTER_CARD_TYPE": ["ON_ADDED_TO_HAND"],
+    # 丢弃/堆墓
     "MILL_DECK_EXACT": ["ON_SENT_TO_GY"],
     "MILL_DECK_RANGE": ["ON_SENT_TO_GY"],
     "MILL_DECK_TOP": ["ON_SENT_TO_GY"],
@@ -853,17 +856,33 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
     "LP_DAMAGE_EFFECT": ["ON_EFFECT_DAMAGE"],
     "LP_DAMAGE_SCALED": ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"],
     "LP_RECOVER": ["ON_LP_CHANGE"],
+    # PLACE系列（特殊召唤变体）
+    "PLACE_FROM_DECK": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "PLACE_FROM_GY": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "PLACE_FROM_HAND": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "PLACE_FROM_DECK_GY": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "PLACE_FROM_HAND_DECK_GY": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
     # 战斗
     "DIRECT_ATTACK": ["ON_BATTLE_DAMAGE"],
     "MULTI_ATTACK": ["ON_BATTLE_DAMAGE"],
     "EXTRA_ATTACK": ["ON_BATTLE_DAMAGE"],
     # XYZ素材
     "ATTACH_AS_XYZ_MATERIAL": ["ON_ATTACHED_AS_XYZ_MATERIAL"],
+    # 装备
+    "EQUIP_FROM_FIELD_TO_SELF": ["ON_EQUIPPED"],
+    "EQUIP_TRANSFER": ["ON_EQUIPPED"],
+    # 攻击宣言锁定
+    "ATTACK_LOCK_TARGET": ["ON_ATTACK_DECLARED"],
+    # 自毁类
+    "SELF_DESTRUCT_AS_CONSEQUENCE": ["ON_DESTROYED"],
+    "PASSIVE_CONDITIONAL_SELF_DESTROY": ["ON_DESTROYED"],
     # 其他（无直接触发条件）
     "LEVEL_CHANGE": [],
     "BATTLE_POSITION_CHANGE": [],
     "ATTRIBUTE_GRANT": [],
     "RACE_GRANT": [],
+    # 表示形式变更（触发战斗阶段事件）
+    "CHANGE_BATTLE_POSITION": ["ON_BATTLE_PHASE"],
 }
 
 
@@ -898,7 +917,7 @@ def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scope
 
     # 泛用除外vs来源限定除外折扣（spec：ON_BANISHED（无来源限定）→匹配但×0.7）
     if atom_type == "BANISH" and trigger_condition_name == "ON_BANISHED":
-        discount = 1.0  # 精确匹配，无折扣
+        discount = 0.7  # 泛用触发条件窗口比来源限定宽，匹配概率更低
 
     # TRIGGER_CONSTRAINT过滤后折扣（spec：×0.85）
     # 如果有scope条件需要检查，返回折扣0.85表示需要额外过滤
@@ -995,6 +1014,7 @@ def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
                 "COST_RETURN_TO_HAND": ["ON_RETURNED_TO_HAND"],
                 "COST_BANISH_FROM_DECK_NAMED": ["ON_BANISHED"],
                 "COST_BANISH_FROM_HAND": ["ON_BANISHED"],
+                "COST_SEND_SELF_TO_GY": ["ON_SENT_TO_GY"],
             }
             expected_tcs = cost_tc_map_local.get(cost.type, [])
             if not expected_tcs:
@@ -1021,8 +1041,8 @@ def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
                     tw = o_eff.timing_word.name if hasattr(o_eff.timing_word, 'name') else ''
                     timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)
 
-                    # trigger_prob: 必发→1.0, 选发→0.9
-                    trigger_prob = TI_TRIGGER_PROBABILITY["MANDATORY"] if o_eff.is_mandatory else 0.9
+                    # trigger_prob: 必发→1.0, 选发→0.8（spec §2.4.2 触发概率表：选发但有明确条件=0.8）
+                    trigger_prob = TI_TRIGGER_PROBABILITY["MANDATORY"] if o_eff.is_mandatory else TI_TRIGGER_PROBABILITY["OPTIONAL_CONDITIONAL"]
 
                     # cost_as_effect_flag提升权重
                     cost_weight = 0.70 if cost.cost_as_effect_flag else 0.30
