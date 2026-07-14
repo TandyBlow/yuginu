@@ -98,24 +98,38 @@ def expected_uses_per_turn(freq: str, copies_in_deck: int, recovery_count: int) 
     return min(copies_in_deck, 2.0)
 
 
+# spec §3.4.5 stat_func 命名→代码 internal threshold_type 命名映射
+_STAT_FUNC_TO_TYPE = {
+    "atk + def": "ATK_DEF_SUM",
+    "atk":       "ATK_SUM",
+    "def":       "DEF_SUM",
+    "level":     "LEVEL_SUM",
+}
+
+
 def estimate_tributes_for_threshold(threshold: int, threshold_type: str = "ATK_DEF_SUM") -> int:
     """P53-ARCH-6: 估算阈值型解放cost所需的期望解放数量
     N_expected = ceil(threshold / avg_stat_in_pool)
-    
+
     默认D中怪兽ATK+DEF期望≈3000（覆盖下级~2800~3200）
     COUNT_MULTIPLY: 数量×系数≥X → N_expected = ceil(threshold / coefficient)
+
+    threshold_type 同时接受 spec §3.4.5 的 stat_func 命名
+    （"atk + def" / "atk" / "def" / "level"）和代码内部命名
+    （"ATK_DEF_SUM" / "ATK_SUM" / "DEF_SUM" / "LEVEL_SUM"）。
     对应spec §3.4.5 estimate_tributes_for_threshold(threshold_info, D).
     """
     import math
-    if threshold_type == "ATK_DEF_SUM":
+    normalized = _STAT_FUNC_TO_TYPE.get(threshold_type, threshold_type)
+    if normalized == "ATK_DEF_SUM":
         avg_stat = 3000  # 默认下级怪兽ATK+DEF≈3000
-    elif threshold_type == "LEVEL_SUM":
+    elif normalized == "LEVEL_SUM":
         avg_stat = 4  # 默认等级期望
-    elif threshold_type == "DEF_SUM":
+    elif normalized == "DEF_SUM":
         avg_stat = 1200  # spec: 默认守备力期望1200
-    elif threshold_type == "ATK_SUM":
+    elif normalized == "ATK_SUM":
         avg_stat = 1500
-    elif threshold_type == "COUNT_MULTIPLY":
+    elif normalized == "COUNT_MULTIPLY":
         # threshold作为系数（如500），默认3张可消耗卡
         coefficient = max(threshold, 1)
         return max(1, min(3, math.ceil(5000 / coefficient)))

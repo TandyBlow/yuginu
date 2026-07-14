@@ -408,13 +408,36 @@ PENDULUM_MAX_G_DRAW_PENALTY = 2.0   # 对"增殖的G"最大额外惩罚
 
 
 # ===== P53-ARCH-6: 阈值收敛成本估算辅助 =====
-def estimate_tributes_for_threshold(threshold_value: int, avg_stat_in_pool: float = 3000) -> int:
-    """估算达到阈值所需的解放数量
+# spec §3.4.5 stat_func 命名→代码 internal threshold_type 命名映射
+_STAT_FUNC_TO_TYPE = {
+    "atk + def": "ATK_DEF_SUM",
+    "atk":       "ATK_SUM",
+    "def":       "DEF_SUM",
+    "level":     "LEVEL_SUM",
+}
+
+
+def estimate_tributes_for_threshold(threshold: int, threshold_type: str = "ATK_DEF_SUM") -> int:
+    """P53-ARCH-6: 估算阈值型解放cost所需的期望解放数量（简化版）
     N_expected = ceil(threshold / avg_stat_in_pool)
-    默认D中怪兽ATK+DEF期望≈3000
+
+    threshold_type 同时接受 spec §3.4.5 的 stat_func 命名
+    （"atk + def" / "atk" / "def" / "level"）和代码内部命名
+    （"ATK_DEF_SUM" / "ATK_SUM" / "DEF_SUM" / "LEVEL_SUM"）。
     """
     import math
-    return max(1, math.ceil(threshold_value / max(avg_stat_in_pool, 500)))
+    normalized = _STAT_FUNC_TO_TYPE.get(threshold_type, threshold_type)
+    if normalized == "ATK_DEF_SUM":
+        avg_stat = 3000
+    elif normalized == "LEVEL_SUM":
+        avg_stat = 4
+    elif normalized == "DEF_SUM":
+        avg_stat = 1200
+    elif normalized == "ATK_SUM":
+        avg_stat = 1500
+    else:
+        avg_stat = threshold / 4
+    return max(1, math.ceil(threshold / max(avg_stat, 500)))
 
 
 # ===== P56-ARCH-2: TriggerSubject timing_window修正 =====
