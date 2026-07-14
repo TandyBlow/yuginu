@@ -396,7 +396,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
     total -= _cross_effect_constraint_penalty(card)
 
     # P52-ARCH-4: cost_as_effect_flag自动检测
-    # 检测规则：effect产出价值<0.5 且 cost动作可通过TI桥接触发≥2个D中卡
+    # 检测规则：effect产出价值<0.5 且 cost动作可通过TI桥接触发≥1个D中卡
     _detect_cost_as_effect(card, deck)
     apply_cost_as_effect_modifications(card, deck)
 
@@ -2057,7 +2057,7 @@ _COST_EVENT_TO_COMMON_TRIGGERS: dict[str, list[str]] = {
 
 def _detect_cost_as_effect(card: Card, deck: list[Card] | None = None):
     """P52-ARCH-4: "成本即价值"型卡片检测
-    检测规则：effect产出价值<0.5 且 cost动作可通过TI桥接触发≥2个D中卡
+    检测规则：effect产出价值<0.5 且 cost动作可通过TI桥接触发≥1个D中卡
     
     标记后：(1)cost_atom的synergy_rebate=0.8~1.0(cost=主要战略产出)
             (2)TI匹配时cost权重≥effect权重
@@ -2115,7 +2115,7 @@ def _detect_cost_as_effect(card: Card, deck: list[Card] | None = None):
                     if scope_matched:
                         triggered_cards.add(other.id)
         
-        if len(triggered_cards) >= 2:
+        if len(triggered_cards) >= 1:
             detected = True
     else:
         # 保守估算（无deck时）：检查是否有≥2种不同cost事件类型

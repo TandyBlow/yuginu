@@ -54,7 +54,7 @@ def calculate_efficiency(card: Card, deck: list[Card] | None = None) -> float:
             cost_effective = raw_cost * (1.0 + cost.condition_rarity_penalty) * (1.0 - min(cost.synergy_rebate, 0.40))
             # P52-ARCH-4: cost_as_effect_flag——"成本即价值"标记
             if cost.cost_as_effect_flag:
-                cost_effective *= 0.3  # cost=主要战略产出→惩罚大幅降低
+                cost_effective *= card.eff_conditional_cost_discount  # cost=主要战略产出→惩罚大幅降低（默认1.0, 标记后0.50）
             # P56-FIX-1: deckbuilding_availability/gameplay_availability分层
             cost_effective *= max(cost.deckbuilding_availability, 0.1) * max(cost.gameplay_availability, 0.05)
             # P53-ARCH-6: 阈值收敛cost
