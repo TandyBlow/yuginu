@@ -29,6 +29,31 @@ def clamp(value: float, lo: float = 0.0, hi: float = 10.0) -> float:
     return max(lo, min(hi, value))
 
 
+def normalize_to_range(score: float, all_scores: list[float], lo: float = 0.0, hi: float = 3.0) -> float:
+    """§5.7 SYN聚合公式: min-max归一化
+
+    将 score 在 all_scores 列表中进行 min-max 归一化到 [lo, hi] 区间。
+    方法：在整个 D 卡组的卡之间做排名。
+
+    Args:
+        score: 当前卡的目标维度评分（如 TI_score）
+        all_scores: D 中所有卡的该维度评分列表
+        lo: 归一化目标下限（默认 0）
+        hi: 归一化目标上限（默认 3）
+
+    Returns:
+        float: 归一化后的值，落在 [lo, hi] 区间内。
+        若 all_scores 中所有值相等，返回 (lo+hi)/2（中值）。
+    """
+    if not all_scores:
+        return (lo + hi) / 2.0
+    _min = min(all_scores)
+    _max = max(all_scores)
+    if _max == _min:
+        return (lo + hi) / 2.0
+    return lo + (score - _min) / (_max - _min) * (hi - lo)
+
+
 def lookup_norm(table: list[tuple], val: int | None) -> float:
     """在归一化查找表中查找值"""
     if val is None:
