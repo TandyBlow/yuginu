@@ -215,7 +215,7 @@ def _build_scope_from_antecedent(antecedent: dict, condition_text: str,
                                   effect_text: str) -> list[ScopeCondition]:
     """从antecedent实体描述中构建ScopeCondition列表
     
-    支持: CONTROL (SELF/OPPONENT), BATTLE_POSITION (FACEUP/FACEDOWN),
+    支持: CONTROL (OWN/OPPONENT), BATTLE_POSITION (FACEUP/FACEDOWN),
           LINK_STATE (LINKED), LOCATION (FIELD/GY/BANISH), CARD_TYPE
     """
     scopes: list[ScopeCondition] = []
@@ -226,7 +226,7 @@ def _build_scope_from_antecedent(antecedent: dict, condition_text: str,
     if '对方场上' in entity_desc or '对方场上' in combined:
         scopes.append(ScopeCondition(scope_type="CONTROL", value="OPPONENT"))
     elif '自己场上' in entity_desc or '自己场上' in combined:
-        scopes.append(ScopeCondition(scope_type="CONTROL", value="SELF"))
+        scopes.append(ScopeCondition(scope_type="CONTROL", value="OWN"))
     
     # 表示形式
     if re.search(r'表侧表示', entity_desc) or re.search(r'表侧表示', combined):
@@ -340,7 +340,7 @@ def extract_antecedent_scope(effect_text: str, condition_text: str) -> list[Scop
     if '对方场上' in combined:
         scopes.append(ScopeCondition(scope_type="CONTROL", value="OPPONENT"))
     elif '自己场上' in combined:
-        scopes.append(ScopeCondition(scope_type="CONTROL", value="SELF"))
+        scopes.append(ScopeCondition(scope_type="CONTROL", value="OWN"))
     if re.search(r'表侧表示', combined):
         scopes.append(ScopeCondition(scope_type="BATTLE_POSITION", value="FACEUP"))
     if re.search(r'里侧表示', combined):
