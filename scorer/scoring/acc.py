@@ -231,10 +231,14 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         base += min(tribute_support * 0.3, 1.5)
     
     # ISD扩展修正
-    base += ritual_isd_adjustment(card, deck)
-    # P45-DIV-4: 仪式素材来源受限ISD乘数（×0.85 multiplicative，见spec §4.1.1 ritual_source_restriction）
+    # P41-5/P45-GAP-RITUAL: 仪式怪兽使用独立ISD公式（spec §4.1.1）
+    # ISD_ritual = clamp(3.0 + ritual_spell_accessibility×4.0 + tribute_accessibility×3.0, 1.0, 10.0)
     if card.monster_type == MonsterType.RITUAL:
+        base = ritual_isd_adjustment(card, deck)
+        # P45-DIV-4: 仪式素材来源受限ISD乘数（×0.85 multiplicative）
         base *= ritual_source_restriction_multiplier(card)
+    else:
+        base += 0.0  # 非仪式怪兽无调整
     base += token_closed_loop_bonus(card, deck)
     if card.is_gemini:
         base = gemini_dual_state_isd(card, deck)  # 二重怪兽使用专用ISD

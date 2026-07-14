@@ -8,48 +8,225 @@ from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, At
 from utils import clamp
 
 
+def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
+    """
+    仪式魔法可达性 (spec §4.1.1 Ritual Monster ISD / ritual_spell_accessibility):
+    根据 ritual_spell_required 的格式分3个分支计算。
+    返回 [0.0, 1.0] 之间的可达性值。
+    """
+    required = card.ritual_spell_required
+    if not required:
+        # 分支3: 未提取到仪式魔法需求 → 回退扫描D中任意仪式魔法
+        any_ritual_spell = any(
+            other.card_type == CardType.SPELL and '仪式' in other.name
+            for other in deck
+        )
+        return 0.3 if any_ritual_spell else 0.0
+
+    if required.startswith('ARCHETYPE:'):
+        # 分支2: 'ARCHETYPE:字段名' 格式
+        archetype_field = required[len('ARCHETYPE:'):]
+        matching_in_deck = [
+            other for other in deck
+            if other.card_type == CardType.SPELL
+            and archetype_field in other.archetypes
+            and '仪式' in other.name
+        ]
+        ratio = len(matching_in_deck) / 1.0  # 至少1张即满足
+        return min(1.0, ratio)
+
+    # 分支1: 具体卡名（默认）
+    # 扫描D中是否有该卡名的仪式魔法
+    exact_match = any(
+        required in other.name
+        and other.card_type == CardType.SPELL
+        for other in deck
+    )
+    if exact_match:
+        accessibility = 1.0
+    else:
+        accessibility = 0.0
+
+    # 检索加成: D中是否有能检索该仪式魔法的卡
+    # SEARCH 原子涵盖该卡名或字段
+    has_searcher = any(
+        other.name != card.name
+        for other in deck
+        for eff in other.effects
+        for a in eff.atoms
+        if a.type.startswith('SEARCH') and (
+            required in str(a.target or '') or
+            any(required in str(sg) for sg in (a.scopes_groups or []))
+        )
+    )
+    if has_searcher and accessibility > 0:
+        accessibility = min(1.0, accessibility + 0.5)
+    elif has_searcher and accessibility == 0:
+        # 有检索但无仪式魔法（检索后可拿上手，仍算部分可用）
+        accessibility = 0.3
+
+    return accessibility
+
+
+def calculate_tribute_feasibility(required_level: int, deck: list[Card]) -> float:
+    """
+    计算解放素材凑齐等级的可行性 (spec §4.1.1 tribute_accessibility 内部算法):
+    扫描D中能提供祭品的怪兽，按等级从高到低排序，
+    凑齐合计等级 ≥ required_level 所需的最小怪兽数。
+    返回 [0.0, 1.0]，值越大表示越容易凑齐。
+    """
+    qualifying_monsters = [
+        m for m in deck
+        if m.level is not None and m.level >= 1
+    ]
+    if not qualifying_monsters:
+        return 0.0
+
+    sorted_by_level = sorted(qualifying_monsters, key=lambda m: m.level, reverse=True)
+    accumulated = 0
+    count = 0
+    for m in sorted_by_level:
+        accumulated += m.level
+        count += 1
+        if accumulated >= required_level:
+            break
+
+    if accumulated < required_level:
+        return 0.0  # 全部怪兽凑齐也不够等级
+
+    # 3只以下解放=容易，否则=困难
+    tribute_feasibility = 1.0 if count <= 3 else 0.6
+    # 密度因子：可用怪兽越多越好
+    density_factor = min(1.0, len(qualifying_monsters) / 10.0)
+    return tribute_feasibility * density_factor
+
+
+def extract_banish_alternative_condition(ritual_text: str) -> str:
+    """从仪式魔法文本中提取墓地除外替代解放的约束条件。
+    如 "把自己墓地的灵魂怪兽除外" → "灵魂怪兽"
+    如 "把自己墓地的1只怪兽除外" → "1只怪兽"
+    """
+    import re
+    # 尝试提取条件（「」内的内容）
+    m = re.search(r'「([^」]+)」', ritual_text)
+    if m:
+        return m.group(1)
+    # 回退：提取 '怪兽' 前面的修饰语
+    m = re.search(r'把自己墓地的(.{1,20}怪兽)除外', ritual_text)
+    if m:
+        return m.group(1)
+    return ''
+
+
+def count_qualifying_monsters_in_GY(deck: list[Card], banish_scope: str) -> int:
+    """统计 D 中能满足墓地除外条件的怪兽数量。
+    banish_scope 如 '灵魂怪兽' 表示需要具有 SPIRIT 特性的怪兽。
+    """
+    if not banish_scope:
+        return 0
+    scope_lower = banish_scope.lower()
+    count = 0
+    for m in deck:
+        if m.card_type != CardType.MONSTER:
+            continue
+        if m.is_spirit or m.inferred_spirit:
+            if '灵魂' in scope_lower or 'spirit' in scope_lower:
+                count += 1
+                continue
+        # 通用匹配：怪兽的字段/种族/属性匹配约束
+        if scope_lower in str(m.archetypes).lower():
+            count += 1
+        elif m.race and scope_lower in m.race.lower():
+            count += 1
+    return count
+
+
+def tribute_accessibility(card: Card, deck: list[Card]) -> float:
+    """
+    解放素材可达性 (spec §4.1.1 tribute_accessibility):
+    基于 calculate_tribute_feasibility 计算单一通道（手卡·场上解放）的可达性。
+    返回 [0.0, 1.0]。
+    """
+    required_level = card.level or 4
+    return calculate_tribute_feasibility(required_level, deck)
+
+
+def tribute_accessibility_dual_channel(
+    card: Card, deck: list[Card], ritual_spell: Card | None = None
+) -> float:
+    """
+    P41-5 双通道解放资源 (spec §4.1.1 tribute_accessibility_dual_channel):
+    对于仪式魔法提供两条解放路径的情况，
+    取两条通道的最优可达性作为 tribute_accessibility。
+
+    参数:
+        card: 仪式怪兽
+        deck: 卡组
+        ritual_spell: 对应的仪式魔法卡（可选，未提供则从 deck 中查找）
+    """
+    # === 通道A：手卡·场上怪兽解放（原逻辑） ===
+    channel_A = calculate_tribute_feasibility(card.level or 4, deck)
+
+    # === 通道B：墓地除外替代（从仪式魔法文本检测） ===
+    channel_B = 0.0
+
+    # 查找仪式魔法
+    if ritual_spell is None and card.ritual_spell_required:
+        for other in deck:
+            if (card.ritual_spell_required in other.name
+                    and other.card_type == CardType.SPELL):
+                ritual_spell = other
+                break
+
+    if ritual_spell is not None:
+        ritual_text = ritual_spell.desc if hasattr(ritual_spell, 'desc') else (ritual_spell.effect_text or '')
+        # 匹配两种实际OCG词序：
+        # 模式1: "作为解放的代替而把...除外"（标准词序）
+        # 模式2: "把...除外来作为解放的代替"（如灵魂の降神）
+        has_banish_alternative = re.search(
+            r'(?:作为(?:解放|祭品)的代替而?把.{0,30}(?:墓地|除外).{0,10}除外'
+            r'|把.{0,30}除外(?:来)?作为(?:解放|祭品)的代替)',
+            ritual_text
+        ) is not None
+
+        if has_banish_alternative:
+            banish_scope = extract_banish_alternative_condition(ritual_text)
+            qualifying_in_gy = count_qualifying_monsters_in_GY(deck, banish_scope)
+
+            if qualifying_in_gy >= 1 and len(deck) > 0:
+                banish_feasibility = min(1.0, qualifying_in_gy / max(1, len(deck) * 0.25))
+                channel_B = banish_feasibility * 0.85
+
+    # 双通道取max
+    tribute_accessibility_val = max(channel_A, channel_B)
+
+    # 双通道共存时的额外加成（灵活性溢价）
+    if channel_A > 0 and channel_B > 0:
+        tribute_accessibility_val = min(1.0, tribute_accessibility_val + 0.05)
+
+    return tribute_accessibility_val
+
+
 def ritual_isd_adjustment(card: Card, deck: list[Card]) -> float:
     """
-    仪式召唤ISD修正 (P41-5, P45-GAP-RITUAL):
-    - 双通道：场上解放 OR 墓地除外替代解放
-    - Token可用于仪式解放 (P41-10)
+    仪式召唤ISD (spec §4.1.1 Ritual Monster ISD):
+    ISD_ritual = clamp(3.0 + ritual_spell_accessibility × 4.0
+                       + tribute_accessibility × 3.0, 1.0, 10.0)
+    返回完整的 ISD 值 [0.0, 10.0]（非仪式怪兽返回 0.0）。
     """
     if card.monster_type != MonsterType.RITUAL:
         return 0.0
-    
-    bonus = 0.0
-    
-    # 检查是否有墓地除外替代解放的路径
-    has_alt_route = any(
-        "从墓地" in (e.condition_text + e.effect_text) and "除外" in (e.condition_text + e.effect_text)
-        for e in card.effects
+
+    rsa = ritual_spell_accessibility(card, deck)
+    ta = tribute_accessibility_dual_channel(card, deck)
+
+    isd = clamp(
+        3.0
+        + rsa * 4.0
+        + ta * 3.0,
+        1.0, 10.0
     )
-    if has_alt_route:
-        bonus += 1.2  # 双通道使ISD提升
-    
-    # D中Token供给
-    token_providers = sum(
-        1 for other in deck
-        if other.name != card.name
-        for eff in other.effects
-        for a in eff.atoms
-        if a.type == "SS_TOKEN"
-    )
-    if token_providers:
-        bonus += min(token_providers * 0.4, 1.5)  # Token可用于仪式解放
-    
-    # D中是否有对应仪式魔法
-    if card.ritual_spell_required:
-        ritual_spell_in_deck = any(
-            card.ritual_spell_required in other.name
-            for other in deck
-        )
-        if ritual_spell_in_deck:
-            bonus += 1.0
-        else:
-            bonus -= 2.0  # 无仪式魔法→大幅降ISD
-    
-    return bonus
+    return isd
 
 
 def ritual_source_restriction_multiplier(card: Card) -> float:
