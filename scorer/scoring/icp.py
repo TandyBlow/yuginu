@@ -4,6 +4,7 @@ scoring/icp.py v2 — D₁ 单卡强度（增强版）
 """
 
 import re
+from typing import Optional
 
 from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition, TimingWord,
@@ -2037,9 +2038,127 @@ def calculate_meta_effect_synergy(C: Card, D: list[Card]) -> float:
     元效果是"赋能型"TO——C不是直接触发X的效果，
     而是让X的效果变得更有价值。这不同于传统TO的"C对X提供支援/检索/苏生"。
 
-    This is the public spec-aligned entry point, delegates to _calc_meta_effect_synergy.
+    §5.10 spec算法实现。遍历C的effects，对每条效果检查其是否为
+    PASSIVE_META_GRANT类型，若是对D中每张X评估元效果赋能的价值增量。
+    对于非PASSIVE_META_GRANT但含meta effect atom的效果，委托_comprehensive
+    版本全面处理。
     """
-    return _calc_meta_effect_synergy(C, D)
+    meta_synergy = 0.0
+
+    # §5.10 spec精确路径：仅处理effect.trigger_condition == PASSIVE_META_GRANT
+    for effect in C.effects:
+        if effect.trigger_condition == TriggerCondition.PASSIVE_META_GRANT:
+            meta = parse_meta_effect_grant(effect)
+            if meta is None:
+                continue
+            for X in D:
+                if X.name == C.name:
+                    continue
+                if scope_matches(X, meta["affected_scope"]):
+                    mt = meta["meta_type"]
+                    if mt == MetaEffectType.META_SPELL_SPEED_UPGRADE:
+                        db_delta = estimate_db_delta_from_ss_upgrade(X)
+                        meta_synergy += db_delta * calculate_reachability(C, X, meta["affected_scope"])
+                    elif mt == MetaEffectType.META_PROTECTION_GRANT:
+                        vul_improvement = estimate_vul_improvement(X, meta)
+                        meta_synergy += vul_improvement * 0.5
+                    elif mt == MetaEffectType.META_ATK_DEF_AURA:
+                        combat_gain = estimate_combat_value_gain(X, meta)
+                        meta_synergy += combat_gain * 0.3
+
+    # 非PASSIVE_META_GRANT但含meta effect atom的效果 → 全面扫描兜底
+    meta_synergy += _calc_meta_effect_synergy_non_passive_meta_grant(C, D)
+
+    meta_synergy /= max(len(D), 1)
+    return meta_synergy
+
+
+def _calc_meta_effect_synergy_non_passive_meta_grant(card: Card, deck: list[Card]) -> float:
+    """扫描非PASSIVE_META_GRANT效果中的meta_effect_type原子（兜底路径）"""
+    total = 0.0
+    for effect in card.effects:
+        if effect.trigger_condition == TriggerCondition.PASSIVE_META_GRANT:
+            continue  # 已在calculate_meta_effect_synergy主路径处理
+        for atom in effect.atoms:
+            if atom.meta_effect_type is not None:
+                total += calculate_meta_effect_value(card, deck, atom.meta_effect_type, atom.meta_effect_scope)
+    return total
+
+
+def parse_meta_effect_grant(effect: Effect) -> Optional[dict]:
+    """§5.10 spec: 从effect中提取元效果信息（meta.meta_type, meta.affected_scope）
+
+    从effect的atoms中查找第一个带meta_effect_type的atom，
+    返回 {"meta_type": MetaEffectType, "affected_scope": list[ScopeCondition]}。
+    若无任何atom携带meta_effect_type，返回None。
+
+    与原detect_passive_meta_grant的区别：后者从原始文本检测元效果模式
+    （parser阶段），而此函数在scoring阶段从已解析的原子中提取信息。
+    """
+    for atom in effect.atoms:
+        if atom.meta_effect_type is not None:
+            return {
+                "meta_type": atom.meta_effect_type,
+                "affected_scope": atom.meta_effect_scope or [],
+                "source_text": effect.effect_text or "",
+            }
+    return None
+
+
+def scope_matches(X: Card, affected_scope: list[ScopeCondition]) -> bool:
+    """§5.10 spec: 检查卡X是否匹配元效果的affected_scope范围
+
+    对affected_scope中的每条ScopeCondition逐一检查，
+    全部匹配才返回True（AND语义）。
+    """
+    if not affected_scope:
+        return True
+    for sc in affected_scope:
+        if not _scope_condition_matches_card(X, sc):
+            return False
+    return True
+
+
+def estimate_db_delta_from_ss_upgrade(X: Card) -> float:
+    """§5.10 spec: 评估卡X因spell_speed从SS1升级到SS2产生的DB增量
+
+    X的每个SS1效果→临时变为SS2，在DB维度上产生增量。
+    增量 = Σ(效果原子base_value) × 0.3（speed_mult从1.0→1.3）。
+    """
+    total_delta = 0.0
+    for effect in X.effects:
+        if effect.spell_speed == 1 and effect_can_be_useful_in_opponent_turn(effect):
+            icp_before = sum(a.base_value for a in effect.atoms)
+            total_delta += icp_before * 0.3
+    return total_delta
+
+
+def estimate_vul_improvement(X: Card, meta: dict) -> float:
+    """§5.10 spec: 评估卡X获得保护后VUL降低带来的价值提升
+
+    VUL改善 = min(3.5, 1.5 + ATK/2000 + level/6)
+    """
+    atk = X.atk or 1500
+    level = X.level or 4
+    vul_delta = min(3.5, 1.5 + atk / 2000.0 + level / 6.0)
+    return vul_delta
+
+
+def estimate_combat_value_gain(X: Card, meta: dict) -> float:
+    """§5.10 spec: 评估卡X因ATK/DEF光环提升的战斗价值增量
+
+    战斗价值增量 = ATK_bonus / 2000.0
+    从meta关联的C的效果文本解析ATK上升数值，默认500。
+    """
+    atk_bonus = 500
+    # 从meta来源的effect_text中提取ATK上升数值
+    # meta dict不计C的引用，暂返回默认值；若meta携带source_text字段则使用
+    source_text = meta.get("source_text", "")
+    if source_text:
+        m = re.search(r'攻击力.{0,5}(?:上升|下降)(\d+)', source_text)
+        if m:
+            atk_bonus = int(m.group(1))
+    return atk_bonus / 2000.0
 
 
 # ===== P54-FIX-5: 共享OPT max聚合调整 =====
