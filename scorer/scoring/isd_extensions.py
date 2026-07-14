@@ -463,43 +463,107 @@ def trap_monster_dual_type_icp(card: Card, deck: list[Card]) -> float:
     
     return bonus
 
-# P45-GAP-TOON: Toon怪兽ISD/OBB机制
-def toon_isd_adjustment(card: Card, deck: list[Card]) -> float:
-    if not card.is_toon: return 0.0
-    bonus = 0.0
-    has_toon_world = any('卡通世界' in c.name for c in deck)
-    if has_toon_world: bonus += 2.0  # 有卡通世界 = 直接攻击
-    else: bonus -= 1.0  # 无卡通世界 = 出场受限
-    # Toon不能攻击的回合
-    for e in card.effects:
-        if '不能攻击' in e.effect_text:
-            bonus -= 0.5
-    return bonus
+# P45-GAP-TOON: Toon怪兽ISD/OBB机制（GAP-15修复）
+def toon_isd_multiplier(card: Card, deck: list[Card]) -> float:
+    """
+    Toon怪兽ISD乘数。
+    spec §4.1.2: toon_dependency_discount = 0.85（需卡通世界在场才安全）
+    返回值 ∈ {0.85, 1.0}，非Toon卡返回1.0（无影响）。
+    """
+    if not card.is_toon:
+        return 1.0
+    # 卡通世界被破坏时自身破坏 → 稳定性依赖 → ISD ×0.85
+    return 0.85
 
-# P45-GAP-XYZCHANGE: 超量叠放替代ISD路径
-def xyz_change_path_bonus(card: Card, deck: list[Card]) -> float:
-    if card.monster_type and card.monster_type.name != 'XYZ': return 0.0
-    bonus = 0.0
-    # 检查是否有USE_RESTRICTION（"不能作为超量素材"）
-    # P54-FIX-4: USE_RESTRICTION不阻止XYZ_CHANGE_PATH（叠放召唤不经过标准超量召唤流程）
-    # 若C有XYZ_CHANGE_PATH且use_restriction类型为"不能作为XYZ素材"→该restriction不降低ISD
-    has_xyz_material_restriction = any(
-        e.trigger_condition.name == 'USE_RESTRICTION' and ('超量素材' in e.effect_text or 'XYZ素材' in e.effect_text)
-        for e in card.effects
+
+def toon_isd_adjustment(card: Card, deck: list[Card]) -> float:
+    """
+    兼容旧接口：返回toon调整值（0.0），实际乘数由toon_isd_multiplier提供。
+    保留供acc.py及外部调用，不再使用加法模式。
+    """
+    return 0.0
+
+
+def toon_obb_bonus(card: Card, opponent_deck: list[Card]) -> float:
+    """
+    Toon怪兽OBB直接攻击溢价。
+    spec §4.1.2: toon_direct_attack_bonus = 当对方无卡通怪兽时+0.5（直接攻击能力）
+    """
+    if not card.is_toon:
+        return 0.0
+    # 检查对手卡组中是否有卡通怪兽
+    has_opponent_toon = any(
+        c.is_toon for c in opponent_deck
     )
-    # 检查D中是否有可叠放的同阶级怪兽
-    has_same_rank_xyz = False
+    if not has_opponent_toon:
+        return 0.5  # 直接攻击对手玩家
+    return 0.0
+
+# P45-GAP-XYZCHANGE: 超量叠放替代ISD路径（GAP-12修复）
+
+_XYZ_CHANGE_PATTERNS = [
+    re.compile(r'(?:叠放|重叠).{0,10}(?:超量召唤|XYZ召唤)'),
+    re.compile(r'以.{0,10}作为超量素材(?:来|进行)超量召唤'),
+    re.compile(r'也能把.{0,30}叠放来超量召唤'),
+]
+
+
+def _has_xyz_change_path(card: Card) -> bool:
+    """检测卡片是否具有叠放召唤替代路径（spec正则匹配）"""
+    text = (card.effect_text or '') + (card.pendulum_effect or '')
+    for pattern in _XYZ_CHANGE_PATTERNS:
+        if pattern.search(text):
+            return True
+    # 也检查效果文本中是否包含Rank-Up魔法类模式
+    if re.search(r'升阶魔法|RUM|Rank-Up|Rank[ -]?Up', text, re.IGNORECASE):
+        return True
+    return False
+
+
+def apply_use_restriction_with_xyz_change_exemption(card: Card, deck: list[Card]) -> None:
+    """
+    P54-FIX-4: USE_RESTRICTION与XYZ_CHANGE_PATH交互澄清。
+    根据OCG规则："在上面重叠来超量召唤"（stack summon）不经过标准超量召唤流程，
+    因此"不能作为超量召唤的素材"的USE_RESTRICTION不适用。
+    
+    副作用：若卡片有叠放召唤替代路径 + 超量素材限制→添加豁免标记。
+    """
+    if not _has_xyz_change_path(card):
+        return
+    for effect in card.effects:
+        if effect.trigger_condition == TriggerCondition.USE_RESTRICTION:
+            if '超量素材' in effect.effect_text or 'XYZ素材' in effect.effect_text:
+                # Stack summon bypasses material restriction
+                # 豁免：在ISD计算中不因"不能作为超量素材"降低评分
+                effect.isd_modifier = 'XYZ_CHANGE_EXEMPT'
+    # 同时检查反向：如果C是"被叠放"的目标（底下的怪兽）
     for other in deck:
-        if other.monster_type and other.monster_type.name == 'XYZ' and other.rank == card.rank:
-            has_same_rank_xyz = True
-            break
-    if has_same_rank_xyz:
-        if has_xyz_material_restriction:
-            # XYZ_CHANGE_PATH豁免："不能作为超量素材"不影响叠放召唤
-            bonus += 0.8  # 叠放路径仍可用，不降低
-        else:
-            bonus += 0.8  # 可叠放 = ISD降低
-    return bonus
+        if other.name == card.name:
+            continue
+        if _has_xyz_change_path(other):
+            # other可以在card上叠放→card的USE_RESTRICTION同样豁免
+            for effect in card.effects:
+                if effect.trigger_condition == TriggerCondition.USE_RESTRICTION:
+                    if '超量素材' in effect.effect_text or 'XYZ素材' in effect.effect_text:
+                        effect.isd_modifier = 'BEING_STACKED_BY_XYZ_CHANGE'
+
+
+def xyz_change_path_isd(card: Card, deck: list[Card]) -> float:
+    """
+    P45新增·超量叠放替代ISD路径（GAP-12修复）。
+    spec §4.1.2: ISD_XYZ_CHANGE = 9.5（极高出性——不需要凑素材等级，
+    仅需场上已有符合条件的超量怪兽）。
+    调用方应使用 ISD_ED = max(ISD_ED, ISD_XYZ_CHANGE) 而非加法。
+    """
+    if not _has_xyz_change_path(card):
+        return 0.0
+    # 叠放召唤无需素材凑齐，出场门槛极低（≈ISD魔法卡级别）
+    return 9.5
+
+
+def xyz_change_path_bonus(card: Card, deck: list[Card]) -> float:
+    """兼容旧接口：返回0.0，实际由xyz_change_path_isd + max()替代"""
+    return 0.0
 
 # P45-GAP-COUNTERATK: 指示物驱动动态ATK估算
 def counter_atk_estimate(card: Card, deck: list[Card]) -> float:

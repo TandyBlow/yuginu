@@ -12,8 +12,8 @@ from utils import clamp
 from scoring.isd_extensions import (
     ritual_isd_adjustment, ritual_source_restriction_multiplier, token_closed_loop_bonus,
     gemini_dual_state_isd, union_equip_state_vul, trap_monster_dual_type_icp,
-    toon_isd_adjustment, xyz_change_path_bonus, counter_atk_estimate,
-    xyz_overlay_alternative_isd, grave_vulnerability_bonus,
+    toon_isd_adjustment, toon_isd_multiplier, xyz_change_path_bonus, counter_atk_estimate,
+    xyz_change_path_isd, grave_vulnerability_bonus,
     demand_driven_accessibility_bonus, find_synchro_combinations,
     summon_rule_cost_feasibility, summon_rule_cost_ease,
     tribute_accessibility, tribute_accessibility_by_atk_def,
@@ -21,6 +21,7 @@ from scoring.isd_extensions import (
     event_driven_isd,
     named_card_requirement_isd_penalty,
     two_stage_gy_banish_isd,
+    apply_use_restriction_with_xyz_change_exemption,
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD
 
@@ -320,9 +321,15 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         base = gemini_dual_state_isd(card, deck)  # 二重怪兽使用专用ISD
     base += union_equip_state_vul(card, deck)
     base += trap_monster_dual_type_icp(card, deck)
-    base += toon_isd_adjustment(card, deck)
-    base += xyz_change_path_bonus(card, deck)
-    base += xyz_overlay_alternative_isd(card, deck)
+    # P45-GAP-TOON: Toon怪兽ISD乘数（GAP-15修复）
+    base *= toon_isd_multiplier(card, deck)
+    # P45-GAP-XYZCHANGE: 超量叠放替代ISD路径（GAP-12修复）
+    # 先应用USE_RESTRICTION豁免
+    apply_use_restriction_with_xyz_change_exemption(card, deck)
+    # ISD_XYZ_CHANGE = 9.5, 用max()而非加法
+    xyz_isd = xyz_change_path_isd(card, deck)
+    if xyz_isd > 0:
+        base = max(base, xyz_isd)
     base += grave_vulnerability_bonus(card, deck)
     base += demand_driven_accessibility_bonus(card, deck)
     base += counter_atk_estimate(card, deck)

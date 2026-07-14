@@ -7,6 +7,7 @@ import re
 
 from model.card import Card, CardType, MonsterType, Effect, TriggerCondition
 from utils import clamp
+from scoring.isd_extensions import toon_obb_bonus
 
 
 def calculate_mat(card: Card, opponent_deck: list[Card] | None) -> float | None:
@@ -240,6 +241,10 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
     # 8. 多次攻击
     has_multi = any(a.type == "MULTI_ATTACK" for e in card.effects for a in e.atoms)
     if has_multi: score += 0.5
+
+    # P45-GAP-TOON: Toon直接攻击溢价（GAP-15修复）
+    # spec: toon_direct_attack_bonus = 当对方无卡通怪兽时+0.5
+    score += toon_obb_bonus(card, opp)
 
     return clamp(score, 0, 10)
 
