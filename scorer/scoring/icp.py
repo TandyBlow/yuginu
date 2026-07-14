@@ -8,7 +8,7 @@ import re
 from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition, TimingWord,
     AtomEffect, CostAtom, FrequencyRestriction, ActivationSource,
-    ScopeCondition, MetaEffectType, Rider, ThresholdSource,
+    ScopeCondition, MetaEffectType, Rider, BattlePosition, ThresholdSource,
 )
 from probability_tables import (
     TIMING_WORD, SPELL_SPEED, SOURCE_LOCATION, QUALITY, TIMING_WINDOW,
@@ -55,6 +55,105 @@ def _marginal_factor_recover(N: int, target_location: str) -> float:
         return N
 
 
+def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck: list[Card] | None = None) -> float:
+    """P41-8: RIDER_IGNORE_SUMMON_COND 冗余检测。
+
+    当"无视召唤条件"修饰器的目标怪兽本身并无召唤条件限制时，
+    ×1.5 加成应降级。使用 scope 条件和 D（卡组数据）检测实际受限比例。
+
+    流程:
+        1. 若 deck 可用，通过 resolve_scope_to_cards 获取目标卡列表，
+           检查每张是否有召唤条件限制（额外卡组怪兽类型/cannot_be_special_summoned 等）
+        2. 若 deck 不可用，回退到 scope 条件启发式判断：
+           MONSTER_CARD_TYPE_SINGLE 涉及额外卡组类型→高受限；
+           ARCHETYPE→中等受限（保守保留加成）；否则→低受限
+        3. 根据受限比例调整加成
+    """
+    # 仅对 RIDER_IGNORE_SUMMON_COND 生效
+    if atom.rider != Rider.RIDER_IGNORE_SUMMON_COND:
+        return current_base
+
+    # 判断 scopes_groups 是否包含任何有效 scope 条件
+    def _has_any_scope_conditions(scopes_groups) -> bool:
+        for scopes in scopes_groups:
+            for scope in scopes:
+                st = scope.scope_type if hasattr(scope, 'scope_type') else ''
+                if st:
+                    return True
+        return False
+
+    has_scope = atom.scopes_groups and _has_any_scope_conditions(atom.scopes_groups)
+
+    # ——— 分支1: deck 可用且存在有效 scope，执行完整卡级检测 ———
+    if has_scope and deck is not None and len(deck) > 0:
+        num_with_restriction = 0
+        total_checked = 0
+        for scopes in atom.scopes_groups:
+            for card_in_deck in deck:
+                # 检查 card_in_deck 是否匹配所有 scope 条件
+                matches = True
+                for scope in scopes:
+                    st = scope.scope_type if hasattr(scope, 'scope_type') else ''
+                    if not st:
+                        continue
+                    if not _scope_condition_matches_card(card_in_deck, scope):
+                        matches = False
+                        break
+                if not matches:
+                    continue
+                total_checked += 1
+                # 检查是否有召唤条件限制
+                has_restriction = (
+                    card_in_deck.monster_type in [MonsterType.RITUAL, MonsterType.FUSION,
+                                                  MonsterType.SYNCHRO, MonsterType.XYZ,
+                                                  MonsterType.LINK]
+                    or card_in_deck.cannot_be_special_summoned
+                    or card_in_deck.cannot_be_normal_summoned
+                    or '才能从额外卡组特殊召唤' in card_in_deck.effect_text
+                )
+                if has_restriction:
+                    num_with_restriction += 1
+
+        if total_checked == 0:
+            return current_base * 1.5  # 无匹配卡→保守保留
+
+        ratio_restricted = num_with_restriction / total_checked
+        if ratio_restricted >= 0.8:
+            return current_base * 1.5       # 保留 ×1.5
+        elif ratio_restricted >= 0.5:
+            return current_base * (1.35 / 1.5)  # 等效 ×1.35
+        elif ratio_restricted >= 0.2:
+            return current_base * (1.15 / 1.5)  # 等效 ×1.15
+        else:
+            return current_base * (1.05 / 1.5)  # 等效 ×1.05
+
+    # ——— 分支2: deck 不可用或无有效 scope → scope 启发式判断 ———
+    if not has_scope:
+        # 无有效 scope → 无法判断，保守保留全加成
+        return current_base * 1.5
+
+    has_extra_deck_type_scope = False
+    has_archetype_scope = False
+    for scopes in atom.scopes_groups:
+        for scope in scopes:
+            st = scope.scope_type if hasattr(scope, 'scope_type') else ''
+            sv = scope.value if hasattr(scope, 'value') else ''
+            if st == 'MONSTER_CARD_TYPE_SINGLE' and sv in ('RITUAL', 'FUSION', 'SYNCHRO', 'XYZ', 'LINK'):
+                has_extra_deck_type_scope = True
+            if st == 'ARCHETYPE':
+                has_archetype_scope = True
+
+    if has_extra_deck_type_scope:
+        # 明确指定了额外卡组怪兽类型→必然受限→保留 ×1.5
+        return current_base * 1.5
+    elif has_archetype_scope:
+        # 有字段限制→推测中等受限→保守保留 ×1.5
+        return current_base * 1.5
+    else:
+        # 泛用 scope（如 4星以下怪兽）→推测低受限→等效 ×1.15
+        return current_base * (1.15 / 1.5)
+
+
 def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
     """计算D₁ ICP（0~10）
     P52-ARCH-4: deck参数用于cost_as_effect_flag的精确检测
@@ -72,7 +171,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
         ):
             continue
-        eff_value = calculate_effect_icp(effect, card)
+        eff_value = calculate_effect_icp(effect, card, deck)
         _eff_icp_cache.append((effect, eff_value))
 
     # P45: CHOOSE_ONE_PER_TURN组效应取max聚合，其余正常求和
@@ -105,7 +204,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
         ):
             continue
-        eff_value = calculate_effect_icp(effect, card)
+        eff_value = calculate_effect_icp(effect, card, deck)
         total += eff_value
 
     # 所有怪兽添加身板价值
@@ -218,7 +317,7 @@ def _calculate_battle_stat_icp(card: Card) -> float:
     return stat_base * quality * 1.35  # timing: 1.0 × 1.35(主动修正)
 
 
-def calculate_effect_icp(effect: Effect, card: Card) -> float:
+def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = None) -> float:
     """计算单个Effect的ICP贡献（公开接口，eff.py 复用）"""
     total = 0.0
     freq_mult = _aggregate_frequency(effect, card)
@@ -400,7 +499,13 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
             quality = _calculate_quality(atom, card, effect)
             source = _calculate_source(atom)
             if atom.rider == Rider.RIDER_IGNORE_SUMMON_COND:
-                base *= 1.5
+                base = adjust_ignore_summon_cond_bonus(atom, base, deck)
+
+            # P41-8: battle_position ICP调整
+            if atom.battle_position == BattlePosition.FACEUP_DEFENSE:
+                base *= 0.95
+            elif atom.battle_position == BattlePosition.FACEDOWN_DEFENSE:
+                base *= 0.90
             # P19-FIX: RECOVER多张边际递减模型
             # RECOVER各目标位置使用marginal_factor替代线性累乘
             if atom.type and atom.type.startswith("RECOVER") and atom.quantity > 1:
@@ -1518,7 +1623,7 @@ def _shared_opt_adjustment(card: Card) -> float:
         if effect.shared_opt_group is not None:
             # 计算该effect的ICP贡献
             try:
-                eff_val = calculate_effect_icp(effect, card)
+                eff_val = calculate_effect_icp(effect, card, deck)
             except:
                 eff_val = sum(a.base_value for a in effect.atoms) * 0.5
             gid = effect.shared_opt_group
