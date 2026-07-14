@@ -758,6 +758,12 @@ class AtomEffect:
     sequential_dependency_discount: float = 1.0
     # §3.1: 目标位置（如DECK/GY/HAND/FIELD/BANISH/EXTRA_DECK等）
     target_location: str = ""
+    # P41-7新增·上下界评分：对"最多N"的上下界天花板评分
+    quantity_lower_bound: float = 0.0  # 下界估计（保守）floor(N/2)
+    quantity_upper_bound: float = 0.0  # 上界估计（天花板）N
+    quantity_estimate: float = 0.0     # 中位评分 = 0.7*下界 + 0.3*上界（带边际递减）
+    # P41-7新增·SEARCH precision multiplier替代quality_multiplier
+    search_precision_multiplier: float = 0.0  # 0.0=未设置, 否则=SEARCH子类型乘数/1.5
 
 
 @dataclass

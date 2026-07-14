@@ -345,7 +345,11 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
                     continue
                 gquality = _calculate_quality(gatom, card, effect)
                 gsource = _calculate_source(gatom)
-                gval = gbase * gquality * gsource * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
+                # P20修复·SEARCH原子使用search_precision_multiplier替代quality_multiplier
+                _eff_gquality = gquality
+                if gatom.type and gatom.type.startswith("SEARCH") and gatom.search_precision_multiplier > 0:
+                    _eff_gquality = gatom.search_precision_multiplier
+                gval = gbase * _eff_gquality * gsource * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
                 if gatom.type in ('DESTROY', 'BANISH', 'BANISH_FACEDOWN', 'SPIN', 'BOUNCE', 'TRIBUTE', 'SEND_TO_GY', 'DESTROY_MASS', 'BOUNCE_MASS'):
                     gval *= self_select_discount
                 group_icp += gval
@@ -434,7 +438,11 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
                         break
                 base = nonlinear_val * 0.4
 
-            atom_value = base * quality * source * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
+            # P20修复·SEARCH原子使用search_precision_multiplier替代quality_multiplier
+            _eff_quality = quality
+            if atom.type and atom.type.startswith("SEARCH") and atom.search_precision_multiplier > 0:
+                _eff_quality = atom.search_precision_multiplier
+            atom_value = base * _eff_quality * source * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
             if re.search(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)', effect.condition_text + effect.effect_text):
                 atom_value *= 0.80
             atom_value *= atom.sequential_dependency_discount
@@ -470,7 +478,11 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
             a_base = atom.base_value if atom.base_value != 0.0 else ATOM_BASE_VALUES.get(atom.type, 0.0)
             if a_base == 0.0:
                 continue
-            a_value = a_base * _calculate_quality(atom, card, effect) * _calculate_source(atom)
+            _a_quality = _calculate_quality(atom, card, effect)
+            # P20修复·SEARCH原子使用search_precision_multiplier替代quality_multiplier
+            if atom.type and atom.type.startswith("SEARCH") and atom.search_precision_multiplier > 0:
+                _a_quality = atom.search_precision_multiplier
+            a_value = a_base * _a_quality * _calculate_source(atom)
             a_value *= speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
             a_value *= amplification_prob
             total += a_value
@@ -741,6 +753,9 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
 
 
 def _calculate_quality(atom: AtomEffect, card: Card, effect: Effect | None = None) -> float:
+    # P20修复·SEARCH原子不使用quality_multiplier（改用search_precision_multiplier）
+    if atom.type and atom.type.startswith("SEARCH"):
+        return 1.0
     if not atom.scopes_groups:
         return 1.0
     quality = 0.0  # OR语义：各ScopeGroup取最大值

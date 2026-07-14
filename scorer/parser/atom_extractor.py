@@ -76,18 +76,72 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             atoms.append(AtomEffect(type=draw_type, base_value=base_val * qty,
                                     quantity=qty, scopes_groups=scopes))
 
-    # B. 检索
-    if re.search(r'(?:从卡组).{0,15}(?:加入手卡)', text) and not is_negate:
+    # B. 检索（§3.2.1 B SEARCH 判定边界）
+    # 提取模式：(从卡组|从自己卡组).{0,15}(加入手卡|加手|加入手牌|加入手中)
+    # 若无 "抽" 字出现，或出现 "把.*加入"（非"抽"动作）→ SEARCH
+    _search_re = re.search(r'(?:从(?:自己)?卡组).{0,15}(?:加入手卡|加手|加入手牌|加入手中)', text)
+    if _search_re and not is_negate:
+        # 子类型判定：先检测窄范围（ARCHETYPE/EXACT_NAME等），最后fallback到ANY_CARD
         st = "SEARCH_ANY_CARD"; base = 1.6
-        if re.search(r'\u300c[^\u300d]+\u300d', text): st = "SEARCH_EXACT_NAME"; base = 1.5
-        qty = int(m.group(1)) if (m := re.search(r'(\d+)张', text)) else 1
+        # 按确定性从高到低检测：
+        # 1) ARCHETYPE：带「字段」关键词或「XXX」后跟"卡"/"怪兽"（非精确卡名）
+        if re.search(r'\u300c[^\u300d]+\u300d.{0,10}(?:字段|卡[^名]|怪兽|魔法|陷阱)', text):
+            st = "SEARCH_ARCHETYPE"; base = 1.8
+        # 2) EXACT_NAME：精确指定卡名的「XXX」，且未被ARCHETYPE匹配
+        elif re.search(r'\u300c[^\u300d]+\u300d', text):
+            st = "SEARCH_EXACT_NAME"; base = 1.5
+        # 3) BY_MONSTER_CARD_TYPE
+        elif re.search(r'(?:灵摆|融合|同调|超量|链接|仪式).{0,4}怪兽.{0,10}(?:加入手卡|加手)', text):
+            st = "SEARCH_BY_MONSTER_CARD_TYPE"; base = 1.55
+        # 4) RACE
+        elif re.search(r'(?:种族|族).{0,4}[^将].{0,10}(?:加入手卡|加手)', text):
+            st = "SEARCH_RACE"; base = 1.3
+        # 5) ATTRIBUTE
+        elif re.search(r'(?:属性).{0,4}[^将].{0,10}(?:加入手卡|加手)', text):
+            st = "SEARCH_ATTRIBUTE"; base = 1.3
+        # 6) LEVEL/RANK
+        elif re.search(r'(?:等级|阶级).{0,4}[^将].{0,10}(?:加入手卡|加手)', text):
+            st = "SEARCH_LEVEL"; base = 1.2
+        # 7) ATK/DEF
+        elif re.search(r'(?:攻击力|守备力|ATK|DEF).{0,4}[^将].{0,10}(?:加入手卡|加手)', text):
+            st = "SEARCH_ATK_DEF"; base = 1.0
+        # 8) ANY_MONSTER
+        elif re.search(r'把1[张只]怪兽.{0,10}(?:加入手卡|加手)', text):
+            st = "SEARCH_ANY_MONSTER"; base = 1.5
+        qty_m = re.search(r'(\d+)张', text)
+        qty = int(qty_m.group(1)) if qty_m else 1
+        # 最多N张处理
+        max_m = re.search(r'最多(\d+)张', text)
+        if max_m:
+            max_q = int(max_m.group(1))
+            qty = max(max_q // 2, 1)
+            st = "SEARCH_MULTI" if qty > 1 else st
         scopes = extract_scope(text, card)
-        atoms.append(AtomEffect(type=st, base_value=base, quantity=qty, source_locations={"DECK"}, scopes_groups=scopes))
+        atom = AtomEffect(type=st, base_value=base, quantity=qty, source_locations={"DECK"}, scopes_groups=scopes)
+        # P20修复·自我检索/自指循环检测
+        if st == "SEARCH_EXACT_NAME":
+            name_m = re.search(r'\u300c([^\u300d]+)\u300d', text)
+            if name_m and name_m.group(1) == card.name:
+                atom.is_self_search = True
+        # P20修复·SEARCH precision multiplier替代quality_multiplier
+        _st_multipliers = {
+            "SEARCH_EXACT_NAME": 1.5, "SEARCH_ARCHETYPE": 1.8,
+            "SEARCH_RACE": 1.3, "SEARCH_ATTRIBUTE": 1.3,
+            "SEARCH_LEVEL": 1.2, "SEARCH_ATK_DEF": 1.0,
+            "SEARCH_ANY_MONSTER": 1.5, "SEARCH_BY_MONSTER_CARD_TYPE": 1.55,
+            "SEARCH_ANY_CARD": 1.6, "SEARCH_MULTI": 1.6,
+        }
+        atom.search_precision_multiplier = _st_multipliers.get(st, 1.6) / 1.5
+        atoms.append(atom)
 
-    # C. 堆墓
-    if re.search(r'从卡组.{0,20}(?:送去墓地|送入墓地)', text) and '不能' not in text[:30]:
-        qty = int(m.group(1)) if (m := re.search(r'(\d+)张', text)) else 1
-        atoms.append(AtomEffect(type="MILL_DECK_TOP", base_value=0.6, quantity=qty))
+    # C. 堆墓（§3.2.1 C MILL 判定边界）
+    # ⚠️ 否定词前置检测（P31新增·RISK-1）：在MILL正则匹配前先检查否定词
+    _mill_negation = bool(re.search(r'(?:不能|无法|不可).{0,20}(?:从卡组|从自己卡组).{0,20}(?:送去墓地|送入墓地|送墓)', text))
+    if not _mill_negation:
+        if re.search(r'(?:从(?:自己)?卡组).{0,20}(?:送去墓地|送入墓地|送墓)', text):
+            qty_m = re.search(r'(\d+)张', text)
+            qty = int(qty_m.group(1)) if qty_m else 1
+            atoms.append(AtomEffect(type="MILL_DECK_TOP", base_value=0.6, quantity=qty))
 
     # D. 回收
     if re.search(r'从(?:自己)?墓地.{0,20}(?:加入手卡|回到手卡)', text):
