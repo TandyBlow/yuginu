@@ -56,7 +56,7 @@ from parser.legacy_parser import apply_legacy_fallback
 
 from parser.meta_effect_detector import detect_passive_meta_grant
 
-from model.card import MaterialRequirement
+from model.card import MaterialRequirement, RelationalConstraintType
 
 
 
@@ -1475,6 +1475,27 @@ def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bo
             for sc in req.summon_origin_constraints
         )
         base *= min_quality
+
+    # P56-FIX-6: 关系性约束specificity折扣（spec §4.1.2）
+    # 同一关系性约束影响所有素材段，折扣乘数均匀应用到各段
+    if req.relational_constraints:
+        RELATION_DISCOUNT_MAP = {
+            RelationalConstraintType.RELATION_SAME_RACE: 0.70,
+            RelationalConstraintType.RELATION_DIFFERENT_ATTRIBUTE: 0.75,
+            RelationalConstraintType.RELATION_SAME_ATTRIBUTE: 0.65,
+            RelationalConstraintType.RELATION_LEVEL_SUM_EQ: 0.60,
+            RelationalConstraintType.RELATION_LEVEL_SUM_GE: 0.75,
+            RelationalConstraintType.RELATION_LEVEL_SUM_LE: 0.75,
+            RelationalConstraintType.RELATION_DIFFERENT_RACE: 0.70,
+            RelationalConstraintType.RELATION_DIFFERENT_NAME: 0.80,
+            RelationalConstraintType.RELATION_SAME_LEVEL: 0.65,
+            RelationalConstraintType.RELATION_ATK_SUM_GE: 0.60,
+        }
+        total_relational_discount = 1.0
+        for rc in req.relational_constraints:
+            discount = RELATION_DISCOUNT_MAP.get(rc.constraint_type, 1.0)
+            total_relational_discount *= discount
+        base *= total_relational_discount
 
     return base
 

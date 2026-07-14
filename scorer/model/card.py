@@ -1132,6 +1132,27 @@ class MaterialRequirement:
             )
             base *= min_quality
 
+        # P56-FIX-6: 关系性约束specificity折扣（spec §4.1.2）
+        # 先忽略关系性约束分别计算基础specificity，再应用关系性约束折扣因子
+        if self.relational_constraints:
+            RELATION_DISCOUNT_MAP = {
+                RelationalConstraintType.RELATION_SAME_RACE: 0.70,
+                RelationalConstraintType.RELATION_DIFFERENT_ATTRIBUTE: 0.75,
+                RelationalConstraintType.RELATION_SAME_ATTRIBUTE: 0.65,
+                RelationalConstraintType.RELATION_LEVEL_SUM_EQ: 0.60,
+                RelationalConstraintType.RELATION_LEVEL_SUM_GE: 0.75,
+                RelationalConstraintType.RELATION_LEVEL_SUM_LE: 0.75,
+                RelationalConstraintType.RELATION_DIFFERENT_RACE: 0.70,
+                RelationalConstraintType.RELATION_DIFFERENT_NAME: 0.80,
+                RelationalConstraintType.RELATION_SAME_LEVEL: 0.65,
+                RelationalConstraintType.RELATION_ATK_SUM_GE: 0.60,
+            }
+            total_relational_discount = 1.0
+            for rc in self.relational_constraints:
+                discount = RELATION_DISCOUNT_MAP.get(rc.constraint_type, 1.0)
+                total_relational_discount *= discount
+            base *= total_relational_discount
+
         return base
 
 
