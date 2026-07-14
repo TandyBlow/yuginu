@@ -263,10 +263,22 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
     if any(a.type == "TRIBUTE_SUBSTITUTE_DOUBLE" for a in all_atoms):
         roles.append("TributeFodder")
     
-    # ============ R20: GenericMaterialFodder ============
-    # §5.5 R20: 低等级+好身板+非核心卡
-    if card.card_type.name == "MONSTER" and card.level and card.level <= 4 and card.atk and card.atk >= 1500:
-        if not has_negate and not has_ss_self:
+    # ============ R20: GenericMaterialFodder（泛用素材件·P37新增·通常怪兽覆盖修复）============
+    # §5.5 R20: 核心价值在于无特殊效果但等级/种族/属性适合作为D中其他怪兽的素材
+    # 判定条件（spec §5.5 R20）：
+    # 1. C 无任何正面效果原子（或仅 BATTLE_STAT_VALUE）
+    # 2. C.card_type == MONSTER
+    # 3. C 的等级/种族/属性组合在 D 中有至少1张卡可将C用作素材（scoring层check）
+    if card.card_type.name == "MONSTER":
+        # 条件1：仅BATTLE_STAT_VALUE原子或无正面效果原子
+        has_only_battle_stat_or_empty = True
+        for a in all_atoms:
+            if a.type and a.type != "BATTLE_STAT_VALUE":
+                has_only_battle_stat_or_empty = False
+                break
+        if has_only_battle_stat_or_empty:
+            # 条件2已满足（card_type == MONSTER）
+            # 排除已被core角色覆盖的卡（Starter/Extender/Searcher等已有atomic处理）
             if "Starter" not in roles and "Extender" not in roles and "Searcher" not in roles:
                 roles.append("GenericMaterialFodder")
     
@@ -2396,8 +2408,28 @@ def calculate_active_utilization_synergy(card, deck):
     return min(2.0, active_util_score)
 
 
-# ===== P52-ARCH-2: calculate_cost_ti_score =====
+# ===== P52-ARCH-2: get_cost_ti_events / calculate_cost_ti_score =====
 # spec §2.4.2 cost→TI桥接层：计算C的cost动作触发的TI价值
+
+def get_cost_ti_events(card: Card) -> list[CostEvent]:
+    """C的cost动作产生的TI事件列表（spec §2.4.2 cost_event_to_trigger_map）
+
+    收集C的所有cost原子中的triggers_ti_events并展平返回。
+    spec对齐：cost_ti_events = get_cost_ti_events(C)
+
+    Args:
+        card: 目标卡C
+
+    Returns:
+        CostEvent列表（各CostAtom预建的triggers_ti_events的展平集合）
+    """
+    events: list[CostEvent] = []
+    for eff in card.effects:
+        for cost in eff.costs:
+            if cost.triggers_ti_events:
+                events.extend(cost.triggers_ti_events)
+    return events
+
 
 def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
     """计算C的cost动作触发的TI价值（spec §2.4.2 cost_event_to_trigger_map）
@@ -2405,7 +2437,8 @@ def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
     cost动作产生事件→匹配D中其他卡的触发条件→累计TI价值。
     与 _calc_cost_synergy_bonus 互补（后者计算协同折扣，此函数计算绝对TI分值）。
 
-    实现对照 spec chunk (lines 10301-10336)：
+    实现对照 spec chunk (lines 11001-11020)：
+    - get_cost_ti_events(C) → 获取C的cost动作产生的TI事件列表
     - trigger_matches_cost_event + event_params → 匹配cost事件类型与X的触发条件
     - violates_cost_event_constraint → 检查X的触发约束是否被cost违反
     - get_effect_value → 估算触发效果的ICP价值
@@ -2426,76 +2459,69 @@ def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
     if not deck:
         return 0.0
 
-    # cost类型→cost_event_type映射表（与spec伪码的cost_event_type对应）
-    cost_event_map = {
-        "COST_TRIBUTE": "TRIBUTE",
-        "COST_TRIBUTE_SELF": "TRIBUTE",
-        "COST_TRIBUTE_THRESHOLD": "TRIBUTE",
-        "COST_SEND_TO_GY": "SEND_TO_GY",
-        "COST_SEND_SELF_TO_GY_FROM_HAND": "SEND_TO_GY",
-        "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": "SEND_TO_GY",
-        "COST_DISCARD": "DISCARD",
-        "COST_BANISH": "BANISH",
-        "COST_BANISH_SELF": "BANISH",
-        "COST_BANISH_SELF_FROM_FIELD": "BANISH_FROM_FIELD",
-        "COST_BANISH_SELF_FROM_GY": "BANISH_FROM_GY",
-        "COST_BANISH_FROM_HAND": "BANISH",
-        "COST_BANISH_FROM_DECK_NAMED": "BANISH",
-        "COST_DESTROY_OWN": "DESTROY",
-        "COST_DETACH_XYZ_MATERIAL": "DETACH_XYZ_MATERIAL",
-        "COST_DETACH_XYZ_MATERIAL_MULTI": "DETACH_XYZ_MATERIAL",
-        "COST_RETURN_TO_HAND": "RETURN_TO_HAND",
-        "COST_RETURN_TO_DECK": "RETURN_TO_DECK",
-        "COST_SEND_SELF_TO_GY": "SEND_TO_GY",
-    }
+    # 1. 使用get_cost_ti_events获取cost事件列表（spec对齐）
+    cost_events = get_cost_ti_events(card)
+    if not cost_events:
+        return 0.0
 
+    # 2. 从cost事件中收集唯一的事件类型（含scope参数）
+    #    构建cost_event_type → (event_params, source_cost)映射
+    event_type_to_info = {}
     for eff in card.effects:
         for cost in eff.costs:
-            # 1. 确定cost_event_type
-            cost_event_type = cost_event_map.get(cost.type)
-            if not cost_event_type:
+            if not cost.triggers_ti_events:
                 continue
+            for ce in cost.triggers_ti_events:
+                et = ce.event_type
+                event_params = {
+                    'target_scope': ce.target_scope if ce.target_scope else cost.scope_constraints,
+                    'source_location': ce.source_location if ce.source_location else cost.source_location,
+                    'owner': ce.owner if ce.owner else 'OWN',
+                }
+                if et not in event_type_to_info:
+                    event_type_to_info[et] = {
+                        'event_params': event_params,
+                        'cost': cost,
+                    }
 
-            # 2. 提取cost事件的scope参数（对应spec伪码event_params）
-            event_params = {
-                'target_scope': cost.scope_constraints,
-                'source_location': cost.source_location,
-                'owner': 'OWN',
-            }
+    # 3. 在D中扫描匹配的触发条件（spec伪码的三重循环：cost_event × X × trigger_condition）
+    for cost_event_type, info in event_type_to_info.items():
+        event_params = info['event_params']
+        cost = info['cost']
 
-            # 3. 在D中扫描匹配的触发条件
-            for other in deck:
-                if other == card:
+        for other in deck:
+            if other == card:
+                continue
+            for o_eff in other.effects:
+                # 检查X的trigger_condition是否匹配cost_event_type
+                if not trigger_matches_cost_event(
+                    o_eff.trigger_condition, cost_event_type, event_params
+                ):
                     continue
-                for o_eff in other.effects:
-                    # 检查X的trigger_condition是否匹配cost_event_type
-                    if not trigger_matches_cost_event(
-                        o_eff.trigger_condition, cost_event_type, event_params
-                    ):
-                        continue
 
-                    # 检查X的触发约束是否被cost违反
-                    if violates_cost_event_constraint(
-                        getattr(o_eff, 'trigger_constraint', None), cost
-                    ):
-                        continue
+                # 检查X的触发约束是否被cost违反
+                if violates_cost_event_constraint(
+                    getattr(o_eff, 'trigger_constraint', None), cost
+                ):
+                    continue
 
-                    # 估算触发价值（复用get_effect_value）
-                    triggered_value = get_effect_value(other, o_eff)
+                # 估算触发价值（复用get_effect_value）
+                triggered_value = get_effect_value(other, o_eff)
 
-                    # timing_modifier: 场合(IF)→1.0, 时(WHEN)→0.6
-                    tw = o_eff.timing_word.name if hasattr(o_eff.timing_word, 'name') else ''
-                    timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)
+                # timing_modifier: 场合(IF)→1.0, 时(WHEN)→0.6
+                tw = o_eff.timing_word.name if hasattr(o_eff.timing_word, 'name') else ''
+                timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)
 
-                    # trigger_prob: 必发→1.0, 选发→0.9（spec伪码对齐）
-                    trigger_prob = 1.0 if o_eff.is_mandatory else 0.9
+                # trigger_prob: 必发→1.0, 选发→0.9（spec伪码对齐）
+                trigger_prob = 1.0 if o_eff.is_mandatory else 0.9
 
-                    # cost_as_effect_flag加权
-                    cost_weight = 0.70 if cost.cost_as_effect_flag else 0.30
+                # cost_as_effect_flag加权（P52-ARCH-4：普通cost×0.30，cost即价值×0.70）
+                cost_weight = 0.70 if cost.cost_as_effect_flag else 0.30
 
-                    cost_ti_score += triggered_value * trigger_prob * timing_mod * cost_weight
+                # 传导效率公式：chain_efficiency += triggered_value × trigger_prob × cost_weight
+                cost_ti_score += triggered_value * trigger_prob * timing_mod * cost_weight
 
-                    # 每对cost-other只计一次
-                    break
+                # 每对cost_event-other只计一次
+                break
 
     return min(3.0, cost_ti_score)

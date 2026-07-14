@@ -524,6 +524,8 @@ class AtomType(Enum):
     # P53-ARCH-8: ATK/DEF变成（绝对数值变更，区别于GAIN的相对增减）
     ATK_BECOME = auto()
     DEF_BECOME = auto()
+    # P38: 卡片自身基础身板数值（非效果产出的ATK/DEF值，用于GenericMaterialFodder判定）
+    BATTLE_STAT_VALUE = auto()
     # ── 战斗 ──
     MULTI_ATTACK = auto()
     EXTRA_ATTACK = auto()
