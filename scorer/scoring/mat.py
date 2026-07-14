@@ -515,7 +515,22 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
             if e.trigger_condition is not None:
                 tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
                 if tc_name == "ON_OTHER_CARD_ACTIVATE" and o_j.card_type == CardType.MONSTER:
-                    continue
+                    # P52/ARCH-2: CHAIN_REFERENCE检查——若去除范围仅限"发动中的卡"
+                    # （ScopeCondition.scope_type == "CHAIN_REFERENCE" value=="TRIGGERING_EFFECT"）
+                    # 则不能用于去除未发动效果的高核心怪兽；
+                    # 但若有其他scope（如"场上1张卡"），可在对方发动其他卡时连锁去除该怪兽。
+                    only_chain_ref = True
+                    if a.scopes_groups:
+                        for sg in a.scopes_groups:
+                            has_non_chain_ref = any(
+                                sc.scope_type != "CHAIN_REFERENCE"
+                                for sc in sg
+                            )
+                            if has_non_chain_ref:
+                                only_chain_ref = False
+                                break
+                    if only_chain_ref:
+                        continue
 
             # 3. 检查O_j的保护
             o_j_protected = False

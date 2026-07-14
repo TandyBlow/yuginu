@@ -574,6 +574,18 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type="SS_SELF_FROM_PENDULUM_ZONE", base_value=1.1, source_locations={"FIELD"}, scopes_groups=scopes, rider=rider))
         else:
             atoms.append(AtomEffect(type="SS_SELF_FROM_HAND", base_value=0.8, source_locations={"HAND"}, scopes_groups=scopes, rider=rider))
+    # 自身特召（无来源修饰词——如"这张卡特殊召唤"，从上下文推断来源）
+    # P84-FIX: 匹配"这张卡特殊召唤"（无从手卡/可以等修饰词），避免因文本中其他来源词（如"从卡组"用于不同动作）导致完全遗漏
+    if not re.search(r'(?:这张卡|此卡).{0,15}(?:从手卡|可以).{0,10}特殊召唤', text) and \
+       re.search(r'(?:这张卡|此卡).{0,15}特殊召唤', text):
+        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+        # 上下文来源推断
+        if '墓地' in text or ('破坏' in text and '特殊召唤' in text):
+            atoms.append(AtomEffect(type="SS_SELF_FROM_GY", base_value=1.5, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
+        elif '除外' in text:
+            atoms.append(AtomEffect(type="SS_SELF_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes, rider=rider))
+        else:
+            atoms.append(AtomEffect(type="SS_SELF_FROM_HAND", base_value=0.8, source_locations={"HAND"}, scopes_groups=scopes, rider=rider))
     # Token / 衍生物
     if '衍生物' in text or 'token' in text.lower():
         qty = int(m.group(1)) if (m := re.search(r'(\d+)只', text)) else 1
@@ -788,10 +800,19 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
 
     if not any(t and (t.startswith('SS_') or 'SUMMON' in t) for t in existing):
         if '特殊召唤' in text and not re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组)', text):
-            # P58-FIX: Skip bare SS when '特殊召唤' is part of a multi-summon
-            # trigger condition (e.g. "召唤·反转召唤·特殊召唤の场合" or "召唤·特殊召唤的场合")
+            # P58-FIX: Skip bare SS when '特殊召唤' is part of a trigger condition
+            # (e.g. "召唤·反转召唤·特殊召唤の场合", "召唤·特殊召唤的场合",
+            #  "对方把怪兽特殊召唤时" (card 359563 入魔梦魇骑士))
             # — these describe events involving OTHER monsters, not this card's action.
             if re.search(r'召唤(?:·反转召唤)?·特殊召唤', text):
+                pass
+            # Extended P88: skip when 特殊召唤 appears in opponent-action trigger
+            # like "对方把怪兽特殊召唤时" or "对手特殊召唤した場合"
+            elif re.search(r'(?:对方|对手).{0,30}特殊召唤(?:时|した|する|的场合|場合)', text):
+                pass
+            # Extended P88: skip general trigger-condition patterns like
+            # "特殊召唤时", "特殊召唤的场合" (these describe WHEN, not an action)
+            elif re.search(r'特殊召唤(?:时|した|する|的场合|場合)', text):
                 pass
             elif '自己场上' in text:
                 atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=0.8, source_locations={'HAND'}))
