@@ -11,8 +11,8 @@ from utils import clamp, converge_factor_for_threshold
 
 def calculate_efficiency(card: Card, deck: list[Card] | None = None) -> float:
     """计算D₅ EFF (0~10)
-    P52-FIX-5: EFF分母纳入conditional_cost_penalty
-    cost_effective × (1 - availability_factor)
+    P53-ARCH-6-SPEC: availability_factor作为概率折扣直接乘（spec §3.4.5）
+    cost_actual = cost_effective × availability_factor
     P52-ARCH-4: deck参数用于cost_as_effect_flag检测传递
     P56-FIX-4: EFF分母纳入named_card_slot_cost（卡位机会成本）
     """
@@ -74,12 +74,10 @@ def calculate_efficiency(card: Card, deck: list[Card] | None = None) -> float:
             if cost.type == "COST_BANISH_FROM_DECK_NAMED":
                 if cost.scope and cost.scope.scope_type == "EXACT_NAME":
                     cost_effective *= 1.25  # 额外确定性损失惩罚
-            # P52-FIX-5: conditional_cost_penalty
-            # 反映"成本不是随时可支付"的经济代价
-            # 注：公式使用cost_effective（含所有修正）而非raw_cost
-            if cost.availability_factor < 1.0:
-                conditional_penalty = cost_effective * (1.0 - cost.availability_factor)
-                cost_effective += conditional_penalty
+            # P53-ARCH-6-SPEC: availability_factor作为概率折扣直接乘（spec §3.4.5）
+            # cost_actual = cost_effective × availability_factor
+            # deckbuilding_av×gameplay_av已在P56-FIX-1中作为乘法应用，此处不再重复
+            # 移除P52-FIX-5的惩罚加法模型，对齐spec的概率折扣模型
             total_cost += cost_effective
     
     # 隐性cost：通召权消耗
