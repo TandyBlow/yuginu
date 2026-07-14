@@ -110,28 +110,31 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             st = "SEARCH_ANY_MONSTER"; base = 1.5
         qty_m = re.search(r'(\d+)张', text)
         qty = int(qty_m.group(1)) if qty_m else 1
-        # 最多N张处理
+        # 最多N张处理（P41-7上下界评分 + SEARCH_MULTI min(N,2) 上限）
+        _orig_st = st  # 保存原始子类型（SEARCH_MULTI覆写前）
         max_m = re.search(r'最多(\d+)张', text)
         if max_m:
             max_q = int(max_m.group(1))
-            qty = max(max_q // 2, 1)
-            st = "SEARCH_MULTI" if qty > 1 else st
+            # P41-7: 记录上下界
+            cautious_estimate = max(1, max_q // 2)
+            ceil_estimate = max_q
+            qty = min(max_q, 2)  # SEARCH_MULTI: 乘数 × min(N, 2)
+            st = "SEARCH_MULTI"
         scopes = extract_scope(text, card)
         atom = AtomEffect(type=st, base_value=base, quantity=qty, source_locations={"DECK"}, scopes_groups=scopes)
+        # P41-7新增·上下界评分字段（供ICP聚合使用）
+        if max_m:
+            atom.quantity_lower_bound = cautious_estimate
+            atom.quantity_upper_bound = ceil_estimate
+            atom.quantity_estimate = 0.7 * cautious_estimate + 0.3 * ceil_estimate
         # P20修复·自我检索/自指循环检测
-        if st == "SEARCH_EXACT_NAME":
+        if _orig_st == "SEARCH_EXACT_NAME":
             name_m = re.search(r'\u300c([^\u300d]+)\u300d', text)
             if name_m and name_m.group(1) == card.name:
                 atom.is_self_search = True
         # P20修复·SEARCH precision multiplier替代quality_multiplier
-        _st_multipliers = {
-            "SEARCH_EXACT_NAME": 1.5, "SEARCH_ARCHETYPE": 1.8,
-            "SEARCH_RACE": 1.3, "SEARCH_ATTRIBUTE": 1.3,
-            "SEARCH_LEVEL": 1.2, "SEARCH_ATK_DEF": 1.0,
-            "SEARCH_ANY_MONSTER": 1.5, "SEARCH_BY_MONSTER_CARD_TYPE": 1.55,
-            "SEARCH_ANY_CARD": 1.6, "SEARCH_MULTI": 1.6,
-        }
-        atom.search_precision_multiplier = _st_multipliers.get(st, 1.6) / 1.5
+        # 使用实际的subtype base计算precision（而非SEARCH_MULTI的固定值1.6）
+        atom.search_precision_multiplier = base / 1.5
         atoms.append(atom)
 
     # C. 堆墓（§3.2.1 C MILL 判定边界）

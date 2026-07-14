@@ -448,6 +448,17 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
             atom_value *= atom.sequential_dependency_discount
             if atom.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
                 atom_value *= self_select_discount
+            # P20修复·自我检索/自指循环检测：自维持溢价 ×1.3 + 闭环价值
+            if atom.is_self_search:
+                # ×1.3 自维持溢价（§3.2.1 B SEARCH 自指循环检测-1）
+                atom_value *= 1.3
+                # 闭环价值：SEARCH_EXACT_NAME基准(1.5) × (N-1) × 0.15，上限×1.0
+                # 默认假设投入3张（标准构筑）；同名卡密度修正见§3.2.1-3
+                deck_n = 3
+                loop_count = max(0, deck_n - 1)
+                loop_value = 1.5 * loop_count * 0.15
+                loop_value = min(loop_value, 1.0)
+                atom_value += loop_value
             total += atom_value
             max_atom_value = max(max_atom_value, atom_value)
 
