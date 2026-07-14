@@ -42,10 +42,19 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
             # 检查后面是否紧跟"怪兽"/"卡" → 字段引用
             after = text[m.end():m.end()+5]
             if re.match(r'(?:怪兽|卡|魔法|陷阱)', after):
-                # 「XX」怪兽 = 字段引用，非精确卡名
+                # 「XX」怪兽 / 「XX」卡 = 字段引用，非精确卡名
                 if name not in archetype_ref_names:
                     archetype_ref_names.add(name)
-                    primary.append(ScopeCondition(scope_type="ARCHETYPE", value=name))
+                    # 区分ARCHETYPE_CARD（"字段卡"含魔陷） vs ARCHETYPE_MONSTER（"字段怪兽"仅怪兽）
+                    if re.match(r'卡(?!组|片)', after):
+                        # 「XX」卡 → ARCHETYPE_CARD（含怪兽+魔法+陷阱，范围更广）
+                        primary.append(ScopeCondition(scope_type="ARCHETYPE_CARD", value=name))
+                    elif re.match(r'怪兽', after):
+                        # 「XX」怪兽 → ARCHETYPE_MONSTER（仅字段怪兽，范围较窄）
+                        primary.append(ScopeCondition(scope_type="ARCHETYPE_MONSTER", value=name))
+                    else:
+                        # 「XX」魔法 / 「XX」陷阱 等 → 保持ARCHETYPE通用
+                        primary.append(ScopeCondition(scope_type="ARCHETYPE", value=name))
             else:
                 primary.append(ScopeCondition(scope_type="EXACT_NAME", value=name))
 

@@ -148,20 +148,66 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
 
     # C. 堆墓（§3.2.1 C MILL 判定边界）
     # ⚠️ 否定词前置检测（P31新增·RISK-1）：在MILL正则匹配前先检查否定词
-    _mill_negation = bool(re.search(r'(?:不能|无法|不可).{0,20}(?:从卡组|从自己卡组).{0,20}(?:送去墓地|送入墓地|送墓)', text))
+    _mill_negation = bool(re.search(r'(?:不能|无法|不可).{0,20}(?:从卡组|从自己卡组|从对手卡组|从对方卡组|从手卡).{0,20}(?:送去墓地|送入墓地|送墓)', text))
     if not _mill_negation:
-        if re.search(r'(?:从(?:自己)?卡组).{0,20}(?:送去墓地|送入墓地|送墓)', text):
+        # 提取scope（供scopes_groups使用，区分ARCHETYPE_CARD/ARCHETYPE_MONSTER及源位置）
+        mill_scopes = extract_scope(text, card)
+        # 对手卡组堆墓（削卡）
+        if re.search(r'从(?:对方|对手)卡组.{0,20}(?:送去墓地|送入墓地|送墓)', text):
             qty_m = re.search(r'(\d+)张', text)
             qty = int(qty_m.group(1)) if qty_m else 1
-            atoms.append(AtomEffect(type="MILL_DECK_TOP", base_value=0.6, quantity=qty))
+            atoms.append(AtomEffect(type="MILL_OPPONENT_DECK", base_value=1.8, quantity=qty,
+                                    source_locations={"DECK"}, scopes_groups=mill_scopes))
+        # 从手卡堆墓
+        elif re.search(r'从手卡.{0,20}(?:送去墓地|送入墓地|送墓)', text):
+            qty_m = re.search(r'(\d+)张', text)
+            qty = int(qty_m.group(1)) if qty_m else 1
+            atoms.append(AtomEffect(type="MILL_HAND", base_value=0.3, quantity=qty,
+                                    source_locations={"HAND"}, scopes_groups=mill_scopes))
+        # 从自己卡组堆墓
+        elif re.search(r'(?:从(?:自己)?卡组).{0,20}(?:送去墓地|送入墓地|送墓)', text):
+            qty_m = re.search(r'(\d+)张', text)
+            qty = int(qty_m.group(1)) if qty_m else 1
+            # 盲堆：从卡组上面（最上方）
+            if re.search(r'卡组.{0,4}(?:最上[方边]|上面)', text):
+                atoms.append(AtomEffect(type="MILL_DECK_TOP", base_value=0.6, quantity=qty,
+                                        source_locations={"DECK"}, scopes_groups=mill_scopes))
+            # 精确指定：带「字段」或指定卡名
+            elif re.search(r'「[^」]+」.{0,10}(?:送去墓地|送入墓地|送墓)', text):
+                atoms.append(AtomEffect(type="MILL_DECK_EXACT", base_value=1.5, quantity=qty,
+                                        source_locations={"DECK"}, scopes_groups=mill_scopes))
+            # 范围指定：种族·属性·等级·卡种等
+            elif re.search(r'(?:种族|属性|等级|阶级|攻[击]?[力]?|守[备]?[力]?|怪兽|魔法|陷阱|灵摆|融合|同调|超量|链接|仪式).{0,10}(?:送去墓地|送入墓地|送墓)', text):
+                atoms.append(AtomEffect(type="MILL_DECK_RANGE", base_value=1.2, quantity=qty,
+                                        source_locations={"DECK"}, scopes_groups=mill_scopes))
+            # 默认：盲堆
+            else:
+                atoms.append(AtomEffect(type="MILL_DECK_TOP", base_value=0.6, quantity=qty,
+                                        source_locations={"DECK"}, scopes_groups=mill_scopes))
 
-    # D. 回收
-    if re.search(r'从(?:自己)?墓地.{0,20}(?:加入手卡|回到手卡)', text):
-        atoms.append(AtomEffect(type="RECOVER_TO_HAND", base_value=1.5, source_locations={"GY"}))
-    elif re.search(r'从除外.{0,20}(?:加入手卡|回到手卡)', text):
-        atoms.append(AtomEffect(type="RECOVER_TO_HAND", base_value=1.5, source_locations={"BANISH"}))
-    elif re.search(r'从(?:自己)?墓地.{0,20}(?:回到卡组|返回卡组)', text):
-        atoms.append(AtomEffect(type="RECOVER_TO_DECK", base_value=0.8, source_locations={"GY"}))
+    # D. 回收（§3.2.1 D RECOVER 判定边界）
+    # 提取正则：(从(自己)?墓地|从除外(状态)?).{0,20}(加入手卡|回到手卡|特殊召唤|回到卡组|返回卡组|回到额外卡组|返回额外卡组|送去墓地|送入墓地)
+    _recover_matches = [
+        # 回手
+        (r'从(?:自己)?墓地.{0,20}(?:加入手卡|回到手卡)', 'RECOVER_TO_HAND', 1.5, {'GY'}),
+        (r'从除外(?:状态)?.{0,20}(?:加入手卡|回到手卡)', 'RECOVER_TO_HAND', 1.5, {'BANISH'}),
+        # 回卡组
+        (r'从(?:自己)?墓地.{0,20}(?:回到卡组|返回卡组)', 'RECOVER_TO_DECK', 0.8, {'GY'}),
+        (r'从除外(?:状态)?.{0,20}(?:回到卡组|返回卡组)', 'RECOVER_TO_DECK', 0.8, {'BANISH'}),
+        # 回额外卡组
+        (r'从(?:自己)?墓地.{0,20}(?:回到额外卡组|返回额外卡组)', 'RECOVER_TO_EXTRA', 1.0, {'GY'}),
+        (r'从除外(?:状态)?.{0,20}(?:回到额外卡组|返回额外卡组)', 'RECOVER_TO_EXTRA', 1.0, {'BANISH'}),
+        # 回场（特殊召唤）
+        (r'从(?:自己)?墓地.{0,20}(?:特殊召唤)', 'RECOVER_TO_FIELD', 2.0, {'GY'}),
+        (r'从除外(?:状态)?.{0,20}(?:特殊召唤)', 'RECOVER_TO_FIELD', 2.0, {'BANISH'}),
+        # 从除外到墓地
+        (r'从除外(?:状态)?.{0,20}(?:回到墓地|返回墓地|送去墓地|送入墓地)', 'RECOVER_BANISH_TO_GY', 1.2, {'BANISH'}),
+    ]
+    for pattern, rtype, rvalue, rsrc in _recover_matches:
+        if re.search(pattern, text):
+            qty_m = re.search(r'(\d+)张', text)
+            qty = int(qty_m.group(1)) if qty_m else 1
+            atoms.append(AtomEffect(type=rtype, base_value=rvalue, quantity=qty, source_locations=rsrc))
 
     # E. 特殊召唤
     if '特殊召唤' in text:
@@ -418,7 +464,7 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes))
     elif '在自己场上特殊召唤' in text and ('墓地' in text or '墓' in text):
         atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes))
-    elif re.search(r'从除外.{0,20}特殊召唤', text):
+    elif re.search(r'从除外(?:状态)?.{0,20}特殊召唤', text):
         atoms.append(AtomEffect(type="SS_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes))
     elif re.search(r'从额外卡组.{0,20}特殊召唤', text):
         rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None

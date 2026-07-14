@@ -21,6 +21,40 @@ from probability_tables import (
 from utils import clamp, lookup_norm
 
 
+def _marginal_factor_recover(N: int, target_location: str) -> float:
+    """RECOVER边际递减因子（§3.2.1 D RECOVER边际递减模型）
+
+    当 RECOVER 回收多张卡（≥2张）时，适用边际递减模型，防止线性累乘导致价值虚高。
+    不同目标位置的边际递减曲线不同。
+    """
+    if target_location in ("RECOVER_TO_HAND", "RECOVER_TO_FIELD"):
+        # 回手/回场：每张都可直接利用，边际递减较慢
+        if N <= 3:
+            return N
+        elif N <= 6:
+            return 3 + (N - 3) * 0.7
+        else:
+            return 3 + 3 * 0.7 + (N - 6) * 0.5
+    elif target_location == "RECOVER_TO_DECK":
+        # 回卡组：需再检索/抽到，边际递减较快
+        if N <= 2:
+            return N
+        elif N <= 5:
+            return 2 + (N - 2) * 0.6
+        else:
+            return 2 + 3 * 0.6 + (N - 5) * 0.35
+    elif target_location == "RECOVER_TO_EXTRA":
+        # 回额外：介于回卡组和回手之间
+        if N <= 2:
+            return N
+        elif N <= 5:
+            return 2 + (N - 2) * 0.65
+        else:
+            return 2 + 3 * 0.65 + (N - 5) * 0.40
+    else:  # RECOVER_BANISH_TO_GY 等中间态
+        return N
+
+
 def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
     """计算D₁ ICP（0~10）
     P52-ARCH-4: deck参数用于cost_as_effect_flag的精确检测
@@ -367,7 +401,11 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
             source = _calculate_source(atom)
             if atom.rider == Rider.RIDER_IGNORE_SUMMON_COND:
                 base *= 1.5
-            if atom.quantity > 1:
+            # P19-FIX: RECOVER多张边际递减模型
+            # RECOVER各目标位置使用marginal_factor替代线性累乘
+            if atom.type and atom.type.startswith("RECOVER") and atom.quantity > 1:
+                base *= _marginal_factor_recover(atom.quantity, atom.type)
+            elif atom.quantity > 1:
                 if atom.quantity >= 99:
                     base *= 2.5
                 elif atom.quantity > 3:
@@ -781,6 +819,16 @@ def _calculate_quality(atom: AtomEffect, card: Card, effect: Effect | None = Non
                 composite_key = f"{st}_{scope.value}"
                 if composite_key in QUALITY:
                     lookup_key = composite_key
+            # §3.2.1 A MILL: 堆墓操作的ARCHETYPE_CARD/ARCHETYPE_MONSTER scope quality
+            # 使用spec定义的1.0/0.9（而非QUALITY表中SEARCH导向的0.60/0.55）
+            # 因为堆墓到墓地几乎总是可用资源，字段限定不降低价值
+            if atom.type and atom.type.startswith("MILL"):
+                if st == "ARCHETYPE_CARD":
+                    scope_qualities.append(1.0)
+                    continue
+                elif st == "ARCHETYPE_MONSTER":
+                    scope_qualities.append(0.9)
+                    continue
             scope_qualities.append(QUALITY.get(lookup_key, 1.0))
         # §3.1 AND组: quality_of(group) = min(各scope类型乘数) × 0.85^(n-1)
         gq = min(scope_qualities) if scope_qualities else 1.0
