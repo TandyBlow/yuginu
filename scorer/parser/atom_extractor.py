@@ -513,6 +513,15 @@ def _extract_place(atoms: list[AtomEffect], text: str, card: Card):
 
 def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     """完整特殊召唤子类型区分"""
+    # P88-FIX-2: Skip SS extraction when '特殊召唤' appears in trigger-condition context
+    # (e.g. "对方把怪兽特殊召唤时", "特殊召唤的场合", "对手が特殊召唤した場合")
+    # These describe events involving OTHER monsters, not this card's action.
+    if re.search(r'(?:对方|对手).{0,40}特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
+        return
+    if re.search(r'(?:召唤(?:·反转召唤)?·特殊召唤|特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際))', text):
+        # Check: if the text also contains a clear SS action (从+source), don't skip
+        if not re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组).{0,20}特殊召唤', text):
+            return
     scopes = extract_scope(text, card)
 
     # 正规召唤（优先级最高）
@@ -808,11 +817,12 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
                 pass
             # Extended P88: skip when 特殊召唤 appears in opponent-action trigger
             # like "对方把怪兽特殊召唤时" or "对手特殊召唤した場合"
-            elif re.search(r'(?:对方|对手).{0,30}特殊召唤(?:时|した|する|的场合|場合)', text):
+            elif re.search(r'(?:对方|对手).{0,30}特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
                 pass
             # Extended P88: skip general trigger-condition patterns like
             # "特殊召唤时", "特殊召唤的场合" (these describe WHEN, not an action)
-            elif re.search(r'特殊召唤(?:时|した|する|的场合|場合)', text):
+            # Allow optional intervening words like 成功 between 特殊召唤 and the trigger suffix
+            elif re.search(r'特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
                 pass
             elif '自己场上' in text:
                 atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=0.8, source_locations={'HAND'}))
