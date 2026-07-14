@@ -940,6 +940,8 @@ class Effect:
     source: str = ""  # "MONSTER_TEXT" / "PENDULUM_TEXT" / "SELF_LOCK_EXTRACTED"
     # P55-ARCH-2: 条件性效果增强
     conditional_amplification: Optional[ConditionalEffectAmplification] = None
+    # §2.6 规则6: ConditionalEnhancement——"再"前缀素材条件增强
+    conditional_enhancement: Optional[ConditionalEffectAmplification] = None
     # P55-ARCH-2: 条件性增强的原始condition文本（用于后续原子重新解析）
     amplification_original_text: str = ""
     # P54-FIX-5: 共享OPT标记

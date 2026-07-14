@@ -23,6 +23,12 @@ DEFAULT_SCOPE_GENERIC_ALL: list[ScopeCondition] = [
 ]
 """照应词无可用antecedent时的fallback scope条件。"""
 
+# 照应词前缀集合——用于排除非实体描述的匹配（§2.6.1）
+ANAPHORA_PREFIXES: set[str] = {
+    '那些', '那只', '那个', '这张', '这类', '该', '其',
+    '这些', '这个', '该怪兽', '该卡',
+}
+
 
 def log_warning(message: str) -> None:
     """记录照应词解析警告。"""
@@ -103,12 +109,14 @@ def replace_anaphora_with_scopes(anaphora: dict, scopes: list[ScopeCondition]) -
 def find_recent_countable_entity(text: str, search_from_end: bool = False,
                                   exclude: Optional[list[dict]] = None) -> Optional[dict]:
     """
-    从文本中搜索最近的可数实体描述，排除已消费实体。
+    从文本中搜索最近的可数实体描述，排除已消费实体和照应词本身。
     
     可数实体描述模式：
     - "[数量]只[scope]怪兽" (如"3只自己的机械族怪兽")
     - "[数量]张[scope]卡" (如"1张对方场上的魔法卡")
     - "[条件]的[类型]怪兽" (如"连接状态的表侧表示怪兽")
+    
+    排除：以照应词前缀（那些/那只/那个等）开头的匹配，避免将照应词误认为实体描述。
     
     返回: dict {"text": str, "offset": int, "source_field": str} | None
     """
@@ -119,10 +127,14 @@ def find_recent_countable_entity(text: str, search_from_end: bool = False,
     if not matches:
         return None
     
-    # 从后向前遍历（找"最近"的），跳过已消费
+    # 从后向前遍历（找"最近"的），跳过已消费和照应词
     for m in reversed(matches):
+        matched_text = m.group(0)
+        # 跳过照应词匹配（如"那些怪兽"→非实体描述）
+        if any(matched_text.startswith(prefix) for prefix in ANAPHORA_PREFIXES):
+            continue
         entity_info = {
-            'text': m.group(),
+            'text': matched_text,
             'offset': m.start(),
             'source_field': '...',  # caller填充真实source
         }
@@ -210,11 +222,11 @@ def resolve_anaphoric_references_consuming(effect_text: str, condition_text: str
     P55-FIX-2升级版解析算法：显式追踪已消费的antecedent实体。
 
     按照照应词在effect_text中出现的先后顺序逐一解析，
-    搜索优先级（P55-FIX-2显式定义）：
-      优先级1：当前effect_text中照应词位置之前的部分（前向搜索）
-      优先级2：condition_text中从末尾向前搜索
-      优先级3：cost_text中从末尾向前搜索
-    三个字段的搜索均受consumed_entities约束——跳过已消费实体。
+    按文本顺序（condition_text → cost_text → effect_text片段）合并后从后向前
+    搜索最近的可数非指代实体描述（§2.6.1 "最近的可数实体"规则）。
+
+    与P54-ARCH-3的顺序回溯算法兼容：回溯搜索域为文本顺序合并的全文，
+    从照应词位置向前回溯，而非按字段优先级硬编码搜索。
 
     返回 consumed_entities 列表，每个元素为：
       {"source": str, "offset": int, "entity_text": str, "entity_scopes": list[ScopeCondition]}
@@ -225,35 +237,52 @@ def resolve_anaphoric_references_consuming(effect_text: str, condition_text: str
     text_shift = 0
     modified_effect = effect_text
 
+    # 文本顺序合并的基偏移量
+    cond_base = 0
+    cost_base = len(condition_text)
+    eff_base = len(condition_text) + len(cost_text)
+
     # 按照照应词在effect_text中出现的先后顺序逐一解析
     anaphora_occurrences = find_all_anaphora_in_order(effect_text)
 
     for anaphora in anaphora_occurrences:
-        # === 搜索优先级（P55-FIX-2显式定义）===
-        antecedent = None
+        # === 按文本顺序合并回溯域：condition_text + cost_text + effect_text[:position] ===
+        anaphora_combined_pos = eff_base + anaphora['position']
 
-        # 优先级1：effect_text中前向搜索
+        # 从三个字段分别搜素候选，记录其在合并文本中的绝对位置
+        candidates = []
+
+        # effect_text前缀片段
         text_before_anaphora = effect_text[:anaphora['position']]
         candidate = find_recent_countable_entity(text_before_anaphora, exclude=consumed_entities)
         if candidate:
+            candidate['combined_pos'] = eff_base + candidate['offset']
             candidate['source_field'] = 'effect_text'
-            antecedent = candidate
+            candidates.append(candidate)
 
-        # 优先级2：condition_text中后向搜索
-        if not antecedent and condition_text:
+        # condition_text
+        if condition_text:
             candidate = find_recent_countable_entity(condition_text, search_from_end=True,
                                                       exclude=consumed_entities)
             if candidate:
+                candidate['combined_pos'] = cond_base + candidate['offset']
                 candidate['source_field'] = 'condition_text'
-                antecedent = candidate
+                candidates.append(candidate)
 
-        # 优先级3：cost_text中后向搜索
-        if not antecedent and cost_text:
+        # cost_text
+        if cost_text:
             candidate = find_recent_countable_entity(cost_text, search_from_end=True,
                                                       exclude=consumed_entities)
             if candidate:
+                candidate['combined_pos'] = cost_base + candidate['offset']
                 candidate['source_field'] = 'cost_text'
-                antecedent = candidate
+                candidates.append(candidate)
+
+        # 选择距离照应词最近（combined_pos最大且小于照应词位置）的候选
+        antecedent = None
+        valid_candidates = [c for c in candidates if c['combined_pos'] < anaphora_combined_pos]
+        if valid_candidates:
+            antecedent = max(valid_candidates, key=lambda c: c['combined_pos'])
 
         if antecedent:
             # 从antecedent文本构建scope条件

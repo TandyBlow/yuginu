@@ -1643,9 +1643,9 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
         amplified_atoms = extract_atoms(zaipart, card)
 
-        if eff.conditional_amplification is None:
+        if eff.conditional_enhancement is None:
 
-            eff.conditional_amplification = ConditionalEffectAmplification(
+            ca = ConditionalEffectAmplification(
 
                 base_atoms=eff.atoms.copy(),
 
@@ -1658,6 +1658,8 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
                 P_amplification_condition_met=estimate_P_material(m.group(1), None),
 
             )
+            eff.conditional_enhancement = ca
+            eff.conditional_amplification = ca
 
 
 
@@ -2142,9 +2144,10 @@ def extract_conditional_amplification(effect, card):
     )
 
     # 仅当effect未匹配其他条件结构时触发（优先级互斥）
+    # 匹配§2.6规则11: check conditional_enhancement（规则6）·conditional_groups（规则7）·conditional_effect_grant（规则8）
     if (effect.conditional_groups
-            or effect.conditional_effect_grant
-            or effect.conditional_amplification is not None):
+            or effect.conditional_enhancement
+            or effect.conditional_effect_grant):
         return  # 已匹配更高优先级的条件结构
 
     for pattern, amp_type in [
