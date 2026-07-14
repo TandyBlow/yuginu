@@ -24,7 +24,7 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     - CANNOT_BE_ATTACK_TARGET
     """
     import re
-    from model.card import AtomEffect, ScopeCondition, CardType, MonsterType
+    from model.card import AtomEffect, ScopeCondition, CardType, MonsterType, TargetOwner
     
     existing = {a.type for a in atoms if a.type}
     scopes = _get_scopes_for_extraction(text, card)
@@ -131,7 +131,7 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     # EQUIP_OPPONENT: 「把这张卡当作装备卡使用给对方场上的怪兽装备」
     if re.search(r'(?:给|对)对方.{0,10}(?:怪兽|场上).{0,10}装备', text):
         atoms.append(AtomEffect(type='EQUIP_OPPONENT', base_value=1.5,
-                                target_owner='OPPONENT', data_source_layer='L0_TEXT_EXTRACTABLE'))
+                                target_owner=TargetOwner.OPPONENT, data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # EQUIP_FROM_FIELD_TO_SELF: 「把自己场上1只怪兽当作装备卡使用给这张卡装备」
     if re.search(r'把自己场上.{0,10}(?:怪兽|卡).{0,10}当作装备卡.{0,5}给这张卡装备', text):
@@ -202,6 +202,7 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     # 双方全部/所有破坏
     if re.search(r'双方.{0,10}(?:全部|所有).{0,5}破坏', text):
         atoms.append(AtomEffect(type='DESTROY_MASS', base_value=3.5, quantity=3,
+                                target_owner=TargetOwner.BOTH,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # 回到手卡（完整语境——非cost）
     if re.search(r'选.{0,20}(?:回到手卡|回到卡组|回到持有者手卡|回到持有者卡组)', text) and '对方' in text:

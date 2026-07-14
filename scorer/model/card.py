@@ -196,6 +196,15 @@ class SummonOrigin(Enum):
     ANY = auto()
 
 
+class TargetOwner(Enum):
+    """P20修复·DESTROY原子：破坏对象的所有者"""
+    OWN = auto()              # 仅破坏自己卡
+    OPPONENT = auto()         # 仅破坏对方卡（默认）
+    ANY = auto()              # 不区分所有者
+    BOTH = auto()             # 双方对称破坏
+    SELF = auto()             # 自身（SS_TOKEN等使用）
+
+
 class TriggerSubject(Enum):
     """P56-ARCH-2: 触发效果主语分类器"""
     OPPONENT = auto()         # "对方"
@@ -726,7 +735,7 @@ class AtomEffect:
     is_self_search: bool = False
     is_targeting: bool = False     # 是否取对象（由targets_how推断，True=TargetType.OBJECT）
     is_self: bool = False          # 是否作用于自身
-    target_owner: str = ""  # OWN / OPPONENT / ANY / BOTH
+    target_owner: TargetOwner = TargetOwner.OPPONENT  # DESTROY/BOUNCE等所有者的枚举
     battle_position: BattlePosition | None = None  # 特殊召唤时的初始表示形式（FACEUP_ATTACK / FACEUP_DEFENSE / FACEDOWN_DEFENSE）
     duration: str = ""
     # P47-SYSFIX-GAP1: 保护目标的区分——SELF(自身保护) vs SCOPE_OTHERS(授予他人) vs SCOPE_ALL(全体含自身)

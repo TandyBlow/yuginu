@@ -4,7 +4,7 @@ parser/atom_extractor.py — 原子效果提取
 """
 
 import re
-from model.card import Card, CardType, AtomEffect, ScopeCondition, Rider, BattlePosition
+from model.card import Card, CardType, AtomEffect, ScopeCondition, Rider, BattlePosition, TargetOwner
 from parser.scope_extractor import extract_scope
 from parser.anaphoric_resolver import resolve_anaphoric_references, extract_antecedent_scope
 
@@ -409,7 +409,7 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
     # BOUNCE简化措辞
     if not any(a.type in ('BOUNCE', 'BOUNCE_MASS') for a in atoms):
         if re.search(r'(?:那只|那些|这些|对方场上).{0,10}(?:回到|返回).{0,5}手卡', text):
-            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner="OPPONENT"))
+            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner=TargetOwner.OPPONENT))
     # LP_DAMAGE无具体数值
     if re.search(r'给与.*?(?:伤害|效果伤害)', text) and not any(
         a.type in ('LP_DAMAGE', 'LP_DAMAGE_EQUAL_TO_ATK') for a in atoms):
@@ -575,16 +575,16 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
         qty = int(m.group(1)) if (m := re.search(r'(\d+)只', text)) else 1
         # P54-FIX-3: SS_TOKEN target_owner——区分己方/对方/双方token
         token_value = 1.3  # 默认：己方token
-        target_owner = "SELF"
+        target_owner = TargetOwner.SELF
         if re.search(r'在双方场上', text) or re.search(r'各自.*?只', text):
             # BOTH: 对方token的负面抵消部分自身价值
             # opponent_util_factor默认0.8（中等威胁）
             token_value = 1.3 + (-0.5 * 0.8)  # = 0.9
-            target_owner = "BOTH"
+            target_owner = TargetOwner.BOTH
         elif re.search(r'在对方场上', text):
             # 仅在对方场上特召→负收益（为对方提供素材/祭品）
             token_value = -0.5 * 0.8  # = -0.4
-            target_owner = "OPPONENT"
+            target_owner = TargetOwner.OPPONENT
         atoms.append(AtomEffect(type="SS_TOKEN", base_value=token_value, quantity=qty,
                                 scopes_groups=scopes, target_owner=target_owner))
 
@@ -608,18 +608,25 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
         qty_all = 3 if '全部' in text else 1
         atoms.append(AtomEffect(type="BANISH", base_value=2.5, quantity=qty_all, scopes_groups=scopes))
     elif re.search(r'破坏(?!.*无效)', text):
+        # P20修复: DESTROY目标所有者检测
+        if re.search(r'双方.{0,10}(?:全部|所有|破坏)', text):
+            destroy_target_owner = TargetOwner.BOTH
+        elif re.search(r'自己场上.{0,10}破坏', text):
+            destroy_target_owner = TargetOwner.OWN
+        else:
+            destroy_target_owner = TargetOwner.OPPONENT
         if re.search(r'被.{0,10}破坏', text):
             active_destroy = re.search(r'(?<!被)(?:选|选择|把|将|那些|那张|对方场上|自己场上).{0,10}破坏', text)
             if active_destroy:
-                atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes))
+                atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, target_owner=destroy_target_owner))
         else:
             if '全部' in text:
-                atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes))
+                atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
             else:
                 # P56-ARCH-2: is_responsive_removal正则从仅"对方"扩展至"其他卡"
                 is_resp = bool(re.search(
                     r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
-                atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp))
+                atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
     elif re.search(r'(?:回到卡组|返回卡组)', text):
         atoms.append(AtomEffect(type="SPIN", base_value=1.8))
     elif '回到持有者手卡' in text and '对方' in text:
@@ -631,9 +638,9 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
                 qty = 3.0 + 2  # 灵摆刻度永远在场→+2
             else:
                 qty = 3.0
-            atoms.append(AtomEffect(type="BOUNCE_MASS", base_value=3.2, quantity=qty, scopes_groups=scopes, target_owner="OPPONENT"))
+            atoms.append(AtomEffect(type="BOUNCE_MASS", base_value=3.2, quantity=qty, scopes_groups=scopes, target_owner=TargetOwner.OPPONENT))
         else:
-            atoms.append(AtomEffect(type="BOUNCE", base_value=1.5, scopes_groups=scopes, target_owner="OPPONENT"))
+            atoms.append(AtomEffect(type="BOUNCE", base_value=1.5, scopes_groups=scopes, target_owner=TargetOwner.OPPONENT))
     elif '解放' in text and '对方场' in text:
         atoms.append(AtomEffect(type="TRIBUTE", base_value=2.5))
     elif '送去墓地' in text and '对方' in text and '破坏' not in text:
@@ -694,9 +701,16 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
     """提取简化措辞的原子（bare destruction/search/SS等）"""
     existing = {a.type for a in atoms if a.type}
 
-    if 'DESTROY' not in existing:
+    if 'DESTROY' not in existing and 'DESTROY_MASS' not in existing:
         if re.search(r'(?:那张|那些|这些|场上的|对方场上|自己场上).{0,10}破坏', text):
-            atoms.append(AtomEffect(type='DESTROY', base_value=1.8))
+            # P20修复: bare DESTROY目标所有者检测
+            if re.search(r'双方.{0,10}(?:全部|所有|破坏)', text):
+                bare_destroy_owner = TargetOwner.BOTH
+            elif re.search(r'自己场上.{0,10}破坏', text):
+                bare_destroy_owner = TargetOwner.OWN
+            else:
+                bare_destroy_owner = TargetOwner.OPPONENT
+            atoms.append(AtomEffect(type='DESTROY', base_value=1.8, target_owner=bare_destroy_owner))
 
     if not any(t and t.startswith('SEARCH') for t in existing):
         if re.search(r'(?:加入手卡|加入到手卡|拿回手卡)', text) and '从卡组' not in text:
@@ -726,7 +740,7 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
                 if '对方' not in nearby:
                     m = None  # 不匹配——"对方"与"回到手卡"无关
         if m:
-            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner="OPPONENT"))
+            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner=TargetOwner.OPPONENT))
 
 
 # ===== P57-FIX-2: 效果副作用自毁提取 =====
