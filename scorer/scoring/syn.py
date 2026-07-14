@@ -625,36 +625,13 @@ def _calc_cost_synergy_bonus(card, deck):
                             bonus += bb * cost_weight_boost
                             break
             
-            # === P54-FIX-2: 主动利用路径（调用独立函数） ===
-            # 委托给 calculate_active_utilization_synergy 实现精确的主动利用计算
-            # 但此处仅取该函数的一部分贡献（只针对当前cost原子），且与原有bonus叠加
-            # 完整调用在外部评分管线中
-            if cost.type in cost_active_location_map:
-                target_loc, _ = cost_active_location_map[cost.type]
-                for other in deck:
-                    if other.name == card.name:
-                        continue
-                    for o_eff in other.effects:
-                        if effect_uses_location_as_source(o_eff, target_loc):
-                            target_card_info = extract_target_card_info_from_cost(cost, card)
-                            scope_ok = False
-                            for atom in o_eff.atoms:
-                                for group in getattr(atom, 'scopes_groups', []):
-                                    if scope_matches_target_card(group, target_card_info):
-                                        scope_ok = True
-                                        break
-                                if scope_ok:
-                                    break
-                            if not scope_ok:
-                                continue
-                            n_targets_estimate = estimate_expected_targets(o_eff, target_loc, deck)
-                            if n_targets_estimate > 0:
-                                atom_val = get_effect_value(other, o_eff)
-                                active_contrib = atom_val * 0.25 / n_targets_estimate
-                                active_contrib *= calculate_reachability_for_target(card, target_loc, o_eff)
-                                bonus += min(active_contrib, 0.15)
-                                break
-    return min(bonus, 2.0)
+            # === P54-FIX-2: 主动利用路径（委托 calculate_active_utilization_synergy） ===
+            # 精确的主动利用计算由下方 calculate_active_utilization_synergy() 一次性汇总（详见spec §5.2）
+            pass
+
+    # total_cost_TI = passive_trigger_TI + active_util_score (spec §5.2)
+    bonus += calculate_active_utilization_synergy(card, deck)
+    return min(bonus, 4.0)
 
 
 def _calc_pendulum_scale_synergy(card, deck):
