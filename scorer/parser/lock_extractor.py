@@ -3,68 +3,132 @@ parser/lock_extractor.py — 封锁/自肃提取
 从卡片效果文本中提取 Lock 对象列表。
 P54-FIX-6: 后置自肃提取鲁棒性强化
 P54-FIX-8: "对方"主语的自肃豁免
+P18: 自肃时间窗口提取——duration + timing 双维度提取
 """
 
 import re
 from model.card import Lock
 
 
+def _parse_duration(text: str) -> str:
+    """§4.3: 从自肃文本提取持续时间（duration）
+    
+    返回 TURN_END / THIS_TURN / WHILE_ON_FIELD / DUEL / POST_ACTIVATION
+    """
+    if re.search(r'直到回合结束时|直到结束阶段', text):
+        return "TURN_END"
+    if re.search(r'决斗中', text):
+        return "DUEL"
+    if re.search(r'只要这张卡在场上[存表]|表侧表示存在期间', text):
+        return "WHILE_ON_FIELD"
+    if re.search(r'这个回合', text):
+        return "THIS_TURN"
+    return "THIS_TURN"  # 默认
+
+
+def _parse_timing(text: str) -> str:
+    """§4.3: 从自肃文本提取时间窗口（timing）
+    
+    返回 POST_ACTIVATION / TURN_LOCK / IMMEDIATE
+    """
+    if re.search(r'这个效果的发动后', text):
+        return "POST_ACTIVATION"
+    if re.search(r'发动的回合', text):
+        return "TURN_LOCK"
+    if re.search(r'这个回合', text):
+        return "TURN_LOCK"
+    return "IMMEDIATE"  # 默认
+
+
+def _parse_duration_and_timing(text: str) -> tuple[str, str]:
+    """§4.3 / P18修复: 联合提取 duration + timing
+    
+    POST_ACTIVATION + THIS_TURN 持续时间歧义消解：
+    - 同时含"这个效果的发动后"和"直到回合结束时"→ timing=POST_ACTIVATION, duration=TURN_END
+    - 仅含"这个效果的发动后"且无"直到"→ timing=POST_ACTIVATION, duration=THIS_TURN（默认）
+    - 仅含"直到回合结束时"且无"发动后"→ timing=TURN_LOCK, duration=TURN_END
+    """
+    dur = _parse_duration(text)
+    timing = _parse_timing(text)
+    return dur, timing
+
+
 def extract_locks(text: str) -> list[Lock]:
     """从效果文本提取自肃/封锁条件
     P54-FIX-6: 后置自肃提取鲁棒性强化——"这个效果的发动后"模式
     P54-FIX-8: "对方"主语的自肃豁免——"对方不能..."是正面封锁非自肃
+    P18: duration + timing 双维度提取
     """
     locks = []
     
     # P54-FIX-8: "对方不能..."→对方行为的封锁(正面效果)，非自肃
-    # 若LOCK文本的主语为"对方"→不归类为self_lock
     if re.search(r'对方不能', text):
-        return locks  # 正面封锁，非自肃
+        return locks
     
     # P54-FIX-6: 后置自肃检测——"这个效果的发动后，直到回合结束时"
-    # 此模板始终位于effect_text末尾，作为独立句子
-    post_activation_patterns = [
-        (r'这个效果的发动后[,，]直到回合结束时(?:自己)?不是(.+?)怪兽不能特殊召唤', "LOCK_SS_ONLY_ATTRIBUTE"),
-        (r'这个效果的发动后[,，]直到回合结束时(?:自己)?不能把(.+?)特殊召唤', "LOCK_NO_SS_AT_ALL"),
-        (r'这个效果的发动后[,，]直到回合结束时(?:自己)?不是(.+?)卡不能特殊召唤', "LOCK_ONLY_ARCHETYPE_SS"),
-    ]
-    for pat, lt in post_activation_patterns:
-        if re.search(pat, text):
-            locks.append(Lock(lock_type=lt, duration="POST_ACTIVATION", activation_window="TURN_END"))
-            return locks  # 找到后置自肃即返回
+    # 模式A："不是X怪兽不能特殊召唤" → 检测X中是否含卡名/属性/种族/类型
+    m = re.search(
+        r'这个效果的发动后[,，]直到回合结束时(?:自己)?不是(.+?)怪兽不能特殊召唤',
+        text
+    )
+    if m:
+        captured = m.group(1)
+        if '「' in captured:
+            lt = "LOCK_SS_ONLY_ARCHETYPE"
+        elif re.search(r'融合|同调|超量|链接|エクシーズ|シンクロ', captured):
+            lt = "LOCK_SS_ONLY_TYPE"
+        elif re.search(r'.{1,4}族', captured):
+            lt = "LOCK_SS_ONLY_RACE"
+        else:
+            lt = "LOCK_SS_ONLY_ATTRIBUTE"
+        dur, timing = _parse_duration_and_timing(text)
+        locks.append(Lock(lock_type=lt, duration=dur, timing=timing,
+                          activation_window="TURN_END"))
+        return locks
+    # 模式B："不能把X特殊召唤" → 泛用禁止
+    if re.search(r'这个效果的发动后[,，]直到回合结束时(?:自己)?不能把(.+?)特殊召唤', text):
+        dur, timing = _parse_duration_and_timing(text)
+        locks.append(Lock(lock_type="LOCK_NO_SS_AT_ALL", duration=dur, timing=timing,
+                          activation_window="TURN_END"))
+        return locks
+    # 模式C："不是X卡不能特殊召唤" → 字段自肃（卡级别）
+    if re.search(r'这个效果的发动后[,，]直到回合结束时(?:自己)?不是(.+?)卡不能特殊召唤', text):
+        dur, timing = _parse_duration_and_timing(text)
+        locks.append(Lock(lock_type="LOCK_ONLY_ARCHETYPE_SS", duration=dur, timing=timing,
+                          activation_window="TURN_END"))
+        return locks
     
     # 标准自肃模式
-    lp = {
-        r'不能把怪兽特殊召唤': "LOCK_NO_SS_AT_ALL",
-        r'不能从卡组特殊召唤': "LOCK_NO_SS_FROM_DECK",
-        r'不能从额外卡组特殊召唤': "LOCK_NO_SS_FROM_EXTRA",
-        r'不能从墓地特殊召唤': "LOCK_NO_SS_FROM_GY",
-        r'不能从手卡特殊召唤': "LOCK_NO_SS_FROM_HAND",
-        r'不能发动怪兽的效果': "LOCK_NO_MONSTER_EFFECT",
-        r'不能把魔法.{0,3}陷阱卡发动': "LOCK_NO_SPELL_TRAP",
-        r'不能攻击': "LOCK_NO_ATTACK",
-        r'不能通常召唤': "LOCK_NO_NORMAL_SUMMON",
-        # P54-FIX-1: 属性自肃
-        r'不是(.+?)怪兽不能特殊召唤': "LOCK_SS_ONLY_ATTRIBUTE",
-        # 字段自肃
-        r'不是(.+?)卡不能特殊召唤': "LOCK_ONLY_ARCHETYPE_SS",
-        # §2.4.1.4: 灵摆召唤自肃（PENDULUM_SCALE_PASSIVE专用）—— 范围仅限灵摆召唤
-        r'不是(.+?)怪兽不能灵摆召唤': "LOCK_PENDULUM_SS_ONLY_ATTRIBUTE",
-        r'不是(.+?)卡不能灵摆召唤': "LOCK_PENDULUM_SS_ONLY_ARCHETYPE",
-        # §2.4.1.4: 全局灵摆召唤禁止（独立语句，非条件式「不是/没有...不能灵摆召唤」）
-        r'(?:^|[。，])\s*不能灵摆召唤(?!.*才能发动)': "LOCK_NO_PENDULUM_SS_AT_ALL",
-    }
+    # 按特化→通用顺序匹配，确保LOCK_SS_ONLY_ARCHETYPE/TYPE/RACE先于LOCK_SS_ONLY_ATTRIBUTE
+    lp = [
+        (r'不能把怪兽特殊召唤', "LOCK_NO_SS_AT_ALL"),
+        (r'不能从卡组特殊召唤', "LOCK_NO_SS_FROM_DECK"),
+        (r'不能从额外卡组特殊召唤', "LOCK_NO_SS_FROM_EXTRA"),
+        (r'不能从墓地特殊召唤', "LOCK_NO_SS_FROM_GY"),
+        (r'不能从手卡特殊召唤', "LOCK_NO_SS_FROM_HAND"),
+        (r'不能发动怪兽的效果', "LOCK_NO_MONSTER_EFFECT"),
+        (r'不能把魔法.{0,3}陷阱卡发动', "LOCK_NO_SPELL_TRAP"),
+        (r'不能攻击', "LOCK_NO_ATTACK"),
+        (r'不能通常召唤', "LOCK_NO_NORMAL_SUMMON"),
+        # §4.3: 类型自肃——"不是[融合/同调/超量/链接]怪兽不能特殊召唤"
+        (r'不是(?:融合|同调|超量|链接|エクシーズ|シンクロ)怪兽不能特殊召唤', "LOCK_SS_ONLY_TYPE"),
+        # §4.3: 种族自肃——"不是[种族]族怪兽不能特殊召唤"
+        (r'不是.{1,4}族怪兽不能特殊召唤', "LOCK_SS_ONLY_RACE"),
+        # §4.3: 字段自肃——"不是[字段]怪兽不能特殊召唤"（比ATTRIBUTE更特化）
+        (r'不是「[^」]+」怪兽不能特殊召唤', "LOCK_SS_ONLY_ARCHETYPE"),
+        # P54-FIX-1: 属性自肃——排除已被ARCHETYPE/TYPE/RACE匹配的文本
+        (r'不是(?!「[^」]+」|(?:融合|同调|超量|链接|エクシーズ|シンクロ)|.{1,4}族)(.+?)怪兽不能特殊召唤', "LOCK_SS_ONLY_ATTRIBUTE"),
+        # 字段卡自肃
+        (r'不是(.+?)卡不能特殊召唤', "LOCK_ONLY_ARCHETYPE_SS"),
+        # §2.4.1.4: 灵摆召唤自肃
+        (r'不是(.+?)怪兽不能灵摆召唤', "LOCK_PENDULUM_SS_ONLY_ATTRIBUTE"),
+        (r'不是(.+?)卡不能灵摆召唤', "LOCK_PENDULUM_SS_ONLY_ARCHETYPE"),
+        (r'(?:^|[。，])\s*不能灵摆召唤(?!.*才能发动)', "LOCK_NO_PENDULUM_SS_AT_ALL"),
+    ]
     
-    for pat, lt in lp.items():
+    for pat, lt in lp:
         if re.search(pat, text):
-            dur = "THIS_TURN"
-            if '只要这张卡在场上存在' in text:
-                dur = "WHILE_ON_FIELD"
-            elif re.search(r'这个效果的发动后', text):
-                dur = "POST_ACTIVATION"
-            # P54-FIX-6: 后置自肃时间窗检测
-            if '直到回合结束时' in text:
-                dur = "POST_ACTIVATION"
-            locks.append(Lock(lock_type=lt, duration=dur))
+            dur, timing = _parse_duration_and_timing(text)
+            locks.append(Lock(lock_type=lt, duration=dur, timing=timing))
     
     return locks

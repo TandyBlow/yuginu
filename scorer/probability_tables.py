@@ -323,11 +323,22 @@ SELF_LOCK_PENALTIES: dict[str, float] = {
     "LOCK_PENDULUM_SS_ONLY_ATTRIBUTE": -0.3,   # 仅灵摆召唤属性限制
     "LOCK_PENDULUM_SS_ONLY_ARCHETYPE": -0.25,  # 仅灵摆召唤字段限制
     "LOCK_NO_PENDULUM_SS_AT_ALL": -1.0,         # 不能灵摆召唤（但仍可其他特殊召唤）
+    # §4.3: 自肃类型基准惩罚（spec §4.3 锁定类型表）
+    "LOCK_SS_ONLY_ARCHETYPE": -2.0,   # "不是[字段]怪兽不能特殊召唤"
+    "LOCK_SS_ONLY_TYPE": -1.5,        # "不是[融合/同调/超量/链接]怪兽不能特殊召唤"
+    "LOCK_SS_ONLY_RACE": -1.5,        # "不是[种族]族怪兽不能特殊召唤"
 }
 DURATION_MODIFIERS: dict[str, float] = {
-    "PERMANENT": 1.0, "THIS_TURN": 0.35,
-    "WHILE_ON_FIELD": 0.60, "WHILE_ON_FIELD_THIS_TURN": 0.25,
-    "POST_ACTIVATION": 0.50,
+    "PERMANENT": 1.0, "TURN_END": 0.8, "THIS_TURN": 1.0,
+    "WHILE_ON_FIELD": 0.9, "WHILE_ON_FIELD_THIS_TURN": 0.25,
+    "DUEL": 1.5, "POST_ACTIVATION": 0.50,
+}
+
+# §4.3: 自肃时间窗口乘数（timing字段的折扣系数）
+TIMING_MODIFIERS: dict[str, float] = {
+    "POST_ACTIVATION": 0.7,  # 发动后生效，可先做其他操作
+    "TURN_LOCK": 1.0,        # 全局回合锁定，无顺序灵活性
+    "IMMEDIATE": 1.2,        # 立即生效，无法先做其他操作
 }
 
 # ICP缩放：将raw contribution映射到0~10

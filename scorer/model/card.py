@@ -889,12 +889,20 @@ class CostAtom:
         return targets
 
 
+class LockTiming(Enum):
+    """§4.3: 自肃时间窗口类型"""
+    POST_ACTIVATION = auto()  # "这个效果的发动后"——发动后开始生效
+    TURN_LOCK = auto()        # "发动的回合"/"这个回合"——全局回合锁定
+    IMMEDIATE = auto()        # 立即生效，无法先做其他操作
+
+
 @dataclass
 class Lock:
     """封锁/自肃"""
     lock_type: str
-    duration: str = "THIS_TURN"  # PERMANENT, THIS_TURN, WHILE_ON_FIELD
-    scope: str = "OPPONENT_ONLY"  # BOTH_PLAYERS, OPPONENT_ONLY
+    duration: str = "THIS_TURN"  # TURN_END, THIS_TURN, WHILE_ON_FIELD, DUEL, PERMANENT, POST_ACTIVATION, WHILE_ON_FIELD_THIS_TURN
+    timing: str = "IMMEDIATE"    # POST_ACTIVATION, TURN_LOCK, IMMEDIATE — 自肃何时开始生效
+    scope: str = "OPPONENT_ONLY"  # BOTH_PLAYERS, OPPONENT_ONLY, DECK_WIDE
     activation_window: str = ""  # 条件性LOCK窗口
 
 

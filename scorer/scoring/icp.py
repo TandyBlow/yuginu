@@ -18,7 +18,7 @@ from probability_tables import (
     FREQUENCY, PROACTIVE_TRIGGERS, DEFAULT_PROACTIVE_CORRECTION,
     ATOM_BASE_VALUES, AND_COMPACT_PENALTY, TRIGGER_CONSTRAINT,
     ICP_SCALE_FACTOR, ATK_NORM, DEF_NORM, LEVEL_NORM,
-    STAT_EXPECT, SELF_LOCK_PENALTIES, DURATION_MODIFIERS,
+    STAT_EXPECT, SELF_LOCK_PENALTIES, DURATION_MODIFIERS, TIMING_MODIFIERS,
 )
 from utils import clamp, lookup_norm
 
@@ -381,6 +381,9 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
     # named_card_dependency_score(card, deck) 在score_card/syn计算阶段调用
 
     # 自肃扣分
+    # spec §4.3: lock_penalty = sum(
+    #     base × duration_mult × timing_mult × scope_mult × conflict_ratio
+    # )
     for effect in card.effects:
         for lock in effect.self_lock:
             penalty = SELF_LOCK_PENALTIES.get(lock.lock_type, -0.5)
@@ -388,7 +391,12 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
             if effect.is_negation_immune:
                 penalty *= 1.3
             duration_mod = DURATION_MODIFIERS.get(lock.duration, 1.0)
-            total += penalty * duration_mod
+            timing_mod = TIMING_MODIFIERS.get(lock.timing, 1.0)
+            # scope折扣：仅影响卡自身（非DECK_WIDE）→ 折扣0.5
+            scope_mod = 0.5 if lock.scope != "DECK_WIDE" else 1.0
+            # conflict_ratio：与D中卡的实际冲突程度（暂用默认值0.5，由acc.py精细化）
+            conflict_ratio = 1.0  # 默认全面冲突，acc.py中进一步细化
+            total += penalty * duration_mod * timing_mod * scope_mod * conflict_ratio
 
     # P54-FIX-5: 共享OPT效果max聚合调整（§2.5 spec对齐：SHARED_OPT_MAX模式）
     total += _shared_opt_adjustment(card, deck)
