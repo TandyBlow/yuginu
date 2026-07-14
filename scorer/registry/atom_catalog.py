@@ -56,7 +56,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "MILL_DECK_EXACT":       AtomSpec("MILL_DECK_EXACT", 1.5, "mill", ["ON_SENT_TO_GY"]),
     "MILL_DECK_RANGE":       AtomSpec("MILL_DECK_RANGE", 1.2, "mill", ["ON_SENT_TO_GY"]),
     "MILL_DECK_TOP":         AtomSpec("MILL_DECK_TOP", 0.6, "mill", ["ON_SENT_TO_GY"]),
-    "MILL_HAND":             AtomSpec("MILL_HAND", 0.3, "mill", ["ON_SENT_TO_GY"]),
+    "MILL_HAND":             AtomSpec("MILL_HAND", 0.3, "mill", ["ON_SENT_TO_GY", "ON_DISCARD"]),
     "MILL_OPPONENT_DECK":    AtomSpec("MILL_OPPONENT_DECK", 1.8, "mill", ["ON_SENT_TO_GY"]),
 
     # ── 回收 ──
