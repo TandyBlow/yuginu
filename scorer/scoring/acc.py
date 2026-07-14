@@ -322,7 +322,7 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
                 )
                 monster_count = sum(1 for c in deck if c.card_type == CardType.MONSTER)
                 pendulum_ratio = pendulum_count / max(monster_count, 1)
-                pendulum_relevance = pendulum_ratio * 0.6 + 0.2
+                pendulum_relevance = pendulum_ratio * 0.6 + 0.0
                 relevance_scope_discount = min(1.0, 0.5 + pendulum_relevance)
                 base *= relevance_scope_discount
                 base = max(base, 1.0)
