@@ -75,7 +75,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "SS_UNSPECIFIED":        AtomSpec("SS_UNSPECIFIED", 1.0, "summon", ["ON_SPECIAL_SUMMON"]),
     "SS_SELF_FROM_HAND":     AtomSpec("SS_SELF_FROM_HAND", 0.8, "summon", ["ON_SPECIAL_SUMMON"]),
     "SS_SELF_FROM_GY":       AtomSpec("SS_SELF_FROM_GY", 1.5, "summon", ["ON_SPECIAL_SUMMON"]),
-    "SS_SELF_FROM_HAND_GY":  AtomSpec("SS_SELF_FROM_HAND_GY", 1.5, "summon", ["ON_SPECIAL_SUMMON"]),
+    "SS_SELF_FROM_HAND_GY":  AtomSpec("SS_SELF_FROM_HAND_GY", 1.22, "summon", ["ON_SPECIAL_SUMMON"]),
     "SS_SELF_FROM_BANISH":   AtomSpec("SS_SELF_FROM_BANISH", 1.8, "summon", ["ON_SPECIAL_SUMMON"]),
     "SS_SELF_FROM_PENDULUM_ZONE": AtomSpec("SS_SELF_FROM_PENDULUM_ZONE", 1.1, "summon", ["ON_SPECIAL_SUMMON"]),
     "SS_TOKEN":              AtomSpec("SS_TOKEN", 1.3, "summon", ["ON_SPECIAL_SUMMON"]),

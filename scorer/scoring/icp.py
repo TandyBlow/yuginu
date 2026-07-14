@@ -110,6 +110,7 @@ def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck:
                     or card_in_deck.cannot_be_special_summoned
                     or card_in_deck.cannot_be_normal_summoned
                     or '才能从额外卡组特殊召唤' in card_in_deck.effect_text
+                    or bool(re.search(r'必须用.{0,10}才能特殊召唤', card_in_deck.effect_text))
                 )
                 if has_restriction:
                     num_with_restriction += 1

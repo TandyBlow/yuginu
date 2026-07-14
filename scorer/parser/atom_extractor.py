@@ -474,7 +474,7 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     # 自身特召（从手卡/墓地/除外）
     elif re.search(r'(?:这张卡|此卡).{0,15}(?:从手卡|可以).{0,10}特殊召唤', text):
         if '手卡·墓地' in text or ('手卡' in text and '墓地' in text):
-            atoms.append(AtomEffect(type="SS_SELF_FROM_HAND_GY", base_value=1.5, source_locations={"HAND", "GY"}, scopes_groups=scopes))
+            atoms.append(AtomEffect(type="SS_SELF_FROM_HAND_GY", base_value=1.22, source_locations={"HAND", "GY"}, scopes_groups=scopes))
         elif '墓地' in text:
             atoms.append(AtomEffect(type="SS_SELF_FROM_GY", base_value=1.5, source_locations={"GY"}, scopes_groups=scopes))
         elif '除外' in text:
