@@ -8,11 +8,131 @@ P55-FIX-2: consumed_entities 追踪——"逐次消费"语义，防止同词多�
 """
 
 import re
+import logging
 from typing import Optional
 from model.card import ScopeCondition
 
 
-# ===== 以下三个函数实现 §2.6.1-§2.6.2 照应词指代解析公共接口 =====
+logger = logging.getLogger(__name__)
+
+
+# ===== 常量定义 =====
+
+DEFAULT_SCOPE_GENERIC_ALL: list[ScopeCondition] = [
+    ScopeCondition(scope_type="GENERIC_ALL", value="ALL"),
+]
+"""照应词无可用antecedent时的fallback scope条件。"""
+
+
+def log_warning(message: str) -> None:
+    """记录照应词解析警告。"""
+    logger.warning(f"[AnaphoricResolver] {message}")
+
+
+# ===== P55-FIX-2 新增辅助函数 =====
+
+
+def find_all_anaphora_in_order(effect_text: str) -> list[dict]:
+    """
+    按照照应词在effect_text中出现的先后顺序逐一提取。
+    
+    返回: list[{"text": str, "position": int, "anaphora_type": str}]
+          按出现位置升序排列。
+    """
+    # 照应词正则（按匹配原文的pattern列表）
+    anaphora_patterns = [
+        (r'那些怪兽', 'MONSTER_PLURAL'),
+        (r'那只怪兽', 'MONSTER_SINGULAR'),
+        (r'那个怪兽', 'MONSTER_SINGULAR'),
+        (r'那些卡', 'CARD_PLURAL'),
+        (r'那张卡', 'CARD_SINGULAR'),
+        (r'那个效果', 'EFFECT_SINGULAR'),
+        (r'这(?:些|个)怪兽', 'MONSTER_PLURAL'),
+        (r'这(?:些|张)卡', 'CARD_PLURAL'),
+        (r'其', 'GENERIC'),
+    ]
+    
+    occurrences = []
+    for pattern, ana_type in anaphora_patterns:
+        for m in re.finditer(pattern, effect_text):
+            occurrences.append({
+                'text': m.group(),
+                'position': m.start(),
+                'anaphora_type': ana_type,
+                'end': m.end(),
+            })
+    
+    # 按位置升序排列
+    occurrences.sort(key=lambda x: x['position'])
+    return occurrences
+
+
+def is_consumed(entity_info: dict, consumed_entities: list[dict]) -> bool:
+    """
+    检查实体是否已被之前解析的照应词消费。
+    """
+    for consumed in (consumed_entities or []):
+        # 同一source_field且offset匹配→已消费
+        if (consumed.get('source') == entity_info.get('source_field')
+                and abs(consumed.get('offset', -1) - entity_info.get('offset', -1)) < 5):
+            return True
+    return False
+
+
+def replace_anaphora_with_scopes(anaphora: dict, scopes: list[ScopeCondition]) -> tuple[str, int]:
+    """
+    将照应词替换为scope条件的标记文本。
+    返回 (replacement_text, replacement_end_position)。
+    """
+    # 构建scope描述文本
+    scope_parts = []
+    for s in scopes:
+        if s.value:
+            scope_parts.append(f"{s.scope_type}:{s.value}")
+        else:
+            scope_parts.append(s.scope_type)
+    
+    if scope_parts:
+        replacement = f"[SCOPE:{':'.join(scope_parts)}]"
+    else:
+        replacement = "[SCOPE:GENERIC_ALL]"
+    
+    return replacement, len(replacement)
+
+
+def find_recent_countable_entity(text: str, search_from_end: bool = False,
+                                  exclude: Optional[list[dict]] = None) -> Optional[dict]:
+    """
+    从文本中搜索最近的可数实体描述，排除已消费实体。
+    
+    可数实体描述模式：
+    - "[数量]只[scope]怪兽" (如"3只自己的机械族怪兽")
+    - "[数量]张[scope]卡" (如"1张对方场上的魔法卡")
+    - "[条件]的[类型]怪兽" (如"连接状态的表侧表示怪兽")
+    
+    返回: dict {"text": str, "offset": int, "source_field": str} | None
+    """
+    # 可数实体描述通用模式
+    pattern = r'(?:\d+只)?(?:.{0,30}?)(?:怪兽|卡)(?:之[中内])?'
+    
+    matches = list(re.finditer(pattern, text))
+    if not matches:
+        return None
+    
+    # 从后向前遍历（找"最近"的），跳过已消费
+    for m in reversed(matches):
+        entity_info = {
+            'text': m.group(),
+            'offset': m.start(),
+            'source_field': '...',  # caller填充真实source
+        }
+        if not is_consumed(entity_info, exclude):
+            return entity_info
+    
+    return None
+
+
+# ===== 以下函数实现 §2.6.1-§2.6.2 照应词指代解析公共接口 =====
 
 
 def find_nearest_entity_description(text: str, anaphora_type: str) -> Optional[str]:
@@ -85,14 +205,80 @@ def build_scope_from_description(description: str) -> list[ScopeCondition]:
 
 
 def resolve_anaphoric_references_consuming(effect_text: str, condition_text: str,
-                                            cost_text: str = "") -> dict:
+                                            cost_text: str = "") -> list[dict]:
     """
-    照应词指代解析"逐次消费"（Consumption）版本（P55-FIX-2）。
+    P55-FIX-2升级版解析算法：显式追踪已消费的antecedent实体。
 
-    与 resolve_anaphoric_references() 行为相同，但显式建模 consumed_entities
-    追踪列表，消除同词多指边界错误风险。
+    按照照应词在effect_text中出现的先后顺序逐一解析，
+    搜索优先级（P55-FIX-2显式定义）：
+      优先级1：当前effect_text中照应词位置之前的部分（前向搜索）
+      优先级2：condition_text中从末尾向前搜索
+      优先级3：cost_text中从末尾向前搜索
+    三个字段的搜索均受consumed_entities约束——跳过已消费实体。
+
+    返回 consumed_entities 列表，每个元素为：
+      {"source": str, "offset": int, "entity_text": str, "entity_scopes": list[ScopeCondition]}
     """
-    return resolve_anaphoric_references(effect_text, condition_text, cost_text)
+    # 初始化已消费实体列表
+    consumed_entities: list[dict] = []  # List[{source, offset, entity_text, entity_scopes}]
+    # 保存对effect_text的修改追踪（用于多轮替换位置偏移校正）
+    text_shift = 0
+    modified_effect = effect_text
+
+    # 按照照应词在effect_text中出现的先后顺序逐一解析
+    anaphora_occurrences = find_all_anaphora_in_order(effect_text)
+
+    for anaphora in anaphora_occurrences:
+        # === 搜索优先级（P55-FIX-2显式定义）===
+        antecedent = None
+
+        # 优先级1：effect_text中前向搜索
+        text_before_anaphora = effect_text[:anaphora['position']]
+        candidate = find_recent_countable_entity(text_before_anaphora, exclude=consumed_entities)
+        if candidate:
+            candidate['source_field'] = 'effect_text'
+            antecedent = candidate
+
+        # 优先级2：condition_text中后向搜索
+        if not antecedent and condition_text:
+            candidate = find_recent_countable_entity(condition_text, search_from_end=True,
+                                                      exclude=consumed_entities)
+            if candidate:
+                candidate['source_field'] = 'condition_text'
+                antecedent = candidate
+
+        # 优先级3：cost_text中后向搜索
+        if not antecedent and cost_text:
+            candidate = find_recent_countable_entity(cost_text, search_from_end=True,
+                                                      exclude=consumed_entities)
+            if candidate:
+                candidate['source_field'] = 'cost_text'
+                antecedent = candidate
+
+        if antecedent:
+            # 从antecedent文本构建scope条件
+            antecedent_scopes = _build_scope_from_antecedent_text(antecedent['text'])
+            # 解析成功→标记为已消费
+            consumed_entities.append({
+                'source': antecedent['source_field'],
+                'offset': antecedent['offset'],
+                'entity_text': antecedent['text'],
+                'entity_scopes': antecedent_scopes,
+            })
+            # 替换照应词为原实体的scope条件
+            replacement, repl_len = replace_anaphora_with_scopes(anaphora, antecedent_scopes)
+            pos = anaphora['position'] + text_shift
+            modified_effect = modified_effect[:pos] + replacement + modified_effect[anaphora['end'] + text_shift:]
+            text_shift += repl_len - (anaphora['end'] - anaphora['position'])
+        else:
+            # 无可用antecedent→warning→使用GENERIC_ALL
+            log_warning(f"Unresolved anaphora '{anaphora['text']}' at position {anaphora['position']}")
+            replacement, repl_len = replace_anaphora_with_scopes(anaphora, DEFAULT_SCOPE_GENERIC_ALL)
+            pos = anaphora['position'] + text_shift
+            modified_effect = modified_effect[:pos] + replacement + modified_effect[anaphora['end'] + text_shift:]
+            text_shift += repl_len - (anaphora['end'] - anaphora['position'])
+
+    return consumed_entities
 
 
 def resolve_anaphoric_references(effect_text: str, condition_text: str,
@@ -256,6 +442,59 @@ def _build_scope_from_antecedent(antecedent: dict, condition_text: str,
     if '怪兽' in entity_desc:
         scopes.append(ScopeCondition(scope_type="CARD_TYPE", value="MONSTER"))
     
+    return scopes
+
+
+def _build_scope_from_antecedent_text(description: str) -> list[ScopeCondition]:
+    """
+    从antecedent文本（可数实体描述）构建ScopeCondition列表。
+    与 build_scope_from_description 逻辑一致，供 resolve_anaphoric_references_consuming 使用。
+
+    示例：
+    "3只自己的机械族怪兽" →
+      [ScopeCondition("CONTROL", "OWN"),
+       ScopeCondition("CARD_TYPE", "MONSTER")]
+    "对方场上连接状态的表侧表示怪兽" →
+      [ScopeCondition("CONTROL", "OPPONENT"),
+       ScopeCondition("LOCATION", "FIELD"),
+       ScopeCondition("LINK_STATE", "LINKED"),
+       ScopeCondition("BATTLE_POSITION", "FACEUP"),
+       ScopeCondition("CARD_TYPE", "MONSTER")]
+    """
+    scopes: list[ScopeCondition] = []
+
+    if '对方' in description:
+        scopes.append(ScopeCondition("CONTROL", "OPPONENT"))
+    elif '自己' in description:
+        scopes.append(ScopeCondition("CONTROL", "OWN"))
+
+    if '场上' in description:
+        scopes.append(ScopeCondition("LOCATION", "FIELD"))
+    elif '墓地' in description:
+        scopes.append(ScopeCondition("LOCATION", "GY"))
+    elif '除外' in description:
+        scopes.append(ScopeCondition("LOCATION", "BANISH"))
+
+    if '连接状态' in description:
+        scopes.append(ScopeCondition("LINK_STATE", "LINKED"))
+    if '互相连接' in description:
+        scopes.append(ScopeCondition("LINK_STATE", "MUTUAL_LINKED"))
+
+    if '表侧表示' in description:
+        scopes.append(ScopeCondition("BATTLE_POSITION", "FACEUP"))
+    elif '里侧表示' in description:
+        scopes.append(ScopeCondition("BATTLE_POSITION", "FACEDOWN"))
+
+    if '怪兽' in description:
+        scopes.append(ScopeCondition("CARD_TYPE", "MONSTER"))
+    elif '魔法' in description:
+        scopes.append(ScopeCondition("CARD_TYPE", "SPELL"))
+    elif '陷阱' in description:
+        scopes.append(ScopeCondition("CARD_TYPE", "TRAP"))
+
+    if '效果' in description:
+        scopes.append(ScopeCondition("EFFECT", "ACTIVATED_EFFECT"))
+
     return scopes
 
 
