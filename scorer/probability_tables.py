@@ -55,7 +55,7 @@ QUALITY: dict[str, float] = {
     # P55-ARCH-1: LINK_STATE scope quality
     "LINK_STATE_LINKED": 0.70,           # 仅连接状态的候选≈70%
     "LINK_STATE_MUTUAL_LINKED": 0.55,   # 互相连接状态≈55%
-    "LINK_STATE_EXTRA_LINKED": 0.30,    # 额外连接状态≈30%
+    "LINK_STATE_EXTRA_LINKED": 0.20,    # 额外连接状态≈20%
     # P56-ARCH-1: SUMMON_ORIGIN scope quality
     "SUMMON_ORIGIN_FROM_EXTRA_DECK": 0.65,
     "SUMMON_ORIGIN_FROM_HAND": 0.80,
@@ -67,8 +67,25 @@ QUALITY: dict[str, float] = {
     "BATTLE_REFERENCE": 0.95,
     "BATTLE_REFERENCE_BATTLE_PARTICIPANT": 0.95,
     "BATTLE_REFERENCE_BATTLE_DESTROYED_TARGET": 0.95,
+    # P28-ISSUE-2: SPATIAL scope quality——空间位置约束
+    "SPATIAL_LINKED_ZONE": 0.65,
+    "SPATIAL_LINK_ARROW_POINTS_TO": 0.65,
+    "SPATIAL_SAME_COLUMN": 0.55,
+    "SPATIAL_ADJACENT_ZONE": 0.70,
+    # P28-ISSUE-2: ZONE scope quality——区域类型约束
+    "ZONE_MAIN_MONSTER_ZONE": 0.95,
+    "ZONE_EXTRA_MONSTER_ZONE": 0.50,
+    "ZONE_PENDULUM_ZONE": 0.60,
+    # backward compatibility (direct scope_type keys)
+    "LINKED_ZONE": 0.65,
+    "LINK_ARROW_POINTS_TO": 0.65,
+    "SAME_COLUMN": 0.55,
+    "ADJACENT_ZONE": 0.70,
+    "MAIN_MONSTER_ZONE": 0.95,
+    "EXTRA_MONSTER_ZONE": 0.50,
+    "PENDULUM_ZONE": 0.60,
 }
-AND_COMPACT_PENALTY = 0.95
+AND_COMPACT_PENALTY = 0.85
 
 # ===== 频率限制乘数 =====
 FREQUENCY: dict[str, float] = {

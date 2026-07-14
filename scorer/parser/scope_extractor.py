@@ -125,6 +125,24 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
         else:
             primary.append(ScopeCondition(scope_type="LINK_STATE", value="LINKED"))
 
+    # P28-ISSUE-2: SPATIAL scope条件——空间位置约束
+    if re.search(r'(?:作为)?这张卡所连接区(?:的(?:自己|对方)场上)?', text):
+        primary.append(ScopeCondition(scope_type="SPATIAL", value="LINKED_ZONE"))
+    elif re.search(r'这张卡的连接端', text):
+        primary.append(ScopeCondition(scope_type="SPATIAL", value="LINK_ARROW_POINTS_TO"))
+    if re.search(r'(?:和|与)这张卡相同纵列', text):
+        primary.append(ScopeCondition(scope_type="SPATIAL", value="SAME_COLUMN"))
+    if re.search(r'相邻(?:的)?区域', text):
+        primary.append(ScopeCondition(scope_type="SPATIAL", value="ADJACENT_ZONE"))
+
+    # P28-ISSUE-2: ZONE scope条件——区域类型约束
+    if re.search(r'(?:主要|主)怪兽(?:卡)?区域', text):
+        primary.append(ScopeCondition(scope_type="ZONE", value="MAIN_MONSTER_ZONE"))
+    if re.search(r'额外怪兽(?:卡)?区域', text):
+        primary.append(ScopeCondition(scope_type="ZONE", value="EXTRA_MONSTER_ZONE"))
+    if re.search(r'灵摆(?:卡)?区域', text):
+        primary.append(ScopeCondition(scope_type="ZONE", value="PENDULUM_ZONE"))
+
     # P56-ARCH-1: SUMMON_ORIGIN scope条件
     if re.search(r'从额外卡组特殊召唤的怪兽', text):
         primary.append(ScopeCondition(scope_type="SUMMON_ORIGIN", value="FROM_EXTRA_DECK"))

@@ -343,7 +343,7 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
                     gbase = ATOM_BASE_VALUES[gatom.type]
                 if gbase == 0.0:
                     continue
-                gquality = _calculate_quality(gatom, card)
+                gquality = _calculate_quality(gatom, card, effect)
                 gsource = _calculate_source(gatom)
                 gval = gbase * gquality * gsource * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
                 if gatom.type in ('DESTROY', 'BANISH', 'BANISH_FACEDOWN', 'SPIN', 'BOUNCE', 'TRIBUTE', 'SEND_TO_GY', 'DESTROY_MASS', 'BOUNCE_MASS'):
@@ -359,7 +359,7 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
             if base == 0.0:
                 continue
 
-            quality = _calculate_quality(atom, card)
+            quality = _calculate_quality(atom, card, effect)
             source = _calculate_source(atom)
             if atom.rider == Rider.RIDER_IGNORE_SUMMON_COND:
                 base *= 1.5
@@ -470,7 +470,7 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
             a_base = atom.base_value if atom.base_value != 0.0 else ATOM_BASE_VALUES.get(atom.type, 0.0)
             if a_base == 0.0:
                 continue
-            a_value = a_base * _calculate_quality(atom, card) * _calculate_source(atom)
+            a_value = a_base * _calculate_quality(atom, card, effect) * _calculate_source(atom)
             a_value *= speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
             a_value *= amplification_prob
             total += a_value
@@ -740,12 +740,12 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     return clamp(base, 0.05, 1.0)
 
 
-def _calculate_quality(atom: AtomEffect, card: Card) -> float:
+def _calculate_quality(atom: AtomEffect, card: Card, effect: Effect | None = None) -> float:
     if not atom.scopes_groups:
         return 1.0
-    quality = 1.0
+    quality = 0.0  # OR语义：各ScopeGroup取最大值
     for scopes in atom.scopes_groups:
-        gq = 1.0
+        scope_qualities = []
         for scope in scopes:
             st = scope.scope_type if hasattr(scope, 'scope_type') else "ANY"
             # P55-FIX-4/P56-ARCH-1: scope types with value-dependent quality (LINK_STATE, SUMMON_ORIGIN)
@@ -755,10 +755,48 @@ def _calculate_quality(atom: AtomEffect, card: Card) -> float:
                 composite_key = f"{st}_{scope.value}"
                 if composite_key in QUALITY:
                     lookup_key = composite_key
-            gq *= QUALITY.get(lookup_key, 1.0)
+            scope_qualities.append(QUALITY.get(lookup_key, 1.0))
+        # §3.1 AND组: quality_of(group) = min(各scope类型乘数) × 0.85^(n-1)
+        gq = min(scope_qualities) if scope_qualities else 1.0
         if len(scopes) >= 2:
             gq *= AND_COMPACT_PENALTY ** (len(scopes) - 1)
-        quality = min(quality, gq)
+        quality = max(quality, gq)  # OR语义：取最优选择对应的质量乘数
+    # P28-ISSUE-2: SPATIAL/ZONE 约束惩罚分化
+    _spatial_zone_scope_types = frozenset({
+        "SPATIAL", "ZONE",
+        "LINKED_ZONE", "LINK_ARROW_POINTS_TO", "SAME_COLUMN", "ADJACENT_ZONE",
+        "MAIN_MONSTER_ZONE", "EXTRA_MONSTER_ZONE", "PENDULUM_ZONE",
+    })
+    has_spatial_zone = any(
+        s.scope_type in _spatial_zone_scope_types
+        for group in atom.scopes_groups for s in group
+    )
+    if has_spatial_zone:
+        # HAND来源修正×1.25：从手卡·墓地特召时SPATIAL只影响放置位置不影响能否找到目标
+        if atom.source_locations and any(loc == "HAND" for loc in atom.source_locations):
+            quality *= 1.25
+        # IGNITION/QUICK修正×1.15：发动前提已被ISD惩罚过，SPATIAL不应重复叠加
+        if effect is not None and effect.spell_speed >= 1:
+            _departure_triggers = frozenset({
+                TriggerCondition.ON_LEAVE_FIELD,
+                TriggerCondition.ON_SENT_TO_GY,
+                TriggerCondition.ON_SENT_TO_GY_BY_OPPONENT,
+                TriggerCondition.ON_SENT_TO_GY_BY_OWN,
+                TriggerCondition.ON_DESTROYED,
+                TriggerCondition.ON_DESTROYED_BY_OPPONENT,
+                TriggerCondition.ON_DESTROYED_BY_OPPONENT_EFFECT,
+                TriggerCondition.ON_DESTROYED_BY_OPPONENT_BATTLE,
+                TriggerCondition.ON_DESTROYED_BY_OWN,
+                TriggerCondition.ON_BANISHED,
+                TriggerCondition.ON_BANISHED_FROM_HAND,
+                TriggerCondition.ON_BANISHED_FROM_GY,
+                TriggerCondition.ON_BANISHED_FROM_HAND_GY,
+                TriggerCondition.ON_BANISHED_FROM_FIELD,
+                TriggerCondition.ON_BANISHED_FROM_DECK,
+                TriggerCondition.ON_TRIBUTED,
+            })
+            if effect.trigger_condition is None or effect.trigger_condition not in _departure_triggers:
+                quality *= 1.15
     # P47-FIX-4: 代破scope四层复合折扣
     if atom.type == "DESTROY_SUBSTITUTE" and atom.scopes_groups:
         # 代破保护范围越窄→价值越低，但保护精准度折扣比去除scope温和
