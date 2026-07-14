@@ -10,10 +10,10 @@ COST_VERB_PATTERNS: list[tuple[str, str, float]] = [
     # P52-ARCH-3 CostVerbPattern表 — §2.0 CostVerbPattern表（P52新增）
     # 送去墓地（永续魔陷专用型）
     (r'把自己场上.{0,10}(?:永续魔法|永续陷阱|魔法·陷阱).{0,10}送去墓地', "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY", -2.0),
-    # 送去墓地（泛用字段型）
-    (r'把自己场上存在的.{0,20}送去墓地', "COST_SEND_TO_GY", -1.0),
-    # 解放
-    (r'(?:把自己场上|把(?:自己|对方)场上)(\d+)只怪兽解放', "COST_TRIBUTE", -2.0),
+    # 送去墓地（泛用字段型）——旧卡变体支持「存在」可选 · 「送入墓地」变体
+    (r'把自己场上(?:存在)?的.{0,30}(?:送去墓地|送入墓地)', "COST_SEND_TO_GY", -1.0),
+    # 解放 / 作为祭品
+    (r'(?:把自己场上|把(?:自己|对方)场上)(\d+)只怪兽(?:解放|作为祭品)', "COST_TRIBUTE", -2.0),
     # 丢弃
     (r'丢弃.{0,10}手卡', "COST_DISCARD", -2.5),
     (r'从手卡(?:把|将)(\d+)张卡?丢弃', "COST_DISCARD", -2.5),
@@ -22,16 +22,16 @@ COST_VERB_PATTERNS: list[tuple[str, str, float]] = [
     (r'(?:从自己|把)墓地的(\d+)张卡?除外', "COST_BANISH", -1.5),
     # 除外（从手卡）
     (r'(?:从手卡|把手卡)(\d+)张卡?除外', "COST_BANISH_FROM_HAND", -1.8),
-    # 支付LP
-    (r'支付(\d+)基本分', "COST_LP", -0.0005),
+    # 支付LP——含「生命値」变体
+    (r'支付(\d+)(?:基本分|生命値)', "COST_LP", -0.0005),
     # LP减半
     (r'基本分变成一半', "COST_SELF_LP_HALF", -4.0),
     # 解放自身
     (r'把这张卡解放', "COST_TRIBUTE_SELF", -1.0),
     # 破坏（自己场上）
     (r'把自己场上.{0,10}破坏', "COST_DESTROY_SELF", -3.0),
-    # 送墓（手卡）
-    (r'把手卡的这张卡送去墓地', "COST_SEND_SELF_TO_GY_FROM_HAND", -2.0),
+    # 送墓（手卡）——含「手卡·」变体（旧卡使用「·」而非「的」）
+    (r'把手卡(?:·|的)这张卡送去墓地', "COST_SEND_SELF_TO_GY_FROM_HAND", -2.0),
     # 送墓（场上）
     (r'把场上的这张卡送去墓地', "COST_SEND_SELF_TO_GY", -2.5),
     # 除外自身（从墓地）
@@ -40,12 +40,16 @@ COST_VERB_PATTERNS: list[tuple[str, str, float]] = [
     (r'(?:自己)?场上的这张卡除外', "COST_BANISH_SELF_FROM_FIELD", -3.0),
     # 除外自身（来源未指定）
     (r'把这张卡从游戏中除外', "COST_BANISH_SELF", -2.0),
-    # 回手
+    # 除外自身（场上/墓地复合·旧卡变体）
+    (r'把自己(?:场上|墓地).{0,10}除外', "COST_BANISH_SELF", -2.0),
+    # 回手——含「手卡」与「卡组」两段（旧卡合并变体）
     (r'让自己场上.{0,10}回到手卡', "COST_RETURN_TO_HAND", -1.2),
-    # 回到卡组
+    # 回卡组
     (r'让自己.{0,10}回到卡组', "COST_RETURN_TO_DECK", -1.5),
-    # 取除超量素材
-    (r'把这张卡.{0,5}超量素材取除', "COST_DETACH_XYZ_MATERIAL", -0.8),
+    # 回手/回卡组旧卡合并变体（匹配任一方向）
+    (r'让自己(?:场上|手卡).{0,10}回到(?:手卡|卡组)', "COST_RETURN", -1.2),
+    # 取除超量素材——含「XYZ」变体
+    (r'把这张卡.{0,10}(?:超量|XYZ)素材取除', "COST_DETACH_XYZ_MATERIAL", -0.8),
     # 取除指示物
     (r'取除(\d+)个.{0,5}指示物', "COST_REMOVE_COUNTERS", -0.3),
 ]

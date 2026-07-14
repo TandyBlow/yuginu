@@ -43,6 +43,9 @@ def _build_cost_events(cost_type: str, text: str, quantity: int = 1,
         events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="CONTINUOUS_ST", target_scope=target_scope))
     elif cost_type == "COST_BANISH_FROM_DECK_NAMED":
         events.append(CostEvent(event_type="BANISH", target_card_type="DECK_NAMED", target_scope=target_scope))
+    elif cost_type == "COST_RETURN":
+        events.append(CostEvent(event_type="RETURN_TO_HAND", target_card_type="SELF", target_scope=target_scope))
+        events.append(CostEvent(event_type="RETURN_TO_DECK", target_card_type="SELF", target_scope=target_scope))
     elif cost_type == "COST_RETURN_TO_HAND":
         events.append(CostEvent(event_type="RETURN_TO_HAND", target_card_type="SELF", target_scope=target_scope))
     elif cost_type == "COST_RETURN_TO_DECK":
@@ -71,8 +74,8 @@ def extract_costs(text: str) -> list[CostAtom]:
 
     # ===== 高优先级：特定模式（必须在泛用模式之前检测） =====
     
-    # P52-FIX-1: COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY
-    if re.search(r'把自己场上.{0,20}(?:永续魔法|永续陷阱|魔法·陷阱).{0,10}送去墓地', text):
+    # P52-FIX-1: COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY（含「送入墓地」变体）
+    if re.search(r'把自己场上.{0,20}(?:永续魔法|永续陷阱|魔法·陷阱).{0,10}(?:送去墓地|送入墓地)', text):
         has_continuous_st_cost = True
         av = 0.60
         rp = 0.30
@@ -85,8 +88,8 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY", quantity=1,
                             availability_factor=av, condition_rarity_penalty=rp))
 
-    # COST_SEND_SELF_TO_GY_FROM_HAND: "把手卡的这张卡送去墓地"（必须在泛用"送去墓地"之前）
-    if re.search(r'把手卡的这张卡送去墓地', text):
+    # COST_SEND_SELF_TO_GY_FROM_HAND: "把手卡的这张卡送去墓地"（必须在泛用"送去墓地"之前，含「·」变体）
+    if re.search(r'把手卡(?:·|的)这张卡(?:送去墓地|送入墓地)', text):
         has_send_self_hand = True
         costs.append(CostAtom(type="COST_SEND_SELF_TO_GY_FROM_HAND", quantity=1,
                             availability_factor=1.0, condition_rarity_penalty=0.0))
@@ -132,7 +135,7 @@ def extract_costs(text: str) -> list[CostAtom]:
 
     # ===== 标准cost模式 =====
     
-    if m := re.search(r'(?:把自己场上|把(?:自己|对方)场上)(\d+)只.{0,10}怪兽解放', text):
+    if m := re.search(r'(?:把自己场上|把(?:自己|对方)场上)(\d+)只.{0,10}怪兽(?:解放|作为祭品)', text):
         costs.append(CostAtom(type="COST_TRIBUTE", quantity=int(m.group(1)),
                             availability_factor=_cost_avail(text, 'field_monster'),
                             condition_rarity_penalty=_rarity_penalty(text, 'field_monster')))
@@ -142,12 +145,12 @@ def extract_costs(text: str) -> list[CostAtom]:
     elif m := re.search(r'丢弃(\d+)张手卡', text):
         costs.append(CostAtom(type="COST_DISCARD", quantity=int(m.group(1)),
                             availability_factor=0.90, condition_rarity_penalty=0.0))
-    # 泛用"送去墓地才能发动"（跳过已匹配的特定子类型）
-    if '送去墓地才能发动' in text and not has_continuous_st_cost and not has_send_self_hand:
+    # 泛用"送去/送入墓地才能发动"（跳过已匹配的特定子类型）
+    if re.search(r'(?:送去|送入)墓地才能发动', text) and not has_continuous_st_cost and not has_send_self_hand:
         costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=1,
                             availability_factor=_cost_avail(text, 'send_to_gy'),
                             condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
-    if m := re.search(r'支付(\d+)基本分', text):
+    if m := re.search(r'支付(\d+)(?:基本分|生命値)', text):
         costs.append(CostAtom(type="COST_LP", quantity=int(m.group(1)),
                             availability_factor=1.0, condition_rarity_penalty=0.0))
     # 泛用"除外才能发动"（跳过已匹配的BANISH_SELF位置子类型和自除外模式以及指定卡名除外cost）
@@ -157,8 +160,8 @@ def extract_costs(text: str) -> list[CostAtom]:
                             availability_factor=_cost_avail(text, 'banish'),
                             condition_rarity_penalty=_rarity_penalty(text, 'banish')))
     # P30-GAP-3: COST_DETACH_XYZ_MATERIAL_MULTI「任意数量」期望策略估值模型
-    # 正则覆盖: 把超量素材取除 / 把超量素材2个取除 / 把超量素材任意数量取除 / 把这张卡的超量素材取除
-    if re.search(r'(?:把(?:这张卡的)?超量素材(?:\d+个|任意数量)?取除)', text):
+    # 正则覆盖: 把超量素材取除 / 把超量素材2个取除 / 把超量素材任意数量取除 / 把这张卡的超量素材取除（含「XYZ」变体）
+    if re.search(r'(?:把(?:这张卡的)?(?:超量|XYZ)素材(?:\d+个|任意数量)?取除)', text):
         m = re.search(r'(\d+)个取除', text)
         if m:
             costs.append(CostAtom(type="COST_DETACH_XYZ_MATERIAL", quantity=int(m.group(1)),

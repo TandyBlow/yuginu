@@ -490,6 +490,7 @@ class CostType(Enum):
     COST_DETACH_XYZ_MATERIAL_MULTI = auto()
     COST_DESTROY_SELF = auto()
     COST_DESTROY_OWN = auto()
+    COST_RETURN = auto()               # P52-ARCH-3: 回到手卡/卡组旧卡合并变体
     COST_RETURN_TO_DECK = auto()
     COST_RETURN_TO_HAND = auto()
     COST_REMOVE_COUNTERS = auto()
