@@ -63,9 +63,9 @@ def _build_cost_events(cost_type: str, text: str, quantity: int = 1,
     elif cost_type in ("COST_BANISH_SELF",):
         events.append(CostEvent(event_type="BANISH", target_card_type="SELF", target_scope=target_scope))
     elif cost_type == "COST_BANISH_SELF_FROM_FIELD":
-        events.append(CostEvent(event_type="BANISH", target_card_type="SELF_FIELD", target_scope=target_scope))
+        events.append(CostEvent(event_type="BANISH_FROM_FIELD", target_card_type="SELF_FIELD", target_scope=target_scope))
     elif cost_type == "COST_BANISH_SELF_FROM_GY":
-        events.append(CostEvent(event_type="BANISH", target_card_type="SELF_GY", target_scope=target_scope))
+        events.append(CostEvent(event_type="BANISH_FROM_GY", target_card_type="SELF_GY", target_scope=target_scope))
     elif cost_type == "COST_BANISH_FROM_HAND":
         events.append(CostEvent(event_type="BANISH", target_card_type="HAND", target_scope=target_scope))
     elif cost_type == "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY":
