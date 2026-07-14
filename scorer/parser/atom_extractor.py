@@ -833,6 +833,8 @@ def _extract_self_destruct_consequence(atoms: list, text: str, card):
         r'那之后[,，]那些怪兽破坏',
         r'发动后这张卡破坏',
         r'那之后[,，]这张卡破坏[,，]',
+        # P62: 触发条件自毁——[条件]的场合发动。这张卡破坏
+        r'的场合发动[。．.]这张卡破坏',
     ]
     for pat in patterns:
         if re.search(pat, text):

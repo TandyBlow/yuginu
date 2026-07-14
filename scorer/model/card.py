@@ -1459,6 +1459,10 @@ class Card:
     primary_role: Optional[RoleType] = None
     # P52-ARCH-4: EFF条件性cost折扣系数（默认1.0无折扣，标记后→0.50）
     eff_conditional_cost_discount: float = 1.0
+    # P23-G6: 间接检索增益（§5.6.2 SEARCH_ACC增强）
+    indirect_searchability: float = 0.0
+    # P23-G6: COND扣分减轻（§5.6.2 COND修正）
+    COND_penalty_relief: float = 0.0
 
     @property
     def def_value(self) -> Optional[int]:
@@ -1466,3 +1470,30 @@ class Card:
         if self.monster_type == MonsterType.LINK:
             return None
         return self.def_
+
+
+@dataclass
+class LoopEdge:
+    """P56-FIX-3: 闭环边的类型信息"""
+    from_card: str
+    to_card: str
+    edge_type: str  # TI_MONSTER→MONSTER | TI_MONSTER→SPELL | TI_SPELL→MONSTER | TI_SPELL→SPELL
+    weight: float = 1.0
+
+
+@dataclass
+class ClosedLoop:
+    """
+    闭合资源循环的定义（§5.9.1）。
+    满足以下条件的3+张卡构成一个闭合环：
+    1. 环长≥3张不同的卡
+    2. 每步的TI匹配概率>0（A的产出事件可触发B的触发条件）
+    3. 环路的"资源守恒性"≥0.5（产出≥消耗，环可持续运转）
+    """
+    cards: list[Card]
+    edges: list[LoopEdge]
+    loop_length: int
+    total_loop_value: float
+    resource_conservation: float
+    loop_stability: float
+    is_closed: bool

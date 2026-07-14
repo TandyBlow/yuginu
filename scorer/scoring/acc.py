@@ -981,6 +981,40 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
         # 检索器自身难出 → 检索价值减半
         result *= 0.5
 
+    # P23-G6: SEARCH_ACC增强 —— 间接检索增益
+    # 若卡 searcher 能检索 C（当前卡），且 C→B 有 reference_graph 边，则 B 间接获得检索可达性
+    for searcher in deck:
+        if searcher.name == card.name:
+            continue
+        can_search_C = False
+        for eff in searcher.effects:
+            for atom in eff.atoms:
+                if atom.type and atom.type.startswith("SEARCH"):
+                    if atom.scopes_groups:
+                        for sg in atom.scopes_groups:
+                            for s in sg:
+                                st = getattr(s, 'scope_type', '')
+                                sv = getattr(s, 'value', '')
+                                if st == 'EXACT_NAME' and sv == card.name:
+                                    can_search_C = True
+                                    break
+        if can_search_C:
+            # 遍历 C 的 reference_graph 边
+            ref_edges = getattr(card, 'reference_graph_edges', None) or []
+            for edge in ref_edges:
+                if isinstance(edge, (list, tuple)) and len(edge) >= 2:
+                    target_name = edge[0]
+                    target_card = next(
+                        (X for X in deck if X.name == target_name),
+                        None
+                    )
+                    if target_card is not None and target_card.name != card.name:
+                        target_card.indirect_searchability += 0.5  # 间接检索增益
+
+    # 将本卡的 indirect_searchability 加入 SEARCH_ACC
+    if getattr(card, 'indirect_searchability', 0.0):
+        result = min(10.0, result + card.indirect_searchability)
+
     return clamp(result, 0, 10)
 
 
@@ -1631,6 +1665,27 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
 
     # P54-FIX-1: self_lock_opportunity_cost
     base -= _calculate_lock_opportunity_cost(card, deck)
+
+    # P23-G6: COND修正 —— 若 C 的出场/发动依赖卡 B，且 B 可出性高 → COND 扣分减轻
+    # 遍历 C 的 reference_graph 边，edge_type == "TI" 表示 C 依赖目标卡
+    ref_edges = getattr(card, 'reference_graph_edges', None) or []
+    if ref_edges:
+        for edge in ref_edges:
+            if isinstance(edge, (list, tuple)) and len(edge) >= 2:
+                target_name = edge[0]
+                edge_type = edge[1] if len(edge) >= 3 else "TO"
+                if edge_type != "TI":
+                    continue
+                target_card = next(
+                    (X for X in deck if X.name == target_name),
+                    None
+                )
+                if target_card is not None:
+                    target_isd = _calculate_isd(target_card, deck)
+                    if target_isd >= 7.0:
+                        # B 容易出场 → C 的触发条件更易满足
+                        card.COND_penalty_relief += 0.5  # 减轻 COND 扣分
+                        base = min(10.0, base + 0.5)
 
     return clamp(base, 0, 10)
 

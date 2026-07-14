@@ -1898,7 +1898,12 @@ def _calc_trait_synergy(card, deck, card_db=None):
                 None
             )
             if target_card is not None and target_card.name != card.name:
-                named_reference_synergy += weight * 0.5
+                named_reference_synergy += weight * 0.5  # 直接指名关联
+                # P23-G6: 间接字段协同 —— A 间接获得 target_card 所属字段的协同通路
+                for arch in target_card.archetypes:
+                    for X in deck:
+                        if arch in X.archetypes and X.name != card.name:
+                            named_reference_synergy += weight * 0.3  # 间接字段协同
     else:
         # 极端回退：从named_references字段（仅覆盖NAMED_REF）
         for ref_name in card.named_references:

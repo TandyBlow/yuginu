@@ -4,7 +4,7 @@ synergy/causal_chain.py — TI/TO 多层因果链搜索
 """
 
 from typing import Optional
-from model.card import Card, Effect, AtomEffect, TriggerCondition
+from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 
@@ -361,3 +361,132 @@ def _find_all_cycles(graph: dict[str, set[str]], current: str,
             cycles.extend(sub_cycles)
     
     return cycles
+
+
+def bfs_causal_paths(start_card: Card, start_state: str, deck: list[Card],
+                     max_depth: int = 6) -> list[list[str]]:
+    """
+    P54-ARCH-2: 从 start_card 在 start_state 下出发，BFS搜索所有因果路径。
+    每一步：card_i的effect产出事件 → 触发card_j的trigger_condition →
+    card_j的effect产出下一个事件 → ...
+    
+    使用TI匹配表（§5.2 atom_matches_trigger）判断卡间因果。
+    
+    Args:
+        start_card: 起点卡片
+        start_state: 起点资源状态（如 A_IN_GY, A_IN_BANISH, A_IN_HAND）
+        deck: 卡组D
+        max_depth: 最大搜索深度（默认6，含起点）
+    
+    Returns:
+        路径列表，每条路径为 card_name 列表 [start_card, ..., end_card]
+    """
+    paths = []
+    queue: list[list[str]] = [[start_card.name]]
+    visited: set[str] = set()
+    
+    while queue and len(queue) < 10000:
+        path = queue.pop(0)
+        current_name = path[-1]
+        
+        if len(path) >= max_depth:
+            continue
+        
+        current_card = next((c for c in deck if c.name == current_name), None)
+        if current_card is None:
+            continue
+        
+        # 获取当前卡产出的事件
+        for eff in current_card.effects:
+            for atom in eff.atoms:
+                events = ATOM_TO_EVENTS.get(atom.type or "", [])
+                for event in events:
+                    # 查找deck中监听此事件的其他卡
+                    for other in deck:
+                        if other.name == current_name:
+                            continue
+                        for o_eff in other.effects:
+                            tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
+                            if tc_name == event:
+                                new_path = path + [other.name]
+                                if other.name not in visited:
+                                    paths.append(new_path)
+                                    queue.append(new_path)
+        
+        visited.add(current_name)
+    
+    return paths
+
+
+def detect_closed_loops_in_deck(deck: list[Card]) -> list[ClosedLoop]:
+    """
+    P54-ARCH-2: 在D的因果图（§8.1）中检测所有闭合环。
+    
+    方法：对每张卡A，从A出发在TI因果图中做BFS，检查是否存在
+    路径A → B₁ → B₂ → ... → Bₙ → A（回到A，且A的资源状态可恢复）。
+    
+    环的"可恢复性"要求：
+    - 若A从墓地除外→链接回收→回卡组→再送墓→再除外，则A的初始状态（墓地）
+      可通过环恢复→环闭合
+    - 若A被cost除外且无回收路径回到可用状态，则环不闭合
+    
+    Returns:
+        去重后的 ClosedLoop 列表
+    """
+    loops = []
+    seen_loops: set[frozenset[str]] = set()
+    
+    for card_a in deck:
+        # 尝试 A 的不同资源状态
+        states = [f"{card_a.name}_IN_GY", f"{card_a.name}_IN_HAND", f"{card_a.name}_IN_BANISH"]
+        for state in states:
+            paths = bfs_causal_paths(card_a, state, deck, max_depth=6)
+            for path in paths:
+                if len(path) >= 3 and path[-1] == card_a.name:
+                    # 检查环是否包含重复节点（排除A以外重复）
+                    inner = set(path[1:-1])
+                    if len(inner) == len(path) - 2 and len(path) >= 4:
+                        # 环闭合性检查：最后一步回到A
+                        loop_key = frozenset(path[:-1])
+                        if loop_key in seen_loops:
+                            continue
+                        seen_loops.add(loop_key)
+                        
+                        # 构建 ClosedLoop 对象
+                        loop_cards = [c for c in deck if c.name in path[:-1]]
+                        loop_edges = []
+                        for i in range(len(path) - 2):
+                            from_name = path[i]
+                            to_name = path[i + 1]
+                            edge_type = "TI"
+                            loop_edges.append(LoopEdge(
+                                from_card=from_name,
+                                to_card=to_name,
+                                edge_type=edge_type,
+                                weight=1.0
+                            ))
+                        # 最后一条边：回到A
+                        loop_edges.append(LoopEdge(
+                            from_card=path[-2],
+                            to_card=path[-1],
+                            edge_type="TI",
+                            weight=1.0
+                        ))
+                        
+                        total_value = sum(
+                            sum(a.value or 0.0 for a in c.effects)
+                            for c in loop_cards if hasattr(c, 'effects')
+                        )
+                        
+                        loop = ClosedLoop(
+                            cards=loop_cards,
+                            edges=loop_edges,
+                            loop_length=len(path) - 1,
+                            total_loop_value=total_value,
+                            resource_conservation=0.6,  # 默认值，需细化
+                            loop_stability=0.5,         # 默认值，需细化
+                            is_closed=True
+                        )
+                        loops.append(loop)
+    
+    return loops
