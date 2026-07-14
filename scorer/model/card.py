@@ -268,6 +268,27 @@ class RestrictionDuration(Enum):
     WHILE_ON_FIELD_THIS_TURN = auto() # 场上+当回合双重限制（×0.25）
 
 
+class BattlePosition(Enum):
+    """特殊召唤时的初始表示形式"""
+    FACEUP_ATTACK = auto()      # 表侧攻击表示
+    FACEUP_DEFENSE = auto()     # 表侧守备表示
+    FACEDOWN_DEFENSE = auto()   # 里侧守备表示
+
+
+class Rider(Enum):
+    """原子效果附加修饰器"""
+    RIDER_IGNORE_SUMMON_COND = auto()      # 无视召唤条件
+    RIDER_BANISH_ON_LEAVE = auto()         # 离场时除外
+    RIDER_DESTROY_ON_LEAVE = auto()        # 离场时破坏
+    RIDER_CANNOT_DIRECT_ATTACK = auto()    # 不能直接攻击
+    RIDER_CANNOT_ATTACK = auto()           # 不能攻击
+
+
+class MaterialConditionType(Enum):
+    """素材条件类型"""
+    HAS_SPECIFIC_MATERIAL = auto()  # 有特定卡作为素材
+
+
 class ThresholdSource(Enum):
     """P20修复·新增: ●子弹条件分支的阈值来源类型"""
     PRECEDING_DESTROY_COUNT = auto()          # 前段破坏数量
@@ -285,6 +306,15 @@ class MetaEffectType(Enum):
     META_NEGATION_IMMUNITY_GRANT = auto()   # 赋予效果无效化免疫（§2.3.2.1）
     META_ATK_DEF_AURA = auto()              # 光环ATK/DEF
     META_COUNTER_PROTECTION = auto()        # P57-FIX-3: 通过反制主动保护队友
+
+
+@dataclass
+class MaterialCondition:
+    """P35: 素材持续存在条件——用于ConditionalEffectGrant"""
+    type: MaterialConditionType = MaterialConditionType.HAS_SPECIFIC_MATERIAL
+    card_name: str = ""                       # 指定素材的卡名（如"机装天使 引擎天兵"）
+    location: str = "ATTACHED_AS_XYZ_MATERIAL"  # 素材附着的场所
+    is_continuous_check: bool = True          # True=持续检查素材是否存在；False=仅召唤时判定一次
 
 
 # ===== P52-ARCH-5: 文档枚举表对应的代码Enum（供sync_check.py验证） =====
@@ -545,7 +575,9 @@ class AmplificationConditionType(Enum):
     用于ConditionalEffectAmplification的条件分类。
     """
     OPPONENT_HAS_LINKED_MONSTER = auto()  # 对方场上有连接状态的怪兽
+    SELF_HAS_LINKED_MONSTER = auto()      # 自己场上有连接状态的怪兽
     SELF_GY_HAS_ARCHETYPE = auto()        # 自己墓地有特定种族/属性
+    FIELD_HAS_SPECIFIC_CARD = auto()      # 场上有特定卡
     LP_COMPARE = auto()                   # LP比较（自己基本分比对方少）
     OPPONENT_CONDITION = auto()           # 通用对方条件
     SELF_GY_CONDITION = auto()            # 通用自己墓地条件
@@ -659,10 +691,12 @@ class AtomEffect:
     quantity: float = 1.0
     source_locations: set[str] = field(default_factory=set)
     scopes_groups: list[list[ScopeCondition]] = field(default_factory=list)
-    rider: str = ""  # 如 IGNORE_SUMMON_COND
+    rider: Rider | None = None  # 附加修饰器（如 RIDER_IGNORE_SUMMON_COND / RIDER_BANISH_ON_LEAVE / RIDER_DESTROY_ON_LEAVE）
     is_self_search: bool = False
+    is_targeting: bool = False     # 是否取对象（由targets_how推断，True=TargetType.OBJECT）
+    is_self: bool = False          # 是否作用于自身
     target_owner: str = ""  # OWN / OPPONENT / ANY / BOTH
-    battle_position: str = ""
+    battle_position: BattlePosition | None = None  # 特殊召唤时的初始表示形式（FACEUP_ATTACK / FACEUP_DEFENSE / FACEDOWN_DEFENSE）
     duration: str = ""
     # P47-SYSFIX-GAP1: 保护目标的区分——SELF(自身保护) vs SCOPE_OTHERS(授予他人) vs SCOPE_ALL(全体含自身)
     protection_target: str = "SELF"  # SELF / SCOPE_OTHERS / SCOPE_ALL
@@ -689,6 +723,7 @@ class AtomEffect:
     is_token: bool = False     # 是否涉及衍生物
     restriction: str | None = None  # 额外限制描述
     source_locations_and: bool = False  # source_locations间是AND关系
+    quality_multiplier: float = 1.0  # 质量乘数（由target scopes_groups决定）
     # P45-GAP-BULLET: is_targeting在bullet子项上的附着粒度——继承Effect级targets_how
     targets_how: TargetType = TargetType.NOT_APPLICABLE
     # P21/P28: 时序依赖折扣（"那之后"后段原子 ×0.85 / 隐式时序依赖 ×0.85）
@@ -748,8 +783,8 @@ class Lock:
 @dataclass
 class ConditionalEffectGrant:
     """P35: 条件性效果获得——素材条件满足时解锁"""
-    material_condition: str = ""
-    granted_effects: list = field(default_factory=list)
+    material_condition: MaterialCondition = field(default_factory=MaterialCondition)
+    granted_effect_ref: int | None = None
     P_material_satisfied: float = 0.30
 
 
@@ -914,15 +949,16 @@ class AmplificationCondition:
     condition_text: str = ""
     condition_type: AmplificationConditionType = AmplificationConditionType.OPPONENT_CONDITION
     P_condition_met: float = 0.55
+    is_per_activation: bool = True  # True=每次发动时重新判定（默认）；False=仅首次判定
 
 
 @dataclass
 class ConditionalEffectAmplification:
     """P55-ARCH-2: 条件性效果增强子结构"""
     base_atoms: list[AtomEffect] = field(default_factory=list)
-    amplification_condition: str = ""
-    amplification_condition_obj: Optional[AmplificationCondition] = None
-    amplification_condition_type: str = ""
+    amplification_condition: AmplificationCondition = field(default_factory=AmplificationCondition)
+    # P55-ARCH-4: 增强条件的原始文本（从amplification_condition.condition_text引用）
+    amplification_condition_text: str = ""
     amplified_atoms: list[AtomEffect] = field(default_factory=list)
     P_amplification_condition_met: float = 0.5
     is_pre_condition_not_post: bool = True  # True="的场合"=发动时判定（默认）；False=适用时判定
@@ -937,7 +973,7 @@ class ConditionalAtomGroup:
     atoms: list[AtomEffect] = field(default_factory=list)  # 该分支的原子效果列表
     has_optional: bool = False                          # 是否含"可以"
     # P20: 阈值来源推断类型
-    threshold_source: str = "PRECEDING_COUNT"  # PRECEDING_DESTROY_COUNT / PRECEDING_SPECIAL_SUMMON_COUNT / PRECEDING_SENT_TO_GY_COUNT / PRECEDING_COUNT
+    threshold_source: ThresholdSource = ThresholdSource.PRECEDING_COUNT
 
 
 @dataclass

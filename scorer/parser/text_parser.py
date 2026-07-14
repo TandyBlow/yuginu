@@ -20,7 +20,7 @@ from model.card import (
 
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
 
-    ConditionalEffectGrant, CostAtom,
+    ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
 
 )
 
@@ -452,8 +452,13 @@ def _segment_text(card: Card, text: str) -> list[Effect]:
                 granted_eff = _parse_single_effect(card, post_text, idx + 1)
                 if granted_eff:
                     granted_eff.conditional_effect_grant = ConditionalEffectGrant(
-                        material_condition=card_name,
-                        granted_effects=[granted_eff],
+                        material_condition=MaterialCondition(
+                            type=MaterialConditionType.HAS_SPECIFIC_MATERIAL,
+                            card_name=card_name,
+                            location="ATTACHED_AS_XYZ_MATERIAL",
+                            is_continuous_check=True,
+                        ),
+                        granted_effect_ref=granted_eff.id if granted_eff else None,
                         P_material_satisfied=0.50,  # 默认中等概率
                     )
                     granted_eff.id = len(effects) + 1
@@ -519,7 +524,7 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
 
     if bullets:
 
-        from model.card import ConditionalAtomGroup
+        from model.card import ConditionalAtomGroup, ThresholdSource
         from parser.atom_extractor import extract_atoms
 
         # 前段文本：第一个●/*之前的内容（含"那之后"之前的部分）
@@ -531,13 +536,13 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
             atoms = extract_atoms(bt.strip(), card)
             has_optional = '可以' in bt
             # 阈值来源推断：检查前段文本（"那之后"之前），而非子弹文本
-            threshold_source = 'PRECEDING_COUNT'
+            threshold_source = ThresholdSource.PRECEDING_COUNT
             if '破坏' in preceding_text:
-                threshold_source = 'PRECEDING_DESTROY_COUNT'
+                threshold_source = ThresholdSource.PRECEDING_DESTROY_COUNT
             elif '特殊召唤' in preceding_text:
-                threshold_source = 'PRECEDING_SPECIAL_SUMMON_COUNT'
+                threshold_source = ThresholdSource.PRECEDING_SPECIAL_SUMMON_COUNT
             elif '送去墓地' in preceding_text:
-                threshold_source = 'PRECEDING_SENT_TO_GY_COUNT'
+                threshold_source = ThresholdSource.PRECEDING_SENT_TO_GY_COUNT
             groups.append(ConditionalAtomGroup(
                 threshold=threshold,
                 atoms=atoms,
@@ -1632,7 +1637,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
     if m:
 
-        from model.card import ConditionalEffectAmplification
+        from model.card import ConditionalEffectAmplification, AmplificationCondition, AmplificationConditionType
 
         # extract_atoms 已在模块顶部导入
         from probability_tables import estimate_P_material
@@ -1645,17 +1650,29 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
         if eff.conditional_enhancement is None:
 
+            mat_cond_text = m.group(1)
+
             ca = ConditionalEffectAmplification(
 
                 base_atoms=eff.atoms.copy(),
 
-                amplification_condition=m.group(1),
+                amplification_condition=AmplificationCondition(
 
-                amplification_condition_type="MATERIAL_CONDITION",
+                    condition_text=mat_cond_text,
+
+                    condition_type=AmplificationConditionType.MATERIAL_CONDITION,
+
+                    P_condition_met=estimate_P_material(mat_cond_text, None),
+
+                    is_per_activation=False,  # 召唤时一次性判定
+
+                ),
+
+                amplification_condition_text=mat_cond_text,
 
                 amplified_atoms=amplified_atoms,
 
-                P_amplification_condition_met=estimate_P_material(m.group(1), None),
+                P_amplification_condition_met=estimate_P_material(mat_cond_text, None),
 
             )
             eff.conditional_enhancement = ca
@@ -2244,9 +2261,8 @@ def extract_conditional_amplification(effect, card):
 
             # === 构建ConditionalEffectAmplification ===
             effect.conditional_amplification = ConditionalEffectAmplification(
-                amplification_condition=amp_condition.condition_text,
-                amplification_condition_obj=amp_condition,
-                amplification_condition_type=amp_condition.condition_type.name,
+                amplification_condition=amp_condition,
+                amplification_condition_text=amp_condition.condition_text,
                 base_atoms=base_atoms,
                 amplified_atoms=amplification_atoms,
                 P_amplification_condition_met=amp_condition.P_condition_met,

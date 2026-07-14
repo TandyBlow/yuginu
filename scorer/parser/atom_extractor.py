@@ -4,7 +4,7 @@ parser/atom_extractor.py — 原子效果提取
 """
 
 import re
-from model.card import Card, CardType, AtomEffect, ScopeCondition
+from model.card import Card, CardType, AtomEffect, ScopeCondition, Rider, BattlePosition
 from parser.scope_extractor import extract_scope
 from parser.anaphoric_resolver import resolve_anaphoric_references, extract_antecedent_scope
 
@@ -310,7 +310,7 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     elif re.search(r'从除外.{0,20}特殊召唤', text):
         atoms.append(AtomEffect(type="SS_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes))
     elif re.search(r'从额外卡组.{0,20}特殊召唤', text):
-        rider = "IGNORE_SUMMON_COND" if '无视召唤条件' in text else ""
+        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
         atoms.append(AtomEffect(type="SS_FROM_EXTRA_DECK", base_value=2.2, source_locations={"EXTRA_DECK"}, scopes_groups=scopes, rider=rider))
     elif re.search(r'从手卡.{0,20}特殊召唤', text) and not re.search(r'(?:这张卡|此卡).{0,5}从手卡', text):
         atoms.append(AtomEffect(type="SS_FROM_HAND", base_value=1.0, source_locations={"HAND"}, scopes_groups=scopes))
@@ -346,9 +346,9 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
 
     # 守备表示特召
     if '守备表示特殊召唤' in text and atoms:
-        atoms[-1].battle_position = "FACEUP_DEFENSE"
+        atoms[-1].battle_position = BattlePosition.FACEUP_DEFENSE
     elif '里侧守备表示特殊召唤' in text and atoms:
-        atoms[-1].battle_position = "FACEDOWN_DEFENSE"
+        atoms[-1].battle_position = BattlePosition.FACEDOWN_DEFENSE
 
 
 def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: Card):

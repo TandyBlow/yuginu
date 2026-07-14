@@ -8,7 +8,7 @@ import re
 from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition, TimingWord,
     AtomEffect, CostAtom, FrequencyRestriction, ActivationSource,
-    ScopeCondition, MetaEffectType,
+    ScopeCondition, MetaEffectType, Rider, ThresholdSource,
 )
 from probability_tables import (
     TIMING_WORD, SPELL_SPEED, SOURCE_LOCATION, QUALITY, TIMING_WINDOW,
@@ -294,11 +294,11 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
         # P(≥k) = max(0, min(1, (expected - k + 1) / expected))
         expected_count = 2  # 默认期望数量
         for group in effect.conditional_groups:
-            if group.threshold_source == 'PRECEDING_DESTROY_COUNT':
+            if group.threshold_source == ThresholdSource.PRECEDING_DESTROY_COUNT:
                 expected_count = 2  # 默认双方灵摆区/场上卡
-            elif group.threshold_source == 'PRECEDING_SPECIAL_SUMMON_COUNT':
+            elif group.threshold_source == ThresholdSource.PRECEDING_SPECIAL_SUMMON_COUNT:
                 expected_count = 3  # 默认特殊召唤期望
-            elif group.threshold_source == 'PRECEDING_SENT_TO_GY_COUNT':
+            elif group.threshold_source == ThresholdSource.PRECEDING_SENT_TO_GY_COUNT:
                 expected_count = 2
             k = group.threshold
             prob = max(0.0, min(1.0, (expected_count - k + 1) / max(expected_count, 1)))
@@ -328,7 +328,7 @@ def calculate_effect_icp(effect: Effect, card: Card) -> float:
 
             quality = _calculate_quality(atom, card)
             source = _calculate_source(atom)
-            if atom.rider == "IGNORE_SUMMON_COND":
+            if atom.rider == Rider.RIDER_IGNORE_SUMMON_COND:
                 base *= 1.5
             if atom.quantity > 1:
                 if atom.quantity >= 99:
