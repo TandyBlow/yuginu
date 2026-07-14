@@ -454,9 +454,15 @@ class CardDatabase:
             db.search(CardSearchCriteria(effect_keywords=["破坏", "抽卡"], card_type="monster"))
             db.search(CardSearchCriteria(rarity="UR", archetype="青眼"))
         """
-        # 0. 预处理：将 archetype 转换为 setcode（用于 SQL 精确过滤）
-        if criteria.archetype and not criteria.setcode:
-            criteria.setcode = self._find_setcode(criteria.archetype)
+        # 0. 预处理：将 archetype 转换为 setcodes（用于 SQL 精确过滤）
+        #    同时将英文别名转为中文名（用于 Python 层过滤）
+        if criteria.archetype and not criteria.setcodes:
+            upper = criteria.archetype.upper()
+            if upper in self._ARCHETYPE_ALIASES:
+                criteria.archetype = self._ARCHETYPE_ALIASES[upper]
+            codes = self._find_setcodes(criteria.archetype)
+            if codes:
+                criteria.setcodes = codes
 
         # 1. SQL 层高效筛选 card_id 列表
         card_ids = search_cards(self.conn, criteria)
@@ -540,26 +546,25 @@ class CardDatabase:
         'ZOMBIE': '不死',
     }
 
-    def _find_setcode(self, archetype_name: str) -> int:
-        """在 strings.conf 中查找字段名对应的 setcode 值。
+    def _find_setcodes(self, archetype_name: str) -> list[int]:
+        """在 strings.conf 中查找字段名对应的所有 setcode 值（含子字段）。
 
-        使用 StringTable 的映射，支持精确匹配、子串匹配和常见别名。
+        支持精确匹配、子串匹配和常见别名。
+        返回所有匹配的 setcode（16位），用于 SQL 层精确过滤。
+        同时包含子字段：搜索"英雄"会匹配"元素英雄"、"命运英雄"等。
         """
+        codes: list[int] = []
         lookup = archetype_name
         # 0. 别名映射
         upper = archetype_name.upper()
         if upper in self._ARCHETYPE_ALIASES:
             lookup = self._ARCHETYPE_ALIASES[upper]
-        # 1. 精确匹配
+        # 1. 查找所有匹配的 setcode（精确 + 子串）
         for code, name in self.string_table.setnames.items():
-            if name == lookup:
-                return code
-        # 2. 子串匹配（取第一个）
-        for code, name in self.string_table.setnames.items():
-            if lookup in name or name in lookup:
-                return code
-        # 3. 未找到（后续依赖 Python _python_filter 层兜底）
-        return 0
+            if name == lookup or lookup in name or name in lookup:
+                codes.append(code)
+        # 2. 返回结果（可能为空）
+        return codes
 
     def search_ids(self, criteria: CardSearchCriteria) -> list[int]:
         """多维度搜索，只返回 card_id 列表（不构建 Card 对象，更快）。

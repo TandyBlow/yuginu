@@ -203,6 +203,7 @@ class CardSearchCriteria:
     # ── 其他 ──
     category: Optional[int] = None       # 官方分类位掩码（用于"包含XX效果"）
     setcode: Optional[int] = None        # 字段编码（16位精度）
+    setcodes: Optional[list[int]] = None  # 多个字段编码（OR关系，匹配任意一个）
     cannot_be_special_summoned: Optional[bool] = None
     cannot_be_normal_summoned: Optional[bool] = None
 
@@ -213,6 +214,24 @@ class CardSearchCriteria:
     # ── 排序 ──
     order_by: Optional[str] = None       # "name" / "atk" / "level" / "rarity" / "release_date"
     order_desc: bool = False
+
+
+def _add_setcode_filter(wheres: list[str], params: list, setcode_list: list[int]):
+    """为多个 setcode 值生成 SQL OR 过滤条件。
+
+    每个 setcode 值需要在 d.setcode 的4个16位slot中任意一个匹配。
+    """
+    all_parts = []
+    for sc in setcode_list:
+        sc_16 = sc & 0xFFFF
+        if sc_16 == 0:
+            continue
+        for slot in range(4):
+            shift = 16 * slot
+            all_parts.append("((d.setcode >> ?) & 0xFFFF) = ?")
+            params.extend([shift, sc_16])
+    if all_parts:
+        wheres.append("(" + " OR ".join(all_parts) + ")")
 
 
 def search_cards(conn: sqlite3.Connection, criteria: CardSearchCriteria) -> list[int]:
@@ -516,18 +535,15 @@ def search_cards(conn: sqlite3.Connection, criteria: CardSearchCriteria) -> list
         wheres.append("(d.category & ?) != 0")
         params.append(criteria.category)
 
-    # ── setcode ──
+    # ── setcode（单个） ──
     if criteria.setcode is not None and criteria.setcode > 0:
-        # setcode 是64位整数，每16位一组最多4个字段
-        # 需要在全部4个slot中搜索目标值
-        sc = criteria.setcode & 0xFFFF  # 取低16位作为目标字段码
-        sc_parts = []
-        for slot in range(4):
-            shift = 16 * slot
-            sc_parts.append("((d.setcode >> ?) & 0xFFFF) = ?")
-            params.extend([shift, sc])
-        if sc_parts:
-            wheres.append("(" + " OR ".join(sc_parts) + ")")
+        _add_setcode_filter(wheres, params, [criteria.setcode])
+
+    # ── setcodes（多个，OR关系） ──
+    if criteria.setcodes:
+        valid = [sc for sc in criteria.setcodes if sc > 0]
+        if valid:
+            _add_setcode_filter(wheres, params, valid)
 
     # ── 构建 SQL ──
     from_sql = from_clause
