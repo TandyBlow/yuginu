@@ -213,11 +213,20 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
     opp_max_atk = profile["max_atk"]
     atk_mult = 1.0
     # P50-FIX-6: ATK lone_attacker_discount——C限制其他怪兽攻击时，ATK价值折扣
-    for e in card.effects:
-        for a in e.atoms:
-            if a.type == 'NEGATIVE_AURA':
-                atk_mult = 0.70  # 从"额外打点"变为"唯一打点"→贬值
-                break
+    # spec: NEGATIVE_AURA + CANNOT_ATTACK → C的ATK从"额外打点"变为"唯一打点"
+    # 在场时牺牲了其他怪兽的战斗输出，ATK的OBB贡献打折
+    has_attack_restriction_aura = any(
+        a.type == 'NEGATIVE_AURA' and a.aura_type == 'CANNOT_ATTACK'
+        for e in card.effects
+        for a in e.atoms
+    )
+    if has_attack_restriction_aura:
+        lone_attacker_discount = 0.75
+        if card.atk and card.atk >= 3000:
+            lone_attacker_discount = 0.85
+        elif card.atk and card.atk >= 2500:
+            lone_attacker_discount = 0.80
+        atk_mult = lone_attacker_discount
     if card.atk and card.atk >= opp_max_atk:
         score += 1.0 * atk_mult
         # P53-ARCH-8: 超高ATK战斗压制路径
