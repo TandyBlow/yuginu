@@ -559,6 +559,8 @@ class ScopeConditionType(Enum):
     LINK_STATE = auto()
     LINKED_ZONE = auto()
     LINK_ARROW_POINTS_TO = auto()
+    SAME_COLUMN = auto()          # P55-ARCH-3: 相同纵列（'和这张卡相同纵列'）
+    ADJACENT_ZONE = auto()        # P55-ARCH-3: 相邻区域（'相邻区域'）
     SPATIAL = auto()
     SUMMON_ORIGIN = auto()
     BATTLE_POSITION = auto()

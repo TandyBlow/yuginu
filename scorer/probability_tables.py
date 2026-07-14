@@ -27,6 +27,16 @@ TIMING_WORD: dict[str, float] = {
 SPELL_SPEED: dict[int, float] = {0: 1.0, 1: 1.0, 2: 1.3, 3: 1.5}
 
 # ===== 来源位置乘数 =====
+# P44-GAP-3C: 多区域OR选择时的对手优化策略模型
+# 对方按区域'损失价值'从低到高排序选择，优先级从高到低：
+# 1. 额外卡组（最不痛）→ 2. 场上（较不痛）→ 3. 手卡（较痛）→ 4. 墓地（最痛）
+OPPONENT_ZONE_PREFERENCE: dict[str, float] = {
+    "OPPONENT_EXTRA_DECK": 0.30,
+    "OPPONENT_FIELD": 0.50,
+    "OPPONENT_HAND": 0.70,
+    "OPPONENT_GY": 0.80,
+}
+
 SOURCE_LOCATION: dict[str, float] = {
     "HAND": 0.8, "DECK": 1.6, "GY": 1.5, "BANISH": 1.4,
     "EXTRA_DECK": 1.6, "EXTRA_DECK_FORMAL": 1.2, "FIELD": 0.9,

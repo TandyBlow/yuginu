@@ -740,9 +740,22 @@ def _calculate_quality(atom: AtomEffect, card: Card) -> float:
 
 
 def _calculate_source(atom: AtomEffect) -> float:
-    """来源位置乘数 — 含NEGATE source_location区分(P45-GAP-NEGLOC)"""
+    """来源位置乘数 — P55-ARCH-3: AND/OR复合来源 + NEGATE source_location区分(P45-GAP-NEGLOC)
+
+    OR复合（默认·source_locations_and=False）:
+        source_location_multiplier = Σ( P(source_i) × value(source_i) )
+        其中 P(source_i) 默认等权=1/n
+
+    AND复合（source_locations_and=True·"各"语义）:
+        source_location_multiplier = min(各来源位置的乘数) × 0.75
+        反映'必须全部满足'的额外约束
+    """
     if atom.source_locations:
         multipliers = [SOURCE_LOCATION.get(loc, 1.0) for loc in atom.source_locations]
+        if atom.source_locations_and:
+            # AND复合：取最窄来源 × 复合惩罚
+            return min(multipliers) * 0.75
+        # OR复合（默认）：概率加权和（等权=平均值）
         return sum(multipliers) / len(multipliers)
     # P45-GAP-NEGLOC: NEGATE source_location区分
     if atom.type and atom.type.startswith("NEGATE"):
