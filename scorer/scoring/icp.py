@@ -963,6 +963,13 @@ def _calculate_quality(atom: AtomEffect, card: Card, effect: Effect | None = Non
                 composite_key = f"{st}_{scope.value}"
                 if composite_key in QUALITY:
                     lookup_key = composite_key
+            # spec §3.2.1: SS语境 EXACT_NAME quality = 0.85（PLACE/SEARCH语境保留0.90）
+            if st == "EXACT_NAME" and atom.type and (
+                atom.type.startswith("SS_") or
+                atom.type in ("FUSION_SUMMON", "SYNCHRO_SUMMON", "XYZ_SUMMON", "LINK_SUMMON")
+            ):
+                scope_qualities.append(0.85)
+                continue
             # §3.2.1 A MILL: 堆墓操作的ARCHETYPE_CARD/ARCHETYPE_MONSTER scope quality
             # 使用spec定义的1.0/0.9（而非QUALITY表中SEARCH导向的0.60/0.55）
             # 因为堆墓到墓地几乎总是可用资源，字段限定不降低价值

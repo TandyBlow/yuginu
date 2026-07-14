@@ -49,16 +49,28 @@ def ritual_isd_adjustment(card: Card, deck: list[Card]) -> float:
         else:
             bonus -= 2.0  # 无仪式魔法→大幅降ISD
     
-    # 仪式素材来源受限修正 (P45-DIV-4)
+    return bonus
+
+
+def ritual_source_restriction_multiplier(card: Card) -> float:
+    """仪式素材来源受限ISD乘数 (P45-DIV-4)
+
+    当仪式召唤的素材来源被限定为"仅场上"（而非标准"手卡·场上"）时，
+    ISD额外×0.85（需场上先有怪 vs 手卡+场上双来源的标准仪式路径）。
+
+    此修正在 ISD 计算中应用，而非在ICP的base_value中——
+    素材来源限制影响的是"出场难度"而非"出场后的价值"。
+    """
+    if card.monster_type != MonsterType.RITUAL:
+        return 1.0
     has_field_only = any(
         "只有场上" in (e.condition_text + e.effect_text) or
         re.search(r"只用自己场上", (e.condition_text + e.effect_text))
         for e in card.effects
     )
     if has_field_only:
-        bonus -= 0.8  # 仅场上素材 = 更难
-    
-    return bonus
+        return 0.85  # spec: ISD额外×0.85
+    return 1.0
 
 
 def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:

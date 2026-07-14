@@ -10,7 +10,7 @@ import re
 from model.card import Card, CardType, MonsterType, TriggerCondition
 from utils import clamp
 from scoring.isd_extensions import (
-    ritual_isd_adjustment, token_closed_loop_bonus,
+    ritual_isd_adjustment, ritual_source_restriction_multiplier, token_closed_loop_bonus,
     gemini_dual_state_isd, union_equip_state_vul, trap_monster_dual_type_icp,
     toon_isd_adjustment, xyz_change_path_bonus, counter_atk_estimate,
     xyz_overlay_alternative_isd, grave_vulnerability_bonus,
@@ -224,6 +224,9 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     
     # ISD扩展修正
     base += ritual_isd_adjustment(card, deck)
+    # P45-DIV-4: 仪式素材来源受限ISD乘数（×0.85 multiplicative，见spec §4.1.1 ritual_source_restriction）
+    if card.monster_type == MonsterType.RITUAL:
+        base *= ritual_source_restriction_multiplier(card)
     base += token_closed_loop_bonus(card, deck)
     if card.is_gemini:
         base = gemini_dual_state_isd(card, deck)  # 二重怪兽使用专用ISD
