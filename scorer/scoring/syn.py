@@ -320,7 +320,8 @@ def _calc_ti(card, deck):
                             tc_name,
                             atom_scopes=atom.scopes_groups,
                             trigger_scopes=x_eff.trigger_constraints if hasattr(x_eff, 'trigger_constraints') else None,
-                            destroyed_card_type=getattr(atom, 'destroyed_card_type', '')
+                            destroyed_card_type=getattr(atom, 'destroyed_card_type', ''),
+                            atom_source_locations=getattr(atom, 'source_locations', None)
                         )
                         if not is_match:
                             continue
@@ -836,7 +837,10 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
     "DESTROY": ["ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED", "ON_BATTLE_DESTROYED_OPPONENT_MONSTER", "ON_SENT_TO_GY"],
     "DESTROY_MASS": ["ON_DESTROYED", "ON_EFFECT_DESTROYED"],
     "DESTROY_MULTI": ["ON_DESTROYED"],
-    "BANISH": ["ON_BANISHED"],
+    # P60-TI-ALIGN: BANISH匹配所有ON_BANISHED_*子类型（spec §2.4.2 atom→trigger表）
+    # 子类型匹配受source_locations约束检查（见atom_matches_trigger中的BANISH来源校验）
+    "BANISH": ["ON_BANISHED", "ON_BANISHED_FROM_HAND", "ON_BANISHED_FROM_GY",
+               "ON_BANISHED_FROM_HAND_GY", "ON_BANISHED_FROM_FIELD", "ON_BANISHED_FROM_DECK"],
     "BANISH_FACEDOWN": ["ON_BANISHED"],
     "BOUNCE": ["ON_RETURNED_TO_HAND"],
     "SPIN": ["ON_RETURNED_TO_DECK"],
@@ -903,7 +907,7 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
 }
 
 
-def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scopes=None, trigger_scopes=None, destroyed_card_type: str = "") -> tuple[bool, float]:
+def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scopes=None, trigger_scopes=None, destroyed_card_type: str = "", atom_source_locations: Optional[set] = None) -> tuple[bool, float]:
     """atom_matches_trigger 判定（spec §2.4.2）
 
     判定C的效果产出（由atom_type表示）是否匹配D中卡X的触发条件。
@@ -944,14 +948,35 @@ def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scope
             if ("SPELL" in scopes_text or "TRAP" in scopes_text) and "MONSTER" not in scopes_text:
                 return False, 0.0
 
-    # BANISH sub_type来源约束检查（spec P25增强·GAP-5）
-    # 若C产出的除外事件有来源限定（如FROM_HAND/FROM_GY），而X触发条件限定为不同来源→不匹配
-    if atom_type == "BANISH" and trigger_scopes:
-        # 将trigger_scopes转为字符串检查来源限定
-        scopes_text = str(trigger_scopes).upper()
-        if "FROM_GY" in scopes_text and "FROM_HAND" not in scopes_text:
-            # X限定从墓地除外触发，需要atom_scopes包含GY来源
-            pass  # 此检查需要atom_scopes有来源信息，暂标记待深化
+    # BANISH source_locations约束检查（spec P25增强·GAP-5）
+    # 若C产出的除外事件有来源限定（如FROM_HAND/FROM_GY），
+    # 而X触发条件限定为不同来源（如ON_BANISHED_FROM_GY vs HAND来源）→不匹配
+    if atom_type == "BANISH" and trigger_condition_name != "ON_BANISHED":
+        # 从触发条件名提取隐含来源
+        source_from_trigger = ""
+        if trigger_condition_name == "ON_BANISHED_FROM_HAND":
+            source_from_trigger = "HAND"
+        elif trigger_condition_name == "ON_BANISHED_FROM_GY":
+            source_from_trigger = "GY"
+        elif trigger_condition_name == "ON_BANISHED_FROM_FIELD":
+            source_from_trigger = "FIELD"
+        elif trigger_condition_name == "ON_BANISHED_FROM_DECK":
+            source_from_trigger = "DECK"
+        elif trigger_condition_name == "ON_BANISHED_FROM_HAND_GY":
+            source_from_trigger = "HAND_GY"
+        if source_from_trigger:
+            if atom_source_locations:
+                atom_loc_upper = {loc.upper() for loc in atom_source_locations}
+                if source_from_trigger == "HAND_GY":
+                    if not ("HAND" in atom_loc_upper or "GY" in atom_loc_upper):
+                        return False, 0.0
+                else:
+                    if source_from_trigger not in atom_loc_upper:
+                        return False, 0.0
+            else:
+                # 原子无来源信息→保守匹配，应用折扣
+                from probability_tables import TI_PRECISION_DISCOUNT
+                discount = min(discount, TI_PRECISION_DISCOUNT.get("BANISH_GENERIC_DISCOUNT", 0.7))
 
     # SS召唤方式子类型折扣（spec：C的产出是"同调召唤"而X的触发条件是ON_SPECIAL_SUMMON→×0.5）
     specific_summon_atoms = {"FUSION_SUMMON", "SYNCHRO_SUMMON", "XYZ_SUMMON", "LINK_SUMMON",
