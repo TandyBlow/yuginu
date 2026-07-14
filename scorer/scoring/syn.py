@@ -364,11 +364,20 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
                         eff_bonus += 0.2 * min(arrow_count / 3.0, 1.0)
             self_link_zone_synergy += min(eff_bonus, 0.2)  # per-effect cap at 0.2
 
+    # === §5.7 SYN聚合公式：TI/TO/NS归一化到[0,3] ===
+    from utils import normalize_to_range
+    all_ti_scores = [_calc_ti(c, deck) for c in deck if c.name != card.name]
+    all_to_scores = [_calc_to(c, deck) for c in deck if c.name != card.name]
+    all_ns_scores = [_calc_ns(c, deck) for c in deck if c.name != card.name]
+    ti_norm = normalize_to_range(ti, all_ti_scores, 0, 3)
+    to_norm = normalize_to_range(to, all_to_scores, 0, 3)
+    ns_norm = normalize_to_range(ns, all_ns_scores, 0, 3)
+
     syn = (
-        2.5
-        + ti + to - ns
-        + role_score
-        + trait_syn
+        5.0
+        + ti_norm + to_norm - ns_norm
+        + role_score * 0.3
+        + trait_syn * 2.0
         + cost_bonus
         + chain_bonus
         + combo_bonus

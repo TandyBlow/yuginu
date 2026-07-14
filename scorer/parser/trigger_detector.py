@@ -478,9 +478,12 @@ def detect_trigger(text: str, card: Card) -> TC:
 def detect_rule_declaration(text: str, card: Card) -> Optional[Effect]:
     """检测卡片级的规则声明（卡名替代等）
     §2.4.1.9: NAME_TREATED_AS_ARCHETYPE → 追加到 Card.archetypes 标注来源 RULE_OVERRIDE
+    NAME_TREATED_AS_SPECIFIC_CARD → 不生成 Effect 对象（非效果，信息已通过 Card.treated_as_name 在数据库层捕获）
     """
     if re.search(r'(?:这张卡的)?卡名(?:只要在[^存]*存在)?当作\u300c([^\u300d]+)\u300d使用', text):
-        return Effect(trigger_condition=TC.NAME_TREATED_AS_SPECIFIC_CARD, spell_speed=0, atoms=[])
+        # §2.4.1.9: 不生成 Effect 对象（非效果，不属于效果文本分段）
+        # 卡名变更信息已在 Card.treated_as_name 字段中捕获，无需创建 Effect 占位
+        return None
     m = re.search(r'(?:在)?规则上也当作\u300c([^\u300d]+)\u300d卡使用', text)
     if m:
         archetype_name = m.group(1)
