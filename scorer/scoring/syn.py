@@ -344,7 +344,36 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
         from synergy.combo_search import combo_bonus_for_card
         combo_bonus = combo_bonus_for_card(card.name, combo_paths)
 
-    syn = 2.5 + ti + to - ns + role_score + trait_syn + cost_bonus + chain_bonus + combo_bonus + pendulum_scale_bonus + meta_synergy_bonus
+    # P28-ISSUE-5: 链接箭头自我利用自协同 bonus（§5.7 SYN聚合公式）
+    # 若 card 是链接怪兽且有 link_arrows，且某个 Effect 使用了 SPATIAL=LINKED_ZONE
+    # → 该效果利用了 card 自己创造的链接区域，形成"自协同"（self synergy）
+    self_link_zone_synergy = 0.0
+    if card.monster_type == MonsterType.LINK and card.link_arrows:
+        for eff in card.effects:
+            for atom in eff.atoms:
+                if atom.scopes_groups:
+                    has_linked_zone = any(
+                        sc.scope_type == "SPATIAL" and sc.value == "LINKED_ZONE"
+                        for sg in atom.scopes_groups
+                        for sc in sg
+                    )
+                    if has_linked_zone:
+                        arrow_count = len(card.link_arrows)
+                        self_link_zone_synergy += 0.2 * min(arrow_count / 3.0, 1.0)
+    self_link_zone_synergy = min(self_link_zone_synergy, 1.0)  # cap at 1.0
+
+    syn = (
+        2.5
+        + ti + to - ns
+        + role_score
+        + trait_syn
+        + cost_bonus
+        + chain_bonus
+        + combo_bonus
+        + pendulum_scale_bonus
+        + meta_synergy_bonus
+        + self_link_zone_synergy
+    )
     syn = _sigmoid_scale(syn)
     return round(clamp(syn, 0, 10), 1)
 
