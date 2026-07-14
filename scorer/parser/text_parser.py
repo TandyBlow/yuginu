@@ -875,7 +875,7 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
         if '卡名不同的' in m.group(0):
 
             from model.card import RelationalConstraint, RelationalConstraintType
-            req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_SAME_RACE))
+            req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_DIFFERENT_NAME))
 
         if '效果' in m.group(0) and '效果怪兽' in m.group(0):
 
@@ -1454,9 +1454,11 @@ def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bo
         quantity_factor = 2.0 / max(req.min_count, 2)
         quantity_factor = max(quantity_factor, 0.25)
         base *= quantity_factor
-    # 额外卡组素材阶跃惩罚（§2.6 规则4b）→ 对齐material_specificity使用min(base, 0.35)
+    # 额外卡组素材阶跃惩罚（§2.6 规则4b）→ 对齐material_specificity property
+    # 同调怪兽1只以上等单一额外卡组怪兽素材→0.35；多个额外卡组怪兽素材→0.20
     if req.requires_extra_deck_monster:
-        base = min(base, 0.35)
+        extra_deck_cap = 0.20 if req.extra_deck_material_count >= 2 else 0.35
+        base = min(base, extra_deck_cap)
 
     # P56-FIX-6: SUMMON_ORIGIN quality multiplier（对齐material_specificity）
     if req.summon_origin_constraints:

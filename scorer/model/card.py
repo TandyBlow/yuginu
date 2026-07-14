@@ -262,6 +262,7 @@ class RelationalConstraintType(Enum):
     RELATION_DIFFERENT_ATTRIBUTE = auto() # 属性不同
     RELATION_SAME_ATTRIBUTE = auto()      # 属性相同
     RELATION_DIFFERENT_RACE = auto()      # 种族不同
+    RELATION_DIFFERENT_NAME = auto()     # 卡名不同（link素材"卡名不同"）
     RELATION_SAME_LEVEL = auto()          # 等级相同
     RELATION_LEVEL_SUM_EQ = auto()        # 等级合计 = X
     RELATION_LEVEL_SUM_GE = auto()        # 等级合计 ≥ X
