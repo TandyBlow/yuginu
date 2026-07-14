@@ -610,11 +610,13 @@ class ScopeConditionType(Enum):
     RACE = auto()
     ATTRIBUTE = auto()
     LEVEL_EXACT = auto()
+    LEVEL = LEVEL_EXACT               # spec别名：LEVEL（文档§3.1 步骤3）
     SUMMON_TYPE = auto()           # §3.1: 召唤类型约束（如通常召唤/特殊召唤/翻转召唤等）
     LEVEL_RANGE = auto()
     ATK_RANGE = auto()
     DEF_RANGE = auto()               # P52: 守备力范围约束（文档§3.1 DEF_RANGE）
     MONSTER_CARD_TYPE_SINGLE = auto()
+    MONSTER_CARD_TYPE = MONSTER_CARD_TYPE_SINGLE  # spec别名（文档§3.1 步骤6）
     ABILITY = auto()
     CARD_TYPE = auto()
     ANY_MONSTER = auto()
