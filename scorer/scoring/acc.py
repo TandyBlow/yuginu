@@ -15,7 +15,7 @@ from scoring.isd_extensions import (
     toon_isd_adjustment, xyz_change_path_bonus, counter_atk_estimate,
     xyz_overlay_alternative_isd, grave_vulnerability_bonus,
     demand_driven_accessibility_bonus, find_synchro_combinations,
-    summon_rule_cost_feasibility, banished_multi_step_isd,
+    summon_rule_cost_feasibility, banished_multi_step_isd, calculate_conditional_ISD,
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD
 
@@ -268,13 +268,10 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
             if field_count >= limit:
                 base *= 0.2
 
-    # P51-ARCH-4: ISD条件性成本因子
-    for e in card.effects:
-        if e.trigger_condition.name == "CONDITIONAL_NORMAL_SUMMON_MODIFICATION":
-            conditional_isd = base + 3.0
-            field_density = sum(1 for o in deck if card.archetypes & o.archetypes) / max(len(deck), 1)
-            base = max(base, conditional_isd * min(0.85, 0.3 + field_density * 2))
-            break
+    # P51-ARCH-4: ISD条件性成本因子（使用spec §4.1.1标准函数）
+    conditional_isd = calculate_conditional_ISD(card, deck)
+    if conditional_isd > 0:
+        base = max(base, conditional_isd)
 
     return clamp(base, 1, 10)
 
