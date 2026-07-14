@@ -759,22 +759,39 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
         return False
 
     def _scope_allows_card_type(scopes_groups: list | None) -> bool:
-        """检查scope是否允许C的卡片类型"""
+        """检查scope是否允许C的卡片类型
+
+        ScopeGroup 之间为 OR 关系，任一 ScopeGroup 中的全部 CARD_TYPE 约束都匹配 → 允许
+        若某个 scope group 有 CARD_TYPE 约束但与本卡类型不符 → 该 group 不匹配
+        若所有 group 都不匹配 → 返回 False
+        """
         if not scopes_groups:
             return True
         for sg in scopes_groups:
+            group_ok = True
+            has_card_type = False
             for s in sg:
                 st = getattr(s, 'scope_type', '')
                 sv = getattr(s, 'value', '')
                 if st == 'CARD_TYPE':
+                    has_card_type = True
                     if sv == 'MONSTER':
-                        return card_type_name == 'MONSTER'
-                    if sv in CARD_TYPES:
-                        return sv == card_type_name
-                    if _cn_card_type_matches(sv):
-                        return True
-                    return False
-        return True
+                        if card_type_name != 'MONSTER':
+                            group_ok = False
+                            break
+                    elif sv in CARD_TYPES:
+                        if sv != card_type_name:
+                            group_ok = False
+                            break
+                    elif not _cn_card_type_matches(sv):
+                        group_ok = False
+                        break
+            if group_ok and has_card_type:
+                return True
+            if group_ok and not has_card_type:
+                # 该 group 无 CARD_TYPE 约束 → 不限制卡片类型，通过
+                return True
+        return False
 
     def _scope_matches_card(atom_scopes_groups: list | None) -> bool:
         """检查C是否匹配atom的scope（OR-of-AND语义）"""
