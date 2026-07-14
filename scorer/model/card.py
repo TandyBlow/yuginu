@@ -1052,6 +1052,21 @@ class MaterialRequirement:
         # 素材数要求——移除此处的固定0.60，由下方的P35 min_monsters折扣统一处理
         # （P35公式 final_specificity = static_specificity × (2 / max(min_monsters, 2)) 覆盖此场景）
 
+        # P56-FIX-6: at_least_one_must_match composite specificity（spec §4.1.2）
+        # 公式：composite_specificity = at_least_one_spec × 0.5 + free_slot_spec(1.0) × 0.5
+        if self.at_least_one_must_match:
+            cond = self.at_least_one_must_match
+            # 解析约束字符串确定base specificity
+            if cond.startswith('ABILITY('):
+                # 调整约束（ABILITY("TUNER")）
+                base_spec = 0.60
+            else:
+                # 字段约束（字段名）
+                base_spec = 0.30
+            # 混合specificity：至少1只满足约束 + 其余任意（加权平均）
+            composite_spec = base_spec * 0.5 + 1.0 * 0.5
+            constraint_specificities.append(composite_spec)
+
         if not constraint_specificities:
             base = 1.0  # 无约束→没有障碍
         else:
@@ -1083,6 +1098,24 @@ class MaterialRequirement:
         # 当前以0.35为默认（单一）
         if self.requires_extra_deck_monster:
             base = min(base, 0.35)
+
+        # P56-FIX-6: SUMMON_ORIGIN quality multiplier
+        # 素材specificity受SUMMON_ORIGIN约束的影响（spec: FROM_EXTRA_DECK→×0.65，FROM_GY→×0.25）
+        if self.summon_origin_constraints:
+            summon_origin_quality = {
+                "FROM_EXTRA_DECK": 0.65,
+                "FROM_HAND": 0.80,
+                "FROM_GY": 0.25,
+                "FROM_BANISH": 0.30,
+                "FROM_MAIN_DECK": 0.85,
+                "RITUAL_SUMMONED": 0.40,
+            }
+            # AND约束：取最小quality（最严格约束主导）
+            min_quality = min(
+                summon_origin_quality.get(sc.value, 1.0)
+                for sc in self.summon_origin_constraints
+            )
+            base *= min_quality
 
         return base
 

@@ -1375,6 +1375,16 @@ def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bo
     if req.def_min is not None or req.def_max is not None:
         specs.append(0.85)
 
+    # P56-FIX-6: at_least_one_must_match composite specificity（对齐material_specificity）
+    if req.at_least_one_must_match:
+        cond = req.at_least_one_must_match
+        if cond.startswith('ABILITY('):
+            base_spec = 0.60
+        else:
+            base_spec = 0.30
+        composite_spec = base_spec * 0.5 + 1.0 * 0.5
+        specs.append(composite_spec)
+
     if not specs:
         base = 1.0
     else:
@@ -1393,6 +1403,22 @@ def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bo
     # 额外卡组素材阶跃惩罚（§2.6 规则4b）→ 对齐material_specificity使用min(base, 0.35)
     if req.requires_extra_deck_monster:
         base = min(base, 0.35)
+
+    # P56-FIX-6: SUMMON_ORIGIN quality multiplier（对齐material_specificity）
+    if req.summon_origin_constraints:
+        summon_origin_quality = {
+            "FROM_EXTRA_DECK": 0.65,
+            "FROM_HAND": 0.80,
+            "FROM_GY": 0.25,
+            "FROM_BANISH": 0.30,
+            "FROM_MAIN_DECK": 0.85,
+            "RITUAL_SUMMONED": 0.40,
+        }
+        min_quality = min(
+            summon_origin_quality.get(sc.value, 1.0)
+            for sc in req.summon_origin_constraints
+        )
+        base *= min_quality
 
     return base
 
