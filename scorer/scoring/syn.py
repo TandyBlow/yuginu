@@ -1758,35 +1758,14 @@ def _calc_trait_synergy(card, deck, card_db=None):
             trait_scarcity_bonus = 0.0
 
         # 此bonus还需乘以D中对该组合的需求度
-        demand_count = 0
-        for X in deck:
-            if X.name == card.name:
-                continue
-            mr = getattr(X, 'material_requirement', None)
-            if mr is not None:
-                if mr.race_restriction and mr.race_restriction == card.race:
-                    demand_count += 1
-                    continue
-                if mr.attribute_restriction and mr.attribute_restriction == card.attribute:
-                    demand_count += 1
-                    continue
-                if mr.level_min is not None and card.level is not None and card.level >= mr.level_min:
-                    if mr.level_max is None or card.level <= mr.level_max:
-                        demand_count += 1
-                        continue
-                if mr.archetype_restriction and mr.archetype_restriction in card.archetypes:
-                    demand_count += 1
-                    continue
-                if mr.rank is not None and card.level is not None and card.level == mr.rank:
-                    demand_count += 1
-                    continue
-                if mr.named_material and mr.named_material == card.name:
-                    demand_count += 1
-                    continue
-                if mr.named_materials and card.name in mr.named_materials:
-                    demand_count += 1
-                    continue
-        demand_factor = demand_count / D_size
+        demand_factor = count_cards_in_D_needing_combo(
+            deck,
+            race=card.race,
+            attribute=card.attribute,
+            level=card.level,
+            archetypes=card.archetypes,
+            card_name=card.name
+        ) / max(len(deck), 1)
         trait_synergy += trait_scarcity_bonus * demand_factor
 
     # ==================== 叠加Spirit折扣 ====================
