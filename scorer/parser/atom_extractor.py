@@ -27,11 +27,54 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
 
     is_negate = _is_negate_context(text)
 
-    # A. 抽卡
+    # A. 抽卡（§3.2.1 DRAW 判定边界 + 子类型提取）
     m = re.search(r'(?:从(?:自己)?卡组)?(?:抽|抽出|抽取)(\d+)张', text)
     if m and not is_negate:
+        qty = int(m.group(1))
         scopes = extract_scope(text, card)
-        atoms.append(AtomEffect(type="DRAW_PURE", base_value=1.0, quantity=int(m.group(1)), scopes_groups=scopes))
+        # 区分 DRAW 与"翻看后加入"（SEARCH）
+        is_search_not_draw = bool(re.search(r'翻看.*从中选.*加入手卡', text))
+        if is_search_not_draw:
+            # 归入 SEARCH，不由 DRAW 处理
+            pass
+        else:
+            # 抽卡子类型判定
+            draw_type = "DRAW_PURE"
+            base_val = 2.0  # DRAW_PURE 每张
+            # 抽卡后丢弃（如暗之诱惑）
+            if re.search(r'抽.*后.*(?:丢弃|舍弃)', text):
+                draw_type = "DRAW_THEN_DISCARD"
+                base_val = 1.2
+            # 抽卡后回卡组（如强欲而谦虚之壶）
+            elif re.search(r'抽.*后.*(?:回到|返回)卡组', text):
+                draw_type = "DRAW_THEN_RETURN"
+                base_val = 0.8
+            # 抽卡后除外（如金满之壶）
+            elif re.search(r'抽.*后.*除外', text):
+                draw_type = "DRAW_THEN_BANISH"
+                base_val = 0.9
+            # 抽卡后展示并决定
+            elif re.search(r'抽.*(?:展示|给双方确认)', text):
+                draw_type = "DRAW_THEN_REVEAL"
+                base_val = 1.5
+            # 每回合持续抽卡（如每次准备阶段抽1张）
+            elif re.search(r'(?:每次|每回合|准备阶段).*抽', text):
+                draw_type = "DRAW_PER_TURN"
+                base_val = 1.8
+            # -- 数量提取增强 --
+            # 最多N张
+            max_m = re.search(r'最多(\d+)张', text)
+            if max_m:
+                max_q = int(max_m.group(1))
+                qty = max(max_q // 2, 1)  # floor(第1捕获组/2)
+            # 直到手卡变成N张
+            until_m = re.search(r'直到手卡变成(\d+)张', text)
+            if until_m:
+                target = int(until_m.group(1))
+                assume_hand = 4
+                qty = max(target - assume_hand, 1)
+            atoms.append(AtomEffect(type=draw_type, base_value=base_val * qty,
+                                    quantity=qty, scopes_groups=scopes))
 
     # B. 检索
     if re.search(r'(?:从卡组).{0,15}(?:加入手卡)', text) and not is_negate:

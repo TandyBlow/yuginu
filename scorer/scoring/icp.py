@@ -1275,6 +1275,17 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
     return True
 
 
+# §4.2 match_single_scope 公共接口（委托给 _scope_condition_matches_card）
+def match_single_scope(scope_cond: ScopeCondition, card: Card) -> bool:
+    """检查卡片card是否匹配单个scope条件。
+
+    在 §4.2 的 match_single_scope 中，ABILITY 匹配规则：
+    检查卡片的对应能力属性（如 card.is_tuner 对应 TUNER，
+    card.is_gemini 对应 GEMINI 等）。
+    """
+    return _scope_condition_matches_card(card, scope_cond)
+
+
 def calculate_meta_effect_value(
     C: Card, D: list[Card],
     meta_type: MetaEffectType,

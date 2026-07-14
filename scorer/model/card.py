@@ -317,6 +317,32 @@ class MaterialCondition:
     is_continuous_check: bool = True          # True=持续检查素材是否存在；False=仅召唤时判定一次
 
 
+# ===== P41-2: 效果文本推断 is_spirit 独立函数 =====
+def infer_spirit_from_effect_text(C: 'Card') -> bool:
+    """
+    当 C.is_spirit == False 但效果文本含Spirit特征模式时，
+    将 C.inferred_spirit 设为 True。
+    """
+    if C.is_spirit is True:
+        C.inferred_spirit = False  # 已有标志位，无需推断
+        return False
+
+    import re
+    spirit_patterns = [
+        # 模式1：结束阶段回手 + 自身（经典Spirit模式）
+        r'(?:这张卡|此卡).{0,20}(?:召唤|反转|特殊召唤)的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
+        # 模式2：特殊召唤的回合结束阶段回手（仪式Spirit怪兽②效果）
+        r'(?:这张卡|此卡)特殊召唤的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
+        # 模式3：召唤·反转的回合结束阶段回手（下级灵魂怪兽标准模式）
+        r'(?:这张卡|此卡)召唤·反转的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
+        # 模式4："不能特殊召唤" + 结束阶段回手（早期灵魂怪兽双特征）
+        r'这张卡不能特殊召唤.*?(?:这张卡|此卡).{0,10}(?:召唤|反转)的回合的结束阶段发动.*回到持有者手卡',
+    ]
+
+    C.inferred_spirit = any(re.search(pat, C.effect_text) for pat in spirit_patterns)
+    return C.inferred_spirit
+
+
 # ===== P52-ARCH-5: 文档枚举表对应的代码Enum（供sync_check.py验证） =====
 
 class AtomType(Enum):

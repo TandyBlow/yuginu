@@ -449,6 +449,12 @@ def _calc_trait_synergy(card, deck):
     )
     slot_conflict_discount = 0.55 if has_field_limit else 1.0  # 竞争槽位→协同折扣
     
+    # P41-12: Spirit矛盾检测——inferred_spirit同样触发"高出场成本+回合结束回手"的矛盾检查
+    is_spirit_eff = card.is_spirit or card.inferred_spirit
+    if is_spirit_eff:
+        # 灵魂怪兽的回合结束回手机制带来高出场成本，削弱长期协同
+        score -= 0.35
+    
     for other in deck:
         if other.name == card.name: continue
         shared = card.archetypes & other.archetypes

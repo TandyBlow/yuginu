@@ -91,12 +91,58 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
                                       value=type_map.get(card_type_m.group(1), card_type_m.group(1))))
 
     # ABILITY
-    ability_m = re.search(r'(灵魂|调整|二重|反转|卡通|同盟)怪兽', text)
-    if ability_m:
-        ability_map = {'灵魂': 'SPIRIT', '调整': 'TUNER', '二重': 'GEMINI',
-                       '反转': 'FLIP', '卡通': 'TOON', '同盟': 'UNION'}
-        primary.append(ScopeCondition(scope_type="ABILITY",
-                                      value=ability_map.get(ability_m.group(1), ability_m.group(1))))
+    # §3.1/P41-2: 正则匹配(调整|二重|灵魂|反转|卡通|同盟)，消歧后提取为ABILITY ScopeCondition
+    # 灵魂消歧规则：
+    #   1. 若"灵魂"所在的完整词组为已知卡名/字段名（如"灵魂鸟"）→ 不作为ABILITY标签
+    #   2. 若后续文字为"怪兽"（如"灵魂怪兽"）→ 提取为ABILITY:SPIRIT
+    #   3. 若后续文字为"鸟"（如"灵魂鸟"）→ 不是ABILITY标签
+    #   4. 通用规则：若匹配到的词紧接的字符不是已知能力标签上下文 → 重新评估
+    ability_keywords = ['调整', '二重', '灵魂', '反转', '卡通', '同盟']
+    ability_map = {'调整': 'TUNER', '二重': 'GEMINI', '灵魂': 'SPIRIT',
+                   '反转': 'FLIP', '卡通': 'TOON', '同盟': 'UNION'}
+    for kw in ability_keywords:
+        for m in re.finditer(re.escape(kw), text):
+            pos = m.start()
+            # 检查是否在种族名中（如"调整"不是种族名后缀）
+            race_names = ['龙族', '战士族', '魔法师族', '天使族', '恶魔族', '不死族',
+                          '机械族', '水族', '炎族', '岩石族', '鸟兽族', '植物族',
+                          '昆虫族', '雷族', '兽族', '兽战士族', '恐龙族', '鱼族',
+                          '海龙族', '爬虫类族', '念动力族', '幻龙族', '电子界族',
+                          '幻神兽族', '创造神族', '幻想魔族']
+            in_race = any(rn.endswith(kw) for rn in race_names)
+            if in_race:
+                continue
+
+            # 灵魂专用消歧（P41-2）
+            if kw == '灵魂':
+                # 检查上下文
+                before = text[max(0, pos-6):pos]
+                after = text[pos+2:pos+6]  # '灵魂'占2字
+                # 规则1: 若"灵魂鸟"等已知字段 → 不作为ABILITY
+                if re.match(r'[的降神]', after) or before.endswith('灵魂鸟'):
+                    continue
+                # 规则3: 若后续为"鸟" → 字段名
+                if after.startswith('鸟'):
+                    continue
+                # 规则2: 若后续为"怪兽" → 提取
+                if after.startswith('怪兽'):
+                    primary.append(ScopeCondition(scope_type="ABILITY", value="SPIRIT"))
+                    continue
+                # 规则4: 检查后续是否紧跟已知能力标签上下文
+                if after and after[0] not in ('怪', '调', '反'):
+                    # 不在已知能力标签上下文中 → 重新评估
+                    # 检查是否为字段名（通过文本中的「」引用）
+                    found_in_ref = False
+                    for ref_m in re.finditer(r'「([^」]*)', text):
+                        if kw in ref_m.group(1):
+                            found_in_ref = True
+                            break
+                    if found_in_ref:
+                        continue
+            # 通用匹配：提取为ABILITY
+            primary.append(ScopeCondition(scope_type="ABILITY",
+                                          value=ability_map.get(kw, kw)))
+            break  # 每类只匹配一次
 
     # ATK_RANGE
     atk_m = re.search(r'攻击力(\d+)以上', text)
