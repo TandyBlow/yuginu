@@ -951,7 +951,110 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
     else:
         result = main_deck_search
 
+    # SEARCH 边际价值递减：若C在D中已出现>=3次（通常已下满），检索边际价值降低
+    count_in_D = sum(1 for c in deck if c.name == card.name)
+    if count_in_D >= 3:
+        result *= 0.7  # 已经下满，检索的边际价值降低
+
+    # 检索链路可行性检查（P17修复）
+    chain_valid, chain_reasons = check_search_chain_feasibility(card, deck)
+    if not chain_valid:
+        # 循环死锁 → SEARCH_ACC 归零
+        result = 0.0
+    elif any('ISD' in r for r in chain_reasons):
+        # 检索器自身难出 → 检索价值减半
+        result *= 0.5
+
     return clamp(result, 0, 10)
+
+
+def check_search_chain_feasibility(C: Card, D: list[Card]) -> tuple[bool, list[str]]:
+    """
+    检索链路可行性检查（P17修复·spec lines 9168-9196）。
+    
+    SEARCH_ACC 仅检查"D 中是否有能检索 C 的卡"，但不检查检索卡本身的出场条件
+    是否与 C 冲突。当检索链中存在循环依赖时（如检索卡也需要同调召唤成功才能发动
+    检索效果 → C 需要同调召唤成功才能出场 → 两者互相等待），实际检索可达性为 0。
+    
+    Returns:
+        (valid, reasons): valid=True表示链路可行，reasons为诊断信息列表
+    """
+    from model.card import TriggerCondition
+    from scoring.isd_extensions import find_synchro_combinations
+    
+    valid = True
+    reasons: list[str] = []
+    
+    for searcher in D:
+        if searcher.name == C.name:
+            continue
+        # 检查 searcher 是否能检索 C
+        can_search_C = False
+        for eff in searcher.effects:
+            for atom in eff.atoms:
+                if atom.type and atom.type.startswith("SEARCH"):
+                    if atom.scopes_groups:
+                        for sg in atom.scopes_groups:
+                            for s in sg:
+                                st = getattr(s, 'scope_type', '')
+                                sv = getattr(s, 'value', '')
+                                if st == 'EXACT_NAME' and sv == C.name:
+                                    can_search_C = True
+                                    break
+                                elif st == 'ARCHETYPE' and C.archetypes and sv in C.archetypes:
+                                    can_search_C = True
+                                    break
+        if not can_search_C:
+            continue
+        
+        # searcher 可以检索 C — 检查循环依赖
+        # 检查 searcher 的触发条件是否与 C 的出场条件冲突
+        searcher_needs_synchro = any(
+            eff.trigger_condition in (
+                TriggerCondition.ON_SYNCHRO_SUMMON,
+                TriggerCondition.CONDITIONAL_IGNITION,
+            )
+            and any(getattr(a, 'type', '') in ('SS_FROM_DECK', 'SS_SELF_FROM_DECK', 'SEARCH') for a in eff.atoms)
+            for eff in searcher.effects
+        )
+        C_needs_synchro = getattr(C, 'monster_type', None) == MonsterType.SYNCHRO
+        
+        if searcher_needs_synchro and C_needs_synchro:
+            # 循环依赖：两者都需要同调召唤成功
+            # 检查 D 中是否有独立启动件
+            standalone_starters = [
+                x for x in D if x.name != searcher.name and x.name != C.name
+                and any(
+                    eff.trigger_condition in (
+                        TriggerCondition.IGNITION,
+                        TriggerCondition.ON_SUMMON,
+                        TriggerCondition.ON_NORMAL_SUMMON,
+                        TriggerCondition.ON_SPECIAL_SUMMON,
+                    )
+                    for eff in x.effects
+                )
+                and x.monster_type != MonsterType.SYNCHRO  # 不需要同调召唤
+            ]
+            if not standalone_starters:
+                valid = False
+                reasons.append(
+                    f"检索链死锁: {searcher.name}检索{C.name}，"
+                    f"两者都需要同调召唤出场，但D中无独立启动件"
+                )
+        
+        # 更通用的检查：searcher的ISD是否依赖于C的出场
+        # 如果 searcher 出场困难，检索价值打折
+        try:
+            from scoring.acc import _calculate_isd
+            searcher_isd = _calculate_isd(searcher, D)
+            if searcher_isd < 5.0:
+                reasons.append(
+                    f"检索器{searcher.name}自身ISD={searcher_isd:.1f}<5.0，检索价值打折"
+                )
+        except (ImportError, AttributeError):
+            pass  # 避免循环导入
+    
+    return valid, reasons
 
 
 def _count_cards_by_type(deck: list[Card], types: set) -> int:
@@ -1054,12 +1157,186 @@ def detect_cost_precondition(card: Card, deck: list[Card]) -> float:
     return condition_discount
 
 
+def _calculate_cond_table_penalty(card: Card, deck: list[Card]) -> float:
+    """
+    §4.3 COND扣分表 — 从效果文本中检测各类发动条件并计算扣分总和。
+    
+    COND = 10 - Σ(条件扣分)，此处返回 Σ(条件扣分)。
+    与 trigger_condition 扣分（-1.5/-2.0）和 implicit_zone_condition 扣分无关不重叠。
+    """
+    total = 0.0
+    combined_text = card.effect_text
+    # 追加各效果的 condition_text
+    for eff in card.effects:
+        if eff.condition_text:
+            combined_text += ' ' + eff.condition_text
+
+    def _density(scope_type: str, scope_value: str) -> float:
+        """估算 D 中满足 scope 的卡占比"""
+        if not deck:
+            return 0.0
+        count = 0
+        for c in deck:
+            if scope_type == 'ARCHETYPE' and scope_value in c.archetypes:
+                count += 1
+            elif scope_type == 'RACE' and c.race == scope_value:
+                count += 1
+            elif scope_type == 'ATTRIBUTE' and c.attribute == scope_value:
+                count += 1
+        return count / len(deck)
+
+    # 1. 自己场上没有怪兽存在的场合才能发动 → -1.0
+    if re.search(r'自己场上没有怪兽存在的场合才能发动', combined_text):
+        total += 1.0
+
+    # 2. 自己场上有[N字段]怪兽存在的场合才能发动 → -2.0 + D中N字段怪兽占比×2.0
+    m = re.search(r'自己场上有「([^」]+)」怪兽存在的场合才能发动', combined_text)
+    if m:
+        arch = m.group(1)
+        d = _density('ARCHETYPE', arch)
+        total += 2.0 - d * 2.0
+
+    # 3. 自己场上有[N]星以上的[种族]族怪兽存在的场合才能发动
+    m = re.search(r'自己场上有(\d+)星以上的([一-鿟]+族)怪兽存在的场合才能发动', combined_text)
+    if m:
+        level_threshold = int(m.group(1))
+        race = m.group(2)
+        penalty = 1.5
+        if level_threshold >= 7:
+            penalty += 0.5  # 等级门槛
+        d = _density('RACE', race)
+        total += penalty - d * 2.0
+
+    # 4. 自己场上有[种族]族怪兽存在的场合才能发动 → -1.5 + D中该种族怪兽占比×2.0
+    m = re.search(r'自己场上有([一-鿟]+族)怪兽存在的场合才能发动', combined_text)
+    if m:
+        race = m.group(1)
+        d = _density('RACE', race)
+        total += 1.5 - d * 2.0
+
+    # 5. 自己场上有[属性]属性怪兽存在的场合才能发动 → -1.5 + D中该属性怪兽占比×2.0
+    m = re.search(r'自己场上有([光暗地水炎风神])属性怪兽存在的场合才能发动', combined_text)
+    if m:
+        attr = m.group(1)
+        d = _density('ATTRIBUTE', attr)
+        total += 1.5 - d * 2.0
+
+    # 6. 自己场上有[卡片类型]存在的场合才能发动 → -1.0
+    if re.search(r'自己场上有(?:魔法·陷阱卡|魔法卡|陷阱卡|怪兽卡)存在的场合才能发动', combined_text):
+        total += 1.0
+
+    # 7. 自己手卡是0张的场合才能发动 → -3.0
+    if re.search(r'自己手卡[是]?0张的场合才能发动', combined_text):
+        total += 3.0
+
+    # 8. 自己基本分比对方少的场合才能发动 → -1.5
+    if re.search(r'自己基本分比对方少的场合才能发动', combined_text):
+        total += 1.5
+
+    # 9. 自己基本分是1000以下的场合才能发动 → -3.0
+    if re.search(r'自己基本分[是]?1000以下的场合才能发动', combined_text):
+        total += 3.0
+
+    # 10. 自己墓地有[N]张以上卡的场合才能发动 → -1.0
+    if re.search(r'自己墓地(?:有|有\d+张以上).{0,5}卡的场合才能发动', combined_text):
+        total += 1.0
+
+    # 11. 自己墓地有「字段」仪式魔法卡存在的场合（P44新增·DIV-1修复）→ -2.5 + D密度×2.0
+    m = re.search(r'自己墓地有「([^」]+)」(.{0,15})卡存在的场合', combined_text)
+    if m:
+        arch = m.group(1)
+        d = _density('ARCHETYPE', arch)
+        # P44·DIV-1: 字段+卡片类型+区域的三维复合条件扣分
+        # 若D中无该字段的仪式魔法卡→扣分达-4.5（完全不可满足）
+        card_desc = m.group(2).strip()
+        if '仪式魔法' in card_desc:
+            # 检查D中是否有该字段的仪式魔法卡
+            arch_ritual_count = sum(1 for c in deck
+                                    if arch in c.archetypes
+                                    and c.card_type == CardType.SPELL
+                                    and c.spell_type == SpellType.RITUAL)
+            if arch_ritual_count == 0:
+                penalty = 4.5  # 完全不可满足
+            else:
+                penalty = 2.5 - d * 2.0
+            total += penalty
+        else:
+            # 泛用墓地字段条件
+            total += 1.0
+
+    # 12. 取对象要求墓地≥N张卡（隐式条件）→ -1.0
+    for eff in card.effects:
+        if eff.targets_how and 'OBJECT' in str(eff.targets_how):
+            for atom in eff.atoms:
+                if atom.scopes_groups:
+                    for sg in atom.scopes_groups:
+                        for s in sg:
+                            st = getattr(s, 'scope_type', '')
+                            if st == 'LOCATION' and getattr(s, 'value', '') in ('GY', 'GRAVE'):
+                                # 取对象墓地卡 → 隐式要求墓地有卡
+                                total += 1.0
+                                break
+
+    # 14. 从游戏中除外的自己的卡是[N]张以上的场合 → -2.0
+    if re.search(r'从游戏中除外的自己的卡.{0,10}(?:\d+张以上|存在的场合)', combined_text):
+        total += 2.0
+
+    # 15. 对方场上有怪兽存在，自己场上没有怪兽存在的场合 → -1.5
+    if re.search(r'对方场上有怪兽存在[，,].{0,10}自己场上没有怪兽存在的场合', combined_text):
+        total += 1.5
+
+    # 16. 将手卡全部丢弃才能发动 → -4.0
+    if re.search(r'将手卡全部丢弃才能发动|把手卡全部丢弃才能发动', combined_text):
+        total += 4.0
+
+    # 17. 将自己场上怪兽全部解放才能发动 → -3.5
+    if re.search(r'将自己场上怪兽全部解放才能发动|把自己场上怪兽全部解放才能发动', combined_text):
+        total += 3.5
+
+    # 18. 这张卡不能通常召唤。从自己墓地把[X]除外可以特殊召唤 → -1.0
+    if re.search(r'不能通常召唤[。，].{0,30}从自己墓地把.{0,10}除外[可]?[以]?特殊召唤', combined_text):
+        total += 1.0
+
+    # 19. 我方的准备阶段/结束阶段 → -2.0（窗口窄）
+    if re.search(r'(?:我方的|自己的)?(?:准备阶段|结束阶段).{0,20}才能发动', combined_text):
+        total += 2.0
+
+    # 20. 这张卡在手卡存在，自己场上有[种族/字段]怪兽[N]只以上的场合才能发动
+    m = re.search(r'这张卡在手卡存在[，,].*?自己场上有([一-鿟]+族|「[^」]+」)怪兽(\d+)只以上', combined_text)
+    if m:
+        scope_val = m.group(1)
+        n = int(m.group(2))
+        scope_type = 'ARCHETYPE' if '「' in scope_val else 'RACE'
+        clean_val = scope_val.strip('「」')
+        penalty = 1.5
+        d = _density(scope_type, clean_val)
+        total += penalty - d * 1.5
+        # N只以上的额外惩罚
+        if n >= 2:
+            total += (n - 1) * 0.3
+
+    # 21. 这张卡在墓地存在，自己场上有[种族/字段]怪兽[N]只以上的场合才能发动
+    m = re.search(r'这张卡在墓地存在[，,].*?自己场上有([一-鿟]+族|「[^」]+」)怪兽(\d+)只以上', combined_text)
+    if m:
+        scope_val = m.group(1)
+        n = int(m.group(2))
+        scope_type = 'ARCHETYPE' if '「' in scope_val else 'RACE'
+        clean_val = scope_val.strip('「」')
+        penalty = 1.0
+        d = _density(scope_type, clean_val)
+        total += penalty - d * 1.5
+        if n >= 2:
+            total += (n - 1) * 0.2
+
+    return total
+
+
 def _calculate_conditions(card: Card, deck: list[Card]) -> float:
     """条件约束扣分 — 效果发动所需的场上/墓地/手卡条件
     P52-FIX-7: cost_precondition_detection——cost隐式前置条件
     """
     base = 10.0
-    
+
     for eff in card.effects:
         if eff.trigger_condition in (
             TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
@@ -1070,34 +1347,33 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
             base -= 1.5
         if eff.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH:
             base -= 2.0
-    
+
     # P52-FIX-7: cost隐式前置条件检测
-    # 使用 spec §4 定义的 detect_cost_precondition 函数（P52新增·FIX-7）
     condition_discount = detect_cost_precondition(card, deck)
     if condition_discount < 1.0:
         base *= condition_discount
-    
+
     # §4.1.3.1: COND隐式条件扣分 (spec line 9010)
-    # 隐式条件扣分 = -1.5 + P(区域有卡) × 1.5
     zone_info = _detect_implicit_zone_condition(card)
     if zone_info[0] is not None:
         zone_name, has_all = zone_info
         P = ZONE_OCCUPANCY_PROBS.get(zone_name, 0.5)
-        cond_penalty = 1.5 - P * 1.5  # ranges from 1.5 (P=0) to 0 (P=1)
+        cond_penalty = 1.5 - P * 1.5
         if has_all:
-            cond_penalty *= 1.2  # "全部"加强折扣
+            cond_penalty *= 1.2
         base -= cond_penalty
-    
+
+    # §4.3 COND扣分表
+    base -= _calculate_cond_table_penalty(card, deck)
+
     # 自肃扣分
     for eff in card.effects:
         for lock in eff.self_lock:
             base -= 0.5
-    
+
     # P54-FIX-1: self_lock_opportunity_cost
-    # opportunity_cost反映"因自肃而无法投入的泛用卡的平均价值"
-    # 即使D中所有卡都满足自肃（conflict_ratio=0），自肃仍排除了D外的高价值泛用卡
     base -= _calculate_lock_opportunity_cost(card, deck)
-    
+
     return clamp(base, 0, 10)
 
 
