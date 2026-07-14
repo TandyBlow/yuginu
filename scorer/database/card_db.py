@@ -296,12 +296,20 @@ class CardDatabase:
         cannot_be_ns = "不能通常召唤" in desc
         
         # 效果文本推断Spirit（P41-2）
+        # 使用正则模式匹配Spirit特征：结束阶段自动回手
         inferred_spirit = False
         if not is_spirit and monster_type in (MonsterType.EFFECT, MonsterType.NORMAL):
-            if "召唤·反转的回合的结束阶段" in desc and "回到持有者手卡" in desc:
-                inferred_spirit = True
-            elif "召唤·特殊召唤的回合的结束阶段" in desc and "回到手卡" in desc:
-                inferred_spirit = True
+            spirit_patterns = [
+                # 模式1：结束阶段回手 + 自身（经典Spirit模式）
+                r'(?:这张卡|此卡).{0,20}(?:召唤|反转|特殊召唤)的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
+                # 模式2：特殊召唤的回合结束阶段回手（仪式Spirit）
+                r'(?:这张卡|此卡)特殊召唤的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
+                # 模式3：召唤·反转的回合结束阶段回手（下级灵魂）
+                r'(?:这张卡|此卡)召唤·反转的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
+                # 模式4：不能特殊召唤 + 结束阶段回手（早期Spirit）
+                r'这张卡不能特殊召唤.*?(?:这张卡|此卡).{0,10}(?:召唤|反转)的回合的结束阶段发动.*回到持有者手卡',
+            ]
+            inferred_spirit = any(re.search(pat, desc) for pat in spirit_patterns)
 
         # P50-ARCH-1: field_slot_limits——字段级场上数量锁
         # "「XX」怪兽在场上只能有N只表侧表示存在"

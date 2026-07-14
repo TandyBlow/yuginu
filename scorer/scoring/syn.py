@@ -387,7 +387,7 @@ def _scope_matches(atom, target_card):
                 tm = {'RITUAL':'RITUAL','FUSION':'FUSION','SYNCHRO':'SYNCHRO','XYZ':'XYZ','LINK':'LINK','PENDULUM':'PENDULUM','NORMAL':'NORMAL'}
                 if sv == tm.get(target_card.monster_type.name, ''): return True
             if st == "ABILITY":
-                am = {'SPIRIT':target_card.is_spirit,'TUNER':target_card.is_tuner,'GEMINI':target_card.is_gemini,'FLIP':target_card.is_flip,'TOON':target_card.is_toon,'UNION':target_card.is_union}
+                am = {'SPIRIT':target_card.is_spirit or target_card.inferred_spirit,'TUNER':target_card.is_tuner,'GEMINI':target_card.is_gemini,'FLIP':target_card.is_flip,'TOON':target_card.is_toon,'UNION':target_card.is_union}
                 if am.get(sv, False): return True
             if st == "SELF_ONLY" and sv == target_card.name: return True
     return False

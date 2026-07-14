@@ -1261,7 +1261,7 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
         return False
     elif st == "ABILITY":
         ability_map = {
-            'SPIRIT': X.is_spirit, 'TUNER': X.is_tuner,
+            'SPIRIT': X.is_spirit or X.inferred_spirit, 'TUNER': X.is_tuner,
             'GEMINI': X.is_gemini, 'FLIP': X.is_flip,
             'TOON': X.is_toon, 'UNION': X.is_union,
         }
