@@ -971,6 +971,8 @@ class MaterialRequirement:
     requires_non_tuner: bool = False     # 需要调整以外的怪兽
     # P28: 额外卡组素材阶跃惩罚标记
     requires_extra_deck_monster: bool = False
+    # P56-FIX-6: 额外卡组素材计数（≥2时 specificity cap 从0.35降至0.20）
+    extra_deck_material_count: int = 0  # 额外卡组类型素材的数量（parser暂输出1，待细化）
 
     # === P45新增·spec §4.1.2 字段名对齐属性 ===
     @property
@@ -1068,7 +1070,18 @@ class MaterialRequirement:
             constraint_specificities.append(composite_spec)
 
         if not constraint_specificities:
-            base = 1.0  # 无约束→没有障碍
+            if self.min_count >= 2:
+                # P56-FIX-6: N只以上怪兽 → 0.7×(1-0.1×(N-2))
+                # 当N不确定时取平均指导值（spec §4.1.2）
+                if self.max_count is not None:
+                    effective_n = (self.min_count + self.max_count + 1) // 2  # ceil((min+max)/2)
+                else:
+                    # 典型上限 = min_monsters + 2
+                    effective_n = (self.min_count + self.min_count + 2) // 2  # floor((2*min+2)/2)
+                base = 0.7 * (1.0 - 0.1 * (effective_n - 2))
+                base = max(base, 0.25)  # 下限保护
+            else:
+                base = 1.0  # 任意怪兽→无约束
         else:
             # 取最严格约束（最低specificity）为基础
             base = min(constraint_specificities)
@@ -1095,9 +1108,10 @@ class MaterialRequirement:
 
         # P56-FIX-6: 额外卡组素材阶跃惩罚（§2.6 规则4b）
         # 同调怪兽1只以上等单一额外卡组怪兽素材→0.35；多个额外卡组怪兽素材→0.20
-        # 当前以0.35为默认（单一）
+        # 通过extra_deck_material_count区分：count≥2→0.20，count=1→0.35
         if self.requires_extra_deck_monster:
-            base = min(base, 0.35)
+            extra_deck_cap = 0.20 if self.extra_deck_material_count >= 2 else 0.35
+            base = min(base, extra_deck_cap)
 
         # P56-FIX-6: SUMMON_ORIGIN quality multiplier
         # 素材specificity受SUMMON_ORIGIN约束的影响（spec: FROM_EXTRA_DECK→×0.65，FROM_GY→×0.25）

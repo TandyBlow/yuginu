@@ -36,6 +36,101 @@ def calculate_acc(card: Card, deck: list[Card]) -> float:
     return round(clamp(acc, 0, 10), 1)
 
 
+def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: list[Card]) -> float:
+    """P56-FIX-6: 基于D中符合条件的怪兽密度对specificity做动态修正（spec §4.1.2）。
+    当D可用时，对非精确卡名的素材约束做密度修正。
+
+    公式：
+    - 种族/属性/等级/ATK范围：dynamic_spec = static_spec × (1 + 0.5 × min(density, 1.0))，上限×1.5
+    - 字段约束：dynamic_spec = static_spec × (1 + 0.4 × min(arch_density, 1.0))，上限×1.4
+    """
+    if not deck or mat is None or mat.named_material or mat.named_materials:
+        return spec  # 无名精确卡名约束→不调整
+
+    total_monsters = sum(1 for c in deck if c.card_type == CardType.MONSTER)
+    if total_monsters == 0:
+        return spec
+
+    # 字段约束：按字段密度调整
+    if mat.archetype_restriction:
+        arch_count = sum(1 for c in deck
+                         if c.card_type == CardType.MONSTER
+                         and mat.archetype_restriction in c.archetypes)
+        arch_density = arch_count / total_monsters
+        spec *= (1.0 + 0.4 * min(arch_density, 1.0))
+        spec = min(spec, 0.30 * 1.4)  # 字段静态下限0.30 → 上限×1.4=0.42
+        return spec
+
+    # 种族约束：按种族密度调整
+    if mat.race_restriction:
+        race_count = sum(1 for c in deck
+                         if c.card_type == CardType.MONSTER
+                         and c.race == mat.race_restriction)
+        density = race_count / total_monsters
+        spec *= (1.0 + 0.5 * min(density, 1.0))
+        spec = min(spec, 0.55 * 1.5)  # 种族静态下限0.55 → 上限×1.5=0.825
+        return spec
+
+    # 属性约束：按属性密度调整
+    if mat.attribute_restriction:
+        attr_count = sum(1 for c in deck
+                         if c.card_type == CardType.MONSTER
+                         and c.attribute == mat.attribute_restriction)
+        density = attr_count / total_monsters
+        spec *= (1.0 + 0.5 * min(density, 1.0))
+        spec = min(spec, 0.80 * 1.5)  # 属性静态下限0.80 → 上限×1.5=1.20
+        return spec
+
+    # 等级/ATK/DEF范围约束（按对应范围密度调整）
+    # 等级约束
+    if mat.level_min is not None or mat.level_max is not None:
+        level_count = sum(1 for c in deck
+                          if c.card_type == CardType.MONSTER
+                          and c.level is not None
+                          and (mat.level_min is None or c.level >= mat.level_min)
+                          and (mat.level_max is None or c.level <= mat.level_max))
+        density = level_count / total_monsters
+        spec *= (1.0 + 0.5 * min(density, 1.0))
+        spec = min(spec, 0.85 * 1.5)
+        return spec
+
+    # ATK下限
+    if mat.atk_min is not None:
+        atk_count = sum(1 for c in deck
+                        if c.card_type == CardType.MONSTER
+                        and c.atk is not None
+                        and c.atk >= mat.atk_min)
+        density = atk_count / total_monsters
+        spec *= (1.0 + 0.5 * min(density, 1.0))
+        spec = min(spec, 0.80 * 1.5)
+        return spec
+
+    # ATK上限
+    if mat.atk_max is not None:
+        atk_count = sum(1 for c in deck
+                        if c.card_type == CardType.MONSTER
+                        and c.atk is not None
+                        and c.atk <= mat.atk_max)
+        density = atk_count / total_monsters
+        spec *= (1.0 + 0.5 * min(density, 1.0))
+        spec = min(spec, 0.90 * 1.5)
+        return spec
+
+    # DEF范围
+    if mat.def_min is not None or mat.def_max is not None:
+        def_count = sum(1 for c in deck
+                        if c.card_type == CardType.MONSTER
+                        and c.defense is not None
+                        and (mat.def_min is None or c.defense >= mat.def_min)
+                        and (mat.def_max is None or c.defense <= mat.def_max))
+        density = def_count / total_monsters
+        spec *= (1.0 + 0.5 * min(density, 1.0))
+        spec = min(spec, 0.85 * 1.5)
+        return spec
+
+    return spec
+
+
 def _calculate_isd(card: Card, deck: list[Card]) -> float:
     """出场难度 (Inherent Summoning Difficulty)，得分越高越容易出场"""
     base = 10.0
@@ -60,8 +155,12 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
                 # 复合specificity = min(各素材specificity) × 0.95^(n-1)
                 n_seg = len(mat.material_specificities)
                 spec = min(mat.material_specificities) * (0.95 ** (n_seg - 1))
+                # P56-FIX-6: 动态specificity修正（基于D密度）
+                spec = _apply_dynamic_specificity(spec, mat, card, deck)
             else:
                 spec = mat.material_specificity
+                # P56-FIX-6: 动态specificity修正（基于D密度）
+                spec = _apply_dynamic_specificity(spec, mat, card, deck)
             # specificity∈[0,1]，值越低约束越具体→ISD惩罚越大
             # ❌ 无约束(spec=1.0) → base无变化
             # 🔒 高约束(spec接近0) → ISD大幅降低

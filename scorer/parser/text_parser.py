@@ -898,6 +898,7 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
                 req.required_monster_card_type = mt
                 if mt in (MonsterType.SYNCHRO, MonsterType.FUSION, MonsterType.XYZ, MonsterType.LINK):
                     req.requires_extra_deck_monster = True
+                    req.extra_deck_material_count += 1
                 break
 
         return req
@@ -1047,6 +1048,7 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
                     req.required_monster_card_type = enum_val
                     if enum_val in (MonsterType.SYNCHRO, MonsterType.FUSION, MonsterType.XYZ, MonsterType.LINK):
                         req.requires_extra_deck_monster = True
+                        req.extra_deck_material_count += 1
                     break
 
         # 解析调整以外部分（捕获组5）
@@ -1086,6 +1088,7 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
                 req.required_monster_card_type = enum_val
                 if enum_val in (MonsterType.SYNCHRO, MonsterType.FUSION, MonsterType.XYZ, MonsterType.LINK):
                     req.requires_extra_deck_monster = True
+                    req.extra_deck_material_count += 1
                 break
 
         # P28: "包含调整的怪兽" → at_least_one_must_match
@@ -1428,7 +1431,16 @@ def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bo
         specs.append(composite_spec)
 
     if not specs:
-        base = 1.0
+        if req.min_count >= 2:
+            # P56-FIX-6: N只以上怪兽 → 0.7×(1-0.1×(N-2))
+            if req.max_count is not None:
+                effective_n = (req.min_count + req.max_count + 1) // 2  # ceil((min+max)/2)
+            else:
+                effective_n = (req.min_count + req.min_count + 2) // 2  # floor((2*min+2)/2)
+            base = 0.7 * (1.0 - 0.1 * (effective_n - 2))
+            base = max(base, 0.25)
+        else:
+            base = 1.0
     else:
         base = min(specs)
         if len(specs) > 1:
