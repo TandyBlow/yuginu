@@ -1756,10 +1756,10 @@ def calculate_self_lock_opportunity_cost(
     # 4. 归一化（映射到0~1范围）
     opportunity_cost_normalized = opportunity_cost / 10.0
 
-    # 5. 总惩罚 = D内冲突惩罚 + D外机会成本
-    total_penalty = conflict_ratio * 2.0 + opportunity_cost_normalized
-
-    return total_penalty
+    # 注意：D内冲突惩罚（conflict_ratio）由§4.3现有自肃模型处理（在_calculate_conditions中已扣减-0.5/lock），
+    # 此函数仅返回D外机会成本部分，避免重复扣减。
+    # spec §4.3.0.1: return opportunity_cost_normalized
+    return opportunity_cost_normalized
 
 
 def calculate_conflict_ratio(C: Card | None, D: list[Card], lock_type: str, lock_attribute: str) -> float:
