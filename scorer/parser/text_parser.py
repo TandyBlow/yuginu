@@ -112,19 +112,23 @@ def segment_effects(card: Card) -> list[Effect]:
 
     # §2.4.1.7: 计算requires_normal_summon
 
-    # IGNITION_FROM_HAND 或 isd_modifier="can_activate_from_hand" 的效果使卡片不占通召权
+    # 以下效果使卡片不占通召权（spec §4.1.1 line 8266-8276）:
+    #   (a) IGNITION_FROM_HAND trigger_condition
+    #   (b) isd_modifier="can_activate_from_hand"
+    #   (c) 任何效果包含 SS_SELF_FROM_HAND 原子且 source_locations 含 HAND
 
     all_eff = monster_effects + pendulum_effects
 
-    card.requires_normal_summon = not any(
-
+    has_ignition_from_hand = any(
         e.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
-
         or getattr(e, 'isd_modifier', '') == "can_activate_from_hand"
-
         for e in all_eff
-
     )
+    has_ss_self_from_hand = any(
+        a.type == "SS_SELF_FROM_HAND" and "HAND" in a.source_locations
+        for e in all_eff for a in e.atoms
+    )
+    card.requires_normal_summon = not (has_ignition_from_hand or has_ss_self_from_hand)
 
 
 

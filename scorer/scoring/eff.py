@@ -81,7 +81,11 @@ def calculate_efficiency(card: Card, deck: list[Card] | None = None) -> float:
             total_cost += cost_effective
     
     # 隐性cost：通召权消耗
-    if card.card_type == CardType.MONSTER and card.level and card.level <= 4:
+    # spec §4.1.1 (line 8272): requires_normal_summon=False → 不计通召权占用
+    # IGNITION_FROM_HAND 或 SS_SELF_FROM_HAND(手卡自跳) 的卡片不消耗通召权
+    if not card.requires_normal_summon:
+        implicit_cost = 0.0
+    elif card.card_type == CardType.MONSTER and card.level and card.level <= 4:
         implicit_cost = 0.5  # 一次通召权的隐性成本
     elif card.card_type == CardType.MONSTER and card.level and card.level >= 5:
         implicit_cost = 2.0  # 上级召唤隐性成本

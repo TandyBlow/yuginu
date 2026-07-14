@@ -191,9 +191,19 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     if has_ignition_from_hand:
         base = max(base, 10.0)
 
-    # 自跳手段覆盖
+    # §4.1.1 (spec §4.1.1 line 8266-8276): SS_SELF_FROM_HAND 来自手卡=最高可出性
+    # 任何效果包含 SS_SELF_FROM_HAND 原子且 source_locations 含 HAND
+    # → 该卡不需要通召即可从手卡特殊召唤自身上场，ISD=10.0
+    has_ss_self_from_hand = any(
+        a.type == "SS_SELF_FROM_HAND" and "HAND" in a.source_locations
+        for eff in card.effects for a in eff.atoms
+    )
+    if has_ss_self_from_hand:
+        base = max(base, 10.0)
+
+    # 自跳手段覆盖（其他来源的SS_SELF）
     has_self_ss = any(
-        a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH")
+        a.type in ("SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH")
         for eff in card.effects for a in eff.atoms
     )
     if has_self_ss:
