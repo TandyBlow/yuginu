@@ -191,6 +191,7 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
 
     # P28-ISSUE-4: 死后拉怪补偿威慑（§6.1 On-Destruction Compensation）
     compensation_value = 0.0
+    found_on_destruction_compensation = False
     for e in card.effects:
         if e.trigger_condition in (
             TriggerCondition.ON_DESTROYED,
@@ -208,9 +209,12 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
                     "SS_FROM_HAND", "SS_SELF_FROM_HAND",
                     "SEARCH_EXACT_NAME", "SEARCH_ARCHETYPE", "SEARCH_ANY_CARD",
                 ):
+                    found_on_destruction_compensation = True
                     val = (a.base_value or 0) * (a.quality_multiplier or 1.0) * 0.30
                     compensation_value += val
                     break
+    if found_on_destruction_compensation:
+        card.has_on_destruction_compensation = True
     if compensation_value > 0:
         score += min(compensation_value, 2.0)  # 上限2.0
     else:

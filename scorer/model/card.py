@@ -1471,6 +1471,9 @@ class Card:
     has_parameterized_protection: bool = False
     # §6.1 DB: 参数化保护列表（由parser填充，供DB的source_filter检查使用）
     parameterized_protections: list[ParameterizedProtection] = field(default_factory=list)
+    # P28-ISSUE-4: 死后拉怪补偿威慑标记（§6.1 DB On-Destruction Compensation）
+    # 当 C 有 ON_DESTROYED 触发 + SS_FROM_DECK/GY/BANISH 原子或 SEARCH 原子时标记为 True
+    has_on_destruction_compensation: bool = False
 
     @property
     def def_value(self) -> Optional[int]:
