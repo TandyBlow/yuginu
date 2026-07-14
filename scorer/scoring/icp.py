@@ -1779,7 +1779,7 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
         return X.card_type == CardType.MONSTER
     elif st == "ANY_CARD":
         return True
-    return True
+    return False
 
 
 # §4.2 match_single_scope 公共接口（委托给 _scope_condition_matches_card）
