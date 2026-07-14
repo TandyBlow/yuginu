@@ -4,7 +4,43 @@ parser/scope_extractor.py — 作用域条件提取
 """
 
 import re
-from model.card import Card, ScopeCondition
+from typing import List
+from model.card import Card, CardType, ScopeCondition
+
+
+# ===== Scope 提取正则库（简体中文 + 英文 + 日文）=====
+
+RACE_PATTERNS = [
+    r'([\u4e00-\u9fff]+)族',                              # 中文：雷族/龙族/战士族
+    r'([A-Z][a-z]+(?:-Type)?)',                             # 英文：Dragon/Thunder/Warrior
+    r'([\u30a0-\u30ff]+)族',                               # 日文：ドラゴン族
+]
+
+ATTRIBUTE_PATTERNS = [
+    r'([光暗地水炎风神])属性',                              # 中文：光属性
+    r'(LIGHT|DARK|EARTH|WATER|FIRE|WIND|DIVINE)',          # 英文
+    r'(光|闇|地|水|炎|風|神)属性',                          # 日文
+]
+
+LEVEL_PATTERNS = [
+    r'等级(\d+)',                                          # 中文
+    r'[Ll]evel\s*(\d+)',                                   # 英文
+    r'レベル(\d+)',                                        # 日文
+]
+
+ARCHETYPE_PATTERNS = [
+    r'「([^」]+)」',                                        # 中文：字段名在「」中
+    r'"([^"]+)"',                                         # 英文
+    r'「([^」]+)」',                                        # 日文
+]
+
+COMPOSITE_SCOPE_PATTERN = r'([·\u30fb].+?)怪兽'
+
+# 类型别名：ScopeGroup = list[ScopeCondition]
+# spec 中的 ScopeGroup 对应 list[ScopeCondition]
+
+# 空卡片常量，供 extract_scopes / extract_scopes_from_part 在无 Card 参数时使用
+_DUMMY_CARD = Card(id=0, name="", card_type=CardType.MONSTER, monster_type=None)
 
 
 def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
@@ -59,37 +95,38 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
                 primary.append(ScopeCondition(scope_type="EXACT_NAME", value=name))
 
     # RACE
-    race_patterns = [
-        r'(龙族|战士族|魔法师族|天使族|恶魔族|不死族|机械族|水族|炎族|'
-        r'岩石族|鸟兽族|植物族|昆虫族|雷族|兽族|兽战士族|恐龙族|鱼族|'
-        r'海龙族|爬虫类族|念动力族|幻龙族|电子界族|幻神兽族|创造神族|幻想魔族)'
-    ]
-    for pat in race_patterns:
+    for pat in RACE_PATTERNS:
         m = re.search(pat, text)
         if m:
             primary.append(ScopeCondition(scope_type="RACE", value=m.group(1)))
             break
 
     # ATTRIBUTE
-    attr_m = re.search(r'([光暗地水炎风神])属性', text)
-    if attr_m:
-        primary.append(ScopeCondition(scope_type="ATTRIBUTE", value=attr_m.group(1)))
+    for pat in ATTRIBUTE_PATTERNS:
+        m = re.search(pat, text)
+        if m:
+            primary.append(ScopeCondition(scope_type="ATTRIBUTE", value=m.group(1)))
+            break
 
     # LEVEL
-    level_m = re.search(r'(?:等级|星级)(\d+)', text)
-    if level_m:
-        primary.append(ScopeCondition(scope_type="LEVEL_EXACT", value=level_m.group(1)))
-    elif '星' in text:
-        star_m = re.search(r'(\d+)星(以上|以下|的)?', text)
-        if star_m:
-            lv = int(star_m.group(1))
-            suffix = star_m.group(2) or ''
-            if '以上' in suffix:
-                primary.append(ScopeCondition(scope_type="LEVEL_RANGE", value={"min": lv, "max": None}))
-            elif '以下' in suffix:
-                primary.append(ScopeCondition(scope_type="LEVEL_RANGE", value={"min": None, "max": lv}))
-            else:
-                primary.append(ScopeCondition(scope_type="LEVEL_EXACT", value=str(lv)))
+    for pat in LEVEL_PATTERNS:
+        m = re.search(pat, text)
+        if m:
+            primary.append(ScopeCondition(scope_type="LEVEL_EXACT", value=m.group(1)))
+            break
+    else:
+        # 原兜底逻辑：中文等级范围匹配
+        if '星' in text:
+            star_m = re.search(r'(\d+)星(以上|以下|的)?', text)
+            if star_m:
+                lv = int(star_m.group(1))
+                suffix = star_m.group(2) or ''
+                if '以上' in suffix:
+                    primary.append(ScopeCondition(scope_type="LEVEL_RANGE", value={"min": lv, "max": None}))
+                elif '以下' in suffix:
+                    primary.append(ScopeCondition(scope_type="LEVEL_RANGE", value={"min": None, "max": lv}))
+                else:
+                    primary.append(ScopeCondition(scope_type="LEVEL_EXACT", value=str(lv)))
 
     # MONSTER_CARD_TYPE
     card_type_m = re.search(r'(仪式|融合|同调|超量|链接|灵摆|通常)(?:怪兽|召唤)', text)
@@ -101,11 +138,6 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
 
     # ABILITY
     # §3.1/P41-2: 正则匹配(调整|二重|灵魂|反转|卡通|同盟)，消歧后提取为ABILITY ScopeCondition
-    # 灵魂消歧规则：
-    #   1. 若"灵魂"所在的完整词组为已知卡名/字段名（如"灵魂鸟"）→ 不作为ABILITY标签
-    #   2. 若后续文字为"怪兽"（如"灵魂怪兽"）→ 提取为ABILITY:SPIRIT
-    #   3. 若后续文字为"鸟"（如"灵魂鸟"）→ 不是ABILITY标签
-    #   4. 通用规则：若匹配到的词紧接的字符不是已知能力标签上下文 → 重新评估
     ability_keywords = ['调整', '二重', '灵魂', '反转', '卡通', '同盟']
     ability_map = {'调整': 'TUNER', '二重': 'GEMINI', '灵魂': 'SPIRIT',
                    '反转': 'FLIP', '卡通': 'TOON', '同盟': 'UNION'}
@@ -124,23 +156,16 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
 
             # 灵魂专用消歧（P41-2）
             if kw == '灵魂':
-                # 检查上下文
                 before = text[max(0, pos-6):pos]
-                after = text[pos+2:pos+6]  # '灵魂'占2字
-                # 规则1: 若"灵魂鸟"等已知字段 → 不作为ABILITY
+                after = text[pos+2:pos+6]
                 if re.match(r'[的降神]', after) or before.endswith('灵魂鸟'):
                     continue
-                # 规则3: 若后续为"鸟" → 字段名
                 if after.startswith('鸟'):
                     continue
-                # 规则2: 若后续为"怪兽" → 提取
                 if after.startswith('怪兽'):
                     primary.append(ScopeCondition(scope_type="ABILITY", value="SPIRIT"))
                     continue
-                # 规则4: 检查后续是否紧跟已知能力标签上下文
                 if after and after[0] not in ('怪', '调', '反'):
-                    # 不在已知能力标签上下文中 → 重新评估
-                    # 检查是否为字段名（通过文本中的「」引用）
                     found_in_ref = False
                     for ref_m in re.finditer(r'「([^」]*)', text):
                         if kw in ref_m.group(1):
@@ -229,7 +254,52 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
         else:
             primary.append(ScopeCondition(scope_type="CHAIN_REFERENCE", value="TRIGGERING_EFFECT"))
 
-    if primary:
+    if not scopes and primary:
         scopes.append(primary)
 
     return scopes if scopes else []
+
+
+def extract_scopes(effect_text: str, card: Card | None = None) -> list[list[ScopeCondition]]:
+    """
+    extract_scopes — spec §3.1 作用域提取（OR分割封装）
+
+    与 extract_scope 功能相同，但额外处理「或者」OR语义分割。
+    若 effect_text 含「或者」，则分割为多个 ScopeGroup（OR 语义）；
+    否则直接委托给 extract_scope。
+
+    返回 scopes_groups（组间OR，组内AND）。
+    """
+    if '或者' not in effect_text:
+        return extract_scope(effect_text, card or _DUMMY_CARD)
+
+    # 检测「或者」是否位于「」字段引用内部（如「A或者B」是字段名的一部分，非OR语义）
+    # 简单检测：若「或者」两侧有「」引用，则可能是字段名的一部分
+    parts = re.split(r'(?<=[^」])或者(?=[^「])', effect_text)
+    if len(parts) <= 1:
+        # 「或者」可能在字段引用内部，按单一段落处理
+        return extract_scope(effect_text, card or _DUMMY_CARD)
+
+    groups: list[list[ScopeCondition]] = []
+    for part in parts:
+        part = part.strip()
+        if part:
+            scopes = extract_scope(part, card or _DUMMY_CARD)
+            if scopes:
+                for sg in scopes:
+                    if sg:
+                        groups.append(sg)
+    return groups if groups else []
+
+
+def extract_scopes_from_part(part: str, card: Card | None = None) -> list[ScopeCondition]:
+    """
+    extract_scopes_from_part — spec §3.1 OR分割子段处理
+
+    对 OR 分割后的单段文本提取 scope 条件列表（段内AND）。
+    由 extract_scopes 在「或者」分割后调用。
+    """
+    scopes = extract_scope(part, card or _DUMMY_CARD)
+    if scopes and scopes[0]:
+        return scopes[0]
+    return []

@@ -1666,7 +1666,9 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
     支持scope_type:
       ARCHETYPE / ARCHETYPE_MONSTER / ARCHETYPE_CARD, RACE, ATTRIBUTE,
       EXACT_NAME, CARD_TYPE, MONSTER_CARD_TYPE / MONSTER_CARD_TYPE_SINGLE,
-      ABILITY, LEVEL (with LTE/GTE/EQ), ATK_RANGE, LOCATION, SELF_ONLY, SELF_EXCLUDED
+      ABILITY, LEVEL (with LTE/GTE/EQ), ATK_RANGE, LOCATION, SELF_ONLY, SELF_EXCLUDED,
+      SUMMON_TYPE, BATTLE_POSITION, CONTROL, SPATIAL, ZONE, CHAIN_REFERENCE,
+      ANY_MONSTER, ANY_CARD
     """
     st = sc.scope_type
     sv = sc.value
@@ -1751,6 +1753,32 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
         return sv == X.name
     elif st == "SELF_EXCLUDED":
         return True  # 调用时已排除C自身
+    elif st == "SUMMON_TYPE":
+        # 此类型用于 trigger_constraint，不在 isd 匹配中使用
+        return True  # 默认通过，在TI匹配时由TriggerConstraint处理
+    elif st == "BATTLE_POSITION":
+        # 表示形式匹配（动态属性，不在静态card匹配中使用）
+        return True  # 默认通过
+    elif st == "CONTROL":
+        # 控制者匹配："自己场上" / "对方场上"
+        # 静态匹配中无法判断 → 默认通过（由 TO/TI 动态检查）
+        return True
+    elif st == "SPATIAL":
+        # 空间关系匹配：在静态 card 匹配中无法评估——SPATIAL 依赖场上布置
+        # 默认返回 True（在动态 TI/TO 匹配中由实际场面状态判定）
+        return True
+    elif st == "ZONE":
+        # 区域约束匹配：静态 card 匹配中无法判定区域占用
+        # 默认返回 True（在动态 ISD/出场路径判定中处理）
+        return True
+    elif st == "CHAIN_REFERENCE":
+        # 链式参照（"那张卡"）：仅指代触发事件的源卡
+        # 静态匹配无法判定，默认返回 True
+        return True
+    elif st == "ANY_MONSTER":
+        return X.card_type == CardType.MONSTER
+    elif st == "ANY_CARD":
+        return True
     return True
 
 
