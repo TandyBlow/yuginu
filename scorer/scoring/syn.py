@@ -1580,6 +1580,7 @@ def _calc_trait_synergy(card, deck, card_db=None):
 
     # ==================== 主循环 ====================
     total_overlap = 0.0
+    tuner_overlap = 0.0      # P17: 记录能力标签相关overlap
 
     for X in deck:
         if X.name == card.name:
@@ -1634,6 +1635,7 @@ def _calc_trait_synergy(card, deck, card_db=None):
             x_lv = X.level
             if c_lv is not None and x_lv is not None and c_lv + x_lv <= 12:
                 overlap += 0.5  # 同调兼容
+                tuner_overlap += 0.5  # P17: 计入能力标签overlap
 
         # 5. 等级变更协同（LEVEL_CHANGE_SELF）
         if has_level_change_self and delta_level != 0:
@@ -1768,6 +1770,13 @@ def _calc_trait_synergy(card, deck, card_db=None):
         ) / max(len(deck), 1)
         trait_synergy += trait_scarcity_bonus * demand_factor
 
+    # ==================== 能力标签矛盾惩罚（P17修复） ====================
+    ability_tag_penalty = calc_ability_tag_contradiction_penalty(card)
+    if ability_tag_penalty < 1.0:
+        tuner_part = tuner_overlap / max(D_size - 1, 1)
+        ability_contribution = tuner_part
+        trait_synergy = ability_contribution * ability_tag_penalty + (trait_synergy - ability_contribution)
+
     # ==================== 叠加Spirit折扣 ====================
     trait_synergy += spirit_penalty
 
@@ -1775,6 +1784,65 @@ def _calc_trait_synergy(card, deck, card_db=None):
 
 
 # ===== P51-ARCH-5: 字段协同不对称性（Synergy Asymmetry） =====
+
+def calc_ability_tag_contradiction_penalty(card):
+    """
+    能力标签有效性检测（Ability Tag Contradiction Detection，P17修复）。
+    当能力标签的正常使用前提与出场条件存在逻辑矛盾时，该能力标签的协同贡献应打折。
+    返回 0~1 的惩罚乘数，1.0 = 无惩罚。
+    """
+    from model.card import MonsterType, TriggerCondition
+
+    penalty = 1.0
+
+    # 矛盾类型1：Tuner 但无法参与第一次同调
+    if card.is_tuner:
+        cannot_ns = "不能通常召唤" in (card.effect_text or "")
+        has_synchro_trigger = any(
+            eff.trigger_condition == TriggerCondition.ON_SYNCHRO_SUMMON
+            for eff in card.effects
+        )
+        if cannot_ns or has_synchro_trigger:
+            penalty = min(penalty, 0.5)
+
+    # 矛盾类型2：Spirit（回合结束回手）但自身出场依赖场上条件
+    is_spirit_eff = card.is_spirit or card.inferred_spirit
+    if is_spirit_eff:
+        field_dependency = (
+            card.cannot_be_normal_summoned
+            or card.summon_origin_requirement.name not in ("ANY", "NORMAL_SUMMONED")
+        )
+        if field_dependency:
+            pf = 0.6
+            # 矛盾类型2b：Spirit-like仪式怪兽的特殊矛盾
+            if card.monster_type == MonsterType.RITUAL:
+                pf = min(pf, 0.45)
+                has_post_departure = any(
+                    atom.type == "SS_TOKEN"
+                    or eff.trigger_condition in (
+                        TriggerCondition.ON_DESTROYED,
+                        TriggerCondition.ON_SENT_TO_GY,
+                        TriggerCondition.ON_BANISHED,
+                    )
+                    for eff in card.effects
+                    for atom in eff.atoms
+                )
+                if has_post_departure:
+                    pf = 0.55
+            penalty = min(penalty, pf)
+
+    # 矛盾类型3：二重怪兽但出场条件苛刻
+    if card.is_gemini:
+        if card.cannot_be_normal_summoned or card.cannot_be_special_summoned:
+            penalty = min(penalty, 0.7)
+
+    # 矛盾类型4：同盟怪兽但自身不能通常召唤
+    if card.is_union:
+        if "不能通常召唤" in (card.effect_text or ""):
+            penalty = min(penalty, 0.6)
+
+    return penalty
+
 
 def count_cards_in_D_needing_combo(D, race, attribute, level, archetypes=None, card_name=None):
     """
@@ -1810,6 +1878,9 @@ def count_cards_in_D_needing_combo(D, race, attribute, level, archetypes=None, c
             count += 1
             continue
     return count
+
+
+
 
 
 def detect_causal_role(C):
