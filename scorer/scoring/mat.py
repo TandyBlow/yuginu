@@ -666,12 +666,15 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
         floater_triggers = {"ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED",
                            "ON_SENT_TO_GY", "ON_BANISHED", "ON_TRIBUTED"}
-        # P49-FIX-7: 检查标准离场触发 或 GY-watcher模式（非自身主语触发+GY发动源）
+        # P49-FIX-7: 检查标准离场触发 或 GY-watcher模式（非自身主语触发+GY发动源+SELF_IN_GY约束）
         gy_watcher_triggers = {"ON_BATTLE_DESTROYED_MONSTER_ALL",
                                "ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER"}
         is_gy_watcher_trigger = (
             hasattr(e, 'activation_source') and e.activation_source == 'GY'
             and tc_name in gy_watcher_triggers
+            and e.trigger_constraint is not None
+            and ('SELF_IN_GY' in str(e.trigger_constraint)
+                 or 'GY' in str(e.trigger_constraint))
         )
         if tc_name in floater_triggers or is_gy_watcher_trigger:
             positive_atoms = {"SS_FROM_DECK", "SS_FROM_GY", "SS_FROM_BANISH", "SS_SELF_FROM_GY",

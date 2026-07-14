@@ -146,6 +146,22 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         atom.search_precision_multiplier = base / 1.5
         atoms.append(atom)
 
+    # B2. 卡组最上面放置（从手卡·卡组搜索→放置到卡组顶）
+    # 模式: 选[条件]在卡组最上面放置
+    _place_top_re = re.search(r'选.{0,60}在卡组最上面放置', text)
+    if _place_top_re and not is_negate:
+        place_deck_scopes = extract_scope(text, card)
+        place_source_locs = set()
+        if '从手卡' in text:
+            place_source_locs.add('HAND')
+        if '从手卡·卡组' in text or '·卡组' in text or '从卡组' in text:
+            place_source_locs.add('DECK')
+        if not place_source_locs:
+            place_source_locs = {'DECK'}
+        atoms.append(AtomEffect(type='PLACE_ON_DECK_TOP', base_value=1.2, quantity=1,
+                                 source_locations=place_source_locs,
+                                 scopes_groups=place_deck_scopes))
+
     # C. 堆墓（§3.2.1 C MILL 判定边界）
     # ⚠️ 否定词前置检测（P31新增·RISK-1）：在MILL正则匹配前先检查否定词
     _mill_negation = bool(re.search(r'(?:不能|无法|不可).{0,20}(?:从卡组|从自己卡组|从对手卡组|从对方卡组|从手卡).{0,20}(?:送去墓地|送入墓地|送墓)', text))
@@ -513,14 +529,15 @@ def _extract_place(atoms: list[AtomEffect], text: str, card: Card):
 
 def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     """完整特殊召唤子类型区分"""
-    # P88-FIX-2: Skip SS extraction when '特殊召唤' appears in trigger-condition context
+    # P88-FIX-2: Skip SS extraction when '特殊召唤' appears ONLY in trigger-condition context
     # (e.g. "对方把怪兽特殊召唤时", "特殊召唤的场合", "对手が特殊召唤した場合")
     # These describe events involving OTHER monsters, not this card's action.
-    if re.search(r'(?:对方|对手).{0,40}特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
-        return
-    if re.search(r'(?:召唤(?:·反转召唤)?·特殊召唤|特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際))', text):
-        # Check: if the text also contains a clear SS action (从+source), don't skip
-        if not re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组).{0,20}特殊召唤', text):
+    # Check: if the text also contains a clear SS action (从+source or 这张卡+SS), don't skip
+    _has_active_ss = bool(re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组).{0,20}特殊召唤', text))
+    if not _has_active_ss:
+        if re.search(r'(?:对方|对手).{0,40}特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
+            return
+        if re.search(r'(?:召唤(?:·反转召唤)?·特殊召唤|特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際))', text):
             return
     scopes = extract_scope(text, card)
 
