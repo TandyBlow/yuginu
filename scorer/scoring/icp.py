@@ -122,11 +122,11 @@ def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck:
         if ratio_restricted >= 0.8:
             return current_base * 1.5       # 保留 ×1.5
         elif ratio_restricted >= 0.5:
-            return current_base * (1.35 / 1.5)  # 等效 ×1.35
+            return current_base * 1.35  # 等效 ×1.35
         elif ratio_restricted >= 0.2:
-            return current_base * (1.15 / 1.5)  # 等效 ×1.15
+            return current_base * 1.15  # 等效 ×1.15
         else:
-            return current_base * (1.05 / 1.5)  # 等效 ×1.05
+            return current_base * 1.05  # 等效 ×1.05
 
     # ——— 分支2: deck 不可用或无有效 scope → scope 启发式判断 ———
     if not has_scope:
@@ -152,7 +152,7 @@ def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck:
         return current_base * 1.5
     else:
         # 泛用 scope（如 4星以下怪兽）→推测低受限→等效 ×1.15
-        return current_base * (1.15 / 1.5)
+        return current_base * 1.15
 
 
 def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:

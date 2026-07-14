@@ -459,30 +459,36 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND", base_value=1.8, scopes_groups=scopes))
     # 非正规召唤 — 按来源区分
     elif re.search(r'从(?:自己)?卡组.{0,20}特殊召唤', text):
-        atoms.append(AtomEffect(type="SS_FROM_DECK", base_value=2.5, source_locations={"DECK"}, scopes_groups=scopes))
+        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+        atoms.append(AtomEffect(type="SS_FROM_DECK", base_value=2.5, source_locations={"DECK"}, scopes_groups=scopes, rider=rider))
     elif re.search(r'(?:从|以)(?:自己|对方)?墓地.{0,20}特殊召唤', text):
-        atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes))
+        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+        atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
     elif '在自己场上特殊召唤' in text and ('墓地' in text or '墓' in text):
-        atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes))
+        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+        atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
     elif re.search(r'从除外(?:状态)?.{0,20}特殊召唤', text):
-        atoms.append(AtomEffect(type="SS_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes))
+        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+        atoms.append(AtomEffect(type="SS_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes, rider=rider))
     elif re.search(r'从额外卡组.{0,20}特殊召唤', text):
         rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
         atoms.append(AtomEffect(type="SS_FROM_EXTRA_DECK", base_value=2.2, source_locations={"EXTRA_DECK"}, scopes_groups=scopes, rider=rider))
     elif re.search(r'从手卡.{0,20}特殊召唤', text) and not re.search(r'(?:这张卡|此卡).{0,5}从手卡', text):
-        atoms.append(AtomEffect(type="SS_FROM_HAND", base_value=1.0, source_locations={"HAND"}, scopes_groups=scopes))
+        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+        atoms.append(AtomEffect(type="SS_FROM_HAND", base_value=1.0, source_locations={"HAND"}, scopes_groups=scopes, rider=rider))
     # 自身特召（从手卡/墓地/除外）
     elif re.search(r'(?:这张卡|此卡).{0,15}(?:从手卡|可以).{0,10}特殊召唤', text):
+        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
         if '手卡·墓地' in text or ('手卡' in text and '墓地' in text):
-            atoms.append(AtomEffect(type="SS_SELF_FROM_HAND_GY", base_value=1.22, source_locations={"HAND", "GY"}, scopes_groups=scopes))
+            atoms.append(AtomEffect(type="SS_SELF_FROM_HAND_GY", base_value=1.22, source_locations={"HAND", "GY"}, scopes_groups=scopes, rider=rider))
         elif '墓地' in text:
-            atoms.append(AtomEffect(type="SS_SELF_FROM_GY", base_value=1.5, source_locations={"GY"}, scopes_groups=scopes))
+            atoms.append(AtomEffect(type="SS_SELF_FROM_GY", base_value=1.5, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
         elif '除外' in text:
-            atoms.append(AtomEffect(type="SS_SELF_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes))
+            atoms.append(AtomEffect(type="SS_SELF_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes, rider=rider))
         elif '灵摆区域' in text or '灵摆区' in text:
-            atoms.append(AtomEffect(type="SS_SELF_FROM_PENDULUM_ZONE", base_value=1.1, source_locations={"FIELD"}, scopes_groups=scopes))
+            atoms.append(AtomEffect(type="SS_SELF_FROM_PENDULUM_ZONE", base_value=1.1, source_locations={"FIELD"}, scopes_groups=scopes, rider=rider))
         else:
-            atoms.append(AtomEffect(type="SS_SELF_FROM_HAND", base_value=0.8, source_locations={"HAND"}, scopes_groups=scopes))
+            atoms.append(AtomEffect(type="SS_SELF_FROM_HAND", base_value=0.8, source_locations={"HAND"}, scopes_groups=scopes, rider=rider))
     # Token / 衍生物
     elif '衍生物' in text or 'token' in text.lower():
         qty = int(m.group(1)) if (m := re.search(r'(\d+)只', text)) else 1
