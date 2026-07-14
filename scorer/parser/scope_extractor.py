@@ -215,6 +215,20 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     if re.search(r'那1只(?:被)?破坏的怪兽', text):
         primary.append(ScopeCondition(scope_type="BATTLE_REFERENCE", value="BATTLE_DESTROYED_TARGET"))
 
+    # P52/G0: CHAIN_REFERENCE 连锁上下文指代 ScopeCondition 类型
+    # 文本模式：「那个效果」→ TRIGGERING_EFFECT；「那个效果连锁的卡的效果」→ PREVIOUS_CHAIN_LINK
+    # 「那张(魔法卡|陷阱卡|怪兽|卡)」→ 根据上下文消歧
+    if re.search(r'那个效果连锁的(?:卡的效果|那张卡)', text):
+        primary.append(ScopeCondition(scope_type="CHAIN_REFERENCE", value="PREVIOUS_CHAIN_LINK"))
+    elif re.search(r'那个效果', text):
+        primary.append(ScopeCondition(scope_type="CHAIN_REFERENCE", value="TRIGGERING_EFFECT"))
+    if re.search(r'那张(?:魔法卡|陷阱卡|怪兽|卡)', text):
+        # 默认 TRIGGERING_EFFECT，若前文含「连锁」则消歧为 PREVIOUS_CHAIN_LINK
+        if re.search(r'连锁.{0,20}那张', text):
+            primary.append(ScopeCondition(scope_type="CHAIN_REFERENCE", value="PREVIOUS_CHAIN_LINK"))
+        else:
+            primary.append(ScopeCondition(scope_type="CHAIN_REFERENCE", value="TRIGGERING_EFFECT"))
+
     if primary:
         scopes.append(primary)
 

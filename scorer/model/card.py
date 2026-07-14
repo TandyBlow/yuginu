@@ -725,6 +725,21 @@ class CompoundTrigger:
 
 
 @dataclass
+class ParameterizedProtection:
+    """G0/H: 参数化保护模型
+    抗性体系从离散枚举升级为参数化模型，精确处理有来源约束、有时限、有排除自身的条件性保护。
+    """
+    source_filter: str = "ALL"  # 免疫来源过滤: ALL / MONSTER / SPELL / TRAP / EXTRA_DECK_MONSTER / MAIN_DECK_MONSTER / OPPONENT_MONSTER / OPPONENT_EXTRA_DECK_MONSTER / OPPONENT_ALL
+    effect_type: str = "ALL_EFFECTS"  # 免疫效果类型: ALL_EFFECTS / ACTIVATED_EFFECTS / CONTINUOUS_EFFECTS / MONSTER_ACTIVATED_EFFECTS / UNAFFECTED_BY_SPECIFIC_CARD
+    specific_card_name: str | None = None  # （P29新增）当 effect_type=UNAFFECTED_BY_SPECIFIC_CARD 时，存储豁免的卡名
+    scope: str = "SELF_ONLY"  # 保护覆盖对象: SELF_ONLY / SELF_AND_OWN_MONSTERS / FIELD_ALL
+    scope_scopes_groups: list | None = None  # 精细保护范围补充，当 scope 不足以表达 AND 组合约束时
+    duration: str = "PERMANENT"  # 持续时间: PERMANENT / THIS_TURN / WHILE_ON_FIELD / UNTIL_END_PHASE / UNTIL_LEAVES_FIELD
+    excludes_self: bool = False  # 是否排除自身
+    extra_immunities: set[str] = field(default_factory=set)  # 额外叠加的免疫类型: BATTLE_DESTROY / EFFECT_DESTROY / TARGET / BANISH / BOUNCE / TRIBUTE / CONTROL
+
+
+@dataclass
 class AtomEffect:
     """原子效果"""
     type: str  # 如 DRAW, SEARCH, DESTROY, SS_FROM_DECK 等
@@ -748,6 +763,8 @@ class AtomEffect:
     is_responsive_removal: bool = False
     # P45-GAP-NEGLOC: NEGATE source_location区分
     negate_source: str = ""  # 如 "HAND" / "FIELD" / "GY"
+    # G0: 链式隐式无效检测标记
+    implicit_negation_detected: bool = False
     # P56-FIX-2: RETURN_TO_DECK位置子类型
     return_position: ReturnPosition | None = None
     # P57-FIX-2: 效果副作用自毁
