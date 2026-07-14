@@ -749,6 +749,7 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         (r'不能把.{0,5}陷阱卡发动', "LOCK_ACTIVATE_TRAP", 2.0),
         (r'不能把魔法.{0,3}陷阱卡发动', "LOCK_ACTIVATE_SPELL_TRAP", 3.0),
         (r'不能把怪兽特殊召唤', "LOCK_NO_SS_AT_ALL", 4.0),
+        (r'不能.{0,80}(?:连接召唤|链接召唤)', "LOCK_SS_LINK", 2.5),
     ]
     scopes = extract_scope(text, card)
     for pat, lt, bv in locks:
@@ -761,8 +762,8 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(AtomEffect(type="RIDER_CANNOT_DIRECT_ATTACK", base_value=-0.8))
     elif re.search(rider_cannot_attack_pat, text):
         atoms.append(AtomEffect(type="RIDER_CANNOT_ATTACK", base_value=-1.2))
-    elif '不能攻击' in text and '直接攻击' not in text and '对方' in text:
-        # 对方攻击封锁（区别于骑誓自肃）
+    elif '不能攻击' in text and '直接攻击' not in text and ('对方' in text or '双方' in text):
+        # 对方/双方攻击封锁（区别于骑誓自肃）
         atoms.append(AtomEffect(type="ATTACK_LOCK_TARGET", base_value=1.2))
 
 
