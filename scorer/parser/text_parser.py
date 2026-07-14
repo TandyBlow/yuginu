@@ -22,6 +22,8 @@ from model.card import (
 
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
 
+    ScopeCondition,
+
 )
 
 
@@ -847,9 +849,22 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
         if m.group(5):
 
-            summon_method = m.group(5).strip()
-
-            req.extra_constraints.append(f'必须是{summon_method}召唤的怪兽')
+            raw_method = m.group(5).strip()
+            # P56-FIX-6: 召唤起源约束结构化（替代字符串兜底extra_constraints）
+            # 注意：由于分支2正则r'([^「\n＋]{1,20})召唤的'中'召唤'是字面量前缀，
+            # group(5)不含'召唤'二字（例：'从额外卡组特殊召唤的'→group(5)='从额外卡组特殊'）
+            summon_method = raw_method + '召唤'
+            _origin_map = {
+                '从额外卡组特殊召唤': 'FROM_EXTRA_DECK',
+                '从手卡特殊召唤': 'FROM_HAND',
+                '仪式召唤': 'RITUAL_SUMMONED',
+            }
+            if summon_method in _origin_map:
+                req.summon_origin_constraints.append(
+                    ScopeCondition(scope_type="SUMMON_ORIGIN", value=_origin_map[summon_method])
+                )
+            else:
+                req.extra_constraints.append(f'必须是{raw_method}召唤的怪兽')
 
         # P28扩展：第二字段前缀（排除后的字段，覆盖第一字段）
 
@@ -1239,8 +1254,35 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
 
 
-    return None
+    # ---- 7. 召唤起源约束素材行（P56-FIX-6/ARCH-1） ----
+    # 格式: 从额外卡组特殊召唤/从手卡特殊召唤/仪式召唤的怪兽[×N][以上]
+    m = re.match(
+        r'^(从额外卡组特殊召唤|从手卡特殊召唤|仪式召唤)的怪兽'
+        r'(?:[×x](\d+))?'
+        r'(以上)?',
+        text, re.MULTILINE
+    )
+    if m:
+        source_type = m.group(1)
+        count = int(m.group(2)) if m.group(2) else 1
+        max_count = None if m.group(3) else count
+        _origin_map = {
+            '从额外卡组特殊召唤': 'FROM_EXTRA_DECK',
+            '从手卡特殊召唤': 'FROM_HAND',
+            '仪式召唤': 'RITUAL_SUMMONED',
+        }
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=count,
+            max_count=max_count,
+            monsters_only=True,
+            summon_origin_constraints=[
+                ScopeCondition(scope_type="SUMMON_ORIGIN", value=_origin_map[source_type])
+            ],
+        )
+        return req
 
+    return None
 
 
 
