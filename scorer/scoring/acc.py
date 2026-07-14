@@ -19,6 +19,7 @@ from scoring.isd_extensions import (
     tribute_accessibility, tribute_accessibility_by_atk_def,
     banished_multi_step_isd, calculate_conditional_ISD,
     event_driven_isd,
+    named_card_requirement_isd_penalty,
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD
 
@@ -143,6 +144,10 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         ease = summon_rule_cost_ease(card, deck)
         effective_feasibility = cost_feasibility * (1.0 + ease * 0.3)
         base = clamp(3.0 + effective_feasibility * 4.0 + ta * 3.0, 1.0, 10.0)
+        # P50-FIX-10: named_card_requirement_ISD_penalty——SUMMON_RULE中指定卡名费用（加性惩罚）
+        # spec §4.1.1: 若出场条件涉及从卡组除外/送墓/解放特定卡名且D中缺乏目标卡，ISD额外折扣
+        base += named_card_requirement_isd_penalty(card, deck)
+        base = max(base, 1.0)  # 保底不归零（但惩罚可使ISD降到1.0）
         return base
     
     # P38·G5再分析: Lv1专属路径已由SEARCH_ACC通用范围匹配覆盖，ISD中无需Lv1分支
