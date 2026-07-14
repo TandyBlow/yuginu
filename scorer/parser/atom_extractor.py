@@ -492,8 +492,10 @@ def _extract_place(atoms: list[AtomEffect], text: str, card: Card):
                                     source_locations=source_set,
                                     scopes_groups=scopes, placement_face_down=placement_face_down))
         elif source_set == {'HAND', 'DECK', 'GY'}:
+            # P60: 三来源加权 — HAND=0.25, DECK=0.40, GY=0.35（spec §3.2.1 PLACE_FROM_HAND_DECK_GY）
             atoms.append(AtomEffect(type='PLACE_FROM_HAND_DECK_GY', base_value=1.9,
                                     source_locations=source_set,
+                                    source_probabilities={'HAND': 0.25, 'DECK': 0.40, 'GY': 0.35},
                                     scopes_groups=scopes, placement_face_down=placement_face_down))
         else:
             # HAND+DECK 或 HAND+GY 等二元但不属于标准模板的组合，使用加权平均
@@ -521,13 +523,13 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(AtomEffect(type="LINK_SUMMON", base_value=1.8, source_locations={"EXTRA_DECK_FORMAL"}, scopes_groups=scopes))
     elif '仪式召唤' in text and '无视召唤条件' not in text:
         if '从手卡' in text or re.search(r'(?:这张卡|此卡).{0,10}(?:仪式|仪式召唤)', text):
-            atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND", base_value=1.8, scopes_groups=scopes))
+            atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND", base_value=1.8, source_locations={"HAND"}, scopes_groups=scopes))
         elif '从卡组' in text:
-            atoms.append(AtomEffect(type="SS_RITUAL_FROM_DECK", base_value=2.2, scopes_groups=scopes))
+            atoms.append(AtomEffect(type="SS_RITUAL_FROM_DECK", base_value=2.2, source_locations={"DECK"}, scopes_groups=scopes))
         elif '无需' in text and '仪式魔法' in text:
-            atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND_NO_SPELL", base_value=2.0, scopes_groups=scopes))
+            atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND_NO_SPELL", base_value=2.0, source_locations={"HAND"}, source_multiplier_bonus=1.10, scopes_groups=scopes))
         else:
-            atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND", base_value=1.8, scopes_groups=scopes))
+            atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND", base_value=1.8, source_locations={"HAND"}, scopes_groups=scopes))
     # 无视召唤条件 + 召唤关键词 → 视为普通 SS_FROM_EXTRA_DECK + RIDER_IGNORE_SUMMON_COND
     elif '无视召唤条件' in text and \
          any(kw in text for kw in ['融合召唤', '同调召唤', '超量召唤', '链接召唤', '连接召唤', '仪式召唤']):

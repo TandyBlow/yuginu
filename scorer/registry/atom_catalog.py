@@ -96,6 +96,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "DESTROY":               AtomSpec("DESTROY", 2.0, "removal", ["ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED", "ON_SENT_TO_GY"]),
     "DESTROY_MASS":          AtomSpec("DESTROY_MASS", 3.5, "removal", ["ON_DESTROYED", "ON_EFFECT_DESTROYED"]),
     "DESTROY_MULTI":         AtomSpec("DESTROY_MULTI", 2.0, "removal", ["ON_DESTROYED"]),
+    "RULE_DESTROY":           AtomSpec("RULE_DESTROY", 2.5, "removal", ["ON_DESTROYED"]),
     "BANISH":                AtomSpec("BANISH", 2.5, "removal", ["ON_BANISHED"]),
     "BANISH_FACEDOWN":       AtomSpec("BANISH_FACEDOWN", 3.2, "removal", ["ON_BANISHED"]),
     "BOUNCE":                AtomSpec("BOUNCE", 1.5, "removal", ["ON_RETURNED_TO_HAND"]),

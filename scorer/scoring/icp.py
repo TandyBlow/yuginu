@@ -21,6 +21,49 @@ from probability_tables import (
 from utils import clamp, lookup_norm
 
 
+# ===== P44-GAP-3A: opponent_self_select_patterns 对方自选去除匹配模式 =====
+opponent_self_select_patterns = [
+    r'对方(?:必须)?从(?:自身|自己)的',   # "对方必须从自身的手卡·额外卡组·场上·墓地"
+    r'对方(?:必须)?选',               # "对方选X张卡除外"
+    r'由对方(?:选择|挑选)',            # "由对方选择X张卡除外"
+    r'对方(?:把|将).{0,10}自身选',     # 变体
+]
+
+
+def compute_self_select_discount(N_cards: int, zones: list[str], is_mandatory: bool) -> float:
+    """P44-GAP-3A: 对方自选去除折扣计算
+
+    Args:
+        N_cards: 需去除的卡数量
+        zones: 涉及的区域集合 {HAND, EXTRA_DECK, FIELD, GY}
+        is_mandatory: 是否强制（"必须"=True, "可以"=False）
+
+    Returns:
+        discount ∈ [0.55, 1.0]  — 乘数越低表示对方自选造成的折扣越大
+    """
+    base_discount = 0.65  # 基础：对方自选 ≈ 65% 价值
+
+    # 区域越浅（场上>手卡>额外>墓地），对方越容易弃置不重要的卡 → 折扣更重
+    # N_cards 越大 → 对方选择范围越受限 → 折扣减轻
+    if len(zones) >= 2:
+        # 多区域：按对手偏好取加权平均
+        zone_values = [OPPONENT_ZONE_PREFERENCE.get(z, 0.65) for z in zones]
+        if len(zones) >= 4:
+            self_select_discount = sum(zone_values) / len(zone_values)
+        else:
+            sorted_values = sorted(zone_values)
+            high_priority = sorted_values[:2]
+            self_select_discount = sum(high_priority) / len(high_priority)
+    else:
+        self_select_discount = base_discount
+
+    # is_mandatory 修正：强制（True）→ 更重折扣，可选（False）→ 较轻
+    if not is_mandatory:
+        self_select_discount = min(1.0, self_select_discount * 1.15)
+
+    return self_select_discount
+
+
 def _marginal_factor_recover(N: int, target_location: str) -> float:
     """RECOVER边际递减因子（§3.2.1 D RECOVER边际递减模型）
 
@@ -413,16 +456,13 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
 
     # P44-GAP-3A/B/C: opponent_self_select_discount — 对方自选去除打折
     # P44-GAP-3C增强: 多区域OR选择时按对手偏好重新加权（§3.4.1.1）
-    opponent_self_select = bool(re.search(
-        r'对方(?:必须)?从(?:自身|自己)的.{0,10}(?:除外|送去墓地|回到)',
-        effect.condition_text + effect.effect_text
-    )) or bool(re.search(
-        r'对方(?:必须)?选.{0,10}(?:除外|破坏|回到)',
-        effect.condition_text + effect.effect_text
-    ))
+    all_text = effect.condition_text + effect.effect_text
+    opponent_self_select = any(
+        bool(re.search(pattern, all_text))
+        for pattern in opponent_self_select_patterns
+    )
     if opponent_self_select:
         # P44-GAP-3C: 从文本中检测涉及的区域，按对手偏好加权
-        all_text = effect.condition_text + effect.effect_text
         zone_keywords = {
             '额外卡组': 'OPPONENT_EXTRA_DECK',
             '场上': 'OPPONENT_FIELD',
@@ -433,23 +473,10 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
             pref_key for kw, pref_key in zone_keywords.items()
             if kw in all_text
         ]
-        if len(detected_zones) >= 2:
-            # 多区域：按对手偏好取加权平均
-            zone_values = [
-                OPPONENT_ZONE_PREFERENCE.get(z, 0.65) for z in detected_zones
-            ]
-            # 区域数≥4时启用完整加权（对手有优化空间）
-            if len(detected_zones) >= 4:
-                # 完整加权 = Σ(每区域权重) / N
-                # 此处简化：各区域等权但用偏好值作为折扣基准
-                self_select_discount = sum(zone_values) / len(zone_values)
-            else:
-                # N<4时对手可能仅需牺牲1~2个区域，取首部低值区域为主
-                sorted_values = sorted(zone_values)
-                high_priority = sorted_values[:2]
-                self_select_discount = sum(high_priority) / len(high_priority)
-        else:
-            self_select_discount = 0.65
+        is_mandatory = '必须' in all_text[:50]
+        self_select_discount = compute_self_select_discount(
+            N_cards=1, zones=detected_zones, is_mandatory=is_mandatory
+        )
     else:
         self_select_discount = 1.0
     max_atom_value = 0.0
@@ -1006,19 +1033,38 @@ def _calculate_source(atom: AtomEffect) -> float:
 
     OR复合（默认·source_locations_and=False）:
         source_location_multiplier = Σ( P(source_i) × value(source_i) )
-        其中 P(source_i) 默认等权=1/n
+        其中 P(source_i) 从 atom.source_probabilities 获取，若空则等权=1/n
 
     AND复合（source_locations_and=True·"各"语义）:
         source_location_multiplier = min(各来源位置的乘数) × 0.75
         反映'必须全部满足'的额外约束
+
+    P60: 新增 source_probabilities 非等权支持和 source_multiplier_bonus 附加修正。
     """
     if atom.source_locations:
         multipliers = [SOURCE_LOCATION.get(loc, 1.0) for loc in atom.source_locations]
         if atom.source_locations_and:
             # AND复合：取最窄来源 × 复合惩罚
-            return min(multipliers) * 0.75
-        # OR复合（默认）：概率加权和（等权=平均值）
-        return sum(multipliers) / len(multipliers)
+            result = min(multipliers) * 0.75
+        else:
+            # OR复合：概率加权和
+            if atom.source_probabilities:
+                # 非等权：使用atom级概率权重
+                prob_sum = sum(atom.source_probabilities.get(loc, 0.0) for loc in atom.source_locations)
+                if prob_sum > 0:
+                    weighted = 0.0
+                    for loc in atom.source_locations:
+                        w = atom.source_probabilities.get(loc, 0.0) / prob_sum
+                        weighted += w * SOURCE_LOCATION.get(loc, 1.0)
+                    result = weighted
+                else:
+                    result = sum(multipliers) / len(multipliers)
+            else:
+                # 等权默认
+                result = sum(multipliers) / len(multipliers)
+        # P60: source_multiplier_bonus 附加修正（如SS_RITUAL_FROM_HAND_NO_SPELL×1.10）
+        result *= atom.source_multiplier_bonus
+        return result
     # P45-GAP-NEGLOC: NEGATE source_location区分
     if atom.type and atom.type.startswith("NEGATE"):
         # 从文本推断negate来源位置

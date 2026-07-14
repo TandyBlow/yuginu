@@ -415,6 +415,7 @@ class AtomType(Enum):
     DESTROY = auto()
     DESTROY_MASS = auto()
     DESTROY_MULTI = auto()
+    RULE_DESTROY = auto()
     BANISH = auto()
     BANISH_FACEDOWN = auto()
     BOUNCE = auto()
@@ -753,6 +754,8 @@ class AtomEffect:
     is_token: bool = False     # 是否涉及衍生物
     restriction: str | None = None  # 额外限制描述
     source_locations_and: bool = False  # source_locations间是AND关系
+    source_probabilities: dict[str, float] = field(default_factory=dict)  # P60: 非等权来源概率, key=来源名, value=P(source_i), 空=等权
+    source_multiplier_bonus: float = 1.0  # P60: 来源位置乘数附加修正（如SS_RITUAL_FROM_HAND_NO_SPELL×1.10）
     quality_multiplier: float = 1.0  # 质量乘数（由target scopes_groups决定）
     # P45-GAP-BULLET: is_targeting在bullet子项上的附着粒度——继承Effect级targets_how
     targets_how: TargetType = TargetType.NOT_APPLICABLE
