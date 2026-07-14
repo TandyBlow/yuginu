@@ -7,7 +7,7 @@ ACC = 0.35 × ISD + 0.35 × Searchability + 0.30 × Conditions
 
 import re
 
-from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition
+from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType
 from utils import clamp
 from scoring.isd_extensions import (
     ritual_isd_adjustment, ritual_source_restriction_multiplier, token_closed_loop_bonus,
@@ -1159,6 +1159,132 @@ def detect_cost_precondition(card: Card, deck: list[Card]) -> float:
     return condition_discount
 
 
+def detect_cross_card_prerequisites(C: Card, D: list[Card]) -> list[dict]:
+    """
+    P44新增·GAP-5修复 — 跨卡前提依赖检测（cross_card_prerequisite_check）
+    
+    检测C的发动条件是否依赖D中存在特定类型的卡，返回prerequisites列表。
+    三类跨卡前提依赖：
+    (1) GY_HAS_ARCHETYPE_CARDTYPE constraint → D中需有该字段+类型的卡
+    (2) cost中的EXACT_NAME要求 → D中需有特定卡名的卡在场
+    (3) event trigger dependency → D中需有能产生该事件的卡
+    """
+    prerequisites = []
+
+    for effect in C.effects:
+        # 类型1：检测GY_HAS_ARCHETYPE_CARDTYPE约束
+        if effect.trigger_constraint:
+            tc = effect.trigger_constraint
+            if tc.constraint_type == 'GY_HAS_ARCHETYPE_CARDTYPE':
+                if tc.scope and len(tc.scope) >= 2:
+                    archetype = tc.scope[0].value
+                    card_type = tc.scope[1].value
+                    matching_cards = [
+                        c for c in D
+                        if archetype in c.archetypes
+                        and matches_card_type_str(c, card_type)
+                    ]
+                    if not matching_cards:
+                        prerequisites.append({
+                            'type': 'MISSING_PREREQUISITE_CARD',
+                            'archetype': archetype,
+                            'card_type': card_type,
+                            'is_satisfiable': False,
+                            'acc_penalty': 5.0  # 完全不可用
+                        })
+                    else:
+                        # 粗略估算P(已送墓)
+                        p_in_zone = 0.5
+                        min_isd = min(
+                            (getattr(c, 'ISD', None) or getattr(c, '_calculated_isd', 5.0))
+                            for c in matching_cards
+                        ) if matching_cards else 0.0
+                        if min_isd > 7.0:
+                            p_in_zone = 0.7
+                        elif min_isd > 5.0:
+                            p_in_zone = 0.5
+                        else:
+                            p_in_zone = 0.3
+                        prerequisites.append({
+                            'type': 'PREREQUISITE_CARD_IN_ZONE',
+                            'archetype': archetype,
+                            'card_type': card_type,
+                            'matching_count': len(matching_cards),
+                            'p_in_zone': p_in_zone,
+                            'is_satisfiable': p_in_zone > 0.1,
+                            'acc_penalty': 1.5 + (1.0 - p_in_zone) * 2.5
+                        })
+
+        # 类型2：检测cost中的EXACT_NAME要求
+        for cost_atom in effect.costs:
+            if hasattr(cost_atom, 'exact_name_targets'):
+                for target_name in cost_atom.exact_name_targets:
+                    matching = [c for c in D if c.name == target_name]
+                    if not matching:
+                        prerequisites.append({
+                            'type': 'MISSING_COST_TARGET',
+                            'exact_name': target_name,
+                            'is_satisfiable': False,
+                            'acc_penalty': 5.0
+                        })
+                    else:
+                        prerequisites.append({
+                            'type': 'COST_TARGET_EXISTS',
+                            'exact_name': target_name,
+                            'matching_count': len(matching),
+                            'is_satisfiable': True,
+                            'acc_penalty': 0.0
+                        })
+
+        # 类型3：事件触发依赖 - 效果依赖于某事件，检查D中是否有对应能力
+        event_dependency_map = {
+            TriggerCondition.ON_SYNCHRO_SUMMON: ('SYNCHRO_SUMMON', '同调'),
+            TriggerCondition.ON_FUSION_SUMMON: ('FUSION_SUMMON', '融合'),
+            TriggerCondition.ON_XYZ_SUMMON: ('XYZ_SUMMON', '超量'),
+            TriggerCondition.ON_LINK_SUMMON: ('LINK_SUMMON', '链接'),
+            TriggerCondition.ON_RITUAL_SUMMON: ('RITUAL_SUMMON', '仪式'),
+            TriggerCondition.ON_PENDULUM_SUMMON: ('PENDULUM_SUMMON', '灵摆'),
+        }
+        if effect.trigger_condition in event_dependency_map:
+            atom_keyword, _label = event_dependency_map[effect.trigger_condition]
+            producers = 0
+            for c in D:
+                if c.name == C.name:
+                    continue
+                for eff2 in c.effects:
+                    for a in eff2.atoms:
+                        if a.type and atom_keyword in a.type:
+                            producers += 1
+                            break
+                    if producers:
+                        break
+            if producers == 0:
+                prerequisites.append({
+                    'type': 'MISSING_EVENT_PRODUCER',
+                    'event_type': atom_keyword,
+                    'is_satisfiable': False,
+                    'acc_penalty': 3.0
+                })
+
+    return prerequisites
+
+
+def matches_card_type_str(c: Card, card_type_str: str) -> bool:
+    """检查卡片c是否匹配card_type_str描述"""
+    ct = c.card_type
+    if card_type_str in ('魔法', 'SPELL', '魔法卡'):
+        return ct.name == 'SPELL'
+    elif card_type_str in ('陷阱', 'TRAP', '陷阱卡'):
+        return ct.name == 'TRAP'
+    elif card_type_str in ('怪兽', 'MONSTER', '怪兽卡'):
+        return ct.name == 'MONSTER'
+    elif card_type_str in ('魔法·陷阱', '魔法·陷阱卡', '魔法或陷阱卡'):
+        return ct.name in ('SPELL', 'TRAP')
+    elif card_type_str in ('仪式魔法', '仪式魔法卡', 'RITUAL'):
+        return ct.name == 'SPELL' and getattr(c, 'spell_type', None) is not None and 'RITUAL' in str(c.spell_type)
+    return True  # 未知类型默认匹配
+
+
 def _calculate_cond_table_penalty(card: Card, deck: list[Card]) -> float:
     """
     §4.3 COND扣分表 — 从效果文本中检测各类发动条件并计算扣分总和。
@@ -1266,17 +1392,28 @@ def _calculate_cond_table_penalty(card: Card, deck: list[Card]) -> float:
             # 泛用墓地字段条件
             total += 1.0
 
-    # 12. 取对象要求墓地≥N张卡（隐式条件）→ -1.0
+    # 12. 取对象要求墓地≥N张卡（隐式条件）→ -1.0 × sqrt(N/5) (N≥3时)
+    # spec §4.3.2: 隐式发动条件检测
     for eff in card.effects:
         if eff.targets_how and 'OBJECT' in str(eff.targets_how):
+            # 检查条件文本中是否已含显式条件 → 避免双重扣分
+            condition_text = ' '.join(filter(None, [eff.condition_text, card.effect_text or '']))
+            if re.search(r'自己墓地(?:有|有\d+张以上).{0,5}卡的场合才能发动', condition_text):
+                continue
             for atom in eff.atoms:
                 if atom.scopes_groups:
                     for sg in atom.scopes_groups:
                         for s in sg:
                             st = getattr(s, 'scope_type', '')
                             if st == 'LOCATION' and getattr(s, 'value', '') in ('GY', 'GRAVE'):
-                                # 取对象墓地卡 → 隐式要求墓地有卡
-                                total += 1.0
+                                n = int(atom.quantity) if atom.quantity >= 1 else 1
+                                if n >= 3:
+                                    # 扣分 = -1.0 × sqrt(N/5)
+                                    penalty = 1.0 * (n / 5.0) ** 0.5
+                                    total += penalty
+                                else:
+                                    # N<3 条件过松，象征性扣分
+                                    total += 0.5
                                 break
 
     # 14. 从游戏中除外的自己的卡是[N]张以上的场合 → -2.0
@@ -1330,6 +1467,56 @@ def _calculate_cond_table_penalty(card: Card, deck: list[Card]) -> float:
         if n >= 2:
             total += (n - 1) * 0.2
 
+    # 22. 这张卡在手卡·墓地存在，自己场上有[种族/字段]怪兽[N]只以上的场合才能发动
+    #     spec: -1.0 + D中该种族占比×1.5 # 双区域更灵活
+    m = re.search(r'这张卡在手卡·墓地存在[，,].*?自己场上有([一-鿟]+族|「[^」]+」)怪兽(\d+)只以上', combined_text)
+    if m:
+        scope_val = m.group(1)
+        n = int(m.group(2))
+        scope_type = 'ARCHETYPE' if '「' in scope_val else 'RACE'
+        clean_val = scope_val.strip('「」')
+        penalty = 1.0
+        d = _density(scope_type, clean_val)
+        total += penalty - d * 1.5
+        if n >= 2:
+            total += (n - 1) * 0.2
+
+    # 23. 只使用仪式怪兽作仪式召唤的这张卡（summon_material_condition）→ -2.0
+    if re.search(r'只使用仪式怪兽作仪式召唤的这张卡', combined_text):
+        total += 2.0
+
+    # 24. 只使用通常怪兽作仪式召唤的这张卡 → -1.5
+    if re.search(r'只使用通常怪兽作仪式召唤的这张卡', combined_text):
+        total += 1.5
+
+    # 25. 素材条件增强（MATERIAL_CONDITION）→ -1.0 + (1-P)*3.0
+    for eff in card.effects:
+        if (eff.conditional_enhancement is not None
+                and eff.conditional_enhancement.amplification_condition.condition_type == AmplificationConditionType.MATERIAL_CONDITION):
+            P = eff.conditional_enhancement.P_amplification_condition_met
+            if P <= 0:
+                P = 0.30  # 默认值
+            total += 1.0 + (1.0 - P) * 3.0
+
+    # 26. 这张卡在灵摆区存在，自己场上有[种族/字段]怪兽[N]只以上的场合才能发动 → -1.0 + D密度×1.5
+    m = re.search(r'这张卡在灵摆区存在[，,].*?自己场上有([一-鿟]+族|「[^」]+」)怪兽(\d+)只以上', combined_text)
+    if m:
+        scope_val = m.group(1)
+        n = int(m.group(2))
+        scope_type = 'ARCHETYPE' if '「' in scope_val else 'RACE'
+        clean_val = scope_val.strip('「」')
+        d = _density(scope_type, clean_val)
+        total += 1.0 - d * 1.5
+        if n >= 2:
+            total += (n - 1) * 0.2
+
+    # 27. 自己场上有[字段]怪兽存在的场合，这张卡从灵摆区特殊召唤 → -2.0 + D密度×2.0
+    m = re.search(r'自己场上有「([^」]+)」怪兽存在的场合[，,].{0,20}这张卡从灵摆区特殊召唤', combined_text)
+    if m:
+        arch = m.group(1)
+        d = _density('ARCHETYPE', arch)
+        total += 2.0 - d * 2.0
+
     return total
 
 
@@ -1348,7 +1535,39 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
         ):
             base -= 1.5
         if eff.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH:
-            base -= 2.0
+            base -= 1.5
+
+    # ===== PASSIVE/AUTO_APPLY效果前置出场方式条件扣分 =====
+    # spec: "仪式召唤的这张卡在怪兽区域存在" → -1.0
+    for eff in card.effects:
+        if eff.summon_origin_requirement not in (SummonOrigin.ANY, None):
+            base -= 1.0
+
+    # ===== 事件触发型COND扣分（P17修复） =====
+    # spec items 10-12: 自己对同调/融合/超量/链接/仪式/灵摆召唤成功时
+    #                   对方把怪兽特殊召唤成功时
+    _COND_EVENT_P_MAP = {
+        TriggerCondition.ON_SYNCHRO_SUMMON: 0.40,
+        TriggerCondition.ON_FUSION_SUMMON: 0.35,
+        TriggerCondition.ON_XYZ_SUMMON: 0.45,
+        TriggerCondition.ON_LINK_SUMMON: 0.55,
+        TriggerCondition.ON_RITUAL_SUMMON: 0.25,
+        TriggerCondition.ON_PENDULUM_SUMMON: 0.30,
+    }
+    _EVENT_TRIGGER_CONDITIONS = set(_COND_EVENT_P_MAP.keys())
+    for eff in card.effects:
+        if eff.trigger_condition in _EVENT_TRIGGER_CONDITIONS:
+            p_event = _COND_EVENT_P_MAP.get(eff.trigger_condition, 0.50)
+            # 扣分 = -(1.5 + (1-P)*3) → 正向penalty = 1.5 + (1-P)*3
+            cond_penalty = 1.5 + (1.0 - p_event) * 3.0
+            base -= cond_penalty
+        # 对方把怪兽特殊召唤成功时 → -2.0 + P(对手特召)
+        if (eff.trigger_condition == TriggerCondition.ON_SPECIAL_SUMMON
+                and getattr(eff, 'trigger_subject', None) is not None
+                and 'OPPONENT' in str(eff.trigger_subject)):
+            p_opponent_ss = 0.7  # 默认
+            cond_penalty = 2.0 - p_opponent_ss
+            base -= cond_penalty
 
     # P52-FIX-7: cost隐式前置条件检测
     condition_discount = detect_cost_precondition(card, deck)
@@ -1367,6 +1586,17 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
 
     # §4.3 COND扣分表
     base -= _calculate_cond_table_penalty(card, deck)
+
+    # P44-GAP-5: 跨卡前提依赖检测（cross_card_prerequisite_check）
+    prereqs = detect_cross_card_prerequisites(card, deck)
+    for pr in prereqs:
+        if pr.get('is_satisfiable', True) is False:
+            base -= pr.get('acc_penalty', 0.0)
+        else:
+            # 可满足的前提：按概率折扣
+            p_in_zone = pr.get('p_in_zone', 1.0)
+            penalty = pr.get('acc_penalty', 0.0) * (1.0 - p_in_zone)
+            base -= penalty
 
     # 自肃扣分
     for eff in card.effects:

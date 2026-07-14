@@ -1,8 +1,8 @@
-Total: 316, Found: 83, Missing: 229
+Total: 316, Found: 128, Missing: 184
   MISS: C.costs[i] → CostEvent(type, target_scope) → D中其他卡的ON_*触发条件匹配
   MISS: COST × converge_to(threshold, stat_function, stat_pool)
   MISS: (最终值-原值)/500×0.4
-  MISS: 这个效果的发动后[,，]直到回合结束时(?:自己)?不是(.+?)怪兽不能特殊召唤
+  MISS: 把.{0,50}\]的场合才能特殊召唤
   MISS: segment_effects()
   MISS: segment_effects()
   MISS: pendulum_effects: List[Effect]
