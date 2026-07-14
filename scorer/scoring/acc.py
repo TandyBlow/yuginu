@@ -1716,7 +1716,13 @@ def calculate_self_lock_opportunity_cost(
 ) -> float:
     """P54-FIX-1（spec §4.3.0.1）: 自肃构筑机会成本计算。
 
-    lock_penalty = conflict_ratio × 2.0 + opportunity_cost
+    公式（spec §4.3.0.1）:
+    lock_penalty = conflict_ratio × 2.0 + opportunity_cost_normalized
+
+    其中:
+    - conflict_ratio: D内与自肃冲突的卡占比
+    - opportunity_cost: D外被排斥泛用卡的价值总和
+    - opportunity_cost_normalized = opportunity_cost / 10.0（映射到0~1范围）
 
     参数：
         C: 包含自肃的卡（可为None，此时仅使用lock_type/lock_attribute）
@@ -1724,7 +1730,7 @@ def calculate_self_lock_opportunity_cost(
         lock_type: 自肃类型（如LOCK_SS_ONLY_ATTRIBUTE）
         lock_attribute: 自肃的取值（如"暗"、"自奏圣乐"）
 
-    返回：归一化的机会成本值（0~1范围）
+    返回：归一化的总机会成本值（0~1范围×purity_discount后）
     """
     # 1. D内冲突
     conflict_ratio = calculate_conflict_ratio(C, D, lock_type, lock_attribute)
@@ -1750,7 +1756,10 @@ def calculate_self_lock_opportunity_cost(
     # 4. 归一化（映射到0~1范围）
     opportunity_cost_normalized = opportunity_cost / 10.0
 
-    return opportunity_cost_normalized
+    # 5. 总惩罚 = D内冲突惩罚 + D外机会成本
+    total_penalty = conflict_ratio * 2.0 + opportunity_cost_normalized
+
+    return total_penalty
 
 
 def calculate_conflict_ratio(C: Card | None, D: list[Card], lock_type: str, lock_attribute: str) -> float:
@@ -1763,16 +1772,16 @@ def calculate_conflict_ratio(C: Card | None, D: list[Card], lock_type: str, lock
         return 0.0
     if lock_type == 'LOCK_SS_ONLY_ATTRIBUTE' and lock_attribute:
         non_matching = sum(
-            1 for c in deck
+            1 for c in D
             if c.attribute and c.attribute != lock_attribute
         )
-        return non_matching / len(deck)
+        return non_matching / len(D)
     if lock_type == 'LOCK_SS_ONLY_ARCHETYPE' and lock_attribute:
         non_matching = sum(
-            1 for c in deck
+            1 for c in D
             if not c.archetypes or lock_attribute not in c.archetypes
         )
-        return non_matching / len(deck)
+        return non_matching / len(D)
     if lock_type in ('LOCK_SS_ONLY_RACE', 'LOCK_SS_ONLY_TYPE'):
         return 0.5
     return 0.0

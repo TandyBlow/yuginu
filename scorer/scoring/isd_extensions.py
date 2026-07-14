@@ -631,20 +631,69 @@ def find_synchro_combinations(card: Card, deck: list[Card]) -> float:
 
 
 def demand_driven_accessibility_bonus(card: Card, deck: list[Card]) -> float:
-    """ACC需求驱动可达性: D中卡是否需要C?"""
+    """ACC需求驱动可达性: D中卡是否需要C?
+
+    涵盖三种需求来源:
+    1. 原子作用域需求（ARCHETYPE / RACE / LEVEL_EXACT / EXACT_NAME）
+    2. 素材需求（其他额外卡组怪兽的召唤素材约束中需要C的种族/属性/字段等）
+    3. Cost需求（其他卡的cost需要C作为cost载体——如凡人的施舍的丢弃cost）
+    """
     bonus = 0.0
     for other in deck:
-        if other.name == card.name: continue
-        # other的召唤条件需要card的字段/种族/属性/等级
+        if other.name == card.name:
+            continue
+        # --- 素材需求（检查其他卡的 MaterialRequirement） ---
+        mat = getattr(other, 'material_requirement', None)
+        if mat is not None:
+            # 指名素材需求
+            if hasattr(mat, 'named_material') and mat.named_material == card.name:
+                bonus += 0.25
+            if hasattr(mat, 'named_materials') and card.name in mat.named_materials:
+                bonus += 0.25
+            # 种族素材需求（spec例: 需要机械族素材的怪兽）
+            if hasattr(mat, 'race_restriction') and mat.race_restriction and mat.race_restriction == card.race:
+                bonus += 0.2
+            # 属性素材需求
+            if hasattr(mat, 'attribute_restriction') and mat.attribute_restriction and mat.attribute_restriction == card.attribute:
+                bonus += 0.15
+            # 字段素材需求
+            if hasattr(mat, 'archetype_restriction') and mat.archetype_restriction:
+                if card.archetypes and mat.archetype_restriction in card.archetypes:
+                    bonus += 0.2
+
         for e in other.effects:
+            # --- 原子作用域需求 ---
             for a in e.atoms:
                 for sg in (a.scopes_groups or []):
                     for s in sg:
-                        st = s.scope_type if hasattr(s,'scope_type') else ''
-                        sv = s.value if hasattr(s,'value') else ''
-                        if st == 'ARCHETYPE' and sv in card.archetypes: bonus += 0.2
-                        if st == 'RACE' and sv == card.race: bonus += 0.1
-                        if st == 'LEVEL_EXACT' and sv == str(card.level or 0): bonus += 0.1
+                        st = s.scope_type if hasattr(s, 'scope_type') else ''
+                        sv = s.value if hasattr(s, 'value') else ''
+                        if st == 'ARCHETYPE' and sv in card.archetypes:
+                            bonus += 0.2
+                        if st == 'RACE' and sv == card.race:
+                            bonus += 0.1
+                        if st == 'LEVEL_EXACT' and sv == str(card.level or 0):
+                            bonus += 0.1
+                        if st == 'EXACT_NAME' and sv == card.name:
+                            bonus += 0.3  # 精确指名需求
+            # --- Cost需求 ---
+            for cost in e.costs:
+                # 泛用cost（丢弃、解放、送墓等）——任何卡都可以作为cost载体
+                if cost.type in (
+                    'COST_DISCARD',
+                    'COST_TRIBUTE',
+                    'COST_SEND_TO_GY',
+                    'COST_SEND_SELF_TO_GY_FROM_HAND',
+                ):
+                    bonus += 0.1  # 泛用cost载体
+                # 精确指名cost
+                if cost.scope and hasattr(cost.scope, 'scope_type') and cost.scope.scope_type == 'EXACT_NAME':
+                    if cost.scope.value == card.name:
+                        bonus += 0.3
+                # cost scope_constraints 中的EXACT_NAME
+                for sc in getattr(cost, 'scope_constraints', []):
+                    if hasattr(sc, 'scope_type') and sc.scope_type == 'EXACT_NAME' and sc.value == card.name:
+                        bonus += 0.3
     return min(bonus, 2.0)
 
 
