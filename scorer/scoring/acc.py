@@ -145,21 +145,16 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         base = clamp(3.0 + effective_feasibility * 4.0 + ta * 3.0, 1.0, 10.0)
         return base
     
-    # P30-ISSUE-3: 低等级固定密度分化修正
-    if level == 1: level_isd_bonus = 1.0  # Lv1独享专属支援
-    elif level == 2: level_isd_bonus = 0.5
-    else: level_isd_bonus = 0.0
+    # P38·G5再分析: Lv1专属路径已由SEARCH_ACC通用范围匹配覆盖，ISD中无需Lv1分支
+    # Lv2保留0.5用于补偿低等级默认检索覆盖较少的场景
+    if level == 2:
+        level_isd_bonus = 0.5
+    else:
+        level_isd_bonus = 0.0
     
+    # spec §4.1.1: 特殊召唤怪兽基础ISD=3.0，会被后续SS_SELF路径(max 8.5~10.0)覆盖
     if card.cannot_be_normal_summoned:
-        # 只能特召
-        has_self_ss = any(
-            a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY")
-            for eff in card.effects for a in eff.atoms
-        )
-        if has_self_ss:
-            base = 8.0
-        else:
-            base = 5.0
+        base = 3.0
     else:
         if level <= 4:
             base = 9.5
