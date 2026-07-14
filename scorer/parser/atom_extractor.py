@@ -189,19 +189,19 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     # 提取正则：(从(自己)?墓地|从除外(状态)?).{0,20}(加入手卡|回到手卡|特殊召唤|回到卡组|返回卡组|回到额外卡组|返回额外卡组|送去墓地|送入墓地)
     _recover_matches = [
         # 回手
-        (r'从(?:自己)?墓地.{0,20}(?:加入手卡|回到手卡)', 'RECOVER_TO_HAND', 1.5, {'GY'}),
-        (r'从除外(?:状态)?.{0,20}(?:加入手卡|回到手卡)', 'RECOVER_TO_HAND', 1.5, {'BANISH'}),
+        (r'从(?:自己)?墓地.{0,40}(?:加入手卡|回到手卡)', 'RECOVER_TO_HAND', 1.5, {'GY'}),
+        (r'从除外(?:状态)?.{0,40}(?:加入手卡|回到手卡)', 'RECOVER_TO_HAND', 1.5, {'BANISH'}),
         # 回卡组
-        (r'从(?:自己)?墓地.{0,20}(?:回到卡组|返回卡组)', 'RECOVER_TO_DECK', 0.8, {'GY'}),
-        (r'从除外(?:状态)?.{0,20}(?:回到卡组|返回卡组)', 'RECOVER_TO_DECK', 0.8, {'BANISH'}),
+        (r'从(?:自己)?墓地.{0,40}(?:回到卡组|返回卡组)', 'RECOVER_TO_DECK', 0.8, {'GY'}),
+        (r'从除外(?:状态)?.{0,40}(?:回到卡组|返回卡组)', 'RECOVER_TO_DECK', 0.8, {'BANISH'}),
         # 回额外卡组
-        (r'从(?:自己)?墓地.{0,20}(?:回到额外卡组|返回额外卡组)', 'RECOVER_TO_EXTRA', 1.0, {'GY'}),
-        (r'从除外(?:状态)?.{0,20}(?:回到额外卡组|返回额外卡组)', 'RECOVER_TO_EXTRA', 1.0, {'BANISH'}),
+        (r'从(?:自己)?墓地.{0,40}(?:回到额外卡组|返回额外卡组)', 'RECOVER_TO_EXTRA', 1.0, {'GY'}),
+        (r'从除外(?:状态)?.{0,40}(?:回到额外卡组|返回额外卡组)', 'RECOVER_TO_EXTRA', 1.0, {'BANISH'}),
         # 回场（特殊召唤）
-        (r'从(?:自己)?墓地.{0,20}(?:特殊召唤)', 'RECOVER_TO_FIELD', 2.0, {'GY'}),
-        (r'从除外(?:状态)?.{0,20}(?:特殊召唤)', 'RECOVER_TO_FIELD', 2.0, {'BANISH'}),
+        (r'从(?:自己)?墓地.{0,40}(?:特殊召唤)', 'RECOVER_TO_FIELD', 2.0, {'GY'}),
+        (r'从除外(?:状态)?.{0,40}(?:特殊召唤)', 'RECOVER_TO_FIELD', 2.0, {'BANISH'}),
         # 从除外到墓地
-        (r'从除外(?:状态)?.{0,20}(?:回到墓地|返回墓地|送去墓地|送入墓地)', 'RECOVER_BANISH_TO_GY', 1.2, {'BANISH'}),
+        (r'从除外(?:状态)?.{0,40}(?:回到墓地|返回墓地|送去墓地|送入墓地)', 'RECOVER_BANISH_TO_GY', 1.2, {'BANISH'}),
     ]
     for pattern, rtype, rvalue, rsrc in _recover_matches:
         if re.search(pattern, text):
@@ -543,22 +543,22 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(AtomEffect(type="SS_FROM_EXTRA_DECK", base_value=2.2,
                                 source_locations={"EXTRA_DECK"}, scopes_groups=scopes, rider=rider))
     # 非正规召唤 — 按来源区分（使用 if 而非 elif，支持同文本内多来源特召）
-    if re.search(r'从(?:自己)?卡组.{0,20}特殊召唤', text):
+    if re.search(r'从(?:自己)?卡组.{0,40}特殊召唤', text):
         rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
         atoms.append(AtomEffect(type="SS_FROM_DECK", base_value=2.5, source_locations={"DECK"}, scopes_groups=scopes, rider=rider))
-    if re.search(r'(?:从|以)(?:自己|对方)?墓地.{0,20}特殊召唤', text):
+    if re.search(r'(?:从|以)(?:自己|对方)?墓地.{0,40}特殊召唤', text):
         rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
         atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
     if '在自己场上特殊召唤' in text and ('墓地' in text or '墓' in text):
         rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
         atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
-    if re.search(r'从除外(?:状态)?.{0,20}特殊召唤', text):
+    if re.search(r'从除外(?:状态)?.{0,40}特殊召唤', text):
         rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
         atoms.append(AtomEffect(type="SS_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes, rider=rider))
-    if re.search(r'从额外卡组.{0,20}特殊召唤', text):
+    if re.search(r'从额外卡组.{0,40}特殊召唤', text):
         rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
         atoms.append(AtomEffect(type="SS_FROM_EXTRA_DECK", base_value=2.2, source_locations={"EXTRA_DECK"}, scopes_groups=scopes, rider=rider))
-    if re.search(r'从手卡.{0,20}特殊召唤', text) and not re.search(r'(?:这张卡|此卡).{0,5}从手卡', text):
+    if re.search(r'从手卡.{0,40}特殊召唤', text) and not re.search(r'(?:这张卡|此卡).{0,5}从手卡', text):
         rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
         atoms.append(AtomEffect(type="SS_FROM_HAND", base_value=1.0, source_locations={"HAND"}, scopes_groups=scopes, rider=rider))
     # 自身特召（从手卡/墓地/除外）

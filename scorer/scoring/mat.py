@@ -306,10 +306,13 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
                 surprise_premium = 1.0
             for a in e.atoms:
                 at = a.type or ""
-                # 对方回合响应型去除
+                # 对方回合响应型去除（P56-ARCH-2/FIX-7: 触发主语检测扩展—同时接受"其他卡"）
                 if at in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", 
                           "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
-                    if '对方' in (e.condition_text + e.effect_text):
+                    # P56-ARCH-2: 触发文本含"对方"或"其他卡"→主动干扰+1.0
+                    if ('对方' in (e.condition_text + e.effect_text) or 
+                        '其他卡' in (e.condition_text + e.effect_text) or
+                        '另外的' in (e.condition_text + e.effect_text)):
                         active_disruption += 1.0 * surprise_premium
                 # 对方回合无效效果
                 if at.startswith("NEGATE"):
