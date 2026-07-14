@@ -697,7 +697,7 @@ def summon_rule_cost_ease(card: Card, deck: list[Card]) -> float:
     total_monsters = sum(1 for m in deck if m.card_type == CardType.MONSTER)
     
     for other in deck:
-        effect_text = (other.desc or '') + ' ' + (other.effect_text or '')
+        effect_text = (getattr(other, 'desc', '') or other.effect_text or '')
         
         # 检测增加通召权
         if _re.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤|召唤(?:手续|条件)不需要)', effect_text):
@@ -841,3 +841,106 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
     else:
         # 无条件减免路径→返回0（由调用方使用标准ISD）
         return 0.0
+
+
+def event_driven_isd(card: Card, deck: list[Card]) -> float:
+    """P17修复·事件触发型特殊召唤 ISD 模型（Event-Driven ISD）
+
+    spec §4.1.1: 对于出场方式依赖游戏事件（而非玩家主动发动或静态场上条件）
+    的怪兽，使用独立的 event_driven_ISD 公式。
+
+    ISD_event = base_availability × P(event_occurs) × P(card_survives_until_event) × 10
+
+    返回值 ∈ [0.0, 10.0]（非事件触发型返回 0.0，由调用方使用标准ISD）。
+    """
+    # 仅对怪兽卡适用
+    if card.card_type != CardType.MONSTER:
+        return 0.0
+
+    # 检测该卡是否有SS_SELF_FROM_HAND且为事件触发型（非IGNITION）
+    # 即需要通过对方动作或游戏事件触发，而非主动发起
+    is_event_driven = False
+    event_type = None  # 事件类型描述
+
+    for eff in card.effects:
+        if eff.trigger_condition in (
+            TriggerCondition.ON_BATTLE_DAMAGE,
+            TriggerCondition.ON_EFFECT_DAMAGE,
+            TriggerCondition.ON_ATTACK_DECLARED,
+            TriggerCondition.ON_DESTROYED,
+            TriggerCondition.ON_SENT_TO_GY,
+            TriggerCondition.ON_BANISHED,
+            TriggerCondition.ON_SUMMON,
+            TriggerCondition.ON_SPECIAL_SUMMON,
+            TriggerCondition.ON_NORMAL_SUMMON,
+        ):
+            # 检查是否包含SS_SELF类型的原子
+            for a in eff.atoms:
+                if a.type in (
+                    "SS_SELF_FROM_HAND", "SS_SELF_FROM_GY",
+                    "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH",
+                ):
+                    is_event_driven = True
+                    event_type = eff.trigger_condition
+                    break
+            if is_event_driven:
+                break
+
+    if not is_event_driven:
+        return 0.0
+
+    # ===== base_availability：卡在手卡的天然可用性 =====
+    base_availability = 1.0
+    # 起手概率粗略估计
+    deck_size = max(len(deck), 40)
+    copies = sum(1 for c in deck if c.name == card.name)
+    base_availability = min(1.0, copies * 5.0 / deck_size)  # 5张起手
+    # 检索加成
+    for other in deck:
+        if other.name == card.name:
+            continue
+        for eff in other.effects:
+            for a in eff.atoms:
+                if a.type and a.type.startswith("SEARCH"):
+                    base_availability += 0.3
+                    break
+            # 字段检索（SEARCH + scope含字段匹配）
+            for a in eff.atoms:
+                if a.type and a.type.startswith("SEARCH") and a.scopes_groups:
+                    for sg in a.scopes_groups:
+                        for sc in sg:
+                            if sc.scope_type in ("EXACT_ARCHETYPE", "ARCHETYPE"):
+                                base_availability += 0.2
+                                break
+    base_availability = min(base_availability, 2.0)
+
+    # ===== P(event_occurs)：触发事件在一局游戏中发生的概率 =====
+    # 根据事件类型给出默认概率估计
+    event_prob_map = {
+        TriggerCondition.ON_BATTLE_DAMAGE: 0.60,
+        TriggerCondition.ON_EFFECT_DAMAGE: 0.55,
+        TriggerCondition.ON_ATTACK_DECLARED: 0.85,
+        TriggerCondition.ON_DESTROYED: 0.80,
+        TriggerCondition.ON_SENT_TO_GY: 0.90,
+        TriggerCondition.ON_BANISHED: 0.30,
+        TriggerCondition.ON_SUMMON: 0.95,
+        TriggerCondition.ON_SPECIAL_SUMMON: 0.90,
+        TriggerCondition.ON_NORMAL_SUMMON: 0.80,
+    }
+    p_event = event_prob_map.get(event_type, 0.50)
+
+    # ===== P(card_survives_until_event)：手卡存活到事件发生 =====
+    p_survive = 0.85
+    # 对手有手牌破坏手段？粗略检查D中是否有相关卡
+    has_hand_destruction = any(
+        "丢弃" in (getattr(c, 'desc', '') or c.effect_text or '') or "手札" in (getattr(c, 'desc', '') or c.effect_text or '')
+        for c in deck if c.name != card.name
+    )
+    if has_hand_destruction:
+        p_survive *= 0.7
+
+    # ===== 计算最终 ISD_event =====
+    isd_event = base_availability * p_event * p_survive * 10.0
+    isd_event = max(1.0, min(10.0, isd_event))
+
+    return isd_event

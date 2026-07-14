@@ -18,6 +18,7 @@ from scoring.isd_extensions import (
     summon_rule_cost_feasibility, summon_rule_cost_ease,
     tribute_accessibility, tribute_accessibility_by_atk_def,
     banished_multi_step_isd, calculate_conditional_ISD,
+    event_driven_isd,
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD
 
@@ -236,28 +237,42 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         # 计算tribute_ease
         extra_normal_count = 0
         tribute_substitute_count = 0
-        token_per_turn_estimate = 0.0
+        token_quantities: list[int] = []
         for other in deck:
             if other.name == card.name:
                 continue
-            effect_text = (other.desc or '') + ' ' + (other.effect_text or '')
+            effect_text = (getattr(other, 'desc', '') or other.effect_text or '')
             if _re_acc.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤|召唤(?:手续|条件)不需要)', effect_text):
                 extra_normal_count += 1
             if _re_acc.search(r'(?:可以作为\d只解放的代替|当作\d只(?:的)?解放|可以(?:把|将).*作为解放的代替|不需要解放|可以作为\d只的数量解放|可以作为\d只的(?:数量)?(?:解放|祭品))', effect_text):
-                tribute_substitute_count += 1
-            # 衍生物产量估算：检查SS_TOKEN原子
-            has_token = any(a.type == "SS_TOKEN" for eff in other.effects for a in eff.atoms)
-            if has_token:
-                token_per_turn_estimate += 1.0  # 每张产token卡平均每回合1次
+                # P24扩展·G14: 若该卡自身可特召上场，则提供2x祭品供给
+                has_self_ss_tribute = any(
+                    a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY")
+                    for eff in other.effects for a in eff.atoms
+                )
+                tribute_substitute_count += 2 if has_self_ss_tribute else 1
+            # 衍生物产量估算：提取SS_TOKEN原子quantity（token_count）
+            for eff in other.effects:
+                for a in eff.atoms:
+                    if a.type == "SS_TOKEN":
+                        token_quantities.append(a.quantity)
         
+        # 衍生物产量中位数作为representative
+        # spec §4.1.1: 对D中每张卡提取TOKEN生成效果的token_count，使用中位数
+        if token_quantities:
+            sorted_tq = sorted(token_quantities)
+            token_representative = sorted_tq[len(sorted_tq) // 2]
+        else:
+            token_representative = 0.0
+
         tribute_ease = min(1.0,
             0.2  # P39-4: 下限从0.5降至0.2
             + 0.3 * (extra_normal_count / 40.0)
             + 0.5 * (tribute_substitute_count / 40.0)
-            + 0.7 * (token_per_turn_estimate / 2.0)
+            + 0.7 * (token_representative / 2.0)
         )
         _tribute_ease_val = tribute_ease  # 保存供P36重建tribute路径ISD用
-        
+
         # P39-4新增·隐性机会成本因子（仅适用于通常怪兽或低价值怪兽）
         if card.monster_type == MonsterType.NORMAL and level >= 5:
             monster_icps = []
@@ -324,13 +339,16 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         effective_isd = PENDULUM_PLACEMENT_ISD * 0.75
         base = max(base, effective_isd)
 
-    # P50-FIX-7: ISD同字段出场冲突修正
+    # P50-FIX-7: ISD同字段出场冲突修正（spec §4.1.1 全概率公式）
     for archetype in card.archetypes:
         if archetype in card.field_slot_limits:
             limit = card.field_slot_limits[archetype]
-            field_count = sum(1 for other in deck if other.name != card.name and archetype in other.archetypes)
-            if field_count >= limit:
-                base *= 0.2
+            same_arch_in_D = [other for other in deck if other.name != card.name and archetype in other.archetypes]
+            if same_arch_in_D:
+                conflict_probability = min(0.6, len(same_arch_in_D) / max(len(deck), 1) * 3)
+                conflict_penalty = 1.0 - conflict_probability * 0.6
+                base *= conflict_penalty
+                base = max(base, 1.5)  # 保底ISD
 
     # P51-ARCH-4: ISD条件性成本因子（使用spec §4.1.1标准函数）
     conditional_isd = calculate_conditional_ISD(card, deck)
@@ -387,6 +405,24 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
             discounted_tribute = tribute_isd * self_destruct_discount
             # base已是SS_SELF路径ISD（含可能应用的tribute_ease）
             base = max(discounted_tribute, base)
+
+    # P37新增·出场后最小预期收益修正（通常怪兽覆盖修复）
+    # spec §4.1.1: 若ICP_raw（剔除费用后）< 1.0 → ISD打折
+    # ICP_raw_ex_cost通常在ICP计算后已设，此处通过eff模块获取
+    try:
+        from scoring.eff import _calculate_icp_raw
+        icp_raw_ex_cost = _calculate_icp_raw(card, deck)
+        if icp_raw_ex_cost < 1.0:
+            low_value_discount = 0.5 + 0.5 * (icp_raw_ex_cost / 1.0)  # [0.5, 1.0]
+            base *= low_value_discount
+    except ImportError:
+        pass
+
+    # P17修复·事件触发型特殊召唤 ISD 模型（Event-Driven ISD）
+    # spec §4.1.1: 出场方式依赖游戏事件的怪兽使用独立公式
+    event_isd = event_driven_isd(card, deck)
+    if event_isd > 0.0:
+        base = event_isd
 
     return clamp(base, 1, 10)
 
