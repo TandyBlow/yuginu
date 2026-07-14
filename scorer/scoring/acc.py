@@ -1535,16 +1535,22 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
     """
     base = 10.0
 
+    # spec §4.3.1: 状态触发式发动条件的特殊处理 — 自身存在区域判定
+    # 当trigger_condition属于CONDITIONAL_IGNITION_FROM_*系列时,
+    # 按区域差异化扣分（取代旧的统一-1.5）
     for eff in card.effects:
-        if eff.trigger_condition in (
-            TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
-            TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
-            TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
-            TriggerCondition.ON_ACTIVATION_CONDITIONAL,
-        ):
-            base -= 1.5
-        if eff.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH:
-            base -= 1.5
+        if eff.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND:
+            pass  # 手卡存在 → 基础分无扣减（手卡是天然资源池）
+        elif eff.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_GY:
+            base -= 0.5  # 墓地存在 → 需要先有办法把该卡送去墓地
+        elif eff.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY:
+            pass  # 手卡·墓地均可 → 取最优区域（手卡=0，无扣减）
+        elif eff.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH:
+            base -= 0.8  # 除外状态 → 需要先被除外，比墓地更难达成
+        elif eff.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE:
+            base -= 0.2  # 灵摆区存在 → 消耗一次灵摆放置机会但成本较低
+        elif eff.trigger_condition == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
+            base -= 1.5  # 魔陷带条件发动 — 非CONDITIONAL_IGNITION_FROM_*系列，保持原值
 
     # ===== PASSIVE/AUTO_APPLY效果前置出场方式条件扣分 =====
     # spec: "仪式召唤的这张卡在怪兽区域存在" → -1.0
