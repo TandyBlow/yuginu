@@ -18,8 +18,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     # P54-ARCH-3: 解析照应词指代
     anaphoric_result = resolve_anaphoric_references(text, text, "")
     if anaphoric_result["consumed_count"] > 0:
-        text = anaphoric_result["modified_text"]  # 使用解析后的文本（照应词已被替换标记）
-        # 若照应词解析出scope条件，附加到后续原子的scope提取
+        text = anaphoric_result["modified_text"]
         _anaphoric_scope = anaphoric_result.get("resolved_scope", [])
         _anaphoric_pos = anaphoric_result.get("apply_to_atoms_after_position", -1)
     else:
@@ -73,25 +72,20 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     m = re.search(r'给予(?:\D*?)(\d+)伤害', text)
     if m:
         damage = int(m.group(1))
-        # P52-FIX-2: LP_DAMAGE按damage_amount分段——分段缩放由icp.py统一处理
-        # 此处仅设置catalog基准值0.5 + 伤害量，避免与icp.py双重应用
         atoms.append(AtomEffect(type="LP_DAMAGE", base_value=0.5, quantity=damage))
     if '回复' in text and '基本分' in text: atoms.append(AtomEffect(type="LP_RECOVER", base_value=0.3))
     if re.search(r'攻击力数值的伤害', text): atoms.append(AtomEffect(type="LP_DAMAGE_EQUAL_TO_ATK", base_value=1.0))
 
     # J. ATK/DEF
-    # P53-ARCH-8: 区分ATK_BECOME/DEF_BECOME（绝对数值"变成N"）和ATK_GAIN/DEF_GAIN（相对增减"上升/下降N"）
     atk_become = re.search(r'(?:攻击力|ATK).{0,10}(?:变成|变为)(\d+)', text)
     atk_gain_match = re.search(r'(?:攻击力|ATK).{0,20}(?:上升|提升|增加)(\d+)?', text) or \
                      re.search(r'(?:上升|提升|增加)(\d+).{0,10}(?:攻击力|ATK)', text)
     if atk_become:
         target_val = int(atk_become.group(1))
-        # P53-ARCH-7: 原ATK为None（"?"）→直接使用目标值/500×0.4
-        # P53-ARCH-8: 目标值≥5000→非线性映射在icp.py中处理
         if card.atk is None:
-            base = target_val / 500 * 0.4  # 直接使用目标值
+            base = target_val / 500 * 0.4
         else:
-            base = abs(target_val - card.atk) / 500 * 0.4  # 差值公式
+            base = abs(target_val - card.atk) / 500 * 0.4
         atoms.append(AtomEffect(type="ATK_BECOME", base_value=base, quantity=target_val))
     elif atk_gain_match:
         base = 0.25 if re.search(r'直到(?:回合|结束阶段)', text) else 0.38
@@ -115,7 +109,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if re.search(r'(?:可以作为代替|的代替)', text):
         atoms.append(AtomEffect(type="DESTROY_SUBSTITUTE", base_value=1.8))
 
-    # L. 保护（含授予型光环检测）
+    # L. 保护
     _extract_protection(atoms, text, card)
 
     # M. 控制权
@@ -128,38 +122,41 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if re.search(r'(?:这张卡的)?卡名当作\u300c([^\u300d]+)\u300d使用', text):
         atoms.append(AtomEffect(type="NAME_CHANGE", base_value=1.0))
 
-    # O. 补充24：新增原子类型
+    # O. 补充24
     _extract_misc_atoms(atoms, text, card)
-
-    # 补充25扩展：简化措辞
     _extract_bare_atoms(atoms, text, card)
 
     # P50-P57: 补完所有缺失的15个原子提取
     from parser.atom_missing import _extract_missing_atoms
     _extract_missing_atoms(atoms, text, card)
 
-    # P57-FIX-2: 效果副作用自毁——"那之后，这张卡破坏"
+    # P57-FIX-2: 效果副作用自毁
     _extract_self_destruct_consequence(atoms, text, card)
 
     # P56-FIX-2: RETURN_TO_DECK 位置子类型标记
     _annotate_return_position(atoms, text)
 
-    # P54-ARCH-3: 照应词scope注入——将解析出的scope附加到所有原子
+    # P54-ARCH-3: 照应词scope注入
     if _anaphoric_scope:
         for atom in atoms:
             if not hasattr(atom, 'scopes_groups') or not atom.scopes_groups:
                 atom.scopes_groups = [_anaphoric_scope] if _anaphoric_scope else []
             else:
-                # 将anaphoric scope添加到第一组scope中
                 for sg in atom.scopes_groups:
                     for s in _anaphoric_scope:
                         if s not in sg:
                             sg.append(s)
 
-    # P56-ARCH-4: 后处理：为原子标记数据来源层级
+    # P56-ARCH-4: 后处理
     annotate_data_source(atoms)
 
     return atoms
+
+
+# P55-ARCH-4: parse_atoms 别名，与 spec 文档中的函数名一致
+def parse_atoms(text: str, card: Card) -> list[AtomEffect]:
+    """parse_atoms 是 extract_atoms 的别名（P55-ARCH-4 spec 文档使用此名称）。"""
+    return extract_atoms(text, card)
 
 
 def _is_negate_context(text: str) -> bool:

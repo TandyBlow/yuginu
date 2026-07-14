@@ -538,6 +538,19 @@ class ScopeConditionType(Enum):
     NAME_CONTAINS = auto()
 
 
+class AmplificationConditionType(Enum):
+    """P55-ARCH-4/P52新增: 效果增强条件类型枚举
+    用于ConditionalEffectAmplification的条件分类。
+    """
+    OPPONENT_HAS_LINKED_MONSTER = auto()  # 对方场上有连接状态的怪兽
+    SELF_GY_HAS_ARCHETYPE = auto()        # 自己墓地有特定种族/属性
+    LP_COMPARE = auto()                   # LP比较（自己基本分比对方少）
+    OPPONENT_CONDITION = auto()           # 通用对方条件
+    SELF_GY_CONDITION = auto()            # 通用自己墓地条件
+    LP_CONDITION = auto()                 # 通用LP条件
+    MATERIAL_CONDITION = auto()           # 素材条件增强
+
+
 class RoleType(Enum):
     """§5.5: 角色类型枚举
     卡片在卡组体系中的功能角色分类
@@ -888,13 +901,25 @@ class StatResolution:
 
 
 @dataclass
+class AmplificationCondition:
+    """P55-ARCH-4: 条件性效果增强的条件描述
+    对应'对方场上有X存在的场合'/'自己墓地有X存在的场合'/'自己基本分比对方少的场合'等条件子句。
+    """
+    condition_text: str = ""
+    condition_type: AmplificationConditionType = AmplificationConditionType.OPPONENT_CONDITION
+    P_condition_met: float = 0.55
+
+
+@dataclass
 class ConditionalEffectAmplification:
     """P55-ARCH-2: 条件性效果增强子结构"""
     base_atoms: list[AtomEffect] = field(default_factory=list)
     amplification_condition: str = ""
+    amplification_condition_obj: Optional[AmplificationCondition] = None
     amplification_condition_type: str = ""
     amplified_atoms: list[AtomEffect] = field(default_factory=list)
     P_amplification_condition_met: float = 0.5
+    is_pre_condition_not_post: bool = True  # True="的场合"=发动时判定（默认）；False=适用时判定
 
 
 @dataclass
