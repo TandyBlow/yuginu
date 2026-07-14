@@ -678,6 +678,37 @@ def _count_cards_with_role(deck: list[Card], role: str, exclude_name: str = "") 
     return count
 
 
+def count_synchro_in_D(deck: list[Card]) -> int:
+    """§5.5 R14: 统计 D 中同调怪兽的数量"""
+    return sum(1 for c in deck if c.monster_type and c.monster_type.name == "SYNCHRO")
+
+
+def count_cards_triggered_by_mill(deck: list[Card], mill_card: Card) -> int:
+    """§5.5 R15: 统计 D 中可以被 mill_card 的堆墓（MILL）效果触发的卡的数量"""
+    has_mill = any(
+        a.type and a.type.startswith("MILL")
+        for e in mill_card.effects
+        for a in e.atoms
+    )
+    if not has_mill:
+        return 0
+    count = 0
+    for other in deck:
+        if other.name == mill_card.name:
+            continue
+        for o_eff in other.effects:
+            if o_eff.trigger_condition in (
+                TriggerCondition.ON_SENT_TO_GY,
+                TriggerCondition.ON_DESTROYED,
+                TriggerCondition.ON_DESTROYED_BY_OPPONENT,
+                TriggerCondition.ON_SENT_TO_GY_BY_OPPONENT,
+                TriggerCondition.ON_SENT_TO_GY_BY_OWN,
+            ):
+                count += 1
+                break
+    return count
+
+
 def _assess_searcher_quality(card: Card) -> float:
     """评估检索件的质量（精确度+自指溢价+范围广度）"""
     # §5.5 spec: SEARCH_ARCHETYPE=1.8, SEARCH_EXACT_NAME=1.5, SEARCH_BY_MONSTER_CARD_TYPE=1.55, SEARCH_ANY_MONSTER=1.5, SEARCH_RACE=1.3
@@ -846,12 +877,127 @@ def _calc_role_score(card, deck):
                 quality_bonus = max(0.0, C_quality - median_quality) * 0.5
                 base += max(0.15, quality_bonus)  # 最少15%保底
     
-    # === R9+ 角色：flat sum ===
+    # === R9~R16 角色匹配：spec §5.5 精确count-based scoring + P20溢出质量保底 ===
+    # R9 Buffer（ATK/DEF提升件）
+    if "Buffer" in roles:
+        role_count_in_D = _count_cards_with_role(deck, "Buffer", exclude_name=card.name)
+        if role_count_in_D == 0:
+            base += 2.0   # 填补ATK提升空白
+        elif role_count_in_D <= 2:
+            base += 1.0
+        elif role_count_in_D <= 5:
+            base += 0.3
+        else:
+            base += 0.10 * 2.0  # P20修复：溢出时最低10%保底
+
+    # R10 Utility（功能性件）
+    if "Utility" in roles:
+        role_count_in_D = _count_cards_with_role(deck, "Utility", exclude_name=card.name)
+        if role_count_in_D == 0:
+            base += 1.5   # 提供独特功能性
+        elif role_count_in_D <= 3:
+            base += 0.8
+        elif role_count_in_D <= 6:
+            base += 0.3
+        else:
+            base += 0.10 * 1.5  # P20修复：溢出时最低10%保底
+
+    # R11 Beatstick（打手型终端）
+    bs_component = 0.0
+    if "Beatstick" in roles:
+        role_count_in_D = _count_cards_with_role(deck, "Beatstick", exclude_name=card.name)
+        if role_count_in_D == 0:
+            bs_component = 2.0   # 场面打手
+        elif role_count_in_D <= 2:
+            bs_component = 1.0
+        elif role_count_in_D <= 4:
+            bs_component = 0.5
+        else:
+            bs_component = 0.10 * 2.0  # P20修复：溢出时最低10%保底
+        base += bs_component
+
+    # R12 GrudgeFloater（遗言型资源补充）
+    if "GrudgeFloater" in roles:
+        role_count_in_D = _count_cards_with_role(deck, "GrudgeFloater", exclude_name=card.name)
+        if role_count_in_D == 0:
+            base += 2.5   # 遗言续航填补卡组韧性
+        elif role_count_in_D <= 1:
+            base += 1.5   # 遗言角色通常每卡组1~2个足够
+        elif role_count_in_D <= 3:
+            base += 0.5
+        else:
+            base += 0.10 * 2.5  # P20修复：溢出时最低10%保底
+
+    # R13 ScaleProvider（刻度提供者）
+    if "ScaleProvider" in roles:
+        role_count_in_D = _count_cards_with_role(deck, "ScaleProvider", exclude_name=card.name)
+        base_bonus = 3.0 if (card.pendulum_scale is not None and (card.pendulum_scale <= 1 or card.pendulum_scale >= 8)) else 2.5
+        if role_count_in_D == 0:
+            base += base_bonus
+        elif role_count_in_D <= 2:
+            base += base_bonus * 0.6
+        elif role_count_in_D <= 4:
+            base += base_bonus * 0.3
+        else:
+            base += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
+
+    # R14 TunerProvider（调整提供者）
+    if "TunerProvider" in roles:
+        role_count_in_D = _count_cards_with_role(deck, "TunerProvider", exclude_name=card.name)
+        synchro_count = count_synchro_in_D(deck)
+        base_bonus = 2.0 + (0.5 if synchro_count >= 5 else 0)
+        if role_count_in_D <= 2:
+            base += base_bonus
+        elif role_count_in_D <= 4:
+            base += base_bonus * 0.5
+        elif role_count_in_D <= 6:
+            base += base_bonus * 0.2
+        else:
+            base += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
+
+    # R15 MillTrigger（堆墓触发件）
+    if "MillTrigger" in roles:
+        role_count_in_D = _count_cards_with_role(deck, "MillTrigger", exclude_name=card.name)
+        triggered_cards_in_D = count_cards_triggered_by_mill(deck, card)
+        base_bonus = 2.5 + (1.0 if triggered_cards_in_D >= 3 else 0)  # 多线触发额外加分
+        if role_count_in_D == 0:
+            base += base_bonus  # 核心引擎，价值最高
+        elif role_count_in_D <= 1:
+            base += base_bonus * 0.6
+        elif role_count_in_D <= 3:
+            base += base_bonus * 0.3
+        else:
+            base += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
+
+    # Garnet（废件）
+    if "Garnet" in roles:
+        base -= 3.0  # 废件是负资产
+
+    # R16 BattlePositionChanger（表示形式干扰件）
+    if "BattlePositionChanger" in roles:
+        role_count_in_D = _count_cards_with_role(deck, "BattlePositionChanger", exclude_name=card.name)
+        base_bonus = 1.5  # 表示形式变更是辅助性干扰，不如直接去除
+        # TO_DEFENSE_OPPONENT_ALL → 群体表示形式变更有战术价值（全体封锁攻击）
+        has_to_defense_all = any(
+            a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE")
+            and a.sub_type and "TO_DEFENSE_OPPONENT_ALL" in a.sub_type.upper()
+            for e in card.effects for a in e.atoms
+        )
+        if has_to_defense_all:
+            base_bonus = 2.5
+        if role_count_in_D == 0:
+            base += base_bonus
+        elif role_count_in_D <= 2:
+            base += base_bonus * 0.5
+        elif role_count_in_D <= 4:
+            base += base_bonus * 0.2
+        else:
+            base += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
+
+    # === 其余角色（R17+ 及非spec角色）：flat sum ===
     other_role_scores = {
-        "Buffer": 0.5, "Utility": 1.0, "Beatstick": 2.0, "GrudgeFloater": 2.5,
         "Floater": 0.8,
-        "ScaleProvider": 2.5, "TunerProvider": 2.0, "MillTrigger": 2.5,
-        "BattlePositionChanger": 1.5, "FusionPayout": 2.0, "LinkClimber": 2.0,
+        "FusionPayout": 2.0, "LinkClimber": 2.0,
         "TributeFodder": 1.2, "GenericMaterialFodder": 0.8,
         "SacrificeOutlet": 1.3, "SelfSacrificingProtector": 1.6,
         "CounterTrap": 1.5, "SpellRemoval": 1.0, "NegateBait": 0.5,
@@ -859,7 +1005,7 @@ def _calc_role_score(card, deck):
         "SpellTrapRemoval": 1.0,
     }
     for role in roles:
-        if role not in core_roles:
+        if role not in core_roles and role not in ("Buffer", "Utility", "Beatstick", "GrudgeFloater", "ScaleProvider", "TunerProvider", "MillTrigger", "Garnet", "BattlePositionChanger"):
             base += other_role_scores.get(role, 0.0)
 
     # §5.5 R4软终端：PASSIVE保护效果覆盖其他怪兽时的附加role_score
@@ -1006,108 +1152,11 @@ def _calc_role_score(card, deck):
         adjusted_endboard = endboard_component * (0.25 + 0.75 * coverage_multiplier)
         base = non_endboard + adjusted_endboard
 
-    # ===== R11~R17 附加调整 =====
+    # ===== R11/R17 附加调整 =====
 
     # --- R11 Beatstick: 若同时匹配 R9 (Buffer) 且 ATK ≥ 3000 → +0.5 ---
     if "Beatstick" in roles and "Buffer" in roles and card.atk and card.atk >= 3000:
         base += 0.5
-
-    # --- R12 GrudgeFloater: AUTO_APPLY_FLAG_THEN_TRIGGER → ×0.8 ---
-    if "GrudgeFloater" in roles:
-        has_auto_apply_grudge = any(
-            e.trigger_condition == TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER
-            for e in card.effects
-            for a in e.atoms
-            if a.type and (a.type.startswith("SEARCH") or a.type.startswith("RECOVER") or (a.type.startswith("SS_") and "SELF" not in a.type))
-        )
-        if has_auto_apply_grudge:
-            base -= other_role_scores.get("GrudgeFloater", 2.5) * 0.2  # ×0.8 = remove 20%
-
-    # --- R13 ScaleProvider: 极端刻度 +3.0, D中≥3张同侧刻度 → ×0.5 ---
-    if "ScaleProvider" in roles and card.pendulum_scale is not None:
-        # 跟踪当前ScaleProvider的实际贡献值
-        cur_scale_val = other_role_scores.get("ScaleProvider", 2.5)
-        scale_adj = card.pendulum_scale
-        if scale_adj <= 1 or scale_adj >= 8:
-            base += 0.5
-            cur_scale_val = 3.0  # 从+2.5提升到+3.0
-        # D中已有≥3张同侧刻度的灵摆卡 → role_score ×0.5
-        low_scales = sum(1 for c in deck if c.name != card.name and c.pendulum_scale is not None and c.pendulum_scale <= 2)
-        high_scales = sum(1 for c in deck if c.name != card.name and c.pendulum_scale is not None and c.pendulum_scale >= 7)
-        if (scale_adj <= 2 and low_scales >= 3) or (scale_adj >= 7 and high_scales >= 3):
-            base -= cur_scale_val * 0.5  # ×0.5
-
-    # --- R14 TunerProvider: D中同调怪兽≥5 → +0.5, 调整怪兽≥5 → ×0.5 ---
-    if "TunerProvider" in roles:
-        cur_tuner_val = other_role_scores.get("TunerProvider", 2.0)
-        synchro_count = sum(1 for c in deck if c.monster_type and c.monster_type.name == "SYNCHRO")
-        tuner_count = sum(1 for c in deck if c.is_tuner and c.name != card.name)
-        if synchro_count >= 5:
-            base += 0.5
-            cur_tuner_val += 0.5
-        if tuner_count >= 5:
-            base -= cur_tuner_val * 0.5  # ×0.5（针对当前值，含synchro bonus）
-
-    # --- R15 MillTrigger: 频率无限制或SOFT_OPT → +1.0, 触发D中≥3张卡 → +1.0 ---
-    if "MillTrigger" in roles:
-        # 频率无限制或SOFT_OPT
-        has_loose_freq = any(
-            e.frequency_restriction in (None, "", "NO_RESTRICTION", "SOFT_OPT")
-            or (hasattr(e.frequency_restriction, 'name') and e.frequency_restriction.name in ("NO_RESTRICTION", "SOFT_OPT"))
-            for e in card.effects
-            for a in e.atoms if a.type and a.type.startswith("MILL")
-        )
-        if has_loose_freq:
-            base += 1.0
-        # D中≥3张卡可被此MILL触发
-        mill_triggerable = 0
-        for other in deck:
-            if other.name == card.name:
-                continue
-            for o_eff in other.effects:
-                if o_eff.trigger_condition in (
-                    TriggerCondition.ON_SENT_TO_GY,
-                    TriggerCondition.ON_DESTROYED,
-                    TriggerCondition.ON_DESTROYED_BY_OPPONENT,
-                    TriggerCondition.ON_SENT_TO_GY_BY_OPPONENT,
-                    TriggerCondition.ON_SENT_TO_GY_BY_OWN,
-                ):
-                    mill_triggerable += 1
-                    break
-        if mill_triggerable >= 3:
-            base += 1.0
-
-    # --- R16 BattlePositionChanger: TO_DEFENSE_OPPONENT_ALL → 2.5, 双向 → +0.5, spell_speed≥2 → +1.0 ---
-    if "BattlePositionChanger" in roles:
-        has_to_defense_all = any(
-            a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE")
-            and a.sub_type and "TO_DEFENSE_OPPONENT_ALL" in a.sub_type.upper()
-            for e in card.effects for a in e.atoms
-        )
-        if has_to_defense_all:
-            # 从+1.5提升到+2.5 = 额外+1.0
-            base += 1.0
-        # 双向：既有TO_DEFENSE又有TO_ATTACK
-        has_to_defense = any(
-            a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE")
-            and a.sub_type and "TO_DEFENSE" in a.sub_type.upper()
-            for e in card.effects for a in e.atoms
-        )
-        has_to_attack = any(
-            a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE")
-            and a.sub_type and "TO_ATTACK" in a.sub_type.upper()
-            for e in card.effects for a in e.atoms
-        )
-        if has_to_defense and has_to_attack:
-            base += 0.5
-        # spell_speed ≥ 2
-        has_quick_pos = any(
-            a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE")
-            and e.spell_speed >= 2
-            for e in card.effects for a in e.atoms
-        )
-        if has_quick_pos:
-            base += 1.0
 
     # --- R17 FusionPayout: 按产出类型数分级 ---
     # spec：具体值由产出原子总数决定：2类→2.0, 3类→2.5, 4类以上→3.0（替换基础2.0）
@@ -1147,11 +1196,10 @@ def _calc_role_score(card, deck):
     # --- FusionPayout与Beatstick非叠加规则（取最高role_score，避免重复计分）---
     # spec §5.5 R17: 若同时满足FusionPayout和Beatstick → 取两者最高role_score（非叠加）
     if "FusionPayout" in roles and "Beatstick" in roles:
-        bs_score = other_role_scores.get("Beatstick", 2.0)
-        if bs_score > fp_component:
+        if bs_component > fp_component:
             base -= fp_component  # keep Beatstick, remove FusionPayout
         else:
-            base -= bs_score  # keep FusionPayout, remove Beatstick
+            base -= bs_component  # keep FusionPayout, remove Beatstick
 
     # ===== R18: LinkClimber 链接攀爬中转件 =====
     # spec §5.5 R18: 具体值由素材阀值决定：C.link_rating == 1 → +2.5, == 2 → +2.0, == 3 → +1.5
