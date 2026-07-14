@@ -3,7 +3,7 @@ scoring/syn.py 角色分类 —— §5.5 精确实现
 每个角色的判定条件、role_score 均严格对应框架文档。
 """
 
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, CostAtom
+from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, CostAtom, CostEvent, ScopeCondition, TriggerConstraint, TargetType, TimingWord
 from typing import Optional
 from utils import clamp
 import re
@@ -625,29 +625,35 @@ def _calc_cost_synergy_bonus(card, deck):
                             bonus += bb * cost_weight_boost
                             break
             
-            # === P54-FIX-2: 主动利用路径（新增） ===
+            # === P54-FIX-2: 主动利用路径（调用独立函数） ===
+            # 委托给 calculate_active_utilization_synergy 实现精确的主动利用计算
+            # 但此处仅取该函数的一部分贡献（只针对当前cost原子），且与原有bonus叠加
+            # 完整调用在外部评分管线中
             if cost.type in cost_active_location_map:
-                target_loc, activation_filter = cost_active_location_map[cost.type]
+                target_loc, _ = cost_active_location_map[cost.type]
                 for other in deck:
-                    if other.name == card.name: continue
+                    if other.name == card.name:
+                        continue
                     for o_eff in other.effects:
-                        # 搜索D中以该位置为效果源的效果（如IGNITION target_in_banish）
-                        o_eff_text = o_eff.effect_text + o_eff.condition_text
-                        has_gy_active = target_loc == "GY" and (
-                            re.search(r'(?:墓地|从墓地).{0,15}(?:特殊召唤|加入手卡|除外|回到)', o_eff_text) is not None
-                        )
-                        has_banish_active = target_loc == "BANISH" and (
-                            re.search(r'(?:除外|从除外).{0,15}(?:特殊召唤|加入手卡|回到|回收)', o_eff_text) is not None
-                        )
-                        if has_gy_active or has_banish_active:
-                            # 计算C的贡献=该效果价值的1/N（N=潜在目标总数）
-                            n_targets_estimate = max(sum(1 for d in deck
-                                if d.card_type.name == "MONSTER"), 1)
-                            atom_val = sum(abs(a.base_value) if a.base_value != 0.0 else 0.5
-                                           for a in o_eff.atoms)
-                            active_contrib = atom_val * 0.3 / n_targets_estimate
-                            bonus += min(active_contrib, 0.15)
-                            break
+                        if effect_uses_location_as_source(o_eff, target_loc):
+                            target_card_info = extract_target_card_info_from_cost(cost, card)
+                            scope_ok = False
+                            for atom in o_eff.atoms:
+                                for group in getattr(atom, 'scopes_groups', []):
+                                    if scope_matches_target_card(group, target_card_info):
+                                        scope_ok = True
+                                        break
+                                if scope_ok:
+                                    break
+                            if not scope_ok:
+                                continue
+                            n_targets_estimate = estimate_expected_targets(o_eff, target_loc, deck)
+                            if n_targets_estimate > 0:
+                                atom_val = get_effect_value(other, o_eff)
+                                active_contrib = atom_val * 0.25 / n_targets_estimate
+                                active_contrib *= calculate_reachability_for_target(card, target_loc, o_eff)
+                                bonus += min(active_contrib, 0.15)
+                                break
     return min(bonus, 2.0)
 
 
@@ -1081,6 +1087,364 @@ def get_trigger_probability(atom_type: str, effect: Optional[Effect] = None) -> 
     return TI_TRIGGER_PROBABILITY["OPTIONAL_CONDITIONAL"]
 
 
+# ===== cost→TI桥接：工具函数 =====
+
+def trigger_matches_cost_event(trigger_condition, cost_event_type, event_params):
+    """检查X_effect的trigger_condition是否匹配cost_event_type及scope参数
+
+    匹配规则：
+    - cost_event_type（如SEND_TO_GY/TRIBUTE/BANISH）映射到trigger_condition
+      （如ON_SENT_TO_GY/ON_TRIBUTED/ON_BANISHED）
+    - 通过event_params中的target_scope进一步过滤
+
+    Args:
+        trigger_condition: X_effect的trigger_condition（TriggerCondition枚举或str）
+        cost_event_type: cost动作产生的事件类型字符串（如"SEND_TO_GY"）
+        event_params: dict，含target_scope, source_location, owner
+
+    Returns:
+        bool
+    """
+    tc_name = trigger_condition.name if hasattr(trigger_condition, 'name') else str(trigger_condition)
+    if not tc_name:
+        return False
+
+    # cost事件类型→触发条件枚举名映射
+    event_to_tc_map = {
+        "TRIBUTE": ["ON_TRIBUTED"],
+        "SEND_TO_GY": ["ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OWN"],
+        "DISCARD": ["ON_DISCARD"],
+        "BANISH": ["ON_BANISHED", "ON_BANISHED_FROM_FIELD", "ON_BANISHED_FROM_GY",
+                     "ON_BANISHED_FROM_HAND", "ON_BANISHED_FROM_HAND_GY",
+                     "ON_BANISHED_FROM_DECK"],
+        "BANISH_FROM_FIELD": ["ON_BANISHED", "ON_BANISHED_FROM_FIELD"],
+        "BANISH_FROM_GY": ["ON_BANISHED", "ON_BANISHED_FROM_GY"],
+        "DESTROY": ["ON_DESTROYED", "ON_DESTROYED_BY_OWN"],
+        "DETACH_XYZ_MATERIAL": ["ON_DETACHED_AS_XYZ_MATERIAL"],
+        "RETURN_TO_HAND": ["ON_RETURNED_TO_HAND"],
+        "RETURN_TO_DECK": ["ON_RETURNED_TO_DECK"],
+    }
+    expected_tcs = event_to_tc_map.get(cost_event_type, [])
+    if tc_name not in expected_tcs:
+        return False
+
+    # 若event_params含target_scope，可在此做scope级高级过滤
+    # （当前实现保持简单，保留扩展点供未来精确scope匹配）
+    target_scope = event_params.get('target_scope', [])
+    if target_scope:
+        # scope过滤可在此强化 — P52-FIX-3/10扩展点
+        pass
+
+    return True
+
+
+def violates_cost_event_constraint(trigger_constraint, cost_atom):
+    """检查X_effect的trigger_constraint是否被cost_atom违反
+
+    若X的触发效果有额外约束（如"对方把怪兽特殊召唤时"→需要对手操作），
+    但cost_atom是C自身的支付操作（owner=OWN），则可能违反约束。
+
+    Args:
+        trigger_constraint: TriggerConstraint对象或None
+        cost_atom: CostAtom对象
+
+    Returns:
+        bool — True表示违反（不应计入TI），False表示满足
+    """
+    if trigger_constraint is None:
+        return False  # 无约束则默认不违反
+
+    ct = trigger_constraint.constraint_type if hasattr(trigger_constraint, 'constraint_type') else ''
+
+    # 约束要求对手操作，但cost是自己操作 → 违反
+    if 'OPPONENT' in ct and 'OWN' in ct:
+        # 若同时含双方则不过滤
+        return False
+    if 'OPPONENT' in ct:
+        return True  # cost是己方操作，违反对手操作约束
+
+    # scope级过滤：若约束的scope与cost_atom.scope互斥则违反
+    constraint_scope = trigger_constraint.scope if hasattr(trigger_constraint, 'scope') else None
+    if constraint_scope and cost_atom.scope:
+        cs_type = constraint_scope.scope_type if hasattr(constraint_scope, 'scope_type') else ''
+        cs_val = constraint_scope.value if hasattr(constraint_scope, 'value') else ''
+        ca_type = cost_atom.scope.scope_type if hasattr(cost_atom.scope, 'scope_type') else ''
+        ca_val = cost_atom.scope.value if hasattr(cost_atom.scope, 'value') else ''
+        if cs_type == 'CONTROL' and cs_val == 'OPPONENT' and ca_type == 'CONTROL' and ca_val != 'OPPONENT':
+            return True
+
+    return False
+
+
+def get_scope_locations(scopes_groups):
+    """从scopes_groups中提取位置信息
+
+    检查scopes_groups中是否有scope_type为LOCATION的条件，
+    返回匹配的位置名列表。
+
+    Args:
+        scopes_groups: list[list[ScopeCondition]]
+
+    Returns:
+        set[str]
+    """
+    locations = set()
+    for group in scopes_groups:
+        for sc in group:
+            if hasattr(sc, 'scope_type') and sc.scope_type in (
+                'LOCATION', 'SOURCE_LOCATION', 'TARGET_LOCATION'
+            ):
+                locations.add(sc.value.upper() if hasattr(sc, 'value') and sc.value else '')
+    return locations
+
+
+def get_cost_target_location(cost):
+    """确定cost产生的"可利用目标"的位置
+
+    根据cost类型推断目标卡移动到的区域。
+
+    Args:
+        cost: CostAtom
+
+    Returns:
+        str: 位置名（GY/BANISH/HAND/DECK/FIELD等）
+    """
+    loc_map = {
+        "COST_BANISH_SELF_FROM_GY": "BANISH",
+        "COST_BANISH_SELF_FROM_FIELD": "BANISH",
+        "COST_BANISH_SELF": "BANISH",
+        "COST_BANISH": "BANISH",
+        "COST_BANISH_FROM_HAND": "BANISH",
+        "COST_BANISH_FROM_DECK_NAMED": "BANISH",
+        "COST_SEND_SELF_TO_GY_FROM_HAND": "GY",
+        "COST_SEND_TO_GY": "GY",
+        "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": "GY",
+        "COST_DISCARD": "GY",
+        "COST_RETURN_TO_HAND": "HAND",
+        "COST_RETURN_TO_DECK": "DECK",
+        "COST_TRIBUTE": "GY",
+        "COST_TRIBUTE_SELF": "GY",
+        "COST_DESTROY_OWN": "GY",
+        "COST_DETACH_XYZ_MATERIAL": "GY",
+        "COST_REMOVE_COUNTERS": "FIELD",
+    }
+    return loc_map.get(cost.type, "FIELD")
+
+
+def extract_target_card_info_from_cost(cost, card):
+    """从cost原子和C中提取被移动卡的信息
+
+    Args:
+        cost: CostAtom
+        card: 卡C（Card对象）
+
+    Returns:
+        dict: 含card_name, race, attribute, level, archetype等
+    """
+    info = {
+        'card_name': card.name,
+        'race': card.race,
+        'attribute': card.attribute,
+        'level': card.level,
+        'archetype': list(card.archetypes)[0] if card.archetypes else '',
+        'card_type': card.card_type.name if hasattr(card.card_type, 'name') else '',
+    }
+    # 若cost的scope约束指明了特定卡名，则覆盖
+    if cost.scope_constraints:
+        for sc in cost.scope_constraints:
+            if hasattr(sc, 'scope_type') and sc.scope_type == 'EXACT_NAME':
+                info['card_name'] = sc.value if hasattr(sc, 'value') else info['card_name']
+            if hasattr(sc, 'scope_type') and sc.scope_type == 'ARCHETYPE':
+                info['archetype'] = sc.value if hasattr(sc, 'value') else info['archetype']
+    return info
+
+
+def effect_uses_location_as_source(effect, location):
+    """判断效果是否以指定位置为操作源（spec P54-FIX-2 语义）
+
+    例：伽拉忒亚效果②"以自己除外状态的1只机械族怪兽为对象"
+    → 检测到location='BANISH'且atom.source_locations含BANISH
+    或atom.targets_how==OBJECT且atom.scopes_groups含BANISH位置。
+
+    Args:
+        effect: Effect对象
+        location: str（如"GY" / "BANISH" / "HAND" / "DECK"）
+
+    Returns:
+        bool
+    """
+    loc_upper = location.upper()
+    for atom in effect.atoms:
+        if hasattr(atom, 'source_locations') and atom.source_locations:
+            if loc_upper in {s.upper() for s in atom.source_locations}:
+                return True
+        # 检测取对象路径："以[N区域]的[scope]为对象"
+        if hasattr(atom, 'targets_how') and atom.targets_how == TargetType.OBJECT:
+            scope_locs = get_scope_locations(getattr(atom, 'scopes_groups', []))
+            if loc_upper in scope_locs:
+                return True
+        # 检测target_location字段
+        if hasattr(atom, 'target_location') and atom.target_location:
+            if loc_upper in atom.target_location.upper():
+                return True
+    return False
+
+
+def scope_matches_target_card(scope, target_card_info):
+    """检查scope是否匹配目标卡信息（spec P54-FIX-2）
+
+    Args:
+        scope: ScopeCondition或list[ScopeCondition]
+        target_card_info: dict（含card_name, race, attribute, level, archetype）
+
+    Returns:
+        bool
+    """
+    scopes = scope if isinstance(scope, list) else [scope]
+    for sc in scopes:
+        st = sc.scope_type if hasattr(sc, 'scope_type') else ''
+        sv = sc.value if hasattr(sc, 'value') else ''
+        if st == 'EXACT_NAME' and sv and sv == target_card_info.get('card_name', ''):
+            return True
+        if st == 'ARCHETYPE' and sv and sv == target_card_info.get('archetype', ''):
+            return True
+        if st == 'RACE' and sv and sv.upper() == target_card_info.get('race', '').upper():
+            return True
+        if st == 'ATTRIBUTE' and sv and sv.upper() == target_card_info.get('attribute', '').upper():
+            return True
+        if st == 'CARD_TYPE' and sv and sv.upper() == target_card_info.get('card_type', '').upper():
+            return True
+    return False
+
+
+def estimate_expected_targets(effect, location, deck):
+    """估算D中满足effect的scope且在指定位置存在的卡的期望数量（spec P54-FIX-2）
+
+    Args:
+        effect: Effect对象
+        location: str（如"GY" / "BANISH"）
+        deck: list[Card]
+
+    Returns:
+        float: 期望数量
+    """
+    # 收集D中卡的info
+    target_info_list = []
+    for c in deck:
+        info = {
+            'card_name': c.name,
+            'race': c.race,
+            'attribute': c.attribute,
+            'level': c.level,
+            'archetype': list(c.archetypes)[0] if c.archetypes else '',
+            'card_type': c.card_type.name if hasattr(c.card_type, 'name') else '',
+        }
+        # 检查effect的scope（取第一个有效scope组）
+        for atom in effect.atoms:
+            scopes = getattr(atom, 'scopes_groups', [])
+            for group in scopes:
+                if all(scope_matches_target_card([sc], info) for sc in group):
+                    target_info_list.append(info)
+                    break
+            else:
+                continue
+            break
+    # 期望：D中满足scope的卡 × (1/3)（默认约1/3可能在该位置）
+    return max(1, len(target_info_list) / 3.0)
+
+
+def calculate_reachability_for_target(card, target_location, effect):
+    """计算C的cost使目标卡到达指定位置后，effect能利用该目标的可达性
+
+    Args:
+        card: 卡C
+        target_location: str
+        effect: D中卡的效果
+
+    Returns:
+        float: 可达性因子 ∈ [0, 1]
+    """
+    # 默认可达性=0.75（大多数情况下，cost将卡移至某位置后，
+    # 该位置对D中其他效果是可操作的）
+    reachability = 0.75
+    # 若位置为BANISH，可达性略低于GY
+    if target_location.upper() == "BANISH":
+        reachability = 0.65
+    # 若effect有source_locations限定，验证
+    for atom in effect.atoms:
+        src_locs = getattr(atom, 'source_locations', None)
+        if src_locs and target_location.upper() not in {s.upper() for s in src_locs}:
+            return 0.0  # effect不能操作该位置
+    return reachability
+
+
+# ===== P54-FIX-2: calculate_active_utilization_synergy =====
+
+def calculate_active_utilization_synergy(card, deck):
+    """计算C的cost动作使目标卡移动到特定位置后，
+    D中其他卡可利用该位置目标的额外价值。
+
+    典型场景：
+    - 自奏下级怪兽COST_BANISH_SELF_FROM_GY → 将自己从墓地移至除外区
+      → 为伽拉忒亚的"以除外区机械族为对象回卡组"效果增加了一个可利用目标
+    - COST_SEND_TO_GY（从场上）→ 为D中墓地苏生效果增加了一个苏生目标
+    - COST_DISCARD → 为D中墓地回收效果增加了一个目标
+
+    Args:
+        card: 目标卡C
+        deck: 己方卡组D
+
+    Returns:
+        active_util_score ∈ [0.0, 2.0]
+    """
+    active_util_score = 0.0
+    if not deck:
+        return 0.0
+
+    for eff in card.effects:
+        for cost in eff.costs:
+            # 1. 确定cost产生的"可利用目标"的位置
+            target_location = get_cost_target_location(cost)
+            target_card_info = extract_target_card_info_from_cost(cost, card)
+
+            # 2. 搜索D中所有可利用该位置目标的IGNITION/CONDITIONAL_IGNITION_FROM_*效果
+            for other in deck:
+                if other.name == card.name:
+                    continue
+                for o_eff in other.effects:
+                    # 检测X是否有以该位置为source_location的效果
+                    if not effect_uses_location_as_source(o_eff, target_location):
+                        continue
+
+                    # 检查effect scope是否匹配C被移动的卡
+                    effect_scope_ok = False
+                    for atom in o_eff.atoms:
+                        scopes = getattr(atom, 'scopes_groups', [])
+                        for group in scopes:
+                            if scope_matches_target_card(group, target_card_info):
+                                effect_scope_ok = True
+                                break
+                        if effect_scope_ok:
+                            break
+                    if not effect_scope_ok:
+                        continue
+
+                    # C的cost为X的效果贡献了1个额外目标
+                    N_expected = estimate_expected_targets(o_eff, target_location, deck)
+                    if N_expected > 0:
+                        # 用get_effect_value估算效果价值（复用现有函数）
+                        atom_val = get_effect_value(other, o_eff)
+                        # C的贡献 = X效果价值的1/N（每增加一个目标，边际价值递减）
+                        contribution = atom_val / N_expected
+                        contribution *= calculate_reachability_for_target(
+                            card, target_location, o_eff
+                        )
+                        active_util_score += contribution * 0.25  # 主动利用折扣
+                        break  # 每个other只计一次
+
+    return min(2.0, active_util_score)
+
+
 # ===== P52-ARCH-2: calculate_cost_ti_score =====
 # spec §2.4.2 cost→TI桥接层：计算C的cost动作触发的TI价值
 
@@ -1090,6 +1454,14 @@ def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
     cost动作产生事件→匹配D中其他卡的触发条件→累计TI价值。
     与 _calc_cost_synergy_bonus 互补（后者计算协同折扣，此函数计算绝对TI分值）。
 
+    实现对照 spec chunk (lines 10301-10336)：
+    - trigger_matches_cost_event + event_params → 匹配cost事件类型与X的触发条件
+    - violates_cost_event_constraint → 检查X的触发约束是否被cost违反
+    - get_effect_value → 估算触发效果的ICP价值
+    - timing_modifier: 场合(IF)=1.0, 时(WHEN)=0.6
+    - trigger_prob: 必发=1.0, 选发=0.9（spec伪码）
+    - cost_weight: 普通×0.30, cost_as_effect×0.70
+
     Args:
         card: 目标卡C
         deck: 己方卡组D
@@ -1097,67 +1469,80 @@ def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
     Returns:
         cost_ti_score ∈ [0.0, 3.0]
     """
-    from probability_tables import TI_TIMING_MODIFIER, TI_TRIGGER_PROBABILITY
+    from probability_tables import TI_TIMING_MODIFIER
 
     cost_ti_score = 0.0
     if not deck:
         return 0.0
 
+    # cost类型→cost_event_type映射表（与spec伪码的cost_event_type对应）
+    cost_event_map = {
+        "COST_TRIBUTE": "TRIBUTE",
+        "COST_TRIBUTE_SELF": "TRIBUTE",
+        "COST_TRIBUTE_THRESHOLD": "TRIBUTE",
+        "COST_SEND_TO_GY": "SEND_TO_GY",
+        "COST_SEND_SELF_TO_GY_FROM_HAND": "SEND_TO_GY",
+        "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": "SEND_TO_GY",
+        "COST_DISCARD": "DISCARD",
+        "COST_BANISH": "BANISH",
+        "COST_BANISH_SELF": "BANISH",
+        "COST_BANISH_SELF_FROM_FIELD": "BANISH_FROM_FIELD",
+        "COST_BANISH_SELF_FROM_GY": "BANISH_FROM_GY",
+        "COST_BANISH_FROM_HAND": "BANISH",
+        "COST_BANISH_FROM_DECK_NAMED": "BANISH",
+        "COST_DESTROY_OWN": "DESTROY",
+        "COST_DETACH_XYZ_MATERIAL": "DETACH_XYZ_MATERIAL",
+        "COST_DETACH_XYZ_MATERIAL_MULTI": "DETACH_XYZ_MATERIAL",
+        "COST_RETURN_TO_HAND": "RETURN_TO_HAND",
+        "COST_RETURN_TO_DECK": "RETURN_TO_DECK",
+        "COST_SEND_SELF_TO_GY": "SEND_TO_GY",
+    }
+
     for eff in card.effects:
         for cost in eff.costs:
-            # 从cost类型确定产生的TI事件
-            cost_tc_map_local = {
-                "COST_TRIBUTE": ["ON_TRIBUTED"],
-                "COST_SEND_TO_GY": ["ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OWN"],
-                "COST_DISCARD": ["ON_DISCARD"],
-                "COST_BANISH": ["ON_BANISHED"],
-                "COST_DETACH_XYZ_MATERIAL": ["ON_DETACHED_AS_XYZ_MATERIAL"],
-                "COST_DETACH_XYZ_MATERIAL_MULTI": ["ON_DETACHED_AS_XYZ_MATERIAL"],
-                "COST_DESTROY_OWN": ["ON_DESTROYED", "ON_DESTROYED_BY_OWN"],
-                "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": ["ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OWN"],
-                "COST_BANISH_SELF": ["ON_BANISHED"],
-                "COST_BANISH_SELF_FROM_FIELD": ["ON_BANISHED", "ON_BANISHED_FROM_FIELD"],
-                "COST_BANISH_SELF_FROM_GY": ["ON_BANISHED", "ON_BANISHED_FROM_GY"],
-                "COST_SEND_SELF_TO_GY_FROM_HAND": ["ON_SENT_TO_GY"],
-                "COST_RETURN_TO_DECK": ["ON_RETURNED_TO_DECK"],
-                "COST_RETURN_TO_HAND": ["ON_RETURNED_TO_HAND"],
-                "COST_BANISH_FROM_DECK_NAMED": ["ON_BANISHED"],
-                "COST_BANISH_FROM_HAND": ["ON_BANISHED"],
-                "COST_SEND_SELF_TO_GY": ["ON_SENT_TO_GY"],
-            }
-            expected_tcs = cost_tc_map_local.get(cost.type, [])
-            if not expected_tcs:
+            # 1. 确定cost_event_type
+            cost_event_type = cost_event_map.get(cost.type)
+            if not cost_event_type:
                 continue
 
-            # 遍历D中其他卡
+            # 2. 提取cost事件的scope参数（对应spec伪码event_params）
+            event_params = {
+                'target_scope': cost.scope_constraints,
+                'source_location': cost.source_location,
+                'owner': 'OWN',
+            }
+
+            # 3. 在D中扫描匹配的触发条件
             for other in deck:
                 if other == card:
                     continue
                 for o_eff in other.effects:
-                    tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ''
-                    if tc_name not in expected_tcs:
+                    # 检查X的trigger_condition是否匹配cost_event_type
+                    if not trigger_matches_cost_event(
+                        o_eff.trigger_condition, cost_event_type, event_params
+                    ):
                         continue
 
-                    # 估算触发价值（简化：取效果所有原子的base_value之和）
-                    triggered_value = sum(
-                        abs(a.base_value) if a.base_value != 0.0 else 0.5
-                        for a in o_eff.atoms if a.type
-                    )
-                    if triggered_value == 0.0:
-                        triggered_value = 0.5
+                    # 检查X的触发约束是否被cost违反
+                    if violates_cost_event_constraint(
+                        getattr(o_eff, 'trigger_constraint', None), cost
+                    ):
+                        continue
 
-                    # timing_modifier: 场合→1.0, 时→0.6
+                    # 估算触发价值（复用get_effect_value）
+                    triggered_value = get_effect_value(other, o_eff)
+
+                    # timing_modifier: 场合(IF)→1.0, 时(WHEN)→0.6
                     tw = o_eff.timing_word.name if hasattr(o_eff.timing_word, 'name') else ''
                     timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)
 
-                    # trigger_prob: 必发→1.0, 选发→0.8（spec §2.4.2 触发概率表：选发但有明确条件=0.8）
-                    trigger_prob = TI_TRIGGER_PROBABILITY["MANDATORY"] if o_eff.is_mandatory else TI_TRIGGER_PROBABILITY["OPTIONAL_CONDITIONAL"]
+                    # trigger_prob: 必发→1.0, 选发→0.9（spec伪码对齐）
+                    trigger_prob = 1.0 if o_eff.is_mandatory else 0.9
 
-                    # cost_as_effect_flag提升权重
+                    # cost_as_effect_flag加权
                     cost_weight = 0.70 if cost.cost_as_effect_flag else 0.30
 
-                    contribution = triggered_value * trigger_prob * timing_mod * cost_weight
-                    cost_ti_score += contribution
+                    cost_ti_score += triggered_value * trigger_prob * timing_mod * cost_weight
 
                     # 每对cost-other只计一次
                     break

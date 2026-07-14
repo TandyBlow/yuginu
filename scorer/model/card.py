@@ -881,6 +881,8 @@ class CostAtom:
     cost_as_effect_flag: bool = False     # P52-ARCH-4: 成本即价值标记
     # P52-ARCH-2: cost事件TI桥接
     triggers_ti_events: list[CostEvent] = field(default_factory=list)
+    # P52-FIX-3/10: cost事件来源位置（如FIELD/GY/HAND/DECK），从cost scope推断
+    source_location: str = "FIELD"
     # P56-FIX-1: availability二维分层
     deckbuilding_availability: float = 0.67  # ∈{0.0, 0.33, 0.67, 1.0}
     gameplay_availability: float = 1.0       # 游戏中动态可得性
