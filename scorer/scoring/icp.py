@@ -482,14 +482,27 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
     # §2.4.1.3: AUTO_APPLY_ON_SUMMON 召唤时自动适用 → timing_word_multiplier=1.0
     if effect.trigger_condition == TriggerCondition.AUTO_APPLY_ON_SUMMON:
         tword_mult = 1.0
-    # §2.6: is_mandatory——必发效果触发概率=1.0，不受timing_word惩罚
-    # 选发效果触发概率=0.9（默认玩家会在有利时发动），受timing_word惩罚
+    # P30-ISSUE-4: IGNITION 起动效果 timing_word_multiplier 强制 ×1.0
+    # IGNITION 类效果无触发时机词(文本不含时场合), 无miss timing风险
+    if effect.trigger_condition in (
+        TriggerCondition.IGNITION,
+        TriggerCondition.IGNITION_FROM_HAND,
+        TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE,
+    ):
+        tword_mult = 1.0
+    # §2.6: is_mandatory必发效果触发概率=1.0, 不受timing_word惩罚
+    # 选发效果触发概率=0.9默认玩家会在有利时发动, 受timing_word惩罚
     mandatory_mult = 1.0 if effect.is_mandatory else 0.9
     if effect.is_mandatory:
         tword_mult = 1.0  # 不受 timing_word 惩罚
 
     # P53-ARCH-9: SPECIALLY_SUMMONED_BY_OWN_RULE出场方式条件折扣×0.7
-    # 通过自身SUMMON_RULE特殊召唤的怪兽，其PASSIVE/AUTO_APPLY效果受出场方式条件约束
+    # 通过自身SUMMON_RULE特殊召唤的怪兽, 其PASSIVE/AUTO_APPLY效果受出场方式条件约束
     from model.card import SummonOrigin
     if effect.summon_origin_requirement == SummonOrigin.SPECIAL_SUMMONED_BY_OWN_RULE:
         timing_mult *= 0.70  # 出场方式条件折扣
@@ -498,8 +511,6 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
     if effect.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
         timing_mult = 1.0  # 代破始终适用
         speed_mult = 1.0
-
-    # P52-FIX-4: IGNITION效果"出场即用"VUL豁免
     # IGNITION型效果：怪兽被召唤后可立即发动，对手战破无法阻止
     igniton_vul_exemption = (
         effect.trigger_condition in (
@@ -953,14 +964,16 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     # PASSIVE 效果持续生效，不存在每回合主动发起的频率概念
     # 例外(1): triggered_passive == True → 按触发源的频率规则处理（不应用此拦截）
     # 例外(2): LOCK 原子 → 通过 lock_score 独立路径计分，不适用此拦截
-    # 例外(3): FLOATING 原子 → 通过 floating_score 独立路径计分，不适用此拦截
+    # 例外(3): FLOATING 原子 (§3.2.1 I) → 通过 floating_score 独立路径计分，不适用此拦截
     # 例外(4): DESTROY_SUBSTITUTE 原子 → 通过 destroy_substitute_score 独立路径, 使用RESOURCE_BOUNDED频率模型
     #   （已在P47-FIX-6的NO_RESTRICTION块中处理, 不适用此拦截）
     has_lock_atom = any(a.type.startswith('LOCK_') for a in effect.atoms)
+    has_floating_atom = any(a.type.startswith('FLOATING_') for a in effect.atoms)
     has_destroy_substitute_atom = any(a.type == 'DESTROY_SUBSTITUTE' for a in effect.atoms)
     if (
         not effect.triggered_passive
         and not has_lock_atom
+        and not has_floating_atom
         and not has_destroy_substitute_atom
         and effect.trigger_condition in (
             TriggerCondition.RITUAL_CONDITION,
