@@ -389,7 +389,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
             total += penalty * duration_mod
 
     # P54-FIX-5: 共享OPT效果max聚合调整（§2.5 spec对齐：SHARED_OPT_MAX模式）
-    total += _shared_opt_adjustment(card)
+    total += _shared_opt_adjustment(card, deck)
 
     # P51-ARCH-3: 跨效果约束传播——Effect[i]限制产出→封锁Effect[j]触发
     total -= _cross_effect_constraint_penalty(card)
@@ -1812,7 +1812,7 @@ def extract_affected_effect_numbers(card: Card) -> list[int]:
 extract_affected_numbers_from_freq_text = extract_affected_effect_numbers
 
 
-def _shared_opt_adjustment(card: Card) -> float:
+def _shared_opt_adjustment(card: Card, deck: list[Card] | None = None) -> float:
     """共享OPT（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）
     效果组使用max聚合+flexibility_bonus而非求和。
     同时填充card.effect_group_icp[group_id] = aggregated_value。
