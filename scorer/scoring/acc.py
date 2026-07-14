@@ -7,7 +7,7 @@ ACC = 0.35 × ISD + 0.35 × Searchability + 0.30 × Conditions
 
 import re
 
-from model.card import Card, CardType, MonsterType, SpellType, TriggerCondition
+from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition
 from utils import clamp
 from scoring.isd_extensions import (
     ritual_isd_adjustment, ritual_source_restriction_multiplier, token_closed_loop_bonus,
@@ -27,8 +27,10 @@ from scoring.isd_extensions import (
     calculate_material_reachability,
     calculate_material_reachability_normalized,
     calculate_material_availability,
+    # §4.2 EDA: 额外卡组怪兽检索/召唤可达性
+    calculate_extra_deck_accessibility,
 )
-from probability_tables import PENDULUM_PLACEMENT_ISD
+from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 
 
 def calculate_acc(card: Card, deck: list[Card]) -> float:
@@ -136,30 +138,34 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: list[Card]) -
     return spec
 
 
-def _detect_implicit_activation_condition(card: Card) -> float:
+def _detect_implicit_zone_condition(card: Card) -> tuple[str | None, bool]:
     """
-    §4.1.3.1: 检测隐式发动条件（P20修复·新增·§4.1.3.1）
+    §4.1.3.1: 检测隐式发动条件（P20修复·§4.1.3.1·spec lines 9002-9007）
     检查魔法/陷阱卡的效果文本，推断是否隐含区域条件：
     - 若效果的前段操作指定了特定区域（如"灵摆区域"、"主要怪兽区域"等）
     - 且操作是破坏/去除/弹回
     - 且无显式"才能发动"条件
     → 推断隐式条件："该区域至少需要1张卡"
 
-    返回值: ISD扣分值（0.0表示无隐式条件，>0表示需要扣分）
+    返回值: (zone_name, has_all)
+        zone_name: ZONE_OCCUPANCY_PROBS中的区域键名，None表示无隐式条件
+        has_all: 是否含"全部"关键词（加强隐式条件）
     """
     et = card.effect_text or ''
     # 如果已有显式条件（ON_ACTIVATION_CONDITIONAL），无需重复检测
     for eff in card.effects:
         if eff.trigger_condition == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
-            return 0.0
+            return (None, False)
     # 检测模式：区域 + 破坏/去除/弹回
-    zone_patterns = [
-        r'灵摆区域',
-        r'魔法与陷阱区域',
-        r'魔法陷阱区域',
-        r'主要怪兽区域',
-        r'怪兽区域',
-        r'场上(?!的这张卡)',
+    # ordered: 更具体的模式优先（如"双方场上"在"场上"之前）
+    zone_patterns: list[tuple[str, str]] = [
+        (r'灵摆区域', 'PENDULUM_ZONE'),
+        (r'魔法与陷阱区域', 'SPELL_TRAP_ZONE'),
+        (r'魔法陷阱区域', 'SPELL_TRAP_ZONE'),
+        (r'主要怪兽区域', 'FIELD_MONSTER'),
+        (r'怪兽区域', 'FIELD_MONSTER'),
+        (r'双方场上', 'BOTH_FIELD_MONSTER'),
+        (r'场上(?!的这张卡)', 'FIELD'),
     ]
     operation_patterns = [
         r'破坏',
@@ -169,17 +175,17 @@ def _detect_implicit_activation_condition(card: Card) -> float:
         r'回到卡组',
         r'送去墓地',
     ]
-    for zone in zone_patterns:
+    for zone_re, zone_name in zone_patterns:
+        if not re.search(zone_re, et):
+            continue
         for op in operation_patterns:
-            if re.search(zone, et) and re.search(op, et):
+            if re.search(op, et):
                 # 检查是否已有"才能发动"条件覆盖
                 if re.search(r'的场合才能发动|才能发动', et):
-                    return 0.0
-                # "全部"关键词 → 隐式条件更强（如"双方的灵摆区域的卡全部破坏"）
-                if re.search(r'全部', et):
-                    return 1.5
-                return 1.0
-    return 0.0
+                    return (None, False)
+                has_all = bool(re.search(r'全部', et))
+                return (zone_name, has_all)
+    return (None, False)
 
 
 def _calculate_isd(card: Card, deck: list[Card]) -> float:
@@ -189,7 +195,72 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     if card.card_type != CardType.MONSTER:
         # §4.1.3 魔法·陷阱卡ISD
         if card.card_type == CardType.TRAP:
-            base = 8.0  # 陷阱卡延迟发动
+            base = 7.0  # §4.1.4: 陷阱卡基础ISD=7.0（需要盖放一回合才能发动）
+            # §4.1.4 情境触发式陷阱的ISD微分调整
+            trap_adj = 0.0
+            for eff in card.effects:
+                tc = eff.trigger_condition
+                # 泛用反击/无效类 → +1.5（可在对方大部分操作时发动）
+                # 简化检测：卡有NEGATE原子且为非条件性
+                has_broad_negate = any(
+                    a.type in ('NEGATE_SUMMON', 'NEGATE_EFFECT_AND_DESTROY', 'NEGATE_EFFECT_ONLY', 'NEGATE_ACTIVATION')
+                    for a in eff.atoms
+                )
+                if has_broad_negate:
+                    trap_adj += 1.5
+                # ON_ANY → +1.0
+                if tc == TriggerCondition.ON_ANY:
+                    trap_adj += 1.0
+                # 战斗阶段触发 → -0.5
+                if tc in (TriggerCondition.ON_ATTACK_DECLARED,
+                          TriggerCondition.ON_BATTLE_DAMAGE,
+                          TriggerCondition.ON_BATTLE_DESTROYED_OPPONENT_MONSTER):
+                    trap_adj -= 0.5
+                # 伤害步骤触发 → -1.0
+                if tc in (TriggerCondition.ON_DAMAGE_STEP,
+                          TriggerCondition.ON_DAMAGE_STEP_START,
+                          TriggerCondition.ON_DAMAGE_STEP_CALC,
+                          TriggerCondition.ON_DAMAGE_STEP_AFTER,
+                          TriggerCondition.ON_DAMAGE_STEP_END):
+                    trap_adj -= 1.0
+                # 复合触发 → -1.5
+                if tc == TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER:
+                    trap_adj -= 1.5
+                # 含额外场上条件 → -1.0
+                if tc in (TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
+                          TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
+                          TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
+                          TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
+                          TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE,
+                          TriggerCondition.ON_ACTIVATION_CONDITIONAL):
+                    trap_adj -= 1.0
+                # TriggerConstraint → 每个 -0.3（特殊类型有专用折扣）
+                if eff.trigger_constraint is not None:
+                    ct = eff.trigger_constraint.constraint_type
+                    if ct == 'OPPONENT_TURN':
+                        trap_adj -= 0.5  # 仅对方回合
+                    elif ct == 'OWN_TURN':
+                        trap_adj -= 0.3  # 仅自己回合
+                    else:
+                        trap_adj -= 0.3  # 每个其他TriggerConstraint -0.3
+                # 可以从手卡发动 → ISD = 10.0（覆盖所有调整）
+                if getattr(eff, 'isd_modifier', '') == "can_activate_from_hand":
+                    base = 10.0
+                    trap_adj = 0.0
+            # 原有修正（叠加在上述情境修正之上）
+            # 自肃惩罚
+            has_self_lock = any(lock for eff in card.effects for lock in eff.self_lock)
+            if has_self_lock:
+                trap_adj -= 1.0
+            # 反击陷阱 → +1.0（Spell Speed 3）
+            if card.trap_type == TrapType.COUNTER:
+                trap_adj += 1.0
+            # 永续陷阱 → +0.5（留在场上持续影响）
+            if card.trap_type == TrapType.CONTINUOUS:
+                trap_adj += 0.5
+            # 应用调整
+            if base != 10.0:  # 手坑路径已设为10.0，不应用其他调整
+                base = clamp(base + trap_adj, 3.0, 10.0)
         else:
             # §4.1.3: 魔法卡类型ISD差异化
             st = getattr(card, 'spell_type', None)
@@ -229,9 +300,33 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
             else:
                 base = 10.0  # 通常·永续·装备等魔法卡：直接发动，无特殊要求
         # §4.1.3.1: 隐式发动条件修正
-        implicit_penalty = _detect_implicit_activation_condition(card)
-        base -= implicit_penalty
-        return base
+        # ISD_adjusted = base_ISD × (1 - 0.2 × (1 - P(区域有卡))) (spec line 9007)
+        zone_info = _detect_implicit_zone_condition(card)
+        if zone_info[0] is not None:
+            zone_name, has_all = zone_info
+            P = ZONE_OCCUPANCY_PROBS.get(zone_name, 0.5)
+            isd_mult = 1.0 - 0.2 * (1.0 - P)  # = 0.8 + 0.2×P
+            if has_all:
+                isd_mult *= 0.85  # "全部"额外折扣
+            base *= isd_mult
+        # §4.1.3.2: 对手卡组类型依赖的专项评分（relevance_scope_discount）
+        # spec line 9012-9028: 检测效果是否仅对特定卡组类型有效
+        if zone_info[0] is not None:
+            zone_name, _ = zone_info
+            if zone_name == 'PENDULUM_ZONE':
+                # 灵摆区操作 = 仅在灵摆卡组对局中有价值
+                pendulum_count = sum(
+                    1 for c in deck
+                    if c.card_type == CardType.MONSTER
+                    and getattr(c, 'pendulum_scale', None) is not None
+                )
+                monster_count = sum(1 for c in deck if c.card_type == CardType.MONSTER)
+                pendulum_ratio = pendulum_count / max(monster_count, 1)
+                pendulum_relevance = pendulum_ratio * 0.6 + 0.2
+                relevance_scope_discount = min(1.0, 0.5 + pendulum_relevance)
+                base *= relevance_scope_discount
+                base = max(base, 1.0)
+        return clamp(base, 1, 10)
     
     if card.monster_type in (MonsterType.FUSION, MonsterType.SYNCHRO,
                                MonsterType.XYZ, MonsterType.LINK):
@@ -290,6 +385,13 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
                 base = max(base, 9.5)
         if card.monster_type == MonsterType.LINK and mat is None:
             base += 0.5
+        # §4.2 EDA: 额外卡组怪兽检索/召唤可达性加成
+        # spec line 9059-9072: EDA贡献值标准化后叠加到ISD
+        eda = calculate_extra_deck_accessibility(card, deck)
+        if eda > 0:
+            # EDA原始值上限约12~15，标准化到[0, 2.0]区间
+            eda_normalized = min(eda / 6.0, 2.0)
+            base += eda_normalized
         return base
     
     # 主卡组怪兽
@@ -625,39 +727,73 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
 
 
 def _calculate_searchability(card: Card, deck: list[Card]) -> float:
-    """检索可达性 — D中有多少卡能检索C"""
-    searchers = 0
+    """检索可达性 — D中有多少卡能检索C
+    
+    P45-GAP-5: SEARCH_ACC卡片类型scope精确匹配（spec line 9047-9058）
+    当某卡的检索scope限定为特定卡片类型时，SEARCH_ACC在匹配时
+    需检查目标卡片C的card_type是否在scope允许的范围内。
+    若scope含CARD_TYPE:"怪兽"或MONSTER_CARD_TYPE约束→仅怪兽卡可被匹配；
+    若scope含"卡"（无"怪兽"限定）→魔法·陷阱·怪兽卡均可被匹配。
+    """
+    card_type_name = card.card_type.name  # "MONSTER" / "SPELL" / "TRAP"
+    
+    def _scope_allows_card_type(scopes_groups: list | None) -> bool:
+        """检查scope是否允许C的卡片类型"""
+        if not scopes_groups:
+            return True  # 无CARD_TYPE scope限制→默认允许所有类型
+        for sg in scopes_groups:
+            for s in sg:
+                st = getattr(s, 'scope_type', '')
+                sv = getattr(s, 'value', '')
+                if st == 'CARD_TYPE':
+                    if sv == 'MONSTER':
+                        # scope限制为怪兽→仅怪兽卡可匹配
+                        return card_type_name == 'MONSTER'
+                    # scope指定了具体类型（SPELL/TRAP等）
+                    if sv == card_type_name:
+                        return True
+                    # 不匹配此scope元素
+                    return False
+                # 非CARD_TYPE scope（如ARCHETYPE）→不影响类型判断
+        # 没有CARD_TYPE约束→允许所有类型
+        return True
+    
+    # 使用集合去重，避免同一张卡被重复计数
+    searcher_names: set[str] = set()
+    archetype_searcher_names: set[str] = set()
+    card_type_match_names: set[str] = set()
+    
     for other in deck:
         if other.name == card.name:
             continue
         for eff in other.effects:
             for atom in eff.atoms:
                 if atom.type and atom.type.startswith("SEARCH"):
-                    # 粗略判定：有检索能力的卡
-                    searchers += 1
+                    if not _scope_allows_card_type(atom.scopes_groups):
+                        continue  # scope明确排除C的card_type→不计入
+                    searcher_names.add(other.name)
                     break
     
-    # P45-GAP-SEARCHCARD: SEARCH_ACC card_type filter
-    # 检查检索scope是否精确匹配C的卡片类型
-    archetype_searchers = 0
-    card_type_searchers = 0
+    # 字段检索加分：同一字段的卡如果检索scope允许C的card_type
     for other in deck:
         if other.name == card.name:
             continue
         if card.archetypes & other.archetypes:
             for eff in other.effects:
                 for atom in eff.atoms:
-                    if "SEARCH" in (atom.type or ""):
-                        archetype_searchers += 1
-                        # 检查scope内card_type是否匹配
+                    if atom.type and atom.type.startswith("SEARCH"):
+                        if not _scope_allows_card_type(atom.scopes_groups):
+                            continue
+                        archetype_searcher_names.add(other.name)
+                        # 如果scope内有CARD_TYPE精确匹配→额外加分
                         for sg in (atom.scopes_groups or []):
                             for s in sg:
                                 if hasattr(s, 'scope_type') and s.scope_type == 'CARD_TYPE':
-                                    if (s.value == 'MONSTER' and card.card_type.name == 'MONSTER') or                                        (s.value == card.card_type.name):
-                                        card_type_searchers += 1
+                                    if (s.value == 'MONSTER' and card_type_name == 'MONSTER') or                                           (s.value == card_type_name):
+                                        card_type_match_names.add(other.name)
                         break
     
-    base = 5.0 + searchers * 0.8 + archetype_searchers * 0.4 + card_type_searchers * 0.3
+    base = 5.0 + len(searcher_names) * 0.8 + len(archetype_searcher_names) * 0.4 + len(card_type_match_names) * 0.3
     return clamp(base, 0, 10)
 
 
@@ -783,6 +919,17 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
     condition_discount = detect_cost_precondition(card, deck)
     if condition_discount < 1.0:
         base *= condition_discount
+    
+    # §4.1.3.1: COND隐式条件扣分 (spec line 9010)
+    # 隐式条件扣分 = -1.5 + P(区域有卡) × 1.5
+    zone_info = _detect_implicit_zone_condition(card)
+    if zone_info[0] is not None:
+        zone_name, has_all = zone_info
+        P = ZONE_OCCUPANCY_PROBS.get(zone_name, 0.5)
+        cond_penalty = 1.5 - P * 1.5  # ranges from 1.5 (P=0) to 0 (P=1)
+        if has_all:
+            cond_penalty *= 1.2  # "全部"加强折扣
+        base -= cond_penalty
     
     # 自肃扣分
     for eff in card.effects:

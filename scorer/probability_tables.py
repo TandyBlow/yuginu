@@ -687,3 +687,13 @@ def estimate_P_material(material_condition: str, deck: list | None = None) -> fl
 
     density = len(filtered) / max(len(deck), 1)
     return max(0.05, min(0.95, density))
+
+
+# ===== §4.1.3.1: 区域占用概率（隐式条件扣分用·spec line 9004-9006） =====
+ZONE_OCCUPANCY_PROBS: dict[str, float] = {
+    "PENDULUM_ZONE": 0.35,       # 仅灵摆卡组使用灵摆区，且不是每局都有卡在灵摆区
+    "FIELD_MONSTER": 0.90,       # 几乎每局都有怪兽在场
+    "BOTH_FIELD_MONSTER": 0.80,  # 双方场上都有怪兽
+    "FIELD": 0.90,               # 己方场上有卡（通用）
+    "SPELL_TRAP_ZONE": 0.85,     # 魔法陷阱区通常有卡
+}

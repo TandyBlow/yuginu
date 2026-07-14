@@ -1723,3 +1723,116 @@ def calculate_pendulum_summon_availability(card: Card, deck: list[Card]) -> floa
 
     ratio = qualifying_pendulum / max(total_pendulum, 1)
     return 0.7 + 0.3 * ratio
+
+
+# ===== §4.2: EDA — 额外卡组怪兽的独立检索/召唤可达性 =====
+
+def calculate_extra_deck_accessibility(card: Card, deck: list[Card]) -> float:
+    """
+    §4.2 EDA: 额外卡组怪兽的独立检索/召唤可达性（Extra Deck Accessibility）
+
+    对于 card_type == MONSTER 且 monster_type ∈ {FUSION, SYNCHRO, XYZ, LINK} 的额外卡组怪兽，
+    独立计算其从额外卡组的可达性路径。
+
+    返回值是原始EDA得分（非标准化），由调用方映射到适当范围。
+
+    公式:
+    - 直接从额外卡组特殊召唤（无视正规手续）：+3.5
+    - 从额外卡组加入手卡：+2.5
+    - 字段检索（SEARCH_ARCHETYPE）：+1.5
+    - 素材凑齐便利度（同等级/同种族/同属性）：+0.3 per matching card
+    """
+    # 仅对额外卡组怪兽类型生效
+    if card.card_type != CardType.MONSTER or card.monster_type not in (
+        MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
+    ):
+        return 0.0
+
+    eda = 0.0
+    is_xyz = card.monster_type == MonsterType.XYZ
+    is_synchro = card.monster_type == MonsterType.SYNCHRO
+    is_fusion = card.monster_type == MonsterType.FUSION
+    is_link = card.monster_type == MonsterType.LINK
+
+    for other in deck:
+        if other.name == card.name:
+            continue
+        for eff in other.effects:
+            for atom in eff.atoms:
+                # --- 1. 直接从额外卡组特殊召唤（无视正规手续） ---
+                # SS_SELF_FROM_EXTRA_DECK 或 SS_FROM_EXTRA_DECK
+                if atom.type in ('SS_SELF_FROM_EXTRA_DECK', 'SS_FROM_EXTRA_DECK'):
+                    if 'EXTRA_DECK' in atom.source_locations:
+                        # 检查范围是否匹配C
+                        if _eda_scope_matches(atom, card):
+                            eda += 3.5
+
+                # --- 2. 从额外卡组加入手卡 ---
+                if atom.type and atom.type.startswith('SEARCH'):
+                    if 'EXTRA_DECK' in atom.source_locations:
+                        if _eda_scope_matches(atom, card):
+                            eda += 2.5
+
+                # --- 3. 字段检索（SEARCH_ARCHETYPE） ---
+                if atom.type == 'SEARCH_ARCHETYPE':
+                    if _eda_scope_matches(atom, card):
+                        eda += 1.5
+
+    # --- 4. 素材凑齐便利度 ---
+    if is_xyz and card.rank is not None:
+        # 同等级怪兽：每张可被通常召唤/特召上场的同等级怪兽 +0.3
+        for other in deck:
+            if other.name == card.name:
+                continue
+            if getattr(other, 'level', 0) == card.rank and other.card_type == CardType.MONSTER:
+                # 检查是否能被通常召唤/特召（非额外卡组怪兽的默认条件）
+                if other.monster_type not in (MonsterType.FUSION, MonsterType.SYNCHRO,
+                                              MonsterType.XYZ, MonsterType.LINK):
+                    eda += 0.3
+
+    if is_synchro:
+        # 调整怪兽（Tuner）：每张可在场/墓地被利用的调整 +0.3
+        # 非调整素材：每张同等级/同种族可做素材的怪兽 +0.3
+        mat = card.material_requirement
+        if mat is not None:
+            for other in deck:
+                if other.name == card.name:
+                    continue
+                if other.card_type != CardType.MONSTER:
+                    continue
+                # Tuner素材
+                if getattr(other, 'is_tuner', False) and other.monster_type not in (
+                    MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
+                ):
+                    eda += 0.3
+                # 非调整素材：同种族
+                if mat.race_restriction and other.race == mat.race_restriction:
+                    if not getattr(other, 'is_tuner', False):
+                        eda += 0.3
+                # 等级匹配
+                if mat.level_min is not None and mat.level_max is not None:
+                    if other.level is not None and mat.level_min <= other.level <= mat.level_max:
+                        if not getattr(other, 'is_tuner', False):
+                            eda += 0.15
+
+    return eda
+
+
+def _eda_scope_matches(atom: AtomEffect, card: Card) -> bool:
+    """检查atom的范围是否匹配card（EDA内部辅助函数）"""
+    if not atom.scopes_groups:
+        return True  # 无范围限制 → 匹配
+    for sg in atom.scopes_groups:
+        for s in sg:
+            st = getattr(s, 'scope_type', '')
+            sv = getattr(s, 'value', '')
+            if st == 'ARCHETYPE' and sv in card.archetypes:
+                return True
+            if st == 'CARD_TYPE':
+                if sv == 'MONSTER' and card.card_type.name == 'MONSTER':
+                    return True
+                if sv == card.card_type.name:
+                    return True
+            if st == 'EXACT_NAME' and sv in (getattr(card, 'name', '') or ''):
+                return True
+    return False
