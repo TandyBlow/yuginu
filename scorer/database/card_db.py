@@ -12,6 +12,9 @@ from model.card import (
     TriggerConstraint, CompoundTrigger, AlternativeTrigger,
     ConditionalSelfDestruct,
 )
+from .card_search import (
+    CardSearchCriteria, search_cards, _python_filter,
+)
 
 
 # —————— 位掩码常量 ——————
@@ -430,3 +433,190 @@ class CardDatabase:
             if card:
                 cards.append(card)
         return cards
+
+    # ————————————————————————————————————————
+    #  多维度卡片搜索
+    # ————————————————————————————————————————
+
+    def search(self, criteria: CardSearchCriteria) -> list[Card]:
+        """多维度搜索卡片。
+
+        支持从属性、种族、星级、字段、效果文本、罕贵度、卡包等任意维度组合搜索。
+
+        Args:
+            criteria: CardSearchCriteria 搜索条件对象
+
+        Returns:
+            匹配的 Card 对象列表（最多 criteria.limit 个）
+
+        示例:
+            db.search(CardSearchCriteria(attribute="炎", race="龙族", level=4))
+            db.search(CardSearchCriteria(effect_keywords=["破坏", "抽卡"], card_type="monster"))
+            db.search(CardSearchCriteria(rarity="UR", archetype="青眼"))
+        """
+        # 0. 预处理：将 archetype 转换为 setcode（用于 SQL 精确过滤）
+        if criteria.archetype and not criteria.setcode:
+            criteria.setcode = self._find_setcode(criteria.archetype)
+
+        # 1. SQL 层高效筛选 card_id 列表
+        card_ids = search_cards(self.conn, criteria)
+
+        # 2. Python 层精细过滤（正则、字段名等 SQL 不便处理的条件）
+        cards: list[Card] = []
+        for cid in card_ids:
+            card = self.get_card(cid)
+            if card is None:
+                continue
+            if _python_filter(card, criteria, self.string_table):
+                cards.append(card)
+            # 达到 limit 后停止（limit=0 表示无限制）
+            if criteria.limit > 0 and len(cards) >= criteria.limit:
+                break
+
+        return cards
+
+    # 常见英中字段名映射（英文名 → 中文 setname）
+    _ARCHETYPE_ALIASES: dict[str, str] = {
+        'HERO': '英雄',
+        'E-HERO': '元素英雄',
+        'D-HERO': '命运英雄',
+        'EVIl HERO': '邪心英雄',
+        'M-HERO': '假面英雄',
+        'V-HERO': '幻影英雄',
+        'X-HERO': '特异英雄',
+        'BLUE-EYES': '青眼',
+        'RED-EYES': '真红眼',
+        'DARK MAGICIAN': '黑魔术',
+        'CYBERSE': '电子界',
+        'CODE TALKER': '码语者',
+        'SKY STRIKER': '闪刀',
+        'SHADDOLL': '影依',
+        'DRAGONMAID': '龙女仆',
+        'SALAMANGREAT': '转生炎兽',
+        'ORCUST': '自奏圣乐',
+        'THUNDER DRAGON': '雷龙',
+        'ALTERGEIST': '幻变骚灵',
+        'TRICKSTAR': '淘气仙星',
+        'PRANK-KIDS': '调皮宝贝',
+        'TRI-BRIGADE': '铁兽战线',
+        'DRYTRON': '龙辉巧',
+        'SWORDSOUL': '相剑',
+        'FLOOWANDEREEZE': '随风旅鸟',
+        'EXOSISTER': '救祓少女',
+        'LABRYNTH': '白银城',
+        'PUNK': '朋.克.',
+        'THERION': '兽带斗神',
+        'SPRIGHT': '卫星闪灵',
+        'TEARLAMENT': '珠泪哀歌族',
+        'KASHTIRA': '俱舍怒威族',
+        'PURELY': '纯爱妖精',
+        'RESCUE-ACE': '救援王牌',
+        'VANQUISH SOUL': '对击斗魂',
+        'SNAKE-EYE': '蛇眼',
+        'YUBEL': '尤贝尔',
+        'CENTUR-ION': '百夫长',
+        'TENPAI': '天杯龙',
+        'MEMENTO': '莫忘',
+        'MELODIOUS': '幻奏',
+        'SPEEDROID': '疾行机人',
+        'PREDAPLANT': '捕食植物',
+        'PHANTOM KNIGHTS': '幻影骑士团',
+        'RAIDRAPTOR': '急袭猛禽',
+        'PERFORMAPAL': '娱乐伙伴',
+        'MAGICIAN': '魔术师',
+        'ODD-EYES': '异色眼',
+        'SUPERHEAVY SAMURAI': '超重武者',
+        'LYRILUSC': '抒情歌鸲',
+        'LUNALIGHT': '月光',
+        'WINDWITCH': '风魔女',
+        'MAYAKASHI': '魔妖',
+        'SHIRANUI': '不知火',
+        'VENDREAD': '复仇死者',
+        'SUBTERROR': '地中族',
+        'KRAWLER': '机界虫',
+        'MEKK-KNIGHT': '机界骑士',
+        'KNIGHTMARE': '梦幻崩界',
+        'WORLD LEGACY': '星遗物',
+        'ZOMBIE': '不死',
+    }
+
+    def _find_setcode(self, archetype_name: str) -> int:
+        """在 strings.conf 中查找字段名对应的 setcode 值。
+
+        使用 StringTable 的映射，支持精确匹配、子串匹配和常见别名。
+        """
+        lookup = archetype_name
+        # 0. 别名映射
+        upper = archetype_name.upper()
+        if upper in self._ARCHETYPE_ALIASES:
+            lookup = self._ARCHETYPE_ALIASES[upper]
+        # 1. 精确匹配
+        for code, name in self.string_table.setnames.items():
+            if name == lookup:
+                return code
+        # 2. 子串匹配（取第一个）
+        for code, name in self.string_table.setnames.items():
+            if lookup in name or name in lookup:
+                return code
+        # 3. 未找到（后续依赖 Python _python_filter 层兜底）
+        return 0
+
+    def search_ids(self, criteria: CardSearchCriteria) -> list[int]:
+        """多维度搜索，只返回 card_id 列表（不构建 Card 对象，更快）。
+
+        适合只需要卡号、不需要完整 Card 数据的场景（如统计、去重）。
+        """
+        return search_cards(self.conn, criteria)
+
+    def get_all_cards(self) -> list[Card]:
+        """获取数据库中全部卡片（慎用，约 14000+ 张）。
+
+        适合需要全量遍历的场景。返回 Card 对象列表。
+        """
+        cur = self.conn.execute("SELECT id FROM datas ORDER BY id")
+        cards = []
+        for row in cur:
+            card = self.get_card(row[0])
+            if card:
+                cards.append(card)
+        return cards
+
+    def search_quick(self,
+                     name: Optional[str] = None,
+                     card_type: Optional[str] = None,
+                     attribute: Optional[str] = None,
+                     race: Optional[str] = None,
+                     level: Optional[int] = None,
+                     atk_min: Optional[int] = None,
+                     atk_max: Optional[int] = None,
+                     archetype: Optional[str] = None,
+                     effect_keyword: Optional[str] = None,
+                     rarity: Optional[str] = None,
+                     pack_name: Optional[str] = None,
+                     limit: int = 100,
+                     ) -> list[Card]:
+        """快捷搜索：无需构建 CardSearchCriteria 对象，直接传参。
+
+        适合交互式/命令行快速查询。参数与 CardSearchCriteria 一致。
+
+        示例:
+            db.search_quick(attribute="光", race="龙族", level=8)
+            db.search_quick(effect_keyword="不能成为效果的对象", rarity="UR")
+        """
+        # 处理 effect_keyword → effect_keywords
+        effect_kws = [effect_keyword] if effect_keyword else None
+
+        return self.search(CardSearchCriteria(
+            name=name,
+            card_type=card_type,
+            attribute=attribute,
+            race=race,
+            level=level,
+            atk_min=atk_min,
+            atk_max=atk_max,
+            archetype=archetype,
+            effect_keywords=effect_kws,
+            rarity=rarity,
+            pack_name=pack_name,
+            limit=limit,
+        ))

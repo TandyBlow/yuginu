@@ -422,11 +422,7 @@ def search_cards(conn: sqlite3.Connection, criteria: CardSearchCriteria) -> list
                 params.append(f"%{kw}%")
             wheres.append("(" + " OR ".join(or_parts) + ")")
 
-    # ── 字段 ──
-    if criteria.archetype:
-        # setcode 是64位整数，每16位一组。需要解析 strings.conf 获取对应编码
-        # 这里先标记，在 Python 层完成
-        pass
+
 
     # ── 罕贵度 ──
     rarity_filter = None
@@ -521,16 +517,15 @@ def search_cards(conn: sqlite3.Connection, criteria: CardSearchCriteria) -> list
         params.append(criteria.category)
 
     # ── setcode ──
-    if criteria.setcode is not None:
-        # setcode 是64位，每16位一组
-        sc = criteria.setcode
+    if criteria.setcode is not None and criteria.setcode > 0:
+        # setcode 是64位整数，每16位一组最多4个字段
+        # 需要在全部4个slot中搜索目标值
+        sc = criteria.setcode & 0xFFFF  # 取低16位作为目标字段码
         sc_parts = []
-        for i in range(4):
-            sc_part = (sc >> (16 * i)) & 0xFFFF
-            if sc_part:
-                mask_64 = sc_part << (16 * i)
-                sc_parts.append("(d.setcode & ?) != 0")
-                params.append(mask_64)
+        for slot in range(4):
+            shift = 16 * slot
+            sc_parts.append("((d.setcode >> ?) & 0xFFFF) = ?")
+            params.extend([shift, sc])
         if sc_parts:
             wheres.append("(" + " OR ".join(sc_parts) + ")")
 
@@ -562,6 +557,12 @@ def search_cards(conn: sqlite3.Connection, criteria: CardSearchCriteria) -> list
         limit_sql = f" LIMIT {criteria.limit}"
         if criteria.offset > 0:
             limit_sql += f" OFFSET {criteria.offset}"
+    elif criteria.limit == 0:
+        # limit=0 表示无限制，返回全部匹配结果
+        pass
+    else:
+        # 默认 limit
+        limit_sql = f" LIMIT {criteria.limit if criteria.limit > 0 else 100}"
 
     sql = f"SELECT {', '.join(select_cols)} {from_sql} {where_sql}{order_sql}{limit_sql}"
 
