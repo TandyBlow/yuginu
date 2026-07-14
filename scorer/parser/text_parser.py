@@ -1510,6 +1510,18 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
             a.targets_how = eff.targets_how
 
+    # 战斗对象指代特殊规则：ON_DAMAGE_STEP/ON_BATTLE_DAMAGE/ON_ATTACK_DECLARED中
+    # "那只怪兽"指代已确定的战斗对象，不取对象（OCG规则：战斗破坏效果不取对象）
+    _battle_triggers = frozenset({
+        T.ON_DAMAGE_STEP, T.ON_DAMAGE_STEP_START, T.ON_DAMAGE_STEP_CALC,
+        T.ON_DAMAGE_STEP_AFTER, T.ON_DAMAGE_STEP_END,
+        T.ON_BATTLE_DAMAGE, T.ON_ATTACK_DECLARED,
+    })
+    if eff.trigger_condition in _battle_triggers and re.search(r'那只怪兽', text):
+        for a in eff.atoms:
+            if hasattr(a, 'targets_how'):
+                a.targets_how = TargetType.NON_OBJECT
+
     # P45新增·GAP-18修复: 使用cost_text（如有）或特殊标记无cost时跳过cost提取
     if eff.cost_text == 'GAP18_NO_COST':
         eff.costs = []

@@ -439,11 +439,13 @@ class AtomType(Enum):
     SET_FACEDOWN = auto()
     # ── 无效 / 阻抗 ──
     NEGATE_EFFECT_AND_DESTROY = auto()
+    NEGATE_ACTIVATION = auto()
     NEGATE_ACTIVATION_AND_DESTROY = auto()
     NEGATE_EFFECT_ONLY = auto()
     NEGATE_EFFECT_PERMANENTLY = auto()
     NEGATE_SUMMON = auto()
     NEGATE_ATTACK = auto()
+    NEGATE_ALL_ON_FIELD = auto()
     ANTI_CHAIN = auto()
     # ── 封锁 ──
     LOCK_SEARCH_DECK = auto()

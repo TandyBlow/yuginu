@@ -631,13 +631,25 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
         atoms.append(AtomEffect(type="SPIN", base_value=1.8))
     elif '回到持有者手卡' in text and '对方' in text:
         if '全部' in text:
-            # P51-FIX-1: S/T-only → quantity=2.5, 怪兽-only → 3.0
+            # P51-FIX-1/P56: S/T-only→2.5, Monster-only→3.0, S/T+Monster→5.0, Pendulum→+2 additive
             if re.search(r'魔法.{0,3}陷阱', text) and not re.search(r'怪兽', text):
                 qty = 2.5  # S/T常里侧不可见
-            elif re.search(r'灵摆', text):
-                qty = 3.0 + 2  # 灵摆刻度永远在场→+2
+            elif re.search(r'场上的卡', text) or (re.search(r'魔法.{0,3}陷阱', text) and re.search(r'怪兽', text)):
+                qty = 5.0  # S/T+Monster混合（"场上的卡"含两者）
             else:
-                qty = 3.0
+                qty = 3.0  # Monster-only
+            # Pendulum +2 additive（双刻度永远在场）
+            if re.search(r'灵摆', text):
+                qty += 2
+            # 里侧S/T弹回折扣：scope含SPELL/TRAP且无"表侧表示"限定→S/T部分×0.7
+            _has_st = re.search(r'魔法.{0,3}陷阱', text) or re.search(r'场上的卡', text)
+            _has_face_up_only = re.search(r'表侧表示', text)
+            if _has_st and not _has_face_up_only:
+                # 对方场上的里侧S/T可重新盖放立即使用，战略价值下降30%
+                # 怪兽+S/T混合时，S/T约占2/5（qty≈5时S/T≈2）
+                st_share = 2.0 if qty >= 5.0 else qty * 0.4
+                monster_share = qty - st_share
+                qty = monster_share + st_share * 0.7
             atoms.append(AtomEffect(type="BOUNCE_MASS", base_value=3.2, quantity=qty, scopes_groups=scopes, target_owner=TargetOwner.OPPONENT))
         else:
             atoms.append(AtomEffect(type="BOUNCE", base_value=1.5, scopes_groups=scopes, target_owner=TargetOwner.OPPONENT))
@@ -650,22 +662,58 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
 
 
 def _extract_negate(atoms: list[AtomEffect], text: str, card: Card):
-    """提取无效型原子效果"""
+    """提取无效型原子效果
+    
+    P45-GAP-NEGLOC: negate_source_location 区分（HAND/FIELD/GY/BANISH）
+    P33-G6: NEGATE_EFFECT → NEGATE_EFFECT_PERMANENTLY 持续时间自动推断
+    """
     if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text and '的场合' not in text:
         return
     if ('作为代替' in text or '可以作为代替' in text) and '才能发动' not in text:
         return
 
     scopes = extract_scope(text, card)
+    # NEGATE_ALL_ON_FIELD: 全场无效（如"对方场上的怪兽效果无效化"）
+    if re.search(r'全场.{0,20}(?:效果)?无效|对方.{0,5}场上.{0,20}(?:效果)?无效化', text):
+        atoms.append(AtomEffect(type="NEGATE_ALL_ON_FIELD", base_value=4.0, scopes_groups=scopes))
+        return
+
     if re.search(r'(?:无效|不能发动)', text) and '发动' in text:
         if re.search(r'(?:那次|这个)(?:特殊召唤|召唤)无效.{0,10}破坏', text):
             atoms.append(AtomEffect(type="NEGATE_SUMMON", base_value=3.5, scopes_groups=scopes))
         elif '破坏' in text:
             atoms.append(AtomEffect(type="NEGATE_EFFECT_AND_DESTROY", base_value=3.5, scopes_groups=scopes))
-        elif re.search(r'那个(?:效果|发动).{0,5}无效', text):
+        elif re.search(r'发动无效|那个发动.{0,5}无效', text):
+            atoms.append(AtomEffect(type="NEGATE_ACTIVATION", base_value=3.0, scopes_groups=scopes))
+        elif re.search(r'那个(?:效果).{0,5}无效', text):
             atoms.append(AtomEffect(type="NEGATE_EFFECT_ONLY", base_value=2.5, scopes_groups=scopes))
         else:
+            # 默认按效果无效处理
             atoms.append(AtomEffect(type="NEGATE_EFFECT_ONLY", base_value=2.5, scopes_groups=scopes))
+    
+    # P33-G6: Duration auto-inference — 无持续时间关键词的NEGATE_EFFECT提升为PERMANENTLY
+    _DURATION_KW = [
+        r'直到回合结束时', r'这个回合中', r'直到结束阶段', r'直到回合结束',
+        r'只要.{0,10}(?:存在|在场)', r'在.{0,10}期间', r'暂时',
+        r'这个回合', r'直到下个回合', r'直到战斗阶段结束时',
+    ]
+    has_dur = any(re.search(kw, text) for kw in _DURATION_KW)
+    for atom in atoms:
+        if atom.type == "NEGATE_EFFECT_ONLY" and not has_dur:
+            atom.type = "NEGATE_EFFECT_PERMANENTLY"
+            atom.base_value = 3.0
+    
+    # P45-GAP-NEGLOC: negate_source_location推断
+    for atom in atoms:
+        if atom.type and atom.type.startswith("NEGATE"):
+            if not atom.negate_source:
+                if re.search(r'从手卡.{0,10}丢弃|丢弃.{0,10}从手卡', text):
+                    atom.negate_source = "HAND"
+                elif re.search(r'墓地.{0,10}除外.{0,10}才能发动|从自己墓地', text):
+                    atom.negate_source = "GY"
+                elif re.search(r'除外されている.{0,10}発動', text):
+                    atom.negate_source = "BANISH"
+                # 默认 = FIELD（不需要显式设置）
 
 
 def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):

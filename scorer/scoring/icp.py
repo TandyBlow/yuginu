@@ -569,7 +569,14 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
                     # §3.3: 非取对象加成 — 对方自选时从×1.3降为×1.05
                     _g_non_target = hasattr(gatom, 'targets_how') and gatom.targets_how == TargetType.NON_OBJECT
                     if _g_non_target:
-                        gval *= 1.05 if opponent_self_select else 1.3
+                        # P35: BATTLE_POSITION scope窄化→非取对象优势折扣
+                        _g_nt_bonus = 1.3
+                        if gatom.scopes_groups and not opponent_self_select:
+                            _g_has_bp = any(s.scope_type == "BATTLE_POSITION" for group in gatom.scopes_groups for s in group)
+                            if _g_has_bp:
+                                _g_has_fd = any(s.value in ("FACEDOWN_DEFENSE", "FACEDOWN") for group in gatom.scopes_groups for s in group)
+                                _g_nt_bonus = 1.05 if _g_has_fd else 1.15
+                        gval *= 1.05 if opponent_self_select else _g_nt_bonus
                     # P44-GAP-3B: 边际递减 × 对方自选折扣（复合乘法）
                     if gatom.quantity >= 4:
                         gval *= removal_diminishing_factor(gatom.quantity, gatom.type)
@@ -695,7 +702,14 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
             # §3.3: 非取对象加成 — 对方自选时从×1.3降为×1.05
             _atom_removal_set = frozenset({'DESTROY', 'BANISH', 'BANISH_FACEDOWN', 'SPIN', 'BOUNCE', 'TRIBUTE', 'SEND_TO_GY', 'DESTROY_MASS', 'BOUNCE_MASS', 'SPIN_TO_BOTTOM'})
             if atom.type in _atom_removal_set and hasattr(atom, 'targets_how') and atom.targets_how == TargetType.NON_OBJECT:
-                atom_value *= 1.05 if opponent_self_select else 1.3
+                # P35: BATTLE_POSITION scope窄化→非取对象优势折扣
+                _nt_bonus = 1.3
+                if atom.scopes_groups and not opponent_self_select:
+                    _has_bp = any(s.scope_type == "BATTLE_POSITION" for group in atom.scopes_groups for s in group)
+                    if _has_bp:
+                        _has_fd = any(s.value in ("FACEDOWN_DEFENSE", "FACEDOWN") for group in atom.scopes_groups for s in group)
+                        _nt_bonus = 1.05 if _has_fd else 1.15
+                atom_value *= 1.05 if opponent_self_select else _nt_bonus
             atom_value *= atom.sequential_dependency_discount
             if atom.type in _atom_removal_set:
                 atom_value *= self_select_discount

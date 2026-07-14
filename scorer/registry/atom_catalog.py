@@ -112,11 +112,13 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
 
     # ── 无效 / 阻抗 ──
     "NEGATE_EFFECT_AND_DESTROY":    AtomSpec("NEGATE_EFFECT_AND_DESTROY", 3.5, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
+    "NEGATE_ACTIVATION":           AtomSpec("NEGATE_ACTIVATION", 3.0, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
     "NEGATE_ACTIVATION_AND_DESTROY": AtomSpec("NEGATE_ACTIVATION_AND_DESTROY", 4.0, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
     "NEGATE_EFFECT_ONLY":           AtomSpec("NEGATE_EFFECT_ONLY", 2.5, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
     "NEGATE_EFFECT_PERMANENTLY":    AtomSpec("NEGATE_EFFECT_PERMANENTLY", 3.0, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
     "NEGATE_SUMMON":                AtomSpec("NEGATE_SUMMON", 3.5, "negate", ["ON_SPECIAL_SUMMON_ATTEMPT"]),
     "NEGATE_ATTACK":                AtomSpec("NEGATE_ATTACK", 1.5, "negate", []),
+    "NEGATE_ALL_ON_FIELD":          AtomSpec("NEGATE_ALL_ON_FIELD", 4.0, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
     "ANTI_CHAIN":                   AtomSpec("ANTI_CHAIN", 3.5, "negate", []),
 
     # ── 封锁 ──

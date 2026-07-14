@@ -642,10 +642,22 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
 
 
 def targeting(text: str) -> TargetType:
-    """判定取对象类型"""
+    """判定取对象类型
+    
+    P41-3: "选...回到手卡/回到卡组" → 不取对象（选在效果处理时而非发动前）
+    P45: "才能发动。选..." → 不取对象（"选"是效果处理中的选择）
+    "以...为对象"优先 → 始终为取对象
+    """
     if '选择' in text or '选' in text:
+        # "以...为对象"始终取对象（优先级最高）
         if re.search(r'以.{0,15}为对象', text):
             return TargetType.OBJECT
+        # P41-3: "选...回到手卡/回到卡组" 在OCG裁定中通常不取对象
+        if re.search(r'选.{0,20}(?:回到手卡|回到卡组|回到持有者手卡|回到持有者卡组)', text):
+            return TargetType.NON_OBJECT
+        # P45: "才能发动。选..." → 效果处理中的选择，不取对象
+        if re.search(r'才能发动[。．.]选', text):
+            return TargetType.NON_OBJECT
         if '选' in text and '发动' in text:
             return TargetType.OBJECT
     return TargetType.NOT_APPLICABLE
