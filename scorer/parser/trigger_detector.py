@@ -67,6 +67,24 @@ def _rule_passive_implicit(rule, text, card):
     return None
 
 
+@register_rule("PASSIVE贯通伤害", 2)  # 总线独角仙等
+def _rule_passive_piercing(rule, text, card):
+    """「这张卡向守备表示怪兽攻击的场合，给与...战斗伤害」→PASSIVE（贯通）"""
+    if re.search(r'向守备表示怪兽攻击的场合[,，]给与', text):
+        if not re.search(r'才能发动', text):
+            return TC.PASSIVE
+    return None
+
+
+@register_rule("PASSIVE素材赋予效果", 2)  # 电阻水黾等
+def _rule_passive_material_grant(rule, text, card):
+    """「这张卡的攻击力·守备力上升1000」（素材赋予效果的●子项）→PASSIVE"""
+    if re.search(r'^这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成)\d+', text):
+        if not re.search(r'(?:发动|才能|回合)', text):
+            return TC.PASSIVE
+    return None
+
+
 @register_rule("PASSIVE_CONDITIONAL_SELF_RESTRICTION", 2)  # P51-ARCH-2
 def _rule_passive_restrict(rule, text, card):
     """「自己场上没有其他的XX卡存在的场合，这张卡不能攻击」"""
@@ -125,6 +143,9 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     # 素材行残余，按召唤规则处理
     if re.match(r'^[\u300c\+×x\d\s怪兽只族属性]+$', text):
         return TC.SUMMON_RULE
+    # XYZ叠放召唤变体：「这张卡也能从自己场上的...超量怪兽...重叠来超量召唤」
+    if re.search(r'也能从自己场上.{0,30}(?:超量|XYZ|エクシーズ).{0,20}重叠来超量召唤', text):
+        return TC.SUMMON_RULE
     return None
 
 
@@ -134,6 +155,11 @@ def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[
         return TC.USE_RESTRICTION
     # §2.4.1.5: 把这张卡作为[同调/融合/链接/超量]素材的场合...不能使用
     if re.search(r'作为.{0,15}(?:同调|融合|超量|链接|连接|XYZ)素材.{0,30}不能使用', text):
+        return TC.USE_RESTRICTION
+    # 变体: 作为超量素材...不是[XX]不能使用 / 不是[XX]怪兽的[XX]召唤不能使用
+    if re.search(r'(?:作为.{0,20}素材|不能作为.{0,20}素材).{0,30}不是.{0,20}(?:不能使用|不能.{0,10}召唤)', text):
+        return TC.USE_RESTRICTION
+    if re.search(r'不是.{0,20}(?:昆虫族|龙族|魔法师族|战士族|机械族|不死族|水族|炎族|岩石族|鸟兽族|植物族|雷族|兽族|兽战士族|恐龙族|鱼族|海龙族|爬虫类族|念动力族|幻神兽族|创造神族|幻龙族|电子界族|幻想魔族).{0,10}(?:超量|同调|融合|链接|连接|XYZ).{0,10}不能使用', text):
         return TC.USE_RESTRICTION
     if re.search(r'(?:可以作为|可以当作)\d+只(?:的)?(?:数量解放|解放|祭品)', text):
         return TC.USE_FACILITATION
@@ -317,7 +343,7 @@ def _rule_leave_field_events(rule, text, card):
         (r'作为(?:同调|融合|链接|连接|超量)素材', TC.ON_USED_AS_MATERIAL),
         # 战斗
         (r'攻击宣言', TC.ON_ATTACK_DECLARED),
-        (r'给予战斗伤害', TC.ON_BATTLE_DAMAGE),
+        (r'(?:给予|给与)战斗伤害', TC.ON_BATTLE_DAMAGE),
         # P49-FIX-2: 非自身主语战斗破坏——3种精确句式
         (r'自己的「([^」]+)」怪兽的战斗让怪兽被破坏(?:的)?时/?(?:场合)', TC.ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER),
         (r'自己的「([^」]+)」怪兽战斗破坏(?:对方)?怪兽时/场合', TC.ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER),
@@ -1181,7 +1207,7 @@ def parse_effect_parts(eff: Effect, text: str):
         parts = text.split('才能发动', 1)
         eff.condition_text = parts[0]
         eff.effect_text = parts[1] if len(parts) > 1 else ''
-        if '把' in parts[0] and re.search(r'(?:送去墓地|解放|除外|丢弃|回到手卡)', parts[0]):
+        if '把' in parts[0] and re.search(r'(?:送去墓地|解放|除外|丢弃|回到手卡|取除)', parts[0]):
             eff.cost_text = parts[0]
         if '那之后' in eff.effect_text and '可以' in eff.effect_text:
             # §2.6规则5a/规则10: "那之后，可以"——后段可选效果拆分

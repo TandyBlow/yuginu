@@ -363,7 +363,7 @@ class CardDatabase:
             link_rating=link_rating, link_arrows=link_arrows,
             link_arrow_count=link_arrow_count,
             pendulum_scale=pendulum_scale, atk=atk, def_=def_,
-            effect_text=desc, pendulum_effect=pend_effect,
+            effect_text=desc, pendulum_effect=pend_effect if pendulum_scale is not None else '',
             archetypes=archetypes,
             named_references=named_refs,
             field_references=field_refs,

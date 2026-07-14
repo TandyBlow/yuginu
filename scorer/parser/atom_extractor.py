@@ -245,7 +245,9 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             base = target_val / 500 * 0.4
         else:
             base = abs(target_val - card.atk) / 500 * 0.4
-        atoms.append(AtomEffect(type="ATK_BECOME", base_value=base, quantity=target_val))
+        # quantity应表示受影响怪兽数，非ATK数值；默认1（base_value已编码变化幅度）
+        qty = 3 if '全部' in text else 1
+        atoms.append(AtomEffect(type="ATK_BECOME", base_value=base, quantity=qty))
     elif atk_gain_match:
         base = 0.25 if re.search(r'直到(?:回合|结束阶段)', text) else 0.38
         atoms.append(AtomEffect(type="ATK_GAIN", base_value=base))
@@ -259,7 +261,9 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             base = target_val / 500 * 0.4
         else:
             base = abs(target_val - card.def_value) / 500 * 0.4
-        atoms.append(AtomEffect(type="DEF_BECOME", base_value=base, quantity=target_val))
+        # quantity应表示受影响怪兽数，非DEF数值
+        qty = 3 if '全部' in text else 1
+        atoms.append(AtomEffect(type="DEF_BECOME", base_value=base, quantity=qty))
     elif def_gain_match:
         base = 0.20 if re.search(r'直到(?:回合|结束阶段)', text) else 0.30
         atoms.append(AtomEffect(type="DEF_GAIN", base_value=base))
@@ -627,7 +631,15 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
                 is_resp = bool(re.search(
                     r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
                 atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
-    elif re.search(r'(?:回到卡组|返回卡组)', text):
+    elif re.search(r'(?:重叠作为超量素材|叠放作为超量素材|下面重叠|作为素材(?:在下面重叠|叠放))', text):
+        # 从手卡/墓地叠放作为超量素材（ATTACH_FROM_HAND/GY）
+        if re.search(r'手卡|手牌', text):
+            atoms.append(AtomEffect(type="RECOVER_TO_FIELD", base_value=0.8, source_locations={"HAND"}))
+        elif re.search(r'墓地', text):
+            atoms.append(AtomEffect(type="RECOVER_TO_FIELD", base_value=0.8, source_locations={"GY"}))
+        else:
+            atoms.append(AtomEffect(type="RECOVER_TO_FIELD", base_value=0.8))
+    elif re.search(r'(?:回到(?:持有者)?卡组|返回(?:持有者)?卡组)', text):
         atoms.append(AtomEffect(type="SPIN", base_value=1.8))
     elif '回到持有者手卡' in text and '对方' in text:
         if '全部' in text:

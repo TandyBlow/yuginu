@@ -397,9 +397,12 @@ def extract_locks(text: str) -> list[Lock]:
             locks.append(Lock(lock_type=lt, lock_value=lock_val, duration=dur, timing=timing))
 
     # §4.3.0.3 fallback: 无模式匹配时使用classify_self_lock兜底
-    if not locks:
+    # 仅当文本确实含有自肃关键词时才应用fallback
+    if not locks and re.search(r'(?:不能|不是|只能|不可|禁止)', text):
         lt = classify_self_lock(text)
-        dur, timing = _parse_duration_and_timing(text)
-        locks.append(Lock(lock_type=lt, duration=dur, timing=timing, scope='SELF'))
+        # 跳过UNKNOWN_LOCK假阳性——文本不含任何已知自肃模式时不应添加惩罚
+        if lt != 'LOCK_SS_ONLY_ATTRIBUTE' or re.search(r'(?:不是|不能|不可)(?:.{1,4}族|.{1,4}属性|融合|同调|超量|链接)', text):
+            dur, timing = _parse_duration_and_timing(text)
+            locks.append(Lock(lock_type=lt, duration=dur, timing=timing, scope='SELF'))
 
     return locks
