@@ -153,6 +153,8 @@ TIMING_WINDOW: dict[str, float] = {
     "ON_END_PHASE": 0.75, "ON_STANDBY_PHASE": 0.85,
     "ON_MAIN_PHASE": 0.95, "ON_BATTLE_PHASE": 0.90,
     "ON_DRAW": 0.30, "ON_DISCARD": 0.25, "ON_LP_CHANGE": 0.40,
+    # P60-TI-ALIGN: ON_ADDED_TO_HAND——检索/加入手卡触发
+    "ON_ADDED_TO_HAND": 0.35,
     "PASSIVE": 1.0, "PASSIVE_SUBSTITUTE": 1.0, "PENDULUM_SCALE_PASSIVE": 1.0, "ON_ANY": 1.0,
     # P49-FIX-2: 非自身主语战斗破坏触发
     "ON_BATTLE_DESTROYED_MONSTER_ALL": 0.30,
@@ -212,6 +214,8 @@ PROACTIVE_TRIGGERS = {
     "CONDITIONAL_IGNITION_FROM_HAND_GY": 1.3,
     "CONDITIONAL_IGNITION_FROM_BANISH": 1.3,
     "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE": 1.3,
+    # P60-TI-ALIGN: ON_ADDED_TO_HAND——检索可主动触发
+    "ON_ADDED_TO_HAND": 1.5,
 }
 DEFAULT_PROACTIVE_CORRECTION = 1.5
 
@@ -384,6 +388,38 @@ DEFAULT_HANDTRAP_RATE = 0.30
 DEFAULT_BOARD_BREAKER_RATE = 0.25
 MONSTER_AVERAGE_FIELD_TURNS = 2
 AVERAGE_DUEL_TURNS = 6
+
+
+# ===== P60-TI-ALIGN: TI触发概率表（Trigger Probability Table） =====
+# spec §2.4.2 "触发概率" 6行表格
+# 用于TI匹配中计算C产出→D触发条件的匹配概率
+TI_TRIGGER_PROBABILITY = {
+    "ACTIVE_CERTAIN": 1.0,      # C的效果是主动发动且激活后必然产生该产出
+    "MANDATORY": 1.0,           # C的效果是必发效果（mandatory）
+    "OPTIONAL_CONDITIONAL": 0.8,  # C的效果是选发但有明确条件（如"1回合1次"）
+    "OPPONENT_COOPERATION": 0.3,  # C的效果触发需要对手配合（如"对方把怪兽召唤时"）
+    "OPPONENT_TURN": 0.6,        # C的效果触发在对手回合（如"对方回合也能发动"）
+    "COMPOUND_TRIGGER": None,    # C的效果为复合延迟触发 → compound_trigger_prob（动态计算）
+}
+
+
+# ===== P60-TI-ALIGN: 匹配精度折扣（Matching Precision Discounts） =====
+# spec §2.4.2 "匹配精度折扣"
+# 当TI匹配时无法确认附加条件是否满足，应用折扣因子
+TI_PRECISION_DISCOUNT = {
+    "UNCERTAIN_ADDITIONAL_CONDITION": 0.7,  # 附加条件明显但数据不足
+    "PURE_TYPE_MATCH": 1.0,                  # 无附加条件（纯类型匹配）
+    "TRIGGER_CONSTRAINT_FILTERED": 0.85,     # 有TriggerConstraint过滤后仍然匹配
+}
+
+
+# ===== P60-TI-ALIGN: TI timing_modifier（场合 vs 时 折扣） =====
+# spec TI_score伪码：timing_modifier = 1.0 if X.effects[matched].timing_word == "场合" else 0.6
+TI_TIMING_MODIFIER = {
+    "IF": 1.0,      # 场合 → 无miss timing风险
+    "WHEN": 0.6,     # 时 → 存在miss timing风险
+    "AT_THE_MOMENT_OF": 1.0,  # 之际 → 同场合
+}
 OPPONENT_REMOVAL_EXPECTED_TURN = 2
 MONSTER_NATURAL_SURVIVAL = 0.3
 

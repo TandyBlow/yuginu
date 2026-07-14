@@ -1131,6 +1131,11 @@ def _count_event_producers_in_D(card: Card, deck: list[Card], event_tc: TriggerC
         TriggerCondition.ON_EFFECT_DAMAGE: {"LP_DAMAGE", "LP_DAMAGE_EFFECT", "LP_DAMAGE_SCALED"},
         TriggerCondition.ON_ATTACK_DECLARED: {"DIRECT_ATTACK", "MULTI_ATTACK", "EXTRA_ATTACK"},
         TriggerCondition.ON_BANISHED: {"BANISH", "BANISH_FACEDOWN", "COST_BANISH"},
+        # P60-TI-ALIGN: ON_ADDED_TO_HAND——检索/加入手卡触发事件
+        TriggerCondition.ON_ADDED_TO_HAND: {"SEARCH_EXACT_NAME", "SEARCH_ARCHETYPE", "SEARCH_RACE",
+                                            "SEARCH_ATTRIBUTE", "SEARCH_LEVEL", "SEARCH_ATK_DEF",
+                                            "SEARCH_ANY_MONSTER", "SEARCH_BY_MONSTER_CARD_TYPE",
+                                            "SEARCH_ANY_CARD", "SEARCH_MULTI", "SELECT_ADD_TO_HAND"},
     }
 
     producer_atoms = EVENT_TO_PRODUCER_ATOMS.get(event_tc, set())
@@ -1179,6 +1184,8 @@ _P_EVENT_MAP_SPEC: dict[TriggerCondition, float] = {
     TriggerCondition.ON_EFFECT_DAMAGE: 0.55,    # 效果伤害
     TriggerCondition.ON_ATTACK_DECLARED: 0.85,  # 攻击宣言
     TriggerCondition.ON_BANISHED: 0.30,         # 卡被除外
+    # P60-TI-ALIGN: ON_ADDED_TO_HAND——检索/加入手卡
+    TriggerCondition.ON_ADDED_TO_HAND: 0.50,    # 检索行为期望每局约50%概率产生
 }
 
 

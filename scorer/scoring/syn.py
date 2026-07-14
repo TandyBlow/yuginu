@@ -4,6 +4,7 @@ scoring/syn.py 角色分类 —— §5.5 精确实现
 """
 
 from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, CostAtom
+from typing import Optional
 from utils import clamp
 import re
 
@@ -488,16 +489,19 @@ def _populate_cost_synergy_rebate(card, deck):
         return
     
     # cost→TI触发类型映射
+    # P60-TI-ALIGN: 补充ON_SENT_TO_GY_BY_OWN、ON_BANISHED_FROM_FIELD、ON_BANISHED_FROM_GY、ON_DESTROYED_BY_OWN
     cost_event_to_tc = {
-        "TRIBUTE": "ON_TRIBUTED",
-        "SEND_TO_GY": "ON_SENT_TO_GY",
-        "DESTROY": "ON_DESTROYED",
-        "BANISH": "ON_BANISHED",
-        "DISCARD": "ON_DISCARD",
-        "DETACH_XYZ_MATERIAL": "ON_DETACHED_AS_XYZ_MATERIAL",
-        "RETURN_TO_HAND": "ON_RETURNED_TO_HAND",
-        "RETURN_TO_DECK": "ON_RETURNED_TO_DECK",
-        "REMOVE_COUNTERS": "",  # 指示物移除通常不触发其他卡
+        "TRIBUTE": ["ON_TRIBUTED"],
+        "SEND_TO_GY": ["ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OWN"],
+        "DESTROY": ["ON_DESTROYED", "ON_DESTROYED_BY_OWN"],
+        "BANISH": ["ON_BANISHED"],
+        "BANISH_FROM_FIELD": ["ON_BANISHED", "ON_BANISHED_FROM_FIELD"],
+        "BANISH_FROM_GY": ["ON_BANISHED", "ON_BANISHED_FROM_GY"],
+        "DISCARD": ["ON_DISCARD"],
+        "DETACH_XYZ_MATERIAL": ["ON_DETACHED_AS_XYZ_MATERIAL"],
+        "RETURN_TO_HAND": ["ON_RETURNED_TO_HAND"],
+        "RETURN_TO_DECK": ["ON_RETURNED_TO_DECK"],
+        "REMOVE_COUNTERS": [],  # 指示物移除通常不触发其他卡
     }
     
     D_size = max(len(deck), 1)
@@ -510,15 +514,15 @@ def _populate_cost_synergy_rebate(card, deck):
             
             matched_count = 0
             for event in cost.triggers_ti_events:
-                expected_tc = cost_event_to_tc.get(event.event_type, "")
-                if not expected_tc:
+                expected_tcs = cost_event_to_tc.get(event.event_type, [])
+                if not expected_tcs:
                     continue
                 for other in deck:
                     if other.name == card.name:
                         continue
                     for o_eff in other.effects:
                         tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, "name") else ""
-                        if tc_name == expected_tc:
+                        if tc_name in expected_tcs:
                             # 检查scope匹配
                             scope_match = True
                             if event.target_scope:
@@ -549,26 +553,31 @@ def _calc_cost_synergy_bonus(card, deck):
     bonus = 0.0
     # P52-ARCH-1: 为每个cost原子计算并填充synergy_rebate
     _populate_cost_synergy_rebate(card, deck)
+    # P60-TI-ALIGN: cost_event_to_trigger_map——每个cost类型映射到匹配的触发条件列表
+    # 值改为list, 支持同时匹配多个触发条件（如ON_SENT_TO_GY + ON_SENT_TO_GY_BY_OWN）
     cost_trigger_map = {
-        "COST_TRIBUTE": "ON_TRIBUTED", "COST_SEND_TO_GY": "ON_SENT_TO_GY",
-        "COST_DISCARD": "ON_DISCARD", "COST_BANISH": "ON_BANISHED",
-        "COST_DETACH_XYZ_MATERIAL": "ON_DETACHED_AS_XYZ_MATERIAL",
-        "COST_DETACH_XYZ_MATERIAL_MULTI": "ON_DETACHED_AS_XYZ_MATERIAL",
-        "COST_DESTROY_OWN": "ON_DESTROYED",
-        "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": "ON_SENT_TO_GY",
-        "COST_BANISH_SELF": "ON_BANISHED", "COST_TRIBUTE_SELF": "ON_TRIBUTED",
+        "COST_TRIBUTE": ["ON_TRIBUTED"],
+        "COST_SEND_TO_GY": ["ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OWN"],
+        "COST_DISCARD": ["ON_DISCARD"],
+        "COST_BANISH": ["ON_BANISHED"],
+        "COST_DETACH_XYZ_MATERIAL": ["ON_DETACHED_AS_XYZ_MATERIAL"],
+        "COST_DETACH_XYZ_MATERIAL_MULTI": ["ON_DETACHED_AS_XYZ_MATERIAL"],
+        "COST_DESTROY_OWN": ["ON_DESTROYED", "ON_DESTROYED_BY_OWN"],
+        "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": ["ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OWN"],
+        "COST_BANISH_SELF": ["ON_BANISHED"],
+        "COST_TRIBUTE_SELF": ["ON_TRIBUTED"],
         # P49-FIX-6: COST_BANISH_SELF来源细分
-        "COST_BANISH_SELF_FROM_FIELD": "ON_BANISHED",
-        "COST_BANISH_SELF_FROM_GY": "ON_BANISHED",
+        "COST_BANISH_SELF_FROM_FIELD": ["ON_BANISHED", "ON_BANISHED_FROM_FIELD"],
+        "COST_BANISH_SELF_FROM_GY": ["ON_BANISHED", "ON_BANISHED_FROM_GY"],
         # P53-ARCH-6: 阈值解放
-        "COST_TRIBUTE_THRESHOLD": "ON_TRIBUTED",
+        "COST_TRIBUTE_THRESHOLD": ["ON_TRIBUTED"],
         # cost动词模式表补充
-        "COST_SEND_SELF_TO_GY_FROM_HAND": "ON_SENT_TO_GY",
-        "COST_RETURN_TO_DECK": "ON_RETURNED_TO_DECK",
+        "COST_SEND_SELF_TO_GY_FROM_HAND": ["ON_SENT_TO_GY"],
+        "COST_RETURN_TO_DECK": ["ON_RETURNED_TO_DECK"],
         # P52-FIX: 补充缺失的cost→TI触发映射
-        "COST_BANISH_FROM_DECK_NAMED": "ON_BANISHED",
-        "COST_RETURN_TO_HAND": "ON_RETURNED_TO_HAND",
-        "COST_BANISH_FROM_HAND": "ON_BANISHED",
+        "COST_BANISH_FROM_DECK_NAMED": ["ON_BANISHED"],
+        "COST_RETURN_TO_HAND": ["ON_RETURNED_TO_HAND"],
+        "COST_BANISH_FROM_HAND": ["ON_BANISHED"],
     }
     # P54-FIX-2: cost→active_utilization映射——cost将卡移至某位置后D中其他卡可主动利用
     cost_active_location_map = {
@@ -587,13 +596,13 @@ def _calc_cost_synergy_bonus(card, deck):
             # (2) TI匹配时cost权重≥effect权重
             cost_weight_boost = 1.5 if cost.cost_as_effect_flag else 1.0
             # === 被动触发路径（原有） ===
-            expected_tc = cost_trigger_map.get(cost.type)
-            if expected_tc:
+            expected_tcs = cost_trigger_map.get(cost.type)
+            if expected_tcs:
                 for other in deck:
                     if other.name == card.name: continue
                     for o_eff in other.effects:
                         tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, "name") else ""
-                        if tc_name == expected_tc:
+                        if tc_name in expected_tcs:
                             bb = 0.20
                             if card.archetypes & other.archetypes: bb += 0.10
                             if cost.type in ("COST_BANISH_SELF", "COST_SEND_TO_GY"): bb += 0.08
@@ -780,3 +789,248 @@ def classify_deck_strategy(deck: list[Card]) -> str:
     # 对每个匹配的策略，使用其触发条件的指标值作为极端性度量
     matching.sort(key=lambda x: -x[1])
     return matching[0][0]
+
+
+# ===== P60-TI-ALIGN: atom_matches_trigger =====
+# spec §2.4.2 核心判定：效果产出（atom）与触发条件（trigger_condition）的匹配
+
+# atom→trigger条件映射表（反向：从atom type到可匹配的TriggerCondition）
+_ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
+    # SS系列
+    "SS_FROM_DECK": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "SS_FROM_GY": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "SS_FROM_BANISH": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "SS_FROM_HAND": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "SS_FROM_EXTRA_DECK": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
+    "SS_SELF_FROM_HAND": ["ON_SPECIAL_SUMMON"],
+    "SS_SELF_FROM_GY": ["ON_SPECIAL_SUMMON"],
+    "SS_SELF_FROM_HAND_GY": ["ON_SPECIAL_SUMMON"],
+    "SS_SELF_FROM_BANISH": ["ON_SPECIAL_SUMMON"],
+    "SS_SELF_FROM_PENDULUM_ZONE": ["ON_SPECIAL_SUMMON"],
+    "SS_TOKEN": ["ON_SPECIAL_SUMMON"],
+    "SS_UNSPECIFIED": ["ON_SPECIAL_SUMMON"],
+    # 特定召唤方式 → 同时匹配泛用和具体
+    "FUSION_SUMMON": ["ON_SPECIAL_SUMMON", "ON_SUMMON", "ON_FUSION_SUMMON"],
+    "SYNCHRO_SUMMON": ["ON_SPECIAL_SUMMON", "ON_SUMMON", "ON_SYNCHRO_SUMMON"],
+    "XYZ_SUMMON": ["ON_SPECIAL_SUMMON", "ON_SUMMON", "ON_XYZ_SUMMON"],
+    "LINK_SUMMON": ["ON_SPECIAL_SUMMON", "ON_SUMMON", "ON_LINK_SUMMON"],
+    "SS_RITUAL_FROM_HAND": ["ON_SPECIAL_SUMMON", "ON_SUMMON", "ON_RITUAL_SUMMON"],
+    "SS_RITUAL_FROM_HAND_NO_SPELL": ["ON_RITUAL_SUMMON"],
+    "SS_RITUAL_FROM_DECK": ["ON_SPECIAL_SUMMON", "ON_SUMMON", "ON_RITUAL_SUMMON"],
+    # 去除
+    "DESTROY": ["ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_SENT_TO_GY"],
+    "DESTROY_MASS": ["ON_DESTROYED", "ON_EFFECT_DESTROYED"],
+    "DESTROY_MULTI": ["ON_DESTROYED"],
+    "BANISH": ["ON_BANISHED"],
+    "BANISH_FACEDOWN": ["ON_BANISHED"],
+    "BOUNCE": ["ON_RETURNED_TO_HAND"],
+    "SPIN": ["ON_RETURNED_TO_DECK"],
+    "SEND_TO_GY": ["ON_SENT_TO_GY"],
+    "TRIBUTE": ["ON_TRIBUTED"],
+    # 抽卡/检索
+    "DRAW_PURE": ["ON_DRAW"],
+    "DRAW_AND_REVEAL": ["ON_DRAW"],
+    "DRAW_THEN_DISCARD": ["ON_DRAW"],
+    "DRAW_THEN_RETURN": ["ON_DRAW"],
+    "DRAW_THEN_BANISH": ["ON_DRAW"],
+    "DRAW_UNTIL": ["ON_DRAW"],
+    "PER_TURN_DRAW": ["ON_DRAW"],
+    "SEARCH_EXACT_NAME": ["ON_ADDED_TO_HAND"],
+    "SEARCH_ARCHETYPE": ["ON_ADDED_TO_HAND"],
+    "SEARCH_RACE": ["ON_ADDED_TO_HAND"],
+    "SEARCH_ATTRIBUTE": ["ON_ADDED_TO_HAND"],
+    "SEARCH_LEVEL": ["ON_ADDED_TO_HAND"],
+    "SEARCH_ANY_MONSTER": ["ON_ADDED_TO_HAND"],
+    "SEARCH_ANY_CARD": ["ON_ADDED_TO_HAND"],
+    "SELECT_ADD_TO_HAND": ["ON_ADDED_TO_HAND"],
+    # 丢弃
+    "MILL_DECK_EXACT": ["ON_SENT_TO_GY"],
+    "MILL_DECK_RANGE": ["ON_SENT_TO_GY"],
+    "MILL_DECK_TOP": ["ON_SENT_TO_GY"],
+    # LP
+    "LP_DAMAGE": ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"],
+    "LP_DAMAGE_EQUAL_TO_ATK": ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"],
+    "LP_DAMAGE_EFFECT": ["ON_EFFECT_DAMAGE"],
+    "LP_DAMAGE_SCALED": ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"],
+    "LP_RECOVER": ["ON_LP_CHANGE"],
+    # 战斗
+    "DIRECT_ATTACK": ["ON_BATTLE_DAMAGE"],
+    "MULTI_ATTACK": ["ON_BATTLE_DAMAGE"],
+    "EXTRA_ATTACK": ["ON_BATTLE_DAMAGE"],
+    # XYZ素材
+    "ATTACH_AS_XYZ_MATERIAL": ["ON_ATTACHED_AS_XYZ_MATERIAL"],
+    # 其他（无直接触发条件）
+    "LEVEL_CHANGE": [],
+    "BATTLE_POSITION_CHANGE": [],
+    "ATTRIBUTE_GRANT": [],
+    "RACE_GRANT": [],
+}
+
+
+def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scopes=None, trigger_scopes=None) -> tuple[bool, float]:
+    """atom_matches_trigger 判定（spec §2.4.2）
+
+    判定C的效果产出（由atom_type表示）是否匹配D中卡X的触发条件。
+
+    Args:
+        atom_type: 产出原子类型（如 "SS_FROM_DECK", "DESTROY"）
+        trigger_condition_name: 触发条件枚举名（如 "ON_SPECIAL_SUMMON"）
+        atom_scopes: 产出scope条件列表（可空，用于精确匹配）
+        trigger_scopes: 触发条件scope列表（可空）
+
+    Returns:
+        (is_match, discount):
+            is_match: 是否匹配
+            discount: 匹配精度折扣 ∈ [0.0, 1.0]
+    """
+    matched_tcs = _ATOM_TO_TRIGGER_MAP.get(atom_type, [])
+    if trigger_condition_name not in matched_tcs:
+        return False, 0.0
+
+    discount = 1.0
+
+    # SS召唤方式子类型折扣（spec：C的产出是"同调召唤"而X的触发条件是ON_SPECIAL_SUMMON→×0.5）
+    # 用atom_type判断具体召唤方式
+    specific_summon_atoms = {"FUSION_SUMMON", "SYNCHRO_SUMMON", "XYZ_SUMMON", "LINK_SUMMON",
+                             "SS_RITUAL_FROM_HAND", "SS_RITUAL_FROM_DECK"}
+    if atom_type in specific_summon_atoms and trigger_condition_name == "ON_SPECIAL_SUMMON":
+        discount = 0.5  # 具体召唤方式→泛用特召触发，匹配但折扣
+
+    # 泛用除外vs来源限定除外折扣（spec：ON_BANISHED（无来源限定）→匹配但×0.7）
+    if atom_type == "BANISH" and trigger_condition_name == "ON_BANISHED":
+        discount = 1.0  # 精确匹配，无折扣
+
+    # TRIGGER_CONSTRAINT过滤后折扣（spec：×0.85）
+    # 如果有scope条件需要检查，返回折扣0.85表示需要额外过滤
+    if trigger_scopes:
+        discount = min(discount, 0.85)
+
+    return True, discount
+
+
+def get_trigger_probability(atom_type: str, effect: Optional[Effect] = None) -> float:
+    """获取触发概率（spec §2.4.2 触发概率表）
+
+    基于C的产出性质和效果类型估算触发概率。
+
+    Args:
+        atom_type: 产出原子类型
+        effect: C的效果对象（可选，用于判断必发/选发等）
+
+    Returns:
+        触发概率 ∈ [0.0, 1.0]
+    """
+    from probability_tables import TI_TRIGGER_PROBABILITY
+
+    if effect is None:
+        return TI_TRIGGER_PROBABILITY["OPTIONAL_CONDITIONAL"]
+
+    # 必发效果
+    if getattr(effect, 'is_mandatory', False):
+        return TI_TRIGGER_PROBABILITY["MANDATORY"]
+
+    # 主动发动且激活后必然产生该产出
+    tc_name = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ''
+    ignition_types = {'IGNITION', 'IGNITION_FROM_HAND', 'IGNITION_FROM_PENDULUM_ZONE',
+                      'CONDITIONAL_IGNITION_FROM_HAND', 'CONDITIONAL_IGNITION_FROM_GY',
+                      'CONDITIONAL_IGNITION_FROM_HAND_GY', 'CONDITIONAL_IGNITION_FROM_BANISH'}
+    if tc_name in ignition_types:
+        return TI_TRIGGER_PROBABILITY["ACTIVE_CERTAIN"]
+
+    # 需要在对手回合发动的效果
+    if getattr(effect, 'spell_speed', 1) >= 2:
+        eff_text = (effect.effect_text or '') + (effect.condition_text or '')
+        if '对方回合' in eff_text:
+            return TI_TRIGGER_PROBABILITY["OPPONENT_TURN"]
+
+    # 需要对手配合（如「对方把怪兽召唤时」）
+    if hasattr(effect, 'trigger_constraint') and effect.trigger_constraint:
+        ct = effect.trigger_constraint.constraint_type if hasattr(effect.trigger_constraint, 'constraint_type') else ''
+        if ct and 'OPPONENT' in ct:
+            return TI_TRIGGER_PROBABILITY["OPPONENT_COOPERATION"]
+
+    # 选发但有明确条件
+    return TI_TRIGGER_PROBABILITY["OPTIONAL_CONDITIONAL"]
+
+
+# ===== P52-ARCH-2: calculate_cost_ti_score =====
+# spec §2.4.2 cost→TI桥接层：计算C的cost动作触发的TI价值
+
+def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
+    """计算C的cost动作触发的TI价值（spec §2.4.2 cost_event_to_trigger_map）
+
+    cost动作产生事件→匹配D中其他卡的触发条件→累计TI价值。
+    与 _calc_cost_synergy_bonus 互补（后者计算协同折扣，此函数计算绝对TI分值）。
+
+    Args:
+        card: 目标卡C
+        deck: 己方卡组D
+
+    Returns:
+        cost_ti_score ∈ [0.0, 3.0]
+    """
+    from probability_tables import TI_TIMING_MODIFIER, TI_TRIGGER_PROBABILITY
+
+    cost_ti_score = 0.0
+    if not deck:
+        return 0.0
+
+    for eff in card.effects:
+        for cost in eff.costs:
+            # 从cost类型确定产生的TI事件
+            cost_tc_map_local = {
+                "COST_TRIBUTE": ["ON_TRIBUTED"],
+                "COST_SEND_TO_GY": ["ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OWN"],
+                "COST_DISCARD": ["ON_DISCARD"],
+                "COST_BANISH": ["ON_BANISHED"],
+                "COST_DETACH_XYZ_MATERIAL": ["ON_DETACHED_AS_XYZ_MATERIAL"],
+                "COST_DETACH_XYZ_MATERIAL_MULTI": ["ON_DETACHED_AS_XYZ_MATERIAL"],
+                "COST_DESTROY_OWN": ["ON_DESTROYED", "ON_DESTROYED_BY_OWN"],
+                "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": ["ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OWN"],
+                "COST_BANISH_SELF": ["ON_BANISHED"],
+                "COST_BANISH_SELF_FROM_FIELD": ["ON_BANISHED", "ON_BANISHED_FROM_FIELD"],
+                "COST_BANISH_SELF_FROM_GY": ["ON_BANISHED", "ON_BANISHED_FROM_GY"],
+                "COST_SEND_SELF_TO_GY_FROM_HAND": ["ON_SENT_TO_GY"],
+                "COST_RETURN_TO_DECK": ["ON_RETURNED_TO_DECK"],
+                "COST_RETURN_TO_HAND": ["ON_RETURNED_TO_HAND"],
+                "COST_BANISH_FROM_DECK_NAMED": ["ON_BANISHED"],
+                "COST_BANISH_FROM_HAND": ["ON_BANISHED"],
+            }
+            expected_tcs = cost_tc_map_local.get(cost.type, [])
+            if not expected_tcs:
+                continue
+
+            # 遍历D中其他卡
+            for other in deck:
+                if other == card:
+                    continue
+                for o_eff in other.effects:
+                    tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ''
+                    if tc_name not in expected_tcs:
+                        continue
+
+                    # 估算触发价值（简化：取效果所有原子的base_value之和）
+                    triggered_value = sum(
+                        abs(a.base_value) if a.base_value != 0.0 else 0.5
+                        for a in o_eff.atoms if a.type
+                    )
+                    if triggered_value == 0.0:
+                        triggered_value = 0.5
+
+                    # timing_modifier: 场合→1.0, 时→0.6
+                    tw = o_eff.timing_word.name if hasattr(o_eff.timing_word, 'name') else ''
+                    timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)
+
+                    # trigger_prob: 必发→1.0, 选发→0.9
+                    trigger_prob = TI_TRIGGER_PROBABILITY["MANDATORY"] if o_eff.is_mandatory else 0.9
+
+                    # cost_as_effect_flag提升权重
+                    cost_weight = 0.70 if cost.cost_as_effect_flag else 0.30
+
+                    contribution = triggered_value * trigger_prob * timing_mod * cost_weight
+                    cost_ti_score += contribution
+
+                    # 每对cost-other只计一次
+                    break
+
+    return min(3.0, cost_ti_score)

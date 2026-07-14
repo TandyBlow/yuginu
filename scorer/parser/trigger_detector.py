@@ -408,6 +408,25 @@ def _rule_ignition_from_hand(rule: TriggerRule, text: str, card: Card) -> Option
     return None
 
 
+@register_rule("ON_ADDED_TO_HAND (检索/加入手卡触发)", 9.5)
+def _rule_added_to_hand(rule, text, card):
+    """检测检索/加入手卡触发条件
+    匹配模式："这张卡加入手卡的场合"、"卡加入手卡时"等被动触发句式。
+    排除：主动"从XX加入手卡"（那是CAST效果本身，不是触发条件）。
+    """
+    # 被动触发：被加入手卡时/的场合
+    if re.search(r'(?:被)?加入手卡(?:时|的场合)', text):
+        return TC.ON_ADDED_TO_HAND
+    # 友方效果使卡加入手卡后触发
+    if re.search(r'卡加入手卡(?:时|的场合)', text) and '才能发动' not in text:
+        return TC.ON_ADDED_TO_HAND
+    # 检索句式："从卡组把...加入手卡"是主动效果描述（检索行为本身不是触发条件），
+    # 但"从卡组被加入手卡时"是触发条件。
+    if re.search(r'从(?:卡组|墓地|除外).{0,20}被?加入手卡(?:时|的场合)', text):
+        return TC.ON_ADDED_TO_HAND
+    return None
+
+
 @register_rule("魔法·陷阱卡默认触发", 14)
 def _rule_spell_trap_default(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     if card.card_type in (CardType.SPELL, CardType.TRAP):

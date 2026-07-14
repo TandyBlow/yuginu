@@ -127,6 +127,8 @@ class TriggerCondition(Enum):
     NAME_TREATED_AS_ARCHETYPE = auto()
     NAME_TREATED_AS_SPECIFIC_CARD = auto()
     SELF_SPECIAL_SUMMONS_EXACT_NAME = auto()
+    # P60-TI-ALIGN: 检索/加入手卡触发（§2.4.0 atom→trigger表：SEARCH产出→ON_ADDED_TO_HAND）
+    ON_ADDED_TO_HAND = auto()
     # P49-FIX-2: 非自身主语战斗破坏触发
     ON_BATTLE_DESTROYED_MONSTER_ALL = auto()
     ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER = auto()
@@ -846,6 +848,9 @@ class CostEvent:
     event_type: str  # 如 "SEND_TO_GY" / "DESTROY" / "TRIBUTE" / "BANISH"
     target_scope: list[ScopeCondition] = field(default_factory=list)
     target_card_type: str = ""  # 被cost的卡的类型
+    # P60-TI-ALIGN: cost事件参数扩展（cost_event_to_trigger_map spec对齐）
+    source_location: str = "FIELD"  # cost事件发生的来源区域，从cost scope推断
+    owner: str = "OWN"              # cost操作方的owner标识
 
 
 @dataclass
