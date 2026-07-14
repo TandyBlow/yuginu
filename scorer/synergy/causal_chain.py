@@ -589,27 +589,22 @@ def calculate_pairwise_ti(card1: Card, card2: Card) -> float:
 
 def calculate_card_ti_in_loop(card: Card, loop: ClosedLoop) -> float:
     """
-    计算某张卡在闭环中的TI贡献份额。
+    计算某张卡在闭环中的TI贡献值（§5.9.3）。
 
-    card的产出事件对loop中下一步的触发价值，归一化后返回。
+    返回 card.icp / loop_length，使得环中所有卡的贡献值之和
+    等于 loop_base_value = Σ(ICP)/loop_length。
+    这个值直接用于 position_bonus = Σ(contribution × 0.3) 的计算。
 
     Args:
         card: 环中的卡C
         loop: 包含C的闭环
 
     Returns:
-        float: C的TI贡献份额 ∈ [0, 1]
+        float: C的ICP贡献值 = card.icp / max(loop.loop_length, 1)
     """
     if card not in loop.cards:
         return 0.0
-    next_card = loop.cards[(loop.cards.index(card) + 1) % loop.loop_length]
-    ti_value = calculate_pairwise_ti(card, next_card)
-    # 归一化：card的TI贡献 / 环中所有TI的总和
-    total_ti = sum(
-        calculate_pairwise_ti(c1, c2)
-        for c1, c2 in zip(loop.cards, loop.cards[1:] + loop.cards[:1])
-    )
-    return ti_value / max(total_ti, 0.01)
+    return card.icp / max(loop.loop_length, 1)
 
 
 def calculate_loop_bonus(loop: ClosedLoop, deck: List[Card]) -> float:
@@ -631,7 +626,8 @@ def calculate_loop_bonus(loop: ClosedLoop, deck: List[Card]) -> float:
     # 1. 环的基础价值 = 环中所有卡的ICP加权和 / 环长（§5.9.3）
     loop_base_value = sum(card.icp for card in loop.cards) / max(loop.loop_length, 1)
 
-    # 2. 位置溢价：每张卡在环中的贡献 = 该卡产生的TI价值 / 环总TI价值
+    # 2. 位置溢价：每张卡在环中的贡献 = card.icp / loop_length（§5.9.3）
+    #    Σ(card_ti_contribution) = loop_base_value, 所以 position_bonus = loop_base_value × 0.3
     position_bonus = 0.0
     for card in loop.cards:
         card_ti_contribution = calculate_card_ti_in_loop(card, loop)
