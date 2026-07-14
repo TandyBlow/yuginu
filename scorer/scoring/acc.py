@@ -2,7 +2,7 @@
 scoring/acc.py — D₂ 可出性 (Accessibility)
 衡量卡片在己方卡组中被成功打出/召唤/发动的容易程度。
 
-ACC = 0.35 × ISD + 0.35 × Searchability + 0.30 × Conditions
+P39-7: ACC = 0.30 × ISD + 0.30 × SEARCH_ACC + 0.20 × COND + 0.20 × DDA
 """
 
 import re
@@ -33,13 +33,27 @@ from scoring.isd_extensions import (
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 
 
+def _calculate_dda(card: Card, deck: list[Card]) -> float:
+    """DDA（需求驱动可达性）——P39-7新增维度。
+    衡量D中其他卡对C的需求程度（作为素材、cost、效果目标等）。
+    返回0~10标尺值。
+    """
+    # 使用现成的demand_driven_accessibility_bonus作为DDA基值
+    # 该函数已覆盖素材需求、原子作用域需求、cost需求三类
+    from scoring.isd_extensions import demand_driven_accessibility_bonus
+    return demand_driven_accessibility_bonus(card, deck)
+
+
 def calculate_acc(card: Card, deck: list[Card]) -> float:
-    """计算D₂ ACC (0~10)"""
+    """计算D₂ ACC (0~10)
+    P39-7: ACC = 0.30×ISD + 0.30×SEARCH_ACC + 0.20×COND + 0.20×DDA
+    """
     isd = _calculate_isd(card, deck)
     search_acc = _calculate_searchability(card, deck)
     cond = _calculate_conditions(card, deck)
+    dda = _calculate_dda(card, deck)
     
-    acc = 0.35 * isd + 0.35 * search_acc + 0.30 * cond
+    acc = 0.30 * isd + 0.30 * search_acc + 0.20 * cond + 0.20 * dda
     return round(clamp(acc, 0, 10), 1)
 
 
@@ -610,7 +624,7 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     if xyz_isd > 0:
         base = max(base, xyz_isd)
     base += grave_vulnerability_bonus(card, deck)
-    base += demand_driven_accessibility_bonus(card, deck)
+    # P39-7: DDA从ISD中剥离为独立维度，由ACC公式直接计算
     base += counter_atk_estimate(card, deck)
     base += find_synchro_combinations(card, deck)
     # P25-ISSUE-3: 多步出场路径ISD与祭品路径取max（spec §4.1.1）

@@ -642,3 +642,141 @@ def _calc_pendulum_scale_synergy(card, deck):
     cb = 0.3 if any(s==13-scale for s in osc) else 0.0
     eb = 0.2 if scale<=2 or scale>=11 else 0.0
     return min(covr*2.0+cb+eb, 2.5)
+
+
+# ===== §5.1 卡组策略类型判定 =====
+
+def _compute_density_metrics(deck: list[Card]) -> dict[str, float]:
+    """计算D的7项密度指标，供strategy_classification使用。
+
+    指标:
+    - ss_density: D中平均每张卡的SS原子数
+    - search_density: D中平均每张卡的SEARCH原子数
+    - negation_density: D中平均每张卡的NEGATE+REMOVAL(SS≥2)原子数
+    - mill_density: D中平均每张卡的MILL原子数
+    - protection_density: D中平均每张卡的PROTECTION原子数
+    - burn_density: D中平均每张卡的LP_DAMAGE原子数
+    - median_atk: D中怪兽卡的ATK中位数
+    """
+    if not deck:
+        return {
+            'ss_density': 0.0, 'search_density': 0.0, 'negation_density': 0.0,
+            'mill_density': 0.0, 'protection_density': 0.0, 'burn_density': 0.0,
+            'median_atk': 0.0,
+        }
+
+    total_ss = 0
+    total_search = 0
+    total_negation = 0
+    total_mill = 0
+    total_protection = 0
+    total_burn = 0
+    monster_atks: list[int] = []
+
+    for c in deck:
+        card_ss = 0
+        card_search = 0
+        card_negation = 0
+        card_mill = 0
+        card_protection = 0
+        card_burn = 0
+
+        for e in c.effects:
+            for a in e.atoms:
+                at = a.type or ''
+                if at.startswith('SS_') or at == 'SS_TOKEN':
+                    card_ss += a.quantity
+                if at.startswith('SEARCH') or at == 'SELECT_ADD_TO_HAND':
+                    card_search += a.quantity
+                if (at.startswith('NEGATE') or
+                    at in ('DESTROY', 'BANISH', 'BANISH_FACEDOWN', 'SPIN', 'BOUNCE',
+                           'SEND_TO_GY', 'DESTROY_MASS', 'BOUNCE_MASS')):
+                    if e.spell_speed >= 2:
+                        card_negation += a.quantity
+                if at.startswith('MILL'):
+                    card_mill += a.quantity
+                if ('IMMUNE' in at or 'PROTECTION' in at or
+                    at == 'DESTROY_SUBSTITUTE' or 'UNAFFECTED' in at):
+                    card_protection += a.quantity
+                if at in ('LP_DAMAGE', 'LP_DAMAGE_HALF', 'LP_DAMAGE_PERCENT',
+                          'LP_DAMAGE_QUARTER'):
+                    card_burn += a.quantity
+
+        total_ss += card_ss
+        total_search += card_search
+        total_negation += card_negation
+        total_mill += card_mill
+        total_protection += card_protection
+        total_burn += card_burn
+
+        if c.card_type == CardType.MONSTER and c.atk is not None:
+            monster_atks.append(c.atk)
+
+    n = len(deck)
+    median_atk = 0.0
+    if monster_atks:
+        sorted_atks = sorted(monster_atks)
+        mid = len(sorted_atks) // 2
+        if len(sorted_atks) % 2 == 0:
+            median_atk = (sorted_atks[mid - 1] + sorted_atks[mid]) / 2.0
+        else:
+            median_atk = float(sorted_atks[mid])
+
+    return {
+        'ss_density': total_ss / n,
+        'search_density': total_search / n,
+        'negation_density': total_negation / n,
+        'mill_density': total_mill / n,
+        'protection_density': total_protection / n,
+        'burn_density': total_burn / n,
+        'median_atk': median_atk,
+    }
+
+
+def classify_deck_strategy(deck: list[Card]) -> str:
+    """§5.1 卡组策略类型判定。
+
+    基于D的7项密度指标，按优先级判定策略类型。
+    若符合多条 → 选择指标最极端的那条。
+
+    返回: COMBO / CONTROL / AGGRO / BURN / MILL_STRATEGY / MIDRANGE
+    """
+    metrics = _compute_density_metrics(deck)
+
+    ss = metrics['ss_density']
+    search = metrics['search_density']
+    negation = metrics['negation_density']
+    mill = metrics['mill_density']
+    protection = metrics['protection_density']
+    burn = metrics['burn_density']
+    atk = metrics['median_atk']
+
+    matching: list[tuple[str, float]] = []
+
+    # COMBO（展开型）
+    if ss > 1.0 and search > 0.3 and negation > 0.2:
+        matching.append(('COMBO', ss))
+
+    # CONTROL（控制型）
+    if negation > 0.8 and protection > 0.3:
+        matching.append(('CONTROL', negation))
+
+    # AGGRO（强攻型）
+    if atk > 2000 and ss < 1.0:
+        matching.append(('AGGRO', atk))
+
+    # BURN（烧血型）
+    if burn > 0.5:
+        matching.append(('BURN', burn))
+
+    # MILL_STRATEGY（削卡型）
+    if mill > 0.3:
+        matching.append(('MILL_STRATEGY', mill))
+
+    if not matching:
+        return 'MIDRANGE'
+
+    # 若符合多条 → 选择指标最极端的那条
+    # 对每个匹配的策略，使用其触发条件的指标值作为极端性度量
+    matching.sort(key=lambda x: -x[1])
+    return matching[0][0]

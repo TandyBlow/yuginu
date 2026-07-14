@@ -223,7 +223,7 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     for pattern in BATTLE_POSITION_PATTERNS:
         match = re.search(pattern, text)
         if match:
-            raw_val = match.group(1)
+            raw_val = match.group(0)  # 使用完整匹配（模式无捕获组）
             # 值映射（P35 BATTLE_POSITION子类型映射）：
             # "攻击表示" / "表侧攻击表示" → FACEUP_ATTACK
             # "守备表示" → ANY_DEFENSE（含表侧+里侧守备）
@@ -437,7 +437,7 @@ def extract_scopes_from_part(text: str) -> list[ScopeCondition]:
         match = re.search(pattern, text)
         if match:
             # 值映射（P35 BATTLE_POSITION子类型映射）
-            raw_val = match.group(1)
+            raw_val = match.group(0)  # 使用完整匹配（模式无捕获组）
             pos_map = {
                 '攻击表示': 'FACEUP_ATTACK',
                 '表侧攻击表示': 'FACEUP_ATTACK',

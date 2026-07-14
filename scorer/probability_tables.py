@@ -342,6 +342,17 @@ SELF_LOCK_PENALTIES: dict[str, float] = {
     # §4.3: 条件性离场方式修改（RIDER_CONDITIONAL_LEAVE_MODIFY）
     "LOCK_LEAVE_FIELD_MODIFY": -1.0,
 }
+
+
+# ===== §4.3.1 FIELD_STATE_CONSTRAINT（场域状态约束）扣分表 =====
+# P50-ARCH-1: 场域状态约束，独立于自肃（LOCK_*）
+# 扣分反映场域状态层面的设计成本，与玩家行为自肃叠加
+FIELD_STATE_CONSTRAINT_PENALTIES: dict[str, float] = {
+    "FIELD_ARCHETYPE_LIMIT": -1.5,     # 基础值，最终公式: -1.5 + (limit-1)×0.5
+    "NAME_ON_FIELD_LIMIT": -1.0,        # 同名在场限制
+    "CARD_TYPE_ON_FIELD_LIMIT": -2.0,   # 卡片类型在场限制
+}
+
 DURATION_MODIFIERS: dict[str, float] = {
     "PERMANENT": 1.0, "TURN_END": 0.8, "THIS_TURN": 1.0,
     "WHILE_ON_FIELD": 0.9, "WHILE_ON_FIELD_THIS_TURN": 0.25,

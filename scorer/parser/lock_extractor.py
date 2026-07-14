@@ -91,16 +91,56 @@ def classify_lock_from_text(lock_text: str) -> tuple:
 
 def detect_lock_subject(lock_text: str) -> str:
     """
-    §4.3.0.3: 检测LOCK文本的主语方向。
-    返回: 'SELF'（自肃）、'OPPONENT'（封锁对方）、'BOTH'（双方）
-    """
-    # P54-FIX-8: "对方不能特殊召唤"→封锁对方，非自肃
-    if re.search(r'^对方不能|对方[是将].*不能', lock_text):
-        return 'OPPONENT'
-    # "双方不能"→双方封锁
-    if re.search(r'双方不能|各自不能', lock_text):
-        return 'BOTH'
+    §4.3.0.3: 检测LOCK文本的主语方向（spec §4.3.0.3精确实现）。
+
+    # 若LOCK文本含"对方"且非"自己不是...对方..."等复合主语
+    if '对方' in lock_text:
+        if '自己' not in lock_text:
+            return 'OPPONENT'  # 纯对方封锁 → 正面LOCK原子
+        elif lock_text.index('对方') < lock_text.index('自己'):
+            return 'OPPONENT'  # 主语是对方 → 正面LOCK原子
+
+    # 若LOCK文本含"自己"或"这张卡"
+    if '自己' in lock_text or '这张卡' in lock_text:
+        return 'SELF'  # 自肃
+
+    # 默认（无主语）→ 自肃
     return 'SELF'
+
+    返回: 'OPPONENT'（正面LOCK原子）、'SELF'（自肃）
+    """
+    # P54-FIX-8: 精确实现spec §4.3.0.3的主语检测逻辑
+    if '对方' in lock_text:
+        if '自己' not in lock_text:
+            return 'OPPONENT'
+        elif lock_text.index('对方') < lock_text.index('自己'):
+            return 'OPPONENT'
+    if '自己' in lock_text or '这张卡' in lock_text:
+        return 'SELF'
+    return 'SELF'
+
+
+def classifiy_opponent_lock(lock_text: str) -> str:
+    """
+    §4.3.0.3: 对方LOCK分类——将正面LOCK原子归类到具体LOCK类型。
+    返回LOCK类型字符串（如LOCK_SS_ONLY_ATTRIBUTE/LOCK_NO_SS_AT_ALL等）。
+    """
+    # 委托classify_lock_from_text提取类型
+    lock_type, lock_value = classify_lock_from_text(lock_text)
+    if lock_type == 'UNKNOWN_LOCK':
+        lock_type = 'LOCK_SS_ONLY_ATTRIBUTE'
+    return lock_type
+
+
+def classify_self_lock(lock_text: str) -> str:
+    """
+    §4.3.0.3: 自肃LOCK分类——将自肃归类到具体LOCK类型。
+    返回LOCK类型字符串。
+    """
+    lock_type, lock_value = classify_lock_from_text(lock_text)
+    if lock_type == 'UNKNOWN_LOCK':
+        lock_type = 'LOCK_SS_ONLY_ATTRIBUTE'
+    return lock_type
 
 
 def extract_post_activation_lock(effect_text: str) -> Optional[dict]:

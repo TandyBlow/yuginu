@@ -19,6 +19,7 @@ from probability_tables import (
     ATOM_BASE_VALUES, AND_COMPACT_PENALTY, TRIGGER_CONSTRAINT,
     ICP_SCALE_FACTOR, ATK_NORM, DEF_NORM, LEVEL_NORM,
     STAT_EXPECT, SELF_LOCK_PENALTIES, DURATION_MODIFIERS, TIMING_MODIFIERS,
+    FIELD_STATE_CONSTRAINT_PENALTIES,
 )
 from utils import clamp, lookup_norm
 
@@ -397,6 +398,36 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
             # conflict_ratio：与D中卡的实际冲突程度（暂用默认值0.5，由acc.py精细化）
             conflict_ratio = 1.0  # 默认全面冲突，acc.py中进一步细化
             total += penalty * duration_mod * timing_mod * scope_mod * conflict_ratio
+
+    # §4.3.1 FIELD_STATE_CONSTRAINT（场域状态约束）扣分
+    # 独立于LOCK自肃（两者叠加），反映场域状态层面的设计成本
+    # 公式：
+    #   FIELD_ARCHETYPE_LIMIT: -1.5 + (limit-1)×0.5
+    #   NAME_ON_FIELD_LIMIT:   -1.0
+    #   CARD_TYPE_ON_FIELD_LIMIT: -2.0
+    if card.field_slot_limits:
+        for archetype, limit in card.field_slot_limits.items():
+            # 若为TriggerCondition指定了字段限制，据此计算惩罚
+            for effect in card.effects:
+                if effect.trigger_condition == TriggerCondition.FIELD_ARCHETYPE_LIMIT:
+                    penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
+                    penalty += (limit - 1) * 0.5  # limit≥1时递增
+                    total += penalty
+                    break
+            else:
+                # 无FIELD_ARCHETYPE_LIMIT效果时，按默认字段限制扣分
+                penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
+                penalty += (limit - 1) * 0.5
+                total += penalty
+        # 检查是否有NAME_ON_FIELD_LIMIT效果
+        for effect in card.effects:
+            if effect.trigger_condition == TriggerCondition.NAME_ON_FIELD_LIMIT:
+                total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
+                break
+        for effect in card.effects:
+            if effect.trigger_condition == TriggerCondition.CARD_TYPE_ON_FIELD_LIMIT:
+                total += FIELD_STATE_CONSTRAINT_PENALTIES.get('CARD_TYPE_ON_FIELD_LIMIT', -2.0)
+                break
 
     # P54-FIX-5: 共享OPT效果max聚合调整（§2.5 spec对齐：SHARED_OPT_MAX模式）
     total += _shared_opt_adjustment(card, deck)

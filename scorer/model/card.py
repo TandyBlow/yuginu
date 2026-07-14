@@ -117,6 +117,10 @@ class TriggerCondition(Enum):
     RITUAL_CONDITION = auto()
     # P50-ARCH-1: 字段级场上数量锁（场域状态约束，spell_speed=0）
     FIELD_ARCHETYPE_LIMIT = auto()
+    # P50-ARCH-1: 同名在场限制（场域状态约束，spell_speed=0）
+    NAME_ON_FIELD_LIMIT = auto()
+    # P50-ARCH-1: 卡片类型在场限制（场域状态约束，spell_speed=0）
+    CARD_TYPE_ON_FIELD_LIMIT = auto()
     SUMMON_RULE = auto()
     USE_RESTRICTION = auto()
     USE_FACILITATION = auto()
