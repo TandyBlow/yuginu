@@ -100,6 +100,8 @@ def _profile_opponent(opp: list[Card]) -> dict:
         "floodgates": sum(1 for c in opp for e in c.effects
                           for a in e.atoms if a.type and a.type.startswith("LOCK")),
         "has_counter_trap": any(c.trap_type and c.trap_type.name == "COUNTER" for c in traps),
+        "destroy_count": sum(1 for c in opp for e in c.effects
+                              for a in e.atoms if a.type in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI")),
         "archetypes": set().union(*(c.archetypes for c in opp)),
     }
 
@@ -151,9 +153,10 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
                 score += 0.5
 
     # 3. 代破 = 软阻抗绕过 (§6.1: DESTROY_SUBSTITUTE)
+    # spec: 仅当对手干扰是"破坏"类时代破才贡献DB值
     has_sub_trigger = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.effects)
     has_sub_atom = any(a.type == "DESTROY_SUBSTITUTE" for e in card.effects for a in e.atoms)
-    if has_sub_trigger or has_sub_atom:
+    if (has_sub_trigger or has_sub_atom) and profile["destroy_count"] > 0:
         remaining_uses = 2  # 默认新上场代破次数=2
         for e in card.effects:
             if e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
@@ -190,41 +193,44 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
         score -= 0.5
 
     # P28-ISSUE-4: 死后拉怪补偿威慑（§6.1 On-Destruction Compensation）
+    # spec: 仅当对手有破坏类干扰时，死后补偿才贡献DB值
     compensation_value = 0.0
     found_on_destruction_compensation = False
-    for e in card.effects:
-        if e.trigger_condition in (
-            TriggerCondition.ON_DESTROYED,
-            TriggerCondition.ON_EFFECT_DESTROYED,
-            TriggerCondition.ON_BATTLE_DESTROYED,
-            TriggerCondition.ON_DESTROYED_BY_OPPONENT,
-            TriggerCondition.ON_DESTROYED_BY_OPPONENT_EFFECT,
-            TriggerCondition.ON_SENT_TO_GY,
-        ):
-            for a in e.atoms:
-                if a.type and a.type in (
-                    "SS_FROM_DECK", "SS_SELF_FROM_DECK",
-                    "SS_FROM_GY", "SS_SELF_FROM_GY",
-                    "SS_FROM_BANISH", "SS_SELF_FROM_BANISH",
-                    "SS_FROM_HAND", "SS_SELF_FROM_HAND",
-                    "SEARCH_EXACT_NAME", "SEARCH_ARCHETYPE", "SEARCH_ANY_CARD",
-                ):
-                    found_on_destruction_compensation = True
-                    val = (a.base_value or 0) * (a.quality_multiplier or 1.0) * 0.30
-                    compensation_value += val
-                    break
-    if found_on_destruction_compensation:
-        card.has_on_destruction_compensation = True
-    if compensation_value > 0:
-        score += min(compensation_value, 2.0)  # 上限2.0
-    else:
-        # fallback: 使用旧版简单检测
-        has_float = any(
-            e.trigger_condition.name in ('ON_DESTROYED','ON_SENT_TO_GY','ON_BANISHED','ON_TRIBUTED')
-            and any(a.type and a.type.startswith('SS_') for a in e.atoms)
-            for e in card.effects
-        )
-        if has_float: score += 0.6
+    has_destroy_threat = profile["destroy_count"] > 0
+    if has_destroy_threat:
+        for e in card.effects:
+            if e.trigger_condition in (
+                TriggerCondition.ON_DESTROYED,
+                TriggerCondition.ON_EFFECT_DESTROYED,
+                TriggerCondition.ON_BATTLE_DESTROYED,
+                TriggerCondition.ON_DESTROYED_BY_OPPONENT,
+                TriggerCondition.ON_DESTROYED_BY_OPPONENT_EFFECT,
+                TriggerCondition.ON_SENT_TO_GY,
+            ):
+                for a in e.atoms:
+                    if a.type and a.type in (
+                        "SS_FROM_DECK", "SS_SELF_FROM_DECK",
+                        "SS_FROM_GY", "SS_SELF_FROM_GY",
+                        "SS_FROM_BANISH", "SS_SELF_FROM_BANISH",
+                        "SS_FROM_HAND", "SS_SELF_FROM_HAND",
+                        "SEARCH_EXACT_NAME", "SEARCH_ARCHETYPE", "SEARCH_ANY_CARD",
+                    ):
+                        found_on_destruction_compensation = True
+                        val = (a.base_value or 0) * (a.quality_multiplier or 1.0) * 0.30
+                        compensation_value += val
+                        break
+        if found_on_destruction_compensation:
+            card.has_on_destruction_compensation = True
+        if compensation_value > 0:
+            score += min(compensation_value, 2.0)  # 上限2.0
+        else:
+            # fallback: 使用旧版简单检测（仅当对手有破坏威胁时）
+            has_float = any(
+                e.trigger_condition.name in ('ON_DESTROYED','ON_SENT_TO_GY','ON_BANISHED','ON_TRIBUTED')
+                and any(a.type and a.type.startswith('SS_') for a in e.atoms)
+                for e in card.effects
+            )
+            if has_float: score += 0.6
 
     # === 触发条件本身的DB脆弱性（Trigger Condition Disruption, §6.1 P17修复）===
     for e in card.effects:
