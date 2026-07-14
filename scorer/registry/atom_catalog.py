@@ -179,6 +179,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "MULTI_ATTACK":             AtomSpec("MULTI_ATTACK", 1.5, "battle", []),
     "EXTRA_ATTACK":             AtomSpec("EXTRA_ATTACK", 1.5, "battle", []),
     "DIRECT_ATTACK":            AtomSpec("DIRECT_ATTACK", 1.0, "battle", []),
+    # P60-TI-ALIGN: LP_BATTLE_DAMAGE——给予战斗伤害（spec §2.4.2 atom→trigger表：LP_BATTLE_DAMAGE→ON_BATTLE_DAMAGE）
+    "LP_BATTLE_DAMAGE":         AtomSpec("LP_BATTLE_DAMAGE", 0.8, "battle", ["ON_BATTLE_DAMAGE"]),
     "PIERCING_DAMAGE":          AtomSpec("PIERCING_DAMAGE", 0.5, "battle", []),
     "CHANGE_BATTLE_POSITION":   AtomSpec("CHANGE_BATTLE_POSITION", 0.8, "battle", ["ON_BATTLE_PHASE"]),
     "BATTLE_POSITION_CHANGE":   AtomSpec("BATTLE_POSITION_CHANGE", 0.6, "battle", []),

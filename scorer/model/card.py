@@ -838,6 +838,8 @@ class AtomEffect:
     search_precision_multiplier: float = 0.0  # 0.0=未设置, 否则=SEARCH子类型乘数/1.5
     # P59新增·PLACE放置方向乘数（placement_face_down_multiplier）
     placement_face_down: bool | None = None  # True=盖放, False=表侧表示放置, None=未明确默认折中
+    # P60-TI-ALIGN: destroyed_card_type过滤维度（spec §2.4.2 atom_matches_trigger：区分破坏怪兽/魔法/陷阱）
+    destroyed_card_type: str = ""  # "MONSTER" / "SPELL" / "TRAP" / "ANY" / ""（未指定=ANY）
     # P44-DIV-5: COND→timing_window 条件联动折扣（per-atom timing_window乘数，由acc.py的cond_timing_discount设置）
     timing_window_multiplier: float = 1.0
 

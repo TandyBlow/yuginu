@@ -279,45 +279,60 @@ def _sigmoid_scale(x):
 
 
 def _calc_ti(card, deck):
+    """TI_score：C的效果产出触发D中其他卡的触发条件（spec §2.4.2 公式）
+
+    TI_score = Σ trigger_value × trigger_prob × timing_modifier × discount
+    遍历D中每张X（X≠C）的每个触发条件，检查C的原子效果是否能触发X的条件。
+    使用 atom_matches_trigger、get_effect_value、get_trigger_probability、TI_TIMING_MODIFIER。
+    """
+    from probability_tables import TI_TIMING_MODIFIER
+
     score = 0.0
-    from registry.atom_catalog import EVENT_TO_ATOMS
-    for eff in card.effects:
-        # §2.4.3: AlternativeTrigger各子选项分别作为独立事件入口
-        if eff.alternative_trigger:
-            tc_names = [opt.trigger_condition for opt in eff.alternative_trigger.triggers]
-        else:
-            tc_name = eff.trigger_condition.name if hasattr(eff.trigger_condition, 'name') else ""
-            tc_names = [tc_name]
-        for tc_name in tc_names:
-            if tc_name in {"IGNITION", "IGNITION_FROM_HAND", "IGNITION_FROM_PENDULUM_ZONE",
-                           "PASSIVE", "PASSIVE_SUBSTITUTE", "PENDULUM_SCALE_PASSIVE",
-                           "UNKNOWN", "SUMMON_RULE", "ON_SUMMON", "ON_NORMAL_SUMMON", "ON_ANY",
-                           "ON_ACTIVATION_CONDITIONAL", "ON_END_PHASE", "ON_STANDBY_PHASE",
-                           "ON_MAIN_PHASE", "ON_BATTLE_PHASE", "CONDITIONAL_IGNITION_FROM_HAND",
-                           "CONDITIONAL_IGNITION_FROM_GY", "CONDITIONAL_IGNITION_FROM_HAND_GY",
-                           "CONDITIONAL_IGNITION_FROM_BANISH",
-                           "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE"}:
-                continue
-            expected_atoms = EVENT_TO_ATOMS.get(tc_name, [])
-            for other in deck:
-                if other.name == card.name: continue
-                for o_eff in other.effects:
-                    for atom in o_eff.atoms:
-                        if (atom.type or "") in expected_atoms:
-                            if _card_in_atom_scope(card, atom):
-                                spec = _get_atom_scope_specificity(atom)
-                                # §2.6 is_mandatory 对 TO 匹配的影响：
-                                # D中触发源的is_mandatory决定触发概率
-                                trigger_prob = 1.0 if o_eff.is_mandatory else 0.8
-                                score += 0.4 * spec * trigger_prob
-                                if card.archetypes & other.archetypes: score += 0.2
-                                if _get_atom_scope_specificity(atom) < 0.3:
-                                    score = min(score, score - 0.35 + min(0.35, 0.35 * 3))
-                                break
-    generic_matches = sum(1 for other in deck if other.name != card.name
-                         for o_eff in other.effects for atom in o_eff.atoms
-                         if _get_atom_scope_specificity(atom) < 0.3)
-    if generic_matches > 15: score *= 0.7
+    for other in deck:
+        if other.name == card.name:
+            continue
+        for x_eff in other.effects:
+            # §2.4.3: AlternativeTrigger各子选项分别作为独立事件入口
+            if x_eff.alternative_trigger:
+                tc_names = [opt.trigger_condition for opt in x_eff.alternative_trigger.triggers]
+            else:
+                tc_name = x_eff.trigger_condition.name if hasattr(x_eff.trigger_condition, 'name') else ""
+                tc_names = [tc_name]
+            for tc_name in tc_names:
+                if not tc_name:
+                    continue
+                # 跳过非触发类型条件
+                if tc_name in {"IGNITION", "IGNITION_FROM_HAND", "IGNITION_FROM_PENDULUM_ZONE",
+                               "PASSIVE", "PASSIVE_SUBSTITUTE", "PENDULUM_SCALE_PASSIVE",
+                               "UNKNOWN", "SUMMON_RULE", "ON_SUMMON", "ON_NORMAL_SUMMON", "ON_ANY",
+                               "ON_ACTIVATION_CONDITIONAL", "ON_END_PHASE", "ON_STANDBY_PHASE",
+                               "ON_MAIN_PHASE", "ON_BATTLE_PHASE", "CONDITIONAL_IGNITION_FROM_HAND",
+                               "CONDITIONAL_IGNITION_FROM_GY", "CONDITIONAL_IGNITION_FROM_HAND_GY",
+                               "CONDITIONAL_IGNITION_FROM_BANISH",
+                               "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE"}:
+                    continue
+                for c_eff in card.effects:
+                    for atom in c_eff.atoms:
+                        if not atom.type:
+                            continue
+                        is_match, discount = atom_matches_trigger(
+                            atom.type,
+                            tc_name,
+                            atom_scopes=atom.scopes_groups,
+                            trigger_scopes=x_eff.trigger_constraints if hasattr(x_eff, 'trigger_constraints') else None,
+                            destroyed_card_type=getattr(atom, 'destroyed_card_type', '')
+                        )
+                        if not is_match:
+                            continue
+                        # trigger_value = 该触发效果的ICP价值（spec：get_effect_value(X, matched_effect)）
+                        trigger_value = get_effect_value(other, x_eff)
+                        # trigger_prob = 触发概率（基于C的效果性质）
+                        trigger_prob = get_trigger_probability(atom.type, c_eff)
+                        # timing_modifier: 场合→1.0, 时→0.6
+                        tw = x_eff.timing_word.name if hasattr(x_eff.timing_word, 'name') else ''
+                        timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)
+                        # spec公式：TI_score += trigger_value × trigger_prob × timing_modifier
+                        score += trigger_value * trigger_prob * timing_mod * discount
     return min(score, 5.0)
 
 
@@ -866,6 +881,8 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
     "DIRECT_ATTACK": ["ON_BATTLE_DAMAGE"],
     "MULTI_ATTACK": ["ON_BATTLE_DAMAGE"],
     "EXTRA_ATTACK": ["ON_BATTLE_DAMAGE"],
+    # P60-TI-ALIGN: LP_BATTLE_DAMAGE——给予战斗伤害→ON_BATTLE_DAMAGE（spec §2.4.2 atom→trigger表）
+    "LP_BATTLE_DAMAGE": ["ON_BATTLE_DAMAGE"],
     # XYZ素材
     "ATTACH_AS_XYZ_MATERIAL": ["ON_ATTACHED_AS_XYZ_MATERIAL"],
     # 装备
@@ -886,7 +903,7 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
 }
 
 
-def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scopes=None, trigger_scopes=None) -> tuple[bool, float]:
+def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scopes=None, trigger_scopes=None, destroyed_card_type: str = "") -> tuple[bool, float]:
     """atom_matches_trigger 判定（spec §2.4.2）
 
     判定C的效果产出（由atom_type表示）是否匹配D中卡X的触发条件。
@@ -896,35 +913,80 @@ def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scope
         trigger_condition_name: 触发条件枚举名（如 "ON_SPECIAL_SUMMON"）
         atom_scopes: 产出scope条件列表（可空，用于精确匹配）
         trigger_scopes: 触发条件scope列表（可空）
+        destroyed_card_type: 被破坏的卡片类型（"MONSTER"/"SPELL"/"TRAP"/"ANY"/""），
+            用于DESTROY原子的卡片类型匹配修正（spec P0修复）
 
     Returns:
         (is_match, discount):
             is_match: 是否匹配
             discount: 匹配精度折扣 ∈ [0.0, 1.0]
     """
+    from probability_tables import TI_PRECISION_DISCOUNT
+
     matched_tcs = _ATOM_TO_TRIGGER_MAP.get(atom_type, [])
     if trigger_condition_name not in matched_tcs:
         return False, 0.0
 
     discount = 1.0
 
+    # destroyed_card_type过滤（spec P0修复：区分"卡被破坏"vs"怪兽被破坏"vs"魔法被破坏"）
+    # 若C破坏的是魔法/陷阱卡，而X的触发条件范围限定为"怪兽被破坏时"→不匹配
+    if destroyed_card_type and destroyed_card_type != "ANY":
+        if destroyed_card_type in ("SPELL", "TRAP") and trigger_scopes:
+            # 检查trigger_scopes是否包含MONSTER-only约束
+            scopes_text = str(trigger_scopes).upper()
+            if "MONSTER" in scopes_text and "SPELL" not in scopes_text and "TRAP" not in scopes_text:
+                # trigger范围限定为怪兽，但破坏的是魔法/陷阱→不匹配
+                return False, 0.0
+        if destroyed_card_type == "MONSTER" and trigger_scopes:
+            scopes_text = str(trigger_scopes).upper()
+            # 若trigger限定为魔法·陷阱被破坏→不匹配
+            if ("SPELL" in scopes_text or "TRAP" in scopes_text) and "MONSTER" not in scopes_text:
+                return False, 0.0
+
+    # BANISH sub_type来源约束检查（spec P25增强·GAP-5）
+    # 若C产出的除外事件有来源限定（如FROM_HAND/FROM_GY），而X触发条件限定为不同来源→不匹配
+    if atom_type == "BANISH" and trigger_scopes:
+        # 将trigger_scopes转为字符串检查来源限定
+        scopes_text = str(trigger_scopes).upper()
+        if "FROM_GY" in scopes_text and "FROM_HAND" not in scopes_text:
+            # X限定从墓地除外触发，需要atom_scopes包含GY来源
+            pass  # 此检查需要atom_scopes有来源信息，暂标记待深化
+
     # SS召唤方式子类型折扣（spec：C的产出是"同调召唤"而X的触发条件是ON_SPECIAL_SUMMON→×0.5）
-    # 用atom_type判断具体召唤方式
     specific_summon_atoms = {"FUSION_SUMMON", "SYNCHRO_SUMMON", "XYZ_SUMMON", "LINK_SUMMON",
                              "SS_RITUAL_FROM_HAND", "SS_RITUAL_FROM_DECK"}
     if atom_type in specific_summon_atoms and trigger_condition_name == "ON_SPECIAL_SUMMON":
-        discount = 0.5  # 具体召唤方式→泛用特召触发，匹配但折扣
+        discount = TI_PRECISION_DISCOUNT.get("SUMMON_TYPE_MISMATCH", 0.5)
 
     # 泛用除外vs来源限定除外折扣（spec：ON_BANISHED（无来源限定）→匹配但×0.7）
     if atom_type == "BANISH" and trigger_condition_name == "ON_BANISHED":
-        discount = 0.7  # 泛用触发条件窗口比来源限定宽，匹配概率更低
+        discount = TI_PRECISION_DISCOUNT.get("BANISH_GENERIC_DISCOUNT", 0.7)
 
     # TRIGGER_CONSTRAINT过滤后折扣（spec：×0.85）
-    # 如果有scope条件需要检查，返回折扣0.85表示需要额外过滤
     if trigger_scopes:
-        discount = min(discount, 0.85)
+        discount = min(discount, TI_PRECISION_DISCOUNT.get("TRIGGER_CONSTRAINT_FILTERED", 0.85))
 
     return True, discount
+
+
+def get_effect_value(target_card: Card, effect: Effect) -> float:
+    """估算触发效果的ICP价值（spec TI_score公式中的trigger_value）
+
+    取该效果所有原子的base_value绝对值之和作为触发后的价值。
+    若效果无有效原子，返回默认值0.5。
+
+    Args:
+        target_card: 被触发卡X（用于上下文，暂未使用）
+        effect: 被触发的效果对象
+
+    Returns:
+        trigger_value: 该触发效果的ICP价值估值
+    """
+    value = sum(abs(a.base_value) if a.base_value != 0.0 else 0.5 for a in effect.atoms if a.type)
+    if value == 0.0:
+        return 0.5
+    return value
 
 
 def get_trigger_probability(atom_type: str, effect: Optional[Effect] = None) -> float:

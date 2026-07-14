@@ -410,6 +410,8 @@ TI_PRECISION_DISCOUNT = {
     "UNCERTAIN_ADDITIONAL_CONDITION": 0.7,  # 附加条件明显但数据不足
     "PURE_TYPE_MATCH": 1.0,                  # 无附加条件（纯类型匹配）
     "TRIGGER_CONSTRAINT_FILTERED": 0.85,     # 有TriggerConstraint过滤后仍然匹配
+    "SUMMON_TYPE_MISMATCH": 0.5,             # 具体召唤方式→泛用特召触发（spec：同调召唤产出→ON_SPECIAL_SUMMON×0.5）
+    "BANISH_GENERIC_DISCOUNT": 0.7,          # 泛用除外触发（ON_BANISHED无来源限定×0.7）
 }
 
 
