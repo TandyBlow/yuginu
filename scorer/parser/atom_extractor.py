@@ -149,6 +149,8 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
 
     # P56-ARCH-4: 后处理
     annotate_data_source(atoms)
+    # P44-GAP-3C: "各" AND来源检测
+    _annotate_source_locations_and(text, atoms)
 
     return atoms
 
@@ -572,3 +574,17 @@ def annotate_data_source(atoms: list) -> list:
         if isinstance(atom, AtomEffect) and atom.data_source_layer == "L0_TEXT_EXTRACTABLE":
             atom.data_source_layer = _ATOM_SOURCE_LAYERS.get(atom.type, "L0_TEXT_EXTRACTABLE")
     return atoms
+
+
+def _annotate_source_locations_and(text: str, atoms: list) -> None:
+    """P44-GAP-3C: 检测"各"AND来源模式，标记source_locations_and
+
+    当效果文本包含"从手卡·卡组·墓地各把1只"等AND关系来源描述时，
+    将对应原子的source_locations_and标记为True。
+    """
+    # 对应spec中的"各"提取正则：`从.{0,30}各.{0,5}(把|将)`
+    if not re.search(r'从.{0,30}各.{0,5}(?:把|将)', text):
+        return
+    for atom in atoms:
+        if isinstance(atom, AtomEffect) and len(atom.source_locations) >= 2:
+            atom.source_locations_and = True
