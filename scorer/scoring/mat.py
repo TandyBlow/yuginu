@@ -310,6 +310,41 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
                     active_disruption += 1.5 * surprise_premium
     score += min(active_disruption, 2.5)
 
+    # === P41-11新增·仪式召唤出场前干扰窗口（Pre-Summon Disruption Window） ===
+    # 仪式召唤是多阶段过程：发动仪式魔法→支付cost→仪式召唤，
+    # 任一阶段被反制则C无法出场。当前DB仅评估"C在场时的贯穿力"。
+    if card.monster_type == MonsterType.RITUAL and card.ritual_spell_required:
+        # 对手有NEGATE_SUMMON或NEGATE_ACTIVATION效果且spell_speed≥3 → 可反制仪式召唤
+        ritual_interference_count = 0
+        for o_card in opp:
+            for o_eff in o_card.effects:
+                for o_a in o_eff.atoms:
+                    if o_a.type in ("NEGATE_SUMMON", "NEGATE_ACTIVATION"):
+                        if o_eff.spell_speed >= 3:
+                            ritual_interference_count += 1
+                            break
+                    if o_a.type == "NEGATE_ACTIVATION_AND_DESTROY" and o_eff.spell_speed >= 3:
+                        ritual_interference_count += 1
+                        break
+        if ritual_interference_count > 0:
+            score = max(0.0, score - 0.15 * ritual_interference_count)
+
+    # "不用仪式召唤不能特殊召唤" → 仪式魔法发动阶段也可被反击陷阱反制
+    if hasattr(card, 'effect_text') and card.effect_text and '不用仪式召唤不能特殊召唤' in card.effect_text:
+        ritual_spell_disruption_count = 0
+        for o_card in opp:
+            if o_card.card_type == CardType.TRAP:
+                ct = getattr(o_card, 'trap_type', None)
+                if ct is not None and ct.name == 'COUNTER':
+                    for o_eff in o_card.effects:
+                        for o_a in o_eff.atoms:
+                            if o_a.type in ("NEGATE_ACTIVATION", "NEGATE_ACTIVATION_AND_DESTROY",
+                                            "NEGATE_SUMMON", "NEGATE"):
+                                ritual_spell_disruption_count += 1
+                                break
+        if ritual_spell_disruption_count > 0:
+            score = max(0.0, score - 0.2 * ritual_spell_disruption_count)
+
     return clamp(score, 0, 10)
 
 
