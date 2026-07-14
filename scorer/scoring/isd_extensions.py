@@ -1365,3 +1365,361 @@ def two_stage_gy_banish_isd(card: Card, deck: list[Card], base_isd: float) -> fl
     ISD_ED = ISD_stage1 * reachability
 
     return ISD_ED
+
+
+# ===== §4.1.2: 召唤方式可用性 (Summon Method Availability) =====
+
+
+def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
+    """
+    计算额外卡组怪兽的召唤方式可用性（spec §4.1.2）:
+    针对融合/同调/超量/链接怪兽，分别检查D中是否满足该类召唤的素材条件。
+
+    返回值 ∈ [0.0, 1.5]，值越大表示该召唤方式在D中越容易满足。
+    非额外卡组怪兽返回0.0。
+    """
+    if card.monster_type not in (MonsterType.FUSION, MonsterType.SYNCHRO,
+                                   MonsterType.XYZ, MonsterType.LINK):
+        return 0.0
+
+    import re
+    availability = 0.0
+
+    if card.monster_type == MonsterType.FUSION:
+        # --- 融合 ---
+        # 自身有"把自己场上...送入墓地...从额外卡组特殊召唤（视为融合召唤）"效果
+        has_self_fusion = any(
+            a.type == 'SS_SELF_FROM_EXTRA_DECK' or a.type == 'SELF_FUSION'
+            for eff in card.effects
+            for a in eff.atoms
+        )
+        # 也检查效果文本中的自融合模式
+        if not has_self_fusion:
+            et = card.effect_text or ''
+            has_self_fusion = bool(re.search(
+                r'(?:把自己场上|从自己场上).{0,30}(?:送入墓地|解放).{0,30}(?:从额外卡组特殊召唤|从额外卡组.*特殊召唤)',
+                et
+            )) and '视为融合召唤' in et
+        if has_self_fusion:
+            availability = 1.0  # spec: self-fusion → availability = 1.0
+
+    elif card.monster_type == MonsterType.SYNCHRO:
+        # --- 同调 ---
+        target_level = card.level or 0
+        if target_level > 0:
+            # 统计D中的调整怪兽及其等级
+            tuners_in_D = [
+                m for m in deck
+                if m.card_type == CardType.MONSTER and m.is_tuner and m.level is not None
+            ]
+            non_tuners_in_D = [
+                m for m in deck
+                if m.card_type == CardType.MONSTER and not m.is_tuner and m.level is not None
+            ]
+            if tuners_in_D and non_tuners_in_D:
+                # 检查能否凑出目标等级
+                combos = 0
+                for tuner in tuners_in_D:
+                    for non_tuner in non_tuners_in_D:
+                        if tuner.level + non_tuner.level == target_level:
+                            combos += 1
+                # 每种组合 +0.05（上限+0.5）
+                availability += min(combos * 0.05, 0.5)
+
+            # 有能从卡组/手卡拉出调整的卡 → +0.1 each
+            tuner_pullers = 0
+            for other in deck:
+                if other.name == card.name:
+                    continue
+                for eff in other.effects:
+                    for a in eff.atoms:
+                        if a.type and a.type.startswith('SS_FROM_'):
+                            # 检查scope是否为调整怪兽
+                            for sg in (a.scopes_groups or []):
+                                for s in sg:
+                                    if s.scope_type == 'TUNER' or (
+                                        s.scope_type == 'MONSTER_CARD_TYPE_SINGLE'
+                                        and s.value == 'TUNER'
+                                    ):
+                                        tuner_pullers += 1
+                                        break
+                                else:
+                                    continue
+                                break
+            # 也检查效果文本中是否含"调整"关键词的特召
+            for other in deck:
+                if other.name == card.name:
+                    continue
+                ot = other.effect_text or ''
+                if re.search(r'调整.{0,10}(?:特殊召唤|从卡组|从手卡)', ot):
+                    tuner_pullers += 1
+            availability += tuner_pullers * 0.1
+
+        availability = min(availability, 1.5)
+
+    elif card.monster_type == MonsterType.XYZ:
+        # --- 超量 ---
+        target_rank = card.rank or 0
+        if target_rank > 0:
+            # 统计D中每个等级的怪兽数量
+            level_counts: dict[int, int] = {}
+            for m in deck:
+                if m.card_type == CardType.MONSTER and m.level is not None:
+                    level_counts[m.level] = level_counts.get(m.level, 0) + 1
+            count_at_rank = level_counts.get(target_rank, 0)
+            # 若目标Rank = L 且 count(L) ≥ 3 → +0.3
+            if count_at_rank >= 3:
+                availability += 0.3
+
+        # 有"叠光"类效果的卡 → +0.4
+        has_overlay_effect = False
+        for other in deck:
+            if other.name == card.name:
+                continue
+            ot = other.effect_text or ''
+            if re.search(r'(?:叠放|重叠).{0,10}(?:超量召唤|XYZ召唤)', ot):
+                has_overlay_effect = True
+                break
+            if re.search(r'升阶魔法|RUM|Rank.?Up', ot, re.IGNORECASE):
+                has_overlay_effect = True
+                break
+        if has_overlay_effect:
+            availability += 0.4
+
+        availability = min(availability, 1.5)
+
+    elif card.monster_type == MonsterType.LINK:
+        # --- 链接 ---
+        # 计算D中所有卡的"单卡产场值"（SS + TOKEN），取中位数
+        field_values: list[float] = []
+        for other in deck:
+            val = 0.0
+            for eff in other.effects:
+                for a in eff.atoms:
+                    if a.type == 'SS_TOKEN':
+                        val += a.quantity if hasattr(a, 'quantity') and a.quantity else 1.0
+                    elif a.type and a.type.startswith('SS_'):
+                        val += 1.0  # 每张特召卡至少贡献1场值
+            field_values.append(val)
+
+        if field_values:
+            sorted_vals = sorted(field_values)
+            n = len(sorted_vals)
+            median = sorted_vals[n // 2] if n % 2 == 1 else (
+                sorted_vals[n // 2 - 1] + sorted_vals[n // 2]
+            ) / 2.0
+            # 若中位数 ≥ 2 → +0.3；≥ 3 → +0.5
+            if median >= 3.0:
+                availability += 0.5
+            elif median >= 2.0:
+                availability += 0.3
+
+        availability = min(availability, 1.5)
+
+    return availability
+
+
+# ===== §4.1.2.2: 素材可达性 (Material Reachability) =====
+
+
+def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
+    """
+    计算额外卡组怪兽的素材可达性（spec §4.1.2.2）:
+    分析D中满足各素材约束条件的卡密度，返回原始可达性值（未标准化）。
+
+    包含四个维度：
+    1. 命名素材可达性（named_materials）
+    2. ATK范围素材可达性（atk_min/atk_max）
+    3. 字段素材可达性（archetype_restriction）
+    4. 种族/属性约束素材可达性（race_restriction/attribute_restriction）
+
+    返回值 ∈ [0.0, +∞)，由调用方标准化到 [0, 1]。
+    """
+    mat = card.material_requirement
+    if mat is None:
+        return 0.0
+
+    material_reachability = 0.0
+
+    # --- 1. 命名素材可达性 ---
+    named_materials = mat.named_materials
+    if mat.named_material and mat.named_material not in named_materials:
+        named_materials = [mat.named_material] + named_materials
+    if named_materials:
+        for named in named_materials:
+            # 检查D中是否有该卡名的卡
+            found_in_D = False
+            for X in deck:
+                if X.name == named:
+                    material_reachability += 1.0
+                    found_in_D = True
+                    break
+            # 检查D中是否有卡能检索该命名素材
+            has_searcher_for_named = False
+            for X in deck:
+                if X.name == card.name:
+                    continue
+                for eff in X.effects:
+                    for a in eff.atoms:
+                        if a.type and a.type.startswith('SEARCH'):
+                            if named in str(a.target or '') or named in str(a.scopes_groups or ''):
+                                material_reachability += 1.5
+                                has_searcher_for_named = True
+                                break
+                    if has_searcher_for_named:
+                        break
+            # 若该命名素材自身可从卡组被检索
+            if found_in_D:
+                for X in deck:
+                    if X.name == named:
+                        continue
+                    for eff in X.effects:
+                        for a in eff.atoms:
+                            if a.type and a.type.startswith('SEARCH'):
+                                if named in str(a.target or '') or named in str(a.scopes_groups or ''):
+                                    material_reachability += 2.0
+                                    break
+                        else:
+                            continue
+                        break
+
+    # --- 2. ATK范围素材可达性 ---
+    if mat.atk_min is not None or mat.atk_max is not None:
+        qualifying_count = 0
+        monsters_in_D = [m for m in deck if m.card_type == CardType.MONSTER]
+        for X in monsters_in_D:
+            atk = X.atk if X.atk != "?" and X.atk is not None else 1500
+            if (mat.atk_min is None or atk >= mat.atk_min) and (mat.atk_max is None or atk <= mat.atk_max):
+                qualifying_count += 1
+        material_reachability += min(3.0, qualifying_count) * 0.5  # 最多+1.5
+
+    # --- 3. 字段素材可达性 ---
+    if mat.archetype_restriction:
+        arch_count = sum(
+            1 for c in deck
+            if c.card_type == CardType.MONSTER
+            and mat.archetype_restriction in c.archetypes
+        )
+        material_reachability += min(2.0, arch_count * 0.4)
+
+    # --- 4. 种族/属性约束素材可达性 ---
+    if mat.race_restriction or mat.attribute_restriction:
+        qualifying = 0
+        for X in deck:
+            if X.card_type != CardType.MONSTER:
+                continue
+            race_ok = not mat.race_restriction or X.race == mat.race_restriction
+            attr_ok = not mat.attribute_restriction or X.attribute == mat.attribute_restriction
+            if race_ok and attr_ok:
+                qualifying += 1
+        material_reachability += min(2.0, qualifying * 0.3)
+
+    return material_reachability
+
+
+def calculate_material_reachability_normalized(card: Card, deck: list[Card]) -> float:
+    """
+    计算标准化素材可达性（spec §4.1.2.2）:
+    material_reachability_normalized = clamp(material_reachability / 5.0, 0, 1)
+
+    返回值 ∈ [0, 1]。
+    """
+    raw = calculate_material_reachability(card, deck)
+    from utils import clamp as _clamp
+    return _clamp(raw / 5.0, 0.0, 1.0)
+
+
+def calculate_material_availability(
+    card: Card,
+    deck: list[Card],
+    specificity: float = 1.0,
+    summon_method_avail: float | None = None,
+) -> float:
+    """
+    计算额外卡组怪兽的综合素材可用性（spec §4.1.2.2）:
+
+    material_availability =
+        (specificity × 0.3 + summon_method_availability × 0.4 + material_reachability_normalized × 0.3)
+        × (1 if 该卡有自己的特殊召唤手段 else 0.5)
+        × (1 if 该卡无SUMMON_RULE约束 else 1.0)
+
+    参数:
+        card: 目标额外卡组怪兽
+        deck: 卡组
+        specificity: 素材约束specificity（由MaterialRequirement.specificity提供）
+        summon_method_avail: 召唤方式可用性（若为None则自动计算）
+
+    返回值 ∈ [0.0, 1.0]。
+    """
+    # summon_method_availability
+    if summon_method_avail is None:
+        sma = calculate_summon_method_availability(card, deck)
+    else:
+        sma = summon_method_avail
+    # sma ∈ [0.0, 1.5]，映射到[0.0, 1.0]以参与加权
+    sma_normalized = min(sma / 1.5, 1.0)
+
+    # material_reachability_normalized
+    mrn = calculate_material_reachability_normalized(card, deck)
+
+    # 基础加权
+    availability = specificity * 0.3 + sma_normalized * 0.4 + mrn * 0.3
+
+    # 自己有特殊召唤手段 → 不折扣；否则 ×0.5
+    has_self_ss = any(
+        a.type in ('SS_SELF_FROM_HAND', 'SS_SELF_FROM_GY', 'SS_SELF_FROM_HAND_GY',
+                   'SS_SELF_FROM_BANISH', 'SS_SELF_FROM_PENDULUM_ZONE',
+                   'SS_SELF_FROM_EXTRA_DECK')
+        for eff in card.effects
+        for a in eff.atoms
+    )
+    if not has_self_ss:
+        availability *= 0.5
+
+    # SUMMON_RULE约束已在specificity和material_reachability中体现，此处维持×1.0
+    # （保留公式结构供future refinement）
+
+    from utils import clamp as _clamp
+    return _clamp(availability, 0.0, 1.0)
+
+
+# ===== §4.1.2: 灵摆召唤可出性 =====
+
+
+def calculate_pendulum_summon_availability(card: Card, deck: list[Card]) -> float:
+    """
+    灵摆召唤的可出性（spec §4.1.2）:
+    灵摆召唤的可出性 = 0.7（基础）+ 0.3 × (D中有灵摆刻度能凑出目标等级的灵摆卡数 / D中灵摆卡总数)
+
+    返回值 ∈ [0.0, 1.0]，仅在card是灵摆怪兽时有效（非灵摆怪兽返回0.0）。
+    """
+    if card.pendulum_scale is None:
+        return 0.0
+
+    total_pendulum = sum(
+        1 for c in deck
+        if c.pendulum_scale is not None
+    )
+    if total_pendulum == 0:
+        return 0.7  # 基础值，无其他灵摆卡也能放置自身
+
+    target_level = card.level or 4
+    qualifying_pendulum = 0
+    for c in deck:
+        if c.pendulum_scale is not None:
+            # 灵摆怪兽有左右两个刻度
+            left_raw = getattr(c, 'pendulum_left', None)
+            right_raw = getattr(c, 'pendulum_right', None)
+            if left_raw is not None and right_raw is not None:
+                left_val = left_raw if isinstance(left_raw, (int, float)) else left_raw
+                right_val = right_raw if isinstance(right_raw, (int, float)) else right_raw
+                # 灵摆刻度能凑出目标等级：左刻度 < target_level < 右刻度
+                if left_val < target_level < right_val:
+                    qualifying_pendulum += 1
+            else:
+                # 仅有单刻度值（如pendulum_scale），无法区分左右
+                # 保守估计：每个灵摆卡有50%概率能凑出目标等级
+                qualifying_pendulum += 0.5
+
+    ratio = qualifying_pendulum / max(total_pendulum, 1)
+    return 0.7 + 0.3 * ratio

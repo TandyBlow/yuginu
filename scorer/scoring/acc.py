@@ -22,6 +22,11 @@ from scoring.isd_extensions import (
     named_card_requirement_isd_penalty,
     two_stage_gy_banish_isd,
     apply_use_restriction_with_xyz_change_exemption,
+    # §4.1.2 新增：召唤方式可用性、素材可达性、综合素材可用性
+    calculate_summon_method_availability,
+    calculate_material_reachability,
+    calculate_material_reachability_normalized,
+    calculate_material_availability,
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD
 
@@ -144,36 +149,26 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     
     if card.monster_type in (MonsterType.FUSION, MonsterType.SYNCHRO,
                                MonsterType.XYZ, MonsterType.LINK):
-        # 额外卡组怪兽 — 基于素材数量/约束粗略判断
-        base = 5.0
-        
-        # P28: 使用MaterialRequirement约束（若已提取）
+        # 额外卡组怪兽 — 基于§4.1.2/§4.1.2.2 material_availability 综合公式
+        # ISD_ED = 3.0 + 7.0 × material_availability
+        # 其中 material_availability 由 specificity、summon_method_availability、material_reachability 三者加权
         mat = card.material_requirement
         if mat is not None:
             # P28扩展·§4.1.2: fusion使用素材段independent specificity
             if card.monster_type == MonsterType.FUSION and mat.material_specificities:
-                # 复合specificity = min(各素材specificity) × 0.95^(n-1)
                 n_seg = len(mat.material_specificities)
                 spec = min(mat.material_specificities) * (0.95 ** (n_seg - 1))
-                # P56-FIX-6: 动态specificity修正（基于D密度）
                 spec = _apply_dynamic_specificity(spec, mat, card, deck)
             else:
                 spec = mat.material_specificity
-                # P56-FIX-6: 动态specificity修正（基于D密度）
                 spec = _apply_dynamic_specificity(spec, mat, card, deck)
-            # specificity∈[0,1]，值越低约束越具体→ISD惩罚越大
-            # ❌ 无约束(spec=1.0) → base无变化
-            # 🔒 高约束(spec接近0) → ISD大幅降低
-            base = 3.0 + 7.0 * spec  # 映射到[3.0, 10.0]
-            
-            # 素材数惩罚（与specificity互补）
-            if mat.min_count >= 4:
-                base -= 1.5
-            elif mat.min_count == 3:
-                base -= 0.8
+            # §4.1.2: 使用综合 material_availability 公式替换老旧的纯 specificity 映射
+            sma = calculate_summon_method_availability(card, deck)
+            ma = calculate_material_availability(card, deck, specificity=spec, summon_method_avail=sma)
+            base = 3.0 + 7.0 * ma  # 映射到[3.0, 10.0]
         else:
             # 回退：从效果文本中粗略提取素材约束（原有逻辑）
-            # P47-SYSFIX-GAP11: 融合怪兽ISD根据素材约束细化
+            base = 5.0
             if card.monster_type == MonsterType.FUSION:
                 et = card.effect_text
                 exact_names = len(re.findall(r'\u300c([^\u300d]+)\u300d', et.split('\u3000')[0] if '\u3000' in et else et[:100]))
@@ -184,7 +179,6 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
                 base -= min(archetype_mats * 0.5, 1.5)
                 if mat_total >= 3:
                     base -= (mat_total - 2) * 0.8
-                # P47-SYSFIX-GAP12: 融合魔法可达性
                 fusion_enablers = sum(1 for other in deck
                                      if other.name != card.name
                                      for eff in other.effects
@@ -198,21 +192,18 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
                 if fusion_enablers > 0 or has_fusion_spell:
                     base += min(fusion_enablers * 0.3 + (0.5 if has_fusion_spell else 0), 1.5)
             elif card.monster_type == MonsterType.SYNCHRO:
-                # 同调：粗略估算素材约束
-                base -= 0.0  # 同调素材相对宽松，不额外惩罚
+                base -= 0.0
             elif card.monster_type == MonsterType.LINK:
-                base += 0.5  # 链接召唤素材最灵活
-        
-        # 自我出场手段
+                base += 0.5
+        # 自我出场手段（绕过素材约束的限制）
         for eff in card.effects:
             if eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
                 base = max(base, 10.0)
-        # §2.4.1.7: IGNITION边界——cost从手卡发动（ISD≥9.5）
         for eff in card.effects:
             if getattr(eff, 'isd_modifier', '') == "can_activate_from_hand":
                 base = max(base, 9.5)
         if card.monster_type == MonsterType.LINK and mat is None:
-            base += 0.5  # 链接召唤素材最灵活（仅当未用MaterialRequirement时）
+            base += 0.5
         return base
     
     # 主卡组怪兽
@@ -438,13 +429,20 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     if multi_step_isd > 0:
         base = max(base, multi_step_isd)
     
-    # P57-FIX-7: 灵摆效果ISD两阶段出场评估
-    # 灵摆效果需要先能放置到灵摆区→stage1(ISD=9.5)×P(effect_available|placed)
+    # §4.1.2: 灵摆怪兽双路径ISD
+    # 作为怪兽的ISD = max(主卡组怪兽ISD, 灵摆召唤的可出性)
+    # 作为灵摆卡（从手卡直接放置到灵摆区）的ISD = PENDULUM_PLACEMENT_ISD
+    # ISD = max(作为怪兽的ISD, PENDULUM_PLACEMENT_ISD)
     if card.pendulum_scale is not None and card.pendulum_effects:
-        # 灵摆卡在怪兽区和灵摆区各有独立ISD，取max
-        # Use centralized constant from probability_tables.py
-        effective_isd = PENDULUM_PLACEMENT_ISD * 0.75
-        base = max(base, effective_isd)
+        from scoring.isd_extensions import calculate_pendulum_summon_availability
+        psa = calculate_pendulum_summon_availability(card, deck)
+        # 灵摆召唤的可出性 ∈ [0.7, 1.0]，映射到ISD标尺 [7.0, 10.0]
+        pendulum_summon_isd = 7.0 + 3.0 * (psa - 0.7) / 0.3  # 线性映射
+        # 作为怪兽的ISD取max(主卡组BaseISD, 灵摆召唤ISD)
+        if pendulum_summon_isd > base:
+            base = pendulum_summon_isd
+        # 作为灵摆卡（放置到灵摆区）的ISD = 9.5
+        base = max(base, PENDULUM_PLACEMENT_ISD)
 
     # P50-FIX-7: ISD同字段出场冲突修正（spec §4.1.1 全概率公式）
     for archetype in card.archetypes:
