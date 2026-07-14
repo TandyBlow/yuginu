@@ -15,7 +15,7 @@ from scoring.isd_extensions import (
     toon_isd_adjustment, xyz_change_path_bonus, counter_atk_estimate,
     xyz_overlay_alternative_isd, grave_vulnerability_bonus,
     demand_driven_accessibility_bonus, find_synchro_combinations,
-    summon_rule_cost_feasibility, banished_multi_step_isd, calculate_conditional_ISD,
+    summon_rule_cost_feasibility, tribute_accessibility, banished_multi_step_isd, calculate_conditional_ISD,
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD
 
@@ -123,44 +123,15 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     if is_summon_rule_self and card.monster_type not in (
         MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
     ):
-        # SUMMON_RULE主卡组特殊召唤怪兽
-        # ISD = 3.0 + cost_difficulty × 2.0
-        rule_cost = sum(
-            abs(c.base_value if hasattr(c, 'base_value') else 1.0)
-            for eff in card.effects for c in eff.costs
-        ) if any(eff.costs for eff in card.effects) else 1.0
-        base = clamp(3.0 + rule_cost * 2.0, 1.0, 9.0)
-        # P53-ARCH-9: summon_rule_cost_feasibility——基于N_expected和availability_factor
-        # 反映阈值型解放成本的内在难度（spec §3.4.5 SUMMON_RULE 应用项4）
-        threshold_feasibility = summon_rule_cost_feasibility(card)
-        # threshold_feasibility ∈ (0,1], 越小表示阈值越难满足
-        # 转换为ISD修正: 可行性高→+0~+0.8; 可行性低→-0.8~0
-        feasibility_bonus = (threshold_feasibility - 0.5) * 1.6
-        base += feasibility_bonus
-        # P53-FIX-4: summon_rule_cost_ease
-        # 公式: min(1.0, 0.15 + 0.3×(D中增加通召权卡数/40) + 0.6×(D中"可以作为N只解放"卡数/40) + 0.8×(D中能产生衍生物卡数/40))
-        has_extra_ns = any(
-            a.type == "NORMAL_SUMMON_COST_REDUCTION"
-            for other in deck if other.name != card.name
-            for eff in other.effects for a in eff.atoms
-        )
-        double_tribute_support = sum(
-            1 for other in deck if other.name != card.name
-            for eff in other.effects for a in eff.atoms
-            if a.type == "TRIBUTE_SUBSTITUTE_DOUBLE"
-        )
-        token_support = sum(
-            1 for other in deck if other.name != card.name
-            for eff in other.effects for a in eff.atoms if a.type == "SS_TOKEN"
-        )
-        d_size = max(len(deck), 1)
-        tribute_ease = min(1.0,
-                           0.15
-                           + 0.3 * (min(1, has_extra_ns * 2) / max(d_size / 40.0, 1))
-                           + 0.6 * (double_tribute_support / max(d_size / 40.0, 1))
-                           + 0.8 * (token_support / max(d_size / 40.0, 1)))
-        base += tribute_ease * 1.5
-        return clamp(base, 1, 10)
+        # P53-ARCH-9: SUMMON_RULE自身规则特召ISD (spec §4.1.1 line 8292-8301)
+        # ISD_summon_rule_self = clamp(
+        #     3.0 + summon_rule_cost_feasibility × 4.0 + tribute_accessibility × 3.0,
+        #     1.0, 10.0
+        # )
+        cost_feasibility = summon_rule_cost_feasibility(card)
+        ta = tribute_accessibility(card, deck)
+        base = clamp(3.0 + cost_feasibility * 4.0 + ta * 3.0, 1.0, 10.0)
+        return base
     
     # P30-ISSUE-3: 低等级固定密度分化修正
     if level == 1: level_isd_bonus = 1.0  # Lv1独享专属支援

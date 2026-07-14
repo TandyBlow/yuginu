@@ -236,12 +236,21 @@ def ritual_isd_adjustment(card: Card, deck: list[Card]) -> float:
     ISD_ritual = clamp(3.0 + ritual_spell_accessibility × 4.0
                        + tribute_accessibility × 3.0, 1.0, 10.0)
     返回完整的 ISD 值 [0.0, 10.0]（非仪式怪兽返回 0.0）。
+
+    spec §4.1.1（line 8262-8266）仪式魔法丢失时的兜底处理:
+    若 D 中无所需仪式魔法，且 ritual_spell_required 非空
+    → 该卡在 D 中不可用，ISD = 1.0（最低）。
     """
     if card.monster_type != MonsterType.RITUAL:
         return 0.0
 
     rsa = ritual_spell_accessibility(card, deck)
     ta = tribute_accessibility_dual_channel(card, deck)
+
+    # P39-FIX: 仪式魔法丢失时的兜底处理
+    # spec: 若 D 中无所需仪式魔法，且 ritual_spell_required 非空 → ISD = 1.0
+    if rsa == 0 and card.ritual_spell_required:
+        return 1.0
 
     isd = clamp(
         3.0
