@@ -7,7 +7,7 @@ ACC = 0.35 × ISD + 0.35 × Searchability + 0.30 × Conditions
 
 import re
 
-from model.card import Card, CardType, MonsterType, TriggerCondition
+from model.card import Card, CardType, MonsterType, SpellType, TriggerCondition
 from utils import clamp
 from scoring.isd_extensions import (
     ritual_isd_adjustment, ritual_source_restriction_multiplier, token_closed_loop_bonus,
@@ -136,15 +136,101 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: list[Card]) -
     return spec
 
 
+def _detect_implicit_activation_condition(card: Card) -> float:
+    """
+    §4.1.3.1: 检测隐式发动条件（P20修复·新增·§4.1.3.1）
+    检查魔法/陷阱卡的效果文本，推断是否隐含区域条件：
+    - 若效果的前段操作指定了特定区域（如"灵摆区域"、"主要怪兽区域"等）
+    - 且操作是破坏/去除/弹回
+    - 且无显式"才能发动"条件
+    → 推断隐式条件："该区域至少需要1张卡"
+
+    返回值: ISD扣分值（0.0表示无隐式条件，>0表示需要扣分）
+    """
+    et = card.effect_text or ''
+    # 如果已有显式条件（ON_ACTIVATION_CONDITIONAL），无需重复检测
+    for eff in card.effects:
+        if eff.trigger_condition == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
+            return 0.0
+    # 检测模式：区域 + 破坏/去除/弹回
+    zone_patterns = [
+        r'灵摆区域',
+        r'魔法与陷阱区域',
+        r'魔法陷阱区域',
+        r'主要怪兽区域',
+        r'怪兽区域',
+        r'场上(?!的这张卡)',
+    ]
+    operation_patterns = [
+        r'破坏',
+        r'除外',
+        r'弹回',
+        r'回到手卡',
+        r'回到卡组',
+        r'送去墓地',
+    ]
+    for zone in zone_patterns:
+        for op in operation_patterns:
+            if re.search(zone, et) and re.search(op, et):
+                # 检查是否已有"才能发动"条件覆盖
+                if re.search(r'的场合才能发动|才能发动', et):
+                    return 0.0
+                # "全部"关键词 → 隐式条件更强（如"双方的灵摆区域的卡全部破坏"）
+                if re.search(r'全部', et):
+                    return 1.5
+                return 1.0
+    return 0.0
+
+
 def _calculate_isd(card: Card, deck: list[Card]) -> float:
     """出场难度 (Inherent Summoning Difficulty)，得分越高越容易出场"""
     base = 10.0
     
     if card.card_type != CardType.MONSTER:
-        # 魔法/陷阱卡
-        base = 9.5
+        # §4.1.3 魔法·陷阱卡ISD
         if card.card_type == CardType.TRAP:
-            base -= 1.5  # 陷阱卡延迟发动
+            base = 8.0  # 陷阱卡延迟发动
+        else:
+            # §4.1.3: 魔法卡类型ISD差异化
+            st = getattr(card, 'spell_type', None)
+            if st == SpellType.RITUAL:
+                # 仪式魔法：ISD = 6.0 + 检索卡修正
+                base = 6.0
+                # 若 D 中有能检索仪式魔法/仪式怪兽的卡 → +1.0 each（上限+3.0）
+                ritual_search_bonus = 0.0
+                for other in deck:
+                    if other.name == card.name:
+                        continue
+                    for eff in other.effects:
+                        for a in eff.atoms:
+                            if a.type and 'SEARCH' in a.type:
+                                for sg in (a.scopes_groups or []):
+                                    for s in sg:
+                                        scope_val = getattr(s, 'value', '')
+                                        scope_type = getattr(s, 'scope_type', '')
+                                        if scope_type == 'CARD_TYPE' and scope_val in ('RITUAL', 'RITUAL_SPELL'):
+                                            ritual_search_bonus += 1.0
+                                            break
+                                    else:
+                                        continue
+                                    break
+                # 也检查效果文本中的仪式检索关键词
+                for other in deck:
+                    if other.name == card.name:
+                        continue
+                    ot = other.effect_text or ''
+                    if re.search(r'(?:仪式魔法|仪式怪兽).{0,10}(?:检索|加入手卡)', ot):
+                        ritual_search_bonus += 1.0
+                base += min(ritual_search_bonus, 3.0)
+            elif st == SpellType.FIELD:
+                base = 9.5  # 场地魔法：可直接发动，但会被对方场地顶掉
+            elif st == SpellType.QUICKPLAY:
+                base = 9.0  # 速攻魔法：通常只能在自己回合发动
+            else:
+                base = 10.0  # 通常·永续·装备等魔法卡：直接发动，无特殊要求
+        # §4.1.3.1: 隐式发动条件修正
+        implicit_penalty = _detect_implicit_activation_condition(card)
+        base -= implicit_penalty
         return base
     
     if card.monster_type in (MonsterType.FUSION, MonsterType.SYNCHRO,
