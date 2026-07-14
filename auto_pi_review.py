@@ -89,6 +89,18 @@ def commit_changes(x: int, iteration: int) -> bool:
             log(f"  [COMMIT] Cannot remove lock: {e}")
             return False
 
+    # Remove Windows reserved-name files that break git
+    for bad_name in ["nul", "NUL", "con", "CON", "prn", "PRN"]:
+        for root, dirs, files in os.walk("scorer"):
+            for f in files:
+                if f.lower() == bad_name.lower():
+                    bad_path = os.path.join(root, f)
+                    log(f"  [COMMIT] Removing reserved-name file: {bad_path}")
+                    try:
+                        os.remove(bad_path)
+                    except Exception:
+                        pass
+
     add_result = subprocess.run(
         ["git", "add", "scorer/"], capture_output=True, text=True,
         encoding="utf-8", errors="replace", cwd=os.getcwd()
