@@ -765,7 +765,7 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
         if '通常' in m.group(0) and '通常怪兽' in m.group(0):
 
-            req.extra_constraints = '必须是通常怪兽'
+            req.extra_constraints = ['必须是通常怪兽']
 
         return req
 
@@ -843,15 +843,13 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
             exclusion = m.group(4).strip()
 
-            req.extra_constraints = f'不能使用{exclusion}'
+            req.extra_constraints = [f'不能使用{exclusion}']
 
         if m.group(5):
 
             summon_method = m.group(5).strip()
 
-            existing = req.extra_constraints
-
-            req.extra_constraints = (existing + '；' if existing else '') + f'必须是{summon_method}召唤的怪兽'
+            req.extra_constraints.append(f'必须是{summon_method}召唤的怪兽')
 
         # P28扩展：第二字段前缀（排除后的字段，覆盖第一字段）
 
@@ -865,9 +863,7 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
         if '效果' in m.group(0) and '效果怪兽' in m.group(0):
 
-            existing = req.extra_constraints
-
-            req.extra_constraints = (existing + '；' if existing else '') + '必须是效果怪兽（不能是通常怪兽/TOKEN）'
+            req.extra_constraints.append('必须是效果怪兽（不能是通常怪兽/TOKEN）')
 
         # P28扩展：怪兽卡类型前缀检测（连接/灵摆/融合/同调/超量/仪式）
 
@@ -1178,10 +1174,10 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
         if '通常怪兽' in m.group(0):
 
-            req.extra_constraints = '必须是通常怪兽'
+            req.extra_constraints = ['必须是通常怪兽']
 
         # 单一素材段
-
+        
         req.material_specificities = [req.material_specificity]
 
         return req
@@ -1224,10 +1220,10 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
         if '通常怪兽' in m.group(0):
 
-            req.extra_constraints = '必须是通常怪兽'
+            req.extra_constraints = ['必须是通常怪兽']
 
         # 计算seg1 specificity（基于第一段设置过的约束字段）
-
+        
         seg1_spec = _compute_segment_specificity(req, exclude_archetype=False)
 
         _extract_fusion_material2(req, m.group(3))
@@ -1304,7 +1300,7 @@ def _extract_fusion_material2(req: MaterialRequirement, after: str):
 
             # 两素材不同种族→extra记录
 
-            req.extra_constraints = (req.extra_constraints + '；' if req.extra_constraints else '') + f'种族={race_m.group(1)}族'
+            req.extra_constraints.append(f'种族={race_m.group(1)}族')
 
     # 素材数（×N）
 

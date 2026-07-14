@@ -925,7 +925,7 @@ class MaterialRequirement:
     named_materials: list[str] = field(default_factory=list)  # 所有指定卡名素材列表
     # P45新增·spec §4.1.2: 场地魔法依赖
     requires_field_spell: bool = False  # 是否需要场地魔法
-    extra_constraints: str = ""  # 字符串型兜底字段
+    extra_constraints: list[str] = field(default_factory=list)  # 字符串型兜底字段（spec §4.1.2: List[str]）
     # P28: 超量素材字段
     rank: int | None = None              # 超量等级（第1捕获组）
     requires_same_level: bool = False    # 超量：要求所有素材同等级（默认True）
