@@ -1191,7 +1191,7 @@ def _use_restriction_penalty(card: Card, deck: list[Card] | None) -> float:
                     if tc_name in ("SUMMON_RULE", "RITUAL_CONDITION"):
                         continue
                     # 检查other是否可能使用C作为素材
-                    if any(a.type in ("SS_FROM_EXTRA_DECK", "SS_FUSION", "SS_SYNCHRO", "SS_XYZ", "SS_LINK")
+                    if any(a.type in ("SS_FROM_EXTRA_DECK", "FUSION_SUMMON", "SYNCHRO_SUMMON", "XYZ_SUMMON", "LINK_SUMMON")
                            for a in o_eff.atoms):
                         conflict += 0.3
             conflict = min(conflict / max(len(deck), 1), 1.0)
