@@ -22,8 +22,8 @@ COST_VERB_PATTERNS: list[tuple[str, str, float]] = [
     (r'(?:从自己|把)墓地的(\d+)张卡?除外', "COST_BANISH", -1.5),
     # 除外（从手卡）
     (r'(?:从手卡|把手卡)(\d+)张卡?除外', "COST_BANISH_FROM_HAND", -1.8),
-    # 支付LP——含「生命値」变体
-    (r'支付(\d+)(?:基本分|生命値)', "COST_LP", -0.0005),
+    # 支付LP——含「生命值」变体
+    (r'支付(\d+)(?:基本分|生命值)', "COST_LP", -0.0005),
     # LP减半
     (r'基本分变成一半', "COST_SELF_LP_HALF", -4.0),
     # 解放自身

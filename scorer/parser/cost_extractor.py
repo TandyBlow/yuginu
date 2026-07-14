@@ -150,7 +150,7 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=1,
                             availability_factor=_cost_avail(text, 'send_to_gy'),
                             condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
-    if m := re.search(r'支付(\d+)(?:基本分|生命値)', text):
+    if m := re.search(r'支付(\d+)(?:基本分|生命值)', text):
         costs.append(CostAtom(type="COST_LP", quantity=int(m.group(1)),
                             availability_factor=1.0, condition_rarity_penalty=0.0))
     # 泛用"除外才能发动"（跳过已匹配的BANISH_SELF位置子类型和自除外模式以及指定卡名除外cost）
