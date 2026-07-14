@@ -787,7 +787,12 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
 
     if not any(t and (t.startswith('SS_') or 'SUMMON' in t) for t in existing):
         if '特殊召唤' in text and not re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组)', text):
-            if '自己场上' in text:
+            # P58-FIX: Skip bare SS when '特殊召唤' is part of a multi-summon
+            # trigger condition (e.g. "召唤·反转召唤·特殊召唤の场合" or "召唤·特殊召唤的场合")
+            # — these describe events involving OTHER monsters, not this card's action.
+            if re.search(r'召唤(?:·反转召唤)?·特殊召唤', text):
+                pass
+            elif '自己场上' in text:
                 atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=0.8, source_locations={'HAND'}))
             elif '对方场上' in text:
                 atoms.append(AtomEffect(type='SS_FROM_GY', base_value=0.6, source_locations={'GY'}))

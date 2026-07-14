@@ -859,6 +859,8 @@ class AtomEffect:
     destroyed_card_type: str = ""  # "MONSTER" / "SPELL" / "TRAP" / "ANY" / ""（未指定=ANY）
     # P44-DIV-5: COND→timing_window 条件联动折扣（per-atom timing_window乘数，由acc.py的cond_timing_discount设置）
     timing_window_multiplier: float = 1.0
+    # P50-FIX-6: NEGATIVE_AURA的子类型——限制的具体行为（"CANNOT_ATTACK" / "CANNOT_ACTIVATE" / ""）
+    aura_type: str = ""
 
 
 @dataclass

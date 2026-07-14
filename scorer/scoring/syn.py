@@ -1536,12 +1536,23 @@ def _calc_trait_synergy(card, deck, card_db=None):
     if D_size <= 1:
         return 0.0
 
-    # === P50-FIX-3: 同字段怪兽竞争出场槽位 ===
-    has_field_limit = card.field_slot_limits and any(
-        archetype in card.field_slot_limits
-        for archetype in card.archetypes
-    )
-    slot_conflict_discount = 0.55 if has_field_limit else 1.0
+    # === P50-FIX-3: field_slot_conflict_discount（字段互斥对trait_synergy的负向修正）===
+    # 当C.field_slot_limits非空时，同字段卡之间的trait_synergy不能线性加和
+    # 因为共字段怪兽彼此竞争同一出场槽位，投入越多冲突越严重，边际协同递减
+    _arch_conflict_discounts: dict[str, float] = {}
+    if card.field_slot_limits and card.archetypes:
+        for arch in card.archetypes:
+            if arch in card.field_slot_limits:
+                limit = card.field_slot_limits[arch]
+                if limit == 1:
+                    discount = 0.40   # 最严重：同字段卡几乎互斥
+                elif limit == 2:
+                    discount = 0.60   # 中等冲突
+                elif limit == 3:
+                    discount = 0.75   # 轻微冲突
+                else:
+                    discount = 0.85   # limit≥4，轻度折扣
+                _arch_conflict_discounts[arch] = discount
 
     # === P41-12: Spirit矛盾检测 ===
     is_spirit_eff = card.is_spirit or card.inferred_spirit
@@ -1589,11 +1600,12 @@ def _calc_trait_synergy(card, deck, card_db=None):
 
         overlap = 0.0
 
-        # 1. 字段匹配（共字段）
+        # 1. 字段匹配（共字段）——含P50-FIX-3 field_slot_conflict_discount
         for arch in card.archetypes:
             if arch in X.archetypes:
-                overlap += 1.0
-                archetype_overlap_total += 1.0
+                _discount = _arch_conflict_discounts.get(arch, 1.0)
+                overlap += 1.0 * _discount
+                archetype_overlap_total += 1.0 * _discount
 
         # 2. 卡名级别协同（NAME_TREATED_AS_SPECIFIC_CARD 的协同路径）
         if card.treated_as_name:
@@ -1836,8 +1848,67 @@ def _calc_trait_synergy(card, deck, card_db=None):
             + (trait_synergy - trait_synergy_arch_part)
         )
 
+    # ==================== P50-FIX-6: lone_attacker_discount（ATK价值的上下文折扣） ====================
+    # 当C有NEGATIVE_AURA限制其他怪兽攻击时（如"其他的自己怪兽不能攻击宣言"），
+    # C的ATK从"额外打点"变为"唯一打点"——在场时牺牲了其他怪兽的战斗输出。
+    has_attack_restriction_aura = any(
+        eff.trigger_condition is not None
+        and eff.trigger_condition.name == "PASSIVE"
+        and any(
+            a.type == "NEGATIVE_AURA"
+            and (a.aura_type == "CANNOT_ATTACK" if hasattr(a, 'aura_type') and a.aura_type else True)
+            for a in eff.atoms
+        )
+        for eff in card.effects
+    )
+    if has_attack_restriction_aura:
+        lone_attacker_discount = 0.75
+        if card.atk and card.atk >= 3000:
+            lone_attacker_discount = 0.85
+        elif card.atk and card.atk >= 2500:
+            lone_attacker_discount = 0.80
+        # 折扣应用于trait_synergy中代表"多怪兽协同"的字段匹配部分
+        arch_match_part = archetype_overlap_total / max(D_size - 1, 1)
+        trait_synergy = (
+            arch_match_part * lone_attacker_discount
+            + (trait_synergy - arch_match_part)
+        )
+
     # ==================== 叠加Spirit折扣 ====================
     trait_synergy += spirit_penalty
+
+    # ==================== P23-G6: Named Reference Graph（指名关联参考图） ====================
+    # 对D中每张与C有指名关联的卡，计算named_reference_synergy
+    named_reference_synergy = 0.0
+    if hasattr(card, 'reference_graph_edges') and card.reference_graph_edges:
+        for edge in card.reference_graph_edges:
+            # edge: (target_name, edge_type, weight)
+            if isinstance(edge, (list, tuple)) and len(edge) >= 3:
+                target_name, edge_type, weight = edge[0], edge[1], edge[2]
+            elif isinstance(edge, (list, tuple)) and len(edge) == 2:
+                target_name, weight = edge[0], edge[1]
+                edge_type = "TO"
+            else:
+                continue
+            target_card = next(
+                (X for X in deck if X.name == target_name),
+                None
+            )
+            if target_card is not None and target_card.name != card.name:
+                named_reference_synergy += weight * 0.5
+    else:
+        # 无reference_graph_edges时，从named_references字段回退
+        for ref_name in card.named_references:
+            target_card = next(
+                (X for X in deck if X.name == ref_name),
+                None
+            )
+            if target_card is not None:
+                named_reference_synergy += 0.6 * 0.5  # 默认weight=0.6
+    # 归一化
+    if D_size > 1:
+        named_reference_synergy = named_reference_synergy / (D_size - 1)
+    trait_synergy += named_reference_synergy
 
     return max(trait_synergy, 0.0)
 

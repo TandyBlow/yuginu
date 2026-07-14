@@ -34,7 +34,14 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     # 「只要这张卡在场上存在，对方不能把魔法卡发动」
     if re.search(r'只要.{0,10}(?:存在|限).{0,20}(?:其他的|其他|对方|自己).{0,15}(?:不能|不可以)', text):
         if '这张卡' in text[:50]:
+            # 推断aura_type：检查文本是否涉及"攻击宣言"关键词
+            _aura_type = ""
+            if re.search(r'不能攻击', text):
+                _aura_type = "CANNOT_ATTACK"
+            elif re.search(r'不能(?:把|将).{0,10}(?:魔法|陷阱|效果)', text):
+                _aura_type = "CANNOT_ACTIVATE"
             atoms.append(AtomEffect(type='NEGATIVE_AURA', base_value=-1.5,
+                                    aura_type=_aura_type,
                                     scopes_groups=scopes, data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== P50-ARCH-1: PASSIVE_CONDITIONAL_SELF_DESTROY / RULE_DESTROY =====
