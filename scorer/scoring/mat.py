@@ -470,7 +470,12 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
     # P55-ARCH-3: CoLinkModel——连接状态影响VUL
     if card.monster_type and card.monster_type.name == "LINK" and card.link_arrow_count > 0:
         from probability_tables import estimate_linked_probability
-        P_linked = estimate_linked_probability(card.link_arrow_count, 0.3)
+        diagonal_arrows = {'↙', '↗', '↖', '↘'}
+        has_diag = any(a in diagonal_arrows for a in (card.link_arrows or set()))
+        P_linked = estimate_linked_probability(
+            card.link_arrow_count, 0.3,
+            has_diagonal_arrows=has_diag
+        )
         if P_linked > 0.5:
             score += min((P_linked - 0.5) * 2.0, 1.0)
         P_not_linked = 1.0 - P_linked

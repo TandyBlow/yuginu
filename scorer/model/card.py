@@ -1191,7 +1191,17 @@ class Card:
     trap_monster_atk: int | None = None
     trap_monster_def: int | None = None
     trap_monster_level: int | None = None
-    
+    # P52-ARCH-4: 成本即价值标记（Card级别，区别于CostAtom级别的同名字段）
+    cost_as_effect_flag: bool = False
+    # P52-ARCH-4: TI匹配时cost权重（默认0.30，标记后→0.70）
+    cost_ti_weight: float = 0.30
+    # P52-ARCH-4: TI匹配时effect权重（默认0.70，标记后→0.30）
+    effect_ti_weight: float = 0.70
+    # P52-ARCH-4: 角色分类（标记后→R21_SACRIFICE_OUTLET）
+    primary_role: Optional[RoleType] = None
+    # P52-ARCH-4: EFF条件性cost折扣系数（默认1.0无折扣，标记后→0.50）
+    eff_conditional_cost_discount: float = 1.0
+
     @property
     def def_value(self) -> Optional[int]:
         """返回守备力（链接怪兽无DEF）"""

@@ -10,7 +10,7 @@ from model.card import (
     AtomEffect, CostAtom, FrequencyRestriction, ActivationSource,
     ThresholdConvergeInfo,
     ScopeCondition, MetaEffectType, Rider, BattlePosition, ThresholdSource, TargetOwner,
-    TargetType,
+    TargetType, RoleType,
 )
 from probability_tables import (
     TIMING_WORD, SPELL_SPEED, SOURCE_LOCATION, QUALITY, TIMING_WINDOW,
@@ -398,6 +398,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
     # P52-ARCH-4: cost_as_effect_flag自动检测
     # 检测规则：effect产出价值<0.5 且 cost动作可通过TI桥接触发≥2个D中卡
     _detect_cost_as_effect(card, deck)
+    apply_cost_as_effect_modifications(card, deck)
 
     icp = clamp(total * ICP_SCALE_FACTOR, 0, 10)
     return round(icp, 1)
@@ -2084,6 +2085,7 @@ def _detect_cost_as_effect(card: Card, deck: list[Card] | None = None):
                 for tc in _COST_EVENT_TO_COMMON_TRIGGERS.get(event.event_type, []):
                     cost_trigger_conditions.add(tc)
     
+    detected = False
     if deck is not None:
         # 精确检测：统计D中有多少卡可被cost的TI事件触发
         triggered_cards: set[int] = set()
@@ -2114,20 +2116,57 @@ def _detect_cost_as_effect(card: Card, deck: list[Card] | None = None):
                         triggered_cards.add(other.id)
         
         if len(triggered_cards) >= 2:
-            for eff in card.effects:
-                for cost in eff.costs:
-                    cost.cost_as_effect_flag = True
-                    cost.synergy_rebate = 0.85  # cost=主要战略产出→高rebate
+            detected = True
     else:
         # 保守估算（无deck时）：检查是否有≥2种不同cost事件类型
         # 使用cost_event_types（distinct event types）而非cost_trigger_conditions，
         # 因为单一cost类型可在_COST_EVENT_TO_COMMON_TRIGGERS中映射到≥3种触发条件，
         # 导致False Positive。≥2种不同事件类型意味着card确实有复合cost战略。
         if len(cost_event_types) >= 2:
-            for eff in card.effects:
-                for cost in eff.costs:
-                    cost.cost_as_effect_flag = True
-                    cost.synergy_rebate = 0.85
+            detected = True
+    
+    if detected:
+        for eff in card.effects:
+            for cost in eff.costs:
+                cost.cost_as_effect_flag = True
+        # 设置Card级别标记（应用层变更由apply_cost_as_effect_modifications处理）
+        card.cost_as_effect_flag = True
+
+
+def apply_cost_as_effect_modifications(card: Card, deck: list[Card] | None = None):
+    """P52-ARCH-4: 当C被标记为cost_as_effect_type时，对评分管线的多处修改。
+
+    应在_detect_cost_as_effect之后调用。
+
+    === 变更1：cost synergy_rebate提升至0.8~1.0 ===
+        理由：cost=主要价值产出→"成本"的经济意义反转，
+        cost实际是"投资"而非"损失"
+    === 变更2：TI匹配时cost权重 ≥ effect权重 ===
+        TI_score = effect_TI × 0.3 + cost_TI × 0.7（反转权重）
+    === 变更3：角色分类优先→R21 SacrificeOutlet ===
+        自动跳过R1~R20角色匹配，直接分配到R21
+    === 变更4：EFF中的conditional_cost_penalty降低 ===
+        理由：cost即是目的→条件性惩罚中的"无法支付=价值损失"逻辑
+        变为"支付成本=兑现价值"→条件可实现性已反映在cost_TI中
+    """
+    if not card.cost_as_effect_flag:
+        return
+
+    # 变更1：cost synergy_rebate提升至0.8~1.0
+    for eff in card.effects:
+        for cost in eff.costs:
+            if cost.synergy_rebate:
+                cost.synergy_rebate = max(0.80, cost.synergy_rebate)
+
+    # 变更2：TI匹配时cost权重 ≥ effect权重
+    card.cost_ti_weight = 0.70
+    card.effect_ti_weight = 0.30
+
+    # 变更3：角色分类优先→R21 SacrificeOutlet
+    card.primary_role = RoleType.R21_SACRIFICE_OUTLET
+
+    # 变更4：EFF中的conditional_cost_penalty降低
+    card.eff_conditional_cost_discount = 0.50
 
 
 # ===== P56-FIX-4: scope_driven_named_card_requirement =====

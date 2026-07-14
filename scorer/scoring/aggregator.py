@@ -37,8 +37,9 @@ def score_card(card: Card, deck: list[Card],
     # P52-ARCH-4: deck-aware cost_as_effect re-evaluation
     # _detect_cost_as_effect在ICP阶段已做保守估算（无deck），
     # 此处用deck进行精确的D中卡匹配，可在SYN之后覆盖标记
-    from scoring.icp import _detect_cost_as_effect
+    from scoring.icp import _detect_cost_as_effect, apply_cost_as_effect_modifications
     _detect_cost_as_effect(card, deck)
+    apply_cost_as_effect_modifications(card, deck)
     mat = calculate_mat(card, opponent_deck)
     eff = calculate_efficiency(card, deck)
     roles = classify_roles_full(card, deck)
