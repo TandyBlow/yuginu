@@ -522,12 +522,14 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     elif re.search(r'(?:链接召唤|连接召唤)', text) and '无视召唤条件' not in text:
         atoms.append(AtomEffect(type="LINK_SUMMON", base_value=1.8, source_locations={"EXTRA_DECK_FORMAL"}, scopes_groups=scopes))
     elif '仪式召唤' in text and '无视召唤条件' not in text:
-        if '从手卡' in text or re.search(r'(?:这张卡|此卡).{0,10}(?:仪式|仪式召唤)', text):
+        if '无需' in text and '仪式魔法' in text:
+            # P45: SS_RITUAL_FROM_HAND_NO_SPELL 优先检测——自身充当仪式魔法（如巳剑之勾玉bullet2）
+            # 必须放在「从手卡」检测之前，否则 NO_SPELL 分支因先匹配「从手卡」而不可达
+            atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND_NO_SPELL", base_value=2.0, source_locations={"HAND"}, source_multiplier_bonus=1.10, scopes_groups=scopes))
+        elif '从手卡' in text or re.search(r'(?:这张卡|此卡).{0,10}(?:仪式|仪式召唤)', text):
             atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND", base_value=1.8, source_locations={"HAND"}, scopes_groups=scopes))
         elif '从卡组' in text:
             atoms.append(AtomEffect(type="SS_RITUAL_FROM_DECK", base_value=2.2, source_locations={"DECK"}, scopes_groups=scopes))
-        elif '无需' in text and '仪式魔法' in text:
-            atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND_NO_SPELL", base_value=2.0, source_locations={"HAND"}, source_multiplier_bonus=1.10, scopes_groups=scopes))
         else:
             atoms.append(AtomEffect(type="SS_RITUAL_FROM_HAND", base_value=1.8, source_locations={"HAND"}, scopes_groups=scopes))
     # 无视召唤条件 + 召唤关键词 → 视为普通 SS_FROM_EXTRA_DECK + RIDER_IGNORE_SUMMON_COND
@@ -636,7 +638,7 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
         atoms.append(AtomEffect(type="TRIBUTE", base_value=2.5))
     elif '送去墓地' in text and '对方' in text and '破坏' not in text:
         atoms.append(AtomEffect(type="SEND_TO_GY", base_value=2.0))
-    if re.search(r'(?:这张卡|此卡).{0,10}(?:回到持有者手卡|返回手卡)', text) and '才能发动' not in text:
+    if re.search(r'(?:这张卡|此卡).{0,10}(?:回到持有者手卡|返回手卡|回到手卡)', text) and '才能发动' not in text:
         atoms.append(AtomEffect(type="SELF_RETURN_TO_HAND", base_value=-2.5))
 
 

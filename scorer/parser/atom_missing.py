@@ -37,10 +37,15 @@ def _extract_missing_atoms(atoms: list, text: str, card):
             atoms.append(AtomEffect(type='NEGATIVE_AURA', base_value=-1.5,
                                     scopes_groups=scopes, data_source_layer='L0_TEXT_EXTRACTABLE'))
     
-    # ===== P50-ARCH-1: PASSIVE_CONDITIONAL_SELF_DESTROY =====
-    # 「没有场地魔法存在的场合这张卡破坏」
+    # ===== P50-ARCH-1: PASSIVE_CONDITIONAL_SELF_DESTROY / RULE_DESTROY =====
+    # 「没有场地魔法存在的场合这张卡破坏」 → 己方损失（PASSIVE_CONDITIONAL_SELF_DESTROY, -2.0）
     if re.search(r'(?:没有|不存在).{0,20}(?:场合|时).{0,5}这张卡破坏', text):
         atoms.append(AtomEffect(type='PASSIVE_CONDITIONAL_SELF_DESTROY', base_value=-2.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 「没有XX存在的场合，那只/对方怪兽破坏」 → 对方去除（RULE_DESTROY, +2.5）
+    # 由游戏规则而非效果触发的破坏，不可被代破/效果破坏免疫
+    if re.search(r'(?:没有|不存在).{0,30}(?:场合|时).{0,10}(?:那只|那些|对方).{0,10}破坏', text):
+        atoms.append(AtomEffect(type='RULE_DESTROY', base_value=2.5,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== SELF_LP_DAMAGE =====
