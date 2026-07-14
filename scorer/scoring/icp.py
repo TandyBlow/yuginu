@@ -556,6 +556,52 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
         elif effect.passive_zone == "SPELL_TRAP_ZONE":
             timing_mult *= 0.90  # 仅魔陷区→被移动到怪兽区时失效
 
+    # P44-DIV-5: COND→timing_window 条件联动折扣
+    # spec §4.3: cond_timing_discount = 0.50 + 0.50 × P_cond_met
+    # P_cond_met = max(0.1, 1.0 - abs(cond_penalty) / 5.0)
+    # 适用范围：CONDITIONAL_IGNITION_FROM_*, IGNITION_FROM_HAND, ON_ACTIVATION_CONDITIONAL
+    _cond_timing_triggers = frozenset({
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
+        TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE,
+        TriggerCondition.IGNITION_FROM_HAND,
+        TriggerCondition.ON_ACTIVATION_CONDITIONAL,
+    })
+    if effect.trigger_condition in _cond_timing_triggers:
+        # 估算cond_penalty（spec负值约定：penalty = -(trigger_condition扣分 + condition_text扣分)）
+        # trigger_condition基础扣分：CONDITIONAL_IGNITION_FROM_* / ON_ACTIVATION_CONDITIONAL = -1.5
+        cond_penalty_est = -1.5
+        if effect.condition_text:
+            ct = effect.condition_text
+            # 自己场上没有怪兽存在的场合才能发动 → -1.0
+            if re.search(r'自己场上没有怪兽存在的场合才能发动', ct):
+                cond_penalty_est += -1.0
+            # 对方场上有怪兽存在，自己场上没有怪兽存在的场合 → -1.5
+            elif re.search(r'对方场上有怪兽存在[，,].{0,10}自己场上没有怪兽存在的场合', ct):
+                cond_penalty_est += -1.5
+            # 自己场上有「字段」怪兽存在的场合才能发动 → -2.0 + D密度×2.0
+            elif re.search(r'自己场上有「[^」]+」怪兽存在的场合才能发动', ct):
+                cond_penalty_est += -2.0
+            # 自己墓地有「字段」仪式魔法卡存在的场合 → -2.5（保守估计，无D信息时取中间值）
+            elif re.search(r'自己墓地有「[^」]+」', ct):
+                cond_penalty_est += -2.5
+            # 自己手卡是0张的场合才能发动 → -3.0
+            elif re.search(r'自己手卡[是]?0张的场合才能发动', ct):
+                cond_penalty_est += -3.0
+            # 自己基本分是1000以下的场合才能发动 → -3.0
+            elif re.search(r'自己基本分[是]?1000以下的场合才能发动', ct):
+                cond_penalty_est += -3.0
+            # 其他条件文本 → 按文本长度粗略估计（每40字约-0.5）
+            else:
+                len_penalty = min(0.0, -len(ct) / 80.0)
+                cond_penalty_est += len_penalty
+        P_cond_met = max(0.1, 1.0 - abs(cond_penalty_est) / 5.0)
+        cond_timing_discount = 0.50 + 0.50 * P_cond_met
+        for atom in effect.atoms:
+            atom.timing_window_multiplier *= cond_timing_discount
+
     # P44-GAP-3A/B/C: opponent_self_select_discount — 对方自选去除打折
     # P44-GAP-3C增强: 多区域OR选择时按对手偏好重新加权（§3.4.1.1）
     all_text = effect.condition_text + effect.effect_text
@@ -612,7 +658,7 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
                 _eff_gquality = gquality
                 if gatom.type and gatom.type.startswith("SEARCH") and gatom.search_precision_multiplier > 0:
                     _eff_gquality = gatom.search_precision_multiplier
-                gval = gbase * _eff_gquality * gsource * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
+                gval = gbase * _eff_gquality * gsource * speed_mult * timing_mult * gatom.timing_window_multiplier * tword_mult * freq_mult * mandatory_mult
                 _g_removal_set = frozenset({'DESTROY', 'BANISH', 'BANISH_FACEDOWN', 'SPIN', 'BOUNCE', 'TRIBUTE', 'SEND_TO_GY', 'DESTROY_MASS', 'BOUNCE_MASS'})
                 if gatom.type in _g_removal_set:
                     # §3.3: 非取对象加成 — 对方自选时从×1.3降为×1.05
@@ -745,7 +791,7 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
             _eff_quality = quality
             if atom.type and atom.type.startswith("SEARCH") and atom.search_precision_multiplier > 0:
                 _eff_quality = atom.search_precision_multiplier
-            atom_value = base * _eff_quality * source * placement_fd_mult * speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
+            atom_value = base * _eff_quality * source * placement_fd_mult * speed_mult * timing_mult * atom.timing_window_multiplier * tword_mult * freq_mult * mandatory_mult
             if re.search(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)', effect.condition_text + effect.effect_text):
                 atom_value *= 0.80
             # §3.3: 非取对象加成 — 对方自选时从×1.3降为×1.05
@@ -808,7 +854,7 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
             if atom.type and atom.type.startswith("SEARCH") and atom.search_precision_multiplier > 0:
                 _a_quality = atom.search_precision_multiplier
             a_value = a_base * _a_quality * _calculate_source(atom)
-            a_value *= speed_mult * timing_mult * tword_mult * freq_mult * mandatory_mult
+            a_value *= speed_mult * timing_mult * atom.timing_window_multiplier * tword_mult * freq_mult * mandatory_mult
             a_value *= amplification_prob
             total += a_value
 

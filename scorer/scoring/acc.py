@@ -1159,11 +1159,12 @@ def detect_cost_precondition(card: Card, deck: list[Card]) -> float:
     return condition_discount
 
 
-def detect_cross_card_prerequisites(C: Card, D: list[Card]) -> list[dict]:
+def detect_cross_card_prerequisites(C: Card, D: list[Card]) -> tuple[float, list[dict]]:
     """
     P44新增·GAP-5修复 — 跨卡前提依赖检测（cross_card_prerequisite_check）
+    返回 (total_prereq_penalty, prerequisites)
     
-    检测C的发动条件是否依赖D中存在特定类型的卡，返回prerequisites列表。
+    检测C的发动条件是否依赖D中存在特定类型的卡，返回prerequisites列表和总惩罚值。
     三类跨卡前提依赖：
     (1) GY_HAS_ARCHETYPE_CARDTYPE constraint → D中需有该字段+类型的卡
     (2) cost中的EXACT_NAME要求 → D中需有特定卡名的卡在场
@@ -1190,51 +1191,56 @@ def detect_cross_card_prerequisites(C: Card, D: list[Card]) -> list[dict]:
                             'archetype': archetype,
                             'card_type': card_type,
                             'is_satisfiable': False,
-                            'acc_penalty': 5.0  # 完全不可用
+                            'acc_penalty': -5.0  # 完全不可用
                         })
                     else:
                         # 粗略估算P(已送墓)
-                        p_in_zone = 0.5
+                        p_sent_to_gy = 0.5
                         min_isd = min(
                             (getattr(c, 'ISD', None) or getattr(c, '_calculated_isd', 5.0))
                             for c in matching_cards
                         ) if matching_cards else 0.0
                         if min_isd > 7.0:
-                            p_in_zone = 0.7
+                            p_sent_to_gy = 0.7
                         elif min_isd > 5.0:
-                            p_in_zone = 0.5
+                            p_sent_to_gy = 0.5
                         else:
-                            p_in_zone = 0.3
+                            p_sent_to_gy = 0.3
                         prerequisites.append({
                             'type': 'PREREQUISITE_CARD_IN_ZONE',
                             'archetype': archetype,
                             'card_type': card_type,
                             'matching_count': len(matching_cards),
-                            'p_in_zone': p_in_zone,
-                            'is_satisfiable': p_in_zone > 0.1,
-                            'acc_penalty': 1.5 + (1.0 - p_in_zone) * 2.5
+                            'p_sent_to_gy': p_sent_to_gy,
+                            'is_satisfiable': p_sent_to_gy > 0.1,
+                            'acc_penalty': -(1.5 + (1.0 - p_sent_to_gy) * 2.5)
                         })
 
-        # 类型2：检测cost中的EXACT_NAME要求
+        # 类型2：检测cost中的EXACT_NAME要求（通过cost_atom.scope / scope_constraints）
         for cost_atom in effect.costs:
-            if hasattr(cost_atom, 'exact_name_targets'):
-                for target_name in cost_atom.exact_name_targets:
-                    matching = [c for c in D if c.name == target_name]
-                    if not matching:
-                        prerequisites.append({
-                            'type': 'MISSING_COST_TARGET',
-                            'exact_name': target_name,
-                            'is_satisfiable': False,
-                            'acc_penalty': 5.0
-                        })
-                    else:
-                        prerequisites.append({
-                            'type': 'COST_TARGET_EXISTS',
-                            'exact_name': target_name,
-                            'matching_count': len(matching),
-                            'is_satisfiable': True,
-                            'acc_penalty': 0.0
-                        })
+            exact_name_targets = []
+            if cost_atom.scope and cost_atom.scope.scope_type == 'EXACT_NAME':
+                exact_name_targets.append(cost_atom.scope.value)
+            for sc in cost_atom.scope_constraints:
+                if sc.scope_type == 'EXACT_NAME':
+                    exact_name_targets.append(sc.value)
+            for target_name in exact_name_targets:
+                matching = [c for c in D if c.name == target_name]
+                if not matching:
+                    prerequisites.append({
+                        'type': 'MISSING_COST_TARGET',
+                        'card_name': target_name,
+                        'is_satisfiable': False,
+                        'acc_penalty': -5.0
+                    })
+                else:
+                    prerequisites.append({
+                        'type': 'COST_TARGET_EXISTS',
+                        'card_name': target_name,
+                        'matching_count': len(matching),
+                        'is_satisfiable': True,
+                        'acc_penalty': 0.0
+                    })
 
         # 类型3：事件触发依赖 - 效果依赖于某事件，检查D中是否有对应能力
         event_dependency_map = {
@@ -1263,10 +1269,13 @@ def detect_cross_card_prerequisites(C: Card, D: list[Card]) -> list[dict]:
                     'type': 'MISSING_EVENT_PRODUCER',
                     'event_type': atom_keyword,
                     'is_satisfiable': False,
-                    'acc_penalty': 3.0
+                    'acc_penalty': -3.0
                 })
 
-    return prerequisites
+    # 跨卡依赖对ACC的修正
+    total_prereq_penalty = float(sum(p['acc_penalty'] for p in prerequisites))
+    # 此惩罚直接作用于COND扣分（与单卡自身的发动条件扣分叠加）
+    return total_prereq_penalty, prerequisites
 
 
 def matches_card_type_str(c: Card, card_type_str: str) -> bool:
@@ -1588,15 +1597,15 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
     base -= _calculate_cond_table_penalty(card, deck)
 
     # P44-GAP-5: 跨卡前提依赖检测（cross_card_prerequisite_check）
-    prereqs = detect_cross_card_prerequisites(card, deck)
+    total_prereq_penalty, prereqs = detect_cross_card_prerequisites(card, deck)
     for pr in prereqs:
         if pr.get('is_satisfiable', True) is False:
-            base -= pr.get('acc_penalty', 0.0)
+            base += pr.get('acc_penalty', 0.0)  # acc_penalty 为负值，+= 实现扣分
         else:
             # 可满足的前提：按概率折扣
-            p_in_zone = pr.get('p_in_zone', 1.0)
-            penalty = pr.get('acc_penalty', 0.0) * (1.0 - p_in_zone)
-            base -= penalty
+            p_sent_to_gy = pr.get('p_sent_to_gy', 1.0)
+            penalty = pr.get('acc_penalty', 0.0) * (1.0 - p_sent_to_gy)  # 负值×(1-p)→仍为负
+            base += penalty
 
     # 自肃扣分
     for eff in card.effects:
