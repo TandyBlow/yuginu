@@ -731,9 +731,10 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
     """检索可达性 — 主卡组怪兽检索逻辑 + 额外卡组怪兽EDA集成
     
     主卡组怪兽检索逻辑（spec lines 9152-9164）：
-    - 精确检索上手（SEARCH原子，scope匹配C）→ +2.0
-    - 直接从卡组特殊召唤（SS_FROM_DECK原子，scope匹配C）→ +3.0
-    - 堆墓（MILL原子，scope匹配C）→ +0.5（需后续苏生，价值打折）
+    - 精确检索上手（SEARCH原子，scope匹配C）→ raw count +1
+    - 直接从卡组特殊召唤（SS_FROM_DECK原子，scope匹配C）→ raw count +1
+    - 堆墓（MILL原子，scope匹配C）→ raw count +1（需后续苏生，价值打折）
+    - SEARCH_ACC标准化：min(10, raw_searchability / (deck_size / 40) × 5)（spec §4.2）
     
     额外卡组怪兽（§4.2 EDA集成）：
     - 若C是额外卡组怪兽 → SEARCH_ACC = max(主卡组检索结果, EDA标准化值)
@@ -888,10 +889,10 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
                 return True
         return False
 
-    # ===== 主卡组怪兽检索逻辑（2.0 / 3.0 / 0.5 逐效果评分） =====
-    searchability = 0.0
-    ss_from_deck_score = 0.0
-    mill_score = 0.0
+    # ===== 主卡组检索逻辑（raw counts → SEARCH_ACC标准化公式） =====
+    searchability = 0
+    ss_from_deck_score = 0
+    mill_score = 0
 
     for other in deck:
         if other.name == card.name:
@@ -902,23 +903,24 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
                     continue
                 if not _scope_allows_card_type(atom.scopes_groups):
                     continue
-                # 精确检索上手 +2.0
+                # 精确检索上手（raw count）
                 if atom.type.startswith("SEARCH"):
                     if _scope_matches_card(atom.scopes_groups):
-                        searchability += 2.0
-                # 从卡组特殊召唤 +3.0
+                        searchability += 1
+                # 从卡组特殊召唤（raw count）
                 if atom.type in ("SS_FROM_DECK", "SS_SELF_FROM_DECK"):
                     if _scope_matches_card(atom.scopes_groups):
-                        ss_from_deck_score += 3.0
-                # 从卡组送去墓地（堆墓）+0.5
+                        ss_from_deck_score += 1
+                # 从卡组送去墓地（raw count）
                 if atom.type.startswith("MILL") or atom.type == "SEND_TO_GY":
                     if 'DECK' in (atom.source_locations or set()):
                         if _scope_matches_card(atom.scopes_groups):
-                            mill_score += 0.5
+                            mill_score += 1
 
-    main_deck_search = searchability + ss_from_deck_score + mill_score
-    # 保底5.0，上限10.0
-    main_deck_search = clamp(main_deck_search, 0.0, 10.0)
+    raw_searchability = searchability + ss_from_deck_score + mill_score
+    deck_size = max(len(deck), 1)
+    # SEARCH_ACC标准化公式：min(10, searchability / (deck_size / 40) × 5)（spec §4.2）
+    main_deck_search = min(10.0, raw_searchability / (deck_size / 40.0) * 5.0)
 
     # ===== 额外卡组怪兽EDA集成 =====
     is_extra_monster = (

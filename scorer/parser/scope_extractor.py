@@ -57,7 +57,7 @@ BATTLE_POSITION_PATTERNS = [
     r'攻击表示',          # 最宽→最后检测
 ]
 CONTROL_PATTERNS = [
-    r'(自己场上的|对方场上的|自己场上|对方场上)',
+    r'(自己场上|对方场上|自己场上的|对方场上的)',
 ]
 
 COMPOSITE_SCOPE_PATTERN = r'([·\u30fb].+?)怪兽'
