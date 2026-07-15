@@ -114,10 +114,11 @@ def _rule_passive_material_grant(rule, text, card):
             return TC.PASSIVE
     # 装备怪兽的ATK/DEF永续数值变化（如"②：有这张卡装备的怪兽的攻击力·守备力上升...×400"）
     # 冰水艇 霓石海神盔虾等：装备卡状态下的永续攻守加成
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)(?:有)?这张卡装备的怪兽的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为)\d+', text):
+    # P??-FIX: 扩展支持「把」前缀变体（如「章鲛」的「把这张卡装备的怪兽攻击力变成0」）和省略「的」的情况
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)(?:(?:用这个效果)?(?:(?:把|有)))?这张卡装备的怪兽(?:的)?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为)\d+', text):
         if not re.search(r'(?:发动|才能)', text):
             return TC.PASSIVE
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)(?:有)?这张卡装备的怪兽的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)(?:(?:用这个效果)?(?:(?:把|有)))?这张卡装备的怪兽(?:的)?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
         if not re.search(r'(?:发动|才能)', text):
             return TC.PASSIVE
     return None
@@ -406,6 +407,8 @@ def _rule_leave_field_events(rule, text, card):
         # Owner细分
         (r'被对方的效果破坏', TC.ON_DESTROYED_BY_OPPONENT_EFFECT),
         (r'被对方战斗破坏', TC.ON_DESTROYED_BY_OPPONENT_BATTLE),
+        # P??-FIX: 被[中间文本]对方[中间文本]战斗破坏——如「被和对方怪兽的战斗破坏」（§章鲛#2584136）
+        (r'被[^。，\n]{0,15}对方[^。，\n]{0,15}战斗破坏', TC.ON_DESTROYED_BY_OPPONENT_BATTLE),
         (r'被自己的效果破坏|被己方的效果破坏', TC.ON_DESTROYED_BY_OWN),
         (r'因对方.{0,10}送去墓地|被对方.{0,10}送去墓地', TC.ON_SENT_TO_GY_BY_OPPONENT),
         (r'因自己.{0,10}送去墓地|被自己.{0,10}送去墓地', TC.ON_SENT_TO_GY_BY_OWN),
@@ -420,7 +423,10 @@ def _rule_leave_field_events(rule, text, card):
         (r'从场上除外的场合|从场上除外的|从自己场上除外的', TC.ON_BANISHED_FROM_FIELD),
         (r'从卡组除外的场合|从卡组(?:被)?里侧除外的|从卡组除外的', TC.ON_BANISHED_FROM_DECK),
         # 通用
+        # P??-FIX: 被[中间文本]战斗破坏——如「被和对方怪兽的战斗破坏」中先被上方对手模式捕获，
+        # 但仍有纯「被...战斗破坏」无「对方」词的兜底
         (r'被战斗破坏', TC.ON_BATTLE_DESTROYED),
+        (r'被[^。，\n]{0,20}战斗破坏', TC.ON_BATTLE_DESTROYED),
         (r'被.{0,8}的?效果破坏', TC.ON_EFFECT_DESTROYED),
         (r'被破坏', TC.ON_DESTROYED),
         (r'被送去墓地', TC.ON_SENT_TO_GY),
