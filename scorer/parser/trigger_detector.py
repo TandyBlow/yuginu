@@ -250,6 +250,10 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     # PXX-FIX: 支持「在自己场上」变体（如「银河眼光波刃龙」使用「在」而非「从」）
     if re.search(r'也能(?:在|从)自己场上.{0,30}(?:超量|XYZ|エクシーズ).{0,20}重叠来超量召唤', text):
         return TC.SUMMON_RULE
+    # P??-FIX: 通过解放作通常召唤变体——「这张卡也能把N只怪兽解放作召唤」
+    # 如「守护神 艾克佐迪亚」①效果：这张卡也能把5只怪兽解放作召唤。
+    if re.search(r'也能把[^，。\n]*解放[^，。\n]*作召唤', text):
+        return TC.SUMMON_RULE
     # 召唤时机限制：「这张卡的连接召唤不在主要阶段2不能进行」
     if re.search(r'召唤不在.{0,40}不能进行', text):
         return TC.SUMMON_RULE
@@ -449,8 +453,8 @@ def _rule_leave_field_events(rule, text, card):
     # 战破/伤害步骤触发——含"时/场合"触发关键词且后接cost"才能发动"
     # 如"这张卡的攻击破坏对方怪兽时，把这张卡1个超量素材取除才能发动"
     event_trigger_events = [
-        (r'这张卡[的]?(?:战斗|攻击)破坏(?:对方)?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
-        (r'(?:自己的)?怪兽战斗破坏(?:对方)?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'这张卡[的]?(?:战斗|攻击)破坏[^。，\n]{0,40}?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'(?:自己的)?怪兽战斗破坏[^。，\n]{0,40}?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
         (r'被(?:战斗[·.]?效果|战斗|效果)破坏的场合', TC.ON_DESTROYED),
         (r'伤害计算时', TC.ON_DAMAGE_STEP_CALC),
         (r'伤害步骤开始时', TC.ON_DAMAGE_STEP_START),
@@ -514,8 +518,8 @@ def _rule_leave_field_events(rule, text, card):
         (r'(?:怪兽|\S+)怪兽的战斗让(?:对方)?怪兽被破坏(?:的)?场合', TC.ON_BATTLE_DESTROYED_MONSTER_ALL),
         (r'(?:怪兽|\S+)怪兽战斗破坏(?:对方)?怪兽时/场合', TC.ON_BATTLE_DESTROYED_MONSTER_ALL),
         # P18修复: 自身约束战破（"这张卡战斗破坏..."）
-        (r'这张卡[的]?(?:战斗|攻击)破坏(?:对方)?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
-        (r'(?:自己的)?怪兽战斗破坏(?:对方)?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'这张卡[的]?(?:战斗|攻击)破坏[^。，\n]{0,40}?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'(?:自己的)?怪兽战斗破坏[^。，\n]{0,40}?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
         (r'伤害计算时', TC.ON_DAMAGE_STEP_CALC),
         (r'伤害步骤开始时', TC.ON_DAMAGE_STEP_START),
         (r'伤害步骤结束时', TC.ON_DAMAGE_STEP_END),
