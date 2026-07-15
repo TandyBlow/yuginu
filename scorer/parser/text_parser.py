@@ -2437,6 +2437,14 @@ def _extract_cardname_frequency(text: str, card: Card) -> str:
 
         return text
 
+    # 格式D：卡名级效果OPT·「卡名」的①②...的效果1回合只能有1次使用其中任意1个（SHARED_OPT变体）
+    # 例：「灰篮撞击」的①②的效果1回合只能有1次使用其中任意1个。
+    m = re.search(r'「([^」]+)」的[\u2460-\u2473]+的?效果1回合只能有1次使用其中任意1个[。]?', text)
+    if m:
+        card.frequency_restriction_source = m.group(1)
+        text = text.replace(m.group(0), '').strip()
+        return text
+
     return text
 
 
@@ -2502,6 +2510,15 @@ def _extract_selective_hard_opt(text: str) -> dict[int, FrequencyRestriction]:
             result[num] = FrequencyRestriction.SHARED_OPT
 
             result[-num] = shared_group  # 使用负数索引存储group_id
+
+    # P??-FIX: SHARED_OPT的「卡名」的①②...变体
+    m = re.search(r'「([^」]+)」的([\u2460-\u2473]+)的效果1回合只能有1次使用其中任意1个', text)
+    if m:
+        shared_group = sum(ord(ch) for ch in m.group(0)[:10]) % 100 + 1  # 唯一group_id
+        for ch in m.group(2):
+            num = ord(ch) - ord('\u2460') + 1
+            result[num] = FrequencyRestriction.SHARED_OPT
+            result[-num] = shared_group
 
     return result
 
