@@ -496,7 +496,7 @@ def _rule_leave_field_events(rule, text, card):
         (r'被[^。，\n]{0,20}战斗破坏', TC.ON_BATTLE_DESTROYED),
         (r'被.{0,8}的?效果破坏', TC.ON_EFFECT_DESTROYED),
         (r'被破坏', TC.ON_DESTROYED),
-        (r'被送去墓地', TC.ON_SENT_TO_GY),
+        (r'被[^。，\n]{0,20}送去墓地', TC.ON_SENT_TO_GY),
         (r'从场上离开', TC.ON_LEAVE_FIELD),
         (r'被除外', TC.ON_BANISHED),
         (r'被解放', TC.ON_TRIBUTED),
