@@ -500,7 +500,9 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # L2b. 攻击对象转移 (ATTACK_REDIRECT)
     # 匹配 "攻击对象转移为" / "攻击对象转移" 等攻击目标转移效果
-    if re.search(r'攻击对象转移[为]', text):
+    # 或 "攻击对象由...选择"（如"对方怪兽的攻击对象由这张卡的控制者选择"）
+    if re.search(r'攻击对象转移[为]', text) or \
+       re.search(r'攻击对象由.{0,30}选择', text):
         atoms.append(AtomEffect(type="ATTACK_REDIRECT", base_value=1.5,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
 
