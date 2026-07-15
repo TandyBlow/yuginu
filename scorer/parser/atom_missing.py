@@ -382,6 +382,14 @@ def _extract_missing_atoms(atoms: list, text: str, card):
             data_source_layer='L0_TEXT_EXTRACTABLE',
         ))
 
+    # ===== FORCE_ATTACK_TO_SELF: 必须向这张卡作出攻击（嘲讽/强制攻击） =====
+    # Pattern: 「可以攻击的对方怪兽必须向这张卡作出攻击」
+    # Continuous taunt effect that forces opponent monsters to attack this card.
+    if not any(a.type == 'FORCE_ATTACK_TO_SELF' for a in atoms):
+        if re.search(r'必须向(?:这张卡|此卡)(?:作出)?攻击', text):
+            atoms.append(AtomEffect(type='FORCE_ATTACK_TO_SELF', base_value=2.0,
+                                    data_source_layer='L0_TEXT_EXTRACTABLE'))
+
     return atoms
 
 
