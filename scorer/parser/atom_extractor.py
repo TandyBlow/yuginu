@@ -619,6 +619,13 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
     if re.search(r'(?:向|对).{0,5}(?:怪兽|对方).{0,5}(?:攻击|次).{0,5}(?:2|两|3|三|多)', text) and \
        not any(a.type == 'MULTI_ATTACK' for a in atoms):
         atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=0.5))
+    # TURN_COUNT_ADVANCE: 回合计算前进（如「1张卡的回合计算前进1回合」）
+    _turn_m = re.search(r'(\d+)张卡的回合计算前进(\d+)回合', text)
+    if _turn_m:
+        qty = int(_turn_m.group(1))
+        turns = int(_turn_m.group(2))
+        atoms.append(AtomEffect(type='TURN_COUNT_ADVANCE', base_value=1.0,
+                                quantity=qty, data_source_layer='L0_TEXT_EXTRACTABLE'))
 
 
 def _extract_place(atoms: list[AtomEffect], text: str, card: Card):

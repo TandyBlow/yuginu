@@ -242,6 +242,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     # ── P46-GAP-5: 不能直接攻击 ──
     "RIDER_CANNOT_DIRECT_ATTACK":   AtomSpec("RIDER_CANNOT_DIRECT_ATTACK", -0.8, "misc", []),
     "RIDER_CANNOT_ATTACK":          AtomSpec("RIDER_CANNOT_ATTACK", -1.2, "misc", []),
+    # ── 1082946: 回合计算前进 ──
+    "TURN_COUNT_ADVANCE":          AtomSpec("TURN_COUNT_ADVANCE", 1.0, "misc", []),
 }
 
 
