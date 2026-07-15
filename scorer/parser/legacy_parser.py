@@ -164,7 +164,7 @@ def apply_legacy_fallback(effect: Effect, card, full_text: str = "") -> bool:
     if not detect_legacy_cost_need(effect.effect_text, effect.cost_text, full_text):
         return False
     cost_text, effect_text, costs = legacy_parse_cost_effect(effect.effect_text)
-    if costs:
+    if costs and effect_text.strip():
         effect.cost_text = cost_text
         effect.effect_text = effect_text
         effect.costs = costs
