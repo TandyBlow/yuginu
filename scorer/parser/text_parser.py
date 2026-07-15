@@ -379,6 +379,11 @@ def _filter_psct_notes(text: str) -> str:
 
         r'^(?!.*[「])[^。\n]*?1回合(?:只能|最多|各能)[^。\n]*?(?:使用|发动|次|张)[^。\n]*?[。]?\s*$', re.MULTILINE)
 
+    # 卡名参照型召唤频率限制（含「」卡名引用，如「自己对「XX」1回合只能有1次特殊召唤」）
+    # 先前的 freq/freq2 因 (?!.*[「]) 负向前瞻而跳过含「的行，此模式专门处理这类行
+    named_summon_freq = re.compile(
+        r'^(?![①-⑳][：:])(?=[^。\n]*「[^」]+」)(?=[^。\n]*\d回合只能有\d次)[^。\n]*?(?:特殊召唤|召唤)[。]?\s*$', re.MULTILINE)
+
     chain_lock = re.compile(r'^同一连锁上不能发动[。]?\s*$', re.MULTILINE)
 
     text = freq.sub('', text)
@@ -386,6 +391,8 @@ def _filter_psct_notes(text: str) -> str:
     text = freq_effect.sub('', text)
 
     text = freq2.sub('', text)
+
+    text = named_summon_freq.sub('', text)
 
     text = psct.sub('', text)
 

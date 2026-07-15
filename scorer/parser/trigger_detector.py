@@ -382,6 +382,7 @@ def _rule_leave_field_events(rule, text, card):
     event_trigger_events = [
         (r'这张卡[的]?(?:战斗|攻击)破坏(?:对方)?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
         (r'(?:自己的)?怪兽战斗破坏(?:对方)?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'被(?:战斗[·.]?效果|战斗|效果)破坏的场合', TC.ON_DESTROYED),
         (r'伤害计算时', TC.ON_DAMAGE_STEP_CALC),
         (r'伤害步骤开始时', TC.ON_DAMAGE_STEP_START),
         (r'伤害步骤结束时', TC.ON_DAMAGE_STEP_END),
