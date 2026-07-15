@@ -93,17 +93,19 @@ def _rule_passive_material_grant(rule, text, card):
     P61-FIX-1: 扩展支持带编号前缀（如"②：这张卡的攻击力上升..."）和
     动态计算值（如"这张卡的攻击力上升...数量×1000"）。
     """
-    # Fixed number: 这张卡的攻击力上升1000
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为)\d+', text):
+    # Fixed number: 这张卡的攻击力上升1000 (may have optional condition clause between prefix and "这张卡的")
+    # e.g., "②：自己场上有「真六武众-阴鬼」以外的「六武众」怪兽存在的场合，这张卡的攻击力上升1500。"
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为)\d+', text):
         if not re.search(r'(?:发动|才能|回合)', text):
             return TC.PASSIVE
-    # Computed value: 这张卡的攻击力上升...数量×1000
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
+    # Computed value: 这张卡的攻击力上升...数量×1000 (may have intervening condition)
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
         if not re.search(r'(?:发动|才能|回合)', text):
             return TC.PASSIVE
     # Reference value: based on original ATK/DEF of linked/referenced monster
     # e.g., "①：这张卡的攻击力上升这张卡所连接区的「幻变骚灵」怪兽的原本攻击力数值。"
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).*(?:原本(?:攻击力|守备力)(?:数值)?)', text):
+    # (may have intervening condition)
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).*(?:原本(?:攻击力|守备力)(?:数值)?)', text):
         if not re.search(r'(?:发动|才能|回合)', text):
             return TC.PASSIVE
     # 对方场上怪兽的ATK/DEF永续数值变化（如"①：对方场上的怪兽的攻击力下降500"）
