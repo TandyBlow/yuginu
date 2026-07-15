@@ -241,8 +241,10 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     # MATERIAL_ROLE_FLEX: 素材角色翻转——§2.4.1.5b 子类型B
     # 模式1: 「可以当作调整以外的怪兽使用」「把这张卡当作调整以外的怪兽使用」
     # 模式2: 「可以当作调整怪兽使用/当作非调整怪兽使用/作为素材」
+    # 模式3: 「当作调整使用」（无「怪兽」或「的怪兽」中缀，如「白森林的魔女」③）
     if (re.search(r'(?:可以)?(?:把这张卡)?当作调整(?:以外)?的怪兽使用', text)
-            or re.search(r'(?:可以)?当作(?:调整|非调整)怪兽(?:使用|作为素材)', text)):
+            or re.search(r'(?:可以)?当作(?:调整|非调整)怪兽(?:使用|作为素材)', text)
+            or re.search(r'当作调整使用', text)):
         atoms.append(AtomEffect(type='MATERIAL_ROLE_FLEX', base_value=1.3,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # 1回合1次，从以下效果选N个发动
