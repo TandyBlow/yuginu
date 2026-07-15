@@ -1082,8 +1082,13 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
     """提取去除型原子效果"""
     if is_negate:
         return
-    if re.search(r'(?:不会|不能|免疫|免受|防止).{0,10}(?:破坏|除外|回到|解放)', text):
-        return  # 保护声明，非去除效果
+    _protect_match = re.search(r'(?:不会|不能|免疫|免受|防止)(.{0,10})(?:破坏|除外|回到|解放)', text)
+    if _protect_match:
+        intervening = _protect_match.group(1)
+        # 排除"不能把/将XX除外/破坏"等主动限制句式（如"不能把原本卡名相同的怪兽除外"）
+        # 这些是效果自身的限制而非保护声明，不应阻止去除原子的提取
+        if '把' not in intervening and '将' not in intervening:
+            return  # 纯保护声明，非去除效果
     scopes = extract_scope(text, card)
     if '里侧表示除外' in text:
         atoms.append(AtomEffect(type="BANISH_FACEDOWN", base_value=3.2, scopes_groups=scopes))
