@@ -1034,9 +1034,11 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type="SS_FROM_GY", base_value=1.1, source_locations={"FIELD"}, scopes_groups=scopes, rider=rider))
     # 装备怪兽卡再特殊召唤（来源推断：场上装备区）
     # 如「选给装备怪兽装备的「异热同心武器」怪兽卡任意数量特殊召唤」
+    # 或「把装备解除以表侧攻击表示特殊召唤」（同盟怪兽解除装备后自身特召）
     # 此时卡已作为装备卡在场上，来源为FIELD
     if not any(a.type.startswith('SS_') for a in atoms):
-        if re.search(r'装备的.{0,40}特殊召唤', text) and \
+        if (re.search(r'装备的.{0,40}特殊召唤', text) or
+            re.search(r'(?:装备解除|解除装备|把装备解除).{0,40}特殊召唤', text)) and \
            not re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组)', text):
             rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
             atoms.append(AtomEffect(type="SS_FROM_GY", base_value=1.5, source_locations={"FIELD"}, scopes_groups=scopes, rider=rider))
@@ -1446,6 +1448,9 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
                     if '灵摆区域' in _nearby or '灵摆区' in _nearby:
                         _src_locs.add('FIELD')
                     if '魔法与陷阱区域' in _nearby or '魔陷区域' in _nearby or '魔法&陷阱区域' in _nearby:
+                        _src_locs.add('FIELD')
+                    # P??-FIX: 装备解除/解除装备→特殊召唤（同盟怪兽从装备区自身特召，来源为FIELD）
+                    if re.search(r'(?:装备解除|解除装备|把装备解除)', _nearby):
                         _src_locs.add('FIELD')
                     # P??-FIX: 不能通常召唤→特殊召唤怪兽隐含来源手卡
                     # YGO规则：特殊召唤怪兽（不能通常召唤）无明确来源说明时，从手卡特殊召唤

@@ -4,7 +4,7 @@ scoring/isd_extensions.py — ISD扩展：仪式双通道、Token闭环、二重
 
 import re
 
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect
+from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, TargetOwner
 from utils import clamp
 
 
@@ -55,7 +55,6 @@ def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
         for eff in other.effects
         for a in eff.atoms
         if a.type.startswith('SEARCH') and (
-            required in str(a.target or '') or
             any(required in str(sg) for sg in (a.scopes_groups or []))
         )
     )
