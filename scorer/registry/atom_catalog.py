@@ -153,6 +153,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "DESTROY_SUBSTITUTE_BANISH_SELF":   AtomSpec("DESTROY_SUBSTITUTE_BANISH_SELF", 2.2, "protection", []),
     "DESTROY_SUBSTITUTE_DETACH":        AtomSpec("DESTROY_SUBSTITUTE_DETACH", 2.0, "protection", []),
     "TRIBUTE_SUBSTITUTE_DOUBLE":        AtomSpec("TRIBUTE_SUBSTITUTE_DOUBLE", 1.2, "protection", []),
+    "RITUAL_TRIBUTE_SUBSTITUTE":          AtomSpec("RITUAL_TRIBUTE_SUBSTITUTE", 1.5, "protection", []),
     # 光环型保护（授予他人）
     "BATTLE_DESTROY_IMMUNE_AURA":       AtomSpec("BATTLE_DESTROY_IMMUNE_AURA", 2.2, "protection", []),
     "EFFECT_DESTROY_IMMUNE_AURA":       AtomSpec("EFFECT_DESTROY_IMMUNE_AURA", 3.0, "protection", []),

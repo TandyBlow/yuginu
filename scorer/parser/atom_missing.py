@@ -266,6 +266,13 @@ def _extract_missing_atoms(atoms: list, text: str, card):
         atoms.append(AtomEffect(type='COST_TRIBUTE_VARIABLE_EXPECTED', base_value=1.5,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
+    # RITUAL_TRIBUTE_SUBSTITUTE: 仪式召唤的解放代替——超量素材取除
+    # 例：「自己进行仪式召唤的场合，也能把那些解放的怪兽从这张卡的超量素材取除」
+    # 这是将仪式召唤的解放cost替换为超量素材取除的代替效果
+    if re.search(r'把那些解放的怪兽从(?:这张卡|此卡)的超量素材取除', text):
+        atoms.append(AtomEffect(type='RITUAL_TRIBUTE_SUBSTITUTE', base_value=1.5,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    
     return atoms
 
 
