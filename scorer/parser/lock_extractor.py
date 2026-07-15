@@ -57,7 +57,7 @@ def classify_lock_from_text(lock_text: str) -> tuple:
         return ('LOCK_SS_ONLY_RACE', race_match.group(1).strip())
 
     # 属性自肃："不是[属性]属性][怪兽不能特殊召唤"（排除已被ARCHETYPE/TYPE/RACE匹配的文本）
-    attr_match = re.search(r'不是(?!「[^」]+」|(?:融合|同调|超量|链接|エクシーズ|シンクロ)|.{1,4}族)(.+?)怪兽不能特殊召唤', lock_text)
+    attr_match = re.search(r'不是(?!「[^」]+」|(?:融合|同调|超量|链接|エクシーズ|シンクロ)|.{1,4}族)(.+?)(?:的)?怪兽不能特殊召唤', lock_text)
     if attr_match:
         attr_name_raw = attr_match.group(1).strip()
         # 去除"属性"后缀（"暗属性"→"暗"）
@@ -382,7 +382,7 @@ def extract_locks(text: str) -> list[Lock]:
         # §4.3: 字段自肃——"不是[字段]怪兽不能特殊召唤"（比ATTRIBUTE更特化）
         (r'不是「([^」]+)」怪兽不能特殊召唤', "LOCK_SS_ONLY_ARCHETYPE", 1),
         # P54-FIX-1: 属性自肃——排除已被ARCHETYPE/TYPE/RACE匹配的文本
-        (r'不是(?!「[^」]+」|(?:融合|同调|超量|链接|エクシーズ|シンクロ)|.{1,4}族)(.+?)怪兽不能特殊召唤', "LOCK_SS_ONLY_ATTRIBUTE", 1),
+        (r'不是(?!「[^」]+」|(?:融合|同调|超量|链接|エクシーズ|シンクロ)|.{1,4}族)(.+?)(?:的)?怪兽不能特殊召唤', "LOCK_SS_ONLY_ATTRIBUTE", 1),
         # 字段卡自肃
         (r'不是(.+?)卡不能特殊召唤', "LOCK_ONLY_ARCHETYPE_SS", 1),
         # §2.4.1.4 / §4.3: 灵摆召唤自肃

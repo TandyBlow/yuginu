@@ -144,7 +144,7 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     
     # ===== TRIBUTE_SUBSTITUTE_DOUBLE =====
     # 「这张卡可以作为2只解放的代替」
-    if re.search(r'可以作为(\d)只(?:解放|祭品)', text):
+    if re.search(r'可以作为(\d)只(?:的?(?:数量)?(?:解放|祭品))', text):
         atoms.append(AtomEffect(type='TRIBUTE_SUBSTITUTE_DOUBLE', base_value=1.2,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
