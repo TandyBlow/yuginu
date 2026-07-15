@@ -25,7 +25,7 @@ COST_VERB_PATTERNS: list[tuple[str, str, float]] = [
     # 支付LP——含「生命值」变体
     (r'支付(\d+)(?:基本分|生命值)', "COST_LP", -0.0005),
     # LP减半
-    (r'基本分变成一半', "COST_SELF_LP_HALF", -4.0),
+    (r'(?<!对方)基本分变成一半', "COST_SELF_LP_HALF", -4.0),
     # 解放自身
     (r'把这张卡解放', "COST_TRIBUTE_SELF", -1.0),
     # 破坏（自己场上）
