@@ -181,6 +181,11 @@ def _rule_passive_restrict(rule, text, card):
     if re.search(r'自己不是「[^」]+」怪兽不能[^。，\n]{0,50}?(?:特殊召唤|召唤)', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+    # 自肃模式4: "这张卡在召唤·反转召唤·特殊召唤的回合不能攻击"
+    # 如卡通怪兽的召唤回合攻击限制（卡7171149「卡通古代的机械巨人」等）
+    if re.search(r'(?:这张卡|此卡)在(?:召唤·反转召唤·特殊召唤|召唤·特殊召唤|召唤|反转召唤)的回合不能(?:攻击|发动|作为素材)', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
     return None
 
 
