@@ -137,6 +137,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "LOCK_NO_SS_AT_ALL":        AtomSpec("LOCK_NO_SS_AT_ALL", 4.0, "lock", []),
     "ATTACK_LOCK_TARGET":       AtomSpec("ATTACK_LOCK_TARGET", 1.2, "lock", ["ON_ATTACK_DECLARED"]),
     "LOCK_OPPONENT_ZONE":       AtomSpec("LOCK_OPPONENT_ZONE", 1.5, "lock", []),
+    "LOCK_BATTLE_POSITION":    AtomSpec("LOCK_BATTLE_POSITION", 1.8, "lock", []),
 
     # ── 保护 ──
     "TARGET_IMMUNE":                    AtomSpec("TARGET_IMMUNE", 1.5, "protection", []),

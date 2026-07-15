@@ -1223,6 +1223,9 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         (r'不能抽卡', "LOCK_DRAW", 2.5),
         # Tribute Summon lock: cannot Tribute Summon non-X monsters
         (r'不能上级召唤', "LOCK_TRIBUTE_SUMMON", 2.0),
+        # Battle position change lock: cannot change battle position
+        # e.g. 沙漠的裁决 (4869446): "表侧表示的怪兽不能变更其表示形式。"
+        (r'不能.{0,20}(?:变更|改变).{0,10}(?:表示形式|表示)', "LOCK_BATTLE_POSITION", 1.8),
         # §4.3: LP免伤原子由下方_exclusive_lp_negate_patterns独占匹配（不在此处添加，避免重复）
     ]
     scopes = extract_scope(text, card)

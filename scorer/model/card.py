@@ -496,6 +496,7 @@ class AtomType(Enum):
     LOCK_ACTIVATE_SPELL_TRAP = auto()
     LOCK_NO_SS_AT_ALL = auto()
     ATTACK_LOCK_TARGET = auto()
+    LOCK_BATTLE_POSITION = auto()
     # ── 保护 ──
     TARGET_IMMUNE = auto()
     TARGET_IMMUNE_CANNOT_BE_TARGETED = auto()
