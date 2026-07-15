@@ -78,6 +78,8 @@ def determine_monster_type(type_val: int) -> str | None:
     if type_val & TYPE_RITUAL:
         return "RITUAL"
     if type_val & TYPE_PENDULUM:
+        if type_val & TYPE_NORMAL:
+            return "NORMAL"
         return "PENDULUM"
     if type_val & TYPE_EFFECT:
         return "EFFECT"
@@ -337,7 +339,11 @@ class CardDatabase:
             elif type_val & TYPE_SYNCHRO: monster_type = MonsterType.SYNCHRO
             elif type_val & TYPE_FUSION: monster_type = MonsterType.FUSION
             elif type_val & TYPE_RITUAL: monster_type = MonsterType.RITUAL
-            elif type_val & TYPE_PENDULUM: monster_type = MonsterType.PENDULUM
+            elif type_val & TYPE_PENDULUM:
+                if type_val & TYPE_NORMAL:
+                    monster_type = MonsterType.NORMAL
+                else:
+                    monster_type = MonsterType.PENDULUM
             elif type_val & TYPE_EFFECT: monster_type = MonsterType.EFFECT
             elif type_val & TYPE_NORMAL: monster_type = MonsterType.NORMAL
             else: monster_type = MonsterType.EFFECT
