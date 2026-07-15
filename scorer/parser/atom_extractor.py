@@ -956,8 +956,15 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(AtomEffect(type="SS_FROM_EXTRA_DECK", base_value=2.2,
                                 source_locations={"EXTRA_DECK"}, scopes_groups=scopes, rider=rider))
     # 非正规召唤 — 复合来源检测（手卡·卡组·墓地等用·分隔的组合，如"从自己的手卡·卡组·墓地"）
+    # 注意：当文本已含正规召唤关键词（融合召唤/同调召唤/超量召唤/链接召唤/连接召唤/仪式召唤）时，
+    # 跳过此检测——该文本中的"自己的手卡·...特殊召唤"描述的是融合/同调素材而非独立特召来源，
+    # 否则会创建与正规召唤原子（如FUSION_SUMMON）重复的SS_FROM_HAND原子（见卡8778267 渗透融合）。
     _combined_source_handled = False
-    _combined_ss = re.search(r'(?:从|自己的).{0,20}(?:手卡|卡组|墓地|除外)[·・].{0,40}特殊召唤', text)
+    _has_formal_summon_in_text = bool(re.search(r'融合召唤|同调召唤|超量召唤|链接召唤|连接召唤|仪式召唤', text))
+    if not _has_formal_summon_in_text:
+        _combined_ss = re.search(r'(?:从|自己的).{0,20}(?:手卡|卡组|墓地|除外)[·・].{0,40}特殊召唤', text)
+    else:
+        _combined_ss = None
     if _combined_ss:
         matched_region = text[_combined_ss.start():_combined_ss.end()]
         source_locs = set()
