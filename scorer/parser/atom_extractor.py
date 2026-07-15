@@ -1090,18 +1090,18 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
                     is_resp = bool(re.search(
                         r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
                     atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
-        # P??-FIX: 条件自毁模式——「没有XX的场合这张卡破坏」等，非主动去除
-        # 这些是状态条件自毁，不应生成正的DESTROY原子
-        elif re.search(r'(?:场合|时)[。，]?\s*这张卡破坏(?!\s*(?:对方|那只|那些|场上))', text):
-            pass  # 跳过——由PASSIVE_CONDITIONAL_SELF_DESTROY原子处理
-        else:
-            if '全部' in text:
-                atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
+            # P??-FIX: 条件自毁模式——「没有XX的场合这张卡破坏」等，非主动去除
+            # 这些是状态条件自毁，不应生成正的DESTROY原子
+            elif re.search(r'(?:场合|时)[。，]?\s*这张卡破坏(?!\s*(?:对方|那只|那些|场上))', text):
+                pass  # 跳过——由PASSIVE_CONDITIONAL_SELF_DESTROY原子处理
             else:
-                # P56-ARCH-2: is_responsive_removal正则从仅"对方"扩展至"其他卡"
-                is_resp = bool(re.search(
-                    r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
-                atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
+                if '全部' in text:
+                    atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
+                else:
+                    # P56-ARCH-2: is_responsive_removal正则从仅"对方"扩展至"其他卡"
+                    is_resp = bool(re.search(
+                        r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
+                    atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
     if re.search(r'(?:(?:把|将).{0,30}作为.{0,10}超量素材|(?:在.{0,10}下面重叠|重叠在.{0,10}下面|下面重叠)|叠放|叠光|attach\s+.*(?:as|to)\s+.*Xyz\s+Material|エクシーズ素材とする)', text, re.IGNORECASE):
         # 从手卡/墓地叠放作为超量素材（ATTACH_FROM_HAND/GY）
         if re.search(r'手卡|手牌', text):
