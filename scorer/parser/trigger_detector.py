@@ -189,6 +189,10 @@ def _rule_passive_direct_attack(rule, text, card):
     if re.search(r'(?:可以|进行|能).{0,50}(?:[2-9]|两|多|二|三|四|五|六|七|八|九)+(?:次|回).{0,10}攻击', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             return TC.PASSIVE
+    # P??-FIX: 多段攻击——数量词前置模式「最多N次可以向怪兽攻击」
+    if re.search(r'(?:[2-9]|两|多|二|三|四|五|六|七|八|九)+(?:次|回).{0,50}(?:可以|进行|能).{0,20}攻击', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
     return None
 
 

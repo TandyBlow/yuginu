@@ -1,0 +1,12 @@
+Card: 全主动双工霸王龙 (ID: 4483598)
+Type: CardType.MONSTER
+Number of effects parsed: 3
+  Effect 1 (index 0): TC=IGNITION_FROM_HAND
+    Text: 。这张卡从手卡特殊召唤。
+    Atoms: [RECOVER_TO_FIELD(2.0), SS_FROM_GY(2.0), SS_SELF_FROM_HAND_GY(1.22), BANISH(2.5)]
+  Effect 2 (index 1): TC=UNKNOWN *** UNKNOWN ***
+    Text: ②：连接状态的自己怪兽在同1次的战斗阶段中最多2次可以向怪兽攻击。
+    Atoms: [MULTI_ATTACK(0.5)]
+  Effect 3 (index 2): TC=ON_SENT_TO_GY
+    Text: 。那只怪兽的攻击力上升1000。
+    Atoms: [ATK_GAIN_TEMPORARY(0.25)]
