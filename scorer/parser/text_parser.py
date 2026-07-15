@@ -1762,6 +1762,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
     # === 召唤方式条件（summon_origin_requirement）===
     # 检查效果文本中的召唤方式条件，匹配时设置 summon_origin_requirement
+    from model.card import SummonOrigin
     if eff.summon_origin_requirement == SummonOrigin.ANY:
         from parser.regex_library import REGEX_ZH as _REGEX_ZH
         _summon_origin_patterns = [
@@ -1943,8 +1944,6 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     # P53-FIX-2: PASSIVE隐式出场条件——"这个方法特殊召唤的这张卡的XX变成N"
 
     from parser.atom_missing import _detect_passive_implicit_summon_condition
-
-    from model.card import SummonOrigin
 
     if _detect_passive_implicit_summon_condition(text):
 
