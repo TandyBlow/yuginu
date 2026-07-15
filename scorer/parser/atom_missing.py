@@ -356,6 +356,27 @@ def _extract_missing_atoms(atoms: list, text: str, card):
         atoms.append(AtomEffect(type='ZONE_RELOCATE', base_value=1.0,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
 
+    # ===== META_EFFECT_GRANT: force another card's effects to apply to opponent =====
+    # Pattern: 「XX」的效果不论[condition]而全部对对方适用
+    # Example: 「清透世界」的效果不论属性而全部对对方适用 (card 6089145 effect 3)
+    # This is a meta-effect that modifies how another card's effects apply, forcing
+    # them to bypass normal conditions/restrictions and apply to the opponent.
+    _force_apply_m = re.search(
+        r'「([^」]+)」的?效果不论[^。，\n]*?而[^。，\n]*?对(?:对方|对手)适用',
+        text
+    )
+    if _force_apply_m:
+        _arch_name = _force_apply_m.group(1)
+        _scope_list = [ScopeCondition(scope_type="EXACT_NAME", value=_arch_name)]
+        atoms.append(AtomEffect(
+            type='META_EFFECT_GRANT',
+            base_value=2.5,
+            meta_effect_type=MetaEffectType.META_ACTIVATION_TIMING_EXPAND,
+            meta_effect_scope=_scope_list,
+            meta_effect_target_type="FORCE_EFFECT_TO_OPPONENT",
+            data_source_layer='L0_TEXT_EXTRACTABLE',
+        ))
+
     return atoms
 
 
