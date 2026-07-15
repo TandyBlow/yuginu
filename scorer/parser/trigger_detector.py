@@ -87,6 +87,15 @@ def _rule_passive_piercing(rule, text, card):
     return None
 
 
+@register_rule("PASSIVE直接破坏(守备攻击)", 2)
+def _rule_passive_destroy_on_attack(rule, text, card):
+    """「这张卡攻击表侧守备表示的怪兽的场合，不进入伤害计算，那只怪兽直接破坏」→PASSIVE（直接破坏）"""
+    if re.search(r'攻击(?:表侧)?守备表示[的]?怪兽的场合[,，]不(?:进入|进行)(?:伤害计算|战斗计算)', text):
+        if not re.search(r'才能发动', text):
+            return TC.PASSIVE
+    return None
+
+
 @register_rule("PASSIVE素材赋予效果", 2)  # 电阻水黾等
 def _rule_passive_material_grant(rule, text, card):
     """「这张卡的攻击力·守备力上升1000」（素材赋予效果的●子项）→PASSIVE
