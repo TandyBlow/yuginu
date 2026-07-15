@@ -465,9 +465,9 @@ def _rule_leave_field_events(rule, text, card):
     # 阶段触发："战斗阶段开始时才能发动"等
     phase_events = [
         (r'结束阶段(?:时|的场合|开始|以)', TC.ON_END_PHASE),
-        (r'每次(?:自己的|对方的)?结束阶段', TC.ON_END_PHASE),
+        (r'每次(?:自己的?|对方的?)?结束阶段', TC.ON_END_PHASE),
         (r'准备阶段(?:时|的场合|开始|以)', TC.ON_STANDBY_PHASE),
-        (r'每次(?:自己的|对方的)?准备阶段', TC.ON_STANDBY_PHASE),
+        (r'每次(?:自己的?|对方的?)?准备阶段', TC.ON_STANDBY_PHASE),
         (r'战斗阶段(?:时|的场合|开始|以)', TC.ON_BATTLE_PHASE),
         (r'主要阶段(?:时|的场合|开始|以)', TC.ON_MAIN_PHASE),
     ]
@@ -568,9 +568,9 @@ def _rule_leave_field_events(rule, text, card):
         (r'被装备卡装备|卡被装备', TC.ON_EQUIPPED),
         # 阶段
         (r'结束阶段(?:时|的场合)', TC.ON_END_PHASE),
-        (r'每次(?:自己的|对方的)?结束阶段', TC.ON_END_PHASE),
+        (r'每次(?:自己的?|对方的?)?结束阶段', TC.ON_END_PHASE),
         (r'准备阶段(?:时|的场合|开始)', TC.ON_STANDBY_PHASE),
-        (r'每次(?:自己的|对方的)?准备阶段', TC.ON_STANDBY_PHASE),
+        (r'每次(?:自己的?|对方的?)?准备阶段', TC.ON_STANDBY_PHASE),
         (r'战斗阶段(?:时|的场合|开始)', TC.ON_BATTLE_PHASE),
         (r'主要阶段(?:时|的场合|开始)', TC.ON_MAIN_PHASE),
         (r'(?:基本分|LP)(?:变化|回复|支付)', TC.ON_LP_CHANGE),
