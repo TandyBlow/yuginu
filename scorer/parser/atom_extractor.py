@@ -1374,6 +1374,10 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
                         _src_locs.add('BANISH')
                     if '灵摆区域' in _nearby or '灵摆区' in _nearby:
                         _src_locs.add('FIELD')
+                    # P??-FIX: 不能通常召唤→特殊召唤怪兽隐含来源手卡
+                    # YGO规则：特殊召唤怪兽（不能通常召唤）无明确来源说明时，从手卡特殊召唤
+                    if '不能通常召唤' in _nearby:
+                        _src_locs.add('HAND')
                 if _src_locs:
                     atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=1.0, source_locations=_src_locs))
                 else:
