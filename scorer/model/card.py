@@ -561,6 +561,7 @@ class AtomType(Enum):
     # ── 杂项 ──
     NAME_CHANGE = auto()
     MATERIAL_ROLE_FLEX = auto()
+    MATERIAL_ARCHETYPE_GRANT = auto()
     DICE_ROLL = auto()
     COIN_TOSS = auto()
     SHUFFLE_INTO_DECK = auto()

@@ -185,6 +185,12 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     
 
     
+    # ===== MATERIAL_ARCHETYPE_GRANT: 当作「字段」怪兽使用（融合素材的字段赋予） =====
+    # 例：「神艺学的破坏-袭击-」②：这个回合，把那只表侧表示怪兽作为融合素材的场合，可以当作「神艺」怪兽使用。
+    if re.search(r'当作「([^」]+)」怪兽使用', text):
+        atoms.append(AtomEffect(type='MATERIAL_ARCHETYPE_GRANT', base_value=1.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+
     # ===== 本轮补充：16条缺失正则 =====
     # FIELD_ARCHETYPE_LIMIT——字段级场上数量锁
     # 匹配「XX」怪兽在场上只能有N只表侧表示存在
