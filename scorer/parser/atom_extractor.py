@@ -1049,6 +1049,9 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
             # Allow optional intervening words like 成功 between 特殊召唤 and the trigger suffix
             elif re.search(r'特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
                 pass
+            # P89-FIX: "不能特殊召唤" is a restriction (cannot SS), not an active SS action
+            elif re.search(r'不能.{0,20}特殊召唤', text):
+                pass
             elif '自己场上' in text:
                 atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=0.8, source_locations={'HAND'}))
             elif '对方场上' in text:
