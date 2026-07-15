@@ -1351,6 +1351,19 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         # 对方/双方攻击封锁（区别于骑誓自肃）
         atoms.append(AtomEffect(type="ATTACK_LOCK_TARGET", base_value=1.2))
 
+    # Generic SS lock fallback: catch "不能特殊召唤" not matched by source-specific patterns
+    # e.g. "自己不是和这张卡相同属性的怪兽不能特殊召唤" (card 8522996)
+    if not any(a.type in (
+        "LOCK_SS_FROM_DECK", "LOCK_SS_FROM_EXTRA", "LOCK_SS_FROM_GY",
+        "LOCK_NO_SS_AT_ALL", "LOCK_NO_NS_SS_THIS_TURN",
+        "LOCK_SS_LINK", "LOCK_NO_PENDULUM_SS_AT_ALL",
+        "LOCK_PENDULUM_SUMMON_ONLY_RACE",
+        "LOCK_PENDULUM_SUMMON_ONLY_ATTRIBUTE",
+        "LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE",
+    ) for a in atoms):
+        if re.search(r'不能.{0,30}特殊召唤', text):
+            atoms.append(AtomEffect(type="LOCK_NO_SS_AT_ALL", base_value=4.0 * symmetry_mult, scopes_groups=scopes))
+
 
 def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
     """提取简化措辞的原子（bare destruction/search/SS等）"""

@@ -1,0 +1,14 @@
+Testing effect 3 text for lock patterns...
+
+LOCK_SS_FROM_DECK: False  pattern=不能从卡组特殊召唤
+LOCK_SS_FROM_EXTRA: False  pattern=不能从额外卡组特殊召唤
+LOCK_SS_FROM_GY: False  pattern=不能从墓地特殊召唤
+LOCK_NO_SS_AT_ALL: False  pattern=不能把怪兽特殊召唤
+LOCK_NO_SS_AT_ALL_generic: True  pattern=不能.{0,20}特殊召唤
+
+Bare SS checks:
+  text has 特殊召唤: True
+  has active ss source: False
+  cannot SS: True
+  not 不是/以外/除了: True
+  特殊召唤的(?!场合): True
