@@ -512,6 +512,8 @@ def _rule_leave_field_events(rule, text, card):
         (r'攻击宣言', TC.ON_ATTACK_DECLARED),
         # 送墓触发——从手卡以外/场上/卡组送去墓地的场合
         (r'送去墓地的场合', TC.ON_SENT_TO_GY),
+        # 战斗伤害触发——"给与对方战斗伤害时才能发动"等事件型触发
+        (r'(?:给予|给与).{0,8}战斗伤害', TC.ON_BATTLE_DAMAGE),
     ]
     for pat, tc in event_trigger_events:
         if re.search(pat, text):
@@ -563,7 +565,9 @@ def _rule_leave_field_events(rule, text, card):
         (r'作为(?:同调|融合|链接|连接|超量)素材', TC.ON_USED_AS_MATERIAL),
         # 战斗
         (r'攻击宣言', TC.ON_ATTACK_DECLARED),
-        (r'(?:给予|给与).{0,8}战斗伤害', TC.ON_BATTLE_DAMAGE),
+        # Note: ON_BATTLE_DAMAGE moved to event_trigger_events list above to allow
+        # matching even when text contains "才能发动" (e.g. card 7102732 effect ③)
+        # (r'(?:给予|给与).{0,8}战斗伤害', TC.ON_BATTLE_DAMAGE),
         # P49-FIX-2: 非自身主语战斗破坏——3种精确句式
         (r'自己的「([^」]+)」怪兽的战斗让怪兽被破坏(?:的)?时/?(?:场合)', TC.ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER),
         (r'自己的「([^」]+)」怪兽战斗破坏(?:对方)?怪兽时/场合', TC.ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER),

@@ -1,0 +1,37 @@
+Card: 清透狂怒石人
+Effects: 3
+
+Effect 1:
+  trigger: TriggerCondition.ON_SPECIAL_SUMMON
+  atoms: 1
+  Atom 1: type=DIRECT_ATTACK, base=0.3, qty=1.0
+  costs: 0
+  frequency: FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
+  spell_speed: 1
+  is_mandatory: True
+
+Effect 2:
+  trigger: TriggerCondition.PASSIVE
+  atoms: 1
+  Atom 1: type=UNAFFECTED_BY_SPECIFIC_CARD, base=2.0, qty=1.0
+  costs: 0
+  frequency: FrequencyRestriction.NO_RESTRICTION
+  spell_speed: 0
+  is_mandatory: True
+
+Effect 3:
+  trigger: TriggerCondition.ON_BATTLE_DAMAGE
+  atoms: 1
+  Atom 1: type=LP_DAMAGE, base=0.5, qty=300
+  costs: 0
+  frequency: FrequencyRestriction.NO_RESTRICTION
+  spell_speed: 2
+  is_mandatory: True
+
+Total atoms: 3
+ICP: 1.8
+
+Breakdown:
+Effect 1: 0.07020000000000001
+Effect 2: 0.97888
+Effect 3: 0.45864

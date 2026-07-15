@@ -1,0 +1,33 @@
+Rule: 仪式召唤条件 (pri=0) -> None
+Rule: 召唤规则 (pri=1) -> None
+Rule: PASSIVE_META_GRANT (pri=2) -> None
+Rule: PASSIVE隐式出场条件 (pri=2) -> None
+Rule: PASSIVE贯通伤害 (pri=2) -> None
+Rule: PASSIVE直接破坏(守备攻击) (pri=2) -> None
+Rule: PASSIVE素材赋予效果 (pri=2) -> None
+Rule: PASSIVE_CONDITIONAL_SELF_RESTRICTION (pri=2) -> None
+Rule: CONDITIONAL_NORMAL_SUMMON_MODIFICATION (pri=2) -> None
+Rule: PASSIVE条件自毁 (pri=2) -> None
+Rule: PASSIVE直接攻击 (pri=2) -> None
+Rule: PASSIVE战斗伤害免除 (pri=2) -> None
+Rule: 使用限制 (pri=2) -> None
+Rule: FIELD_ARCHETYPE_LIMIT (pri=2) -> None
+Rule: NAME_ON_FIELD_LIMIT (pri=2) -> None
+Rule: PASSIVE / 代破 (pri=3) -> None
+Rule: 反转 (pri=4) -> None
+Rule: 复合触发(阶段) (pri=5) -> None
+Rule: 手坑/从手卡发动 (pri=6) -> None
+Rule: ON_OTHER_CARD_ACTIVATE子类型 (pri=7) -> None
+Rule: SELF_SPECIAL_SUMMONS_EXACT_NAME (pri=7) -> None
+Rule: 召唤事件 (pri=8) -> None
+Rule: Quick Effect双方回合 (pri=9) -> None
+Rule: 特殊召唤之际(非手坑) (pri=9) -> None
+Rule: ON_ADDED_TO_HAND (检索/加入手卡触发) (pri=9.5) -> None
+Rule: AUTO_APPLY_ON_SUMMON (pri=10) -> None
+Rule: 离场/战斗/交互事件 (pri=11) -> None
+Rule: CONDITIONAL_IGNITION / IGNITION (pri=12) -> TriggerCondition.IGNITION
+Rule: IGNITION_FALLBACK (旧卡无关键词起动效果) (pri=12.5) -> None
+Rule: IGNITION_FROM_HAND (自身特召) (pri=13) -> None
+Rule: 魔法·陷阱卡默认触发 (pri=14) -> None
+
+Final trigger: TriggerCondition.IGNITION

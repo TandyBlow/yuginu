@@ -1,0 +1,63 @@
+Card name: 清透狂怒石人
+Card type: CardType.MONSTER
+Monster type: MonsterType.EFFECT
+Effect text:
+这个卡名的①的效果1回合只能使用1次。
+①：这张卡召唤·特殊召唤的场合才能发动。这个回合中，有「清透世界」的卡名记述的自己怪兽可以直接攻击。
+②：只要这张卡在怪兽区域存在，「清透世界」的效果对自己不适用。
+③：这张卡给与对方战斗伤害时才能发动。给与对方为对方手卡数量×300伤害。
+Atk: 1600
+Def: 1800
+Level: 4
+
+--- Effects ---
+Number of effects: 3
+
+Effect 1:
+  trigger: TriggerCondition.ON_SPECIAL_SUMMON
+  atoms: 1
+  Atom 1: type=DIRECT_ATTACK, base=0.3, qty=1.0
+    source_locs=set()
+    scopes=[]
+  costs: 0
+  frequency: FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
+  timing_word: TimingWord.IF
+  is_mandatory: True
+  spell_speed: 1
+  condition_text: ①：这张卡召唤·特殊召唤的场合
+  effect_text: 。这个回合中，有「清透世界」的卡名记述的自己怪兽可以直接攻击。
+
+Effect 2:
+  trigger: TriggerCondition.PASSIVE
+  atoms: 1
+  Atom 1: type=UNAFFECTED_BY_SPECIFIC_CARD, base=2.0, qty=1.0
+    source_locs=set()
+    scopes=[]
+  costs: 0
+  frequency: FrequencyRestriction.NO_RESTRICTION
+  timing_word: TimingWord.IF
+  is_mandatory: True
+  spell_speed: 0
+  condition_text: 
+  effect_text: ②：只要这张卡在怪兽区域存在，「清透世界」的效果对自己不适用。
+
+Effect 3:
+  trigger: TriggerCondition.IGNITION
+  atoms: 1
+  Atom 1: type=LP_DAMAGE, base=0.5, qty=300
+    source_locs=set()
+    scopes=[]
+  costs: 1
+  frequency: FrequencyRestriction.NO_RESTRICTION
+  timing_word: TimingWord.WHEN
+  is_mandatory: False
+  spell_speed: 2
+  condition_text: ③：这张卡给与对方战斗伤害时
+  effect_text: 。给与对方为对方手卡数量×300伤害。
+
+ICP: 1.8
+
+--- Effect ICP breakdown ---
+Effect 1 ICP: 0.07020000000000001
+Effect 2 ICP: 0.97888
+Effect 3 ICP: -5.855639999999999
