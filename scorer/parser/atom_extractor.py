@@ -987,6 +987,8 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         (r'不能发动「[^」]*?丢弃手卡[^」]*?」', "LOCK_ACTIVATE_DISCARD", 2.0),
         # Zone lock: monster zone pointed to by this card cannot be used
         (r'所连接区的.{0,30}不能使用', "LOCK_OPPONENT_ZONE", 1.5),
+        # Draw lock: opponent cannot draw cards (e.g. 惩罚游戏！bullet1)
+        (r'不能抽卡', "LOCK_DRAW", 2.5),
         # §4.3: LP免伤原子由下方_exclusive_lp_negate_patterns独占匹配（不在此处添加，避免重复）
     ]
     scopes = extract_scope(text, card)
