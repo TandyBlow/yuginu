@@ -139,6 +139,8 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     #       (全部|所有).*变成(守备表示|攻击表示)
     #       change.*to (Attack|Defense) Position / change.*to face-down Defense Position
     #       (守備表示|攻撃表示)にする / 裏側守備表示にする
+    # P??-FIX: 增加「表示形式变更」模式——不含目标位置词的通用变更
+    #         「那只对方怪兽的表示形式变更」等句式，原模式因没指定变成什么表示而漏配
     pos_patterns = [
         r'(?:变成|变为|变更)(?:守备表示|攻击表示|里侧守备表示|表侧攻击表示|表侧守备表示)',
         r'(?:攻击表示|守备表示)的怪兽(?:变成|变为)(?:守备表示|攻击表示)',
@@ -147,6 +149,7 @@ def _extract_missing_atoms(atoms: list, text: str, card):
         r'change.*to face-down Defense Position',
         r'(?:守備表示|攻撃表示)にする',
         r'裏側守備表示にする',
+        r'表示形式(?:を)?(?:変更|变更|变)',
     ]
     if any(re.search(p, text) for p in pos_patterns):
         atoms.append(AtomEffect(type='CHANGE_BATTLE_POSITION', base_value=0.8,
