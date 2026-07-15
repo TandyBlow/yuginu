@@ -1211,7 +1211,8 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner=TargetOwner.OPPONENT))
 
     # BARE_MILL: "送去墓地" 从卡组 无"对方"上下文
-    if 'MILL_DECK_TOP' not in existing:
+    # 排除更精确的 MILL_DECK_EXACT（已精确匹配字段/卡名）以避免重复计数
+    if 'MILL_DECK_TOP' not in existing and 'MILL_DECK_EXACT' not in existing:
         if re.search(r'从卡组.{0,15}(?:送去墓地|送入墓地)', text):
             atoms.append(AtomEffect(type='MILL_DECK_TOP', base_value=0.6))
 

@@ -384,6 +384,9 @@ def _filter_psct_notes(text: str) -> str:
     named_summon_freq = re.compile(
         r'^(?![①-⑳][：:])(?=[^。\n]*「[^」]+」)(?=[^。\n]*\d回合只能有\d次)[^。\n]*?(?:特殊召唤|召唤)[。]?\s*$', re.MULTILINE)
 
+    # 编辑注：括注在「（）」内的非效果说明文本（如「（注：暂时无法正常使用）」）
+    editorial_note = re.compile(r'^（注：[^）]*）\s*$', re.MULTILINE)
+
     chain_lock = re.compile(r'^同一连锁上不能发动[。]?\s*$', re.MULTILINE)
 
     text = freq.sub('', text)
@@ -391,6 +394,8 @@ def _filter_psct_notes(text: str) -> str:
     text = freq_effect.sub('', text)
 
     text = freq2.sub('', text)
+
+    text = editorial_note.sub('', text)
 
     text = named_summon_freq.sub('', text)
 
