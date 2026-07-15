@@ -75,6 +75,11 @@ def _rule_passive_implicit(rule, text, card):
     if re.search(r'这个方法特殊召唤的这张卡的(?:攻击力|守备力|攻击力·守备力)变[成位]\d+', text):
         if not re.search(r'(?:发动|才能)', text):
             return TC.PASSIVE
+    # P??-FIX: 「特殊召唤的这张卡的等级变成N星/原本攻击力变成N」→PASSIVE
+    # 如帝王海蛇③：特殊召唤的这张卡的等级变成4星，原本攻击力变成0
+    if re.search(r'特殊召唤的这张卡的(?:等级|攻击力|守备力|攻击力·守备力|原本攻击力|原本守备力)[^，。\n]{0,20}变[成位]\d+', text):
+        if not re.search(r'(?:发动|才能)', text):
+            return TC.PASSIVE
     return None
 
 
