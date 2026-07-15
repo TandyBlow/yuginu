@@ -360,7 +360,7 @@ def _filter_psct_notes(text: str) -> str:
 
     freq = re.compile(
 
-        r'^(?!.*[「])[^。①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:1回合|只能|最多|各能)'
+        r'^(?!.*[「])(?!.*才能)[^。①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:1回合|只能|最多|各能)'
 
         r'[^。①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:使用|发动|特殊召唤|有)'
 
@@ -546,7 +546,7 @@ def _parse_choose_one(card: Card, text: str, choose_match) -> list[Effect]:
 
         return _parse_numbered(card, text)
 
-    preamble_ignition = bool(re.search(r'(?:才能|可以).{0,40}(?:发动|适用)', text))
+    preamble_ignition = bool(re.search(r'(?:才能|可以).{0,40}(?:发动|适用|使用)', text))
 
     effects = []
 
@@ -626,7 +626,7 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
 
         return _parse_numbered(card, text)
 
-    preamble_ignition = bool(re.search(r'(?:才能|可以).{0,40}(?:发动|适用)', text))
+    preamble_ignition = bool(re.search(r'(?:才能|可以).{0,40}(?:发动|适用|使用)', text))
 
     effects = []
 
