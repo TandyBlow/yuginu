@@ -373,6 +373,11 @@ def _filter_psct_notes(text: str) -> str:
 
         r'^这个卡名的[\u2460-\u2473]+的?效果(?:1回合(?:各能使用1次|只能使用1次)|在决斗中(?:各能适用1次|只能使用1次))[。，]?[^①②③④⑤⑥⑦⑧⑨⑩\n]*\s*$', re.MULTILINE)
 
+    # P??-FIX: 匹配「卡名」的①②...的频率前导句（freq_effect的「卡名」前缀变体）
+    # 如「急袭猛禽-模糊伯劳」的①②的效果1回合各能使用1次，后续自肃文本一并剥离
+    freq_named = re.compile(
+        r'^「[^」]+」的[\u2460-\u2473]+的?效果(?:1回合(?:各能使用1次|只能使用1次)|在决斗中(?:各能适用1次|只能使用1次))[。，]?[^①②③④⑤⑥⑦⑧⑨⑩\n]*\s*$', re.MULTILINE)
+
     # 更激进的备用匹配：含"1回合只能"的无效果关键词行（兜底）
     # P59-FIX-1: 同步在第一个[^...\n]中加入「。」防止跨句吞噬
 
@@ -393,6 +398,8 @@ def _filter_psct_notes(text: str) -> str:
     text = freq.sub('', text)
 
     text = freq_effect.sub('', text)
+
+    text = freq_named.sub('', text)
 
     text = freq2.sub('', text)
 
@@ -2510,6 +2517,20 @@ def _extract_selective_hard_opt(text: str) -> dict[int, FrequencyRestriction]:
             num = ord(ch) - ord('\u2460') + 1
 
             result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT
+
+    # P??-FIX: 「卡名」的①②...的效果1回合各能使用1次（HARD_OPT_PER_EFFECT的「卡名」前缀变体）
+    m = re.search(r'「([^」]+)」的([\u2460-\u2473]+)的?效果1回合各能使用1次', text)
+    if m:
+        for ch in m.group(2):
+            num = ord(ch) - ord('\u2460') + 1
+            result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT
+
+    # P??-FIX: 「卡名」的①②...的效果1回合只能使用1次（HARD_OPT_PER_EFFECT_SELECTIVE的「卡名」前缀变体）
+    m = re.search(r'「([^」]+)」的([\u2460-\u2473]+)的效果1回合只能使用1次', text)
+    if m:
+        for ch in m.group(2):
+            num = ord(ch) - ord('\u2460') + 1
+            result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
 
     # P54-FIX-5: SHARED_OPT——"这个卡名的①②的效果1回合只能有1次使用其中任意1个"
 

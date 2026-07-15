@@ -163,6 +163,11 @@ def _rule_passive_restrict(rule, text, card):
     if re.search(r'(?:自己|己方)不能[把将][^，。\n]{0,40}(?:特殊召唤|召唤)', text):
         if not re.search(r'(?:才能发动|可以发动)', text) and '发动。' not in text:
             return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+    # 自肃模式3: "自己不是「XX」怪兽不能特殊召唤"（无"才能发动"的被动自肃）
+    # 例："这张卡的效果发动的回合，自己不是「急袭猛禽」怪兽不能特殊召唤"
+    if re.search(r'自己不是「[^」]+」怪兽不能(?:特殊召唤|召唤)', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
     return None
 
 
@@ -797,6 +802,9 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     # P27: HARD_OPT_PER_EFFECT_SELECTIVE——单个编号单向频率限制
     if re.search(r'这个卡名的[\u2460-\u2473]的效果1回合只能使用1次', text):
         return FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
+    # P??-FIX: 「卡名」的①的效果1回合只能使用1次（「卡名」前缀变体）
+    if re.search(r'「[^」]+」的[\u2460-\u2473]的效果1回合只能使用1次', text):
+        return FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
     # P54-FIX-5: 共享OPT——"这个卡名的①②的效果1回合只能有1次使用其中任意1个"
     if re.search(r'这个卡名的[\u2460-\u2473]+的效果1回合只能有1次使用其中任意1个', text):
         return FrequencyRestriction.SHARED_OPT
@@ -814,6 +822,9 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     if re.search(r'\u300c[^\u300d]+\u300d在1回合只能发动1张', text):
         return FrequencyRestriction.HARD_OPT_CARDNAME_VARIANT_LAUNCH
     if re.search(r'这个卡名的[\u2460-\u2473]+的?效果1回合各能使用1次', text):
+        return FrequencyRestriction.HARD_OPT_PER_EFFECT
+    # P??-FIX: 「卡名」的①②...的效果1回合各能使用1次（「卡名」前缀变体）
+    if re.search(r'「[^」]+」的[\u2460-\u2473]+的?效果1回合各能使用1次', text):
         return FrequencyRestriction.HARD_OPT_PER_EFFECT
     # HARD_OPT_PER_EFFECT_VARIANT——"可以各使用1次"措辞变体（交换"各"位置）
     if re.search(r'这个卡名的[\u2460-\u2473]+的?效果1回合可以各使用1次', text):
