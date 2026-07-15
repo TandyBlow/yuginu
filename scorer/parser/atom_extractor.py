@@ -486,8 +486,8 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
     #   LEVEL_MODULATION: 等级变成(1~\d+的任意等级|任意等级)
     #   时间性区分：含时间限制关键词 → LEVEL_CHANGE_SELF_UNTIL_END（价值×0.7）
     level_change_self = re.search(
-        r'(?:这张卡的)?(?:等级|星级)(?:变成|变为)(\d+)星|'
-        r'(?:这张卡的)?(?:等级|星级)(?:上升|下降)(\d+)|'
+        r'(?:这张卡的)?(?:等级|星级)[^。\n]{0,20}(?:变成|变为)(\d+)星|'
+        r'(?:这张卡的)?(?:等级|星级)[^。\n]{0,20}(?:上升|下降)(\d+)|'
         r"(?:this card's )?[Ll]evel becomes (\d+)|"
         r'(?:このカードの)?レベルは(\d+)になる',
         text
@@ -507,8 +507,8 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
     elif re.search(r'(?:选择|选).{0,10}(?:等级|星级)(?:变成|变为|上升|下降)(\d+)', text):
         atoms.append(AtomEffect(type='LEVEL_CHANGE_OTHER', base_value=0.3))
     # 回退：任意等级变更
-    elif re.search(r'(?:等级|星级).{0,5}(?:变成|上升|下降|变化|变更)', text) or \
-         re.search(r'(?:变成|变为).{0,5}(?:等级|星级)', text):
+    elif re.search(r'(?:等级|星级)[^。\n]{0,20}(?:变成|上升|下降|变化|变更)', text) or \
+         re.search(r'(?:变成|变为)[^。\n]{0,20}(?:等级|星级)', text):
         atoms.append(AtomEffect(type='LEVEL_CHANGE', base_value=0.5))
     # ATTRIBUTE_GRANT（属性赋予/变更）
     # spec: (这张卡的)?属性(也?)(变成|变为|当作|也当作|视为)([光暗地水炎风神])属性
@@ -695,7 +695,7 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     # (e.g. "对方把怪兽特殊召唤时", "特殊召唤的场合", "对手が特殊召唤した場合")
     # These describe events involving OTHER monsters, not this card's action.
     # Check: if the text also contains a clear SS action (从+source or 这张卡+SS), don't skip
-    _has_active_ss = bool(re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组).{0,20}特殊召唤', text))
+    _has_active_ss = bool(re.search(r'(?:从(?:卡组|手卡|墓地|除外|额外卡组).{0,20}|以.{0,20}?墓地.{0,40})特殊召唤', text))
     if not _has_active_ss:
         if re.search(r'(?:对方|对手).{0,40}特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
             return
@@ -770,14 +770,19 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     # P84-FIX: 匹配"这张卡特殊召唤"（无从手卡/可以等修饰词），避免因文本中其他来源词（如"从卡组"用于不同动作）导致完全遗漏
     if not re.search(r'(?:这张卡|此卡).{0,15}(?:从手卡|可以).{0,10}特殊召唤', text) and \
        re.search(r'(?:这张卡|此卡).{0,15}特殊召唤', text):
-        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
-        # 上下文来源推断
-        if '墓地' in text or ('破坏' in text and '特殊召唤' in text):
-            atoms.append(AtomEffect(type="SS_SELF_FROM_GY", base_value=1.5, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
-        elif '除外' in text:
-            atoms.append(AtomEffect(type="SS_SELF_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes, rider=rider))
+        # P88-FIX: Skip self-SS when "这张卡...特殊召唤" is only in a trigger-condition
+        # context (e.g. "这张卡召唤·特殊召唤的场合" — describes WHEN, not an action)
+        if re.search(r'(?:这张卡|此卡).{0,15}特殊召唤(?:成功)?(?:的?场合|时|した|する|の?際)', text):
+            pass
         else:
-            atoms.append(AtomEffect(type="SS_SELF_FROM_HAND", base_value=0.8, source_locations={"HAND"}, scopes_groups=scopes, rider=rider))
+            rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+            # 上下文来源推断
+            if '墓地' in text or ('破坏' in text and '特殊召唤' in text):
+                atoms.append(AtomEffect(type="SS_SELF_FROM_GY", base_value=1.5, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
+            elif '除外' in text:
+                atoms.append(AtomEffect(type="SS_SELF_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes, rider=rider))
+            else:
+                atoms.append(AtomEffect(type="SS_SELF_FROM_HAND", base_value=0.8, source_locations={"HAND"}, scopes_groups=scopes, rider=rider))
     # Token / 衍生物
     if '衍生物' in text or 'token' in text.lower():
         qty = int(m.group(1)) if (m := re.search(r'(\d+)只', text)) else 1
