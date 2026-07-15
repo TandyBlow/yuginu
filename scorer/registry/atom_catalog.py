@@ -206,6 +206,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "PIERCING_DAMAGE":          AtomSpec("PIERCING_DAMAGE", 0.5, "battle", []),
     "CHANGE_BATTLE_POSITION":   AtomSpec("CHANGE_BATTLE_POSITION", 0.8, "battle", ["ON_BATTLE_PHASE"]),
     "BATTLE_POSITION_CHANGE":   AtomSpec("BATTLE_POSITION_CHANGE", 0.6, "battle", []),
+    "ATTACK_WHILE_DEFENSE":    AtomSpec("ATTACK_WHILE_DEFENSE", 0.8, "battle", []),
+    "DEF_AS_ATK":              AtomSpec("DEF_AS_ATK", 0.7, "battle", []),
 
     # ── 装备 ──
     "EQUIP_OPPONENT":           AtomSpec("EQUIP_OPPONENT", 1.5, "equip", []),

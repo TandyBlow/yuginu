@@ -718,6 +718,14 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
         re.search(r'(?:最多|可以|进行|能).{0,10}(?:[2-9]|两|多)\d?(?:次|回).{0,20}(?:攻击|战斗阶段)', text)) and \
        not any(a.type == 'MULTI_ATTACK' for a in atoms):
         atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=0.5))
+    # ATTACK_WHILE_DEFENSE: 可以用表侧守备表示的状态作出攻击
+    if not any(a.type == 'ATTACK_WHILE_DEFENSE' for a in atoms):
+        if re.search(r'可以用.{0,20}(?:守备表示).{0,10}(?:作出攻击|攻击)', text):
+            atoms.append(AtomEffect(type='ATTACK_WHILE_DEFENSE', base_value=0.8))
+    # DEF_AS_ATK: 守备力当作攻击力使用进行伤害计算
+    if not any(a.type == 'DEF_AS_ATK' for a in atoms):
+        if re.search(r'守备力当作攻击力使用', text):
+            atoms.append(AtomEffect(type='DEF_AS_ATK', base_value=0.7))
     # EFFECT_COPY: 效果复制——得到和对象怪兽的原本的卡名·效果相同的卡名·效果
     # 常见句式："得到和那只怪兽的原本的卡名·效果相同的卡名·效果"
     # 或 "这张卡的效果变成和那只怪兽的原本效果相同"
