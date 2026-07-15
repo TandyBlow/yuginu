@@ -690,7 +690,8 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
        not any(a.type == 'DIRECT_ATTACK' for a in atoms):
         atoms.append(AtomEffect(type='DIRECT_ATTACK', base_value=0.3))
     # MULTI_ATTACK
-    if re.search(r'(?:向|对).{0,5}(?:怪兽|对方).{0,5}(?:攻击|次).{0,5}(?:2|两|3|三|多)', text) and \
+    if (re.search(r'(?:向|对).{0,5}(?:怪兽|对方).{0,5}(?:攻击|次).{0,5}(?:2|两|3|三|多)', text) or
+        re.search(r'(?:可以|进行|能|作).{0,10}(?:[2-9]|两|多)\d?(?:次|回).{0,5}攻击', text)) and \
        not any(a.type == 'MULTI_ATTACK' for a in atoms):
         atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=0.5))
     # EFFECT_COPY: 效果复制——得到和对象怪兽的原本的卡名·效果相同的卡名·效果
