@@ -24,7 +24,7 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     - CANNOT_BE_ATTACK_TARGET
     """
     import re
-    from model.card import AtomEffect, ScopeCondition, CardType, MonsterType, TargetOwner
+    from model.card import AtomEffect, ScopeCondition, CardType, MonsterType, TargetOwner, MetaEffectType
     
     existing = {a.type for a in atoms if a.type}
     scopes = _get_scopes_for_extraction(text, card)
@@ -300,6 +300,29 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     if re.search(r'把那些解放的怪兽从(?:这张卡|此卡)的超量素材取除', text):
         atoms.append(AtomEffect(type='RITUAL_TRIBUTE_SUBSTITUTE', base_value=1.5,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
+
+    # P??-FIX: 从手卡发动Quick Effect权限授予
+    # 如「自己·对方回合自己可以把「魔弹」魔法·陷阱卡从手卡发动」
+    # 检测: 双方回合语境 + 从手卡发动许可
+    _meta_activation_m = re.search(
+        r'自己·对方回合.{0,30}(?:可以|能)把.{0,80}从手卡发动', text
+    )
+    if _meta_activation_m:
+        # 提取受影响的字段/卡名作为scope
+        _arch_m = re.search(r'「([^」]+)」', text)
+        _scope_list = []
+        if _arch_m:
+            _arch_name = _arch_m.group(1)
+            _scope_list.append(ScopeCondition(scope_type="ARCHETYPE", value=_arch_name))
+        _scope_list.append(ScopeCondition(scope_type="LOCATION", value="HAND"))
+        atoms.append(AtomEffect(
+            type='META_ACTIVATION_TIMING_EXPAND',
+            base_value=2.5,
+            quantity=1,
+            meta_effect_type=MetaEffectType.META_ACTIVATION_TIMING_EXPAND,
+            meta_effect_scope=_scope_list,
+            data_source_layer='L1_D_COMPUTABLE',
+        ))
     
     return atoms
 

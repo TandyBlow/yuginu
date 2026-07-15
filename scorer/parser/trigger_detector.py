@@ -242,7 +242,13 @@ def _rule_passive(rule, text, card):
         return TC.PASSIVE_SUBSTITUTE
     # 标准PASSIVE
     if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text:
-        return TC.PASSIVE
+        # P??-FIX: 文本含主动发动描述（"可以...发动"等）→ 非PASSIVE
+        # 如"自己·对方回合自己可以把「魔弹」魔法·陷阱卡从手卡发动"
+        # 这类文本应交由IGNITION/Quick Effect规则处理
+        if re.search(r'可以.{0,80}发动', text):
+            pass
+        else:
+            return TC.PASSIVE
     # PASSIVE_CONDITIONAL_SELF_DESTROY: "没有XX的场合这张卡破坏"
     if re.search(r'没有.{0,30}(?:的场合|时).{0,5}这张卡破坏', text) and '才能发动' not in text:
         return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
