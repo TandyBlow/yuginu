@@ -277,6 +277,13 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if re.search(r'(?:表侧表示放置|盖放|放置).{0,10}(?:魔法与陷阱区域|魔陷区|场上)|(?:魔法与陷阱区域|魔陷区|场上).{0,15}(?:表侧表示放置|盖放|放置)', text):
         _extract_place(atoms, text, card)
 
+    # E2b. 灵摆区域放置（Pendulum monster self-placement into Pendulum Zone）
+    # 匹配「在(自己)的灵摆区域放置」「放置到(自己)的灵摆区域」等模式
+    # 灵摆怪兽从场上被破坏/解放后，自身放置在灵摆区域（非S/T区域）
+    if re.search(r'(?:在(?:自己)?的?灵摆区域放置|放置到(?:自己)?的?灵摆区域)', text):
+        if not any(a.type == 'PLACE_IN_PENDULUM_ZONE' for a in atoms):
+            atoms.append(AtomEffect(type='PLACE_IN_PENDULUM_ZONE', base_value=2.0, source_locations={'FIELD'}))
+
     # E3. 通常召唤作为效果产出（把N只[条件]怪兽召唤 / 进行N只[条件]怪兽的召唤）
     # P64-FIX: 允许verb与count之间存在源位置文本（如"进行手卡1只"），使用\D*?允许非数字字符
     if not is_negate and re.search(r'(?:把|进行)\D*?\d+只.{0,30}怪兽(?:的)?召唤', text) and '特殊召唤' not in text:
@@ -1365,6 +1372,7 @@ _ATOM_SOURCE_LAYERS: dict[str, str] = {
     "ATK_GAIN": "L0_TEXT_EXTRACTABLE", "DEF_GAIN": "L0_TEXT_EXTRACTABLE",
     "TARGET_IMMUNE": "L0_TEXT_EXTRACTABLE", "EFFECT_DESTROY_IMMUNE": "L0_TEXT_EXTRACTABLE",
     "DESTROY_SUBSTITUTE": "L0_TEXT_EXTRACTABLE",
+    "PLACE_IN_PENDULUM_ZONE": "L0_TEXT_EXTRACTABLE",
     "DESTROY_SUBSTITUTE_SEND_SELF": "L0_TEXT_EXTRACTABLE",
     "DESTROY_SUBSTITUTE_TRIBUTE_SELF": "L0_TEXT_EXTRACTABLE",
     "DESTROY_SUBSTITUTE_BANISH_SELF": "L0_TEXT_EXTRACTABLE",
