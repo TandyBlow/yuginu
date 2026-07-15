@@ -133,6 +133,11 @@ def _rule_passive_restrict(rule, text, card):
     """「自己场上没有其他的XX卡存在的场合，这张卡不能攻击」"""
     if re.search(r'(?:自己|己方)场上没有其他的?.{0,10}存在的场合[,，]这张卡不能(?:攻击|发动|作为)', text):
         return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+    # 自肃模式2: 条件性特殊召唤限制——"自己不能把...特殊召唤"（无"才能发动"的被动自肃）
+    # 例："这张卡的效果发动的回合，自己不能把光属性以外的怪兽特殊召唤"
+    if re.search(r'(?:自己|己方)不能[把将][^，。\n]{0,40}(?:特殊召唤|召唤)', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
     return None
 
 
@@ -629,7 +634,8 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
               TC.AUTO_APPLY_ON_SUMMON, TC.USE_RESTRICTION, TC.USE_FACILITATION,
               TC.PASSIVE_META_GRANT, TC.NAME_TREATED_AS_ARCHETYPE,
               TC.NAME_TREATED_AS_SPECIFIC_CARD, TC.PENDULUM_SCALE_PASSIVE,
-              TC.PASSIVE_CONDITIONAL_SELF_DESTROY):
+              TC.PASSIVE_CONDITIONAL_SELF_DESTROY,
+              TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION):
         return 0
     # P57-FIX-1: 灵摆效果spell_speed推演
     is_pendulum_zone = (hasattr(eff.activation_source, 'name') and eff.activation_source.name == "PENDULUM_ZONE")

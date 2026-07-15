@@ -955,6 +955,9 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
         # context (e.g. "这张卡召唤·特殊召唤的场合" — describes WHEN, not an action)
         if re.search(r'(?:这张卡|此卡).{0,15}特殊召唤(?:成功)?(?:的?场合|的?場合|时|時|した|する|之际|际|の?際)', text):
             pass
+        # P??-FIX: Skip self-SS when "不能" precedes "特殊召唤" (prohibition, not action)
+        elif re.search(r'不能[^，。\n]{0,30}特殊召唤', text):
+            pass
         else:
             rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
             # 上下文来源推断
