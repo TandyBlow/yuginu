@@ -627,6 +627,14 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
         return _parse_numbered(card, text)
 
     preamble_ignition = bool(re.search(r'(?:才能|可以).{0,40}(?:发动|适用|使用)', text))
+    # P62-FIX: Coin-toss/dice-roll outcome bullets — bullets like "\d+次(?:都是)?[表里]的场合"
+    # are conditional outcomes of a single IGNITION activation, not independent trigger conditions.
+    # Check if the preamble describes a coin-toss/dice-roll action, or if any bullet
+    # matches a coin-flip outcome condition pattern.
+    if not preamble_ignition:
+        if re.search(r'(?:进行|掷|投掷|抛).{0,10}硬币|掷骰子|骰子', text) or \
+           re.search(r'\d+次(?:都是)?[表里]的场合', text):
+            preamble_ignition = True
 
     effects = []
 
