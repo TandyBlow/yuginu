@@ -378,6 +378,9 @@ def _rule_passive(rule, text, card):
 def _rule_flip(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     if re.match(r'^反转[：∶:]', text):
         return TC.ON_FLIP
+    # 新卡格式：这张卡反转的场合发动 / 此卡反转的场合发动
+    if re.search(r'(?:这张卡|此卡)反转的(?:场合|时)(?:，|,)?\s*发动', text):
+        return TC.ON_FLIP
     return None
 
 
@@ -1509,10 +1512,11 @@ def parse_effect_parts(eff: Effect, text: str):
             if len(parts) == 2:
                 eff.effect_text = parts[0].strip()
                 eff.optional_effect_text = parts[1].strip()
-    # 规则6: '的场合，'分割（无才能发动时）
+    # 规则6: '的场合，'/'的场合发动'分割（无才能发动时）
+    # 现代文本格式：'的场合发动。'（无逗号模式，如翻转效果/旧卡）
     # P??-FIX: 当文本以"只要"开头（持续/永续效果）时跳过分割，
     # 因为"的场合"在永续效果中是条件性修正子句，不是发动条件/效果边界
-    elif not text.startswith('只要') and (m := re.match(r'(.+?)的(?:场合|时)(?:，|,)\s*(.+)', text)):
+    elif not text.startswith('只要') and (m := re.match(r'(.+?)的(?:场合|时)(?:[，,]\s*|\s*发动[。.]?\s*)(.+)', text)):
         eff.condition_text = m.group(1)
         eff.effect_text = m.group(2)
     else:
