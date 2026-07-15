@@ -1244,8 +1244,13 @@ def _extract_negate(atoms: list[AtomEffect], text: str, card: Card):
         else:
             # 默认按效果无效处理
             atoms.append(AtomEffect(type="NEGATE_EFFECT_ONLY", base_value=2.5, scopes_groups=scopes))
-    
-        # P??-FIX: Fallback for continuous negation without "发动" keyword
+
+    # P??-FIX: Negation with 无效 but without 发动 (e.g., "效果直到回合结束时无效")
+    if not any(a.type and a.type.startswith("NEGATE") for a in atoms):
+        if re.search(r'效果.{0,60}无效', text) and '发动' not in text and '不会被' not in text and not re.search(r'不能.{0,10}无效', text):
+            atoms.append(AtomEffect(type="NEGATE_EFFECT_ONLY", base_value=2.5, scopes_groups=scopes))
+
+    # P??-FIX: Fallback for continuous negation without "发动" keyword
     # e.g., "装备怪兽的效果无效化" (equipped monster's effects negated)
     if not any(a.type and a.type.startswith("NEGATE") for a in atoms):
         if re.search(r'无效化', text) and '发动' not in text and '不会被' not in text:
