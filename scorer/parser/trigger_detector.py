@@ -101,6 +101,10 @@ def _rule_passive_material_grant(rule, text, card):
     if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成).+[×x]\d+', text):
         if not re.search(r'(?:发动|才能|回合)', text):
             return TC.PASSIVE
+    # 对方场上怪兽的ATK/DEF永续数值变化（如"①：对方场上的怪兽的攻击力下降500"）
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)对方场上的怪兽的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成)\d+', text):
+        if not re.search(r'(?:发动|才能|回合)', text):
+            return TC.PASSIVE
     return None
 
 
@@ -344,6 +348,34 @@ def _rule_auto_apply(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
 
 @register_rule("离场/战斗/交互事件", 11)
 def _rule_leave_field_events(rule, text, card):
+    # ===== 事件型触发条件（即使含"才能发动"也是触发，非cost） =====
+    # 阶段触发："战斗阶段开始时才能发动"等
+    phase_events = [
+        (r'结束阶段(?:时|的场合|开始)', TC.ON_END_PHASE),
+        (r'每次(?:自己的|对方的)?结束阶段', TC.ON_END_PHASE),
+        (r'准备阶段(?:时|的场合|开始)', TC.ON_STANDBY_PHASE),
+        (r'战斗阶段(?:时|的场合|开始)', TC.ON_BATTLE_PHASE),
+        (r'主要阶段(?:时|的场合|开始)', TC.ON_MAIN_PHASE),
+    ]
+    for pat, tc in phase_events:
+        if re.search(pat, text):
+            return tc
+    
+    # 战破/伤害步骤触发——含"时/场合"触发关键词且后接cost"才能发动"
+    # 如"这张卡的攻击破坏对方怪兽时，把这张卡1个超量素材取除才能发动"
+    event_trigger_events = [
+        (r'这张卡[的]?(?:战斗|攻击)破坏(?:对方)?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'(?:自己的)?怪兽战斗破坏(?:对方)?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'伤害计算时', TC.ON_DAMAGE_STEP_CALC),
+        (r'伤害步骤开始时', TC.ON_DAMAGE_STEP_START),
+        (r'伤害步骤结束时', TC.ON_DAMAGE_STEP_END),
+        (r'伤害计算后', TC.ON_DAMAGE_STEP_AFTER),
+        (r'攻击宣言', TC.ON_ATTACK_DECLARED),
+    ]
+    for pat, tc in event_trigger_events:
+        if re.search(pat, text):
+            return tc
+    
     # 若文本含"才能发动"，这是主动效果(IGNITION类)，不是被动触发
     # 事件词(除外/破坏/回到手卡等)即使出现在"才能发动"之前也是cost/条件，不是触发
     # 交给CONDITIONAL_IGNITION规则处理
@@ -389,7 +421,7 @@ def _rule_leave_field_events(rule, text, card):
         (r'(?:怪兽|\S+)怪兽的战斗让(?:对方)?怪兽被破坏(?:的)?场合', TC.ON_BATTLE_DESTROYED_MONSTER_ALL),
         (r'(?:怪兽|\S+)怪兽战斗破坏(?:对方)?怪兽时/场合', TC.ON_BATTLE_DESTROYED_MONSTER_ALL),
         # P18修复: 自身约束战破（"这张卡战斗破坏..."）
-        (r'这张卡战斗破坏(?:对方)?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'这张卡[的]?(?:战斗|攻击)破坏(?:对方)?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
         (r'(?:自己的)?怪兽战斗破坏(?:对方)?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
         (r'伤害计算时', TC.ON_DAMAGE_STEP_CALC),
         (r'伤害步骤开始时', TC.ON_DAMAGE_STEP_START),
