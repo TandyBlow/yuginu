@@ -260,6 +260,10 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         # 隐式GY来源：送去墓地/送入墓地在前，回到手卡在后（GY来源由触发器语境暗示）
         # 如「连锁发动的陷阱卡被送去墓地时，那张卡回到手卡」
         (r'(?:送去墓地|送入墓地).{0,60}(?:加入手卡|回到手卡)', 'RECOVER_TO_HAND', 1.5, {'GY'}),
+        # P??-FIX: 隐式GY来源——通过"以...墓地...为对象"目标从句推断后回手
+        # 如"以自己墓地的「怪兽」为对象才能发动。那只怪兽加入手卡"
+        # 这种句式没有"从墓地"与"加入手卡"直接相邻，需要跨句推断来源为GY
+        (r'以.{0,40}墓地.{0,50}为对象.{0,70}(?:加入手卡|回到手卡)', 'RECOVER_TO_HAND', 1.5, {'GY'}),
     ]
     for pattern, rtype, rvalue, rsrc in _recover_matches:
         if re.search(pattern, text):
@@ -933,6 +937,13 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
             if re.search(r'从手卡[·・]卡组', text):
                 source_locs.add("DECK")
             atoms.append(AtomEffect(type="SS_FROM_HAND", base_value=1.0, source_locations=source_locs, scopes_groups=scopes, rider=rider))
+    # P??-FIX: 隐式GY来源——通过"以...墓地...为对象"目标从句推断
+    # 如"以自己墓地的「怪兽」为对象才能发动。那只怪兽特殊召唤"
+    # 这种句式没有"从墓地"与"特殊召唤"直接相邻，需要跨句推断来源为GY
+    if not _combined_source_handled and not any(a.type.startswith('SS_') for a in atoms):
+        if '特殊召唤' in text and re.search(r'以.{0,40}墓地.{0,50}为对象.{0,70}特殊召唤', text):
+            rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+            atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
     # 装备怪兽卡再特殊召唤（来源推断：场上装备区）
     # 如「选给装备怪兽装备的「异热同心武器」怪兽卡任意数量特殊召唤」
     # 此时卡已作为装备卡在场上，来源为FIELD
