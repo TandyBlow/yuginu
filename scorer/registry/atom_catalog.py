@@ -174,6 +174,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     # §4.3: LP免伤（LP_DAMAGE_NEGATE）——战斗/效果伤害变成0（保护性，非Lock自肃）
     "LP_DAMAGE_NEGATE":         AtomSpec("LP_DAMAGE_NEGATE", 1.5, "lp", []),
     "LP_DAMAGE_NEGATE_ALL":     AtomSpec("LP_DAMAGE_NEGATE_ALL", 2.25, "lp", []),
+    # ── LPコスト軽減/免除（「发动魔法卡时不需支付基本分」等）──
+    "LP_COST_NEGATE":           AtomSpec("LP_COST_NEGATE", 2.0, "lp", []),
 
     # ── 数值变更 ──
     "ATK_GAIN":                 AtomSpec("ATK_GAIN", 0.4, "stat", []),

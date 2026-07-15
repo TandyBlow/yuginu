@@ -341,6 +341,11 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if '回复' in text and '基本分' in text: atoms.append(AtomEffect(type="LP_RECOVER", base_value=0.3))
     if re.search(r'攻击力数值的伤害', text): atoms.append(AtomEffect(type="LP_DAMAGE_EQUAL_TO_ATK", base_value=1.0))
 
+    # I2. LP cost negation -- "不支付基本分"/"不需支付基本分" (LP cost waived for activations)
+    # Examples: 魔力侧约术 (4259068): "发动魔法卡时不需支付基本分。"
+    if re.search(r'(?:不(?:需|需要|用)?|无[需须])支付基本分|基本分(?:不支付|を支払わない)|不用[需需要]?支付基本分', text):
+        atoms.append(AtomEffect(type="LP_COST_NEGATE", base_value=2.0, quantity=1))
+
     # J. ATK/DEF
     atk_become = re.search(r'(?:攻击力|ATK).{0,10}(?:变成|变为)(\d+)', text)
     atk_gain_match = re.search(r'(?:攻击力|ATK).{0,20}(?:上升|提升|增加|下降|降低|变成|变为|为)', text) or \
