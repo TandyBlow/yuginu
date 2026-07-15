@@ -15,6 +15,10 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     """
     atoms: list[AtomEffect] = []
 
+    # Save original text before anaphoric resolution — some patterns
+    # (e.g. TARGET_REDIRECT) depend on exact phrasing that the resolver removes
+    _original_text = text
+
     # P54-ARCH-3: 解析照应词指代
     anaphoric_result = resolve_anaphoric_references(text, text, "")
     if anaphoric_result["consumed_count"] > 0:
@@ -402,7 +406,8 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     _extract_protection(atoms, text, card)
 
     # L2. 效果对象转移 (TARGET_REDIRECT)
-    if re.search(r'把那个效果的对象[转换变为]', text):
+    # Use _original_text — anaphoric resolver may remove "那个效果" from text
+    if re.search(r'把那个效果的对象[转换变为]', _original_text):
         atoms.append(AtomEffect(type="TARGET_REDIRECT", base_value=1.5,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
 
