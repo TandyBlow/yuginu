@@ -330,7 +330,7 @@ def _filter_psct_notes(text: str) -> str:
 
     freq = re.compile(
 
-        r'^[^。①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:1回合|只能|最多|各能)'
+        r'^(?!.*[「])[^。①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:1回合|只能|最多|各能)'
 
         r'[^。①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:使用|发动|特殊召唤|有)'
 
@@ -347,7 +347,7 @@ def _filter_psct_notes(text: str) -> str:
 
     freq2 = re.compile(
 
-        r'^[^。\n]*?1回合(?:只能|最多|各能)[^。\n]*?(?:使用|发动|次|张)[^。\n]*?[。]?\s*$', re.MULTILINE)
+        r'^(?!.*[「])[^。\n]*?1回合(?:只能|最多|各能)[^。\n]*?(?:使用|发动|次|张)[^。\n]*?[。]?\s*$', re.MULTILINE)
 
     chain_lock = re.compile(r'^同一连锁上不能发动[。]?\s*$', re.MULTILINE)
 
