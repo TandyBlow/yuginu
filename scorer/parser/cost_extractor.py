@@ -179,6 +179,14 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=1,
                             availability_factor=_cost_avail(text, 'send_to_gy'),
                             condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
+    # P65-FIX: cost_text 不含「才能发动」（已被 parse_effect_parts 剥离）时回退匹配
+    # 例如「从手卡·卡组把1只「青眼」怪兽送去墓地，以...为对象」中的送去墓地是cost
+    if ('才能发动' not in text and not has_continuous_st_cost and not has_send_self_hand
+            and re.search(r'(?:从|把).{0,80}(?:送去|送入)墓地', text)
+            and not any(c.type == 'COST_SEND_TO_GY' for c in costs)):
+        costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=1,
+                            availability_factor=_cost_avail(text, 'send_to_gy'),
+                            condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
     if m := re.search(r'支付(\d+)(?:基本分|生命值)', text):
         costs.append(CostAtom(type="COST_LP", quantity=int(m.group(1)),
                             availability_factor=1.0, condition_rarity_penalty=0.0))

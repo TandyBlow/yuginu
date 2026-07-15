@@ -283,6 +283,15 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     # H. 封锁
     _extract_lock(atoms, text, card)
 
+    # P65-FIX: 照应词指代攻击封锁补完
+    # 当原文本含照应词（那只/那些/那个怪兽）+不能攻击，且照应词已被解析器移除时，
+    # 创建 ATTACK_LOCK_TARGET 原子（原条件因缺少「对方」/「双方」而漏配）
+    if (_anaphoric_pos >= 0
+        and '不能攻击' in text
+        and not any(a.type == 'ATTACK_LOCK_TARGET' for a in atoms)
+        and re.search(r'(?:那只|那些|那个).{0,5}(?:怪兽|卡).{0,10}不能攻击', _original_text)):
+        atoms.append(AtomEffect(type="ATTACK_LOCK_TARGET", base_value=1.2))
+
     # I. LP
     m = re.search(r'(?:给予|给与|受到)(?:\D*?)(\d+)(?:分)?伤害', text)
     if m:
