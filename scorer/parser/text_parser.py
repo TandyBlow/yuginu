@@ -292,7 +292,7 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
 
     text = _filter_psct_notes(text)
 
-    text = re.sub(r'\u300c[^\u300d]+\u300d\u964d\u4e34[\u3002\uff0c]?', '', text).strip()
+    text = re.sub(r'\u300c[^\u300d]+\u300d[^。，\n]*?\u964d\u4e34[^。，\n]*[\u3002\uff0c]?', '', text).strip()
 
     effects = _segment_text(card, text)
 
