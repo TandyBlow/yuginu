@@ -494,9 +494,11 @@ def compute_icp_for_card(card_id: int) -> tuple:
         return False, None, f"PARSE_ERROR|{exc_type}|{exc_msg}|{tb_str}|{card_name}|{effect_text[:2000]}"
 
     # --- Semantic anomaly check A: non-empty text but zero effects parsed ---
-    # Normal Monsters (type & 0x1 but NOT & 0x2) have flavor text only — skip this check
-    card_type = getattr(card, 'type', 0)
-    is_normal_monster = bool(card_type & 0x1) and not bool(card_type & 0x2)
+    # Normal Monsters (monster_type == NORMAL) have flavor text only — skip this check
+    monster_type = getattr(card, 'monster_type', None)
+    is_normal_monster = (monster_type is not None
+                         and hasattr(monster_type, 'name')
+                         and monster_type.name == 'NORMAL')
     if effect_text.strip() and len(card.effects) == 0:
         if is_normal_monster:
             # Normal Monster with lore text — expected, don't flag
