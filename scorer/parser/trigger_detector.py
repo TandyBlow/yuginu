@@ -247,7 +247,8 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
         return TC.SUMMON_RULE
     if re.search(r'不用.{0,10}(?:召唤|特殊召唤).{0,5}不能(?:特殊召唤|召唤)', text):
         return TC.SUMMON_RULE
-    if re.search(r'(?:这张卡|此卡)不能(?:特殊召唤|被特殊召唤|召唤·特殊召唤)', text):
+    # P??-FIX: 允许中间文本（如"不能从卡组特殊召唤"）——卡6616912 时械神 加百利恩
+    if re.search(r'(?:这张卡|此卡)不能[^，。\n]{0,30}(?:特殊召唤|被特殊召唤|召唤·特殊召唤)', text):
         return TC.SUMMON_RULE
     # "不是从XX不能特殊召唤"（如"这张卡不是从墓地中不能特殊召唤"=cannot be Special Summoned except from GY）
     if re.search(r'(?:这张卡|此卡)不是从[^，。\n]{0,20}不能(?:特殊召唤|召唤)', text):
@@ -479,9 +480,12 @@ def _rule_leave_field_events(rule, text, card):
         # P??-FIX: "自己结束阶段发动" / "结束阶段发动" → ON_END_PHASE（卡6285791 邪恶蠕虫兽）
         (r'结束阶段发动', TC.ON_END_PHASE),
         (r'每次(?:自己的?|对方的?)?结束阶段', TC.ON_END_PHASE),
+        # P??-FIX: "准备阶段发动"（卡6616912 时械神 加百利恩）
+        (r'准备阶段发动', TC.ON_STANDBY_PHASE),
         (r'准备阶段(?:时|的场合|开始|以)', TC.ON_STANDBY_PHASE),
         (r'每次(?:自己的?|对方的?)?准备阶段', TC.ON_STANDBY_PHASE),
-        (r'战斗阶段(?:时|的场合|开始|以)', TC.ON_BATTLE_PHASE),
+        # P??-FIX: "战斗阶段结束时"（卡6616912 时械神 加百利恩）
+        (r'战斗阶段(?:结束)?(?:时|的场合|开始|以)', TC.ON_BATTLE_PHASE),
         (r'主要阶段(?:时|的场合|开始|以)', TC.ON_MAIN_PHASE),
     ]
     for pat, tc in phase_events:
@@ -584,7 +588,8 @@ def _rule_leave_field_events(rule, text, card):
         (r'每次(?:自己的?|对方的?)?结束阶段', TC.ON_END_PHASE),
         (r'准备阶段(?:时|的场合|开始)', TC.ON_STANDBY_PHASE),
         (r'每次(?:自己的?|对方的?)?准备阶段', TC.ON_STANDBY_PHASE),
-        (r'战斗阶段(?:时|的场合|开始)', TC.ON_BATTLE_PHASE),
+        # P??-FIX: "战斗阶段结束时"（卡6616912 时械神 加百利恩）
+        (r'战斗阶段(?:结束)?(?:时|的场合|开始)', TC.ON_BATTLE_PHASE),
         (r'主要阶段(?:时|的场合|开始)', TC.ON_MAIN_PHASE),
         (r'(?:基本分|LP)(?:变化|回复|支付)', TC.ON_LP_CHANGE),
         # 其他
