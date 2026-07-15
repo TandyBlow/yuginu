@@ -862,7 +862,7 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     # (e.g. "对方把怪兽特殊召唤时", "特殊召唤的场合", "对手が特殊召唤した場合")
     # These describe events involving OTHER monsters, not this card's action.
     # Check: if the text also contains a clear SS action (从+source or 这张卡+SS), don't skip
-    _has_active_ss = bool(re.search(r'(?:从.{0,20}(?:卡组|手卡|墓地|除外|额外卡组).{0,40}|以.{0,20}?墓地.{0,40})特殊召唤', text))
+    _has_active_ss = bool(re.search(r'(?:从.{0,20}(?:卡组|手卡|墓地|除外|额外卡组).{0,40}|以.{0,20}?墓地.{0,40}|自己的.{0,20}(?:手卡|墓地|除外|卡组).{0,40})特殊召唤', text))
     if not _has_active_ss:
         # P88-FIX-2 extended: before skipping, check if the effect part (after "才能发动")
         # contains a formal summon keyword (融合召唤/同调召唤/超量召唤/链接召唤/连接召唤/仪式召唤).
@@ -908,7 +908,7 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
                                 source_locations={"EXTRA_DECK"}, scopes_groups=scopes, rider=rider))
     # 非正规召唤 — 复合来源检测（手卡·卡组·墓地等用·分隔的组合，如"从自己的手卡·卡组·墓地"）
     _combined_source_handled = False
-    _combined_ss = re.search(r'从.{0,20}(?:手卡|卡组|墓地)[·・].{0,40}特殊召唤', text)
+    _combined_ss = re.search(r'(?:从|自己的).{0,20}(?:手卡|卡组|墓地|除外)[·・].{0,40}特殊召唤', text)
     if _combined_ss:
         matched_region = text[_combined_ss.start():_combined_ss.end()]
         source_locs = set()
@@ -918,6 +918,8 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
             source_locs.add('DECK')
         if '墓地' in matched_region:
             source_locs.add('GY')
+        if '除外' in matched_region:
+            source_locs.add('BANISH')
         if source_locs:
             rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
             atoms.append(AtomEffect(type="SS_FROM_HAND", base_value=1.0, source_locations=source_locs, scopes_groups=scopes, rider=rider))
