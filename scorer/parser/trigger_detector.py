@@ -255,6 +255,11 @@ def _rule_passive_battle_damage_immunity(rule, text, card):
     if re.search(r'(?:受到.{0,40})?(?:战斗|效果)?伤害(?:变成|[为是])0', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             return TC.PASSIVE
+    # P??-FIX: 伤害反射/共有——「对自己的战斗伤害让对方也承受」等被动伤害转移效果
+    # 如「抒情歌鸲-吟诵椋鸟」③：超量召唤的这张卡的战斗发生的对自己的战斗伤害让对方也承受。
+    if re.search(r'(?:自己受到的?|对自己的)[^，。\n]{0,40}伤害[让使][^，。\n]{0,15}也(?:承受|受到)', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
     return None
 
 
