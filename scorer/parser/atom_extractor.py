@@ -781,7 +781,7 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
         if not _has_formal_summon:
             if re.search(r'(?:对方|对手).{0,40}特殊召唤(?:成功)?(?:的)?(?:时|した|する|の?场合|場合|の?際)', text):
                 return
-            if re.search(r'(?:召唤(?:·反转召唤)?·特殊召唤|特殊召唤(?:成功)?(?:的)?(?:时|した|する|の?场合|場合|の?際))', text):
+            if re.search(r'(?:召唤(?:·反转召唤)?·特殊召唤(?:成功)?(?:的)?(?:时|した|する|の?场合|場合|の?際)|特殊召唤(?:成功)?(?:的)?(?:时|した|する|の?场合|場合|の?際))', text):
                 return
     scopes = extract_scope(text, card)
 
@@ -1157,12 +1157,13 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type='SEARCH_ANY_CARD', base_value=1.2))
 
     if not any(t and (t.startswith('SS_') or 'SUMMON' in t) for t in existing):
-        if '特殊召唤' in text and not re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组)', text):
+        if '特殊召唤' in text and not re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组).{0,20}特殊召唤', text):
             # P58-FIX: Skip bare SS when '特殊召唤' is part of a trigger condition
             # (e.g. "召唤·反转召唤·特殊召唤の场合", "召唤·特殊召唤的场合",
             #  "对方把怪兽特殊召唤时" (card 359563 入魔梦魇骑士))
             # — these describe events involving OTHER monsters, not this card's action.
-            if re.search(r'召唤(?:·反转召唤)?·特殊召唤', text):
+            # P88-FIX-2 fix: require timing suffix to avoid false trigger on restrictions like "不能召唤·特殊召唤"
+            if re.search(r'召唤(?:·反转召唤)?·特殊召唤(?:成功)?(?:的)?(?:时|した|する|の?场合|場合|の?際)', text):
                 pass
             # Extended P88: skip when 特殊召唤 appears in opponent-action trigger
             # like "对方把怪兽特殊召唤时" or "对手特殊召唤した場合"
@@ -1174,7 +1175,8 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
             elif re.search(r'特殊召唤(?:成功)?(?:的)?(?:时|した|する|の?场合|場合|の?際)', text):
                 pass
             # P89-FIX: "不能特殊召唤" is a restriction (cannot SS), not an active SS action
-            elif re.search(r'不能.{0,20}特殊召唤', text):
+            # but only when it's a self-restriction (not an exception-based player restriction like "不是XX怪兽不能特殊召唤")
+            elif re.search(r'不能.{0,20}特殊召唤', text) and not re.search(r'(?:不是|以外|除了).{0,30}不能.{0,20}特殊召唤', text):
                 pass
             elif '自己场上' in text:
                 atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=0.8, source_locations={'HAND'}))
