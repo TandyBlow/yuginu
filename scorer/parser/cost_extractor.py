@@ -215,8 +215,9 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_DESTROY_OWN", quantity=1,
                             availability_factor=_cost_avail(text, 'destroy_own'),
                             condition_rarity_penalty=_rarity_penalty(text, 'destroy_own')))
-    if m := re.search(r'取除(\d+)个.{0,5}指示物', text):
-        costs.append(CostAtom(type="COST_REMOVE_COUNTERS", quantity=int(m.group(1)),
+    if m := re.search(r'(?:取除(\d+)个.{0,5}指示物|(\d+)个.{0,5}指示物取除)', text):
+        qty = int(m.group(1) or m.group(2))
+        costs.append(CostAtom(type="COST_REMOVE_COUNTERS", quantity=qty,
                             availability_factor=0.70, condition_rarity_penalty=0.15))
     if re.search(r'把(?:这张卡|此卡)从游戏中除外', text) and not has_banish_self_location:
         # 回退：未明确来源→默认从场上（保守估值）
