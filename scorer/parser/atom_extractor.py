@@ -227,8 +227,9 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             qty = int(qty_m.group(1)) if qty_m else 1
             atoms.append(AtomEffect(type=rtype, base_value=rvalue, quantity=qty, source_locations=rsrc))
 
-    # E. 特殊召唤
-    if '特殊召唤' in text:
+    # E. 特殊召唤（含正规召唤关键词：融合召唤/同调召唤/超量召唤/链接召唤/连接召唤/仪式召唤）
+    _has_formal_summon = bool(re.search(r'融合召唤|同调召唤|超量召唤|链接召唤|连接召唤|仪式召唤', text))
+    if '特殊召唤' in text or _has_formal_summon:
         if not is_negate:
             _extract_ss(atoms, text, card)
 
