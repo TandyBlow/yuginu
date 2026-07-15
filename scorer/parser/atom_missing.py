@@ -85,6 +85,11 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     if re.search(r'召唤的场合需要的解放可以不用', text):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # P??-FIX: 「召唤的场合需要的解放可以减少X只」→祭品减免变体
+    # 如卡4756629（入魔双蛇杖使）③效果：「入魔」怪兽召唤的场合需要的解放可以减少1只
+    if re.search(r'召唤的场合需要的解放可以减少', text):
+        atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== 光环型免疫 (AURA variants) =====
     # 「只要这张卡在场上存在，自己场上的XX怪兽不会被战斗破坏」
