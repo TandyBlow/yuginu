@@ -149,7 +149,7 @@ def _rule_passive_restrict(rule, text, card):
     # 自肃模式2: 条件性特殊召唤限制——"自己不能把...特殊召唤"（无"才能发动"的被动自肃）
     # 例："这张卡的效果发动的回合，自己不能把光属性以外的怪兽特殊召唤"
     if re.search(r'(?:自己|己方)不能[把将][^，。\n]{0,40}(?:特殊召唤|召唤)', text):
-        if not re.search(r'(?:才能发动|可以发动)', text):
+        if not re.search(r'(?:才能发动|可以发动)', text) and '发动。' not in text:
             return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
     return None
 
