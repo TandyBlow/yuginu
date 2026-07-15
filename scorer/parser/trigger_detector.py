@@ -738,7 +738,7 @@ def _rule_ignition_fallback(rule, text, card):
         return None
     if re.search(r'(?:只要|若|不受|不会成为|不能被|不能作为|代替|视为)', text):
         return None
-    if re.search(r'(?:送去墓地|给与[^。，\n]{0,30}伤害|受到[^。，\n]{0,30}伤害)', text):
+    if re.search(r'(?:送去墓地|丢弃去墓地|给与[^。，\n]{0,30}伤害|受到[^。，\n]{0,30}伤害)', text):
         return TC.IGNITION
     return None
 
