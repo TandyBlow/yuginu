@@ -644,6 +644,17 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
     # 如「星宵龙转（6278008）」的子弹只是对特殊召唤条件的类型说明，
     # 而实际效果动作（特殊召唤、回额外卡组）均在前文中。
     _preamble_text2 = re.split(r'[●\*]', text)[0].strip()
+
+    # P??-FIX: 条件描述性子弹检测——当前导文本含"以下条件"时，
+    # 子弹为条件说明而非独立效果（如"娱乐决斗（19162134）"的条件型效果）
+    # 合并整个文本为一个效果
+    if re.search(r'以下条件', _preamble_text2):
+        _e = _parse_single_effect(card, text, 1)
+        if _e:
+            if _e.trigger_condition == T.UNKNOWN:
+                _e.trigger_condition = T.IGNITION
+            return [_e]
+
     _has_activation = bool(re.search(r'才能发动|可以发动', _preamble_text2))
     if _has_activation:
         _any_independent = False
