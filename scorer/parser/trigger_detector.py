@@ -92,8 +92,16 @@ def _rule_passive_piercing(rule, text, card):
 
 @register_rule("PASSIVE直接破坏(守备攻击)", 2)
 def _rule_passive_destroy_on_attack(rule, text, card):
-    """「这张卡攻击表侧守备表示的怪兽的场合，不进入伤害计算，那只怪兽直接破坏」→PASSIVE（直接破坏）"""
+    """「这张卡攻击表侧守备表示的怪兽的场合，不进入伤害计算，那只怪兽直接破坏」→PASSIVE（直接破坏）
+    P??-FIX: 扩展支持「向...怪兽攻击的场合，不进行伤害计算」模式（如"独家新闻摄影师"5244497）
+    """
+    # Pattern 1: 攻击表侧守备表示的怪兽的场合，不进入伤害计算
     if re.search(r'攻击(?:表侧)?守备表示[的]?怪兽的场合[,，]不(?:进入|进行)(?:伤害计算|战斗计算)', text):
+        if not re.search(r'才能发动', text):
+            return TC.PASSIVE
+    # Pattern 2: 向...怪兽攻击的场合，不进行伤害计算（把那只怪兽破坏/除外等）
+    # 如「独家新闻摄影师」：向持有比这张卡的攻击力高的守备力的场上表侧表示存在的怪兽攻击的场合，不进行伤害计算把那只怪兽破坏。
+    if re.search(r'向[^，。\n]{0,80}怪兽攻击的场合[,，]不(?:进入|进行)(?:伤害计算|战斗计算)', text):
         if not re.search(r'才能发动', text):
             return TC.PASSIVE
     return None
