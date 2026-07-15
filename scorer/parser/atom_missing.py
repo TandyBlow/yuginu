@@ -129,6 +129,11 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     if re.search(r'不受「[^」]+」的效果影响', text) and 'UNAFFECTED_BY_SPECIFIC_CARD' not in existing:
         atoms.append(AtomEffect(type='UNAFFECTED_BY_SPECIFIC_CARD', base_value=2.0,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # ===== UNAFFECTED_BY_SPECIFIC_CARD — 「XX」的效果对[自己/这张卡]不适用 (does not apply) =====
+    # e.g. 「清透世界」的效果对自己不适用  (card 7102732 清透狂怒石人)
+    if re.search(r'「([^」]+)」的效果对(?:自己|这张卡)不适用', text) and 'UNAFFECTED_BY_SPECIFIC_CARD' not in existing:
+        atoms.append(AtomEffect(type='UNAFFECTED_BY_SPECIFIC_CARD', base_value=2.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== CANNOT_BE_ATTACK_TARGET =====
     # P??-FIX: Expanded to also match "不能选择...作为攻击对象" (e.g. card 675319
