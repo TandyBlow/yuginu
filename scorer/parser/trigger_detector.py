@@ -302,7 +302,11 @@ def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[
 
 @register_rule("PASSIVE / 代破", 3)
 def _rule_passive(rule, text, card):
-    if ('作为代替' in text or '可以作为代替' in text) and '才能发动' not in text:
+    # P??-FIX: 扩展匹配「可以作为...的代替」句式（如"寄生融合虫"6205579的①效果）
+    # 原匹配仅检查连续"作为代替"或"可以作为代替"，但部分卡片使用
+    # 「可以作为<对象>的代替」句式（"作为"和"代替"之间插入了替代对象）。
+    # 用正则统一匹配两种模式。
+    if ('作为代替' in text or '可以作为代替' in text or re.search(r'可以作为[^。，\n]*?的代替', text)) and '才能发动' not in text:
         return TC.PASSIVE_SUBSTITUTE
     # 标准PASSIVE
     if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text:
