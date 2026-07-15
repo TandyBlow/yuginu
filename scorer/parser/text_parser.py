@@ -690,6 +690,13 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
 
             effects.append(e)
 
+    # P??-FIX: 当bullet前导段含"得到以下效果"时，bullet是授予(rider)效果而非卡片自身效果。
+    # 授予效果的成本由被授予的怪兽承担，从卡片ICP中清除以避免双重扣分。
+    # 典型卡例：8778267「渗透融合」— ①融合召唤 + ●授予效果
+    if re.search(r'得到以下效果|获得以下效果', _preamble_text2):
+        for _e in effects:
+            _e.costs = []
+
     # P??-FIX: 当bullet前导段含编号效果标记(①-⑳)且含发动关键词(才能发动/可以发动)时，
     # 前导段本身是独立效果（如「①：条件才能发动。[动作]」），不应因bullet独立而丢失。
     # 典型卡例：8778267「渗透融合」— ①融合召唤 + ●授予效果

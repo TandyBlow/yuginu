@@ -381,9 +381,9 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     elif atk_gain_match:
         # 攻击力变化时间性区分（spec: ATK_GAIN 永久/临时/在场持续）
         # 临时性关键词
-        temp_kw = r'直到回合结束|直到结束阶段|直到这个回合的结束|这个回合内|这回合|本次战斗中|直到结束流程|'
-        r'until the end of this turn|until the End Phase|'
-        r'ターン終了時まで|エンドフェイズまで'
+        temp_kw = (r'直到回合结束|直到结束阶段|直到这个回合的结束|这个回合内|这回合|本次战斗中|直到结束流程'
+                   r'|until the end of this turn|until the End Phase'
+                   r'|ターン終了時まで|エンドフェイズまで')
         is_temp = re.search(temp_kw, text)
         is_decrease = bool(re.search(r'(?:下降|降低)', text))
         # P62-FIX: 检查目标是否可指向对方怪兽——降低对方ATK为正面收益，不反转符号
