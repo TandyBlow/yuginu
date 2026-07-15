@@ -999,9 +999,9 @@ def _extract_negate(atoms: list[AtomEffect], text: str, card: Card):
     P33-G6: NEGATE_EFFECT → NEGATE_EFFECT_PERMANENTLY 持续时间自动推断
     """
     if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text and '的场合' not in text:
-        return
-    if ('作为代替' in text or '可以作为代替' in text) and '才能发动' not in text:
-        return
+        # 持续无效效果（含无效化等关键词）不应跳过
+        if not re.search(r'无效(?:化)?', text):
+            return
 
     scopes = extract_scope(text, card)
     # NEGATE_ALL_ON_FIELD: 全场无效（如"对方场上的怪兽效果无效化"）
