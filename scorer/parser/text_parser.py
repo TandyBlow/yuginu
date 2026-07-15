@@ -1733,7 +1733,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
 
 
-    if eff.trigger_condition in (T.RITUAL_CONDITION, T.SUMMON_RULE, T.NAME_TREATED_AS_ARCHETYPE, T.NAME_TREATED_AS_SPECIFIC_CARD):
+    if eff.trigger_condition in (T.NAME_TREATED_AS_ARCHETYPE, T.NAME_TREATED_AS_SPECIFIC_CARD):
 
         return eff
 
@@ -2227,7 +2227,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
 
 
-    if eff.trigger_condition == TriggerCondition.UNKNOWN and not eff.atoms and not eff.costs:
+    if eff.trigger_condition in (TriggerCondition.UNKNOWN, TriggerCondition.SUMMON_RULE, TriggerCondition.RITUAL_CONDITION) and not eff.atoms and not eff.costs:
 
         return None
 
