@@ -228,7 +228,8 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
         return TC.SUMMON_RULE
     if re.search(r'只能通过.{0,20}(?:来召唤|才能特殊召唤|来特殊召唤)', text):
         return TC.SUMMON_RULE
-    if re.search(r'这张卡用.{0,10}才能(?:从.{0,10})?特殊召唤', text):
+    # PXX-FIX: 扩展到40字符以覆盖"用以上记的卡为融合素材的融合召唤才能特殊召唤"等长条件
+    if re.search(r'这张卡用.{0,40}才能(?:从.{0,40})?特殊召唤', text):
         return TC.SUMMON_RULE
     if re.search(r'(?:解放|除外|送去墓地).{0,20}的场合才能(?:特殊召唤|通常召唤|召唤)', text):
         return TC.SUMMON_RULE
