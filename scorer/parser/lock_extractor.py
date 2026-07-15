@@ -414,8 +414,22 @@ def extract_locks(text: str) -> list[Lock]:
                 lock_val = m.group(val_spec).strip()
             else:
                 lock_val = ''
-            locks.append(Lock(lock_type=lt, lock_value=lock_val, duration=dur, timing=timing,
-                              scope=both_players_scope))
+            # P??-FIX: Detect "其他的/其它的" + "不能攻击" → scope should be DECK_WIDE
+            # because it restricts OTHER monsters from attacking, not just this card.
+            # e.g. "其它的自己怪兽不能攻击" means "other monsters you control cannot attack"
+            if lt == "LOCK_NO_ATTACK":
+                # Check if the text just before the match has "其他的/其它的"
+                match_start = m.start()
+                pre_context = text[max(0, match_start - 15):match_start]
+                if re.search(r'(?:其他的|其它的)', pre_context):
+                    locks.append(Lock(lock_type=lt, lock_value=lock_val, duration=dur,
+                                      timing=timing, scope='DECK_WIDE'))
+                else:
+                    locks.append(Lock(lock_type=lt, lock_value=lock_val, duration=dur,
+                                      timing=timing, scope=both_players_scope))
+            else:
+                locks.append(Lock(lock_type=lt, lock_value=lock_val, duration=dur, timing=timing,
+                                  scope=both_players_scope))
 
     # §4.3.0.3 fallback: 无模式匹配时使用classify_self_lock兜底
     # 仅当文本确实含有自肃关键词时才应用fallback

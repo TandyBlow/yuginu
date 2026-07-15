@@ -793,7 +793,12 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
         re.search(r'(?:最多|可以|进行|能).{0,10}(?:[2-9]|两|多)\d?(?:次|回).{0,20}(?:攻击|战斗阶段)', text) or
         re.search(r'(?:可以|能|进行).{0,30}(?:同样|相同).{0,15}(?:数量|数目).{0,15}攻击', text)) and \
        not any(a.type == 'MULTI_ATTACK' for a in atoms):
-        atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5))
+        # P??-FIX: "同样数目" pattern → attacks equal to number of monsters on field
+        # Typical field size is 3, so set quantity=3 for this variable-count multi-attack
+        if re.search(r'(?:同样|相同).{0,15}(?:数量|数目)', text):
+            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5, quantity=3.0))
+        else:
+            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5))
     # ATTACK_WHILE_DEFENSE: 可以用表侧守备表示的状态作出攻击
     if not any(a.type == 'ATTACK_WHILE_DEFENSE' for a in atoms):
         if re.search(r'可以用.{0,20}(?:守备表示).{0,10}(?:作出攻击|攻击)', text):
