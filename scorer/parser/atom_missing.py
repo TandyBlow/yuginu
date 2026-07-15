@@ -172,6 +172,12 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     if re.search(r'(?:从卡组|从手卡).{0,10}(?:在场上盖放|当作.{0,5}盖放|放置到魔陷)', text):
         atoms.append(AtomEffect(type='SET_IN_SLOT', base_value=1.2,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # P88-FIX-3: 可以不送去墓地直接盖放（如虫惑魔系列）
+    # 发动后的陷阱卡可以不送去墓地直接盖放在场上
+    if re.search(r'可以不送去墓地直接盖放', text):
+        atoms.append(AtomEffect(type='SET_IN_SLOT', base_value=1.2,
+                                placement_face_down=True,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== MATERIAL_ROLE_FLEX 由下方正则匹配（# 可以当作调整以外的怪兽使用）=====
     # NOTE: "在规则上也当作「XX」卡使用" 是 NAME_TREATED_AS_ARCHETYPE 字段声明，
