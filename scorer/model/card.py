@@ -564,6 +564,7 @@ class AtomType(Enum):
     NAME_CHANGE = auto()
     MATERIAL_ROLE_FLEX = auto()
     MATERIAL_ARCHETYPE_GRANT = auto()
+    MATERIAL_FROM_HAND = auto()  # P??-FIX: 手卡的这张卡也能作为连接素材等——素材位置灵活化
     DICE_ROLL = auto()
     COIN_TOSS = auto()
     SHUFFLE_INTO_DECK = auto()

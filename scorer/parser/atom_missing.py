@@ -202,6 +202,13 @@ def _extract_missing_atoms(atoms: list, text: str, card):
         atoms.append(AtomEffect(type='MATERIAL_ARCHETYPE_GRANT', base_value=1.0,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
 
+    # ===== MATERIAL_FROM_HAND: 素材位置灵活化——手卡的这张卡也能作为素材 =====
+    # 例：「微码编码员」①：…手卡的这张卡也能作为连接素材。
+    # 匹配「手卡(的)这张卡也能作为...素材」句式
+    if re.search(r'手卡的?这张卡也?能作为.{0,20}(?:连接|链接|融合|同调|超量|仪式)素材', text):
+        atoms.append(AtomEffect(type='MATERIAL_FROM_HAND', base_value=1.5,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+
     # ===== 本轮补充：16条缺失正则 =====
     # FIELD_ARCHETYPE_LIMIT——字段级场上数量锁
     # 匹配「XX」怪兽在场上只能有N只表侧表示存在
