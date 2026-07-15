@@ -445,6 +445,11 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if re.search(r'把那个效果的对象[转换变为]', _original_text):
         atoms.append(AtomEffect(type="TARGET_REDIRECT", base_value=1.5,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # L2b. 攻击对象转移 (ATTACK_REDIRECT)
+    # 匹配 "攻击对象转移为" / "攻击对象转移" 等攻击目标转移效果
+    if re.search(r'攻击对象转移[为]', text):
+        atoms.append(AtomEffect(type="ATTACK_REDIRECT", base_value=1.5,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
 
     # M. 控制权
     if re.search(r'(?:得到|获得).{0,10}控制权|控制权.{0,10}(?:得到|获得)', text) and '对方' in text:

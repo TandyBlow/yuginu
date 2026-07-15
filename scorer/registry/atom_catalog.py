@@ -160,6 +160,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "EFFECT_DESTROY_IMMUNE_AURA":       AtomSpec("EFFECT_DESTROY_IMMUNE_AURA", 3.0, "protection", []),
     "TARGET_IMMUNE_AURA":               AtomSpec("TARGET_IMMUNE_AURA", 2.5, "protection", []),
     "TARGET_REDIRECT":                  AtomSpec("TARGET_REDIRECT", 1.5, "protection", []),
+    "ATTACK_REDIRECT":                 AtomSpec("ATTACK_REDIRECT", 1.5, "battle", ["ON_ATTACK_DECLARED"]),
 
     # ── LP ──
     "LP_DAMAGE":                AtomSpec("LP_DAMAGE", 0.5, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"], damage_amount_factor=0.5),

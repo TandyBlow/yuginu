@@ -517,6 +517,7 @@ class AtomType(Enum):
     EFFECT_DESTROY_IMMUNE_AURA = auto()
     TARGET_IMMUNE_AURA = auto()
     TARGET_REDIRECT = auto()  # P100-FIX: 效果对象转移——把效果的对象转换为这张卡
+    ATTACK_REDIRECT = auto()  # 攻击对象转移——转移攻击到其他怪兽
     # ── LP ──
     LP_DAMAGE = auto()
     LP_DAMAGE_EQUAL_TO_ATK = auto()
