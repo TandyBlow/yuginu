@@ -797,6 +797,14 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(AtomEffect(type='TURN_COUNT_ADVANCE', base_value=1.0,
                                 quantity=qty, data_source_layer='L0_TEXT_EXTRACTABLE'))
 
+    # TURN_SKIP_OPPONENT: 跳过对方回合
+    # 匹配中文模式如「下次的对方回合跳过」「跳过对方回合」「对方回合跳过」「跳过对手回合」
+    if not any(a.type == 'TURN_SKIP_OPPONENT' for a in atoms):
+        if re.search(r'(?:跳过|跳過).{0,20}(?:对方|對手|对手).{0,10}(?:回合|ターン)', text) or \
+           re.search(r'(?:对方|對手|对手).{0,10}(?:回合|ターン).{0,5}(?:跳过|跳過)', text):
+            atoms.append(AtomEffect(type='TURN_SKIP_OPPONENT', base_value=5.0,
+                                    data_source_layer='L0_TEXT_EXTRACTABLE'))
+
 
 def _extract_place(atoms: list[AtomEffect], text: str, card: Card):
     """提取 PLACE_CARD_TO_FIELD 原子效果

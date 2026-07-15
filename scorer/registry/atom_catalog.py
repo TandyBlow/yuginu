@@ -263,6 +263,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "FIELD_SPELL_GRANT":           AtomSpec("FIELD_SPELL_GRANT", 1.5, "misc", []),
     # ── ZONE_RELOCATE: 怪兽在主要怪兽区域之间移动位置 ──
     "ZONE_RELOCATE":               AtomSpec("ZONE_RELOCATE", 1.0, "misc", []),
+    # ── TURN_SKIP: 跳过对手回合 ──
+    "TURN_SKIP_OPPONENT":          AtomSpec("TURN_SKIP_OPPONENT", 5.0, "lock", []),
 }
 
 
