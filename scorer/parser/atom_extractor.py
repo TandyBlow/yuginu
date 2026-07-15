@@ -1300,7 +1300,7 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type='DESTROY', base_value=1.8, target_owner=bare_destroy_owner, scopes_groups=[]))
 
     if not any(t and t.startswith('SEARCH') for t in existing):
-        if re.search(r'(?:加入手卡|加入到手卡|拿回手卡)', text) and '从卡组' not in text:
+        if re.search(r'(?:加入(?:自己)?手卡|加入到手卡|拿回手卡)', text) and '从卡组' not in text:
             atoms.append(AtomEffect(type='SEARCH_ANY_CARD', base_value=1.2))
 
     if not any(t and (t.startswith('SS_') or 'SUMMON' in t) for t in existing):
