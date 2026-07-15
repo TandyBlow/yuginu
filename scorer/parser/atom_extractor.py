@@ -273,16 +273,31 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         r'ターン終了時まで|エンドフェイズまで'
         is_temp = re.search(temp_kw, text)
         is_decrease = bool(re.search(r'(?:下降|降低)', text))
+        # P62-FIX: 检查目标是否可指向对方怪兽——降低对方ATK为正面收益，不反转符号
+        _atk_self_only = (
+            bool(re.search(r'自己场上', text)) or
+            (bool(re.search(r'(?:这张卡|此卡)', text)) and
+             not bool(re.search(r'以外的|以外|之外|其他卡|其他的', text)))
+        ) and not bool(re.search(r'选择场上|对方场上', text))
         # 真正永久标记
         is_permanent = bool(re.search(r'只要这张卡在场上(?:表侧表示)?存在.*攻击力(?:上升|提升|增加)', text))
         if is_temp:
-            base_val = -0.25 if is_decrease else 0.25
+            if is_decrease and _atk_self_only:
+                base_val = -0.25
+            else:
+                base_val = 0.25
             atoms.append(AtomEffect(type="ATK_GAIN_TEMPORARY", base_value=base_val))
         elif is_permanent:
-            base_val = -0.38 if is_decrease else 0.38
+            if is_decrease and _atk_self_only:
+                base_val = -0.38
+            else:
+                base_val = 0.38
             atoms.append(AtomEffect(type="ATK_GAIN", base_value=base_val))  # 永久用基本型
         else:
-            base_val = -0.35 if is_decrease else 0.35
+            if is_decrease and _atk_self_only:
+                base_val = -0.35
+            else:
+                base_val = 0.35
             # 默认：无时限关键词且无"只要"永久标记 → WHILE_ON_FIELD（在场持续）
             atoms.append(AtomEffect(type="ATK_GAIN_WHILE_ON_FIELD", base_value=base_val))
     
@@ -301,7 +316,13 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     elif def_gain_match:
         is_decrease = bool(re.search(r'(?:下降|降低)', text))
         base = 0.20 if re.search(r'直到(?:回合|结束阶段)', text) else 0.30
-        if is_decrease:
+        # P62-FIX: 检查目标是否可指向对方怪兽——降低对方DEF为正面收益，不反转符号
+        _def_self_only = (
+            bool(re.search(r'自己场上', text)) or
+            (bool(re.search(r'(?:这张卡|此卡)', text)) and
+             not bool(re.search(r'以外的|以外|之外|其他卡|其他的', text)))
+        ) and not bool(re.search(r'选择场上|对方场上', text))
+        if is_decrease and _def_self_only:
             base = -base
         atoms.append(AtomEffect(type="DEF_GAIN", base_value=base))
 
