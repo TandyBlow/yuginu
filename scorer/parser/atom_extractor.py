@@ -266,7 +266,8 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         _extract_place(atoms, text, card)
 
     # E3. 通常召唤作为效果产出（把N只[条件]怪兽召唤 / 进行N只[条件]怪兽的召唤）
-    if not is_negate and re.search(r'(?:把|进行)\d+只.{0,30}怪兽(?:的)?召唤', text) and '特殊召唤' not in text:
+    # P64-FIX: 允许verb与count之间存在源位置文本（如"进行手卡1只"），使用\D*?允许非数字字符
+    if not is_negate and re.search(r'(?:把|进行)\D*?\d+只.{0,30}怪兽(?:的)?召唤', text) and '特殊召唤' not in text:
         _qty_m = re.search(r'(\d+)只', text)
         _ss_qty = int(_qty_m.group(1)) if _qty_m else 1
         _normal_ss_scopes = extract_scope(text, card)
