@@ -175,17 +175,12 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     # NOTE: "在规则上也当作「XX」卡使用" 是 NAME_TREATED_AS_ARCHETYPE 字段声明，
     #       非 MATERIAL_ROLE_FLEX 素材角色翻转（§2.4.1.9 vs §2.4.1.5b）
     
-    # P50-ARCH-1: PASSIVE_CONDITIONAL_SELF_DESTROY——"没有场地魔法存在的场合这张卡破坏"
-    if re.search(r'没有(.+?)表侧表示存在的场合这张卡破坏', text):
-        atoms.append(AtomEffect(type='PASSIVE_CONDITIONAL_SELF_DESTROY', base_value=-2.0,
-                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+
     
     # ===== 本轮补充：16条缺失正则 =====
-    # FIELD_ARCHETYPE_LIMIT
-    m = re.search(r'「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在', text)
-    if m and 'PASSIVE_CONDITIONAL' not in str([a.type for a in atoms]):
-        atoms.append(AtomEffect(type='NEGATIVE_AURA', base_value=-2.0,
-                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # FIELD_ARCHETYPE_LIMIT——字段级场上数量锁（已由trigger_detector作为FIELD_ARCHETYPE_LIMIT分类）
+    # 不生成原子——该约束在card_db.py通过field_slot_limits捕获，在icp.py通过FIELD_STATE_CONSTRAINT惩罚
+    # 不重复创建NEGATIVE_AURA原子以避免双倍扣分
     
     # 可以作为N只的解放
     m = re.search(r'这张卡可以作为(\d+)只的(?:数量解放|解放|祭品)', text)

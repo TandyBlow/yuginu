@@ -838,6 +838,10 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
             active_destroy = re.search(r'(?<!被)(?:选|选择|把|将|那些|那张|对方场上|自己场上).{0,10}破坏', text)
             if active_destroy:
                 atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, target_owner=destroy_target_owner))
+        # P??-FIX: 条件自毁模式——「没有XX的场合这张卡破坏」等，非主动去除
+        # 这些是状态条件自毁，不应生成正的DESTROY原子
+        elif re.search(r'(?:场合|时)[。，]?\s*这张卡破坏(?!\s*(?:对方|那只|那些|场上))', text):
+            pass  # 跳过——由PASSIVE_CONDITIONAL_SELF_DESTROY原子处理
         else:
             if '全部' in text:
                 atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
