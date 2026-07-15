@@ -1263,6 +1263,12 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
             # but only when it's a self-restriction (not an exception-based player restriction like "不是XX怪兽不能特殊召唤")
             elif re.search(r'不能.{0,20}特殊召唤', text) and not re.search(r'(?:不是|以外|除了).{0,30}不能.{0,20}特殊召唤', text):
                 pass
+            # P??-FIX: Skip "特殊召唤" in relative clause (passive description, not SS action)
+            # Pattern: "这个方法特殊召唤的这张卡", "这个效果特殊召唤的怪兽"
+            # Marker: "特殊召唤" + optional "成功" + "的" + noun (non-trigger word)
+            # Contrast with trigger-condition "特殊召唤的场合/時/際" already caught above.
+            elif re.search(r'特殊召唤(?:成功)?的(?!时|時|场合|場合|際|际)', text):
+                pass
             elif '自己场上' in text:
                 atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=0.8, source_locations={'HAND'}))
             elif '对方场上' in text:
