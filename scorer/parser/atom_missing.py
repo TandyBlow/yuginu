@@ -120,7 +120,9 @@ def _extract_missing_atoms(atoms: list, text: str, card):
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== CANNOT_BE_ATTACK_TARGET =====
-    if re.search(r'不能(?:被|作为)攻击对象', text):
+    # P??-FIX: Expanded to also match "不能选择...作为攻击对象" (e.g. card 675319
+    # 十二阵·签订 effect ②: "对方不能选择除...以外的...作为攻击对象")
+    if re.search(r'不能(?:被|选择.{0,60}作为|作为)攻击对象', text):
         atoms.append(AtomEffect(type='CANNOT_BE_ATTACK_TARGET', base_value=0.8,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
