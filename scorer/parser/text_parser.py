@@ -301,9 +301,9 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
     # 导致segment_effects返回0个Effect，触发ANOMALY_NO_EFFECTS_PARSED。
     # Extended: 提取atoms避免ANOMALY_EMPTY_ATOMS；对仅含素材行的无效果怪兽
     # 添加默认召唤类型原子（FUSION_SUMMON/SYNCHRO_SUMMON/XYZ_SUMMON/LINK_SUMMON等）。
-    if not effects and card.card_type == CardType.MONSTER and card.monster_type in (
+    if card.card_type == CardType.MONSTER and card.monster_type in (
         MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK, MonsterType.RITUAL
-    ):
+    ) and (not effects or all(len(e.atoms) == 0 for e in effects)):
         original = card.effect_text.strip()
         if original:
             eff = Effect(
