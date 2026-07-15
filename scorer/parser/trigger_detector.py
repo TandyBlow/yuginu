@@ -220,6 +220,12 @@ def _rule_passive_battle_damage_immunity(rule, text, card):
     if re.search(r'进行战斗.{0,40}(?:战斗伤害|伤害)(?:变成|[为是])0', text):
         if not re.search(r'(?:发动|才能)', text):
             return TC.PASSIVE
+    # P??-FIX: 泛用伤害归零被动效果——不限于战斗伤害
+    # 如「混沌No.6 先史遗产 混沌大西洲巨人」①：这张卡的效果发动过的回合，对方受到的全部伤害变成0。
+    # 排除条件用「才能发动/可以发动」而非「发动」，因为「发动过的回合」中的「发动」是条件描述词而非激活标记。
+    if re.search(r'(?:受到.{0,40})?(?:战斗|效果)?伤害(?:变成|[为是])0', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
     return None
 
 
