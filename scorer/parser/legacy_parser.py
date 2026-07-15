@@ -160,13 +160,31 @@ def legacy_is_mandatory(trigger_condition: TriggerCondition, text: str) -> bool:
 
 
 def apply_legacy_fallback(effect: Effect, card, full_text: str = "") -> bool:
-    """对Effect应用旧卡回退解析。返回True表示已应用。"""
+    """对Effect应用旧卡回退解析。返回True表示已应用。
+
+    P66-FIX: 当常规cost提取器已成功提取cost时，不再覆盖effect_text。
+    旧卡回退解析中句子级别的cost切分对PSCT时代卡片过于激进，
+    会误将效果内容（如「把那1只怪兽的等级上升1星」）剥离出effect_text，
+    因为同一句中出现了cost动词（如「支付500基本分」）。
+    这导致LEVEL_CHANGE等原子丢失，ICP被低估为0。
+    现在仅在常规提取器未找到cost时进行完整覆盖，
+    否则仅补充常规提取器遗漏的cost类型。
+    """
     if not detect_legacy_cost_need(effect.effect_text, effect.cost_text, full_text):
         return False
     cost_text, effect_text, costs = legacy_parse_cost_effect(effect.effect_text)
     if costs and effect_text.strip():
         effect.cost_text = cost_text
-        effect.effect_text = effect_text
-        effect.costs = costs
-        effect.is_mandatory = legacy_is_mandatory(effect.trigger_condition, effect.effect_text)
+        # 常规cost提取器已成功提取cost时，不覆盖effect_text，
+        # 仅补充可能遗漏的cost类型。
+        if not effect.costs:
+            effect.effect_text = effect_text
+            effect.costs = costs
+            effect.is_mandatory = legacy_is_mandatory(effect.trigger_condition, effect.effect_text)
+        else:
+            # 常规提取器已有cost→仅补充遗漏类型
+            existing_types = {c.type for c in effect.costs}
+            for lc in costs:
+                if lc.type not in existing_types:
+                    effect.costs.append(lc)
     return True
