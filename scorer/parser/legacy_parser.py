@@ -135,7 +135,7 @@ def legacy_parse_cost_effect(effect_text: str) -> tuple[str, str, list[CostAtom]
         if is_cost:
             cost_text_parts.append(sent)
             found_cost = True
-        elif not found_cost or re.search(r'(?:发动|使用|适用|效果|伤害|破坏|特殊召唤|加入手卡|抽卡|回到)', sent):
+        elif not found_cost or re.search(r'(?:发动|使用|适用|效果|伤害|破坏|特殊召唤|加入手卡|抽卡|回到|变成|攻击|表示|无效|选择|放置|加入|得到|解放|送去|进行)', sent):
             effect_text_parts.append(sent)
     cost_text = '。'.join(cost_text_parts)
     remaining_effect = '。'.join(effect_text_parts)
