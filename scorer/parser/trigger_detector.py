@@ -159,8 +159,9 @@ def _rule_conditional_self_destroy(rule, text, card):
 
 @register_rule("PASSIVE直接攻击", 2)  # 电气长颈鹿等
 def _rule_passive_direct_attack(rule, text, card):
-    """「这张卡可以直接攻击」→PASSIVE（永续效果）"""
-    if re.search(r'可以直接攻击', text):
+    """「这张卡可以直接攻击」→PASSIVE（永续效果）
+        「这张卡不能直接攻击」→PASSIVE（永续效果·自肃）"""
+    if re.search(r'(?:可以|不能)直接攻击', text):
         if not re.search(r'(?:才能发动|可以发动|场合)', text):
             return TC.PASSIVE
     return None
