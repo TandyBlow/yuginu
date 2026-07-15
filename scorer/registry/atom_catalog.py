@@ -265,6 +265,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "ZONE_RELOCATE":               AtomSpec("ZONE_RELOCATE", 1.0, "misc", []),
     # ── TURN_SKIP: 跳过对手回合 ──
     "TURN_SKIP_OPPONENT":          AtomSpec("TURN_SKIP_OPPONENT", 5.0, "lock", []),
+    # ── TRANSFER_MATERIAL: 超量素材转移（怪兽之间移动超量素材）──
+    "TRANSFER_MATERIAL":           AtomSpec("TRANSFER_MATERIAL", 1.5, "misc", []),
 }
 
 

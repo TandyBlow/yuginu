@@ -1127,6 +1127,11 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
             atoms.append(AtomEffect(type="RECOVER_TO_FIELD", base_value=0.8, source_locations={"GY"}))
         else:
             atoms.append(AtomEffect(type="RECOVER_TO_FIELD", base_value=0.8))
+    # TRANSFER_MATERIAL: 超量素材转移（怪兽之间移动超量素材，无把/将前缀）
+    # e.g. "那之内的1只的1个超量素材作为另1只的超量素材"
+    # 与上方ATTACH模式不同：主语（超量素材）在"作为"之前，无把/将
+    elif re.search(r'(?:超量素材|素材).{0,30}作为.{0,30}超量素材', text):
+        atoms.append(AtomEffect(type="TRANSFER_MATERIAL", base_value=1.5))
     elif re.search(r'(?:回到(?:持有者)?卡组|返回(?:持有者)?卡组)', text):
         atoms.append(AtomEffect(type="SPIN", base_value=1.8))
     elif '回到持有者手卡' in text and '对方' in text:
