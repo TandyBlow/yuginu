@@ -6,7 +6,7 @@ scoring/mat.py v3 — D₄ 对局相性（完整对手卡组分析）
 import re
 from math import comb
 
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition
+from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, TrapType
 from utils import clamp
 from scoring.isd_extensions import toon_obb_bonus
 
@@ -77,6 +77,16 @@ def calculate_mat(card: Card, opponent_deck: list[Card] | None) -> float | None:
 
 
 # ===== 对手卡组画像 =====
+
+def estimate_opponent_removal_density(O: list[Card]) -> float:
+    """估算对手卡组中有去除效果的卡密度
+    默认值≈0.35（现代游戏王环境中约35%的卡有去除/干扰能力）
+    """
+    removals = sum(1 for c in O for e in c.effects
+                   for a in e.atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN",
+                                                  "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY"))
+    return removals / max(len(O), 1)
+
 
 def _profile_opponent(opp: list[Card]) -> dict:
     """构建对手卡组画像"""
@@ -155,7 +165,7 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
     # 3. 代破 = 软阻抗绕过 (§6.1: DESTROY_SUBSTITUTE)
     # spec: 仅当对手干扰是"破坏"类时代破才贡献DB值
     has_sub_trigger = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.effects)
-    has_sub_atom = any(a.type == "DESTROY_SUBSTITUTE" for e in card.effects for a in e.atoms)
+    has_sub_atom = any(a.type and (a.type.startswith("DESTROY_SUBSTITUTE")) for e in card.effects for a in e.atoms)
     if (has_sub_trigger or has_sub_atom) and profile["destroy_count"] > 0:
         remaining_uses = 2  # 默认新上场代破次数=2
         for e in card.effects:
@@ -466,7 +476,7 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
             a.type == "BATTLE_DESTROY_IMMUNE" for e in o_j.effects for a in e.atoms
         ) or any(
             # P49-FIX-7: DESTROY_SUBSTITUTE（代破）覆盖战斗破坏→O_j战斗免疫
-            a.type == "DESTROY_SUBSTITUTE" for e in o_j.effects for a in e.atoms
+            a.type and a.type.startswith("DESTROY_SUBSTITUTE") for e in o_j.effects for a in e.atoms
         )
 
         # 根据免疫类型调整bypass
@@ -707,6 +717,8 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
             TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
             TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
             TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE,
+            TriggerCondition.PASSIVE,
+            TriggerCondition.PASSIVE_SUBSTITUTE,
         )
         for e in card.effects if e.trigger_condition != TriggerCondition.UNKNOWN
     ) and len(card.effects) > 0 and not has_compound_trigger
@@ -741,6 +753,7 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
 
     # P30-ISSUE-2: 计算有效ATK——纳入PASSIVE ATK增益（永续攻击力上升效果）
     # 当C有PASSIVE ATK_GAIN效果时，有效ATK = 基础ATK + PASSIVE增益
+    # 仅考虑triggered_passive=False（真正的永续效果），排除"一次性触发→持续生效"复合模式
     effective_atk = card.atk
     if card.card_type == CardType.MONSTER and not is_ignition_only:
         for e in card.effects:
@@ -748,11 +761,15 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
                 TriggerCondition.PASSIVE,
                 TriggerCondition.PASSIVE_SUBSTITUTE,
                 TriggerCondition.PASSIVE_META_GRANT,
-            ):
+            ) and not e.triggered_passive:
                 for a in e.atoms:
-                    if a.type and a.type.startswith("ATK_GAIN"):
-                        # 估算PASSIVE ATK增益：默认+500ATK（从base_value 0.38反推≈500/500*0.38）
-                        effective_atk = (effective_atk or 0) + 500
+                    if a.type and a.type == "ATK_GAIN_WHILE_ON_FIELD":
+                        # 优先使用原子value（如素材数×每素材ATK增益的初始值）
+                        if a.value is not None and a.value > 0:
+                            effective_atk = (effective_atk or 0) + a.value
+                        else:
+                            # 降级：默认+500ATK（从base_value 0.38反推≈500/500*0.38）
+                            effective_atk = (effective_atk or 0) + 500
                         break
 
     # P31-DISC-1: Floodgate-PASSIVE怪兽翻转连锁脆弱性检测
@@ -775,27 +792,25 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
             )
             if has_lock_atom:
                 def_val = card.def_value or 0
-                if def_val < 2000:
-                    # 低DEF + 封锁→翻转即失效，战破风险高
+                # P31-DISC-1: 使用spec连续公式替代离散阈值
+                # flip_vul_factor = (1500 - defense) / 1500
+                # P_opponent_has_flip = 0.25
+                # P_survive_after_flip = max(0, 1.0 - flip_vul_factor) = max(0, def/1500)
+                # floodgate_flip_vul_penalty = P_opponent_has_flip × (1.0 - P_survive_after_flip) × 2.5
+                if 0 < def_val < 1500:
+                    flip_vul_factor = (1500 - def_val) / 1500.0
                     is_floodgate_flip_vul = True
-                    score -= 1.2  # 复合风险惩罚
-                elif def_val < 2500:
-                    # 中DEF→有一定生存力但翻转仍危险
-                    score -= 0.5
+                    P_opponent_has_flip = 0.25
+                    floodgate_flip_vul_penalty = P_opponent_has_flip * flip_vul_factor * 2.5
+                    # 复合折扣×0.85：叠加在stat_vul_penalty之上防止过度惩罚
+                    score -= floodgate_flip_vul_penalty * 0.85
+                elif def_val <= 0:
+                    # DEF=0或未知→极脆弱
+                    is_floodgate_flip_vul = True
+                    # 等效公式：flip_vul_factor=1.0, penalty=0.25*1.0*2.5=0.625, 复合折扣×0.85
+                    score -= 0.625 * 0.85
 
-    # P29-GAP-4: VUL条件性保护动态脆弱性折扣
-    # 保护效果有触发条件（非始终生效）→保护不完整→脆弱性增加
-    for e in card.effects:
-        for a in e.atoms:
-            if a.type and a.type.startswith("IMMUNE"):
-                # 免疫/保护有触发条件约束
-                if e.trigger_constraint is not None:
-                    score -= 0.6  # 条件性保护→部分脆弱
-                elif e.trigger_condition in (
-                    TriggerCondition.ON_ACTIVATION,
-                    TriggerCondition.ON_ACTIVATION_CONDITIONAL,
-                ):
-                    score -= 0.4  # 仅发动回合保护
+
 
     # 1. ATK脆弱性 —— IGNITION豁免 / P36自毁豁免：跳过
     if card.card_type == CardType.MONSTER and card.atk is not None and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
@@ -819,8 +834,58 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         score -= opp_bigger * 0.25
 
     # 2. LINK不能守备 (floater豁免) —— IGNITION豁免：跳过
-    if card.monster_type == MonsterType.LINK and not is_designed_floater and not is_ignition_only:
-        score -= 1.0
+    is_link = (card.monster_type == MonsterType.LINK)
+    if is_link:
+        stat_vul_penalty = 0  # 链接怪兽跳过战斗脆弱性检查（无DEF/守备表示）
+        # 链接状态对VUL的动态修正（P22新增）：互相连接/链接状态影响生存能力
+        # spec: 通过atom.scope_scopes_groups含SPATIAL=LINKED_ZONE或scope含"互相连接"检测
+        has_co_linked_bonus = False
+        has_co_linked_battle_protect = False
+        if not is_designed_floater and not is_ignition_only:
+            for effect in card.effects:
+                if effect.trigger_condition == TriggerCondition.PASSIVE:
+                    for atom in effect.atoms:
+                        # 检查scopes_groups含SPATIAL=LINKED_ZONE或LINK_STATE=MUTUAL_LINKED
+                        has_link_zone_scope = False
+                        for sg in (atom.scopes_groups or []):
+                            for sc in sg:
+                                if (sc.scope_type == "SPATIAL" and sc.value == "LINKED_ZONE") or \
+                                   (sc.scope_type == "LINK_STATE" and sc.value == "MUTUAL_LINKED"):
+                                    has_link_zone_scope = True
+                                    break
+                            if has_link_zone_scope:
+                                break
+                        # 也检查effect文本中的'互相连接'
+                        if not has_link_zone_scope and '互相连接' in (effect.effect_text + effect.condition_text):
+                            has_link_zone_scope = True
+                        if has_link_zone_scope:
+                            has_co_linked_bonus = True
+                            # 检查atom.type == BATTLE_DESTROY_IMMUNE
+                            if atom.type == "BATTLE_DESTROY_IMMUNE":
+                                has_co_linked_battle_protect = True
+                            # 也检查parameterized_protections中的extra_immunities
+                            if not has_co_linked_battle_protect:
+                                for pp in (card.parameterized_protections or []):
+                                    if 'BATTLE_DESTROY_IMMUNE' in (pp.extra_immunities or set()):
+                                        has_co_linked_battle_protect = True
+                                        break
+                            break
+                    if has_co_linked_bonus:
+                        break
+            score -= 1.0  # LINK不能守备的基础惩罚
+            if has_co_linked_bonus:
+                # spec: P_co_linked = min(0.70, 0.20 + link_density * 2.0)
+                from probability_tables import _count_link_monsters_in_D
+                link_monsters_count = _count_link_monsters_in_D(opp)
+                link_density_val = link_monsters_count / max(len(opp), 1)
+                P_co_linked_val = min(0.70, 0.20 + link_density_val * 2.0)
+                co_linked_survival_bonus = P_co_linked_val * 0.8
+                if has_co_linked_battle_protect:
+                    co_linked_survival_bonus += P_co_linked_val * 0.3
+                score += co_linked_survival_bonus
+    else:
+        # 非链接怪兽：LINK不能守备惩罚不适用
+        pass
 
     # 3. DEF安全度 —— IGNITION豁免：跳过（DEF不影响已兑现效果）
     if not is_ignition_only:
@@ -837,6 +902,34 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
     has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.effects)
     if has_sub: score += 1.0
 
+    # P47新增·FIX-5·自愿牺牲VUL修正（self_sacrifice_vul_modifier）
+    # 当C的代破动作是自身解放/送墓/除外时，C的脆弱性因自愿牺牲倾向而获得正向修正
+    self_sacrifice_vul_modifier = 0.0
+    sacrifice_subtypes = {"DESTROY_SUBSTITUTE_SEND_SELF", "DESTROY_SUBSTITUTE_TRIBUTE_SELF", "DESTROY_SUBSTITUTE_BANISH_SELF", "DESTROY_SUBSTITUTE_DETACH"}
+    for e in card.effects:
+        for a in e.atoms:
+            if a.type in sacrifice_subtypes:
+                # 检测因果链：代破动作 → 触发C的另一正面效果
+                casual_chain_detected = False
+                for other in card.effects:
+                    if other is e:
+                        continue
+                    if a.type == "DESTROY_SUBSTITUTE_TRIBUTE_SELF" and other.trigger_condition == TriggerCondition.ON_TRIBUTED:
+                        casual_chain_detected = True
+                    if a.type == "DESTROY_SUBSTITUTE_SEND_SELF" and other.trigger_condition in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.ON_DESTROYED):
+                        casual_chain_detected = True
+                    if a.type == "DESTROY_SUBSTITUTE_BANISH_SELF" and other.trigger_condition in (TriggerCondition.ON_BANISHED, TriggerCondition.ON_BANISHED_FROM_FIELD):
+                        casual_chain_detected = True
+                self_sacrifice_vul_modifier = 0.30
+                if casual_chain_detected:
+                    self_sacrifice_vul_modifier += 0.20
+                break
+        if self_sacrifice_vul_modifier > 0:
+            break
+    if self_sacrifice_vul_modifier > 0:
+        score += self_sacrifice_vul_modifier
+        score = min(10.0, score)
+
     # P47-SYSFIX-GAP13: 光环怪兽死亡连锁反应——C是光环怪兽时，死亡影响全队
     for e in card.effects:
         if e.trigger_condition == TriggerCondition.PASSIVE:
@@ -846,9 +939,9 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
                     score -= 0.8  # 战略级脆弱性
                     break
 
-    # P39-8: 通用墓地脆弱性评估（全怪兽覆盖）
-    # 对手可通过D.D.乌鸦、墓穴的指名者、王家之谷、屋敷童等手段干扰墓地中的任何怪兽
-    # spec: P_any_gy_threat = 1 - ∏(1-p) → ~0.69
+    # P39-8/P60: 通用墓地脆弱性评估 + 增强版（核心效果在墓地触发的怪兽）
+    # 若核心效果（最高价值atom）的trigger_condition来自GY触发集，
+    # 使用增强版公式：gy_vul = max(0, 10 - gy_threat_base × 5)
     from probability_tables import GENERIC_GY_THREAT_LEVELS
     if card.card_type == CardType.MONSTER:
         # 计算对手有至少1张墓地干扰卡的概率（使用乘积公式，spec §P39-8）
@@ -856,37 +949,68 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
         for p in GENERIC_GY_THREAT_LEVELS.values():
             P_none *= (1.0 - p)
         P_any_gy_threat = 1.0 - P_none  # ≈ 0.69
+
+        # 增强版（P60）：检测核心效果是否在墓地触发
+        # 核心效果 = 所有效果中base_value最高的atom所在effect
+        gy_core_triggers = {TriggerCondition.ON_DESTROYED, TriggerCondition.ON_EFFECT_DESTROYED,
+                            TriggerCondition.ON_SENT_TO_GY, TriggerCondition.ON_BANISHED}
+        has_gy_core_effect = False
+        if card.effects:
+            best_val = -1.0
+            best_tc = None
+            for e in card.effects:
+                for a in e.atoms:
+                    if a.base_value > best_val:
+                        best_val = a.base_value
+                        best_tc = e.trigger_condition
+            if best_tc is not None and best_tc in gy_core_triggers:
+                has_gy_core_effect = True
+
         base_gy_threat = P_any_gy_threat
-        # 检查C在墓地中是否有保护效果
-        has_gy_protection = False
-        for e in card.effects:
-            for a in e.atoms:
-                if a.type in ("DESTROY_SUBSTITUTE", "BANISH_IMMUNE", "IMMUNE_ACTIVATED_EFFECTS"):
-                    if hasattr(e, 'activation_source') and e.activation_source == 'GY':
-                        has_gy_protection = True
-                        break
-                    # 墓地中也能适用的保护
-                    tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
-                    if tc_name in ("PASSIVE", "PASSIVE_SUBSTITUTE"):
-                        has_gy_protection = True
-                        break
-        if has_gy_protection:
-            base_gy_threat *= 0.4  # 有保护时威胁降低60%
-        # 根据ATK/DEF调整——高ATK怪兽在墓地是对方苏生目标
-        if card.atk and card.atk >= 2500:
-            base_gy_threat += 0.3
-        # 有效果在墓地中发动的怪兽→对手更谨慎
-        has_grave_activate = any(
-            hasattr(e, 'activation_source') and e.activation_source == 'GY'
-            for e in card.effects
-        )
-        if has_grave_activate:
-            base_gy_threat *= 0.7  # 对手不敢随意送墓
-        # 灵摆怪兽特殊处理：离场去额外→免疫墓地干扰
-        if card.pendulum_scale is not None:
-            base_gy_threat = 0.0
-        gy_vul_penalty = base_gy_threat * 0.5  # 缩放为VUL影响值
-        score -= gy_vul_penalty
+
+        if has_gy_core_effect:
+            # 增强版：核心效果在墓地触发 → 使用spec公式
+            # gy_threat_base = 0.3 × P(对手有墓地干扰卡)
+            gy_threat_base = 0.3 * P_any_gy_threat
+            gy_vul = max(0.0, 10.0 - gy_threat_base * 5.0)
+            # 将score对齐到增强版公式结果
+            # 当前score已含ATK/抗性/代破等调整，取其与gy_vul的加权：
+            # 场上VUL≈10（几乎无脆弱性），最终VUL = min(场上VUL, 墓地VUL) ≈ gy_vul
+            # 保守：以gy_vul为主，保留score中抗性/代破等正面调整的50%
+            pos_adjustments = max(0.0, score - 5.0) if score > 5.0 else 0.0
+            score = gy_vul + pos_adjustments * 0.5
+            # 跳过后续通用gy脆弱性（已通过增强公式处理）
+        else:
+            # 检查C在墓地中是否有保护效果
+            has_gy_protection = False
+            for e in card.effects:
+                for a in e.atoms:
+                    if a.type and (a.type.startswith("DESTROY_SUBSTITUTE") or a.type in ("BANISH_IMMUNE", "IMMUNE_ACTIVATED_EFFECTS")):
+                        if hasattr(e, 'activation_source') and e.activation_source == 'GY':
+                            has_gy_protection = True
+                            break
+                        # 墓地中也能适用的保护
+                        tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
+                        if tc_name in ("PASSIVE", "PASSIVE_SUBSTITUTE"):
+                            has_gy_protection = True
+                            break
+            if has_gy_protection:
+                base_gy_threat *= 0.4  # 有保护时威胁降低60%
+            # 根据ATK/DEF调整——高ATK怪兽在墓地是对方苏生目标
+            if card.atk and card.atk >= 2500:
+                base_gy_threat += 0.3
+            # 有效果在墓地中发动的怪兽→对手更谨慎
+            has_grave_activate = any(
+                hasattr(e, 'activation_source') and e.activation_source == 'GY'
+                for e in card.effects
+            )
+            if has_grave_activate:
+                base_gy_threat *= 0.7  # 对手不敢随意送墓
+            # 灵摆怪兽特殊处理：离场去额外→免疫墓地干扰
+            if card.pendulum_scale is not None:
+                base_gy_threat = 0.0
+            gy_vul_penalty = base_gy_threat * 0.5  # 缩放为VUL影响值
+            score -= gy_vul_penalty
 
     # 7. P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_self_lock = any(
@@ -895,25 +1019,256 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
     if not has_self_lock:
         score += 0.3  # 无自肃 = 更灵活，对手更难预测
 
-    # 8. P39-1: VUL最优表示形式策略
-    # 高DEF卡可守备表示规避战斗破坏（IGNITION豁免：已兑现效果，不需要）
-    if not is_ignition_only:
-        if card.def_value and card.def_value >= 2000 and card.atk and card.atk < 2000:
-            score += 0.5  # 守备表示策略价值
+    # 8. P39-1: VUL最优表示形式策略（IGNITION豁免：已兑现效果，不需要）
+    # OCG规则§4.2.3.1: 通常召唤时可选攻击/守备表示，最优战斗值=max(ATK,DEF)
+    if not is_ignition_only and card.card_type == CardType.MONSTER:
+        atk_val = card.atk or 0
+        defense = card.def_value or 0
+        optimal_battle_stat = max(atk_val, defense)
+        optimal_is_defense = (defense > atk_val)
 
-    # 9. P37: DEFENSIVE_BURDEN — 高ATK带来的防御负担（IGNITION豁免：效果已兑现）
-    if not is_ignition_only and card.atk and card.atk >= 3000:
-        score -= 0.3  # 高ATK = 高价值目标，对手优先去除
+        # 基于最优战斗值评估战斗脆弱性
+        if optimal_battle_stat < 1000:
+            stat_vul_penalty = 3.0
+        elif optimal_battle_stat < 1500:
+            stat_vul_penalty = 2.5
+        elif optimal_battle_stat < 2000:
+            stat_vul_penalty = 1.5
+        elif optimal_battle_stat < 2500:
+            stat_vul_penalty = 0.8
+        elif optimal_battle_stat < 3000:
+            stat_vul_penalty = 0.3
+        else:
+            stat_vul_penalty = 0.0
+
+        # 守备表示机会成本：无法反击，对手可从容处理
+        if optimal_is_defense:
+            stat_vul_penalty *= 0.85
+
+        # DEF额外脆弱性：被强制转守的风险
+        if not optimal_is_defense and defense > 0 and defense < 1500:
+            stat_vul_penalty += min(0.8, (1500 - defense) / 1500)
+
+        # 代破检查：有DESTROY_SUBSTITUTE原子可挡战斗破坏
+        for e in card.effects:
+            if e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
+                for a in e.atoms:
+                    if a.type and (a.type.startswith("DESTROY_SUBSTITUTE")):
+                        stat_vul_penalty *= 0.3
+                        break
+                break
+
+        score -= stat_vul_penalty  # 降低VUL得分（越脆弱扣分越多）
+
+    # 9. P37: DEFENSIVE_BURDEN — 高ATK/DEF迫使对手消耗效果去除（IGNITION豁免：效果已兑现）
+    if not is_ignition_only and card.card_type == CardType.MONSTER:
+        atk_val = card.atk or 0
+        defense = card.def_value or 0
+        optimal_burden_stat = max(atk_val, defense)
+        if optimal_burden_stat >= 3000:
+            defensive_burden_bonus = 2.0
+        elif optimal_burden_stat >= 2500:
+            defensive_burden_bonus = 1.5
+        elif optimal_burden_stat >= 2000:
+            defensive_burden_bonus = 0.8
+        elif atk_val >= 1500:
+            defensive_burden_bonus = 0.3
+        else:
+            defensive_burden_bonus = 0.0
+        # DEF防御价值附加
+        if defense >= 2500:
+            defensive_burden_bonus += 0.8
+        elif defense >= 2000:
+            defensive_burden_bonus += 0.4
+        elif defense >= 1500:
+            defensive_burden_bonus += 0.1
+        score += defensive_burden_bonus  # 防御负担越高C越安全
+
+    # P29-GAP-4: 条件性保护脆弱性修正（Conditional Protection Vulnerability，完整版）
+    # 当 PASSIVE 保护效果依赖于可被破坏/移除的条件（如装备卡、指示物、另一张特定卡在场）时，
+    # 保护不是"始终在线"——对手可通过去除该条件来解除保护。
+    # 此修正检测并折扣条件性保护的贡献。
+    conditional_protection_vul_penalty = 0.0
+    protection_atom_prefixes = {"IMMUNE", "DESTROY_SUBSTITUTE", "TRIBUTE_SUBSTITUTE",
+                                "BATTLE_DESTROY_IMMUNE", "EFFECT_DESTROY_IMMUNE",
+                                "TARGET_IMMUNE", "UNAFFECTED", "CANNOT_BE_ATTACK"}
+    for e in card.effects:
+        if e.trigger_condition in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE):
+            has_protection_atom = any(
+                a.type and (a.type.startswith("IMMUNE") or a.type.startswith("DESTROY_SUBSTITUTE")
+                           or a.type in protection_atom_prefixes)
+                for a in e.atoms
+            )
+            has_extra_immunities = bool(card.parameterized_protections)
+            if has_protection_atom or has_extra_immunities:
+                # 检测保护是否依赖外部条件
+                protection_conditional = False
+                conditional_fragility = 1.0
+                combined_text = e.condition_text + e.effect_text
+
+                # 检测模式1：装备状态条件——保护以"有「XX」装备"为前提
+                if '有「' in combined_text and '」装备' in combined_text:
+                    protection_conditional = True
+                    conditional_fragility = 0.65
+
+                # 检测模式2：指示物条件——保护以"有X个指示物"为前提
+                elif '指示物' in combined_text and any(kw in combined_text for kw in ['有', '放置', '搭载']):
+                    protection_conditional = True
+                    if '魔力指示物' in combined_text or '武士道指示物' in combined_text:
+                        conditional_fragility = 0.55
+                    else:
+                        conditional_fragility = 0.70
+
+                # 检测模式3：另一张特定卡在场条件
+                elif '场上有表侧表示的「' in combined_text or \
+                     ('场上有「' in combined_text and '」存在' in combined_text):
+                    protection_conditional = True
+                    conditional_fragility = 0.50  # 更脆弱，因为依赖的另一张卡可能是怪兽
+
+                # 检测模式4：特定怪兽卡类型在场条件
+                elif '有X只以上' in combined_text or '怪兽存在的场合' in combined_text:
+                    protection_conditional = True
+                    conditional_fragility = 0.75
+
+                # 检测模式5：trigger_constraint非空（通用条件性保护检测）
+                elif e.trigger_constraint is not None:
+                    protection_conditional = True
+                    conditional_fragility = 0.60
+
+                if protection_conditional:
+                    # 估算保护效果在ICP中的贡献（基于原子base_value）
+                    prot_icp_est = sum(
+                        a.base_value for a in e.atoms
+                        if a.base_value and (a.type and (a.type.startswith("IMMUNE")
+                                          or a.type.startswith("DESTROY_SUBSTITUTE")
+                                          or a.type.startswith("TARGET_IMMUNE")
+                                          or a.type.startswith("UNAFFECTED")))
+                    ) or 1.0
+                    conditional_protection_vul_penalty += (1.0 - conditional_fragility) * prot_icp_est * 2.0
+
+                    # 特殊处理：若C有 EQUIP_TRANSFER 原子，条件可被主动解除
+                    has_equip_transfer = any(
+                        a.type == "EQUIP_TRANSFER" for eff in card.effects for a in eff.atoms
+                    )
+                    if has_equip_transfer:
+                        conditional_protection_vul_penalty *= 0.70
+
+    if conditional_protection_vul_penalty > 0:
+        score = max(0.0, score - conditional_protection_vul_penalty)
+
+    # P17: 触发条件脆弱性（Trigger Condition Vulnerability）
+    # 对于依赖事件触发的效果（如"同调召唤成功时从手卡特召"），
+    # 该卡在手卡等待触发窗口期间可能被对手干扰（手牌破坏、丢弃、除外等）
+    trigger_vul_triggers = {
+        TriggerCondition.ON_SYNCHRO_SUMMON,
+        TriggerCondition.ON_FUSION_SUMMON,
+        TriggerCondition.ON_XYZ_SUMMON,
+        TriggerCondition.ON_LINK_SUMMON,
+        TriggerCondition.ON_RITUAL_SUMMON,
+        TriggerCondition.ON_PENDULUM_SUMMON,
+        TriggerCondition.ON_SPECIAL_SUMMON,
+    }
+    has_trigger_wait = any(
+        e.trigger_condition in trigger_vul_triggers
+        for e in card.effects
+    )
+    if has_trigger_wait:
+        # 手牌破坏威胁估算
+        hand_wait_vul = 0.0
+        deck_size = max(len(opp), 40)
+        for o_card in opp:
+            for o_eff in o_card.effects:
+                full_ot = o_eff.condition_text + o_eff.cost_text + o_eff.effect_text
+                # 检测手牌破坏效果
+                if any(kw in full_ot for kw in ['丢弃对方手卡', '确认对方手卡并选1张丢弃', '随机丢弃', '手卡随机丢弃', '手卡.*丢弃']):
+                    threat_val = 1.0 / deck_size * 5.0
+                    hand_wait_vul += threat_val
+                # 检测其他手牌干扰效果
+                elif any(kw in full_ot for kw in ['对方手卡.*除外', '对方手卡.*送墓', '对方手卡.*回到']):
+                    threat_val = 0.8 / deck_size * 5.0
+                    hand_wait_vul += threat_val
+
+        # 窗口存活概率折扣
+        window_survival = 0.85  # 默认窗口大概率能存活到事件发生
+        ritual_found = any(e.trigger_condition == TriggerCondition.ON_RITUAL_SUMMON for e in card.effects)
+        synchro_found = any(e.trigger_condition == TriggerCondition.ON_SYNCHRO_SUMMON for e in card.effects)
+        if ritual_found:
+            window_survival = 0.70  # 仪式召唤窗口最窄
+        elif synchro_found:
+            window_survival = 0.80
+
+        trigger_vul_penalty = hand_wait_vul * 1.5 + (1.0 - window_survival) * 2.0
+        score = max(0.0, score - trigger_vul_penalty)
+
+    # 陷阱卡后场存活脆弱性（Trap Backrow Survival Vulnerability）
+    # 陷阱卡在发动前需盖放在场上至少一个回合，此间面临被对方魔陷破坏的风险
+    # spec §6.3: 逐对手卡O_j计算threat_val = O_j在O中的投入数 / deck_size × 5
+    # 然后根据去除卡的类型调整威胁值
+    if card.card_type == CardType.TRAP:
+        backrow_threat = 0.0
+        deck_size = max(len(opp), 40)
+        for o_card in opp:
+            for o_eff in o_card.effects:
+                for o_a in o_eff.atoms:
+                    if not o_a.type:
+                        continue
+                    full_ot = o_eff.condition_text + o_eff.effect_text
+                    # 检测是否针对魔法·陷阱卡
+                    if not any(kw in full_ot for kw in ['魔法·陷阱卡', '魔法＆陷阱卡', '魔法卡', '陷阱卡',
+                                                         '魔法·陷阱', '魔法＆陷阱', '魔陷']):
+                        continue
+
+                    # 基础威胁值 = 投入数(默认1)/deck_size × 5
+                    threat_val = 1.0 / deck_size * 5.0
+
+                    # 根据去除卡的类型调整威胁值
+                    if o_a.type == "DESTROY":
+                        # 单点去除 — 选场上1张魔法·陷阱卡破坏
+                        threat_val *= 1.0
+                    elif o_a.type in ("DESTROY_MASS", "DESTROY_MULTI"):
+                        # 群体去除 — 对方场上的魔法·陷阱卡全部破坏
+                        threat_val *= 1.5
+                    elif o_a.type == "BANISH_FACEDOWN":
+                        # 非破坏去除 — 选场上1张卡里侧表示除外
+                        threat_val *= 1.3
+                    elif o_a.type == "BOUNCE":
+                        # 弹回风 — 场上1张魔法·陷阱卡回到持有者手卡
+                        threat_val *= 0.8  # 可重新盖放，威胁较小
+                    # 其他类型（BANISH, SPIN, SEND_TO_GY等）保持基础威胁值不变
+
+                    backrow_threat += threat_val
+
+        # 若陷阱卡为反击陷阱（spell_speed=3），可连锁去除发动
+        if card.trap_type == TrapType.COUNTER:
+            backrow_threat *= 0.3
+        elif card.trap_type == TrapType.CONTINUOUS:
+            backrow_threat *= 0.8
+
+        # 窄窗口陷阱（如仅伤害步骤可发动）存活概率更低
+        has_narrow_window = False
+        for e in card.effects:
+            tc = e.trigger_constraint
+            if (tc is not None and getattr(tc, 'constraint_type', '') == 'OPPONENT_TURN'
+                    and e.trigger_condition == TriggerCondition.ON_DAMAGE_STEP):
+                has_narrow_window = True
+                break
+        if has_narrow_window:
+            backrow_threat *= 1.3
+
+        # 陷阱卡盖放等待惩罚
+        backrow_vul_penalty = backrow_threat * 2.0 + 1.0  # 至少1.0的盖放等待脆弱性保底
+        backrow_vul_penalty = min(backrow_vul_penalty, 3.0)  # 上限3.0
+        score = max(0.0, score - backrow_vul_penalty)
 
     # 10. P41-6: 自发离场脆弱性
-    has_self_return = any(a.type == "SELF_RETURN_TO_HAND" for e in card.effects for a in e.atoms)
-    if has_self_return: score += 0.5  # 回手=避免被去除
+    self_departure_vul = evaluate_self_departure_vulnerability(card)
+    if self_departure_vul > 0:
+        # 与stat_vul_penalty独立，应用复合折扣×0.80（防止过度惩罚）
+        score -= self_departure_vul * 0.80
     # P36: 出场即自毁型怪兽 VUL 豁免——已在上方ATK/floodgate跳过惩罚
-    # 必发自毁时，对手去除威胁值×0.15（仅召唤被无效可影响）
-    if has_self_destruct_on_summon:
-        if self_destruct_is_mandatory:
-            pass  # 场上stat_vul=0、floodgate_vul=0已在上面跳过
-            # 保留的脆弱性维度：仅
+    # 必自发毁时，对手去除威胁值×0.15（仅召唤被无效可影响）
+    if has_self_destruct_on_summon and self_destruct_is_mandatory:
+        pass  # 场上stat_vul=0、floodgate_vul=0已在上面跳过
 
     # §9.8: 衍生物特殊脆弱性
     is_token = card.monster_type and card.monster_type.name == 'TOKEN'
@@ -981,33 +1336,61 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
             card.link_arrow_count, 0.3,
             has_diagonal_arrows=has_diag
         )
-        if P_linked > 0.5:
-            score += min((P_linked - 0.5) * 2.0, 1.0)
+        # co_linked_survival_bonus已移至Section 2（基于spec的link_density公式）
         P_not_linked = 1.0 - P_linked
         if P_not_linked > 0.3:
             score -= min(P_not_linked * 1.5, 1.5)
 
         # P55-FIX-1: co_link_disruption_threat——通过破坏共链接关系间接解除保护
         # 对手可通过去除与C共链接的怪兽来间接解除C的连接状态保护
-        # 威胁值 = opponent_removal_density × P(co_link_is_single_point_of_failure) × (1 - P_linked)
-        # 若C仅与1只怪兽共链接→去除那一只即可解除保护→权重=0.8
-        # 若与2只以上共链接→需去除至少ceil(N/2)+1只→权重=0.5
-        has_link_state_protection = any(
-            re.search(r'连接状态', e.effect_text) and re.search(r'(?:不会|不被)(?:战斗|效果|成为)', e.effect_text)
-            for e in card.effects
-        )
-        if has_link_state_protection:
-            # 估算C的共链接怪兽数量
-            est_co_linked = max(1, int(card.link_arrow_count * 0.5))  # 箭头指向自身的怪兽≈箭头数/2
-            # co_link_dependency权重
-            if est_co_linked == 1:
-                co_link_weight = 0.8  # 仅1只共链接→去除即可解除
+        # 共链接破坏威胁 = 对手有去除能力 × 单点故障权重 × P(连接时保护有价值)
+        protection_depends_on_link = False
+        for effect in card.effects:
+            # 检测保护效果是否依赖连接状态（效果文本中的"连接状态"+保护关键词）
+            if re.search(r'连接状态', effect.effect_text) and re.search(r'(?:不会|不被)(?:战斗|效果|成为)', effect.effect_text):
+                protection_depends_on_link = True
+                break
+            # 补充检测：PASSIVE效果的IMMUNE原子且效果提及连接状态
+            if effect.trigger_condition == TriggerCondition.PASSIVE and not effect.triggered_passive:
+                for atom in effect.atoms:
+                    if atom.type and "IMMUNE" in atom.type and '连接' in effect.effect_text:
+                        protection_depends_on_link = True
+                        break
+                if protection_depends_on_link:
+                    break
+        
+        if protection_depends_on_link:
+            # 估算C与几只怪兽共链接
+            # 基于link_arrow_count：平均共链接怪兽数 ≈ min(arrow_count/2, 2)
+            if card.link_arrow_count >= 4:
+                expected_co_linked_partners = 2.0  # 4箭头→约2只共链接
+            elif card.link_arrow_count >= 3:
+                expected_co_linked_partners = 1.5
+            elif card.link_arrow_count >= 2:
+                expected_co_linked_partners = 1.0
             else:
-                co_link_weight = 0.5  # 多只→需去除半数以上
+                expected_co_linked_partners = 0.5  # LINK-1几乎不共链接
             
-            opponent_removal_density = profile["removals"] / max(len(opp), 1)
-            co_link_threat = opponent_removal_density * co_link_weight * (1.0 - P_linked) * 3.0
-            score -= min(co_link_threat, 2.5)
+            # === 共链接是单点故障吗？===
+            if expected_co_linked_partners <= 1.0:
+                co_link_is_single_point_of_failure = True
+                co_link_dependency_weight = 0.80
+            else:
+                co_link_is_single_point_of_failure = False
+                co_link_dependency_weight = 0.50
+            
+            # === 对手去除能力评估 ===
+            opponent_removal_density = estimate_opponent_removal_density(opp)
+            
+            # === 共链接破坏威胁值 ===
+            # P(linked): C处于连接状态的概率
+            co_link_disruption_threat = opponent_removal_density * co_link_dependency_weight * P_linked
+            
+            # 威胁值映射到VUL扣分
+            co_link_disruption_vul_penalty = co_link_disruption_threat * 2.5  # 映射系数
+            co_link_disruption_vul_penalty = min(2.0, co_link_disruption_vul_penalty)  # 上限2.0
+            score -= co_link_disruption_vul_penalty  # 降低score得分（越脆弱得分越低）
+            score = max(0, score)  # 下限不低0
 
     # P53-ARCH-8: 超高ATK/DEF反向保护
     if card.atk and card.atk >= 5000:
@@ -1029,6 +1412,129 @@ def _calc_vul(card: Card, opp: list[Card]) -> float:
                 break
 
     return clamp(score, 1, 10)
+
+
+# ===== P41-6: 自发离场时间脆弱性评估 =====
+
+def evaluate_self_departure_vulnerability(card: Card) -> float:
+    """
+    检测C是否有自身效果导致自动离场（灵魂怪兽回手、自毁、自除外等），
+    评估对手"等待策略"的有效性折扣。返回自发离场脆弱性惩罚值∈[0, 2.5]。
+    """
+    has_self_departure = False
+    departure_timing = None  # END_PHASE / IMMEDIATE / STANDBY_PHASE / BATTLE_PHASE
+    departure_predictability = 1.0
+
+    # 扫描C的效果，检测自身回手/送墓/除外模式
+    for effect in card.effects:
+        effect_text = getattr(effect, 'effect_text', '') or ''
+
+        # 模式1：结束阶段回手（灵魂怪兽/Spirit-like）
+        if re.search(r'(?:结束阶段|エンドフェイズ).*(?:这张卡|此卡).*(?:回到持有者手卡|返回手卡)', effect_text):
+            has_self_departure = True
+            departure_timing = "END_PHASE"
+            departure_predictability = 1.0
+            break
+
+        # 模式2：自身作为cost解放（出场后自毁型）
+        if effect.trigger_condition in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
+            for a in effect.atoms:
+                if a.type in ("DESTROY", "DESTROY_MASS"):
+                    target_own = getattr(a, 'target_owner', None)
+                    if target_own == 'OWN':
+                        has_self_departure = True
+                        departure_timing = "IMMEDIATE"
+                        departure_predictability = 1.0
+                        break
+            if has_self_departure:
+                break
+
+        # 模式3：特定阶段自动除外
+        if re.search(r'(?:这张卡|此卡).*(?:的回合).{0,10}(?:发动).*(?:这张卡|此卡).*(?:除外)', effect_text):
+            has_self_departure = True
+            departure_timing = "END_PHASE"
+            departure_predictability = 0.9
+            break
+
+    if not has_self_departure:
+        return 0.0
+
+    # === 量化自发离场脆弱性 ===
+    avg_removal_draw_turn = 4.0  # 默认对手去除卡期望出牌回合
+
+    if departure_timing == "END_PHASE":
+        expected_survival_turns = 1.0
+        wait_strategy_value = max(0.0, (avg_removal_draw_turn - expected_survival_turns) / avg_removal_draw_turn)
+    elif departure_timing == "IMMEDIATE":
+        expected_survival_turns = 0.0
+        wait_strategy_value = 1.0
+    else:
+        expected_survival_turns = 2.0
+        wait_strategy_value = 0.5
+
+    # === 修正因素 ===
+    # 1. 离场后是否有"死后遗产"（如衍生物）→ 降低时间脆弱性
+    if departure_timing == "END_PHASE":
+        token_value_sum = 0.0
+        for effect in card.effects:
+            for atom in effect.atoms:
+                if atom.type == "SS_TOKEN":
+                    token_value_sum += getattr(atom, 'base_value', 1.3)
+        if token_value_sum > 0:
+            discount = max(0.4, 1.0 - token_value_sum / 5.0)
+            wait_strategy_value *= discount
+
+    # 2. 高ATK加速对手的"去除需求"
+    if card.atk and card.atk >= 2500:
+        wait_strategy_value *= 0.75
+
+    # 2b. 低ATK反向修正：ATK<1500时对手更倾向于直接战破而非等待
+    if card.atk is not None and card.atk < 1500:
+        atk_low_correction = 1.0 + (1500 - card.atk) / 1500.0 * 0.25
+        wait_strategy_value *= atk_low_correction
+
+    # 3. ISD——出场成本越低，被回手后越不亏
+    isd_raw = getattr(card, 'isd_raw', None)
+    if isd_raw is not None and isd_raw < 6.0:
+        wait_strategy_value *= 0.85
+
+    # === P50-FIX-2·条件自毁脆弱性（conditional_self_destruct_vul）===
+    # 当C有PASSIVE_CONDITIONAL_SELF_DESTROY（如"没有场地魔法→破坏"）时，
+    # 对手可通过改变游戏状态间接触发C自毁——为对手创造了额外的去除路径
+    indirect_removal_vul_penalty = 0.0
+    if card.conditional_self_destruct is not None:
+        csd = card.conditional_self_destruct
+        # 基础间接威胁：对手去除条件卡（如场地魔法）→C自毁
+        if csd.required_state_type == "FIELD_SPELL_ABSENT":
+            # 对手去除我方场地魔法→C自毁。对手的场地去除卡（旋风、宇宙旋风等）
+            # 现同时成为对C的间接去除卡——为对手创造额外攻击面
+            P_opponent_has_spell_removal = 0.40  # 默认：约40%对局中对手有场地去除
+            indirect_threat_base = P_opponent_has_spell_removal * 2.0  # →约0.8威胁
+            # 修正：若对方场上也有场地魔法（C不自毁，条件为"没有场地魔法"非"没有己方场地魔法"）
+            # C的存活依赖于双方任意一方维持场地→部分不可控→威胁修正×1.15
+            if "没有场地魔法卡" in csd.condition_desc:
+                indirect_threat_base *= 1.15
+        else:
+            P_opponent_has_removal = 0.35
+            indirect_threat_base = P_opponent_has_removal * 2.5
+
+        # can_be_prevented_by_player折扣：若玩家可主动维持条件（如放置场地魔法），
+        # 则间接威胁部分可控→惩罚减轻
+        if csd.can_be_prevented_by_player:
+            indirect_threat_base *= 0.75
+
+        # is_rule_destroy标志：规则破坏→不可代破、不可免疫→威胁值×1.3
+        if csd.is_rule_destroy:
+            indirect_threat_base *= 1.3
+
+        indirect_removal_vul_penalty = min(2.5, indirect_threat_base)
+
+    # === 最终自发离场脆弱性惩罚 ===
+    self_departure_vul_penalty = wait_strategy_value * 3.0 + indirect_removal_vul_penalty
+    # 上限2.5（不超过一次完整去除的等效扣分）
+    self_departure_vul_penalty = min(2.5, self_departure_vul_penalty)
+
+    return self_departure_vul_penalty
 
 
 # ===== P57-FIX-5: 灵摆对局特性因子 =====

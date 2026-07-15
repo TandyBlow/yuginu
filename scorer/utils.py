@@ -64,6 +64,58 @@ def lookup_norm(table: list[tuple], val: int | None) -> float:
     return 0.0
 
 
+def get_atk_normalized(atk: int | None) -> float:
+    """spec §补充5: 根据ATK值返回归一化价值"""
+    from probability_tables import ATK_NORM
+    return lookup_norm(ATK_NORM, atk)
+
+
+def get_def_normalized(def_val: int | None) -> float:
+    """spec §补充5: 根据DEF值返回归一化价值"""
+    from probability_tables import DEF_NORM
+    return lookup_norm(DEF_NORM, def_val)
+
+
+def get_level_normalized(level: int | None) -> float:
+    """spec §补充5: 根据等级返回归一化价值"""
+    from probability_tables import LEVEL_NORMALIZATION
+    if level is None:
+        return 0.0
+    if level >= 9:
+        return 0.2
+    return LEVEL_NORMALIZATION.get(level, 0.0)
+
+
+def composite_discount(*discounts: float) -> float:
+    """
+    统一复合折扣计算规则（补充12 AMBIG）。
+
+    规则：
+    1. N=0：返回1.0
+    2. N=1：直接返回该折扣
+    3. N=2：两值之积
+    4. N≥3：两值之积 × 0.90^(N-2)（每多一个约束，额外折中系数×0.90）
+
+    理由："第三个0.90"反映多个条件同时满足的额外门槛——
+    当场上同时需要"己方怪兽参战"+"排除自身"+"在伤害步骤"三个条件时，
+    其组合概率低于两两独立概率的简单乘积。每个额外约束增加约10%的组合门槛。
+    """
+    if len(discounts) == 0:
+        return 1.0
+    if len(discounts) == 1:
+        return discounts[0]
+
+    result = 1.0
+    for d in discounts:
+        result *= d
+
+    # N-2个额外的折中系数
+    for _ in range(len(discounts) - 2):
+        result *= 0.90
+
+    return result
+
+
 def resolve_mid_dot(text: str) -> str:
     """P23-P2: 统一 '·' 消歧函数——将卡名/效果间的中点统一处理
     

@@ -131,8 +131,21 @@ def _extract_missing_atoms(atoms: list, text: str, card):
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== CHANGE_BATTLE_POSITION =====
-    # 「变成攻击表示」「变成守备表示」
-    if re.search(r'变成(?:表侧)?攻击表示|变成(?:表侧)?守备表示|变成里侧守备表示', text):
+    # spec: (变成|变为|变更)(守备表示|攻击表示|里侧守备表示|表侧攻击表示|表侧守备表示)
+    #       (攻击表示|守备表示)的怪兽(变成|变为)(守备表示|攻击表示)
+    #       (全部|所有).*变成(守备表示|攻击表示)
+    #       change.*to (Attack|Defense) Position / change.*to face-down Defense Position
+    #       (守備表示|攻撃表示)にする / 裏側守備表示にする
+    pos_patterns = [
+        r'(?:变成|变为|变更)(?:守备表示|攻击表示|里侧守备表示|表侧攻击表示|表侧守备表示)',
+        r'(?:攻击表示|守备表示)的怪兽(?:变成|变为)(?:守备表示|攻击表示)',
+        r'(?:全部|所有).*变成(?:守备表示|攻击表示)',
+        r'change.*to (?:Attack|Defense) Position',
+        r'change.*to face-down Defense Position',
+        r'(?:守備表示|攻撃表示)にする',
+        r'裏側守備表示にする',
+    ]
+    if any(re.search(p, text) for p in pos_patterns):
         atoms.append(AtomEffect(type='CHANGE_BATTLE_POSITION', base_value=0.8,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     

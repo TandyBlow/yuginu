@@ -269,7 +269,7 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     # P28-ISSUE-2: SPATIAL scope条件——空间位置约束
     if re.search(r'(?:作为)?这张卡所连接区(?:的(?:自己|对方)场上)?', text):
         primary.append(ScopeCondition(scope_type="SPATIAL", value="LINKED_ZONE"))
-    elif re.search(r'这张卡的连接端', text):
+    elif re.search(r'(?:这张卡|此卡)的连接端的?', text):
         primary.append(ScopeCondition(scope_type="SPATIAL", value="LINK_ARROW_POINTS_TO"))
     if re.search(r'(?:和|与)这张卡相同纵列', text):
         primary.append(ScopeCondition(scope_type="SPATIAL", value="SAME_COLUMN"))

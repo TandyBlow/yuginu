@@ -28,8 +28,8 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
     has_ss_deck = any(t == "SS_FROM_DECK" for t in atom_types)
     has_atk_gain = any(t and t.startswith("ATK_GAIN") for t in atom_types)
     has_def_gain = any(t and t.startswith("DEF_GAIN") for t in atom_types)
-    has_protect = any(t and ("IMMUNE" in t or "DESTROY_SUBSTITUTE" == t or "UNAFFECTED" in t) for t in atom_types)
-    has_destroy_sub = any(t == "DESTROY_SUBSTITUTE" for t in atom_types)
+    has_protect = any(t and ("IMMUNE" in t or t.startswith("DESTROY_SUBSTITUTE") or "UNAFFECTED" in t) for t in atom_types)
+    has_destroy_sub = any(t and t.startswith("DESTROY_SUBSTITUTE") for t in atom_types)
     
     # Quick Effect / SS2检测
     has_quick = any(e.spell_speed >= 2 for e in card.effects)
@@ -301,7 +301,7 @@ def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
     
     # ============ R22: SelfSacrificingProtector (P57-FIX-4) ============
     has_protect_others = any(
-        a.type and ("NEGATE" in a.type or "DESTROY_SUBSTITUTE" == a.type) and a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL")
+        a.type and ("NEGATE" in a.type or a.type.startswith("DESTROY_SUBSTITUTE")) and a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL")
         for a in all_atoms
     )
     has_self_sacrifice = any(
@@ -342,6 +342,7 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     combo_bonus = 0.0
     if combo_paths:
         from synergy.combo_search import combo_bonus_for_card
+        # combo_paths is a ComboSearchResult object
         combo_bonus = combo_bonus_for_card(card.name, combo_paths)
 
     # P28-ISSUE-5: 链接箭头自我利用自协同 bonus（§5.7 SYN聚合公式）
@@ -484,7 +485,7 @@ def _calc_to(card, deck):
         if eff.trigger_condition == TriggerCondition.PASSIVE:
             for atom in eff.atoms:
                 at = atom.type or ""
-                if ("IMMUNE" in at or "DESTROY_SUBSTITUTE" == at) and atom.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
+                if ("IMMUNE" in at or at.startswith("DESTROY_SUBSTITUTE")) and atom.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
                     beneficiaries = sum(1 for other in deck if other.name != card.name and _card_in_atom_scope(other, atom))
                     prot_value = 0.35 if "IMMUNE" in at else 0.25
                     score += min(beneficiaries * prot_value, 2.0)
@@ -1251,7 +1252,7 @@ def _calc_role_score(card, deck):
         for e in card.effects:
             if e.trigger_condition == TriggerCondition.PASSIVE:
                 for a in e.atoms:
-                    if a.type and ("IMMUNE" in a.type or "UNAFFECTED" in a.type or a.type == "DESTROY_SUBSTITUTE") \
+                    if a.type and ("IMMUNE" in a.type or "UNAFFECTED" in a.type or a.type.startswith("DESTROY_SUBSTITUTE")) \
                             and _covers_other_monsters(a):
                         soft_bonus += 0.5
                         break  # 每个效果只计一次
@@ -1267,11 +1268,11 @@ def _calc_role_score(card, deck):
                 if a.type and a.type.startswith("LOCK"):
                     base += 0.5
 
-    # --- 代破效果（DESTROY_SUBSTITUTE）：+0.5 / 每个 DESTROY_SUBSTITUTE 原子 ---
-    # spec: 每个 DESTROY_SUBSTITUTE 原子视为"软阻抗"，role_score 附加 +0.5
+    # --- 代破效果（DESTROY_SUBSTITUTE 及其子类型）：+0.5 / 每个代破原子 ---
+    # spec: 每个代破原子视为"软阻抗"，role_score 附加 +0.5
     for e in card.effects:
         for a in e.atoms:
-            if a.type == "DESTROY_SUBSTITUTE":
+            if a.type and a.type.startswith("DESTROY_SUBSTITUTE"):
                 base += 0.5
 
     # --- 事件触发型出场卡的 EndBoard 隐性贡献（P17修复）：+0.3 ---
@@ -2373,78 +2374,62 @@ def _populate_cost_synergy_rebate(card, deck):
 # ===== P52-ARCH-2: cost→TI桥接层 =====
 
 def _calc_cost_synergy_bonus(card, deck):
-    """P52-ARCH-2: cost→TI桥接层
-    P54-FIX-2: 扩展为同时覆盖主动利用(active_utilization)——
-    cost动作使卡移动到D中其他卡可主动操作的位置(如除外区→IGNITION target_in_banish)
-    
-    P52-ARCH-1: 同时填充CostAtom.synergy_rebate（成本可触发D中其他卡的TI价值）
+    """补充7: SYN维度——C的费用操作触发D中其他卡(X)的正面效果时，产生协同加分。
+
+    P52-ARCH-1: 同时填充CostAtom.synergy_rebate（成本可触发D中其他卡的TI价值）。
+    P52-ARCH-2: cost→TI桥接层。
+    P54-FIX-2: 扩展为同时覆盖主动利用。
+
+    spec §补充7 实现对照：
+    - cost_matches_trigger → 检查cost原子是否能触发指定效果（含alternative_trigger和scope匹配）
+    - get_effect_raw_value → 获取效果的原始ICP价值作为triggered_value
+    - 传导率: 固定0.20（20%）
+    - 聚合: clamp(bonus, 0.0, 3.0)
     """
     bonus = 0.0
     # P52-ARCH-1: 为每个cost原子计算并填充synergy_rebate
     _populate_cost_synergy_rebate(card, deck)
-    # P60-TI-ALIGN: cost_event_to_trigger_map——每个cost类型映射到匹配的触发条件列表
-    # 值改为list, 支持同时匹配多个触发条件（如ON_SENT_TO_GY + ON_SENT_TO_GY_BY_OWN）
-    cost_trigger_map = {
-        "COST_TRIBUTE": ["ON_TRIBUTED"],
-        "COST_SEND_TO_GY": ["ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OWN"],
-        "COST_DISCARD": ["ON_DISCARD"],
-        "COST_BANISH": ["ON_BANISHED"],
-        "COST_DETACH_XYZ_MATERIAL": ["ON_DETACHED_AS_XYZ_MATERIAL"],
-        "COST_DETACH_XYZ_MATERIAL_MULTI": ["ON_DETACHED_AS_XYZ_MATERIAL"],
-        "COST_DESTROY_OWN": ["ON_DESTROYED", "ON_DESTROYED_BY_OWN"],
-        "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": ["ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OWN"],
-        "COST_BANISH_SELF": ["ON_BANISHED"],
-        "COST_TRIBUTE_SELF": ["ON_TRIBUTED"],
-        # P49-FIX-6: COST_BANISH_SELF来源细分
-        "COST_BANISH_SELF_FROM_FIELD": ["ON_BANISHED", "ON_BANISHED_FROM_FIELD"],
-        "COST_BANISH_SELF_FROM_GY": ["ON_BANISHED", "ON_BANISHED_FROM_GY"],
-        # P53-ARCH-6: 阈值解放
-        "COST_TRIBUTE_THRESHOLD": ["ON_TRIBUTED"],
-        # cost动词模式表补充
-        "COST_SEND_SELF_TO_GY_FROM_HAND": ["ON_SENT_TO_GY"],
-        "COST_RETURN_TO_DECK": ["ON_RETURNED_TO_DECK"],
-        # P52-FIX: 补充缺失的cost→TI触发映射
-        "COST_BANISH_FROM_DECK_NAMED": ["ON_BANISHED"],
-        "COST_RETURN_TO_HAND": ["ON_RETURNED_TO_HAND"],
-        "COST_BANISH_FROM_HAND": ["ON_BANISHED"],
-    }
-    # P54-FIX-2: cost→active_utilization映射——cost将卡移至某位置后D中其他卡可主动利用
-    cost_active_location_map = {
-        "COST_BANISH_SELF_FROM_GY": ("BANISH", "BANISH"),  # (target_location, activation_source_filter)
-        "COST_BANISH_SELF_FROM_FIELD": ("BANISH", "BANISH"),
-        "COST_BANISH_SELF": ("BANISH", "BANISH"),
-        "COST_SEND_SELF_TO_GY_FROM_HAND": ("GY", "GY"),
-        "COST_SEND_TO_GY": ("GY", "GY"),
-        "COST_BANISH_FROM_HAND": ("BANISH", "BANISH"),
-        "COST_BANISH_FROM_DECK_NAMED": ("BANISH", "BANISH"),
-        "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": ("GY", "GY"),
-    }
+
+    # spec §补充7: 核心三重循环
     for eff in card.effects:
         for cost in eff.costs:
             # P52-ARCH-4: cost_as_effect_flag——"成本即价值"标记
-            # (2) TI匹配时cost权重≥effect权重
+            # TI匹配时cost权重≥effect权重
             cost_weight_boost = 1.5 if cost.cost_as_effect_flag else 1.0
-            # === 被动触发路径（原有） ===
-            expected_tcs = cost_trigger_map.get(cost.type)
-            if expected_tcs:
-                for other in deck:
-                    if other.name == card.name: continue
-                    for o_eff in other.effects:
-                        tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, "name") else ""
-                        if tc_name in expected_tcs:
-                            bb = 0.20
-                            if card.archetypes & other.archetypes: bb += 0.10
-                            if cost.type in ("COST_BANISH_SELF", "COST_SEND_TO_GY"): bb += 0.08
-                            bonus += bb * cost_weight_boost
-                            break
-            
-            # === P54-FIX-2: 主动利用路径（委托 calculate_active_utilization_synergy） ===
-            # 精确的主动利用计算由下方 calculate_active_utilization_synergy() 一次性汇总（详见spec §5.2）
-            pass
+            for other in deck:
+                if other.name == card.name:
+                    continue
+                for o_eff in other.effects:
+                    # 使用cost_matches_trigger检查cost是否匹配X的触发条件
+                    if cost_matches_trigger(cost, o_eff, other):
+                        # X被触发效果的价值 * 20%传导率
+                        triggered_value = get_effect_raw_value(other, o_eff)
+                        # 字段协同加成（额外信号，不违反spec核心公式）
+                        archetype_bonus = 1.0
+                        if card.archetypes & other.archetypes:
+                            archetype_bonus = 1.5
+                        bonus += triggered_value * 0.20 * cost_weight_boost * archetype_bonus
 
-    # total_cost_TI = passive_trigger_TI + active_util_score (spec §5.2)
+    # P54-FIX-2: 主动利用路径
     bonus += calculate_active_utilization_synergy(card, deck)
-    return min(bonus, 4.0)
+
+    # 聚合: clamp(bonus, 0.0, 3.0) per spec §补充7
+    return clamp(bonus, 0.0, 3.0)
+
+
+# ===== 补充7: cost_synergy_bonus 公开API =====
+
+def calculate_cost_synergy_bonus(C: Card, D: list[Card]) -> float:
+    """补充7: SYN维度——C的费用操作触发D中其他卡(X)的正面效果时，产生协同加分
+
+    Args:
+        C: 目标卡（发起cost操作）
+        D: 己方卡组
+
+    Returns:
+        协同加分 ∈ [0.0, 3.0]
+    """
+    return _calc_cost_synergy_bonus(C, D)
 
 
 def _calc_pendulum_scale_synergy(card, deck):
@@ -2517,7 +2502,7 @@ def _compute_density_metrics(deck: list[Card]) -> dict[str, float]:
                 if at.startswith('MILL'):
                     card_mill += a.quantity
                 if ('IMMUNE' in at or 'PROTECTION' in at or
-                    at == 'DESTROY_SUBSTITUTE' or 'UNAFFECTED' in at):
+                    at.startswith('DESTROY_SUBSTITUTE') or 'UNAFFECTED' in at):
                     card_protection += a.quantity
                 if at in ('LP_DAMAGE', 'LP_DAMAGE_HALF', 'LP_DAMAGE_PERCENT',
                           'LP_DAMAGE_QUARTER'):
@@ -2702,6 +2687,7 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
     "BATTLE_POSITION_CHANGE": [],
     "ATTRIBUTE_GRANT": [],
     "RACE_GRANT": [],
+    "RACE_GRANT_ALL": [],
     # 表示形式变更（触发战斗阶段事件）
     "CHANGE_BATTLE_POSITION": ["ON_BATTLE_PHASE"],
     # 缺失的DRAW变体
@@ -2877,6 +2863,77 @@ def get_trigger_probability(atom_type: str, effect: Optional[Effect] = None) -> 
 
     # 选发但有明确条件
     return TI_TRIGGER_PROBABILITY["OPTIONAL_CONDITIONAL"]
+
+
+def get_effect_raw_value(target_card: Card, effect: Effect) -> float:
+    """
+    spec §补充7: 获取效果的原始ICP价值（get_effect_value的spec别名）
+
+    委托给 get_effect_value，保持spec命名一致性。
+    取该效果所有原子的base_value绝对值之和作为触发后的价值。
+    """
+    return get_effect_value(target_card, effect)
+
+
+def scope_matches_card(scope_cond: ScopeCondition, card: Card) -> bool:
+    """
+    spec §补充7: 检查卡card是否匹配单个scope条件。
+
+    委托给 icp.match_single_scope，保持spec命名一致性。
+    """
+    from scoring.icp import match_single_scope
+    return match_single_scope(scope_cond, card)
+
+
+# ===== 补充7: cost_synergy_bonus 辅助函数 =====
+
+def cost_matches_trigger(cost_atom: CostAtom, effect: Effect, card: Card) -> bool:
+    """
+    spec §补充7: 判断cost原子是否能触发指定效果。
+
+    例：C的COST_TRIBUTE + X的ON_TRIBUTED且scope匹配card自身。
+    """
+    cost_to_trigger_map = {
+        "COST_TRIBUTE":           "ON_TRIBUTED",
+        "COST_SEND_TO_GY":        "ON_SENT_TO_GY",
+        "COST_DESTROY_OWN":       "ON_DESTROYED",
+        "COST_BANISH":            "ON_BANISHED",
+        "COST_DISCARD":           "ON_DISCARD",
+        "COST_DETACH_XYZ_MATERIAL": "ON_DETACHED_AS_XYZ_MATERIAL",
+        "COST_RETURN_TO_HAND":    "ON_RETURNED_TO_HAND",
+        "COST_RETURN_TO_DECK":    "ON_RETURNED_TO_DECK",
+    }
+
+    expected_trigger = cost_to_trigger_map.get(cost_atom.type)
+    if expected_trigger is None:
+        return False
+
+    # 检查触发条件匹配
+    tc_name = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else str(effect.trigger_condition)
+    if tc_name != expected_trigger:
+        # 如果是AlternativeTrigger，检查任一子选项
+        if effect.alternative_trigger:
+            if not any(opt.trigger_condition == expected_trigger
+                       for opt in effect.alternative_trigger.triggers):
+                return False
+        else:
+            return False
+
+    # 检查scope匹配（cost操作的对象是否在effect的scope内）
+    if effect.atoms:
+        has_scope_constraint = False
+        for atom in effect.atoms:
+            if atom.scopes_groups:
+                has_scope_constraint = True
+                for scopes in atom.scopes_groups:
+                    for scope in scopes:
+                        if scope_matches_card(scope, card):
+                            return True
+        # 有atoms但没有任何scope约束 → 视为泛用触发 → 匹配
+        if not has_scope_constraint:
+            return True
+        return False  # 有scope约束但不匹配
+    return True  # 无scope约束 → 泛用触发 → 匹配
 
 
 # ===== cost→TI桥接：工具函数 =====

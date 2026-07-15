@@ -2,21 +2,36 @@
 scoring/aggregator.py v2 — 五维加权聚合 + 卡组总分 + Combo集成
 """
 
+from __future__ import annotations
+
 from model.card import Card, TriggerCondition
-from probability_tables import WEIGHTS_WITH_OPPONENT, WEIGHTS_WITHOUT_OPPONENT
+from probability_tables import WEIGHTS_WITH_OPPONENT, WEIGHTS_WITHOUT_OPPONENT, ICP_SCALE_FACTOR
 from utils import clamp
 from scoring.icp import calculate_icp
 from scoring.acc import calculate_acc
 from scoring.syn import calculate_syn, classify_roles_full
 from scoring.mat import calculate_mat
 from scoring.eff import calculate_efficiency
-from synergy.combo_search import search_combos, combo_bonus_for_card
+from synergy.combo_search import search_combos, combo_bonus_for_card, ComboSearchResult
+from database.card_db import CardDatabase
 
 
 def score_card(card: Card, deck: list[Card],
                opponent_deck: list[Card] | None = None,
-               combo_paths: list | None = None) -> dict:
-    """对单张卡评分"""
+               combo_search_result: ComboSearchResult | None = None) -> dict:
+    """
+    综合评分入口。整合：
+    - ICP独立计算（无跨卡依赖）
+    - ACC依赖D上下文
+    - SYN通过定点迭代收敛
+    - MAT依赖对手卡组O
+    - EFF依赖ICP_raw
+    """
+    # Step 1: 过滤SUMMON_RULE效果（spec: 清空其atoms以确保这些效果仅通过ISD贡献）
+    for effect in card.effects:
+        if effect.trigger_condition == TriggerCondition.SUMMON_RULE:
+            effect.atoms = []
+
     # P56-FIX-1: 用D数据重新计算deckbuilding_availability和gameplay_availability
     from scoring.icp import (recompute_deckbuilding_availability_from_deck,
                              recompute_gameplay_availability_for_named_costs)
@@ -43,7 +58,7 @@ def score_card(card: Card, deck: list[Card],
     scope_named_req = scope_driven_named_card_requirement(card, deck)
     icp -= scope_named_req.get('penalty', 0.0)
     acc = calculate_acc(card, deck)
-    syn = calculate_syn(card, deck, combo_paths=combo_paths)
+    syn = calculate_syn(card, deck, combo_paths=combo_search_result)
     # P52-ARCH-4: deck-aware cost_as_effect re-evaluation
     # _detect_cost_as_effect在ICP阶段已做保守估算（无deck），
     # 此处用deck进行精确的D中卡匹配，可在SYN之后覆盖标记
@@ -51,7 +66,9 @@ def score_card(card: Card, deck: list[Card],
     _detect_cost_as_effect(card, deck)
     apply_cost_as_effect_modifications(card, deck)
     mat = calculate_mat(card, opponent_deck)
-    eff = calculate_efficiency(card, deck)
+    # 计算ICP_raw（未缩放的原始值）供EFF使用
+    icp_raw = icp / ICP_SCALE_FACTOR if icp is not None else 0.0
+    eff = calculate_efficiency(card, icp_raw, deck)
     roles = classify_roles_full(card, deck)
 
     if mat is not None:
@@ -68,7 +85,7 @@ def score_card(card: Card, deck: list[Card],
         "total": round(min(total, 100), 1),
         "D1_ICP": round(icp, 1), "D2_ACC": round(acc, 1),
         "D3_SYN": round(syn, 1),
-        "D4_MAT": round(mat, 1) if mat is not None else "N/A",
+        "D4_MAT": round(mat, 1) if mat is not None else None,
         "D5_EFF": round(eff, 1),
         "roles": roles, "archetypes": list(card.archetypes),
         "monster_type": card.monster_type.name if card.monster_type else card.card_type.name,
@@ -89,26 +106,30 @@ def score_deck(deck: list[Card],
             combined_opp.extend(od)
 
     # Combo发现
-    combo_paths = None
+    combo_search_result = None
     combo_summary = None
     if enable_combo_search and len(deck) >= 10:
-        combo_paths = search_combos(deck, max_depth=5, max_states=8000, sample_count=5)
-        if combo_paths:
-            depths = [len(p.actions) for p in combo_paths]
-            boards = [p.end_board_score for p in combo_paths]
+        result = search_combos(deck, max_depth=8, max_states=8000, starter_ratio=0.6)
+        combo_search_result = result if result else None
+        if combo_search_result and combo_search_result.paths:
+            depths = [len(p.actions) for p in combo_search_result.paths]
+            boards = [p.end_board_score for p in combo_search_result.paths]
             combo_summary = {
-                "paths_found": len(combo_paths),
+                "paths_found": len(combo_search_result.paths),
                 "avg_depth": sum(depths) / max(len(depths), 1),
                 "max_depth": max(depths) if depths else 0,
                 "best_endboard": max(boards) if boards else 0,
-                "avg_consistency": sum(p.consistency for p in combo_paths) / max(len(combo_paths), 1),
-                "top_actions": _extract_top_actions(combo_paths),
+                "avg_consistency": sum(p.consistency for p in combo_search_result.paths) / max(len(combo_search_result.paths), 1),
+                "top_actions": _extract_top_actions(combo_search_result.paths),
+                "states_explored": result.states_explored if result else 0,
+                "timeout_reached": result.timeout_reached if result else False,
+                "max_depth_reached": result.max_depth_reached if result else 0,
             }
 
     # 逐卡评分
     cards_results = []
     for card in deck:
-        result = score_card(card, deck, combined_opp, combo_paths)
+        result = score_card(card, deck, combined_opp, combo_search_result)
         cards_results.append(result)
 
     # 统计
@@ -198,3 +219,90 @@ def _infer_deck_type(deck: list[Card], cards: list[dict], roles: dict) -> str:
     elif monster_ratio < 0.4: types.append("重魔陷")
 
     return "·".join(types) if types else "混合型"
+
+
+def score_all_cards_iteratively(
+    deck_D: list[Card],
+    opponent_deck_O: list[Card] | None = None,
+    card_db: CardDatabase | None = None,
+    max_iterations: int = 5,
+    convergence_threshold: float = 0.01,
+) -> dict[str, dict]:
+    """
+    使用定点迭代求解所有卡的总评分。（spec §补充4 跨维度迭代收敛方案）
+
+    第1轮：所有卡ICP独立计算，SYN用ICP(0)=中性值初始化
+    第2轮：用第1轮的ICP更新SYN
+    ...
+    直到收敛或max_iterations。
+    """
+    # 第0轮：过滤SUMMON_RULE效果（spec对齐），再计算ICP和ACC
+    for C in deck_D:
+        for effect in C.effects:
+            if effect.trigger_condition == TriggerCondition.SUMMON_RULE:
+                effect.atoms = []
+
+    icp_scores: dict[str, float] = {}
+    acc_scores: dict[str, float] = {}
+    for C in deck_D:
+        icp_scores[C.name] = calculate_icp(C, deck_D)
+        acc_scores[C.name] = calculate_acc(C, deck_D)
+
+    # 初始化syn为中性值
+    syn_scores: dict[str, float] = {C.name: 5.0 for C in deck_D}
+
+    all_iterations = []
+    for iteration in range(max_iterations):
+        max_change = 0.0
+        new_syn_scores: dict[str, float] = {}
+
+        for C in deck_D:
+            # 用当前已知的所有卡的ICP和SYN计算C的SYN
+            new_syn = calculate_syn(C, deck_D, icp_scores=icp_scores, card_db=card_db)
+            new_syn_scores[C.name] = new_syn
+
+            change = abs(new_syn - syn_scores[C.name])
+            if change > max_change:
+                max_change = change
+
+        syn_scores = new_syn_scores
+        all_iterations.append({
+            "iteration": iteration + 1,
+            "max_change": round(max_change, 4),
+            "syn_scores": {k: round(v, 2) for k, v in syn_scores.items()},
+        })
+
+        if max_change < convergence_threshold:
+            break
+
+    # 终轮：用收敛后的SYN计算MAT和EFF，聚合总分
+    results: dict[str, dict] = {}
+    for C in deck_D:
+        mat = calculate_mat(C, opponent_deck_O)
+        icp_raw_val = icp_scores[C.name] / ICP_SCALE_FACTOR if icp_scores[C.name] is not None else 0.0
+        eff = calculate_efficiency(C, icp_raw_val, deck_D)
+        roles = classify_roles_full(C, deck_D)
+
+        if mat is not None:
+            weights = WEIGHTS_WITH_OPPONENT
+            values = [icp_scores[C.name], acc_scores[C.name], syn_scores[C.name], mat, eff]
+        else:
+            weights = WEIGHTS_WITHOUT_OPPONENT
+            values = [icp_scores[C.name], acc_scores[C.name], syn_scores[C.name], 5.0, eff]
+
+        total = sum(w * v for w, v in zip(weights, values)) * 10
+
+        results[C.name] = {
+            "card_name": C.name,
+            "total": round(min(total, 100), 1),
+            "D1_ICP": round(icp_scores[C.name], 1),
+            "D2_ACC": round(acc_scores[C.name], 1),
+            "D3_SYN": round(syn_scores[C.name], 1),
+            "D4_MAT": round(mat, 1) if mat is not None else None,
+            "D5_EFF": round(eff, 1),
+            "roles": list(roles),
+            "iterations": len(all_iterations),
+            "converged": max_change < convergence_threshold if all_iterations else False,
+        }
+
+    return results

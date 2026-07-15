@@ -23,6 +23,17 @@ TIMING_WORD: dict[str, float] = {
     "IF": 1.0, "WHEN": 0.85, "AT_THE_MOMENT_OF": 1.0,
 }
 
+
+def get_timing_word_multiplier(timing_word: str) -> float:
+    """
+    P42-CR-2修正：
+    - IF（场合）：×1.0（不卡时点）
+    - WHEN（时）：×0.85（可能miss timing）
+    - AT_THE_MOMENT_OF（之际）：×1.0（不会miss timing，"之际"窗口窄度已由timing_window单独建模）
+    """
+    return TIMING_WORD.get(timing_word, 1.0)
+
+
 # ===== Spell Speed 乘数 =====
 SPELL_SPEED: dict[int, float] = {0: 1.0, 1: 1.0, 2: 1.3, 3: 1.5}
 
@@ -48,8 +59,8 @@ SOURCE_LOCATION: dict[str, float] = {
 QUALITY: dict[str, float] = {
     "SELF_ONLY": 1.0, "EXACT_NAME": 0.90, "ARCHETYPE": 0.65,
     "ARCHETYPE_MONSTER": 0.55, "ARCHETYPE_CARD": 0.60,
-    "RACE": 0.80, "ATTRIBUTE": 0.80, "LEVEL_RANGE": 0.75,
-    "LEVEL_EXACT": 0.70, "ATK_RANGE": 0.72,
+    "RACE": 0.80, "ATTRIBUTE": 0.80, "LEVEL_EXACT": 0.75,
+    "LEVEL_RANGE": 0.70, "ATK_RANGE": 0.72,
     "MONSTER_CARD_TYPE_SINGLE": 0.75, "ABILITY": 0.70, "CARD_TYPE": 0.85,
     "ANY_MONSTER": 1.0, "ANY_CARD": 1.0,
     # P55-ARCH-1: LINK_STATE scope quality
@@ -90,7 +101,7 @@ QUALITY: dict[str, float] = {
     "EXTRA_MONSTER_ZONE": 0.50,
     "PENDULUM_ZONE": 0.60,
 }
-AND_COMPACT_PENALTY = 0.85
+AND_COMPACT_PENALTY = 0.95
 
 # ===== 频率限制乘数 =====
 FREQUENCY: dict[str, float] = {
@@ -209,7 +220,7 @@ GENERIC_GY_THREAT_LEVELS: dict[str, float] = {
 # 可主动触发的修正
 PROACTIVE_TRIGGERS = {
     "IGNITION": 1.5, "IGNITION_FROM_HAND": 1.5, "IGNITION_FROM_PENDULUM_ZONE": 1.5,
-    "ON_ACTIVATION": 1.5, "ON_ATTACK_DECLARED": 1.5,
+    "ON_ACTIVATION": 1.5, "ON_ACTIVATION_CONDITIONAL": 1.5, "ON_ATTACK_DECLARED": 1.5,
     "ON_DESTROYED_BY_OPPONENT": 1.0,  # 被动触发（对方破坏）→无主动修正
     "ON_BATTLE_DESTROYED_OPPONENT_MONSTER": 1.5, "ON_DAMAGE_STEP_START": 1.5,
     "ON_DAMAGE_STEP_CALC": 1.5, "ON_DAMAGE_STEP_AFTER": 1.5, "ON_DAMAGE_STEP_END": 1.5,
@@ -276,6 +287,10 @@ TRIGGER_CONSTRAINT: dict[str, float] = {
     "GENERIC_TRIGGER_CONSTRAINT": 0.85,
     # P57-ARCH-3: 场上统计比较条件
     "FIELD_STAT_COMPARISON": 0.55,  # 默认P(条件满足)
+    # P58: 手卡/除外/卡组数量条件
+    "HAND_EMPTY": 0.75,
+    "BANISH_COUNT": 0.70,
+    "DECK_COUNT": 0.85,
     # P23: SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT — 自己特召特定卡名的过滤约束（见§2.4.2）
     "SELF_SPECIAL_SUMMONS_EXACT_NAME_CONSTRAINT": 0.60,
 }
@@ -308,14 +323,16 @@ DEF_NORM = [
     (500, 999, 0.05),
     (0, 499, 0.0),
 ]
-LEVEL_NORM = {1: 0.5, 2: 0.3, 3: 0.8, 4: 0.8, 5: 0.5, 6: 0.5, 7: 0.4, 8: 0.4}
+LEVEL_NORMALIZATION: dict[int, float] = {1: 0.5, 2: 0.3, 3: 0.8, 4: 0.8, 5: 0.5, 6: 0.5, 7: 0.4, 8: 0.4}
+LEVEL_NORM = LEVEL_NORMALIZATION  # backward compat alias
 
 # 同等级ATK/DEF期望中位数
-STAT_EXPECT = {
+STAT_EXPECT: dict[int, tuple[int, int]] = {
     1: (300, 300), 2: (800, 700), 3: (1200, 1100), 4: (1700, 1400),
     5: (2000, 1700), 6: (2200, 1900), 7: (2500, 2100), 8: (2800, 2500),
     9: (2900, 2600), 10: (3200, 2800), 11: (3500, 3000), 12: (4000, 3500),
 }
+EXPECTED_STATS_BY_LEVEL = STAT_EXPECT  # spec §5.4 alias
 
 # ===== 原子效果基准价值 =====
 # 从 registry/atom_catalog.py 派生，后向兼容别名
@@ -333,6 +350,10 @@ SELF_LOCK_PENALTIES: dict[str, float] = {
     "LOCK_NO_MONSTER_EFFECT": -2.5, "LOCK_NO_SPELL_TRAP": -1.5,
     "LOCK_NO_ATTACK": -1.0, "LOCK_ONLY_ARCHETYPE_SS": -0.5,
     "LOCK_SYNCHRO_ONLY": -0.8,
+    # 补充6 §4.3 spec: 召唤限制
+    "LOCK_NO_SS_SPECIFIC_RACE": -0.8,       # 不能把特定种族怪兽特召
+    "LOCK_NO_SS_SPECIFIC_ATTRIBUTE": -0.8,  # 不能把特定属性怪兽特召
+    "LOCK_NO_SS_SPECIFIC_CARD_TYPE": -1.0,  # 不能把融合/同调/超量/链接怪兽特召（单一类型）
     # §4.3 spec 锁定类型表
     "LOCK_SS_ONLY_ATTRIBUTE": -1.5,     # "不是[属性]属性怪兽不能特殊召唤"
     "LOCK_SS_ONLY_ARCHETYPE_CARD": -0.4,  # 仅限字段卡特殊召唤
@@ -374,6 +395,14 @@ DURATION_MODIFIERS: dict[str, float] = {
     "PERMANENT": 1.0, "TURN_END": 0.8, "THIS_TURN": 1.0,
     "WHILE_ON_FIELD": 0.9, "WHILE_ON_FIELD_THIS_TURN": 0.25,
     "DUEL": 1.5,
+}
+
+# 补充6 §4.3 spec: 自肃时限修正（spec名 DURATION_PENALTY_MODIFIERS）
+DURATION_PENALTY_MODIFIERS: dict[str, float] = {
+    "PERMANENT": 1.0,       # 永久自肃（全额扣分）
+    "THIS_TURN": 0.35,      # 仅当回合（扣35%）
+    "WHILE_ON_FIELD": 0.60, # 在场时（扣60%）
+    "POST_ACTIVATION": 0.50,# 效果发动后（扣50%）
 }
 
 # §4.3: 自肃时间窗口乘数（timing字段的折扣系数）

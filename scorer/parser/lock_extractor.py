@@ -93,6 +93,10 @@ def detect_lock_subject(lock_text: str) -> str:
     """
     §4.3.0.3: 检测LOCK文本的主语方向（spec §4.3.0.3精确实现）。
 
+    # 若LOCK文本含"双方" → 双方封锁
+    if '双方' in lock_text:
+        return 'BOTH_PLAYERS'  # 双方封锁，对称影响
+
     # 若LOCK文本含"对方"且非"自己不是...对方..."等复合主语
     if '对方' in lock_text:
         if '自己' not in lock_text:
@@ -107,9 +111,12 @@ def detect_lock_subject(lock_text: str) -> str:
     # 默认（无主语）→ 自肃
     return 'SELF'
 
-    返回: 'OPPONENT'（正面LOCK原子）、'SELF'（自肃）
+    返回: 'BOTH_PLAYERS'（双方封锁）、'OPPONENT'（正面LOCK原子）、'SELF'（自肃）
     """
     # P54-FIX-8: 精确实现spec §4.3.0.3的主语检测逻辑
+    # spec §4.3.0.3增强：双方封锁检测
+    if '双方' in lock_text:
+        return 'BOTH_PLAYERS'
     if '对方' in lock_text:
         if '自己' not in lock_text:
             return 'OPPONENT'
@@ -275,6 +282,11 @@ def extract_locks(text: str) -> list[Lock]:
         locks.append(Lock(lock_type=lock_type, lock_value='',
                           duration=dur, timing=timing, scope='OPPONENT_ONLY'))
         return locks
+    elif lock_subject == 'BOTH_PLAYERS':
+        # 双方封锁——同时影响自己和对手，symmetry_multiplier=0.80
+        # 让标准模式处理匹配（scope由后续标准模式统一设置）
+        # 仅设置标记，不提前return
+        _both_scope = True
     
     # P54-FIX-6: 后置自肃检测——"这个效果的发动后，直到回合结束时"
     # 模式A："不是X怪兽不能特殊召唤" → 检测X中是否含卡名/属性/种族/类型
@@ -386,6 +398,14 @@ def extract_locks(text: str) -> list[Lock]:
         (r'从额外卡组特殊召唤的这张卡被(?:同调|融合|链接|超量)召唤使用的场合除外', "LOCK_LEAVE_FIELD_MODIFY", None),
     ]
     
+    # 检测BOTH_PLAYERS范围（symmetry_multiplier用）
+    # 前面BOTH_PLAYERS分支已设置_both_scope=True，否则检查文本中的双方关键词
+    both_scope_flag = False
+    try:
+        both_scope_flag = _both_scope
+    except NameError:
+        both_scope_flag = bool(re.search(r'双方(?:不能|无法)', text))
+    both_players_scope = 'BOTH_PLAYERS' if both_scope_flag else 'SELF'
     for pat, lt, val_spec in lp:
         m = re.search(pat, text)
         if m:
@@ -394,7 +414,8 @@ def extract_locks(text: str) -> list[Lock]:
                 lock_val = m.group(val_spec).strip()
             else:
                 lock_val = ''
-            locks.append(Lock(lock_type=lt, lock_value=lock_val, duration=dur, timing=timing))
+            locks.append(Lock(lock_type=lt, lock_value=lock_val, duration=dur, timing=timing,
+                              scope=both_players_scope))
 
     # §4.3.0.3 fallback: 无模式匹配时使用classify_self_lock兜底
     # 仅当文本确实含有自肃关键词时才应用fallback

@@ -75,6 +75,8 @@ REGEX_ZH: dict[str, str] = {
     'XYZ_SUMMONED': r'超量召唤的这张卡',
     'LINK_SUMMONED': r'链接召唤的这张卡',
     'NORMAL_SUMMONED': r'通常召唤的这张卡',
+    'SPECIAL_SUMMONED_FROM_EXTRA': r'从额外卡组特殊召唤的这张卡',
+    'SPECIAL_SUMMONED_BY_OWN_RULE': r'这个方法特殊召唤的这张卡',
     # material conditions
     'ALL_RITUAL_MATERIAL': r'只使用仪式怪兽作仪式召唤',
     'ALL_NORMAL_MATERIAL': r'只使用通常怪兽作仪式召唤',

@@ -147,7 +147,10 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "TRIBUTE_IMMUNE":                   AtomSpec("TRIBUTE_IMMUNE", 1.5, "protection", []),
     "CANNOT_BE_ATTACK_TARGET":          AtomSpec("CANNOT_BE_ATTACK_TARGET", 0.8, "protection", []),
     "DESTROY_SUBSTITUTE":               AtomSpec("DESTROY_SUBSTITUTE", 1.8, "protection", []),
+    "DESTROY_SUBSTITUTE_SEND_SELF":     AtomSpec("DESTROY_SUBSTITUTE_SEND_SELF", 2.0, "protection", []),
+    "DESTROY_SUBSTITUTE_TRIBUTE_SELF":  AtomSpec("DESTROY_SUBSTITUTE_TRIBUTE_SELF", 2.0, "protection", []),
     "DESTROY_SUBSTITUTE_BANISH_SELF":   AtomSpec("DESTROY_SUBSTITUTE_BANISH_SELF", 2.2, "protection", []),
+    "DESTROY_SUBSTITUTE_DETACH":        AtomSpec("DESTROY_SUBSTITUTE_DETACH", 2.0, "protection", []),
     "TRIBUTE_SUBSTITUTE_DOUBLE":        AtomSpec("TRIBUTE_SUBSTITUTE_DOUBLE", 1.2, "protection", []),
     # 光环型保护（授予他人）
     "BATTLE_DESTROY_IMMUNE_AURA":       AtomSpec("BATTLE_DESTROY_IMMUNE_AURA", 2.2, "protection", []),
@@ -162,6 +165,9 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "SELF_LP_DAMAGE":           AtomSpec("SELF_LP_DAMAGE", -0.3, "lp", []),
     # P52-FIX-2: LP_DAMAGE_AMOUNT——按伤害量分段(实际值由icp.py中damage_amount动态计算；damage_amount_factor列供ATOM_BASE_VALUES扩展表使用)
     "LP_DAMAGE_SCALED":         AtomSpec("LP_DAMAGE_SCALED", 0.5, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"], damage_amount_factor=0.5),
+    # §4.3: LP免伤（LP_DAMAGE_NEGATE）——战斗/效果伤害变成0（保护性，非Lock自肃）
+    "LP_DAMAGE_NEGATE":         AtomSpec("LP_DAMAGE_NEGATE", 1.5, "lp", []),
+    "LP_DAMAGE_NEGATE_ALL":     AtomSpec("LP_DAMAGE_NEGATE_ALL", 2.25, "lp", []),
 
     # ── 数值变更 ──
     "ATK_GAIN":                 AtomSpec("ATK_GAIN", 0.4, "stat", []),
@@ -175,8 +181,14 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "LEVEL_CHANGE":             AtomSpec("LEVEL_CHANGE", 0.5, "stat", ["ON_ANY"]),
     "LEVEL_CHANGE_SELF":        AtomSpec("LEVEL_CHANGE_SELF", 0.5, "stat", ["ON_ANY"]),
     "LEVEL_CHANGE_OTHER":       AtomSpec("LEVEL_CHANGE_OTHER", 0.3, "stat", ["ON_ANY"]),
+    "LEVEL_MODULATION":         AtomSpec("LEVEL_MODULATION", 0.6, "stat", []),
     "ATTRIBUTE_GRANT":          AtomSpec("ATTRIBUTE_GRANT", 0.4, "stat", []),
+    "ATTRIBUTE_GRANT_ALL":      AtomSpec("ATTRIBUTE_GRANT_ALL", 0.6, "stat", []),
+    "ATTRIBUTE_CHANGE":         AtomSpec("ATTRIBUTE_CHANGE", 0.3, "stat", []),   # 补充24
     "RACE_GRANT":               AtomSpec("RACE_GRANT", 0.4, "stat", []),
+    "RACE_GRANT_ALL":           AtomSpec("RACE_GRANT_ALL", 1.2, "stat", []),
+    "RACE_CHANGE":              AtomSpec("RACE_CHANGE", 0.3, "stat", []),        # 补充24
+
     "COUNTER_PLACE":            AtomSpec("COUNTER_PLACE", 0.3, "stat", ["ON_ANY"]),
     "COUNTER_REMOVE":           AtomSpec("COUNTER_REMOVE", -0.3, "stat", []),
 

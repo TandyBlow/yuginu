@@ -55,6 +55,17 @@ COST_VERB_PATTERNS: list[tuple[str, str, float]] = [
 ]
 
 
+def _is_match_inside_quotes(text: str, match: re.Match) -> bool:
+    """检查正则匹配是否完全位于一对「」引号内
+    
+    「」引号内的文本属于卡名/效果名引用，不是实际的cost动词。
+    """
+    for qm in re.finditer(r'「[^」]*」', text):
+        if qm.start() <= match.start() and match.end() <= qm.end():
+            return True
+    return False
+
+
 def detect_legacy_cost_need(effect_text: str, cost_text: str, full_text: str = "") -> bool:
     """P52-ARCH-3: 仅在PSCT无法解析时才回退。
     
@@ -64,6 +75,9 @@ def detect_legacy_cost_need(effect_text: str, cost_text: str, full_text: str = "
     P54-FIX-10: 修正保护逻辑——仅当cost_text已被正确填充时才跳过回退。
     若"才能发动"存在于完整文本但cost_text仍为空，说明PSCT分割失败
     （如旧卡效果文本无"才能发动"但被条件检测误分割），此时仍需回退。
+    
+    P??-FIX: 跳过完全位于「」引号内的匹配——引号内的文本是卡名/效果名引用，
+    不是实际的cost动词。例如「通过丢弃手卡来发动」中的"丢弃手卡"是效果描述的一部分。
     """
     if cost_text and cost_text.strip():
         return False  # cost_text已被正确解析，不需回退
@@ -86,7 +100,11 @@ def detect_legacy_cost_need(effect_text: str, cost_text: str, full_text: str = "
             return False  # PSCT已正确split，不回退
         # 否则effect_text以cost动词开头→PSCT分割失败→仍需回退
     for pattern, _, _ in COST_VERB_PATTERNS:
-        if re.search(pattern, effect_text):
+        m = re.search(pattern, effect_text)
+        if m:
+            # P??-FIX: 跳过完全位于「」引号内的匹配——引号内是卡名/效果名引用
+            if _is_match_inside_quotes(effect_text, m):
+                continue
             return True
     return False
 

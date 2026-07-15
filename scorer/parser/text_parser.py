@@ -23,6 +23,8 @@ from model.card import (
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
 
     ScopeCondition,
+    SummonMaterialCondition,
+    RelationalConstraint, RelationalConstraintType,
 
 )
 
@@ -373,9 +375,10 @@ def _segment_text(card: Card, text: str) -> list[Effect]:
 
 
 
-    # 1) 先按编号①-⑳切分
+    # 1) 先按编号①-⑳切分（仅匹配带冒号的编号——避免把效果文本内的引用编号也切开）
+    # 例："②：这张卡的①的方法特殊召唤时才能发动。"中的①是引用，不切开
 
-    segments = re.split(r'(?=[\u2460-\u2473])', text)
+    segments = re.split(r'(?=[\u2460-\u2473][：:])', text)
 
     segments = [s.strip() for s in segments if s.strip()]
 
@@ -880,9 +883,17 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
             req.archetype_restriction = m.group(6)
 
         if '卡名不同的' in m.group(0):
-
-            from model.card import RelationalConstraint, RelationalConstraintType
             req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_DIFFERENT_NAME))
+
+        # P9修复/P22扩展：其他关系性约束检测
+        if '属性相同' in m.group(0) or '相同属性' in m.group(0):
+            req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_SAME_ATTRIBUTE))
+
+        if '种族不同' in m.group(0):
+            req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_DIFFERENT_RACE))
+
+        if '等级相同' in m.group(0) or '相同等级' in m.group(0):
+            req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_SAME_LEVEL))
 
         if '效果' in m.group(0) and '效果怪兽' in m.group(0):
 
@@ -986,6 +997,37 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
             cond = 'ABILITY("TUNER")'
         req.material_specificities = []
         req.at_least_one_must_match = cond
+        return req
+
+    # ---- 2d. 链接素材行·关系性约束前缀（P9修复） ----
+    # 格式: [关系性约束]的?怪兽N只[以上]（如"属性相同的怪兽2只"）
+    m = re.match(
+        r'^(?:'
+        r'属性相同|相同属性|'
+        r'种族不同|'
+        r'等级相同|相同等级'
+        r')?'
+        r'的?'
+        r'怪兽(\d+)只'
+        r'(以上)?',
+        text, re.MULTILINE
+    )
+    if m:
+        min_count = int(m.group(1))
+        max_count = None if m.group(2) else min_count
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=min_count,
+            max_count=max_count,
+            monsters_only=True,
+        )
+        full_text = m.group(0)
+        if '属性相同' in full_text or '相同属性' in full_text:
+            req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_SAME_ATTRIBUTE))
+        if '种族不同' in full_text:
+            req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_DIFFERENT_RACE))
+        if '等级相同' in full_text or '相同等级' in full_text:
+            req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_SAME_LEVEL))
         return req
 
     # ---- 3. 同调素材行 ----
@@ -1120,6 +1162,58 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
         return req
 
+
+
+    # ---- 3b. 同调素材行·等级合计前缀（P9修复） ----
+    # 格式: 等级合计N(以上|以下)的? [族][属性][字段]调整...[＋+]...
+    m = re.match(
+        r'^等级合计(\d+)'
+        r'(以上|以下)?'
+        r'的?'
+        r'(?:([\u4e00-\u9fff]+)族)?'
+        r'(?:([\u4e00-\u9fff]+)属性)?'
+        r'(?:「([^」]+)」)?'
+        r'调整.*?[＋+](.+)',
+        text, re.MULTILINE
+    )
+    if m:
+        level_val = int(m.group(1))
+        level_suffix = m.group(2)
+        if level_suffix == '以上':
+            rel_type = RelationalConstraintType.RELATION_LEVEL_SUM_GE
+        elif level_suffix == '以下':
+            rel_type = RelationalConstraintType.RELATION_LEVEL_SUM_LE
+        else:
+            rel_type = RelationalConstraintType.RELATION_LEVEL_SUM_EQ
+
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=2,
+            requires_tuner=True,
+            requires_non_tuner=True,
+            monsters_only=True,
+        )
+        req.relational_constraints.append(RelationalConstraint(constraint_type=rel_type, sum_value=level_val))
+
+        if m.group(3):
+            req.race_restriction = m.group(3)
+        if m.group(4):
+            req.attribute_restriction = m.group(4)
+        if m.group(5):
+            req.archetype_restriction = m.group(5)
+
+        after = m.group(6)
+        # 提取素材数
+        count_m = re.search(r'(\d+)只(以上)?', after)
+        if count_m:
+            non_tuner_count = int(count_m.group(1))
+            req.min_count = 1 + non_tuner_count
+            req.max_count = None if count_m.group(2) else req.min_count
+        # 提取字段约束（覆盖前置字段）
+        arch_m = re.search(r'「([^」]+)」', after)
+        if arch_m and not req.archetype_restriction:
+            req.archetype_restriction = arch_m.group(1)
+        return req
 
 
     # ---- 4. 融合素材行（模式A优先：「XX」怪兽＋...） ----
@@ -1290,6 +1384,48 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
                 ScopeCondition(scope_type="SUMMON_ORIGIN", value=_origin_map[source_type])
             ],
         )
+        return req
+
+    # ---- 8. 通用等级合计约束素材行（P9修复·非同步类型） ----
+    # 格式: 等级合计N(以上|以下)的? [前缀]怪兽N只 (链接/融合素材)
+    m = re.match(
+        r'^等级合计(\d+)'
+        r'(以上|以下)?'
+        r'的?'
+        r'(?:([\u4e00-\u9fff]+)族)?'
+        r'(?:([\u4e00-\u9fff]+)属性)?'
+        r'(?:「([^」]+)」)?'
+        r'怪兽(\d+)只'
+        r'(以上)?',
+        text, re.MULTILINE
+    )
+    if m:
+        level_val = int(m.group(1))
+        level_suffix = m.group(2)
+        if level_suffix == '以上':
+            rel_type = RelationalConstraintType.RELATION_LEVEL_SUM_GE
+        elif level_suffix == '以下':
+            rel_type = RelationalConstraintType.RELATION_LEVEL_SUM_LE
+        else:
+            rel_type = RelationalConstraintType.RELATION_LEVEL_SUM_EQ
+
+        min_count = int(m.group(6))
+        max_count = None if m.group(7) else min_count
+
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=min_count,
+            max_count=max_count,
+            monsters_only=True,
+        )
+        req.relational_constraints.append(RelationalConstraint(constraint_type=rel_type, sum_value=level_val))
+
+        if m.group(3):
+            req.race_restriction = m.group(3)
+        if m.group(4):
+            req.attribute_restriction = m.group(4)
+        if m.group(5):
+            req.archetype_restriction = m.group(5)
         return req
 
     return None
@@ -1618,7 +1754,52 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
         eff.is_one_time_use = True
 
+    # P5-FIX: 效果自身抗性——"这个效果不会被无效化" / "this effect cannot be negated"
+    if re.search(r'这个效果不会被无效化|this effect cannot be negated', text, re.IGNORECASE):
+        eff.is_negation_immune = True
+
     eff.targets_how = targeting(text)
+
+    # === 召唤方式条件（summon_origin_requirement）===
+    # 检查效果文本中的召唤方式条件，匹配时设置 summon_origin_requirement
+    if eff.summon_origin_requirement == SummonOrigin.ANY:
+        from parser.regex_library import REGEX_ZH as _REGEX_ZH
+        _summon_origin_patterns = [
+            ('RITUAL_SUMMONED', SummonOrigin.RITUAL_SUMMONED),
+            ('FUSION_SUMMONED', SummonOrigin.FUSION_SUMMONED),
+            ('SYNCHRO_SUMMONED', SummonOrigin.SYNCHRO_SUMMONED),
+            ('XYZ_SUMMONED', SummonOrigin.XYZ_SUMMONED),
+            ('LINK_SUMMONED', SummonOrigin.LINK_SUMMONED),
+            ('SPECIAL_SUMMONED_FROM_EXTRA', SummonOrigin.SPECIAL_SUMMONED_FROM_EXTRA),
+            ('NORMAL_SUMMONED', SummonOrigin.NORMAL_SUMMONED),
+            ('SPECIAL_SUMMONED_BY_OWN_RULE', SummonOrigin.SPECIAL_SUMMONED_BY_OWN_RULE),
+        ]
+        for _key, _origin in _summon_origin_patterns:
+            _pat = _REGEX_ZH.get(_key)
+            if _pat and re.search(_pat, text):
+                eff.summon_origin_requirement = _origin
+                break
+
+    # === 召唤素材条件（summon_material_condition）===
+    # 检测"只使用XX怪兽作仪式/融合/同调召唤的这张卡"模式
+    if eff.summon_material_condition is None:
+        _material_patterns = [
+            ('ALL_RITUAL_MATERIAL', 'ALL_RITUAL_MONSTERS', None),
+            ('ALL_NORMAL_MATERIAL', 'ALL_NORMAL_MONSTERS', None),
+            ('ALL_EFFECT_MATERIAL', 'ALL_EFFECT_MONSTERS', None),
+            ('ALL_ARCHETYPE_MATERIAL', 'ALL_ARCHETYPE', 1),
+        ]
+        for _key, _filter_type, _val_group in _material_patterns:
+            _pat = _REGEX_ZH.get(_key)
+            if _pat:
+                _m = re.search(_pat, text)
+                if _m:
+                    _filter_value = _m.group(_val_group) if _val_group is not None else None
+                    eff.summon_material_condition = SummonMaterialCondition(
+                        material_filter_type=_filter_type,
+                        filter_value=_filter_value,
+                    )
+                    break
 
     eff.trigger_constraint = trigger_constraint(text)
 
@@ -1962,15 +2143,15 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
             eff.passive_zone = "SPELL_TRAP_ZONE"
 
-        # P26: triggered_passive——"一次性触发→持续生效"复合模式
-
-        # FLIP→WHILE_ON_FIELD / ON_DESTROYED→ON_FIELD 等
-
+    # P26: triggered_passive——"一次性触发→持续生效"复合模式
+    # 适用于PASSIVE(永续效果中的触发描述)和ON_FLIP(反转+持续描述)等复合情况
+    if eff.trigger_condition in (T.PASSIVE, T.ON_FLIP):
         if re.search(r'(?:反转|被破坏|送去墓地|被除外).{0,30}(?:只要|限).{0,20}(?:存在|在场)', text):
-
             eff.triggered_passive = True
-
-
+        # ON_FLIP专用："反转："格式后接持续描述（永续/只要等）
+        if eff.trigger_condition == T.ON_FLIP:
+            if re.search(r'永续|只要.{0,20}存在', text):
+                eff.triggered_passive = True
 
     # ON_OTHER_CARD_ACTIVATE sub_type推断
 
@@ -2136,7 +2317,7 @@ def _extract_cardname_frequency(text: str, card: Card) -> str:
 
     # 格式A：标牌格式——「卡名」在1回合只能发动1张
 
-    m = re.search(r'「([^」]+)」在1回合只能发动1张', text)
+    m = re.search(r'「([^」]+)」在1回合只能发动1张[。．.]?', text)
 
     if m:
 
@@ -2150,11 +2331,11 @@ def _extract_cardname_frequency(text: str, card: Card) -> str:
 
     # 注意：「在」位置差异：这个卡名的卡在1回合 vs 这张卡名的卡1回合
 
-    if re.search(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张', text):
+    if re.search(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张[。．.]?', text):
 
         card.frequency_restriction_source = card.name
 
-        text = re.sub(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张', '', text).strip()
+        text = re.sub(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张[。．.]?', '', text).strip()
 
         return text
 

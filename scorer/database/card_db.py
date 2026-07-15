@@ -4,6 +4,7 @@ database/card_db.py — 从 cards.cdb 和 strings.conf 加载卡片数据
 
 import sqlite3
 import re
+from dataclasses import dataclass, field
 from typing import Optional
 from model.card import (
     Card, CardType, MonsterType, SpellType, TrapType, Effect,
@@ -42,6 +43,115 @@ TYPE_TOON         = 0x400000
 TYPE_XYZ          = 0x800000
 TYPE_PENDULUM     = 0x1000000
 TYPE_LINK         = 0x4000000
+
+
+# —————— 类型判定函数 ——————
+
+def is_monster(type_val: int) -> bool:
+    """判定是否为怪兽卡"""
+    return bool(type_val & TYPE_MONSTER)
+
+
+def determine_card_type(type_val: int) -> str:
+    """判定卡片大类"""
+    if type_val & TYPE_MONSTER:
+        return "MONSTER"
+    elif type_val & TYPE_SPELL:
+        return "SPELL"
+    elif type_val & TYPE_TRAP:
+        return "TRAP"
+    raise ValueError(f"Unknown card type: {type_val:#x}")
+
+
+def determine_monster_type(type_val: int) -> str | None:
+    """判定怪兽子类型（仅当 is_monster=True 时调用）"""
+    if not (type_val & TYPE_MONSTER):
+        return None
+    if type_val & TYPE_LINK:
+        return "LINK"
+    if type_val & TYPE_XYZ:
+        return "XYZ"
+    if type_val & TYPE_SYNCHRO:
+        return "SYNCHRO"
+    if type_val & TYPE_FUSION:
+        return "FUSION"
+    if type_val & TYPE_RITUAL:
+        return "RITUAL"
+    if type_val & TYPE_PENDULUM:
+        return "PENDULUM"
+    if type_val & TYPE_EFFECT:
+        return "EFFECT"
+    if type_val & TYPE_NORMAL:
+        return "NORMAL"
+    return "EFFECT"  # fallback
+
+
+def determine_spell_type(type_val: int) -> str:
+    """判定魔法卡子类型"""
+    if type_val & TYPE_QUICKPLAY:
+        return "QUICKPLAY"
+    if type_val & TYPE_RITUAL:
+        return "RITUAL"
+    if type_val & TYPE_CONTINUOUS:
+        return "CONTINUOUS"
+    if type_val & TYPE_EQUIP:
+        return "EQUIP"
+    if type_val & TYPE_FIELD:
+        return "FIELD"
+    return "NORMAL"
+
+
+def determine_trap_type(type_val: int) -> str:
+    """判定陷阱卡子类型"""
+    if type_val & TYPE_COUNTER:
+        return "COUNTER"
+    if type_val & TYPE_CONTINUOUS:
+        return "CONTINUOUS"
+    return "NORMAL"
+
+
+def normalize_atk(raw_atk: int) -> int | None:
+    if raw_atk < 0:
+        return None  # "?"
+    return raw_atk
+
+
+def normalize_def(raw_def: int, monster_type: str | None) -> int | None:
+    if monster_type == "LINK":
+        # def 字段是 link_arrows 位掩码，不是守备力
+        return None
+    if raw_def < 0:
+        return None  # "?"
+    return raw_def
+
+
+def decode_level(raw_level: int) -> dict:
+    """解码 level 字段（复合编码）"""
+    return {
+        "level_or_rank": raw_level & 0xFF,      # 低8位：等级或阶级
+        "pendulum_scale_left": (raw_level >> 24) & 0xFF,   # 灵摆左刻度
+        "pendulum_scale_right": (raw_level >> 16) & 0xFF,  # 灵摆右刻度
+    }
+
+
+def decode_link_arrows(raw_def: int) -> list[str]:
+    """从 def 字段解码链接箭头方向"""
+    arrows = []
+    directions = {
+        0x1: "BOTTOM_LEFT",
+        0x2: "BOTTOM",
+        0x4: "BOTTOM_RIGHT",
+        0x8: "LEFT",
+        0x20: "RIGHT",
+        0x40: "TOP_LEFT",
+        0x80: "TOP",
+        0x100: "TOP_RIGHT",
+    }
+    for mask, name in directions.items():
+        if raw_def & mask:
+            arrows.append(name)
+    return arrows
+
 
 # 属性位掩码
 ATTR_EARTH  = 0x01
@@ -94,14 +204,35 @@ class StringTable:
     
     def get_setname(self, setcode: int) -> str:
         return self.setnames.get(setcode, "")
+    
+    def get_setnames(self) -> dict[int, str]:
+        return self.setnames.copy()
+
+
+@dataclass
+class RawCardData:
+    id: int
+    ot: int
+    alias: int
+    setcode: int
+    type_val: int
+    atk_raw: int
+    def_raw: int
+    level_raw: int
+    race: int
+    attribute: int
+    category: int
+    name: str = ""
+    desc: str = ""
+    pendulum_effect: str = ""
 
 
 class CardDatabase:
     """卡片数据库"""
     
-    def __init__(self, cdb_path: str, strings_path: str):
+    def __init__(self, cdb_path: str, strings_conf_path: str):
         self.conn = sqlite3.connect(cdb_path)
-        self.string_table = StringTable(strings_path)
+        self.string_table = StringTable(strings_conf_path)
         self._cache: dict[int, Card] = {}
     
     def resolve_alias(self, card_id: int) -> int:
@@ -110,6 +241,35 @@ class CardDatabase:
         if row and row[0] != 0:
             return row[0]
         return card_id
+    
+    def get_card_raw(self, card_id: int) -> Optional[RawCardData]:
+        """根据卡号获取卡片原始数据"""
+        cur = self.conn.execute(
+            "SELECT d.id, d.ot, d.alias, d.setcode, d.type, d.atk, d.def, "
+            "d.level, d.race, d.attribute, d.category, "
+            "t.name, t.desc, t.str1 "
+            "FROM datas d LEFT JOIN texts t ON d.id=t.id "
+            "WHERE d.id=?", (card_id,)
+        )
+        row = cur.fetchone()
+        if not row:
+            return None
+        return RawCardData(
+            id=row[0], ot=row[1], alias=row[2], setcode=row[3],
+            type_val=row[4], atk_raw=row[5], def_raw=row[6],
+            level_raw=row[7], race=row[8], attribute=row[9],
+            category=row[10], name=row[11] or "", desc=row[12] or "",
+            pendulum_effect=row[13] or ""
+        )
+    
+    def get_archetypes(self, setcode: int) -> set[str]:
+        """从 setcode 查询字段名集合"""
+        archetypes = set()
+        codes = self.string_table.get_setnames()
+        for sc, name in codes.items():
+            if setcode & sc:
+                archetypes.add(name)
+        return archetypes
     
     def get_card(self, card_id: int) -> Optional[Card]:
         """获取卡片（含别名解析+缓存）"""
@@ -382,6 +542,7 @@ class CardDatabase:
         )
         return card
     
+    @staticmethod
     @staticmethod
     def _normalize_atk(raw: int, monster_type) -> Optional[int]:
         if raw < 0: return None

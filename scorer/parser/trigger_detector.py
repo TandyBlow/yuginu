@@ -18,6 +18,17 @@ from model.card import (
 T = TC  # shorthand
 
 
+# ===== Quick Effect检测模式集（P42-CR-2） =====
+QUICK_EFFECT_PATTERNS = [
+    r'对方回合也能发动',
+    r'自己·对方回合',
+    r'双方回合',
+    r'任一方的回合',
+    r'在自己或对方回合',
+    r'自己·对方的(?:回合|主要阶段|战斗阶段|伤害步骤|结束阶段|准备阶段|抽卡阶段)(?:也)?(?:才)?能发动',
+]
+
+
 # ===== 规则注册表 =====
 
 @dataclass
@@ -107,6 +118,15 @@ def _rule_conditional_self_destroy(rule, text, card):
     if re.search(r'(?:没有|不存在).{0,20}(?:场合|时).{0,5}这张卡破坏', text):
         if not re.search(r'才能发动|的场合才能', text):
             return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
+    return None
+
+
+@register_rule("PASSIVE直接攻击", 2)  # 电气长颈鹿等
+def _rule_passive_direct_attack(rule, text, card):
+    """「这张卡可以直接攻击」→PASSIVE（永续效果）"""
+    if re.search(r'可以直接攻击', text):
+        if not re.search(r'(?:才能发动|可以发动|场合)', text):
+            return TC.PASSIVE
     return None
 
 
@@ -343,7 +363,7 @@ def _rule_leave_field_events(rule, text, card):
         (r'作为(?:同调|融合|链接|连接|超量)素材', TC.ON_USED_AS_MATERIAL),
         # 战斗
         (r'攻击宣言', TC.ON_ATTACK_DECLARED),
-        (r'(?:给予|给与)战斗伤害', TC.ON_BATTLE_DAMAGE),
+        (r'(?:给予|给与).{0,8}战斗伤害', TC.ON_BATTLE_DAMAGE),
         # P49-FIX-2: 非自身主语战斗破坏——3种精确句式
         (r'自己的「([^」]+)」怪兽的战斗让怪兽被破坏(?:的)?时/?(?:场合)', TC.ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER),
         (r'自己的「([^」]+)」怪兽战斗破坏(?:对方)?怪兽时/场合', TC.ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER),
@@ -396,7 +416,7 @@ def _rule_conditional_ignition(rule: TriggerRule, text: str, card: Card) -> Opti
     has_activation = (
         '才能发动' in text or
         '可以发动' in text or
-        bool(re.search(r'可以.{0,20}(?:特殊召唤|加入手卡|破坏|除外|送去墓地|回到)', text)) or
+        bool(re.search(r'可以.{0,40}(?:特殊召唤|加入手卡|破坏|除外|送去墓地|回到)', text)) or
         '1回合1次' in text or
         '自己的主要阶段' in text or
         bool(re.search(r'发动[。]', text))
@@ -537,10 +557,7 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
         return 2
     if card.card_type == CardType.MONSTER:
         # P32-G1/P1: 回合/阶段/步骤通配扩展：覆盖伤害步骤/结束阶段/准备阶段/抽卡阶段
-        quick = [r'对方回合也能发动', r'自己·对方回合', r'双方回合',
-                 r'任一方的回合',
-                 r'自己·对方的(?:回合|主要阶段|战斗阶段|伤害步骤|结束阶段|准备阶段|抽卡阶段)(?:也)?(?:才)?能发动']
-        for p in quick:
+        for p in QUICK_EFFECT_PATTERNS:
             if re.search(p, text):
                 return 2
     if tc == TC.ON_SPECIAL_SUMMON_ATTEMPT:
@@ -847,9 +864,15 @@ def _crule_not_self_activated(rule: ConstraintRule, text: str) -> Optional[Trigg
 
 @register_constraint("回合限定", 11)
 def _crule_turn(rule: ConstraintRule, text: str) -> Optional[TriggerConstraint]:
-    if re.search(r'对方回合', text) and '才能发动' in text:
+    # 优先匹配前缀模式：^对方回合的 / ^自己回合的（剥离后继续匹配）
+    if re.match(r'^对方回合的', text):
         return TriggerConstraint(constraint_type="OPPONENT_TURN")
-    if re.search(r'(?:自己回合|自己主要阶段)', text) and '才能发动' in text:
+    if re.match(r'^自己回合的', text):
+        return TriggerConstraint(constraint_type="OWN_TURN")
+    # 非剥离模式：^对方回合 / ^自己主要阶段(?!才能发动)
+    if re.search(r'^对方回合', text):
+        return TriggerConstraint(constraint_type="OPPONENT_TURN")
+    if re.search(r'^自己主要阶段(?!才能发动)', text):
         return TriggerConstraint(constraint_type="OWN_TURN")
     return None
 
@@ -949,6 +972,32 @@ def _crule_field_stat_comp(rule, text):
                 constraint_type="FIELD_STAT_COMPARISON",
                 field_stat_comparison=fsc,
             )
+    return None
+
+@register_constraint("手卡0张条件", 15.1)
+def _crule_hand_empty(rule, text):
+    """手卡条件: 自己手卡是0张的场合才能发动
+    P58: (新增) HAND_EMPTY"""
+    if re.search(r'自己手卡[是]?0张的场合才能发动', text):
+        return TriggerConstraint(constraint_type="HAND_EMPTY")
+    return None
+
+@register_constraint("除外数量条件", 15.2)
+def _crule_banish_count(rule, text):
+    """除外条件: 自己的除外状态的卡有3张以上的场合才能发动
+    P58: (新增) BANISH_COUNT"""
+    m = re.search(r'自己的除外状态(?:的卡|的卡)?有(\d+)张(?:以上|以下)的场合才能发动', text)
+    if m:
+        return TriggerConstraint(constraint_type="BANISH_COUNT", min_value=int(m.group(1)))
+    return None
+
+@register_constraint("卡组数量条件", 15.3)
+def _crule_deck_count(rule, text):
+    """卡组条件: 自己卡组的卡在5张以下的场合才能发动
+    P58: (新增) DECK_COUNT"""
+    m = re.search(r'自己卡组的卡[在]?(\d+)张(?:以下|以上)的场合才能发动', text)
+    if m:
+        return TriggerConstraint(constraint_type="DECK_COUNT", min_value=int(m.group(1)))
     return None
 
 

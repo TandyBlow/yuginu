@@ -4,6 +4,7 @@ scoring/icp.py v2 — D₁ 单卡强度（增强版）
 """
 
 import re
+from dataclasses import dataclass
 from typing import Optional
 
 from model.card import (
@@ -18,11 +19,19 @@ from probability_tables import (
     TIMING_WORD, SPELL_SPEED, SOURCE_LOCATION, QUALITY, TIMING_WINDOW,
     FREQUENCY, PROACTIVE_TRIGGERS, DEFAULT_PROACTIVE_CORRECTION,
     ATOM_BASE_VALUES, AND_COMPACT_PENALTY, TRIGGER_CONSTRAINT,
-    ICP_SCALE_FACTOR, ATK_NORM, DEF_NORM, LEVEL_NORM,
-    STAT_EXPECT, SELF_LOCK_PENALTIES, DURATION_MODIFIERS, TIMING_MODIFIERS,
+    ICP_SCALE_FACTOR, ATK_NORM, DEF_NORM, LEVEL_NORMALIZATION,
+    STAT_EXPECT, EXPECTED_STATS_BY_LEVEL, SELF_LOCK_PENALTIES, DURATION_MODIFIERS, TIMING_MODIFIERS,
     FIELD_STATE_CONSTRAINT_PENALTIES,
 )
 from utils import clamp, lookup_norm
+
+
+# ===== 补充13：self_excluded 乘数常量集中管理 (AMBIG) =====
+# 触发源层面self_excluded（影响timing_window_multiplier）
+TRIGGER_SOURCE_SELF_EXCLUDED_MULTIPLIER = 0.92
+
+# 原子目标层面self_excluded（影响quality_multiplier）
+TARGET_SCOPE_SELF_EXCLUDED_MULTIPLIER = 0.92
 
 
 # ===== P44-GAP-3A: opponent_self_select_patterns 对方自选去除匹配模式 =====
@@ -397,8 +406,13 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
                 penalty *= 1.3
             duration_mod = DURATION_MODIFIERS.get(lock.duration, 1.0)
             timing_mod = TIMING_MODIFIERS.get(lock.timing, 1.0)
-            # scope折扣：仅影响卡自身（非DECK_WIDE）→ 折扣0.5
-            scope_mod = 0.5 if lock.scope != "DECK_WIDE" else 1.0
+            # scope折扣：SELF仅影响卡自身→0.5；BOTH_PLAYERS双方受影响→0.65；DECK_WIDE全局→1.0
+            if lock.scope == "DECK_WIDE":
+                scope_mod = 1.0
+            elif lock.scope == "BOTH_PLAYERS":
+                scope_mod = 0.65  # 双方封锁，折扣介于SELF与DECK_WIDE之间
+            else:
+                scope_mod = 0.5   # SELF（默认）
             # conflict_ratio：与D中卡的实际冲突程度（暂用默认值0.5，由acc.py精细化）
             conflict_ratio = 1.0  # 默认全面冲突，acc.py中进一步细化
             total += penalty * duration_mod * timing_mod * scope_mod * conflict_ratio
@@ -467,7 +481,7 @@ def _calculate_battle_stat_icp(card: Card) -> float:
         atk_val = 1.0  # 中等ATK的默认估值
         def_val = 0.5
     
-    level_val = LEVEL_NORM.get(card.level or 0, 0.3)
+    level_val = LEVEL_NORMALIZATION.get(card.level or 0, 0.3)
     stat_base = atk_val + def_val + level_val
     
     # P53-ARCH-8: 超高ATK/DEF在OBB/VUL中的溢价（已通过ATK_NORM非线性扩展体现）
@@ -797,7 +811,7 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
                 base = -(estimated_stat / 500 * 0.4) * 0.6
 
             # P52-FIX-2: LP_DAMAGE按damage_amount分段缩放
-            if atom.type == "LP_DAMAGE" and atom.quantity > 0:
+            if atom.type == "LP_DAMAGE" and atom.quantity > 1:
                 from probability_tables import LP_DAMAGE_THRESHOLDS
                 damage = atom.quantity
                 scaled_base = 0.18
@@ -956,6 +970,13 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
     return total
 
 
+def get_effect_icp_raw(effect: Effect, card: Card) -> float:
+    """获取效果原始ICP值（用于共享资源池竞争惩罚等场景）
+    调用calculate_effect_icp并忽略deck参数（原始值无需卡组级修正）。
+    """
+    return calculate_effect_icp(effect, card, deck=None)
+
+
 def _aggregate_frequency(effect: Effect, card: Card) -> float:
     """聚合所有频率约束 — min规则（§2.5）"""
     freq_str = effect.frequency_restriction.name if hasattr(effect.frequency_restriction, 'name') else str(effect.frequency_restriction)
@@ -1058,7 +1079,9 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     #   （已在P47-FIX-6的NO_RESTRICTION块中处理, 不适用此拦截）
     has_lock_atom = any(a.type.startswith('LOCK_') for a in effect.atoms)
     has_floating_atom = any(a.type.startswith('FLOATING_') for a in effect.atoms)
-    has_destroy_substitute_atom = any(a.type == 'DESTROY_SUBSTITUTE' for a in effect.atoms)
+    has_destroy_substitute_atom = any(a.type in ('DESTROY_SUBSTITUTE', 'DESTROY_SUBSTITUTE_SEND_SELF',
+                                            'DESTROY_SUBSTITUTE_TRIBUTE_SELF', 'DESTROY_SUBSTITUTE_BANISH_SELF',
+                                            'DESTROY_SUBSTITUTE_DETACH') for a in effect.atoms)
     if (
         not effect.triggered_passive
         and not has_lock_atom
@@ -1085,6 +1108,133 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
         mult = min(mult, 1.5)
 
     return mult
+
+
+def calculate_resource_bound(effect: Effect, card: Card) -> float:
+    """
+    RESOURCE_BOUNDED计算：1.0 + 0.3×(max_uses-1), 上限×2.0
+    """
+    max_uses = 2
+    m_max = re.search(r'最多[まで]?(\d+)', effect.effect_text + effect.condition_text)
+    if m_max:
+        max_uses = max(int(m_max.group(1)), 2)
+    resource_mult = 1.0 + 0.3 * (max_uses - 1)
+    return min(resource_mult, 2.0)
+
+
+def has_ss_self_atom(effect: Effect) -> bool:
+    """检查效果是否包含SS_SELF类主动特召原子"""
+    ss_self_types = {"SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY",
+                     "SS_SELF_FROM_BANISH"}
+    return any(a.type in ss_self_types for a in effect.atoms)
+
+
+def is_grave_recovery_effect(effect: Effect) -> bool:
+    """检查是否为墓地触发回收效果"""
+    grave_recovery_triggers = {"ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_SENT_TO_GY", "ON_BANISHED"}
+    tc_str = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
+    if tc_str not in grave_recovery_triggers:
+        return False
+    recovery_types = {"RECOVER_TO_HAND", "RECOVER_TO_FIELD", "RECOVER_TO_DECK"}
+    return any(a.type in recovery_types for a in effect.atoms)
+
+
+def check_physical_one_time(effect: Effect, card: Card) -> bool:
+    """
+    检查是否为物理一次性效果（P35/P36/P42-GAP-5）：
+    - 额外卡组特殊召唤触发 + 自身约束
+    - 通常召唤触发 + 自身破坏约束
+    - Spirit回手
+    - 不可逆离场触发 + 无自身回收
+    """
+    extra_deck_triggers = {
+        "ON_XYZ_SUMMON", "ON_SYNCHRO_SUMMON", "ON_FUSION_SUMMON",
+        "ON_LINK_SUMMON", "ON_RITUAL_SUMMON",
+    }
+    normal_summon_triggers = {"ON_SUMMON", "ON_NORMAL_SUMMON"}
+    physical_one_shot_triggers = extra_deck_triggers | normal_summon_triggers
+    tc_str = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
+    combined_text = effect.condition_text + effect.effect_text
+    if tc_str in physical_one_shot_triggers and '这张卡' in combined_text:
+        if tc_str in extra_deck_triggers or '这张卡破坏' in combined_text:
+            return True
+    # P42-GAP-5: Spirit回手
+    if (card.is_spirit or card.inferred_spirit):
+        if any(a.type == "SELF_RETURN_TO_HAND" for a in effect.atoms):
+            return True
+    # 不可逆离场触发 + 无自身回收
+    irreversible_triggers = {
+        "ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED",
+        "ON_SENT_TO_GY", "ON_BANISHED", "ON_TRIBUTED", "ON_USED_AS_MATERIAL",
+    }
+    if tc_str in irreversible_triggers:
+        self_recovery_types = {
+            "SS_SELF_FROM_GY", "SS_SELF_FROM_BANISH", "SS_SELF_FROM_HAND_GY",
+            "RECOVER_TO_HAND", "RECOVER_TO_FIELD", "RECOVER_TO_DECK",
+            "SELF_RETURN_TO_HAND",
+        }
+        has_self_recovery = any(a.type in self_recovery_types for a in effect.atoms)
+        if not has_self_recovery:
+            return True
+    return False
+
+
+def aggregate_frequency_multiplier(effect: Effect, card: Card) -> float:
+    """
+    聚合所有频率约束，取最严格的（最低值）。
+    约束来源优先级：
+    1. 物理一次性（physical_one_time）：×1.0
+    2. HARD_OPT_CARDNAME / HARD_OPT_PER_EFFECT：×1.0
+    3. ONE_TIME_USE（魔陷天然）：×1.0
+    4. RESOURCE_BOUNDED（素材/指示物限制）：resource_multiplier
+    5. NO_RESTRICTION：×2.0（默认）
+
+    核心规则：所有约束取min。
+    """
+    multipliers = []
+
+    # 魔陷天然一次性
+    if card.card_type in ("SPELL", "TRAP"):
+        multipliers.append(1.0)
+
+    # 文本频率声明
+    freq_map = {
+        "HARD_OPT_CARDNAME": 1.0,
+        "HARD_OPT_CARDNAME_VARIANT_LAUNCH": 1.0,
+        "HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF": 1.0,
+        "HARD_OPT_PER_EFFECT": 1.0,
+        "CHOOSE_ONE_PER_TURN": 1.0,
+        "ONE_TIME_USE": 1.0,
+        "SOFT_OPT": 1.5,
+        "NO_RESTRICTION": 2.0,
+    }
+    freq_str = effect.frequency_restriction.name if hasattr(effect.frequency_restriction, 'name') else str(effect.frequency_restriction)
+    if freq_str in freq_map:
+        multipliers.append(freq_map[freq_str])
+
+    # RESOURCE_BOUNDED计算
+    if effect.frequency_restriction == FrequencyRestriction.RESOURCE_BOUNDED:
+        resource_limit = calculate_resource_bound(effect, card)
+        multipliers.append(resource_limit)
+
+    # 物理一次性修正（P35/P36/P42-GAP-5）
+    physical_one_time = check_physical_one_time(effect, card)
+    if physical_one_time:
+        multipliers.append(1.0)
+
+    # NO_RESTRICTION特殊修正
+    if freq_str == "NO_RESTRICTION":
+        # SS_SELF类主动效果默认折扣×1.5（P24-G13）
+        if has_ss_self_atom(effect) and card.card_type == "MONSTER":
+            multipliers.append(1.5)
+        # 墓地触发回收效果物理约束×1.5（P36）
+        if is_grave_recovery_effect(effect):
+            multipliers.append(1.5)
+
+    if not multipliers:
+        return 1.0
+
+    return min(multipliers)
 
 
 def _get_timing_window(effect: Effect, card: Card) -> float:
@@ -1275,8 +1425,8 @@ def _calculate_quality(atom: AtomEffect, card: Card, effect: Effect | None = Non
             })
             if effect.trigger_condition is None or effect.trigger_condition not in _departure_triggers:
                 quality *= 1.15
-    # P47-FIX-4: 代破scope四层复合折扣
-    if atom.type == "DESTROY_SUBSTITUTE" and atom.scopes_groups:
+    # P47-FIX-4: 代破scope四层复合折扣（含所有代破子类型）
+    if atom.type and (atom.type.startswith("DESTROY_SUBSTITUTE") or atom.type == "DESTROY_SUBSTITUTE") and atom.scopes_groups:
         # 代破保护范围越窄→价值越低，但保护精准度折扣比去除scope温和
         for scopes in atom.scopes_groups:
             for scope in scopes:
@@ -1358,8 +1508,9 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
         "COST_TRIBUTE_THRESHOLD": -2.0,  # 每单位期望解放的基础值
         # P50-FIX-8: 从卡组除外指定卡名
         "COST_BANISH_FROM_DECK_NAMED": -3.5,
-        # cost动词模式表: COST_SELF_LP_HALF / COST_SEND_SELF_TO_GY_FROM_HAND
+        # cost动词模式表: COST_SELF_LP_HALF / COST_SEND_SELF_TO_GY / COST_SEND_SELF_TO_GY_FROM_HAND
         "COST_SELF_LP_HALF": -4.0,             # 基本分变成一半
+        "COST_SEND_SELF_TO_GY": -2.5,            # 把场上的这张卡送去墓地（spec §3.2.2）
         "COST_SEND_SELF_TO_GY_FROM_HAND": -2.0,  # 把手卡的这张卡送去墓地
         # P59新增·素材消耗成本（融合/同调/超量/链接素材）
         # 每消耗1只场上怪兽作为融合/同调/链接素材 → -1.5
@@ -1421,6 +1572,58 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
 
 # ===== 共享资源池竞争（P30 ISSUE-1） =====
 
+
+@dataclass
+class SharedResourcePool:
+    """共享资源池描述"""
+    pool_type: str          # "xyz_material" / "counter" / "atk_base" / "equip_slots"
+    pool_identifier: str    # 素材类型/指示物名称/装备卡名
+    max_capacity: int       # 初始池容量
+    consuming_effects: list[int]  # 消耗此池的效果ID列表
+
+
+def detect_shared_resource_pools(card: Card) -> list[SharedResourcePool]:
+    """检测一张卡上的所有共享资源池"""
+    pools = []
+
+    # 1. 超量素材池
+    if card.monster_type == MonsterType.XYZ:
+        detach_effects = []
+        for effect in card.effects:
+            for cost in effect.costs:
+                if cost.type in ("COST_DETACH_XYZ_MATERIAL", "COST_DETACH_XYZ_MATERIAL_MULTI"):
+                    detach_effects.append(effect.id)
+                    break
+        if len(detach_effects) >= 2:
+            pools.append(SharedResourcePool(
+                pool_type="xyz_material",
+                pool_identifier="超量素材",
+                max_capacity=2,
+                consuming_effects=detach_effects
+            ))
+
+    # 2. 指示物池
+    counter_effects_by_name = {}
+    for effect in card.effects:
+        for cost in effect.costs:
+            if cost.type == "COST_REMOVE_COUNTERS":
+                counter_name = cost.counter_name
+                if counter_name not in counter_effects_by_name:
+                    counter_effects_by_name[counter_name] = []
+                counter_effects_by_name[counter_name].append(effect.id)
+
+    for cname, eff_ids in counter_effects_by_name.items():
+        if len(eff_ids) >= 2:
+            pools.append(SharedResourcePool(
+                pool_type="counter",
+                pool_identifier=cname,
+                max_capacity=3,
+                consuming_effects=eff_ids
+            ))
+
+    return pools
+
+
 def _shared_resource_penalty(card: Card) -> float:
     """检测共享资源池竞争并计算惩罚"""
     # 超量素材池
@@ -1461,6 +1664,31 @@ def _shared_resource_penalty(card: Card) -> float:
                     return -0.2  # 微调：光环怪兽比纯自身保护稍脆弱
 
     return 0.0
+
+
+def apply_shared_resource_penalty(icp_raw: float, card: Card, pools: list[SharedResourcePool]) -> float:
+    """应用共享资源池竞争惩罚（§3.4 ISSUE-1 规范版本）
+
+    对每个共享资源池，按效果价值排序：
+    - 最优效果全额保留
+    - 其余效果仅保留35%
+    - 差额为总惩罚
+    """
+    penalty = 0.0
+    for pool in pools:
+        consuming_effects = [e for e in card.effects if e.id in pool.consuming_effects]
+        if len(consuming_effects) < 2:
+            continue
+        # 按价值排序，最优效果全额，其余35%
+        sorted_effects = sorted(consuming_effects,
+                                key=lambda e: get_effect_icp_raw(e, card),
+                                reverse=True)
+        naive_sum = sum(get_effect_icp_raw(e, card) for e in sorted_effects)
+        adjusted = get_effect_icp_raw(sorted_effects[0], card)
+        for e in sorted_effects[1:]:
+            adjusted += get_effect_icp_raw(e, card) * 0.35
+        penalty += naive_sum - adjusted
+    return clamp(icp_raw - penalty, 0.0, 10.0)
 
 
 # ===== 设计性自毁成本（§3.4.1） =====
@@ -2931,3 +3159,19 @@ def recompute_gameplay_availability_for_named_costs(card: Card):
                 P_in_location = NAMED_CARD_LOCATION_PROB.get(target_location, 0.55)
                 P_not_consumed = 0.80  # 默认80%未被消耗
                 cost.gameplay_availability = min(P_in_location * P_not_consumed, 0.95)
+
+
+# ===== 补充6: 自肃扣分独立函数 =====
+
+def calculate_self_lock_penalty(effect: Effect) -> float:
+    """补充6: 计算单个效果的自肃扣分
+
+    spec §4.3: lock_penalty = SELF_LOCK_PENALTIES[lock.lock_type] × DURATION_PENALTY_MODIFIERS[lock.duration]
+    """
+    from probability_tables import SELF_LOCK_PENALTIES, DURATION_PENALTY_MODIFIERS
+    penalty = 0.0
+    for lock in effect.self_lock:
+        base = SELF_LOCK_PENALTIES.get(lock.lock_type, -0.5)
+        duration_mod = DURATION_PENALTY_MODIFIERS.get(lock.duration, 1.0)
+        penalty += base * duration_mod
+    return penalty

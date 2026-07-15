@@ -46,14 +46,13 @@ def _calculate_dda(card: Card, deck: list[Card]) -> float:
 
 def calculate_acc(card: Card, deck: list[Card]) -> float:
     """计算D₂ ACC (0~10)
-    P39-7: ACC = 0.30×ISD + 0.30×SEARCH_ACC + 0.20×COND + 0.20×DDA
+    spec: ACC = 0.35×ISD + 0.35×SEARCH_ACC + 0.30×COND
     """
     isd = _calculate_isd(card, deck)
     search_acc = _calculate_searchability(card, deck)
     cond = _calculate_conditions(card, deck)
-    dda = _calculate_dda(card, deck)
     
-    acc = 0.30 * isd + 0.30 * search_acc + 0.20 * cond + 0.20 * dda
+    acc = 0.35 * isd + 0.35 * search_acc + 0.30 * cond
     return round(clamp(acc, 0, 10), 1)
 
 
@@ -200,6 +199,72 @@ def _detect_implicit_zone_condition(card: Card) -> tuple[str | None, bool]:
                 has_all = bool(re.search(r'全部', et))
                 return (zone_name, has_all)
     return (None, False)
+
+
+def calculate_isd(card: Card, deck: list[Card]) -> float:
+    """
+    计算一张卡的出场难度（Inherent Summoning Difficulty）。
+    返回值 0~10。得分越高 = 越容易出场。
+    (spec §补充 16 新增 public API)
+    """
+    return _calculate_isd(card, deck)
+
+
+def has_self_ss(card: Card) -> bool:
+    """
+    检查卡是否有自身特殊召唤能力。
+    返回值 True/False。
+    (spec §补充 16 has_self_ss)
+    """
+    for eff in card.effects:
+        for a in eff.atoms:
+            if a.type in (
+                "SS_SELF_FROM_HAND",
+                "SS_SELF_FROM_GY",
+                "SS_SELF_FROM_BANISH",
+                "SS_SELF_FROM_HAND_GY",
+                "SS_SELF_FROM_PENDULUM_ZONE",
+            ):
+                return True
+    return False
+
+
+def _has_atom_with_scope(effect, atom_type: str, scope_type_val: str) -> bool:
+    """
+    检查 effect 是否有指定 atom_type 的原子，且其 scopes_groups 中包含
+    scope_type == scope_type_val 的 ScopeCondition。
+    (spec §补充 16 has_atom_with_scope)
+    """
+    for a in effect.atoms:
+        if a.type == atom_type:
+            for sg in (a.scopes_groups or []):
+                for s in sg:
+                    if hasattr(s, 'scope_type') and s.scope_type == scope_type_val:
+                        return True
+                    if hasattr(s, 'value') and s.value == scope_type_val:
+                        return True
+    return False
+
+
+def tribute_ease(card: Card, deck: list[Card]) -> float:
+    """
+    祭品供给便利性修正 (spec §补充 16 tribute_ease)。
+    检查 D 中是否有能提供额外祭品/代用祭品的卡。
+    返回值 clamp 到 [-1.0, 2.0]。
+    """
+    bonus = 0.0
+    for other in deck:
+        if other.name == card.name:
+            continue
+        for effect in other.effects:
+            # Token生成（提供祭品）
+            if _has_atom_with_scope(effect, "SS_TOKEN", "SELF_ONLY"):
+                bonus += 0.5
+            # 双重祭品（USE_FACILITATION + TRIBUTE_SUBSTITUTE_DOUBLE）
+            if effect.trigger_condition == TriggerCondition.USE_FACILITATION:
+                if any(cost.type == "TRIBUTE_SUBSTITUTE_DOUBLE" for cost in effect.costs):
+                    bonus += 0.8
+    return clamp(bonus, -1.0, 2.0)
 
 
 def _calculate_isd(card: Card, deck: list[Card]) -> float:
@@ -1873,3 +1938,114 @@ def _calculate_lock_opportunity_cost(card: Card, deck: list[Card]) -> float:
                 lock_attribute=lock.lock_value,
             )
     return clamp(total_cost, 0.0, 10.0)
+
+
+# ====================================================================
+# P50-ARCH-2: evaluate_deckbuilding_constraint（卡组建设约束综合评估）
+# ====================================================================
+
+def evaluate_deckbuilding_constraint(card: Card, deck: list[Card]) -> tuple:
+    """
+    P50-ARCH-2: 评估C的所有卡组建设层面约束，返回(综合成本, 可行性评级)。
+
+    综合成本用于EFF分母和ACC修正。
+    可行性评级来自DeckbuildingFeasibility枚举。
+
+    返回: (constraint_cost: float, deckbuilding_feasibility: str)
+    """
+    from model.card import DeckbuildingFeasibility
+    from scoring.icp import scope_driven_named_card_requirement
+
+    constraint_cost = 0.0
+
+    # 1. 提取SUMMON_RULE中需要的指定卡名
+    required_cards: set[str] = set()
+    for eff in card.effects:
+        if eff.trigger_condition != TriggerCondition.SUMMON_RULE:
+            continue
+        sr_text = eff.cost_text or ''
+        # 从「」中提取卡名
+        for name in re.findall(r'「([^」]+)」', sr_text):
+            if name != card.name:
+                required_cards.add(name)
+        # 从cost scope中提取EXACT_NAME
+        for cost in eff.costs:
+            if cost.scope and cost.scope.scope_type == 'EXACT_NAME':
+                if cost.scope.value != card.name:
+                    required_cards.add(cost.scope.value)
+            for sc in cost.scope_constraints:
+                if sc.scope_type == 'EXACT_NAME' and sc.value != card.name:
+                    required_cards.add(sc.value)
+
+    # 2. 从named_references中提取效果依赖的指名卡
+    for ref_name in card.named_references:
+        if ref_name != card.name:
+            required_cards.add(ref_name)
+
+    # 3. 对每个必须投入的卡名评估
+    for card_name in required_cards:
+        count_in_D = sum(1 for c in deck if c.name == card_name)
+
+        if count_in_D == 0:
+            # 致命：D中无此卡→C完全不可用
+            constraint_cost += 8.0
+            continue
+
+        # 卡位机会成本
+        slot_cost = count_in_D * 0.5
+
+        # 出场后永久损失风险：检查SUMMON_RULE成本中是否涉及"除外"该卡名
+        for eff in card.effects:
+            if eff.trigger_condition != TriggerCondition.SUMMON_RULE:
+                continue
+            if not eff.cost_text:
+                continue
+            if '除外' in eff.cost_text and card_name in eff.cost_text:
+                if count_in_D == 1:
+                    slot_cost += 1.5
+                elif count_in_D == 2:
+                    slot_cost += 0.5
+                break
+
+        constraint_cost += slot_cost
+
+    # 4. 加上scope_driven_named_card_requirement的slot_cost
+    scope_req = scope_driven_named_card_requirement(card, deck)
+    constraint_cost += scope_req.get('slot_cost', 0.0)
+
+    # 5. 加上自肃机会成本
+    constraint_cost += _calculate_lock_opportunity_cost(card, deck) * 0.5
+
+    # 6. 评级转换
+    if constraint_cost >= 8.0:
+        feasibility = DeckbuildingFeasibility.IMPOSSIBLE
+    elif constraint_cost >= 3.0:
+        feasibility = DeckbuildingFeasibility.HEAVILY_CONSTRAINED
+    elif constraint_cost >= 1.0:
+        feasibility = DeckbuildingFeasibility.MODERATELY_CONSTRAINED
+    else:
+        feasibility = DeckbuildingFeasibility.UNCONSTRAINED
+
+    return constraint_cost, feasibility
+
+
+# ====================================================================
+# P50-ARCH-2: 卡组建设约束对ACC的修正
+# ====================================================================
+
+def apply_deckbuilding_constraint_to_ACC(card: Card, deck: list[Card], acc_base: float) -> float:
+    """
+    将卡组建设约束修正应用于ACC。
+
+    spec:
+    - ISD_slot_penalty = constraint_cost × 0.3（最高扣2.4分）
+    - 若deckbuilding_feasibility == IMPOSSIBLE → ACC = 0（完全不可用）
+    - 在EFF分母中：raw_cost += constraint_cost × 0.5（在EFF模块中处理）
+    """
+    constraint_cost, feasibility = evaluate_deckbuilding_constraint(card, deck)
+
+    if feasibility == DeckbuildingFeasibility.IMPOSSIBLE:
+        return 0.0
+
+    isd_penalty = min(constraint_cost * 0.3, 2.4)
+    return max(acc_base - isd_penalty, 0.0)

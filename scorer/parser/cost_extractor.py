@@ -268,8 +268,10 @@ def extract_costs(text: str) -> list[CostAtom]:
 
     # P53-ARCH-6: COUNT_MULTIPLY——数量×系数阈值检测
     # 模式: "墓地的爬虫类族怪兽数量×500" → 数量×系数≥X
+    # ⚠️ 仅在cost语境中匹配（有解放/才能发动/支付等关键词），避免误匹配ATK增益描述如
+    # "怪兽数量×200"（攻击力上升量）被当作cost。
     count_multiply_match = re.search(r'(\S+?)数量×?(\d+)', text)
-    if count_multiply_match:
+    if count_multiply_match and ('解放' in text or '才能发动' in text or '支付' in text):
         count_desc = count_multiply_match.group(1)
         coefficient = int(count_multiply_match.group(2))
         # 期望 N_expected = ceil(阈值总量 / coefficient)

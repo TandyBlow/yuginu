@@ -263,6 +263,14 @@ class SummonOriginScope(Enum):
     RITUAL_SUMMONED = auto()
 
 
+class DeckbuildingFeasibility(Enum):
+    """P50-ARCH-2: 卡组建设可行性评级"""
+    IMPOSSIBLE = auto()              # D中缺关键卡→不可用
+    HEAVILY_CONSTRAINED = auto()     # 需大量卡位投入
+    MODERATELY_CONSTRAINED = auto()  # 需要适度投入
+    UNCONSTRAINED = auto()           # 无额外约束
+
+
 class RelationalConstraintType(Enum):
     """P56-FIX-6: 素材间关系性约束类型"""
     RELATION_SAME_RACE = auto()           # 种族相同
@@ -500,7 +508,10 @@ class AtomType(Enum):
     TRIBUTE_IMMUNE = auto()
     CANNOT_BE_ATTACK_TARGET = auto()
     DESTROY_SUBSTITUTE = auto()
+    DESTROY_SUBSTITUTE_SEND_SELF = auto()
+    DESTROY_SUBSTITUTE_TRIBUTE_SELF = auto()
     DESTROY_SUBSTITUTE_BANISH_SELF = auto()
+    DESTROY_SUBSTITUTE_DETACH = auto()       # 代破：超量素材取除代替
     TRIBUTE_SUBSTITUTE_DOUBLE = auto()
     BATTLE_DESTROY_IMMUNE_AURA = auto()
     EFFECT_DESTROY_IMMUNE_AURA = auto()
@@ -520,8 +531,13 @@ class AtomType(Enum):
     LEVEL_CHANGE = auto()
     LEVEL_CHANGE_SELF = auto()
     LEVEL_CHANGE_OTHER = auto()
+    LEVEL_MODULATION = auto()       # 等级变为任意值（1~N任意等级）
     ATTRIBUTE_GRANT = auto()
+    ATTRIBUTE_GRANT_ALL = auto()    # 属性赋予全场
+    ATTRIBUTE_CHANGE = auto()       # 补充24: 变更怪兽属性（"变成光属性"）
     RACE_GRANT = auto()
+    RACE_GRANT_ALL = auto()    # 种族赋予全场
+    RACE_CHANGE = auto()            # 补充24: 变更怪兽种族（"变成战士族"）
     COUNTER_PLACE = auto()
     COUNTER_REMOVE = auto()
     # ── 战斗 ──
@@ -911,6 +927,7 @@ class CostAtom:
     threshold_converge: Optional[ThresholdConvergeInfo] = None
     # P52-二维修正后的有效成本值（缓存，由scoring/efficiency层计算后回写）
     cost_effective: Optional[float] = None
+    counter_name: str = ""  # 指示物名称（COST_REMOVE_COUNTERS专用）
 
     @property
     def exact_name_targets(self) -> list[str]:
@@ -950,7 +967,7 @@ class Lock:
     lock_value: str = ""      # P54-FIX-1: 自肃的取值（如暗属性自肃→"暗"，自奏字段自肃→"自奏圣乐"）
     duration: str = "THIS_TURN"  # TURN_END, THIS_TURN, WHILE_ON_FIELD, DUEL, PERMANENT, WHILE_ON_FIELD_THIS_TURN
     timing: str = "IMMEDIATE"    # POST_ACTIVATION, TURN_LOCK, IMMEDIATE — 自肃何时开始生效
-    scope: str = "SELF"  # SELF（自肃）, OPPONENT_ONLY（正面LOCK原子）, DECK_WIDE（全局封锁）
+    scope: str = "SELF"  # SELF（自肃）, OPPONENT_ONLY（正面LOCK原子）, BOTH_PLAYERS（双方封锁）, DECK_WIDE（全局封锁）
     activation_window: str = ""  # 条件性LOCK窗口
 
 
@@ -1234,6 +1251,11 @@ class MaterialRequirement:
 
         return base
 
+    @property
+    def specificity(self) -> float:
+        """spec §7 P22 alias: material_specificity的简写别名"""
+        return self.material_specificity
+
 
 @dataclass
 class ConditionalSelfDestruct:
@@ -1312,6 +1334,8 @@ class Effect:
     triggered_passive: bool = False
     self_lock: list[Lock] = field(default_factory=list)
     summon_origin_requirement: SummonOrigin = SummonOrigin.ANY
+    # §4.1.2/P53: 召唤素材条件（SummonMaterialCondition），如"只使用仪式怪兽作仪式召唤的这张卡"
+    summon_material_condition: Optional['SummonMaterialCondition'] = None
     atoms: list[AtomEffect] = field(default_factory=list)
     costs: list[CostAtom] = field(default_factory=list)
     # P56-ARCH-2/FIX-7: 触发效果主语类型
@@ -1508,3 +1532,34 @@ class ClosedLoop:
     resource_conservation: float
     loop_stability: float
     is_closed: bool
+
+
+@dataclass
+class LockOpportunityConstraint:
+    """P54-FIX-1: 自肃导致的构筑机会成本约束"""
+    constraint_type: str = 'LOCK_OPPORTUNITY_COST'
+    lock_type: str = ''               # LOCK_SS_ONLY_ATTRIBUTE / LOCK_SS_ONLY_ARCHETYPE / ...
+    lock_attribute: str = ''          # 被锁定的属性/字段等（如"暗"）
+    excluded_staple_count: int = 0    # 被排斥的泛用卡数量
+    opportunity_cost: float = 0.0     # 机会成本值（ICP单位）
+    archetype_purity_discount: float = 1.0  # 纯字段折扣
+
+    def get_constraint_cost(self) -> float:
+        """
+        自肃机会成本在deckbuilding_constraints中的代价。
+        此代价参与EFF分母计算（§7），反映"带这张卡→限制卡组构筑→性价比降低"
+        """
+        return self.opportunity_cost * 2.0
+
+    def get_feasibility_penalty(self) -> float:
+        """
+        若机会成本极高（排斥了大量泛用卡）→deckbuilding_feasibility降低
+        """
+        if self.opportunity_cost > 2.5:
+            return 0.3
+        elif self.opportunity_cost > 1.5:
+            return 0.5
+        elif self.opportunity_cost > 0.5:
+            return 0.7
+        else:
+            return 0.9
