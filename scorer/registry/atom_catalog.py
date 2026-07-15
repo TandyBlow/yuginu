@@ -215,6 +215,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
 
     # ── 杂项 ──
     "NAME_CHANGE":              AtomSpec("NAME_CHANGE", 1.0, "misc", []),
+    "EFFECT_COPY":              AtomSpec("EFFECT_COPY", 2.5, "misc", []),
     "MATERIAL_ROLE_FLEX":       AtomSpec("MATERIAL_ROLE_FLEX", 1.3, "misc", []),
     "MATERIAL_ARCHETYPE_GRANT": AtomSpec("MATERIAL_ARCHETYPE_GRANT", 1.0, "misc", []),
     "DICE_ROLL":                AtomSpec("DICE_ROLL", 0.4, "misc", []),

@@ -562,6 +562,7 @@ class AtomType(Enum):
     SET_IN_SLOT = auto()
     # ── 杂项 ──
     NAME_CHANGE = auto()
+    EFFECT_COPY = auto()
     MATERIAL_ROLE_FLEX = auto()
     MATERIAL_ARCHETYPE_GRANT = auto()
     MATERIAL_FROM_HAND = auto()  # P??-FIX: 手卡的这张卡也能作为连接素材等——素材位置灵活化

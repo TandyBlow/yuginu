@@ -685,6 +685,20 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
     if re.search(r'(?:向|对).{0,5}(?:怪兽|对方).{0,5}(?:攻击|次).{0,5}(?:2|两|3|三|多)', text) and \
        not any(a.type == 'MULTI_ATTACK' for a in atoms):
         atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=0.5))
+    # EFFECT_COPY: 效果复制——得到和对象怪兽的原本的卡名·效果相同的卡名·效果
+    # 常见句式："得到和那只怪兽的原本的卡名·效果相同的卡名·效果"
+    # 或 "这张卡的效果变成和那只怪兽的原本效果相同"
+    if not any(a.type == 'EFFECT_COPY' for a in atoms):
+        _copy_pat = re.search(
+            r'(?:得到[^。]*?相同的卡名[·・]效果|'
+            r'效果[^。]*?变成[^。]*?相同的[^。]*?效果|'
+            r'卡名[^。]*?效果[^。]*?变成[^。]*?相同)',
+            text
+        )
+        if _copy_pat:
+            atoms.append(AtomEffect(type='EFFECT_COPY', base_value=2.5,
+                                    data_source_layer='L0_TEXT_EXTRACTABLE'))
+
     # TURN_COUNT_ADVANCE: 回合计算前进（如「1张卡的回合计算前进1回合」）
     _turn_m = re.search(r'(\d+)张卡的回合计算前进(\d+)回合', text)
     if _turn_m:
