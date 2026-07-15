@@ -693,7 +693,7 @@ def _strip_preamble(text: str, card: Card) -> str:
 
         # P28: 同调素材行——跳过可选前缀定位「调整」
 
-        r'^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:[\u4e00-\u9fff]+怪兽)?调整[＋+].+',
+        r'^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:[\u4e00-\u9fff]+怪兽)?调整[^＋+]*[＋+].+',
 
     ]
 
@@ -1050,7 +1050,7 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
         r'(?:([\u4e00-\u9fff]+)怪兽)?'         # 捕获组4: 怪兽类型前缀
 
-        r'调整[＋+](.+)',                        # 捕获组5: 调整以外的部分
+        r'调整[^＋+]*[＋+](.+)',                        # 捕获组5: 调整以外的部分
 
         text, re.MULTILINE
 
