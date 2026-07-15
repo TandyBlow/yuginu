@@ -89,8 +89,16 @@ def _rule_passive_piercing(rule, text, card):
 
 @register_rule("PASSIVE素材赋予效果", 2)  # 电阻水黾等
 def _rule_passive_material_grant(rule, text, card):
-    """「这张卡的攻击力·守备力上升1000」（素材赋予效果的●子项）→PASSIVE"""
-    if re.search(r'^这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成)\d+', text):
+    """「这张卡的攻击力·守备力上升1000」（素材赋予效果的●子项）→PASSIVE
+    P61-FIX-1: 扩展支持带编号前缀（如"②：这张卡的攻击力上升..."）和
+    动态计算值（如"这张卡的攻击力上升...数量×1000"）。
+    """
+    # Fixed number: 这张卡的攻击力上升1000
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成)\d+', text):
+        if not re.search(r'(?:发动|才能|回合)', text):
+            return TC.PASSIVE
+    # Computed value: 这张卡的攻击力上升...数量×1000
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成).+[×x]\d+', text):
         if not re.search(r'(?:发动|才能|回合)', text):
             return TC.PASSIVE
     return None
