@@ -134,9 +134,13 @@ def extract_costs(text: str) -> list[CostAtom]:
                             availability_factor=1.0, condition_rarity_penalty=0.0))
 
     # COST_SELF_LP_HALF: "基本分变成一半"（须在泛用LP支付之前）
-    if re.search(r'基本分变成一半', text):
-        costs.append(CostAtom(type="COST_SELF_LP_HALF", quantity=1,
-                            availability_factor=1.0, condition_rarity_penalty=0.0))
+    # P??-FIX: 排除"对方基本分变成一半"（对方LP减半是收益，不是己方cost）
+    m_lp_half = re.search(r'基本分变成一半', text)
+    if m_lp_half:
+        pre_text = text[:m_lp_half.start()]
+        if '对方' not in pre_text and '对手' not in pre_text:
+            costs.append(CostAtom(type="COST_SELF_LP_HALF", quantity=1,
+                                availability_factor=1.0, condition_rarity_penalty=0.0))
 
     # ===== 高优先级：指定卡名cost（须在泛用cost之前检测） =====
 

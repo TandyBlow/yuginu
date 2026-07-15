@@ -2454,6 +2454,14 @@ def _extract_cardname_frequency(text: str, card: Card) -> str:
         text = text.replace(m.group(0), '').strip()
         return text
 
+    # 格式E：卡名级效果DUEL OPT·「卡名」的①②...的效果在决斗中只能使用1次
+    # 例：「星圣暴风」的①的效果在决斗中只能使用1次。
+    m = re.search(r'「([^」]+)」的[\u2460-\u2473]+的?效果在决斗中只能使用1次[。]?', text)
+    if m:
+        card.frequency_restriction_source = m.group(1)
+        text = text.replace(m.group(0), '').strip()
+        return text
+
     return text
 
 
