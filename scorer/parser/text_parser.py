@@ -2438,11 +2438,11 @@ def _extract_cardname_frequency(text: str, card: Card) -> str:
 
     # 注意：「在」位置差异：这个卡名的卡在1回合 vs 这张卡名的卡1回合
 
-    if re.search(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张[。．.]?', text):
+    if re.search(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张[。．.，]?', text):
 
         card.frequency_restriction_source = card.name
 
-        text = re.sub(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张[。．.]?', '', text).strip()
+        text = re.sub(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张[。．.，]?', '', text).strip()
 
         return text
 

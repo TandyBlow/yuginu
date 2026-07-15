@@ -321,6 +321,9 @@ def extract_costs(text: str) -> list[CostAtom]:
             _summon_in_cost = any(kw in _cost_before for kw in ['融合召唤', '同调召唤', '超量召唤', '链接召唤', '连接召唤'])
             if not _summon_in_cost:
                 _skip_material_cost = True
+        else:
+            # 无"才能发动"时，整个文本是效果描述，素材消耗是效果输出的一部分而非cost
+            _skip_material_cost = True
 
         if not _skip_material_cost:
             # 判断素材来源和数量

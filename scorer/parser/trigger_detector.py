@@ -494,6 +494,11 @@ def _rule_leave_field_events(rule, text, card):
     if '才能发动' in text:
         return None
     
+    # Spell/Trap卡不能作为融合/同调/超量/链接素材——跳过ON_USED_AS_MATERIAL模式
+    # 由CONDITIONAL_IGNITION（优先级12）或魔法·陷阱卡默认触发（优先级14）处理
+    if card.card_type in (CardType.SPELL, CardType.TRAP) and re.search(r'作为(?:同调|融合|链接|连接|超量)素材', text):
+        return None
+    
     events = [
         # Owner细分
         (r'被对方的效果破坏', TC.ON_DESTROYED_BY_OPPONENT_EFFECT),
