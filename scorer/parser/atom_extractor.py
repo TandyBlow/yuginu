@@ -619,6 +619,7 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
     level_change_self = re.search(
         r'(?:这张卡的)?(?:等级|星级)[^。\n]{0,20}(?:变成|变为)(\d+)星|'
         r'(?:这张卡的)?(?:等级|星级)[^。\n]{0,20}(?:上升|下降)(\d+)|'
+        r'(?:把)?(?:这张卡的)?(?:等级|星级).{0,15}当作(\d+)星|'
         r"(?:this card's )?[Ll]evel becomes (\d+)|"
         r'(?:このカードの)?レベルは(\d+)になる',
         text
