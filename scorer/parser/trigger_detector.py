@@ -448,6 +448,8 @@ def _rule_leave_field_events(rule, text, card):
         (r'伤害步骤结束时', TC.ON_DAMAGE_STEP_END),
         (r'伤害计算后', TC.ON_DAMAGE_STEP_AFTER),
         (r'攻击宣言', TC.ON_ATTACK_DECLARED),
+        # 送墓触发——从手卡以外/场上/卡组送去墓地的场合
+        (r'送去墓地的场合', TC.ON_SENT_TO_GY),
     ]
     for pat, tc in event_trigger_events:
         if re.search(pat, text):
