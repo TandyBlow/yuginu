@@ -261,12 +261,24 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if atk_become:
         target_val = int(atk_become.group(1))
         if card.atk is None:
-            base = target_val / 500 * 0.4
+            if target_val == 0:
+                base = 2500 / 500 * 0.4  # 使用2500（期望怪兽ATK）为基准
+            else:
+                base = target_val / 500 * 0.4
         else:
             base = abs(target_val - card.atk) / 500 * 0.4
         # quantity应表示受影响怪兽数，非ATK数值；默认1（base_value已编码变化幅度）
         qty = 3 if '全部' in text else 1
-        atoms.append(AtomEffect(type="ATK_BECOME", base_value=base, quantity=qty))
+        # P55-FIX-3: 区分ATK变化目标归属（对方=OPPONENT, 自己=OWN），避免icp中错误覆盖
+        from model.card import TargetOwner as _TgtOwner
+        _atk_to = _TgtOwner.OPPONENT
+        if re.search(r'自己场上|自己的|自己怪兽', text):
+            _atk_to = _TgtOwner.OWN
+        elif re.search(r'对方场上|对手场上|对手怪兽', text):
+            _atk_to = _TgtOwner.OPPONENT
+        if '双方' in text or '各自' in text:
+            _atk_to = _TgtOwner.BOTH
+        atoms.append(AtomEffect(type="ATK_BECOME", base_value=base, quantity=qty, target_owner=_atk_to))
     elif atk_gain_match:
         # 攻击力变化时间性区分（spec: ATK_GAIN 永久/临时/在场持续）
         # 临时性关键词
@@ -309,12 +321,24 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if def_become:
         target_val = int(def_become.group(1))
         if card.def_value is None:
-            base = target_val / 500 * 0.4
+            if target_val == 0:
+                base = 2500 / 500 * 0.4  # 使用2500（期望怪兽DEF）为基准
+            else:
+                base = target_val / 500 * 0.4
         else:
             base = abs(target_val - card.def_value) / 500 * 0.4
         # quantity应表示受影响怪兽数，非DEF数值
         qty = 3 if '全部' in text else 1
-        atoms.append(AtomEffect(type="DEF_BECOME", base_value=base, quantity=qty))
+        # P55-FIX-3: 区分DEF变化目标归属
+        from model.card import TargetOwner as _TgtOwner
+        _def_to = _TgtOwner.OPPONENT
+        if re.search(r'自己场上|自己的|自己怪兽', text):
+            _def_to = _TgtOwner.OWN
+        elif re.search(r'对方场上|对手场上|对手怪兽', text):
+            _def_to = _TgtOwner.OPPONENT
+        if '双方' in text or '各自' in text:
+            _def_to = _TgtOwner.BOTH
+        atoms.append(AtomEffect(type="DEF_BECOME", base_value=base, quantity=qty, target_owner=_def_to))
     elif def_gain_match:
         is_decrease = bool(re.search(r'(?:下降|降低)', text))
         base = 0.20 if re.search(r'直到(?:回合|结束阶段)', text) else 0.30

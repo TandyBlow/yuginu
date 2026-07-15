@@ -803,12 +803,19 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
                     base = ATOM_BASE_VALUES[atom.type]
 
             # P55-FIX-3: 对方怪兽ATK_BECOME/DEF_BECOME未知变量估算
+            # 仅当目标确认为对方怪兽（而非己方怪兽）时才应用负向估值
+            # 二次验证：检查scopes中是否包含CONTROL=OWN（己方所属），若有则跳过
             if atom.type in ("ATK_BECOME", "DEF_BECOME") and atom.target_owner == TargetOwner.OPPONENT:
-                from probability_tables import OPPONENT_ATK_ESTIMATES, OPPONENT_DEF_ESTIMATE
-                estimated_stat = OPPONENT_ATK_ESTIMATES.get("LINK_MONSTER", 2200)
-                if atom.type == "DEF_BECOME":
-                    estimated_stat = OPPONENT_DEF_ESTIMATE
-                base = -(estimated_stat / 500 * 0.4) * 0.6
+                _has_own_control = any(
+                    s.scope_type == 'CONTROL' and s.value == 'OWN'
+                    for group in atom.scopes_groups for s in group
+                )
+                if not _has_own_control:
+                    from probability_tables import OPPONENT_ATK_ESTIMATES, OPPONENT_DEF_ESTIMATE
+                    estimated_stat = OPPONENT_ATK_ESTIMATES.get("LINK_MONSTER", 2200)
+                    if atom.type == "DEF_BECOME":
+                        estimated_stat = OPPONENT_DEF_ESTIMATE
+                    base = -(estimated_stat / 500 * 0.4) * 0.6
 
             # P52-FIX-2: LP_DAMAGE按damage_amount分段缩放
             if atom.type == "LP_DAMAGE" and atom.quantity > 1:
