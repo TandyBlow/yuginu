@@ -321,6 +321,12 @@ def _rule_passive(rule, text, card):
         and '才能发动' not in text
         and '可以发动' not in text):
         return TC.PASSIVE
+    # PASSIVE attack restriction: "对方不能选择...作为攻击对象"（被动攻击限制）
+    # 卡例：协议守卫者 5329790 ①“对方不能选择这张卡所连接区的怪兽作为攻击对象”
+    if (re.search(r'不能选择.{0,80}作为攻击对象', text)
+        and '才能发动' not in text
+        and '可以发动' not in text):
+        return TC.PASSIVE
     # PENDULUM_SCALE_PASSIVE: 灵摆区持续自肃效果（无"发动"关键词、无触发条件）
     # 如"自己不是X属性怪兽不能灵摆召唤"、"自己不是X属性不能灵摆召唤"
     if (card.pendulum_scale is not None
