@@ -386,13 +386,17 @@ def _segment_text(card: Card, text: str) -> list[Effect]:
 
 
 
-    if not segments:
+    # 无编号时尝试"此外"分段
 
-        # 2) 无编号时尝试"此外"分段
+    # re.split 在无匹配时返回 [text]（非空列表），故不依赖 not segments
+
+    if not any(re.match(r'[\u2460-\u2473][：:]', s) for s in segments):
 
         parts = re.split(r'此外[，。]', text)
 
-        segments = [p.strip() for p in parts if p.strip()]
+        if len(parts) > 1:
+
+            segments = [p.strip() for p in parts if p.strip()]
 
 
 

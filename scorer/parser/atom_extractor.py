@@ -246,7 +246,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     _extract_lock(atoms, text, card)
 
     # I. LP
-    m = re.search(r'给予(?:\D*?)(\d+)伤害', text)
+    m = re.search(r'(?:给予|给与|受到)(?:\D*?)(\d+)(?:分)?伤害', text)
     if m:
         damage = int(m.group(1))
         atoms.append(AtomEffect(type="LP_DAMAGE", base_value=0.5, quantity=damage))
@@ -593,7 +593,7 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
         if re.search(r'(?:那只|那些|这些|对方场上).{0,10}(?:回到|返回).{0,5}手卡', text):
             atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner=TargetOwner.OPPONENT))
     # LP_DAMAGE无具体数值
-    if re.search(r'给与.*?(?:伤害|效果伤害)', text) and not any(
+    if re.search(r'(?:给与|受到).*?(?:伤害|效果伤害)', text) and not any(
         a.type in ('LP_DAMAGE', 'LP_DAMAGE_EQUAL_TO_ATK') for a in atoms):
         m = re.search(r'(\d+)', text)
         if m:
