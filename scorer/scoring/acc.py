@@ -1127,7 +1127,6 @@ def check_search_chain_feasibility(C: Card, D: list[Card]) -> tuple[bool, list[s
         searcher_needs_synchro = any(
             eff.trigger_condition in (
                 TriggerCondition.ON_SYNCHRO_SUMMON,
-                TriggerCondition.CONDITIONAL_IGNITION,
             )
             and any(getattr(a, 'type', '') in ('SS_FROM_DECK', 'SS_SELF_FROM_DECK', 'SEARCH') for a in eff.atoms)
             for eff in searcher.effects
@@ -1290,9 +1289,9 @@ def detect_cross_card_prerequisites(C: Card, D: list[Card]) -> tuple[float, list
         if effect.trigger_constraint:
             tc = effect.trigger_constraint
             if tc.constraint_type == 'GY_HAS_ARCHETYPE_CARDTYPE':
-                if tc.scope and len(tc.scope) >= 2:
-                    archetype = tc.scope[0].value
-                    card_type = tc.scope[1].value
+                if tc.scope:
+                    archetype = getattr(tc.scope, 'value', '')
+                    card_type = getattr(tc.scope, 'scope_type', '')
                     matching_cards = [
                         c for c in D
                         if archetype in c.archetypes

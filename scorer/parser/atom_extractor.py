@@ -86,6 +86,15 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             scopes = extract_scope(text, card)
             atoms.append(AtomEffect(type='DRAW_PURE', base_value=2.0, quantity=3, scopes_groups=scopes))
 
+    # A3. 抽卡阶段通常抽卡修改（如「通常抽卡变成2张」——每回合持续抽卡）
+    if not m and not is_negate:
+        m2 = re.search(r'抽卡阶段的?通常抽卡变[成]?(\d+)张', text)
+        if m2 and not is_negate:
+            extra_qty = int(m2.group(1)) - 1  # 额外卡数(超出通常1张的部分)
+            if extra_qty > 0:
+                scopes = extract_scope(text, card)
+                atoms.append(AtomEffect(type='DRAW_PER_TURN', base_value=1.8, quantity=extra_qty, scopes_groups=scopes))
+
     # B. 检索（§3.2.1 B SEARCH 判定边界）
     # 提取模式：(从卡组|从自己卡组).{0,40}(加入手卡|加手|加入手牌|加入手中)
     # 若无 "抽" 字出现，或出现 "把.*加入"（非"抽"动作）→ SEARCH
@@ -313,7 +322,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     # 在通常召唤外增加通召权：如"自己在通常召唤外加上只有1次"
     # "在通常召唤之外，可以再进行1次通常召唤"
     # P??-FIX: 匹配"通常召唤外加上"等句式（石蕊的剑士/宝石骑士·斜绿等）
-    if not is_negate and re.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤)', text):
+    if not is_negate and re.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤|可以进行通常召唤(?:最多)?\d+次)', text):
         _extra_ns_scopes = extract_scope(text, card)
         atoms.append(AtomEffect(type='EXTRA_NORMAL_SUMMON', base_value=2.5, quantity=1,
                                 scopes_groups=_extra_ns_scopes))
