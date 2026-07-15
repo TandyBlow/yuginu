@@ -781,7 +781,8 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
         _copy_pat = re.search(
             r'(?:得到[^。]*?相同的卡名[·・]效果|'
             r'效果[^。]*?变成[^。]*?相同的[^。]*?效果|'
-            r'卡名[^。]*?效果[^。]*?变成[^。]*?相同)',
+            r'卡名[^。]*?效果[^。]*?变成[^。]*?相同|'
+            r'效果[^。]*?变成[^。]*?效果相同)',
             text
         )
         if _copy_pat:
