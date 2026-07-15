@@ -401,6 +401,11 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     # L. 保护
     _extract_protection(atoms, text, card)
 
+    # L2. 效果对象转移 (TARGET_REDIRECT)
+    if re.search(r'把那个效果的对象[转换变为]', text):
+        atoms.append(AtomEffect(type="TARGET_REDIRECT", base_value=1.5,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+
     # M. 控制权
     if re.search(r'(?:得到|获得).{0,10}控制权|控制权.{0,10}(?:得到|获得)', text) and '对方' in text:
         atoms.append(AtomEffect(type="TAKE_CONTROL_FROM_OPPONENT", base_value=2.5))
