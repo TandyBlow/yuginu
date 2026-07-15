@@ -639,6 +639,33 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
 
         return _parse_numbered(card, text)
 
+    # P??-FIX: 描述性子弹检测——当子弹仅为条件/类型说明（非独立效果）时，
+    # 合并整个文本为一个效果，避免因子弹被拆分为独立效果而丢失前文效果原子。
+    # 如「星宵龙转（6278008）」的子弹只是对特殊召唤条件的类型说明，
+    # 而实际效果动作（特殊召唤、回额外卡组）均在前文中。
+    _preamble_text2 = re.split(r'[●\*]', text)[0].strip()
+    _has_activation = bool(re.search(r'才能发动|可以发动', _preamble_text2))
+    if _has_activation:
+        _any_independent = False
+        for _bt in bullets:
+            _bt_s = _bt.strip()
+            # 独立效果子弹包含动作动词或来源标记
+            if (re.search(r'(?:从卡组|从手卡|从墓地|从除外|从场上|从额外)', _bt_s)
+                or re.search(r'(?:特殊召唤|加入手卡|抽卡|破坏|除外|无效化?|给与|回复|放置|盖放|通常召唤)', _bt_s)
+                or re.search(r'把[^。，]*?(?:破坏|除外|无效|特殊召唤|加入|送去|回到|返回|放置|盖放)', _bt_s)
+                or re.search(r'(?:作为代替|替代|当作|视为|上升|下降)', _bt_s)
+                or re.search(r'可以将?[^。，]*?(?:特殊召唤|加入|破坏|除外)', _bt_s)
+                or re.search(r'才能发动|可以发动|可以选择|可以适用', _bt_s)):
+                _any_independent = True
+                break
+        if not _any_independent:
+            # 所有子弹均为描述性——将整体文本作为一个效果处理
+            _e = _parse_single_effect(card, text, 1)
+            if _e:
+                if _e.trigger_condition == T.UNKNOWN:
+                    _e.trigger_condition = T.IGNITION
+                return [_e]
+
     preamble_ignition = bool(re.search(r'(?:才能|可以).{0,40}(?:发动|适用|使用)', text))
     # P62-FIX: Coin-toss/dice-roll outcome bullets — bullets like "\d+次(?:都是)?[表里]的场合"
     # are conditional outcomes of a single IGNITION activation, not independent trigger conditions.
