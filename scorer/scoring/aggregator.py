@@ -248,8 +248,8 @@ def score_all_cards_iteratively(
         icp_scores[C.name] = calculate_icp(C, deck_D)
         acc_scores[C.name] = calculate_acc(C, deck_D)
 
-    # 初始化syn为中性值
-    syn_scores: dict[str, float] = {C.name: 5.0 for C in deck_D}
+    # 初始化syn为0，由迭代计算实际值
+    syn_scores: dict[str, float] = {C.name: 0.0 for C in deck_D}
 
     all_iterations = []
     for iteration in range(max_iterations):

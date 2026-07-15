@@ -782,13 +782,16 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
        not any(a.type == 'PIERCING_DAMAGE' for a in atoms):
         atoms.append(AtomEffect(type='PIERCING_DAMAGE', base_value=0.5))
     # DIRECT_ATTACK
-    if (re.search(r'可以直接攻击', text) or re.search(r'直接攻击(?:对方)?(?:玩家)?', text)) and \
+    # P??-FIX: 否定词前置检测——「不能直接攻击」语境不匹配为正面效果
+    if (re.search(r'可以直接攻击', text) or 
+        (not re.search(r'不能.{0,20}直接攻击', text) and re.search(r'直接攻击(?:对方)?(?:玩家)?', text))) and \
        not any(a.type == 'DIRECT_ATTACK' for a in atoms):
         atoms.append(AtomEffect(type='DIRECT_ATTACK', base_value=0.3))
     # MULTI_ATTACK
     if (re.search(r'(?:向|对).{0,5}(?:怪兽|对方).{0,5}(?:攻击|次).{0,5}(?:2|两|3|三|多)', text) or
         re.search(r'(?:可以|进行|能|作).{0,10}(?:[2-9]|两|多)\d?(?:次|回).{0,5}攻击', text) or
-        re.search(r'(?:最多|可以|进行|能).{0,10}(?:[2-9]|两|多)\d?(?:次|回).{0,20}(?:攻击|战斗阶段)', text)) and \
+        re.search(r'(?:最多|可以|进行|能).{0,10}(?:[2-9]|两|多)\d?(?:次|回).{0,20}(?:攻击|战斗阶段)', text) or
+        re.search(r'(?:可以|能|进行).{0,30}(?:同样|相同).{0,15}(?:数量|数目).{0,15}攻击', text)) and \
        not any(a.type == 'MULTI_ATTACK' for a in atoms):
         atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=0.5))
     # ATTACK_WHILE_DEFENSE: 可以用表侧守备表示的状态作出攻击

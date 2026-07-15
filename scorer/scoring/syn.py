@@ -375,8 +375,7 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     ns_norm = normalize_to_range(ns, all_ns_scores, 0, 3)
 
     syn = (
-        5.0
-        + ti_norm + to_norm - ns_norm
+        ti_norm + to_norm - ns_norm
         + role_score * 0.3
         + trait_synergy * 2.0
         + cost_bonus
@@ -2701,13 +2700,15 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
     "BOUNCE_MASS": ["ON_RETURNED_TO_HAND"],
     "SPIN_TO_BOTTOM": ["ON_RETURNED_TO_DECK"],
     "SELF_RETURN_TO_HAND": ["ON_RETURNED_TO_HAND"],
-    # 无效系列（产生'对方发动效果/卡'事件）
-    "NEGATE_EFFECT_AND_DESTROY": ["ON_OTHER_CARD_ACTIVATE", "ON_ACTIVATION"],
-    "NEGATE_ACTIVATION": ["ON_OTHER_CARD_ACTIVATE", "ON_ACTIVATION"],
-    "NEGATE_ACTIVATION_AND_DESTROY": ["ON_OTHER_CARD_ACTIVATE", "ON_ACTIVATION"],
-    "NEGATE_EFFECT_ONLY": ["ON_OTHER_CARD_ACTIVATE", "ON_ACTIVATION"],
-    "NEGATE_EFFECT_PERMANENTLY": ["ON_OTHER_CARD_ACTIVATE", "ON_ACTIVATION"],
-    "NEGATE_ALL_ON_FIELD": ["ON_OTHER_CARD_ACTIVATE", "ON_ACTIVATION"],
+    # 无效系列——无效是效果产出，不产生新的触发事件。
+    # ON_OTHER_CARD_ACTIVATE 是被无效卡自己的触发条件（如灰流丽自己触发于对方发动效果），
+    # 不是无效行为本身产生的事件。
+    "NEGATE_EFFECT_AND_DESTROY": [],
+    "NEGATE_ACTIVATION": [],
+    "NEGATE_ACTIVATION_AND_DESTROY": [],
+    "NEGATE_EFFECT_ONLY": [],
+    "NEGATE_EFFECT_PERMANENTLY": [],
+    "NEGATE_ALL_ON_FIELD": [],
     "NEGATE_SUMMON": ["ON_SPECIAL_SUMMON_ATTEMPT"],
     # 指示物/等级变更（ON_ANY由TI跳过列表处理）
     "COUNTER_PLACE": ["ON_ANY"],

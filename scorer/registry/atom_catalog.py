@@ -114,14 +114,15 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "SET_FACEDOWN":          AtomSpec("SET_FACEDOWN", 1.2, "removal", []),
 
     # ── 无效 / 阻抗 ──
-    "NEGATE_EFFECT_AND_DESTROY":    AtomSpec("NEGATE_EFFECT_AND_DESTROY", 3.5, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
-    "NEGATE_ACTIVATION":           AtomSpec("NEGATE_ACTIVATION", 3.0, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
-    "NEGATE_ACTIVATION_AND_DESTROY": AtomSpec("NEGATE_ACTIVATION_AND_DESTROY", 4.0, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
-    "NEGATE_EFFECT_ONLY":           AtomSpec("NEGATE_EFFECT_ONLY", 2.5, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
-    "NEGATE_EFFECT_PERMANENTLY":    AtomSpec("NEGATE_EFFECT_PERMANENTLY", 3.0, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
+    # 无效是效果的产出，不产生新的触发事件。ON_OTHER_CARD_ACTIVATE 是被无效卡自身的触发条件，不是无效行为产生的事件。
+    "NEGATE_EFFECT_AND_DESTROY":    AtomSpec("NEGATE_EFFECT_AND_DESTROY", 3.5, "negate", []),
+    "NEGATE_ACTIVATION":           AtomSpec("NEGATE_ACTIVATION", 3.0, "negate", []),
+    "NEGATE_ACTIVATION_AND_DESTROY": AtomSpec("NEGATE_ACTIVATION_AND_DESTROY", 4.0, "negate", []),
+    "NEGATE_EFFECT_ONLY":           AtomSpec("NEGATE_EFFECT_ONLY", 2.5, "negate", []),
+    "NEGATE_EFFECT_PERMANENTLY":    AtomSpec("NEGATE_EFFECT_PERMANENTLY", 3.0, "negate", []),
     "NEGATE_SUMMON":                AtomSpec("NEGATE_SUMMON", 3.5, "negate", ["ON_SPECIAL_SUMMON_ATTEMPT"]),
     "NEGATE_ATTACK":                AtomSpec("NEGATE_ATTACK", 1.5, "negate", []),
-    "NEGATE_ALL_ON_FIELD":          AtomSpec("NEGATE_ALL_ON_FIELD", 4.0, "negate", ["ON_OTHER_CARD_ACTIVATE"]),
+    "NEGATE_ALL_ON_FIELD":          AtomSpec("NEGATE_ALL_ON_FIELD", 4.0, "negate", []),
     "ANTI_CHAIN":                   AtomSpec("ANTI_CHAIN", 3.5, "negate", []),
 
     # ── 封锁 ──
