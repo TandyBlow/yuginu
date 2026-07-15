@@ -273,6 +273,10 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         # 如"以自己墓地的「怪兽」为对象才能发动。那只怪兽加入手卡"
         # 这种句式没有"从墓地"与"加入手卡"直接相邻，需要跨句推断来源为GY
         (r'以.{0,40}墓地.{0,50}为对象.{0,70}(?:加入手卡|回到手卡)', 'RECOVER_TO_HAND', 1.5, {'GY'}),
+        # P??-FIX: 隐式GY来源——"XX墓地存在的...特殊召唤"（无"从"字，位置作定语）
+        # 如"自己墓地存在的这张卡可以在自己场上特殊召唤"
+        # 常见于OCG效果文本，以存在位置修饰主语，而非"从墓地"作状语
+        (r'(?:自己)?墓地存在的[^。，\n]{0,30}(?:特殊召唤)', 'RECOVER_TO_FIELD', 2.0, {'GY'}),
     ]
     for pattern, rtype, rvalue, rsrc in _recover_matches:
         if re.search(pattern, text):
