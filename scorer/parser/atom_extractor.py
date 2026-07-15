@@ -892,6 +892,14 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
             if re.search(r'从手卡[·・]卡组', text):
                 source_locs.add("DECK")
             atoms.append(AtomEffect(type="SS_FROM_HAND", base_value=1.0, source_locations=source_locs, scopes_groups=scopes, rider=rider))
+    # 装备怪兽卡再特殊召唤（来源推断：场上装备区）
+    # 如「选给装备怪兽装备的「异热同心武器」怪兽卡任意数量特殊召唤」
+    # 此时卡已作为装备卡在场上，来源为FIELD
+    if not any(a.type.startswith('SS_') for a in atoms):
+        if re.search(r'装备的.{0,40}特殊召唤', text) and \
+           not re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组)', text):
+            rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+            atoms.append(AtomEffect(type="SS_FROM_GY", base_value=1.5, source_locations={"FIELD"}, scopes_groups=scopes, rider=rider))
     # 自身特召（从手卡/墓地/除外）
     if re.search(r'(?:这张卡|此卡).{0,15}(?:从手卡|可以).{0,10}特殊召唤', text):
         rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
