@@ -445,13 +445,13 @@ def _extract_protection(atoms: list[AtomEffect], text: str, card: Card):
     if _pbf_m:
         _per_ben_freq = int(_pbf_m.group(1))
 
-    if re.search(r'不会成为(?:效果)?的?对象', text):
+    if re.search(r'不会成为[^。，\n]{0,20}对象', text):
         atoms.append(AtomEffect(type="TARGET_IMMUNE", base_value=1.5,
                                 protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
     if re.search(r'不能(?:把|选择).{0,10}作为(?:效果)?的?对象', text):
         atoms.append(AtomEffect(type="TARGET_IMMUNE_CANNOT_BE_TARGETED", base_value=1.6,
                                 protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
-    if re.search(r'不会被效果破坏', text):
+    if re.search(r'不会被[^。，\n]{0,15}效果破坏', text):
         atoms.append(AtomEffect(type="EFFECT_DESTROY_IMMUNE", base_value=2.0,
                                 protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
     if re.search(r'不会被战斗破坏', text):

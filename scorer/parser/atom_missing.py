@@ -87,10 +87,10 @@ def _extract_missing_atoms(atoms: list, text: str, card):
         if re.search(r'不会被战斗破坏', text) and 'BATTLE_DESTROY_IMMUNE_AURA' not in existing:
             atoms.append(AtomEffect(type='BATTLE_DESTROY_IMMUNE_AURA', base_value=2.2,
                                     protection_target='SCOPE_OTHERS', data_source_layer='L0_TEXT_EXTRACTABLE'))
-        if re.search(r'不会被效果破坏', text) and 'EFFECT_DESTROY_IMMUNE_AURA' not in existing:
+        if re.search(r'不会被[^。，\n]{0,15}效果破坏', text) and 'EFFECT_DESTROY_IMMUNE_AURA' not in existing:
             atoms.append(AtomEffect(type='EFFECT_DESTROY_IMMUNE_AURA', base_value=3.0,
                                     protection_target='SCOPE_OTHERS', data_source_layer='L0_TEXT_EXTRACTABLE'))
-        if re.search(r'不会成为(?:效果)?的?对象', text) and 'TARGET_IMMUNE_AURA' not in existing:
+        if re.search(r'不会成为[^。，\n]{0,20}对象', text) and 'TARGET_IMMUNE_AURA' not in existing:
             atoms.append(AtomEffect(type='TARGET_IMMUNE_AURA', base_value=2.5,
                                     protection_target='SCOPE_OTHERS', data_source_layer='L0_TEXT_EXTRACTABLE'))
     
