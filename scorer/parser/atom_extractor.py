@@ -923,6 +923,12 @@ def _extract_negate(atoms: list[AtomEffect], text: str, card: Card):
             # 默认按效果无效处理
             atoms.append(AtomEffect(type="NEGATE_EFFECT_ONLY", base_value=2.5, scopes_groups=scopes))
     
+        # P??-FIX: Fallback for continuous negation without "发动" keyword
+    # e.g., "装备怪兽的效果无效化" (equipped monster's effects negated)
+    if not any(a.type and a.type.startswith("NEGATE") for a in atoms):
+        if re.search(r'无效化', text) and '发动' not in text and '不会被' not in text:
+            atoms.append(AtomEffect(type="NEGATE_EFFECT_PERMANENTLY", base_value=3.0, scopes_groups=scopes))
+
     # P33-G6: Duration auto-inference — 无持续时间关键词的NEGATE_EFFECT提升为PERMANENTLY
     _DURATION_KW = [
         r'直到回合结束时', r'这个回合中', r'直到结束阶段', r'直到回合结束',
