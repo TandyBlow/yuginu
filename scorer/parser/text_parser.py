@@ -1763,8 +1763,8 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     # === 召唤方式条件（summon_origin_requirement）===
     # 检查效果文本中的召唤方式条件，匹配时设置 summon_origin_requirement
     from model.card import SummonOrigin
+    from parser.regex_library import REGEX_ZH as _REGEX_ZH
     if eff.summon_origin_requirement == SummonOrigin.ANY:
-        from parser.regex_library import REGEX_ZH as _REGEX_ZH
         _summon_origin_patterns = [
             ('RITUAL_SUMMONED', SummonOrigin.RITUAL_SUMMONED),
             ('FUSION_SUMMONED', SummonOrigin.FUSION_SUMMONED),
