@@ -440,7 +440,7 @@ def _rule_leave_field_events(rule, text, card):
         (r'伤害计算后', TC.ON_DAMAGE_STEP_AFTER),
         (r'伤害步骤', TC.ON_DAMAGE_STEP),
         # 交互
-        (r'成为(?:攻击|效果)的?对象', TC.ON_TARGETED),
+        (r'成为.{1,60}对象', TC.ON_TARGETED),
         # P57-ARCH-2: 观察者型触发条件——以字段卡为对象的效果发动时
         (r'以这张卡以外的自己场上.{0,15}为对象.{0,15}发动', TC.ON_EFFECT_TARGETING_ARCHETYPE),
         (r'以.{0,20}为对象.{0,10}(?:发动的效果|魔法.{0,3}陷阱卡.{0,3}发动|怪兽效果)', TC.ON_ANY_EFFECT_TARGETING),
