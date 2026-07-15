@@ -328,7 +328,14 @@ def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[
     if re.search(r'不是.{0,20}(?:昆虫族|龙族|魔法师族|战士族|机械族|不死族|水族|炎族|岩石族|鸟兽族|植物族|雷族|兽族|兽战士族|恐龙族|鱼族|海龙族|爬虫类族|念动力族|幻神兽族|创造神族|幻龙族|电子界族|幻想魔族).{0,10}(?:超量|同调|融合|链接|连接|XYZ).{0,10}不能使用', text):
         return TC.USE_RESTRICTION
     if re.search(r'(?:可以作为|可以当作)\d+只(?:的)?(?:数量解放|解放|祭品)', text):
-        return TC.USE_FACILITATION
+        # 当文本含"才能发动"时，该模式若出现在"才能发动"之后则属于效果动作描述，
+        # 而非规则声明（如"始源的帝王"②效果）。仅当匹配在"才能发动"之前或文本无"才能发动"时
+        # 才视为USE_FACILITATION。
+        if '才能发动' not in text:
+            return TC.USE_FACILITATION
+        m = re.search(r'(?:可以作为|可以当作)\d+只(?:的)?(?:数量解放|解放|祭品)', text)
+        if m and m.end() <= text.find('才能发动'):
+            return TC.USE_FACILITATION
     # P27新增·GAP-2 MATERIAL_ROLE_FLEX: 素材角色翻转——当作调整以外的怪兽使用
     # §2.4.1.5b: 正则覆盖「把这张卡当作调整以外的怪兽使用」「可以当作调整怪兽使用/作为素材」
     m = re.search(r'(?:可以)?(?:把这张卡)?当作调整(?:以外)?的怪兽使用', text)
