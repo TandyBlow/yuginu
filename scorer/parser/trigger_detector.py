@@ -95,17 +95,19 @@ def _rule_passive_material_grant(rule, text, card):
     """
     # Fixed number: 这张卡的攻击力上升1000 (may have optional condition clause between prefix and "这张卡的")
     # e.g., "②：自己场上有「真六武众-阴鬼」以外的「六武众」怪兽存在的场合，这张卡的攻击力上升1500。"
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为)\d+', text):
+    # P??-FIX: 允许「原本的」等修饰词介于「这张卡的」和「攻击力/守备力」之间
+    # e.g., "②：这张卡的原本的攻击力·守备力变成这张卡的超量素材数量×1000。"
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?这张卡的[^，。\n]{0,10}?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为)\d+', text):
         if not re.search(r'(?:发动|才能|回合)', text):
             return TC.PASSIVE
     # Computed value: 这张卡的攻击力上升...数量×1000 (may have intervening condition)
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?这张卡的[^，。\n]{0,10}?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
         if not re.search(r'(?:发动|才能|回合)', text):
             return TC.PASSIVE
     # Reference value: based on original ATK/DEF of linked/referenced monster
     # e.g., "①：这张卡的攻击力上升这张卡所连接区的「幻变骚灵」怪兽的原本攻击力数值。"
     # (may have intervening condition)
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).*(?:原本(?:攻击力|守备力)(?:数值)?)', text):
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?这张卡的[^，。\n]{0,10}?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).*(?:原本(?:攻击力|守备力)(?:数值)?)', text):
         if not re.search(r'(?:发动|才能|回合)', text):
             return TC.PASSIVE
     # 对方场上怪兽的ATK/DEF永续数值变化（如"①：对方场上的怪兽的攻击力下降500"）
@@ -333,6 +335,14 @@ def _rule_field_archetype_limit(rule, text, card):
     """「XX」怪兽在场上只能有N只表侧表示存在"""
     if re.search(r'「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在', text):
         return TC.FIELD_ARCHETYPE_LIMIT  # P50新增·字段级场上数量锁
+    return None
+
+
+@register_rule("NAME_ON_FIELD_LIMIT", 2)  # P50-ARCH-1
+def _rule_name_on_field_limit(rule, text, card):
+    """「XX」在自己场上只能有N只表侧表示存在（自名在场限制）"""
+    if re.search(r'「([^」]+)」在(?:自己)?场上只能有(\d+)只表侧表示存在', text):
+        return TC.NAME_ON_FIELD_LIMIT  # P50新增·同名在场限制
     return None
 
 
