@@ -659,6 +659,8 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type='RACE_GRANT', base_value=0.4))
         elif re.search(r'(?:自己场上|场上)的怪兽(?:也?)当作([\u4e00-\u9fff]+)族', text):
             atoms.append(AtomEffect(type='RACE_GRANT_ALL', base_value=1.2))
+        elif re.search(r'(?:场上|自己场上)[^，。\n]{0,30}(?:变成|变为)([\u4e00-\u9fff]+)族', text):
+            atoms.append(AtomEffect(type='RACE_GRANT_ALL', base_value=1.2))
         elif re.search(r'(?:选择|选).{0,10}种族(?:变成|变为)([\u4e00-\u9fff]+)族', text):
             atoms.append(AtomEffect(type='RACE_GRANT', base_value=0.4))
     # ATTRIBUTE_CHANGE — 补充24: 纯属性变更（"变成光属性"等，非"当作/视为"）
@@ -1184,12 +1186,14 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         (r'所连接区的.{0,30}不能使用', "LOCK_OPPONENT_ZONE", 1.5),
         # Draw lock: opponent cannot draw cards (e.g. 惩罚游戏！bullet1)
         (r'不能抽卡', "LOCK_DRAW", 2.5),
+        # Tribute Summon lock: cannot Tribute Summon non-X monsters
+        (r'不能上级召唤', "LOCK_TRIBUTE_SUMMON", 2.0),
         # §4.3: LP免伤原子由下方_exclusive_lp_negate_patterns独占匹配（不在此处添加，避免重复）
     ]
     scopes = extract_scope(text, card)
     # 范围判定——symmetry_multiplier
     # 双方(不能|无法) → BOTH_PLAYERS → ×0.80；对方(不能|无法) → OPPONENT_ONLY → ×1.0（默认）
-    if re.search(r'双方(?:不能|无法)', text):
+    if re.search(r'双方.{0,30}(?:不能|无法)', text):
         symmetry_mult = 0.80
     else:
         symmetry_mult = 1.0
