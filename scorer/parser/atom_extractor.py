@@ -826,6 +826,14 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type='TURN_SKIP_OPPONENT', base_value=5.0,
                                     data_source_layer='L0_TEXT_EXTRACTABLE'))
 
+    # BATTLE_PHASE_SKIP_SELF: 跳过自己回合的战斗阶段（自肃/弱点）
+    # 匹配中文模式如「自己的战斗阶段跳过」「下次的自己回合的战斗阶段跳过」「跳过战斗阶段」
+    if not any(a.type == 'BATTLE_PHASE_SKIP_SELF' for a in atoms):
+        if re.search(r'(?:跳过|跳過).{0,20}(?:自己(?:回合)?)?.{0,5}(?:战斗阶段|バトルフェイズ)', text) or \
+           re.search(r'(?:自己(?:回合)?).{0,10}(?:战斗阶段|バトルフェイズ).{0,5}(?:跳过|跳過)', text):
+            atoms.append(AtomEffect(type='BATTLE_PHASE_SKIP_SELF', base_value=-1.5,
+                                    data_source_layer='L0_TEXT_EXTRACTABLE'))
+
 
 def _extract_place(atoms: list[AtomEffect], text: str, card: Card):
     """提取 PLACE_CARD_TO_FIELD 原子效果
