@@ -540,27 +540,30 @@ def _rule_leave_field_events(rule, text, card):
             if dp in prefix_region:
                 return True
         return False
-    phase_events = [
-        (r'结束阶段(?:时|的场合|开始|以)', TC.ON_END_PHASE),
-        # P??-FIX: "自己结束阶段发动" / "结束阶段发动" → ON_END_PHASE（卡6285791 邪恶蠕虫兽）
-        (r'结束阶段发动', TC.ON_END_PHASE),
-        (r'每次(?:自己的?|对方的?)?结束阶段', TC.ON_END_PHASE),
-        # P??-FIX: "准备阶段发动"（卡6616912 时械神 加百利恩）
-        (r'准备阶段发动', TC.ON_STANDBY_PHASE),
-        (r'准备阶段(?:时|的场合|开始|以)', TC.ON_STANDBY_PHASE),
-        (r'每次(?:自己的?|对方的?)?准备阶段', TC.ON_STANDBY_PHASE),
-        # P??-FIX: "战斗阶段结束时"（卡6616912 时械神 加百利恩）
-        (r'战斗阶段(?:结束)?(?:时|的场合|开始|以)', TC.ON_BATTLE_PHASE),
-        (r'主要阶段(?:时|的场合|开始|以)', TC.ON_MAIN_PHASE),
-    ]
-    for pat, tc in phase_events:
-        m = re.search(pat, text)
-        if m:
-            # 检查匹配到的阶段词是否被“直到/直至/为止”等修饰（持续时间描述）
-            # 若是，则跳过匹配——这是效果持续时长限定，不是触发时机
-            if _is_duration_phrase(text, m.group(), m.start()):
-                continue
-            return tc
+    # 若文本含"才能发动"，阶段描述是发动条件而非被动触发时机
+    # 例："自己的主要阶段时...才能发动" → IGNITION（由优先级12的规则处理）
+    if '才能发动' not in text:
+        phase_events = [
+            (r'结束阶段(?:时|的场合|开始|以)', TC.ON_END_PHASE),
+            # P??-FIX: "自己结束阶段发动" / "结束阶段发动" → ON_END_PHASE（卡6285791 邪恶蠕虫兽）
+            (r'结束阶段发动', TC.ON_END_PHASE),
+            (r'每次(?:自己的?|对方的?)?结束阶段', TC.ON_END_PHASE),
+            # P??-FIX: "准备阶段发动"（卡6616912 时械神 加百利恩）
+            (r'准备阶段发动', TC.ON_STANDBY_PHASE),
+            (r'准备阶段(?:时|的场合|开始|以)', TC.ON_STANDBY_PHASE),
+            (r'每次(?:自己的?|对方的?)?准备阶段', TC.ON_STANDBY_PHASE),
+            # P??-FIX: "战斗阶段结束时"（卡6616912 时械神 加百利恩）
+            (r'战斗阶段(?:结束)?(?:时|的场合|开始|以)', TC.ON_BATTLE_PHASE),
+            (r'主要阶段(?:时|的场合|开始|以)', TC.ON_MAIN_PHASE),
+        ]
+        for pat, tc in phase_events:
+            m = re.search(pat, text)
+            if m:
+                # 检查匹配到的阶段词是否被"直到/直至/为止"等修饰（持续时间描述）
+                # 若是，则跳过匹配——这是效果持续时长限定，不是触发时机
+                if _is_duration_phrase(text, m.group(), m.start()):
+                    continue
+                return tc
     
     # 战破/伤害步骤触发——含"时/场合"触发关键词且后接cost"才能发动"
     # 如"这张卡的攻击破坏对方怪兽时，把这张卡1个超量素材取除才能发动"

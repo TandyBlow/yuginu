@@ -947,17 +947,26 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
                 return
     scopes = extract_scope(text, card)
 
-    # 正规召唤（优先级最高）
+    # 正规召唤（优先级最高）——仅当关键词在效果动作语境（非触发条件）中才匹配
     # 使用 EXTRA_DECK_FORMAL 乘数（1.2），区别于 SS_FROM_EXTRA_DECK 的 EXTRA_DECK（1.6）
-    if '融合召唤' in text and '无视召唤条件' not in text:
+    # 排除触发条件语境：如果关键词紧接"成功时"/"時"/"する"/"の场合"等触发标记，则为触发条件而非自身动作
+    def _is_trigger_context_only(text, keyword):
+        """检查关键词是否仅出现在触发条件语境中（非卡片自身执行该动作）"""
+        # 如果关键词后紧跟触发标记，则是触发条件描述
+        for m in re.finditer(keyword, text):
+            after = text[m.end():m.end()+10]
+            if re.match(r'成功时|成功の?時|成功した|する|の?场合|の?場合|の?際|した', after):
+                return True
+        return False
+    if '融合召唤' in text and '无视召唤条件' not in text and not _is_trigger_context_only(text, '融合召唤'):
         atoms.append(AtomEffect(type="FUSION_SUMMON", base_value=1.8, source_locations={"EXTRA_DECK_FORMAL"}, scopes_groups=scopes))
-    elif '同调召唤' in text and '无视召唤条件' not in text:
+    elif '同调召唤' in text and '无视召唤条件' not in text and not _is_trigger_context_only(text, '同调召唤'):
         atoms.append(AtomEffect(type="SYNCHRO_SUMMON", base_value=1.8, source_locations={"EXTRA_DECK_FORMAL"}, scopes_groups=scopes))
-    elif '超量召唤' in text and '无视召唤条件' not in text:
+    elif '超量召唤' in text and '无视召唤条件' not in text and not _is_trigger_context_only(text, '超量召唤'):
         atoms.append(AtomEffect(type="XYZ_SUMMON", base_value=2.0, source_locations={"EXTRA_DECK_FORMAL"}, scopes_groups=scopes))
-    elif re.search(r'(?:链接召唤|连接召唤)', text) and '无视召唤条件' not in text:
+    elif re.search(r'(?:链接召唤|连接召唤)', text) and '无视召唤条件' not in text and not _is_trigger_context_only(text, '链接召唤') and not _is_trigger_context_only(text, '连接召唤'):
         atoms.append(AtomEffect(type="LINK_SUMMON", base_value=1.8, source_locations={"EXTRA_DECK_FORMAL"}, scopes_groups=scopes))
-    elif '仪式召唤' in text and '无视召唤条件' not in text:
+    elif '仪式召唤' in text and '无视召唤条件' not in text and not _is_trigger_context_only(text, '仪式召唤'):
         if '无需' in text and '仪式魔法' in text:
             # P45: SS_RITUAL_FROM_HAND_NO_SPELL 优先检测——自身充当仪式魔法（如巳剑之勾玉bullet2）
             # 必须放在「从手卡」检测之前，否则 NO_SPELL 分支因先匹配「从手卡」而不可达
