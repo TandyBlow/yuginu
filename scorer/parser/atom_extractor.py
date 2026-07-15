@@ -277,6 +277,15 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         if not is_negate:
             _extract_ss(atoms, text, card)
 
+    # E5. 上场条件（"只能通过...上场"）— 卡片的上场条件/限制
+    # 如「第二之棺」: "这张卡只能通过「第一之棺」的效果上场。"
+    # 这类文本描述的并非主动效果，而是召唤/上场的方式限制
+    if not is_negate and re.search(r'(?:这张卡|此卡)只能通过「[^」]+」的效果(?:才能)?上场', text):
+        scopes_e5 = extract_scope(text, card)
+        atoms.append(AtomEffect(type='SS_SELF_FROM_HAND', base_value=0.5,
+                                 source_locations={'HAND', 'UNKNOWN'}, quantity=1,
+                                 scopes_groups=scopes_e5))
+
     # E2. 放置（PLACE_CARD_TO_FIELD）
     if re.search(r'(?:表侧表示放置|盖放|放置).{0,10}(?:魔法与陷阱区域|魔陷区|场上)|(?:魔法与陷阱区域|魔陷区|场上).{0,15}(?:表侧表示放置|盖放|放置)', text):
         _extract_place(atoms, text, card)
