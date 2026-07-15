@@ -733,6 +733,14 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
     if not any(a.type in ('BOUNCE', 'BOUNCE_MASS') for a in atoms):
         if re.search(r'(?:那只|那些|这些|对方).{0,15}(?:回到|返回|弹回).{0,8}手卡', text):
             atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner=TargetOwner.OPPONENT))
+        # P??-FIX: Handle bounce after anaphoric resolver removes "那只/那些/这些" prefix.
+        # e.g. "那只怪兽回到持有者手卡" → after removal: "回到持有者手卡"
+        # The anaphoric resolver strips the pronoun but the bounce action remains.
+        # 仅当未匹配常规用法的"从墓地回到持有者手卡"（RECOVER）时触发。
+        elif re.search(r'回到持有者手卡', text) \
+             and not re.search(r'(?:从墓地|从除外).{0,30}回到持有者手卡', text) \
+             and not re.search(r'(?:装备|当作).{0,20}回到持有者手卡', text):
+            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner=TargetOwner.OPPONENT))
     # LP_DAMAGE无具体数值
     if re.search(r'(?:给与|受到).*?(?:伤害|效果伤害)', text) and not any(
         a.type in ('LP_DAMAGE', 'LP_DAMAGE_EQUAL_TO_ATK') for a in atoms):
