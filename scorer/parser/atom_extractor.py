@@ -744,7 +744,11 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
        not any(a.type == 'LP_RECOVER' for a in atoms):
         atoms.append(AtomEffect(type='LP_RECOVER', base_value=0.3))
     # PIERCING_DAMAGE
-    if (re.search(r'贯穿', text) or re.search(r'(?:守备力|守备|防御).{0,10}(?:超过|大于|高于).{0,10}(?:给与|给予)', text)) and \
+    # P??-FIX: 增加逆序模式——「攻击力超过那个守备力，给与」
+    # 如「狮头短吻鳄」：若攻击力超过那个守备力，给与对方基本分那个数值的战斗伤害
+    if (re.search(r'贯穿', text) or
+        re.search(r'(?:守备力|守备|防御).{0,10}(?:超过|大于|高于).{0,10}(?:给与|给予)', text) or
+        re.search(r'(?:攻击力|ATK).{0,10}(?:超过|大于|高于).{0,10}(?:守备力|守备|防御).{0,30}(?:给与|给予)', text)) and \
        not any(a.type == 'PIERCING_DAMAGE' for a in atoms):
         atoms.append(AtomEffect(type='PIERCING_DAMAGE', base_value=0.5))
     # DIRECT_ATTACK

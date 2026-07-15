@@ -81,7 +81,10 @@ def _rule_passive_implicit(rule, text, card):
 @register_rule("PASSIVE贯通伤害", 2)  # 总线独角仙等
 def _rule_passive_piercing(rule, text, card):
     """「这张卡向守备表示怪兽攻击的场合，给与...战斗伤害」→PASSIVE（贯通）"""
-    if re.search(r'向守备表示怪兽攻击的场合[,，]给与', text):
+    # 匹配「向守备表示怪兽攻击(的场合|时)…给与…战斗伤害」——贯通伤害
+    # 卡例：「自己场上存在的爬虫类族怪兽向守备表示怪兽攻击时，若攻击力超过那个守备力，给与对方基本分那个数值的战斗伤害」（狮头短吻鳄 4611269）
+    # P??-FIX: 支持「攻击时」变体，并允许「若攻击力超过那个守备力」等中间文本
+    if re.search(r'向守备表示怪兽攻击(?:的场合|时)[^。]{0,50}?(?:给与|给予)', text):
         if not re.search(r'才能发动', text):
             return TC.PASSIVE
     return None
