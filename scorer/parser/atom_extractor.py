@@ -1244,6 +1244,7 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         (r'不能从墓地特殊召唤', "LOCK_SS_FROM_GY", 2.0),
         (r'不能从卡组把卡送去墓地', "LOCK_DECK_TO_GY", 2.0),
         (r'不能把.{0,5}魔法卡发动', "LOCK_ACTIVATE_SPELL", 2.0),
+        (r'不能作.{0,20}发动', "LOCK_ACTIVATE_SPELL", 2.0),  # PXX-FIX: 作-variant (e.g. "不能作场地魔法卡的发动")
         (r'不能把.{0,5}陷阱卡发动', "LOCK_ACTIVATE_TRAP", 2.0),
         (r'不能把魔法.{0,3}陷阱卡发动', "LOCK_ACTIVATE_SPELL_TRAP", 3.0),
         # General effect activation lock: "不能把效果发动" (covers monster/spell/trap effects)
@@ -1257,6 +1258,7 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         # Zone lock: monster zone pointed to by this card cannot be used
         (r'所连接区的.{0,30}不能使用', "LOCK_OPPONENT_ZONE", 1.5),
         # Draw lock: opponent cannot draw cards (e.g. 惩罚游戏！bullet1)
+        (r'不能把[^。，\n]{0,30}破坏', "LOCK_DESTROY_CARD", 2.0),  # PXX-FIX: destruction lock (e.g. "不能把场地魔法卡破坏")
         (r'不能抽卡', "LOCK_DRAW", 2.5),
         # Tribute Summon lock: cannot Tribute Summon non-X monsters
         (r'不能上级召唤', "LOCK_TRIBUTE_SUMMON", 2.0),
