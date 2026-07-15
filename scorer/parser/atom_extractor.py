@@ -677,7 +677,7 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type='ATTRIBUTE_GRANT_ALL', base_value=0.6))
         elif re.search(r'(?:选择|选).{0,10}属性(?:变成|变为)([光暗地水炎风神])属性', text):
             atoms.append(AtomEffect(type='ATTRIBUTE_GRANT', base_value=0.4))
-        elif re.search(r'当作(?:宣言的)?属性', text):
+        elif re.search(r'(?:当作|变成)(?:宣言的)?属性', text):
             atoms.append(AtomEffect(type='ATTRIBUTE_GRANT', base_value=0.4))
     # RACE_GRANT（种族赋予/变更）
     # spec: (这张卡的)?种族(也?)(变成|变为|当作|也当作|视为)([\u4e00-\u9fff]+)族
