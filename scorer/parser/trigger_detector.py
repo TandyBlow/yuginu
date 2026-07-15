@@ -101,6 +101,11 @@ def _rule_passive_material_grant(rule, text, card):
     if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
         if not re.search(r'(?:发动|才能|回合)', text):
             return TC.PASSIVE
+    # Reference value: based on original ATK/DEF of linked/referenced monster
+    # e.g., "①：这张卡的攻击力上升这张卡所连接区的「幻变骚灵」怪兽的原本攻击力数值。"
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)这张卡的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).*(?:原本(?:攻击力|守备力)(?:数值)?)', text):
+        if not re.search(r'(?:发动|才能|回合)', text):
+            return TC.PASSIVE
     # 对方场上怪兽的ATK/DEF永续数值变化（如"①：对方场上的怪兽的攻击力下降500"）
     if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)对方场上的怪兽的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为)\d+', text):
         if not re.search(r'(?:发动|才能|回合)', text):
