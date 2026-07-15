@@ -1259,6 +1259,12 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         # e.g. 沙漠的裁决 (4869446): "表侧表示的怪兽不能变更其表示形式。"
         (r'不能.{0,20}(?:变更|改变).{0,10}(?:表示形式|表示)', "LOCK_BATTLE_POSITION", 1.8),
         # §4.3: LP免伤原子由下方_exclusive_lp_negate_patterns独占匹配（不在此处添加，避免重复）
+
+        # Pendulum summon restrictions (mirrors lock_extractor.py patterns)
+        (r'不是(.{1,4})族怪兽不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_RACE", 2.0),
+        (r'不是(.+?)怪兽不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_ATTRIBUTE", 2.0),
+        (r'不是(.+?)卡不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE", 2.0),
+        (r'(?:^|[。，])\s*不能灵摆召唤(?!.*才能发动)', "LOCK_NO_PENDULUM_SS_AT_ALL", 3.0),
     ]
     scopes = extract_scope(text, card)
     # 范围判定——symmetry_multiplier
