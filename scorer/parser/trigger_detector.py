@@ -162,7 +162,9 @@ def _rule_passive_direct_attack(rule, text, card):
     """「这张卡可以直接攻击」→PASSIVE（永续效果）
         「这张卡不能直接攻击」→PASSIVE（永续效果·自肃）"""
     if re.search(r'(?:可以|不能)直接攻击', text):
-        if not re.search(r'(?:才能发动|可以发动|场合)', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            # P??-FIX: 「场合」是直接攻击的发动条件（如「的场合，这张卡可以直接攻击」）而非主动触发标记
+            # 移除「场合」排除——场合可能是条件状语（直接攻击前出现）而非触发关键词
             return TC.PASSIVE
     return None
 
