@@ -176,6 +176,13 @@ def _extract_missing_atoms(atoms: list, text: str, card):
         atoms.append(AtomEffect(type='EQUIP_TRANSFER', base_value=1.5,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
 
+    # EQUIP_OPPONENT_TO_SELF: 对方怪兽给这张卡装备（吸收对方怪兽为装备卡）
+    # 例: 「那只对方同调怪兽给这张卡装备」（机皇帝 神陆∞）
+    if re.search(r'(?:对方|对手).{0,30}给(?:这张卡|此卡)装备', text):
+        atoms.append(AtomEffect(type='EQUIP_FROM_FIELD_TO_SELF', base_value=1.0,
+                                 target_owner=TargetOwner.OPPONENT,
+                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
+
     # EQUIP_SELF: 自身当作装备卡使用给己方怪兽装备（P100-FIX: 新增自装备原子）
     # 例: 「这张卡当作装备卡使用给那只自己怪兽装备」(1295442 冰水艇 霓石海神盔虾①)
     # 与EQUIP_OPPONENT互斥——EQUIP_SELF仅匹配目标为己方怪兽、无"对方"关键词的情况
