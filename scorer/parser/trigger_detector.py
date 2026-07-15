@@ -195,7 +195,8 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     if re.match(r'^[\u300c\+×x\d\s怪兽只族属性]+$', text):
         return TC.SUMMON_RULE
     # XYZ叠放召唤变体：「这张卡也能从自己场上的...超量怪兽...重叠来超量召唤」
-    if re.search(r'也能从自己场上.{0,30}(?:超量|XYZ|エクシーズ).{0,20}重叠来超量召唤', text):
+    # PXX-FIX: 支持「在自己场上」变体（如「银河眼光波刃龙」使用「在」而非「从」）
+    if re.search(r'也能(?:在|从)自己场上.{0,30}(?:超量|XYZ|エクシーズ).{0,20}重叠来超量召唤', text):
         return TC.SUMMON_RULE
     # 召唤时机限制：「这张卡的连接召唤不在主要阶段2不能进行」
     if re.search(r'召唤不在.{0,40}不能进行', text):
