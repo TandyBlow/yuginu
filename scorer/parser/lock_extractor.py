@@ -368,7 +368,7 @@ def extract_locks(text: str) -> list[Lock]:
         (r'不能从手卡特殊召唤', "LOCK_NO_SS_FROM_HAND", None),
         (r'不能发动怪兽的效果', "LOCK_NO_MONSTER_EFFECT", None),
         (r'不能把魔法.{0,3}陷阱卡发动', "LOCK_NO_SPELL_TRAP", None),
-        (r'不能攻击', "LOCK_NO_ATTACK", None),
+        (r'(?:这张卡|此卡|自己).{0,25}不能攻击', "LOCK_NO_ATTACK", None),
         # §4.3: 战斗伤害封锁——"这个回合造成的战斗伤害变成0" / "这个回合对方受到的效果伤害变成0"
         (r'这个回合[造成的]*战斗伤害变成0', "LOCK_NO_BATTLE_DAMAGE", None),
         (r'这个回合对方受到的效果伤害变成0', "LOCK_NO_EFFECT_DAMAGE", None),
