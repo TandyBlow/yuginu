@@ -454,8 +454,8 @@ def _rule_field_archetype_limit(rule, text, card):
 
 @register_rule("NAME_ON_FIELD_LIMIT", 2)  # P50-ARCH-1
 def _rule_name_on_field_limit(rule, text, card):
-    """「XX」在自己场上只能有N只表侧表示存在（自名在场限制）"""
-    if re.search(r'「([^」]+)」在(?:自己)?场上只能有(\d+)只表侧表示存在', text):
+    """「XX」在自己场上只能有N张/只表侧表示存在（自名在场限制）"""
+    if re.search(r'「([^」]+)」在(?:自己)?场上只能有(\d+)[张只]表侧表示存在', text):
         return TC.NAME_ON_FIELD_LIMIT  # P50新增·同名在场限制
     return None
 

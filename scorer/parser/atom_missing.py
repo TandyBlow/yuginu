@@ -246,7 +246,7 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     # 匹配「XX」在自己场上/场上只能有N只表侧表示存在（自名在场限制）
     # 约束由icp.py通过NAME_ON_FIELD_LIMIT trigger_condition单独扣分
     # 此处生成标记原子以通过ANOMALY_PARTIAL_ATOMS检查
-    if re.search(r'「([^」]+)」在(?:自己)?场上只能有(\d+)只表侧表示存在', text):
+    if re.search(r'「([^」]+)」在(?:自己)?场上只能有(\d+)[张只]表侧表示存在', text):
         atoms.append(AtomEffect(type='FIELD_ARCHETYPE_LIMIT', base_value=0.0,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
