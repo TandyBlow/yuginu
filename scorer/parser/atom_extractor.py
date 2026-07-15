@@ -236,6 +236,9 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         (r'从除外(?:状态)?.{0,40}(?:特殊召唤)', 'RECOVER_TO_FIELD', 2.0, {'BANISH'}),
         # 从除外到墓地
         (r'从除外(?:状态)?.{0,40}(?:回到墓地|返回墓地|送去墓地|送入墓地)', 'RECOVER_BANISH_TO_GY', 1.2, {'BANISH'}),
+        # 隐式GY来源：送去墓地/送入墓地在前，回到手卡在后（GY来源由触发器语境暗示）
+        # 如「连锁发动的陷阱卡被送去墓地时，那张卡回到手卡」
+        (r'(?:送去墓地|送入墓地).{0,60}(?:加入手卡|回到手卡)', 'RECOVER_TO_HAND', 1.5, {'GY'}),
     ]
     for pattern, rtype, rvalue, rsrc in _recover_matches:
         if re.search(pattern, text):
