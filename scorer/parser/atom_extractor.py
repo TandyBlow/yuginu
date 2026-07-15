@@ -746,29 +746,53 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
         rider = Rider.RIDER_IGNORE_SUMMON_COND
         atoms.append(AtomEffect(type="SS_FROM_EXTRA_DECK", base_value=2.2,
                                 source_locations={"EXTRA_DECK"}, scopes_groups=scopes, rider=rider))
+    # 非正规召唤 — 复合来源检测（手卡·卡组·墓地等用·分隔的组合，如"从自己的手卡·卡组·墓地"）
+    _combined_source_handled = False
+    _combined_ss = re.search(r'从.{0,20}(?:手卡|卡组|墓地)[·・].{0,40}特殊召唤', text)
+    if _combined_ss:
+        matched_region = text[_combined_ss.start():_combined_ss.end()]
+        source_locs = set()
+        if '手卡' in matched_region:
+            source_locs.add('HAND')
+        if '卡组' in matched_region:
+            source_locs.add('DECK')
+        if '墓地' in matched_region:
+            source_locs.add('GY')
+        if source_locs:
+            rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+            atoms.append(AtomEffect(type="SS_FROM_HAND", base_value=1.0, source_locations=source_locs, scopes_groups=scopes, rider=rider))
+            _combined_source_handled = True
+
     # 非正规召唤 — 按来源区分（使用 if 而非 elif，支持同文本内多来源特召）
-    if re.search(r'从(?:自己)?卡组.{0,40}特殊召唤', text):
-        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
-        atoms.append(AtomEffect(type="SS_FROM_DECK", base_value=2.5, source_locations={"DECK"}, scopes_groups=scopes, rider=rider))
-    if re.search(r'(?:从(?:自己|对方)?|以.{0,20}?)墓地.{0,40}特殊召唤', text):
-        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
-        atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
-    if '在自己场上特殊召唤' in text and ('墓地' in text or '墓' in text):
-        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
-        atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
-    if re.search(r'从除外(?:状态)?.{0,40}特殊召唤', text):
-        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
-        atoms.append(AtomEffect(type="SS_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes, rider=rider))
-    if re.search(r'从额外卡组.{0,40}特殊召唤', text):
-        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
-        atoms.append(AtomEffect(type="SS_FROM_EXTRA_DECK", base_value=2.2, source_locations={"EXTRA_DECK"}, scopes_groups=scopes, rider=rider))
-    if re.search(r'从手卡.{0,40}特殊召唤', text) and not re.search(r'(?:这张卡|此卡).{0,5}从手卡', text):
-        rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
-        # 检查是否同时从手卡·卡组特殊召唤（如"从手卡·卡组特殊召唤"）
-        source_locs = {"HAND"}
-        if re.search(r'从手卡[·・]卡组', text):
-            source_locs.add("DECK")
-        atoms.append(AtomEffect(type="SS_FROM_HAND", base_value=1.0, source_locations=source_locs, scopes_groups=scopes, rider=rider))
+    # 仅在复合来源未处理时执行个体来源检测，避免重复计数
+    if not _combined_source_handled:
+        if re.search(r'从(?:自己)?卡组.{0,40}特殊召唤', text):
+            rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+            atoms.append(AtomEffect(type="SS_FROM_DECK", base_value=2.5, source_locations={"DECK"}, scopes_groups=scopes, rider=rider))
+    if not _combined_source_handled:
+        if re.search(r'(?:从(?:自己|对方)?|以.{0,20}?)墓地.{0,40}特殊召唤', text):
+            rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+            atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
+    if not _combined_source_handled:
+        if '在自己场上特殊召唤' in text and ('墓地' in text or '墓' in text):
+            rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+            atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
+    if not _combined_source_handled:
+        if re.search(r'从除外(?:状态)?.{0,40}特殊召唤', text):
+            rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+            atoms.append(AtomEffect(type="SS_FROM_BANISH", base_value=1.8, source_locations={"BANISH"}, scopes_groups=scopes, rider=rider))
+    if not _combined_source_handled:
+        if re.search(r'从额外卡组.{0,40}特殊召唤', text):
+            rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+            atoms.append(AtomEffect(type="SS_FROM_EXTRA_DECK", base_value=2.2, source_locations={"EXTRA_DECK"}, scopes_groups=scopes, rider=rider))
+    if not _combined_source_handled:
+        if re.search(r'从手卡.{0,40}特殊召唤', text) and not re.search(r'(?:这张卡|此卡).{0,5}从手卡', text):
+            rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+            # 检查是否同时从手卡·卡组特殊召唤（如"从手卡·卡组特殊召唤"）
+            source_locs = {"HAND"}
+            if re.search(r'从手卡[·・]卡组', text):
+                source_locs.add("DECK")
+            atoms.append(AtomEffect(type="SS_FROM_HAND", base_value=1.0, source_locations=source_locs, scopes_groups=scopes, rider=rider))
     # 自身特召（从手卡/墓地/除外）
     if re.search(r'(?:这张卡|此卡).{0,15}(?:从手卡|可以).{0,10}特殊召唤', text):
         rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
