@@ -203,6 +203,9 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
         return TC.SUMMON_RULE
     if re.search(r'(?:这张卡|此卡)不能(?:特殊召唤|被特殊召唤|召唤·特殊召唤)', text):
         return TC.SUMMON_RULE
+    # "不是从XX不能特殊召唤"（如"这张卡不是从墓地中不能特殊召唤"=cannot be Special Summoned except from GY）
+    if re.search(r'(?:这张卡|此卡)不是从[^，。\n]{0,20}不能(?:特殊召唤|召唤)', text):
+        return TC.SUMMON_RULE
     if re.search(r'只能通过.{0,20}(?:来召唤|才能特殊召唤|来特殊召唤)', text):
         return TC.SUMMON_RULE
     if re.search(r'这张卡用.{0,10}才能(?:从.{0,10})?特殊召唤', text):
