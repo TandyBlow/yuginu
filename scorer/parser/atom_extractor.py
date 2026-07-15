@@ -1222,6 +1222,9 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         # General effect activation lock: "不能把效果发动" (covers monster/spell/trap effects)
         (r'不能把.{0,40}效果发动', "LOCK_ACTIVATE_EFFECT", 3.5),
         (r'不能把怪兽特殊召唤', "LOCK_NO_SS_AT_ALL", 4.0),
+        # P86-FIX: "不能...把怪兽召唤·特殊召唤"（召唤+特召双重自肃，非紧邻语序）
+        # 如「真红眼融合」: "自己不能用这张卡的效果以外把怪兽召唤·特殊召唤"
+        (r'不能.{1,60}把怪兽召唤[·.．]特殊召唤', "LOCK_NO_NS_SS_THIS_TURN", 4.0),
         (r'不能.{0,80}(?:连接召唤|链接召唤)', "LOCK_SS_LINK", 2.5),
         (r'不能发动「[^」]*?丢弃手卡[^」]*?」', "LOCK_ACTIVATE_DISCARD", 2.0),
         # Zone lock: monster zone pointed to by this card cannot be used
