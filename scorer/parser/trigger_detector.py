@@ -506,6 +506,19 @@ def _rule_auto_apply(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
 def _rule_leave_field_events(rule, text, card):
     # ===== 事件型触发条件（即使含"才能发动"也是触发，非cost） =====
     # 阶段触发："战斗阶段开始时才能发动"等
+    # P??-FIX: 排除“直到…结束阶段时”等持续时间描述——此时“结束阶段时”是
+    # 效果持续时长的限定语（如“直到这个回合的结束阶段时”），并非触发时机。
+    # 若“结束阶段/准备阶段/战斗阶段/主要阶段”前有“直到/直至/为止”等
+    # 持续时间关键词，则该阶段词不是触发时机，跳过匹配。
+    _duration_prefixes = ['直到', '直至', '为止']
+    def _is_duration_phrase(text, phase_word, match_start):
+        """检查phase_word是否被持续时间前缀修饰"""
+        # 检查phase_word前40个字符内是否有持续时间前缀
+        prefix_region = text[max(0, match_start - 40):match_start]
+        for dp in _duration_prefixes:
+            if dp in prefix_region:
+                return True
+        return False
     phase_events = [
         (r'结束阶段(?:时|的场合|开始|以)', TC.ON_END_PHASE),
         # P??-FIX: "自己结束阶段发动" / "结束阶段发动" → ON_END_PHASE（卡6285791 邪恶蠕虫兽）
@@ -520,7 +533,12 @@ def _rule_leave_field_events(rule, text, card):
         (r'主要阶段(?:时|的场合|开始|以)', TC.ON_MAIN_PHASE),
     ]
     for pat, tc in phase_events:
-        if re.search(pat, text):
+        m = re.search(pat, text)
+        if m:
+            # 检查匹配到的阶段词是否被“直到/直至/为止”等修饰（持续时间描述）
+            # 若是，则跳过匹配——这是效果持续时长限定，不是触发时机
+            if _is_duration_phrase(text, m.group(), m.start()):
+                continue
             return tc
     
     # 战破/伤害步骤触发——含"时/场合"触发关键词且后接cost"才能发动"
@@ -639,7 +657,12 @@ def _rule_leave_field_events(rule, text, card):
         (r'自己把.{0,10}特殊召唤的场合', TC.SELF_SPECIAL_SUMMONS_EXACT_NAME),
     ]
     for pat, tc in events:
-        if re.search(pat, text):
+        m = re.search(pat, text)
+        if m:
+            # 同样检查阶段类匹配是否被“直到/直至/为止”修饰（持续时间描述）
+            if tc in (TC.ON_END_PHASE, TC.ON_STANDBY_PHASE, TC.ON_BATTLE_PHASE, TC.ON_MAIN_PHASE):
+                if _is_duration_phrase(text, m.group(), m.start()):
+                    continue
             return tc
     return None
 

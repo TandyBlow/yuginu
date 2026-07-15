@@ -508,7 +508,12 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if re.search(r'(?:得到|获得).{0,10}控制权|控制权.{0,10}(?:得到|获得)', text) and '对方' in text:
         atoms.append(AtomEffect(type="TAKE_CONTROL_FROM_OPPONENT", base_value=2.5))
     elif re.search(r'(?:控制权|得到这张卡).{0,10}对方', text):
-        atoms.append(AtomEffect(type="GIVE_CONTROL_TO_OPPONENT", base_value=-0.5))
+        # P??-FIX: 临时性控制权转移（含“直到…结束阶段”等持续时间关键词）
+        # 有战略用途（直接攻击、触发效果等），使用正值而非-0.5
+        if re.search(r'直到.{0,30}(?:结束阶段|回合结束|回合的|结束)', text):
+            atoms.append(AtomEffect(type="GIVE_CONTROL_TO_OPPONENT", base_value=1.5))
+        else:
+            atoms.append(AtomEffect(type="GIVE_CONTROL_TO_OPPONENT", base_value=-0.5))
     elif re.search(r'控制权交换', text):
         # P??-FIX: 控制权交换（双向）——如吸血鬼·红男爵①：支付1000LP，
         # 以对方场上1只怪兽和这张卡以外的自己场上1只「吸血鬼」怪兽为对象，
