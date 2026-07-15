@@ -111,6 +111,11 @@ def _rule_passive_destroy_on_attack(rule, text, card):
     if re.search(r'向[^，。\n]{0,80}怪兽攻击的场合[,，]不(?:进入|进行)(?:伤害计算|战斗计算)', text):
         if not re.search(r'才能发动', text):
             return TC.PASSIVE
+    # Pattern 3: 对...守备表示怪兽进行攻击时/的场合，不经过/不进行/不进入损伤/伤害/战斗计算
+    # 如「圆盘斗士」19612721：这张卡对守备力2000以上的守备表示怪兽进行攻击时，不经过损伤计算而直接将其破坏。
+    if re.search(r'对[^，。\n]{0,80}守备表示怪兽进行攻击(?:时|的场合)[，]?\s*(?:不经过|不进入|不进行)(?:损伤计算|伤害计算|战斗计算)', text):
+        if not re.search(r'才能发动', text):
+            return TC.PASSIVE
     return None
 
 
