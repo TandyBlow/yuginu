@@ -434,7 +434,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             atoms.append(AtomEffect(type='DESTROY_SUBSTITUTE_BANISH_SELF', base_value=2.2,
                                     source_locations=src_locs))
         # 泛用代破回退
-        elif re.search(r'(?:可以作为代替|的代替)', text):
+        elif re.search(r'(?:可以作为代替|作为代替|的代替)', text):
             atoms.append(AtomEffect(type='DESTROY_SUBSTITUTE', base_value=1.8))
 
     # L. 保护
