@@ -477,8 +477,8 @@ def _rule_leave_field_events(rule, text, card):
     # 战破/伤害步骤触发——含"时/场合"触发关键词且后接cost"才能发动"
     # 如"这张卡的攻击破坏对方怪兽时，把这张卡1个超量素材取除才能发动"
     event_trigger_events = [
-        (r'这张卡[的]?(?:战斗|攻击)破坏[^。，\n]{0,40}?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
-        (r'(?:自己的)?怪兽战斗破坏[^。，\n]{0,40}?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'这张卡[的]?(?:战斗|攻击)破坏[^。，\n]{0,40}?怪兽[^。，\n]{0,40}?(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'(?:自己的)?怪兽战斗破坏[^。，\n]{0,40}?怪兽[^。，\n]{0,40}?(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
         (r'被(?:战斗[·.]?效果|战斗|效果)破坏的场合', TC.ON_DESTROYED),
         (r'伤害计算时', TC.ON_DAMAGE_STEP_CALC),
         (r'伤害步骤开始时', TC.ON_DAMAGE_STEP_START),
@@ -547,8 +547,8 @@ def _rule_leave_field_events(rule, text, card):
         (r'(?:怪兽|\S+)怪兽的战斗让(?:对方)?怪兽被破坏(?:的)?场合', TC.ON_BATTLE_DESTROYED_MONSTER_ALL),
         (r'(?:怪兽|\S+)怪兽战斗破坏(?:对方)?怪兽时/场合', TC.ON_BATTLE_DESTROYED_MONSTER_ALL),
         # P18修复: 自身约束战破（"这张卡战斗破坏..."）
-        (r'这张卡[的]?(?:战斗|攻击)破坏[^。，\n]{0,40}?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
-        (r'(?:自己的)?怪兽战斗破坏[^。，\n]{0,40}?怪兽(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'这张卡[的]?(?:战斗|攻击)破坏[^。，\n]{0,40}?怪兽[^。，\n]{0,40}?(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'(?:自己的)?怪兽战斗破坏[^。，\n]{0,40}?怪兽[^。，\n]{0,40}?(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
         (r'伤害计算时', TC.ON_DAMAGE_STEP_CALC),
         (r'伤害步骤开始时', TC.ON_DAMAGE_STEP_START),
         (r'伤害步骤结束时', TC.ON_DAMAGE_STEP_END),

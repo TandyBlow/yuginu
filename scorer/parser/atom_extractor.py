@@ -941,7 +941,7 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
             rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
             atoms.append(AtomEffect(type="SS_FROM_DECK", base_value=2.5, source_locations={"DECK"}, scopes_groups=scopes, rider=rider))
     if not _combined_source_handled:
-        if re.search(r'(?:从(?:自己|对方)?|以.{0,20}?)墓地.{0,40}特殊召唤', text):
+        if re.search(r'(?:从(?:自己|对方)?|以.{0,20}?|选择(?:自己|对方)?)墓地.{0,40}特殊召唤', text):
             rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
             atoms.append(AtomEffect(type="SS_FROM_GY", base_value=2.0, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
     if not _combined_source_handled:
