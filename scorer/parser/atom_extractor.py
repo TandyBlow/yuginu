@@ -497,7 +497,7 @@ def _extract_protection(atoms: list[AtomEffect], text: str, card: Card):
     if re.search(r'不会被[^。，\n]{0,15}效果破坏', text):
         atoms.append(AtomEffect(type="EFFECT_DESTROY_IMMUNE", base_value=2.0,
                                 protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
-    if re.search(r'不会被战斗破坏', text):
+    if re.search(r'不会被[^。，\n]{0,12}?战斗破坏', text):
         atoms.append(AtomEffect(type="BATTLE_DESTROY_IMMUNE", base_value=1.2,
                                 protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
     if re.search(r'不受.{0,10}的效果影响', text):

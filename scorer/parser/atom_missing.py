@@ -84,7 +84,7 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     # 「只要这张卡在场上存在，自己场上的XX怪兽不会被战斗破坏」
     is_aura = bool(re.search(r'(?:只要|若).{0,40}(?:存在|限).{0,10}(?:自己|对方)', text))
     if is_aura:
-        if re.search(r'不会被战斗破坏', text) and 'BATTLE_DESTROY_IMMUNE_AURA' not in existing:
+        if re.search(r'不会被[^。，\n]{0,12}?战斗破坏', text) and 'BATTLE_DESTROY_IMMUNE_AURA' not in existing:
             atoms.append(AtomEffect(type='BATTLE_DESTROY_IMMUNE_AURA', base_value=2.2,
                                     protection_target='SCOPE_OTHERS', data_source_layer='L0_TEXT_EXTRACTABLE'))
         if re.search(r'不会被[^。，\n]{0,15}效果破坏', text) and 'EFFECT_DESTROY_IMMUNE_AURA' not in existing:
