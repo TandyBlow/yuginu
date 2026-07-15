@@ -767,9 +767,9 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
             r'融合召唤|同调召唤|超量召唤|链接召唤|连接召唤|仪式召唤', _after_activation
         ))
         if not _has_formal_summon:
-            if re.search(r'(?:对方|对手).{0,40}特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
+            if re.search(r'(?:对方|对手).{0,40}特殊召唤(?:成功)?(?:的)?(?:时|した|する|の?场合|場合|の?際)', text):
                 return
-            if re.search(r'(?:召唤(?:·反转召唤)?·特殊召唤|特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際))', text):
+            if re.search(r'(?:召唤(?:·反转召唤)?·特殊召唤|特殊召唤(?:成功)?(?:的)?(?:时|した|する|の?场合|場合|の?際))', text):
                 return
     scopes = extract_scope(text, card)
 
@@ -863,7 +863,7 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     # 自身特召（无来源修饰词——如"这张卡特殊召唤"，从上下文推断来源）
     # P84-FIX: 匹配"这张卡特殊召唤"（无从手卡/可以等修饰词），避免因文本中其他来源词（如"从卡组"用于不同动作）导致完全遗漏
     if not re.search(r'(?:这张卡|此卡).{0,15}(?:从手卡|可以).{0,10}特殊召唤', text) and \
-       re.search(r'(?:这张卡|此卡).{0,50}特殊召唤', text):
+       re.search(r'(?:这张卡|此卡)[^。]{0,50}特殊召唤', text):
         # P88-FIX: Skip self-SS when "这张卡...特殊召唤" is only in a trigger-condition
         # context (e.g. "这张卡召唤·特殊召唤的场合" — describes WHEN, not an action)
         if re.search(r'(?:这张卡|此卡).{0,15}特殊召唤(?:成功)?(?:的?场合|时|した|する|の?際)', text):
@@ -1152,12 +1152,12 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
                 pass
             # Extended P88: skip when 特殊召唤 appears in opponent-action trigger
             # like "对方把怪兽特殊召唤时" or "对手特殊召唤した場合"
-            elif re.search(r'(?:对方|对手).{0,30}特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
+            elif re.search(r'(?:对方|对手).{0,30}特殊召唤(?:成功)?(?:的)?(?:时|した|する|の?场合|場合|の?際)', text):
                 pass
             # Extended P88: skip general trigger-condition patterns like
             # "特殊召唤时", "特殊召唤的场合" (these describe WHEN, not an action)
             # Allow optional intervening words like 成功 between 特殊召唤 and the trigger suffix
-            elif re.search(r'特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
+            elif re.search(r'特殊召唤(?:成功)?(?:的)?(?:时|した|する|の?场合|場合|の?際)', text):
                 pass
             # P89-FIX: "不能特殊召唤" is a restriction (cannot SS), not an active SS action
             elif re.search(r'不能.{0,20}特殊召唤', text):
