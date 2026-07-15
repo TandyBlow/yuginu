@@ -923,7 +923,12 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
             total += a_value
 
     for cost in effect.costs:
-        total += _calculate_cost_penalty(cost, card)
+        cost_penalty = _calculate_cost_penalty(cost, card)
+        # Apply timing_window and frequency discount to costs.
+        # Costs are only incurred when the effect activates, so they
+        # should be subject to the same constraints as atom benefits.
+        cost_penalty *= timing_mult * freq_mult
+        total += cost_penalty
 
     # P42-GAP-5/Spirit豁免: Spirit怪兽的强制性回手效果获得+1.25豁免（§3.3示例）
     # Spirit回手是种族机制的一部分，不是纯负面cost
