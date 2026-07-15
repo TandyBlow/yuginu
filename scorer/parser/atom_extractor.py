@@ -1062,6 +1062,16 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
             active_destroy = re.search(r'(?<!被)(?:选|选择|把|将|那些|那张|对方场上|自己场上).{0,10}破坏', text)
             if active_destroy:
                 atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, target_owner=destroy_target_owner))
+            # P100-FIX: 照应词解析后独立破坏检测——句边界后的"破坏"视为主动去除
+            # 当照应词解析器移除"那只怪兽"等指代词后，留下裸"破坏。"句
+            # 通过句边界（。！？）后的"破坏"识别主动破坏动作
+            elif re.search(r'[。！？]\s*破坏', text):
+                if '全部' in text:
+                    atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
+                else:
+                    is_resp = bool(re.search(
+                        r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
+                    atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
         # P??-FIX: 条件自毁模式——「没有XX的场合这张卡破坏」等，非主动去除
         # 这些是状态条件自毁，不应生成正的DESTROY原子
         elif re.search(r'(?:场合|时)[。，]?\s*这张卡破坏(?!\s*(?:对方|那只|那些|场上))', text):
@@ -1258,7 +1268,7 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
     existing = {a.type for a in atoms if a.type}
 
     if 'DESTROY' not in existing and 'DESTROY_MASS' not in existing:
-        if re.search(r'(?:那张|那些|这些|场上的|对方场上|自己场上).{0,10}破坏', text):
+        if re.search(r'(?:那张|那些|这些|那只|场上的|对方场上|自己场上).{0,10}破坏', text):
             # P20修复: bare DESTROY目标所有者检测
             if re.search(r'双方.{0,10}(?:全部|所有|破坏)', text):
                 bare_destroy_owner = TargetOwner.BOTH
