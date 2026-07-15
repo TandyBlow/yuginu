@@ -170,7 +170,9 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     # EQUIP_SELF: 自身当作装备卡使用给己方怪兽装备（P100-FIX: 新增自装备原子）
     # 例: 「这张卡当作装备卡使用给那只自己怪兽装备」(1295442 冰水艇 霓石海神盔虾①)
     # 与EQUIP_OPPONENT互斥——EQUIP_SELF仅匹配目标为己方怪兽、无"对方"关键词的情况
-    if re.search(r'当作装备卡使用给.{0,30}装备', text) and '对方' not in text:
+    # 注意: 仅检查效果部分（"才能发动"之后）的"对方"，避免条件中"自己·对方回合"等干扰
+    _equip_text = text.split('才能发动', 1)[1] if '才能发动' in text else text
+    if re.search(r'当作装备卡使用给.{0,30}装备', text) and '对方' not in _equip_text:
         atoms.append(AtomEffect(type='EQUIP_SELF', base_value=1.0,
                                  target_owner=TargetOwner.OWN,
                                  data_source_layer='L0_TEXT_EXTRACTABLE'))
