@@ -645,7 +645,11 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
         e = _parse_single_effect(card, text, 1)
         if e:
             e.conditional_groups = groups
-            e.atoms = []  # 原子效果移至conditional_groups
+            # 原子效果移至conditional_groups，但同时存入e.atoms
+            # 使len(e.atoms)等检查能正确感知到原子存在，避免ANOMALY_EMPTY_ATOMS
+            e.atoms = []
+            for _g in groups:
+                e.atoms.extend(_g.atoms)
             return [e]
         return []
 
