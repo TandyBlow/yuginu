@@ -697,10 +697,19 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     # Check: if the text also contains a clear SS action (从+source or 这张卡+SS), don't skip
     _has_active_ss = bool(re.search(r'(?:从(?:卡组|手卡|墓地|除外|额外卡组).{0,20}|以.{0,20}?墓地.{0,40})特殊召唤', text))
     if not _has_active_ss:
-        if re.search(r'(?:对方|对手).{0,40}特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
-            return
-        if re.search(r'(?:召唤(?:·反转召唤)?·特殊召唤|特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際))', text):
-            return
+        # P88-FIX-2 extended: before skipping, check if the effect part (after "才能发动")
+        # contains a formal summon keyword (融合召唤/同调召唤/超量召唤/链接召唤/连接召唤/仪式召唤).
+        # If so, the text has an actual summon action even though '特殊召唤' only appears
+        # in the trigger-condition context. Don't skip.
+        _after_activation = text.split('才能发动', 1)[1] if '才能发动' in text else ''
+        _has_formal_summon = bool(re.search(
+            r'融合召唤|同调召唤|超量召唤|链接召唤|连接召唤|仪式召唤', _after_activation
+        ))
+        if not _has_formal_summon:
+            if re.search(r'(?:对方|对手).{0,40}特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際)', text):
+                return
+            if re.search(r'(?:召唤(?:·反转召唤)?·特殊召唤|特殊召唤(?:成功)?(?:时|した|する|の?场合|場合|の?際))', text):
+                return
     scopes = extract_scope(text, card)
 
     # 正规召唤（优先级最高）
