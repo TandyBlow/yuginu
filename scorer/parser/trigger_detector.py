@@ -534,6 +534,8 @@ def _rule_leave_field_events(rule, text, card):
         (r'抽卡(?:时|的场合|阶段)', TC.ON_DRAW),
         (r'被丢弃(?:时|的场合)', TC.ON_DISCARD),
         (r'对方(?:把|怪兽|魔法|陷阱|从|在|卡组|场上|墓地|的效果|手卡).{0,30}(?:发动|召唤|特殊召唤)', TC.ON_OTHER_CARD_ACTIVATE),
+        # P??-FIX: 自身/对方回合有其他卡发动触发——"自己回合有场地魔法卡发动的场合"等
+        (r'(?:自己|对方)回合有[^，。\n]{0,30}发动的场合', TC.ON_OTHER_CARD_ACTIVATE),
         (r'超量素材被取除', TC.ON_DETACHED_AS_XYZ_MATERIAL),
         (r'成为超量素材', TC.ON_ATTACHED_AS_XYZ_MATERIAL),
         # 自身特召触发
