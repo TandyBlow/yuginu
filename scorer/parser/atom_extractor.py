@@ -192,6 +192,15 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             qty = int(qty_m.group(1)) if qty_m else 1
             atoms.append(AtomEffect(type="MILL_HAND", base_value=0.3, quantity=qty,
                                     source_locations={"HAND"}, scopes_groups=mill_scopes))
+        # 自身手卡丢弃（如"自己手卡全部丢弃"）
+        elif re.search(r'手卡.{0,20}(?:丢弃|舍弃)', text):
+            qty_m = re.search(r'(\d+)张', text)
+            qty = int(qty_m.group(1)) if qty_m else 1
+            # "全部"丢弃则估算为3张（平均手牌数）
+            if '全部' in text:
+                qty = max(qty, 3)
+            atoms.append(AtomEffect(type="MILL_HAND", base_value=0.3, quantity=qty,
+                                    source_locations={"HAND"}, scopes_groups=mill_scopes))
         # 从手卡堆墓
         elif re.search(r'从手卡.{0,50}(?:送去墓地|送入墓地|送墓)', text):
             qty_m = re.search(r'(\d+)张', text)
