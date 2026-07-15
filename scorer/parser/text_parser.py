@@ -272,6 +272,13 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
 
         return []
 
+    # P??-FIX: Pendulum Normal Monsters with flavor text (marked by 【怪兽描述】)
+    # treat them like Normal Monsters — return 0 monster effects.
+    if (card.monster_type == MonsterType.PENDULUM
+        and src == ActivationSource.MONSTER_TEXT
+        and '【怪兽描述】' in text):
+        return []
+
 
 
     # 提取选择性HARD_OPT声明
