@@ -223,6 +223,11 @@ def _rule_passive(rule, text, card):
     # 条件性自肃: "没有...的场合，这张卡不能攻击"
     if re.search(r'没有.{0,20}(?:的场合|时).{0,5}这张卡不能', text) and '才能发动' not in text:
         return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+    # PASSIVE immunity: "不受XX影响"/"不会成为XX对象"/"不会被XX破坏"
+    if (re.search(r'(?:不受|不会成为|不会被).{0,40}(?:影响|对象|破坏)', text)
+        and '才能发动' not in text
+        and '可以发动' not in text):
+        return TC.PASSIVE
     # PENDULUM_SCALE_PASSIVE: 灵摆区持续自肃效果（无"发动"关键词、无触发条件）
     # 如"自己不是X属性怪兽不能灵摆召唤"、"自己不是X属性不能灵摆召唤"
     if (card.pendulum_scale is not None
