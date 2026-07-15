@@ -290,7 +290,7 @@ def _rule_passive(rule, text, card):
 
 @register_rule("反转", 4)
 def _rule_flip(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
-    if re.match(r'^反转[：:]', text):
+    if re.match(r'^反转[：∶:]', text):
         return TC.ON_FLIP
     return None
 
