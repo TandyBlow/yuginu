@@ -586,6 +586,8 @@ class AtomType(Enum):
     PASSIVE_CONDITIONAL_SELF_DESTROY = auto()
     RIDER_CANNOT_DIRECT_ATTACK = auto()
     RIDER_CANNOT_ATTACK = auto()
+    # ── 怪兽区域位置移动 ──
+    ZONE_RELOCATE = auto()
 
 
 class CostType(Enum):

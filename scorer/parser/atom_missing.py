@@ -330,6 +330,13 @@ def _extract_missing_atoms(atoms: list, text: str, card):
         atoms.append(AtomEffect(type='FIELD_SPELL_GRANT', base_value=1.5,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
 
+    # ===== ZONE_RELOCATE: 怪兽在主要怪兽区域之间移动位置 =====
+    # Pattern: u300c选自己场上1只「机块」怪兽，那个位置向其他的自己的主要怪兽区域移动u300d
+    # Select a monster on field, move it to another Main Monster Zone.
+    if re.search(r'位置向.{0,30}(?:主要)?怪兽(?:卡)?区域(?:移动|转移)', text):
+        atoms.append(AtomEffect(type='ZONE_RELOCATE', base_value=1.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+
     return atoms
 
 

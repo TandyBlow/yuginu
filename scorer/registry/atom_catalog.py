@@ -257,6 +257,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "TURN_COUNT_ADVANCE":          AtomSpec("TURN_COUNT_ADVANCE", 1.0, "misc", []),
     # ── FIELD_SPELL_GRANT: 场地变成指定场地魔法 ──
     "FIELD_SPELL_GRANT":           AtomSpec("FIELD_SPELL_GRANT", 1.5, "misc", []),
+    # ── ZONE_RELOCATE: 怪兽在主要怪兽区域之间移动位置 ──
+    "ZONE_RELOCATE":               AtomSpec("ZONE_RELOCATE", 1.0, "misc", []),
 }
 
 
