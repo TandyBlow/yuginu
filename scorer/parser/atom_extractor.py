@@ -664,7 +664,7 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(AtomEffect(type='COUNTER_REMOVE', base_value=-0.3, quantity=qty))
     # BOUNCE简化措辞
     if not any(a.type in ('BOUNCE', 'BOUNCE_MASS') for a in atoms):
-        if re.search(r'(?:那只|那些|这些|对方场上).{0,10}(?:回到|返回).{0,5}手卡', text):
+        if re.search(r'(?:那只|那些|这些|对方).{0,15}(?:回到|返回|弹回).{0,8}手卡', text):
             atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner=TargetOwner.OPPONENT))
     # LP_DAMAGE无具体数值
     if re.search(r'(?:给与|受到).*?(?:伤害|效果伤害)', text) and not any(
@@ -1223,9 +1223,9 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
 
     if 'BOUNCE' not in existing and 'BOUNCE_MASS' not in existing:
         # P56-ARCH-2 修复：BOUNCE需要"回到手卡"的上下文中有"对方"说明是对方卡
-        m = re.search(r'(?:对方.{0,10}|.{0,10}对方).{0,10}(?:回到|返回).{0,5}手卡', text)
+        m = re.search(r'(?:对方.{0,10}|.{0,10}对方).{0,15}(?:回到|返回|弹回).{0,8}手卡', text)
         if not m:
-            m = re.search(r'(?:回到|返回).{0,5}手卡', text)
+            m = re.search(r'(?:回到|返回|弹回).{0,8}手卡', text)
             if m:
                 # 检查"对方"是否在回到手卡的附近（20字内），而非散落在文本别处
                 nearby = text[max(0, m.start()-20):m.end()+10]
