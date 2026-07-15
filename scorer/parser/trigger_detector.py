@@ -645,6 +645,23 @@ def _rule_conditional_ignition(rule: TriggerRule, text: str, card: Card) -> Opti
     return None
 
 
+@register_rule("IGNITION_FALLBACK (旧卡无关键词起动效果)", 12.5)
+def _rule_ignition_fallback(rule, text, card):
+    """旧卡无关键词起动效果——文本无「时/场合/回合/阶段/才能发动/可以发动」但有动作动词
+    适用于旧卡用陈述句表述起动效果的模式
+    例：「树叶妖精」(6979239)——装备在这张卡上的1张装备卡送去墓地。对方玩家受到500分的伤害。
+    """
+    if '才能发动' in text or '可以发动' in text:
+        return None
+    if re.search(r'(?:时|的场合|回合|阶段|攻击宣言|伤害计算)', text):
+        return None
+    if re.search(r'(?:只要|若|不受|不会成为|不能被|不能作为|代替|视为)', text):
+        return None
+    if re.search(r'(?:送去墓地|给与[^。，\n]{0,30}伤害|受到[^。，\n]{0,30}伤害)', text):
+        return TC.IGNITION
+    return None
+
+
 @register_rule("IGNITION_FROM_HAND (自身特召)", 13)
 def _rule_ignition_from_hand(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     if re.search(r'(?:这张卡|此卡).{0,10}从手卡特殊召唤', text) and not re.search(r'(?:场合|时|召唤成功)', text):
