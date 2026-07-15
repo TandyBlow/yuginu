@@ -165,11 +165,16 @@ def _rule_conditional_self_destroy(rule, text, card):
 @register_rule("PASSIVE直接攻击", 2)  # 电气长颈鹿等
 def _rule_passive_direct_attack(rule, text, card):
     """「这张卡可以直接攻击」→PASSIVE（永续效果）
-        「这张卡不能直接攻击」→PASSIVE（永续效果·自肃）"""
+        「这张卡不能直接攻击」→PASSIVE（永续效果·自肃）
+        P??-FIX: 「在同1次的战斗阶段中可以作2次攻击」→PASSIVE（永续效果·多段攻击）"""
     if re.search(r'(?:可以|不能)直接攻击', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             # P??-FIX: 「场合」是直接攻击的发动条件（如「的场合，这张卡可以直接攻击」）而非主动触发标记
             # 移除「场合」排除——场合可能是条件状语（直接攻击前出现）而非触发关键词
+            return TC.PASSIVE
+    # P??-FIX: 多段攻击——「这张卡可以作N次攻击」「这张卡可以进行N次攻击」
+    if re.search(r'(?:可以|进行|能).{0,50}(?:[2-9]|两|多|二|三|四|五|六|七|八|九)+(?:次|回).{0,10}攻击', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
             return TC.PASSIVE
     return None
 
