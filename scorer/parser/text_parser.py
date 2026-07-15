@@ -690,6 +690,19 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
 
             effects.append(e)
 
+    # P??-FIX: 当bullet前导段含编号效果标记(①-⑳)且含发动关键词(才能发动/可以发动)时，
+    # 前导段本身是独立效果（如「①：条件才能发动。[动作]」），不应因bullet独立而丢失。
+    # 典型卡例：8778267「渗透融合」— ①融合召唤 + ●授予效果
+    _pre_has_numbered = bool(re.match(r'[\u2460-\u2473][：:]', _preamble_text2))
+    _pre_has_activation = bool(re.search(r'才能发动|可以发动', _preamble_text2))
+    if _pre_has_numbered and _pre_has_activation:
+        _pre_eff = _parse_single_effect(card, _preamble_text2, 0)
+        if _pre_eff:
+            for _idx, _e in enumerate(effects):
+                _e.id = _idx + 2
+            _pre_eff.id = 1
+            effects.insert(0, _pre_eff)
+
     return effects
 
 

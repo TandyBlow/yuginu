@@ -1141,12 +1141,15 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
             elif re.search(r'(?:场合|时)[。，]?\s*这张卡破坏(?!\s*(?:对方|那只|那些|场上))', text):
                 pass
             else:
-                if '全部' in text:
-                    atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
-                else:
-                    is_resp = bool(re.search(
-                        r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
-                    atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
+                # P??-FIX: 纯被动"被...破坏"条件句不计入DESTROY原子
+                # 仅当存在主动破坏表述时才添加DESTROY
+                if re.search(r'(?:把|将|选|选择|那只|那些|这张|对方|场上).{0,20}破坏', text):
+                    if '全部' in text:
+                        atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
+                    else:
+                        is_resp = bool(re.search(
+                            r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
+                        atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
         else:
             if '全部' in text:
                 atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
