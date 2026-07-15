@@ -80,6 +80,12 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             atoms.append(AtomEffect(type=draw_type, base_value=base_val * qty,
                                     quantity=qty, scopes_groups=scopes))
 
+    # A2. 非数字抽卡（如"抽相等数目"——骰子相关变量数量）
+    if not m and not is_negate:
+        if re.search(r'抽.{0,15}数目.{0,5}卡', text):
+            scopes = extract_scope(text, card)
+            atoms.append(AtomEffect(type='DRAW_PURE', base_value=2.0, quantity=3, scopes_groups=scopes))
+
     # B. 检索（§3.2.1 B SEARCH 判定边界）
     # 提取模式：(从卡组|从自己卡组).{0,40}(加入手卡|加手|加入手牌|加入手中)
     # 若无 "抽" 字出现，或出现 "把.*加入"（非"抽"动作）→ SEARCH
@@ -207,6 +213,12 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             qty = int(qty_m.group(1)) if qty_m else 1
             atoms.append(AtomEffect(type="MILL_HAND", base_value=0.3, quantity=qty,
                                     source_locations={"HAND"}, scopes_groups=mill_scopes))
+        # 自己卡组从上面丢弃...去墓地（非标准语序，如第六感）
+        elif re.search(r'(?:自己)?卡组.{0,10}从上面.{0,30}(?:丢弃|舍弃).{0,50}去墓地', text):
+            qty_m = re.search(r'(\d+)张', text)
+            qty = int(qty_m.group(1)) if qty_m else 1
+            atoms.append(AtomEffect(type='MILL_DECK_TOP', base_value=0.6, quantity=qty,
+                                    source_locations={'DECK'}, scopes_groups=mill_scopes))
         # 从自己卡组堆墓
         elif re.search(r'(?:从(?:自己)?卡组).{0,50}(?:送去墓地|送入墓地|送墓)', text):
             qty_m = re.search(r'(\d+)张', text)
@@ -653,7 +665,7 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
     if re.search(r'回到(?:持有者)?(?:的)?额外卡组', text):
         atoms.append(AtomEffect(type='RETURN_TO_EXTRA_DECK', base_value=1.5))
     # DICE_ROLL / COIN_TOSS
-    if re.search(r'掷.*?骰子', text):
+    if re.search(r'(?:掷|丢出).*?骰子', text):
         atoms.append(AtomEffect(type='DICE_ROLL', base_value=0.4))
     if re.search(r'投.*?硬币', text):
         atoms.append(AtomEffect(type='COIN_TOSS', base_value=0.4))
