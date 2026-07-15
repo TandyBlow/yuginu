@@ -1016,6 +1016,13 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
         if '特殊召唤' in text and re.search(r'以.{0,40}灵摆区域.{0,50}为对象.{0,70}特殊召唤', text):
             rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
             atoms.append(AtomEffect(type="SS_FROM_GY", base_value=1.1, source_locations={"FIELD"}, scopes_groups=scopes, rider=rider))
+    # P??-FIX: 隐式魔法与陷阱区域来源——通过"以...魔法与陷阱区域...为对象"目标从句推断
+    # 如"以自己的魔法与陷阱区域1张「宝玉兽」怪兽卡为对象才能发动。那张卡特殊召唤"
+    # 这种句式没有"从魔法与陷阱区域"与"特殊召唤"直接相邻，需要跨句推断来源为FIELD
+    if not _combined_source_handled and not any(a.type.startswith('SS_') for a in atoms):
+        if '特殊召唤' in text and re.search(r'以.{0,40}(?:魔法与陷阱区域|魔陷区域|魔法＆陷阱区域|魔法&陷阱区域).{0,50}为对象.{0,70}特殊召唤', text):
+            rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
+            atoms.append(AtomEffect(type="SS_FROM_GY", base_value=1.1, source_locations={"FIELD"}, scopes_groups=scopes, rider=rider))
     # 装备怪兽卡再特殊召唤（来源推断：场上装备区）
     # 如「选给装备怪兽装备的「异热同心武器」怪兽卡任意数量特殊召唤」
     # 此时卡已作为装备卡在场上，来源为FIELD
@@ -1412,6 +1419,8 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
                     if '除外' in _nearby:
                         _src_locs.add('BANISH')
                     if '灵摆区域' in _nearby or '灵摆区' in _nearby:
+                        _src_locs.add('FIELD')
+                    if '魔法与陷阱区域' in _nearby or '魔陷区域' in _nearby or '魔法&陷阱区域' in _nearby:
                         _src_locs.add('FIELD')
                     # P??-FIX: 不能通常召唤→特殊召唤怪兽隐含来源手卡
                     # YGO规则：特殊召唤怪兽（不能通常召唤）无明确来源说明时，从手卡特殊召唤
