@@ -166,24 +166,24 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
 
     # C. 堆墓（§3.2.1 C MILL 判定边界）
     # ⚠️ 否定词前置检测（P31新增·RISK-1）：在MILL正则匹配前先检查否定词
-    _mill_negation = bool(re.search(r'(?:不能|无法|不可).{0,20}(?:从卡组|从自己卡组|从对手卡组|从对方卡组|从手卡).{0,20}(?:送去墓地|送入墓地|送墓)', text))
+    _mill_negation = bool(re.search(r'(?:不能|无法|不可).{0,40}(?:从卡组|从自己卡组|从对手卡组|从对方卡组|从手卡).{0,40}(?:送去墓地|送入墓地|送墓)', text))
     if not _mill_negation:
         # 提取scope（供scopes_groups使用，区分ARCHETYPE_CARD/ARCHETYPE_MONSTER及源位置）
         mill_scopes = extract_scope(text, card)
         # 对手卡组堆墓（削卡）
-        if re.search(r'从(?:对方|对手)卡组.{0,20}(?:送去墓地|送入墓地|送墓)', text):
+        if re.search(r'从(?:对方|对手)卡组.{0,50}(?:送去墓地|送入墓地|送墓)', text):
             qty_m = re.search(r'(\d+)张', text)
             qty = int(qty_m.group(1)) if qty_m else 1
             atoms.append(AtomEffect(type="MILL_OPPONENT_DECK", base_value=1.8, quantity=qty,
                                     source_locations={"DECK"}, scopes_groups=mill_scopes))
         # 从手卡堆墓
-        elif re.search(r'从手卡.{0,20}(?:送去墓地|送入墓地|送墓)', text):
+        elif re.search(r'从手卡.{0,50}(?:送去墓地|送入墓地|送墓)', text):
             qty_m = re.search(r'(\d+)张', text)
             qty = int(qty_m.group(1)) if qty_m else 1
             atoms.append(AtomEffect(type="MILL_HAND", base_value=0.3, quantity=qty,
                                     source_locations={"HAND"}, scopes_groups=mill_scopes))
         # 从自己卡组堆墓
-        elif re.search(r'(?:从(?:自己)?卡组).{0,20}(?:送去墓地|送入墓地|送墓)', text):
+        elif re.search(r'(?:从(?:自己)?卡组).{0,50}(?:送去墓地|送入墓地|送墓)', text):
             qty_m = re.search(r'(\d+)张', text)
             qty = int(qty_m.group(1)) if qty_m else 1
             # 盲堆：从卡组上面（最上方）
