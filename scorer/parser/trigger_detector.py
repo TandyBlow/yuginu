@@ -395,6 +395,11 @@ def _rule_passive(rule, text, card):
         and '发动' not in text
         and re.search(r'(?:不是|没有).{0,20}(?:不能灵摆召唤|不能特殊召唤|不能召唤)', text)):
         return TC.PENDULUM_SCALE_PASSIVE
+    # PASSIVE: 永续置换效果——"不去[位置]而[动作]"（如"战斗破坏的怪兽不去墓地而除外"）
+    # 匹配「不去墓地而除外」「不去墓地回到卡组」「不去墓地从游戏中除外」等无发动关键词的永续置换效果
+    if re.search(r'不去[^。，\n]{0,15}(?:墓地|手卡|卡组|场上)(?:而|回到|返回|从[^。，\n]{0,15}除外)', text):
+        if '才能发动' not in text and '可以发动' not in text:
+            return TC.PASSIVE
     return None
 
 
