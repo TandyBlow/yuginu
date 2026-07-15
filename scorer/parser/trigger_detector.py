@@ -564,6 +564,8 @@ def _rule_leave_field_events(rule, text, card):
         (r'伤害步骤结束时', TC.ON_DAMAGE_STEP_END),
         (r'伤害计算后', TC.ON_DAMAGE_STEP_AFTER),
         (r'攻击宣言', TC.ON_ATTACK_DECLARED),
+        # 受到攻击触发——"受到...攻击的场合"（如幻影妖精8687195）
+        (r'受到[^。，\n]{0,40}攻击的场合', TC.ON_ATTACK_DECLARED),
         # 送墓触发——从手卡以外/场上/卡组送去墓地的场合
         (r'送去墓地的场合', TC.ON_SENT_TO_GY),
         # 战斗伤害触发——"给与对方战斗伤害时才能发动"等事件型触发
