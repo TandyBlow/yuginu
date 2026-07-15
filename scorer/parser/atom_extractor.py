@@ -274,6 +274,15 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=1.0, quantity=_ss_qty,
                                 source_locations={'HAND'}, scopes_groups=_normal_ss_scopes))
 
+    # E4. 额外通常召唤（EXTRA_NORMAL_SUMMON）
+    # 在通常召唤外增加通召权：如"自己在通常召唤外加上只有1次"
+    # "在通常召唤之外，可以再进行1次通常召唤"
+    # P??-FIX: 匹配"通常召唤外加上"等句式（石蕊的剑士/宝石骑士·斜绿等）
+    if not is_negate and re.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤)', text):
+        _extra_ns_scopes = extract_scope(text, card)
+        atoms.append(AtomEffect(type='EXTRA_NORMAL_SUMMON', base_value=2.5, quantity=1,
+                                scopes_groups=_extra_ns_scopes))
+
     # F. 去除
     _extract_removal(atoms, text, is_negate, card)
 

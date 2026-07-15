@@ -228,6 +228,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     # ── P57-FIX-2: 效果副作用自毁 ──
     "SELF_DESTRUCT_AS_CONSEQUENCE": AtomSpec("SELF_DESTRUCT_AS_CONSEQUENCE", -1.5, "misc", ["ON_DESTROYED"]),
     # ── P51-ARCH-1: 条件性通常召唤成本减免 ──
+    "EXTRA_NORMAL_SUMMON":          AtomSpec("EXTRA_NORMAL_SUMMON", 2.5, "summon", []),
     "NORMAL_SUMMON_COST_REDUCTION":  AtomSpec("NORMAL_SUMMON_COST_REDUCTION", 2.0, "summon", []),
     # ── P51-ARCH-2: 条件性自身行为限制 ──
     "SELF_BEHAVIOR_RESTRICTION":     AtomSpec("SELF_BEHAVIOR_RESTRICTION", -1.2, "misc", []),
