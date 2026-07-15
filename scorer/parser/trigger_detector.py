@@ -165,7 +165,8 @@ def _rule_passive_restrict(rule, text, card):
             return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
     # 自肃模式3: "自己不是「XX」怪兽不能特殊召唤"（无"才能发动"的被动自肃）
     # 例："这张卡的效果发动的回合，自己不是「急袭猛禽」怪兽不能特殊召唤"
-    if re.search(r'自己不是「[^」]+」怪兽不能(?:特殊召唤|召唤)', text):
+    # P??-FIX: 允许"不能"和"特殊召唤"之间有中间文本（如"不能从额外卡组特殊召唤"）
+    if re.search(r'自己不是「[^」]+」怪兽不能[^。，\n]{0,50}?(?:特殊召唤|召唤)', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
     return None
