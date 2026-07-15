@@ -254,6 +254,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "RIDER_CANNOT_ATTACK":          AtomSpec("RIDER_CANNOT_ATTACK", -1.2, "misc", []),
     # ── 1082946: 回合计算前进 ──
     "TURN_COUNT_ADVANCE":          AtomSpec("TURN_COUNT_ADVANCE", 1.0, "misc", []),
+    # ── FIELD_SPELL_GRANT: 场地变成指定场地魔法 ──
+    "FIELD_SPELL_GRANT":           AtomSpec("FIELD_SPELL_GRANT", 1.5, "misc", []),
 }
 
 

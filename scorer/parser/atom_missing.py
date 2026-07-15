@@ -323,7 +323,13 @@ def _extract_missing_atoms(atoms: list, text: str, card):
             meta_effect_scope=_scope_list,
             data_source_layer='L1_D_COMPUTABLE',
         ))
-    
+
+    # ===== FIELD_SPELL_GRANT: field becomes specific field spell =====
+    # Match patterns like u201c场地变成「王家长眠之谷」” (field becomes Necrovalley)
+    if re.search(r'场地变[成位]「[^」]+」', text):
+        atoms.append(AtomEffect(type='FIELD_SPELL_GRANT', base_value=1.5,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+
     return atoms
 
 

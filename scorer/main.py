@@ -161,7 +161,13 @@ def main():
         print(f"{'卡名':<20} {'总分':>6} {'ICP':>5} {'ACC':>5} {'SYN':>5} {'MAT':>5} {'EFF':>5} {'角色'}")
         print(f"{'-'*80}")
         for r in result["cards"]:
-            mat_str = f"{r['D4_MAT']:>5.1f}" if isinstance(r["D4_MAT"], (int, float)) else f"{r['D4_MAT']:>5}"
+            mat_val = r.get('D4_MAT')
+            if mat_val is None:
+                mat_str = "  N/A"
+            elif isinstance(mat_val, (int, float)):
+                mat_str = f"{mat_val:>5.1f}"
+            else:
+                mat_str = f"{str(mat_val):>5}"
             roles_str = ", ".join(r["roles"][:3]) if r["roles"] else "-"
             print(f"{r['card_name']:<20} {r['total']:>6.1f} {r['D1_ICP']:>5.1f} "
                   f"{r['D2_ACC']:>5.1f} {r['D3_SYN']:>5.1f} {mat_str} "

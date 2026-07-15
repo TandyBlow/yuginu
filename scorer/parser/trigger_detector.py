@@ -1365,7 +1365,9 @@ def parse_effect_parts(eff: Effect, text: str):
                 eff.effect_text = parts[0].strip()
                 eff.optional_effect_text = parts[1].strip()
     # 规则6: '的场合，'分割（无才能发动时）
-    elif m := re.match(r'(.+?)的(?:场合|时)(?:，|,)\s*(.+)', text):
+    # P??-FIX: 当文本以"只要"开头（持续/永续效果）时跳过分割，
+    # 因为"的场合"在永续效果中是条件性修正子句，不是发动条件/效果边界
+    elif not text.startswith('只要') and (m := re.match(r'(.+?)的(?:场合|时)(?:，|,)\s*(.+)', text)):
         eff.condition_text = m.group(1)
         eff.effect_text = m.group(2)
     else:
