@@ -1155,7 +1155,7 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         (r'不能把.{0,5}陷阱卡发动', "LOCK_ACTIVATE_TRAP", 2.0),
         (r'不能把魔法.{0,3}陷阱卡发动', "LOCK_ACTIVATE_SPELL_TRAP", 3.0),
         # General effect activation lock: "不能把效果发动" (covers monster/spell/trap effects)
-        (r'不能把.{0,15}效果发动', "LOCK_ACTIVATE_EFFECT", 3.5),
+        (r'不能把.{0,40}效果发动', "LOCK_ACTIVATE_EFFECT", 3.5),
         (r'不能把怪兽特殊召唤', "LOCK_NO_SS_AT_ALL", 4.0),
         (r'不能.{0,80}(?:连接召唤|链接召唤)', "LOCK_SS_LINK", 2.5),
         (r'不能发动「[^」]*?丢弃手卡[^」]*?」', "LOCK_ACTIVATE_DISCARD", 2.0),
