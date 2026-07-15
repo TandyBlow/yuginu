@@ -166,6 +166,14 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     if re.search(r'装备卡.{0,5}转移', text):
         atoms.append(AtomEffect(type='EQUIP_TRANSFER', base_value=1.5,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
+
+    # EQUIP_SELF: 自身当作装备卡使用给己方怪兽装备（P100-FIX: 新增自装备原子）
+    # 例: 「这张卡当作装备卡使用给那只自己怪兽装备」(1295442 冰水艇 霓石海神盔虾①)
+    # 与EQUIP_OPPONENT互斥——EQUIP_SELF仅匹配目标为己方怪兽、无"对方"关键词的情况
+    if re.search(r'当作装备卡使用给.{0,30}装备', text) and '对方' not in text:
+        atoms.append(AtomEffect(type='EQUIP_SELF', base_value=1.0,
+                                 target_owner=TargetOwner.OWN,
+                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== SET_IN_SLOT =====
     # 魔法/陷阱卡直接在场上盖放（非发动）

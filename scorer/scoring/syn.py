@@ -2675,6 +2675,7 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
     # 装备
     "EQUIP_FROM_FIELD_TO_SELF": ["ON_EQUIPPED"],
     "EQUIP_TRANSFER": ["ON_EQUIPPED"],
+    "EQUIP_SELF": ["ON_EQUIPPED"],
     # 攻击宣言锁定
     "ATTACK_LOCK_TARGET": ["ON_ATTACK_DECLARED"],
     # 自毁类

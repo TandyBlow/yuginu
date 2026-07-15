@@ -557,6 +557,7 @@ class AtomType(Enum):
     EQUIP_OPPONENT = auto()
     EQUIP_FROM_FIELD_TO_SELF = auto()
     EQUIP_TRANSFER = auto()
+    EQUIP_SELF = auto()
     SET_IN_SLOT = auto()
     # ── 杂项 ──
     NAME_CHANGE = auto()

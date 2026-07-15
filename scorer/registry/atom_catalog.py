@@ -208,6 +208,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "EQUIP_OPPONENT":           AtomSpec("EQUIP_OPPONENT", 1.5, "equip", []),
     "EQUIP_FROM_FIELD_TO_SELF": AtomSpec("EQUIP_FROM_FIELD_TO_SELF", 1.0, "equip", ["ON_EQUIPPED"]),
     "EQUIP_TRANSFER":           AtomSpec("EQUIP_TRANSFER", 1.5, "equip", ["ON_EQUIPPED"]),
+    "EQUIP_SELF":               AtomSpec("EQUIP_SELF", 1.0, "equip", ["ON_EQUIPPED"]),
     "SET_IN_SLOT":              AtomSpec("SET_IN_SLOT", 1.2, "equip", []),
 
     # ── 杂项 ──
