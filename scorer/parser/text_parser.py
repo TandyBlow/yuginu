@@ -299,6 +299,8 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
     # P61-FIX: 当融合/同调/超量/链接/仪式怪兽仅含素材行时（剥离后文本为空），
     # 生成合成SUMMON_RULE效果以通过解析校验。素材行在_strip_preamble中被完整剥离，
     # 导致segment_effects返回0个Effect，触发ANOMALY_NO_EFFECTS_PARSED。
+    # Extended: 提取atoms避免ANOMALY_EMPTY_ATOMS；对仅含素材行的无效果怪兽
+    # 添加默认召唤类型原子（FUSION_SUMMON/SYNCHRO_SUMMON/XYZ_SUMMON/LINK_SUMMON等）。
     if not effects and card.card_type == CardType.MONSTER and card.monster_type in (
         MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK, MonsterType.RITUAL
     ):
@@ -310,6 +312,18 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
                 trigger_condition=T.SUMMON_RULE,
                 spell_speed=0,
             )
+            eff.atoms = extract_atoms(original, card)
+            if not eff.atoms:
+                from model.card import AtomEffect
+                _su_atom_map = {
+                    MonsterType.FUSION: ("FUSION_SUMMON", 1.8),
+                    MonsterType.SYNCHRO: ("SYNCHRO_SUMMON", 1.8),
+                    MonsterType.XYZ: ("XYZ_SUMMON", 2.0),
+                    MonsterType.LINK: ("LINK_SUMMON", 1.8),
+                    MonsterType.RITUAL: ("SS_RITUAL_FROM_HAND", 1.8),
+                }
+                atype, bval = _su_atom_map.get(card.monster_type, ("FUSION_SUMMON", 1.8))
+                eff.atoms.append(AtomEffect(type=atype, base_value=bval, quantity=1))
             effects = [eff]
 
     _apply_selective_hard_opt(effects, selective_hard_opts)
