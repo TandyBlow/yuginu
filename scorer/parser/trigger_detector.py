@@ -570,7 +570,7 @@ def detect_rule_declaration(text: str, card: Card) -> Optional[Effect]:
         # §2.4.1.9: 不生成 Effect 对象（非效果，不属于效果文本分段）
         # 卡名变更信息已在 Card.treated_as_name 字段中捕获，无需创建 Effect 占位
         return None
-    m = re.search(r'(?:在)?规则上也当作\u300c([^\u300d]+)\u300d卡使用', text)
+    m = re.search(r'(?:在)?规则上也当作\u300c([^\u300d]+)\u300d(?:卡)?使用', text)
     if m:
         archetype_name = m.group(1)
         if archetype_name not in card.archetypes:
