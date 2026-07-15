@@ -642,6 +642,8 @@ def _strip_preamble(text: str, card: Card) -> str:
         r'这张卡不能特殊召唤[。，]?',
         # 条件性召唤限制："XX的场合，这张卡不能召唤·特殊召唤"等
         r'[^。\n]+的场合，这张卡不能(?:召唤·特殊召唤|通常召唤|特殊召唤)[。，]?',
+        # 素材限制："把这张卡作为X的场合，Y不能使用"（如"把这张卡作为同调素材的场合，不是「彼岸」怪兽的同调召唤不能使用"）
+        r'把这张卡作为[^。]+的场合[，,][^。]+不能使用[。，]?',
 
         r'只要这张卡在场上·墓地存在[，,]当作通常怪兽使用[。，]?',
 
@@ -2339,6 +2341,18 @@ def _extract_cardname_frequency(text: str, card: Card) -> str:
         card.frequency_restriction_source = card.name
 
         text = re.sub(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张[。．.]?', '', text).strip()
+
+        return text
+
+    # 格式C：卡名级效果OPT·「卡名」的①②...的效果1回合只能使用1次
+    # 例：「彼岸的恶鬼 鲁比坎泰」的①的效果1回合只能使用1次。
+    m = re.search(r'「([^」]+)」的[\u2460-\u2473]+的?效果1回合只能使用1次[。]?', text)
+
+    if m:
+
+        card.frequency_restriction_source = m.group(1)
+
+        text = text.replace(m.group(0), '').strip()
 
         return text
 
