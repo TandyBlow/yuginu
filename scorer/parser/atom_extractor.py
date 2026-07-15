@@ -511,7 +511,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     # P??-FIX: 扩展匹配「这张卡只要在怪兽区域存在，卡名当作～使用」格式
     #         原模式只匹配「卡名只要在[^存]*存在」或「这张卡的卡名」前缀，
     #         漏配「这张卡只要在…存在，卡名当作」的分句模式
-    if re.search(r'(?:这张卡的卡名|卡名只要在[^存]*存在|这张卡只要在[^存]*存在[，,]卡名)当作\u300c([^\u300d]+)\u300d使用', text):
+    if re.search(r'(?:这张卡的卡名|卡名只要在[^存]*存在|这张卡只要在[^存]*存在[，,]卡名).*?当作\u300c([^\u300d]+)\u300d使用', text):
         atoms.append(AtomEffect(type="NAME_CHANGE", base_value=1.0))
 
     # O. 补充24
