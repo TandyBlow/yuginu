@@ -520,8 +520,28 @@ def _estimate_tributes_for_threshold(threshold: int, threshold_type: str,
 def _populate_cost_scope_constraints(costs: list[CostAtom], text: str):
     """P52-FIX-3/10: 从cost_text中提取目标scope约束
     为每个cost原子填充scope_constraints字段
+
+    自指向cost（卡支付自身，非选择外部卡）不适用scope约束，
+    因为cost总是可支付（如COST_TRIBUTE_SELF：自身在场上即可解放自己）。
     """
+    # 自指向cost类型列表——这些cost不需要scope约束
+    _SELF_COST_TYPES = frozenset({
+        "COST_TRIBUTE_SELF",
+        "COST_BANISH_SELF",
+        "COST_BANISH_SELF_FROM_FIELD",
+        "COST_BANISH_SELF_FROM_GY",
+        "COST_SEND_SELF_TO_GY",
+        "COST_SEND_SELF_TO_GY_FROM_HAND",
+        "COST_SELF_LP_HALF",
+        "COST_LP",
+        "COST_DISCARD",
+        "COST_RETURN_TO_HAND",
+        "COST_REMOVE_COUNTERS",
+    })
     for c in costs:
+        # 自指向cost跳过scope约束提取（卡支付自身，不依赖外部卡）
+        if c.type in _SELF_COST_TYPES:
+            continue
         scopes: list[ScopeCondition] = []
         # 提取cost目标修饰词
         if re.search(r'表侧表示', text):

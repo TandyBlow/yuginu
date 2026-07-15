@@ -1362,15 +1362,18 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
                       "ON_DAMAGE_STEP_CALC", "ON_DAMAGE_STEP_AFTER", "ON_DAMAGE_STEP_END"}
         if tc_str in battle_tcs:
             base *= 0.9
-    # P18修复: 召唤触发自身约束——"这张卡XX召唤成功时"→×0.65
+    # P18修复: 召唤触发自身约束——只有当"这张卡"出现在召唤触发条件中（即此卡自身被召唤时）才应用×0.65折扣
+    # 若"这张卡"仅出现在效果部分（如从墓地特殊召唤自身），则不应应用此折扣（卡19605133）
     summon_tcs = {"ON_SUMMON", "ON_NORMAL_SUMMON", "ON_SYNCHRO_SUMMON", "ON_FUSION_SUMMON",
                   "ON_XYZ_SUMMON", "ON_LINK_SUMMON", "ON_RITUAL_SUMMON", "ON_SPECIAL_SUMMON"}
-    if tc_str in summon_tcs and '这张卡' in (effect.condition_text + effect.effect_text):
-        base *= 0.65  # 自身约束折扣
+    if tc_str in summon_tcs:
+        _full_text = (effect.condition_text or "") + " " + (effect.effect_text or "")
+        if re.search(r'这张卡(?:的)?[^。，\n]{0,10}(?:同调|融合|超量|链接|连接|仪式|通常|特殊)?召唤成功', _full_text):
+            base *= 0.65  # 自身约束折扣
     if effect.alternative_trigger:
         alt_window = 1.0
         for opt in effect.alternative_trigger.triggers:
-            p = opt.timing_window if hasattr(opt, 'timing_window') else opt.get('timing_window', 0.3)
+            p = opt.timing_window if hasattr(opt, "timing_window") else opt.get("timing_window", 0.3)
             alt_window *= (1.0 - p)
         base = 1.0 - alt_window
     return clamp(base, 0.05, 1.0)
