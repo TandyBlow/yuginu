@@ -465,6 +465,8 @@ def _rule_leave_field_events(rule, text, card):
     # 阶段触发："战斗阶段开始时才能发动"等
     phase_events = [
         (r'结束阶段(?:时|的场合|开始|以)', TC.ON_END_PHASE),
+        # P??-FIX: "自己结束阶段发动" / "结束阶段发动" → ON_END_PHASE（卡6285791 邪恶蠕虫兽）
+        (r'结束阶段发动', TC.ON_END_PHASE),
         (r'每次(?:自己的?|对方的?)?结束阶段', TC.ON_END_PHASE),
         (r'准备阶段(?:时|的场合|开始|以)', TC.ON_STANDBY_PHASE),
         (r'每次(?:自己的?|对方的?)?准备阶段', TC.ON_STANDBY_PHASE),
