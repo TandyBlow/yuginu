@@ -506,6 +506,11 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         atoms.append(AtomEffect(type="TAKE_CONTROL_FROM_OPPONENT", base_value=2.5))
     elif re.search(r'(?:控制权|得到这张卡).{0,10}对方', text):
         atoms.append(AtomEffect(type="GIVE_CONTROL_TO_OPPONENT", base_value=-0.5))
+    elif re.search(r'控制权交换', text):
+        # P??-FIX: 控制权交换（双向）——如吸血鬼·红男爵①：支付1000LP，
+        # 以对方场上1只怪兽和这张卡以外的自己场上1只「吸血鬼」怪兽为对象，
+        # 那2只怪兽的控制权交换。视为取得对方怪兽控制权。
+        atoms.append(AtomEffect(type="TAKE_CONTROL_FROM_OPPONENT", base_value=2.5))
 
     # N. 卡名变更
     # P??-FIX: 扩展匹配「这张卡只要在怪兽区域存在，卡名当作～使用」格式
