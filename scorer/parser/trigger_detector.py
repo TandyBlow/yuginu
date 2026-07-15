@@ -298,7 +298,7 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
         return TC.SUMMON_RULE
     # XYZ叠放召唤变体：「这张卡也能从自己场上的...超量怪兽...重叠来超量召唤」
     # PXX-FIX: 支持「在自己场上」变体（如「银河眼光波刃龙」使用「在」而非「从」）
-    if re.search(r'也能(?:在|从)自己场上.{0,30}(?:超量|XYZ|エクシーズ).{0,20}重叠来超量召唤', text):
+    if re.search(r'也能[^。]*?自己场上.{0,30}(?:超量|XYZ|エクシーズ).{0,20}重叠来超量召唤', text):
         return TC.SUMMON_RULE
     # P??-FIX: 通过解放作通常召唤变体——「这张卡也能把N只怪兽解放作召唤」
     # 如「守护神 艾克佐迪亚」①效果：这张卡也能把5只怪兽解放作召唤。
