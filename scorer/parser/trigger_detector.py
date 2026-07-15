@@ -114,8 +114,12 @@ def _rule_conditional_ns_mod(rule, text, card):
 
 @register_rule("PASSIVE条件自毁", 2)  # P50-ARCH-1
 def _rule_conditional_self_destroy(rule, text, card):
-    """「没有场地魔法存在的场合这张卡破坏」"""
+    """「没有场地魔法存在的场合这张卡破坏」或「有XX存在的场合这张卡破坏」"""
     if re.search(r'(?:没有|不存在).{0,20}(?:场合|时).{0,5}这张卡破坏', text):
+        if not re.search(r'才能发动|的场合才能', text):
+            return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
+    # 正向条件：有XX存在的场合这张卡破坏（彼岸的恶鬼 鲁比坎泰等）
+    if re.search(r'有.{0,30}存在的(?:场合|时).{0,5}这张卡破坏', text):
         if not re.search(r'才能发动|的场合才能', text):
             return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
     return None
