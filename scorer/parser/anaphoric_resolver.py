@@ -63,7 +63,7 @@ def find_all_anaphora_in_order(effect_text: str) -> list[dict]:
         (r'那张卡', 'CARD_SINGULAR'),
         (r'那个效果', 'EFFECT_SINGULAR'),
         (r'这(?:些|个)怪兽', 'MONSTER_PLURAL'),
-        (r'这(?:些|张)卡', 'CARD_PLURAL'),
+        (r'这些卡', 'CARD_PLURAL'),
         (r'其', 'GENERIC'),
     ]
     
@@ -353,7 +353,7 @@ def resolve_anaphoric_references(effect_text: str, condition_text: str,
         (r'那张卡', 'CARD_SINGULAR'),
         (r'那个效果', 'EFFECT_SINGULAR'),
         (r'这(?:些|个)怪兽', 'MONSTER_PLURAL'),
-        (r'这(?:些|张)卡', 'CARD_PLURAL'),
+        (r'这些卡', 'CARD_PLURAL'),
         (r'其', 'GENERIC'),
     ]
     
