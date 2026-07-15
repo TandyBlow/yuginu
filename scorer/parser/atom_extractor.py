@@ -938,7 +938,7 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
                 is_resp = bool(re.search(
                     r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
                 atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
-    elif re.search(r'(?:(?:把|将).{0,30}作为.{0,10}超量素材|(?:在.{0,10}下面重叠|重叠在.{0,10}下面|下面重叠)|叠放|叠光|attach\s+.*(?:as|to)\s+.*Xyz\s+Material|エクシーズ素材とする)', text, re.IGNORECASE):
+    if re.search(r'(?:(?:把|将).{0,30}作为.{0,10}超量素材|(?:在.{0,10}下面重叠|重叠在.{0,10}下面|下面重叠)|叠放|叠光|attach\s+.*(?:as|to)\s+.*Xyz\s+Material|エクシーズ素材とする)', text, re.IGNORECASE):
         # 从手卡/墓地叠放作为超量素材（ATTACH_FROM_HAND/GY）
         if re.search(r'手卡|手牌', text):
             atoms.append(AtomEffect(type="RECOVER_TO_FIELD", base_value=0.8, source_locations={"HAND"}))
