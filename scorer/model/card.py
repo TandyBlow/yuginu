@@ -1318,6 +1318,8 @@ class ConditionalAtomGroup:
     对应效果中检测到 ●N张以上：效果 模式时的单个分支。
     """
     threshold: int = 0                                  # 条件阈值
+    threshold_max: Optional[int] = None                 # P??-FIX: 范围上限（N至M张时的M值，单阈值时=None）
+    comparator: str = "gte"                             # P??-FIX: 比较方式 "gte"(≥) / "lte"(≤) / "range"(N至M)
     atoms: list[AtomEffect] = field(default_factory=list)  # 该分支的原子效果列表
     has_optional: bool = False                          # 是否含"可以"
     # P20: 阈值来源推断类型

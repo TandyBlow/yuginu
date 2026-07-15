@@ -700,7 +700,23 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = N
             elif group.threshold_source == ThresholdSource.PRECEDING_SENT_TO_GY_COUNT:
                 expected_count = 2
             k = group.threshold
-            prob = max(0.0, min(1.0, (expected_count - k + 1) / max(expected_count, 1)))
+            # P??-FIX: 根据comparator选择概率公式
+            if group.comparator == "lte":
+                # 以下 (count ≤ N): P = min(1, N/expected)
+                prob = min(1.0, k / max(expected_count, 1))
+            elif group.comparator == "range":
+                # N至M张 (N ≤ count ≤ M)
+                k_max = group.threshold_max if group.threshold_max is not None else k
+                if k_max <= k:
+                    # 单值情况
+                    prob = max(0.0, min(1.0, 1.0 / max(expected_count, 1)))
+                else:
+                    prob_gte_k = max(0.0, min(1.0, (expected_count - k + 1) / max(expected_count, 1)))
+                    prob_gt_kmax = max(0.0, min(1.0, (expected_count - k_max) / max(expected_count, 1)))
+                    prob = max(0.0, prob_gte_k - prob_gt_kmax)
+            else:
+                # gte (默认 ≥): P = (expected - k + 1) / expected
+                prob = max(0.0, min(1.0, (expected_count - k + 1) / max(expected_count, 1)))
             # 计算该分支的标准ICP
             group_icp = 0.0
             for gatom in group.atoms:

@@ -590,11 +590,15 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
 
     # §2.6 规则7/P20修复·新增: 检测●阈值分支——"●N张以上：效果"
     # 解析为 ConditionalAtomGroup 列表，存入单个 Effect.conditional_groups
+    # P??-FIX: 扩展匹配 ●N张以下: 和 ●N至M张: 模式
 
-    # 匹配 ●N张以上（或 ●N张）的阈值分支模式
-    bullets = re.findall(r'[●\*](\d+)张(?:以上)?[：:](.+?)(?=[●\*]|$)', text, re.DOTALL)
+    # 匹配 ●N张以上 / ●N张以下 / ●N至M张 / ●N张 的阈值分支模式
+    bullet_matches = list(re.finditer(
+        r'[●\*](\d+)(?:至(\d+))?张(?:以上|以下)?[：:](.+?)(?=[●\*]|$)',
+        text, re.DOTALL
+    ))
 
-    if bullets:
+    if bullet_matches:
 
         from model.card import ConditionalAtomGroup, ThresholdSource
         from parser.atom_extractor import extract_atoms
@@ -603,8 +607,22 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
         preceding_text = re.split(r'[●\*]', text)[0] if re.search(r'[●\*]', text) else text
 
         groups = []
-        for threshold_str, bt in bullets:
+        for m in bullet_matches:
+            threshold_str = m.group(1)
+            threshold_max_str = m.group(2)
+            bt = m.group(3)
+            full_match_text = m.group(0)
+
             threshold = int(threshold_str)
+            threshold_max = int(threshold_max_str) if threshold_max_str else None
+
+            # 确定比较方式
+            comparator = "gte"  # 默认 ≥
+            if threshold_max is not None:
+                comparator = "range"  # N至M张 (N ≤ count ≤ M)
+            elif '以下' in full_match_text:
+                comparator = "lte"    # N张以下 (count ≤ N)
+
             atoms = extract_atoms(bt.strip(), card)
             has_optional = '可以' in bt
             # 阈值来源推断：检查前段文本（"那之后"之前），而非子弹文本
@@ -617,6 +635,8 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
                 threshold_source = ThresholdSource.PRECEDING_SENT_TO_GY_COUNT
             groups.append(ConditionalAtomGroup(
                 threshold=threshold,
+                threshold_max=threshold_max,
+                comparator=comparator,
                 atoms=atoms,
                 has_optional=has_optional,
                 threshold_source=threshold_source,
