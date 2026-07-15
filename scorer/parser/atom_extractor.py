@@ -290,7 +290,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     # 匹配「从卡组/墓地把...发动」（直接发动·从卡组·墓地把指定カード发动）
     # 例：护宝炮妖战利品 ②「从自己的卡组·墓地把1张「大沙海 黄金戈尔工达」发动」
     if re.search(r'(?:表侧表示放置|盖放|放置).{0,10}(?:魔法与陷阱区域|魔陷区|场上)|(?:魔法与陷阱区域|魔陷区|场上).{0,15}(?:表侧表示放置|盖放|放置)', text) \
-       or re.search(r'从(?:自己)?的?(?:卡组|墓地).{0,40}(?:把|将).*?发动', text):
+       or re.search(r'从(?:自己)?的?(?:手卡(?:[·・]墓地)?|卡组|墓地).{0,40}(?:把|将|选).*?发动', text):
         _extract_place(atoms, text, card)
 
     # E2b. 灵摆区域放置（Pendulum monster self-placement into Pendulum Zone）
