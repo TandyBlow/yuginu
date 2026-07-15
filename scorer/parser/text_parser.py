@@ -296,6 +296,22 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
 
     effects = _segment_text(card, text)
 
+    # P61-FIX: 当融合/同调/超量/链接/仪式怪兽仅含素材行时（剥离后文本为空），
+    # 生成合成SUMMON_RULE效果以通过解析校验。素材行在_strip_preamble中被完整剥离，
+    # 导致segment_effects返回0个Effect，触发ANOMALY_NO_EFFECTS_PARSED。
+    if not effects and card.card_type == CardType.MONSTER and card.monster_type in (
+        MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK, MonsterType.RITUAL
+    ):
+        original = card.effect_text.strip()
+        if original:
+            eff = Effect(
+                id=1,
+                effect_text=original,
+                trigger_condition=T.SUMMON_RULE,
+                spell_speed=0,
+            )
+            effects = [eff]
+
     _apply_selective_hard_opt(effects, selective_hard_opts)
 
     return effects
