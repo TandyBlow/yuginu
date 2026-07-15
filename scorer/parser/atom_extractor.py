@@ -1378,6 +1378,10 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
                     # YGO规则：特殊召唤怪兽（不能通常召唤）无明确来源说明时，从手卡特殊召唤
                     if '不能通常召唤' in _nearby:
                         _src_locs.add('HAND')
+                    # P??-FIX(6764709): Also check original card text since _strip_preamble removes
+                    # "这张卡不能通常召唤。" from the effect text passed to atom extraction.
+                    if '不能通常召唤' in card.effect_text:
+                        _src_locs.add('HAND')
                 if _src_locs:
                     atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=1.0, source_locations=_src_locs))
                 else:
