@@ -174,6 +174,15 @@ def _rule_passive_direct_attack(rule, text, card):
     return None
 
 
+@register_rule("PASSIVE战斗伤害免除", 2)  # 武僧战士等
+def _rule_passive_battle_damage_immunity(rule, text, card):
+    """「这张卡进行战斗使控制者受到的战斗伤害为0」→PASSIVE（永续战斗伤害变更）"""
+    if re.search(r'进行战斗.{0,40}(?:战斗伤害|伤害)(?:变成|[为是])0', text):
+        if not re.search(r'(?:发动|才能)', text):
+            return TC.PASSIVE
+    return None
+
+
 @register_rule("仪式召唤条件", 0)
 def _rule_ritual(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     if re.search(r'\u300c[^\u300d]+\u300d\u964d\u4e34', text):

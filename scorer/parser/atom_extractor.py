@@ -1206,6 +1206,8 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
             atoms.append(AtomEffect(type="LP_DAMAGE_NEGATE", base_value=1.5 * symmetry_mult, scopes_groups=scopes))
         elif re.search(r'(?:那次)?战斗(?:发生的)?(?:对自己的)?(?:战斗)?伤害变成0(?!.*回合)', text):
             atoms.append(AtomEffect(type="LP_DAMAGE_NEGATE", base_value=1.5 * symmetry_mult, scopes_groups=scopes))
+        elif re.search(r'进行战斗.{0,30}战斗伤害[为是]0', text):
+            atoms.append(AtomEffect(type="LP_DAMAGE_NEGATE", base_value=1.5 * symmetry_mult, scopes_groups=scopes))
         elif re.search(r'battle damage.*becomes 0', text):
             atoms.append(AtomEffect(type="LP_DAMAGE_NEGATE", base_value=1.5 * symmetry_mult, scopes_groups=scopes))
         elif re.search(r'戦闘ダメージが０になる', text):
