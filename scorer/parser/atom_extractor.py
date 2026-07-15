@@ -867,7 +867,7 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     # (e.g. "对方把怪兽特殊召唤时", "特殊召唤的场合", "对手が特殊召唤した場合")
     # These describe events involving OTHER monsters, not this card's action.
     # Check: if the text also contains a clear SS action (从+source or 这张卡+SS), don't skip
-    _has_active_ss = bool(re.search(r'(?:从.{0,20}(?:卡组|手卡|墓地|除外|额外卡组).{0,40}|以.{0,20}?墓地.{0,40}|自己的.{0,20}(?:手卡|墓地|除外|卡组).{0,40})特殊召唤', text))
+    _has_active_ss = bool(re.search(r'(?:从.{0,20}(?:卡组|手卡|墓地|除外|额外卡组).{0,40}|以.{0,20}?墓地.{0,40}|自己的.{0,20}(?:手卡|墓地|除外|卡组|额外卡组).{0,40})特殊召唤', text))
     if not _has_active_ss:
         # P88-FIX-2 extended: before skipping, check if the effect part (after "才能发动")
         # contains a formal summon keyword (融合召唤/同调召唤/超量召唤/链接召唤/连接召唤/仪式召唤).
@@ -1322,7 +1322,26 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
             elif '对方场上' in text:
                 atoms.append(AtomEffect(type='SS_FROM_GY', base_value=0.6, source_locations={'GY'}))
             else:
-                atoms.append(AtomEffect(type='SS_UNSPECIFIED', base_value=1.0, source_locations={'UNKNOWN'}))
+                # P??-FIX: Detect SS source locations from nearby text for patterns like
+                # "选1只自己的额外卡组的...或者自己墓地的...特殊召唤" (source via genitive "的", not "从")
+                _ss_pos = text.find('特殊召唤')
+                _src_locs = set()
+                if _ss_pos >= 0:
+                    _nearby = text[max(0, _ss_pos - 100):_ss_pos + 10]
+                    if '额外卡组' in _nearby:
+                        _src_locs.add('EXTRA_DECK')
+                    if re.search(r'(?:自己|对方)?墓地', _nearby):
+                        _src_locs.add('GY')
+                    if '手卡' in _nearby:
+                        _src_locs.add('HAND')
+                    if re.search(r'(?<!额外)卡组', _nearby):
+                        _src_locs.add('DECK')
+                    if '除外' in _nearby:
+                        _src_locs.add('BANISH')
+                if _src_locs:
+                    atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=1.0, source_locations=_src_locs))
+                else:
+                    atoms.append(AtomEffect(type='SS_UNSPECIFIED', base_value=1.0, source_locations={'UNKNOWN'}))
 
         # P18修复: bare SS battle_position（亦处理_extract_misc_atoms中atoms为空的情况）
         # 注意顺序：'里侧守备表示特殊召唤' 必须在 '守备表示特殊召唤' 之前检测
