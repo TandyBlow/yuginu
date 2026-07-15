@@ -254,8 +254,8 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
 
     # J. ATK/DEF
     atk_become = re.search(r'(?:攻击力|ATK).{0,10}(?:变成|变为)(\d+)', text)
-    atk_gain_match = re.search(r'(?:攻击力|ATK).{0,20}(?:上升|提升|增加|变成|变为)', text) or \
-                     re.search(r'(?:上升|提升|增加|变成).{0,20}(?:攻击力|ATK)', text)
+    atk_gain_match = re.search(r'(?:攻击力|ATK).{0,20}(?:上升|提升|增加|下降|降低|变成|变为)', text) or \
+                     re.search(r'(?:上升|提升|增加|下降|降低|变成).{0,20}(?:攻击力|ATK)', text)
     if atk_become:
         target_val = int(atk_become.group(1))
         if card.atk is None:
@@ -272,19 +272,23 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         r'until the end of this turn|until the End Phase|'
         r'ターン終了時まで|エンドフェイズまで'
         is_temp = re.search(temp_kw, text)
+        is_decrease = bool(re.search(r'(?:下降|降低)', text))
         # 真正永久标记
-        is_permanent = bool(re.search(r'只要这张卡在场上(?:表侧表示)?存在.*攻击力上升', text))
+        is_permanent = bool(re.search(r'只要这张卡在场上(?:表侧表示)?存在.*攻击力(?:上升|提升|增加)', text))
         if is_temp:
-            atoms.append(AtomEffect(type="ATK_GAIN_TEMPORARY", base_value=0.25))
+            base_val = -0.25 if is_decrease else 0.25
+            atoms.append(AtomEffect(type="ATK_GAIN_TEMPORARY", base_value=base_val))
         elif is_permanent:
-            atoms.append(AtomEffect(type="ATK_GAIN", base_value=0.38))  # 永久用基本型
+            base_val = -0.38 if is_decrease else 0.38
+            atoms.append(AtomEffect(type="ATK_GAIN", base_value=base_val))  # 永久用基本型
         else:
+            base_val = -0.35 if is_decrease else 0.35
             # 默认：无时限关键词且无"只要"永久标记 → WHILE_ON_FIELD（在场持续）
-            atoms.append(AtomEffect(type="ATK_GAIN_WHILE_ON_FIELD", base_value=0.35))
+            atoms.append(AtomEffect(type="ATK_GAIN_WHILE_ON_FIELD", base_value=base_val))
     
     def_become = re.search(r'(?:守备力|DEF).{0,10}(?:变成|变为)(\d+)', text)
-    def_gain_match = re.search(r'(?:守备力|DEF).{0,20}(?:上升|提升|增加|变成|变为)', text) or \
-                     re.search(r'(?:上升|提升|增加|变成).{0,20}(?:守备力|DEF)', text)
+    def_gain_match = re.search(r'(?:守备力|DEF).{0,20}(?:上升|提升|增加|下降|降低|变成|变为)', text) or \
+                     re.search(r'(?:上升|提升|增加|下降|降低|变成).{0,20}(?:守备力|DEF)', text)
     if def_become:
         target_val = int(def_become.group(1))
         if card.def_value is None:
@@ -295,7 +299,10 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         qty = 3 if '全部' in text else 1
         atoms.append(AtomEffect(type="DEF_BECOME", base_value=base, quantity=qty))
     elif def_gain_match:
+        is_decrease = bool(re.search(r'(?:下降|降低)', text))
         base = 0.20 if re.search(r'直到(?:回合|结束阶段)', text) else 0.30
+        if is_decrease:
+            base = -base
         atoms.append(AtomEffect(type="DEF_GAIN", base_value=base))
 
     # K. 代破（DESTROY_SUBSTITUTE）
