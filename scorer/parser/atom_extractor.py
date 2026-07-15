@@ -233,7 +233,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             _extract_ss(atoms, text, card)
 
     # E2. 放置（PLACE_CARD_TO_FIELD）
-    if re.search(r'(?:表侧表示放置|盖放|放置).{0,10}(?:魔法与陷阱区域|魔陷区|场上)', text):
+    if re.search(r'(?:表侧表示放置|盖放|放置).{0,10}(?:魔法与陷阱区域|魔陷区|场上)|(?:魔法与陷阱区域|魔陷区|场上).{0,15}(?:表侧表示放置|盖放|放置)', text):
         _extract_place(atoms, text, card)
 
     # F. 去除
