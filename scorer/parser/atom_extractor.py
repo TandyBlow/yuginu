@@ -256,8 +256,8 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
 
     # J. ATK/DEF
     atk_become = re.search(r'(?:攻击力|ATK).{0,10}(?:变成|变为)(\d+)', text)
-    atk_gain_match = re.search(r'(?:攻击力|ATK).{0,20}(?:上升|提升|增加|下降|降低|变成|变为)', text) or \
-                     re.search(r'(?:上升|提升|增加|下降|降低|变成).{0,20}(?:攻击力|ATK)', text)
+    atk_gain_match = re.search(r'(?:攻击力|ATK).{0,20}(?:上升|提升|增加|下降|降低|变成|变为|为)', text) or \
+                     re.search(r'(?:上升|提升|增加|下降|降低|变成|为).{0,20}(?:攻击力|ATK)', text)
     if atk_become:
         target_val = int(atk_become.group(1))
         if card.atk is None:
@@ -316,8 +316,8 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             atoms.append(AtomEffect(type="ATK_GAIN_WHILE_ON_FIELD", base_value=base_val))
     
     def_become = re.search(r'(?:守备力|DEF).{0,10}(?:变成|变为)(\d+)', text)
-    def_gain_match = re.search(r'(?:守备力|DEF).{0,20}(?:上升|提升|增加|下降|降低|变成|变为)', text) or \
-                     re.search(r'(?:上升|提升|增加|下降|降低|变成).{0,20}(?:守备力|DEF)', text)
+    def_gain_match = re.search(r'(?:守备力|DEF).{0,20}(?:上升|提升|增加|下降|降低|变成|变为|为)', text) or \
+                     re.search(r'(?:上升|提升|增加|下降|降低|变成|为).{0,20}(?:守备力|DEF)', text)
     if def_become:
         target_val = int(def_become.group(1))
         if card.def_value is None:
