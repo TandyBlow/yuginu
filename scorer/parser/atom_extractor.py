@@ -180,6 +180,12 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             qty = int(qty_m.group(1)) if qty_m else 1
             atoms.append(AtomEffect(type="MILL_OPPONENT_DECK", base_value=1.8, quantity=qty,
                                     source_locations={"DECK"}, scopes_groups=mill_scopes))
+        # 手札破坏（对手手卡丢弃）
+        elif re.search(r'(?:对方|对手)手卡.{0,50}(?:丢弃|舍弃)', text):
+            qty_m = re.search(r'(\d+)张', text)
+            qty = int(qty_m.group(1)) if qty_m else 1
+            atoms.append(AtomEffect(type="MILL_HAND", base_value=0.3, quantity=qty,
+                                    source_locations={"HAND"}, scopes_groups=mill_scopes))
         # 从手卡堆墓
         elif re.search(r'从手卡.{0,50}(?:送去墓地|送入墓地|送墓)', text):
             qty_m = re.search(r'(\d+)张', text)
