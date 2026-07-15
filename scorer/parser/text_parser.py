@@ -1751,7 +1751,7 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
     if re.search(r'(?:在)?规则上也当作「[^」]+」(?:卡)?使用', text):
         return None
-    if re.search(r'(?:这张卡的)?卡名(?:只要在[^存]*存在)?当作「[^」]+」使用', text):
+    if re.search(r'(?:这张卡的卡名(?:只要在[^存]*存在)?|卡名只要在[^存]*存在)当作「[^」]+」使用', text):
         return None
 
 

@@ -442,7 +442,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         atoms.append(AtomEffect(type="GIVE_CONTROL_TO_OPPONENT", base_value=-0.5))
 
     # N. 卡名变更
-    if re.search(r'(?:这张卡的)?卡名当作\u300c([^\u300d]+)\u300d使用', text):
+    if re.search(r'(?:这张卡的卡名|卡名只要在[^存]*存在)当作\u300c([^\u300d]+)\u300d使用', text):
         atoms.append(AtomEffect(type="NAME_CHANGE", base_value=1.0))
 
     # O. 补充24
