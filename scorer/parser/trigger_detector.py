@@ -316,6 +316,10 @@ def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[
         preceding = text[:m.start()]
         if '不能' not in preceding:
             return TC.USE_FACILITATION
+    # PXX-FIX: 素材等级替代效果——"把这张卡在...使用的场合，可以把这张卡的等级当作N星使用"
+    # 如「切割鲨」(7150545) ②
+    if re.search(r'把这张卡在[^。]*使用的场合[，]?\s*可以把这张卡[^。]*当作\d+星', text):
+        return TC.USE_FACILITATION
     return None
 
 
