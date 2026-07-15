@@ -265,9 +265,10 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if re.search(r'(?:表侧表示放置|盖放|放置).{0,10}(?:魔法与陷阱区域|魔陷区|场上)|(?:魔法与陷阱区域|魔陷区|场上).{0,15}(?:表侧表示放置|盖放|放置)', text):
         _extract_place(atoms, text, card)
 
-    # E3. 通常召唤作为效果产出（把N只[条件]怪兽召唤）
-    if not is_negate and re.search(r'把\d+只.{0,30}怪兽召唤', text) and '特殊召唤' not in text:
-        _ss_qty = int(re.search(r'把(\d+)只', text).group(1))
+    # E3. 通常召唤作为效果产出（把N只[条件]怪兽召唤 / 进行N只[条件]怪兽的召唤）
+    if not is_negate and re.search(r'(?:把|进行)\d+只.{0,30}怪兽(?:的)?召唤', text) and '特殊召唤' not in text:
+        _qty_m = re.search(r'(\d+)只', text)
+        _ss_qty = int(_qty_m.group(1)) if _qty_m else 1
         _normal_ss_scopes = extract_scope(text, card)
         atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=1.0, quantity=_ss_qty,
                                 source_locations={'HAND'}, scopes_groups=_normal_ss_scopes))
