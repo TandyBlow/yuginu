@@ -1061,7 +1061,7 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
             atoms.append(AtomEffect(type="BOUNCE", base_value=1.5, scopes_groups=scopes, target_owner=TargetOwner.OPPONENT))
     elif '解放' in text and '对方场' in text:
         atoms.append(AtomEffect(type="TRIBUTE", base_value=2.5))
-    elif '送去墓地' in text and '对方' in text and '破坏' not in text:
+    elif '送去墓地' in text and ('对方' in text or '双方' in text) and '破坏' not in text:
         atoms.append(AtomEffect(type="SEND_TO_GY", base_value=2.0))
     if re.search(r'(?:这张卡|此卡).{0,10}(?:回到持有者手卡|返回手卡|回到手卡)', text) and '才能发动' not in text:
         atoms.append(AtomEffect(type="SELF_RETURN_TO_HAND", base_value=-2.5))
