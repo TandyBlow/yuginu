@@ -178,9 +178,13 @@ def _extract_missing_atoms(atoms: list, text: str, card):
 
     
     # ===== 本轮补充：16条缺失正则 =====
-    # FIELD_ARCHETYPE_LIMIT——字段级场上数量锁（已由trigger_detector作为FIELD_ARCHETYPE_LIMIT分类）
-    # 不生成原子——该约束在card_db.py通过field_slot_limits捕获，在icp.py通过FIELD_STATE_CONSTRAINT惩罚
-    # 不重复创建NEGATIVE_AURA原子以避免双倍扣分
+    # FIELD_ARCHETYPE_LIMIT——字段级场上数量锁
+    # 匹配「XX」怪兽在场上只能有N只表侧表示存在
+    # 约束由card_db.py通过field_slot_limits捕获，icp.py通过FIELD_STATE_CONSTRAINT单独扣分
+    # 此处生成标记原子（base_value=0）以通过ANOMALY_PARTIAL_ATOMS检查
+    if re.search(r'「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在', text):
+        atoms.append(AtomEffect(type='FIELD_ARCHETYPE_LIMIT', base_value=0.0,
+                                data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # 可以作为N只的解放
     m = re.search(r'这张卡可以作为(\d+)只的(?:数量解放|解放|祭品)', text)

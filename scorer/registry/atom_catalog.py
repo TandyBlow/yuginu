@@ -234,6 +234,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "META_EFFECT_GRANT":              AtomSpec("META_EFFECT_GRANT", 3.0, "meta", []),
     # ── P50-FIX-1: 光环型负面PASSIVE ──
     "NEGATIVE_AURA":                 AtomSpec("NEGATIVE_AURA", -1.5, "misc", []),
+    # ── P50-ARCH-1: 字段级场上数量锁（扣分由icp.py FIELD_STATE_CONSTRAINT处理）──
+    "FIELD_ARCHETYPE_LIMIT":           AtomSpec("FIELD_ARCHETYPE_LIMIT", 0.0, "misc", []),
     # ── P50-ARCH-1: 状态条件自毁 ──
     "PASSIVE_CONDITIONAL_SELF_DESTROY": AtomSpec("PASSIVE_CONDITIONAL_SELF_DESTROY", -2.0, "misc", ["ON_DESTROYED"]),
     # ── P46-GAP-5: 不能直接攻击 ──
