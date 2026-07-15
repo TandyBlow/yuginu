@@ -435,11 +435,11 @@ def _rule_leave_field_events(rule, text, card):
     # ===== 事件型触发条件（即使含"才能发动"也是触发，非cost） =====
     # 阶段触发："战斗阶段开始时才能发动"等
     phase_events = [
-        (r'结束阶段(?:时|的场合|开始)', TC.ON_END_PHASE),
+        (r'结束阶段(?:时|的场合|开始|以)', TC.ON_END_PHASE),
         (r'每次(?:自己的|对方的)?结束阶段', TC.ON_END_PHASE),
-        (r'准备阶段(?:时|的场合|开始)', TC.ON_STANDBY_PHASE),
-        (r'战斗阶段(?:时|的场合|开始)', TC.ON_BATTLE_PHASE),
-        (r'主要阶段(?:时|的场合|开始)', TC.ON_MAIN_PHASE),
+        (r'准备阶段(?:时|的场合|开始|以)', TC.ON_STANDBY_PHASE),
+        (r'战斗阶段(?:时|的场合|开始|以)', TC.ON_BATTLE_PHASE),
+        (r'主要阶段(?:时|的场合|开始|以)', TC.ON_MAIN_PHASE),
     ]
     for pat, tc in phase_events:
         if re.search(pat, text):

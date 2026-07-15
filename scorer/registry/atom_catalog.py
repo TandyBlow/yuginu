@@ -164,6 +164,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "ATTACK_REDIRECT":                 AtomSpec("ATTACK_REDIRECT", 1.5, "battle", ["ON_ATTACK_DECLARED"]),
 
     # ── LP ──
+    "LP_HALVE":                 AtomSpec("LP_HALVE", 4.0, "lp", ["ON_LP_CHANGE"]),
     "LP_DAMAGE":                AtomSpec("LP_DAMAGE", 0.5, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"], damage_amount_factor=0.5),
     "LP_DAMAGE_EQUAL_TO_ATK":   AtomSpec("LP_DAMAGE_EQUAL_TO_ATK", 1.0, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"], damage_amount_factor=None),
     "LP_DAMAGE_EFFECT":         AtomSpec("LP_DAMAGE_EFFECT", 0.5, "lp", ["ON_EFFECT_DAMAGE"], damage_amount_factor=0.5),

@@ -341,6 +341,10 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if '回复' in text and '基本分' in text: atoms.append(AtomEffect(type="LP_RECOVER", base_value=0.3))
     if re.search(r'攻击力数值的伤害', text): atoms.append(AtomEffect(type="LP_DAMAGE_EQUAL_TO_ATK", base_value=1.0))
 
+    # I1b. LP halve: "对方基本分变成一半" / "基本分变成一半"
+    if re.search(r'基本分变[成]?一半', text):
+        atoms.append(AtomEffect(type="LP_HALVE", base_value=4.0))
+
     # I2. LP cost negation -- "不支付基本分"/"不需支付基本分" (LP cost waived for activations)
     # Examples: 魔力侧约术 (4259068): "发动魔法卡时不需支付基本分。"
     if re.search(r'(?:不(?:需|需要|用)?|无[需须])支付基本分|基本分(?:不支付|を支払わない)|不用[需需要]?支付基本分', text):
