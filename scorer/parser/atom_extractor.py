@@ -289,7 +289,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     if (_anaphoric_pos >= 0
         and '不能攻击' in text
         and not any(a.type == 'ATTACK_LOCK_TARGET' for a in atoms)
-        and re.search(r'(?:那只|那些|那个).{0,5}(?:怪兽|卡).{0,10}不能攻击', _original_text)):
+        and re.search(r'(?:那只|那些|那个).{0,5}(?:怪兽|卡).{0,20}不能攻击', _original_text)):
         atoms.append(AtomEffect(type="ATTACK_LOCK_TARGET", base_value=1.2))
 
     # I. LP
