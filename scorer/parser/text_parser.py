@@ -282,13 +282,15 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
 
     text = _extract_cardname_frequency(text, card)
 
-    text = _filter_psct_notes(text)
-
     # P28: 提取素材需求结构化数据→存入card.material_requirement（在剥离前进行，因为剥离会移去素材行）
 
     card.material_requirement = _extract_material_requirement(text)
 
     text = _strip_preamble(text, card)
+
+    # 在剥离前导句后进行频率限制行过滤，确保频率句位于行首（前导句可能和频率句在同一行）
+
+    text = _filter_psct_notes(text)
 
     text = re.sub(r'\u300c[^\u300d]+\u300d\u964d\u4e34[\u3002\uff0c]?', '', text).strip()
 
