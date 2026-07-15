@@ -1141,7 +1141,7 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
     elif '送去墓地' in text and ('对方' in text or '双方' in text) and '破坏' not in text:
         atoms.append(AtomEffect(type="SEND_TO_GY", base_value=2.0))
     if re.search(r'(?:这张卡|此卡).{0,10}(?:回到持有者手卡|返回手卡|回到手卡)', text) and '才能发动' not in text:
-        atoms.append(AtomEffect(type="SELF_RETURN_TO_HAND", base_value=-2.5))
+        atoms.append(AtomEffect(type="SELF_RETURN_TO_HAND", base_value=-2.5, target_owner=TargetOwner.OWN))
 
 
 def _extract_negate(atoms: list[AtomEffect], text: str, card: Card):
