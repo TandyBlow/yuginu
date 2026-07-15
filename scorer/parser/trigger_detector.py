@@ -301,7 +301,7 @@ def _rule_handtrap(rule, text, card):
 
 @register_rule("ON_OTHER_CARD_ACTIVATE子类型", 7)
 def _rule_opponent_activate_subtype(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
-    if re.search(r'对方.{0,15}(?:怪兽的效果|怪兽效果).{0,5}发动', text):
+    if re.search(r'对方.{0,15}(?:怪兽的效果|怪兽效果|魔法卡|陷阱卡).{0,5}发动', text):
         return TC.ON_OTHER_CARD_ACTIVATE
     return None
 
@@ -824,7 +824,7 @@ def _crule_spell(rule: ConstraintRule, text: str) -> Optional[TriggerConstraint]
 
 @register_constraint("对方陷阱发动限定", 2)
 def _crule_trap(rule: ConstraintRule, text: str) -> Optional[TriggerConstraint]:
-    if re.search(r'对方把陷阱卡发动', text):
+    if re.search(r'对方(?:的|把)陷阱卡发动', text):
         return TriggerConstraint(constraint_type="OPPONENT_TRAP_ACTIVATION")
     return None
 
