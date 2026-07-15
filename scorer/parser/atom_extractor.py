@@ -790,7 +790,7 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
     # (e.g. "对方把怪兽特殊召唤时", "特殊召唤的场合", "对手が特殊召唤した場合")
     # These describe events involving OTHER monsters, not this card's action.
     # Check: if the text also contains a clear SS action (从+source or 这张卡+SS), don't skip
-    _has_active_ss = bool(re.search(r'(?:从(?:卡组|手卡|墓地|除外|额外卡组).{0,20}|以.{0,20}?墓地.{0,40})特殊召唤', text))
+    _has_active_ss = bool(re.search(r'(?:从.{0,20}(?:卡组|手卡|墓地|除外|额外卡组).{0,20}|以.{0,20}?墓地.{0,40})特殊召唤', text))
     if not _has_active_ss:
         # P88-FIX-2 extended: before skipping, check if the effect part (after "才能发动")
         # contains a formal summon keyword (融合召唤/同调召唤/超量召唤/链接召唤/连接召唤/仪式召唤).
