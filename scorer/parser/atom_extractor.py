@@ -170,7 +170,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
 
     # B2. 卡组最上面放置（从手卡·卡组搜索→放置到卡组顶）
     # 模式: 选[条件]在卡组最上面放置
-    _place_top_re = re.search(r'选.{0,60}在卡组最上面放置', text)
+    _place_top_re = re.search(r'选.{0,60}在(?:自己)?卡组最上面放置', text)
     if _place_top_re and not is_negate:
         place_deck_scopes = extract_scope(text, card)
         place_source_locs = set()
@@ -229,6 +229,12 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             qty = int(qty_m.group(1)) if qty_m else 1
             atoms.append(AtomEffect(type='MILL_DECK_TOP', base_value=0.6, quantity=qty,
                                     source_locations={'DECK'}, scopes_groups=mill_scopes))
+        # 自己卡组最上面翻开送去墓地（无「从」前缀变体，如「自己卡组最上面的卡翻开送去墓地」）
+        elif re.search(r'(?:自己)?卡组.{0,10}(?:最上[方边]|上面).{0,40}(?:送去墓地|送入墓地|送墓)', text):
+            qty_m = re.search(r'(\d+)张', text)
+            qty = int(qty_m.group(1)) if qty_m else 1
+            atoms.append(AtomEffect(type="MILL_DECK_TOP", base_value=0.6, quantity=qty,
+                                    source_locations={"DECK"}, scopes_groups=mill_scopes))
         # 从自己卡组堆墓
         elif re.search(r'(?:从(?:自己)?卡组).{0,50}(?:送去墓地|送入墓地|送墓)', text):
             qty_m = re.search(r'(\d+)张', text)
