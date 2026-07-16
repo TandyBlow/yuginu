@@ -981,10 +981,24 @@ def _extract_ss(atoms: list[AtomEffect], text: str, card: Card):
             r'融合召唤|同调召唤|超量召唤|链接召唤|连接召唤|仪式召唤', _after_activation
         ))
         if not _has_formal_summon:
-            if re.search(r'(?:对方|对手).{0,40}特殊召唤(?:·反转(?:召唤)?)?(?:成功)?(?:的)?(?:时|時|した|する|の?场合|場合|之际|际|の?際|发动)', text):
-                return
-            if re.search(r'(?:召唤(?:·反转召唤)?·特殊召唤(?:·反转(?:召唤)?)?(?:成功)?(?:的)?(?:时|時|した|する|の?场合|場合|之际|际|の?際|发动)|特殊召唤(?:·反转(?:召唤)?)?(?:成功)?(?:的)?(?:时|時|した|する|の?场合|場合|之际|际|の?際|发动))', text):
-                return
+            # P??-FIX: Before skipping, check if the effect part (after "才能发动") contains
+            # "特殊召唤" as an actual SS action (not just in trigger-only context).
+            # Example: "昆虫族·植物族同调怪兽特殊召唤的场合才能发动。这张卡特殊召唤。"
+            # where "特殊召唤" appears in BOTH trigger AND action context.
+            _has_ss_action_in_effect = False
+            if _after_activation and '特殊召唤' in _after_activation:
+                # Check if "特殊召唤" in the effect part appears only in trigger-like suffixes
+                if not re.search(
+                    r'特殊召唤(?:·反转(?:召唤)?)?(?:成功)?(?:的)?(?:时|時|した|する|の?场合|場合|之际|际|の?際)',
+                    _after_activation
+                ):
+                    # Effect part has "特殊召唤" NOT followed by trigger suffix → actual SS action
+                    _has_ss_action_in_effect = True
+            if not _has_ss_action_in_effect:
+                if re.search(r'(?:对方|对手).{0,40}特殊召唤(?:·反转(?:召唤)?)?(?:成功)?(?:的)?(?:时|時|した|する|の?场合|場合|之际|际|の?際|发动)', text):
+                    return
+                if re.search(r'(?:召唤(?:·反转召唤)?·特殊召唤(?:·反转(?:召唤)?)?(?:成功)?(?:的)?(?:时|時|した|する|の?场合|場合|之际|际|の?際|发动)|特殊召唤(?:·反转(?:召唤)?)?(?:成功)?(?:的)?(?:时|時|した|する|の?场合|場合|之际|际|の?際|发动))', text):
+                    return
     scopes = extract_scope(text, card)
 
     # 正规召唤（优先级最高）——仅当关键词在效果动作语境（非触发条件）中才匹配
