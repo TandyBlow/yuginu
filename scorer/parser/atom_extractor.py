@@ -1194,8 +1194,15 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
     if '里侧表示除外' in text:
         atoms.append(AtomEffect(type="BANISH_FACEDOWN", base_value=3.2, scopes_groups=scopes))
     elif re.search(r'除外(?!.*无效)', text):
-        qty_all = 3 if '全部' in text else 1
-        atoms.append(AtomEffect(type="BANISH", base_value=2.5, quantity=qty_all, scopes_groups=scopes))
+        # PXX-FIX: 排除自身惩罚性除外（如"这个效果适用召唤的怪兽在下个回合的结束阶段除外"）
+        # 特征：被动语态（无"把/将"前置）+ 时间延迟 + 对象为自身怪兽 → 非正面去除
+        if (not re.search(r'(?:把|将).{0,20}除外', text) and
+            re.search(r'(?:回合|自己|这张卡|自己的).{0,40}除外', text) and
+            not re.search(r'对方.{0,10}(?:场上|手卡|墓地|卡组|除外)', text)):
+            pass  # 自身惩罚性除外，不创建正面BANISH原子
+        else:
+            qty_all = 3 if '全部' in text else 1
+            atoms.append(AtomEffect(type="BANISH", base_value=2.5, quantity=qty_all, scopes_groups=scopes))
     elif re.search(r'破坏(?!.*无效)', text):
         if re.search(r'双方.{0,10}(?:全部|所有|破坏)', text):
             destroy_target_owner = TargetOwner.BOTH

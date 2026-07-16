@@ -33,8 +33,15 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     # 「只要这张卡在怪兽区域存在，其他的自己怪兽不能攻击宣言」
     # 「只要这张卡在场上存在，对方不能把魔法卡发动」
     # P50-FIX-1a: {0,10}→{0,12} — 「只要这张卡在魔法与陷阱区域存在」(11chars)超出原上限
-    if re.search(r'只要.{0,12}(?:存在|限).{0,20}(?:其他的|其他|对方|自己).{0,15}(?:不能|不可以)', text):
-        if '这张卡' in text[:50]:
+    # PXX-FIX: 当"对方不能"（限制对方）时效果对己方是正面的，不创建NEGATIVE_AURA（负值原子）
+    # 应让 ANTI_CHAIN / LOCK_ACTIVATE_* 等正面原子处理
+    _negative_aura_match = re.search(r'只要.{0,12}(?:存在|限).{0,20}(?:其他的|其他|对方|自己).{0,15}(?:不能|不可以)', text)
+    if _negative_aura_match:
+        # 检查匹配到的限制主体是否为"对方"——限制对方是正面效果，跳过NEGATIVE_AURA
+        _matched_region = _negative_aura_match.group(0)
+        if re.search(r'对方.{0,20}不能', _matched_region):
+            pass  # 限制对方 → 是正面封锁效果，不创建NEGATIVE_AURA
+        elif '这张卡' in text[:50]:
             # 推断aura_type：检查文本是否涉及"攻击宣言"关键词
             _aura_type = ""
             if re.search(r'不能攻击', text):
@@ -111,7 +118,8 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     
     # ===== ANTI_CHAIN =====
     # 「不能对应这张卡的发动把效果发动」
-    if re.search(r'不能对应.{0,10}发动', text):
+    # PXX-FIX: 放宽间隔限制——实际文本间隔可达15+字符（如「不能对应自己的「玄化」怪兽的效果的发动」）
+    if re.search(r'不能对应[^。]*?发动', text):
         atoms.append(AtomEffect(type='ANTI_CHAIN', base_value=3.5, data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== NEGATE_ACTIVATION_AND_DESTROY vs NEGATE_EFFECT_AND_DESTROY 精确区分 =====
