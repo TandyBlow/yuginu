@@ -1442,8 +1442,10 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(AtomEffect(type="RIDER_CANNOT_DIRECT_ATTACK", base_value=-0.8))
     elif re.search(rider_cannot_attack_pat, text):
         atoms.append(AtomEffect(type="RIDER_CANNOT_ATTACK", base_value=-1.2))
-    elif '不能攻击' in text and '直接攻击' not in text and ('对方' in text or '双方' in text):
+    elif re.search(r'不能.{0,40}攻击', text) and '直接攻击' not in text and ('对方' in text or '双方' in text):
         # 对方/双方攻击封锁（区别于骑誓自肃）
+        # 使用正则而非子串'不能攻击'——实际文本中'不能'和'攻击'可能被'向其他怪兽'等分隔
+        # 例：'对方不能向其他怪兽攻击'（卡20934852 海晶少女 水波葵叶船蛸）
         atoms.append(AtomEffect(type="ATTACK_LOCK_TARGET", base_value=1.2))
 
     # Generic SS lock fallback: catch "不能特殊召唤" not matched by source-specific patterns
