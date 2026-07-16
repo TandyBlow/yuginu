@@ -546,7 +546,8 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
 
     # M. 控制权
-    if re.search(r'(?:得到|获得).{0,30}控制权|控制权.{0,30}(?:得到|获得)', text) and '对方' in text:
+    # P??-FIX: 匹配「得到装备怪兽的控制权」句式——"装备怪兽"指代对方怪兽（由前文装备效果确立）
+    if re.search(r'(?:得到|获得).{0,30}控制权|控制权.{0,30}(?:得到|获得)', text) and ('对方' in text or '装备怪兽' in text):
         atoms.append(AtomEffect(type="TAKE_CONTROL_FROM_OPPONENT", base_value=2.5))
     elif re.search(r'(?:控制权|得到这张卡).{0,30}对方', text):
         # P??-FIX: 临时性控制权转移（含“直到…结束阶段”等持续时间关键词）

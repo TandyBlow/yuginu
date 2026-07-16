@@ -184,7 +184,12 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     
     # ===== 装备类 =====
     # EQUIP_OPPONENT: 「把这张卡当作装备卡使用给对方场上的怪兽装备」
+    # P??-FIX: 扩展匹配「当作装备卡使用给那只怪兽装备」句式——当对方出现在文本任意处时
+    #          （条件分句中已确立对方怪兽为目标，效果分句用照应词「那只」回指），仍应归类EQUIP_OPPONENT
     if re.search(r'(?:给|对)对方.{0,10}(?:怪兽|场上).{0,10}装备', text):
+        atoms.append(AtomEffect(type='EQUIP_OPPONENT', base_value=1.5,
+                                target_owner=TargetOwner.OPPONENT, data_source_layer='L0_TEXT_EXTRACTABLE'))
+    elif re.search(r'当作装备卡使用给.{0,30}装备', text) and '对方' in text:
         atoms.append(AtomEffect(type='EQUIP_OPPONENT', base_value=1.5,
                                 target_owner=TargetOwner.OPPONENT, data_source_layer='L0_TEXT_EXTRACTABLE'))
     
@@ -209,11 +214,15 @@ def _extract_missing_atoms(atoms: list, text: str, card):
     # 例: 「这张卡当作装备卡使用给那只自己怪兽装备」(1295442 冰水艇 霓石海神盔虾①)
     # 与EQUIP_OPPONENT互斥——EQUIP_SELF仅匹配目标为己方怪兽、无"对方"关键词的情况
     # 注意: 仅检查效果部分（"才能发动"之后）的"对方"，避免条件中"自己·对方回合"等干扰
-    _equip_text = text.split('才能发动', 1)[1] if '才能发动' in text else text
+    # P??-FIX: 使用正则分割以处理「才能把这张卡发动」「才能从手卡把这张卡发动」等变体
+    _equip_activation_m = re.search(r'才能.*?发动', text)
+    _equip_text = text[_equip_activation_m.end():] if _equip_activation_m else text
     if re.search(r'当作装备卡使用给.{0,30}装备', text) and '对方' not in _equip_text:
-        atoms.append(AtomEffect(type='EQUIP_SELF', base_value=1.0,
-                                 target_owner=TargetOwner.OWN,
-                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
+        # 防止 EQUIP_OPPONENT 已匹配时再添加 EQUIP_SELF（互斥关系）
+        if not any(a.type in ('EQUIP_OPPONENT',) for a in atoms):
+            atoms.append(AtomEffect(type='EQUIP_SELF', base_value=1.0,
+                                     target_owner=TargetOwner.OWN,
+                                     data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== SET_IN_SLOT =====
     # 魔法/陷阱卡直接在场上盖放（非发动）
