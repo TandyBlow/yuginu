@@ -798,6 +798,13 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
              and not re.search(r'(?:从墓地|从除外).{0,30}回到持有者手卡', text) \
              and not re.search(r'(?:装备|当作).{0,20}回到持有者手卡', text):
             atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner=TargetOwner.OPPONENT))
+        # P??-FIX: 照应词解析器移除"那张卡"等前缀后弹回补完
+        # 当照应词解析器移除"那只/那些/这张/那张"等前缀后，"回到手卡"的BOUNCE模式无法匹配
+        # 使用 _original_text 恢复前缀检测，类似 P65-FIX ATTACK_LOCK_TARGET 补完模式
+        elif _anaphoric_pos >= 0 \
+             and re.search(r'回到手卡', text) \
+             and re.search(r'(?:那只|那些|这些|那张|对方).{0,15}(?:回到|返回|弹回).{0,8}手卡', _original_text):
+            atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner=TargetOwner.OPPONENT))
     # LP_DAMAGE无具体数值
     if re.search(r'(?:给与|受到).*?(?:伤害|效果伤害)', text) and not any(
         a.type in ('LP_DAMAGE', 'LP_DAMAGE_EQUAL_TO_ATK') for a in atoms):
