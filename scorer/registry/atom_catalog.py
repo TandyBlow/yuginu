@@ -265,6 +265,8 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "FIELD_SPELL_GRANT":           AtomSpec("FIELD_SPELL_GRANT", 1.5, "misc", []),
     # ── ZONE_RELOCATE: 怪兽在主要怪兽区域之间移动位置 ──
     "ZONE_RELOCATE":               AtomSpec("ZONE_RELOCATE", 1.0, "misc", []),
+    # ── LOCK_HAND_REVEAL: 双方玩家手卡全部持续公开 ──
+    "LOCK_HAND_REVEAL":            AtomSpec("LOCK_HAND_REVEAL", 1.5, "lock", []),
     # ── TURN_SKIP: 跳过对手回合 ──
     "TURN_SKIP_OPPONENT":          AtomSpec("TURN_SKIP_OPPONENT", 5.0, "lock", []),
     # ── BATTLE_PHASE_SKIP_SELF: 跳过自己回合的战斗阶段（自肃/弱点）──

@@ -1348,6 +1348,8 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         (r'不能.{0,20}(?:变更|改变).{0,10}(?:表示形式|表示)', "LOCK_BATTLE_POSITION", 1.8),
         # §4.3: LP免伤原子由下方_exclusive_lp_negate_patterns独占匹配（不在此处添加，避免重复）
 
+        # Hand reveal / hand public: "双方玩家把手卡全部持续公开"
+        (r'玩家把手卡[^。，\n]{0,20}公开', "LOCK_HAND_REVEAL", 1.5),
         # Pendulum summon restrictions (mirrors lock_extractor.py patterns)
         (r'不是(.{1,4})族怪兽不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_RACE", 2.0),
         (r'不是(.+?)怪兽不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_ATTRIBUTE", 2.0),
