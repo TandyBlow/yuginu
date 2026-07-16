@@ -1453,8 +1453,9 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card):
             elif re.search(r'特殊召唤(?:·反转(?:召唤)?)?(?:成功)?(?:的)?(?:时|時|した|する|の?场合|場合|之际|际|の?際|发动)', text):
                 pass
             # P89-FIX: "不能特殊召唤" is a restriction (cannot SS), not an active SS action
-            # but only when it's a self-restriction (not an exception-based player restriction like "不是XX怪兽不能特殊召唤")
-            elif re.search(r'不能.{0,20}特殊召唤', text) and not re.search(r'(?:不是|以外|除了).{0,30}不能.{0,20}特殊召唤', text):
+            # This includes exception-based restrictions like "不是XX怪兽不能特殊召唤"
+            # (e.g. "双方不是地属性怪兽不能特殊召唤" — the card prohibits SS, it does not perform one)
+            elif re.search(r'不能.{0,20}特殊召唤', text):
                 pass
             # P??-FIX: Skip "特殊召唤" in relative clause (passive description, not SS action)
             # Pattern: "这个方法特殊召唤的这张卡", "这个效果特殊召唤的怪兽"
