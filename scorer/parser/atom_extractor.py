@@ -569,7 +569,7 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         atoms.append(AtomEffect(type="NAME_CHANGE", base_value=1.0))
 
     # O. 补充24
-    _extract_misc_atoms(atoms, text, card)
+    _extract_misc_atoms(atoms, text, card, _anaphoric_pos, _original_text)
     _extract_bare_atoms(atoms, text, card)
 
     # P50-P57: 补完所有缺失的15个原子提取
@@ -665,7 +665,7 @@ def _extract_protection(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(AtomEffect(type="TRIBUTE_IMMUNE", base_value=1.5))
 
 
-def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
+def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card, _anaphoric_pos: int = -1, _original_text: str = ""):
     """补充24：提取杂项原子类型"""
     # LEVEL_CHANGE（等级变更）
     # spec: (这张卡的)?(等级|星级)(变成|变为)(\d+)星
