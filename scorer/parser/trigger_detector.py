@@ -411,6 +411,10 @@ def _rule_passive(rule, text, card):
     if re.search(r'不去[^。，\n]{0,15}(?:墓地|手卡|卡组|场上)(?:而|回到|返回|从[^。，\n]{0,15}除外)', text):
         if '才能发动' not in text and '可以发动' not in text:
             return TC.PASSIVE
+    # PXX-FIX: 「当作魔法卡使用」——怪兽作为魔法卡在魔法与陷阱区域盖放的永续效果
+    # 如「古遗物-死镰」(20292186) ① / 「古遗物-环刃」(8873112) ①
+    if re.search(r'当作魔法卡使用', text) and '才能发动' not in text:
+        return TC.PASSIVE
     return None
 
 
