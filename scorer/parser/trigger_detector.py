@@ -576,6 +576,7 @@ def _rule_leave_field_events(rule, text, card):
         (r'这张卡[的]?(?:战斗|攻击)破坏[^。，\n]{0,40}?怪兽[^。，\n]{0,40}?(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
         (r'(?:自己的)?怪兽战斗破坏[^。，\n]{0,40}?怪兽[^。，\n]{0,40}?(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
         (r'被(?:战斗[·.]?效果|战斗|效果)破坏的场合', TC.ON_DESTROYED),
+        (r'被对方破坏(?:的场合|时)', TC.ON_DESTROYED_BY_OPPONENT),
         (r'伤害计算时', TC.ON_DAMAGE_STEP_CALC),
         (r'伤害步骤开始时', TC.ON_DAMAGE_STEP_START),
         (r'伤害步骤结束时', TC.ON_DAMAGE_STEP_END),
@@ -587,6 +588,8 @@ def _rule_leave_field_events(rule, text, card):
         (r'送去墓地的场合', TC.ON_SENT_TO_GY),
         # 战斗伤害触发——"给与对方战斗伤害时才能发动"等事件型触发
         (r'(?:给予|给与).{0,8}战斗伤害', TC.ON_BATTLE_DAMAGE),
+        # 卡片发动触发——"怪兽的效果·魔法·陷阱卡发动时"等（对方/自己/任意方动作触发）
+        (r'(?:怪兽(?:的)?效果[·・]魔法[·・]陷阱卡|魔法[·・]陷阱卡)发动(?:时|的场合)', TC.ON_OTHER_CARD_ACTIVATE),
     ]
     for pat, tc in event_trigger_events:
         if re.search(pat, text):
