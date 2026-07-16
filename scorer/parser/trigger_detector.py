@@ -400,6 +400,12 @@ def _rule_passive(rule, text, card):
         and '才能发动' not in text
         and '可以发动' not in text):
         return TC.PASSIVE
+    # PASSIVE effect target immunity: "不能把...作为效果的对象"（被动效果对象免疫）
+    # 卡例：码丽丝<兵卒>三月兔 20938824 ②“对方不能把有这张卡位于所连接区的「码丽丝」连接怪兽作为效果的对象。”
+    if (re.search(r'不能把[^。，\n]{0,80}作为效果的对象', text)
+        and '才能发动' not in text
+        and '可以发动' not in text):
+        return TC.PASSIVE
     # PENDULUM_SCALE_PASSIVE: 灵摆区持续自肃效果（无"发动"关键词、无触发条件）
     # 如"自己不是X属性怪兽不能灵摆召唤"、"自己不是X属性不能灵摆召唤"
     if (card.pendulum_scale is not None
