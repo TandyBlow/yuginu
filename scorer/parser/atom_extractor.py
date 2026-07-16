@@ -100,7 +100,8 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
     # 若无 "抽" 字出现，或出现 "把.*加入"（非"抽"动作）→ SEARCH
     # 注：.{0,40} 支持复合检索如"从卡组把1张「风灵术」卡或「凭依」魔法·陷阱卡加入手卡"（gap=20）
     #     扩展至40因「维萨斯-阿密哩多罗」：从卡组把有「维萨斯-斯塔弗罗斯特」的卡名记述的1张魔法·陷阱卡加入手卡（gap=28）
-    _search_re = re.search(r'(?:从(?:自己)?卡组).{0,40}(?:加入手卡|加手|加入手牌|加入手中)', text)
+    #     P??-FIX: 扩展至50因「道化一座『排练』」：从卡组把1张「道化一座『排练』」以外的「道化一座」魔法·陷阱卡和1只「道化一座 白脸小丑」加入手卡（gap=42）
+    _search_re = re.search(r'(?:从(?:自己)?卡组).{0,50}(?:加入手卡|加手|加入手牌|加入手中)', text)
     if _search_re and not is_negate:
         # 子类型判定：先检测窄范围（ARCHETYPE/EXACT_NAME等），最后fallback到ANY_CARD
         st = "SEARCH_ANY_CARD"; base = 1.6
