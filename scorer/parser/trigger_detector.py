@@ -389,8 +389,8 @@ def _rule_passive(rule, text, card):
     # 条件性自肃: "没有...的场合，这张卡不能攻击"
     if re.search(r'没有.{0,20}(?:的场合|时).{0,5}这张卡不能', text) and '才能发动' not in text:
         return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
-    # PASSIVE immunity: "不受XX影响"/"不会成为XX对象"/"不会被XX破坏"
-    if (re.search(r'(?:不受|不会成为|不会被).{0,40}(?:影响|对象|破坏)', text)
+    # PASSIVE immunity: "不受XX影响"/"不会成为XX对象"/"不会被XX破坏"/"以...为对象的XX无效"
+    if (re.search(r'(?:不受|不会成为|不会被|以[^。，\n]{0,40}为对象[^。，\n]{0,40}(?:效果)?无效[化]?)', text)
         and '才能发动' not in text
         and '可以发动' not in text):
         return TC.PASSIVE
