@@ -805,7 +805,8 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
     if (re.search(r'(?:向|对).{0,5}(?:怪兽|对方).{0,5}(?:攻击|次).{0,5}(?:2|两|3|三|多)', text) or
         re.search(r'(?:可以|进行|能|作).{0,10}(?:[2-9]|两|多)\d?(?:次|回).{0,5}攻击', text) or
         re.search(r'(?:最多|可以|进行|能).{0,10}(?:[2-9]|两|多)\d?(?:次|回).{0,20}(?:攻击|战斗阶段)', text) or
-        re.search(r'(?:可以|能|进行).{0,30}(?:同样|相同).{0,15}(?:数量|数目).{0,15}攻击', text)) and \
+        re.search(r'(?:可以|能|进行).{0,30}(?:同样|相同).{0,15}(?:数量|数目).{0,15}攻击', text) or
+        re.search(r'(?:战斗阶段|攻击).{0,20}(?:进行|能|变成).{0,10}(?:[2-9]|两|多)\d?(?:次|回)', text)) and \
        not any(a.type == 'MULTI_ATTACK' for a in atoms):
         # P??-FIX: "同样数目" pattern → attacks equal to number of monsters on field
         # Typical field size is 3, so set quantity=3 for this variable-count multi-attack
