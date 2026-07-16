@@ -408,25 +408,39 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
         ) and not bool(re.search(r'选择场上|对方场上', text))
         # 真正永久标记
         is_permanent = bool(re.search(r'只要这张卡在场上(?:表侧表示)?存在.*攻击力(?:上升|提升|增加)', text))
+        # P55-FIX-3: 区分ATK变化目标归属（对方=OPPONENT, 自己=OWN）
+        from model.card import TargetOwner as _TgtOwner
+        _atk_to = _TgtOwner.OPPONENT
+        if re.search(r'自己场上|自己的|自己怪兽', text):
+            _atk_to = _TgtOwner.OWN
+        elif re.search(r'对方场上|对手场上|对手怪兽', text):
+            _atk_to = _TgtOwner.OPPONENT
+        if '双方' in text or '各自' in text:
+            _atk_to = _TgtOwner.BOTH
         if is_temp:
-            if is_decrease and _atk_self_only:
+            # P??-FIX: 检测"攻击力...上升...守备力数值"——ATK上升量等于目标DEF值
+            # 典型如"集中插座(20501450)"：攻击力直到回合结束时上升那个守备力数值
+            # 此类效果价值远高于固定ATK上升(0.25)，基于期望DEF~2000估算
+            if re.search(r'守备力数值', text):
+                base_val = 1.5
+            elif is_decrease and _atk_self_only:
                 base_val = -0.25
             else:
                 base_val = 0.25
-            atoms.append(AtomEffect(type="ATK_GAIN_TEMPORARY", base_value=base_val))
+            atoms.append(AtomEffect(type="ATK_GAIN_TEMPORARY", base_value=base_val, target_owner=_atk_to))
         elif is_permanent:
             if is_decrease and _atk_self_only:
                 base_val = -0.38
             else:
                 base_val = 0.38
-            atoms.append(AtomEffect(type="ATK_GAIN", base_value=base_val))  # 永久用基本型
+            atoms.append(AtomEffect(type="ATK_GAIN", base_value=base_val, target_owner=_atk_to))  # 永久用基本型
         else:
             if is_decrease and _atk_self_only:
                 base_val = -0.35
             else:
                 base_val = 0.35
             # 默认：无时限关键词且无"只要"永久标记 → WHILE_ON_FIELD（在场持续）
-            atoms.append(AtomEffect(type="ATK_GAIN_WHILE_ON_FIELD", base_value=base_val))
+            atoms.append(AtomEffect(type="ATK_GAIN_WHILE_ON_FIELD", base_value=base_val, target_owner=_atk_to))
     
     def_become = re.search(r'(?:守备力|DEF).{0,10}(?:变成|变为)(\d+)', text)
     def_gain_match = re.search(r'(?:守备力|DEF).{0,20}(?:上升|提升|增加|下降|降低|变成|变为|为)', text) or \
@@ -453,17 +467,22 @@ def extract_atoms(text: str, card: Card) -> list[AtomEffect]:
             _def_to = _TgtOwner.BOTH
         atoms.append(AtomEffect(type="DEF_BECOME", base_value=base, quantity=qty, target_owner=_def_to))
     elif def_gain_match:
-        is_decrease = bool(re.search(r'(?:下降|降低)', text))
-        base = 0.20 if re.search(r'直到(?:回合|结束阶段)', text) else 0.30
-        # P62-FIX: 检查目标是否可指向对方怪兽——降低对方DEF为正面收益，不反转符号
-        _def_self_only = (
-            bool(re.search(r'自己场上', text)) or
-            (bool(re.search(r'(?:这张卡|此卡)', text)) and
-             not bool(re.search(r'以外的|以外|之外|其他卡|其他的', text)))
-        ) and not bool(re.search(r'选择场上|对方场上', text))
-        if is_decrease and _def_self_only:
-            base = -base
-        atoms.append(AtomEffect(type="DEF_GAIN", base_value=base))
+        # P??-FIX: 排除"攻击力...上升...守备力数值"模式——该模式是ATK参照DEF值上升，
+        # 而非DEF本身变化（如"集中插座"：攻击力直到回合结束时上升那个守备力数值）
+        if re.search(r'攻击力.{0,40}(?:上升|提升|增加).{0,15}守备力数值', text):
+            pass
+        else:
+            is_decrease = bool(re.search(r'(?:下降|降低)', text))
+            base = 0.20 if re.search(r'直到(?:回合|结束阶段)', text) else 0.30
+            # P62-FIX: 检查目标是否可指向对方怪兽——降低对方DEF为正面收益，不反转符号
+            _def_self_only = (
+                bool(re.search(r'自己场上', text)) or
+                (bool(re.search(r'(?:这张卡|此卡)', text)) and
+                 not bool(re.search(r'以外的|以外|之外|其他卡|其他的', text)))
+            ) and not bool(re.search(r'选择场上|对方场上', text))
+            if is_decrease and _def_self_only:
+                base = -base
+            atoms.append(AtomEffect(type="DEF_GAIN", base_value=base))
 
     # K. 代破（DESTROY_SUBSTITUTE）
     # spec: 需在 cost 之前优先匹配——若语境是"作为代替"而非"才能发动"的cost
