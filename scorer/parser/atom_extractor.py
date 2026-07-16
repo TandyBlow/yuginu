@@ -788,7 +788,7 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(AtomEffect(type='COUNTER_REMOVE', base_value=-0.3, quantity=qty))
     # BOUNCE简化措辞
     if not any(a.type in ('BOUNCE', 'BOUNCE_MASS') for a in atoms):
-        if re.search(r'(?:那只|那些|这些|对方).{0,15}(?:回到|返回|弹回).{0,8}手卡', text):
+        if re.search(r'(?:那只|那些|这些|那张|对方).{0,15}(?:回到|返回|弹回).{0,8}手卡', text):
             atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner=TargetOwner.OPPONENT))
         # P??-FIX: Handle bounce after anaphoric resolver removes "那只/那些/这些" prefix.
         # e.g. "那只怪兽回到持有者手卡" → after removal: "回到持有者手卡"
