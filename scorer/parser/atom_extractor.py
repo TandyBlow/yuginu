@@ -1381,6 +1381,8 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         (r'不是(.+?)怪兽不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_ATTRIBUTE", 2.0),
         (r'不是(.+?)卡不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE", 2.0),
         (r'(?:^|[。，])\s*不能灵摆召唤(?!.*才能发动)', "LOCK_NO_PENDULUM_SS_AT_ALL", 3.0),
+        # §4.3: 场上卡片数量限制——"双方/各自不能超过N张"（如宇宙收缩 20644748）
+        (r'(?:双方|各自).{0,30}(?:不能超过|不能多于|不能超出)(\d+)张', "LOCK_FIELD_SIZE", 2.0),
     ]
     scopes = extract_scope(text, card)
     # 范围判定——symmetry_multiplier

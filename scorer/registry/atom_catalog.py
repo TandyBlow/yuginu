@@ -273,6 +273,9 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "BATTLE_PHASE_SKIP_SELF":      AtomSpec("BATTLE_PHASE_SKIP_SELF", -1.5, "lock", []),
     # ── TRANSFER_MATERIAL: 超量素材转移（怪兽之间移动超量素材）──
     "TRANSFER_MATERIAL":           AtomSpec("TRANSFER_MATERIAL", 1.5, "misc", []),
+
+    # ── LOCK_FIELD_SIZE: 场上卡片数量限制（双方不能超过N张）──
+    "LOCK_FIELD_SIZE":             AtomSpec("LOCK_FIELD_SIZE", 2.0, "lock", []),
 }
 
 
