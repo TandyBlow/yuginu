@@ -681,7 +681,8 @@ def _extract_misc_atoms(atoms: list[AtomEffect], text: str, card: Card):
     # ATTRIBUTE_GRANT_ALL: (自己场上|场上)的怪兽(也?)当作([光暗地水炎风神])属性
     if not any(a.type in ('ATTRIBUTE_GRANT', 'ATTRIBUTE_GRANT_ALL') for a in atoms):
         attr_self_m = re.search(
-            r'(?:这张卡的)?属性(?:也?)(?:变成|变为|当作|也当作|视为)([光暗地水炎风神])属性|'
+            # P??-FIX: 支持「当作「暗」使用」等带括号的格式（如光与暗之龙王）
+            r'(?:这张卡的)?属性(?:也?)(?:变成|变为|当作|也当作|视为)(?:\u300c)?([光暗地水炎风神])(?:\u300d)?(?:属性|使用)|'
             r'这张卡(?:也?)(?:有|拥有).*属性|'
             r"(?:this card's )?[Aa]ttribute (?:also )?(?:becomes|is also treated as)",
             text
