@@ -2,9 +2,9 @@
 scoring/aggregator.py v2 — 五维加权聚合 + 卡组总分 + Combo集成
 """
 
-from __future__ import annotations
 
 from model.card import Card, TriggerCondition
+from typing import Dict, List, Optional
 from probability_tables import WEIGHTS_WITH_OPPONENT, WEIGHTS_WITHOUT_OPPONENT, ICP_SCALE_FACTOR
 from utils import clamp
 from scoring.icp import calculate_icp
@@ -16,9 +16,9 @@ from synergy.combo_search import search_combos, combo_bonus_for_card, ComboSearc
 from database.card_db import CardDatabase
 
 
-def score_card(card: Card, deck: list[Card],
-               opponent_deck: list[Card] | None = None,
-               combo_search_result: ComboSearchResult | None = None) -> dict:
+def score_card(card: Card, deck: List[Card],
+               opponent_deck: Optional[List[Card]] = None,
+               combo_search_result: Optional[ComboSearchResult] = None) -> dict:
     """
     综合评分入口。整合：
     - ICP独立计算（无跨卡依赖）
@@ -93,8 +93,8 @@ def score_card(card: Card, deck: list[Card],
     }
 
 
-def score_deck(deck: list[Card],
-               opponent_decks: list[list[Card]] | None = None,
+def score_deck(deck: List[Card],
+               opponent_decks: Optional[List[List[Card]]] = None,
                enable_combo_search: bool = True) -> dict:
     """对整副卡组评分（含Combo发现）"""
 
@@ -152,13 +152,20 @@ def score_deck(deck: list[Card],
     # 排序
     cards_results.sort(key=lambda x: x["total"], reverse=True)
 
+    # D6 coherence 已移除——卡组级评价由 SYN（基于 combo_search）承担
+    deck_total_raw = deck_total
+
     result = {
         "deck_total": round(deck_total, 1),
+        "deck_total_raw": round(deck_total_raw, 1),
         "card_count": n,
         "cards": cards_results,
         "avg_D1": round(avg_d1, 1), "avg_D2": round(avg_d2, 1),
         "avg_D3": round(avg_d3, 1), "avg_D4": avg_d4 if isinstance(avg_d4, str) else round(avg_d4, 1),
         "avg_D5": round(avg_d5, 1),
+        "avg_D6": 10.0,
+        "coherence_multiplier": 1.0,
+        "coherence_details": {},
         "role_distribution": role_dist,
     }
     if combo_summary:
@@ -177,7 +184,7 @@ def score_deck(deck: list[Card],
     return result
 
 
-def _extract_top_actions(paths: list) -> list[str]:
+def _extract_top_actions(paths: list) -> List[str]:
     """从combo路径中提取最常见的操作"""
     from collections import Counter
     action_counter = Counter()
@@ -187,7 +194,7 @@ def _extract_top_actions(paths: list) -> list[str]:
     return [a for a, _ in action_counter.most_common(5)]
 
 
-def _infer_deck_type(deck: list[Card], cards: list[dict], roles: dict) -> str:
+def _infer_deck_type(deck: List[Card], cards: List[dict], roles: dict) -> str:
     """推断卡组类型"""
     types = []
 
@@ -222,12 +229,12 @@ def _infer_deck_type(deck: list[Card], cards: list[dict], roles: dict) -> str:
 
 
 def score_all_cards_iteratively(
-    deck_D: list[Card],
-    opponent_deck_O: list[Card] | None = None,
-    card_db: CardDatabase | None = None,
+    deck_D: List[Card],
+    opponent_deck_O: Optional[List[Card]] = None,
+    card_db: Optional[CardDatabase] = None,
     max_iterations: int = 5,
     convergence_threshold: float = 0.01,
-) -> dict[str, dict]:
+) -> Dict[str, dict]:
     """
     使用定点迭代求解所有卡的总评分。（spec §补充4 跨维度迭代收敛方案）
 
@@ -242,19 +249,19 @@ def score_all_cards_iteratively(
             if effect.trigger_condition == TriggerCondition.SUMMON_RULE:
                 effect.atoms = []
 
-    icp_scores: dict[str, float] = {}
-    acc_scores: dict[str, float] = {}
+    icp_scores: Dict[str, float] = {}
+    acc_scores: Dict[str, float] = {}
     for C in deck_D:
         icp_scores[C.name] = calculate_icp(C, deck_D)
         acc_scores[C.name] = calculate_acc(C, deck_D)
 
     # 初始化syn为0，由迭代计算实际值
-    syn_scores: dict[str, float] = {C.name: 0.0 for C in deck_D}
+    syn_scores: Dict[str, float] = {C.name: 0.0 for C in deck_D}
 
     all_iterations = []
     for iteration in range(max_iterations):
         max_change = 0.0
-        new_syn_scores: dict[str, float] = {}
+        new_syn_scores: Dict[str, float] = {}
 
         for C in deck_D:
             # 用当前已知的所有卡的ICP和SYN计算C的SYN
@@ -276,7 +283,7 @@ def score_all_cards_iteratively(
             break
 
     # 终轮：用收敛后的SYN计算MAT和EFF，聚合总分
-    results: dict[str, dict] = {}
+    results: Dict[str, dict] = {}
     for C in deck_D:
         mat = calculate_mat(C, opponent_deck_O)
         icp_raw_val = icp_scores[C.name] / ICP_SCALE_FACTOR if icp_scores[C.name] is not None else 0.0
