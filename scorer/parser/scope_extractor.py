@@ -4,7 +4,7 @@ parser/scope_extractor.py — 作用域条件提取
 """
 
 import re
-from typing import List
+from typing import List, Optional, Set
 from model.card import Card, ScopeCondition, ScopeGroup
 
 
@@ -62,9 +62,45 @@ CONTROL_PATTERNS = [
 
 COMPOSITE_SCOPE_PATTERN = r'([·\u30fb].+?)怪兽'
 
+def _detect_negation_in_context(text: str, match_end: int) -> bool:
+    """检测 RACE/ATTRIBUTE 匹配位置附近是否有"以外/之外"否定修饰。
+
+    典型模式：
+    - "念动力族以外的" → 排除念动力族 → NEQ
+    - "光属性以外的"  → 排除光属性 → NEQ
+    - "天使族以外的场上" → 排除天使族 → NEQ
+
+    检测范围：匹配结束位置前后 8 字符内出现"以外/之外"。
+    """
+    window_start = max(0, match_end - 2)
+    window_end = min(len(text), match_end + 8)
+    window = text[window_start:window_end]
+    return bool(re.search(r'以外|之外', window))
+
+
+# 量词/单位前缀——RACE_PATTERNS 的 `([一-鿿]+)族` 贪婪匹配
+# 会把"1只念动力族"里的"只"吃进 RACE 名（→ "只念动力"）。提取后需剥离。
+_QUANTITY_PREFIX_CHARS = set('只张枚个匹器株团群块片类种')
+
+
+def _strip_quantity_prefix(value: str) -> str:
+    """剥离 RACE/ATTRIBUTE value 前的量词字符（如"只念动力"→"念动力"）。"""
+    v = value
+    while v and v[0] in _QUANTITY_PREFIX_CHARS:
+        v = v[1:]
+    return v
+
+
+def _build_race_or_attr(scope_type: str, raw_value: str, text: str, match_end: int) -> ScopeCondition:
+    """构造 RACE/ATTRIBUTE ScopeCondition：剥离量词前缀 + 检测以外否定。"""
+    value = _strip_quantity_prefix(raw_value)
+    op = "NEQ" if _detect_negation_in_context(text, match_end) else "EQ"
+    return ScopeCondition(scope_type=scope_type, value=value, operator=op)
+
+
 # ScopeGroup 对应 spec §3.1 的 ScopeGroup 类，定义于 model/card.py
 
-def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
+def extract_scope(text: str, card: Card) -> List[List[ScopeCondition]]:
     """从文本中提取作用域条件（§3.1）"""
     scopes = []
     primary = []
@@ -83,7 +119,7 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
                 primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.name))
 
     # EXACT_NAME — 字段引用(名字带有「XX」)不应同时加EXACT_NAME
-    archetype_ref_names: set[str] = set()
+    archetype_ref_names: Set[str] = set()
     archetype_keywords = ['字段', '卡名带有', '名字带有']
     for kw in archetype_keywords:
         if kw in text:
@@ -119,14 +155,14 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     for pat in RACE_PATTERNS:
         m = re.search(pat, text)
         if m:
-            primary.append(ScopeCondition(scope_type="RACE", value=m.group(1)))
+            primary.append(_build_race_or_attr("RACE", m.group(1), text, m.end()))
             break
 
     # ATTRIBUTE
     for pat in ATTRIBUTE_PATTERNS:
         m = re.search(pat, text)
         if m:
-            primary.append(ScopeCondition(scope_type="ATTRIBUTE", value=m.group(1)))
+            primary.append(_build_race_or_attr("ATTRIBUTE", m.group(1), text, m.end()))
             break
 
     # LEVEL
@@ -321,7 +357,7 @@ def extract_scope(text: str, card: Card) -> list[list[ScopeCondition]]:
     return scopes if scopes else []
 
 
-def extract_scopes(effect_text: str, card: Card | None = None) -> list[ScopeGroup]:
+def extract_scopes(effect_text: str, card: Optional[Card] = None) -> List[ScopeGroup]:
     """
     extract_scopes — spec §3.1 作用域提取（OR分割封装）
 
@@ -329,7 +365,7 @@ def extract_scopes(effect_text: str, card: Card | None = None) -> list[ScopeGrou
     若 effect_text 含「或者」，则分割为多个 ScopeGroup（OR 语义）；
     否则直接委托给 extract_scopes_from_part。
 
-    返回 list[ScopeGroup]（组间OR，组内AND）。
+    返回 List[ScopeGroup]（组间OR，组内AND）。
     """
     # 先检查是否有 OR 语义
     if '或者' not in effect_text:
@@ -344,7 +380,7 @@ def extract_scopes(effect_text: str, card: Card | None = None) -> list[ScopeGrou
         scopes = extract_scopes_from_part(effect_text)
         return [ScopeGroup(scopes=scopes)] if scopes else [ScopeGroup(scopes=[])]
 
-    groups: list[ScopeGroup] = []
+    groups: List[ScopeGroup] = []
     for part in parts:
         part = part.strip()
         if part:
@@ -354,7 +390,7 @@ def extract_scopes(effect_text: str, card: Card | None = None) -> list[ScopeGrou
     return groups if groups else [ScopeGroup(scopes=[])]
 
 
-def extract_scopes_from_part(text: str) -> list[ScopeCondition]:
+def extract_scopes_from_part(text: str) -> List[ScopeCondition]:
     """
     extract_scopes_from_part — spec §3.1 OR分割子段处理
 
@@ -362,13 +398,13 @@ def extract_scopes_from_part(text: str) -> list[ScopeCondition]:
     由 extract_scopes 在「或者」分割后调用。
     实现 spec ygo_card_scoring_framework.md §3.1 步骤1-10。
     """
-    scopes: list[ScopeCondition] = []
+    scopes: List[ScopeCondition] = []
 
     # 1. 提取种族
     for pattern in RACE_PATTERNS:
         match = re.search(pattern, text)
         if match:
-            scopes.append(ScopeCondition(scope_type="RACE", value=match.group(1)))
+            scopes.append(_build_race_or_attr("RACE", match.group(1), text, match.end()))
             break
 
     # 1.5 提取能力标签（调整/二重/灵魂/反转/卡通/同盟）
@@ -386,7 +422,7 @@ def extract_scopes_from_part(text: str) -> list[ScopeCondition]:
     for pattern in ATTRIBUTE_PATTERNS:
         match = re.search(pattern, text)
         if match:
-            scopes.append(ScopeCondition(scope_type="ATTRIBUTE", value=match.group(1)))
+            scopes.append(_build_race_or_attr("ATTRIBUTE", match.group(1), text, match.end()))
             break
 
     # 3. 提取等级（精确等级）

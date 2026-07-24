@@ -666,7 +666,9 @@ def _scope_matches(atom, target_card):
             # §scope 统一：ARCHETYPE_MONSTER / ARCHETYPE_CARD 与 acc.py/icp.py 同语义，均按字段名命中 target_card.archetypes
             if st in ("ARCHETYPE_MONSTER", "ARCHETYPE_CARD") and sv in target_card.archetypes: return True
             if st == "RACE" and sv == target_card.race: return True
+            if st == "RACE" and getattr(scope,'operator','EQ') == "NEQ" and sv != target_card.race: return True
             if st == "ATTRIBUTE" and sv == target_card.attribute: return True
+            if st == "ATTRIBUTE" and getattr(scope,'operator','EQ') == "NEQ" and sv != target_card.attribute: return True
             if st == "EXACT_NAME" and sv == target_card.name: return True
             if st == "MONSTER_CARD_TYPE_SINGLE" and target_card.monster_type:
                 tm = {'RITUAL':'RITUAL','FUSION':'FUSION','SYNCHRO':'SYNCHRO','XYZ':'XYZ','LINK':'LINK','PENDULUM':'PENDULUM','NORMAL':'NORMAL'}

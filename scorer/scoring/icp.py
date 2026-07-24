@@ -5,7 +5,7 @@ scoring/icp.py v2 — D₁ 单卡强度（增强版）
 
 import re
 from dataclasses import dataclass
-from typing import Optional
+from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition, TimingWord,
@@ -43,7 +43,7 @@ opponent_self_select_patterns = [
 ]
 
 
-def compute_self_select_discount(N_cards: int, zones: list[str], is_mandatory: bool) -> float:
+def compute_self_select_discount(N_cards: int, zones: List[str], is_mandatory: bool) -> float:
     """P44-GAP-3A: 对方自选去除折扣计算（按§3.4.1.1 spec公式）
 
     Args:
@@ -164,7 +164,7 @@ def _marginal_factor_recover(N: int, target_location: str) -> float:
         return N
 
 
-def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck: list[Card] | None = None) -> float:
+def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck: Optional[List[Card]] = None) -> float:
     """P41-8: RIDER_IGNORE_SUMMON_COND 冗余检测。
 
     当"无视召唤条件"修饰器的目标怪兽本身并无召唤条件限制时，
@@ -290,7 +290,7 @@ def normal_monster_icp_path(card: Card) -> float:
     return round(clamp(raw, 0, 10), 1)
 
 
-def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
+def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     """计算D₁ ICP（0~10）
     P52-ARCH-4: deck参数用于cost_as_effect_flag的精确检测
     P37-FIX: 通常怪兽替代ICP路径（§3.4.4）
@@ -307,7 +307,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
 
     # === 怪兽效果（含P45 CHOOSE_ONE max聚合） ===
     # 先计算所有效果的ICP，再按choose_one_group_id分组
-    _eff_icp_cache: list[tuple[Effect, float]] = []
+    _eff_icp_cache: List[Tuple[Effect, float]] = []
     for effect in card.effects:
         if effect.trigger_condition in (
             TriggerCondition.RITUAL_CONDITION,
@@ -320,7 +320,7 @@ def calculate_icp(card: Card, deck: list[Card] | None = None) -> float:
         _eff_icp_cache.append((effect, eff_value))
 
     # P45: CHOOSE_ONE_PER_TURN组效应取max聚合，其余正常求和
-    _choose_one_groups: dict[int, list[float]] = {}
+    _choose_one_groups: Dict[int, List[float]] = {}
     for effect, eff_value in _eff_icp_cache:
         gid = effect.choose_one_group_id
         if gid is not None:
@@ -509,7 +509,7 @@ def _calculate_battle_stat_icp(card: Card) -> float:
     return stat_base * quality * 1.35  # timing: 1.0 × 1.35(主动修正)
 
 
-def calculate_effect_icp(effect: Effect, card: Card, deck: list[Card] | None = None) -> float:
+def calculate_effect_icp(effect: Effect, card: Card, deck: Optional[List[Card]] = None) -> float:
     """计算单个Effect的ICP贡献（公开接口，eff.py 复用）"""
     total = 0.0
     freq_mult = _aggregate_frequency(effect, card)
@@ -1379,7 +1379,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     return clamp(base, 0.05, 1.0)
 
 
-def _calculate_quality(atom: AtomEffect, card: Card, effect: Effect | None = None) -> float:
+def _calculate_quality(atom: AtomEffect, card: Card, effect: Optional[Effect] = None) -> float:
     # P20修复·SEARCH原子不使用quality_multiplier（改用search_precision_multiplier）
     if atom.type and atom.type.startswith("SEARCH"):
         return 1.0
@@ -1610,10 +1610,10 @@ class SharedResourcePool:
     pool_type: str          # "xyz_material" / "counter" / "atk_base" / "equip_slots"
     pool_identifier: str    # 素材类型/指示物名称/装备卡名
     max_capacity: int       # 初始池容量
-    consuming_effects: list[int]  # 消耗此池的效果ID列表
+    consuming_effects: List[int]  # 消耗此池的效果ID列表
 
 
-def detect_shared_resource_pools(card: Card) -> list[SharedResourcePool]:
+def detect_shared_resource_pools(card: Card) -> List[SharedResourcePool]:
     """检测一张卡上的所有共享资源池"""
     pools = []
 
@@ -1697,7 +1697,7 @@ def _shared_resource_penalty(card: Card) -> float:
     return 0.0
 
 
-def apply_shared_resource_penalty(icp_raw: float, card: Card, pools: list[SharedResourcePool]) -> float:
+def apply_shared_resource_penalty(icp_raw: float, card: Card, pools: List[SharedResourcePool]) -> float:
     """应用共享资源池竞争惩罚（§3.4 ISSUE-1 规范版本）
 
     对每个共享资源池，按效果价值排序：
@@ -1752,7 +1752,7 @@ def _self_destruct_design_cost(card: Card) -> float:
 
 # ===== P28: USE_RESTRICTION 惩罚 =====
 
-def _use_restriction_penalty(card: Card, deck: list[Card] | None) -> float:
+def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
     """§4.3: USE_RESTRICTION 使用方式限制惩罚
     惩罚 = base_penalty × conflict_ratio × duration_modifier
     基础 = 0.5 + 0.2×禁止方式数（§4.3 公式）
@@ -1823,7 +1823,7 @@ def _resource_conversion_bonus(card: Card) -> float:
     return 0.0
 
 
-def _extract_costs_for_icp(effect: Effect) -> list[CostAtom]:
+def _extract_costs_for_icp(effect: Effect) -> List[CostAtom]:
     """取effect的costs（兼容同名函数）"""
     return effect.costs
 
@@ -1961,7 +1961,7 @@ def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
     return False
 
 
-def calculate_reachability(C: Card, X: Card, affected_scope: list[ScopeCondition]) -> float:
+def calculate_reachability(C: Card, X: Card, affected_scope: List[ScopeCondition]) -> float:
     """计算卡X被C的元效果覆盖到的概率（§2.3.2.2规范）
 
     - 若affected_scope含FIELD→需要X在场上，reachability = X.ISD / 10.0
@@ -2026,9 +2026,11 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
             return False
         return sv in X.archetypes
     elif st == "RACE":
-        return sv == X.race
+        op = getattr(sc, 'operator', 'EQ')
+        return (sv == X.race) != (op == "NEQ")
     elif st == "ATTRIBUTE":
-        return sv == X.attribute
+        op = getattr(sc, 'operator', 'EQ')
+        return (sv == X.attribute) != (op == "NEQ")
     elif st == "EXACT_NAME":
         return sv == X.name
     elif st == "CARD_TYPE":
@@ -2141,7 +2143,7 @@ def match_single_scope(scope_cond: ScopeCondition, card: Card) -> bool:
     return _scope_condition_matches_card(card, scope_cond)
 
 
-def matches(card_in_deck: Card, scopes_groups: list[list[ScopeCondition]]) -> bool:
+def matches(card_in_deck: Card, scopes_groups: List[List[ScopeCondition]]) -> bool:
     """
     检查card_in_deck是否匹配scopes_groups中的任一ScopeGroup（OR语义）。
 
@@ -2158,7 +2160,7 @@ def matches(card_in_deck: Card, scopes_groups: list[list[ScopeCondition]]) -> bo
     return False
 
 
-def matches_group(card_in_deck: Card, group: list[ScopeCondition]) -> bool:
+def matches_group(card_in_deck: Card, group: List[ScopeCondition]) -> bool:
     """
     检查card_in_deck是否满足group内所有scope条件（AND语义）。
 
@@ -2173,9 +2175,9 @@ def matches_group(card_in_deck: Card, group: list[ScopeCondition]) -> bool:
 
 
 def calculate_meta_effect_value(
-    C: Card, D: list[Card],
+    C: Card, D: List[Card],
     meta_type: MetaEffectType,
-    affected_scope: list[ScopeCondition],
+    affected_scope: List[ScopeCondition],
 ) -> float:
     """计算C的元效果对D中其他卡产生的总价值（§2.3.2.2精确公式）
 
@@ -2188,7 +2190,7 @@ def calculate_meta_effect_value(
     返回: 元效果的总ICP贡献
     """
     total_value = 0.0
-    affected_cards: list[Card] = []
+    affected_cards: List[Card] = []
 
     # 1. 确定受影响卡集合
     for X in D:
@@ -2275,7 +2277,7 @@ def calculate_meta_effect_value(
     return total_value
 
 
-def _calc_meta_effect_synergy(card: Card, deck: list[Card]) -> float:
+def _calc_meta_effect_synergy(card: Card, deck: List[Card]) -> float:
     """SYN阶段完整D-scan元效果价值（§2.3.2.2精确公式）
 
     遍历card的所有元效果原子，对每个元效果使用calculate_meta_effect_value
@@ -2291,7 +2293,7 @@ def _calc_meta_effect_synergy(card: Card, deck: list[Card]) -> float:
     return total
 
 
-def calculate_meta_effect_synergy(C: Card, D: list[Card]) -> float:
+def calculate_meta_effect_synergy(C: Card, D: List[Card]) -> float:
     """§5.10: 计算C的元效果对D中其他卡的协同贡献（spec公开接口）
 
     元效果是"赋能型"TO——C不是直接触发X的效果，
@@ -2332,7 +2334,7 @@ def calculate_meta_effect_synergy(C: Card, D: list[Card]) -> float:
     return meta_synergy
 
 
-def _calc_meta_effect_synergy_non_passive_meta_grant(card: Card, deck: list[Card]) -> float:
+def _calc_meta_effect_synergy_non_passive_meta_grant(card: Card, deck: List[Card]) -> float:
     """扫描非PASSIVE_META_GRANT效果中的meta_effect_type原子（兜底路径）"""
     total = 0.0
     for effect in card.effects:
@@ -2348,7 +2350,7 @@ def parse_meta_effect_grant(effect: Effect) -> Optional[dict]:
     """§5.10 spec: 从effect中提取元效果信息（meta.meta_type, meta.affected_scope）
 
     从effect的atoms中查找第一个带meta_effect_type的atom，
-    返回 {"meta_type": MetaEffectType, "affected_scope": list[ScopeCondition]}。
+    返回 {"meta_type": MetaEffectType, "affected_scope": List[ScopeCondition]}。
     若无任何atom携带meta_effect_type，返回None。
 
     与原detect_passive_meta_grant的区别：后者从原始文本检测元效果模式
@@ -2364,7 +2366,7 @@ def parse_meta_effect_grant(effect: Effect) -> Optional[dict]:
     return None
 
 
-def scope_matches(X: Card, affected_scope: list[ScopeCondition]) -> bool:
+def scope_matches(X: Card, affected_scope: List[ScopeCondition]) -> bool:
     """§5.10 spec: 检查卡X是否匹配元效果的affected_scope范围
 
     对affected_scope中的每条ScopeCondition逐一检查，
@@ -2424,12 +2426,12 @@ def estimate_combat_value_gain(X: Card, meta: dict) -> float:
 
 # ===== 共享OPT检测辅助函数（§2.5 spec对齐） =====
 
-def detect_shared_opt_effects(card: Card) -> list[list[Effect]]:
+def detect_shared_opt_effects(card: Card) -> List[List[Effect]]:
     """检测卡片的共享OPT效果组，返回效果组列表。
     每组中所有effect共享同一次使用次数（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）。
     例：自奏之阶（Crescendo）→ ①和②共享OPT → [[eff_1, eff_2]]
     """
-    shared_groups: dict[int, list[Effect]] = {}
+    shared_groups: Dict[int, List[Effect]] = {}
     for eff in card.effects:
         if eff.shared_opt_group is not None:
             gid = eff.shared_opt_group
@@ -2437,7 +2439,7 @@ def detect_shared_opt_effects(card: Card) -> list[list[Effect]]:
     return list(shared_groups.values())
 
 
-def extract_affected_effect_numbers(card: Card) -> list[int]:
+def extract_affected_effect_numbers(card: Card) -> List[int]:
     """从卡片文本中提取共享OPT声明的受影响的编号列表。
     如"这个卡名的①②的效果1回合只能有1次使用其中任意1个" → [1, 2]
     """
@@ -2455,13 +2457,13 @@ def extract_affected_effect_numbers(card: Card) -> list[int]:
 extract_affected_numbers_from_freq_text = extract_affected_effect_numbers
 
 
-def _shared_opt_adjustment(card: Card, deck: list[Card] | None = None) -> float:
+def _shared_opt_adjustment(card: Card, deck: Optional[List[Card]] = None) -> float:
     """共享OPT（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）
     效果组使用max聚合+flexibility_bonus而非求和。
     同时填充card.effect_group_icp[group_id] = aggregated_value。
     §2.5 spec对齐: 设置shared_opt_detected/icp_aggregation_mode/aggregation_mode。
     """
-    shared_groups: dict[int, list[Effect]] = {}
+    shared_groups: Dict[int, List[Effect]] = {}
     for effect in card.effects:
         if effect.shared_opt_group is not None:
             gid = effect.shared_opt_group
@@ -2534,7 +2536,7 @@ def _check_post_destruct_synergy(card: Card, atom: AtomEffect) -> bool:
 # ===== §3.4.4 P56-ARCH-3: 指名卡依赖度评估 =====
 
 
-def extract_exact_names(text: str) -> set[str]:
+def extract_exact_names(text: str) -> Set[str]:
     """从效果/成本文本中提取精确卡名引用（「XX」格式）
 
     排除字段引用模式：「XX」后跟怪兽/卡/魔法/陷阱等→字段引用而非精确卡名。
@@ -2556,7 +2558,7 @@ def extract_exact_names(text: str) -> set[str]:
     return names
 
 
-def compute_base_ICP(card: Card, deck: list[Card] | None = None) -> float:
+def compute_base_ICP(card: Card, deck: Optional[List[Card]] = None) -> float:
     """计算C在不考虑任何指名卡依赖时的完整ICP
 
     与calculate_icp同义——ICP计算本身不内嵌指名卡依赖折扣
@@ -2653,7 +2655,7 @@ def infer_required_location(card: Card, card_name: str) -> str:
     return "DECK"  # 默认
 
 
-def named_card_dependency_score(card: Card, deck: list[Card]) -> list[NamedCardDependencyProfile]:
+def named_card_dependency_score(card: Card, deck: List[Card]) -> List[NamedCardDependencyProfile]:
     """评估C对EXACT_NAME指定卡的依赖程度及条件ICP衰减（§3.4.4 spec）
 
     扫描C的全部效果文本：
@@ -2686,7 +2688,7 @@ def named_card_dependency_score(card: Card, deck: list[Card]) -> list[NamedCardD
     base_ICP = compute_base_ICP(card, deck)
 
     # 预计算每个effect的ICP用于dependent_value
-    effect_icp_map: dict[int, float] = {}
+    effect_icp_map: Dict[int, float] = {}
     for effect in card.effects:
         if effect.id >= 0:
             effect_icp_map[effect.id] = calculate_effect_icp(effect, card, deck)
@@ -2848,7 +2850,7 @@ def _cost_reuse_bonus(card: Card) -> float:
 # ===== P52-ARCH-4: cost_as_effect自动检测 =====
 
 # cost事件→常见触发条件映射（用于ICP阶段的保守估算）
-_COST_EVENT_TO_COMMON_TRIGGERS: dict[str, list[str]] = {
+_COST_EVENT_TO_COMMON_TRIGGERS: Dict[str, List[str]] = {
     "SEND_TO_GY": ["ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OWN", "ON_DESTROYED"],
     "DESTROY": ["ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_DESTROYED_BY_OWN"],
     "TRIBUTE": ["ON_TRIBUTED"],
@@ -2860,7 +2862,7 @@ _COST_EVENT_TO_COMMON_TRIGGERS: dict[str, list[str]] = {
 }
 
 
-def _detect_cost_as_effect(card: Card, deck: list[Card] | None = None):
+def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
     """P52-ARCH-4: "成本即价值"型卡片检测
     检测规则：effect产出价值<0.5 且 cost动作可通过TI桥接触发≥1个D中卡
     
@@ -2880,8 +2882,8 @@ def _detect_cost_as_effect(card: Card, deck: list[Card] | None = None):
         return
     
     # 收集cost产生的TI事件及其期望触发的触发条件
-    cost_trigger_conditions: set[str] = set()
-    cost_event_types: set[str] = set()
+    cost_trigger_conditions: Set[str] = set()
+    cost_event_types: Set[str] = set()
     for eff in card.effects:
         for cost in eff.costs:
             for event in cost.triggers_ti_events:
@@ -2893,7 +2895,7 @@ def _detect_cost_as_effect(card: Card, deck: list[Card] | None = None):
     detected = False
     if deck is not None:
         # 精确检测：统计D中有多少卡可被cost的TI事件触发
-        triggered_cards: set[int] = set()
+        triggered_cards: Set[int] = set()
         for other in deck:
             if other.name == card.name:
                 continue
@@ -2938,7 +2940,7 @@ def _detect_cost_as_effect(card: Card, deck: list[Card] | None = None):
         card.cost_as_effect_flag = True
 
 
-def apply_cost_as_effect_modifications(card: Card, deck: list[Card] | None = None):
+def apply_cost_as_effect_modifications(card: Card, deck: Optional[List[Card]] = None):
     """P52-ARCH-4: 当C被标记为cost_as_effect_type时，对评分管线的多处修改。
 
     应在_detect_cost_as_effect之后调用。
@@ -2976,7 +2978,7 @@ def apply_cost_as_effect_modifications(card: Card, deck: list[Card] | None = Non
 
 # ===== P56-FIX-4: scope_driven_named_card_requirement =====
 
-def scope_driven_named_card_requirement(card: Card, deck: list[Card]) -> dict:
+def scope_driven_named_card_requirement(card: Card, deck: List[Card]) -> dict:
     """P56-FIX-4: 因效果scope指名特定卡名产生的隐式卡组建设成本
     
     区别于SUMMON_RULE中的显式named_card_must_include（硬出场条件），
@@ -2986,9 +2988,9 @@ def scope_driven_named_card_requirement(card: Card, deck: list[Card]) -> dict:
           (b) 效果文本中用「卡名」精确指代特定卡
           (c) 若这些指名卡片不在D中，该卡价值急剧下降
     
-    返回: {'penalty': float, 'named_cards_missing': list[str], 'slot_cost': float}
+    返回: {'penalty': float, 'named_cards_missing': List[str], 'slot_cost': float}
     """
-    named_card_reqs: dict[str, float] = {}  # 卡名→依赖度
+    named_card_reqs: Dict[str, float] = {}  # 卡名→依赖度
     
     # 扫描所有效果的scope中的EXACT_NAME引用
     for effect in card.effects:
@@ -3043,7 +3045,7 @@ def scope_driven_named_card_requirement(card: Card, deck: list[Card]) -> dict:
 
 # ===== P56-FIX-5: named_card_cost_dependency =====
 
-def named_card_cost_dependency(card: Card, deck: list[Card]) -> dict[str, float]:
+def named_card_cost_dependency(card: Card, deck: List[Card]) -> Dict[str, float]:
     """P56-FIX-5: cost availability对指名卡依赖的联动折扣
     
     当cost的scope约束为EXACT_NAME类型时，cost的availability因子必须同时反映：
@@ -3053,16 +3055,16 @@ def named_card_cost_dependency(card: Card, deck: list[Card]) -> dict[str, float]
     
     公式：P(cost_available) = P(card_in_D) × P(card_in_location | card_in_D) × P(card_not_yet_consumed | card_in_D)
     
-    返回: dict[cost_type_or_name -> P(cost_available)]
+    返回: Dict[cost_type_or_name -> P(cost_available)]
     """
     from probability_tables import NAMED_CARD_LOCATION_PROB
     
-    result: dict[str, float] = {}
+    result: Dict[str, float] = {}
     
     for effect in card.effects:
         for cost in effect.costs:
             # 收集此cost涉及的所有指名卡
-            named_cards: set[str] = set()
+            named_cards: Set[str] = set()
             target_location: str = "DECK"  # 默认所需位置
             
             if cost.scope and cost.scope.scope_type == "EXACT_NAME":
@@ -3121,7 +3123,7 @@ def named_card_cost_dependency(card: Card, deck: list[Card]) -> dict[str, float]
 
 # ===== P56-FIX-1: deckbuilding_availability recompute from D =====
 
-def recompute_deckbuilding_availability_from_deck(card: Card, deck: list[Card]):
+def recompute_deckbuilding_availability_from_deck(card: Card, deck: List[Card]):
     """P56-FIX-1/P56-FIX-5: 当D数据可得时，重新计算CostAtom的deckbuilding_availability
     
     对于scope为EXACT_NAME的cost，基于D中实际卡数设置精确值：
@@ -3138,7 +3140,7 @@ def recompute_deckbuilding_availability_from_deck(card: Card, deck: list[Card]):
     for effect in all_effects:
         for cost in effect.costs:
             # 收集指名卡
-            named_cards: set[str] = set()
+            named_cards: Set[str] = set()
             if cost.scope and cost.scope.scope_type == "EXACT_NAME":
                 named_cards.add(cost.scope.value)
             for sc in cost.scope_constraints:

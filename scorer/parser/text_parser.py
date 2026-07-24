@@ -10,11 +10,11 @@ parser/text_parser.py — 效果文本分段入口
 
 import re
 
-from typing import Optional
+from typing import Dict, List, Optional
 
 from model.card import (
 
-    Card, CardType, MonsterType, Effect, TriggerCondition,
+    Card, CardType, MonsterType, SpellType, Effect, TriggerCondition,
 
     FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
 
@@ -72,7 +72,7 @@ T = TriggerCondition  # shorthand
 
 
 
-def segment_effects(card: Card) -> list[Effect]:
+def segment_effects(card: Card) -> List[Effect]:
 
     """主入口：将卡片效果文本分段并解析为Effect对象列表
 
@@ -154,7 +154,7 @@ def segment_effects(card: Card) -> list[Effect]:
 
 
 
-def _detect_stat_resolution_path(card: Card, monster_effects: list[Effect], pendulum_effects: list[Effect]):
+def _detect_stat_resolution_path(card: Card, monster_effects: List[Effect], pendulum_effects: List[Effect]):
 
     """P53-ARCH-7: 扫描所有效果，检测可确定ATK/DEF的原子
 
@@ -258,7 +258,7 @@ def _detect_stat_resolution_path(card: Card, monster_effects: list[Effect], pend
 
 
 
-def _segment_effect_text(card: Card, text: str, src: ActivationSource = ActivationSource.MONSTER_TEXT) -> list[Effect]:
+def _segment_effect_text(card: Card, text: str, src: ActivationSource = ActivationSource.MONSTER_TEXT) -> List[Effect]:
 
     """通用效果文本分段管线——怪兽效果和灵摆效果共用"""
 
@@ -296,10 +296,11 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
     text = _strip_preamble(text, card)
 
     # 在剥离前导句后进行频率限制行过滤，确保频率句位于行首（前导句可能和频率句在同一行）
+    # 注意：必须先剥离「XX」降临 等行首前导文本（包括 降临 召唤条件行），
+    # 否则其后的频率句因位于同一行首位置被 「占位」 而导致 freq_effect 等 ^-anchored 模式无法匹配。
+    text = re.sub(r'\u300c[^\u300d]+\u300d[^。，\n]*?\u964d\u4e34[^。，\n]*[\u3002\uff0c]?', '', text).strip()
 
     text = _filter_psct_notes(text)
-
-    text = re.sub(r'\u300c[^\u300d]+\u300d[^。，\n]*?\u964d\u4e34[^。，\n]*[\u3002\uff0c]?', '', text).strip()
 
     effects = _segment_text(card, text)
 
@@ -321,7 +322,6 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
             )
             eff.atoms = extract_atoms(original, card)
             if not eff.atoms:
-                from model.card import AtomEffect
                 _su_atom_map = {
                     MonsterType.FUSION: ("FUSION_SUMMON", 1.8),
                     MonsterType.SYNCHRO: ("SYNCHRO_SUMMON", 1.8),
@@ -331,6 +331,24 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
                 }
                 atype, bval = _su_atom_map.get(card.monster_type, ("FUSION_SUMMON", 1.8))
                 eff.atoms.append(AtomEffect(type=atype, base_value=bval, quantity=1))
+            effects = [eff]
+
+    # P??-FIX: Handle Ritual Spell cards whose effect text (after preamble stripping)
+    # contains only the tribute requirement (“必须把场上·手卡合计3星以上的卡作为祭品”) with no SS keyword.
+    # The ritual preamble 「XX」降临必要 is stripped earlier, leaving text that
+    # doesn’t match any atom pattern, resulting in ANOMALY_EMPTY_ATOMS.
+    if card.card_type == CardType.SPELL and card.spell_type == SpellType.RITUAL and (not effects or all(len(e.atoms) == 0 for e in effects)):
+        original = card.effect_text.strip()
+        if original:
+            eff = Effect(
+                id=1,
+                effect_text=original,
+                trigger_condition=T.IGNITION,
+                spell_speed=1,
+            )
+            eff.atoms = extract_atoms(original, card)
+            if not eff.atoms:
+                eff.atoms.append(AtomEffect(type='SS_RITUAL_FROM_HAND', base_value=1.8, quantity=1))
             effects = [eff]
 
     _apply_selective_hard_opt(effects, selective_hard_opts)
@@ -424,7 +442,7 @@ def _filter_psct_notes(text: str) -> str:
 
 
 
-def _segment_text(card: Card, text: str) -> list[Effect]:
+def _segment_text(card: Card, text: str) -> List[Effect]:
 
     """按编号/CHOOSE_ONE/此外分段"""
 
@@ -453,8 +471,89 @@ def _segment_text(card: Card, text: str) -> list[Effect]:
 
         if len(parts) > 1:
 
-            segments = [p.strip() for p in parts if p.strip()]
+            # P??-FIX: 检查"此外"前的部分是否仅为发动cost/条件（无实际效果动作）
 
+            # 若仅含cost动作+才能发动，且无效果结果关键词，则合并为一个效果
+
+            # 典型：烈焰加农炮-三叉戟式(21420702) — "把自己场上XX送去墓地才能发动。此外，..."
+
+            _pre_text = parts[0].strip()
+
+            # cost-only sentence patterns: actions that affect the player's own cards as activation cost
+
+            _cost_action_re = re.compile(
+
+                r'(?:支付[^。]*?基本分'
+
+                r'|(?:把|让|将)自己[^。]*?(?:送去墓地|解放|除外|丢弃|破坏|回到|支付)'
+
+                r'|(?:把|让|将)(?:自己)?[^。，]*?(?:手卡|卡组|墓地)[^。，]*?(?:送去墓地|解放|除外|丢弃|破坏|回到|支付)'
+
+                r'|从(?:自己)?[^。]*?(?:手卡|卡组|墓地|场上)[^。]*?(?:送去墓地|解放|除外|丢弃|破坏|支付|回到)'
+
+                r')'
+
+            )
+
+            # effect result keywords: actions that target opponent or generate advantage
+
+            _effect_action_re = re.compile(
+
+                r'(?:给与[^。]*?(?:对方|对手)'
+
+                r'|(?:对方|对手)[^。]*?(?:破坏|除外|丢弃|抽|特殊召唤|无效|加入)'
+
+                r'|抽[卡\d]|加入手卡'
+
+                r'|特殊召唤[^。，]*?$'
+
+                r')'
+
+            )
+
+            _is_preamble = (
+
+                bool(re.search(r'才能发动[。，]?\s*$', _pre_text))
+
+                and bool(_cost_action_re.search(_pre_text))
+
+                and not _effect_action_re.search(_pre_text)
+
+            )
+
+            if _is_preamble:
+
+                segments = [text.strip()]  # 合并所有部分为一个效果
+
+            else:
+
+                segments = [p.strip() for p in parts if p.strip()]
+
+                # P??-FIX: Split "此外" segments containing mixed IGNITION + TRIGGER
+                # sentences (e.g. "1回合1次，LP恢复。场上...的场合，效果。")
+                _refined = []
+                for seg in segments:
+                    subs = [s.strip() for s in seg.split('。') if s.strip()]
+                    if len(subs) > 1:
+                        # Detect independent IGNITION sentence followed by TRIGGER sentence
+                        split_indices = set()
+                        for i in range(len(subs) - 1):
+                            if ('1回合1次' in subs[i] and '的场合' in subs[i+1]
+                                and not subs[i+1].startswith('这个效果')
+                                and not subs[i+1].startswith('那个效果')):
+                                split_indices.add(i)
+                        if split_indices:
+                            current = subs[0]
+                            for i in range(1, len(subs)):
+                                if i - 1 in split_indices:
+                                    _refined.append(current)
+                                    current = subs[i]
+                                else:
+                                    current += '。' + subs[i]
+                            _refined.append(current)
+                            continue
+                    _refined.append(seg)
+                segments = _refined
 
 
     if not segments and text:
@@ -463,11 +562,14 @@ def _segment_text(card: Card, text: str) -> list[Effect]:
 
 
 
-    effects: list[Effect] = []
+    effects: List[Effect] = []
 
     for idx, seg in enumerate(segments):
 
-        choose = re.search(r'从以下的?效果中?(?:选择|选)(\d+)个(?:发动|适用)', seg)
+        # CHOOSE_ONE 检测："从以下选择N个...发动/适用/使用"
+        # 允许"效果"缺失（"从以下选择1个"而非"从以下效果中选择1个"）
+        # 允许"选择N个"与"发动/适用/使用"之间隔最多 30 字符（如霍丽苏"选择1个，把那属性...发动"）
+        choose = re.search(r'从以下(?:的?效果?中?)?(?:选择|选)(\d+)个.{0,30}?(?:发动|适用|使用)', seg)
 
         has_bullets = bool(re.search(r'[●\*]', seg))
 
@@ -556,7 +658,7 @@ def _segment_text(card: Card, text: str) -> list[Effect]:
 
 
 
-def _parse_choose_one(card: Card, text: str, choose_match) -> list[Effect]:
+def _parse_choose_one(card: Card, text: str, choose_match) -> List[Effect]:
     # §2.6 规则9/P45新增·GAP-1修复: ●bullet CHOOSE_ONE——多选一子Effect
     # 每个●子项视为一个独立子Effect，frequency_restriction强制设为CHOOSE_ONE_PER_TURN
     # ICP聚合时取max(各子项ICP)而非求和
@@ -593,7 +695,7 @@ def _parse_choose_one(card: Card, text: str, choose_match) -> list[Effect]:
 
 
 
-def _parse_bullets(card: Card, text: str) -> list[Effect]:
+def _parse_bullets(card: Card, text: str) -> List[Effect]:
 
     # §2.6 规则7/P20修复·新增: 检测●阈值分支——"●N张以上：效果"
     # 解析为 ConditionalAtomGroup 列表，存入单个 Effect.conditional_groups
@@ -686,6 +788,16 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
                 _e.trigger_condition = T.IGNITION
             return [_e]
 
+    # P??-FIX: 选择列表描述性子弹检测——当前导文本含"选以下的"时，
+    # 子弹为选择列表项而非独立效果（如"七皇升格(23153227)"的选择列表）
+    # 合并整个文本为一个效果
+    if re.search(r'选以下的', _preamble_text2):
+        _e = _parse_single_effect(card, text, 1)
+        if _e:
+            if _e.trigger_condition == T.UNKNOWN:
+                _e.trigger_condition = T.IGNITION
+            return [_e]
+
     _has_activation = bool(re.search(r'才能发动|可以发动', _preamble_text2))
     if _has_activation:
         _any_independent = False
@@ -718,6 +830,10 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
            re.search(r'\d+次(?:都是)?[表里]的场合', text):
             preamble_ignition = True
 
+    # 检测前导段（首个●前的文本）的触发条件，用于子弹继承
+    # 典型场景："这张卡在主要阶段反转的场合发动。以下效果各适用。" → ON_FLIP
+    _preamble_tc = detect_trigger(_preamble_text2, card) if _preamble_text2 else T.UNKNOWN
+
     effects = []
 
     for i, bt in enumerate(bullets):
@@ -726,9 +842,17 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
 
         if e:
 
+            # 子弹继承前导段的触发条件
+            # 1) IGNITION优先：前导段含"才能发动/可以发动"且子弹UNKNOWN→IGNITION
             if e.trigger_condition == T.UNKNOWN and preamble_ignition:
 
                 e.trigger_condition = T.IGNITION
+
+            # 2) 非IGNITION触发继承：前导段有明确触发条件时覆盖所有子弹
+            #    （子弹文本可能含"对方场上...特殊召唤"等导致误检测的效果动作描述词）
+            elif _preamble_tc is not None and _preamble_tc not in (T.UNKNOWN, T.IGNITION):
+
+                e.trigger_condition = _preamble_tc
 
             effects.append(e)
 
@@ -746,7 +870,7 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
     _pre_has_activation = bool(re.search(r'才能发动|可以发动', _preamble_text2))
     if _pre_has_numbered and _pre_has_activation:
         _pre_eff = _parse_single_effect(card, _preamble_text2, 0)
-        if _pre_eff:
+        if _pre_eff and _pre_eff.atoms:
             for _idx, _e in enumerate(effects):
                 _e.id = _idx + 2
             _pre_eff.id = 1
@@ -758,7 +882,7 @@ def _parse_bullets(card: Card, text: str) -> list[Effect]:
 
 
 
-def _parse_numbered(card: Card, text: str) -> list[Effect]:
+def _parse_numbered(card: Card, text: str) -> List[Effect]:
 
     segments = re.split(r'(?=[\u2460-\u2473])', text)
 
@@ -794,6 +918,8 @@ def _strip_preamble(text: str, card: Card) -> str:
         r'从[^。]+?才能特殊召唤[。，]?',
         # 泛用召唤条件剩余句："自己墓地的光属性怪兽是5只的场合才能特殊召唤"等
         r'[^。\n]+?的场合才能特殊召唤[。，]?',
+        # 泛用通常召唤条件句："把自己场上3只怪兽解放的场合才能通常召唤"等
+        r'[^。\n]+?的场合才能通常召唤[。，]?',
         # 「XX」YY效果才能特殊召唤（如「结合术」魔法·陷阱卡的效果才能特殊召唤）
         r'\u300c[^\u300d]+\u300d[^。\n]*?才能特殊召唤[。，]?',
         # 把..除外的场合才能从..特殊召唤（"才能"在"从"之前的语序变体）
@@ -810,8 +936,6 @@ def _strip_preamble(text: str, card: Card) -> str:
         r'这张卡[^。]*?场合才能作为[^。]*?素材[。，]?',
         # 条件性召唤限制："XX的场合，这张卡不能召唤·特殊召唤"等
         r'[^。\n]+的场合，这张卡不能(?:召唤·特殊召唤|通常召唤|特殊召唤)[。，]?',
-        # 素材限制："把这张卡作为X的场合，Y不能使用"（如"把这张卡作为同调素材的场合，不是「彼岸」怪兽的同调召唤不能使用"）
-        r'把这张卡作为[^。]+的场合[，,][^。]+不能使用[。，]?',
 
         r'只要这张卡在场上·墓地存在[，,]当作通常怪兽使用[。，]?',
 
@@ -819,7 +943,7 @@ def _strip_preamble(text: str, card: Card) -> str:
 
         r'这张卡(?:也)?可以把自己场上.+?解放[，,]从手卡特殊召唤[。，]?',
 
-        r'这张卡也能(?:把自己|通过).{0,30}(?:解放|送去墓地|除外)来发动[。，]?',
+        r'这张卡也能(?:把|通过).{0,40}(?:解放|送去墓地|除外|给对方观看)来发动[。，]?',
         # 基本分支付一半从手卡发动——alternative activation cost (LP payment)
         r'这张卡也能把基本分支付一半从手卡发动[。，]?',
 
@@ -843,15 +967,25 @@ def _strip_preamble(text: str, card: Card) -> str:
 
         r'^自己.{0,10}不能(?:灵摆|特殊)召唤[。，]?',
         # 编号效果内灵摆召唤自肃——匹配 "①：自己不是从额外卡组中不能灵摆召唤。这个效果不会被无效化。" 等模式
-        r'(?:[\u2460-\u2473][：:])?自己.{0,15}不能(?:灵摆|特殊)召唤[。，]?(?:这个效果不会被无效化[。，]?)?',
+        r'(?m)^(?:[\u2460-\u2473][：:])?自己.{0,15}不能(?:灵摆|特殊)召唤[。，]?(?:这个效果不会被无效化[。，]?)?',
+        # 灵摆刻度标识——匹配 "←3 【灵摆】 3→" 等灵摆怪兽的刻度行（存在于desc和pendulum_effect合并文本中）
+        r'←\s*\d+\s*【[^】]+】\s*\d+\s*→[。，]?\s*',
+        # 【怪兽效果】分段标识（当pendulum_monster的整段文本在desc中时剥离）
+        r'【怪兽效果】\s*',
+        # 通用否定式召唤条件——"这张卡不用X不能特殊召唤"（如"不用灵摆召唤不能特殊召唤"）
+        r'这张卡不用[^。]+?不能特殊召唤[。，]?',
         # 自己特殊召唤自肃——匹配开头处的"自己不能把...特殊召唤"独立句
         r'^自己不能[把将][^。，\n]{0,40}(?:特殊召唤|召唤|盖放)[。，]?',
+        # 战斗阶段自肃——"这张卡发动的回合，自己不能进行战斗阶段"等限制句
+        r'这张卡发动的回合[，,][^。\n]*?不能进行战斗阶段[。，]?',
         # 装备限制：只能装备给指定字段怪兽（如"「薰风」怪兽才能装备"）
         r'\u300c[^\u300d]+\u300d怪兽才能装备[。，]?',
         # 装备限制：只能装备给特定类型怪兽（如"通常怪兽才能装备"）
         r'(?m)^(?:通常|效果|反转|仪式|融合|同调|超量|灵摆|连接)怪兽才能装备[。，]?',
         # 装备限制：只能装备给特定种族怪兽（如"昆虫族怪兽才能装备"）
         r'(?m)^[\u4e00-\u9fff]+族怪兽才能装备[。，]?',
+        # 装备限制：自己场上的怪兽才能装备（如「恶魔之杖」21438286）
+        r'自己场上的怪兽才能装备[。，]?',
 
         # P28: 超量素材行——跳过可选前缀定位核心关键词
         r'^(?:[\u4e00-\u9fff]+属性)?(?:[\u4e00-\u9fff]+族)?(\d+)星(?:「[^」]+」)?(?:通常)?怪兽×?(\d+)(?:以上)?\s*',
@@ -2023,7 +2157,9 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
     eff.alternative_trigger = build_alternative_trigger(text, card)
 
-    eff.atoms = extract_atoms(text, card)
+    # P??-FIX: 使用effect_text（去除了cost部分）而非原始text进行原子提取，
+    # 避免cost动词（如"丢弃"）在原子提取中被误匹配为效果原子
+    eff.atoms = extract_atoms(eff.effect_text if eff.effect_text else text, card)
 
     # P45-GAP-BULLET: Effect级targets_how下推到每个原子——子项级别取对象附着
 
@@ -2411,10 +2547,12 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
 
 
+    # 当 trigger=UNKNOWN/SUMMON_RULE/RITUAL_CONDITION 且无原子/无cost时，
+    # 仅在效果文本极短（<=15字符，合理推断为残余无意义文本）时才丢弃。
+    # 旧式卡片可能使用非标准措辞导致无原子匹配但确有效果，不应静默丢弃。
     if eff.trigger_condition in (TriggerCondition.UNKNOWN, TriggerCondition.SUMMON_RULE, TriggerCondition.RITUAL_CONDITION) and not eff.atoms and not eff.costs:
-
-        return None
-
+        if len(text.strip()) <= 15:
+            return None
 
 
     return eff
@@ -2573,6 +2711,15 @@ def _extract_cardname_frequency(text: str, card: Card) -> str:
         text = text.replace(m.group(0), '').strip()
         return text
 
+    # 格式F：卡名级效果OPT·「卡名」的效果1回合只能使用1次（无编号圆圈版本）
+    # 例：「劫火之舟守 幽鬼冥船夫」的效果1回合只能使用1次
+    # 此类格式后常跟逗号+自肃文本，一并剥离
+    m = re.search(r'「([^」]+)」的效果1回合只能使用1次[，。]?', text)
+    if m:
+        card.frequency_restriction_source = m.group(1)
+        text = text.replace(m.group(0), '').strip()
+        return text
+
     return text
 
 
@@ -2583,7 +2730,7 @@ def _extract_cardname_frequency(text: str, card: Card) -> str:
 
 
 
-def _extract_selective_hard_opt(text: str) -> dict[int, FrequencyRestriction]:
+def _extract_selective_hard_opt(text: str) -> Dict[int, FrequencyRestriction]:
 
     """从卡片文本中提取编号选择性频率声明
 
@@ -2668,7 +2815,7 @@ def _extract_selective_hard_opt(text: str) -> dict[int, FrequencyRestriction]:
 
 
 
-def _apply_selective_hard_opt(effects: list[Effect], selective_map: dict[int, FrequencyRestriction]):
+def _apply_selective_hard_opt(effects: List[Effect], selective_map: Dict[int, FrequencyRestriction]):
 
     """将选择性HARD_OPT应用到对应编号的效果
 

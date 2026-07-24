@@ -6,6 +6,7 @@ P39-7: ACC = 0.30 × ISD + 0.30 × SEARCH_ACC + 0.20 × COND + 0.20 × DDA
 """
 
 import re
+from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
 from utils import clamp
@@ -33,7 +34,7 @@ from scoring.isd_extensions import (
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 
 
-def _calculate_dda(card: Card, deck: list[Card]) -> float:
+def _calculate_dda(card: Card, deck: List[Card]) -> float:
     """DDA（需求驱动可达性）——P39-7新增维度。
     衡量D中其他卡对C的需求程度（作为素材、cost、效果目标等）。
     返回0~10标尺值。
@@ -44,7 +45,7 @@ def _calculate_dda(card: Card, deck: list[Card]) -> float:
     return demand_driven_accessibility_bonus(card, deck)
 
 
-def calculate_acc(card: Card, deck: list[Card]) -> float:
+def calculate_acc(card: Card, deck: List[Card]) -> float:
     """计算D₂ ACC (0~10)
     spec: ACC = 0.35×ISD + 0.35×SEARCH_ACC + 0.30×COND
     """
@@ -56,7 +57,7 @@ def calculate_acc(card: Card, deck: list[Card]) -> float:
     return round(clamp(acc, 0, 10), 1)
 
 
-def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: list[Card]) -> float:
+def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -> float:
     """P56-FIX-6: 基于D中符合条件的怪兽密度对specificity做动态修正（spec §4.1.2）。
     当D可用时，对非精确卡名的素材约束做密度修正。
 
@@ -151,7 +152,7 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: list[Card]) -
     return spec
 
 
-def _detect_implicit_zone_condition(card: Card) -> tuple[str | None, bool]:
+def _detect_implicit_zone_condition(card: Card) -> Tuple[Optional[str], bool]:
     """
     §4.1.3.1: 检测隐式发动条件（P20修复·§4.1.3.1·spec lines 9002-9007）
     检查魔法/陷阱卡的效果文本，推断是否隐含区域条件：
@@ -171,7 +172,7 @@ def _detect_implicit_zone_condition(card: Card) -> tuple[str | None, bool]:
             return (None, False)
     # 检测模式：区域 + 破坏/去除/弹回
     # ordered: 更具体的模式优先（如"双方场上"在"场上"之前）
-    zone_patterns: list[tuple[str, str]] = [
+    zone_patterns: List[Tuple[str, str]] = [
         (r'灵摆区域', 'PENDULUM_ZONE'),
         (r'魔法与陷阱区域', 'SPELL_TRAP_ZONE'),
         (r'魔法陷阱区域', 'SPELL_TRAP_ZONE'),
@@ -201,7 +202,7 @@ def _detect_implicit_zone_condition(card: Card) -> tuple[str | None, bool]:
     return (None, False)
 
 
-def calculate_isd(card: Card, deck: list[Card]) -> float:
+def calculate_isd(card: Card, deck: List[Card]) -> float:
     """
     计算一张卡的出场难度（Inherent Summoning Difficulty）。
     返回值 0~10。得分越高 = 越容易出场。
@@ -246,7 +247,7 @@ def _has_atom_with_scope(effect, atom_type: str, scope_type_val: str) -> bool:
     return False
 
 
-def tribute_ease(card: Card, deck: list[Card]) -> float:
+def tribute_ease(card: Card, deck: List[Card]) -> float:
     """
     祭品供给便利性修正 (spec §补充 16 tribute_ease)。
     检查 D 中是否有能提供额外祭品/代用祭品的卡。
@@ -267,7 +268,7 @@ def tribute_ease(card: Card, deck: list[Card]) -> float:
     return clamp(bonus, -1.0, 2.0)
 
 
-def _calculate_isd(card: Card, deck: list[Card]) -> float:
+def _calculate_isd(card: Card, deck: List[Card]) -> float:
     """出场难度 (Inherent Summoning Difficulty)，得分越高越容易出场"""
     base = 10.0
     
@@ -597,7 +598,7 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
         # 计算tribute_ease
         extra_normal_count = 0
         tribute_substitute_count = 0
-        token_quantities: list[int] = []
+        token_quantities: List[int] = []
         for other in deck:
             if other.name == card.name:
                 continue
@@ -806,7 +807,7 @@ def _calculate_isd(card: Card, deck: list[Card]) -> float:
     return clamp(base, 1, 10)
 
 
-def _calculate_searchability(card: Card, deck: list[Card]) -> float:
+def _calculate_searchability(card: Card, deck: List[Card]) -> float:
     """检索可达性 — 主卡组怪兽检索逻辑 + 额外卡组怪兽EDA集成
     
     主卡组怪兽检索逻辑（spec lines 9152-9164）：
@@ -838,7 +839,7 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
             return card_type_name == "MONSTER"
         return False
 
-    def _scope_allows_card_type(scopes_groups: list | None) -> bool:
+    def _scope_allows_card_type(scopes_groups: Optional[list]) -> bool:
         """检查scope是否允许C的卡片类型
 
         ScopeGroup 之间为 OR 关系，任一 ScopeGroup 中的全部 CARD_TYPE 约束都匹配 → 允许
@@ -873,7 +874,7 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
                 return True
         return False
 
-    def _scope_matches_card(atom_scopes_groups: list | None) -> bool:
+    def _scope_matches_card(atom_scopes_groups: Optional[list]) -> bool:
         """检查C是否匹配atom的scope（OR-of-AND语义）"""
         if not atom_scopes_groups:
             return True
@@ -891,11 +892,15 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
                         all_match = False
                         break
                 elif st == 'RACE':
-                    if sv != card.race:
+                    op = getattr(s, 'operator', 'EQ')
+                    eq_hit = (sv == card.race)
+                    if (eq_hit == (op == 'NEQ')):
                         all_match = False
                         break
                 elif st == 'ATTRIBUTE':
-                    if sv != card.attribute:
+                    op = getattr(s, 'operator', 'EQ')
+                    eq_hit = (sv == card.attribute)
+                    if (eq_hit == (op == 'NEQ')):
                         all_match = False
                         break
                 elif st == 'LEVEL_EXACT':
@@ -1083,7 +1088,7 @@ def _calculate_searchability(card: Card, deck: list[Card]) -> float:
     return clamp(result, 0, 10)
 
 
-def check_search_chain_feasibility(C: Card, D: list[Card]) -> tuple[bool, list[str]]:
+def check_search_chain_feasibility(C: Card, D: List[Card]) -> Tuple[bool, List[str]]:
     """
     检索链路可行性检查（P17修复·spec lines 9168-9196）。
     
@@ -1098,7 +1103,7 @@ def check_search_chain_feasibility(C: Card, D: list[Card]) -> tuple[bool, list[s
     from scoring.isd_extensions import find_synchro_combinations
     
     valid = True
-    reasons: list[str] = []
+    reasons: List[str] = []
     
     for searcher in D:
         if searcher.name == C.name:
@@ -1171,7 +1176,7 @@ def check_search_chain_feasibility(C: Card, D: list[Card]) -> tuple[bool, list[s
     return valid, reasons
 
 
-def _count_cards_by_type(deck: list[Card], types: set) -> int:
+def _count_cards_by_type(deck: List[Card], types: set) -> int:
     """统计D中指定卡片类型的卡数量（内部辅助函数）"""
     count = 0
     for c in deck:
@@ -1184,7 +1189,7 @@ def _count_cards_by_type(deck: list[Card], types: set) -> int:
     return count
 
 
-def _estimate_scope_density_in_D(scope_constraints: list, deck: list[Card]) -> float:
+def _estimate_scope_density_in_D(scope_constraints: list, deck: List[Card]) -> float:
     """估算scope约束在D中的匹配密度（内部辅助函数）"""
     if not scope_constraints or not deck:
         return 1.0
@@ -1215,7 +1220,7 @@ def _estimate_scope_density_in_D(scope_constraints: list, deck: list[Card]) -> f
     return matches / max(len(deck), 1)
 
 
-def detect_cost_precondition(card: Card, deck: list[Card]) -> float:
+def detect_cost_precondition(card: Card, deck: List[Card]) -> float:
     """
     P52新增·FIX-7: 从C的cost原子中提取隐式前置条件（需场上存在特定卡才能支付cost），
     将cost的可实现性转化为ACC conditions折扣。
@@ -1271,7 +1276,7 @@ def detect_cost_precondition(card: Card, deck: list[Card]) -> float:
     return condition_discount
 
 
-def detect_cross_card_prerequisites(C: Card, D: list[Card]) -> tuple[float, list[dict]]:
+def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List[dict]]:
     """
     P44新增·GAP-5修复 — 跨卡前提依赖检测（cross_card_prerequisite_check）
     返回 (total_prereq_penalty, prerequisites)
@@ -1401,7 +1406,7 @@ def matches_card_type_str(c: Card, card_type_str: str) -> bool:
     return True  # 未知类型默认匹配
 
 
-def _calculate_cond_table_penalty(card: Card, deck: list[Card]) -> float:
+def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
     """
     §4.3 COND扣分表 — 从效果文本中检测各类发动条件并计算扣分总和。
     
@@ -1636,7 +1641,7 @@ def _calculate_cond_table_penalty(card: Card, deck: list[Card]) -> float:
     return total
 
 
-def _calculate_conditions(card: Card, deck: list[Card]) -> float:
+def _calculate_conditions(card: Card, deck: List[Card]) -> float:
     """条件约束扣分 — 效果发动所需的场上/墓地/手卡条件
     P52-FIX-7: cost_precondition_detection——cost隐式前置条件
     """
@@ -1754,7 +1759,7 @@ def _calculate_conditions(card: Card, deck: list[Card]) -> float:
     return clamp(base, 0, 10)
 
 
-def get_excluded_staples(lock_type: str, lock_value: str) -> list[StapleCard]:
+def get_excluded_staples(lock_type: str, lock_value: str) -> List[StapleCard]:
     """P54-FIX-1（spec §4.3.0.1）: 根据自肃类型返回被排斥的泛用卡列表。
 
     此数据来源：(1) 环境统计数据库；(2) 默认硬编码列表（无环境数据时）。
@@ -1826,14 +1831,14 @@ def get_exclusion_degree(staple: StapleCard, lock_type: str, lock_value: str) ->
     return 1.0
 
 
-def calculate_archetype_purity(deck: list[Card]) -> float:
+def calculate_archetype_purity(deck: List[Card]) -> float:
     """P54-FIX-1（spec §4.3.0.1）: 计算卡组的字段纯度。
 
     返回D中最大同字段卡占比（0.0~1.0）。
     """
     if not deck or len(deck) < 2:
         return 0.0
-    archetype_counts: dict[frozenset, int] = {}
+    archetype_counts: Dict[frozenset, int] = {}
     for c in deck:
         key = frozenset(c.archetypes) if c.archetypes else frozenset(['__no_archetype__'])
         archetype_counts[key] = archetype_counts.get(key, 0) + 1
@@ -1844,8 +1849,8 @@ def calculate_archetype_purity(deck: list[Card]) -> float:
 
 
 def calculate_self_lock_opportunity_cost(
-    C: Card | None,
-    D: list[Card],
+    C: Optional[Card],
+    D: List[Card],
     lock_type: str,
     lock_attribute: str = '',
 ) -> float:
@@ -1897,7 +1902,7 @@ def calculate_self_lock_opportunity_cost(
     return opportunity_cost_normalized
 
 
-def calculate_conflict_ratio(C: Card | None, D: list[Card], lock_type: str, lock_attribute: str) -> float:
+def calculate_conflict_ratio(C: Optional[Card], D: List[Card], lock_type: str, lock_attribute: str) -> float:
     """P54-FIX-1（spec §4.3.0.1）: 计算自肃与D中卡的冲突程度。
 
     对于LOCK_SS_ONLY_ATTRIBUTE(暗)类型的自肃：
@@ -1922,7 +1927,7 @@ def calculate_conflict_ratio(C: Card | None, D: list[Card], lock_type: str, lock
     return 0.0
 
 
-def _calculate_lock_opportunity_cost(card: Card, deck: list[Card]) -> float:
+def _calculate_lock_opportunity_cost(card: Card, deck: List[Card]) -> float:
     """P54-FIX-1（spec §4.3.0.1）: 自肃构筑机会成本（内部调用入口）。
     对card所有自肃分别计算机会成本后累加。
     """
@@ -1943,7 +1948,7 @@ def _calculate_lock_opportunity_cost(card: Card, deck: list[Card]) -> float:
 # P50-ARCH-2: evaluate_deckbuilding_constraint（卡组建设约束综合评估）
 # ====================================================================
 
-def evaluate_deckbuilding_constraint(card: Card, deck: list[Card]) -> tuple:
+def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
     """
     P50-ARCH-2: 评估C的所有卡组建设层面约束，返回(综合成本, 可行性评级)。
 
@@ -1958,7 +1963,7 @@ def evaluate_deckbuilding_constraint(card: Card, deck: list[Card]) -> tuple:
     constraint_cost = 0.0
 
     # 1. 提取SUMMON_RULE中需要的指定卡名
-    required_cards: set[str] = set()
+    required_cards: Set[str] = set()
     for eff in card.effects:
         if eff.trigger_condition != TriggerCondition.SUMMON_RULE:
             continue
@@ -2032,7 +2037,7 @@ def evaluate_deckbuilding_constraint(card: Card, deck: list[Card]) -> tuple:
 # P50-ARCH-2: 卡组建设约束对ACC的修正
 # ====================================================================
 
-def apply_deckbuilding_constraint_to_ACC(card: Card, deck: list[Card], acc_base: float) -> float:
+def apply_deckbuilding_constraint_to_ACC(card: Card, deck: List[Card], acc_base: float) -> float:
     """
     将卡组建设约束修正应用于ACC。
 

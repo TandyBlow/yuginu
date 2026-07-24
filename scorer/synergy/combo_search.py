@@ -175,6 +175,9 @@ def _scope_matches_card(atom, target_card):
         if group_match:
             return True
     # 第二轮：宽松——只用 ARCHETYPE/ARCHETYPE_MONSTER 类 scope
+    # 兜底：parser 可能把 RACE/ATTRIBUTE 排除条件（如"X族以外"）误存为正向约束，
+    # 导致 AND 严格匹配无结果。修了 scope_extractor NEQ 后此场景已消，
+    # 但仍可能有其他 scope 提取不准的边缘情况，保留兜底。
     for scopes in atom.scopes_groups:
         arch_scopes = [s for s in scopes if (hasattr(s, 'scope_type') and s.scope_type in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD"))]
         if not arch_scopes:
@@ -196,10 +199,17 @@ def _check_single_scope(scope, target_card):
     sv = scope.value if hasattr(scope, 'value') else ""
     if st in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD") and sv in target_card.archetypes:
         return True
-    elif st == "RACE" and target_card.race and (sv == target_card.race or sv in target_card.race or target_card.race in sv):
-        return True
-    elif st == "ATTRIBUTE" and sv == target_card.attribute:
-        return True
+    elif st == "RACE":
+        op = getattr(scope, 'operator', 'EQ')
+        if op == "NEQ":
+            # NEQ 必须精确不相等，不可用模糊匹配（否则会误命中）
+            return target_card.race and sv != target_card.race
+        return target_card.race and (sv == target_card.race or sv in target_card.race or target_card.race in sv)
+    elif st == "ATTRIBUTE":
+        op = getattr(scope, 'operator', 'EQ')
+        if op == "NEQ":
+            return target_card.attribute and sv != target_card.attribute
+        return sv == target_card.attribute
     elif st == "CARD_TYPE" and sv == "MONSTER" and target_card.card_type and target_card.card_type.name == "MONSTER":
         return True
     elif st == "CARD_TYPE" and sv == "SPELL" and target_card.card_type and target_card.card_type.name == "SPELL":
