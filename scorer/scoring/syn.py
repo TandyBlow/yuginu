@@ -4,14 +4,14 @@ scoring/syn.py 角色分类 —— §5.5 精确实现
 """
 
 from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, CostAtom, CostEvent, ScopeCondition, TriggerConstraint, TargetType, TimingWord
-from typing import Optional
+from typing import Dict, List, Optional, Set, Tuple
 from utils import clamp
 import re
 
 
-def classify_roles_full(card: Card, deck: list[Card]) -> list[str]:
+def classify_roles_full(card: Card, deck: List[Card]) -> List[str]:
     """R1~R22 精确角色分类 —— 逐条对应 §5.5"""
-    roles: list[str] = []
+    roles: List[str] = []
     
     # 收集原子统计
     all_atoms = [a for e in card.effects for a in e.atoms]
@@ -374,10 +374,12 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     to_norm = normalize_to_range(to, all_to_scores, 0, 3)
     ns_norm = normalize_to_range(ns, all_ns_scores, 0, 3)
 
+    # TI/TO 是真正的效果级协同（不依赖字段标签），应占主导权重
+    # trait_synergy 降权——字段相同≠能配合，字段不同≠不能配合
     syn = (
-        ti_norm + to_norm - ns_norm
+        ti_norm * 2.5 + to_norm * 2.5 - ns_norm       # TI/TO主导 (曾为1.0x)
         + role_score * 0.3
-        + trait_synergy * 2.0
+        + trait_synergy * 0.8                             # 字段匹配置信度降权 (曾为2.0x)
         + cost_bonus
         + chain_bonus
         + combo_bonus
@@ -391,7 +393,9 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
 
 def _sigmoid_scale(x):
     import math
-    mid, k = 6.0, 0.4
+    # raw SYN 实测范围 ~7–20，均值 ~13
+    # mid=11, k=0.3: x=7→2.3, x=11→5.0, x=15→7.7, x=20→9.4
+    mid, k = 11.0, 0.3
     return 10.0 / (1.0 + math.exp(-k * (x - mid)))
 
 
@@ -418,12 +422,14 @@ def _calc_ti(card, deck):
             for tc_name in tc_names:
                 if not tc_name:
                     continue
-                # 跳过非触发类型条件
+                # 跳过非触发类型条件（主动效果、永续效果、召唤规则等不被其他卡触发）
+                # ON_SUMMON 是合法的被动触发——任何召唤行为都能触发→不应跳过
+                # ON_ANY 也是合法触发——COUNTER_PLACE等通用事件→不应跳过
                 if tc_name in {"IGNITION", "IGNITION_FROM_HAND", "IGNITION_FROM_PENDULUM_ZONE",
                                "PASSIVE", "PASSIVE_SUBSTITUTE", "PENDULUM_SCALE_PASSIVE",
-                               "UNKNOWN", "SUMMON_RULE", "ON_SUMMON", "ON_NORMAL_SUMMON", "ON_ANY",
-                               "ON_ACTIVATION_CONDITIONAL", "ON_END_PHASE", "ON_STANDBY_PHASE",
-                               "ON_MAIN_PHASE", "ON_BATTLE_PHASE", "CONDITIONAL_IGNITION_FROM_HAND",
+                               "UNKNOWN", "SUMMON_RULE",
+                               "ON_ACTIVATION_CONDITIONAL",
+                               "CONDITIONAL_IGNITION_FROM_HAND",
                                "CONDITIONAL_IGNITION_FROM_GY", "CONDITIONAL_IGNITION_FROM_HAND_GY",
                                "CONDITIONAL_IGNITION_FROM_BANISH",
                                "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE"}:
@@ -436,7 +442,7 @@ def _calc_ti(card, deck):
                             atom.type,
                             tc_name,
                             atom_scopes=atom.scopes_groups,
-                            trigger_scopes=x_eff.trigger_constraints if hasattr(x_eff, 'trigger_constraints') else None,
+                            trigger_scopes=x_eff.trigger_constraint if hasattr(x_eff, 'trigger_constraint') else None,
                             destroyed_card_type=getattr(atom, 'destroyed_card_type', ''),
                             atom_source_locations=getattr(atom, 'source_locations', None)
                         )
@@ -451,7 +457,9 @@ def _calc_ti(card, deck):
                         timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)
                         # spec公式：TI_score += trigger_value × trigger_prob × timing_modifier
                         score += trigger_value * trigger_prob * timing_mod * discount
-    return min(score, 5.0)
+    # 按卡组大小归一化：每张其他卡的平均 TI 贡献 × 10
+    n_others = max(len(deck) - 1, 1)
+    return min(score / n_others * 8.0, 15.0)
 
 
 def _calc_to(card, deck):
@@ -516,6 +524,40 @@ def _calc_to(card, deck):
                 if copies_in_D >= 2:
                     loop_value = atom.base_value * (copies_in_D - 1) * 0.15
                     score += min(loop_value, atom.base_value)
+
+    # === §5.3 P-新: X 特召覆盖到 C → C 被省下的出场成本 ===
+    # 设计 §5.3：X 的 atom 是"召唤别卡"的 SS（排除 SS_SELF_* / SS_TOKEN，它们不是把 C 召出来），
+    # 且其 scope 命中 C → C 被 X 召出来替 C 省下了 C 自己的出场成本。
+    # 量化代理：C 的出场难度 = max(0, 10 − C.ISD)。ISD 是"出场易度"语义（越高越易出场），
+    # 取反义得到"被特召省下的成本"（通常怪兽≈0、难出终端≈6+），承载"同来源不同目标价值不同"的差异。
+    # source 位置仅作二级修正（来源可达性），主值交给 C 的出场难度。
+    _SS_OTHER_TYPES = ("SS_FROM_DECK", "SS_FROM_GY", "SS_FROM_BANISH",
+                       "SS_FROM_HAND", "SS_FROM_EXTRA_DECK")
+    _SOURCE_RARITY = {"DECK": 1.0, "HAND": 1.0, "EXTRA_DECK": 0.9,
+                      "GY": 0.7, "BANISH": 0.7, "FIELD": 0.5}
+    if card.card_type and card.card_type.name == "MONSTER":
+        try:
+            from scoring.acc import _calculate_isd
+            c_isd = _calculate_isd(card, deck)
+        except Exception:
+            c_isd = 10.0
+        c_difficulty = max(0.0, 10.0 - c_isd)
+        if c_difficulty > 0.0:
+            for other in deck:
+                if other.name == card.name:
+                    continue
+                for x_eff in other.effects:
+                    for x_atom in x_eff.atoms:
+                        if x_atom.type not in _SS_OTHER_TYPES:
+                            continue
+                        if not _card_in_atom_scope(card, x_atom):
+                            continue
+                        locs = x_atom.source_locations
+                        if locs:
+                            loc_rarity = max(_SOURCE_RARITY.get(str(l).upper(), 0.5) for l in locs)
+                        else:
+                            loc_rarity = 0.5
+                        score += c_difficulty * loc_rarity * 1.0
 
     # === X清除对手场面为C创造安全出场环境 ===
     removal_types = {"DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"}
@@ -604,7 +646,8 @@ def _calc_to(card, deck):
                                           '同调召唤', '融合召唤', '超量召唤', '链接召唤', '连接召唤']):
                 score *= 0.7  # TO贡献降低30%
                 break
-    return min(score, 5.0)
+    n_others = max(len(deck) - 1, 1)
+    return min(score / n_others * 8.0, 15.0)
 
 
 def _atom_produces_event(atom_type, trigger_name):
@@ -620,6 +663,8 @@ def _scope_matches(atom, target_card):
             st = scope.scope_type if hasattr(scope, 'scope_type') else ""
             sv = scope.value if hasattr(scope, 'value') else ""
             if st == "ARCHETYPE" and sv in target_card.archetypes: return True
+            # §scope 统一：ARCHETYPE_MONSTER / ARCHETYPE_CARD 与 acc.py/icp.py 同语义，均按字段名命中 target_card.archetypes
+            if st in ("ARCHETYPE_MONSTER", "ARCHETYPE_CARD") and sv in target_card.archetypes: return True
             if st == "RACE" and sv == target_card.race: return True
             if st == "ATTRIBUTE" and sv == target_card.attribute: return True
             if st == "EXACT_NAME" and sv == target_card.name: return True
@@ -645,7 +690,7 @@ def _get_atom_scope_specificity(atom):
         for scope in scopes:
             st = scope.scope_type if hasattr(scope, 'scope_type') else ""
             if st == "EXACT_NAME": best = max(best, 1.5)
-            elif st == "ARCHETYPE": best = max(best, 1.0)
+            elif st in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD"): best = max(best, 1.0)
             elif st in ("RACE", "ATTRIBUTE", "MONSTER_CARD_TYPE_SINGLE", "ABILITY"): best = max(best, 0.8)
             elif st == "SELF_ONLY": best = max(best, 0.7)
     return best
@@ -721,7 +766,7 @@ def _calc_ns(card, deck):
 # 当角色计数溢出时，仍保留最低质量保底，防止独特能力被完全忽略
 # 每个角色的"溢出"分支不再返回 0，而是返回 quality_bonus（最低 0.15 × base_bonus）
 
-def _count_cards_with_role(deck: list[Card], role: str, exclude_name: str = "") -> int:
+def _count_cards_with_role(deck: List[Card], role: str, exclude_name: str = "") -> int:
     """统计 D 中（不含排除卡）拥有指定角色的卡数"""
     count = 0
     for c in deck:
@@ -733,17 +778,17 @@ def _count_cards_with_role(deck: list[Card], role: str, exclude_name: str = "") 
     return count
 
 
-def count_cards_with_role(deck: list[Card], role: str, exclude_name: str = "") -> int:
+def count_cards_with_role(deck: List[Card], role: str, exclude_name: str = "") -> int:
     """统计 D 中（不含排除卡）拥有指定角色的卡数（公开别名）"""
     return _count_cards_with_role(deck, role, exclude_name)
 
 
-def count_synchro_in_D(deck: list[Card]) -> int:
+def count_synchro_in_D(deck: List[Card]) -> int:
     """§5.5 R14: 统计 D 中同调怪兽的数量"""
     return sum(1 for c in deck if c.monster_type and c.monster_type.name == "SYNCHRO")
 
 
-def count_cards_triggered_by_mill(deck: list[Card], mill_card: Card) -> int:
+def count_cards_triggered_by_mill(deck: List[Card], mill_card: Card) -> int:
     """§5.5 R15: 统计 D 中可以被 mill_card 的堆墓（MILL）效果触发的卡的数量"""
     has_mill = any(
         a.type and a.type.startswith("MILL")
@@ -1579,7 +1624,7 @@ def _calc_trait_synergy(card, deck, card_db=None):
     # === P50-FIX-3: field_slot_conflict_discount（字段互斥对trait_synergy的负向修正）===
     # 当C.field_slot_limits非空时，同字段卡之间的trait_synergy不能线性加和
     # 因为共字段怪兽彼此竞争同一出场槽位，投入越多冲突越严重，边际协同递减
-    _arch_conflict_discounts: dict[str, float] = {}
+    _arch_conflict_discounts: Dict[str, float] = {}
     if card.field_slot_limits and card.archetypes:
         for arch in card.archetypes:
             if arch in card.field_slot_limits:
@@ -1970,7 +2015,7 @@ def _populate_reference_graph_edges(card):
     - NAMED_REF方向：从「」包围的卡名文本引用（weight=0.6）
     """
     edges = []
-    seen_targets: set[tuple[str, str]] = set()  # (target_name, edge_type)
+    seen_targets: Set[Tuple[str, str]] = set()  # (target_name, edge_type)
 
     # 1. TO 方向：遍历所有effect的atom，寻找SEARCH/SS/RECOVER/PLACE/MILL类atom中的EXACT_NAME scope
     for eff in card.effects:
@@ -2418,7 +2463,7 @@ def _calc_cost_synergy_bonus(card, deck):
 
 # ===== 补充7: cost_synergy_bonus 公开API =====
 
-def calculate_cost_synergy_bonus(C: Card, D: list[Card]) -> float:
+def calculate_cost_synergy_bonus(C: Card, D: List[Card]) -> float:
     """补充7: SYN维度——C的费用操作触发D中其他卡(X)的正面效果时，产生协同加分
 
     Args:
@@ -2451,7 +2496,7 @@ def _calc_pendulum_scale_synergy(card, deck):
 
 # ===== §5.1 卡组策略类型判定 =====
 
-def _compute_density_metrics(deck: list[Card]) -> dict[str, float]:
+def _compute_density_metrics(deck: List[Card]) -> Dict[str, float]:
     """计算D的7项密度指标，供strategy_classification使用。
 
     指标:
@@ -2476,7 +2521,7 @@ def _compute_density_metrics(deck: list[Card]) -> dict[str, float]:
     total_mill = 0
     total_protection = 0
     total_burn = 0
-    monster_atks: list[int] = []
+    monster_atks: List[int] = []
 
     for c in deck:
         card_ss = 0
@@ -2538,7 +2583,7 @@ def _compute_density_metrics(deck: list[Card]) -> dict[str, float]:
     }
 
 
-def classify_deck_strategy(deck: list[Card]) -> str:
+def classify_deck_strategy(deck: List[Card]) -> str:
     """§5.1 卡组策略类型判定。
 
     基于D的7项密度指标，按优先级判定策略类型。
@@ -2556,7 +2601,7 @@ def classify_deck_strategy(deck: list[Card]) -> str:
     burn = metrics['burn_density']
     atk = metrics['median_atk']
 
-    matching: list[tuple[str, float]] = []
+    matching: List[Tuple[str, float]] = []
 
     # COMBO（展开型）
     if ss > 1.0 and search > 0.3 and negation > 0.2:
@@ -2591,7 +2636,7 @@ def classify_deck_strategy(deck: list[Card]) -> str:
 # spec §2.4.2 核心判定：效果产出（atom）与触发条件（trigger_condition）的匹配
 
 # atom→trigger条件映射表（反向：从atom type到可匹配的TriggerCondition）
-_ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
+_ATOM_TO_TRIGGER_MAP: Dict[str, List[str]] = {
     # SS系列
     "SS_FROM_DECK": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
     "SS_FROM_GY": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],
@@ -2715,7 +2760,7 @@ _ATOM_TO_TRIGGER_MAP: dict[str, list[str]] = {
 }
 
 
-def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scopes=None, trigger_scopes=None, destroyed_card_type: str = "", atom_source_locations: Optional[set] = None) -> tuple[bool, float]:
+def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scopes=None, trigger_scopes=None, destroyed_card_type: str = "", atom_source_locations: Optional[set] = None) -> Tuple[bool, float]:
     """atom_matches_trigger 判定（spec §2.4.2）
 
     判定C的效果产出（由atom_type表示）是否匹配D中卡X的触发条件。
@@ -3034,10 +3079,10 @@ def get_scope_locations(scopes_groups):
     返回匹配的位置名列表。
 
     Args:
-        scopes_groups: list[list[ScopeCondition]]
+        scopes_groups: List[List[ScopeCondition]]
 
     Returns:
-        set[str]
+        Set[str]
     """
     locations = set()
     for group in scopes_groups:
@@ -3174,7 +3219,7 @@ def estimate_expected_targets(effect, location, deck):
     Args:
         effect: Effect对象
         location: str（如"GY" / "BANISH"）
-        deck: list[Card]
+        deck: List[Card]
 
     Returns:
         float: 期望数量
@@ -3299,7 +3344,7 @@ def calculate_active_utilization_synergy(card, deck):
 # ===== P52-ARCH-2: get_cost_ti_events / calculate_cost_ti_score =====
 # spec §2.4.2 cost→TI桥接层：计算C的cost动作触发的TI价值
 
-def get_cost_ti_events(card: Card) -> list[CostEvent]:
+def get_cost_ti_events(card: Card) -> List[CostEvent]:
     """C的cost动作产生的TI事件列表（spec §2.4.2 cost_event_to_trigger_map）
 
     收集C的所有cost原子中的triggers_ti_events并展平返回。
@@ -3311,7 +3356,7 @@ def get_cost_ti_events(card: Card) -> list[CostEvent]:
     Returns:
         CostEvent列表（各CostAtom预建的triggers_ti_events的展平集合）
     """
-    events: list[CostEvent] = []
+    events: List[CostEvent] = []
     for eff in card.effects:
         for cost in eff.costs:
             if cost.triggers_ti_events:
@@ -3319,7 +3364,7 @@ def get_cost_ti_events(card: Card) -> list[CostEvent]:
     return events
 
 
-def calculate_cost_ti_score(card: Card, deck: list[Card]) -> float:
+def calculate_cost_ti_score(card: Card, deck: List[Card]) -> float:
     """计算C的cost动作触发的TI价值（spec §2.4.2 cost_event_to_trigger_map）
 
     cost动作产生事件→匹配D中其他卡的触发条件→累计TI价值。

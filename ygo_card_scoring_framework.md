@@ -10163,6 +10163,87 @@ ACC = clamp(
 
 P39-7 权重调整说明：旧版权重 ISD 0.35/SEARCH_ACC 0.35/COND 0.30 → 新版 0.30/0.30/0.20/DDA 0.20。DDA 的权重与 COND 等同（均衡量"外在条件"），ISD 和 SEARCH_ACC 各削减 0.05 以腾出空间给新维度。总权重仍为 1.0。
 
+### 4.5 D₆：卡组连贯性（Deck Coherence）
+
+#### 4.5.0 设计动机
+
+前五维（ICP/ACC/SYN/MAT/EFF）均为逐卡独立评分后取平均，无法检测"40张高分单卡拼在一起不能玩"的问题。典型症状：
+- 35张Lv4怪兽抢每回合唯一的通召权
+- 额外卡组有融合怪兽但主卡组无融合魔法
+- Lv7+上级怪兽无祭品来源
+- Starter/Extender/EndBoard比例严重失衡
+
+D₆ 是**卡组级别**的评分维度，不参与逐卡评分，而是作为 deck_total 的**修正乘数**：
+
+```
+deck_total_final = deck_total_raw × coherence_multiplier
+coherence_multiplier ∈ [0.70, 1.00]
+```
+
+#### 4.5.1 检查项
+
+##### (a) 通召权竞争（Normal Summon Competition）
+
+统计D中需要通常召唤才能出场的怪兽数量。每回合仅1次通召权，超过合理数量的怪兽会导致"手牌拥堵"——多张可通召怪在手上却只能拍1张。
+
+| 通召怪数量 | 评分 | 说明 |
+|---|---|---|
+| ≤8 | 8.0~10.0 | 偏少，可能缺乏下级站场 |
+| 8~12 | 9.0~10.0 | 可接受范围 |
+| 12~18 | 10.0 | 理想范围 |
+| 18~25 | 10.0→7.9 | 偏多，需3+回合铺开 |
+| >25 | 7.9→3.0 | 严重拥堵 |
+
+不占通召权的卡：魔法·陷阱、额外卡组怪兽、有SS_SELF自跳能力的怪兽、SUMMON_RULE特殊召唤怪兽。
+
+##### (b) 额外卡组可达性（Extra Deck Accessibility）
+
+对D中每张额外卡组怪兽，验证主卡组是否具备将其召唤出场的条件：
+
+| 召唤方式 | 验证条件 |
+|---|---|
+| 融合 | D中存在融合魔法或融合召唤效果 |
+| 同调 | D中存在调整怪兽 + 非调整怪兽能凑出目标等级 |
+| 超量 | D中同等级怪兽≥2只 |
+| 链接 | 主卡组怪兽数量≥link_rating |
+
+评分 = summonable / total_extra × 10，线性映射。
+
+##### (c) 祭品充足度（Tribute Accessibility）
+
+对D中每张Lv5+可通常召唤怪兽，统计所需祭品数量，与D中祭品支援（token生成、自跳下级、追加通召、代替解放）对比：
+
+| 支援/需求比 | 评分 |
+|---|---|
+| ≥1.5 | 10.0 |
+| 1.0~1.5 | 8.0~10.0 |
+| 0.5~1.0 | 5.0~8.0 |
+| 0.25~0.5 | 2.0~5.0 |
+| <0.25 | 1.0~2.0 |
+
+##### (d) 角色平衡（Role Balance）
+
+统计D中各角色（Starter/Extender/Handtrap/EndBoard/BoardBreaker/Searcher/Recovery）的数量，与理想区间对比。每角色偏离理想区间扣分，最终取各角色得分的均值。
+
+| 角色 | 理想区间 (40卡卡组) |
+|---|---|
+| Starter | 6~12 |
+| Extender | 5~10 |
+| Handtrap | 4~9 |
+| EndBoard | 3~8 |
+| BoardBreaker | 2~6 |
+| Searcher | 3~8 |
+| Recovery | 2~5 |
+
+#### 4.5.2 聚合与乘数
+
+```
+coherence = mean(通召竞争, 额外可达, 祭品充足, 角色平衡)
+coherence_multiplier = 0.70 + 0.30 × (coherence / 10.0)
+```
+
+乘数下限0.70确保即使卡组连贯性极差，也不会完全否定单卡质量（保留70%的原始分）。上限1.00在连贯性满分时不扣分。
+
 ---
 
 ## 五、D₃：本家协同（Synergy, SYN）
@@ -10431,11 +10512,18 @@ for each X in D (X ≠ C):
     # X 能否检索 C？（已在 SEARCH_ACC 中计分，此处只计算额外加成）
     
     # X 能否从卡组/墓地/除外特殊召唤 C？
+    # 本条是本家检索/苏生引擎卡拿到高 TO 的命脉：X 把 C 召出来替 C 省下了 C 自己的出场成本。
+    # quant代理：C 的出场难度 = (10.0 − C.ISD)。ISD 是"出场易度"语义（越高越易出场，通常怪兽≈10），
+    # 取反义得到"被特召省下的成本"（通常怪兽≈0、难出终端≈6+），承载"同来源不同目标价值不同"的差异。
+    # source 位置仅作二级修正（来源可达性），主值交给 C 的出场难度。
+    SOURCE_RARITY = {DECK:1.0, HAND:1.0, EXTRA_DECK:0.9, GY:0.7, BANISH:0.7, FIELD:0.5, default:0.5}
     for each atom in X.effects[*].atoms:
-        if atom.type == SPECIAL_SUMMON and scope_matches_any(atom.scopes_groups, C):
-            # 取所有来源中的最优来源价值
-            best_source_value = max(source_value_map[loc] for loc in atom.source_locations)
-            TO_score += best_source_value * 1.0  # 归一化到 TO 量纲
+        # atom.type 是"召唤别卡"的 SS（排除 SS_SELF_* / SS_TOKEN，它们不是把 C 召出来）
+        if atom.type in {SS_FROM_DECK, SS_FROM_GY, SS_FROM_BANISH, SS_FROM_HAND, SS_FROM_EXTRA_DECK} \
+           and scope_matches_any(atom.scopes_groups, C):
+            difficulty = max(0.0, 10.0 − C.ISD)            # C 被特召省下的出场成本
+            loc_rarity = max(SOURCE_RARITY[loc] for loc in atom.source_locations)  # 来源可达性二级修正
+            TO_score += difficulty × loc_rarity × 1.0      # 归一化到 TO 量纲
     
     # X 的效果是否因 C 在场而增强？
     if has_conditional_boost_for_card(X, C):
