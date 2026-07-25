@@ -448,6 +448,11 @@ def _calc_ti(card, deck):
                         )
                         if not is_match:
                             continue
+                        # §2.4.2 TRIGGER_SOURCE_SCOPE: X的触发条件限定触发源scope→C须满足
+                        tc = getattr(x_eff, 'trigger_constraint', None)
+                        if tc and getattr(tc, 'constraint_type', '') == 'TRIGGER_SOURCE_SCOPE' and tc.scope:
+                            if not _trigger_source_scope_matches(card, tc.scope):
+                                continue
                         # trigger_value = 该触发效果的ICP价值（spec：get_effect_value(X, matched_effect)）
                         trigger_value = get_effect_value(other, x_eff)
                         # trigger_prob = 触发概率（基于C的效果性质）
@@ -660,24 +665,40 @@ def _scope_matches(atom, target_card):
     if not atom.scopes_groups: return True
     for scopes in atom.scopes_groups:
         for scope in scopes:
-            st = scope.scope_type if hasattr(scope, 'scope_type') else ""
-            sv = scope.value if hasattr(scope, 'value') else ""
-            if st == "ARCHETYPE" and sv in target_card.archetypes: return True
-            # §scope 统一：ARCHETYPE_MONSTER / ARCHETYPE_CARD 与 acc.py/icp.py 同语义，均按字段名命中 target_card.archetypes
-            if st in ("ARCHETYPE_MONSTER", "ARCHETYPE_CARD") and sv in target_card.archetypes: return True
-            if st == "RACE" and sv == target_card.race: return True
-            if st == "RACE" and getattr(scope,'operator','EQ') == "NEQ" and sv != target_card.race: return True
-            if st == "ATTRIBUTE" and sv == target_card.attribute: return True
-            if st == "ATTRIBUTE" and getattr(scope,'operator','EQ') == "NEQ" and sv != target_card.attribute: return True
-            if st == "EXACT_NAME" and sv == target_card.name: return True
-            if st == "MONSTER_CARD_TYPE_SINGLE" and target_card.monster_type:
-                tm = {'RITUAL':'RITUAL','FUSION':'FUSION','SYNCHRO':'SYNCHRO','XYZ':'XYZ','LINK':'LINK','PENDULUM':'PENDULUM','NORMAL':'NORMAL'}
-                if sv == tm.get(target_card.monster_type.name, ''): return True
-            if st == "ABILITY":
-                am = {'SPIRIT':target_card.is_spirit or target_card.inferred_spirit,'TUNER':target_card.is_tuner,'GEMINI':target_card.is_gemini,'FLIP':target_card.is_flip,'TOON':target_card.is_toon,'UNION':target_card.is_union}
-                if am.get(sv, False): return True
-            if st == "SELF_ONLY" and sv == target_card.name: return True
+            if _scope_condition_matches_card(scope, target_card):
+                return True
     return False
+
+
+def _scope_condition_matches_card(scope, target_card):
+    """单个 ScopeCondition 是否匹配 target_card（§2.4.2 TRIGGER_SOURCE_SCOPE 复用）。"""
+    st = scope.scope_type if hasattr(scope, 'scope_type') else ""
+    sv = scope.value if hasattr(scope, 'value') else ""
+    op = getattr(scope, 'operator', 'EQ')
+    if st in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD"):
+        hit = sv in target_card.archetypes
+    elif st == "RACE":
+        hit = sv == target_card.race
+    elif st == "ATTRIBUTE":
+        hit = sv == target_card.attribute
+    elif st == "EXACT_NAME":
+        hit = sv == target_card.name
+    elif st == "MONSTER_CARD_TYPE_SINGLE" and target_card.monster_type:
+        tm = {'RITUAL':'RITUAL','FUSION':'FUSION','SYNCHRO':'SYNCHRO','XYZ':'XYZ','LINK':'LINK','PENDULUM':'PENDULUM','NORMAL':'NORMAL'}
+        hit = sv == tm.get(target_card.monster_type.name, '')
+    elif st == "ABILITY":
+        am = {'SPIRIT':target_card.is_spirit or target_card.inferred_spirit,'TUNER':target_card.is_tuner,'GEMINI':target_card.is_gemini,'FLIP':target_card.is_flip,'TOON':target_card.is_toon,'UNION':target_card.is_union}
+        hit = bool(am.get(sv, False))
+    elif st == "SELF_ONLY":
+        hit = sv == target_card.name
+    else:
+        return False
+    return (not hit) if op == "NEQ" else hit
+
+
+def _trigger_source_scope_matches(card, scope):
+    """§2.4.2 TRIGGER_SOURCE_SCOPE：触发源scope是否匹配C自身属性。"""
+    return _scope_condition_matches_card(scope, card)
 
 
 def _card_in_atom_scope(card, atom):
