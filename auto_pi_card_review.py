@@ -180,6 +180,36 @@ def build_anomaly_fix_prompt(
             "atom values are being over-counted or multipliers are being applied incorrectly. "
             "Check the ICP aggregation logic and clamp() calls."
         ),
+        "ANOMALY_SELF_SUMMON_NO_TRIGGER_SOURCE_SCOPE": (
+            "The card has an effect with trigger_condition = ON_SUMMON or ON_SPECIAL_SUMMON, "
+            "and the effect text describes SELF-summon semantics (e.g. '这张卡...召唤的场合', "
+            "'这张卡特殊召唤成功时'). But the effect has NO trigger_constraint with "
+            "constraint_type='TRIGGER_SOURCE_SCOPE'. "
+            "This is a parser bug in trigger_detector.py / text_parser.py: a self-summon trigger "
+            "should get trigger_constraint = TriggerConstraint(constraint_type='TRIGGER_SOURCE_SCOPE', "
+            "scope=ScopeCondition(scope_type='EXACT_NAME', value=<card name>)) so that downstream "
+            "TI matching (syn.py _calc_ti) only counts THIS card's own summon as the trigger, "
+            "not any card's summon. Without this constraint, TI treats the effect as a generic "
+            "listener and inflates other cards' TI scores. "
+            "Fix: in the trigger extraction code (trigger_detector.py detect_trigger() or wherever "
+            "TriggerConstraint is built for ON_SUMMON/ON_SPECIAL_SUMMON), detect self-summon text "
+            "patterns ('这张卡'+summon verb, '召唤成功的场合' with self subject) and attach a "
+            "TRIGGER_SOURCE_SCOPE(EXACT_NAME=self) constraint. Make MINIMAL changes."
+        ),
+        "ANOMALY_OTHER_SUBJECT_NO_TRIGGER_SOURCE_SCOPE": (
+            "The card has an effect with trigger_condition = ON_SUMMON or ON_SPECIAL_SUMMON, "
+            "and the effect text has an OTHER-subject qualifier (an archetype 「XX」, race, or "
+            "attribute name appearing right before the summon verb, e.g. '「K9」怪兽特殊召唤的场合', "
+            "'战士族怪兽召唤的场合'). But the effect has NO trigger_constraint with "
+            "constraint_type='TRIGGER_SOURCE_SCOPE'. "
+            "This is a parser bug: per framework §2.4.2, such triggers must get "
+            "TriggerConstraint(constraint_type='TRIGGER_SOURCE_SCOPE', "
+            "scope=ScopeCondition(scope_type='ARCHETYPE'/'RACE'/'ATTRIBUTE', value=<qualifier>)). "
+            "Without it, TI treats the effect as a generic listener → TI inflation. "
+            "Fix: in the trigger extraction code, detect archetype/race/attribute qualifiers "
+            "before the summon verb in ON_SUMMON/ON_SPECIAL_SUMMON effects and attach the "
+            "appropriate TRIGGER_SOURCE_SCOPE constraint. Make MINIMAL changes."
+        ),
     }
 
     guidance = anomaly_labels.get(anomaly_type, f"Semantic anomaly: {anomaly_type}")
@@ -553,6 +583,69 @@ def compute_icp_for_card(card_id: int) -> tuple:
     else:
         atom_fb_anomaly = None
 
+    # --- Semantic anomaly check B5: self-summon trigger missing TRIGGER_SOURCE_SCOPE ---
+    # A trigger like ON_SUMMON/ON_SPECIAL_SUMMON where the effect text says
+    # "这张卡...召唤的场合" (self-summon semantics) but has no TRIGGER_SOURCE_SCOPE
+    # constraint. Without it, TI treats it as a generic listener that ANY card's
+    # summon can trigger → TI inflation.
+    import re as _re
+    self_summon_trigger_ids = []
+    generic_summon_trigger_ids = []
+    for e in card.effects:
+        tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else ""
+        if tc_name not in ("ON_SUMMON", "ON_SPECIAL_SUMMON"):
+            continue
+        tc = getattr(e, 'trigger_constraint', None)
+        has_source_scope = (tc is not None
+                            and getattr(tc, 'constraint_type', '') == 'TRIGGER_SOURCE_SCOPE')
+        if has_source_scope:
+            continue  # already has scope, good
+        # Check effect text for self-summon semantics.
+        # trigger semantics live in condition_text (e.g. "这张卡召唤成功的场合");
+        # effect_text is the action body. Check both, prefer condition_text.
+        e_text = ""
+        if hasattr(e, 'condition_text') and e.condition_text:
+            e_text = e.condition_text
+        if not e_text and hasattr(e, 'effect_text') and e.effect_text:
+            e_text = e.effect_text
+        # Pattern: "这张卡" + summon verb, or "召唤成功" referring to self
+        # Also check for archetype/race/attribute qualifier that should be TRIGGER_SOURCE_SCOPE
+        self_patterns = [
+            r'这张卡[^\s]{0,10}(召唤|特殊召唤|通常召唤)',
+            r'(召唤|特殊召唤|通常召唤)[^\s]{0,10}成功的场合',
+            r'这张卡[^\s]{0,5}(特殊召唤|召唤)[^\s]{0,5}(できる|可能)',
+        ]
+        # Pattern: other-subject summon → should have TRIGGER_SOURCE_SCOPE
+        # e.g. "自己场上の「XX」怪兽が特殊召唤された场合" or "XX族怪兽が召唤された场合"
+        other_subject_patterns = [
+            r'「([^」]+)」怪兽.{0,10}(召唤|特殊召唤)',
+            r'([一-鿿]+族).{0,10}(召唤|特殊召唤)',
+            r'([一-鿿]+属性).{0,10}(召唤|特殊召唤)',
+        ]
+        is_self_summon = any(_re.search(p, e_text) for p in self_patterns)
+        has_other_subject = any(_re.search(p, e_text) for p in other_subject_patterns)
+        if is_self_summon:
+            self_summon_trigger_ids.append(e.id)
+        elif has_other_subject:
+            generic_summon_trigger_ids.append(e.id)
+
+    if self_summon_trigger_ids:
+        trigger_scope_anomaly = (
+            f"ANOMALY_SELF_SUMMON_NO_TRIGGER_SOURCE_SCOPE|"
+            f"effects {self_summon_trigger_ids} have ON_SUMMON/ON_SPECIAL_SUMMON "
+            f"with self-summon semantics but no TRIGGER_SOURCE_SCOPE constraint. "
+            f"Without it, TI treats them as generic listeners → TI inflation.|"
+            f"{card_name}|{effect_text[:2000]}")
+    elif generic_summon_trigger_ids:
+        trigger_scope_anomaly = (
+            f"ANOMALY_OTHER_SUBJECT_NO_TRIGGER_SOURCE_SCOPE|"
+            f"effects {generic_summon_trigger_ids} have ON_SUMMON/ON_SPECIAL_SUMMON "
+            f"with other-subject (archetype/race/attribute) qualifier in text "
+            f"but no TRIGGER_SOURCE_SCOPE constraint.|"
+            f"{card_name}|{effect_text[:2000]}")
+    else:
+        trigger_scope_anomaly = None
+
     # --- Step 2: Calculate ICP ---
     try:
         icp_val = calculate_icp(card, deck=[card])
@@ -584,7 +677,8 @@ def compute_icp_for_card(card_id: int) -> tuple:
         return True, icp_val, anomaly
 
     # Combine multiple semantic anomalies: return the first found (priority order)
-    combined_anomaly = partial_anomaly or tc_anomaly or atom_fb_anomaly
+    combined_anomaly = (partial_anomaly or tc_anomaly or atom_fb_anomaly
+                        or trigger_scope_anomaly)
     return True, icp_val, combined_anomaly
 
 
