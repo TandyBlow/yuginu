@@ -9,7 +9,27 @@ from typing import Dict, List, Optional, Tuple
 import random
 
 from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, CostAtom, FrequencyRestriction
+from registry.atom_catalog import ATOM_CATALOG
 from utils import clamp
+
+# §8.2 终场阻抗 atom 判定：读 atom_catalog 的 category（单一数据源），
+# 避免硬编码 atom 名单与 catalog 脱节。base_value>0 排除自伤类 removal
+# （SELF_RETURN_TO_HAND / GIVE_CONTROL_TO_OPPONENT）。
+_DISRUPT_CATEGORIES = ("removal", "negate", "lock")
+
+
+def _is_disruption_atom(atom) -> bool:
+    if not atom.type:
+        return False
+    spec = ATOM_CATALOG.get(atom.type)
+    return bool(spec) and spec.category in _DISRUPT_CATEGORIES and spec.base_value > 0
+
+
+def _race_attr_eq(scope_val: str, card_val: Optional[str]) -> bool:
+    """RACE/ATTRIBUTE 同值判定，容错"族/属性"后缀在 scope 与 card 间的不一致。"""
+    if not card_val:
+        return False
+    return scope_val == card_val or scope_val in card_val or card_val in scope_val
 
 
 class Phase(Enum):
@@ -159,33 +179,13 @@ def has_any_atom_type(effect: Effect, atom_types: List[str]) -> bool:
 def _scope_matches_card(atom, target_card):
     """检查 atom 的 scopes_groups 是否匹配 target_card。
     scope group 语义：同一 [] 内 AND，不同 [] 间 OR。
-    无 scope 约束 = 泛用，匹配一切。
-    兜底：若 AND 严格匹配无结果，尝试只用 ARCHETYPE 类 scope 宽松匹配
-    （parser 可能把排除条件误存为正向 RACE/ATTRIBUTE 约束）。"""
+    无 scope 约束 = 泛用，匹配一切。"""
     if not atom.scopes_groups:
         return True
-    # 第一轮：严格 AND
     for scopes in atom.scopes_groups:
         group_match = True
         for scope in scopes:
-            hit = _check_single_scope(scope, target_card)
-            if not hit:
-                group_match = False
-                break
-        if group_match:
-            return True
-    # 第二轮：宽松——只用 ARCHETYPE/ARCHETYPE_MONSTER 类 scope
-    # 兜底：parser 可能把 RACE/ATTRIBUTE 排除条件（如"X族以外"）误存为正向约束，
-    # 导致 AND 严格匹配无结果。修了 scope_extractor NEQ 后此场景已消，
-    # 但仍可能有其他 scope 提取不准的边缘情况，保留兜底。
-    for scopes in atom.scopes_groups:
-        arch_scopes = [s for s in scopes if (hasattr(s, 'scope_type') and s.scope_type in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD"))]
-        if not arch_scopes:
-            continue
-        group_match = True
-        for scope in arch_scopes:
-            hit = _check_single_scope(scope, target_card)
-            if not hit:
+            if not _check_single_scope(scope, target_card):
                 group_match = False
                 break
         if group_match:
@@ -201,15 +201,12 @@ def _check_single_scope(scope, target_card):
         return True
     elif st == "RACE":
         op = getattr(scope, 'operator', 'EQ')
-        if op == "NEQ":
-            # NEQ 必须精确不相等，不可用模糊匹配（否则会误命中）
-            return target_card.race and sv != target_card.race
-        return target_card.race and (sv == target_card.race or sv in target_card.race or target_card.race in sv)
+        same = _race_attr_eq(sv, target_card.race)
+        return (not same) if op == "NEQ" else same
     elif st == "ATTRIBUTE":
         op = getattr(scope, 'operator', 'EQ')
-        if op == "NEQ":
-            return target_card.attribute and sv != target_card.attribute
-        return sv == target_card.attribute
+        same = _race_attr_eq(sv, target_card.attribute)
+        return (not same) if op == "NEQ" else same
     elif st == "CARD_TYPE" and sv == "MONSTER" and target_card.card_type and target_card.card_type.name == "MONSTER":
         return True
     elif st == "CARD_TYPE" and sv == "SPELL" and target_card.card_type and target_card.card_type.name == "SPELL":
@@ -573,8 +570,9 @@ def _bfs_generate_moves(state: GameState, card_map: Dict[str, Card]) -> List[Tup
         if not card:
             continue
 
-        # 通常召唤
-        if not state.normal_summon_used and card.card_type == CardType.MONSTER:
+        # 通常召唤（额外怪兽 FUSION/SYNCHRO/XYZ/LINK 不可通召）
+        if not state.normal_summon_used and card.card_type == CardType.MONSTER \
+                and card.monster_type in (MonsterType.NORMAL, MonsterType.EFFECT):
             level = card.level or 0
             if level <= 4:
                 new_state = _clone_state(state)
@@ -727,7 +725,9 @@ def _calc_end_board_quality(state: GameState, card_map: Dict[str, Card], deck: L
 
 
 def _count_disruption(state: GameState, card_map: Dict[str, Card]) -> int:
-    """计算终场阻抗数（含陷阱自动计数，匹配spec §3.3 is_end_board）"""
+    """计算终场阻抗数（含陷阱自动计数，匹配spec §3.3 is_end_board）。
+    §8.2 GoalState：≥2 只带 Quick Effect + 去除/无效/封锁能力的怪兽。
+    去除/无效/封锁 = atom_catalog category in (removal,negate,lock)。"""
     count = 0
     for name in state.field + state.spell_trap_zone:
         card = card_map.get(name)
@@ -736,12 +736,7 @@ def _count_disruption(state: GameState, card_map: Dict[str, Card]) -> int:
         counted = False
         for eff in card.effects:
             if eff.is_quick_effect or eff.spell_speed >= 2:
-                has_disrupt = any(
-                    a.type and (a.type.startswith("NEGATE") or a.type.startswith("LOCK") or
-                                a.type in ("DESTROY", "BANISH"))
-                    for a in eff.atoms
-                )
-                if has_disrupt:
+                if any(_is_disruption_atom(a) for a in eff.atoms):
                     count += 1
                     counted = True
                     break
@@ -793,7 +788,7 @@ def combo_bonus_for_card(
 def is_end_board(state: GameState, card_db=None) -> bool:
     """判定当前终场是否有≥2有效阻抗
     spec §3.3 签名: is_end_board(state: GameState, card_db: CardDatabase) -> bool
-    """
+    §8.2 GoalState：去除/无效/封锁 = atom_catalog category in (removal,negate,lock)。"""
     disruption_count = 0
     for card_name in state.field + state.spell_trap_zone:
         parsed = None
@@ -803,9 +798,8 @@ def is_end_board(state: GameState, card_db=None) -> bool:
             continue
         counted = False
         for effect in parsed.effects:
-            # 有Quick Effect且含NEGATE/REMOVAL/LOCK原子
             if effect.is_quick_effect or effect.spell_speed >= 2:
-                if has_any_atom_type(effect, ["NEGATE", "REMOVAL", "LOCK"]):
+                if any(_is_disruption_atom(a) for a in effect.atoms):
                     disruption_count += 1
                     counted = True
                     break
