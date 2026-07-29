@@ -528,13 +528,23 @@ def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[
 
     if re.search(r'(?:不能作为|不能当作).{0,10}(?:素材|召唤)', text):
         # §P??-FIX: Avoid false positive on token restrictions.
-        # Card-level USE_RESTRICTION has "这张卡/此卡" as subject.
         # When "不能作为" is in a sentence about a named token (containing
         # "衍生物" in「」), skip USE_RESTRICTION.
         m = re.search(r'(?:不能作为|不能当作).{0,10}(?:素材|召唤)', text)
         if m:
             pre = text[:m.start()]
             if re.search(r'「[^」]*衍生物[^」]*」', pre):
+                return None
+            # §2.4.1.5(框架行1412)主语约束:USE_RESTRICTION "只限制该卡自身的素材路径"。
+            # 排除"限制别的怪兽"的误识别——如"这个效果特殊召唤的怪兽...不能作为素材"
+            # (主语是特召出的别的怪兽,非这张卡自身)。只有当前句主语是这张卡/此卡/本卡
+            # 才保留;若"这张卡"仅作为修饰语(后接"的怪兽"),也排除。
+            cur_sentence = re.split(r'[。\n]', pre)[-1]
+            has_self_subject = bool(re.search(r'(?:这张卡|此卡|本卡)', cur_sentence))
+            self_used_as_modifier = bool(
+                re.search(r'(?:这张卡|此卡|本卡)[^，。\n]{0,15}的怪兽', cur_sentence)
+            )
+            if not has_self_subject or self_used_as_modifier:
                 return None
         return TC.USE_RESTRICTION
     # P??-FIX: 不能用...为素材...特殊召唤 → USE_RESTRICTION（素材条件限制）
