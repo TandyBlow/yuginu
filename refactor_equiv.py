@@ -107,7 +107,8 @@ def run_probes(deck, opponent):
     for import_path, attr in PROBE_MODULES:
         mod = __import__(import_path, fromlist=[attr])
         funcs = [fn for name, fn in inspect.getmembers(mod, inspect.isfunction)
-                 if fn.__module__ == mod.__name__ and not name.startswith('_')
+                 if (fn.__module__ == mod.__name__ or fn.__module__.startswith(mod.__name__ + '.'))
+                 and not name.startswith('_')
                  and name not in SKIP_PROBES]
         for fn in funcs:
             bucket = {}

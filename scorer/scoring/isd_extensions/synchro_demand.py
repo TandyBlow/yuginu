@@ -1,0 +1,149 @@
+"""isd_extensions.synchro_demand — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
+
+from utils import clamp
+from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, TargetOwner
+import re
+
+def find_synchro_combinations(card: Card, deck: list[Card]) -> float:
+    """§2.4.1.5b: MATERIAL_ROLE_FLEX — 同调素材角色翻转供给修正
+    若D中有怪兽具有MATERIAL_ROLE_FLEX原子（可当作非调整使用），
+    则为同调怪兽提供等效非调整素材供给，降低出场难度。
+    """
+    if not (card.monster_type and card.monster_type.name == 'SYNCHRO'):
+        return 0.0
+    # 查找D中具有MATERIAL_ROLE_FLEX的怪兽
+    flex_providers = [
+        other for other in deck
+        if other.name != card.name
+        for eff in other.effects
+        for a in eff.atoms
+        if a.type == 'MATERIAL_ROLE_FLEX'
+    ]
+    if not flex_providers:
+        return 0.0
+    # 每个提供者提供约0.3~0.5的等效非调整供给价值，上限1.2
+    return min(len(flex_providers) * 0.4, 1.2)
+
+
+def _cost_scope_matches_card(scope_type: str, scope_value: str, card: Card) -> bool:
+    """检查cost的scope条件是否匹配卡C（用于DDA cost需求计算）。
+    spec例: 凡人的施舍（要求通常怪兽作为cost）→ 钢铁巨神像(通常怪兽)匹配。
+    """
+    if scope_type == 'EXACT_NAME':
+        return scope_value == card.name
+    if scope_type == 'ARCHETYPE':
+        return card.archetypes and scope_value in card.archetypes
+    if scope_type == 'RACE':
+        return card.race == scope_value
+    if scope_type == 'ATTRIBUTE':
+        return card.attribute == scope_value
+    if scope_type == 'LEVEL_EXACT':
+        return str(card.level or 0) == scope_value
+    if scope_type == 'CARD_TYPE':
+        if scope_value == 'MONSTER':
+            return card.card_type.name == 'MONSTER'
+        return card.card_type.name == scope_value
+    if scope_type in ('MONSTER_CARD_TYPE', 'MONSTER_CARD_TYPE_SINGLE'):
+        MONSTER_MAP = {
+            '通常怪兽': 'NORMAL', '效果怪兽': 'EFFECT',
+            '融合怪兽': 'FUSION', '同调怪兽': 'SYNCHRO',
+            '超量怪兽': 'XYZ', '链接怪兽': 'LINK',
+            '连接怪兽': 'LINK', '仪式怪兽': 'RITUAL',
+            '灵摆怪兽': 'PENDULUM',
+        }
+        enum_val = MONSTER_MAP.get(scope_value, scope_value.upper())
+        return card.monster_type is not None and card.monster_type.name == enum_val
+    if scope_type == 'ANY_MONSTER':
+        return card.card_type.name == 'MONSTER'
+    if scope_type == 'ANY_CARD':
+        return True
+    # 其他scope类型：保守视为不匹配（仅泛用cost）
+    return False
+
+
+def demand_driven_accessibility_bonus(card: Card, deck: list[Card]) -> float:
+    """ACC需求驱动可达性: D中卡是否需要C?
+
+    涵盖三种需求来源:
+    1. 原子作用域需求（ARCHETYPE / RACE / LEVEL_EXACT / EXACT_NAME）
+    2. 素材需求（其他额外卡组怪兽的召唤素材约束中需要C的种族/属性/字段等）
+    3. Cost需求（其他卡的cost需要C作为cost载体——如凡人的施舍的丢弃cost）
+    """
+    bonus = 0.0
+    for other in deck:
+        if other.name == card.name:
+            continue
+        # --- 素材需求（检查其他卡的 MaterialRequirement） ---
+        mat = getattr(other, 'material_requirement', None)
+        if mat is not None:
+            # 指名素材需求
+            if hasattr(mat, 'named_material') and mat.named_material == card.name:
+                bonus += 0.25
+            if hasattr(mat, 'named_materials') and card.name in mat.named_materials:
+                bonus += 0.25
+            # 种族素材需求（spec例: 需要机械族素材的怪兽）
+            if hasattr(mat, 'race_restriction') and mat.race_restriction and mat.race_restriction == card.race:
+                bonus += 0.2
+            # 属性素材需求
+            if hasattr(mat, 'attribute_restriction') and mat.attribute_restriction and mat.attribute_restriction == card.attribute:
+                bonus += 0.15
+            # 字段素材需求
+            if hasattr(mat, 'archetype_restriction') and mat.archetype_restriction:
+                if card.archetypes and mat.archetype_restriction in card.archetypes:
+                    bonus += 0.2
+
+        for e in other.effects:
+            # --- 原子作用域需求 ---
+            for a in e.atoms:
+                for sg in (a.scopes_groups or []):
+                    for s in sg:
+                        st = s.scope_type if hasattr(s, 'scope_type') else ''
+                        sv = s.value if hasattr(s, 'value') else ''
+                        if st == 'ARCHETYPE' and sv in card.archetypes:
+                            bonus += 0.2
+                        if st == 'RACE' and sv == card.race:
+                            bonus += 0.1
+                        if st == 'LEVEL_EXACT' and sv == str(card.level or 0):
+                            bonus += 0.1
+                        if st == 'EXACT_NAME' and sv == card.name:
+                            bonus += 0.3  # 精确指名需求
+            # --- Cost需求 ---
+            for cost in e.costs:
+                # 泛用cost（丢弃、解放、送墓等）——任何卡都可以作为cost载体
+                if cost.type in (
+                    'COST_DISCARD',
+                    'COST_TRIBUTE',
+                    'COST_SEND_TO_GY',
+                    'COST_SEND_SELF_TO_GY_FROM_HAND',
+                ):
+                    # spec例: 凡人的施舍→DDA += 0.8（高需求cost卡）
+                    # 需要检查cost scope中是否有具体的卡匹配条件，非泛型cost才有高需求值
+                    has_specific_match = False
+                    # 检查cost.scope是否匹配C
+                    if cost.scope and hasattr(cost.scope, 'scope_type') and hasattr(cost.scope, 'value'):
+                        sc_st = cost.scope.scope_type
+                        sc_sv = cost.scope.value
+                        if _cost_scope_matches_card(sc_st, sc_sv, card):
+                            bonus += 0.8
+                            has_specific_match = True
+                    # 检查cost.scope_constraints中是否有匹配C的
+                    if not has_specific_match:
+                        for sc in getattr(cost, 'scope_constraints', []):
+                            if hasattr(sc, 'scope_type') and hasattr(sc, 'value'):
+                                sc_st = sc.scope_type
+                                sc_sv = sc.value
+                                if _cost_scope_matches_card(sc_st, sc_sv, card):
+                                    bonus += 0.8
+                                    has_specific_match = True
+                                    break
+                    if not has_specific_match:
+                        bonus += 0.1  # 泛用cost载体（无特定scope约束）
+                # 精确指名cost
+                if cost.scope and hasattr(cost.scope, 'scope_type') and cost.scope.scope_type == 'EXACT_NAME':
+                    if cost.scope.value == card.name:
+                        bonus += 0.3
+                # cost scope_constraints 中的EXACT_NAME
+                for sc in getattr(cost, 'scope_constraints', []):
+                    if hasattr(sc, 'scope_type') and sc.scope_type == 'EXACT_NAME' and sc.value == card.name:
+                        bonus += 0.3
+    return min(bonus, 2.0)
