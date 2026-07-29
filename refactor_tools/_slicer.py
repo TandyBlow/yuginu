@@ -9,8 +9,17 @@ import os, re
 
 def parse_blocks(text):
     lines = text.splitlines(keepends=True)
+    # 预计算每行是否落在跨行三引号字符串内 (基于前序行三引号计数奇偶)。
+    # 避免把 docstring 里的 "NAME =" / "NAME:" 文本误当顶层赋值。
+    inside = []
+    cnt = 0
+    for ln in lines:
+        inside.append(cnt % 2 == 1)
+        cnt += ln.count('"""') + ln.count("'''")
     raw = []
     for i, ln in enumerate(lines):
+        if inside[i]:
+            continue
         m = re.match(r'def (\w+)\s*\(', ln)
         if m:
             raw.append((i, m.group(1)))
