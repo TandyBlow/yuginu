@@ -146,6 +146,10 @@ class TriggerCondition(Enum):
     PASSIVE_CONDITIONAL_SELF_DESTROY = auto()
     # P54-FIX-7: PASSIVE赋予他者属性
     PASSIVE_META_GRANT = auto()
+    # P??-FIX: 控制权转移触发（卡56514812 女忍战士）
+    ON_CONTROL_TRANSFERRED = auto()
+    # 表示形式变更触发（卡58268433 剑齿兔）
+    ON_BATTLE_POSITION_CHANGE = auto()
     UNKNOWN = auto()
 
 
@@ -509,6 +513,7 @@ class AtomType(Enum):
     UNAFFECTED_BY_SPECIFIC_CARD = auto()
     UNAFFECTED_BY_EFFECTS = auto()
     TRIBUTE_IMMUNE = auto()
+    CONTROL_IMMUNE = auto()  # §6.1: 控制权变更免疫
     CANNOT_BE_ATTACK_TARGET = auto()
     DESTROY_SUBSTITUTE = auto()
     DESTROY_SUBSTITUTE_SEND_SELF = auto()
@@ -527,7 +532,9 @@ class AtomType(Enum):
     LP_DAMAGE_EFFECT = auto()
     LP_RECOVER = auto()
     SELF_LP_DAMAGE = auto()
+    SELF_LP_PAYMENT = auto()
     LP_DAMAGE_SCALED = auto()
+    BATTLE_DAMAGE_REFLECT = auto()  # 战斗伤害反射——让对方也承受对自己的战斗伤害
     # ── 数值变更 ──
     ATK_GAIN = auto()
     ATK_GAIN_WHILE_ON_FIELD = auto()
@@ -549,6 +556,8 @@ class AtomType(Enum):
     # P53-ARCH-8: ATK/DEF变成（绝对数值变更，区别于GAIN的相对增减）
     ATK_BECOME = auto()
     DEF_BECOME = auto()
+    # ATK/DEF交换（"攻击力·守备力交换"）
+    ATK_DEF_SWAP = auto()
     # P38: 卡片自身基础身板数值（非效果产出的ATK/DEF值，用于GenericMaterialFodder判定）
     BATTLE_STAT_VALUE = auto()
     # ── 战斗 ──
@@ -556,6 +565,7 @@ class AtomType(Enum):
     EXTRA_ATTACK = auto()
     DIRECT_ATTACK = auto()
     PIERCING_DAMAGE = auto()
+    BATTLE_DAMAGE_DOUBLE = auto()  # 战斗伤害变成N倍——伤害倍增
     CHANGE_BATTLE_POSITION = auto()
     BATTLE_POSITION_CHANGE = auto()
     # ── 装备 ──
@@ -567,6 +577,7 @@ class AtomType(Enum):
     # ── 杂项 ──
     NAME_CHANGE = auto()
     EFFECT_COPY = auto()
+    EFFECT_APPLY = auto()
     MATERIAL_ROLE_FLEX = auto()
     MATERIAL_ARCHETYPE_GRANT = auto()
     MATERIAL_FROM_HAND = auto()  # P??-FIX: 手卡的这张卡也能作为连接素材等——素材位置灵活化
@@ -591,6 +602,7 @@ class AtomType(Enum):
     RIDER_CANNOT_ATTACK = auto()
     # ── 怪兽区域位置移动 ──
     ZONE_RELOCATE = auto()
+    ZONE_SWAP = auto()
 
 
 class CostType(Enum):

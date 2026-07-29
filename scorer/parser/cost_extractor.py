@@ -124,7 +124,8 @@ def extract_costs(text: str) -> list[CostAtom]:
                             availability_factor=1.0, condition_rarity_penalty=0.0))
 
     # P49-FIX-6: COST_BANISH_SELF来源位置区分（必须在泛用"除外"之前检测）
-    if re.search(r'(?:自己)?墓地的这张卡除外', text) or re.search(r'从墓地.{0,5}这张卡除外', text):
+    import sys
+    if re.search(r'(?:自己)?墓地的这张卡除外', text) or re.search(r'从墓地.{0,5}这张卡除外', text) or re.search(r'(?:自己)?墓地的?存在的?这张卡.{0,15}除外', text):
         has_banish_self_location = True
         costs.append(CostAtom(type="COST_BANISH_SELF_FROM_GY", quantity=1,
                             availability_factor=0.65, condition_rarity_penalty=0.0))
@@ -172,6 +173,12 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_TRIBUTE", quantity=int(m.group(1)),
                             availability_factor=_cost_avail(text, 'field_monster'),
                             condition_rarity_penalty=_rarity_penalty(text, 'field_monster')))
+    # 非标准「祭掉」表述的解放cost（旧卡翻译变体）
+    # 例：「祭掉其中2只」→ tribute 2 monsters
+    if not costs and (m := re.search(r'祭掉[^。，\n]{0,30}(\d+)只?', text)):
+        costs.append(CostAtom(type="COST_TRIBUTE", quantity=int(m.group(1)),
+                            availability_factor=_cost_avail(text, 'field_monster'),
+                            condition_rarity_penalty=_rarity_penalty(text, 'field_monster')))
     if m := re.search(r'从手卡(?:把|将)(\d+)张卡?丢弃', text):
         costs.append(CostAtom(type="COST_DISCARD", quantity=int(m.group(1)),
                             availability_factor=0.90, condition_rarity_penalty=0.0))
@@ -179,21 +186,33 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_DISCARD", quantity=int(m.group(1)),
                             availability_factor=0.90, condition_rarity_penalty=0.0))
     # 泛用"送去/送入墓地才能发动"（跳过已匹配的特定子类型）
+    # P??-FIX: 任意数量检测——「任意数量」cost采用期望值3
     if re.search(r'(?:送去|送入)墓地才能发动', text) and not has_continuous_st_cost and not has_send_self_hand:
-        costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=1,
+        _send_qty = 3 if '任意数量' in text else 1
+        costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=_send_qty,
                             availability_factor=_cost_avail(text, 'send_to_gy'),
                             condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
     # P65-FIX: cost_text 不含「才能发动」（已被 parse_effect_parts 剥离）时回退匹配
     # 例如「从手卡·卡组把1只「青眼」怪兽送去墓地，以...为对象」中的送去墓地是cost
+    # P??-FIX: 任意数量检测——「任意数量」cost采用期望值3
     if ('才能发动' not in text and not has_continuous_st_cost and not has_send_self_hand
             and re.search(r'(?:从|把).{0,80}(?:送去|送入)墓地', text)
             and not any(c.type == 'COST_SEND_TO_GY' for c in costs)):
-        costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=1,
+        _send_qty = 3 if '任意数量' in text else 1
+        costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=_send_qty,
                             availability_factor=_cost_avail(text, 'send_to_gy'),
                             condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
     if m := re.search(r'支付(\d+)(?:基本分|生命值)', text):
         costs.append(CostAtom(type="COST_LP", quantity=int(m.group(1)),
                             availability_factor=1.0, condition_rarity_penalty=0.0))
+    # P??-FIX: 变量LP支付——"支付[描述性短语]基本分"（金额由非数字的短语指定，
+    # 如"支付那个攻击力差的数值的基本分"）
+    # 使用期望值1500LP（基于平均ATK差~1000+弹性余量）
+    if not any(c.type == 'COST_LP' for c in costs):
+        _m_var_pay = re.search(r'支付[^。\d]{1,40}基本分', text)
+        if _m_var_pay and '发动' not in _m_var_pay.group(0):
+            costs.append(CostAtom(type="COST_LP", quantity=1500,
+                                availability_factor=0.90, condition_rarity_penalty=0.10))
     # 泛用"除外才能发动"（跳过已匹配的BANISH_SELF位置子类型和自除外模式以及指定卡名除外cost）
     is_self_banish = bool(re.search(r'(?:这张卡|此卡).{0,5}(?:从游戏中除外|除外)', text))
     if '除外才能发动' in text and not has_banish_self_location and not is_self_banish and not has_deck_named_cost:

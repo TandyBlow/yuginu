@@ -86,6 +86,54 @@ def segment_effects(card: Card) -> List[Effect]:
 
     text = card.effect_text.strip()
 
+
+
+    # P??-FIX: For pendulum monsters, extract pendulum effect from desc
+
+    # (DB str1/pendulum_effect field is often empty or contains garbage)
+
+    # The desc format for pendulum monsters is:
+
+    #   ←N 【灵摆】 N→\r?\n{pendulum_effect}\r?\n【怪兽效果】\r?\n{monster_effect}
+
+    if card.pendulum_scale is not None and '【怪兽效果】' in text:
+
+        pend_match = re.search(
+
+            r'←\s*\d+\s*【[^】]+】\s*\d+\s*→\s*\r?\n(.*?)\r?\n【怪兽效果】',
+
+            text, re.DOTALL
+
+        )
+
+        if pend_match:
+
+            extracted = pend_match.group(1).strip()
+
+            if extracted:
+
+                # Only override DB pendulum_effect if empty or doesn't look
+
+                # like a proper numbered effect text (contains ①-⑳)
+
+                if not card.pendulum_effect or not re.search(r'[\u2460-\u2473]', card.pendulum_effect):
+
+                    card.pendulum_effect = extracted
+
+            # Remove pendulum section from monster text so it doesn't get
+
+            # parsed as a monster effect
+
+            text = re.sub(
+
+                r'←\s*\d+\s*【[^】]+】\s*\d+\s*→\s*\r?\n.*?\r?\n【怪兽效果】\s*',
+
+                '', text, count=1, flags=re.DOTALL
+
+            )
+
+
+
     monster_effects = _segment_effect_text(card, text, ActivationSource.MONSTER_TEXT)
 
 
@@ -299,6 +347,8 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
     # 注意：必须先剥离「XX」降临 等行首前导文本（包括 降临 召唤条件行），
     # 否则其后的频率句因位于同一行首位置被 「占位」 而导致 freq_effect 等 ^-anchored 模式无法匹配。
     text = re.sub(r'\u300c[^\u300d]+\u300d[^。，\n]*?\u964d\u4e34[^。，\n]*[\u3002\uff0c]?', '', text).strip()
+    # 仪式魔法通用前导句（无「」字段引用）——"暗属性仪式怪兽的降临必需。" 等
+    text = re.sub(r'[^。\n]*仪式怪兽[^。\n]*?降临必需[。，]?', '', text).strip()
 
     text = _filter_psct_notes(text)
 
@@ -351,6 +401,27 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
                 eff.atoms.append(AtomEffect(type='SS_RITUAL_FROM_HAND', base_value=1.8, quantity=1))
             effects = [eff]
 
+    # General fallback: cards whose entire text was consumed as preamble/condition
+    # (e.g., Spell/Trap cards with only placement conditions like
+    # "这张卡不用「通灵盘」的效果不能在场上出现")
+    if not effects and card.effect_text.strip() and not text.strip():
+        original = card.effect_text.strip()
+        # For non-monster cards (Spell/Trap), PASSIVE is more appropriate
+        # than SUMMON_RULE. SUMMON_RULE effects are skipped in ICP calculation
+        # (calculate_icp skips SUMMON_RULE), so using it for non-monsters
+        # results in ICP=0 for placement-only cards like Spirit Messages.
+        is_non_monster = card.card_type in (CardType.SPELL, CardType.TRAP)
+        eff = Effect(
+            id=1,
+            effect_text=original,
+            trigger_condition=T.PASSIVE if is_non_monster else T.SUMMON_RULE,
+            spell_speed=0,
+        )
+        eff.atoms = extract_atoms(original, card)
+        if not eff.atoms:
+            eff.atoms.append(AtomEffect(type='SS_SELF_FROM_HAND', base_value=0.3, quantity=1))
+        effects = [eff]
+
     _apply_selective_hard_opt(effects, selective_hard_opts)
 
     return effects
@@ -385,7 +456,7 @@ def _filter_psct_notes(text: str) -> str:
 
     freq = re.compile(
 
-        r'^(?!.*[「])(?!.*才能)(?!.*的(?:场合|时))[^。①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:1回合|只能|最多|各能)'
+        r'^(?![●\*])(?!.*[「])(?!.*才能)(?!.*的(?:场合|时))(?!.*把)(?!.*只要)(?!.*可以)[^。①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:1回合|只能|最多|各能)'
 
         r'[^。①②③④⑤⑥⑦⑧⑨⑩\n]*?(?:使用|发动|特殊召唤|有)'
 
@@ -396,19 +467,20 @@ def _filter_psct_notes(text: str) -> str:
 
     freq_effect = re.compile(
 
-        r'^这个卡名的[\u2460-\u2473]+的?效果(?:1回合(?:各能使用1次|只能使用1次)|在决斗中(?:各能适用1次|只能使用1次))[。，]?[^①②③④⑤⑥⑦⑧⑨⑩\n]*\s*$', re.MULTILINE)
+        r'^这个卡名的[\u2460-\u2473]+的?效果(?:1回合(?:各能使用1次|只能使用1次)|在[^。，\n]*?决斗中(?:各能(?:适用|使用)1次|只能使用1次|才能使用1次|才能适用1次)|在同一连锁上(?:只能发动1次|不能发动))[。，]?[^①②③④⑤⑥⑦⑧⑨⑩\n]*\s*$', re.MULTILINE)
 
-    # P??-FIX: 匹配「卡名」的①②...的频率前导句（freq_effect的「卡名」前缀变体）
+    # P??-FIX: 匹配「卡名」的①.../灵摆/怪兽...效果的频率前导句（freq_effect的「卡名」前缀变体）
     # 如「急袭猛禽-模糊伯劳」的①②的效果1回合各能使用1次，后续自肃文本一并剥离
+    # 如「娱乐伙伴 妙想魔女」的灵摆效果1回合只能使用1次
     freq_named = re.compile(
-        r'^「[^」]+」的[\u2460-\u2473]+的?效果(?:1回合(?:各能使用1次|只能使用1次)|在决斗中(?:各能适用1次|只能使用1次))[。，]?[^①②③④⑤⑥⑦⑧⑨⑩\n]*\s*$', re.MULTILINE)
+        r'^「[^」]+」的[^。，\n]*?效果(?:1回合(?:各能使用1次|只能使用1次)|在[^。，\n]*?决斗中(?:各能(?:适用|使用)1次|只能使用1次|才能使用1次|才能适用1次))[。，]?[^①②③④⑤⑥⑦⑧⑨⑩\n]*\s*$', re.MULTILINE)
 
     # 更激进的备用匹配：含"1回合只能"的无效果关键词行（兜底）
     # P59-FIX-1: 同步在第一个[^...\n]中加入「。」防止跨句吞噬
 
     freq2 = re.compile(
 
-        r'^(?![①-⑳])(?![●\*])(?!.*[「])[^。\n]*?1回合[^。\n]*?(?:只能|最多|各能|只有)[^。\n]*?(?:使用|发动|次|张)[^。\n]*?[。]?\s*$', re.MULTILINE)
+        r'^(?![①-⑳])(?![●\*])(?!.*[「])(?!.*把)(?!.*只要)[^。\n]*?1回合[^。\n]*?(?:只能|最多|各能|只有)[^。\n]*?(?:使用|发动|次|张)[^。\n]*?[。]?\s*$', re.MULTILINE)
 
     # 卡名参照型召唤频率限制（含「」卡名引用，如「自己对「XX」1回合只能有1次特殊召唤」）
     # 先前的 freq/freq2 因 (?!.*[「]) 负向前瞻而跳过含「的行，此模式专门处理这类行
@@ -419,6 +491,8 @@ def _filter_psct_notes(text: str) -> str:
     editorial_note = re.compile(r'^（注：[^）]*）\s*$', re.MULTILINE)
 
     chain_lock = re.compile(r'^同一连锁上不能发动[。]?\s*$', re.MULTILINE)
+    # P??-FIX: 带卡名前缀的连锁限制——"这张卡的XX的效果在同一连锁上不能发动"
+    card_chain_lock = re.compile(r'这张卡的[①-⑳]+的?効果在同一连锁上不能发动[。，]?\s*')
 
     text = freq.sub('', text)
 
@@ -435,6 +509,7 @@ def _filter_psct_notes(text: str) -> str:
     text = psct.sub('', text)
 
     text = chain_lock.sub('', text)
+    text = card_chain_lock.sub('', text)
 
     return text.strip()
 
@@ -540,7 +615,17 @@ def _segment_text(card: Card, text: str) -> List[Effect]:
                         for i in range(len(subs) - 1):
                             if ('1回合1次' in subs[i] and '的场合' in subs[i+1]
                                 and not subs[i+1].startswith('这个效果')
-                                and not subs[i+1].startswith('那个效果')):
+                                and not subs[i+1].startswith('那个效果')
+                                # Don't split when the '的场合' clause is a conditional branch
+                                # checking the result of the preceding action (e.g.
+                                # '翻开的卡之中有...的场合' after a '翻开' action).
+                                # These are part of the same IGNITION effect, not
+                                # independent TRIGGER effects.
+                                and not (
+                                    '翻开' in subs[i]
+                                    and subs[i+1].startswith('翻开的卡')
+                                    and '之中' in subs[i+1]
+                                )):
                                 split_indices.add(i)
                         if split_indices:
                             current = subs[0]
@@ -670,6 +755,10 @@ def _parse_choose_one(card: Card, text: str, choose_match) -> List[Effect]:
 
     preamble_ignition = bool(re.search(r'(?:才能|可以).{0,40}(?:发动|适用|使用)', text))
 
+    # 检查前导文本（●子弹之前的部分）是否有非IGNITION触发条件
+    _preamble_text = re.split(r'[●\*]', text)[0].strip()
+    _preamble_tc = detect_trigger(_preamble_text, card) if _preamble_text else T.UNKNOWN
+
     effects = []
 
     # 使用固定group_id标记同属一个CHOOSE_ONE组的子Effect
@@ -684,6 +773,8 @@ def _parse_choose_one(card: Card, text: str, choose_match) -> List[Effect]:
             if e.trigger_condition == T.UNKNOWN and preamble_ignition:
 
                 e.trigger_condition = T.IGNITION
+            elif e.trigger_condition == T.UNKNOWN and _preamble_tc not in (T.UNKNOWN, T.IGNITION):
+                e.trigger_condition = _preamble_tc
             # P45强制设置: CHOOSE_ONE子Effect的频率限制
             e.frequency_restriction = FrequencyRestriction.CHOOSE_ONE_PER_TURN
             e.choose_one_group_id = choose_one_group_id
@@ -798,27 +889,41 @@ def _parse_bullets(card: Card, text: str) -> List[Effect]:
                 _e.trigger_condition = T.IGNITION
             return [_e]
 
+    # P??-FIX: 条件分支描述性子弹检测——当主效果前导文本含"以下效果适用"时，
+    # 子弹为条件分支描述而非独立效果（如"洗脑解放"的持有者分支效果）。
+    # 类似"以下条件"和"选以下的"，合并整个文本为一个效果，使原子提取器
+    # 能看到完整上下文（如前导句中的"对方"关键词用于TAKE_CONTROL判定）。
+    if re.search(r'以下效果(?:各自)?适用|以下效果的适用', _preamble_text2):
+        _e = _parse_single_effect(card, text, 1)
+        if _e:
+            if _e.trigger_condition == T.UNKNOWN:
+                _e.trigger_condition = T.IGNITION
+            return [_e]
+
     _has_activation = bool(re.search(r'才能发动|可以发动', _preamble_text2))
-    if _has_activation:
-        _any_independent = False
-        for _bt in bullets:
-            _bt_s = _bt.strip()
-            # 独立效果子弹包含动作动词或来源标记
-            if (re.search(r'(?:从卡组|从手卡|从墓地|从除外|从场上|从额外)', _bt_s)
-                or re.search(r'(?:特殊召唤|加入手卡|抽卡|破坏|除外|无效化?|给与|回复|放置|盖放|通常召唤)', _bt_s)
-                or re.search(r'把[^。，]*?(?:破坏|除外|无效|特殊召唤|加入|送去|回到|返回|放置|盖放)', _bt_s)
-                or re.search(r'(?:作为代替|替代|当作|视为|上升|下降)', _bt_s)
-                or re.search(r'可以将?[^。，]*?(?:特殊召唤|加入|破坏|除外)', _bt_s)
-                or re.search(r'才能发动|可以发动|可以选择|可以适用', _bt_s)):
-                _any_independent = True
-                break
-        if not _any_independent:
-            # 所有子弹均为描述性——将整体文本作为一个效果处理
-            _e = _parse_single_effect(card, text, 1)
-            if _e:
-                if _e.trigger_condition == T.UNKNOWN:
-                    _e.trigger_condition = T.IGNITION
-                return [_e]
+
+    # APF-FIX: 子弹描述性检测不再仅限 _has_activation——前导句为
+    # 「以下效果各适用」等非发动句式时也应合并描述性子弹为一个效果。
+    # 解决卡61822419「拥抱过咎的魔瞳」：3个●为效果说明而非独立效果。
+    _any_independent = False
+    for _bt in bullets:
+        _bt_s = _bt.strip()
+        # 独立效果子弹包含动作动词或来源标记
+        if (re.search(r'(?:从卡组|从手卡|从墓地|从除外|从场上|从额外)', _bt_s)
+            or re.search(r'(?:特殊召唤|加入手卡|抽卡|破坏|除外|无效化?|给与|回复|放置|盖放|通常召唤)', _bt_s)
+            or re.search(r'把[^。，]*?(?:破坏|除外|无效|特殊召唤|加入|送去|回到|返回|放置|盖放)', _bt_s)
+            or re.search(r'(?:作为代替|替代|当作|视为|上升|下降)', _bt_s)
+            or re.search(r'可以将?[^。，]*?(?:特殊召唤|加入|破坏|除外)', _bt_s)
+            or re.search(r'才能发动|可以发动|可以选择|可以适用', _bt_s)):
+            _any_independent = True
+            break
+    if not _any_independent:
+        # 所有子弹均为描述性——将整体文本作为一个效果处理
+        _e = _parse_single_effect(card, text, 1)
+        if _e:
+            if _e.trigger_condition == T.UNKNOWN:
+                _e.trigger_condition = T.IGNITION
+            return [_e]
 
     preamble_ignition = bool(re.search(r'(?:才能|可以).{0,40}(?:发动|适用|使用)', text))
     # P62-FIX: Coin-toss/dice-roll outcome bullets — bullets like "\d+次(?:都是)?[表里]的场合"
@@ -826,7 +931,7 @@ def _parse_bullets(card: Card, text: str) -> List[Effect]:
     # Check if the preamble describes a coin-toss/dice-roll action, or if any bullet
     # matches a coin-flip outcome condition pattern.
     if not preamble_ignition:
-        if re.search(r'(?:进行|掷|投掷|抛).{0,10}硬币|掷骰子|骰子', text) or \
+        if re.search(r'(?:进行|掷|投掷|抛|猜).{0,10}硬币|掷骰子|骰子', text) or \
            re.search(r'\d+次(?:都是)?[表里]的场合', text):
             preamble_ignition = True
 
@@ -914,24 +1019,44 @@ def _strip_preamble(text: str, card: Card) -> str:
         r'这张卡不能通常召唤[。，]?(?:必须)?用.+才能特殊召唤[。，]?',
         # 两段式召唤条件："不能通常召唤。从..除外的场合才能特殊召唤"
         r'这张卡不能通常召唤[。，]?从[^。]+才能特殊召唤[。，]?',
+        # 泛用否定召唤条件——"这张卡不能同调/融合/超量/链接/连接/仪式/灵摆/反转/特殊/通常召唤，[条件]才能特殊召唤/通常召唤"
+        # 如「北极天熊-北极星」(62714453)："这张卡不能同调召唤，等级差直到1为止从自己场上把调整1只和调整以外的怪兽1只送去墓地的场合才能特殊召唤。"
+        r'这张卡不能(?:同调|融合|超量|链接|连接|仪式|灵摆|反转|特殊|通常)召唤[，。][^。]*?(?:的场合才能特殊召唤|的场合才能通常召唤)[。，]?',
         # 剥离后的剩余第二段召唤条件句（"从..除外的场合才能特殊召唤"）
         r'从[^。]+?才能特殊召唤[。，]?',
         # 泛用召唤条件剩余句："自己墓地的光属性怪兽是5只的场合才能特殊召唤"等
-        r'[^。\n]+?的场合才能特殊召唤[。，]?',
-        # 泛用通常召唤条件句："把自己场上3只怪兽解放的场合才能通常召唤"等
-        r'[^。\n]+?的场合才能通常召唤[。，]?',
+        # P??-FIX: 锚定行首 + 负向前瞻排除编号效果标记（①-⑳），防止误剥编号效果的触发条件
+        # P??-FIX: 先剥离"不能通常召唤"等简单否定句，使后续的"的场合可以/才能...特殊召唤"模式能从行首匹配
+        r'这张卡不能通常召唤[。，]?',
+        r'(?:^|\n)(?![\u2460-\u2473\u25cf\*])[^。\n]+?的场合才能[^。\n]*?特殊召唤[。，]?',
+        # 泛用召唤条件·"场合可以特殊召唤"：上述"可以"替代"才能"变体
+        r'(?:^|\n)(?![\u2460-\u2473\u25cf\*])[^。\n]+?的场合可以[^。\n]*?特殊召唤[。，]?',
+        # 泛用召唤条件·"把自己场上3只怪兽解放的场合才能通常召唤"等
+        r'(?:^|\n)(?![\u2460-\u2473\u25cf\*])[^。\n]+?的场合才能通常召唤[。，]?',
+        # 泛用召唤条件·"自己场上有「鬼计」怪兽存在的场合才能让这张卡表侧表示召唤"等
+        r'(?:^|\n)(?![\u2460-\u2473\u25cf\*])[^。\n]+?的场合才能[^。\n]*?表侧表示召唤[。，]?',
         # 「XX」YY效果才能特殊召唤（如「结合术」魔法·陷阱卡的效果才能特殊召唤）
         r'\u300c[^\u300d]+\u300d[^。\n]*?才能特殊召唤[。，]?',
+        # 使用「卡名」特殊召唤——特殊召唤条件（无"才能"变体）
+        # 例：骷髅骑手（99721536）"使用「骷髅骑手的复活」特殊召唤。"
+        # 也支持「卡名」和特殊召唤之间有中间文本（如"使用「仪式」的效果特殊召唤"）
+        r'使用\u300c[^\u300d]+\u300d[^。\n]{0,30}?特殊召唤[。，]?',
         # 把..除外的场合才能从..特殊召唤（"才能"在"从"之前的语序变体）
         r'把自己场上[^。]+?除外的场合才能从[^。]+?特殊召唤[。，]?',
         # 接触融合式召唤条件：让自己场上的上记卡回到卡组的场合才能从额外卡组特殊召唤
         r'让自己场上的[^。]+?回到[^。]+?的场合才能从[^。]+?特殊召唤[^。]*[。，]?',
-
-        r'这张卡不能通常召唤[。，]?',
+        # 旧式融合条件句式："融合召唤[这只]怪兽，必须用上面所写的卡融合召唤。" 旧卡无"这张卡"主语
+        r'融合召唤[^。]*?必须用[^。]*?融合召唤[。，]?',
+        # PXX-FIX: "不能通常召唤。把...除外/解放/送去墓地才能特殊召唤"——特殊召唤怪兽
+        # 如巨岩龙(71544954)：不能通常召唤。把自己墓地存在的岩石族怪兽除外才能特殊召唤。
+        r'这张卡不能通常召唤[。，]?把[^。]+?(?:除外|解放|送去墓地|回到|返回)[^。]*?才能特殊召唤[。，]?',
+        # PXX-FIX: "不能通常召唤。...除外特殊召唤上场"——特殊召唤怪兽无"才能"变体
+        # 如岩之精灵 泰坦(76305638)：不能通常召唤。自己墓地1只地属性怪兽从游戏中除外特殊召唤上场。
+        r'这张卡不能通常召唤[。，]?[^。]+?(?:除外|解放|送去墓地|回到|返回)[^。]*?特殊召唤(?:上场|到场上)?[。，]?',
 
         r'这张卡不能特殊召唤[。，]?',
         # 素材限制：不能作为同调/超量/融合/链接/仪式素材（如"这张卡不能作为同调素材"）
-        r'这张卡不能作为[^。]+素材[。，]?',
+        r'(?<![把将])这张卡[^。]*?不能作为[^。]+素材[。，]?',
         # 素材限制（肯定语序）："这张卡在XX的场合才能作为YY素材"（如卡6205579 "寄生融合虫"）
         r'这张卡[^。]*?场合才能作为[^。]*?素材[。，]?',
         # 条件性召唤限制："XX的场合，这张卡不能召唤·特殊召唤"等
@@ -941,20 +1066,41 @@ def _strip_preamble(text: str, card: Card) -> str:
 
         r'场上的当作通常怪兽使用的这张卡可以作为通常召唤再\d次召唤[。，]?',
 
-        r'这张卡(?:也)?可以把自己场上.+?解放[，,]从手卡特殊召唤[。，]?',
+        # 解放上级召唤变体——「这张卡可以把N只[种族]怪兽解放表侧表示上级召唤」（大太郎法师69133798）
+        r'这张卡可以把[^。，\n]+?解放[^。，\n]*?上级召唤[。，]?',
+        # 旧式解放召唤变体——「这张卡可以用N只祭品作召唤」（如光神机-轰龙95701283）
+        # 旧PSCT用「用…祭品作召唤」而非「把…解放上级召唤」
+        r'这张卡可以用[^。，\n]+?祭品[^。，\n]*?作(?:召唤|通常召唤)[。，]?',
 
-        r'这张卡也能(?:把|通过).{0,40}(?:解放|送去墓地|除外|给对方观看)来发动[。，]?',
+        r'这张卡也能(?:把|通过).{0,40}(?:解放|送去墓地|除外|给对方观看)(?:来|，?在盖放的回合)发动[。，]?',
         # 基本分支付一半从手卡发动——alternative activation cost (LP payment)
         r'这张卡也能把基本分支付一半从手卡发动[。，]?',
 
-        r'自己场上没有卡存在的场合[，,]这张卡的发动从手卡也能进行[。，]?',
+        r'自己场上没有卡存在的场合[，,]这张卡的发动从手卡也能[用进行][。，]?',
         # 对手发动怪兽效果时的手卡发动条件（如卡6325660）
         r'对方[^。\n]*?(?:的效果)?发动的回合[，,]这张卡的发动从手卡也能[用进行][。，]?',
         # 自己场上有指定怪兽时从手卡发动条件（如"自己场上有「银河眼时空龙」怪兽存在的场合，这张卡的发动从手卡也能用"）
-        r'自己场上有\u300c[^\u300d]+\u300d怪兽存在的场合[，,]这张卡的发动从手卡也能[用进行][。，]?',
+        r'自己场上有[^。\n]*?\u300c[^\u300d]+\u300d[^。\n]*?怪兽[^。\n]*?存在的场合[，，]这张卡的发动从手卡也能[用进行][。，]?',
+        # 自己场上的怪兽只有指定怪兽时从手卡发动条件（如"自己场上的怪兽只有「黑羽」怪兽3只的场合，这张卡的发动从手卡也能用"）
+        r'自己场上的怪兽只有\u300c[^\u300d]+\u300d怪兽\d+只的场合[，,]这张卡的发动从手卡也能[用进行][。，]?',
+        # 无"自己"+无"怪兽"前缀变体（如幻煌龙的浸涡"场上有「海」存在的场合，这张卡的发动从手卡也能用"）
+        r'场上有\u300c[^\u300d]+\u300d存在的场合[，,]这张卡的发动从手卡也能[用进行][。，]?',
+        # 自方特定区域有指定数量卡存在的从手卡发动条件（如灵摆区域有N张「字段」卡）
+        r'自己的[^。\n]*?区域有\d+张\u300c[^\u300d]+\u300d[^。\n]*?存在的场合[，,]这张卡的发动从手卡也能[用进行][。，]?',
+        # 对方场上有卡存在的从手卡发动条件（如"对方场上有卡存在的场合，这张卡的发动从手卡也能用"）
+        r'对方场上有卡存在的场合[，,]这张卡的发动从手卡也能[用进行][。，]?',
         # 卡级发动条件："XX的场合才能把这张卡发动"（如字段魔法卡的条件发动）
-        r'[^。\n\u2460-\u2473]+的场合才能把这张卡发动[。，]?',
+        # 仅在句首（^ 或 。之后）匹配，避免吃掉编号效果内的发动条件（如②：...场合才能把这张卡发动）
+        r'(?:^|[。])\s*[^。\n①-⑳]+的场合才能把这张卡发动[。，]?',
+        # 回合条件型发动条件：XX的回合才能把这张卡发动（如"自己没有把怪兽通常召唤的回合才能把这张卡发动"）
+        r'(?:^|[。])\s*[^。\n①-⑳]+的回合才能把这张卡发动[。，]?',
+        # 阶段/步骤开始条件型发动条件：XX的开始时才能把这张卡发动（如"自己的主要阶段1·主要阶段2的开始时才能把这张卡发动"）
+        r'(?:^|[。])\s*[^。\n①-⑳]+的开始时才能把这张卡发动[。，]?',
+        # LP支付型发动条件："支付...基本分才能把这张卡发动"（如"支付100的倍数的基本分才能把这张卡发动（最多2000）"）
+        r'(?:^|[。])\s*支付[^。，\n]*?基本分[^。，\n]*?才能把这张卡发动[^。，\n]*[。，]?',
         # 盖放回合也能发动例外条件："「XX」卡的效果盖放的这张卡在盖放的回合也能发动"
+        # 连锁限制+盖放回合发动条件组合前导——"这张卡的XX的效果在同一连锁上不能发动，...在盖放的回合也能发动"
+        r'这张卡的[①-⑳]+的?效果[^。\n]*?在盖放的回合也能发动[。，]?',
         r'[^。\n\u2460-\u2473]*?在盖放的回合也能发动[。，]?',
 
         r'自己·对方回合[，,]把这张卡从手卡送去墓地才能发动[。，]?',
@@ -964,6 +1110,8 @@ def _strip_preamble(text: str, card: Card) -> str:
         r'这张卡只要在场上·墓地存在[，,]当作通常怪兽使用[。，]?',
 
         r'●.{0,10}(?:再度召唤|二重召唤).{0,20}[。，]?',
+        # Equip Spell condition: "XX怪兽才能装备" (can only be equipped to X monsters)
+        r'[^。\n\u2460-\u2473]*?才能装备[。，]?',
 
         r'^自己.{0,10}不能(?:灵摆|特殊)召唤[。，]?',
         # 编号效果内灵摆召唤自肃——匹配 "①：自己不是从额外卡组中不能灵摆召唤。这个效果不会被无效化。" 等模式
@@ -972,51 +1120,121 @@ def _strip_preamble(text: str, card: Card) -> str:
         r'←\s*\d+\s*【[^】]+】\s*\d+\s*→[。，]?\s*',
         # 【怪兽效果】分段标识（当pendulum_monster的整段文本在desc中时剥离）
         r'【怪兽效果】\s*',
-        # 通用否定式召唤条件——"这张卡不用X不能特殊召唤"（如"不用灵摆召唤不能特殊召唤"）
-        r'这张卡不用[^。]+?不能特殊召唤[。，]?',
+        # 通用否定式召唤条件——"这张卡不用X不能特殊召唤/不能在场上出现"（如"不用灵摆召唤不能特殊召唤"）
+        # P??-FIX: 扩展匹配"不能在场上出现"——Spirit Message等永续魔法/陷阱卡的出场条件
+        r'这张卡不用[^。]+?(?:不能特殊召唤|不能在场上出现)[。，]?',
         # 自己特殊召唤自肃——匹配开头处的"自己不能把...特殊召唤"独立句
         r'^自己不能[把将][^。，\n]{0,40}(?:特殊召唤|召唤|盖放)[。，]?',
+        # Link怪兽所连接区限制——"自己不能在这张卡所连接区让怪兽出现"等
+        # Link Monster restricts zones it points to (placement/summon restriction)
+        r'自己不能[^。，\n]*?所连接区[^。，\n]*?怪兽[^。，\n]*?(?:出现|召唤)[。，]?',
         # 战斗阶段自肃——"这张卡发动的回合，自己不能进行战斗阶段"等限制句
         r'这张卡发动的回合[，,][^。\n]*?不能进行战斗阶段[。，]?',
+        # 攻击次数限制自肃——"这张卡发动的回合，自己只能用1只怪兽攻击"等限制句
+        # 例：卡69145169「继承之魂」：这张卡发动的回合，自己只能用1只怪兽攻击。
+        r'这张卡发动的回合[，,][^。\n]*?只能[^。\n]*?攻击[。，]?',
+        # 抽卡限制自肃——“这张卡发动的回合，自己不能用卡的效果抽卡”等限制句
+        r'这张卡发动的回合[，,][^。\n]*?不能[^。\n]*?抽卡[。，]?',
+        # 盖放限制自肃——"这张卡发动的回合，自己不能把魔法·陷阱卡盖放"等限制句
+        # 例：卡86541496「左腕的代偿」的前导句
+        r'这张卡发动的回合[，,][^。\n]*?不能[^。\n]*?盖放[。，]?',
+
+        # 效果发动回合召唤自肃——"这张卡的效果发动的回合，自己不能通常召唤/特殊召唤"等限制句
+        # 例：卡67300516「真红眼飞龙」的前导句
+        r'这张卡的效果发动的回合[，,][^。\n]*?不能[^。\n]*(?:通常|特殊|灵摆)召唤[。，]?',
+        # 效果发动回合自肃——"这张卡的效果发动的回合，自己只能有N次把[条件]怪兽的效果发动"等限制句
+        # 例：卡84192580「欢聚友伴·抖抖海月水母」的前导句
+        r'这张卡的效果发动的回合[，,][^。\n]*?只能有\d次[^。\n]*?的效果发动[。，]?',
+        # 装备限制：复合条件式（如「自己场上的「动力工具龙」或者4星以上的机械族「变形斗士」怪兽才能装备」）——
+        # 必须放在简单装备限制之前，否则简单的「XX」怪兽才能装备模式会仅匹配最后一个「」部分，留下残余文本
+        r'自己场上的[^。\n]*?才能装备[。，]?',
         # 装备限制：只能装备给指定字段怪兽（如"「薰风」怪兽才能装备"）
-        r'\u300c[^\u300d]+\u300d怪兽才能装备[。，]?',
+        # 支持可选种族前缀（如"念动力族「星际仙踪」怪兽才能装备"）
+        r'(?:[\u4e00-\u9fff]+族)?\u300c[^\u300d]+\u300d怪兽才能装备[。，]?',
         # 装备限制：只能装备给特定类型怪兽（如"通常怪兽才能装备"）
         r'(?m)^(?:通常|效果|反转|仪式|融合|同调|超量|灵摆|连接)怪兽才能装备[。，]?',
+        # 装备限制：召唤方式条件型——"通常召唤的怪兽才能装备"等
+        r'(?m)^(?:通常|反转|同调|融合|超量|链接|连接|仪式|灵摆|特殊).{0,10}召唤的怪兽才能装备[。，]?',
         # 装备限制：只能装备给特定种族怪兽（如"昆虫族怪兽才能装备"）
-        r'(?m)^[\u4e00-\u9fff]+族怪兽才能装备[。，]?',
+        r'(?m)^[\u4e00-\u9fff]+族(?:通常|效果|反转|仪式|融合|同调|超量|灵摆|连接)?怪兽才能装备[。，]?',
         # 装备限制：自己场上的怪兽才能装备（如「恶魔之杖」21438286）
         r'自己场上的怪兽才能装备[。，]?',
+        # 装备限制：只能装备给指定卡名（如「鹰身女郎」才能装备或「鹰身女郎」或「鹰身女郎三姐妹」才能装备）
+        r'\u300c[^\u300d]+\u300d(?:\u6216\u300c[^\u300d]+\u300d)*才能装备[。，]?',
+        # 装备限制：等级条件型——X星以上/以下的YY怪兽才能装备（如"5星以上的恶魔族·不死族怪兽才能装备"）
+        r'\d+星(?:以上|以下)[^。\n]*?才能装备[。，]?',
+        # 装备限制：只能装备给特定属性怪兽（如"暗属性怪兽才能装备"）
+        r'(?m)^[\u4e00-\u9fff]+属性怪兽才能装备[。，]?',
+        # 装备限制：属性·种族复合（如"暗属性·龙族怪兽才能装备"）
+        r'(?m)^[\u4e00-\u9fff]+属性·[\u4e00-\u9fff]+族怪兽才能装备[。，]?',
 
         # P28: 超量素材行——跳过可选前缀定位核心关键词
-        r'^(?:[\u4e00-\u9fff]+属性)?(?:[\u4e00-\u9fff]+族)?(\d+)星(?:「[^」]+」)?(?:通常)?怪兽×?(\d+)(?:以上)?\s*',
+        r'^(?:[\u4e00-\u9fff]+属性)?(?:[\u4e00-\u9fff]+族)?(\d+)星(?:「[^」]+」)?(?:通常)?怪兽×?(\d+)只?(?:以上)?\s*(?:（[^）]*）)?\s*',
+        # P??: 超量素材行·族·属性变体——支持「昆虫族·光属性7星怪兽×2只以上」格式（种族·属性顺序）
+        r'^(?:[\u4e00-\u9fff]+族)(?:·?[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(\d+)星(?:「[^」]+」)?(?:通常)?怪兽×?(\d+)只?(?:以上)?\s*(?:（[^）]*）)?\s*',
 
-        # P28: 融合素材行A——「XX」怪兽＋...
+        # P??: 超量素材行·相同种族·属性变体——相同种族·属性的N星怪兽×M只以上
+        r'^相同[^。\n]*?の?(\d+)星[^。\n]*?怪兽×(\d+)只?(?:以上)?\s*',
+        # P??: 融合素材行（等级前缀）—— N星以上的「XX」怪兽＋...（如「6星以上的「英雄」怪兽＋「命运英雄」怪兽」）
+        r'^\d+星(?:以上|以下)[的の].+?[＋+×].+',
 
-        r'^「([^」]+)」怪兽[＋+×].+',
+        # P28: 融合素材行A——「XX」怪兽＋...（支持「XX」YY怪兽＋...变体，如「地缚」融合怪兽＋「地缚」同调怪兽）
+
+        r'^「([^」]+)」[^「」]*?怪兽[＋+×].+',
 
         # PXX: 融合素材行A2——「XX」＋「XX」...（无怪兽标记，如「电子龙」＋「电子龙」＋「电子龙」）
 
         r'^「[^」]+」[＋+×].+',
 
+        # PXX-FIX: 融合素材行·「或」分隔——「XX」或「YY」＋...（如「黑魔术师」或「黑魔术少女」＋龙族·魔法师族怪兽）
+
+        r'^「[^」]+」[或][^。\n]*?[＋+×].+',
+
         # P28: 融合素材行B——种族/属性/通常怪兽＋...
 
         r'^(?:[\u4e00-\u9fff]+族(?:·[\u4e00-\u9fff]+属性)?(?:怪兽)?|通常怪兽|效果怪兽)[＋+×].+',
+
+        # P??: 融合素材行C——怪兽卡类型（·分隔）＋...（如「融合·同调·超量·连接怪兽＋魔法师族怪兽」）
+
+        r'^[\u4e00-\u9fff]+(?:·[\u4e00-\u9fff]+)*怪兽[＋+×].+',
+
+        # P??-FIX: 融合素材行·卡名不同前缀变体——"卡名不同的「XX」怪兽×N"等
+        r'^卡名不同的「[^」]+」[^「」]*?怪兽[×xＸ]\d+[^。]*?',
 
         # P28: 链接素材行——跳过可选前缀定位「怪兽N只」（支持·分隔的属性前缀）
 
         # P28扩展：支持怪兽卡类型前缀（连接/灵摆/融合/同调/超量/仪式）和第二字段前缀
 
-        r'^(?:[\u4e00-\u9fff]+族)?(?:·?[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:.{0,10}以外的)?(?:.{0,10}召唤的)?(?:「[^」]+」)?(?:卡名不同的)?(?:连接|灵摆|融合|同调|超量|仪式)?(?:效果)?怪兽(\d+)只(?:以上)?\s*',
+        r'^(?!.*不能使用)(?:[\u4e00-\u9fff]+族)?(?:·?[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:.{0,10}以外的)?(?:.{0,10}召唤的.{0,80}?)?(?:「[^」]+」)?(?:卡名不同的)?(?:连接|灵摆|融合|同调|超量|仪式)?(?:效果)?怪兽(\d+)只(?:以上)?\s*',
 
         # P28: 链接素材行·种族OR种族（如"昆虫族·植物族怪兽2只"）
+        # PXX-FIX: 扩展为多族（如"昆虫族·植物族·爬虫类族怪兽2只以上"）
 
-        r'^(?:[\u4e00-\u9fff]+族)·[\u4e00-\u9fff]+族怪兽\d+只(?:以上)?\s*',
+        r'^(?!.*不能使用)(?:[\u4e00-\u9fff]+族)(?:·[\u4e00-\u9fff]+族)+怪兽\d+只(?:以上)?\s*',
 
         # P28: 链接素材行·"包含...的怪兽"格式（如"包含「字段」怪兽的怪兽2只"）
+        # P??-FIX: extended to handle "包含X怪兽的Y怪兽N只" variant (e.g. "包含风属性「战华」怪兽的兽战士族怪兽2只")
 
-        r'^包含[^。\n]+的怪兽\d+只(?:以上)?\s*',
+        r'^包含[^。\n]+(?:的|怪兽[^。\n]*的)[^。\n]*怪兽\d+只(?:以上)?\s*',
 
-        # P28: 同调素材行——跳过可选前缀定位「调整」
+        # P??-FIX: 链接素材行·同种族/同属性关系限制（衍生物排除+同类关系）
+        # 如「衍生物以外的相同种族的怪兽2只以上」
+        r'^[^。，\n]*?以外[^。，\n]*?(?:相同|同)[^。，\n]*?怪兽\d+只(?:以上)?[。，]?\s*',
+
+        # PXX-FIX: 链接素材行·同种族/同属性（无"以外"限制，直接"相同"开头）
+        # 如「相同种族·属性的效果怪兽2只以上」（暗钢龙 暗钢 79266769）
+        r'^相同[^。\n]*?怪兽\d+只(?:以上)?[。，]?\s*',
+
+        # ??-FIX: 链接素材行·衍生物排除+等级/条件限制 —— 无"相同/同"关键字变体
+        # 如「衍生物以外的4星以下的龙族怪兽2只」（卡66015185「双三角龙」）
+        # 先前的"以外"模式要求"相同/同"，但此卡使用等级限制"4星以下"替代同类约束
+        r'^衍生物以外[^。，\n]*?怪兽\d+只[。，]?\s*',
+
+        # P??-FIX: 链接素材行·无"怪兽"关键词变体——条件+N星「XX」N只（直接计数，无「怪兽」词）
+        # 如「有装备卡装备的9星「焰圣骑士帝-查理」1只」（卡97864322）
+        r'^[^\n]*?\d+星「[^」]+」\d+只[。，]?\s*',
+
+        # P28: 同调素材行——跳过可选前缀定位「調整」
 
         r'^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:[\u4e00-\u9fff]+怪兽)?调整[^＋+]*[＋+].+',
 
@@ -1026,10 +1244,47 @@ def _strip_preamble(text: str, card: Card) -> str:
 
         # XYZ叠放召唤变体（自身主语式）：这张卡也能在自己场上的XX阶「字段」XX怪兽上面重叠来超量召唤
         # 如「银河眼光波刃龙」：这张卡也能在自己场上的8阶「银河眼」超量怪兽上面重叠来超量召唤
-        r'这张卡也能[^。]+?自己场上[^。]+?重叠来(?:超量|XYZ|エクシーズ)召唤[。，]?',
+        r'这张卡也能[^。]+?自己(?:场上|的)[^。]+?重叠来(?:超量|XYZ|エクシーズ)召唤[。，]?',
+
+        # XYZ叠放召唤变体（卡名开头·条件分散式）：「卡名」在[条件]的回合...也能...重叠来超量召唤
+        # 如「征服斗魂 洛克斯」：在「征服斗魂」怪兽进行过战斗的回合有1次也能在自己场上的「征服斗魂」怪兽或「斗神的虚像」上面重叠来超量召唤
+        r'「[^」]+」[^。]*?也能[^。]*?自己场上[^。]*?重叠来(?:超量|XYZ|エクシーズ)召唤[。，]?',
 
         # PXX: 融合/仪式/同调等召唤条件——
         r'这张卡的(?:融合|仪式|同调|超量|链接|连接)召唤不用[^。]+不能(?:进行|特殊召唤)[。，]?',
+        # 宣言型发动条件：宣言属性/卡名等才能把这张卡发动（如「假魂的同化」60226558
+        # 「宣言1个属性才能把这张卡发动」）——装备魔法或场地魔法的卡级激活条件
+        r'宣言[^。，\n]{0,30}才能把这张卡发动[。，]?',
+        # 对象指定型发动条件：以XX为对象才能把这张卡发动（如「幻影剑」61936647
+        # 「以场上1只表侧表示怪兽为对象才能把这张卡发动」）——装备魔法或通常陷阱的激活条件
+        r'以[^。，\n]+为对象才能把这张卡发动[。，]?',
+        # 泛用指定型发动条件：指定/宣言/选/以等前置动作+才能把这张卡发动（兜底模式）
+        # 如「指定没有使用的主要怪兽区域2处才能把这张卡发动」（地盘沉下 90502999）
+        r'(?:^|[。])\s*[^。\n①-⑳]+才能把这张卡发动[。，]?',
+        # 同调素材替代规则：这张卡可以作为 ... 成为...素材
+        r'这张卡可以作为[^。]*?成为[^。]*?素材[。，]?',
+        # 同调素材条件自肃：把这张卡作为...素材的场合，...必须...
+        # 超量素材行·「XX」开头+以外+相同阶级/等级+怪兽×N（如「No.」怪兽以外的相同阶级的超量怪兽×2）
+        r'「[^」]+」[^。]*?相同(?:阶级|等级|レベル|ランク)[^。]*?怪兽×\d+[^。]*?',
+        # 规则上声明：这张卡的阶级/等级当作XX使用（规则设定，非效果）
+        r'规则上[，,][^。]*[。，]?\s*',
+        # 特殊召唤方法次数限制：这个卡名的N的方法的特殊召唤在决斗中只能有1次
+        # PXX-FIX: 移除「，」避免吞噬复合频率句的后半部分（如
+        #          「这个卡名的①的方法的特殊召唤1回合只能有1次，②的效果1回合只能使用1次。」）
+        r'这个卡名的[\u2460-\u2473]的方法的特殊召唤[^。\n]*?只能有1次[。]?\s*',
+
+        # P??-FIX: 灵摆召唤规则声明——额外卡组表侧表示的灵摆怪兽可以灵摆召唤（无效果动作）
+        # 如「7星可以灵摆召唤的场合在额外卡组的表侧表示的这张卡可以灵摆召唤。」
+        # 此文本只出现在灵摆怪兽的规则说明中，不包含实际效果原子，需剥离以避免ANOMALY_EMPTY_ATOMS
+        r'[^。\n]*?在额外卡组的表侧表示[^。\n]*?可以灵摆召唤[。，]?',
+
+        # 素材条件声明："...场上的这张卡为素材作同调召唤的场合，手卡1只调整也能作为同调素材"
+        # 描述的是在特定召唤方式中的素材使用规则修改，属于规则声明而非可解析的效果动作
+        r'(?:场上的|墓地的)?这张卡为素材作[^。]*?召唤的场合[^。]*?也能作为[^。]*?素材[。，]?',
+
+        # 召唤素材条件声明（变体）："这张卡连接召唤的场合，对方场上1只怪兽也能作为连接素材。"
+        # 不同于"为素材作召唤"（本卡作为素材），这是"这张卡被召唤时，其他卡也能作为素材"的规则声明。
+        r'这张卡[^。]*?召唤的场合[，,][^。]*?也能作为[^。]*?素材[。，]?',
 
     ]
 
@@ -1037,8 +1292,6 @@ def _strip_preamble(text: str, card: Card) -> str:
         text = re.sub(pat, '', text).strip()
 
     return text
-
-
 
 
 
@@ -1056,9 +1309,28 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
 
     """
 
-    # ---- 1. 超量素材行（优先级最高） ----
-
-    # 格式: [属性][种族]N星[「字段」][通常]怪兽×M[以上]
+    # ---- 1a. 超量素材行·相同种族·属性变体 ----
+    # 格式: "相同种族·属性的N星怪兽×M只以上"
+    m = re.match(
+        r'^相同[^。\n]*?の?(\d+)星[^。\n]*?怪兽×(\d+)只?(以上)?',
+        text, re.MULTILINE
+    )
+    if m:
+        rank = int(m.group(1))
+        min_count = int(m.group(2))
+        max_count = None if m.group(3) else min_count
+        req = MaterialRequirement(
+            description=m.group(0).strip(),
+            min_count=min_count,
+            max_count=max_count,
+            rank=rank,
+            requires_same_level=True,
+            monsters_only=True,
+        )
+        # "相同种族·属性" implies the materials must have same attribute and race
+        req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_SAME_ATTRIBUTE))
+        req.relational_constraints.append(RelationalConstraint(constraint_type=RelationalConstraintType.RELATION_SAME_RACE))
+        return req
 
     m = re.match(
 
@@ -1073,6 +1345,8 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
         r'(?:通常)?'                         # 通常怪兽标记
 
         r'怪兽×?(\d+)'                      # 捕获组5: 最小素材数
+
+        r'只?'                               # 单位词（「只」在数字和以上之间）
 
         r'(以上)?',                          # 捕获组6: 以上标记
 
@@ -1309,10 +1583,11 @@ def _extract_material_requirement(text: str) -> Optional[MaterialRequirement]:
     # ---- 2c. 链接素材行·"包含...的怪兽"格式（独立检测） ----
 
     # 格式: 包含[条件]的怪兽N只[以上]（如"包含「字段」怪兽的怪兽2只"）
+    # P??-FIX: extended to handle "包含X怪兽的Y怪兽N只" variant (e.g. "包含风属性「战华」怪兽的兽战士族怪兽2只")
 
     m = re.match(
 
-        r'^包含(.+?)的怪兽(\d+)只'
+        r'^包含(.+?)(?:的|怪兽[^。\n]*的)[^。\n]*?怪兽(\d+)只'
 
         r'(以上)?',
 
@@ -2009,8 +2284,10 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
     # §2.4.1.9: NAME_TREATED_AS_ARCHETYPE / NAME_TREATED_AS_SPECIFIC_CARD 非效果，不生成 Effect
 
-    if re.search(r'(?:在)?规则上也当作「[^」]+」(?:卡)?使用', text):
-        return None
+    if re.search(r'(?:在)?规则上也当作(?:「[^」]+」卡?[、，]?)+使用', text):
+        # 若文本还含有效果关键词（才能发动等），说明是效果+规则声明的混合文本，不应丢弃
+        if not re.search(r'才能发动', text):
+            return None
     if re.search(r'(?:这张卡的卡名(?:只要在[^存]*存在)?|卡名只要在[^存]*存在)当作「[^」]+」使用', text):
         return None
 
@@ -2145,6 +2422,34 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
     eff.trigger_constraint = trigger_constraint(text)
 
+    # P53008933-FIX: 自召唤触发→TRIGGER_SOURCE_SCOPE(EXACT_NAME)
+    # 当触发效果使用「这张卡召唤·特殊召唤的场合」等自主语模式时，
+    # 添加TRIGGER_SOURCE_SCOPE约束，使TI仅匹配此卡自身召唤事件，
+    # 防止TI膨胀（将泛用监听者误算为可被任意召唤触发）。
+    _SELF_SUMMON_TCS = frozenset({
+        T.ON_SUMMON, T.ON_SPECIAL_SUMMON, T.ON_NORMAL_SUMMON,
+        T.ON_FLIP_SUMMON, T.ON_RITUAL_SUMMON, T.ON_FUSION_SUMMON,
+        T.ON_SYNCHRO_SUMMON, T.ON_XYZ_SUMMON, T.ON_LINK_SUMMON,
+        T.ON_PENDULUM_SUMMON,
+    })
+    if eff.trigger_condition in _SELF_SUMMON_TCS:
+        if (re.search(r'这张卡[^，。\n]{0,20}?(?:召唤·特殊召唤|召唤·反转|召唤|通常召唤|特殊召唤|仪式召唤|融合召唤|同调召唤|超量召唤|链接召唤|连接召唤|灵摆召唤).{0,5}(?:的场合|时|的回合)', text)
+            # P60187739-FIX: effect-body self-summon (e.g. 自己对怪兽的召唤成功的回合，这张卡可以从手卡特殊召唤)
+            or re.search(r'这张卡[^，。\n]{0,30}(?:从手卡|从墓地|从卡组|从额外卡组)[^，。\n]{0,15}特殊召唤', text)
+            # P69303178-FIX: anaphoric self-summon (e.g. 这个方法召唤的场合 — refers to self-summon method from previous sentence)
+            or re.search(r'这个方法(?:召唤|特殊召唤|通常召唤|仪式召唤|融合召唤|同调召唤|超量召唤|链接召唤|连接召唤|灵摆召唤).{0,5}(?:的场合|时)', text)
+            # P70975131-FIX: self-summon with result complement "成功" (e.g. "这张卡特殊召唤成功的自己回合の结束阶段")
+            # "成功" as verb complement adds 2+ chars after verb, pushing "回合" past the .{0,5} bound above
+            or re.search(r'这张卡[^，。\n]{0,30}?(?:召唤·特殊召唤|召唤|通常召唤|特殊召唤|仪式召唤|融合召唤|同调召唤|超量召唤|链接召唤|连接召唤|灵摆召唤)成功[的]', text)):
+            _existing = eff.trigger_constraint
+            _has_tss = _existing and getattr(_existing, 'constraint_type', '') == 'TRIGGER_SOURCE_SCOPE'
+            if not _has_tss:
+                from model.card import TriggerConstraint as TC, ScopeCondition as SC
+                eff.trigger_constraint = TC(
+                    constraint_type='TRIGGER_SOURCE_SCOPE',
+                    scope=SC(scope_type='EXACT_NAME', value=card.name)
+                )
+
     eff.self_lock = extract_locks(text)
 
     # P28: USE_RESTRICTION 时效维度提取
@@ -2159,9 +2464,13 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
     # P??-FIX: 使用effect_text（去除了cost部分）而非原始text进行原子提取，
     # 避免cost动词（如"丢弃"）在原子提取中被误匹配为效果原子
-    eff.atoms = extract_atoms(eff.effect_text if eff.effect_text else text, card)
+    # 传入condition_text供隐式来源推断（如"以...墓地...为对象才能发动。那只怪兽特殊召唤"）
+    eff.atoms = extract_atoms(eff.effect_text if eff.effect_text else text, card, condition_text=eff.condition_text)
 
-    # P45-GAP-BULLET: Effect级targets_how下推到每个原子——子项级别取对象附着
+    # P??-FIX: 从 optional_effect_text（"那之后，可以"拆分出的后半段）中提取原子
+    if eff.optional_effect_text:
+        opt_atoms = extract_atoms(eff.optional_effect_text, card)
+        eff.atoms.extend(opt_atoms)
 
     from model.card import TargetType
 
@@ -2186,8 +2495,27 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
     # P45新增·GAP-18修复: 使用cost_text（如有）或特殊标记无cost时跳过cost提取
     if eff.cost_text == 'GAP18_NO_COST':
         eff.costs = []
+    elif eff.cost_text:
+        # cost_text has been explicitly set by parse_effect_parts (found "才能发动" + cost keywords)
+        eff.costs = extract_costs(eff.cost_text)
+    elif eff.condition_text and eff.effect_text and eff.cost_text != 'GAP18_NO_COST':
+        # P??-FIX: 有condition但无「才能发动」边界时，从effect_text尝试提取cost
+        # 例：「当自己场上存在3只表侧表示的XX时，祭掉其中2只，就可以抽3张卡」
+        # 此处的「祭掉」是cost动作，但旧卡无「才能发动」标记。
+        # 仅当effect_text含cost类关键词时尝试，避免误提取效果动词为cost。
+        _has_cost_keywords = bool(re.search(r'(?:祭|解放|作为祭品|丢弃|送去墓地|除外才能发动)', eff.effect_text))
+        if _has_cost_keywords:
+            eff.costs = extract_costs(eff.effect_text)
+        else:
+            eff.costs = []
+    elif eff.effect_text and re.search(r'(?:每祭|祭掉|做祭品|作为祭品)', eff.effect_text):
+        # 旧卡无「才能发动」时，从effect_text提取old-style成本（如「每祭掉…」）
+        eff.costs = extract_costs(eff.effect_text)
     else:
-        eff.costs = extract_costs(eff.cost_text if eff.cost_text else text)
+        # No cost boundary found — don't fall back to full effect text, as that
+        # can cause the cost extractor's P65-FIX pattern to misidentify effect
+        # "送去墓地" as a cost (e.g., foam collapse 61622107).
+        eff.costs = []
 
     # P56-ARCH-2: TriggerSubject分类
 
@@ -2269,18 +2597,25 @@ def _parse_single_effect(card: Card, text: str, eid: int) -> Optional[Effect]:
 
         if '可以' in post_text:
 
-            # extract_atoms 已在模块顶部导入，此处使用模块级绑定
-            pre_text = text.split('再')[0]
+            # P??-FIX(91434208): 排除多段攻击模式——"再N次可以[继续]攻击"中的
+            # "再"表示"再次/追加"（语意单原子），而非独立效果分隔。
+            # 若"再"后接数字+次+可以+攻击，说明是 MULTI_ATTACK 原子的一部分，
+            # 不应触发 P22 分离逻辑（否则 post_text 无"再"前缀无法匹配 MULTI_ATTACK）。
+            if re.search(r'再.{0,5}(?:\d+|[一二两三四五六七八九十百])(?:次|回|度).{0,20}(?:可以|能).{0,15}(?:继续攻击|攻击)', text):
+                pass
+            else:
+                # extract_atoms 已在模块顶部导入，此处使用模块级绑定
+                pre_text = text.split('再')[0]
 
-            pre_atoms = extract_atoms(pre_text, card)
+                pre_atoms = extract_atoms(pre_text, card)
 
-            post_atoms = extract_atoms(post_text, card)
+                post_atoms = extract_atoms(post_text, card)
 
-            for a in post_atoms:
+                for a in post_atoms:
 
-                a.is_mandatory = False
+                    a.is_mandatory = False
 
-            eff.atoms = pre_atoms + post_atoms
+                eff.atoms = pre_atoms + post_atoms
 
 
 
@@ -2705,7 +3040,7 @@ def _extract_cardname_frequency(text: str, card: Card) -> str:
 
     # 格式E：卡名级效果DUEL OPT·「卡名」的①②...的效果在决斗中只能使用1次
     # 例：「星圣暴风」的①的效果在决斗中只能使用1次。
-    m = re.search(r'「([^」]+)」的[\u2460-\u2473]+的?效果在决斗中只能使用1次[。]?', text)
+    m = re.search(r'「([^」]+)」的[\u2460-\u2473]+的?效果在决斗中(?:只能使用1次|各能使用1次)[。]?', text)
     if m:
         card.frequency_restriction_source = m.group(1)
         text = text.replace(m.group(0), '').strip()
@@ -2808,6 +3143,21 @@ def _extract_selective_hard_opt(text: str) -> Dict[int, FrequencyRestriction]:
             num = ord(ch) - ord('\u2460') + 1
             result[num] = FrequencyRestriction.SHARED_OPT
             result[-num] = shared_group
+
+    # P??-FIX: 决斗条件限制——"这个卡名的①的效果在...决斗中才能使用1次"
+    # 例：真红莲新星龙-燃烧之魂 65541655
+    m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果在[^。，\n]*?决斗中才能使用1次', text)
+    if m:
+        for ch in m.group(1):
+            num = ord(ch) - ord('\u2460') + 1
+            result[num] = FrequencyRestriction.HARD_OPT_DUEL
+
+    # P??-FIX: 「卡名」的①②...在...决斗中才能使用1次变体
+    m = re.search(r'「([^」]+)」的([\u2460-\u2473]+)的效果在[^。，\n]*?决斗中才能使用1次', text)
+    if m:
+        for ch in m.group(2):
+            num = ord(ch) - ord('\u2460') + 1
+            result[num] = FrequencyRestriction.HARD_OPT_DUEL
 
     return result
 

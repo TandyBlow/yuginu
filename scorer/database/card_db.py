@@ -485,7 +485,7 @@ class CardDatabase:
         # P50-ARCH-1: field_slot_limits——字段级场上数量锁
         # "「XX」怪兽在场上只能有N只表侧表示存在"
         field_slot_limits: dict[str, int] = {}
-        for fl_match in re.finditer(r'「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在', desc):
+        for fl_match in re.finditer(r'「([^」]+)」(?:怪兽)?在(?:自己)?场上只能有(\d+)[张只]表侧表示存在', desc):
             field_slot_limits[fl_match.group(1)] = int(fl_match.group(2))
 
         # P50-ARCH-1: conditional_self_destruct——状态条件自毁

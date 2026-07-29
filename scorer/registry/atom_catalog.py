@@ -51,6 +51,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "SEARCH_ANY_CARD":       AtomSpec("SEARCH_ANY_CARD", 1.6, "search", ["ON_ADDED_TO_HAND"]),
     "SEARCH_MULTI":          AtomSpec("SEARCH_MULTI", 1.6, "search", ["ON_ADDED_TO_HAND"]),
     "SELECT_ADD_TO_HAND":    AtomSpec("SELECT_ADD_TO_HAND", 1.0, "search", ["ON_ADDED_TO_HAND"]),
+    "SEARCH_TO_EXTRA_DECK": AtomSpec("SEARCH_TO_EXTRA_DECK", 1.2, "search", []),
 
     # ── 堆墓 ──
     "MILL_DECK_EXACT":       AtomSpec("MILL_DECK_EXACT", 1.5, "mill", ["ON_SENT_TO_GY"]),
@@ -84,6 +85,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "SYNCHRO_SUMMON":        AtomSpec("SYNCHRO_SUMMON", 1.8, "summon", ["ON_SYNCHRO_SUMMON", "ON_SPECIAL_SUMMON"]),
     "XYZ_SUMMON":            AtomSpec("XYZ_SUMMON", 2.0, "summon", ["ON_XYZ_SUMMON", "ON_SPECIAL_SUMMON"]),
     "LINK_SUMMON":           AtomSpec("LINK_SUMMON", 1.8, "summon", ["ON_LINK_SUMMON", "ON_SPECIAL_SUMMON"]),
+    "PENDULUM_SUMMON":        AtomSpec("PENDULUM_SUMMON", 1.5, "summon", ["ON_SPECIAL_SUMMON"]),
     "SS_RITUAL_FROM_HAND":   AtomSpec("SS_RITUAL_FROM_HAND", 1.8, "summon", ["ON_RITUAL_SUMMON", "ON_SPECIAL_SUMMON"]),
     "SS_RITUAL_FROM_HAND_NO_SPELL": AtomSpec("SS_RITUAL_FROM_HAND_NO_SPELL", 2.0, "summon", ["ON_RITUAL_SUMMON"]),
     "SS_RITUAL_FROM_DECK":   AtomSpec("SS_RITUAL_FROM_DECK", 2.2, "summon", ["ON_RITUAL_SUMMON", "ON_SPECIAL_SUMMON"]),
@@ -107,11 +109,15 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "SPIN":                  AtomSpec("SPIN", 1.8, "removal", ["ON_RETURNED_TO_DECK"]),
     "SPIN_TO_BOTTOM":        AtomSpec("SPIN_TO_BOTTOM", 1.9, "removal", ["ON_RETURNED_TO_DECK"]),
     "SEND_TO_GY":            AtomSpec("SEND_TO_GY", 2.0, "removal", ["ON_SENT_TO_GY"]),
+    "SEND_SELF_FIELD_TO_GY": AtomSpec("SEND_SELF_FIELD_TO_GY", -2.5, "removal", ["ON_SENT_TO_GY"]),
     "TRIBUTE":               AtomSpec("TRIBUTE", 2.5, "removal", ["ON_TRIBUTED"]),
     "TAKE_CONTROL_FROM_OPPONENT": AtomSpec("TAKE_CONTROL_FROM_OPPONENT", 2.5, "removal", []),
     "SELF_RETURN_TO_HAND":   AtomSpec("SELF_RETURN_TO_HAND", -2.5, "removal", ["ON_RETURNED_TO_HAND"]),
+    "BANISH_SELF":           AtomSpec("BANISH_SELF", -2.0, "removal", ["ON_BANISHED"]),
     "GIVE_CONTROL_TO_OPPONENT": AtomSpec("GIVE_CONTROL_TO_OPPONENT", -0.5, "removal", []),
+    "CONTROL_LOCK":             AtomSpec("CONTROL_LOCK", 0.8, "protection", []),
     "SET_FACEDOWN":          AtomSpec("SET_FACEDOWN", 1.2, "removal", []),
+    "FLIP_FACE_UP":          AtomSpec("FLIP_FACE_UP", 1.0, "removal", []),
 
     # ── 无效 / 阻抗 ──
     # 无效是效果的产出，不产生新的触发事件。ON_OTHER_CARD_ACTIVATE 是被无效卡自身的触发条件，不是无效行为产生的事件。
@@ -131,6 +137,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "LOCK_SS_FROM_EXTRA":       AtomSpec("LOCK_SS_FROM_EXTRA", 3.0, "lock", []),
     "LOCK_SS_FROM_GY":          AtomSpec("LOCK_SS_FROM_GY", 2.0, "lock", []),
     "LOCK_DECK_TO_GY":          AtomSpec("LOCK_DECK_TO_GY", 2.0, "lock", []),
+    "GY_BANISH_MACRO":          AtomSpec("GY_BANISH_MACRO", 3.0, "lock", []),
     "LOCK_ACTIVATE_SPELL":      AtomSpec("LOCK_ACTIVATE_SPELL", 2.0, "lock", []),
     "LOCK_ACTIVATE_TRAP":       AtomSpec("LOCK_ACTIVATE_TRAP", 2.0, "lock", []),
     "LOCK_ACTIVATE_SPELL_TRAP": AtomSpec("LOCK_ACTIVATE_SPELL_TRAP", 3.0, "lock", []),
@@ -138,8 +145,10 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "LOCK_NO_SS_AT_ALL":        AtomSpec("LOCK_NO_SS_AT_ALL", 4.0, "lock", []),
     "LOCK_DESTROY_CARD":        AtomSpec("LOCK_DESTROY_CARD", 2.0, "lock", []),
     "ATTACK_LOCK_TARGET":       AtomSpec("ATTACK_LOCK_TARGET", 1.2, "lock", ["ON_ATTACK_DECLARED"]),
+    "SELF_ATTACK_LOCK":         AtomSpec("SELF_ATTACK_LOCK", -0.5, "lock", []),
     "LOCK_OPPONENT_ZONE":       AtomSpec("LOCK_OPPONENT_ZONE", 1.5, "lock", []),
     "LOCK_BATTLE_POSITION":    AtomSpec("LOCK_BATTLE_POSITION", 1.8, "lock", []),
+    "LOCK_NO_FLIP_SUMMON":     AtomSpec("LOCK_NO_FLIP_SUMMON", 1.8, "lock", []),
 
     # ── 保护 ──
     "TARGET_IMMUNE":                    AtomSpec("TARGET_IMMUNE", 1.5, "protection", []),
@@ -167,19 +176,27 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "ATTACK_REDIRECT":                 AtomSpec("ATTACK_REDIRECT", 1.5, "battle", ["ON_ATTACK_DECLARED"]),
 
     # ── LP ──
+    "BATTLE_DAMAGE_REFLECT":   AtomSpec("BATTLE_DAMAGE_REFLECT", 2.0, "lp", ["ON_BATTLE_DAMAGE"]),
     "LP_HALVE":                 AtomSpec("LP_HALVE", 4.0, "lp", ["ON_LP_CHANGE"]),
     "LP_DAMAGE":                AtomSpec("LP_DAMAGE", 0.5, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"], damage_amount_factor=0.5),
     "LP_DAMAGE_EQUAL_TO_ATK":   AtomSpec("LP_DAMAGE_EQUAL_TO_ATK", 1.0, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"], damage_amount_factor=None),
     "LP_DAMAGE_EFFECT":         AtomSpec("LP_DAMAGE_EFFECT", 0.5, "lp", ["ON_EFFECT_DAMAGE"], damage_amount_factor=0.5),
     "LP_RECOVER":               AtomSpec("LP_RECOVER", 0.3, "lp", ["ON_LP_CHANGE"]),
+    # P??-FIX: 效果伤害→LP回复转化——将对方伤害效果转化为基本分回复(如伤害吞噬者)
+    # 高于LP_DAMAGE_NEGATE(1.5)因为不仅防伤害还转化为LP收益
+    "LP_RECOVER_FROM_DAMAGE":   AtomSpec("LP_RECOVER_FROM_DAMAGE", 2.0, "lp", []),
     "SELF_LP_DAMAGE":           AtomSpec("SELF_LP_DAMAGE", -0.3, "lp", []),
     # P52-FIX-2: LP_DAMAGE_AMOUNT——按伤害量分段(实际值由icp.py中damage_amount动态计算；damage_amount_factor列供ATOM_BASE_VALUES扩展表使用)
     "LP_DAMAGE_SCALED":         AtomSpec("LP_DAMAGE_SCALED", 0.5, "lp", ["ON_EFFECT_DAMAGE", "ON_LP_CHANGE"], damage_amount_factor=0.5),
     # §4.3: LP免伤（LP_DAMAGE_NEGATE）——战斗/效果伤害变成0（保护性，非Lock自肃）
     "LP_DAMAGE_NEGATE":         AtomSpec("LP_DAMAGE_NEGATE", 1.5, "lp", []),
     "LP_DAMAGE_NEGATE_ALL":     AtomSpec("LP_DAMAGE_NEGATE_ALL", 2.25, "lp", []),
+    # 战斗伤害减半（"变成一半"，非完全免伤）
+    "LP_DAMAGE_HALF":           AtomSpec("LP_DAMAGE_HALF", 0.75, "lp", []),
     # ── LPコスト軽減/免除（「发动魔法卡时不需支付基本分」等）──
     "LP_COST_NEGATE":           AtomSpec("LP_COST_NEGATE", 2.0, "lp", []),
+    # ── LP交换（「双方基本分交换」等）──
+    "LP_SWAP":                  AtomSpec("LP_SWAP", 2.0, "lp", ["ON_LP_CHANGE"]),
 
     # ── 数值变更 ──
     "ATK_GAIN":                 AtomSpec("ATK_GAIN", 0.4, "stat", []),
@@ -190,6 +207,7 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     # base_value为占位值，实际由icp.py中的ATK_NORM/DEF_NORM非线性表动态计算
     "ATK_BECOME":               AtomSpec("ATK_BECOME", 0.4, "stat", []),
     "DEF_BECOME":               AtomSpec("DEF_BECOME", 0.3, "stat", []),
+    "ATK_DEF_SWAP":             AtomSpec("ATK_DEF_SWAP", 2.0, "stat", []),
     "LEVEL_CHANGE":             AtomSpec("LEVEL_CHANGE", 0.5, "stat", ["ON_ANY"]),
     "LEVEL_CHANGE_SELF":        AtomSpec("LEVEL_CHANGE_SELF", 0.5, "stat", ["ON_ANY"]),
     "LEVEL_CHANGE_OTHER":       AtomSpec("LEVEL_CHANGE_OTHER", 0.3, "stat", ["ON_ANY"]),
@@ -211,10 +229,12 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     # P60-TI-ALIGN: LP_BATTLE_DAMAGE——给予战斗伤害（spec §2.4.2 atom→trigger表：LP_BATTLE_DAMAGE→ON_BATTLE_DAMAGE）
     "LP_BATTLE_DAMAGE":         AtomSpec("LP_BATTLE_DAMAGE", 0.8, "battle", ["ON_BATTLE_DAMAGE"]),
     "PIERCING_DAMAGE":          AtomSpec("PIERCING_DAMAGE", 0.5, "battle", []),
+    "BATTLE_DAMAGE_DOUBLE":     AtomSpec("BATTLE_DAMAGE_DOUBLE", 1.0, "battle", []),
     "CHANGE_BATTLE_POSITION":   AtomSpec("CHANGE_BATTLE_POSITION", 0.8, "battle", ["ON_BATTLE_PHASE"]),
     "BATTLE_POSITION_CHANGE":   AtomSpec("BATTLE_POSITION_CHANGE", 0.6, "battle", []),
     "ATTACK_WHILE_DEFENSE":    AtomSpec("ATTACK_WHILE_DEFENSE", 0.8, "battle", []),
     "DEF_AS_ATK":              AtomSpec("DEF_AS_ATK", 0.7, "battle", []),
+    "FORCED_ATTACK":           AtomSpec("FORCED_ATTACK", -0.6, "battle", []),
 
     # ── 装备 ──
     "EQUIP_OPPONENT":           AtomSpec("EQUIP_OPPONENT", 1.5, "equip", []),
@@ -226,12 +246,15 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     # ── 杂项 ──
     "NAME_CHANGE":              AtomSpec("NAME_CHANGE", 1.0, "misc", []),
     "EFFECT_COPY":              AtomSpec("EFFECT_COPY", 2.5, "misc", []),
+    "EFFECT_APPLY":             AtomSpec("EFFECT_APPLY", 1.8, "misc", []),
     "MATERIAL_ROLE_FLEX":       AtomSpec("MATERIAL_ROLE_FLEX", 1.3, "misc", []),
     "MATERIAL_ARCHETYPE_GRANT": AtomSpec("MATERIAL_ARCHETYPE_GRANT", 1.0, "misc", []),
+    "FUSION_SUBSTITUTE":       AtomSpec("FUSION_SUBSTITUTE", 1.5, "misc", []),
     "DICE_ROLL":                AtomSpec("DICE_ROLL", 0.4, "misc", []),
     "COIN_TOSS":                AtomSpec("COIN_TOSS", 0.4, "misc", []),
     "SHUFFLE_INTO_DECK":        AtomSpec("SHUFFLE_INTO_DECK", 0.5, "misc", []),
     "CONFIRM_DECK_TOP":         AtomSpec("CONFIRM_DECK_TOP", 0.2, "misc", []),
+    "DECK_TOP_SCOUT":           AtomSpec("DECK_TOP_SCOUT", 0.6, "misc", []),
     "DECK_SHUFFLE":             AtomSpec("DECK_SHUFFLE", 0.1, "misc", []),
     "COST_TRIBUTE_VARIABLE_EXPECTED": AtomSpec("COST_TRIBUTE_VARIABLE_EXPECTED", 1.5, "misc", []),
     # ── P57-FIX-2: 效果副作用自毁 ──
@@ -250,6 +273,11 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "META_COUNTER_PROTECTION":       AtomSpec("META_COUNTER_PROTECTION", 2.5, "meta", []),
     # ── EE umbrella (对应 §2.3.2.4 MetaEffectGrant) ──
     "META_EFFECT_GRANT":              AtomSpec("META_EFFECT_GRANT", 3.0, "meta", []),
+    # ── 二重/当作通常怪兽使用（Gemini clause）──
+    "TREATED_AS_NORMAL_MONSTER":     AtomSpec("TREATED_AS_NORMAL_MONSTER", 0.5, "misc", []),
+    # ── 当作XX怪兽使用（卡通/灵魂/二重/反转/同盟等能力赋予）──
+    "MONSTER_ABILITY_GRANT":     AtomSpec("MONSTER_ABILITY_GRANT", 0.5, "misc", []),
+
     # ── P50-FIX-1: 光环型负面PASSIVE ──
     "NEGATIVE_AURA":                 AtomSpec("NEGATIVE_AURA", -1.5, "misc", []),
     # ── P50-ARCH-1: 字段级场上数量锁（扣分由icp.py FIELD_STATE_CONSTRAINT处理）──
@@ -261,21 +289,49 @@ ATOM_CATALOG: dict[str, AtomSpec] = {
     "RIDER_CANNOT_ATTACK":          AtomSpec("RIDER_CANNOT_ATTACK", -1.2, "misc", []),
     # ── 1082946: 回合计算前进 ──
     "TURN_COUNT_ADVANCE":          AtomSpec("TURN_COUNT_ADVANCE", 1.0, "misc", []),
+    # ── PENDULUM_SCALE_CHANGE: 灵摆刻度上升/下降 ──
+    "PENDULUM_SCALE_CHANGE":       AtomSpec("PENDULUM_SCALE_CHANGE", 0.5, "misc", []),
     # ── FIELD_SPELL_GRANT: 场地变成指定场地魔法 ──
     "FIELD_SPELL_GRANT":           AtomSpec("FIELD_SPELL_GRANT", 1.5, "misc", []),
     # ── ZONE_RELOCATE: 怪兽在主要怪兽区域之间移动位置 ──
     "ZONE_RELOCATE":               AtomSpec("ZONE_RELOCATE", 1.0, "misc", []),
+    # ── ZONE_SWAP: 两只怪兽交换位置 ──
+    "ZONE_SWAP":                   AtomSpec("ZONE_SWAP", 1.5, "misc", []),
+    # ── HAND_INSPECT: 查看对方手卡（信息获取，非公开/非持续）──
+    "HAND_INSPECT":                AtomSpec("HAND_INSPECT", 0.8, "misc", []),
     # ── LOCK_HAND_REVEAL: 双方玩家手卡全部持续公开 ──
     "LOCK_HAND_REVEAL":            AtomSpec("LOCK_HAND_REVEAL", 1.5, "lock", []),
     # ── TURN_SKIP: 跳过对手回合 ──
     "TURN_SKIP_OPPONENT":          AtomSpec("TURN_SKIP_OPPONENT", 5.0, "lock", []),
     # ── BATTLE_PHASE_SKIP_SELF: 跳过自己回合的战斗阶段（自肃/弱点）──
     "BATTLE_PHASE_SKIP_SELF":      AtomSpec("BATTLE_PHASE_SKIP_SELF", -1.5, "lock", []),
+    # ── BATTLE_PHASE_LOCK_OPPONENT: 封锁对方本回合的战斗阶段（对方不能进行战斗阶段）──
+    "BATTLE_PHASE_LOCK_OPPONENT":  AtomSpec("BATTLE_PHASE_LOCK_OPPONENT", 2.5, "battle", []),
+    # ── BATTLE_PHASE_END: 主动结束战斗阶段（对方/双方战阶中断）──
+    "BATTLE_PHASE_END":            AtomSpec("BATTLE_PHASE_END", 2.0, "battle", []),
+    # ── SKIP_TO_END_PHASE: 变成这个回合的结束阶段（跳过剩余阶段直接进入结束阶段）──
+    "SKIP_TO_END_PHASE":           AtomSpec("SKIP_TO_END_PHASE", 2.5, "battle", []),
     # ── TRANSFER_MATERIAL: 超量素材转移（怪兽之间移动超量素材）──
     "TRANSFER_MATERIAL":           AtomSpec("TRANSFER_MATERIAL", 1.5, "misc", []),
 
+    # ── DETACH_XYZ_MATERIAL: 取除超量素材作为效果（非cost、非代破）──
+    "DETACH_XYZ_MATERIAL":         AtomSpec("DETACH_XYZ_MATERIAL", 1.0, "misc", []),
+
     # ── LOCK_FIELD_SIZE: 场上卡片数量限制（双方不能超过N张）──
     "LOCK_FIELD_SIZE":             AtomSpec("LOCK_FIELD_SIZE", 2.0, "lock", []),
+
+    # ── LOCK_HAND_LIMIT: 手卡限制数量（双方手卡上限变成N张）──
+    "LOCK_HAND_LIMIT":             AtomSpec("LOCK_HAND_LIMIT", 2.5, "lock", []),
+    # ── LOCK_REMOVE_HAND_LIMIT: 手卡限制解除（双方没有手卡数量限制）──
+    "LOCK_REMOVE_HAND_LIMIT":      AtomSpec("LOCK_REMOVE_HAND_LIMIT", 1.5, "lock", []),
+
+    # ── LOCK_SKIP_MAIN_PHASE_1: 跳过对方主要阶段1（锁定/跳过效果）──
+    "LOCK_SKIP_MAIN_PHASE_1":      AtomSpec("LOCK_SKIP_MAIN_PHASE_1", 2.5, "lock", []),
+    # ── LOCK_SKIP_MAIN_PHASE_2: 跳过主要阶段2（锁定/跳过效果）──
+    "LOCK_SKIP_MAIN_PHASE_2":      AtomSpec("LOCK_SKIP_MAIN_PHASE_2", 2.5, "lock", []),
+
+    # ── ALT_WIN_CONDITION: 特殊胜利条件（决斗胜利等）──
+    "ALT_WIN_CONDITION":        AtomSpec("ALT_WIN_CONDITION", 5.0, "win", []),
 }
 
 

@@ -431,6 +431,13 @@ def extract_locks(text: str) -> list[Lock]:
                 locks.append(Lock(lock_type=lt, lock_value=lock_val, duration=dur, timing=timing,
                                   scope=both_players_scope))
 
+    # Deduplicate: if both LOCK_NO_SS_FROM_EXTRA and a more specific
+    # LOCK_SS_FROM_ED_ONLY_TYPE match (e.g. "不是融合怪兽不能从额外卡组特殊召唤"
+    # matching both patterns), keep only the specific one.
+    has_ed_only_type = any(l.lock_type == 'LOCK_SS_FROM_ED_ONLY_TYPE' for l in locks)
+    if has_ed_only_type:
+        locks = [l for l in locks if l.lock_type != 'LOCK_NO_SS_FROM_EXTRA']
+
     # §4.3.0.3 fallback: 无模式匹配时使用classify_self_lock兜底
     # 仅当文本确实含有自肃关键词时才应用fallback
     if not locks and re.search(r'(?:不能|不是|只能|不可|禁止)', text):

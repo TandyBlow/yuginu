@@ -66,6 +66,12 @@ def _rule_passive_meta_grant(rule, text, card):
     """
     if re.search(r'(?:自己场上|自己墓地)的.{0,30}怪兽发动的效果变成', text):
         return TC.PASSIVE_META_GRANT
+    # P??-FIX: Card 95937545 — Broader meta-grant detection
+    # Match: "怪兽...效果变成...效果/发动" (passive effect property modification)
+    # Example: "原本卡名包含「魅惑的女王」的自己怪兽持有的自身把怪兽装备的效果变成对方回合也能发动的效果"
+    if re.search(r'怪兽[^。，\n]{0,40}(?:的|发动的|持有的)[^。，\n]{0,40}效果变成[^。，\n]{0,30}(?:效果|发动)', text):
+        if '才能发动' not in text and '可以发动' not in text:
+            return TC.PASSIVE_META_GRANT
     return None
 
 
@@ -91,7 +97,7 @@ def _rule_passive_piercing(rule, text, card):
     # P??-FIX: 支持「攻击时」变体，并允许「若攻击力超过那个守备力」等中间文本
     # P??-FIX: 支持「攻击守备表示怪兽时」等直接动宾结构（如「幻兽 野角驼鹿」7576264）
     # 「攻击守备表示怪兽时」vs「向守备表示怪兽攻击时」两种日语语序
-    if re.search(r'(?:攻击守备表示怪兽|向守备表示怪兽攻击)(?:的场合|时)[^。]{0,50}?(?:给与|给予)', text):
+    if re.search(r'(?:攻击守备表示的?怪兽|向守备表示怪兽攻击)(?:的场合|时)[^。]{0,60}?(?:给与|给予|受到)', text):
         if not re.search(r'才能发动', text):
             return TC.PASSIVE
     return None
@@ -116,6 +122,12 @@ def _rule_passive_destroy_on_attack(rule, text, card):
     if re.search(r'对[^，。\n]{0,80}守备表示怪兽进行攻击(?:时|的场合)[，]?\s*(?:不经过|不进入|不进行)(?:损伤计算|伤害计算|战斗计算)', text):
         if not re.search(r'才能发动', text):
             return TC.PASSIVE
+    # Pattern 4: 攻击[target]怪兽的场合，不进行伤害计算（直接宾语语序，不限守备表示）
+    # 如「纳米破坏者」70948327：这张卡攻击3星以下的表侧表示怪兽的场合，不进行伤害计算把那只怪兽直接破坏。
+    # 匹配直接宾语语序「攻击...怪兽的场合，不进行伤害计算」
+    if re.search(r'攻击[^，。\n]{0,80}怪兽的场合[,，]?不(?:进入|进行)(?:伤害计算|战斗计算)', text):
+        if not re.search(r'才能发动', text):
+            return TC.PASSIVE
     return None
 
 
@@ -132,17 +144,19 @@ def _rule_passive_material_grant(rule, text, card):
     # P??-FIX: 允许「在自己回合内」等修饰词介于攻击力和动词之间
     # e.g., "②：这张卡的攻击力在自己回合内上升对方场上的怪兽数量×300。"
     # P??-FIX: 允许「这张卡」无「的」变体（如「这张卡所连接区的怪兽的攻击力·守备力下降800」）
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:这张卡(?:的)?|这个)[^，。\n]{0,15}?(?:攻击力|守备力|攻击力·守备力)[^，。\n]{0,20}?(?:上升|下降|变成|为)\d+', text):
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:这张卡(?:的)?|这个|这只|那只)[^，。\n]{0,40}?(?:攻击力|守备力|攻击力·守备力)[^。\n]{0,40}?(?:上升|下降|变成|为)\d+', text):
         if not re.search(r'(?:发动|才能|(?:\d|每)回合)', text):
             return TC.PASSIVE
     # Computed value: 这张卡的攻击力上升...数量×1000 (may have intervening condition)
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:这张卡(?:的)?|这个)[^，。\n]{0,15}?(?:攻击力|守备力|攻击力·守备力)[^，。\n]{0,20}?(?:上升|下降|变成|为).+[×x]\d+', text):
+    # P??-FIX: 允许逗号分隔的从句介于攻击力和动词之间（如"攻击力，在对方回合内是守备力，上升"）
+    # e.g., "①：这张卡在自己回合内是攻击力，在对方回合内是守备力，上升双方的额外卡组的数量差×200。"
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:这张卡(?:的)?|这个|这只|那只)[^，。\n]{0,40}?(?:攻击力|守备力|攻击力·守备力)[^。\n]{0,40}?(?:上升|下降|变成|为).+[×x]\d+', text):
         if not re.search(r'(?:发动|才能|(?:\d|每)回合)', text):
             return TC.PASSIVE
     # Reference value: based on original ATK/DEF of linked/referenced monster
     # e.g., "①：这张卡的攻击力上升这张卡所连接区的「幻变骚灵」怪兽的原本攻击力数值。"
     # (may have intervening condition)
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:这张卡(?:的)?|这个)[^，。\n]{0,15}?(?:攻击力|守备力|攻击力·守备力)[^，。\n]{0,20}?(?:上升|下降|变成|为).*(?:(?:原本)?(?:攻击力|守备力)(?:数值)?)', text):
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:这张卡(?:的)?|这个|这只|那只)[^，。\n]{0,40}?(?:攻击力|守备力|攻击力·守备力)[^。\n]{0,40}?(?:上升|下降|变成|为).*(?:(?:原本)?(?:攻击力|守备力)(?:数值)?)', text):
         if not re.search(r'(?:发动|才能|(?:\d|每)回合)', text):
             return TC.PASSIVE
     # 对方场上怪兽的ATK/DEF永续数值变化（如"①：对方场上的怪兽的攻击力下降500"）
@@ -154,24 +168,29 @@ def _rule_passive_material_grant(rule, text, card):
     if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?对方场上的怪兽的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
         if not re.search(r'(?:发动|才能|(?:\d|每)回合)', text):
             return TC.PASSIVE
+    # P??-FIX: 对方场上怪兽的ATK/DEF永续数值变化——参考值变体（如"①：对方场上的怪兽的攻击力下降作为这张卡的融合素材的怪兽的原本攻击力的合计数值"）
+    # 匹配不含固定数字或乘法、而是引用其他卡牌原本攻击力/守备力合计值的模式
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?对方场上的怪兽的(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).*?(?:原本|合计)', text):
+        if not re.search(r'(?:发动|才能|(?:\d|每)回合)', text):
+            return TC.PASSIVE
     # 场上全体怪兽的ATK/DEF永续数值变化（如"①：场上的地属性怪兽的攻击力·守备力上升500"）
     # P??-FIX: 支持条件从句前缀——如「当自己场上的「电池人-单二型」全部攻击表示的场合：每有1只「电池人-单二型」，自己场上的全部机械族怪兽攻击力上升500」
     # 使用.*?允许条件从句（当...的场合等）在 stat 提升描述之前出现
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:场上|自己场上)的[^，。\n]{0,30}(?:怪兽)?的?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为)\d+', text):
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:场上|自己场上)[^，。\n]{0,30}?的[^，。\n]{0,30}(?:怪兽)?的?(?:攻击力|守备力|攻击力·守备力)[^。\n]{0,40}?(?:上升|下降|变成|为)\d+', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             return TC.PASSIVE
     # P??-FIX: 场上/自己场上怪兽的ATK/DEF永续数值变化——计算值变体（如"自己场上的怪兽的攻击力上升并让对方场上的怪兽的攻击力下降这张卡的超量素材数量×100"）
     # 使用.*?允许前缀与被修饰词之间存在间隔成分（如"②：让自己场上的..."中的"让"）
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:场上|自己场上)的[^，。\n]{0,30}(?:怪兽)?的?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:场上|自己场上)[^，。\n]{0,30}?的[^，。\n]{0,30}(?:怪兽)?的?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             return TC.PASSIVE
     # 装备怪兽的ATK/DEF永续数值变化（如"②：有这张卡装备的怪兽的攻击力·守备力上升...×400"）
     # 冰水艇 霓石海神盔虾等：装备卡状态下的永续攻守加成
     # P??-FIX: 扩展支持「把」前缀变体（如「章鲛」的「把这张卡装备的怪兽攻击力变成0」）和省略「的」的情况
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)(?:(?:用这个效果)?(?:(?:把|有)))?这张卡装备的怪兽(?:的)?[^，。\n]{0,40}?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为)\d+', text):
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)(?:(?:用这个效果)?(?:(?:把|有)))?(?:装备怪兽|这张卡装备的怪兽)(?:的)?[^，。\n]{0,40}?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为)\d+', text):
         if not re.search(r'(?:发动|才能)', text):
             return TC.PASSIVE
-    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)(?:(?:用这个效果)?(?:(?:把|有)))?这张卡装备的怪兽(?:的)?[^，。\n]{0,40}?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*)(?:(?:用这个效果)?(?:(?:把|有)))?(?:装备怪兽|这张卡装备的怪兽)(?:的)?[^，。\n]{0,40}?(?:攻击力|守备力|攻击力·守备力)(?:上升|下降|变成|为).+[×x]\d+', text):
         if not re.search(r'(?:发动|才能)', text):
             return TC.PASSIVE
     # PASSIVE: 条件节+隐含主语攻击力/守备力数值变化
@@ -180,6 +199,35 @@ def _rule_passive_material_grant(rule, text, card):
     # 注意：第二段[^。\n]允许逗号分隔条件从句和效果内容
     if re.search(r'(?:攻击|战斗)[^。\n]{0,40}(?:时|的场合)[^。\n]{0,60}(?:攻击力|守备力|攻击力·守备力)[^。\n]{0,20}(?:上升|下降|变成|为)\d+', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
+    # PXX-FIX: 等级/阶级的永续数值变化——
+    # "②：这张卡的等级上升自己场上的「幻兽机衍生物」的等级的合计数值。" (卡67922702)
+    # Fixed value: 等级变成4星 / 等级上升2
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:这张卡(?:的)?|这个|这只|那只)[^，。\n]{0,15}?(?:等级|阶级)[^。\n]{0,40}?(?:上升|下降|变成|为)\d+', text):
+        if not re.search(r'(?:发动|才能|(?:\d|每)回合)', text):
+            return TC.PASSIVE
+    # Reference/computed value: 等级上升...等级的合计数值
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:这张卡(?:的)?|这个|这只|那只)[^，。\n]{0,15}?(?:等级|阶级)[^。\n]{0,40}?(?:上升|下降|变成|为).*(?:等级|阶级)(?:的)?(?:合计)?(?:数值)?', text):
+        if not re.search(r'(?:发动|才能|(?:\d|每)回合)', text):
+            return TC.PASSIVE
+    # Multiplication computed value: 等级上升...数量×100
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:这张卡(?:的)?|这个|这只|那只)[^，。\n]{0,15}?(?:等级|阶级)[^。\n]{0,40}?(?:上升|下降|变成|为).+[×x]\d+', text):
+        if not re.search(r'(?:发动|才能|(?:\d|每)回合)', text):
+            return TC.PASSIVE
+    # 对方场上/场上怪兽的等级/阶级永续数值变化
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:对方|场上)的[^，。\n]{0,30}(?:怪兽)?的?(?:等级|阶级)(?:上升|下降|变成|为)\d+', text):
+        if not re.search(r'(?:发动|才能|(?:\d|每)回合)', text):
+            return TC.PASSIVE
+    # P??-FIX: 公式型ATK/DEF定义——"攻击力·守备力是...的数值"模式（如寄生体 壁虱 87978805）
+    # 使用"是...的数值"而非"上升/下降/变成/为"的公式型ATK/DEF定义效果
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:这张卡(?:的)?|这个|这只|那只)[^，。\n]{0,15}?(?:攻击力[·・].{0,3}守备力|攻击力|守备力)[^，。\n]{0,20}?是.{0,80}的数值', text):
+        if not re.search(r'(?:发动|才能)', text):
+            return TC.PASSIVE
+    # P??-FIX: 泛用描述型计算值——「上升/下降/变成/为...数值」模式
+    # 动态计算值由描述性短语给出（非固定数字、非乘法公式、非引用型），如
+    # 「攻击力上升双方基本分差的数值」（让步小快马97637162 ②）
+    if re.search(r'(?:^|[\u2460-\u2473][：:]\s*).*?(?:这张卡(?:的)?|这个|这只|那只)[^，。\n]{0,40}?(?:攻击力|守备力|攻击力·守备力)[^。\n]{0,40}?(?:上升|下降|变成|为)[^，。\n\d][^，。\n]*?(?:的)?数值', text):
+        if not re.search(r'(?:发动|才能|(?:\d|每)回合)', text):
             return TC.PASSIVE
     return None
 
@@ -192,7 +240,13 @@ def _rule_passive_restrict(rule, text, card):
     # 自肃模式2: 条件性特殊召唤限制——"自己不能把...特殊召唤"（无"才能发动"的被动自肃）
     # 例："这张卡的效果发动的回合，自己不能把光属性以外的怪兽特殊召唤"
     if re.search(r'(?:自己|己方)不能[把将][^，。\n]{0,40}(?:特殊召唤|召唤)', text):
-        if not re.search(r'(?:才能发动|可以发动)', text) and '发动。' not in text:
+        # P82-FIX: 排除自身也含正面特召动作的卡——如果文本同时有"这张卡...特殊召唤"作为效果动作
+        # （非禁止语义，无"不能"在"这张卡"和"特殊召唤"之间），则限制句是效果副产物而非主体触发条件。
+        # 典型：陷阱怪兽卡"机械王-B.C.3000(70406920)"——文本含"这张卡发动后...特殊召唤"（正面动作）
+        # 和"自己不能把怪兽召唤·特殊召唤"（限制句），后者不应覆盖前者的触发条件判定。
+        _has_positive_self_ss = bool(re.search(r'这张卡[^。，\n]{0,80}特殊召唤', text)) \
+            and '不能' not in text.split('这张卡')[1].split('特殊召唤')[0] if '这张卡' in text else False
+        if not _has_positive_self_ss and not re.search(r'(?:才能发动|可以发动)', text) and '发动。' not in text:
             return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
     # 自肃模式3: "自己不是「XX」怪兽不能特殊召唤"（无"才能发动"的被动自肃）
     # 例："这张卡的效果发动的回合，自己不是「急袭猛禽」怪兽不能特殊召唤"
@@ -200,9 +254,26 @@ def _rule_passive_restrict(rule, text, card):
     if re.search(r'自己不是「[^」]+」怪兽不能[^。，\n]{0,50}?(?:特殊召唤|召唤)', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+    # 自肃模式3b: "自己不是X不能特殊召唤"（无「」引号变体，如"自己不是超量怪兽不能从额外卡组特殊召唤"）
+    if re.search(r'自己不是[^，。\n]{1,15}不能[^，。\n]{0,50}?(?:特殊召唤|召唤)', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
     # 自肃模式4: "这张卡在召唤·反转召唤·特殊召唤的回合不能攻击"
     # 如卡通怪兽的召唤回合攻击限制（卡7171149「卡通古代的机械巨人」等）
     if re.search(r'(?:这张卡|此卡)在(?:召唤·反转召唤·特殊召唤|召唤·特殊召唤|召唤|反转召唤)的回合不能(?:攻击|发动|作为素材)', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+    # 自肃模式5: "这张卡可以攻击的场合必须作出攻击"（强制攻击义务）
+    # 旧卡永续效果，表示该怪兽在可以攻击时必须攻击（例：机巧蛤蟆 四六二四 75690317 ①）
+    if re.search(r'(?:这张卡|此卡)可以攻击的场合必须(?:作出|进行)攻击', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+    # 自肃模式6: 「把这张卡[动作]的回合/时，自己不能[动作]」条件性自肃
+    # 特殊召唤怪兽的自肃——如后援战士(95637655):
+    #   "把这张卡特殊召唤的回合，自己不能同调召唤"
+    # 匹配「把这张卡」+ 动作/事件 + 「的回合/时」+ 「自己不能/无法」模式
+    # 使用「不能/无法」确保是限制语义而非激活条件的条件句
+    if re.search(r'把这张卡[^。，\n]{0,50}(?:的回合|时)[，,]\s*(?:自己|己方)[^。，\n]{0,40}(?:不能|无法)', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
     return None
@@ -211,21 +282,72 @@ def _rule_passive_restrict(rule, text, card):
 @register_rule("CONDITIONAL_NORMAL_SUMMON_MODIFICATION", 2)  # P51-ARCH-1
 def _rule_conditional_ns_mod(rule, text, card):
     """「自己场上有XX卡N张以上存在的场合，可以不用解放作召唤」"""
-    if re.search(r'(?:存在的场合|时)[,，]这张卡可以不用解放作召唤', text):
+    # P??-FIX: 支持「不存在的场合」和「または/或者」连接复合条件模式
+    # 卡75892194「古代的机械龙」①: "自己场上的怪兽不存在的场合或者只有机械族·地属性怪兽的场合，这张卡可以不用解放作召唤"
+    # 原正则要求「存在的场合」紧接逗号，但复合条件用「或者」连接后逗号在末尾，导致UNKNOWN
+    if re.search(r'(?:的场合|时)[^，]*?，(?:这张卡|这个卡)可以不用解放作(?:通常)?召唤', text):
         return TC.CONDITIONAL_NORMAL_SUMMON_MODIFICATION
+    return None
+
+
+@register_rule("PASSIVE追加通召", 2)  # P??-FIX: 三形金字塔的猎人 95923441
+def _rule_passive_additional_normal_summon(rule, text, card):
+    """检测条件性追加通召效果
+    「场地魔法卡表侧表示存在的场合，自己在通常召唤外加上只有1次，自己主要阶段可以把1只岩石族怪兽召唤」
+    该效果是持续性的规则修改（追加一次通召权），不进入连锁。
+    匹配模式：条件句 + 在通常召唤外 + 可以...召唤
+    """
+    if re.search(r'在通常召唤外', text) and re.search(r'可以.{0,30}召唤', text):
+        return TC.PASSIVE
     return None
 
 
 @register_rule("PASSIVE条件自毁", 2)  # P50-ARCH-1
 def _rule_conditional_self_destroy(rule, text, card):
     """「没有场地魔法存在的场合这张卡破坏」或「有XX存在的场合这张卡破坏」"""
-    if re.search(r'(?:没有|不存在).{0,20}(?:场合|时).{0,5}这张卡破坏', text):
+    # P??-FIX: 支持「这只怪兽送去墓地」变体——当条件不满足时送墓而非破坏
+    # 例：高等宝玉兽 青玉飞马(71620241)①：「场地区域没有「高等暗黑结界」存在的场合这只怪兽送去墓地」
+    _self_remove = r'(?:这张卡|这只怪兽)(?:破坏|送去墓地)'
+    if re.search(r'(?:没有|不存在).{0,20}(?:场合|时).{0,5}' + _self_remove, text):
         if not re.search(r'才能发动|的场合才能', text):
             return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
     # 正向条件：有XX存在的场合这张卡破坏（彼岸的恶鬼 鲁比坎泰等）
-    if re.search(r'有.{0,30}存在的(?:场合|时).{0,5}这张卡破坏', text):
+    if re.search(r'有.{0,30}存在的(?:场合|时).{0,5}' + _self_remove, text):
         if not re.search(r'才能发动|的场合才能', text):
             return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
+    # 存在模式：直接「存在XX的场合，这张卡破坏」（如雷电娘娘70797118）——动词直接为「存在」，无「有」前缀
+    if re.search(r'存在.{0,40}的(?:场合|时)[，,]\s*.{0,20}' + _self_remove, text):
+        if not re.search(r'才能发动|的场合才能', text):
+            return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
+    # 比较条件：比...大/高/多/小/低的场合这张卡破坏/送去墓地
+    # 例：影装骑士 黑杰克(95506252)④：「给这张卡装备的怪兽的等级合计比21星大的场合这张卡破坏」
+    if re.search(r'比[^，。\n]{0,40}(?:大|高|多|小|低).{0,10}的场合[，,]?\s*.{0,20}' + _self_remove, text):
+        if not re.search(r'才能发动|的场合才能', text):
+            return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
+    return None
+
+
+@register_rule("PASSIVE条件除外(素材)", 2)  # P??-FIX: 娱乐伙伴 异色眼同调士
+def _rule_passive_material_banish(rule, text, card):
+    """自身素材除外效果——被用作同调·融合等召唤材料时自身除外
+    例：娱乐伙伴 异色眼同调士(82224646)：「从额外卡组特殊召唤的这张卡被同调召唤使用的场合除外。」
+    """
+    if re.search(r'被[^，。\n]{0,20}(?:同调|融合|超量|链接|连接|仪式)召唤?(?:使用|作为素材)的场合', text):
+        if not re.search(r'才能发动|可以发动', text):
+            return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
+    return None
+
+
+@register_rule("PASSIVE条件型对方/自己行动限制", 2)  # P69931927-FIX
+def _rule_passive_conditional_action_restriction(rule, text, card):
+    """「在...存在的场合/时，[主体]不能[动作]」→PASSIVE（永续条件型行动限制）
+    例：「这张卡在场上表侧守备表示存在的场合，对方不能进行战斗阶段。」
+    例：「这张卡在墓地存在的场合，自己不能进行战斗阶段。」
+    """
+    # 在[场所/状态]存在的场合/时，[主体]不能[动作]
+    if re.search(r'(?:这张卡)?在[^，。\n]{0,60}(?:存在的场合|时)[，,]\s*(?:自己|对方|双方)[^，。\n]{0,40}(?:不能|无法)', text):
+        if not re.search(r'才能发动|可以发动', text):
+            return TC.PASSIVE
     return None
 
 
@@ -234,7 +356,7 @@ def _rule_passive_direct_attack(rule, text, card):
     """「这张卡可以直接攻击」→PASSIVE（永续效果）
         「这张卡不能直接攻击」→PASSIVE（永续效果·自肃）
         P??-FIX: 「在同1次的战斗阶段中可以作2次攻击」→PASSIVE（永续效果·多段攻击）"""
-    if re.search(r'(?:可以|不能)直接攻击', text):
+    if re.search(r'(?:可以|不能)[^，。\n]{0,30}?直接攻击', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             # P??-FIX: 「场合」是直接攻击的发动条件（如「的场合，这张卡可以直接攻击」）而非主动触发标记
             # 移除「场合」排除——场合可能是条件状语（直接攻击前出现）而非触发关键词
@@ -249,6 +371,27 @@ def _rule_passive_direct_attack(rule, text, card):
             return TC.PASSIVE
     # P??-FIX: 多段攻击——数量词前置模式「最多N次可以向怪兽攻击」
     if re.search(r'(?:[2-9]|两|多|二|三|四|五|六|七|八|九)+(?:次|回).{0,50}(?:可以|进行|能).{0,20}攻击', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
+    # P??-FIX: 各多段攻击——「各作1次攻击」（「各」=每只各攻击1次=总计多段攻击）
+    # 例：龙仪巧-天龙流星DRA(69815951)②：「可以向特殊召唤的对方怪兽全部各作1次攻击」
+    if re.search(r'(?:可以|进行|能).{0,50}各.{0,15}\d+(?:次|回).{0,10}攻击', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
+    # P??-FIX: 变量多段攻击——「最多有那个数量的攻击」「最多有这个次数的攻击」
+    # 攻击次数由場上/素材等状态变量决定（如持有超量素材的这张卡在同1次的战斗阶段中最多有那个数量的攻击）
+    if re.search(r'(?:可以|进行|能).{0,50}最多.{0,30}(?:那个|这个)(?:数量|次数).{0,15}攻击', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
+    # PXX-FIX: 追加多段攻击——「在通常攻击之上追加...数量/次数...攻击」
+    # 攻击次数由装备卡等场上状态变量决定，使用「追加」代替「可以/进行」
+    # 如重装武者-弁庆(84430950): 「在通常攻击之上追加、这张卡装备的装备卡数量的攻击次数」
+    if re.search(r'在通常攻击之上追加[^，。\n]{0,60}(?:数量|次数)[^，。\n]{0,20}攻击', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
+    # P??-FIX: 追加多段攻击·「之外/再增加」变体——「在通常的攻击之外再增加...数目...进行攻击」
+    # 链击者(88190453): 「这张卡可以在通常的攻击之外再增加和自己墓地存在的「链击者」相同的数目，在同1次的战斗阶段中进行攻击。」
+    if re.search(r'在通常的攻击?之外[^，。\n]{0,20}(?:再增加|追加).{0,80}(?:数目|数量|次数).{0,60}(?:进行|作出)?攻击', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             return TC.PASSIVE
     return None
@@ -271,6 +414,26 @@ def _rule_passive_battle_damage_immunity(rule, text, card):
     if re.search(r'(?:自己受到的?|对自己的)[^，。\n]{0,40}伤害[让使][^，。\n]{0,15}也(?:承受|受到)', text):
         if not re.search(r'(?:才能发动|可以发动)', text):
             return TC.PASSIVE
+    # P??-FIX: 战斗伤害倍数变更——「这张卡的战斗发生的对对方的战斗伤害变成2倍」等
+    # 永续战斗伤害乘法/除法修改效果
+    if re.search(r'战斗伤害变[成位]\d+倍', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
+    # P??-FIX: 伤害共有/均分——「战斗伤害由双方玩家承受」等双方分摊承受效果
+    # 如「极星邪狼 芬里尔」③：这张卡的战斗发生的战斗伤害由双方玩家承受。
+    if re.search(r'战斗伤害由[^，。\n]{0,20}(?:双方|两方|彼此|全部).{0,10}(?:承受|受到)', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
+    # 伤害转移/代受——「由对方代受」「由对手承受」等被动伤害替换转移效果
+    # 如「亚马逊剑士」94004268①：这张卡的战斗发生的对自己的战斗伤害由对方代受。
+    if re.search(r'战斗伤害由[^，。\n]{0,20}(?:对方|对手)[^，。\n]{0,10}(?:代受|承受|受到)', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
+    # P??-FIX: 伤害自担/代受——「对对方的...战斗伤害由自己代受」
+    # 如「让步小快马」97637162 ③：…对对方的战斗伤害由自己代受。
+    if re.search(r'对(?:方|对手)的[^，。\n]{0,40}(?:战斗)?伤害由(?:自己|自身)(?:代受|承受|承担)', text):
+        if not re.search(r'(?:才能发动|可以发动)', text):
+            return TC.PASSIVE
     return None
 
 
@@ -283,6 +446,10 @@ def _rule_ritual(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
 
 @register_rule("召唤规则", 1)
 def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
+    # PXX-FIX: 特殊召唤怪兽——不能通常召唤 + 把...除外/解放/送去墓地/回到/丢弃 才能特殊召唤
+    # 例：巨岩龙(71544954) — "不能通常召唤。把自己墓地存在的岩石族怪兽除外才能特殊召唤。"
+    if '不能通常召唤' in text and '才能特殊召唤' in text:
+        return TC.SUMMON_RULE
     if re.search(r'(?:才能从额外卡组特殊召唤|不能通常召唤.{0,20}必须用)', text):
         return TC.SUMMON_RULE
     if re.search(r'不用.{0,10}(?:召唤|特殊召唤).{0,5}不能(?:特殊召唤|召唤)', text):
@@ -300,9 +467,9 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
         return TC.SUMMON_RULE
     if re.search(r'(?:解放|除外|送去墓地).{0,20}的场合才能(?:特殊召唤|通常召唤|召唤)', text):
         return TC.SUMMON_RULE
-    # P53-FIX-1: "把.{0,50}」的场合才能特殊召唤"——万物创世龙变体
+    # P53-FIX-1: "把.{0,50}"的场合才能特殊召唤"——万物创世龙变体
     # "场合"不代表触发式效果，整句语义是"只有通过解放满足条件才能特殊召唤"
-    if re.search(r'把.{0,50}」的场合才能特殊召唤', text):
+    if re.search(r'把.{0,50}"的场合才能特殊召唤', text):
         # 确保前面无"发动"关键词
         prefix = text[:text.find('的场合才能特殊召唤')] if '的场合才能特殊召唤' in text else ''
         if '发动' not in prefix:
@@ -314,44 +481,99 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
         return TC.SUMMON_RULE
     # XYZ叠放召唤变体：「这张卡也能从自己场上的...超量怪兽...重叠来超量召唤」
     # PXX-FIX: 支持「在自己场上」变体（如「银河眼光波刃龙」使用「在」而非「从」）
-    if re.search(r'也能[^。]*?自己场上.{0,30}(?:超量|XYZ|エクシーズ).{0,20}重叠来超量召唤', text):
+    if re.search(r'也能[^。]*?自己(?:场上|的).{0,30}(?:超量|XYZ|エクシーズ).{0,20}重叠来超量召唤', text):
+        return TC.SUMMON_RULE
+    # P??-FIX: XYZ叠放召唤变体（卡名开头·条件分散式）：
+    # 「卡名」在[条件]的回合[有N次]也能在自己场上...重叠来超量召唤
+    # 如「征服斗魂 洛克斯」: 在「征服斗魂」怪兽进行过战斗的回合有1次也能在自己场上的...重叠来超量召唤
+    if re.search(r'「[^」]+」[^。]*?也能[^。]*?自己场上[^。]*?重叠来(?:超量|XYZ|エクシーズ)召唤', text):
         return TC.SUMMON_RULE
     # P??-FIX: 通过解放作通常召唤变体——「这张卡也能把N只怪兽解放作召唤」
     # 如「守护神 艾克佐迪亚」①效果：这张卡也能把5只怪兽解放作召唤。
     if re.search(r'也能把[^，。\n]*解放[^，。\n]*作召唤', text):
         return TC.SUMMON_RULE
+    # P??-FIX: 「可以把N只[种族]怪兽解放表侧表示上级召唤」（大太郎法师69133798）
+    if re.search(r'(?:也能|可以)把[^，。\n]*解放[^，。\n]*(?:作召唤|上级召唤)', text):
+        return TC.SUMMON_RULE
     # 召唤时机限制：「这张卡的连接召唤不在主要阶段2不能进行」
     if re.search(r'召唤不在.{0,40}不能进行', text):
+        return TC.SUMMON_RULE
+    # P??-FIX: 旧式特殊召唤怪兽——"...做祭品特殊召唤上场"（旧卡"祭品"替代"解放"）
+    if re.search(r'祭品[^。，]{0,30}特殊召唤', text):
+        return TC.SUMMON_RULE
+    # P??-FIX: 使用「卡名」特殊召唤——特殊召唤条件（无"才能"变体）
+    # 例：骷髅骑手（99721536）"使用「骷髅骑手的复活」特殊召唤。"
+    # 也支持「卡名」和特殊召唤之间有中间文本（如"使用「仪式」的效果特殊召唤"）
+    if re.search(r'使用\u300c[^\u300d]+\u300d[^。\n]{0,30}?特殊召唤', text):
         return TC.SUMMON_RULE
     return None
 
 
 @register_rule("使用限制", 2)
 def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
+    # P92-FIX: Guard — if the text has a trigger pattern ("...时，可以..." or "...的场合，从...")
+    # BEFORE a USE_RESTRICTION clause, the restriction is secondary to a primary effect.
+    # Check: if the text contains a trigger-condition + action pattern in the first sentence
+    # (before the first 。), the USE_RESTRICTION clause is a modifier, not the main purpose.
+    _first_sentence = text.split('。')[0] if '。' in text else text
+    _has_trigger_action = bool(re.search(
+        r'(?:被破坏|被除外|被送去墓地|召唤|特殊召唤|放置|发动|作为素材).{0,15}时[，,].{0,10}(?:可以|从|把|给与|回复|选)',
+        _first_sentence
+    )) or bool(re.search(
+        r'(?:的场合|时)[，,].{0,10}(?:可以|从)(?:自己)?(?:卡组|手卡|墓地|除外|额外卡组)',
+        _first_sentence
+    ))
+    if _has_trigger_action and re.search(r'(?:作为.{0,20}素材.{0,30}不能|不是.{0,30}不能)', text):
+        return None
+
     if re.search(r'(?:不能作为|不能当作).{0,10}(?:素材|召唤)', text):
+        # §P??-FIX: Avoid false positive on token restrictions.
+        # Card-level USE_RESTRICTION has "这张卡/此卡" as subject.
+        # When "不能作为" is in a sentence about a named token (containing
+        # "衍生物" in「」), skip USE_RESTRICTION.
+        m = re.search(r'(?:不能作为|不能当作).{0,10}(?:素材|召唤)', text)
+        if m:
+            pre = text[:m.start()]
+            if re.search(r'「[^」]*衍生物[^」]*」', pre):
+                return None
+        return TC.USE_RESTRICTION
+    # P??-FIX: 不能用...为素材...特殊召唤 → USE_RESTRICTION（素材条件限制）
+    # 例：「不能用这张卡为素材把「龙剑士」怪兽以外的融合·同调·超量怪兽特殊召唤。」
+    if re.search(r'不能用[^，。\n]{0,40}为素材[^，。\n]{0,100}(?:特殊召唤|融合|同调|超量|XYZ|链接|连接)', text):
+        m = re.search(r'不能用[^，。\n]{0,40}为素材[^，。\n]{0,100}(?:特殊召唤|融合|同调|超量|XYZ|链接|连接)', text)
+        if m:
+            pre = text[:m.start()]
+            if re.search(r'「[^」]*衍生物[^」]*」', pre):
+                return None
         return TC.USE_RESTRICTION
     # §2.4.1.5: 把这张卡作为[同调/融合/链接/超量]素材的场合...不能使用
     if re.search(r'作为.{0,15}(?:同调|融合|超量|链接|连接|XYZ)素材.{0,30}不能使用', text):
+        return TC.USE_RESTRICTION
+    # §2.4.1.5: 把这张卡作为[同调/融合/超量/链接/连接/XYZ]素材的场合...必须是
+    # Affirmative material constraint — other materials must meet specific criteria.
+    # e.g. "把这张卡作为同调素材的场合，其他的同调素材怪兽必须是手卡2只名字带有「极星」的怪兽。"
+    if re.search(r'作为.{0,20}(?:同调|融合|超量|链接|连接|XYZ)素材.{0,10}(?:的场合|时).{0,20}必须是', text):
         return TC.USE_RESTRICTION
     # 变体: 作为超量素材...不是[XX]不能使用 / 不是[XX]怪兽的[XX]召唤不能使用
     if re.search(r'(?:作为.{0,20}素材|不能作为.{0,20}素材).{0,30}不是.{0,20}(?:不能使用|不能.{0,10}召唤)', text):
         return TC.USE_RESTRICTION
     if re.search(r'不是.{0,20}(?:昆虫族|龙族|魔法师族|战士族|机械族|不死族|水族|炎族|岩石族|鸟兽族|植物族|雷族|兽族|兽战士族|恐龙族|鱼族|海龙族|爬虫类族|念动力族|幻神兽族|创造神族|幻龙族|电子界族|幻想魔族).{0,10}(?:超量|同调|融合|链接|连接|XYZ).{0,10}不能使用', text):
         return TC.USE_RESTRICTION
-    if re.search(r'(?:可以作为|可以当作)\d+只(?:的)?(?:数量解放|解放|祭品)', text):
+    if re.search(r'(?:可以作为|可以当作)\d+只(?:份)?(?:的)?(?:数量解放|解放|祭品)', text):
         # 当文本含"才能发动"时，该模式若出现在"才能发动"之后则属于效果动作描述，
         # 而非规则声明（如"始源的帝王"②效果）。仅当匹配在"才能发动"之前或文本无"才能发动"时
         # 才视为USE_FACILITATION。
         if '才能发动' not in text:
             return TC.USE_FACILITATION
-        m = re.search(r'(?:可以作为|可以当作)\d+只(?:的)?(?:数量解放|解放|祭品)', text)
+        m = re.search(r'(?:可以作为|可以当作)\d+只(?:份)?(?:的)?(?:数量解放|解放|祭品)', text)
         if m and m.end() <= text.find('才能发动'):
             return TC.USE_FACILITATION
     # P27新增·GAP-2 MATERIAL_ROLE_FLEX: 素材角色翻转——当作调整以外的怪兽使用
     # §2.4.1.5b: 正则覆盖「把这张卡当作调整以外的怪兽使用」「可以当作调整怪兽使用/作为素材」
-    m = re.search(r'(?:可以)?(?:把这张卡)?当作调整(?:以外)?的怪兽使用', text)
+    # P??-FIX: 支持「当作调整使用」变体（省略「的怪兽/怪兽」，如强袭黑羽-神立之鬼丸刀鸟①）
+    m = re.search(r'(?:可以)?(?:把这张卡)?当作调整(?:以外)?(?:的怪兽)?使用', text)
     if not m:
-        m = re.search(r'(?:可以)?当作(?:调整|非调整)怪兽(?:使用|作为素材)', text)
+        m = re.search(r'(?:可以)?当作(?:调整|非调整)(?:怪兽)?(?:使用|作为素材)', text)
     if m:
         preceding = text[:m.start()]
         if '不能' not in preceding:
@@ -359,6 +581,10 @@ def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[
     # PXX-FIX: 素材等级替代效果——"把这张卡在...使用的场合，可以把这张卡的等级当作N星使用"
     # 如「切割鲨」(7150545) ②
     if re.search(r'把这张卡在[^。]*使用的场合[，]?\s*可以把这张卡[^。]*当作\d+星', text):
+        return TC.USE_FACILITATION
+    # PXX-FIX: 素材种族替代效果——"把这张卡在...使用的场合，可以把这张卡的种族当作XX使用"
+    # 如「弹丸编码员」(77189532) ②
+    if re.search(r'把这张卡在[^。]*使用的场合[，]?\s*可以把这张卡[^。]*当作[^。\d星][^。]*使用', text):
         return TC.USE_FACILITATION
     return None
 
@@ -369,7 +595,7 @@ def _rule_passive(rule, text, card):
     # 原匹配仅检查连续"作为代替"或"可以作为代替"，但部分卡片使用
     # 「可以作为<对象>的代替」句式（"作为"和"代替"之间插入了替代对象）。
     # 用正则统一匹配两种模式。
-    if ('作为代替' in text or '可以作为代替' in text or re.search(r'可以作为[^。，\n]*?的代替', text)) and '才能发动' not in text:
+    if ('作为代替' in text or '可以作为代替' in text or '可以代替' in text or re.search(r'可以作为[^。，\n]*?的代替', text)) and '才能发动' not in text:
         return TC.PASSIVE_SUBSTITUTE
     # 标准PASSIVE
     if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text:
@@ -378,10 +604,21 @@ def _rule_passive(rule, text, card):
         # 这类文本应交由IGNITION/Quick Effect规则处理
         if re.search(r'可以.{0,80}发动', text):
             pass
+        elif card.card_type == CardType.SPELL and card.spell_type not in (SpellType.CONTINUOUS, SpellType.FIELD, SpellType.EQUIP):
+            pass  # Non-continuous spells are one-shot activated effects, not PASSIVE
+        elif card.card_type == CardType.TRAP and card.trap_type != TrapType.CONTINUOUS:
+            pass  # Non-continuous traps are one-shot activated effects, not PASSIVE
         else:
             return TC.PASSIVE
-    # PASSIVE_CONDITIONAL_SELF_DESTROY: "没有XX的场合这张卡破坏"
-    if re.search(r'没有.{0,30}(?:的场合|时).{0,5}这张卡破坏', text) and '才能发动' not in text:
+    # PASSIVE: 只要基本分条件——LP-based永续效果（如「只要自己基本分是2000以下…变成不需要」）
+    # 条件用「基本分…以下/以上」而非「存在/限」表达，属于永续规则修改效果
+    if (re.search(r'只要.{0,60}(?:基本分|LP).{0,20}(?:以下|以上)', text)
+        and '才能发动' not in text
+        and '可以发动' not in text):
+        return TC.PASSIVE
+    # PASSIVE_CONDITIONAL_SELF_DESTROY: "没有XX的场合这张卡破坏/送去墓地"
+    # P??-FIX: 支持「这只怪兽送去墓地」变体——例：高等宝玉兽 青玉飞马(71620241)①
+    if re.search(r'没有.{0,30}(?:的场合|时).{0,5}(?:这张卡|这只怪兽)(?:破坏|送去墓地)', text) and '才能发动' not in text:
         return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
     # AUTO_APPLY stat: "用原本攻击力上升" / "用原本攻击力和原本守备力上升"
     if re.search(r'用原本(?:攻击力|守备力|攻击力和原本守备力)(?:上升|变成)', text) and '才能发动' not in text:
@@ -402,7 +639,7 @@ def _rule_passive(rule, text, card):
         return TC.PASSIVE
     # PASSIVE effect target immunity: "不能把...作为效果的对象"（被动效果对象免疫）
     # 卡例：码丽丝<兵卒>三月兔 20938824 ②“对方不能把有这张卡位于所连接区的「码丽丝」连接怪兽作为效果的对象。”
-    if (re.search(r'不能把[^。，\n]{0,80}作为效果的对象', text)
+    if (re.search(r'不能把[^。，\n]{0,80}作为[^。，\n]{0,30}效果的对象', text)
         and '才能发动' not in text
         and '可以发动' not in text):
         return TC.PASSIVE
@@ -412,6 +649,24 @@ def _rule_passive(rule, text, card):
         and '发动' not in text
         and re.search(r'(?:不是|没有).{0,20}(?:不能灵摆召唤|不能特殊召唤|不能召唤)', text)):
         return TC.PENDULUM_SCALE_PASSIVE
+    # PASSIVE conditional state: "有X存在的场合" = continuous passive condition
+    # E.g., "自己墓地有魔法·陷阱卡存在的场合，这张卡的灵摆刻度变成4"
+    # Negative lookbehind for 没 to exclude "没有X存在的场合" patterns
+    # Exclude summon conditions by checking for "特殊召唤" or "召唤" + action patterns
+    # P??-FIX: 支持逗号分隔复合条件——「有...存在，...的场合」模式
+    # 例：力之代行者 玛尔斯(91123920)②「自己场上有「天空的圣域」存在，自己基本分比对方多的场合」
+    _passive_exist_cond = (
+        # Direct: 有...存在的场合 (no comma between 存在 and 的场合)
+        re.search(r'(?<!没)有[^。，\n]{0,40}存在的?的场合', text)
+        or
+        # Compound: 有...存在，...的场合 (comma-separated chained conditions)
+        re.search(r'(?<!没)有[^。，\n]{0,40}存在[，,]\s*[^。\n]{0,60}的场合', text)
+    )
+    if (_passive_exist_cond
+        and '才能发动' not in text
+        and '可以发动' not in text
+        and not re.search(r'(?:从[^。，\n]{0,15}(?:手卡|墓地|卡组|额外卡组)[^。，\n]{0,15}特殊召唤|通常召唤|特殊召唤[\u3002])', text)):
+        return TC.PASSIVE
     # PASSIVE: 永续置换效果——"不去[位置]而[动作]"（如"战斗破坏的怪兽不去墓地而除外"）
     # 匹配「不去墓地而除外」「不去墓地回到卡组」「不去墓地从游戏中除外」等无发动关键词的永续置换效果
     if re.search(r'不去[^。，\n]{0,15}(?:墓地|手卡|卡组|场上)(?:而|回到|返回|从[^。，\n]{0,15}除外)', text):
@@ -421,6 +676,41 @@ def _rule_passive(rule, text, card):
     # 如「古遗物-死镰」(20292186) ① / 「古遗物-环刃」(8873112) ①
     if re.search(r'当作魔法卡使用', text) and '才能发动' not in text:
         return TC.PASSIVE
+    # PASSIVE: 守备表示攻击——「这张卡可以用表侧守备表示的状态作出攻击」
+    # 永续效果：允许这张卡以表侧守备表示状态攻击（如超重剑圣 武藏-C②）
+    if (re.search(r'可以.{0,30}?(?:表侧守备表示|守备表示).{0,20}?(?:作出攻击|进行攻击|攻击)', text)
+        and '才能发动' not in text
+        and '可以发动' not in text):
+        return TC.PASSIVE
+    # PASSIVE: 通用「不能攻击」永续限制——主体不能攻击的被动效果
+    # 例：魔导之圣像骑士(72228247)②「这张卡所连接区的怪兽不能攻击」
+    # 例：No.63 机关人偶-小矮蛋(40091528)「这张卡不能攻击」
+    # 排除：「这个回合」语境（回合限制是效果副产物，非永续PASSIVE）
+    if (re.search(r'不能攻击', text)
+        and '才能发动' not in text
+        and '可以发动' not in text
+        and '这个回合' not in text):
+        return TC.PASSIVE
+    # PASSIVE: 永续控制权变更限制——「不能把控制权变更」「控制权不能变更」
+    # 例：魔龙星-饕餮(99946920)③「这张卡为同调素材的同调怪兽不能把控制权变更。」
+    if (re.search(r'不能把控制权变更|控制权不能变更', text)
+        and '才能发动' not in text
+        and '可以发动' not in text):
+        return TC.PASSIVE
+    # PASSIVE: 装备中永续效果——「这张卡装备中的场合，[永续效果]」
+    # 例：破坏剑-龙破坏之剑(76218313)②「这张卡装备中的场合，对方不能从额外卡组把怪兽特殊召唤」
+    # 「装备中」= 永续条件，等价于「只要这张卡装备中」，无触发动作
+    if (re.search(r'这张卡装备中', text)
+        and '才能发动' not in text
+        and '可以发动' not in text):
+        return TC.PASSIVE
+    # PASSIVE: 场地型永续种族/属性变更——"场上的「妖精王子」变成魔法师族"等
+    # 永续效果，无条件地将场上的指定卡片变为特定种族或属性
+    if (re.search(r'场上的[^。，\n]{0,60}变成[^。，\n]{0,20}(?:族|属性)', text)
+        and '才能发动' not in text
+        and '可以发动' not in text
+        and '回合' not in text):
+        return TC.PASSIVE
     return None
 
 
@@ -429,7 +719,23 @@ def _rule_flip(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     if re.match(r'^反转[：∶:]', text):
         return TC.ON_FLIP
     # 新卡格式：这张卡反转的场合发动 / 此卡反转的场合发动
-    if re.search(r'(?:这张卡|此卡)反转的(?:场合|时)(?:，|,)?\s*发动', text):
+    # P??-FIX: 允许中间文本（如「这张卡在主要阶段反转的场合发动」→卡80551022）
+    if re.search(r'(?:这张卡|此卡)[^，。\n]*?反转的(?:场合|时)(?:，|,)?\s*发动', text):
+        return TC.ON_FLIP
+    # PXX-FIX: 反转事件通用触发——「每次怪兽反转」「怪兽反转时」「反转的场合」等
+    # 卡例：纠罪巧-欲蛛(71801447) ①「每次怪兽反转，给这张卡放置1个纠罪指示物」
+    # 匹配反转后接逗号/句号标记（反转的场合/时/后+逗号句号），
+    # 排除「反转过的」（被动描述）、「反转召唤」（召唤行为）等非触发用词。
+    if re.search(r'反转[，,。]', text):
+        return TC.ON_FLIP
+    # P??-FIX: 旧卡反转效果无（反转时 + 直接效果动作，无"发动"关键词）
+    # P??-FIX: 添加"选择"动作词——如「雪人食人怪」"反转时，选择场上表侧表示存在的1只怪兽破坏。"
+    if re.search(r'(?:这张卡|此卡)反转(?:的)?(?:场合|时)[，,]\s*(?:给与|给予|把|特殊召唤|破坏|除外|无效|丢弃|选择)', text):
+        return TC.ON_FLIP
+    # 选发型反转触发：反转的场合，可以...（无"发动"关键词的选发反转效果）
+    # 如「伤炎星-狼武松」①：这张卡反转的场合，可以从卡组选1张陷阱卡盖放。
+    # ②：用反转召唤反转的场合，可以再从卡组选1张魔法卡盖放。
+    if re.search(r'反转的(?:场合|时)[，,]\s*可以', text):
         return TC.ON_FLIP
     return None
 
@@ -437,17 +743,12 @@ def _rule_flip(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
 @register_rule("复合触发(阶段)", 5)
 def _rule_compound_phase(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     # §2.4.1: 被动事件→阶段复合触发（"被送去墓地的回合的结束阶段才能发动"）
-    # 匹配所有4个阶段：结束阶段、准备阶段、战斗阶段、主要阶段
     if re.search(r'(?:被[^的]+)的回合的(?:结束阶段|准备阶段|战斗阶段|主要阶段)才能发动', text):
         return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
-    # P17修复: 非被动召唤事件→阶段复合触发
-    # 如"同调召唤的回合的结束阶段才能发动"、"特殊召唤的回合的结束阶段才能发动"
     if re.search(r'(?:同调召唤|融合召唤|超量召唤|链接召唤|连接召唤|仪式召唤|特殊召唤)的回合的(?:结束阶段|准备阶段|战斗阶段|主要阶段)才能发动', text):
         return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
-    # P42-1: 自身事件→阶段复合触发（Spirit回手等，可能无"才能发动"但含"发动"）
     if re.search(r'(?:这张卡|此卡)(?:召唤·反转|召唤·特殊召唤|召唤·反转召唤·特殊召唤|召唤)的回合的(?:结束阶段|准备阶段|战斗阶段|主要阶段)', text):
         return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
-    # 下个准备阶段/结束阶段/战斗阶段/主要阶段模式
     if re.search(r'(?:被[^的]+)的下(?:个|一)(?:准备阶段|结束阶段|战斗阶段|主要阶段)才能发动', text):
         return TC.AUTO_APPLY_FLAG_THEN_TRIGGER
     return None
@@ -462,7 +763,6 @@ def _rule_handtrap(rule, text, card):
             return TC.ON_SPECIAL_SUMMON_ATTEMPT
         if re.search(r'(?:怪兽效果|魔法|陷阱).{0,5}发动', text):
             return TC.ON_OTHER_CARD_ACTIVATE
-        # 灰流丽/屋敷童型: "包含...效果的...发动时"
         if re.search(r'包含.{0,30}效果.{0,10}发动', text):
             return TC.ON_OTHER_CARD_ACTIVATE
         return TC.ON_ANY
@@ -478,7 +778,7 @@ def _rule_opponent_activate_subtype(rule: TriggerRule, text: str, card: Card) ->
 
 @register_rule("SELF_SPECIAL_SUMMONS_EXACT_NAME", 7)  # P23: 必须在召唤事件(8)之前匹配
 def _rule_self_ss_exact_name(rule, text, card):
-    """自己把「XX」特殊召唤的场合"""
+    '自己把「XX」特殊召唤的场合'
     if re.search(r'自己把「([^」]+)」特殊召唤的场合', text):
         return TC.SELF_SPECIAL_SUMMONS_EXACT_NAME
     if re.search(r'自己对「([^」]+)」的特殊召唤成功时', text):
@@ -488,7 +788,7 @@ def _rule_self_ss_exact_name(rule, text, card):
 
 @register_rule("Quick Effect双方回合", 9)  # P56-ARCH-2
 def _rule_quick_both_turns(rule, text, card):
-    """自己·对方的回合也能发动——Quick Effect标识"""
+    '自己·对方的回合也能发动——Quick Effect标识'
     if re.search(r'自己·对方的(?:回合|主要阶段|战斗阶段|伤害步骤|结束阶段|准备阶段|抽卡阶段)(?:也)?(?:才)?能发动', text):
         return TC.ON_OTHER_CARD_ACTIVATE  # Quick Effect，非具体触发条件
     return None
@@ -496,17 +796,25 @@ def _rule_quick_both_turns(rule, text, card):
 
 @register_rule("FIELD_ARCHETYPE_LIMIT", 2)  # P50-ARCH-1
 def _rule_field_archetype_limit(rule, text, card):
-    """「XX」怪兽在场上只能有N只表侧表示存在"""
-    if re.search(r'「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在', text):
-        return TC.FIELD_ARCHETYPE_LIMIT  # P50新增·字段级场上数量锁
+    '「XX」怪兽在场上只能有N只表侧表示存在'
+    # PXX-FIX: 支持"在自己场上"变体（如"「坏兽」怪兽在自己场上只能有1只表侧表示存在"）
+    if re.search(r'「([^」]+)」怪兽在(?:自己)?场上只能有(\d+)只表侧表示存在', text):
+        # 若文本同时含「才能发动」(主动效果标记)，则该限制为卡级约束，非效果本身
+        if '才能发动' in text:
+            return None
+        return TC.FIELD_ARCHETYPE_LIMIT
     return None
 
 
 @register_rule("NAME_ON_FIELD_LIMIT", 2)  # P50-ARCH-1
 def _rule_name_on_field_limit(rule, text, card):
-    """「XX」在自己场上只能有N张/只表侧表示存在（自名在场限制）"""
-    if re.search(r'「([^」]+)」在(?:自己)?场上只能有(\d+)[张只]表侧表示存在', text):
-        return TC.NAME_ON_FIELD_LIMIT  # P50新增·同名在场限制
+    '「XX」在自己场上只能有N张/只表侧表示存在（自名在场限制）'
+    # PXX-FIX: 支持"「坏兽」怪兽在自己场上只能有"变体（`」`和`在`之间可能有"怪兽"）
+    if re.search(r'「([^」]+)」(?:怪兽)?在(?:自己)?场上只能有(\d+)[张只]表侧表示存在', text):
+        # 若文本同时含「才能发动」(主动效果标记)，则该限制为卡级约束，非效果本身
+        if '才能发动' in text:
+            return None
+        return TC.NAME_ON_FIELD_LIMIT
     return None
 
 
@@ -519,9 +827,29 @@ def _rule_summon_events(rule: TriggerRule, text: str, card: Card) -> Optional[TC
         (r'链接召唤成功|连接召唤成功', TC.ON_LINK_SUMMON), (r'灵摆召唤成功', TC.ON_PENDULUM_SUMMON),
         (r'特殊召唤成功', TC.ON_SPECIAL_SUMMON), (r'召唤成功', TC.ON_SUMMON),
         (r'特殊召唤的场合', TC.ON_SPECIAL_SUMMON), (r'召唤的场合', TC.ON_SUMMON),
+        # 每次模式 — "每次怪兽通常召唤" 等旧卡措辞（无"成功"）
+        (r'每次.{0,20}通常召唤', TC.ON_NORMAL_SUMMON),
+        (r'每次.{0,20}特殊召唤', TC.ON_SPECIAL_SUMMON),
+        (r'每次.{0,20}反转召唤', TC.ON_FLIP_SUMMON),
     ]
     for pat, tc in summon:
-        if re.search(pat, text):
+        m = re.search(pat, text)
+        if m:
+            # P69448290-FIX: 如果"这个效果"在匹配位置紧前出现（8字符内），
+            # 则是效果自肃描述（如"这个效果特殊召唤成功的回合"）而非触发条件，
+            # 跳过匹配交由后续规则（离场/战斗/交互事件等优先级11）处理。
+            # 使用rfind避免因召唤成功/特殊召唤成功偏移丢失。
+            _ep = text.rfind('这个效果', 0, m.start())
+            if _ep != -1 and m.start() - _ep - 4 <= 8:
+                continue
+            # P72971064-FIX: 如果"对方[对/把/从]"作为主语在匹配位置紧前出现（20字符内），
+            # 则触发源是对方怪兽的召唤/特殊召唤（如"对方对怪兽的特殊召唤成功的场合"）
+            # 而非此卡自身事件，跳过匹配交由优先级11的ON_OTHER_CARD_ACTIVATE规则处理，
+            # 防止ON_SPECIAL_SUMMON误分类导致TI膨胀（泛用监听者误算为可被任意召唤触发）。
+            # 注意：排除"在对方回合/在对方场上"等修饰语（这些是自召唤的时间/位置修饰，不表示对方是动作主）。
+            _pre = text[max(0, m.start() - 20):m.start()]
+            if re.search(r'对方[对把从]', _pre):
+                continue
             return tc
     return None
 
@@ -557,18 +885,67 @@ def _rule_leave_field_events(rule, text, card):
             if dp in prefix_region:
                 return True
         return False
+    # 战破/伤害步骤触发——含"时/场合"触发关键词且后接cost"才能发动"
+    # 注意：event_trigger_events在phase_events之前检查，因为"怪兽的效果·魔法·陷阱卡发动时"等
+    # 具体事件触发条件的优先级高于阶段触发（如"准备阶段时"可能是延迟效果的时间描述而非本卡触发条件）
+    # 如"这张卡的攻击破坏对方怪兽时，把这张卡1个超量素材取除才能发动"
+    event_trigger_events = [
+        # P??-FIX: 控制权转移触发——即使含「才能发动」也属于触发事件（卡95174353 阿米巴）
+        (r'控制权转移', TC.ON_CONTROL_TRANSFERRED),
+        (r'这张卡[的]?(?:战斗|攻击)破坏[^。，\n]{0,40}?怪兽[^。，\n]{0,40}?(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'(?:自己的)?怪兽战斗破坏[^。，\n]{0,40}?怪兽[^。，\n]{0,40}?(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
+        (r'被(?:战斗[·.]?效果|战斗|效果)破坏的场合', TC.ON_DESTROYED),
+        (r'被破坏的场合', TC.ON_DESTROYED),
+        (r'被对方破坏(?:的场合|时)', TC.ON_DESTROYED_BY_OPPONENT),
+        (r'伤害计算时', TC.ON_DAMAGE_STEP_CALC),
+        (r'伤害步骤开始时', TC.ON_DAMAGE_STEP_START),
+        (r'伤害步骤结束时', TC.ON_DAMAGE_STEP_END),
+        (r'伤害计算后', TC.ON_DAMAGE_STEP_AFTER),
+        (r'攻击宣言', TC.ON_ATTACK_DECLARED),
+        (r'宣言直接攻击(?:时|的场合)', TC.ON_ATTACK_DECLARED),
+        # 受到攻击触发——"受到...攻击的场合"（如幻影妖精8687195）
+        (r'受到[^。，\n]{0,40}攻击(?:的场合|时)', TC.ON_ATTACK_DECLARED),
+        # 被选择作为攻击对象触发——"被选择作为对方怪兽的攻击对象时"（如暗黑剑龙79409334）
+        (r'被选择作为[^。，\n]{0,40}攻击对象(?:的场合|时)', TC.ON_ATTACK_DECLARED),
+        # 送墓触发——从手卡以外/场上/卡组送去墓地的场合
+        # 允许中间有「自己」「对方」等文本（如「从自己场上送去自己墓地时」）
+        (r'送去[^，。\n]{0,20}?墓地(?:的场合|时)', TC.ON_SENT_TO_GY),
+        # 战斗伤害触发——"给与对方战斗伤害时才能发动"等事件型触发
+        (r'(?:给予|给与|造成).{0,8}战斗伤害', TC.ON_BATTLE_DAMAGE),
+        # 卡片发动触发——"怪兽的效果·魔法·陷阱卡发动时"等（对方/自己/任意方动作触发）
+        (r'(?:怪兽(?:的)?效果[·・]魔法[·・]陷阱卡|魔法[·・]陷阱卡|魔法[·・]陷阱[·・]效果怪兽的效果|魔法[·・]陷阱[·・]怪兽的效果|效果怪兽的效果[·・]魔法[·・]陷阱)发动(?:时|的场合)', TC.ON_OTHER_CARD_ACTIVATE),
+        # P??-FIX: 单类型魔法/陷阱卡发动触发——"通常魔法发动时/的场合""通常陷阱发动时/的场合"等
+        # 旧卡使用特定卡片类型名作为触发条件，不匹配"魔法·陷阱卡"复合模式
+        (r'(?:通常魔法|速攻魔法|永续魔法|装备魔法|场地魔法|仪式魔法|通常陷阱|永续陷阱|反击陷阱)发动(?:时|的场合)', TC.ON_OTHER_CARD_ACTIVATE),
+        # FIX-80993256: 单类型怪兽效果发动触发——"怪兽的效果发动时""怪兽效果发动时"
+        # 旧卡/特定卡仅述及怪兽效果发动（不涉及魔法·陷阱卡），无需"·魔法·陷阱卡"复合模式
+        (r'怪兽(?:的)?效果发动(?:时|的场合)', TC.ON_OTHER_CARD_ACTIVATE),
+        # P??-FIX: 装备怪兽把效果发动时——中文"把效果发动"结构
+        (r'(?:把|将|让).{0,20}效果发动(?:时|的场合)', TC.ON_OTHER_CARD_ACTIVATE),
+        (r'成为.{1,60}对象', TC.ON_TARGETED),
+    ]
+    for pat, tc in event_trigger_events:
+        if re.search(pat, text):
+            return tc
+    
     # 若文本含"才能发动"，阶段描述是发动条件而非被动触发时机
     # 例："自己的主要阶段时...才能发动" → IGNITION（由优先级12的规则处理）
+    # phase_events在event_trigger_events之后检查，避免"准备阶段时"等延迟效果
+    # 时间描述被误判为本卡的触发条件（如入魔雷神鸟的"在下次的准备阶段时回到场上"）
     if '才能发动' not in text:
         phase_events = [
             (r'结束阶段(?:时|的场合|开始|以)', TC.ON_END_PHASE),
             # P??-FIX: "自己结束阶段发动" / "结束阶段发动" → ON_END_PHASE（卡6285791 邪恶蠕虫兽）
             (r'结束阶段发动', TC.ON_END_PHASE),
             (r'每次(?:自己的?|对方的?)?结束阶段', TC.ON_END_PHASE),
+            # P??-FIX: "每N个结束阶段"（卡73574678 亚马逊吹箭兵 使用"每1个"代替"每次"）
+            (r'每\d*个(?:自己的?|对方的?)?结束阶段', TC.ON_END_PHASE),
             # P??-FIX: "准备阶段发动"（卡6616912 时械神 加百利恩）
             (r'准备阶段发动', TC.ON_STANDBY_PHASE),
             (r'准备阶段(?:时|的场合|开始|以)', TC.ON_STANDBY_PHASE),
             (r'每次(?:自己的?|对方的?)?准备阶段', TC.ON_STANDBY_PHASE),
+            # P??-FIX: "每N个准备阶段"（卡73574678 亚马逊吹箭兵）
+            (r'每\d*个(?:自己的?|对方的?)?准备阶段', TC.ON_STANDBY_PHASE),
             # P??-FIX: "战斗阶段结束时"（卡6616912 时械神 加百利恩）
             (r'战斗阶段(?:结束)?(?:时|的场合|开始|以)', TC.ON_BATTLE_PHASE),
             (r'主要阶段(?:时|的场合|开始|以)', TC.ON_MAIN_PHASE),
@@ -581,31 +958,6 @@ def _rule_leave_field_events(rule, text, card):
                 if _is_duration_phrase(text, m.group(), m.start()):
                     continue
                 return tc
-    
-    # 战破/伤害步骤触发——含"时/场合"触发关键词且后接cost"才能发动"
-    # 如"这张卡的攻击破坏对方怪兽时，把这张卡1个超量素材取除才能发动"
-    event_trigger_events = [
-        (r'这张卡[的]?(?:战斗|攻击)破坏[^。，\n]{0,40}?怪兽[^。，\n]{0,40}?(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
-        (r'(?:自己的)?怪兽战斗破坏[^。，\n]{0,40}?怪兽[^。，\n]{0,40}?(?:时|场合)', TC.ON_BATTLE_DESTROYED_OPPONENT_MONSTER),
-        (r'被(?:战斗[·.]?效果|战斗|效果)破坏的场合', TC.ON_DESTROYED),
-        (r'被对方破坏(?:的场合|时)', TC.ON_DESTROYED_BY_OPPONENT),
-        (r'伤害计算时', TC.ON_DAMAGE_STEP_CALC),
-        (r'伤害步骤开始时', TC.ON_DAMAGE_STEP_START),
-        (r'伤害步骤结束时', TC.ON_DAMAGE_STEP_END),
-        (r'伤害计算后', TC.ON_DAMAGE_STEP_AFTER),
-        (r'攻击宣言', TC.ON_ATTACK_DECLARED),
-        # 受到攻击触发——"受到...攻击的场合"（如幻影妖精8687195）
-        (r'受到[^。，\n]{0,40}攻击的场合', TC.ON_ATTACK_DECLARED),
-        # 送墓触发——从手卡以外/场上/卡组送去墓地的场合
-        (r'送去墓地的场合', TC.ON_SENT_TO_GY),
-        # 战斗伤害触发——"给与对方战斗伤害时才能发动"等事件型触发
-        (r'(?:给予|给与).{0,8}战斗伤害', TC.ON_BATTLE_DAMAGE),
-        # 卡片发动触发——"怪兽的效果·魔法·陷阱卡发动时"等（对方/自己/任意方动作触发）
-        (r'(?:怪兽(?:的)?效果[·・]魔法[·・]陷阱卡|魔法[·・]陷阱卡)发动(?:时|的场合)', TC.ON_OTHER_CARD_ACTIVATE),
-    ]
-    for pat, tc in event_trigger_events:
-        if re.search(pat, text):
-            return tc
     
     # 若文本含"才能发动"，这是主动效果(IGNITION类)，不是被动触发
     # 事件词(除外/破坏/回到手卡等)即使出现在"才能发动"之前也是cost/条件，不是触发
@@ -653,6 +1005,9 @@ def _rule_leave_field_events(rule, text, card):
         (r'作为(?:同调|融合|链接|连接|超量)素材', TC.ON_USED_AS_MATERIAL),
         # 战斗
         (r'攻击宣言', TC.ON_ATTACK_DECLARED),
+        (r'宣言直接攻击(?:时|的场合)', TC.ON_ATTACK_DECLARED),
+        # 战斗进行触发——"和对方怪兽进行战斗的场合"等无破坏语义的战斗触发
+        (r'进行战斗的场合', TC.ON_ATTACK_DECLARED),
         # Note: ON_BATTLE_DAMAGE moved to event_trigger_events list above to allow
         # matching even when text contains "才能发动" (e.g. card 7102732 effect ③)
         # (r'(?:给予|给与).{0,8}战斗伤害', TC.ON_BATTLE_DAMAGE),
@@ -672,7 +1027,8 @@ def _rule_leave_field_events(rule, text, card):
         (r'伤害计算后', TC.ON_DAMAGE_STEP_AFTER),
         (r'伤害步骤', TC.ON_DAMAGE_STEP),
         # 交互
-        (r'成为.{1,60}对象', TC.ON_TARGETED),
+        # P??-FIX: 控制权转移触发——「控制权转移给对方时」（卡95174353 阿米巴）
+        (r'控制权转移', TC.ON_CONTROL_TRANSFERRED),
         # P57-ARCH-2: 观察者型触发条件——以字段卡为对象的效果发动时
         (r'以这张卡以外的自己场上.{0,15}为对象.{0,15}发动', TC.ON_EFFECT_TARGETING_ARCHETYPE),
         (r'以.{0,20}为对象.{0,10}(?:发动的效果|魔法.{0,3}陷阱卡.{0,3}发动|怪兽效果)', TC.ON_ANY_EFFECT_TARGETING),
@@ -685,8 +1041,10 @@ def _rule_leave_field_events(rule, text, card):
         # 阶段
         (r'结束阶段(?:时|的场合)', TC.ON_END_PHASE),
         (r'每次(?:自己的?|对方的?)?结束阶段', TC.ON_END_PHASE),
+        (r'每\d*个(?:自己的?|对方的?)?结束阶段', TC.ON_END_PHASE),
         (r'准备阶段(?:时|的场合|开始)', TC.ON_STANDBY_PHASE),
         (r'每次(?:自己的?|对方的?)?准备阶段', TC.ON_STANDBY_PHASE),
+        (r'每\d*个(?:自己的?|对方的?)?准备阶段', TC.ON_STANDBY_PHASE),
         # P??-FIX: "战斗阶段结束时"（卡6616912 时械神 加百利恩）
         (r'战斗阶段(?:结束)?(?:时|的场合|开始)', TC.ON_BATTLE_PHASE),
         (r'主要阶段(?:时|的场合|开始)', TC.ON_MAIN_PHASE),
@@ -694,7 +1052,7 @@ def _rule_leave_field_events(rule, text, card):
         # 其他
         (r'抽卡(?:时|的场合|阶段)', TC.ON_DRAW),
         (r'被丢弃(?:时|的场合)', TC.ON_DISCARD),
-        (r'对方(?:把|怪兽|魔法|陷阱|从|在|卡组|场上|墓地|的效果|手卡).{0,30}(?:发动|召唤|特殊召唤)', TC.ON_OTHER_CARD_ACTIVATE),
+        (r'对方(?:[对把]|怪兽|魔法|陷阱|从|在|卡组|场上|墓地|的效果|手卡).{0,30}(?:发动|召唤|特殊召唤)', TC.ON_OTHER_CARD_ACTIVATE),
         # P??-FIX: 自身/对方回合有其他卡发动触发——"自己回合有场地魔法卡发动的场合"等
         (r'(?:自己|对方)回合有[^，。\n]{0,30}发动的场合', TC.ON_OTHER_CARD_ACTIVATE),
         (r'超量素材被取除', TC.ON_DETACHED_AS_XYZ_MATERIAL),
@@ -703,6 +1061,12 @@ def _rule_leave_field_events(rule, text, card):
         (r'自己把.{0,10}特殊召唤的场合', TC.SELF_SPECIAL_SUMMONS_EXACT_NAME),
     ]
     for pat, tc in events:
+        # P??-FIX: Spell/Trap卡的「基本分回复」等是效果动作描述，不是触发条件。
+        # 此类卡应由_rule_spell_trap_default（优先级14）返回IGNITION。
+        # P??-FIX: Spell/Trap卡的「基本分回复」「回到卡组」「回到手卡」等是效果动作描述，不是触发条件。
+        # 此类卡应由_rule_spell_trap_default（优先级14）返回IGNITION。
+        if tc in (TC.ON_LP_CHANGE, TC.ON_RETURNED_TO_DECK, TC.ON_RETURNED_TO_HAND) and card.card_type in (CardType.SPELL, CardType.TRAP):
+            continue
         m = re.search(pat, text)
         if m:
             # 同样检查阶段类匹配是否被“直到/直至/为止”修饰（持续时间描述）
@@ -713,13 +1077,35 @@ def _rule_leave_field_events(rule, text, card):
     return None
 
 
+@register_rule("表示形式变更触发", 11.3)  # P??-FIX: 杀人小丑(93889755)
+def _rule_position_change(rule, text, card):
+    """检测表示形式变更触发条件
+    「这张卡的表示形式从守备表示变成攻击表示时」→ ON_BATTLE_POSITION_CHANGE
+    例：杀人小丑(93889755)「这张卡的表示形式从守备表示变成攻击表示时，对方场上的1只怪兽回到持有者手卡。」
+    覆盖模式：
+    - 表示形式从X变成Y时/的场合
+    - 表示形式变成Y时/的场合
+    - 表示形式变更时/的场合
+    """
+    if re.search(r'表示形式[^，。\n]{0,30}(?:变成|变为)[^，。\n]{0,20}(?:时|的场合)', text):
+        return TC.ON_BATTLE_POSITION_CHANGE
+    if re.search(r'表示形式变更(?:时|的场合)', text):
+        return TC.ON_BATTLE_POSITION_CHANGE
+    # 部分旧卡用「守备表示变成攻击表示」等省略「表示形式」的模式
+    # 如「守备表示变成攻击表示时」——该子串不会出现在「攻击守备表示怪兽」等非位置变更语境中
+    if re.search(r'(?:守备表示变成攻击表示|攻击表示变成守备表示)(?:时|的场合)', text):
+        return TC.ON_BATTLE_POSITION_CHANGE
+    return None
+
+
 @register_rule("CONDITIONAL_IGNITION / IGNITION", 12)
 def _rule_conditional_ignition(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     has_activation = (
         '才能发动' in text or
         '可以发动' in text or
-        bool(re.search(r'可以.{0,40}(?:特殊召唤|加入手卡|破坏|除外|送去墓地|回到)', text)) or
+        bool(re.search(r'可以.{0,60}(?:特殊召唤|加入手卡|破坏|除外|送去墓地|回到|上升|下降|使用)', text)) or
         '1回合1次' in text or
+        re.search(r'1回合.{0,6}1次', text) or
         '自己的主要阶段' in text or
         bool(re.search(r'发动[。]', text))
     )
@@ -729,6 +1115,11 @@ def _rule_conditional_ignition(rule: TriggerRule, text: str, card: Card) -> Opti
         if re.search(r'(?:这张卡|此卡)在手卡', text):
             return TC.CONDITIONAL_IGNITION_FROM_HAND
         if re.search(r'(?:这张卡|此卡)在墓地', text):
+            return TC.CONDITIONAL_IGNITION_FROM_GY
+        # P??-FIX: Match "墓地存在的这张卡" adjectival modifier structure
+        # (e.g. "把自己墓地存在的这张卡从游戏中除外") — the standard
+        # "这张卡在墓地" pattern doesn't match this word order.
+        if re.search(r'墓地[^。，\n]{0,15}?(?:存在)?(?:の|的)?(?:这张卡|此卡)', text):
             return TC.CONDITIONAL_IGNITION_FROM_GY
         if re.search(r'(?:这张卡|此卡)在除外', text):
             return TC.CONDITIONAL_IGNITION_FROM_BANISH
@@ -743,32 +1134,58 @@ def _rule_conditional_ignition(rule: TriggerRule, text: str, card: Card) -> Opti
         if re.search(r'(?:自己|对方)场上.{0,15}的场合才能发动', text):
             return TC.ON_ACTIVATION_CONDITIONAL
         # §2.4.1.7: IGNITION_FROM_HAND 优先于 IGNITION——「从手卡特殊召唤」无触发词
-        if re.search(r'(?:这张卡|此卡).{0,10}从手卡特殊召唤', text) and not re.search(r'(?:场合|时|召唤成功)', text):
+        if re.search(r'(?:这张卡|此卡).{0,40}从手卡特殊召唤', text) and not re.search(r'(?:场合|时|召唤成功)', text):
             return TC.IGNITION_FROM_HAND
         return TC.IGNITION
     return None
 
 
+@register_rule("当...时场域条件起动(旧卡)", 12.4)
+def _rule_dang_field_condition(rule, text, card):
+    """匹配「当...存在...时」场域条件型起动效果
+    例：「当自己场上存在3只表侧表示的「三峰驼」时，祭掉其中2只，就可以抽3张卡。」
+    旧卡无「才能发动」关键词，使用「当...时」引导条件状语；
+    其中的「时」是条件状语的组成部分而非事件触发时机。
+    """
+    if re.search(r'当[^。，\n]{0,80}(?:存在|有)[^。，\n]{0,30}(?:时|的场合)', text):
+        # 确认有效果动作（cost/行动动词），不是被动状态描述
+        if re.search(r'(?:祭|解放|丢|送|除|支付|抽|特殊召唤|加入|破坏|给与|从)', text):
+            return TC.IGNITION
+        return TC.IGNITION  # 即使无明确动作动词，视为起动效果
+    return None
+
+
 @register_rule("IGNITION_FALLBACK (旧卡无关键词起动效果)", 12.5)
 def _rule_ignition_fallback(rule, text, card):
-    """旧卡无关键词起动效果——文本无「时/场合/回合/阶段/才能发动/可以发动」但有动作动词
+    """旧卡无关键词起动效果——文本无「时/场合/才能发动/可以发动」但有动作动词
     适用于旧卡用陈述句表述起动效果的模式
     例：「树叶妖精」(6979239)——装备在这张卡上的1张装备卡送去墓地。对方玩家受到500分的伤害。
+    "回合/阶段仅排除触发语境（"对方回合""准备阶段时"），
+    不排除持续时间描述（"这个回合""战斗阶段中"）。
     """
     if '才能发动' in text or '可以发动' in text:
         return None
-    if re.search(r'(?:时|的场合|回合|阶段|攻击宣言|伤害计算)', text):
+    # 时/的场合/攻击宣言/伤害计算 → 明确时机关键词，出现即排除
+    # P??-FIX: 只检查第一个句子（主效果句），避免限制从句中的
+    # 「使用这个效果的场合不能使用…」等「的场合」误排除旧卡起动效果。
+    _first_sentence = text.split('。')[0] if '。' in text else text
+    if re.search(r'(?:时|的场合|攻击宣言|伤害计算)', _first_sentence):
+        return None
+    # 回合/阶段在触发语境中才排除（"这个回合的战斗阶段中"是范围/持续时间描述，非触发条件）
+    if re.search(r'(?:自己的?回合|对方(?:的)?回合|每回合|回合结束|回合的开始|回合的结束|回合时|当回合)', text):
+        return None
+    if re.search(r'(?:主要|结束|准备|战斗)阶段(?:时|开始|结束|的场合|才能)', text):
         return None
     if re.search(r'(?:只要|若|不受|不会成为|不能被|不能作为|代替|视为)', text):
         return None
-    if re.search(r'(?:送去墓地|丢弃去墓地|给与[^。，\n]{0,30}伤害|受到[^。，\n]{0,30}伤害)', text):
+    if re.search(r'(?:送去墓地|丢弃去墓地|弃到墓地|丢到墓地|弹回[^。，\n]{0,30}(?:手卡|卡组|场上|墓地|额外卡组|除外)|给与[^。，\n]{0,30}伤害|受到[^。，\n]{0,30}伤害|做祭品|解放[^。，\n]{0,10}(?:才能发动)?|破坏[^。，\n]{0,10}(?:才能发动)?|除外[^。，\n]{0,10}(?:才能发动)?)', text):
         return TC.IGNITION
     return None
 
 
 @register_rule("IGNITION_FROM_HAND (自身特召)", 13)
 def _rule_ignition_from_hand(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
-    if re.search(r'(?:这张卡|此卡).{0,10}从手卡特殊召唤', text) and not re.search(r'(?:场合|时|召唤成功)', text):
+    if re.search(r'(?:这张卡|此卡).{0,40}从手卡特殊召唤', text) and not re.search(r'(?:场合|时|召唤成功)', text):
         return TC.IGNITION_FROM_HAND
     return None
 
@@ -798,7 +1215,19 @@ def _rule_spell_trap_default(rule: TriggerRule, text: str, card: Card) -> Option
         if re.search(r'(?:场上|自己|对方).{0,15}(?:存在|的场合|时).{0,10}才能发动', text):
             return TC.ON_ACTIVATION_CONDITIONAL
         if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text and '可以发动' not in text:
-            return TC.PASSIVE
+            # §2.4.1.11: Only treat as PASSIVE for continuous-type spell/trap cards.
+            # Normal Spell, Quick-Play Spell, Normal Trap, Counter Trap are
+            # one-shot activated effects — "只要...存在" clauses in their texts
+            # are restrictions/conditions on the IGNITION effect, not passive effects.
+            if card.card_type == CardType.SPELL:
+                if card.spell_type in (SpellType.CONTINUOUS, SpellType.FIELD, SpellType.EQUIP):
+                    return TC.PASSIVE
+                return TC.IGNITION
+            elif card.card_type == CardType.TRAP:
+                if card.trap_type == TrapType.CONTINUOUS:
+                    return TC.PASSIVE
+                return TC.IGNITION
+            return TC.PASSIVE  # fallback
         return TC.IGNITION
     return None
 
@@ -823,11 +1252,11 @@ def detect_rule_declaration(text: str, card: Card) -> Optional[Effect]:
         # §2.4.1.9: 不生成 Effect 对象（非效果，不属于效果文本分段）
         # 卡名变更信息已在 Card.treated_as_name 字段中捕获，无需创建 Effect 占位
         return None
-    m = re.search(r'(?:在)?规则上也当作\u300c([^\u300d]+)\u300d(?:卡)?使用', text)
+    m = re.search(r'(?:在)?规则上也当作(?:\u300c[^\u300d]+\u300d卡?[、，]?)+使用', text)
     if m:
-        archetype_name = m.group(1)
-        if archetype_name not in card.archetypes:
-            card.archetypes.add(archetype_name)
+        for arch_name in re.findall(r'\u300c([^\u300d]+)\u300d', text):
+            if arch_name not in card.archetypes:
+                card.archetypes.add(arch_name)
         # §2.4.1.9: 不生成 Effect 对象（非效果，不属于效果文本分段）
         return None
     return None
@@ -993,8 +1422,18 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     # §2.5: 匹配A或B模式（A=动作/产出, B=动作/产出），排除scopes的"从A或B"来源选择
     # 需二次确认——要求"或"前后均为动作词（特殊召唤/加入手卡/送去墓地/除外/回到/破坏等），
     # 而非位置词（手卡/墓地/卡组/场上等），以区分"从手卡或墓地"这类来源选择
-    if re.search(r'(加入手卡或特殊召唤|(?:特殊召唤|加入手卡|送去墓地|除外|回到|破坏|解放|丢弃|抽卡).*?或.*?(?:特殊召唤|加入手卡|送去墓地|除外|回到|破坏|解放|丢弃|抽卡))', text):
-        return FrequencyRestriction.OR_OUTPUT_ONE_PER_TURN
+    # P??-FIX: 排除仪式/融合/同调/超量/链接召唤流程的或然cost——如仪式魔法中
+    # "把怪兽解放或者作为代替而除外"是召唤代价的二择，非效果产出的二选一。
+    # 特征：文本含仪式召唤/融合召唤等正规召唤关键词时，或前后的动作词为
+    # 召唤素材/代价的替代选项，不计为OR_OUTPUT。
+    _or_output_m = re.search(r'(加入手卡或特殊召唤|(?:特殊召唤|加入手卡|送去墓地|除外|回到|破坏|解放|丢弃|抽卡).*?或.*?(?:特殊召唤|加入手卡|送去墓地|除外|回到|破坏|解放|丢弃|抽卡))', text)
+    if _or_output_m:
+        # 检查或模式之后是否紧跟正规召唤关键词——若是，则或选项为召唤代价/素材
+        _or_after = text[_or_output_m.end():]
+        if re.search(r'(?:仪式召唤|融合召唤|同调召唤|超量召唤|链接召唤|连接召唤)', _or_after):
+            pass  # 召唤代价的二择，不归类为OR_OUTPUT
+        else:
+            return FrequencyRestriction.OR_OUTPUT_ONE_PER_TURN
     # P49-FIX-5: HARD_OPT_PER_EFFECT_SINGLE——"那个效果1回合只能使用1次"
     if re.search(r'那个效果1回合只能使用1次', text):
         return FrequencyRestriction.HARD_OPT_PER_EFFECT_SINGLE
@@ -1011,6 +1450,19 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
         return FrequencyRestriction.SOFT_OPT
     if '1回合1次' in text:
         return FrequencyRestriction.SOFT_OPT
+    # P??-FIX: 「结束阶段时只有1次」「主要阶段时只有1次」等无「1回合」前缀的软限制
+    if re.search(r'(?:阶段|时|回合)只有1次', text):
+        return FrequencyRestriction.SOFT_OPT
+
+    # ONE_TIME_USE 自动判定规则（§2.5）：仅对NORMAL/QUICKPLAY/RITUAL魔法和NORMAL陷阱自动标记
+    # 放在RESOURCE_BOUNDED之前，确保一次性魔法·陷阱的cost不误判为资源绑定型频率
+    # 永续魔法·场地魔法·装备魔法·永续陷阱·反击陷阱发动后留在场上→不在此列
+    if card.card_type == CardType.SPELL:
+        if card.spell_type in (SpellType.NORMAL, SpellType.QUICKPLAY, SpellType.RITUAL):
+            return FrequencyRestriction.ONE_TIME_USE
+    elif card.card_type == CardType.TRAP:
+        if card.trap_type == TrapType.NORMAL:
+            return FrequencyRestriction.ONE_TIME_USE
 
     # P30-GAP-6: RESOURCE_BOUNDED自检——素材/指示物消耗效果
     # 消耗有限共享资源（超量素材/指示物/祭品等）的效果，频率由资源可用性自然限制
@@ -1021,14 +1473,6 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     if re.search(r'丢弃.{0,10}(?:作为|才能)', text):
         return FrequencyRestriction.RESOURCE_BOUNDED
 
-    # ONE_TIME_USE 自动判定规则（§2.5）：仅对NORMAL/QUICKPLAY/RITUAL魔法和NORMAL陷阱自动标记
-    # 永续魔法·场地魔法·装备魔法·永续陷阱·反击陷阱发动后留在场上→不在此列
-    if card.card_type == CardType.SPELL:
-        if card.spell_type in (SpellType.NORMAL, SpellType.QUICKPLAY, SpellType.RITUAL):
-            return FrequencyRestriction.ONE_TIME_USE
-    elif card.card_type == CardType.TRAP:
-        if card.trap_type == TrapType.NORMAL:
-            return FrequencyRestriction.ONE_TIME_USE
     return FrequencyRestriction.NO_RESTRICTION
 
 
@@ -1156,30 +1600,70 @@ def _crule_arch_destroy(rule, text):
             scope=ScopeCondition(scope_type="ARCHETYPE", value=m.group(1)))
     return None
 
+# 已知种族名称列表（按长度降序排列，较长种族优先匹配）
+_KNOWN_RACES_BY_LEN = sorted([
+    '魔法师族', '兽战士族', '爬虫类族', '念动力族', '幻神兽族',
+    '创造神族', '幻想魔族', '电子界族', '海龙族', '鸟兽族',
+    '恐龙族', '岩石族', '战士族', '机械族', '天使族', '恶魔族',
+    '不死族', '昆虫族', '植物族', '龙族', '水族', '炎族', '雷族',
+    '兽族', '鱼族', '幻龙族',
+], key=len, reverse=True)
+
+
 @register_constraint("触发源scope过滤", 10)
 def _crule_source_scope(rule, text):
     """框架指定: TRIGGER_SOURCE_SCOPE——提取触发源怪兽的能力/种族/属性到scope"""
     # ABILITY类型
     ability_map = {'灵魂': 'SPIRIT', '调整': 'TUNER', '二重': 'GEMINI', '反转': 'FLIP', '卡通': 'TOON', '同盟': 'UNION'}
     for kw, ab in ability_map.items():
-        if re.search(rf'{kw}怪兽.{{0,10}}(?:召唤|特殊召唤|被破坏|被送去墓地|被除外|战斗破坏)', text):
+        if re.search(rf'{kw}.{{0,8}}怪兽.{{0,10}}(?:召唤|特殊召唤|被破坏|被送去墓地|被除外|战斗破坏)', text):
             return TriggerConstraint(constraint_type="TRIGGER_SOURCE_SCOPE",
                 scope=ScopeCondition(scope_type="ABILITY", value=ab))
     # RACE类型
-    race_match = re.search(r'([一-鿿]+族)怪兽.{0,10}(?:召唤|特殊召唤|被破坏|被送去墓地)', text)
+    race_match = re.search(r'([一-鿿]+族).{0,8}怪兽.{0,10}(?:召唤|特殊召唤|被破坏|被送去墓地)', text)
     if race_match:
+        # Extract only the race name from the captured group —
+        # the greedy [一-鿿]+ may capture verb prefixes like "自己把".
+        # Use known race list to find the actual race.
+        _raw = race_match.group(1)
+        _race_val = ''
+        for _r in _KNOWN_RACES_BY_LEN:
+            if _r in _raw:
+                _race_val = _r
+                break
+        if not _race_val:
+            _race_val = _raw
         return TriggerConstraint(constraint_type="TRIGGER_SOURCE_SCOPE",
-            scope=ScopeCondition(scope_type="RACE", value=race_match.group(1)))
+            scope=ScopeCondition(scope_type="RACE", value=_race_val))
     # ATTRIBUTE类型
-    attr_match = re.search(r'([光暗地水炎风神])属性怪兽.{0,10}(?:召唤|特殊召唤|被破坏|被送去墓地)', text)
+    attr_match = re.search(r'([光暗地水炎风神])属性.{0,8}怪兽.{0,10}(?:召唤|特殊召唤|被破坏|被送去墓地)', text)
     if attr_match:
         return TriggerConstraint(constraint_type="TRIGGER_SOURCE_SCOPE",
             scope=ScopeCondition(scope_type="ATTRIBUTE", value=attr_match.group(1)))
+    # P69522668-FIX: 宽ATTRIBUTE匹配——动态属性限定（如"相同属性的怪兽由对方召唤·特殊召唤"）
+    # 当属性不是单一属性字时使用空值作为动态标记，下游SYN会将其视为通配
+    attr_broad = re.search(r'(.{1,8})属性的?.{0,8}怪兽.{0,20}(?:由对方)?(?:召唤·特殊召唤|召唤|特殊召唤|通常召唤)', text)
+    if attr_broad:
+        attr_raw = attr_broad.group(1).strip()
+        # 去除量词/修饰词前缀（如"只任意种相同"→提取末尾有效部分）
+        attr_clean = re.sub(r'^[只张枚个匹器株团群块片类种]*', '', attr_raw)[-2:]
+        if attr_clean in ('光','暗','地','水','炎','风','神'):
+            return TriggerConstraint(constraint_type="TRIGGER_SOURCE_SCOPE",
+                scope=ScopeCondition(scope_type="ATTRIBUTE", value=attr_clean))
+        else:
+            # 动态属性限定（如"相同属性"）→ 空值=通配，ICP用QUALITY["ATTRIBUTE"]=×0.80，SYN通配
+            return TriggerConstraint(constraint_type="TRIGGER_SOURCE_SCOPE",
+                scope=ScopeCondition(scope_type="ATTRIBUTE", value=""))
     # ARCHETYPE类型
-    arch_match = re.search(r'「([^」]+)」怪兽.{0,10}(?:召唤|特殊召唤|被破坏|被送去墓地)', text)
+    arch_match = re.search(r'「([^」]+)」.{0,8}怪兽.{0,10}(?:召唤|特殊召唤|被破坏|被送去墓地)', text)
     if arch_match:
         return TriggerConstraint(constraint_type="TRIGGER_SOURCE_SCOPE",
             scope=ScopeCondition(scope_type="ARCHETYPE", value=arch_match.group(1)))
+    # P87955518-FIX: EXACT_NAME类型——「XX」的(特殊)召唤（无怪兽间隔），触发源是特定卡名
+    exactname_match = re.search(r'「([^」]+)」的.{0,8}(?:召唤|特殊召唤)', text)
+    if exactname_match:
+        return TriggerConstraint(constraint_type="TRIGGER_SOURCE_SCOPE",
+            scope=ScopeCondition(scope_type="EXACT_NAME", value=exactname_match.group(1)))
     return None
 
 @register_constraint("非自身效果特殊召唤", 10.5)
@@ -1585,6 +2069,22 @@ def parse_effect_parts(eff: Effect, text: str):
         parts = text.split('才能发动', 1)
         eff.condition_text = parts[0]
         eff.effect_text = parts[1] if len(parts) > 1 else ''
+        # P??-FIX: 排除尾随时点限制句误切——「这个效果在对方回合才能发动」等句式中
+        # 「才能发动」不是cost/effect边界，而是整个效果的发动时点限制。
+        # 特征：effect_text为空或仅剩标点（句号/逗号），说明真实效果在split前已描述完毕。
+        # 此时回退到全文作为effect_text，condition_text留空。
+        # P??-FIX: 排除「才能发动和处理/和适用」等连动式误切——「和」连接「发动」与「处理/适用」
+        # 共同受「才能」管辖，不是cost/effect边界。如「宝玉的引导」中「这个效果在…存在的场合才能发动和处理」。
+        _eff_stripped = eff.effect_text.strip()
+        if (not _eff_stripped
+            or _eff_stripped in ('。', '.', '，', ',', '；', ';')
+            or re.match(r'^(?:以及|及|和|并)\s*(?:处理|适用|发动)[。，]?$', _eff_stripped)):
+            eff.effect_text = text
+            eff.condition_text = ''
+        else:
+            # P??-FIX: Strip leading punctuation from effect_text after "才能发动" split
+            # e.g. "才能发动。场上最多3张卡回到手卡" → effect_text becomes "场上最多3张卡回到手卡"
+            eff.effect_text = re.sub(r'^[。，、；：.．,;:\s]+', '', eff.effect_text)
         if '把' in parts[0] and re.search(r'(?:送去墓地|解放|除外|丢弃|回到手卡|取除)', parts[0]):
             eff.cost_text = parts[0]
         if '那之后' in eff.effect_text and '可以' in eff.effect_text:
@@ -1597,9 +2097,40 @@ def parse_effect_parts(eff: Effect, text: str):
     # 现代文本格式：'的场合发动。'（无逗号模式，如翻转效果/旧卡）
     # P??-FIX: 当文本以"只要"开头（持续/永续效果）时跳过分割，
     # 因为"的场合"在永续效果中是条件性修正子句，不是发动条件/效果边界
-    elif not text.startswith('只要') and (m := re.match(r'(.+?)的(?:场合|时)(?:[，,]\s*|\s*发动[。.]?\s*)(.+)', text)):
-        eff.condition_text = m.group(1)
-        eff.effect_text = m.group(2)
+    elif not re.sub(r'^[①-⑳][：:]', '', text).startswith('只要') and (m := re.match(r'(.+?)的(?:场合|时)(?:[，,]\s*|\s*发动[。.]?\s*)([\s\S]+)', text)):
+        # P??-FIX: 仅当'的场合/时'前无句号时分割——有句号意味着该条件是子效果条件，
+        # 而非整个效果的发动条件（如装备卡连续描述：A。B。这个效果成功的场合，C。）
+        if '。' not in m.group(1):
+            eff.condition_text = m.group(1)
+            eff.effect_text = m.group(2)
+        else:
+            eff.effect_text = text
+    # 规则6.5: 「当...时/的场合」场域条件分割（旧卡中文翻译无「的」前缀）
+    # 例：「当自己场上存在3只表侧表示的「三峰驼」时，祭掉其中2只，就可以抽3张卡。」
+    # 旧卡无「才能发动」，使用「当...时」引导条件状语；
+    # 「当...时」中的「时」是条件状语的组成部分而非事件触发时机。
+    # 仅在未被规则4/6捕获时做此回退分割。仅在文本含动作关键词时触发
+    # （排除仅含永续数值变化的PASSIVE效果）。
+    elif re.search(r'当[^。，\n]{0,80}(?:存在|有)[^。，\n]{0,30}(?:时|的场合)', text) \
+         and re.search(r'(?:祭|解放|抽|特殊召唤|加入|破坏|除外|丢弃|送去|支付)', text):
+        _dang_m = re.search(r'当[^。，\n]{0,80}(?:存在|有)[^。，\n]{0,30}(?:时|的场合)', text)
+        _end = _dang_m.end()
+        if _end < len(text) and text[_end:_end+1] in ('，', ','):
+            _end += 1
+        eff.condition_text = text[:_dang_m.end()]
+        eff.effect_text = text[_end:].strip()
+    # 规则7: 孤立发动——文本含"发动"但无"才能"前导，
+    # 且"发动"前存在cost动词（如"解放发动""送去墓地发动""支付基本分发动"等）。
+    # 旧卡常用「解放发动」而非现代PSCT的「解放才能发动」。
+    # 将cost动词之前的部分作为condition/cost文本，其后作为效果文本。
+    elif m := re.search(r'(?:解放|作为祭品|送去墓地|除外|丢弃|支付)[^。，\n]{0,40}?发动', text):
+        # 定位"发动"的起始位置（2个CJK字符，len=2）
+        split_at = m.end() - 2
+        eff.condition_text = text[:split_at]
+        eff.effect_text = text[m.end():].lstrip('。，、：;. ')
+        # 若condition含"把"及cost动词，标记为cost_text
+        if '把' in eff.condition_text and re.search(r'(?:送去墓地|解放|除外|丢弃|回到手卡|取除)', eff.condition_text):
+            eff.cost_text = eff.condition_text
     else:
         eff.effect_text = text
     # P45新增·GAP-18修复: 无"才能发动"且含"丢弃"+"那之后/再"+"可以" → 整段视为effect
