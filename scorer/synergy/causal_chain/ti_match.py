@@ -1,0 +1,153 @@
+"""ti_match — 由 causal_chain.py 拆出"""
+
+from typing import Optional, List
+from dataclasses import dataclass, field
+from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge
+from utils import clamp
+from registry.atom_catalog import ATOM_TO_EVENTS
+
+@dataclass
+class TiMatchResult:
+    """§5.9.2: check_ti_match 的返回类型
+
+    封装TI匹配结果，含匹配标记与触发概率。
+    """
+    is_match: bool = False
+    probability: float = 0.0
+    discount: float = 1.0
+
+    def __bool__(self):
+        return self.is_match
+
+
+def check_ti_match(atom: AtomEffect, other_card: Card) -> TiMatchResult:
+    """
+    检查atom的产出事件是否可触发other_card的任一效果。
+
+    使用TI匹配表（§5.2 atom_matches_trigger）判断卡间因果。
+    遍历atom产出的事件，在other_card的effects中查找匹配的trigger_condition。
+
+    Args:
+        atom: C的产出原子
+        other_card: 目标卡X
+
+    Returns:
+        TiMatchResult: 含 is_match (是否匹配) 和 probability (触发概率)
+    """
+    events = ATOM_TO_EVENTS.get(atom.type or "", [])
+    if not events:
+        return TiMatchResult(is_match=False, probability=0.0)
+
+    for event in events:
+        for effect in other_card.effects:
+            tc_name = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
+            if tc_name == event:
+                # 估算触发概率
+                if effect.is_mandatory:
+                    prob = 1.0
+                elif effect.trigger_condition in (
+                    TriggerCondition.IGNITION,
+                    TriggerCondition.IGNITION_FROM_HAND,
+                    TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
+                    TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
+                    TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,
+                    TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY,
+                    TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
+                ):
+                    prob = 0.8
+                elif effect.spell_speed >= 2:
+                    eff_text = (effect.effect_text or '') + (effect.condition_text or '')
+                    if '对方' in eff_text:
+                        prob = 0.6 if '回合' in eff_text else 0.7
+                    else:
+                        prob = 0.7
+                else:
+                    prob = 0.5
+                return TiMatchResult(is_match=True, probability=prob)
+
+    return TiMatchResult(is_match=False, probability=0.0)
+
+
+def calculate_pairwise_ti(card1: Card, card2: Card) -> float:
+    """
+    计算card1的产出事件对card2的触发价值（TI值）。
+
+    遍历card1的所有effect/atom，对每个能成功匹配card2触发条件的atom，
+    累计其base_value × 触发概率。
+    """
+    total_ti = 0.0
+    for eff in card1.effects:
+        for atom in eff.atoms:
+            match = check_ti_match(atom, card2)
+            if match and match.probability > 0:
+                atom_value = abs(atom.base_value) if atom.base_value != 0.0 else 0.5
+                total_ti += atom_value * match.probability
+    return total_ti
+
+
+def calculate_card_ti_in_loop(card: Card, loop: ClosedLoop) -> float:
+    """
+    计算某张卡在闭环中的TI贡献值（§5.9.3）。
+
+    返回 card.icp / loop_length，使得环中所有卡的贡献值之和
+    等于 loop_base_value = Σ(ICP)/loop_length。
+    这个值直接用于 position_bonus = Σ(contribution × 0.3) 的计算。
+
+    Args:
+        card: 环中的卡C
+        loop: 包含C的闭环
+
+    Returns:
+        float: C的ICP贡献值 = card.icp / max(loop.loop_length, 1)
+    """
+    if card not in loop.cards:
+        return 0.0
+    return card.icp / max(loop.loop_length, 1)
+
+
+def calculate_loop_bonus(loop: ClosedLoop, deck: List[Card]) -> float:
+    """
+    计算检测到的闭合循环的额外协同价值。
+
+    环的涌现价值来自三个方面：
+    (1) 位置溢价（position premium）：每张卡在闭环中的"不可替代性"
+    (2) 闭合溢价（closure premium）：闭环带来的"无限资源"特性
+    (3) 稳定性溢价（stability premium）：环对中断的鲁棒性
+
+    Args:
+        loop: 已检测到的闭环对象
+        deck: 卡组D（用于归一化）
+
+    Returns:
+        float: 闭环的额外协同价值
+    """
+    # 1. 环的基础价值 = 环中所有卡的ICP加权和 / 环长（§5.9.3）
+    loop_base_value = sum(card.icp for card in loop.cards) / max(loop.loop_length, 1)
+
+    # 2. 位置溢价：每张卡在环中的贡献 = card.icp / loop_length（§5.9.3）
+    #    Σ(card_ti_contribution) = loop_base_value, 所以 position_bonus = loop_base_value × 0.3
+    position_bonus = 0.0
+    for card in loop.cards:
+        card_ti_contribution = calculate_card_ti_in_loop(card, loop)
+        position_bonus += card_ti_contribution * 0.3  # 位置溢价系数
+
+    # 3. 闭合溢价：环闭合带来的"无限资源"涌现
+    if loop.resource_conservation >= 0.7:  # 高度资源守恒
+        closure_premium = loop_base_value * 0.15
+    elif loop.resource_conservation >= 0.5:
+        closure_premium = loop_base_value * 0.08
+    else:
+        closure_premium = 0.0
+
+    # 4. 稳定性溢价：环的鲁棒性
+    #    loop_stability = 1 - 对手能打断环的概率
+    #    对手能打断环 = 在对手回合有一个可被去除的薄弱节点
+    stability_premium = loop.loop_stability * loop_base_value * 0.05
+
+    # 5. 总loop bonus
+    loop_bonus = position_bonus + closure_premium + stability_premium
+
+    # 6. 归一化到大卡组
+    loop_bonus /= max(len(deck), 1)
+
+    return loop_bonus

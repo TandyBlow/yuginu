@@ -1,0 +1,109 @@
+"""_retention — 由 scoring/eff.py 拆出"""
+
+import re
+from typing import Optional
+
+from model.card import Card, CardType, MonsterType, TrapType, TriggerCondition
+from utils import clamp, converge_factor_for_threshold
+from probability_tables import STAT_EXPECT
+
+def _calculate_tribute_cost(card: Card) -> float:
+    """计算通常召唤所需的祭品成本"""
+    if not (card.card_type == CardType.MONSTER and card.requires_normal_summon):
+        return 0.0
+    level = card.level or 0
+    if level >= 10:
+        cost = 3.0
+    elif level >= 7:
+        cost = 2.0
+    elif level >= 5:
+        cost = 1.0
+    else:
+        cost = 0.0
+    # 若有祭品倍化效果 → 成本减半
+    for eff in card.effects:
+        for atom in eff.atoms:
+            if atom.type in ("TRIBUTE_SUBSTITUTE_DOUBLE", "USE_FACILITATION"):
+                cost *= 0.5
+                break
+    return cost
+
+
+# ============================================================
+# P17: trap_retention_cost / monster_hand_retention_cost
+# ============================================================
+
+
+def _calculate_trap_retention_cost(card: Card) -> float:
+    """计算陷阱卡手卡留存成本
+
+    spec §7 lines 13326-13350
+    """
+    if card.card_type != CardType.TRAP:
+        return 0.0
+    cost = 0.3  # 基础留存成本
+    for eff in card.effects:
+        tc = eff.trigger_condition
+        if tc == TriggerCondition.ON_DAMAGE_STEP:
+            cost += 0.2
+        if tc == TriggerCondition.ON_BATTLE_PHASE:
+            cost += 0.1
+        # OPPONENT_TURN 约束
+        if hasattr(eff, 'trigger_constraint') and eff.trigger_constraint == "OPPONENT_TURN":
+            cost += 0.1
+    # 反击陷阱→留存成本低
+    if card.trap_type == TrapType.COUNTER:
+        cost *= 0.3
+    # "可以从手卡发动"→不留存期
+    has_hand_trap = any(
+        '可以从手卡' in (eff.effect_text or '') for eff in card.effects
+    )
+    if has_hand_trap:
+        cost = 0.0
+    return cost
+
+
+def _calculate_monster_hand_retention_cost(card: Card) -> float:
+    """计算怪兽手卡留存成本（P17修复）
+
+    spec §7 lines 13354-13380
+    """
+    if card.card_type != CardType.MONSTER:
+        return 0.0
+    cost = 0.0
+    for eff in card.effects:
+        tc = eff.trigger_condition
+        if tc in {
+            TriggerCondition.ON_RITUAL_SUMMON,
+        }:
+            cost += 0.50
+        elif tc in {
+            TriggerCondition.ON_SYNCHRO_SUMMON,
+            TriggerCondition.ON_FUSION_SUMMON,
+        }:
+            cost += 0.35
+        elif tc in {
+            TriggerCondition.ON_XYZ_SUMMON,
+            TriggerCondition.ON_PENDULUM_SUMMON,
+        }:
+            cost += 0.25
+        elif tc == TriggerCondition.ON_LINK_SUMMON:
+            cost += 0.15
+        elif tc == TriggerCondition.ON_SPECIAL_SUMMON:
+            cost += 0.10
+        # "时"（WHEN）→可能卡时点→留存期更长
+        if hasattr(eff, 'timing_word') and eff.timing_word == "WHEN":
+            cost += 0.10
+    # IGNITION_FROM_HAND（TriggerCondition）/ SS_SELF_FROM_HAND（AtomType）→ 可主动出场，留存成本归零
+    for eff in card.effects:
+        if eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
+            return 0.0
+        for atom in eff.atoms:
+            if atom.type == "SS_SELF_FROM_HAND":
+                return 0.0
+    return cost
+
+
+# ============================================================
+# 主函数：EFF计算
+# ============================================================
