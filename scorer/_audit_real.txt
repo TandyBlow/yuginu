@@ -1,32 +1,24 @@
-Real regex patterns: 295, Found: 84, Missing: 207
+Real regex patterns: 295, Found: 148, Missing: 144
 
   MISS: COST × converge_to(threshold, stat_function, stat_pool)
+  MISS: 把.{0,50}\]的场合才能特殊召唤
   MISS: segment_effects()
   MISS: segment_effects()
   MISS: pendulum_effects: List[Effect]
   MISS: P = P(opponent_has_monsters) × P(opponent_monster_is_highest_or_tied | opponent_has_monsters)
   MISS: 只在?这张卡在(灵摆|魔法与陷阱)区域存在才有\d次
-  MISS: 也能通过...来发动
   MISS: {这个|此}效果特殊召唤的怪兽不能直接攻击
   MISS: {这个|此}效果特殊召唤的怪兽不能攻击
   MISS: generate_regex(template_id)
   MISS: 把自己场上存在的.{0,20}送去墓地
-  MISS: 把自己.{0,10}除外
   MISS: 让自己场上.{0,10}回到手卡
-  MISS: 把这张卡.{0,5}超量素材取除
   MISS: 让自己.{0,10}回到卡组
-  MISS: ygo_card_scoring_framework.md
   MISS: sync_report.json
   MISS: release_*
   MISS: 可以作为(\d)只的(数量解放|解放|祭品)
-  MISS: strings.conf
   MISS: datas.setcode
-  MISS: strings.conf
-  MISS: C.name
-  MISS: strings.conf
   MISS: field_references: Set[str]
   MISS: frequency_restrictions: Dict[EffectSourceZone, FrequencyRestriction]
-  MISS: 自己·对方的(?:回合|主要阶段|战斗阶段|伤害步骤|结束阶段|准备阶段|抽卡阶段)(?:也)?(?:才)?能发动
   MISS: 这张卡战斗破坏(对方)?怪兽时/场合
   MISS: (自己的)?怪兽战斗破坏对方怪兽时/场合
   MISS: (\S+?)的战斗让怪兽被破坏(?:送去墓地)?的?时/?(?:场合)
@@ -35,34 +27,18 @@ Real regex patterns: 295, Found: 84, Missing: 207
   MISS: 从卡组(被)?里侧除外的场合
   MISS: 受到(对方)?效果伤害时/场合
   MISS: 对方受到(自己的)?效果伤害时/场合
-  MISS: 连锁.{0,10}(发动|让.{0,10}发动)
-  MISS: 连锁.{0,15}(才能发动|的场合)
   MISS: (.+?)的场合.{0,5}这张卡可以从手卡特殊召唤
-  MISS: 自己把「([^」]+)」特殊召唤的场合
-  MISS: 自己对「([^」]+)」的特殊召唤成功时
   MISS: 这张卡可以作为(\d+)只的(数量解放|解放|祭品)
   MISS: 这张卡可以当作(\d+)只(的)?(祭品|解放)
-  MISS: (可以)?把这张卡当作调整(以外)?的怪兽使用
-  MISS: (可以)?当作(调整|非调整)怪兽使用
   MISS: 「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在
   MISS: 没有(.+?)表侧表示存在的场合这张卡破坏
   MISS: (这张卡的)?卡名(只要在[^存]*存在)?当作「([^」]+)」使用
-  MISS: Card.treated_as_name
-  MISS: (被[^的]+)的回合的(结束阶段|准备阶段|战斗阶段|主要阶段)才能发动
-  MISS: (被[^的]+)的回合的...
-  MISS: 「([^」]+)」降临
   MISS: Card.ritual_spell_required
   MISS: (这张卡的)?卡名(只要在[^存]*存在)?当作「([^」]+)」使用
-  MISS: Card.treated_as_name
-  MISS: (被[^的]+)的回合的(结束阶段|准备阶段|战斗阶段|主要阶段)才能发动
-  MISS: 在(.+?)的回合
   MISS: 这张卡可以作为(\d+)只的(数量解放|解放|祭品)
   MISS: 这张卡可以当作(\d+)只(的)?(祭品|解放)
-  MISS: (可以)?当作(调整|非调整)怪兽(使用|作为素材)
   MISS: (自己|对方)场上有「([^」]+)」存在的场合
-  MISS: 这张卡以外的(自己)?怪兽
   MISS: 可主动触发修正 ×1.5
-  MISS: (\S+?)怪兽(召唤|特殊召唤|被战斗破坏|被效果破坏|被破坏|被送去墓地|被除外|回到手卡|反转){0,5}(成功)?的场合
   MISS: 这个卡名的([①②③④⑤])的效果1回合只能使用1次
   MISS: 自己对「([^」]+)」1回合只能有1次特殊召唤
   MISS: 「([^」]+)」1回合只能有1次特殊召唤
@@ -72,7 +48,6 @@ Real regex patterns: 295, Found: 84, Missing: 207
   MISS: Card.cannot_be_special_summoned = True
   MISS: Card.cannot_be_normal_summoned = True
   MISS: Card.cannot_be_special_summoned = True
-  MISS: 「([^」]+)」在1回合只能发动1张
   MISS: 这个卡名的[①②③④⑤]([②③④⑤])*效果1回合各能使用1次
   MISS: 这个卡名的[①②③④⑤]([②③④⑤])*的效果1回合各能使用1次
   MISS: 这个卡名的[①②③④⑤]的效果1回合只能使用1次
@@ -80,51 +55,29 @@ Real regex patterns: 295, Found: 84, Missing: 207
   MISS: ^(?:[\u4e00-\u9fff]+属性)?(?:[\u4e00-\u9fff]+族)?(\d+)星(?:「[^」]+」)?(?:通常)?怪兽×?(\d+)(以上)?\r?\n
   MISS: ^「([^」]+)」怪兽[＋+×](.+)\r?\n
   MISS: ^(?:[\u4e00-\u9fff]+族(?:·[\u4e00-\u9fff]+属性)?(?:怪兽)?|通常怪兽|效果怪兽)[＋+×](.+)\r?\n
-  MISS: (\d+)星(以上|以下)?(的)?
-  MISS: (暗|光|地|水|炎|风|神)属性
   MISS: ^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:.{0,10}以外的)?(?:.{0,10}召唤的)?(?:卡名不同的)?(?:效果)?怪兽(\d+)只(以上)?\r
   MISS: ^(?:[\u4e00-\u9fff]+族)?(?:[\u4e00-\u9fff]+属性)?(?:「[^」]+」)?(?:[\u4e00-\u9fff]+怪兽)?调整[＋+](.+)\r?\n
-  MISS: 从以下效果(?:选择|选)(\d+)个(?:发动|适用)
   MISS: 这张卡也能.{0,30}(?:解放|送去墓地|除外)来发动
-  MISS: 也能通过.{0,20}来发动
   MISS: (?:把.{0,20}(?:解放|送去墓地|除外)来|支付.{0,20}来).{0,20}(?:发动|把这张卡发动)的场合.{0,10}可以选(两方|双方|全部|\d+方)(?:适用|发动)
   MISS: If this card has "([^"]+)" as (?:Xyz )?material, it gains the following effect\. (.*)
   MISS: _parse_parts()
   MISS: CostAtom.scope_constraints
   MISS: If this card has "([^"]+)" as (Xyz )?material, it gains the following effect\. (.*)
-  MISS: source_location_multiplier = Σ( P(source_i) × value(source_i) )
-  MISS: source_location_multiplier = min(各来源位置的乘数) × 0.75
-  MISS: 从.{0,30}各.{0,5}(把|将)
-  MISS: 各把(\d+)只
   MISS: quality_multiplier = max(quality_of(g) for g in scopes_groups)
-  MISS: quality_of(group) = min(各scope类型乘数) × 0.85^(n-1)
   MISS: Card.inferred_spirit
-  MISS: floor(N/2)
   MISS: ×min(N,2)
   MISS: EXTRA_DECK_FORMAL = 1.2
   MISS: 可以把这张卡装备的(\d+)张「([^」]+)」给场上存在的(\d+)只表侧表示怪兽装备
-  MISS: 双方.{0,10}(全部|所有|破坏)
   MISS: 得到...的控制权
-  MISS: 选.{0,20}(回到手卡|回到卡组|回到持有者手卡|回到持有者卡组)
-  MISS: 选.{0,20}(回到手卡|回到卡组|回到持有者手卡|回到持有者卡组)
-  MISS: 在.{0,10}期间
   MISS: ScopeCondition(type=CHAIN_REFERENCE, value="TRIGGERING_EFFECT")
   MISS: ScopeCondition(type=CHAIN_REFERENCE, value="PREVIOUS_CHAIN_LINK")
-  MISS: 那张(魔法卡|陷阱卡|怪兽|卡)
   MISS: ScopeCondition(type=BATTLE_REFERENCE, value="BATTLE_PARTICIPANT")
-  MISS: 那只(自己)?怪兽
-  MISS: 进行战斗的(那只|那体|此)怪兽
-  MISS: 那只(自己|此)怪兽
   MISS: effective_scope_mul = min(scope_multiplier × 0.7, scope_scopes_groups_quality)
-  MISS: 不受「([^」]+)」的效果影响
   MISS: 各有(\\d)次
-  MISS: 不能把.{0,20}作为(效果)?的?对象
   MISS: 不会成为(效果)?的?对象
   MISS: 不能为(上级召唤|仪式召唤|特殊召唤)而解放
   MISS: 不能作为(祭品|解放)
   MISS: source_locations: Set[Enum]
-  MISS: ScopeGroup([ScopeCondition(RACE, "不死族"), ScopeCondition(CONTROL, "OWN")])
-  MISS: ScopeGroup([ScopeCondition(ARCHETYPE, "字段X"), ScopeCondition(CONTROL, "OWN")])
   MISS: frequency_multiplier = 1.0 + 0.3 × (max_uses - 1)
   MISS: timing_window = 1.0
   MISS: source_locations: Set[Enum]
@@ -139,44 +92,30 @@ Real regex patterns: 295, Found: 84, Missing: 207
   MISS: 对方受到(\\d+)伤害
   MISS: 自己受到(\d+)伤害
   MISS: 自己受到(\d+)点伤害
-  MISS: 场上(的卡|的怪兽)数量×?(\d+)
   MISS: (自己)?墓地(的怪兽|的卡)数量×?(\d+)
-  MISS: 手卡(的)?(数量|张数)×?(\d+)
   MISS: 除外(状态)?(的)?(卡|怪兽)数量×?(\d+)
-  MISS: (战斗伤害|那次战斗发生的对自己的战斗伤害|对自己的战斗伤害)变成0
-  MISS: (?:攻击力|守备力)上升(?:这张卡的)?(.+?)指示物数量×?(\d+)
-  MISS: 原本卡名是「([^」]+)」的
   MISS: 「([^」]+)」的(自己|对方)场上的怪兽
   MISS: (?:把|将)(?:攻击力合计|守备力合计|攻击力合计和守备力合计).*?直到(\d+)以上
-  MISS: (?:合计|总计)(?:直到|达到|变成)(\d+)以上
-  MISS: 从(?:手卡·卡组|卡组)把(\d+)只「([^」]+)」除外
   MISS: N_estimated = max(1, floor(剩余素材期望数 × 0.7))
   MISS: 把自己场上(?:存在)?的(\\d)张表侧表示的永续魔法或者永续陷阱卡送去墓地
   MISS: 把自己场上存在的(\\d)张表侧表示的永续魔法或者永续陷阱卡送去墓地
-  MISS: 把这张卡(\d+)个超量素材取除
-  MISS: 把这张卡的?(\d+)个超量素材取除
   MISS: (?:这个|此)效果特殊召唤的怪兽不能直接攻击
   MISS: adjusted_parent_value = parent_value + rider_penalty
-  MISS: 「([^」]+)」以外
   MISS: 除了「([^」]+)」
   MISS: (\\d+)星(以上|以下|的)?
-  MISS: Σ( P(source_i) × value(source_i) )
   MISS: source_location_multiplier = max(map(...))
   MISS: dynamic_body_baseline(C)
   MISS: cost_atom.value = base_penalty × quantity
   MISS: base × (1+rarity_penalty) × (1-synergy_rebate)
   MISS: 攻击力合计和守备力合计.*?直到(\d+)以上
   MISS: 攻击力合计.*?直到(\d+)以上
-  MISS: 守备力合计.*?直到(\d+)以上
   MISS: 直到合计(?:等级|星级)(\d+)以上
-  MISS: (\S+?)数量×?(\d+)
   MISS: option_value × P(option_usable)
   MISS: 0.35×ISD + 0.35×Searchability + 0.30×Conditions
   MISS: max(base_ISD, 10.0)
   MISS: 可以作为\d只的(数量)?(解放|祭品)
   MISS: 范围匹配(C)
   MISS: gy_path_reachability = 0.30 + 0.70 × min(1.0, max(0.0, raw / 12.0))
-  MISS: (叠放|重叠).{0,10}(超量召唤|XYZ召唤)
   MISS: 以.{0,10}作为超量素材(来|进行)超量召唤
   MISS: final_specificity = static_specificity × level_density_factor × (2 / max(min_monsters, 2))
   MISS: final_specificity = static_specificity × level_density_factor × (1 + 0.5 × min(density_in_D, 1.0))
@@ -201,8 +140,6 @@ Real regex patterns: 295, Found: 84, Missing: 207
   MISS: (每次\|每).*(准备阶段\|结束阶段).*抽(\d+)张
   MISS: 抽(\d+)张.*(给.*观看\|展示)
   MISS: 抽.*(每个\|每\d+).*(\d+)张
-  MISS: strings.conf
-  MISS: ygo_card_scoring_framework.md
   MISS: cards.cdb
   MISS: 0.90 × 0.92 × 0.90 = 0.745
   MISS: 给予...\d+伤害

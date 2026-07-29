@@ -680,7 +680,10 @@ def _scope_condition_matches_card(scope, target_card):
     elif st == "RACE":
         hit = sv == target_card.race
     elif st == "ATTRIBUTE":
-        hit = sv == target_card.attribute
+        if not sv:  # P69522668-FIX: empty value = dynamic attribute qualifier (e.g. "相同属性"), match any
+            hit = True
+        else:
+            hit = sv == target_card.attribute
     elif st == "EXACT_NAME":
         hit = sv == target_card.name
     elif st == "MONSTER_CARD_TYPE_SINGLE" and target_card.monster_type:

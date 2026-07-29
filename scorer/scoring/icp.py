@@ -314,6 +314,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
             TriggerCondition.SUMMON_RULE,
             TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
+            TriggerCondition.USE_RESTRICTION,  # handled by _use_restriction_penalty separately
         ):
             continue
         eff_value = calculate_effect_icp(effect, card, deck)
@@ -347,6 +348,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
             TriggerCondition.SUMMON_RULE,
             TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
+            TriggerCondition.USE_RESTRICTION,  # handled by _use_restriction_penalty separately
         ):
             continue
         eff_value = calculate_effect_icp(effect, card, deck)
@@ -434,14 +436,26 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
                     break
             else:
                 # 无FIELD_ARCHETYPE_LIMIT效果时，按默认字段限制扣分
-                penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
-                penalty += (limit - 1) * 0.5
-                total += penalty
+                # 但若实际为NAME_ON_FIELD_LIMIT（自名在场限制），跳过后由下方专用逻辑处理
+                # P??-FIX: 同时检查field_slot_limits的key是否等于卡自身名（NAME限），
+                # 不依赖trigger_condition，因含「才能发动」的卡其触发条件为IGNITION而非NAME_ON_FIELD_LIMIT
+                _is_name_limit = any(
+                    e.trigger_condition == TriggerCondition.NAME_ON_FIELD_LIMIT
+                    for e in card.effects
+                ) or archetype == card.name
+                if not _is_name_limit:
+                    penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
+                    penalty += (limit - 1) * 0.5
+                    total += penalty
         # 检查是否有NAME_ON_FIELD_LIMIT效果
         for effect in card.effects:
             if effect.trigger_condition == TriggerCondition.NAME_ON_FIELD_LIMIT:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
                 break
+        else:
+            # P??-FIX: 无NAME_ON_FIELD_LIMIT效果时，检查field_slot_limits是否含自名（如「才能发动」卡）
+            if card.field_slot_limits and card.name in card.field_slot_limits:
+                total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
         for effect in card.effects:
             if effect.trigger_condition == TriggerCondition.CARD_TYPE_ON_FIELD_LIMIT:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('CARD_TYPE_ON_FIELD_LIMIT', -2.0)
@@ -590,9 +604,16 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: Optional[List[Card]] 
         from probability_tables import TRIGGER_SUBJECT_TIMING_MODIFIERS
         subj_key = effect.trigger_subject.name if hasattr(effect.trigger_subject, 'name') else str(effect.trigger_subject)
         timing_mult *= TRIGGER_SUBJECT_TIMING_MODIFIERS.get(subj_key, 1.0)
-    # 当触发条件是PASSIVE时，timing_window应受C自身VUL影响
+    # 当触发条件是PASSIVE（或连续型PASSIVE变体）时，timing_window应受C自身VUL影响
     # C越脆弱，PASSIVE效果的有效持续时间越短
-    if effect.trigger_condition == TriggerCondition.PASSIVE:
+    _passive_vul_triggers = frozenset({
+        TriggerCondition.PASSIVE,
+        TriggerCondition.PASSIVE_CONDITIONAL_SELF_DESTROY,
+        TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION,
+        TriggerCondition.PASSIVE_META_GRANT,
+        TriggerCondition.PENDULUM_SCALE_PASSIVE,
+    })
+    if effect.trigger_condition in _passive_vul_triggers:
         # 估算VUL因子——基于ATK粗略估算（避免循环依赖）
         atk = card.atk or 1500
         if atk >= 3000: vul_factor = 0.95
@@ -1098,6 +1119,15 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
             resource_mult = min(resource_mult, 2.0)  # 上限 ×2.0
             mult = min(mult, resource_mult)
 
+        # P66-FIX-2: 自除外效果(BANISH_SELF)的物理一次性约束
+        # 当效果使卡自身离场（除外）时，即使触发条件不是不可逆事件，
+        # 卡离开场地后也无法再次触发（卡已离场）→频率上限×1.0
+        # 检测：原子类型为BANISH_SELF且效果文本含"这张卡...除外"模式
+        if any(a.type == "BANISH_SELF" for a in effect.atoms):
+            combined = (effect.condition_text or "") + (effect.effect_text or "")
+            if re.search(r"这张卡.{0,40}除外", combined):
+                mult = min(mult, 1.0)
+
     # P30-GAP-1: PASSIVE 永续效果 frequency_multiplier 显式拦截为 ×1.0
     # PASSIVE 效果持续生效，不存在每回合主动发起的频率概念
     # 例外(1): triggered_passive == True → 按触发源的频率规则处理（不应用此拦截）
@@ -1105,11 +1135,11 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     # 例外(3): FLOATING 原子 (§3.2.1 I) → 通过 floating_score 独立路径计分，不适用此拦截
     # 例外(4): DESTROY_SUBSTITUTE 原子 → 通过 destroy_substitute_score 独立路径, 使用RESOURCE_BOUNDED频率模型
     #   （已在P47-FIX-6的NO_RESTRICTION块中处理, 不适用此拦截）
-    has_lock_atom = any(a.type.startswith('LOCK_') for a in effect.atoms)
-    has_floating_atom = any(a.type.startswith('FLOATING_') for a in effect.atoms)
-    has_destroy_substitute_atom = any(a.type in ('DESTROY_SUBSTITUTE', 'DESTROY_SUBSTITUTE_SEND_SELF',
-                                            'DESTROY_SUBSTITUTE_TRIBUTE_SELF', 'DESTROY_SUBSTITUTE_BANISH_SELF',
-                                            'DESTROY_SUBSTITUTE_DETACH') for a in effect.atoms)
+    has_lock_atom = any(a.type.startswith("LOCK_") for a in effect.atoms)
+    has_floating_atom = any(a.type.startswith("FLOATING_") for a in effect.atoms)
+    has_destroy_substitute_atom = any(a.type in ("DESTROY_SUBSTITUTE", "DESTROY_SUBSTITUTE_SEND_SELF",
+                                            "DESTROY_SUBSTITUTE_TRIBUTE_SELF", "DESTROY_SUBSTITUTE_BANISH_SELF",
+                                            "DESTROY_SUBSTITUTE_DETACH") for a in effect.atoms)
     if (
         not effect.triggered_passive
         and not has_lock_atom
@@ -1756,6 +1786,10 @@ def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
     """§4.3: USE_RESTRICTION 使用方式限制惩罚
     惩罚 = base_penalty × conflict_ratio × duration_modifier
     基础 = 0.5 + 0.2×禁止方式数（§4.3 公式）
+
+    区分两类USE_RESTRICTION:
+    1) 禁止型: "不能作为...素材" — 卡牌不能被用作素材，全额惩罚
+    2) 条件约束型: "作为...素材...必须是" — 卡牌可以用作素材，但有条件，极低惩罚
     """
     from probability_tables import DURATION_MODIFIERS
     total_penalty = 0.0
@@ -1763,13 +1797,28 @@ def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
         if effect.trigger_condition != TriggerCondition.USE_RESTRICTION:
             continue
         text = effect.effect_text
-        # 基础惩罚：禁止的召唤方式数
-        forbidden_methods = 0
-        for kw in ['同调素材', '融合素材', '超量素材', '链接素材', 'XYZ素材',
-                    '同调召唤', '融合召唤', '超量召唤', '链接召唤', '连接召唤']:
-            if kw in text:
-                forbidden_methods += 1
-        base_penalty = 0.5 + 0.2 * max(forbidden_methods, 1)
+        condition_text = getattr(effect, 'condition_text', '')
+        full_text = condition_text + text
+        # 区分条件约束型（"作为素材...必须是"）vs 禁止型（"不能作为素材"）
+        # parse_effect_parts strips "的场合", so condition_text may not have it
+        is_conditional_constraint = bool(re.search(
+            r'作为.{0,20}(?:同调|融合|超量|链接|连接|XYZ)素材', condition_text
+        )) and '必须是' in text
+        is_prohibition = bool(re.search(
+            r'(?:不能作为|不能当作).{0,10}(?:素材|召唤)', full_text
+        ))
+        if is_conditional_constraint and not is_prohibition:
+            # 条件约束型: 卡牌可以用作素材，但其他素材需满足条件
+            # 惩罚极低——只反映条件不便，不是禁止
+            base_penalty = 0.2
+        else:
+            # 禁止型: 卡牌不能被用作某种素材
+            forbidden_methods = 0
+            for kw in ['同调素材', '融合素材', '超量素材', '链接素材', 'XYZ素材',
+                        '同调召唤', '融合召唤', '超量召唤', '链接召唤', '连接召唤']:
+                if kw in text:
+                    forbidden_methods += 1
+            base_penalty = 0.5 + 0.2 * max(forbidden_methods, 1)
         # 冲突率：D中有多少卡需要C作为素材
         conflict = 0.0
         if deck:

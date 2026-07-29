@@ -161,6 +161,9 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
             elif at == "TRIBUTE_IMMUNE":
                 immunities += 1
                 score += 0.5
+            elif at == "CONTROL_IMMUNE":
+                immunities += 1
+                score += 0.25
 
     # 3. 代破 = 软阻抗绕过 (§6.1: DESTROY_SUBSTITUTE)
     # spec: 仅当对手干扰是"破坏"类时代破才贡献DB值
