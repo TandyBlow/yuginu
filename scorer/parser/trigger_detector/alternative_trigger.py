@@ -4,6 +4,7 @@ import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
 from model.card import (Card, CardType, MonsterType, SpellType, TrapType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from ._registry import detect_trigger
 
 def _resolve_alt_trigger_condition(sub_text: str, card: Optional[Card] = None) -> Optional[TC]:
     """对AlternativeTrigger的子段文本进行触发条件判定

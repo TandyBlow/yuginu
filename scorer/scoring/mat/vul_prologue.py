@@ -129,12 +129,9 @@ def _vul_prologue(card, opp, profile, ctx, score):
             ) and not e.triggered_passive:
                 for a in e.atoms:
                     if a.type and a.type == "ATK_GAIN_WHILE_ON_FIELD":
-                        # 优先使用原子value（如素材数×每素材ATK增益的初始值）
-                        if a.value is not None and a.value > 0:
-                            effective_atk = (effective_atk or 0) + a.value
-                        else:
-                            # 降级：默认+500ATK（从base_value 0.38反推≈500/500*0.38）
-                            effective_atk = (effective_atk or 0) + 500
+                        # AtomEffect 无 value 属性(仅 base_value/quantity)，
+                        # 默认+500ATK（从base_value 0.38反推≈500/500*0.38）
+                        effective_atk = (effective_atk or 0) + 500
                         break
 
     # P31-DISC-1: Floodgate-PASSIVE怪兽翻转连锁脆弱性检测
