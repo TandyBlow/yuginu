@@ -1,13 +1,9 @@
 """_enums_atom — 由 card.py 拆出"""
 
-from dataclasses import dataclass, field
-from typing import Optional, List
 from enum import Enum, auto
 class AtomType(Enum):
-    """§3.2.1: 原子效果类型枚举
-    值来自 registry/atom_catalog.py 的 ATOM_CATALOG keys
-    """
-    # ── 抽卡 / 检索 ──
+    """§3.2.1: 原子效果类型枚举 (值来自 registry/atom_catalog.py)"""
+    # 抽卡 / 检索
     DRAW_PURE = auto()
     DRAW_AND_REVEAL = auto()
     DRAW_THEN_REVEAL = auto()
@@ -31,20 +27,20 @@ class AtomType(Enum):
     SEARCH_ANY_CARD = auto()
     SEARCH_MULTI = auto()
     SELECT_ADD_TO_HAND = auto()
-    # ── 堆墓 ──
+    # 堆墓
     MILL_DECK_EXACT = auto()
     MILL_DECK_RANGE = auto()
     MILL_DECK_TOP = auto()
     MILL_HAND = auto()
     MILL_OPPONENT_DECK = auto()
-    # ── 回收 ──
+    # 回收
     RECOVER_TO_HAND = auto()
     RECOVER_TO_FIELD = auto()
     RECOVER_TO_DECK = auto()
     RECOVER_TO_EXTRA = auto()
     RECOVER_BANISH_TO_GY = auto()
     RETURN_TO_EXTRA_DECK = auto()
-    # ── 特殊召唤 ──
+    # 特殊召唤 ──
     SS_FROM_DECK = auto()
     SS_FROM_GY = auto()
     SS_FROM_BANISH = auto()
@@ -69,7 +65,7 @@ class AtomType(Enum):
     PLACE_FROM_HAND = auto()
     PLACE_FROM_DECK_GY = auto()
     PLACE_FROM_HAND_DECK_GY = auto()
-    # ── 去除 ──
+    # 去除 ──
     DESTROY = auto()
     DESTROY_MASS = auto()
     DESTROY_MULTI = auto()
@@ -86,7 +82,7 @@ class AtomType(Enum):
     SELF_RETURN_TO_HAND = auto()
     GIVE_CONTROL_TO_OPPONENT = auto()
     SET_FACEDOWN = auto()
-    # ── 无效 / 阻抗 ──
+    # 无效 / 阻抗 ──
     NEGATE_EFFECT_AND_DESTROY = auto()
     NEGATE_ACTIVATION = auto()
     NEGATE_ACTIVATION_AND_DESTROY = auto()
@@ -96,7 +92,7 @@ class AtomType(Enum):
     NEGATE_ATTACK = auto()
     NEGATE_ALL_ON_FIELD = auto()
     ANTI_CHAIN = auto()
-    # ── 封锁 ──
+    # 封锁 ──
     LOCK_SEARCH_DECK = auto()
     LOCK_SS_FROM_DECK = auto()
     LOCK_SS_FROM_EXTRA = auto()
@@ -108,30 +104,30 @@ class AtomType(Enum):
     LOCK_NO_SS_AT_ALL = auto()
     ATTACK_LOCK_TARGET = auto()
     LOCK_BATTLE_POSITION = auto()
-    # ── 保护 ──
+    # 保护 ──
     TARGET_IMMUNE = auto()
     TARGET_IMMUNE_CANNOT_BE_TARGETED = auto()
-    IMMUNE_ACTIVATED_EFFECTS = auto()  # §6.1: 免疫发动效果（对应IMMUNE_ACTIVATED_EFFECTS）
-    BANISH_IMMUNE = auto()             # §6.1: 除外免疫
+    IMMUNE_ACTIVATED_EFFECTS = auto()
+    BANISH_IMMUNE = auto()
     EFFECT_DESTROY_IMMUNE = auto()
     BATTLE_DESTROY_IMMUNE = auto()
     UNAFFECTED_BY_SPECIFIC_CARD = auto()
     UNAFFECTED_BY_EFFECTS = auto()
     TRIBUTE_IMMUNE = auto()
-    CONTROL_IMMUNE = auto()  # §6.1: 控制权变更免疫
+    CONTROL_IMMUNE = auto()
     CANNOT_BE_ATTACK_TARGET = auto()
     DESTROY_SUBSTITUTE = auto()
     DESTROY_SUBSTITUTE_SEND_SELF = auto()
     DESTROY_SUBSTITUTE_TRIBUTE_SELF = auto()
     DESTROY_SUBSTITUTE_BANISH_SELF = auto()
-    DESTROY_SUBSTITUTE_DETACH = auto()       # 代破：超量素材取除代替
+    DESTROY_SUBSTITUTE_DETACH = auto()
     TRIBUTE_SUBSTITUTE_DOUBLE = auto()
     BATTLE_DESTROY_IMMUNE_AURA = auto()
     EFFECT_DESTROY_IMMUNE_AURA = auto()
     TARGET_IMMUNE_AURA = auto()
-    TARGET_REDIRECT = auto()  # P100-FIX: 效果对象转移——把效果的对象转换为这张卡
-    ATTACK_REDIRECT = auto()  # 攻击对象转移——转移攻击到其他怪兽
-    # ── LP ──
+    TARGET_REDIRECT = auto()
+    ATTACK_REDIRECT = auto()
+    # LP ──
     LP_DAMAGE = auto()
     LP_DAMAGE_EQUAL_TO_ATK = auto()
     LP_DAMAGE_EFFECT = auto()
@@ -139,8 +135,8 @@ class AtomType(Enum):
     SELF_LP_DAMAGE = auto()
     SELF_LP_PAYMENT = auto()
     LP_DAMAGE_SCALED = auto()
-    BATTLE_DAMAGE_REFLECT = auto()  # 战斗伤害反射——让对方也承受对自己的战斗伤害
-    # ── 数值变更 ──
+    BATTLE_DAMAGE_REFLECT = auto()
+    # 数值变更 ──
     ATK_GAIN = auto()
     ATK_GAIN_WHILE_ON_FIELD = auto()
     ATK_GAIN_TEMPORARY = auto()
@@ -148,44 +144,38 @@ class AtomType(Enum):
     LEVEL_CHANGE = auto()
     LEVEL_CHANGE_SELF = auto()
     LEVEL_CHANGE_OTHER = auto()
-    LEVEL_MODULATION = auto()       # 等级变为任意值（1~N任意等级）
+    LEVEL_MODULATION = auto()
     ATTRIBUTE_GRANT = auto()
-    ATTRIBUTE_GRANT_ALL = auto()    # 属性赋予全场
-    ATTRIBUTE_CHANGE = auto()       # 补充24: 变更怪兽属性（"变成光属性"）
+    ATTRIBUTE_GRANT_ALL = auto()
+    ATTRIBUTE_CHANGE = auto()
     RACE_GRANT = auto()
-    RACE_GRANT_ALL = auto()    # 种族赋予全场
-    RACE_CHANGE = auto()            # 补充24: 变更怪兽种族（"变成战士族"）
+    RACE_GRANT_ALL = auto()
+    RACE_CHANGE = auto()
     COUNTER_PLACE = auto()
     COUNTER_REMOVE = auto()
-    # ── 战斗 ──
-    # P53-ARCH-8: ATK/DEF变成（绝对数值变更，区别于GAIN的相对增减）
+    # 战斗
     ATK_BECOME = auto()
     DEF_BECOME = auto()
-    # ATK/DEF交换（"攻击力·守备力交换"）
     ATK_DEF_SWAP = auto()
-    # P38: 卡片自身基础身板数值（非效果产出的ATK/DEF值，用于GenericMaterialFodder判定）
     BATTLE_STAT_VALUE = auto()
-    # ── 战斗 ──
     MULTI_ATTACK = auto()
     EXTRA_ATTACK = auto()
     DIRECT_ATTACK = auto()
     PIERCING_DAMAGE = auto()
-    BATTLE_DAMAGE_DOUBLE = auto()  # 战斗伤害变成N倍——伤害倍增
+    BATTLE_DAMAGE_DOUBLE = auto()
     CHANGE_BATTLE_POSITION = auto()
     BATTLE_POSITION_CHANGE = auto()
-    # ── 装备 ──
     EQUIP_OPPONENT = auto()
     EQUIP_FROM_FIELD_TO_SELF = auto()
     EQUIP_TRANSFER = auto()
     EQUIP_SELF = auto()
     SET_IN_SLOT = auto()
-    # ── 杂项 ──
     NAME_CHANGE = auto()
     EFFECT_COPY = auto()
     EFFECT_APPLY = auto()
     MATERIAL_ROLE_FLEX = auto()
     MATERIAL_ARCHETYPE_GRANT = auto()
-    MATERIAL_FROM_HAND = auto()  # P??-FIX: 手卡的这张卡也能作为连接素材等——素材位置灵活化
+    MATERIAL_FROM_HAND = auto()
     DICE_ROLL = auto()
     COIN_TOSS = auto()
     SHUFFLE_INTO_DECK = auto()
@@ -205,6 +195,6 @@ class AtomType(Enum):
     PASSIVE_CONDITIONAL_SELF_DESTROY = auto()
     RIDER_CANNOT_DIRECT_ATTACK = auto()
     RIDER_CANNOT_ATTACK = auto()
-    # ── 怪兽区域位置移动 ──
+    # 怪兽区域位置移动 ──
     ZONE_RELOCATE = auto()
     ZONE_SWAP = auto()
