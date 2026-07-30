@@ -77,12 +77,11 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     to_norm = normalize_to_range(to, all_to_scores, 0, 3)
     ns_norm = normalize_to_range(ns, all_ns_scores, 0, 3)
 
-    # TI/TO 是真正的效果级协同（不依赖字段标签），应占主导权重
-    # trait_synergy 降权——字段相同≠能配合，字段不同≠不能配合
+    # TI/TO 与 trait_synergy（均为效果驱动，无标签匹配）
     syn = (
-        ti_norm * 2.5 + to_norm * 2.5 - ns_norm       # TI/TO主导 (曾为1.0x)
+        ti_norm * 2.5 + to_norm * 2.5 - ns_norm
         + role_score * 0.3
-        + trait_synergy * 0.8                             # 字段匹配置信度降权 (曾为2.0x)
+        + trait_synergy * 2.0                             # 效果驱动：指名关联+字段检索+等级变更+稀缺性
         + cost_bonus
         + chain_bonus
         + combo_bonus

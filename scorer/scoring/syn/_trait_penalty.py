@@ -58,10 +58,8 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                 elif len(independent_starters) < 3:
                     field_cycle_penalty = min(field_cycle_penalty, 0.7)
     if field_cycle_penalty < 1.0:
-        # 计算C.archetypes对应的overlap贡献（字段重叠部分 + 字段协同bonus）
-        trait_synergy_arch_part = (
-            archetype_overlap_total + archetype_synergy_bonus
-        ) / max(D_size - 1, 1)
+        # archetype_synergy_bonus 是 trait_synergy 中与字段相关的部分（效果驱动，未归一化）
+        trait_synergy_arch_part = archetype_synergy_bonus
         trait_synergy = (
             trait_synergy_arch_part * field_cycle_penalty
             + (trait_synergy - trait_synergy_arch_part)

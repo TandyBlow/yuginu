@@ -26,7 +26,7 @@ def _calc_trait_synergy(card, deck, card_db=None):
     """
     (trait_synergy, D_size, tuner_overlap, archetype_overlap_total, spirit_penalty) = _trait_overlap_core(card, deck, card_db)
     archetype_synergy_bonus = _trait_archetype_synergy_bonus(card, deck, D_size)
-    trait_synergy += archetype_synergy_bonus / max(D_size - 1, 1)
+    trait_synergy += archetype_synergy_bonus
     trait_synergy = _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size)
     trait_synergy = _trait_apply_ability_tag_penalty(card, deck, trait_synergy, tuner_overlap, D_size)
     trait_synergy = _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overlap_total, archetype_synergy_bonus, D_size)
@@ -54,24 +54,6 @@ def _trait_overlap_core(card, deck, card_db):
     D_size = len(deck)
     if D_size <= 1:
         return 0.0
-
-    # === P50-FIX-3: field_slot_conflict_discount（字段互斥对trait_synergy的负向修正）===
-    # 当C.field_slot_limits非空时，同字段卡之间的trait_synergy不能线性加和
-    # 因为共字段怪兽彼此竞争同一出场槽位，投入越多冲突越严重，边际协同递减
-    _arch_conflict_discounts: Dict[str, float] = {}
-    if card.field_slot_limits and card.archetypes:
-        for arch in card.archetypes:
-            if arch in card.field_slot_limits:
-                limit = card.field_slot_limits[arch]
-                if limit == 1:
-                    discount = 0.40   # 最严重：同字段卡几乎互斥
-                elif limit == 2:
-                    discount = 0.60   # 中等冲突
-                elif limit == 3:
-                    discount = 0.75   # 轻微冲突
-                else:
-                    discount = 0.85   # limit≥4，轻度折扣
-                _arch_conflict_discounts[arch] = discount
 
     # === P41-12: Spirit矛盾检测 ===
     is_spirit_eff = card.is_spirit or card.inferred_spirit
@@ -108,14 +90,7 @@ def _trait_overlap_core(card, deck, card_db):
 
         overlap = 0.0
 
-        # 1. 字段匹配（共字段）——含P50-FIX-3 field_slot_conflict_discount
-        for arch in card.archetypes:
-            if arch in X.archetypes:
-                _discount = _arch_conflict_discounts.get(arch, 1.0)
-                overlap += 1.0 * _discount
-                archetype_overlap_total += 1.0 * _discount
-
-        # 2. 卡名级别协同（NAME_TREATED_AS_SPECIFIC_CARD 的协同路径）
+        # 1. 卡名级别协同（NAME_TREATED_AS_SPECIFIC_CARD 的协同路径）
         if card.treated_as_name:
             # 2a. C的卡名被当作treated_as_name使用，检查X的效果文本是否涉及treated_as_name
             x_effect_text = (X.effect_text or "")
@@ -136,30 +111,7 @@ def _trait_overlap_core(card, deck, card_db):
                     if arch in X.archetypes:
                         overlap += 0.3  # 间接字段协同
 
-        # 3. 基本属性匹配
-        if card.race and X.race and card.race == X.race:
-            overlap += 0.5  # 共种族
-        if card.attribute and X.attribute and card.attribute == X.attribute:
-            overlap += 0.5  # 共属性
-        # 等级/阶级交叉匹配
-        if card.level is not None and X.level is not None and card.level == X.level:
-            overlap += 0.8  # 共等级（同调素材兼容、仪式解放兼容）
-        if card.rank is not None and X.level is not None and card.rank == X.level:
-            overlap += 0.8  # 超量怪兽阶级=主卡组怪兽等级（超量素材兼容）
-        if card.level is not None and X.rank is not None and card.level == X.rank:
-            overlap += 0.8  # 主卡组怪兽等级=超量怪兽阶级（反向素材兼容）
-        if card.rank is not None and X.rank is not None and card.rank == X.rank:
-            overlap += 0.6  # 同阶级超量怪兽（可叠放升阶）
-
-        # 4. 调整兼容性
-        if card.is_tuner and not X.is_tuner:
-            c_lv = card.level
-            x_lv = X.level
-            if c_lv is not None and x_lv is not None and c_lv + x_lv <= 12:
-                overlap += 0.5  # 同调兼容
-                tuner_overlap += 0.5  # P17: 计入能力标签overlap
-
-        # 5. 等级变更协同（LEVEL_CHANGE_SELF）
+        # 2. 等级变更协同（LEVEL_CHANGE_SELF）
         if has_level_change_self and delta_level != 0:
             c_lv = card.level
             if c_lv is not None:
@@ -180,7 +132,7 @@ def _trait_overlap_core(card, deck, card_db):
                         elif base_sum == target_level and adjusted_sum == target_level:
                             overlap += 0.2
 
-        # 6. 等级变更协同（LEVEL_CHANGE_OTHER）
+        # 3. 等级变更协同（LEVEL_CHANGE_OTHER）
         if has_level_change_other:
             for X2 in deck:
                 if X2.name == card.name:
@@ -193,6 +145,5 @@ def _trait_overlap_core(card, deck, card_db):
 
         total_overlap += overlap
 
-    # ==================== 归一化 ====================
-    trait_synergy = total_overlap / max(D_size - 1, 1)
+    trait_synergy = total_overlap
     return (trait_synergy, D_size, tuner_overlap, archetype_overlap_total, spirit_penalty)

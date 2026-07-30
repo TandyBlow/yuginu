@@ -33,11 +33,6 @@ def _trait_named_reference_synergy(card, deck, trait_synergy, D_size):
             )
             if target_card is not None and target_card.name != card.name:
                 named_reference_synergy += weight * 0.5  # 直接指名关联
-                # P23-G6: 间接字段协同 —— A 间接获得 target_card 所属字段的协同通路
-                for arch in target_card.archetypes:
-                    for X in deck:
-                        if arch in X.archetypes and X.name != card.name:
-                            named_reference_synergy += weight * 0.3  # 间接字段协同
     else:
         # 极端回退：从named_references字段（仅覆盖NAMED_REF）
         for ref_name in card.named_references:
@@ -47,9 +42,6 @@ def _trait_named_reference_synergy(card, deck, trait_synergy, D_size):
             )
             if target_card is not None:
                 named_reference_synergy += 0.6 * 0.5  # 默认weight=0.6
-    # 归一化
-    if D_size > 1:
-        named_reference_synergy = named_reference_synergy / (D_size - 1)
     trait_synergy += named_reference_synergy
     return trait_synergy
 

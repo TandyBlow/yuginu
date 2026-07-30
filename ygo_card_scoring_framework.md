@@ -11328,120 +11328,88 @@ if C 有 SS_TOKEN 原子且生成的token有明确level:
 | BURN | ×0.5 | ×1.0 |
 | MIDRANGE | ×1.0 | ×1.0 |
 
-### 5.6 字段/种族/属性/等级/卡名协同
+### 5.6 效果驱动的卡名/等级/指名关联协同
+
+**设计原则（P52-TRAIT-FIX）**：trait_synergy 仅从**效果文本**中提取协同信号。字段/种族/属性/等级的标签匹配不蕴含机械交互——共享字段名不保证能配合，共享种族不保证有协同。所有 label-based 项已移除。
 
 ```
 trait_synergy = 0
+
+# ==================== 逐对 (C, X) 效果驱动 overlap ====================
 for each X in D (X ≠ C):
     overlap = 0
-    for each arch in C.archetypes:
-        if arch in X.archetypes:
-            overlap += 1.0  # 共字段（字段均来自 setcode 映射或规则声明，置信度均为 1.0）
-    
-    # === 卡名级别协同（NAME_TREATED_AS_SPECIFIC_CARD 的协同路径）===
+
+    # === 1. 卡名级别协同（NAME_TREATED_AS_SPECIFIC_CARD） ===
     if C.treated_as_name is not None:
-        # 若 C 的卡名被当作 treated_as_name 使用，则 C 在逻辑上等价于目标卡名,
-        # 检查 X 的效果文本是否涉及 treated_as_name
+        # C 的卡名被当作 treated_as_name → 检查 X 的效果是否涉及此卡名
         if C.treated_as_name in X.desc or X.name == C.treated_as_name:
-            overlap += 0.6  # 卡名级别的间接协同
-        # 若 X 能检索 treated_as_name（精确卡名检索），则 X 也能检索 C
+            overlap += 0.6
+        # X 有精确卡名检索 → 能检索 C
         for each effect in X.effects:
             if effect has EXACT_NAME scope and scope.value == C.treated_as_name:
-                overlap += 1.2  # 精确卡名检索的协同价值（高于字段检索的0.5）
-            # 若 X 能检索 treated_as_name 所属字段，则间接覆盖 C
-            if C.treated_as_archetypes:  # treated_as_name 所属字段（查 strings.conf setcode 映射）
-                for each arch in C.treated_as_archetypes:
-                    if arch in X.archetypes:
-                        overlap += 0.3  # 间接字段协同
-    
-    if C.race == X.race:
-        overlap += 0.5     # 共种族
-    if C.attribute == X.attribute:
-        overlap += 0.5     # 共属性
-    if C.level is not None and X.level is not None and C.level == X.level:
-        overlap += 0.8     # 共等级（同调素材兼容、仪式解放兼容）
-    if C.rank is not None and X.level is not None and C.rank == X.level:
-        overlap += 0.8     # 超量怪兽阶级=主卡组怪兽等级（超量素材兼容）
-    if C.level is not None and X.rank is not None and C.level == X.rank:
-        overlap += 0.8     # 主卡组怪兽等级=超量怪兽阶级（反向素材兼容）
-    if C.rank is not None and X.rank is not None and C.rank == X.rank:
-        overlap += 0.6     # 同阶级超量怪兽（可叠放升阶）
-    if C.is_tuner and not X.is_tuner:
-        if C.level + X.level <= 12:
-            overlap += 0.5  # 同调兼容
-    
-    # === P25新增·ISSUE-6修复：等级变更的 SYN 同调等级对齐协同 ===
-    # 若 C 有效果可变更自身等级（LEVEL_CHANGE_SELF），则 C 可主动调整自身等级以
-    # 匹配 D 中同调怪兽的素材需求。例如：Lv8→Lv7 降星1，使卡从"无法同调Lv7"变为
-    # "可同调Lv7（配合Lv0调整）"——这是一个显著的战术转变
+                overlap += 1.2
+
+    # === 2. 等级变更协同（LEVEL_CHANGE_SELF） ===
     if C 有 LEVEL_CHANGE_SELF 原子:
-        delta_level = 提取等级变化量（上升为正，下降为负）
+        delta_level = 提取等级变化量
         for each SynchroCard in D where SynchroCard.monster_type == SYNCHRO:
-            target_level = SynchroCard.level
-            # 检查变更后的等级是否能参与此同调怪兽的召唤
             for each TunerCard in D where TunerCard.is_tuner:
-                base_sum = C.level + TunerCard.level  # 自然等级和
-                adjusted_sum = (C.level + delta_level) + TunerCard.level  # 变更后等级和
-                # 若自然等级无法凑出目标，但变更后等级可以 → 显著协同
+                base_sum = C.level + TunerCard.level
+                adjusted_sum = (C.level + delta_level) + TunerCard.level
                 if base_sum != target_level and adjusted_sum == target_level:
-                    overlap += 0.6  # 关键等级对齐协同
-                # 若自然等级可以凑出目标，变更后也可以 → 边际协同（多了一种等级路径）
-                elif base_sum != target_level and adjusted_sum == target_level:
-                    pass  # 已在上面条件中处理
+                    overlap += 0.6  # 关键等级对齐
                 elif base_sum == target_level and adjusted_sum == target_level:
-                    overlap += 0.2  # 冗余但保留等级灵活性
-    
-    # 若 C 有效果可变更他者等级（LEVEL_CHANGE_OTHER），则 C 能帮助其他卡参与同调
+                    overlap += 0.2  # 冗余但保留灵活性
+
+    # === 3. 等级变更协同（LEVEL_CHANGE_OTHER） ===
     if C 有 LEVEL_CHANGE_OTHER 原子:
         for each X2 in D (X2 ≠ C):
             if X2.is_tuner or X2.monster_type in {SYNCHRO, XYZ}:
-                overlap += 0.3  # 等级操作支援协同
-    
-    trait_synergy += overlap / max(len(D) - 1, 1)
+                overlap += 0.3
 
-# === P38新增·G6/I3修复：从ICP移至SYN的通常怪兽维度 ===
-# 以下两个bonus原在ICP的NORMAL_MONSTER_ICP公式中计分（P37），
-# P38将其移至SYN维度——因为它们反映的不是"卡自身强度"，而是
-# "卡在卡组体系中的协同潜力".
+    trait_synergy += overlap  # 不归一化——效果信号天然稀疏
 
-# 1. archetype_belonging_bonus（字段归属的协同价值·从ICP §3.4.3移至此处）
-# 字段归属赋予该卡可被字段检索卡触及、可作为字段限定素材使用的潜在价值
-# 在SYN维度中通过trait_synergy的字段匹配（上述loop）已部分捕获，但
-# 此处额外评估"即使D中没有同字段卡，字段归属本身也是一种潜在的协同入口"
+# ==================== 效果驱动的 bonus ====================
+
+# 1. archetype_synergy_bonus（字段检索/引用检测——效果驱动，非标签匹配）
+# 检查 D 中是否有卡的效果检索/引用 C 的字段 → C 有被检索的潜在价值
 archetype_synergy_bonus = 0.0
 if len(C.archetypes) > 0:
-    # 对每个字段，评估其在D中的利用潜力
     for each arch in C.archetypes:
-        # 检查D中是否有卡能从卡组检索该字段的卡
         searcher_count = count_cards_in_D_with_archetype_search(D, arch)
-        # 检查D中是否有卡的效果以该字段怪兽为对象/素材
         user_count = count_cards_in_D_referencing_archetype(D, arch)
         if searcher_count + user_count > 0:
-            archetype_synergy_bonus += 0.5  # 字段在D中确实有协同价值
+            archetype_synergy_bonus += 0.5
         else:
-            archetype_synergy_bonus += 0.15  # 字段存在于D外也有潜在价值（备牌/跨系列）
+            archetype_synergy_bonus += 0.15
     archetype_synergy_bonus = min(1.5, archetype_synergy_bonus)
-trait_synergy += archetype_synergy_bonus / max(len(D) - 1, 1)
+trait_synergy += archetype_synergy_bonus  # 不归一化
 
-# 2. trait_icp_bonus→trait_scarcity_bonus（种族/属性/等级稀有性的协同价值·从ICP移至此处）
-# 若该卡的种族+属性+等级组合在cards.cdb中极为稀有，则此卡作为
-# "不可替代的特定组合素材"在D中具有独特协同价值——但此价值属于
-# SYN（卡组内协同），非ICP（卡自身强度）
+# 2. trait_scarcity_bonus（素材需求驱动）
+# C 的种族/属性/等级组合在 D 中有素材需求 → 独特协同价值
 if C.monster_type == NORMAL:
-    rarity_count = count_cards_in_cdb(race=C.race, attribute=C.attribute, 
+    rarity_count = count_cards_in_cdb(race=C.race, attribute=C.attribute,
                                        level=C.level, card_type=NORMAL)
-    if rarity_count == 1:
-        trait_scarcity_bonus = 1.0  # 唯一组合——无可替代的素材身份
-    elif rarity_count <= 3:
-        trait_scarcity_bonus = 0.5  # 稀缺组合——替代品极少
-    elif rarity_count <= 10:
-        trait_scarcity_bonus = 0.2  # 较常见但仍有局限性
-    else:
-        trait_scarcity_bonus = 0.0
-    # 此bonus还需乘以D中对该组合的需求度
+    trait_scarcity_bonus = {1:1.0, 2-3:0.5, 4-10:0.2}.get(rarity_count, 0.0)
     demand_factor = count_cards_in_D_needing_combo(D, C.race, C.attribute, C.level) / max(len(D), 1)
     trait_synergy += trait_scarcity_bonus × demand_factor
+
+# 3. named_reference_synergy（指名关联图 §5.6.1）
+# C 的效果通过 EXACT_NAME scope 或卡名引用指向 D 中其他卡 → 直接指名关联
+trait_synergy += named_reference_synergy(C, D)  # 不归一化
+
+# 4. Spirit 矛盾惩罚（出场成本+回手矛盾）
+trait_synergy += spirit_penalty  # -0.35 if is_spirit/inferred_spirit
 ```
+
+**已移除的 label-based 项（P52-TRAIT-FIX）**：
+- ~~字段重叠 ×1.0~~——字段标签不保证机械交互
+- ~~种族重叠 ×0.5~~——共种族不保证协同
+- ~~属性重叠 ×0.5~~——共属性不保证协同
+- ~~等级/阶级重叠 ×0.6-0.8~~——共等级不保证协同
+- ~~调整兼容性 ×0.5~~——任意调整+非调整都能同调，不代表该特定配对有价值
+- ~~指名关联的间接字段扩散 ×0.3~~——字段标签放大无机械依据
+- ~~/(D_size-1) 归一化~~——效果信号稀疏，不应被牌组大小稀释
 
 **P51新增·ARCH-5·字段协同不对称性（Synergy Asymmetry）**：
 
