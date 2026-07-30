@@ -11,6 +11,7 @@ from scoring.mat import calculate_mat
 from scoring.eff import calculate_efficiency
 from synergy.combo_search import search_combos, combo_bonus_for_card, ComboSearchResult
 from database.card_db import CardDatabase
+from .score_card import score_card
 
 def score_deck(deck: List[Card],
                opponent_decks: Optional[List[List[Card]]] = None,

@@ -10290,7 +10290,8 @@ for each X in D (X ≠ C):
                 trigger_value = get_effect_value(X, matched_effect)  # 该触发效果的 ICP 价值
                 trigger_prob = get_trigger_probability(atom, trigger_condition)
                 timing_modifier = 1.0 if X.effects[matched].timing_word == "场合" else 0.6
-                TI_score += trigger_value × trigger_prob × timing_modifier
+                listener_specificity_discount = _get_listener_specificity_discount(trigger_condition, X.trigger_constraint)
+                TI_score += trigger_value × trigger_prob × timing_modifier × match_discount × listener_specificity_discount
 ```
 
 **atom_matches_trigger 判定**（核心：效果产出与触发条件的匹配）：
@@ -10339,6 +10340,49 @@ for each X in D (X ≠ C):
 - 附加条件明显的 → TI_score × 0.7（保守估计匹配可能虚高）
 - 无附加条件（纯类型匹配）→ ×1.0
 - 有 TriggerConstraint 过滤后仍然匹配 → ×0.85（约束收窄后触发概率自然降低）
+
+**监听者泛用性折扣（listener_specificity_discount·P60-FIX-TI）**：
+
+核心洞察：X 的触发条件固有特异性不同——ON_SUMMON/ON_SPECIAL_SUMMON 监听"任何召唤/特召"，泛用性最广；ON_FUSION_SUMMON/ON_SYNCHRO_SUMMON 等监听特定召唤方式，固有特异。若无此折扣，泛用监听者（手坑、泛用终端）因触发面宽→匹配到的 C 更多→TI 系统性虚高，导致打分系统反转"能玩"与"垃圾"的排序。
+
+**discount = 0.35 + specificity × 0.65**，其中 specificity = min(inherent + scope_bonus, 1.0)
+
+**inherent（触发条件固有特异性）**：
+
+| 特异性等级 | 值 | 触发条件 |
+|-----------|-----|---------|
+| 极度泛用 | 0.00 | ON_SUMMON, ON_SPECIAL_SUMMON |
+| 极度泛用 | 0.05 | ON_ANY |
+| 高度泛用 | 0.10 | ON_DESTROYED, ON_SENT_TO_GY, ON_BANISHED, ON_RETURNED_TO_HAND, ON_RETURNED_TO_DECK, ON_LP_CHANGE |
+| 高度泛用 | 0.15 | ON_DRAW, ON_ADDED_TO_HAND, ON_DISCARD, ON_BATTLE_DAMAGE |
+| 高度泛用 | 0.20 | ON_TRIBUTED |
+| 中度特异 | 0.30 | ON_NORMAL_SUMMON, ON_BATTLE_DESTROYED |
+| 中度特异 | 0.40 | ON_EFFECT_DESTROYED, ON_EFFECT_DAMAGE |
+| 中度特异 | 0.45 | ON_BANISHED_FROM_HAND/GY/FIELD/DECK, ON_BATTLE_DESTROYED_OPPONENT_MONSTER |
+| 中度特异 | 0.50 | ON_BANISHED_FROM_HAND_GY, ON_SENT_TO_GY_BY_OWN, ON_DESTROYED_BY_OWN |
+| 高度特异 | 0.60 | ON_DETACHED_AS_XYZ_MATERIAL, ON_OTHER_CARD_ACTIVATE |
+| 高度特异 | 0.70 | ON_EQUIPPED, ON_ATTACHED_AS_XYZ_MATERIAL, ON_SPECIAL_SUMMON_ATTEMPT |
+| 高度特异 | 0.80 | ON_FUSION_SUMMON, ON_SYNCHRO_SUMMON, ON_XYZ_SUMMON, ON_LINK_SUMMON, ON_RITUAL_SUMMON |
+
+**scope_bonus（TRIGGER_SOURCE_SCOPE 约束附加特异性）**：
+当 X 的 trigger_constraint 为 TRIGGER_SOURCE_SCOPE 且 scope 有意义时：
+- EXACT_NAME → +0.40
+- ARCHETYPE/ARCHETYPE_MONSTER/ARCHETYPE_CARD → +0.35
+- MONSTER_CARD_TYPE_SINGLE → +0.30
+- RACE/ATTRIBUTE/ABILITY → +0.25
+- SELF_ONLY → +0.20
+- 其他 → +0.15
+
+**效果**：
+- 纯 ON_SUMMON/ON_SPECIAL_SUMMON 无 scope → discount=0.35（最重折扣）
+- ON_SPECIAL_SUMMON + ARCHETYPE scope → discount≈0.58（有字段约束，折扣减半）
+- ON_FUSION_SUMMON 无 scope → discount≈0.87（固有特异，几乎无折扣）
+- ON_SYNCHRO_SUMMON + ARCHETYPE scope → discount≈1.0（固有特异+字段约束→无折扣）
+
+**TI 最终公式修订**：
+```
+TI_score += trigger_value × trigger_prob × timing_modifier × match_discount × listener_specificity_discount
+```
 
 **触发概率**：
 

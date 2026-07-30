@@ -9,7 +9,7 @@ from model.card import (
 )
 
 
-from ._ti_matching import atom_matches_trigger, get_effect_value, get_trigger_probability
+from ._ti_matching import atom_matches_trigger, get_effect_value, get_trigger_probability, _get_listener_specificity_discount
 from ._scope_match import _trigger_source_scope_matches
 
 def _calc_ti(card, deck):
@@ -47,6 +47,10 @@ def _calc_ti(card, deck):
                                "CONDITIONAL_IGNITION_FROM_BANISH",
                                "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE"}:
                     continue
+                # §5.2 listener_specificity: 计算 X 的监听泛用性折扣
+                # 纯 ON_SUMMON/ON_SPECIAL_SUMMON 无 scope→×~0.35; 有 scope 约束→×0.55-0.85
+                tc = getattr(x_eff, 'trigger_constraint', None)
+                listener_discount = _get_listener_specificity_discount(tc_name, tc)
                 for c_eff in card.effects:
                     for atom in c_eff.atoms:
                         if not atom.type:
@@ -62,7 +66,6 @@ def _calc_ti(card, deck):
                         if not is_match:
                             continue
                         # §2.4.2 TRIGGER_SOURCE_SCOPE: X的触发条件限定触发源scope→C须满足
-                        tc = getattr(x_eff, 'trigger_constraint', None)
                         if tc and getattr(tc, 'constraint_type', '') == 'TRIGGER_SOURCE_SCOPE' and tc.scope:
                             if not _trigger_source_scope_matches(card, tc.scope):
                                 continue
@@ -73,8 +76,8 @@ def _calc_ti(card, deck):
                         # timing_modifier: 场合→1.0, 时→0.6
                         tw = x_eff.timing_word.name if hasattr(x_eff.timing_word, 'name') else ''
                         timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)
-                        # spec公式：TI_score += trigger_value × trigger_prob × timing_modifier
-                        score += trigger_value * trigger_prob * timing_mod * discount
+                        # spec公式: TI += trigger_value × trigger_prob × timing_mod × match_discount × listener_discount
+                        score += trigger_value * trigger_prob * timing_mod * discount * listener_discount
     # 按卡组大小归一化：每张其他卡的平均 TI 贡献 × 10
     n_others = max(len(deck) - 1, 1)
     return min(score / n_others * 8.0, 15.0)

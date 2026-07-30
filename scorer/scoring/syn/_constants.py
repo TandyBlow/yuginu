@@ -19,6 +19,67 @@ _OTHER_ROLE_SCORES = {
 }
 
 
+# §5.2 listener_specificity: 触发条件固有特异性评分
+# 0.0 = 最泛用(任何召唤/SS都触发) → 重折扣
+# 1.0 = 最特异(仅特定召唤方式/事件触发) → 无折扣
+# 用于 TI 计算中修正泛用监听者(手坑/泛用终端)TI 虚高问题
+_TRIGGER_INHERENT_SPECIFICITY: Dict[str, float] = {
+    # --- 极度泛用(0.0-0.1): 任何召唤/SS/通用事件都触发 ---
+    "ON_SUMMON": 0.0,
+    "ON_SPECIAL_SUMMON": 0.0,
+    "ON_ANY": 0.05,
+    # --- 高度泛用(0.1-0.2): 常见破坏/送墓/除外/抽卡 ---
+    "ON_DESTROYED": 0.10,
+    "ON_SENT_TO_GY": 0.10,
+    "ON_BANISHED": 0.10,
+    "ON_RETURNED_TO_HAND": 0.10,
+    "ON_RETURNED_TO_DECK": 0.10,
+    "ON_LP_CHANGE": 0.10,
+    "ON_DRAW": 0.15,
+    "ON_ADDED_TO_HAND": 0.15,
+    "ON_DISCARD": 0.15,
+    "ON_BATTLE_DAMAGE": 0.15,
+    "ON_TRIBUTED": 0.20,
+    # --- 中度特异(0.25-0.50): 有子类型/来源约束 ---
+    "ON_NORMAL_SUMMON": 0.30,
+    "ON_BATTLE_DESTROYED": 0.30,
+    "ON_EFFECT_DESTROYED": 0.40,
+    "ON_EFFECT_DAMAGE": 0.40,
+    "ON_BANISHED_FROM_HAND": 0.45,
+    "ON_BANISHED_FROM_GY": 0.45,
+    "ON_BANISHED_FROM_FIELD": 0.45,
+    "ON_BANISHED_FROM_DECK": 0.45,
+    "ON_BANISHED_FROM_HAND_GY": 0.50,
+    "ON_BATTLE_DESTROYED_OPPONENT_MONSTER": 0.45,
+    "ON_SENT_TO_GY_BY_OWN": 0.50,
+    "ON_DESTROYED_BY_OWN": 0.50,
+    # --- 高度特异(0.60-1.00): 特定召唤方式/稀有事件 ---
+    "ON_DETACHED_AS_XYZ_MATERIAL": 0.60,
+    "ON_EQUIPPED": 0.70,
+    "ON_ATTACHED_AS_XYZ_MATERIAL": 0.70,
+    "ON_SPECIAL_SUMMON_ATTEMPT": 0.70,
+    "ON_FUSION_SUMMON": 0.80,
+    "ON_SYNCHRO_SUMMON": 0.80,
+    "ON_XYZ_SUMMON": 0.80,
+    "ON_LINK_SUMMON": 0.80,
+    "ON_RITUAL_SUMMON": 0.80,
+    "ON_OTHER_CARD_ACTIVATE": 0.60,
+}
+
+# scope约束附加特异性: TRIGGER_SOURCE_SCOPE 的 scope_type → bonus
+_TRIGGER_SCOPE_SPECIFICITY_BONUS: Dict[str, float] = {
+    "EXACT_NAME": 0.40,
+    "ARCHETYPE": 0.35,
+    "ARCHETYPE_MONSTER": 0.35,
+    "ARCHETYPE_CARD": 0.35,
+    "MONSTER_CARD_TYPE_SINGLE": 0.30,
+    "RACE": 0.25,
+    "ATTRIBUTE": 0.25,
+    "ABILITY": 0.25,
+    "SELF_ONLY": 0.20,
+}
+
+
 _ATOM_TO_TRIGGER_MAP: Dict[str, List[str]] = {
     # SS系列
     "SS_FROM_DECK": ["ON_SPECIAL_SUMMON", "ON_SUMMON"],

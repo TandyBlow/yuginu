@@ -9,7 +9,34 @@ from model.card import (
 )
 
 
-from ._constants import _ATOM_TO_TRIGGER_MAP
+from ._constants import _ATOM_TO_TRIGGER_MAP, _TRIGGER_INHERENT_SPECIFICITY, _TRIGGER_SCOPE_SPECIFICITY_BONUS
+
+def _get_listener_specificity_discount(trigger_condition_name: str, trigger_constraint=None) -> float:
+    """§5.2 listener_specificity: 监听者泛用性折扣。
+
+    泛用监听者(ON_SUMMON/ON_SPECIAL_SUMMON 无 scope 约束)触发面太宽→TI 虚高。
+    特异性监听者(有 scope 约束或固有特异触发类型)折扣轻或无折扣。
+
+    Args:
+        trigger_condition_name: X 的触发条件枚举名
+        trigger_constraint: X 的 TriggerConstraint(可选,含 TRIGGER_SOURCE_SCOPE)
+
+    Returns:
+        discount ∈ [0.35, 1.0]
+    """
+    inherent = _TRIGGER_INHERENT_SPECIFICITY.get(trigger_condition_name, 0.5)
+
+    scope_bonus = 0.0
+    if trigger_constraint and getattr(trigger_constraint, 'constraint_type', '') == 'TRIGGER_SOURCE_SCOPE':
+        scope = getattr(trigger_constraint, 'scope', None)
+        if scope:
+            st = getattr(scope, 'scope_type', '')
+            scope_bonus = _TRIGGER_SCOPE_SPECIFICITY_BONUS.get(st, 0.15)
+
+    specificity = min(inherent + scope_bonus, 1.0)
+    # maps [0,1] → [0.35, 1.0]: 最泛用×0.35, 最特异×1.0
+    return 0.35 + specificity * 0.65
+
 
 def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scopes=None, trigger_scopes=None, destroyed_card_type: str = "", atom_source_locations: Optional[set] = None) -> Tuple[bool, float]:
     """atom_matches_trigger 判定（spec §2.4.2）

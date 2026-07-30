@@ -1,7 +1,7 @@
 """syn — 拆分包, 公开面保持不变。"""
 
 
-from ._constants import _CORE_ROLES, _OTHER_ROLE_SCORES, _ATOM_TO_TRIGGER_MAP
+from ._constants import _CORE_ROLES, _OTHER_ROLE_SCORES, _ATOM_TO_TRIGGER_MAP, _TRIGGER_INHERENT_SPECIFICITY, _TRIGGER_SCOPE_SPECIFICITY_BONUS
 
 from ._roles_core import classify_roles_full, _classify_core_roles
 
