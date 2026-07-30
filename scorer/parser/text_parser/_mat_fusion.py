@@ -2,6 +2,8 @@
 
 import re
 from typing import Dict, List, Optional
+from ._material_spec import _compute_segment_specificity
+from ._material_helpers import _extract_fusion_material2
 from model.card import (
     Card, CardType, MonsterType, SpellType, Effect, TriggerCondition,
     FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
