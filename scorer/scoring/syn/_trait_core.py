@@ -84,6 +84,39 @@ def _trait_overlap_core(card, deck, card_db):
     tuner_overlap = 0.0      # P17: 记录能力标签相关overlap
     archetype_overlap_total = 0.0  # P17-fix: 记录字段匹配overlap（用于循环依赖惩罚）
 
+    # ---- 等级变更协同（不依赖 X，在 X 循环外计算一次） ----
+    # 2. LEVEL_CHANGE_SELF：C 自身等级变更后能否与 D 中调整怪兽凑出 D 中同调怪兽的目标等级
+    if has_level_change_self and delta_level != 0:
+        c_lv = card.level
+        if c_lv is not None:
+            for synchro_card in d_synchros:
+                target_level = synchro_card.level
+                if target_level is None:
+                    continue
+                for tuner_card in d_tuners:
+                    t_lv = tuner_card.level
+                    if t_lv is None:
+                        continue
+                    base_sum = c_lv + t_lv  # 自然等级和
+                    adjusted_sum = (c_lv + delta_level) + t_lv  # 变更后等级和
+                    # 若自然等级无法凑出目标，但变更后等级可以→关键等级对齐协同
+                    if base_sum != target_level and adjusted_sum == target_level:
+                        total_overlap += 0.6
+                    # 若自然等级可以凑出目标，变更后也可以→冗余但保留等级灵活性
+                    elif base_sum == target_level and adjusted_sum == target_level:
+                        total_overlap += 0.2
+
+    # 3. LEVEL_CHANGE_OTHER：C 能变更其他怪兽等级→D 中调整/同调/超量怪兽受益
+    if has_level_change_other:
+        for X2 in deck:
+            if X2.name == card.name:
+                continue
+            if X2.is_tuner or (
+                X2.monster_type is not None
+                and X2.monster_type.name in {"SYNCHRO", "XYZ"}
+            ):
+                total_overlap += 0.3
+
     for X in deck:
         if X.name == card.name:
             continue
@@ -110,38 +143,6 @@ def _trait_overlap_core(card, deck, card_db):
                 for arch in card.treated_as_archetypes:
                     if arch in X.archetypes:
                         overlap += 0.3  # 间接字段协同
-
-        # 2. 等级变更协同（LEVEL_CHANGE_SELF）
-        if has_level_change_self and delta_level != 0:
-            c_lv = card.level
-            if c_lv is not None:
-                for synchro_card in d_synchros:
-                    target_level = synchro_card.level
-                    if target_level is None:
-                        continue
-                    for tuner_card in d_tuners:
-                        t_lv = tuner_card.level
-                        if t_lv is None:
-                            continue
-                        base_sum = c_lv + t_lv  # 自然等级和
-                        adjusted_sum = (c_lv + delta_level) + t_lv  # 变更后等级和
-                        # 若自然等级无法凑出目标，但变更后等级可以→关键等级对齐协同
-                        if base_sum != target_level and adjusted_sum == target_level:
-                            overlap += 0.6
-                        # 若自然等级可以凑出目标，变更后也可以→冗余但保留等级灵活性
-                        elif base_sum == target_level and adjusted_sum == target_level:
-                            overlap += 0.2
-
-        # 3. 等级变更协同（LEVEL_CHANGE_OTHER）
-        if has_level_change_other:
-            for X2 in deck:
-                if X2.name == card.name:
-                    continue
-                if X2.is_tuner or (
-                    X2.monster_type is not None
-                    and X2.monster_type.name in {"SYNCHRO", "XYZ"}
-                ):
-                    overlap += 0.3  # 等级操作支援协同（spec: X2 ≠ C 仅排除C，含当前X自身）
 
         total_overlap += overlap
 
