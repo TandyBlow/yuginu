@@ -12076,9 +12076,13 @@ def calculate_meta_effect_synergy(C, D):
 ### 5.7 SYN 聚合公式
 
 ```
-# 对 TI_score、TO_score、NS_score 做 min-max 归一化到 [0, 3]
-# 方法：在整个 D 卡组的卡之间做排名
-TI_norm = normalize_to_range(TI_score, all_TI_scores_in_D, 0, 3)
+# P54-FIX: TI 改用全局 sigmoid 归一化（替换组内 min-max）
+# 理由：组内 min-max 在卡组有 TI outlier 时系统性压缩其他所有卡的 TI_norm。
+# 实测：能玩 raw TI avg=1.14 > 垃圾 0.90，但归一化后 0.58 < 1.21（反转）。
+# sigmoid 使用全卡池校准的固定参数，使 TI_norm 成为绝对值，不受组内 outlier 影响。
+# 参数校准：2000 卡样本，TI_raw 全局分布 p50=0.57, p75=1.42, p90=2.65, p95=3.18, p99=4.50。
+TI_norm = sigmoid_normalize_ti(TI_score)   # = 3 / (1 + exp(-1.5 * (TI_raw - 1.5)))
+                                            # 典型映射: 0→0.29, 1.0→0.97, 2.0→2.03, 3.0→2.71, 5.0→2.98
 TO_norm = normalize_to_range(TO_score, all_TO_scores_in_D, 0, 3)
 NS_norm = normalize_to_range(NS_score, all_NS_scores_in_D, 0, 3)
 
