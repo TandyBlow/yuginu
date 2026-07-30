@@ -129,11 +129,6 @@ def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[
     # §2.4.1.5: 把这张卡作为[同调/融合/链接/超量]素材的场合...不能使用
     if re.search(r'作为.{0,15}(?:同调|融合|超量|链接|连接|XYZ)素材.{0,30}不能使用', text):
         return TC.USE_RESTRICTION
-    # §2.4.1.5: 把这张卡作为[同调/融合/超量/链接/连接/XYZ]素材的场合...必须是
-    # Affirmative material constraint — other materials must meet specific criteria.
-    # e.g. "把这张卡作为同调素材的场合，其他的同调素材怪兽必须是手卡2只名字带有「极星」的怪兽。"
-    if re.search(r'作为.{0,20}(?:同调|融合|超量|链接|连接|XYZ)素材.{0,10}(?:的场合|时).{0,20}必须是', text):
-        return TC.USE_RESTRICTION
     # 变体: 作为超量素材...不是[XX]不能使用 / 不是[XX]怪兽的[XX]召唤不能使用
     if re.search(r'(?:作为.{0,20}素材|不能作为.{0,20}素材).{0,30}不是.{0,20}(?:不能使用|不能.{0,10}召唤)', text):
         return TC.USE_RESTRICTION

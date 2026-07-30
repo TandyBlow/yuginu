@@ -23,28 +23,13 @@ def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
         if effect.trigger_condition != TriggerCondition.USE_RESTRICTION:
             continue
         text = effect.effect_text
-        condition_text = getattr(effect, 'condition_text', '')
-        full_text = condition_text + text
-        # 区分条件约束型（"作为素材...必须是"）vs 禁止型（"不能作为素材"）
-        # parse_effect_parts strips "的场合", so condition_text may not have it
-        is_conditional_constraint = bool(re.search(
-            r'作为.{0,20}(?:同调|融合|超量|链接|连接|XYZ)素材', condition_text
-        )) and '必须是' in text
-        is_prohibition = bool(re.search(
-            r'(?:不能作为|不能当作).{0,10}(?:素材|召唤)', full_text
-        ))
-        if is_conditional_constraint and not is_prohibition:
-            # 条件约束型: 卡牌可以用作素材，但其他素材需满足条件
-            # 惩罚极低——只反映条件不便，不是禁止
-            base_penalty = 0.2
-        else:
-            # 禁止型: 卡牌不能被用作某种素材
-            forbidden_methods = 0
-            for kw in ['同调素材', '融合素材', '超量素材', '链接素材', 'XYZ素材',
-                        '同调召唤', '融合召唤', '超量召唤', '链接召唤', '连接召唤']:
-                if kw in text:
-                    forbidden_methods += 1
-            base_penalty = 0.5 + 0.2 * max(forbidden_methods, 1)
+        # 禁止型: 卡牌不能被用作某种素材
+        forbidden_methods = 0
+        for kw in ['同调素材', '融合素材', '超量素材', '链接素材', 'XYZ素材',
+                    '同调召唤', '融合召唤', '超量召唤', '链接召唤', '连接召唤']:
+            if kw in text:
+                forbidden_methods += 1
+        base_penalty = 0.5 + 0.2 * max(forbidden_methods, 1)
         # 冲突率：D中有多少卡需要C作为素材
         conflict = 0.0
         if deck:
