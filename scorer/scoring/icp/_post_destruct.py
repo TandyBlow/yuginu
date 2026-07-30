@@ -1,0 +1,25 @@
+"""_post_destruct — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
+
+
+from model.card import (
+    Card, AtomEffect, ActivationSource,
+)
+
+
+def _check_post_destruct_synergy(card: Card, atom: AtomEffect) -> bool:
+    """检查自毁后自身其他效果可否再利用该状态
+    若有墓地效果/除外区触发等→designed_synergy
+    """
+    for ef2 in card.effects:
+        tc_name = ef2.trigger_condition.name if hasattr(ef2.trigger_condition, 'name') else ""
+        if tc_name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_BANISHED", "ON_LEAVE_FIELD"):
+            return True
+        # 墓地发动效果
+        if ef2.activation_source in (ActivationSource.GY,):  # GY
+            return True
+    return False
+
+
+# ===== P56-ARCH-3: 指名卡依赖度评估 =====
+
+# ===== §3.4.4 P56-ARCH-3: 指名卡依赖度评估 =====

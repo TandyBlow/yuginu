@@ -1,0 +1,82 @@
+"""_named_recompute — 由 _named_scope.py 二次拆出"""
+
+from typing import List, Set
+
+from model.card import (
+    Card,
+)
+
+
+def recompute_deckbuilding_availability_from_deck(card: Card, deck: List[Card]):
+    """P56-FIX-1/P56-FIX-5: 当D数据可得时，重新计算CostAtom的deckbuilding_availability
+    
+    对于scope为EXACT_NAME的cost，基于D中实际卡数设置精确值：
+      0张 → 0.0（cost完全不可用）
+      1张 → 0.33
+      2张 → 0.67
+      3张 → 1.0
+    
+    对于非指名cost，保持parse-time默认值（保守估计0.67）
+    """
+    deck_counts_map = {0: 0.0, 1: 0.33, 2: 0.67, 3: 1.0}
+    
+    all_effects = list(card.effects) + list(card.pendulum_effects)
+    for effect in all_effects:
+        for cost in effect.costs:
+            # 收集指名卡
+            named_cards: Set[str] = set()
+            if cost.scope and cost.scope.scope_type == "EXACT_NAME":
+                named_cards.add(cost.scope.value)
+            for sc in cost.scope_constraints:
+                if sc.scope_type == "EXACT_NAME":
+                    named_cards.add(sc.value)
+            
+            if named_cards:
+                # 取所有指名卡中count的最小值（最保守估计——"最缺的那个card"决定可得性）
+                min_count = 3
+                for card_name in named_cards:
+                    count_in_D = sum(1 for c in deck if c.name == card_name)
+                    min_count = min(min_count, count_in_D)
+                cost.deckbuilding_availability = deck_counts_map.get(min(min_count, 3), 0.0)
+            # 非指名cost保持parse-time默认值不变
+
+
+# ===== P56-FIX-5 helper: 更新CostAtom的gameplay_availability =====
+
+
+def recompute_gameplay_availability_for_named_costs(card: Card):
+    """P56-FIX-5: 对于指名卡cost，精细计算gameplay_availability
+    
+    基于cost类型和所需位置推断gameplay层动态可得性。
+    
+    通用cost（如"丢弃1张手卡"≈0.90）远高于指名卡特定位置cost（如"除外墓地的「融合」"≈0.44）
+    """
+    from probability_tables import NAMED_CARD_LOCATION_PROB
+    
+    all_effects = list(card.effects) + list(card.pendulum_effects)
+    for effect in all_effects:
+        for cost in effect.costs:
+            # 检测是否有EXACT_NAME scope
+            has_named = bool(cost.scope and cost.scope.scope_type == "EXACT_NAME")
+            if not has_named:
+                has_named = any(sc.scope_type == "EXACT_NAME" for sc in cost.scope_constraints)
+            
+            if has_named:
+                # 推断所需位置
+                target_location = "GY"  # 默认墓地（最常见的指名cost位置）
+                if cost.type in ("COST_BANISH_FROM_DECK_NAMED",):
+                    target_location = "DECK"
+                elif cost.type in ("COST_BANISH_SELF", "COST_TRIBUTE_SELF", "COST_BANISH_SELF_FROM_FIELD"):
+                    target_location = "FIELD"
+                elif cost.type == "COST_DISCARD":
+                    target_location = "HAND"
+                elif cost.type == "COST_BANISH_FROM_HAND":
+                    target_location = "HAND"
+                
+                # P(card_in_location | card_in_D) × P(card_not_yet_consumed)
+                P_in_location = NAMED_CARD_LOCATION_PROB.get(target_location, 0.55)
+                P_not_consumed = 0.80  # 默认80%未被消耗
+                cost.gameplay_availability = min(P_in_location * P_not_consumed, 0.95)
+
+
+# ===== 补充6: 自肃扣分独立函数 =====

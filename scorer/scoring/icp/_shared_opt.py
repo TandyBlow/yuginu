@@ -1,0 +1,105 @@
+"""_shared_opt — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
+
+import re
+from typing import Dict, List, Optional
+
+from model.card import (
+    Card, Effect,
+)
+
+
+from ._effect_icp_core import calculate_effect_icp
+
+
+def detect_shared_opt_effects(card: Card) -> List[List[Effect]]:
+    """检测卡片的共享OPT效果组，返回效果组列表。
+    每组中所有effect共享同一次使用次数（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）。
+    例：自奏之阶（Crescendo）→ ①和②共享OPT → [[eff_1, eff_2]]
+    """
+    shared_groups: Dict[int, List[Effect]] = {}
+    for eff in card.effects:
+        if eff.shared_opt_group is not None:
+            gid = eff.shared_opt_group
+            shared_groups.setdefault(gid, []).append(eff)
+    return list(shared_groups.values())
+
+
+def extract_affected_effect_numbers(card: Card) -> List[int]:
+    """从卡片文本中提取共享OPT声明的受影响的编号列表。
+    如"这个卡名的①②的效果1回合只能有1次使用其中任意1个" → [1, 2]
+    """
+    m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合只能有1次使用其中任意1个', card.effect_text)
+    if m:
+        numbers = []
+        for ch in m.group(1):
+            num = ord(ch) - ord('\u2460') + 1
+            numbers.append(num)
+        return numbers
+    return []
+
+
+# §2.5 spec对齐: extract_affected_numbers_from_freq_text 作为同一函数的别名
+
+
+extract_affected_numbers_from_freq_text = extract_affected_effect_numbers
+
+
+def _shared_opt_adjustment(card: Card, deck: Optional[List[Card]] = None) -> float:
+    """共享OPT（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）
+    效果组使用max聚合+flexibility_bonus而非求和。
+    同时填充card.effect_group_icp[group_id] = aggregated_value。
+    §2.5 spec对齐: 设置shared_opt_detected/icp_aggregation_mode/aggregation_mode。
+    """
+    shared_groups: Dict[int, List[Effect]] = {}
+    for effect in card.effects:
+        if effect.shared_opt_group is not None:
+            gid = effect.shared_opt_group
+            shared_groups.setdefault(gid, []).append(effect)
+
+    if not shared_groups:
+        return 0.0
+
+    # §2.5 spec对齐: 标记共享OPT模式
+    card.shared_opt_detected = True
+    card.icp_aggregation_mode = 'SHARED_OPT_MAX'
+
+    adjustment = 0.0
+    card.effect_group_icp.clear()
+    for gid, effects in shared_groups.items():
+        values = []
+        for effect in effects:
+            # §2.5 spec对齐: 标记组内效果为MAX_IN_GROUP聚合模式
+            effect.aggregation_mode = 'MAX_IN_GROUP'
+            # 计算该effect的ICP贡献
+            try:
+                eff_val = calculate_effect_icp(effect, card, deck)
+            except:
+                eff_val = sum(a.base_value for a in effect.atoms) * 0.5
+            values.append(eff_val)
+
+        if len(values) >= 2:
+            sum_val = sum(values)
+            max_val = max(values)
+            flexibility_bonus = 0.5  # 可选更优项
+            adjusted = max_val + flexibility_bonus
+            # 存储聚合值到effect_group_icp（§2.5 spec对齐）
+            card.effect_group_icp[gid] = adjusted
+            # 从原始sum中减去过度计分的部分
+            overcount = sum_val - adjusted
+            adjustment -= overcount
+    return adjustment
+
+
+# ===== P53-FIX-3/P53-ARCH-7: 辅助函数 =====
+
+
+def _detect_stat_replacement(card: Card) -> bool:
+    """检测身板替代范式：同一Effect同时含ATK_BECOME和DEF_BECOME
+    此Effect本质上重写了卡的身板数据，应替代而非叠加BATTLE_STAT_VALUE
+    """
+    for effect in card.effects:
+        has_atk_become = any(a.type == "ATK_BECOME" for a in effect.atoms)
+        has_def_become = any(a.type == "DEF_BECOME" for a in effect.atoms)
+        if has_atk_become and has_def_become:
+            return True
+    return False

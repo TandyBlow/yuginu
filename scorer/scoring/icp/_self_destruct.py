@@ -1,0 +1,63 @@
+"""_self_destruct — 由 _restriction.py 二次拆出"""
+
+
+from model.card import (
+    Card,
+)
+
+
+def _post_success_self_destruct_cost(card: Card) -> float:
+    """效果成功结算后作为制衡机制的自毁
+    "那之后，这张卡破坏"——不是cost/状态条件自毁
+    """
+    total_penalty = 0.0
+    for effect in (card.effects + card.pendulum_effects):
+        for atom in effect.atoms:
+            if atom.self_destruct_consequence:
+                is_pendulum = (card.pendulum_scale is not None
+                               or (card.monster_type and card.monster_type.name == "PENDULUM"))
+                if is_pendulum:
+                    base = -1.5 * 0.55  # 灵摆：表侧进额外→可回收，net≈-0.83
+                else:
+                    base = -2.5  # 非灵摆：永久损失场上存在+墓地资源位置
+                # 检查自身墓地触发效果（补偿）
+                has_gy_compensation = any(
+                    ef2.trigger_condition.name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
+                    for ef2 in card.effects
+                )
+                if has_gy_compensation:
+                    base *= 0.75  # designed_synergy_discount
+                total_penalty += base
+    return total_penalty
+
+
+# ===== P54-ARCH-1: 元效果子系统 =====
+
+
+def _self_destruct_design_cost(card: Card) -> float:
+    """自毁型卡片的净收益建模
+    P50-FIX-5: conditional_negative_removability——可主动解除的负面弹性折扣
+    """
+    for effect in card.effects:
+        tc_name = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
+        if tc_name in ("ON_SUMMON", "ON_NORMAL_SUMMON"):
+            has_self_destroy = any(
+                a.type == "DESTROY" for a in effect.atoms
+            ) and effect.is_mandatory and '这张卡' in effect.effect_text
+            if has_self_destroy:
+                base_cost = 2.5
+                # 检查墓地触发效果（补偿）
+                for ef2 in card.effects:
+                    if ef2.trigger_condition.name in ("ON_DESTROYED", "ON_SENT_TO_GY"):
+                        discount = min(0.80, abs(sum(a.base_value for a in ef2.atoms)) / 5.0)
+                        return base_cost * (1.0 - discount)
+                return base_cost
+    # P50-FIX-5: NEGATIVE_AURA + PASSIVE_CONDITIONAL_SELF_DESTROY → 可主动解除
+    has_negative_aura = any(a.type == 'NEGATIVE_AURA' for e in card.effects for a in e.atoms)
+    has_conditional_destruct = any(a.type == 'PASSIVE_CONDITIONAL_SELF_DESTROY' for e in card.effects for a in e.atoms)
+    if has_negative_aura and has_conditional_destruct:
+        return -1.0 * 0.25  # 战术弹性折扣：75%负面减免
+    return 0.0
+
+
+# ===== P28: USE_RESTRICTION 惩罚 =====

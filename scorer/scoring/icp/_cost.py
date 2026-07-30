@@ -1,0 +1,142 @@
+"""_cost — 由 _quality_cost.py 二次拆出"""
+
+import re
+
+from model.card import (
+    Card, CostAtom,
+)
+
+
+def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
+    """P52-ARCH-1: 成本二维修正模型
+    cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
+    """
+    penalties = {
+        "COST_TRIBUTE": -1.5, "COST_DISCARD": -1.0, "COST_SEND_TO_GY": -1.0,
+        "COST_BANISH": -1.5, "COST_LP": -0.0005, "COST_DETACH_XYZ_MATERIAL": -0.8,
+        "COST_RETURN_TO_HAND": -1.2,
+        "COST_BANISH_FROM_HAND": -1.8, "COST_TRIBUTE_SELF": -1.0,
+        "COST_DESTROY_OWN": -1.2, "COST_REMOVE_COUNTERS": -0.3,
+        "COST_BANISH_SELF": -2.0,
+        # P49-FIX-6: COST_BANISH_SELF按来源位置区分
+        "COST_BANISH_SELF_FROM_FIELD": -3.0,  # 从场上除外（活跃资源损失）
+        "COST_BANISH_SELF_FROM_GY": -1.5,     # 从墓地除外（死资源→机会成本低）
+        # P30-GAP-3: COST_DETACH_XYZ_MATERIAL_MULTI「任意数量」期望策略估值
+        "COST_DETACH_XYZ_MATERIAL_MULTI": -1.2,  # 一般取除2个超量素材
+        # P52-FIX-1: 新cost类型
+        "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": -2.0,
+        # P53-ARCH-6: 阈值收敛cost
+        "COST_TRIBUTE_THRESHOLD": -2.0,  # 每单位期望解放的基础值
+        # P50-FIX-8: 从卡组除外指定卡名
+        "COST_BANISH_FROM_DECK_NAMED": -3.5,
+        # cost动词模式表: COST_SELF_LP_HALF / COST_SEND_SELF_TO_GY / COST_SEND_SELF_TO_GY_FROM_HAND
+        "COST_SELF_LP_HALF": -4.0,             # 基本分变成一半
+        "COST_SEND_SELF_TO_GY": -2.5,            # 把场上的这张卡送去墓地（spec §3.2.2）
+        "COST_SEND_SELF_TO_GY_FROM_HAND": -2.0,  # 把手卡的这张卡送去墓地
+        # P59新增·素材消耗成本（融合/同调/超量/链接素材）
+        # 每消耗1只场上怪兽作为融合/同调/链接素材 → -1.5
+        "COST_FUSION_MATERIAL_FIELD": -1.5,
+        "COST_SYNCHRO_MATERIAL_FIELD": -1.5,
+        "COST_LINK_MATERIAL_FIELD": -1.5,
+        # 每消耗1只手上怪兽作为融合素材 → -2.0（类似丢弃但融合作战是资源转化非纯亏）
+        "COST_FUSION_MATERIAL_HAND": -2.0,
+        "COST_SYNCHRO_MATERIAL_HAND": -2.0,
+        # 超量素材消耗 → -1.0（素材叠在下方可再利用，代价更小）
+        "COST_XYZ_MATERIAL_FIELD": -1.0,
+        # 从卡组取素材 → 素材消耗扣分减半
+        "COST_FUSION_MATERIAL_DECK": -0.75,
+    }
+    base = penalties.get(cost.type, -0.5)
+    if cost.type == "COST_LP":
+        return base * cost.quantity  # LP cost = 每1000点扣0.5 (按spec §3.2.2)
+
+    # P52-ARCH-1: 成本二维修正模型
+    # cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
+    # 注：availability_factor 不在此处应用，而是通过 P52-FIX-5 的 conditional_cost_penalty
+    # 在 EFF 维度（eff.py）中单独处理
+    effective = base * cost.quantity
+    # condition_rarity_penalty反映"需前置条件"vs"手卡随时可付"的差异
+    effective *= (1.0 + cost.condition_rarity_penalty)
+    # synergy_rebate反映"cost可触发D中其他卡的TI价值"
+    # P52-ARCH-4: cost_as_effect时cap=1.0（使synergy_rebate≥0.80~1.0完整生效）
+    rebate_cap = 1.0 if cost.cost_as_effect_flag else 0.40
+    effective *= (1.0 - min(cost.synergy_rebate, rebate_cap))
+    # P56-FIX-1: deckbuilding_availability/gameplay_availability分层
+    effective *= max(cost.deckbuilding_availability, 0.1) * max(cost.gameplay_availability, 0.05)
+    # P53-ARCH-6: 阈值收敛cost
+    if cost.threshold_converge is not None:
+        tc = cost.threshold_converge
+        effective *= tc.N_expected  # 期望解放数量倍乘
+        # P53-ARCH-6-SPEC: converge_factor 收敛难度修正
+        from utils import converge_factor_for_threshold
+        effective *= converge_factor_for_threshold(tc.threshold_value)
+    # P52-FIX-1: COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY细粒度修正
+    # 表侧表示限定→额外×1.15（里侧卡不可用）
+    # 永续魔法或者永续陷阱限定→额外×1.12（仅永续类型）
+    if cost.type == "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY":
+        for sc in cost.scope_constraints:
+            if sc.scope_type == "BATTLE_POSITION" and sc.value == "FACEUP":
+                effective *= 1.15
+            if sc.scope_type == "CARD_TYPE" and sc.value in ("CONTINUOUS_ST", "CONTINUOUS_SPELL", "CONTINUOUS_TRAP"):
+                effective *= 1.12
+
+    # P50-FIX-8: COST_BANISH_FROM_DECK_NAMED指定卡名→确定性损失
+    # 若scope为指定卡名（EXACT_NAME），且D中仅1张→永久不可逆损失
+    # condition_rarity_penalty=0.40已经包含在cost构建中，此处额外处理确定性损失
+    if cost.type == "COST_BANISH_FROM_DECK_NAMED":
+        if cost.scope and cost.scope.scope_type == "EXACT_NAME":
+            # 指定卡名的除外→永久性不可逆损失（card被除外后不可再用）
+            effective *= 1.25  # 额外确定性损失惩罚
+
+    return effective
+
+
+# ===== 共享资源池竞争（P30 ISSUE-1） =====
+
+
+def estimate_db_delta_from_ss_upgrade(X: Card) -> float:
+    """§5.10 spec: 评估卡X因spell_speed从SS1升级到SS2产生的DB增量
+
+    X的每个SS1效果→临时变为SS2，在DB维度上产生增量。
+    增量 = Σ(效果原子base_value) × 0.3（speed_mult从1.0→1.3）。
+    """
+    total_delta = 0.0
+    from ._meta_value import effect_can_be_useful_in_opponent_turn  # lazy: 避 _quality_cost↔_meta_value 环
+    for effect in X.effects:
+        if effect.spell_speed == 1 and effect_can_be_useful_in_opponent_turn(effect):
+            icp_before = sum(a.base_value for a in effect.atoms)
+            total_delta += icp_before * 0.3
+    return total_delta
+
+
+def estimate_vul_improvement(X: Card, meta: dict) -> float:
+    """§5.10 spec: 评估卡X获得保护后VUL降低带来的价值提升
+
+    VUL改善 = min(3.5, 1.5 + ATK/2000 + level/6)
+    """
+    atk = X.atk or 1500
+    level = X.level or 4
+    vul_delta = min(3.5, 1.5 + atk / 2000.0 + level / 6.0)
+    return vul_delta
+
+
+def estimate_combat_value_gain(X: Card, meta: dict) -> float:
+    """§5.10 spec: 评估卡X因ATK/DEF光环提升的战斗价值增量
+
+    战斗价值增量 = ATK_bonus / 2000.0
+    从meta关联的C的效果文本解析ATK上升数值，默认500。
+    """
+    atk_bonus = 500
+    # 从meta来源的effect_text中提取ATK上升数值
+    # meta dict不计C的引用，暂返回默认值；若meta携带source_text字段则使用
+    source_text = meta.get("source_text", "")
+    if source_text:
+        m = re.search(r'攻击力.{0,5}(?:上升|下降)(\d+)', source_text)
+        if m:
+            atk_bonus = int(m.group(1))
+    return atk_bonus / 2000.0
+
+
+# ===== P54-FIX-5: 共享OPT max聚合调整 =====
+
+# ===== 共享OPT检测辅助函数（§2.5 spec对齐） =====
