@@ -37,7 +37,17 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
             # P??-FIX: 排除主动取对象·除外——「以...为对象」从句标记主动取对象行为，
             # 非被动惩罚性除外。此模式在condition_text中，effect_text不包含该从句。
             not (condition_text and re.search(r'以.{0,60}为对象', condition_text))):
-            pass  # 自身惩罚性除外，不创建正面BANISH原子
+            # P66-FIX-2: BANISH_SELF — 自身除外作为效果结果（非cost）
+            # 当效果使卡自身除外时（如"发动后这张卡除外"、"这张卡从场上离开的场合除外"），
+            # 创建BANISH_SELF原子用于ICP频率封顶（×1.0）。
+            # 排除相互除外（和对方卡一起除外），此时BANISH_SELF是代价而非纯负面。
+            if re.search(r'(?:这张卡|此卡).{0,40}除外', text) and '才能发动' not in text:
+                _is_mutual_banish = bool(
+                    re.search(r'(?:对方|对手)', text)
+                    and re.search(r'[和与].{0,15}(?:这张卡|此卡).{0,30}除外', text)
+                )
+                if not _is_mutual_banish:
+                    atoms.append(AtomEffect(type="BANISH_SELF", base_value=-2.0, target_owner=TargetOwner.OWN))
         else:
             qty_all = 3 if '全部' in text else 1
             atoms.append(AtomEffect(type="BANISH", base_value=2.5, quantity=qty_all, scopes_groups=scopes))
