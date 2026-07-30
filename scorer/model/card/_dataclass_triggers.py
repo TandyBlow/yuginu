@@ -1,0 +1,30 @@
+"""_dataclass_triggers — 由 card.py 拆出"""
+
+from dataclasses import dataclass, field
+from typing import Optional, List
+from enum import Enum, auto
+from ._enums_field import TriggerRelation
+
+@dataclass
+class TriggerOption:
+    """P47 §2.4.3: AlternativeTrigger 的子选项"""
+    trigger_condition: str = ""       # 触发条件枚举名（如 ON_SUMMON）
+    timing_window: float = 0.30       # 触发窗口概率
+    spell_speed: int = 1              # 法术速度
+    has_self_constraint: bool = False # 是否限定自身
+    trigger_constraints: list = field(default_factory=list)  # 附加约束
+
+
+@dataclass
+class AlternativeTrigger:
+    """双事件OR触发 (P47 §2.4.3)"""
+    triggers: list['TriggerOption'] = field(default_factory=list)
+    relation: TriggerRelation = TriggerRelation.OR
+
+
+@dataclass
+class CompoundTrigger:
+    """复合触发"""
+    primary_trigger: str = ""
+    secondary_constraint: str = ""
+    temporal_relation: str = "SAME_TURN"
