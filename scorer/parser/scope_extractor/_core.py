@@ -29,6 +29,11 @@ def extract_scope(text: str, card: Card) -> List[List[ScopeCondition]]:
         if m:
             primary.append(_build_race_or_attr("ATTRIBUTE", m.group(1), text, m.end()))
             break
+    else:
+        # 动态属性限定：如"相同属性的怪兽"——属性值跟随卡自身，非固定枚举
+        # 产空 value 的 ATTRIBUTE scope，下游 SYN 通配（_scope_match.py:37 hit=True）
+        if re.search(r'属性相同|相同属性', text):
+            primary.append(ScopeCondition(scope_type="ATTRIBUTE", value=""))
 
     # LEVEL
     for pat in LEVEL_PATTERNS:
