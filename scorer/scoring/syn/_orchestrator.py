@@ -69,15 +69,15 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
             self_link_zone_synergy += min(eff_bonus, 0.2)  # per-effect cap at 0.2
 
     # === §5.7 SYN聚合公式：TI/TO/NS归一化到[0,3] ===
-    # P54-FIX: TI 改用全局 sigmoid 归一化（替换组内 min-max）
-    # min-max 在卡组有 TI outlier 时压缩其他所有卡的归一化值——
+    # P54-FIX: TI/TO 改用全局 sigmoid 归一化（替换组内 min-max）
+    # min-max 在卡组有 outlier 时压缩其他所有卡的归一化值——
     # 能玩 raw TI avg=1.14 > 垃圾 0.90，但归一化后 0.58 < 1.21（反转）
-    # sigmoid 使 TI_norm 成为绝对值，不受组内 outlier 影响
+    # sigmoid 使归一化值成为绝对值，不受组内 outlier 影响
+    # NS 保留 min-max：分布双峰(0/32-41/68-74)，sigmoid 不适用
     from utils import normalize_to_range
-    all_to_scores = [_calc_to(c, deck) for c in deck if c.name != card.name]
     all_ns_scores = [_calc_ns(c, deck) for c in deck if c.name != card.name]
     ti_norm = _sigmoid_normalize_ti(ti)
-    to_norm = normalize_to_range(to, all_to_scores, 0, 3)
+    to_norm = _sigmoid_normalize_to(to)
     ns_norm = normalize_to_range(ns, all_ns_scores, 0, 3)
 
     # TI/TO 与 trait_synergy（均为效果驱动，无标签匹配）
@@ -100,12 +100,21 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
 # TI_raw 全局分布: p0=0, p25=0, p50=0.57, p75=1.42, p90=2.65, p95=3.18, p99=4.50, max=6.32
 _SIGMOID_TI_MID = 1.5   # sigmoid 中点（TI_raw=1.5 → TI_norm=1.5）
 _SIGMOID_TI_K = 1.5     # 陡峭度（控制过渡带宽）
+# TO_raw 全局分布: p0=0, p25=1.44, p50=2.48, p75=2.97, p90=5.54, p95=6.39, p99=7.47, max=15.0
+_SIGMOID_TO_MID = 3.5   # sigmoid 中点（TO_raw=3.5 → TO_norm=1.5）
+_SIGMOID_TO_K = 0.6     # 陡峭度
 
 
 def _sigmoid_normalize_ti(ti_raw: float) -> float:
     """全局 sigmoid 归一化 TI_raw → [~0.29, 3.0]，不受卡组 outlier 影响"""
     import math
     return 3.0 / (1.0 + math.exp(-_SIGMOID_TI_K * (ti_raw - _SIGMOID_TI_MID)))
+
+
+def _sigmoid_normalize_to(to_raw: float) -> float:
+    """全局 sigmoid 归一化 TO_raw → [~0.33, 3.0]，不受卡组 outlier 影响"""
+    import math
+    return 3.0 / (1.0 + math.exp(-_SIGMOID_TO_K * (to_raw - _SIGMOID_TO_MID)))
 
 
 def _sigmoid_scale(x):

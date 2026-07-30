@@ -12083,8 +12083,9 @@ def calculate_meta_effect_synergy(C, D):
 # 参数校准：2000 卡样本，TI_raw 全局分布 p50=0.57, p75=1.42, p90=2.65, p95=3.18, p99=4.50。
 TI_norm = sigmoid_normalize_ti(TI_score)   # = 3 / (1 + exp(-1.5 * (TI_raw - 1.5)))
                                             # 典型映射: 0→0.29, 1.0→0.97, 2.0→2.03, 3.0→2.71, 5.0→2.98
-TO_norm = normalize_to_range(TO_score, all_TO_scores_in_D, 0, 3)
-NS_norm = normalize_to_range(NS_score, all_NS_scores_in_D, 0, 3)
+TO_norm = sigmoid_normalize_to(TO_score)   # = 3 / (1 + exp(-0.6 * (TO_raw - 3.5)))
+                                            # 典型映射: 0→0.33, 2.0→0.87, 3.5→1.50, 5.0→2.13, 7.0→2.67
+NS_norm = normalize_to_range(NS_score, all_NS_scores_in_D, 0, 3)  # NS 保留 min-max：分布双峰不适用 sigmoid
 
 # P28新增·ISSUE-5修复：链接箭头自我利用自协同 bonus
 # 若 C 是链接怪兽且有 link_arrows，且 C 的某个 Effect 使用了 SPATIAL=LINKED_ZONE
