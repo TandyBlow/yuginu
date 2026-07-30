@@ -1,0 +1,176 @@
+"""_cond_table — 由 acc.py 拆出"""
+import re
+from typing import List, Optional
+from model.card import Card, CardType, MonsterType, TriggerCondition
+from utils import clamp
+from ._cond_util import _estimate_scope_density_in_D, matches_card_type_str
+from ._isd_small_b import _detect_implicit_zone_condition
+def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
+    """
+    §4.3 COND扣分表 — 从效果文本中检测各类发动条件并计算扣分总和。
+    COND = 10 - Σ(条件扣分)，此处返回 Σ(条件扣分)。
+    与 trigger_condition 扣分（-1.5/-2.0）和 implicit_zone_condition 扣分无关不重叠。
+    """
+    total = 0.0
+    combined_text = card.effect_text
+    for eff in card.effects:
+        if eff.condition_text:
+            combined_text += ' ' + eff.condition_text
+    def _density(scope_type: str, scope_value: str) -> float:
+        """估算 D 中满足 scope 的卡占比"""
+        if not deck:
+            return 0.0
+        count = 0
+        for c in deck:
+            if scope_type == 'ARCHETYPE' and scope_value in c.archetypes:
+                count += 1
+            elif scope_type == 'RACE' and c.race == scope_value:
+                count += 1
+            elif scope_type == 'ATTRIBUTE' and c.attribute == scope_value:
+                count += 1
+        return count / len(deck)
+    if re.search(r'自己场上没有怪兽存在的场合才能发动', combined_text):
+        total += 1.0
+    m = re.search(r'自己场上有「([^」]+)」怪兽存在的场合才能发动', combined_text)
+    if m:
+        arch = m.group(1)
+        d = _density('ARCHETYPE', arch)
+        total += 2.0 - d * 2.0
+    m = re.search(r'自己场上有(\d+)星以上的([一-鿟]+族)怪兽存在的场合才能发动', combined_text)
+    if m:
+        level_threshold = int(m.group(1))
+        race = m.group(2)
+        penalty = 1.5
+        if level_threshold >= 7:
+            penalty += 0.5  # 等级门槛
+        d = _density('RACE', race)
+        total += penalty - d * 2.0
+    m = re.search(r'自己场上有([一-鿟]+族)怪兽存在的场合才能发动', combined_text)
+    if m:
+        race = m.group(1)
+        d = _density('RACE', race)
+        total += 1.5 - d * 2.0
+    m = re.search(r'自己场上有([光暗地水炎风神])属性怪兽存在的场合才能发动', combined_text)
+    if m:
+        attr = m.group(1)
+        d = _density('ATTRIBUTE', attr)
+        total += 1.5 - d * 2.0
+    if re.search(r'自己场上有(?:魔法·陷阱卡|魔法卡|陷阱卡|怪兽卡)存在的场合才能发动', combined_text):
+        total += 1.0
+    if re.search(r'自己手卡[是]?0张的场合才能发动', combined_text):
+        total += 3.0
+    if re.search(r'自己基本分比对方少的场合才能发动', combined_text):
+        total += 1.5
+    if re.search(r'自己基本分[是]?1000以下的场合才能发动', combined_text):
+        total += 3.0
+    if re.search(r'自己墓地(?:有|有\d+张以上).{0,5}卡的场合才能发动', combined_text):
+        total += 1.0
+    m = re.search(r'自己墓地有「([^」]+)」(.{0,15})卡存在的场合', combined_text)
+    if m:
+        arch = m.group(1)
+        d = _density('ARCHETYPE', arch)
+        # P44·DIV-1: 字段+卡片类型+区域的三维复合条件扣分
+        card_desc = m.group(2).strip()
+        if '仪式魔法' in card_desc:
+            arch_ritual_count = sum(1 for c in deck
+                                    if arch in c.archetypes
+                                    and c.card_type == CardType.SPELL
+                                    and c.spell_type == SpellType.RITUAL)
+            if arch_ritual_count == 0:
+                penalty = 4.5  # 完全不可满足
+            else:
+                penalty = 2.5 - d * 2.0
+            total += penalty
+        else:
+            total += 1.0
+    for eff in card.effects:
+        if eff.targets_how and 'OBJECT' in str(eff.targets_how):
+            condition_text = ' '.join(filter(None, [eff.condition_text, card.effect_text or '']))
+            if re.search(r'自己墓地(?:有|有\d+张以上).{0,5}卡的场合才能发动', condition_text):
+                continue
+            for atom in eff.atoms:
+                if atom.scopes_groups:
+                    for sg in atom.scopes_groups:
+                        for s in sg:
+                            st = getattr(s, 'scope_type', '')
+                            if st == 'LOCATION' and getattr(s, 'value', '') in ('GY', 'GRAVE'):
+                                n = int(atom.quantity) if atom.quantity >= 1 else 1
+                                if n >= 3:
+                                    penalty = 1.0 * (n / 5.0) ** 0.5
+                                    total += penalty
+                                else:
+                                    total += 0.5
+                                break
+    if re.search(r'从游戏中除外的自己的卡.{0,10}(?:\d+张以上|存在的场合)', combined_text):
+        total += 2.0
+    if re.search(r'对方场上有怪兽存在[，,].{0,10}自己场上没有怪兽存在的场合', combined_text):
+        total += 1.5
+    if re.search(r'将手卡全部丢弃才能发动|把手卡全部丢弃才能发动', combined_text):
+        total += 4.0
+    if re.search(r'将自己场上怪兽全部解放才能发动|把自己场上怪兽全部解放才能发动', combined_text):
+        total += 3.5
+    if re.search(r'不能通常召唤[。，].{0,30}从自己墓地把.{0,10}除外[可]?[以]?特殊召唤', combined_text):
+        total += 1.0
+    if re.search(r'(?:我方的|自己的)?(?:准备阶段|结束阶段).{0,20}才能发动', combined_text):
+        total += 2.0
+    m = re.search(r'这张卡在手卡存在[，,].*?自己场上有([一-鿟]+族|「[^」]+」)怪兽(\d+)只以上', combined_text)
+    if m:
+        scope_val = m.group(1)
+        n = int(m.group(2))
+        scope_type = 'ARCHETYPE' if '「' in scope_val else 'RACE'
+        clean_val = scope_val.strip('「」')
+        penalty = 1.5
+        d = _density(scope_type, clean_val)
+        total += penalty - d * 1.5
+        if n >= 2:
+            total += (n - 1) * 0.3
+    m = re.search(r'这张卡在墓地存在[，,].*?自己场上有([一-鿟]+族|「[^」]+」)怪兽(\d+)只以上', combined_text)
+    if m:
+        scope_val = m.group(1)
+        n = int(m.group(2))
+        scope_type = 'ARCHETYPE' if '「' in scope_val else 'RACE'
+        clean_val = scope_val.strip('「」')
+        penalty = 1.0
+        d = _density(scope_type, clean_val)
+        total += penalty - d * 1.5
+        if n >= 2:
+            total += (n - 1) * 0.2
+    m = re.search(r'这张卡在手卡·墓地存在[，,].*?自己场上有([一-鿟]+族|「[^」]+」)怪兽(\d+)只以上', combined_text)
+    if m:
+        scope_val = m.group(1)
+        n = int(m.group(2))
+        scope_type = 'ARCHETYPE' if '「' in scope_val else 'RACE'
+        clean_val = scope_val.strip('「」')
+        penalty = 1.0
+        d = _density(scope_type, clean_val)
+        total += penalty - d * 1.5
+        if n >= 2:
+            total += (n - 1) * 0.2
+    if re.search(r'只使用仪式怪兽作仪式召唤的这张卡', combined_text):
+        total += 2.0
+    if re.search(r'只使用通常怪兽作仪式召唤的这张卡', combined_text):
+        total += 1.5
+    for eff in card.effects:
+        if (eff.conditional_enhancement is not None
+                and eff.conditional_enhancement.amplification_condition.condition_type == AmplificationConditionType.MATERIAL_CONDITION):
+            P = eff.conditional_enhancement.P_amplification_condition_met
+            if P <= 0:
+                P = 0.30  # 默认值
+            total += 1.0 + (1.0 - P) * 3.0
+    m = re.search(r'这张卡在灵摆区存在[，,].*?自己场上有([一-鿟]+族|「[^」]+」)怪兽(\d+)只以上', combined_text)
+    if m:
+        scope_val = m.group(1)
+        n = int(m.group(2))
+        scope_type = 'ARCHETYPE' if '「' in scope_val else 'RACE'
+        clean_val = scope_val.strip('「」')
+        d = _density(scope_type, clean_val)
+        total += 1.0 - d * 1.5
+        if n >= 2:
+            total += (n - 1) * 0.2
+    m = re.search(r'自己场上有「([^」]+)」怪兽存在的场合[，,].{0,20}这张卡从灵摆区特殊召唤', combined_text)
+    if m:
+        arch = m.group(1)
+        d = _density('ARCHETYPE', arch)
+        total += 2.0 - d * 2.0
+    return total
+from probability_tables import ZONE_OCCUPANCY_PROBS
