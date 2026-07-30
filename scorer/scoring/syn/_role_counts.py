@@ -1,0 +1,59 @@
+"""_role_counts — 由 syn.py 拆出(含 3 巨函数手术产物)"""
+
+from typing import Dict, List, Optional, Set, Tuple
+
+from model.card import (
+    Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
+    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
+    TargetType, TimingWord,
+)
+
+
+from ._roles_core import classify_roles_full
+
+def _count_cards_with_role(deck: List[Card], role: str, exclude_name: str = "") -> int:
+    """统计 D 中（不含排除卡）拥有指定角色的卡数"""
+    count = 0
+    for c in deck:
+        if c.name == exclude_name:
+            continue
+        c_roles = classify_roles_full(c, deck)
+        if role in c_roles:
+            count += 1
+    return count
+
+
+def count_cards_with_role(deck: List[Card], role: str, exclude_name: str = "") -> int:
+    """统计 D 中（不含排除卡）拥有指定角色的卡数（公开别名）"""
+    return _count_cards_with_role(deck, role, exclude_name)
+
+
+def count_synchro_in_D(deck: List[Card]) -> int:
+    """§5.5 R14: 统计 D 中同调怪兽的数量"""
+    return sum(1 for c in deck if c.monster_type and c.monster_type.name == "SYNCHRO")
+
+
+def count_cards_triggered_by_mill(deck: List[Card], mill_card: Card) -> int:
+    """§5.5 R15: 统计 D 中可以被 mill_card 的堆墓（MILL）效果触发的卡的数量"""
+    has_mill = any(
+        a.type and a.type.startswith("MILL")
+        for e in mill_card.effects
+        for a in e.atoms
+    )
+    if not has_mill:
+        return 0
+    count = 0
+    for other in deck:
+        if other.name == mill_card.name:
+            continue
+        for o_eff in other.effects:
+            if o_eff.trigger_condition in (
+                TriggerCondition.ON_SENT_TO_GY,
+                TriggerCondition.ON_DESTROYED,
+                TriggerCondition.ON_DESTROYED_BY_OPPONENT,
+                TriggerCondition.ON_SENT_TO_GY_BY_OPPONENT,
+                TriggerCondition.ON_SENT_TO_GY_BY_OWN,
+            ):
+                count += 1
+                break
+    return count

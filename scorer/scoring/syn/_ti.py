@@ -1,0 +1,80 @@
+"""_ti — 由 syn.py 拆出(含 3 巨函数手术产物)"""
+
+from typing import Dict, List, Optional, Set, Tuple
+
+from model.card import (
+    Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
+    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
+    TargetType, TimingWord,
+)
+
+
+from ._ti_matching import atom_matches_trigger, get_effect_value, get_trigger_probability
+from ._scope_match import _trigger_source_scope_matches
+
+def _calc_ti(card, deck):
+    """TI_score：C的效果产出触发D中其他卡的触发条件（spec §2.4.2 公式）
+
+    TI_score = Σ trigger_value × trigger_prob × timing_modifier × discount
+    遍历D中每张X（X≠C）的每个触发条件，检查C的原子效果是否能触发X的条件。
+    使用 atom_matches_trigger、get_effect_value、get_trigger_probability、TI_TIMING_MODIFIER。
+    """
+    from probability_tables import TI_TIMING_MODIFIER
+
+    score = 0.0
+    for other in deck:
+        if other.name == card.name:
+            continue
+        for x_eff in other.effects:
+            # §2.4.3: AlternativeTrigger各子选项分别作为独立事件入口
+            if x_eff.alternative_trigger:
+                tc_names = [opt.trigger_condition for opt in x_eff.alternative_trigger.triggers]
+            else:
+                tc_name = x_eff.trigger_condition.name if hasattr(x_eff.trigger_condition, 'name') else ""
+                tc_names = [tc_name]
+            for tc_name in tc_names:
+                if not tc_name:
+                    continue
+                # 跳过非触发类型条件（主动效果、永续效果、召唤规则等不被其他卡触发）
+                # ON_SUMMON 是合法的被动触发——任何召唤行为都能触发→不应跳过
+                # ON_ANY 也是合法触发——COUNTER_PLACE等通用事件→不应跳过
+                if tc_name in {"IGNITION", "IGNITION_FROM_HAND", "IGNITION_FROM_PENDULUM_ZONE",
+                               "PASSIVE", "PASSIVE_SUBSTITUTE", "PENDULUM_SCALE_PASSIVE",
+                               "UNKNOWN", "SUMMON_RULE",
+                               "ON_ACTIVATION_CONDITIONAL",
+                               "CONDITIONAL_IGNITION_FROM_HAND",
+                               "CONDITIONAL_IGNITION_FROM_GY", "CONDITIONAL_IGNITION_FROM_HAND_GY",
+                               "CONDITIONAL_IGNITION_FROM_BANISH",
+                               "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE"}:
+                    continue
+                for c_eff in card.effects:
+                    for atom in c_eff.atoms:
+                        if not atom.type:
+                            continue
+                        is_match, discount = atom_matches_trigger(
+                            atom.type,
+                            tc_name,
+                            atom_scopes=atom.scopes_groups,
+                            trigger_scopes=x_eff.trigger_constraint if hasattr(x_eff, 'trigger_constraint') else None,
+                            destroyed_card_type=getattr(atom, 'destroyed_card_type', ''),
+                            atom_source_locations=getattr(atom, 'source_locations', None)
+                        )
+                        if not is_match:
+                            continue
+                        # §2.4.2 TRIGGER_SOURCE_SCOPE: X的触发条件限定触发源scope→C须满足
+                        tc = getattr(x_eff, 'trigger_constraint', None)
+                        if tc and getattr(tc, 'constraint_type', '') == 'TRIGGER_SOURCE_SCOPE' and tc.scope:
+                            if not _trigger_source_scope_matches(card, tc.scope):
+                                continue
+                        # trigger_value = 该触发效果的ICP价值（spec：get_effect_value(X, matched_effect)）
+                        trigger_value = get_effect_value(other, x_eff)
+                        # trigger_prob = 触发概率（基于C的效果性质）
+                        trigger_prob = get_trigger_probability(atom.type, c_eff)
+                        # timing_modifier: 场合→1.0, 时→0.6
+                        tw = x_eff.timing_word.name if hasattr(x_eff.timing_word, 'name') else ''
+                        timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)
+                        # spec公式：TI_score += trigger_value × trigger_prob × timing_modifier
+                        score += trigger_value * trigger_prob * timing_mod * discount
+    # 按卡组大小归一化：每张其他卡的平均 TI 贡献 × 10
+    n_others = max(len(deck) - 1, 1)
+    return min(score / n_others * 8.0, 15.0)

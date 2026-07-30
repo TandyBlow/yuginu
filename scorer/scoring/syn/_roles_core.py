@@ -1,0 +1,131 @@
+"""_roles_core — 由 syn.py 拆出(含 3 巨函数手术产物)"""
+
+from typing import Dict, List, Optional, Set, Tuple
+
+from model.card import (
+    Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
+    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
+    TargetType, TimingWord,
+)
+
+
+from ._roles_aux import _classify_aux_roles
+from ._roles_material import _classify_material_roles
+
+def classify_roles_full(card: Card, deck: List[Card]) -> List[str]:
+    """R1~R22 精确角色分类 —— 逐条对应 §5.5"""
+    roles: List[str] = []
+    _classify_core_roles(card, deck, roles)
+    _classify_aux_roles(card, deck, roles)
+    _classify_material_roles(card, deck, roles)
+    return list(set(roles))
+
+
+def _classify_core_roles(card, deck, roles):
+    # 收集原子统计
+    # 收集原子统计
+    all_atoms = [a for e in card.effects for a in e.atoms]
+    all_costs = [c for e in card.effects for c in e.costs]
+    atom_types = {a.type for a in all_atoms if a.type}
+    cost_types = {c.type for c in all_costs}
+    
+    has_negate = any(t and t.startswith("NEGATE") for t in atom_types)
+    has_removal = any(t in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS") for t in atom_types)
+    has_lock = any(t and t.startswith("LOCK") for t in atom_types)
+    has_search = any(t and (t.startswith("SEARCH") or t == "SELECT_ADD_TO_HAND") for t in atom_types)
+    has_recover = any(t and t.startswith("RECOVER") for t in atom_types)
+    has_ss_self = any(t in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_BANISH", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_PENDULUM_ZONE") for t in atom_types)
+    has_ss_deck = any(t == "SS_FROM_DECK" for t in atom_types)
+    has_atk_gain = any(t and t.startswith("ATK_GAIN") for t in atom_types)
+    has_def_gain = any(t and t.startswith("DEF_GAIN") for t in atom_types)
+    has_protect = any(t and ("IMMUNE" in t or t.startswith("DESTROY_SUBSTITUTE") or "UNAFFECTED" in t) for t in atom_types)
+    has_destroy_sub = any(t and t.startswith("DESTROY_SUBSTITUTE") for t in atom_types)
+    
+    # Quick Effect / SS2检测
+    has_quick = any(e.spell_speed >= 2 for e in card.effects)
+    has_quick_effect = any(e.is_quick_effect for e in card.effects)
+    is_trap = card.card_type == CardType.TRAP
+    
+    # ICP估算（用于Garnet判定）
+    icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0)
+
+    # ============ R1: Starter ============
+    # §5.5 R1: SS_FROM_DECK ≥ 1, OR (SEARCH ≥ 1 AND SS_SELF ≥ 1)
+    if has_ss_deck:
+        roles.append("Starter")
+    elif has_search and has_ss_self:
+        roles.append("Starter")
+    # 魔法/陷阱卡能特召怪兽也是Starter
+    elif card.card_type.name in ("SPELL", "TRAP") and any(t and t.startswith("SS_") for t in atom_types):
+        roles.append("Starter")
+    
+    # ============ R2: Extender ============
+    # §5.5 R2: SS_SELF_FROM_HAND/GY/BANISH/PENDULUM_ZONE/HAND_GY
+    if has_ss_self:
+        roles.append("Extender")
+    
+    # ============ R3: Searcher ============
+    # §5.5 R3: SEARCH_DECK ≥ 1 (any type)
+    if has_search:
+        roles.append("Searcher")
+    
+    # ============ R4: EndBoard ============
+    # §5.5 R4: (Quick Effect OR spell_speed ≥ 2 OR trap) AND (NEGATE ≥ 1 OR REMOVAL ≥ 1 OR LOCK ≥ 1)
+    # OR passive protection covering others
+    # OR PASSIVE + LOCK = Floodgate
+    is_endboard = False
+    if (has_quick or has_quick_effect or is_trap) and (has_negate or has_removal or has_lock):
+        is_endboard = True
+    # PASSIVE + LOCK = Floodgate → EndBoard（软终端判定移至_calc_role_score）
+    for e in card.effects:
+        if e.trigger_condition == TriggerCondition.PASSIVE:
+            for a in e.atoms:
+                if a.type and a.type.startswith("LOCK"):
+                    is_endboard = True
+    # 陷阱卡天然对方回合可用
+    if is_trap and (has_negate or has_removal):
+        is_endboard = True
+    if is_endboard:
+        roles.append("EndBoard")
+    
+    # ============ R5: Handtrap ============
+    # §5.5 R5: spell_speed ≥ 2 AND condition_text/cost_text含"从手卡" AND (NEGATE ≥ 1 OR REMOVAL ≥ 1)
+    is_handtrap = False
+    for e in card.effects:
+        if e.spell_speed >= 2:
+            full_cond = e.condition_text + e.cost_text  # cost_text中常含"从手卡把这张卡丢弃"
+            if "从手卡" in full_cond:
+                if has_negate or has_removal:
+                    is_handtrap = True
+    if is_handtrap and card.card_type == CardType.MONSTER:
+        roles.append("Handtrap")
+    
+    # ============ R6: Recovery ============
+    # §5.5 R6: RECOVER ≥ 1 or SS_SELF_FROM_GY/BANISH ≥ 1
+    has_gy_ss = any(t in ("SS_SELF_FROM_GY", "SS_SELF_FROM_BANISH", "SS_SELF_FROM_HAND_GY") for t in atom_types)
+    if has_recover or has_gy_ss:
+        roles.append("Recovery")
+    
+    # ============ R7: BoardBreaker ============
+    # §5.5 R7: REMOVAL ≥ 2, OR (REMOVAL ≥ 1 AND non-targeting AND "全部"), OR (REMOVAL ≥ 1 AND scope泛用单点)
+    removal_count = sum(a.quantity for a in all_atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"))
+    has_mass = any(a.type in ("DESTROY_MASS", "BOUNCE_MASS") for a in all_atoms)
+    has_non_target = any(hasattr(e, 'targets_how') and e.targets_how.name == "NON_OBJECT" for e in card.effects)
+    # 检查 scope 中是否包含 ANY_CARD（场上任意1张，泛用单点去除）
+    has_any_card_scope = any(
+        any(s.scope_type in ("ANY_CARD", "ANY_MONSTER") for s in sg)
+        for e in card.effects for a in e.atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY")
+        for sg in (a.scopes_groups or [])
+    )
+    if removal_count >= 2 or has_mass:
+        roles.append("BoardBreaker")
+    elif has_removal and has_non_target and has_mass:
+        roles.append("BoardBreaker")
+    elif has_removal and has_any_card_scope:
+        roles.append("BoardBreaker")
+    
+    # ============ R8: Garnet ============
+    # §5.5 R8: D中≥2张其他卡精确卡名引用 AND ICP < 2.0 AND 无自跳
+    named_ref_count = sum(1 for other in deck if other.name != card.name and card.name in other.named_references)
+    if named_ref_count >= 2 and icp_raw < 2.0 and not has_ss_self:
+        roles.append("Garnet")

@@ -1,0 +1,76 @@
+"""_scope_match — 由 syn.py 拆出(含 3 巨函数手术产物)"""
+
+from typing import Dict, List, Optional, Set, Tuple
+
+from model.card import (
+    Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
+    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
+    TargetType, TimingWord,
+)
+
+
+def _atom_produces_event(atom_type, trigger_name):
+    from registry.atom_catalog import ATOM_TO_EVENTS
+    events = ATOM_TO_EVENTS.get(atom_type, [])
+    return trigger_name in events
+
+
+def _scope_matches(atom, target_card):
+    if not atom.scopes_groups: return True
+    for scopes in atom.scopes_groups:
+        for scope in scopes:
+            if _scope_condition_matches_card(scope, target_card):
+                return True
+    return False
+
+
+def _scope_condition_matches_card(scope, target_card):
+    """单个 ScopeCondition 是否匹配 target_card（§2.4.2 TRIGGER_SOURCE_SCOPE 复用）。"""
+    st = scope.scope_type if hasattr(scope, 'scope_type') else ""
+    sv = scope.value if hasattr(scope, 'value') else ""
+    op = getattr(scope, 'operator', 'EQ')
+    if st in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD"):
+        hit = sv in target_card.archetypes
+    elif st == "RACE":
+        hit = sv == target_card.race
+    elif st == "ATTRIBUTE":
+        if not sv:  # P69522668-FIX: empty value = dynamic attribute qualifier (e.g. "相同属性"), match any
+            hit = True
+        else:
+            hit = sv == target_card.attribute
+    elif st == "EXACT_NAME":
+        hit = sv == target_card.name
+    elif st == "MONSTER_CARD_TYPE_SINGLE" and target_card.monster_type:
+        tm = {'RITUAL':'RITUAL','FUSION':'FUSION','SYNCHRO':'SYNCHRO','XYZ':'XYZ','LINK':'LINK','PENDULUM':'PENDULUM','NORMAL':'NORMAL'}
+        hit = sv == tm.get(target_card.monster_type.name, '')
+    elif st == "ABILITY":
+        am = {'SPIRIT':target_card.is_spirit or target_card.inferred_spirit,'TUNER':target_card.is_tuner,'GEMINI':target_card.is_gemini,'FLIP':target_card.is_flip,'TOON':target_card.is_toon,'UNION':target_card.is_union}
+        hit = bool(am.get(sv, False))
+    elif st == "SELF_ONLY":
+        hit = sv == target_card.name
+    else:
+        return False
+    return (not hit) if op == "NEQ" else hit
+
+
+def _trigger_source_scope_matches(card, scope):
+    """§2.4.2 TRIGGER_SOURCE_SCOPE：触发源scope是否匹配C自身属性。"""
+    return _scope_condition_matches_card(scope, card)
+
+
+def _card_in_atom_scope(card, atom):
+    if not atom.scopes_groups: return True
+    return _scope_matches(atom, card)
+
+
+def _get_atom_scope_specificity(atom):
+    if not atom.scopes_groups: return 0.15
+    best = 0.3
+    for scopes in atom.scopes_groups:
+        for scope in scopes:
+            st = scope.scope_type if hasattr(scope, 'scope_type') else ""
+            if st == "EXACT_NAME": best = max(best, 1.5)
+            elif st in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD"): best = max(best, 1.0)
+            elif st in ("RACE", "ATTRIBUTE", "MONSTER_CARD_TYPE_SINGLE", "ABILITY"): best = max(best, 0.8)
+            elif st == "SELF_ONLY": best = max(best, 0.7)
+    return best
