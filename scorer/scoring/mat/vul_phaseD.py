@@ -61,6 +61,9 @@ def _vul_phaseD(card, opp, profile, ctx, score):
     # P52-FIX-4: IGNITION效果"出场即用"VUL豁免（续）——去除威胁修正
     # ATK/场地区域惩罚已在前面跳过，此处仅处理去除密度修正
     # 仅反制"召唤被无效"可影响IGNITION效果→威胁×0.20
+    # 注：框架 §6.3 P48 的"全IGNITION怪兽按整体分数替换为 VUL = gy_vul ≈ 1.3"规则
+    # 有意不实现——它与 P1-5 离散架构决策（逐子维度加减分）相矛盾；
+    # 本处去除密度桶 ×0.20 折扣即为对齐部分，其余维持离散式累加，不整体替换分数。
     if is_ignition_only:
         if profile["removals"] > 15:
             score -= 0.3  # 仅0.20×1.5=0.3（大幅降低）
