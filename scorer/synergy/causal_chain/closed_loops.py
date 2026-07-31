@@ -8,6 +8,219 @@ from registry.atom_catalog import ATOM_TO_EVENTS
 
 from ._loop_helpers import _find_all_cycles, _evaluate_pendulum_loop_stability
 
+
+# §5.9.1 资源守恒量化（框架留白·产出-消耗净值判据 v2，2026-07-31 用户批准）
+# v1 教训：泛用展开原子（SS_SELF_*/DRAW/SS_FROM_HAND）被误判为"产资源"，
+#   导致假环（A特召→B特召→C特召）守恒也高。
+# v2 修正：只有"资源回环原子"（把卡从墓/除外/卡组拉回可用态）才算环内正产出：
+#   RECOVER_TO_*（回收）、SS_FROM_GY/BANISH（苏生他卡）、SS_SELF_FROM_GY/BANISH（自苏生）
+# 泛用展开原子（SS_FROM_HAND/SS_SELF_FROM_HAND/DRAW/SEARCH）不算产出——
+#   它们把资源从手卡/卡组拉上场，不构成"离场→回收→再现"的守恒循环。
+# 消耗：COST_*/TRIBUTE/DISCARD/DESTROY/SEND_TO_GY（资源移出可用态）
+# 环守恒 = 1 - |Σnet| / (|Σnet| + 回环原子数)
+#   真实循环（回收→送墓→再现）有回环原子 → 守恒高
+#   假环（A特召→B特召→C特召，无回收/苏生）无回环原子 → produced=0 → 守恒=0
+_RECYCLE_RESOURCE_ATOMS = {
+    # 回收：把卡从墓/除外/卡组/额外拉回可用位置
+    "RECOVER_BANISH_TO_GY", "RECOVER_TO_DECK", "RECOVER_TO_EXTRA",
+    "RECOVER_TO_FIELD", "RECOVER_TO_HAND",
+    # 苏生他卡（从墓/除外/卡组/额外特召）
+    "SS_FROM_BANISH", "SS_FROM_GY", "SS_FROM_EXTRA_DECK",
+    # 自苏生/自除外再现（资源从离场态回到可用态）
+    "SS_SELF_FROM_BANISH", "SS_SELF_FROM_GY",
+}
+_CONSUME_RESOURCE_ATOMS = {
+    "TRIBUTE", "DISCARD", "DESTROY", "DESTROY_MASS", "SEND_TO_GY",
+    "BANISH", "BANISH_FACEDOWN", "SELF_RETURN_TO_HAND", "RETURN_TO_DECK",
+}
+
+
+def _card_resource_flow(card: Card) -> tuple[float, int]:
+    """计算单卡净资源产出：回环原子 +1、消耗原子 -1（§5.9.1 v2 判据）"""
+    net = 0.0
+    recycled = 0
+    for eff in card.effects:
+        for atom in eff.atoms:
+            at = atom.type or ""
+            if at in _RECYCLE_RESOURCE_ATOMS:
+                net += 1.0
+                recycled += 1
+            elif at in _CONSUME_RESOURCE_ATOMS:
+                net -= 1.0
+            elif at.startswith("COST_"):
+                net -= 1.0
+        for cost in eff.costs:
+            net -= 1.0  # 每个 cost 动作消耗资源
+    return net, recycled
+
+
+def _loop_resource_conservation(loop: list[str], deck: list[Card]) -> float:
+    """计算环的资源守恒性 ∈ [0,1]（§5.9.1 产出≥消耗）
+
+    无回环原子的环（纯展开/纯特召互连）→ recycled=0 → 守恒=0 → 判非闭环。
+    有回环原子的环（回收/苏生）→ 守恒随净产出/消耗比升高。
+    """
+    name_to_card = {c.name: c for c in deck}
+    total_net = 0.0
+    total_recycled = 0
+    for node in loop:
+        base = node.split("@")[0]  # 去掉 @EXTRA/@PENDULUM_ZONE 后缀
+        card = name_to_card.get(base)
+        if card is None:
+            continue
+        net, recycled = _card_resource_flow(card)
+        total_net += net
+        total_recycled += recycled
+    if total_recycled == 0:
+        return 0.0  # 无回环原子 → 不是资源循环
+    if total_net == 0.0:
+        return 1.0
+    return 1.0 - abs(total_net) / (abs(total_net) + total_recycled)
+
+
+def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
+    """计算每张卡的闭环去重后 bonus（框架 §5.9.3/5.9.4/5.9.5）
+
+    复用 detect_closed_loops 的图构建 + 守恒过滤，但返回 per-card 映射：
+      card_name -> loop_bonus
+    仅环中卡获得 bonus，非环卡为 0。
+
+    去重（框架 L12024-12025）：loop_bonus 是"增量"——环涌现价值减去已由
+    成对 TI/TO 捕获的部分。位置溢价 ×(1 - min_edge_discount)：
+      - 环边特异（discount 高，如精确卡名/字段触发）→ TI/TO 已捕获多 → 补得少
+      - 环边泛用（discount 低，如泛用特召监听）→ TI/TO 捕获少 → 补得多
+    实现上复用 detect_closed_loops 内部逻辑，抽出 per-card 累计。
+    """
+    from .ti_match import check_ti_match
+
+    # 构建因果图（与 detect_closed_loops 一致）
+    graph: dict[str, set[str]] = {}
+    card_types: dict[str, str] = {}
+    loop_edges: dict[tuple[str, str], str] = {}
+    _edge_weights: dict[tuple[str, str], float] = {}
+    pendulum_stability = _evaluate_pendulum_loop_stability(deck)
+
+    for c in deck:
+        graph.setdefault(c.name, set())
+        ct = "MONSTER"
+        if c.card_type.name == "SPELL":
+            ct = "SPELL"
+        elif c.card_type.name == "TRAP":
+            ct = "TRAP"
+        if c.pendulum_scale is not None:
+            ct = "PENDULUM"
+        card_types[c.name] = ct
+        for eff in c.effects:
+            for atom in eff.atoms:
+                for other in deck:
+                    if other.name == c.name:
+                        continue
+                    match = check_ti_match(atom, other, source_card=c)
+                    if not match or match.discount < 0.44:
+                        continue
+                    for o_eff in other.effects:
+                        tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
+                        if tc_name.startswith("ON_"):
+                            break
+                    else:
+                        continue
+                    graph[c.name].add(other.name)
+                    loop_edges[(c.name, other.name)] = f"TI_{ct}->{card_types.get(other.name, 'MONSTER')}"
+                    _edge_weights[(c.name, other.name)] = match.discount
+        # 魔陷→怪兽回收路径（与 detect_closed_loops 一致）
+        for eff in c.effects:
+            for atom in eff.atoms:
+                if atom.type in ("RECOVER_TO_DECK", "RECOVER_TO_HAND", "RECOVER_TO_FIELD"):
+                    for scopes in atom.scopes_groups:
+                        for scope in scopes:
+                            if scope.scope_type == "EXACT_NAME":
+                                target_name = scope.value
+                                for other in deck:
+                                    if other.name == target_name and other.card_type.name in ("SPELL", "TRAP"):
+                                        graph[c.name].add(other.name)
+                                        loop_edges[(c.name, other.name)] = "TI_MONSTER->SPELL"
+        # 魔陷进墓事件（与 detect_closed_loops 一致）
+        if c.card_type.name in ("SPELL", "TRAP"):
+            st_events = []
+            if c.card_type.name == "SPELL":
+                st_events.append("SPELL_ACTIVATED_IN_GY")
+                if c.spell_type and c.spell_type.name in ("NORMAL", "QUICKPLAY", "RITUAL"):
+                    st_events.append("ON_SENT_TO_GY")
+            else:
+                st_events.append("TRAP_ACTIVATED_IN_GY")
+                if c.trap_type and c.trap_type.name in ("NORMAL", "COUNTER"):
+                    st_events.append("ON_SENT_TO_GY")
+            for sp_event in st_events:
+                for other in deck:
+                    if other.name == c.name:
+                        continue
+                    for o_eff in other.effects:
+                        tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
+                        if tc_name == sp_event or tc_name == "ON_ANY":
+                            from scoring.syn._ti_matching import _get_listener_specificity_discount
+                            tc = getattr(o_eff, 'trigger_constraint', None)
+                            disc = _get_listener_specificity_discount(tc_name, tc)
+                            if disc >= 0.44:
+                                graph[c.name].add(other.name)
+                                loop_edges[(c.name, other.name)] = f"TI_{ct}->{card_types.get(other.name, 'MONSTER')}"
+                                _edge_weights[(c.name, other.name)] = disc
+        # 灵摆闭环节点
+        if c.pendulum_scale is not None:
+            graph.setdefault(c.name + "@EXTRA", set())
+            graph[c.name].add(c.name + "@EXTRA")
+            loop_edges[(c.name, c.name + "@EXTRA")] = "TI_MONSTER->EXTRA_DECK"
+            graph.setdefault(c.name + "@PENDULUM_ZONE", set())
+            graph[c.name].add(c.name + "@PENDULUM_ZONE")
+            loop_edges[(c.name, c.name + "@PENDULUM_ZONE")] = "TI_MONSTER->PENDULUM_ZONE"
+            graph[c.name + "@PENDULUM_ZONE"].add(c.name + "@EXTRA")
+            loop_edges[(c.name + "@PENDULUM_ZONE", c.name + "@EXTRA")] = "TI_PENDULUM_ZONE->EXTRA_DECK"
+            if any(other.pendulum_scale is not None for other in deck if other.name != c.name):
+                graph[c.name + "@EXTRA"].add(c.name)
+                loop_edges[(c.name + "@EXTRA", c.name)] = "TI_EXTRA_DECK->MONSTER"
+
+    # DFS 找环，per-card 累计去重后 bonus
+    per_card: dict[str, float] = {c.name: 0.0 for c in deck}
+    all_cards = list(graph.keys())
+    for start in all_cards:
+        loops = _find_all_cycles(graph, start, set(), [], start, 3)
+        for loop in loops:
+            if len(loop) < 3:
+                continue
+            conservation = _loop_resource_conservation(loop, deck)
+            if conservation < 0.5:
+                continue
+            # 环最小边折扣（复用 detect_closed_loops 逻辑）
+            min_edge_discount = 1.0
+            for i in range(len(loop)):
+                from_node = loop[i]
+                to_node = loop[(i + 1) % len(loop)]
+                from_base = from_node.split("@")[0]
+                to_base = to_node.split("@")[0]
+                w = _edge_weights.get((from_base, to_base),
+                     _edge_weights.get((from_node, to_node),
+                     _edge_weights.get((from_base, to_node),
+                     _edge_weights.get((from_node, to_base), 0.35))))
+                if w < min_edge_discount:
+                    min_edge_discount = w
+            loop_value = 0.0
+            loop_value += 2.0 * 0.3 * min_edge_discount  # 位置溢价
+            loop_value += 2.0 * 0.15 * min_edge_discount  # 闭合溢价
+            types_in_loop = {card_types.get(n.split("@")[0], "MONSTER") for n in loop}
+            if len(types_in_loop) >= 2:
+                loop_value *= 1.10
+            if any("@EXTRA" in n for n in loop):
+                loop_value *= 1.0 + 0.20 * pendulum_stability
+            # 去重（框架 L12024）：位置溢价 ×(1 - min_edge_discount) 表示增量
+            dedup_factor = (1.0 - min_edge_discount)
+            per_card_value = loop_value * dedup_factor / max(len(loop), 1)
+            # 只加给环中卡（去掉 @ 后缀）
+            for node in loop:
+                base = node.split("@")[0]
+                if base in per_card:
+                    per_card[base] += per_card_value
+    return per_card
+
+
 def detect_closed_loops(card: Card, deck: list[Card]) -> float:
     """
     在SYN因果图中搜索有向闭环。
@@ -42,7 +255,7 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                     if other.name == c.name:
                         continue
                     from .ti_match import check_ti_match
-                    match = check_ti_match(atom, other)
+                    match = check_ti_match(atom, other, source_card=c)
                     if not match or match.discount < 0.44:
                         continue
                     # 额外守卫：只匹配监听型触发条件(ON_*)，排除 IGNITION/PASSIVE 等非监听型
@@ -140,6 +353,11 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
         loops = _find_all_cycles(graph, start, set(), [], start, 3)
         for loop in loops:
             if len(loop) >= 3:
+                # §5.9.1 资源守恒判据：产出≥消耗（用户批准的产出-消耗净值判据）
+                # 假环（泛用特召监听互相连接，无回收/苏生）守恒低→排除
+                conservation = _loop_resource_conservation(loop, deck)
+                if conservation < 0.5:
+                    continue
                 # ── 环边权重折扣：取环中所有边的最小 discount ──
                 # 泛用监听者参与环→拉低环的"特异性"，折扣环价值
                 min_edge_discount = 1.0

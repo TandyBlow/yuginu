@@ -20,16 +20,21 @@ class TiMatchResult:
         return self.is_match
 
 
-def check_ti_match(atom: AtomEffect, other_card: Card) -> TiMatchResult:
+def check_ti_match(atom: AtomEffect, other_card: Card, source_card: Optional[Card] = None) -> TiMatchResult:
     """
     检查atom的产出事件是否可触发other_card的任一效果。
 
     使用TI匹配表（§5.2 atom_matches_trigger）判断卡间因果。
     遍历atom产出的事件，在other_card的effects中查找匹配的trigger_condition。
 
+    §5.9.2 闭环scope验证：若other_card的触发条件含 TRIGGER_SOURCE_SCOPE，
+    则触发源卡（source_card，即atom所属的C）必须满足该scope，否则不构成因果边。
+    泛用监听者（纯爱妖精"纯爱妖精怪兽被特召时"）不再与任意特召卡连边。
+
     Args:
         atom: C的产出原子
         other_card: 目标卡X
+        source_card: 触发源卡C（atom所属卡），用于TRIGGER_SOURCE_SCOPE验证
 
     Returns:
         TiMatchResult: 含 is_match (是否匹配)、probability (触发概率)、
@@ -43,12 +48,17 @@ def check_ti_match(atom: AtomEffect, other_card: Card) -> TiMatchResult:
         for effect in other_card.effects:
             tc_name = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
             if tc_name == event:
+                # §2.4.2 / §5.9.2 TRIGGER_SOURCE_SCOPE：触发源卡C须满足X的scope约束
+                tc = getattr(effect, 'trigger_constraint', None)
+                if source_card is not None and tc and getattr(tc, 'constraint_type', '') == 'TRIGGER_SOURCE_SCOPE' and tc.scope:
+                    from scoring.syn._scope_match import _trigger_source_scope_matches
+                    if not _trigger_source_scope_matches(source_card, tc.scope):
+                        continue
                 # ── listener_specificity 折扣（跟 TI 一致的逻辑）──
                 # 泛用 ON_SUMMON/ON_SPECIAL_SUMMON 监听者（无 scope）→ ×0.35
                 # 有 scope 约束的监听者 → ×0.51~0.85
                 # 固有特异触发 → ×0.87~1.0
                 from scoring.syn._ti_matching import _get_listener_specificity_discount
-                tc = getattr(effect, 'trigger_constraint', None)  # 单数
                 discount = _get_listener_specificity_discount(tc_name, tc)
 
                 # 估算触发概率

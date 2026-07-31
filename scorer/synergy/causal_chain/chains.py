@@ -6,7 +6,7 @@ from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, L
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 
-from .closed_loops import detect_closed_loops
+from .closed_loops import detect_closed_loops, calculate_loop_bonus_per_card
 
 ATOM_TO_EVENT: dict[str, str] = {
     k: v[0] for k, v in ATOM_TO_EVENTS.items() if v
@@ -71,18 +71,28 @@ def _dfs_chain(current: Card, target: Card,
     visited.discard(current.name)
 
 
+_per_card_loop_cache: dict[frozenset, dict[str, float]] = {}
+
+
+def _get_loop_bonus_map(deck: list[Card]) -> dict[str, float]:
+    """按卡组缓存 calculate_loop_bonus_per_card 结果（每卡组只算一次）"""
+    key = frozenset(c.name for c in deck)
+    if key not in _per_card_loop_cache:
+        _per_card_loop_cache[key] = calculate_loop_bonus_per_card(deck)
+    return _per_card_loop_cache[key]
+
+
 def calculate_chain_bonus(card: Card, deck: list[Card], max_depth: int = 3) -> float:
     """
-    计算C在D中的因果链bonus。
+    计算C在D中的闭环bonus（框架 §5.9 P54-ARCH-2）。
 
-    NOTE: 当前禁用——detect_closed_loops 的图构建在非闭环卡组中产生
-    不可靠结果。框架 §5.9 的闭环检测设计正确，但需要图边重建逻辑
-    （scope-aware matching + 排除非监听型触发条件）的完整重构。
-    待 TI+TO 区分度达标后回来修复。
-
-    P54-ARCH-2: 闭合环检测——3+卡有向闭环。
+    §5.9.4: loop_bonus 加到每张环中卡的 SYN——反映"这张卡在闭环中占据
+    不可替代的位置"。§5.9.5: loop_bonus 是增量（减去已由成对 TI/TO 捕获
+    的部分），通过 calculate_loop_bonus_per_card 的 dedup_factor 实现。
+    非环中卡返回 0。
     """
-    return 0.0
+    loop_map = _get_loop_bonus_map(deck)
+    return loop_map.get(card.name, 0.0)
 
 
 # ===== P54-ARCH-2: 资源循环闭合环检测 =====
