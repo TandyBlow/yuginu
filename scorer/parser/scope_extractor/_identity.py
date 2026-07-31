@@ -31,20 +31,25 @@ def _extract_identity_scopes(text, card):
 
     # EXACT_NAME — 仅当「名称」不是字段引用时才添加
     # P56-FIX-4修复：「XX」怪兽/「XX」卡=字段引用，不是精确卡名
+    # 补充：允许召唤方式修饰词（「XX」超量怪兽/「XX」同调怪兽/「XX」XYZ怪兽 等）——修正把字段引用误提成精确卡名
+    _ARCHETYPE_AFTER_RE = re.compile(
+        r'(?:超量|XYZ|同调|融合|连接|链接|仪式|灵摆|同步)?(怪兽|卡(?!组|片)|魔法|陷阱)')
     for m in re.finditer(r'「([^」]+)」', text):
         name = m.group(1)
         if name != card.name and name not in archetype_ref_names:
-            # 检查后面是否紧跟"怪兽"/"卡" → 字段引用
-            after = text[m.end():m.end()+5]
-            if re.match(r'(?:怪兽|卡|魔法|陷阱)', after):
-                # 「XX」怪兽 / 「XX」卡 = 字段引用，非精确卡名
+            # 检查后面是否紧跟"怪兽"/"卡"/"魔法"/"陷阱"（允许召唤方式修饰词） → 字段引用
+            after = text[m.end():m.end()+10]
+            card_type_m = _ARCHETYPE_AFTER_RE.match(after)
+            if card_type_m:
+                # 「XX」怪兽 / 「XX」超量怪兽 / 「XX」卡 = 字段引用，非精确卡名
                 if name not in archetype_ref_names:
                     archetype_ref_names.add(name)
+                    ct = card_type_m.group(1)
                     # 区分ARCHETYPE_CARD（"字段卡"含魔陷） vs ARCHETYPE_MONSTER（"字段怪兽"仅怪兽）
-                    if re.match(r'卡(?!组|片)', after):
+                    if ct == '卡':
                         # 「XX」卡 → ARCHETYPE_CARD（含怪兽+魔法+陷阱，范围更广）
                         primary.append(ScopeCondition(scope_type="ARCHETYPE_CARD", value=name))
-                    elif re.match(r'怪兽', after):
+                    elif ct == '怪兽':
                         # 「XX」怪兽 → ARCHETYPE_MONSTER（仅字段怪兽，范围较窄）
                         primary.append(ScopeCondition(scope_type="ARCHETYPE_MONSTER", value=name))
                     else:
