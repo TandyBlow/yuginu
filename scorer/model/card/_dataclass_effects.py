@@ -119,6 +119,9 @@ class Effect:
     trigger_condition: TriggerCondition = TriggerCondition.UNKNOWN
     compound_trigger: Optional[CompoundTrigger] = None
     alternative_trigger: Optional[AlternativeTrigger] = None
+    # §2.3 行755: 当alternative_trigger非空，此字段取总窗口最大的子选项的枚举（向后兼容fallback）
+    # trigger_condition本身保持 ON_ANY（alt-trigger sentinel，多个消费方依赖）
+    alt_largest_window_enum: Optional[TriggerCondition] = None
     trigger_constraint: Optional[TriggerConstraint] = None
     timing_word: TimingWord = TimingWord.IF
     targets_how: TargetType = TargetType.NOT_APPLICABLE
