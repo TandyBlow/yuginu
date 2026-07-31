@@ -26,9 +26,10 @@ from ._self_destruct import _extract_self_destruct_consequence
 from ._annotate import _annotate_return_position, annotate_data_source, _annotate_source_locations_and
 from parser.atom_missing import _extract_missing_atoms
 
-def extract_atoms(text: str, card: Card, condition_text: str = "") -> list[AtomEffect]:
+def extract_atoms(text: str, card: Card, condition_text: str = "", trigger_condition=None) -> list[AtomEffect]:
     """从效果文本中提取所有原子效果
     P54-ARCH-3: 照应词指代链解析——在scope提取前解析"那些怪兽"等指代
+    trigger_condition: 所属Effect的触发条件（补充19：PASSIVE类不提取NEGATE原子）
     """
     atoms: list[AtomEffect] = []
 
@@ -54,7 +55,7 @@ def extract_atoms(text: str, card: Card, condition_text: str = "") -> list[AtomE
     _extract_atoms_d(atoms, text, card, is_negate, condition_text, _original_text, _anaphoric_pos)
     _extract_atoms_e(atoms, text, card, is_negate, condition_text, _original_text, _anaphoric_pos)
     _extract_atoms_f(atoms, text, card, is_negate, condition_text, _original_text, _anaphoric_pos)
-    _extract_atoms_g(atoms, text, card, is_negate, condition_text, _original_text, _anaphoric_pos)
+    _extract_atoms_g(atoms, text, card, is_negate, condition_text, _original_text, _anaphoric_pos, trigger_condition)
     _extract_atoms_h(atoms, text, card, is_negate, condition_text, _original_text, _anaphoric_pos)
     _extract_atoms_i(atoms, text, card, is_negate, condition_text, _original_text, _anaphoric_pos)
     _extract_atoms_j(atoms, text, card, is_negate, condition_text, _original_text, _anaphoric_pos)
@@ -98,9 +99,9 @@ def extract_atoms(text: str, card: Card, condition_text: str = "") -> list[AtomE
 # P55-ARCH-4: parse_atoms 别名，与 spec 文档中的函数名一致
 
 
-def parse_atoms(text: str, card: Card) -> list[AtomEffect]:
+def parse_atoms(text: str, card: Card, trigger_condition=None) -> list[AtomEffect]:
     """parse_atoms 是 extract_atoms 的别名（P55-ARCH-4 spec 文档使用此名称）。"""
-    return extract_atoms(text, card)
+    return extract_atoms(text, card, trigger_condition=trigger_condition)
 
 
 def _is_negate_context(text: str) -> bool:

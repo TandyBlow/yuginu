@@ -27,11 +27,12 @@ def _extract_effect_atoms(eff: Effect, card: Card, text: str, eid: int) -> None:
     # P??-FIX: 使用effect_text（去除了cost部分）而非原始text进行原子提取，
     # 避免cost动词（如"丢弃"）在原子提取中被误匹配为效果原子
     # 传入condition_text供隐式来源推断（如"以...墓地...为对象才能发动。那只怪兽特殊召唤"）
-    eff.atoms = extract_atoms(eff.effect_text if eff.effect_text else text, card, condition_text=eff.condition_text)
+    eff.atoms = extract_atoms(eff.effect_text if eff.effect_text else text, card,
+                              condition_text=eff.condition_text, trigger_condition=eff.trigger_condition)
 
     # P??-FIX: 从 optional_effect_text（"那之后，可以"拆分出的后半段）中提取原子
     if eff.optional_effect_text:
-        opt_atoms = extract_atoms(eff.optional_effect_text, card)
+        opt_atoms = extract_atoms(eff.optional_effect_text, card, trigger_condition=eff.trigger_condition)
         eff.atoms.extend(opt_atoms)
 
     for a in eff.atoms:
