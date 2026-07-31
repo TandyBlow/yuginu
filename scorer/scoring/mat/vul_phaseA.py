@@ -79,7 +79,8 @@ def _vul_phaseA(card, opp, profile, ctx, score):
                 co_linked_survival_bonus = P_co_linked_val * 0.8
                 if has_co_linked_battle_protect:
                     co_linked_survival_bonus += P_co_linked_val * 0.3
-                score += co_linked_survival_bonus
+                # spec §6.3 P22: 最终加成 = base × 1.5（上限约 +0.84，加成适度）
+                score += co_linked_survival_bonus * 1.5
     else:
         # 非链接怪兽：LINK不能守备惩罚不适用
         pass
