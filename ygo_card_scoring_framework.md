@@ -162,6 +162,32 @@
 >
 > 新增导航锚点：§2.6 pendulum_effect_pipeline（P57-ARCH-1）、§2.4 ON_EFFECT_TARGETING trigger family（P57-ARCH-2）、§2.4 FIELD_STAT_COMPARISON TriggerConstraint（P57-ARCH-3）、§5.9 pendulum_resource_loop（P57-ARCH-4）、§2.4.2 SELF_IN_PENDULUM_ZONE（P57-FIX-1）、§2.3.1 pendulum_spell_speed（P57-FIX-1）、§3.2.1 SELF_DESTRUCT_AS_CONSEQUENCE /AA（P57-FIX-2）、§3.4.1 post_success_self_destruct（P57-FIX-2）、§2.3.2 META_COUNTER_PROTECTION（P57-FIX-3）、§3.2.1 EE META_COUNTER_PROTECTION（P57-FIX-3）、§5.5 R22 SelfSacrificingProtector（P57-FIX-4）、§6 pendulum_matchup_factor（P57-FIX-5）、§2.5 PER_ZONE_ENTRY_ONE_TIME_USE（P57-FIX-6）、§3.4 pendulum_scale_score归属澄清（P57-FIX-6）、§5 pendulum_scale_synergy（P57-FIX-6）、§4.1.1 pendulum_ISD_two_stage（P57-FIX-7）、§〇 design_principle_4 pendulum_clarification（P57-FIX-8）
 >
+> **最新更新 (P58)**：以「框架-代码一致性审计」驱动的一致性对齐与类型3留白定案——
+>
+> 本轮为框架-代码一致性审计（110 发现，详见项目 `docs/tasks/framework-code-consistency-audit.md`）的收尾：审计优先级 P0/P1/P2 已在前序补丁落地；本补丁把审计后仍开放的类型 1/2 对齐项全部补齐，并对类型 3 留白/矛盾逐一定案。
+>
+> **🟢 决策定案（类型3留白/矛盾，均已取得用户同意）**：
+> ①**SYN 聚合最终 sigmoid 重标定文档化**（§5.7·P58-1·全局）——§5.7 权威公式为 `5 + TI_norm + TO_norm - NS_norm + role_score×0.3 + trait_synergy×2 + self_link_zone_synergy`，TI/TO 系数为 1.0，直接 clamp[0,10]。代码实现在此基础上附加变更日志已文档化的扩展项（cost_bonus/chain_bonus/combo_bonus/pendulum_scale_bonus/meta_synergy_bonus），并在聚合末尾套用**最终 sigmoid** `10/(1+exp(-0.5×(x-5)))` 作重标定。最终 sigmoid 框架正文无定义，属代码先行——现定案为文档化重标定（保留），同时明确 TI/TO 系数必须为 1.0（代码原 ×2.5 无框架依据，已删）。
+> ②**Effect.trigger_condition 向后兼容 fallback 哨兵**（§2.3·P58-2·~500+卡）——框架 §2.3 规定：alt-trigger 效果非空时，`trigger_condition` 取「总窗口最大的子选项的枚举」作向后兼容 fallback。但代码/消费方（ACC 陷阱 ISD +1.0、combo_search allow-list、SYN role/trait 判断等 5 处）依赖 `ON_ANY` 作为「存在 alt-trigger」哨兵。定案：`trigger_condition` 保留 `ON_ANY` 哨兵语义不变；新增字段 `alt_largest_window_enum` 承载框架规定的最大窗口子选项枚举。消费方按哨兵语义继续工作，框架 fallback 值存入新字段。
+> ③**ON_CHAIN 连锁窗口公式定案**（§3.3·§2.4·P58-3）——框架 §3.3 概率表「连锁X以上」= `0.7 - 0.1×(X-2)`（链2=0.7/链3=0.6/链4=0.5），与 §2.4 枚举表的 `1/(X+2)`（链2≈0.25）矛盾。定案：**§3.3 为权威**（专表，数值高），采用 `0.7 - 0.1×(X-2)` 并 clamp ≥0.05；§2.4 的 `1/(X+2)` 行作废。
+> ④**§5.2「发动了效果/卡」表行标注为框架留白**（§5.2·P58-4）——表行 `发动了效果/卡 | ON_ACTIVATION, ON_OTHER_CARD_ACTIVATE` 是孤儿行：框架原子目录无任何「发动效果」产出型原子（NEGATE_* 是响应而非产出），事件全集亦无这两个事件。定案：维持现状不改代码（NEGATE 系列映射 [] 的注释正确），该行标注留白待补。
+> ⑤**Legacy 回退解析器逐句分类文档化**（§2.7·P58-5·~500+卡）——框架 §2.7 规定首段-only cost 判定；代码实现扩展为全句扫描 + 4 个守卫（对手支付LP、攻击宣言、`才能特殊召唤`、COST_SELF_LP_HALF 非首句）。定案：保留代码行为（守卫解决真实旧卡文本，比首段-only 更准），逐句分类作为 §2.7 的扩展规则文档化。
+> ⑥**IGNITION VUL 整分替换不落地（P1-5 一致性）**（§6.3·P58-6）——框架 P48「all-ignition 怪兽最终 VUL = gy_vul ≈ 1.3」与 P1-5 决策（VUL 保持 5.0 基底多阶段离散架构）冲突。定案：维持离散架构，`×0.20` 去除折扣（`vul_phaseD.py` 离散桶）为已对齐部分，整分替换不落地。
+>
+> **🟢 一致性对齐确认（类型1/2 已按框架修）**：
+> ⑦**COST_DISCARD_WITH_* 五子类型接线**（§3.2.2）——枚举已有（`_enums_cost.py`），补惩罚表（SPECIFIC -3.0 / WITH_ATTRIBUTE -2.8 / WITH_RACE -2.8 / WITH_ARCHETYPE -2.9 / WITH_TYPE -2.7）+ 提取器丢弃分支限定符探测（「」卡名/属性/种族/字段/怪兽·魔法·陷阱词）。
+> ⑧**PASSIVE 上下文不提取 NEGATE**（§补充19）——`_extract_negate` 加 `trigger_condition` 参数，PASSIVE/PASSIVE_SUBSTITUTE/PENDULUM_SCALE_PASSIVE 早退。
+> ⑨**ON_DESTROYED_BY_OPPONENT 合并键 0.30 + OR 复合 0.513**（§2.4.0.3）——补合并键；文本同时列战斗+效果破坏路径时按 OR 复合 `1-(1-0.35)×(1-0.25)=0.513`。
+> ⑩**「那之后」无「可以」拆分 + ×0.85**（§2.6 规则5b/c）——无「可以」的「那之后」后段同样拆分并赋 sequential_dependency_discount=0.85（前后段均必发）。
+> ⑪**通常怪兽风味文本关键词预扫描 → UNKNOWN effect**（§2.6）——预扫描命中关键词时创建 `trigger_condition=UNKNOWN` 的 Effect 保留审查机会，仅 0 命中时 `return []`。
+> ⑫**ISD 等级档对齐 + Lv7+ 检索密度**（§4.1.1）——Lv1-4=10.0 / Lv5-6=7.0 / Lv7-9=4.0 / Lv10+=3.0；Lv7+ 自跳卡用 `min(10.0, 4.0 + 6.0×密度×3)` 检索密度公式。
+> ⑬**XYZ_CHANGE 路径接入额外卡组 ISD_ED**（§4.1.2）——`ISD_ED = max(material_availability×10, ISD_XYZ_CHANGE=9.5)`。
+> ⑭**COND 除外状态 -1.5 + 场上条件五档**（§4.3/4.3.1）——补「这张卡在除外状态…才能发动」表行；种族/属性/字段/XYZ·同调·融合/等级五档，按 D 密度 relief 减扣。
+> ⑮**VUL 三项对齐**（§6.3）——高身板只计 DEFENSIVE_BURDEN（删 `vul_phaseA` 无依据正项）；GY 脆弱性通用路径系数 ×2.0（≈1.3）；co_link ×1.5（上限 0.84）。
+> ⑯**retention 类型安全 + AlternativeTrigger 逐子选项 spell_speed**（§7·§2.4.3）——`constraint_type`/`TimingWord` 正确比较；各子选项独立判定 SS，Quick Effect 关键词→SS2。
+>
+> **补丁号对齐说明**：代码引用 P58~P92（P58 约束类型、P59 PLACE 方向乘数、P60-TI-ALIGN 触发对齐、P61~P92 等）超前于本框架形式化 changelog（至 P57）。自本补丁起框架与代码补丁号衔接；P59~P92 的具体超前实现另行同步，本补丁聚焦审计收尾定案。
+>
 > **上版更新 (P50)**：以「罪 虹龙」全维度覆盖分析驱动的状态约束架构修复——
 > 
 > **🔴 架构级修复 (6项)**：
@@ -753,6 +779,11 @@ Effect {
     is_quick_effect: bool        # 是否诱发即时效果
     spell_speed: int             # 1=通常, 2=速攻/陷阱/诱发即时, 3=反击, 0=不进入连锁
     trigger_condition: Enum      # 触发条件类型（见 §2.4）。若alternative_trigger非空，此字段取alternative_trigger中总窗口最大的子选项的枚举（用于向后兼容的fallback）
+    # ===== P58-2（定案）：向后兼容 fallback 哨兵 =====
+    # 代码中 trigger_condition 保留 ON_ANY 作为「存在 alt-trigger」的哨兵（5 处消费方依赖：ACC 陷阱 ISD +1.0、
+    # combo_search allow-list、SYN role/trait 判断等）；框架规定的「最大窗口子选项枚举」存入新增字段
+    # alt_largest_window_enum（见下）。两值可不同——消费方按哨兵语义工作，框架 fallback 值单独存储。
+    alt_largest_window_enum: Enum | None  # P58-2新增：alt-trigger 非空时，alternative_trigger 中总窗口最大的子选项的枚举（框架 §2.3 fallback 语义的实际载体）
     compound_trigger: CompoundTrigger | None      # 复合触发（见 §2.4.1）
     alternative_trigger: AlternativeTrigger | None  # P47新增·双事件OR触发（见 §2.4.3·P47-GAP-1修复）。若为None→传统单枚举触发模式。若非空→包含≥2个独立触发选项的OR组合
     trigger_constraint: TriggerConstraint | None  # 触发附加约束（见 §2.4.2）
@@ -2837,6 +2868,11 @@ def legacy_fallback_parse(effect_text, C):
         # 第一段不是已知cost动词→整段当作effect
         cost_text = ""
         effect_text = '。'.join(segments) + '。'
+    # ===== P58-5（定案）：逐句分类扩展 =====
+    # 代码实现（legacy_parser/parse_apply.py）将上述「首段-only」规则扩展为全句扫描：对每句独立用
+    # COST_VERB_PATTERNS 分类，并带 4 个守卫：(1) 对手支付LP/攻击宣言的保护；(2) 「才能特殊召唤」规则句保护；
+    # (3) COST_SELF_LP_HALF 非首句不算 cost；(4) 效果动词优先于后置 cost 动词。此扩展解决真实旧卡多句文本
+    # 的 cost/effect 边界（比首段-only 更准），作为本规则的扩展层保留。
     
     # Step 4：判定is_mandatory（P52-FIX-9）
     # 旧卡IGNITION效果→默认可选（非必发）
@@ -6258,7 +6294,7 @@ group_quality = min(各scope类型乘数) × 复合惩罚因子
 | 对手发动魔法卡时（ON_OTHER_CARD_ACTIVATE + SPELL_ONLY） | 0.30 | 对方回合中仅魔法卡发动。= 0.40 × 0.75 |
 | 对手发动陷阱卡时（ON_OTHER_CARD_ACTIVATE + TRAP_ONLY） | 0.28 | 对方回合中仅陷阱卡发动。= 0.40 × 0.70 |
 | 对手发动怪兽效果时（ON_OTHER_CARD_ACTIVATE + MONSTER_EFFECT_ONLY） | 0.34 | 对方回合中仅怪兽效果发动。= 0.40 × 0.85 |
-| 连锁X以上 | 0.7 - 0.1 × (X-2) | 数值型连锁约束。"连锁2以上"=0.7，"连锁3以上"=0.6，"连锁4以上"=0.5，"连锁5以上"=0.4 |
+| 连锁X以上 | 0.7 - 0.1 × (X-2) | 数值型连锁约束。"连锁2以上"=0.7，"连锁3以上"=0.6，"连锁4以上"=0.5，"连锁5以上"=0.4 | **P58-3（定案）**：本行为权威公式（相对 §2.4 枚举表的 1/(X+2) 冲突已裁决：§3.3 专表优先）。实现 clamp ≥0.05（X=9 时公式归 0）。 |
 | 连锁触发的效果响应（WHEN_CHAINING_TO_CARD_EFFECT·P27新增·GAP-3） | 0.39 | 描述型连锁触发：在对方发动卡/效果时连锁发动，chain link≥2（不能在CL1发动），总是响应对方。= ON_OTHER_CARD_ACTIVATE窗口(0.40) × 必须在连锁上的概率(0.65) × 响应对方的折扣(0.90) × 触发描述型频率折扣(0.85) ≈ 0.199，再×可主动触发修正(×1.5→上限1.0) = 0.298 → 保守取0.39（修正：在对手回合对方发动卡/效果时，CL≥2的概率高于50%） |
 | 除外触发（ON_BANISHED，泛用无来源限定） | 0.30 | **P25新增·GAP-5**：任意区域被除外时的泛用窗口。被动的离场类事件，由对手的除外系去除或自身的除外代价触发 |
 | 从手卡除外（ON_BANISHED_FROM_HAND） | 0.22 | 手卡除外事件较场上除外更罕见（常见场景："墓穴的指名者"、自身代破从手卡除外） |
@@ -10305,7 +10341,7 @@ for each X in D (X ≠ C):
 | 抽了卡 | ON_DRAW |
 | 丢弃了卡 | ON_DISCARD |
 | 解放了怪兽 | ON_TRIBUTED |
-| 发动了效果/卡 | ON_ACTIVATION, ON_OTHER_CARD_ACTIVATE |
+| 发动了效果/卡 | ON_ACTIVATION, ON_OTHER_CARD_ACTIVATE | **P58-4（留白标注）**：此行为孤儿行——框架原子目录无任何「发动效果」产出型原子（NEGATE_* 是响应而非产出，不映射），事件全集亦无 ON_ACTIVATION/ON_OTHER_CARD_ACTIVATE 两事件。代码维持现状（NEGATE_* 映射 [] 的注释正确）。若补实现需先新增窄化激活原子（如 ACTIVATE_SPELL/TRAP）并配 sub_type 过滤防稠密假环。 |
 | 检索了卡（卡加入手卡） | ON_ADDED_TO_HAND（需额外添加此触发类别） |
 | 特殊召唤自身 | ON_SPECIAL_SUMMON（且目标范围包含 C） |
 | 生成了衍生物 | ON_SPECIAL_SUMMON |
@@ -12109,6 +12145,14 @@ SYN = clamp(
     + self_link_zone_synergy
     , 0, 10
 )
+
+# ===== P58-1（定案）：聚合层最终 sigmoid 重标定 =====
+# 代码实现另附加变更日志已文档化的扩展项：cost_bonus（P45-DIV-2/P52-ARCH-2）、
+# chain_bonus（=loop_bonus，P54-ARCH-2/§5.9.5 去重）、combo_bonus（补充3.4）、
+# pendulum_scale_bonus（P57-FIX-6）、meta_synergy_bonus（§5.10，集成权重为框架留白）。
+# 聚合末尾套用最终 sigmoid：syn = 10 / (1 + exp(-0.5 × (raw_syn - 5)))，作为 0~10 分尺度的
+# 非线性重标定（防止 raw 常超 10 被 clamp 饱和、丧失区分度）。此为框架正文原先无定义的
+# 代码先行项，P58-1 定案为文档化重标定（保留）。TI/TO 系数必须为 1.0（无 ×2.5 依据）。
 ```
 
 ---
