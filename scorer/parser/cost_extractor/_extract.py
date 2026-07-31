@@ -12,6 +12,10 @@ def _extract_threshold_costs(text):
     # 对于等级阈值，使用更宽松的匹配(等级通常为个位数)
     # 模式1: "解放怪兽直到攻击力·守备力合计变成10000以上为止"
     # 模式2: "攻击力·守备力合计直到10000以上为止把自己场上怪兽解放"
+    #
+    # 语境修正（P2-CVT-FIX）: 仅"解放"动作是阈值成本，排除"丢弃/送去墓地"等非解放动作。
+    # 旧条件 ('解放' in text or '把' in text) 把"把等级合计直到8以上的手卡机械族怪兽丢弃"误判为解放成本。
+    _is_tribute_ctx = ('解放' in text) and not ('丢弃' in text or '送去墓地' in text or '送入墓地' in text)
     thresh_match = re.search(
         r'(?:攻击力|守备力|ATK|DEF).{0,30}?(?:合计|之和)?.{0,20}?(\d{4,})(?:以上|为止)', text)
     if not thresh_match:
@@ -20,7 +24,7 @@ def _extract_threshold_costs(text):
             r'等级.{0,20}?(?:合计|之和)?.{0,15}?(\d+)(?:以上|为止)', text)
     if thresh_match:
         threshold_val = int(thresh_match.group(1))
-        if threshold_val > 0 and ('解放' in text or '把' in text):  # 有效阈值且在解放语境中
+        if threshold_val > 0 and _is_tribute_ctx:  # 有效阈值且在解放语境中
             # 推断threshold_type
             if '攻击力' in text and '守备力' in text:
                 th_type = "ATK_DEF_SUM"
@@ -49,6 +53,23 @@ def _extract_threshold_costs(text):
                                  availability_factor=av, condition_rarity_penalty=rp,
                                  threshold_converge=tc_info))
             has_threshold_cost = True
+    else:
+        # P45-GAP-4: COST_TRIBUTE_VARIABLE——等级解放但无具体数字阈值
+        # 如"等级合计直到变成仪式召唤的怪兽的等级以上为止，把自己的手卡·场上的怪兽解放"
+        # N_expected = ceil(target_ritual_level / expected_field_monster_level)，默认中位数4
+        # 若文本含"解放" + "等级合计/等级以上"且未匹配数字阈值 → 变解放成本
+        var_match = re.search(
+            r'等级合计.{0,30}以上为止.{0,20}解放', text)
+        if var_match and _is_tribute_ctx:
+            # 目标等级：尝试从"仪式召唤的怪兽的等级"提取目标等级（如 Lv8→8）
+            target_lv = 8  # 默认仪式目标等级（框架 §3.2.2 例）
+            tl_match = re.search(r'等级(?:为|是)?(\d+)', text)
+            if tl_match:
+                target_lv = int(tl_match.group(1))
+            n_exp = max(1, (target_lv + 3) // 4)  # ceil(target/4)，默认场上等级中位数4
+            costs.append(CostAtom(type="COST_TRIBUTE_VARIABLE", quantity=n_exp,
+                                 availability_factor=0.85 * min(1.0, n_exp / 5.0),
+                                 condition_rarity_penalty=0.15 + 0.05 * (n_exp // 2)))
 
     # P53-ARCH-6: COUNT_MULTIPLY——数量×系数阈值检测
     # 模式: "墓地的爬虫类族怪兽数量×500" → 数量×系数≥X

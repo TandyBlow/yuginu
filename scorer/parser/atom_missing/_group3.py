@@ -172,8 +172,9 @@ def _extract_atoms_group3(atoms, text, card, original_text, existing, scopes):
     if re.search(r'原本卡名是「([^」]+)」的', text):
         atoms.append(AtomEffect(type='NAME_CHANGE', base_value=1.0,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
-    # 合计直到N以上
-    m = re.search(r'(?:合计|总计|攻击力合计|守备力合计).{0,10}直到(\d+)以上', text)
-    if m:
-        atoms.append(AtomEffect(type='COST_TRIBUTE_VARIABLE_EXPECTED', base_value=1.5,
-                                data_source_layer='L0_TEXT_EXTRACTABLE'))
+    # 合计直到N以上 —— 移交给 cost_extractor 的 COST_TRIBUTE_THRESHOLD 处理
+    # 框架 §3.2.2 定义这是负成本（-2.0×N_expected×converge_factor），
+    # 旧实现在此处误加正收益原子 COST_TRIBUTE_VARIABLE_EXPECTED(+1.5)，
+    # 与 cost_extractor 的负成本并存叠加，同一效果既加分又扣分——已删除。
+    # 注意：cost_extractor._extract_threshold_costs 需在 cost 语境（含"解放"）中才匹配，
+    # 若此处文本确为成本语境则必被 cost_extractor 覆盖，无需本原子。

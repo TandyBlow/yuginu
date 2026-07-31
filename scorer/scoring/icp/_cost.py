@@ -29,6 +29,8 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
         "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": -2.0,
         # P53-ARCH-6: 阈值收敛cost
         "COST_TRIBUTE_THRESHOLD": -2.0,  # 每单位期望解放的基础值
+        # P45-GAP-4: 可变解放cost（等级合计解放，quantity=N_expected）
+        "COST_TRIBUTE_VARIABLE": -2.0,   # 每单位期望解放的基础值，×quantity=N_expected
         # P50-FIX-8: 从卡组除外指定卡名
         "COST_BANISH_FROM_DECK_NAMED": -3.5,
         # cost动词模式表: COST_SELF_LP_HALF / COST_SEND_SELF_TO_GY / COST_SEND_SELF_TO_GY_FROM_HAND
