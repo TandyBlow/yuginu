@@ -12,6 +12,8 @@ from utils import clamp
 
 
 from ._effect_icp_core import calculate_effect_icp
+from ._effect_icp_post import _accumulate_costs_icp
+from ._effect_icp_mult import _compute_effect_multipliers
 from ._body_stats import _calculate_battle_stat_icp, normal_monster_icp_path
 from ._cost_as_effect_detect import _detect_cost_as_effect
 from ._shared_resource import _shared_resource_penalty
@@ -37,6 +39,23 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
             return normal_monster_icp_path(card)
 
     total = 0.0
+
+    # §7 EFF分子复用：累计本卡ICP中已扣的cost总额（负值），供EFF分子加回避免双重扣分
+    # 路径与calculate_effect_icp内部的_accumulate_costs_icp完全一致（含timing/freq折扣）
+    card.icp_cost_total = 0.0
+    for _eff in list(card.effects) + list(card.pendulum_effects):
+        if _eff.trigger_condition in (
+            TriggerCondition.RITUAL_CONDITION,
+            TriggerCondition.SUMMON_RULE,
+            TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
+            TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
+            TriggerCondition.USE_RESTRICTION,
+        ):
+            continue
+        if not _eff.costs:
+            continue
+        (_fq, _tm, _sm, _tw, _mm) = _compute_effect_multipliers(_eff, card)[:5]
+        card.icp_cost_total += _accumulate_costs_icp(_eff, card, _tm, _fq)
 
     # === 怪兽效果（含P45 CHOOSE_ONE max聚合） ===
     # 先计算所有效果的ICP，再按choose_one_group_id分组

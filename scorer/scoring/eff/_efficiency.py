@@ -4,7 +4,7 @@ import re
 from typing import Optional
 
 from model.card import Card, CardType, MonsterType, TrapType, TriggerCondition
-from utils import clamp, converge_factor_for_threshold
+from utils import clamp
 from probability_tables import STAT_EXPECT
 
 from ._delay import _calculate_delay_discount
@@ -40,55 +40,31 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     # ========== 1. 收益 ==========
     # icp_raw is passed from caller per spec signature calculate_efficiency(C, icp_raw)
 
+    # §7 L13182: ICP_raw 中已扣费用（cost_atom 为负值），需从分子剔除避免双重扣分。
+    # ICP_raw_ex_cost = ICP_raw - Σ(cost_atom.value)。
+    # ICP的cost扣减已在calculate_icp中累计到card.icp_cost_total（负值），分子加回。
+    cost_deduction = getattr(card, 'icp_cost_total', 0.0)
+    raw_benefit_base = icp_raw - cost_deduction  # 加回已扣cost（cost_deduction为负→实际为加）
+
     # P13: 延迟收益折现
     delay_discount = _calculate_delay_discount(card)
-    raw_benefit = icp_raw * delay_discount
+    raw_benefit = raw_benefit_base * delay_discount
 
-    # ========== 2. 显式cost（现有逐原子模型）==========
+    # ========== 2. 显式cost（已由ICP分子扣除，此处不再重复计入分母） ==========
+    # §7 L13183-13185: COST_DISCARD/COST_TRIBUTE/COST_LP/COST_DESTROY_SELF/
+    #   COST_BANISH_SELF/COST_DETACH_XYZ_MATERIAL 等已在 ICP_raw 中作为 cost_atom 扣分，
+    #   分母只体现 ICP 未覆盖的成本（通召权/自肃/卡位/conditional_cost_penalty 等）。
     total_cost = 0.0
 
-    all_effects = list(card.effects) + list(card.pendulum_effects)
-    for eff in all_effects:
-        for cost in eff.costs:
-            cost_weights = {
-                "COST_TRIBUTE": 1.5, "COST_DISCARD": 1.0,
-                "COST_SEND_TO_GY": 1.0, "COST_BANISH": 1.5,
-                "COST_LP": 0.0005,
-                "COST_DETACH_XYZ_MATERIAL": 0.8,
-                "COST_DETACH_XYZ_MATERIAL_MULTI": 1.2,
-                "COST_RETURN_TO_HAND": 1.2,
-                "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": 2.0,
-                "COST_BANISH_FROM_HAND": 1.8, "COST_TRIBUTE_SELF": 1.0,
-                "COST_DESTROY_OWN": 1.2, "COST_REMOVE_COUNTERS": 0.3,
-                "COST_BANISH_SELF": 2.0,
-                "COST_BANISH_SELF_FROM_FIELD": 3.0,
-                "COST_BANISH_SELF_FROM_GY": 1.5,
-                "COST_TRIBUTE_THRESHOLD": 2.0,
-                "COST_BANISH_FROM_DECK_NAMED": 3.5,
-                "COST_SELF_LP_HALF": 4.0,
-                "COST_SEND_SELF_TO_GY_FROM_HAND": 2.0,
-            }
-            raw_cost = cost_weights.get(cost.type, 0.5) * cost.quantity
-            cost_effective = raw_cost * (1.0 + cost.condition_rarity_penalty) * (1.0 - min(cost.synergy_rebate, 0.40))
-            if cost.cost_as_effect_flag:
-                cost_effective *= card.eff_conditional_cost_discount
-            cost_effective *= max(cost.deckbuilding_availability, 0.1) * max(cost.gameplay_availability, 0.05)
-            if cost.threshold_converge is not None:
-                tc = cost.threshold_converge
-                cost_effective *= tc.N_expected
-                cost_effective *= converge_factor_for_threshold(tc.threshold_value)
-            if cost.type == "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY":
-                for sc in cost.scope_constraints:
-                    if sc.scope_type == "BATTLE_POSITION" and sc.value == "FACEUP":
-                        cost_effective *= 1.15
-                    if sc.scope_type == "CARD_TYPE" and sc.value in ("CONTINUOUS_ST", "CONTINUOUS_SPELL", "CONTINUOUS_TRAP"):
-                        cost_effective *= 1.12
-            if cost.type == "COST_BANISH_FROM_DECK_NAMED":
-                if cost.scope and cost.scope.scope_type == "EXACT_NAME":
-                    cost_effective *= 1.25
-            total_cost += cost_effective
-
     # ========== 3. 隐性cost：通召权消耗 ==========
+    # 框架 §7 对通召仅给 1.0 平加 + P37 祭品成本（Lv5+ 1.0/2.0/3.0）。
+    # 代码在此补充分档：Lv≤4 占通召权 +0.5、Lv≥5 +2.0——反映上级怪兽
+    # "通召权被占 + 祭品消耗"之外，高星卡还需要更多准备回合/配合的额外负担
+    # （框架留白，代码补全建模）。
+    # 额外卡 2.5 基准：框架 calculate_extra_deck_slot_cost 仅给卡位竞争（0.30~0.70），
+    # 未覆盖"素材消耗 + 额外卡组稀缺位"负担，代码以 2.5 基准补齐。
+    # 注意：slot_cost（calculate_extra_deck_slot_cost）只在 §4 raw_cost_flat 计入一次，
+    # 避免重复计数。
     if not card.requires_normal_summon:
         implicit_cost = 0.0
     elif card.card_type == CardType.MONSTER and card.level and card.level <= 4:
@@ -98,13 +74,11 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     else:
         implicit_cost = 0.0
 
-    # P47-SYSFIX-GAP18: 额外卡组出场成本
+    # 额外卡组出场成本（素材消耗 + 额外卡组稀缺位负担）
     if card.card_type == CardType.MONSTER and card.monster_type in (
         MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
     ):
-        extra_deck_cost = 2.5
-        extra_deck_cost += calculate_extra_deck_slot_cost(card)
-        implicit_cost += extra_deck_cost
+        implicit_cost += 2.5
 
     total_cost += implicit_cost
 
@@ -113,8 +87,7 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     # 基础卡位机会成本
     raw_cost_flat = 1.0
 
-    # 通召权占用（与上述implicit_cost中的通召权概念互补；此处保证1.0基线）
-    # 若implicit_cost已含通召权，此处不再重复——但spec明确加1.0，故保留
+    # 通召权占用（§7: 1.0 平加一次，唯一通召成本项）
     raw_cost_flat += (1.0 if card.requires_normal_summon else 0)
 
     # P52-FIX-5: conditional_cost_penalty（仅当deck不为None时，避免影响无deck调用）
