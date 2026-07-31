@@ -103,6 +103,10 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
                                 break
     if re.search(r'从游戏中除外的自己的卡.{0,10}(?:\d+张以上|存在的场合)', combined_text):
         total += 2.0
+    # §4.3: "这张卡在除外状态，[条件]的场合才能发动" → -1.5
+    # 区别于上一行"除外区的自己的卡"条件：此处限定"这张卡"自身处于除外状态
+    if re.search(r'这张卡在除外状态.{0,40}的场合才能发动', combined_text):
+        total += 1.5
     if re.search(r'对方场上有怪兽存在[，,].{0,10}自己场上没有怪兽存在的场合', combined_text):
         total += 1.5
     if re.search(r'将手卡全部丢弃才能发动|把手卡全部丢弃才能发动', combined_text):
