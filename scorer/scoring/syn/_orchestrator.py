@@ -119,7 +119,8 @@ def _sigmoid_normalize_to(to_raw: float) -> float:
 
 def _sigmoid_scale(x):
     import math
-    # 重校: chain_bonus 砍掉后 raw SYN ~3~8，以 5 为中点
-    # mid=5, k=0.5: x=3→2.7, x=5→5.0, x=8→8.2
-    mid, k = 5.0, 0.5
+    # P58重校: TI/TO ×2.5 移除后 raw SYN 分布整体下移（263卡样本: min=-1.83, p50=0.97, p75=2.39, p90=3.40, max=5.50）。
+    # mid=1.0 使典型卡（raw≈1.0）映射到 5.0，恢复框架 §5.7 基准5的语义（§5.7: SYN = clamp(5 + TI+TO-NS+... , 0, 10)）。
+    # mid=1.0, k=0.5: x=-1.83→2.4, x=0.97→5.0, x=3.4→7.7, x=5.5→9.1
+    mid, k = 1.0, 0.5
     return 10.0 / (1.0 + math.exp(-k * (x - mid)))
