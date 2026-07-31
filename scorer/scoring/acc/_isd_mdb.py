@@ -12,22 +12,19 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     """
     level = card.level or 4
     # P38·G5再分析: Lv1专属路径已由SEARCH_ACC通用范围匹配覆盖，ISD中无需Lv1分支
-    # Lv2保留0.5用于补偿低等级默认检索覆盖较少的场景
-    if level == 2:
-        level_isd_bonus = 0.5
-    else:
-        level_isd_bonus = 0.0
-    
+
     # spec §4.1.1: 特殊召唤怪兽基础ISD=3.0，会被后续SS_SELF路径(max 8.5~10.0)覆盖
     if card.cannot_be_normal_summoned:
         base = 3.0
     else:
         if level <= 4:
-            base = 9.5
+            base = 10.0
         elif level <= 6:
             base = 7.0
+        elif level <= 9:
+            base = 4.0
         else:
-            base = 5.0
+            base = 3.0  # Lv10+（神）需要3只祭品
     
     # P43-GAP-2: Spirit怪兽 ISD ×0.80 修正（spec §4.1.1）
     # Spirit怪兽每次出场仅持续1回合（结束阶段回手），下回合需重新消耗通召权
@@ -153,9 +150,8 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
         
         # 应用tribute_ease到base（仅影响上级召唤路径，自跳路径由后续max覆盖）
         # 按spec: ISD = base + (10.0 - base) × tribute_ease
-        # 其中base为未含tribute支援的原始值（Lv5-6=7.0, Lv7+=5.0）
+        # 其中base为未含tribute支援的原始值（Lv5-6=7.0, Lv7-9=4.0, Lv10+=3.0）
         base = base + (10.0 - base) * tribute_ease
-    base += level_isd_bonus
 
     return base, _isd_tribute_base, _tribute_ease_val
 from probability_tables import ZONE_OCCUPANCY_PROBS
