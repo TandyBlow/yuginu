@@ -4,7 +4,50 @@
 from typing import Dict, List, Optional, Set, Tuple
 from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
 from utils import clamp
+from ._search_util import _search_scope_allows_card_type, _search_scope_matches_card
 import re
+
+def _count_searchable_cards(card: Card, deck: List[Card]) -> int:
+    """统计D中能检索该卡的卡数（SEARCH原子scope匹配，每张卡计1）。
+
+    spec §4.1.1 Lv7+行: ISD = min(10.0, 4.0 + 6.0 × (D中能检索此卡的卡数/max(D中怪兽总数,1)) × 3)。
+    复用SEARCH_ACC的scope匹配逻辑（_search_main._scope_matches_card）。
+    """
+    card_type_name = card.card_type.name
+    count = 0
+    for other in deck:
+        if other.name == card.name:
+            continue
+        can_search = False
+        for eff in other.effects:
+            for atom in eff.atoms:
+                if atom.type is None or not atom.type.startswith("SEARCH"):
+                    continue
+                if not _search_scope_allows_card_type(card_type_name, atom.scopes_groups):
+                    continue
+                if _search_scope_matches_card(card, card_type_name, atom.scopes_groups):
+                    can_search = True
+                    break
+            if can_search:
+                break
+        if can_search:
+            count += 1
+    return count
+
+
+def _from_hand_isd(level: int, card: Card, deck: List[Card]) -> float:
+    """§4.1.1 手卡自跳ISD: Lv<7取平顶10.0，Lv7+走检索密度公式。
+
+    Lv7+需2只祭品，但若有IGNITION_FROM_HAND或SS_SELF_FROM_HAND不占通召权，
+    ISD = min(10.0, 4.0 + 6.0 × (检索密度) × 3)。
+    """
+    if level >= 7:
+        monster_count = sum(1 for m in deck if m.card_type == CardType.MONSTER)
+        searchable = _count_searchable_cards(card, deck)
+        density = searchable / max(monster_count, 1)
+        return min(10.0, 4.0 + 6.0 * density * 3)
+    return 10.0
+
 
 def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     """主卡组怪兽基础ISD: 等级/Spirit/Flip/调整/上级/tribute/自跳覆盖。
@@ -12,22 +55,19 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     """
     level = card.level or 4
     # P38·G5再分析: Lv1专属路径已由SEARCH_ACC通用范围匹配覆盖，ISD中无需Lv1分支
-    # Lv2保留0.5用于补偿低等级默认检索覆盖较少的场景
-    if level == 2:
-        level_isd_bonus = 0.5
-    else:
-        level_isd_bonus = 0.0
-    
+
     # spec §4.1.1: 特殊召唤怪兽基础ISD=3.0，会被后续SS_SELF路径(max 8.5~10.0)覆盖
     if card.cannot_be_normal_summoned:
         base = 3.0
     else:
         if level <= 4:
-            base = 9.5
+            base = 10.0
         elif level <= 6:
             base = 7.0
+        elif level <= 9:
+            base = 4.0
         else:
-            base = 5.0
+            base = 3.0  # Lv10+（神）需要3只祭品
     
     # P43-GAP-2: Spirit怪兽 ISD ×0.80 修正（spec §4.1.1）
     # Spirit怪兽每次出场仅持续1回合（结束阶段回手），下回合需重新消耗通召权
@@ -57,22 +97,23 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # §2.4.1.7: IGNITION_FROM_HAND ISD基值=10.0（不占通召权）
     # 放置在Spirit/FLIP折扣之后，以自跳路径覆盖上述折扣：
     # ISD = max(discounted_tribute_path × 折扣, ss_self_isd)
+    # §4.1.1: Lv7+按检索密度公式（见_from_hand_isd），Lv<7取平顶10.0
     has_ignition_from_hand = any(
         eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
         for eff in card.effects
     )
     if has_ignition_from_hand:
-        base = max(base, 10.0)
+        base = max(base, _from_hand_isd(level, card, deck))
 
     # §4.1.1 (spec §4.1.1 line 8266-8276): SS_SELF_FROM_HAND 来自手卡=最高可出性
     # 任何效果包含 SS_SELF_FROM_HAND 原子且 source_locations 含 HAND
-    # → 该卡不需要通召即可从手卡特殊召唤自身上场，ISD=10.0
+    # → 该卡不需要通召即可从手卡特殊召唤自身上场，ISD=10.0（Lv7+按检索密度公式）
     has_ss_self_from_hand = any(
         a.type == "SS_SELF_FROM_HAND" and "HAND" in a.source_locations
         for eff in card.effects for a in eff.atoms
     )
     if has_ss_self_from_hand:
-        base = max(base, 10.0)
+        base = max(base, _from_hand_isd(level, card, deck))
 
     # 自跳手段覆盖（其他来源的SS_SELF）
     has_self_ss = any(
@@ -153,9 +194,8 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
         
         # 应用tribute_ease到base（仅影响上级召唤路径，自跳路径由后续max覆盖）
         # 按spec: ISD = base + (10.0 - base) × tribute_ease
-        # 其中base为未含tribute支援的原始值（Lv5-6=7.0, Lv7+=5.0）
+        # 其中base为未含tribute支援的原始值（Lv5-6=7.0, Lv7-9=4.0, Lv10+=3.0）
         base = base + (10.0 - base) * tribute_ease
-    base += level_isd_bonus
 
     return base, _isd_tribute_base, _tribute_ease_val
 from probability_tables import ZONE_OCCUPANCY_PROBS
