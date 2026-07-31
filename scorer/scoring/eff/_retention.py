@@ -3,7 +3,7 @@
 import re
 from typing import Optional
 
-from model.card import Card, CardType, MonsterType, TrapType, TriggerCondition
+from model.card import Card, CardType, MonsterType, TrapType, TriggerCondition, TimingWord
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
@@ -49,7 +49,7 @@ def _calculate_trap_retention_cost(card: Card) -> float:
         if tc == TriggerCondition.ON_BATTLE_PHASE:
             cost += 0.1
         # OPPONENT_TURN 约束
-        if hasattr(eff, 'trigger_constraint') and eff.trigger_constraint == "OPPONENT_TURN":
+        if eff.trigger_constraint is not None and eff.trigger_constraint.constraint_type == "OPPONENT_TURN":
             cost += 0.1
     # 反击陷阱→留存成本低
     if card.trap_type == TrapType.COUNTER:
@@ -92,7 +92,7 @@ def _calculate_monster_hand_retention_cost(card: Card) -> float:
         elif tc == TriggerCondition.ON_SPECIAL_SUMMON:
             cost += 0.10
         # "时"（WHEN）→可能卡时点→留存期更长
-        if hasattr(eff, 'timing_word') and eff.timing_word == "WHEN":
+        if eff.timing_word == TimingWord.WHEN:
             cost += 0.10
     # IGNITION_FROM_HAND（TriggerCondition）/ SS_SELF_FROM_HAND（AtomType）→ 可主动出场，留存成本归零
     for eff in card.effects:
