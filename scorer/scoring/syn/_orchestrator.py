@@ -119,7 +119,7 @@ def _sigmoid_normalize_to(to_raw: float) -> float:
 
 def _sigmoid_scale(x):
     import math
-    # raw SYN 实测范围 ~7–20，均值 ~13
-    # mid=11, k=0.3: x=7→2.3, x=11→5.0, x=15→7.7, x=20→9.4
-    mid, k = 11.0, 0.3
+    # 重校: chain_bonus 砍掉后 raw SYN ~3~8，以 5 为中点
+    # mid=5, k=0.5: x=3→2.7, x=5→5.0, x=8→8.2
+    mid, k = 5.0, 0.5
     return 10.0 / (1.0 + math.exp(-k * (x - mid)))

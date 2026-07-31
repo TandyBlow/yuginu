@@ -32,7 +32,8 @@ def check_ti_match(atom: AtomEffect, other_card: Card) -> TiMatchResult:
         other_card: 目标卡X
 
     Returns:
-        TiMatchResult: 含 is_match (是否匹配) 和 probability (触发概率)
+        TiMatchResult: 含 is_match (是否匹配)、probability (触发概率)、
+                       discount (listener specificity折扣, ∈[0.35,1.0])
     """
     events = ATOM_TO_EVENTS.get(atom.type or "", [])
     if not events:
@@ -42,6 +43,14 @@ def check_ti_match(atom: AtomEffect, other_card: Card) -> TiMatchResult:
         for effect in other_card.effects:
             tc_name = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
             if tc_name == event:
+                # ── listener_specificity 折扣（跟 TI 一致的逻辑）──
+                # 泛用 ON_SUMMON/ON_SPECIAL_SUMMON 监听者（无 scope）→ ×0.35
+                # 有 scope 约束的监听者 → ×0.51~0.85
+                # 固有特异触发 → ×0.87~1.0
+                from scoring.syn._ti_matching import _get_listener_specificity_discount
+                tc = getattr(effect, 'trigger_constraint', None)  # 单数
+                discount = _get_listener_specificity_discount(tc_name, tc)
+
                 # 估算触发概率
                 if effect.is_mandatory:
                     prob = 1.0
@@ -63,7 +72,7 @@ def check_ti_match(atom: AtomEffect, other_card: Card) -> TiMatchResult:
                         prob = 0.7
                 else:
                     prob = 0.5
-                return TiMatchResult(is_match=True, probability=prob)
+                return TiMatchResult(is_match=True, probability=prob, discount=discount)
 
     return TiMatchResult(is_match=False, probability=0.0)
 

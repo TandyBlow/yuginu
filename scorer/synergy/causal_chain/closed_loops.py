@@ -22,6 +22,7 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
     card_types: dict[str, str] = {}  # card_name -> "MONSTER" / "SPELL" / "TRAP" / "PENDULUM"
     # P56-FIX-3: loop_edge types: record which edge types exist
     loop_edges: dict[tuple[str, str], str] = {}  # (from, to) -> edge_type
+    _edge_weights: dict[tuple[str, str], float] = {}  # (from, to) -> listener_specificity discount
     
     for c in deck:
         graph.setdefault(c.name, set())
@@ -37,21 +38,27 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
         
         for eff in c.effects:
             for atom in eff.atoms:
-                events = ATOM_TO_EVENTS.get(atom.type or "", [])
-                for event in events:
-                    # 查找D中监听此事件的其他卡
-                    for other in deck:
-                        if other.name == c.name:
-                            continue
-                        for o_eff in other.effects:
-                            tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
-                            if tc_name == event:
-                                graph[c.name].add(other.name)
-                                # P56-FIX-3: classify loop edge type
-                                from_ct = card_types.get(c.name, "MONSTER")
-                                to_ct = card_types.get(other.name, "MONSTER")
-                                edge_type = f"TI_{from_ct}->{to_ct}"
-                                loop_edges[(c.name, other.name)] = edge_type
+                for other in deck:
+                    if other.name == c.name:
+                        continue
+                    from .ti_match import check_ti_match
+                    match = check_ti_match(atom, other)
+                    if not match or match.discount < 0.44:
+                        continue
+                    # 额外守卫：只匹配监听型触发条件(ON_*)，排除 IGNITION/PASSIVE 等非监听型
+                    # IGNITION/PASSIVE get inherent=0.5 default→pass filter but aren't listeners
+                    for o_eff in other.effects:
+                        tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
+                        if tc_name.startswith("ON_"):
+                            break
+                    else:
+                        continue  # no ON_* listener → skip this other card
+                    graph[c.name].add(other.name)
+                    from_ct = card_types.get(c.name, "MONSTER")
+                    to_ct = card_types.get(other.name, "MONSTER")
+                    edge_type = f"TI_{from_ct}->{to_ct}"
+                    loop_edges[(c.name, other.name)] = edge_type
+                    _edge_weights[(c.name, other.name)] = match.discount
         
         # P56-FIX-3(b): 魔陷→怪兽的回收路径检测
         # 若C怪兽的effect含RETURN_TO_DECK（source_location=GY, scope=EXACT_NAME+SPELL）
@@ -92,8 +99,14 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                     for o_eff in other.effects:
                         tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
                         if tc_name == sp_event or tc_name == "ON_ANY":
-                            graph[c.name].add(other.name)
-                            loop_edges[(c.name, other.name)] = f"TI_{ct}->{card_types.get(other.name, 'MONSTER')}"
+                            # 跟主怪兽段一样的 listener_specificity 过滤
+                            from scoring.syn._ti_matching import _get_listener_specificity_discount
+                            tc = getattr(o_eff, 'trigger_constraint', None)
+                            discount = _get_listener_specificity_discount(tc_name, tc)
+                            if discount >= 0.44:
+                                graph[c.name].add(other.name)
+                                loop_edges[(c.name, other.name)] = f"TI_{ct}->{card_types.get(other.name, 'MONSTER')}"
+                                _edge_weights[(c.name, other.name)] = discount
     
     # P57-ARCH-4: 灵摆怪兽的额外卡组闭环
     # pendulum_loop_stability评估上下文
@@ -127,17 +140,32 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
         loops = _find_all_cycles(graph, start, set(), [], start, 3)
         for loop in loops:
             if len(loop) >= 3:
+                # ── 环边权重折扣：取环中所有边的最小 discount ──
+                # 泛用监听者参与环→拉低环的"特异性"，折扣环价值
+                min_edge_discount = 1.0
+                for i in range(len(loop)):
+                    from_node = loop[i]
+                    to_node = loop[(i + 1) % len(loop)]
+                    from_base = from_node.split("@")[0]
+                    to_base = to_node.split("@")[0]
+                    w = _edge_weights.get((from_base, to_base),
+                         _edge_weights.get((from_node, to_node),
+                         _edge_weights.get((from_base, to_node),
+                         _edge_weights.get((from_node, to_base), 0.35))))
+                    if w < min_edge_discount:
+                        min_edge_discount = w
+
                 loop_value = 0.0
-                # 环中每张卡的位置溢价
-                loop_value += 2.0 * 0.3  # 环总价值×0.3/环长
-                # 环闭合bonus
-                loop_value += 2.0 * 0.15  # 环总价值×0.15
-                
+                # 环中每张卡的位置溢价（由环特异性折扣）
+                loop_value += 2.0 * 0.3 * min_edge_discount
+                # 环闭合bonus（由环特异性折扣）
+                loop_value += 2.0 * 0.15 * min_edge_discount
+
                 # P56-FIX-3: 跨类型环路额外bonus
                 types_in_loop = {card_types.get(n.split("@")[0], "MONSTER") for n in loop}
                 if len(types_in_loop) >= 2:
                     loop_value += loop_value * 0.10  # cross_type_loop_bonus
-                
+
                 # P56-FIX-3(c): loop_edge types check — 需要含至少1种跨类型边
                 edge_types_in_loop: set[str] = set()
                 for i in range(len(loop)):
@@ -156,7 +184,7 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                         edge_types_in_loop.add(loop_edges[(from_node, to_base)])
                 # cross_type_loop_bonus requires at least 1 cross-type edge
                 has_cross_type_edge = any(
-                    "MONSTER->SPELL" in e or "SPELL->MONSTER" in e or 
+                    "MONSTER->SPELL" in e or "SPELL->MONSTER" in e or
                     "MONSTER->TRAP" in e or "TRAP->MONSTER" in e or
                     "SPELL->TRAP" in e or "TRAP->SPELL" in e or
                     "PENDULUM->SPELL" in e or "PENDULUM->TRAP" in e or
@@ -167,11 +195,11 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                 if has_cross_type_edge and len(types_in_loop) < 2:
                     # Force cross-type bonus when there are cross-type edges
                     loop_value += loop_value * 0.10
-                
+
                 # P57-ARCH-4: 跨区域环路额外bonus
                 if any("@EXTRA" in n for n in loop):
                     loop_value += loop_value * 0.20 * pendulum_stability  # cross_zone_loop_bonus × stability
-                
+
                 total_loop_bonus += loop_value
     
-    return min(total_loop_bonus, 1.5)
+    return min(total_loop_bonus, 3.0)

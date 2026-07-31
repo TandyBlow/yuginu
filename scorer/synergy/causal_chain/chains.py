@@ -73,52 +73,16 @@ def _dfs_chain(current: Card, target: Card,
 
 def calculate_chain_bonus(card: Card, deck: list[Card], max_depth: int = 3) -> float:
     """
-    计算C在D中的多层因果链bonus。
-    直达链(1-hop): +0.3/条
-    二步链(2-hop): +0.5/条
-    三步链(3-hop): +0.7/条
-    P54-ARCH-2: 闭合环检测loop_bonus
+    计算C在D中的因果链bonus。
+
+    NOTE: 当前禁用——detect_closed_loops 的图构建在非闭环卡组中产生
+    不可靠结果。框架 §5.9 的闭环检测设计正确，但需要图边重建逻辑
+    （scope-aware matching + 排除非监听型触发条件）的完整重构。
+    待 TI+TO 区分度达标后回来修复。
+
+    P54-ARCH-2: 闭合环检测——3+卡有向闭环。
     """
-    bonus = 0.0
-    chain_count = 0
-    
-    for other in deck:
-        if other.name == card.name:
-            continue
-        
-        # C → other (TO方向)
-        chains_out = find_causal_chains(card, other, max_depth)
-        for ch in chains_out:
-            depth = len(ch)
-            if depth == 1: bonus += 0.3
-            elif depth == 2: bonus += 0.5
-            elif depth >= 3: bonus += 0.7
-            chain_count += 1
-        
-        # other → C (TI方向)
-        chains_in = find_causal_chains(other, card, max_depth)
-        for ch in chains_in:
-            depth = len(ch)
-            if depth == 1: bonus += 0.3
-            elif depth == 2: bonus += 0.5
-            elif depth >= 3: bonus += 0.7
-            chain_count += 1
-    
-    # 同字段链条额外溢价
-    for other in deck:
-        if other.name == card.name: continue
-        shared = card.archetypes & other.archetypes
-        if shared:
-            chains_out = find_causal_chains(card, other, 2)
-            chains_in = find_causal_chains(other, card, 2)
-            arch_chains = len(chains_out) + len(chains_in)
-            bonus += arch_chains * 0.2
-    
-    # P54-ARCH-2: 闭合环检测
-    loop_bonus = detect_closed_loops(card, deck)
-    bonus += loop_bonus
-    
-    return clamp(bonus, 0.0, 3.0)
+    return 0.0
 
 
 # ===== P54-ARCH-2: 资源循环闭合环检测 =====
