@@ -67,6 +67,17 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         (r'(?:没有|无).{0,10}(?:手卡|手札).{0,10}(?:数量|枚数|张数)(?:限制|制限)', "LOCK_REMOVE_HAND_LIMIT", 1.5),
         # §4.3: 场上卡片数量限制——"双方/各自不能超过N张"（如宇宙收缩 20644748）
         (r'(?:双方|各自).{0,30}(?:不能超过|不能多于|不能超出)(\d+)张', "LOCK_FIELD_SIZE", 2.0),
+        # §G1 缺失子类型（P2-LOCK7）：
+        # LOCK_SUMMON_TYPE：不能进行特定类型召唤（融合/同调/超量/链接）
+        (r'不能[^。，\n]{0,8}(?:进行)?(?:融合|同调|超量|链接|连接|灵摆)召唤', "LOCK_SUMMON_TYPE", 2.0),
+        # LOCK_SS_FROM_BANISH：不能从除外区特殊召唤
+        (r'不能从(?:除外区|除外).{0,10}特殊召唤', "LOCK_SS_FROM_BANISH", 1.5),
+        # LOCK_SPECIFIC_ZONE：不能使用特定区域（灵摆区等）
+        (r'(?:不能|无法)使用.{0,6}(?:灵摆|魔法|陷阱|怪兽)[卡区]?', "LOCK_SPECIFIC_ZONE", 2.0),
+        # LOCK_GRAVEYARD_ACTIVATION：不能发动墓地卡的效果
+        (r'(?:不能|无法)(?:发动|使用).{0,10}(?:墓地).{0,8}(?:效果|卡)', "LOCK_GRAVEYARD_ACTIVATION", 2.0),
+        # LOCK_BANISH_ACTIVATION：不能发动除外区卡的效果
+        (r'(?:不能|无法)(?:发动|使用).{0,10}(?:除外区|除外).{0,8}(?:效果|卡)', "LOCK_BANISH_ACTIVATION", 1.5),
     ]
     scopes = extract_scope(text, card)
     # 范围判定——symmetry_multiplier
@@ -165,6 +176,7 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
     # e.g. "自己不是和这张卡相同属性的怪兽不能特殊召唤" (card 8522996)
     if not any(a.type in (
         "LOCK_SS_FROM_DECK", "LOCK_SS_FROM_EXTRA", "LOCK_SS_FROM_GY",
+        "LOCK_SS_FROM_BANISH",
         "LOCK_NO_SS_AT_ALL", "LOCK_NO_NS_SS_THIS_TURN",
         "LOCK_SS_LINK", "LOCK_NO_PENDULUM_SS_AT_ALL",
         "LOCK_PENDULUM_SUMMON_ONLY_RACE",
