@@ -6,7 +6,7 @@ from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, L
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 
-from .closed_loops import detect_closed_loops, calculate_loop_bonus_per_card
+from .closed_loops import calculate_loop_bonus_per_card
 
 ATOM_TO_EVENT: dict[str, str] = {
     k: v[0] for k, v in ATOM_TO_EVENTS.items() if v

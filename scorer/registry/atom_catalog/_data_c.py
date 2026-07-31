@@ -38,7 +38,6 @@ _CATALOG_C: dict[str, AtomSpec] = {
     "CONFIRM_DECK_TOP":         AtomSpec("CONFIRM_DECK_TOP", 0.2, "misc", []),
     "DECK_TOP_SCOUT":           AtomSpec("DECK_TOP_SCOUT", 0.6, "misc", []),
     "DECK_SHUFFLE":             AtomSpec("DECK_SHUFFLE", 0.1, "misc", []),
-    "COST_TRIBUTE_VARIABLE_EXPECTED": AtomSpec("COST_TRIBUTE_VARIABLE_EXPECTED", 1.5, "misc", []),
     # ── P57-FIX-2: 效果副作用自毁 ──
     "SELF_DESTRUCT_AS_CONSEQUENCE": AtomSpec("SELF_DESTRUCT_AS_CONSEQUENCE", -1.5, "misc", ["ON_DESTROYED"]),
     # ── P51-ARCH-1: 条件性通常召唤成本减免 ──

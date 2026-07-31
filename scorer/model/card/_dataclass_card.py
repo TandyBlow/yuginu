@@ -5,7 +5,6 @@ from typing import Optional, List
 from enum import Enum, auto
 from ._enums_base import CardType, MonsterType, SpellType, TrapType, SummonOrigin, FrequencyRestriction
 from ._enums_field import GeminiState
-from ._enums_scope import RoleType
 from ._dataclass_atoms import ParameterizedProtection
 from ._dataclass_effects import Effect, ConditionalSelfDestruct, StatResolution
 from ._dataclass_material import MaterialRequirement
@@ -107,8 +106,6 @@ class Card:
     cost_ti_weight: float = 0.30
     # P52-ARCH-4: TI匹配时effect权重（默认0.70，标记后→0.30）
     effect_ti_weight: float = 0.70
-    # P52-ARCH-4: 角色分类（标记后→R21_SACRIFICE_OUTLET）
-    primary_role: Optional[RoleType] = None
     # P52-ARCH-4: EFF条件性cost折扣系数（默认1.0无折扣，标记后→0.50）
     eff_conditional_cost_discount: float = 1.0
     # §7 EFF分子复用：ICP中已扣的cost总额（负值，由calculate_icp累计，EFF分子加回避免双重扣分）

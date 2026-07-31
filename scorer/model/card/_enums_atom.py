@@ -181,7 +181,6 @@ class AtomType(Enum):
     SHUFFLE_INTO_DECK = auto()
     CONFIRM_DECK_TOP = auto()
     DECK_SHUFFLE = auto()
-    COST_TRIBUTE_VARIABLE_EXPECTED = auto()
     SELF_DESTRUCT_AS_CONSEQUENCE = auto()
     NORMAL_SUMMON_COST_REDUCTION = auto()
     SELF_BEHAVIOR_RESTRICTION = auto()

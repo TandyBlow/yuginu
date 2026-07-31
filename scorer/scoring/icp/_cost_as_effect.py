@@ -3,7 +3,7 @@
 from typing import List, Optional
 
 from model.card import (
-    Card, RoleType,
+    Card,
 )
 
 
@@ -36,9 +36,6 @@ def apply_cost_as_effect_modifications(card: Card, deck: Optional[List[Card]] = 
     # 变更2：TI匹配时cost权重 ≥ effect权重
     card.cost_ti_weight = 0.70
     card.effect_ti_weight = 0.30
-
-    # 变更3：角色分类优先→R21 SacrificeOutlet
-    card.primary_role = RoleType.R21_SACRIFICE_OUTLET
 
     # 变更4：EFF中的conditional_cost_penalty降低
     card.eff_conditional_cost_discount = 0.50

@@ -154,10 +154,6 @@ class Effect:
     # §2.4.0.2: ON_TARGETED 子类型（ATTACK_TARGET / EFFECT_TARGET / BOTH）
     on_targeted_sub_type: str = ""
     passive_zone: str = ""  # "FIELD" / "MONSTER_ZONE" / "SPELL_TRAP_ZONE"
-    # P57-ARCH-1: 分区域频率限制（灵摆怪兽）：灵摆效果 vs 怪兽效果独立频率
-    # PENDULUM_ZONE → 灵摆效果的频率限制，MONSTER_ZONE → 怪兽效果的频率限制
-    # 非灵摆怪兽使用单个 frequency_restriction 字段（向后兼容）
-    frequency_restrictions: dict[EffectSourceZone, FrequencyRestriction] = field(default_factory=dict)
     # P54-FIX-7: 效果不会被无效化
     is_negation_immune: bool = False
     # P35: 条件性效果获得
