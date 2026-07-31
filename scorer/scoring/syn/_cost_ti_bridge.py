@@ -5,7 +5,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, DISCARD_SUBTYPE_COST_TYPES,
 )
 
 
@@ -29,6 +29,9 @@ def cost_matches_trigger(cost_atom: CostAtom, effect: Effect, card: Card) -> boo
     }
 
     expected_trigger = cost_to_trigger_map.get(cost_atom.type)
+    if expected_trigger is None and cost_atom.type in DISCARD_SUBTYPE_COST_TYPES:
+        # P58: COST_DISCARD 限定子类型同样触发 ON_DISCARD（与 COST_DISCARD 同语义）
+        expected_trigger = "ON_DISCARD"
     if expected_trigger is None:
         return False
 

@@ -2,7 +2,7 @@
 
 
 import re
-from model.card import CostAtom, ScopeCondition
+from model.card import CostAtom, ScopeCondition, DISCARD_SUBTYPE_COST_TYPES
 from ._events import _build_cost_events
 
 def _populate_cost_scope_constraints(costs: list[CostAtom], text: str):
@@ -25,7 +25,7 @@ def _populate_cost_scope_constraints(costs: list[CostAtom], text: str):
         "COST_DISCARD",
         "COST_RETURN_TO_HAND",
         "COST_REMOVE_COUNTERS",
-    })
+    } | DISCARD_SUBTYPE_COST_TYPES)
     for c in costs:
         # 自指向cost跳过scope约束提取（卡支付自身，不依赖外部卡）
         if c.type in _SELF_COST_TYPES:
@@ -120,9 +120,10 @@ def _populate_availability_layers(costs: list[CostAtom], text: str):
     """
     for c in costs:
         # 手卡cost → 构筑中总可投入，游戏中随时可支付
+        # 含 COST_DISCARD 限定子类型（P58）：基础惩罚已编码收窄池，availability 保持 1.0
         if c.type in ("COST_DISCARD", "COST_TRIBUTE_SELF", "COST_BANISH_SELF",
                        "COST_SEND_SELF_TO_GY_FROM_HAND", "COST_SELF_LP_HALF",
-                       "COST_LP"):
+                       "COST_LP") or c.type in DISCARD_SUBTYPE_COST_TYPES:
             c.deckbuilding_availability = 1.0
             c.gameplay_availability = 1.0
         # 场上特定类型cost → 构筑中需投入该类型卡，游戏中需先出场

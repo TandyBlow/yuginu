@@ -5,7 +5,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import (
     Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, DISCARD_SUBTYPE_COST_TYPES,
 )
 
 
@@ -61,6 +61,9 @@ def get_cost_target_location(cost):
         "COST_DETACH_XYZ_MATERIAL": "GY",
         "COST_REMOVE_COUNTERS": "FIELD",
     }
+    if cost.type in DISCARD_SUBTYPE_COST_TYPES:
+        # P58: COST_DISCARD 限定子类型 → 丢弃目标进墓地（与 COST_DISCARD 同位置）
+        return "GY"
     return loc_map.get(cost.type, "FIELD")
 
 

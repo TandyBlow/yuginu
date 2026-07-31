@@ -9,7 +9,7 @@ from ._enums_field import TriggerSubject, ActivationSource, EffectSourceZone, Li
 
 from ._enums_atom import AtomType
 
-from ._enums_cost import CostType
+from ._enums_cost import CostType, DISCARD_SUBTYPE_COST_TYPES
 
 from ._enums_scope import ScopeConditionType, AmplificationConditionType, CausalRole, RoleType
 

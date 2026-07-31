@@ -49,3 +49,15 @@ class CostType(Enum):
     COST_SKIP_MAIN_PHASE = auto()
     COST_SKIP_BATTLE_PHASE = auto()
     COST_END_BATTLE_PHASE = auto()
+
+
+# P58: COST_DISCARD 的限定子类型（§3.2.2 L5886-5890）。
+# 在 availability 层 / TI 事件桥接 / 目标位置推断中与 COST_DISCARD 同等处理——
+# 基础惩罚值（-3.0/-2.8/-2.8/-2.9/-2.7）已编码「可选池收窄」语义，availability 不应再叠加扣减。
+DISCARD_SUBTYPE_COST_TYPES: frozenset[str] = frozenset({
+    "COST_DISCARD_SPECIFIC",
+    "COST_DISCARD_WITH_ATTRIBUTE",
+    "COST_DISCARD_WITH_RACE",
+    "COST_DISCARD_WITH_ARCHETYPE",
+    "COST_DISCARD_WITH_TYPE",
+})

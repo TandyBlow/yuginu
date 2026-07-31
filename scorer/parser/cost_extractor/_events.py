@@ -1,7 +1,7 @@
 """_events — 由 cost_extractor.py 拆出"""
 
 
-from model.card import CostEvent, ScopeCondition
+from model.card import CostEvent, ScopeCondition, DISCARD_SUBTYPE_COST_TYPES
 
 def _build_cost_events(cost_type: str, text: str, quantity: int = 1,
                        scope_constraints: list[ScopeCondition] | None = None) -> list[CostEvent]:
@@ -17,7 +17,8 @@ def _build_cost_events(cost_type: str, text: str, quantity: int = 1,
         events.append(CostEvent(event_type="TRIBUTE", target_card_type="SELF", target_scope=target_scope))
     elif cost_type == "COST_TRIBUTE_THRESHOLD":
         events.append(CostEvent(event_type="TRIBUTE", target_card_type="THRESHOLD", target_scope=target_scope))
-    elif cost_type == "COST_DISCARD":
+    elif cost_type == "COST_DISCARD" or cost_type in DISCARD_SUBTYPE_COST_TYPES:
+        # 限定子类型同样产生 DISCARD 事件（P58：桥接层与 COST_DISCARD 同处理）
         events.append(CostEvent(event_type="DISCARD", target_card_type="ANY", target_scope=target_scope))
     elif cost_type == "COST_SEND_TO_GY":
         events.append(CostEvent(event_type="SEND_TO_GY", target_card_type="MONSTER", target_scope=target_scope))

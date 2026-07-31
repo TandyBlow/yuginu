@@ -3,6 +3,12 @@
 
 DEFAULT_AVAILABILITY_FACTORS: dict[str, float | str] = {
     "COST_DISCARD": 1.0,                                # 手上有卡就可行
+    # P58: COST_DISCARD 限定子类型与 COST_DISCARD 同 availability（基础惩罚已编码收窄池）
+    "COST_DISCARD_SPECIFIC": 1.0,
+    "COST_DISCARD_WITH_ATTRIBUTE": 1.0,
+    "COST_DISCARD_WITH_RACE": 1.0,
+    "COST_DISCARD_WITH_ARCHETYPE": 1.0,
+    "COST_DISCARD_WITH_TYPE": 1.0,
     "COST_LP": 1.0,                                     # LP总是可支付（除非LP<成本）
     "COST_SELF_LP_HALF": 1.0,                           # LP总是可支付
     "COST_DETACH_XYZ_MATERIAL": 0.90,                   # 超量素材通常在出场时即存在
