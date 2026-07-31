@@ -12,11 +12,16 @@ def _calculate_dda(card: Card, deck: List[Card]) -> float:
     """DDA（需求驱动可达性）——P39-7新增维度。
     衡量D中其他卡对C的需求程度（作为素材、cost、效果目标等）。
     返回0~10标尺值。
+
+    spec: DDA = min(10, raw_demand / (deck_size/40) × 3)
+    demand_driven_accessibility_bonus 返回原始需求累计值(≈0~6)，
+    此处按框架公式归一化到0~10。
     """
-    # 使用现成的demand_driven_accessibility_bonus作为DDA基值
-    # 该函数已覆盖素材需求、原子作用域需求、cost需求三类
     from scoring.isd_extensions import demand_driven_accessibility_bonus
-    return demand_driven_accessibility_bonus(card, deck)
+    raw = demand_driven_accessibility_bonus(card, deck)
+    deck_size = max(len(deck), 40)
+    dda = raw / (deck_size / 40) * 3.0
+    return min(dda, 10.0)
 
 
 def calculate_isd(card: Card, deck: List[Card]) -> float:
