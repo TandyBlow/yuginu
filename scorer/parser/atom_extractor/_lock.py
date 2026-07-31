@@ -11,17 +11,17 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
     """提取封锁型原子效果"""
     locks = [
         # 复杂LOCK_SEARCH_DECK模式（P53 spec补充）
-        (r'(?:不能|无法)(?:用|以)(?:抽卡|抽牌)以外.{0,10}(?:从卡组|从自己卡组).{0,10}(?:加入手卡|加手)', "LOCK_SEARCH_DECK", 2.5),
-        (r'双方不能用.{0,10}(?:从卡组|卡组).{0,10}(?:加入手卡|加手|检索)', "LOCK_SEARCH_DECK", 2.5),
-        (r'不能从卡组把卡加入手卡', "LOCK_SEARCH_DECK", 2.5),
-        (r'不能从卡组特殊召唤', "LOCK_SS_FROM_DECK", 2.5),
-        (r'不能从额外卡组特殊召唤', "LOCK_SS_FROM_EXTRA", 3.0),
-        (r'不能从墓地特殊召唤', "LOCK_SS_FROM_GY", 2.0),
-        (r'不能从卡组把卡送去墓地', "LOCK_DECK_TO_GY", 2.0),
+        (r'(?:不能|无法)(?:用|以)(?:抽卡|抽牌)以外.{0,10}(?:从卡组|从自己卡组).{0,10}(?:加入手卡|加手)', "LOCK_SEARCH_DECK", 3.5),
+        (r'双方不能用.{0,10}(?:从卡组|卡组).{0,10}(?:加入手卡|加手|检索)', "LOCK_SEARCH_DECK", 3.5),
+        (r'不能从卡组把卡加入手卡', "LOCK_SEARCH_DECK", 3.5),
+        (r'不能从卡组特殊召唤', "LOCK_SS_FROM_DECK", 3.0),
+        (r'不能从额外卡组特殊召唤', "LOCK_SS_FROM_EXTRA", 2.5),
+        (r'不能从墓地特殊召唤', "LOCK_SS_FROM_GY", 2.5),
+        (r'不能从卡组把卡送去墓地', "LOCK_DECK_TO_GY", 3.0),
         (r'不能把.{0,5}魔法卡发动', "LOCK_ACTIVATE_SPELL", 2.0),
         (r'不能作.{0,20}发动', "LOCK_ACTIVATE_SPELL", 2.0),  # PXX-FIX: 作-variant (e.g. "不能作场地魔法卡的发动")
-        (r'不能把.{0,5}陷阱卡发动', "LOCK_ACTIVATE_TRAP", 2.0),
-        (r'不能把魔法.{0,3}陷阱卡发动', "LOCK_ACTIVATE_SPELL_TRAP", 3.0),
+        (r'不能把.{0,5}陷阱卡发动', "LOCK_ACTIVATE_TRAP", 1.5),
+        (r'不能把魔法.{0,3}陷阱卡发动', "LOCK_ACTIVATE_SPELL_TRAP", 2.5),
         # Lock activation count: "只能有N张/次魔法·陷阱卡发动" — soft lock, not complete block
         (r'只能有.{0,10}\d+[张次].{0,20}魔法.{0,3}陷阱卡发动', "LOCK_ACTIVATE_SPELL_TRAP_LIMITED", 1.8),
         # General effect activation lock: "不能把效果发动" (covers monster/spell/trap effects)
