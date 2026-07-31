@@ -3,10 +3,11 @@
 import re
 
 from model.card import (
-    Card, MonsterType, Effect,
+    Card, CardType, MonsterType, Effect,
 )
 from probability_tables import (
     TIMING_WINDOW, PROACTIVE_TRIGGERS, DEFAULT_PROACTIVE_CORRECTION, TRIGGER_CONSTRAINT,
+    FLOAT_TRIGGER_PROB, FLOAT_TEXT_PATTERNS,
 )
 from utils import clamp
 
@@ -15,7 +16,53 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     """时机窗口乘数"""
     tc = effect.trigger_condition
     tc_str = tc.name if hasattr(tc, 'name') else str(tc)
-    base = TIMING_WINDOW.get(tc_str, 0.50)
+
+    # §3.2.1 I FLOATING：离场触发效果使用专属细分概率 + 被动折扣
+    # 触发条件为离场类 ON_* 时，按效果文本命中的具体离场方式替换通用窗口值。
+    # 设计：不动 trigger_detector 输出（避免下游枚举名断裂），仅在此处细分概率。
+    # 被动折扣：遗言产出原子 ×0.75（"场合"IF 宽松→×0.85），遗言"时"×0.6（L5242-5244）。
+    _float_tcs = {
+        "ON_DESTROYED", "ON_BATTLE_DESTROYED", "ON_EFFECT_DESTROYED",
+        "ON_DESTROYED_BY_OPPONENT", "ON_DESTROYED_BY_OPPONENT_EFFECT",
+        "ON_DESTROYED_BY_OPPONENT_BATTLE", "ON_DESTROYED_BY_OWN",
+        "ON_SENT_TO_GY", "ON_SENT_TO_GY_BY_OPPONENT", "ON_SENT_TO_GY_BY_OWN",
+        "ON_LEAVE_FIELD", "ON_LEFT_FIELD_BY_OPPONENT",
+        "ON_BANISHED", "ON_BANISHED_FROM_HAND", "ON_BANISHED_FROM_GY",
+        "ON_BANISHED_FROM_HAND_GY", "ON_BANISHED_FROM_FIELD", "ON_BANISHED_FROM_DECK",
+        "ON_TRIBUTED", "ON_RETURNED_TO_HAND", "ON_RETURNED_TO_DECK",
+        "ON_USED_AS_MATERIAL",
+    }
+    _float_applied = False
+    if tc_str in _float_tcs:
+        _full = (effect.condition_text or "") + " " + (effect.effect_text or "")
+        # 但须排除"才能发动"主动效果（此时离场词是 cost 而非触发时机）
+        if '才能发动' not in _full:
+            for _pat, _float_key in FLOAT_TEXT_PATTERNS:
+                if re.search(_pat, _full):
+                    _monster_prob, _st_prob = FLOAT_TRIGGER_PROB.get(_float_key, (None, None))
+                    if _monster_prob is None:
+                        break
+                    if card.card_type == CardType.MONSTER:
+                        _float_prob = _monster_prob
+                    else:
+                        _float_prob = _st_prob if _st_prob is not None else _monster_prob
+                    if _float_prob is not None:
+                        base = _float_prob
+                        # 被动折扣（框架 §3.2.1 I L5300-5301）：
+                        # 场合(IF) 无卡时点 → 折扣系数 0.85（宽松被动折扣，已含被动折扣）
+                        # 时(WHEN) 卡时点风险 → ×0.6（时机）×0.75（被动）= ×0.45
+                        _tw = effect.timing_word.name if hasattr(effect.timing_word, 'name') else ''
+                        if _tw == "IF":
+                            base *= 0.85
+                        elif _tw == "WHEN":
+                            base *= 0.6 * 0.75
+                        else:
+                            base *= 0.75
+                        _float_applied = True
+                    break
+
+    if not _float_applied:
+        base = TIMING_WINDOW.get(tc_str, 0.50)
     # §2.4.0.2: ON_TARGETED 子类型 timing_window 覆写
     if tc_str == "ON_TARGETED" and hasattr(effect, 'on_targeted_sub_type') and effect.on_targeted_sub_type:
         sub_tw_key = f"ON_TARGETED_{effect.on_targeted_sub_type}"
@@ -77,7 +124,9 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
             atk_survival_bonus = min(0.15, (card.atk - 2500) / 3000 * 0.15)
             survival = min(1.0, survival + atk_survival_bonus)
         base = min(primary_prob, survival) * 0.85  # 瓶颈原则 + 复合约束惩罚
-    if tc_str in PROACTIVE_TRIGGERS:
+    # FLOAT 命中后跳过 proactive 修正：遗言概率表已含触发概率，
+    # proactive（主动产出破坏的加成）与遗言被动触发语义正交，双重放大会抵消细分价值。
+    if tc_str in PROACTIVE_TRIGGERS and not _float_applied:
         base *= PROACTIVE_TRIGGERS.get(tc_str, DEFAULT_PROACTIVE_CORRECTION)
     if effect.trigger_constraint:
         ct = effect.trigger_constraint.constraint_type

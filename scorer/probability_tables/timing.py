@@ -101,6 +101,49 @@ TIMING_WINDOW: dict[str, float] = {
     "AUTO_APPLY_FLAG_THEN_TRIGGER": 1.0,
 }
 
+# ===== §3.2.1 I FLOATING 遗言专属触发概率 =====
+# 框架概率表（L5217-5233）：离场触发效果按"具体离场方式"细分概率，
+# 而非使用通用 ON_* 窗口。格式：FLOAT_* → (怪兽概率, 魔陷概率)
+# 魔陷 N/A 表示该条件不适用于魔法/陷阱卡。
+FLOAT_TRIGGER_PROB: dict[str, tuple[float, float | None]] = {
+    "FLOAT_LEAVE_FIELD_ANY":          (0.90, 0.85),  # 从场上离开时/场合——涵盖几乎所有离场
+    "FLOAT_DESTROYED_BY_BATTLE":      (0.30, None),  # 被战斗破坏——魔陷不被战破
+    "FLOAT_DESTROYED_BY_EFFECT":      (0.35, 0.55),  # 被效果破坏——魔陷更常被拆
+    "FLOAT_DESTROYED_BY_OPPONENT_EFFECT": (0.25, 0.40),  # 被对方效果破坏
+    "FLOAT_DESTROYED_ANY":            (0.65, 0.55),  # 被破坏（含战破+效破）
+    "FLOAT_SENT_TO_GY":               (0.70, 0.80),  # 被送去墓地
+    "FLOAT_SENT_TO_GY_FROM_FIELD":    (0.60, 0.70),  # 从场上送去墓地
+    "FLOAT_BANISHED":                 (0.25, 0.20),  # 被除外
+    "FLOAT_RETURNED_TO_HAND":         (0.15, 0.25),  # 回到手卡
+    "FLOAT_RETURNED_TO_DECK":         (0.10, 0.10),  # 回到卡组
+    "FLOAT_TRIBUTED":                 (0.15, None),  # 被解放
+    "FLOAT_USED_AS_MATERIAL":         (0.40, None),  # 作为同调/融合/链接素材
+    "FLOAT_AFTER_DAMAGE_CALC":        (0.40, None),  # 伤害计算后
+    "FLOAT_IF_LEAVES_BY_OPPONENT":    (0.50, 0.45),  # 因对方离开场上
+    "FLOAT_SELF_DESTROYED":           (0.50, 0.50),  # 被自身效果破坏
+}
+
+# FLOAT 匹配优先级（从最具体到最泛用，命中即停）
+# 与 _get_timing_window 中的 FLOAT 细分逻辑共用
+FLOAT_TEXT_PATTERNS: list[tuple[str, str]] = [
+    # (正则, FLOAT_* 键)
+    (r'被(?:自身|自己)的?效果破坏', "FLOAT_SELF_DESTROYED"),
+    (r'被对方的效果?破坏', "FLOAT_DESTROYED_BY_OPPONENT_EFFECT"),
+    (r'被战斗破坏', "FLOAT_DESTROYED_BY_BATTLE"),
+    (r'被效果破坏', "FLOAT_DESTROYED_BY_EFFECT"),
+    (r'被破坏', "FLOAT_DESTROYED_ANY"),
+    (r'从场上送去墓地', "FLOAT_SENT_TO_GY_FROM_FIELD"),
+    (r'送去墓地', "FLOAT_SENT_TO_GY"),
+    (r'因对方[^。，\n]{0,15}(?:离开|离场)', "FLOAT_IF_LEAVES_BY_OPPONENT"),
+    (r'从场上离开', "FLOAT_LEAVE_FIELD_ANY"),
+    (r'被除外', "FLOAT_BANISHED"),
+    (r'回到手卡|返回手卡', "FLOAT_RETURNED_TO_HAND"),
+    (r'回到卡组|返回卡组', "FLOAT_RETURNED_TO_DECK"),
+    (r'被解放', "FLOAT_TRIBUTED"),
+    (r'作为(?:同调|融合|链接|连接|超量)素材', "FLOAT_USED_AS_MATERIAL"),
+    (r'伤害计算后', "FLOAT_AFTER_DAMAGE_CALC"),
+]
+
 # ===== P39-8 通用墓地脆弱性威胁等级 =====
 # 对手可通过以下泛用手段干扰墓地中的任何怪兽：
 # 1. 墓地除外系（D.D.乌鸦、墓穴的指名者等）→ 将C从墓地除外
