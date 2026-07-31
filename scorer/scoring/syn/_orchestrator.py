@@ -82,7 +82,7 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
 
     # TI/TO 与 trait_synergy（均为效果驱动，无标签匹配）
     syn = (
-        ti_norm * 2.5 + to_norm * 2.5 - ns_norm
+        ti_norm + to_norm - ns_norm
         + role_score * 0.3
         + trait_synergy * 2.0                             # 效果驱动：指名关联+字段检索+等级变更+稀缺性
         + cost_bonus
