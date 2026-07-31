@@ -5,6 +5,7 @@ from typing import Optional, Callable
 from dataclasses import dataclass, field
 from model.card import (Card, CardType, MonsterType, SpellType, TrapType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 from ._registry import detect_trigger
+from .effect_attributes import is_quick_effect
 
 def _resolve_alt_trigger_condition(sub_text: str, card: Optional[Card] = None) -> Optional[TC]:
     """对AlternativeTrigger的子段文本进行触发条件判定
@@ -109,10 +110,11 @@ def build_alternative_trigger(text: str, card: Optional[Card] = None) -> Optiona
     tw_a = TIMING_WINDOW.get(tc_a_str, 0.30)
     tw_b = TIMING_WINDOW.get(tc_b_str, 0.30)
 
-    # 各子选项的spell_speed由效果文本和卡牌类型决定
-    # 此处使用简化的缺省值（通常SS1），实际spell_speed在effect层聚合
-    ss_a = 2 if card and card.card_type in (CardType.TRAP, CardType.SPELL) else 1
-    ss_b = ss_a
+    # 各子选项独立判定spell_speed（框架 §2.4.3）：SPELL/TRAP→SS2，Quick Effect关键词文本→SS2
+    # 总spell_speed由下游取max(ss_i)（已实现）——如Option A=SS1、Option B=SS2（含Quick Effect关键词）
+    _is_spell_trap = card is not None and card.card_type in (CardType.TRAP, CardType.SPELL)
+    ss_a = 2 if (_is_spell_trap or is_quick_effect(option_a)) else 1
+    ss_b = 2 if (_is_spell_trap or is_quick_effect(option_b)) else 1
 
     return AlternativeTrigger(
         triggers=[

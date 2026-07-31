@@ -3,16 +3,22 @@
 import re
 from model.card import (
     Card, CardType, AtomEffect, ScopeCondition, Rider, BattlePosition, TargetOwner,
+    TriggerCondition,
 )
 from parser.scope_extractor import extract_scope
 from parser.anaphoric_resolver import resolve_anaphoric_references, extract_antecedent_scope
 
-def _extract_negate(atoms: list[AtomEffect], text: str, card: Card):
+def _extract_negate(atoms: list[AtomEffect], text: str, card: Card, trigger_condition=None):
     """提取无效型原子效果
-    
+
     P45-GAP-NEGLOC: negate_source_location 区分（HAND/FIELD/GY/BANISH）
     P33-G6: NEGATE_EFFECT → NEGATE_EFFECT_PERMANENTLY 持续时间自动推断
+    补充19: PASSIVE上下文中"不能发动/效果无效"是持续预防而非反应式无效，
+    无反应窗口，不应提取NEGATE类原子（应通过LOCK建模持续封锁）。
     """
+    if trigger_condition in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE,
+                             TriggerCondition.PENDULUM_SCALE_PASSIVE):
+        return
     if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text and '的场合' not in text:
         # 持续无效效果（含无效化等关键词）不应跳过
         if not re.search(r'无效(?:化)?|不能发动', text):

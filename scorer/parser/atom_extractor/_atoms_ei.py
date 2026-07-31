@@ -42,8 +42,8 @@ def _extract_atoms_f(atoms, text, card, is_negate, condition_text='', _original_
     _extract_removal(atoms, text, is_negate, card, condition_text)
 
 
-def _extract_atoms_g(atoms, text, card, is_negate, condition_text='', _original_text='', _anaphoric_pos=-1):
-    _extract_negate(atoms, text, card)
+def _extract_atoms_g(atoms, text, card, is_negate, condition_text='', _original_text='', _anaphoric_pos=-1, trigger_condition=None):
+    _extract_negate(atoms, text, card, trigger_condition)
 
 
 def _extract_atoms_h(atoms, text, card, is_negate, condition_text='', _original_text='', _anaphoric_pos=-1):
