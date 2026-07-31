@@ -17,6 +17,15 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     tc = effect.trigger_condition
     tc_str = tc.name if hasattr(tc, 'name') else str(tc)
 
+    # §2.4.0.3 OR复合触发检测：ON_DESTROYED_BY_OPPONENT + 战破/效破 OR 文本
+    # "被对方怪兽的攻击或者对方的效果破坏" → 两个 owner 子类型取 OR 概率
+    # 1-(1-0.35)×(1-0.25)=0.513；送墓是破坏后的必然结果（AND关系），不额外乘窗口折扣
+    _or_destroyed = False
+    if tc_str == "ON_DESTROYED_BY_OPPONENT":
+        _full_text = (effect.condition_text or "") + " " + (effect.effect_text or "")
+        if re.search(r'被对方(?:的)?(?:怪兽的攻击|战斗).{0,20}或者.{0,20}的效果破坏', _full_text):
+            _or_destroyed = True
+
     # §3.2.1 I FLOATING：离场触发效果使用专属细分概率 + 被动折扣
     # 触发条件为离场类 ON_* 时，按效果文本命中的具体离场方式替换通用窗口值。
     # 设计：不动 trigger_detector 输出（避免下游枚举名断裂），仅在此处细分概率。
@@ -33,7 +42,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
         "ON_USED_AS_MATERIAL",
     }
     _float_applied = False
-    if tc_str in _float_tcs:
+    if tc_str in _float_tcs and not _or_destroyed:
         _full = (effect.condition_text or "") + " " + (effect.effect_text or "")
         # 但须排除"才能发动"主动效果（此时离场词是 cost 而非触发时机）
         if '才能发动' not in _full:
@@ -62,7 +71,10 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
                     break
 
     if not _float_applied:
-        base = TIMING_WINDOW.get(tc_str, 0.50)
+        if _or_destroyed:
+            base = 1 - (1 - 0.35) * (1 - 0.25)  # §2.4.0.3: 0.513
+        else:
+            base = TIMING_WINDOW.get(tc_str, 0.50)
     # §2.4.0.2: ON_TARGETED 子类型 timing_window 覆写
     if tc_str == "ON_TARGETED" and hasattr(effect, 'on_targeted_sub_type') and effect.on_targeted_sub_type:
         sub_tw_key = f"ON_TARGETED_{effect.on_targeted_sub_type}"
