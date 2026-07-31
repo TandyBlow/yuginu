@@ -56,6 +56,7 @@ _CATALOG_B: dict[str, AtomSpec] = {
     "LOCK_OPPONENT_ZONE":       AtomSpec("LOCK_OPPONENT_ZONE", 1.5, "lock", []),
     "LOCK_BATTLE_POSITION":    AtomSpec("LOCK_BATTLE_POSITION", 1.8, "lock", []),
     "LOCK_NO_FLIP_SUMMON":     AtomSpec("LOCK_NO_FLIP_SUMMON", 1.8, "lock", []),
+    "LOCK_DECLARATION_CHOICE": AtomSpec("LOCK_DECLARATION_CHOICE", 3.0, "lock", []),  # §G1 P34：宣言选择合成原子（值=动态max×flex，此处仅占位基准）
 
     # ── 保护 ──
     "TARGET_IMMUNE":                    AtomSpec("TARGET_IMMUNE", 1.5, "protection", []),

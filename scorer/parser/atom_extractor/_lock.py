@@ -75,6 +75,16 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         symmetry_mult = 0.80
     else:
         symmetry_mult = 1.0
+
+    # §G1 P34 DECLARATION_CHOICE：宣言选择（"宣言卡的种类（怪兽·魔法·陷阱）"等）
+    # lock_score = max(各选项 base) × flexibility_bonus(1.0 + 0.05×(n-1))，禁止求和
+    # 若宣言封锁成立，跳过下方通用 LOCK 匹配，避免"宣言的种类的卡不能发动"
+    # 被 LOCK_ACTIVATE_EFFECT（不能把...效果发动）等模式重复计值。
+    decl_atom = _declaration_choice_atom(text, symmetry_mult)
+    if decl_atom is not None:
+        atoms.append(decl_atom)
+        return
+
     for pat, lt, bv in locks:
         if re.search(pat, text):
             base_val = bv * symmetry_mult
@@ -163,3 +173,65 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
     ) for a in atoms):
         if re.search(r'不能.{0,30}特殊召唤', text):
             atoms.append(AtomEffect(type="LOCK_NO_SS_AT_ALL", base_value=4.0 * symmetry_mult, scopes_groups=scopes))
+
+
+def _declaration_choice_atom(text: str, symmetry_mult: float):
+    """§G1 P34 DECLARATION_CHOICE：宣言选择封锁。
+
+    文本形如"宣言卡的种类（怪兽·魔法·陷阱），宣言的种类的卡不能发动"
+    或"宣言属性（暗·光·地·水·炎·风），宣言的属性的怪兽不能攻击"。
+
+    框架：lock_score = max(各选项 base) × flexibility_bonus(1.0+0.05×(n-1))。
+    选项映射（框架 §G1 表）：
+      怪兽 → LOCK_ACTIVATE_MONSTER_EFFECT 3.0
+      魔法 → LOCK_ACTIVATE_SPELL 2.0
+      陷阱 → LOCK_ACTIVATE_TRAP 1.5
+      属性 → LOCK_SPECIFIC_ACTION（无对应枚举，取 max(1.8, ...) 保守）
+      卡名 → LOCK_SEARCH_DECK 3.5（宣言卡名后该名不能用，语义近精确名封锁）
+
+    返回合成 AtomEffect，类型固定 LOCK_DECLARATION_CHOICE；
+    值 = max(各选项) × flexibility_bonus，供 ICP 正收益计分。
+    """
+    # 宣言卡的种类（怪兽·魔法·陷阱）
+    m = re.search(r'宣言(?:卡|牌)?的?(?:种类|类型)\s*[（(]([^）)]+)[）)]', text)
+    if not m:
+        # 宣言属性（暗·光·...）
+        m = re.search(r'宣言属性\s*[（(]([^）)]+)[）)]', text)
+    if not m:
+        # 宣言1个卡名
+        m = re.search(r'宣言\s*1个?(?:卡名|卡片名称)', text)
+    if not m:
+        return None
+
+    # 是否真的构成封锁（后续描述含"不能/无法...发动/攻击/使用"）
+    if not re.search(r'(?:不能|无法).{0,25}(?:发动|攻击|使用|召唤)', text):
+        return None
+
+    inner = m.group(1) if m.lastindex else ""
+    options = []
+
+    if m.group(0).startswith('宣言属性'):
+        # 属性宣言：6 属性选项，价值近似 LOCK_SPECIFIC_ACTION
+        options.append(("LOCK_ATTRIBUTE_DECLARATION", 1.8))
+    elif '卡名' in m.group(0):
+        # 卡名宣言：精确名封锁，价值近 LOCK_SEARCH_DECK
+        options.append(("LOCK_NAME_DECLARATION", 3.5))
+    else:
+        # 种类宣言：解析括号内选项
+        parts = [p.strip() for p in re.split(r'[·．、,，/／]', inner) if p.strip()]
+        for part in parts:
+            if '怪兽' in part:
+                options.append(("LOCK_ACTIVATE_MONSTER_EFFECT", 3.0))
+            elif '魔法' in part:
+                options.append(("LOCK_ACTIVATE_SPELL", 2.0))
+            elif '陷阱' in part:
+                options.append(("LOCK_ACTIVATE_TRAP", 1.5))
+
+    if not options:
+        return None
+
+    best = max(v for _, v in options)
+    n = len(options)
+    flexibility_bonus = 1.0 + 0.05 * (n - 1)  # 3选项→1.10
+    value = round(best * flexibility_bonus * symmetry_mult, 3)
+    return AtomEffect(type="LOCK_DECLARATION_CHOICE", base_value=value)
