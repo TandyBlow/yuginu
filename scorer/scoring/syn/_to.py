@@ -1,51 +1,16 @@
 """_to — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from typing import Dict, List, Optional, Set, Tuple
+from model.card import TriggerCondition
 
-from model.card import (
-    Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
-)
-
-from ._scope_match import _atom_produces_event, _card_in_atom_scope, _get_atom_scope_specificity
+from ._scope_match import _card_in_atom_scope
 
 def _calc_to(card, deck):
+    """TO_score：D 中其他卡 X 是否触发/支援 C（框架 §5.3，X→C 方向）。
+
+    注意：C 的产出触发 D 中其他卡属于 TI（§5.2，C→X 方向），由 _calc_ti 负责；
+    早期 _to.py 曾把同类匹配（C→X）再算一遍并叠上恒等变换折扣，与 TI 重复，已删除。
+    """
     score = 0.0
-    from registry.atom_catalog import ATOM_TO_EVENTS
-    for eff in card.effects:
-        for atom in eff.atoms:
-            at = atom.type or ""
-            # §2.6 is_mandatory 对 TI 匹配的影响：
-            # is_mandatory=True 的原子触发概率 = 1.0；False = 0.8
-            trigger_prob = 1.0 if eff.is_mandatory else 0.8
-            for other in deck:
-                if other.name == card.name: continue
-                for o_eff in other.effects:
-                    # §2.4.3: AlternativeTrigger各子选项分别作为独立事件入口
-                    if o_eff.alternative_trigger:
-                        tc_names = [opt.trigger_condition for opt in o_eff.alternative_trigger.triggers]
-                    else:
-                        tc_names = [o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""]
-                    for tc_name in tc_names:
-                        if _atom_produces_event(at, tc_name):
-                            if _card_in_atom_scope(other, atom):
-                                spec = _get_atom_scope_specificity(atom)
-                                score += 0.3 * spec * trigger_prob
-                                if card.archetypes & other.archetypes: score += 0.2
-                                if _get_atom_scope_specificity(atom) < 0.3:
-                                    score = min(score, score - 0.35 + min(0.35, 0.35 * 3))
-                                break
-    for eff in card.effects:
-        if eff.trigger_condition == TriggerCondition.PASSIVE:
-            for atom in eff.atoms:
-                at = atom.type or ""
-                if ("IMMUNE" in at or at.startswith("DESTROY_SUBSTITUTE")) and atom.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
-                    beneficiaries = sum(1 for other in deck if other.name != card.name and _card_in_atom_scope(other, atom))
-                    prot_value = 0.35 if "IMMUNE" in at else 0.25
-                    score += min(beneficiaries * prot_value, 2.0)
-                    field_count = sum(1 for other in deck if other.name != card.name and card.archetypes & other.archetypes and _card_in_atom_scope(other, atom))
-                    score += min(field_count * 0.15, 0.6)
 
     # === 双向检测：X 的装备操作能否触发 C 的 ON_EQUIPPED ===
     # 反向TO：X的效果包含装备原子（EQUIP_FROM_FIELD_TO_SELF / EQUIP_TRANSFER），
