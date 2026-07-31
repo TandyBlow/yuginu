@@ -12,11 +12,11 @@ from ._isd_small_a import has_self_ss
 
 def _calculate_searchability(card: Card, deck: List[Card]) -> float:
     """检索可达性 — 主卡组怪兽检索逻辑 + 额外卡组怪兽EDA集成
-    
-    主卡组怪兽检索逻辑（spec lines 9152-9164）：
-    - 精确检索上手（SEARCH原子，scope匹配C）→ raw count +1
-    - 直接从卡组特殊召唤（SS_FROM_DECK原子，scope匹配C）→ raw count +1
-    - 堆墓（MILL原子，scope匹配C）→ raw count +1（需后续苏生，价值打折）
+
+    主卡组怪兽检索逻辑（spec §4.2 lines 9115-9126）：
+    - 精确检索上手（SEARCH原子，scope匹配C）→ raw +2.0
+    - 直接从卡组特殊召唤（SS_FROM_DECK原子，scope匹配C）→ raw +3.0
+    - 堆墓（MILL原子，scope匹配C）→ raw +0.5（需后续苏生，价值打折）
     - SEARCH_ACC标准化：min(10, raw_searchability / (deck_size / 40) × 5)（spec §4.2）
     
     额外卡组怪兽（§4.2 EDA集成）：
@@ -56,16 +56,16 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
                 # 精确检索上手（raw count）
                 if atom.type.startswith("SEARCH"):
                     if _scope_matches_card(atom.scopes_groups):
-                        searchability += 1
+                        searchability += 2.0
                 # 从卡组特殊召唤（raw count）
                 if atom.type in ("SS_FROM_DECK", "SS_SELF_FROM_DECK"):
                     if _scope_matches_card(atom.scopes_groups):
-                        ss_from_deck_score += 1
+                        ss_from_deck_score += 3.0
                 # 从卡组送去墓地（raw count）
                 if atom.type.startswith("MILL") or atom.type == "SEND_TO_GY":
                     if 'DECK' in (atom.source_locations or set()):
                         if _scope_matches_card(atom.scopes_groups):
-                            mill_score += 1
+                            mill_score += 0.5
 
     raw_searchability = searchability + ss_from_deck_score + mill_score
     deck_size = max(len(deck), 1)
