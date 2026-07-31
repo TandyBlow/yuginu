@@ -7,6 +7,27 @@ from ._estimates import _cost_avail, _rarity_penalty
 from ._extract import _extract_threshold_costs, _extract_material_costs
 from ._scope import _postprocess_costs
 
+
+def _discard_cost_subtype(clause: str) -> str:
+    """§3.2.2 丢弃cost限定子类型（L5885-5890），保守判定：不确定→COST_DISCARD"""
+    # ① 字段/系列限定：名字带有「X」/「X」字段/系列/卡/怪兽 → 特定字段手卡
+    if re.search(r'名字带有「[^」]+」|「[^」]+」[^，。\n]{0,8}(?:字段|系列|卡|怪兽)', clause):
+        return "COST_DISCARD_WITH_ARCHETYPE"
+    # ② 指定卡名：「」引号内完整卡名（未被泛化词限定）→ 特定手卡
+    if re.search(r'「[^」]+」', clause) and not re.search(r'「[^」]+」[^，。\n]{0,8}(?:卡|怪兽|魔法|陷阱)', clause):
+        return "COST_DISCARD_SPECIFIC"
+    # ③ 属性限定：光/暗/水/火/风/地/炎/神 + 属性
+    if re.search(r'(?:光|暗|水|火|风|地|炎|神)属性', clause):
+        return "COST_DISCARD_WITH_ATTRIBUTE"
+    # ④ 种族限定：X族
+    if re.search(r'[^，。\n]{1,4}族', clause):
+        return "COST_DISCARD_WITH_RACE"
+    # ⑤ 卡片类型限定：怪兽/魔法/陷阱
+    if re.search(r'(?:怪兽|魔法|陷阱)', clause):
+        return "COST_DISCARD_WITH_TYPE"
+    return "COST_DISCARD"
+
+
 def extract_costs(text: str) -> list[CostAtom]:
     """从效果文本提取cost，P52-ARCH-1: 填充availability因子，P52-ARCH-2: 填充triggers_ti_events
     P49-FIX-6: COST_BANISH_SELF按来源位置区分(FROM_FIELD vs FROM_GY)
@@ -96,8 +117,13 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_TRIBUTE", quantity=int(m.group(1)),
                             availability_factor=_cost_avail(text, 'field_monster'),
                             condition_rarity_penalty=_rarity_penalty(text, 'field_monster')))
-    if m := re.search(r'从手卡(?:把|将)(\d+)张卡?丢弃', text):
-        costs.append(CostAtom(type="COST_DISCARD", quantity=int(m.group(1)),
+    # §3.2.2 L5885-5890: 丢弃限定子类型（从手卡把/将N张/只X丢弃、从手卡丢弃N张/只X、丢弃N张手卡）
+    if m := re.search(r'从手卡(?:把|将)(\d+)[张只][^，。\n]{0,12}丢弃', text):
+        costs.append(CostAtom(type=_discard_cost_subtype(m.group(0)), quantity=int(m.group(1)),
+                            availability_factor=0.90, condition_rarity_penalty=0.0))
+    elif m := re.search(r'从手卡丢弃(\d+)[张只][^。\n]{0,30}才能发动', text):
+        # 丢弃短语取首个逗号前（排除"以...为对象"目标子句对限定词判定的干扰）
+        costs.append(CostAtom(type=_discard_cost_subtype(m.group(0).split('，')[0]), quantity=int(m.group(1)),
                             availability_factor=0.90, condition_rarity_penalty=0.0))
     elif m := re.search(r'丢弃(\d+)张手卡', text):
         costs.append(CostAtom(type="COST_DISCARD", quantity=int(m.group(1)),

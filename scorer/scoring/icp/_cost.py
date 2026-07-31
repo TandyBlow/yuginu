@@ -13,7 +13,12 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
     """
     penalties = {
         # §3.2.2 成本基准表（L5885-5924）：COST_DISCARD=-2.5, COST_TRIBUTE=-2.0
-        "COST_TRIBUTE": -2.0, "COST_DISCARD": -2.5, "COST_SEND_TO_GY": -1.0,
+        "COST_TRIBUTE": -2.0, "COST_DISCARD": -2.5,
+        # §3.2.2 L5885-5890: 丢弃限定子类型
+        "COST_DISCARD_SPECIFIC": -3.0, "COST_DISCARD_WITH_ATTRIBUTE": -2.8,
+        "COST_DISCARD_WITH_RACE": -2.8, "COST_DISCARD_WITH_ARCHETYPE": -2.9,
+        "COST_DISCARD_WITH_TYPE": -2.7,
+        "COST_SEND_TO_GY": -1.0,
         "COST_BANISH": -1.5, "COST_LP": -0.0005, "COST_DETACH_XYZ_MATERIAL": -0.8,
         "COST_RETURN_TO_HAND": -1.2,
         "COST_BANISH_FROM_HAND": -1.8, "COST_TRIBUTE_SELF": -1.0,
