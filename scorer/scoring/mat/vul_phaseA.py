@@ -14,11 +14,9 @@ def _vul_phaseA(card, opp, profile, ctx, score):
     # 1. ATK脆弱性 —— IGNITION豁免 / P36自毁豁免：跳过
     if card.card_type == CardType.MONSTER and card.atk is not None and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
         atk = effective_atk or card.atk
-        if atk >= 3000: score += 2.5
-        elif atk >= 2500: score += 1.8
-        elif atk >= 2000: score += 1.0
-        elif atk >= 1500: score += 0.3
-        elif atk < 1000:
+        # P37: stat_vul_penalty 只扣不加——高ATK正向项仅存在于 vul_phaseC 的 DEFENSIVE_BURDEN (+2.0/+1.5/+0.8)
+        # 本阶段仅保留低ATK脆弱性惩罚与 opp_bigger 惩罚
+        if atk < 1000:
             # P48-FIX-4: designed_floater 的低ATK不视为纯脆弱性
             if is_designed_floater:
                 if atk < 500:
