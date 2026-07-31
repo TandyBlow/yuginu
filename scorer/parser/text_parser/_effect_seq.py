@@ -99,18 +99,35 @@ def _disambiguate_sequential(eff: Effect, card: Card, text: str, eid: int) -> No
 
         eff.atoms = pre_atoms + post_atoms
 
+    # §2.6 规则5b: "那之后，"（无"可以"）——全必发语义（新增·P19修复）
+    # 前后两段均必发，但后段仍受 §2.6 规则5c 的时序依赖折扣 ×0.85
+    m = re.search(r'那之后[,，]([^。]*)', text)
+    if m and '可以' not in m.group(1):
+        post_text = m.group(1).strip()
+        pre_text = text[:m.start()].strip()
+        # extract_atoms 已在模块顶部导入
+        pre_atoms = extract_atoms(pre_text, card)
+        post_atoms = extract_atoms(post_text, card)
+
+        for a in post_atoms:
+            a.is_mandatory = True  # 规则5b: 后段必发（无"可以"）
+            # §2.6 规则5c: 时序依赖——后段仍 ×0.85（前段被无效则后段完全不发）
+            a.sequential_dependency_discount = 0.85
+
+        eff.atoms = pre_atoms + post_atoms
+
     # §2.6 规则5c-2: 隐式时序依赖检测（P21修复）
     # 检测模式：atom[i].type ∈ REMOVAL 且 atom[i+1].type ∈ {LP_DAMAGE, LP_DAMAGE_EQUAL_TO_ATK}
     # 且后段文本含指代（"那只怪兽"/"那些卡"/"那张卡"）
+    # 不排除含"那之后"的文本：显式5a/5b分支已对后段原子赋0.85，
+    # 此处靠 sequential_dependency_discount == 1.0 守卫避免双重折扣；
+    # 未匹配显式分支的"那之后"文本仍可获隐式检测，不会被错误排除
     _REMOVAL_TYPES = {"DESTROY", "BANISH", "BOUNCE", "SEND_TO_GY", "SPIN", "TRIBUTE", "DESTROY_MASS", "BOUNCE_MASS", "BANISH_FACEDOWN", "SPIN_TO_BOTTOM"}
     _LP_TYPES = {"LP_DAMAGE", "LP_DAMAGE_EQUAL_TO_ATK"}
     _PRONOUN_RE = re.compile(r'(?:那只怪兽|那些卡|那张卡|那只|那些|那张)')
 
-    if '那之后' not in text:
-        # 仅当无显式"那之后"标记时，才应用隐式时序依赖检测
-        # 显式"那之后"匹配优先（5a/5b/5c），避免双重折扣
-        for i in range(len(eff.atoms) - 1):
-            if eff.atoms[i].type in _REMOVAL_TYPES and eff.atoms[i+1].type in _LP_TYPES:
-                if eff.atoms[i+1].sequential_dependency_discount == 1.0:
-                    if _PRONOUN_RE.search(text):
-                        eff.atoms[i+1].sequential_dependency_discount = 0.85
+    for i in range(len(eff.atoms) - 1):
+        if eff.atoms[i].type in _REMOVAL_TYPES and eff.atoms[i+1].type in _LP_TYPES:
+            if eff.atoms[i+1].sequential_dependency_discount == 1.0:
+                if _PRONOUN_RE.search(text):
+                    eff.atoms[i+1].sequential_dependency_discount = 0.85
