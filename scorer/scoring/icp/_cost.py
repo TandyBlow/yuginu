@@ -12,7 +12,8 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
     cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
     """
     penalties = {
-        "COST_TRIBUTE": -1.5, "COST_DISCARD": -1.0, "COST_SEND_TO_GY": -1.0,
+        # §3.2.2 成本基准表（L5885-5924）：COST_DISCARD=-2.5, COST_TRIBUTE=-2.0
+        "COST_TRIBUTE": -2.0, "COST_DISCARD": -2.5, "COST_SEND_TO_GY": -1.0,
         "COST_BANISH": -1.5, "COST_LP": -0.0005, "COST_DETACH_XYZ_MATERIAL": -0.8,
         "COST_RETURN_TO_HAND": -1.2,
         "COST_BANISH_FROM_HAND": -1.8, "COST_TRIBUTE_SELF": -1.0,
@@ -22,7 +23,8 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
         "COST_BANISH_SELF_FROM_FIELD": -3.0,  # 从场上除外（活跃资源损失）
         "COST_BANISH_SELF_FROM_GY": -1.5,     # 从墓地除外（死资源→机会成本低）
         # P30-GAP-3: COST_DETACH_XYZ_MATERIAL_MULTI「任意数量」期望策略估值
-        "COST_DETACH_XYZ_MATERIAL_MULTI": -1.2,  # 一般取除2个超量素材
+        # §3.2.2 L5911: -0.8×N（N由parser期望模型给出，默认quantity=2）
+        "COST_DETACH_XYZ_MATERIAL_MULTI": -0.8,
         # P52-FIX-1: 新cost类型
         "COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY": -2.0,
         # P53-ARCH-6: 阈值收敛cost
@@ -43,8 +45,8 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
         "COST_SYNCHRO_MATERIAL_HAND": -2.0,
         # 超量素材消耗 → -1.0（素材叠在下方可再利用，代价更小）
         "COST_XYZ_MATERIAL_FIELD": -1.0,
-        # 从卡组取素材 → 素材消耗扣分减半
-        "COST_FUSION_MATERIAL_DECK": -0.75,
+        # 从卡组取素材 → 素材消耗扣分（§3.2.2 L5914: -1.0）
+        "COST_FUSION_MATERIAL_DECK": -1.0,
     }
     base = penalties.get(cost.type, -0.5)
     if cost.type == "COST_LP":
