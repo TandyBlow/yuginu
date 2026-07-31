@@ -94,4 +94,9 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
             deck_size = max(len(deck), 1)
             eda_normalized = min(10.0, eda / (deck_size / 40.0) * 5.0)
             base += eda_normalized
+        # §4.1.2 P45·GAP-12: 超量叠放召唤替代ISD路径
+        # ISD_ED = max(material_availability × 10, ISD_XYZ_CHANGE=9.5)
+        xyz_isd = xyz_change_path_isd(card, deck)
+        if xyz_isd > 0:
+            base = max(base, xyz_isd)
         return base
