@@ -77,12 +77,13 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
             base = 0.5  # 仅对方主要阶段→窗口仅一半回合
         elif re.search(r'自己.*主要阶段', all_text) and not re.search(r'对方|双方|任意', all_text):
             base = 0.9  # 仅自己主要阶段→窗口略窄
-    # §3.3 ON_CHAIN dynamic: 1/(X+2)
+    # §3.3 ON_CHAIN dynamic: "连锁X以上" = 0.7 - 0.1×(X-2)，X≥2，下限0.05
+    # 连锁2以上=0.7 / 连锁3以上=0.6 / 连锁4以上=0.5 / 连锁5以上=0.4
     if tc_str == "ON_CHAIN":
         chain_num = 2  # default chain link
         m = re.search(r'连锁(\d+)以上', effect.condition_text + effect.effect_text)
         if m: chain_num = int(m.group(1))
-        base = 1.0 / (chain_num + 2)
+        base = max(0.05, 0.7 - 0.1 * (chain_num - 2))
     # §2.4.1/P43-ISSUE-1: CompoundTrigger复合概率直接替代标准timing_window
     # compound_timing_window = min(primary_trigger_prob, secondary_survival_prob)
     # 必须在proactive/constraint调整之前执行，因为compound值替代的是§3.3的标准窗口值
@@ -142,7 +143,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
                 lookup_key = composite_key
             base *= QUALITY.get(lookup_key, 0.85)
         elif ct == "AFTER_CHAIN_LINK" and tc_str == "ON_CHAIN":
-            pass  # ON_CHAIN 已通过 1/(X+2) 公式处理连锁折扣，避免重复
+            pass  # ON_CHAIN 已通过 0.7-0.1×(X-2) 公式处理连锁折扣，避免重复
         elif ct in TRIGGER_CONSTRAINT:
             base *= TRIGGER_CONSTRAINT[ct]
         else:
