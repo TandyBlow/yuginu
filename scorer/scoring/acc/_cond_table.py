@@ -29,31 +29,106 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
             elif scope_type == 'ATTRIBUTE' and c.attribute == scope_value:
                 count += 1
         return count / len(deck)
+
+    def _monster_density(scope_type: str, scope_value: str) -> float:
+        """§4.3.1: p = D中满足该条件的怪兽数 / D中怪兽总数"""
+        monster_count = sum(1 for c in deck if c.card_type == CardType.MONSTER)
+        if monster_count == 0:
+            return 0.0
+        count = 0
+        for c in deck:
+            if c.card_type != CardType.MONSTER:
+                continue
+            if scope_type == 'ARCHETYPE' and scope_value in c.archetypes:
+                count += 1
+            elif scope_type == 'RACE' and c.race == scope_value:
+                count += 1
+            elif scope_type == 'ATTRIBUTE' and c.attribute == scope_value:
+                count += 1
+        return count / monster_count
+
+    def _summon_type_density(monster_type) -> float:
+        """§4.3.1: D中超量/同调/融合怪兽占比"""
+        monster_count = sum(1 for c in deck if c.card_type == CardType.MONSTER)
+        if monster_count == 0:
+            return 0.0
+        return sum(1 for c in deck if c.monster_type == monster_type) / monster_count
+
+    def _is_region_prefixed(start: int) -> bool:
+        """排除"这张卡在手卡/墓地/手卡·墓地/灵摆区存在"或"这张卡在除外状态"区域前缀，
+        这些前缀由 §4.3 区域行单独计分，避免场上条件行重复计数"""
+        prefix = combined_text[max(0, start - 16):start]
+        return bool(
+            re.search(r'这张卡在(?:手卡|墓地|灵摆区|手卡·墓地)[·,，]?存在', prefix)
+            or re.search(r'这张卡在除外状态[·,，]?', prefix)
+        )
     if re.search(r'自己场上没有怪兽存在的场合才能发动', combined_text):
         total += 1.0
-    m = re.search(r'自己场上有「([^」]+)」怪兽存在的场合才能发动', combined_text)
-    if m:
-        arch = m.group(1)
-        d = _density('ARCHETYPE', arch)
-        total += 2.0 - d * 2.0
-    m = re.search(r'自己场上有(\d+)星以上的([一-鿟]+族)怪兽存在的场合才能发动', combined_text)
-    if m:
+    # ===== §4.3.1 场上条件扣分（CONDITIONAL_IGNITION）=====
+    # penalty = base - p × relief，p = count_matching_in_D / total_monsters_in_D
+    # 种族: base = 3.0 - N*0.5, relief = p*2.0
+    m = re.search(r'自己场上有([一-鿟]+族)怪兽(\d+)只以上(?:存在)?的场合才能发动', combined_text)
+    if m and not _is_region_prefixed(m.start()):
+        race = m.group(1)
+        n = int(m.group(2))
+        d = _monster_density('RACE', race)
+        total += (3.0 - n * 0.5) - d * 2.0
+    m = re.search(r'自己场上有(\d+)星以上的([一-鿟]+族)怪兽(?:存在)?的场合才能发动', combined_text)
+    if m and not _is_region_prefixed(m.start()):
         level_threshold = int(m.group(1))
         race = m.group(2)
-        penalty = 1.5
+        d = _monster_density('RACE', race)
+        base_penalty = 3.0 - 0.5
         if level_threshold >= 7:
-            penalty += 0.5  # 等级门槛
-        d = _density('RACE', race)
-        total += penalty - d * 2.0
-    m = re.search(r'自己场上有([一-鿟]+族)怪兽存在的场合才能发动', combined_text)
-    if m:
+            base_penalty += 0.5  # 等级门槛附加
+        total += base_penalty - d * 2.0
+    m = re.search(r'自己场上有([一-鿟]+族)怪兽(?:存在)?的场合才能发动', combined_text)
+    if m and not _is_region_prefixed(m.start()):
         race = m.group(1)
-        d = _density('RACE', race)
-        total += 1.5 - d * 2.0
-    m = re.search(r'自己场上有([光暗地水炎风神])属性怪兽存在的场合才能发动', combined_text)
-    if m:
+        d = _monster_density('RACE', race)
+        total += (3.0 - 0.5) - d * 2.0
+    # 属性: base = 3.0 - N*0.5, relief = p*2.0
+    m = re.search(r'自己场上有([光暗地水炎风神])属性怪兽(\d+)只以上(?:存在)?的场合才能发动', combined_text)
+    if m and not _is_region_prefixed(m.start()):
         attr = m.group(1)
-        d = _density('ATTRIBUTE', attr)
+        n = int(m.group(2))
+        d = _monster_density('ATTRIBUTE', attr)
+        total += (3.0 - n * 0.5) - d * 2.0
+    m = re.search(r'自己场上有([光暗地水炎风神])属性怪兽(?:存在)?的场合才能发动', combined_text)
+    if m and not _is_region_prefixed(m.start()):
+        attr = m.group(1)
+        d = _monster_density('ATTRIBUTE', attr)
+        total += (3.0 - 0.5) - d * 2.0
+    # 字段: base = 2.5 - N*0.3, relief = p*2.5
+    m = re.search(r'自己场上有「([^」]+)」怪兽(\d+)只以上(?:存在)?的场合才能发动', combined_text)
+    if m and not _is_region_prefixed(m.start()):
+        arch = m.group(1)
+        n = int(m.group(2))
+        d = _monster_density('ARCHETYPE', arch)
+        total += (2.5 - n * 0.3) - d * 2.5
+    m = re.search(r'自己场上有「([^」]+)」怪兽(?:存在)?的场合才能发动', combined_text)
+    if m and not _is_region_prefixed(m.start()):
+        arch = m.group(1)
+        d = _monster_density('ARCHETYPE', arch)
+        total += (2.5 - 0.3) - d * 2.5
+    # 超量/同调/融合: base = 1.0, relief = p*1.5
+    m = re.search(r'自己场上有(?:超量|XYZ|同调|融合)(?:怪兽)?(?:存在)?的场合才能发动', combined_text)
+    if m and not _is_region_prefixed(m.start()):
+        if '同调' in m.group(0):
+            d = _summon_type_density(MonsterType.SYNCHRO)
+        elif '融合' in m.group(0):
+            d = _summon_type_density(MonsterType.FUSION)
+        else:
+            d = _summon_type_density(MonsterType.XYZ)
+        total += 1.0 - d * 1.5
+    # 特定等级: base = 1.5, relief = p*2.0（p为D中该等级怪兽占比）
+    m = re.search(r'自己场上有(\d+)星(?:以上|以下)?的?怪兽(?:存在)?的场合才能发动', combined_text)
+    if m and not _is_region_prefixed(m.start()):
+        lv = int(m.group(1))
+        monster_count = sum(1 for c in deck if c.card_type == CardType.MONSTER)
+        level_count = sum(1 for c in deck
+                          if c.card_type == CardType.MONSTER and c.level == lv)
+        d = level_count / max(monster_count, 1)
         total += 1.5 - d * 2.0
     if re.search(r'自己场上有(?:魔法·陷阱卡|魔法卡|陷阱卡|怪兽卡)存在的场合才能发动', combined_text):
         total += 1.0
