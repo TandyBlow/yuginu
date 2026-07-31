@@ -44,6 +44,15 @@ from ._cardlevel_restriction import _extract_cardlevel_use_restriction
 T = TriggerCondition  # shorthand
 
 
+# P37: 通常怪兽风味文本关键词预扫描（框架 §2.6）
+# 命中任意一个效果关键词 → 视为疑似效果文本（保留审查机会），否则按风味文本跳过Effect生成
+_NORMAL_FLAVOR_PRESCAN_RE = re.compile(
+    r'[①②③④⑤⑥⑦⑧⑨⑩]|\d+[.、]|'
+    r'时|场合|之际|才能发动|特殊召唤|从卡组|无效|破坏|除外|送去墓地|加入手卡|'
+    r'抽|攻击力|守备力|封锁|不能|只要[^。，\n]{0,30}在[^。，\n]{0,20}存在'
+)
+
+
 # ===== 效果文本分段（入口） =====
 
 
@@ -106,8 +115,15 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
 
     text = _normalize_newlines(text)
 
+    # P37: 通常怪兽风味文本关键词预扫描（框架 §2.6）
+    # 风味文本（如"用神圣之力守护弱者"）不含效果关键词 → 跳过Effect生成（effects=[]）；
+    # 若命中任意关键词（极罕见——如比喻描述含"破坏"等词）→ 照常分段，
+    # 但强制 trigger_condition = UNKNOWN，交由原子提取决定，至少保留审查机会
+    _normal_flavor_prescan_hit = False
     if card.monster_type == MonsterType.NORMAL and src == ActivationSource.MONSTER_TEXT:
-        return []
+        if not _NORMAL_FLAVOR_PRESCAN_RE.search(text):
+            return []
+        _normal_flavor_prescan_hit = True
 
     # P??-FIX: Pendulum Normal Monsters with flavor text (marked by 【怪兽描述】)
     # treat them like Normal Monsters — return 0 monster effects.
@@ -144,5 +160,10 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
 
     # Fix A: 补卡级 USE_RESTRICTION 声明(§2.4.1.5 行1412)
     effects = _extract_cardlevel_use_restriction(card, effects)
+
+    # P37: 通常怪兽命中关键词 → 强制 trigger_condition = UNKNOWN（保留审查机会，框架 §2.6）
+    if _normal_flavor_prescan_hit:
+        for e in effects:
+            e.trigger_condition = TriggerCondition.UNKNOWN
 
     return effects
