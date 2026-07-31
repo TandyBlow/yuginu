@@ -18,12 +18,44 @@ def calculate_mat(card: Card, opponent_deck: list[Card] | None) -> float | None:
     vul = _calc_vul(card, opponent_deck)
     mat = 0.35 * db + 0.35 * obb + 0.30 * vul
 
+    # §6.4 P38新增·I4修复/P39-6增强: 通常怪兽环境修正因子（零自肃环境溢价）
+    # 在 pendulum_factor 乘法之前加入（贴近框架 §6.4 聚合公式）
+    mat += _zero_self_restriction_env_factor(card, opponent_deck)
+
     # P57-FIX-5: 灵摆对局特性独立修正因子
     pendulum_factor = _calc_pendulum_matchup_factor(card, opponent_deck)
     if pendulum_factor is not None:
         mat *= pendulum_factor
 
     return round(clamp(mat, 0, 10), 1)
+
+
+def _count_negate_cards(opponent_deck: list[Card]) -> int:
+    """§6.4: count_cards_with_negate_effect(O) — 按卡计（任一 effect 含 NEGATE* 原子即计 1 张）"""
+    count = 0
+    for c in opponent_deck:
+        if any(a.type and a.type.startswith("NEGATE")
+               for eff in c.effects for a in eff.atoms):
+            count += 1
+    return count
+
+
+def _zero_self_restriction_env_factor(card: Card, opponent_deck: list[Card]) -> float:
+    """§6.4 L13141-13159: 通常怪兽环境溢价
+
+    对手卡组有无效卡时，通常怪兽自身通常效果无效 → 对手无效卡对通常怪兽是"废牌"，
+    而通常怪兽依靠身板作战，此废牌环境赋予其生存溢价。
+    公式：min(0.6, expected_in_hand × negate_cards_in_O × 0.15)
+    expected_in_hand = min(1.0, negate_cards_in_O × 5 / len(O))  # 起手5张期望遇到
+    """
+    if card.monster_type != MonsterType.NORMAL:
+        return 0.0
+    negate_cards_in_O = _count_negate_cards(opponent_deck)
+    if negate_cards_in_O < 1:
+        return 0.0
+    expected_in_hand = min(1.0, negate_cards_in_O * 5 / max(len(opponent_deck), 1))
+    env_factor = expected_in_hand * negate_cards_in_O * 0.15
+    return min(0.6, env_factor)
 
 
 # ===== 对手卡组画像 =====

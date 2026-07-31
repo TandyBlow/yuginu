@@ -9,6 +9,8 @@ from probability_tables import STAT_EXPECT
 
 from ._common import count_cards_by_type, count_cards_by_continuous_st
 
+from scoring.icp._cost import _base_cost_magnitude
+
 def estimate_scope_field_availability(scope, deck: list[Card] | None) -> float:
     """从单个scope条件估算场上满足该条件的概率
 
@@ -92,7 +94,8 @@ def calculate_conditional_cost_penalty(card: Card, deck: list[Card] | None) -> f
     total_penalty = 0.0
     for eff in card.effects:
         for cost_atom in eff.costs:
-            base_cost = abs(cost_atom.value)
+            # §7 P52-FIX-5: cost_effective = 基础惩罚 × 数量（cost_atom.value 从不填充 → 原恒 0）
+            base_cost = abs(_base_cost_magnitude(cost_atom))
             availability = cost_atom.availability_factor
             if availability is None:
                 availability = estimate_cost_availability(cost_atom, deck)

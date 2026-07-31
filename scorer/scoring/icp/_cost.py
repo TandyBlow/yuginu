@@ -7,11 +7,7 @@ from model.card import (
 )
 
 
-def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
-    """P52-ARCH-1: 成本二维修正模型
-    cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
-    """
-    penalties = {
+_COST_PENALTIES = {
         # §3.2.2 成本基准表（L5885-5924）：COST_DISCARD=-2.5, COST_TRIBUTE=-2.0
         "COST_TRIBUTE": -2.0, "COST_DISCARD": -2.5,
         # §3.2.2 L5885-5890: 丢弃限定子类型
@@ -54,8 +50,20 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
         "COST_XYZ_MATERIAL_FIELD": -1.0,
         # 从卡组取素材 → 素材消耗扣分（§3.2.2 L5914: -1.0）
         "COST_FUSION_MATERIAL_DECK": -1.0,
-    }
-    base = penalties.get(cost.type, -0.5)
+}
+
+
+def _base_cost_magnitude(cost: CostAtom) -> float:
+    """§7 P52-FIX-5: cost_effective = 基础惩罚 × 数量（不含 rarity/rebate/availability 调制）
+    供 EFF conditional_cost_penalty = Σ(cost_effective × (1 - availability_factor)) 使用。"""
+    return _COST_PENALTIES.get(cost.type, -0.5) * cost.quantity
+
+
+def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
+    """P52-ARCH-1: 成本二维修正模型
+    cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
+    """
+    base = _COST_PENALTIES.get(cost.type, -0.5)
     if cost.type == "COST_LP":
         return base * cost.quantity  # LP cost = 每1000点扣0.5 (按spec §3.2.2)
 
