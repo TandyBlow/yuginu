@@ -129,6 +129,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
             # 灵摆怪兽特殊处理：离场去额外→免疫墓地干扰
             if card.pendulum_scale is not None:
                 base_gy_threat = 0.0
-            gy_vul_penalty = base_gy_threat * 0.5  # 缩放为VUL影响值
+            # spec §6.3 P39-8: base_gy_vul = P_any_gy_threat × 2.0（≈1.3）——无保护泛用路径
+            gy_vul_penalty = base_gy_threat * 2.0  # 缩放为VUL影响值
             score -= gy_vul_penalty
     return score
