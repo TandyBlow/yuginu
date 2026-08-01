@@ -509,6 +509,8 @@ def calculate_end_board_quality(state: GameState, card_db: CardDatabase) -> floa
     return clamp(score, 0, 10)
 ```
 
+> （Phase A 记录：与 §8.3 终场质量定义冲突，裁决留 Phase B）
+
 ### 3.4 Combo结果回补SYN
 
 ```python
