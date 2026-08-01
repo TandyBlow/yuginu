@@ -41,6 +41,7 @@ SUPP_ROUTE = {
 
 def supp_block(n):
     start = SUPP_STARTS[n]
+    # 注意：SUMMARY_START(16447) 必须参与排序，否则被排在 16934 后、对补充16 失去截断作用
     ends = sorted(list(SUPP_STARTS.values()) + [SUMMARY_START, len(DOC_LINES) + 1])
     end = next(e for e in ends if e > start) - 1
     return '\n'.join(DOC_LINES[start-1:end])
