@@ -1,0 +1,11 @@
+<frozen runpy>:128: RuntimeWarning: 'scorer.sync_check.check_cli' found in sys.modules after import of package 'scorer.sync_check', but prior to execution of 'scorer.sync_check.check_cli'; this may result in unpredictable behaviour
+Warning: Framework doc not found at D:\others\yuginu\scorer\sync_check\..\ygo_card_scoring_framework.md
+Warning: model/card.py not found at D:\others\yuginu\scorer\sync_check\model\card.py
+Cannot find required files. Skipping sync check.
+  doc:  D:\others\yuginu\scorer\sync_check\..\..\ygo_card_scoring_framework.md
+  code: D:\others\yuginu\scorer\sync_check\..\scorer\model\card.py
+
+== 基线记录 ==
+基线=skip 状态（路径失效，Task 11 修复后首跑即新基线）
+原因：code_path 回退后仍指向不存在的 scorer/scorer/model/card.py（card.py 已拆分为目录），导致检查被跳过；doc_path 经回退可定位到根目录 ygo_card_scoring_framework.md。
+本文件为 Task 1 捕获的拆分前基线。
