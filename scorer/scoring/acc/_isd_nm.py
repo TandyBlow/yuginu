@@ -119,7 +119,7 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
                 base = 9.0  # 速攻魔法：通常只能在自己回合发动
             else:
                 base = 10.0  # 通常·永续·装备等魔法卡：直接发动，无特殊要求
-        # §4.1.3.1: 隐式发动条件修正
+        # §4.1.3: 隐式发动条件修正
         # ISD_adjusted = base_ISD × (1 - 0.2 × (1 - P(区域有卡))) (spec line 9007)
         zone_info = _detect_implicit_zone_condition(card)
         if zone_info[0] is not None:
@@ -129,7 +129,7 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
             if has_all:
                 isd_mult *= 0.85  # "全部"额外折扣
             base *= isd_mult
-        # §4.1.3.2: 对手卡组类型依赖的专项评分（relevance_scope_discount）
+        # §4.1.3: 对手卡组类型依赖的专项评分（relevance_scope_discount）
         # spec line 9012-9028: 检测效果是否仅对特定卡组类型有效
         if zone_info[0] is not None:
             zone_name, _ = zone_info

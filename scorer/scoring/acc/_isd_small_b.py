@@ -105,7 +105,7 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
 
 def _detect_implicit_zone_condition(card: Card) -> Tuple[Optional[str], bool]:
     """
-    §4.1.3.1: 检测隐式发动条件（P20修复·§4.1.3.1·spec lines 9002-9007）
+    §4.1.3: 检测隐式发动条件（P20修复·§4.1.3·spec lines 9002-9007）
     检查魔法/陷阱卡的效果文本，推断是否隐含区域条件：
     - 若效果的前段操作指定了特定区域（如"灵摆区域"、"主要怪兽区域"等）
     - 且操作是破坏/去除/弹回

@@ -928,7 +928,7 @@ if C matches TributeFodder:
 
 # R20 GenericMaterialFodder（泛用素材件·P37新增·通常怪兽覆盖修复）
 # 核心价值在于无特殊效果但等级/种族/属性适合作为 D 中其他怪兽的素材
-# 对应分析 §3.6 "通常怪兽作为专用素材的特殊价值未建模"
+# 通常怪兽作为专用素材的特殊价值（历史分析注）
 if C matches GenericMaterialFodder:
     # 判定条件：
     # 1. C 无任何正面效果原子（或仅 BATTLE_STAT_VALUE）

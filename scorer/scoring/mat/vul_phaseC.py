@@ -15,7 +15,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
         score += 0.3  # 无自肃 = 更灵活，对手更难预测
 
     # 8. P39-1: VUL最优表示形式策略（IGNITION豁免：已兑现效果，不需要）
-    # OCG规则§4.2.3.1: 通常召唤时可选攻击/守备表示，最优战斗值=max(ATK,DEF)
+    # OCG规则 4.2.3.1: 通常召唤时可选攻击/守备表示，最优战斗值=max(ATK,DEF)
     if not is_ignition_only and card.card_type == CardType.MONSTER:
         atk_val = card.atk or 0
         defense = card.def_value or 0

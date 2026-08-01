@@ -188,7 +188,7 @@
 | LP减半 | `基本分变成一半` | COST_SELF_LP_HALF | -4.0 | compact模式 |
 | 回到卡组 | `让自己.{0,10}回到卡组` | COST_RETURN_TO_DECK | -1.5 | 从scope提取 |
 
-**P52新增·文档代码同步管线（§2.0.1·P52-ARCH-5）**：
+**P52新增·文档代码同步管线（§2.0·P52-ARCH-5）**：
 
 框架文档中的以下枚举表为**Single Source of Truth**（唯一真源）：
 - §2.4 触发条件枚举表 → 代码枚举 `TriggerCondition`
@@ -258,8 +258,8 @@ Card {
     pendulum_effect: str | None  # 灵摆效果文本（仅灵摆卡）
     effects: List[Effect]        # 解析后的结构化效果列表
     archetypes: Set[str]         # 所属字段集合（仅从 strings.conf !setname 映射 + NAME_TREATED_AS_ARCHETYPE 规则声明获取）
-    named_references: Set[str]    # 效果文本中出现的所有精确卡名（EXACT_NAME），用于构建指名关联参考图（见 §5.8）
-    # P23新增：指名关联参考图的节点数据，由 §5.8 reference_graph 构建后填充
+    named_references: Set[str]    # 效果文本中出现的所有精确卡名（EXACT_NAME），用于构建指名关联参考图（见 §5.6.1）
+    # P23新增：指名关联参考图的节点数据，由 §5.6.1 reference_graph 构建后填充
     reference_graph_edges: List[ReferenceEdge]  # 该卡通过效果文本引用其他卡名的边列表
     is_tuner: bool               # 是否调整怪兽
     is_gemini: bool              # 是否二重怪兽
@@ -342,15 +342,15 @@ Card {
 
 **named_references 提取规则（P23新增·P24强化·G12·P44-GAP-4确认）**：
 - 扫描该卡完整效果文本（含**条件文本(condition_text)、费用文本(cost_text)、效果本体(effect_text)**）中出现的所有 `「([^」]+)」` 包围的名称
-- **P44-GAP-4确认**：提取范围**必须包含 cost_text 中的卡名引用**——如"把原本卡名是「天丛云之巳剑」「布都御魂之巳剑」「天羽羽斩之巳剑」的自己场上的怪兽各1只解放"中的三个卡名。费用中的卡名引用与效果本体中的卡名引用同等重要——它们同样指示了该卡与特定卡名的关联，在§5.8指名关联参考图中构成有向边。实现中若仅扫描 effect_text 而遗漏 cost_text 中的「」名称 → 会导致指名关联图中缺少关键边（如"八云断巳剑 → 天丛云之巳剑"等），TYPE_MATCH匹配概率降低
+- **P44-GAP-4确认**：提取范围**必须包含 cost_text 中的卡名引用**——如"把原本卡名是「天丛云之巳剑」「布都御魂之巳剑」「天羽羽斩之巳剑」的自己场上的怪兽各1只解放"中的三个卡名。费用中的卡名引用与效果本体中的卡名引用同等重要——它们同样指示了该卡与特定卡名的关联，在§5.6.1指名关联参考图中构成有向边。实现中若仅扫描 effect_text 而遗漏 cost_text 中的「」名称 → 会导致指名关联图中缺少关键边（如"八云断巳剑 → 天丛云之巳剑"等），TYPE_MATCH匹配概率降低
 - 排除自身卡名（`C.name`）→ 仅保留对其他卡名/字段名的引用
 - 排除仪式召唤条件中的仪式魔法卡名（如"「XX」降临"中的 XX，已存入 ritual_spell_required）
 - **P24强化·字段名/卡名消歧（G12·M3）**：对每个提取的 `「名称」` 做消歧判断：
   1. 查询 `strings.conf` 中 `!setname` 映射表——若该名称对应一个已知字段（setcode 非 0）→ 标记为 `archetype_reference`（字段引用），**不存入** `named_references`，而是存入新增的 `field_references: Set[str]` 集合
   2. 若对应一个已知的精确卡名（cards.cdb 中存在）→ 标记为 `card_reference`（卡名引用），存入 `named_references`
   3. 若既非已知字段也非已知卡名（罕见情况）→ 默认存入 `named_references`（保守处理为卡名引用），同时记录 warning
-- 此消歧防止 `「娱乐伙伴」` 等字段名被误当作精确卡名存入 named_references，从而避免在 §5.8 指名关联参考图中产生一条从不存在的"卡名（实为字段名）"出发的无效有向边
-- `named_references` 仅含确切的卡名引用，用于 §5.8 指名关联参考图构建
+- 此消歧防止 `「娱乐伙伴」` 等字段名被误当作精确卡名存入 named_references，从而避免在 §5.6.1 指名关联参考图中产生一条从不存在的"卡名（实为字段名）"出发的无效有向边
+- `named_references` 仅含确切的卡名引用，用于 §5.6.1 指名关联参考图构建
 - `field_references` 含字段名引用，用于 SYN 维度中字段协同的额外路径发现
 ```
 
@@ -400,7 +400,7 @@ Effect {
         #   - DB（§6.1）：GY/BANISH→对手干扰窗口从"召唤时反制"变为"墓地/除外区反制"
         #   - COST价值（§3.2.2）：COST_BANISH_SELF从GY发动→使用GY折扣(-1.5)非FIELD折扣(-3.0)，见P49-FIX-6
     triggered_passive: bool      # P26新增·I1修复：标记"由一次性触发开启的持续效果"模式（如FLIP→WHILE_ON_FIELD持续）。当True时：(1) timing_window_multiplier按触发源（如ON_FLIP）计算；(2) duration_multiplier按持续类型（如WHILE_ON_FIELD）计算；(3) 两者均适用而非互斥。默认False（传统模式：触发和持续二选一）
-    self_lock: List[Lock]        # 自肃列表（见 §6.2.3）
+    self_lock: List[Lock]        # 自肃列表（见 §4.3）
     summon_origin_requirement: Enum | None  # PASSIVE/AUTO_APPLY 效果的前置出场方式条件
         # RITUAL_SUMMONED / FUSION_SUMMONED / SYNCHRO_SUMMONED / XYZ_SUMMONED /
         # LINK_SUMMONED / SPECIAL_SUMMONED_FROM_EXTRA / NORMAL_SUMMONED / ANY / SPECIAL_SUMMONED_BY_OWN_RULE
@@ -827,7 +827,7 @@ PASSIVE_META_GRANT的spell_speed=0（不进入连锁），timing_window=1.0（�
 | NAME_TREATED_AS_ARCHETYPE |  | 见正文 |
 | NAME_TREATED_AS_SPECIFIC_CARD |  | 见正文 |
 | SELF_SPECIAL_SUMMONS_EXACT_NAME |  | 见正文 |
-| ON_ADDED_TO_HAND | P60-TI-ALIGN: 检索/加入手卡触发（§2.4.0 atom→trigger表：SEARCH产出→ON_ADDED_TO_HAND） | 见正文 |
+| ON_ADDED_TO_HAND | P60-TI-ALIGN: 检索/加入手卡触发（§2.4 atom→trigger 表：SEARCH产出→ON_ADDED_TO_HAND） | 见正文 |
 | ON_BATTLE_DESTROYED_MONSTER_ALL | P49-FIX-2: 非自身主语战斗破坏触发 | 见正文 |
 | ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER |  | 见正文 |
 | ON_EFFECT_TARGETING_ARCHETYPE | P57-ARCH-2: 观察者型触发条件族 | 见正文 |
@@ -893,7 +893,7 @@ PASSIVE_META_GRANT的spell_speed=0（不进入连锁），timing_window=1.0（�
 | ON_BATTLE_DAMAGE | "给予战斗伤害时/场合" | |
 | ON_DRAW | "抽卡时/场合" | |
 | ON_DISCARD | "被丢弃时/场合" | |
-| ON_ADDED_TO_HAND | "加入手卡时/场合" | 0.35 | **P60-TI-ALIGN 回填**：检索/加入手卡触发（SEARCH 产出 → 加入手卡事件）。timing_window=0.35（加入手卡是常见事件，见 `timing.py`）。用于 TI 匹配：当 D 中有卡能响应"加入手卡"事件时匹配。对应 §2.4.0 atom→trigger 表（SEARCH 产出 → ON_ADDED_TO_HAND） |
+| ON_ADDED_TO_HAND | "加入手卡时/场合" | 0.35 | **P60-TI-ALIGN 回填**：检索/加入手卡触发（SEARCH 产出 → 加入手卡事件）。timing_window=0.35（加入手卡是常见事件，见 `timing.py`）。用于 TI 匹配：当 D 中有卡能响应"加入手卡"事件时匹配。对应 §2.4 atom→trigger 表（SEARCH 产出 → ON_ADDED_TO_HAND） |
 | ON_END_PHASE | "结束阶段" | |
 | ON_STANDBY_PHASE | "准备阶段" | |
 | ON_MAIN_PHASE | "主要阶段" | |

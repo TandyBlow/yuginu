@@ -72,7 +72,7 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
     if condition_discount < 1.0:
         base *= condition_discount
 
-    # §4.1.3.1: COND隐式条件扣分 (spec line 9010)
+    # §4.1.3: COND隐式条件扣分 (spec line 9010)
     zone_info = _detect_implicit_zone_condition(card)
     if zone_info[0] is not None:
         zone_name, has_all = zone_info

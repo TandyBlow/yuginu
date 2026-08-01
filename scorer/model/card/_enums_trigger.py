@@ -92,7 +92,7 @@ class TriggerCondition(Enum):
     NAME_TREATED_AS_ARCHETYPE = auto()
     NAME_TREATED_AS_SPECIFIC_CARD = auto()
     SELF_SPECIAL_SUMMONS_EXACT_NAME = auto()
-    # P60-TI-ALIGN: 检索/加入手卡触发（§2.4.0 atom→trigger表：SEARCH产出→ON_ADDED_TO_HAND）
+    # P60-TI-ALIGN: 检索/加入手卡触发（§2.4 atom→trigger 表：SEARCH产出→ON_ADDED_TO_HAND）
     ON_ADDED_TO_HAND = auto()
     # P49-FIX-2: 非自身主语战斗破坏触发
     ON_BATTLE_DESTROYED_MONSTER_ALL = auto()

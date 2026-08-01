@@ -1405,13 +1405,13 @@ RETURN_TO_DECK原子类型新增`return_position: Enum`字段（TOP/BOTTOM/RANDO
 - 含 "发动无效" → NEGATE_ACTIVATION
 - 含 "效果无效" 且不含 "发动无效" → NEGATE_EFFECT
 
-**⚠️ duration 自动推断规则（P33新增·G6修复·OCG规则书§3.2.3/§3.2.5依据）**：
+**⚠️ duration 自动推断规则（P33新增·G6修复·OCG规则书 3.2.3/3.2.5 依据）**：
 
 当 NEGATE_EFFECT 匹配成功（初步atom_type=NEGATE_EFFECT, base=2.5）后，在以下条件**全部满足**时，自动将 atom_type 提升为 NEGATE_EFFECT_PERMANENTLY（base=3.0）：
 
 1. **无持续时间关键词**：文本不含 `直到回合结束时` / `这个回合中` / `直到结束阶段` / `只要.{0,10}(存在|在场)` / `在.{0,10}期间` / `暂时` 等任何临时性/条件性持续时间标记
 2. **效果来源是诱发类型**：Effect.trigger_condition ∈ {所有 ON_* 触发条件} ∪ {CONDITIONAL_IGNITION_FROM_*} ——即效果是一次性结算的（非 PASSIVE 永续、非 AUTO_APPLY）
-3. **OCG规则依据**：诱发效果（§3.2.3）是"在特定时点发动→结算完成后即结束"的一次性效果。其施加的"无效"在结算后没有天然的解除机制→永久有效。这与永续效果（§3.2.5，"只要XX在场上存在"驱动）不同——永续效果的效果状态本身随卡片离场而消失；但诱发效果施加的状态是"结算后留下的持续性标记"，不绑定任何持续条件→不会自动解除
+3. **OCG规则依据**：诱发效果（OCG规则书 3.2.3）是"在特定时点发动→结算完成后即结束"的一次性效果。其施加的"无效"在结算后没有天然的解除机制→永久有效。这与永续效果（PASSIVE 类型，"只要XX在场上存在"驱动，见 §2.4）不同——永续效果的效果状态本身随卡片离场而消失；但诱发效果施加的状态是"结算后留下的持续性标记"，不绑定任何持续条件→不会自动解除
 
 **推断逻辑伪代码**：
 ```python
@@ -5250,7 +5250,7 @@ P_mutual_linked = 0.805 * 0.70 = 0.564
 # VUL: P(not_linked) = 1 - 0.805 = 0.195（约20%时间C无保护）
 ```
 
-**与 §3.1.1 LINK_STATE 的联动**：
+**与 §3.1 LINK_STATE scope（P55-ARCH-1）的联动**：
 - LINK_STATE scope条件在AND组内使用quality_multiplier（缩小目标候选池）
 - CoLinkModel输出的P(linked)用于condition_satisfaction_probability（决定保护/增强是否生效）
 - 两者是正交维度——scope quality控制"目标池大小"，P(linked)控制"效果生效概率"

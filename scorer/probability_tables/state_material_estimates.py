@@ -114,4 +114,4 @@ def estimate_P_material(material_condition: str, deck: list | None = None) -> fl
     return max(0.05, min(0.95, density))
 
 
-# ===== §4.1.3.1: 区域占用概率（隐式条件扣分用·spec line 9004-9006） =====
+# ===== §4.1.3: 区域占用概率（隐式条件扣分用·spec line 9004-9006） =====
