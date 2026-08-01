@@ -1680,7 +1680,7 @@ SYN = clamp(
 # ===== P58-1（定案）：聚合层最终 sigmoid 重标定 =====
 # 代码实现另附加变更日志已文档化的扩展项：cost_bonus（P45-DIV-2/P52-ARCH-2）、
 # chain_bonus（=loop_bonus，P54-ARCH-2/§5.9.5 去重）、combo_bonus（补充3.4）、
-# pendulum_scale_bonus（P57-FIX-6）、meta_synergy_bonus（§5.10，集成权重为框架留白）。
+# pendulum_scale_bonus（P57-FIX-6）、meta_synergy_bonus（§5.10，集成权重 ×1.0，P58-1 定案见 §5.10）。
 # 聚合末尾套用最终 sigmoid：syn = 10 / (1 + exp(-0.5 × (raw_syn - 1.0)))，作为 0~10 分尺度的
 # 非线性重标定（防止 raw 常超 10 被 clamp 饱和、丧失区分度）。注意 raw_syn 为**未加 +5 基线**
 # 的聚合和（TI_norm+TO_norm-NS_norm+role_score×0.3+trait_synergy×2+self_link_zone_synergy，
@@ -1929,6 +1929,8 @@ def calculate_meta_effect_synergy(C, D):
     meta_synergy /= max(len(D), 1)
     return meta_synergy
 ```
+
+> **P58-1 定案（2026-08-02）— 集成权重 ×1.0**：`meta_synergy_bonus` 以 ×1.0 权重直接加入 raw_syn 聚合（`scorer/scoring/syn/_orchestrator.py` `calculate_syn`，与 cost_bonus/chain_bonus/pendulum_scale_bonus 同为裸加），再套最终 sigmoid。因返回值已 `÷max(len(D),1)` 归一化，量级与其他 bonus 相当，×1.0 无需额外折扣。此前目录标注「集成权重为框架留白」作废。
 
 ---
 

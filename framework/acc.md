@@ -2520,7 +2520,7 @@ archetype_purity_discount = 0.6
 ## 补充 6：自肃体系完整扣分表 (§4.3) (SCATTER)
 
 ```python
-# === 自肃类型枚举与扣分值 ===
+# === 自肃类型枚举与扣分值（2026-08-02 同步代码 `probability_tables/lock_penalties.py` 全量）===
 
 SELF_LOCK_PENALTIES = {
     # 召唤限制
@@ -2533,18 +2533,42 @@ SELF_LOCK_PENALTIES = {
     "LOCK_NO_SS_SPECIFIC_RACE":         -0.8,   # 不能把特定种族怪兽特召
     "LOCK_NO_SS_SPECIFIC_ATTRIBUTE":    -0.8,   # 不能把特定属性怪兽特召
     "LOCK_NO_SS_SPECIFIC_CARD_TYPE":    -1.0,   # 不能把融合/同调/超量/链接怪兽特召（单一类型）
-    
+    "LOCK_NO_NS_SS_THIS_TURN":          -3.0,   # 召唤·特殊召唤双重自肃（P86-FIX）
+    "LOCK_NO_BATTLE_DAMAGE":            -0.5,   # 战斗伤害封锁
+    "LOCK_NO_EFFECT_DAMAGE":            -0.5,   # 效果伤害封锁
+
     # 效果发动限制
     "LOCK_NO_MONSTER_EFFECT":           -2.5,   # 不能发动怪兽效果
     "LOCK_NO_SPELL_TRAP":               -1.5,   # 不能发动魔法·陷阱卡
     "LOCK_NO_ATTACK":                    -1.0,   # 不能攻击
-    
+
     # 字段/类型限制
     "LOCK_ONLY_ARCHETYPE_SS":           -0.5,   # 只能把指定字段怪兽特召
     "LOCK_SYNCHRO_ONLY":                -0.8,   # 只能用指定方式召唤
+    "LOCK_SS_ONLY_ARCHETYPE":           -2.0,   # "不是[字段]怪兽不能特殊召唤"
+    "LOCK_SS_ONLY_ARCHETYPE_CARD":      -0.4,   # 仅限字段卡特殊召唤
+    "LOCK_SS_ONLY_TYPE":                -1.5,   # "不是[融合/同调/超量/链接]怪兽不能特殊召唤"
+    "LOCK_SS_ONLY_RACE":                -1.5,   # "不是[种族]族怪兽不能特殊召唤"
+    "LOCK_SS_ONLY_ATTRIBUTE":           -1.5,   # "不是[属性]属性怪兽不能特殊召唤"
+    "LOCK_SS_FROM_ED_ONLY_TYPE":        -1.0,   # 额外卡组类型自肃
+
+    # 灵摆召唤专用自肃（范围仅限灵摆召唤，比全特殊召唤宽松）
+    "LOCK_PENDULUM_SUMMON_ONLY_ATTRIBUTE": -0.8,  # 仅灵摆召唤属性限制
+    "LOCK_PENDULUM_SUMMON_ONLY_RACE":      -0.8,  # 仅灵摆召唤种族限制
+    "LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE": -1.0,  # 仅灵摆召唤字段限制
+    "LOCK_NO_PENDULUM_SS_AT_ALL":          -1.0,  # 不能灵摆召唤（但仍可其他特殊召唤）
+
+    # 使用方式限制
+    "LOCK_USE_AS_MATERIAL_RESTRICTION": -1.5,   # 不能作为素材
+    "LOCK_ONLY_ONE_EFFECT_PER_TURN":    -0.5,   # 1回合效果发动次数限制
+    "LOCK_LEAVE_FIELD_MODIFY":          -1.0,   # 条件性离场方式修改
 }
 
 # === 自肃时限修正 ===
+
+# **2026-08-02 裁决：以下 DURATION_PENALTY_MODIFIERS 表与 calculate_self_lock_penalty 已退役**
+# （仅被死代码引用；生产函数 `scorer/scoring/icp/_self_lock.py::_apply_self_lock_penalty`
+# 使用下方 DURATION_MODIFIERS + TIMING_MODIFIERS + scope_mod + ×1.3免疫 的复合公式）。
 
 DURATION_PENALTY_MODIFIERS = {
     "PERMANENT":      1.0,    # 永久自肃（全额扣分）
@@ -2553,15 +2577,25 @@ DURATION_PENALTY_MODIFIERS = {
     "POST_ACTIVATION": 0.50,  # 效果发动后（扣50%）
 }
 
-def calculate_self_lock_penalty(effect: Effect) -> float:
-    """计算单个效果的自肃扣分"""
-    penalty = 0.0
-    for lock in effect.self_lock:
-        base = SELF_LOCK_PENALTIES.get(lock.lock_type, -0.5)
-        duration_mod = DURATION_PENALTY_MODIFIERS.get(lock.duration, 1.0)
-        penalty += base * duration_mod
-    return penalty
-```
+# === 生产时限修正（`scorer/probability_tables/lock_penalties.py`）===
+
+DURATION_MODIFIERS = {
+    "PERMANENT": 1.0, "TURN_END": 0.8, "THIS_TURN": 1.0,
+    "WHILE_ON_FIELD": 0.9, "WHILE_ON_FIELD_THIS_TURN": 0.25, "DUEL": 1.5,
+}
+
+TIMING_MODIFIERS = {
+    "POST_ACTIVATION": 0.7,  # 发动后生效，可先做其他操作
+    "TURN_LOCK": 1.0,        # 全局回合锁定，无顺序灵活性
+    "IMMEDIATE": 1.2,        # 立即生效，无法先做其他操作
+}
+
+# 生产自肃扣分公式（_apply_self_lock_penalty）：
+#   Σ_self_lock(base × DURATION_MODIFIERS[duration] × TIMING_MODIFIERS[timing]
+#                × scope_mod × conflict_ratio) ，
+#   其中 scope_mod：DECK_WIDE=1.0 / BOTH_PLAYERS=0.65（双方封锁的对称成本，G1 表另有 ×0.8 正原子建模，不双计）/ SELF=0.5；
+#   is_negation_immune → ×1.3；conflict_ratio 由 acc.py 精细化。
+# OPPONENT_ONLY / BOTH_PLAYERS scope 不再按自肃扣分（正面封锁或 G1 对称折扣建模）。
 
 ---
 
