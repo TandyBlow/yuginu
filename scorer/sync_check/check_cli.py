@@ -9,17 +9,18 @@ from .enum_doc import extract_enum_from_doc
 from .enum_code import (_extract_enum_from_code_or_catalog, extract_enum_from_code)
 
 def check_sync(doc_path: str, code_path: str,
-                checks: list[tuple[str, str, str]]) -> dict:
+                checks: list[tuple[str, str, str, str]]) -> dict:
     """执行同步检查
-    
-    checks: [(doc_section, code_enum_name, enum_file_path), ...]
-    
+
+    checks: [(doc_section, code_enum_name, enum_file_path, doc_file_path), ...]
+    doc_path / code_path 为回退路径：doc_file / enum_file 缺失时使用。
+
     返回: {section: {'missing_in_code': [...], 'missing_in_doc': [...], 'ok': True/False}}
     """
     results = {}
-    
-    for doc_section, enum_name, enum_file in checks:
-        doc_entries = extract_enum_from_doc(doc_path, doc_section)
+
+    for doc_section, enum_name, enum_file, doc_file in checks:
+        doc_entries = extract_enum_from_doc(doc_file, doc_section)
         # 尝试从指定文件提取枚举，若为空则回退到atom_catalog
         actual_file = enum_file if os.path.exists(enum_file) else code_path
         code_members = _extract_enum_from_code_or_catalog(actual_file, enum_name)
@@ -58,36 +59,38 @@ def main():
     """
     import os
     import json
-    
-    # 默认路径
-    doc_path = os.path.join(os.path.dirname(__file__), '..', 'ygo_card_scoring_framework.md')
-    code_path = os.path.join(os.path.dirname(__file__), 'model', 'card.py')
-    
-    if not os.path.exists(doc_path):
-        print(f"Warning: Framework doc not found at {doc_path}")
-        doc_path = os.path.join(os.path.dirname(__file__), '..', '..', 'ygo_card_scoring_framework.md')
-    if not os.path.exists(code_path):
-        print(f"Warning: model/card.py not found at {code_path}")
-        code_path = os.path.join(os.path.dirname(__file__), '..', 'scorer', 'model', 'card.py')
-    
-    # 定义检查项：(文档§节key, 代码Enum名, 代码文件路径)
+
+    # 拆分后的框架文档文件（Phase A：framework/ 各维度独立文件）
+    doc_parser = os.path.join(os.path.dirname(__file__), '..', '..', 'framework', 'parser.md')
+    doc_icp    = os.path.join(os.path.dirname(__file__), '..', '..', 'framework', 'icp.md')
+    doc_syn    = os.path.join(os.path.dirname(__file__), '..', '..', 'framework', 'syn.md')
+    # 代码枚举文件（具体 _enums_*.py，非目录；extract_enum_from_code 直接 open 该文件）
+    enum_trigger = os.path.join(os.path.dirname(__file__), '..', 'model', 'card', '_enums_trigger.py')
+    enum_base    = os.path.join(os.path.dirname(__file__), '..', 'model', 'card', '_enums_base.py')
+    enum_atom    = os.path.join(os.path.dirname(__file__), '..', 'model', 'card', '_enums_atom.py')
+    enum_cost    = os.path.join(os.path.dirname(__file__), '..', 'model', 'card', '_enums_cost.py')
+    enum_scope   = os.path.join(os.path.dirname(__file__), '..', 'model', 'card', '_enums_scope.py')
+
+    # 定义检查项：(文档§节key, 代码Enum名, 代码文件路径, 文档文件路径)
     checks = [
         # P52-ARCH-5规范：枚举表需含code_gen_ident列
-        ("§2.4 触发条件枚举", "TriggerCondition", code_path),
-        ("§2.5 频率限制枚举", "FrequencyRestriction", code_path),
-        ("§3.2.1 原子类型枚举", "AtomType", code_path),
-        ("§3.2.2 cost类型枚举", "CostType", code_path),
-        ("§3.1 scope条件枚举", "ScopeConditionType", code_path),
-        ("§5.5 角色类型枚举", "RoleType", code_path),
+        ("§2.4 触发条件枚举", "TriggerCondition", enum_trigger, doc_parser),
+        ("§2.5 频率限制枚举", "FrequencyRestriction", enum_base, doc_parser),
+        ("§3.2.1 原子类型枚举", "AtomType", enum_atom, doc_icp),
+        ("§3.2.2 cost类型枚举", "CostType", enum_cost, doc_icp),
+        ("§3.1 scope条件枚举", "ScopeConditionType", enum_scope, doc_icp),
+        ("§5.5 角色类型枚举", "RoleType", enum_scope, doc_syn),
     ]
-    
-    if not os.path.exists(doc_path) or not os.path.exists(code_path):
-        print("Cannot find required files. Skipping sync check.")
-        print(f"  doc:  {doc_path}")
-        print(f"  code: {code_path}")
+
+    # 任一框架文档缺失则优雅跳过（保持原 graceful-skip 行为）
+    missing_docs = [d for d in (doc_parser, doc_icp, doc_syn) if not os.path.exists(d)]
+    if missing_docs:
+        print("Cannot find required framework doc file(s). Skipping sync check.")
+        for d in missing_docs:
+            print(f"  doc:  {d}")
         sys.exit(0)
-    
-    results = check_sync(doc_path, code_path, checks)
+
+    results = check_sync(doc_parser, enum_trigger, checks)
     
     # 生成JSON报告 (P52-ARCH-5)
     json_report = {
