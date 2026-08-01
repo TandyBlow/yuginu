@@ -2,7 +2,7 @@
 
 > Phase B 使用。每条裁决记录：冲突位置 / 各方值 / 代码证据（文件:行）/ 为何选它。
 >
-> 现状：框架正文停 P58，代码至 P92；P59~P92 未回填。裁决基准 = 代码实现 + 最新定案补丁。
+> 现状：**Phase B 已完成（2026-08-01）**。裁决基准 = 代码实现 + 最新定案补丁。下辖各节均已裁决并落地。
 
 ## Phase A 已定案（2026-08-01）
 
@@ -24,13 +24,13 @@
 - **补充17 vs 补充20**（✓）：代码落地补充17（非场上条件→IGNITION，仅场上条件→ON_ACTIVATION_CONDITIONAL）；补充20 的「重分类为 ON_ACTIVATION_CONDITIONAL」未实现，落地的是 TriggerConstraint 映射表。已修 parser.md 补充20 §20.1-20.4 + acc.md 八云断巳剑示例。
 - **补充3 vs §8.3**（✓）：终场质量 = clamp(Σ_{field∪魔陷区}(完整ICP×0.3), 0, 10)；「阻抗值」不进入质量公式，仅作 is_end_board ≥2 有效阻抗闸门。已修 combo.md §8.3 + 补充3 §3.3 docstring + Phase A 记录改定案。
 
-### 2. P58~P92 回填（WP-3，✓ 主体完成，2 项待裁决）
+### 2. P58~P92 回填（WP-3，✓ 已完成）
 
 以代码为事实源提炼条文写回对应章节。结论：P59~P92 绝大多数是 parser 实现级修复（解析行为对齐既有设计），非新打分公式。设计条文处置：
 - **P59（PLACE 放置方向乘数）**：已存在于 §3.2.1 E3（原标 P32/G3，代码 P59 为同一变更重标签），无需重复。
 - **P60-TI-ALIGN**：`ON_ADDED_TO_HAND` 触发已补 §2.4 触发行；`source_probabilities` 已存在于 E3；`destroyed_card_type` 已存在于 syn.md。
 - **P63-FIX（素材消耗 cost 仅 cost 语境）**：已补 §2.6 规则 12b。
-- **P66-FIX-2（BANISH_SELF）/ P86-FIX（LOCK_NO_NS_SS_THIS_TURN / LOCK_SS_LINK）**：**待裁决**——代码发出字符串原子类型但不在 AtomType 枚举（`_enums_atom.py` 无裸 `BANISH_SELF`/`LOCK_NO_NS_SS_THIS_TURN`/`LOCK_SS_LINK`；base_value 在提取时直接赋值故计分不受影响）。选项：(a) 补入 AtomType 枚举（type-2 校正，使枚举/目录/代码一致）+ 重生成目录；(b) 保持字符串原子，在正文标"枚举外字符串原子"。倾向 (a)。
+- **P66-FIX-2（BANISH_SELF）/ P86-FIX（LOCK_NO_NS_SS_THIS_TURN / LOCK_SS_LINK）**：✓ 已裁决——补入 AtomType 枚举（commit 8729c69）。实际发现共 **69 个**代码发出的原子类型不在枚举（40+ LOCK_*、BANISH_SELF、LP_DAMAGE 变体等），已全部补入并重生成 §3.2.1 目录（182→251），sync_check 6/6。
 - 其余（P59-FIX-1/P61/P62/P65/P69/P70/P72/P82/P87/P88/P89/P92）为纯实现修复，已记入 CHANGELOG 一行。
 
 ### 3. 语义级引用错位（WP-5，✓ 已解决）

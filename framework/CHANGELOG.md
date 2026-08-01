@@ -3,6 +3,18 @@
 > 本文件由 ygo_card_scoring_framework.md 原 L1-502 迁出（Phase A，2026-08-01）。
 > 版本序已按 P 号重排（最大在前）。缺失版本（P27/P35/P44/P59~P92）见各块下方注。
 
+## Phase B 收尾（2026-08-01）
+
+> **Phase B 全量完成**：以代码为事实源完成框架-代码一致性对齐，全部裁决见 `framework/decisions.md`。
+>
+> 1. **枚举全量同步**：6 张枚举表对齐代码（sync_check 6/6 归零）；提取逻辑重写（顶层锚点+节边界扫描、SECTION_SKIP）。
+> 2. **69 个代码发出原子类型补入 AtomType 枚举**（40+ LOCK_*、BANISH_SELF、LP 变体），§3.2.1 目录 182→251。
+> 3. **7 项权威拷贝唯一化裁决**：timing_window（补充2 重生成）、QUALITY（LEVEL_EXACT/LEVEL_RANGE 代码反转已修）、ACC 权重（P39-7）、SYN sigmoid（mid=1.0）、cost 模型（availability 直接乘子）、补充17 vs 20、补充3 vs §8.3。
+> 4. **P59~P92 回填**：设计条文入正文（ON_ADDED_TO_HAND/P63 等），实现修复记本 changelog。
+> 5. **引用完整性修复**：§5.8→§5.6.1、节号错位修正、外部 OCG 引用去 §、verify 白名单 79→13。
+> 6. **已知矛盾裁决**：mat stat_vul 覆盖、P50-FIX-2 重复块、DDA 位置。
+> 7. **LP_DAMAGE 分段**：统一到代码 `LP_DAMAGE_THRESHOLDS`（含 ≥5000→1.2 档）。
+
 ## P59~P92（Phase B 回填·2026-08-01）
 
 > **回填说明**：P59~P92 是代码层（`scorer/`）补丁号，绝大多数为 parser 实现级修复——使解析行为符合框架既有设计，不新增打分公式。Phase B 按「设计条文写正文、纯实现记 changelog」回填。
