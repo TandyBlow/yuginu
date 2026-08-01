@@ -8,15 +8,16 @@
   - [4.1 召唤/发动固有难度（ISD）](#41-召唤发动固有难度isd)
     - [4.1.1 主卡组怪兽](#411-主卡组怪兽)
     - [4.1.2 额外卡组怪兽](#412-额外卡组怪兽)
-  - [4.1.2.1 混合精确度素材的复合 specificity 计算](#4121-混合精确度素材的复合-specificity-计算)
-  - [4.1.2.2 素材可达性（Material Reachability）](#4122-素材可达性material-reachability)
+      - [4.1.2.1 混合精确度素材的复合 specificity 计算](#4121-混合精确度素材的复合-specificity-计算)
+      - [4.1.2.2 素材可达性（Material Reachability）](#4122-素材可达性material-reachability)
     - [4.1.3 魔法卡](#413-魔法卡)
     - [4.1.4 陷阱卡](#414-陷阱卡)
   - [4.2 检索可达性（SEARCH_ACC）](#42-检索可达性search_acc)
   - [4.3 发动条件限制（COND）](#43-发动条件限制cond)
-    - [4.3.0.1 自肃构筑机会成本（Self-Lock Deckbuilding Opportunity Cost·P54新增·FIX-1）](#4301-自肃构筑机会成本self-lock-deckbuilding-opportunity-costp54新增fix-1)
-    - [4.3.0.2 "这个效果的发动后"后置自肃提取鲁棒性强化（P54新增·FIX-6）](#4302-这个效果的发动后后置自肃提取鲁棒性强化p54新增fix-6)
-    - [4.3.0.3 LOCK主语检测——"对方"自肃豁免（P54新增·FIX-8）](#4303-lock主语检测对方自肃豁免p54新增fix-8)
+    - [4.3.0 附加子结构（P54/P50 新增）](#430-附加子结构p54p50-新增)
+      - [4.3.0.1 自肃构筑机会成本（Self-Lock Deckbuilding Opportunity Cost·P54新增·FIX-1）](#4301-自肃构筑机会成本self-lock-deckbuilding-opportunity-costp54新增fix-1)
+      - [4.3.0.2 "这个效果的发动后"后置自肃提取鲁棒性强化（P54新增·FIX-6）](#4302-这个效果的发动后后置自肃提取鲁棒性强化p54新增fix-6)
+      - [4.3.0.3 LOCK主语检测——"对方"自肃豁免（P54新增·FIX-8）](#4303-lock主语检测对方自肃豁免p54新增fix-8)
   - [4.3.1 FIELD_STATE_CONSTRAINT（场域状态约束·P50新增·ARCH-1）](#431-field_state_constraint场域状态约束p50新增arch-1)
   - [4.4 ACC 聚合公式（P39-7更新·新增DDA维度）](#44-acc-聚合公式p39-7更新新增dda维度)
   - [4.5 D₆：卡组连贯性（Deck Coherence）](#45-d₆卡组连贯性deck-coherence)
@@ -27,7 +28,7 @@
       - [(c) 祭品充足度（Tribute Accessibility）](#c-祭品充足度tribute-accessibility)
       - [(d) 角色平衡（Role Balance）](#d-角色平衡role-balance)
     - [4.5.2 聚合与乘数](#452-聚合与乘数)
-  - [9.5 卡组建设层（Deckbuilding Constraint Layer·P50新增·ARCH-2）](#95-卡组建设层deckbuilding-constraint-layerp50新增arch-2)
+  - [4.6 卡组建设层（Deckbuilding Constraint Layer·P50新增·ARCH-2）](#46-卡组建设层deckbuilding-constraint-layerp50新增arch-2)
 - [补充 6：自肃体系完整扣分表 (§4.3) (SCATTER)](#补充-6自肃体系完整扣分表-43-scatter)
 - [补充 16：ISD计算子函数 (GAP)](#补充-16isd计算子函数-gap)
 
@@ -942,7 +943,7 @@ RelationalConstraint {
 - 最终 static_specificity = 1.0 × 0.525 × 0.95(compact_penalty, n=2) = **0.499**
 - 对比：若错误地当作"指定种族×2"计算 → specificity = 0.80 × 0.95 = 0.76（低估了素材凑齐难度约35%）
 
-### 4.1.2.1 混合精确度素材的复合 specificity 计算
+##### 4.1.2.1 混合精确度素材的复合 specificity 计算
 
 当素材要求包含多个独立约束（如"「阿不思的落胤」＋攻击力2500以上的怪兽"），即多个素材各自有不同的精确度时，使用以下复合计算方法：
 
@@ -1035,7 +1036,7 @@ composite_specificity = min(spec1, spec2, ..., specN) × 0.95^(N-1)
 4. **链接怪兽**：D 中能轻易产场值的卡？
    - 计算 D 中所有卡的"单卡产场值"（SS + TOKEN），取中位数。若中位数 ≥ 2 → +0.3；≥ 3 → +0.5
 
-### 4.1.2.2 素材可达性（Material Reachability）
+##### 4.1.2.2 素材可达性（Material Reachability）
 
 对于额外卡组怪兽，除了检查 D 中是否有融合魔法/调整怪兽/同等级怪兽（召唤方式可用性）之外，还需分析素材本身的检索/出场难度：
 
@@ -1635,7 +1636,7 @@ COND = 10 - Σ(条件扣分)
 | "自己对融合/超量/链接/仪式/灵摆召唤成功时"（事件触发条件，P17修复） | -1.5（基础） + D对应召唤方式密度修正 | **通用事件触发型出场条件**：同上述规则，根据具体召唤方式的 P(event_occurs) 做线性修正。融合/同调/超量/链接/仪式/灵摆各召唤方式均有独立的 P(event_occurs) 值（见 Event-Driven ISD 模型概率表） |
 | "对方把怪兽特殊召唤成功时"（对手事件触发，P17修复） | -2.0 + P(对手特召) | **对手事件触发型出场条件**：触发权在对手手中，不确定性更高。扣分更重。P(对手特召) 默认 = 0.7（现代环境中对手高概率会特召） |
 
-**隐式发动条件的推断处理**（4.3.2·新增·P19修复）：
+**隐式发动条件的推断处理**（新增·P19修复）：
 
 部分效果的发动条件并未在 text 中显式写成"自己墓地有N张以上的场合才能发动"，而是通过取对象的要求隐式表达。框架需在 COND 计算时自动检测此类隐式条件：
 
@@ -1756,7 +1757,7 @@ def detect_cross_card_prerequisites(C, D):
 - 两者叠加：COND扣分是"条件本身的难度"，跨卡检测是"条件在D中的可实现性"
 - 示例（八云断巳剑+D中无巳剑仪式魔法）：COND扣分=-2.5，跨卡前提penalty=-5.0→总ACC扣分=-7.5→卡在此D中几乎无用
 
-**状态触发式发动条件的特殊处理**（4.3.1）：
+**状态触发式发动条件的特殊处理**（§4.3.1 FIELD_STATE_CONSTRAINT）：
 
 当 trigger_condition 属于 `CONDITIONAL_IGNITION_FROM_*` 系列时，需对 COND 做额外分析：
 
@@ -1978,6 +1979,8 @@ def percentage_of_cards_in_D_affected_by_lock(lock):
 - lock_penalty × 1.3（不可规避的绝对自肃惩罚更重）
 - 在 MAT 的 VUL 中，对手无法通过无效该效果来解除自肃 → threat_value 不变
 
+> DDA 定义见下（原 P39-7 段），聚合见 §4.4
+
 **P39-7新增·需求驱动可达性（demand_driven_accessibility）**：
 
 传统 SEARCH_ACC 建模的是"其他卡能否找到你"（供给侧——检索卡主动查找目标卡）。但存在另一种可达性路径："其他卡需要你"（需求侧——另一张卡将你作为 cost/条件/目标，从而激励玩家投入你）。这在通常怪兽中尤为显著——"凡人的施舍"（丢弃1只通常怪兽→抽2张）让玩家**主动希望**手中有通常怪兽。
@@ -2028,7 +2031,9 @@ DDA = min(10, DDA / (deck_size / 40) × 3)
 - 若D中有需要机械族素材的怪兽→ DDA += 0.2（通用素材需求）
 - DDA总贡献 ≈ 1.3/40×3 = 0.10（对ACC仅微幅提升——但诚实反映了"被需求"的价值）
 
-#### 4.3.0.1 自肃构筑机会成本（Self-Lock Deckbuilding Opportunity Cost·P54新增·FIX-1）
+#### 4.3.0 附加子结构（P54/P50 新增）
+
+##### 4.3.0.1 自肃构筑机会成本（Self-Lock Deckbuilding Opportunity Cost·P54新增·FIX-1）
 
 > **设计目的**：框架的自肃建模（§4.3）通过conflict_ratio计算自肃与D中其他卡的冲突程度。当D中所有卡都满足自肃时（如纯暗属性卡组中的暗属性自肃→conflict_ratio=0），lock_penalty≈0。但这忽略了自肃的"构筑机会成本"——自肃即使在D内无冲突，仍排斥了D外的高价值泛用卡。
 
@@ -2130,9 +2135,9 @@ timing = POST_ACTIVATION, TURN_END
 #    仍付出了排斥强力手坑的代价"
 ```
 
-**与§9.5 deckbuilding_constraints的联动**：自肃机会成本维度从属于deckbuilding_constraints体系——它建模的不是"单卡自身的限制"，而是"这张卡对构筑的约束"。在EFF维度（§7）中，self_lock_opportunity_cost作为隐式成本纳入分母（反映"带这张卡→不能带某些强力泛用卡→EFF降低"）。
+**与§4.6 deckbuilding_constraints的联动**：自肃机会成本维度从属于deckbuilding_constraints体系——它建模的不是"单卡自身的限制"，而是"这张卡对构筑的约束"。在EFF维度（§7）中，self_lock_opportunity_cost作为隐式成本纳入分母（反映"带这张卡→不能带某些强力泛用卡→EFF降低"）。
 
-#### 4.3.0.2 "这个效果的发动后"后置自肃提取鲁棒性强化（P54新增·FIX-6）
+##### 4.3.0.2 "这个效果的发动后"后置自肃提取鲁棒性强化（P54新增·FIX-6）
 
 > **问题**：自奏圣乐下级怪兽的自肃位于效果文本末尾，格式为"这个效果的发动后，直到回合结束时自己不是暗属性怪兽不能特殊召唤"。若效果分段（§2.6）或scope提取不精确，自肃可能被漏提取或关联到错误的Effect。
 
@@ -2211,7 +2216,7 @@ def classify_lock_from_text(lock_text):
 
 **提取流程中的地位**：后置自肃提取在§2.6效果分段之后、§4.3自肃扣分之前执行。提取成功后：(1) 自肃文本从effect_text中剥离（不影响正收益原子的提取）；(2) 自肃关联到正确的Effect编号；(3) timing=POST_ACTIVATION自动设置对应的灵活性折扣（×0.7）。
 
-#### 4.3.0.3 LOCK主语检测——"对方"自肃豁免（P54新增·FIX-8）
+##### 4.3.0.3 LOCK主语检测——"对方"自肃豁免（P54新增·FIX-8）
 
 > **问题**：部分LOCK文本使用"对方不能特殊召唤"主语（限制对方行为→这是封锁/压制，非自肃）。若自肃提取正则将"对方不能特殊召唤"错误匹配为self_lock（自肃），会造成正面封锁被当作负面自肃扣分。
 
@@ -2371,7 +2376,7 @@ coherence_multiplier = 0.70 + 0.30 × (coherence / 10.0)
 ---
 
 
-### 9.5 卡组建设层（Deckbuilding Constraint Layer·P50新增·ARCH-2）
+### 4.6 卡组建设层（Deckbuilding Constraint Layer·P50新增·ARCH-2）
 
 > **P50-ARCH-2·设计目的**：游戏王卡牌中存在大量"游戏前"约束——在游戏开始前就必须满足的卡组建设要求。这些约束不在"游戏内"的资源流动模型中被捕获（场上→墓地→除外，通召权→手卡→检索），但对卡片的实际可用性有决定性影响。
 
