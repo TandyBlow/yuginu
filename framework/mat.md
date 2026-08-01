@@ -549,6 +549,7 @@ def evaluate_self_departure_vulnerability(C):
         # 间接威胁惩罚
         indirect_removal_vul_penalty = min(2.5, indirect_threat_base)
     # === P50-FIX-2·条件自毁脆弱性（conditional_self_destruct_vul）===
+    # > （Phase A 记录：与上方块重复且 elif→else 语义变化，裁决留 Phase B）
     # 当C有PASSIVE_CONDITIONAL_SELF_DESTROY（如"没有场地魔法→破坏"）时，
     # 对手可通过改变游戏状态间接触发C自毁——为对手创造了额外的去除路径
     indirect_removal_vul_penalty = 0.0
@@ -847,6 +848,7 @@ if C.card_type == MONSTER:
         if optimal_is_defense:
             stat_vul_penalty *= 0.85  # 守备表示下无法反击，对手可从容处理
             stat_vul_penalty = 0.3  # 很低脆弱：ATK 2500~3000，仅上级/终端可战破
+            # （Phase A 记录：此行覆盖上文 ×0.85 折扣，裁决留 Phase B）
         else:
             stat_vul_penalty = 0.0  # ATK ≥ 3000，战斗几乎无威胁
         
