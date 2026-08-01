@@ -2,7 +2,8 @@
 """Phase A 验证：标题扫描 / 交叉引用检查 / 行数对账。"""
 import os, re, sys
 
-DOCS = [f for f in os.listdir('framework') if f.endswith('.md')]
+# 排除 CHANGELOG.md：它是历史记录，其 §N.N 引用属记录当时场景，不参与完整性检查
+DOCS = [f for f in os.listdir('framework') if f.endswith('.md') and f != 'CHANGELOG.md']
 
 def scan_headings():
     """全文件范围内编号去重 + 子高于父级别检测（编号前缀扩展则级别必须加深）。
