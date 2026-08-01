@@ -13,10 +13,17 @@ for fn in sorted(os.listdir('framework')):
         continue
     p = os.path.join('framework', fn)
     lines = open(p, encoding='utf-8').read().split('\n')
+    # 若文件头 4 行之后已有旧 ## 目录 块，先移除，避免重复生成
+    i = 4
+    if i < len(lines) and lines[i] == '## 目录':
+        j = i + 1
+        while j < len(lines) and (lines[j].strip() == '' or re.match(r'^\s*- ', lines[j])):
+            j += 1
+        del lines[i:j]
     # 收集现有标题（跳过文件头 4 行）
     toc = ['## 目录', '']
     for ln in lines[4:]:
-        m = re.match(r'^(#{2,4})\s+(.+)$', ln)
+        m = re.match(r'^(#{2,6})\s+(.+)$', ln)
         if m:
             level = len(m.group(1))
             title = m.group(2).strip()
