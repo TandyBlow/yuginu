@@ -347,11 +347,18 @@ for each X in D (X ≠ C):
             TO_score += difficulty × loc_rarity × 1.0      # 归一化到 TO 量纲
     
     # X 的效果是否因 C 在场而增强？
+    # 【2026-08-02 真留白标注】has_conditional_boost_for_card 为设计谓词：grep 全 scorer 无此函数，
+    # "C 在场时 X 效果增强"的精确检测未落地。§5.3 TO 的实际语义由 `scorer/scoring/syn/_to.py`
+    # 组件近似承载：装备触发(ON_EQUIPPED +0.5)、自我检索闭环、SS 覆盖(C 出场成本节省)、
+    # 去除安全(+0.5)、间接资源(0.3-0.1)。若需精确"条件性增强"需补检测谓词（见 docs/tasks/framework-fuzz-audit.md 条目）。
     if has_conditional_boost_for_card(X, C):
         TO_score += 1.0  # C 在场时 X 效果增强
     
     # X 是否为 C 提供费用素材？
     # 例：X 能从卡组堆墓 → C 需要墓地有卡
+    # 【2026-08-02 真留白标注】provides_cost_resource 为设计谓词：代码无同名实现。
+    # "为 C 提供费用/资源"语义由 _to.py "间接资源路径(二层递推)" 组件近似承载(0.3-0.1)。
+    # 精确"费用素材供给"检测未落地，待补（见 fuzz-audit 条目）。
     if provides_cost_resource(X, C):
         TO_score += 1.5
     

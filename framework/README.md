@@ -69,6 +69,7 @@ EFF ← ICP + cost复用效率
 5. **EFF** 依赖ICP_raw
 
 循环依赖：SYN计算C的TI时，需要X.ICP（X是触发C效果的卡），而X.ICP的计算又可能依赖SYN。这是一个需要迭代求解的问题。
+> **【2026-08-02 真留白标注】**此处声明的 ICP↔SYN **双向迭代从未实现**：§4.2 伪代码与代码 `aggregator/iterative.py` 均只在第 0 轮计算一次 icp_scores，迭代循环只重算 syn_scores（ICP 冻结）。当前实现为**单向 SYN 迭代**，双向迭代是设计意向。ICP 存在跨卡依赖（`icp/_core.py` _use_restriction_penalty/_meta_effect_grant_bonus 等）但未参与迭代。
 
 ### 4.2 定点迭代方案
 

@@ -25,6 +25,7 @@
 - `Output(A)` = {特召了什么, 检索了什么, 送墓了什么, 堆了什么}
 
 若 `Output(A)` 满足 `Input(B)` 的某个要素 → 建立有向边 A→B。
+> **【2026-08-02 真留白标注】**"满足"匹配谓词（精确相等/包含/阈值）未定义；代码 `synergy/combo_search/moves/_bfs.py` 未按 Input/Output 图建模，`generate_legal_moves` 直接从效果原子生成可行操作。本行是设计描述，非可机检规则。
 
 **陷阱卡/魔法卡特有的 Input/Output 扩展**：
 
@@ -140,6 +141,7 @@ GoalState = 场上有效阻抗 ≥ 2（有 Quick Effect + 去除/无效能力的
 
 **剪枝策略**：
 1. 只考虑"可检索"的起手（起手中至少要有 Starter 或被检索卡能搜出来的 Starter）
+   > **【2026-08-02 真留白标注】**"被检索卡能搜出来"判定未定义；代码 `combo_search/search.py:50` 只检查直接 Starter（`_has_starter_in_hand`），丢弃"可检索 Starter"分支。剪枝 #3 的"特定卡需求计数/非泛用卡定义"亦未实现。
 2. 若某状态重复出现，停止扩展
 3. 超过 3 张特定卡的需求（非泛用卡）→ 剪枝（不稳定 combo）
 
@@ -151,6 +153,9 @@ GoalState = 场上有效阻抗 ≥ 2（有 Quick Effect + 去除/无效能力的
 combo_score = path_consistency × end_board_quality
 
 path_consistency = Π_{step}(probability of having required card at that step)
+# 【2026-08-02 真留白标注】逐卡持有概率模型未实现：代码 `synergy/combo_search/scoring.py` 用
+# handtrap-survival 模型替代（handtrap_interrupt_rate=0.30，step_survival=(1-0.30)^i）。
+# 两模型无归一化衔接（框架 §8.3 vs 补充3 3.3 矛盾，代码以补充3 为准）。
 
 end_board_quality = clamp(Σ_{card ∈ 场上怪兽区 ∪ 魔陷区}(该卡完整ICP × 0.3), 0, 10)
 # Phase B 定案（2026-08-01，以代码为准）：遍历范围 = state.field + state.spell_trap_zone（含魔陷区）；
