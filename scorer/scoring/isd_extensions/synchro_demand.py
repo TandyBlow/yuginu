@@ -25,6 +25,55 @@ def find_synchro_combinations(card: Card, deck: list[Card]) -> float:
     return min(len(flex_providers) * 0.4, 1.2)
 
 
+def _synchro_subset_count(cards: list[Card], target: int, n: int) -> int:
+    """从 cards 中取恰好 n 张、等级和 == target 的子集数量（DP，卡对象去重）"""
+    dp = {(0, 0): 1}
+    for c in cards:
+        lv = c.level or 0
+        if lv <= 0:
+            continue
+        ndp = dict(dp)
+        for (s, k), cnt in dp.items():
+            if k < n and s + lv <= target:
+                ndp[(s + lv, k + 1)] = ndp.get((s + lv, k + 1), 0) + cnt
+        dp = ndp
+    return dp.get((target, n), 0)
+
+
+def synchro_material_availability(card: Card, deck: list[Card]) -> float:
+    """§9.5 同调素材组合枚举——1调整 + N非调整求和目标等级的可达性。
+
+    替代此前"同调 ISD 无素材检查"（_isd_ed.py SYNCHRO 分支 base -= 0.0）。
+    对 D 中每只调整 t，检查非调整中取 N 张等级和 == target - t.level 的组合
+    （N 起于 material_requirement.min_count-1，至多 N+1 只非调整）。
+    任一组合可达 → 返回 1.0（素材可凑）；否则 0.0（难出场）。
+    """
+    if not (card.monster_type and card.monster_type.name == 'SYNCHRO'):
+        return 0.0
+    target = card.level or 0
+    if target <= 1:
+        return 0.0
+    mat = getattr(card, 'material_requirement', None)
+    min_non = 1
+    if mat is not None and getattr(mat, 'min_count', 1) and mat.min_count >= 2:
+        min_non = mat.min_count - 1  # min_count 通常含调整："调整+X只非调整"→非调整=X
+    tuners = [c for c in deck if c.name != card.name and getattr(c, 'is_tuner', False)
+              and (c.level or 0) > 0 and (c.level or 0) < target]
+    non_tuners = [c for c in deck if c.name != card.name and not getattr(c, 'is_tuner', False)
+                  and (c.level or 0) > 0 and (c.level or 0) < target
+                  and c.card_type and c.card_type.name == 'MONSTER']
+    if not tuners or not non_tuners:
+        return 0.0
+    for t in tuners:
+        rem = target - (t.level or 0)
+        if rem <= 0:
+            continue
+        for n in range(min_non, min_non + 2):
+            if _synchro_subset_count(non_tuners, rem, n) > 0:
+                return 1.0
+    return 0.0
+
+
 def _cost_scope_matches_card(scope_type: str, scope_value: str, card: Card) -> bool:
     """检查cost的scope条件是否匹配卡C（用于DDA cost需求计算）。
     spec例: 凡人的施舍（要求通常怪兽作为cost）→ 钢铁巨神像(通常怪兽)匹配。

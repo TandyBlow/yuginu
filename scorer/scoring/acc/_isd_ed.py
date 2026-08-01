@@ -6,7 +6,7 @@ from scoring.isd_extensions import (
     gemini_dual_state_isd, union_equip_state_vul, trap_monster_dual_type_icp,
     toon_isd_adjustment, toon_isd_multiplier, xyz_change_path_bonus, counter_atk_estimate,
     xyz_change_path_isd, grave_vulnerability_bonus,
-    demand_driven_accessibility_bonus, find_synchro_combinations,
+    demand_driven_accessibility_bonus, find_synchro_combinations, synchro_material_availability,
     summon_rule_cost_feasibility, summon_rule_cost_ease,
     tribute_accessibility, tribute_accessibility_by_atk_def,
     banished_multi_step_isd, calculate_conditional_ISD,
@@ -74,7 +74,10 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
                 if fusion_enablers > 0 or has_fusion_spell:
                     base += min(fusion_enablers * 0.3 + (0.5 if has_fusion_spell else 0), 1.5)
             elif card.monster_type == MonsterType.SYNCHRO:
-                base -= 0.0
+                # §9.5 同调素材组合枚举（2026-08-02 实现）：
+                # D 中凑不出"1调整+N非调整"等级和==目标 → 压低 ISD（难出场）
+                if synchro_material_availability(card, deck) <= 0:
+                    base = min(base, 4.0)
             elif card.monster_type == MonsterType.LINK:
                 base += 0.5
         # 自我出场手段（绕过素材约束的限制）

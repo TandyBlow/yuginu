@@ -110,6 +110,13 @@ def find_synchro_combinations(target_level, D):
     return combinations
 ```
 
+**实现（2026-08-02）**：`scorer/scoring/isd_extensions/synchro_demand.py::synchro_material_availability`
+对每只调整 t，枚举非调整中取 N 张（N 起于 `material_requirement.min_count-1`，至多 N+1）
+等级和 == target−t.level 的组合（`_synchro_subset_count` DP 计数）。任一组合可达 → 1.0，
+否则 0.0。接入 `_isd_ed.py` SYNCHRO 分支：不可达 → ISD 压至 ≤4.0（难出场）。
+原 `find_synchro_combinations`（MATERIAL_ROLE_FLEX 非调整供给修正）保留，二者互补。
+"以同调怪兽为素材"（同调调整）由 is_tuner 覆盖（含额外卡组的同调调整）。
+
 ### 9.6 "同名卡1回合1次"相关
 
 三种典型文本及处理方式：
