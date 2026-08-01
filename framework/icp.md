@@ -48,7 +48,7 @@
 
 ```
 ScopeCondition {
-    type: Enum                  # ARCHETYPE / RACE / ATTRIBUTE / LEVEL / ATK_RANGE / DEF_RANGE / CARD_TYPE / MONSTER_CARD_TYPE / SUMMON_TYPE / BATTLE_POSITION / CONTROL / ANY_MONSTER / ANY_CARD / EXACT_NAME / ABILITY / SPATIAL / CHAIN_REFERENCE / ZONE / BATTLE_REFERENCE / LINK_STATE / SUMMON_ORIGIN / ...
+    type: Enum                  # SELF_ONLY / EXACT_NAME / ARCHETYPE / ARCHETYPE_MONSTER / ARCHETYPE_CARD / RACE / ATTRIBUTE / LEVEL_EXACT / LEVEL / SUMMON_TYPE / LEVEL_RANGE / ATK_RANGE / DEF_RANGE / MONSTER_CARD_TYPE_SINGLE / MONSTER_CARD_TYPE / ABILITY / CARD_TYPE / ANY_MONSTER / ANY_CARD / LINK_STATE / LINKED_ZONE / LINK_ARROW_POINTS_TO / SAME_COLUMN / ADJACENT_ZONE / SPATIAL / SUMMON_ORIGIN / BATTLE_POSITION / CONTROL / LOCATION / ZONE / BATTLE_REFERENCE / CHAIN_REFERENCE / NAME_CONTAINS
     value: str                  # 具体值（如"雷族"、"光"、"4"、"SPELL"、"FUSION"、"SPECIAL_SUMMONED"、"FACEUP_ATTACK"、"OWN"、"TUNER"、"LINKED_ZONE"、"SAME_COLUMN"、"ADJACENT_ZONE"、"TRIGGERING_CARD"、"MAIN_MONSTER_ZONE"、"EXTRA_MONSTER_ZONE"、"LINKED"、"MUTUAL_LINKED"、"EXTRA_LINKED"、"FROM_EXTRA_DECK"、"FROM_HAND"、"FROM_GY"、"FROM_BANISH"、"FROM_MAIN_DECK"、"RITUAL_SUMMONED"）。CHAIN_REFERENCE的value取值："TRIGGERING_EFFECT"（触发源效果，即"那个效果"）/ "PREVIOUS_CHAIN_LINK"（前一链块，即"那个效果连锁的卡的效果"·P27新增·GAP-4）。BATTLE_REFERENCE的value取值："BATTLE_PARTICIPANT"（战斗参战怪兽，即触发此效果的那场战斗中的己方参战怪兽，文本模式："那只自己怪兽" / "那只怪兽" 在战斗触发上下文中）。P30新增·GAP-4。LINK_STATE的value取值："LINKED"（连接状态·存在另一只link怪兽的箭头指向自己的区域或自己的箭头指向另一只link怪兽的区域）/ "MUTUAL_LINKED"（互相连接状态·两只link怪兽互相处于连接状态）/ "EXTRA_LINKED"（额外连接状态·3只以上link怪兽的连续连接链覆盖两个EX区）。P55新增·ARCH-1。SUMMON_ORIGIN的value取值："FROM_EXTRA_DECK"（从额外卡组特殊召唤的怪兽·P56新增·ARCH-1）/ "FROM_HAND"（从手卡特殊召唤的怪兽）/ "FROM_GY"（从墓地特殊召唤的怪兽）/ "FROM_BANISH"（从除外区特殊召唤的怪兽）/ "FROM_MAIN_DECK"（从主卡组特殊召唤的怪兽）/ "RITUAL_SUMMONED"（仪式召唤的怪兽）。SUMMON_ORIGIN描述的是怪兽当前在场上的"来源历史"（如何来到场上），是独立于静态CARD_TYPE的过程/历史属性——同一张融合怪兽既可"从额外卡组融合召唤"（满足FROM_EXTRA_DECK），也可"从墓地苏生"（不满足FROM_EXTRA_DECK但可能是FROM_GY）。当SUMMON_ORIGIN作为素材scope条件时：quality_multiplier取决于该起源的怪兽在场上出现的占比——FROM_EXTRA_DECK≈0.65（大多数额外卡组怪兽确实是正规出场的），FROM_GY≈0.25（苏生怪兽较罕见）；当SUMMON_ORIGIN作为效果生效前提时通过condition_satisfaction_probability判定（P55-FIX-4双路径模型）。P56新增·ARCH-1
     operator: Enum              # EQ / NEQ / GT / LT / GTE / LTE（默认 EQ）
     # P36新增：作用域排除修饰器
@@ -438,6 +438,193 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 ### 3.2 原子类型枚举（AtomType）及提取规则
 
 #### 3.2.1 正收益原子
+
+> **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_atom.py`，P52-ARCH-5）**：下表为代码枚举全部成员（182），语义取自代码注释；「留白」= 框架正文尚无该成员设计定义值，属 Phase B 待补。
+
+| code_gen_ident | 语义（代码注释） | 定义状态 |
+|----------------|------------------|----------|
+| DRAW_PURE | 抽卡 / 检索 | 见正文 |
+| DRAW_AND_REVEAL |  | 留白：框架正文无定义值 |
+| DRAW_THEN_REVEAL |  | 见正文 |
+| DRAW_THEN_DISCARD |  | 见正文 |
+| DRAW_THEN_RETURN |  | 见正文 |
+| DRAW_THEN_BANISH |  | 见正文 |
+| DRAW_UNTIL |  | 留白：框架正文无定义值 |
+| PER_TURN_DRAW |  | 留白：框架正文无定义值 |
+| DRAW_PER_TURN |  | 见正文 |
+| TRIGGER_DRAW |  | 留白：框架正文无定义值 |
+| OPPONENT_DRAW |  | 留白：框架正文无定义值 |
+| BOTH_DRAW |  | 留白：框架正文无定义值 |
+| SEARCH_EXACT_NAME |  | 见正文 |
+| SEARCH_ARCHETYPE |  | 见正文 |
+| SEARCH_RACE |  | 见正文 |
+| SEARCH_ATTRIBUTE |  | 见正文 |
+| SEARCH_LEVEL |  | 见正文 |
+| SEARCH_ATK_DEF |  | 见正文 |
+| SEARCH_ANY_MONSTER |  | 见正文 |
+| SEARCH_BY_MONSTER_CARD_TYPE |  | 见正文 |
+| SEARCH_ANY_CARD |  | 见正文 |
+| SEARCH_MULTI |  | 见正文 |
+| SELECT_ADD_TO_HAND |  | 留白：框架正文无定义值 |
+| MILL_DECK_EXACT | 堆墓 | 见正文 |
+| MILL_DECK_RANGE |  | 见正文 |
+| MILL_DECK_TOP |  | 见正文 |
+| MILL_HAND |  | 见正文 |
+| MILL_OPPONENT_DECK |  | 见正文 |
+| RECOVER_TO_HAND | 回收 | 见正文 |
+| RECOVER_TO_FIELD |  | 见正文 |
+| RECOVER_TO_DECK |  | 见正文 |
+| RECOVER_TO_EXTRA |  | 见正文 |
+| RECOVER_BANISH_TO_GY |  | 见正文 |
+| RETURN_TO_EXTRA_DECK |  | 见正文 |
+| SS_FROM_DECK | 特殊召唤 ── | 见正文 |
+| SS_FROM_GY |  | 见正文 |
+| SS_FROM_BANISH |  | 见正文 |
+| SS_FROM_HAND |  | 见正文 |
+| SS_FROM_EXTRA_DECK |  | 见正文 |
+| SS_UNSPECIFIED |  | 见正文 |
+| SS_SELF_FROM_HAND |  | 见正文 |
+| SS_SELF_FROM_GY |  | 见正文 |
+| SS_SELF_FROM_HAND_GY |  | 见正文 |
+| SS_SELF_FROM_BANISH |  | 见正文 |
+| SS_SELF_FROM_PENDULUM_ZONE |  | 见正文 |
+| SS_TOKEN |  | 见正文 |
+| FUSION_SUMMON |  | 见正文 |
+| SYNCHRO_SUMMON |  | 见正文 |
+| XYZ_SUMMON |  | 见正文 |
+| LINK_SUMMON |  | 见正文 |
+| SS_RITUAL_FROM_HAND |  | 见正文 |
+| SS_RITUAL_FROM_HAND_NO_SPELL |  | 见正文 |
+| SS_RITUAL_FROM_DECK |  | 见正文 |
+| PLACE_FROM_DECK |  | 见正文 |
+| PLACE_FROM_GY |  | 见正文 |
+| PLACE_FROM_HAND |  | 见正文 |
+| PLACE_FROM_DECK_GY |  | 见正文 |
+| PLACE_FROM_HAND_DECK_GY |  | 见正文 |
+| DESTROY | 去除 ── | 见正文 |
+| DESTROY_MASS |  | 见正文 |
+| DESTROY_MULTI |  | 留白：框架正文无定义值 |
+| RULE_DESTROY |  | 见正文 |
+| BANISH |  | 见正文 |
+| BANISH_FACEDOWN |  | 见正文 |
+| BOUNCE |  | 见正文 |
+| BOUNCE_MASS |  | 见正文 |
+| SPIN |  | 见正文 |
+| SPIN_TO_BOTTOM |  | 见正文 |
+| SEND_TO_GY |  | 见正文 |
+| TRIBUTE |  | 见正文 |
+| TAKE_CONTROL_FROM_OPPONENT |  | 见正文 |
+| SELF_RETURN_TO_HAND |  | 见正文 |
+| GIVE_CONTROL_TO_OPPONENT |  | 见正文 |
+| SET_FACEDOWN |  | 见正文 |
+| NEGATE_EFFECT_AND_DESTROY | 无效 / 阻抗 ── | 见正文 |
+| NEGATE_ACTIVATION |  | 见正文 |
+| NEGATE_ACTIVATION_AND_DESTROY |  | 见正文 |
+| NEGATE_EFFECT_ONLY |  | 见正文 |
+| NEGATE_EFFECT_PERMANENTLY |  | 见正文 |
+| NEGATE_SUMMON |  | 见正文 |
+| NEGATE_ATTACK |  | 留白：框架正文无定义值 |
+| NEGATE_ALL_ON_FIELD |  | 见正文 |
+| ANTI_CHAIN |  | 见正文 |
+| LOCK_SEARCH_DECK | 封锁 ── | 见正文 |
+| LOCK_SS_FROM_DECK |  | 见正文 |
+| LOCK_SS_FROM_EXTRA |  | 见正文 |
+| LOCK_SS_FROM_GY |  | 见正文 |
+| LOCK_DECK_TO_GY |  | 见正文 |
+| LOCK_ACTIVATE_SPELL |  | 见正文 |
+| LOCK_ACTIVATE_TRAP |  | 见正文 |
+| LOCK_ACTIVATE_SPELL_TRAP |  | 见正文 |
+| LOCK_NO_SS_AT_ALL |  | 见正文 |
+| ATTACK_LOCK_TARGET |  | 见正文 |
+| LOCK_BATTLE_POSITION |  | 留白：框架正文无定义值 |
+| TARGET_IMMUNE | 保护 ── | 见正文 |
+| TARGET_IMMUNE_CANNOT_BE_TARGETED |  | 见正文 |
+| IMMUNE_ACTIVATED_EFFECTS |  | 见正文 |
+| BANISH_IMMUNE |  | 见正文 |
+| EFFECT_DESTROY_IMMUNE |  | 见正文 |
+| BATTLE_DESTROY_IMMUNE |  | 见正文 |
+| UNAFFECTED_BY_SPECIFIC_CARD |  | 见正文 |
+| UNAFFECTED_BY_EFFECTS |  | 留白：框架正文无定义值 |
+| TRIBUTE_IMMUNE |  | 见正文 |
+| CONTROL_IMMUNE |  | 见正文 |
+| CANNOT_BE_ATTACK_TARGET |  | 留白：框架正文无定义值 |
+| DESTROY_SUBSTITUTE |  | 见正文 |
+| DESTROY_SUBSTITUTE_SEND_SELF |  | 见正文 |
+| DESTROY_SUBSTITUTE_TRIBUTE_SELF |  | 见正文 |
+| DESTROY_SUBSTITUTE_BANISH_SELF |  | 见正文 |
+| DESTROY_SUBSTITUTE_DETACH |  | 见正文 |
+| TRIBUTE_SUBSTITUTE_DOUBLE |  | 见正文 |
+| BATTLE_DESTROY_IMMUNE_AURA |  | 留白：框架正文无定义值 |
+| EFFECT_DESTROY_IMMUNE_AURA |  | 留白：框架正文无定义值 |
+| TARGET_IMMUNE_AURA |  | 留白：框架正文无定义值 |
+| TARGET_REDIRECT |  | 留白：框架正文无定义值 |
+| ATTACK_REDIRECT |  | 留白：框架正文无定义值 |
+| LP_DAMAGE | LP ── | 见正文 |
+| LP_DAMAGE_EQUAL_TO_ATK |  | 见正文 |
+| LP_DAMAGE_EFFECT |  | 留白：框架正文无定义值 |
+| LP_RECOVER |  | 见正文 |
+| SELF_LP_DAMAGE |  | 见正文 |
+| SELF_LP_PAYMENT |  | 留白：框架正文无定义值 |
+| LP_DAMAGE_SCALED |  | 留白：框架正文无定义值 |
+| BATTLE_DAMAGE_REFLECT |  | 留白：框架正文无定义值 |
+| ATK_GAIN | 数值变更 ── | 见正文 |
+| ATK_GAIN_WHILE_ON_FIELD |  | 见正文 |
+| ATK_GAIN_TEMPORARY |  | 见正文 |
+| DEF_GAIN |  | 见正文 |
+| LEVEL_CHANGE |  | 见正文 |
+| LEVEL_CHANGE_SELF |  | 见正文 |
+| LEVEL_CHANGE_OTHER |  | 见正文 |
+| LEVEL_MODULATION |  | 见正文 |
+| ATTRIBUTE_GRANT |  | 留白：框架正文无定义值 |
+| ATTRIBUTE_GRANT_ALL |  | 见正文 |
+| ATTRIBUTE_CHANGE |  | 见正文 |
+| RACE_GRANT |  | 留白：框架正文无定义值 |
+| RACE_GRANT_ALL |  | 见正文 |
+| RACE_CHANGE |  | 见正文 |
+| COUNTER_PLACE |  | 见正文 |
+| COUNTER_REMOVE |  | 见正文 |
+| ATK_BECOME | 战斗 | 见正文 |
+| DEF_BECOME |  | 见正文 |
+| ATK_DEF_SWAP |  | 留白：框架正文无定义值 |
+| BATTLE_STAT_VALUE |  | 见正文 |
+| MULTI_ATTACK |  | 留白：框架正文无定义值 |
+| EXTRA_ATTACK |  | 留白：框架正文无定义值 |
+| DIRECT_ATTACK |  | 见正文 |
+| PIERCING_DAMAGE |  | 见正文 |
+| BATTLE_DAMAGE_DOUBLE |  | 留白：框架正文无定义值 |
+| CHANGE_BATTLE_POSITION |  | 留白：框架正文无定义值 |
+| BATTLE_POSITION_CHANGE |  | 见正文 |
+| EQUIP_OPPONENT |  | 见正文 |
+| EQUIP_FROM_FIELD_TO_SELF |  | 见正文 |
+| EQUIP_TRANSFER |  | 见正文 |
+| EQUIP_SELF |  | 留白：框架正文无定义值 |
+| SET_IN_SLOT |  | 见正文 |
+| NAME_CHANGE |  | 见正文 |
+| EFFECT_COPY |  | 留白：框架正文无定义值 |
+| EFFECT_APPLY |  | 留白：框架正文无定义值 |
+| MATERIAL_ROLE_FLEX |  | 见正文 |
+| MATERIAL_ARCHETYPE_GRANT |  | 留白：框架正文无定义值 |
+| MATERIAL_FROM_HAND |  | 留白：框架正文无定义值 |
+| DICE_ROLL |  | 见正文 |
+| COIN_TOSS |  | 见正文 |
+| SHUFFLE_INTO_DECK |  | 留白：框架正文无定义值 |
+| CONFIRM_DECK_TOP |  | 留白：框架正文无定义值 |
+| DECK_SHUFFLE |  | 留白：框架正文无定义值 |
+| SELF_DESTRUCT_AS_CONSEQUENCE |  | 见正文 |
+| NORMAL_SUMMON_COST_REDUCTION |  | 见正文 |
+| SELF_BEHAVIOR_RESTRICTION |  | 见正文 |
+| META_SPELL_SPEED_UPGRADE |  | 见正文 |
+| META_ACTIVATION_TIMING_EXPAND |  | 见正文 |
+| META_PROTECTION_GRANT |  | 见正文 |
+| META_ATK_DEF_AURA |  | 见正文 |
+| META_COUNTER_PROTECTION |  | 见正文 |
+| META_EFFECT_GRANT |  | 留白：框架正文无定义值 |
+| NEGATIVE_AURA |  | 见正文 |
+| PASSIVE_CONDITIONAL_SELF_DESTROY |  | 见正文 |
+| RIDER_CANNOT_DIRECT_ATTACK |  | 见正文 |
+| RIDER_CANNOT_ATTACK |  | 见正文 |
+| ZONE_RELOCATE | 怪兽区域位置移动 ── | 留白：框架正文无定义值 |
+| ZONE_SWAP |  | 留白：框架正文无定义值 |
 
 **A. DRAW（抽卡）**
 
@@ -2957,6 +3144,55 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 ---
 
 #### 3.2.2 负收益原子（费用与自我惩罚）
+
+> **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_cost.py`，P52-ARCH-5）**：下表为代码枚举全部成员（44），语义取自代码注释；「留白」= 框架正文尚无该成员设计定义值，属 Phase B 待补。
+
+| code_gen_ident | 语义（代码注释） | 定义状态 |
+|----------------|------------------|----------|
+| COST_TRIBUTE |  | 见正文 |
+| COST_TRIBUTE_SELF |  | 见正文 |
+| COST_TRIBUTE_OPPONENT |  | 见正文 |
+| COST_TRIBUTE_THRESHOLD |  | 见正文 |
+| COST_DISCARD |  | 见正文 |
+| COST_DISCARD_SPECIFIC |  | 见正文 |
+| COST_DISCARD_WITH_RACE |  | 见正文 |
+| COST_DISCARD_WITH_ATTRIBUTE |  | 见正文 |
+| COST_DISCARD_WITH_ARCHETYPE |  | 见正文 |
+| COST_DISCARD_WITH_TYPE |  | 见正文 |
+| COST_SEND_TO_GY |  | 见正文 |
+| COST_SEND_TO_GY_FROM_DECK |  | 见正文 |
+| COST_SEND_SELF_TO_GY |  | 见正文 |
+| COST_SEND_SELF_TO_GY_FROM_HAND |  | 见正文 |
+| COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY |  | 见正文 |
+| COST_BANISH |  | 见正文 |
+| COST_BANISH_FROM_HAND |  | 留白：框架正文无定义值 |
+| COST_BANISH_SELF |  | 见正文 |
+| COST_BANISH_SELF_FROM_FIELD |  | 见正文 |
+| COST_BANISH_SELF_FROM_GY |  | 见正文 |
+| COST_BANISH_DECK_TOP |  | 见正文 |
+| COST_BANISH_FROM_DECK_NAMED |  | 见正文 |
+| COST_LP |  | 见正文 |
+| COST_SELF_LP_HALF |  | 见正文 |
+| COST_NO_BATTLE_DAMAGE |  | 见正文 |
+| COST_DETACH_XYZ_MATERIAL |  | 见正文 |
+| COST_DETACH_XYZ_MATERIAL_MULTI |  | 见正文 |
+| COST_DESTROY_SELF |  | 见正文 |
+| COST_DESTROY_OWN |  | 见正文 |
+| COST_RETURN | P52-ARCH-3: 回到手卡/卡组旧卡合并变体 | 见正文 |
+| COST_RETURN_TO_DECK |  | 见正文 |
+| COST_RETURN_TO_HAND |  | 见正文 |
+| COST_REMOVE_COUNTERS |  | 见正文 |
+| COST_FUSION_MATERIAL_DECK |  | 见正文 |
+| COST_FUSION_MATERIAL_FIELD |  | 见正文 |
+| COST_FUSION_MATERIAL_HAND |  | 见正文 |
+| COST_SYNCHRO_MATERIAL_FIELD |  | 见正文 |
+| COST_SYNCHRO_MATERIAL_HAND |  | 见正文 |
+| COST_XYZ_MATERIAL_FIELD |  | 见正文 |
+| COST_LINK_MATERIAL_FIELD |  | 见正文 |
+| COST_SKIP_DRAW_PHASE |  | 见正文 |
+| COST_SKIP_MAIN_PHASE |  | 见正文 |
+| COST_SKIP_BATTLE_PHASE |  | 见正文 |
+| COST_END_BATTLE_PHASE |  | 见正文 |
 
 **O. 费用（COST）**
 

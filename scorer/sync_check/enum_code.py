@@ -54,6 +54,10 @@ def extract_enum_from_code(code_path: str, enum_name: str) -> set[str]:
             val = m2.group(1)
             # 过滤版本标记（P49, P50, P51, P52, P53, P54, P55, P56, P57等）
             if not re.match(r'^P\d+$', val):
+                # 过滤节分隔注释（如 `# LP ──`）：token 后紧跟 ─/-/— 分隔符的是小节头注释，非枚举成员
+                after = line[m2.end():]
+                if re.match(r'^\s*[─\-—]', after):
+                    continue
                 members.add(val)
     
     return members

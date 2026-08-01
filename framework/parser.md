@@ -739,6 +739,109 @@ PASSIVE_META_GRANT的spell_speed=0（不进入连锁），timing_window=1.0（�
 
 ### 2.4 触发条件（Trigger Condition）
 
+> **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_trigger.py`，P52-ARCH-5）**：下表为代码枚举全部成员（98），语义取自代码注释；「留白」= 框架正文尚无该成员设计定义值，属 Phase B 待补。
+
+| code_gen_ident | 语义（代码注释） | 定义状态 |
+|----------------|------------------|----------|
+| IGNITION |  | 见正文 |
+| IGNITION_FROM_HAND |  | 见正文 |
+| IGNITION_FROM_PENDULUM_ZONE |  | 见正文 |
+| ON_ACTIVATION |  | 见正文 |
+| ON_ACTIVATION_CONDITIONAL |  | 见正文 |
+| ON_SUMMON |  | 见正文 |
+| ON_NORMAL_SUMMON |  | 见正文 |
+| ON_SPECIAL_SUMMON |  | 见正文 |
+| ON_PENDULUM_SUMMON |  | 见正文 |
+| ON_SYNCHRO_SUMMON |  | 见正文 |
+| ON_FUSION_SUMMON |  | 见正文 |
+| ON_XYZ_SUMMON |  | 见正文 |
+| ON_LINK_SUMMON |  | 见正文 |
+| ON_RITUAL_SUMMON |  | 见正文 |
+| ON_FLIP_SUMMON |  | 见正文 |
+| ON_FLIP |  | 见正文 |
+| ON_SPECIAL_SUMMON_ATTEMPT |  | 见正文 |
+| ON_DESTROYED |  | 见正文 |
+| ON_BATTLE_DESTROYED |  | 见正文 |
+| ON_EFFECT_DESTROYED |  | 见正文 |
+| ON_DESTROYED_BY_OPPONENT |  | 见正文 |
+| ON_DESTROYED_BY_OPPONENT_EFFECT |  | 见正文 |
+| ON_DESTROYED_BY_OPPONENT_BATTLE |  | 见正文 |
+| ON_DESTROYED_BY_OWN |  | 见正文 |
+| ON_SENT_TO_GY_BY_OPPONENT |  | 见正文 |
+| ON_SENT_TO_GY_BY_OWN |  | 见正文 |
+| ON_BANISHED_BY_OPPONENT |  | 见正文 |
+| ON_LEFT_FIELD_BY_OPPONENT |  | 见正文 |
+| ON_SENT_TO_GY |  | 见正文 |
+| FLOAT_SENT_TO_GY | spec §5.5 R12: 遗言型送墓触发（浮游送墓） | 见正文 |
+| ON_LEAVE_FIELD |  | 见正文 |
+| ON_BANISHED |  | 见正文 |
+| ON_BANISHED_FROM_HAND |  | 见正文 |
+| ON_BANISHED_FROM_GY |  | 见正文 |
+| ON_BANISHED_FROM_HAND_GY |  | 见正文 |
+| ON_BANISHED_FROM_FIELD |  | 见正文 |
+| ON_BANISHED_FROM_DECK |  | 见正文 |
+| ON_TRIBUTED |  | 见正文 |
+| ON_RETURNED_TO_HAND |  | 见正文 |
+| ON_RETURNED_TO_DECK |  | 见正文 |
+| ON_USED_AS_MATERIAL |  | 见正文 |
+| ON_ATTACK_DECLARED |  | 见正文 |
+| ON_BATTLE_DAMAGE |  | 见正文 |
+| ON_BATTLE_DESTROYED_OPPONENT_MONSTER |  | 见正文 |
+| ON_DAMAGE_STEP |  | 见正文 |
+| ON_DAMAGE_STEP_START |  | 见正文 |
+| ON_DAMAGE_STEP_CALC |  | 见正文 |
+| ON_DAMAGE_STEP_AFTER |  | 见正文 |
+| ON_DAMAGE_STEP_END |  | 见正文 |
+| ON_OTHER_CARD_ACTIVATE |  | 见正文 |
+| ON_TARGETED |  | 见正文 |
+| ON_CHAIN |  | 见正文 |
+| ON_EQUIPPED |  | 见正文 |
+| ON_EFFECT_DAMAGE |  | 见正文 |
+| ON_DETACHED_AS_XYZ_MATERIAL |  | 见正文 |
+| ON_ATTACHED_AS_XYZ_MATERIAL |  | 见正文 |
+| ON_END_PHASE |  | 见正文 |
+| ON_STANDBY_PHASE |  | 见正文 |
+| ON_MAIN_PHASE |  | 见正文 |
+| ON_BATTLE_PHASE |  | 见正文 |
+| ON_DRAW |  | 见正文 |
+| ON_DISCARD |  | 见正文 |
+| ON_LP_CHANGE |  | 见正文 |
+| PASSIVE |  | 见正文 |
+| PASSIVE_SUBSTITUTE |  | 见正文 |
+| ON_ANY |  | 见正文 |
+| CONDITIONAL_IGNITION_FROM_HAND |  | 见正文 |
+| CONDITIONAL_IGNITION_FROM_GY |  | 见正文 |
+| CONDITIONAL_IGNITION_FROM_HAND_GY |  | 见正文 |
+| CONDITIONAL_IGNITION_FROM_BANISH |  | 见正文 |
+| CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE |  | 见正文 |
+| AUTO_APPLY_ON_SUMMON |  | 见正文 |
+| AUTO_APPLY_FLAG_THEN_TRIGGER |  | 见正文 |
+| PENDULUM_SCALE_PASSIVE |  | 见正文 |
+| RITUAL_CONDITION |  | 见正文 |
+| FIELD_ARCHETYPE_LIMIT | P50-ARCH-1: 字段级场上数量锁（场域状态约束，spell_speed=0） | 见正文 |
+| NAME_ON_FIELD_LIMIT | P50-ARCH-1: 同名在场限制（场域状态约束，spell_speed=0） | 见正文 |
+| CARD_TYPE_ON_FIELD_LIMIT | P50-ARCH-1: 卡片类型在场限制（场域状态约束，spell_speed=0） | 见正文 |
+| SUMMON_RULE |  | 见正文 |
+| USE_RESTRICTION |  | 见正文 |
+| USE_FACILITATION |  | 见正文 |
+| NAME_TREATED_AS_ARCHETYPE |  | 见正文 |
+| NAME_TREATED_AS_SPECIFIC_CARD |  | 见正文 |
+| SELF_SPECIAL_SUMMONS_EXACT_NAME |  | 见正文 |
+| ON_ADDED_TO_HAND | P60-TI-ALIGN: 检索/加入手卡触发（§2.4.0 atom→trigger表：SEARCH产出→ON_ADDED_TO_HAND） | 见正文 |
+| ON_BATTLE_DESTROYED_MONSTER_ALL | P49-FIX-2: 非自身主语战斗破坏触发 | 见正文 |
+| ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER |  | 见正文 |
+| ON_EFFECT_TARGETING_ARCHETYPE | P57-ARCH-2: 观察者型触发条件族 | 见正文 |
+| ON_EFFECT_TARGETING_EXACT_NAME |  | 见正文 |
+| ON_EFFECT_TARGETING_CARD_TYPE |  | 见正文 |
+| ON_ANY_EFFECT_TARGETING |  | 见正文 |
+| CONDITIONAL_NORMAL_SUMMON_MODIFICATION | P51-ARCH-1: 条件性通常召唤规则变更 | 见正文 |
+| PASSIVE_CONDITIONAL_SELF_RESTRICTION | P51-ARCH-2: 条件性自身行为限制 | 见正文 |
+| PASSIVE_CONDITIONAL_SELF_DESTROY | P50-ARCH-1: 状态条件自毁（环境依赖型持续脆弱性——spell_speed=0） | 见正文 |
+| PASSIVE_META_GRANT | P54-FIX-7: PASSIVE赋予他者属性 | 见正文 |
+| ON_CONTROL_TRANSFERRED | P??-FIX: 控制权转移触发（卡56514812 女忍战士） | 留白：框架正文无定义值 |
+| ON_BATTLE_POSITION_CHANGE | 表示形式变更触发（卡58268433 剑齿兔） | 留白：框架正文无定义值 |
+| UNKNOWN |  | 见正文 |
+
 #### 2.4.0.3 ON_DESTROYED / ON_SENT_TO_GY / ON_BANISHED owner 细分（P45新增·GAP-7修复）
 
 **盲区描述**：当前 ON_DESTROYED / ON_SENT_TO_GY / ON_BANISHED 不考虑破坏/送墓/除外的来源所有者（对方vs己方）。大量卡片需要区分"被对方破坏"（提供补偿）和"被己方破坏"（通常无补偿或触发自毁链）。
@@ -1319,6 +1422,33 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 15. （P44新增·GAP-1）若条件子句中出现"自己墓地有「XX」[卡片类型]卡存在的场合"等墓地字段+卡片类型条件 → GY_HAS_ARCHETYPE_CARDTYPE。检测规则：(a) 条件子句含"自己墓地有"；(b) 含「」包围的字段名；(c) 含卡片类型描述（"仪式魔法卡"、"怪兽卡"、"魔法卡"、"陷阱卡"等）；(d) 不含"这张卡"自身位置声明。提取步骤：(i) 从condition_text提取「」中的字段名→scope1=ScopeCondition(ARCHETYPE,字段)；(ii) 提取后续卡片类型→scope2=ScopeCondition(CARD_TYPE_SUB,映射枚举)。卡片类型映射："仪式魔法卡"→RITUAL_SPELL（"仪式"+ "魔法卡"=魔法卡的仪式子类型）；"仪式怪兽"→MONSTER_CARD_TYPE="仪式"（见§3.1 MONSTER_CARD_TYPE表）；"魔法卡"→CARD_TYPE="魔法"; "陷阱卡"→CARD_TYPE="陷阱"; "怪兽卡"→CARD_TYPE="怪兽"；(iii) 设置constraint_type=GY_HAS_ARCHETYPE_CARDTYPE，scopes=[scope1, scope2]（AND关系），relation=AND；(iv) timing_window折扣=ARCHETYPE质量乘数(×0.65)×CARD_TYPE因子(×0.85)×AND_compact_penalty(0.95)≈0.525→取保守值×0.70（字段内同字段卡密度更高）。注意：此约束与FIELD_CONDITION（需场上条件）和SELF_IN_GY（自身在墓地）不同——GY_HAS_ARCHETYPE_CARDTYPE检测的是"墓地中有另一张特定卡"的状态。此约束在此后的TRIGGER_SOURCE_SCOPE检测之前执行（优先级更高——墓地条件先于触发源范围约束检查）。示例（八云断巳剑）：条件"自己墓地有「巳剑」仪式魔法卡存在的场合"→constraint_type=GY_HAS_ARCHETYPE_CARDTYPE，scope=(ARCHETYPE="巳剑", CARD_TYPE_SUB=RITUAL_SPELL)，timing_window ×0.70
 
 ### 2.5 频率限制类型枚举
+
+> **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_base.py`，P52-ARCH-5）**：下表为代码枚举全部成员（22），语义取自代码注释；「留白」= 框架正文尚无该成员设计定义值，属 Phase B 待补。
+
+| code_gen_ident | 语义（代码注释） | 定义状态 |
+|----------------|------------------|----------|
+| NO_RESTRICTION |  | 见正文 |
+| ONE_TIME_USE |  | 见正文 |
+| HARD_OPT_CARDNAME |  | 见正文 |
+| HARD_OPT_CARDNAME_VARIANT_LAUNCH |  | 见正文 |
+| HARD_OPT_CARDNAME_VARIANT_LAUNCH_SELF_REF |  | 见正文 |
+| HARD_OPT_PER_EFFECT |  | 见正文 |
+| HARD_OPT_PER_EFFECT_SINGLE |  | 见正文 |
+| HARD_OPT_PER_EFFECT_SELECTIVE | §2.5: 选择性HARD_OPT（从多个编号中选） | 见正文 |
+| HARD_OPT_DUEL | §2.5: 决斗中只能使用1次 | 见正文 |
+| CHOOSE_ONE_PER_TURN |  | 见正文 |
+| SOFT_OPT |  | 见正文 |
+| RESOURCE_BOUNDED |  | 见正文 |
+| TWICE_PER_TURN | ×1.7 | 见正文 |
+| OPT_OPPONENT_TURN | ×1.35 | 见正文 |
+| SOFT_OPT_PER_EFFECT | ×1.5 | 见正文 |
+| OR_OUTPUT_ONE_PER_TURN | ×1.3 | 见正文 |
+| PER_ZONE_ENTRY_ONE_TIME_USE | ×1.25 | 见正文 |
+| SHARED_OPT | max聚合模式 | 留白：框架正文无定义值 |
+| HARD_OPT_PER_EFFECT_VARIANT3 | §2.5: 共享OPT变体3（与SHARED_OPT同语义的命名别名） | 见正文 |
+| SUMMON_FREQ_NONE | 无召唤频率限制 | 见正文 |
+| SUMMON_FREQ_HARD_OPT_PER_TURN | "1回合只能有1次特殊召唤" | 见正文 |
+| SUMMON_FREQ_HARD_OPT_DUEL | "决斗中只能有1次特殊召唤" | 见正文 |
 
 | 枚举值 | 中文文本模式 | 说明 |
 |--------|-------------|------|
