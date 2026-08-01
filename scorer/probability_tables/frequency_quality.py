@@ -15,8 +15,8 @@ SPELL_SPEED: dict[int, float] = {0: 1.0, 1: 1.0, 2: 1.3, 3: 1.5}
 QUALITY: dict[str, float] = {
     "SELF_ONLY": 1.0, "EXACT_NAME": 0.90, "ARCHETYPE": 0.65,
     "ARCHETYPE_MONSTER": 0.55, "ARCHETYPE_CARD": 0.60,
-    "RACE": 0.80, "ATTRIBUTE": 0.80, "LEVEL_EXACT": 0.75,
-    "LEVEL_RANGE": 0.70, "ATK_RANGE": 0.72,
+    "RACE": 0.80, "ATTRIBUTE": 0.80, "LEVEL_EXACT": 0.70,   # P28: 精确等级目标池更窄→更低
+    "LEVEL_RANGE": 0.75, "ATK_RANGE": 0.72,                # P28: 等级范围更宽→更高
     "MONSTER_CARD_TYPE_SINGLE": 0.75, "ABILITY": 0.70, "CARD_TYPE": 0.85,
     "ANY_MONSTER": 1.0, "ANY_CARD": 1.0,
     # P55-ARCH-1: LINK_STATE scope quality

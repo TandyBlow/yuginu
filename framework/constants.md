@@ -340,8 +340,8 @@ QUALITY_MULTIPLIER = {
     "ARCHETYPE_CARD": 0.60,     # 字段卡（含魔陷）
     "RACE": 0.80,               # 单种族
     "ATTRIBUTE": 0.80,          # 单属性
-    "LEVEL_EXACT": 0.75,        # 精确等级
-    "LEVEL_RANGE": 0.70,        # 等级范围
+    "LEVEL_EXACT": 0.70,        # 精确等级（P28：目标池仅该等级，比范围更窄→更低）
+    "LEVEL_RANGE": 0.75,        # 等级范围（P28：含该等级以上/以下，更宽→更高）
     "ATK_RANGE": 0.72,          # ATK范围
     "MONSTER_CARD_TYPE_SINGLE": 0.75,  # 单一怪兽卡类型（如仅"融合怪兽"）
     "ABILITY": 0.70,            # 能力标签（如"灵魂" / "调整"）
