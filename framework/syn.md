@@ -11,7 +11,9 @@
   - [5.4 负协同（Negative Synergy, NS）](#54-负协同negative-synergy-ns)
   - [5.5 战术角色匹配（Role Match）](#55-战术角色匹配role-match)
   - [5.6 效果驱动的卡名/等级/指名关联协同](#56-效果驱动的卡名等级指名关联协同)
-  - [5.6.1 指名关联参考图（Named Reference Graph·P23新增·G6）](#561-指名关联参考图named-reference-graphp23新增g6)
+    - [5.6.1 指名关联参考图（Named Reference Graph·P23新增·G6）](#561-指名关联参考图named-reference-graphp23新增g6)
+  - [5.7 SYN 聚合公式](#57-syn-聚合公式)
+  - [5.8（本编号预留，无内容）](#58本编号预留无内容)
   - [5.9 资源循环闭合环检测（Closed-Loop Engine Detection·P54新增·P56增强·ARCH-2/FIX-3）](#59-资源循环闭合环检测closed-loop-engine-detectionp54新增p56增强arch-2fix-3)
     - [5.9.1 闭环定义](#591-闭环定义)
     - [5.9.2 闭环检测算法](#592-闭环检测算法)
@@ -19,7 +21,6 @@
     - [5.9.4 自奏圣乐闭环示例](#594-自奏圣乐闭环示例)
     - [5.9.5 闭环与现有SYN维度的关系](#595-闭环与现有syn维度的关系)
   - [5.10 元效果协同（Meta-Effect Synergy·P54新增·ARCH-1）](#510-元效果协同meta-effect-synergyp54新增arch-1)
-  - [5.7 SYN 聚合公式](#57-syn-聚合公式)
 - [补充 7：cost_synergy_bonus 从ICP→SYN的完整迁移实现 (IMPL)](#补充-7cost_synergy_bonus-从icpsyn的完整迁移实现-impl)
 
 ## 五、D₃：本家协同（Synergy, SYN）
@@ -897,44 +898,6 @@ if C matches TributeFodder:
     else:
         role_score += 0.10 * base_bonus  # P20修复：溢出时最低10%保底
 
-# R21 SacrificeOutlet（永续魔陷牺牲引擎·P52新增·FIX-6）
-# 核心价值：以牺牲己方特定卡片类型/位置的卡为cost，通过cost事件触发D中其他卡的正面效果
-# 板块轰击者是典型R21卡——effect(LP_DAMAGE 500≈0.18)几乎无价值，真正价值=cost送永续魔陷→触发真龙遗言
-if C matches SacrificeOutlet:
-    # 判定条件（全部满足）：
-    # 1. C有至少1个cost原子（cost_type in CostAtom枚举，已通过主解析器或LegacyFallbackParser识别）
-    # 2. 该cost动作产生可触发TI事件（SEND_TO_GY / DESTROY / TRIBUTE / BANISH SELF等）——见§5.2 cost_event_TI_bridge
-    # 3. C自身effect产出价值的ICP < 1.0（effect不是主要战略产出来源）
-    # 4. D中存在≥2张卡可被cost事件触发（cost→TI链条至少2跳）
-    #    检测：遍历D中所有卡的trigger_condition，检查是否有≥2个ON_SENT_TO_GY/ON_DESTROYED等匹配cost事件的正面效果
-    
-    # 角色价值 = 传导效率
-    chain_efficiency = 0.0
-    cost_ti_events = get_cost_ti_events(C)  # C的cost动作产生的TI事件列表
-    
-    for each cost_event in cost_ti_events:
-        for each X in D (X ≠ C):
-            for each trigger_condition in X.effects[*].trigger_condition:
-                if atom_matches_trigger(cost_event, trigger_condition, X):
-                    triggered_value = get_effect_value(X, matched_effect)
-                    trigger_prob = get_trigger_probability(cost_event, trigger_condition)
-                    # 传导效率：cost事件触发X→X产出价值→链式反应
-                    chain_efficiency += triggered_value × trigger_prob × 0.35
-    
-    chain_efficiency = min(3.0, chain_efficiency)  # 上限
-    role_count_in_D = count_cards_with_role(D, SacrificeOutlet)
-    
-    if role_count_in_D == 0:
-        role_score += chain_efficiency * 1.0  # 唯一引擎件
-    elif role_count_in_D <= 3:
-        role_score += chain_efficiency * 0.6
-    else:
-        role_score += chain_efficiency * 0.3  # 引擎件过多→边际价值递减
-    
-    # 板块轰击者示例：假设D中有真龙拳士(ON_SENT_TO_GY触发检索，价值≈1.5)和真龙导士(ON_SENT_TO_GY触发破坏，价值≈1.8)
-    # → chain_efficiency = (1.5 + 1.8) × 0.35 = 1.155
-    # → role_score += 1.155（作为唯一引擎件）
-
 # R20 GenericMaterialFodder（泛用素材件·P37新增·通常怪兽覆盖修复）
 # 核心价值在于无特殊效果但等级/种族/属性适合作为 D 中其他怪兽的素材
 # 对应分析 §3.6 "通常怪兽作为专用素材的特殊价值未建模"
@@ -1103,6 +1066,44 @@ if C 有 SS_TOKEN 原子且生成的token有明确level:
 | AGGRO | ×0.6 | ×1.0 |
 | BURN | ×0.5 | ×1.0 |
 | MIDRANGE | ×1.0 | ×1.0 |
+
+# R21 SacrificeOutlet（永续魔陷牺牲引擎·P52新增·FIX-6）
+# 核心价值：以牺牲己方特定卡片类型/位置的卡为cost，通过cost事件触发D中其他卡的正面效果
+# 板块轰击者是典型R21卡——effect(LP_DAMAGE 500≈0.18)几乎无价值，真正价值=cost送永续魔陷→触发真龙遗言
+if C matches SacrificeOutlet:
+    # 判定条件（全部满足）：
+    # 1. C有至少1个cost原子（cost_type in CostAtom枚举，已通过主解析器或LegacyFallbackParser识别）
+    # 2. 该cost动作产生可触发TI事件（SEND_TO_GY / DESTROY / TRIBUTE / BANISH SELF等）——见§5.2 cost_event_TI_bridge
+    # 3. C自身effect产出价值的ICP < 1.0（effect不是主要战略产出来源）
+    # 4. D中存在≥2张卡可被cost事件触发（cost→TI链条至少2跳）
+    #    检测：遍历D中所有卡的trigger_condition，检查是否有≥2个ON_SENT_TO_GY/ON_DESTROYED等匹配cost事件的正面效果
+    
+    # 角色价值 = 传导效率
+    chain_efficiency = 0.0
+    cost_ti_events = get_cost_ti_events(C)  # C的cost动作产生的TI事件列表
+    
+    for each cost_event in cost_ti_events:
+        for each X in D (X ≠ C):
+            for each trigger_condition in X.effects[*].trigger_condition:
+                if atom_matches_trigger(cost_event, trigger_condition, X):
+                    triggered_value = get_effect_value(X, matched_effect)
+                    trigger_prob = get_trigger_probability(cost_event, trigger_condition)
+                    # 传导效率：cost事件触发X→X产出价值→链式反应
+                    chain_efficiency += triggered_value × trigger_prob × 0.35
+    
+    chain_efficiency = min(3.0, chain_efficiency)  # 上限
+    role_count_in_D = count_cards_with_role(D, SacrificeOutlet)
+    
+    if role_count_in_D == 0:
+        role_score += chain_efficiency * 1.0  # 唯一引擎件
+    elif role_count_in_D <= 3:
+        role_score += chain_efficiency * 0.6
+    else:
+        role_score += chain_efficiency * 0.3  # 引擎件过多→边际价值递减
+    
+    # 板块轰击者示例：假设D中有真龙拳士(ON_SENT_TO_GY触发检索，价值≈1.5)和真龙导士(ON_SENT_TO_GY触发破坏，价值≈1.8)
+    # → chain_efficiency = (1.5 + 1.8) × 0.35 = 1.155
+    # → role_score += 1.155（作为唯一引擎件）
 
 ### 5.6 效果驱动的卡名/等级/指名关联协同
 
@@ -1528,7 +1529,7 @@ if has_attack_restriction_aura:
     # 此折扣应用于OBB（§6.2）中ATK战斗去除贡献和SYN（§5.6）中ATK协同贡献
 ```
 
-### 5.6.1 指名关联参考图（Named Reference Graph·P23新增·G6）
+#### 5.6.1 指名关联参考图（Named Reference Graph·P23新增·G6）
 
 框架的字段体系仅依赖 setcode 映射，但大量卡通过效果文本中的精确卡名（而非字段）与其他卡建立关联（如"白色少女"↔"青眼白龙"↔"真正之光"）。这些"软字段"关联在 setcode=0 时完全不可见，导致 SYN 维度系统性低估。
 
@@ -1610,6 +1611,56 @@ trait_synergy += named_reference_synergy / max(len(D) - 1, 1)
 - 黑魔术师体系：多张卡指名"黑魔术师"，reference_graph 自动发现所有指向该卡名的卡并建立协同网络
 
 ---
+
+### 5.7 SYN 聚合公式
+
+```
+# P54-FIX: TI 改用全局 sigmoid 归一化（替换组内 min-max）
+# 理由：组内 min-max 在卡组有 TI outlier 时系统性压缩其他所有卡的 TI_norm。
+# 实测：能玩 raw TI avg=1.14 > 垃圾 0.90，但归一化后 0.58 < 1.21（反转）。
+# sigmoid 使用全卡池校准的固定参数，使 TI_norm 成为绝对值，不受组内 outlier 影响。
+# 参数校准：2000 卡样本，TI_raw 全局分布 p50=0.57, p75=1.42, p90=2.65, p95=3.18, p99=4.50。
+TI_norm = sigmoid_normalize_ti(TI_score)   # = 3 / (1 + exp(-1.5 * (TI_raw - 1.5)))
+                                            # 典型映射: 0→0.29, 1.0→0.97, 2.0→2.03, 3.0→2.71, 5.0→2.98
+TO_norm = sigmoid_normalize_to(TO_score)   # = 3 / (1 + exp(-0.6 * (TO_raw - 3.5)))
+                                            # 典型映射: 0→0.33, 2.0→0.87, 3.5→1.50, 5.0→2.13, 7.0→2.67
+NS_norm = normalize_to_range(NS_score, all_NS_scores_in_D, 0, 3)  # NS 保留 min-max：分布双峰不适用 sigmoid
+
+# P28新增·ISSUE-5修复：链接箭头自我利用自协同 bonus
+# 若 C 是链接怪兽且有 link_arrows，且 C 的某个 Effect 使用了 SPATIAL=LINKED_ZONE
+# → 该效果利用了 C 自己创造的链接区域，形成"自协同"（self synergy）
+self_link_zone_synergy = 0
+if C.monster_type == LINK and C.link_arrows:
+    for each effect in C.effects:
+        for each atom in effect.atoms:
+            if atom.scope_conditions 含 SPATIAL=LINKED_ZONE:
+                # C 的链接箭头创造的空间被 C 自身的效果利用
+                # 自协同值 = 链接箭头数量归一化（箭头越多，创造的空间越多，自利用价值越高）
+                arrow_count = popcount(C.link_arrows)
+                self_link_zone_synergy += 0.2 × min(arrow_count / 3.0, 1.0)
+                # 上限 0.2（每效果最多 +0.2，避免多效果重复叠加过高）
+
+SYN = clamp(
+    5
+    + TI_norm + TO_norm - NS_norm
+    + role_score × 0.3
+    + trait_synergy × 2
+    + self_link_zone_synergy
+    , 0, 10
+)
+
+# ===== P58-1（定案）：聚合层最终 sigmoid 重标定 =====
+# 代码实现另附加变更日志已文档化的扩展项：cost_bonus（P45-DIV-2/P52-ARCH-2）、
+# chain_bonus（=loop_bonus，P54-ARCH-2/§5.9.5 去重）、combo_bonus（补充3.4）、
+# pendulum_scale_bonus（P57-FIX-6）、meta_synergy_bonus（§5.10，集成权重为框架留白）。
+# 聚合末尾套用最终 sigmoid：syn = 10 / (1 + exp(-0.5 × (raw_syn - 5)))，作为 0~10 分尺度的
+# 非线性重标定（防止 raw 常超 10 被 clamp 饱和、丧失区分度）。此为框架正文原先无定义的
+# 代码先行项，P58-1 定案为文档化重标定（保留）。TI/TO 系数必须为 1.0（无 ×2.5 依据）。
+```
+
+---
+
+### 5.8（本编号预留，无内容）
 
 ### 5.9 资源循环闭合环检测（Closed-Loop Engine Detection·P54新增·P56增强·ARCH-2/FIX-3）
 
@@ -1848,55 +1899,6 @@ def calculate_meta_effect_synergy(C, D):
 ```
 
 ---
-
-### 5.7 SYN 聚合公式
-
-```
-# P54-FIX: TI 改用全局 sigmoid 归一化（替换组内 min-max）
-# 理由：组内 min-max 在卡组有 TI outlier 时系统性压缩其他所有卡的 TI_norm。
-# 实测：能玩 raw TI avg=1.14 > 垃圾 0.90，但归一化后 0.58 < 1.21（反转）。
-# sigmoid 使用全卡池校准的固定参数，使 TI_norm 成为绝对值，不受组内 outlier 影响。
-# 参数校准：2000 卡样本，TI_raw 全局分布 p50=0.57, p75=1.42, p90=2.65, p95=3.18, p99=4.50。
-TI_norm = sigmoid_normalize_ti(TI_score)   # = 3 / (1 + exp(-1.5 * (TI_raw - 1.5)))
-                                            # 典型映射: 0→0.29, 1.0→0.97, 2.0→2.03, 3.0→2.71, 5.0→2.98
-TO_norm = sigmoid_normalize_to(TO_score)   # = 3 / (1 + exp(-0.6 * (TO_raw - 3.5)))
-                                            # 典型映射: 0→0.33, 2.0→0.87, 3.5→1.50, 5.0→2.13, 7.0→2.67
-NS_norm = normalize_to_range(NS_score, all_NS_scores_in_D, 0, 3)  # NS 保留 min-max：分布双峰不适用 sigmoid
-
-# P28新增·ISSUE-5修复：链接箭头自我利用自协同 bonus
-# 若 C 是链接怪兽且有 link_arrows，且 C 的某个 Effect 使用了 SPATIAL=LINKED_ZONE
-# → 该效果利用了 C 自己创造的链接区域，形成"自协同"（self synergy）
-self_link_zone_synergy = 0
-if C.monster_type == LINK and C.link_arrows:
-    for each effect in C.effects:
-        for each atom in effect.atoms:
-            if atom.scope_conditions 含 SPATIAL=LINKED_ZONE:
-                # C 的链接箭头创造的空间被 C 自身的效果利用
-                # 自协同值 = 链接箭头数量归一化（箭头越多，创造的空间越多，自利用价值越高）
-                arrow_count = popcount(C.link_arrows)
-                self_link_zone_synergy += 0.2 × min(arrow_count / 3.0, 1.0)
-                # 上限 0.2（每效果最多 +0.2，避免多效果重复叠加过高）
-
-SYN = clamp(
-    5
-    + TI_norm + TO_norm - NS_norm
-    + role_score × 0.3
-    + trait_synergy × 2
-    + self_link_zone_synergy
-    , 0, 10
-)
-
-# ===== P58-1（定案）：聚合层最终 sigmoid 重标定 =====
-# 代码实现另附加变更日志已文档化的扩展项：cost_bonus（P45-DIV-2/P52-ARCH-2）、
-# chain_bonus（=loop_bonus，P54-ARCH-2/§5.9.5 去重）、combo_bonus（补充3.4）、
-# pendulum_scale_bonus（P57-FIX-6）、meta_synergy_bonus（§5.10，集成权重为框架留白）。
-# 聚合末尾套用最终 sigmoid：syn = 10 / (1 + exp(-0.5 × (raw_syn - 5)))，作为 0~10 分尺度的
-# 非线性重标定（防止 raw 常超 10 被 clamp 饱和、丧失区分度）。此为框架正文原先无定义的
-# 代码先行项，P58-1 定案为文档化重标定（保留）。TI/TO 系数必须为 1.0（无 ×2.5 依据）。
-```
-
----
-
 
 ## 补充 7：cost_synergy_bonus 从ICP→SYN的完整迁移实现 (IMPL)
 
