@@ -518,38 +518,9 @@ def evaluate_self_departure_vulnerability(C):
         wait_strategy_value *= 0.85  # 出场容易，被回手后也不亏
     
     # === P50-FIX-2·条件自毁脆弱性（conditional_self_destruct_vul）===
-    # 当C有PASSIVE_CONDITIONAL_SELF_DESTROY（如"没有场地魔法→破坏"）时，
-    # 对手可通过改变游戏状态间接触发C自毁——为对手创造了额外的去除路径
-    if C.conditional_self_destruct is not None:
-        csd = C.conditional_self_destruct
-        # 基础间接威胁：对手去除条件卡（如场地魔法）→C自毁
-        indirect_threat_base = 0.0
-        if csd.required_state_type == FIELD_SPELL_ABSENT:
-            # 对手去除我方场地魔法→C自毁。对手的场地去除卡（旋风、宇宙旋风等）
-            # 现同时成为对C的间接去除卡——为对手创造额外攻击面
-            P_opponent_has_spell_removal = 0.40  # 默认：约40%对局中对手有场地去除
-            indirect_threat_base = P_opponent_has_spell_removal * 2.0  # →约0.8威胁
-            # 修正：若对方场上也有场地魔法（C不自毁，条件为"没有场地魔法"非"没有己方场地魔法"）
-            # C的存活依赖于双方任意一方维持场地→部分不可控→威胁修正×1.15
-            if "没有场地魔法卡" in csd.condition_desc:
-                indirect_threat_base *= 1.15  # 对方的场地也保护C，但对方可主动去除自己的场地→C仍危险
-        elif csd.required_state_type == FIELD_SPECIFIC_CARD_ABSENT:
-            P_opponent_has_removal = 0.35
-            indirect_threat_base = P_opponent_has_removal * 2.5
-        
-        # can_be_prevented_by_player折扣：若玩家可主动维持条件（如放置场地魔法），
-        # 则间接威胁部分可控→惩罚减轻
-        if csd.can_be_prevented_by_player:
-            indirect_threat_base *= 0.75  # 玩家可主动防御间接威胁
-        
-        # is_rule_destroy标志：规则破坏→不可代破、不可免疫→威胁值×1.3
-        if csd.is_rule_destroy:
-            indirect_threat_base *= 1.3
-        
-        # 间接威胁惩罚
-        indirect_removal_vul_penalty = min(2.5, indirect_threat_base)
-    # === P50-FIX-2·条件自毁脆弱性（conditional_self_destruct_vul）===
-    # > （Phase A 记录：与上方块重复且 elif→else 语义变化，裁决留 Phase B）
+    # Phase B 裁决（2026-08-01）：去重——代码 `vul_helpers.py:95-121` 用 `else` 兜底
+    # （非 FIELD_SPELL_ABSENT 状态一律通用威胁 0.35×2.5）且在 if 前初始化
+    # `indirect_removal_vul_penalty = 0.0`；下方块与之相符，上方旧 `elif` 版本已删。
     # 当C有PASSIVE_CONDITIONAL_SELF_DESTROY（如"没有场地魔法→破坏"）时，
     # 对手可通过改变游戏状态间接触发C自毁——为对手创造了额外的去除路径
     indirect_removal_vul_penalty = 0.0
@@ -845,12 +816,11 @@ if C.card_type == MONSTER:
         
         # P39-1补充：若选择守备表示（DEF > ATK），怪兽不能主动攻击，
         # 这是"守备优先策略"的机会成本，在 VUL 中体现为轻微的威胁折扣
+        # Phase B 裁决（2026-08-01）：代码 `vul_phaseC.py:40-41` 仅保留
+        # `stat_vul_penalty *= 0.85`，无 `= 0.3` 覆盖、无 `else = 0.0` 覆盖。
+        # 旧文两行覆盖是文档残留（分层值来自上文 if/elif 链），已删。
         if optimal_is_defense:
             stat_vul_penalty *= 0.85  # 守备表示下无法反击，对手可从容处理
-            stat_vul_penalty = 0.3  # 很低脆弱：ATK 2500~3000，仅上级/终端可战破
-            # （Phase A 记录：此行覆盖上文 ×0.85 折扣，裁决留 Phase B）
-        else:
-            stat_vul_penalty = 0.0  # ATK ≥ 3000，战斗几乎无威胁
         
         # DEF 的额外脆弱性（P39-1补充：已通过max(ATK,DEF)评估主战斗脆弱性，DEF附加检查仅当DEF<ATK且DEF<1500时适用——即"坏的情况"下被强制守备的风险）
         if not optimal_is_defense and defense > 0 and defense < 1500:

@@ -45,9 +45,11 @@ verify 白名单 79 处（原清单记 66，白名单后扩充）。章号类（
 
 WP-1 完成：6 张枚举表全量对齐代码 + 提取逻辑重写（顶层锚点 + 节边界扫描、SECTION_SKIP 按节去重、enum_code 过滤节分隔注释）。6/6 归零。
 
-### 6. 已知矛盾标注（WP-4，未开始）
+### 6. 已知矛盾标注（WP-4，✓ 已解决）
 
-mat.md stat_vul ×0.85 被覆盖、P50-FIX-2 重复块 elif→else、DDA 位置。
+- **mat.md stat_vul ×0.85 覆盖**（✓）：代码 `vul_phaseC.py:40-41` 仅 `if optimal_is_defense: stat_vul_penalty *= 0.85`，无 `= 0.3` 覆盖、无 `else = 0.0` 覆盖。文档两行覆盖已删。
+- **P50-FIX-2 重复块 elif→else**（✓）：代码 `vul_helpers.py:95-121` 用 `else` 兜底 + if 前初始化 `indirect_removal_vul_penalty=0.0`。文档保留 `else` 版本、删 `elif FIELD_SPECIFIC_CARD_ABSENT` 旧块。
+- **DDA 位置（§4.4 vs 补充15）**（✓）：补充15 的 ACC 聚合用旧权重 0.35/0.35/0.30（无 DDA），与代码/§4.4 的 P39-7（0.30/0.30/0.20/0.20+DDA）不符。已改补充15 两处 ACC 公式为 P39-7 并加 `dda = calculate_dda(...)`。
 
 ### 7. LP_DAMAGE 分段源文档自相矛盾（WP-6，未开始）
 

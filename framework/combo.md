@@ -202,11 +202,12 @@ def score_card(C, deck_D, opponent_deck_O=None):
     # Step 2: 计算 D₁ (ICP)
     icp = calculate_icp(atoms_C, parsed_C)
     
-    # Step 3: 计算 D₂ (ACC)
+    # Step 3: 计算 D₂ (ACC) —— Phase B 定案：P39-7 权重 + DDA 第四维度
     isd = calculate_isd(parsed_C, parsed_D)           # 4.1
     search_acc = calculate_searchability(parsed_C, parsed_D)  # 4.2（含 EDA 额外卡组检索逻辑）
     cond = calculate_conditions(parsed_C, parsed_D)   # 4.3
-    acc = 0.35*isd + 0.35*search_acc + 0.30*cond
+    dda = calculate_dda(parsed_C, parsed_D)           # 4.4 P39-7 新增（需求驱动可达性）
+    acc = 0.30*isd + 0.30*search_acc + 0.20*cond + 0.20*dda
     
     # Step 4: 计算 D₃ (SYN)
     deck_strategy = identify_strategy(parsed_D)        # 5.1
@@ -590,11 +591,12 @@ def score_card(C: Card, deck_D: list[Card], opponent_deck_O: Optional[list[Card]
     
     icp = clamp(icp_raw * ICP_SCALE_FACTOR, 0, 10)
     
-    # Step 3: 计算D₂ (ACC)
+    # Step 3: 计算D₂ (ACC) —— Phase B 定案：P39-7 权重 + DDA 第四维度
     isd = calculate_isd(C, deck_D)
     search_acc = calculate_searchability(C, deck_D)
     cond = calculate_conditions(C, deck_D)
-    acc = 0.35 * isd + 0.35 * search_acc + 0.30 * cond
+    dda = calculate_dda(C, deck_D)          # 4.4 P39-7 新增（需求驱动可达性）
+    acc = 0.30 * isd + 0.30 * search_acc + 0.20 * cond + 0.20 * dda
     acc = clamp(acc, 0, 10)
     
     # Step 4: 计算D₃ (SYN) - 需要迭代收敛
