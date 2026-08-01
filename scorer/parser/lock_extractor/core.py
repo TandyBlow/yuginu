@@ -110,6 +110,10 @@ def extract_locks(text: str) -> list[Lock]:
     lp = [
         # §4.3: 召唤·特殊召唤双重自肃——"这个回合不能把怪兽召唤·特殊召唤"
         (r'这个回合不能把怪兽召唤[·.．]特殊召唤', "LOCK_NO_NS_SS_THIS_TURN", None),
+        # §4.3 变体（不带"这个回合"前缀）：如「真红眼融合」"自己不能用这张卡的效果以外把怪兽召唤·特殊召唤"
+        # atom_extractor 的对应 pattern 用 `不能.{1,60}把怪兽召唤[·.．]特殊召唤` 已捕获此变体，
+        # 这里补上使 SELF 自肃正确产出 self_lock（原子路径已按 §4.3.0.3 跳过 SELF 主语正面原子）。
+        (r'不能.{1,60}把怪兽召唤[·.．]特殊召唤', "LOCK_NO_NS_SS_THIS_TURN", None),
         (r'不能把怪兽特殊召唤', "LOCK_NO_SS_AT_ALL", None),
         (r'不能从卡组特殊召唤', "LOCK_NO_SS_FROM_DECK", None),
         (r'不能从额外卡组特殊召唤', "LOCK_NO_SS_FROM_EXTRA", None),

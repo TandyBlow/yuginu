@@ -7,6 +7,24 @@ from model.card import (
 from parser.scope_extractor import extract_scope
 from parser.anaphoric_resolver import resolve_anaphoric_references, extract_antecedent_scope
 
+
+def _lock_clause_is_self(text: str, m) -> bool:
+    """判断 LOCK 匹配所在分句是否"自己"主语的自肃（§4.3.0.3）。
+
+    框架 acc.md §4.3.0.3 detect_lock_subject：对方/双方主语→正面 LOCK 原子；
+    自己主语→自肃（走 self_lock 负扣分）。本函数只对"明确自己主语"返回 True——
+    无主语/有对方/有双方的保守保留现状（避免误伤 zone lock 等主语无关封锁）。
+    分句边界取 match 前最近 。/；，避免跨分句误判。
+    """
+    seg = text[max(0, m.start() - 40):m.start()]
+    cut = max(seg.rfind('。'), seg.rfind('；'), seg.rfind(';'))
+    if cut >= 0:
+        seg = seg[cut:]
+    clause = seg + m.group(0)
+    if '对方' in clause or '双方' in clause:
+        return False
+    return '自己' in clause
+
 def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
     """提取封锁型原子效果"""
     locks = [
@@ -96,10 +114,24 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         atoms.append(decl_atom)
         return
 
+    _lock_start = len(atoms)
     for pat, lt, bv in locks:
-        if re.search(pat, text):
+        m = re.search(pat, text)
+        if m:
+            if _lock_clause_is_self(text, m):
+                # §4.3.0.3：自己主语 = 自肃，由 self_lock 路径计负分，不发正面原子
+                continue
             base_val = bv * symmetry_mult
             atoms.append(AtomEffect(type=lt, base_value=base_val, scopes_groups=scopes))
+    # 去重：同一 (type, base_value, scopes) 只保留一个（如雷王 LOCK_SEARCH_DECK 双 pattern 命中）
+    _seen = set()
+    _dedup = []
+    for _a in atoms[_lock_start:]:
+        _key = (_a.type, round(_a.base_value, 3), str(_a.scopes_groups))
+        if _key not in _seen:
+            _seen.add(_key)
+            _dedup.append(_a)
+    atoms[_lock_start:] = _dedup
     # ── LP免伤原子（独占匹配，优先ALL再通用，避免重复）
     _lp_damage_negate_matched = False
     if re.search(r'自己受到的全部伤害变成0', text):
@@ -183,7 +215,9 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         "LOCK_PENDULUM_SUMMON_ONLY_ATTRIBUTE",
         "LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE",
     ) for a in atoms):
-        if re.search(r'不能.{0,30}特殊召唤', text):
+        m_ss = re.search(r'不能.{0,30}特殊召唤', text)
+        # §4.3.0.3：自己主语的自肃不发正面原子（走 self_lock 负扣分）
+        if m_ss and not _lock_clause_is_self(text, m_ss):
             atoms.append(AtomEffect(type="LOCK_NO_SS_AT_ALL", base_value=4.0 * symmetry_mult, scopes_groups=scopes))
 
 

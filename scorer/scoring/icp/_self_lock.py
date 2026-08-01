@@ -35,6 +35,10 @@ def _apply_self_lock_penalty(card: Card) -> float:
             # §4.3.0.3: OPPONENT_ONLY scope的LOCK是正面封锁（非自肃），跳过扣分
             if lock.scope == 'OPPONENT_ONLY':
                 continue
+            # §3.2.1 G1 范围修饰符：双方对称封锁由正面 LOCK 原子 ×0.80 建模
+            # （"对称惩罚 0.80"），不再额外按自肃扣分，避免双计
+            if lock.scope == 'BOTH_PLAYERS':
+                continue
             penalty = SELF_LOCK_PENALTIES.get(lock.lock_type, -0.5)
             # §3.2.1 H2: 自肃效果含 is_negation_immune → 不可被无效规避 → 惩罚 ×1.3
             if effect.is_negation_immune:
