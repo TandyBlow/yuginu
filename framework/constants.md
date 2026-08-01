@@ -16,83 +16,102 @@
 
 框架在 §2.4、§2.4.1、§2.4.0.2、§2.4.0.3、§3.3 等多处零散描述 timing_window_multiplier。以下为完整汇总，可直接作为代码中的查找表：
 
+> **Phase B 裁决（WP-2·timing_window 唯一化）**：本表为陈旧汇总，曾混用 PHASE_SURVIVAL 值（如 ON_END_PHASE=0.75 实为阶段存活概率）。权威值以代码 `TIMING_WINDOW`（`probability_tables/timing.py`）为准，与 icp.md §3.3 主干表一致。下表为代码现行值。
+
 ```python
-TIMING_WINDOW_MULTIPLIER: dict[str, float] = {
-    # === 主动回合窗口（己方可控制） ===
-    "IGNITION": 1.0,                                          # 主要阶段主动发动，完全可控
-    "IGNITION_FROM_HAND": 1.0,                                # 手发起动（从手卡特召），不占通召权
-    "IGNITION_FROM_PENDULUM_ZONE": 1.0,                       # 从灵摆区自跳
-    "ON_ACTIVATION_CONDITIONAL": 1.0,                         # 魔陷主动发动（发动时间可控）
-
-    # === 召唤事件窗口 ===
-    "ON_SUMMON": 1.0,                                         # 自己召唤时触发（确定性事件，卡出场即触发）
-    "ON_NORMAL_SUMMON": 0.70,                                 # 仅通常召唤时触发（SET除外）
-    "ON_SPECIAL_SUMMON": 0.45,                                # 任意特殊召唤触发
-    "ON_PENDULUM_SUMMON": 0.35,                               # 灵摆召唤（需凑齐两个刻度）
-    "ON_SYNCHRO_SUMMON": 0.40,                                # 同调召唤（需调整+非调整+等级匹配）
-    "ON_FUSION_SUMMON": 0.38,                                 # 融合召唤（需融合魔法/效果+素材）
-    "ON_XYZ_SUMMON": 0.45,                                    # 超量召唤（需同等级2只以上）
-    "ON_LINK_SUMMON": 0.55,                                   # 链接召唤（门槛最低，任意怪兽凑LINK值）
-    "ON_RITUAL_SUMMON": 0.30,                                 # 仪式召唤（需特定仪式魔法+素材等级）
-    "ON_FLIP_SUMMON": 0.20,                                   # 反转召唤（仅主动反转召唤）
-    "ON_FLIP": 0.42,                                          # 经典FLIP触发（反转召唤OR被战斗翻开OR被效果翻开）
-    "ON_SPECIAL_SUMMON_ATTEMPT": 0.10,                        # 召唤之际（极窄窗口，召唤成功前）
-
-    # === 离场事件窗口 ===
-    "ON_DESTROYED": 0.45,                                     # 被破坏（含战破+效破）
-    "ON_BATTLE_DESTROYED": 0.30,                              # 被战斗破坏
-    "ON_EFFECT_DESTROYED": 0.35,                              # 被效果破坏
-    "ON_SENT_TO_GY": 0.55,                                    # 被送去墓地（非破坏也触发）
-    "ON_LEAVE_FIELD": 0.70,                                   # 从场上离开（含全部离场方式）
-    "ON_BANISHED": 0.30,                                      # 被除外（泛用）
-    "ON_BANISHED_FROM_HAND": 0.22,                            # 从手卡被除外
-    "ON_BANISHED_FROM_GY": 0.28,                              # 从墓地被除外
-    "ON_BANISHED_FROM_HAND_GY": 0.25,                         # 从手卡·墓地复合除外
-    "ON_BANISHED_FROM_FIELD": 0.35,                           # 从场上除外
-    "ON_BANISHED_FROM_DECK": 0.10,                            # 从卡组除外（极罕见）
-    "ON_TRIBUTED": 0.25,                                      # 被解放
-    "ON_RETURNED_TO_HAND": 0.15,                              # 回到手卡
-    "ON_RETURNED_TO_DECK": 0.10,                              # 回到卡组
-    "ON_USED_AS_MATERIAL": 0.45,                              # 作为素材时触发
-
-    # === 战斗窗口 ===
-    "ON_ATTACK_DECLARED": 0.50,                               # 攻击宣言
-    "ON_BATTLE_DAMAGE": 0.35,                                 # 给予战斗伤害
-    "ON_BATTLE_DESTROYED_OPPONENT_MONSTER": 0.35,            # 战斗破坏对方怪兽（主动触发）
-    "ON_DAMAGE_STEP": 0.20,                                   # 伤害步骤（泛用）
-    "ON_DAMAGE_STEP_START": 0.25,                             # 伤害步骤开始时
-    "ON_DAMAGE_STEP_CALC": 0.10,                              # 伤害计算时（极窄窗口）
-    "ON_DAMAGE_STEP_AFTER": 0.30,                             # 伤害计算后
-    "ON_DAMAGE_STEP_END": 0.25,                               # 伤害步骤结束时
-
-    # === 对手回合事件窗口（被动） ===
-    "ON_OTHER_CARD_ACTIVATE": 0.40,                           # 对方发动卡/效果时
-    "ON_TARGETED": 0.30,                                      # 被取对象时（效果对象）
-    "ON_CHAIN": 0.25,                                         # 连锁触发（默认CHAIN_LINK_2）
-    "ON_EQUIPPED": 0.28,                                      # 被装备时
-    "ON_EFFECT_DAMAGE": 0.35,                                 # 受到效果伤害时
-    "ON_DETACHED_AS_XYZ_MATERIAL": 0.28,                      # 作为超量素材被取除
-    "ON_ATTACHED_AS_XYZ_MATERIAL": 0.20,                      # 成为超量素材
-
-    # === 阶段触发窗口 ===
-    "ON_END_PHASE": 0.75,                                     # 结束阶段
-    "ON_STANDBY_PHASE": 0.85,                                 # 准备阶段
-    "ON_MAIN_PHASE": 0.95,                                    # 主要阶段
-    "ON_BATTLE_PHASE": 0.90,                                  # 战斗阶段
-
-    # === 其他 ===
-    "ON_DRAW": 0.30,                                          # 抽卡时触发
-    "ON_DISCARD": 0.25,                                       # 被丢弃时触发
-    "ON_LP_CHANGE": 0.40,                                     # LP变化时触发
-
-    # === 永续/代破（无窗口概念） ===
-    "PASSIVE": 1.0,                                           # 永续效果，始终适用
-    "PASSIVE_SUBSTITUTE": 1.0,                                # 代破效果，始终适用
-    "ON_ANY": 1.0,                                            # 无条件，随时可发动
-
-    # === 回退值 ===
-    "UNKNOWN": 0.50,                                          # 未知触发条件，保守估计
-}
+TIMING_WINDOW: dict[str, float] = {
+    "IGNITION": 1.0,
+    "IGNITION_FROM_HAND": 1.0,
+    "IGNITION_FROM_PENDULUM_ZONE": 1.0,
+    "ON_ACTIVATION": 1.0,
+    "ON_ACTIVATION_CONDITIONAL": 1.0,
+    "ON_SUMMON": 1.0,
+    "ON_NORMAL_SUMMON": 0.7,
+    "ON_SPECIAL_SUMMON": 0.45,
+    "ON_PENDULUM_SUMMON": 0.16,
+    "ON_SYNCHRO_SUMMON": 0.28,
+    "ON_FUSION_SUMMON": 0.26,
+    "ON_XYZ_SUMMON": 0.3,
+    "ON_LINK_SUMMON": 0.37,
+    "ON_RITUAL_SUMMON": 0.2,
+    "ON_FLIP_SUMMON": 0.3,
+    "ON_FLIP": 0.42,
+    "ON_SPECIAL_SUMMON_ATTEMPT": 0.1,
+    "ON_DESTROYED": 0.45,
+    "ON_BATTLE_DESTROYED": 0.3,
+    "ON_EFFECT_DESTROYED": 0.35,
+    "ON_SENT_TO_GY": 0.5,
+    "ON_DESTROYED_BY_OPPONENT_EFFECT": 0.25,
+    "ON_DESTROYED_BY_OPPONENT_BATTLE": 0.35,
+    "ON_DESTROYED_BY_OPPONENT": 0.3,
+    "ON_DESTROYED_BY_OWN": 0.4,
+    "ON_SENT_TO_GY_BY_OPPONENT": 0.28,
+    "ON_SENT_TO_GY_BY_OWN": 0.35,
+    "ON_BANISHED_BY_OPPONENT": 0.22,
+    "ON_LEFT_FIELD_BY_OPPONENT": 0.3,
+    "ON_LEAVE_FIELD": 0.4,
+    "ON_BANISHED": 0.3,
+    "ON_BANISHED_FROM_HAND": 0.22,
+    "ON_BANISHED_FROM_GY": 0.28,
+    "ON_BANISHED_FROM_HAND_GY": 0.25,
+    "ON_BANISHED_FROM_FIELD": 0.35,
+    "ON_BANISHED_FROM_DECK": 0.1,
+    "ON_TRIBUTED": 0.25,
+    "ON_RETURNED_TO_HAND": 0.15,
+    "ON_RETURNED_TO_DECK": 0.1,
+    "ON_USED_AS_MATERIAL": 0.45,
+    "ON_ATTACK_DECLARED": 0.5,
+    "ON_BATTLE_DAMAGE": 0.35,
+    "ON_BATTLE_DESTROYED_OPPONENT_MONSTER": 0.35,
+    "ON_DAMAGE_STEP": 0.2,
+    "ON_DAMAGE_STEP_START": 0.25,
+    "ON_DAMAGE_STEP_CALC": 0.15,
+    "ON_DAMAGE_STEP_AFTER": 0.2,
+    "ON_DAMAGE_STEP_END": 0.22,
+    "ON_OTHER_CARD_ACTIVATE": 0.4,
+    "ON_TARGETED": 0.3,
+    "ON_CHAIN": 0.7,
+    "ON_EQUIPPED": 0.28,
+    "ON_TARGETED_ATTACK_TARGET": 0.75,
+    "ON_TARGETED_EFFECT_TARGET": 0.3,
+    "ON_TARGETED_BOTH": 0.75,
+    "ON_EFFECT_DAMAGE": 0.35,
+    "ON_DETACHED_AS_XYZ_MATERIAL": 0.28,
+    "ON_ATTACHED_AS_XYZ_MATERIAL": 0.2,
+    "ON_END_PHASE": 0.5,
+    "ON_STANDBY_PHASE": 0.4,
+    "ON_MAIN_PHASE": 0.95,
+    "ON_BATTLE_PHASE": 0.4,
+    "ON_DRAW": 0.3,
+    "ON_DISCARD": 0.25,
+    "ON_LP_CHANGE": 0.4,
+    "ON_ADDED_TO_HAND": 0.35,
+    "PASSIVE": 1.0,
+    "PASSIVE_SUBSTITUTE": 1.0,
+    "PENDULUM_SCALE_PASSIVE": 1.0,
+    "ON_ANY": 1.0,
+    "ON_BATTLE_DESTROYED_MONSTER_ALL": 0.3,
+    "ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER": 0.17,
+    "ON_EFFECT_TARGETING_ARCHETYPE": 0.35,
+    "ON_EFFECT_TARGETING_EXACT_NAME": 0.28,
+    "ON_EFFECT_TARGETING_CARD_TYPE": 0.32,
+    "ON_ANY_EFFECT_TARGETING": 0.4,
+    "CONDITIONAL_NORMAL_SUMMON_MODIFICATION": 0.6,
+    "PASSIVE_CONDITIONAL_SELF_RESTRICTION": 0.55,
+    "PASSIVE_CONDITIONAL_SELF_DESTROY": 1.0,
+    "PASSIVE_META_GRANT": 1.0,
+    "FIELD_ARCHETYPE_LIMIT": 1.0,
+    "USE_FACILITATION": 1.0,
+    "CONDITIONAL_IGNITION_FROM_HAND": 0.75,
+    "CONDITIONAL_IGNITION_FROM_GY": 0.65,
+    "CONDITIONAL_IGNITION_FROM_HAND_GY": 0.7,
+    "CONDITIONAL_IGNITION_FROM_BANISH": 0.6,
+    "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE": 0.7,
+    "UNKNOWN": 0.5,
+    "SELF_SPECIAL_SUMMONS_EXACT_NAME": 0.216,
+    "AUTO_APPLY_ON_SUMMON": 1.0,
+    "AUTO_APPLY_FLAG_THEN_TRIGGER": 1.0,
+}}
 
 # 可主动触发修正的触发条件（玩家可选择是否进入该情境）
 PROACTIVE_TRIGGER_CONDITIONS = {

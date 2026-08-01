@@ -61,16 +61,16 @@ def _base_cost_magnitude(cost: CostAtom) -> float:
 
 def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
     """P52-ARCH-1: 成本二维修正模型
-    cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
+    cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate) × availability_factor
     """
     base = _COST_PENALTIES.get(cost.type, -0.5)
     if cost.type == "COST_LP":
         return base * cost.quantity  # LP cost = 每1000点扣0.5 (按spec §3.2.2)
 
     # P52-ARCH-1: 成本二维修正模型
-    # cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
-    # 注：availability_factor 不在此处应用，而是通过 P52-FIX-5 的 conditional_cost_penalty
-    # 在 EFF 维度（eff.py）中单独处理
+    # cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate) × availability_factor
+    # availability_factor 在此直接乘入（L82，P56-FIX-1 分层 = deckbuilding_availability × gameplay_availability）；
+    # 另在 EFF 维度经 conditional_cost_penalty 按 (1 - availability_factor) 计入分母（P52-FIX-5），双路径独立存活
     effective = base * cost.quantity
     # condition_rarity_penalty反映"需前置条件"vs"手卡随时可付"的差异
     effective *= (1.0 + cost.condition_rarity_penalty)

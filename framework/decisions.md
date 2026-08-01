@@ -10,19 +10,40 @@
 - **编号裁决**（Phase A 完成）：`3.4.5` 合并为父 `3.4.5 成本模型` + 子 `3.4.5.1/3.4.5.2`；卡组建设约束 §9.5 改号 §4.6（ACC 延伸）；同调素材小节改回 §9.5（恢复原始编号，代码 L4756 注释跟随）；补 `### 2.4` 父标题与 `### 5.8` 占位。
 - **verify 工具规则**：标题编号正则排除列表项（`# 1.`）与字母子变体（`2.4.1.5b`）；CHANGELOG.md 不参与引用完整性扫描；预存在悬空引用列入 `KNOWN_DANGLING` 白名单（Phase B 修）。
 
-## Phase B 待裁决清单（以代码为准）
+## Phase B 裁决记录（2026-08-01 更新）
 
-1. **多份权威拷贝唯一化**：
-   - timing_window：补充2 表（ON_LEAVE_FIELD=0.70 系）vs 主干 §3.3（0.40 系）——代码 `timing.py` 跟随补充2
-   - QUALITY 乘数：主干 1.0/0.9 vs 补充14 0.90/0.65（P48-FIX-8 修订值）
-   - ACC 权重：§4.4 P39-7（0.30/0.30/0.20/0.20+DDA）vs P52 补丁（0.35/0.35/0.30）vs 补充15
-   - SYN 聚合：§5.7 正文 clamp(5+...) vs P58-1 sigmoid vs 代码 `_orchestrator.py`（mid=1.0，无 +5）
-   - cost 模型：P52 二维 vs P53 阈值收敛（已合并为父子节，但 availability_factor 应用方式两节不一致）
-   - 补充17 vs 补充20 魔陷触发条件规则
-   - 补充3 vs §8.3 终场质量定义
-2. **P58~P92 回填**：以代码为事实源提炼条文写回对应章节。
-3. **语义级引用错位**：parser.md 的 `§5.8` 引用实指指名关联参考图（现 §5.6.1）。
-4. **预存在悬空引用 66 处**（verify 白名单）：章号 §7/§8/§10（中文标题无阿拉伯编号）、缺失节号 §2.0.1/§3.1.1/§3.2.3/§3.2.5/§3.6/§4.1.3.x/§4.2.3.1/§6.2.3/§2.4.0/§2.4.1.11/§5.6.2。
-5. **sync_check 6 处 MISMATCH**：枚举 doc-vs-code 差异（如 AtomType 代码 183 vs 文档 35）。
-6. **已知矛盾标注**（Phase A 已加注，待裁决）：mat.md stat_vul ×0.85 被覆盖、P50-FIX-2 重复块 elif→else、DDA 位置。
-7. **LP_DAMAGE 分段源文档自相矛盾**：changelog `500~1000` vs 正文 §3.2.1 `501~1000`。
+> 「✓ 已裁决」= 已按代码落地到对应 framework 文件；「待复核」= 代码值与文档设计理由冲突，标为代码侧待审，文档暂随代码。
+
+### 1. 多份权威拷贝唯一化（✓ 7 项已落地；QUALITY 4 值待复核）
+
+- **timing_window**（✓）：补充2 表曾用 0.70 系（ON_LEAVE_FIELD=0.70，阶段触发混用 PHASE_SURVIVAL 值），代码 `probability_tables/timing.py` 的 `TIMING_WINDOW` 实际是 0.40 系（与 icp.md §3.3 主干一致）。**原清单「代码跟随补充2」判断错误**——代码实际跟随主干。已用代码 `TIMING_WINDOW` 重生成 constants.md 补充2 表并加注。
+- **QUALITY 乘数**（部分✓ + 4 值待复核）：主干 §3.1 表 EXACT_NAME=1.0/ARCHETYPE=0.9 等陈旧，补充14（0.90/0.65）与代码 `probability_tables/frequency_quality.py` 一致。已修 EXACT_NAME→0.90、ARCHETYPE→0.65、ARCHETYPE_CARD→0.60、ARCHETYPE_MONSTER→0.55、ATK_RANGE→0.72。**待复核（代码可能与文档 P28/P35 理由相悖）**：LEVEL_EXACT 代码 0.75 > LEVEL_RANGE 0.70（文档 P28 理由为精确等级更窄）；BATTLE_POSITION_FACEUP_ATTACK 代码 1.0（文档 P35 理由为攻击表示约半场→0.75）；BATTLE_POSITION_ANY_DEFENSE 代码 0.70（文档 0.80）。
+- **ACC 权重**（✓）：代码 `scoring/acc/_core.py:21` 用 P39-7（0.30×ISD + 0.30×SEARCH + 0.20×COND + 0.20×DDA）；P52 补丁引用的 0.35/0.35/0.30 是旧公式。已修 acc.md P52 上下文为指向 §4.4。
+- **SYN 聚合**（✓）：代码 `scoring/syn/_orchestrator.py` `_sigmoid_scale` mid=1.0、raw 不含 +5 基线（实测 p50≈0.97）；文档 P58-1 公式 `raw_syn-5` 不符。已修为 `raw_syn-1.0`（未加 +5 的聚合和）+ 说明 §5.7 的 +5 是设计基线、代码以 mid=1.0 重标定复现。
+- **cost 模型**（✓）：代码为「P53 阈值收敛 availability 乘子（ICP 路径 `scoring/icp/_cost.py:82` 直接乘）」+「P52-FIX-5 EFF conditional_cost_penalty 独立路径」混合；availability_factor = deckbuilding × gameplay（P56-FIX-1 分层）。已修 icp.md §3.4.5 表行/公式/实例 + `_cost.py` 过期注释。
+- **补充17 vs 补充20**（✓）：代码落地补充17（非场上条件→IGNITION，仅场上条件→ON_ACTIVATION_CONDITIONAL）；补充20 的「重分类为 ON_ACTIVATION_CONDITIONAL」未实现，落地的是 TriggerConstraint 映射表。已修 parser.md 补充20 §20.1-20.4 + acc.md 八云断巳剑示例。
+- **补充3 vs §8.3**（✓）：终场质量 = clamp(Σ_{field∪魔陷区}(完整ICP×0.3), 0, 10)；「阻抗值」不进入质量公式，仅作 is_end_board ≥2 有效阻抗闸门。已修 combo.md §8.3 + 补充3 §3.3 docstring + Phase A 记录改定案。
+
+### 2. P58~P92 回填（WP-3，未开始）
+
+以代码为事实源提炼条文写回对应章节。
+
+### 3. 语义级引用错位（WP-5，未开始）
+
+parser.md 的 `§5.8` 引用实指指名关联参考图（现 §5.6.1）。
+
+### 4. 预存在悬空引用（WP-5，未开始）
+
+verify 白名单 79 处（原清单记 66，白名单后扩充）。章号类（§7/§8/§10）、缺失节号、代码内引用（2.4.0/2.4.1.11/5.6.2）等。
+
+### 5. sync_check 6 处 MISMATCH（✓ 已解决）
+
+WP-1 完成：6 张枚举表全量对齐代码 + 提取逻辑重写（顶层锚点 + 节边界扫描、SECTION_SKIP 按节去重、enum_code 过滤节分隔注释）。6/6 归零。
+
+### 6. 已知矛盾标注（WP-4，未开始）
+
+mat.md stat_vul ×0.85 被覆盖、P50-FIX-2 重复块 elif→else、DDA 位置。
+
+### 7. LP_DAMAGE 分段源文档自相矛盾（WP-6，未开始）
+
+changelog `500~1000` vs 正文 §3.2.1 `501~1000`。

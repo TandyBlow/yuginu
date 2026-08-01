@@ -1681,9 +1681,13 @@ SYN = clamp(
 # 代码实现另附加变更日志已文档化的扩展项：cost_bonus（P45-DIV-2/P52-ARCH-2）、
 # chain_bonus（=loop_bonus，P54-ARCH-2/§5.9.5 去重）、combo_bonus（补充3.4）、
 # pendulum_scale_bonus（P57-FIX-6）、meta_synergy_bonus（§5.10，集成权重为框架留白）。
-# 聚合末尾套用最终 sigmoid：syn = 10 / (1 + exp(-0.5 × (raw_syn - 5)))，作为 0~10 分尺度的
-# 非线性重标定（防止 raw 常超 10 被 clamp 饱和、丧失区分度）。此为框架正文原先无定义的
-# 代码先行项，P58-1 定案为文档化重标定（保留）。TI/TO 系数必须为 1.0（无 ×2.5 依据）。
+# 聚合末尾套用最终 sigmoid：syn = 10 / (1 + exp(-0.5 × (raw_syn - 1.0)))，作为 0~10 分尺度的
+# 非线性重标定（防止 raw 常超 10 被 clamp 饱和、丧失区分度）。注意 raw_syn 为**未加 +5 基线**
+# 的聚合和（TI_norm+TO_norm-NS_norm+role_score×0.3+trait_synergy×2+self_link_zone_synergy，
+# 代码实测分布 p50≈0.97）；sigmoid 中点 mid=1.0 使典型卡（raw≈1.0）映射到 5.0，复现上文 §5.7
+# 正文公式「5 +」的设计基线（正文的 +5 是理论基线，非代码实际加数）。代码 `_orchestrator.py`
+# `_sigmoid_scale` 即此实现。此为框架正文原先无定义的代码先行项，P58-1 定案为文档化重标定（保留）。
+# TI/TO 系数必须为 1.0（无 ×2.5 依据）。
 ```
 
 ---

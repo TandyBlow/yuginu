@@ -3327,7 +3327,7 @@ def model_and_cost_targets(cost_text, C):
 | COST_LINK_MATERIAL_FIELD | -1.5 | 将场上1只怪兽作为链接素材 |
 | COST_SEND_SELF_TO_GY | -2.5 | 将自身从场上送去墓地（如"把场上的这张卡送去墓地才能发动"）。区别于 COST_TRIBUTE（-2.0，解放有特定规则语义）和 COST_DESTROY_SELF（-3.0，破坏触发遗言/可被代破规避）。送墓自身是确定性的、不可规避的资源消耗，介于解放和破坏自身之间。若此卡在墓地有正面效果（如 SS_SELF_FROM_GY、RECOVER 等），软费用机制可使扣分减半（-1.25）。提取规则：文本含"把场上的这张卡送去墓地"+"才能发动"→ COST_SEND_SELF_TO_GY |
 | **COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY** | **-2.0** | **P52新增·FIX-1·送永续魔陷去墓地**：将自己场上表侧表示的永续魔法/永续陷阱卡送去墓地作为费用。**经济模型**：牺牲永续卡的完整成本 = card_acquisition_cost（抽到/检索到该永续魔陷的-1.0手卡优势）+ activation_cost（占据一个魔陷区位置，-0.3机会成本）+ foregone_future_value（该永续卡后续每回合将产出的持续价值流，保守估计等于1.0×期望在场回合数1.5=-1.5）。base_cost取-2.0（保守，介于COST_DESTROY_OWN(-1.2，破坏自己怪兽)和COST_SEND_SELF_TO_GY(-2.5，牺牲自身)之间）。**与COST_DESTROY_OWN的区别**："送去墓地"不等于"破坏"——破坏可被代破/不会被破坏免疫阻挡，"送去墓地"不可阻挡。两者的游戏机制不同，不可混用。"送去墓地"是确定性的资源牺牲（无免疫/代破可规避），比"破坏"更重。**scope限制修正**（P52-FIX-3联动）：(1) 若cost_text含"表侧表示"限定→可选池排除里侧永续卡，可选池缩小约30%→cost乘以×1.15；(2) 若含"永续魔法或者永续陷阱"限定→排除通常魔法/装备/场地/反击陷阱等，可选池缩小约50%→cost乘以×1.12（较小修正因永续卡本身在场上占比较高）；(3) 若含"自己场上"限定→仅己方资源，但不影响可选池大小（对方永续卡本就不能被自己作为cost）。复合scope：1.15×1.12≈×1.29→effective_cost≈-2.0×1.29=-2.58。**availability_factor**：cost_target_availability = D中永续魔陷密度 × 平均在场概率。若D中永续魔陷≤2张→availability_factor≈0.3（难以支付）；3~6张→≈0.55；≥7张→≈0.80（几乎总是可支付）。**cost条件稀缺性惩罚**：conditional_cost_penalty = base_cost × (1 - availability_factor)参与EFF分母计算（§7 P52-FIX-5）。提取正则（主解析器）：`把自己场上(?:存在)?的(\\d)张表侧表示的永续魔法或者永续陷阱卡送去墓地`；提取正则（LegacyFallbackParser §2.7）：`把自己场上存在的(\\d)张表侧表示的永续魔法或者永续陷阱卡送去墓地`。覆盖范围：~80+张使用永续魔陷作为cost的卡片（板块轰击者、真龙拳士 雾动轰等） |
-| **CostScopeConstraint** | **（P52新增·FIX-3/10）** | **CostAtom新增字段scope_constraints: List[ScopeCondition]**——存储cost动作的目标筛选条件。与Effect的atom scope（效果目标范围）平行但语义不同：(1) atom scope影响"效果能给谁用"→影响quality_multiplier；(2) cost scope影响"费用能否支付"→影响availability_factor和cost_condition_rarity_penalty。提取流程复用§3.1的scope解析器，但额外标记source_location（cost目标必须在场上/手卡/墓地等）和target_quantity（需要多少张符合条件的目标）。示例：板块轰击者→scope_constraints=[{CARD_TYPE:{CONTINUOUS_SPELL, CONTINUOUS_TRAP}, BATTLE_POSITION:FACEUP, CONTROL:OWN}]。**cost_condition_rarity_penalty公式**：penalty = product(每个scope条件独立缩小因子) - 1.0，其中各scope条件的缩小因子 = 1 / P(该条件在随机场面上满足)。表侧表示→1/0.6≈1.67，永续魔陷→1/0.4≈2.5，自己场上→1/0.9≈1.11，复合≈1.67×2.5×1.11≈4.63→条件极其苛刻。由于"自己场上"和"表侧表示"高度相关（里侧永续卡极少），实际取1.67×1.5≈2.5→cost_condition_rarity_penalty≈1.5（比无条件cost贵1.5倍）。**cost_effective公式**（P52-ARCH-1）：cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)，其中condition_rarity_penalty从scope_constraints计算，synergy_rebate从cost→TI桥接（§5.2 P52-ARCH-2）计算 |
+| **CostScopeConstraint** | **（P52新增·FIX-3/10）** | **CostAtom新增字段scope_constraints: List[ScopeCondition]**——存储cost动作的目标筛选条件。与Effect的atom scope（效果目标范围）平行但语义不同：(1) atom scope影响"效果能给谁用"→影响quality_multiplier；(2) cost scope影响"费用能否支付"→影响availability_factor和cost_condition_rarity_penalty。提取流程复用§3.1的scope解析器，但额外标记source_location（cost目标必须在场上/手卡/墓地等）和target_quantity（需要多少张符合条件的目标）。示例：板块轰击者→scope_constraints=[{CARD_TYPE:{CONTINUOUS_SPELL, CONTINUOUS_TRAP}, BATTLE_POSITION:FACEUP, CONTROL:OWN}]。**cost_condition_rarity_penalty公式**：penalty = product(每个scope条件独立缩小因子) - 1.0，其中各scope条件的缩小因子 = 1 / P(该条件在随机场面上满足)。表侧表示→1/0.6≈1.67，永续魔陷→1/0.4≈2.5，自己场上→1/0.9≈1.11，复合≈1.67×2.5×1.11≈4.63→条件极其苛刻。由于"自己场上"和"表侧表示"高度相关（里侧永续卡极少），实际取1.67×1.5≈2.5→cost_condition_rarity_penalty≈1.5（比无条件cost贵1.5倍）。**cost_effective公式**（P52-ARCH-1）：cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate) × availability_factor，其中condition_rarity_penalty从scope_constraints计算，synergy_rebate从cost→TI桥接（§5.2 P52-ARCH-2）计算，availability_factor = deckbuilding_availability × gameplay_availability（P56-FIX-1 分层，直接乘入） |
 | **NamedCardCostDependency** | **（P56新增·FIX-5）** | **当cost的scope约束为EXACT_NAME类型时，cost的availability因子必须同时反映deckbuilding层和gameplay层的联合概率**。新增named_card_cost_dependency(C, cost_atom, D)函数：(a) 从cost_atom.scope_constraints中提取EXACT_NAME scope→识别指名卡名；(b) 计算P(card_in_D) = min(1.0, count_in_D/3)（deckbuilding层）；(c) 计算P(card_in_location | card_in_D) = 基于cost的source_location的条件概率（GY≈0.55, FIELD≈0.70, HAND≈0.45, BANISH≈0.15）（gameplay层）；(d) 计算P(card_not_yet_consumed | card_in_D) = 若D中仅1张该卡名→被消耗后二次可用概率≈0.5（需回收手段）；若≥2张→≈0.85；(e) 综合：P(cost_available) = P(in_D) × P(in_location | in_D) × P(not_consumed | in_D)。马格努姆效果②cost例：P(available) ≈ 1.0 × 0.55 × 0.80 ≈ 0.44（远低于"丢弃1张手卡"的≈0.90）。此值替代CostAtom.availability_factor的通用计算，成为EFF的conditional_cost_penalty（P52-FIX-5）和ACC的cost_precondition_detection（P52-FIX-7）的输入。与P56-FIX-1的deckbuilding_availability/gameplay_availability分层联动。覆盖范围：~200+张使用指名卡作为cost的卡片 |
 | COST_SEND_SELF_TO_GY_FROM_HAND | -2.0 | **P23新增**：将自身从手卡送去墓地作为费用（如"把手卡·这张卡送去墓地才能发动"）。比从场上送墓（-2.5）扣分略低，因为手卡中的卡尚未上场（未消耗通召权/出场成本），送墓的"机会成本"更低。若此卡在墓地有正面效果→软费用半减至 -1.0。提取规则：文本含"把手卡·这张卡送去墓地"或"把这张卡从手卡送去墓地"+"才能发动"→ COST_SEND_SELF_TO_GY_FROM_HAND |
 | **COST_SEND_SELF_TO_GY_COMPOUND** | **P23新增·P1**：费用来源为复合位置（如"把手卡·场上的这张卡送去墓地"）时，取 min(abs(cost_hand), abs(cost_field)) = min(2.0, 2.5) = 2.0。玩家会优先从手卡送（代价更低），因此实际cost取两种来源中代价更小的那个。**此 OR 复合取 min 规则适用于所有复合位置的费用原子**（而非取均值或加权和，因为费用是玩家选择的，玩家会选最优方案）。若"手卡"和"场上的"之间有"各"→ 则是 AND 关系（两手卡各送1张到墓地），改用 AND 规则 |
@@ -3409,17 +3409,17 @@ rider_patterns = {
 
 | 范围类型 | 乘数 | 判定 |
 |---------|------|------|
-| EXACT_NAME | 1.0 | 效果指定了精确的卡名。**P36新增**：若 scope 同时带有 `exclude_exact_name` 修饰器（如"除了「XX」以外"），quality_multiplier 额外 ×0.92（排除自身卡名后目标池约少1张，对大多数字段范围影响极小，约8%折扣；但对仅指定EXACT_NAME的场景，排除自身后目标池为空 → quality=0，效果无合法目标）。提取正则：`「([^」]+)」以外` / `除了「([^」]+)」`。提取后：(1) 从 scope 组中提取排除的卡名；(2) 设置该 ScopeGroup 的 exclude_exact_name 字段；(3) 判定排除后的目标池大小：若原来的 scope 仅含 EXACT_NAME 且排除的卡名恰好等于该 EXACT_NAME → 目标池为空，quality_multiplier=0（无法满足）；若原 scope 含 ARCHETYPE → target_pool_size = 字段怪兽数，排除1张影响微小 → ×0.92 |
+| EXACT_NAME | 0.90 | 效果指定了精确的卡名。**P36新增**：若 scope 同时带有 `exclude_exact_name` 修饰器（如"除了「XX」以外"），quality_multiplier 额外 ×0.92（排除自身卡名后目标池约少1张，对大多数字段范围影响极小，约8%折扣；但对仅指定EXACT_NAME的场景，排除自身后目标池为空 → quality=0，效果无合法目标）。提取正则：`「([^」]+)」以外` / `除了「([^」]+)」`。提取后：(1) 从 scope 组中提取排除的卡名；(2) 设置该 ScopeGroup 的 exclude_exact_name 字段；(3) 判定排除后的目标池大小：若原来的 scope 仅含 EXACT_NAME 且排除的卡名恰好等于该 EXACT_NAME → 目标池为空，quality_multiplier=0（无法满足）；若原 scope 含 ARCHETYPE → target_pool_size = 字段怪兽数，排除1张影响微小 → ×0.92 |
 | EXACT_NAME_SS | 0.85 | **P23新增·G5**：EXACT_NAME scope 在 SPECIAL_SUMMON 中的专用质量乘数。精确卡名在特召中的语义与 SEARCH 不同——你知道会出什么（确定性溢价），但只能出那张卡（范围收窄）。取 0.85 介于 ARCHETYPE(0.9) 和 RACE(0.8) 之间，反映"精确但灵活度受限"的特召语义。若同时匹配 SEARCH（如从卡组特召精确卡名），SEARCH 使用自身的 search_precision_multiplier 而非此乘数 |
-| ARCHETYPE | 0.9 | 效果指定了字段 |
-| ARCHETYPE_CARD | 1.0 | 效果指定了字段的"卡"（含怪兽+魔法+陷阱，范围比仅字段怪兽广） |
-| ARCHETYPE_MONSTER | 0.9 | 效果指定了字段的"怪兽"（仅字段怪兽） |
+| ARCHETYPE | 0.65 | 效果指定了字段 |
+| ARCHETYPE_CARD | 0.60 | 效果指定了字段的"卡"（含怪兽+魔法+陷阱，范围比仅字段怪兽广） |
+| ARCHETYPE_MONSTER | 0.55 | 效果指定了字段的"怪兽"（仅字段怪兽） |
 | RACE | 0.8 | 效果指定了种族 |
 | ATTRIBUTE | 0.8 | 效果指定了属性 |
 | LEVEL_RANGE | 0.75 | 效果指定了等级范围 |
 | LEVEL_EXACT | 0.70 | **P28新增·ISSUE-3修复**：效果指定了精确等级（如"4星"而非"4星以下"）。精确等级的目标池比等级范围窄（无"以下"/"以上"修饰时，只能选取恰好该等级的怪兽），quality 应更低。比 LEVEL_RANGE(0.75) 窄约7%。判定：文本含等级数字但无"以上"/"以下"/"为止"等范围修饰词 → 使用 LEVEL_EXACT。若含范围词 → 回退 LEVEL_RANGE(0.75) |
 | **P48-FIX-2·LEVEL "X星"格式** | （同上乘数） | **P48新增**：部分卡片使用数字前置的"X星"格式（如"5星以上"、"4星以下"）而非"等级X"或"星级X"。此格式中"星"是口语化简写，与"等级"/"星级"语义完全等价。提取正则扩展：`(\\d+)星(以上|以下|的)?`。数字部分为等级值，后缀"以上"→LEVEL_RANGE(min=N,max=None)，"以下"→LEVEL_RANGE(min=None,max=N)，无后缀→LEVEL_EXACT。影响~50+张使用"X星"简短措辞的卡片（以早期OCG第9期前卡片为主）。 |
-| ATK_DEF_RANGE | 0.7 | 效果指定了攻守范围 |
+| ATK_DEF_RANGE | 0.72 | 效果指定了攻守范围 |
 | CARD_TYPE | 见子类型表 | 效果指定了卡片类型（怪兽/魔法/陷阱）。**P22修复**：细化为子类型乘数，不再统一 0.85。子类型："魔法·陷阱卡"（复合）=1.0，"怪兽卡"/"怪兽"=0.85，"魔法卡"=0.75，"陷阱卡"=0.65。"魔法·陷阱卡"覆盖场上约50%的卡（排除怪兽），比仅"魔法卡"（约30%）或仅"陷阱卡"（约15%）广，故乘数更高。见下表 |
 | MONSTER_CARD_TYPE | 0.75 | 效果指定了怪兽卡类型（通常/效果/融合/同调/超量/链接），如"融合怪兽" |
 | SUMMON_TYPE | 0.8 | 效果指定了召唤方式类型（特殊召唤的/通常召唤的），如"和特殊召唤的怪兽进行战斗" |
@@ -4776,12 +4776,14 @@ NORMAL_MONSTER_ICP = clamp(2.5 + 1.205, 0, 10)
 def calculate_cost_effective(cost_atom, C, D):
     """
     二维成本计算——替代旧版 cost_atom.value = base_penalty × quantity。
-    cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
+    cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate) × availability_factor
     
-    三个因子：
+    四个因子：
     1. base_penalty：§3.2.2成本表中的基准扣分（如COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY=-2.0）
     2. condition_rarity_penalty：成本目标的scope约束产生的可选池缩小惩罚
     3. synergy_rebate：成本→TI协同的"回血"比例（∈[0, 0.40]）
+    4. availability_factor：成本载体可得性 = deckbuilding_availability × gameplay_availability
+       （P56-FIX-1 分层，直接乘入，见代码 _calculate_cost_penalty）
     """
     base = abs(cost_atom.base_value)  # 取绝对值
     
@@ -4827,7 +4829,7 @@ def calculate_cost_effective(cost_atom, C, D):
 | scope约束影响 | 仅通过field_filter_multiplier简单修正（×1.08~×1.16） | 通过scope概率乘积精确建模condition_rarity_penalty |
 | cost→TI协同 | 通过cost_synergy_bonus在SYN中独立加分（双重计数风险） | synergy_rebate直接在cost中回补，SYN中不再重复计数 |
 | 旧卡text兼容 | cost未被提取→整个cost维度缺失 | LegacyFallbackParser确保cost被提取→进入二维模型 |
-| availability_factor | 无 | 隐含在condition_rarity_penalty和EFF的conditional_cost_penalty中 |
+| availability_factor | 无 | cost_effective 直接乘 availability_factor（P56-FIX-1 分层：= deckbuilding_availability × gameplay_availability，场上/解放类 db=0.67）；另在 EFF 的 conditional_cost_penalty 按 (1 − availability_factor) 计入分母（P52-FIX-5），两条路径独立存活 |
 
 **CostAtom数据结构扩展（P52-FIX-10联动）**：
 ```python
@@ -4969,10 +4971,13 @@ base_cost = -2.0 × N × converge_factor
 # 对"ATK+DEF合计≥10000"：需场上怪兽满足高数值条件→额外折扣
 availability_factor = 0.85 × (min(1.0, N / max(1, D中平均场上怪兽数)))
 
-cost_effective = base_cost × (1 + condition_rarity_penalty) × (1 - synergy_rebate)
+cost_effective = base_cost × (1 + condition_rarity_penalty) × (1 - synergy_rebate) × availability_factor
 # condition_rarity_penalty 反映"需要特定数值条件"的额外难度
 # 默认 condition_rarity_penalty = 0.15 + 0.05 × floor(N/2)
 # N=4 → penalty=0.25
+# availability_factor 直接乘入（Phase B 定案：代码 _calculate_cost_penalty L82）；
+# 提取时原始估计为 0.85×min(1.0, N/5)，随后被 P56-FIX-1 分层重写为
+# deckbuilding_availability × gameplay_availability（阈值解放类 db=0.67）
 ```
 
 **万物创世龙成本计算**：
@@ -4981,8 +4986,7 @@ threshold=10000, N_expected=4, converge_factor=1.4
 base_cost = -2.0 × 4 × 1.4 = -11.2
 availability_factor = 0.85 × (4/5) = 0.68  # D中平均场上怪兽假设5只
 condition_rarity_penalty = 0.15 + 0.05×2 = 0.25
-cost_effective = -11.2 × 1.25 × 1.0 = -14.0（基准）
-乘以availability_factor: cost_actual = -14.0 × 0.68 = -9.52
+cost_effective = -11.2 × 1.25 × 1.0 × 0.68 = -9.52（availability_factor 直接乘入，P56-FIX-1 分层后取值 0.68）
 此值 -9.52 反映了"需要凑齐10000 ATK+DEF总和的场上怪兽"的巨大门槛——
 远重于通常的COST_TRIBUTE(-2.0×1=-2.0)甚至COST_TRIBUTE_VARIABLE(-4.0)
 ```

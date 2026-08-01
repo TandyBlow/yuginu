@@ -152,7 +152,10 @@ combo_score = path_consistency × end_board_quality
 
 path_consistency = Π_{step}(probability of having required card at that step)
 
-end_board_quality = Σ(终场怪兽的 ICP 中 DP 子维度分 + 阻抗值)
+end_board_quality = clamp(Σ_{card ∈ 场上怪兽区 ∪ 魔陷区}(该卡完整ICP × 0.3), 0, 10)
+# Phase B 定案（2026-08-01，以代码为准）：遍历范围 = state.field + state.spell_trap_zone（含魔陷区）；
+# 取该卡完整 calculate_icp（0~10 float，无 DP 子维度——该概念在 ICP 框架与代码中均不存在）；×0.3 折扣；clamp 到 [0,10]。
+# "阻抗值"不进入质量公式——阻抗仅作为 is_end_board（≥2 有效阻抗）的终场判定闸门，不参与 end_board_score。
 ```
 
 Combo 发现的结果会**回补**到 D₃（SYN）中：若 C 出现在高评分的 combo 路径中作为关键节点 → C 的 SYN 获得额外 bonus。
@@ -497,7 +500,7 @@ def calculate_path_consistency(actions: list[str], card_db: CardDatabase) -> flo
     return clamp(consistency, 0.05, 1.0)
 
 def calculate_end_board_quality(state: GameState, card_db: CardDatabase) -> float:
-    """终场质量 = Σ(终场怪兽的ICP_DP子维度 + 阻抗值)"""
+    """终场质量 = clamp(Σ_{场上怪兽区∪魔陷区}(完整ICP × 0.3), 0, 10)  # Phase B 定案：与 §8.3 统一，覆盖旧式"ICP_DP子维度 + 阻抗值"定义"""
     score = 0.0
     for card_name in state.field + state.spell_trap_zone:
         parsed = card_db.get_parsed_card_by_name(card_name)
@@ -509,7 +512,7 @@ def calculate_end_board_quality(state: GameState, card_db: CardDatabase) -> floa
     return clamp(score, 0, 10)
 ```
 
-> （Phase A 记录：与 §8.3 终场质量定义冲突，裁决留 Phase B）
+> （Phase B 定案 2026-08-01：与 §8.3 冲突已裁决，以代码为准——终场质量 = clamp(Σ_{field ∪ 魔陷区}(完整ICP×0.3), 0, 10)；阻抗值不进入质量公式，仅作为 is_end_board ≥2 有效阻抗闸门，search.py `_count_disruption` 不参与 end_board_score）
 
 ### 3.4 Combo结果回补SYN
 

@@ -36,7 +36,7 @@
 
 **P52新增·FIX-7·cost隐式前置条件检测**：
 
-ACC公式为`0.35×ISD + 0.35×Searchability + 0.30×Conditions`。`_calculate_conditions`原本仅处理显式发动条件（CONDITIONAL_IGNITION的场上条件、仪式召唤的仪式魔法需求等）。P52修复增加了对cost动作中**隐式前置条件**的检测——当cost要求场上存在特定类型的卡才能支付时，即使没有显式条件声明，也构成事实上的发动前提。
+ACC 聚合权重见 §4.4（P39-7 定案：`0.30×ISD + 0.30×Searchability + 0.20×Conditions + 0.20×DDA`；本补丁引用的旧公式 `0.35×ISD + 0.35×Searchability + 0.30×Conditions` 已被 P39-7 取代，见 §4.4 权重调整说明）。`_calculate_conditions`原本仅处理显式发动条件（CONDITIONAL_IGNITION的场上条件、仪式召唤的仪式魔法需求等）。P52修复增加了对cost动作中**隐式前置条件**的检测——当cost要求场上存在特定类型的卡才能支付时，即使没有显式条件声明，也构成事实上的发动前提。
 
 ```python
 def detect_cost_precondition(C, D):
@@ -1826,7 +1826,7 @@ if cond_penalty < 0:  # 存在发动条件
 - 效果① COND 扣分 = -2.4（"自己墓地有「巳剑」仪式魔法卡存在的场合"）
 - P(cond_met) = max(0.1, 1.0 - 2.4/5.0) = 0.52
 - cond_timing_discount = 0.50 + 0.50 × 0.52 = 0.76
-- BANISH的 timing_window（ON_ACTIVATION_CONDITIONAL，原=1.0）→ 1.0 × 0.76 × GY_HAS_ARCHETYPE_CARDTYPE(×0.70) = 0.532
+- BANISH的 timing_window（非场上条件→IGNITION，原=1.0）→ 1.0 × 0.76 × GY_HAS_ARCHETYPE_CARDTYPE(×0.70) = 0.532
 - 修复前：timing_window = 1.0（完全忽略条件对ICP的影响）→ 高估约88%
 - 修复后：timing_window = 0.532 → 合理反映"条件不满足则完全无法发动"的现实
 

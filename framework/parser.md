@@ -3823,11 +3823,11 @@ def _extract_negate(atoms, text, card, trigger_condition):
 - 卡组条件："自己卡组的卡在5张以下的场合才能发动"
 - 回合条件："这个卡名的卡在1回合只能发动1张"（频率限制，非发动条件）
 
-这些条件被当前框架部分捕获为 TriggerConstraint（如 SELF_LP_LOWER、GY_HAS_ARCHETYPE_CARDTYPE），但触发条件本身仍被归类为 IGNITION 或 UNKNOWN，未正确反映"有发动条件，但仍是主动发动"的语义。
+这些条件被代码捕获为 TriggerConstraint（SELF_LP_LOWER、GY_HAS_ARCHETYPE_CARDTYPE、HAND_EMPTY、BANISH_COUNT、DECK_COUNT），但触发条件仍按补充17 归类为 **IGNITION**——非场上条件不判 `ON_ACTIVATION_CONDITIONAL`。**Phase B 裁决（补充17 vs 补充20）**：补充20 的"将 ON_ACTIVATION_CONDITIONAL 覆盖范围扩展为任意游戏状态条件"设计**未在代码落地**（`rules_ignition.py` 规则12 仅当命中场上条件正则才判 ON_ACTIVATION_CONDITIONAL）；落地的是本节下表的 TriggerConstraint 映射。非场上条件的"的场合才能发动"不改变触发条件枚举。
 
 ### 20.2 扩展定义
 
-`ON_ACTIVATION_CONDITIONAL` 的覆盖范围应从"场上条件"扩展为"任意游戏状态条件"：
+`ON_ACTIVATION_CONDITIONAL` 仅覆盖**场上条件**（§2.4.1.8、补充17 §17.3）；非场上条件不扩展其覆盖范围（Phase B 定案：代码 `rules_ignition.py` 规则12 仅场上条件正则命中）。下表为各类条件的 **TriggerConstraint 映射**（代码已实现）：条件仅贡献约束折扣，不改变触发条件枚举（非场上→IGNITION）。
 
 | 条件类型 | 示例文本 | TriggerConstraint 映射 |
 |---------|---------|----------------------|
@@ -3842,17 +3842,16 @@ def _extract_negate(atoms, text, card, trigger_condition):
 
 ```
 对于 card_type ∈ {SPELL, TRAP}：
-1. 若文本含"才能发动"且含"的场合"模式 → 检查条件类型
+1. 若文本含"才能发动"且含"的场合"模式 → 检查条件类型：
    a. 含场上描述（"场上"+"存在"） → ON_ACTIVATION_CONDITIONAL + FIELD_CONDITION constraint
-   b. 含LP描述 → ON_ACTIVATION_CONDITIONAL + SELF_LP_LOWER constraint
-   c. 含墓地条件 → ON_ACTIVATION_CONDITIONAL + GY_HAS_ARCHETYPE_CARDTYPE constraint
-   d. 含其他游戏状态 → ON_ACTIVATION_CONDITIONAL + 对应constraint
+   b. 非场上条件（LP/手卡/墓地/除外/卡组/回合） → 触发条件枚举仍为 IGNITION
+      （补充17 §17.3 步骤3），仅附加对应 TriggerConstraint 折扣（见 20.2 表）
 2. 若无"的场合"但含"才能发动" → IGNITION（无条件发动）
 ```
 
 ### 20.4 timing_window 影响
 
-`ON_ACTIVATION_CONDITIONAL` 的 timing_window 始终 = 1.0（发动时机可控），但 TriggerConstraint 提供额外折扣：
+IGNITION 与 `ON_ACTIVATION_CONDITIONAL` 的 timing_window 均为 1.0（发动时机可控，见 `timing.py` 基础表）。发动条件的代价通过 TriggerConstraint 提供额外折扣：
 - FIELD_CONDITION ×0.85
 - SELF_LP_LOWER ×0.80
 - GY_HAS_ARCHETYPE_CARDTYPE ×0.70
