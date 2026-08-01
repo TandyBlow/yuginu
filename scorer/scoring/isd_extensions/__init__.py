@@ -13,7 +13,7 @@ from .toon import toon_isd_multiplier, toon_isd_adjustment, toon_obb_bonus
 
 from .xyz_change import apply_use_restriction_with_xyz_change_exemption, xyz_change_path_isd, xyz_change_path_bonus, counter_atk_estimate, xyz_overlay_alternative_isd
 
-from .synchro_demand import find_synchro_combinations, demand_driven_accessibility_bonus
+from .synchro_demand import find_synchro_combinations, demand_driven_accessibility_bonus, synchro_material_availability
 
 from .grave import grave_vulnerability_bonus, banished_multi_step_isd
 
