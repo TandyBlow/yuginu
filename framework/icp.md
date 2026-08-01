@@ -439,7 +439,7 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 
 #### 3.2.1 正收益原子
 
-> **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_atom.py`，P52-ARCH-5）**：下表为代码枚举全部成员（182），语义取自代码注释；「留白」= 框架正文尚无该成员设计定义值，属 Phase B 待补。
+> **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_atom.py`，P52-ARCH-5）**：下表为代码枚举全部成员（251），语义取自代码注释；「留白」= 框架正文尚无该成员设计定义值，属 Phase B 待补。
 
 | code_gen_ident | 语义（代码注释） | 定义状态 |
 |----------------|------------------|----------|
@@ -625,6 +625,75 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 | RIDER_CANNOT_ATTACK |  | 见正文 |
 | ZONE_RELOCATE | 怪兽区域位置移动 ── | 留白：框架正文无定义值 |
 | ZONE_SWAP |  | 留白：框架正文无定义值 |
+| LOCK_ACTIVATE_DISCARD |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_ACTIVATE_EFFECT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_ACTIVATE_SPELL_TRAP_LIMITED |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_ATTRIBUTE_DECLARATION |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_DECLARATION_CHOICE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_DESTROY_CARD |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_DRAW |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_FIELD_SIZE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_GY_BANISH |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_HAND_LIMIT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_HAND_REVEAL |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_NAME_DECLARATION |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_NO_FLIP_SUMMON |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_NO_NS_SS_THIS_TURN |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_NO_PENDULUM_SS_AT_ALL |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_ONLY_ARCHETYPE_SS |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_OPPONENT_ZONE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_PENDULUM_SUMMON_ONLY_ATTRIBUTE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_PENDULUM_SUMMON_ONLY_RACE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_REMOVE_HAND_LIMIT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_SKIP_MAIN_PHASE_1 |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_SKIP_MAIN_PHASE_2 |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_SS_LINK |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_SS_ONLY_ARCHETYPE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_SS_ONLY_ATTRIBUTE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_SS_ONLY_RACE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_TRIBUTE_COST |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_TRIBUTE_SUMMON |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| BANISH_SELF |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| ALT_WIN_CONDITION |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| ATTACK_WHILE_DEFENSE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| BATTLE_PHASE_LOCK_OPPONENT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| BATTLE_PHASE_SKIP_SELF |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| CHOOSE_ONE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| DECK_TOP_SCOUT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| DEF_AS_ATK |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| DETACH_XYZ_MATERIAL |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| EXTRA_NORMAL_SUMMON |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| FIELD_ARCHETYPE_LIMIT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| FIELD_SPELL_GRANT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| FORCE_ATTACK_TO_SELF |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| FUSION_SUBSTITUTE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| GY_BANISH_MACRO |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| HAND_INSPECT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LP_COST_NEGATE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LP_DAMAGE_HALVE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LP_DAMAGE_SET |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| MONSTER_ABILITY_GRANT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| PASSIVE_CONDITIONAL_SELF_SEND_TO_GY |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| PENDULUM_SUMMON |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| PLACE_IN_PENDULUM_ZONE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| PLACE_ON_DECK_TOP |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| RITUAL_TRIBUTE_SUBSTITUTE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| SEARCH_TO_EXTRA_DECK |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| SELF_ATTACK_LOCK |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| SKIP_TO_END_PHASE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| TRANSFER_MATERIAL |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| TURN_COUNT_ADVANCE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| TURN_SKIP_OPPONENT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_SPECIFIC_ZONE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_BANISH_ACTIVATION |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LP_HALVE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LP_DAMAGE_NEGATE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LP_DAMAGE_NEGATE_ALL |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_ACTIVATE_MONSTER_EFFECT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_GRAVEYARD_ACTIVATION |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_SS_FROM_BANISH |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| LOCK_SUMMON_TYPE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
 
 **A. DRAW（抽卡）**
 
