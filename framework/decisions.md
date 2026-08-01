@@ -54,6 +54,6 @@ WP-1 完成：6 张枚举表全量对齐代码 + 提取逻辑重写（顶层锚�
 - **P50-FIX-2 重复块 elif→else**（✓）：代码 `vul_helpers.py:95-121` 用 `else` 兜底 + if 前初始化 `indirect_removal_vul_penalty=0.0`。文档保留 `else` 版本、删 `elif FIELD_SPECIFIC_CARD_ABSENT` 旧块。
 - **DDA 位置（§4.4 vs 补充15）**（✓）：补充15 的 ACC 聚合用旧权重 0.35/0.35/0.30（无 DDA），与代码/§4.4 的 P39-7（0.30/0.30/0.20/0.20+DDA）不符。已改补充15 两处 ACC 公式为 P39-7 并加 `dda = calculate_dda(...)`。
 
-### 7. LP_DAMAGE 分段源文档自相矛盾（WP-6，未开始）
+### 7. LP_DAMAGE 分段源文档自相矛盾（WP-6，✓ 已解决）
 
-changelog `500~1000` vs 正文 §3.2.1 `501~1000`。
+changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）。**裁决**：以代码 `LP_DAMAGE_THRESHOLDS`（`probability_tables/threshold_estimates.py`）为准——0~499→0.18 / 500~999→0.30 / 1000~1999→0.50 / 2000~3999→0.80 / 4000~4999→1.0 / ≥5000→1.2。正文 §3.2.1 已按代码修正，changelog 加校正注。
