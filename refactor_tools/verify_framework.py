@@ -10,7 +10,7 @@ def scan_headings():
     章节号正则要求含点（3.4.5），排除 `# 1.` `# 2.` 这类列表项标题的假阳性。"""
     problems = []
     pat = re.compile(r'^(#{1,6})\s+(.*)$')
-    num_pat = re.compile(r'(\d+(?:\.\d+)+)')  # 至少一个点：3.4.5 匹配，# 1. 不匹配
+    num_pat = re.compile(r'(\d+(?:\.\d+)+(?!\d|[a-zA-Z.]))')  # 至少一个点；后随字母(如 2.4.1.5b)不算独立编号，后随 .数字 亦非独立编号(防回溯误匹配 2.4.1.5b -> 2.4.1)
     for fn in DOCS:
         seen = {}          # number -> (line, level)
         prev = None        # (level, number) 相邻标题
