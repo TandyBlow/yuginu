@@ -444,17 +444,17 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 | code_gen_ident | 语义（代码注释） | 定义状态 |
 |----------------|------------------|----------|
 | DRAW_PURE | 抽卡 / 检索 | 见正文 |
-| DRAW_AND_REVEAL |  | 留白：框架正文无定义值 |
+| DRAW_AND_REVEAL |  | 值=1.5（atom_catalog 基准） |
 | DRAW_THEN_REVEAL |  | 见正文 |
 | DRAW_THEN_DISCARD |  | 见正文 |
 | DRAW_THEN_RETURN |  | 见正文 |
 | DRAW_THEN_BANISH |  | 见正文 |
-| DRAW_UNTIL |  | 留白：框架正文无定义值 |
-| PER_TURN_DRAW |  | 留白：框架正文无定义值 |
+| DRAW_UNTIL |  | 值=1.2（atom_catalog 基准） |
+| PER_TURN_DRAW |  | 值=1.8（atom_catalog 基准） |
 | DRAW_PER_TURN |  | 见正文 |
-| TRIGGER_DRAW |  | 留白：框架正文无定义值 |
-| OPPONENT_DRAW |  | 留白：框架正文无定义值 |
-| BOTH_DRAW |  | 留白：框架正文无定义值 |
+| TRIGGER_DRAW |  | 值=0.8（atom_catalog 基准） |
+| OPPONENT_DRAW |  | 值=-0.3（atom_catalog 基准） |
+| BOTH_DRAW |  | 值=0.5（atom_catalog 基准） |
 | SEARCH_EXACT_NAME |  | 见正文 |
 | SEARCH_ARCHETYPE |  | 见正文 |
 | SEARCH_RACE |  | 见正文 |
@@ -465,7 +465,7 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 | SEARCH_BY_MONSTER_CARD_TYPE |  | 见正文 |
 | SEARCH_ANY_CARD |  | 见正文 |
 | SEARCH_MULTI |  | 见正文 |
-| SELECT_ADD_TO_HAND |  | 留白：框架正文无定义值 |
+| SELECT_ADD_TO_HAND |  | 值=1.0（atom_catalog 基准） |
 | MILL_DECK_EXACT | 堆墓 | 见正文 |
 | MILL_DECK_RANGE |  | 见正文 |
 | MILL_DECK_TOP |  | 见正文 |
@@ -503,7 +503,7 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 | PLACE_FROM_HAND_DECK_GY |  | 见正文 |
 | DESTROY | 去除 ── | 见正文 |
 | DESTROY_MASS |  | 见正文 |
-| DESTROY_MULTI |  | 留白：框架正文无定义值 |
+| DESTROY_MULTI |  | 值=2.0（atom_catalog 基准） |
 | RULE_DESTROY |  | 见正文 |
 | BANISH |  | 见正文 |
 | BANISH_FACEDOWN |  | 见正文 |
@@ -523,7 +523,7 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 | NEGATE_EFFECT_ONLY |  | 见正文 |
 | NEGATE_EFFECT_PERMANENTLY |  | 见正文 |
 | NEGATE_SUMMON |  | 见正文 |
-| NEGATE_ATTACK |  | 留白：框架正文无定义值 |
+| NEGATE_ATTACK |  | 值=1.5（atom_catalog 基准） |
 | NEGATE_ALL_ON_FIELD |  | 见正文 |
 | ANTI_CHAIN |  | 见正文 |
 | LOCK_SEARCH_DECK | 封锁 ── | 见正文 |
@@ -536,7 +536,7 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 | LOCK_ACTIVATE_SPELL_TRAP |  | 见正文 |
 | LOCK_NO_SS_AT_ALL |  | 见正文 |
 | ATTACK_LOCK_TARGET |  | 见正文 |
-| LOCK_BATTLE_POSITION |  | 留白：框架正文无定义值 |
+| LOCK_BATTLE_POSITION |  | 值=1.8（atom_catalog 基准） |
 | TARGET_IMMUNE | 保护 ── | 见正文 |
 | TARGET_IMMUNE_CANNOT_BE_TARGETED |  | 见正文 |
 | IMMUNE_ACTIVATED_EFFECTS |  | 见正文 |
@@ -544,29 +544,29 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 | EFFECT_DESTROY_IMMUNE |  | 见正文 |
 | BATTLE_DESTROY_IMMUNE |  | 见正文 |
 | UNAFFECTED_BY_SPECIFIC_CARD |  | 见正文 |
-| UNAFFECTED_BY_EFFECTS |  | 留白：框架正文无定义值 |
+| UNAFFECTED_BY_EFFECTS |  | 值=3.0（atom_catalog 基准） |
 | TRIBUTE_IMMUNE |  | 见正文 |
 | CONTROL_IMMUNE |  | 见正文 |
-| CANNOT_BE_ATTACK_TARGET |  | 留白：框架正文无定义值 |
+| CANNOT_BE_ATTACK_TARGET |  | 值=0.8（atom_catalog 基准） |
 | DESTROY_SUBSTITUTE |  | 见正文 |
 | DESTROY_SUBSTITUTE_SEND_SELF |  | 见正文 |
 | DESTROY_SUBSTITUTE_TRIBUTE_SELF |  | 见正文 |
 | DESTROY_SUBSTITUTE_BANISH_SELF |  | 见正文 |
 | DESTROY_SUBSTITUTE_DETACH |  | 见正文 |
 | TRIBUTE_SUBSTITUTE_DOUBLE |  | 见正文 |
-| BATTLE_DESTROY_IMMUNE_AURA |  | 留白：框架正文无定义值 |
-| EFFECT_DESTROY_IMMUNE_AURA |  | 留白：框架正文无定义值 |
-| TARGET_IMMUNE_AURA |  | 留白：框架正文无定义值 |
-| TARGET_REDIRECT |  | 留白：框架正文无定义值 |
-| ATTACK_REDIRECT |  | 留白：框架正文无定义值 |
+| BATTLE_DESTROY_IMMUNE_AURA |  | 值=2.2（atom_catalog 基准） |
+| EFFECT_DESTROY_IMMUNE_AURA |  | 值=3.0（atom_catalog 基准） |
+| TARGET_IMMUNE_AURA |  | 值=2.5（atom_catalog 基准） |
+| TARGET_REDIRECT |  | 值=1.5（atom_catalog 基准） |
+| ATTACK_REDIRECT |  | 值=1.5（atom_catalog 基准） |
 | LP_DAMAGE | LP ── | 见正文 |
 | LP_DAMAGE_EQUAL_TO_ATK |  | 见正文 |
-| LP_DAMAGE_EFFECT |  | 留白：框架正文无定义值 |
+| LP_DAMAGE_EFFECT |  | 值=0.5（atom_catalog 基准） |
 | LP_RECOVER |  | 见正文 |
 | SELF_LP_DAMAGE |  | 见正文 |
-| SELF_LP_PAYMENT |  | 留白：框架正文无定义值 |
-| LP_DAMAGE_SCALED |  | 留白：框架正文无定义值 |
-| BATTLE_DAMAGE_REFLECT |  | 留白：框架正文无定义值 |
+| SELF_LP_PAYMENT |  | 留白：文档与代码均无值（真留白，待补设计） |
+| LP_DAMAGE_SCALED |  | 值=0.5（atom_catalog 基准） |
+| BATTLE_DAMAGE_REFLECT |  | 值=2.0（atom_catalog 基准） |
 | ATK_GAIN | 数值变更 ── | 见正文 |
 | ATK_GAIN_WHILE_ON_FIELD |  | 见正文 |
 | ATK_GAIN_TEMPORARY |  | 见正文 |
@@ -575,41 +575,41 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 | LEVEL_CHANGE_SELF |  | 见正文 |
 | LEVEL_CHANGE_OTHER |  | 见正文 |
 | LEVEL_MODULATION |  | 见正文 |
-| ATTRIBUTE_GRANT |  | 留白：框架正文无定义值 |
+| ATTRIBUTE_GRANT |  | 值=0.4（atom_catalog 基准） |
 | ATTRIBUTE_GRANT_ALL |  | 见正文 |
 | ATTRIBUTE_CHANGE |  | 见正文 |
-| RACE_GRANT |  | 留白：框架正文无定义值 |
+| RACE_GRANT |  | 值=0.4（atom_catalog 基准） |
 | RACE_GRANT_ALL |  | 见正文 |
 | RACE_CHANGE |  | 见正文 |
 | COUNTER_PLACE |  | 见正文 |
 | COUNTER_REMOVE |  | 见正文 |
 | ATK_BECOME | 战斗 | 见正文 |
 | DEF_BECOME |  | 见正文 |
-| ATK_DEF_SWAP |  | 留白：框架正文无定义值 |
+| ATK_DEF_SWAP |  | 值=2.0（atom_catalog 基准） |
 | BATTLE_STAT_VALUE |  | 见正文 |
-| MULTI_ATTACK |  | 留白：框架正文无定义值 |
-| EXTRA_ATTACK |  | 留白：框架正文无定义值 |
+| MULTI_ATTACK |  | 值=1.5（atom_catalog 基准） |
+| EXTRA_ATTACK |  | 值=1.5（atom_catalog 基准） |
 | DIRECT_ATTACK |  | 见正文 |
 | PIERCING_DAMAGE |  | 见正文 |
-| BATTLE_DAMAGE_DOUBLE |  | 留白：框架正文无定义值 |
-| CHANGE_BATTLE_POSITION |  | 留白：框架正文无定义值 |
+| BATTLE_DAMAGE_DOUBLE |  | 值=1.0（atom_catalog 基准） |
+| CHANGE_BATTLE_POSITION |  | 值=0.8（atom_catalog 基准） |
 | BATTLE_POSITION_CHANGE |  | 见正文 |
 | EQUIP_OPPONENT |  | 见正文 |
 | EQUIP_FROM_FIELD_TO_SELF |  | 见正文 |
 | EQUIP_TRANSFER |  | 见正文 |
-| EQUIP_SELF |  | 留白：框架正文无定义值 |
+| EQUIP_SELF |  | 值=1.0（atom_catalog 基准） |
 | SET_IN_SLOT |  | 见正文 |
 | NAME_CHANGE |  | 见正文 |
-| EFFECT_COPY |  | 留白：框架正文无定义值 |
-| EFFECT_APPLY |  | 留白：框架正文无定义值 |
+| EFFECT_COPY |  | 值=2.5（atom_catalog 基准） |
+| EFFECT_APPLY |  | 值=1.8（atom_catalog 基准） |
 | MATERIAL_ROLE_FLEX |  | 见正文 |
-| MATERIAL_ARCHETYPE_GRANT |  | 留白：框架正文无定义值 |
-| MATERIAL_FROM_HAND |  | 留白：框架正文无定义值 |
+| MATERIAL_ARCHETYPE_GRANT |  | 值=1.0（atom_catalog 基准） |
+| MATERIAL_FROM_HAND |  | 实现值 1.5（parser atom_missing，框架正式设计待补） |
 | DICE_ROLL |  | 见正文 |
 | COIN_TOSS |  | 见正文 |
-| SHUFFLE_INTO_DECK |  | 留白：框架正文无定义值 |
-| CONFIRM_DECK_TOP |  | 留白：框架正文无定义值 |
-| DECK_SHUFFLE |  | 留白：框架正文无定义值 |
+| SHUFFLE_INTO_DECK |  | 值=0.5（atom_catalog 基准） |
+| CONFIRM_DECK_TOP |  | 值=0.2（atom_catalog 基准） |
+| DECK_SHUFFLE |  | 值=0.1（atom_catalog 基准） |
 | SELF_DESTRUCT_AS_CONSEQUENCE |  | 见正文 |
 | NORMAL_SUMMON_COST_REDUCTION |  | 见正文 |
 | SELF_BEHAVIOR_RESTRICTION |  | 见正文 |
@@ -618,82 +618,82 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 | META_PROTECTION_GRANT |  | 见正文 |
 | META_ATK_DEF_AURA |  | 见正文 |
 | META_COUNTER_PROTECTION |  | 见正文 |
-| META_EFFECT_GRANT |  | 留白：框架正文无定义值 |
+| META_EFFECT_GRANT |  | 值=3.0（atom_catalog 基准） |
 | NEGATIVE_AURA |  | 见正文 |
 | PASSIVE_CONDITIONAL_SELF_DESTROY |  | 见正文 |
 | RIDER_CANNOT_DIRECT_ATTACK |  | 见正文 |
 | RIDER_CANNOT_ATTACK |  | 见正文 |
-| ZONE_RELOCATE | 怪兽区域位置移动 ── | 留白：框架正文无定义值 |
-| ZONE_SWAP |  | 留白：框架正文无定义值 |
-| LOCK_ACTIVATE_DISCARD |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_ACTIVATE_EFFECT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_ACTIVATE_SPELL_TRAP_LIMITED |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_ATTRIBUTE_DECLARATION |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_DECLARATION_CHOICE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_DESTROY_CARD |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_DRAW |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_FIELD_SIZE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_GY_BANISH |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_HAND_LIMIT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_HAND_REVEAL |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_NAME_DECLARATION |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_NO_FLIP_SUMMON |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_NO_NS_SS_THIS_TURN |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_NO_PENDULUM_SS_AT_ALL |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_ONLY_ARCHETYPE_SS |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_OPPONENT_ZONE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_PENDULUM_SUMMON_ONLY_ATTRIBUTE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_PENDULUM_SUMMON_ONLY_RACE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_REMOVE_HAND_LIMIT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_SKIP_MAIN_PHASE_1 |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_SKIP_MAIN_PHASE_2 |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_SS_LINK |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_SS_ONLY_ARCHETYPE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_SS_ONLY_ATTRIBUTE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_SS_ONLY_RACE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_TRIBUTE_COST |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_TRIBUTE_SUMMON |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| BANISH_SELF |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| ALT_WIN_CONDITION |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| ATTACK_WHILE_DEFENSE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| BATTLE_PHASE_LOCK_OPPONENT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| BATTLE_PHASE_SKIP_SELF |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| CHOOSE_ONE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| DECK_TOP_SCOUT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| DEF_AS_ATK |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| DETACH_XYZ_MATERIAL |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| EXTRA_NORMAL_SUMMON |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| FIELD_ARCHETYPE_LIMIT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| FIELD_SPELL_GRANT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| FORCE_ATTACK_TO_SELF |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| FUSION_SUBSTITUTE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| GY_BANISH_MACRO |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| HAND_INSPECT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LP_COST_NEGATE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LP_DAMAGE_HALVE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LP_DAMAGE_SET |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| MONSTER_ABILITY_GRANT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| PASSIVE_CONDITIONAL_SELF_SEND_TO_GY |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| PENDULUM_SUMMON |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| PLACE_IN_PENDULUM_ZONE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| PLACE_ON_DECK_TOP |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| RITUAL_TRIBUTE_SUBSTITUTE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| SEARCH_TO_EXTRA_DECK |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| SELF_ATTACK_LOCK |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| SKIP_TO_END_PHASE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| TRANSFER_MATERIAL |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| TURN_COUNT_ADVANCE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| TURN_SKIP_OPPONENT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_SPECIFIC_ZONE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_BANISH_ACTIVATION |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LP_HALVE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LP_DAMAGE_NEGATE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LP_DAMAGE_NEGATE_ALL |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_ACTIVATE_MONSTER_EFFECT |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_GRAVEYARD_ACTIVATION |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_SS_FROM_BANISH |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
-| LOCK_SUMMON_TYPE |  | 留白：框架正文无定义值（Phase B 枚举对齐新增） |
+| ZONE_RELOCATE | 怪兽区域位置移动 ── | 值=1.0（atom_catalog 基准） |
+| ZONE_SWAP |  | 值=1.5（atom_catalog 基准） |
+| LOCK_ACTIVATE_DISCARD |  | 实现值 2.0（parser atom_extractor，框架正式设计待补） |
+| LOCK_ACTIVATE_EFFECT |  | 值=3.5（atom_catalog 基准） |
+| LOCK_ACTIVATE_SPELL_TRAP_LIMITED |  | 实现值 1.8（parser atom_extractor，框架正式设计待补） |
+| LOCK_ATTRIBUTE_DECLARATION |  | 实现值 1.8（parser atom_extractor，框架正式设计待补） |
+| LOCK_DECLARATION_CHOICE |  | 值=3.0（atom_catalog 基准） |
+| LOCK_DESTROY_CARD |  | 值=2.0（atom_catalog 基准） |
+| LOCK_DRAW |  | 实现值 2.5（parser atom_extractor，框架正式设计待补） |
+| LOCK_FIELD_SIZE |  | 值=2.0（atom_catalog 基准） |
+| LOCK_GY_BANISH |  | 实现值 2.0（parser atom_extractor，框架正式设计待补） |
+| LOCK_HAND_LIMIT |  | 值=2.5（atom_catalog 基准） |
+| LOCK_HAND_REVEAL |  | 值=1.5（atom_catalog 基准） |
+| LOCK_NAME_DECLARATION |  | 实现值 3.5（parser atom_extractor，框架正式设计待补） |
+| LOCK_NO_FLIP_SUMMON |  | 值=1.8（atom_catalog 基准） |
+| LOCK_NO_NS_SS_THIS_TURN |  | 自肃扣分 -3.0（acc 补充6 SELF_LOCK_PENALTIES；parser 实现值 4.0（双值待裁决）） |
+| LOCK_NO_PENDULUM_SS_AT_ALL |  | 自肃扣分 -1.0（acc 补充6 SELF_LOCK_PENALTIES；parser 实现值 3.0（双值待裁决）） |
+| LOCK_ONLY_ARCHETYPE_SS |  | 自肃扣分 -0.5（acc 补充6 SELF_LOCK_PENALTIES） |
+| LOCK_OPPONENT_ZONE |  | 值=1.5（atom_catalog 基准） |
+| LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE |  | 自肃扣分 -1.0（acc 补充6 SELF_LOCK_PENALTIES；parser 实现值 2.0（双值待裁决）） |
+| LOCK_PENDULUM_SUMMON_ONLY_ATTRIBUTE |  | 自肃扣分 -0.8（acc 补充6 SELF_LOCK_PENALTIES；parser 实现值 2.0（双值待裁决）） |
+| LOCK_PENDULUM_SUMMON_ONLY_RACE |  | 自肃扣分 -0.8（acc 补充6 SELF_LOCK_PENALTIES；parser 实现值 2.0（双值待裁决）） |
+| LOCK_REMOVE_HAND_LIMIT |  | 值=1.5（atom_catalog 基准） |
+| LOCK_SKIP_MAIN_PHASE_1 |  | 值=2.5（atom_catalog 基准） |
+| LOCK_SKIP_MAIN_PHASE_2 |  | 值=2.5（atom_catalog 基准） |
+| LOCK_SS_LINK |  | 实现值 2.5（parser atom_extractor，框架正式设计待补） |
+| LOCK_SS_ONLY_ARCHETYPE |  | 自肃扣分 -2.0（acc 补充6 SELF_LOCK_PENALTIES） |
+| LOCK_SS_ONLY_ATTRIBUTE |  | 自肃扣分 -1.5（acc 补充6 SELF_LOCK_PENALTIES） |
+| LOCK_SS_ONLY_RACE |  | 自肃扣分 -1.5（acc 补充6 SELF_LOCK_PENALTIES） |
+| LOCK_TRIBUTE_COST |  | 实现值 2.5（parser atom_extractor，框架正式设计待补） |
+| LOCK_TRIBUTE_SUMMON |  | 实现值 2.0（parser atom_extractor，框架正式设计待补） |
+| BANISH_SELF |  | 值=-2.0（atom_catalog 基准） |
+| ALT_WIN_CONDITION |  | 值=5.0（atom_catalog 基准） |
+| ATTACK_WHILE_DEFENSE |  | 值=0.8（atom_catalog 基准） |
+| BATTLE_PHASE_LOCK_OPPONENT |  | 值=2.5（atom_catalog 基准） |
+| BATTLE_PHASE_SKIP_SELF |  | 值=-1.5（atom_catalog 基准） |
+| CHOOSE_ONE |  | 实现值 0.8（parser atom_missing，框架正式设计待补） |
+| DECK_TOP_SCOUT |  | 值=0.6（atom_catalog 基准） |
+| DEF_AS_ATK |  | 值=0.7（atom_catalog 基准） |
+| DETACH_XYZ_MATERIAL |  | 值=1.0（atom_catalog 基准；parser 实现值 1.2（双值待裁决）） |
+| EXTRA_NORMAL_SUMMON |  | 值=2.5（atom_catalog 基准） |
+| FIELD_ARCHETYPE_LIMIT |  | 值见 acc.md §4.3.1 公式 -1.5+(limit-1)×0.5（FIELD_STATE_CONSTRAINT_PENALTIES -1.5 基础） |
+| FIELD_SPELL_GRANT |  | 值=1.5（atom_catalog 基准） |
+| FORCE_ATTACK_TO_SELF |  | 实现值 2.0（parser atom_missing，框架正式设计待补） |
+| FUSION_SUBSTITUTE |  | 值=1.5（atom_catalog 基准） |
+| GY_BANISH_MACRO |  | 值=3.0（atom_catalog 基准） |
+| HAND_INSPECT |  | 值=0.8（atom_catalog 基准） |
+| LP_COST_NEGATE |  | 值=2.0（atom_catalog 基准） |
+| LP_DAMAGE_HALVE |  | 实现值 1.2（parser atom_extractor，框架正式设计待补） |
+| LP_DAMAGE_SET |  | 实现值 1.2（parser atom_extractor，框架正式设计待补） |
+| MONSTER_ABILITY_GRANT |  | 值=0.5（atom_catalog 基准） |
+| PASSIVE_CONDITIONAL_SELF_SEND_TO_GY |  | 实现值 -2.0（parser atom_missing，框架正式设计待补） |
+| PENDULUM_SUMMON |  | 值=1.5（atom_catalog 基准） |
+| PLACE_IN_PENDULUM_ZONE |  | 值=2.0（atom_catalog 基准） |
+| PLACE_ON_DECK_TOP |  | 值=1.2（atom_catalog 基准） |
+| RITUAL_TRIBUTE_SUBSTITUTE |  | 值=1.5（atom_catalog 基准） |
+| SEARCH_TO_EXTRA_DECK |  | 值=1.2（atom_catalog 基准） |
+| SELF_ATTACK_LOCK |  | 值=-0.5（atom_catalog 基准） |
+| SKIP_TO_END_PHASE |  | 值=2.5（atom_catalog 基准） |
+| TRANSFER_MATERIAL |  | 值=1.5（atom_catalog 基准） |
+| TURN_COUNT_ADVANCE |  | 值=1.0（atom_catalog 基准） |
+| TURN_SKIP_OPPONENT |  | 值=5.0（atom_catalog 基准） |
+| LOCK_SPECIFIC_ZONE |  | 见正文 §3.2.1 G1 LOCK表（值2.0） |
+| LOCK_BANISH_ACTIVATION |  | 见正文 §3.2.1 G1 LOCK表（值1.5） |
+| LP_HALVE |  | 见正文 §3.2.1 J（-1.5自身/3.0对方；atom_catalog 4.0 与正文不一致，待裁决） |
+| LP_DAMAGE_NEGATE |  | 见正文 §3.2.1 J（期望战伤/1000×0.3；atom_catalog 1.5 与正文不一致，待裁决） |
+| LP_DAMAGE_NEGATE_ALL |  | 见正文 §3.2.1 J（值2.0；atom_catalog 2.25 与正文不一致，待裁决） |
+| LOCK_ACTIVATE_MONSTER_EFFECT |  | 见正文 §3.2.1 G1 LOCK表（值3.0） |
+| LOCK_GRAVEYARD_ACTIVATION |  | 见正文 §3.2.1 G1 LOCK表（值2.0） |
+| LOCK_SS_FROM_BANISH |  | 见正文 §3.2.1 G1 LOCK表（值1.5） |
+| LOCK_SUMMON_TYPE |  | 见正文 §3.2.1 G1 LOCK表（值2.0） |
 
 **A. DRAW（抽卡）**
 
@@ -3234,7 +3234,7 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 | COST_SEND_SELF_TO_GY_FROM_HAND |  | 见正文 |
 | COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY |  | 见正文 |
 | COST_BANISH |  | 见正文 |
-| COST_BANISH_FROM_HAND |  | 留白：框架正文无定义值 |
+| COST_BANISH_FROM_HAND |  | 实现值 0.8（cost_extractor，框架正式设计待补） |
 | COST_BANISH_SELF |  | 见正文 |
 | COST_BANISH_SELF_FROM_FIELD |  | 见正文 |
 | COST_BANISH_SELF_FROM_GY |  | 见正文 |
