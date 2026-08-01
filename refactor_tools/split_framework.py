@@ -23,6 +23,8 @@ MAIN_RANGES = {
 
 # 补充附录起始行 → 归属文件（补充内容并入维度文件，保留"原补充N"标题）
 # 补充25 结束=16997（EOF）。CHANGELOG.md 与"总结：修复项清单"由 Task 2 处理，本脚本不涉。
+SUMMARY_START = 16447   # "总结：修复项清单"起点：supp_block 结束边界，防止总结块落入补充16
+APPENDIX_INTRO = (14752, 14756)  # "## 补充附录"标题+3行intro：不属任何补充，归 database.md 引子
 SUPP_STARTS = {1:14757, 2:15009, 3:15110, 4:15392, 5:15488, 6:15590, 7:15638,
                8:15710, 9:15789, 10:15874, 11:16022, 12:16099, 13:16139,
                14:16157, 15:16245, 16:16359, 17:16479, 18:16531, 19:16598,
@@ -39,7 +41,7 @@ SUPP_ROUTE = {
 
 def supp_block(n):
     start = SUPP_STARTS[n]
-    ends = sorted(SUPP_STARTS.values()) + [len(DOC_LINES) + 1]
+    ends = sorted(list(SUPP_STARTS.values()) + [SUMMARY_START, len(DOC_LINES) + 1])
     end = next(e for e in ends if e > start) - 1
     return '\n'.join(DOC_LINES[start-1:end])
 
@@ -50,6 +52,9 @@ def emit(fname):
     for s, e in MAIN_RANGES.get(fname, []):
         seg = '\n'.join(DOC_LINES[s-1:e])
         parts.append(seg); parts.append(''); total += (e - s + 1)
+    if fname == 'database.md':
+        s, e = APPENDIX_INTRO
+        parts.append('\n'.join(DOC_LINES[s-1:e])); parts.append(''); total += (e - s + 1)
     for n, target in sorted(SUPP_ROUTE.items()):
         if target == fname:
             parts.append(supp_block(n)); parts.append(''); total += len(supp_block(n).split('\n'))
