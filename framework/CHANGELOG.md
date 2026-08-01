@@ -3,6 +3,28 @@
 > 本文件由 ygo_card_scoring_framework.md 原 L1-502 迁出（Phase A，2026-08-01）。
 > 版本序已按 P 号重排（最大在前）。缺失版本（P27/P35/P44/P59~P92）见各块下方注。
 
+## P59~P92（Phase B 回填·2026-08-01）
+
+> **回填说明**：P59~P92 是代码层（`scorer/`）补丁号，绝大多数为 parser 实现级修复——使解析行为符合框架既有设计，不新增打分公式。Phase B 按「设计条文写正文、纯实现记 changelog」回填。
+
+**设计条文（已写回正文）**：
+- **P59（PLACE 放置方向乘数 `placement_face_down_multiplier`）**：盖放×0.80 / 表侧×1.0 / 未明确×0.90。已存在于 §3.2.1 E3（原标 P32/G3，代码 P59 为同一变更的重标签），无需重复。
+- **P60-TI-ALIGN（检索/加入手卡触发对齐）**：(a) `ON_ADDED_TO_HAND` 触发（SEARCH 产出→加入手卡事件，timing=0.35）——§2.4 触发表已补行；(b) `source_probabilities` 非等权来源概率（PLACE_FROM_HAND_DECK_GY 三来源 HAND=0.25/DECK=0.40/GY=0.35）——已存在于 §3.2.1 E3；(c) `destroyed_card_type` 破坏卡类型过滤维度——已存在于 syn.md §5.2。
+- **P63-FIX（素材消耗 cost 仅 cost 语境）**：召唤关键词在"才能发动"前才提取素材消耗 cost，之后是效果输出——§2.6 规则 12b 已补。
+- **P66-FIX-2（BANISH_SELF 原子）** / **P86-FIX（LOCK_NO_NS_SS_THIS_TURN / LOCK_SS_LINK 原子）**：代码发出字符串原子类型但**不在 AtomType 枚举**中（`_enums_atom.py` 无裸 `BANISH_SELF`/`LOCK_NO_NS_SS_THIS_TURN`/`LOCK_SS_LINK`）——已列为待裁决项，见 decisions.md。
+
+**纯实现修复（仅记一行）**：
+- P59-FIX-1：频率前导句正则加「。」防跨句吞噬（水精鳞-深渊象鼻鱼兵 bug）。
+- P61-FIX：素材-only 怪兽合成 SUMMON_RULE 效果（防 ANOMALY_NO_EFFECTS_PARSED）+ PASSIVE 素材值正则扩展。
+- P62-FIX：触发条件自毁 + 硬币/骰子结果 bullet 不当作独立触发条件。
+- P65-FIX：cost_text 无「才能发动」时回退匹配（旧卡文本）。
+- P69/P70/P72-FIX：触发主语紧前消歧（"这个效果"/对方主语/宽 ATTRIBUTE 动态匹配）。
+- P82-FIX：PASSIVE 限制句排除自身正面特召动作的卡（陷阱怪兽 机械王-B.C.3000）。
+- P87-FIX：cost 动词后"才能特殊召唤"为召唤规则，不计 cost。
+- P88-FIX：SS 提取跳过仅触发语境 + "可以不送去墓地直接盖放" SET_IN_SLOT。
+- P89-FIX："不能特殊召唤"是限制非主动动作。
+- P92-FIX：USE_RESTRICTION 子句前有触发模式时降级为修饰语。
+
 ## P58
 
 > **最新更新 (P58)**：以「框架-代码一致性审计」驱动的一致性对齐与类型3留白定案——

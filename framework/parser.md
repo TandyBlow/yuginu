@@ -893,6 +893,7 @@ PASSIVE_META_GRANT的spell_speed=0（不进入连锁），timing_window=1.0（�
 | ON_BATTLE_DAMAGE | "给予战斗伤害时/场合" | |
 | ON_DRAW | "抽卡时/场合" | |
 | ON_DISCARD | "被丢弃时/场合" | |
+| ON_ADDED_TO_HAND | "加入手卡时/场合" | 0.35 | **P60-TI-ALIGN 回填**：检索/加入手卡触发（SEARCH 产出 → 加入手卡事件）。timing_window=0.35（加入手卡是常见事件，见 `timing.py`）。用于 TI 匹配：当 D 中有卡能响应"加入手卡"事件时匹配。对应 §2.4.0 atom→trigger 表（SEARCH 产出 → ON_ADDED_TO_HAND） |
 | ON_END_PHASE | "结束阶段" | |
 | ON_STANDBY_PHASE | "准备阶段" | |
 | ON_MAIN_PHASE | "主要阶段" | |
@@ -2021,6 +2022,9 @@ def detect_shared_opt_effects(card):
    - 免费路径：①效果选1个bullet → ICP ≈ max(SEARCH=2.16, SS=0.44) + flex(0.4) = 2.56
    - 增强路径：支付COST_TRIBUTE(-2.0)，①效果选两方都适用 → ICP ≈ SEARCH(2.16) + SS(0.44) - 2.0 + flex(0.5) = 1.10
    - 最终 = max(2.56, 1.10) = 2.56（免费路径更优——正常发动已够用，增强路径是额外灵活性选项）
+
+12b. **素材消耗 cost 仅在 cost 语境提取（P63-FIX 回填）**：
+   当文本含召唤关键词（融合召唤/同调召唤/超量召唤/链接召唤）时，素材消耗**仅当召唤关键词出现在 cost 语境**（"才能发动"之前）才提取为素材消耗 cost（COST_*_MATERIAL_*）。若召唤关键词出现在"才能发动"之后（效果描述部分），素材消耗是**效果输出的一部分**，不应重复计为 cost——如"为同调素材作同调召唤"效果本身即为同调召唤。判定：`'才能发动' in text` 时，检查召唤关键词是否位于 `text.split('才能发动', 1)[0]`（cost 段）；仅在 cost 段时提取。防止"同调召唤自身"类效果被双重计为素材消耗。
 
 13. **条件性CHOOSE_ONE升级（ConditionalChoiceUpgrade）解析（P46新增·GAP-3修复）**：
    当效果文本含"把怪兽解放来把这张卡发动的场合，可以选两方适用"时，CHOOSE_ONE的选择数可在满足条件时升级（从"选1个"→"选两方"/"选全部"）。
