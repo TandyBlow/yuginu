@@ -2386,7 +2386,7 @@ coherence_multiplier = 0.70 + 0.30 × (coherence / 10.0)
 |---------|------|---------|
 | **named_card_must_include**（必须投入特定卡名） | 如"罪 虹龙"需要D中投入"究极宝玉神 虹龙"才能出场。若D中不投入→ACC=0（完全不可用）。若仅投入1张→永久损失风险。见§4.1.1 named_card_requirement_ISD_penalty | ACC/ISD |
 | **slot_opportunity_cost**（卡位机会成本） | 在40~60张的卡组中为特定卡保留1~3个卡位本身就是机会成本。每个必投卡名占1~3个卡位，这些卡位本可用于更强力或更通用的卡。成本=必投卡数量/卡组容量×机会价值因子 | EFF |
-| **same_name_limit**（同名卡投入上限） | 最多3张。影响SEARCH_ACC（自检索最多可循环2次）、ISD（被除外后剩余张数）。若已投入3张且1张被除外→ISD_discount（失去1个出场选择） | ACC/EFF |
+| **same_name_limit**（同名卡投入上限） | 最多3张。影响SEARCH_ACC（自检索最多可循环2次）。 | ACC |
 | **extra_deck_slot_competition**（额外卡组卡位竞争） | 15张上限。已有建模在§7的calculate_extra_deck_slot_cost中。P50扩展：需考虑"此卡和另一张卡竞争同一额外卡位时两者的边际价值对比" | EFF |
 | **named_card_synergy_density**（指定卡名关联密度） | C需要特定卡名作为素材/条件时，D中该卡名的投入密度直接影响C的可出性。密度 = 目标卡投入数 / 卡组总卡数。密度越高→间接ISD越高 | ACC/SYN |
 | **scope_driven_named_card_requirement**（效果scope驱动的隐式指名卡投入要求·P56新增·FIX-4） | 区别于SUMMON_RULE中的显式named_card_must_include（"必须用[方式]才能特殊召唤"），此类型覆盖因效果文本中用「卡名」指代了特定卡而在客观上向卡组施加的隐含投入要求。特征：(a) 效果本身是optional/可发动的（非硬出场条件）；(b) 效果文本中用「卡名」精确指代了一张或多张其他卡片；(c) 若这些指名卡不在D中或不在所需位置，该卡的价值急剧下降（如马格努姆依赖"融合"→若无"融合"→两个效果不可用→ICP暴跌至仅身板价值）。量化模型：(1) 提取C的所有EXACT_NAME scope中涉及的卡名；(2) 对每个卡名，检查D中是否有投入→若count=0→named_card_absence_penalty=ICP×(1-deckbuilding_availability)≈ICP完全折扣；(3) 若count≥1但<3→penalty递减。在EFF分母中增加named_card_slot_cost=Σ(投入的指名卡数量×0.5)。与named_card_must_include的区别：后者是硬约束（不投入→ACC=0），前者是软约束（不投入→ICP大幅折扣但卡仍可出场） | ICP/EFF |

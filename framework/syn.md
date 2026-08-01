@@ -484,8 +484,8 @@ for each X in D (X ≠ C):
     
     # 自肃冲突
     for each lock in C.self_locks:
-        if card_affected_by_lock(X, lock) and is_key_card(X, D):
-            NS_score += 2.0  # C 的自肃封锁了 X 的核心效果
+        if card_affected_by_lock(X, lock):
+            NS_score += 2.0  # C 的自肃封锁了 X
     
     # 资源冲突
     if consumes_shared_resource(C, X):
@@ -1042,8 +1042,7 @@ if C 有 SS_TOKEN 原子且生成的token有明确level:
 #   - Bonus方式：normal_fodder_bonus += 0.8（统一加分）
 #   - TI/TO方式：凡人的施舍的cost解析为COST_DISCARD + scope=NORMAL_MONSTER，
 #     C（通常怪兽）匹配此scope → TO-score += 凡人的施舍的ICP × cost_linkage_factor(0.4)
-#   - TI/TO的优势：能更精确反映"凡人的施舍需要手中有通常怪兽"的概率约束——
-#     若D中仅有2张通常怪兽（包括C），则TO-score额外×P(手中有通常怪兽)≈0.35
+#   - TI/TO的优势：能更精确反映"凡人的施舍需要手中有通常怪兽"的概率约束
 #
 # 场景B：D中有"魔之试炼室"（通常怪兽ATK+700）
 #   - Bonus方式：normal_fodder_bonus += 0.5

@@ -3442,7 +3442,7 @@ Rider 不是独立的原子效果，而是附着在某个正收益原子（通�
 | RIDER_DESTROY_END_PHASE | -1.0 | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽在结束阶段破坏" | 一次性使用 |
 | RIDER_NO_TRIBUTE | -0.3 | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽不能为上级召唤而解放" | |
 | RIDER_NO_MATERIAL | -0.5 | SPECIAL_SUMMON | "这个效果特殊召唤的怪兽不能作为同调/链接/超量素材" | |
-| RIDER_CONDITIONAL_LEAVE_MODIFY | -1.2 | SPECIAL_SUMMON / USE_RESTRICTION | "从额外卡组特殊召唤的这张卡被同调召唤使用的场合除外" | **条件性离场修改**：前置条件满足时，将正常离场结果（送墓）替换为另一种结果（除外/回卡组/回手）。非附着在特召效果上的Rider，而是怪兽自身的被动规则。需同时满足：① 来源约束（如"从额外卡组特召"）② 事件约束（如"被同调召唤使用"）。触发概率 = source_constraint_prob × event_prob。在ICP中作为负原子处理（值 = 替换目标的价值差 × 触发概率）|
+| RIDER_CONDITIONAL_LEAVE_MODIFY | -1.2 | SPECIAL_SUMMON / USE_RESTRICTION | "从额外卡组特殊召唤的这张卡被同调召唤使用的场合除外" | **【2026-08-02 标注·死原子】** 条件性离场修改。**代码仅枚举**（`_enums_field.py:115`），parser 不提取、scoring 不计分——无实际参与评分。触发概率 = source_constraint_prob × event_prob 两概率无数值（留白）。建议废弃或补 parser+计分后再启用 |
 
 **Rider 价值计算**：
 - Rider 的扣分附加到父原子的价值上：`adjusted_parent_value = parent_value + rider_penalty`
@@ -3511,6 +3511,8 @@ rider_patterns = {
 | **OPPONENT_SELF_SELECT_QUALITY** | 0.55~0.70（独立修正因子，非独立scope类型） | **P44新增·DIV-4修复 — 对方自选对quality_multiplier的影响**：当去除效果的选择权在对方（见§3.2.1 F opponent_self_select_discount）时，不仅效果的整体价值需乘以self_select折扣，目标的quality_multiplier也需独立调整。常规quality_multiplier（如ANY=1.1）假设发动方选择最优目标——即发动方会在所有可选目标中挑选价值最高的。但当对方选择时，对方会挑选**价值最低**的目标。quality_multiplier应反向调整：不是缩小目标池（对方选择时全池仍是可选的），而是降低"有效目标质量"——被选中的卡的平均价值是全池最低端的。修正规则：(1) 对opponent_self_select效果，其原子的quality_multiplier乘以 opponent_self_select_quality_discount ≈ 0.55~0.70（与self_select_discount相同量级，但独立应用——两者作用于不同计分维度）；(2) 若scope为ANY(1.1)→实际effect_quality=1.1×0.65≈0.715（略低于RACE等级的quality）；(3) 若scope为OPPONENT_ALL_MONSTERS(1.2)→effect_quality=1.2×0.65≈0.78。此修正确保"对方从自身全部卡中选择8张除外"的"任意卡"范围虽然广（quality本该高），但因选择权在对方而实际被选中的是最低价值卡。见§3.2.1 F opponent_self_select_discount与本节quality_multiplier的联动关系——两者均为乘法关系，最终效果价值 = base_value × N × (quality × opponent_self_select_quality_discount) × timing × (非取对象加成 × 对方自选修正降为1.05) × frequency × opponent_self_select_discount（重复应用但作用于不同层面：quality层面反映目标池质量，效果层面反映整体决策权折损） |
 
 **P45新增·CHOOSE_ONE子项的P(option_usable)可用概率建模（GAP-3修复）**：
+
+> **【2026-08-02 标注·未落地】** 以下 P(option_usable) = P(cost可支付) × P(scope内有合法目标) × P(隐式条件满足) 三因子模型**未落地**：代码 `_effect_icp_core.py:30-40` 实际实现为 `total = max_atom_value + flexibility_bonus`（GAP-4），未乘任何选项可用概率。此节为设计描述/历史设想，保留供参考，非当前实现。
 
 当Effect含CHOOSE_ONE子项（●bullet或"从以下效果选择1个"）时，各选项的ICP不应仅取max——还应将各选项的**可用概率**纳入计算。未使用的选项价值为0。
 
