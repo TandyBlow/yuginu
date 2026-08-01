@@ -439,7 +439,7 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 
 #### 3.2.1 正收益原子
 
-> **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_atom.py`，P52-ARCH-5）**：下表为代码枚举全部成员（251），语义取自代码注释；「留白」= 框架正文尚无该成员设计定义值，属 Phase B 待补。
+> **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_atom.py`，P52-ARCH-5）**：下表为代码枚举全部成员（251），语义取自代码注释。「定义状态」取值：(1) `见正文` = 框架正文（本文件子表或 acc.md 补充6）已定义设计值；(2) `值=X（来源）` = 框架正文未写、但代码有确定值（**2026-08-02 假留白回填**：此前 109 行误标「留白」，实为值存在于 `registry/atom_catalog/`、`probability_tables/lock_penalties.py` 或 parser 提取器，已按来源回填）；(3) `留白` = 框架与代码均无值（真留白，需补设计）。**维护规则：判定"无定义值"必须跨文档/跨代码查证（acc.md 补充6、atom_catalog、lock_penalties），不得只看本文件——否则会再误标假留白。**
 
 | code_gen_ident | 语义（代码注释） | 定义状态 |
 |----------------|------------------|----------|
