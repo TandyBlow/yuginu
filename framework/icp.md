@@ -3292,7 +3292,7 @@ def apply_timing_word_to_lock(lock, effect):
 
 ---
 
-### 3.3.1 统一"·"（中点）消歧函数 resolve_mid_dot()（P23新增·P2·P47增强·FIX-7）
+#### 3.3.1 统一"·"（中点）消歧函数 resolve_mid_dot()（P23新增·P2·P47增强·FIX-7）
 
 游戏王中文文本中"·"承载至少5种语义角色（OR枚举/AND交集/卡片类型/效果目标/回合归属），此前各处独立处理导致反复出现消歧缺口。统一入口函数在所有需要解析"·"的地方调用：
 
@@ -3665,7 +3665,7 @@ ICP = clamp(ICP_raw - shared_resource_conflict_penalty, 0, 10)
 
 **与 RESOURCE_BOUNDED 频率限制的关系**：RESOURCE_BOUNDED 建模"单个效果能使用多少次"（频率维度），shared_resource_conflict 建模"多个效果能否同时发挥作用"（互斥维度）。两者层叠：RESOURCE_BOUNDED 先收缩每个效果的 frequency_multiplier，shared_resource 再对各效果间做互斥折扣。对 detach-type 超量怪兽而言，两个维度都适用：素材总量有限（RESOURCE_BOUNDED），多个取除效果竞争同一素材（shared_resource）。
 
-### 3.4.1 设计性负面效果的净收益建模（P36新增·GAP修复）
+#### 3.4.1 设计性负面效果的净收益建模（P36新增·GAP修复）
 
 部分怪兽拥有**故意设计的负面效果**（如废铁金刚的"召唤时自身破坏"、某些卡"这张卡不能攻击"等）。这些负面影响在原子层面被正确捕捉为负价值或零价值（如 DESTROY+OWN → value=0.0），但框架缺少一个**统一体系**来量化"为正面效果付出的设计成本"。
 
@@ -3994,7 +3994,7 @@ def extract_self_restriction_type(effect):
 - 两者方向不同：(1) P50-FIX-5奖励"有自毁出口"的设计灵活性；(2) P51扩展核算"限制在条件不满足时确实存在"的现实成本
 - 两者可同时作用于同一张卡（如C同时有PASSIVE_CONDITIONAL_SELF_RESTRICTION和PASSIVE_CONDITIONAL_SELF_DESTROY）
 
-### 3.4.1.1 ConditionalEffectAmplification 的 ICP 聚合处理（P55新增·ARCH-2）
+##### 3.4.1.1 ConditionalEffectAmplification 的 ICP 聚合处理（P55新增·ARCH-2）
 
 > **设计目的**：当Effect包含ConditionalEffectAmplification结构时（效果总是可发动，但满足条件时效果增强），ICP聚合需要区分base_atoms（无条件部分·全额计分）和amplified_atoms（条件满足时追加·乘以P(amplification_condition_met)折扣）。
 
@@ -4118,7 +4118,7 @@ if 满足上述检测条件:
 
 **注意**：资源转换模型默认假设 D 中有足够的本家卡来满足外部要求（如 DESTROYED_BY_ARCHETYPE_EFFECT 需要的本家破坏源）。若 D 中无此类卡，external_requirement 的 cost 调整为 +3.0（完全不可用，转换效率 = 0），转换 bonus = 0。
 
-#### 变量说明
+#### 3.4.2.1 变量说明
 
 | 变量 | 含义 | 详见 |
 |------|------|------|
@@ -4527,7 +4527,9 @@ NORMAL_MONSTER_ICP = clamp(2.5 + 1.205, 0, 10)
 - BATTLE_STAT_VALUE 在所有怪兽（含效果怪兽）中均计算，是 ICP 的一个常驻子项
 - 效果怪兽的 ICP 通常高于通常怪兽（因为有效果加分），但高 ATK 通常怪兽也可在特定场景下与部分低价值效果怪兽竞争
 
-### 3.4.5 成本二维修正模型（Cost 2D Model·P52新增·ARCH-1）
+### 3.4.5 成本模型（Cost Models）
+
+#### 3.4.5.1 成本二维修正模型（Cost 2D Model·P52新增·ARCH-1）
 
 > **设计目的**：旧版成本模型仅使用一维标量`cost_atom.value = base_penalty × quantity`，不考虑成本的两个关键维度——(1) **可实现性**(availability_factor)：该成本载体在场上的可得概率；(2) **协同潜力**(synergy_rebate)：该成本动作可触发D中其他卡的正面效果（通过cost TI桥接§5.2）。二维模型将成本从纯"减法"扩展为"条件性减法+潜在协同回补"。
 
@@ -4624,7 +4626,7 @@ default_availability_factors = {
 }
 ```
 
-### 3.4.5 阈值收敛成本模型（Threshold-Convergent Cost Model·P53新增·ARCH-6）
+#### 3.4.5.2 阈值收敛成本模型（Threshold-Convergent Cost Model·P53新增·ARCH-6）
 
 > **设计目的**：万物创世龙暴露了成本体系的根本结构性缺口——现有所有COST类型使用`base_value × quantity`的一维乘法模型，quantity要么从文本提取固定数字（如"把1只怪兽解放"），要么通过简单公式推算（如COST_TRIBUTE_VARIABLE的等级合计）。但"解放怪兽直到ATK+DEF合计≥10000为止"这类阈值型成本不能用"多少只"建模——解放数量是解放对象属性值的函数，而非固定值。此模型将成本体系从"离散算术"扩展为"阈值收敛"。
 
