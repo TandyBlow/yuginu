@@ -1,52 +1,54 @@
-# icp.md（由 split_framework.py 从 ygo_card_scoring_framework.md 拆出）
+# ICP：单卡强度（Individual Card Power）
 
-> 来源：原文档对应章节。编号修复见各 Task。
+> **它算什么**：衡量一张卡单独投入卡组时能带来多少强度。前提假设：该卡的效果**必定成功结算**（不被无效、不被去除、条件满足）。
+> **产出**：0~10 的分数，作为 `deck_total` 五个逐卡维度之一（聚合权重 0.25，见 `framework/README.md`）。
+> **本文件**：ICP 维度的规范正文。代码实现见 `scorer/scoring/icp/`。机器检查：`sync_check`（§3.1/§3.2.1/§3.2.2 枚举同步）、`verify_framework`（引用完整）。
+> **维护约定**：本文是迭代产物，不是教条。与代码冲突时以代码为事实源（裁决记录见 `framework/decisions.md`）。所有历史补丁（P##/补充##/裁决）的记录统一归入**附录B**，正文不再携带补丁号。
 
-## 目录
+---
 
-- [三、D₁：单卡强度（Individual Card Power, ICP）](#三d₁单卡强度individual-card-power-icp)
-  - [3.1 原子效果提取](#31-原子效果提取)
-  - [3.2 原子类型枚举（AtomType）及提取规则](#32-原子类型枚举atomtype及提取规则)
-    - [3.2.1 正收益原子](#321-正收益原子)
-  - [G0. 链式隐式无效检测（Implicit Chain Negation）](#g0-链式隐式无效检测implicit-chain-negation)
-  - [H1. AUTO_APPLY_ON_SUMMON 保护效果的专用建模](#h1-auto_apply_on_summon-保护效果的专用建模)
-  - [G1. 封锁/封禁（LOCK / Floodgate）](#g1-封锁封禁lock--floodgate)
-  - [G2. 单点攻击封锁（ATTACK_LOCK_TARGET·P26新增·G1修复）](#g2-单点攻击封锁attack_lock_targetp26新增g1修复)
-  - [H1.1. PENDULUM_SCALE_PASSIVE 自肃评估](#h11-pendulum_scale_passive-自肃评估)
-  - [H2. 效果自身的抗性（元效果属性）](#h2-效果自身的抗性元效果属性)
-    - [3.2.2 负收益原子（费用与自我惩罚）](#322-负收益原子费用与自我惩罚)
-  - [3.3 效果质量乘数](#33-效果质量乘数)
-    - [3.3.1 统一"·"（中点）消歧函数 resolve_mid_dot()（P23新增·P2·P47增强·FIX-7）](#331-统一中点消歧函数-resolve_mid_dotp23新增p2p47增强fix-7)
-  - [3.4 ICP 聚合公式](#34-icp-聚合公式)
-    - [3.4.1 设计性负面效果的净收益建模（P36新增·GAP修复）](#341-设计性负面效果的净收益建模p36新增gap修复)
-      - [3.4.1.1 ConditionalEffectAmplification 的 ICP 聚合处理（P55新增·ARCH-2）](#3411-conditionaleffectamplification-的-icp-聚合处理p55新增arch-2)
-  - [3.4.2 资源转换效率模型（P36新增·GAP修复）](#342-资源转换效率模型p36新增gap修复)
-    - [3.4.2.1 变量说明](#3421-变量说明)
-  - [3.4.3 跨效果约束传播层（Cross-Effect Constraint Propagation·P51新增·ARCH-3）](#343-跨效果约束传播层cross-effect-constraint-propagationp51新增arch-3)
-  - [3.4.4 通常怪兽 ICP 替代计算路径（P37新增·通常怪兽覆盖修复）](#344-通常怪兽-icp-替代计算路径p37新增通常怪兽覆盖修复)
-  - [3.4.5 成本模型（Cost Models）](#345-成本模型cost-models)
-    - [3.4.5.1 成本二维修正模型（Cost 2D Model·P52新增·ARCH-1）](#3451-成本二维修正模型cost-2d-modelp52新增arch-1)
-    - [3.4.5.2 阈值收敛成本模型（Threshold-Convergent Cost Model·P53新增·ARCH-6）](#3452-阈值收敛成本模型threshold-convergent-cost-modelp53新增arch-6)
-  - [3.4.6 "成本即价值"型卡片正交建模（Cost-as-Effect Paradigm·P52新增·ARCH-4）](#346-成本即价值型卡片正交建模cost-as-effect-paradigmp52新增arch-4)
-  - [3.4.7 统一共链接概率模型（Unified CoLinkModel·P55新增·ARCH-3）](#347-统一共链接概率模型unified-colinkmodelp55新增arch-3)
-  - [3.4.8 指名卡依赖度评估模型（Named-Card Dependency Model·P56新增·ARCH-3）](#348-指名卡依赖度评估模型named-card-dependency-modelp56新增arch-3)
-  - [3.5 频率限制对 ICP 的处理](#35-频率限制对-icp-的处理)
-- [补充 11：共享资源池竞争检测完整实现 (P30·ISSUE-1)](#补充-11共享资源池竞争检测完整实现-p30issue-1)
-- [补充 24：缺失原子类型定义 (GAP)](#补充-24缺失原子类型定义-gap)
-  - [24.1 问题](#241-问题)
-  - [24.2 新增原子类型](#242-新增原子类型)
-  - [24.3 base_value 的取值逻辑](#243-base_value-的取值逻辑)
-  - [24.4 提取正则](#244-提取正则)
+## 0. 总览
 
-## 三、D₁：单卡强度（Individual Card Power, ICP）
+### 0.1 一句话
 
-**假设**：该卡的效果必定成功结算（不被无效、不被去除、条件满足）。
+ICP = 效果拆成原子 → 逐原子按"基准值 × 质量 × 时机 × 频率"计价值 → 聚合（加身体数值、协同加成、扣成本/自肃）→ 归一化到 0~10。
 
-### 3.1 原子效果提取
+### 0.2 阅读地图（本文结构）
 
-每个 Effect 的 effect_text 和 cost_text 被拆解为若干原子效果（AtomEffect）。
+| 章 | 内容 | 原编号 |
+|---|---|---|
+| §1 | 数据模型：效果文本被拆成什么（AtomEffect / ScopeCondition / 条件分支结构） | §3.1 |
+| §2 | 原子目录：251 个正收益原子 + cost 目录，及各原子的专项计分规则 | §3.2 |
+| §3 | 效果质量乘数（scope 收窄目标池） | §3.3 |
+| §4 | 聚合：主公式 + 8 个子模型（负面净收益/资源转换/约束传播/成本/共链接/指名依赖…）+ 频率 | §3.4~§3.5 |
+| §5 | 专项：封锁(LOCK)/无效(G0)/保护(H1/H2)/身板 的完整计分规则 | 原 G0/G1/G2/H1/H2 等 |
+| 附录A | 真留白 / 已退役 / 未落地 清单 | — |
+| 附录B | 变更史（P##/补充##/裁决 归并） | — |
 
-```
+### 0.3 原子目录的「定义状态」三态（§2 表第三列）
+
+每个原子类型标注定义状态：
+
+- **见正文** —— 框架正文（本文件子表或 `acc.md` 补充6）已定义设计值。
+- **值=X（来源）** —— 框架正文没写，但代码有确定值（`registry/atom_catalog/`、`probability_tables/lock_penalties.py` 或 parser 提取器）。2026-08-02 已把此前 109 行误标的「留白」按来源回填。
+- **留白** —— 框架与代码均无值（真留白，需补设计）。
+
+> **维护规则**：判定"无定义值"必须**跨文档/跨代码查证**（`acc.md` 补充6、`atom_catalog`、`lock_penalties`），不得只看本文件——否则会再误标假留白。
+
+---
+
+## 3.1 原子效果提取
+
+**核心思想**：每张卡的每个 Effect，其 `effect_text` 和 `cost_text` 被拆解为若干**原子效果（AtomEffect）**；每个原子的目标范围、价值、时机等细节由结构字段描述。本节定义这些结构及其取值规则。
+
+> 编号说明：本节保留官方编号 `3.1`（跨文档引用锚点）。子节为 `3.1.x`。
+
+### 3.1.1 三个核心结构
+
+#### ScopeCondition —— 目标范围条件
+
+````
+
 ScopeCondition {
     type: Enum                  # SELF_ONLY / EXACT_NAME / ARCHETYPE / ARCHETYPE_MONSTER / ARCHETYPE_CARD / RACE / ATTRIBUTE / LEVEL_EXACT / LEVEL / SUMMON_TYPE / LEVEL_RANGE / ATK_RANGE / DEF_RANGE / MONSTER_CARD_TYPE_SINGLE / MONSTER_CARD_TYPE / ABILITY / CARD_TYPE / ANY_MONSTER / ANY_CARD / LINK_STATE / LINKED_ZONE / LINK_ARROW_POINTS_TO / SAME_COLUMN / ADJACENT_ZONE / SPATIAL / SUMMON_ORIGIN / BATTLE_POSITION / CONTROL / LOCATION / ZONE / BATTLE_REFERENCE / CHAIN_REFERENCE / NAME_CONTAINS
     value: str                  # 具体值（如"雷族"、"光"、"4"、"SPELL"、"FUSION"、"SPECIAL_SUMMONED"、"FACEUP_ATTACK"、"OWN"、"TUNER"、"LINKED_ZONE"、"SAME_COLUMN"、"ADJACENT_ZONE"、"TRIGGERING_CARD"、"MAIN_MONSTER_ZONE"、"EXTRA_MONSTER_ZONE"、"LINKED"、"MUTUAL_LINKED"、"EXTRA_LINKED"、"FROM_EXTRA_DECK"、"FROM_HAND"、"FROM_GY"、"FROM_BANISH"、"FROM_MAIN_DECK"、"RITUAL_SUMMONED"）。CHAIN_REFERENCE的value取值："TRIGGERING_EFFECT"（触发源效果，即"那个效果"）/ "PREVIOUS_CHAIN_LINK"（前一链块，即"那个效果连锁的卡的效果"·P27新增·GAP-4）。BATTLE_REFERENCE的value取值："BATTLE_PARTICIPANT"（战斗参战怪兽，即触发此效果的那场战斗中的己方参战怪兽，文本模式："那只自己怪兽" / "那只怪兽" 在战斗触发上下文中）。P30新增·GAP-4。LINK_STATE的value取值："LINKED"（连接状态·存在另一只link怪兽的箭头指向自己的区域或自己的箭头指向另一只link怪兽的区域）/ "MUTUAL_LINKED"（互相连接状态·两只link怪兽互相处于连接状态）/ "EXTRA_LINKED"（额外连接状态·3只以上link怪兽的连续连接链覆盖两个EX区）。P55新增·ARCH-1。SUMMON_ORIGIN的value取值："FROM_EXTRA_DECK"（从额外卡组特殊召唤的怪兽·P56新增·ARCH-1）/ "FROM_HAND"（从手卡特殊召唤的怪兽）/ "FROM_GY"（从墓地特殊召唤的怪兽）/ "FROM_BANISH"（从除外区特殊召唤的怪兽）/ "FROM_MAIN_DECK"（从主卡组特殊召唤的怪兽）/ "RITUAL_SUMMONED"（仪式召唤的怪兽）。SUMMON_ORIGIN描述的是怪兽当前在场上的"来源历史"（如何来到场上），是独立于静态CARD_TYPE的过程/历史属性——同一张融合怪兽既可"从额外卡组融合召唤"（满足FROM_EXTRA_DECK），也可"从墓地苏生"（不满足FROM_EXTRA_DECK但可能是FROM_GY）。当SUMMON_ORIGIN作为素材scope条件时：quality_multiplier取决于该起源的怪兽在场上出现的占比——FROM_EXTRA_DECK≈0.65（大多数额外卡组怪兽确实是正规出场的），FROM_GY≈0.25（苏生怪兽较罕见）；当SUMMON_ORIGIN作为效果生效前提时通过condition_satisfaction_probability判定（P55-FIX-4双路径模型）。P56新增·ARCH-1
@@ -60,6 +62,16 @@ ScopeCondition {
     # 区分规则：(1) "这张卡以外的" + scope条件 + 触发事件动词（召唤/破坏/送墓等）→ 修饰触发源→trigger_source_self_excluded=True（§2.4.2）；(2) "这张卡以外的" + scope条件 + 原子操作动词（选/破坏/除外/回到手卡等）→ 修饰原子目标→ScopeCondition.self_excluded=True（§3.1）。
     # 数值影响：trigger_source_self_excluded → timing_window ×0.92；ScopeCondition.self_excluded → quality_multiplier ×0.92。语义等价但附着位置不同——代码实现时需根据修饰位置分别设置对应字段
 }
+````
+
+要点：
+- `type` 枚举即 scope 条件类型全集（**sync_check §3.1 同步对象**）。value 的具体取值语义见 §1.4。
+- `exclude_exact_name` / `self_excluded` 是**减法修饰器**——先按 scope 匹配候选池，再排除指定卡 / 自身。两者对 quality 施加微折扣（×0.92）。
+- **self_excluded 的双位置规则**（P43·DIV-1）："这张卡以外的" + 触发事件动词（召唤/破坏/送墓）→ 修饰**触发源**，置 `trigger_source_self_excluded`（timing ×0.92）；"这张卡以外的" + 原子操作动词（选/破坏/除外）→ 修饰**原子目标**，置 `ScopeCondition.self_excluded`（quality ×0.92）。
+
+#### AtomEffect —— 原子效果
+
+````
 
 AtomEffect {
     type: AtomType              # 原子类型枚举
@@ -85,6 +97,28 @@ AtomEffect {
                                 # AND 模式下不适用概率加权和，改用"最窄来源的乘数 × 复合惩罚0.75"
     sequential_dependency_discount: float  # 时序依赖折扣（默认=1.0）。当原子位于"那之后"连接的后段时，×0.85（前段失败则后段不发）。仅后段原子受此折扣，前段原子维持1.0
 }
+````
+
+要点：
+- `scopes_groups`：目标范围条件组。顶层为 **OR**，组内为 **AND**（取值规则见 §1.5）。
+- `source_locations`：来源位置集合。复合来源的价值按概率加权和（规则见 §1.3）。
+- `sequential_dependency_discount`：位于"那之后"后段的原子 ×0.85（前段失败则后段不发）。
+- 混合"前半必发 + 后半选发"用 `is_mandatory` 按原子粒度表达。
+
+#### Effect 新增字段 —— 条件分支 / 素材条件 / 条件增强
+
+效果可能携带四种"条件性"结构之一（互斥，提取优先级见下）：
+
+| 结构 | 语义 | 判定时机 | 引入 |
+|---|---|---|---|
+| `ConditionalAtomGroup` | ● 子项按数量阈值分支——哪组原子生效 | 运行时 | P20 |
+| `ConditionalEnhancement` | 素材条件满足时"再"追加增强 | 召唤时一次性 | GAP-2 |
+| `ConditionalEffectGrant` | 素材持续附着时解锁独立 Effect | 持续存在才有效 | P35 |
+| `ConditionalEffectAmplification` | 无条件发动 + 运行时条件增强 | 每次发动动态判定 | P55 |
+
+提取优先级：● 子项 > "再"前缀 > "得到以下效果" > "对方场上/自己墓地有X存在的场合，那些Y"。
+
+````
 
 # === 效果内条件分支结构（P20修复）===
 # 部分效果的内部使用 ● 子项目符号表达层级条件分支（如"●1张以上:...●2张以上:...●3张以上:...●4张:..."）
@@ -95,34 +129,12 @@ ConditionalAtomGroup {
     atoms: List[AtomEffect]     # 当阈值满足时生效的原子效果列表
     has_optional: bool          # 此组中是否包含"可以"选发词（如"●3张以上：可以选场上1张卡除外"）
 }
+````
 
-# ConditionalAtomGroup 列表存储在父 Effect 中
-# Effect 新增字段：conditional_groups: List[ConditionalAtomGroup] | None
-# 若为 None → 无条件分支，所有 atoms 总是全部生效（传统行为）
-# 若非空 → atoms 按组条件分别生效，ICP 聚合时按阈值概率加权求和
-# Effect 新增字段：conditional_enhancement: ConditionalEnhancement | None（GAP-2修复）
-# 若为 None → 无素材条件增强
-# 若非空 → 效果包含"用X为素材时再Y"的素材条件附加模式，base_atoms 总是生效，enhanced_atoms 仅在素材条件满足时生效
-# Effect 新增字段：conditional_effect_grant: ConditionalEffectGrant | None（P35新增·GAP-CRITICAL修复）
-# 若为 None → 无素材条件解锁效果
-# 若非空 → 该效果仅在满足素材条件时才可获得（如"这张卡有「XX」在作为超量素材的场合，得到以下效果"）
-# ConditionalEffectGrant 与 ConditionalEnhancement 的区别：
-#   - ConditionalEnhancement：召唤时一次性判定素材条件，满足则"再"并行获得额外增强（增强是附加在基础效果之上的）
-#   - ConditionalEffectGrant：素材条件是持续性的前提（素材必须在卡下面持续存在），满足时"解锁"一个完全独立的Effect；素材离场后效果丢失
-#   - ConditionalEffectGrant 在提取时表现为：该Effect是否"实际存在"依赖于material_condition的满足
-# Effect 新增字段：conditional_amplification: ConditionalEffectAmplification | None（P55新增·ARCH-2）
-# 若为 None → 无条件性效果增强
-# 若非空 → 效果总是可发动，但若满足场上条件时效果增强/追加额外效果
-# ConditionalEffectAmplification 与上述三种条件结构的区别：
-#   - ConditionalAtomGroup：●bullet子项按数量阈值分支——条件决定"哪组原子生效"（互斥选择）
-#   - ConditionalEnhancement：素材条件满足时"再"追加增强——召唤时一次性判定
-#   - ConditionalEffectGrant：素材持续附着时解锁独立Effect——素材条件持续存在才有效果
-#   - ConditionalEffectAmplification：无条件发动 + 运行时条件增强——
-#     条件在每次发动/结算时动态判定，不影响发动资格（base_atoms总是可用）
+**ConditionalAtomGroup 阈值概率**：每组价值 × P(达到该阈值)。P(X≥k) 用期望值 X_exp 的几何分布估计：`P(X≥k) = max(0, min(1, (X_exp - k + 1) / X_exp))`。例：X_exp=2（双方灵摆区期望卡数）→ P(≥1)=1.0, P(≥2)=1.0, P(≥3)=0.5, P(≥4)=0.25。
 
-# === ConditionalEffectGrant 结构（P35新增·GAP-CRITICAL修复）===
-# 当效果文本包含"这张卡有「XX」在作为超量素材的场合，得到以下效果"或类似模式时，
-# 该Effect并非无条件存在——必须在素材条件（特定卡作为素材持续附着）满足时，效果才"解锁"。
+````
+
 ConditionalEffectGrant {
     material_condition: MaterialCondition  # 素材持续存在条件
         # type: HAS_SPECIFIC_MATERIAL（有特定卡作为素材）
@@ -139,34 +151,12 @@ ConditionalEffectGrant {
 # 提取后：(1) 将"得到以下效果"之后的文本（通常为●子项或无编号效果文本）拆分为独立Effect；
 # (2) 将该Effect的 conditional_effect_grant 设置为对应的 ConditionalEffectGrant 结构；
 # (3) 该Effect的timing_window_multiplier叠加P(material_satisfied)折扣（即最终窗口=input_window × P_material_satisfied）
+````
 
-# ● 子项目提取正则（简体中文）：
-# ●(\d+)张以上[：:](.{0,60}?)(?=●|$)
-# 模式捕获：(1) 阈值数字 (2) 该子项的完整效果描述
+**ConditionalEffectGrant** 提取正则：``这张卡有「([^」]+)」在作为超量素材的场合，得到以下效果``（日/英文变体见代码）。提取后：①"得到以下效果"之后的文本拆为独立 Effect；②置 `conditional_effect_grant`；③该 Effect 的 timing 窗口 × P(material_satisfied)（默认 0.30~0.50）。
 
-# 阈值来源确定规则：
-# 1. 检查 Effect 的前段效果——若前段是 DESTROY/REMOVAL → threshold_source = PRECEDING_DESTROY_COUNT
-# 2. 检查前段是否有数量描述（如"这个效果破坏的卡数量的以下效果适用"）→ 从描述中推断
-# 3. 默认：threshold_source = PRECEDING_COUNT（通用前段操作数量）
+````
 
-# ICP 聚合时条件分支处理：
-# - 为每个 ConditionalAtomGroup 计算其 atoms 的 ICP 贡献
-# - 每组价值 × P(达到该阈值)（基于前段效果的期望产出量）
-# - 最终价值 = Σ(group_icp × P(threshold_met))
-# - P(threshold_met) 计算：假设前段破坏数量为 X，X 的期望值 = 中位数估计（如双方灵摆区合计 2 张）
-#   P(≥1) = 1.0, P(≥2) = P(X≥2), P(≥3) = P(X≥3), P(≥4) = P(X≥4)
-#   基于期望值 X_exp 的几何分布估计：P(X≥k) = max(0, min(1, (X_exp - k + 1) / X_exp))
-#   例：X_exp=2（双方灵摆区期望卡数）→ P(≥1)=1.0, P(≥2)=1.0, P(≥3)=0.5, P(≥4)=0.25
-}
-
-# === ConditionalEffectAmplification 结构（P55新增·ARCH-2）===
-# 当效果文本呈现"无条件发动 + 条件性效果增强"模式时——
-# 效果总是可发动/结算（只要cost能支付），但若满足某场上条件则效果增强/追加额外效果——
-# 解析为此结构。与现有三种条件结构的关键语义区分：
-#   - ConditionalAtomGroup（P20）：●bullet子项按数量阈值分支——条件决定"哪组原子生效"（互斥选择）
-#   - ConditionalEnhancement（GAP-2）：素材条件满足时"再"追加增强——条件在召唤时一次性判定
-#   - ConditionalEffectGrant（P35）：素材持续附着时解锁独立Effect——条件持续存在才有效果
-#   - ConditionalEffectAmplification（P55新增）：无条件发动 + 运行时条件增强——条件在每次发动/结算时动态判定，不影响发动资格
 ConditionalEffectAmplification {
     amplification_condition: AmplificationCondition  # 增强触发条件
         # condition_text: str           # 条件文本（如"对方场上有连接状态的表侧表示怪兽存在的场合"）
@@ -205,235 +195,119 @@ ConditionalEffectAmplification {
 #   ConditionalEffectAmplification的amplified_atoms在每次使用效果时动态判定→
 #   在频率乘数（frequency_multiplier）计算时：若amplified_atoms依赖条件且条件不总是满足→
 #   effective_frequency = frequency_multiplier × P_amplification_condition_met（保守估计）
+````
 
-**source_locations 复合来源取值规则**：
-- 若效果明确从单一位置（如"从手卡"）→ `source_locations = {HAND}`
-- 若效果包含多个候选位置（如"在手卡·墓地存在"）→ `source_locations = {HAND, GY}`
-- **OR 复合来源（默认）**：多来源的价值按**概率加权和**计算（替代旧版 max 取法，因为多个位置的可用性互相补充而非简单取最优）：
-  `source_location_multiplier = Σ( P(source_i) × value(source_i) )`
-  其中 P(source_i) 默认为 1/n（等权），有 D 数据时动态估算（如 P(GY)=D中能从墓地触发该卡的卡密度）
-- **AND 复合来源（新增·"各"语义）**：若来源文本包含"各"（"从手卡·卡组·墓地各把1只"），则 source_locations_and=True，来源为 AND 关系——所有来源都必须有合法目标，缺一不可。此时：
-  - `source_location_multiplier = min(各来源位置的乘数) × 0.75`（取最窄来源 × 复合惩罚，反映"必须全部满足"的额外约束）
-  - 不适用概率加权和（AND 关系下，任一来源不可用即整体不可用）
-  - AND 模式下各来源产生的原子效果强制绑定——要么全部生效，要么完全不发
-- "各"提取正则：`从.{0,30}各.{0,5}(把|将)` / `各把1只` / `各把(\d+)只`
-- 在计分时，此加权和已在 §3.4 的 source_location_multiplier 计算中统一应用
+**ConditionalEffectAmplification 的 ICP 处理**：`ICP = Σ(base_atom_i.value) + Σ(amplified_atom_j.value × P_amplification_condition_met)`。区别于 ConditionalEnhancement（enhanced 也 ×P_material_satisfied）。频率乘数处：`effective_frequency = frequency_multiplier × P_amplification_condition_met`（保守估计）。
 
-**P44新增·GAP-3C修复 — 多区域OR选择时对手优化策略建模**：
+### 3.1.2 source_locations 复合来源取值
 
-当效果允许对方从多个区域中选择要除外的卡时（如"对方必须从自身的手卡·额外卡组·场上·墓地把合计8张卡除外"），对方会按"损失最小化"策略选择区域——优先从"最不痛"的区域选卡。此优化策略改变了各区域被选中的实际概率权重，从而影响source_location_multiplier的计算。
+- **单一位置**："从手卡" → `{HAND}`。
+- **多候选位置（OR，默认）**："手卡·墓地存在" → `{HAND, GY}`，价值按**概率加权和**（多位置可用性互补，替代旧 max 取法）：
+  `source_location_multiplier = Σ( P(source_i) × value(source_i) )`；P(source_i) 默认 1/n，有 D 数据时动态估算（如 P(GY)=D 中能从墓地触发该卡的密度）。
+- **AND（"各"语义）**：文本含"各"（"从手卡·卡组·墓地各把1只"）→ `source_locations_and=True`，全部来源必须都有合法目标：
+  `source_location_multiplier = min(各来源乘数) × 0.75`；不适用概率加权；原子强制绑定（要么全生效要么全不发）。
+- "各"提取正则：`从.{0,30}各.{0,5}(把|将)` / `各把1只` / `各把(\d+)只`。
 
-```
-# === P44-GAP-3C 多区域OR选择时的对手优化策略 ===
-# 当去除的执行方是对手且涉及多区域时：
-# 对手按区域"损失价值"从低到高排序选择
-# 
-# 区域损失价值排序（对方视角，价值越低越先被选）：
-# 1. 额外卡组（最不痛）：多余的额外卡组资源~0.3×价值
-# 2. 场上（较不痛）：已用完的永续魔陷、场地~0.5×价值
-# 3. 手卡（较痛）：未使用的资源~0.7×价值
-# 4. 墓地（最痛）：可回收的资源~0.8×价值
-#（注意：此排序仅在"对方可选择区域"的语义下有效，与通常的去除价值排序不同）
+### 3.1.3 多区域 OR 选择时的对手优化策略（P44·GAP-3C）
 
+当效果允许**对方**从多区域选择去除对象时（如"对方从手卡·额外卡组·场上·墓地合计除外 8 张"），对方按"损失最小化"优先牺牲低价值区域。区域价值排序（对方视角）：
+
+````
 opponent_zone_preference = {
     OPPONENT_EXTRA_DECK: 0.30,  # 最优先牺牲
-    OPPONENT_FIELD: 0.50,       # 其次牺牲场上（尤其是已用完的）
-    OPPONENT_HAND: 0.70,        # 第三牺牲手卡
-    OPPONENT_GY: 0.80,          # 最后牺牲墓地
+    OPPONENT_FIELD:     0.50,
+    OPPONENT_HAND:      0.70,
+    OPPONENT_GY:        0.80,  # 最后牺牲
 }
+````
 
-# 加权source_location_multiplier计算：
-# 不是各区域等权，而是按对手偏好重新加权
-# 对手会优先填满低价值区域，剩余数量再挤占高价值区域
-# 
-# 示例（八云断巳剑，N=8，4区域）：
-# 假设每个区域至少有2张可除外的卡
-# 对手优先从额外卡组选2张→再从场上选2张→再从手卡选2张→最后从墓地选2张
-# 加权后每张卡的平均损失 = (2×0.30+2×0.50+2×0.70+2×0.80) / 8 = 4.6/8 = 0.575
-# 即有效source_location_multiplier = 0.575（远低于各区域等权平均）
-# 此值与opponent_self_select_discount(0.55)方向一致、量级相近，
-# 但独立建模——它反映的是区域选择权重，而非选择权归属
-```
+有效 `source_location_multiplier` 按此加权（非等权）。例（八云断巳剑 N=8、4 区域各 2 张）：`(2×0.30+2×0.50+2×0.70+2×0.80)/8 = 0.575`。此值与 `opponent_self_select_discount(0.55)` 方向一致但独立建模。
 
-此优化策略模型的数值适用范围：(1) N≥4时，对手有足够空间在不同区域间优化；(2) N<4时，对手可能仅需牺牲1~2个区域，此时最优先区域（额外卡组+场上）即可满足需求，实际损失更接近0.40~0.50；(3) 若某区域没有足够卡（如额外卡组为空），对手被迫挤占更高价值区域，损失增加。实际计算中需从D中估算对方各区域的可选卡数
+**适用范围**：N≥4 时对手有优化空间；N<4 时实际损失接近 0.40~0.50；某区域无卡时对方被迫挤占高价值区域。实际计算需从 D 估算对方各区域可选卡数。
 
-**SPATIAL ScopeCondition（链接区域/空间关系·新增）**：
+### 3.1.4 scope 条件类型细分
 
-链接怪兽特有空间概念——"所连接区"（リンク先 / points to）、"相同纵列"、"相邻区域"等——在 scope 体系中以 SPATIAL 类型表达：
+#### SPATIAL / ZONE（空间/区域）
 
-| SPATIAL value | 中文模式 | 说明 |
-|--------------|---------|------|
-| LINKED_ZONE | "作为这张卡所连接区的自己场上" / "这张卡的连接端" / "这张卡所连接区" | 链接怪兽的箭头指向的怪兽区域（通常3个箭头→3个区域）。对链接怪兽而言，所连接区数量 = link_arrow_count |
-| SAME_COLUMN | "和这张卡相同纵列" | 同一纵列的魔陷区+怪兽区 |
-| ADJACENT_ZONE | "相邻区域" | 相邻的怪兽区域（链式相邻） |
-| LINK_ARROW_POINTS_TO | "这张卡的连接端" | 替代表述，等同 LINKED_ZONE |
+| SPATIAL value | 中文模式 | quality |
+|---|---|---|
+| LINKED_ZONE | "所连接区"/"连接端" | 0.65 |
+| SAME_COLUMN | "相同纵列" | 0.55 |
+| ADJACENT_ZONE | "相邻区域" | 0.70 |
 
-**ZONE ScopeCondition（特定怪兽区域·新增）**：
+| ZONE value | 中文模式 | quality |
+|---|---|---|
+| MAIN_MONSTER_ZONE | "主要怪兽区域" | 0.95 |
+| EXTRA_MONSTER_ZONE | "额外怪兽区域" | 0.50 |
+| PENDULUM_ZONE | "灵摆区域" | 0.60 |
 
-| ZONE value | 中文模式 | 说明 |
-|-----------|---------|------|
-| MAIN_MONSTER_ZONE | "主要怪兽区域" / "主怪兽区" | 5个主怪兽区之一 |
-| EXTRA_MONSTER_ZONE | "额外怪兽区域" / "额外怪兽区" | 2个额外怪兽区（EX区） |
-| PENDULUM_ZONE | "灵摆区域" / "灵摆区" | 左右2个灵摆区域（魔陷区最左/最右） |
-
-SPATIAL/ZONE 的 quality_multiplier：
-- SPATIAL=LINKED_ZONE → 0.65（限定在链接端区域，大幅缩小可选位置，约3/6的怪兽区）
-- SPATIAL=SAME_COLUMN → 0.55（限定在同一纵列，约3个区域）
-- SPATIAL=ADJACENT_ZONE → 0.70
-- ZONE=MAIN_MONSTER_ZONE → 0.95（仅排除额外怪兽区，影响较小）
-- ZONE=EXTRA_MONSTER_ZONE → 0.50（仅2个区域，极窄）
-- ZONE=PENDULUM_ZONE → 0.60（仅2个灵摆区域，且仅灵摆卡组使用）
-
-**P28新增·ISSUE-2修复：SPATIAL/ZONE 约束惩罚分化**——区分"目标可选性约束"和"空间位置约束"的惩罚权重：
-- 对于 SS_FROM_HAND / SS_FROM_GY / SS_SELF_FROM_HAND 等 source_locations 含 HAND 的原子：SPATIAL/ZONE 的空间位置约束实际惩罚应比"属性/种族/等级"等目标池过滤约束**轻**（因为从手中特召时，SPATIAL 只影响放置位置不影响"能否找到目标"）。对此类情况，SPATIAL/ZONE scope 的 quality_multiplier 乘以 **×1.25 宽松修正**（即 LINKED_ZONE 从 0.65 → 0.8125，更合理反映"从手卡到指定位置的难度"）
-- 对于 SS_FROM_DECK / SEARCH 等 source_locations 含 DECK 的原子：SPATIAL/ZONE 约束保持不变（0.65等原值），因为从卡组中检索/特召时空间约束叠加在目标池约束之上，两者均为有效限制
-- 对于 IGNITION / QUICK 类主动效果（spell_speed≥1 且 trigger_condition 非离场触发）：发动前提（该卡需已在场上）已通过 ISD（出场成本）间接惩罚，SPATIAL scope 在此之上进一步限制放置位置——此惩罚不应重复叠加。对于此情况，SPATIAL/ZONE quality 乘以 **×1.15 修正**（反映发动前提已被 ISD 惩罚过的折扣回补）
+**约束惩罚分化**（P28·ISSUE-2）：
+- source 含 **HAND** 的原子（SS_FROM_HAND 等）：SPATIAL 只影响放置位置、不影响"能否找到目标" → quality **×1.25** 宽松修正（如 LINKED_ZONE 0.65 → 0.8125）。
+- source 含 **DECK** 的原子（SS_FROM_DECK/SEARCH）：空间约束叠加在目标池约束上 → 保持原值。
+- **主动效果**（spell_speed≥1 且非离场触发）：发动前提已被 ISD 惩罚过 → quality **×1.15** 修正，避免重复扣。
 
 提取正则：
 ```
-中文: (作为)?这张卡所连接区(的(自己|对方)场上)? → SPATIAL=LINKED_ZONE
-中文: 这张卡的连接端 → SPATIAL=LINK_ARROW_POINTS_TO
-中文: (和|与)这张卡相同纵列 → SPATIAL=SAME_COLUMN
-中文: 相邻(的)?区域 → SPATIAL=ADJACENT_ZONE
-中文: (主要|主)怪兽(卡)?区域 → ZONE=MAIN_MONSTER_ZONE
-中文: 额外怪兽(卡)?区域 → ZONE=EXTRA_MONSTER_ZONE
-中文: 灵摆(卡)?区域 → ZONE=PENDULUM_ZONE
+(作为)?这张卡所连接区(的(自己|对方)场上)? → SPATIAL=LINKED_ZONE
+这张卡的连接端 → SPATIAL=LINK_ARROW_POINTS_TO
+(和|与)这张卡相同纵列 → SPATIAL=SAME_COLUMN
+相邻(的)?区域 → SPATIAL=ADJACENT_ZONE
+(主要|主)怪兽(卡)?区域 → ZONE=MAIN_MONSTER_ZONE
+额外怪兽(卡)?区域 → ZONE=EXTRA_MONSTER_ZONE
+灵摆(卡)?区域 → ZONE=PENDULUM_ZONE
 ```
 
-**P55新增·ARCH-1：LINK_STATE ScopeCondition 类型（P55-ARCH-1）**：
+#### LINK_STATE（连接状态）
 
-> **设计目的**：将"连接状态"（リンク状態）从SPATIAL=LINKED_ZONE（链接区/リンク先）中分离为一等公民的卡片状态条件类型。根据OCG完全规则书：(a) "リンク先"（链接端）= link怪兽的箭头所指向的怪兽区域——这是**区域属性**（zone property）；(b) "リンク状態"（连接状态）= link怪兽处于"有其他link怪兽的箭头指向自己所在的区域"或者"自己的箭头指向其他link怪兽所在的区域"的状态——这是**卡自身状态**（card state property）；(c) "相互リンク"（相互连接）= 两只link怪兽互相处于连接状态——这是**双向连接状态**。P54-ARCH-3在使用照应词解析时已引用LINK_STATE，但未在§3.1中将其形式化定义。本修复将其正式纳入ScopeCondition类型体系。
+"连接状态"（リンク状態）与"链接端"（リンク先）是**两个独立概念**：前者是卡自身状态，后者是区域属性（OCG 规则书权威引证见原始 P55-ARCH-1）。
 
-**LINK_STATE 类型定义**：
+| LINK_STATE value | 中文模式 | quality |
+|---|---|---|
+| LINKED | "连接状态" | 0.70 |
+| MUTUAL_LINKED | "互相连接状态" | 0.55 |
+| EXTRA_LINKED | "额外连接状态" | 0.20 |
 
-| LINK_STATE value | 中文模式 | OCG概念 | 说明 |
-|-----------------|---------|---------|------|
-| LINKED | "连接状态" / "リンク状態" | リンク状態（自连接） | 该link怪兽与至少1只其他link怪兽之间存在连接关系（箭头指向对方或被对方指向）。这是最宽松的连接状态——只要不是孤立无连接，即视为LINKED |
-| MUTUAL_LINKED | "互相连接状态" / "相互リンク状態" / "相互リンク" | 相互リンク | 该link怪兽与另一只link怪兽的箭头互相指向对方。比LINKED更严格的子集——所有MUTUAL_LINKED怪兽必然是LINKED，反之不一定 |
-| EXTRA_LINKED | "额外连接状态" / "エクストラリンク状態" | エクストラリンク | 3只以上link怪兽的连续连接链覆盖两个EX区，两个EX区之间的全部5个主怪兽区被链接怪兽占据。极其罕见的战略状态 |
+**双路径语义**（P55-FIX-4）：
+- 路径 A（修饰目标→scope 条件）："互相连接状态的自己怪兽不会被战斗破坏" → quality 折扣（AND 组内 min(scope_multiplier, LINK_STATE_quality) × 0.85^(n-1)）。例：min(1.3, 0.55) × 0.85^(1) = 0.468。
+- 路径 B（修饰自身→生效前提）："连接状态的这张卡不会被破坏" → scope=SELF_ONLY 不变，保护价值 × P(linked)（CoLinkModel 取值）。
+- 区分规则：LINK_STATE 在"这张卡/此卡"前/紧邻 → 路径 B；修饰其他怪兽集合 → 路径 A；两者同时出现 → 各走各的路径。
 
-**LINK_STATE 的 quality_multiplier**：
-- LINK_STATE=LINKED → 0.70（仅连接状态的候选，约70%的链接怪兽在场上至少与一只其他link怪兽有连接关系）
-- LINK_STATE=MUTUAL_LINKED → 0.55（互相连接状态更狭窄——需要箭头互相指向，约40%的连接状态怪兽满足）
-- LINK_STATE=EXTRA_LINKED → 0.20（极罕见，仅在特定展开构筑中可达）
-- LINK_STATE在scope中的语义：当作为scope条件（修饰效果目标）时应用quality_multiplier；当作为效果生效前提（修饰"这张卡"自身）时→不适用quality_multiplier，而是在§3.4的condition_satisfaction_probability中使用P(linked)（见§3.4.7 CoLinkModel·P55-ARCH-3）
-
-**P55-FIX-4：LINK_STATE在保护效果scope中的双路径语义**：
-- **路径A（修饰目标→scope条件）**："互相连接状态的自己怪兽不会被战斗破坏"→LINK_STATE:MUTUAL_LINKED附着在SELF_AND_OWN_MONSTERS的scope上→AND组内 min(scope_multiplier=1.3, LINK_STATE_quality=0.55) × 0.85^(1) = 0.468反映"仅在保护互相连接的己方怪兽"
-- **路径B（修饰自身→生效前提）**："连接状态的这张卡不会被战斗·效果破坏"→LINK_STATE修饰"这张卡"自身→scope=SELF_ONLY不变（scope_multiplier=1.0）→保护价值的生效概率=condition_satisfaction_probability=P(linked)（从CoLinkModel取值）→保护原子价值×P(linked)。此路径不缩小目标候选池（目标只有C自己），而是决定"保护是否在运行时生效"
-- **区分规则**：若LINK_STATE文本出现在"这张卡"/"此卡"之前或紧邻→路径B（自身条件）；若修饰其他怪兽集合（如"自己场上的连接状态的怪兽"、"互相连接状态的自己怪兽"）→路径A（scope条件）。若两者同时出现（如"连接状态的这张卡所连接区的怪兽"）→LINK_STATE同时走两条路径：LINK_STATE:LINKED→路径B（自身条件，P(linked)折扣），SPATIAL:LINKED_ZONE→路径A（scope条件，quality_multiplier折扣）
-
-**LINK_STATE 与 SPATIAL=LINKED_ZONE 的关系**：
-- 两者是**互补但独立**的概念——LINK_STATE描述"卡自身是否处于连接状态"，LINKED_ZONE描述"卡所连接的区域位置"
-- 在文本中可能同时出现："连接状态的这张卡所连接区的怪兽"→LINK_STATE:LINKED（自身条件，用P(linked)折扣）+ SPATIAL:LINKED_ZONE（目标位置，用quality_multiplier=0.65折扣）+ SELF_ONLY（目标池，scope_multiplier=1.0）
-- LINK_ARROW_POINTS_TO 是 LINKED_ZONE 的同义替代表述（非独立概念），P55-FIX-10已更新SPATIAL表标注
-
-**提取正则**：
+提取正则：
 ```
-中文: 连接状态 → LINK_STATE=LINKED
-中文: 互相连接状态 → LINK_STATE=MUTUAL_LINKED
-中文: 相互リンク状態|相互リンク → LINK_STATE=MUTUAL_LINKED
-中文: 额外连接状态 → LINK_STATE=EXTRA_LINKED
-日文: リンク状態 → LINK_STATE=LINKED
-日文: 相互リンク → LINK_STATE=MUTUAL_LINKED
-英文: linked state → LINK_STATE=LINKED
-英文: co-linked → LINK_STATE=MUTUAL_LINKED
+连接状态 / リンク状態 / linked state → LINKED
+互相连接状态 / 相互リンク / co-linked → MUTUAL_LINKED
+额外连接状态 → EXTRA_LINKED
 ```
 
-**LINK_STATE 在 OCG 规则书中的权威引证**：
-- リンク先（linked zone）：link怪兽的箭头所指向的怪兽区域（空間的属性）
-- リンク状態（linked state）：link怪兽处于与其他link怪兽有箭头连接的状态（カード自身の状態）
-- 相互リンク（mutual link）：两只link怪兽互相处于连接状态
-- エクストラリンク（extra link）：连续连接链覆盖两个EX区
-以上四个概念在OCG完全规则书第2章"リンクモンスター"节中有明确定义。框架过去将前三者混为一个LINKED_ZONE scope类型，属于**规则书层面的概念分歧**。P55-ARCH-1和P55-FIX-4完成了此分歧的修复。
+#### ABILITY（能力标签）
 
-**scopes_groups 复合筛选取值规则**：
-- 顶层 scopes_groups 列表为 **OR 关系**：任一 ScopeGroup 中的全部条件满足 → 整体满足
-  - 例如 "「A」或者「B」" → 两个 ScopeGroup，各含一个 EXACT_NAME，分别计算后取最大乘数
-- 每个 ScopeGroup 内部 scopes 列表为 **AND 关系**：所有条件必须同时满足
-  - 例如 "雷族·光属性·4星怪兽" → 一个 ScopeGroup 含三项 ScopeCondition
-  - 例如 "战士族调整" → 一个 ScopeGroup 含 RACE:"战士族" + ABILITY:"TUNER"（AND 关系）
-- **OR 组的质量乘数**：对每个 ScopeGroup 分别计算质量乘数，取最大值（代表最优选择）
-  - `quality_multiplier = max(quality_of(g) for g in scopes_groups)`
-- **AND 组内质量乘数**（每个 ScopeGroup 内部）：由最窄的交集决定
-  - `quality_of(group) = min(各scope类型乘数) × 0.85^(n-1)`（n 为 group 内 scope 条件数）
-  - 例如 RACE(0.8) × ATTRIBUTE(0.8) × LEVEL_RANGE(0.75) → 取 min = 0.75 × 0.85^(2) = 0.542
-  - 例如 RACE(0.8) × ABILITY:TUNER(0.7) → 取 min = 0.7 × 0.85^(1) = 0.595
-- 若 scopes_groups 为空（无范围限制）→ quality_multiplier = 1.0（默认）
-- **OR 语义提取**：游戏王文本中"A或者B"表示 OR 选择，正则匹配 `(.+?)或者(.+?)` 分割为两个独立范围，各自生成一个 ScopeGroup
+统一 `ABILITY` scope，value 取能力名：
 
-**ABILITY（怪兽能力标签）ScopeCondition 类型**：
+| 能力标签 | 中文 | 英文 | ABILITY value |
+|---|---|---|---|
+| 调整 | "调整" | Tuner | TUNER |
+| 二重 | "二重" | Gemini | GEMINI |
+| 灵魂 | "灵魂" | Spirit | SPIRIT |
+| 反转 | "反转" | Flip | FLIP |
+| 卡通 | "卡通" | Toon | TOON |
+| 同盟 | "同盟" | Union | UNION |
 
-怪兽的能力标签是独立于种族、属性、卡片类型的标识，描述怪兽自身的特殊能力类别。所有能力标签共享统一的 ABILITY ScopeCondition，value 为具体能力名称：
+提取规则：正则 `(调整|二重|灵魂|反转|卡通|同盟)`，匹配词不在种族名后缀中 → 提取。**quality = 0.70**。
 
-| 能力标签 | 中文模式 | 英文模式 | ABILITY value |
-|---------|---------|---------|---------------|
-| 调整 | "调整" | "Tuner" | TUNER |
-| 二重 | "二重" | "Gemini" | GEMINI |
-| 灵魂 | "灵魂" | "Spirit" | SPIRIT |
-| 反转 | "反转" | "Flip" | FLIP |
-| 卡通 | "卡通" | "Toon" | TOON |
-| 同盟 | "同盟" | "Union" | UNION |
+**"灵魂"关键词消歧**（P41-2 补充）：匹配到的"灵魂"若是已知卡名/字段名（"灵魂鸟"、"灵魂的降神"）→ 不提取；后续是"怪兽" → 提取；后续是"鸟" → 不提取。
 
-提取规则：正则匹配 `(调整|二重|灵魂|反转|卡通|同盟)`，若匹配到的词不在种族名中（如"调整"不是"魔法师族"/"龙族"等种族关键词的后缀）→ 提取为 ABILITY ScopeCondition。
+**P41-2：效果文本推断 is_spirit**：部分现代灵魂系列怪兽 DB type bitmask 无 SPIRIT 标志但文本符合 Spirit 特征（召唤/反转/特召回合结束阶段回手）。新增 `Card.inferred_spirit` 字段（默认 False），匹配 4 个回手模式即置 True；`is_spirit` 与 `inferred_spirit` 在 ABILITY:SPIRIT 匹配和 §5.6 灵魂矛盾检测中同等权重。
 
-ABILITY 的质量乘数 = 0.70（调整/二重/灵魂等标签缩小了约30%的候选池）。
+### 3.1.5 scopes_groups 复合筛选（质量乘数）
 
-在 §4.2 的 match_single_scope 中，ABILITY 匹配规则：检查卡片的对应能力属性（如 `card.is_tuner` 对应 TUNER，`card.is_gemini` 对应 GEMINI 等）。
+- 顶层 `scopes_groups` 为 **OR**：任一 ScopeGroup 满足即整体满足 → `quality = max(各组质量)`。
+- 组内为 **AND**：`quality_of(group) = min(各 scope 类型乘数) × 0.85^(n-1)`（n=组内条件数）。例：RACE(0.8)×ATTRIBUTE(0.8)×LEVEL_RANGE(0.75) → 0.75×0.85²=0.542；又如 RACE(0.8)×ABILITY:TUNER(0.7) → 0.7×0.85¹=0.595。
+- 空 scopes_groups → quality = 1.0。
+- OR 语义提取："A或者B" 正则 `(.+?)或者(.+?)` 分拆为独立 ScopeGroup。
 
-**P41-2新增·效果文本推断is_spirit规则**：
+### 3.1.6 rider 修饰器
 
-部分现代灵魂系列怪兽（如"灵魂鸟神-彦孔雀"）在数据库type bitmask中不含SPIRIT标志位（0x100），但其效果文本完全符合Spirit特征——在召唤/反转/特殊召唤的回合结束阶段自动回到持有者手卡。这些卡在OCG实际规则中**可以被检索"灵魂怪兽"的效果找到**（因为OCG以卡名/效果文本中的"灵魂"标签为准，而非数据库type标志）。
-
-框架新增 `Card.inferred_spirit` 字段（默认False），通过效果文本模式检测自动推断：
-
-```
-# === P41-2 效果文本推断 is_spirit ===
-def infer_spirit_from_effect_text(C):
-    """
-    当 C.is_spirit == False 但效果文本含Spirit特征模式时，
-    将 C.inferred_spirit 设为 True。
-    """
-    if C.is_spirit == True:
-        C.inferred_spirit = False  # 已有标志位，无需推断
-        return
-    
-    spirit_patterns = [
-        # 模式1：结束阶段回手 + 自身（经典Spirit模式）
-        r'(?:这张卡|此卡).{0,20}(?:召唤|反转|特殊召唤)的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
-        # 模式2：特殊召唤的回合结束阶段回手（仪式Spirit怪兽②效果）
-        r'(?:这张卡|此卡)特殊召唤的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
-        # 模式3：召唤·反转的回合结束阶段回手（下级灵魂怪兽标准模式）
-        r'(?:这张卡|此卡)召唤·反转的回合的结束阶段发动.*(?:这张卡|此卡)回到持有者手卡',
-        # 模式4："不能特殊召唤" + 结束阶段回手（早期灵魂怪兽双特征）
-        r'这张卡不能特殊召唤.*?(?:这张卡|此卡).{0,10}(?:召唤|反转)的回合的结束阶段发动.*回到持有者手卡',
-    ]
-    
-    C.inferred_spirit = any(re.search(pat, C.effect_text) for pat in spirit_patterns)
-    
-    # 排除误判：若卡名中含"灵魂鸟"但type bitmask无SPIRIT标志，
-    # 且效果文本匹配Spirit模式 → 这是现代灵魂系列仪式怪兽 → 应推断为Spirit
-    # 若卡名中含"灵魂"但effect_text不含回手模式（如仅作为字段名出现）→ 不推断
-    return C.inferred_spirit
-```
-
-**"灵魂"关键词的消歧规则（P41-2补充）**：
-
-ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在扫描"灵魂鸟衍生物"等文本时会匹配"灵魂"。需消歧：
-
-1. 检查匹配到的"灵魂"所在的完整词组是否为已知卡名/字段名（如"灵魂鸟"、"灵魂鸟衍生物"、"灵魂的降神"）→ 若是，此"灵魂"不作为ABILITY标签提取（它是卡名/字段名的一部分，不是能力标签）
-2. 检查后续文字是否为"怪兽"（如"灵魂怪兽"）→ 若是，提取为ABILITY:SPIRIT（明确指代能力标签）
-3. 检查后续文字是否为"鸟"（如"灵魂鸟"）→ 不是ABILITY标签（是字段名）
-4. 通用规则：若匹配到的"灵魂"词紧接的字符不是"怪兽"、"调整"、"反转"等已知能力标签上下文 → 重新评估是否为字段名的组成部分
-
-**inferred_spirit 对trait_synergy的影响**：
-- `is_spirit`和`inferred_spirit`均在ABILITY scope匹配中同等权重（均可触发ABILITY:SPIRIT scope匹配和SEARCH_ACC）
-- 在trait_synergy的Spirit矛盾检测中（§5.6），两者均需检测——inferred_spirit标志同样触发"高出场成本+回合结束回手"的矛盾检查（P41-12）
-
-**rider 修饰器**：
-- 附着在父原子效果上的条件性负面标签（非独立原子）
-- 该修饰器在父原子结算时生效，降低父原子的净价值
-- 当父原子结算后满足 rider 的触发条件时，追加对应的负面状态
+附着在父原子上的条件性负面标签（非独立原子）。父原子结算时生效，降低净价值；父原子结算后满足 rider 触发条件时追加负面状态。
 
 ### 3.2 原子类型枚举（AtomType）及提取规则
 
@@ -695,7 +569,7 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 | LOCK_SS_FROM_BANISH |  | 见正文 §3.2.1 G1 LOCK表（值1.5） |
 | LOCK_SUMMON_TYPE |  | 见正文 §3.2.1 G1 LOCK表（值2.0） |
 
-**A. DRAW（抽卡）**
+##### A. DRAW（抽卡）
 
 判定边界：从**卡组**将卡**不经过指定**地加入手卡。区别于"检索"（指定范围）、"翻看后加入"（先翻看再选择）。
 
@@ -729,7 +603,7 @@ ABILITY scope提取的正则 `(调整|二重|灵魂|反转|卡通|同盟)` 在�
 
 "当前手卡估计"：假设起手5张，每回合抽1张，期望手卡数 ≈ 4（经过消耗）。实际程序中可设 assume_hand_size = 4。
 
-**B. SEARCH（检索）**
+##### B. SEARCH（检索）
 
 判定边界：从**卡组**中**指定范围**（卡名/字段/种族/属性/等级/攻击力等）将卡加入手卡。与 DRAW 的本质区别是**确定性**——DRAW 是随机，SEARCH 是定向。
 
@@ -815,7 +689,7 @@ if "最多" in effect_text:
 
 **与§3.4.1设计性负面效果模型的联动**：当同一效果中包含"最多N"的正收益原子和SELF_RETURN_TO_HAND负收益原子时，上下界评分分别对应正收益原子的不同取值——下界（cautious）对应存量价值，上界（ceil）对应天花板潜力，负收益原子取固定值不随N变化。
 
-**C. MILL（堆墓）**
+##### C. MILL（堆墓）
 
 判定边界：从**卡组**或**手卡**将卡**送去墓地**，不含"破坏"语义。
 
@@ -838,7 +712,7 @@ if "最多" in effect_text:
 | MILL_HAND | 手卡 | 0.3 | 从手卡堆墓（通常是 cost 或自肃） |
 | MILL_OPPONENT_DECK | 对方卡组 | 1.8 | 削卡组战术 |
 
-**D. RECOVER（回收）**
+##### D. RECOVER（回收）
 
 从**墓地**或**除外区**取回资源。
 
@@ -925,7 +799,7 @@ def marginal_factor(N, target_location):
 
 此模型与 SEARCH 的 `×min(N,2)` 多张检索限制保持一致的设计哲学（多张操作的额外价值打折），但对回手/回场给予更宽松的递减（因为回手的卡可直接使用，每张都有独立价值）。
 
-**E. SPECIAL_SUMMON（特殊召唤）**
+##### E. SPECIAL_SUMMON（特殊召唤）
 
 判定：文本含"特殊召唤"。
 
@@ -1019,7 +893,7 @@ def adjust_ignore_summon_cond_bonus(atom, D):
 
 数量提取：匹配 "(\d+)只" 或 "最多(\d+)只"。
 
-**E2. 正规召唤（FUSION_SUMMON / SYNCHRO_SUMMON / XYZ_SUMMON / LINK_SUMMON）**
+##### E2. 正规召唤（FUSION_SUMMON / SYNCHRO_SUMMON / XYZ_SUMMON / LINK_SUMMON）
 
 判定边界：效果文本中含"融合召唤"/"同调召唤"/"超量召唤"/"链接召唤"，且该召唤是**正规召唤手续**（与"无视召唤条件从额外卡组特殊召唤"根本不同）。
 
@@ -1074,7 +948,7 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 
 ---
 
-**E3. PLACE_CARD_TO_FIELD（将卡放置到场上·P23新增·G1）**
+##### E3. PLACE_CARD_TO_FIELD（将卡放置到场上·P23新增·G1）
 
 判定边界：将一张魔法/陷阱卡从手卡/卡组/墓地**直接放置**到魔法与陷阱区域（表侧表示或里侧盖放）。
 - 区别于 SEARCH（将卡加入手卡——加入手卡不等同上场）
@@ -1137,7 +1011,7 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 
 ---
 
-**E4. RITUAL_SUMMON（仪式召唤·P45新增·GAP-2/DIV-1修复）**
+##### E4. RITUAL_SUMMON（仪式召唤·P45新增·GAP-2/DIV-1修复）
 
 判定边界：效果文本含"仪式召唤"。仪式召唤是一次**正规召唤手续**——怪兽被视为"正规出场"，之后可从墓地/除外区再次特殊召唤。此机制价值显著高于普通 SS_FROM_HAND（非正规出场）。
 
@@ -1176,7 +1050,7 @@ atom价值 = 1.8 × 1.2 × 0.75 × 1.3 × 0.525 × 0.85 × 1.0 = 约 0.74
 
 ---
 
-**F. 去除（REMOVAL）**
+##### F. 去除（REMOVAL）
 
 判定：将对方场上的卡从场上移除。
 
@@ -1370,7 +1244,7 @@ RETURN_TO_DECK原子类型新增`return_position: Enum`字段（TOP/BOTTOM/RANDO
 - **战斗对象指代（特殊规则）**：若效果在战斗相关触发（ON_DAMAGE_STEP / ON_BATTLE_DAMAGE / ON_ATTACK_DECLARED）中，文本含"那只怪兽"→ 这是指代已确定的战斗对象，**不取对象**。战斗已经确定了攻击对象和攻击目标，战斗破坏效果不以"选择对象"的方式运作（OCG规则：战斗破坏效果不取对象）。此规则防止误将战斗破坏判定为取对象。
 - **（P35新增·ISSUE修复）取对象"可选择性"溢价与scope窄化的交互折扣**：取对象效果的价值部分来自其可选择性（在场上所有可选目标中挑最优），但当scope含BATTLE_POSITION约束（如"场上守备表示存在的1只怪兽"）时，可选目标池显著缩小（守备表示约减半）。此时取对象的非取对象加成（×1.3）应部分折扣：(1) 若scope含BATTLE_POSITION且quality_multiplier ≤ 0.80 → 取对象非取对象加成从×1.3降为×1.15（折扣约12%，对应目标池约减半的可选择性损失）；(2) 若scope含BATTLE_POSITION_FACEDOWN_DEFENSE（最窄，×0.65）→ 加成降为×1.05（极窄目标池，几乎无选择性溢价）。此折扣与BATTLE_POSITION scope自身的quality_multiplier是乘数叠加关系——quality_multiplier反映"能找到目标的概率"，此折扣反映"在有限池中选择最优目标的空间"。判定流程：在atom.is_targeting=True且scope含BATTLE_POSITION时，自动查询scope的quality_multiplier，若≤0.80则应用对应的取对象加成折扣
 
-**G. 无效（NEGATION）**
+##### G. 无效（NEGATION）
 
 子类型：
 
@@ -1513,7 +1387,7 @@ for each atom in parsed_C.effects[*].atoms:
 - **P49-FIX-9·"那1只破坏的怪兽"识别规则**：(1) 先检查targets_how是否为OBJECT（取对象）→若is_targeting=True且对象为"那1只破坏的怪兽"→scope自动设为BATTLE_REFERENCE而非CARD_TYPE/RACE等池筛选；(2) 若is_targeting=False但文本含"选那1只破坏的怪兽"（非取对象选择）→同样使用BATTLE_REFERENCE。此规则防止框架错误地将"那1只破坏的怪兽"匹配为ANY_MONSTER(quality=1.1)而高估可达性——BATTLE_REFERENCE的0.95严格精确：目标确定存在（只要触发条件满足）
 - 被隐式无效的卡在规则上"不视为在场上发动"→ 不被计算为"场上的卡被破坏"（对遗言类TI触发无贡献，但卡本身会因被破坏而触发"被破坏时"的遗言）
 
-**H. 抗性（PROTECTION）**
+##### H. 抗性（PROTECTION）
 
 抗性体系从离散枚举升级为**参数化模型**，以精确处理"有来源约束、有时限、有排除自身的条件性保护"。
 
@@ -1635,7 +1509,7 @@ scope_filter: ScopeCondition | None
 | TRIBUTE_IMMUNE | 1.5 | **（P45新增·GAP-10修复）**"不能解放"（解放免疫）——怪兽不能被解放（作为上级召唤/仪式/效果cost）。这是对特定去除手段的免疫，不同于战斗破坏免疫或效果破坏免疫。作为独立模式保护（非额外叠加），base_value=1.5，经PROTECTION缩放系数0.1后≈0.15。提取正则：`不能解放` / `不能为(上级召唤|仪式召唤|特殊召唤)而解放` / `不能作为(祭品|解放)`。在VUL中：对手通过"解放"去除此卡的威胁×0.3（大幅降低）。若text仅含"不能为上级召唤而解放"（仅限上级召唤场景，不包括仪式/效果cost解放）→ base=1.2（更窄的免疫）
 | CONTROL_IMMUNE | 0.25 | |
 
-**H4. 同盟怪兽装备态双重身份建模（UNION_EQUIP_STATE·P45新增·GAP-14修复）**
+##### H4. 同盟怪兽装备态双重身份建模（UNION_EQUIP_STATE·P45新增·GAP-14修复）
 
 同盟怪兽作为装备卡存在时：(1)不再是怪兽（移入魔陷区）；(2)装备破坏时代破（DESTROY_SUBSTITUTE→代破后怪兽回到怪兽区）；(3)装备状态下被破坏→触发"从场上送去墓地"。
 
@@ -1992,7 +1866,7 @@ attk_lock_score = lock_atom.value(1.2 or 0.85)
 
 ---
 
-**S. 代破（DESTROY_SUBSTITUTE）**
+##### S. 代破（DESTROY_SUBSTITUTE）
 
 判定边界：效果文本含"可以作为代替"+"取除"/"送去墓地"/"除外"/"解放"等消费性动作，换取一次不被破坏。**不是"免疫破坏"（PROTECTION），也不是"ON_DESTROYED 触发效果"**——代破是资源消耗型的条件性保护，不进入连锁（spell_speed=0），自动适用。
 
@@ -2083,7 +1957,7 @@ destroy_substitute_score = Σ(dest_sub_atom.value × source_location_multiplier_
 
 ---
 
-**U. 祭品数量增益（TRIBUTE_SUBSTITUTE_DOUBLE·P24新增·G11）**
+##### U. 祭品数量增益（TRIBUTE_SUBSTITUTE_DOUBLE·P24新增·G11）
 
 判定边界：该卡自身带有"用于上级召唤时作为2只（或N只）解放"的被动增益能力。这不是主动发动的效果，而是该卡固有的召唤便利性属性——类似于 is_tuner 之于同调召唤，此属性使该卡在上级召唤场景中具有"倍化祭品"的价值。
 
@@ -2119,7 +1993,7 @@ tribute_multiplier_score = base_value × 0.15 × discount_factor
 - TRIBUTE_SUBSTITUTE_DOUBLE（+1.2）是正收益——"自身被用作素材时等效于提供更多祭品价值"
 - 两者是互补关系：COST_TRIBUTE 是这卡的某个效果发动时支付"解放"的费用（扣分），TRIBUTE_SUBSTITUTE_DOUBLE 是这卡自身出场后被别人用于上级召唤时的增益（加分）
 
-**V. 素材角色灵活性（MATERIAL_ROLE_FLEX·P27新增·GAP-2修复）**
+##### V. 素材角色灵活性（MATERIAL_ROLE_FLEX·P27新增·GAP-2修复）
 
 判定边界：该卡在同调召唤（或其他召唤方式）时，可以临时改变其素材角色属性（如从 Tuner 变为 non-Tuner、从龙族变为任意种族等）。这不是主动发动的效果，而是该卡固有的召唤便利性属性——使一个 Tuner 怪兽获得"可充当非调整素材"的第二身份，大幅提升同调展开灵活度。
 
@@ -2173,7 +2047,7 @@ role_flex_icp = base_value × 1.0（频率） × 1.0（timing_window） × 1.0�
 
 ---
 
-**W. 卡名变更（NAME_CHANGE·P34新增·GAP-4·CRITICAL）**
+##### W. 卡名变更（NAME_CHANGE·P34新增·GAP-4·CRITICAL）
 
 判定边界：效果主动改变自身（或场上其他卡）的卡名，使其在效果持续期间被视为另一张卡名。区别于 NAME_TREATED_AS_SPECIFIC_CARD（非效果性规则声明，spell_speed=0，永久生效），NAME_CHANGE 是**主动发动的效果**（spell_speed≥1，有时限，可被无效）。区别于 NAME_TREATED_AS_ARCHETYPE（字段级别的规则声明）。
 
@@ -2291,7 +2165,7 @@ name_change_score = 1.0 × 0.30 × 0.4 × 1.0 × 1.5 × 1.0 × 1.5 × 1.15 × 0.
 
 ---
 
-**Y. 反制免疫（ANTI_CHAIN·P45新增·GAP-8修复）**
+##### Y. 反制免疫（ANTI_CHAIN·P45新增·GAP-8修复）
 
 判定边界：效果文本声明"不能对应（这张卡/这个效果/自己魔法·陷阱卡）的发动把（魔法·陷阱·怪兽的）效果发动"——即对手不能连锁。这不是传统LOCK（不能用卡），也不是传统PROTECTION（不受效果影响），而是**反制免疫**——对手无法在连锁上响应。
 
@@ -2338,7 +2212,7 @@ anti_chain_score = base_value × duration_modifier × 0.25（ANTI_CHAIN专用缩
 
 ---
 
-**Z. 自身通常召唤成本减免（NORMAL_SUMMON_COST_REDUCTION·P51新增·ARCH-1）**
+##### Z. 自身通常召唤成本减免（NORMAL_SUMMON_COST_REDUCTION·P51新增·ARCH-1）
 
 判定边界：卡片自身的效果文本声明在特定条件下可以减免自身的通常召唤手续（祭品数量减少）。与TRIBUTE_SUBSTITUTE_DOUBLE（U·§3.2.1·"此卡可作为2只祭品"，方向相反——是为他者提供支援）和tribute_ease（§4.1.1·D中他者提供的支援）的关键区别：此原子是**卡片自身减免自己的出场成本**。
 
@@ -2386,7 +2260,7 @@ ISD_effective = max(base_ISD(Lv), reduced_ISD × P(condition_met | D))
 
 ---
 
-**X. 纯战力/身板价值（BATTLE_STAT_VALUE·P37新增·通常怪兽覆盖修复）**
+##### X. 纯战力/身板价值（BATTLE_STAT_VALUE·P37新增·通常怪兽覆盖修复）
 
 判定边界：怪兽自身的 ATK/DEF/等级赋予其基本的"场上存在价值"——这是一张卡即使没有任何效果文本也能在游戏中发挥的核心功能。此原子不是从效果文本提取，而是从卡片数据库字段（ATK/DEF/Level）通过统计基线模型机械计算。
 
@@ -2608,7 +2482,7 @@ resolution_probability = P(SUMMON_RULE条件可满足) × P(出场后在场上�
 
 ---
 
-**X2. 二重怪兽双态建模（GEMINI_DUAL_STATE·P45新增·GAP-13修复）**
+##### X2. 二重怪兽双态建模（GEMINI_DUAL_STATE·P45新增·GAP-13修复）
 
 二重怪兽（Gemini）的核心机制：在场上/墓地视为通常怪兽，可通过"再度召唤"变成效果怪兽（获得效果文本中的编号效果）。框架需为这种双态切换建模。
 
@@ -2637,7 +2511,7 @@ resolution_probability = P(SUMMON_RULE条件可满足) × P(出场后在场上�
 
 ---
 
-**I. 遗言（FLOATING）**
+##### I. 遗言（FLOATING）
 
 "离场"触发效果的价值计算：
 
@@ -2751,7 +2625,7 @@ elif effect.timing_word == WHEN:
 - 适用条件：C.monster_type == PENDULUM 且该遗言触发条件为 FLOAT_DESTROYED_* / FLOAT_SENT_TO_GY / FLOAT_LEAVE_FIELD_ANY 等涉及"从场上离开"的条件
 - 若该灵摆怪兽 additionally 有怪兽效果可从墓地特召自身 → 两条循环路径并存，循环引擎溢价 × 1.3（双路径复用，弹性和续航更强）
 
-**J. 伤害/回复（LP）**
+##### J. 伤害/回复（LP）
 
 | 子类型 | 价值（每 1000 LP） |
 |--------|---------------------|
@@ -2836,7 +2710,7 @@ LP_DAMAGE_value = dynamic_lp_damage / 1000 × 0.3
 5. **复合效果处理**：
    - 若同一效果同时包含 LP_DAMAGE_NEGATE + RECOVER（如"气魄之力"的"伤害变0 + 回收"）→ 分别计分后求和
 
-**K. 攻击力/守备力变化**
+##### K. 攻击力/守备力变化
 
 | 子类型 | 价值（每 500 点） |
 |--------|---------------------|
@@ -2982,7 +2856,7 @@ if scope contains CONTROL:OPPONENT:
    - 在 ICP 聚合时可选择对 estimated 原子应用 ×0.9 的不确定性折扣
    - 若依赖变量涉及对手状态 → ×0.85（对手可反制）
 
-**K1. 等级/阶级变化（LEVEL_CHANGE）**
+##### K1. 等级/阶级变化（LEVEL_CHANGE）
 
 判定边界：怪兽的等级（或阶级）被效果主动改变。区别于"等级作为素材条件"的静态匹配——这是动态的等级操作效果。
 
@@ -3015,7 +2889,7 @@ if scope contains CONTROL:OPPONENT:
 
 ---
 
-**K2. 表示形式变更（BATTLE_POSITION_CHANGE）**
+##### K2. 表示形式变更（BATTLE_POSITION_CHANGE）
 
 判定边界：将场上怪兽的表示形式从攻击表示变为守备表示（或反之），或将怪兽变为里侧守备表示。
 区别于"控制权转移"（TAKE_CONTROL/GIVE_CONTROL）和"去除"（REMOVAL）——表示形式变更不改变怪兽的控制者，也不将怪兽从场上移除。
@@ -3055,7 +2929,7 @@ if scope contains CONTROL:OPPONENT:
 
 ---
 
-**K3. 指示物驱动动态ATK/DEF增益估算（COUNTER_ATK/DEF·P45新增·GAP-19修复）**
+##### K3. 指示物驱动动态ATK/DEF增益估算（COUNTER_ATK/DEF·P45新增·GAP-19修复）
 
 当ATK/DEF增益依赖指示物数量时（如"攻击力上升这张卡的魔力指示物数量×1000"），需要估算期望指示物数量：
 
@@ -3080,7 +2954,7 @@ expected_counters = initial_place + per_turn_accumulation × expected_turns_on_f
 
 ---
 
-**K4. 属性赋予/变更（ATTRIBUTE_CHANGE）**
+##### K4. 属性赋予/变更（ATTRIBUTE_CHANGE）
 
 判定边界：将场上（或墓地/手卡中）怪兽的属性变更为指定属性。区别于"属性作为素材条件"的静态匹配——这是动态的属性操作效果。
 
@@ -3105,7 +2979,7 @@ expected_counters = initial_place + per_turn_accumulation × expected_turns_on_f
 
 ---
 
-**K4. 种族赋予/变更（RACE_CHANGE）**
+##### K5. 种族赋予/变更（RACE_CHANGE）
 
 判定边界：将场上（或墓地中）怪兽的种族变更为指定种族。
 
@@ -3130,7 +3004,7 @@ expected_counters = initial_place + per_turn_accumulation × expected_turns_on_f
 
 ---
 
-**L. 追加攻击**
+##### L. 追加攻击
 
 | 效果 | 价值 |
 |------|------|
@@ -3140,20 +3014,20 @@ expected_counters = initial_place + per_turn_accumulation × expected_turns_on_f
 | PIERCING | 1.0（贯通伤害） |
 | DOUBLE_BATTLE_DAMAGE | 1.0 |
 
-**M. 衍生物（TOKEN）**
+##### M. 衍生物（TOKEN）
 
 | 效果 | 价值（每只） |
 |------|------------|
 | GENERATE_TOKEN_SELF_FIELD | 1.3 |
 | GENERATE_TOKEN_OPPONENT_FIELD | -0.5（给对方送场值） |
 
-**N. 放置指示物（COUNTER）**
+##### N. 放置指示物（COUNTER）
 
 | 效果 | 价值（每个） |
 |------|------------|
 | PLACE_COUNTER | 0.3 |
 
-**O. 叠放为超量素材（ATTACH_AS_XYZ_MATERIAL）**
+##### O. 叠放为超量素材（ATTACH_AS_XYZ_MATERIAL）
 
 判定边界：将满足条件的卡从手卡、场上（表侧表示）、墓地等区域移动到超量怪兽下方作为超量素材。这不是"送去墓地"、不是"除外"、不是"回手/回卡组"，而是一种特殊的跨区域移动。超量素材被取除时不算"从场上离开"，叠放时也不算"离场"（对素材卡而言）。
 
@@ -3194,7 +3068,7 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 - 价值不应等同于 REMOVAL（不是去除），也不等同于 SPECIAL_SUMMON（不是特召）
 - 基准乘数 0.7：叠放的单卡价值低于直接上场/检索，但高于纯堆墓
 
-**EE. 元效果赋予（MetaEffectGrant·P54新增·ARCH-1）**
+##### EE. 元效果赋予（MetaEffectGrant·P54新增·ARCH-1）
 
 | 子类型 | base_value | 说明 |
 |--------|-----------|------|
@@ -3263,7 +3137,7 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 | COST_SKIP_BATTLE_PHASE |  | 见正文 |
 | COST_END_BATTLE_PHASE |  | 见正文 |
 
-**O. 费用（COST）**
+##### O. 费用（COST）
 
 费用是效果发动的代价，在语法上位于"才能发动"之前。所有费用原子默认价值为负。
 
@@ -3416,7 +3290,7 @@ def model_and_cost_targets(cost_text, C):
 - 价值 -0.8/个的推理：取除素材比丢弃手卡（-2.5）代价低，因为素材在召唤时已投入，取除是消耗"弹药"而非额外资源
 - 精细分析：素材多 → 取除成本低（≈ -0.5），素材少 → 取除成本高（≈ -1.0）。默认取中位值 -0.8
 
-**P. 自我空场/空手惩罚**
+##### P. 自我空场/空手惩罚
 
 | 惩罚 | 扣分 |
 |------|------|
@@ -3426,7 +3300,7 @@ def model_and_cost_targets(cost_text, C):
 | SELF_SPIN | -2.5（每1张自己卡回卡组） |
 | DAMAGE_TO_SELF | -0.3 / 1000 LP |
 
-**Q. 效果修饰器 / Rider（附着在其他原子效果上的条件性负面标记）**
+##### Q. 效果修饰器 / Rider（附着在其他原子效果上的条件性负面标记）
 
 Rider 不是独立的原子效果，而是附着在某个正收益原子（通常是 SPECIAL_SUMMON）上的条件性惩罚。它在父原子结算后，当某个后续条件满足时才生效。
 
@@ -5540,3 +5414,43 @@ if re.search(r'取除.*?指示物', text):
 
 ---
 
+
+
+---
+
+## 附录A 真留白 / 已退役 / 未落地 清单
+
+> 这些标注分散在正文各原子行/章节中，这里集中成表便于一眼看到"哪些还没定"。
+> 判定规则：必须跨文档/跨代码查证（acc.md 补充6、atom_catalog、lock_penalties）后才标留白。
+
+| 原子 / 机制 | 状态 | 说明 |
+|---|---|---|
+| `SELF_LP_PAYMENT` | 真留白 | 文档与代码均无值，待补设计 |
+| `LOCK_NO_NS_SS_THIS_TURN` 等 LOCK 自肃 | 双值待裁决 | acc 补充6 SELF_LOCK_PENALTIES（-3.0）与 parser 实现值（4.0）并存 |
+| `LOCK_NO_PENDULUM_SS_AT_ALL` / `LOCK_PENDULUM_SUMMON_ONLY_*` | 双值待裁决 | 同上 |
+| `LP_HALVE` / `LP_DAMAGE_NEGATE` / `LP_DAMAGE_NEGATE_ALL` | 与正文不一致待裁决 | atom_catalog 与正文 §3.2.1 J 数值不同 |
+| `DETACH_XYZ_MATERIAL` | 双值待裁决 | atom_catalog 1.0 vs parser 1.2 |
+| `RIDER_CONDITIONAL_LEAVE_MODIFY` | 死原子 | 仅枚举定义，parser 不提取、scoring 不计分（触发概率两概率无数值） |
+| `CHOOSE_ONE` P(option_usable) 三因子 | 未落地 | 代码实现为 max + flexibility_bonus，未乘选项可用概率 |
+| `equipment_synergy_bonus` | 未实现 | §3.4 聚合公式列出，代码 0 命中 |
+
+**正文中的"定义状态"三态**（见 §0.3）：`见正文` / `值=X（来源）` / `留白`。本表是"留白/双值/未落地"类的集中视图。
+
+
+---
+
+## 附录B 变更史
+
+本文是**迭代产物**。所有历史补丁（P## / 补充## / 裁决）的逐条记录见：
+- `framework/CHANGELOG.md` —— 逐 commit 变更记录
+- `framework/decisions.md` —— 矛盾裁决记录（以代码为事实源）
+
+本文件的重写记录（2026-08-05 可读性重构）：
+- 新增 §0 总览（它算什么 / 阅读地图 / 定义状态三态）。
+- §3.1 数据模型重排为 3.1.1~3.1.6 子节。
+- §3.2 起原子族标记由 `**X.**` 粗体改为 `##### X.` 标题。
+- 修正 `**K4. 属性**` / `**K4. 种族**` 重复编号（第二个 K4 → K5）。
+- 原子目录 / cost 目录表格**字节级原样保留**（sync_check 同步对象）。
+- 补丁号从标题移除，统一归入本附录。
+
+> 未改动任何数值、公式、留白/退役/未落地标注。重写前请与 git 中 `framework/icp.md` 前一版本 diff 核对。
