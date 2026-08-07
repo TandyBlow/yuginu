@@ -62,7 +62,7 @@ def _compute_material_specificity(mr) -> float:
     if mr.archetype_restriction:
         constraint_specificities.append(0.30)
     # 怪兽卡类型约束
-    if mr.required_monster_card_type is not None:
+    if mr.required_monster_card_type != 0:
         constraint_specificities.append(0.50)
     # 同调：调整约束
     if mr.requires_tuner:

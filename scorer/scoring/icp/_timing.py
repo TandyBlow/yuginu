@@ -3,8 +3,9 @@
 import re
 
 from model.card import (
-    Card, CardType, MonsterType, Effect,
+    Card, CardType, Effect,
 )
+from database.card_db import TYPE_LINK
 from probability_tables import (
     TIMING_WINDOW, PROACTIVE_TRIGGERS, DEFAULT_PROACTIVE_CORRECTION, TRIGGER_CONSTRAINT,
     FLOAT_TRIGGER_PROB, FLOAT_TEXT_PATTERNS,
@@ -133,7 +134,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
         else: vul_est = 5.5
         survival *= (vul_est / 10.0)
         # P41-9: 高ATK怪兽→战破概率降低→存活修正向上调整
-        if card.atk and card.atk >= 2500 and card.monster_type != MonsterType.LINK:
+        if card.atk and card.atk >= 2500 and not (card.type_val & TYPE_LINK):
             atk_survival_bonus = min(0.15, (card.atk - 2500) / 3000 * 0.15)
             survival = min(1.0, survival + atk_survival_bonus)
         base = min(primary_prob, survival) * 0.85  # 瓶颈原则 + 复合约束惩罚

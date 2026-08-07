@@ -1,7 +1,7 @@
 """isd_extensions.tribute_helpers — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
 import re
 
 def calculate_tribute_feasibility(required_level: int, deck: list[Card]) -> float:

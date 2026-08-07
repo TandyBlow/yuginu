@@ -2,7 +2,7 @@
 
 from registry.atom_catalog import ATOM_BASE_VALUES as _CATALOG_BASE_VALUES, ATOM_CATALOG
 from utils import clamp, lookup_norm, estimate_variable_cost as _estimate_variable_cost
-from model.card import CardType, MonsterType
+from model.card import CardType
 
 WEIGHTS_WITH_OPPONENT = [0.20, 0.25, 0.30, 0.15, 0.10]   # D₁~D₅
 

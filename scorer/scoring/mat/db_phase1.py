@@ -2,7 +2,8 @@
 
 from math import comb
 import re
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, TrapType
+from model.card import Card, CardType, Effect, TriggerCondition, TrapType
+from database.card_db import TYPE_NORMAL
 from utils import clamp
 
 def _db_phase1(card, opp, profile, ctx, score):
@@ -68,7 +69,7 @@ def _db_phase1(card, opp, profile, ctx, score):
     # 6. 通常怪兽 P38修复：效果无效化对此卡无意义→不加分不扣分
     # spec §6.1 P38: "没有效果可被无效"是中性非适用性，不等于获得主动免疫
     # 对局相性在§6.4 MAT环境修正因子中单独建模
-    if card.monster_type == MonsterType.NORMAL:
+    if card.type_val & TYPE_NORMAL:
         pass  # 中性处理
 
     # 7. 对手威胁密度修正

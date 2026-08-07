@@ -2,7 +2,8 @@
 
 from math import comb
 import re
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, TrapType
+from model.card import Card, CardType, Effect, TriggerCondition, TrapType
+from database.card_db import TYPE_LINK
 from utils import clamp
 
 def _vul_phaseA(card, opp, profile, ctx, score):
@@ -31,7 +32,7 @@ def _vul_phaseA(card, opp, profile, ctx, score):
         score -= opp_bigger * 0.25
 
     # 2. LINK不能守备 (floater豁免) —— IGNITION豁免：跳过
-    is_link = (card.monster_type == MonsterType.LINK)
+    is_link = bool(card.type_val & TYPE_LINK)
     if is_link:
         stat_vul_penalty = 0  # 链接怪兽跳过战斗脆弱性检查（无DEF/守备表示）
         # 链接状态对VUL的动态修正（P22新增）：互相连接/链接状态影响生存能力

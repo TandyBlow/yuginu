@@ -1,7 +1,8 @@
 """_cond_table — 由 acc.py 拆出"""
 import re
 from typing import List, Optional
-from model.card import Card, CardType, MonsterType, TriggerCondition
+from model.card import Card, CardType, TriggerCondition
+from database.card_db import TYPE_SYNCHRO, TYPE_FUSION, TYPE_XYZ
 from utils import clamp
 from ._cond_util import _estimate_scope_density_in_D, matches_card_type_str
 from ._isd_small_b import _detect_implicit_zone_condition
@@ -52,7 +53,7 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
         monster_count = sum(1 for c in deck if c.card_type == CardType.MONSTER)
         if monster_count == 0:
             return 0.0
-        return sum(1 for c in deck if c.monster_type == monster_type) / monster_count
+        return sum(1 for c in deck if c.type_val & monster_type) / monster_count
 
     def _is_region_prefixed(start: int) -> bool:
         """排除"这张卡在手卡/墓地/手卡·墓地/灵摆区存在"或"这张卡在除外状态"区域前缀，
@@ -115,11 +116,11 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
     m = re.search(r'自己场上有(?:超量|XYZ|同调|融合)(?:怪兽)?(?:存在)?的场合才能发动', combined_text)
     if m and not _is_region_prefixed(m.start()):
         if '同调' in m.group(0):
-            d = _summon_type_density(MonsterType.SYNCHRO)
+            d = _summon_type_density(TYPE_SYNCHRO)
         elif '融合' in m.group(0):
-            d = _summon_type_density(MonsterType.FUSION)
+            d = _summon_type_density(TYPE_FUSION)
         else:
-            d = _summon_type_density(MonsterType.XYZ)
+            d = _summon_type_density(TYPE_XYZ)
         total += 1.0 - d * 1.5
     # 特定等级: base = 1.5, relief = p*2.0（p为D中该等级怪兽占比）
     m = re.search(r'自己场上有(\d+)星(?:以上|以下)?的?怪兽(?:存在)?的场合才能发动', combined_text)

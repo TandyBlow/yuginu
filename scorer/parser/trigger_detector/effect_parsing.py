@@ -3,7 +3,7 @@
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, CardType, MonsterType, SpellType, TrapType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, CardType, SpellType, TrapType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 
 def parse_effect_parts(eff: Effect, text: str):
     """§2.6规则4-10: 效果文本分段边界情况

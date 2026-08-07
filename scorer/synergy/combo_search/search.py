@@ -4,7 +4,8 @@ import time
 from collections import deque
 from typing import List, Tuple
 
-from model.card import Card, MonsterType
+from model.card import Card
+from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 from .classify import _has_starter_in_hand
 from .moves import _bfs_generate_moves
@@ -42,9 +43,7 @@ def search_combos(
 
         hand_names = random.sample([c.name for c in deck], min(5, len(deck)))
         deck_names = [c.name for c in deck if c.name not in hand_names]
-        extra_names = [c.name for c in deck if c.monster_type in (
-            MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
-        )]
+        extra_names = [c.name for c in deck if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)]
 
         # 剪枝策略1：只考虑可检索的起手（至少含1张Starter）
         if not _has_starter_in_hand(hand_names, deck):

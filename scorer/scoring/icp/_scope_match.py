@@ -5,6 +5,8 @@ from typing import List
 from model.card import (
     Card, CardType, ScopeCondition,
 )
+from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
+                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
 
 
 def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
@@ -50,17 +52,21 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
         return False
     elif st in ("MONSTER_CARD_TYPE", "MONSTER_CARD_TYPE_SINGLE"):
         # spec line 9195-9208: MONSTER_CARD_TYPE中文→枚举映射
-        if X.monster_type is None:
+        if not (X.type_val & TYPE_MONSTER):
             return False
-        MONSTER_TYPE_CN_TO_ENUM = {
-            "通常怪兽": "NORMAL", "效果怪兽": "EFFECT",
-            "融合怪兽": "FUSION", "同调怪兽": "SYNCHRO",
-            "超量怪兽": "XYZ", "链接怪兽": "LINK",
-            "连接怪兽": "LINK", "仪式怪兽": "RITUAL",
-            "灵摆怪兽": "PENDULUM",
+        MONSTER_TYPE_CN_TO_BIT = {
+            "通常怪兽": TYPE_NORMAL, "效果怪兽": TYPE_EFFECT,
+            "融合怪兽": TYPE_FUSION, "同调怪兽": TYPE_SYNCHRO,
+            "超量怪兽": TYPE_XYZ, "链接怪兽": TYPE_LINK,
+            "连接怪兽": TYPE_LINK, "仪式怪兽": TYPE_RITUAL,
+            "灵摆怪兽": TYPE_PENDULUM,
+            "NORMAL": TYPE_NORMAL, "EFFECT": TYPE_EFFECT,
+            "FUSION": TYPE_FUSION, "SYNCHRO": TYPE_SYNCHRO,
+            "XYZ": TYPE_XYZ, "LINK": TYPE_LINK,
+            "RITUAL": TYPE_RITUAL, "PENDULUM": TYPE_PENDULUM,
         }
-        enum_value = MONSTER_TYPE_CN_TO_ENUM.get(sv, sv.upper())
-        return X.monster_type.name == enum_value
+        bit = MONSTER_TYPE_CN_TO_BIT.get(sv, 0)
+        return bool(X.type_val & bit)
     elif st == "ABILITY":
         ability_map = {
             'SPIRIT': X.is_spirit, 'TUNER': X.is_tuner,

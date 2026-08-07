@@ -3,10 +3,11 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
+    Card, CardType, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
+from database.card_db import TYPE_FUSION, TYPE_LINK
 
 
 def _classify_material_roles(card, deck, roles):
@@ -39,7 +40,7 @@ def _classify_material_roles(card, deck, roles):
 
     # ============ R17: FusionPayout ============
     # §5.5 R17: FUSION + ON_FUSION_SUMMON + 2+ types of output
-    if card.monster_type and card.monster_type.name == "FUSION":
+    if card.type_val & TYPE_FUSION:
         for e in card.effects:
             if e.trigger_condition == TriggerCondition.ON_FUSION_SUMMON:
                 payout_types = set()
@@ -60,7 +61,7 @@ def _classify_material_roles(card, deck, roles):
     #   a. 素材转化+去除：ON_LINK_SUMMON + REMOVAL ≥ 1 + specificity ≥ 0.4（素材要求不苛刻）
     #   b. 素材转化+资源：ON_LINK_SUMMON + DRAW/SEARCH/RECOVER ≥ 1
     _lc_removal_types = {"DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"}
-    if card.monster_type and card.monster_type.name == "LINK" and card.link_rating and card.link_rating <= 3:
+    if card.type_val & TYPE_LINK and card.link_rating and card.link_rating <= 3:
         for e in card.effects:
             if e.trigger_condition == TriggerCondition.ON_LINK_SUMMON:
                 # 条件a：去除 + 素材要求不苛刻（specificity ≥ 0.4）

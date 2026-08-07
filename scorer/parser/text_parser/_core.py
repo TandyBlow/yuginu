@@ -3,7 +3,7 @@
 import re
 from typing import Dict, List, Optional
 from model.card import (
-    Card, CardType, MonsterType, SpellType, Effect, TriggerCondition,
+    Card, CardType, SpellType, Effect, TriggerCondition,
     FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
@@ -27,6 +27,7 @@ from parser.cost_extractor import extract_costs
 from parser.lock_extractor import extract_locks
 from parser.legacy_parser import apply_legacy_fallback
 from parser.meta_effect_detector import detect_passive_meta_grant
+from database.card_db import TYPE_NORMAL, TYPE_PENDULUM
 
 from ._text_utils import _normalize_newlines, _filter_psct_notes
 from ._preamble import _strip_preamble
@@ -59,9 +60,9 @@ _NORMAL_FLAVOR_PRESCAN_RE = re.compile(
 def segment_effects(card: Card) -> List[Effect]:
     """主入口：将卡片效果文本分段并解析为Effect对象列表
 
-    P57-ARCH-1: 同时解析怪兽效果(monster_text)和灵摆效果(pendulum_text)
+    同时解析怪兽效果(monster_text)和灵摆效果(pendulum_text)
 
-    P53-ARCH-7: 检测并填充stat_resolution_path（"?" ATK/DEF的状态解析链路）
+    检测并填充stat_resolution_path（"?" ATK/DEF的状态解析链路）
     """
     # === 解析怪兽效果文本 ===
     text = _extract_pendulum_text(card)
@@ -120,14 +121,14 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
     # 若命中任意关键词（极罕见——如比喻描述含"破坏"等词）→ 照常分段，
     # 但强制 trigger_condition = UNKNOWN，交由原子提取决定，至少保留审查机会
     _normal_flavor_prescan_hit = False
-    if card.monster_type == MonsterType.NORMAL and src == ActivationSource.MONSTER_TEXT:
+    if card.type_val & TYPE_NORMAL and src == ActivationSource.MONSTER_TEXT:
         if not _NORMAL_FLAVOR_PRESCAN_RE.search(text):
             return []
         _normal_flavor_prescan_hit = True
 
     # P??-FIX: Pendulum Normal Monsters with flavor text (marked by 【怪兽描述】)
     # treat them like Normal Monsters — return 0 monster effects.
-    if (card.monster_type == MonsterType.PENDULUM
+    if (card.type_val & TYPE_PENDULUM
         and src == ActivationSource.MONSTER_TEXT
         and '【怪兽描述】' in text):
         return []

@@ -1,7 +1,8 @@
 """entrypoint — 由 coherence.py 拆出"""
 
 from typing import Dict, List, Optional, Tuple
-from model.card import Card, CardType, MonsterType, TriggerCondition
+from model.card import Card, CardType, TriggerCondition
+from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 from .checks import _check_extra_deck_accessibility, _check_tribute_accessibility
 
@@ -58,7 +59,7 @@ def _check_normal_summon_competition(deck: List[Card]) -> Tuple[float, dict]:
             free_monsters.append(c.name)
             continue
         # 额外卡组怪兽不占通召
-        if c.monster_type and c.monster_type.name in ('FUSION', 'SYNCHRO', 'XYZ', 'LINK'):
+        if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
             free_monsters.append(c.name)
             continue
         # 不能通常召唤 → 不算通召竞争者

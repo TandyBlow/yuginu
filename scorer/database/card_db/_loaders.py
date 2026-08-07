@@ -1,7 +1,5 @@
-"""_loaders — 由 card_db.py 拆出"""
-
-
 def _impl_resolve_alias(self, card_id: int):
+    """把异画解析到原画"""
     cur = self.conn.execute("SELECT alias FROM datas WHERE id=?", (card_id,))
     row = cur.fetchone()
     if row and row[0] != 0:

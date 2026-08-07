@@ -3,7 +3,6 @@
 from dataclasses import dataclass, field
 from typing import Optional, List
 from enum import Enum, auto
-from ._enums_base import MonsterType
 from ._enums_field import RelationalConstraintType
 from ._dataclass_scopes import ScopeCondition, RelationalConstraint
 from ._helpers import _compute_material_specificity
@@ -56,8 +55,8 @@ class MaterialRequirement:
     # P28: 等级范围约束（融合/同调素材）
     level_min: int | None = None        # 最小等级（如"5星以上"→5）
     level_max: int | None = None        # 最大等级（如"4星以下"→4）
-    # P28: 怪兽卡类型约束（链接/同调）
-    required_monster_card_type: MonsterType | None = None
+    # P28: 怪兽卡类型约束（链接/同调）——TYPE_* 位值，0=无类型要求
+    required_monster_card_type: int = 0
     # P28: 关系约束（链接素材"卡名不同"等）
     relational_constraints: list[RelationalConstraint] = field(default_factory=list)
     # P28: "至少1只必须满足"约束（如"包含「字段」怪兽"）

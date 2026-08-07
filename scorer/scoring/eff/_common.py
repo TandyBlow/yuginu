@@ -3,7 +3,7 @@
 import re
 from typing import Optional
 
-from model.card import Card, CardType, MonsterType, TrapType, TriggerCondition
+from model.card import Card, CardType, TrapType, TriggerCondition
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 

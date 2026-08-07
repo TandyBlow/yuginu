@@ -4,7 +4,8 @@ import sys, re
 sys.path.insert(0, '.')
 from database.card_db import CardDatabase
 from parser.text_parser import segment_effects
-from model.card import TriggerCondition, CardType, MonsterType
+from model.card import TriggerCondition, CardType
+from database.card_db import TYPE_NORMAL
 
 db = CardDatabase('../cards.cdb', '../strings.conf')
 
@@ -19,8 +20,7 @@ for row in cur:
     if not card: continue
     
     # Skip normal monsters (no effects expected)
-    if card.monster_type == MonsterType.NORMAL: continue
-    if card.monster_type and card.monster_type.name == 'NORMAL': continue
+    if card.type_val & TYPE_NORMAL: continue
     
     try:
         card.effects = segment_effects(card)

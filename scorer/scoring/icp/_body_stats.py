@@ -4,8 +4,9 @@ import re
 from typing import List, Optional
 
 from model.card import (
-    Card, MonsterType, AtomEffect, Rider,
+    Card, AtomEffect, Rider,
 )
+from database.card_db import TYPE_RITUAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from probability_tables import (
     ATK_NORM, DEF_NORM, LEVEL_NORMALIZATION, STAT_EXPECT,
 )
@@ -63,9 +64,8 @@ def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck:
                 total_checked += 1
                 # 检查是否有召唤条件限制
                 has_restriction = (
-                    card_in_deck.monster_type in [MonsterType.RITUAL, MonsterType.FUSION,
-                                                  MonsterType.SYNCHRO, MonsterType.XYZ,
-                                                  MonsterType.LINK]
+                    card_in_deck.type_val & (TYPE_RITUAL | TYPE_FUSION |
+                                             TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
                     or card_in_deck.cannot_be_special_summoned
                     or card_in_deck.cannot_be_normal_summoned
                     or '才能从额外卡组特殊召唤' in card_in_deck.effect_text

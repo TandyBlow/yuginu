@@ -1,19 +1,18 @@
 """checks — 由 coherence.py 拆出"""
 
 from typing import Dict, List, Optional, Tuple
-from model.card import Card, CardType, MonsterType, TriggerCondition
+from model.card import Card, CardType, TriggerCondition
+from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, determine_monster_type
 
 def _check_extra_deck_accessibility(deck: List[Card]) -> Tuple[float, dict]:
     """
     检查额外卡组每张卡是否能在当前主卡组中被实际召唤。
     """
     main_deck = [c for c in deck if c.card_type == CardType.MONSTER
-                 and not (c.monster_type and c.monster_type.name in
-                          ('FUSION', 'SYNCHRO', 'XYZ', 'LINK'))]
+                 and not (c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))]
 
     extra_deck = [c for c in deck
-                  if c.monster_type and c.monster_type.name in
-                  ('FUSION', 'SYNCHRO', 'XYZ', 'LINK')]
+                  if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)]
 
     if not extra_deck:
         return 10.0, {'extra_count': 0, 'summonable': 0, 'issues': []}
@@ -44,7 +43,7 @@ def _check_extra_deck_accessibility(deck: List[Card]) -> Tuple[float, dict]:
     issues = []
 
     for ed_card in extra_deck:
-        mt = ed_card.monster_type.name if ed_card.monster_type else ''
+        mt = determine_monster_type(ed_card.type_val) or ''
         ok = False
 
         if mt == 'FUSION':
@@ -120,7 +119,7 @@ def _check_tribute_accessibility(deck: List[Card]) -> Tuple[float, dict]:
     for c in deck:
         if c.card_type != CardType.MONSTER:
             continue
-        if c.monster_type and c.monster_type.name in ('FUSION', 'SYNCHRO', 'XYZ', 'LINK'):
+        if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
             continue
         if c.cannot_be_normal_summoned:
             continue

@@ -3,13 +3,14 @@
 import re
 from typing import Dict, List, Optional
 from model.card import (
-    Card, CardType, MonsterType, SpellType, Effect, TriggerCondition,
+    Card, CardType, SpellType, Effect, TriggerCondition,
     FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
     ScopeCondition, SummonMaterialCondition,
     RelationalConstraint, RelationalConstraintType, MaterialRequirement,
 )
+from database.card_db import TYPE_SYNCHRO, TYPE_FUSION, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM
 T = TriggerCondition  # shorthand
 
 def __extract_material_synchro(text: str):
@@ -38,13 +39,13 @@ def __extract_material_synchro(text: str):
         if m.group(4):
             monster_type_str = m.group(4)
             type_map = {
-                '同调': MonsterType.SYNCHRO, '融合': MonsterType.FUSION, '超量': MonsterType.XYZ,
-                '链接': MonsterType.LINK, '灵摆': MonsterType.PENDULUM, '仪式': MonsterType.RITUAL,
+                '同调': TYPE_SYNCHRO, '融合': TYPE_FUSION, '超量': TYPE_XYZ,
+                '链接': TYPE_LINK, '灵摆': TYPE_PENDULUM, '仪式': TYPE_RITUAL,
             }
-            for kw, enum_val in type_map.items():
+            for kw, type_bit in type_map.items():
                 if kw in monster_type_str:
-                    req.required_monster_card_type = enum_val
-                    if enum_val in (MonsterType.SYNCHRO, MonsterType.FUSION, MonsterType.XYZ, MonsterType.LINK):
+                    req.required_monster_card_type = type_bit
+                    if type_bit & (TYPE_SYNCHRO | TYPE_FUSION | TYPE_XYZ | TYPE_LINK):
                         req.requires_extra_deck_monster = True
                         req.extra_deck_material_count += 1
                     break
@@ -58,12 +59,12 @@ def __extract_material_synchro(text: str):
         arch_m = re.search(r'「([^」]+)」', after)
         if arch_m and not req.archetype_restriction:
             req.archetype_restriction = arch_m.group(1)
-        for kw, enum_val in [('同调怪兽', MonsterType.SYNCHRO), ('融合怪兽', MonsterType.FUSION),
-                              ('超量怪兽', MonsterType.XYZ), ('链接怪兽', MonsterType.LINK),
-                              ('灵摆怪兽', MonsterType.PENDULUM), ('仪式怪兽', MonsterType.RITUAL)]:
-            if kw in after and req.required_monster_card_type is None:
-                req.required_monster_card_type = enum_val
-                if enum_val in (MonsterType.SYNCHRO, MonsterType.FUSION, MonsterType.XYZ, MonsterType.LINK):
+        for kw, type_bit in [('同调怪兽', TYPE_SYNCHRO), ('融合怪兽', TYPE_FUSION),
+                              ('超量怪兽', TYPE_XYZ), ('链接怪兽', TYPE_LINK),
+                              ('灵摆怪兽', TYPE_PENDULUM), ('仪式怪兽', TYPE_RITUAL)]:
+            if kw in after and req.required_monster_card_type == 0:
+                req.required_monster_card_type = type_bit
+                if type_bit & (TYPE_SYNCHRO | TYPE_FUSION | TYPE_XYZ | TYPE_LINK):
                     req.requires_extra_deck_monster = True
                     req.extra_deck_material_count += 1
                 break

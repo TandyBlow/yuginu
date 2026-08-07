@@ -2,6 +2,7 @@
 from typing import List, Optional
 
 from registry.atom_catalog import ATOM_CATALOG
+from database.card_db import TYPE_MONSTER, TYPE_RITUAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 # §8.2 终场阻抗 atom 判定：读 atom_catalog 的 category（单一数据源），
 # 避免硬编码 atom 名单与 catalog 脱节。base_value>0 排除自伤类 removal
@@ -80,8 +81,8 @@ def _check_single_scope(scope, target_card):
         return True
     elif st == "EXACT_NAME" and sv == target_card.name:
         return True
-    elif st == "MONSTER_CARD_TYPE_SINGLE" and target_card.monster_type:
-        tm = {'RITUAL':'RITUAL','FUSION':'FUSION','SYNCHRO':'SYNCHRO','XYZ':'XYZ','LINK':'LINK'}
-        if sv == tm.get(target_card.monster_type.name, ''):
+    elif st == "MONSTER_CARD_TYPE_SINGLE" and (target_card.type_val & TYPE_MONSTER):
+        tm = {'RITUAL':TYPE_RITUAL,'FUSION':TYPE_FUSION,'SYNCHRO':TYPE_SYNCHRO,'XYZ':TYPE_XYZ,'LINK':TYPE_LINK}
+        if target_card.type_val & tm.get(sv, 0):
             return True
     return False

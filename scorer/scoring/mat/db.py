@@ -2,7 +2,9 @@
 
 from math import comb
 import re
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, TrapType
+from model.card import Card, CardType, Effect, TriggerCondition, TrapType
+from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
+                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
 from utils import clamp
 
 from .db_phase1 import _db_phase1
@@ -70,25 +72,18 @@ def _db_phase2(card, opp, profile, ctx, score):
             # 检查source_filter——若保护仅覆盖特定来源，且对手阻抗不属于该来源，bypass降低
             if prot.source_filter == "EXTRA_DECK_MONSTER":
                 # 保护仅针对额外卡组怪兽→主卡组怪兽的阻抗不触发保护
-                extra_deck_ratio = sum(1 for c in opp if c.monster_type in (
-                    MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ,
-                    MonsterType.LINK, MonsterType.RITUAL
-                )) / max(len(opp), 1)
+                extra_deck_ratio = sum(1 for c in opp if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL)) / max(len(opp), 1)
                 score -= (1.0 - extra_deck_ratio) * 0.5
             elif prot.source_filter == "MAIN_DECK_MONSTER":
-                main_deck_ratio = sum(1 for c in opp if c.monster_type and c.monster_type.name in (
-                    'NORMAL', 'EFFECT', 'PENDULUM', 'TOKEN'
-                )) / max(len(opp), 1)
+                main_deck_ratio = sum(1 for c in opp if (c.type_val & TYPE_MONSTER)
+                                      and not (c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL))) / max(len(opp), 1)
                 score -= (1.0 - main_deck_ratio) * 0.5
             elif prot.source_filter == "OPPONENT_EXTRA_DECK_MONSTER":
                 # 精确覆盖对方额外卡组怪兽（spec: bypass_value=1.5）
                 # 公式: DB += bypass_value × expected_hand_prob × count_in_O / 3
                 bypass_value = 1.5
                 # count_in_O: 对方额外卡组怪兽数量
-                count_in_O = sum(1 for c in opp if c.monster_type in (
-                    MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ,
-                    MonsterType.LINK
-                ))
+                count_in_O = sum(1 for c in opp if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))
                 # duration 影响：若保护已过期，bypass 降低
                 if prot.duration == "THIS_TURN":
                     bypass_value *= 0.5  # 仅在融合召唤回合有效
@@ -136,7 +131,7 @@ def _db_phase3(card, opp, profile, ctx, score):
     # === P41-11新增·仪式召唤出场前干扰窗口（Pre-Summon Disruption Window） ===
     # 仪式召唤是多阶段过程：发动仪式魔法→支付cost→仪式召唤，
     # 任一阶段被反制则C无法出场。当前DB仅评估"C在场时的贯穿力"。
-    if card.monster_type == MonsterType.RITUAL and card.ritual_spell_required:
+    if card.type_val & TYPE_RITUAL and card.ritual_spell_required:
         # 对手有NEGATE_SUMMON或NEGATE_ACTIVATION效果且spell_speed≥3 → 可反制仪式召唤
         ritual_interference_count = 0
         for o_card in opp:

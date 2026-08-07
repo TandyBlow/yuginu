@@ -12,7 +12,8 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='repla
 
 from database.card_db import CardDatabase
 from parser.text_parser import segment_effects
-from model.card import TriggerCondition as TC, CardType, MonsterType
+from model.card import TriggerCondition as TC, CardType
+from database.card_db import TYPE_NORMAL
 
 db = CardDatabase('cards.cdb', 'strings.conf')
 
@@ -29,7 +30,7 @@ for i, cid in enumerate(all_ids):
     card = db.get_card(cid)
     if not card or not card.effect_text.strip():
         continue
-    if card.monster_type == MonsterType.NORMAL:
+    if card.type_val & TYPE_NORMAL:
         continue  # 通常怪兽无效果文本
 
     try:
@@ -124,7 +125,7 @@ print(f"{'='*70}")
 total_cards_with_effects = sum(1 for cid in all_ids
                                 if (c := db.get_card(cid))
                                 and c.effect_text.strip()
-                                and c.monster_type != MonsterType.NORMAL)
+                                and not (c.type_val & TYPE_NORMAL))
 
 total_anomaly_cards = len(set(
     cid for k, v in anomalies.items() for _, cid, *_ in v
@@ -181,7 +182,7 @@ for cid in all_ids:
     card = db.get_card(cid)
     if not card or not card.effect_text.strip():
         continue
-    if card.monster_type == MonsterType.NORMAL:
+    if card.type_val & TYPE_NORMAL:
         continue
     try:
         for eff in segment_effects(card):

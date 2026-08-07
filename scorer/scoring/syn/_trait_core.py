@@ -3,10 +3,11 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
+    Card, CardType, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
+from database.card_db import TYPE_SYNCHRO, TYPE_XYZ
 
 from ._trait_bonus import _trait_archetype_synergy_bonus, _trait_apply_scarcity_bonus, _trait_apply_ability_tag_penalty
 from ._trait_penalty import _trait_apply_field_cycle_penalty, _trait_apply_lone_attacker_discount
@@ -49,8 +50,6 @@ def _extract_delta_level(card_obj):
 
 
 def _trait_overlap_core(card, deck, card_db):
-    from model.card import MonsterType
-
     D_size = len(deck)
     if D_size <= 1:
         return 0.0
@@ -75,8 +74,7 @@ def _trait_overlap_core(card, deck, card_db):
     # 收集D中的调整怪兽和非调整怪兽（用于LEVEL_CHANGE_SELF路径）
     d_tuners = [X for X in deck if X.name != card.name and X.is_tuner and X.level is not None]
     d_synchros = [X for X in deck if X.name != card.name
-                  and X.monster_type is not None
-                  and X.monster_type.name == "SYNCHRO"
+                  and X.type_val & TYPE_SYNCHRO
                   and X.level is not None]
 
     # ==================== 主循环 ====================
@@ -112,8 +110,7 @@ def _trait_overlap_core(card, deck, card_db):
             if X2.name == card.name:
                 continue
             if X2.is_tuner or (
-                X2.monster_type is not None
-                and X2.monster_type.name in {"SYNCHRO", "XYZ"}
+                X2.type_val & (TYPE_SYNCHRO | TYPE_XYZ)
             ):
                 total_overlap += 0.3
 

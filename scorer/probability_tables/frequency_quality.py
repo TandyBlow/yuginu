@@ -2,7 +2,7 @@
 
 from registry.atom_catalog import ATOM_BASE_VALUES as _CATALOG_BASE_VALUES, ATOM_CATALOG
 from utils import clamp, lookup_norm, estimate_variable_cost as _estimate_variable_cost
-from model.card import CardType, MonsterType
+from model.card import CardType
 
 SPELL_SPEED: dict[int, float] = {0: 1.0, 1: 1.0, 2: 1.3, 3: 1.5}
 

@@ -1,7 +1,8 @@
 """isd_extensions.gy_path — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from database.card_db import TYPE_MONSTER, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 import re
 
 def _card_has_protection_from(C: Card, protection_type: str) -> bool:
@@ -103,7 +104,7 @@ def calculate_gy_path_reachability(card: Card, deck: list[Card]) -> float:
         gy_path_raw += 6.0
 
     # 可作为链接素材（任何怪兽都可以作为链接素材使用）
-    if card.monster_type is not None:
+    if card.type_val & TYPE_MONSTER:
         gy_path_raw += 5.0
 
     # 调整怪兽
@@ -126,8 +127,7 @@ def calculate_gy_path_reachability(card: Card, deck: list[Card]) -> float:
     # --- 扣分项 ---
 
     # 额外怪兽ATK≥2500
-    if card.monster_type in (MonsterType.FUSION, MonsterType.SYNCHRO,
-                              MonsterType.XYZ, MonsterType.LINK):
+    if card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         if card.atk is not None and card.atk >= 2500:
             gy_path_raw -= 1.5
 

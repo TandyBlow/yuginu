@@ -3,7 +3,8 @@
 import re
 from typing import Optional
 
-from model.card import Card, CardType, MonsterType, TrapType, TriggerCondition
+from model.card import Card, CardType, TrapType, TriggerCondition
+from database.card_db import TYPE_NORMAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 from probability_tables import STAT_EXPECT
 
@@ -75,9 +76,7 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
         implicit_cost = 0.0
 
     # 额外卡组出场成本（素材消耗 + 额外卡组稀缺位负担）
-    if card.card_type == CardType.MONSTER and card.monster_type in (
-        MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
-    ):
+    if card.card_type == CardType.MONSTER and card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         implicit_cost += 2.5
 
     total_cost += implicit_cost
@@ -120,17 +119,14 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     raw_cost_flat += _calculate_tribute_cost(card)
 
     # P40-2: stat_opportunity_cost
-    if (card.monster_type == MonsterType.NORMAL
+    if (card.type_val & TYPE_NORMAL
         and card.requires_normal_summon
         and card.level is not None and card.level <= 4):
         raw_cost_flat += calculate_stat_opportunity_cost(card)
 
     # P22: extra_deck_slot_cost
     if (card.card_type == CardType.MONSTER
-        and card.monster_type in {
-            MonsterType.FUSION, MonsterType.SYNCHRO,
-            MonsterType.XYZ, MonsterType.LINK
-        }):
+        and card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         raw_cost_flat += calculate_extra_deck_slot_cost(card)
 
     # P56-FIX-4: named_card_slot_cost

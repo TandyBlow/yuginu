@@ -1,6 +1,7 @@
 """_to — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from model.card import TriggerCondition
+from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 from ._scope_match import _card_in_atom_scope
 
@@ -90,8 +91,7 @@ def _calc_to(card, deck):
         # 已处理过此X，跳出外层
         continue
     # 额外卡组怪兽 + ISD < 6 → 素材更安全出场加权
-    ed_types = {"FUSION", "SYNCHRO", "XYZ", "LINK"}
-    if card.monster_type and card.monster_type.name in ed_types:
+    if card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         from scoring.acc import _calculate_isd
         card_isd = _calculate_isd(card, deck)
         if card_isd < 6.0:
@@ -142,7 +142,7 @@ def _calc_to(card, deck):
                         for synchro in deck:
                             if synchro.name == card.name:
                                 continue
-                            if synchro.monster_type and synchro.monster_type.name == "SYNCHRO":
+                            if synchro.type_val & TYPE_SYNCHRO:
                                 synchro_icp = sum(
                                     abs(a.base_value)
                                     for syn_eff in synchro.effects

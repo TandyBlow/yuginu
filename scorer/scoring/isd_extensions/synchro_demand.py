@@ -1,7 +1,9 @@
 """isd_extensions.synchro_demand — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
+                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
 import re
 
 def find_synchro_combinations(card: Card, deck: list[Card]) -> float:
@@ -9,7 +11,7 @@ def find_synchro_combinations(card: Card, deck: list[Card]) -> float:
     若D中有怪兽具有MATERIAL_ROLE_FLEX原子（可当作非调整使用），
     则为同调怪兽提供等效非调整素材供给，降低出场难度。
     """
-    if not (card.monster_type and card.monster_type.name == 'SYNCHRO'):
+    if not (card.type_val & TYPE_SYNCHRO):
         return 0.0
     # 查找D中具有MATERIAL_ROLE_FLEX的怪兽
     flex_providers = [
@@ -48,7 +50,7 @@ def synchro_material_availability(card: Card, deck: list[Card]) -> float:
     （N 起于 material_requirement.min_count-1，至多 N+1 只非调整）。
     任一组合可达 → 返回 1.0（素材可凑）；否则 0.0（难出场）。
     """
-    if not (card.monster_type and card.monster_type.name == 'SYNCHRO'):
+    if not (card.type_val & TYPE_SYNCHRO):
         return 0.0
     target = card.level or 0
     if target <= 1:
@@ -94,14 +96,18 @@ def _cost_scope_matches_card(scope_type: str, scope_value: str, card: Card) -> b
         return card.card_type.name == scope_value
     if scope_type in ('MONSTER_CARD_TYPE', 'MONSTER_CARD_TYPE_SINGLE'):
         MONSTER_MAP = {
-            '通常怪兽': 'NORMAL', '效果怪兽': 'EFFECT',
-            '融合怪兽': 'FUSION', '同调怪兽': 'SYNCHRO',
-            '超量怪兽': 'XYZ', '链接怪兽': 'LINK',
-            '连接怪兽': 'LINK', '仪式怪兽': 'RITUAL',
-            '灵摆怪兽': 'PENDULUM',
+            '通常怪兽': TYPE_NORMAL, '效果怪兽': TYPE_EFFECT,
+            '融合怪兽': TYPE_FUSION, '同调怪兽': TYPE_SYNCHRO,
+            '超量怪兽': TYPE_XYZ, '链接怪兽': TYPE_LINK,
+            '连接怪兽': TYPE_LINK, '仪式怪兽': TYPE_RITUAL,
+            '灵摆怪兽': TYPE_PENDULUM,
+            'NORMAL': TYPE_NORMAL, 'EFFECT': TYPE_EFFECT,
+            'FUSION': TYPE_FUSION, 'SYNCHRO': TYPE_SYNCHRO,
+            'XYZ': TYPE_XYZ, 'LINK': TYPE_LINK,
+            'RITUAL': TYPE_RITUAL, 'PENDULUM': TYPE_PENDULUM,
         }
-        enum_val = MONSTER_MAP.get(scope_value, scope_value.upper())
-        return card.monster_type is not None and card.monster_type.name == enum_val
+        bit = MONSTER_MAP.get(scope_value, 0)
+        return bool(card.type_val & TYPE_MONSTER) and bool(card.type_val & bit)
     if scope_type == 'ANY_MONSTER':
         return card.card_type.name == 'MONSTER'
     if scope_type == 'ANY_CARD':

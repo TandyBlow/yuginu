@@ -1,27 +1,20 @@
 Total cards checked: 2000
-Total anomalies: 19
+Total anomalies: 11
 
-=== Costs but no atoms: 5 cards ===
+=== Costs but no atoms: 4 cards ===
   [4906301] 死灵守卫者: Costs but no atoms: ['COST_BANISH_SELF_FROM_GY']
   [5786513] 时间沉默: Costs but no atoms: ['COST_BANISH_SELF_FROM_GY']
-  [6133894] 大魔王 魔杰拉: Costs but no atoms: ['COST_DISCARD']
   [11159464] 霍普异虫: Costs but no atoms: ['COST_SEND_TO_GY']
   [12183332] 霰弹式洗牌: Costs but no atoms: ['COST_LP']
 
-=== Pendulum text but zero pendulum_effects: 4 cards ===
-  [10117149] 文具电子人005: Pendulum text but zero pendulum_effects
-  [10117149] 文具电子人005: Pendulum text but zero pendulum_effects
-  [10117149] 文具电子人005: Pendulum text but zero pendulum_effects
-  [10117149] 文具电子人005: Pendulum text but zero pendulum_effects
-
-=== UNKNOWN+atoms(0.8): 1 cards ===
-  [102380] 熔岩魔神: UNKNOWN+atoms(0.8): ['SS_SELF_FROM_HAND']
+=== UNKNOWN+atoms(1.5): 1 cards ===
+  [1340142] 异响鸣之神奏-星光天魔: UNKNOWN+atoms(1.5): ['MULTI_ATTACK']
 
 === UNKNOWN+atoms(1.1): 1 cards ===
   [2461031] 甲虫装机 瓢虫: UNKNOWN+atoms(1.1): ['ATK_GAIN_WHILE_ON_FIELD', 'DEF_GAIN', 'LEVEL_CHANGE_SELF']
 
-=== UNKNOWN+atoms(7.5): 1 cards ===
-  [10000090] 太阳神之翼神龙-不死鸟: UNKNOWN+atoms(7.5): ['LOCK_NO_SS_AT_ALL', 'ANTI_CHAIN']
+=== UNKNOWN+atoms(5.0): 1 cards ===
+  [6165656] 混沌No.88 机关傀儡-灾厄狮子: UNKNOWN+atoms(5.0): ['ALT_WIN_CONDITION']
 
 === UNKNOWN+atoms(2.0): 1 cards ===
   [10189126] 假面魔道士: UNKNOWN+atoms(2.0): ['DRAW_PURE']
@@ -32,15 +25,6 @@ Total anomalies: 19
 === UNKNOWN+atoms(4.3): 1 cards ===
   [11324436] 电蛇: UNKNOWN+atoms(4.3): ['DRAW_PURE', 'MILL_HAND']
 
-=== UNKNOWN+atoms(1.2): 1 cards ===
-  [11496832] 巴哥犬君主: UNKNOWN+atoms(1.2): ['SEARCH_ANY_CARD']
-
-=== UNKNOWN+atoms(2.7): 1 cards ===
-  [11496832] 巴哥犬君主: UNKNOWN+atoms(2.7): ['RECOVER_TO_HAND', 'SEARCH_ANY_CARD']
-
 === UNKNOWN+atoms(2.5): 1 cards ===
   [11743119] 同盟骑手: UNKNOWN+atoms(2.5): ['TAKE_CONTROL_FROM_OPPONENT']
-
-=== UNKNOWN+atoms(0.6): 1 cards ===
-  [12510878] 天空勇士 尼奥珀耳修斯: UNKNOWN+atoms(0.6): ['ATK_GAIN_WHILE_ON_FIELD', 'DEF_GAIN']
 

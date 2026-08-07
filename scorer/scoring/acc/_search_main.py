@@ -2,7 +2,8 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, CardType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_PENDULUM
 from utils import clamp
 import re
 from ._search_util import _search_cn_card_type_matches, _search_scope_allows_card_type, _search_scope_matches_card
@@ -75,10 +76,9 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
     # ===== 额外卡组怪兽EDA集成 =====
     is_extra_monster = (
         card.card_type == CardType.MONSTER
-        and card.monster_type in (MonsterType.FUSION, MonsterType.SYNCHRO,
-                                   MonsterType.XYZ, MonsterType.LINK)
+        and card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
     )
-    is_pendulum = card.monster_type == MonsterType.PENDULUM
+    is_pendulum = card.type_val & TYPE_PENDULUM
     has_pendulum_scale = (
         is_pendulum
         and getattr(card, 'pendulum_scale', None) is not None

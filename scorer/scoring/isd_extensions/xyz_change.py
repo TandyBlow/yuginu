@@ -1,7 +1,8 @@
 """isd_extensions.xyz_change — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from database.card_db import TYPE_XYZ
 import re
 
 _XYZ_CHANGE_PATTERNS = [
@@ -89,10 +90,10 @@ def counter_atk_estimate(card: Card, deck: list[Card]) -> float:
 
 def xyz_overlay_alternative_isd(card: Card, deck: list[Card]) -> float:
     """超量怪兽可以通过叠放在同阶级怪兽上来出场（混沌超量等）"""
-    if not (card.monster_type and card.monster_type.name == 'XYZ'): return 0.0
+    if not (card.type_val & TYPE_XYZ): return 0.0
     bonus = 0.0
     for other in deck:
-        if other.monster_type and other.monster_type.name == 'XYZ':
+        if other.type_val & TYPE_XYZ:
             if other.rank == card.rank:
                 bonus += 0.6
             elif other.rank and card.rank and abs(other.rank - card.rank) == 1:

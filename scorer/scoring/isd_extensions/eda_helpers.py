@@ -1,7 +1,9 @@
 """isd_extensions.eda_helpers — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
+                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
 import re
 
 def _eda_scope_matches(atom: AtomEffect, card: Card) -> bool:
@@ -52,15 +54,19 @@ def _eda_scope_matches(atom: AtomEffect, card: Card) -> bool:
                     all_match = False
                     break
             elif st == 'MONSTER_CARD_TYPE' or st == 'MONSTER_CARD_TYPE_SINGLE':
-                MONSTER_TYPE_CN_TO_ENUM = {
-                    "通常怪兽": "NORMAL", "效果怪兽": "EFFECT",
-                    "融合怪兽": "FUSION", "同调怪兽": "SYNCHRO",
-                    "超量怪兽": "XYZ", "链接怪兽": "LINK",
-                    "连接怪兽": "LINK", "仪式怪兽": "RITUAL",
-                    "灵摆怪兽": "PENDULUM",
+                MONSTER_TYPE_CN_TO_BIT = {
+                    "通常怪兽": TYPE_NORMAL, "效果怪兽": TYPE_EFFECT,
+                    "融合怪兽": TYPE_FUSION, "同调怪兽": TYPE_SYNCHRO,
+                    "超量怪兽": TYPE_XYZ, "链接怪兽": TYPE_LINK,
+                    "连接怪兽": TYPE_LINK, "仪式怪兽": TYPE_RITUAL,
+                    "灵摆怪兽": TYPE_PENDULUM,
+                    "NORMAL": TYPE_NORMAL, "EFFECT": TYPE_EFFECT,
+                    "FUSION": TYPE_FUSION, "SYNCHRO": TYPE_SYNCHRO,
+                    "XYZ": TYPE_XYZ, "LINK": TYPE_LINK,
+                    "RITUAL": TYPE_RITUAL, "PENDULUM": TYPE_PENDULUM,
                 }
-                enum_val = MONSTER_TYPE_CN_TO_ENUM.get(sv, sv.upper())
-                if card.monster_type is None or card.monster_type.name != enum_val:
+                bit = MONSTER_TYPE_CN_TO_BIT.get(sv, 0)
+                if not (card.type_val & TYPE_MONSTER) or not (card.type_val & bit):
                     all_match = False
                     break
             elif st == 'ABILITY':
@@ -92,10 +98,10 @@ def _calculate_extra_deck_eda(card: Card, deck: list[Card]) -> float:
     §4.2 EDA (额外卡组怪兽分支): 原始额外卡组怪兽的独立检索/召唤可达性
     """
     eda = 0.0
-    is_xyz = card.monster_type == MonsterType.XYZ
-    is_synchro = card.monster_type == MonsterType.SYNCHRO
-    is_fusion = card.monster_type == MonsterType.FUSION
-    is_link = card.monster_type == MonsterType.LINK
+    is_xyz = card.type_val & TYPE_XYZ
+    is_synchro = card.type_val & TYPE_SYNCHRO
+    is_fusion = card.type_val & TYPE_FUSION
+    is_link = card.type_val & TYPE_LINK
 
     for other in deck:
         if other.name == card.name:
@@ -125,8 +131,7 @@ def _calculate_extra_deck_eda(card: Card, deck: list[Card]) -> float:
             if other.name == card.name:
                 continue
             if getattr(other, 'level', 0) == card.rank and other.card_type == CardType.MONSTER:
-                if other.monster_type not in (MonsterType.FUSION, MonsterType.SYNCHRO,
-                                              MonsterType.XYZ, MonsterType.LINK):
+                if not (other.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
                     eda += 0.3
 
     if is_synchro:
@@ -138,9 +143,7 @@ def _calculate_extra_deck_eda(card: Card, deck: list[Card]) -> float:
                     continue
                 if other.card_type != CardType.MONSTER:
                     continue
-                if getattr(other, 'is_tuner', False) and other.monster_type not in (
-                    MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
-                ):
+                if getattr(other, 'is_tuner', False) and not (other.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
                     tuner_level = getattr(other, 'level', None)
                     if tuner_level is not None and c_level > 0:
                         need = c_level - tuner_level

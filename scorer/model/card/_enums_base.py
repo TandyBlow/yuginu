@@ -9,17 +9,6 @@ class CardType(Enum):
     TRAP = auto()
 
 
-class MonsterType(Enum):
-    NORMAL = auto()
-    EFFECT = auto()
-    FUSION = auto()
-    SYNCHRO = auto()
-    XYZ = auto()
-    LINK = auto()
-    RITUAL = auto()
-    PENDULUM = auto()
-
-
 class SpellType(Enum):
     NORMAL = auto()
     QUICKPLAY = auto()

@@ -24,7 +24,7 @@ def _compute_segment_specificity(req: MaterialRequirement, exclude_archetype: bo
         n_alt = len(req.race_alternatives)
         alt_spec = 0.60 + (1.0 - 0.60) * (1.0 - 0.5 ** n_alt)
         specs.append(alt_spec)
-    if req.required_monster_card_type is not None:
+    if req.required_monster_card_type != 0:
         specs.append(0.50)
     if req.level_min is not None or req.level_max is not None:
         specs.append(0.85)

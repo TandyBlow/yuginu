@@ -3,10 +3,11 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
+    Card, CardType, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
+from database.card_db import TYPE_RITUAL
 
 
 from ._causal_role import detect_causal_role, estimate_dependency_severity, estimate_supporter_scope, estimate_condition_satisfaction
@@ -69,7 +70,7 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
     当能力标签的正常使用前提与出场条件存在逻辑矛盾时，该能力标签的协同贡献应打折。
     返回 0~1 的惩罚乘数，1.0 = 无惩罚。
     """
-    from model.card import MonsterType, TriggerCondition
+    from model.card import TriggerCondition
 
     penalty = 1.0
 
@@ -93,7 +94,7 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
         if field_dependency:
             pf = 0.6
             # P41-12新增·矛盾类型2b：Spirit-like仪式怪兽的特殊矛盾
-            if card.monster_type == MonsterType.RITUAL:
+            if card.type_val & TYPE_RITUAL:
                 pf = min(pf, 0.45)
                 # 但若C有死后遗产（如token/墓地效果）来弥补短命损失→部分豁免
                 has_post_departure = any(

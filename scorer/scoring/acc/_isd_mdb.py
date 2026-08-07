@@ -2,7 +2,8 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, CardType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from database.card_db import TYPE_SYNCHRO, TYPE_NORMAL
 from utils import clamp
 from ._search_util import _search_scope_allows_card_type, _search_scope_matches_card
 import re
@@ -86,7 +87,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # 若C是调整且D中有≥3张同调怪兽 → ISD额外+0.5
     # 调整在同调卡组中是必需品，被主动检索和调度的目标，天然更易出场
     if card.is_tuner:
-        synchro_count = sum(1 for m in deck if m.monster_type == MonsterType.SYNCHRO)
+        synchro_count = sum(1 for m in deck if m.type_val & TYPE_SYNCHRO)
         if synchro_count >= 3:
             base += 0.5
     
@@ -176,7 +177,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
         _tribute_ease_val = tribute_ease  # 保存供P36重建tribute路径ISD用
 
         # P39-4新增·隐性机会成本因子（仅适用于通常怪兽或低价值怪兽）
-        if card.monster_type == MonsterType.NORMAL and level >= 5:
+        if card.type_val & TYPE_NORMAL and level >= 5:
             monster_icps = []
             for m in deck:
                 if m.card_type == CardType.MONSTER:

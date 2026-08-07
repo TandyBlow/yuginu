@@ -3,10 +3,11 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
+    Card, CardType, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
+from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 
 
 from ._constants import _OTHER_ROLE_SCORES
@@ -57,25 +58,25 @@ def _calc_event_summon_bonus(card, deck, base):
     # 存在可成为对手需要处理的"场面威胁" → role_score 附加 +0.3
     # 在 D 中存在同调/融合/超量/链接等展开手段时生效
     event_summon_tcs_map = {
-        TriggerCondition.ON_SYNCHRO_SUMMON: MonsterType.SYNCHRO,
-        TriggerCondition.ON_FUSION_SUMMON: MonsterType.FUSION,
-        TriggerCondition.ON_XYZ_SUMMON: MonsterType.XYZ,
-        TriggerCondition.ON_LINK_SUMMON: MonsterType.LINK,
-        TriggerCondition.ON_RITUAL_SUMMON: MonsterType.RITUAL,
+        TriggerCondition.ON_SYNCHRO_SUMMON: TYPE_SYNCHRO,
+        TriggerCondition.ON_FUSION_SUMMON: TYPE_FUSION,
+        TriggerCondition.ON_XYZ_SUMMON: TYPE_XYZ,
+        TriggerCondition.ON_LINK_SUMMON: TYPE_LINK,
+        TriggerCondition.ON_RITUAL_SUMMON: TYPE_RITUAL,
         TriggerCondition.ON_PENDULUM_SUMMON: None,  # special: check any ED monster
     }
     eff_tcs = {e.trigger_condition for e in card.effects}
     matched_event_tc = next((tc for tc in event_summon_tcs_map if tc in eff_tcs), None)
     if matched_event_tc is not None:
-        expected_mt = event_summon_tcs_map[matched_event_tc]
-        if expected_mt is None:
+        expected_bit = event_summon_tcs_map[matched_event_tc]
+        if expected_bit is None:
             # 灵摆/仪式召唤：检查 D 中有任意额外卡组怪兽
             d_has_summon_means = any(
-                c.monster_type in (MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK)
+                c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
                 for c in deck
             )
         else:
-            d_has_summon_means = any(c.monster_type == expected_mt for c in deck)
+            d_has_summon_means = any(c.type_val & expected_bit for c in deck)
         if d_has_summon_means:
             base += 0.3
     return base

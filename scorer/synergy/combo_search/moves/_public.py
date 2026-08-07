@@ -2,7 +2,8 @@
 
 
 from typing import List, Tuple
-from model.card import CardType, MonsterType, TriggerCondition
+from model.card import CardType, TriggerCondition
+from database.card_db import TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from ..atoms import has_atom_type
 from ..classify import resolve_search_scope
 from ..cost import can_pay_cost
@@ -26,7 +27,8 @@ def generate_legal_moves(state: GameState, card_db=None) -> List[Tuple[str, str]
 
         # 1. 通常召唤（如果未使用通召权）
         if not state.normal_summon_used and card.card_type == CardType.MONSTER:
-            if card.monster_type in (MonsterType.NORMAL, MonsterType.EFFECT):
+            if card.type_val & (TYPE_NORMAL | TYPE_EFFECT) \
+                    and not (card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL)):
                 level = card.level or 0
                 if level <= 4:
                     moves.append((f"通常召唤 {card_name}", str(card.id)))

@@ -1,6 +1,7 @@
 """_fallback — Generate fallback effects when text parsing produces no effects."""
 from typing import List
-from model.card import Card, CardType, MonsterType, SpellType, AtomEffect, Effect, TriggerCondition
+from model.card import Card, CardType, SpellType, AtomEffect, Effect, TriggerCondition
+from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from parser.atom_extractor import extract_atoms
 
 T = TriggerCondition
@@ -22,9 +23,7 @@ def _apply_fallback_effects(card: Card, effects: List[Effect], text: str) -> Lis
     # 导致segment_effects返回0个Effect，触发ANOMALY_NO_EFFECTS_PARSED。
     # Extended: 提取atoms避免ANOMALY_EMPTY_ATOMS；对仅含素材行的无效果怪兽
     # 添加默认召唤类型原子（FUSION_SUMMON/SYNCHRO_SUMMON/XYZ_SUMMON/LINK_SUMMON等）。
-    if card.card_type == CardType.MONSTER and card.monster_type in (
-        MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK, MonsterType.RITUAL
-    ) and (not effects or all(len(e.atoms) == 0 for e in effects)):
+    if card.card_type == CardType.MONSTER and card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL) and (not effects or all(len(e.atoms) == 0 for e in effects)):
         original = card.effect_text.strip()
         if original:
             eff = Effect(
@@ -36,13 +35,16 @@ def _apply_fallback_effects(card: Card, effects: List[Effect], text: str) -> Lis
             eff.atoms = extract_atoms(original, card)
             if not eff.atoms:
                 _su_atom_map = {
-                    MonsterType.FUSION: ("FUSION_SUMMON", 1.8),
-                    MonsterType.SYNCHRO: ("SYNCHRO_SUMMON", 1.8),
-                    MonsterType.XYZ: ("XYZ_SUMMON", 2.0),
-                    MonsterType.LINK: ("LINK_SUMMON", 1.8),
-                    MonsterType.RITUAL: ("SS_RITUAL_FROM_HAND", 1.8),
+                    TYPE_LINK: ("LINK_SUMMON", 1.8),
+                    TYPE_XYZ: ("XYZ_SUMMON", 2.0),
+                    TYPE_SYNCHRO: ("SYNCHRO_SUMMON", 1.8),
+                    TYPE_FUSION: ("FUSION_SUMMON", 1.8),
+                    TYPE_RITUAL: ("SS_RITUAL_FROM_HAND", 1.8),
                 }
-                atype, bval = _su_atom_map.get(card.monster_type, ("FUSION_SUMMON", 1.8))
+                atype, bval = next(
+                    (v for k, v in _su_atom_map.items() if card.type_val & k),
+                    ("FUSION_SUMMON", 1.8),
+                )
                 eff.atoms.append(AtomEffect(type=atype, base_value=bval, quantity=1))
             return [eff]
 

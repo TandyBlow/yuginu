@@ -3,10 +3,11 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
+    Card, CardType, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
+from database.card_db import TYPE_LINK
 from utils import clamp
 
 
@@ -52,7 +53,7 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     # 若 card 是链接怪兽且有 link_arrows，且某个 Effect 使用了 SPATIAL=LINKED_ZONE
     # → 该效果利用了 card 自己创造的链接区域，形成"自协同"（self synergy）
     self_link_zone_synergy = 0.0
-    if card.monster_type == MonsterType.LINK and card.link_arrows:
+    if card.type_val & TYPE_LINK and card.link_arrows:
         for eff in card.effects:
             # 每效果最多 +0.2（§5.7 spec：上限 0.2，避免多效果重复叠加过高）
             eff_bonus = 0.0

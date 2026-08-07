@@ -1,7 +1,7 @@
 """isd_extensions.grave — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
 import re
 
 def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:

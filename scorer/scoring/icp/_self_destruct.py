@@ -4,6 +4,7 @@
 from model.card import (
     Card,
 )
+from database.card_db import TYPE_PENDULUM
 
 
 def _post_success_self_destruct_cost(card: Card) -> float:
@@ -15,7 +16,7 @@ def _post_success_self_destruct_cost(card: Card) -> float:
         for atom in effect.atoms:
             if atom.self_destruct_consequence:
                 is_pendulum = (card.pendulum_scale is not None
-                               or (card.monster_type and card.monster_type.name == "PENDULUM"))
+                               or (card.type_val & TYPE_PENDULUM))
                 if is_pendulum:
                     base = -1.5 * 0.55  # 灵摆：表侧进额外→可回收，net≈-0.83
                 else:

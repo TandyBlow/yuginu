@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, TrapType
+from model.card import Card, CardType, Effect, TriggerCondition, TrapType
 from utils import clamp
 
 def _obb_break_loop(card, opp, profile, ctx, obb_score):

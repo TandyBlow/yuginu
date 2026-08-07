@@ -2,7 +2,8 @@
 
 from registry.atom_catalog import ATOM_BASE_VALUES as _CATALOG_BASE_VALUES, ATOM_CATALOG
 from utils import clamp, lookup_norm, estimate_variable_cost as _estimate_variable_cost
-from model.card import CardType, MonsterType
+from model.card import CardType
+from database.card_db import TYPE_LINK
 
 def _count_link_monsters_in_D(deck: list) -> int:
     """计算D中链接怪兽数量"""
@@ -51,8 +52,7 @@ def estimate_P_linked(C, D):
 
     底层假设：多箭头、高链接怪兽密度、对角箭头布局都增加P(linked)。
     """
-    mt = getattr(C, 'monster_type', None)
-    if mt is None or mt.name != 'LINK' or getattr(C, 'link_arrow_count', None) is None:
+    if not (C.type_val & TYPE_LINK) or getattr(C, 'link_arrow_count', None) is None:
         return 0.0
 
     # 因素1：链接箭头数量贡献

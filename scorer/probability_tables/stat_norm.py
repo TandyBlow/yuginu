@@ -2,7 +2,7 @@
 
 from registry.atom_catalog import ATOM_BASE_VALUES as _CATALOG_BASE_VALUES, ATOM_CATALOG
 from utils import clamp, lookup_norm, estimate_variable_cost as _estimate_variable_cost
-from model.card import CardType, MonsterType
+from model.card import CardType
 
 ATK_NORM = [
     (8000, None, 6.0),   # 致命一击·单次攻击可结束游戏

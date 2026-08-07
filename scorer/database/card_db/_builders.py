@@ -1,7 +1,4 @@
-"""_builders — 由 card_db.py 拆出"""
-
-
-from model.card import Card, CardType, MonsterType, SpellType, TrapType
+from model.card import Card, CardType, SpellType, TrapType
 from ._constants import ATTRIBUTE_MAP, RACE_MAP, TYPE_CONTINUOUS, TYPE_COUNTER, TYPE_EFFECT, TYPE_EQUIP, TYPE_FIELD, TYPE_FLIP, TYPE_FUSION, TYPE_GEMINI, TYPE_LINK, TYPE_MONSTER, TYPE_NORMAL, TYPE_PENDULUM, TYPE_QUICKPLAY, TYPE_RITUAL, TYPE_SPELL, TYPE_SPIRIT, TYPE_SYNCHRO, TYPE_TOON, TYPE_TRAP, TYPE_TRAP_MONSTER, TYPE_TUNER, TYPE_UNION, TYPE_XYZ
 
 def _impl__build_card(self, cid: int, name: str, type_val: int,
@@ -20,26 +17,10 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
     else:
         card_type = CardType.MONSTER  # fallback
     
-    # 怪兽子类型
-    monster_type = None
     spell_type = None
     trap_type = None
-    
-    if card_type == CardType.MONSTER:
-        if type_val & TYPE_LINK: monster_type = MonsterType.LINK
-        elif type_val & TYPE_XYZ: monster_type = MonsterType.XYZ
-        elif type_val & TYPE_SYNCHRO: monster_type = MonsterType.SYNCHRO
-        elif type_val & TYPE_FUSION: monster_type = MonsterType.FUSION
-        elif type_val & TYPE_RITUAL: monster_type = MonsterType.RITUAL
-        elif type_val & TYPE_PENDULUM:
-            if type_val & TYPE_NORMAL:
-                monster_type = MonsterType.NORMAL
-            else:
-                monster_type = MonsterType.PENDULUM
-        elif type_val & TYPE_EFFECT: monster_type = MonsterType.EFFECT
-        elif type_val & TYPE_NORMAL: monster_type = MonsterType.NORMAL
-        else: monster_type = MonsterType.EFFECT
-    elif card_type == CardType.SPELL:
+
+    if card_type == CardType.SPELL:
         if type_val & TYPE_QUICKPLAY: spell_type = SpellType.QUICKPLAY
         elif type_val & TYPE_RITUAL: spell_type = SpellType.RITUAL
         elif type_val & TYPE_CONTINUOUS: spell_type = SpellType.CONTINUOUS
@@ -52,8 +33,8 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
         else: trap_type = TrapType.NORMAL
     
     # ATK/DEF
-    atk = self._normalize_atk(atk_raw, monster_type)
-    def_ = self._normalize_def(def_raw, monster_type)
+    atk = self._normalize_atk(atk_raw, type_val)
+    def_ = self._normalize_def(def_raw, type_val)
     
     # 等级/阶级/灵摆刻度/LINK
     level = None
@@ -62,9 +43,9 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
     pendulum_scale = None
     
     level_or_rank = level_raw & 0xFF
-    if monster_type == MonsterType.LINK:
+    if type_val & TYPE_LINK:
         link_rating = level_or_rank
-    elif monster_type == MonsterType.XYZ:
+    elif type_val & TYPE_XYZ:
         rank = level_or_rank
     else:
         level = level_or_rank if level_or_rank > 0 else None
@@ -77,7 +58,7 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
     # 链接箭头
     link_arrows = set()
     link_arrow_count = 0
-    if monster_type == MonsterType.LINK and def_raw > 0:
+    if type_val & TYPE_LINK and def_raw > 0:
         arrow_map = {
             0x1: "↙", 0x2: "↓", 0x4: "↘",
             0x8: "←", 0x20: "→",
@@ -121,7 +102,7 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
 
     card = Card(
         id=cid, name=name, card_type=card_type, type_val=type_val,
-        monster_type=monster_type, spell_type=spell_type, trap_type=trap_type,
+        spell_type=spell_type, trap_type=trap_type,
         attribute=attribute, race=race, level=level, rank=rank,
         link_rating=link_rating, link_arrows=link_arrows,
         link_arrow_count=link_arrow_count,
@@ -145,12 +126,12 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
     return card
 
 
-def _impl__normalize_atk(raw: int, monster_type):
+def _impl__normalize_atk(raw: int, type_val: int):
     if raw < 0: return None
     return raw
 
 
-def _impl__normalize_def(raw: int, monster_type):
-    if monster_type == MonsterType.LINK: return None
+def _impl__normalize_def(raw: int, type_val: int):
+    if type_val & TYPE_LINK: return None
     if raw < 0: return None
     return raw

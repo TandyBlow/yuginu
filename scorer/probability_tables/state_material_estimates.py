@@ -2,7 +2,8 @@
 
 from registry.atom_catalog import ATOM_BASE_VALUES as _CATALOG_BASE_VALUES, ATOM_CATALOG
 from utils import clamp, lookup_norm, estimate_variable_cost as _estimate_variable_cost
-from model.card import CardType, MonsterType
+from model.card import CardType
+from database.card_db import TYPE_EFFECT, TYPE_NORMAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM
 
 def estimate_P_state(condition_text: str, deck: list | None = None) -> float:
     """根据发动时状态条件文本估算 P_state（发动时刻该状态成立的概率）
@@ -101,9 +102,10 @@ def estimate_P_material(material_condition: str, deck: list | None = None) -> fl
 
     # 卡类型过滤
     if '效果怪兽' in material_condition:
-        filtered = [c for c in filtered if c.card_type == CardType.MONSTER and c.monster_type == MonsterType.EFFECT]
+        filtered = [c for c in filtered if (c.type_val & TYPE_EFFECT)
+                    and not (c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL | TYPE_PENDULUM))]
     elif '通常怪兽' in material_condition:
-        filtered = [c for c in filtered if c.card_type == CardType.MONSTER and c.monster_type == MonsterType.NORMAL]
+        filtered = [c for c in filtered if c.type_val & TYPE_NORMAL]
     elif '怪兽' in material_condition:
         filtered = [c for c in filtered if c.card_type == CardType.MONSTER]
 

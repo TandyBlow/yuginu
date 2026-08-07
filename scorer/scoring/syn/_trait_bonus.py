@@ -3,10 +3,11 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect,
+    Card, CardType, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
+from database.card_db import TYPE_NORMAL
 
 
 from ._synergy_asymmetry import count_cards_in_D_needing_combo, calc_ability_tag_contradiction_penalty
@@ -57,8 +58,7 @@ def _trait_archetype_synergy_bonus(card, deck, D_size):
 
 def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
     # ==================== P38新增·trait_scarcity_bonus ====================
-    if hasattr(card, 'monster_type') and card.monster_type is not None \
-            and card.monster_type.name == "NORMAL":
+    if card.type_val & TYPE_NORMAL:
         trait_scarcity_bonus = 0.0
         rarity_count = 999  # fallback: 不稀缺
 
@@ -81,8 +81,7 @@ def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
             rarity_count = sum(
                 1 for c in deck
                 if c.name != card.name
-                and c.monster_type is not None
-                and c.monster_type.name == "NORMAL"
+                and c.type_val & TYPE_NORMAL
                 and c.race == card.race
                 and c.attribute == card.attribute
                 and c.level == card.level

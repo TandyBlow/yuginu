@@ -10,7 +10,7 @@ from scoring.syn import calculate_syn, classify_roles_full
 from scoring.mat import calculate_mat
 from scoring.eff import calculate_efficiency
 from synergy.combo_search import search_combos, combo_bonus_for_card, ComboSearchResult
-from database.card_db import CardDatabase
+from database.card_db import CardDatabase, determine_monster_type
 from .score_card import score_card
 
 def score_deck(deck: List[Card],
@@ -131,8 +131,9 @@ def _infer_deck_type(deck: List[Card], cards: List[dict], roles: dict) -> str:
     # 按额外卡组
     extra_types = {}
     for c in deck:
-        if c.monster_type:
-            extra_types[c.monster_type.name] = extra_types.get(c.monster_type.name, 0) + 1
+        mt = determine_monster_type(c.type_val)
+        if mt:
+            extra_types[mt] = extra_types.get(mt, 0) + 1
     dominant = max(extra_types, key=extra_types.get) if extra_types else None
     if dominant == "SYNCHRO": types.append("同调")
     elif dominant == "XYZ": types.append("超量")

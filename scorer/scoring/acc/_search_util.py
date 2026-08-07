@@ -2,7 +2,9 @@
 
 
 from typing import List, Optional, Tuple
-from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition, SummonOrigin, StapleCard
+from model.card import Card, CardType, SpellType, TrapType, TriggerCondition, SummonOrigin, StapleCard
+from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
+                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
 from utils import clamp
 import re
 
@@ -92,15 +94,19 @@ def _search_scope_matches_card(card, card_type_name: str, atom_scopes_groups) ->
                     all_match = False
                     break
             elif st == 'MONSTER_CARD_TYPE' or st == 'MONSTER_CARD_TYPE_SINGLE':
-                MONSTER_TYPE_CN_TO_ENUM = {
-                    "通常怪兽": "NORMAL", "效果怪兽": "EFFECT",
-                    "融合怪兽": "FUSION", "同调怪兽": "SYNCHRO",
-                    "超量怪兽": "XYZ", "链接怪兽": "LINK",
-                    "连接怪兽": "LINK", "仪式怪兽": "RITUAL",
-                    "灵摆怪兽": "PENDULUM",
+                MONSTER_TYPE_CN_TO_BIT = {
+                    "通常怪兽": TYPE_NORMAL, "效果怪兽": TYPE_EFFECT,
+                    "融合怪兽": TYPE_FUSION, "同调怪兽": TYPE_SYNCHRO,
+                    "超量怪兽": TYPE_XYZ, "链接怪兽": TYPE_LINK,
+                    "连接怪兽": TYPE_LINK, "仪式怪兽": TYPE_RITUAL,
+                    "灵摆怪兽": TYPE_PENDULUM,
+                    "NORMAL": TYPE_NORMAL, "EFFECT": TYPE_EFFECT,
+                    "FUSION": TYPE_FUSION, "SYNCHRO": TYPE_SYNCHRO,
+                    "XYZ": TYPE_XYZ, "LINK": TYPE_LINK,
+                    "RITUAL": TYPE_RITUAL, "PENDULUM": TYPE_PENDULUM,
                 }
-                enum_val = MONSTER_TYPE_CN_TO_ENUM.get(sv, sv.upper())
-                if card.monster_type is None or card.monster_type.name != enum_val:
+                bit = MONSTER_TYPE_CN_TO_BIT.get(sv, 0)
+                if not (card.type_val & TYPE_MONSTER) or not (card.type_val & bit):
                     all_match = False
                     break
             elif st == 'LEVEL':

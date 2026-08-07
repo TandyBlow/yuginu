@@ -1,7 +1,8 @@
 """isd_extensions.ritual — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from database.card_db import TYPE_RITUAL
 import re
 
 from .tribute import tribute_accessibility_dual_channel
@@ -76,7 +77,7 @@ def ritual_isd_adjustment(card: Card, deck: list[Card]) -> float:
     若 D 中无所需仪式魔法，且 ritual_spell_required 非空
     → 该卡在 D 中不可用，ISD = 1.0（最低）。
     """
-    if card.monster_type != MonsterType.RITUAL:
+    if not (card.type_val & TYPE_RITUAL):
         return 0.0
 
     rsa = ritual_spell_accessibility(card, deck)
@@ -105,7 +106,7 @@ def ritual_source_restriction_multiplier(card: Card) -> float:
     此修正在 ISD 计算中应用，而非在ICP的base_value中——
     素材来源限制影响的是"出场难度"而非"出场后的价值"。
     """
-    if card.monster_type != MonsterType.RITUAL:
+    if not (card.type_val & TYPE_RITUAL):
         return 1.0
     has_field_only = any(
         "只有场上" in (e.condition_text + e.effect_text) or

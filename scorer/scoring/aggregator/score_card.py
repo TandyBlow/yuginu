@@ -10,7 +10,7 @@ from scoring.syn import calculate_syn, classify_roles_full
 from scoring.mat import calculate_mat
 from scoring.eff import calculate_efficiency
 from synergy.combo_search import search_combos, combo_bonus_for_card, ComboSearchResult
-from database.card_db import CardDatabase
+from database.card_db import CardDatabase, determine_monster_type
 
 def score_card(card: Card, deck: List[Card],
                opponent_deck: Optional[List[Card]] = None,
@@ -84,6 +84,6 @@ def score_card(card: Card, deck: List[Card],
         "D4_MAT": round(mat, 1) if mat is not None else None,
         "D5_EFF": round(eff, 1),
         "roles": roles, "archetypes": list(card.archetypes),
-        "monster_type": card.monster_type.name if card.monster_type else card.card_type.name,
+        "monster_type": determine_monster_type(card.type_val) or card.card_type.name,
         "atk": card.atk, "def": card.def_value, "level": card.level,
     }

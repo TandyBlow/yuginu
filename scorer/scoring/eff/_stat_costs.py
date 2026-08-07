@@ -3,7 +3,8 @@
 import re
 from typing import Optional
 
-from model.card import Card, CardType, MonsterType, TrapType, TriggerCondition
+from model.card import Card, CardType, TrapType, TriggerCondition
+from database.card_db import TYPE_NORMAL
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
@@ -12,7 +13,7 @@ def calculate_stat_opportunity_cost(card: Card) -> float:
 
     spec §7 P40-2
     """
-    if card.monster_type != MonsterType.NORMAL:
+    if not (card.type_val & TYPE_NORMAL):
         return 0.0
     level = card.level or 4
     expected_atk, expected_def = STAT_EXPECT.get(level, (1700, 1400))

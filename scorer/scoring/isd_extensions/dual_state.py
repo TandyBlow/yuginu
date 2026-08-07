@@ -1,7 +1,8 @@
 """isd_extensions.dual_state — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, CardType, MonsterType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from database.card_db import TYPE_RITUAL
 import re
 
 def extract_token_level(card: Card) -> int:
@@ -61,7 +62,7 @@ def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:
 
     # 遍历D中的仪式怪兽
     for ritual in deck:
-        if ritual.monster_type != MonsterType.RITUAL:
+        if not (ritual.type_val & TYPE_RITUAL):
             continue
         # 检查是否需要仪式魔法（ritual_spell_required为非空字符串=有指定仪式魔法）
         if not ritual.ritual_spell_required:

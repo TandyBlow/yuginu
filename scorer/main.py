@@ -31,7 +31,7 @@ if sys.stdout.encoding != 'utf-8':
 # 确保项目根目录在path中
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from database.card_db import CardDatabase
+from database.card_db import CardDatabase, determine_monster_type
 from parser.text_parser import segment_effects
 from scoring.aggregator import score_deck
 
@@ -75,7 +75,8 @@ def main():
     for card in deck:
         card.effects = segment_effects(card)  # 同时解析怪兽效果+灵摆效果
         if args.verbose:
-            print(f"  {card.name} ({card.card_type.name}/{card.monster_type.name if card.monster_type else '-'})")
+            mt = determine_monster_type(card.type_val)
+            print(f"  {card.name} ({card.card_type.name}/{mt or '-'})")
             print(f"    等级={card.level} ATK={card.atk} DEF={card.def_value}")
             print(f"    字段={card.archetypes}")
             if card.pendulum_scale:

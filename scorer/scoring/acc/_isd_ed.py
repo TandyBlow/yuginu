@@ -22,22 +22,22 @@ from scoring.isd_extensions import (
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, CardType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 import re
 from ._isd_small_b import _apply_dynamic_specificity
 
 def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
     """额外卡组怪兽ISD (spec §4.1.2)"""
-    if card.monster_type in (MonsterType.FUSION, MonsterType.SYNCHRO,
-                               MonsterType.XYZ, MonsterType.LINK):
+    if card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         # 额外卡组怪兽 — 基于§4.1.2/§4.1.2.2 material_availability 综合公式
         # ISD_ED = 3.0 + 7.0 × material_availability
         # 其中 material_availability 由 specificity、summon_method_availability、material_reachability 三者加权
         mat = card.material_requirement
         if mat is not None:
             # P28扩展·§4.1.2: fusion使用素材段independent specificity
-            if card.monster_type == MonsterType.FUSION and mat.material_specificities:
+            if card.type_val & TYPE_FUSION and mat.material_specificities:
                 n_seg = len(mat.material_specificities)
                 spec = min(mat.material_specificities) * (0.95 ** (n_seg - 1))
                 spec = _apply_dynamic_specificity(spec, mat, card, deck)
@@ -51,7 +51,7 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
         else:
             # 回退：从效果文本中粗略提取素材约束（原有逻辑）
             base = 5.0
-            if card.monster_type == MonsterType.FUSION:
+            if card.type_val & TYPE_FUSION:
                 et = card.effect_text
                 exact_names = len(re.findall(r'\u300c([^\u300d]+)\u300d', et.split('\u3000')[0] if '\u3000' in et else et[:100]))
                 archetype_mats = len(re.findall(r'\u300c[^\u300d]+\u300d怪兽', et))
@@ -73,12 +73,12 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
                 )
                 if fusion_enablers > 0 or has_fusion_spell:
                     base += min(fusion_enablers * 0.3 + (0.5 if has_fusion_spell else 0), 1.5)
-            elif card.monster_type == MonsterType.SYNCHRO:
+            elif card.type_val & TYPE_SYNCHRO:
                 # §9.5 同调素材组合枚举（2026-08-02 实现）：
                 # D 中凑不出"1调整+N非调整"等级和==目标 → 压低 ISD（难出场）
                 if synchro_material_availability(card, deck) <= 0:
                     base = min(base, 4.0)
-            elif card.monster_type == MonsterType.LINK:
+            elif card.type_val & TYPE_LINK:
                 base += 0.5
         # 自我出场手段（绕过素材约束的限制）
         for eff in card.effects:
@@ -87,7 +87,7 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
         for eff in card.effects:
             if getattr(eff, 'isd_modifier', '') == "can_activate_from_hand":
                 base = max(base, 9.5)
-        if card.monster_type == MonsterType.LINK and mat is None:
+        if card.type_val & TYPE_LINK and mat is None:
             base += 0.5
         # §4.2 EDA: 额外卡组怪兽检索/召唤可达性加成
         # spec line 9059-9072: EDA贡献值标准化后叠加到ISD

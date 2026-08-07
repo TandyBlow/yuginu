@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from typing import Optional, List
 from enum import Enum, auto
-from ._enums_base import CardType, MonsterType, SpellType, TrapType, SummonOrigin, FrequencyRestriction
+from ._enums_base import CardType, SpellType, TrapType, SummonOrigin, FrequencyRestriction
 from ._enums_field import GeminiState
 from ._dataclass_atoms import ParameterizedProtection
 from ._dataclass_effects import Effect, ConditionalSelfDestruct, StatResolution
@@ -28,7 +28,6 @@ class Card:
     name: str
     card_type: CardType
     type_val: int = 0  # datas.type 原始位掩码（LINK/XYZ/SYNCHRO/FUSION/RITUAL/PENDULUM/NORMAL/EFFECT/TUNER/...）
-    monster_type: Optional[MonsterType] = None
     spell_type: Optional[SpellType] = None
     trap_type: Optional[TrapType] = None
     attribute: str = ""
@@ -125,7 +124,7 @@ class Card:
     @property
     def def_value(self) -> Optional[int]:
         """返回守备力（链接怪兽无DEF）"""
-        if self.monster_type == MonsterType.LINK:
+        if self.link_rating is not None:
             return None
         return self.def_
 

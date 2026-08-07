@@ -3,8 +3,9 @@
 from typing import Dict, List, Optional, Tuple
 
 from model.card import (
-    Card, CardType, MonsterType, Effect, TriggerCondition,
+    Card, CardType, Effect, TriggerCondition,
 )
+from database.card_db import TYPE_NORMAL
 from probability_tables import (
     ICP_SCALE_FACTOR, FIELD_STATE_CONSTRAINT_PENALTIES,
 )
@@ -31,7 +32,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     P37-FIX: 通常怪兽替代ICP路径（§3.4.4）
     """
     # §3.4.4: 通常怪兽替代ICP计算路径
-    if card.monster_type == MonsterType.NORMAL:
+    if card.type_val & TYPE_NORMAL:
         has_non_empty_effects = any(
             eff.atoms for eff in card.effects if eff.atoms
         )

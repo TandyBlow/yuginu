@@ -22,7 +22,8 @@ from scoring.isd_extensions import (
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, MonsterType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, CardType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from utils import clamp
 import re
 from ._isd_small_b import _apply_dynamic_specificity
@@ -38,8 +39,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
     if card.card_type != CardType.MONSTER:
         return _isd_non_monster(card, deck)
 
-    if card.monster_type in (MonsterType.FUSION, MonsterType.SYNCHRO,
-                               MonsterType.XYZ, MonsterType.LINK):
+    if card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         return _isd_extra_deck(card, deck)
 
     # 主卡组怪兽
@@ -48,16 +48,14 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         eff.trigger_condition == TriggerCondition.SUMMON_RULE
         for eff in card.effects
     )
-    if is_summon_rule_self and card.cannot_be_normal_summoned and card.monster_type not in (
-        MonsterType.FUSION, MonsterType.SYNCHRO, MonsterType.XYZ, MonsterType.LINK
-    ):
+    if is_summon_rule_self and card.cannot_be_normal_summoned and not (card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         return _isd_summon_rule_self(card, deck)
 
     base, _isd_tribute_base, _tribute_ease_val = _isd_main_deck_base(card, deck)
 
     # ISD扩展修正
     # P41-5/P45-GAP-RITUAL: 仪式怪兽使用独立ISD公式（spec §4.1.1）
-    if card.monster_type == MonsterType.RITUAL:
+    if card.type_val & TYPE_RITUAL:
         base = ritual_isd_adjustment(card, deck)
         base *= ritual_source_restriction_multiplier(card)
         if card.is_spirit:

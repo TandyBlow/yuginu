@@ -3,7 +3,7 @@
 import re
 from typing import Dict, List, Optional
 from model.card import (
-    Card, CardType, MonsterType, SpellType, Effect, TriggerCondition,
+    Card, CardType, SpellType, Effect, TriggerCondition,
     FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
@@ -12,6 +12,7 @@ from model.card import (
     RelationalConstraint, RelationalConstraintType,
     MaterialRequirement,
 )
+from database.card_db import TYPE_SYNCHRO, TYPE_FUSION, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM
 T = TriggerCondition  # shorthand
 
 def __extract_material_link(text: str):
@@ -135,9 +136,9 @@ def __extract_material_link(text: str):
 
         _MONSTER_CARD_TYPE_MAP = {
 
-            '连接': MonsterType.LINK, '灵摆': MonsterType.PENDULUM, '融合': MonsterType.FUSION,
+            '连接': TYPE_LINK, '灵摆': TYPE_PENDULUM, '融合': TYPE_FUSION,
 
-            '同调': MonsterType.SYNCHRO, '超量': MonsterType.XYZ, '仪式': MonsterType.RITUAL,
+            '同调': TYPE_SYNCHRO, '超量': TYPE_XYZ, '仪式': TYPE_RITUAL,
 
         }
 
@@ -146,7 +147,7 @@ def __extract_material_link(text: str):
             if kw in m.group(0):
 
                 req.required_monster_card_type = mt
-                if mt in (MonsterType.SYNCHRO, MonsterType.FUSION, MonsterType.XYZ, MonsterType.LINK):
+                if mt & (TYPE_SYNCHRO | TYPE_FUSION | TYPE_XYZ | TYPE_LINK):
                     req.requires_extra_deck_monster = True
                     req.extra_deck_material_count += 1
                 break
