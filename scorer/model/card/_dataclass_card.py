@@ -27,6 +27,7 @@ class Card:
     id: int
     name: str
     card_type: CardType
+    type_val: int = 0  # datas.type 原始位掩码（LINK/XYZ/SYNCHRO/FUSION/RITUAL/PENDULUM/NORMAL/EFFECT/TUNER/...）
     monster_type: Optional[MonsterType] = None
     spell_type: Optional[SpellType] = None
     trap_type: Optional[TrapType] = None

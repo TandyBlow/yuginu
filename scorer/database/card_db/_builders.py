@@ -120,7 +120,7 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
     ritual_spell_required, treated_as_name, named_refs, field_refs, cannot_be_ss, cannot_be_ns, field_slot_limits, cond_self_destruct, summon_freq, equipment_cap = self._extract_text_inferred(desc, name, archetypes)
 
     card = Card(
-        id=cid, name=name, card_type=card_type,
+        id=cid, name=name, card_type=card_type, type_val=type_val,
         monster_type=monster_type, spell_type=spell_type, trap_type=trap_type,
         attribute=attribute, race=race, level=level, rank=rank,
         link_rating=link_rating, link_arrows=link_arrows,
