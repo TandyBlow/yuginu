@@ -127,7 +127,7 @@ def _search_scope_matches_card(card, card_type_name: str, atom_scopes_groups) ->
                     all_match = False; break
             elif st == 'ABILITY':
                 ability_map = {
-                    'SPIRIT': getattr(card, 'is_spirit', False) or getattr(card, 'inferred_spirit', False),
+                    'SPIRIT': getattr(card, 'is_spirit', False),
                     'TUNER': getattr(card, 'is_tuner', False),
                     'GEMINI': getattr(card, 'is_gemini', False),
                     'FLIP': getattr(card, 'is_flip', False),

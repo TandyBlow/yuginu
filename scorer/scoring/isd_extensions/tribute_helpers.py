@@ -74,7 +74,7 @@ def count_qualifying_monsters_in_GY(deck: list[Card], banish_scope: str) -> int:
     for m in deck:
         if m.card_type != CardType.MONSTER:
             continue
-        if m.is_spirit or m.inferred_spirit:
+        if m.is_spirit:
             if '灵魂' in scope_lower or 'spirit' in scope_lower:
                 count += 1
                 continue

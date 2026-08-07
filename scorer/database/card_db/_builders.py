@@ -117,7 +117,7 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
         if archetype_name:
             archetypes.add(archetype_name)
     
-    ritual_spell_required, treated_as_name, named_refs, field_refs, cannot_be_ss, cannot_be_ns, inferred_spirit, field_slot_limits, cond_self_destruct, summon_freq, equipment_cap = self._extract_text_inferred(desc, name, archetypes, monster_type, is_spirit)
+    ritual_spell_required, treated_as_name, named_refs, field_refs, cannot_be_ss, cannot_be_ns, field_slot_limits, cond_self_destruct, summon_freq, equipment_cap = self._extract_text_inferred(desc, name, archetypes)
 
     card = Card(
         id=cid, name=name, card_type=card_type,
@@ -131,7 +131,6 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
         named_references=named_refs,
         field_references=field_refs,
         is_tuner=is_tuner, is_gemini=is_gemini, is_spirit=is_spirit,
-        inferred_spirit=inferred_spirit,
         is_flip=is_flip, is_toon=is_toon, is_union=is_union,
         is_trap_monster=is_trap_monster,
         ritual_spell_required=ritual_spell_required,

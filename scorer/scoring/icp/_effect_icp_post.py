@@ -53,7 +53,7 @@ def _accumulate_costs_icp(effect, card, timing_mult, freq_mult):
 def _apply_effect_level_finalizers(effect, card, total):
     # P42-GAP-5/Spirit豁免: Spirit怪兽的强制性回手效果获得+1.25豁免（§3.3示例）
     # Spirit回手是种族机制的一部分，不是纯负面cost
-    if (card.is_spirit or card.inferred_spirit):
+    if card.is_spirit:
         if any(a.type == "SELF_RETURN_TO_HAND" for a in effect.atoms):
             total += 1.25
 

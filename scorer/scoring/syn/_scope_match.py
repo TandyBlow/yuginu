@@ -44,7 +44,7 @@ def _scope_condition_matches_card(scope, target_card):
         tm = {'RITUAL':'RITUAL','FUSION':'FUSION','SYNCHRO':'SYNCHRO','XYZ':'XYZ','LINK':'LINK','PENDULUM':'PENDULUM','NORMAL':'NORMAL'}
         hit = sv == tm.get(target_card.monster_type.name, '')
     elif st == "ABILITY":
-        am = {'SPIRIT':target_card.is_spirit or target_card.inferred_spirit,'TUNER':target_card.is_tuner,'GEMINI':target_card.is_gemini,'FLIP':target_card.is_flip,'TOON':target_card.is_toon,'UNION':target_card.is_union}
+        am = {'SPIRIT':target_card.is_spirit,'TUNER':target_card.is_tuner,'GEMINI':target_card.is_gemini,'FLIP':target_card.is_flip,'TOON':target_card.is_toon,'UNION':target_card.is_union}
         hit = bool(am.get(sv, False))
     elif st == "SELF_ONLY":
         hit = sv == target_card.name

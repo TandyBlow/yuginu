@@ -73,7 +73,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # Spirit怪兽每次出场仅持续1回合（结束阶段回手），下回合需重新消耗通召权
     # 在ISD中反映其"循环出场成本"（比普通怪兽更难维持在场）
     # 使用乘法修正而非减法，确保低ISD基数下折扣影响合理
-    if card.is_spirit or card.inferred_spirit:
+    if card.is_spirit:
         base *= 0.80
     
     # P26-I3: FLIP怪兽 ISD ×0.75 修正

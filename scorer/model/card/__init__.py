@@ -13,7 +13,7 @@ from ._enums_cost import CostType, DISCARD_SUBTYPE_COST_TYPES
 
 from ._enums_scope import ScopeConditionType, AmplificationConditionType, CausalRole, RoleType
 
-from ._helpers import MaterialCondition, infer_spirit_from_effect_text, _normalize_scope_key, _compute_material_specificity
+from ._helpers import MaterialCondition, _normalize_scope_key, _compute_material_specificity
 
 from ._dataclass_scopes import RelationalConstraint, ScopeCondition, ScopeGroup, FieldStatComparison, TriggerConstraint
 

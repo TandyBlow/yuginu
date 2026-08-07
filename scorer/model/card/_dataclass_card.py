@@ -51,7 +51,6 @@ class Card:
     is_tuner: bool = False
     is_gemini: bool = False
     is_spirit: bool = False
-    inferred_spirit: bool = False
     is_flip: bool = False
     is_toon: bool = False
     is_union: bool = False

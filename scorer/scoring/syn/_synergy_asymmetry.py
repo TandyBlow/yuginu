@@ -84,7 +84,7 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
             penalty = min(penalty, 0.5)
 
     # 矛盾类型2：Spirit（回合结束回手）但自身出场依赖场上条件
-    is_spirit_eff = card.is_spirit or card.inferred_spirit
+    is_spirit_eff = card.is_spirit
     if is_spirit_eff:
         field_dependency = (
             card.cannot_be_normal_summoned

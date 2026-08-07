@@ -65,7 +65,7 @@ def _eda_scope_matches(atom: AtomEffect, card: Card) -> bool:
                     break
             elif st == 'ABILITY':
                 ability_map = {
-                    'SPIRIT': getattr(card, 'is_spirit', False) or getattr(card, 'inferred_spirit', False),
+                    'SPIRIT': getattr(card, 'is_spirit', False),
                     'TUNER': getattr(card, 'is_tuner', False),
                     'GEMINI': getattr(card, 'is_gemini', False),
                     'FLIP': getattr(card, 'is_flip', False),

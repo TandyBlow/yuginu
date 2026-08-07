@@ -60,7 +60,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
     if card.monster_type == MonsterType.RITUAL:
         base = ritual_isd_adjustment(card, deck)
         base *= ritual_source_restriction_multiplier(card)
-        if card.is_spirit or card.inferred_spirit:
+        if card.is_spirit:
             base *= 0.80
         has_ignition_from_hand = any(
             eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND

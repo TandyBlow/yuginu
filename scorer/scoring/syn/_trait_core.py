@@ -56,7 +56,7 @@ def _trait_overlap_core(card, deck, card_db):
         return 0.0
 
     # === P41-12: Spirit矛盾检测 ===
-    is_spirit_eff = card.is_spirit or card.inferred_spirit
+    is_spirit_eff = card.is_spirit
     spirit_penalty = -0.35 if is_spirit_eff else 0.0
 
     # 收集C的所有原子类型（用于LEVEL_CHANGE路径）

@@ -56,7 +56,7 @@ def check_physical_one_time(effect: Effect, card: Card) -> bool:
         if tc_str in extra_deck_triggers or '这张卡破坏' in combined_text:
             return True
     # P42-GAP-5: Spirit回手
-    if (card.is_spirit or card.inferred_spirit):
+    if card.is_spirit:
         if any(a.type == "SELF_RETURN_TO_HAND" for a in effect.atoms):
             return True
     # 不可逆离场触发 + 无自身回收

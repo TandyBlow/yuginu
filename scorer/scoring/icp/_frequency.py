@@ -66,7 +66,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
                 mult = min(mult, 1.2)
 
         # P42-GAP-5: Spirit回手物理一次性
-        if (card.is_spirit or card.inferred_spirit):
+        if card.is_spirit:
             if any(a.type == "SELF_RETURN_TO_HAND" for a in effect.atoms):
                 mult = min(mult, 1.0)
         
