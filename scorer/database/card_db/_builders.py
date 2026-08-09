@@ -1,15 +1,15 @@
 from model.card import Card
 from ._constants import ATTRIBUTE_MAP, RACE_MAP, TYPE_CONTINUOUS, TYPE_COUNTER, TYPE_EFFECT, TYPE_EQUIP, TYPE_FIELD, TYPE_FLIP, TYPE_FUSION, TYPE_GEMINI, TYPE_LINK, TYPE_NORMAL, TYPE_PENDULUM, TYPE_QUICKPLAY, TYPE_RITUAL, TYPE_SPIRIT, TYPE_SYNCHRO, TYPE_TOON, TYPE_TRAP_MONSTER, TYPE_TUNER, TYPE_UNION, TYPE_XYZ
 
-def _impl__build_card(self, cid: int, name: str, type_val: int,
+def _impl__build_card(self, cid: int, name: str, card_type: int,
                     atk_raw: int, def_raw: int, level_raw: int,
                     race_code: int, attr_code: int,
                     desc: str, pend_effect: str, setcode: int):
     """从原始数据构建Card对象"""
     
     # ATK/DEF
-    atk = self._normalize_atk(atk_raw, type_val)
-    def_ = self._normalize_def(def_raw, type_val)
+    atk = self._normalize_atk(atk_raw, card_type)
+    def_ = self._normalize_def(def_raw, card_type)
     
     # 等级/阶级/灵摆刻度/LINK
     level = None
@@ -18,14 +18,14 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
     pendulum_scale = None
     
     level_or_rank = level_raw & 0xFF
-    if type_val & TYPE_LINK:
+    if card_type & TYPE_LINK:
         link_rating = level_or_rank
-    elif type_val & TYPE_XYZ:
+    elif card_type & TYPE_XYZ:
         rank = level_or_rank
     else:
         level = level_or_rank if level_or_rank > 0 else None
     
-    if type_val & TYPE_PENDULUM:
+    if card_type & TYPE_PENDULUM:
         left_scale = (level_raw >> 24) & 0xFF
         right_scale = (level_raw >> 16) & 0xFF
         pendulum_scale = left_scale or right_scale
@@ -33,7 +33,7 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
     # 链接箭头
     link_arrows = set()
     link_arrow_count = 0
-    if type_val & TYPE_LINK and def_raw > 0:
+    if card_type & TYPE_LINK and def_raw > 0:
         arrow_map = {
             0x1: "↙", 0x2: "↓", 0x4: "↘",
             0x8: "←", 0x20: "→",
@@ -55,13 +55,13 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
     race = RACE_MAP.get(race_code, "")
     
     # 特性标记
-    is_tuner = bool(type_val & TYPE_TUNER)
-    is_gemini = bool(type_val & TYPE_GEMINI)
-    is_spirit = bool(type_val & TYPE_SPIRIT)
-    is_flip = bool(type_val & TYPE_FLIP)
-    is_toon = bool(type_val & TYPE_TOON)
-    is_union = bool(type_val & TYPE_UNION)
-    is_trap_monster = bool(type_val & TYPE_TRAP_MONSTER)
+    is_tuner = bool(card_type & TYPE_TUNER)
+    is_gemini = bool(card_type & TYPE_GEMINI)
+    is_spirit = bool(card_type & TYPE_SPIRIT)
+    is_flip = bool(card_type & TYPE_FLIP)
+    is_toon = bool(card_type & TYPE_TOON)
+    is_union = bool(card_type & TYPE_UNION)
+    is_trap_monster = bool(card_type & TYPE_TRAP_MONSTER)
     
     # 字段（setcode是64位整数，每16位一组，最多4个字段）
     archetypes = set()
@@ -76,7 +76,7 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
     ritual_spell_required, treated_as_name, named_refs, field_refs, cannot_be_ss, cannot_be_ns, field_slot_limits, cond_self_destruct, summon_freq, equipment_cap = self._extract_text_inferred(desc, name, archetypes)
 
     card = Card(
-        id=cid, name=name, card_type=type_val,
+        id=cid, name=name, card_type=card_type,
         attribute=attribute, race=race, level=level, rank=rank,
         link_rating=link_rating, link_arrows=link_arrows,
         link_arrow_count=link_arrow_count,
@@ -100,12 +100,12 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
     return card
 
 
-def _impl__normalize_atk(raw: int, type_val: int):
+def _impl__normalize_atk(raw: int, card_type: int):
     if raw < 0: return None
     return raw
 
 
-def _impl__normalize_def(raw: int, type_val: int):
-    if type_val & TYPE_LINK: return None
+def _impl__normalize_def(raw: int, card_type: int):
+    if card_type & TYPE_LINK: return None
     if raw < 0: return None
     return raw

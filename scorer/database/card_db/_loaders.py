@@ -21,7 +21,7 @@ def _impl_get_card_raw(self, card_id: int):
         return None
     return RawCardData(
         id=row[0], ot=row[1], alias=row[2], setcode=row[3],
-        type_val=row[4], atk_raw=row[5], def_raw=row[6],
+        card_type=row[4], atk_raw=row[5], def_raw=row[6],
         level_raw=row[7], race=row[8], attribute=row[9],
         category=row[10], name=row[11] or "", desc=row[12] or "",
         pendulum_effect=row[13] or ""
@@ -63,7 +63,7 @@ def _impl__load_card(self, card_id: int):
     if not row:
         return None
     
-    type_val = row[4]
+    card_type = row[4]
     atk_raw = row[5]
     def_raw = row[6]
     level_raw = row[7]
@@ -74,7 +74,7 @@ def _impl__load_card(self, card_id: int):
     pend_effect = row[13] or ""
     
     return self._build_card(
-        card_id, name, type_val, atk_raw, def_raw, level_raw,
+        card_id, name, card_type, atk_raw, def_raw, level_raw,
         race_code, attr_code, desc, pend_effect, row[3]  # setcode
     )
 

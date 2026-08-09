@@ -9,7 +9,7 @@ class RawCardData:
     ot: int
     alias: int
     setcode: int
-    type_val: int
+    card_type: int
     atk_raw: int
     def_raw: int
     level_raw: int
