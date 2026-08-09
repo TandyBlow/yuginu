@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, declaration_payload
 from utils import clamp
 
 from ._common import _profile_opponent
@@ -93,8 +93,8 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
     # 当C有PASSIVE_CONDITIONAL_SELF_DESTROY（如"没有场地魔法→破坏"）时，
     # 对手可通过改变游戏状态间接触发C自毁——为对手创造了额外的去除路径
     indirect_removal_vul_penalty = 0.0
-    if card.conditional_self_destruct is not None:
-        csd = card.conditional_self_destruct
+    csd = declaration_payload(card, "CONDITIONAL_SELF_DESTRUCT")
+    if csd is not None:
         # 基础间接威胁：对手去除条件卡（如场地魔法）→C自毁
         if csd.required_state_type == "FIELD_SPELL_ABSENT":
             # 对手去除我方场地魔法→C自毁。对手的场地去除卡（旋风、宇宙旋风等）

@@ -113,4 +113,17 @@ _CATALOG_C: dict[str, AtomSpec] = {
 
     # ── ALT_WIN_CONDITION: 特殊胜利条件（决斗胜利等）──
     "ALT_WIN_CONDITION":        AtomSpec("ALT_WIN_CONDITION", 5.0, "win", []),
+
+    # ── 卡级声明原子（declaration_atoms，2026-08-09 由 Card 散字段迁移）──
+    # 纯结构/数据声明，base_value=0，不进 ICP 聚合（不在 effect.atoms 中），各维度显式消费
+    "NAME_REFERENCE":              AtomSpec("NAME_REFERENCE", 0.0, "declaration", []),
+    "FIELD_REFERENCE":             AtomSpec("FIELD_REFERENCE", 0.0, "declaration", []),
+    "RITUAL_SPELL_REQUIRED":       AtomSpec("RITUAL_SPELL_REQUIRED", 0.0, "declaration", []),
+    "TREATED_AS_NAME":             AtomSpec("TREATED_AS_NAME", 0.0, "declaration", []),
+    "CANNOT_NORMAL_SUMMON":        AtomSpec("CANNOT_NORMAL_SUMMON", 0.0, "declaration", []),
+    "CANNOT_SPECIAL_SUMMON":       AtomSpec("CANNOT_SPECIAL_SUMMON", 0.0, "declaration", []),
+    "FIELD_SLOT_LIMIT":            AtomSpec("FIELD_SLOT_LIMIT", 0.0, "declaration", []),
+    "CONDITIONAL_SELF_DESTRUCT":   AtomSpec("CONDITIONAL_SELF_DESTRUCT", 0.0, "declaration", []),
+    "SUMMON_FREQUENCY_RESTRICTION": AtomSpec("SUMMON_FREQUENCY_RESTRICTION", 0.0, "declaration", []),
+    "EQUIPMENT_CAP":               AtomSpec("EQUIPMENT_CAP", 0.0, "declaration", []),
 }

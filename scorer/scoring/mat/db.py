@@ -3,7 +3,7 @@
 from database.card_db import TYPE_TRAP
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, declaration_first_name
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
                               TYPE_COUNTER)
@@ -133,7 +133,7 @@ def _db_phase3(card, opp, profile, ctx, score):
     # === P41-11新增·仪式召唤出场前干扰窗口（Pre-Summon Disruption Window） ===
     # 仪式召唤是多阶段过程：发动仪式魔法→支付cost→仪式召唤，
     # 任一阶段被反制则C无法出场。当前DB仅评估"C在场时的贯穿力"。
-    if card.card_type & TYPE_RITUAL and card.ritual_spell_required:
+    if card.card_type & TYPE_RITUAL and declaration_first_name(card, "RITUAL_SPELL_REQUIRED"):
         # 对手有NEGATE_SUMMON或NEGATE_ACTIVATION效果且spell_speed≥3 → 可反制仪式召唤
         ritual_interference_count = 0
         for o_card in opp:

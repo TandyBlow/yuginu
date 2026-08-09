@@ -1,8 +1,8 @@
 """checks — 由 coherence.py 拆出"""
 
-from database.card_db import TYPE_MONSTER, TYPE_SPELL
+from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TUNER
 from typing import Dict, List, Optional, Tuple
-from model.card import Card, TriggerCondition
+from model.card import Card, TriggerCondition, has_declaration
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, determine_monster_type
 
 def _check_extra_deck_accessibility(deck: List[Card]) -> Tuple[float, dict]:
@@ -19,9 +19,9 @@ def _check_extra_deck_accessibility(deck: List[Card]) -> Tuple[float, dict]:
         return 10.0, {'extra_count': 0, 'summonable': 0, 'issues': []}
 
     # 统计主卡组可用资源
-    tuners = [c for c in main_deck if c.is_tuner]
+    tuners = [c for c in main_deck if bool(c.card_type & TYPE_TUNER)]
     tuner_levels = [c.level for c in tuners if c.level]
-    non_tuner_levels = [c.level for c in main_deck if c.level and not c.is_tuner]
+    non_tuner_levels = [c.level for c in main_deck if c.level and not bool(c.card_type & TYPE_TUNER)]
     level_counts: Dict[int, int] = {}
     for c in main_deck:
         if c.level:
@@ -122,7 +122,7 @@ def _check_tribute_accessibility(deck: List[Card]) -> Tuple[float, dict]:
             continue
         if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
             continue
-        if c.cannot_be_normal_summoned:
+        if has_declaration(c, "CANNOT_NORMAL_SUMMON"):
             continue
 
         level = c.level or 0

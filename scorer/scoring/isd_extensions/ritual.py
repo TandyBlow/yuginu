@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_SPELL
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name
 from database.card_db import TYPE_RITUAL
 import re
 
@@ -14,7 +14,7 @@ def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
     根据 ritual_spell_required 的格式分3个分支计算。
     返回 [0.0, 1.0] 之间的可达性值。
     """
-    required = card.ritual_spell_required
+    required = declaration_first_name(card, "RITUAL_SPELL_REQUIRED")
     if not required:
         # 分支3: 未提取到仪式魔法需求 → 回退扫描D中任意仪式魔法
         any_ritual_spell = any(
@@ -85,8 +85,8 @@ def ritual_isd_adjustment(card: Card, deck: list[Card]) -> float:
     ta = tribute_accessibility_dual_channel(card, deck)
 
     # P39-FIX: 仪式魔法丢失时的兜底处理
-    # spec: 若 D 中无所需仪式魔法，且 ritual_spell_required 非空 → ISD = 1.0
-    if rsa == 0 and card.ritual_spell_required:
+    # spec: 若 D 中无所需仪式魔法，且 RITUAL_SPELL_REQUIRED 声明非空 → ISD = 1.0
+    if rsa == 0 and declaration_first_name(card, "RITUAL_SPELL_REQUIRED"):
         return 1.0
 
     isd = clamp(

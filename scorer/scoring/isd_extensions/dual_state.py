@@ -1,8 +1,8 @@
 """isd_extensions.dual_state — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
-from database.card_db import TYPE_MONSTER
+from database.card_db import TYPE_MONSTER, TYPE_GEMINI, TYPE_UNION, TYPE_TRAP_MONSTER
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name
 from database.card_db import TYPE_RITUAL
 import re
 
@@ -65,8 +65,8 @@ def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:
     for ritual in deck:
         if not (ritual.card_type & TYPE_RITUAL):
             continue
-        # 检查是否需要仪式魔法（ritual_spell_required为非空字符串=有指定仪式魔法）
-        if not ritual.ritual_spell_required:
+        # 检查是否需要仪式魔法（RITUAL_SPELL_REQUIRED声明原子非空=有指定仪式魔法）
+        if not declaration_first_name(ritual, "RITUAL_SPELL_REQUIRED"):
             continue
         required_level_sum = ritual.level or 0
         if required_level_sum <= 0:
@@ -98,7 +98,7 @@ def gemini_dual_state_isd(card: Card, deck: list[Card]) -> float:
     - 通常态: 作为通常怪兽出场，低门槛
     - 效果态: 需要再度召唤（额外通召权消耗）
     """
-    if not card.is_gemini:
+    if not bool(card.card_type & TYPE_GEMINI):
         return 0.0
     
     # 通常态ISD基本同等级通常怪兽
@@ -123,7 +123,7 @@ def union_equip_state_vul(card: Card, deck: list[Card]) -> float:
     - 装备态留在魔陷区→不被怪兽攻击
     - 但可被魔陷去除
     """
-    if not card.is_union:
+    if not bool(card.card_type & TYPE_UNION):
         return 0.0
     
     vul_bonus = 0.0
@@ -154,7 +154,7 @@ def trap_monster_dual_type_icp(card: Card, deck: list[Card]) -> float:
     - 既是陷阱卡也是怪兽卡
     - 免疫针对怪兽/陷阱的单类型去除
     """
-    if not card.is_trap_monster:
+    if not bool(card.card_type & TYPE_TRAP_MONSTER):
         return 0.0
     
     bonus = 0.0

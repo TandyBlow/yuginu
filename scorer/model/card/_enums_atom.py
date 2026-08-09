@@ -198,6 +198,19 @@ class AtomType(Enum):
     ZONE_RELOCATE = auto()
     ZONE_SWAP = auto()
 
+    # === 卡级声明原子（declaration_atoms，2026-08-09 由 Card 散字段迁移） ===
+    # 不进入 effect 分段、不进入连锁，category="declaration"，供 ISD/SYN/MAT/ACC/COH 各维度显式消费
+    NAME_REFERENCE = auto()
+    FIELD_REFERENCE = auto()
+    RITUAL_SPELL_REQUIRED = auto()
+    TREATED_AS_NAME = auto()
+    CANNOT_NORMAL_SUMMON = auto()
+    CANNOT_SPECIAL_SUMMON = auto()
+    FIELD_SLOT_LIMIT = auto()
+    CONDITIONAL_SELF_DESTRUCT = auto()
+    SUMMON_FREQUENCY_RESTRICTION = auto()
+    EQUIPMENT_CAP = auto()
+
     # === Phase B 枚举对齐（2026-08-01）：代码发出的原子类型未入枚举，逐一补入 ===
     # 封锁/自肃原子（LOCK 提取器 _lock.py 发出的字符串类型）
     LOCK_ACTIVATE_DISCARD = auto()

@@ -4,6 +4,7 @@ from typing import Dict, List, Set
 
 from model.card import (
     Card,
+    declaration_names,
 )
 
 
@@ -40,8 +41,8 @@ def scope_driven_named_card_requirement(card: Card, deck: List[Card]) -> dict:
                 if sc.scope_type == "EXACT_NAME":
                     named_card_reqs[sc.value] = named_card_reqs.get(sc.value, 0.0) + 1.0
     
-    # SUMMON_RULE中的指名卡从named_references提取（已在card.named_references中）
-    for ref_name in card.named_references:
+    # SUMMON_RULE中的指名卡从named_references提取（已在card.declaration_atoms的NAME_REFERENCE中）
+    for ref_name in declaration_names(card, "NAME_REFERENCE"):
         named_card_reqs[ref_name] = named_card_reqs.get(ref_name, 0.0) + 1.5
     
     if not named_card_reqs:

@@ -1,7 +1,7 @@
 """isd_extensions.named_req — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_names
 import re
 
 def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
@@ -48,8 +48,8 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
             from scoring.icp import extract_exact_names
             for name in extract_exact_names(eff.cost_text):
                 named_cards_from_summon_rule.add(name)
-        # 也从card.named_references中提取（覆盖cost_text未能捕获的场景）
-        for ref in card.named_references:
+        # 也从NAME_REFERENCE声明原子中提取（覆盖cost_text未能捕获的场景）
+        for ref in declaration_names(card, "NAME_REFERENCE"):
             named_cards_from_summon_rule.add(ref)
 
     if not named_cards_from_summon_rule:

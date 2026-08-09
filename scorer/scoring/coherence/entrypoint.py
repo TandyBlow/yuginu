@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Tuple
-from model.card import Card, TriggerCondition
+from model.card import Card, TriggerCondition, has_declaration
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 from .checks import _check_extra_deck_accessibility, _check_tribute_accessibility
@@ -64,7 +64,7 @@ def _check_normal_summon_competition(deck: List[Card]) -> Tuple[float, dict]:
             free_monsters.append(c.name)
             continue
         # 不能通常召唤 → 不算通召竞争者
-        if c.cannot_be_normal_summoned:
+        if has_declaration(c, "CANNOT_NORMAL_SUMMON"):
             free_monsters.append(c.name)
             continue
         # 有自跳能力 → 可以不用通召出场

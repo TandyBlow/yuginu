@@ -7,6 +7,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+    declaration_names,
 )
 
 
@@ -127,6 +128,6 @@ def _classify_core_roles(card, deck, roles):
     
     # ============ R8: Garnet ============
     # §5.5 R8: D中≥2张其他卡精确卡名引用 AND ICP < 2.0 AND 无自跳
-    named_ref_count = sum(1 for other in deck if other.name != card.name and card.name in other.named_references)
+    named_ref_count = sum(1 for other in deck if other.name != card.name and card.name in declaration_names(other, "NAME_REFERENCE"))
     if named_ref_count >= 2 and icp_raw < 2.0 and not has_ss_self:
         roles.append("Garnet")

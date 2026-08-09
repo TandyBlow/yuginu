@@ -5,6 +5,7 @@ from typing import List, Optional
 
 from model.card import (
     Card, AtomEffect, Rider,
+    has_declaration,
 )
 from database.card_db import TYPE_RITUAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from probability_tables import (
@@ -66,8 +67,8 @@ def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck:
                 has_restriction = (
                     card_in_deck.card_type & (TYPE_RITUAL | TYPE_FUSION |
                                              TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
-                    or card_in_deck.cannot_be_special_summoned
-                    or card_in_deck.cannot_be_normal_summoned
+                    or has_declaration(card_in_deck, "CANNOT_SPECIAL_SUMMON")
+                    or has_declaration(card_in_deck, "CANNOT_NORMAL_SUMMON")
                     or '才能从额外卡组特殊召唤' in card_in_deck.effect_text
                     or bool(re.search(r'必须用.{0,10}才能特殊召唤', card_in_deck.effect_text))
                 )

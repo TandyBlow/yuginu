@@ -1,7 +1,7 @@
 """_isd_calc — 由 acc.py 拆出"""
 
 
-from database.card_db import TYPE_MONSTER
+from database.card_db import TYPE_MONSTER, TYPE_SPIRIT, TYPE_GEMINI
 from scoring.isd_extensions import (
     ritual_isd_adjustment, ritual_source_restriction_multiplier, token_closed_loop_bonus,
     gemini_dual_state_isd, union_equip_state_vul, trap_monster_dual_type_icp,
@@ -23,7 +23,7 @@ from scoring.isd_extensions import (
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, declaration_pairs
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from utils import clamp
 import re
@@ -49,7 +49,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         eff.trigger_condition == TriggerCondition.SUMMON_RULE
         for eff in card.effects
     )
-    if is_summon_rule_self and card.cannot_be_normal_summoned and not (card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+    if is_summon_rule_self and has_declaration(card, "CANNOT_NORMAL_SUMMON") and not (card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         return _isd_summon_rule_self(card, deck)
 
     base, _isd_tribute_base, _tribute_ease_val = _isd_main_deck_base(card, deck)
@@ -59,7 +59,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
     if card.card_type & TYPE_RITUAL:
         base = ritual_isd_adjustment(card, deck)
         base *= ritual_source_restriction_multiplier(card)
-        if card.is_spirit:
+        if bool(card.card_type & TYPE_SPIRIT):
             base *= 0.80
         has_ignition_from_hand = any(
             eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
@@ -77,7 +77,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
     else:
         base += 0.0
     base += token_closed_loop_bonus(card, deck)
-    if card.is_gemini:
+    if bool(card.card_type & TYPE_GEMINI):
         base = gemini_dual_state_isd(card, deck)
     base += union_equip_state_vul(card, deck)
     base += trap_monster_dual_type_icp(card, deck)
@@ -103,9 +103,10 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         base = max(base, PENDULUM_PLACEMENT_ISD)
 
     # P50-FIX-7: ISD同字段出场冲突修正
+    _slot_limits = dict(declaration_pairs(card, "FIELD_SLOT_LIMIT"))
     for archetype in card.archetypes:
-        if archetype in card.field_slot_limits:
-            limit = card.field_slot_limits[archetype]
+        if archetype in _slot_limits:
+            limit = _slot_limits[archetype]
             same_arch_in_D = [other for other in deck if other.name != card.name and archetype in other.archetypes]
             if same_arch_in_D:
                 conflict_probability = min(0.6, len(same_arch_in_D) / max(len(deck), 1) * 3)
@@ -166,7 +167,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         else:
             level = card.level or 4
             tribute_isd = _isd_tribute_base
-            if level and level >= 5 and not card.cannot_be_normal_summoned:
+            if level and level >= 5 and not has_declaration(card, "CANNOT_NORMAL_SUMMON"):
                 tribute_isd = tribute_isd + (10.0 - tribute_isd) * _tribute_ease_val
             discounted_tribute = tribute_isd * self_destruct_discount
             base = max(discounted_tribute, base)

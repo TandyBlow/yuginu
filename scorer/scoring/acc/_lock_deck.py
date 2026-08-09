@@ -2,7 +2,7 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, declaration_names
 from utils import clamp
 import re
 from ._isd_small_a import has_self_ss
@@ -46,7 +46,7 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
                     required_cards.add(sc.value)
 
     # 2. 从named_references中提取效果依赖的指名卡
-    for ref_name in card.named_references:
+    for ref_name in declaration_names(card, "NAME_REFERENCE"):
         if ref_name != card.name:
             required_cards.add(ref_name)
 

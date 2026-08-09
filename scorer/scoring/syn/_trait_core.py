@@ -6,8 +6,9 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+    declaration_first_name,
 )
-from database.card_db import TYPE_SYNCHRO, TYPE_XYZ
+from database.card_db import TYPE_SYNCHRO, TYPE_XYZ, TYPE_TUNER, TYPE_SPIRIT
 
 from ._trait_bonus import _trait_archetype_synergy_bonus, _trait_apply_scarcity_bonus, _trait_apply_ability_tag_penalty
 from ._trait_penalty import _trait_apply_field_cycle_penalty, _trait_apply_lone_attacker_discount
@@ -55,7 +56,7 @@ def _trait_overlap_core(card, deck, card_db):
         return 0.0
 
     # === P41-12: Spirit矛盾检测 ===
-    is_spirit_eff = card.is_spirit
+    is_spirit_eff = bool(card.card_type & TYPE_SPIRIT)
     spirit_penalty = -0.35 if is_spirit_eff else 0.0
 
     # 收集C的所有原子类型（用于LEVEL_CHANGE路径）
@@ -72,7 +73,7 @@ def _trait_overlap_core(card, deck, card_db):
     delta_level = _extract_delta_level(card) if has_level_change_self else 0
 
     # 收集D中的调整怪兽和非调整怪兽（用于LEVEL_CHANGE_SELF路径）
-    d_tuners = [X for X in deck if X.name != card.name and X.is_tuner and X.level is not None]
+    d_tuners = [X for X in deck if X.name != card.name and bool(X.card_type & TYPE_TUNER) and X.level is not None]
     d_synchros = [X for X in deck if X.name != card.name
                   and X.card_type & TYPE_SYNCHRO
                   and X.level is not None]
@@ -109,7 +110,7 @@ def _trait_overlap_core(card, deck, card_db):
         for X2 in deck:
             if X2.name == card.name:
                 continue
-            if X2.is_tuner or (
+            if bool(X2.card_type & TYPE_TUNER) or (
                 X2.card_type & (TYPE_SYNCHRO | TYPE_XYZ)
             ):
                 total_overlap += 0.3
@@ -121,10 +122,11 @@ def _trait_overlap_core(card, deck, card_db):
         overlap = 0.0
 
         # 1. 卡名级别协同（NAME_TREATED_AS_SPECIFIC_CARD 的协同路径）
-        if card.treated_as_name:
+        treat_name = declaration_first_name(card, "TREATED_AS_NAME")
+        if treat_name:
             # 2a. C的卡名被当作treated_as_name使用，检查X的效果文本是否涉及treated_as_name
             x_effect_text = (X.effect_text or "")
-            if card.treated_as_name in x_effect_text or X.name == card.treated_as_name:
+            if treat_name in x_effect_text or X.name == treat_name:
                 overlap += 0.6  # 卡名级别的间接协同
             # 2b. 若X能检索treated_as_name（精确卡名检索），则X也能检索C
             for x_eff in X.effects:
@@ -133,7 +135,7 @@ def _trait_overlap_core(card, deck, card_db):
                         for sg in (x_atom.scopes_groups or []):
                             for sc in sg:
                                 if getattr(sc, 'scope_type', None) == "EXACT_NAME" \
-                                        and getattr(sc, 'value', None) == card.treated_as_name:
+                                        and getattr(sc, 'value', None) == treat_name:
                                     overlap += 1.2  # 精确卡名检索的协同价值
             # 2c. 若X能检索treated_as_name所属字段，则间接覆盖C
             if card.treated_as_archetypes:

@@ -6,8 +6,9 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+    has_declaration,
 )
-from database.card_db import TYPE_RITUAL
+from database.card_db import TYPE_RITUAL, TYPE_TUNER, TYPE_SPIRIT, TYPE_GEMINI, TYPE_UNION
 
 
 from ._causal_role import detect_causal_role, estimate_dependency_severity, estimate_supporter_scope, estimate_condition_satisfaction
@@ -75,7 +76,7 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
     penalty = 1.0
 
     # 矛盾类型1：Tuner 但无法参与第一次同调
-    if card.is_tuner:
+    if bool(card.card_type & TYPE_TUNER):
         cannot_ns = "不能通常召唤" in (card.effect_text or "")
         has_synchro_trigger = any(
             eff.trigger_condition == TriggerCondition.ON_SYNCHRO_SUMMON
@@ -85,10 +86,10 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
             penalty = min(penalty, 0.5)
 
     # 矛盾类型2：Spirit（回合结束回手）但自身出场依赖场上条件
-    is_spirit_eff = card.is_spirit
+    is_spirit_eff = bool(card.card_type & TYPE_SPIRIT)
     if is_spirit_eff:
         field_dependency = (
-            card.cannot_be_normal_summoned
+            has_declaration(card, "CANNOT_NORMAL_SUMMON")
             or card.summon_origin_requirement.name not in ("ANY", "NORMAL_SUMMONED")
         )
         if field_dependency:
@@ -112,16 +113,16 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
             penalty = min(penalty, pf)
 
     # 矛盾类型3：二重怪兽但出场条件苛刻
-    if card.is_gemini:
+    if bool(card.card_type & TYPE_GEMINI):
         if deck is not None:
             from scoring.acc import _calculate_isd
             if _calculate_isd(card, deck) < 4.0:
                 penalty = min(penalty, 0.7)
-        elif card.cannot_be_normal_summoned or card.cannot_be_special_summoned:
+        elif has_declaration(card, "CANNOT_NORMAL_SUMMON") or has_declaration(card, "CANNOT_SPECIAL_SUMMON"):
             penalty = min(penalty, 0.7)
 
     # 矛盾类型4：同盟怪兽但自身不能通常召唤
-    if card.is_union:
+    if bool(card.card_type & TYPE_UNION):
         if "不能通常召唤" in (card.effect_text or ""):
             penalty = min(penalty, 0.6)
 
@@ -139,10 +140,10 @@ def count_cards_in_D_needing_combo(D, race, attribute, level, archetypes=None, c
         mr = getattr(X, 'material_requirement', None)
         if mr is None:
             continue
-        if mr.race_restriction and mr.race_restriction == race:
+        if mr.race_restriction and mr.race_restriction in race:
             count += 1
             continue
-        if mr.attribute_restriction and mr.attribute_restriction == attribute:
+        if mr.attribute_restriction and mr.attribute_restriction in attribute:
             count += 1
             continue
         if mr.level_min is not None and level is not None and level >= mr.level_min:

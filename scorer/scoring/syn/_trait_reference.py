@@ -7,6 +7,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+    declaration_names,
 )
 
 
@@ -35,7 +36,7 @@ def _trait_named_reference_synergy(card, deck, trait_synergy, D_size):
                 named_reference_synergy += weight * 0.5  # 直接指名关联
     else:
         # 极端回退：从named_references字段（仅覆盖NAMED_REF）
-        for ref_name in card.named_references:
+        for ref_name in declaration_names(card, "NAME_REFERENCE"):
             target_card = next(
                 (X for X in deck if X.name == ref_name),
                 None
@@ -91,7 +92,7 @@ def _populate_reference_graph_edges(card):
                     edges.append((_ti_m.group(1), "TI", 0.8))
 
     # 3. NAMED_REF 方向：从named_references（已在card_db.py中从「」扫描获得）
-    for ref_name in card.named_references:
+    for ref_name in declaration_names(card, "NAME_REFERENCE"):
         key = (ref_name, "NAMED_REF")
         if key not in seen_targets:
             seen_targets.add(key)

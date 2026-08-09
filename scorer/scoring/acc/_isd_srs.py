@@ -2,7 +2,7 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 import re
@@ -23,7 +23,7 @@ def _isd_summon_rule_self(card: Card, deck: List[Card]) -> float:
     #   (1) cannot_be_normal_summoned == True
     #   (2) monster_type 非额外卡组类型
     #   (3) 效果文本含 SUMMON_RULE
-    if is_summon_rule_self and card.cannot_be_normal_summoned and not (card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+    if is_summon_rule_self and has_declaration(card, "CANNOT_NORMAL_SUMMON") and not (card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         # P53-ARCH-9: SUMMON_RULE自身规则特召ISD (spec §4.1.1 line 8292-8301)
         # ISD_summon_rule_self = clamp(
         #     3.0 + summon_rule_cost_feasibility × 4.0 + tribute_accessibility × 3.0,

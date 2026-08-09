@@ -5,6 +5,7 @@ from typing import Dict, List, Optional, Tuple
 
 from model.card import (
     Card, Effect, TriggerCondition,
+    declaration_pairs,
 )
 from database.card_db import TYPE_NORMAL
 from probability_tables import (
@@ -159,8 +160,9 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     #   FIELD_ARCHETYPE_LIMIT: -1.5 + (limit-1)×0.5
     #   NAME_ON_FIELD_LIMIT:   -1.0
     #   CARD_TYPE_ON_FIELD_LIMIT: -2.0
-    if card.field_slot_limits:
-        for archetype, limit in card.field_slot_limits.items():
+    _slot_limits = dict(declaration_pairs(card, "FIELD_SLOT_LIMIT"))
+    if _slot_limits:
+        for archetype, limit in _slot_limits.items():
             # 若为TriggerCondition指定了字段限制，据此计算惩罚
             for effect in card.effects:
                 if effect.trigger_condition == TriggerCondition.FIELD_ARCHETYPE_LIMIT:
@@ -188,7 +190,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
                 break
         else:
             # P??-FIX: 无NAME_ON_FIELD_LIMIT效果时，检查field_slot_limits是否含自名（如「才能发动」卡）
-            if card.field_slot_limits and card.name in card.field_slot_limits:
+            if _slot_limits and card.name in _slot_limits:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
         for effect in card.effects:
             if effect.trigger_condition == TriggerCondition.CARD_TYPE_ON_FIELD_LIMIT:

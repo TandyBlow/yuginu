@@ -2,7 +2,7 @@
 
 
 import re
-from model.card import ConditionalSelfDestruct, FrequencyRestriction
+from model.card import ConditionalSelfDestruct, FrequencyRestriction, AtomEffect, ScopeCondition
 
 def _impl_extract_text_inferred(self, desc, name, archetypes):
     # 仪式魔法卡名
@@ -87,3 +87,52 @@ def _impl_extract_text_inferred(self, desc, name, archetypes):
         equipment_cap[ec_match.group(1)] = int(ec_match.group(2))
 
     return ritual_spell_required, treated_as_name, named_refs, field_refs, cannot_be_ss, cannot_be_ns, field_slot_limits, cond_self_destruct, summon_freq, equipment_cap
+
+
+def _impl_build_declaration_atoms(self, ritual_spell_required, treated_as_name, named_refs, field_refs,
+                                  cannot_be_ss, cannot_be_ns, field_slot_limits, cond_self_destruct,
+                                  summon_freq, equipment_cap) -> list:
+    """把 _extract_text_inferred 的 10 个散提取值转换为 Card 级声明原子（declaration_atoms）。
+
+    2026-08-09：替代 Card 上 10 个散字段的承载。原子 base_value=0、category=declaration，
+    不进入 effect.atoms（故不进 ICP 通用聚合），各维度经 model/card/_declaration_access.py 显式消费。
+    """
+    atoms = []
+
+    # named_references → NAME_REFERENCE（每条一个原子，scope 承载卡名）
+    for name in sorted(named_refs):
+        atoms.append(AtomEffect(type="NAME_REFERENCE",
+                                scopes_groups=[[ScopeCondition(scope_type="EXACT_NAME", value=name)]]))
+    # field_references → FIELD_REFERENCE
+    for name in sorted(field_refs):
+        atoms.append(AtomEffect(type="FIELD_REFERENCE",
+                                scopes_groups=[[ScopeCondition(scope_type="EXACT_NAME", value=name)]]))
+    # ritual_spell_required → RITUAL_SPELL_REQUIRED
+    if ritual_spell_required:
+        atoms.append(AtomEffect(type="RITUAL_SPELL_REQUIRED",
+                                scopes_groups=[[ScopeCondition(scope_type="EXACT_NAME", value=ritual_spell_required)]]))
+    # treated_as_name → TREATED_AS_NAME
+    if treated_as_name:
+        atoms.append(AtomEffect(type="TREATED_AS_NAME",
+                                scopes_groups=[[ScopeCondition(scope_type="EXACT_NAME", value=treated_as_name)]]))
+    # cannot_be_special_summoned / cannot_be_normal_summoned → CANNOT_*（存在即标记）
+    if cannot_be_ss:
+        atoms.append(AtomEffect(type="CANNOT_SPECIAL_SUMMON"))
+    if cannot_be_ns:
+        atoms.append(AtomEffect(type="CANNOT_NORMAL_SUMMON"))
+    # field_slot_limits → FIELD_SLOT_LIMIT（scope 卡名 + quantity=数量）
+    for name, limit in sorted(field_slot_limits.items()):
+        atoms.append(AtomEffect(type="FIELD_SLOT_LIMIT", quantity=float(limit),
+                                scopes_groups=[[ScopeCondition(scope_type="EXACT_NAME", value=name)]]))
+    # conditional_self_destruct → CONDITIONAL_SELF_DESTRUCT（rich payload）
+    if cond_self_destruct is not None:
+        atoms.append(AtomEffect(type="CONDITIONAL_SELF_DESTRUCT", declaration_payload=cond_self_destruct))
+    # summon_frequency_restriction → SUMMON_FREQUENCY_RESTRICTION（枚举 payload）
+    if summon_freq is not None and summon_freq != FrequencyRestriction.SUMMON_FREQ_NONE:
+        atoms.append(AtomEffect(type="SUMMON_FREQUENCY_RESTRICTION", declaration_payload=summon_freq))
+    # equipment_cap → EQUIPMENT_CAP（scope 卡名 + quantity=上限）
+    for name, cap in sorted(equipment_cap.items()):
+        atoms.append(AtomEffect(type="EQUIPMENT_CAP", quantity=float(cap),
+                                scopes_groups=[[ScopeCondition(scope_type="EXACT_NAME", value=name)]]))
+
+    return atoms

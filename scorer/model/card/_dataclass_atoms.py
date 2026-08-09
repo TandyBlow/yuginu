@@ -74,6 +74,8 @@ class AtomEffect:
     timing_window_multiplier: float = 1.0
     # P50-FIX-6: NEGATIVE_AURA的子类型——限制的具体行为（"CANNOT_ATTACK" / "CANNOT_ACTIVATE" / ""）
     aura_type: str = ""
+    # 卡级声明原子的 rich 数据槽（ConditionalSelfDestruct / FrequencyRestriction 枚举等）
+    declaration_payload: object | None = None
 
 
 @dataclass

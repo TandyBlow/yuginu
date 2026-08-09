@@ -1,9 +1,9 @@
 """_isd_mdb — 由 acc.py 拆出"""
 
 
-from database.card_db import TYPE_MONSTER
+from database.card_db import TYPE_MONSTER, TYPE_SPIRIT, TYPE_FLIP, TYPE_TUNER
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration
 from database.card_db import TYPE_SYNCHRO, TYPE_NORMAL
 from utils import clamp
 from ._search_util import _search_scope_allows_card_type, _search_scope_matches_card
@@ -59,7 +59,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # P38·G5再分析: Lv1专属路径已由SEARCH_ACC通用范围匹配覆盖，ISD中无需Lv1分支
 
     # spec §4.1.1: 特殊召唤怪兽基础ISD=3.0，会被后续SS_SELF路径(max 8.5~10.0)覆盖
-    if card.cannot_be_normal_summoned:
+    if has_declaration(card, "CANNOT_NORMAL_SUMMON"):
         base = 3.0
     else:
         if level <= 4:
@@ -75,19 +75,19 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # Spirit怪兽每次出场仅持续1回合（结束阶段回手），下回合需重新消耗通召权
     # 在ISD中反映其"循环出场成本"（比普通怪兽更难维持在场）
     # 使用乘法修正而非减法，确保低ISD基数下折扣影响合理
-    if card.is_spirit:
+    if bool(card.card_type & TYPE_SPIRIT):
         base *= 0.80
     
     # P26-I3: FLIP怪兽 ISD ×0.75 修正
     # FLIP怪兽需要出场后存在至少1回合才能被翻开（除非被对手攻击翻开或效果翻开）
     # 效果价值释放需对方配合→ISD打75折
-    if card.is_flip:
+    if bool(card.card_type & TYPE_FLIP):
         base *= 0.75
     
     # P23-G8: TUNER标签ISD加成（spec §4.1.1）
     # 若C是调整且D中有≥3张同调怪兽 → ISD额外+0.5
     # 调整在同调卡组中是必需品，被主动检索和调度的目标，天然更易出场
-    if card.is_tuner:
+    if bool(card.card_type & TYPE_TUNER):
         synchro_count = sum(1 for m in deck if m.card_type & TYPE_SYNCHRO)
         if synchro_count >= 3:
             base += 0.5
@@ -136,7 +136,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # spec §4.1.1 P39-4修复
     import re as _re_acc
     _tribute_ease_val = 0.0  # 保存供P36自毁折扣重建tribute路径用
-    if level and level >= 5 and not card.cannot_be_normal_summoned:
+    if level and level >= 5 and not has_declaration(card, "CANNOT_NORMAL_SUMMON"):
         # 仅对可通常召唤（上级召唤）的怪兽应用tribute_ease修正
         # 计算tribute_ease
         extra_normal_count = 0

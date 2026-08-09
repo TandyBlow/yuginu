@@ -3,10 +3,10 @@
 from dataclasses import dataclass, field
 from typing import Optional, List
 from enum import Enum, auto
-from ._enums_base import SummonOrigin, FrequencyRestriction
+from ._enums_base import SummonOrigin
 from ._enums_field import GeminiState
-from ._dataclass_atoms import ParameterizedProtection
-from ._dataclass_effects import Effect, ConditionalSelfDestruct, StatResolution
+from ._dataclass_atoms import AtomEffect, ParameterizedProtection
+from ._dataclass_effects import Effect, StatResolution
 from ._dataclass_material import MaterialRequirement
 
 @dataclass
@@ -27,8 +27,8 @@ class Card:
     id: int
     name: str
     card_type: int = 0  # datas.type 原始位掩码（MONSTER/SPELL/TRAP + LINK/XYZ/SYNCHRO/FUSION/RITUAL/PENDULUM/NORMAL/EFFECT/TUNER/...）
-    attribute: str = ""
-    race: str = ""
+    attribute: set[str] = field(default_factory=set)  # 打印属性（集合，为效果授予多属性铺路）
+    race: set[str] = field(default_factory=set)  # 打印种族（集合，为效果授予多种族铺路）
     level: Optional[int] = None
     rank: Optional[int] = None
     link_rating: Optional[int] = None
@@ -43,39 +43,20 @@ class Card:
     # P57-ARCH-1: 灵摆效果独立存储
     pendulum_effects: list[Effect] = field(default_factory=list)
     archetypes: set[str] = field(default_factory=set)
-    named_references: set[str] = field(default_factory=set)
-    field_references: set[str] = field(default_factory=set)
-    is_tuner: bool = False
-    is_gemini: bool = False
-    is_spirit: bool = False
-    is_flip: bool = False
-    is_toon: bool = False
-    is_union: bool = False
-    is_trap_monster: bool = False
-    ritual_spell_required: str = ""
-    treated_as_name: str = ""
+    # 卡级声明原子（由 card_db/_infer.py 提取，替代原散字段 named_references/cannot_be_* 等）
+    declaration_atoms: list[AtomEffect] = field(default_factory=list)
     # 被当作特定卡名使用时，该卡名所属的字段（从 strings.conf setcode 映射）
     treated_as_archetypes: set[str] = field(default_factory=set)
-    cannot_be_special_summoned: bool = False
-    cannot_be_normal_summoned: bool = False
     # P53-ARCH-7: "?" ATK/DEF状态解析
     stat_resolution_path: Optional[StatResolution] = None
     # §2.2: PASSIVE/AUTO_APPLY效果的前置出场方式条件（Card级别，继承给所有无显式声明的Effect）
     summon_origin_requirement: SummonOrigin = SummonOrigin.ANY
-    # P49-FIX-4: 召唤频率限制（独立于效果频率）
-    summon_frequency_restriction: FrequencyRestriction | None = None
     # §2.6: 卡名级发动次数限制——从「XX」在1回合只能发动1张提取的卡名
     frequency_restriction_source: str = ""
     # P28: 素材需求结构化数据（从超量/融合/链接/同调素材行提取，§4.1.2 供ISD计算）
     material_requirement: MaterialRequirement | None = None
     # P23: 指名关联参考图边列表
     reference_graph_edges: list = field(default_factory=list)
-    # P29: 装备上限限制
-    equipment_cap: dict[str, int] = field(default_factory=dict)
-    # P50-ARCH-1: 字段级场上数量锁
-    field_slot_limits: dict[str, int] = field(default_factory=dict)
-    # P50-ARCH-1: 状态条件自毁
-    conditional_self_destruct: ConditionalSelfDestruct | None = None
     # §2.4.1.7: IGNITION_FROM_HAND 不占通召权
     requires_normal_summon: bool = True
     # §2.5 spec对齐: 是否检测到共享OPT模式
