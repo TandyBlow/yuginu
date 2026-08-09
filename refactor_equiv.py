@@ -53,7 +53,7 @@ def select_sample(db):
         c = db.get_card(cid)
         if c is None:
             continue
-        key = (c.card_type.name, c.monster_type.name if c.monster_type else '-')
+        key = (c.card_type_name, c.monster_type.name if c.monster_type else '-')
         if len(buckets[key]) < PER_BUCKET:
             buckets[key].append(cid)
     sample = []
