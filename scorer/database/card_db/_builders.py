@@ -51,8 +51,7 @@ def _impl__build_card(self, cid: int, cname: str, ctype: int,
         if archetype_name:
             archetypes.add(archetype_name)
 
-    ritual_spell_required, treated_as_name, named_refs, field_refs, cannot_be_ss, cannot_be_ns, field_slot_limits, cond_self_destruct, summon_freq, equipment_cap = self._extract_text_inferred(cdesc, cname, archetypes)
-    declaration_atoms = self._build_declaration_atoms(ritual_spell_required, treated_as_name, named_refs, field_refs, cannot_be_ss, cannot_be_ns, field_slot_limits, cond_self_destruct, summon_freq, equipment_cap)
+    declaration_atoms = self._extract_text_inferred(cdesc, cname, archetypes)
 
     card = Card(
         id=cid, name=cname, card_type=ctype,
