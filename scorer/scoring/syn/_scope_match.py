@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -42,9 +42,9 @@ def _scope_condition_matches_card(scope, target_card):
             hit = sv == target_card.attribute
     elif st == "EXACT_NAME":
         hit = sv == target_card.name
-    elif st == "MONSTER_CARD_TYPE_SINGLE" and (target_card.type_val & TYPE_MONSTER):
+    elif st == "MONSTER_CARD_TYPE_SINGLE" and (target_card.card_type & TYPE_MONSTER):
         tm = {'RITUAL':TYPE_RITUAL,'FUSION':TYPE_FUSION,'SYNCHRO':TYPE_SYNCHRO,'XYZ':TYPE_XYZ,'LINK':TYPE_LINK,'PENDULUM':TYPE_PENDULUM,'NORMAL':TYPE_NORMAL,'EFFECT':TYPE_EFFECT}
-        hit = bool(target_card.type_val & tm.get(sv, 0))
+        hit = bool(target_card.card_type & tm.get(sv, 0))
     elif st == "ABILITY":
         am = {'SPIRIT':target_card.is_spirit,'TUNER':target_card.is_tuner,'GEMINI':target_card.is_gemini,'FLIP':target_card.is_flip,'TOON':target_card.is_toon,'UNION':target_card.is_union}
         hit = bool(am.get(sv, False))

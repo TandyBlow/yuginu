@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition
 from database.card_db import TYPE_NORMAL
 from utils import clamp
 
@@ -49,7 +49,7 @@ def _zero_self_restriction_env_factor(card: Card, opponent_deck: list[Card]) -> 
     公式：min(0.6, expected_in_hand × negate_cards_in_O × 0.15)
     expected_in_hand = min(1.0, negate_cards_in_O × 5 / len(O))  # 起手5张期望遇到
     """
-    if not (card.type_val & TYPE_NORMAL):
+    if not (card.card_type & TYPE_NORMAL):
         return 0.0
     negate_cards_in_O = _count_negate_cards(opponent_deck)
     if negate_cards_in_O < 1:

@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from typing import Optional, List
 from enum import Enum, auto
-from ._enums_base import CardType, SummonOrigin, FrequencyRestriction
+from ._enums_base import SummonOrigin, FrequencyRestriction
 from ._enums_field import GeminiState
 from ._dataclass_atoms import ParameterizedProtection
 from ._dataclass_effects import Effect, ConditionalSelfDestruct, StatResolution
@@ -26,8 +26,7 @@ class Card:
     """完整的卡片数据结构"""
     id: int
     name: str
-    card_type: CardType
-    type_val: int = 0  # datas.type 原始位掩码（LINK/XYZ/SYNCHRO/FUSION/RITUAL/PENDULUM/NORMAL/EFFECT/TUNER/...）
+    card_type: int = 0  # datas.type 原始位掩码（MONSTER/SPELL/TRAP + LINK/XYZ/SYNCHRO/FUSION/RITUAL/PENDULUM/NORMAL/EFFECT/TUNER/...）
     attribute: str = ""
     race: str = ""
     level: Optional[int] = None
@@ -125,6 +124,12 @@ class Card:
         if self.link_rating is not None:
             return None
         return self.def_
+
+    @property
+    def card_type_name(self) -> str:
+        """卡片大类名（"MONSTER"/"SPELL"/"TRAP"），由位掩码判定（database.md §1.2）"""
+        from database.card_db import determine_card_type
+        return determine_card_type(self.card_type)
 
 
 @dataclass

@@ -1,8 +1,9 @@
 """_effect_icp_mult — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 
+from database.card_db import TYPE_MONSTER
 from model.card import (
-    CardType, TriggerCondition, TimingWord,
+     TriggerCondition, TimingWord,
 )
 from probability_tables import (
     TIMING_WORD, SPELL_SPEED,
@@ -24,7 +25,7 @@ def _compute_effect_multipliers(effect, card):
         effective_spell_speed = effect.spell_speed
     speed_mult = SPELL_SPEED.get(effective_spell_speed, 1.0)
     # P45-GAP-SURPRISE: 对方回合惊喜/干扰溢价
-    if effective_spell_speed >= 2 and card.card_type == CardType.MONSTER:
+    if effective_spell_speed >= 2 and card.card_type & TYPE_MONSTER:
         speed_mult *= 1.12  # 怪兽Quick Effect额外溢价
 
     tword_key = "IF"

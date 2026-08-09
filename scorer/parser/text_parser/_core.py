@@ -1,9 +1,10 @@
 """_core — 由 text_parser.py 拆出"""
 
+from database.card_db import TYPE_MONSTER
 import re
 from typing import Dict, List, Optional
 from model.card import (
-    Card, CardType, Effect, TriggerCondition,
+    Card, Effect, TriggerCondition,
     FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
@@ -103,7 +104,7 @@ def segment_effects(card: Card) -> List[Effect]:
 
     # === P53-ARCH-7: stat_resolution_path检测 ===
     # 当ATK/DEF为"?"（raw=-2或None）时，扫描效果文本确定真实数值
-    if card.atk is None and card.card_type == CardType.MONSTER:
+    if card.atk is None and card.card_type & TYPE_MONSTER:
         _detect_stat_resolution_path(card, monster_effects, pendulum_effects)
 
     return monster_effects
@@ -121,14 +122,14 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
     # 若命中任意关键词（极罕见——如比喻描述含"破坏"等词）→ 照常分段，
     # 但强制 trigger_condition = UNKNOWN，交由原子提取决定，至少保留审查机会
     _normal_flavor_prescan_hit = False
-    if card.type_val & TYPE_NORMAL and src == ActivationSource.MONSTER_TEXT:
+    if card.card_type & TYPE_NORMAL and src == ActivationSource.MONSTER_TEXT:
         if not _NORMAL_FLAVOR_PRESCAN_RE.search(text):
             return []
         _normal_flavor_prescan_hit = True
 
     # P??-FIX: Pendulum Normal Monsters with flavor text (marked by 【怪兽描述】)
     # treat them like Normal Monsters — return 0 monster effects.
-    if (card.type_val & TYPE_PENDULUM
+    if (card.card_type & TYPE_PENDULUM
         and src == ActivationSource.MONSTER_TEXT
         and '【怪兽描述】' in text):
         return []

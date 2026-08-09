@@ -2,7 +2,7 @@
 
 import re
 from model.card import (
-    Card, CardType, AtomEffect, ScopeCondition, Rider, BattlePosition, TargetOwner,
+    Card, AtomEffect, ScopeCondition, Rider, BattlePosition, TargetOwner,
 )
 from parser.scope_extractor import extract_scope
 from parser.anaphoric_resolver import resolve_anaphoric_references, extract_antecedent_scope

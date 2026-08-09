@@ -1,7 +1,7 @@
 """isd_extensions.eda_helpers — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
 import re
@@ -15,7 +15,7 @@ def _eda_scope_matches(atom: AtomEffect, card: Card) -> bool:
     if not atom.scopes_groups:
         return True  # 无范围限制 → 匹配
 
-    card_type_name = card.card_type.name  # "MONSTER" / "SPELL" / "TRAP"
+    card_type_name = card.card_type_name  # "MONSTER" / "SPELL" / "TRAP"
     for sg in atom.scopes_groups:
         all_match = True
         for s in sg:
@@ -66,7 +66,7 @@ def _eda_scope_matches(atom: AtomEffect, card: Card) -> bool:
                     "RITUAL": TYPE_RITUAL, "PENDULUM": TYPE_PENDULUM,
                 }
                 bit = MONSTER_TYPE_CN_TO_BIT.get(sv, 0)
-                if not (card.type_val & TYPE_MONSTER) or not (card.type_val & bit):
+                if not (card.card_type & TYPE_MONSTER) or not (card.card_type & bit):
                     all_match = False
                     break
             elif st == 'ABILITY':
@@ -98,10 +98,10 @@ def _calculate_extra_deck_eda(card: Card, deck: list[Card]) -> float:
     §4.2 EDA (额外卡组怪兽分支): 原始额外卡组怪兽的独立检索/召唤可达性
     """
     eda = 0.0
-    is_xyz = card.type_val & TYPE_XYZ
-    is_synchro = card.type_val & TYPE_SYNCHRO
-    is_fusion = card.type_val & TYPE_FUSION
-    is_link = card.type_val & TYPE_LINK
+    is_xyz = card.card_type & TYPE_XYZ
+    is_synchro = card.card_type & TYPE_SYNCHRO
+    is_fusion = card.card_type & TYPE_FUSION
+    is_link = card.card_type & TYPE_LINK
 
     for other in deck:
         if other.name == card.name:
@@ -130,8 +130,8 @@ def _calculate_extra_deck_eda(card: Card, deck: list[Card]) -> float:
         for other in deck:
             if other.name == card.name:
                 continue
-            if getattr(other, 'level', 0) == card.rank and other.card_type == CardType.MONSTER:
-                if not (other.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+            if getattr(other, 'level', 0) == card.rank and other.card_type & TYPE_MONSTER:
+                if not (other.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
                     eda += 0.3
 
     if is_synchro:
@@ -141,16 +141,16 @@ def _calculate_extra_deck_eda(card: Card, deck: list[Card]) -> float:
             for other in deck:
                 if other.name == card.name:
                     continue
-                if other.card_type != CardType.MONSTER:
+                if not (other.card_type & TYPE_MONSTER):
                     continue
-                if getattr(other, 'is_tuner', False) and not (other.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+                if getattr(other, 'is_tuner', False) and not (other.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
                     tuner_level = getattr(other, 'level', None)
                     if tuner_level is not None and c_level > 0:
                         need = c_level - tuner_level
                         if need > 0:
                             has_matching = any(
                                 x.name != other.name and x.name != card.name
-                                and x.card_type == CardType.MONSTER
+                                and x.card_type & TYPE_MONSTER
                                 and getattr(x, 'level', 0) == need
                                 for x in deck
                             )

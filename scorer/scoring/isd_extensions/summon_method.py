@@ -1,7 +1,8 @@
 """isd_extensions.summon_method — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
+from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 import re
 
@@ -13,13 +14,13 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
     返回值 ∈ [0.0, 1.5]，值越大表示该召唤方式在D中越容易满足。
     非额外卡组怪兽返回0.0。
     """
-    if not (card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+    if not (card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         return 0.0
 
     import re
     availability = 0.0
 
-    if card.type_val & TYPE_FUSION:
+    if card.card_type & TYPE_FUSION:
         # --- 融合 ---
         # 自身有"把自己场上...送入墓地...从额外卡组特殊召唤（视为融合召唤）"效果
         has_self_fusion = any(
@@ -37,18 +38,18 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
         if has_self_fusion:
             availability = 1.0  # spec: self-fusion → availability = 1.0
 
-    elif card.type_val & TYPE_SYNCHRO:
+    elif card.card_type & TYPE_SYNCHRO:
         # --- 同调 ---
         target_level = card.level or 0
         if target_level > 0:
             # 统计D中的调整怪兽及其等级
             tuners_in_D = [
                 m for m in deck
-                if m.card_type == CardType.MONSTER and m.is_tuner and m.level is not None
+                if m.card_type & TYPE_MONSTER and m.is_tuner and m.level is not None
             ]
             non_tuners_in_D = [
                 m for m in deck
-                if m.card_type == CardType.MONSTER and not m.is_tuner and m.level is not None
+                if m.card_type & TYPE_MONSTER and not m.is_tuner and m.level is not None
             ]
             if tuners_in_D and non_tuners_in_D:
                 # 检查能否凑出目标等级
@@ -91,14 +92,14 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
 
         availability = min(availability, 1.5)
 
-    elif card.type_val & TYPE_XYZ:
+    elif card.card_type & TYPE_XYZ:
         # --- 超量 ---
         target_rank = card.rank or 0
         if target_rank > 0:
             # 统计D中每个等级的怪兽数量
             level_counts: dict[int, int] = {}
             for m in deck:
-                if m.card_type == CardType.MONSTER and m.level is not None:
+                if m.card_type & TYPE_MONSTER and m.level is not None:
                     level_counts[m.level] = level_counts.get(m.level, 0) + 1
             count_at_rank = level_counts.get(target_rank, 0)
             # 若目标Rank = L 且 count(L) ≥ 3 → +0.3
@@ -122,7 +123,7 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
 
         availability = min(availability, 1.5)
 
-    elif card.type_val & TYPE_LINK:
+    elif card.card_type & TYPE_LINK:
         # --- 链接 ---
         # 计算D中所有卡的"单卡产场值"（SS + TOKEN），取中位数
         field_values: list[float] = []

@@ -2,7 +2,7 @@
 
 import re
 from model.card import (
-    Card, CardType, AtomEffect, ScopeCondition, Rider, BattlePosition, TargetOwner,
+    Card, AtomEffect, ScopeCondition, Rider, BattlePosition, TargetOwner,
     TriggerCondition,
 )
 from parser.scope_extractor import extract_scope

@@ -1,7 +1,8 @@
 """isd_extensions.extra_deck — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
+from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_PENDULUM
 import re
 
@@ -34,18 +35,18 @@ def calculate_extra_deck_accessibility(card: Card, deck: list[Card]) -> float:
     - 同等级区间灵摆卡便利度：+0.3 per compatible scale
     """
     # 先处理额外卡组怪兽类型
-    if card.card_type == CardType.MONSTER and card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+    if card.card_type & TYPE_MONSTER and card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         return _calculate_extra_deck_eda(card, deck)
     # PENDULUM 怪兽：灵摆刻度路径EDA
-    if card.card_type == CardType.MONSTER and card.type_val & TYPE_PENDULUM:
+    if card.card_type & TYPE_MONSTER and card.card_type & TYPE_PENDULUM:
         return _calculate_pendulum_eda(card, deck)
     return 0.0
 
     eda = 0.0
-    is_xyz = card.type_val & TYPE_XYZ
-    is_synchro = card.type_val & TYPE_SYNCHRO
-    is_fusion = card.type_val & TYPE_FUSION
-    is_link = card.type_val & TYPE_LINK
+    is_xyz = card.card_type & TYPE_XYZ
+    is_synchro = card.card_type & TYPE_SYNCHRO
+    is_fusion = card.card_type & TYPE_FUSION
+    is_link = card.card_type & TYPE_LINK
 
     for other in deck:
         if other.name == card.name:
@@ -77,9 +78,9 @@ def calculate_extra_deck_accessibility(card: Card, deck: list[Card]) -> float:
         for other in deck:
             if other.name == card.name:
                 continue
-            if getattr(other, 'level', 0) == card.rank and other.card_type == CardType.MONSTER:
+            if getattr(other, 'level', 0) == card.rank and other.card_type & TYPE_MONSTER:
                 # 检查是否能被通常召唤/特召（非额外卡组怪兽的默认条件）
-                if not (other.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+                if not (other.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
                     eda += 0.3
 
     if is_synchro:
@@ -91,10 +92,10 @@ def calculate_extra_deck_accessibility(card: Card, deck: list[Card]) -> float:
             for other in deck:
                 if other.name == card.name:
                     continue
-                if other.card_type != CardType.MONSTER:
+                if not (other.card_type & TYPE_MONSTER):
                     continue
                 # Tuner素材：检查该调整能否与D中某卡凑出C的等级
-                if getattr(other, 'is_tuner', False) and not (other.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+                if getattr(other, 'is_tuner', False) and not (other.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
                     tuner_level = getattr(other, 'level', None)
                     if tuner_level is not None and c_level > 0:
                         # 检查D中是否存在另一张卡，其等级 + tuner_level == c_level
@@ -102,7 +103,7 @@ def calculate_extra_deck_accessibility(card: Card, deck: list[Card]) -> float:
                         if need > 0:
                             has_matching = any(
                                 x.name != other.name and x.name != card.name
-                                and x.card_type == CardType.MONSTER
+                                and x.card_type & TYPE_MONSTER
                                 and getattr(x, 'level', 0) == need
                                 for x in deck
                             )

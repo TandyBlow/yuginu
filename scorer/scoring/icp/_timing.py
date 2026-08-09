@@ -1,9 +1,10 @@
 """_timing — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
+from database.card_db import TYPE_MONSTER
 import re
 
 from model.card import (
-    Card, CardType, Effect,
+    Card, Effect,
 )
 from database.card_db import TYPE_LINK
 from probability_tables import (
@@ -52,7 +53,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
                     _monster_prob, _st_prob = FLOAT_TRIGGER_PROB.get(_float_key, (None, None))
                     if _monster_prob is None:
                         break
-                    if card.card_type == CardType.MONSTER:
+                    if card.card_type & TYPE_MONSTER:
                         _float_prob = _monster_prob
                     else:
                         _float_prob = _st_prob if _st_prob is not None else _monster_prob
@@ -134,7 +135,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
         else: vul_est = 5.5
         survival *= (vul_est / 10.0)
         # P41-9: 高ATK怪兽→战破概率降低→存活修正向上调整
-        if card.atk and card.atk >= 2500 and not (card.type_val & TYPE_LINK):
+        if card.atk and card.atk >= 2500 and not (card.card_type & TYPE_LINK):
             atk_survival_bonus = min(0.15, (card.atk - 2500) / 3000 * 0.15)
             survival = min(1.0, survival + atk_survival_bonus)
         base = min(primary_prob, survival) * 0.85  # 瓶颈原则 + 复合约束惩罚

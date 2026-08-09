@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -32,7 +32,7 @@ def estimate_expected_targets(effect, location, deck):
             'attribute': c.attribute,
             'level': c.level,
             'archetype': list(c.archetypes)[0] if c.archetypes else '',
-            'card_type': c.card_type.name if hasattr(c.card_type, 'name') else '',
+            'card_type': c.card_type_name,
         }
         # 检查effect的scope（取第一个有效scope组）
         for atom in effect.atoms:

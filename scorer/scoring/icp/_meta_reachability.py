@@ -1,9 +1,10 @@
 """_meta_reachability — 由 _meta_value.py 二次拆出"""
 
+from database.card_db import TYPE_MONSTER
 from typing import List
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, ScopeCondition,
+    Card, Effect, TriggerCondition, ScopeCondition,
 )
 
 
@@ -79,7 +80,7 @@ def calculate_reachability(C: Card, X: Card, affected_scope: List[ScopeCondition
         return isd_est / 10.0
     elif has_gy_loc:
         # 墓地reachability：怪兽卡更容易进墓
-        if X.card_type == CardType.MONSTER:
+        if X.card_type & TYPE_MONSTER:
             return 0.65
         else:
             return 0.30

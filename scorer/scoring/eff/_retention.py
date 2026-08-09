@@ -1,16 +1,17 @@
 """_retention — 由 scoring/eff.py 拆出"""
 
+from database.card_db import TYPE_MONSTER, TYPE_TRAP
 import re
 from typing import Optional
 
-from model.card import Card, CardType, TriggerCondition, TimingWord
+from model.card import Card, TriggerCondition, TimingWord
 from database.card_db import TYPE_COUNTER
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
 def _calculate_tribute_cost(card: Card) -> float:
     """计算通常召唤所需的祭品成本"""
-    if not (card.card_type == CardType.MONSTER and card.requires_normal_summon):
+    if not (card.card_type & TYPE_MONSTER and card.requires_normal_summon):
         return 0.0
     level = card.level or 0
     if level >= 10:
@@ -40,7 +41,7 @@ def _calculate_trap_retention_cost(card: Card) -> float:
 
     spec §7 lines 13326-13350
     """
-    if card.card_type != CardType.TRAP:
+    if not (card.card_type & TYPE_TRAP):
         return 0.0
     cost = 0.3  # 基础留存成本
     for eff in card.effects:
@@ -53,7 +54,7 @@ def _calculate_trap_retention_cost(card: Card) -> float:
         if eff.trigger_constraint is not None and eff.trigger_constraint.constraint_type == "OPPONENT_TURN":
             cost += 0.1
     # 反击陷阱→留存成本低
-    if card.type_val & TYPE_COUNTER:
+    if card.card_type & TYPE_COUNTER:
         cost *= 0.3
     # "可以从手卡发动"→不留存期
     has_hand_trap = any(
@@ -69,7 +70,7 @@ def _calculate_monster_hand_retention_cost(card: Card) -> float:
 
     spec §7 lines 13354-13380
     """
-    if card.card_type != CardType.MONSTER:
+    if not (card.card_type & TYPE_MONSTER):
         return 0.0
     cost = 0.0
     for eff in card.effects:

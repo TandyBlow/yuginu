@@ -1,7 +1,8 @@
 """isd_extensions.event_driven — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
+from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 import re
 
 from .event_stats import _count_event_producers_in_D, _P_EVENT_MAP_SPEC
@@ -19,7 +20,7 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
     返回值 ∈ [0.0, 10.0]（非事件触发型返回 0.0，由调用方使用标准ISD）。
     """
     # 仅对怪兽卡适用
-    if card.card_type != CardType.MONSTER:
+    if not (card.card_type & TYPE_MONSTER):
         return 0.0
 
     # ===== 检测事件触发型路径 =====

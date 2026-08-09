@@ -1,7 +1,7 @@
 """synergy/combo_search/scoring.py — 终场质量/阻抗/一致性/combo bonus（§3.3 §8.3）。"""
+from database.card_db import TYPE_TRAP
 from typing import List
 
-from model.card import CardType
 
 from utils import clamp
 
@@ -42,7 +42,7 @@ def _count_disruption(state: GameState, card_map) -> int:
                     counted = True
                     break
         # spec §3.3: 盖放的陷阱卡天然是阻抗
-        if not counted and card.card_type == CardType.TRAP:
+        if not counted and card.card_type & TYPE_TRAP:
             count += 1
     return count
 
@@ -101,7 +101,7 @@ def is_end_board(state: GameState, card_db=None) -> bool:
                     counted = True
                     break
         # 盖放的陷阱卡天然是阻抗
-        if not counted and getattr(parsed, 'card_type', None) == CardType.TRAP:
+        if not counted and getattr(parsed, 'card_type', '') == "TRAP":
             disruption_count += 1
         elif not counted and isinstance(getattr(parsed, 'card_type', ''), str) and parsed.card_type == "TRAP":
             disruption_count += 1

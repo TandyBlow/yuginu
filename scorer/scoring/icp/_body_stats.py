@@ -64,7 +64,7 @@ def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck:
                 total_checked += 1
                 # 检查是否有召唤条件限制
                 has_restriction = (
-                    card_in_deck.type_val & (TYPE_RITUAL | TYPE_FUSION |
+                    card_in_deck.card_type & (TYPE_RITUAL | TYPE_FUSION |
                                              TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
                     or card_in_deck.cannot_be_special_summoned
                     or card_in_deck.cannot_be_normal_summoned

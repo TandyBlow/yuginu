@@ -84,6 +84,6 @@ def score_card(card: Card, deck: List[Card],
         "D4_MAT": round(mat, 1) if mat is not None else None,
         "D5_EFF": round(eff, 1),
         "roles": roles, "archetypes": list(card.archetypes),
-        "monster_type": determine_monster_type(card.type_val) or card.card_type.name,
+        "monster_type": determine_monster_type(card.card_type) or card.card_type_name,
         "atk": card.atk, "def": card.def_value, "level": card.level,
     }

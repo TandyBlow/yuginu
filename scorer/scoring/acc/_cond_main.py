@@ -2,7 +2,7 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
 from utils import clamp
 import re
 from ._cond_table import _calculate_cond_table_penalty

@@ -1,9 +1,10 @@
 """_common — 由 scoring/eff.py 拆出"""
 
+from database.card_db import TYPE_SPELL, TYPE_TRAP
 import re
 from typing import Optional
 
-from model.card import Card, CardType, TriggerCondition
+from model.card import Card, TriggerCondition
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
@@ -17,7 +18,7 @@ def count_cards_by_continuous_st(deck: list[Card]) -> int:
     count = 0
     for c in deck:
         text = (c.effect_text or '') + (getattr(c, 'pendulum_effect', '') or '')
-        if '永续' in text and (c.card_type in (CardType.SPELL, CardType.TRAP)):
+        if '永续' in text and (c.card_type & (TYPE_SPELL | TYPE_TRAP)):
             count += 1
     return count
 

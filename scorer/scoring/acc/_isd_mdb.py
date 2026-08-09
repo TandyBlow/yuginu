@@ -1,8 +1,9 @@
 """_isd_mdb — 由 acc.py 拆出"""
 
 
+from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
 from database.card_db import TYPE_SYNCHRO, TYPE_NORMAL
 from utils import clamp
 from ._search_util import _search_scope_allows_card_type, _search_scope_matches_card
@@ -14,7 +15,7 @@ def _count_searchable_cards(card: Card, deck: List[Card]) -> int:
     spec §4.1.1 Lv7+行: ISD = min(10.0, 4.0 + 6.0 × (D中能检索此卡的卡数/max(D中怪兽总数,1)) × 3)。
     复用SEARCH_ACC的scope匹配逻辑（_search_main._scope_matches_card）。
     """
-    card_type_name = card.card_type.name
+    card_type_name = card.card_type_name
     count = 0
     for other in deck:
         if other.name == card.name:
@@ -43,7 +44,7 @@ def _from_hand_isd(level: int, card: Card, deck: List[Card]) -> float:
     ISD = min(10.0, 4.0 + 6.0 × (检索密度) × 3)。
     """
     if level >= 7:
-        monster_count = sum(1 for m in deck if m.card_type == CardType.MONSTER)
+        monster_count = sum(1 for m in deck if m.card_type & TYPE_MONSTER)
         searchable = _count_searchable_cards(card, deck)
         density = searchable / max(monster_count, 1)
         return min(10.0, 4.0 + 6.0 * density * 3)
@@ -87,7 +88,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # 若C是调整且D中有≥3张同调怪兽 → ISD额外+0.5
     # 调整在同调卡组中是必需品，被主动检索和调度的目标，天然更易出场
     if card.is_tuner:
-        synchro_count = sum(1 for m in deck if m.type_val & TYPE_SYNCHRO)
+        synchro_count = sum(1 for m in deck if m.card_type & TYPE_SYNCHRO)
         if synchro_count >= 3:
             base += 0.5
     
@@ -177,10 +178,10 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
         _tribute_ease_val = tribute_ease  # 保存供P36重建tribute路径ISD用
 
         # P39-4新增·隐性机会成本因子（仅适用于通常怪兽或低价值怪兽）
-        if card.type_val & TYPE_NORMAL and level >= 5:
+        if card.card_type & TYPE_NORMAL and level >= 5:
             monster_icps = []
             for m in deck:
-                if m.card_type == CardType.MONSTER:
+                if m.card_type & TYPE_MONSTER:
                     icp_val = getattr(m, 'icp_raw', None) or getattr(m, 'conditional_ICP', None) or 0.0
                     monster_icps.append(icp_val)
             if monster_icps:

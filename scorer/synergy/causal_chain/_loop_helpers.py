@@ -61,7 +61,7 @@ def _evaluate_pendulum_loop_stability(deck: list[Card]) -> float:
     # (c) EX区可用性
     # 默认仅有1个EX怪兽区；若D中有链接怪兽（link_rating≥2）→可解锁额外区
     has_link_unlocker = any(
-        c.card_type and c.card_type.name == "LINK" and (c.link_rating or 0) >= 2
+        c.card_type and c.card_type_name == "LINK" and (c.link_rating or 0) >= 2
         for c in deck
     )
     ex_zone_availability = 0.65 if has_link_unlocker else 0.50  # 单EX区=0.50，链接解锁=0.65

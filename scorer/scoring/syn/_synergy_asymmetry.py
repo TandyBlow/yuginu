@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -94,7 +94,7 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
         if field_dependency:
             pf = 0.6
             # P41-12新增·矛盾类型2b：Spirit-like仪式怪兽的特殊矛盾
-            if card.type_val & TYPE_RITUAL:
+            if card.card_type & TYPE_RITUAL:
                 pf = min(pf, 0.45)
                 # 但若C有死后遗产（如token/墓地效果）来弥补短命损失→部分豁免
                 has_post_departure = any(

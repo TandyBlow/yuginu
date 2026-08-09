@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -74,7 +74,7 @@ def _trait_overlap_core(card, deck, card_db):
     # 收集D中的调整怪兽和非调整怪兽（用于LEVEL_CHANGE_SELF路径）
     d_tuners = [X for X in deck if X.name != card.name and X.is_tuner and X.level is not None]
     d_synchros = [X for X in deck if X.name != card.name
-                  and X.type_val & TYPE_SYNCHRO
+                  and X.card_type & TYPE_SYNCHRO
                   and X.level is not None]
 
     # ==================== 主循环 ====================
@@ -110,7 +110,7 @@ def _trait_overlap_core(card, deck, card_db):
             if X2.name == card.name:
                 continue
             if X2.is_tuner or (
-                X2.type_val & (TYPE_SYNCHRO | TYPE_XYZ)
+                X2.card_type & (TYPE_SYNCHRO | TYPE_XYZ)
             ):
                 total_overlap += 0.3
 

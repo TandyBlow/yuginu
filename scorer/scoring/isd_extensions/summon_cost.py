@@ -1,7 +1,8 @@
 """isd_extensions.summon_cost — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
+from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 import re
 
 def summon_rule_cost_feasibility(card: Card, deck: list[Card] | None = None) -> float:
@@ -70,7 +71,7 @@ def summon_rule_cost_ease(card: Card, deck: list[Card]) -> float:
     # D中ATK≥2500怪兽数
     high_atk_count = 0
     # D中怪兽总数
-    total_monsters = sum(1 for m in deck if m.card_type == CardType.MONSTER)
+    total_monsters = sum(1 for m in deck if m.card_type & TYPE_MONSTER)
     
     for other in deck:
         effect_text = (getattr(other, 'desc', '') or other.effect_text or '')

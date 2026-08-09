@@ -2,7 +2,7 @@
 
 
 from typing import List, Optional, Tuple
-from model.card import Card, CardType, TriggerCondition, SummonOrigin, StapleCard
+from model.card import Card, TriggerCondition, SummonOrigin, StapleCard
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
 from utils import clamp
@@ -106,7 +106,7 @@ def _search_scope_matches_card(card, card_type_name: str, atom_scopes_groups) ->
                     "RITUAL": TYPE_RITUAL, "PENDULUM": TYPE_PENDULUM,
                 }
                 bit = MONSTER_TYPE_CN_TO_BIT.get(sv, 0)
-                if not (card.type_val & TYPE_MONSTER) or not (card.type_val & bit):
+                if not (card.card_type & TYPE_MONSTER) or not (card.card_type & bit):
                     all_match = False
                     break
             elif st == 'LEVEL':

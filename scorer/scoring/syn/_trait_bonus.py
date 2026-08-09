@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -58,7 +58,7 @@ def _trait_archetype_synergy_bonus(card, deck, D_size):
 
 def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
     # ==================== P38新增·trait_scarcity_bonus ====================
-    if card.type_val & TYPE_NORMAL:
+    if card.card_type & TYPE_NORMAL:
         trait_scarcity_bonus = 0.0
         rarity_count = 999  # fallback: 不稀缺
 
@@ -81,7 +81,7 @@ def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
             rarity_count = sum(
                 1 for c in deck
                 if c.name != card.name
-                and c.type_val & TYPE_NORMAL
+                and c.card_type & TYPE_NORMAL
                 and c.race == card.race
                 and c.attribute == card.attribute
                 and c.level == card.level

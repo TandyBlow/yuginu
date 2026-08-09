@@ -1,9 +1,10 @@
 """_roles_material — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
+from database.card_db import TYPE_TRAP
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -33,14 +34,14 @@ def _classify_material_roles(card, deck, roles):
     # Quick Effect / SS2检测
     has_quick = any(e.spell_speed >= 2 for e in card.effects)
     has_quick_effect = any(e.is_quick_effect for e in card.effects)
-    is_trap = card.card_type == CardType.TRAP
+    is_trap = card.card_type & TYPE_TRAP
     
     # ICP估算（用于Garnet判定）
     icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0)
 
     # ============ R17: FusionPayout ============
     # §5.5 R17: FUSION + ON_FUSION_SUMMON + 2+ types of output
-    if card.type_val & TYPE_FUSION:
+    if card.card_type & TYPE_FUSION:
         for e in card.effects:
             if e.trigger_condition == TriggerCondition.ON_FUSION_SUMMON:
                 payout_types = set()
@@ -61,7 +62,7 @@ def _classify_material_roles(card, deck, roles):
     #   a. 素材转化+去除：ON_LINK_SUMMON + REMOVAL ≥ 1 + specificity ≥ 0.4（素材要求不苛刻）
     #   b. 素材转化+资源：ON_LINK_SUMMON + DRAW/SEARCH/RECOVER ≥ 1
     _lc_removal_types = {"DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"}
-    if card.type_val & TYPE_LINK and card.link_rating and card.link_rating <= 3:
+    if card.card_type & TYPE_LINK and card.link_rating and card.link_rating <= 3:
         for e in card.effects:
             if e.trigger_condition == TriggerCondition.ON_LINK_SUMMON:
                 # 条件a：去除 + 素材要求不苛刻（specificity ≥ 0.4）
@@ -89,7 +90,7 @@ def _classify_material_roles(card, deck, roles):
     # 1. C 无任何正面效果原子（或仅 BATTLE_STAT_VALUE）
     # 2. C.card_type == MONSTER
     # 3. C 的等级/种族/属性组合在 D 中有至少1张卡可将C用作素材（scoring层check）
-    if card.card_type.name == "MONSTER":
+    if card.card_type_name == "MONSTER":
         # 条件1：仅BATTLE_STAT_VALUE原子或无正面效果原子
         has_only_battle_stat_or_empty = True
         for a in all_atoms:
@@ -103,9 +104,9 @@ def _classify_material_roles(card, deck, roles):
                 roles.append("GenericMaterialFodder")
     
     # ============ 原有补充角色 (P22之前已存在的) ============
-    if card.type_val & TYPE_COUNTER:
+    if card.card_type & TYPE_COUNTER:
         roles.append("CounterTrap")
-    if has_removal and card.card_type.name == "SPELL":
+    if has_removal and card.card_type_name == "SPELL":
         roles.append("SpellRemoval")
     
     # ============ R21: SacrificeOutlet (P52-FIX-6) ============

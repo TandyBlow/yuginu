@@ -1,7 +1,8 @@
 """isd_extensions.tribute_helpers — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
+from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 import re
 
 def calculate_tribute_feasibility(required_level: int, deck: list[Card]) -> float:
@@ -72,7 +73,7 @@ def count_qualifying_monsters_in_GY(deck: list[Card], banish_scope: str) -> int:
     scope_lower = banish_scope.lower()
     count = 0
     for m in deck:
-        if m.card_type != CardType.MONSTER:
+        if not (m.card_type & TYPE_MONSTER):
             continue
         if m.is_spirit:
             if '灵魂' in scope_lower or 'spirit' in scope_lower:

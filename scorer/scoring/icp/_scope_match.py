@@ -3,7 +3,7 @@
 from typing import List
 
 from model.card import (
-    Card, CardType, ScopeCondition,
+    Card, ScopeCondition,
 )
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
@@ -23,7 +23,7 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
     sv = sc.value
     if st in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD"):
         # ARCHETYPE_MONSTER 额外检查必须是怪兽，ARCHETYPE_CARD 无额外限制
-        if st == "ARCHETYPE_MONSTER" and X.card_type != CardType.MONSTER:
+        if st == "ARCHETYPE_MONSTER" and not (X.card_type & TYPE_MONSTER):
             return False
         return sv in X.archetypes
     elif st == "RACE":
@@ -38,7 +38,7 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
         # spec line 9185-9197: CARD_TYPE中文值匹配
         if sv in ("LINK", "LINKED"):
             return X.link_rating is not None and X.link_rating > 0
-        ct_name = X.card_type.name if hasattr(X.card_type, 'name') else str(X.card_type)
+        ct_name = X.card_type_name
         if sv in ("魔法·陷阱卡", "魔法卡或陷阱卡"):
             return ct_name in ("SPELL", "TRAP")
         elif sv in ("魔法卡",):
@@ -52,7 +52,7 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
         return False
     elif st in ("MONSTER_CARD_TYPE", "MONSTER_CARD_TYPE_SINGLE"):
         # spec line 9195-9208: MONSTER_CARD_TYPE中文→枚举映射
-        if not (X.type_val & TYPE_MONSTER):
+        if not (X.card_type & TYPE_MONSTER):
             return False
         MONSTER_TYPE_CN_TO_BIT = {
             "通常怪兽": TYPE_NORMAL, "效果怪兽": TYPE_EFFECT,
@@ -66,7 +66,7 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
             "RITUAL": TYPE_RITUAL, "PENDULUM": TYPE_PENDULUM,
         }
         bit = MONSTER_TYPE_CN_TO_BIT.get(sv, 0)
-        return bool(X.type_val & bit)
+        return bool(X.card_type & bit)
     elif st == "ABILITY":
         ability_map = {
             'SPIRIT': X.is_spirit, 'TUNER': X.is_tuner,
@@ -131,7 +131,7 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
         # 静态匹配无法判定，默认返回 True
         return True
     elif st == "ANY_MONSTER":
-        return X.card_type == CardType.MONSTER
+        return X.card_type & TYPE_MONSTER
     elif st == "ANY_CARD":
         return True
     return False

@@ -1,8 +1,9 @@
 """vul_phaseA — 由 mat.py 拆出(surgery 后切片)"""
 
+from database.card_db import TYPE_MONSTER
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition
 from database.card_db import TYPE_LINK
 from utils import clamp
 
@@ -13,7 +14,7 @@ def _vul_phaseA(card, opp, profile, ctx, score):
     self_destruct_is_mandatory = ctx["self_destruct_is_mandatory"]
     effective_atk = ctx["effective_atk"]
     # 1. ATK脆弱性 —— IGNITION豁免 / P36自毁豁免：跳过
-    if card.card_type == CardType.MONSTER and card.atk is not None and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
+    if card.card_type & TYPE_MONSTER and card.atk is not None and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
         atk = effective_atk or card.atk
         # P37: stat_vul_penalty 只扣不加——高ATK正向项仅存在于 vul_phaseC 的 DEFENSIVE_BURDEN (+2.0/+1.5/+0.8)
         # 本阶段仅保留低ATK脆弱性惩罚与 opp_bigger 惩罚
@@ -32,7 +33,7 @@ def _vul_phaseA(card, opp, profile, ctx, score):
         score -= opp_bigger * 0.25
 
     # 2. LINK不能守备 (floater豁免) —— IGNITION豁免：跳过
-    is_link = bool(card.type_val & TYPE_LINK)
+    is_link = bool(card.card_type & TYPE_LINK)
     if is_link:
         stat_vul_penalty = 0  # 链接怪兽跳过战斗脆弱性检查（无DEF/守备表示）
         # 链接状态对VUL的动态修正（P22新增）：互相连接/链接状态影响生存能力

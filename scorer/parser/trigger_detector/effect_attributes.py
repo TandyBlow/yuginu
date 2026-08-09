@@ -1,9 +1,10 @@
 """effect_attributes — 由 trigger_detector.py 拆出"""
 
+from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, CardType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 from database.card_db import TYPE_COUNTER, TYPE_QUICKPLAY
 
 from ._registry import QUICK_EFFECT_PATTERNS
@@ -38,17 +39,17 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
             return 1  # 灵摆区起动效果→效仿通常魔法
         if tc in (TC.PASSIVE, TC.PASSIVE_META_GRANT, TC.PASSIVE_CONDITIONAL_SELF_DESTROY):
             return 0
-    if card.card_type == CardType.TRAP and (card.type_val & TYPE_COUNTER):
+    if card.card_type & TYPE_TRAP and (card.card_type & TYPE_COUNTER):
         return 3
-    if card.card_type == CardType.SPELL and (card.type_val & TYPE_QUICKPLAY):
+    if card.card_type & TYPE_SPELL and (card.card_type & TYPE_QUICKPLAY):
         return 2
-    if card.card_type == CardType.TRAP:
+    if card.card_type & TYPE_TRAP:
         return 2
     # P57-ARCH-2: ON_EFFECT_TARGETING族→自动SS2
     if tc in (TC.ON_EFFECT_TARGETING_ARCHETYPE, TC.ON_EFFECT_TARGETING_EXACT_NAME,
               TC.ON_EFFECT_TARGETING_CARD_TYPE, TC.ON_ANY_EFFECT_TARGETING):
         return 2
-    if card.card_type == CardType.MONSTER:
+    if card.card_type & TYPE_MONSTER:
         # P32-G1/P1: 回合/阶段/步骤通配扩展：覆盖伤害步骤/结束阶段/准备阶段/抽卡阶段
         for p in QUICK_EFFECT_PATTERNS:
             if re.search(p, text):
@@ -56,10 +57,10 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
     if tc == TC.ON_SPECIAL_SUMMON_ATTEMPT:
         return 2
     # P56-ARCH-2: "其他卡"主语→SS2
-    if card.card_type == CardType.MONSTER and re.search(r'(?:其他卡|另外的)', text):
+    if card.card_type & TYPE_MONSTER and re.search(r'(?:其他卡|另外的)', text):
         if re.search(r'(?:其他卡|另外的).{0,15}(?:效果|发动)', text):
             return 2
-    if card.card_type == CardType.MONSTER and '对方' in text:
+    if card.card_type & TYPE_MONSTER and '对方' in text:
         # P48-EMP-3: 放宽为30字符以覆盖长状语
         # PXX-SYNC: 扩展动作动词集以覆盖除外/破坏/送去墓地/回到等触发事件（§2.3.1 banished triggers）
         if re.search(r'对方.{0,30}(?:特殊召唤|召唤|把怪兽|把卡|发动|进行|除外|破坏|送去墓地|回到|返回)', text):

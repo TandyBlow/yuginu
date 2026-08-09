@@ -1,7 +1,8 @@
 """isd_extensions.tribute — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
+from database.card_db import TYPE_MONSTER, TYPE_SPELL
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 import re
 
 from .tribute_helpers import calculate_tribute_feasibility, extract_banish_alternative_condition, count_qualifying_monsters_in_GY
@@ -25,7 +26,7 @@ def tribute_accessibility_by_atk_def(card: Card, deck: list[Card]) -> float:
     """
     qualifying = [
         m for m in deck
-        if m.card_type == CardType.MONSTER
+        if m.card_type & TYPE_MONSTER
         and (m.atk is not None or m.def_ is not None)
     ]
     if not qualifying:
@@ -103,7 +104,7 @@ def tribute_accessibility_dual_channel(
     if ritual_spell is None and card.ritual_spell_required:
         for other in deck:
             if (card.ritual_spell_required in other.name
-                    and other.card_type == CardType.SPELL):
+                    and other.card_type & TYPE_SPELL):
                 ritual_spell = other
                 break
 

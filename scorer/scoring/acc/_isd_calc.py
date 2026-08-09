@@ -1,6 +1,7 @@
 """_isd_calc — 由 acc.py 拆出"""
 
 
+from database.card_db import TYPE_MONSTER
 from scoring.isd_extensions import (
     ritual_isd_adjustment, ritual_source_restriction_multiplier, token_closed_loop_bonus,
     gemini_dual_state_isd, union_equip_state_vul, trap_monster_dual_type_icp,
@@ -22,7 +23,7 @@ from scoring.isd_extensions import (
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from utils import clamp
 import re
@@ -36,10 +37,10 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
     """出场难度 (Inherent Summoning Difficulty)，得分越高越容易出场"""
     base = 10.0
 
-    if card.card_type != CardType.MONSTER:
+    if not (card.card_type & TYPE_MONSTER):
         return _isd_non_monster(card, deck)
 
-    if card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+    if card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         return _isd_extra_deck(card, deck)
 
     # 主卡组怪兽
@@ -48,14 +49,14 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         eff.trigger_condition == TriggerCondition.SUMMON_RULE
         for eff in card.effects
     )
-    if is_summon_rule_self and card.cannot_be_normal_summoned and not (card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+    if is_summon_rule_self and card.cannot_be_normal_summoned and not (card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         return _isd_summon_rule_self(card, deck)
 
     base, _isd_tribute_base, _tribute_ease_val = _isd_main_deck_base(card, deck)
 
     # ISD扩展修正
     # P41-5/P45-GAP-RITUAL: 仪式怪兽使用独立ISD公式（spec §4.1.1）
-    if card.type_val & TYPE_RITUAL:
+    if card.card_type & TYPE_RITUAL:
         base = ritual_isd_adjustment(card, deck)
         base *= ritual_source_restriction_multiplier(card)
         if card.is_spirit:

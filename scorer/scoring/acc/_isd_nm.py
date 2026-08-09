@@ -1,8 +1,9 @@
 """_isd_nm — 由 acc.py 拆出"""
 
 
+from database.card_db import TYPE_MONSTER, TYPE_TRAP
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
 from database.card_db import TYPE_COUNTER, TYPE_CONTINUOUS, TYPE_RITUAL, TYPE_FIELD, TYPE_QUICKPLAY
 from utils import clamp
 import re
@@ -13,9 +14,9 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
     """非怪兽卡(陷阱·魔法)ISD (spec §4.1.3/§4.1.4)"""
     base = 10.0
     
-    if card.card_type != CardType.MONSTER:
+    if not (card.card_type & TYPE_MONSTER):
         # §4.1.3 魔法·陷阱卡ISD
-        if card.card_type == CardType.TRAP:
+        if card.card_type & TYPE_TRAP:
             base = 7.0  # §4.1.4: 陷阱卡基础ISD=7.0（需要盖放一回合才能发动）
             # §4.1.4 情境触发式陷阱的ISD微分调整
             trap_adj = 0.0
@@ -74,17 +75,17 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
             if has_self_lock:
                 trap_adj -= 1.0
             # 反击陷阱 → +1.0（Spell Speed 3）
-            if card.type_val & TYPE_COUNTER:
+            if card.card_type & TYPE_COUNTER:
                 trap_adj += 1.0
             # 永续陷阱 → +0.5（留在场上持续影响）
-            if card.type_val & TYPE_CONTINUOUS:
+            if card.card_type & TYPE_CONTINUOUS:
                 trap_adj += 0.5
             # 应用调整
             if base != 10.0:  # 手坑路径已设为10.0，不应用其他调整
                 base = clamp(base + trap_adj, 3.0, 10.0)
         else:
             # §4.1.3: 魔法卡类型ISD差异化
-            if card.type_val & TYPE_RITUAL:
+            if card.card_type & TYPE_RITUAL:
                 # 仪式魔法：ISD = 6.0 + 检索卡修正
                 base = 6.0
                 # 若 D 中有能检索仪式魔法/仪式怪兽的卡 → +1.0 each（上限+3.0）
@@ -113,9 +114,9 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
                     if re.search(r'(?:仪式魔法|仪式怪兽).{0,10}(?:检索|加入手卡)', ot):
                         ritual_search_bonus += 1.0
                 base += min(ritual_search_bonus, 3.0)
-            elif card.type_val & TYPE_FIELD:
+            elif card.card_type & TYPE_FIELD:
                 base = 9.5  # 场地魔法：可直接发动，但会被对方场地顶掉
-            elif card.type_val & TYPE_QUICKPLAY:
+            elif card.card_type & TYPE_QUICKPLAY:
                 base = 9.0  # 速攻魔法：通常只能在自己回合发动
             else:
                 base = 10.0  # 通常·永续·装备等魔法卡：直接发动，无特殊要求
@@ -137,10 +138,10 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
                 # 灵摆区操作 = 仅在灵摆卡组对局中有价值
                 pendulum_count = sum(
                     1 for c in deck
-                    if c.card_type == CardType.MONSTER
+                    if c.card_type & TYPE_MONSTER
                     and getattr(c, 'pendulum_scale', None) is not None
                 )
-                monster_count = sum(1 for c in deck if c.card_type == CardType.MONSTER)
+                monster_count = sum(1 for c in deck if c.card_type & TYPE_MONSTER)
                 pendulum_ratio = pendulum_count / max(monster_count, 1)
                 pendulum_relevance = pendulum_ratio * 0.6 + 0.0
                 relevance_scope_discount = min(1.0, 0.5 + pendulum_relevance)

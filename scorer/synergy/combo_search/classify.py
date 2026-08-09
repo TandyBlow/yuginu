@@ -113,7 +113,7 @@ def _has_starter_in_hand(hand_names: List[str], deck: List[Card]) -> bool:
         if has_search and has_ss_self:
             return True
         # 魔法/陷阱卡能特召怪兽也是Starter
-        if card.card_type.name in ("SPELL", "TRAP"):
+        if card.card_type_name in ("SPELL", "TRAP"):
             has_ss = any(t and t.startswith("SS_") for t in atom_types)
             if has_ss:
                 return True

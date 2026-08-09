@@ -27,7 +27,7 @@ def detect_shared_resource_pools(card: Card) -> List[SharedResourcePool]:
     pools = []
 
     # 1. 超量素材池
-    if card.type_val & TYPE_XYZ:
+    if card.card_type & TYPE_XYZ:
         detach_effects = []
         for effect in card.effects:
             for cost in effect.costs:
@@ -67,7 +67,7 @@ def detect_shared_resource_pools(card: Card) -> List[SharedResourcePool]:
 def _shared_resource_penalty(card: Card) -> float:
     """检测共享资源池竞争并计算惩罚"""
     # 超量素材池
-    if card.type_val & TYPE_XYZ:
+    if card.card_type & TYPE_XYZ:
         detach_count = sum(
             1 for eff in card.effects
             for cost in eff.costs

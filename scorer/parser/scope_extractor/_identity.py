@@ -1,6 +1,7 @@
 """_identity — 由 scope_extractor.py 拆出"""
 
 
+from database.card_db import TYPE_MONSTER
 import re
 from typing import Set
 from model.card import Card, ScopeCondition

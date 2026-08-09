@@ -1,9 +1,10 @@
 """_efficiency — 由 scoring/eff.py 拆出"""
 
+from database.card_db import TYPE_MONSTER
 import re
 from typing import Optional
 
-from model.card import Card, CardType, TriggerCondition
+from model.card import Card, TriggerCondition
 from database.card_db import TYPE_NORMAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 from probability_tables import STAT_EXPECT
@@ -68,15 +69,15 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     # 避免重复计数。
     if not card.requires_normal_summon:
         implicit_cost = 0.0
-    elif card.card_type == CardType.MONSTER and card.level and card.level <= 4:
+    elif card.card_type & TYPE_MONSTER and card.level and card.level <= 4:
         implicit_cost = 0.5
-    elif card.card_type == CardType.MONSTER and card.level and card.level >= 5:
+    elif card.card_type & TYPE_MONSTER and card.level and card.level >= 5:
         implicit_cost = 2.0
     else:
         implicit_cost = 0.0
 
     # 额外卡组出场成本（素材消耗 + 额外卡组稀缺位负担）
-    if card.card_type == CardType.MONSTER and card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+    if card.card_type & TYPE_MONSTER and card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         implicit_cost += 2.5
 
     total_cost += implicit_cost
@@ -119,14 +120,14 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     raw_cost_flat += _calculate_tribute_cost(card)
 
     # P40-2: stat_opportunity_cost
-    if (card.type_val & TYPE_NORMAL
+    if (card.card_type & TYPE_NORMAL
         and card.requires_normal_summon
         and card.level is not None and card.level <= 4):
         raw_cost_flat += calculate_stat_opportunity_cost(card)
 
     # P22: extra_deck_slot_cost
-    if (card.card_type == CardType.MONSTER
-        and card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+    if (card.card_type & TYPE_MONSTER
+        and card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         raw_cost_flat += calculate_extra_deck_slot_cost(card)
 
     # P56-FIX-4: named_card_slot_cost

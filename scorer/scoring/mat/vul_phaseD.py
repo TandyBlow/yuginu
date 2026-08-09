@@ -1,8 +1,9 @@
 """vul_phaseD — 由 mat.py 拆出(surgery 后切片)"""
 
+from database.card_db import TYPE_MONSTER
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition
 from database.card_db import TYPE_TOKEN, TYPE_LINK
 from utils import clamp
 
@@ -25,7 +26,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
         pass  # 场上stat_vul=0、floodgate_vul=0已在上面跳过
 
     # §9.8: 衍生物特殊脆弱性
-    is_token = bool(card.type_val & TYPE_TOKEN)
+    is_token = bool(card.card_type & TYPE_TOKEN)
     if is_token: score -= 3.0  # Token离场即消灭，不能回手/回卡组
 
     # P48-FIX-4: designed_floater VUL修正——浮游卡的脆弱性是设计意图
@@ -85,7 +86,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
         elif profile["removals"] > 8: score -= 0.5
 
     # P55-ARCH-3: CoLinkModel——连接状态影响VUL
-    if card.type_val & TYPE_LINK and card.link_arrow_count > 0:
+    if card.card_type & TYPE_LINK and card.link_arrow_count > 0:
         from probability_tables import estimate_linked_probability
         diagonal_arrows = {'↙', '↗', '↖', '↘'}
         has_diag = any(a in diagonal_arrows for a in (card.link_arrows or set()))

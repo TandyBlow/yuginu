@@ -3,12 +3,6 @@
 from dataclasses import dataclass, field
 from typing import Optional, List
 from enum import Enum, auto
-class CardType(Enum):
-    MONSTER = auto()
-    SPELL = auto()
-    TRAP = auto()
-
-
 class FrequencyRestriction(Enum):
     NO_RESTRICTION = auto()
     ONE_TIME_USE = auto()

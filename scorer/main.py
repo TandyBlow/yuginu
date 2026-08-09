@@ -75,8 +75,8 @@ def main():
     for card in deck:
         card.effects = segment_effects(card)  # 同时解析怪兽效果+灵摆效果
         if args.verbose:
-            mt = determine_monster_type(card.type_val)
-            print(f"  {card.name} ({card.card_type.name}/{mt or '-'})")
+            mt = determine_monster_type(card.card_type)
+            print(f"  {card.name} ({card.card_type_name}/{mt or '-'})")
             print(f"    等级={card.level} ATK={card.atk} DEF={card.def_value}")
             print(f"    字段={card.archetypes}")
             if card.pendulum_scale:

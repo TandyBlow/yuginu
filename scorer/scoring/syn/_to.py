@@ -49,7 +49,7 @@ def _calc_to(card, deck):
                        "SS_FROM_HAND", "SS_FROM_EXTRA_DECK")
     _SOURCE_RARITY = {"DECK": 1.0, "HAND": 1.0, "EXTRA_DECK": 0.9,
                       "GY": 0.7, "BANISH": 0.7, "FIELD": 0.5}
-    if card.card_type and card.card_type.name == "MONSTER":
+    if card.card_type and card.card_type_name == "MONSTER":
         try:
             from scoring.acc import _calculate_isd
             c_isd = _calculate_isd(card, deck)
@@ -91,7 +91,7 @@ def _calc_to(card, deck):
         # 已处理过此X，跳出外层
         continue
     # 额外卡组怪兽 + ISD < 6 → 素材更安全出场加权
-    if card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+    if card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         from scoring.acc import _calculate_isd
         card_isd = _calculate_isd(card, deck)
         if card_isd < 6.0:
@@ -142,7 +142,7 @@ def _calc_to(card, deck):
                         for synchro in deck:
                             if synchro.name == card.name:
                                 continue
-                            if synchro.type_val & TYPE_SYNCHRO:
+                            if synchro.card_type & TYPE_SYNCHRO:
                                 synchro_icp = sum(
                                     abs(a.base_value)
                                     for syn_eff in synchro.effects

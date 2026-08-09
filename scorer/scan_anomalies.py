@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """主动排查：全卡池扫描，发现所有解析异常"""
+from database.card_db import TYPE_MONSTER, TYPE_TRAP
 import sys, re
 sys.path.insert(0, '.')
 from database.card_db import CardDatabase
 from parser.text_parser import segment_effects
-from model.card import TriggerCondition, CardType
+from model.card import TriggerCondition
 from database.card_db import TYPE_NORMAL
 
 db = CardDatabase('../cards.cdb', '../strings.conf')
@@ -20,7 +21,7 @@ for row in cur:
     if not card: continue
     
     # Skip normal monsters (no effects expected)
-    if card.type_val & TYPE_NORMAL: continue
+    if card.card_type & TYPE_NORMAL: continue
     
     try:
         card.effects = segment_effects(card)
@@ -44,7 +45,7 @@ for row in cur:
                 anomalies.append((card.name, card.id, f'UNKNOWN+atoms({atom_val:.1f}): {[a.type for a in e.atoms[:3]]}'))
         
         # Anomaly 2: MONSTER with IGNITION but SS=0
-        if card.card_type == CardType.MONSTER and tc == 'IGNITION' and e.spell_speed == 0:
+        if card.card_type & TYPE_MONSTER and tc == 'IGNITION' and e.spell_speed == 0:
             anomalies.append((card.name, card.id, f'MONSTER IGNITION SS=0'))
         
         # Anomaly 3: Has costs but no atoms (pure cost effect?)
@@ -61,7 +62,7 @@ for row in cur:
                     anomalies.append((card.name, card.id, f'Pendulum text but zero pendulum_effects'))
         
         # Anomaly 5: Trap with SS=1 (should usually be 2)
-        if card.card_type == CardType.TRAP and e.spell_speed == 1:
+        if card.card_type & TYPE_TRAP and e.spell_speed == 1:
             if tc not in ('IGNITION', 'UNKNOWN'):
                 anomalies.append((card.name, card.id, f'TRAP SS=1 TC={tc}'))
 

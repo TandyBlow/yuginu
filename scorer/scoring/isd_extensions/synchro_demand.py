@@ -1,7 +1,7 @@
 """isd_extensions.synchro_demand — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
 import re
@@ -11,7 +11,7 @@ def find_synchro_combinations(card: Card, deck: list[Card]) -> float:
     若D中有怪兽具有MATERIAL_ROLE_FLEX原子（可当作非调整使用），
     则为同调怪兽提供等效非调整素材供给，降低出场难度。
     """
-    if not (card.type_val & TYPE_SYNCHRO):
+    if not (card.card_type & TYPE_SYNCHRO):
         return 0.0
     # 查找D中具有MATERIAL_ROLE_FLEX的怪兽
     flex_providers = [
@@ -50,7 +50,7 @@ def synchro_material_availability(card: Card, deck: list[Card]) -> float:
     （N 起于 material_requirement.min_count-1，至多 N+1 只非调整）。
     任一组合可达 → 返回 1.0（素材可凑）；否则 0.0（难出场）。
     """
-    if not (card.type_val & TYPE_SYNCHRO):
+    if not (card.card_type & TYPE_SYNCHRO):
         return 0.0
     target = card.level or 0
     if target <= 1:
@@ -63,7 +63,7 @@ def synchro_material_availability(card: Card, deck: list[Card]) -> float:
               and (c.level or 0) > 0 and (c.level or 0) < target]
     non_tuners = [c for c in deck if c.name != card.name and not getattr(c, 'is_tuner', False)
                   and (c.level or 0) > 0 and (c.level or 0) < target
-                  and c.card_type and c.card_type.name == 'MONSTER']
+                  and c.card_type and c.card_type_name == 'MONSTER']
     if not tuners or not non_tuners:
         return 0.0
     for t in tuners:
@@ -92,8 +92,8 @@ def _cost_scope_matches_card(scope_type: str, scope_value: str, card: Card) -> b
         return str(card.level or 0) == scope_value
     if scope_type == 'CARD_TYPE':
         if scope_value == 'MONSTER':
-            return card.card_type.name == 'MONSTER'
-        return card.card_type.name == scope_value
+            return card.card_type_name == 'MONSTER'
+        return card.card_type_name == scope_value
     if scope_type in ('MONSTER_CARD_TYPE', 'MONSTER_CARD_TYPE_SINGLE'):
         MONSTER_MAP = {
             '通常怪兽': TYPE_NORMAL, '效果怪兽': TYPE_EFFECT,
@@ -107,9 +107,9 @@ def _cost_scope_matches_card(scope_type: str, scope_value: str, card: Card) -> b
             'RITUAL': TYPE_RITUAL, 'PENDULUM': TYPE_PENDULUM,
         }
         bit = MONSTER_MAP.get(scope_value, 0)
-        return bool(card.type_val & TYPE_MONSTER) and bool(card.type_val & bit)
+        return bool(card.card_type & TYPE_MONSTER) and bool(card.card_type & bit)
     if scope_type == 'ANY_MONSTER':
-        return card.card_type.name == 'MONSTER'
+        return card.card_type_name == 'MONSTER'
     if scope_type == 'ANY_CARD':
         return True
     # 其他scope类型：保守视为不匹配（仅泛用cost）

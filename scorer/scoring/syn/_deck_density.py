@@ -1,9 +1,10 @@
 """_deck_density — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
+from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -72,7 +73,7 @@ def _compute_density_metrics(deck: List[Card]) -> Dict[str, float]:
         total_protection += card_protection
         total_burn += card_burn
 
-        if c.card_type == CardType.MONSTER and c.atk is not None:
+        if c.card_type & TYPE_MONSTER and c.atk is not None:
             monster_atks.append(c.atk)
 
     n = len(deck)

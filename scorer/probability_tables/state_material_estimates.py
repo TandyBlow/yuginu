@@ -1,8 +1,8 @@
 """state_material_estimates — 由 probability_tables.py 拆出(逐字)"""
 
+from database.card_db import TYPE_MONSTER
 from registry.atom_catalog import ATOM_BASE_VALUES as _CATALOG_BASE_VALUES, ATOM_CATALOG
 from utils import clamp, lookup_norm, estimate_variable_cost as _estimate_variable_cost
-from model.card import CardType
 from database.card_db import TYPE_EFFECT, TYPE_NORMAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM
 
 def estimate_P_state(condition_text: str, deck: list | None = None) -> float:
@@ -14,7 +14,7 @@ def estimate_P_state(condition_text: str, deck: list | None = None) -> float:
         # 互相连接状态 = 该链接怪兽与另一只链接怪兽的箭头互相指向
         # 需要场上至少有2只链接怪兽且它们的箭头双向对齐
         if deck:
-            link_count = sum(1 for c in deck if c.card_type.name == 'MONSTER' and getattr(c, 'link_arrow_count', 0) > 0)
+            link_count = sum(1 for c in deck if c.card_type_name == 'MONSTER' and getattr(c, 'link_arrow_count', 0) > 0)
         else:
             link_count = 3  # 无deck时用保守默认值
         if link_count >= 5:
@@ -102,12 +102,12 @@ def estimate_P_material(material_condition: str, deck: list | None = None) -> fl
 
     # 卡类型过滤
     if '效果怪兽' in material_condition:
-        filtered = [c for c in filtered if (c.type_val & TYPE_EFFECT)
-                    and not (c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL | TYPE_PENDULUM))]
+        filtered = [c for c in filtered if (c.card_type & TYPE_EFFECT)
+                    and not (c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL | TYPE_PENDULUM))]
     elif '通常怪兽' in material_condition:
-        filtered = [c for c in filtered if c.type_val & TYPE_NORMAL]
+        filtered = [c for c in filtered if c.card_type & TYPE_NORMAL]
     elif '怪兽' in material_condition:
-        filtered = [c for c in filtered if c.card_type == CardType.MONSTER]
+        filtered = [c for c in filtered if c.card_type & TYPE_MONSTER]
 
     if not filtered:
         return 0.05  # 极低概率

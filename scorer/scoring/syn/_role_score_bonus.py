@@ -1,9 +1,10 @@
 """_role_score_bonus — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
+from database.card_db import TYPE_TRAP
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -72,11 +73,11 @@ def _calc_event_summon_bonus(card, deck, base):
         if expected_bit is None:
             # 灵摆/仪式召唤：检查 D 中有任意额外卡组怪兽
             d_has_summon_means = any(
-                c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
+                c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
                 for c in deck
             )
         else:
-            d_has_summon_means = any(c.type_val & expected_bit for c in deck)
+            d_has_summon_means = any(c.card_type & expected_bit for c in deck)
         if d_has_summon_means:
             base += 0.3
     return base
@@ -88,7 +89,7 @@ def _calc_endboard_coverage(card, deck, roles, base):
     # counter_coverage 统计 C 的阻抗能响应哪些对方操作类型
     if "EndBoard" in roles:
         has_ss2 = any(e.spell_speed >= 2 for e in card.effects)
-        is_trap = card.card_type == CardType.TRAP
+        is_trap = card.card_type & TYPE_TRAP
         can_activate_opponent_turn = has_ss2 or is_trap
 
         counter_coverage = 0.0

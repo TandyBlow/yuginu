@@ -1,9 +1,10 @@
 """_core — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
+from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition,
+    Card, Effect, TriggerCondition,
 )
 from database.card_db import TYPE_NORMAL
 from probability_tables import (
@@ -32,7 +33,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     P37-FIX: 通常怪兽替代ICP路径（§3.4.4）
     """
     # §3.4.4: 通常怪兽替代ICP计算路径
-    if card.type_val & TYPE_NORMAL:
+    if card.card_type & TYPE_NORMAL:
         has_non_empty_effects = any(
             eff.atoms for eff in card.effects if eff.atoms
         )
@@ -108,7 +109,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
         total += eff_value
 
     # 所有怪兽添加身板价值
-    if card.card_type == CardType.MONSTER:
+    if card.card_type & TYPE_MONSTER:
         total += _calculate_battle_stat_icp(card)
 
     # P57-FIX-6: 灵摆刻度base_value（ICP仅保留"能力标签"固定贡献）

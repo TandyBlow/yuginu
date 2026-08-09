@@ -2,7 +2,6 @@
 
 from registry.atom_catalog import ATOM_BASE_VALUES as _CATALOG_BASE_VALUES, ATOM_CATALOG
 from utils import clamp, lookup_norm, estimate_variable_cost as _estimate_variable_cost
-from model.card import CardType
 
 SELF_LOCK_PENALTIES: dict[str, float] = {
     "LOCK_NO_SS_AT_ALL": -4.0, "LOCK_NO_SS_FROM_DECK": -1.5,

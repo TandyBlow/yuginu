@@ -1,8 +1,9 @@
 """vul_phaseB — 由 mat.py 拆出(surgery 后切片)"""
 
+from database.card_db import TYPE_MONSTER
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition
 from utils import clamp
 
 def _vul_phaseB(card, opp, profile, ctx, score):
@@ -63,7 +64,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
     # 若核心效果（最高价值atom）的trigger_condition来自GY触发集，
     # 使用增强版公式：gy_vul = max(0, 10 - gy_threat_base × 5)
     from probability_tables import GENERIC_GY_THREAT_LEVELS
-    if card.card_type == CardType.MONSTER:
+    if card.card_type & TYPE_MONSTER:
         # 计算对手有至少1张墓地干扰卡的概率（使用乘积公式，spec §P39-8）
         P_none = 1.0
         for p in GENERIC_GY_THREAT_LEVELS.values():

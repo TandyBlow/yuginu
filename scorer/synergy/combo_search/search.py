@@ -43,7 +43,7 @@ def search_combos(
 
         hand_names = random.sample([c.name for c in deck], min(5, len(deck)))
         deck_names = [c.name for c in deck if c.name not in hand_names]
-        extra_names = [c.name for c in deck if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)]
+        extra_names = [c.name for c in deck if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)]
 
         # 剪枝策略1：只考虑可检索的起手（至少含1张Starter）
         if not _has_starter_in_hand(hand_names, deck):

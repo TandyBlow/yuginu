@@ -1,9 +1,10 @@
 """_frequency — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
+from database.card_db import TYPE_MONSTER
 import re
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, FrequencyRestriction,
+    Card, Effect, TriggerCondition, FrequencyRestriction,
 )
 from probability_tables import (
     FREQUENCY,
@@ -56,7 +57,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
 
         # SS_SELF类主动效果默认折扣 ×1.5（P24-G13）
         ss_self_types = {"SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH"}
-        if any(a.type in ss_self_types for a in effect.atoms) and card.card_type == CardType.MONSTER:
+        if any(a.type in ss_self_types for a in effect.atoms) and card.card_type & TYPE_MONSTER:
             mult = min(mult, 1.5)
 
         # P51-FIX-3: ON_ATTACK_DECLARED物理频率上限——无多攻能力时最多1次/回合→×1.2

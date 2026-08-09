@@ -1,7 +1,8 @@
 """isd_extensions.dual_state — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
+from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 from database.card_db import TYPE_RITUAL
 import re
 
@@ -40,7 +41,7 @@ def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:
     
     返回值合并到ACC score，对应spec中的TO_score。
     """
-    if card.card_type != CardType.MONSTER:
+    if not (card.card_type & TYPE_MONSTER):
         return 0.0
 
     # 检查C是否有SS_TOKEN原子且token有明确等级
@@ -62,7 +63,7 @@ def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:
 
     # 遍历D中的仪式怪兽
     for ritual in deck:
-        if not (ritual.type_val & TYPE_RITUAL):
+        if not (ritual.card_type & TYPE_RITUAL):
             continue
         # 检查是否需要仪式魔法（ritual_spell_required为非空字符串=有指定仪式魔法）
         if not ritual.ritual_spell_required:

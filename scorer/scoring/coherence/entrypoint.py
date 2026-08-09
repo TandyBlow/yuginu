@@ -1,7 +1,8 @@
 """entrypoint — 由 coherence.py 拆出"""
 
+from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Tuple
-from model.card import Card, CardType, TriggerCondition
+from model.card import Card, TriggerCondition
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 from .checks import _check_extra_deck_accessibility, _check_tribute_accessibility
@@ -55,11 +56,11 @@ def _check_normal_summon_competition(deck: List[Card]) -> Tuple[float, dict]:
     free_monsters = []  # 不需要通召权的卡
 
     for c in deck:
-        if c.card_type != CardType.MONSTER:
+        if not (c.card_type & TYPE_MONSTER):
             free_monsters.append(c.name)
             continue
         # 额外卡组怪兽不占通召
-        if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+        if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
             free_monsters.append(c.name)
             continue
         # 不能通常召唤 → 不算通召竞争者

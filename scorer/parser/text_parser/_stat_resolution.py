@@ -1,7 +1,7 @@
 """_stat_resolution — Detect stat resolution path for ? ATK/DEF monsters."""
 import re
 from typing import List
-from model.card import Card, CardType, Effect, StatResolution, SummonOrigin
+from model.card import Card, Effect, StatResolution, SummonOrigin
 
 
 def _detect_stat_resolution_path(card: Card, monster_effects: List[Effect], pendulum_effects: List[Effect]):

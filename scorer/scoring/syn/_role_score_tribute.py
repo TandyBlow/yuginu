@@ -1,9 +1,10 @@
 """_role_score_tribute — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
+from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -47,7 +48,7 @@ def _score_tribute_fodder(card, deck, roles, base):
             base_bonus *= 1.5  # 自跳后立即充当祭品，战略价值倍增
 
         # D中上级怪兽密度：无"被服务对象"则此角色价值缩水
-        lv5plus_count = sum(1 for c in deck if c.card_type == CardType.MONSTER and c.level is not None and c.level >= 5)
+        lv5plus_count = sum(1 for c in deck if c.card_type & TYPE_MONSTER and c.level is not None and c.level >= 5)
         if lv5plus_count < 2:
             base_bonus *= 0.3  # 几乎无人利用此属性
         elif lv5plus_count < 4:

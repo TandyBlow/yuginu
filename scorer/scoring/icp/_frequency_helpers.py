@@ -2,6 +2,8 @@
 
 import re
 
+from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
+
 from model.card import (
     Card, Effect, FrequencyRestriction,
 )
@@ -91,7 +93,7 @@ def aggregate_frequency_multiplier(effect: Effect, card: Card) -> float:
     multipliers = []
 
     # 魔陷天然一次性
-    if card.card_type in ("SPELL", "TRAP"):
+    if card.card_type & (TYPE_SPELL | TYPE_TRAP):
         multipliers.append(1.0)
 
     # 文本频率声明
@@ -122,7 +124,7 @@ def aggregate_frequency_multiplier(effect: Effect, card: Card) -> float:
     # NO_RESTRICTION特殊修正
     if freq_str == "NO_RESTRICTION":
         # SS_SELF类主动效果默认折扣×1.5（P24-G13）
-        if has_ss_self_atom(effect) and card.card_type == "MONSTER":
+        if has_ss_self_atom(effect) and card.card_type & TYPE_MONSTER:
             multipliers.append(1.5)
         # 墓地触发回收效果物理约束×1.5（P36）
         if is_grave_recovery_effect(effect):

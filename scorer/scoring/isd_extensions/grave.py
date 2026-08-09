@@ -1,7 +1,7 @@
 """isd_extensions.grave — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 import re
 
 def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
@@ -14,7 +14,7 @@ def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
     2. 墓地效果无效系（墓穴的指名者、技能抽取等适用墓地的无效类）→ 无效墓地效果
     3. 墓地封锁系（王家之谷等）→ 禁止墓地卡的效果发动/特殊召唤
     """
-    if card.card_type.name != 'MONSTER':
+    if card.card_type_name != 'MONSTER':
         return 0.0
 
     # 1. 检查C在墓地中是否有保护效果

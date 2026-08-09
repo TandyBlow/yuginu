@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord, DISCARD_SUBTYPE_COST_TYPES,
 )
@@ -83,7 +83,7 @@ def extract_target_card_info_from_cost(cost, card):
         'attribute': card.attribute,
         'level': card.level,
         'archetype': list(card.archetypes)[0] if card.archetypes else '',
-        'card_type': card.card_type.name if hasattr(card.card_type, 'name') else '',
+        'card_type': card.card_type_name,
     }
     # 若cost的scope约束指明了特定卡名，则覆盖
     if cost.scope_constraints:

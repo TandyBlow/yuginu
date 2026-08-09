@@ -1,5 +1,5 @@
-from model.card import Card, CardType
-from ._constants import ATTRIBUTE_MAP, RACE_MAP, TYPE_CONTINUOUS, TYPE_COUNTER, TYPE_EFFECT, TYPE_EQUIP, TYPE_FIELD, TYPE_FLIP, TYPE_FUSION, TYPE_GEMINI, TYPE_LINK, TYPE_MONSTER, TYPE_NORMAL, TYPE_PENDULUM, TYPE_QUICKPLAY, TYPE_RITUAL, TYPE_SPELL, TYPE_SPIRIT, TYPE_SYNCHRO, TYPE_TOON, TYPE_TRAP, TYPE_TRAP_MONSTER, TYPE_TUNER, TYPE_UNION, TYPE_XYZ
+from model.card import Card
+from ._constants import ATTRIBUTE_MAP, RACE_MAP, TYPE_CONTINUOUS, TYPE_COUNTER, TYPE_EFFECT, TYPE_EQUIP, TYPE_FIELD, TYPE_FLIP, TYPE_FUSION, TYPE_GEMINI, TYPE_LINK, TYPE_NORMAL, TYPE_PENDULUM, TYPE_QUICKPLAY, TYPE_RITUAL, TYPE_SPIRIT, TYPE_SYNCHRO, TYPE_TOON, TYPE_TRAP_MONSTER, TYPE_TUNER, TYPE_UNION, TYPE_XYZ
 
 def _impl__build_card(self, cid: int, name: str, type_val: int,
                     atk_raw: int, def_raw: int, level_raw: int,
@@ -7,16 +7,6 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
                     desc: str, pend_effect: str, setcode: int):
     """从原始数据构建Card对象"""
     
-    # 卡片大类
-    if type_val & TYPE_MONSTER:
-        card_type = CardType.MONSTER
-    elif type_val & TYPE_SPELL:
-        card_type = CardType.SPELL
-    elif type_val & TYPE_TRAP:
-        card_type = CardType.TRAP
-    else:
-        card_type = CardType.MONSTER  # fallback
-
     # ATK/DEF
     atk = self._normalize_atk(atk_raw, type_val)
     def_ = self._normalize_def(def_raw, type_val)
@@ -86,7 +76,7 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
     ritual_spell_required, treated_as_name, named_refs, field_refs, cannot_be_ss, cannot_be_ns, field_slot_limits, cond_self_destruct, summon_freq, equipment_cap = self._extract_text_inferred(desc, name, archetypes)
 
     card = Card(
-        id=cid, name=name, card_type=card_type, type_val=type_val,
+        id=cid, name=name, card_type=type_val,
         attribute=attribute, race=race, level=level, rank=rank,
         link_rating=link_rating, link_arrows=link_arrows,
         link_arrow_count=link_arrow_count,

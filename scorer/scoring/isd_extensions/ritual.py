@@ -1,7 +1,8 @@
 """isd_extensions.ritual — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
+from database.card_db import TYPE_SPELL
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 from database.card_db import TYPE_RITUAL
 import re
 
@@ -17,7 +18,7 @@ def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
     if not required:
         # 分支3: 未提取到仪式魔法需求 → 回退扫描D中任意仪式魔法
         any_ritual_spell = any(
-            other.card_type == CardType.SPELL and '仪式' in other.name
+            other.card_type & TYPE_SPELL and '仪式' in other.name
             for other in deck
         )
         return 0.3 if any_ritual_spell else 0.0
@@ -27,7 +28,7 @@ def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
         archetype_field = required[len('ARCHETYPE:'):]
         matching_in_deck = [
             other for other in deck
-            if other.card_type == CardType.SPELL
+            if other.card_type & TYPE_SPELL
             and archetype_field in other.archetypes
             and '仪式' in other.name
         ]
@@ -38,7 +39,7 @@ def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
     # 扫描D中是否有该卡名的仪式魔法
     exact_match = any(
         required in other.name
-        and other.card_type == CardType.SPELL
+        and other.card_type & TYPE_SPELL
         for other in deck
     )
     if exact_match:
@@ -77,7 +78,7 @@ def ritual_isd_adjustment(card: Card, deck: list[Card]) -> float:
     若 D 中无所需仪式魔法，且 ritual_spell_required 非空
     → 该卡在 D 中不可用，ISD = 1.0（最低）。
     """
-    if not (card.type_val & TYPE_RITUAL):
+    if not (card.card_type & TYPE_RITUAL):
         return 0.0
 
     rsa = ritual_spell_accessibility(card, deck)
@@ -106,7 +107,7 @@ def ritual_source_restriction_multiplier(card: Card) -> float:
     此修正在 ISD 计算中应用，而非在ICP的base_value中——
     素材来源限制影响的是"出场难度"而非"出场后的价值"。
     """
-    if not (card.type_val & TYPE_RITUAL):
+    if not (card.card_type & TYPE_RITUAL):
         return 1.0
     has_field_only = any(
         "只有场上" in (e.condition_text + e.effect_text) or

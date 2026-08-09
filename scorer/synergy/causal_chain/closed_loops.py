@@ -104,9 +104,9 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
     for c in deck:
         graph.setdefault(c.name, set())
         ct = "MONSTER"
-        if c.card_type.name == "SPELL":
+        if c.card_type_name == "SPELL":
             ct = "SPELL"
-        elif c.card_type.name == "TRAP":
+        elif c.card_type_name == "TRAP":
             ct = "TRAP"
         if c.pendulum_scale is not None:
             ct = "PENDULUM"
@@ -137,19 +137,19 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
                             if scope.scope_type == "EXACT_NAME":
                                 target_name = scope.value
                                 for other in deck:
-                                    if other.name == target_name and other.card_type.name in ("SPELL", "TRAP"):
+                                    if other.name == target_name and other.card_type_name in ("SPELL", "TRAP"):
                                         graph[c.name].add(other.name)
                                         loop_edges[(c.name, other.name)] = "TI_MONSTER->SPELL"
         # 魔陷进墓事件（与 detect_closed_loops 一致）
-        if c.card_type.name in ("SPELL", "TRAP"):
+        if c.card_type_name in ("SPELL", "TRAP"):
             st_events = []
-            if c.card_type.name == "SPELL":
+            if c.card_type_name == "SPELL":
                 st_events.append("SPELL_ACTIVATED_IN_GY")
-                if not (c.type_val & (TYPE_CONTINUOUS | TYPE_EQUIP | TYPE_FIELD)):
+                if not (c.card_type & (TYPE_CONTINUOUS | TYPE_EQUIP | TYPE_FIELD)):
                     st_events.append("ON_SENT_TO_GY")
             else:
                 st_events.append("TRAP_ACTIVATED_IN_GY")
-                if not (c.type_val & TYPE_CONTINUOUS):
+                if not (c.card_type & TYPE_CONTINUOUS):
                     st_events.append("ON_SENT_TO_GY")
             for sp_event in st_events:
                 for other in deck:
@@ -241,9 +241,9 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
     for c in deck:
         graph.setdefault(c.name, set())
         ct = "MONSTER"
-        if c.card_type.name == "SPELL":
+        if c.card_type_name == "SPELL":
             ct = "SPELL"
-        elif c.card_type.name == "TRAP":
+        elif c.card_type_name == "TRAP":
             ct = "TRAP"
         # P57-ARCH-4: 灵摆标记
         if c.pendulum_scale is not None:
@@ -286,24 +286,24 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                                 # 检查被回收的卡是否为魔陷
                                 target_name = scope.value
                                 for other in deck:
-                                    if other.name == target_name and other.card_type.name in ("SPELL", "TRAP"):
+                                    if other.name == target_name and other.card_type_name in ("SPELL", "TRAP"):
                                         # 怪兽→魔陷的回收路径
                                         graph[c.name].add(other.name)
                                         loop_edges[(c.name, other.name)] = "TI_MONSTER->SPELL"
         
         # P56-FIX-3(a): 魔法/陷阱卡使用后进墓地产生事件
         # SPELL_ACTIVATED_IN_GY / TRAP_ACTIVATED_IN_GY
-        if c.card_type.name in ("SPELL", "TRAP"):
+        if c.card_type_name in ("SPELL", "TRAP"):
             # 魔法/陷阱卡使用后进墓地→可作为D中怪兽的ON_*触发条件目标
             spell_trap_events = []
-            if c.card_type.name == "SPELL":
+            if c.card_type_name == "SPELL":
                 spell_trap_events.append("SPELL_ACTIVATED_IN_GY")
                 # 特定类型魔法的细化
-                if not (c.type_val & (TYPE_CONTINUOUS | TYPE_EQUIP | TYPE_FIELD)):
+                if not (c.card_type & (TYPE_CONTINUOUS | TYPE_EQUIP | TYPE_FIELD)):
                     spell_trap_events.append("ON_SENT_TO_GY")  # 通常/速攻/仪式魔法使用后进墓
-            elif c.card_type.name == "TRAP":
+            elif c.card_type_name == "TRAP":
                 spell_trap_events.append("TRAP_ACTIVATED_IN_GY")
-                if not (c.type_val & TYPE_CONTINUOUS):
+                if not (c.card_type & TYPE_CONTINUOUS):
                     spell_trap_events.append("ON_SENT_TO_GY")  # 通常/反击陷阱使用后进墓
             
             for sp_event in spell_trap_events:

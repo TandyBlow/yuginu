@@ -1,8 +1,9 @@
 """vul_phaseC — 由 mat.py 拆出(surgery 后切片)"""
 
+from database.card_db import TYPE_MONSTER
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition
 from utils import clamp
 
 def _vul_phaseC1(card, opp, profile, ctx, score):
@@ -16,7 +17,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
 
     # 8. P39-1: VUL最优表示形式策略（IGNITION豁免：已兑现效果，不需要）
     # OCG规则 4.2.3.1: 通常召唤时可选攻击/守备表示，最优战斗值=max(ATK,DEF)
-    if not is_ignition_only and card.card_type == CardType.MONSTER:
+    if not is_ignition_only and card.card_type & TYPE_MONSTER:
         atk_val = card.atk or 0
         defense = card.def_value or 0
         optimal_battle_stat = max(atk_val, defense)
@@ -56,7 +57,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
         score -= stat_vul_penalty  # 降低VUL得分（越脆弱扣分越多）
 
     # 9. P37: DEFENSIVE_BURDEN — 高ATK/DEF迫使对手消耗效果去除（IGNITION豁免：效果已兑现）
-    if not is_ignition_only and card.card_type == CardType.MONSTER:
+    if not is_ignition_only and card.card_type & TYPE_MONSTER:
         atk_val = card.atk or 0
         defense = card.def_value or 0
         optimal_burden_stat = max(atk_val, defense)

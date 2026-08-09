@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -31,7 +31,7 @@ def count_cards_with_role(deck: List[Card], role: str, exclude_name: str = "") -
 
 def count_synchro_in_D(deck: List[Card]) -> int:
     """§5.5 R14: 统计 D 中同调怪兽的数量"""
-    return sum(1 for c in deck if c.type_val & TYPE_SYNCHRO)
+    return sum(1 for c in deck if c.card_type & TYPE_SYNCHRO)
 
 
 def count_cards_triggered_by_mill(deck: List[Card], mill_card: Card) -> int:

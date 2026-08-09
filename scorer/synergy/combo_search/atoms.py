@@ -73,16 +73,16 @@ def _check_single_scope(scope, target_card):
         op = getattr(scope, 'operator', 'EQ')
         same = _race_attr_eq(sv, target_card.attribute)
         return (not same) if op == "NEQ" else same
-    elif st == "CARD_TYPE" and sv == "MONSTER" and target_card.card_type and target_card.card_type.name == "MONSTER":
+    elif st == "CARD_TYPE" and sv == "MONSTER" and target_card.card_type and target_card.card_type_name == "MONSTER":
         return True
-    elif st == "CARD_TYPE" and sv == "SPELL" and target_card.card_type and target_card.card_type.name == "SPELL":
+    elif st == "CARD_TYPE" and sv == "SPELL" and target_card.card_type and target_card.card_type_name == "SPELL":
         return True
-    elif st == "CARD_TYPE" and sv == "TRAP" and target_card.card_type and target_card.card_type.name == "TRAP":
+    elif st == "CARD_TYPE" and sv == "TRAP" and target_card.card_type and target_card.card_type_name == "TRAP":
         return True
     elif st == "EXACT_NAME" and sv == target_card.name:
         return True
-    elif st == "MONSTER_CARD_TYPE_SINGLE" and (target_card.type_val & TYPE_MONSTER):
+    elif st == "MONSTER_CARD_TYPE_SINGLE" and (target_card.card_type & TYPE_MONSTER):
         tm = {'RITUAL':TYPE_RITUAL,'FUSION':TYPE_FUSION,'SYNCHRO':TYPE_SYNCHRO,'XYZ':TYPE_XYZ,'LINK':TYPE_LINK}
-        if target_card.type_val & tm.get(sv, 0):
+        if target_card.card_type & tm.get(sv, 0):
             return True
     return False

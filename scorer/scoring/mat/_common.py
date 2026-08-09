@@ -1,16 +1,17 @@
 """_common — 由 mat.py 拆出(surgery 后切片)"""
 
+from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition
 from database.card_db import TYPE_COUNTER
 from utils import clamp
 
 def _profile_opponent(opp: list[Card]) -> dict:
     """构建对手卡组画像"""
-    monsters = [c for c in opp if c.card_type == CardType.MONSTER]
-    spells = [c for c in opp if c.card_type == CardType.SPELL]
-    traps = [c for c in opp if c.card_type == CardType.TRAP]
+    monsters = [c for c in opp if c.card_type & TYPE_MONSTER]
+    spells = [c for c in opp if c.card_type & TYPE_SPELL]
+    traps = [c for c in opp if c.card_type & TYPE_TRAP]
 
     return {
         "monster_count": len(monsters),
@@ -27,7 +28,7 @@ def _profile_opponent(opp: list[Card]) -> dict:
                                                        "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY")),
         "floodgates": sum(1 for c in opp for e in c.effects
                           for a in e.atoms if a.type and a.type.startswith("LOCK")),
-        "has_counter_trap": any(c.type_val & TYPE_COUNTER for c in traps),
+        "has_counter_trap": any(c.card_type & TYPE_COUNTER for c in traps),
         "destroy_count": sum(1 for c in opp for e in c.effects
                               for a in e.atoms if a.type in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI")),
         "archetypes": set().union(*(c.archetypes for c in opp)),

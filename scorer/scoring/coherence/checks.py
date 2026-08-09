@@ -1,18 +1,19 @@
 """checks — 由 coherence.py 拆出"""
 
+from database.card_db import TYPE_MONSTER, TYPE_SPELL
 from typing import Dict, List, Optional, Tuple
-from model.card import Card, CardType, TriggerCondition
+from model.card import Card, TriggerCondition
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, determine_monster_type
 
 def _check_extra_deck_accessibility(deck: List[Card]) -> Tuple[float, dict]:
     """
     检查额外卡组每张卡是否能在当前主卡组中被实际召唤。
     """
-    main_deck = [c for c in deck if c.card_type == CardType.MONSTER
-                 and not (c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))]
+    main_deck = [c for c in deck if c.card_type & TYPE_MONSTER
+                 and not (c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))]
 
     extra_deck = [c for c in deck
-                  if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)]
+                  if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)]
 
     if not extra_deck:
         return 10.0, {'extra_count': 0, 'summonable': 0, 'issues': []}
@@ -36,14 +37,14 @@ def _check_extra_deck_accessibility(deck: List[Card]) -> Tuple[float, dict]:
         # 检测融合魔法卡（卡名含「融合」且是魔法卡）
         text = getattr(c, 'effect_text', '') or ''
         name = c.name or ''
-        if c.card_type == CardType.SPELL and ('融合' in name or '融合' in text[:50]):
+        if c.card_type & TYPE_SPELL and ('融合' in name or '融合' in text[:50]):
             fusion_enablers += 1
 
     summonable = 0
     issues = []
 
     for ed_card in extra_deck:
-        mt = determine_monster_type(ed_card.type_val) or ''
+        mt = determine_monster_type(ed_card.card_type) or ''
         ok = False
 
         if mt == 'FUSION':
@@ -117,9 +118,9 @@ def _check_tribute_accessibility(deck: List[Card]) -> Tuple[float, dict]:
     tribute_support = 0  # 祭品支援点数
 
     for c in deck:
-        if c.card_type != CardType.MONSTER:
+        if not (c.card_type & TYPE_MONSTER):
             continue
-        if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+        if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
             continue
         if c.cannot_be_normal_summoned:
             continue

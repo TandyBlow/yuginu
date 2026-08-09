@@ -1,9 +1,10 @@
 """_cost_availability — 由 scoring/eff.py 拆出"""
 
+from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 import re
 from typing import Optional
 
-from model.card import Card, CardType, TriggerCondition
+from model.card import Card, TriggerCondition
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
@@ -27,13 +28,13 @@ def estimate_scope_field_availability(scope, deck: list[Card] | None) -> float:
             avail = min(0.95, 0.15 + cont_count * 0.10)
             return avail
         if scope.value == "SPELL":
-            spell_count = sum(1 for c in deck if c.card_type == CardType.SPELL)
+            spell_count = sum(1 for c in deck if c.card_type & TYPE_SPELL)
             return min(0.95, 0.20 + spell_count * 0.02)
         if scope.value == "TRAP":
-            trap_count = sum(1 for c in deck if c.card_type == CardType.TRAP)
+            trap_count = sum(1 for c in deck if c.card_type & TYPE_TRAP)
             return min(0.95, 0.20 + trap_count * 0.02)
         if scope.value == "MONSTER":
-            monster_count = sum(1 for c in deck if c.card_type == CardType.MONSTER)
+            monster_count = sum(1 for c in deck if c.card_type & TYPE_MONSTER)
             return min(0.95, 0.30 + monster_count * 0.01)
         return 0.60
     # BATTLE_POSITION scope

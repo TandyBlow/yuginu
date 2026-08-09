@@ -131,7 +131,7 @@ def _infer_deck_type(deck: List[Card], cards: List[dict], roles: dict) -> str:
     # 按额外卡组
     extra_types = {}
     for c in deck:
-        mt = determine_monster_type(c.type_val)
+        mt = determine_monster_type(c.card_type)
         if mt:
             extra_types[mt] = extra_types.get(mt, 0) + 1
     dominant = max(extra_types, key=extra_types.get) if extra_types else None
@@ -142,7 +142,7 @@ def _infer_deck_type(deck: List[Card], cards: List[dict], roles: dict) -> str:
     elif dominant == "RITUAL": types.append("仪式")
 
     # 按比例
-    monster_ratio = sum(1 for c in deck if c.card_type.name == "MONSTER") / max(len(deck), 1)
+    monster_ratio = sum(1 for c in deck if c.card_type_name == "MONSTER") / max(len(deck), 1)
     if monster_ratio > 0.7: types.append("重怪兽")
     elif monster_ratio < 0.4: types.append("重魔陷")
 

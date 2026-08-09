@@ -1,8 +1,9 @@
 """_search_main — 由 acc.py 拆出"""
 
 
+from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_PENDULUM
 from utils import clamp
 import re
@@ -28,7 +29,7 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
     当某卡的检索scope限定为特定卡片类型时，SEARCH_ACC在匹配时
     需检查目标卡片C的card_type是否在scope允许的范围内。
     """
-    card_type_name = card.card_type.name  # "MONSTER" / "SPELL" / "TRAP"
+    card_type_name = card.card_type_name  # "MONSTER" / "SPELL" / "TRAP"
     CARD_TYPES = {"MONSTER", "SPELL", "TRAP"}
 
     def _cn_card_type_matches(scope_value: str) -> bool:
@@ -75,10 +76,10 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
 
     # ===== 额外卡组怪兽EDA集成 =====
     is_extra_monster = (
-        card.card_type == CardType.MONSTER
-        and card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
+        card.card_type & TYPE_MONSTER
+        and card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
     )
-    is_pendulum = card.type_val & TYPE_PENDULUM
+    is_pendulum = card.card_type & TYPE_PENDULUM
     has_pendulum_scale = (
         is_pendulum
         and getattr(card, 'pendulum_scale', None) is not None

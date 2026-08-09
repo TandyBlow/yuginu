@@ -1,9 +1,10 @@
 """_roles_aux — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
+from database.card_db import TYPE_MONSTER, TYPE_TRAP
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -32,7 +33,7 @@ def _classify_aux_roles(card, deck, roles):
     # Quick Effect / SS2检测
     has_quick = any(e.spell_speed >= 2 for e in card.effects)
     has_quick_effect = any(e.is_quick_effect for e in card.effects)
-    is_trap = card.card_type == CardType.TRAP
+    is_trap = card.card_type & TYPE_TRAP
     
     # ICP估算（用于Garnet判定）
     icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0)
@@ -50,7 +51,7 @@ def _classify_aux_roles(card, deck, roles):
     
     # ============ R11: Beatstick ============
     # §5.5 R11: ATK ≥ 2500 AND no NEGATE AND no SS≥2 REMOVAL AND R1-R8 false
-    if card.card_type == CardType.MONSTER and card.atk and card.atk >= 2500:
+    if card.card_type & TYPE_MONSTER and card.atk and card.atk >= 2500:
         if not has_negate and not (has_removal and has_quick):
             if not any(r in roles for r in ("Starter", "Extender", "Searcher", "EndBoard", "Handtrap", "Recovery", "BoardBreaker", "Garnet")):
                 roles.append("Beatstick")
@@ -89,7 +90,7 @@ def _classify_aux_roles(card, deck, roles):
         for other in deck:
             if other.name == card.name:
                 continue
-            if other.card_type == CardType.MONSTER and not other.is_tuner and other.level is not None:
+            if other.card_type & TYPE_MONSTER and not other.is_tuner and other.level is not None:
                 # 同调召唤要求：调整 + 非调整 × N，总星级 = 同调怪兽星级
                 # 只要调整 + 非调整的级数 ≤ 12（同调怪兽最大星级）即可认为可凑出
                 if card.level + other.level <= 12:

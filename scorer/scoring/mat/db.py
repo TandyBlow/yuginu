@@ -1,8 +1,9 @@
 """db — 由 mat.py 拆出(surgery 后切片)"""
 
+from database.card_db import TYPE_TRAP
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
                               TYPE_COUNTER)
@@ -59,7 +60,7 @@ def _db_phase2(card, opp, profile, ctx, score):
                             break
 
     # === Spell Speed 层级压制（陷阱卡 vs 反击陷阱, §6.1）===
-    if card.card_type == CardType.TRAP and profile["has_counter_trap"]:
+    if card.card_type & TYPE_TRAP and profile["has_counter_trap"]:
         has_immune = any(a.type == "ANTI_CHAIN" for e in card.effects for a in e.atoms)
         has_neg_immune = any(e.is_negation_immune for e in card.effects)
         if not has_immune and not has_neg_immune:
@@ -73,18 +74,18 @@ def _db_phase2(card, opp, profile, ctx, score):
             # 检查source_filter——若保护仅覆盖特定来源，且对手阻抗不属于该来源，bypass降低
             if prot.source_filter == "EXTRA_DECK_MONSTER":
                 # 保护仅针对额外卡组怪兽→主卡组怪兽的阻抗不触发保护
-                extra_deck_ratio = sum(1 for c in opp if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL)) / max(len(opp), 1)
+                extra_deck_ratio = sum(1 for c in opp if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL)) / max(len(opp), 1)
                 score -= (1.0 - extra_deck_ratio) * 0.5
             elif prot.source_filter == "MAIN_DECK_MONSTER":
-                main_deck_ratio = sum(1 for c in opp if (c.type_val & TYPE_MONSTER)
-                                      and not (c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL))) / max(len(opp), 1)
+                main_deck_ratio = sum(1 for c in opp if (c.card_type & TYPE_MONSTER)
+                                      and not (c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL))) / max(len(opp), 1)
                 score -= (1.0 - main_deck_ratio) * 0.5
             elif prot.source_filter == "OPPONENT_EXTRA_DECK_MONSTER":
                 # 精确覆盖对方额外卡组怪兽（spec: bypass_value=1.5）
                 # 公式: DB += bypass_value × expected_hand_prob × count_in_O / 3
                 bypass_value = 1.5
                 # count_in_O: 对方额外卡组怪兽数量
-                count_in_O = sum(1 for c in opp if c.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))
+                count_in_O = sum(1 for c in opp if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))
                 # duration 影响：若保护已过期，bypass 降低
                 if prot.duration == "THIS_TURN":
                     bypass_value *= 0.5  # 仅在融合召唤回合有效
@@ -132,7 +133,7 @@ def _db_phase3(card, opp, profile, ctx, score):
     # === P41-11新增·仪式召唤出场前干扰窗口（Pre-Summon Disruption Window） ===
     # 仪式召唤是多阶段过程：发动仪式魔法→支付cost→仪式召唤，
     # 任一阶段被反制则C无法出场。当前DB仅评估"C在场时的贯穿力"。
-    if card.type_val & TYPE_RITUAL and card.ritual_spell_required:
+    if card.card_type & TYPE_RITUAL and card.ritual_spell_required:
         # 对手有NEGATE_SUMMON或NEGATE_ACTIVATION效果且spell_speed≥3 → 可反制仪式召唤
         ritual_interference_count = 0
         for o_card in opp:
@@ -152,8 +153,8 @@ def _db_phase3(card, opp, profile, ctx, score):
     if hasattr(card, 'effect_text') and card.effect_text and '不用仪式召唤不能特殊召唤' in card.effect_text:
         ritual_spell_disruption_count = 0
         for o_card in opp:
-            if o_card.card_type == CardType.TRAP:
-                if o_card.type_val & TYPE_COUNTER:
+            if o_card.card_type & TYPE_TRAP:
+                if o_card.card_type & TYPE_COUNTER:
                     for o_eff in o_card.effects:
                         for o_a in o_eff.atoms:
                             if o_a.type in ("NEGATE_ACTIVATION", "NEGATE_ACTIVATION_AND_DESTROY",

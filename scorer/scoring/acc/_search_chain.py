@@ -2,7 +2,7 @@
 
 
 from typing import List, Optional, Tuple
-from model.card import Card, CardType, TriggerCondition, SummonOrigin, StapleCard
+from model.card import Card, TriggerCondition, SummonOrigin, StapleCard
 from database.card_db import TYPE_SYNCHRO
 from utils import clamp
 import re
@@ -55,7 +55,7 @@ def check_search_chain_feasibility(C: Card, D: List[Card]) -> Tuple[bool, List[s
             and any(getattr(a, 'type', '') in ('SS_FROM_DECK', 'SS_SELF_FROM_DECK', 'SEARCH') for a in eff.atoms)
             for eff in searcher.effects
         )
-        C_needs_synchro = bool(C.type_val & TYPE_SYNCHRO)
+        C_needs_synchro = bool(C.card_type & TYPE_SYNCHRO)
         
         if searcher_needs_synchro and C_needs_synchro:
             # 循环依赖：两者都需要同调召唤成功
@@ -71,7 +71,7 @@ def check_search_chain_feasibility(C: Card, D: List[Card]) -> Tuple[bool, List[s
                     )
                     for eff in x.effects
                 )
-                and not (x.type_val & TYPE_SYNCHRO)  # 不需要同调召唤
+                and not (x.card_type & TYPE_SYNCHRO)  # 不需要同调召唤
             ]
             if not standalone_starters:
                 valid = False

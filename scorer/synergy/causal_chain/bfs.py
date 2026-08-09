@@ -106,8 +106,8 @@ def detect_closed_loops_in_deck(deck: list[Card]) -> list[ClosedLoop]:
                     # 构建闭环边
                     loop_edges = []
                     for from_c, to_c, ti in path:
-                        from_ct = from_c.card_type.name if from_c.card_type else "UNKNOWN"
-                        to_ct = to_c.card_type.name if to_c.card_type else "UNKNOWN"
+                        from_ct = from_c.card_type_name if from_c.card_type else "UNKNOWN"
+                        to_ct = to_c.card_type_name if to_c.card_type else "UNKNOWN"
                         edge_type = f"TI_{from_ct}->{to_ct}"
                         loop_edges.append(LoopEdge(
                             from_card=from_c.name,

@@ -2,7 +2,7 @@
 synergy/boundary_check.py — §9 边界情况穷举验证
 """
 
-from model.card import Card, CardType
+from model.card import Card
 
 
 # §9.1: "离场"的完整穷举 (21 cases)

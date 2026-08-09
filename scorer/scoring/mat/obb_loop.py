@@ -1,8 +1,9 @@
 """obb_loop — 由 mat.py 拆出(surgery 后切片)"""
 
+from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition
 from utils import clamp
 
 def _obb_break_loop(card, opp, profile, ctx, obb_score):
@@ -48,7 +49,7 @@ def _obb_break_loop(card, opp, profile, ctx, obb_score):
 
         if o_j_has_all_immune:
             uses_tribute = any(at == "TRIBUTE" for at, _, _ in c_removal_atoms)
-            if not uses_tribute and card.card_type != CardType.MONSTER:
+            if not uses_tribute and not (card.card_type & TYPE_MONSTER):
                 bypass = 0.0
         elif o_j_has_destroy_immune and c_uses_destroy:
             bypass = 0.0
@@ -73,17 +74,17 @@ def _obb_break_loop(card, opp, profile, ctx, obb_score):
                         scope_limits_spell = True
                     if '陷阱' in sg_str and '魔法陷阱' not in sg_str:
                         scope_limits_trap = True
-                if scope_limits_monster and o_j.card_type != CardType.MONSTER:
+                if scope_limits_monster and not (o_j.card_type & TYPE_MONSTER):
                     continue
-                if scope_limits_spell and o_j.card_type != CardType.SPELL:
+                if scope_limits_spell and not (o_j.card_type & TYPE_SPELL):
                     continue
-                if scope_limits_trap and o_j.card_type != CardType.TRAP:
+                if scope_limits_trap and not (o_j.card_type & TYPE_TRAP):
                     continue
 
             # 2. 检查触发时机（ON_OTHER_CARD_ACTIVATE不能去除未发动的怪兽）
             if e.trigger_condition is not None:
                 tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
-                if tc_name == "ON_OTHER_CARD_ACTIVATE" and o_j.card_type == CardType.MONSTER:
+                if tc_name == "ON_OTHER_CARD_ACTIVATE" and o_j.card_type & TYPE_MONSTER:
                     # P52/ARCH-2: CHAIN_REFERENCE检查——若去除范围仅限"发动中的卡"
                     # （ScopeCondition.scope_type == "CHAIN_REFERENCE" value=="TRIGGERING_EFFECT"）
                     # 则不能用于去除未发动效果的高核心怪兽；
@@ -127,7 +128,7 @@ def _obb_break_loop(card, opp, profile, ctx, obb_score):
             obb_score += core_scores.get(o_j.name, 0) * bypass
 
         # ===== P37新增·战斗去除路径（含battle_bypass ATK压制溢价） =====
-        if not removal_feasible and card.card_type == CardType.MONSTER and o_j.card_type == CardType.MONSTER:
+        if not removal_feasible and card.card_type & TYPE_MONSTER and o_j.card_type & TYPE_MONSTER:
             if card.atk is not None and card.atk != -1 and o_j.atk is not None and o_j.atk != -1:
                 if card.atk >= o_j.atk and not o_j_has_battle_immune:
                     # battle_bypass: 战斗去除价值 = 效果去除的 60%

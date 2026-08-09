@@ -1,9 +1,10 @@
 """rules_passive_generic — 由 trigger_detector.py 拆出"""
 
+from database.card_db import TYPE_SPELL, TYPE_TRAP
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, CardType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 from database.card_db import TYPE_CONTINUOUS, TYPE_FIELD, TYPE_EQUIP
 
 from ._registry import register_rule, TriggerRule
@@ -23,9 +24,9 @@ def _rule_passive(rule, text, card):
         # 这类文本应交由IGNITION/Quick Effect规则处理
         if re.search(r'可以.{0,80}发动', text):
             pass
-        elif card.card_type == CardType.SPELL and not (card.type_val & (TYPE_CONTINUOUS | TYPE_FIELD | TYPE_EQUIP)):
+        elif card.card_type & TYPE_SPELL and not (card.card_type & (TYPE_CONTINUOUS | TYPE_FIELD | TYPE_EQUIP)):
             pass  # Non-continuous spells are one-shot activated effects, not PASSIVE
-        elif card.card_type == CardType.TRAP and not (card.type_val & TYPE_CONTINUOUS):
+        elif card.card_type & TYPE_TRAP and not (card.card_type & TYPE_CONTINUOUS):
             pass  # Non-continuous traps are one-shot activated effects, not PASSIVE
         else:
             return TC.PASSIVE

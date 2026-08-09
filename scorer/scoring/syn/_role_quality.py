@@ -1,9 +1,10 @@
 """_role_quality — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
+from database.card_db import TYPE_TRAP
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -39,7 +40,7 @@ def _assess_endboard_quality(card: Card) -> float:
     coverage = 0.0
     all_atom_types = {a.type for e in card.effects for a in e.atoms if a.type}
     has_ss2 = any(e.spell_speed >= 2 for e in card.effects)
-    is_trap = card.card_type == CardType.TRAP
+    is_trap = card.card_type & TYPE_TRAP
     can_activate_opponent_turn = has_ss2 or is_trap
     if can_activate_opponent_turn:
         has_negate_activation = any(t in ("NEGATE_ACTIVATION", "NEGATE_ACTIVATION_AND_DESTROY", "NEGATE_EFFECT_AND_DESTROY") for t in all_atom_types)

@@ -1,9 +1,10 @@
 """alternative_trigger — 由 trigger_detector.py 拆出"""
 
+from database.card_db import TYPE_SPELL, TYPE_TRAP
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, CardType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 from ._registry import detect_trigger
 from .effect_attributes import is_quick_effect
 
@@ -112,7 +113,7 @@ def build_alternative_trigger(text: str, card: Optional[Card] = None) -> Optiona
 
     # 各子选项独立判定spell_speed（框架 §2.4.3）：SPELL/TRAP→SS2，Quick Effect关键词文本→SS2
     # 总spell_speed由下游取max(ss_i)（已实现）——如Option A=SS1、Option B=SS2（含Quick Effect关键词）
-    _is_spell_trap = card is not None and card.card_type in (CardType.TRAP, CardType.SPELL)
+    _is_spell_trap = card is not None and card.card_type & (TYPE_TRAP | TYPE_SPELL)
     ss_a = 2 if (_is_spell_trap or is_quick_effect(option_a)) else 1
     ss_b = 2 if (_is_spell_trap or is_quick_effect(option_b)) else 1
 

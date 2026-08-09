@@ -1,8 +1,9 @@
 """vul_prologue — 由 mat.py 拆出(surgery 后切片)"""
 
+from database.card_db import TYPE_MONSTER
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition
 from utils import clamp
 
 from ._common import _profile_opponent
@@ -120,7 +121,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 当C有PASSIVE ATK_GAIN效果时，有效ATK = 基础ATK + PASSIVE增益
     # 仅考虑triggered_passive=False（真正的永续效果），排除"一次性触发→持续生效"复合模式
     effective_atk = card.atk
-    if card.card_type == CardType.MONSTER and not is_ignition_only:
+    if card.card_type & TYPE_MONSTER and not is_ignition_only:
         for e in card.effects:
             if e.trigger_condition in (
                 TriggerCondition.PASSIVE,
@@ -138,7 +139,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 低DEF + PASSIVE封锁卡被翻转→效果失效→战破的复合风险
     # P36豁免：出场即自毁怪兽不在场上持续存在，无LOCK效果可被翻转解除
     is_floodgate_flip_vul = False
-    if card.card_type == CardType.MONSTER and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
+    if card.card_type & TYPE_MONSTER and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
         has_passive_lock = any(
             e.trigger_condition in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE)
             for e in card.effects

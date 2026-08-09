@@ -1,6 +1,7 @@
 """_fallback — Generate fallback effects when text parsing produces no effects."""
+from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from typing import List
-from model.card import Card, CardType, AtomEffect, Effect, TriggerCondition
+from model.card import Card, AtomEffect, Effect, TriggerCondition
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from parser.atom_extractor import extract_atoms
 
@@ -23,7 +24,7 @@ def _apply_fallback_effects(card: Card, effects: List[Effect], text: str) -> Lis
     # 导致segment_effects返回0个Effect，触发ANOMALY_NO_EFFECTS_PARSED。
     # Extended: 提取atoms避免ANOMALY_EMPTY_ATOMS；对仅含素材行的无效果怪兽
     # 添加默认召唤类型原子（FUSION_SUMMON/SYNCHRO_SUMMON/XYZ_SUMMON/LINK_SUMMON等）。
-    if card.card_type == CardType.MONSTER and card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL) and (not effects or all(len(e.atoms) == 0 for e in effects)):
+    if card.card_type & TYPE_MONSTER and card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL) and (not effects or all(len(e.atoms) == 0 for e in effects)):
         original = card.effect_text.strip()
         if original:
             eff = Effect(
@@ -42,7 +43,7 @@ def _apply_fallback_effects(card: Card, effects: List[Effect], text: str) -> Lis
                     TYPE_RITUAL: ("SS_RITUAL_FROM_HAND", 1.8),
                 }
                 atype, bval = next(
-                    (v for k, v in _su_atom_map.items() if card.type_val & k),
+                    (v for k, v in _su_atom_map.items() if card.card_type & k),
                     ("FUSION_SUMMON", 1.8),
                 )
                 eff.atoms.append(AtomEffect(type=atype, base_value=bval, quantity=1))
@@ -52,7 +53,7 @@ def _apply_fallback_effects(card: Card, effects: List[Effect], text: str) -> Lis
     # contains only the tribute requirement ("必须把场上·手卡合计3星以上的卡作为祭品") with no SS keyword.
     # The ritual preamble "「XX」降临必要" is stripped earlier, leaving text that
     # doesn't match any atom pattern, resulting in ANOMALY_EMPTY_ATOMS.
-    if card.card_type == CardType.SPELL and (card.type_val & TYPE_RITUAL) and (not effects or all(len(e.atoms) == 0 for e in effects)):
+    if card.card_type & TYPE_SPELL and (card.card_type & TYPE_RITUAL) and (not effects or all(len(e.atoms) == 0 for e in effects)):
         original = card.effect_text.strip()
         if original:
             eff = Effect(
@@ -75,7 +76,7 @@ def _apply_fallback_effects(card: Card, effects: List[Effect], text: str) -> Lis
         # than SUMMON_RULE. SUMMON_RULE effects are skipped in ICP calculation
         # (calculate_icp skips SUMMON_RULE), so using it for non-monsters
         # results in ICP=0 for placement-only cards like Spirit Messages.
-        is_non_monster = card.card_type in (CardType.SPELL, CardType.TRAP)
+        is_non_monster = card.card_type & (TYPE_SPELL | TYPE_TRAP)
         eff = Effect(
             id=1,
             effect_text=original,

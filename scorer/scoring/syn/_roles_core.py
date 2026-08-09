@@ -1,9 +1,10 @@
 """_roles_core — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
+from database.card_db import TYPE_MONSTER, TYPE_TRAP
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -44,7 +45,7 @@ def _classify_core_roles(card, deck, roles):
     # Quick Effect / SS2检测
     has_quick = any(e.spell_speed >= 2 for e in card.effects)
     has_quick_effect = any(e.is_quick_effect for e in card.effects)
-    is_trap = card.card_type == CardType.TRAP
+    is_trap = card.card_type & TYPE_TRAP
     
     # ICP估算（用于Garnet判定）
     icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0)
@@ -56,7 +57,7 @@ def _classify_core_roles(card, deck, roles):
     elif has_search and has_ss_self:
         roles.append("Starter")
     # 魔法/陷阱卡能特召怪兽也是Starter
-    elif card.card_type.name in ("SPELL", "TRAP") and any(t and t.startswith("SS_") for t in atom_types):
+    elif card.card_type_name in ("SPELL", "TRAP") and any(t and t.startswith("SS_") for t in atom_types):
         roles.append("Starter")
     
     # ============ R2: Extender ============
@@ -97,7 +98,7 @@ def _classify_core_roles(card, deck, roles):
             if "从手卡" in full_cond:
                 if has_negate or has_removal:
                     is_handtrap = True
-    if is_handtrap and card.card_type == CardType.MONSTER:
+    if is_handtrap and card.card_type & TYPE_MONSTER:
         roles.append("Handtrap")
     
     # ============ R6: Recovery ============

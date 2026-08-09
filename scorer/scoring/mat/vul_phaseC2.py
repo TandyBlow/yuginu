@@ -1,8 +1,9 @@
 """vul_phaseC2 — 由 mat.py 拆出(surgery 后切片)"""
 
+from database.card_db import TYPE_TRAP
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition
 from database.card_db import TYPE_COUNTER, TYPE_CONTINUOUS
 from utils import clamp
 
@@ -55,7 +56,7 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
     # 陷阱卡在发动前需盖放在场上至少一个回合，此间面临被对方魔陷破坏的风险
     # spec §6.3: 逐对手卡O_j计算threat_val = O_j在O中的投入数 / deck_size × 5
     # 然后根据去除卡的类型调整威胁值
-    if card.card_type == CardType.TRAP:
+    if card.card_type & TYPE_TRAP:
         backrow_threat = 0.0
         deck_size = max(len(opp), 40)
         for o_card in opp:
@@ -90,9 +91,9 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
                     backrow_threat += threat_val
 
         # 若陷阱卡为反击陷阱（spell_speed=3），可连锁去除发动
-        if card.type_val & TYPE_COUNTER:
+        if card.card_type & TYPE_COUNTER:
             backrow_threat *= 0.3
-        elif card.type_val & TYPE_CONTINUOUS:
+        elif card.card_type & TYPE_CONTINUOUS:
             backrow_threat *= 0.8
 
         # 窄窗口陷阱（如仅伤害步骤可发动）存活概率更低

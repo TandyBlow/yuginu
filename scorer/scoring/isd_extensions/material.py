@@ -1,7 +1,8 @@
 """isd_extensions.material — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
+from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, CardType, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 import re
 
 from .summon_method import calculate_summon_method_availability
@@ -70,7 +71,7 @@ def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
     # --- 2. ATK范围素材可达性 ---
     if mat.atk_min is not None or mat.atk_max is not None:
         qualifying_count = 0
-        monsters_in_D = [m for m in deck if m.card_type == CardType.MONSTER]
+        monsters_in_D = [m for m in deck if m.card_type & TYPE_MONSTER]
         for X in monsters_in_D:
             atk = X.atk if X.atk != "?" and X.atk is not None else 1500
             if (mat.atk_min is None or atk >= mat.atk_min) and (mat.atk_max is None or atk <= mat.atk_max):
@@ -81,7 +82,7 @@ def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
     if mat.archetype_restriction:
         arch_count = sum(
             1 for c in deck
-            if c.card_type == CardType.MONSTER
+            if c.card_type & TYPE_MONSTER
             and mat.archetype_restriction in c.archetypes
         )
         material_reachability += min(2.0, arch_count * 0.4)
@@ -90,7 +91,7 @@ def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
     if mat.race_restriction or mat.attribute_restriction:
         qualifying = 0
         for X in deck:
-            if X.card_type != CardType.MONSTER:
+            if not (X.card_type & TYPE_MONSTER):
                 continue
             race_ok = not mat.race_restriction or X.race == mat.race_restriction
             attr_ok = not mat.attribute_restriction or X.attribute == mat.attribute_restriction

@@ -58,10 +58,10 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
                                     # 检查被cost的卡是否符合other的scope
                                     for sc in event.target_scope:
                                         if sc.scope_type == "CARD_TYPE":
-                                            if sc.value in ("MONSTER",) and other.card_type.name != "MONSTER":
+                                            if sc.value in ("MONSTER",) and other.card_type_name != "MONSTER":
                                                 scope_matched = False
                                             if sc.value in ("CONTINUOUS_ST", "CONTINUOUS_SPELL", "CONTINUOUS_TRAP"):
-                                                if other.card_type.name not in ("SPELL", "TRAP"):
+                                                if other.card_type_name not in ("SPELL", "TRAP"):
                                                     scope_matched = False
                                         if sc.scope_type == "ARCHETYPE" and sc.value:
                                             if sc.value not in other.archetypes:

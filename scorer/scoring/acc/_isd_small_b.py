@@ -1,10 +1,11 @@
 """_isd_small_b — 由 acc.py 拆出"""
 
 
+from database.card_db import TYPE_MONSTER
 from scoring.isd_extensions import demand_driven_accessibility_bonus, tribute_accessibility, tribute_accessibility_by_atk_def, summon_rule_cost_feasibility, summon_rule_cost_ease
 from probability_tables import ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
 from utils import clamp
 import re
 
@@ -19,14 +20,14 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     if not deck or mat is None or mat.named_material or mat.named_materials:
         return spec  # 无名精确卡名约束→不调整
 
-    total_monsters = sum(1 for c in deck if c.card_type == CardType.MONSTER)
+    total_monsters = sum(1 for c in deck if c.card_type & TYPE_MONSTER)
     if total_monsters == 0:
         return spec
 
     # 字段约束：按字段密度调整
     if mat.archetype_restriction:
         arch_count = sum(1 for c in deck
-                         if c.card_type == CardType.MONSTER
+                         if c.card_type & TYPE_MONSTER
                          and mat.archetype_restriction in c.archetypes)
         arch_density = arch_count / total_monsters
         spec *= (1.0 + 0.4 * min(arch_density, 1.0))
@@ -36,7 +37,7 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # 种族约束：按种族密度调整
     if mat.race_restriction:
         race_count = sum(1 for c in deck
-                         if c.card_type == CardType.MONSTER
+                         if c.card_type & TYPE_MONSTER
                          and c.race == mat.race_restriction)
         density = race_count / total_monsters
         spec *= (1.0 + 0.5 * min(density, 1.0))
@@ -46,7 +47,7 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # 属性约束：按属性密度调整
     if mat.attribute_restriction:
         attr_count = sum(1 for c in deck
-                         if c.card_type == CardType.MONSTER
+                         if c.card_type & TYPE_MONSTER
                          and c.attribute == mat.attribute_restriction)
         density = attr_count / total_monsters
         spec *= (1.0 + 0.5 * min(density, 1.0))
@@ -57,7 +58,7 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # 等级约束
     if mat.level_min is not None or mat.level_max is not None:
         level_count = sum(1 for c in deck
-                          if c.card_type == CardType.MONSTER
+                          if c.card_type & TYPE_MONSTER
                           and c.level is not None
                           and (mat.level_min is None or c.level >= mat.level_min)
                           and (mat.level_max is None or c.level <= mat.level_max))
@@ -69,7 +70,7 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # ATK下限
     if mat.atk_min is not None:
         atk_count = sum(1 for c in deck
-                        if c.card_type == CardType.MONSTER
+                        if c.card_type & TYPE_MONSTER
                         and c.atk is not None
                         and c.atk >= mat.atk_min)
         density = atk_count / total_monsters
@@ -80,7 +81,7 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # ATK上限
     if mat.atk_max is not None:
         atk_count = sum(1 for c in deck
-                        if c.card_type == CardType.MONSTER
+                        if c.card_type & TYPE_MONSTER
                         and c.atk is not None
                         and c.atk <= mat.atk_max)
         density = atk_count / total_monsters
@@ -91,7 +92,7 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # DEF范围
     if mat.def_min is not None or mat.def_max is not None:
         def_count = sum(1 for c in deck
-                        if c.card_type == CardType.MONSTER
+                        if c.card_type & TYPE_MONSTER
                         and c.defense is not None
                         and (mat.def_min is None or c.defense >= mat.def_min)
                         and (mat.def_max is None or c.defense <= mat.def_max))

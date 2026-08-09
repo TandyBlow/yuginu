@@ -1,8 +1,9 @@
 """_bfs — 由 moves.py 拆出"""
 
 
+from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Tuple
-from model.card import Card, CardType, TriggerCondition, FrequencyRestriction
+from model.card import Card, TriggerCondition, FrequencyRestriction
 from database.card_db import TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from ..atoms import _scope_matches_card
 from ..cost import _apply_cost_to_state, can_pay_cost
@@ -18,9 +19,9 @@ def _bfs_generate_moves(state: GameState, card_map: Dict[str, Card]) -> List[Tup
             continue
 
         # 通常召唤（额外怪兽 FUSION/SYNCHRO/XYZ/LINK 及仪式不可通召；灵摆效果怪可通召）
-        if not state.normal_summon_used and card.card_type == CardType.MONSTER \
-                and card.type_val & (TYPE_NORMAL | TYPE_EFFECT) \
-                and not (card.type_val & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL)):
+        if not state.normal_summon_used and card.card_type & TYPE_MONSTER \
+                and card.card_type & (TYPE_NORMAL | TYPE_EFFECT) \
+                and not (card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL)):
             level = card.level or 0
             if level <= 4:
                 new_state = _clone_state(state)

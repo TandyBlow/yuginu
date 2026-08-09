@@ -4,7 +4,7 @@ import re
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, CardType, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -54,7 +54,7 @@ def _score_generic_material_fodder(card, deck, roles, base):
         base_bonus = min(2.0, material_adaptability * 1.5)
 
         # === P38增强·G3/G4：通常怪兽专用支援卡的分层协同价值 ===
-        if card.type_val & TYPE_NORMAL:
+        if card.card_type & TYPE_NORMAL:
             normal_fodder_bonus = 0.0
             for X in deck:
                 if X.name == card.name:
