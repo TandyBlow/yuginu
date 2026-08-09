@@ -3,7 +3,8 @@
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, CardType, SpellType, TrapType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, CardType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from database.card_db import TYPE_CONTINUOUS, TYPE_FIELD, TYPE_EQUIP
 
 from ._registry import register_rule, TriggerRule
 
@@ -150,11 +151,11 @@ def _rule_spell_trap_default(rule: TriggerRule, text: str, card: Card) -> Option
             # one-shot activated effects — "只要...存在" clauses in their texts
             # are restrictions/conditions on the IGNITION effect, not passive effects.
             if card.card_type == CardType.SPELL:
-                if card.spell_type in (SpellType.CONTINUOUS, SpellType.FIELD, SpellType.EQUIP):
+                if card.type_val & (TYPE_CONTINUOUS | TYPE_FIELD | TYPE_EQUIP):
                     return TC.PASSIVE
                 return TC.IGNITION
             elif card.card_type == CardType.TRAP:
-                if card.trap_type == TrapType.CONTINUOUS:
+                if card.type_val & TYPE_CONTINUOUS:
                     return TC.PASSIVE
                 return TC.IGNITION
             return TC.PASSIVE  # fallback

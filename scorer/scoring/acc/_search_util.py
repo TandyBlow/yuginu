@@ -2,7 +2,7 @@
 
 
 from typing import List, Optional, Tuple
-from model.card import Card, CardType, SpellType, TrapType, TriggerCondition, SummonOrigin, StapleCard
+from model.card import Card, CardType, TriggerCondition, SummonOrigin, StapleCard
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
 from utils import clamp

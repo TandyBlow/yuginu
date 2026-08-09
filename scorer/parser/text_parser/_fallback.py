@@ -1,6 +1,6 @@
 """_fallback — Generate fallback effects when text parsing produces no effects."""
 from typing import List
-from model.card import Card, CardType, SpellType, AtomEffect, Effect, TriggerCondition
+from model.card import Card, CardType, AtomEffect, Effect, TriggerCondition
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from parser.atom_extractor import extract_atoms
 
@@ -52,7 +52,7 @@ def _apply_fallback_effects(card: Card, effects: List[Effect], text: str) -> Lis
     # contains only the tribute requirement ("必须把场上·手卡合计3星以上的卡作为祭品") with no SS keyword.
     # The ritual preamble "「XX」降临必要" is stripped earlier, leaving text that
     # doesn't match any atom pattern, resulting in ANOMALY_EMPTY_ATOMS.
-    if card.card_type == CardType.SPELL and card.spell_type == SpellType.RITUAL and (not effects or all(len(e.atoms) == 0 for e in effects)):
+    if card.card_type == CardType.SPELL and (card.type_val & TYPE_RITUAL) and (not effects or all(len(e.atoms) == 0 for e in effects)):
         original = card.effect_text.strip()
         if original:
             eff = Effect(

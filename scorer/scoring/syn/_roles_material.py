@@ -7,7 +7,7 @@ from model.card import (
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
-from database.card_db import TYPE_FUSION, TYPE_LINK
+from database.card_db import TYPE_COUNTER, TYPE_FUSION, TYPE_LINK
 
 
 def _classify_material_roles(card, deck, roles):
@@ -103,7 +103,7 @@ def _classify_material_roles(card, deck, roles):
                 roles.append("GenericMaterialFodder")
     
     # ============ 原有补充角色 (P22之前已存在的) ============
-    if card.trap_type and card.trap_type.name == "COUNTER":
+    if card.type_val & TYPE_COUNTER:
         roles.append("CounterTrap")
     if has_removal and card.card_type.name == "SPELL":
         roles.append("SpellRemoval")

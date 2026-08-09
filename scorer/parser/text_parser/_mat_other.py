@@ -3,7 +3,7 @@
 import re
 from typing import Dict, List, Optional
 from model.card import (
-    Card, CardType, SpellType, Effect, TriggerCondition,
+    Card, CardType, Effect, TriggerCondition,
     FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,

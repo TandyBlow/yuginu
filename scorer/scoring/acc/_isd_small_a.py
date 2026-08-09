@@ -4,7 +4,7 @@
 from scoring.isd_extensions import demand_driven_accessibility_bonus, tribute_accessibility, tribute_accessibility_by_atk_def, summon_rule_cost_feasibility, summon_rule_cost_ease
 from probability_tables import ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, CardType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
 from utils import clamp
 import re
 

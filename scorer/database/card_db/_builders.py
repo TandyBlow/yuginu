@@ -1,4 +1,4 @@
-from model.card import Card, CardType, SpellType, TrapType
+from model.card import Card, CardType
 from ._constants import ATTRIBUTE_MAP, RACE_MAP, TYPE_CONTINUOUS, TYPE_COUNTER, TYPE_EFFECT, TYPE_EQUIP, TYPE_FIELD, TYPE_FLIP, TYPE_FUSION, TYPE_GEMINI, TYPE_LINK, TYPE_MONSTER, TYPE_NORMAL, TYPE_PENDULUM, TYPE_QUICKPLAY, TYPE_RITUAL, TYPE_SPELL, TYPE_SPIRIT, TYPE_SYNCHRO, TYPE_TOON, TYPE_TRAP, TYPE_TRAP_MONSTER, TYPE_TUNER, TYPE_UNION, TYPE_XYZ
 
 def _impl__build_card(self, cid: int, name: str, type_val: int,
@@ -16,22 +16,7 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
         card_type = CardType.TRAP
     else:
         card_type = CardType.MONSTER  # fallback
-    
-    spell_type = None
-    trap_type = None
 
-    if card_type == CardType.SPELL:
-        if type_val & TYPE_QUICKPLAY: spell_type = SpellType.QUICKPLAY
-        elif type_val & TYPE_RITUAL: spell_type = SpellType.RITUAL
-        elif type_val & TYPE_CONTINUOUS: spell_type = SpellType.CONTINUOUS
-        elif type_val & TYPE_EQUIP: spell_type = SpellType.EQUIP
-        elif type_val & TYPE_FIELD: spell_type = SpellType.FIELD
-        else: spell_type = SpellType.NORMAL
-    elif card_type == CardType.TRAP:
-        if type_val & TYPE_COUNTER: trap_type = TrapType.COUNTER
-        elif type_val & TYPE_CONTINUOUS: trap_type = TrapType.CONTINUOUS
-        else: trap_type = TrapType.NORMAL
-    
     # ATK/DEF
     atk = self._normalize_atk(atk_raw, type_val)
     def_ = self._normalize_def(def_raw, type_val)
@@ -102,7 +87,6 @@ def _impl__build_card(self, cid: int, name: str, type_val: int,
 
     card = Card(
         id=cid, name=name, card_type=card_type, type_val=type_val,
-        spell_type=spell_type, trap_type=trap_type,
         attribute=attribute, race=race, level=level, rank=rank,
         link_rating=link_rating, link_arrows=link_arrows,
         link_arrow_count=link_arrow_count,

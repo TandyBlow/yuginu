@@ -9,21 +9,6 @@ class CardType(Enum):
     TRAP = auto()
 
 
-class SpellType(Enum):
-    NORMAL = auto()
-    QUICKPLAY = auto()
-    CONTINUOUS = auto()
-    EQUIP = auto()
-    FIELD = auto()
-    RITUAL = auto()
-
-
-class TrapType(Enum):
-    NORMAL = auto()
-    CONTINUOUS = auto()
-    COUNTER = auto()
-
-
 class FrequencyRestriction(Enum):
     NO_RESTRICTION = auto()
     ONE_TIME_USE = auto()

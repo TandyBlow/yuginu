@@ -2,7 +2,8 @@
 
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition, TrapType
+from model.card import Card, CardType, Effect, TriggerCondition
+from database.card_db import TYPE_COUNTER
 from utils import clamp
 
 def _profile_opponent(opp: list[Card]) -> dict:
@@ -26,7 +27,7 @@ def _profile_opponent(opp: list[Card]) -> dict:
                                                        "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY")),
         "floodgates": sum(1 for c in opp for e in c.effects
                           for a in e.atoms if a.type and a.type.startswith("LOCK")),
-        "has_counter_trap": any(c.trap_type and c.trap_type.name == "COUNTER" for c in traps),
+        "has_counter_trap": any(c.type_val & TYPE_COUNTER for c in traps),
         "destroy_count": sum(1 for c in opp for e in c.effects
                               for a in e.atoms if a.type in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI")),
         "archetypes": set().union(*(c.archetypes for c in opp)),

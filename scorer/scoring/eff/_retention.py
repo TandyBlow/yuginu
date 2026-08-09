@@ -3,7 +3,8 @@
 import re
 from typing import Optional
 
-from model.card import Card, CardType, TrapType, TriggerCondition, TimingWord
+from model.card import Card, CardType, TriggerCondition, TimingWord
+from database.card_db import TYPE_COUNTER
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
@@ -52,7 +53,7 @@ def _calculate_trap_retention_cost(card: Card) -> float:
         if eff.trigger_constraint is not None and eff.trigger_constraint.constraint_type == "OPPONENT_TURN":
             cost += 0.1
     # 反击陷阱→留存成本低
-    if card.trap_type == TrapType.COUNTER:
+    if card.type_val & TYPE_COUNTER:
         cost *= 0.3
     # "可以从手卡发动"→不留存期
     has_hand_trap = any(

@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition, TrapType
+from model.card import Card, CardType, Effect, TriggerCondition
 from utils import clamp
 
 from .obb_loop import _obb_break_loop

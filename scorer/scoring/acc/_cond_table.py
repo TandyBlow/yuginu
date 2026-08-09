@@ -2,7 +2,7 @@
 import re
 from typing import List, Optional
 from model.card import Card, CardType, TriggerCondition
-from database.card_db import TYPE_SYNCHRO, TYPE_FUSION, TYPE_XYZ
+from database.card_db import TYPE_SYNCHRO, TYPE_FUSION, TYPE_XYZ, TYPE_RITUAL
 from utils import clamp
 from ._cond_util import _estimate_scope_density_in_D, matches_card_type_str
 from ._isd_small_b import _detect_implicit_zone_condition
@@ -151,7 +151,7 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
             arch_ritual_count = sum(1 for c in deck
                                     if arch in c.archetypes
                                     and c.card_type == CardType.SPELL
-                                    and c.spell_type == SpellType.RITUAL)
+                                    and (c.type_val & TYPE_RITUAL))
             if arch_ritual_count == 0:
                 penalty = 4.5  # 完全不可满足
             else:

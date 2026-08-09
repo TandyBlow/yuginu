@@ -2,7 +2,7 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, CardType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
 from database.card_db import TYPE_SYNCHRO, TYPE_NORMAL
 from utils import clamp
 from ._search_util import _search_scope_allows_card_type, _search_scope_matches_card

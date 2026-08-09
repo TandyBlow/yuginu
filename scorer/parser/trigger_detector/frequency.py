@@ -3,7 +3,8 @@
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, CardType, SpellType, TrapType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, CardType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from database.card_db import TYPE_CONTINUOUS, TYPE_COUNTER, TYPE_EQUIP, TYPE_FIELD
 
 def frequency(text: str, card: Card) -> FrequencyRestriction:
     """判定频率限制
@@ -96,10 +97,10 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     # 放在RESOURCE_BOUNDED之前，确保一次性魔法·陷阱的cost不误判为资源绑定型频率
     # 永续魔法·场地魔法·装备魔法·永续陷阱·反击陷阱发动后留在场上→不在此列
     if card.card_type == CardType.SPELL:
-        if card.spell_type in (SpellType.NORMAL, SpellType.QUICKPLAY, SpellType.RITUAL):
+        if not (card.type_val & (TYPE_CONTINUOUS | TYPE_FIELD | TYPE_EQUIP)):
             return FrequencyRestriction.ONE_TIME_USE
     elif card.card_type == CardType.TRAP:
-        if card.trap_type == TrapType.NORMAL:
+        if not (card.type_val & (TYPE_CONTINUOUS | TYPE_COUNTER)):
             return FrequencyRestriction.ONE_TIME_USE
 
     # P30-GAP-6: RESOURCE_BOUNDED自检——素材/指示物消耗效果

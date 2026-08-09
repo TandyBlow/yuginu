@@ -3,6 +3,7 @@
 from typing import Optional, List
 from dataclasses import dataclass, field
 from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge
+from database.card_db import TYPE_CONTINUOUS, TYPE_EQUIP, TYPE_FIELD
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 
@@ -144,11 +145,11 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
             st_events = []
             if c.card_type.name == "SPELL":
                 st_events.append("SPELL_ACTIVATED_IN_GY")
-                if c.spell_type and c.spell_type.name in ("NORMAL", "QUICKPLAY", "RITUAL"):
+                if not (c.type_val & (TYPE_CONTINUOUS | TYPE_EQUIP | TYPE_FIELD)):
                     st_events.append("ON_SENT_TO_GY")
             else:
                 st_events.append("TRAP_ACTIVATED_IN_GY")
-                if c.trap_type and c.trap_type.name in ("NORMAL", "COUNTER"):
+                if not (c.type_val & TYPE_CONTINUOUS):
                     st_events.append("ON_SENT_TO_GY")
             for sp_event in st_events:
                 for other in deck:
@@ -298,11 +299,11 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
             if c.card_type.name == "SPELL":
                 spell_trap_events.append("SPELL_ACTIVATED_IN_GY")
                 # 特定类型魔法的细化
-                if c.spell_type and c.spell_type.name in ("NORMAL", "QUICKPLAY", "RITUAL"):
+                if not (c.type_val & (TYPE_CONTINUOUS | TYPE_EQUIP | TYPE_FIELD)):
                     spell_trap_events.append("ON_SENT_TO_GY")  # 通常/速攻/仪式魔法使用后进墓
             elif c.card_type.name == "TRAP":
                 spell_trap_events.append("TRAP_ACTIVATED_IN_GY")
-                if c.trap_type and c.trap_type.name in ("NORMAL", "COUNTER"):
+                if not (c.type_val & TYPE_CONTINUOUS):
                     spell_trap_events.append("ON_SENT_TO_GY")  # 通常/反击陷阱使用后进墓
             
             for sp_event in spell_trap_events:

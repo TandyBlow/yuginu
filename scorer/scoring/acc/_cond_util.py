@@ -2,7 +2,8 @@
 
 
 from typing import List, Optional, Tuple
-from model.card import Card, CardType, SpellType, TrapType, TriggerCondition, SummonOrigin, StapleCard
+from model.card import Card, CardType, TriggerCondition, SummonOrigin, StapleCard
+from database.card_db import TYPE_CONTINUOUS, TYPE_RITUAL
 from utils import clamp
 import re
 
@@ -10,12 +11,10 @@ def _count_cards_by_type(deck: List[Card], types: set) -> int:
     """统计D中指定卡片类型的卡数量（内部辅助函数）"""
     count = 0
     for c in deck:
-        if c.card_type.name == 'SPELL' and hasattr(c, 'spell_type') and c.spell_type:
-            if c.spell_type.name in types:
-                count += 1
-        elif c.card_type.name == 'TRAP' and hasattr(c, 'trap_type') and c.trap_type:
-            if c.trap_type.name in types:
-                count += 1
+        if c.card_type.name == 'SPELL' and 'CONTINUOUS_SPELL' in types and (c.type_val & TYPE_CONTINUOUS):
+            count += 1
+        elif c.card_type.name == 'TRAP' and 'CONTINUOUS_TRAP' in types and (c.type_val & TYPE_CONTINUOUS):
+            count += 1
     return count
 
 
@@ -62,5 +61,5 @@ def matches_card_type_str(c: Card, card_type_str: str) -> bool:
     elif card_type_str in ('魔法·陷阱', '魔法·陷阱卡', '魔法或陷阱卡'):
         return ct.name in ('SPELL', 'TRAP')
     elif card_type_str in ('仪式魔法', '仪式魔法卡', 'RITUAL'):
-        return ct.name == 'SPELL' and getattr(c, 'spell_type', None) is not None and 'RITUAL' in str(c.spell_type)
+        return ct.name == 'SPELL' and (c.type_val & TYPE_RITUAL)
     return True  # 未知类型默认匹配

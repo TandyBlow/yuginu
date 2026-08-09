@@ -1,7 +1,7 @@
 """card — 拆分包, 公开面保持不变。"""
 
 
-from ._enums_base import CardType, SpellType, TrapType, FrequencyRestriction, TimingWord, TargetType, SummonOrigin, TargetOwner
+from ._enums_base import CardType, FrequencyRestriction, TimingWord, TargetType, SummonOrigin, TargetOwner
 
 from ._enums_trigger import TriggerCondition
 

@@ -3,7 +3,8 @@
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, CardType, SpellType, TrapType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, CardType, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from database.card_db import TYPE_COUNTER, TYPE_QUICKPLAY
 
 from ._registry import QUICK_EFFECT_PATTERNS
 
@@ -37,9 +38,9 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
             return 1  # 灵摆区起动效果→效仿通常魔法
         if tc in (TC.PASSIVE, TC.PASSIVE_META_GRANT, TC.PASSIVE_CONDITIONAL_SELF_DESTROY):
             return 0
-    if card.card_type == CardType.TRAP and card.trap_type and card.trap_type.name == "COUNTER":
+    if card.card_type == CardType.TRAP and (card.type_val & TYPE_COUNTER):
         return 3
-    if card.card_type == CardType.SPELL and card.spell_type and card.spell_type.name == "QUICKPLAY":
+    if card.card_type == CardType.SPELL and (card.type_val & TYPE_QUICKPLAY):
         return 2
     if card.card_type == CardType.TRAP:
         return 2

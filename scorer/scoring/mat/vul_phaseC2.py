@@ -2,7 +2,8 @@
 
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition, TrapType
+from model.card import Card, CardType, Effect, TriggerCondition
+from database.card_db import TYPE_COUNTER, TYPE_CONTINUOUS
 from utils import clamp
 
 def _vul_phaseC2(card, opp, profile, ctx, score):
@@ -89,9 +90,9 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
                     backrow_threat += threat_val
 
         # 若陷阱卡为反击陷阱（spell_speed=3），可连锁去除发动
-        if card.trap_type == TrapType.COUNTER:
+        if card.type_val & TYPE_COUNTER:
             backrow_threat *= 0.3
-        elif card.trap_type == TrapType.CONTINUOUS:
+        elif card.type_val & TYPE_CONTINUOUS:
             backrow_threat *= 0.8
 
         # 窄窗口陷阱（如仅伤害步骤可发动）存活概率更低

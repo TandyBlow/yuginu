@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition, TrapType
+from model.card import Card, CardType, Effect, TriggerCondition
 from database.card_db import TYPE_TOKEN, TYPE_LINK
 from utils import clamp
 

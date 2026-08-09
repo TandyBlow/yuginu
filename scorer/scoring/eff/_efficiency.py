@@ -3,7 +3,7 @@
 import re
 from typing import Optional
 
-from model.card import Card, CardType, TrapType, TriggerCondition
+from model.card import Card, CardType, TriggerCondition
 from database.card_db import TYPE_NORMAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 from probability_tables import STAT_EXPECT

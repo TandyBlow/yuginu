@@ -2,9 +2,10 @@
 
 from math import comb
 import re
-from model.card import Card, CardType, Effect, TriggerCondition, TrapType
+from model.card import Card, CardType, Effect, TriggerCondition
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
-                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
+                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
+                              TYPE_COUNTER)
 from utils import clamp
 
 from .db_phase1 import _db_phase1
@@ -152,8 +153,7 @@ def _db_phase3(card, opp, profile, ctx, score):
         ritual_spell_disruption_count = 0
         for o_card in opp:
             if o_card.card_type == CardType.TRAP:
-                ct = getattr(o_card, 'trap_type', None)
-                if ct is not None and ct.name == 'COUNTER':
+                if o_card.type_val & TYPE_COUNTER:
                     for o_eff in o_card.effects:
                         for o_a in o_eff.atoms:
                             if o_a.type in ("NEGATE_ACTIVATION", "NEGATE_ACTIVATION_AND_DESTROY",

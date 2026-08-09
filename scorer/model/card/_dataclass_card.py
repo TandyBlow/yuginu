@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from typing import Optional, List
 from enum import Enum, auto
-from ._enums_base import CardType, SpellType, TrapType, SummonOrigin, FrequencyRestriction
+from ._enums_base import CardType, SummonOrigin, FrequencyRestriction
 from ._enums_field import GeminiState
 from ._dataclass_atoms import ParameterizedProtection
 from ._dataclass_effects import Effect, ConditionalSelfDestruct, StatResolution
@@ -28,8 +28,6 @@ class Card:
     name: str
     card_type: CardType
     type_val: int = 0  # datas.type 原始位掩码（LINK/XYZ/SYNCHRO/FUSION/RITUAL/PENDULUM/NORMAL/EFFECT/TUNER/...）
-    spell_type: Optional[SpellType] = None
-    trap_type: Optional[TrapType] = None
     attribute: str = ""
     race: str = ""
     level: Optional[int] = None

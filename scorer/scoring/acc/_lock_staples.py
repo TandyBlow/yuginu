@@ -2,7 +2,7 @@
 
 
 from typing import List, Optional, Tuple
-from model.card import Card, CardType, SpellType, TrapType, TriggerCondition, SummonOrigin, StapleCard
+from model.card import Card, CardType, TriggerCondition, SummonOrigin, StapleCard
 from utils import clamp
 import re
 

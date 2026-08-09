@@ -2,7 +2,8 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, CardType, SpellType, TrapType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, CardType, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from database.card_db import TYPE_COUNTER, TYPE_CONTINUOUS, TYPE_RITUAL, TYPE_FIELD, TYPE_QUICKPLAY
 from utils import clamp
 import re
 from ._isd_small_b import _detect_implicit_zone_condition
@@ -73,18 +74,17 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
             if has_self_lock:
                 trap_adj -= 1.0
             # 反击陷阱 → +1.0（Spell Speed 3）
-            if card.trap_type == TrapType.COUNTER:
+            if card.type_val & TYPE_COUNTER:
                 trap_adj += 1.0
             # 永续陷阱 → +0.5（留在场上持续影响）
-            if card.trap_type == TrapType.CONTINUOUS:
+            if card.type_val & TYPE_CONTINUOUS:
                 trap_adj += 0.5
             # 应用调整
             if base != 10.0:  # 手坑路径已设为10.0，不应用其他调整
                 base = clamp(base + trap_adj, 3.0, 10.0)
         else:
             # §4.1.3: 魔法卡类型ISD差异化
-            st = getattr(card, 'spell_type', None)
-            if st == SpellType.RITUAL:
+            if card.type_val & TYPE_RITUAL:
                 # 仪式魔法：ISD = 6.0 + 检索卡修正
                 base = 6.0
                 # 若 D 中有能检索仪式魔法/仪式怪兽的卡 → +1.0 each（上限+3.0）
@@ -113,9 +113,9 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
                     if re.search(r'(?:仪式魔法|仪式怪兽).{0,10}(?:检索|加入手卡)', ot):
                         ritual_search_bonus += 1.0
                 base += min(ritual_search_bonus, 3.0)
-            elif st == SpellType.FIELD:
+            elif card.type_val & TYPE_FIELD:
                 base = 9.5  # 场地魔法：可直接发动，但会被对方场地顶掉
-            elif st == SpellType.QUICKPLAY:
+            elif card.type_val & TYPE_QUICKPLAY:
                 base = 9.0  # 速攻魔法：通常只能在自己回合发动
             else:
                 base = 10.0  # 通常·永续·装备等魔法卡：直接发动，无特殊要求
