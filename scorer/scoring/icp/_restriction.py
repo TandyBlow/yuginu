@@ -70,7 +70,7 @@ def _resource_conversion_bonus(card: Card) -> float:
     if has_self_destruct and has_grave_trigger:
         input_cost = 1.0 + 1.5  # 手卡 + 通召权
         output_value = sum(
-            sum(a.base_value for a in eff.atoms)
+            sum(a.base_value for a in eff.atoms if not a.is_multiplier)
             for eff in card.ceffects[ROW_MAIN]
             if eff.trigger_condition.name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
         )

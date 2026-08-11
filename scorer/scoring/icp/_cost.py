@@ -121,7 +121,7 @@ def estimate_db_delta_from_ss_upgrade(X: Card) -> float:
     from ._meta_value import effect_can_be_useful_in_opponent_turn  # lazy: 避 _quality_cost↔_meta_value 环
     for effect in X.ceffects[ROW_MAIN]:
         if effect.spell_speed == 1 and effect_can_be_useful_in_opponent_turn(effect):
-            icp_before = sum(a.base_value for a in effect.atoms)
+            icp_before = sum(a.base_value for a in effect.atoms if not a.is_multiplier)
             total_delta += icp_before * 0.3
     return total_delta
 

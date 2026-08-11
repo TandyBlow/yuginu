@@ -49,7 +49,7 @@ def _self_destruct_design_cost(card: Card) -> float:
                 # 检查墓地触发效果（补偿）
                 for ef2 in card.ceffects[ROW_MAIN]:
                     if ef2.trigger_condition.name in ("ON_DESTROYED", "ON_SENT_TO_GY"):
-                        discount = min(0.80, abs(sum(a.base_value for a in ef2.atoms)) / 5.0)
+                        discount = min(0.80, abs(sum(a.base_value for a in ef2.atoms if not a.is_multiplier)) / 5.0)
                         return base_cost * (1.0 - discount)
                 return base_cost
     # P50-FIX-5: NEGATIVE_AURA + PASSIVE_CONDITIONAL_SELF_DESTROY → 可主动解除

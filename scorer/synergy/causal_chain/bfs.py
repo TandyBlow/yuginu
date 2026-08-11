@@ -117,7 +117,7 @@ def detect_closed_loops_in_deck(deck: list[Card]) -> list[ClosedLoop]:
                         ))
 
                     total_value = sum(
-                        sum(a.base_value or 0.0 for eff in c.ceffects[ROW_MAIN] for a in eff.atoms)
+                        sum(a.base_value or 0.0 for eff in c.ceffects[ROW_MAIN] for a in eff.atoms if not a.is_multiplier)
                         for c in loop_cards if hasattr(c, 'ceffects')
                     )
 

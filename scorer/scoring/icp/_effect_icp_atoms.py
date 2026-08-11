@@ -15,12 +15,16 @@ from ._body_stats import adjust_ignore_summon_cond_bonus
 from ._quality import _calculate_quality, _calculate_source
 from ._post_destruct import _check_post_destruct_synergy
 
+from database.card_db import TYPE_PENDULUM
+
 
 def _accumulate_atoms_icp(effect, card, deck, mults):
     freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult, self_select_discount, opponent_self_select = mults
     _atoms_total = 0.0
     max_atom_value = 0.0
     for atom in effect.atoms:
+        if atom.is_multiplier:
+            continue  # 乘数原子（FREQUENCY_RESTRICTION）不进加法聚合，由 freq_mult 整体作用
         base = atom.base_value
         if base == 0.0 and atom.type in ATOM_BASE_VALUES:
             base = ATOM_BASE_VALUES[atom.type]
@@ -66,7 +70,7 @@ def _accumulate_atoms_icp(effect, card, deck, mults):
             base *= 0.85
 
         if atom.self_destruct_consequence:
-            if card.pendulum_scale is not None:
+            if card.ctype & TYPE_PENDULUM:
                 base *= 0.55
             else:
                 base = -2.5
