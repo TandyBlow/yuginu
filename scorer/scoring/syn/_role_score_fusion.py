@@ -5,7 +5,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, material_requirement,
 )
 
 
@@ -91,7 +91,7 @@ def _score_link_climber(card, deck, roles, base):
         
         # --- LinkClimber泛用素材溢价 ---
         # spec: 若素材要求宽松（任意怪兽×N，specificity ≥ 0.7）→ role_score ×1.1
-        material_req = getattr(card, 'material_requirement', None)
+        material_req = material_requirement(card)
         if material_req is not None:
             try:
                 spec = card.material_specificity

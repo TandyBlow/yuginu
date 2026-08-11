@@ -24,7 +24,7 @@ TOKEN_BIT = 0x4000
 
 from database.card_db import CardDatabase, TYPE_TUNER, TYPE_GEMINI, TYPE_SPIRIT, TYPE_FLIP, TYPE_TOON, TYPE_UNION, TYPE_TRAP_MONSTER
 from parser.text_parser import segment_effects
-from model.card import declaration_names, declaration_first_name, has_declaration, declaration_pairs, declaration_payload
+from model.card import declaration_names, declaration_first_name, has_declaration, declaration_pairs, declaration_payload, material_requirement
 
 _db = None
 
@@ -158,7 +158,7 @@ def digest_card(card) -> dict:
             eff.append(_fmt_effect(e, "P", i))
 
     rules = [
-        f"material_requirement: {_fmt_rule_obj(card.material_requirement)}",
+        f"material_requirement: {_fmt_rule_obj(material_requirement(card))}",
         f"cannot_be_normal_summoned: {has_declaration(card, 'CANNOT_NORMAL_SUMMON')}",
         f"cannot_be_special_summoned: {has_declaration(card, 'CANNOT_SPECIAL_SUMMON')}",
         f"frequency_restriction_source: {card.frequency_restriction_source or '-'}",

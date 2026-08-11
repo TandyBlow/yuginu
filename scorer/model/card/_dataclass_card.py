@@ -7,7 +7,6 @@ from ._enums_base import SummonOrigin
 from ._enums_field import GeminiState
 from ._dataclass_atoms import ParameterizedProtection
 from ._dataclass_effects import Effect
-from ._dataclass_material import MaterialRequirement
 
 # ceffects 二维结构行索引（2026-08-11 重构）
 ROW_DECLARATION = 0  # 行0：效果外原子（合成声明 Effect，id=0 + RITUAL_CONDITION），恒一列
@@ -55,8 +54,6 @@ class Card:
     summon_origin_requirement: SummonOrigin = SummonOrigin.ANY
     # §2.6: 卡名级发动次数限制——从「XX」在1回合只能发动1张提取的卡名
     frequency_restriction_source: str = ""
-    # P28: 素材需求结构化数据（从超量/融合/链接/同调素材行提取，§4.1.2 供ISD计算）
-    material_requirement: MaterialRequirement | None = None
     # P23: 指名关联参考图边列表
     reference_graph_edges: list = field(default_factory=list)
     # §2.5 spec对齐: 是否检测到共享OPT模式

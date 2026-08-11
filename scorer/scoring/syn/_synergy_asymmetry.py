@@ -6,7 +6,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
-    has_declaration,
+    has_declaration, material_requirement,
 )
 from database.card_db import TYPE_RITUAL, TYPE_TUNER, TYPE_SPIRIT, TYPE_GEMINI, TYPE_UNION
 
@@ -137,7 +137,7 @@ def count_cards_in_D_needing_combo(D, race, attribute, level, archetypes=None, c
     """
     count = 0
     for X in D:
-        mr = getattr(X, 'material_requirement', None)
+        mr = material_requirement(X)
         if mr is None:
             continue
         if mr.race_restriction and mr.race_restriction in race:

@@ -22,7 +22,7 @@ from scoring.isd_extensions import (
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, material_requirement
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 import re
@@ -34,7 +34,7 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
         # 额外卡组怪兽 — 基于§4.1.2/§4.1.2.2 material_availability 综合公式
         # ISD_ED = 3.0 + 7.0 × material_availability
         # 其中 material_availability 由 specificity、summon_method_availability、material_reachability 三者加权
-        mat = card.material_requirement
+        mat = material_requirement(card)
         if mat is not None:
             # P28扩展·§4.1.2: fusion使用素材段independent specificity
             if card.ctype & TYPE_FUSION and mat.material_specificities:

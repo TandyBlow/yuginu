@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement
 import re
 
 from .summon_method import calculate_summon_method_availability
@@ -20,7 +20,7 @@ def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
 
     返回值 ∈ [0.0, +∞)，由调用方标准化到 [0, 1]。
     """
-    mat = card.material_requirement
+    mat = material_requirement(card)
     if mat is None:
         return 0.0
 

@@ -1,7 +1,7 @@
 """isd_extensions.eda_helpers — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
                               TYPE_SPIRIT, TYPE_TUNER, TYPE_GEMINI, TYPE_FLIP, TYPE_TOON, TYPE_UNION)
@@ -136,7 +136,7 @@ def _calculate_extra_deck_eda(card: Card, deck: list[Card]) -> float:
                     eda += 0.3
 
     if is_synchro:
-        mat = card.material_requirement
+        mat = material_requirement(card)
         if mat is not None:
             c_level = getattr(card, 'clevel', None) or 0
             for other in deck:

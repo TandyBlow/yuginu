@@ -1,7 +1,7 @@
 """isd_extensions.synchro_demand — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM, TYPE_TUNER)
 import re
@@ -55,7 +55,7 @@ def synchro_material_availability(card: Card, deck: list[Card]) -> float:
     target = card.clevel or 0
     if target <= 1:
         return 0.0
-    mat = getattr(card, 'material_requirement', None)
+    mat = material_requirement(card)
     min_non = 1
     if mat is not None and getattr(mat, 'min_count', 1) and mat.min_count >= 2:
         min_non = mat.min_count - 1  # min_count 通常含调整："调整+X只非调整"→非调整=X
@@ -129,7 +129,7 @@ def demand_driven_accessibility_bonus(card: Card, deck: list[Card]) -> float:
         if other.cname == card.cname:
             continue
         # --- 素材需求（检查其他卡的 MaterialRequirement） ---
-        mat = getattr(other, 'material_requirement', None)
+        mat = material_requirement(other)
         if mat is not None:
             # 指名素材需求
             if hasattr(mat, 'named_material') and mat.named_material == card.cname:

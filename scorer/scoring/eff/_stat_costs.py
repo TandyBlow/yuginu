@@ -3,7 +3,7 @@
 import re
 from typing import Optional
 
-from model.card import Card, TriggerCondition
+from model.card import Card, TriggerCondition, material_requirement
 from database.card_db import TYPE_NORMAL
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
@@ -13,11 +13,11 @@ def calculate_stat_opportunity_cost(card: Card) -> float:
 
     spec §7 P40-2
     """
-    if not (card.card_type & TYPE_NORMAL):
+    if not (card.ctype & TYPE_NORMAL):
         return 0.0
-    level = card.level or 4
+    level = card.clevel or 4
     expected_atk, expected_def = STAT_EXPECT.get(level, (1700, 1400))
-    atk = card.atk or 0
+    atk = card.catk or 0
     def_val = card.def_value or 0
 
     atk_gap = max(0, expected_atk - atk) / max(expected_atk, 1)
@@ -38,8 +38,9 @@ def calculate_extra_deck_slot_cost(card: Card) -> float:
     spec §7 P22
     """
     spec_val = 0.5
-    if hasattr(card, 'material_requirement') and card.material_requirement is not None:
-        spec_val = card.material_requirement.material_specificity
+    mr = material_requirement(card)
+    if mr is not None:
+        spec_val = mr.material_specificity
     if spec_val >= 0.80:
         return 0.30
     elif spec_val >= 0.60:

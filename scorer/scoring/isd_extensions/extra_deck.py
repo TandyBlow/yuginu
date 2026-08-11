@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_TUNER
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_PENDULUM
 import re
 
@@ -86,7 +86,7 @@ def calculate_extra_deck_accessibility(card: Card, deck: list[Card]) -> float:
     if is_synchro:
         # 调整怪兽（Tuner）：每张调整若能在D中找到另一张卡凑出C的等级，EDA += 0.3
         # 非调整素材：每张同等级/同种族可做素材的怪兽 +0.3
-        mat = card.material_requirement
+        mat = material_requirement(card)
         if mat is not None:
             c_level = getattr(card, 'clevel', None) or 0
             for other in deck:

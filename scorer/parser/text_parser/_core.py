@@ -77,12 +77,12 @@ def segment_effects(card: Card) -> List[Effect]:
     card.cdesc = text
     card.cpend = pend_text
 
-    main_text_effects = _segment_effect_text(card, text)
+    main_text_effects, material_req = _segment_effect_text(card, text)
 
     # === 解析灵摆效果文本 ===
     pendulum_effects = []
     if pend_text and pend_text.strip():
-        pendulum_effects = _segment_effect_text(card, pend_text.strip())
+        pendulum_effects, _ = _segment_effect_text(card, pend_text.strip())
         # 标记为灵摆效果（从灵摆区发动）
         for pe in pendulum_effects:
             pe.activation_source = ActivationSource.PENDULUM_ZONE
@@ -92,14 +92,23 @@ def segment_effects(card: Card) -> List[Effect]:
     # 卡级声明原子 → 合成"声明 Effect"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
     # ceffects 二维：行0=效果外原子，行1=主要效果，行2=灵摆效果。
     decl_atoms = extract_declaration_atoms(card.cdesc, card.cname, card.carchetypes)
+    # P28: 素材要求 → MATERIAL_REQUIREMENT 声明原子（行0，payload=MaterialRequirement）。
+    # 只取主效果文本的素材（灵摆文本无素材行）；原 Card.material_requirement 字段 2026-08-11 迁移至此。
+    if material_req is not None:
+        decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=material_req))
     decl_eff = Effect(id=0, trigger_condition=TriggerCondition.RITUAL_CONDITION, atoms=decl_atoms)
     return [[decl_eff], main_text_effects, pendulum_effects]
 
 
-def _segment_effect_text(card: Card, text: str) -> List[Effect]:
-    """通用效果文本分段管线——主效果文本和灵摆效果文本共用"""
+def _segment_effect_text(card: Card, text: str) -> tuple[List[Effect], Optional[MaterialRequirement]]:
+    """通用效果文本分段管线——主效果文本和灵摆效果文本共用。
+
+    返回 (effects, material_req)：material_req 为主效果文本提取的素材需求（无→None）。
+    2026-08-11：原 Card.material_requirement 字段迁移为随返回值上抛 → segment_effects
+    合成 MATERIAL_REQUIREMENT 声明原子；灵摆调用返回的素材被忽略（素材行只在主效果文本）。
+    """
     if not text:
-        return []
+        return [], None
 
     text = _normalize_newlines(text)
 
@@ -112,8 +121,8 @@ def _segment_effect_text(card: Card, text: str) -> List[Effect]:
     # §2.6: 提取卡名级发动次数限制前导句→存入card.frequency_restriction_source
     text = _extract_cardname_frequency(text, card)
 
-    # P28: 提取素材需求结构化数据→存入card.material_requirement（在剥离前进行，因为剥离会移去素材行）
-    card.material_requirement = _extract_material_requirement(text)
+    # P28: 提取素材需求结构化数据（在剥离前进行，因为剥离会移去素材行）
+    material_req = _extract_material_requirement(text)
 
     text = _strip_preamble(text, card)
 
@@ -157,4 +166,4 @@ def _segment_effect_text(card: Card, text: str) -> List[Effect]:
             shared_effect_ids=shared_ids,
         ))
 
-    return effects
+    return effects, material_req
