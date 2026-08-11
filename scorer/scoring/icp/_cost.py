@@ -3,7 +3,8 @@
 import re
 
 from model.card import (
-    Card, CostAtom, ROW_MAIN,
+    Card, CostAtom, ROW_MAIN, ROW_PENDULUM,
+    TriggerCondition, get_trigger_condition,
 )
 
 
@@ -60,17 +61,15 @@ def _base_cost_magnitude(cost: CostAtom) -> float:
 
 
 def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
-    """P52-ARCH-1: 成本二维修正模型
-    cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate) × availability_factor
+    """cost 的带符号卡差（card-advantage）——EFF 分子消费。
+
+    cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate) × threshold...
+    availability（deckbuilding/gameplay）已移出：供不供得起的信号归 ACC（见 framework/decisions.md）。
     """
     base = _COST_PENALTIES.get(cost.type, -0.5)
     if cost.type == "COST_LP":
         return base * cost.quantity  # LP cost = 每1000点扣0.5 (按spec §3.2.2)
 
-    # P52-ARCH-1: 成本二维修正模型
-    # cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate) × availability_factor
-    # availability_factor 在此直接乘入（L82，P56-FIX-1 分层 = deckbuilding_availability × gameplay_availability）；
-    # 另在 EFF 维度经 conditional_cost_penalty 按 (1 - availability_factor) 计入分母（P52-FIX-5），双路径独立存活
     effective = base * cost.quantity
     # condition_rarity_penalty反映"需前置条件"vs"手卡随时可付"的差异
     effective *= (1.0 + cost.condition_rarity_penalty)
@@ -78,8 +77,6 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
     # P52-ARCH-4: cost_as_effect时cap=1.0（使synergy_rebate≥0.80~1.0完整生效）
     rebate_cap = 1.0 if cost.cost_as_effect_flag else 0.40
     effective *= (1.0 - min(cost.synergy_rebate, rebate_cap))
-    # P56-FIX-1: deckbuilding_availability/gameplay_availability分层
-    effective *= max(cost.deckbuilding_availability, 0.1) * max(cost.gameplay_availability, 0.05)
     # P53-ARCH-6: 阈值收敛cost
     if cost.threshold_converge is not None:
         tc = cost.threshold_converge
@@ -106,6 +103,27 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
             effective *= 1.25  # 额外确定性损失惩罚
 
     return effective
+
+
+def _sum_cost_card_advantage(card: Card) -> float:
+    """EFF 分子 cost 卡差 = Σ signed cost card-advantage（有符号，当前数据多为负）。
+
+    与旧 icp_cost_total 同口径：ROW_MAIN + ROW_PENDULUM，跳过声明/召唤规则/自肃限制效果。
+    availability 已归 ACC，此处不含。
+    """
+    total = 0.0
+    for eff in card.ceffects[ROW_MAIN] + card.ceffects[ROW_PENDULUM]:
+        if get_trigger_condition(eff) in (
+            TriggerCondition.RITUAL_CONDITION,
+            TriggerCondition.SUMMON_RULE,
+            TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
+            TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
+            TriggerCondition.USE_RESTRICTION,
+        ):
+            continue
+        for cost in eff.costs:
+            total += _calculate_cost_penalty(cost, card)
+    return total
 
 
 # ===== 共享资源池竞争（P30 ISSUE-1） =====

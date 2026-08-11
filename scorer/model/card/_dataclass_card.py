@@ -82,8 +82,6 @@ class Card:
     effect_ti_weight: float = 0.70
     # P52-ARCH-4: EFF条件性cost折扣系数（默认1.0无折扣，标记后→0.50）
     eff_conditional_cost_discount: float = 1.0
-    # §7 EFF分子复用：ICP中已扣的cost总额（负值，由calculate_icp累计，EFF分子加回避免双重扣分）
-    icp_cost_total: float = 0.0
     # P23-G6: 间接检索增益（§5.6.2 SEARCH_ACC增强）
     indirect_searchability: float = 0.0
     # P23-G6: COND扣分减轻（§5.6.2 COND修正）

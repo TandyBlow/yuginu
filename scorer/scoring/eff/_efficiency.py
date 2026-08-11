@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition
+
 """_efficiency — 由 scoring/eff.py 拆出"""
 
 from database.card_db import TYPE_MONSTER
 import re
 from typing import Optional
+
 
 from model.card import Card, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_NORMAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
@@ -10,10 +13,10 @@ from utils import clamp
 from probability_tables import STAT_EXPECT
 
 from ._delay import _calculate_delay_discount
-from ._cost_availability import calculate_conditional_cost_penalty
 from ._summon_rule import calculate_summon_rule_cost
 from ._retention import (_calculate_tribute_cost, _calculate_trap_retention_cost, _calculate_monster_hand_retention_cost)
 from ._stat_costs import calculate_stat_opportunity_cost, calculate_extra_deck_slot_cost
+from scoring.icp._cost import _sum_cost_card_advantage
 
 def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = None) -> float:
     """计算D₅ EFF (0~10)
@@ -41,11 +44,10 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     # ========== 1. 收益 ==========
     # icp_raw is passed from caller per spec signature calculate_efficiency(C, icp_raw)
 
-    # §7 L13182: ICP_raw 中已扣费用（cost_atom 为负值），需从分子剔除避免双重扣分。
-    # ICP_raw_ex_cost = ICP_raw - Σ(cost_atom.value)。
-    # ICP的cost扣减已在calculate_icp中累计到card.icp_cost_total（负值），分子加回。
-    cost_deduction = getattr(card, 'icp_cost_total', 0.0)
-    raw_benefit_base = icp_raw - cost_deduction  # 加回已扣cost（cost_deduction为负→实际为加）
+    # cost 已从 ICP 移出（framework/decisions.md）：ICP 为纯动作价值，cost 卡差在此进分子。
+    # raw_benefit = ICP_raw(动作价值) + Σ cost 卡差（有符号，当前数据多为负）→ 净卡差
+    cost_advantage = _sum_cost_card_advantage(card)
+    raw_benefit_base = icp_raw + cost_advantage
 
     # P13: 延迟收益折现
     delay_discount = _calculate_delay_discount(card)
@@ -74,13 +76,12 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     # 基础卡位机会成本
     raw_cost_flat = 1.0
 
-    # P52-FIX-5: conditional_cost_penalty（仅当deck不为None时，避免影响无deck调用）
-    if deck is not None:
-        raw_cost_flat += calculate_conditional_cost_penalty(card, deck)
+    # 注意：conditional_cost_penalty（P52-FIX-5）已移除——availability 归 ACC，
+    # cost 卡差已进分子，EFF 分母不再重复计（framework/decisions.md）。
 
     # P50-FIX-4: summon_rule_cost
     has_summon_rule = any(
-        eff.trigger_condition == TriggerCondition.SUMMON_RULE for eff in card.ceffects[ROW_MAIN]
+        get_trigger_condition(eff) == TriggerCondition.SUMMON_RULE for eff in card.ceffects[ROW_MAIN]
     )
     if has_summon_rule:
         raw_cost_flat += calculate_summon_rule_cost(card, deck)
