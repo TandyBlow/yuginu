@@ -579,6 +579,17 @@ opponent_zone_preference = {
 | LOCK_GRAVEYARD_ACTIVATION |  | 见正文 §3.2.1 G1 LOCK表（值2.0） |
 | LOCK_SS_FROM_BANISH |  | 见正文 §3.2.1 G1 LOCK表（值1.5） |
 | LOCK_SUMMON_TYPE |  | 见正文 §3.2.1 G1 LOCK表（值2.0） |
+| NAME_REFERENCE | 卡级声明·卡名引用（「」内非字段卡名） | 声明原子（不入 ICP） |
+| FIELD_REFERENCE | 卡级声明·字段引用（「」内字段名） | 声明原子（不入 ICP） |
+| RITUAL_SPELL_REQUIRED | 卡级声明·仪式魔法卡名 | 声明原子（不入 ICP） |
+| TREATED_AS_NAME | 卡级声明·卡名当作「XX」使用 | 声明原子（不入 ICP） |
+| CANNOT_NORMAL_SUMMON | 卡级声明·不能通常召唤 | 声明原子（不入 ICP） |
+| CANNOT_SPECIAL_SUMMON | 卡级声明·不能特殊召唤 | 声明原子（不入 ICP） |
+| FIELD_SLOT_LIMIT | 卡级声明·字段级场上数量锁 | 声明原子（不入 ICP） |
+| CONDITIONAL_SELF_DESTRUCT | 卡级声明·状态条件自毁（payload=ConditionalSelfDestruct） | 声明原子（不入 ICP） |
+| SUMMON_FREQUENCY_RESTRICTION | 卡级声明·召唤频率限制（payload=FrequencyRestriction） | 声明原子（不入 ICP） |
+| EQUIPMENT_CAP | 卡级声明·装备上限 | 声明原子（不入 ICP） |
+| MATERIAL_REQUIREMENT | 卡级声明·素材要求（payload=MaterialRequirement，供 ISD/SYN/ACC 显式消费） | 声明原子（不入 ICP） |
 
 ##### A. DRAW（抽卡）
 
