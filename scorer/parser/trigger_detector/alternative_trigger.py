@@ -50,7 +50,7 @@ def _resolve_alt_trigger_condition(sub_text: str, card: Optional[Card] = None) -
     if '反转' in sub_text:
         return TC.ON_FLIP
     if '伤害' in sub_text:
-        return TC.ON_DAMAGE
+        return TC.ON_DAMAGE_STEP
     if '攻击' in sub_text or '战斗' in sub_text:
         return TC.ON_ATTACK_DECLARED
     return None
@@ -113,7 +113,7 @@ def build_alternative_trigger(text: str, card: Optional[Card] = None) -> Optiona
 
     # 各子选项独立判定spell_speed（框架 §2.4.3）：SPELL/TRAP→SS2，Quick Effect关键词文本→SS2
     # 总spell_speed由下游取max(ss_i)（已实现）——如Option A=SS1、Option B=SS2（含Quick Effect关键词）
-    _is_spell_trap = card is not None and card.card_type & (TYPE_TRAP | TYPE_SPELL)
+    _is_spell_trap = card is not None and card.ctype & (TYPE_TRAP | TYPE_SPELL)
     ss_a = 2 if (_is_spell_trap or is_quick_effect(option_a)) else 1
     ss_b = 2 if (_is_spell_trap or is_quick_effect(option_b)) else 1
 
