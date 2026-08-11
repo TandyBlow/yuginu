@@ -57,3 +57,10 @@ WP-1 完成：6 张枚举表全量对齐代码 + 提取逻辑重写（顶层锚�
 ### 7. LP_DAMAGE 分段源文档自相矛盾（WP-6，✓ 已解决）
 
 changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）。**裁决**：以代码 `LP_DAMAGE_THRESHOLDS`（`probability_tables/threshold_estimates.py`）为准——0~499→0.18 / 500~999→0.30 / 1000~1999→0.50 / 2000~3999→0.80 / 4000~4999→1.0 / ≥5000→1.2。正文 §3.2.1 已按代码修正，changelog 加校正注。
+
+## ceffects 2D 化 decl-exclusion 裁决（2026-08-11）
+
+- **背景**：`Card.ceffects` 从 `list[Effect]` 改二维 `list[list[Effect]]`（行0=效果外声明原子 / 行1=主要效果 / 行2=灵摆效果），`pendulum_effects` 独立字段删除（并入行2）。泛用效果循环改为只遍历 `ceffects[ROW_MAIN]`。
+- **行为变化（decl-exclusion）**：扁平时代声明 Effect（id=0，trigger=RITUAL_CONDITION，含 CANNOT_NORMAL_SUMMON / RITUAL_SPELL_REQUIRED / NAME_REFERENCE / FIELD_REFERENCE 等声明原子）混在扁平 `ceffects` 里，被所有泛用效果循环当效果消费；2D 后行0单独隔离，泛用循环不再消费声明原子。
+- **裁决**：用户确认接受 decl-exclusion 为设计行为——声明原子是卡级声明（经 `model/card/_declaration_access.py` 专门接口读取），不是效果。等价性门 34 处漂移（声明卡 syn/eff/roles 变化，如法理守护者获 GenericMaterialFodder）纳入新基线，不视为回归。
+- **已知边界**：`demand_driven_accessibility_bonus`（ACC 仪式魔法需求）曾靠泛用循环匹配 `RITUAL_SPELL_REQUIRED` 声明的 EXACT_NAME scope（+0.3），decl-exclusion 后该信号丢失。用户裁决"不处理"；如需仪式需求信号，应经 `_declaration_access` 显式接入（未实施，留待）。
