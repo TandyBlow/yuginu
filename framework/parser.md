@@ -352,17 +352,19 @@ Effect {
     is_mandatory: bool           # 是否强制发动
     is_quick_effect: bool        # 是否诱发即时效果
     spell_speed: int             # 1=通常, 2=速攻/陷阱/诱发即时, 3=反击, 0=不进入连锁
-    trigger_condition: Enum      # 触发条件类型（见 §2.4）。若alternative_trigger非空，此字段取alternative_trigger中总窗口最大的子选项的枚举（用于向后兼容的fallback）
-    # ===== P58-2（定案）：向后兼容 fallback 哨兵 =====
-    # 代码中 trigger_condition 保留 ON_ANY 作为「存在 alt-trigger」的哨兵（5 处消费方依赖：ACC 陷阱 ISD +1.0、
-    # combo_search allow-list、SYN role/trait 判断等）；框架规定的「最大窗口子选项枚举」存入新增字段
-    # alt_largest_window_enum（见下）。两值可不同——消费方按哨兵语义工作，框架 fallback 值单独存储。
-    alt_largest_window_enum: Enum | None  # P58-2新增：alt-trigger 非空时，alternative_trigger 中总窗口最大的子选项的枚举（框架 §2.3 fallback 语义的实际载体）
-    compound_trigger: CompoundTrigger | None      # 复合触发（见 §2.4.1）
-    alternative_trigger: AlternativeTrigger | None  # P47新增·双事件OR触发（见 §2.4.3·P47-GAP-1修复）。若为None→传统单枚举触发模式。若非空→包含≥2个独立触发选项的OR组合
-    trigger_constraint: TriggerConstraint | None  # 触发附加约束（见 §2.4.2）
-    # === P56新增（ARCH-2/FIX-7） ===
-    trigger_subject: Enum | None   # P56-ARCH-2/FIX-7：触发效果主语类型（OPPONENT/SELF_OR_OPPONENT/OTHER/SELF_ONLY）。从condition_text中提取触发事件的主语——"对方"→OPPONENT；"自己·对方"→SELF_OR_OPPONENT；"其他卡"→OTHER；"自己"或无标记者→SELF_ONLY。TriggerSubject影响：(a) spell_speed推演——OTHER→SS2（等价于OPPONENT，因事件天然可在双方回合发生）；(b) timing_window——OTHER比OPPONENT宽（+0.15，可连锁自己效果），但比SELF_OR_OPPONENT窄（-0.05，"其他卡"的字面约束排除了"自身"）；(c) DB维度opponent_turn_surprise溢价——OTHER主语×1.05（vs OPPONENT的×1.10）；(d) is_responsive_removal检测正则接受OTHER主语。若condition_text不含任何明确的触发主语句→根据trigger_condition推断默认值（ON_OTHER_CARD_ACTIVATE→默认OPPONENT，ON_SELF_*→默认SELF_ONLY等）。P56新增
+    # 触发家族（trigger_condition / alt_largest_window_enum / compound_trigger /
+    # alternative_trigger / trigger_constraint / trigger_subject / on_targeted_sub_type）：
+    # 2026-08-11 迁移为 Effect.atoms 里的一个 TRIGGER_<NAME> 原子（category="trigger", is_meta=True）。
+    # 主枚举编码在原子类型名（单真源）；家族结构进 payload TriggerDecl。
+    # 消费方统一经 model/card/_trigger_access.py 读（get_trigger_condition / get_trigger_decl）。
+    # 解析期私有槽 _trigger_condition 等（init=False）仅供 parser 使用，末端同步进原子。
+    # 以下为迁移前的字段语义（仍适用，经原子读取）：
+    #   trigger_condition: Enum      # 触发条件类型（见 §2.4）。若alternative_trigger非空，此字段取alternative_trigger中总窗口最大的子选项的枚举（用于向后兼容的fallback）
+    #   alt_largest_window_enum: Enum | None  # P58-2：alt-trigger 非空时，alternative_trigger 中总窗口最大的子选项的枚举（框架 fallback 语义）
+    #   compound_trigger: CompoundTrigger | None      # 复合触发（见 §2.4.1）
+    #   alternative_trigger: AlternativeTrigger | None  # P47·双事件OR触发（见 §2.4.3）。非空→包含≥2个独立触发选项的OR组合
+    #   trigger_constraint: TriggerConstraint | None  # 触发附加约束（见 §2.4.2）
+    #   trigger_subject: Enum | None   # P56-ARCH-2：触发效果主语类型（OPPONENT/SELF_OR_OPPONENT/OTHER/SELF_ONLY）。影响 spell_speed/timing_window/DB溢价/is_responsive_removal
     is_negation_immune: bool     # "不会被无效化"元属性（见 §3.2.1 H2）
     timing_word: Enum            # IF（"场合"）/ WHEN（"时"）/ AT_THE_MOMENT_OF（"之际"）
     targets_how: Enum            # OBJECT / NON_OBJECT / NOT_APPLICABLE
@@ -1431,7 +1433,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 | SOFT_OPT_PER_EFFECT | ×1.5 | 见正文 |
 | OR_OUTPUT_ONE_PER_TURN | ×1.3 | 见正文 |
 | PER_ZONE_ENTRY_ONE_TIME_USE | ×1.25 | 见正文 |
-| SHARED_OPT | max聚合模式 | 留白：框架正文无定义值 |
+| SHARED_OPT | max聚合模式 | ×1.0（P54-FIX-5：max聚合而非独立乘数；代码 `probability_tables/frequency_quality.py:84`） |
 | HARD_OPT_PER_EFFECT_VARIANT3 | §2.5: 共享OPT变体3（与SHARED_OPT同语义的命名别名） | 见正文 |
 | SUMMON_FREQ_NONE | 无召唤频率限制 | 见正文 |
 | SUMMON_FREQ_HARD_OPT_PER_TURN | "1回合只能有1次特殊召唤" | 见正文 |
