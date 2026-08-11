@@ -22,7 +22,7 @@ sys.path.insert(0, SCORER)
 if sys.stdout.encoding != 'utf-8':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
-from database.card_db import CardDatabase
+from database.card_db import CardDatabase, determine_monster_type, TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from parser.text_parser import segment_effects
 from model.card import TriggerCondition
 from scoring.icp import (calculate_icp, recompute_deckbuilding_availability_from_deck,
@@ -53,7 +53,13 @@ def select_sample(db):
         c = db.get_card(cid)
         if c is None:
             continue
-        key = (c.card_type_name, c.monster_type.name if c.monster_type else '-')
+        if not (c.ctype & (TYPE_MONSTER | TYPE_SPELL | TYPE_TRAP)):
+            continue  # TYPE_TOKEN 等无三纲位，determine_card_type 抛错且不参与打分
+        try:
+            ctype = c.card_type_name
+        except ValueError:
+            ctype = 'OTHER'  # TYPE_TOKEN 等无 MONSTER/SPELL/TRAP 位，determine_card_type 抛错
+        key = (ctype, determine_monster_type(c.ctype) or '-')
         if len(buckets[key]) < PER_BUCKET:
             buckets[key].append(cid)
     sample = []
@@ -64,7 +70,7 @@ def select_sample(db):
 
 def score_one(card, deck, opponent):
     """复刻 aggregator.score_card 的前奏, 捕获五维全精度原值。card 必须是新鲜对象。"""
-    for effect in card.effects:
+    for effect in card.ceffects:
         if effect.trigger_condition == TriggerCondition.SUMMON_RULE:
             effect.atoms = []
     recompute_deckbuilding_availability_from_deck(card, deck)
@@ -115,7 +121,7 @@ def run_probes(deck, opponent):
             for c in deck:
                 v = _call_probe(fn, c, deck, opponent)
                 if v is not None:
-                    bucket[str(c.id)] = v
+                    bucket[str(c.cid)] = v
             if bucket:
                 probes[fn.__name__] = bucket
     return probes
@@ -128,12 +134,12 @@ def build(db):
         c = db.get_card(cid)
         if c is None:
             continue
-        c.effects = segment_effects(c)
+        c.ceffects = segment_effects(c)
         deck.append(c)
     opponent = None  # 无对手: MAT 返回None, 绕过 _calc_vul 的既存 a.value bug (mat.py:771)
     cards = {}
     for c in deck:
-        cards[str(c.id)] = {'name': c.name, **score_one(c, deck, opponent)}
+        cards[str(c.cid)] = {'name': c.cname, **score_one(c, deck, opponent)}
     probes = run_probes(deck, deck)  # 探针用样本池当 deck/opponent, 直接覆盖 isd_extensions 全函数
     return {'sample_count': len(deck), 'sample_ids': sample_ids,
             'cards': cards, 'probes': probes}

@@ -5,6 +5,11 @@ from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 from ._scope_match import _card_in_atom_scope
 
+# 框架 §5.3 TO（syn.md:441）：X 含 REMOVAL 原子 + C 额外卡组怪兽 ISD<6 → C 素材更安全出场。
+# 集合与 syn/_roles_material.py 的 _lc_removal_types 保持一致。
+removal_types = {"DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE",
+                 "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"}
+
 def _calc_to(card, deck):
     """TO_score：D 中其他卡 X 是否触发/支援 C（框架 §5.3，X→C 方向）。
 
@@ -17,12 +22,12 @@ def _calc_to(card, deck):
     # 反向TO：X的效果包含装备原子（EQUIP_FROM_FIELD_TO_SELF / EQUIP_TRANSFER），
     # 且C有ON_EQUIPPED触发条件时，C可从X的装备操作中受益
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
-        for x_eff in other.effects:
+        for x_eff in other.ceffects:
             for x_atom in x_eff.atoms:
                 if x_atom.type in ("EQUIP_FROM_FIELD_TO_SELF", "EQUIP_TRANSFER"):
-                    for c_eff in card.effects:
+                    for c_eff in card.ceffects:
                         tc_name = c_eff.trigger_condition.name if hasattr(c_eff.trigger_condition, 'name') else ""
                         if tc_name == "ON_EQUIPPED":
                             score += 0.5
@@ -31,10 +36,10 @@ def _calc_to(card, deck):
     # === 自我检索闭环检测（P20修复） ===
     # 若C有效果检索自身同名卡（SEARCH + is_self_search=True），
     # 且D中C的数量≥2，则形成自维持闭环
-    for c_eff in card.effects:
+    for c_eff in card.ceffects:
         for atom in c_eff.atoms:
             if atom.type and atom.type.startswith("SEARCH") and atom.is_self_search:
-                copies_in_D = sum(1 for c2 in deck if c2.name == card.name)
+                copies_in_D = sum(1 for c2 in deck if c2.cname == card.cname)
                 if copies_in_D >= 2:
                     loop_value = atom.base_value * (copies_in_D - 1) * 0.15
                     score += min(loop_value, atom.base_value)
@@ -49,7 +54,7 @@ def _calc_to(card, deck):
                        "SS_FROM_HAND", "SS_FROM_EXTRA_DECK")
     _SOURCE_RARITY = {"DECK": 1.0, "HAND": 1.0, "EXTRA_DECK": 0.9,
                       "GY": 0.7, "BANISH": 0.7, "FIELD": 0.5}
-    if card.card_type and card.card_type_name == "MONSTER":
+    if card.ctype and card.card_type_name == "MONSTER":
         try:
             from scoring.acc import _calculate_isd
             c_isd = _calculate_isd(card, deck)
@@ -58,9 +63,9 @@ def _calc_to(card, deck):
         c_difficulty = max(0.0, 10.0 - c_isd)
         if c_difficulty > 0.0:
             for other in deck:
-                if other.name == card.name:
+                if other.cname == card.cname:
                     continue
-                for x_eff in other.effects:
+                for x_eff in other.ceffects:
                     for x_atom in x_eff.atoms:
                         if x_atom.type not in _SS_OTHER_TYPES:
                             continue
@@ -73,32 +78,15 @@ def _calc_to(card, deck):
                             loc_rarity = 0.5
                         score += c_difficulty * loc_rarity * 1.0
 
-    # === X清除对手场面为C创造安全出场环境 ===
-    removal_types = {"DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"}
-    for other in deck:
-        if other.name == card.name:
-            continue
-        for x_eff in other.effects:
-            has_removal = any(a.type in removal_types for a in x_eff.atoms)
-            if not has_removal:
-                continue
-            # X清除阻抗后，C的通召更安全
-            if card.requires_normal_summon:
-                score += 0.5
-                break
-        else:
-            continue
-        # 已处理过此X，跳出外层
-        continue
     # 额外卡组怪兽 + ISD < 6 → 素材更安全出场加权
-    if card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+    if card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         from scoring.acc import _calculate_isd
         card_isd = _calculate_isd(card, deck)
         if card_isd < 6.0:
             for other in deck:
-                if other.name == card.name:
+                if other.cname == card.cname:
                     continue
-                for x_eff in other.effects:
+                for x_eff in other.ceffects:
                     if any(a.type in removal_types for a in x_eff.atoms):
                         score += 0.3
                         break
@@ -106,9 +94,9 @@ def _calc_to(card, deck):
     # === 间接资源路径（二层递推） ===
     # X回收魔陷 → 魔陷帮助其他怪兽 → 其他怪兽帮助C
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
-        for x_eff in other.effects:
+        for x_eff in other.ceffects:
             for x_atom in x_eff.atoms:
                 if x_atom.type and x_atom.type.startswith("RECOVER"):
                     # 检查scope是否匹配魔陷
@@ -124,15 +112,15 @@ def _calc_to(card, deck):
                     # RECOVER 魔法·陷阱卡 → 第一层Y检查
                     if scope_matches_st:
                         for Y in deck:
-                            if Y.name in (card.name, other.name):
+                            if Y.cname in (card.cname, other.cname):
                                 continue
-                            if Y.effects:
+                            if Y.ceffects:
                                 score += 0.3  # 第一层间接路径
                                 # 第二层Z
                                 for Z in deck:
-                                    if Z.name in (card.name, other.name, Y.name):
+                                    if Z.cname in (card.cname, other.cname, Y.cname):
                                         continue
-                                    if Z.effects:
+                                    if Z.ceffects:
                                         score += 0.1  # 二层间接路径
                                         break
                     # RECOVER 调整怪兽 → 调谐价值
@@ -140,19 +128,19 @@ def _calc_to(card, deck):
                         score += 0.3  # 第一层：回收调整帮助同调召唤
                         # 第二层：统计D中可被此调整参与召唤的同调怪兽
                         for synchro in deck:
-                            if synchro.name == card.name:
+                            if synchro.cname == card.cname:
                                 continue
-                            if synchro.card_type & TYPE_SYNCHRO:
+                            if synchro.ctype & TYPE_SYNCHRO:
                                 synchro_icp = sum(
                                     abs(a.base_value)
-                                    for syn_eff in synchro.effects
+                                    for syn_eff in synchro.ceffects
                                     for a in syn_eff.atoms
                                     if a.type and a.base_value != 0.0
                                 )
                                 score += min(synchro_icp, 5.0) * 0.05
 
     # P28: USE_RESTRICTION TO折扣——限制素材路径降级素材中转价值
-    for eff in card.effects:
+    for eff in card.ceffects:
         if eff.trigger_condition == TriggerCondition.USE_RESTRICTION:
             text = eff.effect_text
             if any(kw in text for kw in ['同调素材', '融合素材', '超量素材', '链接素材', 'XYZ素材',
