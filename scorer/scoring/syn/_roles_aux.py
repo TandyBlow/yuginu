@@ -36,7 +36,7 @@ def _classify_aux_roles(card, deck, roles):
     is_trap = card.ctype & TYPE_TRAP
     
     # ICP估算（用于Garnet判定）
-    icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0)
+    icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0 and not a.is_multiplier)
 
     # ============ R9: Buffer ============
     # §5.5 R9: ATK_GAIN ≥ 1 OR DEF_GAIN ≥ 1
@@ -46,7 +46,7 @@ def _classify_aux_roles(card, deck, roles):
     
     # ============ R10: Utility ============
     # §5.5 R10: 有正面原子但不在R1-R9中
-    if not roles and any(a.base_value > 0 for a in all_atoms):
+    if not roles and any(a.base_value > 0 and not a.is_multiplier for a in all_atoms):
         roles.append("Utility")
     
     # ============ R11: Beatstick ============

@@ -4,6 +4,7 @@
 from probability_tables import (
     ATOM_BASE_VALUES,
 )
+from database.card_db import TYPE_SPIRIT
 
 
 from ._quality import _calculate_quality, _calculate_source
@@ -53,7 +54,7 @@ def _accumulate_costs_icp(effect, card, timing_mult, freq_mult):
 def _apply_effect_level_finalizers(effect, card, total):
     # P42-GAP-5/Spirit豁免: Spirit怪兽的强制性回手效果获得+1.25豁免（§3.3示例）
     # Spirit回手是种族机制的一部分，不是纯负面cost
-    if card.is_spirit:
+    if bool(card.ctype & TYPE_SPIRIT):
         if any(a.type == "SELF_RETURN_TO_HAND" for a in effect.atoms):
             total += 1.25
 
@@ -73,7 +74,7 @@ def _apply_effect_level_finalizers(effect, card, total):
         # enhanced路径：若为CHOOSE_ONE_UPGRADE，原子取和（而非max）
         if alt.enhancement_type == 'CHOOSE_ONE_UPGRADE':
             enhanced_sum = sum(
-                a.base_value for a in effect.atoms if a.base_value > 0
+                a.base_value for a in effect.atoms if a.base_value > 0 and not a.is_multiplier
             )
             enhanced_flex = 0.5  # enhanced flexibility bonus（§3.3）
             alt.enhanced_icp = enhanced_sum + enhanced_flex
@@ -87,7 +88,7 @@ def _apply_effect_level_finalizers(effect, card, total):
         upgrade_base = total  # baseline = 已有total
         # enhanced路径：Σ(各bullet ICP) - condition_cost + enhanced_flex(0.5)
         enhanced_sum = sum(
-            a.base_value for a in effect.atoms if a.base_value > 0
+            a.base_value for a in effect.atoms if a.base_value > 0 and not a.is_multiplier
         )
         condition_cost_penalty = 2.0  # 默认解放cost
         if upgrade.condition_cost == 'COST_LP':

@@ -49,7 +49,7 @@ def _classify_core_roles(card, deck, roles):
     is_trap = card.ctype & TYPE_TRAP
     
     # ICP估算（用于Garnet判定）
-    icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0)
+    icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0 and not a.is_multiplier)
 
     # ============ R1: Starter ============
     # §5.5 R1: SS_FROM_DECK ≥ 1, OR (SEARCH ≥ 1 AND SS_SELF ≥ 1)

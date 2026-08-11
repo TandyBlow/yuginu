@@ -23,6 +23,8 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
     effect_value = 0.0
     for eff in card.ceffects[ROW_MAIN]:
         for atom in eff.atoms:
+            if atom.is_multiplier:
+                continue  # 乘数原子（FREQUENCY_RESTRICTION）不构成效果产出价值
             effect_value += abs(atom.base_value) if atom.base_value != 0.0 else 0.5
     
     if effect_value >= 0.5:

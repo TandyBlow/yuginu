@@ -135,7 +135,7 @@ def _calc_to(card, deck):
                                     abs(a.base_value)
                                     for syn_eff in synchro.ceffects[ROW_MAIN]
                                     for a in syn_eff.atoms
-                                    if a.type and a.base_value != 0.0
+                                    if a.type and a.base_value != 0.0 and not a.is_multiplier
                                 )
                                 score += min(synchro_icp, 5.0) * 0.05
 

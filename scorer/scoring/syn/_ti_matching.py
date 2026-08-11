@@ -139,7 +139,7 @@ def get_effect_value(target_card: Card, effect: Effect) -> float:
     Returns:
         trigger_value: 该触发效果的ICP价值估值
     """
-    value = sum(abs(a.base_value) if a.base_value != 0.0 else 0.5 for a in effect.atoms if a.type)
+    value = sum(abs(a.base_value) if a.base_value != 0.0 else 0.5 for a in effect.atoms if a.type and not a.is_multiplier)
     if value == 0.0:
         return 0.5
     return value

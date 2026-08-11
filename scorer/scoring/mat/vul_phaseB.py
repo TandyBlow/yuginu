@@ -81,6 +81,8 @@ def _vul_phaseB(card, opp, profile, ctx, score):
             best_tc = None
             for e in card.ceffects[ROW_MAIN]:
                 for a in e.atoms:
+                    if a.is_multiplier:
+                        continue  # 乘数原子非真实动作价值
                     if a.base_value > best_val:
                         best_val = a.base_value
                         best_tc = e.trigger_condition

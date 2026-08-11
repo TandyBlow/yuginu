@@ -37,7 +37,7 @@ def _classify_material_roles(card, deck, roles):
     is_trap = card.ctype & TYPE_TRAP
     
     # ICP估算（用于Garnet判定）
-    icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0)
+    icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0 and not a.is_multiplier)
 
     # ============ R17: FusionPayout ============
     # §5.5 R17: FUSION + ON_FUSION_SUMMON + 2+ types of output
