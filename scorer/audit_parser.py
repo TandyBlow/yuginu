@@ -12,7 +12,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='repla
 
 from database.card_db import CardDatabase
 from parser.text_parser import segment_effects
-from model.card import TriggerCondition as TC
+from model.card import TriggerCondition as TC, ROW_MAIN
 from database.card_db import TYPE_NORMAL
 
 db = CardDatabase('cards.cdb', 'strings.conf')
@@ -28,15 +28,15 @@ anomalies = defaultdict(list)
 
 for i, cid in enumerate(all_ids):
     card = db.get_card(cid)
-    if not card or not card.effect_text.strip():
+    if not card or not card.cdesc.strip():
         continue
-    if card.card_type & TYPE_NORMAL:
+    if card.ctype & TYPE_NORMAL:
         continue  # 通常怪兽无效果文本
 
     try:
-        effects = segment_effects(card)
+        effects = segment_effects(card)[ROW_MAIN]  # 行1=主要效果（2D，声明行不进审计）
     except Exception as e:
-        anomalies["PARSE_ERROR"].append((card.name, cid, str(e)))
+        anomalies["PARSE_ERROR"].append((card.cname, cid, str(e)))
         continue
 
     for eff in effects:
@@ -48,19 +48,19 @@ for i, cid in enumerate(all_ids):
         # --- A: tc=UNKNOWN 但有原子 ---
         if tc_name == "UNKNOWN" and atom_types:
             anomalies["A_UNKNOWN_WITH_ATOMS"].append(
-                (card.name, cid, tc_name, atom_types, eff.effect_text[:120])
+                (card.cname, cid, tc_name, atom_types, eff.effect_text[:120])
             )
 
         # --- B: tc=UNKNOWN 但有cost ---
         if tc_name == "UNKNOWN" and cost_types:
             anomalies["B_UNKNOWN_WITH_COSTS"].append(
-                (card.name, cid, tc_name, cost_types, eff.effect_text[:120])
+                (card.cname, cid, tc_name, cost_types, eff.effect_text[:120])
             )
 
         # --- C: 阶段触发 + 才能发动（应为IGNITION） ---
         if tc_name in ("ON_END_PHASE", "ON_STANDBY_PHASE") and has_caidong:
             anomalies["C_PHASE_TRIGGER_WITH_CAIDONG"].append(
-                (card.name, cid, tc_name, atom_types, eff.effect_text[:120])
+                (card.cname, cid, tc_name, atom_types, eff.effect_text[:120])
             )
 
         # --- D: tc=ON_OTHER_CARD_ACTIVATE 但可疑 ---
@@ -73,7 +73,7 @@ for i, cid in enumerate(all_ids):
             )
             if not opponent_action:
                 anomalies["D_OTHER_CARD_ACTIVATE_SUSPECT"].append(
-                    (card.name, cid, tc_name, atom_types, eff.effect_text[:120])
+                    (card.cname, cid, tc_name, atom_types, eff.effect_text[:120])
                 )
 
         # --- E: 有效果文本但0原子 ---
@@ -91,7 +91,7 @@ for i, cid in enumerate(all_ids):
             ]
             if any(kw in eff.effect_text for kw in obvious_effect_keywords):
                 anomalies["E_ZERO_ATOMS_WITH_KEYWORDS"].append(
-                    (card.name, cid, tc_name, eff.effect_text[:120])
+                    (card.cname, cid, tc_name, eff.effect_text[:120])
                 )
 
         # --- F: NEGATE 原子但 tc 不像无效系 ---
@@ -103,7 +103,7 @@ for i, cid in enumerate(all_ids):
         )
         if negate_atoms and passive_tc:
             anomalies["F_NEGATE_ON_PASSIVE"].append(
-                (card.name, cid, tc_name, negate_atoms, eff.effect_text[:120])
+                (card.cname, cid, tc_name, negate_atoms, eff.effect_text[:120])
             )
 
         # --- G: SS原子但 tc 是被动触发 ---
@@ -124,8 +124,8 @@ print(f"{'='*70}")
 
 total_cards_with_effects = sum(1 for cid in all_ids
                                 if (c := db.get_card(cid))
-                                and c.effect_text.strip()
-                                and not (c.card_type & TYPE_NORMAL))
+                                and c.cdesc.strip()
+                                and not (c.ctype & TYPE_NORMAL))
 
 total_anomaly_cards = len(set(
     cid for k, v in anomalies.items() for _, cid, *_ in v
@@ -180,12 +180,12 @@ tc_counter = Counter()
 atom_counter = Counter()
 for cid in all_ids:
     card = db.get_card(cid)
-    if not card or not card.effect_text.strip():
+    if not card or not card.cdesc.strip():
         continue
-    if card.card_type & TYPE_NORMAL:
+    if card.ctype & TYPE_NORMAL:
         continue
     try:
-        for eff in segment_effects(card):
+        for eff in segment_effects(card)[ROW_MAIN]:  # 行1=主要效果（2D）
             tc_counter[eff.trigger_condition.name if eff.trigger_condition else "None"] += 1
             for a in (eff.atoms or []):
                 atom_counter[a.type] += 1
