@@ -4,7 +4,7 @@ from typing import Dict, List, Set
 
 from model.card import (
     Card,
-    declaration_names,
+    declaration_names, ROW_MAIN,
 )
 
 
@@ -25,7 +25,7 @@ def scope_driven_named_card_requirement(card: Card, deck: List[Card]) -> dict:
     named_card_reqs: Dict[str, float] = {}  # 卡名→依赖度
     
     # 扫描所有效果的scope中的EXACT_NAME引用
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         # effect scope中的指名卡
         for atom in effect.atoms:
             for scopes in atom.scopes_groups:
@@ -54,7 +54,7 @@ def scope_driven_named_card_requirement(card: Card, deck: List[Card]) -> dict:
     missing = []
     
     for card_name, dependency in named_card_reqs.items():
-        count_in_D = sum(1 for c in deck if c.name == card_name)
+        count_in_D = sum(1 for c in deck if c.cname == card_name)
         if count_in_D == 0:
             # 完全不投入→效果贡献几乎归零
             # penalty = ICP × (1 - deckbuilding_availability) ≈ ICP × 1.0
@@ -94,7 +94,7 @@ def named_card_cost_dependency(card: Card, deck: List[Card]) -> Dict[str, float]
     
     result: Dict[str, float] = {}
     
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         for cost in effect.costs:
             # 收集此cost涉及的所有指名卡
             named_cards: Set[str] = set()
@@ -130,7 +130,7 @@ def named_card_cost_dependency(card: Card, deck: List[Card]) -> Dict[str, float]
             # 对每个指名卡计算三级概率
             for card_name in named_cards:
                 # (a) P(card_in_D): 该指名片是否在D中
-                count_in_D = sum(1 for c in deck if c.name == card_name)
+                count_in_D = sum(1 for c in deck if c.cname == card_name)
                 deck_counts = {0: 0.0, 1: 0.33, 2: 0.67, 3: 1.0}
                 P_in_D = deck_counts.get(min(count_in_D, 3), 1.0)
                 

@@ -2,7 +2,7 @@
 
 
 from typing import List, Optional, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, StapleCard
+from model.card import Card, TriggerCondition, SummonOrigin, StapleCard, ROW_MAIN
 from database.card_db import TYPE_SYNCHRO
 from utils import clamp
 import re
@@ -25,11 +25,11 @@ def check_search_chain_feasibility(C: Card, D: List[Card]) -> Tuple[bool, List[s
     reasons: List[str] = []
     
     for searcher in D:
-        if searcher.name == C.name:
+        if searcher.cname == C.cname:
             continue
         # 检查 searcher 是否能检索 C
         can_search_C = False
-        for eff in searcher.effects:
+        for eff in searcher.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 if atom.type and atom.type.startswith("SEARCH"):
                     if atom.scopes_groups:
@@ -37,10 +37,10 @@ def check_search_chain_feasibility(C: Card, D: List[Card]) -> Tuple[bool, List[s
                             for s in sg:
                                 st = getattr(s, 'scope_type', '')
                                 sv = getattr(s, 'value', '')
-                                if st == 'EXACT_NAME' and sv == C.name:
+                                if st == 'EXACT_NAME' and sv == C.cname:
                                     can_search_C = True
                                     break
-                                elif st == 'ARCHETYPE' and C.archetypes and sv in C.archetypes:
+                                elif st == 'ARCHETYPE' and C.carchetypes and sv in C.carchetypes:
                                     can_search_C = True
                                     break
         if not can_search_C:
@@ -53,15 +53,15 @@ def check_search_chain_feasibility(C: Card, D: List[Card]) -> Tuple[bool, List[s
                 TriggerCondition.ON_SYNCHRO_SUMMON,
             )
             and any(getattr(a, 'type', '') in ('SS_FROM_DECK', 'SS_SELF_FROM_DECK', 'SEARCH') for a in eff.atoms)
-            for eff in searcher.effects
+            for eff in searcher.ceffects[ROW_MAIN]
         )
-        C_needs_synchro = bool(C.card_type & TYPE_SYNCHRO)
+        C_needs_synchro = bool(C.ctype & TYPE_SYNCHRO)
         
         if searcher_needs_synchro and C_needs_synchro:
             # 循环依赖：两者都需要同调召唤成功
             # 检查 D 中是否有独立启动件
             standalone_starters = [
-                x for x in D if x.name != searcher.name and x.name != C.name
+                x for x in D if x.cname != searcher.cname and x.cname != C.cname
                 and any(
                     eff.trigger_condition in (
                         TriggerCondition.IGNITION,
@@ -69,14 +69,14 @@ def check_search_chain_feasibility(C: Card, D: List[Card]) -> Tuple[bool, List[s
                         TriggerCondition.ON_NORMAL_SUMMON,
                         TriggerCondition.ON_SPECIAL_SUMMON,
                     )
-                    for eff in x.effects
+                    for eff in x.ceffects[ROW_MAIN]
                 )
-                and not (x.card_type & TYPE_SYNCHRO)  # 不需要同调召唤
+                and not (x.ctype & TYPE_SYNCHRO)  # 不需要同调召唤
             ]
             if not standalone_starters:
                 valid = False
                 reasons.append(
-                    f"检索链死锁: {searcher.name}检索{C.name}，"
+                    f"检索链死锁: {searcher.cname}检索{C.cname}，"
                     f"两者都需要同调召唤出场，但D中无独立启动件"
                 )
         
@@ -87,7 +87,7 @@ def check_search_chain_feasibility(C: Card, D: List[Card]) -> Tuple[bool, List[s
             searcher_isd = _calculate_isd(searcher, D)
             if searcher_isd < 5.0:
                 reasons.append(
-                    f"检索器{searcher.name}自身ISD={searcher_isd:.1f}<5.0，检索价值打折"
+                    f"检索器{searcher.cname}自身ISD={searcher_isd:.1f}<5.0，检索价值打折"
                 )
         except (ImportError, AttributeError):
             pass  # 避免循环导入

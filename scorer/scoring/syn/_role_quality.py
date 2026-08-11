@@ -4,7 +4,7 @@ from database.card_db import TYPE_TRAP
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -23,7 +23,7 @@ def _assess_searcher_quality(card: Card) -> float:
     }
     quality = 0.0
     atom_count = 0
-    for e in card.effects:
+    for e in card.ceffects[ROW_MAIN]:
         for a in e.atoms:
             if a.type and a.type.startswith("SEARCH"):
                 atom_count += 1
@@ -38,16 +38,16 @@ def _assess_endboard_quality(card: Card) -> float:
     """评估终端的质量（阻抗覆盖面+原子价值总和）"""
     # counter_coverage 见 §5.5 R4 覆盖面评估
     coverage = 0.0
-    all_atom_types = {a.type for e in card.effects for a in e.atoms if a.type}
-    has_ss2 = any(e.spell_speed >= 2 for e in card.effects)
-    is_trap = card.card_type & TYPE_TRAP
+    all_atom_types = {a.type for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type}
+    has_ss2 = any(e.spell_speed >= 2 for e in card.ceffects[ROW_MAIN])
+    is_trap = card.ctype & TYPE_TRAP
     can_activate_opponent_turn = has_ss2 or is_trap
     if can_activate_opponent_turn:
         has_negate_activation = any(t in ("NEGATE_ACTIVATION", "NEGATE_ACTIVATION_AND_DESTROY", "NEGATE_EFFECT_AND_DESTROY") for t in all_atom_types)
         has_negate_any = any(t and t.startswith("NEGATE") for t in all_atom_types)
         has_removal_ss2 = any(
             a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS")
-            for e in card.effects if e.spell_speed >= 2 or (is_trap and e.spell_speed >= 1)
+            for e in card.ceffects[ROW_MAIN] if e.spell_speed >= 2 or (is_trap and e.spell_speed >= 1)
             for a in e.atoms if a.type
         )
         has_lock = any(t and t.startswith("LOCK") for t in all_atom_types)
@@ -66,30 +66,30 @@ def _assess_endboard_quality(card: Card) -> float:
                     TriggerCondition.ON_LINK_SUMMON, TriggerCondition.ON_PENDULUM_SUMMON,
                     TriggerCondition.ON_FLIP_SUMMON, TriggerCondition.ON_ANY,
                 )
-                for e in card.effects
+                for e in card.ceffects[ROW_MAIN]
             )
         )
         if has_summon_response:
             coverage += 1.0
         has_attack_response = any(
             e.trigger_condition == TriggerCondition.ON_ATTACK_DECLARED
-            for e in card.effects
+            for e in card.ceffects[ROW_MAIN]
         ) or any(t in ("NEGATE_ATTACK", "DESTROY_ATTACKING") for t in all_atom_types)
         if has_attack_response:
             coverage += 0.5
         if has_lock:
             coverage += 1.5
         coverage = min(coverage, 5.4)
-    negation_value = sum(a.base_value for e in card.effects for a in e.atoms if a.type and a.type.startswith("NEGATE"))
-    removal_value = sum(a.base_value for e in card.effects for a in e.atoms if a.type and a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"))
-    lock_value = sum(a.base_value for e in card.effects for a in e.atoms if a.type and a.type.startswith("LOCK"))
+    negation_value = sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and a.type.startswith("NEGATE"))
+    removal_value = sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"))
+    lock_value = sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and a.type.startswith("LOCK"))
     return (coverage / 5.4) * 3.0 + (negation_value + removal_value + lock_value) * 0.5
 
 
 def _assess_breaker_quality(card: Card) -> float:
     """评估解场件的质量（去除原子价值+非取对象+scope广度）"""
     quality = 0.0
-    for e in card.effects:
+    for e in card.ceffects[ROW_MAIN]:
         for a in e.atoms:
             if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
                 quality += a.base_value
@@ -116,22 +116,22 @@ def _assess_generic_role_quality(card: Card, role: str) -> float:
         return _assess_breaker_quality(card)
     elif role == "Starter":
         # Starter质量：自跳原子价值总和
-        return float(sum(a.base_value for e in card.effects for a in e.atoms if a.type and a.type.startswith("SS_SELF")))
+        return float(sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and a.type.startswith("SS_SELF")))
     elif role == "Extender":
         # Extender质量：SS类原子价值总和
-        return float(sum(a.base_value for e in card.effects for a in e.atoms if a.type and a.type.startswith("SS_")))
+        return float(sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and a.type.startswith("SS_")))
     elif role == "Handtrap":
         # Handtrap质量：手坑阻抗原子价值
-        return float(sum(a.base_value for e in card.effects for a in e.atoms if a.type and (a.type.startswith("NEGATE") or a.type in ("DESTROY", "BANISH", "BOUNCE", "SPIN", "SEND_TO_GY"))))
+        return float(sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and (a.type.startswith("NEGATE") or a.type in ("DESTROY", "BANISH", "BOUNCE", "SPIN", "SEND_TO_GY"))))
     elif role == "Recovery":
         # Recovery质量：RECOVER/SS_FROM_GY原子价值
-        return float(sum(a.base_value for e in card.effects for a in e.atoms if a.type and (a.type.startswith("RECOVER") or a.type == "SS_FROM_GY")))
+        return float(sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and (a.type.startswith("RECOVER") or a.type == "SS_FROM_GY")))
     return 1.0
 
 
 def _has_self_constraint_trigger(card: Card, target_tc: TriggerCondition) -> bool:
     """检查卡是否包含指定触发条件的自身约束版本（文本含"这张卡"）"""
-    for e in card.effects:
+    for e in card.ceffects[ROW_MAIN]:
         if e.trigger_condition == target_tc:
             # 检查替代触发中的has_self_constraint
             if e.alternative_trigger:

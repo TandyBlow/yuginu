@@ -1,8 +1,8 @@
 """isd_extensions.summon_method — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
-from database.card_db import TYPE_MONSTER
+from database.card_db import TYPE_MONSTER, TYPE_TUNER
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 import re
 
@@ -14,23 +14,23 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
     返回值 ∈ [0.0, 1.5]，值越大表示该召唤方式在D中越容易满足。
     非额外卡组怪兽返回0.0。
     """
-    if not (card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+    if not (card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         return 0.0
 
     import re
     availability = 0.0
 
-    if card.card_type & TYPE_FUSION:
+    if card.ctype & TYPE_FUSION:
         # --- 融合 ---
         # 自身有"把自己场上...送入墓地...从额外卡组特殊召唤（视为融合召唤）"效果
         has_self_fusion = any(
             a.type == 'SS_SELF_FROM_EXTRA_DECK' or a.type == 'SELF_FUSION'
-            for eff in card.effects
+            for eff in card.ceffects[ROW_MAIN]
             for a in eff.atoms
         )
         # 也检查效果文本中的自融合模式
         if not has_self_fusion:
-            et = card.effect_text or ''
+            et = card.cdesc or ''
             has_self_fusion = bool(re.search(
                 r'(?:把自己场上|从自己场上).{0,30}(?:送入墓地|解放).{0,30}(?:从额外卡组特殊召唤|从额外卡组.*特殊召唤)',
                 et
@@ -38,25 +38,25 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
         if has_self_fusion:
             availability = 1.0  # spec: self-fusion → availability = 1.0
 
-    elif card.card_type & TYPE_SYNCHRO:
+    elif card.ctype & TYPE_SYNCHRO:
         # --- 同调 ---
-        target_level = card.level or 0
+        target_level = card.clevel or 0
         if target_level > 0:
             # 统计D中的调整怪兽及其等级
             tuners_in_D = [
                 m for m in deck
-                if m.card_type & TYPE_MONSTER and m.is_tuner and m.level is not None
+                if m.ctype & TYPE_MONSTER and bool(m.ctype & TYPE_TUNER) and m.clevel is not None
             ]
             non_tuners_in_D = [
                 m for m in deck
-                if m.card_type & TYPE_MONSTER and not m.is_tuner and m.level is not None
+                if m.ctype & TYPE_MONSTER and not bool(m.ctype & TYPE_TUNER) and m.clevel is not None
             ]
             if tuners_in_D and non_tuners_in_D:
                 # 检查能否凑出目标等级
                 combos = 0
                 for tuner in tuners_in_D:
                     for non_tuner in non_tuners_in_D:
-                        if tuner.level + non_tuner.level == target_level:
+                        if tuner.clevel + non_tuner.clevel == target_level:
                             combos += 1
                 # 每种组合 +0.05（上限+0.5）
                 availability += min(combos * 0.05, 0.5)
@@ -64,9 +64,9 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
             # 有能从卡组/手卡拉出调整的卡 → +0.1 each
             tuner_pullers = 0
             for other in deck:
-                if other.name == card.name:
+                if other.cname == card.cname:
                     continue
-                for eff in other.effects:
+                for eff in other.ceffects[ROW_MAIN]:
                     for a in eff.atoms:
                         if a.type and a.type.startswith('SS_FROM_'):
                             # 检查scope是否为调整怪兽
@@ -83,24 +83,24 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
                                 break
             # 也检查效果文本中是否含"调整"关键词的特召
             for other in deck:
-                if other.name == card.name:
+                if other.cname == card.cname:
                     continue
-                ot = other.effect_text or ''
+                ot = other.cdesc or ''
                 if re.search(r'调整.{0,10}(?:特殊召唤|从卡组|从手卡)', ot):
                     tuner_pullers += 1
             availability += tuner_pullers * 0.1
 
         availability = min(availability, 1.5)
 
-    elif card.card_type & TYPE_XYZ:
+    elif card.ctype & TYPE_XYZ:
         # --- 超量 ---
-        target_rank = card.rank or 0
+        target_rank = card.crank or 0
         if target_rank > 0:
             # 统计D中每个等级的怪兽数量
             level_counts: dict[int, int] = {}
             for m in deck:
-                if m.card_type & TYPE_MONSTER and m.level is not None:
-                    level_counts[m.level] = level_counts.get(m.level, 0) + 1
+                if m.ctype & TYPE_MONSTER and m.clevel is not None:
+                    level_counts[m.clevel] = level_counts.get(m.clevel, 0) + 1
             count_at_rank = level_counts.get(target_rank, 0)
             # 若目标Rank = L 且 count(L) ≥ 3 → +0.3
             if count_at_rank >= 3:
@@ -109,9 +109,9 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
         # 有"叠光"类效果的卡 → +0.4
         has_overlay_effect = False
         for other in deck:
-            if other.name == card.name:
+            if other.cname == card.cname:
                 continue
-            ot = other.effect_text or ''
+            ot = other.cdesc or ''
             if re.search(r'(?:叠放|重叠).{0,10}(?:超量召唤|XYZ召唤)', ot):
                 has_overlay_effect = True
                 break
@@ -123,13 +123,13 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
 
         availability = min(availability, 1.5)
 
-    elif card.card_type & TYPE_LINK:
+    elif card.ctype & TYPE_LINK:
         # --- 链接 ---
         # 计算D中所有卡的"单卡产场值"（SS + TOKEN），取中位数
         field_values: list[float] = []
         for other in deck:
             val = 0.0
-            for eff in other.effects:
+            for eff in other.ceffects[ROW_MAIN]:
                 for a in eff.atoms:
                     if a.type == 'SS_TOKEN':
                         val += a.quantity if hasattr(a, 'quantity') and a.quantity else 1.0

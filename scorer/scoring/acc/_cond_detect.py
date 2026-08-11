@@ -2,7 +2,7 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
 from utils import clamp
 import re
 from ._cond_util import _estimate_scope_density_in_D, matches_card_type_str
@@ -23,7 +23,7 @@ def detect_cost_precondition(card: Card, deck: List[Card]) -> float:
     """
     precondition_penalty = 0.0
 
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
             if not cost.scope_constraints:
                 continue
@@ -77,7 +77,7 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
     """
     prerequisites = []
 
-    for effect in C.effects:
+    for effect in C.ceffects[ROW_MAIN]:
         # 类型1：检测GY_HAS_ARCHETYPE_CARDTYPE约束
         if effect.trigger_constraint:
             tc = effect.trigger_constraint
@@ -87,7 +87,7 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
                     card_type = getattr(tc.scope, 'scope_type', '')
                     matching_cards = [
                         c for c in D
-                        if archetype in c.archetypes
+                        if archetype in c.carchetypes
                         and matches_card_type_str(c, card_type)
                     ]
                     if not matching_cards:
@@ -125,7 +125,7 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
         for cost_atom in effect.costs:
             if hasattr(cost_atom, 'exact_name_targets'):
                 for target_name in cost_atom.exact_name_targets:
-                    matching = [c for c in D if c.name == target_name]
+                    matching = [c for c in D if c.cname == target_name]
                     if not matching:
                         prerequisites.append({
                             'type': 'MISSING_COST_TARGET',
@@ -155,9 +155,9 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
             atom_keyword, _label = event_dependency_map[effect.trigger_condition]
             producers = 0
             for c in D:
-                if c.name == C.name:
+                if c.cname == C.cname:
                     continue
-                for eff2 in c.effects:
+                for eff2 in c.ceffects[ROW_MAIN]:
                     for a in eff2.atoms:
                         if a.type and atom_keyword in a.type:
                             producers += 1

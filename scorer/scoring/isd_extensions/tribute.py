@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_SPELL
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN
 import re
 
 from .tribute_helpers import calculate_tribute_feasibility, extract_banish_alternative_condition, count_qualifying_monsters_in_GY
@@ -13,7 +13,7 @@ def tribute_accessibility(card: Card, deck: list[Card]) -> float:
     基于 calculate_tribute_feasibility 计算单一通道（手卡·场上解放）的可达性。
     返回 [0.0, 1.0]。
     """
-    required_level = card.level or 4
+    required_level = card.clevel or 4
     return calculate_tribute_feasibility(required_level, deck)
 
 
@@ -26,8 +26,8 @@ def tribute_accessibility_by_atk_def(card: Card, deck: list[Card]) -> float:
     """
     qualifying = [
         m for m in deck
-        if m.card_type & TYPE_MONSTER
-        and (m.atk is not None or m.def_ is not None)
+        if m.ctype & TYPE_MONSTER
+        and (m.catk is not None or m.cdef is not None)
     ]
     if not qualifying:
         return 0.0
@@ -35,7 +35,7 @@ def tribute_accessibility_by_atk_def(card: Card, deck: list[Card]) -> float:
     # 按ATK+DEF总和从高到低排序
     sorted_by_stat = sorted(
         qualifying,
-        key=lambda m: max(m.atk or 0, 0) + max(m.def_ or 0, 0),
+        key=lambda m: max(m.catk or 0, 0) + max(m.cdef or 0, 0),
         reverse=True
     )
     
@@ -44,13 +44,13 @@ def tribute_accessibility_by_atk_def(card: Card, deck: list[Card]) -> float:
     # 估算所需总ATK+DEF阈值（默认10000，参考万物创世龙示例）
     # 若card有COST_TRIBUTE_THRESHOLD，取其threshold_value
     threshold = 10000  # 默认阈值
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
             if cost.type == "COST_TRIBUTE_THRESHOLD" and cost.threshold_converge is not None:
                 threshold = max(threshold, cost.threshold_converge.threshold_value)
     
     for m in sorted_by_stat:
-        stat = max(m.atk or 0, 0) + max(m.def_ or 0, 0)
+        stat = max(m.catk or 0, 0) + max(m.cdef or 0, 0)
         cumulative_stat += stat
         count += 1
         if cumulative_stat >= threshold:
@@ -61,7 +61,7 @@ def tribute_accessibility_by_atk_def(card: Card, deck: list[Card]) -> float:
         # 若D中有高ATK/DEF怪兽（≥2500）→ 部分可用
         high_stat_count = sum(
             1 for m in qualifying
-            if (m.atk or 0) >= 2500 or (m.def_ or 0) >= 2500
+            if (m.catk or 0) >= 2500 or (m.cdef or 0) >= 2500
         )
         if high_stat_count >= 3:
             return 0.4  # 有足够高攻辅助
@@ -74,7 +74,7 @@ def tribute_accessibility_by_atk_def(card: Card, deck: list[Card]) -> float:
     # 高ATK/DEF加成
     high_stat_ratio = sum(
         1 for m in qualifying
-        if (m.atk or 0) >= 2500 or (m.def_ or 0) >= 2500
+        if (m.catk or 0) >= 2500 or (m.cdef or 0) >= 2500
     ) / max(len(qualifying), 1)
     high_stat_bonus = min(0.2, high_stat_ratio * 0.3)
     
@@ -95,7 +95,7 @@ def tribute_accessibility_dual_channel(
         ritual_spell: 对应的仪式魔法卡（可选，未提供则从 deck 中查找）
     """
     # === 通道A：手卡·场上怪兽解放（原逻辑） ===
-    channel_A = calculate_tribute_feasibility(card.level or 4, deck)
+    channel_A = calculate_tribute_feasibility(card.clevel or 4, deck)
 
     # === 通道B：墓地除外替代（从仪式魔法文本检测） ===
     channel_B = 0.0
@@ -104,13 +104,13 @@ def tribute_accessibility_dual_channel(
     rsr = declaration_first_name(card, "RITUAL_SPELL_REQUIRED")
     if ritual_spell is None and rsr:
         for other in deck:
-            if (rsr in other.name
-                    and other.card_type & TYPE_SPELL):
+            if (rsr in other.cname
+                    and other.ctype & TYPE_SPELL):
                 ritual_spell = other
                 break
 
     if ritual_spell is not None:
-        ritual_text = ritual_spell.desc if hasattr(ritual_spell, 'desc') else (ritual_spell.effect_text or '')
+        ritual_text = ritual_spell.desc if hasattr(ritual_spell, 'desc') else (ritual_spell.cdesc or '')
         # Spec §4.1.1 检测正则 (line 8202-8204):
         # r'(?:作为解放|作为祭品)的代替而?把.{0,20}(?:墓地|除外).{0,10}除外'
         has_banish_alternative = re.search(

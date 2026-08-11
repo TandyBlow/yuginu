@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_NORMAL
 from utils import clamp
 
@@ -36,7 +36,7 @@ def _count_negate_cards(opponent_deck: list[Card]) -> int:
     count = 0
     for c in opponent_deck:
         if any(a.type and a.type.startswith("NEGATE")
-               for eff in c.effects for a in eff.atoms):
+               for eff in c.ceffects[ROW_MAIN] for a in eff.atoms):
             count += 1
     return count
 
@@ -49,7 +49,7 @@ def _zero_self_restriction_env_factor(card: Card, opponent_deck: list[Card]) -> 
     公式：min(0.6, expected_in_hand × negate_cards_in_O × 0.15)
     expected_in_hand = min(1.0, negate_cards_in_O × 5 / len(O))  # 起手5张期望遇到
     """
-    if not (card.card_type & TYPE_NORMAL):
+    if not (card.ctype & TYPE_NORMAL):
         return 0.0
     negate_cards_in_O = _count_negate_cards(opponent_deck)
     if negate_cards_in_O < 1:
@@ -73,7 +73,7 @@ def get_disruption_power(card: Card) -> float:
     - 手坑（从手卡发动）: +1.0
     """
     disrupt_value = 0.0
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for a in eff.atoms:
             at = a.type or ""
             if at.startswith("NEGATE"):

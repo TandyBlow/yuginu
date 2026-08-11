@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_SPELL
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN
 from database.card_db import TYPE_RITUAL
 import re
 
@@ -18,7 +18,7 @@ def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
     if not required:
         # 分支3: 未提取到仪式魔法需求 → 回退扫描D中任意仪式魔法
         any_ritual_spell = any(
-            other.card_type & TYPE_SPELL and '仪式' in other.name
+            other.ctype & TYPE_SPELL and '仪式' in other.cname
             for other in deck
         )
         return 0.3 if any_ritual_spell else 0.0
@@ -28,9 +28,9 @@ def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
         archetype_field = required[len('ARCHETYPE:'):]
         matching_in_deck = [
             other for other in deck
-            if other.card_type & TYPE_SPELL
-            and archetype_field in other.archetypes
-            and '仪式' in other.name
+            if other.ctype & TYPE_SPELL
+            and archetype_field in other.carchetypes
+            and '仪式' in other.cname
         ]
         ratio = len(matching_in_deck) / 1.0  # 至少1张即满足
         return min(1.0, ratio)
@@ -38,8 +38,8 @@ def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
     # 分支1: 具体卡名（默认）
     # 扫描D中是否有该卡名的仪式魔法
     exact_match = any(
-        required in other.name
-        and other.card_type & TYPE_SPELL
+        required in other.cname
+        and other.ctype & TYPE_SPELL
         for other in deck
     )
     if exact_match:
@@ -50,9 +50,9 @@ def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
     # 检索加成: D中是否有能检索该仪式魔法的卡
     # SEARCH 原子涵盖该卡名或字段
     has_searcher = any(
-        other.name != card.name
+        other.cname != card.cname
         for other in deck
-        for eff in other.effects
+        for eff in other.ceffects[ROW_MAIN]
         for a in eff.atoms
         if a.type.startswith('SEARCH') and (
             any(required in str(sg) for sg in (a.scopes_groups or []))
@@ -78,7 +78,7 @@ def ritual_isd_adjustment(card: Card, deck: list[Card]) -> float:
     若 D 中无所需仪式魔法，且 ritual_spell_required 非空
     → 该卡在 D 中不可用，ISD = 1.0（最低）。
     """
-    if not (card.card_type & TYPE_RITUAL):
+    if not (card.ctype & TYPE_RITUAL):
         return 0.0
 
     rsa = ritual_spell_accessibility(card, deck)
@@ -107,12 +107,12 @@ def ritual_source_restriction_multiplier(card: Card) -> float:
     此修正在 ISD 计算中应用，而非在ICP的base_value中——
     素材来源限制影响的是"出场难度"而非"出场后的价值"。
     """
-    if not (card.card_type & TYPE_RITUAL):
+    if not (card.ctype & TYPE_RITUAL):
         return 1.0
     has_field_only = any(
         "只有场上" in (e.condition_text + e.effect_text) or
         re.search(r"只用自己场上", (e.condition_text + e.effect_text))
-        for e in card.effects
+        for e in card.ceffects[ROW_MAIN]
     )
     if has_field_only:
         return 0.85  # spec: ISD额外×0.85

@@ -1,7 +1,8 @@
 """isd_extensions.pendulum — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from database.card_db import TYPE_PENDULUM
 import re
 
 from .eda_helpers import _eda_scope_matches
@@ -13,20 +14,20 @@ def calculate_pendulum_summon_availability(card: Card, deck: list[Card]) -> floa
 
     返回值 ∈ [0.0, 1.0]，仅在card是灵摆怪兽时有效（非灵摆怪兽返回0.0）。
     """
-    if card.pendulum_scale is None:
+    if not (card.ctype & TYPE_PENDULUM):
         return 0.0
 
     total_pendulum = sum(
         1 for c in deck
-        if c.pendulum_scale is not None
+        if c.ctype & TYPE_PENDULUM
     )
     if total_pendulum == 0:
         return 0.7  # 基础值，无其他灵摆卡也能放置自身
 
-    target_level = card.level or 4
+    target_level = card.clevel or 4
     qualifying_pendulum = 0
     for c in deck:
-        if c.pendulum_scale is not None:
+        if c.ctype & TYPE_PENDULUM:
             # 灵摆怪兽有左右两个刻度
             left_raw = getattr(c, 'pendulum_left', None)
             right_raw = getattr(c, 'pendulum_right', None)
@@ -57,9 +58,9 @@ def _calculate_pendulum_eda(card: Card, deck: list[Card]) -> float:
     eda = 1.5  # 基础：从手卡直接放置到灵摆区
 
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
-        for eff in other.effects:
+        for eff in other.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 if atom.type is None:
                     continue
@@ -83,11 +84,11 @@ def _calculate_pendulum_eda(card: Card, deck: list[Card]) -> float:
                             eda += 2.5
 
     # 同等级区间灵摆卡便利度：其他灵摆卡能否与C凑出有效刻度
-    target_level = card.level or 4
+    target_level = card.clevel or 4
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
-        if other.pendulum_scale is not None:
+        if other.ctype & TYPE_PENDULUM:
             left_raw = getattr(other, 'pendulum_left', None)
             right_raw = getattr(other, 'pendulum_right', None)
             if left_raw is not None and right_raw is not None:
@@ -96,8 +97,8 @@ def _calculate_pendulum_eda(card: Card, deck: list[Card]) -> float:
                 # 其他灵摆卡能凑出包含target_level的区间
                 if left_val < target_level < right_val:
                     eda += 0.3
-            elif getattr(other, 'pendulum_scale', 0) is not None:
-                ps = getattr(other, 'pendulum_scale', 0)
+            elif other.ctype & TYPE_PENDULUM:
+                ps = getattr(other, 'cplevel', 0)
                 if isinstance(ps, (int, float)):
                     if ps < target_level:
                         eda += 0.15

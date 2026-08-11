@@ -36,7 +36,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     # §3.4.4: 通常怪兽替代ICP计算路径
     if card.ctype & TYPE_NORMAL:
         has_non_empty_effects = any(
-            eff.atoms for eff in card.ceffects if eff.atoms
+            eff.atoms for eff in card.ceffects[ROW_MAIN] if eff.atoms
         )
         if not has_non_empty_effects:
             return normal_monster_icp_path(card)
@@ -63,7 +63,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     # === 怪兽效果（含P45 CHOOSE_ONE max聚合） ===
     # 先计算所有效果的ICP，再按choose_one_group_id分组
     _eff_icp_cache: List[Tuple[Effect, float]] = []
-    for effect in card.ceffects:
+    for effect in card.ceffects[ROW_MAIN]:
         if effect.trigger_condition in (
             TriggerCondition.RITUAL_CONDITION,
             TriggerCondition.SUMMON_RULE,
@@ -127,7 +127,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     total -= _post_success_self_destruct_cost(card)
 
     # §3.2.1 K3: CounterATK 指示物驱动动态ATK
-    for e in card.ceffects:
+    for e in card.ceffects[ROW_MAIN]:
         for a in e.atoms:
             if a.type == 'COUNTER_PLACE':
                 total += 0.3 * 3  # 期望3个指示物
@@ -164,7 +164,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     if _slot_limits:
         for archetype, limit in _slot_limits.items():
             # 若为TriggerCondition指定了字段限制，据此计算惩罚
-            for effect in card.ceffects:
+            for effect in card.ceffects[ROW_MAIN]:
                 if effect.trigger_condition == TriggerCondition.FIELD_ARCHETYPE_LIMIT:
                     penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
                     penalty += (limit - 1) * 0.5  # limit≥1时递增
@@ -177,14 +177,14 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
                 # 不依赖trigger_condition，因含「才能发动」的卡其触发条件为IGNITION而非NAME_ON_FIELD_LIMIT
                 _is_name_limit = any(
                     e.trigger_condition == TriggerCondition.NAME_ON_FIELD_LIMIT
-                    for e in card.ceffects
+                    for e in card.ceffects[ROW_MAIN]
                 ) or archetype == card.cname
                 if not _is_name_limit:
                     penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
                     penalty += (limit - 1) * 0.5
                     total += penalty
         # 检查是否有NAME_ON_FIELD_LIMIT效果
-        for effect in card.ceffects:
+        for effect in card.ceffects[ROW_MAIN]:
             if effect.trigger_condition == TriggerCondition.NAME_ON_FIELD_LIMIT:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
                 break
@@ -192,7 +192,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
             # P??-FIX: 无NAME_ON_FIELD_LIMIT效果时，检查field_slot_limits是否含自名（如「才能发动」卡）
             if _slot_limits and card.cname in _slot_limits:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
-        for effect in card.ceffects:
+        for effect in card.ceffects[ROW_MAIN]:
             if effect.trigger_condition == TriggerCondition.CARD_TYPE_ON_FIELD_LIMIT:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('CARD_TYPE_ON_FIELD_LIMIT', -2.0)
                 break

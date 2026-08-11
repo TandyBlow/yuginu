@@ -4,7 +4,7 @@ import re
 from typing import List
 
 from model.card import (
-    Card, ScopeCondition, MetaEffectType,
+    Card, ScopeCondition, MetaEffectType, ROW_MAIN,
 )
 
 
@@ -32,7 +32,7 @@ def calculate_meta_effect_value(
 
     # 1. 确定受影响卡集合
     for X in D:
-        if X.name == C.name:
+        if X.cname == C.cname:
             continue  # X != C
         matches_all = True
         for sc in affected_scope:
@@ -51,7 +51,7 @@ def calculate_meta_effect_value(
 
         if meta_type == MetaEffectType.META_SPELL_SPEED_UPGRADE:
             # spell_speed升级：X的每个SS1效果→临时变为SS2
-            for effect in X.effects:
+            for effect in X.ceffects[ROW_MAIN]:
                 if effect.spell_speed == 1 and effect_can_be_useful_in_opponent_turn(effect):
                     icp_before = sum(a.base_value for a in effect.atoms)
                     # SS1→SS2：speed_mult从1.0→1.3，增量=0.3×ICP_before
@@ -60,7 +60,7 @@ def calculate_meta_effect_value(
 
         elif meta_type == MetaEffectType.META_SPELL_SPEED_DOWNGRADE:
             # 降级：X的每个SS2效果→降到SS1
-            for effect in X.effects:
+            for effect in X.ceffects[ROW_MAIN]:
                 if effect.spell_speed >= 2:
                     icp_before = sum(a.base_value for a in effect.atoms)
                     # SS2→SS1：speed_mult从1.3→1.0，降幅≈0.23
@@ -69,7 +69,7 @@ def calculate_meta_effect_value(
 
         elif meta_type == MetaEffectType.META_ACTIVATION_TIMING_EXPAND:
             # 时间窗口扩展：扩展X的可用时间窗口
-            for effect in X.effects:
+            for effect in X.ceffects[ROW_MAIN]:
                 if effect.spell_speed == 1:
                     icp_before = sum(a.base_value for a in effect.atoms)
                     # 窗口扩展增量≈20%
@@ -79,14 +79,14 @@ def calculate_meta_effect_value(
         elif meta_type == MetaEffectType.META_PROTECTION_GRANT:
             # 保护赋予：X获得额外保护→VUL降低→ICP间接提升
             # §5.10 spec系数: vul_improvement × 0.5
-            atk = X.atk or 1500
-            level = X.level or 4
+            atk = X.catk or 1500
+            level = X.clevel or 4
             vul_delta = min(3.5, 1.5 + atk / 2000.0 + level / 6.0)
             total_value += vul_delta * 0.5 * reachability
 
         elif meta_type == MetaEffectType.META_NEGATION_IMMUNITY_GRANT:
             # 效果无效化免疫
-            for effect in X.effects:
+            for effect in X.ceffects[ROW_MAIN]:
                 icp_total = sum(a.base_value for a in effect.atoms)
                 total_value += icp_total * 0.15 * reachability
 
@@ -94,7 +94,7 @@ def calculate_meta_effect_value(
             # ATK/DEF光环
             # §5.10 spec系数: combat_gain × 0.3
             atk_bonus = 500
-            m = re.search(r'攻击力.{0,5}(?:上升|下降)(\d+)', C.effect_text)
+            m = re.search(r'攻击力.{0,5}(?:上升|下降)(\d+)', C.cdesc)
             if m:
                 atk_bonus = int(m.group(1))
             combat_gain = atk_bonus / 2000.0
@@ -117,7 +117,7 @@ def calculate_meta_effect_value(
 
 def _persistence_factor(C: Card) -> float:
     """元效果持有卡C在场上的存活因子（§2.3.2.2公式第3步）"""
-    atk = C.atk or 1500
+    atk = C.catk or 1500
     if atk >= 3000:
         return 0.90
     elif atk >= 2500:

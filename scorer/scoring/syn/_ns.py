@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -12,32 +12,24 @@ from model.card import (
 def _calc_ns(card, deck):
     """§5.4 负协同（Negative Synergy, NS）
     精确对应spec公式：
-      - 通召权冲突：+1.0（两者争夺同一次通召权）
       - 自肃冲突：+2.0（C的自肃封锁了X的核心效果）
       - 资源冲突：+1.5（C和X竞争同一类资源）
     """
     ns = 0.0
-    # 检查C是否需要通常召唤
-    c_needs_ns = getattr(card, 'requires_normal_summon', True)
     # 收集C的自肃（LOCK原子）
     c_locks = []
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for atom in eff.atoms:
             if atom.type and atom.type.startswith("LOCK"):
                 c_locks.append(atom.type)
 
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
-
-        # 通召权冲突
-        other_needs_ns = getattr(other, 'requires_normal_summon', True)
-        if c_needs_ns and other_needs_ns:
-            ns += 1.0  # 两者争夺同一次通召权
 
         # 自肃冲突：C的LOCK封锁了X的核心效果
         if c_locks:
-            for o_eff in other.effects:
+            for o_eff in other.ceffects[ROW_MAIN]:
                 for o_atom in o_eff.atoms:
                     if o_atom.type and o_atom.type.startswith("SS_") and any(
                         lock_type in ("LOCK_SS_FROM_DECK", "LOCK_SS_FROM_EXTRA", "LOCK_SS_FROM_GY", "LOCK_NO_SS_AT_ALL", "LOCK_SEARCH_DECK")
@@ -52,7 +44,7 @@ def _calc_ns(card, deck):
         # 资源冲突：C和X竞争同一类资源
         # （简化检测：双方都需要除外/送墓/丢弃同类资源）
         c_resources = set()
-        for eff in card.effects:
+        for eff in card.ceffects[ROW_MAIN]:
             for cost in eff.costs:
                 if "BANISH" in cost.type:
                     c_resources.add("BANISH")
@@ -61,7 +53,7 @@ def _calc_ns(card, deck):
                 if "TRIBUTE" in cost.type:
                     c_resources.add("TRIBUTE")
         o_resources = set()
-        for eff in other.effects:
+        for eff in other.ceffects[ROW_MAIN]:
             for cost in eff.costs:
                 if "BANISH" in cost.type:
                     o_resources.add("BANISH")

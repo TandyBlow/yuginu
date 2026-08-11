@@ -2,7 +2,7 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
 from utils import clamp
 import re
 from ._cond_table import _calculate_cond_table_penalty
@@ -21,7 +21,7 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
     # spec §4.3.1: 状态触发式发动条件的特殊处理 — 自身存在区域判定
     # 当trigger_condition属于CONDITIONAL_IGNITION_FROM_*系列时,
     # 按区域差异化扣分（取代旧的统一-1.5）
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         if eff.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND:
             pass  # 手卡存在 → 基础分无扣减（手卡是天然资源池）
         elif eff.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_GY:
@@ -37,7 +37,7 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
 
     # ===== PASSIVE/AUTO_APPLY效果前置出场方式条件扣分 =====
     # spec: "仪式召唤的这张卡在怪兽区域存在" → -1.0
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         if eff.summon_origin_requirement not in (SummonOrigin.ANY, None):
             base -= 1.0
 
@@ -53,7 +53,7 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
         TriggerCondition.ON_PENDULUM_SUMMON: 0.30,
     }
     _EVENT_TRIGGER_CONDITIONS = set(_COND_EVENT_P_MAP.keys())
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         if eff.trigger_condition in _EVENT_TRIGGER_CONDITIONS:
             p_event = _COND_EVENT_P_MAP.get(eff.trigger_condition, 0.50)
             # 扣分 = -(1.5 + (1-P)*3) → 正向penalty = 1.5 + (1-P)*3
@@ -97,7 +97,7 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
             base += penalty
 
     # 自肃扣分（排除OPPONENT_ONLY正面封锁）
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for lock in eff.self_lock:
             if lock.scope == 'OPPONENT_ONLY':
                 continue
@@ -117,7 +117,7 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
                 if edge_type != "TI":
                     continue
                 target_card = next(
-                    (X for X in deck if X.name == target_name),
+                    (X for X in deck if X.cname == target_name),
                     None
                 )
                 if target_card is not None:

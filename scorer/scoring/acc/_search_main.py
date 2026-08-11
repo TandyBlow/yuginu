@@ -49,7 +49,7 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
     for other in deck:
         if other.cname == card.cname:
             continue
-        for eff in other.ceffects:
+        for eff in other.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 if atom.type is None:
                     continue
@@ -123,7 +123,7 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
         if searcher.cname == card.cname:
             continue
         can_search_C = False
-        for eff in searcher.ceffects:
+        for eff in searcher.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 if atom.type and atom.type.startswith("SEARCH"):
                     if atom.scopes_groups:

@@ -2,7 +2,7 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, declaration_names
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, declaration_names, ROW_MAIN
 from utils import clamp
 import re
 from ._isd_small_a import has_self_ss
@@ -28,31 +28,31 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
 
     # 1. 提取SUMMON_RULE中需要的指定卡名
     required_cards: Set[str] = set()
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         if eff.trigger_condition != TriggerCondition.SUMMON_RULE:
             continue
         sr_text = eff.cost_text or ''
         # 从「」中提取卡名
         for name in re.findall(r'「([^」]+)」', sr_text):
-            if name != card.name:
+            if name != card.cname:
                 required_cards.add(name)
         # 从cost scope中提取EXACT_NAME
         for cost in eff.costs:
             if cost.scope and cost.scope.scope_type == 'EXACT_NAME':
-                if cost.scope.value != card.name:
+                if cost.scope.value != card.cname:
                     required_cards.add(cost.scope.value)
             for sc in cost.scope_constraints:
-                if sc.scope_type == 'EXACT_NAME' and sc.value != card.name:
+                if sc.scope_type == 'EXACT_NAME' and sc.value != card.cname:
                     required_cards.add(sc.value)
 
     # 2. 从named_references中提取效果依赖的指名卡
     for ref_name in declaration_names(card, "NAME_REFERENCE"):
-        if ref_name != card.name:
+        if ref_name != card.cname:
             required_cards.add(ref_name)
 
     # 3. 对每个必须投入的卡名评估
     for card_name in required_cards:
-        count_in_D = sum(1 for c in deck if c.name == card_name)
+        count_in_D = sum(1 for c in deck if c.cname == card_name)
 
         if count_in_D == 0:
             # 致命：D中无此卡→C完全不可用
@@ -63,7 +63,7 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
         slot_cost = count_in_D * 0.5
 
         # 出场后永久损失风险：检查SUMMON_RULE成本中是否涉及"除外"该卡名
-        for eff in card.effects:
+        for eff in card.ceffects[ROW_MAIN]:
             if eff.trigger_condition != TriggerCondition.SUMMON_RULE:
                 continue
             if not eff.cost_text:

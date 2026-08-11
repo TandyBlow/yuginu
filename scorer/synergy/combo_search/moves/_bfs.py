@@ -3,7 +3,7 @@
 
 from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Tuple
-from model.card import Card, TriggerCondition, FrequencyRestriction
+from model.card import Card, TriggerCondition, FrequencyRestriction, ROW_MAIN
 from database.card_db import TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from ..atoms import _scope_matches_card
 from ..cost import _apply_cost_to_state, can_pay_cost
@@ -19,10 +19,10 @@ def _bfs_generate_moves(state: GameState, card_map: Dict[str, Card]) -> List[Tup
             continue
 
         # 通常召唤（额外怪兽 FUSION/SYNCHRO/XYZ/LINK 及仪式不可通召；灵摆效果怪可通召）
-        if not state.normal_summon_used and card.card_type & TYPE_MONSTER \
-                and card.card_type & (TYPE_NORMAL | TYPE_EFFECT) \
-                and not (card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL)):
-            level = card.level or 0
+        if not state.normal_summon_used and card.ctype & TYPE_MONSTER \
+                and card.ctype & (TYPE_NORMAL | TYPE_EFFECT) \
+                and not (card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL)):
+            level = card.clevel or 0
             if level <= 4:
                 new_state = _clone_state(state)
                 new_state.hand.remove(name)
@@ -31,7 +31,7 @@ def _bfs_generate_moves(state: GameState, card_map: Dict[str, Card]) -> List[Tup
                 moves.append((f"通常召唤 {name}", new_state))
 
         # 手卡发动效果（自身特召 / 卡组特召）
-        for eff_idx, eff in enumerate(card.effects):
+        for eff_idx, eff in enumerate(card.ceffects[ROW_MAIN]):
             if eff.trigger_condition not in (TriggerCondition.IGNITION_FROM_HAND, TriggerCondition.ON_ANY):
                 continue
             eff_key = (name, eff_idx)
@@ -74,7 +74,7 @@ def _bfs_generate_moves(state: GameState, card_map: Dict[str, Card]) -> List[Tup
         card = card_map.get(name)
         if not card:
             continue
-        for eff_idx, eff in enumerate(card.effects):
+        for eff_idx, eff in enumerate(card.ceffects[ROW_MAIN]):
             if eff.trigger_condition != TriggerCondition.IGNITION:
                 continue
             eff_key = (name, eff_idx)

@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
     has_declaration,
@@ -35,8 +35,8 @@ def calculate_synergy_asymmetry(C, D):
 
         # 若D中字段密度高→依赖风险低→折扣减少
         field_density = 0.0
-        if C.archetypes and D:
-            field_density = sum(1 for X in D if X.name != C.name and X.archetypes & C.archetypes) / len(D)
+        if C.carchetypes and D:
+            field_density = sum(1 for X in D if X.cname != C.cname and X.carchetypes & C.carchetypes) / len(D)
         risk_mitigation = min(0.30, field_density * 0.6)
         dependency_discount += risk_mitigation
         dependency_discount = min(1.0, dependency_discount)
@@ -76,17 +76,17 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
     penalty = 1.0
 
     # 矛盾类型1：Tuner 但无法参与第一次同调
-    if bool(card.card_type & TYPE_TUNER):
-        cannot_ns = "不能通常召唤" in (card.effect_text or "")
+    if bool(card.ctype & TYPE_TUNER):
+        cannot_ns = "不能通常召唤" in (card.cdesc or "")
         has_synchro_trigger = any(
             eff.trigger_condition == TriggerCondition.ON_SYNCHRO_SUMMON
-            for eff in card.effects
+            for eff in card.ceffects[ROW_MAIN]
         )
         if cannot_ns or has_synchro_trigger:
             penalty = min(penalty, 0.5)
 
     # 矛盾类型2：Spirit（回合结束回手）但自身出场依赖场上条件
-    is_spirit_eff = bool(card.card_type & TYPE_SPIRIT)
+    is_spirit_eff = bool(card.ctype & TYPE_SPIRIT)
     if is_spirit_eff:
         field_dependency = (
             has_declaration(card, "CANNOT_NORMAL_SUMMON")
@@ -95,7 +95,7 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
         if field_dependency:
             pf = 0.6
             # P41-12新增·矛盾类型2b：Spirit-like仪式怪兽的特殊矛盾
-            if card.card_type & TYPE_RITUAL:
+            if card.ctype & TYPE_RITUAL:
                 pf = min(pf, 0.45)
                 # 但若C有死后遗产（如token/墓地效果）来弥补短命损失→部分豁免
                 has_post_departure = any(
@@ -105,7 +105,7 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
                         TriggerCondition.ON_SENT_TO_GY,
                         TriggerCondition.ON_BANISHED,
                     )
-                    for eff in card.effects
+                    for eff in card.ceffects[ROW_MAIN]
                     for atom in eff.atoms
                 )
                 if has_post_departure:
@@ -113,7 +113,7 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
             penalty = min(penalty, pf)
 
     # 矛盾类型3：二重怪兽但出场条件苛刻
-    if bool(card.card_type & TYPE_GEMINI):
+    if bool(card.ctype & TYPE_GEMINI):
         if deck is not None:
             from scoring.acc import _calculate_isd
             if _calculate_isd(card, deck) < 4.0:
@@ -122,8 +122,8 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
             penalty = min(penalty, 0.7)
 
     # 矛盾类型4：同盟怪兽但自身不能通常召唤
-    if bool(card.card_type & TYPE_UNION):
-        if "不能通常召唤" in (card.effect_text or ""):
+    if bool(card.ctype & TYPE_UNION):
+        if "不能通常召唤" in (card.cdesc or ""):
             penalty = min(penalty, 0.6)
 
     return penalty

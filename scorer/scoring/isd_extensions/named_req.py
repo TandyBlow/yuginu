@@ -1,7 +1,7 @@
 """isd_extensions.named_req — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_names
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_names, ROW_MAIN
 import re
 
 def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
@@ -24,7 +24,7 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
     # 仅对SUMMON_RULE怪兽生效
     has_summon_rule = any(
         eff.trigger_condition == TriggerCondition.SUMMON_RULE
-        for eff in card.effects
+        for eff in card.ceffects[ROW_MAIN]
     )
     if not has_summon_rule:
         return 0.0
@@ -32,7 +32,7 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
     # 从SUMMON_RULE效果的cost中提取指定卡名
     named_cards_from_summon_rule: set[str] = set()
 
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         if eff.trigger_condition != TriggerCondition.SUMMON_RULE:
             continue
         # 从cost scope中提取EXACT_NAME
@@ -59,22 +59,22 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
     worst_penalty = 0.0
 
     for target_name in named_cards_from_summon_rule:
-        if target_name == card.name:
+        if target_name == card.cname:
             continue  # 跳过自身引用
 
-        target_count = sum(1 for c in deck if c.name == target_name)
+        target_count = sum(1 for c in deck if c.cname == target_name)
 
         if target_count == 0:
             penalty = -10.0
         elif target_count == 1:
             penalty = -2.0
             # 额外：若目标卡被除外后自身有效果可回收→折扣减轻
-            target_card = next((c for c in deck if c.name == target_name), None)
+            target_card = next((c for c in deck if c.cname == target_name), None)
             if target_card:
                 has_recovery = any(
                     a.type in ("RECOVER_FROM_BANISH", "SS_FROM_BANISH",
                                "RECOVER_FROM_EXCLUDED", "SS_SELF_FROM_BANISH")
-                    for eff_tc in target_card.effects
+                    for eff_tc in target_card.ceffects[ROW_MAIN]
                     for a in eff_tc.atoms
                 )
                 if has_recovery:

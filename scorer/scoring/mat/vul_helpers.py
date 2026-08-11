@@ -2,10 +2,11 @@
 
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition, declaration_payload
+from model.card import Card, Effect, TriggerCondition, declaration_payload, ROW_MAIN
 from utils import clamp
 
 from ._common import _profile_opponent
+from database.card_db import TYPE_PENDULUM
 
 def evaluate_self_departure_vulnerability(card: Card) -> float:
     """
@@ -17,7 +18,7 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
     departure_predictability = 1.0
 
     # 扫描C的效果，检测自身回手/送墓/除外模式
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         effect_text = getattr(effect, 'effect_text', '') or ''
 
         # 模式1：结束阶段回手（灵魂怪兽/Spirit-like）
@@ -67,7 +68,7 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
     # 1. 离场后是否有"死后遗产"（如衍生物）→ 降低时间脆弱性
     if departure_timing == "END_PHASE":
         token_value_sum = 0.0
-        for effect in card.effects:
+        for effect in card.ceffects[ROW_MAIN]:
             for atom in effect.atoms:
                 if atom.type == "SS_TOKEN":
                     token_value_sum += getattr(atom, 'base_value', 1.3)
@@ -76,12 +77,12 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
             wait_strategy_value *= discount
 
     # 2. 高ATK加速对手的"去除需求"
-    if card.atk and card.atk >= 2500:
+    if card.catk and card.catk >= 2500:
         wait_strategy_value *= 0.75
 
     # 2b. 低ATK反向修正：ATK<1500时对手更倾向于直接战破而非等待
-    if card.atk is not None and card.atk < 1500:
-        atk_low_correction = 1.0 + (1500 - card.atk) / 1500.0 * 0.25
+    if card.catk is not None and card.catk < 1500:
+        atk_low_correction = 1.0 + (1500 - card.catk) / 1500.0 * 0.25
         wait_strategy_value *= atk_low_correction
 
     # 3. ISD——出场成本越低，被回手后越不亏
@@ -142,7 +143,7 @@ def _calc_pendulum_matchup_factor(card: Card, opp: list[Card]) -> float | None:
 
     返回: pendulum_matchup_factor ∈ [0.8, 1.2]，非灵摆卡返回None
     """
-    if card.pendulum_scale is None:
+    if not (card.ctype & TYPE_PENDULUM):
         return None
 
     profile = _profile_opponent(opp)
@@ -161,7 +162,7 @@ def _calc_pendulum_matchup_factor(card: Card, opp: list[Card]) -> float | None:
     has_gy_hate = any(
         ("墓地" in (e.effect_text + e.condition_text) and
          ("除外" in e.effect_text or "不能" in e.effect_text))
-        for c in opp for e in c.effects
+        for c in opp for e in c.ceffects[ROW_MAIN]
     )
     if has_gy_hate:
         factor += 0.05  # 额外免疫溢价
@@ -170,7 +171,7 @@ def _calc_pendulum_matchup_factor(card: Card, opp: list[Card]) -> float | None:
     has_maxx_c_like = any(
         "抽" in (e.effect_text + e.condition_text) and
         "特殊召唤" in (e.effect_text + e.condition_text)
-        for c in opp for e in c.effects if e.spell_speed >= 2
+        for c in opp for e in c.ceffects[ROW_MAIN] if e.spell_speed >= 2
     )
     if has_maxx_c_like:
         factor -= 0.10  # 对手有召唤响应型手坑→额外惩罚

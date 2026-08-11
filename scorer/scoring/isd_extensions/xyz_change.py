@@ -1,7 +1,7 @@
 """isd_extensions.xyz_change — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 from database.card_db import TYPE_XYZ
 import re
 
@@ -14,7 +14,7 @@ _XYZ_CHANGE_PATTERNS = [
 
 def _has_xyz_change_path(card: Card) -> bool:
     """检测卡片是否具有叠放召唤替代路径（spec正则匹配）"""
-    text = (card.effect_text or '') + (card.pendulum_effect or '')
+    text = (card.cdesc or '') + (card.cpend or '')
     for pattern in _XYZ_CHANGE_PATTERNS:
         if pattern.search(text):
             return True
@@ -34,7 +34,7 @@ def apply_use_restriction_with_xyz_change_exemption(card: Card, deck: list[Card]
     """
     if not _has_xyz_change_path(card):
         return
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         if effect.trigger_condition == TriggerCondition.USE_RESTRICTION:
             if '超量素材' in effect.effect_text or 'XYZ素材' in effect.effect_text:
                 # Stack summon bypasses material restriction
@@ -42,11 +42,11 @@ def apply_use_restriction_with_xyz_change_exemption(card: Card, deck: list[Card]
                 effect.isd_modifier = 'XYZ_CHANGE_EXEMPT'
     # 同时检查反向：如果C是"被叠放"的目标（底下的怪兽）
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
         if _has_xyz_change_path(other):
             # other可以在card上叠放→card的USE_RESTRICTION同样豁免
-            for effect in card.effects:
+            for effect in card.ceffects[ROW_MAIN]:
                 if effect.trigger_condition == TriggerCondition.USE_RESTRICTION:
                     if '超量素材' in effect.effect_text or 'XYZ素材' in effect.effect_text:
                         effect.isd_modifier = 'BEING_STACKED_BY_XYZ_CHANGE'
@@ -75,12 +75,12 @@ def xyz_change_path_bonus(card: Card, deck: list[Card]) -> float:
 def counter_atk_estimate(card: Card, deck: list[Card]) -> float:
     has_counter_atk = any(
         re.search(r'攻击力.*指示物', e.effect_text)
-        for e in card.effects
+        for e in card.ceffects[ROW_MAIN]
     )
     if not has_counter_atk: return 0.0
     # 期望3个指示物 × 典型每指示物300ATK = 900额外ATK
     counter_support = sum(1 for c in deck if any(
-        a.type == 'COUNTER_PLACE' for eff in c.effects for a in eff.atoms
+        a.type == 'COUNTER_PLACE' for eff in c.ceffects[ROW_MAIN] for a in eff.atoms
     ))
     expected_counters = min(3 + counter_support * 0.5, 6)
     return expected_counters * 0.3  # 每指示物≈0.3 ATK归一化值
@@ -90,13 +90,13 @@ def counter_atk_estimate(card: Card, deck: list[Card]) -> float:
 
 def xyz_overlay_alternative_isd(card: Card, deck: list[Card]) -> float:
     """超量怪兽可以通过叠放在同阶级怪兽上来出场（混沌超量等）"""
-    if not (card.card_type & TYPE_XYZ): return 0.0
+    if not (card.ctype & TYPE_XYZ): return 0.0
     bonus = 0.0
     for other in deck:
-        if other.card_type & TYPE_XYZ:
-            if other.rank == card.rank:
+        if other.ctype & TYPE_XYZ:
+            if other.crank == card.crank:
                 bonus += 0.6
-            elif other.rank and card.rank and abs(other.rank - card.rank) == 1:
+            elif other.crank and card.crank and abs(other.crank - card.crank) == 1:
                 bonus += 0.3  # 阶级差1的叠放（如升阶魔法）
     return min(bonus, 2.0)
 

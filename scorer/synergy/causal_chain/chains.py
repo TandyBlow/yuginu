@@ -2,7 +2,7 @@
 
 from typing import Optional, List
 from dataclasses import dataclass, field
-from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge
+from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 
@@ -42,9 +42,9 @@ def _dfs_chain(current: Card, target: Card,
     if len(path) >= max_depth:
         return
     
-    visited.add(current.name)
-    
-    for eff in current.effects:
+    visited.add(current.cname)
+
+    for eff in current.ceffects[ROW_MAIN]:
         for atom in eff.atoms:
             at = atom.type or ""
             event = ATOM_TO_EVENT.get(at)
@@ -52,11 +52,11 @@ def _dfs_chain(current: Card, target: Card,
                 continue
             
             # 查找：target中是否有监听此事件的effect
-            for t_eff in target.effects:
+            for t_eff in target.ceffects[ROW_MAIN]:
                 tc_name = t_eff.trigger_condition.name if hasattr(t_eff.trigger_condition, 'name') else ""
                 if tc_name == event:
                     # 找到一条直达链
-                    new_path = path + [(current.name, at, target.name)]
+                    new_path = path + [(current.cname, at, target.cname)]
                     chains.append(new_path)
                     
                     # 继续深层搜索：target的产出是否能继续触发其他卡？
@@ -66,9 +66,9 @@ def _dfs_chain(current: Card, target: Card,
                             if t_event:
                                 # target的产出触发更远的目标
                                 # (此处简化：仅记录不继续递归)
-                                chains.append(new_path + [(target.name, t_atom.type or "", "(further)")])
+                                chains.append(new_path + [(target.cname, t_atom.type or "", "(further)")])
     
-    visited.discard(current.name)
+    visited.discard(current.cname)
 
 
 _per_card_loop_cache: dict[frozenset, dict[str, float]] = {}
@@ -76,7 +76,7 @@ _per_card_loop_cache: dict[frozenset, dict[str, float]] = {}
 
 def _get_loop_bonus_map(deck: list[Card]) -> dict[str, float]:
     """按卡组缓存 calculate_loop_bonus_per_card 结果（每卡组只算一次）"""
-    key = frozenset(c.name for c in deck)
+    key = frozenset(c.cname for c in deck)
     if key not in _per_card_loop_cache:
         _per_card_loop_cache[key] = calculate_loop_bonus_per_card(deck)
     return _per_card_loop_cache[key]
@@ -92,7 +92,7 @@ def calculate_chain_bonus(card: Card, deck: list[Card], max_depth: int = 3) -> f
     非环中卡返回 0。
     """
     loop_map = _get_loop_bonus_map(deck)
-    return loop_map.get(card.name, 0.0)
+    return loop_map.get(card.cname, 0.0)
 
 
 # ===== P54-ARCH-2: 资源循环闭合环检测 =====
@@ -109,5 +109,5 @@ def _get_new_state(card: Card, ti_match: 'TiMatchResult') -> str:
         资源状态字符串（如 CARD_IN_GY, CARD_ACTIVATED 等）
     """
     if ti_match and ti_match.is_match:
-        return f"{card.name}_ACTIVATED"
-    return f"{card.name}_IDLE"
+        return f"{card.cname}_ACTIVATED"
+    return f"{card.cname}_IDLE"

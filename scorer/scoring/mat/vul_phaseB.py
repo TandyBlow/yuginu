@@ -14,25 +14,25 @@ def _vul_phaseB(card, opp, profile, ctx, score):
         elif card.def_value and card.def_value >= 2000: score += 0.7
 
     # 4. 抗性
-    for e in card.ceffects:
+    for e in card.ceffects[ROW_MAIN]:
         for a in e.atoms:
             at = a.type or ""
             if "IMMUNE" in at: score += 0.8
 
     # 5. 代破
-    has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.ceffects)
+    has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.ceffects[ROW_MAIN])
     if has_sub: score += 1.0
 
     # P47新增·FIX-5·自愿牺牲VUL修正（self_sacrifice_vul_modifier）
     # 当C的代破动作是自身解放/送墓/除外时，C的脆弱性因自愿牺牲倾向而获得正向修正
     self_sacrifice_vul_modifier = 0.0
     sacrifice_subtypes = {"DESTROY_SUBSTITUTE_SEND_SELF", "DESTROY_SUBSTITUTE_TRIBUTE_SELF", "DESTROY_SUBSTITUTE_BANISH_SELF", "DESTROY_SUBSTITUTE_DETACH"}
-    for e in card.ceffects:
+    for e in card.ceffects[ROW_MAIN]:
         for a in e.atoms:
             if a.type in sacrifice_subtypes:
                 # 检测因果链：代破动作 → 触发C的另一正面效果
                 casual_chain_detected = False
-                for other in card.ceffects:
+                for other in card.ceffects[ROW_MAIN]:
                     if other is e:
                         continue
                     if a.type == "DESTROY_SUBSTITUTE_TRIBUTE_SELF" and other.trigger_condition == TriggerCondition.ON_TRIBUTED:
@@ -52,7 +52,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
         score = min(10.0, score)
 
     # P47-SYSFIX-GAP13: 光环怪兽死亡连锁反应——C是光环怪兽时，死亡影响全队
-    for e in card.ceffects:
+    for e in card.ceffects[ROW_MAIN]:
         if e.trigger_condition == TriggerCondition.PASSIVE:
             for a in e.atoms:
                 if a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
@@ -79,7 +79,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
         if any(card.ceffects):
             best_val = -1.0
             best_tc = None
-            for e in card.ceffects:
+            for e in card.ceffects[ROW_MAIN]:
                 for a in e.atoms:
                     if a.base_value > best_val:
                         best_val = a.base_value
@@ -104,7 +104,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
         else:
             # 检查C在墓地中是否有保护效果
             has_gy_protection = False
-            for e in card.ceffects:
+            for e in card.ceffects[ROW_MAIN]:
                 for a in e.atoms:
                     if a.type and (a.type.startswith("DESTROY_SUBSTITUTE") or a.type in ("BANISH_IMMUNE", "IMMUNE_ACTIVATED_EFFECTS")):
                         if hasattr(e, 'activation_source') and e.activation_source == 'GY':
@@ -123,7 +123,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
             # 有效果在墓地中发动的怪兽→对手更谨慎
             has_grave_activate = any(
                 hasattr(e, 'activation_source') and e.activation_source == 'GY'
-                for e in card.ceffects
+                for e in card.ceffects[ROW_MAIN]
             )
             if has_grave_activate:
                 base_gy_threat *= 0.7  # 对手不敢随意送墓

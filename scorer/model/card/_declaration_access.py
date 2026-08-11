@@ -14,7 +14,7 @@ from ._dataclass_card import ROW_DECLARATION
 
 def _declaration_effect(card):
     """定位卡级声明 Effect：ceffects[0][0]（行0=效果外原子，恒一列）。未解析卡行0为空→None。"""
-    if card.ceffects and card.ceffects[ROW_DECLARATION]:
+    if card.ceffects[ROW_DECLARATION]:
         return card.ceffects[ROW_DECLARATION][0]
     return None
 

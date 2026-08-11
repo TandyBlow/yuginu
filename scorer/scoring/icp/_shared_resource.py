@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import List
 
 from model.card import (
-    Card, TriggerCondition,
+    Card, TriggerCondition, ROW_MAIN,
 )
 from database.card_db import TYPE_XYZ
 from utils import clamp
@@ -27,9 +27,9 @@ def detect_shared_resource_pools(card: Card) -> List[SharedResourcePool]:
     pools = []
 
     # 1. 超量素材池
-    if card.card_type & TYPE_XYZ:
+    if card.ctype & TYPE_XYZ:
         detach_effects = []
-        for effect in card.effects:
+        for effect in card.ceffects[ROW_MAIN]:
             for cost in effect.costs:
                 if cost.type in ("COST_DETACH_XYZ_MATERIAL", "COST_DETACH_XYZ_MATERIAL_MULTI"):
                     detach_effects.append(effect.id)
@@ -44,7 +44,7 @@ def detect_shared_resource_pools(card: Card) -> List[SharedResourcePool]:
 
     # 2. 指示物池
     counter_effects_by_name = {}
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         for cost in effect.costs:
             if cost.type == "COST_REMOVE_COUNTERS":
                 counter_name = cost.counter_name
@@ -67,9 +67,9 @@ def detect_shared_resource_pools(card: Card) -> List[SharedResourcePool]:
 def _shared_resource_penalty(card: Card) -> float:
     """检测共享资源池竞争并计算惩罚"""
     # 超量素材池
-    if card.card_type & TYPE_XYZ:
+    if card.ctype & TYPE_XYZ:
         detach_count = sum(
-            1 for eff in card.effects
+            1 for eff in card.ceffects[ROW_MAIN]
             for cost in eff.costs
             if cost.type == "COST_DETACH_XYZ_MATERIAL"
         )
@@ -79,7 +79,7 @@ def _shared_resource_penalty(card: Card) -> float:
 
     # 指示物池检测
     counter_effects = {}
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
             if cost.type == "COST_REMOVE_COUNTERS" and hasattr(cost, 'counter_name'):
                 cn = cost.counter_name
@@ -89,14 +89,14 @@ def _shared_resource_penalty(card: Card) -> float:
             return 0.2 * len(eff_ids)
 
     # P47-FIX-5: 代破自愿牺牲 VUL 反向修正
-    has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.effects)
+    has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.ceffects[ROW_MAIN])
     if has_sub:
         return -0.3  # 代破可主动牺牲→VUL改善（不脆弱）
 
     # P47-SYSFIX-GAP14: PASSIVE光环怪兽的存活依赖性——
     # 当C有授予型PASSIVE保护效果时，C自身的脆弱性反向约束保护的有效持续时间
     # 此惩罚在ICP计算中通过VUL联动体现（见_calculate_effect_icp中的PASSIVE survival_VUL）
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         if eff.trigger_condition == TriggerCondition.PASSIVE:
             for a in eff.atoms:
                 if a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
@@ -116,7 +116,7 @@ def apply_shared_resource_penalty(icp_raw: float, card: Card, pools: List[Shared
     """
     penalty = 0.0
     for pool in pools:
-        consuming_effects = [e for e in card.effects if e.id in pool.consuming_effects]
+        consuming_effects = [e for e in card.ceffects[ROW_MAIN] if e.id in pool.consuming_effects]
         if len(consuming_effects) < 2:
             continue
         # 按价值排序，最优效果全额，其余35%

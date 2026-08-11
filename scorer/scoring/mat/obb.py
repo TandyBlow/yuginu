@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from utils import clamp
 
 from .obb_loop import _obb_break_loop
@@ -21,9 +21,9 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
     for o_j in opp:
         cs = 0.0
         for o_k in opp:
-            if o_k.name == o_j.name:
+            if o_k.cname == o_j.cname:
                 continue
-            for e in o_k.effects:
+            for e in o_k.ceffects[ROW_MAIN]:
                 full_text = e.condition_text + e.effect_text
                 for a in e.atoms:
                     at = a.type or ""
@@ -31,34 +31,34 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
                     if at == "SEARCH_EXACT_NAME" and a.scopes_groups:
                         for sg in (a.scopes_groups or []):
                             sv = sg.value if hasattr(sg, 'value') else str(sg)
-                            if sv == o_j.name:
+                            if sv == o_j.cname:
                                 cs += 3.0
                     # 检索字段
-                    if at in ("SEARCH_ARCHETYPE", "SEARCH_ANY_CARD") and o_j.archetypes:
-                        for arch in o_j.archetypes:
+                    if at in ("SEARCH_ARCHETYPE", "SEARCH_ANY_CARD") and o_j.carchetypes:
+                        for arch in o_j.carchetypes:
                             if arch in full_text:
                                 cs += 2.0
                                 break
                     # 需要作为素材/条件
                     if at.startswith("SS_") and a.scopes_groups:
                         for sg in (a.scopes_groups or []):
-                            if o_j.name in str(sg):
+                            if o_j.cname in str(sg):
                                 cs += 2.0
                     # 从墓地特殊召唤
                     if at in ("SS_FROM_GY", "SS_SELF_FROM_GY") and a.scopes_groups:
                         for sg in (a.scopes_groups or []):
-                            if o_j.name in str(sg):
+                            if o_j.cname in str(sg):
                                 cs += 1.0
                 # 效果文本中出现卡名
-                if o_j.name in full_text:
+                if o_j.cname in full_text:
                     cs += 1.0
-        core_scores[o_j.name] = cs
+        core_scores[o_j.cname] = cs
 
     # ===== 2. 收集C的所有去除/无效原子（含scope信息）=====
     c_removal_atoms: list[tuple[str, object, object]] = []  # (type, atom, effect)
     c_negate_atoms: list[tuple[str, object, object]] = []
     c_has_non_target = False
-    for e in card.effects:
+    for e in card.ceffects[ROW_MAIN]:
         for a in e.atoms:
             at = a.type or ""
             if at in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "SPIN_TO_BOTTOM",
@@ -78,7 +78,7 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         r'由对方(?:选择|挑选)',
         r'对方(?:把|将).{0,10}自身选',
     ]
-    _all_text = ' '.join(e.condition_text + e.effect_text for e in card.effects)
+    _all_text = ' '.join(e.condition_text + e.effect_text for e in card.ceffects[ROW_MAIN])
     _mat_opponent_self_select = any(
         bool(re.search(pattern, _all_text))
         for pattern in _mat_self_select_patterns
@@ -113,37 +113,37 @@ def _obb_tail(card, opp, profile, ctx, obb_score):
     # ATK lone_attacker_discount / 超高ATK
     has_attack_restriction_aura = any(
         a.type == 'NEGATIVE_AURA' and a.aura_type == 'CANNOT_ATTACK'
-        for e in card.effects for a in e.atoms
+        for e in card.ceffects[ROW_MAIN] for a in e.atoms
     )
     atk_mult = 1.0
     if has_attack_restriction_aura:
         lone_attacker_discount = 0.75
-        if card.atk and card.atk >= 3000:
+        if card.catk and card.catk >= 3000:
             lone_attacker_discount = 0.85
-        elif card.atk and card.atk >= 2500:
+        elif card.catk and card.catk >= 2500:
             lone_attacker_discount = 0.80
         atk_mult = lone_attacker_discount
     opp_max_atk = profile["max_atk"]
-    if card.atk and card.atk >= opp_max_atk:
+    if card.catk and card.catk >= opp_max_atk:
         score += 1.0 * atk_mult
-        if card.atk >= 8000:
+        if card.catk >= 8000:
             score += 2.0
-        elif card.atk >= 5000:
+        elif card.catk >= 5000:
             score += 1.5
-    elif card.atk and card.atk >= 2500:
+    elif card.catk and card.catk >= 2500:
         score += 0.5
 
-    has_piercing = any(a.type == "PIERCING_DAMAGE" for e in card.effects for a in e.atoms)
+    has_piercing = any(a.type == "PIERCING_DAMAGE" for e in card.ceffects[ROW_MAIN] for a in e.atoms)
     if has_piercing:
         score += 0.5
     if profile["floodgates"] >= 2:
         score -= 0.5
     if profile["floodgates"] >= 4:
         score -= 1.0
-    has_direct = any(a.type == "DIRECT_ATTACK" for e in card.effects for a in e.atoms)
+    has_direct = any(a.type == "DIRECT_ATTACK" for e in card.ceffects[ROW_MAIN] for a in e.atoms)
     if has_direct:
         score += 0.3
-    has_multi = any(a.type == "MULTI_ATTACK" for e in card.effects for a in e.atoms)
+    has_multi = any(a.type == "MULTI_ATTACK" for e in card.ceffects[ROW_MAIN] for a in e.atoms)
     if has_multi:
         score += 0.5
 

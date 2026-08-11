@@ -4,7 +4,7 @@ from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -20,7 +20,7 @@ def _score_tribute_fodder(card, deck, roles, base):
         base -= _OTHER_ROLE_SCORES.get("TributeFodder", 1.2)
 
         # 提取TRIBUTE_SUBSTITUTE_DOUBLE原子的倍率（默认2）
-        tf_all_atoms = [a for e in card.effects for a in e.atoms]
+        tf_all_atoms = [a for e in card.ceffects[ROW_MAIN] for a in e.atoms]
         tribute_count = 2
         for a in tf_all_atoms:
             if a.type == "TRIBUTE_SUBSTITUTE_DOUBLE":
@@ -42,20 +42,20 @@ def _score_tribute_fodder(card, deck, roles, base):
             for a in tf_all_atoms
         ) or any(
             e.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
-            for e in card.effects
+            for e in card.ceffects[ROW_MAIN]
         )
         if has_self_ss_fodder:
             base_bonus *= 1.5  # 自跳后立即充当祭品，战略价值倍增
 
         # D中上级怪兽密度：无"被服务对象"则此角色价值缩水
-        lv5plus_count = sum(1 for c in deck if c.card_type & TYPE_MONSTER and c.level is not None and c.level >= 5)
+        lv5plus_count = sum(1 for c in deck if c.ctype & TYPE_MONSTER and c.clevel is not None and c.clevel >= 5)
         if lv5plus_count < 2:
             base_bonus *= 0.3  # 几乎无人利用此属性
         elif lv5plus_count < 4:
             base_bonus *= 0.7
 
         # Count-based scoring
-        tf_role_count = _count_cards_with_role(deck, "TributeFodder", exclude_name=card.name)
+        tf_role_count = _count_cards_with_role(deck, "TributeFodder", exclude_name=card.cname)
         if tf_role_count == 0:
             base += base_bonus
         elif tf_role_count <= 2:

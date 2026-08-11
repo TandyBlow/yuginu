@@ -4,7 +4,7 @@ import re
 from typing import List, Optional
 
 from model.card import (
-    Card, Effect, TriggerCondition, CostAtom,
+    Card, Effect, TriggerCondition, CostAtom, ROW_MAIN,
 )
 
 
@@ -19,7 +19,7 @@ def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
     """
     from probability_tables import DURATION_MODIFIERS
     total_penalty = 0.0
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         if effect.trigger_condition != TriggerCondition.USE_RESTRICTION:
             continue
         text = effect.effect_text
@@ -34,9 +34,9 @@ def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
         conflict = 0.0
         if deck:
             for other in deck:
-                if other.name == card.name:
+                if other.cname == card.cname:
                     continue
-                for o_eff in other.effects:
+                for o_eff in other.ceffects[ROW_MAIN]:
                     tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ''
                     if tc_name in ("SUMMON_RULE", "RITUAL_CONDITION"):
                         continue
@@ -59,7 +59,7 @@ def _resource_conversion_bonus(card: Card) -> float:
     """付出→收益链条的投入产出比"""
     has_self_destruct = False
     has_grave_trigger = False
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         tc_name = eff.trigger_condition.name if hasattr(eff.trigger_condition, 'name') else ""
         if tc_name in ("ON_SUMMON", "ON_NORMAL_SUMMON"):
             if any(a.type == "DESTROY" for a in eff.atoms) and eff.is_mandatory:
@@ -71,7 +71,7 @@ def _resource_conversion_bonus(card: Card) -> float:
         input_cost = 1.0 + 1.5  # 手卡 + 通召权
         output_value = sum(
             sum(a.base_value for a in eff.atoms)
-            for eff in card.effects
+            for eff in card.ceffects[ROW_MAIN]
             if eff.trigger_condition.name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
         )
         net_efficiency = output_value / max(input_cost, 0.5)
@@ -101,7 +101,7 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
     模式3: 召唤限制→召唤触发失效
     """
     penalty = 0.0
-    for i, ei in enumerate(card.effects):
+    for i, ei in enumerate(card.ceffects[ROW_MAIN]):
         # 收集ei的锁类型
         ei_lock_types = {lock.lock_type for lock in ei.self_lock if lock.scope != 'OPPONENT_ONLY'}
         has_activation_lock = bool(ei_lock_types & {
@@ -118,13 +118,13 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
             # ===== 模式1: 攻击限制→攻击宣言触发失效 =====
             # SELF_BEHAVIOR_RESTRICTION（条件性不能攻击）
             if a.type == 'SELF_BEHAVIOR_RESTRICTION':
-                for j, ej in enumerate(card.effects):
+                for j, ej in enumerate(card.ceffects[ROW_MAIN]):
                     if i == j: continue
                     if ej.trigger_condition.name == 'ON_ATTACK_DECLARED':
                         penalty += 0.15
             # NEGATIVE_AURA（不能攻击）→同样封锁攻击触发
             if a.type == 'NEGATIVE_AURA':
-                for j, ej in enumerate(card.effects):
+                for j, ej in enumerate(card.ceffects[ROW_MAIN]):
                     if i == j: continue
                     if ej.trigger_condition.name == 'ON_ATTACK_DECLARED':
                         penalty += 0.2
@@ -137,14 +137,14 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
             'CONDITIONAL_IGNITION_FROM_BANISH', 'CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE'
         }
         if has_activation_lock:
-            for j, ej in enumerate(card.effects):
+            for j, ej in enumerate(card.ceffects[ROW_MAIN]):
                 if i == j: continue
                 if ej.trigger_condition.name in blocked_effect_triggers:
                     penalty += 0.30
         # 额外检测: SELF_BEHAVIOR_RESTRICTION涉及'不能发动效果'变体（sub_type=SELF_CANNOT_ACTIVATE）
         for a in ei.atoms:
             if a.type == 'SELF_BEHAVIOR_RESTRICTION' and a.sub_type == 'SELF_CANNOT_ACTIVATE':
-                for j, ej in enumerate(card.effects):
+                for j, ej in enumerate(card.ceffects[ROW_MAIN]):
                     if i == j: continue
                     if ej.trigger_condition.name in blocked_effect_triggers:
                         penalty += 0.25
@@ -154,7 +154,7 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
             'ON_SUMMON', 'ON_SPECIAL_SUMMON', 'ON_NORMAL_SUMMON', 'ON_FLIP_SUMMON'
         }
         if has_summon_lock:
-            for j, ej in enumerate(card.effects):
+            for j, ej in enumerate(card.ceffects[ROW_MAIN]):
                 if i == j: continue
                 if ej.trigger_condition.name in blocked_summon_triggers:
                     penalty += 0.40  # 召唤方式被封锁→完全无法触发

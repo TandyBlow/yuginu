@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 import re
 
 def summon_rule_cost_feasibility(card: Card, deck: list[Card] | None = None) -> float:
@@ -20,7 +20,7 @@ def summon_rule_cost_feasibility(card: Card, deck: list[Card] | None = None) -> 
     - 文本型（无具体数值）→ feasibility=0.50
     """
     worst = 1.0
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
             if cost.type == "COST_TRIBUTE_THRESHOLD" and cost.threshold_converge is not None:
                 tc = cost.threshold_converge
@@ -37,7 +37,7 @@ def summon_rule_cost_feasibility(card: Card, deck: list[Card] | None = None) -> 
                 # P50-FIX-10: feasibility基于D中目标卡密度
                 if deck is not None and cost.scope and cost.scope.scope_type == "EXACT_NAME":
                     target_name = cost.scope.value
-                    count_in_D = sum(1 for c in deck if c.name == target_name)
+                    count_in_D = sum(1 for c in deck if c.cname == target_name)
                     # 密度映射：0→0.0, 1→0.33, 2→0.67, 3+→1.0
                     density_feasibility = {0: 0.0, 1: 0.33, 2: 0.67}.get(min(count_in_D, 3), 1.0)
                     feasibility = max(density_feasibility, 0.01)
@@ -71,10 +71,10 @@ def summon_rule_cost_ease(card: Card, deck: list[Card]) -> float:
     # D中ATK≥2500怪兽数
     high_atk_count = 0
     # D中怪兽总数
-    total_monsters = sum(1 for m in deck if m.card_type & TYPE_MONSTER)
+    total_monsters = sum(1 for m in deck if m.ctype & TYPE_MONSTER)
     
     for other in deck:
-        effect_text = (getattr(other, 'desc', '') or other.effect_text or '')
+        effect_text = (getattr(other, 'desc', '') or other.cdesc or '')
         
         # 检测增加通召权
         if _re.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤|召唤(?:手续|条件)不需要)', effect_text):
@@ -85,7 +85,7 @@ def summon_rule_cost_ease(card: Card, deck: list[Card]) -> float:
             # 检查是否已通过原子提取为TRIBUTE_SUBSTITUTE_DOUBLE
             has_sub_atom = any(
                 a.type == 'TRIBUTE_SUBSTITUTE_DOUBLE'
-                for eff in other.effects for a in eff.atoms
+                for eff in other.ceffects[ROW_MAIN] for a in eff.atoms
             )
             if not has_sub_atom:
                 # 未提取但文本匹配，仍计入
@@ -97,13 +97,13 @@ def summon_rule_cost_ease(card: Card, deck: list[Card]) -> float:
             # 检查是否有SS_TOKEN原子
             has_token_atom = any(
                 a.type == 'SS_TOKEN'
-                for eff in other.effects for a in eff.atoms
+                for eff in other.ceffects[ROW_MAIN] for a in eff.atoms
             )
             if has_token_atom:
                 token_produce_count += 1
         
         # 高ATK怪兽
-        if hasattr(other, 'atk') and other.atk is not None and other.atk >= 2500:
+        if hasattr(other, 'catk') and other.catk is not None and other.catk >= 2500:
             high_atk_count += 1
     
     # P53-FIX-4 公式

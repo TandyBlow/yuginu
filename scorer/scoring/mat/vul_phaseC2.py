@@ -3,7 +3,7 @@
 from database.card_db import TYPE_TRAP
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_COUNTER, TYPE_CONTINUOUS
 from utils import clamp
 
@@ -22,14 +22,14 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
     }
     has_trigger_wait = any(
         e.trigger_condition in trigger_vul_triggers
-        for e in card.effects
+        for e in card.ceffects[ROW_MAIN]
     )
     if has_trigger_wait:
         # 手牌破坏威胁估算
         hand_wait_vul = 0.0
         deck_size = max(len(opp), 40)
         for o_card in opp:
-            for o_eff in o_card.effects:
+            for o_eff in o_card.ceffects[ROW_MAIN]:
                 full_ot = o_eff.condition_text + o_eff.cost_text + o_eff.effect_text
                 # 检测手牌破坏效果
                 if any(kw in full_ot for kw in ['丢弃对方手卡', '确认对方手卡并选1张丢弃', '随机丢弃', '手卡随机丢弃', '手卡.*丢弃']):
@@ -42,8 +42,8 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
 
         # 窗口存活概率折扣
         window_survival = 0.85  # 默认窗口大概率能存活到事件发生
-        ritual_found = any(e.trigger_condition == TriggerCondition.ON_RITUAL_SUMMON for e in card.effects)
-        synchro_found = any(e.trigger_condition == TriggerCondition.ON_SYNCHRO_SUMMON for e in card.effects)
+        ritual_found = any(e.trigger_condition == TriggerCondition.ON_RITUAL_SUMMON for e in card.ceffects[ROW_MAIN])
+        synchro_found = any(e.trigger_condition == TriggerCondition.ON_SYNCHRO_SUMMON for e in card.ceffects[ROW_MAIN])
         if ritual_found:
             window_survival = 0.70  # 仪式召唤窗口最窄
         elif synchro_found:
@@ -56,11 +56,11 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
     # 陷阱卡在发动前需盖放在场上至少一个回合，此间面临被对方魔陷破坏的风险
     # spec §6.3: 逐对手卡O_j计算threat_val = O_j在O中的投入数 / deck_size × 5
     # 然后根据去除卡的类型调整威胁值
-    if card.card_type & TYPE_TRAP:
+    if card.ctype & TYPE_TRAP:
         backrow_threat = 0.0
         deck_size = max(len(opp), 40)
         for o_card in opp:
-            for o_eff in o_card.effects:
+            for o_eff in o_card.ceffects[ROW_MAIN]:
                 for o_a in o_eff.atoms:
                     if not o_a.type:
                         continue
@@ -91,14 +91,14 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
                     backrow_threat += threat_val
 
         # 若陷阱卡为反击陷阱（spell_speed=3），可连锁去除发动
-        if card.card_type & TYPE_COUNTER:
+        if card.ctype & TYPE_COUNTER:
             backrow_threat *= 0.3
-        elif card.card_type & TYPE_CONTINUOUS:
+        elif card.ctype & TYPE_CONTINUOUS:
             backrow_threat *= 0.8
 
         # 窄窗口陷阱（如仅伤害步骤可发动）存活概率更低
         has_narrow_window = False
-        for e in card.effects:
+        for e in card.ceffects[ROW_MAIN]:
             tc = e.trigger_constraint
             if (tc is not None and getattr(tc, 'constraint_type', '') == 'OPPONENT_TURN'
                     and e.trigger_condition == TriggerCondition.ON_DAMAGE_STEP):

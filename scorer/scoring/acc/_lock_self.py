@@ -2,7 +2,7 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
 from utils import clamp
 import re
 from ._lock_staples import get_excluded_staples, get_exclusion_degree, calculate_archetype_purity
@@ -72,13 +72,13 @@ def calculate_conflict_ratio(C: Optional[Card], D: List[Card], lock_type: str, l
     if lock_type == 'LOCK_SS_ONLY_ATTRIBUTE' and lock_attribute:
         non_matching = sum(
             1 for c in D
-            if c.attribute and c.attribute != lock_attribute
+            if c.cattr and lock_attribute not in c.cattr
         )
         return non_matching / len(D)
     if lock_type == 'LOCK_SS_ONLY_ARCHETYPE' and lock_attribute:
         non_matching = sum(
             1 for c in D
-            if not c.archetypes or lock_attribute not in c.archetypes
+            if not c.carchetypes or lock_attribute not in c.carchetypes
         )
         return non_matching / len(D)
     if lock_type in ('LOCK_SS_ONLY_RACE', 'LOCK_SS_ONLY_TYPE'):
@@ -91,7 +91,7 @@ def _calculate_lock_opportunity_cost(card: Card, deck: List[Card]) -> float:
     对card所有自肃分别计算机会成本后累加。
     """
     total_cost = 0.0
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for lock in eff.self_lock:
             if lock.scope == 'OPPONENT_ONLY':
                 continue

@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -27,11 +27,11 @@ def estimate_expected_targets(effect, location, deck):
     target_info_list = []
     for c in deck:
         info = {
-            'card_name': c.name,
-            'race': c.race,
-            'attribute': c.attribute,
-            'level': c.level,
-            'archetype': list(c.archetypes)[0] if c.archetypes else '',
+            'card_name': c.cname,
+            'race': c.crace,
+            'attribute': c.cattr,
+            'level': c.clevel,
+            'archetype': list(c.carchetypes)[0] if c.carchetypes else '',
             'card_type': c.card_type_name,
         }
         # 检查effect的scope（取第一个有效scope组）
@@ -97,7 +97,7 @@ def calculate_active_utilization_synergy(card, deck):
     if not deck:
         return 0.0
 
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
             # 1. 确定cost产生的"可利用目标"的位置
             target_location = get_cost_target_location(cost)
@@ -105,9 +105,9 @@ def calculate_active_utilization_synergy(card, deck):
 
             # 2. 搜索D中所有可利用该位置目标的IGNITION/CONDITIONAL_IGNITION_FROM_*效果
             for other in deck:
-                if other.name == card.name:
+                if other.cname == card.cname:
                     continue
-                for o_eff in other.effects:
+                for o_eff in other.ceffects[ROW_MAIN]:
                     # 检测X是否有以该位置为source_location的效果
                     if not effect_uses_location_as_source(o_eff, target_location):
                         continue

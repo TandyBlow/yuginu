@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -47,14 +47,14 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     if combo_paths:
         from synergy.combo_search import combo_bonus_for_card
         # combo_paths is a ComboSearchResult object
-        combo_bonus = combo_bonus_for_card(card.name, combo_paths)
+        combo_bonus = combo_bonus_for_card(card.cname, combo_paths)
 
     # P28-ISSUE-5: 链接箭头自我利用自协同 bonus（§5.7 SYN聚合公式）
     # 若 card 是链接怪兽且有 link_arrows，且某个 Effect 使用了 SPATIAL=LINKED_ZONE
     # → 该效果利用了 card 自己创造的链接区域，形成"自协同"（self synergy）
     self_link_zone_synergy = 0.0
-    if card.card_type & TYPE_LINK and card.link_arrows:
-        for eff in card.effects:
+    if card.ctype & TYPE_LINK and card.carrows:
+        for eff in card.ceffects[ROW_MAIN]:
             # 每效果最多 +0.2（§5.7 spec：上限 0.2，避免多效果重复叠加过高）
             eff_bonus = 0.0
             for atom in eff.atoms:
@@ -65,7 +65,7 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
                         for sc in sg
                     )
                     if has_linked_zone:
-                        arrow_count = len(card.link_arrows)
+                        arrow_count = len(card.carrows)
                         eff_bonus += 0.2 * min(arrow_count / 3.0, 1.0)
             self_link_zone_synergy += min(eff_bonus, 0.2)  # per-effect cap at 0.2
 
@@ -76,7 +76,7 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     # sigmoid 使归一化值成为绝对值，不受组内 outlier 影响
     # NS 保留 min-max：分布双峰(0/32-41/68-74)，sigmoid 不适用
     from utils import normalize_to_range
-    all_ns_scores = [_calc_ns(c, deck) for c in deck if c.name != card.name]
+    all_ns_scores = [_calc_ns(c, deck) for c in deck if c.cname != card.cname]
     ti_norm = _sigmoid_normalize_ti(ti)
     to_norm = _sigmoid_normalize_to(to)
     ns_norm = normalize_to_range(ns, all_ns_scores, 0, 3)

@@ -2,15 +2,15 @@
 
 
 from model.card import (
-    Card,
+    Card, ROW_MAIN,
 )
 
 
 def _self_enabling_chain_bonus(card: Card) -> float:
     """cost/effect为另一效果创造触发前提→自足性奖励"""
     bonus = 0.0
-    for i, ei in enumerate(card.effects):
-        for j, ej in enumerate(card.effects):
+    for i, ei in enumerate(card.ceffects[ROW_MAIN]):
+        for j, ej in enumerate(card.ceffects[ROW_MAIN]):
             if i == j: continue
             # cost将自身送去墓地→另一效果trigger=SELF_IN_GY
             for cost in ei.costs:
@@ -35,7 +35,7 @@ def _cost_reuse_bonus(card: Card) -> float:
     """同一笔cost服务多个效果→每额外服务+0.3"""
     bonus = 0.0
     cost_types = {}
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
             cost_types[cost.type] = cost_types.get(cost.type, 0) + 1
     for ct, count in cost_types.items():

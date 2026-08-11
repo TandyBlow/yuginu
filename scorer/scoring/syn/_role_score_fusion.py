@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -23,7 +23,7 @@ def _score_fusion_payout(card, deck, roles, base, bs_component):
         # 先移除R9+阶段已加的flat值（2.0），后续以精确计算替换
         base -= _OTHER_ROLE_SCORES.get("FusionPayout", 2.0)
         payout_type_count = 0
-        for e in card.effects:
+        for e in card.ceffects[ROW_MAIN]:
             if e.trigger_condition == TriggerCondition.ON_FUSION_SUMMON:
                 payout_types = set()
                 for a in e.atoms:
@@ -50,7 +50,7 @@ def _score_fusion_payout(card, deck, roles, base, bs_component):
             fp_component *= 0.85
         
         # --- FusionPayout count-based scoring（ISSUE-8修复·新增）---
-        fp_role_count = _count_cards_with_role(deck, "FusionPayout", exclude_name=card.name)
+        fp_role_count = _count_cards_with_role(deck, "FusionPayout", exclude_name=card.cname)
         if fp_role_count == 0:
             fp_contribution = fp_component
         elif fp_role_count <= 2:
@@ -77,7 +77,7 @@ def _score_link_climber(card, deck, roles, base):
     if "LinkClimber" in roles:
         # 先移除R9+阶段已加的flat值（2.0），后续以精确计算替换
         base -= _OTHER_ROLE_SCORES.get("LinkClimber", 2.0)
-        lr = card.link_rating or 2
+        lr = card.clink or 2
         lc_component = 2.0
         if lr == 1:
             lc_component = 2.5
@@ -105,7 +105,7 @@ def _score_link_climber(card, deck, roles, base):
         if "BoardBreaker" in roles:
             bb_contribution = 0.0
             if "BoardBreaker" in _CORE_ROLES:
-                bb_count = _count_cards_with_role(deck, "BoardBreaker", exclude_name=card.name)
+                bb_count = _count_cards_with_role(deck, "BoardBreaker", exclude_name=card.cname)
                 if bb_count == 0:
                     bb_contribution = 3.0
                 elif bb_count <= 2:
@@ -136,7 +136,7 @@ def _score_link_climber(card, deck, roles, base):
         lc_component *= multiplier
         
         # --- LinkClimber count-based scoring ---
-        lc_role_count = _count_cards_with_role(deck, "LinkClimber", exclude_name=card.name)
+        lc_role_count = _count_cards_with_role(deck, "LinkClimber", exclude_name=card.cname)
         if lc_role_count == 0:
             base += lc_component
         elif lc_role_count <= 2:

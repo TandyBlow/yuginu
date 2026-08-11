@@ -3,7 +3,7 @@
 from database.card_db import TYPE_MONSTER
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_LINK
 from utils import clamp
 
@@ -14,8 +14,8 @@ def _vul_phaseA(card, opp, profile, ctx, score):
     self_destruct_is_mandatory = ctx["self_destruct_is_mandatory"]
     effective_atk = ctx["effective_atk"]
     # 1. ATK脆弱性 —— IGNITION豁免 / P36自毁豁免：跳过
-    if card.card_type & TYPE_MONSTER and card.atk is not None and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
-        atk = effective_atk or card.atk
+    if card.ctype & TYPE_MONSTER and card.catk is not None and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
+        atk = effective_atk or card.catk
         # P37: stat_vul_penalty 只扣不加——高ATK正向项仅存在于 vul_phaseC 的 DEFENSIVE_BURDEN (+2.0/+1.5/+0.8)
         # 本阶段仅保留低ATK脆弱性惩罚与 opp_bigger 惩罚
         if atk < 1000:
@@ -29,11 +29,11 @@ def _vul_phaseA(card, opp, profile, ctx, score):
                 score -= 1.5
 
         # 对手有多少怪兽能战破C（使用有效ATK）
-        opp_bigger = sum(1 for c in opp if c.atk and (effective_atk or card.atk) and c.atk > (effective_atk or card.atk))
+        opp_bigger = sum(1 for c in opp if c.catk and (effective_atk or card.catk) and c.catk > (effective_atk or card.catk))
         score -= opp_bigger * 0.25
 
     # 2. LINK不能守备 (floater豁免) —— IGNITION豁免：跳过
-    is_link = bool(card.card_type & TYPE_LINK)
+    is_link = bool(card.ctype & TYPE_LINK)
     if is_link:
         stat_vul_penalty = 0  # 链接怪兽跳过战斗脆弱性检查（无DEF/守备表示）
         # 链接状态对VUL的动态修正（P22新增）：互相连接/链接状态影响生存能力
@@ -41,7 +41,7 @@ def _vul_phaseA(card, opp, profile, ctx, score):
         has_co_linked_bonus = False
         has_co_linked_battle_protect = False
         if not is_designed_floater and not is_ignition_only:
-            for effect in card.effects:
+            for effect in card.ceffects[ROW_MAIN]:
                 if effect.trigger_condition == TriggerCondition.PASSIVE:
                     for atom in effect.atoms:
                         # 检查scopes_groups含SPATIAL=LINKED_ZONE或LINK_STATE=MUTUAL_LINKED

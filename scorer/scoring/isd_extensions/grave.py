@@ -1,7 +1,7 @@
 """isd_extensions.grave — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 import re
 
 def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
@@ -19,7 +19,7 @@ def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
 
     # 1. 检查C在墓地中是否有保护效果
     has_gy_protection = False
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         # 检查原子级保护（DESTROY_SUBSTITUTE在墓地适用等）
         for a in eff.atoms:
             if a.type == 'DESTROY_SUBSTITUTE':
@@ -73,7 +73,7 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
     由调用方与祭品路径ISD取max。
     """
     max_banished_isd = 0.0
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         tc = eff.trigger_condition
         if tc in (
             TriggerCondition.ON_BANISHED,
@@ -93,11 +93,11 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
                 # §4.1.1: if C has DESTROY_SUBSTITUTE_BANISH_SELF atom → banished_isd = min(10.0, banished_isd × 1.5)
                 has_destroy_sub_banish_self = any(
                     a.type == 'DESTROY_SUBSTITUTE_BANISH_SELF'
-                    for eff2 in card.effects for a in eff2.atoms
+                    for eff2 in card.ceffects[ROW_MAIN] for a in eff2.atoms
                 )
                 has_self_banish_cost = any(
                     c.type in ('COST_BANISH_SELF', 'COST_BANISH_SELF_FROM_FIELD', 'COST_BANISH_SELF_FROM_GY')
-                    for eff2 in card.effects for c in eff2.costs
+                    for eff2 in card.ceffects[ROW_MAIN] for c in eff2.costs
                 )
                 if has_destroy_sub_banish_self or has_self_banish_cost:
                     banished_isd = min(10.0, banished_isd * 1.5)

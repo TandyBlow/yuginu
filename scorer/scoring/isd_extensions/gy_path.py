@@ -1,8 +1,8 @@
 """isd_extensions.gy_path — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
-from database.card_db import TYPE_MONSTER, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from database.card_db import TYPE_MONSTER, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_TUNER
 import re
 
 def _card_has_protection_from(C: Card, protection_type: str) -> bool:
@@ -16,7 +16,7 @@ def _card_has_protection_from(C: Card, protection_type: str) -> bool:
     atom_names = target_types.get(protection_type, set())
     if not atom_names:
         return False
-    for eff in C.effects:
+    for eff in C.ceffects[ROW_MAIN]:
         for a in eff.atoms:
             if a.type in atom_names:
                 return True
@@ -32,9 +32,9 @@ def _count_cards_that_can_send_to_gy(C: Card, deck: list[Card]) -> int:
                        "TRIBUTE", "COST_TRIBUTE", "COST_DESTROY_SELF", "COST_TRIBUTE_SELF"}
     count = 0
     for other in deck:
-        if other.name == C.name:
+        if other.cname == C.cname:
             continue
-        for eff in other.effects:
+        for eff in other.ceffects[ROW_MAIN]:
             found = False
             for a in eff.atoms:
                 if a.type in send_atom_types:
@@ -50,7 +50,7 @@ def _count_cards_that_can_send_to_gy(C: Card, deck: list[Card]) -> int:
                                 count += 1
                                 found = True
                                 break
-                            if sc.scope_type == "ARCHETYPE" and sc.value in C.archetypes:
+                            if sc.scope_type == "ARCHETYPE" and sc.value in C.carchetypes:
                                 count += 1
                                 found = True
                                 break
@@ -87,7 +87,7 @@ def calculate_gy_path_reachability(card: Card, deck: list[Card]) -> float:
 
     # 自身有送墓/解放/破坏自身的效果
     has_self_send = False
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for a in eff.atoms:
             if a.type in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI", "TRIBUTE", "SEND_TO_GY"):
                 if a.target_owner in (TargetOwner.OWN, TargetOwner.SELF) or a.is_self:
@@ -104,20 +104,20 @@ def calculate_gy_path_reachability(card: Card, deck: list[Card]) -> float:
         gy_path_raw += 6.0
 
     # 可作为链接素材（任何怪兽都可以作为链接素材使用）
-    if card.card_type & TYPE_MONSTER:
+    if card.ctype & TYPE_MONSTER:
         gy_path_raw += 5.0
 
     # 调整怪兽
-    if card.is_tuner:
+    if bool(card.ctype & TYPE_TUNER):
         gy_path_raw += 4.0
 
     # ATK 阈值
-    if card.atk is not None:
-        if card.atk < 1500:
+    if card.catk is not None:
+        if card.catk < 1500:
             gy_path_raw += 2.5
-        elif card.atk < 2000:
+        elif card.catk < 2000:
             gy_path_raw += 1.5
-        elif card.atk < 2500:
+        elif card.catk < 2500:
             gy_path_raw += 0.5
 
     # D中可送墓/破坏己方卡（每张+1.0，上限+3.0）
@@ -127,8 +127,8 @@ def calculate_gy_path_reachability(card: Card, deck: list[Card]) -> float:
     # --- 扣分项 ---
 
     # 额外怪兽ATK≥2500
-    if card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
-        if card.atk is not None and card.atk >= 2500:
+    if card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+        if card.catk is not None and card.catk >= 2500:
             gy_path_raw -= 1.5
 
     # 战斗破坏免疫
@@ -162,7 +162,7 @@ def two_stage_gy_banish_isd(card: Card, deck: list[Card], base_isd: float) -> fl
     # 检测是否有效果从GY/BANISH发动的
     has_gy_banish_activation = any(
         getattr(eff, 'activation_source', None) in (ActivationSource.GY, ActivationSource.BANISH)
-        for eff in card.effects
+        for eff in card.ceffects[ROW_MAIN]
     )
     if not has_gy_banish_activation:
         return base_isd

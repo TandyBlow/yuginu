@@ -3,13 +3,13 @@
 import re
 from typing import Optional
 
-from model.card import Card, TriggerCondition
+from model.card import Card, TriggerCondition, ROW_MAIN
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
 def extract_summon_rule_text(card: Card) -> str:
     """提取SUMMON_RULE的文本部分"""
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         if eff.trigger_condition == TriggerCondition.SUMMON_RULE:
             return eff.effect_text or ''
     return ''
@@ -31,7 +31,7 @@ def calculate_summon_rule_cost(card: Card, deck: list[Card] | None) -> float:
     m = re.search(r'从(?:手卡·卡组|卡组)把(\d+)只「([^」]+)」除外', sr_text)
     if m:
         card_name = m.group(2)
-        target_count = sum(1 for c in deck if c.name == card_name)
+        target_count = sum(1 for c in deck if c.cname == card_name)
         if target_count == 0:
             cost += 5.0
         elif target_count == 1:

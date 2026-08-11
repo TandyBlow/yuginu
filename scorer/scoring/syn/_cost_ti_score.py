@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -25,7 +25,7 @@ def get_cost_ti_events(card: Card) -> List[CostEvent]:
         CostEvent列表（各CostAtom预建的triggers_ti_events的展平集合）
     """
     events: List[CostEvent] = []
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
             if cost.triggers_ti_events:
                 events.extend(cost.triggers_ti_events)
@@ -65,7 +65,7 @@ def calculate_cost_ti_score(card: Card, deck: List[Card]) -> float:
     # 2. 从cost事件中收集唯一的事件类型（含scope参数）
     #    构建cost_event_type → (event_params, source_cost)映射
     event_type_to_info = {}
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
             if not cost.triggers_ti_events:
                 continue
@@ -90,7 +90,7 @@ def calculate_cost_ti_score(card: Card, deck: List[Card]) -> float:
         for other in deck:
             if other == card:
                 continue
-            for o_eff in other.effects:
+            for o_eff in other.ceffects[ROW_MAIN]:
                 # 检查X的trigger_condition是否匹配cost_event_type
                 if not trigger_matches_cost_event(
                     o_eff.trigger_condition, cost_event_type, event_params

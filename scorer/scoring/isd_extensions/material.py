@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 import re
 
 from .summon_method import calculate_summon_method_availability
@@ -35,16 +35,16 @@ def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
             # 检查D中是否有该卡名的卡
             found_in_D = False
             for X in deck:
-                if X.name == named:
+                if X.cname == named:
                     material_reachability += 1.0
                     found_in_D = True
                     break
             # 检查D中是否有卡能检索该命名素材
             has_searcher_for_named = False
             for X in deck:
-                if X.name == card.name:
+                if X.cname == card.cname:
                     continue
-                for eff in X.effects:
+                for eff in X.ceffects[ROW_MAIN]:
                     for a in eff.atoms:
                         if a.type and a.type.startswith('SEARCH'):
                             if named in str(a.target or '') or named in str(a.scopes_groups or ''):
@@ -56,9 +56,9 @@ def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
             # 若该命名素材自身可从卡组被检索
             if found_in_D:
                 for X in deck:
-                    if X.name == named:
+                    if X.cname == named:
                         continue
-                    for eff in X.effects:
+                    for eff in X.ceffects[ROW_MAIN]:
                         for a in eff.atoms:
                             if a.type and a.type.startswith('SEARCH'):
                                 if named in str(a.target or '') or named in str(a.scopes_groups or ''):
@@ -71,9 +71,9 @@ def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
     # --- 2. ATK范围素材可达性 ---
     if mat.atk_min is not None or mat.atk_max is not None:
         qualifying_count = 0
-        monsters_in_D = [m for m in deck if m.card_type & TYPE_MONSTER]
+        monsters_in_D = [m for m in deck if m.ctype & TYPE_MONSTER]
         for X in monsters_in_D:
-            atk = X.atk if X.atk != "?" and X.atk is not None else 1500
+            atk = X.catk if X.catk != "?" and X.catk is not None else 1500
             if (mat.atk_min is None or atk >= mat.atk_min) and (mat.atk_max is None or atk <= mat.atk_max):
                 qualifying_count += 1
         material_reachability += min(3.0, qualifying_count) * 0.5  # 最多+1.5
@@ -82,8 +82,8 @@ def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
     if mat.archetype_restriction:
         arch_count = sum(
             1 for c in deck
-            if c.card_type & TYPE_MONSTER
-            and mat.archetype_restriction in c.archetypes
+            if c.ctype & TYPE_MONSTER
+            and mat.archetype_restriction in c.carchetypes
         )
         material_reachability += min(2.0, arch_count * 0.4)
 
@@ -91,10 +91,10 @@ def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
     if mat.race_restriction or mat.attribute_restriction:
         qualifying = 0
         for X in deck:
-            if not (X.card_type & TYPE_MONSTER):
+            if not (X.ctype & TYPE_MONSTER):
                 continue
-            race_ok = not mat.race_restriction or X.race == mat.race_restriction
-            attr_ok = not mat.attribute_restriction or X.attribute == mat.attribute_restriction
+            race_ok = not mat.race_restriction or mat.race_restriction in X.crace
+            attr_ok = not mat.attribute_restriction or mat.attribute_restriction in X.cattr
             if race_ok and attr_ok:
                 qualifying += 1
         material_reachability += min(2.0, qualifying * 0.3)
@@ -155,7 +155,7 @@ def calculate_material_availability(
         a.type in ('SS_SELF_FROM_HAND', 'SS_SELF_FROM_GY', 'SS_SELF_FROM_HAND_GY',
                    'SS_SELF_FROM_BANISH', 'SS_SELF_FROM_PENDULUM_ZONE',
                    'SS_SELF_FROM_EXTRA_DECK')
-        for eff in card.effects
+        for eff in card.ceffects[ROW_MAIN]
         for a in eff.atoms
     )
     if not has_self_ss:

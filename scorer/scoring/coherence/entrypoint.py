@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Tuple
-from model.card import Card, TriggerCondition, has_declaration
+from model.card import Card, TriggerCondition, has_declaration, ROW_MAIN
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 from .checks import _check_extra_deck_accessibility, _check_tribute_accessibility
@@ -56,32 +56,32 @@ def _check_normal_summon_competition(deck: List[Card]) -> Tuple[float, dict]:
     free_monsters = []  # 不需要通召权的卡
 
     for c in deck:
-        if not (c.card_type & TYPE_MONSTER):
-            free_monsters.append(c.name)
+        if not (c.ctype & TYPE_MONSTER):
+            free_monsters.append(c.cname)
             continue
         # 额外卡组怪兽不占通召
-        if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
-            free_monsters.append(c.name)
+        if c.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+            free_monsters.append(c.cname)
             continue
         # 不能通常召唤 → 不算通召竞争者
         if has_declaration(c, "CANNOT_NORMAL_SUMMON"):
-            free_monsters.append(c.name)
+            free_monsters.append(c.cname)
             continue
         # 有自跳能力 → 可以不用通召出场
         has_self_ss = any(
             a.type in ('SS_SELF_FROM_HAND', 'SS_SELF_FROM_GY', 'SS_SELF_FROM_HAND_GY',
                        'SS_SELF_FROM_BANISH', 'SS_SELF_FROM_PENDULUM_ZONE')
-            for eff in c.effects for a in eff.atoms
+            for eff in c.ceffects[ROW_MAIN] for a in eff.atoms
         )
         has_ignition_hand = any(
             eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
-            for eff in c.effects
+            for eff in c.ceffects[ROW_MAIN]
         )
         if has_self_ss or has_ignition_hand:
-            free_monsters.append(c.name)
+            free_monsters.append(c.cname)
             continue
         # Lv5+ 需要祭品 → 更严重
-        ns_monsters.append(c.name)
+        ns_monsters.append(c.cname)
 
     ns_count = len(ns_monsters)
     total = len(deck)

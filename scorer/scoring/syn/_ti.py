@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -23,9 +23,9 @@ def _calc_ti(card, deck):
 
     score = 0.0
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
-        for x_eff in other.effects:
+        for x_eff in other.ceffects[ROW_MAIN]:
             # §2.4.3: AlternativeTrigger各子选项分别作为独立事件入口
             if x_eff.alternative_trigger:
                 tc_names = [opt.trigger_condition for opt in x_eff.alternative_trigger.triggers]
@@ -51,7 +51,7 @@ def _calc_ti(card, deck):
                 # 纯 ON_SUMMON/ON_SPECIAL_SUMMON 无 scope→×~0.35; 有 scope 约束→×0.55-0.85
                 tc = getattr(x_eff, 'trigger_constraint', None)
                 listener_discount = _get_listener_specificity_discount(tc_name, tc)
-                for c_eff in card.effects:
+                for c_eff in card.ceffects[ROW_MAIN]:
                     for atom in c_eff.atoms:
                         if not atom.type:
                             continue

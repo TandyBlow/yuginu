@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_GEMINI, TYPE_UNION, TYPE_TRAP_MONSTER
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN
 from database.card_db import TYPE_RITUAL
 import re
 
@@ -12,7 +12,7 @@ def extract_token_level(card: Card) -> int:
     若C有多个SS_TOKEN原子，返回第一个有明确等级的；
     若均无明确等级，返回0。
     """
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for a in eff.atoms:
             if a.type == "SS_TOKEN" and a.token_level > 0:
                 return a.token_level
@@ -25,7 +25,7 @@ def extract_token_count(card: Card) -> float:
     若C有多个SS_TOKEN原子，求和。
     """
     total = 0.0
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for a in eff.atoms:
             if a.type == "SS_TOKEN":
                 total += a.quantity
@@ -41,14 +41,14 @@ def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:
     
     返回值合并到ACC score，对应spec中的TO_score。
     """
-    if not (card.card_type & TYPE_MONSTER):
+    if not (card.ctype & TYPE_MONSTER):
         return 0.0
 
     # 检查C是否有SS_TOKEN原子且token有明确等级
     generates_tokens = False
     token_level = 0
     token_count = 0.0
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for a in eff.atoms:
             if a.type == "SS_TOKEN":
                 generates_tokens = True
@@ -63,18 +63,18 @@ def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:
 
     # 遍历D中的仪式怪兽
     for ritual in deck:
-        if not (ritual.card_type & TYPE_RITUAL):
+        if not (ritual.ctype & TYPE_RITUAL):
             continue
         # 检查是否需要仪式魔法（RITUAL_SPELL_REQUIRED声明原子非空=有指定仪式魔法）
         if not declaration_first_name(ritual, "RITUAL_SPELL_REQUIRED"):
             continue
-        required_level_sum = ritual.level or 0
+        required_level_sum = ritual.clevel or 0
         if required_level_sum <= 0:
             continue
         if token_level * token_count >= required_level_sum:
             closed_loop_bonus = min(1.5, (token_level * token_count) / required_level_sum * 0.8)
             # 自我闭环额外溢价：C→token→C再次出场
-            if ritual.name == card.name:
+            if ritual.cname == card.cname:
                 closed_loop_bonus += 0.5
             bonus += closed_loop_bonus * 0.8
             break
@@ -82,7 +82,7 @@ def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:
     # 遍历D中的上级召唤地狱怪兽（token作为祭品的通用价值）
     # spec: for each tribute_monster in D where tribute_monster.level >= 5
     for tribute_monster in deck:
-        tribute_level = tribute_monster.level or 0
+        tribute_level = tribute_monster.clevel or 0
         if tribute_level < 5:
             continue
         if token_level * token_count >= tribute_level:
@@ -98,11 +98,11 @@ def gemini_dual_state_isd(card: Card, deck: list[Card]) -> float:
     - 通常态: 作为通常怪兽出场，低门槛
     - 效果态: 需要再度召唤（额外通召权消耗）
     """
-    if not bool(card.card_type & TYPE_GEMINI):
+    if not bool(card.ctype & TYPE_GEMINI):
         return 0.0
     
     # 通常态ISD基本同等级通常怪兽
-    level = card.level or 4
+    level = card.clevel or 4
     if level <= 4:
         normal_isd = 8.5
     elif level <= 6:
@@ -123,7 +123,7 @@ def union_equip_state_vul(card: Card, deck: list[Card]) -> float:
     - 装备态留在魔陷区→不被怪兽攻击
     - 但可被魔陷去除
     """
-    if not bool(card.card_type & TYPE_UNION):
+    if not bool(card.ctype & TYPE_UNION):
         return 0.0
     
     vul_bonus = 0.0
@@ -131,7 +131,7 @@ def union_equip_state_vul(card: Card, deck: list[Card]) -> float:
     # 装备态: 免疫战斗破坏
     has_equip_ability = any(
         re.search(r"(?:当作装备卡|给.*装备|可以装备)", e.effect_text)
-        for e in card.effects
+        for e in card.ceffects[ROW_MAIN]
     )
     if has_equip_ability:
         vul_bonus += 0.5  # 战斗免疫
@@ -140,7 +140,7 @@ def union_equip_state_vul(card: Card, deck: list[Card]) -> float:
     # 代破能力
     has_substitute = any(
         e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE
-        for e in card.effects
+        for e in card.ceffects[ROW_MAIN]
     )
     if has_substitute:
         vul_bonus += 0.8  # 代破 = 双倍生存
@@ -154,7 +154,7 @@ def trap_monster_dual_type_icp(card: Card, deck: list[Card]) -> float:
     - 既是陷阱卡也是怪兽卡
     - 免疫针对怪兽/陷阱的单类型去除
     """
-    if not bool(card.card_type & TYPE_TRAP_MONSTER):
+    if not bool(card.ctype & TYPE_TRAP_MONSTER):
         return 0.0
     
     bonus = 0.0
@@ -166,7 +166,7 @@ def trap_monster_dual_type_icp(card: Card, deck: list[Card]) -> float:
     bonus += 0.4
     
     # 陷阱态ATK/DEF
-    if card.atk and card.atk >= 2000:
+    if card.catk and card.catk >= 2000:
         bonus += 0.3
     
     return bonus

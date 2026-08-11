@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 import re
 
 from .event_stats import _count_event_producers_in_D, _P_EVENT_MAP_SPEC
@@ -20,7 +20,7 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
     返回值 ∈ [0.0, 10.0]（非事件触发型返回 0.0，由调用方使用标准ISD）。
     """
     # 仅对怪兽卡适用
-    if not (card.card_type & TYPE_MONSTER):
+    if not (card.ctype & TYPE_MONSTER):
         return 0.0
 
     # ===== 检测事件触发型路径 =====
@@ -47,7 +47,7 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
         TriggerCondition.ON_PENDULUM_SUMMON,
     }
 
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         if eff.trigger_condition in event_trigger_conditions:
             # 检查是否包含SS_SELF类型的原子
             for a in eff.atoms:
@@ -70,9 +70,9 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
     base_availability = 1.0
     # 检索加成
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
-        for eff in other.effects:
+        for eff in other.ceffects[ROW_MAIN]:
             for a in eff.atoms:
                 if a.type and a.type.startswith("SEARCH"):
                     base_availability += 0.3
@@ -100,7 +100,7 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
     # 若 C 自身能制造该事件
     self_produces_event = any(
         a.type in {"SYNCHRO_SUMMON", "FUSION_SUMMON", "XYZ_SUMMON", "LINK_SUMMON"}
-        for eff in card.effects
+        for eff in card.ceffects[ROW_MAIN]
         for a in eff.atoms
     )
     if self_produces_event:
@@ -110,8 +110,8 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
     p_survive = 0.85
     # 对手有手牌破坏手段？粗略检查D中是否有相关卡
     has_hand_destruction = any(
-        "丢弃" in (getattr(c, 'desc', '') or c.effect_text or '') or "手札" in (getattr(c, 'desc', '') or c.effect_text or '')
-        for c in deck if c.name != card.name
+        "丢弃" in (getattr(c, 'desc', '') or c.cdesc or '') or "手札" in (getattr(c, 'desc', '') or c.cdesc or '')
+        for c in deck if c.cname != card.cname
     )
     if has_hand_destruction:
         p_survive *= 0.7

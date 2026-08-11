@@ -3,7 +3,7 @@
 from database.card_db import TYPE_MONSTER
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_TOKEN, TYPE_LINK
 from utils import clamp
 
@@ -26,7 +26,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
         pass  # 场上stat_vul=0、floodgate_vul=0已在上面跳过
 
     # §9.8: 衍生物特殊脆弱性
-    is_token = bool(card.card_type & TYPE_TOKEN)
+    is_token = bool(card.ctype & TYPE_TOKEN)
     if is_token: score -= 3.0  # Token离场即消灭，不能回手/回卡组
 
     # P48-FIX-4: designed_floater VUL修正——浮游卡的脆弱性是设计意图
@@ -38,7 +38,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
     # 条件：activation_source=GY + 非自身主语触发 + 战斗/破坏/送墓事件 + ATK<1500
     is_gy_watcher = False
     if is_designed_floater:
-        for e in card.effects:
+        for e in card.ceffects[ROW_MAIN]:
             if hasattr(e, 'activation_source') and e.activation_source == 'GY':
                 tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
                 # 非自身主语触发：触发事件的主体不是C自身
@@ -54,7 +54,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
                         tc_str = e.trigger_constraint.name if hasattr(e.trigger_constraint, 'name') else str(e.trigger_constraint)
                         if 'SELF_IN_GY' in tc_str or 'GY' in tc_str:
                             has_self_in_gy = True
-                    if has_self_in_gy or any('墓地' in (e.condition_text + e.effect_text) for e in card.effects):
+                    if has_self_in_gy or any('墓地' in (e.condition_text + e.effect_text) for e in card.ceffects[ROW_MAIN]):
                         is_gy_watcher = True
                         break
     if is_gy_watcher:
@@ -86,10 +86,10 @@ def _vul_phaseD(card, opp, profile, ctx, score):
         elif profile["removals"] > 8: score -= 0.5
 
     # P55-ARCH-3: CoLinkModel——连接状态影响VUL
-    if card.card_type & TYPE_LINK and card.link_arrow_count > 0:
+    if card.ctype & TYPE_LINK and card.link_arrow_count > 0:
         from probability_tables import estimate_linked_probability
         diagonal_arrows = {'↙', '↗', '↖', '↘'}
-        has_diag = any(a in diagonal_arrows for a in (card.link_arrows or set()))
+        has_diag = any(a in diagonal_arrows for a in (card.carrows or set()))
         P_linked = estimate_linked_probability(
             card.link_arrow_count, 0.3,
             has_diagonal_arrows=has_diag
@@ -103,7 +103,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
         # 对手可通过去除与C共链接的怪兽来间接解除C的连接状态保护
         # 共链接破坏威胁 = 对手有去除能力 × 单点故障权重 × P(连接时保护有价值)
         protection_depends_on_link = False
-        for effect in card.effects:
+        for effect in card.ceffects[ROW_MAIN]:
             # 检测保护效果是否依赖连接状态（效果文本中的"连接状态"+保护关键词）
             if re.search(r'连接状态', effect.effect_text) and re.search(r'(?:不会|不被)(?:战斗|效果|成为)', effect.effect_text):
                 protection_depends_on_link = True
@@ -151,9 +151,9 @@ def _vul_phaseD(card, opp, profile, ctx, score):
             score = max(0, score)  # 下限不低0
 
     # P53-ARCH-8: 超高ATK/DEF反向保护
-    if card.atk and card.atk >= 5000:
+    if card.catk and card.catk >= 5000:
         score += 1.5
-    elif card.atk and card.atk >= 3000:
+    elif card.catk and card.catk >= 3000:
         score += 0.3
     if card.def_value and card.def_value >= 5000:
         score += 1.0
@@ -161,7 +161,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
         score += 0.3
 
     # P50-FIX-2: Indirect Threat Vector——条件自毁为对手创造额外去除路径
-    for e in card.effects:
+    for e in card.ceffects[ROW_MAIN]:
         for a in e.atoms:
             if a.type == 'PASSIVE_CONDITIONAL_SELF_DESTROY':
                 # 对手可通过去除条件依赖物（如场地魔法）间接消灭C

@@ -1,7 +1,7 @@
 """isd_extensions.event_stats — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 import re
 
 def poisson_cdf(k: int, lambda_: float) -> float:
@@ -66,14 +66,14 @@ def _count_event_producers_in_D(card: Card, deck: list[Card], event_tc: TriggerC
         }
         keyword = event_keywords.get(event_tc, "")
         if keyword:
-            return sum(1 for other in deck if other.name != card.name and keyword in (other.effect_text or ""))
+            return sum(1 for other in deck if other.cname != card.cname and keyword in (other.cdesc or ""))
         return 0
 
     count = 0
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
-        for eff in other.effects:
+        for eff in other.ceffects[ROW_MAIN]:
             for a in eff.atoms:
                 if a.type in producer_atoms:
                     count += 1

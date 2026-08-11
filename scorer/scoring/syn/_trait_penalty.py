@@ -18,7 +18,7 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
         # 收集C的所有触发条件
         C_trigger_conditions = {
             eff.trigger_condition
-            for eff in card.ceffects
+            for eff in card.ceffects[ROW_MAIN]
             if eff.trigger_condition is not None
         }
         if C_trigger_conditions:
@@ -31,7 +31,7 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                     continue
                 dependent_cards = []
                 for X in same_arch_cards:
-                    for x_eff in X.ceffects:
+                    for x_eff in X.ceffects[ROW_MAIN]:
                         if x_eff.trigger_condition in C_trigger_conditions:
                             dependent_cards.append(X)
                             break
@@ -44,13 +44,13 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                     and X not in same_arch_cards
                     and (
                         any(a.type in ("SS_FROM_EXTRA", "SS_FROM_DECK", "SS_SYNCHRO")
-                            for eff in X.ceffects for a in eff.atoms)
+                            for eff in X.ceffects[ROW_MAIN] for a in eff.atoms)
                         or any(a.type.startswith("SEARCH")
-                               for eff in X.ceffects for a in eff.atoms)
+                               for eff in X.ceffects[ROW_MAIN] for a in eff.atoms)
                     )
                     and not any(
                         eff.trigger_condition in C_trigger_conditions
-                        for eff in X.ceffects
+                        for eff in X.ceffects[ROW_MAIN]
                     )
                 ]
                 if not independent_starters:
@@ -79,7 +79,7 @@ def _trait_apply_lone_attacker_discount(card, trait_synergy, archetype_overlap_t
             and (a.aura_type == "CANNOT_ATTACK" if hasattr(a, 'aura_type') and a.aura_type else True)
             for a in eff.atoms
         )
-        for eff in card.ceffects
+        for eff in card.ceffects[ROW_MAIN]
     )
     if has_attack_restriction_aura:
         lone_attacker_discount = 0.75

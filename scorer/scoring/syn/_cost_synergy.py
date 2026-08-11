@@ -3,11 +3,12 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
 from utils import clamp
+from database.card_db import TYPE_PENDULUM
 
 
 from ._ti_matching import get_effect_raw_value
@@ -44,21 +45,21 @@ def _populate_cost_synergy_rebate(card, deck):
     
     D_size = max(len(deck), 1)
     
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
             # synergy_rebate已被cost_as_effect设置的高值覆盖时跳过
             if cost.synergy_rebate > 0.0:
                 continue
-            
+
             matched_count = 0
             for event in cost.triggers_ti_events:
                 expected_tcs = cost_event_to_tc.get(event.event_type, [])
                 if not expected_tcs:
                     continue
                 for other in deck:
-                    if other.name == card.name:
+                    if other.cname == card.cname:
                         continue
-                    for o_eff in other.effects:
+                    for o_eff in other.ceffects[ROW_MAIN]:
                         tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, "name") else ""
                         if tc_name in expected_tcs:
                             # 检查scope匹配
@@ -100,22 +101,22 @@ def _calc_cost_synergy_bonus(card, deck):
     _populate_cost_synergy_rebate(card, deck)
 
     # spec §补充7: 核心三重循环
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
             # P52-ARCH-4: cost_as_effect_flag——"成本即价值"标记
             # TI匹配时cost权重≥effect权重
             cost_weight_boost = 1.5 if cost.cost_as_effect_flag else 1.0
             for other in deck:
-                if other.name == card.name:
+                if other.cname == card.cname:
                     continue
-                for o_eff in other.effects:
+                for o_eff in other.ceffects[ROW_MAIN]:
                     # 使用cost_matches_trigger检查cost是否匹配X的触发条件
                     if cost_matches_trigger(cost, o_eff, other):
                         # X被触发效果的价值 * 20%传导率
                         triggered_value = get_effect_raw_value(other, o_eff)
                         # 字段协同加成（额外信号，不违反spec核心公式）
                         archetype_bonus = 1.0
-                        if card.archetypes & other.archetypes:
+                        if card.carchetypes & other.carchetypes:
                             archetype_bonus = 1.5
                         bonus += triggered_value * 0.20 * cost_weight_boost * archetype_bonus
 
@@ -143,13 +144,13 @@ def calculate_cost_synergy_bonus(C: Card, D: List[Card]) -> float:
 
 
 def _calc_pendulum_scale_synergy(card, deck):
-    if card.pendulum_scale is None: return 0.0
-    scale = card.pendulum_scale
+    if not (card.ctype & TYPE_PENDULUM): return 0.0
+    scale = card.cplevel
     plvls = []; osc = []
     for o in deck:
-        if o.pendulum_scale is not None:
-            if o.level: plvls.extend([o.level]*3)
-            if o.name != card.name: osc.append(o.pendulum_scale)
+        if o.ctype & TYPE_PENDULUM:
+            if o.clevel: plvls.extend([o.clevel]*3)
+            if o.cname != card.cname: osc.append(o.cplevel)
     if not plvls: return 0.0
     mn = min(scale, min(osc, default=scale))
     mx = max(scale, max(osc, default=scale))

@@ -3,7 +3,7 @@
 from typing import List, Optional
 
 from model.card import (
-    Card, Effect, TriggerCondition, ScopeCondition, MetaEffectType,
+    Card, Effect, TriggerCondition, ScopeCondition, MetaEffectType, ROW_MAIN,
 )
 
 
@@ -18,7 +18,7 @@ def _calc_meta_effect_synergy(card: Card, deck: List[Card]) -> float:
     进行完整的卡组扫描，计算被影响卡的价值增量总和。
     """
     total = 0.0
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         for atom in effect.atoms:
             if atom.meta_effect_type is not None:
                 mt = atom.meta_effect_type
@@ -41,13 +41,13 @@ def calculate_meta_effect_synergy(C: Card, D: List[Card]) -> float:
     meta_synergy = 0.0
 
     # §5.10 spec精确路径：仅处理effect.trigger_condition == PASSIVE_META_GRANT
-    for effect in C.effects:
+    for effect in C.ceffects[ROW_MAIN]:
         if effect.trigger_condition == TriggerCondition.PASSIVE_META_GRANT:
             meta = parse_meta_effect_grant(effect)
             if meta is None:
                 continue
             for X in D:
-                if X.name == C.name:
+                if X.cname == C.cname:
                     continue
                 if scope_matches(X, meta["affected_scope"]):
                     mt = meta["meta_type"]
@@ -71,7 +71,7 @@ def calculate_meta_effect_synergy(C: Card, D: List[Card]) -> float:
 def _calc_meta_effect_synergy_non_passive_meta_grant(card: Card, deck: List[Card]) -> float:
     """扫描非PASSIVE_META_GRANT效果中的meta_effect_type原子（兜底路径）"""
     total = 0.0
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         if effect.trigger_condition == TriggerCondition.PASSIVE_META_GRANT:
             continue  # 已在calculate_meta_effect_synergy主路径处理
         for atom in effect.atoms:
@@ -109,7 +109,7 @@ def _meta_effect_grant_bonus(card: Card) -> float:
     SYN阶段的完整D-scan通过 _calc_meta_effect_synergy 给出精确值。
     """
     bonus = 0.0
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         for atom in effect.atoms:
             if atom.meta_effect_type is not None:
                 mt = atom.meta_effect_type.name if hasattr(atom.meta_effect_type, 'name') else str(atom.meta_effect_type)
@@ -138,7 +138,7 @@ def _meta_effect_grant_bonus(card: Card) -> float:
                     base = expected_beneficiaries * 0.35 * counter_rate / 1.0
                 
                 # condition_satisfaction概率：P(C在场且元效果活跃)
-                atk = card.atk or 1500
+                atk = card.catk or 1500
                 if atk >= 3000: P_persist = 0.90
                 elif atk >= 2500: P_persist = 0.85
                 elif atk >= 2000: P_persist = 0.75

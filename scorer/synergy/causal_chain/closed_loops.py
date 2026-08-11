@@ -2,8 +2,8 @@
 
 from typing import Optional, List
 from dataclasses import dataclass, field
-from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge
-from database.card_db import TYPE_CONTINUOUS, TYPE_EQUIP, TYPE_FIELD
+from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN
+from database.card_db import TYPE_CONTINUOUS, TYPE_EQUIP, TYPE_FIELD, TYPE_PENDULUM
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 
@@ -40,7 +40,7 @@ def _card_resource_flow(card: Card) -> tuple[float, int]:
     """计算单卡净资源产出：回环原子 +1、消耗原子 -1（§5.9.1 v2 判据）"""
     net = 0.0
     recycled = 0
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for atom in eff.atoms:
             at = atom.type or ""
             if at in _RECYCLE_RESOURCE_ATOMS:
@@ -61,7 +61,7 @@ def _loop_resource_conservation(loop: list[str], deck: list[Card]) -> float:
     无回环原子的环（纯展开/纯特召互连）→ recycled=0 → 守恒=0 → 判非闭环。
     有回环原子的环（回收/苏生）→ 守恒随净产出/消耗比升高。
     """
-    name_to_card = {c.name: c for c in deck}
+    name_to_card = {c.cname: c for c in deck}
     total_net = 0.0
     total_recycled = 0
     for node in loop:
@@ -102,34 +102,34 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
     pendulum_stability = _evaluate_pendulum_loop_stability(deck)
 
     for c in deck:
-        graph.setdefault(c.name, set())
+        graph.setdefault(c.cname, set())
         ct = "MONSTER"
         if c.card_type_name == "SPELL":
             ct = "SPELL"
         elif c.card_type_name == "TRAP":
             ct = "TRAP"
-        if c.pendulum_scale is not None:
+        if c.ctype & TYPE_PENDULUM:
             ct = "PENDULUM"
-        card_types[c.name] = ct
-        for eff in c.effects:
+        card_types[c.cname] = ct
+        for eff in c.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 for other in deck:
-                    if other.name == c.name:
+                    if other.cname == c.cname:
                         continue
                     match = check_ti_match(atom, other, source_card=c)
                     if not match or match.discount < 0.44:
                         continue
-                    for o_eff in other.effects:
+                    for o_eff in other.ceffects[ROW_MAIN]:
                         tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
                         if tc_name.startswith("ON_"):
                             break
                     else:
                         continue
-                    graph[c.name].add(other.name)
-                    loop_edges[(c.name, other.name)] = f"TI_{ct}->{card_types.get(other.name, 'MONSTER')}"
-                    _edge_weights[(c.name, other.name)] = match.discount
+                    graph[c.cname].add(other.cname)
+                    loop_edges[(c.cname, other.cname)] = f"TI_{ct}->{card_types.get(other.cname, 'MONSTER')}"
+                    _edge_weights[(c.cname, other.cname)] = match.discount
         # 魔陷→怪兽回收路径（与 detect_closed_loops 一致）
-        for eff in c.effects:
+        for eff in c.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 if atom.type in ("RECOVER_TO_DECK", "RECOVER_TO_HAND", "RECOVER_TO_FIELD"):
                     for scopes in atom.scopes_groups:
@@ -137,50 +137,50 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
                             if scope.scope_type == "EXACT_NAME":
                                 target_name = scope.value
                                 for other in deck:
-                                    if other.name == target_name and other.card_type_name in ("SPELL", "TRAP"):
-                                        graph[c.name].add(other.name)
-                                        loop_edges[(c.name, other.name)] = "TI_MONSTER->SPELL"
+                                    if other.cname == target_name and other.card_type_name in ("SPELL", "TRAP"):
+                                        graph[c.cname].add(other.cname)
+                                        loop_edges[(c.cname, other.cname)] = "TI_MONSTER->SPELL"
         # 魔陷进墓事件（与 detect_closed_loops 一致）
         if c.card_type_name in ("SPELL", "TRAP"):
             st_events = []
             if c.card_type_name == "SPELL":
                 st_events.append("SPELL_ACTIVATED_IN_GY")
-                if not (c.card_type & (TYPE_CONTINUOUS | TYPE_EQUIP | TYPE_FIELD)):
+                if not (c.ctype & (TYPE_CONTINUOUS | TYPE_EQUIP | TYPE_FIELD)):
                     st_events.append("ON_SENT_TO_GY")
             else:
                 st_events.append("TRAP_ACTIVATED_IN_GY")
-                if not (c.card_type & TYPE_CONTINUOUS):
+                if not (c.ctype & TYPE_CONTINUOUS):
                     st_events.append("ON_SENT_TO_GY")
             for sp_event in st_events:
                 for other in deck:
-                    if other.name == c.name:
+                    if other.cname == c.cname:
                         continue
-                    for o_eff in other.effects:
+                    for o_eff in other.ceffects[ROW_MAIN]:
                         tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
                         if tc_name == sp_event or tc_name == "ON_ANY":
                             from scoring.syn._ti_matching import _get_listener_specificity_discount
                             tc = getattr(o_eff, 'trigger_constraint', None)
                             disc = _get_listener_specificity_discount(tc_name, tc)
                             if disc >= 0.44:
-                                graph[c.name].add(other.name)
-                                loop_edges[(c.name, other.name)] = f"TI_{ct}->{card_types.get(other.name, 'MONSTER')}"
-                                _edge_weights[(c.name, other.name)] = disc
+                                graph[c.cname].add(other.cname)
+                                loop_edges[(c.cname, other.cname)] = f"TI_{ct}->{card_types.get(other.cname, 'MONSTER')}"
+                                _edge_weights[(c.cname, other.cname)] = disc
         # 灵摆闭环节点
-        if c.pendulum_scale is not None:
-            graph.setdefault(c.name + "@EXTRA", set())
-            graph[c.name].add(c.name + "@EXTRA")
-            loop_edges[(c.name, c.name + "@EXTRA")] = "TI_MONSTER->EXTRA_DECK"
-            graph.setdefault(c.name + "@PENDULUM_ZONE", set())
-            graph[c.name].add(c.name + "@PENDULUM_ZONE")
-            loop_edges[(c.name, c.name + "@PENDULUM_ZONE")] = "TI_MONSTER->PENDULUM_ZONE"
-            graph[c.name + "@PENDULUM_ZONE"].add(c.name + "@EXTRA")
-            loop_edges[(c.name + "@PENDULUM_ZONE", c.name + "@EXTRA")] = "TI_PENDULUM_ZONE->EXTRA_DECK"
-            if any(other.pendulum_scale is not None for other in deck if other.name != c.name):
-                graph[c.name + "@EXTRA"].add(c.name)
-                loop_edges[(c.name + "@EXTRA", c.name)] = "TI_EXTRA_DECK->MONSTER"
+        if c.ctype & TYPE_PENDULUM:
+            graph.setdefault(c.cname + "@EXTRA", set())
+            graph[c.cname].add(c.cname + "@EXTRA")
+            loop_edges[(c.cname, c.cname + "@EXTRA")] = "TI_MONSTER->EXTRA_DECK"
+            graph.setdefault(c.cname + "@PENDULUM_ZONE", set())
+            graph[c.cname].add(c.cname + "@PENDULUM_ZONE")
+            loop_edges[(c.cname, c.cname + "@PENDULUM_ZONE")] = "TI_MONSTER->PENDULUM_ZONE"
+            graph[c.cname + "@PENDULUM_ZONE"].add(c.cname + "@EXTRA")
+            loop_edges[(c.cname + "@PENDULUM_ZONE", c.cname + "@EXTRA")] = "TI_PENDULUM_ZONE->EXTRA_DECK"
+            if any(other.ctype & TYPE_PENDULUM for other in deck if other.cname != c.cname):
+                graph[c.cname + "@EXTRA"].add(c.cname)
+                loop_edges[(c.cname + "@EXTRA", c.cname)] = "TI_EXTRA_DECK->MONSTER"
 
     # DFS 找环，per-card 累计去重后 bonus
-    per_card: dict[str, float] = {c.name: 0.0 for c in deck}
+    per_card: dict[str, float] = {c.cname: 0.0 for c in deck}
     all_cards = list(graph.keys())
     for start in all_cards:
         loops = _find_all_cycles(graph, start, set(), [], start, 3)
@@ -239,21 +239,21 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
     _edge_weights: dict[tuple[str, str], float] = {}  # (from, to) -> listener_specificity discount
     
     for c in deck:
-        graph.setdefault(c.name, set())
+        graph.setdefault(c.cname, set())
         ct = "MONSTER"
         if c.card_type_name == "SPELL":
             ct = "SPELL"
         elif c.card_type_name == "TRAP":
             ct = "TRAP"
         # P57-ARCH-4: 灵摆标记
-        if c.pendulum_scale is not None:
+        if c.ctype & TYPE_PENDULUM:
             ct = "PENDULUM"
-        card_types[c.name] = ct
+        card_types[c.cname] = ct
         
-        for eff in c.effects:
+        for eff in c.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 for other in deck:
-                    if other.name == c.name:
+                    if other.cname == c.cname:
                         continue
                     from .ti_match import check_ti_match
                     match = check_ti_match(atom, other, source_card=c)
@@ -261,23 +261,23 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                         continue
                     # 额外守卫：只匹配监听型触发条件(ON_*)，排除 IGNITION/PASSIVE 等非监听型
                     # IGNITION/PASSIVE get inherent=0.5 default→pass filter but aren't listeners
-                    for o_eff in other.effects:
+                    for o_eff in other.ceffects[ROW_MAIN]:
                         tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
                         if tc_name.startswith("ON_"):
                             break
                     else:
                         continue  # no ON_* listener → skip this other card
-                    graph[c.name].add(other.name)
-                    from_ct = card_types.get(c.name, "MONSTER")
-                    to_ct = card_types.get(other.name, "MONSTER")
+                    graph[c.cname].add(other.cname)
+                    from_ct = card_types.get(c.cname, "MONSTER")
+                    to_ct = card_types.get(other.cname, "MONSTER")
                     edge_type = f"TI_{from_ct}->{to_ct}"
-                    loop_edges[(c.name, other.name)] = edge_type
-                    _edge_weights[(c.name, other.name)] = match.discount
+                    loop_edges[(c.cname, other.cname)] = edge_type
+                    _edge_weights[(c.cname, other.cname)] = match.discount
         
         # P56-FIX-3(b): 魔陷→怪兽的回收路径检测
         # 若C怪兽的effect含RETURN_TO_DECK（source_location=GY, scope=EXACT_NAME+SPELL）
         # 则C能将指定魔法卡从墓地回收→形成"魔法卡进墓地→C回收魔法卡"跨类型闭环
-        for eff in c.effects:
+        for eff in c.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 if atom.type in ("RECOVER_TO_DECK", "RECOVER_TO_HAND", "RECOVER_TO_FIELD"):
                     for scopes in atom.scopes_groups:
@@ -286,10 +286,10 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                                 # 检查被回收的卡是否为魔陷
                                 target_name = scope.value
                                 for other in deck:
-                                    if other.name == target_name and other.card_type_name in ("SPELL", "TRAP"):
+                                    if other.cname == target_name and other.card_type_name in ("SPELL", "TRAP"):
                                         # 怪兽→魔陷的回收路径
-                                        graph[c.name].add(other.name)
-                                        loop_edges[(c.name, other.name)] = "TI_MONSTER->SPELL"
+                                        graph[c.cname].add(other.cname)
+                                        loop_edges[(c.cname, other.cname)] = "TI_MONSTER->SPELL"
         
         # P56-FIX-3(a): 魔法/陷阱卡使用后进墓地产生事件
         # SPELL_ACTIVATED_IN_GY / TRAP_ACTIVATED_IN_GY
@@ -299,18 +299,18 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
             if c.card_type_name == "SPELL":
                 spell_trap_events.append("SPELL_ACTIVATED_IN_GY")
                 # 特定类型魔法的细化
-                if not (c.card_type & (TYPE_CONTINUOUS | TYPE_EQUIP | TYPE_FIELD)):
+                if not (c.ctype & (TYPE_CONTINUOUS | TYPE_EQUIP | TYPE_FIELD)):
                     spell_trap_events.append("ON_SENT_TO_GY")  # 通常/速攻/仪式魔法使用后进墓
             elif c.card_type_name == "TRAP":
                 spell_trap_events.append("TRAP_ACTIVATED_IN_GY")
-                if not (c.card_type & TYPE_CONTINUOUS):
+                if not (c.ctype & TYPE_CONTINUOUS):
                     spell_trap_events.append("ON_SENT_TO_GY")  # 通常/反击陷阱使用后进墓
             
             for sp_event in spell_trap_events:
                 for other in deck:
-                    if other.name == c.name:
+                    if other.cname == c.cname:
                         continue
-                    for o_eff in other.effects:
+                    for o_eff in other.ceffects[ROW_MAIN]:
                         tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ""
                         if tc_name == sp_event or tc_name == "ON_ANY":
                             # 跟主怪兽段一样的 listener_specificity 过滤
@@ -318,30 +318,30 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                             tc = getattr(o_eff, 'trigger_constraint', None)
                             discount = _get_listener_specificity_discount(tc_name, tc)
                             if discount >= 0.44:
-                                graph[c.name].add(other.name)
-                                loop_edges[(c.name, other.name)] = f"TI_{ct}->{card_types.get(other.name, 'MONSTER')}"
-                                _edge_weights[(c.name, other.name)] = discount
+                                graph[c.cname].add(other.cname)
+                                loop_edges[(c.cname, other.cname)] = f"TI_{ct}->{card_types.get(other.cname, 'MONSTER')}"
+                                _edge_weights[(c.cname, other.cname)] = discount
     
     # P57-ARCH-4: 灵摆怪兽的额外卡组闭环
     # pendulum_loop_stability评估上下文
-    pendulum_density = sum(1 for c2 in deck if c2.pendulum_scale is not None) / max(len(deck), 1)
+    pendulum_density = sum(1 for c2 in deck if c2.ctype & TYPE_PENDULUM) / max(len(deck), 1)
     for c in deck:
-        if c.pendulum_scale is not None:
+        if c.ctype & TYPE_PENDULUM:
             # 灵摆怪兽从场上破坏→去额外卡组（非墓地）
             # →通过灵摆召唤回场上→形成EXTRA_DECK闭环
-            graph.setdefault(c.name + "@EXTRA", set())
-            graph[c.name].add(c.name + "@EXTRA")  # TI_MONSTER→EXTRA_DECK
-            loop_edges[(c.name, c.name + "@EXTRA")] = "TI_MONSTER->EXTRA_DECK"
+            graph.setdefault(c.cname + "@EXTRA", set())
+            graph[c.cname].add(c.cname + "@EXTRA")  # TI_MONSTER→EXTRA_DECK
+            loop_edges[(c.cname, c.cname + "@EXTRA")] = "TI_MONSTER->EXTRA_DECK"
             # P57-ARCH-4: PENDULUM_PLACEMENT→PENDULUM_ZONE边
-            graph.setdefault(c.name + "@PENDULUM_ZONE", set())
-            graph[c.name].add(c.name + "@PENDULUM_ZONE")  # TI_MONSTER→PENDULUM_ZONE
-            loop_edges[(c.name, c.name + "@PENDULUM_ZONE")] = "TI_MONSTER->PENDULUM_ZONE"
+            graph.setdefault(c.cname + "@PENDULUM_ZONE", set())
+            graph[c.cname].add(c.cname + "@PENDULUM_ZONE")  # TI_MONSTER→PENDULUM_ZONE
+            loop_edges[(c.cname, c.cname + "@PENDULUM_ZONE")] = "TI_MONSTER->PENDULUM_ZONE"
             # 灵摆区自毁→去额外卡组
-            graph[c.name + "@PENDULUM_ZONE"].add(c.name + "@EXTRA")  # TI_PENDULUM_ZONE→EXTRA_DECK
-            loop_edges[(c.name + "@PENDULUM_ZONE", c.name + "@EXTRA")] = "TI_PENDULUM_ZONE->EXTRA_DECK"
-            if any(other.pendulum_scale is not None for other in deck if other.name != c.name):
-                graph[c.name + "@EXTRA"].add(c.name)  # TI_EXTRA_DECK→MONSTER（灵摆召唤）
-                loop_edges[(c.name + "@EXTRA", c.name)] = "TI_EXTRA_DECK->MONSTER"
+            graph[c.cname + "@PENDULUM_ZONE"].add(c.cname + "@EXTRA")  # TI_PENDULUM_ZONE→EXTRA_DECK
+            loop_edges[(c.cname + "@PENDULUM_ZONE", c.cname + "@EXTRA")] = "TI_PENDULUM_ZONE->EXTRA_DECK"
+            if any(other.ctype & TYPE_PENDULUM for other in deck if other.cname != c.cname):
+                graph[c.cname + "@EXTRA"].add(c.cname)  # TI_EXTRA_DECK→MONSTER（灵摆召唤）
+                loop_edges[(c.cname + "@EXTRA", c.cname)] = "TI_EXTRA_DECK->MONSTER"
     
     # P57-ARCH-4: pendulum_loop_stability评估
     pendulum_stability = _evaluate_pendulum_loop_stability(deck)

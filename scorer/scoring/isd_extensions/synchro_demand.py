@@ -1,9 +1,9 @@
 """isd_extensions.synchro_demand — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
-                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
+                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM, TYPE_TUNER)
 import re
 
 def find_synchro_combinations(card: Card, deck: list[Card]) -> float:
@@ -11,13 +11,13 @@ def find_synchro_combinations(card: Card, deck: list[Card]) -> float:
     若D中有怪兽具有MATERIAL_ROLE_FLEX原子（可当作非调整使用），
     则为同调怪兽提供等效非调整素材供给，降低出场难度。
     """
-    if not (card.card_type & TYPE_SYNCHRO):
+    if not (card.ctype & TYPE_SYNCHRO):
         return 0.0
     # 查找D中具有MATERIAL_ROLE_FLEX的怪兽
     flex_providers = [
         other for other in deck
-        if other.name != card.name
-        for eff in other.effects
+        if other.cname != card.cname
+        for eff in other.ceffects[ROW_MAIN]
         for a in eff.atoms
         if a.type == 'MATERIAL_ROLE_FLEX'
     ]
@@ -31,7 +31,7 @@ def _synchro_subset_count(cards: list[Card], target: int, n: int) -> int:
     """从 cards 中取恰好 n 张、等级和 == target 的子集数量（DP，卡对象去重）"""
     dp = {(0, 0): 1}
     for c in cards:
-        lv = c.level or 0
+        lv = c.clevel or 0
         if lv <= 0:
             continue
         ndp = dict(dp)
@@ -50,24 +50,24 @@ def synchro_material_availability(card: Card, deck: list[Card]) -> float:
     （N 起于 material_requirement.min_count-1，至多 N+1 只非调整）。
     任一组合可达 → 返回 1.0（素材可凑）；否则 0.0（难出场）。
     """
-    if not (card.card_type & TYPE_SYNCHRO):
+    if not (card.ctype & TYPE_SYNCHRO):
         return 0.0
-    target = card.level or 0
+    target = card.clevel or 0
     if target <= 1:
         return 0.0
     mat = getattr(card, 'material_requirement', None)
     min_non = 1
     if mat is not None and getattr(mat, 'min_count', 1) and mat.min_count >= 2:
         min_non = mat.min_count - 1  # min_count 通常含调整："调整+X只非调整"→非调整=X
-    tuners = [c for c in deck if c.name != card.name and getattr(c, 'is_tuner', False)
-              and (c.level or 0) > 0 and (c.level or 0) < target]
-    non_tuners = [c for c in deck if c.name != card.name and not getattr(c, 'is_tuner', False)
-                  and (c.level or 0) > 0 and (c.level or 0) < target
-                  and c.card_type and c.card_type_name == 'MONSTER']
+    tuners = [c for c in deck if c.cname != card.cname and bool(c.ctype & TYPE_TUNER)
+              and (c.clevel or 0) > 0 and (c.clevel or 0) < target]
+    non_tuners = [c for c in deck if c.cname != card.cname and not bool(c.ctype & TYPE_TUNER)
+                  and (c.clevel or 0) > 0 and (c.clevel or 0) < target
+                  and c.ctype and c.card_type_name == 'MONSTER']
     if not tuners or not non_tuners:
         return 0.0
     for t in tuners:
-        rem = target - (t.level or 0)
+        rem = target - (t.clevel or 0)
         if rem <= 0:
             continue
         for n in range(min_non, min_non + 2):
@@ -81,15 +81,15 @@ def _cost_scope_matches_card(scope_type: str, scope_value: str, card: Card) -> b
     spec例: 凡人的施舍（要求通常怪兽作为cost）→ 钢铁巨神像(通常怪兽)匹配。
     """
     if scope_type == 'EXACT_NAME':
-        return scope_value == card.name
+        return scope_value == card.cname
     if scope_type == 'ARCHETYPE':
-        return card.archetypes and scope_value in card.archetypes
+        return card.carchetypes and scope_value in card.carchetypes
     if scope_type == 'RACE':
-        return card.race == scope_value
+        return scope_value in card.crace
     if scope_type == 'ATTRIBUTE':
-        return card.attribute == scope_value
+        return scope_value in card.cattr
     if scope_type == 'LEVEL_EXACT':
-        return str(card.level or 0) == scope_value
+        return str(card.clevel or 0) == scope_value
     if scope_type == 'CARD_TYPE':
         if scope_value == 'MONSTER':
             return card.card_type_name == 'MONSTER'
@@ -107,7 +107,7 @@ def _cost_scope_matches_card(scope_type: str, scope_value: str, card: Card) -> b
             'RITUAL': TYPE_RITUAL, 'PENDULUM': TYPE_PENDULUM,
         }
         bit = MONSTER_MAP.get(scope_value, 0)
-        return bool(card.card_type & TYPE_MONSTER) and bool(card.card_type & bit)
+        return bool(card.ctype & TYPE_MONSTER) and bool(card.ctype & bit)
     if scope_type == 'ANY_MONSTER':
         return card.card_type_name == 'MONSTER'
     if scope_type == 'ANY_CARD':
@@ -126,41 +126,41 @@ def demand_driven_accessibility_bonus(card: Card, deck: list[Card]) -> float:
     """
     bonus = 0.0
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
         # --- 素材需求（检查其他卡的 MaterialRequirement） ---
         mat = getattr(other, 'material_requirement', None)
         if mat is not None:
             # 指名素材需求
-            if hasattr(mat, 'named_material') and mat.named_material == card.name:
+            if hasattr(mat, 'named_material') and mat.named_material == card.cname:
                 bonus += 0.25
-            if hasattr(mat, 'named_materials') and card.name in mat.named_materials:
+            if hasattr(mat, 'named_materials') and card.cname in mat.named_materials:
                 bonus += 0.25
             # 种族素材需求（spec例: 需要机械族素材的怪兽）
-            if hasattr(mat, 'race_restriction') and mat.race_restriction and mat.race_restriction == card.race:
+            if hasattr(mat, 'race_restriction') and mat.race_restriction and mat.race_restriction in card.crace:
                 bonus += 0.2
             # 属性素材需求
-            if hasattr(mat, 'attribute_restriction') and mat.attribute_restriction and mat.attribute_restriction == card.attribute:
+            if hasattr(mat, 'attribute_restriction') and mat.attribute_restriction and mat.attribute_restriction in card.cattr:
                 bonus += 0.15
             # 字段素材需求
             if hasattr(mat, 'archetype_restriction') and mat.archetype_restriction:
-                if card.archetypes and mat.archetype_restriction in card.archetypes:
+                if card.carchetypes and mat.archetype_restriction in card.carchetypes:
                     bonus += 0.2
 
-        for e in other.effects:
+        for e in other.ceffects[ROW_MAIN]:
             # --- 原子作用域需求 ---
             for a in e.atoms:
                 for sg in (a.scopes_groups or []):
                     for s in sg:
                         st = s.scope_type if hasattr(s, 'scope_type') else ''
                         sv = s.value if hasattr(s, 'value') else ''
-                        if st == 'ARCHETYPE' and sv in card.archetypes:
+                        if st == 'ARCHETYPE' and sv in card.carchetypes:
                             bonus += 0.2
-                        if st == 'RACE' and sv == card.race:
+                        if st == 'RACE' and sv in card.crace:
                             bonus += 0.1
-                        if st == 'LEVEL_EXACT' and sv == str(card.level or 0):
+                        if st == 'LEVEL_EXACT' and sv == str(card.clevel or 0):
                             bonus += 0.1
-                        if st == 'EXACT_NAME' and sv == card.name:
+                        if st == 'EXACT_NAME' and sv == card.cname:
                             bonus += 0.3  # 精确指名需求
             # --- Cost需求 ---
             for cost in e.costs:
@@ -195,10 +195,10 @@ def demand_driven_accessibility_bonus(card: Card, deck: list[Card]) -> float:
                         bonus += 0.1  # 泛用cost载体（无特定scope约束）
                 # 精确指名cost
                 if cost.scope and hasattr(cost.scope, 'scope_type') and cost.scope.scope_type == 'EXACT_NAME':
-                    if cost.scope.value == card.name:
+                    if cost.scope.value == card.cname:
                         bonus += 0.3
                 # cost scope_constraints 中的EXACT_NAME
                 for sc in getattr(cost, 'scope_constraints', []):
-                    if hasattr(sc, 'scope_type') and sc.scope_type == 'EXACT_NAME' and sc.value == card.name:
+                    if hasattr(sc, 'scope_type') and sc.scope_type == 'EXACT_NAME' and sc.value == card.cname:
                         bonus += 0.3
     return min(bonus, 2.0)

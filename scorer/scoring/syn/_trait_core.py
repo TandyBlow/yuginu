@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
     declaration_first_name,
@@ -40,7 +40,7 @@ def _calc_trait_synergy(card, deck, card_db=None):
 
 def _extract_delta_level(card_obj):
     """从LEVEL_CHANGE_SELF原子中提取等级变化量（上升为正，下降为负）"""
-    for eff in card_obj.effects:
+    for eff in card_obj.ceffects[ROW_MAIN]:
         for atom in eff.atoms:
             if atom.type == "LEVEL_CHANGE_SELF":
                 if hasattr(atom, 'quantity') and atom.quantity:
@@ -56,12 +56,12 @@ def _trait_overlap_core(card, deck, card_db):
         return 0.0
 
     # === P41-12: Spirit矛盾检测 ===
-    is_spirit_eff = bool(card.card_type & TYPE_SPIRIT)
+    is_spirit_eff = bool(card.ctype & TYPE_SPIRIT)
     spirit_penalty = -0.35 if is_spirit_eff else 0.0
 
     # 收集C的所有原子类型（用于LEVEL_CHANGE路径）
     all_atom_types = set()
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for atom in eff.atoms:
             if atom.type:
                 all_atom_types.add(atom.type)
@@ -73,10 +73,10 @@ def _trait_overlap_core(card, deck, card_db):
     delta_level = _extract_delta_level(card) if has_level_change_self else 0
 
     # 收集D中的调整怪兽和非调整怪兽（用于LEVEL_CHANGE_SELF路径）
-    d_tuners = [X for X in deck if X.name != card.name and bool(X.card_type & TYPE_TUNER) and X.level is not None]
-    d_synchros = [X for X in deck if X.name != card.name
-                  and X.card_type & TYPE_SYNCHRO
-                  and X.level is not None]
+    d_tuners = [X for X in deck if X.cname != card.cname and bool(X.ctype & TYPE_TUNER) and X.clevel is not None]
+    d_synchros = [X for X in deck if X.cname != card.cname
+                  and X.ctype & TYPE_SYNCHRO
+                  and X.clevel is not None]
 
     # ==================== 主循环 ====================
     total_overlap = 0.0
@@ -86,14 +86,14 @@ def _trait_overlap_core(card, deck, card_db):
     # ---- 等级变更协同（不依赖 X，在 X 循环外计算一次） ----
     # 2. LEVEL_CHANGE_SELF：C 自身等级变更后能否与 D 中调整怪兽凑出 D 中同调怪兽的目标等级
     if has_level_change_self and delta_level != 0:
-        c_lv = card.level
+        c_lv = card.clevel
         if c_lv is not None:
             for synchro_card in d_synchros:
-                target_level = synchro_card.level
+                target_level = synchro_card.clevel
                 if target_level is None:
                     continue
                 for tuner_card in d_tuners:
-                    t_lv = tuner_card.level
+                    t_lv = tuner_card.clevel
                     if t_lv is None:
                         continue
                     base_sum = c_lv + t_lv  # 自然等级和
@@ -108,15 +108,15 @@ def _trait_overlap_core(card, deck, card_db):
     # 3. LEVEL_CHANGE_OTHER：C 能变更其他怪兽等级→D 中调整/同调/超量怪兽受益
     if has_level_change_other:
         for X2 in deck:
-            if X2.name == card.name:
+            if X2.cname == card.cname:
                 continue
-            if bool(X2.card_type & TYPE_TUNER) or (
-                X2.card_type & (TYPE_SYNCHRO | TYPE_XYZ)
+            if bool(X2.ctype & TYPE_TUNER) or (
+                X2.ctype & (TYPE_SYNCHRO | TYPE_XYZ)
             ):
                 total_overlap += 0.3
 
     for X in deck:
-        if X.name == card.name:
+        if X.cname == card.cname:
             continue
 
         overlap = 0.0
@@ -125,11 +125,11 @@ def _trait_overlap_core(card, deck, card_db):
         treat_name = declaration_first_name(card, "TREATED_AS_NAME")
         if treat_name:
             # 2a. C的卡名被当作treated_as_name使用，检查X的效果文本是否涉及treated_as_name
-            x_effect_text = (X.effect_text or "")
-            if treat_name in x_effect_text or X.name == treat_name:
+            x_effect_text = (X.cdesc or "")
+            if treat_name in x_effect_text or X.cname == treat_name:
                 overlap += 0.6  # 卡名级别的间接协同
             # 2b. 若X能检索treated_as_name（精确卡名检索），则X也能检索C
-            for x_eff in X.effects:
+            for x_eff in X.ceffects[ROW_MAIN]:
                 for x_atom in x_eff.atoms:
                     if x_atom.type and x_atom.type.startswith("SEARCH"):
                         for sg in (x_atom.scopes_groups or []):
@@ -140,7 +140,7 @@ def _trait_overlap_core(card, deck, card_db):
             # 2c. 若X能检索treated_as_name所属字段，则间接覆盖C
             if card.treated_as_archetypes:
                 for arch in card.treated_as_archetypes:
-                    if arch in X.archetypes:
+                    if arch in X.carchetypes:
                         overlap += 0.3  # 间接字段协同
 
         total_overlap += overlap

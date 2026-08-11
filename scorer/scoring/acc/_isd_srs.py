@@ -2,7 +2,7 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, ROW_MAIN
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 import re
@@ -10,20 +10,20 @@ import re
 def _isd_summon_rule_self(card: Card, deck: List[Card]) -> float:
     """SUMMON_RULE自身规则特召ISD (spec §4.1.1)"""
     # 主卡组怪兽
-    level = card.level or 4
+    level = card.clevel or 4
     
     # P53-ARCH-9: SUMMON_RULE_SELF ISD路径
     # 适用于"不能通常召唤。满足条件X才能特殊召唤"且非额外卡组怪兽
     # 使用SummonOrigin.SPECIAL_SUMMONED_BY_OWN_RULE标记
     is_summon_rule_self = any(
         eff.trigger_condition == TriggerCondition.SUMMON_RULE
-        for eff in card.effects
+        for eff in card.ceffects[ROW_MAIN]
     )
     # spec: 三条伴必须同时满足
     #   (1) cannot_be_normal_summoned == True
     #   (2) monster_type 非额外卡组类型
     #   (3) 效果文本含 SUMMON_RULE
-    if is_summon_rule_self and has_declaration(card, "CANNOT_NORMAL_SUMMON") and not (card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+    if is_summon_rule_self and has_declaration(card, "CANNOT_NORMAL_SUMMON") and not (card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         # P53-ARCH-9: SUMMON_RULE自身规则特召ISD (spec §4.1.1 line 8292-8301)
         # ISD_summon_rule_self = clamp(
         #     3.0 + summon_rule_cost_feasibility × 4.0 + tribute_accessibility × 3.0,

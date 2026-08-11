@@ -4,7 +4,7 @@
 from scoring.isd_extensions import demand_driven_accessibility_bonus, tribute_accessibility, tribute_accessibility_by_atk_def, summon_rule_cost_feasibility, summon_rule_cost_ease
 from probability_tables import ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
 from utils import clamp
 import re
 
@@ -39,7 +39,7 @@ def has_self_ss(card: Card) -> bool:
     返回值 True/False。
     (spec §补充 16 has_self_ss)
     """
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for a in eff.atoms:
             if a.type in (
                 "SS_SELF_FROM_HAND",

@@ -4,7 +4,7 @@ from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 import re
 from typing import Optional
 
-from model.card import Card, TriggerCondition
+from model.card import Card, TriggerCondition, ROW_MAIN
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
@@ -28,13 +28,13 @@ def estimate_scope_field_availability(scope, deck: list[Card] | None) -> float:
             avail = min(0.95, 0.15 + cont_count * 0.10)
             return avail
         if scope.value == "SPELL":
-            spell_count = sum(1 for c in deck if c.card_type & TYPE_SPELL)
+            spell_count = sum(1 for c in deck if c.ctype & TYPE_SPELL)
             return min(0.95, 0.20 + spell_count * 0.02)
         if scope.value == "TRAP":
-            trap_count = sum(1 for c in deck if c.card_type & TYPE_TRAP)
+            trap_count = sum(1 for c in deck if c.ctype & TYPE_TRAP)
             return min(0.95, 0.20 + trap_count * 0.02)
         if scope.value == "MONSTER":
-            monster_count = sum(1 for c in deck if c.card_type & TYPE_MONSTER)
+            monster_count = sum(1 for c in deck if c.ctype & TYPE_MONSTER)
             return min(0.95, 0.30 + monster_count * 0.01)
         return 0.60
     # BATTLE_POSITION scope
@@ -93,7 +93,7 @@ def calculate_conditional_cost_penalty(card: Card, deck: list[Card] | None) -> f
     conditional_cost_penalty = Σ(cost_effective × (1 - availability_factor))
     """
     total_penalty = 0.0
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost_atom in eff.costs:
             # §7 P52-FIX-5: cost_effective = 基础惩罚 × 数量（cost_atom.value 从不填充 → 原恒 0）
             base_cost = abs(_base_cost_magnitude(cost_atom))

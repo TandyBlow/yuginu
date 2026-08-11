@@ -3,7 +3,7 @@
 import re
 from typing import Optional
 
-from model.card import Card, TriggerCondition
+from model.card import Card, TriggerCondition, ROW_MAIN
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
@@ -16,7 +16,7 @@ def _calculate_delay_discount(card: Card) -> float:
       - ON_END_PHASE + 需前置事件 → 0.85
     """
     delay_discount = 1.0
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         tc = eff.trigger_condition
         if tc == TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER:
             delay_discount = min(delay_discount, 0.85)

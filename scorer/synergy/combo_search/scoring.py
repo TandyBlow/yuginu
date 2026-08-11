@@ -1,6 +1,7 @@
 """synergy/combo_search/scoring.py — 终场质量/阻抗/一致性/combo bonus（§3.3 §8.3）。"""
 from database.card_db import TYPE_TRAP
 from typing import List
+from model.card import ROW_MAIN
 
 
 from utils import clamp
@@ -35,14 +36,14 @@ def _count_disruption(state: GameState, card_map) -> int:
         if not card:
             continue
         counted = False
-        for eff in card.effects:
+        for eff in card.ceffects[ROW_MAIN]:
             if eff.is_quick_effect or eff.spell_speed >= 2:
                 if any(_is_disruption_atom(a) for a in eff.atoms):
                     count += 1
                     counted = True
                     break
         # spec §3.3: 盖放的陷阱卡天然是阻抗
-        if not counted and card.card_type & TYPE_TRAP:
+        if not counted and card.ctype & TYPE_TRAP:
             count += 1
     return count
 
@@ -94,16 +95,16 @@ def is_end_board(state: GameState, card_db=None) -> bool:
         if not parsed:
             continue
         counted = False
-        for effect in parsed.effects:
+        for effect in parsed.ceffects[ROW_MAIN]:
             if effect.is_quick_effect or effect.spell_speed >= 2:
                 if any(_is_disruption_atom(a) for a in effect.atoms):
                     disruption_count += 1
                     counted = True
                     break
         # 盖放的陷阱卡天然是阻抗
-        if not counted and getattr(parsed, 'card_type', '') == "TRAP":
+        if not counted and getattr(parsed, 'ctype', '') == "TRAP":
             disruption_count += 1
-        elif not counted and isinstance(getattr(parsed, 'card_type', ''), str) and parsed.card_type == "TRAP":
+        elif not counted and isinstance(getattr(parsed, 'ctype', ''), str) and parsed.ctype == "TRAP":
             disruption_count += 1
     return disruption_count >= 2
 

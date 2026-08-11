@@ -4,7 +4,7 @@ import re
 from typing import List, Optional, Set
 
 from model.card import (
-    Card,
+    Card, ROW_MAIN,
 )
 
 
@@ -63,7 +63,7 @@ def infer_required_location(card: Card, card_name: str) -> str:
     Returns:
         位置字符串: GY / FIELD / HAND / BANISH / DECK
     """
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         # 1. 检查cost scope指向此card_name的位置
         for cost in effect.costs:
             # 检查scope_constraints中的LOCATION

@@ -2,7 +2,7 @@
 
 
 from model.card import (
-    Card, Effect,
+    Card, Effect, ROW_MAIN,
 )
 from probability_tables import (
     SELF_LOCK_PENALTIES, DURATION_MODIFIERS, TIMING_MODIFIERS,
@@ -30,7 +30,7 @@ def _apply_self_lock_penalty(card: Card) -> float:
     零行为变更。OPPONENT_ONLY scope 的 LOCK 是正面封锁, 跳过。
     """
     total = 0.0
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         for lock in effect.self_lock:
             # §4.3.0.3: OPPONENT_ONLY scope的LOCK是正面封锁（非自肃），跳过扣分
             if lock.scope == 'OPPONENT_ONLY':

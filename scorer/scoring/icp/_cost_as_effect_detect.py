@@ -3,7 +3,7 @@
 from typing import List, Optional, Set
 
 from model.card import (
-    Card,
+    Card, ROW_MAIN,
 )
 
 
@@ -21,7 +21,7 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
     """
     # 计算effect产出价值（不含cost）
     effect_value = 0.0
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for atom in eff.atoms:
             effect_value += abs(atom.base_value) if atom.base_value != 0.0 else 0.5
     
@@ -31,7 +31,7 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
     # 收集cost产生的TI事件及其期望触发的触发条件
     cost_trigger_conditions: Set[str] = set()
     cost_event_types: Set[str] = set()
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
             for event in cost.triggers_ti_events:
                 cost_event_types.add(event.event_type)
@@ -44,14 +44,14 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
         # 精确检测：统计D中有多少卡可被cost的TI事件触发
         triggered_cards: Set[int] = set()
         for other in deck:
-            if other.name == card.name:
+            if other.cname == card.cname:
                 continue
-            for o_eff in other.effects:
+            for o_eff in other.ceffects[ROW_MAIN]:
                 tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, "name") else ""
                 if tc_name in cost_trigger_conditions:
                     # 额外检查scope匹配（cost_event的target_scope）
                     scope_matched = True
-                    for eff in card.effects:
+                    for eff in card.ceffects[ROW_MAIN]:
                         for cost in eff.costs:
                             for event in cost.triggers_ti_events:
                                 if event.target_scope:
@@ -64,10 +64,10 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
                                                 if other.card_type_name not in ("SPELL", "TRAP"):
                                                     scope_matched = False
                                         if sc.scope_type == "ARCHETYPE" and sc.value:
-                                            if sc.value not in other.archetypes:
+                                            if sc.value not in other.carchetypes:
                                                 scope_matched = False
                     if scope_matched:
-                        triggered_cards.add(other.id)
+                        triggered_cards.add(other.cid)
         
         if len(triggered_cards) >= 1:
             detected = True
@@ -80,7 +80,7 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
             detected = True
     
     if detected:
-        for eff in card.effects:
+        for eff in card.ceffects[ROW_MAIN]:
             for cost in eff.costs:
                 cost.cost_as_effect_flag = True
         # 设置Card级别标记（应用层变更由apply_cost_as_effect_modifications处理）

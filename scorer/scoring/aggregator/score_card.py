@@ -1,6 +1,6 @@
 """score_card — 由 aggregator.py 拆出"""
 
-from model.card import Card, TriggerCondition
+from model.card import Card, TriggerCondition, ROW_MAIN
 from typing import Dict, List, Optional
 from probability_tables import WEIGHTS_WITH_OPPONENT, WEIGHTS_WITHOUT_OPPONENT, ICP_SCALE_FACTOR
 from utils import clamp
@@ -24,7 +24,7 @@ def score_card(card: Card, deck: List[Card],
     - EFF依赖ICP_raw
     """
     # Step 1: 过滤SUMMON_RULE效果（spec: 清空其atoms以确保这些效果仅通过ISD贡献）
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         if effect.trigger_condition == TriggerCondition.SUMMON_RULE:
             effect.atoms = []
 
@@ -77,13 +77,13 @@ def score_card(card: Card, deck: List[Card],
     total = sum(w * v for w, v in zip(weights, values)) * 10
 
     return {
-        "card_name": card.name, "card_id": card.id,
+        "card_name": card.cname, "card_id": card.cid,
         "total": round(min(total, 100), 1),
         "D1_ICP": round(icp, 1), "D2_ACC": round(acc, 1),
         "D3_SYN": round(syn, 1),
         "D4_MAT": round(mat, 1) if mat is not None else None,
         "D5_EFF": round(eff, 1),
-        "roles": roles, "archetypes": list(card.archetypes),
-        "monster_type": determine_monster_type(card.card_type) or card.card_type_name,
-        "atk": card.atk, "def": card.def_value, "level": card.level,
+        "roles": roles, "archetypes": list(card.carchetypes),
+        "monster_type": determine_monster_type(card.ctype) or card.card_type_name,
+        "atk": card.catk, "def": card.def_value, "level": card.clevel,
     }

@@ -1,7 +1,7 @@
 """isd_extensions.conditional_isd — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 import re
 
 from .event_stats import poisson_cdf
@@ -18,7 +18,7 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
     引入条件概率路径：ISD_conditional = conditional_isd_value × P(condition_met | D)。
     """
     # 标准ISD（纯静态等级→基础分）
-    level = card.level or 0
+    level = card.clevel or 0
     if 5 <= level <= 6:
         base_isd = 7.0
     elif level >= 7:
@@ -31,7 +31,7 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
     conditional_isd_value = base_isd
     p_condition_met = 0.0
 
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         if effect.trigger_condition == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
             has_conditional_bypass = True
 
@@ -67,7 +67,7 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
                 # P(条件满足) = P(D中该字段卡铺开≥threshold张)
                 field_card_count = sum(
                     1 for other in deck
-                    if archetype and archetype in other.archetypes
+                    if archetype and archetype in other.carchetypes
                 )
                 # 简化估算：假设D中每3张该字段卡≈能铺开1张在场
                 expected_on_field = field_card_count / 3.0

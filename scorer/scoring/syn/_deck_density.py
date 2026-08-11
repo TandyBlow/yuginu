@@ -4,7 +4,7 @@ from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -45,7 +45,7 @@ def _compute_density_metrics(deck: List[Card]) -> Dict[str, float]:
         card_protection = 0
         card_burn = 0
 
-        for e in c.effects:
+        for e in c.ceffects[ROW_MAIN]:
             for a in e.atoms:
                 at = a.type or ''
                 if at.startswith('SS_') or at == 'SS_TOKEN':
@@ -73,8 +73,8 @@ def _compute_density_metrics(deck: List[Card]) -> Dict[str, float]:
         total_protection += card_protection
         total_burn += card_burn
 
-        if c.card_type & TYPE_MONSTER and c.atk is not None:
-            monster_atks.append(c.atk)
+        if c.ctype & TYPE_MONSTER and c.catk is not None:
+            monster_atks.append(c.catk)
 
     n = len(deck)
     median_atk = 0.0

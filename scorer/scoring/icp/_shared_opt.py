@@ -4,7 +4,7 @@ import re
 from typing import Dict, List, Optional
 
 from model.card import (
-    Card, Effect,
+    Card, Effect, ROW_MAIN,
 )
 
 
@@ -17,7 +17,7 @@ def detect_shared_opt_effects(card: Card) -> List[List[Effect]]:
     例：自奏之阶（Crescendo）→ ①和②共享OPT → [[eff_1, eff_2]]
     """
     shared_groups: Dict[int, List[Effect]] = {}
-    for eff in card.ceffects:
+    for eff in card.ceffects[ROW_MAIN]:
         if eff.shared_opt_group is not None:
             gid = eff.shared_opt_group
             shared_groups.setdefault(gid, []).append(eff)
@@ -51,7 +51,7 @@ def _shared_opt_adjustment(card: Card, deck: Optional[List[Card]] = None) -> flo
     §2.5 spec对齐: 设置shared_opt_detected/icp_aggregation_mode/aggregation_mode。
     """
     shared_groups: Dict[int, List[Effect]] = {}
-    for effect in card.ceffects:
+    for effect in card.ceffects[ROW_MAIN]:
         if effect.shared_opt_group is not None:
             gid = effect.shared_opt_group
             shared_groups.setdefault(gid, []).append(effect)
@@ -97,7 +97,7 @@ def _detect_stat_replacement(card: Card) -> bool:
     """检测身板替代范式：同一Effect同时含ATK_BECOME和DEF_BECOME
     此Effect本质上重写了卡的身板数据，应替代而非叠加BATTLE_STAT_VALUE
     """
-    for effect in card.ceffects:
+    for effect in card.ceffects[ROW_MAIN]:
         has_atk_become = any(a.type == "ATK_BECOME" for a in effect.atoms)
         has_def_become = any(a.type == "DEF_BECOME" for a in effect.atoms)
         if has_atk_become and has_def_become:

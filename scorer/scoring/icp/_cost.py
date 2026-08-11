@@ -3,7 +3,7 @@
 import re
 
 from model.card import (
-    Card, CostAtom,
+    Card, CostAtom, ROW_MAIN,
 )
 
 
@@ -119,7 +119,7 @@ def estimate_db_delta_from_ss_upgrade(X: Card) -> float:
     """
     total_delta = 0.0
     from ._meta_value import effect_can_be_useful_in_opponent_turn  # lazy: 避 _quality_cost↔_meta_value 环
-    for effect in X.effects:
+    for effect in X.ceffects[ROW_MAIN]:
         if effect.spell_speed == 1 and effect_can_be_useful_in_opponent_turn(effect):
             icp_before = sum(a.base_value for a in effect.atoms)
             total_delta += icp_before * 0.3
@@ -131,8 +131,8 @@ def estimate_vul_improvement(X: Card, meta: dict) -> float:
 
     VUL改善 = min(3.5, 1.5 + ATK/2000 + level/6)
     """
-    atk = X.atk or 1500
-    level = X.level or 4
+    atk = X.catk or 1500
+    level = X.clevel or 4
     vul_delta = min(3.5, 1.5 + atk / 2000.0 + level / 6.0)
     return vul_delta
 

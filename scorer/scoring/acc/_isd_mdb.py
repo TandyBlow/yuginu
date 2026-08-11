@@ -3,7 +3,7 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_SPIRIT, TYPE_FLIP, TYPE_TUNER
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, ROW_MAIN
 from database.card_db import TYPE_SYNCHRO, TYPE_NORMAL
 from utils import clamp
 from ._search_util import _search_scope_allows_card_type, _search_scope_matches_card
@@ -18,10 +18,10 @@ def _count_searchable_cards(card: Card, deck: List[Card]) -> int:
     card_type_name = card.card_type_name
     count = 0
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
         can_search = False
-        for eff in other.effects:
+        for eff in other.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 if atom.type is None or not atom.type.startswith("SEARCH"):
                     continue
@@ -44,7 +44,7 @@ def _from_hand_isd(level: int, card: Card, deck: List[Card]) -> float:
     ISD = min(10.0, 4.0 + 6.0 × (检索密度) × 3)。
     """
     if level >= 7:
-        monster_count = sum(1 for m in deck if m.card_type & TYPE_MONSTER)
+        monster_count = sum(1 for m in deck if m.ctype & TYPE_MONSTER)
         searchable = _count_searchable_cards(card, deck)
         density = searchable / max(monster_count, 1)
         return min(10.0, 4.0 + 6.0 * density * 3)
@@ -55,7 +55,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     """主卡组怪兽基础ISD: 等级/Spirit/Flip/调整/上级/tribute/自跳覆盖。
     返回 (base, _isd_tribute_base, _tribute_ease_val) 三元组。
     """
-    level = card.level or 4
+    level = card.clevel or 4
     # P38·G5再分析: Lv1专属路径已由SEARCH_ACC通用范围匹配覆盖，ISD中无需Lv1分支
 
     # spec §4.1.1: 特殊召唤怪兽基础ISD=3.0，会被后续SS_SELF路径(max 8.5~10.0)覆盖
@@ -75,20 +75,20 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # Spirit怪兽每次出场仅持续1回合（结束阶段回手），下回合需重新消耗通召权
     # 在ISD中反映其"循环出场成本"（比普通怪兽更难维持在场）
     # 使用乘法修正而非减法，确保低ISD基数下折扣影响合理
-    if bool(card.card_type & TYPE_SPIRIT):
+    if bool(card.ctype & TYPE_SPIRIT):
         base *= 0.80
     
     # P26-I3: FLIP怪兽 ISD ×0.75 修正
     # FLIP怪兽需要出场后存在至少1回合才能被翻开（除非被对手攻击翻开或效果翻开）
     # 效果价值释放需对方配合→ISD打75折
-    if bool(card.card_type & TYPE_FLIP):
+    if bool(card.ctype & TYPE_FLIP):
         base *= 0.75
     
     # P23-G8: TUNER标签ISD加成（spec §4.1.1）
     # 若C是调整且D中有≥3张同调怪兽 → ISD额外+0.5
     # 调整在同调卡组中是必需品，被主动检索和调度的目标，天然更易出场
-    if bool(card.card_type & TYPE_TUNER):
-        synchro_count = sum(1 for m in deck if m.card_type & TYPE_SYNCHRO)
+    if bool(card.ctype & TYPE_TUNER):
+        synchro_count = sum(1 for m in deck if m.ctype & TYPE_SYNCHRO)
         if synchro_count >= 3:
             base += 0.5
     
@@ -102,7 +102,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # §4.1.1: Lv7+按检索密度公式（见_from_hand_isd），Lv<7取平顶10.0
     has_ignition_from_hand = any(
         eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
-        for eff in card.effects
+        for eff in card.ceffects[ROW_MAIN]
     )
     if has_ignition_from_hand:
         base = max(base, _from_hand_isd(level, card, deck))
@@ -112,7 +112,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # → 该卡不需要通召即可从手卡特殊召唤自身上场，ISD=10.0（Lv7+按检索密度公式）
     has_ss_self_from_hand = any(
         a.type == "SS_SELF_FROM_HAND" and "HAND" in a.source_locations
-        for eff in card.effects for a in eff.atoms
+        for eff in card.ceffects[ROW_MAIN] for a in eff.atoms
     )
     if has_ss_self_from_hand:
         base = max(base, _from_hand_isd(level, card, deck))
@@ -120,14 +120,14 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # 自跳手段覆盖（其他来源的SS_SELF）
     has_self_ss = any(
         a.type in ("SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH")
-        for eff in card.effects for a in eff.atoms
+        for eff in card.ceffects[ROW_MAIN] for a in eff.atoms
     )
     if has_self_ss:
         base = max(base, 8.5)
     # §2.4.1.7: IGNITION边界——cost从手卡发动（ISD≥9.5）
     has_hand_modifier = any(
         getattr(eff, 'isd_modifier', '') == "can_activate_from_hand"
-        for eff in card.effects
+        for eff in card.ceffects[ROW_MAIN]
     )
     if has_hand_modifier:
         base = max(base, 9.5)
@@ -143,20 +143,20 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
         tribute_substitute_count = 0
         token_quantities: List[int] = []
         for other in deck:
-            if other.name == card.name:
+            if other.cname == card.cname:
                 continue
-            effect_text = (getattr(other, 'desc', '') or other.effect_text or '')
+            effect_text = (getattr(other, 'desc', '') or other.cdesc or '')
             if _re_acc.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤|召唤(?:手续|条件)不需要)', effect_text):
                 extra_normal_count += 1
             if _re_acc.search(r'(?:可以作为\d只解放的代替|当作\d只(?:的)?解放|可以(?:把|将).*作为解放的代替|不需要解放|可以作为\d只的数量解放|可以作为\d只的(?:数量)?(?:解放|祭品))', effect_text):
                 # P24扩展·G14: 若该卡自身可特召上场，则提供2x祭品供给
                 has_self_ss_tribute = any(
                     a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY")
-                    for eff in other.effects for a in eff.atoms
+                    for eff in other.ceffects[ROW_MAIN] for a in eff.atoms
                 )
                 tribute_substitute_count += 2 if has_self_ss_tribute else 1
             # 衍生物产量估算：提取SS_TOKEN原子quantity（token_count）
-            for eff in other.effects:
+            for eff in other.ceffects[ROW_MAIN]:
                 for a in eff.atoms:
                     if a.type == "SS_TOKEN":
                         token_quantities.append(a.quantity)
@@ -178,10 +178,10 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
         _tribute_ease_val = tribute_ease  # 保存供P36重建tribute路径ISD用
 
         # P39-4新增·隐性机会成本因子（仅适用于通常怪兽或低价值怪兽）
-        if card.card_type & TYPE_NORMAL and level >= 5:
+        if card.ctype & TYPE_NORMAL and level >= 5:
             monster_icps = []
             for m in deck:
-                if m.card_type & TYPE_MONSTER:
+                if m.ctype & TYPE_MONSTER:
                     icp_val = getattr(m, 'icp_raw', None) or getattr(m, 'conditional_ICP', None) or 0.0
                     monster_icps.append(icp_val)
             if monster_icps:

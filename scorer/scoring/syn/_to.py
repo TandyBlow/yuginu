@@ -1,6 +1,6 @@
 """_to — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from model.card import TriggerCondition
+from model.card import TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 from ._scope_match import _card_in_atom_scope
@@ -24,10 +24,10 @@ def _calc_to(card, deck):
     for other in deck:
         if other.cname == card.cname:
             continue
-        for x_eff in other.ceffects:
+        for x_eff in other.ceffects[ROW_MAIN]:
             for x_atom in x_eff.atoms:
                 if x_atom.type in ("EQUIP_FROM_FIELD_TO_SELF", "EQUIP_TRANSFER"):
-                    for c_eff in card.ceffects:
+                    for c_eff in card.ceffects[ROW_MAIN]:
                         tc_name = c_eff.trigger_condition.name if hasattr(c_eff.trigger_condition, 'name') else ""
                         if tc_name == "ON_EQUIPPED":
                             score += 0.5
@@ -36,7 +36,7 @@ def _calc_to(card, deck):
     # === 自我检索闭环检测（P20修复） ===
     # 若C有效果检索自身同名卡（SEARCH + is_self_search=True），
     # 且D中C的数量≥2，则形成自维持闭环
-    for c_eff in card.ceffects:
+    for c_eff in card.ceffects[ROW_MAIN]:
         for atom in c_eff.atoms:
             if atom.type and atom.type.startswith("SEARCH") and atom.is_self_search:
                 copies_in_D = sum(1 for c2 in deck if c2.cname == card.cname)
@@ -65,7 +65,7 @@ def _calc_to(card, deck):
             for other in deck:
                 if other.cname == card.cname:
                     continue
-                for x_eff in other.ceffects:
+                for x_eff in other.ceffects[ROW_MAIN]:
                     for x_atom in x_eff.atoms:
                         if x_atom.type not in _SS_OTHER_TYPES:
                             continue
@@ -86,7 +86,7 @@ def _calc_to(card, deck):
             for other in deck:
                 if other.cname == card.cname:
                     continue
-                for x_eff in other.ceffects:
+                for x_eff in other.ceffects[ROW_MAIN]:
                     if any(a.type in removal_types for a in x_eff.atoms):
                         score += 0.3
                         break
@@ -96,7 +96,7 @@ def _calc_to(card, deck):
     for other in deck:
         if other.cname == card.cname:
             continue
-        for x_eff in other.ceffects:
+        for x_eff in other.ceffects[ROW_MAIN]:
             for x_atom in x_eff.atoms:
                 if x_atom.type and x_atom.type.startswith("RECOVER"):
                     # 检查scope是否匹配魔陷
@@ -114,13 +114,13 @@ def _calc_to(card, deck):
                         for Y in deck:
                             if Y.cname in (card.cname, other.cname):
                                 continue
-                            if Y.ceffects:
+                            if any(Y.ceffects):
                                 score += 0.3  # 第一层间接路径
                                 # 第二层Z
                                 for Z in deck:
                                     if Z.cname in (card.cname, other.cname, Y.cname):
                                         continue
-                                    if Z.ceffects:
+                                    if any(Z.ceffects):
                                         score += 0.1  # 二层间接路径
                                         break
                     # RECOVER 调整怪兽 → 调谐价值
@@ -133,14 +133,14 @@ def _calc_to(card, deck):
                             if synchro.ctype & TYPE_SYNCHRO:
                                 synchro_icp = sum(
                                     abs(a.base_value)
-                                    for syn_eff in synchro.ceffects
+                                    for syn_eff in synchro.ceffects[ROW_MAIN]
                                     for a in syn_eff.atoms
                                     if a.type and a.base_value != 0.0
                                 )
                                 score += min(synchro_icp, 5.0) * 0.05
 
     # P28: USE_RESTRICTION TO折扣——限制素材路径降级素材中转价值
-    for eff in card.ceffects:
+    for eff in card.ceffects[ROW_MAIN]:
         if eff.trigger_condition == TriggerCondition.USE_RESTRICTION:
             text = eff.effect_text
             if any(kw in text for kw in ['同调素材', '融合素材', '超量素材', '链接素材', 'XYZ素材',

@@ -2,59 +2,59 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TUNER
 from typing import Dict, List, Optional, Tuple
-from model.card import Card, TriggerCondition, has_declaration
+from model.card import Card, TriggerCondition, has_declaration, ROW_MAIN
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, determine_monster_type
 
 def _check_extra_deck_accessibility(deck: List[Card]) -> Tuple[float, dict]:
     """
     检查额外卡组每张卡是否能在当前主卡组中被实际召唤。
     """
-    main_deck = [c for c in deck if c.card_type & TYPE_MONSTER
-                 and not (c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))]
+    main_deck = [c for c in deck if c.ctype & TYPE_MONSTER
+                 and not (c.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))]
 
     extra_deck = [c for c in deck
-                  if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)]
+                  if c.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)]
 
     if not extra_deck:
         return 10.0, {'extra_count': 0, 'summonable': 0, 'issues': []}
 
     # 统计主卡组可用资源
-    tuners = [c for c in main_deck if bool(c.card_type & TYPE_TUNER)]
-    tuner_levels = [c.level for c in tuners if c.level]
-    non_tuner_levels = [c.level for c in main_deck if c.level and not bool(c.card_type & TYPE_TUNER)]
+    tuners = [c for c in main_deck if bool(c.ctype & TYPE_TUNER)]
+    tuner_levels = [c.clevel for c in tuners if c.clevel]
+    non_tuner_levels = [c.clevel for c in main_deck if c.clevel and not bool(c.ctype & TYPE_TUNER)]
     level_counts: Dict[int, int] = {}
     for c in main_deck:
-        if c.level:
-            level_counts[c.level] = level_counts.get(c.level, 0) + 1
+        if c.clevel:
+            level_counts[c.clevel] = level_counts.get(c.clevel, 0) + 1
 
     # 检测融合手段（只统计真正能执行融合召唤的卡）
     fusion_enablers = 0
     for c in deck:
-        for eff in c.effects:
+        for eff in c.ceffects[ROW_MAIN]:
             for a in eff.atoms:
                 if a.type == 'FUSION_SUMMON':
                     fusion_enablers += 2  # 融合召唤效果权重更高
         # 检测融合魔法卡（卡名含「融合」且是魔法卡）
-        text = getattr(c, 'effect_text', '') or ''
-        name = c.name or ''
-        if c.card_type & TYPE_SPELL and ('融合' in name or '融合' in text[:50]):
+        text = getattr(c, 'cdesc', '') or ''
+        name = c.cname or ''
+        if c.ctype & TYPE_SPELL and ('融合' in name or '融合' in text[:50]):
             fusion_enablers += 1
 
     summonable = 0
     issues = []
 
     for ed_card in extra_deck:
-        mt = determine_monster_type(ed_card.card_type) or ''
+        mt = determine_monster_type(ed_card.ctype) or ''
         ok = False
 
         if mt == 'FUSION':
             if fusion_enablers > 0:
                 ok = True
             else:
-                issues.append(f'{ed_card.name}: 无融合手段')
+                issues.append(f'{ed_card.cname}: 无融合手段')
 
         elif mt == 'SYNCHRO':
-            target_lv = ed_card.level
+            target_lv = ed_card.clevel
             if target_lv and tuners:
                 for tl in tuner_levels:
                     needed = target_lv - tl
@@ -63,26 +63,26 @@ def _check_extra_deck_accessibility(deck: List[Card]) -> Tuple[float, dict]:
                         break
             if not ok:
                 if not tuners:
-                    issues.append(f'{ed_card.name}: 无调整怪兽')
+                    issues.append(f'{ed_card.cname}: 无调整怪兽')
                 else:
-                    issues.append(f'{ed_card.name}(Lv{target_lv}): 无匹配等级组合')
+                    issues.append(f'{ed_card.cname}(Lv{target_lv}): 无匹配等级组合')
 
         elif mt == 'XYZ':
-            target_rank = ed_card.level  # XYZ rank stored in level
+            target_rank = ed_card.clevel  # XYZ rank stored in level
             if target_rank and level_counts.get(target_rank, 0) >= 2:
                 ok = True
             elif target_rank:
                 # Check if we can make it via rank-up or similar
-                issues.append(f'{ed_card.name}(R{target_rank}): 同等级怪兽不足2只')
+                issues.append(f'{ed_card.cname}(R{target_rank}): 同等级怪兽不足2只')
             else:
                 ok = True  # generic XYZ, assume summonable
 
         elif mt == 'LINK':
             # Links are generally easy to summon if you have any monsters
-            if len(main_deck) >= ed_card.link_rating:
+            if len(main_deck) >= ed_card.clink:
                 ok = True
             else:
-                issues.append(f'{ed_card.name}: 主卡组怪兽不足')
+                issues.append(f'{ed_card.cname}: 主卡组怪兽不足')
 
         if ok:
             summonable += 1
@@ -118,14 +118,14 @@ def _check_tribute_accessibility(deck: List[Card]) -> Tuple[float, dict]:
     tribute_support = 0  # 祭品支援点数
 
     for c in deck:
-        if not (c.card_type & TYPE_MONSTER):
+        if not (c.ctype & TYPE_MONSTER):
             continue
-        if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+        if c.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
             continue
         if has_declaration(c, "CANNOT_NORMAL_SUMMON"):
             continue
 
-        level = c.level or 0
+        level = c.clevel or 0
         if level >= 7:
             tribute_needs += 2
         elif level >= 5:
@@ -133,18 +133,18 @@ def _check_tribute_accessibility(deck: List[Card]) -> Tuple[float, dict]:
 
     # 统计祭品支援
     for c in deck:
-        text = (getattr(c, 'effect_text', '') or '') + (c.name or '')
+        text = (getattr(c, 'cdesc', '') or '') + (c.cname or '')
         # Token 生成
-        for eff in c.effects:
+        for eff in c.ceffects[ROW_MAIN]:
             for a in eff.atoms:
                 if a.type == 'SS_TOKEN':
                     tribute_support += a.quantity
         # 特殊召唤自身（可作祭品）
         has_self_ss = any(
             a.type in ('SS_SELF_FROM_HAND', 'SS_SELF_FROM_GY', 'SS_SELF_FROM_HAND_GY')
-            for eff in c.effects for a in eff.atoms
+            for eff in c.ceffects[ROW_MAIN] for a in eff.atoms
         )
-        if has_self_ss and (c.level or 0) <= 4:
+        if has_self_ss and (c.clevel or 0) <= 4:
             tribute_support += 1
         # 追加通召
         if '通常召唤' in text and ('外加上' in text or '之外' in text or '追加' in text):

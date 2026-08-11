@@ -2,7 +2,7 @@
 
 
 from model.card import (
-    Card, AtomEffect, ActivationSource,
+    Card, AtomEffect, ActivationSource, ROW_MAIN,
 )
 
 
@@ -10,7 +10,7 @@ def _check_post_destruct_synergy(card: Card, atom: AtomEffect) -> bool:
     """检查自毁后自身其他效果可否再利用该状态
     若有墓地效果/除外区触发等→designed_synergy
     """
-    for ef2 in card.effects:
+    for ef2 in card.ceffects[ROW_MAIN]:
         tc_name = ef2.trigger_condition.name if hasattr(ef2.trigger_condition, 'name') else ""
         if tc_name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_BANISHED", "ON_LEAVE_FIELD"):
             return True

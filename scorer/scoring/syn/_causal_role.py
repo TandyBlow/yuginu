@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -19,12 +19,12 @@ def detect_causal_role(C):
     # 检测1：被动依赖型——需要通过条件性自身限制/需要其他怪兽在场
     has_conditional_self_restriction = any(
         eff.trigger_condition == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION
-        for eff in C.effects
+        for eff in C.ceffects[ROW_MAIN]
     )
     has_cross_effect_constraints = len(getattr(C, 'cross_effect_constraints', [])) > 0
     has_field_dependency_condition = any(
         "场上有" in (eff.condition_text or "") and "张以上" in (eff.condition_text or "")
-        for eff in C.effects if eff.condition_text
+        for eff in C.ceffects[ROW_MAIN] if eff.condition_text
     )
 
     if has_conditional_self_restriction or has_field_dependency_condition:
@@ -34,17 +34,17 @@ def detect_causal_role(C):
     has_search_for_archetype = any(
         atom.type and atom.type.startswith("SEARCH") and
         any(scope.scope_type == "ARCHETYPE" for group in atom.scopes_groups for scope in group)
-        for eff in C.effects for atom in eff.atoms
+        for eff in C.ceffects[ROW_MAIN] for atom in eff.atoms
     )
     has_ss_for_archetype = any(
         atom.type and atom.type.startswith("SS_") and
         any(scope.scope_type == "ARCHETYPE" for group in atom.scopes_groups for scope in group)
-        for eff in C.effects for atom in eff.atoms
+        for eff in C.ceffects[ROW_MAIN] for atom in eff.atoms
     )
     has_protection_for_archetype = any(
         atom.type and ("IMMUNE" in atom.type or "UNAFFECTED" in atom.type or atom.type.startswith("DESTROY_SUBSTITUTE")) and
         any(scope.scope_type == "ARCHETYPE" for group in atom.scopes_groups for scope in group)
-        for eff in C.effects for atom in eff.atoms
+        for eff in C.ceffects[ROW_MAIN] for atom in eff.atoms
     )
 
     if has_search_for_archetype or has_ss_for_archetype or has_protection_for_archetype:
@@ -53,7 +53,7 @@ def detect_causal_role(C):
     # 检测3：条件性终端——有CONDITIONAL_NORMAL_SUMMON_MODIFICATION
     has_conditional_summon = any(
         eff.trigger_condition == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION
-        for eff in C.effects
+        for eff in C.ceffects[ROW_MAIN]
     )
     if has_conditional_summon:
         return CausalRole.CONDITIONAL_TERMINAL
@@ -81,7 +81,7 @@ def estimate_dependency_severity(C):
     """
     severity = 0.0
 
-    for eff in C.effects:
+    for eff in C.ceffects[ROW_MAIN]:
         if eff.trigger_condition == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION:
             if "不能攻击" in eff.effect_text:
                 severity += 1.5
@@ -107,7 +107,7 @@ def estimate_supporter_scope(C, D):
     通过C的SEARCH/SS/PROTECTION原子检查scope中ARCHETYPE类型的范围。
     """
     supported_archetypes = set()
-    for eff in C.effects:
+    for eff in C.ceffects[ROW_MAIN]:
         for atom in eff.atoms:
             if atom.type and (atom.type.startswith("SEARCH") or
                               atom.type.startswith("SS_") or
@@ -120,9 +120,9 @@ def estimate_supporter_scope(C, D):
     # 统计D中属于这些字段的卡数量（排除C自身）
     count = 0
     for X in D:
-        if X.name == C.name:
+        if X.cname == C.cname:
             continue
-        if X.archetypes & supported_archetypes:
+        if X.carchetypes & supported_archetypes:
             count += 1
     return count
 
@@ -135,8 +135,8 @@ def estimate_condition_satisfaction(C, D):
     if not D:
         return 0.5
     # 统计C的字段在D中的密度
-    if C.archetypes:
-        field_density = sum(1 for X in D if X.name != C.name and X.archetypes & C.archetypes) / max(len(D), 1)
+    if C.carchetypes:
+        field_density = sum(1 for X in D if X.cname != C.cname and X.carchetypes & C.carchetypes) / max(len(D), 1)
     else:
         field_density = 0.0
     # 基础概率0.5 + 字段密度溢价（最大+0.5）

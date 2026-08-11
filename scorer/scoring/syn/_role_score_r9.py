@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -11,6 +11,7 @@ from model.card import (
 
 from ._role_counts import _count_cards_with_role, count_synchro_in_D, count_cards_triggered_by_mill
 from ._deck_strategy import classify_deck_strategy
+from database.card_db import TYPE_PENDULUM
 
 def _score_r9_r12(card, deck, roles, base):
     # === R9~R16 角色匹配：spec §5.5 精确count-based scoring + P20溢出质量保底 ===
@@ -23,7 +24,7 @@ def _score_r9_r12(card, deck, roles, base):
             "MILL_STRATEGY": 1.0,
         }
         base_bonus = 2.0 * buf_strategy_multipliers.get(buf_strategy, 1.0)
-        role_count_in_D = _count_cards_with_role(deck, "Buffer", exclude_name=card.name)
+        role_count_in_D = _count_cards_with_role(deck, "Buffer", exclude_name=card.cname)
         if role_count_in_D == 0:
             base += base_bonus   # 填补ATK提升空白
         elif role_count_in_D <= 2:
@@ -42,7 +43,7 @@ def _score_r9_r12(card, deck, roles, base):
             "MILL_STRATEGY": 1.0,
         }
         base_bonus = 1.5 * util_strategy_multipliers.get(util_strategy, 1.0)
-        role_count_in_D = _count_cards_with_role(deck, "Utility", exclude_name=card.name)
+        role_count_in_D = _count_cards_with_role(deck, "Utility", exclude_name=card.cname)
         if role_count_in_D == 0:
             base += base_bonus   # 提供独特功能性
         elif role_count_in_D <= 3:
@@ -62,7 +63,7 @@ def _score_r9_r12(card, deck, roles, base):
             "MILL_STRATEGY": 1.0,
         }
         bs_mult = bs_strategy_multipliers.get(bs_strategy, 1.0)
-        role_count_in_D = _count_cards_with_role(deck, "Beatstick", exclude_name=card.name)
+        role_count_in_D = _count_cards_with_role(deck, "Beatstick", exclude_name=card.cname)
         if role_count_in_D == 0:
             bs_component = 2.0 * bs_mult  # 场面打手
         elif role_count_in_D <= 2:
@@ -82,7 +83,7 @@ def _score_r9_r12(card, deck, roles, base):
             "MILL_STRATEGY": 1.0,
         }
         base_bonus = 2.5 * gf_strategy_multipliers.get(gf_strategy, 1.0)
-        role_count_in_D = _count_cards_with_role(deck, "GrudgeFloater", exclude_name=card.name)
+        role_count_in_D = _count_cards_with_role(deck, "GrudgeFloater", exclude_name=card.cname)
         if role_count_in_D == 0:
             base += base_bonus   # 遗言续航填补卡组韧性
         elif role_count_in_D <= 1:
@@ -103,9 +104,9 @@ def _score_r13_r16(card, deck, roles, base):
             "COMBO": 1.3, "CONTROL": 0.8, "AGGRO": 0.6, "BURN": 0.5, "MIDRANGE": 1.0,
             "MILL_STRATEGY": 1.0,
         }
-        base_bonus_raw = 3.0 if (card.pendulum_scale is not None and (card.pendulum_scale <= 1 or card.pendulum_scale >= 8)) else 2.5
+        base_bonus_raw = 3.0 if (card.ctype & TYPE_PENDULUM and (card.cplevel <= 1 or card.cplevel >= 8)) else 2.5
         base_bonus = base_bonus_raw * sp_strategy_multipliers.get(sp_strategy, 1.0)
-        role_count_in_D = _count_cards_with_role(deck, "ScaleProvider", exclude_name=card.name)
+        role_count_in_D = _count_cards_with_role(deck, "ScaleProvider", exclude_name=card.cname)
         if role_count_in_D == 0:
             base += base_bonus
         elif role_count_in_D <= 2:
@@ -126,7 +127,7 @@ def _score_r13_r16(card, deck, roles, base):
         synchro_count = count_synchro_in_D(deck)
         base_bonus_raw = 2.0 + (0.5 if synchro_count >= 5 else 0)
         base_bonus = base_bonus_raw * tp_strategy_multipliers.get(tp_strategy, 1.0)
-        role_count_in_D = _count_cards_with_role(deck, "TunerProvider", exclude_name=card.name)
+        role_count_in_D = _count_cards_with_role(deck, "TunerProvider", exclude_name=card.cname)
         if role_count_in_D <= 2:
             base += base_bonus
         elif role_count_in_D <= 4:
@@ -147,7 +148,7 @@ def _score_r13_r16(card, deck, roles, base):
         triggered_cards_in_D = count_cards_triggered_by_mill(deck, card)
         base_bonus_raw = 2.5 + (1.0 if triggered_cards_in_D >= 3 else 0)  # 多线触发额外加分
         base_bonus = base_bonus_raw * mt_strategy_multipliers.get(mt_strategy, 1.0)
-        role_count_in_D = _count_cards_with_role(deck, "MillTrigger", exclude_name=card.name)
+        role_count_in_D = _count_cards_with_role(deck, "MillTrigger", exclude_name=card.cname)
         if role_count_in_D == 0:
             base += base_bonus  # 核心引擎，价值最高
         elif role_count_in_D <= 1:
@@ -174,12 +175,12 @@ def _score_r13_r16(card, deck, roles, base):
         has_to_defense_all = any(
             a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE")
             and a.sub_type and "TO_DEFENSE_OPPONENT_ALL" in a.sub_type.upper()
-            for e in card.effects for a in e.atoms
+            for e in card.ceffects[ROW_MAIN] for a in e.atoms
         )
         if has_to_defense_all:
             base_bonus_raw = 2.5
         base_bonus = base_bonus_raw * bpc_strategy_multipliers.get(bpc_strategy, 1.0)
-        role_count_in_D = _count_cards_with_role(deck, "BattlePositionChanger", exclude_name=card.name)
+        role_count_in_D = _count_cards_with_role(deck, "BattlePositionChanger", exclude_name=card.cname)
         if role_count_in_D == 0:
             base += base_bonus
         elif role_count_in_D <= 2:

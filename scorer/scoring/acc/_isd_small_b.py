@@ -5,7 +5,7 @@ from database.card_db import TYPE_MONSTER
 from scoring.isd_extensions import demand_driven_accessibility_bonus, tribute_accessibility, tribute_accessibility_by_atk_def, summon_rule_cost_feasibility, summon_rule_cost_ease
 from probability_tables import ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
 from utils import clamp
 import re
 
@@ -20,15 +20,15 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     if not deck or mat is None or mat.named_material or mat.named_materials:
         return spec  # 无名精确卡名约束→不调整
 
-    total_monsters = sum(1 for c in deck if c.card_type & TYPE_MONSTER)
+    total_monsters = sum(1 for c in deck if c.ctype & TYPE_MONSTER)
     if total_monsters == 0:
         return spec
 
     # 字段约束：按字段密度调整
     if mat.archetype_restriction:
         arch_count = sum(1 for c in deck
-                         if c.card_type & TYPE_MONSTER
-                         and mat.archetype_restriction in c.archetypes)
+                         if c.ctype & TYPE_MONSTER
+                         and mat.archetype_restriction in c.carchetypes)
         arch_density = arch_count / total_monsters
         spec *= (1.0 + 0.4 * min(arch_density, 1.0))
         spec = min(spec, 0.30 * 1.4)  # 字段静态下限0.30 → 上限×1.4=0.42
@@ -37,8 +37,8 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # 种族约束：按种族密度调整
     if mat.race_restriction:
         race_count = sum(1 for c in deck
-                         if c.card_type & TYPE_MONSTER
-                         and c.race == mat.race_restriction)
+                         if c.ctype & TYPE_MONSTER
+                         and mat.race_restriction in c.crace)
         density = race_count / total_monsters
         spec *= (1.0 + 0.5 * min(density, 1.0))
         spec = min(spec, 0.55 * 1.5)  # 种族静态下限0.55 → 上限×1.5=0.825
@@ -47,8 +47,8 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # 属性约束：按属性密度调整
     if mat.attribute_restriction:
         attr_count = sum(1 for c in deck
-                         if c.card_type & TYPE_MONSTER
-                         and c.attribute == mat.attribute_restriction)
+                         if c.ctype & TYPE_MONSTER
+                         and mat.attribute_restriction in c.cattr)
         density = attr_count / total_monsters
         spec *= (1.0 + 0.5 * min(density, 1.0))
         spec = min(spec, 0.80 * 1.5)  # 属性静态下限0.80 → 上限×1.5=1.20
@@ -58,10 +58,10 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # 等级约束
     if mat.level_min is not None or mat.level_max is not None:
         level_count = sum(1 for c in deck
-                          if c.card_type & TYPE_MONSTER
-                          and c.level is not None
-                          and (mat.level_min is None or c.level >= mat.level_min)
-                          and (mat.level_max is None or c.level <= mat.level_max))
+                          if c.ctype & TYPE_MONSTER
+                          and c.clevel is not None
+                          and (mat.level_min is None or c.clevel >= mat.level_min)
+                          and (mat.level_max is None or c.clevel <= mat.level_max))
         density = level_count / total_monsters
         spec *= (1.0 + 0.5 * min(density, 1.0))
         spec = min(spec, 0.85 * 1.5)
@@ -70,9 +70,9 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # ATK下限
     if mat.atk_min is not None:
         atk_count = sum(1 for c in deck
-                        if c.card_type & TYPE_MONSTER
-                        and c.atk is not None
-                        and c.atk >= mat.atk_min)
+                        if c.ctype & TYPE_MONSTER
+                        and c.catk is not None
+                        and c.catk >= mat.atk_min)
         density = atk_count / total_monsters
         spec *= (1.0 + 0.5 * min(density, 1.0))
         spec = min(spec, 0.80 * 1.5)
@@ -81,9 +81,9 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # ATK上限
     if mat.atk_max is not None:
         atk_count = sum(1 for c in deck
-                        if c.card_type & TYPE_MONSTER
-                        and c.atk is not None
-                        and c.atk <= mat.atk_max)
+                        if c.ctype & TYPE_MONSTER
+                        and c.catk is not None
+                        and c.catk <= mat.atk_max)
         density = atk_count / total_monsters
         spec *= (1.0 + 0.5 * min(density, 1.0))
         spec = min(spec, 0.90 * 1.5)
@@ -92,7 +92,7 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
     # DEF范围
     if mat.def_min is not None or mat.def_max is not None:
         def_count = sum(1 for c in deck
-                        if c.card_type & TYPE_MONSTER
+                        if c.ctype & TYPE_MONSTER
                         and c.defense is not None
                         and (mat.def_min is None or c.defense >= mat.def_min)
                         and (mat.def_max is None or c.defense <= mat.def_max))
@@ -117,9 +117,9 @@ def _detect_implicit_zone_condition(card: Card) -> Tuple[Optional[str], bool]:
         zone_name: ZONE_OCCUPANCY_PROBS中的区域键名，None表示无隐式条件
         has_all: 是否含"全部"关键词（加强隐式条件）
     """
-    et = card.effect_text or ''
+    et = card.cdesc or ''
     # 如果已有显式条件（ON_ACTIVATION_CONDITIONAL），无需重复检测
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         if eff.trigger_condition == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
             return (None, False)
     # 检测模式：区域 + 破坏/去除/弹回
@@ -162,9 +162,9 @@ def tribute_ease(card: Card, deck: List[Card]) -> float:
     """
     bonus = 0.0
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
-        for effect in other.effects:
+        for effect in other.ceffects[ROW_MAIN]:
             # Token生成（提供祭品）
             if _has_atom_with_scope(effect, "SS_TOKEN", "SELF_ONLY"):
                 bonus += 0.5

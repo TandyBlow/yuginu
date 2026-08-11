@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_NORMAL
 from utils import clamp
 
@@ -10,7 +10,7 @@ def _db_phase1(card, opp, profile, ctx, score):
     total_threats = ctx["total_threats"]
     # 2. 抗性检测 (§6.1: 免疫/抗性→bypass_value)
     immunities = 0
-    for e in card.effects:
+    for e in card.ceffects[ROW_MAIN]:
         for a in e.atoms:
             at = a.type or ""
             if at == "UNAFFECTED_BY_EFFECTS":
@@ -43,11 +43,11 @@ def _db_phase1(card, opp, profile, ctx, score):
 
     # 3. 代破 = 软阻抗绕过 (§6.1: DESTROY_SUBSTITUTE)
     # spec: 仅当对手干扰是"破坏"类时代破才贡献DB值
-    has_sub_trigger = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.effects)
-    has_sub_atom = any(a.type and (a.type.startswith("DESTROY_SUBSTITUTE")) for e in card.effects for a in e.atoms)
+    has_sub_trigger = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.ceffects[ROW_MAIN])
+    has_sub_atom = any(a.type and (a.type.startswith("DESTROY_SUBSTITUTE")) for e in card.ceffects[ROW_MAIN] for a in e.atoms)
     if (has_sub_trigger or has_sub_atom) and profile["destroy_count"] > 0:
         remaining_uses = 2  # 默认新上场代破次数=2
-        for e in card.effects:
+        for e in card.ceffects[ROW_MAIN]:
             if e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
                 for c in e.costs:
                     if hasattr(c, 'quantity') and c.quantity:
@@ -58,18 +58,18 @@ def _db_phase1(card, opp, profile, ctx, score):
     # 4. 手坑检测 — C能否从手卡发动（最佳DB方式）
     has_hand_activation = any(
         '手卡' in (e.condition_text + e.effect_text) and e.spell_speed >= 2
-        for e in card.effects
+        for e in card.ceffects[ROW_MAIN]
     )
     if has_hand_activation: score += 1.5
 
     # 5. 反制免疫（ANTI_CHAIN）
-    has_anti_chain = any(a.type == "ANTI_CHAIN" for e in card.effects for a in e.atoms)
+    has_anti_chain = any(a.type == "ANTI_CHAIN" for e in card.ceffects[ROW_MAIN] for a in e.atoms)
     if has_anti_chain: score += 2.0
 
     # 6. 通常怪兽 P38修复：效果无效化对此卡无意义→不加分不扣分
     # spec §6.1 P38: "没有效果可被无效"是中性非适用性，不等于获得主动免疫
     # 对局相性在§6.4 MAT环境修正因子中单独建模
-    if card.card_type & TYPE_NORMAL:
+    if card.ctype & TYPE_NORMAL:
         pass  # 中性处理
 
     # 7. 对手威胁密度修正
@@ -87,7 +87,7 @@ def _db_phase1(card, opp, profile, ctx, score):
     found_on_destruction_compensation = False
     has_destroy_threat = profile["destroy_count"] > 0
     if has_destroy_threat:
-        for e in card.effects:
+        for e in card.ceffects[ROW_MAIN]:
             if e.trigger_condition in (
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_EFFECT_DESTROYED,
@@ -117,7 +117,7 @@ def _db_phase1(card, opp, profile, ctx, score):
             has_float = any(
                 e.trigger_condition.name in ('ON_DESTROYED','ON_SENT_TO_GY','ON_BANISHED','ON_TRIBUTED')
                 and any(a.type and a.type.startswith('SS_') for a in e.atoms)
-                for e in card.effects
+                for e in card.ceffects[ROW_MAIN]
             )
             if has_float: score += 0.6
     return score

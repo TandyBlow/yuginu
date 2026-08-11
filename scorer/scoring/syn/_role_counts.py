@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -16,7 +16,7 @@ def _count_cards_with_role(deck: List[Card], role: str, exclude_name: str = "") 
     """统计 D 中（不含排除卡）拥有指定角色的卡数"""
     count = 0
     for c in deck:
-        if c.name == exclude_name:
+        if c.cname == exclude_name:
             continue
         c_roles = classify_roles_full(c, deck)
         if role in c_roles:
@@ -31,23 +31,23 @@ def count_cards_with_role(deck: List[Card], role: str, exclude_name: str = "") -
 
 def count_synchro_in_D(deck: List[Card]) -> int:
     """§5.5 R14: 统计 D 中同调怪兽的数量"""
-    return sum(1 for c in deck if c.card_type & TYPE_SYNCHRO)
+    return sum(1 for c in deck if c.ctype & TYPE_SYNCHRO)
 
 
 def count_cards_triggered_by_mill(deck: List[Card], mill_card: Card) -> int:
     """§5.5 R15: 统计 D 中可以被 mill_card 的堆墓（MILL）效果触发的卡的数量"""
     has_mill = any(
         a.type and a.type.startswith("MILL")
-        for e in mill_card.effects
+        for e in mill_card.ceffects[ROW_MAIN]
         for a in e.atoms
     )
     if not has_mill:
         return 0
     count = 0
     for other in deck:
-        if other.name == mill_card.name:
+        if other.cname == mill_card.cname:
             continue
-        for o_eff in other.effects:
+        for o_eff in other.ceffects[ROW_MAIN]:
             if o_eff.trigger_condition in (
                 TriggerCondition.ON_SENT_TO_GY,
                 TriggerCondition.ON_DESTROYED,

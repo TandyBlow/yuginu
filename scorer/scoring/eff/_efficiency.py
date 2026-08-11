@@ -80,7 +80,7 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
 
     # P50-FIX-4: summon_rule_cost
     has_summon_rule = any(
-        eff.trigger_condition == TriggerCondition.SUMMON_RULE for eff in card.ceffects
+        eff.trigger_condition == TriggerCondition.SUMMON_RULE for eff in card.ceffects[ROW_MAIN]
     )
     if has_summon_rule:
         raw_cost_flat += calculate_summon_rule_cost(card, deck)
@@ -91,7 +91,7 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
         raw_cost_flat += clamp(_calculate_lock_opportunity_cost(card, deck), 0.0, 3.0)
 
     # is_one_time_use——检查card是否有效果被标记为一次性使用
-    if any(eff.is_one_time_use for eff in card.ceffects):
+    if any(eff.is_one_time_use for eff in card.ceffects[ROW_MAIN]):
         raw_cost_flat += 0.5
 
     # trap_retention_cost

@@ -4,7 +4,7 @@ import re
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
     declaration_names,
@@ -29,16 +29,16 @@ def _trait_named_reference_synergy(card, deck, trait_synergy, D_size):
             else:
                 continue
             target_card = next(
-                (X for X in deck if X.name == target_name),
+                (X for X in deck if X.cname == target_name),
                 None
             )
-            if target_card is not None and target_card.name != card.name:
+            if target_card is not None and target_card.cname != card.cname:
                 named_reference_synergy += weight * 0.5  # 直接指名关联
     else:
         # 极端回退：从named_references字段（仅覆盖NAMED_REF）
         for ref_name in declaration_names(card, "NAME_REFERENCE"):
             target_card = next(
-                (X for X in deck if X.name == ref_name),
+                (X for X in deck if X.cname == ref_name),
                 None
             )
             if target_card is not None:
@@ -59,7 +59,7 @@ def _populate_reference_graph_edges(card):
     seen_targets: Set[Tuple[str, str]] = set()  # (target_name, edge_type)
 
     # 1. TO 方向：遍历所有effect的atom，寻找SEARCH/SS/RECOVER/PLACE/MILL类atom中的EXACT_NAME scope
-    for eff in card.effects:
+    for eff in card.ceffects[ROW_MAIN]:
         for atom in eff.atoms:
             _is_ref_type = (
                 atom.type.startswith("SEARCH")
@@ -74,7 +74,7 @@ def _populate_reference_graph_edges(card):
                 for scope in scope_group:
                     if (getattr(scope, 'scope_type', None) == "EXACT_NAME"
                             and scope.value
-                            and scope.value != card.name):
+                            and scope.value != card.cname):
                         key = (scope.value, "TO")
                         if key not in seen_targets:
                             seen_targets.add(key)
@@ -85,7 +85,7 @@ def _populate_reference_graph_edges(card):
         if eff.trigger_condition == TriggerCondition.SELF_SPECIAL_SUMMONS_EXACT_NAME:
             _ti_text = eff.condition_text or eff.effect_text or ""
             _ti_m = re.search(r'「([^」]+)」', _ti_text)
-            if _ti_m and _ti_m.group(1) and _ti_m.group(1) != card.name:
+            if _ti_m and _ti_m.group(1) and _ti_m.group(1) != card.cname:
                 key = (_ti_m.group(1), "TI")
                 if key not in seen_targets:
                     seen_targets.add(key)

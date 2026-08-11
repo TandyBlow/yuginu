@@ -3,22 +3,22 @@
 from database.card_db import TYPE_MONSTER
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from utils import clamp
 
 def _vul_phaseC1(card, opp, profile, ctx, score):
     is_ignition_only = ctx["is_ignition_only"]
     # 7. P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_self_lock = any(
-        lock for e in card.effects for lock in e.self_lock if lock.scope != 'OPPONENT_ONLY'
+        lock for e in card.ceffects[ROW_MAIN] for lock in e.self_lock if lock.scope != 'OPPONENT_ONLY'
     )
     if not has_self_lock:
         score += 0.3  # 无自肃 = 更灵活，对手更难预测
 
     # 8. P39-1: VUL最优表示形式策略（IGNITION豁免：已兑现效果，不需要）
     # OCG规则 4.2.3.1: 通常召唤时可选攻击/守备表示，最优战斗值=max(ATK,DEF)
-    if not is_ignition_only and card.card_type & TYPE_MONSTER:
-        atk_val = card.atk or 0
+    if not is_ignition_only and card.ctype & TYPE_MONSTER:
+        atk_val = card.catk or 0
         defense = card.def_value or 0
         optimal_battle_stat = max(atk_val, defense)
         optimal_is_defense = (defense > atk_val)
@@ -46,7 +46,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
             stat_vul_penalty += min(0.8, (1500 - defense) / 1500)
 
         # 代破检查：有DESTROY_SUBSTITUTE原子可挡战斗破坏
-        for e in card.effects:
+        for e in card.ceffects[ROW_MAIN]:
             if e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
                 for a in e.atoms:
                     if a.type and (a.type.startswith("DESTROY_SUBSTITUTE")):
@@ -57,8 +57,8 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
         score -= stat_vul_penalty  # 降低VUL得分（越脆弱扣分越多）
 
     # 9. P37: DEFENSIVE_BURDEN — 高ATK/DEF迫使对手消耗效果去除（IGNITION豁免：效果已兑现）
-    if not is_ignition_only and card.card_type & TYPE_MONSTER:
-        atk_val = card.atk or 0
+    if not is_ignition_only and card.ctype & TYPE_MONSTER:
+        atk_val = card.catk or 0
         defense = card.def_value or 0
         optimal_burden_stat = max(atk_val, defense)
         if optimal_burden_stat >= 3000:
@@ -88,7 +88,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
     protection_atom_prefixes = {"IMMUNE", "DESTROY_SUBSTITUTE", "TRIBUTE_SUBSTITUTE",
                                 "BATTLE_DESTROY_IMMUNE", "EFFECT_DESTROY_IMMUNE",
                                 "TARGET_IMMUNE", "UNAFFECTED", "CANNOT_BE_ATTACK"}
-    for e in card.effects:
+    for e in card.ceffects[ROW_MAIN]:
         if e.trigger_condition in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE):
             has_protection_atom = any(
                 a.type and (a.type.startswith("IMMUNE") or a.type.startswith("DESTROY_SUBSTITUTE")
@@ -144,7 +144,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
 
                     # 特殊处理：若C有 EQUIP_TRANSFER 原子，条件可被主动解除
                     has_equip_transfer = any(
-                        a.type == "EQUIP_TRANSFER" for eff in card.effects for a in eff.atoms
+                        a.type == "EQUIP_TRANSFER" for eff in card.ceffects[ROW_MAIN] for a in eff.atoms
                     )
                     if has_equip_transfer:
                         conditional_protection_vul_penalty *= 0.70

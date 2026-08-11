@@ -1,7 +1,7 @@
 """synergy/combo_search/classify.py — Starter/Extender/Handtrap 分类 + 检索范围解析（§3.2）。"""
 from typing import List
 
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 
 
 def resolve_search_scope(effect: Effect, card_db=None) -> list:
@@ -37,7 +37,7 @@ def classify_starters(deck_names: List[str], card_db) -> List[str]:
         if card is None:
             continue
         atom_types = set()
-        for eff in card.effects:
+        for eff in card.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 if atom.type:
                     atom_types.add(atom.type)
@@ -57,7 +57,7 @@ def classify_extenders(deck_names: List[str], card_db) -> List[str]:
         if card is None:
             continue
         atom_types = set()
-        for eff in card.effects:
+        for eff in card.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 if atom.type:
                     atom_types.add(atom.type)
@@ -73,7 +73,7 @@ def classify_handtraps(deck_names: List[str], card_db) -> List[str]:
         card = card_db.get_card_by_name(name) if hasattr(card_db, 'get_card_by_name') else None
         if card is None:
             continue
-        for eff in card.effects:
+        for eff in card.ceffects[ROW_MAIN]:
             if eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
                 has_disrupt = any(
                     a.type and (a.type.startswith("NEGATE") or a.type.startswith("LOCK") or
@@ -94,14 +94,14 @@ def _has_starter_in_hand(hand_names: List[str], deck: List[Card]) -> bool:
     - 或有SEARCH原子 + SS_SELF原子
     - 或魔法/陷阱卡有SS_原子
     """
-    card_map = {c.name: c for c in deck}
+    card_map = {c.cname: c for c in deck}
     for name in hand_names:
         card = card_map.get(name)
         if not card:
             continue
         # 收集该卡所有原子类型
         atom_types = set()
-        for eff in card.effects:
+        for eff in card.ceffects[ROW_MAIN]:
             for atom in eff.atoms:
                 if atom.type:
                     atom_types.add(atom.type)

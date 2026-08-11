@@ -2,7 +2,7 @@
 
 from typing import Optional, List
 from dataclasses import dataclass, field
-from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge
+from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 
@@ -43,7 +43,7 @@ def bfs_causal_paths(start_card: Card, start_state: str, deck: list[Card],
             if other_card == card and len(path) > 0:
                 continue  # 不回访（除了检测环闭合时）
 
-            for effect in card.effects:
+            for effect in card.ceffects[ROW_MAIN]:
                 for atom in effect.atoms:
                     ti_match = check_ti_match(atom, other_card)
                     if ti_match and ti_match.probability > 0:
@@ -80,7 +80,7 @@ def detect_closed_loops_in_deck(deck: list[Card]) -> list[ClosedLoop]:
 
     for card_a in deck:
         # 尝试 A 的不同资源状态
-        states = [f"{card_a.name}_IN_GY", f"{card_a.name}_IN_HAND", f"{card_a.name}_IN_BANISH"]
+        states = [f"{card_a.cname}_IN_GY", f"{card_a.cname}_IN_HAND", f"{card_a.cname}_IN_BANISH"]
         for state in states:
             all_paths = bfs_causal_paths(card_a, state, deck, max_depth=6)
             for path in all_paths:
@@ -94,8 +94,8 @@ def detect_closed_loops_in_deck(deck: list[Card]) -> list[ClosedLoop]:
                     loop_cards = []
                     seen_names = set()
                     for from_c, to_c, _ in path:
-                        if from_c.name not in seen_names:
-                            seen_names.add(from_c.name)
+                        if from_c.cname not in seen_names:
+                            seen_names.add(from_c.cname)
                             loop_cards.append(from_c)
 
                     loop_key = frozenset(seen_names)
@@ -106,19 +106,19 @@ def detect_closed_loops_in_deck(deck: list[Card]) -> list[ClosedLoop]:
                     # 构建闭环边
                     loop_edges = []
                     for from_c, to_c, ti in path:
-                        from_ct = from_c.card_type_name if from_c.card_type else "UNKNOWN"
-                        to_ct = to_c.card_type_name if to_c.card_type else "UNKNOWN"
+                        from_ct = from_c.card_type_name if from_c.ctype else "UNKNOWN"
+                        to_ct = to_c.card_type_name if to_c.ctype else "UNKNOWN"
                         edge_type = f"TI_{from_ct}->{to_ct}"
                         loop_edges.append(LoopEdge(
-                            from_card=from_c.name,
-                            to_card=to_c.name,
+                            from_card=from_c.cname,
+                            to_card=to_c.cname,
                             edge_type=edge_type,
                             weight=ti.probability,
                         ))
 
                     total_value = sum(
-                        sum(a.base_value or 0.0 for eff in c.effects for a in eff.atoms)
-                        for c in loop_cards if hasattr(c, 'effects')
+                        sum(a.base_value or 0.0 for eff in c.ceffects[ROW_MAIN] for a in eff.atoms)
+                        for c in loop_cards if hasattr(c, 'ceffects')
                     )
 
                     loop = ClosedLoop(

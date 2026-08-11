@@ -3,7 +3,7 @@
 from typing import Dict, List
 
 from model.card import (
-    Card, NamedCardDependencyProfile,
+    Card, NamedCardDependencyProfile, ROW_MAIN,
 )
 
 
@@ -26,7 +26,7 @@ def named_card_dependency_score(card: Card, deck: List[Card]) -> List[NamedCardD
 
     # 1. 扫描所有指名卡引用（含cost_text和scope）
     all_named_refs = set()
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         if effect.cost_text:
             for name in extract_exact_names(effect.cost_text):
                 all_named_refs.add(name)
@@ -44,19 +44,19 @@ def named_card_dependency_score(card: Card, deck: List[Card]) -> List[NamedCardD
 
     # 预计算每个effect的ICP用于dependent_value
     effect_icp_map: Dict[int, float] = {}
-    for effect in card.effects:
+    for effect in card.ceffects[ROW_MAIN]:
         if effect.id >= 0:
             effect_icp_map[effect.id] = calculate_effect_icp(effect, card, deck)
 
     profiles = []
 
     for ref_name in all_named_refs:
-        if ref_name == card.name:
+        if ref_name == card.cname:
             continue  # 跳过自身引用
 
         # 计算依赖严重度 = 引用此卡名的effect_ICP之和 / base_ICP
         dependent_value = 0.0
-        for effect in card.effects:
+        for effect in card.ceffects[ROW_MAIN]:
             all_text = (effect.effect_text or "") + (effect.cost_text or "")
             if ref_name in extract_exact_names(all_text):
                 if effect.id >= 0 and effect.id in effect_icp_map:
@@ -67,7 +67,7 @@ def named_card_dependency_score(card: Card, deck: List[Card]) -> List[NamedCardD
         severity = min(1.0, severity)  # 夹紧到[0,1]
 
         # D中的可得性
-        count_in_D = sum(1 for c in deck if c.name == ref_name)
+        count_in_D = sum(1 for c in deck if c.cname == ref_name)
         p_in_D = min(1.0, count_in_D / 3.0)
 
         # 所需位置的概率（从cost/effect的source_location推断）
@@ -80,7 +80,7 @@ def named_card_dependency_score(card: Card, deck: List[Card]) -> List[NamedCardD
         conditional = standalone + dependent_value * p_available
 
         profiles.append(NamedCardDependencyProfile(
-            dependent_card=card.name,
+            dependent_card=card.cname,
             named_card=ref_name,
             dependency_severity=severity,
             p_in_D=p_in_D,

@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -16,15 +16,15 @@ def _trait_archetype_synergy_bonus(card, deck, D_size):
     # ==================== P38新增·archetype_synergy_bonus ====================
     # 字段归属赋予该卡可被字段检索卡触及、可作为字段限定素材使用的潜在价值
     archetype_synergy_bonus = 0.0
-    if len(card.archetypes) > 0:
-        for arch in card.archetypes:
+    if len(card.carchetypes) > 0:
+        for arch in card.carchetypes:
             # 检查D中是否有卡能从卡组检索该字段的卡
             searcher_count = 0
             user_count = 0
             for X in deck:
-                if X.name == card.name:
+                if X.cname == card.cname:
                     continue
-                for eff in X.effects:
+                for eff in X.ceffects[ROW_MAIN]:
                     for atom in eff.atoms:
                         if atom.type and atom.type.startswith("SEARCH"):
                             for sg in (atom.scopes_groups or []):
@@ -58,7 +58,7 @@ def _trait_archetype_synergy_bonus(card, deck, D_size):
 
 def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
     # ==================== P38新增·trait_scarcity_bonus ====================
-    if card.card_type & TYPE_NORMAL:
+    if card.ctype & TYPE_NORMAL:
         trait_scarcity_bonus = 0.0
         rarity_count = 999  # fallback: 不稀缺
 
@@ -67,9 +67,9 @@ def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
             try:
                 from database.card_search import CardSearchCriteria
                 criteria = CardSearchCriteria(
-                    race=card.race,
-                    attribute=card.attribute,
-                    level=card.level,
+                    race=next(iter(card.crace), ""),
+                    attribute=next(iter(card.cattr), ""),
+                    level=card.clevel,
                     monster_type="NORMAL",
                 )
                 results = card_db.search_ids(criteria)
@@ -80,11 +80,11 @@ def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
             # 无可用的 card_db，根据deck估计
             rarity_count = sum(
                 1 for c in deck
-                if c.name != card.name
-                and c.card_type & TYPE_NORMAL
-                and c.race == card.race
-                and c.attribute == card.attribute
-                and c.level == card.level
+                if c.cname != card.cname
+                and c.ctype & TYPE_NORMAL
+                and c.crace == card.crace
+                and c.cattr == card.cattr
+                and c.clevel == card.clevel
             )
             rarity_count = max(rarity_count, 1)
 
@@ -100,11 +100,11 @@ def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
         # 此bonus还需乘以D中对该组合的需求度
         demand_factor = count_cards_in_D_needing_combo(
             deck,
-            race=card.race,
-            attribute=card.attribute,
-            level=card.level,
-            archetypes=card.archetypes,
-            card_name=card.name
+            race=card.crace,
+            attribute=card.cattr,
+            level=card.clevel,
+            archetypes=card.carchetypes,
+            card_name=card.cname
         ) / max(len(deck), 1)
         trait_synergy += trait_scarcity_bonus * demand_factor
     return trait_synergy

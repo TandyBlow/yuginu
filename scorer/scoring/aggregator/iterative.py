@@ -1,6 +1,6 @@
 """iterative — 由 aggregator.py 拆出"""
 
-from model.card import Card, TriggerCondition
+from model.card import Card, TriggerCondition, ROW_MAIN
 from typing import Dict, List, Optional
 from probability_tables import WEIGHTS_WITH_OPPONENT, WEIGHTS_WITHOUT_OPPONENT, ICP_SCALE_FACTOR
 from utils import clamp
@@ -29,18 +29,18 @@ def score_all_cards_iteratively(
     """
     # 第0轮：过滤SUMMON_RULE效果（spec对齐），再计算ICP和ACC
     for C in deck_D:
-        for effect in C.effects:
+        for effect in C.ceffects[ROW_MAIN]:
             if effect.trigger_condition == TriggerCondition.SUMMON_RULE:
                 effect.atoms = []
 
     icp_scores: Dict[str, float] = {}
     acc_scores: Dict[str, float] = {}
     for C in deck_D:
-        icp_scores[C.name] = calculate_icp(C, deck_D)
-        acc_scores[C.name] = calculate_acc(C, deck_D)
+        icp_scores[C.cname] = calculate_icp(C, deck_D)
+        acc_scores[C.cname] = calculate_acc(C, deck_D)
 
     # 初始化syn为0，由迭代计算实际值
-    syn_scores: Dict[str, float] = {C.name: 0.0 for C in deck_D}
+    syn_scores: Dict[str, float] = {C.cname: 0.0 for C in deck_D}
 
     all_iterations = []
     for iteration in range(max_iterations):
@@ -50,9 +50,9 @@ def score_all_cards_iteratively(
         for C in deck_D:
             # 用当前已知的所有卡的ICP和SYN计算C的SYN
             new_syn = calculate_syn(C, deck_D, icp_scores=icp_scores, card_db=card_db)
-            new_syn_scores[C.name] = new_syn
+            new_syn_scores[C.cname] = new_syn
 
-            change = abs(new_syn - syn_scores[C.name])
+            change = abs(new_syn - syn_scores[C.cname])
             if change > max_change:
                 max_change = change
 
@@ -70,25 +70,25 @@ def score_all_cards_iteratively(
     results: Dict[str, dict] = {}
     for C in deck_D:
         mat = calculate_mat(C, opponent_deck_O)
-        icp_raw_val = icp_scores[C.name] / ICP_SCALE_FACTOR if icp_scores[C.name] is not None else 0.0
+        icp_raw_val = icp_scores[C.cname] / ICP_SCALE_FACTOR if icp_scores[C.cname] is not None else 0.0
         eff = calculate_efficiency(C, icp_raw_val, deck_D)
         roles = classify_roles_full(C, deck_D)
 
         if mat is not None:
             weights = WEIGHTS_WITH_OPPONENT
-            values = [icp_scores[C.name], acc_scores[C.name], syn_scores[C.name], mat, eff]
+            values = [icp_scores[C.cname], acc_scores[C.cname], syn_scores[C.cname], mat, eff]
         else:
             weights = WEIGHTS_WITHOUT_OPPONENT
-            values = [icp_scores[C.name], acc_scores[C.name], syn_scores[C.name], 5.0, eff]
+            values = [icp_scores[C.cname], acc_scores[C.cname], syn_scores[C.cname], 5.0, eff]
 
         total = sum(w * v for w, v in zip(weights, values)) * 10
 
-        results[C.name] = {
-            "card_name": C.name,
+        results[C.cname] = {
+            "card_name": C.cname,
             "total": round(min(total, 100), 1),
-            "D1_ICP": round(icp_scores[C.name], 1),
-            "D2_ACC": round(acc_scores[C.name], 1),
-            "D3_SYN": round(syn_scores[C.name], 1),
+            "D1_ICP": round(icp_scores[C.cname], 1),
+            "D2_ACC": round(acc_scores[C.cname], 1),
+            "D3_SYN": round(syn_scores[C.cname], 1),
             "D4_MAT": round(mat, 1) if mat is not None else None,
             "D5_EFF": round(eff, 1),
             "roles": list(roles),
