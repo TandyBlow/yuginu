@@ -28,6 +28,7 @@ from parser.lock_extractor import extract_locks
 from parser.legacy_parser import apply_legacy_fallback
 from parser.meta_effect_detector import detect_passive_meta_grant
 from database.card_db import TYPE_NORMAL, TYPE_PENDULUM
+from probability_tables import FREQUENCY
 
 from ._text_utils import _normalize_newlines, _filter_psct_notes
 from ._preamble import _strip_preamble
@@ -133,5 +134,26 @@ def _segment_effect_text(card: Card, text: str) -> List[Effect]:
 
     # Fix A: 补卡级 USE_RESTRICTION 声明(§2.4.1.5 行1412)
     effects = _extract_cardlevel_use_restriction(card, effects)
+
+    # 频率限制字段 → 乘数原子同步（2026-08-11：Effect.frequency_restriction 迁移为 FREQUENCY_RESTRICTION 原子）。
+    # 覆盖三条设置路径：frequency() 逐效果判定 / _parse_choose_one 强制 CHOOSE_ONE / _apply_selective_hard_opt 选择性声明。
+    # NO_RESTRICTION 不建原子（= ×2.0 默认乘数，由 _aggregate_frequency 兜底）。
+    _shared_groups: Dict[int, list[int]] = {}
+    for eff in effects:
+        if eff.frequency_restriction == FrequencyRestriction.SHARED_OPT and eff.shared_opt_group is not None:
+            _shared_groups.setdefault(eff.shared_opt_group, []).append(eff.id)
+    for eff in effects:
+        if eff.frequency_restriction == FrequencyRestriction.NO_RESTRICTION:
+            continue
+        shared_ids: list[int] = []
+        if eff.frequency_restriction == FrequencyRestriction.SHARED_OPT and eff.shared_opt_group is not None:
+            shared_ids = sorted(_shared_groups.get(eff.shared_opt_group, []))
+        eff.atoms.append(AtomEffect(
+            type="FREQUENCY_RESTRICTION",
+            base_value=FREQUENCY.get(eff.frequency_restriction.name, 2.0),
+            declaration_payload=eff.frequency_restriction,
+            is_multiplier=True,
+            shared_effect_ids=shared_ids,
+        ))
 
     return effects
