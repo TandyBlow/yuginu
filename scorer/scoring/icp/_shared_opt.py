@@ -11,31 +11,35 @@ from model.card import (
 from ._effect_icp_core import calculate_effect_icp
 
 
+def _shared_effect_groups(card: Card) -> Dict[tuple, List[Effect]]:
+    """按 SHARED_OPT 原子的 shared_effect_ids 分组效果（2026-08-11 由 shared_opt_group 字段迁移）。"""
+    shared_groups: Dict[tuple, List[Effect]] = {}
+    for eff in card.ceffects[ROW_MAIN]:
+        for a in eff.atoms:
+            if a.type == "FREQUENCY_RESTRICTION" and a.shared_effect_ids:
+                shared_groups.setdefault(tuple(sorted(a.shared_effect_ids)), []).append(eff)
+                break
+    return shared_groups
+
+
 def detect_shared_opt_effects(card: Card) -> List[List[Effect]]:
     """检测卡片的共享OPT效果组，返回效果组列表。
     每组中所有effect共享同一次使用次数（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）。
     例：自奏之阶（Crescendo）→ ①和②共享OPT → [[eff_1, eff_2]]
     """
-    shared_groups: Dict[int, List[Effect]] = {}
-    for eff in card.ceffects[ROW_MAIN]:
-        if eff.shared_opt_group is not None:
-            gid = eff.shared_opt_group
-            shared_groups.setdefault(gid, []).append(eff)
-    return list(shared_groups.values())
+    return list(_shared_effect_groups(card).values())
 
 
 def extract_affected_effect_numbers(card: Card) -> List[int]:
-    """从卡片文本中提取共享OPT声明的受影响的编号列表。
+    """提取共享OPT声明的受影响编号列表（从 SHARED_OPT 原子的 shared_effect_ids 读）。
     如"这个卡名的①②的效果1回合只能有1次使用其中任意1个" → [1, 2]
     """
-    m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合只能有1次使用其中任意1个', card.cdesc)
-    if m:
-        numbers = []
-        for ch in m.group(1):
-            num = ord(ch) - ord('\u2460') + 1
-            numbers.append(num)
-        return numbers
+    for eff in card.ceffects[ROW_MAIN]:
+        for a in eff.atoms:
+            if a.type == "FREQUENCY_RESTRICTION" and a.shared_effect_ids:
+                return sorted(a.shared_effect_ids)
     return []
+
 
 
 # §2.5 spec对齐: extract_affected_numbers_from_freq_text 作为同一函数的别名
@@ -50,11 +54,7 @@ def _shared_opt_adjustment(card: Card, deck: Optional[List[Card]] = None) -> flo
     同时填充card.effect_group_icp[group_id] = aggregated_value。
     §2.5 spec对齐: 设置shared_opt_detected/icp_aggregation_mode/aggregation_mode。
     """
-    shared_groups: Dict[int, List[Effect]] = {}
-    for effect in card.ceffects[ROW_MAIN]:
-        if effect.shared_opt_group is not None:
-            gid = effect.shared_opt_group
-            shared_groups.setdefault(gid, []).append(effect)
+    shared_groups: Dict[tuple, List[Effect]] = _shared_effect_groups(card)
 
     if not shared_groups:
         return 0.0
@@ -74,7 +74,7 @@ def _shared_opt_adjustment(card: Card, deck: Optional[List[Card]] = None) -> flo
             try:
                 eff_val = calculate_effect_icp(effect, card, deck)
             except:
-                eff_val = sum(a.base_value for a in effect.atoms) * 0.5
+                eff_val = sum(a.base_value for a in effect.atoms if not a.is_multiplier) * 0.5
             values.append(eff_val)
 
         if len(values) >= 2:

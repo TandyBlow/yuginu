@@ -3,7 +3,7 @@
 
 from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Tuple
-from model.card import Card, TriggerCondition, FrequencyRestriction, ROW_MAIN
+from model.card import Card, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from ..atoms import _scope_matches_card
 from ..cost import _apply_cost_to_state, can_pay_cost
@@ -35,7 +35,7 @@ def _bfs_generate_moves(state: GameState, card_map: Dict[str, Card]) -> List[Tup
             if eff.trigger_condition not in (TriggerCondition.IGNITION_FROM_HAND, TriggerCondition.ON_ANY):
                 continue
             eff_key = (name, eff_idx)
-            is_opt = eff.frequency_restriction != FrequencyRestriction.NO_RESTRICTION
+            is_opt = any(a.type == "FREQUENCY_RESTRICTION" for a in eff.atoms)
             if is_opt and eff_key in state.effects_used:
                 continue
             if not can_pay_cost(state, eff.costs):
@@ -78,7 +78,7 @@ def _bfs_generate_moves(state: GameState, card_map: Dict[str, Card]) -> List[Tup
             if eff.trigger_condition != TriggerCondition.IGNITION:
                 continue
             eff_key = (name, eff_idx)
-            is_opt = eff.frequency_restriction != FrequencyRestriction.NO_RESTRICTION
+            is_opt = any(a.type == "FREQUENCY_RESTRICTION" for a in eff.atoms)
             if is_opt and eff_key in state.effects_used:
                 continue
             if not can_pay_cost(state, eff.costs):

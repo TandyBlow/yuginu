@@ -2,11 +2,19 @@
 
 import re
 
-from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
+from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP, TYPE_SPIRIT
 
 from model.card import (
     Card, Effect, FrequencyRestriction,
 )
+
+
+def get_frequency_decl(effect: Effect):
+    """从效果的 FREQUENCY_RESTRICTION 乘数原子读频率声明；无原子 → None（= NO_RESTRICTION）。"""
+    for a in effect.atoms:
+        if a.type == "FREQUENCY_RESTRICTION":
+            return a.declaration_payload
+    return None
 
 
 def calculate_resource_bound(effect: Effect, card: Card) -> float:
@@ -58,7 +66,7 @@ def check_physical_one_time(effect: Effect, card: Card) -> bool:
         if tc_str in extra_deck_triggers or '这张卡破坏' in combined_text:
             return True
     # P42-GAP-5: Spirit回手
-    if card.is_spirit:
+    if bool(card.ctype & TYPE_SPIRIT):
         if any(a.type == "SELF_RETURN_TO_HAND" for a in effect.atoms):
             return True
     # 不可逆离场触发 + 无自身回收
@@ -93,7 +101,7 @@ def aggregate_frequency_multiplier(effect: Effect, card: Card) -> float:
     multipliers = []
 
     # 魔陷天然一次性
-    if card.card_type & (TYPE_SPELL | TYPE_TRAP):
+    if card.ctype & (TYPE_SPELL | TYPE_TRAP):
         multipliers.append(1.0)
 
     # 文本频率声明
@@ -107,12 +115,13 @@ def aggregate_frequency_multiplier(effect: Effect, card: Card) -> float:
         "SOFT_OPT": 1.5,
         "NO_RESTRICTION": 2.0,
     }
-    freq_str = effect.frequency_restriction.name if hasattr(effect.frequency_restriction, 'name') else str(effect.frequency_restriction)
+    freq_decl = get_frequency_decl(effect)
+    freq_str = freq_decl.name if freq_decl is not None else "NO_RESTRICTION"
     if freq_str in freq_map:
         multipliers.append(freq_map[freq_str])
 
     # RESOURCE_BOUNDED计算
-    if effect.frequency_restriction == FrequencyRestriction.RESOURCE_BOUNDED:
+    if freq_str == "RESOURCE_BOUNDED":
         resource_limit = calculate_resource_bound(effect, card)
         multipliers.append(resource_limit)
 
@@ -124,7 +133,7 @@ def aggregate_frequency_multiplier(effect: Effect, card: Card) -> float:
     # NO_RESTRICTION特殊修正
     if freq_str == "NO_RESTRICTION":
         # SS_SELF类主动效果默认折扣×1.5（P24-G13）
-        if has_ss_self_atom(effect) and card.card_type & TYPE_MONSTER:
+        if has_ss_self_atom(effect) and card.ctype & TYPE_MONSTER:
             multipliers.append(1.5)
         # 墓地触发回收效果物理约束×1.5（P36）
         if is_grave_recovery_effect(effect):

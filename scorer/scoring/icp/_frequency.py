@@ -1,6 +1,6 @@
 """_frequency — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
-from database.card_db import TYPE_MONSTER
+from database.card_db import TYPE_MONSTER, TYPE_SPIRIT, TYPE_FLIP
 import re
 
 from model.card import (
@@ -15,8 +15,13 @@ from probability_tables import (
 
 def _aggregate_frequency(effect: Effect, card: Card) -> float:
     """聚合所有频率约束 — min规则（§2.5）"""
-    freq_str = effect.frequency_restriction.name if hasattr(effect.frequency_restriction, 'name') else str(effect.frequency_restriction)
-    mult = FREQUENCY.get(freq_str, 2.0)
+    freq_atom = next((a for a in effect.atoms if a.type == "FREQUENCY_RESTRICTION"), None)
+    if freq_atom is not None:
+        freq_str = freq_atom.declaration_payload.name if hasattr(freq_atom.declaration_payload, 'name') else str(freq_atom.declaration_payload)
+        mult = freq_atom.base_value if freq_atom.base_value else FREQUENCY.get(freq_str, 2.0)
+    else:
+        freq_str = "NO_RESTRICTION"
+        mult = FREQUENCY.get("NO_RESTRICTION", 2.0)
 
     # P45-FIX: 通用min规则——所有频率限制取最严格值
     if effect.is_one_time_use:
@@ -25,7 +30,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     # RESOURCE_BOUNDED: 动态公式 1.0 + 0.3 × (max_uses - 1), 上限 ×2.0
     # 默认 max_uses=2 → ×1.3; 尝试从效果文本提取 max_uses
     # spec: 代破 max_uses=2→×1.3, 3→×1.6, 4+→×2.0
-    if effect.frequency_restriction == FrequencyRestriction.RESOURCE_BOUNDED:
+    if freq_str == "RESOURCE_BOUNDED":
         # 从效果文本中提取最大使用次数
         max_uses = 2  # 默认值
         m_max = re.search(r'最多[まで]?(\d+)', effect.effect_text + effect.condition_text)
@@ -57,7 +62,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
 
         # SS_SELF类主动效果默认折扣 ×1.5（P24-G13）
         ss_self_types = {"SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH"}
-        if any(a.type in ss_self_types for a in effect.atoms) and card.card_type & TYPE_MONSTER:
+        if any(a.type in ss_self_types for a in effect.atoms) and card.ctype & TYPE_MONSTER:
             mult = min(mult, 1.5)
 
         # P51-FIX-3: ON_ATTACK_DECLARED物理频率上限——无多攻能力时最多1次/回合→×1.2
@@ -67,7 +72,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
                 mult = min(mult, 1.2)
 
         # P42-GAP-5: Spirit回手物理一次性
-        if card.is_spirit:
+        if bool(card.ctype & TYPE_SPIRIT):
             if any(a.type == "SELF_RETURN_TO_HAND" for a in effect.atoms):
                 mult = min(mult, 1.0)
         
@@ -146,7 +151,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     # P26-I2: FLIP 怪兽 frequency_multiplier 自动修正 ×1.5
     # FLIP怪兽效果可通过重新盖放→翻开多次重复使用被翻开的场合效果
     # 频率上限比普通怪兽高50%（×1.5 vs ×1.0），但不高于硬性频率限制
-    if card.is_flip and effect.trigger_condition in (
+    if bool(card.ctype & TYPE_FLIP) and effect.trigger_condition in (
         TriggerCondition.ON_FLIP,
         TriggerCondition.ON_FLIP_SUMMON,
     ):

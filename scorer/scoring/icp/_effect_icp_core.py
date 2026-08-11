@@ -32,8 +32,9 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: Optional[List[Card]] 
     # 聚合方式: max(bullet_ICP) + flexibility_bonus
     # P45: 原子级CHOOSE_ONE聚合——仅在Effect非子Effect（无choose_one_group_id）时生效
     # 子Effect的CHOOSE_ONE聚合由calculate_icp的效果级代码统一处理
-    if (effect.frequency_restriction == FrequencyRestriction.CHOOSE_ONE_PER_TURN
-            and len(effect.atoms) > 1
+    if (any(a.declaration_payload == FrequencyRestriction.CHOOSE_ONE_PER_TURN
+            for a in effect.atoms if a.type == "FREQUENCY_RESTRICTION")
+            and len([a for a in effect.atoms if not a.is_multiplier]) > 1
             and effect.choose_one_group_id is None):
         n = len(effect.atoms)
         flexibility_bonus = 0.3 * (n - 1)
