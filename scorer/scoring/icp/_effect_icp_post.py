@@ -8,7 +8,6 @@ from database.card_db import TYPE_SPIRIT
 
 
 from ._quality import _calculate_quality, _calculate_source
-from ._cost import _calculate_cost_penalty
 
 def _accumulate_conditional_amplification_icp(effect, card, mults):
     if effect.conditional_amplification is None:  # 原守卫 `if ... is not None` 提进函数
@@ -37,18 +36,6 @@ def _accumulate_conditional_amplification_icp(effect, card, mults):
         _amp_total += a_value
 
     return _amp_total
-
-
-def _accumulate_costs_icp(effect, card, timing_mult, freq_mult):
-    _cost_total = 0.0
-    for cost in effect.costs:
-        cost_penalty = _calculate_cost_penalty(cost, card)
-        # Apply timing_window and frequency discount to costs.
-        # Costs are only incurred when the effect activates, so they
-        # should be subject to the same constraints as atom benefits.
-        cost_penalty *= timing_mult * freq_mult
-        _cost_total += cost_penalty
-    return _cost_total
 
 
 def _apply_effect_level_finalizers(effect, card, total):

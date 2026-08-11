@@ -10,7 +10,7 @@ from model.card import (
 from ._effect_icp_mult import _compute_effect_multipliers
 from ._effect_icp_atoms import _accumulate_atoms_icp
 from ._effect_icp_group import _accumulate_conditional_group_icp
-from ._effect_icp_post import (_accumulate_conditional_amplification_icp, _accumulate_costs_icp, _apply_effect_level_finalizers)
+from ._effect_icp_post import (_accumulate_conditional_amplification_icp, _apply_effect_level_finalizers)
 
 def calculate_effect_icp(effect: Effect, card: Card, deck: Optional[List[Card]] = None) -> float:
     """计算单个Effect的ICP贡献（公开接口，eff.py 复用）"""
@@ -41,5 +41,5 @@ def calculate_effect_icp(effect: Effect, card: Card, deck: Optional[List[Card]] 
         total = max_atom_value + flexibility_bonus
     total += _accumulate_conditional_amplification_icp(
         effect, card, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult))
-    total += _accumulate_costs_icp(effect, card, timing_mult, freq_mult)
+    # cost 已移出 ICP (归 EFF 分子 + ACC availability), 见 framework/decisions.md
     return _apply_effect_level_finalizers(effect, card, total)
