@@ -255,7 +255,7 @@ Card {
     spell_type: Enum | None      # NORMAL / QUICKPLAY / CONTINUOUS / EQUIP / FIELD / RITUAL
     trap_type: Enum | None       # NORMAL / CONTINUOUS / COUNTER
     effect_text: str             # 完整效果文本（含多个编号效果）
-    pendulum_effect: str | None  # 灵摆效果文本（仅灵摆卡）
+    pendulum_effect: str | None  # 灵摆效果文本（仅灵摆卡）；本项目恒空——texts.str1 为标签列不可信，真源在 cdesc 内嵌段（见 §灵摆怪兽解析）
     effects: List[Effect]        # 解析后的结构化效果列表
     archetypes: Set[str]         # 所属字段集合（仅从 strings.conf !setname 映射 + NAME_TREATED_AS_ARCHETYPE 规则声明获取）
     named_references: Set[str]    # 效果文本中出现的所有精确卡名（EXACT_NAME），用于构建指名关联参考图（见 §5.6.1）
@@ -277,19 +277,6 @@ Card {
         # P53-ARCH-9新增：SPECIAL_SUMMONED_BY_OWN_RULE——通过自身的SUMMON_RULE文本特殊召唤（"这个方法特殊召唤的这张卡"）
     cannot_be_special_summoned: bool  # P42新增：是否含有"这张卡不能特殊召唤"限制声明（从效果文本前导剥离提取，见§2.6规则2扩展）
     cannot_be_normal_summoned: bool   # 是否含有"这张卡不能通常召唤"限制声明（从效果文本前导剥离提取）
-    # === P53-ARCH-7·stat_resolution_path："?"数值的状态解析链路 ===
-    stat_resolution_path: StatResolution | None  # P53新增：当ATK/DEF为"?"时，扫描效果文本确定真实数值的链路
-    # --- StatResolution 结构 ---
-    # StatResolution {
-    #     resolved_atk: int | None           # 若效果文本可确定ATK→填入目标值（如10000）
-    #     resolved_def: int | None           # 若效果文本可确定DEF→填入目标值
-    #     resolution_effect_id: int          # 确定此值的Effect编号（如效果①）
-    #     resolution_condition: str          # 前提条件文本（如"这个方法特殊召唤的"）
-    #     resolution_probability: float      # 条件满足概率（∈[0,1]，考虑出场难度和存活概率）
-    #     is_stat_replacement: bool          # True=此效果是"身板替代型"（改写ATK/DEF而非增益），应替代BATTLE_STAT_VALUE的计算基础而非叠加
-    # }
-    # 检测规则：扫描C的所有Effect，若atk/def为None且存在ATK_BECOME/DEF_BECOME/ATK_SET等可确定数值的原子→填充stat_resolution_path
-    # 影响维度：ICP（BATTLE_STAT_VALUE使用resolved值）、EFF（resolved身板作为收益被正确量化）
     # === P50-ARCH-1·状态约束层字段 ===
     field_slot_limits: Dict[str, int]  # P50新增：字段级场上数量锁。如{"罪": 1}表示"「罪」怪兽在场上只能有1只表侧表示存在"。从FIELD_ARCHETYPE_LIMIT文本提取，空字典表示无限制
     conditional_self_destruct: ConditionalSelfDestruct | None  # P50新增：状态条件自毁。如"没有场地魔法卡表侧表示存在的场合这张卡破坏"。None=无自毁条件
@@ -1179,7 +1166,6 @@ IGNITION_FROM_HAND：文本含"从手卡特殊召唤"且无"时/场合"触发词
 - 此类 effects 的 trigger_condition 判定为 IGNITION（主动发动）
 - 但由于 cost 包含"手卡"来源（可从手卡直接发动），在 ISD 计算中应给予"可从手卡发动"的便利性修正：
   - ISD ≥ 9.5（若 base ISD < 9.5 则修正为 9.5）
-  - requires_normal_summon = False
 - 与 CONDITIONAL_IGNITION_FROM_HAND 的关键区别：后者有显式的场上条件要求（"自己场上有...的场合才能发动"），而前者无场上条件——其 cost 的复合来源只是为玩家提供灵活的位置选择
 - 判定流程：
   1. 检查 effect_text 中是否有"这张卡在手卡存在"或"这张卡在墓地存在"等位置条件声明
@@ -1639,8 +1625,13 @@ def detect_shared_opt_effects(card):
    **"不能通常召唤"前导声明的智能分段（P17修复）**：当无编号文本以"这张卡不能通常召唤。"开头时，此句是限制性声明（非效果），应剥离为独立的 SUMMON_RULE 或特殊标记。此句后的效果文本（如"自己对同调怪兽的同调召唤成功时..."）作为独立 Effect 解析。剥离正则：`^这张卡不能通常召唤。` → 提取为 cannot_normal_summon 标记，从 effect_text 中移除该前缀后再进行效果解析。此剥离防止限制性声明被误当作 cost_text / condition_text 的一部分。
    **"不能特殊召唤"前导声明的智能分段（P42新增·GAP-2）**：当无编号文本以"这张卡不能特殊召唤。"开头时（常见于Spirit怪兽、某些早期旧卡、特定系列下级怪兽），此句是特召限制声明（非效果），应剥离为独立的 SS_RESTRICTION 标记。剥离正则：`^这张卡不能特殊召唤。` → 提取为 `Card.cannot_be_special_summoned = True`，从 effect_text 中移除该前缀后再进行效果解析。此剥离与"不能通常召唤"剥离对等——两者都是对卡片出场方式的规则性限制，不属于任何编号效果。剥离后：(1) Card.cannot_be_special_summoned = True 标记在 ACC（§9.4）中影响特殊召唤路径 ISD=0；(2) 在 ISD 中该卡的特召路径全部关闭（仅保留通召路径）；(3) 在 DB 中此标记使对手无法从墓地/除外区特召此卡（免疫"死者苏生"类掠夺），产生微量被动保护加分（见 §9.4）。此剥离规则也适用于有编号效果文本中该句作为编号效果前的独立前导句（如灵魂鸟-巫鹤："这张卡不能特殊召唤。\r\n①：..."），前导句剥离后再按编号①/②进行标准分段
    **"此外"连接词语义分段（P29新增·缺口1修复）**：当无编号文本中含有"此外。"（简体中文）或"また、"（日文）或"Also，" / "also，"（英文）等语义并列连接词时，以该连接词为界将文本拆分为多个独立的 Effect（id 依次为 -1, -2, -3...）。每个拆分后的 Effect 段独立进行触发条件判定、原子效果提取和频率限制分配。"此外"在游戏王文本中的语义是**功能块并列**——前后文之间无时序依赖（非"那之后"或"再"）、无条件分支（非"的场合"），是多个独立功能的简单罗列。此拆分规则的应用条件：(1) 文本中无编号（①②③...），若有编号则以编号为准而非"此外"；(2) "此外"前后的段落都是完整的语义单元（含主语+谓语+宾语）；(3) 拆分后各 Effect 的频率限制从各段自身的文本中独立提取（段1含"这个效果1回合只能使用1次"仅约束段1，段2若无频率声明则按 NO_RESTRICTION 处理）。此修复解决了火石战机等"此外"连接的复合效果被错误合并为单个 Effect 导致频率限制错配、trigger_condition 错配的问题。
-   **"通常怪兽风味文本跳过规则"（P37新增·通常怪兽覆盖修复）**：当 `monster_type == NORMAL` 且效果文本不含任何以下关键词时（效果编号、触发词"时/场合/之际"、"才能发动"、"特殊召唤"、"从卡组"、"无效"、"破坏"、"除外"、"送去墓地"、"加入手卡"、"抽"、"攻击力"、"守备力"、"封锁"、"不能"、PASSIVE 语句"只要...在...存在"、正收益/负收益原子正则全系列），跳过 Effect 对象的创建（`effects = []`，不生成 id=-1 的空 Effect）。此规则防止风味文本（如"用神圣之力守护弱者，给予逆转之力的女神。"）被当作"含有 0 个原子的合法 Effect"进入后续解析管线。判断逻辑：(1) 先检查 monster_type == NORMAL；(2) 对 effect_text 执行简化关键词预扫描（全原子正则库的浅匹配）；(3) 若预扫描为 0 命中 → 跳过 Effect 生成，effects 列表保持为空；(4) 若预扫描命中任意一个关键词（极罕见——如某些早期通常怪兽文本意外包含"破坏"等词作为比喻描述）→ 仍然创建 Effect 但标记 trigger_condition=UNKNOWN，交由后续原子提取决定（可能产出 atoms=[]，但至少保留了审查机会）。此规则对通常怪兽的风味文本处理完全正确——风味文本不应产生任何效果对象，也不应参与任何效果维度的计分（ICP/TI/TO 均为 0 或跳过）。
-3. **灵摆怪兽**：灵摆效果文本（pendulum_effect）独立解析。怪兽效果文本独立解析。两部分 Effect 列表合并，但 source 标记不同（PENDULUM_ZONE vs MONSTER_ZONE）。
+   **"通常怪兽风味文本跳过规则"（P37新增·通常怪兽覆盖修复）**：当 `monster_type == NORMAL` 时，`segment_effects` 类型分派将主效果文本置空，风味文本不进分段管线，`_segment_effect_text` 直接跳过 Effect 对象的创建（`effects = []`，不生成 id=-1 的空 Effect）。此规则防止风味文本（如"用神圣之力守护弱者，给予逆转之力的女神。"）被当作"含有 0 个原子的合法 Effect"进入后续解析管线。判断逻辑：`segment_effects` 对 TYPE_NORMAL 置空主文本（灵摆通常怪兽仅解析灵摆段），`_segment_effect_text` 不再含类型守卫（原 `source == MAIN_TEXT` 守卫已随 `src` 参数一并删除），不做任何关键词预扫描。游戏规则上类型 NORMAL 即无效果，风味文本不含任何机制信息，不应产生任何效果对象，也不应参与任何效果维度的计分（ICP/TI/TO 均为 0 或跳过）。**P37 原案（关键词预扫描 + 命中时强制 UNKNOWN 保留审查机会）已废弃**：预扫描命中的 UNKNOWN Effect 无任何消费端——ICP 对 NORMAL 直接跳过、审计脚本 `scan_anomalies.py` 对 NORMAL 卡 `continue`、其他打分维度一律将其排除（`!=`/`not in`），"审查机会"从未有机制接住；且风味文本被忽略在规则上本就正确，无需为"罕见命中"保留解析路径。灵摆通常怪兽的主效果侧同属 TYPE_NORMAL，被 return [] 覆盖；但**灵摆效果侧仍需识别【怪兽描述】分隔符以正确拆分 desc**（见下条"灵摆怪兽解析"）——P37 的 return [] 只拦截主效果文本，不拦截灵摆效果文本。
+3. **灵摆怪兽**：灵摆效果文本独立解析，怪兽效果文本独立解析，两部分 Effect 列表合并但来源区域不同（PENDULUM_ZONE vs MONSTER_ZONE）。
+   - **灵摆文本真源在 desc 内嵌段**（P?补设计·灵摆文本来源修复）：灵摆卡 `desc` 为合并格式 `←N 【灵摆】 N→\r?\n{灵摆效果}\r?\n{分隔符}\r?\n{怪兽侧}`，由 `_extract_pendulum_text` 一次拆分为 (主效果文本, 灵摆效果文本)。
+   - **分隔符两种**：效果灵摆用 `【怪兽效果】`（其后为怪兽效果）；通常灵摆（TYPE_PENDULUM|TYPE_NORMAL）用 `【怪兽描述】`（其后为风味文本，非效果）。全库 370 张灵摆卡按此干净分界（333 效果灵摆 / 37 通常灵摆）。
+   - **`texts.str1`（pendulum_effect 字段）不可信**：本项目 cards.cdb 的 str1 为效果标签列（"特殊召唤"/"发动"/"是否使用「XX」的效果？"等短词），370 张灵摆卡 0 张含 ①-⑳ 编号、6804 张非灵摆卡也非空；故 `Card.cpend` 恒空，灵摆文本一律从 desc 拆分，不再读 str1、不做"DB 值优先"裁决。
+   - **灵摆/通常判定用类型位**：`card.ctype & TYPE_PENDULUM` / `card.ctype & TYPE_NORMAL`。不用 `cplevel is not None` 做布尔判定——cplevel 语义是刻度值（`_builders` 由 TYPE_PENDULUM 推导 `(level>>24)&0xFF`，level 高 24 位无刻度时 cplevel=0，`is not None` 仍为真，语义混用）。
+   - **通常灵摆**：主效果侧无怪兽效果（P37），仅解析灵摆段；vanilla 灵摆（刻度头后直接跟 `【怪兽描述】`、无 ①-⑳ 段）灵摆效果文本为空。
 
 4. **非效果性规则声明的预处理**：在效果分段之前，先剥离以下非效果性文本：
    - `NAME_TREATED_AS_ARCHETYPE`

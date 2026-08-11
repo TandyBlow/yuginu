@@ -3,6 +3,34 @@
 > 本文件由 ygo_card_scoring_framework.md 原 L1-502 迁出（Phase A，2026-08-01）。
 > 版本序已按 P 号重排（最大在前）。缺失版本（P27/P35/P44/P59~P92）见各块下方注。
 
+## 2026-08-11 · 移除 "?" ATK/DEF 状态解析链路（P53-ARCH-7/P53-FIX-6）
+
+> **删除 `Card.stat_resolution_path` 字段 + `StatResolution` 结构 + `_detect_stat_resolution_path` parser 扫描 + ICP 消费分支**，`"?"` 攻守不再解析（§9.7·edge-cases 一致化）。
+>
+> 1. **根因**：P53-ARCH-7 守卫 `card.catk is None` 与数据库 raw=`-2` 的 `"?"` 表示不匹配（框架伪代码假设的 `_normalize_atk` 从未实现），链路对 117 张 `"?"` 卡从未触发，是死代码；且框架自身矛盾三处（icp.md P53-ARCH-7"未知→0分" vs edge-cases §9.7"→1500" vs constants.md §5.1"None→0.0"）。
+> 2. **删除项**：字段、`StatResolution` dataclass、`text_parser/_stat_resolution.py`、`_body_stats.py` resolution 分支与 quality 块解析引用、GUI 显示行。
+> 3. **现行规则**：`"?"` 攻守不计入 ICP 身板（`lookup_norm` 对负值返回 0.0）。P53-FIX-3 身板替代范式保留（单效果同时含 ATK_BECOME+DEF_BECOME → 身板归零、效果原子计分）。
+> 4. **验证**：全 14810 卡 `_calculate_battle_stat_icp` 新旧逻辑 0 mismatch（行为中性，属死代码移除）。
+
+## 2026-08-10 · 移除 Card.requires_normal_summon 概念
+
+> **删除 `Card.requires_normal_summon` 字段 + parser 计算 + 全部打分消费**（§2.4.1.7·§5.4·§7 一致化），通召权占用信号移出打分体系。
+>
+> 1. **根因**：parser 对每张卡无条件赋值 `requires_normal_summon = not (IGNITION_FROM_HAND or SS_SELF_FROM_HAND or is_pendulum)`，魔陷全部误标 True，`_calc_ns` 通召权冲突项对每张魔陷×怪兽对错误 +1.0，是 deck_total 噪声源。
+> 2. **删除项**：字段、parser 计算块、`syn/_ns.py` 通召权冲突项（§5.4 剩自肃/资源冲突）、`syn/_to.py` removal-safety +0.5、`eff/_efficiency.py` 通召权占用 1.0 平加 + implicit_cost 通召分档 + stat_opportunity gate（对通常怪兽无行为变化，gate 冗余）、`card_inspector_gui.py` 显示行。
+> 3. **P37 祭品成本改现场推导**（不新增 Card 字段）：判据 = 怪兽 ∧ 非仪式/融合/同调/超量/链接 ∧ Lv5+ ∧ 无自跳效果（IGNITION_FROM_HAND 触发 / SS_SELF_* 原子）。替代原 `requires_normal_summon` gate；灵摆怪兽不再被 P10/P15 一律免除祭品税（Lv5+ 无自跳灵摆将计入）。
+> 4. **验证**：单卡级 import/parse/祭品税分支（自跳 0 / 无自跳 Lv8 2.0 / 魔陷 0 / 额外卡组·仪式 0）通过。属行为变更，未跑 refactor_equiv 等价性。
+
+## 2026-08-10 · ActivationSource 冗余清理
+
+> **删除 `Effect.source` 字段 + `ActivationSource` 三个非区域值（`MAIN_TEXT`/`PENDULUM_TEXT`/`SELF_LOCK_EXTRACTED`）+ `_segment_effect_text` 的 `src` 参数**（§2.3·§2.6 一致化）。
+>
+> 1. **根因**：P57-ARCH-1 为 `Effect.source` 文本区标签设计的三个值，全仓零消费——`source` 字段只有 set（`_core.py`）无任何 read；`MAIN_TEXT`/`PENDULUM_TEXT` 仅作 `_segment_effect_text` 的 `src` 管线模式参数；`SELF_LOCK_EXTRACTED` 连 set 都没有。
+> 2. **真实区分已由既有机制承担**：灵摆效果的身份由 `pendulum_effects` 独立列表 + `activation_source=PENDULUM_ZONE`（真实区域值）标记；主文本/灵摆文本由 `segment_effects` 类型分派（`_extract_pendulum_text` 返回元组 + TYPE_PENDULUM/TYPE_NORMAL 位判定）区分。
+> 3. **`src` 参数唯一消费点是旧通常怪兽守卫** `src == MAIN_TEXT → return []`；类型分派已将 TYPE_NORMAL 主文本置空，守卫冗余删除，`_segment_effect_text` 不再判类型。
+> 4. **`activation_source` 默认值 `MAIN_TEXT` → `None`**（parser.md §2.3 本就声明 `Enum | None`）；未提取时（声明类 Effect）为 None，与旧 MAIN_TEXT 哨兵对全部下游消费端行为一致。
+> 5. **等价性验证**：refactor_equiv 80 卡五维 + 36 探针 2772 调用零 drift；隔离测试确认该改动对打分零影响（drift 来自同窗 `_pendulum.py` 灵摆拆分重构，非本清理）。
+
 ## Phase B 收尾（2026-08-01）
 
 > **Phase B 全量完成**：以代码为事实源完成框架-代码一致性对齐，全部裁决见 `framework/decisions.md`。
@@ -56,7 +84,7 @@
 > ⑧**PASSIVE 上下文不提取 NEGATE**（§补充19）——`_extract_negate` 加 `trigger_condition` 参数，PASSIVE/PASSIVE_SUBSTITUTE/PENDULUM_SCALE_PASSIVE 早退。
 > ⑨**ON_DESTROYED_BY_OPPONENT 合并键 0.30 + OR 复合 0.513**（§2.4.0.3）——补合并键；文本同时列战斗+效果破坏路径时按 OR 复合 `1-(1-0.35)×(1-0.25)=0.513`。
 > ⑩**「那之后」无「可以」拆分 + ×0.85**（§2.6 规则5b/c）——无「可以」的「那之后」后段同样拆分并赋 sequential_dependency_discount=0.85（前后段均必发）。
-> ⑪**通常怪兽风味文本关键词预扫描 → UNKNOWN effect**（§2.6）——预扫描命中关键词时创建 `trigger_condition=UNKNOWN` 的 Effect 保留审查机会，仅 0 命中时 `return []`。
+> ⑪**通常怪兽风味文本跳过 → 无条件 `return []`**（§2.6）——`monster_type==NORMAL` 且 `MONSTER_TEXT` 直接跳过 Effect 生成，不再关键词预扫描（原预扫描的 UNKNOWN Effect 无消费端，已废弃）。
 > ⑫**ISD 等级档对齐 + Lv7+ 检索密度**（§4.1.1）——Lv1-4=10.0 / Lv5-6=7.0 / Lv7-9=4.0 / Lv10+=3.0；Lv7+ 自跳卡用 `min(10.0, 4.0 + 6.0×密度×3)` 检索密度公式。
 > ⑬**XYZ_CHANGE 路径接入额外卡组 ISD_ED**（§4.1.2）——`ISD_ED = max(material_availability×10, ISD_XYZ_CHANGE=9.5)`。
 > ⑭**COND 除外状态 -1.5 + 场上条件五档**（§4.3/4.3.1）——补「这张卡在除外状态…才能发动」表行；种族/属性/字段/XYZ·同调·融合/等级五档，按 D 密度 relief 减扣。
@@ -491,7 +519,7 @@
 > SYN 角色体系新增 R20 GenericMaterialFodder（泛用素材件）；
 > ICP 聚合新增 ZERO_SELF_RESTRICTION 天然无自肃加分；
 > 触发条件枚举新增 UNKNOWN/NONE 回退类型——风味文本等不可解析效果的正确 fallback；
-> 效果分段新增通常怪兽风味文本跳过规则——monster_type==NORMAL 且文本无效果关键词时跳过 Effect 生成；
+> 效果分段新增通常怪兽风味文本跳过规则——monster_type==NORMAL 且处理怪兽效果文本时直接跳过 Effect 生成（无条件 return []，不依赖关键词预扫描）；
 > 框架可观赏性：新增导航锚点 §3.2.1 X BATTLE_STAT_VALUE、§3.4.3 NORMAL_MONSTER_ICP、§5.5 R20 GenericMaterialFodder、§6.3 DEFENSIVE_BURDEN
 >
 

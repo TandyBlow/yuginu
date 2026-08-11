@@ -1,6 +1,5 @@
 """_core — 由 text_parser.py 拆出"""
 
-from database.card_db import TYPE_MONSTER
 import re
 from typing import Dict, List, Optional
 from model.card import (
@@ -39,7 +38,6 @@ from ._material import _extract_material_requirement
 from ._post_activation import _extract_activation_source
 
 from ._pendulum import _extract_pendulum_text
-from ._stat_resolution import _detect_stat_resolution_path
 from ._fallback import _apply_fallback_effects
 from ._cardlevel_restriction import _extract_cardlevel_use_restriction
 from ._declaration import extract_declaration_atoms
@@ -54,8 +52,6 @@ def segment_effects(card: Card) -> List[Effect]:
     """主入口：将卡片效果文本分段并解析为Effect对象列表
 
     同时解析主效果文本(main_text)和灵摆效果(pendulum_text)
-
-    检测并填充stat_resolution_path（"?" ATK/DEF的状态解析链路）
 
     文本分派（灵摆/通常判定用类型位 TYPE_PENDULUM/TYPE_NORMAL，不依赖 cplevel 刻度值）：
       灵摆效果怪兽：主效果=desc 剥灵摆段，灵摆效果=desc 内嵌段
@@ -91,11 +87,6 @@ def segment_effects(card: Card) -> List[Effect]:
             pe.activation_source = ActivationSource.PENDULUM_ZONE
 
     # 灵摆效果并入 ceffects 行2（2026-08-11 二维化，原独立字段 pendulum_effects 删除）
-
-    # === P53-ARCH-7: stat_resolution_path检测 ===
-    # 当ATK/DEF为"?"（raw=-2或None）时，扫描效果文本确定真实数值
-    if card.catk is None and card.ctype & TYPE_MONSTER:
-        _detect_stat_resolution_path(card, main_text_effects, pendulum_effects)
 
     # 卡级声明原子 → 合成"声明 Effect"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
     # ceffects 二维：行0=效果外原子，行1=主要效果，行2=灵摆效果。

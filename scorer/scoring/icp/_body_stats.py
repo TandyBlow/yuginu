@@ -65,12 +65,12 @@ def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck:
                 total_checked += 1
                 # 检查是否有召唤条件限制
                 has_restriction = (
-                    card_in_deck.card_type & (TYPE_RITUAL | TYPE_FUSION |
+                    card_in_deck.ctype & (TYPE_RITUAL | TYPE_FUSION |
                                              TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
                     or has_declaration(card_in_deck, "CANNOT_SPECIAL_SUMMON")
                     or has_declaration(card_in_deck, "CANNOT_NORMAL_SUMMON")
-                    or '才能从额外卡组特殊召唤' in card_in_deck.effect_text
-                    or bool(re.search(r'必须用.{0,10}才能特殊召唤', card_in_deck.effect_text))
+                    or '才能从额外卡组特殊召唤' in card_in_deck.cdesc
+                    or bool(re.search(r'必须用.{0,10}才能特殊召唤', card_in_deck.cdesc))
                 )
                 if has_restriction:
                     num_with_restriction += 1
@@ -120,7 +120,7 @@ def dynamic_body_baseline(card: Card) -> float:
     反映卡在场上作为一个怪兽身体的基础存在价值。
     基于等级分档，而非旧硬编码5。
     """
-    level = card.level or 0
+    level = card.clevel or 0
     if level <= 4:
         return 2.5
     elif level <= 6:
@@ -142,36 +142,20 @@ def normal_monster_icp_path(card: Card) -> float:
 
 
 def _calculate_battle_stat_icp(card: Card) -> float:
-    """战斗身板ICP贡献（§3.2.1 X）——P53-ARCH-7/ARCH-8/P53-FIX-6"""
-    # P53-ARCH-7: stat_resolution_path——"?" ATK/DEF的状态解析
-    if card.stat_resolution_path is not None:
-        sr = card.stat_resolution_path
-        atk_val = lookup_norm(ATK_NORM, sr.resolved_atk or 0)
-        def_val = lookup_norm(DEF_NORM, sr.resolved_def or 0)
-        # P53-FIX-6: resolution_probability折扣
-        # 区别于"天生ATK=N"的卡，条件性ATK需乘以resolution_probability
-        atk_val *= sr.resolution_probability
-        def_val *= sr.resolution_probability
-    elif card.atk is not None:
-        atk_val = lookup_norm(ATK_NORM, card.atk)
-        def_val = lookup_norm(DEF_NORM, card.def_value)
-    else:
-        # ATK=None（"?"且无stat_resolution）——使用保守估值
-        atk_val = 1.0  # 中等ATK的默认估值
-        def_val = 0.5
+    """战斗身板ICP贡献（§3.2.1 X）——ARCH-8"""
+    # "?" ATK/DEF（数据库raw=-2）不计入身板：lookup_norm 对负值得 0.0
+    atk_val = lookup_norm(ATK_NORM, card.catk)
+    def_val = lookup_norm(DEF_NORM, card.def_value)
     
-    level_val = LEVEL_NORMALIZATION.get(card.level or 0, 0.3)
+    level_val = LEVEL_NORMALIZATION.get(card.clevel or 0, 0.3)
     stat_base = atk_val + def_val + level_val
     
     # P53-ARCH-8: 超高ATK/DEF在OBB/VUL中的溢价（已通过ATK_NORM非线性扩展体现）
     # 质量修正
     quality = 1.0
-    if card.level and card.level in STAT_EXPECT:
-        exp_atk, exp_def = STAT_EXPECT[card.level]
-        atk = card.atk or 1500
-        # 若使用stat_resolution，优先用解析值
-        if card.stat_resolution_path and card.stat_resolution_path.resolved_atk is not None:
-            atk = card.stat_resolution_path.resolved_atk
+    if card.clevel and card.clevel in STAT_EXPECT:
+        exp_atk, exp_def = STAT_EXPECT[card.clevel]
+        atk = card.catk or 1500
         defv = card.def_value or 1500
         atk_dev = (atk - exp_atk) / max(exp_atk, 1)
         def_dev = (defv - exp_def) / max(exp_def, 1)

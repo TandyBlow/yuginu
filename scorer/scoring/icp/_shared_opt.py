@@ -17,7 +17,7 @@ def detect_shared_opt_effects(card: Card) -> List[List[Effect]]:
     例：自奏之阶（Crescendo）→ ①和②共享OPT → [[eff_1, eff_2]]
     """
     shared_groups: Dict[int, List[Effect]] = {}
-    for eff in card.effects:
+    for eff in card.ceffects:
         if eff.shared_opt_group is not None:
             gid = eff.shared_opt_group
             shared_groups.setdefault(gid, []).append(eff)
@@ -28,7 +28,7 @@ def extract_affected_effect_numbers(card: Card) -> List[int]:
     """从卡片文本中提取共享OPT声明的受影响的编号列表。
     如"这个卡名的①②的效果1回合只能有1次使用其中任意1个" → [1, 2]
     """
-    m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合只能有1次使用其中任意1个', card.effect_text)
+    m = re.search(r'这个卡名的([\u2460-\u2473]+)的效果1回合只能有1次使用其中任意1个', card.cdesc)
     if m:
         numbers = []
         for ch in m.group(1):
@@ -51,7 +51,7 @@ def _shared_opt_adjustment(card: Card, deck: Optional[List[Card]] = None) -> flo
     §2.5 spec对齐: 设置shared_opt_detected/icp_aggregation_mode/aggregation_mode。
     """
     shared_groups: Dict[int, List[Effect]] = {}
-    for effect in card.effects:
+    for effect in card.ceffects:
         if effect.shared_opt_group is not None:
             gid = effect.shared_opt_group
             shared_groups.setdefault(gid, []).append(effect)
@@ -90,14 +90,14 @@ def _shared_opt_adjustment(card: Card, deck: Optional[List[Card]] = None) -> flo
     return adjustment
 
 
-# ===== P53-FIX-3/P53-ARCH-7: 辅助函数 =====
+# ===== P53-FIX-3: 辅助函数 =====
 
 
 def _detect_stat_replacement(card: Card) -> bool:
     """检测身板替代范式：同一Effect同时含ATK_BECOME和DEF_BECOME
     此Effect本质上重写了卡的身板数据，应替代而非叠加BATTLE_STAT_VALUE
     """
-    for effect in card.effects:
+    for effect in card.ceffects:
         has_atk_become = any(a.type == "ATK_BECOME" for a in effect.atoms)
         has_def_become = any(a.type == "DEF_BECOME" for a in effect.atoms)
         if has_atk_become and has_def_become:

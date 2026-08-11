@@ -6,7 +6,7 @@ from enum import Enum, auto
 from ._enums_base import SummonOrigin
 from ._enums_field import GeminiState
 from ._dataclass_atoms import ParameterizedProtection
-from ._dataclass_effects import Effect, StatResolution
+from ._dataclass_effects import Effect
 from ._dataclass_material import MaterialRequirement
 
 # ceffects 二维结构行索引（2026-08-11 重构）
@@ -51,8 +51,6 @@ class Card:
     carchetypes: set[str] = field(default_factory=set)
     # 被当作特定卡名使用时，该卡名所属的字段（从 strings.conf setcode 映射）
     treated_as_archetypes: set[str] = field(default_factory=set)
-    # P53-ARCH-7: "?" ATK/DEF状态解析
-    stat_resolution_path: Optional[StatResolution] = None
     # §2.2: PASSIVE/AUTO_APPLY效果的前置出场方式条件（Card级别，继承给所有无显式声明的Effect）
     summon_origin_requirement: SummonOrigin = SummonOrigin.ANY
     # §2.6: 卡名级发动次数限制——从「XX」在1回合只能发动1张提取的卡名

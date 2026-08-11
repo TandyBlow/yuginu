@@ -23,7 +23,7 @@ from ._dataclass_atoms import AtomEffect, ParameterizedProtection, CostEvent, Th
 
 from ._dataclass_costs import CostAtom, Lock, StapleCard, LockOpportunityConstraint
 
-from ._dataclass_effects import ConditionalEffectGrant, OptionalAlternativeActivationCost, ConditionalChoiceUpgrade, AmplificationCondition, ConditionalEffectAmplification, ConditionalAtomGroup, ConditionalSelfDestruct, StatResolution, Effect
+from ._dataclass_effects import ConditionalEffectGrant, OptionalAlternativeActivationCost, ConditionalChoiceUpgrade, AmplificationCondition, ConditionalEffectAmplification, ConditionalAtomGroup, ConditionalSelfDestruct, Effect
 
 from ._dataclass_material import SummonMaterialCondition, MaterialRequirement
 

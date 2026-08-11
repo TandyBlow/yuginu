@@ -2412,84 +2412,30 @@ BATTLE_STAT_VALUE_icp = base_value × quality_multiplier × source_location_mult
 ```
 此值 3.08 是通常怪兽在 ICP 维度上的合理估计——反映其 1800 ATK / 2000 DEF / Lv6 的纯身板价值（P39 ATK细粒度分档后从 3.21→3.08，因1600~2000档从0.8降至0.7，更准确反映"可战破低ATK但被多数下级压制"的定位）。
 
-**P53-ARCH-7·BATTLE_STAT_VALUE对"?"ATK/DEF的状态解析链路回退**：
+**"?" ATK/DEF 处理（2026-08-11 移除状态解析链路）**：
 
-当卡片的原始ATK/DEF为"?"（数据库raw=−2，_normalize_atk返回None）时，旧版将此归入ATK<500档（0分），导致"出场后10000 ATK"的万物创世龙身板被完全低估。修复规则：
-
-```
-# === P53-ARCH-7：BATTLE_STAT_VALUE的"?" ATK/DEF处理 ===
-def compute_battle_stat_value(C):
-    if C.atk is None and C.stat_resolution_path is not None:
-        # 有stat_resolution_path → 使用已解析的值
-        resolved_atk = C.stat_resolution_path.resolved_atk
-        resolution_prob = C.stat_resolution_path.resolution_probability
-        # 使用resolved_atk查ATK归一化表，再×条件满足概率
-        atk_normalized = ATK_NORM_TABLE.lookup(resolved_atk)  # P53非线性表
-        atk_contribution = atk_normalized × resolution_prob
-        # 不适用quality_multiplier的atk_deviation修正（resolved值是绝对目标值，非"偏离期望"）
-    elif C.atk is None:
-        # 无stat_resolution_path且atk=None → 真正未知（如某些始终无法确定ATK的卡）
-        atk_contribution = 0.0  # 保守：不可评估→0分
-    else:
-        atk_contribution = ATK_NORM_TABLE.lookup(C.atk)  # 正常查表
-    
-    # 同理处理DEF
-    ...
-```
-
-**万物创世龙示例**：atk=None, stat_resolution_path.resolved_atk=10000, resolution_prob=0.35（须成功通过SUMMON_RULE出场+存活）→ atk_contribution=6.0×0.35=2.1（旧版=0.0）。同理def_contribution=4.0×0.35=1.4。BATTLE_STAT_VALUE_base=2.1+1.4+0.2(Lv10)=3.7（旧版=0.0+0.0+0.2=0.2）。此值3.7合理反映"条件性10000 ATK/DEF"的期望身板价值——比天生3000 ATK（3.0分）略高但不会溢出。
+数据库 raw=`-2` 表示 "?" ATK/DEF。旧版 P53-ARCH-7 通过扫描效果文本（`stat_resolution_path`）推导实际数值；此机制从未在代码中生效（守卫 `card.catk is None` 不匹配 raw=-2，且假设的 `_normalize_atk` 不存在），已整体移除。现行规则：`"?"` 攻守不计入 ICP 身板（`lookup_norm` 对负值返回 0.0）。若单效果同时含 ATK_BECOME+DEF_BECOME 原子 → 走 P53-FIX-3 身板替代范式。
 
 **P53-FIX-3·身板替代范式（Stat Replacement Paradigm）**：
 
-当同一Effect同时含ATK_BECOME和DEF_BECOME（如万物创世龙效果①"攻击力·守备力变成10000"），此Effect被视为"身板替代型效果"——其本质是改写C的身板数据，而非在原有身板上叠加ATK/DEF增益。处理规则：
+当同一Effect同时含ATK_BECOME和DEF_BECOME（如万物创世龙效果①"攻击力·守备力变成10000"），此Effect被视为"身板替代型效果"——其本质是改写C的身板数据，而非在原有身板上叠加ATK/DEF增益。处理规则（实现见 `scoring/icp/_shared_opt.py::_detect_stat_replacement`）：
 
 ```
 # === P53-FIX-3：身板替代范式的检测与处理 ===
-def detect_stat_replacement(effect):
-    """检测Effect是否同时设定ATK和DEF（身板替代型）"""
-    has_atk_become = any(a.type == ATK_BECOME for a in effect.atoms)
-    has_def_become = any(a.type == DEF_BECOME for a in effect.atoms)
-    if has_atk_become and has_def_become:
-        # 提取目标值
-        atk_target = extract_atk_become_value(effect)  # 10000
-        def_target = extract_def_become_value(effect)   # 10000
-        # 标记为身板替代
-        C.stat_resolution_path = StatResolution(
-            resolved_atk=atk_target,
-            resolved_def=def_target,
-            resolution_effect_id=effect.id,
-            resolution_condition=extract_condition(effect),  # "这个方法特殊召唤的"
-            resolution_probability=estimate_resolution_prob(C, effect),
-            is_stat_replacement=True  # ← 关键标记
-        )
-        # ATK_BECOME和DEF_BECOME原子的ICP贡献设为0
-        # （BATTLE_STAT_VALUE将使用resolved值替代原身板计算，
-        #   避免"原身板+ATK_BECOME增益+DEF_BECOME增益"的三重计数）
-        for atom in effect.atoms:
-            if atom.type in (ATK_BECOME, DEF_BECOME):
-                atom.skip_in_icp = True  # 不独立计分
+def detect_stat_replacement(card) -> bool:
+    """检测是否存在身板替代型Effect（同一Effect同时含ATK_BECOME和DEF_BECOME）"""
+    for effect in card.ceffects:
+        has_atk_become = any(a.type == ATK_BECOME for a in effect.atoms)
+        has_def_become = any(a.type == DEF_BECOME for a in effect.atoms)
+        if has_atk_become and has_def_become:
+            return True
+    return False
 ```
 
-**身板替代范式的价值计算**：
-- stat_replacement_value = ATK_norm(resolved_atk) + DEF_norm(resolved_def)
-- 此值×resolution_probability×timing_window(=1.0 for PASSIVE)→BATTLE_STAT_VALUE的最终ICP贡献
-- 万物创世龙：ATK_norm(10000)=6.0, DEF_norm(10000)=4.0, stat_replacement_value=10.0, ×0.35=3.5（身板替代值）
-- 对比：如果不使用身板替代范式，旧逻辑会是 BATTLE_STAT_VALUE(0.2)+ATK_BECOME(6.0)+DEF_BECOME(4.0)=10.2——严重溢出
-- 新范式正确反映"卡的唯一价值就是出场后的大身板"这一设计意图
-
-**P53-FIX-6·resolution_probability的构成**：
-
-对于"?" ATK卡通过SUMMON_RULE出场获得身板的场景：
-```
-resolution_probability = P(SUMMON_RULE条件可满足) × P(出场后在场上存活)
-                     = summon_condition_feasibility × survival_to_next_phase
-# summon_condition_feasibility = 1 / (1 + N_expected × 0.5)
-#   万物创世龙：N_expected=4 → feasibility = 1/(1+2) = 0.333
-# survival_to_next_phase ≈ 0.65（基于VUL估算，10000 DEF提供额外生存修正+0.15）
-#   → survival ≈ 0.80
-# resolution_probability = 0.333 × 0.80 ≈ 0.27（保守取0.30~0.35）
-# 此折扣确保"条件性10000 ATK"与"天生10000 ATK"有本质区分
-```
+**身板替代的价值处理**：
+- 命中身板替代时，`_calculate_battle_stat_icp` 对原始身板返回 0.0——身板价值完全由 ATK_BECOME/DEF_BECOME 效果原子的 ICP 贡献承担，避免"原始身板+ATK_BECOME增益+DEF_BECOME增益"的多重计数。
+- 万物创世龙效果①"攻击力·守备力变成10000"：同时设 ATK+DEF → 原始身板不计，其条件性大身板由效果原子量化。
+- 对比：若无此范式，会 BATTLE_STAT_VALUE(原始身板)+ATK_BECOME+DEF_BECOME 三重计数——严重溢出。
 
 ---
 

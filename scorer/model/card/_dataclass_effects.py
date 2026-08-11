@@ -96,17 +96,6 @@ class ConditionalSelfDestruct:
 
 
 @dataclass
-class StatResolution:
-    """P53-ARCH-7: "?"数值状态解析链路"""
-    resolved_atk: Optional[int] = None
-    resolved_def: Optional[int] = None
-    resolution_effect_id: int = -1
-    resolution_condition: str = ""
-    resolution_probability: float = 0.4  # 默认P(条件可满足)≈0.3~0.5
-    is_stat_replacement: bool = False  # P53-FIX-3: True=身板替代型(ATK_BECOME+DEF_BECOME同时设置)，应替代而非叠加BATTLE_STAT_VALUE
-
-
-@dataclass
 class Effect:
     """解析后的效果对象"""
     id: int = -1
@@ -136,10 +125,8 @@ class Effect:
     costs: list[CostAtom] = field(default_factory=list)
     # P56-ARCH-2/FIX-7: 触发效果主语类型
     trigger_subject: TriggerSubject | None = None
-    # P57-ARCH-1/P49-FIX-1: 效果发动源位置
-    activation_source: ActivationSource = ActivationSource.MONSTER_TEXT
-    # P57-ARCH-1: 效果来源区分
-    source: str = ""  # "MONSTER_TEXT" / "PENDULUM_TEXT" / "SELF_LOCK_EXTRACTED"
+    # P57-ARCH-1/P49-FIX-1: 效果发动源位置（真实区域；未提取时 None，如声明类 Effect）
+    activation_source: ActivationSource | None = None
     # P55-ARCH-2: 条件性效果增强
     conditional_amplification: Optional[ConditionalEffectAmplification] = None
     # §2.6 规则6: ConditionalEnhancement——"再"前缀素材条件增强
