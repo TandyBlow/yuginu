@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement, has_declaration
 import re
 
 from .summon_method import calculate_summon_method_availability
@@ -161,8 +161,14 @@ def calculate_material_availability(
     if not has_self_ss:
         availability *= 0.5
 
-    # SUMMON_RULE约束已在specificity和material_reachability中体现，此处维持×1.0
-    # （保留公式结构供future refinement）
+    # 禁止替代出场路径（2026-08-11 Type1 声明原子 hook，acc.md §4.1.2）：
+    # CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD（"用X召唤才能从额外卡组特殊召唤"/
+    # "不用X召唤不能特殊召唤"/"只能通过xx的特殊召唤"）→ 该卡只能按自身方式出场，
+    # 泛用"从额外卡组特殊召唤"无法代出场。框架判定该约束已在 specificity 与
+    # material_reachability 中体现（融合/同调/超量/链接的召唤方式窄度即 specificity），
+    # 此处维持 ×1.0 不重复扣分——声明原子作为显式 hook 供未来精化读取。
+    if has_declaration(card, "CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD"):
+        pass  # ×1.0：specificity 已体现（框架 acc.md §4.1.2 明确不重复扣）
 
     from utils import clamp as _clamp
     return _clamp(availability, 0.0, 1.0)
