@@ -23,7 +23,7 @@ from ._search_main import _calculate_searchability
 
 from ._search_chain import check_search_chain_feasibility
 
-from ._cond_util import _count_cards_by_type, _estimate_scope_density_in_D, matches_card_type_str
+from ._cond_util import matches_card_type_str
 
 from ._cond_detect import detect_cost_precondition, detect_cross_card_prerequisites
 

@@ -1,64 +1,36 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """_cond_detect — 由 acc.py 拆出"""
 
 
 from typing import Dict, List, Optional, Set, Tuple
+
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
 from utils import clamp
 import re
-from ._cond_util import _estimate_scope_density_in_D, matches_card_type_str
+from ._cond_util import matches_card_type_str
 from ._search_chain import check_search_chain_feasibility
+from scoring.icp._cost import _base_cost_magnitude
 
 def detect_cost_precondition(card: Card, deck: List[Card]) -> float:
     """
-    P52新增·FIX-7: 从C的cost原子中提取隐式前置条件（需场上存在特定卡才能支付cost），
-    将cost的可实现性转化为ACC conditions折扣。
+    ACC 统一 availability 分支（替代旧 4 个 per-type 特化分支，见 framework/decisions.md）。
 
-    spec §4 (ACC) P52-FIX-7 完整算法实现：
-    - COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY: 按永续魔陷绝对数量分档
-    - COST_TRIBUTE + scope: 按scope密度分档
-    - COST_DESTROY_OWN + scope: 按scope密度分档
-    - COST_TRIBUTE_THRESHOLD + scope: 同COST_TRIBUTE处理
+    "卡组能否供得起 cost" 由 CostAtom 的 availability（deckbuilding × gameplay）驱动——
+    deckbuilding_availability 在 score_card 前奏里已按 D 实算（指名卡计数 / scope 供给计数）。
 
+    公式: penalty = Σ |base| × (1 − availability)
     返回: condition_discount ∈ [0.50, 1.0]，越小表示条件越苛刻。
     """
+    if not deck:
+        return 1.0
     precondition_penalty = 0.0
 
     for eff in card.ceffects[ROW_MAIN]:
         for cost in eff.costs:
-            if not cost.scope_constraints:
-                continue
-
-            # 模式1：COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY
-            if cost.type == 'COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY':
-                continuous_count = _count_cards_by_type(deck, {'CONTINUOUS_SPELL', 'CONTINUOUS_TRAP'})
-                if continuous_count < 2:
-                    precondition_penalty += 0.30
-                elif continuous_count <= 5:
-                    precondition_penalty += 0.15
-                else:
-                    precondition_penalty += 0.05
-
-            # 模式2：COST_TRIBUTE + scope（需要场上存在特定怪兽）
-            elif cost.type == 'COST_TRIBUTE':
-                target_density = _estimate_scope_density_in_D(cost.scope_constraints, deck)
-                if target_density < 0.05:
-                    precondition_penalty += 0.25
-                elif target_density < 0.15:
-                    precondition_penalty += 0.10
-
-            # 模式3：COST_DESTROY_OWN + scope
-            elif cost.type == 'COST_DESTROY_OWN':
-                target_density = _estimate_scope_density_in_D(cost.scope_constraints, deck)
-                if target_density < 0.05:
-                    precondition_penalty += 0.20
-
-            # 模式4：COST_TRIBUTE_THRESHOLD + scope（阈值型解放）
-            elif cost.type == 'COST_TRIBUTE_THRESHOLD':
-                target_density = _estimate_scope_density_in_D(cost.scope_constraints, deck)
-                if target_density < 0.05:
-                    precondition_penalty += 0.25
-                elif target_density < 0.15:
-                    precondition_penalty += 0.10
+            availability = cost.deckbuilding_availability * cost.gameplay_availability
+            base_mag = abs(_base_cost_magnitude(cost))
+            precondition_penalty += base_mag * (1.0 - availability)
 
     condition_discount = max(0.50, 1.0 - precondition_penalty)
     return condition_discount
@@ -79,8 +51,8 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
 
     for effect in C.ceffects[ROW_MAIN]:
         # 类型1：检测GY_HAS_ARCHETYPE_CARDTYPE约束
-        if effect.trigger_constraint:
-            tc = effect.trigger_constraint
+        if get_trigger_decl(effect).trigger_constraint:
+            tc = get_trigger_decl(effect).trigger_constraint
             if tc.constraint_type == 'GY_HAS_ARCHETYPE_CARDTYPE':
                 if tc.scope:
                     archetype = getattr(tc.scope, 'value', '')
@@ -151,8 +123,8 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
             TriggerCondition.ON_RITUAL_SUMMON: ('RITUAL_SUMMON', '仪式'),
             TriggerCondition.ON_PENDULUM_SUMMON: ('PENDULUM_SUMMON', '灵摆'),
         }
-        if effect.trigger_condition in event_dependency_map:
-            atom_keyword, _label = event_dependency_map[effect.trigger_condition]
+        if get_trigger_condition(effect) in event_dependency_map:
+            atom_keyword, _label = event_dependency_map[get_trigger_condition(effect)]
             producers = 0
             for c in D:
                 if c.cname == C.cname:

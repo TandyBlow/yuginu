@@ -5,7 +5,6 @@ from typing import List, Optional
 from model.card import Card, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_SYNCHRO, TYPE_FUSION, TYPE_XYZ, TYPE_RITUAL
 from utils import clamp
-from ._cond_util import _estimate_scope_density_in_D, matches_card_type_str
 from ._isd_small_b import _detect_implicit_zone_condition
 def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
     """
