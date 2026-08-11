@@ -1,0 +1,137 @@
+"""_core — 效果文本分段主函数 _segment_text (从 _segment_group.py 拆出)"""
+
+import re
+from typing import List
+from model.card import (
+    Card, Effect,
+    ConditionalEffectGrant,
+    MaterialCondition, MaterialConditionType,
+    TriggerCondition,
+)
+
+from .._effect import _parse_single_effect
+from ._resolve_besides import _resolve_besides_segments
+from ._choose_one import _parse_choose_one
+from ._bullets import _parse_bullets
+from parser.trigger_detector import detect_trigger
+
+# 2026-08-11 Type2 拆分：前导固有自召句的廉价预筛（命中才调 detect_trigger 拆分）。
+# "把XX送去墓地/除外/解放/祭品的场合才能/可以特殊召唤。" 等固有自召句若后接其他效果
+# （如秘仪之力EX"…才能特殊召唤。这张卡特殊召唤成功时…●表：…●里：…"），整段会被判
+# INHERENT_SUMMON、后续真效果继承该触发导致 timing 膨胀 → 在分段时把前导召唤句独立拆出。
+_INHERENT_LEAD_RE = re.compile(
+    r'(?:送去墓地|除外|解放|祭品|丢弃|回到手卡|回到卡组|重叠来(?:超量|XYZ)召唤)'
+    r'[^。]{0,50}?(?:特殊召唤|超量召唤|作召唤)'
+)
+
+
+def _split_inherent_summon_lead(card: Card, seg: str) -> List[str]:
+    """拆分前导固有自召句：`[召唤句。][后续效果…]` → [召唤句, 后续]。"""
+    if '。' not in seg:
+        return [seg]
+    first, rest = seg.split('。', 1)
+    if not rest.strip() or not _INHERENT_LEAD_RE.search(first):
+        return [seg]
+    if detect_trigger(first + '。', card) == TriggerCondition.INHERENT_SUMMON:
+        return [first + '。', rest.strip()]
+    return [seg]
+
+
+def _segment_text(card: Card, text: str) -> List[Effect]:
+    """按编号/CHOOSE_ONE/此外分段"""
+
+    if not text.strip():
+        return []
+
+    # 1) 先按编号①-⑳切分（仅匹配带冒号的编号——避免把效果文本内的引用编号也切开）
+    # 例："②：这张卡的①的方法特殊召唤时才能发动。"中的①是引用，不切开
+    segments = re.split(r'(?=[①-⑳][：:])', text)
+    segments = [s.strip() for s in segments if s.strip()]
+
+    # 无编号时尝试"此外"分段
+    segments = _resolve_besides_segments(text, segments)
+
+    # 2026-08-11 Type2 拆分：前导固有自召句独立成段（防后续真效果继承 INHERENT_SUMMON 触发）
+    segments = [sub for seg in segments for sub in _split_inherent_summon_lead(card, seg)]
+
+    if not segments and text:
+        segments = [text]
+
+    effects: List[Effect] = []
+
+    for idx, seg in enumerate(segments):
+        # CHOOSE_ONE 检测："从以下选择N个...发动/适用/使用"
+        # 允许"效果"缺失（"从以下选择1个"而非"从以下效果中选择1个"）
+        # 允许"选择N个"与"发动/适用/使用"之间隔最多 30 字符（如霍丽苏"选择1个，把那属性...发动"）
+        choose = re.search(r'从以下(?:的?效果?中?)?(?:选择|选)(\d+)个.{0,30}?(?:发动|适用|使用)', seg)
+
+        has_bullets = bool(re.search(r'[●\*]', seg))
+
+        if has_bullets and choose:
+            bullet_effects = _parse_choose_one(card, seg, choose)
+            for e in bullet_effects:
+                e.id = len(effects) + 1
+                effects.append(e)
+
+        elif has_bullets:
+            bullet_effects = _parse_bullets(card, seg)
+            for e in bullet_effects:
+                e.id = len(effects) + 1
+                effects.append(e)
+
+        else:
+            # §2.6 规则8: ConditionalEffectGrant（P35新增·GAP-CRITICAL修复）
+            # 检测素材条件解锁模式："这张卡有「XX」在作为超量素材的场合，得到以下效果"
+            ceg_match = re.search(
+                r'这张卡有「([^」]+)」在作为超量素材的场合，得到以下效果[。．.](.*)',
+                seg, re.DOTALL
+            )
+            if not ceg_match:
+                # 日文模式
+                ceg_match = re.search(
+                    r'このカードが「([^」]+)」を(?:Ｘ|エクシーズ)素材としている場合、以下の効果を得る[。](.*)',
+                    seg, re.DOTALL
+                )
+            if not ceg_match:
+                # 英文模式
+                ceg_match = re.search(
+                    r'If this card has "([^"]+)" as (?:Xyz )?material, it gains the following effect\. (.*)',
+                    seg, re.DOTALL
+                )
+            if not ceg_match:
+                # 被动语态变体："持有「XX」作为超量素材的这张卡得到以下效果"
+                ceg_match = re.search(
+                    r'持有「([^」]+)」作为超量素材的这张卡得到以下效果[。．.](.*)',
+                    seg, re.DOTALL
+                )
+            if not ceg_match:
+                # 融合素材条件解锁变体："这张卡有「XX」在作为融合素材的场合"
+                ceg_match = re.search(
+                    r'这张卡有「([^」]+)」在作为融合素材的场合[，,](.*)',
+                    seg, re.DOTALL
+                )
+            if ceg_match:
+                card_name = ceg_match.group(1).strip()
+                post_text = ceg_match.group(2).strip()
+                # 将"得到以下效果"之后的文本拆分为独立Effect
+                granted_eff = _parse_single_effect(card, post_text, idx + 1)
+                if granted_eff:
+                    granted_eff.conditional_effect_grant = ConditionalEffectGrant(
+                        material_condition=MaterialCondition(
+                            type=MaterialConditionType.HAS_SPECIFIC_MATERIAL,
+                            card_name=card_name,
+                            location="ATTACHED_AS_XYZ_MATERIAL",
+                            is_continuous_check=True,
+                        ),
+                        granted_effect_ref=granted_eff.id if granted_eff else None,
+                        P_material_satisfied=0.50,  # 默认中等概率
+                    )
+                    granted_eff.id = len(effects) + 1
+                    effects.append(granted_eff)
+            else:
+                e = _parse_single_effect(card, seg, idx + 1)
+                if e:
+                    e.id = len(effects) + 1
+                    effects.append(e)
+
+    return effects
