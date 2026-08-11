@@ -77,3 +77,12 @@ def declaration_payload(card, atom_type: str) -> Optional[Any]:
         if a.declaration_payload is not None:
             return a.declaration_payload
     return None
+
+
+def material_requirement(card):
+    """取卡级素材要求（MATERIAL_REQUIREMENT 声明原子的 payload，MaterialRequirement 对象）。
+
+    2026-08-11：Card.material_requirement 字段迁移为声明原子后，各维度（ISD/SYN/ACC/MAT/EFF）
+    经此访问器读取，避免散落遍历逻辑。无素材要求或未解析卡返回 None。
+    """
+    return declaration_payload(card, "MATERIAL_REQUIREMENT")
