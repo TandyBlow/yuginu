@@ -131,16 +131,6 @@ def dynamic_body_baseline(card: Card) -> float:
         return 0.5
 
 
-def normal_monster_icp_path(card: Card) -> float:
-    """通常怪兽替代ICP计算路径（§3.4.4 P37新增·通常怪兽覆盖修复）
-    不依赖效果文本提取，从ATK/DEF/Level/Race/Attribute通过统计基线模型机械计算。
-    """
-    baseline = dynamic_body_baseline(card)
-    battle_stat = _calculate_battle_stat_icp(card)
-    raw = baseline + battle_stat
-    return round(clamp(raw, 0, 10), 1)
-
-
 def _calculate_battle_stat_icp(card: Card) -> float:
     """战斗身板ICP贡献（§3.2.1 X）——ARCH-8"""
     # "?" ATK/DEF（数据库raw=-2）不计入身板：lookup_norm 对负值得 0.0

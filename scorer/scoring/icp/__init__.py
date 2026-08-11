@@ -5,7 +5,7 @@ from ._constants import TRIGGER_SOURCE_SELF_EXCLUDED_MULTIPLIER, TARGET_SCOPE_SE
 
 from ._factors import compute_self_select_discount, diminishing_factor, removal_diminishing_factor, _marginal_factor_recover
 
-from ._body_stats import adjust_ignore_summon_cond_bonus, dynamic_body_baseline, normal_monster_icp_path, _calculate_battle_stat_icp
+from ._body_stats import adjust_ignore_summon_cond_bonus, dynamic_body_baseline, _calculate_battle_stat_icp
 
 from ._effect_icp_core import calculate_effect_icp
 

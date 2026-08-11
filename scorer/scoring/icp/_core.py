@@ -7,7 +7,7 @@ from model.card import (
     Card, Effect, TriggerCondition,
     declaration_pairs, ROW_MAIN, ROW_PENDULUM,
 )
-from database.card_db import TYPE_NORMAL, TYPE_PENDULUM
+from database.card_db import TYPE_PENDULUM
 from probability_tables import (
     ICP_SCALE_FACTOR, FIELD_STATE_CONSTRAINT_PENALTIES,
 )
@@ -17,7 +17,7 @@ from utils import clamp
 from ._effect_icp_core import calculate_effect_icp
 from ._effect_icp_post import _accumulate_costs_icp
 from ._effect_icp_mult import _compute_effect_multipliers
-from ._body_stats import _calculate_battle_stat_icp, normal_monster_icp_path
+from ._body_stats import _calculate_battle_stat_icp, dynamic_body_baseline
 from ._cost_as_effect_detect import _detect_cost_as_effect
 from ._shared_resource import _shared_resource_penalty
 from ._restriction import (_use_restriction_penalty, _resource_conversion_bonus, _cross_effect_constraint_penalty)
@@ -31,15 +31,7 @@ from ._cost_as_effect import apply_cost_as_effect_modifications
 def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     """计算D₁ ICP（0~10）
     P52-ARCH-4: deck参数用于cost_as_effect_flag的精确检测
-    P37-FIX: 通常怪兽替代ICP路径（§3.4.4）
     """
-    # §3.4.4: 通常怪兽替代ICP计算路径
-    if card.ctype & TYPE_NORMAL:
-        has_non_empty_effects = any(
-            eff.atoms for eff in card.ceffects[ROW_MAIN] if eff.atoms
-        )
-        if not has_non_empty_effects:
-            return normal_monster_icp_path(card)
 
     total = 0.0
 
@@ -109,9 +101,9 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
         eff_value = calculate_effect_icp(effect, card, deck)
         total += eff_value
 
-    # 所有怪兽添加身板价值
+    # 所有怪兽添加身板价值（身体存在基线 + 战斗数值）
     if card.ctype & TYPE_MONSTER:
-        total += _calculate_battle_stat_icp(card)
+        total += dynamic_body_baseline(card) + _calculate_battle_stat_icp(card)
 
     # P57-FIX-6: 灵摆刻度base_value（ICP仅保留"能力标签"固定贡献）
     if card.ctype & TYPE_PENDULUM:
