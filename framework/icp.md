@@ -4548,25 +4548,27 @@ ICP = shared_group_icp + other_effects_icp
 
 ---
 
-### 3.4.4 通常怪兽 ICP 替代计算路径（P37新增·通常怪兽覆盖修复）
+### 3.4.4 身板价值——动态身板基线 + BATTLE_STAT_VALUE（所有怪兽统一分量）
 
-当 `monster_type == NORMAL` 且 `effects == []`（或所有 effects 的 atoms 均为空）时，框架启用替代的 ICP 计算路径。此路径不依赖效果文本提取，而是从卡片数据库字段（ATK/DEF/Level/Race/Attribute）通过统计基线模型机械计算。
+> **设计变更（2026-08-11）**：移除原"通常怪兽替代ICP计算路径"（P37·通常怪兽覆盖修复）。过去白板通常怪兽（`effects` 的 atoms 全空）在 `calculate_icp` 入口提前 return `clamp(dynamic_body_baseline + BATTLE_STAT_VALUE, 0, 10)`，与正常效果路径（`clamp(total × ICP_SCALE_FACTOR, 0, 10)`）形成两条互不一致的打分路径；且 `TYPE_NORMAL` 但带效果文本的卡在边界上既不取 baseline 又被 ×0.6 压缩。现删除该早退分支，**所有怪兽统一走正常效果ICP路径**，`dynamic_body_baseline` 成为每个怪兽（`TYPE_MONSTER`）的固定身板分量。白板通常怪兽仅因"无效果文本"自然落到纯身板评估，不再有独立代码路径。
 
-**触发判定**：
+**统一 ICP 公式（所有怪兽）**：
 ```
-if C.monster_type == NORMAL and (C.effects == [] or all(atoms == [] for effect in C.effects if effect.atoms is not None)):
-    ICP = NORMAL_MONSTER_ICP_PATH(C)
-    # 不执行正常的原子效果提取和 ICP 聚合
-```
-
-**替代 ICP 公式（P39重构·P39-5修复·level_tribute_penalty迁移至EFF）**：
-```
-NORMAL_MONSTER_ICP = clamp(
-    dynamic_body_baseline(C)                              # 动态身板基线（替代旧硬编码5）
-    + BATTLE_STAT_VALUE_contribution                      # 纯身板价值（见 §3.2.1 X）
+ICP = clamp(
+    dynamic_body_baseline(C)          # 身体存在基线（等级分档，见下表）
+    + BATTLE_STAT_VALUE_contribution  # 战斗数值价值（见 §3.2.1 X）
+    + Σ effect_icp                    # 效果价值（白板怪为 0）
+    + 各类惩罚/加成（自肃、自毁、场域约束等）
     , 0, 10
-)
+) × ICP_SCALE_FACTOR
 ```
+
+白板通常怪兽无效果文本，效果项为 0，故：
+```
+白板怪 ICP = clamp((dynamic_body_baseline(C) + BATTLE_STAT_VALUE_contribution) × ICP_SCALE_FACTOR, 0, 10)
+```
+
+> **数值影响（2026-08-11）**：白板怪分值回落——青眼白龙 8.5 → 5.1、白骨 3.1 → 1.9。原 P37"覆盖修复"使顶级白板怪（青眼白龙 8.5）虚高超过多数效果怪，与现代环境真实可玩性不符；统一路径后白板怪按"身板 + 无效果"评估。
 
 > **P39-5重构说明**：`level_tribute_penalty` 从ICP公式中移除。原因是祭品成本在ICP中形成"出场代价压低自身价值"的语义，同时在EFF（§7）的 `tribute_cost_for_normal_summon` 中又作为分母加重"你花了很多资源才出场"的代价——同一个"需要祭品"的事实被双重计数。P39-5修复后：
 > - **ICP 仅衡量"卡本身的价值"**：一张ATK 3000 / Lv8的通常怪兽在场上就是个强力打手，无论出场花了多少资源。祭品成本不应压低"在场价值"评估。

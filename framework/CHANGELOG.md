@@ -3,6 +3,15 @@
 > 本文件由 ygo_card_scoring_framework.md 原 L1-502 迁出（Phase A，2026-08-01）。
 > 版本序已按 P 号重排（最大在前）。缺失版本（P27/P35/P44/P59~P92）见各块下方注。
 
+## 2026-08-11 · 移除通常怪兽替代ICP路径，dynamic_body_baseline 挪入正常路径统一加
+
+> **删除 §3.4.4 P37"通常怪兽替代ICP计算路径"（`normal_monster_icp_path` + `calculate_icp` 入口早退块）**，`dynamic_body_baseline` 成为所有怪兽的统一身板分量。
+>
+> 1. **根因**：白板通常怪兽走独立路径 `clamp(baseline + BATTLE_STAT_VALUE, 0, 10)`，正常路径是 `clamp(total × ICP_SCALE_FACTOR, 0, 10)`——两条路径互不一致，且 `TYPE_NORMAL` 带效果文本的卡在边界上既不取 baseline 又被 ×0.6 压缩（§3.4.4 隐性不对称）。
+> 2. **删除项**：`_core.py` 早退块、`_body_stats.py` `normal_monster_icp_path`、`__init__.py` 导出；`TYPE_NORMAL` import 清理。
+> 3. **新增**：正常路径 `TYPE_MONSTER` 分支叠加 `dynamic_body_baseline(card)`（§3.4.4 等级分档表）。白板怪仅因"无效果文本"自然落到纯身板评估。
+> 4. **数值影响**：白板怪分值回落——青眼白龙 8.5→5.1、白骨 3.1→1.9；他妈西 deck_total 32.9→37.8（所有怪兽 +baseline×0.6）。属有意行为变更，refactor_equiv oracle 不适用。
+
 ## 2026-08-11 · 移除 "?" ATK/DEF 状态解析链路（P53-ARCH-7/P53-FIX-6）
 
 > **删除 `Card.stat_resolution_path` 字段 + `StatResolution` 结构 + `_detect_stat_resolution_path` parser 扫描 + ICP 消费分支**，`"?"` 攻守不再解析（§9.7·edge-cases 一致化）。
