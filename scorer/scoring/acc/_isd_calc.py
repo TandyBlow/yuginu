@@ -1,7 +1,7 @@
 """_isd_calc — 由 acc.py 拆出"""
 
 
-from database.card_db import TYPE_MONSTER, TYPE_SPIRIT, TYPE_GEMINI
+from database.card_db import TYPE_MONSTER, TYPE_SPIRIT, TYPE_GEMINI, TYPE_PENDULUM
 from scoring.isd_extensions import (
     ritual_isd_adjustment, ritual_source_restriction_multiplier, token_closed_loop_bonus,
     gemini_dual_state_isd, union_equip_state_vul, trap_monster_dual_type_icp,
@@ -23,7 +23,7 @@ from scoring.isd_extensions import (
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, declaration_pairs
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, declaration_pairs, ROW_MAIN, ROW_PENDULUM
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from utils import clamp
 import re
@@ -37,47 +37,47 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
     """出场难度 (Inherent Summoning Difficulty)，得分越高越容易出场"""
     base = 10.0
 
-    if not (card.card_type & TYPE_MONSTER):
+    if not (card.ctype & TYPE_MONSTER):
         return _isd_non_monster(card, deck)
 
-    if card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+    if card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         return _isd_extra_deck(card, deck)
 
     # 主卡组怪兽
     # P53-ARCH-9: SUMMON_RULE_SELF ISD路径
     is_summon_rule_self = any(
         eff.trigger_condition == TriggerCondition.SUMMON_RULE
-        for eff in card.effects
+        for eff in card.ceffects
     )
-    if is_summon_rule_self and has_declaration(card, "CANNOT_NORMAL_SUMMON") and not (card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+    if is_summon_rule_self and has_declaration(card, "CANNOT_NORMAL_SUMMON") and not (card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         return _isd_summon_rule_self(card, deck)
 
     base, _isd_tribute_base, _tribute_ease_val = _isd_main_deck_base(card, deck)
 
     # ISD扩展修正
     # P41-5/P45-GAP-RITUAL: 仪式怪兽使用独立ISD公式（spec §4.1.1）
-    if card.card_type & TYPE_RITUAL:
+    if card.ctype & TYPE_RITUAL:
         base = ritual_isd_adjustment(card, deck)
         base *= ritual_source_restriction_multiplier(card)
-        if bool(card.card_type & TYPE_SPIRIT):
+        if bool(card.ctype & TYPE_SPIRIT):
             base *= 0.80
         has_ignition_from_hand = any(
             eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
-            for eff in card.effects
+            for eff in card.ceffects
         )
         if has_ignition_from_hand:
             base = max(base, 10.0)
         else:
             has_self_ss = any(
                 a.type in ("SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH")
-                for eff in card.effects for a in eff.atoms
+                for eff in card.ceffects for a in eff.atoms
             )
             if has_self_ss:
                 base = max(base, 8.5)
     else:
         base += 0.0
     base += token_closed_loop_bonus(card, deck)
-    if bool(card.card_type & TYPE_GEMINI):
+    if bool(card.ctype & TYPE_GEMINI):
         base = gemini_dual_state_isd(card, deck)
     base += union_equip_state_vul(card, deck)
     base += trap_monster_dual_type_icp(card, deck)
@@ -94,7 +94,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         base = max(base, multi_step_isd)
 
     # §4.1.2: 灵摆怪兽双路径ISD
-    if card.pendulum_scale is not None and card.pendulum_effects:
+    if card.ctype & TYPE_PENDULUM and card.ceffects[ROW_PENDULUM]:
         from scoring.isd_extensions import calculate_pendulum_summon_availability
         psa = calculate_pendulum_summon_availability(card, deck)
         pendulum_summon_isd = 7.0 + 3.0 * (psa - 0.7) / 0.3
@@ -104,10 +104,10 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
 
     # P50-FIX-7: ISD同字段出场冲突修正
     _slot_limits = dict(declaration_pairs(card, "FIELD_SLOT_LIMIT"))
-    for archetype in card.archetypes:
+    for archetype in card.carchetypes:
         if archetype in _slot_limits:
             limit = _slot_limits[archetype]
-            same_arch_in_D = [other for other in deck if other.name != card.name and archetype in other.archetypes]
+            same_arch_in_D = [other for other in deck if other.cname != card.cname and archetype in other.carchetypes]
             if same_arch_in_D:
                 conflict_probability = min(0.6, len(same_arch_in_D) / max(len(deck), 1) * 3)
                 conflict_penalty = 1.0 - conflict_probability * 0.6
@@ -122,7 +122,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
     # P36新增·出场即自毁型怪兽 ISD 折扣
     has_self_destruct_on_summon = False
     has_grave_trigger_for_value = False
-    for eff in card.effects:
+    for eff in card.ceffects:
         if eff.trigger_condition in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
             for atom in eff.atoms:
                 if atom.type in ("DESTROY", "DESTROY_MASS") and atom.target_owner.name == "OWN":
@@ -131,7 +131,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
             if has_self_destruct_on_summon:
                 break
     if has_self_destruct_on_summon:
-        for eff in card.effects:
+        for eff in card.ceffects:
             if eff.trigger_condition in (
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_SENT_TO_GY,
@@ -146,26 +146,26 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
             self_destruct_discount = 0.65
         has_ignition_from_hand = any(
             eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
-            for eff in card.effects
+            for eff in card.ceffects
         )
         has_ss_self_from_hand = any(
             a.type == "SS_SELF_FROM_HAND" and "HAND" in a.source_locations
-            for eff in card.effects for a in eff.atoms
+            for eff in card.ceffects for a in eff.atoms
         )
         has_self_ss = any(
             a.type in ("SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH")
-            for eff in card.effects for a in eff.atoms
+            for eff in card.ceffects for a in eff.atoms
         )
         has_hand_modifier = any(
             getattr(eff, 'isd_modifier', '') == "can_activate_from_hand"
-            for eff in card.effects
+            for eff in card.ceffects
         )
         has_ss_path = (has_ignition_from_hand or has_ss_self_from_hand
                        or has_self_ss or has_hand_modifier)
         if not has_ss_path:
             base *= self_destruct_discount
         else:
-            level = card.level or 4
+            level = card.clevel or 4
             tribute_isd = _isd_tribute_base
             if level and level >= 5 and not has_declaration(card, "CANNOT_NORMAL_SUMMON"):
                 tribute_isd = tribute_isd + (10.0 - tribute_isd) * _tribute_ease_val

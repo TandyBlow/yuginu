@@ -3,7 +3,7 @@
 from database.card_db import TYPE_TRAP
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition, declaration_first_name
+from model.card import Card, Effect, TriggerCondition, declaration_first_name, ROW_MAIN, ROW_PENDULUM
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
                               TYPE_COUNTER)
@@ -19,7 +19,7 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
     total_threats = profile["handtraps"] + profile["negates"] + profile["removals"] + profile["floodgates"]
 
     # 1. Spell Speed优势
-    max_ss = max((e.spell_speed for e in card.effects), default=1)
+    max_ss = max((e.spell_speed for e in card.ceffects), default=1)
     score += (max_ss - 1) * 0.8
 
     # SS3对SS2的绝对优势
@@ -40,7 +40,7 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
 def _db_phase2(card, opp, profile, ctx, score):
     max_ss = ctx["max_ss"]
     # === 触发条件本身的DB脆弱性（Trigger Condition Disruption, §6.1 P17修复）===
-    for e in card.effects:
+    for e in card.ceffects:
         tc = e.trigger_condition
         if tc in (TriggerCondition.ON_SYNCHRO_SUMMON,
                   TriggerCondition.ON_FUSION_SUMMON,
@@ -50,7 +50,7 @@ def _db_phase2(card, opp, profile, ctx, score):
                   TriggerCondition.ON_PENDULUM_SUMMON,
                   TriggerCondition.ON_SPECIAL_SUMMON):
             for o_card in opp:
-                for o_eff in o_card.effects:
+                for o_eff in o_card.ceffects:
                     for o_a in o_eff.atoms:
                         if o_a.type == "NEGATE_SUMMON":
                             if max_ss >= 3:
@@ -60,9 +60,9 @@ def _db_phase2(card, opp, profile, ctx, score):
                             break
 
     # === Spell Speed 层级压制（陷阱卡 vs 反击陷阱, §6.1）===
-    if card.card_type & TYPE_TRAP and profile["has_counter_trap"]:
-        has_immune = any(a.type == "ANTI_CHAIN" for e in card.effects for a in e.atoms)
-        has_neg_immune = any(e.is_negation_immune for e in card.effects)
+    if card.ctype & TYPE_TRAP and profile["has_counter_trap"]:
+        has_immune = any(a.type == "ANTI_CHAIN" for e in card.ceffects for a in e.atoms)
+        has_neg_immune = any(e.is_negation_immune for e in card.ceffects)
         if not has_immune and not has_neg_immune:
             score -= 1.0  # 陷阱卡无法响应反击陷阱
 
@@ -74,18 +74,18 @@ def _db_phase2(card, opp, profile, ctx, score):
             # 检查source_filter——若保护仅覆盖特定来源，且对手阻抗不属于该来源，bypass降低
             if prot.source_filter == "EXTRA_DECK_MONSTER":
                 # 保护仅针对额外卡组怪兽→主卡组怪兽的阻抗不触发保护
-                extra_deck_ratio = sum(1 for c in opp if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL)) / max(len(opp), 1)
+                extra_deck_ratio = sum(1 for c in opp if c.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL)) / max(len(opp), 1)
                 score -= (1.0 - extra_deck_ratio) * 0.5
             elif prot.source_filter == "MAIN_DECK_MONSTER":
-                main_deck_ratio = sum(1 for c in opp if (c.card_type & TYPE_MONSTER)
-                                      and not (c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL))) / max(len(opp), 1)
+                main_deck_ratio = sum(1 for c in opp if (c.ctype & TYPE_MONSTER)
+                                      and not (c.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL))) / max(len(opp), 1)
                 score -= (1.0 - main_deck_ratio) * 0.5
             elif prot.source_filter == "OPPONENT_EXTRA_DECK_MONSTER":
                 # 精确覆盖对方额外卡组怪兽（spec: bypass_value=1.5）
                 # 公式: DB += bypass_value × expected_hand_prob × count_in_O / 3
                 bypass_value = 1.5
                 # count_in_O: 对方额外卡组怪兽数量
-                count_in_O = sum(1 for c in opp if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))
+                count_in_O = sum(1 for c in opp if c.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))
                 # duration 影响：若保护已过期，bypass 降低
                 if prot.duration == "THIS_TURN":
                     bypass_value *= 0.5  # 仅在融合召唤回合有效
@@ -97,7 +97,7 @@ def _db_phase2(card, opp, profile, ctx, score):
 def _db_phase3(card, opp, profile, ctx, score):
     # P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_any_self_lock = any(
-        lock for e in card.effects for lock in e.self_lock if lock.scope != 'OPPONENT_ONLY'
+        lock for e in card.ceffects for lock in e.self_lock if lock.scope != 'OPPONENT_ONLY'
     )
     if not has_any_self_lock and profile["negates"] >= 3:
         score += 0.8  # 无自肃+对方有阻抗→C可灵活应对
@@ -106,7 +106,7 @@ def _db_phase3(card, opp, profile, ctx, score):
     # 检测C是否具有对手回合的响应的去除/无效效果
     from probability_tables import TRIGGER_SUBJECT_SURPRISE_PREMIUM
     active_disruption = 0.0
-    all_effs = list(card.effects) + list(card.pendulum_effects)
+    all_effs = card.ceffects[ROW_MAIN] + card.ceffects[ROW_PENDULUM]
     for e in all_effs:
         if e.spell_speed >= 2:
             # P56-ARCH-2/FIX-7: 根据触发主语类型确定惊喜溢价
@@ -133,11 +133,11 @@ def _db_phase3(card, opp, profile, ctx, score):
     # === P41-11新增·仪式召唤出场前干扰窗口（Pre-Summon Disruption Window） ===
     # 仪式召唤是多阶段过程：发动仪式魔法→支付cost→仪式召唤，
     # 任一阶段被反制则C无法出场。当前DB仅评估"C在场时的贯穿力"。
-    if card.card_type & TYPE_RITUAL and declaration_first_name(card, "RITUAL_SPELL_REQUIRED"):
+    if card.ctype & TYPE_RITUAL and declaration_first_name(card, "RITUAL_SPELL_REQUIRED"):
         # 对手有NEGATE_SUMMON或NEGATE_ACTIVATION效果且spell_speed≥3 → 可反制仪式召唤
         ritual_interference_count = 0
         for o_card in opp:
-            for o_eff in o_card.effects:
+            for o_eff in o_card.ceffects:
                 for o_a in o_eff.atoms:
                     if o_a.type in ("NEGATE_SUMMON", "NEGATE_ACTIVATION"):
                         if o_eff.spell_speed >= 3:
@@ -150,12 +150,12 @@ def _db_phase3(card, opp, profile, ctx, score):
             score = max(0.0, score - 0.15 * ritual_interference_count)
 
     # "不用仪式召唤不能特殊召唤" → 仪式魔法发动阶段也可被反击陷阱反制
-    if hasattr(card, 'effect_text') and card.effect_text and '不用仪式召唤不能特殊召唤' in card.effect_text:
+    if hasattr(card, 'cdesc') and card.cdesc and '不用仪式召唤不能特殊召唤' in card.cdesc:
         ritual_spell_disruption_count = 0
         for o_card in opp:
-            if o_card.card_type & TYPE_TRAP:
-                if o_card.card_type & TYPE_COUNTER:
-                    for o_eff in o_card.effects:
+            if o_card.ctype & TYPE_TRAP:
+                if o_card.ctype & TYPE_COUNTER:
+                    for o_eff in o_card.ceffects:
                         for o_a in o_eff.atoms:
                             if o_a.type in ("NEGATE_ACTIVATION", "NEGATE_ACTIVATION_AND_DESTROY",
                                             "NEGATE_SUMMON", "NEGATE"):

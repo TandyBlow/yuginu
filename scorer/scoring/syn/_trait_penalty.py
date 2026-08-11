@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 )
@@ -14,24 +14,24 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
     # 当C的出场依赖事件触发，且D中同字段的其他卡的发动条件也需要同一事件先发生，
     # 则形成循环依赖死锁。此检测扩展现有的SEARCH_ACC链路可行性检查到SYN维度。
     field_cycle_penalty = 1.0
-    if card.archetypes and hasattr(card, 'effects') and card.effects:
+    if card.carchetypes and any(card.ceffects):
         # 收集C的所有触发条件
         C_trigger_conditions = {
             eff.trigger_condition
-            for eff in card.effects
+            for eff in card.ceffects
             if eff.trigger_condition is not None
         }
         if C_trigger_conditions:
-            for arch in card.archetypes:
+            for arch in card.carchetypes:
                 same_arch_cards = [
                     X for X in deck
-                    if X.name != card.name and arch in X.archetypes
+                    if X.cname != card.cname and arch in X.carchetypes
                 ]
                 if not same_arch_cards:
                     continue
                 dependent_cards = []
                 for X in same_arch_cards:
-                    for x_eff in X.effects:
+                    for x_eff in X.ceffects:
                         if x_eff.trigger_condition in C_trigger_conditions:
                             dependent_cards.append(X)
                             break
@@ -40,17 +40,17 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                 # 检查D中是否有独立于此循环之外的启动件
                 independent_starters = [
                     X for X in deck
-                    if X.name != card.name
+                    if X.cname != card.cname
                     and X not in same_arch_cards
                     and (
                         any(a.type in ("SS_FROM_EXTRA", "SS_FROM_DECK", "SS_SYNCHRO")
-                            for eff in X.effects for a in eff.atoms)
+                            for eff in X.ceffects for a in eff.atoms)
                         or any(a.type.startswith("SEARCH")
-                               for eff in X.effects for a in eff.atoms)
+                               for eff in X.ceffects for a in eff.atoms)
                     )
                     and not any(
                         eff.trigger_condition in C_trigger_conditions
-                        for eff in X.effects
+                        for eff in X.ceffects
                     )
                 ]
                 if not independent_starters:
@@ -79,13 +79,13 @@ def _trait_apply_lone_attacker_discount(card, trait_synergy, archetype_overlap_t
             and (a.aura_type == "CANNOT_ATTACK" if hasattr(a, 'aura_type') and a.aura_type else True)
             for a in eff.atoms
         )
-        for eff in card.effects
+        for eff in card.ceffects
     )
     if has_attack_restriction_aura:
         lone_attacker_discount = 0.75
-        if card.atk and card.atk >= 3000:
+        if card.catk and card.catk >= 3000:
             lone_attacker_discount = 0.85
-        elif card.atk and card.atk >= 2500:
+        elif card.catk and card.catk >= 2500:
             lone_attacker_discount = 0.80
         # 折扣应用于trait_synergy中代表"多怪兽协同"的字段匹配部分
         arch_match_part = archetype_overlap_total / max(D_size - 1, 1)

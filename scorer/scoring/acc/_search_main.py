@@ -3,7 +3,7 @@
 
 from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, ROW_PENDULUM
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_PENDULUM
 from utils import clamp
 import re
@@ -47,9 +47,9 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
     mill_score = 0
 
     for other in deck:
-        if other.name == card.name:
+        if other.cname == card.cname:
             continue
-        for eff in other.effects:
+        for eff in other.ceffects:
             for atom in eff.atoms:
                 if atom.type is None:
                     continue
@@ -76,14 +76,13 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
 
     # ===== 额外卡组怪兽EDA集成 =====
     is_extra_monster = (
-        card.card_type & TYPE_MONSTER
-        and card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
+        card.ctype & TYPE_MONSTER
+        and card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
     )
-    is_pendulum = card.card_type & TYPE_PENDULUM
+    is_pendulum = card.ctype & TYPE_PENDULUM
     has_pendulum_scale = (
         is_pendulum
-        and getattr(card, 'pendulum_scale', None) is not None
-        and getattr(card, 'pendulum_effects', None)
+        and card.ceffects[ROW_PENDULUM]
     )
 
     if is_extra_monster:
@@ -105,7 +104,7 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
         result = main_deck_search
 
     # SEARCH 边际价值递减：若C在D中已出现>=3次（通常已下满），检索边际价值降低
-    count_in_D = sum(1 for c in deck if c.name == card.name)
+    count_in_D = sum(1 for c in deck if c.cname == card.cname)
     if count_in_D >= 3:
         result *= 0.7  # 已经下满，检索的边际价值降低
 
@@ -121,10 +120,10 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
     # P23-G6: SEARCH_ACC增强 —— 间接检索增益
     # 若卡 searcher 能检索 C（当前卡），且 C→B 有 reference_graph 边，则 B 间接获得检索可达性
     for searcher in deck:
-        if searcher.name == card.name:
+        if searcher.cname == card.cname:
             continue
         can_search_C = False
-        for eff in searcher.effects:
+        for eff in searcher.ceffects:
             for atom in eff.atoms:
                 if atom.type and atom.type.startswith("SEARCH"):
                     if atom.scopes_groups:
@@ -132,7 +131,7 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
                             for s in sg:
                                 st = getattr(s, 'scope_type', '')
                                 sv = getattr(s, 'value', '')
-                                if st == 'EXACT_NAME' and sv == card.name:
+                                if st == 'EXACT_NAME' and sv == card.cname:
                                     can_search_C = True
                                     break
         if can_search_C:
@@ -142,10 +141,10 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
                 if isinstance(edge, (list, tuple)) and len(edge) >= 2:
                     target_name = edge[0]
                     target_card = next(
-                        (X for X in deck if X.name == target_name),
+                        (X for X in deck if X.cname == target_name),
                         None
                     )
-                    if target_card is not None and target_card.name != card.name:
+                    if target_card is not None and target_card.cname != card.cname:
                         target_card.indirect_searchability += 0.5  # 间接检索增益
 
     # 将本卡的 indirect_searchability 加入 SEARCH_ACC

@@ -5,9 +5,9 @@ from typing import Dict, List, Optional, Tuple
 
 from model.card import (
     Card, Effect, TriggerCondition,
-    declaration_pairs,
+    declaration_pairs, ROW_MAIN, ROW_PENDULUM,
 )
-from database.card_db import TYPE_NORMAL
+from database.card_db import TYPE_NORMAL, TYPE_PENDULUM
 from probability_tables import (
     ICP_SCALE_FACTOR, FIELD_STATE_CONSTRAINT_PENALTIES,
 )
@@ -34,9 +34,9 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     P37-FIX: 通常怪兽替代ICP路径（§3.4.4）
     """
     # §3.4.4: 通常怪兽替代ICP计算路径
-    if card.card_type & TYPE_NORMAL:
+    if card.ctype & TYPE_NORMAL:
         has_non_empty_effects = any(
-            eff.atoms for eff in card.effects if eff.atoms
+            eff.atoms for eff in card.ceffects if eff.atoms
         )
         if not has_non_empty_effects:
             return normal_monster_icp_path(card)
@@ -46,7 +46,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     # §7 EFF分子复用：累计本卡ICP中已扣的cost总额（负值），供EFF分子加回避免双重扣分
     # 路径与calculate_effect_icp内部的_accumulate_costs_icp完全一致（含timing/freq折扣）
     card.icp_cost_total = 0.0
-    for _eff in list(card.effects) + list(card.pendulum_effects):
+    for _eff in card.ceffects[ROW_MAIN] + card.ceffects[ROW_PENDULUM]:
         if _eff.trigger_condition in (
             TriggerCondition.RITUAL_CONDITION,
             TriggerCondition.SUMMON_RULE,
@@ -63,7 +63,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     # === 怪兽效果（含P45 CHOOSE_ONE max聚合） ===
     # 先计算所有效果的ICP，再按choose_one_group_id分组
     _eff_icp_cache: List[Tuple[Effect, float]] = []
-    for effect in card.effects:
+    for effect in card.ceffects:
         if effect.trigger_condition in (
             TriggerCondition.RITUAL_CONDITION,
             TriggerCondition.SUMMON_RULE,
@@ -97,7 +97,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     total += _use_restriction_penalty(card, deck)
 
     # === P57-ARCH-1: 灵摆效果独立解析和计分 ===
-    for effect in card.pendulum_effects:
+    for effect in card.ceffects[ROW_PENDULUM]:
         if effect.trigger_condition in (
             TriggerCondition.RITUAL_CONDITION,
             TriggerCondition.SUMMON_RULE,
@@ -110,11 +110,11 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
         total += eff_value
 
     # 所有怪兽添加身板价值
-    if card.card_type & TYPE_MONSTER:
+    if card.ctype & TYPE_MONSTER:
         total += _calculate_battle_stat_icp(card)
 
     # P57-FIX-6: 灵摆刻度base_value（ICP仅保留"能力标签"固定贡献）
-    if card.pendulum_scale is not None:
+    if card.ctype & TYPE_PENDULUM:
         total += 1.0  # pendulum_scale_base_value=1.0
 
     # 共享资源池竞争惩罚（§3.4 ISSUE-1）
@@ -127,7 +127,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     total -= _post_success_self_destruct_cost(card)
 
     # §3.2.1 K3: CounterATK 指示物驱动动态ATK
-    for e in card.effects:
+    for e in card.ceffects:
         for a in e.atoms:
             if a.type == 'COUNTER_PLACE':
                 total += 0.3 * 3  # 期望3个指示物
@@ -164,7 +164,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     if _slot_limits:
         for archetype, limit in _slot_limits.items():
             # 若为TriggerCondition指定了字段限制，据此计算惩罚
-            for effect in card.effects:
+            for effect in card.ceffects:
                 if effect.trigger_condition == TriggerCondition.FIELD_ARCHETYPE_LIMIT:
                     penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
                     penalty += (limit - 1) * 0.5  # limit≥1时递增
@@ -177,22 +177,22 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
                 # 不依赖trigger_condition，因含「才能发动」的卡其触发条件为IGNITION而非NAME_ON_FIELD_LIMIT
                 _is_name_limit = any(
                     e.trigger_condition == TriggerCondition.NAME_ON_FIELD_LIMIT
-                    for e in card.effects
-                ) or archetype == card.name
+                    for e in card.ceffects
+                ) or archetype == card.cname
                 if not _is_name_limit:
                     penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
                     penalty += (limit - 1) * 0.5
                     total += penalty
         # 检查是否有NAME_ON_FIELD_LIMIT效果
-        for effect in card.effects:
+        for effect in card.ceffects:
             if effect.trigger_condition == TriggerCondition.NAME_ON_FIELD_LIMIT:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
                 break
         else:
             # P??-FIX: 无NAME_ON_FIELD_LIMIT效果时，检查field_slot_limits是否含自名（如「才能发动」卡）
-            if _slot_limits and card.name in _slot_limits:
+            if _slot_limits and card.cname in _slot_limits:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
-        for effect in card.effects:
+        for effect in card.ceffects:
             if effect.trigger_condition == TriggerCondition.CARD_TYPE_ON_FIELD_LIMIT:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('CARD_TYPE_ON_FIELD_LIMIT', -2.0)
                 break

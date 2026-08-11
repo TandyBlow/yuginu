@@ -1,9 +1,9 @@
 """vul_prologue — 由 mat.py 拆出(surgery 后切片)"""
 
-from database.card_db import TYPE_MONSTER
+from database.card_db import TYPE_MONSTER, TYPE_PENDULUM
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from utils import clamp
 
 from ._common import _profile_opponent
@@ -13,7 +13,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
     score = 5.0
     
     # P57-FIX-5: 灵摆对局特性——灵摆区卡片脆弱性与怪兽区不同
-    is_pendulum = card.pendulum_scale is not None
+    is_pendulum = card.ctype & TYPE_PENDULUM
     if is_pendulum:
         # 灵摆区卡片不受怪兽战斗/效果影响，但可被S/T去除
         # 对手S/T去除密度影响
@@ -22,14 +22,14 @@ def _vul_prologue(card, opp, profile, ctx, score):
         # 灵摆怪兽离场去额外卡组→对墓地除外/封印免疫
         has_gy_hate = any(
             "墓地" in (e.effect_text + e.condition_text) and ("除外" in e.effect_text or "不能" in e.effect_text)
-            for c in opp for e in c.effects
+            for c in opp for e in c.ceffects
         )
         if has_gy_hate:
             score += 0.8  # 灵摆离场去额外→免疫墓地针对
         # 对手有"增殖的G"类手坑→灵摆召唤更危险
         has_maxx_c_like = any(
             "抽" in (e.effect_text + e.condition_text) and "特殊召唤" in (e.effect_text + e.condition_text)
-            for c in opp for e in c.effects if e.spell_speed >= 2
+            for c in opp for e in c.ceffects if e.spell_speed >= 2
         )
         if has_maxx_c_like:
             score -= 1.5  # 灵摆一次性铺场→对手抽更多
@@ -38,7 +38,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 触发∈{被破坏/送墓/除外/解放} + 产出正面价值(特召/检索/抽卡等) + 自身低ATK/DEF → 设计性脆弱
     # P49-FIX-7扩展：GY-watcher模式（activation_source=GY + 非自身主语触发）也属于designed_floater
     is_designed_floater = False
-    for e in card.effects:
+    for e in card.ceffects:
         tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
         floater_triggers = {"ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED",
                            "ON_SENT_TO_GY", "ON_BANISHED", "ON_TRIBUTED"}
@@ -60,7 +60,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
                             # P49-FIX-7: 烧血也是正面产出（浮游设计意图）
                             "LP_DAMAGE", "LP_DAMAGE_EQUAL_TO_ATK"}
             if any(a.type in positive_atoms for a in e.atoms):
-                atk = card.atk or 0
+                atk = card.catk or 0
                 if atk < 1500:  # 低ATK = 易被战破，脆弱的本质是帮助触发
                     is_designed_floater = True
                     break
@@ -72,7 +72,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 对手去除威胁值×0.20（仅反制"召唤被无效"可影响IGNITION效果）
     # 关键守卫：无视CompoundTrigger（无需存活到特定阶段）
     has_compound_trigger = any(
-        e.compound_trigger is not None for e in card.effects
+        e.compound_trigger is not None for e in card.ceffects
     )
     is_ignition_only = all(
         e.trigger_condition in (
@@ -86,8 +86,8 @@ def _vul_prologue(card, opp, profile, ctx, score):
             TriggerCondition.PASSIVE,
             TriggerCondition.PASSIVE_SUBSTITUTE,
         )
-        for e in card.effects if e.trigger_condition != TriggerCondition.UNKNOWN
-    ) and len(card.effects) > 0 and not has_compound_trigger
+        for e in card.ceffects if e.trigger_condition != TriggerCondition.UNKNOWN
+    ) and any(card.ceffects) and not has_compound_trigger
 
     # P36新增·GAP修复：出场即自毁型怪兽 VUL 豁免检测
     # 条件：ON_SUMMON/ON_NORMAL_SUMMON触发 + DESTROY+OWN原子 + is_mandatory
@@ -95,7 +95,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
     has_self_destruct_on_summon = False
     self_destruct_is_mandatory = False
     self_destruct_has_grave_outlet = False
-    for e in card.effects:
+    for e in card.ceffects:
         if e.trigger_condition in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
             for a in e.atoms:
                 if a.type in ("DESTROY", "DESTROY_MASS"):
@@ -108,7 +108,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
                 break
     if has_self_destruct_on_summon:
         # 检查是否有墓地触发效果作为价值的转化出口
-        for e in card.effects:
+        for e in card.ceffects:
             if e.trigger_condition in (
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_SENT_TO_GY,
@@ -120,9 +120,9 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # P30-ISSUE-2: 计算有效ATK——纳入PASSIVE ATK增益（永续攻击力上升效果）
     # 当C有PASSIVE ATK_GAIN效果时，有效ATK = 基础ATK + PASSIVE增益
     # 仅考虑triggered_passive=False（真正的永续效果），排除"一次性触发→持续生效"复合模式
-    effective_atk = card.atk
-    if card.card_type & TYPE_MONSTER and not is_ignition_only:
-        for e in card.effects:
+    effective_atk = card.catk
+    if card.ctype & TYPE_MONSTER and not is_ignition_only:
+        for e in card.ceffects:
             if e.trigger_condition in (
                 TriggerCondition.PASSIVE,
                 TriggerCondition.PASSIVE_SUBSTITUTE,
@@ -139,10 +139,10 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 低DEF + PASSIVE封锁卡被翻转→效果失效→战破的复合风险
     # P36豁免：出场即自毁怪兽不在场上持续存在，无LOCK效果可被翻转解除
     is_floodgate_flip_vul = False
-    if card.card_type & TYPE_MONSTER and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
+    if card.ctype & TYPE_MONSTER and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
         has_passive_lock = any(
             e.trigger_condition in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE)
-            for e in card.effects
+            for e in card.ceffects
         )
         if has_passive_lock:
             has_lock_atom = any(
@@ -151,7 +151,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
                     "LOCK_SS_FROM_GY", "LOCK_DECK_TO_GY", "LOCK_ACTIVATE_SPELL",
                     "LOCK_ACTIVATE_TRAP", "LOCK_ACTIVATE_SPELL_TRAP", "LOCK_NO_SS_AT_ALL",
                 ))
-                for e in card.effects for a in e.atoms
+                for e in card.ceffects for a in e.atoms
             )
             if has_lock_atom:
                 def_val = card.def_value or 0

@@ -3,7 +3,7 @@
 from typing import List, Set
 
 from model.card import (
-    Card,
+    Card, ROW_MAIN, ROW_PENDULUM,
 )
 
 
@@ -20,7 +20,7 @@ def recompute_deckbuilding_availability_from_deck(card: Card, deck: List[Card]):
     """
     deck_counts_map = {0: 0.0, 1: 0.33, 2: 0.67, 3: 1.0}
     
-    all_effects = list(card.effects) + list(card.pendulum_effects)
+    all_effects = card.ceffects[ROW_MAIN] + card.ceffects[ROW_PENDULUM]
     for effect in all_effects:
         for cost in effect.costs:
             # 收集指名卡
@@ -35,7 +35,7 @@ def recompute_deckbuilding_availability_from_deck(card: Card, deck: List[Card]):
                 # 取所有指名卡中count的最小值（最保守估计——"最缺的那个card"决定可得性）
                 min_count = 3
                 for card_name in named_cards:
-                    count_in_D = sum(1 for c in deck if c.name == card_name)
+                    count_in_D = sum(1 for c in deck if c.cname == card_name)
                     min_count = min(min_count, count_in_D)
                 cost.deckbuilding_availability = deck_counts_map.get(min(min_count, 3), 0.0)
             # 非指名cost保持parse-time默认值不变
@@ -53,7 +53,7 @@ def recompute_gameplay_availability_for_named_costs(card: Card):
     """
     from probability_tables import NAMED_CARD_LOCATION_PROB
     
-    all_effects = list(card.effects) + list(card.pendulum_effects)
+    all_effects = card.ceffects[ROW_MAIN] + card.ceffects[ROW_PENDULUM]
     for effect in all_effects:
         for cost in effect.costs:
             # 检测是否有EXACT_NAME scope

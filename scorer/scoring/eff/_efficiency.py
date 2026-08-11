@@ -4,7 +4,7 @@ from database.card_db import TYPE_MONSTER
 import re
 from typing import Optional
 
-from model.card import Card, TriggerCondition
+from model.card import Card, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_NORMAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 from probability_tables import STAT_EXPECT
@@ -23,7 +23,6 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
 
     raw_cost 包含：
       - 基础卡位机会成本（1）
-      - 通召权占用（requires_normal_summon）
       - conditional_cost_penalty（P52-FIX-5）
       - summon_rule_cost（P50-FIX-4）
       - lock_penalty_normalized（§4.3）
@@ -58,26 +57,14 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     #   分母只体现 ICP 未覆盖的成本（通召权/自肃/卡位/conditional_cost_penalty 等）。
     total_cost = 0.0
 
-    # ========== 3. 隐性cost：通召权消耗 ==========
-    # 框架 §7 对通召仅给 1.0 平加 + P37 祭品成本（Lv5+ 1.0/2.0/3.0）。
-    # 代码在此补充分档：Lv≤4 占通召权 +0.5、Lv≥5 +2.0——反映上级怪兽
-    # "通召权被占 + 祭品消耗"之外，高星卡还需要更多准备回合/配合的额外负担
-    # （框架留白，代码补全建模）。
+    # ========== 3. 隐性cost：额外卡组出场成本 ==========
     # 额外卡 2.5 基准：框架 calculate_extra_deck_slot_cost 仅给卡位竞争（0.30~0.70），
     # 未覆盖"素材消耗 + 额外卡组稀缺位"负担，代码以 2.5 基准补齐。
     # 注意：slot_cost（calculate_extra_deck_slot_cost）只在 §4 raw_cost_flat 计入一次，
     # 避免重复计数。
-    if not card.requires_normal_summon:
-        implicit_cost = 0.0
-    elif card.card_type & TYPE_MONSTER and card.level and card.level <= 4:
-        implicit_cost = 0.5
-    elif card.card_type & TYPE_MONSTER and card.level and card.level >= 5:
-        implicit_cost = 2.0
-    else:
-        implicit_cost = 0.0
-
+    implicit_cost = 0.0
     # 额外卡组出场成本（素材消耗 + 额外卡组稀缺位负担）
-    if card.card_type & TYPE_MONSTER and card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
+    if card.ctype & TYPE_MONSTER and card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK):
         implicit_cost += 2.5
 
     total_cost += implicit_cost
@@ -87,27 +74,24 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     # 基础卡位机会成本
     raw_cost_flat = 1.0
 
-    # 通召权占用（§7: 1.0 平加一次，唯一通召成本项）
-    raw_cost_flat += (1.0 if card.requires_normal_summon else 0)
-
     # P52-FIX-5: conditional_cost_penalty（仅当deck不为None时，避免影响无deck调用）
     if deck is not None:
         raw_cost_flat += calculate_conditional_cost_penalty(card, deck)
 
     # P50-FIX-4: summon_rule_cost
     has_summon_rule = any(
-        eff.trigger_condition == TriggerCondition.SUMMON_RULE for eff in card.effects
+        eff.trigger_condition == TriggerCondition.SUMMON_RULE for eff in card.ceffects
     )
     if has_summon_rule:
         raw_cost_flat += calculate_summon_rule_cost(card, deck)
 
     # §4.3: lock_penalty_normalized（自肃惩罚）
-    if deck is not None and card.effects:
+    if deck is not None and any(card.ceffects):
         from scoring.acc import _calculate_lock_opportunity_cost
         raw_cost_flat += clamp(_calculate_lock_opportunity_cost(card, deck), 0.0, 3.0)
 
     # is_one_time_use——检查card是否有效果被标记为一次性使用
-    if any(eff.is_one_time_use for eff in card.effects):
+    if any(eff.is_one_time_use for eff in card.ceffects):
         raw_cost_flat += 0.5
 
     # trap_retention_cost
@@ -120,14 +104,13 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     raw_cost_flat += _calculate_tribute_cost(card)
 
     # P40-2: stat_opportunity_cost
-    if (card.card_type & TYPE_NORMAL
-        and card.requires_normal_summon
-        and card.level is not None and card.level <= 4):
+    if (card.ctype & TYPE_NORMAL
+        and card.clevel is not None and card.clevel <= 4):
         raw_cost_flat += calculate_stat_opportunity_cost(card)
 
     # P22: extra_deck_slot_cost
-    if (card.card_type & TYPE_MONSTER
-        and card.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
+    if (card.ctype & TYPE_MONSTER
+        and card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         raw_cost_flat += calculate_extra_deck_slot_cost(card)
 
     # P56-FIX-4: named_card_slot_cost

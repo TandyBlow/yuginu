@@ -1,9 +1,9 @@
 """vul_phaseB — 由 mat.py 拆出(surgery 后切片)"""
 
-from database.card_db import TYPE_MONSTER
+from database.card_db import TYPE_MONSTER, TYPE_PENDULUM
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from utils import clamp
 
 def _vul_phaseB(card, opp, profile, ctx, score):
@@ -14,25 +14,25 @@ def _vul_phaseB(card, opp, profile, ctx, score):
         elif card.def_value and card.def_value >= 2000: score += 0.7
 
     # 4. 抗性
-    for e in card.effects:
+    for e in card.ceffects:
         for a in e.atoms:
             at = a.type or ""
             if "IMMUNE" in at: score += 0.8
 
     # 5. 代破
-    has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.effects)
+    has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.ceffects)
     if has_sub: score += 1.0
 
     # P47新增·FIX-5·自愿牺牲VUL修正（self_sacrifice_vul_modifier）
     # 当C的代破动作是自身解放/送墓/除外时，C的脆弱性因自愿牺牲倾向而获得正向修正
     self_sacrifice_vul_modifier = 0.0
     sacrifice_subtypes = {"DESTROY_SUBSTITUTE_SEND_SELF", "DESTROY_SUBSTITUTE_TRIBUTE_SELF", "DESTROY_SUBSTITUTE_BANISH_SELF", "DESTROY_SUBSTITUTE_DETACH"}
-    for e in card.effects:
+    for e in card.ceffects:
         for a in e.atoms:
             if a.type in sacrifice_subtypes:
                 # 检测因果链：代破动作 → 触发C的另一正面效果
                 casual_chain_detected = False
-                for other in card.effects:
+                for other in card.ceffects:
                     if other is e:
                         continue
                     if a.type == "DESTROY_SUBSTITUTE_TRIBUTE_SELF" and other.trigger_condition == TriggerCondition.ON_TRIBUTED:
@@ -52,7 +52,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
         score = min(10.0, score)
 
     # P47-SYSFIX-GAP13: 光环怪兽死亡连锁反应——C是光环怪兽时，死亡影响全队
-    for e in card.effects:
+    for e in card.ceffects:
         if e.trigger_condition == TriggerCondition.PASSIVE:
             for a in e.atoms:
                 if a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
@@ -64,7 +64,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
     # 若核心效果（最高价值atom）的trigger_condition来自GY触发集，
     # 使用增强版公式：gy_vul = max(0, 10 - gy_threat_base × 5)
     from probability_tables import GENERIC_GY_THREAT_LEVELS
-    if card.card_type & TYPE_MONSTER:
+    if card.ctype & TYPE_MONSTER:
         # 计算对手有至少1张墓地干扰卡的概率（使用乘积公式，spec §P39-8）
         P_none = 1.0
         for p in GENERIC_GY_THREAT_LEVELS.values():
@@ -76,10 +76,10 @@ def _vul_phaseB(card, opp, profile, ctx, score):
         gy_core_triggers = {TriggerCondition.ON_DESTROYED, TriggerCondition.ON_EFFECT_DESTROYED,
                             TriggerCondition.ON_SENT_TO_GY, TriggerCondition.ON_BANISHED}
         has_gy_core_effect = False
-        if card.effects:
+        if any(card.ceffects):
             best_val = -1.0
             best_tc = None
-            for e in card.effects:
+            for e in card.ceffects:
                 for a in e.atoms:
                     if a.base_value > best_val:
                         best_val = a.base_value
@@ -104,7 +104,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
         else:
             # 检查C在墓地中是否有保护效果
             has_gy_protection = False
-            for e in card.effects:
+            for e in card.ceffects:
                 for a in e.atoms:
                     if a.type and (a.type.startswith("DESTROY_SUBSTITUTE") or a.type in ("BANISH_IMMUNE", "IMMUNE_ACTIVATED_EFFECTS")):
                         if hasattr(e, 'activation_source') and e.activation_source == 'GY':
@@ -118,17 +118,17 @@ def _vul_phaseB(card, opp, profile, ctx, score):
             if has_gy_protection:
                 base_gy_threat *= 0.4  # 有保护时威胁降低60%
             # 根据ATK/DEF调整——高ATK怪兽在墓地是对方苏生目标
-            if card.atk and card.atk >= 2500:
+            if card.catk and card.catk >= 2500:
                 base_gy_threat += 0.3
             # 有效果在墓地中发动的怪兽→对手更谨慎
             has_grave_activate = any(
                 hasattr(e, 'activation_source') and e.activation_source == 'GY'
-                for e in card.effects
+                for e in card.ceffects
             )
             if has_grave_activate:
                 base_gy_threat *= 0.7  # 对手不敢随意送墓
             # 灵摆怪兽特殊处理：离场去额外→免疫墓地干扰
-            if card.pendulum_scale is not None:
+            if card.ctype & TYPE_PENDULUM:
                 base_gy_threat = 0.0
             # spec §6.3 P39-8: base_gy_vul = P_any_gy_threat × 2.0（≈1.3）——无保护泛用路径
             gy_vul_penalty = base_gy_threat * 2.0  # 缩放为VUL影响值
