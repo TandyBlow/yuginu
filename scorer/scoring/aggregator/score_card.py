@@ -1,4 +1,7 @@
+from model.card import get_trigger_condition
+
 """score_card — 由 aggregator.py 拆出"""
+
 
 from model.card import Card, TriggerCondition, ROW_MAIN
 from typing import Dict, List, Optional
@@ -23,9 +26,11 @@ def score_card(card: Card, deck: List[Card],
     - MAT依赖对手卡组O
     - EFF依赖ICP_raw
     """
-    # Step 1: 过滤SUMMON_RULE效果（spec: 清空其atoms以确保这些效果仅通过ISD贡献）
+    # Step 1: 过滤 SUMMON_RULE（Type 1 纯限制声明）效果——清空 atoms 确保其不进原子打分。
+    # 2026-08-11 Type1/Type2 拆分后：Type 2（INHERENT_SUMMON 固有自召）原子的保留计分，
+    # 此处只兜底 Type 1 残余 SUMMON_RULE，不碰 INHERENT_SUMMON。
     for effect in card.ceffects[ROW_MAIN]:
-        if effect.trigger_condition == TriggerCondition.SUMMON_RULE:
+        if get_trigger_condition(effect) == TriggerCondition.SUMMON_RULE:
             effect.atoms = []
 
     # P56-FIX-1: 用D数据重新计算deckbuilding_availability和gameplay_availability
