@@ -76,6 +76,10 @@ class AtomEffect:
     aura_type: str = ""
     # 卡级声明原子的 rich 数据槽（ConditionalSelfDestruct / FrequencyRestriction 枚举等）
     declaration_payload: object | None = None
+    # 乘数原子语义：base_value 作为整体乘数而非加法项（频率限制等）
+    is_multiplier: bool = False
+    # SHARED_OPT：共享使用次数的效果 index 列表（如 [1,2] 表示效果①②共享一次使用）
+    shared_effect_ids: list[int] = field(default_factory=list)
 
 
 @dataclass
