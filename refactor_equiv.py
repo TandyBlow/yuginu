@@ -24,7 +24,7 @@ if sys.stdout.encoding != 'utf-8':
 
 from database.card_db import CardDatabase, determine_monster_type, TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from parser.text_parser import segment_effects
-from model.card import TriggerCondition
+from model.card import TriggerCondition, ROW_MAIN
 from scoring.icp import (calculate_icp, recompute_deckbuilding_availability_from_deck,
                          recompute_gameplay_availability_for_named_costs)
 from scoring.acc import calculate_acc
@@ -70,7 +70,7 @@ def select_sample(db):
 
 def score_one(card, deck, opponent):
     """复刻 aggregator.score_card 的前奏, 捕获五维全精度原值。card 必须是新鲜对象。"""
-    for effect in card.ceffects:
+    for effect in card.ceffects[ROW_MAIN]:
         if effect.trigger_condition == TriggerCondition.SUMMON_RULE:
             effect.atoms = []
     recompute_deckbuilding_availability_from_deck(card, deck)

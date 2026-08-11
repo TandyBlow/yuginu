@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """主动排查：全卡池扫描，发现所有解析异常"""
-from database.card_db import TYPE_MONSTER, TYPE_TRAP
+from database.card_db import TYPE_MONSTER, TYPE_TRAP, TYPE_NORMAL, TYPE_PENDULUM
 import sys, re
 sys.path.insert(0, '.')
 from database.card_db import CardDatabase
 from parser.text_parser import segment_effects
-from model.card import TriggerCondition
-from database.card_db import TYPE_NORMAL
+from parser.text_parser._pendulum import _extract_pendulum_text
+from model.card import TriggerCondition, ROW_MAIN, ROW_PENDULUM
 
 db = CardDatabase('../cards.cdb', '../strings.conf')
 
@@ -21,50 +21,50 @@ for row in cur:
     if not card: continue
     
     # Skip normal monsters (no effects expected)
-    if card.card_type & TYPE_NORMAL: continue
-    
+    if card.ctype & TYPE_NORMAL: continue
+
+    # 灵摆段文本：cdesc 内嵌（str1 本库为标签列不可信，card.cpend 恒空）
+    pend_text = _extract_pendulum_text(card)[1] if card.ctype & TYPE_PENDULUM else ""
+
     try:
-        card.effects = segment_effects(card)
+        card.ceffects = segment_effects(card)
     except Exception as e:
-        anomalies.append((card.name, card.id, f'CRASH: {e}'))
+        anomalies.append((card.cname, card.cid, f'CRASH: {e}'))
         continue
-    
+
     # Anomaly 4: Pendulum - check once per card, not per effect
-    if card.pendulum_scale is not None and card.pendulum_effect and card.pendulum_effect.strip():
-        if len(card.pendulum_effect.strip()) > 10 and card.pendulum_effect.strip() not in ('不能使用', '不能使用。'):
-            if len(card.pendulum_effects) == 0:
-                anomalies.append((card.name, card.id, 'Pendulum text but zero pendulum_effects'))
-    
-    for e in card.effects:
+    if card.ctype & TYPE_PENDULUM and len(pend_text) > 10:
+        if not card.ceffects[ROW_PENDULUM]:
+            anomalies.append((card.cname, card.cid, 'Pendulum text but zero pendulum_effects'))
+
+    for e in card.ceffects[ROW_MAIN]:
         tc = e.trigger_condition.name if e.trigger_condition else 'NONE'
         
         # Anomaly 1: Has atoms but UNKNOWN trigger
         if tc == 'UNKNOWN' and len(e.atoms) > 0:
             atom_val = sum(abs(a.base_value) for a in e.atoms if a.base_value != 0)
             if atom_val > 0.5:
-                anomalies.append((card.name, card.id, f'UNKNOWN+atoms({atom_val:.1f}): {[a.type for a in e.atoms[:3]]}'))
-        
+                anomalies.append((card.cname, card.cid, f'UNKNOWN+atoms({atom_val:.1f}): {[a.type for a in e.atoms[:3]]}'))
+
         # Anomaly 2: MONSTER with IGNITION but SS=0
-        if card.card_type & TYPE_MONSTER and tc == 'IGNITION' and e.spell_speed == 0:
-            anomalies.append((card.name, card.id, f'MONSTER IGNITION SS=0'))
-        
+        if card.ctype & TYPE_MONSTER and tc == 'IGNITION' and e.spell_speed == 0:
+            anomalies.append((card.cname, card.cid, f'MONSTER IGNITION SS=0'))
+
         # Anomaly 3: Has costs but no atoms (pure cost effect?)
         if len(e.costs) > 0 and len(e.atoms) == 0:
             cost_val = sum(abs(c.quantity) for c in e.costs)
             if cost_val > 0:
-                anomalies.append((card.name, card.id, f'Costs but no atoms: {[c.type for c in e.costs]}'))
-        
+                anomalies.append((card.cname, card.cid, f'Costs but no atoms: {[c.type for c in e.costs]}'))
+
         # Anomaly 4: Pendulum card with meaningful pendulum text but no pendulum_effects
-        if card.pendulum_scale is not None and card.pendulum_effect and card.pendulum_effect.strip():
-            # Skip "不能使用" placeholder texts
-            if len(card.pendulum_effect.strip()) > 10 and card.pendulum_effect.strip() not in ('不能使用', '不能使用。'):
-                if len(card.pendulum_effects) == 0:
-                    anomalies.append((card.name, card.id, f'Pendulum text but zero pendulum_effects'))
-        
+        if card.ctype & TYPE_PENDULUM and len(pend_text) > 10:
+            if not card.ceffects[ROW_PENDULUM]:
+                anomalies.append((card.cname, card.cid, f'Pendulum text but zero pendulum_effects'))
+
         # Anomaly 5: Trap with SS=1 (should usually be 2)
-        if card.card_type & TYPE_TRAP and e.spell_speed == 1:
+        if card.ctype & TYPE_TRAP and e.spell_speed == 1:
             if tc not in ('IGNITION', 'UNKNOWN'):
-                anomalies.append((card.name, card.id, f'TRAP SS=1 TC={tc}'))
+                anomalies.append((card.cname, card.cid, f'TRAP SS=1 TC={tc}'))
 
 # Group by anomaly type
 by_type = {}

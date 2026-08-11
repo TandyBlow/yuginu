@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from database.card_db import CardDatabase, determine_monster_type
 from parser.text_parser import segment_effects
 from scoring.aggregator import score_deck
+from model.card import ROW_MAIN, ROW_PENDULUM
 
 
 def parse_args():
@@ -73,23 +74,23 @@ def main():
     # 解析效果文本
     print("\n解析效果文本...")
     for card in deck:
-        card.effects = segment_effects(card)  # 同时解析怪兽效果+灵摆效果
+        card.ceffects = segment_effects(card)  # 同时解析怪兽效果+灵摆效果
         if args.verbose:
-            mt = determine_monster_type(card.card_type)
-            print(f"  {card.name} ({card.card_type_name}/{mt or '-'})")
-            print(f"    等级={card.level} ATK={card.atk} DEF={card.def_value}")
-            print(f"    字段={card.archetypes}")
-            if card.pendulum_scale:
-                print(f"    灵摆刻度={card.pendulum_scale}")
-            for eff in card.effects:
+            mt = determine_monster_type(card.ctype)
+            print(f"  {card.cname} ({card.card_type_name}/{mt or '-'})")
+            print(f"    等级={card.clevel} ATK={card.catk} DEF={card.def_value}")
+            print(f"    字段={card.carchetypes}")
+            if card.cplevel:
+                print(f"    灵摆刻度={card.cplevel}")
+            for eff in card.ceffects[ROW_MAIN]:
                 tc = eff.trigger_condition.name if eff.trigger_condition else "?"
                 atoms_str = ", ".join(
                     f"{a.type}(v={a.base_value:.1f},q={a.quantity})"
                     for a in eff.atoms
                 ) or "无"
                 print(f"    [E{eff.id}] {tc} | {atoms_str}")
-            # P57-ARCH-1: 显示灵摆效果
-            for eff in card.pendulum_effects:
+            # P57-ARCH-1: 显示灵摆效果（ceffects 行2）
+            for eff in card.ceffects[ROW_PENDULUM]:
                 tc = eff.trigger_condition.name if eff.trigger_condition else "?"
                 atoms_str = ", ".join(
                     f"{a.type}(v={a.base_value:.1f},q={a.quantity})"
@@ -106,7 +107,7 @@ def main():
             print(f"  加载 {len(opp)} 张卡")
             # 解析对手效果文本
             for card in opp:
-                card.effects = segment_effects(card)
+                card.ceffects = segment_effects(card)
             opponent_decks.append(opp)
     
     # 评分
