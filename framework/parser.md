@@ -728,6 +728,14 @@ PASSIVE_META_GRANT的spell_speed=0（不进入连锁），timing_window=1.0（�
 
 ### 2.4 触发条件（Trigger Condition）
 
+> **2026-08-11 表示迁移**：触发条件不再是 `Effect.trigger_condition` 字段，而是 `Effect.atoms` 里的
+> **`TRIGGER_<NAME>` 原子**（每枚举一个原子类型，`AtomSpec(base=0, category="trigger", produces_events=[])`，
+> 全量目录见 `registry/atom_catalog/_data_d.py`）。主枚举编码在原子类型名（单真源）；
+> 家族结构（compound/alt/constraint/subject/on_targeted_sub_type）进原子 payload `TriggerDecl`。
+> **UNKNOWN 不建原子**（无触发机制的效果无 TRIGGER 原子，`get_trigger_condition` 返回 UNKNOWN 兜底）。
+> 消费方经 `model/card/_trigger_access.py` 读；下游表（`TIMING_WINDOW_MULTIPLIER` / `TI_TRIGGER_PROBABILITY` /
+> `_ATOM_TO_TRIGGER_MAP` / `event_dependency_map`）仍按枚举名 key，零改动。下表枚举语义仍适用。
+
 > **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_trigger.py`，P52-ARCH-5）**：下表为代码枚举全部成员（98），语义取自代码注释；「留白」= 框架正文尚无该成员设计定义值，属 Phase B 待补。
 
 | code_gen_ident | 语义（代码注释） | 定义状态 |
@@ -810,6 +818,7 @@ PASSIVE_META_GRANT的spell_speed=0（不进入连锁），timing_window=1.0（�
 | FIELD_ARCHETYPE_LIMIT | P50-ARCH-1: 字段级场上数量锁（场域状态约束，spell_speed=0） | 见正文 |
 | NAME_ON_FIELD_LIMIT | P50-ARCH-1: 同名在场限制（场域状态约束，spell_speed=0） | 见正文 |
 | CARD_TYPE_ON_FIELD_LIMIT | P50-ARCH-1: 卡片类型在场限制（场域状态约束，spell_speed=0） | 见正文 |
+| INHERENT_SUMMON |  | 见正文 |
 | SUMMON_RULE |  | 见正文 |
 | USE_RESTRICTION |  | 见正文 |
 | USE_FACILITATION |  | 见正文 |
@@ -927,7 +936,8 @@ PASSIVE_META_GRANT的spell_speed=0（不进入连锁），timing_window=1.0（�
 | UNKNOWN | 文本不含任何已知触发条件模式、无 PASSIVE、无 IGNITION、无 ON_* 模式匹配，且非 USE_RESTRICTION / SUMMON_RULE / NAME_TREATED_AS_* 等非效果性声明（P37新增） | **无法解析的回退类型**：此枚举作为 trigger_condition 的最保守回退。触发条件判定流程中，若所有已知模式均未命中，则 fallback 到此类型。触发场景包括：(1) 通常怪兽的风味文本（如"用神圣之力守护弱者..."不含任何触发词）→ 不创建无效 Effect；(2) 极罕见的OCG文本格式变体未被现有正则覆盖 → 标记为 UNKNOWN 保留人工审查；(3) 结构化解析失败的非效果性文本。在 ICP 计分中：若 monster_type==NORMAL → 跳过此 Effect（风味文本是正常现象，不需要纠正）；若 monster_type!=NORMAL → 该 Effect 的 ICP 贡献为 0（保守处理，避免虚构效果价值）。此枚举的引入修复了"风味文本被错误当作空 Effect 处理"的缺口——此前无回退枚举，trigger_condition 判定无明确输出，可能导致空 Effect 的 frequency_restriction 被错误传入其他子系统 |
 | USE_RESTRICTION | "把这张卡作为同调素材的场合，不是[约束]的同调召唤不能使用" / "这张卡不能作为[同调/链接/超量/融合]素材" | **使用方式限制**：怪兽自身的素材使用约束，限制该卡能/不能参与哪种召唤、被用于什么用途。非触发条件、非自肃（不限制玩家整回合行为），而是该卡自身的使用规则。spell_speed = N/A（不进入连锁）。在 §4.3 自肃体系中使用专门的 use_restriction_penalty 建模 |
 | USE_FACILITATION | "这张卡可以作为[数字]只的数量解放" / "这张卡可以当作[数字]只的祭品"（P24新增·G11） / "可以把这张卡当作调整以外的怪兽使用"（P27新增·GAP-2） | **使用方式增益**（P24新增·M2·P27扩展·GAP-2）：怪兽自身带有的被动召唤便利性。两种子类型：(1) **祭品倍化**：该卡被用作上级召唤/仪式召唤/融合召唤素材时，可以作为**多隻**的等效素材对待——映射为 TRIBUTE_SUBSTITUTE_DOUBLE 原子（base_value=1.2，见 §3.2.1 U）；(2) **素材角色翻转**（P27新增）：在同调召唤时，该卡可以临时放弃其 Tuner 身份，充当非调整素材使用——映射为 MATERIAL_ROLE_FLEX 原子（base_value=1.3，见 §3.2.1 V）。这是 USE_RESTRICTION 的镜像概念（正面增益 vs 负面限制）。spell_speed = 0（不进入连锁，自动适用），timing_word = N/A。提取正则：(1) `这张卡可以作为(\d+)只的(数量解放|解放|祭品)` / `这张卡可以当作(\d+)只(的)?(祭品|解放)`；(2) P27新增：`(可以)?把这张卡当作调整(以外)?的怪兽使用` / `(可以)?当作(调整|非调整)怪兽使用`。在 ICP 中分别映射为对应原子，在 ISD 中为 D 中其他同调/上级怪兽提供等效素材供给修正 |
-| SUMMON_RULE | "这张卡用[方式]才能从额外卡组特殊召唤" / "这张卡不能通常召唤。必须用[方式]才能特殊召唤" / "[动作]的场合才能特殊召唤" | **召唤规则/正规出场手续**：不是效果，而是卡片自身的出场规则约束。不进入连锁、不需要发动声明。**P50-FIX-4更新**：SUMMON_RULE不再被完全排除在ICP外——若SUMMON_RULE包含资源成本（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"），该成本通过named_card_summon_cost参与ICP的cost_atom计分（见§3.2.2 COST_BANISH_FROM_DECK_NAMED）和EFF分母计算（见§7 summon_rule_cost）。**P53-FIX-1更新**：扩展判定正则覆盖"[动作]的场合才能特殊召唤"变体（如万物创世龙"解放的场合才能特殊召唤"）——当文本含"不能通常召唤"+"的场合才能特殊召唤"且不含"发动"时→SUMMON_RULE。"场合"在此上下文中不代表触发式效果（整句语义是"只有通过解放满足条件这一途径才能特殊召唤"）。ISD约束保留（见§4.1.2）。spell_speed = 0（不进入连锁）。判定方法：文本含"才能从额外卡组特殊召唤"或"不能通常召唤。必须用"或"不能通常召唤。"+"才能特殊召唤"或"的场合才能特殊召唤"等规则约束模式，且不含"发动""触发"关键词 → SUMMON_RULE |
+| INHERENT_SUMMON | "[动作]的场合才能/可以特殊召唤"（"把对方场上1张陷阱卡送去墓地的场合才能特殊召唤"）/ "把自己墓地1只光属性怪兽除外的场合可以特殊召唤" / "也能在自己场上...重叠来超量召唤" / "也能把N只怪兽解放作召唤" / "做祭品特殊召唤" | **不入连锁的固有召唤效果（Type 2）**：卡片自身的特殊召唤手续，含玩家动作/cost，不进入连锁、不需要发动声明（spell_speed=0）。区别于 SUMMON_RULE（Type 1 纯限制声明，见下）：本触发描述的是"以XX动作/代价为前提的自召"，本身是有效果价值的行为（SS_SELF/SS_FROM 原子正常提取、正常计分 ICP）。因不入连锁，只能被"召唤无效"类卡（神宣/神警）拦截，不能被灰流丽/效果遮蒙者/无限泡影等效果无效拦截 → 比入连锁自召更可靠 → ICP 中 SS 原子 quality 额外 ×1.1 非连锁溢价（见 icp.md）。**P53-FIX-1 语境校正**：原 SUMMON_RULE 判据中"[动作]的场合才能特殊召唤"（万物创世龙"把...解放的场合才能特殊召唤"）归入 INHERENT_SUMMON——"场合"不代表触发式效果（整句语义是"只有通过XX途径才能特殊召唤"），而是固有自召声明。判定分界：召唤句含玩家动作动词（送去墓地|除外|解放|祭品|丢弃|回到手卡|重叠来超量召唤）→ INHERENT_SUMMON；无动作的纯方法限制（"用[方式]才能特殊召唤"/"只能通过[方式]"）→ SUMMON_RULE（Type 1 声明）。ISD 约束见 §4.1.2 / P53-ARCH-9 |
+| SUMMON_RULE | "这张卡用[方式]才能从额外卡组特殊召唤" / "这张卡不能通常召唤。必须用[方式]才能特殊召唤" / "不用[方式]召唤不能特殊召唤" / "只能通过[方式]的特殊召唤" / "用卡的效果才能特殊召唤" | **召唤限制/正规出场手续声明（Type 1）**：纯限制声明，无玩家动作——不是效果、不进入连锁、不需要发动声明。**仅作为声明原子（ceffects[0]）存在**，不生成 row1 效果；ISD（§4.1.2）读 CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD 声明作"禁止替代出场路径"约束。**P50-FIX-4**：SUMMON_RULE 若含资源成本（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"），该成本经 named_card_summon_cost 参与 ICP 的 cost_atom 计分（见§3.2.2 COST_BANISH_FROM_DECK_NAMED）与 EFF 分母（见§7 summon_rule_cost）——此路径在 Type 2（INHERENT_SUMMON）拆分后由其自带 cost 原子承担。spell_speed = 0（不进入连锁）。判定分界：无玩家动作的纯方法限制 → SUMMON_RULE；含动作 → INHERENT_SUMMON |
 | FIELD_ARCHETYPE_LIMIT | "「XX」怪兽在场上只能有N只表侧表示存在" / "「XX」怪兽在场上只能有1只表侧表示存在"（P50新增·ARCH-1） | **P50新增·字段级场上数量锁**：场域状态约束——限制"什么能同时在场"，非玩家行为自肃。与LOCK（限制玩家操作）本质不同。spell_speed=0（永续适用的场域规则，不进入连锁）。提取正则：`「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在`。存入Card.field_slot_limits。在§4.3 FIELD_STATE_CONSTRAINT、§5.6 field_slot_conflict_discount、§4.1.1 same_archetype_field_conflict中联动使用 |
 | PASSIVE_CONDITIONAL_SELF_DESTROY | "没有[条件]的场合这张卡破坏" / "[条件]不存在的场合这张卡破坏"（P50新增·ARCH-1） | **P50新增·状态条件自毁**：环境依赖型持续脆弱性——只要特定游戏状态不满足，C就被规则破坏。区别于ON_DESTROYED（事件触发）：它是在"条件不满足"的持续状态下自动触发的规则破坏（不进入连锁，不可被代破，不可被"不会被效果破坏"免疫）。spell_speed=0（规则破坏，不进入连锁）。存入Card.conditional_self_destruct结构。提取正则：`没有(.+?)表侧表示存在的场合这张卡破坏`。在§6.3 conditional_self_destruct_vul、§3.4.1 conditional_negative_removability中联动使用 |
 | NAME_TREATED_AS_ARCHETYPE | "在规则上也当作「XX」卡使用" | **非效果性规则声明**：该卡在规则上被视为另一个字段的成员。这不是效果，不能被无效化。实际影响：（1）在规则上属于目标字段 → 可被该字段的检索/支援卡触及；（2）可作为仅限该字段召唤的素材。在 ICP 计分中**不参与**原子效果计分；仅在 SYN 的 trait_synergy 中产生字段协同分，以及 SEARCH_ACC 中提升检索可达性。提取后将目标字段追加到 Card.archetypes。spell_speed = 0（不进入连锁）。提取正则：`规则上也当作「([^」]+)」卡使用` |

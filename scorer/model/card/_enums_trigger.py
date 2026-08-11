@@ -87,6 +87,9 @@ class TriggerCondition(Enum):
     # P50-ARCH-1: 卡片类型在场限制（场域状态约束，spell_speed=0）
     CARD_TYPE_ON_FIELD_LIMIT = auto()
     SUMMON_RULE = auto()
+    # Type 2 召唤效果：不入连锁的固有自召（"把XX送去墓地/除外/解放的场合才能特殊召唤"）。
+    # 区别于 SUMMON_RULE（Type 1 纯限制声明）：本触发带玩家动作/cost，原子正常提取计分。
+    INHERENT_SUMMON = auto()
     USE_RESTRICTION = auto()
     USE_FACILITATION = auto()
     NAME_TREATED_AS_ARCHETYPE = auto()
