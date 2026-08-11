@@ -16,6 +16,24 @@ def _rule_ritual(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
 
 @register_rule("召唤规则", 1)
 def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
+    # === Type 2 固有自召（INHERENT_SUMMON）：召唤句含玩家动作/cost → 不入连锁的召唤效果 ===
+    # 判据：动作动词（送去墓地/除外/解放/祭品/丢弃/重叠） + 特殊召唤句式。
+    # 注意顺序：必须在 Type 1 纯限制（SUMMON_RULE）返回之前检测——"不能通常召唤。
+    # 把自己墓地1只光属性怪兽除外才能特殊召唤"同时含"不能通常召唤"+"才能特殊召唤"，
+    # 但动作句应归 INHERENT_SUMMON（原子保留计分），而非被当纯限制剥空。
+    if re.search(r'(?:解放|除外|送去墓地|丢弃|回到手卡|回到卡组)[^。]{0,40}的场合(?:才能|可以)[^。]{0,20}特殊召唤', text):
+        return TC.INHERENT_SUMMON
+    # "做/作祭品特殊召唤"（旧式，无"的场合"）
+    if re.search(r'(?:做|作)祭品[^。，\n]{0,30}特殊召唤', text):
+        return TC.INHERENT_SUMMON
+    # XYZ 叠放变体："也能在自己场上...重叠来超量召唤"
+    if re.search(r'也能[^。]*?重叠来(?:超量|XYZ|エクシーズ)召唤', text):
+        return TC.INHERENT_SUMMON
+    # 解放作召唤变体："也能把N只怪兽解放作召唤"
+    if re.search(r'也能把[^。，\n]*解放[^。，\n]*(?:作召唤|上级召唤)', text):
+        return TC.INHERENT_SUMMON
+
+    # === Type 1 纯限制（SUMMON_RULE）：无玩家动作的方法限制声明 ===
     # PXX-FIX: 特殊召唤怪兽——不能通常召唤 + 把...除外/解放/送去墓地/回到/丢弃 才能特殊召唤
     # 例：巨岩龙(71544954) — "不能通常召唤。把自己墓地存在的岩石族怪兽除外才能特殊召唤。"
     if '不能通常召唤' in text and '才能特殊召唤' in text:
