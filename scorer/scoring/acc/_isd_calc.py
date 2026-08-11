@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_isd_calc — 由 acc.py 拆出"""
 
 
@@ -23,6 +25,7 @@ from scoring.isd_extensions import (
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
+
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, declaration_pairs, ROW_MAIN, ROW_PENDULUM
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from utils import clamp
@@ -45,8 +48,9 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
 
     # 主卡组怪兽
     # P53-ARCH-9: SUMMON_RULE_SELF ISD路径
+    # 2026-08-11 Type2 拆分：主卡组自召怪兽现为 INHERENT_SUMMON 触发；SUMMON_RULE 保留兜底。
     is_summon_rule_self = any(
-        eff.trigger_condition == TriggerCondition.SUMMON_RULE
+        get_trigger_condition(eff) in (TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON)
         for eff in card.ceffects[ROW_MAIN]
     )
     if is_summon_rule_self and has_declaration(card, "CANNOT_NORMAL_SUMMON") and not (card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
@@ -62,7 +66,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         if bool(card.ctype & TYPE_SPIRIT):
             base *= 0.80
         has_ignition_from_hand = any(
-            eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
+            get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND
             for eff in card.ceffects[ROW_MAIN]
         )
         if has_ignition_from_hand:
@@ -123,7 +127,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
     has_self_destruct_on_summon = False
     has_grave_trigger_for_value = False
     for eff in card.ceffects[ROW_MAIN]:
-        if eff.trigger_condition in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
+        if get_trigger_condition(eff) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
             for atom in eff.atoms:
                 if atom.type in ("DESTROY", "DESTROY_MASS") and atom.target_owner.name == "OWN":
                     has_self_destruct_on_summon = True
@@ -132,7 +136,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
                 break
     if has_self_destruct_on_summon:
         for eff in card.ceffects[ROW_MAIN]:
-            if eff.trigger_condition in (
+            if get_trigger_condition(eff) in (
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_SENT_TO_GY,
                 TriggerCondition.ON_DESTROYED_BY_OWN,
@@ -145,7 +149,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         else:
             self_destruct_discount = 0.65
         has_ignition_from_hand = any(
-            eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
+            get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND
             for eff in card.ceffects[ROW_MAIN]
         )
         has_ss_self_from_hand = any(

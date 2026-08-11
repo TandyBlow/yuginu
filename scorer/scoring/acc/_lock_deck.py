@@ -1,7 +1,10 @@
+from model.card import get_trigger_condition
+
 """_lock_deck — 由 acc.py 拆出"""
 
 
 from typing import Dict, List, Optional, Set, Tuple
+
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, declaration_names, ROW_MAIN
 from utils import clamp
 import re
@@ -26,10 +29,10 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
 
     constraint_cost = 0.0
 
-    # 1. 提取SUMMON_RULE中需要的指定卡名
+    # 1. 提取召唤规则（SUMMON_RULE/INHERENT_SUMMON）中需要的指定卡名
     required_cards: Set[str] = set()
     for eff in card.ceffects[ROW_MAIN]:
-        if eff.trigger_condition != TriggerCondition.SUMMON_RULE:
+        if get_trigger_condition(eff) not in (TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON):
             continue
         sr_text = eff.cost_text or ''
         # 从「」中提取卡名
@@ -62,9 +65,9 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
         # 卡位机会成本
         slot_cost = count_in_D * 0.5
 
-        # 出场后永久损失风险：检查SUMMON_RULE成本中是否涉及"除外"该卡名
+        # 出场后永久损失风险：检查召唤规则成本中是否涉及"除外"该卡名
         for eff in card.ceffects[ROW_MAIN]:
-            if eff.trigger_condition != TriggerCondition.SUMMON_RULE:
+            if get_trigger_condition(eff) not in (TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON):
                 continue
             if not eff.cost_text:
                 continue

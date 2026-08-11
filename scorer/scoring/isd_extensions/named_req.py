@@ -1,6 +1,9 @@
+from model.card import get_trigger_condition
+
 """isd_extensions.named_req — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
+
 from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_names, ROW_MAIN
 import re
 
@@ -21,19 +24,19 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
     - target_count == 2 → -0.5
     - target_count >= 3 →  0.0
     """
-    # 仅对SUMMON_RULE怪兽生效
+    # 仅对SUMMON_RULE/INHERENT_SUMMON怪兽生效（2026-08-11 Type2 拆分）
     has_summon_rule = any(
-        eff.trigger_condition == TriggerCondition.SUMMON_RULE
+        get_trigger_condition(eff) in (TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON)
         for eff in card.ceffects[ROW_MAIN]
     )
     if not has_summon_rule:
         return 0.0
 
-    # 从SUMMON_RULE效果的cost中提取指定卡名
+    # 从召唤规则效果的cost中提取指定卡名
     named_cards_from_summon_rule: set[str] = set()
 
     for eff in card.ceffects[ROW_MAIN]:
-        if eff.trigger_condition != TriggerCondition.SUMMON_RULE:
+        if get_trigger_condition(eff) not in (TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON):
             continue
         # 从cost scope中提取EXACT_NAME
         for cost in eff.costs:
