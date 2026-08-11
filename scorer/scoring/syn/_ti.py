@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """_ti — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -6,6 +8,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+
 )
 
 
@@ -27,10 +30,10 @@ def _calc_ti(card, deck):
             continue
         for x_eff in other.ceffects[ROW_MAIN]:
             # §2.4.3: AlternativeTrigger各子选项分别作为独立事件入口
-            if x_eff.alternative_trigger:
-                tc_names = [opt.trigger_condition for opt in x_eff.alternative_trigger.triggers]
+            if get_trigger_decl(x_eff).alternative_trigger:
+                tc_names = [opt.trigger_condition for opt in get_trigger_decl(x_eff).alternative_trigger.triggers]
             else:
-                tc_name = x_eff.trigger_condition.name if hasattr(x_eff.trigger_condition, 'name') else ""
+                tc_name = get_trigger_condition(x_eff).name if hasattr(get_trigger_condition(x_eff), 'name') else ""
                 tc_names = [tc_name]
             for tc_name in tc_names:
                 if not tc_name:
@@ -40,7 +43,7 @@ def _calc_ti(card, deck):
                 # ON_ANY 也是合法触发——COUNTER_PLACE等通用事件→不应跳过
                 if tc_name in {"IGNITION", "IGNITION_FROM_HAND", "IGNITION_FROM_PENDULUM_ZONE",
                                "PASSIVE", "PASSIVE_SUBSTITUTE", "PENDULUM_SCALE_PASSIVE",
-                               "UNKNOWN", "SUMMON_RULE",
+                               "UNKNOWN", "SUMMON_RULE", "INHERENT_SUMMON",
                                "ON_ACTIVATION_CONDITIONAL",
                                "CONDITIONAL_IGNITION_FROM_HAND",
                                "CONDITIONAL_IGNITION_FROM_GY", "CONDITIONAL_IGNITION_FROM_HAND_GY",
@@ -59,7 +62,7 @@ def _calc_ti(card, deck):
                             atom.type,
                             tc_name,
                             atom_scopes=atom.scopes_groups,
-                            trigger_scopes=x_eff.trigger_constraint if hasattr(x_eff, 'trigger_constraint') else None,
+                            trigger_scopes=get_trigger_decl(x_eff).trigger_constraint,
                             destroyed_card_type=getattr(atom, 'destroyed_card_type', ''),
                             atom_source_locations=getattr(atom, 'source_locations', None)
                         )

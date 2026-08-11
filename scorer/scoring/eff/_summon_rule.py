@@ -1,16 +1,25 @@
+from model.card import get_trigger_condition
+
 """_summon_rule — 由 scoring/eff.py 拆出"""
 
 import re
 from typing import Optional
+
 
 from model.card import Card, TriggerCondition, ROW_MAIN
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
 def extract_summon_rule_text(card: Card) -> str:
-    """提取SUMMON_RULE的文本部分"""
+    """提取SUMMON_RULE/INHERENT_SUMMON的文本部分
+
+    2026-08-11 Type1/Type2 拆分后：Type 2（INHERENT_SUMMON）的召唤 cost 文本
+    也计入 EFF 分母（如门之守护神"解放三魔神"）。
+    """
     for eff in card.ceffects[ROW_MAIN]:
-        if eff.trigger_condition == TriggerCondition.SUMMON_RULE:
+        if get_trigger_condition(eff) in (
+            TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON,
+        ):
             return eff.effect_text or ''
     return ''
 

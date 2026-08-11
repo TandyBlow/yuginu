@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_meta_reachability — 由 _meta_value.py 二次拆出"""
 
 from database.card_db import TYPE_MONSTER
@@ -5,6 +7,7 @@ from typing import List
 
 from model.card import (
     Card, Effect, TriggerCondition, ScopeCondition,
+
 )
 
 
@@ -16,7 +19,7 @@ def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
     - IGNITION效果→对方回合无用（只能在己方主要阶段发动）
     - CONDITIONAL_IGNITION_FROM_GY→升级SS2后在对方回合极其有用（墓地阻抗）
     """
-    tc = effect.trigger_condition
+    tc = get_trigger_condition(effect)
     tc_name = tc.name if hasattr(tc, 'name') else str(tc)
 
     # 触发效果被动反应，天然在对方回合有用
@@ -46,7 +49,8 @@ def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
               TriggerCondition.FIELD_ARCHETYPE_LIMIT,
               TriggerCondition.PASSIVE_CONDITIONAL_SELF_DESTROY,
               TriggerCondition.AUTO_APPLY_ON_SUMMON,
-              TriggerCondition.SUMMON_RULE):
+              TriggerCondition.SUMMON_RULE,
+              TriggerCondition.INHERENT_SUMMON):
         return True
 
     # SS2/Quick效果天然对方回合可用
@@ -74,13 +78,13 @@ def calculate_reachability(C: Card, X: Card, affected_scope: List[ScopeCondition
 
     if has_field_loc:
         # 场上reachability：X越易出场越高
-        atk = X.atk or 1500
-        level = X.level or 4
+        atk = X.catk or 1500
+        level = X.clevel or 4
         isd_est = min(10.0, 3.0 + atk / 500.0 + level / 2.0)
         return isd_est / 10.0
     elif has_gy_loc:
         # 墓地reachability：怪兽卡更容易进墓
-        if X.card_type & TYPE_MONSTER:
+        if X.ctype & TYPE_MONSTER:
             return 0.65
         else:
             return 0.30

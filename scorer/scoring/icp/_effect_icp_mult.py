@@ -1,9 +1,12 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """_effect_icp_mult — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 
 from database.card_db import TYPE_MONSTER
 from model.card import (
      TriggerCondition, TimingWord,
+
 )
 from probability_tables import (
     TIMING_WORD, SPELL_SPEED,
@@ -18,14 +21,14 @@ def _compute_effect_multipliers(effect, card):
     freq_mult = _aggregate_frequency(effect, card)
     timing_mult = _get_timing_window(effect, card)
     # §2.4.3: AlternativeTrigger的spell_speed = max(各子选项spell_speed)
-    if effect.alternative_trigger and effect.alternative_trigger.triggers:
-        alt_ss = max(opt.spell_speed for opt in effect.alternative_trigger.triggers)
+    if get_trigger_decl(effect).alternative_trigger and get_trigger_decl(effect).alternative_trigger.triggers:
+        alt_ss = max(opt.spell_speed for opt in get_trigger_decl(effect).alternative_trigger.triggers)
         effective_spell_speed = max(effect.spell_speed, alt_ss)
     else:
         effective_spell_speed = effect.spell_speed
     speed_mult = SPELL_SPEED.get(effective_spell_speed, 1.0)
     # P45-GAP-SURPRISE: 对方回合惊喜/干扰溢价
-    if effective_spell_speed >= 2 and card.card_type & TYPE_MONSTER:
+    if effective_spell_speed >= 2 and card.ctype & TYPE_MONSTER:
         speed_mult *= 1.12  # 怪兽Quick Effect额外溢价
 
     tword_key = "IF"
@@ -33,18 +36,18 @@ def _compute_effect_multipliers(effect, card):
     elif effect.timing_word == TimingWord.AT_THE_MOMENT_OF: tword_key = "AT_THE_MOMENT_OF"
     tword_mult = TIMING_WORD.get(tword_key, 1.0)
     # P51-FIX-2: ON_ATTACK_DECLARED + WHEN → 豁免（攻击宣言是单一事件时点，不会错过）
-    if tword_key == "WHEN" and effect.trigger_condition == TriggerCondition.ON_ATTACK_DECLARED:
+    if tword_key == "WHEN" and get_trigger_condition(effect) == TriggerCondition.ON_ATTACK_DECLARED:
         tword_mult = 1.0
     # §2.4.0.2: ON_TARGETED + WHEN — 子类型拆分WHEN乘数
-    if tword_key == "WHEN" and effect.trigger_condition == TriggerCondition.ON_TARGETED:
-        if hasattr(effect, 'on_targeted_sub_type') and effect.on_targeted_sub_type in ("ATTACK_TARGET", "BOTH"):
+    if tword_key == "WHEN" and get_trigger_condition(effect) == TriggerCondition.ON_TARGETED:
+        if get_trigger_decl(effect).on_targeted_sub_type in ("ATTACK_TARGET", "BOTH"):
             tword_mult = 0.95  # 攻击步骤不可跳过，miss timing概率极低
     # §2.4.1.3: AUTO_APPLY_ON_SUMMON 召唤时自动适用 → timing_word_multiplier=1.0
-    if effect.trigger_condition == TriggerCondition.AUTO_APPLY_ON_SUMMON:
+    if get_trigger_condition(effect) == TriggerCondition.AUTO_APPLY_ON_SUMMON:
         tword_mult = 1.0
     # P30-ISSUE-4: IGNITION 起动效果 timing_word_multiplier 强制 ×1.0
     # IGNITION 类效果无触发时机词(文本不含时场合), 无miss timing风险
-    if effect.trigger_condition in (
+    if get_trigger_condition(effect) in (
         TriggerCondition.IGNITION,
         TriggerCondition.IGNITION_FROM_HAND,
         TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
@@ -68,12 +71,18 @@ def _compute_effect_multipliers(effect, card):
         timing_mult *= 0.70  # 出场方式条件折扣
 
     # PASSIVE_SUBSTITUTE 特殊处理
-    if effect.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
+    if get_trigger_condition(effect) == TriggerCondition.PASSIVE_SUBSTITUTE:
         timing_mult = 1.0  # 代破始终适用
         speed_mult = 1.0
+    # 2026-08-11 Type2 非连锁自召溢价：INHERENT_SUMMON 不入连锁，只能被"召唤无效"类
+    # （神宣/神警）拦截，不能被效果无效（灰流丽/泡影/遮蒙）拦截 → 比入连锁自召更可靠
+    # → 含 SS 自召原子的固有召唤效果 timing ×1.1（"非连锁自招 > 连锁自招"）。
+    if (get_trigger_condition(effect) == TriggerCondition.INHERENT_SUMMON
+            and any(a.type and a.type.startswith("SS_") for a in effect.atoms)):
+        timing_mult *= 1.1
     # IGNITION型效果：怪兽被召唤后可立即发动，对手战破无法阻止
     igniton_vul_exemption = (
-        effect.trigger_condition in (
+        get_trigger_condition(effect) in (
             TriggerCondition.IGNITION, TriggerCondition.IGNITION_FROM_HAND,
             TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
             TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
@@ -82,16 +91,16 @@ def _compute_effect_multipliers(effect, card):
             TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
             TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE,
         )
-        and effect.compound_trigger is None  # 无CompoundTrigger（无需存活到特定阶段）
+        and get_trigger_decl(effect).compound_trigger is None  # 无CompoundTrigger（无需存活到特定阶段）
     )
     if igniton_vul_exemption:
         # 场上生存性维度惩罚归零
         speed_mult = max(speed_mult, 1.0)  # 不受VUL低值的speed折扣
 
     # P56-ARCH-2/FIX-7: TriggerSubject timing_window修正
-    if effect.trigger_subject is not None:
+    if get_trigger_decl(effect).trigger_subject is not None:
         from probability_tables import TRIGGER_SUBJECT_TIMING_MODIFIERS
-        subj_key = effect.trigger_subject.name if hasattr(effect.trigger_subject, 'name') else str(effect.trigger_subject)
+        subj_key = get_trigger_decl(effect).trigger_subject.name if hasattr(get_trigger_decl(effect).trigger_subject, 'name') else str(get_trigger_decl(effect).trigger_subject)
         timing_mult *= TRIGGER_SUBJECT_TIMING_MODIFIERS.get(subj_key, 1.0)
     # 当触发条件是PASSIVE（或连续型PASSIVE变体）时，timing_window应受C自身VUL影响
     # C越脆弱，PASSIVE效果的有效持续时间越短
@@ -102,9 +111,9 @@ def _compute_effect_multipliers(effect, card):
         TriggerCondition.PASSIVE_META_GRANT,
         TriggerCondition.PENDULUM_SCALE_PASSIVE,
     })
-    if effect.trigger_condition in _passive_vul_triggers:
+    if get_trigger_condition(effect) in _passive_vul_triggers:
         # 估算VUL因子——基于ATK粗略估算（避免循环依赖）
-        atk = card.atk or 1500
+        atk = card.catk or 1500
         if atk >= 3000: vul_factor = 0.95
         elif atk >= 2500: vul_factor = 0.90
         elif atk >= 2000: vul_factor = 0.80

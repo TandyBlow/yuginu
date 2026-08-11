@@ -100,6 +100,9 @@ TIMING_WINDOW: dict[str, float] = {
     # AUTO_APPLY_FLAG_THEN_TRIGGER: 复合触发（一级事件标记+二级阶段触发）
     # 基础值1.0，实际窗口由CompoundTrigger复合概率在ICP中计算
     "AUTO_APPLY_FLAG_THEN_TRIGGER": 1.0,
+    # 2026-08-11 Type2 INHERENT_SUMMON: 不入连锁固有自召——随玩家意愿（同IGNITION）触发，
+    # 出场条件可行性由 ISD 建模；ICP 的时机窗口=1.0。非连锁溢价（×1.1）见 _effect_icp_mult。
+    "INHERENT_SUMMON": 1.0,
 }
 
 # ===== §3.2.1 I FLOATING 遗言专属触发概率 =====

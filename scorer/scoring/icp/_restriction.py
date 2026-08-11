@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_restriction — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 import re
@@ -5,6 +7,7 @@ from typing import List, Optional
 
 from model.card import (
     Card, Effect, TriggerCondition, CostAtom, ROW_MAIN,
+
 )
 
 
@@ -20,7 +23,7 @@ def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
     from probability_tables import DURATION_MODIFIERS
     total_penalty = 0.0
     for effect in card.ceffects[ROW_MAIN]:
-        if effect.trigger_condition != TriggerCondition.USE_RESTRICTION:
+        if get_trigger_condition(effect) != TriggerCondition.USE_RESTRICTION:
             continue
         text = effect.effect_text
         # 禁止型: 卡牌不能被用作某种素材
@@ -37,8 +40,8 @@ def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
                 if other.cname == card.cname:
                     continue
                 for o_eff in other.ceffects[ROW_MAIN]:
-                    tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, 'name') else ''
-                    if tc_name in ("SUMMON_RULE", "RITUAL_CONDITION"):
+                    tc_name = get_trigger_condition(o_eff).name if hasattr(get_trigger_condition(o_eff), 'name') else ''
+                    if tc_name in ("SUMMON_RULE", "INHERENT_SUMMON", "RITUAL_CONDITION"):
                         continue
                     # 检查other是否可能使用C作为素材
                     if any(a.type in ("SS_FROM_EXTRA_DECK", "FUSION_SUMMON", "SYNCHRO_SUMMON", "XYZ_SUMMON", "LINK_SUMMON")
@@ -60,7 +63,7 @@ def _resource_conversion_bonus(card: Card) -> float:
     has_self_destruct = False
     has_grave_trigger = False
     for eff in card.ceffects[ROW_MAIN]:
-        tc_name = eff.trigger_condition.name if hasattr(eff.trigger_condition, 'name') else ""
+        tc_name = get_trigger_condition(eff).name if hasattr(get_trigger_condition(eff), 'name') else ""
         if tc_name in ("ON_SUMMON", "ON_NORMAL_SUMMON"):
             if any(a.type == "DESTROY" for a in eff.atoms) and eff.is_mandatory:
                 has_self_destruct = True
@@ -72,7 +75,7 @@ def _resource_conversion_bonus(card: Card) -> float:
         output_value = sum(
             sum(a.base_value for a in eff.atoms if not a.is_multiplier)
             for eff in card.ceffects[ROW_MAIN]
-            if eff.trigger_condition.name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
+            if get_trigger_condition(eff).name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
         )
         net_efficiency = output_value / max(input_cost, 0.5)
         if net_efficiency >= 2.0:
@@ -120,13 +123,13 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
             if a.type == 'SELF_BEHAVIOR_RESTRICTION':
                 for j, ej in enumerate(card.ceffects[ROW_MAIN]):
                     if i == j: continue
-                    if ej.trigger_condition.name == 'ON_ATTACK_DECLARED':
+                    if get_trigger_condition(ej).name == 'ON_ATTACK_DECLARED':
                         penalty += 0.15
             # NEGATIVE_AURA（不能攻击）→同样封锁攻击触发
             if a.type == 'NEGATIVE_AURA':
                 for j, ej in enumerate(card.ceffects[ROW_MAIN]):
                     if i == j: continue
-                    if ej.trigger_condition.name == 'ON_ATTACK_DECLARED':
+                    if get_trigger_condition(ej).name == 'ON_ATTACK_DECLARED':
                         penalty += 0.2
 
         # ===== 模式2: 不能发动效果→ON_*触发失效 =====
@@ -139,14 +142,14 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
         if has_activation_lock:
             for j, ej in enumerate(card.ceffects[ROW_MAIN]):
                 if i == j: continue
-                if ej.trigger_condition.name in blocked_effect_triggers:
+                if get_trigger_condition(ej).name in blocked_effect_triggers:
                     penalty += 0.30
         # 额外检测: SELF_BEHAVIOR_RESTRICTION涉及'不能发动效果'变体（sub_type=SELF_CANNOT_ACTIVATE）
         for a in ei.atoms:
             if a.type == 'SELF_BEHAVIOR_RESTRICTION' and a.sub_type == 'SELF_CANNOT_ACTIVATE':
                 for j, ej in enumerate(card.ceffects[ROW_MAIN]):
                     if i == j: continue
-                    if ej.trigger_condition.name in blocked_effect_triggers:
+                    if get_trigger_condition(ej).name in blocked_effect_triggers:
                         penalty += 0.25
 
         # ===== 模式3: 召唤限制→召唤触发失效 =====
@@ -156,7 +159,7 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
         if has_summon_lock:
             for j, ej in enumerate(card.ceffects[ROW_MAIN]):
                 if i == j: continue
-                if ej.trigger_condition.name in blocked_summon_triggers:
+                if get_trigger_condition(ej).name in blocked_summon_triggers:
                     penalty += 0.40  # 召唤方式被封锁→完全无法触发
     return min(penalty, 1.0)
 
