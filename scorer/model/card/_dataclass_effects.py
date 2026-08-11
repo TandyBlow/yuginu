@@ -114,7 +114,8 @@ class Effect:
     trigger_constraint: Optional[TriggerConstraint] = None
     timing_word: TimingWord = TimingWord.IF
     targets_how: TargetType = TargetType.NOT_APPLICABLE
-    frequency_restriction: FrequencyRestriction = FrequencyRestriction.NO_RESTRICTION
+    # 频率声明临时槽（解析期中间量，末端同步为 FREQUENCY_RESTRICTION 原子；None=NO_RESTRICTION）
+    _freq_decl: Optional[FrequencyRestriction] = field(default=None, init=False, repr=False)
     is_one_time_use: bool = False
     triggered_passive: bool = False
     self_lock: list[Lock] = field(default_factory=list)
@@ -133,8 +134,8 @@ class Effect:
     conditional_enhancement: Optional[ConditionalEffectAmplification] = None
     # P55-ARCH-2: 条件性增强的原始condition文本（用于后续原子重新解析）
     amplification_original_text: str = ""
-    # P54-FIX-5: 共享OPT标记
-    shared_opt_group: Optional[int] = None  # 共享OPT的编号组
+    # P54-FIX-5: 共享OPT组id临时槽（解析期中间量，同步为原子 shared_effect_ids）
+    _shared_opt_group_id: Optional[int] = field(default=None, init=False, repr=False)
     # §2.5 spec对齐: 聚合模式（SUM / MAX_IN_GROUP）
     aggregation_mode: str = ""  # ""=默认求和, "MAX_IN_GROUP"=组内取max
     # P54-FIX-7: PASSIVE_META_GRANT检测

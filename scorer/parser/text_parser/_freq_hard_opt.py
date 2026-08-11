@@ -66,7 +66,7 @@ def _extract_selective_hard_opt(text: str) -> Dict[int, FrequencyRestriction]:
 
 def _apply_selective_hard_opt(effects: List[Effect], selective_map: Dict[int, FrequencyRestriction]):
     """将选择性HARD_OPT应用到对应编号的效果
-    P54-FIX-5: 同时设置shared_opt_group
+    P54-FIX-5: 同时设置_shared_opt_group_id（临时槽，末端同步为原子 shared_effect_ids）
     """
     if not selective_map:
         return
@@ -79,8 +79,8 @@ def _apply_selective_hard_opt(effects: List[Effect], selective_map: Dict[int, Fr
         if eff.id in selective_map:
             freq = selective_map[eff.id]
             if freq == FrequencyRestriction.SHARED_OPT:
-                eff.frequency_restriction = FrequencyRestriction.SHARED_OPT
+                eff._freq_decl = FrequencyRestriction.SHARED_OPT
                 if shared_group_id is not None:
-                    eff.shared_opt_group = shared_group_id
+                    eff._shared_opt_group_id = shared_group_id
             else:
-                eff.frequency_restriction = freq
+                eff._freq_decl = freq

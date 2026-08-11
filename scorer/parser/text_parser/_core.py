@@ -135,23 +135,24 @@ def _segment_effect_text(card: Card, text: str) -> List[Effect]:
     # Fix A: 补卡级 USE_RESTRICTION 声明(§2.4.1.5 行1412)
     effects = _extract_cardlevel_use_restriction(card, effects)
 
-    # 频率限制字段 → 乘数原子同步（2026-08-11：Effect.frequency_restriction 迁移为 FREQUENCY_RESTRICTION 原子）。
+    # 频率声明临时槽 → 乘数原子同步（2026-08-11：Effect.frequency_restriction 字段迁移为 FREQUENCY_RESTRICTION 原子）。
     # 覆盖三条设置路径：frequency() 逐效果判定 / _parse_choose_one 强制 CHOOSE_ONE / _apply_selective_hard_opt 选择性声明。
-    # NO_RESTRICTION 不建原子（= ×2.0 默认乘数，由 _aggregate_frequency 兜底）。
+    # None / NO_RESTRICTION 不建原子（= ×2.0 默认乘数，由 _aggregate_frequency 兜底）。
     _shared_groups: Dict[int, list[int]] = {}
     for eff in effects:
-        if eff.frequency_restriction == FrequencyRestriction.SHARED_OPT and eff.shared_opt_group is not None:
-            _shared_groups.setdefault(eff.shared_opt_group, []).append(eff.id)
+        if eff._freq_decl == FrequencyRestriction.SHARED_OPT and eff._shared_opt_group_id is not None:
+            _shared_groups.setdefault(eff._shared_opt_group_id, []).append(eff.id)
     for eff in effects:
-        if eff.frequency_restriction == FrequencyRestriction.NO_RESTRICTION:
+        _freq = eff._freq_decl
+        if _freq is None or _freq == FrequencyRestriction.NO_RESTRICTION:
             continue
         shared_ids: list[int] = []
-        if eff.frequency_restriction == FrequencyRestriction.SHARED_OPT and eff.shared_opt_group is not None:
-            shared_ids = sorted(_shared_groups.get(eff.shared_opt_group, []))
+        if _freq == FrequencyRestriction.SHARED_OPT and eff._shared_opt_group_id is not None:
+            shared_ids = sorted(_shared_groups.get(eff._shared_opt_group_id, []))
         eff.atoms.append(AtomEffect(
             type="FREQUENCY_RESTRICTION",
-            base_value=FREQUENCY.get(eff.frequency_restriction.name, 2.0),
-            declaration_payload=eff.frequency_restriction,
+            base_value=FREQUENCY.get(_freq.name, 2.0),
+            declaration_payload=_freq,
             is_multiplier=True,
             shared_effect_ids=shared_ids,
         ))

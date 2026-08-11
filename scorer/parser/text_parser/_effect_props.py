@@ -29,11 +29,9 @@ def _apply_effect_props(eff: Effect, card: Card, text: str, eid: int) -> None:
     eff.timing_word = timing_word(text)
     eff.is_mandatory = is_mandatory(text, eff.trigger_condition)
     eff.is_quick_effect = is_quick_effect(text)
-    eff.frequency_restriction = frequency(text, card)
+    eff._freq_decl = frequency(text, card)
 
-    if eff.frequency_restriction in (
-        FrequencyRestriction.ONE_TIME_USE,
-    ):
+    if eff._freq_decl == FrequencyRestriction.ONE_TIME_USE:
         eff.is_one_time_use = True
 
     # P5-FIX: 效果自身抗性——"这个效果不会被无效化" / "this effect cannot be negated"
@@ -109,5 +107,5 @@ def _apply_effect_props(eff: Effect, card: Card, text: str, eid: int) -> None:
                 from model.card import TriggerConstraint as TC
                 eff.trigger_constraint = TC(
                     constraint_type='TRIGGER_SOURCE_SCOPE',
-                    scope=ScopeCondition(scope_type='EXACT_NAME', value=card.name)
+                    scope=ScopeCondition(scope_type='EXACT_NAME', value=card.cname)
                 )
