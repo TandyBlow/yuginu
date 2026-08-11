@@ -64,3 +64,25 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **行为变化（decl-exclusion）**：扁平时代声明 Effect（id=0，trigger=RITUAL_CONDITION，含 CANNOT_NORMAL_SUMMON / RITUAL_SPELL_REQUIRED / NAME_REFERENCE / FIELD_REFERENCE 等声明原子）混在扁平 `ceffects` 里，被所有泛用效果循环当效果消费；2D 后行0单独隔离，泛用循环不再消费声明原子。
 - **裁决**：用户确认接受 decl-exclusion 为设计行为——声明原子是卡级声明（经 `model/card/_declaration_access.py` 专门接口读取），不是效果。等价性门 34 处漂移（声明卡 syn/eff/roles 变化，如法理守护者获 GenericMaterialFodder）纳入新基线，不视为回归。
 - **已知边界**：`demand_driven_accessibility_bonus`（ACC 仪式魔法需求）曾靠泛用循环匹配 `RITUAL_SPELL_REQUIRED` 声明的 EXACT_NAME scope（+0.3），decl-exclusion 后该信号丢失。用户裁决"不处理"；如需仪式需求信号，应经 `_declaration_access` 显式接入（未实施，留待）。
+
+## trigger 触发族 → 每枚举一个原子类型（2026-08-11）
+
+- **决策**：`Effect.trigger_condition`（及触发家族 compound_trigger / alternative_trigger / alt_largest_window_enum / trigger_constraint / trigger_subject / on_targeted_sub_type）迁移为 `Effect.atoms` 里的一个 `TRIGGER_<NAME>` 原子。目标：统一表示、消灭「字段 vs 原子」双轨。用户裁定「统一表示·消灭双轨」+「每枚举一个原子类型」+「折整个触发族」。
+- **表示**：原子类型 = `"TRIGGER_" + TriggerCondition.name`（普通字符串，不进 `AtomType` 枚举——该枚举全库无引用、非权威）。98 条 `AtomSpec(base=0, category="trigger", produces_events=[])` 入 `registry/atom_catalog/_data_d.py`（必须进 catalog：`icp/_effect_icp_atoms.py:30` 直接索引 `ATOM_BASE_VALUES[atom.type]`）。
+- **payload**：`TriggerDecl`（compound_trigger / alternative_trigger / alt_largest_window_enum / trigger_constraint / trigger_subject / on_targeted_sub_type）。主枚举编码在原子类型名（单真源），不进 payload。
+- **UNKNOWN → 不建原子**：强欲之壶(55144522) 实测 trigger=`IGNITION`（普通魔法发动归 IGNITION 型，非 UNKNOWN）；UNKNOWN 只留给真正无触发机制的效果（永续/状态类）。`get_trigger_condition(eff)` 无原子返回 UNKNOWN 兜底。
+- **分类标签**：`AtomEffect.category`（trigger/frequency/declaration/动作细类）+ `AtomEffect.is_meta`（元数据原子标记，所有 base_value 求和站点跳过）。修复了 `_declaration.py`「docstring 宣称 category=declaration 但代码未设置」的漂移。
+- **读入口**：`model/card/_trigger_access.py`（get_trigger_condition / get_trigger_decl 空安全返回空 TriggerDecl / has_trigger / get_trigger_atom）。下游表（TIMING_WINDOW_MULTIPLIER / TI_TRIGGER_PROBABILITY / _ATOM_TO_TRIGGER_MAP / event_dependency_map）仍按枚举名 key，零改动。
+- **迁移路径**：三阶段。Phase A 模型建原子双轨并行等值校验（TRIGGER 原子 == 公共字段，全池 0 mismatch）；Phase B 消费方 349+131 处改读 helper（refactor_equiv 零漂移）；Phase C 删公共字段、解析路径改解析期私有槽 `_trigger_decl`（freq 模板）、框架文档同步（parser.md §2.4 / syn.md §5.2 / icp.md / acc.md / constants.md / mat.md）。
+- **消费方已知语义点**：`opt.trigger_condition`（TriggerOption 字符串字段）不迁移；`hasattr(effect, 'trigger_constraint'/'on_targeted_sub_type')` 守卫在 Phase C 删字段后失效需清。`text_parser.py.bak`（49 处死引用）已删（git 可恢复）。
+
+## cost 归属重迁移（2026-08-12，P56 后续）
+
+- **背景**：cost 的四维分家被混淆。旧态：base cost 扣在 ICP（§3.4.5 `_calculate_cost_penalty`，含 availability 因子）；EFF 分子把 ICP 已扣的 cost 加回（`icp_cost_total`），分母再加 `conditional_cost_penalty = base×(1−availability)`（P52-FIX-5）；ACC 的 `detect_cost_precondition`（P52-FIX-7）只对 4 种 cost（TRIBUTE/DESTROY_OWN/SEND_CONTINUOUS_ST/TRIBUTE_THRESHOLD）用手拍密度分档。同一"供不供得起"信号被 ICP/ACC/EFF 三处各算一遍。
+- **裁决（用户拍板）**：① cost 卡差进 EFF 分子（有符号，正收益 cost 待定）；② availability 统一进 ACC（deck-derived count 替代手写分档）；③ 权重不动；④ 正收益 cost 之后再说。
+- **落地（commit f3afe4d / 3d0cfb2 / f999839）**：
+  - ICP 不再扣 cost：`_effect_icp_core.py` 删 `_accumulate_costs_icp`；`_core.py` 删 `icp_cost_total`；删 `_dataclass_card.icp_cost_total`。
+  - EFF 分子 = ICP_raw（纯动作价值）+ Σ `_cost_card_advantage`（=`_calculate_cost_penalty` 去 availability 因子，有符号负值）；分母删 `conditional_cost_penalty`（availability 归 ACC）；删 `_cost_availability.py`/`_common.py` 死链路。
+  - ACC `detect_cost_precondition` 统一分支：`penalty = Σ |base| × (1 − availability)`，`availability = deckbuilding × gameplay`；`recompute_deckbuilding_availability_from_deck` 扩到 scope 型 cost（`min(1, count/3)`）。删 4 个 per-type 特化分支。
+- **量化影响**（全池 14810 + 7 deck）：ICP 排序 Spearman 0.996、EFF 0.98；7 deck deck_total 排序 base vs A 完全一致；能玩-垃圾 gap +3.3 保留。权重稀释：availability 进 ACC（COND 权重 0.20）后其在 deck_total 的影响力约为旧 ICP 路径的 1/8——用户接受（权重不动）。
+- **已知边界**：正收益 cost 无数据源（`_COST_PENALTIES` 全负，synergy_rebate 只能打折不翻正）；`scope_driven_named_card_requirement`（P56-FIX-4，效果指名卡依赖）独立存活，与 cost availability 有潜在重叠未并。

@@ -9,18 +9,19 @@
 ## 七、D₅：性价比（Efficiency, EFF）
 
 ```
-# ICP_raw 中已扣费用（cost_atom 为负值），需从分母中剔除以避免双重扣分
-# 以下是在 ICP_raw 中已体现的费用类型（已在 §3.2.2 中作为 cost_atom 扣分）：
-#   COST_DISCARD, COST_TRIBUTE, COST_LP, COST_DESTROY_SELF, COST_BANISH_SELF,
-#   COST_DETACH_XYZ_MATERIAL 等（全部 §3.2.2 O 节枚举的费用类型）
-# 以下是在 ICP_raw 中未体现的成本（需在分母中体现）：
-#   - 通召权占用（requires_normal_summon）
+# ⚠️ 2026-08-12 归属迁移（decisions.md「cost 归属重迁移」）：cost 已从 ICP 移出——
+# ICP_raw 是纯动作价值（不扣 cost）；cost 卡差在此进分子；availability 归 ACC（§4）。
+# 因此不再需要「剔除 ICP 中已扣的 cost」这一步。
+
+# cost 卡差 = Σ _calculate_cost_penalty(cost)（去 availability 因子，有符号，多为负）
+cost_advantage = Σ(cost 卡差)   # 见 scoring/icp/_cost.py:_sum_cost_card_advantage
+
+raw_benefit = ICP_raw + cost_advantage   # 净卡差（动作价值 + cost 卡差）
+
+# 以下成本在分母中体现（ICP 未覆盖的）：
 #   - 自肃惩罚（lock_penalty_normalized）
 #   - 基础卡位机会成本（1 张卡位）
-
-ICP_raw_ex_cost = ICP_raw - Σ(cost_atom.value)  # 剔除已在 ICP 中扣分的费用
-
-raw_benefit = ICP_raw_ex_cost  # 使用剔除费用后的纯收益作为分子
+#   - summon_rule_cost / 留存成本 / 祭品成本 / stat/额外卡组卡位 等（见下方）
 
 # === 延迟收益折现（P13修复）===
 # 当卡片的主要正收益来自延迟效果（如遗言/复合延迟触发/结束阶段触发），
@@ -38,22 +39,13 @@ for each effect in parsed_C.effects:
 raw_benefit *= delay_discount  # 对包含延迟收益的卡的整体收益打折
 
 raw_cost = 1  # 基础机会成本（1 张卡位）
-    + (1.0 if C.requires_normal_summon else 0)  # 通召权占用
-    # === P52-FIX-5·conditional_cost_penalty（成本可实现性折扣·EFF分母）===
-    # 核心洞察："从手卡丢弃1张卡"的成本几乎总是可支付的（手上有卡即可），
-    # 而"从场上送1张特定类型的卡"的成本不是随时可支付的（需要场上恰好有且愿意牺牲）。
-    # 后者的成本在EFF中应有更大的分母权重。
-    #
-    # conditional_cost_penalty = Σ(cost_effective × (1 - availability_factor))
-    # 其中availability_factor从CostAtom.scope_constraints（§3.2.2 P52-FIX-3/10）计算
-    + (calculate_conditional_cost_penalty(C, D))
+    # === 2026-08-12：conditional_cost_penalty（P52-FIX-5）已移除 ===
+    # availability 归 ACC（§4 detect_cost_precondition 统一分支），cost 卡差已进分子，
+    # EFF 分母不再重复计。旧式 conditional_cost_penalty = Σ(base × (1 - availability_factor)) 废止。
     # === P50-FIX-4·summon_rule_cost（SUMMON_RULE的成本参与EFF计算）===
     # SUMMON_RULE中的资源消耗（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"）
     # 不再被完全排除——其cost纳入EFF分母，反映"出场代价"
     + (calculate_summon_rule_cost(C, D) if C有SUMMON_RULE且含资源成本 else 0)
-    # === 通召权判定修正（P15修复）===
-    # 灵摆怪兽可通过放置到灵摆区出场（不占通召权），故 requires_normal_summon = False
-    # 若有 IGNITION_FROM_HAND / SS_SELF_FROM_HAND / PENDULUM_PLACEMENT 中任一 → False
     + lock_penalty_normalized  # 来自 4.3 的自肃惩罚，归一化到 0~3
     + (0.5 if C.is_one_time_use else 0)  # 一次性使用机会成本
     + trap_retention_cost  # 陷阱卡手卡留存成本（见下）
@@ -65,7 +57,7 @@ raw_cost = 1  # 基础机会成本（1 张卡位）
     # 此修复引入"stat机会成本"——用同一张卡位和通召权召唤500 ATK的怪兽，
     # 机会成本远高于召唤2000 ATK的怪兽（这笔通召权"本可以"用于更强者）。
     # 仅对通常怪兽生效（效果怪兽有效果加分，不适用此惩罚）。
-    + (calculate_stat_opportunity_cost(C) if C.monster_type == NORMAL and C.requires_normal_summon and C.level <= 4 else 0)
+    + (calculate_stat_opportunity_cost(C) if C.monster_type == NORMAL and C.level <= 4 else 0)
     # === 额外卡组卡位成本（P22修复·泛用性分化）===
     # 额外卡组上限 15 张，每个卡位竞争激烈。主卡组上限 40~60 张（1额外卡位≈2.5主卡位）
     # P22修复：根据素材泛用性区分卡位成本——泛用额外怪兽（多卡组可用）的机会成本低于专用件
@@ -212,8 +204,12 @@ def calculate_stat_opportunity_cost(C):
 
 ```
 tribute_cost_for_normal_summon = 0
-if C.card_type == MONSTER and C.requires_normal_summon and not C.monster_type == LINK:
-    if C.level >= 10:
+# 判据（现场推导，不依赖Card字段）：怪兽 且 非仪式/融合/同调/超量/链接 且 Lv5+ 且 无自跳效果
+#   （IGNITION_FROM_HAND 触发 / SS_SELF_* 原子 → 可自身特召出场，不依赖祭品通召）
+if C.card_type == MONSTER and C.monster_type not in {RITUAL, FUSION, SYNCHRO, XYZ, LINK}:
+    if C 含 IGNITION_FROM_HAND 触发 或 C 含 SS_SELF_* 原子:
+        tribute_cost_for_normal_summon = 0    # 可自跳出场，无祭品负担
+    elif C.level >= 10:
         tribute_cost_for_normal_summon = 3.0  # 需要 3 只祭品（神属性）
     elif C.level >= 7:
         tribute_cost_for_normal_summon = 2.0  # 需要 2 只祭品
@@ -221,7 +217,7 @@ if C.card_type == MONSTER and C.requires_normal_summon and not C.monster_type ==
         tribute_cost_for_normal_summon = 1.0  # 需要 1 只祭品
     else:
         tribute_cost_for_normal_summon = 0    # Lv1~4，无需祭品
-    
+
     # 若有祭品倍化效果（USE_FACILITATION / TRIBUTE_SUBSTITUTE_DOUBLE）→ 成本减半
     if C 有 TRIBUTE_SUBSTITUTE_DOUBLE 原子:
         tribute_cost_for_normal_summon *= 0.5

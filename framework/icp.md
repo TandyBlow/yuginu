@@ -1,5 +1,9 @@
 # ICP：单卡强度（Individual Card Power）
 
+> **2026-08-11 表示说明**：本文中 `Effect.trigger_condition` / `trigger_constraint` 等字段名均指
+> 效果的触发条件，代码中已迁移为 `TRIGGER_<NAME>` 原子（`Effect.atoms`，payload `TriggerDecl`），
+> 经 `get_trigger_condition` / `get_trigger_decl` 读取。下游表（`TIMING_WINDOW` / 触发概率）仍按枚举名 key，零改动。
+
 ## 0. 总览
 
 ### 0.1 一句话
@@ -256,6 +260,7 @@ opponent_zone_preference = {
 - source 含 **HAND** 的原子（SS_FROM_HAND 等）：SPATIAL 只影响放置位置、不影响"能否找到目标" → quality **×1.25** 宽松修正（如 LINKED_ZONE 0.65 → 0.8125）。
 - source 含 **DECK** 的原子（SS_FROM_DECK/SEARCH）：空间约束叠加在目标池约束上 → 保持原值。
 - **主动效果**（spell_speed≥1 且非离场触发）：发动前提已被 ISD 惩罚过 → quality **×1.15** 修正，避免重复扣。
+- **非连锁固有自召溢价**（2026-08-11 Type2 INHERENT_SUMMON）：不入连锁的固有自召（"把XX除外/解放/送去墓地的场合才能/可以特殊召唤"）只能被"召唤无效"类（神宣/神警）拦截、不能被效果无效（灰流丽/泡影/遮蒙）拦截 → 比入连锁自召更可靠 → 含 SS_* 原子的 INHERENT_SUMMON 效果 timing **×1.1**（"非连锁自招 > 连锁自招"，见 §2.4.1.2）。TIMING_WINDOW 中 INHERENT_SUMMON=1.0（随玩家意愿，同 IGNITION；出场条件可行性由 ISD 建模）。
 
 提取正则：
 ```
@@ -4683,9 +4688,11 @@ NORMAL_MONSTER_ICP = clamp(2.5 + 1.205, 0, 10)
 
 #### 3.4.5.1 成本二维修正模型（Cost 2D Model·P52新增·ARCH-1）
 
-> **设计目的**：旧版成本模型仅使用一维标量`cost_atom.value = base_penalty × quantity`，不考虑成本的两个关键维度——(1) **可实现性**(availability_factor)：该成本载体在场上的可得概率；(2) **协同潜力**(synergy_rebate)：该成本动作可触发D中其他卡的正面效果（通过cost TI桥接§5.2）。二维模型将成本从纯"减法"扩展为"条件性减法+潜在协同回补"。
+> **⚠️ 2026-08-12 归属迁移（见 decisions.md「cost 归属重迁移」）**：cost 的 base 扣减已**从 ICP 移出**，成为 EFF 分子的"cost 卡差"（有符号）；availability_factor（deckbuilding × gameplay）**移入 ACC**（§4 `detect_cost_precondition` 统一分支）。本节保留 P52 二维成本模型的历史设计说明，但 **availability_factor 不再在 ICP 中乘入**——ICP 只算动作价值，cost 的卡差由 EFF 计，供不供得起由 ACC 计。
 
-**cost_effective公式**：
+> **设计目的（历史）**：旧版成本模型仅使用一维标量`cost_atom.value = base_penalty × quantity`，不考虑成本的两个关键维度——(1) **可实现性**(availability_factor)：该成本载体在场上的可得概率；(2) **协同潜力**(synergy_rebate)：该成本动作可触发D中其他卡的正面效果（通过cost TI桥接§5.2）。二维模型将成本从纯"减法"扩展为"条件性减法+潜在协同回补"。
+
+**cost_effective公式（历史 ICP 版，已迁出）**：
 
 ```python
 def calculate_cost_effective(cost_atom, C, D):
@@ -4698,7 +4705,7 @@ def calculate_cost_effective(cost_atom, C, D):
     2. condition_rarity_penalty：成本目标的scope约束产生的可选池缩小惩罚
     3. synergy_rebate：成本→TI协同的"回血"比例（∈[0, 0.40]）
     4. availability_factor：成本载体可得性 = deckbuilding_availability × gameplay_availability
-       （P56-FIX-1 分层，直接乘入，见代码 _calculate_cost_penalty）
+       （P56-FIX-1 分层——2026-08-12 起该因子不再在 ICP 乘入，归 ACC §4）
     """
     base = abs(cost_atom.base_value)  # 取绝对值
     
@@ -4886,6 +4893,8 @@ base_cost = -2.0 × N × converge_factor
 # 对"ATK+DEF合计≥10000"：需场上怪兽满足高数值条件→额外折扣
 availability_factor = 0.85 × (min(1.0, N / max(1, D中平均场上怪兽数)))
 
+# ⚠️ 2026-08-12 起为历史公式：availability_factor 不再在 ICP 乘入（已归 ACC §4），
+# cost_effective 的该值成为 EFF 分子 cost 卡差（去 availability 因子，见 decisions.md）。
 cost_effective = base_cost × (1 + condition_rarity_penalty) × (1 - synergy_rebate) × availability_factor
 # condition_rarity_penalty 反映"需要特定数值条件"的额外难度
 # 默认 condition_rarity_penalty = 0.15 + 0.05 × floor(N/2)
@@ -5200,7 +5209,7 @@ DEFAULT_LOCATION_PROBS = {
 - conditional_ICP：2.8+5.0×0.55=5.55（D含3张"融合"时的条件价值）
 - 若D含0张"融合"→p_available=0→conditional_ICP回到standalone_ICP=2.8
 
-此模型使框架能输出两种评分：独立价值（standalone→不加任何外部假设时该卡的最小价值）和条件价值（conditional→给定D中指名卡密度时的最优估计）。让玩家根据自身卡组做出选择。与P56-FIX-1的deckbuilding_availability/gameplay_availability分层协同——cost atom的availability_factor在deckbuilding层使用此模型的p_in_D。
+此模型使框架能输出两种评分：独立价值（standalone→不加任何外部假设时该卡的最小价值）和条件价值（conditional→给定D中指名卡密度时的最优估计）。让玩家根据自身卡组做出选择。与P56-FIX-1的deckbuilding_availability/gameplay_availability分层协同——**2026-08-12 起该 availability 归 ACC §4**（`detect_cost_precondition` 统一分支），不再在 ICP cost 内乘入。
 
 ### 3.5 频率限制对 ICP 的处理
 

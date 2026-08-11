@@ -34,62 +34,33 @@
 
 ## 四、D₂：可出性（Accessibility, ACC）
 
-**P52新增·FIX-7·cost隐式前置条件检测**：
+**P52新增·FIX-7·cost隐式前置条件检测（2026-08-12 统一化）**：
 
-ACC 聚合权重见 §4.4（P39-7 定案：`0.30×ISD + 0.30×Searchability + 0.20×Conditions + 0.20×DDA`；本补丁引用的旧公式 `0.35×ISD + 0.35×Searchability + 0.30×Conditions` 已被 P39-7 取代，见 §4.4 权重调整说明）。`_calculate_conditions`原本仅处理显式发动条件（CONDITIONAL_IGNITION的场上条件、仪式召唤的仪式魔法需求等）。P52修复增加了对cost动作中**隐式前置条件**的检测——当cost要求场上存在特定类型的卡才能支付时，即使没有显式条件声明，也构成事实上的发动前提。
+ACC 聚合权重见 §4.4（P39-7 定案：`0.30×ISD + 0.30×Searchability + 0.20×Conditions + 0.20×DDA`）。`_calculate_conditions`原本仅处理显式发动条件（CONDITIONAL_IGNITION的场上条件、仪式召唤的仪式魔法需求等）。**2026-08-12 起（decisions.md「cost 归属重迁移」）**：旧的 4 个 per-type 特化分支（COST_SEND_CONTINUOUS_ST 按张数分档 / COST_TRIBUTE / COST_DESTROY_OWN / COST_TRIBUTE_THRESHOLD 按密度分档）被统一分支取代——所有 cost 的 availability（deckbuilding × gameplay）由 `recompute_deckbuilding_availability_from_deck` 按 D 实算（指名卡计数 / scope 供给计数 `min(1, count/3)`），这里只做一次乘法惩罚。availability 信号从 ICP cost 移入此处，EFF 分母不再有 `conditional_cost_penalty`。
 
 ```python
 def detect_cost_precondition(C, D):
     """
-    从C的cost原子中提取隐式前置条件（需场上存在特定卡才能支付cost），
-    将cost的可实现性转化为ACC conditions折扣。
+    统一 availability 分支：每个cost的availability（deckbuilding×gameplay）驱动
+    "卡组能否供得起cost"惩罚。penalty = Σ |base| × (1 - availability)。
+    deckbuilding_availability 在 score_card 前奏里已按 D 实算（指名卡/scope 供给计数）。
     """
+    if not D:
+        return 1.0
     precondition_penalty = 0.0
     
     for each effect in C.effects:
         for each cost_atom in effect.costs:
-            if cost_atom.scope_constraints is None:
-                continue
-            
-            # 仅处理"需要场上存在目标"的cost类型
-            if cost_atom.source_location not in [FIELD, None]:
-                continue  # 从手卡/墓地等支付的cost不需要场上条件
-            
-            # 计算cost目标在D中的可得性
-            scope = cost_atom.scope_constraints
-            
-            # 模式1：COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY
-            #   需要场上存在表侧永续魔陷
-            if cost_atom.type == COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY:
-                continuous_count_in_D = count_cards_by_type(D, [CONTINUOUS_SPELL, CONTINUOUS_TRAP])
-                if continuous_count_in_D < 2:
-                    precondition_penalty += 0.30  # 条件极难满足
-                elif continuous_count_in_D <= 5:
-                    precondition_penalty += 0.15  # 条件中等
-                else:
-                    precondition_penalty += 0.05  # 条件几乎总是满足
-            
-            # 模式2：COST_TRIBUTE + scope（需要场上存在特定怪兽）
-            elif cost_atom.type == COST_TRIBUTE:
-                # 使用scope_constraints中的条件计算候选池密度
-                target_density = estimate_scope_density_in_D(scope, D)
-                if target_density < 0.05:  # 极窄scope
-                    precondition_penalty += 0.25
-                elif target_density < 0.15:
-                    precondition_penalty += 0.10
-            
-            # 模式3：COST_DESTROY_OWN + scope
-            elif cost_atom.type == COST_DESTROY_OWN:
-                target_density = estimate_scope_density_in_D(scope, D)
-                if target_density < 0.05:
-                    precondition_penalty += 0.20
+            availability = cost_atom.deckbuilding_availability * cost_atom.gameplay_availability
+            base_mag = abs(_base_cost_magnitude(cost_atom))
+            precondition_penalty += base_mag * (1.0 - availability)
     
     # 应用折扣到ACC conditions子维度
     condition_discount = max(0.50, 1.0 - precondition_penalty)
     return condition_discount
 ```
 
-**板块轰击者的应用**：cost要求场上存在"表侧表示的永续魔法或者永续陷阱卡"。若D中永续魔陷≤2张→conditions折扣=1.0-0.30=0.70（条件难以满足，ACC高估修正）。若D中永续魔陷≥7张→折扣=1.0-0.05=0.95（几乎总是满足，ACC准确）。
+**板块轰击者的应用（2026-08-12 新口径）**：cost要求"送场上表侧永续魔陷"，若 D 中永续魔陷仅 2 张 → deckbuilding_availability = min(1, 2/3) ≈ 0.67，gameplay ≈ 0.5 → availability ≈ 0.33 → penalty = 2.0 × 0.67 ≈ 1.34 → 折扣 ≈ 0.5（条件难以满足，ACC 下压）。若 D 中 7 张 → availability → ~0.5（gameplay 上限）→ penalty ≈ 1.0 → 折扣 ≈ 0.5（gameplay 本身是真实代价，不再因为供给充足就归零）。
 
 ### 4.1 召唤/发动固有难度（ISD）
 
@@ -105,6 +76,9 @@ def detect_cost_precondition(C, D):
 | 10+（神） | 3.0 | 需要 3 只祭品 |
 
 **多步出场路径 ISD 模型（P25新增·ISSUE-3修复）**：
+
+> **2026-08-11 表示说明**：下文伪代码中 `effect.trigger_condition` 指效果的触发条件，代码中已迁移为
+> `TRIGGER_<NAME>` 原子（`get_trigger_condition(effect)`），语义不变。
 
 部分怪兽不通过直接祭品召唤出场，而是依赖"触发事件→自身特召"的多步路径。例如：卡从手卡·墓地除外时（代破代价或被对手除外）→ 触发 ON_BANISHED_FROM_HAND_GY → SS_SELF_FROM_BANISH 自身特召。此多步路径的 ISD 应独立计算，与祭品路径取 max：
 
@@ -386,7 +360,6 @@ def tribute_accessibility_dual_channel(C, D, ritual_spell):
 若 parsed_C.effects 中存在 trigger_condition == IGNITION_FROM_HAND 的效果，或任何效果包含 SS_SELF_FROM_HAND 原子且 source_locations 含 HAND：
 - 该卡不需要通召即可从手卡发动效果并特殊召唤自身上场
 - ISD 自动修正为 `max(base_ISD, 10.0)`（最高可出性）
-- 在 EFF 的 requires_normal_summon 判定中，此卡不计通召权占用（requires_normal_summon = False）
 - 对仪式怪兽：若其有 IGNITION_FROM_HAND（自身特召效果），则可绕过仪式魔法要求，ISD 取两者最高值
 
 **TUNER 标签 ISD 加成（P23新增·G8）**：
@@ -398,12 +371,12 @@ def tribute_accessibility_dual_channel(C, D, ritual_spell):
 **Spirit 怪兽 ISD 修正（P43新增·GAP-2修复）**：
 若 C.is_spirit == True 或 C.inferred_spirit == True → ISD = ISD × 0.80（Spirit怪兽循环出场成本折扣）。Spirit怪兽的实际可出性比同级普通怪兽更低，因为：(1) Spirit怪兽在结束阶段必然回手，每次出场仅持续1回合；(2) 下回合需重新消耗通召权才能再次出场——3回合内占用3次通召权；(3) 若通召权被其他怪兽占用，Spirit怪兽只能留手等待下一回合；(4) 对手可在Spirit怪兽回手前将其破坏/除外，使其连1回合的价值都无法兑现（虽然这不影响"能不能出场"，但影响"出场后能否有效"——ISD衡量的是出场难度与有效出场预期的复合）。此修正比FLIP（×0.75）略宽松，因为：(a) Spirit怪兽可表侧攻击表示出场立即利用效果，无需等待（不像FLIP需盖放1回合）；(b) 回手后Spirit在手卡中是安全的（不消耗资源，不像FLIP盖放后被破坏是永久损失）；(c) Spirit的"循环使用"在长远来看是一种资源复用能力（每回合可重新出场利用效果），而FLIP一旦翻开就失去反转能力（除非被重新盖放）。但Spirit的通召权持续消耗使"长期可出性"仍低于普通怪兽。此修正对is_spirit=True或inferred_spirit=True的所有怪兽自动应用（含仪式灵魂怪兽如"灵魂鸟神-彦孔雀"——仪式怪兽ISD中此折扣应用在仪式ISD路径上）。若C另有IGNITION_FROM_HAND或SS_SELF等可绕过通召的出场方式 → 仅对通常召唤路径的ISD应用修正（自身特召路径的ISD不受影响），最终ISD = max(tribute_isd × 0.80, ss_self_isd)。注：此折扣与FLIP折扣互斥——同时满足FLIP和Spirit的卡极为罕见（目前无此类卡），若存在则取更严厉的折扣（min(0.75, 0.80)=0.75）
 
-**P53-ARCH-9·SUMMON_RULE自身规则特召的ISD路径（主卡组特殊召唤怪兽·无分类特殊召唤）**：
+**P53-ARCH-9·SUMMON_RULE/INHERENT_SUMMON 自身规则特召的ISD路径（主卡组特殊召唤怪兽·无分类特殊召唤）**：
 
-对于满足以下条件的怪兽，使用独立的SUMMON_RULE_SELF ISD公式：
-- `cannot_be_normal_summoned == True`（"这张卡不能通常召唤"）
+对于满足以下条件的怪兽，使用独立的 SUMMON_RULE_SELF ISD 公式：
+- `cannot_be_normal_summoned == True`（"这张卡不能通常召唤"，即 CANNOT_NORMAL_SUMMON 声明原子）
 - `monster_type` 非额外卡组类型（非FUSION/SYNCHRO/XYZ/LINK）
-- 效果文本含SUMMON_RULE（"才能特殊召唤"）
+- 效果文本含 INHERENT_SUMMON（2026-08-11 Type2 拆分后主卡组固有自召为 INHERENT_SUMMON 触发；SUMMON_RULE 保留兜底）——即"才能特殊召唤"/"可以特殊召唤"的自召句
 
 此类怪兽的出场方式是OCG规则书中的"无分类特殊召唤"（分類のない特殊召喚）——既不是融合/同调/超量/链接/仪式召唤，也不是通常召唤，而是通过自身规则文本定义的特殊召唤手续。代表卡片：万物创世龙、究极封印神 艾克佐迪奥斯、毒蛇神 维诺米纳迦等。
 
@@ -489,7 +462,6 @@ if C 有 self_destruct_on_summon 属性:
 - 灵摆怪兽可从手卡直接放置到灵摆区（不占通召权、不进入连锁）
 - PENDULUM_PLACEMENT_ISD = 9.5（类似魔法卡发动，但略低因对方灵摆刻度可挤压）
 - ISD = max(base_ISD, PENDULUM_PLACEMENT_ISD)
-- requires_normal_summon = False（灵摆区放置不占通召权）
 
 **卡组修正因子**（通过扫描己方卡组 D 计算）：
 
@@ -1102,7 +1074,6 @@ material_availability =
 - 作为怪兽的 ISD（同主卡组怪兽或灵摆召唤的可出性）
 - 作为灵摆卡（放置在灵摆区）的 ISD：PENDULUM_PLACEMENT_ISD = 9.5（从手卡直接放置到灵摆区，不占通召权，类似于魔法卡发动。略低于10.0因为会被对方灵摆刻度挤压）
 - 取两者较高值作为 ISD：`ISD = max(base_ISD, PENDULUM_PLACEMENT_ISD)`
-- 在 EFF 的 requires_normal_summon 判定中，若能通过 PENDULUM_PLACEMENT 路径出场 → requires_normal_summon = False
 
 灵摆召唤的可出性 = 0.7（基础）+ 0.3 × (D中有灵摆刻度能凑出目标等级的灵摆卡数 / D中灵摆卡总数)。
 
