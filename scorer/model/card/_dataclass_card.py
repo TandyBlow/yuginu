@@ -5,9 +5,14 @@ from typing import Optional, List
 from enum import Enum, auto
 from ._enums_base import SummonOrigin
 from ._enums_field import GeminiState
-from ._dataclass_atoms import AtomEffect, ParameterizedProtection
+from ._dataclass_atoms import ParameterizedProtection
 from ._dataclass_effects import Effect, StatResolution
 from ._dataclass_material import MaterialRequirement
+
+# ceffects 二维结构行索引（2026-08-11 重构）
+ROW_DECLARATION = 0  # 行0：效果外原子（合成声明 Effect，id=0 + RITUAL_CONDITION），恒一列
+ROW_MAIN = 1         # 行1：主要效果（主效果文本解析）
+ROW_PENDULUM = 2     # 行2：灵摆效果（从灵摆区发动，activation_source=PENDULUM_ZONE）
 
 @dataclass
 class NamedCardDependencyProfile:
@@ -24,27 +29,26 @@ class NamedCardDependencyProfile:
 @dataclass
 class Card:
     """完整的卡片数据结构"""
-    id: int
-    name: str
-    card_type: int = 0  # datas.type 原始位掩码（MONSTER/SPELL/TRAP + LINK/XYZ/SYNCHRO/FUSION/RITUAL/PENDULUM/NORMAL/EFFECT/TUNER/...）
-    attribute: set[str] = field(default_factory=set)  # 打印属性（集合，为效果授予多属性铺路）
-    race: set[str] = field(default_factory=set)  # 打印种族（集合，为效果授予多种族铺路）
-    level: Optional[int] = None
-    rank: Optional[int] = None
-    link_rating: Optional[int] = None
-    link_arrows: set[str] = field(default_factory=set)
+    cid: int
+    cname: str
+    ctype: int = 0  # datas.type 原始位掩码（MONSTER/SPELL/TRAP + LINK/XYZ/SYNCHRO/FUSION/RITUAL/PENDULUM/NORMAL/EFFECT/TUNER/...）
+    cattr: set[str] = field(default_factory=set)  # 打印属性（集合，为效果授予多属性铺路）
+    crace: set[str] = field(default_factory=set)  # 打印种族（集合，为效果授予多种族铺路）
+    clevel: Optional[int] = None
+    crank: Optional[int] = None
+    clink: Optional[int] = None
+    carrows: set[str] = field(default_factory=set)
     link_arrow_count: int = 0
-    pendulum_scale: Optional[int] = None
-    atk: Optional[int] = None
-    def_: Optional[int] = None
-    effect_text: str = ""
-    pendulum_effect: str = ""
-    effects: list[Effect] = field(default_factory=list)
-    # P57-ARCH-1: 灵摆效果独立存储
-    pendulum_effects: list[Effect] = field(default_factory=list)
-    archetypes: set[str] = field(default_factory=set)
-    # 卡级声明原子（由 card_db/_infer.py 提取，替代原散字段 named_references/cannot_be_* 等）
-    declaration_atoms: list[AtomEffect] = field(default_factory=list)
+    cplevel: Optional[int] = None
+    catk: Optional[int] = None
+    cdef: Optional[int] = None
+    cdesc: str = ""
+    cpend: str = ""
+    # 2026-08-11 二维化：行0=效果外原子，行1=主要效果，行2=灵摆效果。
+    # 默认 [[],[],[]] 保证未解析卡的 ceffects[ROW_MAIN]/[ROW_PENDULUM] 访问安全
+    # （P57-ARCH-1 灵摆效果原独立字段 pendulum_effects 并入行2）。
+    ceffects: list[list[Effect]] = field(default_factory=lambda: [[], [], []])
+    carchetypes: set[str] = field(default_factory=set)
     # 被当作特定卡名使用时，该卡名所属的字段（从 strings.conf setcode 映射）
     treated_as_archetypes: set[str] = field(default_factory=set)
     # P53-ARCH-7: "?" ATK/DEF状态解析
@@ -57,8 +61,6 @@ class Card:
     material_requirement: MaterialRequirement | None = None
     # P23: 指名关联参考图边列表
     reference_graph_edges: list = field(default_factory=list)
-    # §2.4.1.7: IGNITION_FROM_HAND 不占通召权
-    requires_normal_summon: bool = True
     # §2.5 spec对齐: 是否检测到共享OPT模式
     shared_opt_detected: bool = False
     # §2.5 spec对齐: ICP聚合模式（"" / "SHARED_OPT_MAX"）
@@ -102,15 +104,15 @@ class Card:
     @property
     def def_value(self) -> Optional[int]:
         """返回守备力（链接怪兽无DEF）"""
-        if self.link_rating is not None:
+        if self.clink is not None:
             return None
-        return self.def_
+        return self.cdef
 
     @property
     def card_type_name(self) -> str:
         """卡片大类名（"MONSTER"/"SPELL"/"TRAP"），由位掩码判定（database.md §1.2）"""
         from database.card_db import determine_card_type
-        return determine_card_type(self.card_type)
+        return determine_card_type(self.ctype)
 
 
 @dataclass

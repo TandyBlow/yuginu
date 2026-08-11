@@ -42,17 +42,9 @@ from ._pendulum import _extract_pendulum_text
 from ._stat_resolution import _detect_stat_resolution_path
 from ._fallback import _apply_fallback_effects
 from ._cardlevel_restriction import _extract_cardlevel_use_restriction
+from ._declaration import extract_declaration_atoms
 
 T = TriggerCondition  # shorthand
-
-
-# P37: 通常怪兽风味文本关键词预扫描（框架 §2.6）
-# 命中任意一个效果关键词 → 视为疑似效果文本（保留审查机会），否则按风味文本跳过Effect生成
-_NORMAL_FLAVOR_PRESCAN_RE = re.compile(
-    r'[①②③④⑤⑥⑦⑧⑨⑩]|\d+[.、]|'
-    r'时|场合|之际|才能发动|特殊召唤|从卡组|无效|破坏|除外|送去墓地|加入手卡|'
-    r'抽|攻击力|守备力|封锁|不能|只要[^。，\n]{0,30}在[^。，\n]{0,20}存在'
-)
 
 
 # ===== 效果文本分段（入口） =====
@@ -61,78 +53,66 @@ _NORMAL_FLAVOR_PRESCAN_RE = re.compile(
 def segment_effects(card: Card) -> List[Effect]:
     """主入口：将卡片效果文本分段并解析为Effect对象列表
 
-    同时解析怪兽效果(monster_text)和灵摆效果(pendulum_text)
+    同时解析主效果文本(main_text)和灵摆效果(pendulum_text)
 
     检测并填充stat_resolution_path（"?" ATK/DEF的状态解析链路）
+
+    文本分派（灵摆/通常判定用类型位 TYPE_PENDULUM/TYPE_NORMAL，不依赖 cplevel 刻度值）：
+      灵摆效果怪兽：主效果=desc 剥灵摆段，灵摆效果=desc 内嵌段
+      灵摆通常怪兽：无怪兽效果（P37），仅解析灵摆段
+      非灵摆效果怪兽/魔陷：desc 整体作主效果文本
+      非灵摆通常怪兽：风味文本非效果（P37），双双为空
     """
-    # === 解析怪兽效果文本 ===
-    text = _extract_pendulum_text(card)
+    # === 类型分派：决定主效果文本与灵摆效果文本 ===
+    is_pendulum = card.ctype & TYPE_PENDULUM
+    is_normal = card.ctype & TYPE_NORMAL
+    if is_pendulum:
+        text, pend_text = _extract_pendulum_text(card)
+        if is_normal:
+            text = ""  # 通常灵摆：风味文本不解析为怪兽效果
+    elif is_normal:
+        text, pend_text = "", ""
+    else:
+        text, pend_text = card.cdesc, ""
 
-    monster_effects = _segment_effect_text(card, text, ActivationSource.MONSTER_TEXT)
+    # 拆分结果写回 Card：cdesc=主效果文本，cpend=灵摆效果文本
+    # （通常怪兽 cdesc 置空：风味文本不解析为效果；原文仍在数据库 texts.desc，可随时重载）
+    card.cdesc = text
+    card.cpend = pend_text
 
-    # === P57-ARCH-1: 解析灵摆效果文本 ===
+    main_text_effects = _segment_effect_text(card, text)
+
+    # === 解析灵摆效果文本 ===
     pendulum_effects = []
-    if card.pendulum_effect and card.pendulum_effect.strip():
-        pendulum_effects = _segment_effect_text(card, card.pendulum_effect.strip(), ActivationSource.PENDULUM_TEXT)
-        # 标记为灵摆效果
+    if pend_text and pend_text.strip():
+        pendulum_effects = _segment_effect_text(card, pend_text.strip())
+        # 标记为灵摆效果（从灵摆区发动）
         for pe in pendulum_effects:
             pe.activation_source = ActivationSource.PENDULUM_ZONE
-            pe.source = "PENDULUM_TEXT"
 
-    # 灵摆效果存入Card.pendulum_effects独立字段
-    card.pendulum_effects = pendulum_effects
-
-    # §2.4.1.7: 计算requires_normal_summon
-    # 以下效果使卡片不占通召权（spec §4.1.1 line 8266-8276）:
-    #   (a) IGNITION_FROM_HAND trigger_condition
-    #   (b) isd_modifier="can_activate_from_hand"
-    #   (c) 任何效果包含 SS_SELF_FROM_HAND 原子且 source_locations 含 HAND
-    all_eff = monster_effects + pendulum_effects
-
-    has_ignition_from_hand = any(
-        e.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
-        or getattr(e, 'isd_modifier', '') == "can_activate_from_hand"
-        for e in all_eff
-    )
-    has_ss_self_from_hand = any(
-        a.type == "SS_SELF_FROM_HAND" and "HAND" in a.source_locations
-        for e in all_eff for a in e.atoms
-    )
-    # P10/P15修复: 灵摆怪兽可通过放置到灵摆区出场（不占通召权）
-    is_pendulum = card.pendulum_scale is not None
-    card.requires_normal_summon = not (has_ignition_from_hand or has_ss_self_from_hand or is_pendulum)
+    # 灵摆效果并入 ceffects 行2（2026-08-11 二维化，原独立字段 pendulum_effects 删除）
 
     # === P53-ARCH-7: stat_resolution_path检测 ===
     # 当ATK/DEF为"?"（raw=-2或None）时，扫描效果文本确定真实数值
-    if card.atk is None and card.card_type & TYPE_MONSTER:
-        _detect_stat_resolution_path(card, monster_effects, pendulum_effects)
+    if card.catk is None and card.ctype & TYPE_MONSTER:
+        _detect_stat_resolution_path(card, main_text_effects, pendulum_effects)
 
-    return monster_effects
+    # 卡级声明原子 → 合成"声明 Effect"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
+    # ceffects 二维：行0=效果外原子，行1=主要效果，行2=灵摆效果。
+    decl_atoms = extract_declaration_atoms(card.cdesc, card.cname, card.carchetypes)
+    decl_eff = Effect(id=0, trigger_condition=TriggerCondition.RITUAL_CONDITION, atoms=decl_atoms)
+    return [[decl_eff], main_text_effects, pendulum_effects]
 
 
-def _segment_effect_text(card: Card, text: str, src: ActivationSource = ActivationSource.MONSTER_TEXT) -> List[Effect]:
-    """通用效果文本分段管线——怪兽效果和灵摆效果共用"""
+def _segment_effect_text(card: Card, text: str) -> List[Effect]:
+    """通用效果文本分段管线——主效果文本和灵摆效果文本共用"""
     if not text:
         return []
 
     text = _normalize_newlines(text)
 
-    # P37: 通常怪兽风味文本关键词预扫描（框架 §2.6）
-    # 风味文本（如"用神圣之力守护弱者"）不含效果关键词 → 跳过Effect生成（effects=[]）；
-    # 若命中任意关键词（极罕见——如比喻描述含"破坏"等词）→ 照常分段，
-    # 但强制 trigger_condition = UNKNOWN，交由原子提取决定，至少保留审查机会
-    _normal_flavor_prescan_hit = False
-    if card.card_type & TYPE_NORMAL and src == ActivationSource.MONSTER_TEXT:
-        if not _NORMAL_FLAVOR_PRESCAN_RE.search(text):
-            return []
-        _normal_flavor_prescan_hit = True
-
-    # P??-FIX: Pendulum Normal Monsters with flavor text (marked by 【怪兽描述】)
-    # treat them like Normal Monsters — return 0 monster effects.
-    if (card.card_type & TYPE_PENDULUM
-        and src == ActivationSource.MONSTER_TEXT
-        and '【怪兽描述】' in text):
-        return []
+    # 通常怪兽（TYPE_NORMAL）无效果文本，风味文本不进管线：类型分派在 segment_effects
+    # 已将其主效果文本置空（P37 · 灵摆通常怪兽仅解析灵摆段），此处无需再判类型。
 
     # 提取选择性HARD_OPT声明
     selective_hard_opts = _extract_selective_hard_opt(text)
@@ -162,10 +142,5 @@ def _segment_effect_text(card: Card, text: str, src: ActivationSource = Activati
 
     # Fix A: 补卡级 USE_RESTRICTION 声明(§2.4.1.5 行1412)
     effects = _extract_cardlevel_use_restriction(card, effects)
-
-    # P37: 通常怪兽命中关键词 → 强制 trigger_condition = UNKNOWN（保留审查机会，框架 §2.6）
-    if _normal_flavor_prescan_hit:
-        for e in effects:
-            e.trigger_condition = TriggerCondition.UNKNOWN
 
     return effects

@@ -1,26 +1,42 @@
-"""_declaration_access — Card 级声明原子（declaration_atoms）统一访问 helper。
+"""_declaration_access — Card 级声明原子统一访问 helper。
 
-2026-08-09：原 10 个 Card 散字段（named_references/cannot_be_* 等）迁移为声明原子后，
-各维度（ISD/SYN/MAT/ACC/COH/ICP）通过本模块读取，避免在消费者里散落遍历逻辑。
+2026-08-10：原 10 个 Card 散字段迁移为声明原子后，声明原子挂在合成"声明 Effect"
+的 .atoms；2026-08-11 ceffects 二维化后位于 ceffects[0][0]（行0=效果外原子，
+id=0 + trigger=RITUAL_CONDITION，由 parser 构建）。各维度（ISD/SYN/MAT/ACC/COH/ICP）
+通过本模块读取，避免在消费者里散落遍历逻辑。
 """
 
-from typing import Any, Iterable, Optional
+from typing import Any, Optional
 from ._dataclass_atoms import AtomEffect
-from ._dataclass_scopes import ScopeCondition
+from ._enums_trigger import TriggerCondition
+from ._dataclass_card import ROW_DECLARATION
+
+
+def _declaration_effect(card):
+    """定位卡级声明 Effect：ceffects[0][0]（行0=效果外原子，恒一列）。未解析卡行0为空→None。"""
+    if card.ceffects and card.ceffects[ROW_DECLARATION]:
+        return card.ceffects[ROW_DECLARATION][0]
+    return None
+
+
+def _declaration_atoms(card) -> list[AtomEffect]:
+    eff = _declaration_effect(card)
+    return eff.atoms if eff is not None else []
 
 
 def declaration_atoms_by_type(card, *types: str) -> list[AtomEffect]:
     """按类型过滤声明原子（*types 为 OR 匹配）。"""
-    if not card.declaration_atoms:
+    atoms = _declaration_atoms(card)
+    if not atoms:
         return []
     if not types:
-        return list(card.declaration_atoms)
-    return [a for a in card.declaration_atoms if a.type in types]
+        return list(atoms)
+    return [a for a in atoms if a.type in types]
 
 
 def has_declaration(card, atom_type: str) -> bool:
     """是否存在某类型声明原子（如 CANNOT_NORMAL_SUMMON）。"""
-    return any(a.type == atom_type for a in card.declaration_atoms)
+    return any(a.type == atom_type for a in _declaration_atoms(card))
 
 
 def declaration_names(card, atom_type: str) -> set[str]:

@@ -7,13 +7,12 @@ def _impl__build_card(self, cid: int, cname: str, ctype: int,
                     cdesc: str, cpend: str, csetcode: int):
     """从原始数据构建Card对象"""
 
-    # 等级/阶级/灵摆刻度/LINK（clevel 原始 level 字段：低8位=等级/阶级/LINK数，高8位=灵摆刻度）
+    # 等级/阶级/灵摆刻度/LINK
     crank = None
     clink = None
     cplevel = None
 
     if ctype & TYPE_PENDULUM:
-        # 灵摆刻度取原始高字节——须在下面低字节覆盖 clevel 之前提取
         cplevel = (clevel >> 24) & 0xFF
 
     temp = clevel & 0xFF
@@ -27,39 +26,49 @@ def _impl__build_card(self, cid: int, cname: str, ctype: int,
         clevel = temp if temp > 0 else None
 
     # 链接箭头
-    link_arrows = set()
+    carrows = set()
     if ctype & TYPE_LINK:
         for mask, arrow in LINK_ARROW_MAP.items():
             if cdef & mask:
-                link_arrows.add(arrow)
+                carrows.add(arrow)
 
     # 属性
-    _attr_name = ATTRIBUTE_MAP.get(cattr, "")
-    attribute = {_attr_name}
+    temp = ATTRIBUTE_MAP.get(cattr, "")
+    cattr = {temp}
 
     # 种族
-    _race_name = RACE_MAP.get(crace, "")
-    race = {_race_name}
+    temp = RACE_MAP.get(crace, "")
+    crace = {temp}
 
     # 字段（setcode是64位整数，每16位一组，最多4个字段）
-    archetypes = set()
+    carchetypes = set()
     for i in range(4):
         sc = (csetcode >> (16 * i)) & 0xFFFF
         if sc == 0:
             continue
-        archetype_name = self.string_table.setnames.get(sc, "")
-        if archetype_name:
-            archetypes.add(archetype_name)
+        name = self.string_table.setnames.get(sc, "")
+        if name:
+            carchetypes.add(name)
 
-    declaration_atoms = self._extract_text_inferred(cdesc, cname, archetypes)
+ 
+    ceffects = [[], [], []] # 原子效果（二维：行0声明/行1主要/行2灵摆）
 
     card = Card(
-        id=cid, name=cname, card_type=ctype,
-        attribute=attribute, race=race, level=clevel, rank=crank,
-        link_rating=clink, link_arrows=link_arrows,
-        pendulum_scale=cplevel, atk=catk, def_=cdef,
-        effect_text=cdesc, pendulum_effect=cpend if cplevel is not None else '',
-        archetypes=archetypes,
-        declaration_atoms=declaration_atoms,
+        cid=cid,
+        cname=cname,
+        ctype=ctype,
+        cattr=cattr,
+        crace=crace,
+        clevel=clevel,
+        crank=crank,
+        clink=clink,
+        carrows=carrows,
+        cplevel=cplevel,
+        catk=catk,
+        cdef=cdef,
+        cdesc=cdesc,
+        cpend=cpend,
+        carchetypes=carchetypes,
+        ceffects=ceffects,
     )
     return card
