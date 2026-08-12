@@ -1928,6 +1928,9 @@ for each effect in parsed_C.effects where trigger_condition == USE_RESTRICTION:
     use_restriction_penalty += penalty × conflict
 ```
 
+> **conflict 计数口径（2026-08-13 对齐代码 `scorer/scoring/acc/_use_restriction.py`）**：
+> `count_cards_that_cannot_use_C_as_material(D, parsed_C)` 实现为：统计 D 中（排除 C 自身）带**额外卡组召唤原子**（`SS_FROM_EXTRA_DECK`/`FUSION_SUMMON`/`SYNCHRO_SUMMON`/`XYZ_SUMMON`/`LINK_SUMMON`）且触发非 `SUMMON_RULE`/`INHERENT_SUMMON`/`RITUAL_CONDITION` 的效果的卡数，每卡计一次，除以 `len(D)`。该惩罚原在 ICP（`icp/_core.py`）计入，2026-08-13 迁入 ACC COND（框架定义本就位于本节 §4.3，代码此前实现错位）。
+
 **conflict_ratio 计算**：
 ```
 def percentage_of_cards_in_D_affected_by_lock(lock):

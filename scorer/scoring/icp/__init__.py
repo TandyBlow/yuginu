@@ -20,7 +20,7 @@ from ._cost import _calculate_cost_penalty, estimate_db_delta_from_ss_upgrade, e
 
 from ._shared_resource import SharedResourcePool, detect_shared_resource_pools, _shared_resource_penalty, apply_shared_resource_penalty
 
-from ._restriction import _use_restriction_penalty, _resource_conversion_bonus, _extract_costs_for_icp, _cross_effect_constraint_penalty
+from ._restriction import _resource_conversion_bonus, _extract_costs_for_icp, _cross_effect_constraint_penalty
 from ._self_destruct import _post_success_self_destruct_cost, _self_destruct_design_cost
 
 from ._meta_value import calculate_meta_effect_value, _persistence_factor

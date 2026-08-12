@@ -21,7 +21,7 @@ from ._effect_icp_core import calculate_effect_icp
 from ._body_stats import _calculate_battle_stat_icp, dynamic_body_baseline
 from ._cost_as_effect_detect import _detect_cost_as_effect
 from ._shared_resource import _shared_resource_penalty
-from ._restriction import (_use_restriction_penalty, _resource_conversion_bonus, _cross_effect_constraint_penalty)
+from ._restriction import (_resource_conversion_bonus, _cross_effect_constraint_penalty)
 from ._self_destruct import _post_success_self_destruct_cost, _self_destruct_design_cost
 from ._self_lock import _apply_self_lock_penalty
 from ._meta_synergy import _meta_effect_grant_bonus
@@ -45,7 +45,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
             TriggerCondition.SUMMON_RULE,
             TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
-            TriggerCondition.USE_RESTRICTION,  # handled by _use_restriction_penalty separately
+            TriggerCondition.USE_RESTRICTION,  # handled by acc._use_restriction_penalty separately
         ):
             continue
         eff_value = calculate_effect_icp(effect, card, deck)
@@ -69,9 +69,6 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
         elif len(values) == 1:
             total += values[0]
 
-    # P28: USE_RESTRICTION 惩罚（独立于常规ICP，在deck层面计算冲突）
-    total += _use_restriction_penalty(card, deck)
-
     # === P57-ARCH-1: 灵摆效果独立解析和计分 ===
     for effect in card.ceffects[ROW_PENDULUM]:
         if get_trigger_condition(effect) in (
@@ -79,7 +76,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
             TriggerCondition.SUMMON_RULE,
             TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
             TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
-            TriggerCondition.USE_RESTRICTION,  # handled by _use_restriction_penalty separately
+            TriggerCondition.USE_RESTRICTION,  # handled by acc._use_restriction_penalty separately
         ):
             continue
         eff_value = calculate_effect_icp(effect, card, deck)

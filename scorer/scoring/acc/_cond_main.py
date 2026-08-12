@@ -108,6 +108,9 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
     # P54-FIX-1: self_lock_opportunity_cost
     base -= _calculate_lock_opportunity_cost(card, deck)
 
+    # acc.md §4.3: USE_RESTRICTION 素材使用限制惩罚（从 ICP 迁入，框架定义在 ACC COND）
+    base += _use_restriction_penalty(card, deck)
+
     # P23-G6: COND修正 —— 若 C 的出场/发动依赖卡 B，且 B 可出性高 → COND 扣分减轻
     # 遍历 C 的 reference_graph 边，edge_type == "TI" 表示 C 依赖目标卡
     ref_edges = getattr(card, 'reference_graph_edges', None) or []
@@ -133,3 +136,4 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
 from ._lock_self import _calculate_lock_opportunity_cost
 from ._search_chain import check_search_chain_feasibility
 from probability_tables import ZONE_OCCUPANCY_PROBS
+from ._use_restriction import _use_restriction_penalty

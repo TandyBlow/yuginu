@@ -37,3 +37,5 @@ from ._lock_self import calculate_self_lock_opportunity_cost, calculate_conflict
 
 from ._lock_deck import evaluate_deckbuilding_constraint, apply_deckbuilding_constraint_to_ACC
 
+from ._use_restriction import _use_restriction_penalty
+
