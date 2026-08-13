@@ -4,7 +4,7 @@ import re
 from typing import Dict, List, Optional
 from model.card import (
     Card, Effect, TriggerCondition,
-    FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
+    FrequencyRestriction, ActivationSource, AtomEffect, TriggerDecl, MetaEffectType,
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
     ScopeCondition,
@@ -96,7 +96,9 @@ def segment_effects(card: Card) -> List[Effect]:
     # 只取主效果文本的素材（灵摆文本无素材行）；原 Card.material_requirement 字段 2026-08-11 迁移至此。
     if material_req is not None:
         decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=material_req))
-    decl_eff = Effect(id=0, trigger_condition=TriggerCondition.RITUAL_CONDITION, atoms=decl_atoms)
+    decl_eff = Effect(id=0, atoms=decl_atoms)
+    decl_eff._trigger_condition = TriggerCondition.RITUAL_CONDITION
+    decl_eff.atoms.append(_build_trigger_atom(decl_eff))  # decl_eff 不经 _segment_effect_text 同步，手动补触发原子
     return [[decl_eff], main_text_effects, pendulum_effects]
 
 
@@ -135,35 +137,66 @@ def _segment_effect_text(card: Card, text: str) -> tuple[List[Effect], Optional[
 
     text = _filter_psct_notes(text)
 
-    effects = _segment_text(card, text)
+    effects, numbered_effect_ids = _segment_text(card, text)
 
     effects = _apply_fallback_effects(card, effects, text)
 
-    _apply_selective_hard_opt(effects, selective_hard_opts)
+    _apply_selective_hard_opt(effects, selective_hard_opts, numbered_effect_ids)
 
     # Fix A: 补卡级 USE_RESTRICTION 声明(§2.4.1.5 行1412)
     effects = _extract_cardlevel_use_restriction(card, effects)
 
     # 频率声明临时槽 → 乘数原子同步（2026-08-11：Effect.frequency_restriction 字段迁移为 FREQUENCY_RESTRICTION 原子）。
     # 覆盖三条设置路径：frequency() 逐效果判定 / _parse_choose_one 强制 CHOOSE_ONE / _apply_selective_hard_opt 选择性声明。
+    # 2026-08-12 统一互斥组：_shared_opt_group_id 同时承担 CHOOSE_ONE(负key) 与 SHARED_OPT(正key) 两种检测模式的组身份，
+    # 任一模式命中 → shared_effect_ids 写入原子（打分端按此统一分组聚合）。
     # None / NO_RESTRICTION 不建原子（= ×2.0 默认乘数，由 _aggregate_frequency 兜底）。
-    _shared_groups: Dict[int, list[int]] = {}
+    _me_groups: Dict[int, list[int]] = {}
     for eff in effects:
-        if eff._freq_decl == FrequencyRestriction.SHARED_OPT and eff._shared_opt_group_id is not None:
-            _shared_groups.setdefault(eff._shared_opt_group_id, []).append(eff.id)
+        if eff._shared_opt_group_id is not None:
+            _me_groups.setdefault(eff._shared_opt_group_id, []).append(eff.id)
     for eff in effects:
         _freq = eff._freq_decl
         if _freq is None or _freq == FrequencyRestriction.NO_RESTRICTION:
             continue
         shared_ids: list[int] = []
-        if _freq == FrequencyRestriction.SHARED_OPT and eff._shared_opt_group_id is not None:
-            shared_ids = sorted(_shared_groups.get(eff._shared_opt_group_id, []))
+        if eff._shared_opt_group_id is not None:
+            shared_ids = sorted(_me_groups.get(eff._shared_opt_group_id, []))
         eff.atoms.append(AtomEffect(
             type="FREQUENCY_RESTRICTION",
             base_value=FREQUENCY.get(_freq.name, 2.0),
             declaration_payload=_freq,
             is_multiplier=True,
+            category="frequency",
             shared_effect_ids=shared_ids,
         ))
 
+    # 触发声明 → TRIGGER_<NAME> 原子同步（2026-08-11：Effect._trigger_condition 字段迁移为触发原子）。
+    # UNKNOWN 不建原子（= 无触发机制），get_trigger_condition 无原子时返回 UNKNOWN 兜底。
+    for eff in effects:
+        if eff._trigger_condition is None or eff._trigger_condition == TriggerCondition.UNKNOWN:
+            continue
+        eff.atoms.append(_build_trigger_atom(eff))
+
     return effects, material_req
+
+
+def _build_trigger_atom(eff: Effect) -> AtomEffect:
+    """构造效果的 TRIGGER_<NAME> 原子：从公共字段折叠整个触发家族进 TriggerDecl payload。
+
+    主枚举编码在原子类型名（单真源）；payload 装 compound/alt/constraint/subject 等结构。
+    """
+    return AtomEffect(
+        type="TRIGGER_" + eff._trigger_condition.name,
+        base_value=0.0,
+        is_meta=True,
+        category="trigger",
+        declaration_payload=TriggerDecl(
+            compound_trigger=eff._compound_trigger,
+            alternative_trigger=eff._alternative_trigger,
+            alt_largest_window_enum=eff._alt_largest_window_enum,
+            trigger_constraint=eff._trigger_constraint,
+            trigger_subject=eff._trigger_subject,
+            on_targeted_sub_type=eff._on_targeted_sub_type,
+        ),
+    )

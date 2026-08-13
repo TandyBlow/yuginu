@@ -2,6 +2,8 @@ from model.card import get_trigger_condition
 
 """_core — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
+import math
+
 from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Tuple
 
@@ -25,9 +27,17 @@ from ._restriction import (_resource_conversion_bonus, _cross_effect_constraint_
 from ._self_destruct import _post_success_self_destruct_cost, _self_destruct_design_cost
 from ._self_lock import _apply_self_lock_penalty
 from ._meta_synergy import _meta_effect_grant_bonus
-from ._shared_opt import _shared_opt_adjustment
 from ._synergy_bonuses import _self_enabling_chain_bonus, _cost_reuse_bonus
 from ._cost_as_effect import apply_cost_as_effect_modifications
+
+def _mutual_exclusive_gid(effect: Effect):
+    """读互斥组id：FREQUENCY_RESTRICTION 原子的 shared_effect_ids 非空时返回（tuple），否则 None。
+    统一 CHOOSE_ONE 与 SHARED_OPT 两种检测模式的组身份（2026-08-12）。"""
+    for a in effect.atoms:
+        if a.type == "FREQUENCY_RESTRICTION" and a.shared_effect_ids:
+            return tuple(a.shared_effect_ids)
+    return None
+
 
 def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     """计算D₁ ICP（0~10）
@@ -36,8 +46,8 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
 
     total = 0.0
 
-    # === 怪兽效果（含P45 CHOOSE_ONE max聚合） ===
-    # 先计算所有效果的ICP，再按choose_one_group_id分组
+    # === 怪兽效果（含互斥组聚合） ===
+    # 先计算所有效果的ICP，再按 shared_effect_ids 统一分组（CHOOSE_ONE + SHARED_OPT 两种检测模式）
     _eff_icp_cache: List[Tuple[Effect, float]] = []
     for effect in card.ceffects[ROW_MAIN]:
         if get_trigger_condition(effect) in (
@@ -51,22 +61,20 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
         eff_value = calculate_effect_icp(effect, card, deck)
         _eff_icp_cache.append((effect, eff_value))
 
-    # P45: CHOOSE_ONE_PER_TURN组效应取max聚合，其余正常求和
-    _choose_one_groups: Dict[int, List[float]] = {}
+    # 2026-08-12 统一互斥组聚合：组内 sum×1/√n（n≥2），n=1 不打折。其余正常求和。
+    _me_groups: Dict[tuple, List[float]] = {}
     for effect, eff_value in _eff_icp_cache:
-        gid = effect.choose_one_group_id
+        gid = _mutual_exclusive_gid(effect)
         if gid is not None:
-            _choose_one_groups.setdefault(gid, []).append(eff_value)
+            _me_groups.setdefault(gid, []).append(eff_value)
         else:
             total += eff_value
 
-    for gid, values in _choose_one_groups.items():
-        if len(values) >= 2:
-            # §3.3: max(各子项ICP) + flexibility_bonus
-            # flexibility_bonus = 0.3 × (num_options - 1)
-            flexibility_bonus = 0.3 * (len(values) - 1)
-            total += max(values) + flexibility_bonus
-        elif len(values) == 1:
+    for values in _me_groups.values():
+        n = len(values)
+        if n >= 2:
+            total += sum(values) / math.sqrt(n)
+        else:
             total += values[0]
 
     # === P57-ARCH-1: 灵摆效果独立解析和计分 ===
@@ -169,9 +177,6 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
             if get_trigger_condition(effect) == TriggerCondition.CARD_TYPE_ON_FIELD_LIMIT:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('CARD_TYPE_ON_FIELD_LIMIT', -2.0)
                 break
-
-    # P54-FIX-5: 共享OPT效果max聚合调整（§2.5 spec对齐：SHARED_OPT_MAX模式）
-    total += _shared_opt_adjustment(card, deck)
 
     # P51-ARCH-3: 跨效果约束传播——Effect[i]限制产出→封锁Effect[j]触发
     total -= _cross_effect_constraint_penalty(card)

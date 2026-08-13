@@ -1,7 +1,7 @@
 """_freq_hard_opt — 由 _freq.py 拆出: 选择性HARD_OPT提取与应用"""
 
 import re
-from typing import Dict, List
+from typing import Dict, List, Optional
 from model.card import Effect, FrequencyRestriction
 
 def _extract_selective_hard_opt(text: str) -> Dict[int, FrequencyRestriction]:
@@ -64,23 +64,35 @@ def _extract_selective_hard_opt(text: str) -> Dict[int, FrequencyRestriction]:
     return result
 
 
-def _apply_selective_hard_opt(effects: List[Effect], selective_map: Dict[int, FrequencyRestriction]):
+def _apply_selective_hard_opt(effects: List[Effect], selective_map: Dict[int, FrequencyRestriction],
+                              numbered_effect_ids: Optional[Dict[int, List[int]]] = None):
     """将选择性HARD_OPT应用到对应编号的效果
     P54-FIX-5: 同时设置_shared_opt_group_id（临时槽，末端同步为原子 shared_effect_ids）
+    2026-08-12 统一：编号声明按 numbered_effect_ids 展开——"①②"覆盖①的全部bullet + ②自身，
+    修复 CHOOSE_ONE bullet 拆分后编号错位导致②被排除在共享组外的问题。
     """
     if not selective_map:
         return
+    numbered_effect_ids = numbered_effect_ids or {}
+    # 展开声明编号 → 实际effect id 集合（含bullet；未记录的编号回退为自身id）
+    target_ids: Dict[int, FrequencyRestriction] = {}
+    for k, v in selective_map.items():
+        if k <= 0:
+            continue
+        for eff_id in (numbered_effect_ids.get(k, [k])):
+            target_ids[eff_id] = v
     shared_group_id = None
     for k, v in selective_map.items():
         if k < 0:
             shared_group_id = v
             break
     for eff in effects:
-        if eff.id in selective_map:
-            freq = selective_map[eff.id]
-            if freq == FrequencyRestriction.SHARED_OPT:
-                eff._freq_decl = FrequencyRestriction.SHARED_OPT
-                if shared_group_id is not None:
-                    eff._shared_opt_group_id = shared_group_id
-            else:
-                eff._freq_decl = freq
+        freq = target_ids.get(eff.id)
+        if freq is None:
+            continue
+        if freq == FrequencyRestriction.SHARED_OPT:
+            eff._freq_decl = FrequencyRestriction.SHARED_OPT
+            if shared_group_id is not None:
+                eff._shared_opt_group_id = shared_group_id
+        else:
+            eff._freq_decl = freq

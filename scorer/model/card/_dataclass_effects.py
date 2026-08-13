@@ -105,13 +105,15 @@ class Effect:
     is_mandatory: bool = False
     is_quick_effect: bool = False
     spell_speed: int = 1
-    trigger_condition: TriggerCondition = TriggerCondition.UNKNOWN
-    compound_trigger: Optional[CompoundTrigger] = None
-    alternative_trigger: Optional[AlternativeTrigger] = None
-    # §2.3 行755: 当alternative_trigger非空，此字段取总窗口最大的子选项的枚举（向后兼容fallback）
-    # trigger_condition本身保持 ON_ANY（alt-trigger sentinel，多个消费方依赖）
-    alt_largest_window_enum: Optional[TriggerCondition] = None
-    trigger_constraint: Optional[TriggerConstraint] = None
+    # 触发家族解析期私有槽（2026-08-11：公共字段迁移为 TRIGGER_<NAME> 原子，消费方经
+    # model/card/_trigger_access.py 读原子；这些槽只供 parser 解析期使用，末端同步进原子 payload）
+    _trigger_condition: Optional[TriggerCondition] = field(default=TriggerCondition.UNKNOWN, init=False, repr=False)
+    _compound_trigger: Optional[CompoundTrigger] = field(default=None, init=False, repr=False)
+    _alternative_trigger: Optional[AlternativeTrigger] = field(default=None, init=False, repr=False)
+    # §2.3 行755: 当alternative_trigger非空，此槽取总窗口最大的子选项的枚举（向后兼容fallback）
+    # _trigger_condition本身保持 ON_ANY（alt-trigger sentinel，多个消费方依赖）
+    _alt_largest_window_enum: Optional[TriggerCondition] = field(default=None, init=False, repr=False)
+    _trigger_constraint: Optional[TriggerConstraint] = field(default=None, init=False, repr=False)
     timing_word: TimingWord = TimingWord.IF
     targets_how: TargetType = TargetType.NOT_APPLICABLE
     # 频率声明临时槽（解析期中间量，末端同步为 FREQUENCY_RESTRICTION 原子；None=NO_RESTRICTION）
@@ -124,8 +126,8 @@ class Effect:
     summon_material_condition: Optional['SummonMaterialCondition'] = None
     atoms: list[AtomEffect] = field(default_factory=list)
     costs: list[CostAtom] = field(default_factory=list)
-    # P56-ARCH-2/FIX-7: 触发效果主语类型
-    trigger_subject: TriggerSubject | None = None
+    # P56-ARCH-2/FIX-7: 触发效果主语类型（解析期私有槽）
+    _trigger_subject: Optional[TriggerSubject] = field(default=None, init=False, repr=False)
     # P57-ARCH-1/P49-FIX-1: 效果发动源位置（真实区域；未提取时 None，如声明类 Effect）
     activation_source: ActivationSource | None = None
     # P55-ARCH-2: 条件性效果增强
@@ -134,13 +136,14 @@ class Effect:
     conditional_enhancement: Optional[ConditionalEffectAmplification] = None
     # P55-ARCH-2: 条件性增强的原始condition文本（用于后续原子重新解析）
     amplification_original_text: str = ""
-    # P54-FIX-5: 共享OPT组id临时槽（解析期中间量，同步为原子 shared_effect_ids）
+    # 互斥组id临时槽（解析期中间量，同步为原子 shared_effect_ids）
+    # 统一承载两种检测模式：CHOOSE_ONE(负key，_choose_one) 与 SHARED_OPT(正key，_apply_selective_hard_opt)
     _shared_opt_group_id: Optional[int] = field(default=None, init=False, repr=False)
     # §2.5 spec对齐: 聚合模式（SUM / MAX_IN_GROUP）
     aggregation_mode: str = ""  # ""=默认求和, "MAX_IN_GROUP"=组内取max
     # P54-FIX-7: PASSIVE_META_GRANT检测
-    # §2.4.0.2: ON_TARGETED 子类型（ATTACK_TARGET / EFFECT_TARGET / BOTH）
-    on_targeted_sub_type: str = ""
+    # §2.4.0.2: ON_TARGETED 子类型（ATTACK_TARGET / EFFECT_TARGET / BOTH；解析期私有槽）
+    _on_targeted_sub_type: str = field(default="", init=False, repr=False)
     passive_zone: str = ""  # "FIELD" / "MONSTER_ZONE" / "SPELL_TRAP_ZONE"
     # P54-FIX-7: 效果不会被无效化
     is_negation_immune: bool = False
@@ -158,8 +161,6 @@ class Effect:
     conditional_groups: list[ConditionalAtomGroup] = field(default_factory=list)
     # P22: 发动时状态条件标记（如互相连接状态/额外连接状态/属性条件）
     has_activation_state_condition: bool = False
-    # P45新增·GAP-1修复: CHOOSE_ONE多选一子Effect的组ID
-    choose_one_group_id: Optional[int] = None
     # P46新增·GAP-6修复: 可选替代激活费用
     optional_alt_cost: Optional[OptionalAlternativeActivationCost] = None
     # P46新增·GAP-3修复: 条件性CHOOSE_ONE升级

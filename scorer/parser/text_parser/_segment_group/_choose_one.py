@@ -28,18 +28,19 @@ def _parse_choose_one(card: Card, text: str, choose_match) -> List[Effect]:
 
     effects = []
 
-    # 使用固定group_id标记同属一个CHOOSE_ONE组的子Effect
-    choose_one_group_id = id(text)  # 以text内存地址作为组标识，同段子弹共享同一组ID
+    # 使用统一互斥组id标记同属一个CHOOSE_ONE组的子Effect
+    # 负值key避免与SHARED_OPT的正值哈希(1..100)碰撞；同段子弹共享同一组ID
+    me_group_key = -id(text)
     for i, bt in enumerate(bullets):
         e = _parse_single_effect(card, bt.strip(), i + 1)
         if e:
-            if e.trigger_condition == T.UNKNOWN and preamble_ignition:
-                e.trigger_condition = T.IGNITION
-            elif e.trigger_condition == T.UNKNOWN and _preamble_tc not in (T.UNKNOWN, T.IGNITION):
-                e.trigger_condition = _preamble_tc
+            if e._trigger_condition == T.UNKNOWN and preamble_ignition:
+                e._trigger_condition = T.IGNITION
+            elif e._trigger_condition == T.UNKNOWN and _preamble_tc not in (T.UNKNOWN, T.IGNITION):
+                e._trigger_condition = _preamble_tc
             # P45强制设置: CHOOSE_ONE子Effect的频率限制（临时槽，末端同步为原子）
             e._freq_decl = FrequencyRestriction.CHOOSE_ONE_PER_TURN
-            e.choose_one_group_id = choose_one_group_id
+            e._shared_opt_group_id = me_group_key
             effects.append(e)
 
     return effects

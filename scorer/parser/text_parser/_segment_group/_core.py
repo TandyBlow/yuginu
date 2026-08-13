@@ -1,7 +1,7 @@
 """_core — 效果文本分段主函数 _segment_text (从 _segment_group.py 拆出)"""
 
 import re
-from typing import List
+from typing import Dict, List, Optional
 from model.card import (
     Card, Effect,
     ConditionalEffectGrant,
@@ -37,11 +37,16 @@ def _split_inherent_summon_lead(card: Card, seg: str) -> List[str]:
     return [seg]
 
 
-def _segment_text(card: Card, text: str) -> List[Effect]:
-    """按编号/CHOOSE_ONE/此外分段"""
+def _segment_text(card: Card, text: str):
+    """按编号/CHOOSE_ONE/此外分段。返回 (effects, numbered_effect_ids)。
+
+    numbered_effect_ids: 编号效果N → 其产生的effect id列表
+    （含CHOOSE_ONE bullet展开、前导固有召唤句拆分后的续段；"此外"续句归属前一个编号效果）。
+    供 _apply_selective_hard_opt 按编号展开声明（如"①②共享1次"→ ①的bullet+②全部归组）。
+    """
 
     if not text.strip():
-        return []
+        return [], {}
 
     # 1) 先按编号①-⑳切分（仅匹配带冒号的编号——避免把效果文本内的引用编号也切开）
     # 例："②：这张卡的①的方法特殊召唤时才能发动。"中的①是引用，不切开
@@ -58,8 +63,16 @@ def _segment_text(card: Card, text: str) -> List[Effect]:
         segments = [text]
 
     effects: List[Effect] = []
+    numbered_effect_ids: Dict[int, List[int]] = {}
+    current_num: Optional[int] = None
 
     for idx, seg in enumerate(segments):
+        # 记录当前编号效果（前导①-⑳标记）；无标记的续段/“此外”归属当前编号
+        _num_m = re.match(r'[①-⑳][：:]', seg)
+        if _num_m:
+            current_num = ord(_num_m.group(0)[0]) - ord('①') + 1
+        _seg_start = len(effects)
+
         # CHOOSE_ONE 检测："从以下选择N个...发动/适用/使用"
         # 允许"效果"缺失（"从以下选择1个"而非"从以下效果中选择1个"）
         # 允许"选择N个"与"发动/适用/使用"之间隔最多 30 字符（如霍丽苏"选择1个，把那属性...发动"）
@@ -134,4 +147,9 @@ def _segment_text(card: Card, text: str) -> List[Effect]:
                     e.id = len(effects) + 1
                     effects.append(e)
 
-    return effects
+        # 记录本段产生的effect id → 当前编号效果
+        if current_num is not None and len(effects) > _seg_start:
+            numbered_effect_ids.setdefault(current_num, []).extend(
+                range(_seg_start + 1, len(effects) + 1))
+
+    return effects, numbered_effect_ids
