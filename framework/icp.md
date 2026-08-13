@@ -549,7 +549,6 @@ opponent_zone_preference = {
 | ATTACK_WHILE_DEFENSE |  | 值=0.8（atom_catalog 基准） |
 | BATTLE_PHASE_LOCK_OPPONENT |  | 值=2.5（atom_catalog 基准） |
 | BATTLE_PHASE_SKIP_SELF |  | 值=-1.5（atom_catalog 基准） |
-| CHOOSE_ONE |  | 实现值 0.8（parser atom_missing，框架正式设计待补） |
 | DECK_TOP_SCOUT |  | 值=0.6（atom_catalog 基准） |
 | DEF_AS_ATK |  | 值=0.7（atom_catalog 基准） |
 | DETACH_XYZ_MATERIAL |  | 值=1.0（atom_catalog 基准；parser 实现值 1.2（双值待裁决）） |
@@ -3359,7 +3358,7 @@ rider_patterns = {
 
 **P45新增·CHOOSE_ONE子项的P(option_usable)可用概率建模（GAP-3修复）**：
 
-> **【2026-08-02 标注·未落地】** 以下 P(option_usable) = P(cost可支付) × P(scope内有合法目标) × P(隐式条件满足) 三因子模型**未落地**：代码 `_effect_icp_core.py:30-40` 实际实现为 `total = max_atom_value + flexibility_bonus`（GAP-4），未乘任何选项可用概率。此节为设计描述/历史设想，保留供参考，非当前实现。
+> **【2026-08-02 标注·未落地】【2026-08-12 已废弃·统一互斥组】** 以下 P(option_usable) = P(cost可支付) × P(scope内有合法目标) × P(隐式条件满足) 三因子模型**从未落地**。2026-08-12 起 CHOOSE_ONE 与 SHARED_OPT 统一为**互斥组**聚合（`FREQUENCY_RESTRICTION.shared_effect_ids` 分组，组内 `sum×1/√n`，n=1 不打折），P(option_usable) 概率模型与 max+flexibility_bonus 一并被此简单公式取代，不再按选项概率修正。此节为设计描述/历史设想，保留供参考，非当前实现。
 
 当Effect含CHOOSE_ONE子项（●bullet或"从以下效果选择1个"）时，各选项的ICP不应仅取max——还应将各选项的**可用概率**纳入计算。未使用的选项价值为0。
 
@@ -3378,12 +3377,29 @@ rider_patterns = {
 
 **P45新增·CHOOSE_ONE模态灵活性溢价（flexibility_bonus·GAP-4修复）**：
 
+> **【2026-08-12 已废弃】** 被统一互斥组公式 `sum×1/√n` 取代（见下）。原公式保留供历史参考。
+
 "一卡多模"的灵活性本身有战略价值——同一张卡可应对多种局面。在取max的基础上，额外给予flexibility_bonus：
 ```
 flexibility_bonus = 0.3 × (num_options - 1)  # 每多一个选项+0.3，2选项→+0.3, 3选项→+0.6
 # 此bonus在ICP聚合时加到CHOOSE_ONE的max值之上
 # 巳剑之勾玉（2选项）→ flexibility_bonus = 0.3
 ```
+
+**2026-08-12 统一互斥组公式（当前实现）**：
+
+CHOOSE_ONE（"从以下效果选择1个发动"）与 SHARED_OPT（"①②效果1回合只能有1次使用其中任意1个"）语义同为**一组效果里每次只能用一个（互斥）**，合并为同一机制：
+```
+组标记：FREQUENCY_RESTRICTION 原子的 shared_effect_ids（两种检测模式统一写入）
+组聚合：group_icp = Σ(组内各effect ICP) × 1/√n   （n = 组内effect数）
+n=1 → 1/√1=1，不打折（单选项即普通效果）
+# 巳剑之勾玉（2选项）→ (bullet1_ICP + bullet2_ICP) × 1/√2
+# 女主角之光（①②共享1次，①的2 bullet + ②共3成员）→ Σ× 1/√3
+```
+要点：
+- 消除旧设计两套公式（CHOOSE_ONE max+0.3 与 SHARED_OPT max+0.5）叠加在同一张卡上的不自洽。
+- SHARED_OPT 声明"①②"现按编号展开为 ① 的全部bullet + ② 自身，修复②被排除在共享组外的漏计。
+- 实现：解析端 `_segment_text` 返回 numbered_effect_ids，`_apply_selective_hard_opt` 按编号展开；打分端 `scoring/icp/_core.py::_mutual_exclusive_gid` 统一分组聚合。
 
 **P45新增·对方回合惊喜/干扰溢价（opponent_turn_surprise·GAP-5修复）**：
 
@@ -4552,14 +4568,20 @@ def detect_shared_opt_in_cross_effect_layer(C):
 
 **在ICP聚合公式中的处理**（§3.4）：
 
+> **【2026-08-12 已废弃·统一互斥组】** 共享OPT的聚合已与 CHOOSE_ONE 统一为互斥组（`sum×1/√n`，见 §3.3 统一互斥组公式），不再单独用 max+flexibility_bonus。原公式保留供历史参考。
+
 ```
 # 正常模式（默认）：
 ICP = Σ(effect_i.ICP) for all effect_i in C.effects
 
-# 共享OPT模式：
+# 共享OPT模式（历史实现，2026-08-12 起被统一互斥组公式取代）：
 shared_group_icp = max(effect_i.ICP for effect_i in shared_opt_group) + flexibility_bonus(+0.5)
 other_effects_icp = Σ(effect_j.ICP for effect_j not in shared_opt_group)
 ICP = shared_group_icp + other_effects_icp
+
+# 2026-08-12 统一互斥组：
+# 共享组（shared_effect_ids 标记，含①全部bullet + ②自身）→ sum×1/√n
+shared_group_icp = Σ(effect_i.ICP for effect_i in shared_opt_group) / √(len(shared_opt_group))
 ```
 
 ---
@@ -5217,7 +5239,7 @@ DEFAULT_LOCATION_PROBS = {
 - **HARD_OPT_CARDNAME_VARIANT_LAUNCH**：同 HARD_OPT_CARDNAME，frequency_multiplier = 1.0。此变体是卡名级发动次数限制（"「XX」在1回合只能发动1张"），语义与 HARD_OPT_CARDNAME 完全相同（均限制整张卡1回合1次），仅表达方式不同（"发动" vs "使用"）
 - **HARD_OPT_PER_EFFECT**：同上，全部求和不打折扣
 - **HARD_OPT_PER_EFFECT_SELECTIVE**（P27新增·ISSUE-3修复）：仅对声明中提及的效果编号应用 HARD OPT（frequency_multiplier=1.0），其余编号效果按 NO_RESTRICTION 处理（frequency_multiplier=2.0）。若声明提及多个编号（如"这个卡名的①②的效果1回合只能使用1次"→效果①②均×1.0），其余编号效果×2.0。此修复防止"被动增益+主动效果"混合卡（如本卡）中被动增益被错误赋予 HARD OPT 折扣
-- **CHOOSE_ONE_PER_TURN**：从多个选项中取价值最高的。**P27增强·ISSUE-4修复**：当多个选项映射到同一 AtomType（如两个均为 NEGATE_ACTIVATION_AND_DESTROY），但目标/条件不同时，不再简单取 max(base_value)。改为分别计算 `option_value × P(option_usable)`，取 max。其中 P(option_usable) 基于选项的 scope/条件约束估算：
+- **CHOOSE_ONE_PER_TURN**：**2026-08-12 起按统一互斥组公式聚合：组内 `sum×1/√n`（n=选项数，n=1 不打折），不再取 max 或按 P(option_usable) 修正**（见 §3.3 统一互斥组公式；SHARED_OPT 同一公式）。历史实现（P27·ISSUE-4修复）为从多个选项中取价值最高的，并按 `option_value × P(option_usable)` 修正，保留供参考：
   - 选项1（TRIGGERING_EFFECT）：P(usable) ≈ 1.0（只要触发条件满足，总有触发源效果可响应）
   - 选项2（PREVIOUS_CHAIN_LINK）：P(usable) ≈ 0.70（需要链长度≥2，且链上前一个效果未被无效/离场）
   - 示例（本卡效果②）：选项1 value = 3.5 × 1.0 = 3.5；选项2 value = 3.5 × 0.70 = 2.45 → 取 max = 3.5（选项1）。若选项2有更优的匹配场景（如对手核心卡在 chain link 1，选项2无法触及→P(usable)=0），则差异更大
@@ -5410,7 +5432,7 @@ if re.search(r'取除.*?指示物', text):
 | `LP_HALVE` / `LP_DAMAGE_NEGATE` / `LP_DAMAGE_NEGATE_ALL` | 与正文不一致待裁决 | atom_catalog 与正文 §3.2.1 J 数值不同 |
 | `DETACH_XYZ_MATERIAL` | 双值待裁决 | atom_catalog 1.0 vs parser 1.2 |
 | `RIDER_CONDITIONAL_LEAVE_MODIFY` | 死原子 | 仅枚举定义，parser 不提取、scoring 不计分（触发概率两概率无数值） |
-| `CHOOSE_ONE` P(option_usable) 三因子 | 未落地 | 代码实现为 max + flexibility_bonus，未乘选项可用概率 |
+| `CHOOSE_ONE` P(option_usable) 三因子 | 已废弃（2026-08-12） | 从未落地；现被统一互斥组公式 `sum×1/√n` 取代（见 §3.3），不再按选项概率修正 |
 | `equipment_synergy_bonus` | 未实现 | §3.4 聚合公式列出，代码 0 命中 |
 
 **正文中的"定义状态"三态**（见 §0.3）：`见正文` / `值=X（来源）` / `留白`。本表是"留白/双值/未落地"类的集中视图。

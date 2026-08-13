@@ -86,3 +86,12 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
   - ACC `detect_cost_precondition` 统一分支：`penalty = Σ |base| × (1 − availability)`，`availability = deckbuilding × gameplay`；`recompute_deckbuilding_availability_from_deck` 扩到 scope 型 cost（`min(1, count/3)`）。删 4 个 per-type 特化分支。
 - **量化影响**（全池 14810 + 7 deck）：ICP 排序 Spearman 0.996、EFF 0.98；7 deck deck_total 排序 base vs A 完全一致；能玩-垃圾 gap +3.3 保留。权重稀释：availability 进 ACC（COND 权重 0.20）后其在 deck_total 的影响力约为旧 ICP 路径的 1/8——用户接受（权重不动）。
 - **已知边界**：正收益 cost 无数据源（`_COST_PENALTIES` 全负，synergy_rebate 只能打折不翻正）；`scope_driven_named_card_requirement`（P56-FIX-4，效果指名卡依赖）独立存活，与 cost availability 有潜在重叠未并。
+
+## CHOOSE_ONE 与 SHARED_OPT 统一为互斥组（2026-08-12，commit 7fa2e29）
+
+- **背景**：CHOOSE_ONE（"从以下效果选择1个发动"，●bullet 拆分）与 SHARED_OPT（"①②效果1回合只能有1次使用其中任意1个"）语义同为"一组效果里每次只能用1个（互斥）"，但实现为两套机制：CHOOSE_ONE 靠 `choose_one_group_id` 临时槽（内存地址 id）+ `max+flexibility_bonus(0.3)`；SHARED_OPT 靠 `_shared_opt_group_id` + `shared_effect_ids` + 独立 `_shared_opt_adjustment`（max+0.5）。两套在同一张卡上叠加时不自洽（女主角之光实测合成为 `2max−A−B+②+0.8` 而非 `max(A,B,②)`）。
+- **实证发现（全池核实）**：① `AtomType.CHOOSE_ONE` 值原子（0.8/1.0）**0 命中**——bullet 只用自己的文本解析不含前导语，两条 atom_missing 规则全死；② 108/780 个 bullet 的 `CHOOSE_ONE_PER_TURN` 频率原子被选择性声明覆盖（HARD_OPT/SHARED_OPT，全×1.0）；③ 女主角之光/六武式袭双阵的 SHARED_OPT 共享组 `shared_ids=[1,2]` **漏了②（id3）**——编号声明"①②"被映射到 bullet 拆分的 id 而非编号效果自身。
+- **裁决（用户拍板）**：合并为同一原子（`FREQUENCY_RESTRICTION` 的 `shared_effect_ids`）的**两种检测模式**；打分公式改为 **`组内 sum×1/√n`**（n=组内 effect 数，n=1 不打折），替换原 max+flexibility_bonus。
+- **落地**：`_segment_text` 返回 `numbered_effect_ids`（编号效果→effect id 映射，含 bullet 展开）；`_apply_selective_hard_opt` 按编号展开声明（"①②"→①全部 bullet+②自身，`shared_ids [1,2]→[1,2,3]`）；`_choose_one` 模式A盖统一互斥组临时槽（负 key，避免与 SHARED_OPT 正 key 哈希碰撞）；sync 统一写 `shared_effect_ids`；打分 `_core.py::_mutual_exclusive_gid` 统一分组 `sum×1/√n`；删 `choose_one_group_id` 字段与 `_shared_opt_adjustment` 调用；删死原子 `AtomType.CHOOSE_ONE` 及其两条 atom_missing 规则。
+- **验证**：360/360 卡分组结构等价（纯模式A 353 卡新 shared_effect_ids 分组 == 旧 choose_one 分组；SHARED_OPT 7 卡 ② 归组）；`calculate_icp` 全量 0 错误；sync_check 6/6。
+- **已知边界**：圣魔裁决之雷写"各能选择1次"（选项不互斥、可都用），sum×1/√2 比旧 max 更接近全加但未根治——该措辞变体未单独建模（parser 缺口，留待）。

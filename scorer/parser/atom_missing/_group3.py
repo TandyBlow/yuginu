@@ -109,10 +109,6 @@ def _extract_atoms_group3(atoms, text, card, original_text, existing, scopes):
         if '除外' not in text and re.search(r'(?:把|将)[^。，\n]{0,40}作为[^。，\n]{0,40}(?:融合|同调|超量|链接|连接|仪式)素材', text):
             atoms.append(AtomEffect(type='MATERIAL_ROLE_FLEX', base_value=1.3,
                                     data_source_layer='L0_TEXT_EXTRACTABLE'))
-    # 1回合1次，从以下效果选N个发动
-    if re.search(r'1回合1次.*从以下效果中?(?:选择|选)(\d+)个(?:发动|适用)', text):
-        atoms.append(AtomEffect(type='CHOOSE_ONE', base_value=0.8,
-                                data_source_layer='L0_TEXT_EXTRACTABLE'))
     # 这张卡也能通过...来发动
     if re.search(r'(?:这张卡|此卡)也能.{0,30}(?:解放|送去墓地|除外)来发动', text):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
@@ -126,11 +122,6 @@ def _extract_atoms_group3(atoms, text, card, original_text, existing, scopes):
     # 与 trigger_detector._rule_summon_rule 同步
     if 'NORMAL_SUMMON_COST_REDUCTION' not in existing and re.search(r'也能把[^，。]*解放[^，。]*作召唤', text):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
-                                data_source_layer='L0_TEXT_EXTRACTABLE'))
-    # 选择两方/双方适用
-    m = re.search(r'可以选(两方|双方|全部|(\d+)方)(?:适用|发动)', text)
-    if m:
-        atoms.append(AtomEffect(type='CHOOSE_ONE', base_value=1.0,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # 装备转移：把这张卡装备的N张给M只装备
     m = re.search(r'装备的(\d+)张「([^」]+)」给.{0,10}(\d+)只', text)

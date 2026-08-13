@@ -1110,17 +1110,20 @@ if C.atk and C.atk >= 2500 and C.monster_type != "LINK":
 
 正则匹配 `(被[^的]+)的回合的(结束阶段|准备阶段|战斗阶段|主要阶段)才能发动`，提取 primary_trigger → ON_* 枚举、secondary_constraint → 阶段枚举、temporal_relation → SAME_TURN（默认）。将 Effect.trigger_condition 设为 AUTO_APPLY_FLAG_THEN_TRIGGER，附加 compound_trigger 结构体。
 
-#### 2.4.1.2 SUMMON_RULE（召唤规则）
+#### 2.4.1.2 SUMMON_RULE（召唤限制 Type 1）与 INHERENT_SUMMON（固有召唤效果 Type 2）
 
-文本含"才能从额外卡组特殊召唤"或"不能通常召唤。必须用[方式]才能特殊召唤"或"[动作]的场合才能特殊召唤"（P53-FIX-1新增）。spell_speed=0，不进入连锁，atoms 强制为空。仅在 ISD（§4.1.2）中作为"禁止替代出场路径"约束使用。
+**2026-08-11 Type1/Type2 拆分**：原 SUMMON_RULE 将"召唤方式限制"与"固有自召动作"混为一桶，并按"atoms 强制为空"丢弃全部信息（真效果被吞、召唤 cost 信息丢失）。现按**召唤句是否含玩家动作**分界为两类：
 
-**P53-FIX-1·"解放的场合才能"模式识别**：
-当文本为"把[条件]的场合才能特殊召唤"时（如万物创世龙"把攻击力合计和守备力合计的总计直到10000以上的自己场上的怪兽解放的场合才能特殊召唤"）：
-1. 先检测"不能通常召唤"前缀→确认这是SUMMON_RULE范畴
-2. 提取"的场合才能特殊召唤"前的动作描述作为SUMMON_RULE的cost部分
-3. "场合"在此上下文中不代表触发式效果——整句语义是"只有通过解放满足条件这一途径才能特殊召唤"，是出场条件声明，非效果触发声明
-4. 判定优先级：SUMMON_RULE检测中先检测"的场合才能特殊召唤"模式→若匹配且前面无"发动"关键词→归类为SUMMON_RULE而非ON_*触发式效果
-5. 提取的cost部分参与cost_atom计分（COST_TRIBUTE_THRESHOLD，见§3.2.2·P53-ARCH-6）
+- **Type 1 召唤限制（SUMMON_RULE）**：纯方法限制，无玩家动作——"用[方式]才能从额外卡组特殊召唤"、"不能通常召唤。必须用[方式]才能特殊召唤"、"不用X召唤不能特殊召唤"、"只能通过xx的特殊召唤"、"用卡的效果才能特殊召唤"。非效果、不进连锁、spell_speed=0。仅作为声明原子 `CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD`（ceffects[0]，见 `_declaration.py`）存在，不生成 row1 效果；ISD（§4.1.2）读作"禁止替代出场路径"约束。
+- **Type 2 固有召唤效果（INHERENT_SUMMON）**：召唤句含玩家动作/cost——"把[条件]的场合才能/可以特殊召唤"（万物创世龙、陷阱吞噬者）、"做/作祭品特殊召唤"（不死王 巫妖）、"也能..重叠来超量召唤"、"也能把N只怪兽解放作召唤"。不入连锁（spell_speed=0）但本身是有效果价值的行为：走分段成为 row1 效果，`SS_*`/`SS_FROM_*` 等原子正常提取、正常计分 ICP。因不入连锁只能被"召唤无效"类（神宣/神警）拦截、不能被效果无效（灰流丽/泡影/遮蒙）拦截 → ICP 中 SS 原子 timing ×1.1 非连锁溢价（"非连锁自招 > 连锁自招"）。出场条件可行性由 ISD（§4.1.1 P53-ARCH-9）建模。
+
+**判定分界（`trigger_detector/rules_cardtype.py:_rule_summon_rule`，Type 2 检测必须在 SUMMON_RULE 返回之前执行）**：
+- 含动作动词（送去墓地|除外|解放|祭品|丢弃|回到手卡|回到卡组|重叠来超量召唤）且语义为自召 → INHERENT_SUMMON
+- 无动作的纯方法限制 → SUMMON_RULE（Type 1 声明）
+
+**混合文本拆分（`text_parser/_segment_group/_core.py`）**：无编号文本"[召唤句。][后续真效果]"（如秘仪之力EX"…才能特殊召唤。这张卡特殊召唤成功时…●表：…●里：…"、不死王 巫妖）在分段时把前导固有自召句独立拆成 INHERENT_SUMMON 效果，后续真效果回到各自正确触发，避免后续效果继承 INHERENT_SUMMON 触发导致 timing 膨胀。
+
+**P53-FIX-1 语境校正**："把[条件]的场合才能特殊召唤"（万物创世龙"把攻击力合计和守备力合计的总计直到10000以上的自己场上的怪兽解放的场合才能特殊召唤"）归 INHERENT_SUMMON——"场合"不代表触发式效果（整句语义是"只有通过解放满足条件这一途径才能特殊召唤"），是固有自召声明，非效果触发声明。cost 部分（解放/除外/送墓）作为 INHERENT_SUMMON 效果的原子参与计分。
 
 #### 2.4.1.3 AUTO_APPLY_ON_SUMMON（自动适用效果）
 
@@ -1443,7 +1446,7 @@ BOTH: "成为攻击·效果的对象时" / "成为攻击或效果的对象时"
 | SOFT_OPT_PER_EFFECT | ×1.5 | 见正文 |
 | OR_OUTPUT_ONE_PER_TURN | ×1.3 | 见正文 |
 | PER_ZONE_ENTRY_ONE_TIME_USE | ×1.25 | 见正文 |
-| SHARED_OPT | max聚合模式 | ×1.0（P54-FIX-5：max聚合而非独立乘数；代码 `probability_tables/frequency_quality.py:84`） |
+| SHARED_OPT | 互斥组聚合模式 | ×1.0（P54-FIX-5：互斥组聚合而非独立乘数；2026-08-12 与 CHOOSE_ONE 合并为统一互斥组，按 `shared_effect_ids` 分组 `sum×1/√n`；代码 `probability_tables/frequency_quality.py:84`） |
 | HARD_OPT_PER_EFFECT_VARIANT3 | §2.5: 共享OPT变体3（与SHARED_OPT同语义的命名别名） | 见正文 |
 | SUMMON_FREQ_NONE | 无召唤频率限制 | 见正文 |
 | SUMMON_FREQ_HARD_OPT_PER_TURN | "1回合只能有1次特殊召唤" | 见正文 |
@@ -1556,34 +1559,30 @@ patterns = {
 ```python
 def apply_shared_opt_aggregation(C):
     """
-    对共享OPT的效果组使用max聚合而非sum。
+    对共享OPT的效果组使用互斥组聚合（2026-08-12 统一为 sum×1/√n）。
 
     共享OPT的特征：
     - 多个编号效果（如①和②）
     - 频率声明为HARD_OPT_PER_EFFECT_VARIANT3：
       "这个卡名的①②的效果1回合只能有1次使用其中任意1个"
     - 每回合玩家只能从{①,②}中选择1个发动
+
+    2026-08-12 统一互斥组：与 CHOOSE_ONE 合并为同一原子的两种检测模式，
+    检测结果统一写入 FREQUENCY_RESTRICTION 原子的 shared_effect_ids，
+    打分端按 shared_effect_ids 分组，组内 sum×1/√n（n=组内effect数，n=1不打折）。
+    ② 也归入共享组（修复 bullet 拆分后编号错位导致②被排除的问题）。
     """
     for card in D:
         # 检测共享OPT模式
         shared_opt_groups = detect_shared_opt_effects(card)
-        # 返回如 [(eff_1, eff_2)] 列表
+        # 返回如 [(eff_1, eff_2, eff_3)] 列表（含①的全部bullet + ②自身）
 
         for group in shared_opt_groups:
             # 计算各效果ICP
             individual_icps = [calculate_effect_icp(eff) for eff in group]
 
-            # 共享OPT聚合 = max(各效果ICP) + flexibility_bonus
-            max_icp = max(individual_icps)
-
-            # flexibility_bonus：因可以选择更优项而产生的灵活性溢价
-            # 各效果的trigger_condition不同→在不同对局状态下不同项更优
-            # shared_opt的flexibility_bonus高于CHOOSE_ONE（+0.5 vs +0.3）
-            # 因为各效果有独立触发条件，可选池更宽
-            flexibility_bonus = 0.5
-
-            # 各效果的unused价值不计入ICP（取max而非sum）
-            group_aggregated_icp = max_icp + flexibility_bonus
+            # 互斥组聚合 = sum(各效果ICP) × 1/√n
+            group_aggregated_icp = sum(individual_icps) / (len(individual_icps) ** 0.5)
 
             # 用此聚合值替代原位各效果的ICP之和
             card.effect_group_icp[group_id] = group_aggregated_icp
@@ -1596,21 +1595,23 @@ def detect_shared_opt_effects(card):
     if card.frequency_restriction == 'HARD_OPT_PER_EFFECT_VARIANT3':
         # 从频率声明文本中提取受影响的编号
         # "这个卡名的①②的效果1回合只能有1次使用其中任意1个"
-        # → affected_numbers = [1, 2]
+        # → affected_numbers = [1, 2]（2026-08-12：展开为①的全部bullet + ②自身）
         affected_numbers = extract_affected_effect_numbers(card)
         affected_effects = [card.effects[n-1] for n in affected_numbers]
         return [(affected_effects)]  # 一组共享OPT
     return []
 ```
 
-**与CHOOSE_ONE_PER_TURN的区别**：
+**与CHOOSE_ONE_PER_TURN的区别**（2026-08-12 起已统一）：
 
 | 维度 | CHOOSE_ONE_PER_TURN | shared_opt (HARD_OPT_PER_EFFECT_VARIANT3) |
 |------|--------------------|------------------------------------------|
 | 作用层级 | 同一Effect内的多个●子项 | 多个独立Effect（不同编号）之间 |
-| 聚合方式 | max(各●ICP) + flexibility_bonus(+0.3) | max(各Effect.ICP) + flexibility_bonus(+0.5) |
-| flexibility_bonus差异 | +0.3（子项在同一触发时机下选择） | +0.5（各Effect有独立触发条件，选择空间更大） |
-| 文本特征 | "从以下效果选择1个发动" | "①②的效果1回合只能有1次使用其中任意1个" |
+| 聚合方式 | 统一互斥组：sum×1/√n | 统一互斥组：sum×1/√n（与CHOOSE_ONE同一公式） |
+| 检测模式 | 文本"从以下效果选择1个发动"+●bullet | 文本"①②的效果1回合只能有1次使用其中任意1个" |
+| 组标记 | FREQUENCY_RESTRICTION.shared_effect_ids | 同一字段 |
+
+（历史：P54曾用 max+flexibility_bonus(+0.5)，CHOOSE_ONE用max+0.3；2026-08-12 统一为 sum×1/√n，消除两套公式叠加不自洽问题。）
 
 **自奏之阶（Crescendo）实例**：
 ```
@@ -1963,7 +1964,7 @@ def detect_shared_opt_effects(card):
    - 对比旧版全加(6.65) → 修复后降低 48%，符合实际对局中不总达到4张的现实
 
 9. **●bullet 子项 CHOOSE_ONE 解析（P45新增·GAP-1修复）**：
-   当效果文本包含 ● 子项符号且 Effect 的 frequency_restriction 为 CHOOSE_ONE_PER_TURN 时（非条件分支模式，即●前无"的场合"等条件词），每个 ● 子项被视为一个独立的**子Effect**，关系为`CHOOSE_ONE`（多选一，取max而非求和）。
+   当效果文本包含 ● 子项符号且 Effect 的 frequency_restriction 为 CHOOSE_ONE_PER_TURN 时（非条件分支模式，即●前无"的场合"等条件词），每个 ● 子项被视为一个独立的**子Effect**，标记为互斥组关系（多选一）。**2026-08-12 统一互斥组**：与 SHARED_OPT（"①②效果1回合只能1次使用任意1个"）合并为同一原子的两种检测模式——两者都通过 `FREQUENCY_RESTRICTION` 原子的 `shared_effect_ids` 标记组身份，打分端按此统一分组聚合（`sum×1/√n`，见 icp.md §3.3）。
 
    **解析步骤**：
    a. 检测 Effect 的 frequency_restriction 是否为 CHOOSE_ONE_PER_TURN 或文本含CHOOSE_ONE声明关键词。关键词检测正则（P46扩展·GAP-2修复）：`从以下效果(?:选择|选)(\d+)个(?:发动|适用)`——覆盖以下文本变体：
@@ -1976,23 +1977,23 @@ def detect_shared_opt_effects(card):
    c. 每段独立提取 cost_text（"才能发动"前的部分）和 effect_text
    d. 每段独立进行原子效果提取（§3.1）和费用原子提取（§3.2.2）
    e. 各子项的 is_targeting / is_mandatory / scope 等标志位**独立**附着（§3.3 DIV-3修复）
-   f. 标记子项关系为 CHOOSE_ONE，在 ICP 聚合中取 max(各子项ICP) 而非求和（防止double-counting）
+   f. 标记子项关系为 CHOOSE_ONE 互斥组，在 ICP 聚合中按统一互斥组公式 `sum×1/√n` 聚合（防止double-counting）
 
    **与条件分支●子项（规则7）的关键区别**：
    | 维度 | 条件分支●（规则7） | CHOOSE_ONE●（P45新增·规则9） |
    |------|-------------------|---------------------------|
    | 关系 | 累加（各阈值均可能触发） | 多选一（每次发动选1个执行） |
-   | ICP聚合 | Σ(group_icp × P(threshold_met)) | max(各子项ICP) |
+   | ICP聚合 | Σ(group_icp × P(threshold_met)) | sum(各子项ICP)×1/√n（2026-08-12 统一互斥组公式） |
    | 判定关键词 | "●N张以上：" | "从以下效果(选择|选)N个(发动|适用)"（P46扩展） |
    | 示例 | 摇晃的目光 | 巳剑之勾玉、三战之才 |
 
-   **CHOOSE_ONE子项的ICP聚合**：
+   **CHOOSE_ONE子项的ICP聚合**（2026-08-12 起）：
    ```
-   # 对巳剑之勾玉：
+   # 对巳剑之勾玉（2选项）：
    # bullet1 ICP = DESTROY(2.0) × quality × timing × freq - COST_TRIBUTE(-2.0→软费用修正后-1.0)
    # bullet2 ICP = RITUAL_SUMMON(1.8) × quality × timing × freq - COST_TRIBUTE_VARIABLE(-4.0)
-   # 最终Effect ICP = max(bullet1_ICP, bullet2_ICP) + flexibility_bonus(见§3.3)
-   # 若误用求和 → bullet1+bulllet2 = 严重高估
+   # 最终Effect ICP = (bullet1_ICP + bullet2_ICP) × 1/√2
+   # （历史：P45用 max+flexibility_bonus=0.3×(n-1)；2026-08-12 改为 sum×1/√n，n=1 不打折）
    ```
 
 10. **"那之后，可以"可选后续拆分（P45扩展·GAP-11修复）**：
@@ -4042,15 +4043,23 @@ SUMMON_RULE_PATTERNS = [
 ]
 ```
 
-### 23.3 SUMMON_RULE 的处理
+### 23.3 SUMMON_RULE 的处理（2026-08-11 Type1/Type2 拆分后）
 
-SUMMON_RULE 不是效果——它不进入连锁、不需要发动声明。框架已正确定义其处理方式：
+补充23的变体识别正则现在按"召唤句是否含玩家动作"分流到两个触发（见 §2.4.1.2）：
+
+**Type 1 SUMMON_RULE（无动作的纯方法限制）**——不是效果，不进入连锁、不需要发动声明：
 - spell_speed = 0
-- atoms 强制为空
+- 不生成 row1 效果；仅作为 `CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD` 声明原子（ceffects[0]）存在
 - ICP 计分中完全跳过
-- 仅在 ISD (§4.1.2) 中作为素材约束和替代出场路径禁用依据
+- 仅在 ISD（§4.1.2）中作为"禁止替代出场路径"约束依据
 
-补充23仅扩展识别正则，不改变处理逻辑。
+**Type 2 INHERENT_SUMMON（含动作的固有自召）**——不入连锁但本身是有效果价值的行为：
+- spell_speed = 0
+- 生成 row1 效果，`SS_*`/`SS_FROM_*` 原子正常提取计分
+- ICP 计入 + 非连锁溢价 ×1.1（只能被"召唤无效"类拦截、不能被效果无效拦截）
+- 出场条件可行性由 ISD（§4.1.1 P53-ARCH-9）建模
+
+**判定分流**：变体1"不用XX召唤不能特殊召唤"（流天类星龙）→ Type 1；变体2"这张卡不能特殊召唤"→ Type 1（或 CANNOT_SPECIAL_SUMMON 声明）；变体3"只能通过XX来召唤"→ Type 1；变体4"这张卡用XX才能特殊召唤"→ Type 1；含动作的"把XX除外/解放/送去墓地的场合才能特殊召唤"→ Type 2 INHERENT_SUMMON。
 
 ---
 

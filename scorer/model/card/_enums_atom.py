@@ -255,7 +255,6 @@ class AtomType(Enum):
     ATTACK_WHILE_DEFENSE = auto()
     BATTLE_PHASE_LOCK_OPPONENT = auto()
     BATTLE_PHASE_SKIP_SELF = auto()
-    CHOOSE_ONE = auto()
     DECK_TOP_SCOUT = auto()
     DEF_AS_ATK = auto()
     DETACH_XYZ_MATERIAL = auto()
