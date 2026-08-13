@@ -94,4 +94,5 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **裁决（用户拍板）**：合并为同一原子（`FREQUENCY_RESTRICTION` 的 `shared_effect_ids`）的**两种检测模式**；打分公式改为 **`组内 sum×1/√n`**（n=组内 effect 数，n=1 不打折），替换原 max+flexibility_bonus。
 - **落地**：`_segment_text` 返回 `numbered_effect_ids`（编号效果→effect id 映射，含 bullet 展开）；`_apply_selective_hard_opt` 按编号展开声明（"①②"→①全部 bullet+②自身，`shared_ids [1,2]→[1,2,3]`）；`_choose_one` 模式A盖统一互斥组临时槽（负 key，避免与 SHARED_OPT 正 key 哈希碰撞）；sync 统一写 `shared_effect_ids`；打分 `_core.py::_mutual_exclusive_gid` 统一分组 `sum×1/√n`；删 `choose_one_group_id` 字段与 `_shared_opt_adjustment` 调用；删死原子 `AtomType.CHOOSE_ONE` 及其两条 atom_missing 规则。
 - **验证**：360/360 卡分组结构等价（纯模式A 353 卡新 shared_effect_ids 分组 == 旧 choose_one 分组；SHARED_OPT 7 卡 ② 归组）；`calculate_icp` 全量 0 错误；sync_check 6/6。
-- **已知边界**：圣魔裁决之雷写"各能选择1次"（选项不互斥、可都用），sum×1/√2 比旧 max 更接近全加但未根治——该措辞变体未单独建模（parser 缺口，留待）。
+- **已知边界**：~~圣魔裁决之雷写"各能选择1次"（选项不互斥、可都用），sum×1/√2 比旧 max 更接近全加但未根治——该措辞变体未单独建模（parser 缺口，留待）。~~
+- **后续裁决（2026-08-12）·各能选择1次拆独立效果**：用户拍板"各能选择1次"的选项应拆成**条件相同、动作不同的独立效果**（不互斥）。`_parse_choose_one` 检测 `的?以下效果1回合各能(?:选择|适用|发动|使用)1次` → bullet 不进互斥组、频率=HARD_OPT_PER_EFFECT(×1.0)、正常求和。实测39张候选卡拆分（圣魔裁决之雷/电子暗黑侵略/钢弦祭他手/魔女术代理师傅等），圣魔裁决之雷组贡献 2.33→3.298。该正则不匹配"①②各能使用1次"（编号声明语境，仍走 §2.5 HARD_OPT_PER_EFFECT）。
