@@ -25,10 +25,14 @@ def _isd_summon_rule_self(card: Card, deck: List[Card]) -> float:
     # P53-ARCH-9: SUMMON_RULE_SELF ISD路径
     # 适用于"不能通常召唤。满足条件X才能特殊召唤"且非额外卡组怪兽
     # 使用SummonOrigin.SPECIAL_SUMMONED_BY_OWN_RULE标记
-    # 2026-08-11 Type2 拆分：主卡组自召怪兽现为 INHERENT_SUMMON 触发；SUMMON_RULE 保留兜底。
-    is_summon_rule_self = any(
-        get_trigger_condition(eff) in (TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON)
-        for eff in card.ceffects[ROW_MAIN]
+    # 2026-08-13 迁移：Type 1 SUMMON_RULE 迁为 CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD
+    # 声明原子（ceffects[0]）；Type 2 INHERENT_SUMMON 保留 row1 读取。
+    is_summon_rule_self = (
+        has_declaration(card, "CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD")
+        or any(
+            get_trigger_condition(eff) == TriggerCondition.INHERENT_SUMMON
+            for eff in card.ceffects[ROW_MAIN]
+        )
     )
     # spec: 三条伴必须同时满足
     #   (1) cannot_be_normal_summoned == True

@@ -1,6 +1,9 @@
+from model.card import get_trigger_condition
+
 """isd_extensions.grave — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
+
 from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 import re
 
@@ -29,7 +32,7 @@ def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
                     break
             if a.type in ('BANISH_IMMUNE', 'IMMUNE_ACTIVATED_EFFECTS'):
                 # 墓地中也能适用的保护
-                tc_name = eff.trigger_condition.name if hasattr(eff.trigger_condition, 'name') else str(eff.trigger_condition)
+                tc_name = get_trigger_condition(eff).name if hasattr(get_trigger_condition(eff), 'name') else str(get_trigger_condition(eff))
                 if tc_name in ('PASSIVE', 'PASSIVE_SUBSTITUTE'):
                     has_gy_protection = True
                     break
@@ -74,7 +77,7 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
     """
     max_banished_isd = 0.0
     for eff in card.ceffects[ROW_MAIN]:
-        tc = eff.trigger_condition
+        tc = get_trigger_condition(eff)
         if tc in (
             TriggerCondition.ON_BANISHED,
             TriggerCondition.ON_BANISHED_FROM_HAND,

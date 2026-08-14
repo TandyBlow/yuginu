@@ -32,7 +32,7 @@ def _calc_role_score(card, deck):
     base = _calc_event_summon_bonus(card, deck, base)
     base = _calc_endboard_coverage(card, deck, roles, base)
     # --- R11 Beatstick: 若同时匹配 R9 (Buffer) 且 ATK ≥ 3000 → +0.5 ---
-    if "Beatstick" in roles and "Buffer" in roles and card.atk and card.atk >= 3000:
+    if "Beatstick" in roles and "Buffer" in roles and card.catk and card.catk >= 3000:
         base += 0.5
     base = _score_fusion_payout(card, deck, roles, base, bs_component)
     base = _score_link_climber(card, deck, roles, base)
@@ -66,7 +66,7 @@ def _score_core_roles(card, deck, roles, base):
     # === R1~R8 角色匹配：count-based scoring with overflow quality floor ===
     for role in core_roles:
         if role in roles:
-            role_count_in_D = _count_cards_with_role(deck, role, exclude_name=card.name)
+            role_count_in_D = _count_cards_with_role(deck, role, exclude_name=card.cname)
             if role_count_in_D == 0:
                 base += 3.0   # 填补空白
             elif role_count_in_D <= 2:
@@ -77,7 +77,7 @@ def _score_core_roles(card, deck, roles, base):
                 # P20修复：溢出时不再返回0，而是质量保底 + 质量加成
                 quality_scores_D = []
                 for X in deck:
-                    if X.name == card.name:
+                    if X.cname == card.cname:
                         continue
                     X_roles = classify_roles_full(X, deck)
                     if role in X_roles:

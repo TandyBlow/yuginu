@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_shared_resource — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 from dataclasses import dataclass
@@ -5,6 +7,7 @@ from typing import List
 
 from model.card import (
     Card, TriggerCondition, ROW_MAIN,
+
 )
 from database.card_db import TYPE_XYZ
 from utils import clamp
@@ -89,7 +92,7 @@ def _shared_resource_penalty(card: Card) -> float:
             return 0.2 * len(eff_ids)
 
     # P47-FIX-5: 代破自愿牺牲 VUL 反向修正
-    has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.ceffects[ROW_MAIN])
+    has_sub = any(get_trigger_condition(e) == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.ceffects[ROW_MAIN])
     if has_sub:
         return -0.3  # 代破可主动牺牲→VUL改善（不脆弱）
 
@@ -97,7 +100,7 @@ def _shared_resource_penalty(card: Card) -> float:
     # 当C有授予型PASSIVE保护效果时，C自身的脆弱性反向约束保护的有效持续时间
     # 此惩罚在ICP计算中通过VUL联动体现（见_calculate_effect_icp中的PASSIVE survival_VUL）
     for eff in card.ceffects[ROW_MAIN]:
-        if eff.trigger_condition == TriggerCondition.PASSIVE:
+        if get_trigger_condition(eff) == TriggerCondition.PASSIVE:
             for a in eff.atoms:
                 if a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
                     # C是光环怪兽——保护价值受C自身VUL约束

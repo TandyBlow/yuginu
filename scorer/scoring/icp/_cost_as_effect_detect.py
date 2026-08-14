@@ -1,9 +1,12 @@
+from model.card import get_trigger_condition
+
 """_cost_as_effect_detect — 由 _frequency.py 二次拆出"""
 
 from typing import List, Optional, Set
 
 from model.card import (
     Card, ROW_MAIN,
+
 )
 
 
@@ -23,8 +26,8 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
     effect_value = 0.0
     for eff in card.ceffects[ROW_MAIN]:
         for atom in eff.atoms:
-            if atom.is_multiplier:
-                continue  # 乘数原子（FREQUENCY_RESTRICTION）不构成效果产出价值
+            if atom.is_multiplier or atom.is_meta:
+                continue  # 乘数/元数据原子（FREQUENCY_RESTRICTION/TRIGGER）不构成效果产出价值
             effect_value += abs(atom.base_value) if atom.base_value != 0.0 else 0.5
     
     if effect_value >= 0.5:
@@ -49,7 +52,7 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
             if other.cname == card.cname:
                 continue
             for o_eff in other.ceffects[ROW_MAIN]:
-                tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, "name") else ""
+                tc_name = get_trigger_condition(o_eff).name if hasattr(get_trigger_condition(o_eff), "name") else ""
                 if tc_name in cost_trigger_conditions:
                     # 额外检查scope匹配（cost_event的target_scope）
                     scope_matched = True

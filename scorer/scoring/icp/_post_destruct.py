@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition
+
 """_post_destruct — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 
 from model.card import (
     Card, AtomEffect, ActivationSource, ROW_MAIN,
+
 )
 
 
@@ -11,7 +14,7 @@ def _check_post_destruct_synergy(card: Card, atom: AtomEffect) -> bool:
     若有墓地效果/除外区触发等→designed_synergy
     """
     for ef2 in card.ceffects[ROW_MAIN]:
-        tc_name = ef2.trigger_condition.name if hasattr(ef2.trigger_condition, 'name') else ""
+        tc_name = get_trigger_condition(ef2).name if hasattr(get_trigger_condition(ef2), 'name') else ""
         if tc_name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_BANISHED", "ON_LEAVE_FIELD"):
             return True
         # 墓地发动效果

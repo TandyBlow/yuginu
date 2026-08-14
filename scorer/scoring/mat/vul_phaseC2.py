@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """vul_phaseC2 — 由 mat.py 拆出(surgery 后切片)"""
 
 from database.card_db import TYPE_TRAP
 from math import comb
 import re
+
 from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_COUNTER, TYPE_CONTINUOUS
 from utils import clamp
@@ -21,7 +24,7 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
         TriggerCondition.ON_SPECIAL_SUMMON,
     }
     has_trigger_wait = any(
-        e.trigger_condition in trigger_vul_triggers
+        get_trigger_condition(e) in trigger_vul_triggers
         for e in card.ceffects[ROW_MAIN]
     )
     if has_trigger_wait:
@@ -42,8 +45,8 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
 
         # 窗口存活概率折扣
         window_survival = 0.85  # 默认窗口大概率能存活到事件发生
-        ritual_found = any(e.trigger_condition == TriggerCondition.ON_RITUAL_SUMMON for e in card.ceffects[ROW_MAIN])
-        synchro_found = any(e.trigger_condition == TriggerCondition.ON_SYNCHRO_SUMMON for e in card.ceffects[ROW_MAIN])
+        ritual_found = any(get_trigger_condition(e) == TriggerCondition.ON_RITUAL_SUMMON for e in card.ceffects[ROW_MAIN])
+        synchro_found = any(get_trigger_condition(e) == TriggerCondition.ON_SYNCHRO_SUMMON for e in card.ceffects[ROW_MAIN])
         if ritual_found:
             window_survival = 0.70  # 仪式召唤窗口最窄
         elif synchro_found:
@@ -99,9 +102,9 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
         # 窄窗口陷阱（如仅伤害步骤可发动）存活概率更低
         has_narrow_window = False
         for e in card.ceffects[ROW_MAIN]:
-            tc = e.trigger_constraint
+            tc = get_trigger_decl(e).trigger_constraint
             if (tc is not None and getattr(tc, 'constraint_type', '') == 'OPPONENT_TURN'
-                    and e.trigger_condition == TriggerCondition.ON_DAMAGE_STEP):
+                    and get_trigger_condition(e) == TriggerCondition.ON_DAMAGE_STEP):
                 has_narrow_window = True
                 break
         if has_narrow_window:

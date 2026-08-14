@@ -25,14 +25,15 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
     返回: (constraint_cost: float, deckbuilding_feasibility: str)
     """
     from model.card import DeckbuildingFeasibility
-    from scoring.icp import scope_driven_named_card_requirement
 
     constraint_cost = 0.0
 
-    # 1. 提取召唤规则（SUMMON_RULE/INHERENT_SUMMON）中需要的指定卡名
+    # 1. 提取召唤规则（INHERENT_SUMMON Type 2）中需要的指定卡名
+    # 2026-08-13 迁移：Type 1 SUMMON_RULE 纯限制无 cost，迁为声明原子后不在 row1；
+    # 指名卡依赖已由下方 declaration_names(NAME_REFERENCE) 覆盖。
     required_cards: Set[str] = set()
     for eff in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(eff) not in (TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON):
+        if get_trigger_condition(eff) != TriggerCondition.INHERENT_SUMMON:
             continue
         sr_text = eff.cost_text or ''
         # 从「」中提取卡名
@@ -66,8 +67,9 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
         slot_cost = count_in_D * 0.5
 
         # 出场后永久损失风险：检查召唤规则成本中是否涉及"除外"该卡名
+        # 2026-08-13 迁移：只查 INHERENT_SUMMON（Type 1 无 cost）。
         for eff in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(eff) not in (TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON):
+            if get_trigger_condition(eff) != TriggerCondition.INHERENT_SUMMON:
                 continue
             if not eff.cost_text:
                 continue
@@ -79,10 +81,6 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
                 break
 
         constraint_cost += slot_cost
-
-    # 4. 加上scope_driven_named_card_requirement的slot_cost
-    scope_req = scope_driven_named_card_requirement(card, deck)
-    constraint_cost += scope_req.get('slot_cost', 0.0)
 
     # 5. 加上自肃机会成本
     constraint_cost += _calculate_lock_opportunity_cost(card, deck) * 0.5

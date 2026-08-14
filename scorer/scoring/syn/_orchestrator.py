@@ -19,7 +19,7 @@ from ._trait_core import _calc_trait_synergy
 from ._synergy_asymmetry import calculate_synergy_asymmetry
 from ._cost_synergy import _calc_cost_synergy_bonus, _calc_pendulum_scale_synergy
 
-def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
+def calculate_syn(card, deck, icp_scores=None, card_db=None):
     """计算D3 SYN (0~10)"""
     if icp_scores is None:
         icp_scores = {}
@@ -39,15 +39,6 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
     # C的元效果赋予X属性→X的价值提升反映为C→X的TO（触发出）贡献
     from scoring.icp import _calc_meta_effect_synergy
     meta_synergy_bonus = _calc_meta_effect_synergy(card, deck)
-
-    from synergy.causal_chain import calculate_chain_bonus
-    chain_bonus = calculate_chain_bonus(card, deck, max_depth=3)
-
-    combo_bonus = 0.0
-    if combo_paths:
-        from synergy.combo_search import combo_bonus_for_card
-        # combo_paths is a ComboSearchResult object
-        combo_bonus = combo_bonus_for_card(card.cname, combo_paths)
 
     # P28-ISSUE-5: 链接箭头自我利用自协同 bonus（§5.7 SYN聚合公式）
     # 若 card 是链接怪兽且有 link_arrows，且某个 Effect 使用了 SPATIAL=LINKED_ZONE
@@ -87,8 +78,6 @@ def calculate_syn(card, deck, icp_scores=None, combo_paths=None, card_db=None):
         + role_score * 0.3
         + trait_synergy * 2.0                             # 效果驱动：指名关联+字段检索+等级变更+稀缺性
         + cost_bonus
-        + chain_bonus
-        + combo_bonus
         + pendulum_scale_bonus
         + meta_synergy_bonus
         + self_link_zone_synergy

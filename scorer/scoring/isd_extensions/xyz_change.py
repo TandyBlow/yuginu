@@ -1,6 +1,9 @@
+from model.card import get_trigger_condition
+
 """isd_extensions.xyz_change — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
+
 from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 from database.card_db import TYPE_XYZ
 import re
@@ -29,27 +32,15 @@ def apply_use_restriction_with_xyz_change_exemption(card: Card, deck: list[Card]
     P54-FIX-4: USE_RESTRICTION与XYZ_CHANGE_PATH交互澄清。
     根据OCG规则："在上面重叠来超量召唤"（stack summon）不经过标准超量召唤流程，
     因此"不能作为超量召唤的素材"的USE_RESTRICTION不适用。
-    
-    副作用：若卡片有叠放召唤替代路径 + 超量素材限制→添加豁免标记。
+
+    2026-08-13 迁移为 no-op：原实现向 row1 USE_RESTRICTION 效果写 isd_modifier
+    豁免标记（'XYZ_CHANGE_EXEMPT'/'BEING_STACKED_BY_XYZ_CHANGE'），但全库无任何
+    消费方读取这两个值（4 个 isd_modifier 读取点只认 'can_activate_from_hand'），
+    属死代码。USE_RESTRICTION 迁为声明原子后 row1 读取路径消失；若需启用豁免，
+    应在 ISD 计算期按 _has_xyz_change_path(card) + USE_RESTRICTION 声明原子现场判定，
+    而非预写字段。
     """
-    if not _has_xyz_change_path(card):
-        return
-    for effect in card.ceffects[ROW_MAIN]:
-        if effect.trigger_condition == TriggerCondition.USE_RESTRICTION:
-            if '超量素材' in effect.effect_text or 'XYZ素材' in effect.effect_text:
-                # Stack summon bypasses material restriction
-                # 豁免：在ISD计算中不因"不能作为超量素材"降低评分
-                effect.isd_modifier = 'XYZ_CHANGE_EXEMPT'
-    # 同时检查反向：如果C是"被叠放"的目标（底下的怪兽）
-    for other in deck:
-        if other.cname == card.cname:
-            continue
-        if _has_xyz_change_path(other):
-            # other可以在card上叠放→card的USE_RESTRICTION同样豁免
-            for effect in card.ceffects[ROW_MAIN]:
-                if effect.trigger_condition == TriggerCondition.USE_RESTRICTION:
-                    if '超量素材' in effect.effect_text or 'XYZ素材' in effect.effect_text:
-                        effect.isd_modifier = 'BEING_STACKED_BY_XYZ_CHANGE'
+    return
 
 
 def xyz_change_path_isd(card: Card, deck: list[Card]) -> float:

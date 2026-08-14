@@ -42,6 +42,7 @@ def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
         return False
 
     # PASSIVE/AUTO——持续适用，自然有用
+    # 2026-08-13 迁移：删 SUMMON_RULE（已为 ceffects[0] 声明原子，不进 row1）。
     if tc in (TriggerCondition.RITUAL_CONDITION,
               TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE,
               TriggerCondition.PASSIVE_META_GRANT,
@@ -49,7 +50,6 @@ def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
               TriggerCondition.FIELD_ARCHETYPE_LIMIT,
               TriggerCondition.PASSIVE_CONDITIONAL_SELF_DESTROY,
               TriggerCondition.AUTO_APPLY_ON_SUMMON,
-              TriggerCondition.SUMMON_RULE,
               TriggerCondition.INHERENT_SUMMON):
         return True
 

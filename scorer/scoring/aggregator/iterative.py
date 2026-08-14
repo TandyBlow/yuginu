@@ -1,6 +1,7 @@
 """iterative — 由 aggregator.py 拆出"""
 
-from model.card import Card, TriggerCondition, ROW_MAIN
+
+from model.card import Card
 from typing import Dict, List, Optional
 from probability_tables import WEIGHTS_WITH_OPPONENT, WEIGHTS_WITHOUT_OPPONENT, ICP_SCALE_FACTOR
 from utils import clamp
@@ -27,11 +28,8 @@ def score_all_cards_iteratively(
     ...
     直到收敛或max_iterations。
     """
-    # 第0轮：过滤SUMMON_RULE效果（spec对齐），再计算ICP和ACC
-    for C in deck_D:
-        for effect in C.ceffects[ROW_MAIN]:
-            if effect.trigger_condition == TriggerCondition.SUMMON_RULE:
-                effect.atoms = []
+    # 2026-08-13 迁移：原"第0轮过滤SUMMON_RULE清空atoms"删除——SUMMON_RULE 已迁为
+    # 声明原子（ceffects[0]），parser 不再生成 row1 SUMMON_RULE 效果，无需兜底。
 
     icp_scores: Dict[str, float] = {}
     acc_scores: Dict[str, float] = {}

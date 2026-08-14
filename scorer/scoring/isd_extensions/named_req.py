@@ -24,9 +24,11 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
     - target_count == 2 → -0.5
     - target_count >= 3 →  0.0
     """
-    # 仅对SUMMON_RULE/INHERENT_SUMMON怪兽生效（2026-08-11 Type2 拆分）
+    # 仅对 INHERENT_SUMMON（Type 2，含玩家动作/cost 的固有自召）生效。
+    # 2026-08-13 迁移：Type 1 SUMMON_RULE 纯限制无 cost，迁为声明原子后不在 row1，
+    # 其无指名卡费用，此惩罚不适用（指定卡名依赖已由 NAME_REFERENCE 声明原子承担）。
     has_summon_rule = any(
-        get_trigger_condition(eff) in (TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON)
+        get_trigger_condition(eff) == TriggerCondition.INHERENT_SUMMON
         for eff in card.ceffects[ROW_MAIN]
     )
     if not has_summon_rule:
@@ -36,7 +38,7 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
     named_cards_from_summon_rule: set[str] = set()
 
     for eff in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(eff) not in (TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON):
+        if get_trigger_condition(eff) != TriggerCondition.INHERENT_SUMMON:
             continue
         # 从cost scope中提取EXACT_NAME
         for cost in eff.costs:

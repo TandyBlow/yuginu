@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition
+
 """_self_destruct — 由 _restriction.py 二次拆出"""
 
 
 from model.card import (
     Card, ROW_MAIN, ROW_PENDULUM,
+
 )
 from database.card_db import TYPE_PENDULUM
 
@@ -22,7 +25,7 @@ def _post_success_self_destruct_cost(card: Card) -> float:
                     base = -2.5  # 非灵摆：永久损失场上存在+墓地资源位置
                 # 检查自身墓地触发效果（补偿）
                 has_gy_compensation = any(
-                    ef2.trigger_condition.name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
+                    get_trigger_condition(ef2).name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
                     for ef2 in card.ceffects[ROW_MAIN]
                 )
                 if has_gy_compensation:
@@ -39,7 +42,7 @@ def _self_destruct_design_cost(card: Card) -> float:
     P50-FIX-5: conditional_negative_removability——可主动解除的负面弹性折扣
     """
     for effect in card.ceffects[ROW_MAIN]:
-        tc_name = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
+        tc_name = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else ""
         if tc_name in ("ON_SUMMON", "ON_NORMAL_SUMMON"):
             has_self_destroy = any(
                 a.type == "DESTROY" for a in effect.atoms
@@ -48,7 +51,7 @@ def _self_destruct_design_cost(card: Card) -> float:
                 base_cost = 2.5
                 # 检查墓地触发效果（补偿）
                 for ef2 in card.ceffects[ROW_MAIN]:
-                    if ef2.trigger_condition.name in ("ON_DESTROYED", "ON_SENT_TO_GY"):
+                    if get_trigger_condition(ef2).name in ("ON_DESTROYED", "ON_SENT_TO_GY"):
                         discount = min(0.80, abs(sum(a.base_value for a in ef2.atoms if not a.is_multiplier)) / 5.0)
                         return base_cost * (1.0 - discount)
                 return base_cost

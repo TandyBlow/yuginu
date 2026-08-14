@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_synergy_asymmetry — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -7,6 +9,7 @@ from model.card import (
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
     has_declaration, material_requirement,
+
 )
 from database.card_db import TYPE_RITUAL, TYPE_TUNER, TYPE_SPIRIT, TYPE_GEMINI, TYPE_UNION
 
@@ -79,7 +82,7 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
     if bool(card.ctype & TYPE_TUNER):
         cannot_ns = "不能通常召唤" in (card.cdesc or "")
         has_synchro_trigger = any(
-            eff.trigger_condition == TriggerCondition.ON_SYNCHRO_SUMMON
+            get_trigger_condition(eff) == TriggerCondition.ON_SYNCHRO_SUMMON
             for eff in card.ceffects[ROW_MAIN]
         )
         if cannot_ns or has_synchro_trigger:
@@ -100,7 +103,7 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
                 # 但若C有死后遗产（如token/墓地效果）来弥补短命损失→部分豁免
                 has_post_departure = any(
                     atom.type == "SS_TOKEN"
-                    or eff.trigger_condition in (
+                    or get_trigger_condition(eff) in (
                         TriggerCondition.ON_DESTROYED,
                         TriggerCondition.ON_SENT_TO_GY,
                         TriggerCondition.ON_BANISHED,

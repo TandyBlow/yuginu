@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """db — 由 mat.py 拆出(surgery 后切片)"""
 
 from database.card_db import TYPE_TRAP
 from math import comb
 import re
+
 from model.card import Card, Effect, TriggerCondition, declaration_first_name, ROW_MAIN, ROW_PENDULUM
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
@@ -41,7 +44,7 @@ def _db_phase2(card, opp, profile, ctx, score):
     max_ss = ctx["max_ss"]
     # === 触发条件本身的DB脆弱性（Trigger Condition Disruption, §6.1 P17修复）===
     for e in card.ceffects[ROW_MAIN]:
-        tc = e.trigger_condition
+        tc = get_trigger_condition(e)
         if tc in (TriggerCondition.ON_SYNCHRO_SUMMON,
                   TriggerCondition.ON_FUSION_SUMMON,
                   TriggerCondition.ON_XYZ_SUMMON,
@@ -110,8 +113,8 @@ def _db_phase3(card, opp, profile, ctx, score):
     for e in all_effs:
         if e.spell_speed >= 2:
             # P56-ARCH-2/FIX-7: 根据触发主语类型确定惊喜溢价
-            if e.trigger_subject is not None:
-                subj_key = e.trigger_subject.name if hasattr(e.trigger_subject, 'name') else str(e.trigger_subject)
+            if get_trigger_decl(e).trigger_subject is not None:
+                subj_key = get_trigger_decl(e).trigger_subject.name if hasattr(get_trigger_decl(e).trigger_subject, 'name') else str(get_trigger_decl(e).trigger_subject)
                 surprise_premium = TRIGGER_SUBJECT_SURPRISE_PREMIUM.get(subj_key, 1.0)
             else:
                 surprise_premium = 1.0

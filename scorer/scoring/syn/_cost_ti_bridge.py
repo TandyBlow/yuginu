@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """_cost_ti_bridge — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -6,6 +8,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord, DISCARD_SUBTYPE_COST_TYPES,
+
 )
 
 
@@ -36,12 +39,12 @@ def cost_matches_trigger(cost_atom: CostAtom, effect: Effect, card: Card) -> boo
         return False
 
     # 检查触发条件匹配
-    tc_name = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else str(effect.trigger_condition)
+    tc_name = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else str(get_trigger_condition(effect))
     if tc_name != expected_trigger:
         # 如果是AlternativeTrigger，检查任一子选项
-        if effect.alternative_trigger:
+        if get_trigger_decl(effect).alternative_trigger:
             if not any(opt.trigger_condition == expected_trigger
-                       for opt in effect.alternative_trigger.triggers):
+                       for opt in get_trigger_decl(effect).alternative_trigger.triggers):
                 return False
         else:
             return False

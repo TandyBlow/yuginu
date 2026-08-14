@@ -1,7 +1,10 @@
+from model.card import get_trigger_condition
+
 """db_phase1 — 由 mat.py 拆出(surgery 后切片)"""
 
 from math import comb
 import re
+
 from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_NORMAL
 from utils import clamp
@@ -43,12 +46,12 @@ def _db_phase1(card, opp, profile, ctx, score):
 
     # 3. 代破 = 软阻抗绕过 (§6.1: DESTROY_SUBSTITUTE)
     # spec: 仅当对手干扰是"破坏"类时代破才贡献DB值
-    has_sub_trigger = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.ceffects[ROW_MAIN])
+    has_sub_trigger = any(get_trigger_condition(e) == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.ceffects[ROW_MAIN])
     has_sub_atom = any(a.type and (a.type.startswith("DESTROY_SUBSTITUTE")) for e in card.ceffects[ROW_MAIN] for a in e.atoms)
     if (has_sub_trigger or has_sub_atom) and profile["destroy_count"] > 0:
         remaining_uses = 2  # 默认新上场代破次数=2
         for e in card.ceffects[ROW_MAIN]:
-            if e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
+            if get_trigger_condition(e) == TriggerCondition.PASSIVE_SUBSTITUTE:
                 for c in e.costs:
                     if hasattr(c, 'quantity') and c.quantity:
                         remaining_uses = max(remaining_uses, c.quantity)
@@ -88,7 +91,7 @@ def _db_phase1(card, opp, profile, ctx, score):
     has_destroy_threat = profile["destroy_count"] > 0
     if has_destroy_threat:
         for e in card.ceffects[ROW_MAIN]:
-            if e.trigger_condition in (
+            if get_trigger_condition(e) in (
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_EFFECT_DESTROYED,
                 TriggerCondition.ON_BATTLE_DESTROYED,
@@ -115,7 +118,7 @@ def _db_phase1(card, opp, profile, ctx, score):
         else:
             # fallback: 使用旧版简单检测（仅当对手有破坏威胁时）
             has_float = any(
-                e.trigger_condition.name in ('ON_DESTROYED','ON_SENT_TO_GY','ON_BANISHED','ON_TRIBUTED')
+                get_trigger_condition(e).name in ('ON_DESTROYED','ON_SENT_TO_GY','ON_BANISHED','ON_TRIBUTED')
                 and any(a.type and a.type.startswith('SS_') for a in e.atoms)
                 for e in card.ceffects[ROW_MAIN]
             )

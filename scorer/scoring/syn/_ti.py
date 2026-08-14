@@ -43,7 +43,7 @@ def _calc_ti(card, deck):
                 # ON_ANY 也是合法触发——COUNTER_PLACE等通用事件→不应跳过
                 if tc_name in {"IGNITION", "IGNITION_FROM_HAND", "IGNITION_FROM_PENDULUM_ZONE",
                                "PASSIVE", "PASSIVE_SUBSTITUTE", "PENDULUM_SCALE_PASSIVE",
-                               "UNKNOWN", "SUMMON_RULE", "INHERENT_SUMMON",
+                               "UNKNOWN", "INHERENT_SUMMON",  # 2026-08-13 迁移：删 SUMMON_RULE（已为声明原子）
                                "ON_ACTIVATION_CONDITIONAL",
                                "CONDITIONAL_IGNITION_FROM_HAND",
                                "CONDITIONAL_IGNITION_FROM_GY", "CONDITIONAL_IGNITION_FROM_HAND_GY",

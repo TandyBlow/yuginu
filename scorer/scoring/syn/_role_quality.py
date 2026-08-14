@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """_role_quality — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from database.card_db import TYPE_TRAP
@@ -7,6 +9,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+
 )
 
 
@@ -59,7 +62,7 @@ def _assess_endboard_quality(card: Card) -> float:
             coverage += 0.6
         has_summon_response = any(t == "NEGATE_SUMMON" for t in all_atom_types) or (
             has_removal_ss2 and any(
-                e.trigger_condition in (
+                get_trigger_condition(e) in (
                     TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON,
                     TriggerCondition.ON_SPECIAL_SUMMON, TriggerCondition.ON_SYNCHRO_SUMMON,
                     TriggerCondition.ON_FUSION_SUMMON, TriggerCondition.ON_XYZ_SUMMON,
@@ -72,7 +75,7 @@ def _assess_endboard_quality(card: Card) -> float:
         if has_summon_response:
             coverage += 1.0
         has_attack_response = any(
-            e.trigger_condition == TriggerCondition.ON_ATTACK_DECLARED
+            get_trigger_condition(e) == TriggerCondition.ON_ATTACK_DECLARED
             for e in card.ceffects[ROW_MAIN]
         ) or any(t in ("NEGATE_ATTACK", "DESTROY_ATTACKING") for t in all_atom_types)
         if has_attack_response:
@@ -132,10 +135,10 @@ def _assess_generic_role_quality(card: Card, role: str) -> float:
 def _has_self_constraint_trigger(card: Card, target_tc: TriggerCondition) -> bool:
     """检查卡是否包含指定触发条件的自身约束版本（文本含"这张卡"）"""
     for e in card.ceffects[ROW_MAIN]:
-        if e.trigger_condition == target_tc:
+        if get_trigger_condition(e) == target_tc:
             # 检查替代触发中的has_self_constraint
-            if e.alternative_trigger:
-                for opt in e.alternative_trigger.triggers:
+            if get_trigger_decl(e).alternative_trigger:
+                for opt in get_trigger_decl(e).alternative_trigger.triggers:
                     if opt.has_self_constraint:
                         return True
             # 检查效果/条件文本中是否含"这张卡"（自身约束的近似判定）

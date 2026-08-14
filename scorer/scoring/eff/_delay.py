@@ -1,7 +1,10 @@
+from model.card import get_trigger_condition
+
 """_delay — 由 scoring/eff.py 拆出"""
 
 import re
 from typing import Optional
+
 
 from model.card import Card, TriggerCondition, ROW_MAIN
 from utils import clamp, converge_factor_for_threshold
@@ -17,7 +20,7 @@ def _calculate_delay_discount(card: Card) -> float:
     """
     delay_discount = 1.0
     for eff in card.ceffects[ROW_MAIN]:
-        tc = eff.trigger_condition
+        tc = get_trigger_condition(eff)
         if tc == TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER:
             delay_discount = min(delay_discount, 0.85)
         if tc in {

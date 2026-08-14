@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_roles_core — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from database.card_db import TYPE_MONSTER, TYPE_TRAP
@@ -8,6 +10,7 @@ from model.card import (
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
     declaration_names,
+
 )
 
 
@@ -80,7 +83,7 @@ def _classify_core_roles(card, deck, roles):
         is_endboard = True
     # PASSIVE + LOCK = Floodgate → EndBoard（软终端判定移至_calc_role_score）
     for e in card.ceffects[ROW_MAIN]:
-        if e.trigger_condition == TriggerCondition.PASSIVE:
+        if get_trigger_condition(e) == TriggerCondition.PASSIVE:
             for a in e.atoms:
                 if a.type and a.type.startswith("LOCK"):
                     is_endboard = True

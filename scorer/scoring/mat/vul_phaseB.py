@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition
+
 """vul_phaseB — 由 mat.py 拆出(surgery 后切片)"""
 
 from database.card_db import TYPE_MONSTER, TYPE_PENDULUM
 from math import comb
 import re
+
 from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from utils import clamp
 
@@ -20,7 +23,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
             if "IMMUNE" in at: score += 0.8
 
     # 5. 代破
-    has_sub = any(e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.ceffects[ROW_MAIN])
+    has_sub = any(get_trigger_condition(e) == TriggerCondition.PASSIVE_SUBSTITUTE for e in card.ceffects[ROW_MAIN])
     if has_sub: score += 1.0
 
     # P47新增·FIX-5·自愿牺牲VUL修正（self_sacrifice_vul_modifier）
@@ -35,11 +38,11 @@ def _vul_phaseB(card, opp, profile, ctx, score):
                 for other in card.ceffects[ROW_MAIN]:
                     if other is e:
                         continue
-                    if a.type == "DESTROY_SUBSTITUTE_TRIBUTE_SELF" and other.trigger_condition == TriggerCondition.ON_TRIBUTED:
+                    if a.type == "DESTROY_SUBSTITUTE_TRIBUTE_SELF" and get_trigger_condition(other) == TriggerCondition.ON_TRIBUTED:
                         casual_chain_detected = True
-                    if a.type == "DESTROY_SUBSTITUTE_SEND_SELF" and other.trigger_condition in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.ON_DESTROYED):
+                    if a.type == "DESTROY_SUBSTITUTE_SEND_SELF" and get_trigger_condition(other) in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.ON_DESTROYED):
                         casual_chain_detected = True
-                    if a.type == "DESTROY_SUBSTITUTE_BANISH_SELF" and other.trigger_condition in (TriggerCondition.ON_BANISHED, TriggerCondition.ON_BANISHED_FROM_FIELD):
+                    if a.type == "DESTROY_SUBSTITUTE_BANISH_SELF" and get_trigger_condition(other) in (TriggerCondition.ON_BANISHED, TriggerCondition.ON_BANISHED_FROM_FIELD):
                         casual_chain_detected = True
                 self_sacrifice_vul_modifier = 0.30
                 if casual_chain_detected:
@@ -53,7 +56,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
 
     # P47-SYSFIX-GAP13: 光环怪兽死亡连锁反应——C是光环怪兽时，死亡影响全队
     for e in card.ceffects[ROW_MAIN]:
-        if e.trigger_condition == TriggerCondition.PASSIVE:
+        if get_trigger_condition(e) == TriggerCondition.PASSIVE:
             for a in e.atoms:
                 if a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL"):
                     # 光环怪兽战略价值高→对手优先去除→VUL降低
@@ -85,7 +88,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
                         continue  # 乘数原子非真实动作价值
                     if a.base_value > best_val:
                         best_val = a.base_value
-                        best_tc = e.trigger_condition
+                        best_tc = get_trigger_condition(e)
             if best_tc is not None and best_tc in gy_core_triggers:
                 has_gy_core_effect = True
 
@@ -113,7 +116,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
                             has_gy_protection = True
                             break
                         # 墓地中也能适用的保护
-                        tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
+                        tc_name = get_trigger_condition(e).name if hasattr(get_trigger_condition(e), 'name') else str(get_trigger_condition(e))
                         if tc_name in ("PASSIVE", "PASSIVE_SUBSTITUTE"):
                             has_gy_protection = True
                             break

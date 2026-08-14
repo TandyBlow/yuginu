@@ -1,6 +1,6 @@
 """isd_extensions.tribute_helpers — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
-from database.card_db import TYPE_MONSTER
+from database.card_db import TYPE_MONSTER, TYPE_SPIRIT
 from utils import clamp
 from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
 import re
@@ -14,16 +14,16 @@ def calculate_tribute_feasibility(required_level: int, deck: list[Card]) -> floa
     """
     qualifying_monsters = [
         m for m in deck
-        if m.level is not None and m.level >= 1
+        if m.clevel is not None and m.clevel >= 1
     ]
     if not qualifying_monsters:
         return 0.0
 
-    sorted_by_level = sorted(qualifying_monsters, key=lambda m: m.level, reverse=True)
+    sorted_by_level = sorted(qualifying_monsters, key=lambda m: m.clevel, reverse=True)
     accumulated = 0
     count = 0
     for m in sorted_by_level:
-        accumulated += m.level
+        accumulated += m.clevel
         count += 1
         if accumulated >= required_level:
             break
@@ -73,15 +73,15 @@ def count_qualifying_monsters_in_GY(deck: list[Card], banish_scope: str) -> int:
     scope_lower = banish_scope.lower()
     count = 0
     for m in deck:
-        if not (m.card_type & TYPE_MONSTER):
+        if not (m.ctype & TYPE_MONSTER):
             continue
-        if m.is_spirit:
+        if bool(m.ctype & TYPE_SPIRIT):
             if '灵魂' in scope_lower or 'spirit' in scope_lower:
                 count += 1
                 continue
         # 通用匹配：怪兽的字段/种族/属性匹配约束
-        if scope_lower in str(m.archetypes).lower():
+        if scope_lower in str(m.carchetypes).lower():
             count += 1
-        elif m.race and scope_lower in m.race.lower():
+        elif m.crace and any(scope_lower in r.lower() for r in m.crace):
             count += 1
     return count

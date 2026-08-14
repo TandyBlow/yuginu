@@ -8,7 +8,8 @@ from model.card import (
     TargetType, TimingWord,
 )
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
-                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
+                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
+                              TYPE_SPIRIT, TYPE_TUNER, TYPE_GEMINI, TYPE_FLIP, TYPE_TOON, TYPE_UNION)
 
 
 def _atom_produces_event(atom_type, trigger_name):
@@ -32,24 +33,24 @@ def _scope_condition_matches_card(scope, target_card):
     sv = scope.value if hasattr(scope, 'value') else ""
     op = getattr(scope, 'operator', 'EQ')
     if st in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD"):
-        hit = sv in target_card.archetypes
+        hit = sv in target_card.carchetypes
     elif st == "RACE":
-        hit = sv == target_card.race
+        hit = sv in target_card.crace
     elif st == "ATTRIBUTE":
         if not sv:  # P69522668-FIX: empty value = dynamic attribute qualifier (e.g. "相同属性"), match any
             hit = True
         else:
-            hit = sv == target_card.attribute
+            hit = sv in target_card.cattr
     elif st == "EXACT_NAME":
-        hit = sv == target_card.name
-    elif st == "MONSTER_CARD_TYPE_SINGLE" and (target_card.card_type & TYPE_MONSTER):
+        hit = sv == target_card.cname
+    elif st == "MONSTER_CARD_TYPE_SINGLE" and (target_card.ctype & TYPE_MONSTER):
         tm = {'RITUAL':TYPE_RITUAL,'FUSION':TYPE_FUSION,'SYNCHRO':TYPE_SYNCHRO,'XYZ':TYPE_XYZ,'LINK':TYPE_LINK,'PENDULUM':TYPE_PENDULUM,'NORMAL':TYPE_NORMAL,'EFFECT':TYPE_EFFECT}
-        hit = bool(target_card.card_type & tm.get(sv, 0))
+        hit = bool(target_card.ctype & tm.get(sv, 0))
     elif st == "ABILITY":
-        am = {'SPIRIT':target_card.is_spirit,'TUNER':target_card.is_tuner,'GEMINI':target_card.is_gemini,'FLIP':target_card.is_flip,'TOON':target_card.is_toon,'UNION':target_card.is_union}
+        am = {'SPIRIT':bool(target_card.ctype & TYPE_SPIRIT),'TUNER':bool(target_card.ctype & TYPE_TUNER),'GEMINI':bool(target_card.ctype & TYPE_GEMINI),'FLIP':bool(target_card.ctype & TYPE_FLIP),'TOON':bool(target_card.ctype & TYPE_TOON),'UNION':bool(target_card.ctype & TYPE_UNION)}
         hit = bool(am.get(sv, False))
     elif st == "SELF_ONLY":
-        hit = sv == target_card.name
+        hit = sv == target_card.cname
     else:
         return False
     return (not hit) if op == "NEQ" else hit

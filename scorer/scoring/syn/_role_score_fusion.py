@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_role_score_fusion — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -6,6 +8,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord, material_requirement,
+
 )
 
 
@@ -24,7 +27,7 @@ def _score_fusion_payout(card, deck, roles, base, bs_component):
         base -= _OTHER_ROLE_SCORES.get("FusionPayout", 2.0)
         payout_type_count = 0
         for e in card.ceffects[ROW_MAIN]:
-            if e.trigger_condition == TriggerCondition.ON_FUSION_SUMMON:
+            if get_trigger_condition(e) == TriggerCondition.ON_FUSION_SUMMON:
                 payout_types = set()
                 for a in e.atoms:
                     at = a.type or ""

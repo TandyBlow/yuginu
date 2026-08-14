@@ -1,7 +1,10 @@
+from model.card import get_trigger_condition
+
 """isd_extensions.dual_state — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from database.card_db import TYPE_MONSTER, TYPE_GEMINI, TYPE_UNION, TYPE_TRAP_MONSTER
 from utils import clamp
+
 from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN
 from database.card_db import TYPE_RITUAL
 import re
@@ -139,7 +142,7 @@ def union_equip_state_vul(card: Card, deck: list[Card]) -> float:
     
     # 代破能力
     has_substitute = any(
-        e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE
+        get_trigger_condition(e) == TriggerCondition.PASSIVE_SUBSTITUTE
         for e in card.ceffects[ROW_MAIN]
     )
     if has_substitute:

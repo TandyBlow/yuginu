@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_cost_synergy — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -6,6 +8,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+
 )
 from utils import clamp
 from database.card_db import TYPE_PENDULUM
@@ -60,7 +63,7 @@ def _populate_cost_synergy_rebate(card, deck):
                     if other.cname == card.cname:
                         continue
                     for o_eff in other.ceffects[ROW_MAIN]:
-                        tc_name = o_eff.trigger_condition.name if hasattr(o_eff.trigger_condition, "name") else ""
+                        tc_name = get_trigger_condition(o_eff).name if hasattr(get_trigger_condition(o_eff), "name") else ""
                         if tc_name in expected_tcs:
                             # 检查scope匹配
                             scope_match = True

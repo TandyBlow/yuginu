@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_trait_penalty — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -6,6 +8,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+
 )
 
 
@@ -17,9 +20,9 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
     if card.carchetypes and any(card.ceffects):
         # 收集C的所有触发条件
         C_trigger_conditions = {
-            eff.trigger_condition
+            get_trigger_condition(eff)
             for eff in card.ceffects[ROW_MAIN]
-            if eff.trigger_condition is not None
+            if get_trigger_condition(eff) is not None
         }
         if C_trigger_conditions:
             for arch in card.carchetypes:
@@ -32,7 +35,7 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                 dependent_cards = []
                 for X in same_arch_cards:
                     for x_eff in X.ceffects[ROW_MAIN]:
-                        if x_eff.trigger_condition in C_trigger_conditions:
+                        if get_trigger_condition(x_eff) in C_trigger_conditions:
                             dependent_cards.append(X)
                             break
                 if not dependent_cards:
@@ -49,7 +52,7 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                                for eff in X.ceffects[ROW_MAIN] for a in eff.atoms)
                     )
                     and not any(
-                        eff.trigger_condition in C_trigger_conditions
+                        get_trigger_condition(eff) in C_trigger_conditions
                         for eff in X.ceffects[ROW_MAIN]
                     )
                 ]
@@ -72,8 +75,8 @@ def _trait_apply_lone_attacker_discount(card, trait_synergy, archetype_overlap_t
     # 当C有NEGATIVE_AURA限制其他怪兽攻击时（如"其他的自己怪兽不能攻击宣言"），
     # C的ATK从"额外打点"变为"唯一打点"——在场时牺牲了其他怪兽的战斗输出。
     has_attack_restriction_aura = any(
-        eff.trigger_condition is not None
-        and eff.trigger_condition.name == "PASSIVE"
+        get_trigger_condition(eff) is not None
+        and get_trigger_condition(eff).name == "PASSIVE"
         and any(
             a.type == "NEGATIVE_AURA"
             and (a.aura_type == "CANNOT_ATTACK" if hasattr(a, 'aura_type') and a.aura_type else True)

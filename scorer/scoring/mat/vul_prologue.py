@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """vul_prologue — 由 mat.py 拆出(surgery 后切片)"""
 
 from database.card_db import TYPE_MONSTER, TYPE_PENDULUM
 from math import comb
 import re
+
 from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from utils import clamp
 
@@ -39,7 +42,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # P49-FIX-7扩展：GY-watcher模式（activation_source=GY + 非自身主语触发）也属于designed_floater
     is_designed_floater = False
     for e in card.ceffects[ROW_MAIN]:
-        tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
+        tc_name = get_trigger_condition(e).name if hasattr(get_trigger_condition(e), 'name') else str(get_trigger_condition(e))
         floater_triggers = {"ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED",
                            "ON_SENT_TO_GY", "ON_BANISHED", "ON_TRIBUTED"}
         # P49-FIX-7: 检查标准离场触发 或 GY-watcher模式（非自身主语触发+GY发动源+SELF_IN_GY约束）
@@ -48,9 +51,9 @@ def _vul_prologue(card, opp, profile, ctx, score):
         is_gy_watcher_trigger = (
             hasattr(e, 'activation_source') and e.activation_source == 'GY'
             and tc_name in gy_watcher_triggers
-            and e.trigger_constraint is not None
-            and ('SELF_IN_GY' in str(e.trigger_constraint)
-                 or 'GY' in str(e.trigger_constraint))
+            and get_trigger_decl(e).trigger_constraint is not None
+            and ('SELF_IN_GY' in str(get_trigger_decl(e).trigger_constraint)
+                 or 'GY' in str(get_trigger_decl(e).trigger_constraint))
         )
         if tc_name in floater_triggers or is_gy_watcher_trigger:
             positive_atoms = {"SS_FROM_DECK", "SS_FROM_GY", "SS_FROM_BANISH", "SS_SELF_FROM_GY",
@@ -72,10 +75,10 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 对手去除威胁值×0.20（仅反制"召唤被无效"可影响IGNITION效果）
     # 关键守卫：无视CompoundTrigger（无需存活到特定阶段）
     has_compound_trigger = any(
-        e.compound_trigger is not None for e in card.ceffects[ROW_MAIN]
+        get_trigger_decl(e).compound_trigger is not None for e in card.ceffects[ROW_MAIN]
     )
     is_ignition_only = all(
-        e.trigger_condition in (
+        get_trigger_condition(e) in (
             TriggerCondition.IGNITION, TriggerCondition.IGNITION_FROM_HAND,
             TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
             TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
@@ -86,7 +89,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
             TriggerCondition.PASSIVE,
             TriggerCondition.PASSIVE_SUBSTITUTE,
         )
-        for e in card.ceffects[ROW_MAIN] if e.trigger_condition != TriggerCondition.UNKNOWN
+        for e in card.ceffects[ROW_MAIN] if get_trigger_condition(e) != TriggerCondition.UNKNOWN
     ) and any(card.ceffects) and not has_compound_trigger
 
     # P36新增·GAP修复：出场即自毁型怪兽 VUL 豁免检测
@@ -96,7 +99,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
     self_destruct_is_mandatory = False
     self_destruct_has_grave_outlet = False
     for e in card.ceffects[ROW_MAIN]:
-        if e.trigger_condition in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
+        if get_trigger_condition(e) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
             for a in e.atoms:
                 if a.type in ("DESTROY", "DESTROY_MASS"):
                     target_own = getattr(a, 'target_owner', None)
@@ -109,7 +112,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
     if has_self_destruct_on_summon:
         # 检查是否有墓地触发效果作为价值的转化出口
         for e in card.ceffects[ROW_MAIN]:
-            if e.trigger_condition in (
+            if get_trigger_condition(e) in (
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_SENT_TO_GY,
                 TriggerCondition.ON_DESTROYED_BY_OWN,
@@ -123,7 +126,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
     effective_atk = card.catk
     if card.ctype & TYPE_MONSTER and not is_ignition_only:
         for e in card.ceffects[ROW_MAIN]:
-            if e.trigger_condition in (
+            if get_trigger_condition(e) in (
                 TriggerCondition.PASSIVE,
                 TriggerCondition.PASSIVE_SUBSTITUTE,
                 TriggerCondition.PASSIVE_META_GRANT,
@@ -141,7 +144,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
     is_floodgate_flip_vul = False
     if card.ctype & TYPE_MONSTER and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
         has_passive_lock = any(
-            e.trigger_condition in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE)
+            get_trigger_condition(e) in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE)
             for e in card.ceffects[ROW_MAIN]
         )
         if has_passive_lock:

@@ -9,14 +9,12 @@ from scoring.acc import calculate_acc
 from scoring.syn import calculate_syn, classify_roles_full
 from scoring.mat import calculate_mat
 from scoring.eff import calculate_efficiency
-from synergy.combo_search import search_combos, combo_bonus_for_card, ComboSearchResult
 from database.card_db import CardDatabase, determine_monster_type
 from .score_card import score_card
 
 def score_deck(deck: List[Card],
-               opponent_decks: Optional[List[List[Card]]] = None,
-               enable_combo_search: bool = True) -> dict:
-    """对整副卡组评分（含Combo发现）"""
+               opponent_decks: Optional[List[List[Card]]] = None) -> dict:
+    """对整副卡组评分"""
 
     # 合并对手卡组
     combined_opp = None
@@ -25,31 +23,10 @@ def score_deck(deck: List[Card],
         for od in opponent_decks:
             combined_opp.extend(od)
 
-    # Combo发现
-    combo_search_result = None
-    combo_summary = None
-    if enable_combo_search and len(deck) >= 10:
-        result = search_combos(deck, max_depth=8, max_states=8000, starter_ratio=0.6)
-        combo_search_result = result if result else None
-        if combo_search_result and combo_search_result.paths:
-            depths = [len(p.actions) for p in combo_search_result.paths]
-            boards = [p.end_board_score for p in combo_search_result.paths]
-            combo_summary = {
-                "paths_found": len(combo_search_result.paths),
-                "avg_depth": sum(depths) / max(len(depths), 1),
-                "max_depth": max(depths) if depths else 0,
-                "best_endboard": max(boards) if boards else 0,
-                "avg_consistency": sum(p.consistency for p in combo_search_result.paths) / max(len(combo_search_result.paths), 1),
-                "top_actions": _extract_top_actions(combo_search_result.paths),
-                "states_explored": result.states_explored if result else 0,
-                "timeout_reached": result.timeout_reached if result else False,
-                "max_depth_reached": result.max_depth_reached if result else 0,
-            }
-
     # 逐卡评分
     cards_results = []
     for card in deck:
-        result = score_card(card, deck, combined_opp, combo_search_result)
+        result = score_card(card, deck, combined_opp)
         cards_results.append(result)
 
     # 统计
@@ -88,8 +65,6 @@ def score_deck(deck: List[Card],
         "coherence_details": {},
         "role_distribution": role_dist,
     }
-    if combo_summary:
-        result["combo_summary"] = combo_summary
 
     # §9: 边界验证
     from synergy.boundary_check import validate_boundary_coverage
@@ -102,16 +77,6 @@ def score_deck(deck: List[Card],
     result["deck_type"] = _infer_deck_type(deck, cards_results, role_dist)
 
     return result
-
-
-def _extract_top_actions(paths: list) -> List[str]:
-    """从combo路径中提取最常见的操作"""
-    from collections import Counter
-    action_counter = Counter()
-    for p in paths:
-        for a in p.actions:
-            action_counter[a] += 1
-    return [a for a, _ in action_counter.most_common(5)]
 
 
 def _infer_deck_type(deck: List[Card], cards: List[dict], roles: dict) -> str:
@@ -131,7 +96,7 @@ def _infer_deck_type(deck: List[Card], cards: List[dict], roles: dict) -> str:
     # 按额外卡组
     extra_types = {}
     for c in deck:
-        mt = determine_monster_type(c.card_type)
+        mt = determine_monster_type(c.ctype)
         if mt:
             extra_types[mt] = extra_types.get(mt, 0) + 1
     dominant = max(extra_types, key=extra_types.get) if extra_types else None

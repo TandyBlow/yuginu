@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_role_counts — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -6,6 +8,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+
 )
 from database.card_db import TYPE_SYNCHRO
 
@@ -48,7 +51,7 @@ def count_cards_triggered_by_mill(deck: List[Card], mill_card: Card) -> int:
         if other.cname == mill_card.cname:
             continue
         for o_eff in other.ceffects[ROW_MAIN]:
-            if o_eff.trigger_condition in (
+            if get_trigger_condition(o_eff) in (
                 TriggerCondition.ON_SENT_TO_GY,
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_DESTROYED_BY_OPPONENT,

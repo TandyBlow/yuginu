@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_roles_material — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from database.card_db import TYPE_TRAP
@@ -7,6 +9,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+
 )
 from database.card_db import TYPE_COUNTER, TYPE_FUSION, TYPE_LINK
 
@@ -43,7 +46,7 @@ def _classify_material_roles(card, deck, roles):
     # §5.5 R17: FUSION + ON_FUSION_SUMMON + 2+ types of output
     if card.ctype & TYPE_FUSION:
         for e in card.ceffects[ROW_MAIN]:
-            if e.trigger_condition == TriggerCondition.ON_FUSION_SUMMON:
+            if get_trigger_condition(e) == TriggerCondition.ON_FUSION_SUMMON:
                 payout_types = set()
                 for a in e.atoms:
                     at = a.type or ""
@@ -64,7 +67,7 @@ def _classify_material_roles(card, deck, roles):
     _lc_removal_types = {"DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"}
     if card.ctype & TYPE_LINK and card.clink and card.clink <= 3:
         for e in card.ceffects[ROW_MAIN]:
-            if e.trigger_condition == TriggerCondition.ON_LINK_SUMMON:
+            if get_trigger_condition(e) == TriggerCondition.ON_LINK_SUMMON:
                 # 条件a：去除 + 素材要求不苛刻（specificity ≥ 0.4）
                 has_removal_lc = any(a.type in _lc_removal_types for a in e.atoms)
                 spec_ok = False
@@ -116,7 +119,7 @@ def _classify_material_roles(card, deck, roles):
         cost_events = {"ON_SENT_TO_GY", "ON_DESTROYED", "ON_TRIBUTED", "ON_BANISHED"}
         triggerable_count = sum(1 for other in deck if other.cname != card.cname
                                for o_eff in other.ceffects[ROW_MAIN]
-                               if o_eff.trigger_condition.name in cost_events)
+                               if get_trigger_condition(o_eff).name in cost_events)
         if triggerable_count >= 2:
             roles.append("SacrificeOutlet")
     

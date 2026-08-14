@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_isd_ed — 由 acc.py 拆出"""
 
 
@@ -22,6 +24,7 @@ from scoring.isd_extensions import (
 )
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
+
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, material_requirement
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
@@ -82,7 +85,7 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
                 base += 0.5
         # 自我出场手段（绕过素材约束的限制）
         for eff in card.ceffects[ROW_MAIN]:
-            if eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
+            if get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND:
                 base = max(base, 10.0)
         for eff in card.ceffects[ROW_MAIN]:
             if getattr(eff, 'isd_modifier', '') == "can_activate_from_hand":

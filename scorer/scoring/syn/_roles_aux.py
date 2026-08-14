@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_roles_aux — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from database.card_db import TYPE_MONSTER, TYPE_TRAP, TYPE_TUNER, TYPE_PENDULUM
@@ -7,6 +9,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+
 )
 
 
@@ -60,7 +63,7 @@ def _classify_aux_roles(card, deck, roles):
     # §5.5 R12: trigger ∈ {ON_SENT_TO_GY, FLOAT_SENT_TO_GY, AUTO_APPLY_FLAG_THEN_TRIGGER}
     #           AND has SEARCH/SS/RECOVER (非自身特召) AND not R5(Handtrap) or R4(EndBoard)
     for e in card.ceffects[ROW_MAIN]:
-        tc = e.trigger_condition
+        tc = get_trigger_condition(e)
         if tc in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.FLOAT_SENT_TO_GY, TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER):
             # 非自身特召：排除 SS_SELF_* 类型原子
             has_resource = any(
@@ -113,7 +116,7 @@ def _classify_aux_roles(card, deck, roles):
             if other.cname == card.cname:
                 continue
             for o_eff in other.ceffects[ROW_MAIN]:
-                if o_eff.trigger_condition in (
+                if get_trigger_condition(o_eff) in (
                     TriggerCondition.ON_SENT_TO_GY,
                     TriggerCondition.ON_DESTROYED,
                     TriggerCondition.ON_DESTROYED_BY_OPPONENT,

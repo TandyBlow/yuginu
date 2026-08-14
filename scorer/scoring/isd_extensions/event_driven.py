@@ -1,7 +1,10 @@
+from model.card import get_trigger_condition
+
 """isd_extensions.event_driven — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from database.card_db import TYPE_MONSTER
 from utils import clamp
+
 from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 import re
 
@@ -48,7 +51,7 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
     }
 
     for eff in card.ceffects[ROW_MAIN]:
-        if eff.trigger_condition in event_trigger_conditions:
+        if get_trigger_condition(eff) in event_trigger_conditions:
             # 检查是否包含SS_SELF类型的原子
             for a in eff.atoms:
                 if a.type in (
@@ -56,7 +59,7 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
                     "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH",
                 ):
                     is_event_driven = True
-                    event_type = eff.trigger_condition
+                    event_type = get_trigger_condition(eff)
                     break
             if is_event_driven:
                 break

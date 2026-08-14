@@ -48,10 +48,15 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
 
     # 主卡组怪兽
     # P53-ARCH-9: SUMMON_RULE_SELF ISD路径
-    # 2026-08-11 Type2 拆分：主卡组自召怪兽现为 INHERENT_SUMMON 触发；SUMMON_RULE 保留兜底。
-    is_summon_rule_self = any(
-        get_trigger_condition(eff) in (TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON)
-        for eff in card.ceffects[ROW_MAIN]
+    # 2026-08-11 Type2 拆分：主卡组自召怪兽现为 INHERENT_SUMMON 触发。
+    # 2026-08-13 迁移：Type 1 SUMMON_RULE 迁为 CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD
+    # 声明原子（ceffects[0]），不再出现在 row1；Type 2 INHERENT_SUMMON 保留 row1 读取。
+    is_summon_rule_self = (
+        has_declaration(card, "CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD")
+        or any(
+            get_trigger_condition(eff) == TriggerCondition.INHERENT_SUMMON
+            for eff in card.ceffects[ROW_MAIN]
+        )
     )
     if is_summon_rule_self and has_declaration(card, "CANNOT_NORMAL_SUMMON") and not (card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         return _isd_summon_rule_self(card, deck)

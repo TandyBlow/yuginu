@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_cost_ti_score — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -6,6 +8,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+
 )
 
 
@@ -93,7 +96,7 @@ def calculate_cost_ti_score(card: Card, deck: List[Card]) -> float:
             for o_eff in other.ceffects[ROW_MAIN]:
                 # 检查X的trigger_condition是否匹配cost_event_type
                 if not trigger_matches_cost_event(
-                    o_eff.trigger_condition, cost_event_type, event_params
+                    get_trigger_condition(o_eff), cost_event_type, event_params
                 ):
                     continue
 

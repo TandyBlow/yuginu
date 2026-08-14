@@ -1,6 +1,9 @@
+from model.card import get_trigger_condition
+
 """_to — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from model.card import TriggerCondition, ROW_MAIN
+
+from model.card import ROW_MAIN, declaration_atoms_by_type
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 from ._scope_match import _card_in_atom_scope
@@ -28,7 +31,7 @@ def _calc_to(card, deck):
             for x_atom in x_eff.atoms:
                 if x_atom.type in ("EQUIP_FROM_FIELD_TO_SELF", "EQUIP_TRANSFER"):
                     for c_eff in card.ceffects[ROW_MAIN]:
-                        tc_name = c_eff.trigger_condition.name if hasattr(c_eff.trigger_condition, 'name') else ""
+                        tc_name = get_trigger_condition(c_eff).name if hasattr(get_trigger_condition(c_eff), 'name') else ""
                         if tc_name == "ON_EQUIPPED":
                             score += 0.5
                             break
@@ -140,12 +143,13 @@ def _calc_to(card, deck):
                                 score += min(synchro_icp, 5.0) * 0.05
 
     # P28: USE_RESTRICTION TO折扣——限制素材路径降级素材中转价值
-    for eff in card.ceffects[ROW_MAIN]:
-        if eff.trigger_condition == TriggerCondition.USE_RESTRICTION:
-            text = eff.effect_text
-            if any(kw in text for kw in ['同调素材', '融合素材', '超量素材', '链接素材', 'XYZ素材',
-                                          '同调召唤', '融合召唤', '超量召唤', '链接召唤', '连接召唤']):
-                score *= 0.7  # TO贡献降低30%
-                break
+    # 2026-08-13 迁移：从 ceffects[0] USE_RESTRICTION 声明原子读取（payload 携带限制原文）。
+    for atom in declaration_atoms_by_type(card, "USE_RESTRICTION"):
+        payload = atom.declaration_payload
+        text = payload.text if payload else ""
+        if any(kw in text for kw in ['同调素材', '融合素材', '超量素材', '链接素材', 'XYZ素材',
+                                      '同调召唤', '融合召唤', '超量召唤', '链接召唤', '连接召唤']):
+            score *= 0.7  # TO贡献降低30%
+            break
     n_others = max(len(deck) - 1, 1)
     return min(score / n_others * 8.0, 15.0)

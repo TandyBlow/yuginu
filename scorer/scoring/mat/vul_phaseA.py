@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition
+
 """vul_phaseA — 由 mat.py 拆出(surgery 后切片)"""
 
 from database.card_db import TYPE_MONSTER
 from math import comb
 import re
+
 from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_LINK
 from utils import clamp
@@ -42,7 +45,7 @@ def _vul_phaseA(card, opp, profile, ctx, score):
         has_co_linked_battle_protect = False
         if not is_designed_floater and not is_ignition_only:
             for effect in card.ceffects[ROW_MAIN]:
-                if effect.trigger_condition == TriggerCondition.PASSIVE:
+                if get_trigger_condition(effect) == TriggerCondition.PASSIVE:
                     for atom in effect.atoms:
                         # 检查scopes_groups含SPATIAL=LINKED_ZONE或LINK_STATE=MUTUAL_LINKED
                         has_link_zone_scope = False

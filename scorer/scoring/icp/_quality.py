@@ -1,9 +1,12 @@
+from model.card import get_trigger_condition
+
 """_quality_cost — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 from typing import Optional
 
 from model.card import (
     Card, Effect, TriggerCondition, AtomEffect,
+
 )
 from probability_tables import (
     SOURCE_LOCATION, QUALITY, AND_COMPACT_PENALTY,
@@ -85,7 +88,7 @@ def _calculate_quality(atom: AtomEffect, card: Card, effect: Optional[Effect] = 
                 TriggerCondition.ON_BANISHED_FROM_DECK,
                 TriggerCondition.ON_TRIBUTED,
             })
-            if effect.trigger_condition is None or effect.trigger_condition not in _departure_triggers:
+            if get_trigger_condition(effect) is None or get_trigger_condition(effect) not in _departure_triggers:
                 quality *= 1.15
     # P47-FIX-4: 代破scope四层复合折扣（含所有代破子类型）
     if atom.type and (atom.type.startswith("DESTROY_SUBSTITUTE") or atom.type == "DESTROY_SUBSTITUTE") and atom.scopes_groups:

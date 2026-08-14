@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """_synergy_bonuses — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 
 from model.card import (
     Card, ROW_MAIN,
+
 )
 
 
@@ -15,14 +18,14 @@ def _self_enabling_chain_bonus(card: Card) -> float:
             # cost将自身送去墓地→另一效果trigger=SELF_IN_GY
             for cost in ei.costs:
                 if cost.type in ("COST_SEND_TO_GY", "COST_TRIBUTE_SELF", "COST_BANISH_SELF"):
-                    if ej.trigger_constraint and ej.trigger_constraint.constraint_type == "SELF_IN_GY":
+                    if get_trigger_decl(ej).trigger_constraint and get_trigger_decl(ej).trigger_constraint.constraint_type == "SELF_IN_GY":
                         bonus += 0.3
                     if any(a.type == "SS_SELF_FROM_GY" for a in ej.atoms):
                         bonus += 0.3
             # effect自身破坏→触发ON_DESTROYED
             for a in ei.atoms:
                 if a.type == "SELF_DESTRUCT_AS_CONSEQUENCE" or a.self_destruct_consequence:
-                    tc = ej.trigger_condition.name if ej.trigger_condition else ""
+                    tc = get_trigger_condition(ej).name if get_trigger_condition(ej) else ""
                     if tc in ("ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_SENT_TO_GY"):
                         bonus += 0.35
     return min(bonus, 1.5)

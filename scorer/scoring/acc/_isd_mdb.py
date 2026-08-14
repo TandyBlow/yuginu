@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition
+
 """_isd_mdb — 由 acc.py 拆出"""
 
 
 from database.card_db import TYPE_MONSTER, TYPE_SPIRIT, TYPE_FLIP, TYPE_TUNER
 from typing import Dict, List, Optional, Set, Tuple
+
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, ROW_MAIN
 from database.card_db import TYPE_SYNCHRO, TYPE_NORMAL
 from utils import clamp
@@ -101,7 +104,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # ISD = max(discounted_tribute_path × 折扣, ss_self_isd)
     # §4.1.1: Lv7+按检索密度公式（见_from_hand_isd），Lv<7取平顶10.0
     has_ignition_from_hand = any(
-        eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
+        get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND
         for eff in card.ceffects[ROW_MAIN]
     )
     if has_ignition_from_hand:

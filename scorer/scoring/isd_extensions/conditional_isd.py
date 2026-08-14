@@ -1,6 +1,9 @@
+from model.card import get_trigger_condition
+
 """isd_extensions.conditional_isd — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
+
 from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 import re
 
@@ -32,7 +35,7 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
     p_condition_met = 0.0
 
     for effect in card.ceffects[ROW_MAIN]:
-        if effect.trigger_condition == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
+        if get_trigger_condition(effect) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
             has_conditional_bypass = True
 
             # 提取减免后的等效ISD（免祭品→等同Lv4的10.0）

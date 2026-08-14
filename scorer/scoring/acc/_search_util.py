@@ -4,7 +4,8 @@
 from typing import List, Optional, Tuple
 from model.card import Card, TriggerCondition, SummonOrigin, StapleCard
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
-                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
+                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
+                              TYPE_SPIRIT, TYPE_TUNER, TYPE_GEMINI, TYPE_FLIP, TYPE_TOON, TYPE_UNION)
 from utils import clamp
 import re
 
@@ -63,27 +64,27 @@ def _search_scope_matches_card(card, card_type_name: str, atom_scopes_groups) ->
             st = getattr(s, 'scope_type', '')
             sv = getattr(s, 'value', '')
             if st == 'ARCHETYPE' or st == 'ARCHETYPE_MONSTER' or st == 'ARCHETYPE_CARD':
-                if sv not in card.archetypes:
+                if sv not in card.carchetypes:
                     all_match = False
                     break
             elif st == 'EXACT_NAME':
-                if sv != card.name:
+                if sv != card.cname:
                     all_match = False
                     break
             elif st == 'RACE':
                 op = getattr(s, 'operator', 'EQ')
-                eq_hit = (sv == card.race)
+                eq_hit = (sv in card.crace)
                 if (eq_hit == (op == 'NEQ')):
                     all_match = False
                     break
             elif st == 'ATTRIBUTE':
                 op = getattr(s, 'operator', 'EQ')
-                eq_hit = (sv == card.attribute)
+                eq_hit = (sv in card.cattr)
                 if (eq_hit == (op == 'NEQ')):
                     all_match = False
                     break
             elif st == 'LEVEL_EXACT':
-                lv = getattr(card, 'level', None) or getattr(card, 'rank', None) or 0
+                lv = getattr(card, 'clevel', None) or getattr(card, 'crank', None) or 0
                 if str(lv) != sv:
                     all_match = False
                     break
@@ -106,12 +107,12 @@ def _search_scope_matches_card(card, card_type_name: str, atom_scopes_groups) ->
                     "RITUAL": TYPE_RITUAL, "PENDULUM": TYPE_PENDULUM,
                 }
                 bit = MONSTER_TYPE_CN_TO_BIT.get(sv, 0)
-                if not (card.card_type & TYPE_MONSTER) or not (card.card_type & bit):
+                if not (card.ctype & TYPE_MONSTER) or not (card.ctype & bit):
                     all_match = False
                     break
             elif st == 'LEVEL':
                 op = getattr(s, 'operator', 'EQ')
-                lv = getattr(card, 'level', None) or 0
+                lv = getattr(card, 'clevel', None) or 0
                 val = int(sv)
                 if op == 'LTE':
                     if not (lv <= val):
@@ -123,7 +124,7 @@ def _search_scope_matches_card(card, card_type_name: str, atom_scopes_groups) ->
                     if lv != val:
                         all_match = False; break
             elif st == 'ATK_RANGE':
-                atk = getattr(card, 'atk', None) or 0
+                atk = getattr(card, 'catk', None) or 0
                 try:
                     min_val = int(getattr(s, 'min', 0) or 0)
                     max_val = int(getattr(s, 'max', 99999) or 99999)
@@ -133,12 +134,12 @@ def _search_scope_matches_card(card, card_type_name: str, atom_scopes_groups) ->
                     all_match = False; break
             elif st == 'ABILITY':
                 ability_map = {
-                    'SPIRIT': getattr(card, 'is_spirit', False),
-                    'TUNER': getattr(card, 'is_tuner', False),
-                    'GEMINI': getattr(card, 'is_gemini', False),
-                    'FLIP': getattr(card, 'is_flip', False),
-                    'TOON': getattr(card, 'is_toon', False),
-                    'UNION': getattr(card, 'is_union', False),
+                    'SPIRIT': bool(card.ctype & TYPE_SPIRIT),
+                    'TUNER': bool(card.ctype & TYPE_TUNER),
+                    'GEMINI': bool(card.ctype & TYPE_GEMINI),
+                    'FLIP': bool(card.ctype & TYPE_FLIP),
+                    'TOON': bool(card.ctype & TYPE_TOON),
+                    'UNION': bool(card.ctype & TYPE_UNION),
                 }
                 if not ability_map.get(sv, False):
                     all_match = False

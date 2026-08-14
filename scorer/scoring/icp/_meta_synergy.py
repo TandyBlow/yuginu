@@ -1,9 +1,12 @@
+from model.card import get_trigger_condition
+
 """_meta_synergy — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 from typing import List, Optional
 
 from model.card import (
     Card, Effect, TriggerCondition, ScopeCondition, MetaEffectType, ROW_MAIN,
+
 )
 
 
@@ -42,7 +45,7 @@ def calculate_meta_effect_synergy(C: Card, D: List[Card]) -> float:
 
     # §5.10 spec精确路径：仅处理effect.trigger_condition == PASSIVE_META_GRANT
     for effect in C.ceffects[ROW_MAIN]:
-        if effect.trigger_condition == TriggerCondition.PASSIVE_META_GRANT:
+        if get_trigger_condition(effect) == TriggerCondition.PASSIVE_META_GRANT:
             meta = parse_meta_effect_grant(effect)
             if meta is None:
                 continue
@@ -72,7 +75,7 @@ def _calc_meta_effect_synergy_non_passive_meta_grant(card: Card, deck: List[Card
     """扫描非PASSIVE_META_GRANT效果中的meta_effect_type原子（兜底路径）"""
     total = 0.0
     for effect in card.ceffects[ROW_MAIN]:
-        if effect.trigger_condition == TriggerCondition.PASSIVE_META_GRANT:
+        if get_trigger_condition(effect) == TriggerCondition.PASSIVE_META_GRANT:
             continue  # 已在calculate_meta_effect_synergy主路径处理
         for atom in effect.atoms:
             if atom.meta_effect_type is not None:
@@ -145,7 +148,7 @@ def _meta_effect_grant_bonus(card: Card) -> float:
                 elif atk >= 1500: P_persist = 0.65
                 else: P_persist = 0.50
                 # PASSIVE_META_GRANT: 只要卡在场上一直适用
-                if effect.trigger_condition.name == "PASSIVE_META_GRANT":
+                if get_trigger_condition(effect).name == "PASSIVE_META_GRANT":
                     P_affected = P_persist  # 持续适用，但C越脆弱有效期越短
                 else:
                     P_affected = 0.70

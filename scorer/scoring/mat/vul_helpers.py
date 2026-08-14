@@ -1,7 +1,10 @@
+from model.card import get_trigger_condition
+
 """vul_helpers — 由 mat.py 拆出(surgery 后切片)"""
 
 from math import comb
 import re
+
 from model.card import Card, Effect, TriggerCondition, declaration_payload, ROW_MAIN
 from utils import clamp
 
@@ -29,7 +32,7 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
             break
 
         # 模式2：自身作为cost解放（出场后自毁型）
-        if effect.trigger_condition in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
+        if get_trigger_condition(effect) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
             for a in effect.atoms:
                 if a.type in ("DESTROY", "DESTROY_MASS"):
                     target_own = getattr(a, 'target_owner', None)

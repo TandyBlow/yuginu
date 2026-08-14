@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """vul_phaseD — 由 mat.py 拆出(surgery 后切片)"""
 
 from database.card_db import TYPE_MONSTER
 from math import comb
 import re
+
 from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_TOKEN, TYPE_LINK
 from utils import clamp
@@ -40,7 +43,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
     if is_designed_floater:
         for e in card.ceffects[ROW_MAIN]:
             if hasattr(e, 'activation_source') and e.activation_source == 'GY':
-                tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
+                tc_name = get_trigger_condition(e).name if hasattr(get_trigger_condition(e), 'name') else str(get_trigger_condition(e))
                 # 非自身主语触发：触发事件的主体不是C自身
                 non_self_triggers = {
                     "ON_BATTLE_DESTROYED_MONSTER_ALL",
@@ -50,8 +53,8 @@ def _vul_phaseD(card, opp, profile, ctx, score):
                 if tc_name in non_self_triggers:
                     # 检查trigger_constraint含SELF_IN_GY（墓地监视模式）
                     has_self_in_gy = False
-                    if e.trigger_constraint is not None:
-                        tc_str = e.trigger_constraint.name if hasattr(e.trigger_constraint, 'name') else str(e.trigger_constraint)
+                    if get_trigger_decl(e).trigger_constraint is not None:
+                        tc_str = get_trigger_decl(e).trigger_constraint.name if hasattr(get_trigger_decl(e).trigger_constraint, 'name') else str(get_trigger_decl(e).trigger_constraint)
                         if 'SELF_IN_GY' in tc_str or 'GY' in tc_str:
                             has_self_in_gy = True
                     if has_self_in_gy or any('墓地' in (e.condition_text + e.effect_text) for e in card.ceffects[ROW_MAIN]):
@@ -109,7 +112,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
                 protection_depends_on_link = True
                 break
             # 补充检测：PASSIVE效果的IMMUNE原子且效果提及连接状态
-            if effect.trigger_condition == TriggerCondition.PASSIVE and not effect.triggered_passive:
+            if get_trigger_condition(effect) == TriggerCondition.PASSIVE and not effect.triggered_passive:
                 for atom in effect.atoms:
                     if atom.type and "IMMUNE" in atom.type and '连接' in effect.effect_text:
                         protection_depends_on_link = True

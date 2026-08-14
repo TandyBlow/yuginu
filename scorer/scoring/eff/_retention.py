@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """_retention — 由 scoring/eff.py 拆出"""
 
 from database.card_db import TYPE_MONSTER, TYPE_TRAP, TYPE_RITUAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 import re
 from typing import Optional
+
 
 from model.card import Card, TriggerCondition, TimingWord, ROW_MAIN
 from database.card_db import TYPE_COUNTER
@@ -26,7 +29,7 @@ def _calculate_tribute_cost(card: Card) -> float:
     if level < 5:
         return 0.0
     for eff in card.ceffects[ROW_MAIN]:
-        if eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
+        if get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND:
             return 0.0
         for atom in eff.atoms:
             if atom.type and atom.type.startswith("SS_SELF"):
@@ -70,13 +73,13 @@ def _calculate_trap_retention_cost(card: Card) -> float:
         return 0.0
     cost = 0.3  # 基础留存成本
     for eff in card.ceffects[ROW_MAIN]:
-        tc = eff.trigger_condition
+        tc = get_trigger_condition(eff)
         if tc == TriggerCondition.ON_DAMAGE_STEP:
             cost += 0.2
         if tc == TriggerCondition.ON_BATTLE_PHASE:
             cost += 0.1
         # OPPONENT_TURN 约束
-        if eff.trigger_constraint is not None and eff.trigger_constraint.constraint_type == "OPPONENT_TURN":
+        if get_trigger_decl(eff).trigger_constraint is not None and get_trigger_decl(eff).trigger_constraint.constraint_type == "OPPONENT_TURN":
             cost += 0.1
     # 反击陷阱→留存成本低
     if card.ctype & TYPE_COUNTER:
@@ -99,7 +102,7 @@ def _calculate_monster_hand_retention_cost(card: Card) -> float:
         return 0.0
     cost = 0.0
     for eff in card.ceffects[ROW_MAIN]:
-        tc = eff.trigger_condition
+        tc = get_trigger_condition(eff)
         if tc in {
             TriggerCondition.ON_RITUAL_SUMMON,
         }:
@@ -123,7 +126,7 @@ def _calculate_monster_hand_retention_cost(card: Card) -> float:
             cost += 0.10
     # IGNITION_FROM_HAND（TriggerCondition）/ SS_SELF_FROM_HAND（AtomType）→ 可主动出场，留存成本归零
     for eff in card.ceffects[ROW_MAIN]:
-        if eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
+        if get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND:
             return 0.0
         for atom in eff.atoms:
             if atom.type == "SS_SELF_FROM_HAND":

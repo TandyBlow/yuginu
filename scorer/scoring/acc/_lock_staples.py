@@ -87,7 +87,7 @@ def calculate_archetype_purity(deck: List[Card]) -> float:
         return 0.0
     archetype_counts: Dict[frozenset, int] = {}
     for c in deck:
-        key = frozenset(c.archetypes) if c.archetypes else frozenset(['__no_archetype__'])
+        key = frozenset(c.carchetypes) if c.carchetypes else frozenset(['__no_archetype__'])
         archetype_counts[key] = archetype_counts.get(key, 0) + 1
     if not archetype_counts:
         return 0.0

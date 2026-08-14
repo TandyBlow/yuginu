@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition
+
 """obb_loop — 由 mat.py 拆出(surgery 后切片)"""
 
 from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from math import comb
 import re
+
 from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from utils import clamp
 
@@ -82,8 +85,8 @@ def _obb_break_loop(card, opp, profile, ctx, obb_score):
                     continue
 
             # 2. 检查触发时机（ON_OTHER_CARD_ACTIVATE不能去除未发动的怪兽）
-            if e.trigger_condition is not None:
-                tc_name = e.trigger_condition.name if hasattr(e.trigger_condition, 'name') else str(e.trigger_condition)
+            if get_trigger_condition(e) is not None:
+                tc_name = get_trigger_condition(e).name if hasattr(get_trigger_condition(e), 'name') else str(get_trigger_condition(e))
                 if tc_name == "ON_OTHER_CARD_ACTIVATE" and o_j.ctype & TYPE_MONSTER:
                     # P52/ARCH-2: CHAIN_REFERENCE检查——若去除范围仅限"发动中的卡"
                     # （ScopeCondition.scope_type == "CHAIN_REFERENCE" value=="TRIGGERING_EFFECT"）

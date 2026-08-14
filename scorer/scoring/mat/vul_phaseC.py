@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """vul_phaseC — 由 mat.py 拆出(surgery 后切片)"""
 
 from database.card_db import TYPE_MONSTER
 from math import comb
 import re
+
 from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 from utils import clamp
 
@@ -47,7 +50,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
 
         # 代破检查：有DESTROY_SUBSTITUTE原子可挡战斗破坏
         for e in card.ceffects[ROW_MAIN]:
-            if e.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
+            if get_trigger_condition(e) == TriggerCondition.PASSIVE_SUBSTITUTE:
                 for a in e.atoms:
                     if a.type and (a.type.startswith("DESTROY_SUBSTITUTE")):
                         stat_vul_penalty *= 0.3
@@ -89,7 +92,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
                                 "BATTLE_DESTROY_IMMUNE", "EFFECT_DESTROY_IMMUNE",
                                 "TARGET_IMMUNE", "UNAFFECTED", "CANNOT_BE_ATTACK"}
     for e in card.ceffects[ROW_MAIN]:
-        if e.trigger_condition in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE):
+        if get_trigger_condition(e) in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE):
             has_protection_atom = any(
                 a.type and (a.type.startswith("IMMUNE") or a.type.startswith("DESTROY_SUBSTITUTE")
                            or a.type in protection_atom_prefixes)
@@ -127,7 +130,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
                     conditional_fragility = 0.75
 
                 # 检测模式5：trigger_constraint非空（通用条件性保护检测）
-                elif e.trigger_constraint is not None:
+                elif get_trigger_decl(e).trigger_constraint is not None:
                     protection_conditional = True
                     conditional_fragility = 0.60
 

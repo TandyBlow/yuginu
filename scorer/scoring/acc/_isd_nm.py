@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """_isd_nm — 由 acc.py 拆出"""
 
 
 from database.card_db import TYPE_MONSTER, TYPE_TRAP, TYPE_PENDULUM
 from typing import Dict, List, Optional, Set, Tuple
+
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
 from database.card_db import TYPE_COUNTER, TYPE_CONTINUOUS, TYPE_RITUAL, TYPE_FIELD, TYPE_QUICKPLAY
 from utils import clamp
@@ -21,7 +24,7 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
             # §4.1.4 情境触发式陷阱的ISD微分调整
             trap_adj = 0.0
             for eff in card.ceffects[ROW_MAIN]:
-                tc = eff.trigger_condition
+                tc = get_trigger_condition(eff)
                 # 泛用反击/无效类 → +1.5（可在对方大部分操作时发动）
                 # 简化检测：卡有NEGATE原子且为非条件性
                 has_broad_negate = any(
@@ -57,8 +60,8 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
                           TriggerCondition.ON_ACTIVATION_CONDITIONAL):
                     trap_adj -= 1.0
                 # TriggerConstraint → 每个 -0.3（特殊类型有专用折扣）
-                if eff.trigger_constraint is not None:
-                    ct = eff.trigger_constraint.constraint_type
+                if get_trigger_decl(eff).trigger_constraint is not None:
+                    ct = get_trigger_decl(eff).trigger_constraint.constraint_type
                     if ct == 'OPPONENT_TURN':
                         trap_adj -= 0.5  # 仅对方回合
                     elif ct == 'OWN_TURN':

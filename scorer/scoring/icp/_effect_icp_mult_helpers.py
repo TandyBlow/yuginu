@@ -5,7 +5,10 @@ _compute_effect_multipliers 单函数体超 200 行, 抽尾段两块独立逻辑
   _compute_opponent_self_select(effect) — 返回 (self_select_discount, opponent_self_select)
 零行为变更, 逐字搬运。
 """
+from model.card import get_trigger_condition
+
 import re
+
 
 from model.card import Effect, TriggerCondition
 
@@ -30,7 +33,7 @@ def _apply_cond_timing_discount(effect: Effect):
         TriggerCondition.IGNITION_FROM_HAND,
         TriggerCondition.ON_ACTIVATION_CONDITIONAL,
     })
-    if effect.trigger_condition not in _cond_timing_triggers:
+    if get_trigger_condition(effect) not in _cond_timing_triggers:
         return
     # 估算cond_penalty（spec §4.3：COND扣分 = 条件文本扣分，不含trigger_condition基础扣分）
     # trigger_condition基础扣分(-1.5)已在acc.py的COND扣分表中处理，此处只取条件文本扣分

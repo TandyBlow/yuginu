@@ -78,11 +78,11 @@ def extract_target_card_info_from_cost(cost, card):
         dict: 含card_name, race, attribute, level, archetype等
     """
     info = {
-        'card_name': card.name,
-        'race': card.race,
-        'attribute': card.attribute,
-        'level': card.level,
-        'archetype': list(card.archetypes)[0] if card.archetypes else '',
+        'card_name': card.cname,
+        'race': card.crace,
+        'attribute': card.cattr,
+        'level': card.clevel,
+        'archetype': list(card.carchetypes)[0] if card.carchetypes else '',
         'card_type': card.card_type_name,
     }
     # 若cost的scope约束指明了特定卡名，则覆盖
@@ -144,9 +144,9 @@ def scope_matches_target_card(scope, target_card_info):
             return True
         if st == 'ARCHETYPE' and sv and sv == target_card_info.get('archetype', ''):
             return True
-        if st == 'RACE' and sv and sv.upper() == target_card_info.get('race', '').upper():
+        if st == 'RACE' and sv and sv.upper() in {s.upper() for s in target_card_info.get('race', ())}:
             return True
-        if st == 'ATTRIBUTE' and sv and sv.upper() == target_card_info.get('attribute', '').upper():
+        if st == 'ATTRIBUTE' and sv and sv.upper() in {s.upper() for s in target_card_info.get('attribute', ())}:
             return True
         if st == 'CARD_TYPE' and sv and sv.upper() == target_card_info.get('card_type', '').upper():
             return True

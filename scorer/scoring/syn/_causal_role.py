@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_causal_role — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -6,6 +8,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+
 )
 
 
@@ -18,7 +21,7 @@ def detect_causal_role(C):
 
     # 检测1：被动依赖型——需要通过条件性自身限制/需要其他怪兽在场
     has_conditional_self_restriction = any(
-        eff.trigger_condition == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+        get_trigger_condition(eff) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION
         for eff in C.ceffects[ROW_MAIN]
     )
     has_cross_effect_constraints = len(getattr(C, 'cross_effect_constraints', [])) > 0
@@ -52,7 +55,7 @@ def detect_causal_role(C):
 
     # 检测3：条件性终端——有CONDITIONAL_NORMAL_SUMMON_MODIFICATION
     has_conditional_summon = any(
-        eff.trigger_condition == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION
+        get_trigger_condition(eff) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION
         for eff in C.ceffects[ROW_MAIN]
     )
     if has_conditional_summon:
@@ -82,12 +85,12 @@ def estimate_dependency_severity(C):
     severity = 0.0
 
     for eff in C.ceffects[ROW_MAIN]:
-        if eff.trigger_condition == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION:
+        if get_trigger_condition(eff) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION:
             if "不能攻击" in eff.effect_text:
                 severity += 1.5
             if "不能发动" in eff.effect_text:
                 severity += 2.0
-        if eff.trigger_condition == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
+        if get_trigger_condition(eff) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
             severity += 0.5
 
     # 检查跨效果约束

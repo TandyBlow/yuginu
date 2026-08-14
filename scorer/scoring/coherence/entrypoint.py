@@ -1,7 +1,10 @@
+from model.card import get_trigger_condition
+
 """entrypoint — 由 coherence.py 拆出"""
 
 from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Tuple
+
 from model.card import Card, TriggerCondition, has_declaration, ROW_MAIN
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
@@ -74,7 +77,7 @@ def _check_normal_summon_competition(deck: List[Card]) -> Tuple[float, dict]:
             for eff in c.ceffects[ROW_MAIN] for a in eff.atoms
         )
         has_ignition_hand = any(
-            eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
+            get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND
             for eff in c.ceffects[ROW_MAIN]
         )
         if has_self_ss or has_ignition_hand:

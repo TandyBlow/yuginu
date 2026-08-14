@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_frequency — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 from database.card_db import TYPE_MONSTER, TYPE_SPIRIT, TYPE_FLIP
@@ -5,6 +7,7 @@ import re
 
 from model.card import (
     Card, Effect, TriggerCondition, FrequencyRestriction,
+
 )
 from probability_tables import (
     FREQUENCY,
@@ -55,7 +58,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
             "ON_SUMMON", "ON_NORMAL_SUMMON",
         }
         physical_one_shot_triggers = extra_deck_triggers | normal_summon_triggers
-        tc_str = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
+        tc_str = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else ""
         if tc_str in physical_one_shot_triggers and '这张卡' in (effect.condition_text + effect.effect_text):
             if tc_str in extra_deck_triggers or '这张卡破坏' in (effect.condition_text + effect.effect_text):
                 mult = min(mult, 1.0)
@@ -101,7 +104,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
 
         # P47-FIX-6: PASSIVE_SUBSTITUTE（代破）使用RESOURCE_BOUNDED频率模型
         # §2.5: 代破默认max_uses=2 → ×1.3, 受HARD_OPT约束时取min
-        if effect.trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
+        if get_trigger_condition(effect) == TriggerCondition.PASSIVE_SUBSTITUTE:
             # 从效果文本提取max_uses（代破默认2）
             max_uses = 2
             m_max = re.search(r'最多[まで]?(\d+)', effect.effect_text + effect.condition_text)
@@ -137,7 +140,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
         and not has_lock_atom
         and not has_floating_atom
         and not has_destroy_substitute_atom
-        and effect.trigger_condition in (
+        and get_trigger_condition(effect) in (
             TriggerCondition.RITUAL_CONDITION,
             TriggerCondition.PASSIVE,
             TriggerCondition.PASSIVE_META_GRANT,
@@ -151,7 +154,7 @@ def _aggregate_frequency(effect: Effect, card: Card) -> float:
     # P26-I2: FLIP 怪兽 frequency_multiplier 自动修正 ×1.5
     # FLIP怪兽效果可通过重新盖放→翻开多次重复使用被翻开的场合效果
     # 频率上限比普通怪兽高50%（×1.5 vs ×1.0），但不高于硬性频率限制
-    if bool(card.ctype & TYPE_FLIP) and effect.trigger_condition in (
+    if bool(card.ctype & TYPE_FLIP) and get_trigger_condition(effect) in (
         TriggerCondition.ON_FLIP,
         TriggerCondition.ON_FLIP_SUMMON,
     ):

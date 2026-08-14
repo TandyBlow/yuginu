@@ -6,7 +6,8 @@ from model.card import (
     Card, ScopeCondition,
 )
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
-                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM)
+                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
+                              TYPE_SPIRIT, TYPE_TUNER, TYPE_GEMINI, TYPE_FLIP, TYPE_TOON, TYPE_UNION)
 
 
 def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
@@ -23,21 +24,21 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
     sv = sc.value
     if st in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD"):
         # ARCHETYPE_MONSTER 额外检查必须是怪兽，ARCHETYPE_CARD 无额外限制
-        if st == "ARCHETYPE_MONSTER" and not (X.card_type & TYPE_MONSTER):
+        if st == "ARCHETYPE_MONSTER" and not (X.ctype & TYPE_MONSTER):
             return False
-        return sv in X.archetypes
+        return sv in X.carchetypes
     elif st == "RACE":
         op = getattr(sc, 'operator', 'EQ')
-        return (sv == X.race) != (op == "NEQ")
+        return (sv in X.crace) != (op == "NEQ")
     elif st == "ATTRIBUTE":
         op = getattr(sc, 'operator', 'EQ')
-        return (sv == X.attribute) != (op == "NEQ")
+        return (sv in X.cattr) != (op == "NEQ")
     elif st == "EXACT_NAME":
-        return sv == X.name
+        return sv == X.cname
     elif st == "CARD_TYPE":
         # spec line 9185-9197: CARD_TYPE中文值匹配
         if sv in ("LINK", "LINKED"):
-            return X.link_rating is not None and X.link_rating > 0
+            return X.clink is not None and X.clink > 0
         ct_name = X.card_type_name
         if sv in ("魔法·陷阱卡", "魔法卡或陷阱卡"):
             return ct_name in ("SPELL", "TRAP")
@@ -52,7 +53,7 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
         return False
     elif st in ("MONSTER_CARD_TYPE", "MONSTER_CARD_TYPE_SINGLE"):
         # spec line 9195-9208: MONSTER_CARD_TYPE中文→枚举映射
-        if not (X.card_type & TYPE_MONSTER):
+        if not (X.ctype & TYPE_MONSTER):
             return False
         MONSTER_TYPE_CN_TO_BIT = {
             "通常怪兽": TYPE_NORMAL, "效果怪兽": TYPE_EFFECT,
@@ -66,17 +67,17 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
             "RITUAL": TYPE_RITUAL, "PENDULUM": TYPE_PENDULUM,
         }
         bit = MONSTER_TYPE_CN_TO_BIT.get(sv, 0)
-        return bool(X.card_type & bit)
+        return bool(X.ctype & bit)
     elif st == "ABILITY":
         ability_map = {
-            'SPIRIT': X.is_spirit, 'TUNER': X.is_tuner,
-            'GEMINI': X.is_gemini, 'FLIP': X.is_flip,
-            'TOON': X.is_toon, 'UNION': X.is_union,
+            'SPIRIT': bool(X.ctype & TYPE_SPIRIT), 'TUNER': bool(X.ctype & TYPE_TUNER),
+            'GEMINI': bool(X.ctype & TYPE_GEMINI), 'FLIP': bool(X.ctype & TYPE_FLIP),
+            'TOON': bool(X.ctype & TYPE_TOON), 'UNION': bool(X.ctype & TYPE_UNION),
         }
         return ability_map.get(sv, False)
     elif st == "LEVEL":
         # spec line 9172-9179: LEVEL with operators LTE/GTE/EQ
-        lv = getattr(X, 'level', None) or 0
+        lv = getattr(X, 'clevel', None) or 0
         try:
             val = int(sv)
         except (ValueError, TypeError):
@@ -89,13 +90,13 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
         else:
             return lv == val
     elif st == "LEVEL_EXACT":
-        lv = getattr(X, 'level', None) or getattr(X, 'rank', None) or 0
+        lv = getattr(X, 'clevel', None) or getattr(X, 'crank', None) or 0
         try:
             return lv == int(sv)
         except (ValueError, TypeError):
             return False
     elif st == "ATK_RANGE":
-        atk = getattr(X, 'atk', None) or 0
+        atk = getattr(X, 'catk', None) or 0
         try:
             min_val = int(getattr(sc, 'min', 0) or 0)
             max_val = int(getattr(sc, 'max', 99999) or 99999)
@@ -105,7 +106,7 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
     elif st == "LOCATION":
         return True  # Location是可达性条件，在calculate_reachability中处理
     elif st == "SELF_ONLY":
-        return sv == X.name
+        return sv == X.cname
     elif st == "SELF_EXCLUDED":
         return True  # 调用时已排除C自身
     elif st == "SUMMON_TYPE":
@@ -131,7 +132,7 @@ def _scope_condition_matches_card(X: Card, sc: ScopeCondition) -> bool:
         # 静态匹配无法判定，默认返回 True
         return True
     elif st == "ANY_MONSTER":
-        return X.card_type & TYPE_MONSTER
+        return X.ctype & TYPE_MONSTER
     elif st == "ANY_CARD":
         return True
     return False
@@ -144,8 +145,8 @@ def match_single_scope(scope_cond: ScopeCondition, card: Card) -> bool:
     """检查卡片card是否匹配单个scope条件。
 
     在 §4.2 的 match_single_scope 中，ABILITY 匹配规则：
-    检查卡片的对应能力属性（如 card.is_tuner 对应 TUNER，
-    card.is_gemini 对应 GEMINI 等）。
+    检查卡片的对应能力属性（如 bool(card.ctype & TYPE_TUNER) 对应 TUNER，
+    bool(card.ctype & TYPE_GEMINI) 对应 GEMINI 等）。
     """
     return _scope_condition_matches_card(card, scope_cond)
 

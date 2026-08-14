@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_frequency_helpers — 由 _frequency.py 二次拆出"""
 
 import re
@@ -6,6 +8,7 @@ from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP, TYPE_SPIRIT
 
 from model.card import (
     Card, Effect, FrequencyRestriction,
+
 )
 
 
@@ -39,7 +42,7 @@ def has_ss_self_atom(effect: Effect) -> bool:
 def is_grave_recovery_effect(effect: Effect) -> bool:
     """检查是否为墓地触发回收效果"""
     grave_recovery_triggers = {"ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_SENT_TO_GY", "ON_BANISHED"}
-    tc_str = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
+    tc_str = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else ""
     if tc_str not in grave_recovery_triggers:
         return False
     recovery_types = {"RECOVER_TO_HAND", "RECOVER_TO_FIELD", "RECOVER_TO_DECK"}
@@ -60,7 +63,7 @@ def check_physical_one_time(effect: Effect, card: Card) -> bool:
     }
     normal_summon_triggers = {"ON_SUMMON", "ON_NORMAL_SUMMON"}
     physical_one_shot_triggers = extra_deck_triggers | normal_summon_triggers
-    tc_str = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
+    tc_str = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else ""
     combined_text = effect.condition_text + effect.effect_text
     if tc_str in physical_one_shot_triggers and '这张卡' in combined_text:
         if tc_str in extra_deck_triggers or '这张卡破坏' in combined_text:

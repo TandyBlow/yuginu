@@ -11,15 +11,15 @@ from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
 def extract_summon_rule_text(card: Card) -> str:
-    """提取SUMMON_RULE/INHERENT_SUMMON的文本部分
+    """提取 INHERENT_SUMMON（Type 2 固有自召）的文本部分
 
-    2026-08-11 Type1/Type2 拆分后：Type 2（INHERENT_SUMMON）的召唤 cost 文本
-    也计入 EFF 分母（如门之守护神"解放三魔神"）。
+    2026-08-13 迁移：Type 1 SUMMON_RULE 是纯限制声明（无玩家动作、无 cost），其
+    资源成本已随 Type 1/Type 2 拆分归入 INHERENT_SUMMON（含玩家动作的召唤 cost，
+    如门之守护神"解放三魔神"）。SUMMON_RULE 迁为声明原子后不再出现在 row1，
+    此处只读 INHERENT_SUMMON。
     """
     for eff in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(eff) in (
-            TriggerCondition.SUMMON_RULE, TriggerCondition.INHERENT_SUMMON,
-        ):
+        if get_trigger_condition(eff) == TriggerCondition.INHERENT_SUMMON:
             return eff.effect_text or ''
     return ''
 

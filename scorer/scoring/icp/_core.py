@@ -20,6 +20,7 @@ from utils import clamp
 
 
 from ._effect_icp_core import calculate_effect_icp
+from ._named_scope import effect_named_card_available
 from ._body_stats import _calculate_battle_stat_icp, dynamic_body_baseline
 from ._cost_as_effect_detect import _detect_cost_as_effect
 from ._shared_resource import _shared_resource_penalty
@@ -48,17 +49,12 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
 
     # === 怪兽效果（含互斥组聚合） ===
     # 先计算所有效果的ICP，再按 shared_effect_ids 统一分组（CHOOSE_ONE + SHARED_OPT 两种检测模式）
+    # 2026-08-13 迁移：原排除列表（SUMMON_RULE/USE_RESTRICTION/RITUAL_CONDITION/NAME_TREATED_AS_*）
+    # 全部删除——这些声明/规则/限制已迁为 ceffects[0] 声明原子，parser 不再生成 row1 效果，
+    # 行1 纯净（仅真效果 + INHERENT_SUMMON）。
     _eff_icp_cache: List[Tuple[Effect, float]] = []
     for effect in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(effect) in (
-            TriggerCondition.RITUAL_CONDITION,
-            TriggerCondition.SUMMON_RULE,
-            TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
-            TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
-            TriggerCondition.USE_RESTRICTION,  # handled by acc._use_restriction_penalty separately
-        ):
-            continue
-        eff_value = calculate_effect_icp(effect, card, deck)
+        eff_value = calculate_effect_icp(effect, card, deck) * effect_named_card_available(effect, card, deck)
         _eff_icp_cache.append((effect, eff_value))
 
     # 2026-08-12 统一互斥组聚合：组内 sum×1/√n（n≥2），n=1 不打折。其余正常求和。
@@ -78,25 +74,14 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
             total += values[0]
 
     # === P57-ARCH-1: 灵摆效果独立解析和计分 ===
+    # 2026-08-13 迁移：排除列表删除（同主效果行，见上方注释）。
     for effect in card.ceffects[ROW_PENDULUM]:
-        if get_trigger_condition(effect) in (
-            TriggerCondition.RITUAL_CONDITION,
-            TriggerCondition.SUMMON_RULE,
-            TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
-            TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
-            TriggerCondition.USE_RESTRICTION,  # handled by acc._use_restriction_penalty separately
-        ):
-            continue
-        eff_value = calculate_effect_icp(effect, card, deck)
+        eff_value = calculate_effect_icp(effect, card, deck) * effect_named_card_available(effect, card, deck)
         total += eff_value
 
     # 所有怪兽添加身板价值（身体存在基线 + 战斗数值）
     if card.ctype & TYPE_MONSTER:
         total += dynamic_body_baseline(card) + _calculate_battle_stat_icp(card)
-
-    # P57-FIX-6: 灵摆刻度base_value（ICP仅保留"能力标签"固定贡献）
-    if card.ctype & TYPE_PENDULUM:
-        total += 1.0  # pendulum_scale_base_value=1.0
 
     # 共享资源池竞争惩罚（§3.4 ISSUE-1）
     total -= _shared_resource_penalty(card)
@@ -125,9 +110,8 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     # P54-ARCH-1: 元效果子系统——C赋予D中其他卡的价值
     total += _meta_effect_grant_bonus(card)
 
-    # P56-ARCH-3: 指名卡依赖度折扣——需要deck参数，此处作为独立函数暴露
-    # 实际调用需在score_card中传入deck后应用
-    # named_card_dependency_score(card, deck) 在score_card/syn计算阶段调用
+    # P56-FIX-4（2026-08-14 重做）：指名卡依赖已在效果循环内以 effect_named_card_available
+    # 门处理（效果 scope 指名卡 0 张 → 效果值归 0），无需此处独立折扣。
 
     # 自肃扣分
     # spec §4.3: lock_penalty = sum(

@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_trait_reference — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 import re
@@ -8,6 +10,7 @@ from model.card import (
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
     declaration_names,
+
 )
 
 
@@ -82,7 +85,7 @@ def _populate_reference_graph_edges(card):
 
         # 2. TI 方向：trigger_condition为SELF_SPECIAL_SUMMONS_EXACT_NAME时，
         #    从效果文本中提取精确卡名
-        if eff.trigger_condition == TriggerCondition.SELF_SPECIAL_SUMMONS_EXACT_NAME:
+        if get_trigger_condition(eff) == TriggerCondition.SELF_SPECIAL_SUMMONS_EXACT_NAME:
             _ti_text = eff.condition_text or eff.effect_text or ""
             _ti_m = re.search(r'「([^」]+)」', _ti_text)
             if _ti_m and _ti_m.group(1) and _ti_m.group(1) != card.cname:

@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """_ti_matching — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -6,6 +8,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+
 )
 
 
@@ -139,7 +142,9 @@ def get_effect_value(target_card: Card, effect: Effect) -> float:
     Returns:
         trigger_value: 该触发效果的ICP价值估值
     """
-    value = sum(abs(a.base_value) if a.base_value != 0.0 else 0.5 for a in effect.atoms if a.type and not a.is_multiplier)
+    # 2026-08-11: 跳过 is_meta（TRIGGER 触发原子，base=0 不应按 0.5 计入）与 is_multiplier（freq 乘数原子）
+    value = sum(abs(a.base_value) if a.base_value != 0.0 else 0.5
+                for a in effect.atoms if a.type and not a.is_meta and not a.is_multiplier)
     if value == 0.0:
         return 0.5
     return value
@@ -167,7 +172,7 @@ def get_trigger_probability(atom_type: str, effect: Optional[Effect] = None) -> 
         return TI_TRIGGER_PROBABILITY["MANDATORY"]
 
     # 主动发动且激活后必然产生该产出
-    tc_name = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ''
+    tc_name = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else ''
     ignition_types = {'IGNITION', 'IGNITION_FROM_HAND', 'IGNITION_FROM_PENDULUM_ZONE',
                       'CONDITIONAL_IGNITION_FROM_HAND', 'CONDITIONAL_IGNITION_FROM_GY',
                       'CONDITIONAL_IGNITION_FROM_HAND_GY', 'CONDITIONAL_IGNITION_FROM_BANISH'}
@@ -181,8 +186,8 @@ def get_trigger_probability(atom_type: str, effect: Optional[Effect] = None) -> 
             return TI_TRIGGER_PROBABILITY["OPPONENT_TURN"]
 
     # 需要对手配合（如「对方把怪兽召唤时」）
-    if hasattr(effect, 'trigger_constraint') and effect.trigger_constraint:
-        ct = effect.trigger_constraint.constraint_type if hasattr(effect.trigger_constraint, 'constraint_type') else ''
+    if get_trigger_decl(effect).trigger_constraint:
+        ct = get_trigger_decl(effect).trigger_constraint.constraint_type if hasattr(get_trigger_decl(effect).trigger_constraint, 'constraint_type') else ''
         if ct and 'OPPONENT' in ct:
             return TI_TRIGGER_PROBABILITY["OPPONENT_COOPERATION"]
 

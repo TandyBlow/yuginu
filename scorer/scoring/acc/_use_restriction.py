@@ -8,7 +8,7 @@ conflict 语义对齐 acc.md:1953: count_cards_that_cannot_use_C_as_material(D)/
 from typing import List, Optional
 
 from model.card import (
-    Card, TriggerCondition, ROW_MAIN, get_trigger_condition,
+    Card, TriggerCondition, ROW_MAIN, get_trigger_condition, declaration_atoms_by_type,
 )
 from probability_tables import DURATION_MODIFIERS
 
@@ -30,10 +30,12 @@ def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
     2) 条件约束型: "作为...素材...必须是" — 卡牌可以用作素材，但有条件，极低惩罚
     """
     total_penalty = 0.0
-    for effect in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(effect) != TriggerCondition.USE_RESTRICTION:
-            continue
-        text = effect.effect_text
+    # 2026-08-13 迁移：USE_RESTRICTION 从 row1 Effect 迁为 ceffects[0] 声明原子，
+    # 遍历 declaration_atoms_by_type(card, "USE_RESTRICTION")，payload 携带限制原文
+    # 与 duration（parser 侧已剥离条件从句，文本与旧 row1 effect_text 一致）。
+    for atom in declaration_atoms_by_type(card, "USE_RESTRICTION"):
+        payload = atom.declaration_payload
+        text = payload.text if payload else ""
         # 禁止型: 卡牌不能被用作某种素材
         forbidden_methods = 0
         for kw in ['同调素材', '融合素材', '超量素材', '链接素材', 'XYZ素材',
@@ -49,7 +51,8 @@ def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
                     continue
                 for o_eff in other.ceffects[ROW_MAIN]:
                     tc_name = get_trigger_condition(o_eff).name if hasattr(get_trigger_condition(o_eff), 'name') else ''
-                    if tc_name in ("SUMMON_RULE", "INHERENT_SUMMON", "RITUAL_CONDITION"):
+                    # 2026-08-13 迁移：SUMMON_RULE 已为声明原子（不进 row1），跳过只需 INHERENT_SUMMON/RITUAL_CONDITION
+                    if tc_name in ("INHERENT_SUMMON", "RITUAL_CONDITION"):
                         continue
                     if any(a.type in _SUMMON_ATOMS for a in o_eff.atoms):
                         conflict += 1.0
@@ -57,6 +60,6 @@ def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
             conflict = conflict / max(len(deck), 1)
         else:
             conflict = 0.5  # 无deck时使用默认值
-        duration_mod = DURATION_MODIFIERS.get(getattr(effect, 'restriction_duration', 'PERMANENT'), 1.0)
+        duration_mod = DURATION_MODIFIERS.get(payload.duration if payload else "PERMANENT", 1.0)
         total_penalty -= base_penalty * conflict * duration_mod
     return total_penalty

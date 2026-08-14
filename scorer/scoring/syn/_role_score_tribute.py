@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 """_role_score_tribute — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from database.card_db import TYPE_MONSTER
@@ -7,6 +9,7 @@ from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
+
 )
 
 
@@ -41,7 +44,7 @@ def _score_tribute_fodder(card, deck, roles, base):
             a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "IGNITION_FROM_HAND")
             for a in tf_all_atoms
         ) or any(
-            e.trigger_condition == TriggerCondition.IGNITION_FROM_HAND
+            get_trigger_condition(e) == TriggerCondition.IGNITION_FROM_HAND
             for e in card.ceffects[ROW_MAIN]
         )
         if has_self_ss_fodder:
