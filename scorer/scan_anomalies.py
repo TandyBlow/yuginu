@@ -30,7 +30,7 @@ for row in cur:
     pend_text = _extract_pendulum_text(card)[1] if card.ctype & TYPE_PENDULUM else ""
 
     try:
-        card.ceffects = segment_card(card)
+        card = segment_card(card)
     except Exception as e:
         anomalies.append((card.cname, card.cid, f'CRASH: {e}'))
         continue

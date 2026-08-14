@@ -1,5 +1,6 @@
 """_core — 由 text_parser.py 拆出"""
 
+import dataclasses
 import os
 import re
 from typing import Dict, List, Optional
@@ -50,10 +51,11 @@ T = TriggerCondition  # shorthand
 # ===== 效果文本分段（入口） =====
 
 
-def segment_card(card: Card) -> list[list[Effect]]:
-    """主入口：将卡片效果文本分段并解析为Effect对象列表
+def segment_card(card: Card) -> Card:
+    """主入口：将卡片效果文本分段并解析为 Effect 对象。
 
-    同时解析主效果文本(main_text)和灵摆效果(pendulum_text)
+    返回【新 Card】——dataclasses.replace 填充 cdesc/cpend/frequency_restriction_source/
+    ceffects，不修改传入 card。调用方须取返回值（如 deck = [segment_card(c) for c in deck]）。
 
     文本分派（灵摆/通常判定用类型位 TYPE_PENDULUM/TYPE_NORMAL，不依赖 cplevel 刻度值）：
       灵摆效果怪兽：主效果=desc 剥灵摆段，灵摆效果=desc 内嵌段
@@ -73,10 +75,8 @@ def segment_card(card: Card) -> list[list[Effect]]:
     else:
         text, pend_text = card.cdesc, ""
 
-    # 拆分结果写回 Card：cdesc=主效果文本，cpend=灵摆效果文本
+    # 不再写回 card：cdesc/cpend 随返回值新 Card 落库
     # （通常怪兽 cdesc 置空：风味文本不解析为效果；原文仍在数据库 texts.desc，可随时重载）
-    card.cdesc = text
-    card.cpend = pend_text
 
     # 切四部分 + 循环：主/灵摆各拆（声明产物, 效果文本），效果段走 atomize_effect。
     # 素材声明归 ceffects[0]，主效果归 ceffects[1]，灵摆效果归 ceffects[2]。
@@ -95,20 +95,15 @@ def segment_card(card: Card) -> list[list[Effect]]:
         if zone == "main":
             main_text_effects = effects
         else:
-            # 标记为灵摆效果（从灵摆区发动）
-            for pe in effects:
-                pe.activation_source = ActivationSource.PENDULUM_ZONE
-            pendulum_effects = effects
-
-    # 卡名级频率：由 _prepare_segment 上抛收集（pend 非空覆盖 main），统一写 card。
-    # （纯函数化第1步：_extract_cardname_frequency 不再写 card，写入集中在此。）
-    if cardname_freq:
-        card.frequency_restriction_source = cardname_freq
+            # 标记为灵摆效果（从灵摆区发动）——构造新副本，不改 atomize_effect 返回对象
+            pendulum_effects = [_replace_effect(e, activation_source=ActivationSource.PENDULUM_ZONE) for e in effects]
 
     # 卡级声明原子 → 合成"声明 Effect"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
     # ceffects 二维：行0=效果外原子，行1=主要效果，行2=灵摆效果。
-    # extract_declaration_atoms(card) 扫主+灵摆全文（卡级声明覆盖整卡）。
-    decl_atoms = extract_declaration_atoms(card) + decl_atoms
+    # extract_declaration_atoms 扫主+灵摆全文（卡级声明覆盖整卡）。detect_trigger 需读
+    # 卡类型/卡名，故用 cdesc/cpend 已填充的处理副本（纯读，不改原 card）。卡名频率随新 Card 落库。
+    _parsed = dataclasses.replace(card, cdesc=text, cpend=pend_text)
+    decl_atoms = extract_declaration_atoms(_parsed) + decl_atoms
     # 2026-08-13 迁移：SUMMON_RULE（Type 1 纯限制）与 USE_RESTRICTION 已是声明原子
     # （_declaration.py 从 cdesc 提取，见 CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD /
     # USE_RESTRICTION），不再作为 row1(row2) 效果存在。消费方已迁移为读声明原子，
@@ -119,9 +114,14 @@ def segment_card(card: Card) -> list[list[Effect]]:
         main_text_effects = [e for e in main_text_effects if get_trigger_condition(e) not in _decl_triggers]
         pendulum_effects = [e for e in pendulum_effects if get_trigger_condition(e) not in _decl_triggers]
     decl_eff = Effect(id=0, atoms=decl_atoms)
-    decl_eff._trigger_condition = TriggerCondition.RITUAL_CONDITION
-    decl_eff.atoms.append(_build_trigger_atom(decl_eff))  # decl_eff 不经 atomize_effect 同步，手动补触发原子
-    return [[decl_eff], main_text_effects, pendulum_effects]
+    # decl_eff 不经 atomize_effect 同步，手动补触发原子；纯函数构造副本
+    decl_eff = _replace_effect(decl_eff, _trigger_condition=TriggerCondition.RITUAL_CONDITION)
+    decl_eff = _replace_effect(decl_eff, atoms=decl_eff.atoms + [_build_trigger_atom(decl_eff)])
+
+    # 返回新 Card（不修改传入 card）：填充 cdesc/cpend/卡名频率/ceffects。
+    return dataclasses.replace(card, cdesc=text, cpend=pend_text,
+                               frequency_restriction_source=cardname_freq,
+                               ceffects=[[decl_eff], main_text_effects, pendulum_effects])
 
 
 def _prepare_segment(card: Card, text: str) -> tuple[Optional[MaterialRequirement], dict, str, str]:
@@ -211,7 +211,7 @@ def atomize_effect(card: Card, text: str, selective_hard_opts: dict) -> list[Eff
             gid = shared_groups.get(eff.id)
             if gid is not None:
                 shared_ids = sorted(_me_groups.get(gid, []))
-            eff = _with_atoms(eff, eff.atoms + [AtomEffect(
+            eff = _replace_effect(eff, atoms=eff.atoms + [AtomEffect(
                 type="FREQUENCY_RESTRICTION",
                 base_value=FREQUENCY.get(_freq.name, 2.0),
                 declaration_payload=_freq,
@@ -222,17 +222,18 @@ def atomize_effect(card: Card, text: str, selective_hard_opts: dict) -> list[Eff
         # 触发声明 → TRIGGER_<NAME> 原子同步（UNKNOWN 不建原子 = 无触发机制，
         # get_trigger_condition 无原子时返回 UNKNOWN 兜底）
         if eff._trigger_condition is not None and eff._trigger_condition != TriggerCondition.UNKNOWN:
-            eff = _with_atoms(eff, eff.atoms + [_build_trigger_atom(eff)])
+            eff = _replace_effect(eff, atoms=eff.atoms + [_build_trigger_atom(eff)])
         new_effects.append(eff)
 
     return new_effects
 
 
-def _with_atoms(eff: Effect, atoms: list) -> Effect:
-    """复制 Effect 并替换 atoms：保留 init=False 私有槽（dataclasses.replace 会丢），不改原对象。"""
+def _replace_effect(eff: Effect, **kw) -> Effect:
+    """复制 Effect（保留 init=False 私有槽，dataclasses.replace 会丢）并更新字段。纯函数，不改原对象。"""
     new = Effect.__new__(Effect)
     new.__dict__ = dict(eff.__dict__)
-    new.atoms = atoms
+    for k, v in kw.items():
+        setattr(new, k, v)
     return new
 
 

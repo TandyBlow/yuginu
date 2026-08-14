@@ -25,6 +25,8 @@ def extract_declaration_atoms(card) -> list:
     setnames 不处理：字段引用分类仅用 card.carchetypes（卡自身字段名），
     不用全库字段名表（setnames）。FIELD_REFERENCE 目前无消费者，影响仅限
     跨字段引用被归入 NAME_REFERENCE 的边界。
+    只读 card（detect_trigger 需卡类型/卡名判定），不修改；调用方须传入 cdesc/cpend
+    已填充的卡（segment_card 用 replace 构造处理后的副本）。
     """
     # 卡级声明覆盖整卡：主文本 + 灵摆文本都扫（灵摆文本里的声明也提取）。
     desc = (card.cdesc or "") + "\n" + (card.cpend or "")

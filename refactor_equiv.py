@@ -132,7 +132,7 @@ def build(db):
         c = db.get_card(cid)
         if c is None:
             continue
-        c.ceffects = segment_card(c)
+        c = segment_card(c)  # 纯函数：返回新 Card（含 ceffects）
         deck.append(c)
     opponent = None  # 无对手: MAT 返回None, 绕过 _calc_vul 的既存 a.value bug (mat.py:771)
     cards = {}

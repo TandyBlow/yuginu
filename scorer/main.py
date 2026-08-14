@@ -76,9 +76,9 @@ def main():
     
     # 解析效果文本
     print("\n解析效果文本...")
-    for card in deck:
-        card.ceffects = segment_card(card)  # 同时解析怪兽效果+灵摆效果
-        if args.verbose:
+    deck = [segment_card(c) for c in deck]  # 同时解析怪兽效果+灵摆效果（纯函数，返回新 Card）
+    if args.verbose:
+        for card in deck:
             mt = determine_monster_type(card.ctype)
             print(f"  {card.cname} ({card.card_type_name}/{mt or '-'})")
             print(f"    等级={card.clevel} ATK={card.catk} DEF={card.def_value}")
@@ -109,8 +109,7 @@ def main():
             opp = db.load_deck(opp_path)
             print(f"  加载 {len(opp)} 张卡")
             # 解析对手效果文本
-            for card in opp:
-                card.ceffects = segment_card(card)
+            opp = [segment_card(c) for c in opp]
             opponent_decks.append(opp)
     
     # 评分

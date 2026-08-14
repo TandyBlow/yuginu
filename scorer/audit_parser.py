@@ -37,7 +37,7 @@ for i, cid in enumerate(all_ids):
         continue  # 通常怪兽无效果文本
 
     try:
-        effects = segment_card(card)[ROW_MAIN]  # 行1=主要效果（2D，声明行不进审计）
+        effects = segment_card(card).ceffects[ROW_MAIN]  # 行1=主要效果（2D，声明行不进审计）
     except Exception as e:
         anomalies["PARSE_ERROR"].append((card.cname, cid, str(e)))
         continue
@@ -188,7 +188,7 @@ for cid in all_ids:
     if card.ctype & TYPE_NORMAL:
         continue
     try:
-        for eff in segment_card(card)[ROW_MAIN]:  # 行1=主要效果（2D）
+        for eff in segment_card(card).ceffects[ROW_MAIN]:  # 行1=主要效果（2D）
             tc_counter[get_trigger_condition(eff).name if get_trigger_condition(eff) else "None"] += 1
             for a in (eff.atoms or []):
                 atom_counter[a.type] += 1
