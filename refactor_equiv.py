@@ -78,7 +78,7 @@ def score_one(card, deck, opponent):
     recompute_gameplay_availability_for_named_costs(card)
     icp = calculate_icp(card, deck)
     acc = calculate_acc(card, deck)
-    syn = calculate_syn(card, deck, combo_paths=None)
+    syn = calculate_syn(card, deck)
     mat = calculate_mat(card, opponent)
     icp_raw = icp / ICP_SCALE_FACTOR if icp is not None else 0.0
     eff = calculate_efficiency(card, icp_raw, deck)
