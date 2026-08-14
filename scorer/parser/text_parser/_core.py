@@ -86,10 +86,6 @@ def segment_card(card: Card) -> Card:
         main_atoms,
         pend_atoms,
     ]
-    # 临时桥：effect_meta 由 head payload 派生（消费方迁移完成后删字段）
-    card.effect_meta = [
-        [a.declaration_payload for a in row if a.type == "EFFECT_HEAD"] for row in card.ceffects
-    ]
     return card
 
 
