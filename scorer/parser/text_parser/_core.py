@@ -1,5 +1,3 @@
-"""_core — 由 text_parser.py 拆出"""
-
 import dataclasses
 import os
 import re
@@ -69,7 +67,7 @@ def segment_card(card: Card) -> Card:
     if is_pendulum:
         text, pend_text = _extract_pendulum_text(card)
         if is_normal:
-            text = ""  # 通常灵摆：风味文本不解析为怪兽效果
+            text = ""  
     elif is_normal:
         text, pend_text = "", ""
     else:
@@ -78,25 +76,41 @@ def segment_card(card: Card) -> Card:
     # 不再写回 card：cdesc/cpend 随返回值新 Card 落库
     # （通常怪兽 cdesc 置空：风味文本不解析为效果；原文仍在数据库 texts.desc，可随时重载）
 
-    # 切四部分 + 循环：主/灵摆各拆（声明产物, 效果文本），效果段走 atomize_effect。
-    # 素材声明归 ceffects[0]，主效果归 ceffects[1]，灵摆效果归 ceffects[2]。
+    # 主/灵摆各拆一次：声明段（素材/频率/前导声明）与效果段（剥离后效果文本）同时产出。
+    main_req, main_opts, main_eff_text, main_freq = _prepare_segment(card, text)
+    pend_req, pend_opts, pend_eff_text, pend_freq = _prepare_segment(card, pend_text)
+    if pend_freq:
+        main_freq = pend_freq  # 灵摆区卡名频率覆盖主区（保持后写覆盖语义）
+    # 段3 灵摆声明：区域级卡名频率 → 作用全部灵摆效果（key 0）。
+    # 只识别"灵摆效果"句，避免误作用主行"这个卡名的效果1回合只能使用1次"（主行卡名频率为既有留白）。
+    if re.search(r'(?:这个卡名的|「[^」]+」的)灵摆效果1回合只能使用1次', pend_text):
+        pend_opts[0] = FrequencyRestriction.HARD_OPT_CARDNAME
+
+    # 4 段：主声明/主效果/灵摆声明/灵摆效果。
+    # 声明段（段1/3）→ 行0 声明原子；效果段（段2/4）→ 行1/行2 效果。
     decl_atoms = []
     main_text_effects = []
     pendulum_effects = []
-    cardname_freq = ""
-    for zone, zone_text in (("main", text), ("pendulum", pend_text)):
-        material_req, selective_hard_opts, effect_text, zone_freq = _prepare_segment(card, zone_text)
-        if zone_freq:
-            cardname_freq = zone_freq
-        # P28: 素材要求 → MATERIAL_REQUIREMENT 声明原子（行0）。只取主效果文本的素材（灵摆文本无素材行）。
-        if zone == "main" and material_req is not None:
-            decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=material_req))
-        effects = atomize_effect(card, effect_text, selective_hard_opts)
-        if zone == "main":
-            main_text_effects = effects
+    for name, kind, req, eff_text, opts in (
+        ("主声明",   "decl", main_req,   None,          None),
+        ("主效果",   "eff",  None,       main_eff_text, main_opts),
+        ("灵摆声明", "decl", pend_req,   None,          None),
+        ("灵摆效果", "eff",  None,       pend_eff_text, pend_opts),
+    ):
+        if kind == "decl":
+            # P28: 素材要求 → MATERIAL_REQUIREMENT 声明原子（行0）。灵摆文本无素材行。
+            if req is not None:
+                decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=req))
         else:
-            # 标记为灵摆效果（从灵摆区发动）——构造新副本，不改 atomize_effect 返回对象
-            pendulum_effects = [_replace_effect(e, activation_source=ActivationSource.PENDULUM_ZONE) for e in effects]
+            effs = atomize_effect(card, eff_text, opts)
+            if name == "灵摆效果":
+                # 标记为灵摆效果（从灵摆区发动）——构造新副本，不改 atomize_effect 返回对象
+                effs = [_replace_effect(e, activation_source=ActivationSource.PENDULUM_ZONE) for e in effs]
+            if name == "主效果":
+                main_text_effects = effs
+            else:
+                pendulum_effects = effs
+    cardname_freq = main_freq
 
     # 卡级声明原子 → 合成"声明 Effect"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
     # ceffects 二维：行0=效果外原子，行1=主要效果，行2=灵摆效果。
