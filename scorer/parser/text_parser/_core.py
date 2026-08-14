@@ -88,42 +88,21 @@ def _effect_to_meta(eff: EffectMeta) -> EffectMeta:
 
 
 def segment_card(card: Card) -> Card:
-    """主入口：将卡片效果文本分段并解析为 EffectMeta 对象。
-
-    复制传入的 card（copy.copy 新对象），解析结果写回复制体并返回；外部 card 不受影响。
-    填充 cdesc/cpend/ceffects。
-
-    文本分派（灵摆/通常判定用类型位 TYPE_PENDULUM/TYPE_NORMAL，不依赖 cplevel 刻度值）：
-      灵摆效果怪兽：主效果=desc 剥灵摆段，灵摆效果=desc 内嵌段
-      灵摆通常怪兽：无怪兽效果（P37），仅解析灵摆段
-      非灵摆效果怪兽/魔陷：desc 整体作主效果文本
-      非灵摆通常怪兽：风味文本非效果（P37），双双为空
-    """
-    # 复制传入 card：新对象，后续修改（cdesc/cpend/ceffects/卡名频率）都在复制体上，
-    # 不穿透外部。浅拷贝足够——只替换这 4 个顶层字段，不触碰共享的可变引用。
+    """主入口：将卡片效果文本分段并解析为 EffectMeta 对象。"""
     card = copy.copy(card)
 
-    # === 类型分派：决定主效果文本与灵摆效果文本 ===
-    is_pendulum = card.ctype & TYPE_PENDULUM
-    is_normal = card.ctype & TYPE_NORMAL
-    if is_pendulum:
-        text, pend_text = _extract_pendulum_text(card)
-        if is_normal:
-            text = ""  
-    elif is_normal:
-        text, pend_text = "", ""
+    # 切割可能存在的灵摆文本
+    if card.ctype & TYPE_PENDULUM:
+        card.cdesc, card.cpend = _extract_pendulum_text(card)
+        if card.ctype & TYPE_NORMAL:
+            card.cdesc = ""
+    elif card.ctype & TYPE_NORMAL:
+        card.cdesc, card.cpend = "", ""
     else:
-        text, pend_text = card.cdesc, ""
+        card.cdesc, card.cpend = card.cdesc, ""
 
-    # 复制体上写回：先设 cdesc/cpend（extract_declaration_atoms 需扫描全文）；ceffects/卡名频率末尾设。
-    # 通常怪兽 cdesc 置空：风味文本不解析为效果；原文仍在数据库 texts.desc，可随时重载。
-    card.cdesc = text
-    card.cpend = pend_text
-
-    # 主/灵摆各一次统一解析：完整文本 → (声明原子, 效果Effects, 卡名频率)。
-    # 声明识别（素材/频率/前导/卡名频率）在 atomize_effect 内部完成，不单独拆 main_req/main_opts。
-    main_decl, main_effects = atomize_effect(card, text)
-    pend_decl, pend_effects = atomize_effect(card, pend_text)
+    main_decl, main_effects = atomize_effect(card, card.cdesc)
+    pend_decl, pend_effects = atomize_effect(card, card.cpend)
 
     # 4 段：主声明/主效果/灵摆声明/灵摆效果。
     # 声明段（段1/3）→ 行0 声明原子；效果段（段2/4）→ 行1/行2 效果。
@@ -144,15 +123,9 @@ def segment_card(card: Card) -> Card:
             # 标记为灵摆效果（从灵摆区发动）——构造新副本，不改 atomize_effect 返回对象
             pendulum_effects = [_replace_effect(e, activation_source=ActivationSource.PENDULUM_ZONE) for e in content]
 
-    # 卡级声明原子 → 合成"声明 EffectMeta"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
-    # ceffects 二维：行0=效果外原子，行1=主要效果，行2=灵摆效果。
-    # extract_declaration_atoms 扫主+灵摆全文（卡级声明覆盖整卡）。detect_trigger 需读
-    # 卡类型/卡名，card.cdesc/cpend 已在上面写入。卡名频率随 card 落库。
+
     decl_atoms = extract_declaration_atoms(card) + decl_atoms
-    # 2026-08-13 迁移：SUMMON_RULE（Type 1 纯限制）与 USE_RESTRICTION 已是声明原子
-    # （_declaration.py 从 cdesc 提取，见 CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD /
-    # USE_RESTRICTION），不再作为 row1(row2) 效果存在。消费方已迁移为读声明原子，
-    # 此处从主/灵摆效果行剔除残留的这两种 trigger 效果。
+
     _decl_triggers = (TriggerCondition.SUMMON_RULE, TriggerCondition.USE_RESTRICTION)
     # SKIP_DECL_FILTER=1 时跳过剔除（测试钩子：等价性对比需要旧 row1 效果）
     if not os.environ.get('SKIP_DECL_FILTER'):
