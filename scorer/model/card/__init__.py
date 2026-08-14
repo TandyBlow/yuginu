@@ -35,5 +35,5 @@ from ._declaration_access import declaration_atoms_by_type, has_declaration, dec
 
 from ._trigger_access import get_trigger_atom, get_trigger_condition, get_trigger_decl, has_trigger
 
-from ._effect_access import iter_effect_groups, all_atoms, meta_rows
+from ._effect_access import iter_effect_groups, effect_heads, all_atoms, meta_rows
 

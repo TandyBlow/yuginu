@@ -1,94 +1,31 @@
 import copy
 import os
 import re
-from typing import Dict, List
-from model.card import (
-    Card, EffectMeta, TriggerCondition, get_trigger_condition, get_trigger_decl,
-    FrequencyRestriction, ActivationSource, AtomEffect, TriggerDecl, MetaEffectType,
-    OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
-    ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
-    ScopeCondition,
-    SummonMaterialCondition,
-    RelationalConstraint, RelationalConstraintType,
-    EffectMeta,
-)
 
-from parser.trigger_detector import (
-    detect_trigger, detect_rule_declaration,
-    spell_speed, timing_word, is_mandatory, is_quick_effect,
-    frequency, targeting, trigger_constraint,
-    build_compound_trigger, build_alternative_trigger,
-    parse_effect_parts, classify_trigger_subject,
-    restriction_duration,
+from model.card import (
+    Card, EffectMeta, TriggerCondition, get_trigger_condition,
+    FrequencyRestriction, ActivationSource, AtomEffect,
 )
-from parser.atom_extractor import extract_atoms
-from parser.scope_extractor import extract_scope
-from parser.cost_extractor import extract_costs
-from parser.lock_extractor import extract_locks
-from parser.legacy_parser import apply_legacy_fallback
-from parser.meta_effect_detector import detect_passive_meta_grant
 from database.card_db import TYPE_NORMAL, TYPE_PENDULUM
-from probability_tables import FREQUENCY
 
 from ._text_utils import _normalize_newlines, _filter_psct_notes
 from ._preamble import _strip_preamble
 from ._freq import _extract_cardname_frequency, _extract_selective_hard_opt, _apply_selective_hard_opt
 from ._segment_group import _segment_text
-from ._effect import _parse_single_effect
 from ._material import _extract_material_requirement
-from ._post_activation import _extract_activation_source
-
 from ._pendulum import _extract_pendulum_text
 from ._fallback import _apply_fallback_effects
 from ._cardlevel_restriction import _extract_cardlevel_use_restriction
 from ._declaration import extract_declaration_atoms
-
-T = TriggerCondition  # shorthand
+from ._head_atom import _effect_to_head_atom, _build_trigger_atom, _replace_effect
+from ._freq_decl import finalize_effect_atoms
 
 
 # ===== 效果文本分段（入口） =====
 
 
-def _effect_to_meta(eff: EffectMeta) -> EffectMeta:
-    """从 EffectMeta 提取 EffectMeta（原子平铺后承载效果级字段；trigger 从 TRIGGER 原子去归一化）。"""
-    return EffectMeta(
-        id=eff.id,
-        condition_text=eff.condition_text,
-        cost_text=eff.cost_text,
-        effect_text=eff.effect_text,
-        optional_effect_text=eff.optional_effect_text,
-        is_mandatory=eff.is_mandatory,
-        is_quick_effect=eff.is_quick_effect,
-        spell_speed=eff.spell_speed,
-        timing_word=eff.timing_word,
-        targets_how=eff.targets_how,
-        is_one_time_use=eff.is_one_time_use,
-        triggered_passive=eff.triggered_passive,
-        self_lock=eff.self_lock,
-        summon_origin_requirement=eff.summon_origin_requirement,
-        summon_material_condition=eff.summon_material_condition,
-        costs=eff.costs,
-        activation_source=eff.activation_source,
-        conditional_amplification=eff.conditional_amplification,
-        conditional_enhancement=eff.conditional_enhancement,
-        amplification_original_text=eff.amplification_original_text,
-        aggregation_mode=eff.aggregation_mode,
-        passive_zone=eff.passive_zone,
-        is_negation_immune=eff.is_negation_immune,
-        conditional_effect_grant=eff.conditional_effect_grant,
-        no_sequential_discount=eff.no_sequential_discount,
-        isd_modifier=eff.isd_modifier,
-        conditional_groups=eff.conditional_groups,
-        has_activation_state_condition=eff.has_activation_state_condition,
-        optional_alt_cost=eff.optional_alt_cost,
-        conditional_choice_upgrade=eff.conditional_choice_upgrade,
-        trigger_condition=get_trigger_condition(eff),
-        trigger_decl=get_trigger_decl(eff),
-    )
-
-
 def segment_card(card: Card) -> Card:
-    """主入口：将卡片效果文本分段并解析为 EffectMeta 对象。"""
+    """主入口：将卡片效果文本分段并解析为 EFFECT_HEAD + 粒度原子（单一平铺列表）。"""
     card = copy.copy(card)
 
     # 切割可能存在的灵摆文本
@@ -101,69 +38,74 @@ def segment_card(card: Card) -> Card:
     else:
         card.cdesc, card.cpend = card.cdesc, ""
 
-    main_decl, main_effects = atomize_effect(card, card.cdesc)
-    pend_decl, pend_effects = atomize_effect(card, card.cpend)
+    # atomize_effect 返回单一平铺列表：声明原子（effect_id=0）排最前，其后每效果组 =
+    # EFFECT_HEAD + 粒度原子。灵摆效果从灵摆区发动 → activation_source 覆盖（纯函数构造）。
+    main_flat = atomize_effect(card, card.cdesc)
+    pend_flat = atomize_effect(card, card.cpend, activation_source=ActivationSource.PENDULUM_ZONE)
 
-    # 4 段：主声明/主效果/灵摆声明/灵摆效果。
-    # 声明段（段1/3）→ 行0 声明原子；效果段（段2/4）→ 行1/行2 效果。
-    decl_atoms = []
-    main_text_effects = []
-    pendulum_effects = []
-    for name, content, row in (
-        ("主声明",   main_decl,     0),
-        ("主效果",   main_effects,  1),
-        ("灵摆声明", pend_decl,     0),
-        ("灵摆效果", pend_effects,  2),
-    ):
-        if row == 0:
-            decl_atoms.extend(content)   # 声明原子 → 行0
-        elif row == 1:
-            main_text_effects = content
-        else:
-            # 标记为灵摆效果（从灵摆区发动）——构造新副本，不改 atomize_effect 返回对象
-            pendulum_effects = [_replace_effect(e, activation_source=ActivationSource.PENDULUM_ZONE) for e in content]
+    # 按 effect_id 分声明行/效果行
+    main_decl = [a for a in main_flat if a.effect_id == 0]
+    main_atoms = [a for a in main_flat if a.effect_id != 0]
+    pend_decl = [a for a in pend_flat if a.effect_id == 0]
+    pend_atoms = [a for a in pend_flat if a.effect_id != 0]
 
+    decl_atoms = extract_declaration_atoms(card) + main_decl + pend_decl
 
-    decl_atoms = extract_declaration_atoms(card) + decl_atoms
-
+    # SUMMON_RULE（Type 1 纯限制）与 USE_RESTRICTION 已是声明原子（_declaration.py 从
+    # cdesc 提取），不再作为 row1(row2) 效果存在。此处按 head 的 trigger_condition 整组
+    # 剔除（含 head 原子）。SKIP_DECL_FILTER=1 时跳过剔除（测试钩子：等价性对比需要旧效果）。
     _decl_triggers = (TriggerCondition.SUMMON_RULE, TriggerCondition.USE_RESTRICTION)
-    # SKIP_DECL_FILTER=1 时跳过剔除（测试钩子：等价性对比需要旧 row1 效果）
-    if not os.environ.get('SKIP_DECL_FILTER'):
-        main_text_effects = [e for e in main_text_effects if get_trigger_condition(e) not in _decl_triggers]
-        pendulum_effects = [e for e in pendulum_effects if get_trigger_condition(e) not in _decl_triggers]
-    decl_eff = EffectMeta(id=0, atoms=decl_atoms)
-    # decl_eff 不经 atomize_effect 同步，手动补触发原子；纯函数构造副本
-    decl_eff = _replace_effect(decl_eff, _trigger_condition=TriggerCondition.RITUAL_CONDITION)
-    decl_eff = _replace_effect(decl_eff, atoms=decl_eff.atoms + [_build_trigger_atom(decl_eff)])
-    for i, a in enumerate(decl_eff.atoms):
-        a.effect_id = 0  # 卡级声明原子归声明效果（含手动补的触发原子）
-        a.seq = i
 
-    # Phase 4 原子平铺：ceffects 行 = 平铺 AtomEffect（effect_id/seq 归组，效果顺序单调）；
-    # 效果级字段进 effect_meta（与组对齐）。消费方一律经 _effect_access 读，不再有 EffectMeta 暴露。
+    def _filter_decl(atoms: list[AtomEffect]) -> list[AtomEffect]:
+        _drop = {a.effect_id for a in atoms
+                 if a.type == "EFFECT_HEAD"
+                 and get_trigger_condition(a.declaration_payload) in _decl_triggers}
+        return [a for a in atoms if a.effect_id not in _drop]
+
+    if not os.environ.get('SKIP_DECL_FILTER'):
+        main_atoms = _filter_decl(main_atoms)
+        pend_atoms = _filter_decl(pend_atoms)
+
+    # 卡级声明原子 → 合成"声明 EffectMeta"（id=0，trigger=RITUAL_CONDITION）→ EFFECT_HEAD 进 row0。
+    # extract_declaration_atoms 扫主+灵摆全文（卡级声明覆盖整卡）。detect_trigger 需读
+    # 卡类型/卡名，card.cdesc/cpend 已写入。声明效果不经 atomize_effect 同步，手动补触发原子。
+    decl_eff = EffectMeta(id=0, atoms=decl_atoms)
+    decl_eff = _replace_effect(decl_eff, _trigger_condition=TriggerCondition.RITUAL_CONDITION)
+    decl_eff = _replace_effect(decl_eff, atoms=decl_atoms + [_build_trigger_atom(decl_eff)])
+    for i, a in enumerate(decl_eff.atoms):
+        a.effect_id = 0
+        a.seq = i
+    decl_head = _effect_to_head_atom(decl_eff)
+    decl_head.effect_id = 0
+    decl_head.seq = -1
+
+    # ceffects 行 = 平铺 AtomEffect（每效果组 EFFECT_HEAD + 粒度原子，effect_id 归组）。
+    # 效果级字段在 head payload；消费方一律经 _effect_access 读。
     card.ceffects = [
-        decl_eff.atoms,                        # 声明行：平铺声明原子（effect_id=0）
-        [a for eff in main_text_effects for a in eff.atoms],
-        [a for eff in pendulum_effects for a in eff.atoms],
+        [decl_head] + decl_eff.atoms,   # 声明行：EFFECT_HEAD + 声明原子（effect_id=0）
+        main_atoms,
+        pend_atoms,
     ]
+    # 临时桥：effect_meta 由 head payload 派生（消费方迁移完成后删字段）
     card.effect_meta = [
-        [_effect_to_meta(decl_eff)],
-        [_effect_to_meta(e) for e in main_text_effects],
-        [_effect_to_meta(e) for e in pendulum_effects],
+        [a.declaration_payload for a in row if a.type == "EFFECT_HEAD"] for row in card.ceffects
     ]
     return card
 
 
-def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[EffectMeta]]:
-    """统一处理器：完整文本 → (声明原子, 效果Effects)。
+def atomize_effect(card: Card, text: str,
+                   activation_source: ActivationSource | None = None) -> list[AtomEffect]:
+    """统一处理器：完整文本 → 单一平铺原子列表（声明原子 effect_id=0 排最前，其后每效果组
+    = EFFECT_HEAD + 粒度原子）。
 
     声明识别（剥离前）：素材行 → MATERIAL_REQUIREMENT 原子（payload=MaterialRequirement）；
     选择性/区域级频率 → 效果分段后按编号分配（key 0 区域级卡名频率作用该区全部效果）。
     效果：剥离声明（含卡名级频率句，_extract_cardname_frequency 只剥离不提取）后分段 +
-    频率/触发原子同步。纯函数：不修改传入对象。
+    频率/触发原子同步（finalize_effect_atoms）。activation_source 覆盖作用于效果级字段。
+    纯函数：不修改传入对象。
     """
     if not text.strip():
-        return [], []
+        return []
 
     text = _normalize_newlines(text)
 
@@ -193,50 +135,8 @@ def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect
 
     # Fix A: 补卡级 USE_RESTRICTION 声明(§2.4.1.5 行1412)（返回新列表）
     effects = _extract_cardlevel_use_restriction(card, effects)
-    # 频率声明 → FREQUENCY_RESTRICTION 乘数原子。
-    # 优先级：选择性声明（_sel_freq，覆盖 _segment_text 构造期槽值）> _segment_text 内
-    # _effect_props 逐效果 frequency() / _choose_one 强制 CHOOSE_ONE（eff._freq_decl 槽）。
-    # 互斥组：_shared_opt_group_id 同时承担 CHOOSE_ONE(负key，构造期槽) 与 SHARED_OPT
-    # (正key，_sel_shared) 两种检测模式的组身份，任一命中 → shared_effect_ids 写入原子。
-    # None / NO_RESTRICTION 不建原子（= ×2.0 默认乘数，由 _aggregate_frequency 兜底）。
-    freq_decls: Dict[int, FrequencyRestriction] = {}
-    shared_groups: Dict[int, int] = {}
-    for eff in effects:
-        sel_freq = _sel_freq.get(eff.id)
-        if sel_freq is not None:
-            freq_decls[eff.id] = sel_freq
-            if sel_freq == FrequencyRestriction.SHARED_OPT and eff.id in _sel_shared:
-                shared_groups[eff.id] = _sel_shared[eff.id]
-        elif eff._freq_decl is not None:
-            freq_decls[eff.id] = eff._freq_decl
-        if eff._shared_opt_group_id is not None:
-            # 构造期槽（choose_one 负 key）仅在无选择性 SHARED_OPT 组时生效
-            shared_groups.setdefault(eff.id, eff._shared_opt_group_id)
-    _me_groups: Dict[int, list[int]] = {}
-    for eid, gid in shared_groups.items():
-        _me_groups.setdefault(gid, []).append(eid)
-
-    new_effects = []
-    for eff in effects:
-        _freq = freq_decls.get(eff.id)
-        if _freq is not None and _freq != FrequencyRestriction.NO_RESTRICTION:
-            shared_ids: list[int] = []
-            gid = shared_groups.get(eff.id)
-            if gid is not None:
-                shared_ids = sorted(_me_groups.get(gid, []))
-            eff = _replace_effect(eff, atoms=eff.atoms + [AtomEffect(
-                type="FREQUENCY_RESTRICTION",
-                base_value=FREQUENCY.get(_freq.name, 2.0),
-                declaration_payload=_freq,
-                is_multiplier=True,
-                category="frequency",
-                shared_effect_ids=shared_ids,
-            )])
-        # 触发声明 → TRIGGER_<NAME> 原子同步（UNKNOWN 不建原子 = 无触发机制，
-        # get_trigger_condition 无原子时返回 UNKNOWN 兜底）
-        if eff._trigger_condition is not None and eff._trigger_condition != TriggerCondition.UNKNOWN:
-            eff = _replace_effect(eff, atoms=eff.atoms + [_build_trigger_atom(eff)])
-        new_effects.append(eff)
+    # 频率/触发原子同步 + activation_source 覆盖
+    new_effects = finalize_effect_atoms(effects, _sel_freq, _sel_shared, activation_source)
 
     # 声明原子（素材行，剥离前提取的 MaterialRequirement；灵摆文本无素材行恒空）
     decl_atoms = []
@@ -253,34 +153,12 @@ def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect
         a.effect_id = 0
         a.seq = i
 
-    return decl_atoms, new_effects
-
-
-def _replace_effect(eff: EffectMeta, **kw) -> EffectMeta:
-    """复制 EffectMeta（保留 init=False 私有槽，dataclasses.replace 会丢）并更新字段。纯函数，不改原对象。"""
-    new = EffectMeta.__new__(EffectMeta)
-    new.__dict__ = dict(eff.__dict__)
-    for k, v in kw.items():
-        setattr(new, k, v)
-    return new
-
-
-def _build_trigger_atom(eff: EffectMeta) -> AtomEffect:
-    """构造效果的 TRIGGER_<NAME> 原子：从公共字段折叠整个触发家族进 TriggerDecl payload。
-
-    主枚举编码在原子类型名（单真源）；payload 装 compound/alt/constraint/subject 等结构。
-    """
-    return AtomEffect(
-        type="TRIGGER_" + eff._trigger_condition.name,
-        base_value=0.0,
-        is_meta=True,
-        category="trigger",
-        declaration_payload=TriggerDecl(
-            compound_trigger=eff._compound_trigger,
-            alternative_trigger=eff._alternative_trigger,
-            alt_largest_window_enum=eff._alt_largest_window_enum,
-            trigger_constraint=eff._trigger_constraint,
-            trigger_subject=eff._trigger_subject,
-            on_targeted_sub_type=eff._on_targeted_sub_type,
-        ),
-    )
+    # 单一平铺列表：声明原子 + 每效果组（EFFECT_HEAD + 粒度原子）
+    flat: list[AtomEffect] = list(decl_atoms)
+    for eff in new_effects:
+        head = _effect_to_head_atom(eff)
+        head.effect_id = eff.id
+        head.seq = -1  # 组头标记（seq 打分期零消费）
+        flat.append(head)
+        flat.extend(eff.atoms)
+    return flat
