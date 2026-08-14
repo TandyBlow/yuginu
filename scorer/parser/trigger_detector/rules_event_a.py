@@ -3,7 +3,7 @@
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 
 from ._registry import register_rule, TriggerRule
 
@@ -43,7 +43,7 @@ def _rule_self_ss_exact_name(rule, text, card):
 def _rule_quick_both_turns(rule, text, card):
     '自己·对方的回合也能发动——Quick Effect标识'
     if re.search(r'自己·对方的(?:回合|主要阶段|战斗阶段|伤害步骤|结束阶段|准备阶段|抽卡阶段)(?:也)?(?:才)?能发动', text):
-        return TC.ON_OTHER_CARD_ACTIVATE  # Quick Effect，非具体触发条件
+        return TC.ON_OTHER_CARD_ACTIVATE  # Quick EffectMeta，非具体触发条件
     return None
 
 

@@ -5,8 +5,7 @@ from typing import Optional, List
 from enum import Enum, auto
 from ._enums_base import SummonOrigin
 from ._enums_field import GeminiState
-from ._dataclass_atoms import ParameterizedProtection
-from ._dataclass_effects import Effect
+from ._dataclass_atoms import AtomEffect, ParameterizedProtection
 from ._dataclass_meta import EffectMeta
 
 # ceffects 二维结构行索引（2026-08-11 重构）
@@ -47,7 +46,7 @@ class Card:
     # 2026-08-11 二维化：行0=效果外原子，行1=主要效果，行2=灵摆效果。
     # 默认 [[],[],[]] 保证未解析卡的 ceffects[ROW_MAIN]/[ROW_PENDULUM] 访问安全
     # （P57-ARCH-1 灵摆效果原独立字段 pendulum_effects 并入行2）。
-    ceffects: list[list[Effect]] = field(default_factory=lambda: [[], [], []])
+    ceffects: list[list[AtomEffect]] = field(default_factory=lambda: [[], [], []])
     # 2026-08-14: 效果组元数据（原子平铺后承载原 Effect 级字段），与 ceffects 行对齐。
     effect_meta: list[list[EffectMeta]] = field(default_factory=lambda: [[], [], []])
     carchetypes: set[str] = field(default_factory=set)

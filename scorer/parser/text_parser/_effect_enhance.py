@@ -3,13 +3,13 @@ PASSIVE zone, triggered_passive, ON_OTHER_CARD_ACTIVATE, ON_TARGETED, final guar
 import re
 from typing import Optional
 from model.card import (
-    Card, Effect, TriggerCondition,
+    Card, EffectMeta, TriggerCondition,
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     CostAtom, ScopeCondition,
 )
 T = TriggerCondition
 
-def _apply_effect_enhancements(eff: Effect, card: Card, text: str, eid: int) -> Optional[Effect]:
+def _apply_effect_enhancements(eff: EffectMeta, card: Card, text: str, eid: int) -> Optional[EffectMeta]:
     """Apply final enhancements and guards. Returns eff if the effect should be kept,
     or None if it should be discarded (final guard)."""
 

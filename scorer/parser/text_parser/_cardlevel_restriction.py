@@ -1,12 +1,12 @@
 """_cardlevel_restriction — Extract card-level USE_RESTRICTION declarations."""
 import re
 from typing import List
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, EffectMeta, TriggerCondition
 
 T = TriggerCondition
 
 
-def _extract_cardlevel_use_restriction(card: Card, effects: List[Effect]) -> List[Effect]:
+def _extract_cardlevel_use_restriction(card: Card, effects: List[EffectMeta]) -> List[EffectMeta]:
     """§2.4.1.5(框架行1412): 卡级'这张卡不能作为[X]素材'独立声明的补救提取。
 
     这类声明是卡级规则(独立句,常位于编号效果前),在 _strip_preamble /
@@ -32,7 +32,7 @@ def _extract_cardlevel_use_restriction(card: Card, effects: List[Effect]) -> Lis
         if re.search(r'(?:这张卡|此卡|本卡)[^。\n]*?的怪兽[^。\n]*?不能(?:作为|当作)', seg):
             continue
         next_id = max([e.id for e in effects], default=0) + 1
-        _eff = Effect(
+        _eff = EffectMeta(
             id=next_id,
             effect_text=seg + '。',
             spell_speed=0,

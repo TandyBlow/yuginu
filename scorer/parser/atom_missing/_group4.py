@@ -17,7 +17,7 @@ def _extract_atoms_group4(atoms, text, card, original_text, existing, scopes):
     _meta_activation_m = re.search(
         r'自己·对方回合.{0,30}(?:可以|能)把.{0,80}从手卡发动', text
     )
-    # P??-FIX: 从手卡发动权限授予（回合限定·非Quick Effect）
+    # P??-FIX: 从手卡发动权限授予（回合限定·非Quick EffectMeta）
     # 如「水泡幻像」80075749: "这个回合，自己可以从手卡发动1张陷阱卡。"
     # 匹配: 回合限定语境 + 从手卡发动 + 陷阱卡/魔法卡
     _hand_activate_m = re.search(
@@ -25,7 +25,7 @@ def _extract_atoms_group4(atoms, text, card, original_text, existing, scopes):
     ) if not _meta_activation_m else None
     # P??-FIX: 从手卡发动权限授予（在对方/自己回合可以把字段卡从手卡发动）
     # 如「神碑之泉」①: "自己在对方回合可以把「神碑」速攻魔法卡从手卡发动"
-    # 与 _meta_activation_m 的区别：指定具体回合(对方/自己)而非双方Quick Effect
+    # 与 _meta_activation_m 的区别：指定具体回合(对方/自己)而非双方Quick EffectMeta
     _opponent_turn_activate_m = re.search(
         r'在(?:对方|自己)回合.{0,20}(?:可以|能)把.{0,80}从手卡发动', text
     ) if not (_meta_activation_m or _hand_activate_m) else None
@@ -49,7 +49,7 @@ def _extract_atoms_group4(atoms, text, card, original_text, existing, scopes):
 
     # ===== QUICK_EFFECT_GRANT: 变成对方回合也能发动的效果 =====
     # 「金色魅惑的女王」②: "原本卡名包含「魅惑的女王」的自己怪兽持有的自身把怪兽装备的效果变成对方回合也能发动的效果。"
-    # Grants Quick Effect timing to specific effects (continuous modification)
+    # Grants Quick EffectMeta timing to specific effects (continuous modification)
     if re.search(r'变成对方回合也能(?:发动|使用)的效果', text):
         _arch_m = re.search(r'「([^」]+)」', text)
         _scope_list = []

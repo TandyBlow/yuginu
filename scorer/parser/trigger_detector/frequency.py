@@ -4,7 +4,7 @@ from database.card_db import TYPE_SPELL, TYPE_TRAP
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 from database.card_db import TYPE_CONTINUOUS, TYPE_COUNTER, TYPE_EQUIP, TYPE_FIELD
 
 def frequency(text: str, card: Card) -> FrequencyRestriction:

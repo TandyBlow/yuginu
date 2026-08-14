@@ -3,9 +3,9 @@
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 
-def parse_effect_parts(eff: Effect, text: str):
+def parse_effect_parts(eff: EffectMeta, text: str):
     """§2.6规则4-10: 效果文本分段边界情况
     
     P45新增·GAP-18修复: cost/effect边界无"才能发动"歧义处理

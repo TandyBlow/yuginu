@@ -2,20 +2,20 @@
 
 import re
 from typing import List, Optional
-from model.card import Card, Effect, ConditionalAtomGroup, ThresholdSource
+from model.card import Card, EffectMeta, ConditionalAtomGroup, ThresholdSource
 from parser.atom_extractor import extract_atoms
 
 from .._effect import _parse_single_effect
 
 
-def _try_parse_threshold_bullets(card: Card, text: str) -> Optional[List[Effect]]:
+def _try_parse_threshold_bullets(card: Card, text: str) -> Optional[List[EffectMeta]]:
     """尝试按阈值分支模式解析●子弹。
 
     匹配 ●N张以上/以下 / ●N至M张 / ●N张 的模式，
     将各分支解析为ConditionalAtomGroup存入单个Effect。
 
     Returns:
-        [Effect] 若匹配成功; None 若非阈值子弹（由调用方继续普通bullet解析）。
+        [EffectMeta] 若匹配成功; None 若非阈值子弹（由调用方继续普通bullet解析）。
     """
     # 匹配 ●N张以上 / ●N张以下 / ●N至M张 / ●N张 的阈值分支模式
     bullet_matches = list(re.finditer(

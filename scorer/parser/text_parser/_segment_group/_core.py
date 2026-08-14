@@ -3,7 +3,7 @@
 import re
 from typing import Dict, List, Optional
 from model.card import (
-    Card, Effect,
+    Card, EffectMeta,
     ConditionalEffectGrant,
     MaterialCondition, MaterialConditionType,
     TriggerCondition,
@@ -62,7 +62,7 @@ def _segment_text(card: Card, text: str):
     if not segments and text:
         segments = [text]
 
-    effects: List[Effect] = []
+    effects: List[EffectMeta] = []
     numbered_effect_ids: Dict[int, List[int]] = {}
     current_num: Optional[int] = None
 

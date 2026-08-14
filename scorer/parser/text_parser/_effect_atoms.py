@@ -1,7 +1,7 @@
 """_effect_atoms — self_lock, atom extraction, targets_how propagation, cost extraction"""
 import re
 from typing import Optional
-from model.card import Card, Effect, TriggerCondition, TargetType
+from model.card import Card, EffectMeta, TriggerCondition, TargetType
 T = TriggerCondition
 from parser.atom_extractor import extract_atoms
 from parser.lock_extractor import extract_locks
@@ -11,7 +11,7 @@ from parser.trigger_detector import (
     restriction_duration,
 )
 
-def _extract_effect_atoms(eff: Effect, card: Card, text: str, eid: int) -> None:
+def _extract_effect_atoms(eff: EffectMeta, card: Card, text: str, eid: int) -> None:
     """Extract atoms, self_lock, costs, and propagate targets_how to atoms."""
 
     eff.self_lock = extract_locks(text)

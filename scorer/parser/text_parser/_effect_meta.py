@@ -1,7 +1,7 @@
 """_effect_meta — trigger_subject, activation_source, PASSIVE_META_GRANT, legacy fallback"""
 import re
 from typing import Optional
-from model.card import Card, Effect, TriggerCondition, AtomEffect
+from model.card import Card, EffectMeta, TriggerCondition, AtomEffect
 T = TriggerCondition
 from parser.trigger_detector import classify_trigger_subject
 from parser.atom_extractor import extract_atoms
@@ -10,7 +10,7 @@ from parser.meta_effect_detector import detect_passive_meta_grant
 from ._post_activation import _extract_activation_source
 from ._post_meta import _default_meta_base_value
 
-def _process_effect_meta(eff: Effect, card: Card, text: str, eid: int) -> None:
+def _process_effect_meta(eff: EffectMeta, card: Card, text: str, eid: int) -> None:
     """Apply meta-level processing: trigger_subject, activation_source,
     PASSIVE_META_GRANT detection, legacy fallback."""
 

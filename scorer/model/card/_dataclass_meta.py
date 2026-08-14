@@ -7,16 +7,17 @@ trigger_condition/trigger_decl 从 TRIGGER_* 原子去归一化（与 _trigger_a
 from dataclasses import dataclass, field
 from typing import Optional
 
-from ._enums_base import TimingWord, TargetType, SummonOrigin
+from ._enums_base import TimingWord, TargetType, SummonOrigin, FrequencyRestriction
 from ._enums_trigger import TriggerCondition
-from ._enums_field import ActivationSource
+from ._enums_field import ActivationSource, TriggerSubject
 from ._dataclass_effects import (
     ConditionalEffectGrant, OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     ConditionalEffectAmplification, ConditionalAtomGroup,
 )
 from ._dataclass_costs import CostAtom, Lock
+from ._dataclass_atoms import AtomEffect
 from ._dataclass_material import SummonMaterialCondition
-from ._dataclass_triggers import TriggerDecl
+from ._dataclass_triggers import TriggerDecl, TriggerConstraint, CompoundTrigger, AlternativeTrigger
 
 
 @dataclass
@@ -42,6 +43,8 @@ class EffectMeta:
     summon_origin_requirement: SummonOrigin = SummonOrigin.ANY
     summon_material_condition: Optional['SummonMaterialCondition'] = None
     costs: list[CostAtom] = field(default_factory=list)
+    # 解析期原子列表（parser 用 EffectMeta 作中间态时填充；fold 平铺到 ceffects 行并从 meta 清空）
+    atoms: list[AtomEffect] = field(default_factory=list)
     activation_source: ActivationSource | None = None
     conditional_amplification: Optional[ConditionalEffectAmplification] = None
     conditional_enhancement: Optional[ConditionalEffectAmplification] = None
@@ -60,3 +63,13 @@ class EffectMeta:
     # 触发家族（从 TRIGGER_* 原子去归一化；消费方经 _trigger_access 读 meta）
     trigger_condition: Optional[TriggerCondition] = None
     trigger_decl: Optional[TriggerDecl] = None
+    # ── 解析期临时槽（仅 parser 用，fold 后同步为 TRIGGER/FREQUENCY_RESTRICTION 原子并清空）──
+    _trigger_condition: Optional[TriggerCondition] = field(default=None, init=False, repr=False)
+    _compound_trigger: Optional[CompoundTrigger] = field(default=None, init=False, repr=False)
+    _alternative_trigger: Optional[AlternativeTrigger] = field(default=None, init=False, repr=False)
+    _alt_largest_window_enum: Optional[TriggerCondition] = field(default=None, init=False, repr=False)
+    _trigger_constraint: Optional[TriggerConstraint] = field(default=None, init=False, repr=False)
+    _trigger_subject: Optional[TriggerSubject] = field(default=None, init=False, repr=False)
+    _on_targeted_sub_type: str = field(default="", init=False, repr=False)
+    _freq_decl: Optional[FrequencyRestriction] = field(default=None, init=False, repr=False)
+    _shared_opt_group_id: Optional[int] = field(default=None, init=False, repr=False)

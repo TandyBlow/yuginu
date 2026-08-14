@@ -3,7 +3,7 @@ import os
 import re
 from typing import Dict, List
 from model.card import (
-    Card, Effect, TriggerCondition, get_trigger_condition, get_trigger_decl,
+    Card, EffectMeta, TriggerCondition, get_trigger_condition, get_trigger_decl,
     FrequencyRestriction, ActivationSource, AtomEffect, TriggerDecl, MetaEffectType,
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
@@ -49,8 +49,8 @@ T = TriggerCondition  # shorthand
 # ===== 效果文本分段（入口） =====
 
 
-def _effect_to_meta(eff: Effect) -> EffectMeta:
-    """从 Effect 提取 EffectMeta（原子平铺后承载效果级字段；trigger 从 TRIGGER 原子去归一化）。"""
+def _effect_to_meta(eff: EffectMeta) -> EffectMeta:
+    """从 EffectMeta 提取 EffectMeta（原子平铺后承载效果级字段；trigger 从 TRIGGER 原子去归一化）。"""
     return EffectMeta(
         id=eff.id,
         condition_text=eff.condition_text,
@@ -89,7 +89,7 @@ def _effect_to_meta(eff: Effect) -> EffectMeta:
 
 
 def segment_card(card: Card) -> Card:
-    """主入口：将卡片效果文本分段并解析为 Effect 对象。
+    """主入口：将卡片效果文本分段并解析为 EffectMeta 对象。
 
     复制传入的 card（copy.copy 新对象），解析结果写回复制体并返回；外部 card 不受影响。
     填充 cdesc/cpend/ceffects。
@@ -145,7 +145,7 @@ def segment_card(card: Card) -> Card:
             # 标记为灵摆效果（从灵摆区发动）——构造新副本，不改 atomize_effect 返回对象
             pendulum_effects = [_replace_effect(e, activation_source=ActivationSource.PENDULUM_ZONE) for e in content]
 
-    # 卡级声明原子 → 合成"声明 Effect"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
+    # 卡级声明原子 → 合成"声明 EffectMeta"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
     # ceffects 二维：行0=效果外原子，行1=主要效果，行2=灵摆效果。
     # extract_declaration_atoms 扫主+灵摆全文（卡级声明覆盖整卡）。detect_trigger 需读
     # 卡类型/卡名，card.cdesc/cpend 已在上面写入。卡名频率随 card 落库。
@@ -159,7 +159,7 @@ def segment_card(card: Card) -> Card:
     if not os.environ.get('SKIP_DECL_FILTER'):
         main_text_effects = [e for e in main_text_effects if get_trigger_condition(e) not in _decl_triggers]
         pendulum_effects = [e for e in pendulum_effects if get_trigger_condition(e) not in _decl_triggers]
-    decl_eff = Effect(id=0, atoms=decl_atoms)
+    decl_eff = EffectMeta(id=0, atoms=decl_atoms)
     # decl_eff 不经 atomize_effect 同步，手动补触发原子；纯函数构造副本
     decl_eff = _replace_effect(decl_eff, _trigger_condition=TriggerCondition.RITUAL_CONDITION)
     decl_eff = _replace_effect(decl_eff, atoms=decl_eff.atoms + [_build_trigger_atom(decl_eff)])
@@ -168,7 +168,7 @@ def segment_card(card: Card) -> Card:
         a.seq = i
 
     # Phase 4 原子平铺：ceffects 行 = 平铺 AtomEffect（effect_id/seq 归组，效果顺序单调）；
-    # 效果级字段进 effect_meta（与组对齐）。消费方一律经 _effect_access 读，不再有 Effect 暴露。
+    # 效果级字段进 effect_meta（与组对齐）。消费方一律经 _effect_access 读，不再有 EffectMeta 暴露。
     card.ceffects = [
         decl_eff.atoms,                        # 声明行：平铺声明原子（effect_id=0）
         [a for eff in main_text_effects for a in eff.atoms],
@@ -182,7 +182,7 @@ def segment_card(card: Card) -> Card:
     return card
 
 
-def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect]]:
+def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[EffectMeta]]:
     """统一处理器：完整文本 → (声明原子, 效果Effects)。
 
     声明识别（剥离前）：素材行 → MATERIAL_REQUIREMENT 原子（payload=MaterialRequirement）；
@@ -272,7 +272,7 @@ def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect
         decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=material_req))
 
     # 所属效果标签 + 效果内序号：原子自带归属/顺序（便于理解前后关系与归类）。
-    # 声明原子归声明效果（effect_id=0）；效果原子归各自 Effect.id，seq 为效果内 0 起。
+    # 声明原子归声明效果（effect_id=0）；效果原子归各自 EffectMeta.id，seq 为效果内 0 起。
     for eff in new_effects:
         for i, a in enumerate(eff.atoms):
             a.effect_id = eff.id
@@ -284,16 +284,16 @@ def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect
     return decl_atoms, new_effects
 
 
-def _replace_effect(eff: Effect, **kw) -> Effect:
-    """复制 Effect（保留 init=False 私有槽，dataclasses.replace 会丢）并更新字段。纯函数，不改原对象。"""
-    new = Effect.__new__(Effect)
+def _replace_effect(eff: EffectMeta, **kw) -> EffectMeta:
+    """复制 EffectMeta（保留 init=False 私有槽，dataclasses.replace 会丢）并更新字段。纯函数，不改原对象。"""
+    new = EffectMeta.__new__(EffectMeta)
     new.__dict__ = dict(eff.__dict__)
     for k, v in kw.items():
         setattr(new, k, v)
     return new
 
 
-def _build_trigger_atom(eff: Effect) -> AtomEffect:
+def _build_trigger_atom(eff: EffectMeta) -> AtomEffect:
     """构造效果的 TRIGGER_<NAME> 原子：从公共字段折叠整个触发家族进 TriggerDecl payload。
 
     主枚举编码在原子类型名（单真源）；payload 装 compound/alt/constraint/subject 等结构。

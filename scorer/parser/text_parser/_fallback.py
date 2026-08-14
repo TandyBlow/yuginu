@@ -1,14 +1,14 @@
 """_fallback — Generate fallback effects when text parsing produces no effects."""
 from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from typing import List
-from model.card import Card, AtomEffect, Effect, TriggerCondition
+from model.card import Card, AtomEffect, EffectMeta, TriggerCondition
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from parser.atom_extractor import extract_atoms
 
 T = TriggerCondition
 
 
-def _apply_fallback_effects(card: Card, effects: List[Effect], text: str) -> List[Effect]:
+def _apply_fallback_effects(card: Card, effects: List[EffectMeta], text: str) -> List[EffectMeta]:
     """Apply fallback effect generation for cards that produce no parsed effects.
 
     Three ordered fallback cases — returns early on first match:
@@ -32,7 +32,7 @@ def _apply_fallback_effects(card: Card, effects: List[Effect], text: str) -> Lis
     if card.ctype & TYPE_SPELL and (card.ctype & TYPE_RITUAL) and (not effects or all(len(e.atoms) == 0 for e in effects)):
         original = card.cdesc.strip()
         if original:
-            eff = Effect(
+            eff = EffectMeta(
                 id=1,
                 effect_text=original,
                 spell_speed=1,
@@ -53,7 +53,7 @@ def _apply_fallback_effects(card: Card, effects: List[Effect], text: str) -> Lis
         # 非怪兽（魔陷）保留 PASSIVE（放置条件作为被动持续存在计分）。
         if not (card.ctype & (TYPE_SPELL | TYPE_TRAP)):
             return []
-        eff = Effect(
+        eff = EffectMeta(
             id=1,
             effect_text=original,
             spell_speed=0,

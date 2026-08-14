@@ -1,7 +1,7 @@
 """parse_apply — 由 legacy_parser.py 拆出"""
 
 import re
-from model.card import Card, Effect, TriggerCondition, CostAtom
+from model.card import Card, EffectMeta, TriggerCondition, CostAtom
 
 from .cost_detect import COST_VERB_PATTERNS, detect_legacy_cost_need
 
@@ -73,7 +73,7 @@ def legacy_is_mandatory(trigger_condition: TriggerCondition, text: str) -> bool:
     return True
 
 
-def apply_legacy_fallback(effect: Effect, card, full_text: str = "") -> bool:
+def apply_legacy_fallback(effect: EffectMeta, card, full_text: str = "") -> bool:
     """对Effect应用旧卡回退解析。返回True表示已应用。
 
     P66-FIX: 当常规cost提取器已成功提取cost时，不再覆盖effect_text。

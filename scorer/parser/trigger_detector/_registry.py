@@ -3,7 +3,7 @@
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 
 QUICK_EFFECT_PATTERNS = [
     r'对方回合也能发动',
@@ -78,21 +78,21 @@ def detect_trigger(text: str, card: Card) -> TC:
 # ===== 规则声明检测（独立于规则表） =====
 
 
-def detect_rule_declaration(text: str, card: Card) -> Optional[Effect]:
+def detect_rule_declaration(text: str, card: Card) -> Optional[EffectMeta]:
     """检测卡片级的规则声明（卡名替代等）
     §2.4.1.9: NAME_TREATED_AS_ARCHETYPE → 追加到 Card.carchetypes 标注来源 RULE_OVERRIDE
-    NAME_TREATED_AS_SPECIFIC_CARD → 不生成 Effect 对象（非效果，信息已通过 Card.treated_as_name 在数据库层捕获）
+    NAME_TREATED_AS_SPECIFIC_CARD → 不生成 EffectMeta 对象（非效果，信息已通过 Card.treated_as_name 在数据库层捕获）
     """
     if re.search(r'(?:这张卡的卡名(?:只要在[^存]*存在)?|卡名只要在[^存]*存在)当作\u300c([^\u300d]+)\u300d使用', text):
-        # §2.4.1.9: 不生成 Effect 对象（非效果，不属于效果文本分段）
-        # 卡名变更信息已在 Card.treated_as_name 字段中捕获，无需创建 Effect 占位
+        # §2.4.1.9: 不生成 EffectMeta 对象（非效果，不属于效果文本分段）
+        # 卡名变更信息已在 Card.treated_as_name 字段中捕获，无需创建 EffectMeta 占位
         return None
     m = re.search(r'(?:在)?规则上也当作(?:\u300c[^\u300d]+\u300d卡?[、，]?)+使用', text)
     if m:
         for arch_name in re.findall(r'\u300c([^\u300d]+)\u300d', text):
             if arch_name not in card.carchetypes:
                 card.carchetypes.add(arch_name)
-        # §2.4.1.9: 不生成 Effect 对象（非效果，不属于效果文本分段）
+        # §2.4.1.9: 不生成 EffectMeta 对象（非效果，不属于效果文本分段）
         return None
     return None
 

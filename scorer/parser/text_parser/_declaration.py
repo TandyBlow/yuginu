@@ -218,7 +218,7 @@ def extract_declaration_atoms(card) -> list:
         atoms.append(AtomEffect(type="EQUIPMENT_CAP", quantity=float(cap),
                                 scopes_groups=[[ScopeCondition(scope_type="EXACT_NAME", value=nm)]]))
 
-    # 2026-08-13: USE_RESTRICTION 声明原子（从 row1 Effect 迁移）——逐句判定，
+    # 2026-08-13: USE_RESTRICTION 声明原子（从 row1 EffectMeta 迁移）——逐句判定，
     # 复用 detect_trigger 的 rules_cardtype._rule_use_restriction 判定，保证与原
     # row1 USE_RESTRICTION 效果一一对应。payload=UseRestriction(全文+duration)。
     for _ur in _extract_use_restrictions(card):

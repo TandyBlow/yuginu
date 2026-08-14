@@ -4,7 +4,7 @@ from database.card_db import TYPE_SPELL, TYPE_TRAP, TYPE_PENDULUM
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 from database.card_db import TYPE_CONTINUOUS, TYPE_FIELD, TYPE_EQUIP
 
 from ._registry import register_rule, TriggerRule

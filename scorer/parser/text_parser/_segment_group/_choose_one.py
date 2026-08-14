@@ -2,7 +2,7 @@
 
 import re
 from typing import List
-from model.card import Card, Effect, FrequencyRestriction, TriggerCondition
+from model.card import Card, EffectMeta, FrequencyRestriction, TriggerCondition
 from parser.trigger_detector import detect_trigger
 
 from .._effect import _parse_single_effect
@@ -11,7 +11,7 @@ from ._numbered import _parse_numbered
 T = TriggerCondition  # shorthand
 
 
-def _parse_choose_one(card: Card, text: str, choose_match) -> List[Effect]:
+def _parse_choose_one(card: Card, text: str, choose_match) -> List[EffectMeta]:
     # §2.6 规则9/P45新增·GAP-1修复: ●bullet CHOOSE_ONE——多选一子Effect
     # 每个●子项视为一个独立子Effect；默认 frequency=CHOOSE_ONE_PER_TURN 进互斥组聚合
     # 2026-08-12: "各能选择1次"变体（选项不互斥、每个1回合1次）→ 拆为独立效果（不进互斥组）

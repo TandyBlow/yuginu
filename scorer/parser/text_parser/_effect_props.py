@@ -2,7 +2,7 @@
 import re
 from typing import Optional
 from model.card import (
-    Card, Effect, TriggerCondition, FrequencyRestriction,
+    Card, EffectMeta, TriggerCondition, FrequencyRestriction,
     SummonOrigin, ScopeCondition, SummonMaterialCondition,
 )
 T = TriggerCondition
@@ -12,7 +12,7 @@ from parser.trigger_detector import (
 )
 from parser.regex_library import REGEX_ZH as _REGEX_ZH
 
-def _apply_effect_props(eff: Effect, card: Card, text: str, eid: int) -> None:
+def _apply_effect_props(eff: EffectMeta, card: Card, text: str, eid: int) -> None:
     """Apply effect properties: spell_speed, timing, frequency, summon conditions,
     trigger_constraint, self-summon trigger scope."""
 

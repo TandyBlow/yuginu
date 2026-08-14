@@ -2,7 +2,7 @@
 
 import re
 from typing import List
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, EffectMeta, TriggerCondition
 from parser.trigger_detector import detect_trigger
 
 from .._effect import _parse_single_effect
@@ -12,9 +12,9 @@ from ._threshold_bullets import _try_parse_threshold_bullets
 T = TriggerCondition  # shorthand
 
 
-def _parse_bullets(card: Card, text: str) -> List[Effect]:
+def _parse_bullets(card: Card, text: str) -> List[EffectMeta]:
     # §2.6 规则7/P20修复·新增: 检测●阈值分支——"●N张以上：效果"
-    # 解析为 ConditionalAtomGroup 列表，存入单个 Effect.conditional_groups
+    # 解析为 ConditionalAtomGroup 列表，存入单个 EffectMeta.conditional_groups
     # P??-FIX: 扩展匹配 ●N张以下: 和 ●N至M张: 模式
 
     # 先尝试阈值分支解析

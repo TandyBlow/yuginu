@@ -3,7 +3,7 @@
 import re
 from typing import Dict, List, Optional
 from model.card import (
-    Card, Effect, TriggerCondition,
+    Card, EffectMeta, TriggerCondition,
     FrequencyRestriction, ActivationSource, AtomEffect, MetaEffectType,
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
@@ -14,7 +14,7 @@ from model.card import (
 )
 T = TriggerCondition  # shorthand
 
-def _extract_activation_source(text: str, eff: Effect) -> ActivationSource:
+def _extract_activation_source(text: str, eff: EffectMeta) -> ActivationSource:
 
     """从效果文本推断效果发动源位置
 

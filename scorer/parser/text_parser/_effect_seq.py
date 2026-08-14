@@ -3,7 +3,7 @@ ConditionalEffectAmplification, "那之后", implicit sequential dependency"""
 import re
 from typing import Optional
 from model.card import (
-    Card, Effect, TriggerCondition, ConditionalEffectAmplification,
+    Card, EffectMeta, TriggerCondition, ConditionalEffectAmplification,
     AmplificationCondition, AmplificationConditionType, SummonOrigin,
 )
 T = TriggerCondition
@@ -11,7 +11,7 @@ from parser.atom_extractor import extract_atoms
 from probability_tables import estimate_P_material
 from ._post_amplification import extract_conditional_amplification
 
-def _disambiguate_sequential(eff: Effect, card: Card, text: str, eid: int) -> None:
+def _disambiguate_sequential(eff: EffectMeta, card: Card, text: str, eid: int) -> None:
     """Handle sequential/conditional text patterns: 再 disambiguation,
     PASSIVE implicit, ConditionalEnhancement, ConditionalEffectAmplification,
     那之后 splitting, implicit sequential dependency."""

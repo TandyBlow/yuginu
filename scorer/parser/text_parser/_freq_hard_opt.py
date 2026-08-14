@@ -2,7 +2,7 @@
 
 import re
 from typing import Dict, List, Optional
-from model.card import Effect, FrequencyRestriction
+from model.card import EffectMeta, FrequencyRestriction
 
 def _extract_selective_hard_opt(text: str) -> Dict[int, FrequencyRestriction]:
     """从卡片文本中提取编号选择性频率声明
@@ -48,7 +48,7 @@ def _extract_selective_hard_opt(text: str) -> Dict[int, FrequencyRestriction]:
     return result
 
 
-def _apply_selective_hard_opt(effects: List[Effect], selective_map: Dict[int, FrequencyRestriction],
+def _apply_selective_hard_opt(effects: List[EffectMeta], selective_map: Dict[int, FrequencyRestriction],
                               numbered_effect_ids: Optional[Dict[int, List[int]]] = None
                               ) -> tuple[Dict[int, FrequencyRestriction], Dict[int, int]]:
     """返回 (freq_map, shared_map)：effect_id → 频率声明 / 互斥组id。

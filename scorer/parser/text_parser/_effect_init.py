@@ -1,7 +1,7 @@
-"""_effect_init — effect initialization: rule detection, Effect creation, trigger_condition"""
+"""_effect_init — effect initialization: rule detection, EffectMeta creation, trigger_condition"""
 import re
 from typing import Optional
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, EffectMeta, TriggerCondition
 T = TriggerCondition
 from parser.trigger_detector import (
     detect_rule_declaration, detect_trigger,
@@ -9,10 +9,10 @@ from parser.trigger_detector import (
 )
 
 def _apply_effect_init(card: Card, text: str, eid: int):
-    """Initialize Effect object with rule/trigger detection.
+    """Initialize EffectMeta object with rule/trigger detection.
 
     Returns (eff, is_final). If is_final is True, caller should return eff as-is
-    (eff may be a rule, None for skipped non-effect text, or an Effect with
+    (eff may be a rule, None for skipped non-effect text, or an EffectMeta with
     NAME_TREATED_AS trigger that needs no further processing).
     """
     if not text.strip():
@@ -24,7 +24,7 @@ def _apply_effect_init(card: Card, text: str, eid: int):
         rule.id = eid
         return rule, True
 
-    # §2.4.1.9: NAME_TREATED_AS_ARCHETYPE / NAME_TREATED_AS_SPECIFIC_CARD 非效果，不生成 Effect
+    # §2.4.1.9: NAME_TREATED_AS_ARCHETYPE / NAME_TREATED_AS_SPECIFIC_CARD 非效果，不生成 EffectMeta
     if re.search(r'(?:在)?规则上也当作(?:「[^」]+」卡?[、，]?)+使用', text):
         # 若文本还含有效果关键词（才能发动等），说明是效果+规则声明的混合文本，不应丢弃
         if not re.search(r'才能发动', text):
@@ -32,7 +32,7 @@ def _apply_effect_init(card: Card, text: str, eid: int):
     if re.search(r'(?:这张卡的卡名(?:只要在[^存]*存在)?|卡名只要在[^存]*存在)当作「[^」]+」使用', text):
         return None, True
 
-    eff = Effect(id=eid, effect_text=text)
+    eff = EffectMeta(id=eid, effect_text=text)
 
     # 分段条件/效果文本
     parse_effect_parts(eff, text)

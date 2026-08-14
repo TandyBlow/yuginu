@@ -4,12 +4,12 @@ from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
-from model.card import (Card, Effect, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
+from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 from database.card_db import TYPE_COUNTER, TYPE_QUICKPLAY
 
 from ._registry import QUICK_EFFECT_PATTERNS
 
-def spell_speed(eff: Effect, card: Card, text: str) -> int:
+def spell_speed(eff: EffectMeta, card: Card, text: str) -> int:
     """判定效果的法术速度
     P56-ARCH-2: TriggerSubjectClassifier——"其他卡"主语→SS2
     P57-FIX-1: 灵摆效果spell_speed规则（魔法卡规则→SS2/SS1/SS0）
@@ -108,7 +108,7 @@ def is_mandatory(text: str, trigger_condition=None) -> bool:
 
 
 def is_quick_effect(text: str) -> bool:
-    """判定是否Quick Effect"""
+    """判定是否Quick EffectMeta"""
     return any(re.search(p, text) for p in
                [r'对方回合也能发动', r'自己·对方', r'双方回合', r'任一方的回合',
                 r'自己·对方的(?:回合|主要阶段|战斗阶段|伤害步骤|结束阶段|准备阶段|抽卡阶段)(?:也)?(?:才)?能发动'])

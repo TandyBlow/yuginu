@@ -1,7 +1,7 @@
 """cost_detect — 由 legacy_parser.py 拆出"""
 
 import re
-from model.card import Card, Effect, TriggerCondition, CostAtom
+from model.card import Card, EffectMeta, TriggerCondition, CostAtom
 
 COST_VERB_PATTERNS: list[tuple[str, str, float]] = [
     # P52-ARCH-3 CostVerbPattern表 — §2.0 CostVerbPattern表（P52新增）
