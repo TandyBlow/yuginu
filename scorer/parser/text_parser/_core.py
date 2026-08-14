@@ -83,8 +83,11 @@ def segment_card(card: Card) -> list[list[Effect]]:
     decl_atoms = []
     main_text_effects = []
     pendulum_effects = []
+    cardname_freq = ""
     for zone, zone_text in (("main", text), ("pendulum", pend_text)):
-        material_req, selective_hard_opts, effect_text = _prepare_segment(card, zone_text)
+        material_req, selective_hard_opts, effect_text, zone_freq = _prepare_segment(card, zone_text)
+        if zone_freq:
+            cardname_freq = zone_freq
         # P28: 素材要求 → MATERIAL_REQUIREMENT 声明原子（行0）。只取主效果文本的素材（灵摆文本无素材行）。
         if zone == "main" and material_req is not None:
             decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=material_req))
@@ -96,6 +99,11 @@ def segment_card(card: Card) -> list[list[Effect]]:
             for pe in effects:
                 pe.activation_source = ActivationSource.PENDULUM_ZONE
             pendulum_effects = effects
+
+    # 卡名级频率：由 _prepare_segment 上抛收集（pend 非空覆盖 main），统一写 card。
+    # （纯函数化第1步：_extract_cardname_frequency 不再写 card，写入集中在此。）
+    if cardname_freq:
+        card.frequency_restriction_source = cardname_freq
 
     # 卡级声明原子 → 合成"声明 Effect"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
     # ceffects 二维：行0=效果外原子，行1=主要效果，行2=灵摆效果。
@@ -116,14 +124,15 @@ def segment_card(card: Card) -> list[list[Effect]]:
     return [[decl_eff], main_text_effects, pendulum_effects]
 
 
-def _prepare_segment(card: Card, text: str) -> tuple[Optional[MaterialRequirement], dict, str]:
-    """声明提取 + 剥离：提取素材/频率/前导声明，返回 (material_req, selective_hard_opts, effect_text)。
+def _prepare_segment(card: Card, text: str) -> tuple[Optional[MaterialRequirement], dict, str, str]:
+    """声明提取 + 剥离：提取素材/频率/前导声明，返回 (material_req, selective_hard_opts, effect_text, cardname_freq)。
 
     从 atomize_effect 拆出的"声明活"：在效果分段前剥离非效果性前导声明（素材行/召唤条件/
     规则声明/频率句/仪式句），只把剥离后的效果文本交给 atomize_effect 分段。
+    cardname_freq 为卡名级发动次数限制提取结果（无→""），不写 card，由调用方写入。
     """
     if not text:
-        return None, {}, ""
+        return None, {}, "", ""
 
     text = _normalize_newlines(text)
 
@@ -133,8 +142,8 @@ def _prepare_segment(card: Card, text: str) -> tuple[Optional[MaterialRequiremen
     # 提取选择性HARD_OPT声明
     selective_hard_opts = _extract_selective_hard_opt(text)
 
-    # §2.6: 提取卡名级发动次数限制前导句→存入card.frequency_restriction_source
-    text = _extract_cardname_frequency(text, card)
+    # §2.6: 提取卡名级发动次数限制前导句→返回 (text, cardname_freq)，不写 card
+    text, cardname_freq = _extract_cardname_frequency(text, card)
 
     # P28: 提取素材需求结构化数据（在剥离前进行，因为剥离会移去素材行）
     material_req = _extract_material_requirement(text)
@@ -150,7 +159,7 @@ def _prepare_segment(card: Card, text: str) -> tuple[Optional[MaterialRequiremen
 
     text = _filter_psct_notes(text)
 
-    return material_req, selective_hard_opts, text
+    return material_req, selective_hard_opts, text, cardname_freq
 
 
 def atomize_effect(card: Card, text: str, selective_hard_opts: dict) -> list[Effect]:
