@@ -1,4 +1,3 @@
-import dataclasses
 import os
 import re
 from typing import Dict, List
@@ -72,8 +71,11 @@ def segment_card(card: Card) -> Card:
     else:
         text, pend_text = card.cdesc, ""
 
-    # 不再写回 card：cdesc/cpend 随返回值新 Card 落库
-    # （通常怪兽 cdesc 置空：风味文本不解析为效果；原文仍在数据库 texts.desc，可随时重载）
+    # 直接修改传入的 card（Python 引用传递：card 即调用方持有的对象），解析结果写回字段。
+    # 先设 cdesc/cpend（extract_declaration_atoms 需扫描全文）；ceffects/卡名频率末尾设。
+    # 通常怪兽 cdesc 置空：风味文本不解析为效果；原文仍在数据库 texts.desc，可随时重载。
+    card.cdesc = text
+    card.cpend = pend_text
 
     # 主/灵摆各一次统一解析：完整文本 → (声明原子, 效果Effects, 卡名频率)。
     # 声明识别（素材/频率/前导/卡名频率）在 atomize_effect 内部完成，不单独拆 main_req/main_opts。
@@ -105,9 +107,8 @@ def segment_card(card: Card) -> Card:
     # 卡级声明原子 → 合成"声明 Effect"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
     # ceffects 二维：行0=效果外原子，行1=主要效果，行2=灵摆效果。
     # extract_declaration_atoms 扫主+灵摆全文（卡级声明覆盖整卡）。detect_trigger 需读
-    # 卡类型/卡名，故用 cdesc/cpend 已填充的处理副本（纯读，不改原 card）。卡名频率随新 Card 落库。
-    _parsed = dataclasses.replace(card, cdesc=text, cpend=pend_text)
-    decl_atoms = extract_declaration_atoms(_parsed) + decl_atoms
+    # 卡类型/卡名，card.cdesc/cpend 已在上面写入。卡名频率随 card 落库。
+    decl_atoms = extract_declaration_atoms(card) + decl_atoms
     # 2026-08-13 迁移：SUMMON_RULE（Type 1 纯限制）与 USE_RESTRICTION 已是声明原子
     # （_declaration.py 从 cdesc 提取，见 CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD /
     # USE_RESTRICTION），不再作为 row1(row2) 效果存在。消费方已迁移为读声明原子，
@@ -122,10 +123,10 @@ def segment_card(card: Card) -> Card:
     decl_eff = _replace_effect(decl_eff, _trigger_condition=TriggerCondition.RITUAL_CONDITION)
     decl_eff = _replace_effect(decl_eff, atoms=decl_eff.atoms + [_build_trigger_atom(decl_eff)])
 
-    # 返回新 Card（不修改传入 card）：填充 cdesc/cpend/卡名频率/ceffects。
-    return dataclasses.replace(card, cdesc=text, cpend=pend_text,
-                               frequency_restriction_source=cardname_freq,
-                               ceffects=[[decl_eff], main_text_effects, pendulum_effects])
+    # 解析结果写回传入的 card（引用传递，即调用方对象）并返回它。
+    card.frequency_restriction_source = cardname_freq
+    card.ceffects = [[decl_eff], main_text_effects, pendulum_effects]
+    return card
 
 
 def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect], str]:
