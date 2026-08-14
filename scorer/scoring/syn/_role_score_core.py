@@ -21,7 +21,8 @@ from ._role_score_tribute import _score_tribute_fodder
 def _calc_role_score(card, deck):
     roles = classify_roles_full(card, deck)
     base = 0.0
-    base = _score_core_roles(card, deck, roles, base)
+    # D1=C（2026-08-14）：role 补位（_score_core_roles）是卡组级评价，不进逐卡 SYN。
+    # 保留 _score_core_roles 计算供诊断（deck 级 role_distribution），不在此乘入 role_score。
     base, bs_component = _score_r9_r12(card, deck, roles, base)
     base = _score_r13_r16(card, deck, roles, base)
     base = _score_generic_material_fodder(card, deck, roles, base)

@@ -123,6 +123,13 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **落地**：`syn/_orchestrator.py` 删 combo_bonus/chain_bonus 计算与聚合项、`calculate_syn` 去 `combo_paths`；`score_card.py` 去 `combo_search_result` 参数；`score_deck.py` 去 search_combos/combo_summary/_extract_top_actions；各脚本 `enable_combo_search=False` 调用点清理。
 - **语义**：SYN 瘦身为 TI + TO − NS + role×0.3 + trait×2 + cost_bonus + pendulum + meta + self_link，combo/chain 不再贡献。
 
+## SYN 瘦身·补：role 补位退出逐卡 SYN（2026-08-14）
+
+- **背景**：`_score_core_roles`（count-based 补位：`D 里 0 个 Starter → C 补位 +3.0`）是卡组级评价，却乘入逐卡 `role_score × 0.3`，把"卡组缺哪个岗位"错标成"这张卡质量高"。
+- **裁决（用户拍板，D1=C）**：补位只算不乘——保留 `_score_core_roles` 计算供诊断（deck 级 `role_distribution`），不再进逐卡 SYN。卡质量子分（EndBoard 覆盖面、检索件/解场件质量、素材/祭品角色等）仍在 SYN。
+- **落地**：`_role_score_core.py` `_calc_role_score` 删 `base = _score_core_roles(...)` 一行；`_score_core_roles` 函数保留（诊断用）。
+- **语义**：`role_score × 0.3` 现仅含卡质量（R9~R22 质量子分），补位归 deck 级诊断。
+
 ## CHOOSE_ONE 与 SHARED_OPT 统一为互斥组（2026-08-12，commit 7fa2e29）
 
 - **背景**：CHOOSE_ONE（"从以下效果选择1个发动"，●bullet 拆分）与 SHARED_OPT（"①②效果1回合只能有1次使用其中任意1个"）语义同为"一组效果里每次只能用1个（互斥）"，但实现为两套机制：CHOOSE_ONE 靠 `choose_one_group_id` 临时槽（内存地址 id）+ `max+flexibility_bonus(0.3)`；SHARED_OPT 靠 `_shared_opt_group_id` + `shared_effect_ids` + 独立 `_shared_opt_adjustment`（max+0.5）。两套在同一张卡上叠加时不自洽（女主角之光实测合成为 `2max−A−B+②+0.8` 而非 `max(A,B,②)`）。

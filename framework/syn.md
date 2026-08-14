@@ -494,6 +494,8 @@ for each X in D (X ≠ C):
 
 ### 5.5 战术角色匹配（Role Match）
 
+> **2026-08-14（D1=C）**：role 补位（`_score_core_roles` 的 count-based 补位打分——`D 里 0 个 Starter → C 补位 +3.0`）是卡组级评价，已退出逐卡 SYN（不再乘入 `role_score × 0.3`）。保留 `_score_core_roles` 计算供诊断（deck 级 `role_distribution`）。卡质量子分（EndBoard 覆盖面、检索件/解场件质量、素材/祭品角色等）仍在 SYN。
+
 > **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_scope.py`，P52-ARCH-5）**：下表为代码枚举全部成员（23），语义取自代码注释；「留白」= 框架正文尚无该成员设计定义值，属 Phase B 待补。
 
 | code_gen_ident | 语义（代码注释） | 定义状态 |
