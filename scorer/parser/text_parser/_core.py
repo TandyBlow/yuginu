@@ -47,11 +47,11 @@ T = TriggerCondition  # shorthand
 # ===== 效果文本分段（入口） =====
 
 
-def segment_card(card: Card) -> Card:
+def segment_card(card: Card):
     """主入口：将卡片效果文本分段并解析为 Effect 对象。
 
-    返回【新 Card】——dataclasses.replace 填充 cdesc/cpend/frequency_restriction_source/
-    ceffects，不修改传入 card。调用方须取返回值（如 deck = [segment_card(c) for c in deck]）。
+    就地修改传入的 card（Python 引用传递，即调用方对象）：填充 cdesc/cpend/
+    frequency_restriction_source/ceffects。返回同一个 card 作句柄，可不接。
 
     文本分派（灵摆/通常判定用类型位 TYPE_PENDULUM/TYPE_NORMAL，不依赖 cplevel 刻度值）：
       灵摆效果怪兽：主效果=desc 剥灵摆段，灵摆效果=desc 内嵌段
