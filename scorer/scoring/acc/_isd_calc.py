@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_isd_calc — 由 acc.py 拆出"""
@@ -55,7 +56,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         has_declaration(card, "CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD")
         or any(
             get_trigger_condition(m) == TriggerCondition.INHERENT_SUMMON
-            for m in card.effect_meta[ROW_MAIN]
+            for m in effect_heads(card, ROW_MAIN)
         )
     )
     if is_summon_rule_self and has_declaration(card, "CANNOT_NORMAL_SUMMON") and not (card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
@@ -72,7 +73,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
             base *= 0.80
         has_ignition_from_hand = any(
             get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND
-            for m in card.effect_meta[ROW_MAIN]
+            for m in effect_heads(card, ROW_MAIN)
         )
         if has_ignition_from_hand:
             base = max(base, 10.0)
@@ -103,7 +104,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         base = max(base, multi_step_isd)
 
     # §4.1.2: 灵摆怪兽双路径ISD
-    if card.ctype & TYPE_PENDULUM and card.effect_meta[ROW_PENDULUM]:
+    if card.ctype & TYPE_PENDULUM and effect_heads(card, ROW_PENDULUM):
         from scoring.isd_extensions import calculate_pendulum_summon_availability
         psa = calculate_pendulum_summon_availability(card, deck)
         pendulum_summon_isd = 7.0 + 3.0 * (psa - 0.7) / 0.3
@@ -140,7 +141,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
             if has_self_destruct_on_summon:
                 break
     if has_self_destruct_on_summon:
-        for m in card.effect_meta[ROW_MAIN]:
+        for m in effect_heads(card, ROW_MAIN):
             if m.trigger_condition in (
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_SENT_TO_GY,
@@ -155,7 +156,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
             self_destruct_discount = 0.65
         has_ignition_from_hand = any(
             get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND
-            for m in card.effect_meta[ROW_MAIN]
+            for m in effect_heads(card, ROW_MAIN)
         )
         has_ss_self_from_hand = any(
             a.type == "SS_SELF_FROM_HAND" and "HAND" in a.source_locations
@@ -167,7 +168,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         )
         has_hand_modifier = any(
             m.isd_modifier == "can_activate_from_hand"
-            for m in card.effect_meta[ROW_MAIN]
+            for m in effect_heads(card, ROW_MAIN)
         )
         has_ss_path = (has_ignition_from_hand or has_ss_self_from_hand
                        or has_self_ss or has_hand_modifier)

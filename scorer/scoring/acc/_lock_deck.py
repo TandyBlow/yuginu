@@ -3,6 +3,7 @@
 
 from typing import Dict, List, Optional, Set, Tuple
 
+from model.card import effect_heads
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, declaration_names, ROW_MAIN
 from utils import clamp
 import re
@@ -30,7 +31,7 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
     # 2026-08-13 迁移：Type 1 SUMMON_RULE 纯限制无 cost，迁为声明原子后不在 row1；
     # 指名卡依赖已由下方 declaration_names(NAME_REFERENCE) 覆盖。
     required_cards: Set[str] = set()
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         if m.trigger_condition != TriggerCondition.INHERENT_SUMMON:
             continue
         sr_text = m.cost_text or ''
@@ -66,7 +67,7 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
 
         # 出场后永久损失风险：检查召唤规则成本中是否涉及"除外"该卡名
         # 2026-08-13 迁移：只查 INHERENT_SUMMON（Type 1 无 cost）。
-        for m in card.effect_meta[ROW_MAIN]:
+        for m in effect_heads(card, ROW_MAIN):
             if m.trigger_condition != TriggerCondition.INHERENT_SUMMON:
                 continue
             if not m.cost_text:

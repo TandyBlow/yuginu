@@ -3,6 +3,7 @@
 
 from typing import List, Optional, Tuple
 
+from model.card import effect_heads
 from model.card import Card, TriggerCondition, SummonOrigin, StapleCard, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_SYNCHRO
 from utils import clamp
@@ -70,7 +71,7 @@ def check_search_chain_feasibility(C: Card, D: List[Card]) -> Tuple[bool, List[s
                         TriggerCondition.ON_NORMAL_SUMMON,
                         TriggerCondition.ON_SPECIAL_SUMMON,
                     )
-                    for m in x.effect_meta[ROW_MAIN]
+                    for m in effect_heads(x, ROW_MAIN)
                 )
                 and not (x.ctype & TYPE_SYNCHRO)  # 不需要同调召唤
             ]

@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_isd_srs — 由 acc.py 拆出"""
@@ -31,7 +32,7 @@ def _isd_summon_rule_self(card: Card, deck: List[Card]) -> float:
         has_declaration(card, "CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD")
         or any(
             get_trigger_condition(m) == TriggerCondition.INHERENT_SUMMON
-            for m in card.effect_meta[ROW_MAIN]
+            for m in effect_heads(card, ROW_MAIN)
         )
     )
     # spec: 三条伴必须同时满足

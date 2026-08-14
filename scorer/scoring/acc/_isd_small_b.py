@@ -6,6 +6,7 @@ from scoring.isd_extensions import demand_driven_accessibility_bonus, tribute_ac
 from probability_tables import ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
 
+from model.card import effect_heads
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups
 from utils import clamp
 import re
@@ -120,7 +121,7 @@ def _detect_implicit_zone_condition(card: Card) -> Tuple[Optional[str], bool]:
     """
     et = card.cdesc or ''
     # 如果已有显式条件（ON_ACTIVATION_CONDITIONAL），无需重复检测
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         if m.trigger_condition == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
             return (None, False)
     # 检测模式：区域 + 破坏/去除/弹回

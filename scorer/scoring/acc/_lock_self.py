@@ -2,6 +2,7 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
+from model.card import effect_heads
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
 from utils import clamp
 import re
@@ -91,7 +92,7 @@ def _calculate_lock_opportunity_cost(card: Card, deck: List[Card]) -> float:
     对card所有自肃分别计算机会成本后累加。
     """
     total_cost = 0.0
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         for lock in m.self_lock:
             if lock.scope == 'OPPONENT_ONLY':
                 continue

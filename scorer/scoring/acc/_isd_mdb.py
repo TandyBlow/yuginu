@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_isd_mdb — 由 acc.py 拆出"""
@@ -105,7 +106,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # §4.1.1: Lv7+按检索密度公式（见_from_hand_isd），Lv<7取平顶10.0
     has_ignition_from_hand = any(
         get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND
-        for m in card.effect_meta[ROW_MAIN]
+        for m in effect_heads(card, ROW_MAIN)
     )
     if has_ignition_from_hand:
         base = max(base, _from_hand_isd(level, card, deck))
@@ -130,7 +131,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # §2.4.1.7: IGNITION边界——cost从手卡发动（ISD≥9.5）
     has_hand_modifier = any(
         m.isd_modifier == "can_activate_from_hand"
-        for m in card.effect_meta[ROW_MAIN]
+        for m in effect_heads(card, ROW_MAIN)
     )
     if has_hand_modifier:
         base = max(base, 9.5)

@@ -3,6 +3,7 @@
 
 from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Set, Tuple
+from model.card import effect_heads
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, ROW_PENDULUM, iter_effect_groups
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_PENDULUM
 from utils import clamp
@@ -82,7 +83,7 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
     is_pendulum = card.ctype & TYPE_PENDULUM
     has_pendulum_scale = (
         is_pendulum
-        and card.effect_meta[ROW_PENDULUM]
+        and effect_heads(card, ROW_PENDULUM)
     )
 
     if is_extra_monster:

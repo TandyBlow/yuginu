@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_decl
 
 """_isd_nm — 由 acc.py 拆出"""
@@ -74,7 +75,7 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
                     trap_adj = 0.0
             # 原有修正（叠加在上述情境修正之上）
             # 自肃惩罚（排除OPPONENT_ONLY正面封锁）
-            has_self_lock = any(lock for m in card.effect_meta[ROW_MAIN] for lock in m.self_lock if lock.scope != 'OPPONENT_ONLY')
+            has_self_lock = any(lock for m in effect_heads(card, ROW_MAIN) for lock in m.self_lock if lock.scope != 'OPPONENT_ONLY')
             if has_self_lock:
                 trap_adj -= 1.0
             # 反击陷阱 → +1.0（Spell Speed 3）

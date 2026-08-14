@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_decl
 
 """_cond_detect — 由 acc.py 拆出"""
@@ -24,7 +25,7 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
     """
     prerequisites = []
 
-    for m in C.effect_meta[ROW_MAIN]:
+    for m in effect_heads(C, ROW_MAIN):
         # 类型1：检测GY_HAS_ARCHETYPE_CARDTYPE约束
         if get_trigger_decl(m).trigger_constraint:
             tc = get_trigger_decl(m).trigger_constraint

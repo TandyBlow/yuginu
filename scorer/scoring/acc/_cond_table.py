@@ -2,6 +2,7 @@
 from database.card_db import TYPE_MONSTER, TYPE_SPELL
 import re
 from typing import List, Optional
+from model.card import effect_heads
 from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_SYNCHRO, TYPE_FUSION, TYPE_XYZ, TYPE_RITUAL
 from utils import clamp
@@ -14,7 +15,7 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
     """
     total = 0.0
     combined_text = card.cdesc
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         if m.condition_text:
             combined_text += ' ' + m.condition_text
     def _density(scope_type: str, scope_value: str) -> float:
@@ -230,7 +231,7 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
         total += 2.0
     if re.search(r'只使用通常怪兽作仪式召唤的这张卡', combined_text):
         total += 1.5
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         if (m.conditional_enhancement is not None
                 and m.conditional_enhancement.amplification_condition.condition_type == AmplificationConditionType.MATERIAL_CONDITION):
             P = m.conditional_enhancement.P_amplification_condition_met
