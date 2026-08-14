@@ -9,7 +9,7 @@ from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, Amp
 from utils import clamp
 import re
 from ._cond_table import _calculate_cond_table_penalty
-from ._cond_detect import detect_cost_precondition, detect_cross_card_prerequisites
+from ._cond_detect import detect_cross_card_prerequisites
 from ._isd_small_b import _detect_implicit_zone_condition, tribute_ease
 from ._isd_small_a import has_self_ss
 from ._isd_calc import _calculate_isd
@@ -68,11 +68,6 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
             p_opponent_ss = 0.7  # 默认
             cond_penalty = 2.0 - p_opponent_ss
             base -= cond_penalty
-
-    # P52-FIX-7: cost隐式前置条件检测
-    condition_discount = detect_cost_precondition(card, deck)
-    if condition_discount < 1.0:
-        base *= condition_discount
 
     # §4.1.3: COND隐式条件扣分 (spec line 9010)
     zone_info = _detect_implicit_zone_condition(card)

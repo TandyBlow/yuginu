@@ -65,6 +65,28 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **裁决**：用户确认接受 decl-exclusion 为设计行为——声明原子是卡级声明（经 `model/card/_declaration_access.py` 专门接口读取），不是效果。等价性门 34 处漂移（声明卡 syn/eff/roles 变化，如法理守护者获 GenericMaterialFodder）纳入新基线，不视为回归。
 - **已知边界**：`demand_driven_accessibility_bonus`（ACC 仪式魔法需求）曾靠泛用循环匹配 `RITUAL_SPELL_REQUIRED` 声明的 EXACT_NAME scope（+0.3），decl-exclusion 后该信号丢失。用户裁决"不处理"；如需仪式需求信号，应经 `_declaration_access` 显式接入（未实施，留待）。
 
+## SUMMON_RULE / USE_RESTRICTION 迁为声明原子（2026-08-13）
+
+- **背景**：SUMMON_RULE（Type 1 纯限制）与 USE_RESTRICTION 作为 row1 Effect 存在，靠 ICP 排除列表 / score_card 原子擦除兜底（score_card 擦空其 atoms → 触发丢失）。框架 parser.md:940/4054 已定义 SUMMON_RULE Type 1 → `CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD` 声明原子（ceffects[0]），但代码仍生成 row1 效果（全池 175 个）；USE_RESTRICTION 的声明原子模型未定义（框架留白）。
+- **用户裁决**：SUMMON_RULE 与 USE_RESTRICTION 即声明原子（ceffects[0]），以此排查所有违规设计（消费方从 row1 读取、防御擦除、排除列表）。
+- **迁移内容**：
+  1. `_declaration.py` 新增 `USE_RESTRICTION` 声明原子提取（逐句复用 `detect_trigger`，payload=`UseRestriction{text, duration}`，text 剥离前导条件从句）；扩展 SUMMON_RULE Type 1 正则至全部变体（含 不能从X特殊召唤 / 使用「卡名」 / 召唤不在X不能进行）。
+  2. parser 不再生成 row1 SUMMON_RULE / USE_RESTRICTION 效果（`segment_card` 分区剔除）。
+  3. 动作句召唤规则（解放/除外/送墓/祭品/重叠）全部归 **INHERENT_SUMMON**（Type 2，保留 row1 计分），消除 SUMMON_RULE 吞噬真效果。
+  4. 消费方迁移：acc `_use_restriction_penalty` / syn TO×0.7 读声明原子；eff `extract_summon_rule_text` / ISD `is_summon_rule_self` 只认 INHERENT_SUMMON；`_efficiency` gate 修 SUMMON_RULE-only 漏判 bug。
+  5. 删除防御代码：score_card/iterative 原子擦除、icp 排除列表、各 skip 列表。
+- **行为变化（纳入新基线）**：①动作句召唤规则由 ICP=0 改为 INHERENT_SUMMON 计分（框架对齐，type 2 本就该计）；②`_efficiency` EFF 分母开始计入 INHERENT_SUMMON 召唤成本（原 gate 漏判）；③USE_RESTRICTION 声明原子文本经条件从句剥离，避免素材关键词二次计数（比旧 row1 更准）。
+
+## 灵摆自肃/频率/LOCK 修复（2026-08-14）
+
+- **背景**：灵摆卡三段式（灵摆段/怪兽段）下，灵摆段自肃被前导剥离正则误删、自肃被朴素子串匹配误提为 CANNOT_SPECIAL_SUMMON、灵摆频率句被 `_filter_psct_notes` 整句剥离丢失、灵摆自肃 LOCK 类型误判（字段→ATTRIBUTE）。全量扫描 398 张灵摆卡定位。
+- **裁决**：
+  1. **自肃句=永续效果**（28 张）：灵摆段 `①：自己不是「XX」怪兽不能(灵摆|特殊)召唤。这个效果不会被无效化。` 是 PENDULUM_SCALE_PASSIVE / PASSIVE_CONDITIONAL_SELF_RESTRICTION 效果（§2.4.1.4 / P51-ARCH-2），非前导剥离对象。删除 `_patterns_data_a.py` 两条 `自己...不能(灵摆|特殊)召唤` 前导剥离正则（全库仅命中 28 张灵摆卡，非灵摆 0）。parser.md:1641 P48 记录的"灵摆自肃前导剥离"已删。
+  2. **CANNOT_SPECIAL_SUMMON 排除自肃**（25 张）：`cannot_be_ss` 朴素子串 `"不能特殊召唤" in desc`（2026-08-13 后扫主+灵摆全文）把玩家自肃（"自己不是「XX」怪兽不能特殊召唤" / "这个效果的发动后…不能特殊召唤"）误当"这张卡不能特殊召唤"。排除 `(?:自己不是|这个效果的发动后).{0,40}不能(?:灵摆|特殊)召唤`。框架 parser.md:278 `cannot_be_special_summoned`="这张卡不能特殊召唤"为界。17 张灵摆段 + 8 张主文本自肃不再误挂声明；自肃经裁决 1 恢复为效果 + self_lock 计分。
+  3. **频率句提取**（灵摆 129 张 + 主行 zone-wide 519 张 + 主行编号怪兽 106 张）：分区级卡名频率"这个卡名的/「XX」的[怪兽|灵摆]效果1回合只能使用1次"（HARD_OPT_CARDNAME，key 0 应用于该区域全部效果）+ 编号变体（"②的怪兽/灵摆效果"→HARD_OPT_PER_EFFECT_SELECTIVE / 各能→PER_EFFECT）。框架 §2.4 分区频率在主/灵摆两侧落地；主行卡名频率原被 `_filter_psct_notes` 整句剥离丢失（~519 张），现正确应用。`frequency()` 补 [怪兽|灵摆] 变体（嵌入文本时不再误判 SOFT_OPT）。
+  4. **灵摆自肃 LOCK 类型**：`lock_extractor` 灵摆召唤自肃模式加特化→通用排序，"不是「XX」怪兽不能灵摆召唤"→LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE（-1.0）而非 ATTRIBUTE（-0.8）。多字段（"「影灵衣」怪兽以及「神数」"）仍落通用 ATTRIBUTE（保持既有）。
+- **已知留白（未处理）**：框架 §2.4 `frequency_restrictions: Dict[EffectSourceZone, FrequencyRestriction]` 结构未实现（现以 key 0 区域级 + per-effect 原子近似）。主行"这个卡名的效果1回合只能使用1次"对灵摆卡的灵摆效果是否同样约束（整卡级 vs 分区级）未建模——现按分区各自应用。
+
 ## trigger 触发族 → 每枚举一个原子类型（2026-08-11）
 
 - **决策**：`Effect.trigger_condition`（及触发家族 compound_trigger / alternative_trigger / alt_largest_window_enum / trigger_constraint / trigger_subject / on_targeted_sub_type）迁移为 `Effect.atoms` 里的一个 `TRIGGER_<NAME>` 原子。目标：统一表示、消灭「字段 vs 原子」双轨。用户裁定「统一表示·消灭双轨」+「每枚举一个原子类型」+「折整个触发族」。
@@ -86,6 +108,13 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
   - ACC `detect_cost_precondition` 统一分支：`penalty = Σ |base| × (1 − availability)`，`availability = deckbuilding × gameplay`；`recompute_deckbuilding_availability_from_deck` 扩到 scope 型 cost（`min(1, count/3)`）。删 4 个 per-type 特化分支。
 - **量化影响**（全池 14810 + 7 deck）：ICP 排序 Spearman 0.996、EFF 0.98；7 deck deck_total 排序 base vs A 完全一致；能玩-垃圾 gap +3.3 保留。权重稀释：availability 进 ACC（COND 权重 0.20）后其在 deck_total 的影响力约为旧 ICP 路径的 1/8——用户接受（权重不动）。
 - **已知边界**：正收益 cost 无数据源（`_COST_PENALTIES` 全负，synergy_rebate 只能打折不翻正）；`scope_driven_named_card_requirement`（P56-FIX-4，效果指名卡依赖）独立存活，与 cost availability 有潜在重叠未并。
+
+## cost 归属重迁移·修订：availability 退出 ACC（2026-08-14）
+
+- **背景**：08-12 裁决「② availability 统一进 ACC」（`detect_cost_precondition` 对 COND 做 `penalty = Σ|base|×(1−availability)` 折扣）。用户复审（08-14）判定该模型错误：**付不起 ≠ 成本更大，付不起 = 效果发不出来 = 价值归零**。且 availability 进 ACC（COND 权重 0.20）后影响力被稀释到 ~1/8（08-12 已知边界），语义上也把"cost 质量"错标成"卡片可出性"。
+- **裁决（用户拍板）**：cost 供不起 → EFF 效果归零（`_has_unpayable_cost` 收益闸门），不做成本折扣/加罚。ACC 彻底退出 cost 的事。
+- **落地**：删 `acc/_cond_detect.py:detect_cost_precondition` + `_cond_main` 调用 + `icp/_cost.py:_base_cost_magnitude`；`eff/_efficiency.py` 分子加 `if _has_unpayable_cost(card): raw_benefit_base = 0.0`；`icp/_cost.py` 新增 `_has_unpayable_cost`（deckbuilding_availability == 0 → True）。
+- **语义**：付得起的 cost 照常扣卡差（EFF 分子）；付不起的 cost 使其效果价值归零（EFF=0）；中间态（0.33/0.67）不在此闸门内，留待后续精细化。
 
 ## CHOOSE_ONE 与 SHARED_OPT 统一为互斥组（2026-08-12，commit 7fa2e29）
 

@@ -10,31 +10,6 @@ from utils import clamp
 import re
 from ._cond_util import matches_card_type_str
 from ._search_chain import check_search_chain_feasibility
-from scoring.icp._cost import _base_cost_magnitude
-
-def detect_cost_precondition(card: Card, deck: List[Card]) -> float:
-    """
-    ACC 统一 availability 分支（替代旧 4 个 per-type 特化分支，见 framework/decisions.md）。
-
-    "卡组能否供得起 cost" 由 CostAtom 的 availability（deckbuilding × gameplay）驱动——
-    deckbuilding_availability 在 score_card 前奏里已按 D 实算（指名卡计数 / scope 供给计数）。
-
-    公式: penalty = Σ |base| × (1 − availability)
-    返回: condition_discount ∈ [0.50, 1.0]，越小表示条件越苛刻。
-    """
-    if not deck:
-        return 1.0
-    precondition_penalty = 0.0
-
-    for eff in card.ceffects[ROW_MAIN]:
-        for cost in eff.costs:
-            availability = cost.deckbuilding_availability * cost.gameplay_availability
-            base_mag = abs(_base_cost_magnitude(cost))
-            precondition_penalty += base_mag * (1.0 - availability)
-
-    condition_discount = max(0.50, 1.0 - precondition_penalty)
-    return condition_discount
-
 
 def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List[dict]]:
     """

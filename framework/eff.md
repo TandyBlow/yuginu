@@ -9,14 +9,21 @@
 ## 七、D₅：性价比（Efficiency, EFF）
 
 ```
-# ⚠️ 2026-08-12 归属迁移（decisions.md「cost 归属重迁移」）：cost 已从 ICP 移出——
-# ICP_raw 是纯动作价值（不扣 cost）；cost 卡差在此进分子；availability 归 ACC（§4）。
+# ⚠️ 2026-08-14 归属修订（decisions.md「cost 归属重迁移·修订」）：cost 已从 ICP 移出——
+# ICP_raw 是纯动作价值（不扣 cost）；cost 卡差在此进分子；availability 归 EFF 分子闸门（_has_unpayable_cost）。
 # 因此不再需要「剔除 ICP 中已扣的 cost」这一步。
 
 # cost 卡差 = Σ _calculate_cost_penalty(cost)（去 availability 因子，有符号，多为负）
 cost_advantage = Σ(cost 卡差)   # 见 scoring/icp/_cost.py:_sum_cost_card_advantage
 
 raw_benefit = ICP_raw + cost_advantage   # 净卡差（动作价值 + cost 卡差）
+
+# === 2026-08-14：cost 供不起 → 效果归零（_has_unpayable_cost 收益闸门）===
+# 供不起 ≠ 成本更大，供不起 = 效果发不出来 = 价值归零。
+# 若 C 存在 deckbuilding_availability == 0 的 cost（指名/带 scope cost 在 D 中缺席），
+# raw_benefit_base = 0 → EFF = 0（死卡）。其余 cost（解析期 ≥0.33）不受影响。
+if _has_unpayable_cost(C):
+    raw_benefit_base = 0.0
 
 # 以下成本在分母中体现（ICP 未覆盖的）：
 #   - 自肃惩罚（lock_penalty_normalized）
@@ -39,13 +46,14 @@ for each effect in parsed_C.effects:
 raw_benefit *= delay_discount  # 对包含延迟收益的卡的整体收益打折
 
 raw_cost = 1  # 基础机会成本（1 张卡位）
-    # === 2026-08-12：conditional_cost_penalty（P52-FIX-5）已移除 ===
-    # availability 归 ACC（§4 detect_cost_precondition 统一分支），cost 卡差已进分子，
+    # === 2026-08-14：conditional_cost_penalty（P52-FIX-5）已移除 ===
+    # availability 归 EFF 分子闸门（_has_unpayable_cost），cost 卡差已进分子，
     # EFF 分母不再重复计。旧式 conditional_cost_penalty = Σ(base × (1 - availability_factor)) 废止。
-    # === P50-FIX-4·summon_rule_cost（SUMMON_RULE的成本参与EFF计算）===
-    # SUMMON_RULE中的资源消耗（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"）
-    # 不再被完全排除——其cost纳入EFF分母，反映"出场代价"
-    + (calculate_summon_rule_cost(C, D) if C有SUMMON_RULE且含资源成本 else 0)
+    # === P50-FIX-4·summon_rule_cost（INHERENT_SUMMON的成本参与EFF计算）===
+    # 2026-08-13 迁移：原写 SUMMON_RULE，但含资源消耗的召唤句（如"从手卡·卡组把1只
+    # 「究极宝玉神 虹龙」除外"）属 Type 2 INHERENT_SUMMON（Type 1 SUMMON_RULE 纯限制
+    # 无 cost）。其cost纳入EFF分母，反映"出场代价"
+    + (calculate_summon_rule_cost(C, D) if C有INHERENT_SUMMON且含资源成本 else 0)
     + lock_penalty_normalized  # 来自 4.3 的自肃惩罚，归一化到 0~3
     + (0.5 if C.is_one_time_use else 0)  # 一次性使用机会成本
     + trap_retention_cost  # 陷阱卡手卡留存成本（见下）

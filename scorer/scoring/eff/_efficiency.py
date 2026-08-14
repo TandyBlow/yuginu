@@ -16,7 +16,7 @@ from ._delay import _calculate_delay_discount
 from ._summon_rule import calculate_summon_rule_cost
 from ._retention import (_calculate_tribute_cost, _calculate_trap_retention_cost, _calculate_monster_hand_retention_cost)
 from ._stat_costs import calculate_stat_opportunity_cost, calculate_extra_deck_slot_cost
-from scoring.icp._cost import _sum_cost_card_advantage
+from scoring.icp._cost import _sum_cost_card_advantage, _has_unpayable_cost
 
 def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = None) -> float:
     """计算D₅ EFF (0~10)
@@ -49,6 +49,11 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     cost_advantage = _sum_cost_card_advantage(card)
     raw_benefit_base = icp_raw + cost_advantage
 
+    # 供不起的 cost（指名/带 scope cost 在 D 中缺席，deckbuilding_availability == 0）→ 效果价值归零（死卡）
+    # 语义：付不起 ≠ 成本更大，付不起 = 效果发不出来 = 价值归零，而非"成本折扣/加罚"。
+    if _has_unpayable_cost(card):
+        raw_benefit_base = 0.0
+
     # P13: 延迟收益折现
     delay_discount = _calculate_delay_discount(card)
     raw_benefit = raw_benefit_base * delay_discount
@@ -76,12 +81,16 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     # 基础卡位机会成本
     raw_cost_flat = 1.0
 
-    # 注意：conditional_cost_penalty（P52-FIX-5）已移除——availability 归 ACC，
+    # 注意：conditional_cost_penalty（P52-FIX-5）已移除——availability 归 EFF 分子闸门，
     # cost 卡差已进分子，EFF 分母不再重复计（framework/decisions.md）。
 
-    # P50-FIX-4: summon_rule_cost
+    # P50-FIX-4: summon_rule_cost——只对 Type 2 INHERENT_SUMMON（含玩家动作/cost 的固有自召）
+    # 叠加召唤成本；Type 1 SUMMON_RULE 纯限制声明无 cost，且迁为声明原子后不再出现在 row1。
+    # 2026-08-13 修复：原 gate 只判 SUMMON_RULE、漏 INHERENT_SUMMON，而 calculate_summon_rule_cost
+    # 内部 extract_summon_rule_text 却认 INHERENT_SUMMON——结果 INHERENT_SUMMON 卡的召唤成本
+    # 从未计入 EFF 分母（framework/audit 发现）。迁移后统一判 INHERENT_SUMMON。
     has_summon_rule = any(
-        get_trigger_condition(eff) == TriggerCondition.SUMMON_RULE for eff in card.ceffects[ROW_MAIN]
+        get_trigger_condition(eff) == TriggerCondition.INHERENT_SUMMON for eff in card.ceffects[ROW_MAIN]
     )
     if has_summon_rule:
         raw_cost_flat += calculate_summon_rule_cost(card, deck)
@@ -114,11 +123,10 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
         and card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
         raw_cost_flat += calculate_extra_deck_slot_cost(card)
 
-    # P56-FIX-4: named_card_slot_cost
+    # P56-FIX-4: named_card_slot_cost（保留：进 EFF 分母）
     if deck is not None:
-        from scoring.icp import scope_driven_named_card_requirement
-        scope_named_req = scope_driven_named_card_requirement(card, deck)
-        raw_cost_flat += scope_named_req.get('slot_cost', 0.0)
+        from scoring.icp import named_card_slot_cost
+        raw_cost_flat += named_card_slot_cost(card, deck)
 
     # ========== 5. 总成本 ==========
     total_cost += raw_cost_flat

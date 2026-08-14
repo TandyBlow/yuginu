@@ -25,7 +25,7 @@ from ._search_chain import check_search_chain_feasibility
 
 from ._cond_util import matches_card_type_str
 
-from ._cond_detect import detect_cost_precondition, detect_cross_card_prerequisites
+from ._cond_detect import detect_cross_card_prerequisites
 
 from ._cond_table import _calculate_cond_table_penalty
 

@@ -34,33 +34,11 @@
 
 ## 四、D₂：可出性（Accessibility, ACC）
 
-**P52新增·FIX-7·cost隐式前置条件检测（2026-08-12 统一化）**：
+**cost 供不起 → EFF 效果归零（2026-08-14 修订，推翻 08-12「availability 进 ACC」）**：
 
-ACC 聚合权重见 §4.4（P39-7 定案：`0.30×ISD + 0.30×Searchability + 0.20×Conditions + 0.20×DDA`）。`_calculate_conditions`原本仅处理显式发动条件（CONDITIONAL_IGNITION的场上条件、仪式召唤的仪式魔法需求等）。**2026-08-12 起（decisions.md「cost 归属重迁移」）**：旧的 4 个 per-type 特化分支（COST_SEND_CONTINUOUS_ST 按张数分档 / COST_TRIBUTE / COST_DESTROY_OWN / COST_TRIBUTE_THRESHOLD 按密度分档）被统一分支取代——所有 cost 的 availability（deckbuilding × gameplay）由 `recompute_deckbuilding_availability_from_deck` 按 D 实算（指名卡计数 / scope 供给计数 `min(1, count/3)`），这里只做一次乘法惩罚。availability 信号从 ICP cost 移入此处，EFF 分母不再有 `conditional_cost_penalty`。
+ACC 聚合权重见 §4.4（P39-7 定案：`0.30×ISD + 0.30×Searchability + 0.20×Conditions + 0.20×DDA`）。`_calculate_conditions` 仅处理显式发动条件（CONDITIONAL_IGNITION 的场上条件、跨卡前提依赖等），**不再处理 cost 的 availability**。
 
-```python
-def detect_cost_precondition(C, D):
-    """
-    统一 availability 分支：每个cost的availability（deckbuilding×gameplay）驱动
-    "卡组能否供得起cost"惩罚。penalty = Σ |base| × (1 - availability)。
-    deckbuilding_availability 在 score_card 前奏里已按 D 实算（指名卡/scope 供给计数）。
-    """
-    if not D:
-        return 1.0
-    precondition_penalty = 0.0
-    
-    for each effect in C.effects:
-        for each cost_atom in effect.costs:
-            availability = cost_atom.deckbuilding_availability * cost_atom.gameplay_availability
-            base_mag = abs(_base_cost_magnitude(cost_atom))
-            precondition_penalty += base_mag * (1.0 - availability)
-    
-    # 应用折扣到ACC conditions子维度
-    condition_discount = max(0.50, 1.0 - precondition_penalty)
-    return condition_discount
-```
-
-**板块轰击者的应用（2026-08-12 新口径）**：cost要求"送场上表侧永续魔陷"，若 D 中永续魔陷仅 2 张 → deckbuilding_availability = min(1, 2/3) ≈ 0.67，gameplay ≈ 0.5 → availability ≈ 0.33 → penalty = 2.0 × 0.67 ≈ 1.34 → 折扣 ≈ 0.5（条件难以满足，ACC 下压）。若 D 中 7 张 → availability → ~0.5（gameplay 上限）→ penalty ≈ 1.0 → 折扣 ≈ 0.5（gameplay 本身是真实代价，不再因为供给充足就归零）。
+旧版（08-12）在 COND 里用 `detect_cost_precondition` 对"供不起的 cost"做折扣（`penalty = Σ|base|×(1−availability)`），08-14 判定该模型错误：**付不起 ≠ 成本更大，付不起 = 效果发不出来 = 价值归零**。cost 供不供得起已迁回 EFF——见 eff.md 的 `_has_unpayable_cost` 收益闸门（deckbuilding_availability == 0 → EFF 分子归零），ACC 彻底退出 cost 的事。
 
 ### 4.1 召唤/发动固有难度（ISD）
 
@@ -390,7 +368,7 @@ ISD_summon_rule_self = clamp(
 ```
 
 **summon_rule_cost_feasibility**：
-- 从SUMMON_RULE的cost部分提取资源条件类型：
+- 从INHERENT_SUMMON（Type 2，含资源成本的自召）的cost部分提取资源条件类型（2026-08-13 迁移：原写 SUMMON_RULE，Type 1 纯限制无 cost）：
   - 若cost为COST_TRIBUTE_THRESHOLD（阈值型解放）→ feasibility基于N_expected估算：
     - N_expected ≤ 2 → feasibility=0.90（2只解放容易达成）
     - N_expected ≤ 4 → feasibility=0.55（4只解放难度中高）
@@ -539,7 +517,8 @@ Lv1怪兽的「一对一」「汪分之一机会」等专属检索/特召卡，�
 当SUMMON_RULE的出场条件涉及将特定卡名的卡除外/送墓/解放时（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"），ISD受限于D中是否存在目标卡。此约束是**卡组建设层面的硬约束**——若D中不投入目标卡，C完全无法出场：
 ```
 # === P50-FIX-10 named_card_requirement_ISD_penalty ===
-if C有SUMMON_RULE且SUMMON_RULE涉及指定卡名费用:
+# 2026-08-13 迁移：原写 SUMMON_RULE，指定卡名费用属 Type 2 INHERENT_SUMMON 的 cost 原子
+if C有INHERENT_SUMMON且INHERENT_SUMMON涉及指定卡名费用:
     target_card_name = extract_named_card_from_summon_rule(C)
     target_cards_in_D = [card for card in D if card.name == target_card_name]
     target_count = len(target_cards_in_D)
@@ -730,6 +709,11 @@ def apply_use_restriction_with_xyz_change_exemption(C):
     """
     在ISD计算前检查USE_RESTRICTION是否影响XYZ_CHANGE_PATH。
     若受影响→从XYZ_CHANGE_PATH中豁免该限制。
+    2026-08-13 迁移：代码实现为 no-op——原实现向 row1 USE_RESTRICTION 效果写
+    isd_modifier 豁免标记（'XYZ_CHANGE_EXEMPT'/'BEING_STACKED_BY_XYZ_CHANGE'），
+    但全库无消费方读取（死代码）。USE_RESTRICTION 迁为声明原子后该路径消失。
+    若需启用豁免：应在 ISD 计算期按 _has_xyz_change_path(C) + USE_RESTRICTION
+    声明原子现场判定，而非预写字段。
     """
     for restriction in C.use_restrictions:
         if restriction.type == 'CANNOT_BE_XYZ_MATERIAL' and C.has_xyz_change_path():
@@ -1913,7 +1897,9 @@ else:
 **use_restriction_penalty 计算**（USE_RESTRICTION 独立于 self_lock 的评估）：
 ```
 use_restriction_penalty = 0
-for each effect in parsed_C.effects where trigger_condition == USE_RESTRICTION:
+# 2026-08-13 迁移：USE_RESTRICTION 是 ceffects[0] 声明原子（declaration_atoms_by_type(card, "USE_RESTRICTION")），
+# 不再遍历 row1 Effect。payload = UseRestriction{text, duration}（text 已剥离前导条件从句）。
+for each atom in declaration_atoms_by_type(C, "USE_RESTRICTION"):
     # 提取产物约束条件
     if "不是[种族]·[种族]的[属性]属性的同调召唤不能使用":
         # 约束 = (种族1 OR 种族2) AND 属性
@@ -1925,11 +1911,11 @@ for each effect in parsed_C.effects where trigger_condition == USE_RESTRICTION:
     
     # 与 D 中同调/融合/链接/超量怪兽的冲突程度
     conflict = count_cards_that_cannot_use_C_as_material(D, parsed_C) / max(len(D), 1)
-    use_restriction_penalty += penalty × conflict
+    use_restriction_penalty += penalty × conflict × duration_modifier(atom.duration)
 ```
 
 > **conflict 计数口径（2026-08-13 对齐代码 `scorer/scoring/acc/_use_restriction.py`）**：
-> `count_cards_that_cannot_use_C_as_material(D, parsed_C)` 实现为：统计 D 中（排除 C 自身）带**额外卡组召唤原子**（`SS_FROM_EXTRA_DECK`/`FUSION_SUMMON`/`SYNCHRO_SUMMON`/`XYZ_SUMMON`/`LINK_SUMMON`）且触发非 `SUMMON_RULE`/`INHERENT_SUMMON`/`RITUAL_CONDITION` 的效果的卡数，每卡计一次，除以 `len(D)`。该惩罚原在 ICP（`icp/_core.py`）计入，2026-08-13 迁入 ACC COND（框架定义本就位于本节 §4.3，代码此前实现错位）。
+> `count_cards_that_cannot_use_C_as_material(D, parsed_C)` 实现为：统计 D 中（排除 C 自身）带**额外卡组召唤原子**（`SS_FROM_EXTRA_DECK`/`FUSION_SUMMON`/`SYNCHRO_SUMMON`/`XYZ_SUMMON`/`LINK_SUMMON`）且触发非 `INHERENT_SUMMON`/`RITUAL_CONDITION` 的效果的卡数，每卡计一次，除以 `len(D)`（SUMMON_RULE 已为声明原子，不在此列）。该惩罚原在 ICP（`icp/_core.py`）计入，2026-08-13 迁入 ACC COND（框架定义本就位于本节 §4.3，代码此前实现错位）。
 
 **conflict_ratio 计算**：
 ```

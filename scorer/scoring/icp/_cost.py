@@ -4,7 +4,6 @@ import re
 
 from model.card import (
     Card, CostAtom, ROW_MAIN, ROW_PENDULUM,
-    TriggerCondition, get_trigger_condition,
 )
 
 
@@ -54,17 +53,11 @@ _COST_PENALTIES = {
 }
 
 
-def _base_cost_magnitude(cost: CostAtom) -> float:
-    """§7 P52-FIX-5: cost_effective = 基础惩罚 × 数量（不含 rarity/rebate/availability 调制）
-    供 EFF conditional_cost_penalty = Σ(cost_effective × (1 - availability_factor)) 使用。"""
-    return _COST_PENALTIES.get(cost.type, -0.5) * cost.quantity
-
-
 def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
     """cost 的带符号卡差（card-advantage）——EFF 分子消费。
 
     cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate) × threshold...
-    availability（deckbuilding/gameplay）已移出：供不供得起的信号归 ACC（见 framework/decisions.md）。
+    availability（deckbuilding/gameplay）供不供得起的信号不在此处，由 calculate_efficiency 的 _has_unpayable_cost 收益闸门处理。
     """
     base = _COST_PENALTIES.get(cost.type, -0.5)
     if cost.type == "COST_LP":
@@ -109,21 +102,29 @@ def _sum_cost_card_advantage(card: Card) -> float:
     """EFF 分子 cost 卡差 = Σ signed cost card-advantage（有符号，当前数据多为负）。
 
     与旧 icp_cost_total 同口径：ROW_MAIN + ROW_PENDULUM，跳过声明/召唤规则/自肃限制效果。
-    availability 已归 ACC，此处不含。
+    供不供得起的信号不在此求和，由 calculate_efficiency 的 _has_unpayable_cost 收益闸门处理。
     """
     total = 0.0
+    # 2026-08-13 迁移：排除列表删除——SUMMON_RULE/USE_RESTRICTION/RITUAL_CONDITION/
+    # NAME_TREATED_AS_* 已迁为 ceffects[0] 声明原子，parser 不再生成 row1 效果。
     for eff in card.ceffects[ROW_MAIN] + card.ceffects[ROW_PENDULUM]:
-        if get_trigger_condition(eff) in (
-            TriggerCondition.RITUAL_CONDITION,
-            TriggerCondition.SUMMON_RULE,
-            TriggerCondition.NAME_TREATED_AS_ARCHETYPE,
-            TriggerCondition.NAME_TREATED_AS_SPECIFIC_CARD,
-            TriggerCondition.USE_RESTRICTION,
-        ):
-            continue
         for cost in eff.costs:
             total += _calculate_cost_penalty(cost, card)
     return total
+
+
+def _has_unpayable_cost(card: Card) -> bool:
+    """是否有真正付不起的 cost（指名/带 scope cost 在 D 中缺席 → deckbuilding_availability == 0.0）。
+
+    语义（框架裁决）：付不起 ≠ 成本更大，付不起 = 效果发不出来 = 价值归零。
+    deckbuilding_availability 在 score_card 前奏里已按 D 实算（指名卡计数 / scope 供给计数），
+    仅当所需卡/scope 目标在 D 中 0 张时为 0.0；其余 cost 解析期即 ≥0.33，不受此闸门影响。
+    """
+    for eff in card.ceffects[ROW_MAIN] + card.ceffects[ROW_PENDULUM]:
+        for cost in eff.costs:
+            if cost.deckbuilding_availability <= 0.0:
+                return True
+    return False
 
 
 # ===== 共享资源池竞争（P30 ISSUE-1） =====
