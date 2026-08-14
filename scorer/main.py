@@ -1,4 +1,4 @@
-from model.card import get_trigger_condition
+from model.card import iter_effect_groups
 
 #!/usr/bin/env python3
 """
@@ -85,21 +85,21 @@ def main():
             print(f"    字段={card.carchetypes}")
             if card.cplevel:
                 print(f"    灵摆刻度={card.cplevel}")
-            for eff in card.ceffects[ROW_MAIN]:
-                tc = get_trigger_condition(eff).name if get_trigger_condition(eff) else "?"
+            for m, atoms in iter_effect_groups(card, ROW_MAIN):
+                tc = m.trigger_condition.name if m.trigger_condition else "?"
                 atoms_str = ", ".join(
                     f"{a.type}(v={a.base_value:.1f},q={a.quantity})"
-                    for a in eff.atoms
+                    for a in atoms
                 ) or "无"
-                print(f"    [E{eff.id}] {tc} | {atoms_str}")
+                print(f"    [E{m.id}] {tc} | {atoms_str}")
             # P57-ARCH-1: 显示灵摆效果（ceffects 行2）
-            for eff in card.ceffects[ROW_PENDULUM]:
-                tc = get_trigger_condition(eff).name if get_trigger_condition(eff) else "?"
+            for m, atoms in iter_effect_groups(card, ROW_PENDULUM):
+                tc = m.trigger_condition.name if m.trigger_condition else "?"
                 atoms_str = ", ".join(
                     f"{a.type}(v={a.base_value:.1f},q={a.quantity})"
-                    for a in eff.atoms
+                    for a in atoms
                 ) or "无"
-                print(f"    [P{eff.id}] {tc} | {atoms_str}")
+                print(f"    [P{m.id}] {tc} | {atoms_str}")
     
     # 加载对手卡组
     opponent_decks = []

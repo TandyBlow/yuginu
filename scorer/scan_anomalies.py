@@ -1,4 +1,4 @@
-from model.card import get_trigger_condition
+from model.card import iter_effect_groups
 
 #!/usr/bin/env python3
 """主动排查：全卡池扫描，发现所有解析异常"""
@@ -40,24 +40,24 @@ for row in cur:
         if not card.ceffects[ROW_PENDULUM]:
             anomalies.append((card.cname, card.cid, 'Pendulum text but zero pendulum_effects'))
 
-    for e in card.ceffects[ROW_MAIN]:
-        tc = get_trigger_condition(e).name if get_trigger_condition(e) else 'NONE'
-        
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        tc = m.trigger_condition.name if m.trigger_condition else 'NONE'
+
         # Anomaly 1: Has atoms but UNKNOWN trigger
-        if tc == 'UNKNOWN' and len(e.atoms) > 0:
-            atom_val = sum(abs(a.base_value) for a in e.atoms if a.base_value != 0)
+        if tc == 'UNKNOWN' and len(atoms) > 0:
+            atom_val = sum(abs(a.base_value) for a in atoms if a.base_value != 0)
             if atom_val > 0.5:
-                anomalies.append((card.cname, card.cid, f'UNKNOWN+atoms({atom_val:.1f}): {[a.type for a in e.atoms[:3]]}'))
+                anomalies.append((card.cname, card.cid, f'UNKNOWN+atoms({atom_val:.1f}): {[a.type for a in atoms[:3]]}'))
 
         # Anomaly 2: MONSTER with IGNITION but SS=0
-        if card.ctype & TYPE_MONSTER and tc == 'IGNITION' and e.spell_speed == 0:
+        if card.ctype & TYPE_MONSTER and tc == 'IGNITION' and m.spell_speed == 0:
             anomalies.append((card.cname, card.cid, f'MONSTER IGNITION SS=0'))
 
         # Anomaly 3: Has costs but no atoms (pure cost effect?)
-        if len(e.costs) > 0 and len(e.atoms) == 0:
-            cost_val = sum(abs(c.quantity) for c in e.costs)
+        if len(m.costs) > 0 and len(atoms) == 0:
+            cost_val = sum(abs(c.quantity) for c in m.costs)
             if cost_val > 0:
-                anomalies.append((card.cname, card.cid, f'Costs but no atoms: {[c.type for c in e.costs]}'))
+                anomalies.append((card.cname, card.cid, f'Costs but no atoms: {[c.type for c in m.costs]}'))
 
         # Anomaly 4: Pendulum card with meaningful pendulum text but no pendulum_effects
         if card.ctype & TYPE_PENDULUM and len(pend_text) > 10:
@@ -65,7 +65,7 @@ for row in cur:
                 anomalies.append((card.cname, card.cid, f'Pendulum text but zero pendulum_effects'))
 
         # Anomaly 5: Trap with SS=1 (should usually be 2)
-        if card.ctype & TYPE_TRAP and e.spell_speed == 1:
+        if card.ctype & TYPE_TRAP and m.spell_speed == 1:
             if tc not in ('IGNITION', 'UNKNOWN'):
                 anomalies.append((card.cname, card.cid, f'TRAP SS=1 TC={tc}'))
 

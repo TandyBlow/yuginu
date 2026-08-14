@@ -25,7 +25,7 @@ if sys.stdout.encoding != 'utf-8':
 from database.card_db import CardDatabase, determine_monster_type, TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from parser.text_parser import segment_card
 
-from model.card import get_trigger_condition, TriggerCondition, ROW_MAIN
+from model.card import iter_effect_groups, TriggerCondition, ROW_MAIN
 from scoring.icp import calculate_icp
 from scoring.acc import calculate_acc
 from scoring.syn import calculate_syn, classify_roles_full
@@ -70,9 +70,9 @@ def select_sample(db):
 
 def score_one(card, deck, opponent):
     """复刻 aggregator.score_card 的前奏, 捕获五维全精度原值。card 必须是新鲜对象。"""
-    for effect in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(effect) == TriggerCondition.SUMMON_RULE:
-            effect.atoms = []
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        if m.trigger_condition == TriggerCondition.SUMMON_RULE:
+            atoms.clear()  # 声明效果（SUMMON_RULE）清零：不进 ICP
     icp = calculate_icp(card, deck)
     acc = calculate_acc(card, deck)
     syn = calculate_syn(card, deck)
