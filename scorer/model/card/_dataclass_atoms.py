@@ -84,6 +84,11 @@ class AtomEffect:
     is_meta: bool = False
     # SHARED_OPT：共享使用次数的效果 index 列表（如 [1,2] 表示效果①②共享一次使用）
     shared_effect_ids: list[int] = field(default_factory=list)
+    # 2026-08-14: 所属效果标签 + 效果内序号——原子自带归属与前后顺序，便于理解与归类。
+    # 由 atomize_effect 末尾统一标注：effect_id=所属 Effect.id（声明原子=0），seq=效果内 0 起。
+    # 增量元信息，不改打分语义；-1=未标注（非 parser 产出路径）。
+    effect_id: int = -1
+    seq: int = -1
 
 
 @dataclass

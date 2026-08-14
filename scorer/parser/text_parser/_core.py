@@ -123,6 +123,9 @@ def segment_card(card: Card) -> Card:
     # decl_eff 不经 atomize_effect 同步，手动补触发原子；纯函数构造副本
     decl_eff = _replace_effect(decl_eff, _trigger_condition=TriggerCondition.RITUAL_CONDITION)
     decl_eff = _replace_effect(decl_eff, atoms=decl_eff.atoms + [_build_trigger_atom(decl_eff)])
+    for i, a in enumerate(decl_eff.atoms):
+        a.effect_id = 0  # 卡级声明原子归声明效果（含手动补的触发原子）
+        a.seq = i
 
     # 解析结果写回复制体并返回（外部 card 不受影响）。
     card.ceffects = [[decl_eff], main_text_effects, pendulum_effects]
@@ -217,6 +220,17 @@ def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect
     decl_atoms = []
     if material_req is not None:
         decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=material_req))
+
+    # 所属效果标签 + 效果内序号：原子自带归属/顺序（便于理解前后关系与归类）。
+    # 声明原子归声明效果（effect_id=0）；效果原子归各自 Effect.id，seq 为效果内 0 起。
+    for eff in new_effects:
+        for i, a in enumerate(eff.atoms):
+            a.effect_id = eff.id
+            a.seq = i
+    for i, a in enumerate(decl_atoms):
+        a.effect_id = 0
+        a.seq = i
+
     return decl_atoms, new_effects
 
 
