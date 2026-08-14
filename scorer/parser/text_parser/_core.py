@@ -3,13 +3,14 @@ import os
 import re
 from typing import Dict, List
 from model.card import (
-    Card, Effect, TriggerCondition, get_trigger_condition,
+    Card, Effect, TriggerCondition, get_trigger_condition, get_trigger_decl,
     FrequencyRestriction, ActivationSource, AtomEffect, TriggerDecl, MetaEffectType,
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
     ScopeCondition,
     SummonMaterialCondition,
     RelationalConstraint, RelationalConstraintType,
+    EffectMeta,
 )
 
 from parser.trigger_detector import (
@@ -46,6 +47,45 @@ T = TriggerCondition  # shorthand
 
 
 # ===== 效果文本分段（入口） =====
+
+
+def _effect_to_meta(eff: Effect) -> EffectMeta:
+    """从 Effect 提取 EffectMeta（原子平铺后承载效果级字段；trigger 从 TRIGGER 原子去归一化）。"""
+    return EffectMeta(
+        id=eff.id,
+        condition_text=eff.condition_text,
+        cost_text=eff.cost_text,
+        effect_text=eff.effect_text,
+        optional_effect_text=eff.optional_effect_text,
+        is_mandatory=eff.is_mandatory,
+        is_quick_effect=eff.is_quick_effect,
+        spell_speed=eff.spell_speed,
+        timing_word=eff.timing_word,
+        targets_how=eff.targets_how,
+        is_one_time_use=eff.is_one_time_use,
+        triggered_passive=eff.triggered_passive,
+        self_lock=eff.self_lock,
+        summon_origin_requirement=eff.summon_origin_requirement,
+        summon_material_condition=eff.summon_material_condition,
+        costs=eff.costs,
+        activation_source=eff.activation_source,
+        conditional_amplification=eff.conditional_amplification,
+        conditional_enhancement=eff.conditional_enhancement,
+        amplification_original_text=eff.amplification_original_text,
+        aggregation_mode=eff.aggregation_mode,
+        passive_zone=eff.passive_zone,
+        is_negation_immune=eff.is_negation_immune,
+        conditional_effect_grant=eff.conditional_effect_grant,
+        no_sequential_discount=eff.no_sequential_discount,
+        restriction_duration=eff.restriction_duration,
+        isd_modifier=eff.isd_modifier,
+        conditional_groups=eff.conditional_groups,
+        has_activation_state_condition=eff.has_activation_state_condition,
+        optional_alt_cost=eff.optional_alt_cost,
+        conditional_choice_upgrade=eff.conditional_choice_upgrade,
+        trigger_condition=get_trigger_condition(eff),
+        trigger_decl=get_trigger_decl(eff),
+    )
 
 
 def segment_card(card: Card) -> Card:
@@ -129,6 +169,12 @@ def segment_card(card: Card) -> Card:
 
     # 解析结果写回复制体并返回（外部 card 不受影响）。
     card.ceffects = [[decl_eff], main_text_effects, pendulum_effects]
+    # 效果组元数据（与 ceffects 行对齐；Phase 3 消费方经 _effect_access 读）
+    card.effect_meta = [
+        [_effect_to_meta(decl_eff)],
+        [_effect_to_meta(e) for e in main_text_effects],
+        [_effect_to_meta(e) for e in pendulum_effects],
+    ]
     return card
 
 

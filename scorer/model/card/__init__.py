@@ -27,6 +27,8 @@ from ._dataclass_effects import ConditionalEffectGrant, OptionalAlternativeActiv
 
 from ._dataclass_material import SummonMaterialCondition, MaterialRequirement
 
+from ._dataclass_meta import EffectMeta
+
 from ._dataclass_card import NamedCardDependencyProfile, Card, LoopEdge, ClosedLoop, ROW_DECLARATION, ROW_MAIN, ROW_PENDULUM
 
 from ._declaration_access import declaration_atoms_by_type, has_declaration, declaration_names, declaration_first_name, declaration_pairs, declaration_payload, material_requirement
