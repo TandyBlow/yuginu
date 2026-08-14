@@ -2,6 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from utils import clamp
+from model.card import effect_heads
 from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
 import re
 
@@ -20,7 +21,7 @@ def summon_rule_cost_feasibility(card: Card, deck: list[Card] | None = None) -> 
     - 文本型（无具体数值）→ feasibility=0.50
     """
     worst = 1.0
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         for cost in m.costs:
             if cost.type == "COST_TRIBUTE_THRESHOLD" and cost.threshold_converge is not None:
                 tc = cost.threshold_converge

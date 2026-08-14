@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """isd_extensions.grave — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
@@ -100,7 +101,7 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
                 )
                 has_self_banish_cost = any(
                     c.type in ('COST_BANISH_SELF', 'COST_BANISH_SELF_FROM_FIELD', 'COST_BANISH_SELF_FROM_GY')
-                    for m2 in card.effect_meta[ROW_MAIN] for c in m2.costs
+                    for m2 in effect_heads(card, ROW_MAIN) for c in m2.costs
                 )
                 if has_destroy_sub_banish_self or has_self_banish_cost:
                     banished_isd = min(10.0, banished_isd * 1.5)

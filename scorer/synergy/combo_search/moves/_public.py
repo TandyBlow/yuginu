@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_public — 由 moves.py 拆出"""
@@ -63,7 +64,7 @@ def generate_legal_moves(state: GameState, card_db=None) -> List[Tuple[str, str]
                         moves.append((f"{card_name} 检索 {target_name}", str(target_id)))
 
         # 3. 启动连锁中的效果（场上怪兽的起动效果）
-        for m in card.effect_meta[ROW_MAIN]:
+        for m in effect_heads(card, ROW_MAIN):
             if m.trigger_condition == TriggerCondition.IGNITION and card_name in state.field:
                 if can_pay_cost(state, m.costs):
                     moves.append((f"{card_name} 发动起动效果", str(card.cid)))

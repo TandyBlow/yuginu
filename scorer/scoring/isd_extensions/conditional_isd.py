@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """isd_extensions.conditional_isd — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
@@ -34,7 +35,7 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
     conditional_isd_value = base_isd
     p_condition_met = 0.0
 
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         if get_trigger_condition(m) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
             has_conditional_bypass = True
 

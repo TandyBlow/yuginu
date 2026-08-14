@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """entrypoint — 由 coherence.py 拆出"""
@@ -78,7 +79,7 @@ def _check_normal_summon_competition(deck: List[Card]) -> Tuple[float, dict]:
         )
         has_ignition_hand = any(
             get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND
-            for m in c.effect_meta[ROW_MAIN]
+            for m in effect_heads(c, ROW_MAIN)
         )
         if has_self_ss or has_ignition_hand:
             free_monsters.append(c.cname)

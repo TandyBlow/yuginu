@@ -1,6 +1,7 @@
 """isd_extensions.gy_path — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
+from model.card import effect_heads
 from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_MONSTER, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_TUNER
 import re
@@ -162,7 +163,7 @@ def two_stage_gy_banish_isd(card: Card, deck: list[Card], base_isd: float) -> fl
     # 检测是否有效果从GY/BANISH发动的
     has_gy_banish_activation = any(
         m.activation_source in (ActivationSource.GY, ActivationSource.BANISH)
-        for m in card.effect_meta[ROW_MAIN]
+        for m in effect_heads(card, ROW_MAIN)
     )
     if not has_gy_banish_activation:
         return base_isd

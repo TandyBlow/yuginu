@@ -3,6 +3,7 @@
 from typing import Optional, List
 from dataclasses import dataclass, field
 
+from model.card import effect_heads
 from model.card import Card, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_CONTINUOUS, TYPE_EQUIP, TYPE_FIELD, TYPE_PENDULUM
 from utils import clamp
@@ -120,7 +121,7 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
                     match = check_ti_match(atom, other, source_card=c)
                     if not match or match.discount < 0.44:
                         continue
-                    for o_m in other.effect_meta[ROW_MAIN]:
+                    for o_m in effect_heads(other, ROW_MAIN):
                         tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
                         if tc_name.startswith("ON_"):
                             break
@@ -156,7 +157,7 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
                 for other in deck:
                     if other.cname == c.cname:
                         continue
-                    for o_m in other.effect_meta[ROW_MAIN]:
+                    for o_m in effect_heads(other, ROW_MAIN):
                         tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
                         if tc_name == sp_event or tc_name == "ON_ANY":
                             from scoring.syn._ti_matching import _get_listener_specificity_discount
@@ -262,7 +263,7 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                         continue
                     # 额外守卫：只匹配监听型触发条件(ON_*)，排除 IGNITION/PASSIVE 等非监听型
                     # IGNITION/PASSIVE get inherent=0.5 default→pass filter but aren't listeners
-                    for o_m in other.effect_meta[ROW_MAIN]:
+                    for o_m in effect_heads(other, ROW_MAIN):
                         tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
                         if tc_name.startswith("ON_"):
                             break
@@ -311,7 +312,7 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                 for other in deck:
                     if other.cname == c.cname:
                         continue
-                    for o_m in other.effect_meta[ROW_MAIN]:
+                    for o_m in effect_heads(other, ROW_MAIN):
                         tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
                         if tc_name == sp_event or tc_name == "ON_ANY":
                             # 跟主怪兽段一样的 listener_specificity 过滤

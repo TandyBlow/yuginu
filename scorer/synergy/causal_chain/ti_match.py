@@ -3,6 +3,7 @@
 from typing import Optional, List
 from dataclasses import dataclass, field
 
+from model.card import effect_heads
 from model.card import Card, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN, iter_effect_groups
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
@@ -46,7 +47,7 @@ def check_ti_match(atom: AtomEffect, other_card: Card, source_card: Optional[Car
         return TiMatchResult(is_match=False, probability=0.0)
 
     for event in events:
-        for m in other_card.effect_meta[ROW_MAIN]:
+        for m in effect_heads(other_card, ROW_MAIN):
             tc_name = m.trigger_condition.name if hasattr(m.trigger_condition, 'name') else ""
             if tc_name == event:
                 # §2.4.2 / §5.9.2 TRIGGER_SOURCE_SCOPE：触发源卡C须满足X的scope约束

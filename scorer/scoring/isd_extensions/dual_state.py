@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """isd_extensions.dual_state — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
@@ -134,7 +135,7 @@ def union_equip_state_vul(card: Card, deck: list[Card]) -> float:
     # 装备态: 免疫战斗破坏
     has_equip_ability = any(
         re.search(r"(?:当作装备卡|给.*装备|可以装备)", m.effect_text)
-        for m in card.effect_meta[ROW_MAIN]
+        for m in effect_heads(card, ROW_MAIN)
     )
     if has_equip_ability:
         vul_bonus += 0.5  # 战斗免疫
@@ -143,7 +144,7 @@ def union_equip_state_vul(card: Card, deck: list[Card]) -> float:
     # 代破能力
     has_substitute = any(
         get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE
-        for m in card.effect_meta[ROW_MAIN]
+        for m in effect_heads(card, ROW_MAIN)
     )
     if has_substitute:
         vul_bonus += 0.8  # 代破 = 双倍生存

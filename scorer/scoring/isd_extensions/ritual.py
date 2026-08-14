@@ -2,6 +2,7 @@
 
 from database.card_db import TYPE_SPELL
 from utils import clamp
+from model.card import effect_heads
 from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_RITUAL
 import re
@@ -112,7 +113,7 @@ def ritual_source_restriction_multiplier(card: Card) -> float:
     has_field_only = any(
         "只有场上" in (m.condition_text + m.effect_text) or
         re.search(r"只用自己场上", (m.condition_text + m.effect_text))
-        for m in card.effect_meta[ROW_MAIN]
+        for m in effect_heads(card, ROW_MAIN)
     )
     if has_field_only:
         return 0.85  # spec: ISD额外×0.85

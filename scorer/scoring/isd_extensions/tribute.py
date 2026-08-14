@@ -2,6 +2,7 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_SPELL
 from utils import clamp
+from model.card import effect_heads
 from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN
 import re
 
@@ -44,7 +45,7 @@ def tribute_accessibility_by_atk_def(card: Card, deck: list[Card]) -> float:
     # 估算所需总ATK+DEF阈值（默认10000，参考万物创世龙示例）
     # 若card有COST_TRIBUTE_THRESHOLD，取其threshold_value
     threshold = 10000  # 默认阈值
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         for cost in m.costs:
             if cost.type == "COST_TRIBUTE_THRESHOLD" and cost.threshold_converge is not None:
                 threshold = max(threshold, cost.threshold_converge.threshold_value)

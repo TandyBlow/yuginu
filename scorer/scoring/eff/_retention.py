@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition, get_trigger_decl, iter_effect_groups
 
 """_retention — 由 scoring/eff.py 拆出"""
@@ -72,7 +73,7 @@ def _calculate_trap_retention_cost(card: Card) -> float:
     if not (card.ctype & TYPE_TRAP):
         return 0.0
     cost = 0.3  # 基础留存成本
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         tc = get_trigger_condition(m)
         if tc == TriggerCondition.ON_DAMAGE_STEP:
             cost += 0.2
@@ -86,7 +87,7 @@ def _calculate_trap_retention_cost(card: Card) -> float:
         cost *= 0.3
     # "可以从手卡发动"→不留存期
     has_hand_trap = any(
-        '可以从手卡' in (m.effect_text or '') for m in card.effect_meta[ROW_MAIN]
+        '可以从手卡' in (m.effect_text or '') for m in effect_heads(card, ROW_MAIN)
     )
     if has_hand_trap:
         cost = 0.0
@@ -101,7 +102,7 @@ def _calculate_monster_hand_retention_cost(card: Card) -> float:
     if not (card.ctype & TYPE_MONSTER):
         return 0.0
     cost = 0.0
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         tc = get_trigger_condition(m)
         if tc in {
             TriggerCondition.ON_RITUAL_SUMMON,

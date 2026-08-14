@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """isd_extensions.xyz_change — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
@@ -66,7 +67,7 @@ def xyz_change_path_bonus(card: Card, deck: list[Card]) -> float:
 def counter_atk_estimate(card: Card, deck: list[Card]) -> float:
     has_counter_atk = any(
         re.search(r'攻击力.*指示物', m.effect_text)
-        for m in card.effect_meta[ROW_MAIN]
+        for m in effect_heads(card, ROW_MAIN)
     )
     if not has_counter_atk: return 0.0
     # 期望3个指示物 × 典型每指示物300ATK = 900额外ATK
