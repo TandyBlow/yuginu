@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_shared_resource — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
@@ -93,7 +94,7 @@ def _shared_resource_penalty(card: Card) -> float:
             return 0.2 * len(eff_ids)
 
     # P47-FIX-5: 代破自愿牺牲 VUL 反向修正
-    has_sub = any(get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE for m in card.effect_meta[ROW_MAIN])
+    has_sub = any(get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE for m in effect_heads(card, ROW_MAIN))
     if has_sub:
         return -0.3  # 代破可主动牺牲→VUL改善（不脆弱）
 

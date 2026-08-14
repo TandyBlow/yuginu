@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_cost_as_effect_detect — 由 _frequency.py 二次拆出"""
@@ -52,7 +53,7 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
         for other in deck:
             if other.cname == card.cname:
                 continue
-            for om in other.effect_meta[ROW_MAIN]:
+            for om in effect_heads(other, ROW_MAIN):
                 tc_name = get_trigger_condition(om).name if hasattr(get_trigger_condition(om), "name") else ""
                 if tc_name in cost_trigger_conditions:
                     # 额外检查scope匹配（cost_event的target_scope）

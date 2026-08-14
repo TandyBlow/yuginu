@@ -1,6 +1,7 @@
 """_self_lock — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 
+from model.card import effect_heads
 from model.card import (
     Card, ROW_MAIN,
 )
@@ -30,7 +31,7 @@ def _apply_self_lock_penalty(card: Card) -> float:
     零行为变更。OPPONENT_ONLY scope 的 LOCK 是正面封锁, 跳过。
     """
     total = 0.0
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         for lock in m.self_lock:
             # §4.3.0.3: OPPONENT_ONLY scope的LOCK是正面封锁（非自肃），跳过扣分
             if lock.scope == 'OPPONENT_ONLY':

@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_self_destruct — 由 _restriction.py 二次拆出"""
@@ -28,7 +29,7 @@ def _post_success_self_destruct_cost(card: Card) -> float:
                     # 检查自身墓地触发效果（补偿）
                     has_gy_compensation = any(
                         get_trigger_condition(m).name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
-                        for m in card.effect_meta[ROW_MAIN]
+                        for m in effect_heads(card, ROW_MAIN)
                     )
                     if has_gy_compensation:
                         base *= 0.75  # designed_synergy_discount

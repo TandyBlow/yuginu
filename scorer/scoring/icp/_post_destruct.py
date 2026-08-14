@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_post_destruct — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
@@ -13,7 +14,7 @@ def _check_post_destruct_synergy(card: Card, atom: AtomEffect) -> bool:
     """检查自毁后自身其他效果可否再利用该状态
     若有墓地效果/除外区触发等→designed_synergy
     """
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else ""
         if tc_name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_BANISHED", "ON_LEAVE_FIELD"):
             return True

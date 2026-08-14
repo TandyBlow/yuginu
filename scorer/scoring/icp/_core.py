@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_core — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
@@ -130,7 +131,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     if _slot_limits:
         for archetype, limit in _slot_limits.items():
             # 若为TriggerCondition指定了字段限制，据此计算惩罚
-            for m in card.effect_meta[ROW_MAIN]:
+            for m in effect_heads(card, ROW_MAIN):
                 if get_trigger_condition(m) == TriggerCondition.FIELD_ARCHETYPE_LIMIT:
                     penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
                     penalty += (limit - 1) * 0.5  # limit≥1时递增
@@ -143,14 +144,14 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
                 # 不依赖trigger_condition，因含「才能发动」的卡其触发条件为IGNITION而非NAME_ON_FIELD_LIMIT
                 _is_name_limit = any(
                     get_trigger_condition(m) == TriggerCondition.NAME_ON_FIELD_LIMIT
-                    for m in card.effect_meta[ROW_MAIN]
+                    for m in effect_heads(card, ROW_MAIN)
                 ) or archetype == card.cname
                 if not _is_name_limit:
                     penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
                     penalty += (limit - 1) * 0.5
                     total += penalty
         # 检查是否有NAME_ON_FIELD_LIMIT效果
-        for m in card.effect_meta[ROW_MAIN]:
+        for m in effect_heads(card, ROW_MAIN):
             if get_trigger_condition(m) == TriggerCondition.NAME_ON_FIELD_LIMIT:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
                 break
@@ -158,7 +159,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
             # P??-FIX: 无NAME_ON_FIELD_LIMIT效果时，检查field_slot_limits是否含自名（如「才能发动」卡）
             if _slot_limits and card.cname in _slot_limits:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
-        for m in card.effect_meta[ROW_MAIN]:
+        for m in effect_heads(card, ROW_MAIN):
             if get_trigger_condition(m) == TriggerCondition.CARD_TYPE_ON_FIELD_LIMIT:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('CARD_TYPE_ON_FIELD_LIMIT', -2.0)
                 break
