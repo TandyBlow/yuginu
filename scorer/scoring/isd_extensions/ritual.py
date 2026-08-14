@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_SPELL
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_RITUAL
 import re
 

@@ -4,7 +4,7 @@ from model.card import get_trigger_condition
 
 from utils import clamp
 
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_names, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_names, ROW_MAIN, iter_effect_groups
 import re
 
 def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:

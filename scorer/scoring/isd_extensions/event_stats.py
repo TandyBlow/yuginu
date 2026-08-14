@@ -1,7 +1,7 @@
 """isd_extensions.event_stats — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
 import re
 
 def poisson_cdf(k: int, lambda_: float) -> float:

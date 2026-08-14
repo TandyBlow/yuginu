@@ -5,7 +5,7 @@ from model.card import get_trigger_condition
 from math import comb
 import re
 
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
 from database.card_db import TYPE_NORMAL
 from utils import clamp
 

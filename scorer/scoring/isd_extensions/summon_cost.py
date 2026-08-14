@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
 import re
 
 def summon_rule_cost_feasibility(card: Card, deck: list[Card] | None = None) -> float:

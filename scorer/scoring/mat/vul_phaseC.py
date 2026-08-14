@@ -6,7 +6,7 @@ from database.card_db import TYPE_MONSTER
 from math import comb
 import re
 
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
 from utils import clamp
 
 def _vul_phaseC1(card, opp, profile, ctx, score):

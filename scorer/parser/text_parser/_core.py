@@ -167,9 +167,13 @@ def segment_card(card: Card) -> Card:
         a.effect_id = 0  # 卡级声明原子归声明效果（含手动补的触发原子）
         a.seq = i
 
-    # 解析结果写回复制体并返回（外部 card 不受影响）。
-    card.ceffects = [[decl_eff], main_text_effects, pendulum_effects]
-    # 效果组元数据（与 ceffects 行对齐；Phase 3 消费方经 _effect_access 读）
+    # Phase 4 原子平铺：ceffects 行 = 平铺 AtomEffect（effect_id/seq 归组，效果顺序单调）；
+    # 效果级字段进 effect_meta（与组对齐）。消费方一律经 _effect_access 读，不再有 Effect 暴露。
+    card.ceffects = [
+        decl_eff.atoms,                        # 声明行：平铺声明原子（effect_id=0）
+        [a for eff in main_text_effects for a in eff.atoms],
+        [a for eff in pendulum_effects for a in eff.atoms],
+    ]
     card.effect_meta = [
         [_effect_to_meta(decl_eff)],
         [_effect_to_meta(e) for e in main_text_effects],

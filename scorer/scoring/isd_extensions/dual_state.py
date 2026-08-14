@@ -5,7 +5,7 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER, TYPE_GEMINI, TYPE_UNION, TYPE_TRAP_MONSTER
 from utils import clamp
 
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_RITUAL
 import re
 

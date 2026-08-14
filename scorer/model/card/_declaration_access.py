@@ -12,16 +12,9 @@ from ._enums_trigger import TriggerCondition
 from ._dataclass_card import ROW_DECLARATION
 
 
-def _declaration_effect(card):
-    """定位卡级声明 Effect：ceffects[0][0]（行0=效果外原子，恒一列）。未解析卡行0为空→None。"""
-    if card.ceffects[ROW_DECLARATION]:
-        return card.ceffects[ROW_DECLARATION][0]
-    return None
-
-
 def _declaration_atoms(card) -> list[AtomEffect]:
-    eff = _declaration_effect(card)
-    return eff.atoms if eff is not None else []
+    """声明行原子（Phase 4 平铺：行0 直接是平铺声明原子，effect_id=0）。未解析卡行0为空→[]。"""
+    return list(card.ceffects[ROW_DECLARATION])
 
 
 def declaration_atoms_by_type(card, *types: str) -> list[AtomEffect]:

@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition
+from model.card import Card, TriggerCondition
 from utils import clamp
 
 from ._common import _profile_opponent

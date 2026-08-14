@@ -23,7 +23,7 @@ if sys.stdout.encoding != 'utf-8':
 
 from database.card_db import CardDatabase, determine_monster_type, TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from parser.text_parser import segment_card
-from model.card import get_trigger_condition
+from model.card import iter_effect_groups
 
 CDB = os.path.join(SCORER, 'cards.cdb')
 STRINGS = os.path.join(ROOT, 'strings.conf')
@@ -54,24 +54,23 @@ def select_sample(db):
 
 
 def shape_one(card):
-    """dump 卡 ceffects 结构形状（Effect 结构版，Phase 4 前基准）。"""
+    """dump 卡 ceffects 结构形状（Phase 4 平铺版：iter_effect_groups 分组 + meta 字段）。"""
     rows = []
-    for row_idx, row in enumerate(card.ceffects):
+    for row_idx in range(len(card.ceffects)):
         groups = []
-        for eff in row:
-            tc = get_trigger_condition(eff)
+        for m, atoms in iter_effect_groups(card, row_idx):
             groups.append({
-                'effect_id': eff.id,
-                'atoms': [a.type for a in eff.atoms],
-                'atom_effect_ids': [a.effect_id for a in eff.atoms],
-                'atom_seqs': [a.seq for a in eff.atoms],
-                'trigger': tc.name if tc else None,
-                'spell_speed': eff.spell_speed,
-                'is_mandatory': eff.is_mandatory,
-                'condition_text': eff.condition_text,
-                'cost_text': eff.cost_text,
-                'effect_text': eff.effect_text,
-                'costs': len(eff.costs),
+                'effect_id': m.id,
+                'atoms': [a.type for a in atoms],
+                'atom_effect_ids': [a.effect_id for a in atoms],
+                'atom_seqs': [a.seq for a in atoms],
+                'trigger': m.trigger_condition.name if m.trigger_condition else None,
+                'spell_speed': m.spell_speed,
+                'is_mandatory': m.is_mandatory,
+                'condition_text': m.condition_text,
+                'cost_text': m.cost_text,
+                'effect_text': m.effect_text,
+                'costs': len(m.costs),
             })
         rows.append({'row': row_idx, 'n_groups': len(groups), 'groups': groups})
     return rows

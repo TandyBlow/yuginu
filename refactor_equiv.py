@@ -70,9 +70,10 @@ def select_sample(db):
 
 def score_one(card, deck, opponent):
     """复刻 aggregator.score_card 的前奏, 捕获五维全精度原值。card 必须是新鲜对象。"""
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        if m.trigger_condition == TriggerCondition.SUMMON_RULE:
-            atoms.clear()  # 声明效果（SUMMON_RULE）清零：不进 ICP
+    # 移除 SUMMON_RULE 组原子（声明效果不进 ICP）。平铺行按 effect_id 过滤。
+    _sr_ids = {m.id for m in card.effect_meta[ROW_MAIN] if m.trigger_condition == TriggerCondition.SUMMON_RULE}
+    if _sr_ids:
+        card.ceffects[ROW_MAIN] = [a for a in card.ceffects[ROW_MAIN] if a.effect_id not in _sr_ids]
     icp = calculate_icp(card, deck)
     acc = calculate_acc(card, deck)
     syn = calculate_syn(card, deck)

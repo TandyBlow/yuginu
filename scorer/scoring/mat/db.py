@@ -6,7 +6,7 @@ from database.card_db import TYPE_TRAP
 from math import comb
 import re
 
-from model.card import Card, Effect, TriggerCondition, declaration_first_name, ROW_MAIN, ROW_PENDULUM, iter_effect_groups, all_atoms
+from model.card import Card, TriggerCondition, declaration_first_name, ROW_MAIN, ROW_PENDULUM, iter_effect_groups, all_atoms
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
                               TYPE_COUNTER)

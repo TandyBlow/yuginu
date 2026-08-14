@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_SPIRIT
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner
 import re
 
 def calculate_tribute_feasibility(required_level: int, deck: list[Card]) -> float:

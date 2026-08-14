@@ -5,7 +5,7 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER
 from utils import clamp
 
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
 import re
 
 from .event_stats import _count_event_producers_in_D, _P_EVENT_MAP_SPEC

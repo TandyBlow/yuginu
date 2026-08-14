@@ -3,7 +3,7 @@
 from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN, all_atoms
+from model.card import Card, TriggerCondition, ROW_MAIN, all_atoms
 from database.card_db import TYPE_COUNTER
 from utils import clamp
 

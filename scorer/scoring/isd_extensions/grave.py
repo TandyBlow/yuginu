@@ -4,7 +4,7 @@ from model.card import get_trigger_condition
 
 from utils import clamp
 
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
 import re
 
 def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:

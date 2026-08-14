@@ -4,7 +4,7 @@ from model.card import get_trigger_condition
 
 from utils import clamp
 
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
 import re
 
 from .event_stats import poisson_cdf
