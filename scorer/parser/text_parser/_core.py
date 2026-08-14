@@ -52,7 +52,7 @@ def segment_card(card: Card) -> Card:
     """主入口：将卡片效果文本分段并解析为 Effect 对象。
 
     复制传入的 card（copy.copy 新对象），解析结果写回复制体并返回；外部 card 不受影响。
-    填充 cdesc/cpend/frequency_restriction_source/ceffects。
+    填充 cdesc/cpend/ceffects。
 
     文本分派（灵摆/通常判定用类型位 TYPE_PENDULUM/TYPE_NORMAL，不依赖 cplevel 刻度值）：
       灵摆效果怪兽：主效果=desc 剥灵摆段，灵摆效果=desc 内嵌段
@@ -83,10 +83,8 @@ def segment_card(card: Card) -> Card:
 
     # 主/灵摆各一次统一解析：完整文本 → (声明原子, 效果Effects, 卡名频率)。
     # 声明识别（素材/频率/前导/卡名频率）在 atomize_effect 内部完成，不单独拆 main_req/main_opts。
-    main_decl, main_effects, main_freq = atomize_effect(card, text)
-    pend_decl, pend_effects, pend_freq = atomize_effect(card, pend_text)
-    if pend_freq:
-        main_freq = pend_freq  # 灵摆区卡名频率覆盖主区（保持后写覆盖语义）
+    main_decl, main_effects = atomize_effect(card, text)
+    pend_decl, pend_effects = atomize_effect(card, pend_text)
 
     # 4 段：主声明/主效果/灵摆声明/灵摆效果。
     # 声明段（段1/3）→ 行0 声明原子；效果段（段2/4）→ 行1/行2 效果。
@@ -106,7 +104,6 @@ def segment_card(card: Card) -> Card:
         else:
             # 标记为灵摆效果（从灵摆区发动）——构造新副本，不改 atomize_effect 返回对象
             pendulum_effects = [_replace_effect(e, activation_source=ActivationSource.PENDULUM_ZONE) for e in content]
-    cardname_freq = main_freq
 
     # 卡级声明原子 → 合成"声明 Effect"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
     # ceffects 二维：行0=效果外原子，行1=主要效果，行2=灵摆效果。
@@ -128,21 +125,20 @@ def segment_card(card: Card) -> Card:
     decl_eff = _replace_effect(decl_eff, atoms=decl_eff.atoms + [_build_trigger_atom(decl_eff)])
 
     # 解析结果写回复制体并返回（外部 card 不受影响）。
-    card.frequency_restriction_source = cardname_freq
     card.ceffects = [[decl_eff], main_text_effects, pendulum_effects]
     return card
 
 
-def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect], str]:
-    """统一处理器：完整文本 → (声明原子, 效果Effects, 卡名频率)。
+def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect]]:
+    """统一处理器：完整文本 → (声明原子, 效果Effects)。
 
     声明识别（剥离前）：素材行 → MATERIAL_REQUIREMENT 原子（payload=MaterialRequirement）；
-    选择性/区域级频率 → 效果分段后按编号分配（key 0 区域级卡名频率作用该区全部效果）；
-    卡名级频率 → 随返回值上抛。效果：剥离声明后分段 + 频率/触发原子同步。
-    纯函数：不修改传入对象。
+    选择性/区域级频率 → 效果分段后按编号分配（key 0 区域级卡名频率作用该区全部效果）。
+    效果：剥离声明（含卡名级频率句，_extract_cardname_frequency 只剥离不提取）后分段 +
+    频率/触发原子同步。纯函数：不修改传入对象。
     """
     if not text.strip():
-        return [], [], ""
+        return [], []
 
     text = _normalize_newlines(text)
 
@@ -151,7 +147,7 @@ def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect
 
     # 声明识别（必须在剥离前进行，剥离会移去素材行/频率句）
     selective_hard_opts = _extract_selective_hard_opt(text)
-    text, cardname_freq = _extract_cardname_frequency(text, card)
+    text = _extract_cardname_frequency(text)
     material_req = _extract_material_requirement(text)
 
     text = _strip_preamble(text, card)
@@ -221,7 +217,7 @@ def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect
     decl_atoms = []
     if material_req is not None:
         decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=material_req))
-    return decl_atoms, new_effects, cardname_freq
+    return decl_atoms, new_effects
 
 
 def _replace_effect(eff: Effect, **kw) -> Effect:
