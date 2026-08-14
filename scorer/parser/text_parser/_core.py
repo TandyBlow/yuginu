@@ -1,3 +1,4 @@
+import copy
 import os
 import re
 from typing import Dict, List
@@ -47,11 +48,11 @@ T = TriggerCondition  # shorthand
 # ===== 效果文本分段（入口） =====
 
 
-def segment_card(card: Card):
+def segment_card(card: Card) -> Card:
     """主入口：将卡片效果文本分段并解析为 Effect 对象。
 
-    就地修改传入的 card（Python 引用传递，即调用方对象）：填充 cdesc/cpend/
-    frequency_restriction_source/ceffects。返回同一个 card 作句柄，可不接。
+    复制传入的 card（copy.copy 新对象），解析结果写回复制体并返回；外部 card 不受影响。
+    填充 cdesc/cpend/frequency_restriction_source/ceffects。
 
     文本分派（灵摆/通常判定用类型位 TYPE_PENDULUM/TYPE_NORMAL，不依赖 cplevel 刻度值）：
       灵摆效果怪兽：主效果=desc 剥灵摆段，灵摆效果=desc 内嵌段
@@ -59,6 +60,10 @@ def segment_card(card: Card):
       非灵摆效果怪兽/魔陷：desc 整体作主效果文本
       非灵摆通常怪兽：风味文本非效果（P37），双双为空
     """
+    # 复制传入 card：新对象，后续修改（cdesc/cpend/ceffects/卡名频率）都在复制体上，
+    # 不穿透外部。浅拷贝足够——只替换这 4 个顶层字段，不触碰共享的可变引用。
+    card = copy.copy(card)
+
     # === 类型分派：决定主效果文本与灵摆效果文本 ===
     is_pendulum = card.ctype & TYPE_PENDULUM
     is_normal = card.ctype & TYPE_NORMAL
@@ -71,8 +76,7 @@ def segment_card(card: Card):
     else:
         text, pend_text = card.cdesc, ""
 
-    # 直接修改传入的 card（Python 引用传递：card 即调用方持有的对象），解析结果写回字段。
-    # 先设 cdesc/cpend（extract_declaration_atoms 需扫描全文）；ceffects/卡名频率末尾设。
+    # 复制体上写回：先设 cdesc/cpend（extract_declaration_atoms 需扫描全文）；ceffects/卡名频率末尾设。
     # 通常怪兽 cdesc 置空：风味文本不解析为效果；原文仍在数据库 texts.desc，可随时重载。
     card.cdesc = text
     card.cpend = pend_text
@@ -123,7 +127,7 @@ def segment_card(card: Card):
     decl_eff = _replace_effect(decl_eff, _trigger_condition=TriggerCondition.RITUAL_CONDITION)
     decl_eff = _replace_effect(decl_eff, atoms=decl_eff.atoms + [_build_trigger_atom(decl_eff)])
 
-    # 解析结果写回传入的 card（引用传递，即调用方对象）并返回它。
+    # 解析结果写回复制体并返回（外部 card 不受影响）。
     card.frequency_restriction_source = cardname_freq
     card.ceffects = [[decl_eff], main_text_effects, pendulum_effects]
     return card
