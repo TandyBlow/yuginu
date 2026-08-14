@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition, get_trigger_decl
 
 """vul_phaseC2 — 由 mat.py 拆出(surgery 后切片)"""
@@ -25,14 +26,14 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
     }
     has_trigger_wait = any(
         get_trigger_condition(m) in trigger_vul_triggers
-        for m in card.effect_meta[ROW_MAIN]
+        for m in effect_heads(card, ROW_MAIN)
     )
     if has_trigger_wait:
         # 手牌破坏威胁估算
         hand_wait_vul = 0.0
         deck_size = max(len(opp), 40)
         for o_card in opp:
-            for o_m in o_card.effect_meta[ROW_MAIN]:
+            for o_m in effect_heads(o_card, ROW_MAIN):
                 full_ot = o_m.condition_text + o_m.cost_text + o_m.effect_text
                 # 检测手牌破坏效果
                 if any(kw in full_ot for kw in ['丢弃对方手卡', '确认对方手卡并选1张丢弃', '随机丢弃', '手卡随机丢弃', '手卡.*丢弃']):
@@ -45,8 +46,8 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
 
         # 窗口存活概率折扣
         window_survival = 0.85  # 默认窗口大概率能存活到事件发生
-        ritual_found = any(get_trigger_condition(m) == TriggerCondition.ON_RITUAL_SUMMON for m in card.effect_meta[ROW_MAIN])
-        synchro_found = any(get_trigger_condition(m) == TriggerCondition.ON_SYNCHRO_SUMMON for m in card.effect_meta[ROW_MAIN])
+        ritual_found = any(get_trigger_condition(m) == TriggerCondition.ON_RITUAL_SUMMON for m in effect_heads(card, ROW_MAIN))
+        synchro_found = any(get_trigger_condition(m) == TriggerCondition.ON_SYNCHRO_SUMMON for m in effect_heads(card, ROW_MAIN))
         if ritual_found:
             window_survival = 0.70  # 仪式召唤窗口最窄
         elif synchro_found:
@@ -101,7 +102,7 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
 
         # 窄窗口陷阱（如仅伤害步骤可发动）存活概率更低
         has_narrow_window = False
-        for m in card.effect_meta[ROW_MAIN]:
+        for m in effect_heads(card, ROW_MAIN):
             tc = get_trigger_decl(m).trigger_constraint
             if (tc is not None and getattr(tc, 'constraint_type', '') == 'OPPONENT_TURN'
                     and get_trigger_condition(m) == TriggerCondition.ON_DAMAGE_STEP):

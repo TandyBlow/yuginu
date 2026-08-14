@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """vul_helpers — 由 mat.py 拆出(surgery 后切片)"""
@@ -164,7 +165,7 @@ def _calc_pendulum_matchup_factor(card: Card, opp: list[Card]) -> float | None:
     has_gy_hate = any(
         ("墓地" in (m.effect_text + m.condition_text) and
          ("除外" in m.effect_text or "不能" in m.effect_text))
-        for c in opp for m in c.effect_meta[ROW_MAIN]
+        for c in opp for m in effect_heads(c, ROW_MAIN)
     )
     if has_gy_hate:
         factor += 0.05  # 额外免疫溢价
@@ -173,7 +174,7 @@ def _calc_pendulum_matchup_factor(card: Card, opp: list[Card]) -> float | None:
     has_maxx_c_like = any(
         "抽" in (m.effect_text + m.condition_text) and
         "特殊召唤" in (m.effect_text + m.condition_text)
-        for c in opp for m in c.effect_meta[ROW_MAIN] if m.spell_speed >= 2
+        for c in opp for m in effect_heads(c, ROW_MAIN) if m.spell_speed >= 2
     )
     if has_maxx_c_like:
         factor -= 0.10  # 对手有召唤响应型手坑→额外惩罚

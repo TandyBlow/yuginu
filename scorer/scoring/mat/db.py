@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition, get_trigger_decl
 
 """db — 由 mat.py 拆出(surgery 后切片)"""
@@ -22,7 +23,7 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
     total_threats = profile["handtraps"] + profile["negates"] + profile["removals"] + profile["floodgates"]
 
     # 1. Spell Speed优势
-    max_ss = max((m.spell_speed for m in card.effect_meta[ROW_MAIN]), default=1)
+    max_ss = max((m.spell_speed for m in effect_heads(card, ROW_MAIN)), default=1)
     score += (max_ss - 1) * 0.8
 
     # SS3对SS2的绝对优势
@@ -43,7 +44,7 @@ def _calc_db(card: Card, opp: list[Card]) -> float:
 def _db_phase2(card, opp, profile, ctx, score):
     max_ss = ctx["max_ss"]
     # === 触发条件本身的DB脆弱性（Trigger Condition Disruption, §6.1 P17修复）===
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         tc = get_trigger_condition(m)
         if tc in (TriggerCondition.ON_SYNCHRO_SUMMON,
                   TriggerCondition.ON_FUSION_SUMMON,
@@ -64,7 +65,7 @@ def _db_phase2(card, opp, profile, ctx, score):
     # === Spell Speed 层级压制（陷阱卡 vs 反击陷阱, §6.1）===
     if card.ctype & TYPE_TRAP and profile["has_counter_trap"]:
         has_immune = any(a.type == "ANTI_CHAIN" for a in all_atoms(card, ROW_MAIN))
-        has_neg_immune = any(m.is_negation_immune for m in card.effect_meta[ROW_MAIN])
+        has_neg_immune = any(m.is_negation_immune for m in effect_heads(card, ROW_MAIN))
         if not has_immune and not has_neg_immune:
             score -= 1.0  # 陷阱卡无法响应反击陷阱
 
@@ -99,7 +100,7 @@ def _db_phase2(card, opp, profile, ctx, score):
 def _db_phase3(card, opp, profile, ctx, score):
     # P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_any_self_lock = any(
-        lock for m in card.effect_meta[ROW_MAIN] for lock in m.self_lock if lock.scope != 'OPPONENT_ONLY'
+        lock for m in effect_heads(card, ROW_MAIN) for lock in m.self_lock if lock.scope != 'OPPONENT_ONLY'
     )
     if not has_any_self_lock and profile["negates"] >= 3:
         score += 0.8  # 无自肃+对方有阻抗→C可灵活应对

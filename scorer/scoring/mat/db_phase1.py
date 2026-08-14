@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """db_phase1 — 由 mat.py 拆出(surgery 后切片)"""
@@ -45,11 +46,11 @@ def _db_phase1(card, opp, profile, ctx, score):
 
     # 3. 代破 = 软阻抗绕过 (§6.1: DESTROY_SUBSTITUTE)
     # spec: 仅当对手干扰是"破坏"类时代破才贡献DB值
-    has_sub_trigger = any(get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE for m in card.effect_meta[ROW_MAIN])
+    has_sub_trigger = any(get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE for m in effect_heads(card, ROW_MAIN))
     has_sub_atom = any(a.type and (a.type.startswith("DESTROY_SUBSTITUTE")) for a in all_atoms(card, ROW_MAIN))
     if (has_sub_trigger or has_sub_atom) and profile["destroy_count"] > 0:
         remaining_uses = 2  # 默认新上场代破次数=2
-        for m in card.effect_meta[ROW_MAIN]:
+        for m in effect_heads(card, ROW_MAIN):
             if get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE:
                 for c in m.costs:
                     if hasattr(c, 'quantity') and c.quantity:
@@ -60,7 +61,7 @@ def _db_phase1(card, opp, profile, ctx, score):
     # 4. 手坑检测 — C能否从手卡发动（最佳DB方式）
     has_hand_activation = any(
         '手卡' in (m.condition_text + m.effect_text) and m.spell_speed >= 2
-        for m in card.effect_meta[ROW_MAIN]
+        for m in effect_heads(card, ROW_MAIN)
     )
     if has_hand_activation: score += 1.5
 

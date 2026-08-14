@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition, get_trigger_decl
 
 """vul_phaseC — 由 mat.py 拆出(surgery 后切片)"""
@@ -13,7 +14,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
     is_ignition_only = ctx["is_ignition_only"]
     # 7. P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_self_lock = any(
-        lock for m in card.effect_meta[ROW_MAIN] for lock in m.self_lock if lock.scope != 'OPPONENT_ONLY'
+        lock for m in effect_heads(card, ROW_MAIN) for lock in m.self_lock if lock.scope != 'OPPONENT_ONLY'
     )
     if not has_self_lock:
         score += 0.3  # 无自肃 = 更灵活，对手更难预测

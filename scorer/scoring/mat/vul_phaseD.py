@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition, get_trigger_decl
 
 """vul_phaseD — 由 mat.py 拆出(surgery 后切片)"""
@@ -41,7 +42,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
     # 条件：activation_source=GY + 非自身主语触发 + 战斗/破坏/送墓事件 + ATK<1500
     is_gy_watcher = False
     if is_designed_floater:
-        for m in card.effect_meta[ROW_MAIN]:
+        for m in effect_heads(card, ROW_MAIN):
             if m.activation_source == 'GY':
                 tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else str(get_trigger_condition(m))
                 # 非自身主语触发：触发事件的主体不是C自身
@@ -57,7 +58,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
                         tc_str = get_trigger_decl(m).trigger_constraint.name if hasattr(get_trigger_decl(m).trigger_constraint, 'name') else str(get_trigger_decl(m).trigger_constraint)
                         if 'SELF_IN_GY' in tc_str or 'GY' in tc_str:
                             has_self_in_gy = True
-                    if has_self_in_gy or any('墓地' in (m2.condition_text + m2.effect_text) for m2 in card.effect_meta[ROW_MAIN]):
+                    if has_self_in_gy or any('墓地' in (m2.condition_text + m2.effect_text) for m2 in effect_heads(card, ROW_MAIN)):
                         is_gy_watcher = True
                         break
     if is_gy_watcher:

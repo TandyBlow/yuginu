@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """vul_phaseB — 由 mat.py 拆出(surgery 后切片)"""
@@ -22,14 +23,14 @@ def _vul_phaseB(card, opp, profile, ctx, score):
         if "IMMUNE" in at: score += 0.8
 
     # 5. 代破
-    has_sub = any(get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE for m in card.effect_meta[ROW_MAIN])
+    has_sub = any(get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE for m in effect_heads(card, ROW_MAIN))
     if has_sub: score += 1.0
 
     # P47新增·FIX-5·自愿牺牲VUL修正（self_sacrifice_vul_modifier）
     # 当C的代破动作是自身解放/送墓/除外时，C的脆弱性因自愿牺牲倾向而获得正向修正
     self_sacrifice_vul_modifier = 0.0
     sacrifice_subtypes = {"DESTROY_SUBSTITUTE_SEND_SELF", "DESTROY_SUBSTITUTE_TRIBUTE_SELF", "DESTROY_SUBSTITUTE_BANISH_SELF", "DESTROY_SUBSTITUTE_DETACH"}
-    metas_main = card.effect_meta[ROW_MAIN]
+    metas_main = effect_heads(card, ROW_MAIN)
     for m, atoms in iter_effect_groups(card, ROW_MAIN):
         for a in atoms:
             if a.type in sacrifice_subtypes:
@@ -128,7 +129,7 @@ def _vul_phaseB(card, opp, profile, ctx, score):
             # 有效果在墓地中发动的怪兽→对手更谨慎
             has_grave_activate = any(
                 m.activation_source == 'GY'
-                for m in card.effect_meta[ROW_MAIN]
+                for m in effect_heads(card, ROW_MAIN)
             )
             if has_grave_activate:
                 base_gy_threat *= 0.7  # 对手不敢随意送墓

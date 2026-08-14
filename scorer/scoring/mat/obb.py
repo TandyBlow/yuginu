@@ -2,6 +2,7 @@
 
 from math import comb
 import re
+from model.card import effect_heads
 from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
 from utils import clamp
 
@@ -78,7 +79,7 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         r'由对方(?:选择|挑选)',
         r'对方(?:把|将).{0,10}自身选',
     ]
-    _all_text = ' '.join(m.condition_text + m.effect_text for m in card.effect_meta[ROW_MAIN])
+    _all_text = ' '.join(m.condition_text + m.effect_text for m in effect_heads(card, ROW_MAIN))
     _mat_opponent_self_select = any(
         bool(re.search(pattern, _all_text))
         for pattern in _mat_self_select_patterns
