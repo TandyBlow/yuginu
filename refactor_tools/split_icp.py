@@ -138,8 +138,7 @@ MODULES = {
          'from ._effect_icp_core import calculate_effect_icp']),
     '_named_scope': (
         ['scope_driven_named_card_requirement', 'named_card_cost_dependency',
-         'recompute_deckbuilding_availability_from_deck',
-         'recompute_gameplay_availability_for_named_costs'],
+         'recompute_deckbuilding_availability_from_deck'],
         ['from ._named_util import extract_exact_names']),
     # ===== synergy 链 / cost-as-effect / self-lock =====
     '_synergy_bonuses': (
@@ -207,8 +206,7 @@ INIT_REEXPORTS = {
     '_named_util': ['extract_exact_names', 'compute_base_ICP', 'infer_required_location'],
     '_named_dependency': ['named_card_dependency_score'],
     '_named_scope': ['scope_driven_named_card_requirement', 'named_card_cost_dependency',
-                     'recompute_deckbuilding_availability_from_deck',
-                     'recompute_gameplay_availability_for_named_costs'],
+                     'recompute_deckbuilding_availability_from_deck'],
     '_synergy_bonuses': ['_self_enabling_chain_bonus', '_cost_reuse_bonus'],
     '_cost_as_effect': ['apply_cost_as_effect_modifications'],
     '_self_lock': ['calculate_self_lock_penalty'],

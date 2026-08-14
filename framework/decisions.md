@@ -139,3 +139,11 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **验证**：360/360 卡分组结构等价（纯模式A 353 卡新 shared_effect_ids 分组 == 旧 choose_one 分组；SHARED_OPT 7 卡 ② 归组）；`calculate_icp` 全量 0 错误；sync_check 6/6。
 - **已知边界**：~~圣魔裁决之雷写"各能选择1次"（选项不互斥、可都用），sum×1/√2 比旧 max 更接近全加但未根治——该措辞变体未单独建模（parser 缺口，留待）。~~
 - **后续裁决（2026-08-12）·各能选择1次拆独立效果**：用户拍板"各能选择1次"的选项应拆成**条件相同、动作不同的独立效果**（不互斥）。`_parse_choose_one` 检测 `的?以下效果1回合各能(?:选择|适用|发动|使用)1次` → bullet 不进互斥组、频率=HARD_OPT_PER_EFFECT(×1.0)、正常求和。实测39张候选卡拆分（圣魔裁决之雷/电子暗黑侵略/钢弦祭他手/魔女术代理师傅等），圣魔裁决之雷组贡献 2.33→3.298。该正则不匹配"①②各能使用1次"（编号声明语境，仍走 §2.5 HARD_OPT_PER_EFFECT）。
+
+## cost availability recompute 归位 + 死代码清理（2026-08-14）
+
+- **背景**：P56-FIX-1 的两个 recompute（`recompute_deckbuilding_availability_from_deck` / `recompute_gameplay_availability_for_named_costs`）一直放在 `score_card` 前奏显式调用（分维度前）。08-14「availability 退出 ACC」后，`deckbuilding_availability` 唯一消费者变为 EFF 的 `_has_unpayable_cost` 闸门（读 `<= 0` 判死卡）；`gameplay_availability` 半边自彼时起零消费方。
+- **问题**：① recompute 是 EFF 闸门的**隐式前置条件**却放在聚合入口，导致第二聚合路径 `score_all_cards_iteratively`（`iterative.py` 直接调 `calculate_efficiency`）漏调，死卡闸门在该路径静默失效；② gameplay 半边（函数 + `NAMED_CARD_LOCATION_PROB` 表）为死代码。
+- **裁决**：`recompute_deckbuilding_availability_from_deck` 调用内聚进 `calculate_efficiency` 开头（消费方所在，`deck` 已具备）；删 `recompute_gameplay_availability_for_named_costs` + `NAMED_CARD_LOCATION_PROB`；`score_card` 不再显式调 recompute。
+- **验证**：recompute 幂等 + `deckbuilding_availability` 唯一写入者（recompute）/唯一读取者（`_has_unpayable_cost`）→ 放置无关（A/B 149 卡 0 漂移）；`gameplay_availability` 无消费方 → 删除零影响；refactor_equiv 重建基线 PASS。
+- **残留**：`gameplay_availability` 字段与 parse 期赋值（`parser/cost_extractor/_scope.py` 等）、`availability_factor` 字段仍由 parser 填充但无打分消费方（自 08-14 起），未删（parser 手术留待）；`framework/icp.md` 的 availability §描述仍为 08-12 旧版（"归 ACC"），需后续文档同步。

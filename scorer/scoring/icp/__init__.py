@@ -37,7 +37,7 @@ from ._post_destruct import _check_post_destruct_synergy
 from ._named_util import extract_exact_names, compute_base_ICP, infer_required_location
 
 from ._named_scope import effect_named_card_available, named_card_slot_cost
-from ._named_recompute import recompute_deckbuilding_availability_from_deck, recompute_gameplay_availability_for_named_costs
+from ._named_recompute import recompute_deckbuilding_availability_from_deck
 
 from ._synergy_bonuses import _self_enabling_chain_bonus, _cost_reuse_bonus
 

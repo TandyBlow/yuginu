@@ -26,12 +26,6 @@ def score_card(card: Card, deck: List[Card],
     # 已迁为声明原子（ceffects[0]），parser 不再生成 row1 SUMMON_RULE 效果，无需兜底。
     # Type 2 INHERENT_SUMMON 原子正常计分（不在此过滤）。
 
-    # P56-FIX-1: 用D数据重新计算deckbuilding_availability和gameplay_availability
-    from scoring.icp import (recompute_deckbuilding_availability_from_deck,
-                             recompute_gameplay_availability_for_named_costs)
-    recompute_deckbuilding_availability_from_deck(card, deck)
-    recompute_gameplay_availability_for_named_costs(card)
-
     icp = calculate_icp(card, deck)
     # §5.9.3: 存储ICP到card，供calculate_loop_bonus等函数使用
     acc = calculate_acc(card, deck)

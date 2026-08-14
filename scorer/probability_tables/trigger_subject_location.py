@@ -33,10 +33,6 @@ DEFAULT_LOCATION_PROBS: dict[str, float] = {
 }
 
 
-NAMED_CARD_LOCATION_PROB: dict[str, float] = dict(DEFAULT_LOCATION_PROBS)
-NAMED_CARD_LOCATION_PROB["EXTRA_DECK"] = 0.50
-
-
 # ===== P56-ARCH-1: SUMMON_ORIGIN quality multipliers =====
 
 

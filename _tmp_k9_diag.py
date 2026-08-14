@@ -7,7 +7,6 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='repla
 from database.card_db import CardDatabase
 from parser.text_parser import segment_effects
 from scoring.icp import calculate_icp, named_card_dependency_score, scope_driven_named_card_requirement
-from scoring.icp import recompute_deckbuilding_availability_from_deck, recompute_gameplay_availability_for_named_costs
 
 db = CardDatabase('scorer/cards.cdb', 'strings.conf')
 

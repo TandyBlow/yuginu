@@ -7,9 +7,9 @@
 
 原理:
   取固定多样化样本 (~120张, 覆盖怪/魔/陷/仪式/融合/同调/超量/连接/灵摆),
-  每张新鲜加载 + segment_card, 复刻 score_card 前奏 (SUMMON_RULE 过滤 +
-  recompute_deckbuilding/gameplay), 然后直接调用五维函数捕获【全精度】
-  icp/acc/syn/mat/eff + roles, 序列化为稳定 JSON。
+  每张新鲜加载 + segment_card, 复刻 score_card 前奏 (SUMMON_RULE 过滤),
+  然后直接调用五维函数捕获【全精度】icp/acc/syn/mat/eff + roles。
+  deckbuilding availability recompute 已内聚进 calculate_efficiency, 无需在此显式调用。
   重构前后指纹逐字段相同 = 零行为变更。
   全精度用 repr(float) 捕获, 比 score_card 的 round(.,1) 灵敏 10x。
 """
@@ -26,8 +26,7 @@ from database.card_db import CardDatabase, determine_monster_type, TYPE_MONSTER,
 from parser.text_parser import segment_card
 
 from model.card import get_trigger_condition, TriggerCondition, ROW_MAIN
-from scoring.icp import (calculate_icp, recompute_deckbuilding_availability_from_deck,
-                         recompute_gameplay_availability_for_named_costs)
+from scoring.icp import calculate_icp
 from scoring.acc import calculate_acc
 from scoring.syn import calculate_syn, classify_roles_full
 from scoring.mat import calculate_mat
@@ -74,8 +73,6 @@ def score_one(card, deck, opponent):
     for effect in card.ceffects[ROW_MAIN]:
         if get_trigger_condition(effect) == TriggerCondition.SUMMON_RULE:
             effect.atoms = []
-    recompute_deckbuilding_availability_from_deck(card, deck)
-    recompute_gameplay_availability_for_named_costs(card)
     icp = calculate_icp(card, deck)
     acc = calculate_acc(card, deck)
     syn = calculate_syn(card, deck)

@@ -17,6 +17,7 @@ from ._summon_rule import calculate_summon_rule_cost
 from ._retention import (_calculate_tribute_cost, _calculate_trap_retention_cost, _calculate_monster_hand_retention_cost)
 from ._stat_costs import calculate_stat_opportunity_cost, calculate_extra_deck_slot_cost
 from scoring.icp._cost import _sum_cost_card_advantage, _has_unpayable_cost
+from scoring.icp._named_recompute import recompute_deckbuilding_availability_from_deck
 
 def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = None) -> float:
     """计算D₅ EFF (0~10)
@@ -40,6 +41,11 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
 
     icp_raw: 已计算的ICP raw值（未缩放），避免内部重复计算。
     """
+
+    # P56-FIX-1: 用 D 实算 deckbuilding_availability。原在 score_card 前奏调用（分维度前），
+    # 唯一消费者是下方 _has_unpayable_cost 闸门，故内聚到本维度开头（decisions.md 2026-08-14）。
+    if deck:
+        recompute_deckbuilding_availability_from_deck(card, deck)
 
     # ========== 1. 收益 ==========
     # icp_raw is passed from caller per spec signature calculate_efficiency(C, icp_raw)

@@ -23,7 +23,7 @@ from .threshold_estimates import estimate_tributes_for_threshold, LP_DAMAGE_THRE
 
 from .link_probability import estimate_linked_probability, estimate_mutual_linked_probability, estimate_P_linked, estimate_P_mutual_linked, estimate_P_extra_linked, DIAGONAL_ARROWS
 
-from .trigger_subject_location import TRIGGER_SUBJECT_TIMING_MODIFIERS, TRIGGER_SUBJECT_SURPRISE_PREMIUM, DEFAULT_LOCATION_PROBS, NAMED_CARD_LOCATION_PROB, SUMMON_ORIGIN_FIELD_PRESENCE
+from .trigger_subject_location import TRIGGER_SUBJECT_TIMING_MODIFIERS, TRIGGER_SUBJECT_SURPRISE_PREMIUM, DEFAULT_LOCATION_PROBS, SUMMON_ORIGIN_FIELD_PRESENCE
 
 from .state_material_estimates import estimate_P_state, estimate_P_material
 

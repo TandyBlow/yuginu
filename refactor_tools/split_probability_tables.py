@@ -74,7 +74,7 @@ MODULES = {
         []),
     'trigger_subject_location': (
         ['TRIGGER_SUBJECT_TIMING_MODIFIERS', 'TRIGGER_SUBJECT_SURPRISE_PREMIUM',
-         'DEFAULT_LOCATION_PROBS', 'NAMED_CARD_LOCATION_PROB',
+         'DEFAULT_LOCATION_PROBS',
          'SUMMON_ORIGIN_FIELD_PRESENCE'],
         []),
     'state_material_estimates': (
@@ -115,7 +115,7 @@ INIT_REEXPORTS = {
                          'estimate_P_linked', 'estimate_P_mutual_linked', 'estimate_P_extra_linked',
                          'DIAGONAL_ARROWS'],
     'trigger_subject_location': ['TRIGGER_SUBJECT_TIMING_MODIFIERS', 'TRIGGER_SUBJECT_SURPRISE_PREMIUM',
-                                 'DEFAULT_LOCATION_PROBS', 'NAMED_CARD_LOCATION_PROB',
+                                 'DEFAULT_LOCATION_PROBS',
                                  'SUMMON_ORIGIN_FIELD_PRESENCE'],
     'state_material_estimates': ['estimate_P_state', 'estimate_P_material'],
     'constraint_misc': ['TRIGGER_CONSTRAINT', 'ZERO_SELF_RESTRICTION_THRESHOLD',
