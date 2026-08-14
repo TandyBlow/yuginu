@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition, get_trigger_decl
 
 """_role_quality — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -41,7 +42,7 @@ def _assess_endboard_quality(card: Card) -> float:
     # counter_coverage 见 §5.5 R4 覆盖面评估
     coverage = 0.0
     all_atom_types = {a.type for a in all_atoms(card, ROW_MAIN) if a.type}
-    has_ss2 = any(m.spell_speed >= 2 for m in card.effect_meta[ROW_MAIN])
+    has_ss2 = any(m.spell_speed >= 2 for m in effect_heads(card, ROW_MAIN))
     is_trap = card.ctype & TYPE_TRAP
     can_activate_opponent_turn = has_ss2 or is_trap
     if can_activate_opponent_turn:
@@ -68,14 +69,14 @@ def _assess_endboard_quality(card: Card) -> float:
                     TriggerCondition.ON_LINK_SUMMON, TriggerCondition.ON_PENDULUM_SUMMON,
                     TriggerCondition.ON_FLIP_SUMMON, TriggerCondition.ON_ANY,
                 )
-                for m in card.effect_meta[ROW_MAIN]
+                for m in effect_heads(card, ROW_MAIN)
             )
         )
         if has_summon_response:
             coverage += 1.0
         has_attack_response = any(
             get_trigger_condition(m) == TriggerCondition.ON_ATTACK_DECLARED
-            for m in card.effect_meta[ROW_MAIN]
+            for m in effect_heads(card, ROW_MAIN)
         ) or any(t in ("NEGATE_ATTACK", "DESTROY_ATTACKING") for t in all_atom_types)
         if has_attack_response:
             coverage += 0.5
@@ -132,7 +133,7 @@ def _assess_generic_role_quality(card: Card, role: str) -> float:
 
 def _has_self_constraint_trigger(card: Card, target_tc: TriggerCondition) -> bool:
     """检查卡是否包含指定触发条件的自身约束版本（文本含"这张卡"）"""
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         if get_trigger_condition(m) == target_tc:
             # 检查替代触发中的has_self_constraint
             if get_trigger_decl(m).alternative_trigger:

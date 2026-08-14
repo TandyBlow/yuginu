@@ -1,6 +1,7 @@
 """_to — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 
+from model.card import effect_heads
 from model.card import ROW_MAIN, declaration_atoms_by_type, iter_effect_groups, all_atoms
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
@@ -28,7 +29,7 @@ def _calc_to(card, deck):
         for _, x_atoms in iter_effect_groups(other, ROW_MAIN):
             for x_atom in x_atoms:
                 if x_atom.type in ("EQUIP_FROM_FIELD_TO_SELF", "EQUIP_TRANSFER"):
-                    for m_c in card.effect_meta[ROW_MAIN]:
+                    for m_c in effect_heads(card, ROW_MAIN):
                         tc_name = m_c.trigger_condition.name if m_c.trigger_condition else ""
                         if tc_name == "ON_EQUIPPED":
                             score += 0.5

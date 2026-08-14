@@ -2,6 +2,7 @@
 
 from typing import Dict, List, Optional, Set, Tuple
 
+from model.card import effect_heads
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
@@ -39,7 +40,7 @@ def _calc_ns(card, deck):
         # 资源冲突：C和X竞争同一类资源
         # （简化检测：双方都需要除外/送墓/丢弃同类资源）
         c_resources = set()
-        for m in card.effect_meta[ROW_MAIN]:
+        for m in effect_heads(card, ROW_MAIN):
             for cost in m.costs:
                 if "BANISH" in cost.type:
                     c_resources.add("BANISH")
@@ -48,7 +49,7 @@ def _calc_ns(card, deck):
                 if "TRIBUTE" in cost.type:
                     c_resources.add("TRIBUTE")
         o_resources = set()
-        for m in other.effect_meta[ROW_MAIN]:
+        for m in effect_heads(other, ROW_MAIN):
             for cost in m.costs:
                 if "BANISH" in cost.type:
                     o_resources.add("BANISH")

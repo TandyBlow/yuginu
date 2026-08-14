@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_synergy_asymmetry — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -83,7 +84,7 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
         cannot_ns = "不能通常召唤" in (card.cdesc or "")
         has_synchro_trigger = any(
             get_trigger_condition(m) == TriggerCondition.ON_SYNCHRO_SUMMON
-            for m in card.effect_meta[ROW_MAIN]
+            for m in effect_heads(card, ROW_MAIN)
         )
         if cannot_ns or has_synchro_trigger:
             penalty = min(penalty, 0.5)

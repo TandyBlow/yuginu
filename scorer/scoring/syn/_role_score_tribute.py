@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_role_score_tribute — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -45,7 +46,7 @@ def _score_tribute_fodder(card, deck, roles, base):
             for a in tf_all_atoms
         ) or any(
             get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND
-            for m in card.effect_meta[ROW_MAIN]
+            for m in effect_heads(card, ROW_MAIN)
         )
         if has_self_ss_fodder:
             base_bonus *= 1.5  # 自跳后立即充当祭品，战略价值倍增

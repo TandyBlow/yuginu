@@ -2,6 +2,7 @@
 
 from typing import Dict, List, Optional, Set, Tuple
 
+from model.card import effect_heads
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
@@ -97,7 +98,7 @@ def calculate_active_utilization_synergy(card, deck):
     if not deck:
         return 0.0
 
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         for cost in m.costs:
             # 1. 确定cost产生的"可利用目标"的位置
             target_location = get_cost_target_location(cost)

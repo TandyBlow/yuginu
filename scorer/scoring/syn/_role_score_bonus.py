@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_role_score_bonus — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -68,7 +69,7 @@ def _calc_event_summon_bonus(card, deck, base):
         TriggerCondition.ON_RITUAL_SUMMON: TYPE_RITUAL,
         TriggerCondition.ON_PENDULUM_SUMMON: None,  # special: check any ED monster
     }
-    eff_tcs = {get_trigger_condition(m) for m in card.effect_meta[ROW_MAIN]}
+    eff_tcs = {get_trigger_condition(m) for m in effect_heads(card, ROW_MAIN)}
     matched_event_tc = next((tc for tc in event_summon_tcs_map if tc in eff_tcs), None)
     if matched_event_tc is not None:
         expected_bit = event_summon_tcs_map[matched_event_tc]
@@ -90,7 +91,7 @@ def _calc_endboard_coverage(card, deck, roles, base):
     # EndBoard 角色的阻抗覆盖面决定其作为终端的实际价值。
     # counter_coverage 统计 C 的阻抗能响应哪些对方操作类型
     if "EndBoard" in roles:
-        has_ss2 = any(m.spell_speed >= 2 for m in card.effect_meta[ROW_MAIN])
+        has_ss2 = any(m.spell_speed >= 2 for m in effect_heads(card, ROW_MAIN))
         is_trap = card.ctype & TYPE_TRAP
         can_activate_opponent_turn = has_ss2 or is_trap
 
@@ -126,7 +127,7 @@ def _calc_endboard_coverage(card, deck, roles, base):
                         TriggerCondition.ON_LINK_SUMMON, TriggerCondition.ON_PENDULUM_SUMMON,
                         TriggerCondition.ON_FLIP_SUMMON, TriggerCondition.ON_ANY,
                     )
-                    for m in card.effect_meta[ROW_MAIN]
+                    for m in effect_heads(card, ROW_MAIN)
                 )
             )
             if has_summon_response:
@@ -134,7 +135,7 @@ def _calc_endboard_coverage(card, deck, roles, base):
             # 能响应攻击宣言 → +0.5
             has_attack_response = any(
                 get_trigger_condition(m) == TriggerCondition.ON_ATTACK_DECLARED
-                for m in card.effect_meta[ROW_MAIN]
+                for m in effect_heads(card, ROW_MAIN)
             ) or any(t in ("NEGATE_ATTACK", "DESTROY_ATTACKING") for t in all_atom_types)
             if has_attack_response:
                 counter_coverage += 0.5

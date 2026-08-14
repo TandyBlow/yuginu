@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_roles_material — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -18,7 +19,7 @@ def _classify_material_roles(card, deck, roles):
     # 收集原子统计
     # 收集原子统计
     row_atoms = list(all_atoms(card, ROW_MAIN))
-    row_costs = [c for m in card.effect_meta[ROW_MAIN] for c in m.costs]
+    row_costs = [c for m in effect_heads(card, ROW_MAIN) for c in m.costs]
     atom_types = {a.type for a in row_atoms if a.type}
     cost_types = {c.type for c in row_costs}
     
@@ -35,8 +36,8 @@ def _classify_material_roles(card, deck, roles):
     has_destroy_sub = any(t and t.startswith("DESTROY_SUBSTITUTE") for t in atom_types)
     
     # Quick Effect / SS2检测
-    has_quick = any(m.spell_speed >= 2 for m in card.effect_meta[ROW_MAIN])
-    has_quick_effect = any(m.is_quick_effect for m in card.effect_meta[ROW_MAIN])
+    has_quick = any(m.spell_speed >= 2 for m in effect_heads(card, ROW_MAIN))
+    has_quick_effect = any(m.is_quick_effect for m in effect_heads(card, ROW_MAIN))
     is_trap = card.ctype & TYPE_TRAP
 
     # ICP估算（用于Garnet判定）
@@ -118,7 +119,7 @@ def _classify_material_roles(card, deck, roles):
         # D中≥2张卡可被cost事件触发
         cost_events = {"ON_SENT_TO_GY", "ON_DESTROYED", "ON_TRIBUTED", "ON_BANISHED"}
         triggerable_count = sum(1 for other in deck if other.cname != card.cname
-                               for m_o in other.effect_meta[ROW_MAIN]
+                               for m_o in effect_heads(other, ROW_MAIN)
                                if get_trigger_condition(m_o).name in cost_events)
         if triggerable_count >= 2:
             roles.append("SacrificeOutlet")

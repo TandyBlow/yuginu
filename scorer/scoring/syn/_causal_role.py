@@ -2,6 +2,7 @@
 
 from typing import Dict, List, Optional, Set, Tuple
 
+from model.card import effect_heads
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
@@ -20,12 +21,12 @@ def detect_causal_role(C):
     # 检测1：被动依赖型——需要通过条件性自身限制/需要其他怪兽在场
     has_conditional_self_restriction = any(
         get_trigger_condition(m) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION
-        for m in C.effect_meta[ROW_MAIN]
+        for m in effect_heads(C, ROW_MAIN)
     )
     has_cross_effect_constraints = len(getattr(C, 'cross_effect_constraints', [])) > 0
     has_field_dependency_condition = any(
         "场上有" in (m.condition_text or "") and "张以上" in (m.condition_text or "")
-        for m in C.effect_meta[ROW_MAIN] if m.condition_text
+        for m in effect_heads(C, ROW_MAIN) if m.condition_text
     )
 
     if has_conditional_self_restriction or has_field_dependency_condition:
@@ -54,7 +55,7 @@ def detect_causal_role(C):
     # 检测3：条件性终端——有CONDITIONAL_NORMAL_SUMMON_MODIFICATION
     has_conditional_summon = any(
         get_trigger_condition(m) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION
-        for m in C.effect_meta[ROW_MAIN]
+        for m in effect_heads(C, ROW_MAIN)
     )
     if has_conditional_summon:
         return CausalRole.CONDITIONAL_TERMINAL
@@ -82,7 +83,7 @@ def estimate_dependency_severity(C):
     """
     severity = 0.0
 
-    for m in C.effect_meta[ROW_MAIN]:
+    for m in effect_heads(C, ROW_MAIN):
         if get_trigger_condition(m) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION:
             if "不能攻击" in m.effect_text:
                 severity += 1.5

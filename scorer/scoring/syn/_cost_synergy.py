@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_cost_synergy — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -48,7 +49,7 @@ def _populate_cost_synergy_rebate(card, deck):
     
     D_size = max(len(deck), 1)
     
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         for cost in m.costs:
             # synergy_rebate已被cost_as_effect设置的高值覆盖时跳过
             if cost.synergy_rebate > 0.0:
@@ -62,7 +63,7 @@ def _populate_cost_synergy_rebate(card, deck):
                 for other in deck:
                     if other.cname == card.cname:
                         continue
-                    for m_o in other.effect_meta[ROW_MAIN]:
+                    for m_o in effect_heads(other, ROW_MAIN):
                         tc_name = get_trigger_condition(m_o).name if hasattr(get_trigger_condition(m_o), "name") else ""
                         if tc_name in expected_tcs:
                             # 检查scope匹配
@@ -104,7 +105,7 @@ def _calc_cost_synergy_bonus(card, deck):
     _populate_cost_synergy_rebate(card, deck)
 
     # spec §补充7: 核心三重循环
-    for m in card.effect_meta[ROW_MAIN]:
+    for m in effect_heads(card, ROW_MAIN):
         for cost in m.costs:
             # P52-ARCH-4: cost_as_effect_flag——"成本即价值"标记
             # TI匹配时cost权重≥effect权重

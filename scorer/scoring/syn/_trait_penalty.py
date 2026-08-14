@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_trait_penalty — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -21,7 +22,7 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
         # 收集C的所有触发条件
         C_trigger_conditions = {
             get_trigger_condition(m)
-            for m in card.effect_meta[ROW_MAIN]
+            for m in effect_heads(card, ROW_MAIN)
             if get_trigger_condition(m) is not None
         }
         if C_trigger_conditions:
@@ -34,7 +35,7 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                     continue
                 dependent_cards = []
                 for X in same_arch_cards:
-                    for m_x in X.effect_meta[ROW_MAIN]:
+                    for m_x in effect_heads(X, ROW_MAIN):
                         if get_trigger_condition(m_x) in C_trigger_conditions:
                             dependent_cards.append(X)
                             break
@@ -53,7 +54,7 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                     )
                     and not any(
                         get_trigger_condition(m) in C_trigger_conditions
-                        for m in X.effect_meta[ROW_MAIN]
+                        for m in effect_heads(X, ROW_MAIN)
                     )
                 ]
                 if not independent_starters:

@@ -1,3 +1,4 @@
+from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_role_counts — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -49,7 +50,7 @@ def count_cards_triggered_by_mill(deck: List[Card], mill_card: Card) -> int:
     for other in deck:
         if other.cname == mill_card.cname:
             continue
-        for m_o in other.effect_meta[ROW_MAIN]:
+        for m_o in effect_heads(other, ROW_MAIN):
             if get_trigger_condition(m_o) in (
                 TriggerCondition.ON_SENT_TO_GY,
                 TriggerCondition.ON_DESTROYED,
