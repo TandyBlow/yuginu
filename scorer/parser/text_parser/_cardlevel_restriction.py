@@ -38,6 +38,5 @@ def _extract_cardlevel_use_restriction(card: Card, effects: List[Effect]) -> Lis
             spell_speed=0,
         )
         _eff._trigger_condition = T.USE_RESTRICTION
-        effects.append(_eff)
-        return effects
+        return effects + [_eff]  # 返回新列表，不改传入 effects
     return effects

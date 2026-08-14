@@ -163,10 +163,10 @@ def _prepare_segment(card: Card, text: str) -> tuple[Optional[MaterialRequiremen
 
 
 def atomize_effect(card: Card, text: str, selective_hard_opts: dict) -> list[Effect]:
-    """纯效果分段：输入剥离声明后的效果文本，输出 Effect 列表。
+    """纯效果分段：输入剥离声明后的效果文本，输出全新 Effect 列表。
 
     声明活（素材/频率/前导句/仪式句）已由 _prepare_segment 上提；此处只做效果分段 +
-    频率/触发原子同步。
+    频率/触发原子同步。纯函数：不修改传入 effect，原子同步构造新 Effect 副本返回。
     """
     if not text.strip():
         return []
@@ -175,44 +175,65 @@ def atomize_effect(card: Card, text: str, selective_hard_opts: dict) -> list[Eff
 
     effects = _apply_fallback_effects(card, effects, text)
 
-    _apply_selective_hard_opt(effects, selective_hard_opts, numbered_effect_ids)
+    _sel_freq, _sel_shared = _apply_selective_hard_opt(effects, selective_hard_opts, numbered_effect_ids)
 
-    # Fix A: 补卡级 USE_RESTRICTION 声明(§2.4.1.5 行1412)
+    # Fix A: 补卡级 USE_RESTRICTION 声明(§2.4.1.5 行1412)（返回新列表）
     effects = _extract_cardlevel_use_restriction(card, effects)
 
-    # 频率声明临时槽 → 乘数原子同步（2026-08-11：Effect.frequency_restriction 字段迁移为 FREQUENCY_RESTRICTION 原子）。
-    # 覆盖三条设置路径：frequency() 逐效果判定 / _parse_choose_one 强制 CHOOSE_ONE / _apply_selective_hard_opt 选择性声明。
-    # 2026-08-12 统一互斥组：_shared_opt_group_id 同时承担 CHOOSE_ONE(负key) 与 SHARED_OPT(正key) 两种检测模式的组身份，
-    # 任一模式命中 → shared_effect_ids 写入原子（打分端按此统一分组聚合）。
+    # 频率声明 → FREQUENCY_RESTRICTION 乘数原子。
+    # 优先级：选择性声明（_sel_freq，覆盖 _segment_text 构造期槽值）> _segment_text 内
+    # _effect_props 逐效果 frequency() / _choose_one 强制 CHOOSE_ONE（eff._freq_decl 槽）。
+    # 互斥组：_shared_opt_group_id 同时承担 CHOOSE_ONE(负key，构造期槽) 与 SHARED_OPT
+    # (正key，_sel_shared) 两种检测模式的组身份，任一命中 → shared_effect_ids 写入原子。
     # None / NO_RESTRICTION 不建原子（= ×2.0 默认乘数，由 _aggregate_frequency 兜底）。
+    freq_decls: Dict[int, FrequencyRestriction] = {}
+    shared_groups: Dict[int, int] = {}
+    for eff in effects:
+        sel_freq = _sel_freq.get(eff.id)
+        if sel_freq is not None:
+            freq_decls[eff.id] = sel_freq
+            if sel_freq == FrequencyRestriction.SHARED_OPT and eff.id in _sel_shared:
+                shared_groups[eff.id] = _sel_shared[eff.id]
+        elif eff._freq_decl is not None:
+            freq_decls[eff.id] = eff._freq_decl
+        if eff._shared_opt_group_id is not None:
+            # 构造期槽（choose_one 负 key）仅在无选择性 SHARED_OPT 组时生效
+            shared_groups.setdefault(eff.id, eff._shared_opt_group_id)
     _me_groups: Dict[int, list[int]] = {}
-    for eff in effects:
-        if eff._shared_opt_group_id is not None:
-            _me_groups.setdefault(eff._shared_opt_group_id, []).append(eff.id)
-    for eff in effects:
-        _freq = eff._freq_decl
-        if _freq is None or _freq == FrequencyRestriction.NO_RESTRICTION:
-            continue
-        shared_ids: list[int] = []
-        if eff._shared_opt_group_id is not None:
-            shared_ids = sorted(_me_groups.get(eff._shared_opt_group_id, []))
-        eff.atoms.append(AtomEffect(
-            type="FREQUENCY_RESTRICTION",
-            base_value=FREQUENCY.get(_freq.name, 2.0),
-            declaration_payload=_freq,
-            is_multiplier=True,
-            category="frequency",
-            shared_effect_ids=shared_ids,
-        ))
+    for eid, gid in shared_groups.items():
+        _me_groups.setdefault(gid, []).append(eid)
 
-    # 触发声明 → TRIGGER_<NAME> 原子同步（2026-08-11：Effect._trigger_condition 字段迁移为触发原子）。
-    # UNKNOWN 不建原子（= 无触发机制），get_trigger_condition 无原子时返回 UNKNOWN 兜底。
+    new_effects = []
     for eff in effects:
-        if eff._trigger_condition is None or eff._trigger_condition == TriggerCondition.UNKNOWN:
-            continue
-        eff.atoms.append(_build_trigger_atom(eff))
+        _freq = freq_decls.get(eff.id)
+        if _freq is not None and _freq != FrequencyRestriction.NO_RESTRICTION:
+            shared_ids: list[int] = []
+            gid = shared_groups.get(eff.id)
+            if gid is not None:
+                shared_ids = sorted(_me_groups.get(gid, []))
+            eff = _with_atoms(eff, eff.atoms + [AtomEffect(
+                type="FREQUENCY_RESTRICTION",
+                base_value=FREQUENCY.get(_freq.name, 2.0),
+                declaration_payload=_freq,
+                is_multiplier=True,
+                category="frequency",
+                shared_effect_ids=shared_ids,
+            )])
+        # 触发声明 → TRIGGER_<NAME> 原子同步（UNKNOWN 不建原子 = 无触发机制，
+        # get_trigger_condition 无原子时返回 UNKNOWN 兜底）
+        if eff._trigger_condition is not None and eff._trigger_condition != TriggerCondition.UNKNOWN:
+            eff = _with_atoms(eff, eff.atoms + [_build_trigger_atom(eff)])
+        new_effects.append(eff)
 
-    return effects
+    return new_effects
+
+
+def _with_atoms(eff: Effect, atoms: list) -> Effect:
+    """复制 Effect 并替换 atoms：保留 init=False 私有槽（dataclasses.replace 会丢），不改原对象。"""
+    new = Effect.__new__(Effect)
+    new.__dict__ = dict(eff.__dict__)
+    new.atoms = atoms
+    return new
 
 
 def _build_trigger_atom(eff: Effect) -> AtomEffect:

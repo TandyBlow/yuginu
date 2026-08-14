@@ -49,14 +49,19 @@ def _extract_selective_hard_opt(text: str) -> Dict[int, FrequencyRestriction]:
 
 
 def _apply_selective_hard_opt(effects: List[Effect], selective_map: Dict[int, FrequencyRestriction],
-                              numbered_effect_ids: Optional[Dict[int, List[int]]] = None):
-    """将选择性HARD_OPT应用到对应编号的效果
-    P54-FIX-5: 同时设置_shared_opt_group_id（临时槽，末端同步为原子 shared_effect_ids）
+                              numbered_effect_ids: Optional[Dict[int, List[int]]] = None
+                              ) -> tuple[Dict[int, FrequencyRestriction], Dict[int, int]]:
+    """返回 (freq_map, shared_map)：effect_id → 频率声明 / 互斥组id。
+
+    P54-FIX-5: 同时处理SHARED_OPT互斥组（返回 shared_map 供末端同步为 shared_effect_ids）
     2026-08-12 统一：编号声明按 numbered_effect_ids 展开——"①②"覆盖①的全部bullet + ②自身，
     修复 CHOOSE_ONE bullet 拆分后编号错位导致②被排除在共享组外的问题。
+    纯函数：不写 effects 的 _freq_decl/_shared_opt_group_id 槽，由调用方在构造原子时合并消费。
     """
+    freq_map: Dict[int, FrequencyRestriction] = {}
+    shared_map: Dict[int, int] = {}
     if not selective_map:
-        return
+        return freq_map, shared_map
     numbered_effect_ids = numbered_effect_ids or {}
     # 展开声明编号 → 实际effect id 集合（含bullet；未记录的编号回退为自身id）
     target_ids: Dict[int, FrequencyRestriction] = {}
@@ -75,11 +80,11 @@ def _apply_selective_hard_opt(effects: List[Effect], selective_map: Dict[int, Fr
         if freq is None:
             continue
         if freq == FrequencyRestriction.SHARED_OPT:
-            eff._freq_decl = FrequencyRestriction.SHARED_OPT
+            freq_map[eff.id] = FrequencyRestriction.SHARED_OPT
             if shared_group_id is not None:
-                eff._shared_opt_group_id = shared_group_id
+                shared_map[eff.id] = shared_group_id
         else:
-            eff._freq_decl = freq
+            freq_map[eff.id] = freq
 
     # 区域级卡名频率（key 0）：应用于该区域未被编号选择性命中的全部效果。
     # HARD_OPT_CARDNAME(×1.0) 为最严标准频率，min 规则下恒为约束（FREQUENCY 表无低于 1.0 值）。
@@ -88,4 +93,5 @@ def _apply_selective_hard_opt(effects: List[Effect], selective_map: Dict[int, Fr
     if zone_freq is not None:
         for eff in effects:
             if eff.id not in target_ids:
-                eff._freq_decl = zone_freq
+                freq_map[eff.id] = zone_freq
+    return freq_map, shared_map
