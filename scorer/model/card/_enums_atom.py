@@ -283,3 +283,8 @@ class AtomType(Enum):
     TRANSFER_MATERIAL = auto()
     TURN_COUNT_ADVANCE = auto()
     TURN_SKIP_OPPONENT = auto()
+
+    # === 效果级元数据原子（2026-08-15：EffectMeta → EFFECT_HEAD payload 原子化） ===
+    # 每效果组一个，is_meta=True 不进动作聚合；declaration_payload 装效果级字段结构体
+    # （原 EffectMeta 的 id/文本/强制/自肃/costs/条件修饰/触发去归一化 等）。
+    EFFECT_HEAD = auto()

@@ -1,7 +1,9 @@
-"""_dataclass_meta — EffectMeta：原子平铺后承载原 Effect 级字段（去 atoms 与解析期私有槽）。
+"""_dataclass_meta — EffectMeta：EFFECT_HEAD 原子的 payload（效果级字段结构体）。
 
-2026-08-14 去 Effect 包装：效果组元数据与原子行对齐（card.effect_meta[row] 每项对应一组原子），
-trigger_condition/trigger_decl 从 TRIGGER_* 原子去归一化（与 _trigger_access 读法一致）。
+2026-08-15 原子化：每效果组一个 EFFECT_HEAD 原子（is_meta=True），declaration_payload 承载本结构体；
+行内粒度原子紧随其后，effect_id 归组。trigger_condition/trigger_decl 从 TRIGGER_* 原子去归一化
+（与 _trigger_access 读法一致）。atoms 与解析期私有槽（_trigger_*）为 parser 内部中间态，
+EFFECT_HEAD payload 版不填充。
 """
 
 from dataclasses import dataclass, field
@@ -22,10 +24,10 @@ from ._dataclass_triggers import TriggerDecl, TriggerConstraint, CompoundTrigger
 
 @dataclass
 class EffectMeta:
-    """效果组元数据：原子平铺后承载原 Effect 级字段（打分端消费）。
+    """效果组元数据：EFFECT_HEAD 原子的 payload（打分端消费）。
 
-    由 parser 在 fold 点从 Effect 提取（_effect_to_meta），与 ceffects 行对齐：
-    card.effect_meta[ROW_MAIN][k] 对应第 k 个效果组（effect_id=k+1）的原 Effect 级信息。
+    由 parser 在 fold 点经 _effect_to_meta 构造，装入 EFFECT_HEAD 原子的 declaration_payload；
+    iter_effect_groups 按其切组，yield (本结构体, 组内粒度原子)。
     """
     id: int = -1
     condition_text: str = ""
@@ -43,7 +45,7 @@ class EffectMeta:
     summon_origin_requirement: SummonOrigin = SummonOrigin.ANY
     summon_material_condition: Optional['SummonMaterialCondition'] = None
     costs: list[CostAtom] = field(default_factory=list)
-    # 解析期原子列表（parser 用 EffectMeta 作中间态时填充；fold 平铺到 ceffects 行并从 meta 清空）
+    # 解析期原子列表（parser 内部中间态用；EFFECT_HEAD payload 版恒空——粒度原子是行内平铺兄弟）
     atoms: list[AtomEffect] = field(default_factory=list)
     activation_source: ActivationSource | None = None
     conditional_amplification: Optional[ConditionalEffectAmplification] = None
