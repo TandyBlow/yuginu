@@ -116,6 +116,13 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **落地**：删 `acc/_cond_detect.py:detect_cost_precondition` + `_cond_main` 调用 + `icp/_cost.py:_base_cost_magnitude`；`eff/_efficiency.py` 分子加 `if _has_unpayable_cost(card): raw_benefit_base = 0.0`；`icp/_cost.py` 新增 `_has_unpayable_cost`（deckbuilding_availability == 0 → True）。
 - **语义**：付得起的 cost 照常扣卡差（EFF 分子）；付不起的 cost 使其效果价值归零（EFF=0）；中间态（0.33/0.67）不在此闸门内，留待后续精细化。
 
+## SYN 瘦身：combo/chain 退出打分（2026-08-14）
+
+- **背景**：`score_deck` 热路径跑 `search_combos`（BFS 状态空间 max_depth=8/max_states=8000），`combo_bonus_for_card` + `calculate_chain_bonus`（闭环检测）加进逐卡 SYN。用户判定：combo 路径搜索是 TI/TO/trait 成对协同的传递闭包重导出，冗余；高协调卡组不需要显式寻 combo。
+- **裁决（用户拍板）**：combo_bonus 与 chain_bonus 一并退出打分流程（`calculate_syn` 不再含这两项、去 `combo_paths` 参数）；`search_combos`/`combo_bonus_for_card`/`calculate_chain_bonus` 保留为死码（离线分析工具）。
+- **落地**：`syn/_orchestrator.py` 删 combo_bonus/chain_bonus 计算与聚合项、`calculate_syn` 去 `combo_paths`；`score_card.py` 去 `combo_search_result` 参数；`score_deck.py` 去 search_combos/combo_summary/_extract_top_actions；各脚本 `enable_combo_search=False` 调用点清理。
+- **语义**：SYN 瘦身为 TI + TO − NS + role×0.3 + trait×2 + cost_bonus + pendulum + meta + self_link，combo/chain 不再贡献。
+
 ## CHOOSE_ONE 与 SHARED_OPT 统一为互斥组（2026-08-12，commit 7fa2e29）
 
 - **背景**：CHOOSE_ONE（"从以下效果选择1个发动"，●bullet 拆分）与 SHARED_OPT（"①②效果1回合只能有1次使用其中任意1个"）语义同为"一组效果里每次只能用1个（互斥）"，但实现为两套机制：CHOOSE_ONE 靠 `choose_one_group_id` 临时槽（内存地址 id）+ `max+flexibility_bonus(0.3)`；SHARED_OPT 靠 `_shared_opt_group_id` + `shared_effect_ids` + 独立 `_shared_opt_adjustment`（max+0.5）。两套在同一张卡上叠加时不自洽（女主角之光实测合成为 `2max−A−B+②+0.8` 而非 `max(A,B,②)`）。
