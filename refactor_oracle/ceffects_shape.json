@@ -1,0 +1,6865 @@
+{
+ "sample_ids": [
+  483,
+  2511,
+  10000,
+  27551,
+  32864,
+  35699,
+  39015,
+  41546,
+  41777,
+  43227,
+  44818,
+  50755,
+  56889,
+  59080,
+  62121,
+  64865,
+  64866,
+  96540,
+  98905,
+  102380,
+  109401,
+  111280,
+  114932,
+  126218,
+  146746,
+  164710,
+  176393,
+  191749,
+  197042,
+  213326,
+  242146,
+  269012,
+  284224,
+  286392,
+  298846,
+  324483,
+  359563,
+  368382,
+  440556,
+  464362,
+  487395,
+  494922,
+  549481,
+  581014,
+  601193,
+  645088,
+  645794,
+  698785,
+  732302,
+  739444,
+  756652,
+  770365,
+  821049,
+  900787,
+  904186,
+  952523,
+  987311,
+  1174075,
+  1186447,
+  1186448,
+  1249315,
+  1269512,
+  1322368,
+  1340142,
+  1412158,
+  1482001,
+  1487805,
+  1516510,
+  1546123,
+  1546124,
+  1580833,
+  1686814,
+  2254222,
+  2396042,
+  3627449,
+  3629090,
+  3739500,
+  3909436,
+  4388680,
+  4810828
+ ],
+ "shape": {
+  "483": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_PASSIVE_CONDITIONAL_SELF_RESTRICTION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE_CONDITIONAL_SELF_RESTRICTION",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "这张卡发动的回合，自己不是念动力族怪兽不能特殊召唤。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SS_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "①：把自己场上1只持有等级的念动力族怪兽解放",
+      "cost_text": "①：把自己场上1只持有等级的念动力族怪兽解放",
+      "effect_text": "从卡组·额外卡组把1只7星以下的念动力族怪兽特殊召唤。解放的怪兽和这个效果特殊召唤的怪兽的原本等级不同的场合，再让自己失去那个相差×1000基本分。",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "2511": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_ANY"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "ON_ANY",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "①：把这张卡从手卡丢弃",
+      "cost_text": "①：把这张卡从手卡丢弃",
+      "effect_text": "这个回合，自己场上有「拉比林斯迷宫」怪兽存在的场合，自己可以把1张通常陷阱卡在盖放的回合发动。这个效果在对方回合也能发动。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SS_SELF_FROM_HAND",
+       "SEARCH_ANY_CARD",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SENT_TO_GY"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "ON_SENT_TO_GY",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：这张卡在墓地存在的状态，为让自己把「白银之城的狂时钟」以外的「拉比林斯迷宫」卡的效果或者通常陷阱卡发动而让手卡的卡被送去墓地的场合",
+      "cost_text": "②：这张卡在墓地存在的状态，为让自己把「白银之城的狂时钟」以外的「拉比林斯迷宫」卡的效果或者通常陷阱卡发动而让手卡的卡被送去墓地的场合",
+      "effect_text": "这张卡加入手卡或特殊召唤。",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "10000": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "CANNOT_NORMAL_SUMMON",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_HAND",
+       "TRIGGER_INHERENT_SUMMON"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "INHERENT_SUMMON",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "把攻击力合计和守备力合计的总计直到10000以上的自己场上的怪兽解放的场合才能特殊召唤。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "ATK_BECOME",
+       "DEF_BECOME",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：这个方法特殊召唤的这张卡的攻击力·守备力变成10000。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "27551": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "RECOVER_TO_FIELD",
+       "SS_FROM_GY",
+       "DESTROY",
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "BATTLE_POSITION_CHANGE",
+       "CHANGE_BATTLE_POSITION",
+       "TRIGGER_ON_LEAVE_FIELD"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "trigger": "ON_LEAVE_FIELD",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "从自己墓地选择1只攻击力1000以下的怪兽，攻击表示特殊召唤。那只怪兽变成守备表示时，那只怪兽和这张卡破坏。这张卡从场上离开时，那只怪兽破坏。那只怪兽破坏时这张卡破坏。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "32864": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 0,
+    "groups": []
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "35699": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "FIELD_REFERENCE",
+       "CANNOT_NORMAL_SUMMON",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "DESTROY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "①：1回合1次，以自己场上1张「秘旋谍」卡和对方场上最多2张卡为对象",
+      "cost_text": "",
+      "effect_text": "那些卡破坏。这个效果在对方回合也能发动。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SS_FROM_HAND",
+       "DESTROY_MASS",
+       "TRIGGER_ON_SENT_TO_GY"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_SENT_TO_GY",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：场上的这张卡被战斗·效果破坏送去墓地",
+      "cost_text": "",
+      "effect_text": "自己场上的卡全部破坏，从自己的手卡·卡组·墓地选1只「秘旋谍-花公子」特殊召唤。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "39015": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_HAND",
+       "PLACE_FROM_HAND_DECK_GY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：把这张卡解放",
+      "cost_text": "①：把这张卡解放",
+      "effect_text": "从手卡·卡组把「爆裂狙击手」以外的1只有「爆裂模式」的卡名记述的怪兽特殊召唤。这个效果发动过的回合，自己不是同调怪兽不能从额外卡组特殊召唤。",
+      "costs": 1
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "②：以自己场上1只表侧表示怪兽为对象",
+      "cost_text": "",
+      "effect_text": "把额外卡组1只同调怪兽给对方观看，作为对象的怪兽的种族·属性直到回合结束时变成和给人观看的怪兽相同。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "41546": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_DECK",
+       "NEGATE_EFFECT_ONLY",
+       "LP_DAMAGE_HALVE",
+       "LP_DAMAGE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：以自己的灵摆区域1张「DD」卡为对象",
+      "cost_text": "",
+      "effect_text": "那张卡破坏，从卡组把1只8星「DDD」怪兽守备表示特殊召唤。这个回合，这个效果特殊召唤的怪兽的效果无效化，对方受到的战斗伤害变成一半。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SEARCH_ANY_CARD",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：自己主要阶段",
+      "cost_text": "",
+      "effect_text": "从自己的额外卡组把1只表侧表示的「DD」灵摆怪兽加入手卡。",
+      "costs": 0
+     }
+    ]
+   }
+  ],
+  "41777": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "RECOVER_TO_FIELD",
+       "SS_FROM_GY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "把自己场上存在的1只名字带有「宝石骑士」的怪兽解放，选择自己墓地存在的1只名字带有「宝石骑士」的怪兽发动。选择的怪兽从墓地特殊召唤。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "43227": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SPIN_TO_BOTTOM",
+       "DRAW_PURE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：以自己墓地1张「融合」魔法卡为对象",
+      "cost_text": "",
+      "effect_text": "那张卡回到卡组最下面。那之后，自己抽1张。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "DESTROY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "②：其他卡的效果发动时，从自己墓地把1张「融合」魔法卡除外，以场上1张卡为对象",
+      "cost_text": "②：其他卡的效果发动时，从自己墓地把1张「融合」魔法卡除外，以场上1张卡为对象",
+      "effect_text": "那张卡破坏。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "44818": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "PLACE_FROM_DECK",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "①：以自己场上1只光属性怪兽为对象",
+      "cost_text": "",
+      "effect_text": "那只怪兽解放，从卡组选1张「圣夜骑士」魔法·陷阱卡在自己场上盖放。这个效果在对方回合也能发动。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SS_SELF_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_CONDITIONAL_IGNITION_FROM_GY"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "CONDITIONAL_IGNITION_FROM_GY",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "②：这张卡在墓地存在，自己场上的表侧表示的龙族·光属性·7星怪兽回到手卡的场合",
+      "cost_text": "",
+      "effect_text": "这张卡特殊召唤。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "50755": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_DECK",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_ATTACK_DECLARED"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_ATTACK_DECLARED",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "①：自己或者对方的魔法师族怪兽的攻击宣言时",
+      "cost_text": "",
+      "effect_text": "双方玩家各自从自己卡组把1只攻击力2000以下的魔法师族怪兽攻击表示特殊召唤。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "56889": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "RECOVER_TO_FIELD",
+       "BANISH",
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "①：以自己场上1只「古代的机械」怪兽为对象",
+      "cost_text": "",
+      "effect_text": "那只怪兽除外。这个效果除外的怪兽在下次的准备阶段回到场上，那个攻击力直到那个回合的结束时变成原本攻击力的2倍。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "BANISH",
+       "DESTROY_SUBSTITUTE_BANISH_SELF",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_PASSIVE_SUBSTITUTE"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "PASSIVE_SUBSTITUTE",
+      "spell_speed": 0,
+      "is_mandatory": false,
+      "condition_text": "②：自己场上的「古代的机械巨人」或者「古代的机械巨人-究极重击」被战斗·效果破坏",
+      "cost_text": "",
+      "effect_text": "可以作为代替把墓地的这张卡除外。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "59080": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "从自己的手卡·额外卡组（表侧）·墓地把1只魔法师族怪兽特殊召唤。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "BANISH",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "场上1张其他卡除外。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "62121": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "反转：场上表侧表示的全部不死族的怪兽攻击力·守备力加200。只要这张卡在场上表侧表示存在，自己的每个准备阶段不死族的攻守力都会加200。这个效果持续到自己的第4个准备阶段。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "64865": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "RITUAL_SPELL_REQUIRED",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "MATERIAL_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_USED_AS_MATERIAL"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_USED_AS_MATERIAL",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "①：把自己场上的连接怪兽作为电子界族连接怪兽的连接素材",
+      "cost_text": "",
+      "effect_text": "手卡的这张卡也能作为连接素材。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "MILL_DECK_RANGE",
+       "SS_RITUAL_FROM_DECK",
+       "SS_FROM_DECK",
+       "MILL_DECK_TOP",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_ANY"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "trigger": "ON_ANY",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：这张卡从手卡·场上送去墓地的场合",
+      "cost_text": "",
+      "effect_text": "从卡组把1只电子界族怪兽送去墓地。仪式召唤的这张卡被送去墓地的场合，也能不从卡组送去墓地特殊召唤。这个回合，自己不是电子界族怪兽不能特殊召唤。",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "64866": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "RITUAL_SPELL_REQUIRED",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "MATERIAL_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_USED_AS_MATERIAL"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_USED_AS_MATERIAL",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "①：把自己场上的连接怪兽作为电子界族连接怪兽的连接素材",
+      "cost_text": "",
+      "effect_text": "手卡的这张卡也能作为连接素材。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "MILL_DECK_RANGE",
+       "SS_RITUAL_FROM_DECK",
+       "SS_FROM_DECK",
+       "MILL_DECK_TOP",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_ANY"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "trigger": "ON_ANY",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：这张卡从手卡·场上送去墓地的场合",
+      "cost_text": "",
+      "effect_text": "从卡组把1只电子界族怪兽送去墓地。仪式召唤的这张卡被送去墓地的场合，也能不从卡组送去墓地特殊召唤。这个回合，自己不是电子界族怪兽不能特殊召唤。",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "96540": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_DECK",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：把自己场上1只表侧表示怪兽解放",
+      "cost_text": "①：把自己场上1只表侧表示怪兽解放",
+      "effect_text": "和解放的怪兽是原本的种族·属性相同而原本等级低1星的1只怪兽从卡组特殊召唤。",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "98905": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "RECOVER_TO_FIELD",
+       "SS_FROM_GY",
+       "SS_FROM_EXTRA_DECK",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SENT_TO_GY"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "ON_SENT_TO_GY",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "①：自己场上的持有超量素材的「光波」超量怪兽被战斗或者对方的效果破坏送去自己墓地的场合，以那1只怪兽为对象",
+      "cost_text": "",
+      "effect_text": "那只怪兽从墓地特殊召唤，把1只和那只怪兽同名的超量怪兽从额外卡组特殊召唤。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "102380": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "CANNOT_NORMAL_SUMMON",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "TRIBUTE",
+       "SS_FROM_GY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_INHERENT_SUMMON"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "INHERENT_SUMMON",
+      "spell_speed": 0,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "把对方场上2只怪兽解放的场合可以在对方场上特殊召唤。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SS_SELF_FROM_HAND",
+       "TRIGGER_PASSIVE_CONDITIONAL_SELF_RESTRICTION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE_CONDITIONAL_SELF_RESTRICTION",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "把这张卡特殊召唤的回合，自己不能通常召唤。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "LP_DAMAGE",
+       "SELF_LP_DAMAGE",
+       "TRIGGER_ON_STANDBY_PHASE"
+      ],
+      "atom_effect_ids": [
+       3,
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_STANDBY_PHASE",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：自己准备阶段发动。自己受到1000伤害。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "109401": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：把1张手卡除外，以除外的1只自己的暗属性怪兽为对象",
+      "cost_text": "①：把1张手卡除外，以除外的1只自己的暗属性怪兽为对象",
+      "effect_text": "那只怪兽表侧守备表示或者里侧守备表示特殊召唤。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "PLACE_FROM_HAND",
+       "LP_DAMAGE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_END_PHASE"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "ON_END_PHASE",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "②：自己·对方的结束阶段发动。给与对方为场上盖放的卡数量×100伤害。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "111280": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "ATK_GAIN_TEMPORARY",
+       "EFFECT_DESTROY_IMMUNE",
+       "EFFECT_DESTROY_IMMUNE",
+       "ANTI_CHAIN",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：双方的场上·墓地的「黑魔术师」「黑魔术少女」数量的以下效果适用。\n●1只以上：选场上1只魔法师族·暗属性怪兽，那个攻击力直到回合结束时上升1000。\n●2只以上：这个回合，对方不能对应自己的魔法·陷阱卡的效果的发动把魔法·陷阱·怪兽的效果发动，自己场上的魔法·陷阱卡不会被对方的效果破坏。\n●3只以上：自己场上的魔法师族·暗属性怪兽直到回合结束时不受对方的效果影响。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "114932": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "LP_DAMAGE",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "把自己场上存在的1张表侧表示的永续魔法或者永续陷阱卡送去墓地",
+      "effect_text": "给与对方基本分500分伤害。这个效果1回合可以使用最多2次",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "126218": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "ATK_GAIN_TEMPORARY",
+       "DEF_GAIN",
+       "DICE_ROLL",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：掷1次骰子。对方场上的怪兽的攻击力·守备力直到回合结束时下降出现的数目×100。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "146746": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "USE_RESTRICTION",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_GY",
+       "NEGATE_EFFECT_PERMANENTLY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "①：自己·对方的主要阶段，把自己的手卡·场上1只怪兽送去墓地，以自己墓地1只机械族·10星怪兽为对象",
+      "cost_text": "①：自己·对方的主要阶段，把自己的手卡·场上1只怪兽送去墓地，以自己墓地1只机械族·10星怪兽为对象",
+      "effect_text": "那只怪兽守备表示特殊召唤。这个效果特殊召唤的怪兽的效果无效化。",
+      "costs": 1
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SS_SELF_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_CONDITIONAL_IGNITION_FROM_GY"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "CONDITIONAL_IGNITION_FROM_GY",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "②：这张卡在墓地存在的场合，把自己的手卡·场上1张卡送去墓地",
+      "cost_text": "②：这张卡在墓地存在的场合，把自己的手卡·场上1张卡送去墓地",
+      "effect_text": "这张卡特殊召唤。",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "164710": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "LEVEL_CHANGE_SELF",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：这个回合，双方手卡的怪兽的等级下降1星。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "LEVEL_CHANGE_SELF",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_CONDITIONAL_IGNITION_FROM_GY"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "CONDITIONAL_IGNITION_FROM_GY",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "②：把墓地的这张卡除外",
+      "cost_text": "②：把墓地的这张卡除外",
+      "effect_text": "这个回合，双方手卡的怪兽的等级下降1星。",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "176393": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 0,
+    "groups": []
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "191749": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_DECK",
+       "DIRECT_ATTACK",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "把自己墓地的「H-火热之心」「E-紧急呼唤」「R-正义审判」「O-超越灵魂」从游戏中除外",
+      "cost_text": "把自己墓地的「H-火热之心」「E-紧急呼唤」「R-正义审判」「O-超越灵魂」从游戏中除外",
+      "effect_text": "从自己卡组特殊召唤1只名字带有「元素英雄」的通常怪兽。这个回合自己场上的名字带有「元素英雄」的通常怪兽可以直接攻击对方玩家。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "197042": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "XYZ_SUMMON",
+       "SS_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "进行1只「救祓少女」超量怪兽的超量召唤。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "BANISH",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SUMMON"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_SUMMON",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "这个回合自己是已把怪兽超量召唤",
+      "cost_text": "",
+      "effect_text": "对方场上1张卡除外。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "213326": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SEARCH_ARCHETYPE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：从卡组把1只「元素英雄」怪兽加入手卡。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "242146": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "装备怪兽攻击里侧守备怪兽",
+      "cost_text": "",
+      "effect_text": "装备怪兽的攻击力上升1500。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "269012": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "TARGET_IMMUNE",
+       "EFFECT_DESTROY_IMMUNE",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：场上的10星以上的怪兽不会成为效果的对象，不会被效果破坏。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "DESTROY",
+       "LP_DAMAGE",
+       "TRIGGER_ON_BATTLE_DESTROYED_OPPONENT_MONSTER"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_BATTLE_DESTROYED_OPPONENT_MONSTER",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：自己或者对方的10星以上的怪兽战斗破坏怪兽送去墓地",
+      "cost_text": "",
+      "effect_text": "破坏的怪兽的控制者受到1000伤害。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "SEARCH_ATTRIBUTE",
+       "TRIGGER_ON_SENT_TO_GY"
+      ],
+      "atom_effect_ids": [
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "ON_SENT_TO_GY",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "③：场上的这张卡被效果破坏送去墓地时",
+      "cost_text": "",
+      "effect_text": "从卡组把1只神属性怪兽加入手卡。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "284224": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "BATTLE_DESTROY_IMMUNE",
+       "BATTLE_DESTROY_IMMUNE_AURA",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：只要这张卡在怪兽区域存在，自己的「双天」融合怪兽在1回合各有1次不会被战斗破坏。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "BOUNCE_MASS",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "②：1回合1次，自己主要阶段",
+      "cost_text": "",
+      "effect_text": "对方场上的魔法·陷阱卡全部回到持有者手卡。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "DESTROY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_OTHER_CARD_ACTIVATE"
+      ],
+      "atom_effect_ids": [
+       3,
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_OTHER_CARD_ACTIVATE",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "③：自己场上有融合怪兽2只以上存在，对方场上的怪兽的效果发动时",
+      "cost_text": "",
+      "effect_text": "那只怪兽破坏。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "286392": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "BOUNCE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SYNCHRO_SUMMON"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_SYNCHRO_SUMMON",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡同调召唤成功的场合，以对方场上1张卡为对象",
+      "cost_text": "",
+      "effect_text": "那张卡回到持有者手卡。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "RECOVER_TO_FIELD",
+       "SS_FROM_GY",
+       "SS_SELF_FROM_GY",
+       "BANISH_SELF",
+       "BANISH",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_CONDITIONAL_IGNITION_FROM_GY"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "trigger": "CONDITIONAL_IGNITION_FROM_GY",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "②：这张卡在墓地存在的场合，把自己场上1只2星以下的怪兽解放",
+      "cost_text": "②：这张卡在墓地存在的场合，把自己场上1只2星以下的怪兽解放",
+      "effect_text": "这张卡从墓地守备表示特殊召唤。这个效果特殊召唤的这张卡从场上离开的场合除外。",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "298846": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "SUMMON_FREQUENCY_RESTRICTION",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "LP_DAMAGE_EQUAL_TO_ATK",
+       "TRIGGER_CONDITIONAL_IGNITION_FROM_GY"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "CONDITIONAL_IGNITION_FROM_GY",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：这张卡在墓地存在的状态，自己的「淘气仙星」怪兽的战斗让怪兽被破坏时，把这张卡除外，以那1只破坏的怪兽为对象",
+      "cost_text": "①：这张卡在墓地存在的状态，自己的「淘气仙星」怪兽的战斗让怪兽被破坏时，把这张卡除外，以那1只破坏的怪兽为对象",
+      "effect_text": "给与对方那只怪兽的攻击力数值的伤害。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "324483": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "DESTROY",
+       "LP_DAMAGE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "①：以对方场上1只怪兽为对象",
+      "cost_text": "",
+      "effect_text": "（这张卡有装备卡装备的场合，这个效果在对方回合也能发动）。那只怪兽破坏，给与对方500伤害。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "DESTROY",
+       "ATK_BECOME",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_DAMAGE_STEP_START"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "ON_DAMAGE_STEP_START",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：这张卡进行战斗的伤害步骤开始时",
+      "cost_text": "",
+      "effect_text": "这张卡的攻击力直到回合结束时变成2倍。这个回合的结束阶段这张卡破坏。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "359563": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SET_FACEDOWN",
+       "BATTLE_POSITION_CHANGE",
+       "CHANGE_BATTLE_POSITION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "①：对方把怪兽特殊召唤时，把这张卡1个超量素材取除",
+      "cost_text": "①：对方把怪兽特殊召唤时，把这张卡1个超量素材取除",
+      "effect_text": "那些怪兽变成里侧守备表示。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "368382": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_SELF_FROM_HAND",
+       "TRIGGER_ON_OTHER_CARD_ACTIVATE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "ON_OTHER_CARD_ACTIVATE",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "①：自己的怪兽区域没有「雾动机龙·腕龙」存在，场上的攻击力最高的怪兽在对方场上存在",
+      "cost_text": "",
+      "effect_text": "这张卡可以从手卡特殊召唤。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "NEGATE_EFFECT_PERMANENTLY",
+       "DESTROY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：只在这张卡在灵摆区域存在才有1次，可以把以这张卡以外的自己场上的「雾动机龙」卡为对象发动的效果无效。那之后，这张卡破坏。",
+      "costs": 0
+     }
+    ]
+   }
+  ],
+  "440556": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_EXTRA_DECK",
+       "SELF_ATTACK_LOCK",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：1回合1次，把这张卡1个超量素材取除",
+      "cost_text": "①：1回合1次，把这张卡1个超量素材取除",
+      "effect_text": "从额外卡组把1只3阶以下的水属性超量怪兽特殊召唤。这个效果的发动后，直到回合结束时这张卡不能攻击。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "464362": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "FIELD_REFERENCE",
+       "FIELD_SLOT_LIMIT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "FIELD_ARCHETYPE_LIMIT",
+       "TRIGGER_NAME_ON_FIELD_LIMIT"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "NAME_ON_FIELD_LIMIT",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：「魔玩具·剪刀虎」在自己场上只能有1只表侧表示存在。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "DESTROY",
+       "TRIGGER_ON_FUSION_SUMMON"
+      ],
+      "atom_effect_ids": [
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "ON_FUSION_SUMMON",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：这张卡融合召唤成功时，以最多有作为这张卡的融合素材的怪兽数量的场上的卡为对象",
+      "cost_text": "",
+      "effect_text": "那些卡破坏。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "③：只要这张卡在怪兽区域存在，自己场上的「魔玩具」怪兽的攻击力上升自己场上的「毛绒动物」怪兽以及「魔玩具」怪兽数量×300。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "487395": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 0,
+    "groups": []
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "494922": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "ATTACK_WHILE_DEFENSE",
+       "DEF_AS_ATK",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：这张卡可以用表侧守备表示的状态作出攻击。那个场合，这张卡用守备力当作攻击力使用进行伤害计算。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "PLACE_FROM_HAND",
+       "BANISH",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_OTHER_CARD_ACTIVATE"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "ON_OTHER_CARD_ACTIVATE",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "②：1回合1次，自己墓地没有魔法·陷阱卡存在的场合，以对方墓地1张魔法·陷阱卡为对象",
+      "cost_text": "",
+      "effect_text": "那张卡在自己场上盖放。这个效果盖放的卡从场上离开的场合除外。这个效果在对方回合也能发动。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "549481": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 0,
+    "groups": []
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "581014": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "DRAW_PURE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "以自己墓地3只怪兽为对象",
+      "cost_text": "",
+      "effect_text": "那3只怪兽加入卡组洗切。那之后，自己从卡组抽1张。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SS_FROM_GY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "以效果怪兽以外的自己墓地1只怪兽为对象",
+      "cost_text": "",
+      "effect_text": "那只怪兽特殊召唤。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "601193": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "FIELD_SLOT_LIMIT",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "FIELD_ARCHETYPE_LIMIT",
+       "TRIGGER_NAME_ON_FIELD_LIMIT"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "NAME_ON_FIELD_LIMIT",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：「彼岸的诗人 维吉尔」在自己场上只能有1只表侧表示存在。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SPIN",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "②：1回合1次，从手卡丢弃1张「彼岸」卡，以对方的场上·墓地1张卡为对象",
+      "cost_text": "",
+      "effect_text": "那张卡回到持有者卡组。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "DRAW_PURE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SENT_TO_GY"
+      ],
+      "atom_effect_ids": [
+       3,
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_SENT_TO_GY",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "③：场上的这张卡被战斗·效果破坏送去墓地的场合",
+      "cost_text": "",
+      "effect_text": "自己从卡组抽1张。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "645088": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 0,
+    "groups": []
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "645794": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "PLACE_FROM_DECK",
+       "NEGATE_EFFECT_ONLY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SPECIAL_SUMMON"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "ON_SPECIAL_SUMMON",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡召唤·特殊召唤成功时",
+      "cost_text": "",
+      "effect_text": "从卡组选1张「威风妖怪」魔法·陷阱卡在自己场上盖放。这个效果盖放的卡在这个回合不能发动。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "TARGET_IMMUNE",
+       "EFFECT_DESTROY_IMMUNE",
+       "EFFECT_DESTROY_IMMUNE_AURA",
+       "TARGET_IMMUNE_AURA",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "②：这张卡只要在怪兽区域存在，不会成为对方的效果的对象，不会被对方的效果破坏。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "698785": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "DESTROY_MASS",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "1回合1次，把这张卡1个超量素材取除",
+      "cost_text": "1回合1次，把这张卡1个超量素材取除",
+      "effect_text": "这张卡以外的场上存在的怪兽全部破坏。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "732302": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 0,
+    "groups": []
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "739444": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "DRAW_PURE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SPECIAL_SUMMON"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_SPECIAL_SUMMON",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡特殊召唤成功的场合",
+      "cost_text": "",
+      "effect_text": "自己从卡组抽1张。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "LOCK_OPPONENT_ZONE",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "②：这张卡的①的效果适用的回合只要这张卡在怪兽区域存在，作为这张卡所连接区的没有使用的怪兽区域不能使用。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "756652": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 0,
+    "groups": []
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "770365": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "这张卡的攻击力上升自己场上的超量素材数量×300的数值。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "DETACH_XYZ_MATERIAL",
+       "DESTROY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "1回合1次，把这张卡1个超量素材取除",
+      "cost_text": "1回合1次，把这张卡1个超量素材取除",
+      "effect_text": "把自己卡组洗切。那之后，从卡组上面把5张卡翻开，选最多有那之中的名字带有「魔导书」的卡数量的场上的怪兽破坏。那之后，翻开的卡用喜欢的顺序回到卡组上面。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "821049": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "TREATED_AS_NAME",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "NAME_CHANGE",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：这张卡只要在怪兽区域存在，卡名当作「维萨斯-斯塔弗罗斯特」使用。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SEARCH_ARCHETYPE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SUMMON"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_SUMMON",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：这张卡同调召唤的场合",
+      "cost_text": "",
+      "effect_text": "从卡组把有「维萨斯-斯塔弗罗斯特」的卡名记述的1张魔法·陷阱卡加入手卡。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "DESTROY",
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       3,
+       3,
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "③：自己主要阶段",
+      "cost_text": "",
+      "effect_text": "自己场上1只怪兽破坏。这个回合中自己场上的同调怪兽的攻击力上升800。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "900787": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "BANISH_SELF",
+       "ATK_GAIN_TEMPORARY",
+       "TRIGGER_ON_DAMAGE_STEP_START"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_DAMAGE_STEP_START",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡进行战斗的从伤害步骤开始时到伤害计算前1次，从自己墓地把1只鸟兽族怪兽除外",
+      "cost_text": "①：这张卡进行战斗的从伤害步骤开始时到伤害计算前1次，从自己墓地把1只鸟兽族怪兽除外",
+      "effect_text": "这张卡的攻击力直到回合结束时上升除外的那只怪兽的原本攻击力数值。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "904186": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 0,
+    "groups": []
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "952523": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "FIELD_REFERENCE",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "LINK_SUMMON",
+       "EFFECT_DESTROY_IMMUNE",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：连接召唤的这张卡不受陷阱卡的效果影响。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SET_IN_SLOT",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "②：只要这张卡在怪兽区域存在，自己发动的「洞」通常陷阱卡以及「落穴」通常陷阱卡在发动后可以不送去墓地直接盖放。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "SS_FROM_GY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       3,
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "③：自己结束阶段，以自己墓地1只「虫惑魔」怪兽为对象",
+      "cost_text": "",
+      "effect_text": "那只怪兽守备表示特殊召唤。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "987311": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_GY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SPECIAL_SUMMON"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_SPECIAL_SUMMON",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡在怪兽区域存在，自己场上有这张卡以外的「DD」怪兽召唤·特殊召唤的场合，以自己墓地1只4星以下的「DD」怪兽为对象",
+      "cost_text": "",
+      "effect_text": "那只怪兽特殊召唤。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1174075": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "MILL_DECK_EXACT",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SUMMON"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_SUMMON",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡超量召唤的场合",
+      "cost_text": "",
+      "effect_text": "从卡组把1张「龙辉巧」卡送去墓地。",
+      "costs": 1
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "DETACH_XYZ_MATERIAL",
+       "RITUAL_TRIBUTE_SUBSTITUTE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SUMMON"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "ON_SUMMON",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：自己进行仪式召唤",
+      "cost_text": "",
+      "effect_text": "也能把那些解放的怪兽从这张卡的超量素材取除。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "NEGATE_EFFECT_AND_DESTROY",
+       "NEGATE_ACTIVATION_AND_DESTROY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_OTHER_CARD_ACTIVATE"
+      ],
+      "atom_effect_ids": [
+       3,
+       3,
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "ON_OTHER_CARD_ACTIVATE",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "③：自己场上有机械族仪式怪兽存在，对方把魔法·陷阱卡发动时，把这张卡1个超量素材取除",
+      "cost_text": "③：自己场上有机械族仪式怪兽存在，对方把魔法·陷阱卡发动时，把这张卡1个超量素材取除",
+      "effect_text": "那个发动无效并破坏。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1186447": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_SELF_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION_FROM_PENDULUM_ZONE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION_FROM_PENDULUM_ZONE",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：从手卡丢弃1只其他的「魔术师」灵摆怪兽、「娱乐伙伴」怪兽、「异色眼」怪兽",
+      "cost_text": "",
+      "effect_text": "这张卡从手卡特殊召唤。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SEARCH_BY_MONSTER_CARD_TYPE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SPECIAL_SUMMON"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_SPECIAL_SUMMON",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：这张卡特殊召唤的场合",
+      "cost_text": "",
+      "effect_text": "从卡组把1只攻击力2500的灵摆怪兽加入手卡。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "DESTROY",
+       "SEARCH_ANY_CARD",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       3,
+       3,
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "③：以自己场上1张灵摆怪兽卡为对象",
+      "cost_text": "",
+      "effect_text": "那张卡破坏。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "NEGATE_ACTIVATION",
+       "DESTROY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_PASSIVE_CONDITIONAL_SELF_DESTROY"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "PASSIVE_CONDITIONAL_SELF_DESTROY",
+      "spell_speed": 0,
+      "is_mandatory": false,
+      "condition_text": "①：对方发动的魔法卡的效果的处理时，自己场上有「魔术师」灵摆怪兽或「异色眼」怪兽存在",
+      "cost_text": "",
+      "effect_text": "可以把那个发动的效果无效。那之后，这张卡破坏。",
+      "costs": 0
+     }
+    ]
+   }
+  ],
+  "1186448": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_SELF_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION_FROM_PENDULUM_ZONE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION_FROM_PENDULUM_ZONE",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：从手卡丢弃1只其他的「魔术师」灵摆怪兽、「娱乐伙伴」怪兽、「异色眼」怪兽",
+      "cost_text": "",
+      "effect_text": "这张卡从手卡特殊召唤。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SEARCH_BY_MONSTER_CARD_TYPE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SPECIAL_SUMMON"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_SPECIAL_SUMMON",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：这张卡特殊召唤的场合",
+      "cost_text": "",
+      "effect_text": "从卡组把1只攻击力2500的灵摆怪兽加入手卡。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "DESTROY",
+       "SEARCH_ANY_CARD",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       3,
+       3,
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "③：以自己场上1张灵摆怪兽卡为对象",
+      "cost_text": "",
+      "effect_text": "那张卡破坏。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "NEGATE_ACTIVATION",
+       "DESTROY",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_PASSIVE_CONDITIONAL_SELF_DESTROY"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "PASSIVE_CONDITIONAL_SELF_DESTROY",
+      "spell_speed": 0,
+      "is_mandatory": false,
+      "condition_text": "①：对方发动的魔法卡的效果的处理时，自己场上有「魔术师」灵摆怪兽或「异色眼」怪兽存在",
+      "cost_text": "",
+      "effect_text": "可以把那个发动的效果无效。那之后，这张卡破坏。",
+      "costs": 0
+     }
+    ]
+   }
+  ],
+  "1249315": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "RECOVER_TO_HAND",
+       "DETACH_XYZ_MATERIAL",
+       "SEARCH_ANY_CARD",
+       "SPIN",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：把这张卡1个超量素材取除，以自己墓地1只怪兽为对象",
+      "cost_text": "①：把这张卡1个超量素材取除，以自己墓地1只怪兽为对象",
+      "effect_text": "那只怪兽加入手卡。那之后，选1张手卡回到卡组。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1269512": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 4,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "MILL_HAND",
+       "XYZ_SUMMON",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_INHERENT_SUMMON"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "INHERENT_SUMMON",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "「重铠装-希望鳍条枪兵」1回合1次也能把手卡1张魔法·陷阱卡丢弃，在自己场上的4阶以下的超量怪兽上面重叠来超量召唤。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：对方场上的怪兽的攻击力下降500。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "NEGATE_ALL_ON_FIELD",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "②：自己·对方的战斗阶段开始时",
+      "cost_text": "",
+      "effect_text": "对方场上的全部攻击表示怪兽的效果无效化。",
+      "costs": 0
+     },
+     {
+      "effect_id": 4,
+      "atoms": [
+       "MULTI_ATTACK",
+       "TRIGGER_ON_BATTLE_DESTROYED_OPPONENT_MONSTER"
+      ],
+      "atom_effect_ids": [
+       4,
+       4
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "ON_BATTLE_DESTROYED_OPPONENT_MONSTER",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "③：这张卡的攻击破坏对方怪兽时，把这张卡1个超量素材取除",
+      "cost_text": "③：这张卡的攻击破坏对方怪兽时，把这张卡1个超量素材取除",
+      "effect_text": "这张卡只再1次可以继续攻击。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1322368": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "FIELD_REFERENCE",
+       "TREATED_AS_NAME",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_HAND",
+       "SS_SELF_FROM_GY",
+       "SEARCH_ANY_CARD",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "②：宣言卡的种类（怪兽·魔法·陷阱）",
+      "cost_text": "",
+      "effect_text": "对方卡组最上面的卡给双方确认，宣言的种类的卡的场合，从自己的卡组·墓地选1只「秘旋谍」怪兽加入手卡或在作为这张卡所连接区的自己场上特殊召唤。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1340142": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "EFFECT_DESTROY_IMMUNE",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：只要自己场上有响鸣指示物6个以上存在，场上的这张卡不受「异响鸣」卡以外的卡的效果影响。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "MULTI_ATTACK"
+      ],
+      "atom_effect_ids": [
+       2
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "UNKNOWN",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "②：这张卡在同1次的战斗阶段中在通常攻击外加上可以作出最多有自己场上的4星「异响鸣」怪兽数量的攻击。",
+      "costs": 0
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "NEGATE_SUMMON",
+       "DESTROY",
+       "COUNTER_REMOVE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "③：1回合1次，对方把怪兽特殊召唤之际",
+      "cost_text": "",
+      "effect_text": "那次特殊召唤无效，那些怪兽破坏。那之后，自己场上3个响鸣指示物取除。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1412158": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_SELF_FROM_HAND",
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "这张卡在对怪兽的战斗伤害计算时，攻击力上升1000，在场上的这张卡可以和融合区的「稀有金属女武神」互换（这张卡特殊召唤的回合不可以互换。）",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1482001": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD",
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 0,
+    "groups": []
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1487805": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "MATERIAL_REQUIREMENT",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 3,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SEARCH_ANY_CARD",
+       "COUNTER_PLACE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_LINK_SUMMON"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "ON_LINK_SUMMON",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡连接召唤成功的场合",
+      "cost_text": "",
+      "effect_text": "把持有把A指示物放置效果的1张卡从卡组加入手卡。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SS_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "②：把自己·对方场上2个A指示物取除",
+      "cost_text": "②：把自己·对方场上2个A指示物取除",
+      "effect_text": "把1只爬虫类族怪兽召唤。",
+      "costs": 1
+     },
+     {
+      "effect_id": 3,
+      "atoms": [
+       "LOCK_ACTIVATE_EFFECT",
+       "BATTLE_POSITION_CHANGE",
+       "COUNTER_PLACE",
+       "CHANGE_BATTLE_POSITION",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "③：只要这张卡在怪兽区域存在，有A指示物放置的对方怪兽变成守备表示，不能把效果发动。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1516510": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "MULTI_ATTACK",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：这张卡得到「异色眼灵摆龙」以外的作为融合素材的怪兽的原本等级的以下效果。\n●4星以下：这张卡在同1次的战斗阶段中最多2次可以向怪兽攻击。\n●5星以上：这张卡在同1次的战斗阶段中最多3次可以向怪兽攻击。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "FUSION_SUMMON",
+       "EFFECT_DESTROY_IMMUNE",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "②：场上的灵摆召唤的怪兽作为素材让这张卡融合召唤成功的回合，这张卡不受对方的效果影响。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1546123": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "LP_DAMAGE",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡向守备表示怪兽攻击",
+      "cost_text": "",
+      "effect_text": "给与对方为攻击力超过那个守备力的数值的战斗伤害。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1546124": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "LP_DAMAGE",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡向守备表示怪兽攻击",
+      "cost_text": "",
+      "effect_text": "给与对方为攻击力超过那个守备力的数值的战斗伤害。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "1580833": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "DESTROY",
+       "TRIGGER_ON_DAMAGE_STEP_AFTER"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "ON_DAMAGE_STEP_AFTER",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡以外的自己的灵摆怪兽和对方怪兽进行战斗的伤害计算后",
+      "cost_text": "",
+      "effect_text": "那些进行战斗的双方怪兽破坏。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "DESTROY",
+       "DESTROY_SUBSTITUTE",
+       "TRIGGER_PASSIVE_SUBSTITUTE"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "PASSIVE_SUBSTITUTE",
+      "spell_speed": 0,
+      "is_mandatory": false,
+      "condition_text": "①：这张卡以外的自己场上的「雾动机龙」卡被战斗或者对方的效果破坏",
+      "cost_text": "",
+      "effect_text": "可以作为代替把这张卡破坏。",
+      "costs": 0
+     }
+    ]
+   }
+  ],
+  "1686814": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_FROM_EXTRA_DECK",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：1回合1次，自己场上有魔法·陷阱卡被盖放时",
+      "cost_text": "",
+      "effect_text": "把1只「动力工具」同调怪兽或者7·8星的龙族同调怪兽从额外卡组特殊召唤。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "TARGET_IMMUNE",
+       "TRIGGER_PASSIVE"
+      ],
+      "atom_effect_ids": [
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "PASSIVE",
+      "spell_speed": 0,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "②：场上的这张卡只要其他的自己的同调怪兽存在，不会成为攻击对象以及效果的对象。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "2254222": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "MILL_DECK_EXACT",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "①：这张卡表侧加入额外卡组",
+      "cost_text": "",
+      "effect_text": "若自己场上的风属性同调怪兽的种族是2种类以上则能发动。从卡组把1张「疾行机人」魔法·陷阱卡送去墓地。",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SYNCHRO_SUMMON",
+       "SS_FROM_EXTRA_DECK",
+       "EFFECT_DESTROY_IMMUNE",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_EFFECT_DESTROYED"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "ON_EFFECT_DESTROYED",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：1回合1次，可以发动。自己的灵摆区域1张风属性·2星的灵摆怪兽卡和这张卡破坏，从额外卡组把1只「幻透翼同调龙」当作同调召唤作特殊召唤。这个回合，自己的灵摆区域的卡不会被效果破坏，自己不是风属性怪兽不能特殊召唤。",
+      "costs": 0
+     }
+    ]
+   }
+  ],
+  "2396042": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0
+      ],
+      "atom_seqs": [
+       0
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "DEF_GAIN",
+       "TRIGGER_ON_DAMAGE_STEP_START"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_DAMAGE_STEP_START",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "①：这张卡和灵摆怪兽进行战斗的伤害步骤开始时发动。这张卡的攻击力·守备力直到伤害步骤结束时变成一半。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "3627449": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "RITUAL_SPELL_REQUIRED",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [],
+      "atom_effect_ids": [],
+      "atom_seqs": [],
+      "trigger": "UNKNOWN",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "借由必须从场上或者手札，牺牲奉献等级合计为7个以上的卡。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "3629090": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "RITUAL_SPELL_REQUIRED",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SEARCH_ANY_CARD",
+       "TRIGGER_ON_RITUAL_SUMMON"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "ON_RITUAL_SUMMON",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡仪式召唤成功的场合",
+      "cost_text": "",
+      "effect_text": "从自己的卡组·墓地选1张仪式魔法卡加入手卡。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "DEF_GAIN",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "②：这张卡被解放的场合",
+      "cost_text": "",
+      "effect_text": "自己场上的全部仪式怪兽的攻击力·守备力上升1000。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "3739500": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "NAME_REFERENCE",
+       "FIELD_REFERENCE",
+       "TREATED_AS_NAME",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "SS_RITUAL_FROM_HAND",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "②：把手卡的这张卡给对方观看，支付2000基本分，从卡组把1张仪式魔法卡除外",
+      "cost_text": "②：把手卡的这张卡给对方观看，支付2000基本分，从卡组把1张仪式魔法卡除外",
+      "effect_text": "那张仪式魔法卡发动时的仪式召唤效果适用。",
+      "costs": 1
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "DESTROY_MASS",
+       "SELF_LP_DAMAGE",
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "③：支付2000基本分",
+      "cost_text": "",
+      "effect_text": "场上的其他卡全部破坏。那之后，这张卡的攻击力上升2900。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "3909436": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "LOCK_ACTIVATE_EFFECT",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "①：从自己墓地把1张「复仇死者」卡除外，宣言卡的种类（怪兽·魔法·陷阱）",
+      "cost_text": "①：从自己墓地把1张「复仇死者」卡除外，宣言卡的种类（怪兽·魔法·陷阱）",
+      "effect_text": "这个回合，对方不能把宣言的种类的卡的效果发动。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SEARCH_ARCHETYPE",
+       "MILL_DECK_EXACT",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SENT_TO_GY"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "ON_SENT_TO_GY",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：仪式召唤的这张卡被送去墓地的场合",
+      "cost_text": "",
+      "effect_text": "从卡组把1只仪式怪兽加入手卡，从卡组把1只「复仇死者」怪兽送去墓地。",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "4388680": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "FIELD_REFERENCE",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "ATK_GAIN_WHILE_ON_FIELD",
+       "TRIGGER_ON_DAMAGE_STEP_CALC"
+      ],
+      "atom_effect_ids": [
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "ON_DAMAGE_STEP_CALC",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "①：这张卡和对方怪兽进行战斗的伤害计算时1次，从自己墓地把1只不死族怪兽除外",
+      "cost_text": "①：这张卡和对方怪兽进行战斗的伤害计算时1次，从自己墓地把1只不死族怪兽除外",
+      "effect_text": "这张卡的攻击力上升300。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "SEARCH_ARCHETYPE",
+       "MILL_DECK_EXACT",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_SENT_TO_GY"
+      ],
+      "atom_effect_ids": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trigger": "ON_SENT_TO_GY",
+      "spell_speed": 1,
+      "is_mandatory": true,
+      "condition_text": "②：仪式召唤的这张卡被送去墓地的场合",
+      "cost_text": "",
+      "effect_text": "从卡组把1张仪式魔法卡加入手卡，从卡组把1只「复仇死者」怪兽送去墓地。",
+      "costs": 1
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ],
+  "4810828": [
+   {
+    "row": 0,
+    "n_groups": 1,
+    "groups": [
+     {
+      "effect_id": 0,
+      "atoms": [
+       "RITUAL_SPELL_REQUIRED",
+       "TRIGGER_RITUAL_CONDITION"
+      ],
+      "atom_effect_ids": [
+       0,
+       0
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "RITUAL_CONDITION",
+      "spell_speed": 1,
+      "is_mandatory": false,
+      "condition_text": "",
+      "cost_text": "",
+      "effect_text": "",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 1,
+    "n_groups": 2,
+    "groups": [
+     {
+      "effect_id": 1,
+      "atoms": [
+       "NEGATE_ACTIVATION",
+       "FREQUENCY_RESTRICTION",
+       "TRIGGER_ON_ANY"
+      ],
+      "atom_effect_ids": [
+       1,
+       1,
+       1
+      ],
+      "atom_seqs": [
+       0,
+       1,
+       2
+      ],
+      "trigger": "ON_ANY",
+      "spell_speed": 2,
+      "is_mandatory": true,
+      "condition_text": "①：自己场上的怪兽为对象的魔法·陷阱·怪兽的效果由对方发动时，把这张卡从手卡丢弃",
+      "cost_text": "①：自己场上的怪兽为对象的魔法·陷阱·怪兽的效果由对方发动时，把这张卡从手卡丢弃",
+      "effect_text": "那个发动无效。",
+      "costs": 0
+     },
+     {
+      "effect_id": 2,
+      "atoms": [
+       "NEGATE_SUMMON",
+       "TRIGGER_IGNITION"
+      ],
+      "atom_effect_ids": [
+       2,
+       2
+      ],
+      "atom_seqs": [
+       0,
+       1
+      ],
+      "trigger": "IGNITION",
+      "spell_speed": 2,
+      "is_mandatory": false,
+      "condition_text": "②：对方把怪兽特殊召唤之际，让场上的这张卡回到手卡",
+      "cost_text": "②：对方把怪兽特殊召唤之际，让场上的这张卡回到手卡",
+      "effect_text": "那次特殊召唤无效，那些怪兽除外。",
+      "costs": 0
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "n_groups": 0,
+    "groups": []
+   }
+  ]
+ }
+}
