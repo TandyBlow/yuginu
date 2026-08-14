@@ -1,7 +1,7 @@
 import dataclasses
 import os
 import re
-from typing import Dict, List, Optional
+from typing import Dict, List
 from model.card import (
     Card, Effect, TriggerCondition, get_trigger_condition,
     FrequencyRestriction, ActivationSource, AtomEffect, TriggerDecl, MetaEffectType,
@@ -10,7 +10,6 @@ from model.card import (
     ScopeCondition,
     SummonMaterialCondition,
     RelationalConstraint, RelationalConstraintType,
-    MaterialRequirement,
 )
 
 from parser.trigger_detector import (
@@ -76,40 +75,31 @@ def segment_card(card: Card) -> Card:
     # 不再写回 card：cdesc/cpend 随返回值新 Card 落库
     # （通常怪兽 cdesc 置空：风味文本不解析为效果；原文仍在数据库 texts.desc，可随时重载）
 
-    # 主/灵摆各拆一次：声明段（素材/频率/前导声明）与效果段（剥离后效果文本）同时产出。
-    main_req, main_opts, main_eff_text, main_freq = _prepare_segment(card, text)
-    pend_req, pend_opts, pend_eff_text, pend_freq = _prepare_segment(card, pend_text)
+    # 主/灵摆各一次统一解析：完整文本 → (声明原子, 效果Effects, 卡名频率)。
+    # 声明识别（素材/频率/前导/卡名频率）在 atomize_effect 内部完成，不单独拆 main_req/main_opts。
+    main_decl, main_effects, main_freq = atomize_effect(card, text)
+    pend_decl, pend_effects, pend_freq = atomize_effect(card, pend_text)
     if pend_freq:
         main_freq = pend_freq  # 灵摆区卡名频率覆盖主区（保持后写覆盖语义）
-    # 段3 灵摆声明：区域级卡名频率 → 作用全部灵摆效果（key 0）。
-    # 只识别"灵摆效果"句，避免误作用主行"这个卡名的效果1回合只能使用1次"（主行卡名频率为既有留白）。
-    if re.search(r'(?:这个卡名的|「[^」]+」的)灵摆效果1回合只能使用1次', pend_text):
-        pend_opts[0] = FrequencyRestriction.HARD_OPT_CARDNAME
 
     # 4 段：主声明/主效果/灵摆声明/灵摆效果。
     # 声明段（段1/3）→ 行0 声明原子；效果段（段2/4）→ 行1/行2 效果。
     decl_atoms = []
     main_text_effects = []
     pendulum_effects = []
-    for name, kind, req, eff_text, opts in (
-        ("主声明",   "decl", main_req,   None,          None),
-        ("主效果",   "eff",  None,       main_eff_text, main_opts),
-        ("灵摆声明", "decl", pend_req,   None,          None),
-        ("灵摆效果", "eff",  None,       pend_eff_text, pend_opts),
+    for name, content, row in (
+        ("主声明",   main_decl,     0),
+        ("主效果",   main_effects,  1),
+        ("灵摆声明", pend_decl,     0),
+        ("灵摆效果", pend_effects,  2),
     ):
-        if kind == "decl":
-            # P28: 素材要求 → MATERIAL_REQUIREMENT 声明原子（行0）。灵摆文本无素材行。
-            if req is not None:
-                decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=req))
+        if row == 0:
+            decl_atoms.extend(content)   # 声明原子 → 行0
+        elif row == 1:
+            main_text_effects = content
         else:
-            effs = atomize_effect(card, eff_text, opts)
-            if name == "灵摆效果":
-                # 标记为灵摆效果（从灵摆区发动）——构造新副本，不改 atomize_effect 返回对象
-                effs = [_replace_effect(e, activation_source=ActivationSource.PENDULUM_ZONE) for e in effs]
-            if name == "主效果":
-                main_text_effects = effs
-            else:
-                pendulum_effects = effs
+            # 标记为灵摆效果（从灵摆区发动）——构造新副本，不改 atomize_effect 返回对象
+            pendulum_effects = [_replace_effect(e, activation_source=ActivationSource.PENDULUM_ZONE) for e in content]
     cardname_freq = main_freq
 
     # 卡级声明原子 → 合成"声明 Effect"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
@@ -138,53 +128,37 @@ def segment_card(card: Card) -> Card:
                                ceffects=[[decl_eff], main_text_effects, pendulum_effects])
 
 
-def _prepare_segment(card: Card, text: str) -> tuple[Optional[MaterialRequirement], dict, str, str]:
-    """声明提取 + 剥离：提取素材/频率/前导声明，返回 (material_req, selective_hard_opts, effect_text, cardname_freq)。
+def atomize_effect(card: Card, text: str) -> tuple[list[AtomEffect], list[Effect], str]:
+    """统一处理器：完整文本 → (声明原子, 效果Effects, 卡名频率)。
 
-    从 atomize_effect 拆出的"声明活"：在效果分段前剥离非效果性前导声明（素材行/召唤条件/
-    规则声明/频率句/仪式句），只把剥离后的效果文本交给 atomize_effect 分段。
-    cardname_freq 为卡名级发动次数限制提取结果（无→""），不写 card，由调用方写入。
+    声明识别（剥离前）：素材行 → MATERIAL_REQUIREMENT 原子（payload=MaterialRequirement）；
+    选择性/区域级频率 → 效果分段后按编号分配（key 0 区域级卡名频率作用该区全部效果）；
+    卡名级频率 → 随返回值上抛。效果：剥离声明后分段 + 频率/触发原子同步。
+    纯函数：不修改传入对象。
     """
-    if not text:
-        return None, {}, "", ""
+    if not text.strip():
+        return [], [], ""
 
     text = _normalize_newlines(text)
 
     # 通常怪兽（TYPE_NORMAL）无效果文本，风味文本不进管线：类型分派在 segment_card
     # 已将其主效果文本置空（P37 · 灵摆通常怪兽仅解析灵摆段），此处无需再判类型。
 
-    # 提取选择性HARD_OPT声明
+    # 声明识别（必须在剥离前进行，剥离会移去素材行/频率句）
     selective_hard_opts = _extract_selective_hard_opt(text)
-
-    # §2.6: 提取卡名级发动次数限制前导句→返回 (text, cardname_freq)，不写 card
     text, cardname_freq = _extract_cardname_frequency(text, card)
-
-    # P28: 提取素材需求结构化数据（在剥离前进行，因为剥离会移去素材行）
     material_req = _extract_material_requirement(text)
 
     text = _strip_preamble(text, card)
-
     # 在剥离前导句后进行频率限制行过滤，确保频率句位于行首（前导句可能和频率句在同一行）
     # 注意：必须先剥离「XX」降临 等行首前导文本（包括 降临 召唤条件行），
     # 否则其后的频率句因位于同一行首位置被 「占位」 而导致 freq_effect 等 ^-anchored 模式无法匹配。
     text = re.sub(r'「[^」]+」[^。，\n]*?降临[^。，\n]*[。，]?', '', text).strip()
     # 仪式魔法通用前导句（无「」字段引用）——"暗属性仪式怪兽的降临必需。" 等
-    text = re.sub(r'[^。\n]*仪式怪兽[^。\n]*?降临必需[。，]?', '', text).strip()
-
+    text = re.sub(r'[^。\n]*仪式怪兽[^。，\n]*?降临必需[。，]?', '', text).strip()
     text = _filter_psct_notes(text)
 
-    return material_req, selective_hard_opts, text, cardname_freq
-
-
-def atomize_effect(card: Card, text: str, selective_hard_opts: dict) -> list[Effect]:
-    """纯效果分段：输入剥离声明后的效果文本，输出全新 Effect 列表。
-
-    声明活（素材/频率/前导句/仪式句）已由 _prepare_segment 上提；此处只做效果分段 +
-    频率/触发原子同步。纯函数：不修改传入 effect，原子同步构造新 Effect 副本返回。
-    """
-    if not text.strip():
-        return []
-
+    # 效果分段
     effects, numbered_effect_ids = _segment_text(card, text)
 
     effects = _apply_fallback_effects(card, effects, text)
@@ -193,7 +167,6 @@ def atomize_effect(card: Card, text: str, selective_hard_opts: dict) -> list[Eff
 
     # Fix A: 补卡级 USE_RESTRICTION 声明(§2.4.1.5 行1412)（返回新列表）
     effects = _extract_cardlevel_use_restriction(card, effects)
-
     # 频率声明 → FREQUENCY_RESTRICTION 乘数原子。
     # 优先级：选择性声明（_sel_freq，覆盖 _segment_text 构造期槽值）> _segment_text 内
     # _effect_props 逐效果 frequency() / _choose_one 强制 CHOOSE_ONE（eff._freq_decl 槽）。
@@ -239,7 +212,11 @@ def atomize_effect(card: Card, text: str, selective_hard_opts: dict) -> list[Eff
             eff = _replace_effect(eff, atoms=eff.atoms + [_build_trigger_atom(eff)])
         new_effects.append(eff)
 
-    return new_effects
+    # 声明原子（素材行，剥离前提取的 MaterialRequirement；灵摆文本无素材行恒空）
+    decl_atoms = []
+    if material_req is not None:
+        decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=material_req))
+    return decl_atoms, new_effects, cardname_freq
 
 
 def _replace_effect(eff: Effect, **kw) -> Effect:
