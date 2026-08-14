@@ -21,8 +21,10 @@ def spell_speed(eff: Effect, card: Card, text: str) -> int:
     """
     tc = eff._trigger_condition
     # P30-GAP-2: ON_DAMAGE_STEP子类型从底层触发条件逻辑继承，spell_speed判定路径与普通触发一致
-    if tc in (TC.PASSIVE, TC.PASSIVE_SUBSTITUTE, TC.RITUAL_CONDITION, TC.SUMMON_RULE,
-              TC.INHERENT_SUMMON, TC.AUTO_APPLY_ON_SUMMON, TC.USE_RESTRICTION, TC.USE_FACILITATION,
+    # 2026-08-13 迁移：删 SUMMON_RULE / USE_RESTRICTION（已为 ceffects[0] 声明原子，
+    # 不再生成 row1 效果，无需在此判定 spell_speed）。
+    if tc in (TC.PASSIVE, TC.PASSIVE_SUBSTITUTE, TC.RITUAL_CONDITION,
+              TC.INHERENT_SUMMON, TC.AUTO_APPLY_ON_SUMMON, TC.USE_FACILITATION,
               TC.PASSIVE_META_GRANT, TC.NAME_TREATED_AS_ARCHETYPE,
               TC.NAME_TREATED_AS_SPECIFIC_CARD, TC.PENDULUM_SCALE_PASSIVE,
               TC.PASSIVE_CONDITIONAL_SELF_DESTROY,

@@ -47,21 +47,21 @@ def _apply_effect_init(card: Card, text: str, eid: int):
     # P47: AlternativeTrigger 优先级高于 ON_FLIP 和 ON_* (§2.4.3)
     alt = build_alternative_trigger(text, card)
     if alt:
-        eff.alternative_trigger = alt
-        eff.trigger_condition = T.ON_ANY  # AlternativeTrigger 覆盖具体触发条件
+        eff._alternative_trigger = alt
+        eff._trigger_condition = T.ON_ANY  # AlternativeTrigger 覆盖具体触发条件
         # §2.3 行755: fallback字段 = 总窗口最大的子选项的枚举（向后兼容）
         # trigger_condition保持 ON_ANY（alt-trigger sentinel，多个消费方依赖）
         if alt.triggers:
             largest = max(alt.triggers, key=lambda op: op.timing_window)
             try:
-                eff.alt_largest_window_enum = T[largest.trigger_condition]
+                eff._alt_largest_window_enum = T[largest.trigger_condition]
             except KeyError:
-                eff.alt_largest_window_enum = None
+                eff._alt_largest_window_enum = None
     else:
         # 触发条件 — 使用原始文本（含"才能发动"等分割关键词）
-        eff.trigger_condition = detect_trigger(text, card)
+        eff._trigger_condition = detect_trigger(text, card)
 
-    if eff.trigger_condition in (T.NAME_TREATED_AS_ARCHETYPE, T.NAME_TREATED_AS_SPECIFIC_CARD):
+    if eff._trigger_condition in (T.NAME_TREATED_AS_ARCHETYPE, T.NAME_TREATED_AS_SPECIFIC_CARD):
         return eff, True
 
     return eff, False

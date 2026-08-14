@@ -21,16 +21,38 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     # 注意顺序：必须在 Type 1 纯限制（SUMMON_RULE）返回之前检测——"不能通常召唤。
     # 把自己墓地1只光属性怪兽除外才能特殊召唤"同时含"不能通常召唤"+"才能特殊召唤"，
     # 但动作句应归 INHERENT_SUMMON（原子保留计分），而非被当纯限制剥空。
+    # 2026-08-13 扩展对齐 parser.md:939 分界：所有含动作动词的召唤句归 Type 2。
     if re.search(r'(?:解放|除外|送去墓地|丢弃|回到手卡|回到卡组)[^。]{0,40}的场合(?:才能|可以)[^。]{0,20}特殊召唤', text):
+        return TC.INHERENT_SUMMON
+    # 动作句（无"的场合"变体）："把自己墓地存在的岩石族怪兽除外才能特殊召唤"（巨岩龙）
+    if re.search(r'(?:解放|除外|送去墓地|丢弃|回到手卡|回到卡组)[^。]{0,40}才能特殊召唤', text):
+        return TC.INHERENT_SUMMON
+    # "把X解放/除外/送去墓地的场合才能特殊召唤"（万物创世龙变体，P53-FIX-1 归 Type 2）
+    if re.search(r'把[^，。\n]{0,50}?(?:解放|除外|送去墓地)[^，。\n]{0,20}的场合才能特殊召唤', text):
+        return TC.INHERENT_SUMMON
+    # "把自己场上...解放...才能特殊召唤"
+    if re.search(r'把自己场上.*?解放.{0,20}才能(?:特殊召唤|通常召唤)', text):
         return TC.INHERENT_SUMMON
     # "做/作祭品特殊召唤"（旧式，无"的场合"）
     if re.search(r'(?:做|作)祭品[^。，\n]{0,30}特殊召唤', text):
         return TC.INHERENT_SUMMON
+    # 祭品...特殊召唤（无 做/作 前缀）："用X做祭品特殊召唤" / "解放X祭品特殊召唤"
+    if re.search(r'祭品[^。，]{0,30}特殊召唤', text):
+        return TC.INHERENT_SUMMON
     # XYZ 叠放变体："也能在自己场上...重叠来超量召唤"
     if re.search(r'也能[^。]*?重叠来(?:超量|XYZ|エクシーズ)召唤', text):
         return TC.INHERENT_SUMMON
+    # XYZ 叠放变体（分散式）："也能从自己场上的...超量怪兽...重叠来超量召唤"（银河眼光波刃龙）
+    if re.search(r'也能[^。]*?自己(?:场上|的).{0,30}(?:超量|XYZ|エクシーズ).{0,20}重叠来超量召唤', text):
+        return TC.INHERENT_SUMMON
+    # XYZ 叠放变体（卡名开头·条件分散式）："「卡名」在[条件]的回合也能在自己场上...重叠来超量召唤"
+    if re.search(r'「[^」]+」[^。]*?也能[^。]*?自己场上[^。]*?重叠来(?:超量|XYZ|エクシーズ)召唤', text):
+        return TC.INHERENT_SUMMON
     # 解放作召唤变体："也能把N只怪兽解放作召唤"
     if re.search(r'也能把[^。，\n]*解放[^。，\n]*(?:作召唤|上级召唤)', text):
+        return TC.INHERENT_SUMMON
+    # 解放作召唤变体（无"也"前缀 / 含"可以"）："可以把N只怪兽解放表侧表示上级召唤"（大太郎法师）
+    if re.search(r'(?:也能|可以)把[^。，\n]*解放[^。，\n]*(?:作召唤|上级召唤)', text):
         return TC.INHERENT_SUMMON
 
     # === Type 1 纯限制（SUMMON_RULE）：无玩家动作的方法限制声明 ===
@@ -53,41 +75,11 @@ def _rule_summon_rule(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     # PXX-FIX: 扩展到40字符以覆盖"用以上记的卡为融合素材的融合召唤才能特殊召唤"等长条件
     if re.search(r'这张卡用.{0,40}才能(?:从.{0,40})?特殊召唤', text):
         return TC.SUMMON_RULE
-    if re.search(r'(?:解放|除外|送去墓地).{0,20}的场合才能(?:特殊召唤|通常召唤|召唤)', text):
-        return TC.SUMMON_RULE
-    # P53-FIX-1: "把.{0,50}"的场合才能特殊召唤"——万物创世龙变体
-    # "场合"不代表触发式效果，整句语义是"只有通过解放满足条件才能特殊召唤"
-    if re.search(r'把.{0,50}"的场合才能特殊召唤', text):
-        # 确保前面无"发动"关键词
-        prefix = text[:text.find('的场合才能特殊召唤')] if '的场合才能特殊召唤' in text else ''
-        if '发动' not in prefix:
-            return TC.SUMMON_RULE
-    if re.search(r'把自己场上.*?解放.{0,20}才能(?:特殊召唤|通常召唤)', text):
-        return TC.SUMMON_RULE
     # 素材行残余，按召唤规则处理
     if re.match(r'^[\u300c\+×x\d\s怪兽只族属性]+$', text):
         return TC.SUMMON_RULE
-    # XYZ叠放召唤变体：「这张卡也能从自己场上的...超量怪兽...重叠来超量召唤」
-    # PXX-FIX: 支持「在自己场上」变体（如「银河眼光波刃龙」使用「在」而非「从」）
-    if re.search(r'也能[^。]*?自己(?:场上|的).{0,30}(?:超量|XYZ|エクシーズ).{0,20}重叠来超量召唤', text):
-        return TC.SUMMON_RULE
-    # P??-FIX: XYZ叠放召唤变体（卡名开头·条件分散式）：
-    # 「卡名」在[条件]的回合[有N次]也能在自己场上...重叠来超量召唤
-    # 如「征服斗魂 洛克斯」: 在「征服斗魂」怪兽进行过战斗的回合有1次也能在自己场上的...重叠来超量召唤
-    if re.search(r'「[^」]+」[^。]*?也能[^。]*?自己场上[^。]*?重叠来(?:超量|XYZ|エクシーズ)召唤', text):
-        return TC.SUMMON_RULE
-    # P??-FIX: 通过解放作通常召唤变体——「这张卡也能把N只怪兽解放作召唤」
-    # 如「守护神 艾克佐迪亚」①效果：这张卡也能把5只怪兽解放作召唤。
-    if re.search(r'也能把[^，。\n]*解放[^，。\n]*作召唤', text):
-        return TC.SUMMON_RULE
-    # P??-FIX: 「可以把N只[种族]怪兽解放表侧表示上级召唤」（大太郎法师69133798）
-    if re.search(r'(?:也能|可以)把[^，。\n]*解放[^，。\n]*(?:作召唤|上级召唤)', text):
-        return TC.SUMMON_RULE
     # 召唤时机限制：「这张卡的连接召唤不在主要阶段2不能进行」
     if re.search(r'召唤不在.{0,40}不能进行', text):
-        return TC.SUMMON_RULE
-    # P??-FIX: 旧式特殊召唤怪兽——"...做祭品特殊召唤上场"（旧卡"祭品"替代"解放"）
-    if re.search(r'祭品[^。，]{0,30}特殊召唤', text):
         return TC.SUMMON_RULE
     # P??-FIX: 使用「卡名」特殊召唤——特殊召唤条件（无"才能"变体）
     # 例：骷髅骑手（99721536）"使用「骷髅骑手的复活」特殊召唤。"

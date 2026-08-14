@@ -48,10 +48,10 @@ def _get_scopes_for_extraction(text: str, card):
     scopes = []
     primary = []
     if re.search(r'(?:这张卡|此卡)', text) and '对方' not in text[:20]:
-        primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.name))
+        primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.cname))
     for m in re.finditer(r'「([^」]+)」', text):
         name = m.group(1)
-        if name != card.name and name not in card.archetypes:
+        if name != card.cname and name not in card.carchetypes:
             primary.append(ScopeCondition(scope_type="EXACT_NAME", value=name))
     if primary:
         scopes.append(primary)

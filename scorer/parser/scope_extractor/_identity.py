@@ -15,11 +15,11 @@ def _extract_identity_scopes(text, card):
         is_trigger_subject = bool(re.search(
             r'(?:这张卡|此卡).{0,15}(?:被|送去|除外|解放|作为|回到|成为|召唤|特殊召唤|反转)', text))
         if re.search(r'(?:这张卡|此卡)(?:自身|本身)', text):
-            primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.name))
+            primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.cname))
         elif re.search(r'(?:这张卡|此卡)', text) and '对方' not in text[:20] and '场上的' not in text[:20]:
             # 仅当"这张卡"不是触发主语时才添加SELF_ONLY
             if not is_trigger_subject:
-                primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.name))
+                primary.append(ScopeCondition(scope_type="SELF_ONLY", value=card.cname))
 
     # EXACT_NAME — 字段引用(名字带有「XX」)不应同时加EXACT_NAME
     archetype_ref_names: Set[str] = set()
@@ -37,7 +37,7 @@ def _extract_identity_scopes(text, card):
         r'(?:超量|XYZ|同调|融合|连接|链接|仪式|灵摆|同步)?(怪兽|卡(?!组|片)|魔法|陷阱)')
     for m in re.finditer(r'「([^」]+)」', text):
         name = m.group(1)
-        if name != card.name and name not in archetype_ref_names:
+        if name != card.cname and name not in archetype_ref_names:
             # 检查后面是否紧跟"怪兽"/"卡"/"魔法"/"陷阱"（允许召唤方式修饰词） → 字段引用
             after = text[m.end():m.end()+10]
             card_type_m = _ARCHETYPE_AFTER_RE.match(after)

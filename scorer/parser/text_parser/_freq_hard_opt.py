@@ -7,60 +7,44 @@ from model.card import Effect, FrequencyRestriction
 def _extract_selective_hard_opt(text: str) -> Dict[int, FrequencyRestriction]:
     """从卡片文本中提取编号选择性频率声明
     P54-FIX-5: 同时提取SHARED_OPT共享OPT声明
+    2026-08-14 泛化：[怪兽|灵摆]效果限定词并入编号模式（主行"①的怪兽效果"、灵摆行"①的灵摆效果"），
+    并补区域级卡名频率（key 0，主行 plain/怪兽 + 灵摆行灵摆）。
     """
     result = {}
     # P27: HARD_OPT_PER_EFFECT_SELECTIVE——单个/多个编号单向频率限制
-    m = re.search(r'这个卡名的([①-⑳]+)的效果1回合只能使用1次', text)
+    #（含「卡名」前缀 + [怪兽|灵摆]限定；"①②的效果" / "①的怪兽效果" / "②的灵摆效果"）
+    m = re.search(r'(?:这个卡名的|「[^」]+」的)([①-⑳]+)的?(?:怪兽|灵摆)?效果1回合只能使用1次', text)
     if m:
         for ch in m.group(1):
             num = ord(ch) - ord('①') + 1
             result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
-    # P27: HARD_OPT_PER_EFFECT——支持带「的」和不带「的」两种变体
-    m = re.search(r'这个卡名的([①-⑳]+)的?效果1回合各能使用1次', text)
+    # P27: HARD_OPT_PER_EFFECT——支持带「的」和不带「的」两种变体（含怪兽/灵摆限定）
+    m = re.search(r'(?:这个卡名的|「[^」]+」的)([①-⑳]+)的?(?:怪兽|灵摆)?效果1回合各能使用1次', text)
     if m:
         for ch in m.group(1):
             num = ord(ch) - ord('①') + 1
             result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT
-    # 「卡名」的①②...的效果1回合各能使用1次（HARD_OPT_PER_EFFECT的「卡名」前缀变体）
-    m = re.search(r'「([^」]+)」的([①-⑳]+)的?效果1回合各能使用1次', text)
-    if m:
-        for ch in m.group(2):
-            num = ord(ch) - ord('①') + 1
-            result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT
-    # 「卡名」的①②...的效果1回合只能使用1次（HARD_OPT_PER_EFFECT_SELECTIVE的「卡名」前缀变体）
-    m = re.search(r'「([^」]+)」的([①-⑳]+)的效果1回合只能使用1次', text)
-    if m:
-        for ch in m.group(2):
-            num = ord(ch) - ord('①') + 1
-            result[num] = FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
     # P54-FIX-5: SHARED_OPT——"这个卡名的①②的效果1回合只能有1次使用其中任意1个"
-    m = re.search(r'这个卡名的([①-⑳]+)的效果1回合只能有1次使用其中任意1个', text)
+    m = re.search(r'(?:这个卡名的|「[^」]+」的)([①-⑳]+)的?(?:怪兽|灵摆)?效果1回合只能有1次使用其中任意1个', text)
     if m:
         shared_group = sum(ord(ch) for ch in m.group(0)[:10]) % 100 + 1
         for ch in m.group(1):
-            num = ord(ch) - ord('①') + 1
-            result[num] = FrequencyRestriction.SHARED_OPT
-            result[-num] = shared_group
-    # SHARED_OPT的「卡名」的①②...变体
-    m = re.search(r'「([^」]+)」的([①-⑳]+)的效果1回合只能有1次使用其中任意1个', text)
-    if m:
-        shared_group = sum(ord(ch) for ch in m.group(0)[:10]) % 100 + 1
-        for ch in m.group(2):
             num = ord(ch) - ord('①') + 1
             result[num] = FrequencyRestriction.SHARED_OPT
             result[-num] = shared_group
     # 决斗条件限制——"这个卡名的①的效果在...决斗中才能使用1次"
-    m = re.search(r'这个卡名的([①-⑳]+)的效果在[^。，\n]*?决斗中才能使用1次', text)
+    m = re.search(r'(?:这个卡名的|「[^」]+」的)([①-⑳]+)的?(?:怪兽|灵摆)?效果在[^。，\n]*?决斗中才能使用1次', text)
     if m:
         for ch in m.group(1):
             num = ord(ch) - ord('①') + 1
             result[num] = FrequencyRestriction.HARD_OPT_DUEL
-    # 「卡名」的①②...在...决斗中才能使用1次变体
-    m = re.search(r'「([^」]+)」的([①-⑳]+)的效果在[^。，\n]*?决斗中才能使用1次', text)
+    # 区域级卡名频率（key 0 = 该区域全部效果）："这个卡名的/「XX」的[怪兽|灵摆]效果1回合只能
+    # 使用1次"。主行=plain/怪兽效果，灵摆行=灵摆效果（按调用区域文本自然区分）。框架 §2.4 分区
+    # 频率。key 0 由 _apply_selective_hard_opt 应用到未被编号选择性命中的全部效果。
+    # 2026-08-14 修复：主行卡名频率此前被 _filter_psct_notes 整句剥离丢失（~519 张），现正确落地。
+    m = re.search(r'(?:这个卡名的|「[^」]+」的)(?:怪兽|灵摆)?效果1回合只能使用1次', text)
     if m:
-        for ch in m.group(2):
-            num = ord(ch) - ord('①') + 1
-            result[num] = FrequencyRestriction.HARD_OPT_DUEL
+        result[0] = FrequencyRestriction.HARD_OPT_CARDNAME
     return result
 
 
@@ -96,3 +80,12 @@ def _apply_selective_hard_opt(effects: List[Effect], selective_map: Dict[int, Fr
                 eff._shared_opt_group_id = shared_group_id
         else:
             eff._freq_decl = freq
+
+    # 区域级卡名频率（key 0）：应用于该区域未被编号选择性命中的全部效果。
+    # HARD_OPT_CARDNAME(×1.0) 为最严标准频率，min 规则下恒为约束（FREQUENCY 表无低于 1.0 值）。
+    # 已命中编号选择性声明的效果保留其编号频率（更具体，不覆盖）。
+    zone_freq = selective_map.get(0)
+    if zone_freq is not None:
+        for eff in effects:
+            if eff.id not in target_ids:
+                eff._freq_decl = zone_freq

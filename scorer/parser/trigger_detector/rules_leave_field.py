@@ -53,13 +53,13 @@ def _rule_leave_field_events(rule, text, card):
 
     # Spell/Trap卡不能作为融合/同调/超量/链接素材——跳过ON_USED_AS_MATERIAL模式
     # 由CONDITIONAL_IGNITION（优先级12）或魔法·陷阱卡默认触发（优先级14）处理
-    if card.card_type & (TYPE_SPELL | TYPE_TRAP) and re.search(r'作为(?:同调|融合|链接|连接|超量)素材', text):
+    if card.ctype & (TYPE_SPELL | TYPE_TRAP) and re.search(r'作为(?:同调|融合|链接|连接|超量)素材', text):
         return None
 
     for pat, tc in _LEAVE_FIELD_EVENTS:
         # P??-FIX: Spell/Trap卡的「基本分回复」等是效果动作描述，不是触发条件。
         # 此类卡应由_rule_spell_trap_default（优先级14）返回IGNITION。
-        if tc in (TC.ON_LP_CHANGE, TC.ON_RETURNED_TO_DECK, TC.ON_RETURNED_TO_HAND) and card.card_type & (TYPE_SPELL | TYPE_TRAP):
+        if tc in (TC.ON_LP_CHANGE, TC.ON_RETURNED_TO_DECK, TC.ON_RETURNED_TO_HAND) and card.ctype & (TYPE_SPELL | TYPE_TRAP):
             continue
         m = re.search(pat, text)
         if m:

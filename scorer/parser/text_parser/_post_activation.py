@@ -42,25 +42,25 @@ def _extract_activation_source(text: str, eff: Effect) -> ActivationSource:
 
     # 规则4: trigger_condition → GY
 
-    if eff.trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,):
+    if eff._trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_GY,):
 
         return ActivationSource.GY
 
     # 规则5: trigger_condition → BANISH
 
-    if eff.trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,):
+    if eff._trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,):
 
         return ActivationSource.BANISH
 
     # 规则6: trigger_condition → HAND
 
-    if eff.trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND, TriggerCondition.IGNITION_FROM_HAND):
+    if eff._trigger_condition in (TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND, TriggerCondition.IGNITION_FROM_HAND):
 
         return ActivationSource.HAND
 
     # 规则7: trigger_condition → PENDULUM_ZONE
 
-    if eff.trigger_condition in (TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
+    if eff._trigger_condition in (TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
 
                                   TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE):
 
@@ -68,7 +68,7 @@ def _extract_activation_source(text: str, eff: Effect) -> ActivationSource:
 
     # 规则8: 额外卡组召唤触发→EXTRA_DECK（从额外卡组出场后触发）
 
-    if eff.trigger_condition in (TriggerCondition.ON_SYNCHRO_SUMMON, TriggerCondition.ON_FUSION_SUMMON,
+    if eff._trigger_condition in (TriggerCondition.ON_SYNCHRO_SUMMON, TriggerCondition.ON_FUSION_SUMMON,
 
                                   TriggerCondition.ON_XYZ_SUMMON, TriggerCondition.ON_LINK_SUMMON,
 

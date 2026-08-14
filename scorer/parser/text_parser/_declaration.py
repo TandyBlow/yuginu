@@ -1,10 +1,23 @@
 """_declaration — 卡级声明原子提取（自 card_db/_infer.py 迁移，原子处理移出 card_db）。"""
 
 import re
-from model.card import ConditionalSelfDestruct, FrequencyRestriction, AtomEffect, ScopeCondition
+from model.card import (
+    ConditionalSelfDestruct, FrequencyRestriction, AtomEffect, ScopeCondition,
+    TriggerCondition, UseRestriction,
+)
+from parser.trigger_detector import detect_trigger
+from parser.trigger_detector.compound_trigger import restriction_duration
+
+# 2026-08-13：宽模式 USE_RESTRICTION 补充判定——覆盖"不能作为融合·同调·超量·连接召唤的
+# 素材"枚举列表（detect_trigger 的 .{0,10} 窗口装不下 >10 字符的枚举前缀）。对齐旧
+# _cardlevel_restriction.py 的主语约束（只认 这张卡/此卡/本卡 + 方法关键词 + 素材）。
+_BROAD_UR_PATTERN = re.compile(
+    r'(?:这张卡|此卡|本卡)(?:[^。①②③④⑤⑥⑦⑧⑨⑩\n]{0,40})?'
+    r'不能(?:作为|当作)(?:[^。①②③④⑤⑥⑦⑧⑨⑩\n]{0,20}?)'
+    r'(?:同调|融合|超量|链接|连接|XYZ|仪式)[^。①②③④⑤⑥⑦⑧⑨⑩\n]*素材')
 
 
-def extract_declaration_atoms(desc: str, name: str, archetypes) -> list:
+def extract_declaration_atoms(card) -> list:
     """从卡面文本提取卡级规则声明，返回 Card 级声明原子（declaration_atoms）。
 
     原子 base_value=0、category=declaration，不进入 effect.atoms（故不进 ICP 通用聚合），
@@ -13,6 +26,11 @@ def extract_declaration_atoms(desc: str, name: str, archetypes) -> list:
     不用全库字段名表（setnames）。FIELD_REFERENCE 目前无消费者，影响仅限
     跨字段引用被归入 NAME_REFERENCE 的边界。
     """
+    # 卡级声明覆盖整卡：主文本 + 灵摆文本都扫（灵摆文本里的声明也提取）。
+    desc = (card.cdesc or "") + "\n" + (card.cpend or "")
+    name = card.cname
+    archetypes = card.carchetypes
+
     # 仪式魔法卡名
     ritual_spell_required = ""
     rm = re.search(r'「([^」]+)」降临', desc)
@@ -48,29 +66,81 @@ def extract_declaration_atoms(desc: str, name: str, archetypes) -> list:
             named_refs.add(ref_name)
 
     # cannot_be_special_summoned / cannot_be_normal_summoned
-    cannot_be_ss = "不能特殊召唤" in desc
-    cannot_be_ns = "不能通常召唤" in desc
+    # 2026-08-13 扩展：覆盖 "不能召唤·反转召唤·特殊召唤"（奇迹反转士/天照大神）——三段连排
+    # 的完全不能召唤声明，语义等同 CANNOT_NORMAL_SUMMON + CANNOT_SPECIAL_SUMMON。
+    # 2026-08-14 修复：排除玩家侧自肃——"自己不是「XX」怪兽不能特殊召唤" / "这个效果的发动后
+    # …不能特殊召唤" 是自肃（玩家被限制召唤非X怪兽），卡本身仍可特召，应作
+    # PASSIVE_CONDITIONAL_SELF_RESTRICTION 效果/self_lock 计分，不得提升为卡级
+    # CANNOT_SPECIAL_SUMMON 声明（框架 parser.md:278 cannot_be_special_summoned="这张卡不能特殊召唤"）。
+    _self_lock_ss = re.search(r'(?:自己不是|这个效果的发动后)[^。，\n]{0,40}不能(?:灵摆|特殊)召唤', desc)
+    cannot_be_ss = (
+        ("不能特殊召唤" in desc or "不能反转召唤·特殊召唤" in desc
+         or "不能召唤·反转召唤·特殊召唤" in desc)
+        and not _self_lock_ss
+    )
+    cannot_be_ns = ("不能通常召唤" in desc or "不能召唤·反转召唤·特殊召唤" in desc)
 
     # 2026-08-11 Type1/Type2 拆分：禁止替代出场路径声明——只能按指定方式/指定卡出场
     # （对应 SUMMON_RULE Type 1 纯限制："用X召唤才能从额外卡组特殊召唤" / "不用X召唤
     # 不能特殊召唤" / "只能通过xx的特殊召唤" / "必须用[方式]才能特殊召唤" / "用卡的效果
     # 才能特殊召唤"）。payload 存出场方式/指定卡名，供 ISD"禁止替代出场路径"约束消费。
+    # 2026-08-13 扩展对齐 rules_cardtype._rule_summon_rule 全部 Type 1 变体（纯限制无动作）。
     ss_except_own_method = ""
+    # "用X召唤才能从额外卡组特殊召唤"（融合/同调/超量/链接的固有方法）
     _m = re.search(r'用([^。，\n]{0,20})召唤才能从额外卡组特殊召唤', desc)
-    if not _m:
+    if _m:
+        ss_except_own_method = _m.group(1)
+    # "不用X召唤不能特殊召唤"（不能用替代方式出场）
+    if not ss_except_own_method:
         _m = re.search(r'不用([^。，\n]{0,20})召唤不能(?:特殊召唤|召唤)', desc)
-    if not _m:
+        if _m:
+            ss_except_own_method = _m.group(1)
+    # "只能通过「X」的特殊召唤" / "只能通过X来召唤/才能特殊召唤"（指定卡/方式）
+    if not ss_except_own_method:
         _m = re.search(r'只能通过「([^」]+)」[^。，\n]{0,10}(?:的)?特殊召唤', desc)
         if _m:
             ss_except_own_method = "NAMED_CARD:" + _m.group(1)
-    if not _m:
+        else:
+            _m = re.search(r'只能通过([^。，\n]{0,20})(?:来召唤|才能特殊召唤|来特殊召唤)', desc)
+            if _m:
+                ss_except_own_method = _m.group(1)
+    # "必须用X才能特殊召唤" / "用X才能特殊召唤"
+    if not ss_except_own_method:
         _m = re.search(r'(?:必须)?用([^。，\n]{0,20})才能特殊召唤', desc)
-    if not _m:
+        if _m:
+            ss_except_own_method = _m.group(1)
+    # "这张卡用X才能特殊召唤"（含 40 字符扩展：用以上记的卡为融合素材的融合召唤…）
+    # 2026-08-13 排除动作动词：动作句（除外/解放/送去墓地等）归 INHERENT_SUMMON（Type 2），
+    # 不是 Type 1 纯限制（防 ABC-神龙歼灭者等被 EXTRA_DECK 兜底误判）。
+    if not ss_except_own_method:
+        _m = re.search(r'这张卡用((?![^。，\n]*(?:除外|解放|送去墓地|丢弃|祭品|支付))[^。，\n]{0,40})才能(?:从[^。，\n]{0,40})?特殊召唤', desc)
+        if _m:
+            ss_except_own_method = _m.group(1)
+    # "用卡的效果才能特殊召唤"
+    if not ss_except_own_method:
         if '用卡的效果才能特殊召唤' in desc:
-            _m = True
             ss_except_own_method = "ANY_EFFECT"
-    if _m and not ss_except_own_method:
-        ss_except_own_method = _m.group(1)
+    # "不是从X不能特殊召唤"（只能从特定区域出场，如"不是从墓地中不能特殊召唤"）
+    if not ss_except_own_method:
+        _m = re.search(r'(?:这张卡|此卡)不是从([^，。\n]{0,20})不能(?:特殊召唤|召唤)', desc)
+        if _m:
+            ss_except_own_method = "NOT_FROM:" + _m.group(1)
+    # "不能从X特殊召唤"（源限制：不能从特定区域出场，如时械神"不能从卡组特殊召唤"）——
+    # 语义 ≠ "不能特殊召唤"，但仍被 parser 归 SUMMON_RULE，保留 has_declaration 信号。
+    if not ss_except_own_method:
+        _m = re.search(r'(?:这张卡|此卡)不能从([^，。\n]{0,10})(?:特殊召唤|召唤)', desc)
+        if _m:
+            ss_except_own_method = "NOT_FROM:" + _m.group(1)
+    # "使用「卡名」特殊召唤"（指定卡召唤手续，如 骷髅骑手）
+    if not ss_except_own_method:
+        _m = re.search(r'使用「([^」]+)」[^。\n]{0,30}?特殊召唤', desc)
+        if _m:
+            ss_except_own_method = "NAMED_CARD:" + _m.group(1)
+    # "召唤不在X不能进行"（召唤时机限制，如"连接召唤不在主要阶段2不能进行"）
+    if not ss_except_own_method:
+        _m = re.search(r'召唤不在([^，。\n]{0,40})不能进行', desc)
+        if _m:
+            ss_except_own_method = "TIMING:" + _m.group(1)
 
     # P50-ARCH-1: field_slot_limits——字段级场上数量锁
     # "「XX」怪兽在场上只能有N只表侧表示存在"
@@ -146,8 +216,49 @@ def extract_declaration_atoms(desc: str, name: str, archetypes) -> list:
         atoms.append(AtomEffect(type="EQUIPMENT_CAP", quantity=float(cap),
                                 scopes_groups=[[ScopeCondition(scope_type="EXACT_NAME", value=nm)]]))
 
+    # 2026-08-13: USE_RESTRICTION 声明原子（从 row1 Effect 迁移）——逐句判定，
+    # 复用 detect_trigger 的 rules_cardtype._rule_use_restriction 判定，保证与原
+    # row1 USE_RESTRICTION 效果一一对应。payload=UseRestriction(全文+duration)。
+    for _ur in _extract_use_restrictions(card):
+        atoms.append(AtomEffect(type="USE_RESTRICTION", declaration_payload=_ur))
+
     # 分类标签盖章：声明原子统一 category="declaration"
     for a in atoms:
         a.category = "declaration"
 
     return atoms
+
+
+def _extract_use_restrictions(card) -> list:
+    """扫描 desc 各句，提取 USE_RESTRICTION 使用方式限制声明。
+
+    与 parser 逐段判定共用同一套规则（trigger_detector/rules_cardtype.py 的
+    _rule_use_restriction，经 detect_trigger 按优先级调用），逐句判定保证声明
+    原子与原 row1 USE_RESTRICTION 效果一一对应。duration 经 restriction_duration
+    从原文提取（P28 时效维度）。
+
+    2026-08-13 修复：payload.text 剥离前导条件从句（"把这张卡作为X素材的场合，"），
+    与 parser parse_effect_parts 对 effect_text 的剥离对齐——否则条件从句里的
+    "同调素材"等关键词会被二次计数（如 彼岸的恶鬼：同调素材+同调召唤=2 而非 1）。
+    """
+    results = []
+    for sent in re.split(r'[。\n]+', card.cdesc or ''):
+        sent = sent.strip()
+        if not sent:
+            continue
+        # detect_trigger 标准判定 + 宽模式补充（覆盖"不能作为融合·同调·超量·连接召唤的
+        # 素材"枚举列表，detect_trigger 的 .{0,10} 窗口装不下 >10 字符的枚举前缀）。
+        _is_ur = detect_trigger(sent + '。', card) == TriggerCondition.USE_RESTRICTION
+        if not _is_ur and _BROAD_UR_PATTERN.search(sent):
+            _is_ur = True
+        if _is_ur:
+            # 剥离前导条件从句（"把这张卡作为[同调]素材的场合，" / "X时，"）与
+            # 修饰语（"持有超量素材的这张卡" → "这张卡"），保留限制主体。与 parser
+            # parse_effect_parts 对 effect_text 的剥离对齐，避免条件从句中的素材关键词
+            # 二次计数（如 彼岸的恶鬼：同调素材+同调召唤=2 而非 1；超量铠甲·要塞式：
+            # 持有超量素材的+超量召唤=2 而非 1）。
+            _clean = sent
+            _clean = re.sub(r'^[^。\n]*?(?:的场合|时)[，,]\s*', '', _clean)
+            _clean = re.sub(r'^[^。\n]*?的这张卡', '这张卡', _clean)
+            results.append(UseRestriction(text=_clean + '。', duration=restriction_duration(sent)))
+    return results

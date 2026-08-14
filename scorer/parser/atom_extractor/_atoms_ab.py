@@ -93,7 +93,7 @@ def _extract_atoms_b(atoms, text, card, is_negate, condition_text='', _original_
             atom.quantity_estimate = (1 - _ceil_weight) * cautious_estimate + _ceil_weight * ceil_estimate
         if _orig_st == "SEARCH_EXACT_NAME":
             name_m = re.search(r'「([^」]+)」', text)
-            if name_m and name_m.group(1) == card.name:
+            if name_m and name_m.group(1) == card.cname:
                 atom.is_self_search = True
         atom.search_precision_multiplier = base / 1.5
         atoms.append(atom)

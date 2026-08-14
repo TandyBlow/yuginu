@@ -1,6 +1,6 @@
 """rules_passive_generic — 由 trigger_detector.py 拆出"""
 
-from database.card_db import TYPE_SPELL, TYPE_TRAP
+from database.card_db import TYPE_SPELL, TYPE_TRAP, TYPE_PENDULUM
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
@@ -24,9 +24,9 @@ def _rule_passive(rule, text, card):
         # 这类文本应交由IGNITION/Quick Effect规则处理
         if re.search(r'可以.{0,80}发动', text):
             pass
-        elif card.card_type & TYPE_SPELL and not (card.card_type & (TYPE_CONTINUOUS | TYPE_FIELD | TYPE_EQUIP)):
+        elif card.ctype & TYPE_SPELL and not (card.ctype & (TYPE_CONTINUOUS | TYPE_FIELD | TYPE_EQUIP)):
             pass  # Non-continuous spells are one-shot activated effects, not PASSIVE
-        elif card.card_type & TYPE_TRAP and not (card.card_type & TYPE_CONTINUOUS):
+        elif card.ctype & TYPE_TRAP and not (card.ctype & TYPE_CONTINUOUS):
             pass  # Non-continuous traps are one-shot activated effects, not PASSIVE
         else:
             return TC.PASSIVE
@@ -65,7 +65,7 @@ def _rule_passive(rule, text, card):
         return TC.PASSIVE
     # PENDULUM_SCALE_PASSIVE: 灵摆区持续自肃效果（无"发动"关键词、无触发条件）
     # 如"自己不是X属性怪兽不能灵摆召唤"、"自己不是X属性不能灵摆召唤"
-    if (card.pendulum_scale is not None
+    if (card.ctype & TYPE_PENDULUM
         and '发动' not in text
         and re.search(r'(?:不是|没有).{0,20}(?:不能灵摆召唤|不能特殊召唤|不能召唤)', text)):
         return TC.PENDULUM_SCALE_PASSIVE

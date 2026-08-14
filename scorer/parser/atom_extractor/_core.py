@@ -93,7 +93,23 @@ def extract_atoms(text: str, card: Card, condition_text: str = "", trigger_condi
     # P44-GAP-3C: "各" AND来源检测
     _annotate_source_locations_and(text, atoms)
 
+    # 分类标签盖章：动作原子从 catalog 盖 category（触发/频率/声明原子在各自创建点显式盖）
+    _stamp_atom_categories(atoms)
+
     return atoms
+
+
+def _stamp_atom_categories(atoms: list) -> None:
+    """给原子实例打上 category 标签（2026-08-11，消灭「文档宣称 vs 代码缺失」漂移）。
+
+    已带 category 的原子跳过（触发/频率/声明原子在创建点显式盖的优先）。
+    """
+    from registry.atom_catalog import ATOM_CATALOG
+    for a in atoms:
+        if a.category:
+            continue
+        spec = ATOM_CATALOG.get(a.type)
+        a.category = spec.category if spec else "misc"
 
 
 # P55-ARCH-4: parse_atoms 别名，与 spec 文档中的函数名一致

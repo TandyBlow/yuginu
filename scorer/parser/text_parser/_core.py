@@ -1,9 +1,10 @@
 """_core — 由 text_parser.py 拆出"""
 
+import os
 import re
 from typing import Dict, List, Optional
 from model.card import (
-    Card, Effect, TriggerCondition,
+    Card, Effect, TriggerCondition, get_trigger_condition,
     FrequencyRestriction, ActivationSource, AtomEffect, TriggerDecl, MetaEffectType,
     OptionalAlternativeActivationCost, ConditionalChoiceUpgrade,
     ConditionalEffectGrant, CostAtom, MaterialCondition, MaterialConditionType,
@@ -49,7 +50,7 @@ T = TriggerCondition  # shorthand
 # ===== 效果文本分段（入口） =====
 
 
-def segment_effects(card: Card) -> List[Effect]:
+def segment_card(card: Card) -> list[list[Effect]]:
     """主入口：将卡片效果文本分段并解析为Effect对象列表
 
     同时解析主效果文本(main_text)和灵摆效果(pendulum_text)
@@ -77,44 +78,56 @@ def segment_effects(card: Card) -> List[Effect]:
     card.cdesc = text
     card.cpend = pend_text
 
-    main_text_effects, material_req = _segment_effect_text(card, text)
-
-    # === 解析灵摆效果文本 ===
+    # 切四部分 + 循环：主/灵摆各拆（声明产物, 效果文本），效果段走 atomize_effect。
+    # 素材声明归 ceffects[0]，主效果归 ceffects[1]，灵摆效果归 ceffects[2]。
+    decl_atoms = []
+    main_text_effects = []
     pendulum_effects = []
-    if pend_text and pend_text.strip():
-        pendulum_effects, _ = _segment_effect_text(card, pend_text.strip())
-        # 标记为灵摆效果（从灵摆区发动）
-        for pe in pendulum_effects:
-            pe.activation_source = ActivationSource.PENDULUM_ZONE
-
-    # 灵摆效果并入 ceffects 行2（2026-08-11 二维化，原独立字段 pendulum_effects 删除）
+    for zone, zone_text in (("main", text), ("pendulum", pend_text)):
+        material_req, selective_hard_opts, effect_text = _prepare_segment(card, zone_text)
+        # P28: 素材要求 → MATERIAL_REQUIREMENT 声明原子（行0）。只取主效果文本的素材（灵摆文本无素材行）。
+        if zone == "main" and material_req is not None:
+            decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=material_req))
+        effects = atomize_effect(card, effect_text, selective_hard_opts)
+        if zone == "main":
+            main_text_effects = effects
+        else:
+            # 标记为灵摆效果（从灵摆区发动）
+            for pe in effects:
+                pe.activation_source = ActivationSource.PENDULUM_ZONE
+            pendulum_effects = effects
 
     # 卡级声明原子 → 合成"声明 Effect"（ceffects[0][0]，id=0 + trigger=RITUAL_CONDITION）。
     # ceffects 二维：行0=效果外原子，行1=主要效果，行2=灵摆效果。
-    decl_atoms = extract_declaration_atoms(card.cdesc, card.cname, card.carchetypes)
-    # P28: 素材要求 → MATERIAL_REQUIREMENT 声明原子（行0，payload=MaterialRequirement）。
-    # 只取主效果文本的素材（灵摆文本无素材行）；原 Card.material_requirement 字段 2026-08-11 迁移至此。
-    if material_req is not None:
-        decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=material_req))
+    # extract_declaration_atoms(card) 扫主+灵摆全文（卡级声明覆盖整卡）。
+    decl_atoms = extract_declaration_atoms(card) + decl_atoms
+    # 2026-08-13 迁移：SUMMON_RULE（Type 1 纯限制）与 USE_RESTRICTION 已是声明原子
+    # （_declaration.py 从 cdesc 提取，见 CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD /
+    # USE_RESTRICTION），不再作为 row1(row2) 效果存在。消费方已迁移为读声明原子，
+    # 此处从主/灵摆效果行剔除残留的这两种 trigger 效果。
+    _decl_triggers = (TriggerCondition.SUMMON_RULE, TriggerCondition.USE_RESTRICTION)
+    # SKIP_DECL_FILTER=1 时跳过剔除（测试钩子：等价性对比需要旧 row1 效果）
+    if not os.environ.get('SKIP_DECL_FILTER'):
+        main_text_effects = [e for e in main_text_effects if get_trigger_condition(e) not in _decl_triggers]
+        pendulum_effects = [e for e in pendulum_effects if get_trigger_condition(e) not in _decl_triggers]
     decl_eff = Effect(id=0, atoms=decl_atoms)
     decl_eff._trigger_condition = TriggerCondition.RITUAL_CONDITION
-    decl_eff.atoms.append(_build_trigger_atom(decl_eff))  # decl_eff 不经 _segment_effect_text 同步，手动补触发原子
+    decl_eff.atoms.append(_build_trigger_atom(decl_eff))  # decl_eff 不经 atomize_effect 同步，手动补触发原子
     return [[decl_eff], main_text_effects, pendulum_effects]
 
 
-def _segment_effect_text(card: Card, text: str) -> tuple[List[Effect], Optional[MaterialRequirement]]:
-    """通用效果文本分段管线——主效果文本和灵摆效果文本共用。
+def _prepare_segment(card: Card, text: str) -> tuple[Optional[MaterialRequirement], dict, str]:
+    """声明提取 + 剥离：提取素材/频率/前导声明，返回 (material_req, selective_hard_opts, effect_text)。
 
-    返回 (effects, material_req)：material_req 为主效果文本提取的素材需求（无→None）。
-    2026-08-11：原 Card.material_requirement 字段迁移为随返回值上抛 → segment_effects
-    合成 MATERIAL_REQUIREMENT 声明原子；灵摆调用返回的素材被忽略（素材行只在主效果文本）。
+    从 atomize_effect 拆出的"声明活"：在效果分段前剥离非效果性前导声明（素材行/召唤条件/
+    规则声明/频率句/仪式句），只把剥离后的效果文本交给 atomize_effect 分段。
     """
     if not text:
-        return [], None
+        return None, {}, ""
 
     text = _normalize_newlines(text)
 
-    # 通常怪兽（TYPE_NORMAL）无效果文本，风味文本不进管线：类型分派在 segment_effects
+    # 通常怪兽（TYPE_NORMAL）无效果文本，风味文本不进管线：类型分派在 segment_card
     # 已将其主效果文本置空（P37 · 灵摆通常怪兽仅解析灵摆段），此处无需再判类型。
 
     # 提取选择性HARD_OPT声明
@@ -136,6 +149,18 @@ def _segment_effect_text(card: Card, text: str) -> tuple[List[Effect], Optional[
     text = re.sub(r'[^。\n]*仪式怪兽[^。\n]*?降临必需[。，]?', '', text).strip()
 
     text = _filter_psct_notes(text)
+
+    return material_req, selective_hard_opts, text
+
+
+def atomize_effect(card: Card, text: str, selective_hard_opts: dict) -> list[Effect]:
+    """纯效果分段：输入剥离声明后的效果文本，输出 Effect 列表。
+
+    声明活（素材/频率/前导句/仪式句）已由 _prepare_segment 上提；此处只做效果分段 +
+    频率/触发原子同步。
+    """
+    if not text.strip():
+        return []
 
     effects, numbered_effect_ids = _segment_text(card, text)
 
@@ -178,7 +203,7 @@ def _segment_effect_text(card: Card, text: str) -> tuple[List[Effect], Optional[
             continue
         eff.atoms.append(_build_trigger_atom(eff))
 
-    return effects, material_req
+    return effects
 
 
 def _build_trigger_atom(eff: Effect) -> AtomEffect:

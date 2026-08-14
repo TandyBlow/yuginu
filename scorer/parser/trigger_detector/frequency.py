@@ -16,6 +16,14 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
         return FrequencyRestriction.PER_ZONE_ENTRY_ONE_TIME_USE
     if '这个卡名的效果1回合只能使用1次' in text:
         return FrequencyRestriction.HARD_OPT_CARDNAME
+    # 2026-08-14 [怪兽|灵摆]效果限定词频率变体（区域级/编号级，嵌入效果文本时）——须在 SOFT_OPT
+    # 兜底前判定。含「卡名」前缀变体（"「XX」的怪兽/灵摆效果1回合只能使用1次"）。
+    if re.search(r'(?:这个卡名的|「[^」]+」的)(?:怪兽|灵摆)?效果1回合只能使用1次', text):
+        return FrequencyRestriction.HARD_OPT_CARDNAME
+    if re.search(r'(?:这个卡名的|「[^」]+」的)[①-⑳]+的?(?:怪兽|灵摆)?效果1回合只能使用1次', text):
+        return FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
+    if re.search(r'(?:这个卡名的|「[^」]+」的)[①-⑳]+的?(?:怪兽|灵摆)?效果1回合各能使用1次', text):
+        return FrequencyRestriction.HARD_OPT_PER_EFFECT
     # HARD_OPT_CARDNAME_VARIANT2——全卡选发HARD OPT（"这个卡名的效果1回合只能有1次使用其中任意1个"）
     if re.search(r'这个卡名的效果1回合只能有1次使用其中任意1个', text):
         return FrequencyRestriction.HARD_OPT_CARDNAME
@@ -97,11 +105,11 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
     # ONE_TIME_USE 自动判定规则（§2.5）：仅对NORMAL/QUICKPLAY/RITUAL魔法和NORMAL陷阱自动标记
     # 放在RESOURCE_BOUNDED之前，确保一次性魔法·陷阱的cost不误判为资源绑定型频率
     # 永续魔法·场地魔法·装备魔法·永续陷阱·反击陷阱发动后留在场上→不在此列
-    if card.card_type & TYPE_SPELL:
-        if not (card.card_type & (TYPE_CONTINUOUS | TYPE_FIELD | TYPE_EQUIP)):
+    if card.ctype & TYPE_SPELL:
+        if not (card.ctype & (TYPE_CONTINUOUS | TYPE_FIELD | TYPE_EQUIP)):
             return FrequencyRestriction.ONE_TIME_USE
-    elif card.card_type & TYPE_TRAP:
-        if not (card.card_type & (TYPE_CONTINUOUS | TYPE_COUNTER)):
+    elif card.ctype & TYPE_TRAP:
+        if not (card.ctype & (TYPE_CONTINUOUS | TYPE_COUNTER)):
             return FrequencyRestriction.ONE_TIME_USE
 
     # P30-GAP-6: RESOURCE_BOUNDED自检——素材/指示物消耗效果

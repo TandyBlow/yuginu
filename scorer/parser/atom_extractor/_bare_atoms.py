@@ -102,22 +102,22 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card, conditio
                         _src_locs.add('HAND')
                     # P??-FIX(6764709): Also check original card text since _strip_preamble removes
                     # "这张卡不能通常召唤。" from the effect text passed to atom extraction.
-                    if '不能通常召唤' in card.effect_text:
+                    if '不能通常召唤' in card.cdesc:
                         _src_locs.add('HAND')
                     # P??-FIX: 使用「卡名」特殊召唤→特殊召唤怪兽隐含来源手卡
                     # YGO规则：使用「卡名」特殊召唤是仪式怪兽或特殊召唤怪兽的召唤条件，
                     # 此类怪兽默认从手卡特殊召唤（如骷髅骑手99721536）
                     if re.search(r'使用\u300c[^\u300d]+\u300d[^。\n]{0,30}?特殊召唤', _nearby):
                         _src_locs.add('HAND')
-                    if not _src_locs and card.effect_text and re.search(r'使用\u300c[^\u300d]+\u300d[^。\n]{0,30}?特殊召唤', card.effect_text):
+                    if not _src_locs and card.cdesc and re.search(r'使用\u300c[^\u300d]+\u300d[^。\n]{0,30}?特殊召唤', card.cdesc):
                         _src_locs.add('HAND')
                 # P??-FIX(80551130): 当effect_text中找不到来源关键词时，检查condition_text
                 # 同时也检查卡片完整effect_text（_strip_preamble移除的"以...除外...为对象"等条件句
                 # 会导致来源"BANISH"信息丢失）
-                if not _src_locs and card.effect_text:
-                    _ss_pos_full = card.effect_text.find('特殊召唤')
+                if not _src_locs and card.cdesc:
+                    _ss_pos_full = card.cdesc.find('特殊召唤')
                     if _ss_pos_full >= 0:
-                        _nearby_full = card.effect_text[max(0, _ss_pos_full - 100):_ss_pos_full + 10]
+                        _nearby_full = card.cdesc[max(0, _ss_pos_full - 100):_ss_pos_full + 10]
                         if '除外' in _nearby_full:
                             _src_locs.add('BANISH')
                         if re.search(r'(?:自己|对方)?墓地', _nearby_full):

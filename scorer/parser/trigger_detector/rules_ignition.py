@@ -1,6 +1,6 @@
 """rules_ignition — 由 trigger_detector.py 拆出"""
 
-from database.card_db import TYPE_SPELL, TYPE_TRAP
+from database.card_db import TYPE_SPELL, TYPE_TRAP, TYPE_PENDULUM
 import re
 from typing import Optional, Callable
 from dataclasses import dataclass, field
@@ -61,7 +61,7 @@ def _rule_conditional_ignition(rule: TriggerRule, text: str, card: Card) -> Opti
         # 灵摆效果文本含"这张卡特殊召唤"，无"时/场合"触发词和场上条件
         if (re.search(r'(?:这张卡|此卡).{0,10}(?:特殊召唤|从灵摆区)', text)
             and not re.search(r'(?:场合|时)', text)
-            and card.pendulum_scale is not None):
+            and card.ctype & TYPE_PENDULUM):
             return TC.IGNITION_FROM_PENDULUM_ZONE
         if re.search(r'(?:自己|对方)场上.{0,15}的场合才能发动', text):
             return TC.ON_ACTIVATION_CONDITIONAL
@@ -143,7 +143,7 @@ def _rule_added_to_hand(rule, text, card):
 
 @register_rule("魔法·陷阱卡默认触发", 14)
 def _rule_spell_trap_default(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
-    if card.card_type & (TYPE_SPELL | TYPE_TRAP):
+    if card.ctype & (TYPE_SPELL | TYPE_TRAP):
         if re.search(r'(?:场上|自己|对方).{0,15}(?:存在|的场合|时).{0,10}才能发动', text):
             return TC.ON_ACTIVATION_CONDITIONAL
         if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text and '可以发动' not in text:
@@ -151,12 +151,12 @@ def _rule_spell_trap_default(rule: TriggerRule, text: str, card: Card) -> Option
             # Normal Spell, Quick-Play Spell, Normal Trap, Counter Trap are
             # one-shot activated effects — "只要...存在" clauses in their texts
             # are restrictions/conditions on the IGNITION effect, not passive effects.
-            if card.card_type & TYPE_SPELL:
-                if card.card_type & (TYPE_CONTINUOUS | TYPE_FIELD | TYPE_EQUIP):
+            if card.ctype & TYPE_SPELL:
+                if card.ctype & (TYPE_CONTINUOUS | TYPE_FIELD | TYPE_EQUIP):
                     return TC.PASSIVE
                 return TC.IGNITION
-            elif card.card_type & TYPE_TRAP:
-                if card.card_type & TYPE_CONTINUOUS:
+            elif card.ctype & TYPE_TRAP:
+                if card.ctype & TYPE_CONTINUOUS:
                     return TC.PASSIVE
                 return TC.IGNITION
             return TC.PASSIVE  # fallback

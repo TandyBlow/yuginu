@@ -18,7 +18,7 @@ def _apply_effect_props(eff: Effect, card: Card, text: str, eid: int) -> None:
 
     # §2.4.1.7: IGNITION边界——cost含"手卡"来源 且 无显式位置声明
     # 例: "把手卡·场上的这张卡送去墓地才能发动"→IGNITION+isd_modifier
-    if eff.trigger_condition == T.IGNITION:
+    if eff._trigger_condition == T.IGNITION:
         has_hand_cost = bool(re.search(r'把手卡[^，。]*?(?:送去墓地|解放|除外|丢弃|回到|返回)', text))
         has_explicit_position = bool(re.search(r'(?:这张卡|此卡)(?:在手卡|在墓地|在除外|在灵摆)', text))
         if has_hand_cost and not has_explicit_position:
@@ -27,7 +27,7 @@ def _apply_effect_props(eff: Effect, card: Card, text: str, eid: int) -> None:
     # 效果属性
     eff.spell_speed = spell_speed(eff, card, text)
     eff.timing_word = timing_word(text)
-    eff.is_mandatory = is_mandatory(text, eff.trigger_condition)
+    eff.is_mandatory = is_mandatory(text, eff._trigger_condition)
     eff.is_quick_effect = is_quick_effect(text)
     eff._freq_decl = frequency(text, card)
 
@@ -80,7 +80,7 @@ def _apply_effect_props(eff: Effect, card: Card, text: str, eid: int) -> None:
                     )
                     break
 
-    eff.trigger_constraint = trigger_constraint(text)
+    eff._trigger_constraint = trigger_constraint(text)
 
     # P53008933-FIX: 自召唤触发→TRIGGER_SOURCE_SCOPE(EXACT_NAME)
     # 当触发效果使用「这张卡召唤·特殊召唤的场合」等自主语模式时，
@@ -92,7 +92,7 @@ def _apply_effect_props(eff: Effect, card: Card, text: str, eid: int) -> None:
         T.ON_SYNCHRO_SUMMON, T.ON_XYZ_SUMMON, T.ON_LINK_SUMMON,
         T.ON_PENDULUM_SUMMON,
     })
-    if eff.trigger_condition in _SELF_SUMMON_TCS:
+    if eff._trigger_condition in _SELF_SUMMON_TCS:
         if (re.search(r'这张卡[^，。\n]{0,20}?(?:召唤·特殊召唤|召唤·反转|召唤|通常召唤|特殊召唤|仪式召唤|融合召唤|同调召唤|超量召唤|链接召唤|连接召唤|灵摆召唤).{0,5}(?:的场合|时|的回合)', text)
             # P60187739-FIX: effect-body self-summon (e.g. 自己对怪兽的召唤成功的回合，这张卡可以从手卡特殊召唤)
             or re.search(r'这张卡[^，。\n]{0,30}(?:从手卡|从墓地|从卡组|从额外卡组)[^，。\n]{0,15}特殊召唤', text)
@@ -101,11 +101,11 @@ def _apply_effect_props(eff: Effect, card: Card, text: str, eid: int) -> None:
             # P70975131-FIX: self-summon with result complement "成功" (e.g. "这张卡特殊召唤成功的自己回合の结束阶段")
             # "成功" as verb complement adds 2+ chars after verb, pushing "回合" past the .{0,5} bound above
             or re.search(r'这张卡[^，。\n]{0,30}?(?:召唤·特殊召唤|召唤|通常召唤|特殊召唤|仪式召唤|融合召唤|同调召唤|超量召唤|链接召唤|连接召唤|灵摆召唤)成功[的]', text)):
-            _existing = eff.trigger_constraint
+            _existing = eff._trigger_constraint
             _has_tss = _existing and getattr(_existing, 'constraint_type', '') == 'TRIGGER_SOURCE_SCOPE'
             if not _has_tss:
                 from model.card import TriggerConstraint as TC
-                eff.trigger_constraint = TC(
+                eff._trigger_constraint = TC(
                     constraint_type='TRIGGER_SOURCE_SCOPE',
                     scope=ScopeCondition(scope_type='EXACT_NAME', value=card.cname)
                 )

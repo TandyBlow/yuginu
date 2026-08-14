@@ -10,10 +10,10 @@ def _extract_atoms_j(atoms, text, card, is_negate, condition_text='', _original_
                      re.search(r'(?:上升|提升|增加|下降|降低|变成|变为|成为).{0,20}(?:攻击力|ATK)', text)
     if atk_become:
         target_val = int(atk_become.group(1))
-        if card.atk is None:
+        if card.catk is None:
             base = 2500 / 500 * 0.4 if target_val == 0 else target_val / 500 * 0.4
         else:
-            base = abs(target_val - card.atk) / 500 * 0.4
+            base = abs(target_val - card.catk) / 500 * 0.4
         qty = 3 if '全部' in text else 1
         _atk_to = TargetOwner.OPPONENT
         if re.search(r'自己场上|自己的|自己怪兽', text): _atk_to = TargetOwner.OWN

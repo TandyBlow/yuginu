@@ -138,8 +138,11 @@ def extract_locks(text: str) -> list[Lock]:
         (r'不是(?!「[^」]+」|(?:融合|同调|超量|链接|エクシーズ|シンクロ)|.{1,4}族)(.+?)(?:的)?怪兽不能特殊召唤', "LOCK_SS_ONLY_ATTRIBUTE", 1),
         # 字段卡自肃
         (r'不是(.+?)卡不能特殊召唤', "LOCK_ONLY_ARCHETYPE_SS", 1),
-        # §2.4.1.4 / §4.3: 灵摆召唤自肃
+        # §2.4.1.4 / §4.3: 灵摆召唤自肃（2026-08-14 特化→通用排序，对齐特殊召唤自肃 130-138：
+        # "不是「XX」怪兽不能灵摆召唤"应为 ARCHETYPE 而非 ATTRIBUTE。多字段"「影灵衣」怪兽以及
+        # 「神数」怪兽"仍落通用 ATTRIBUTE（保持既有行为）。
         (r'不是(.{1,4})族怪兽不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_RACE", 1),
+        (r'不是「([^」]+)」怪兽不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE", 1),
         (r'不是(.+?)怪兽不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_ATTRIBUTE", 1),
         (r'不是(.+?)卡不能灵摆召唤', "LOCK_PENDULUM_SUMMON_ONLY_ARCHETYPE", 1),
         (r'(?:^|[。，])\s*不能灵摆召唤(?!.*才能发动)', "LOCK_NO_PENDULUM_SS_AT_ALL", None),

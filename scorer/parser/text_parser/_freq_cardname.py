@@ -17,7 +17,7 @@ def _extract_cardname_frequency(text: str, card: Card) -> str:
         return text
     # 格式B：自指格式——这个卡名的卡在1回合只能发动1张 / 这张卡名的卡1回合只能发动1张
     if re.search(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张[。．.，]?', text):
-        card.frequency_restriction_source = card.name
+        card.frequency_restriction_source = card.cname
         text = re.sub(r'(?:这个卡名的卡在|这张卡名的卡)1回合只能发动1张[。．.，]?', '', text).strip()
         return text
     # 格式C：卡名级效果OPT·「卡名」的①②...的效果1回合只能使用1次

@@ -17,22 +17,22 @@ def _extract_effect_atoms(eff: Effect, card: Card, text: str, eid: int) -> None:
     eff.self_lock = extract_locks(text)
 
     # P28: USE_RESTRICTION 时效维度提取
-    if eff.trigger_condition == T.USE_RESTRICTION:
+    if eff._trigger_condition == T.USE_RESTRICTION:
         eff.restriction_duration = restriction_duration(text)
 
-    eff.compound_trigger = build_compound_trigger(text, eff)
+    eff._compound_trigger = build_compound_trigger(text, eff)
 
-    eff.alternative_trigger = build_alternative_trigger(text, card)
+    eff._alternative_trigger = build_alternative_trigger(text, card)
 
     # P??-FIX: 使用effect_text（去除了cost部分）而非原始text进行原子提取，
     # 避免cost动词（如"丢弃"）在原子提取中被误匹配为效果原子
     # 传入condition_text供隐式来源推断（如"以...墓地...为对象才能发动。那只怪兽特殊召唤"）
     eff.atoms = extract_atoms(eff.effect_text if eff.effect_text else text, card,
-                              condition_text=eff.condition_text, trigger_condition=eff.trigger_condition)
+                              condition_text=eff.condition_text, trigger_condition=eff._trigger_condition)
 
     # P??-FIX: 从 optional_effect_text（"那之后，可以"拆分出的后半段）中提取原子
     if eff.optional_effect_text:
-        opt_atoms = extract_atoms(eff.optional_effect_text, card, trigger_condition=eff.trigger_condition)
+        opt_atoms = extract_atoms(eff.optional_effect_text, card, trigger_condition=eff._trigger_condition)
         eff.atoms.extend(opt_atoms)
 
     for a in eff.atoms:
@@ -46,7 +46,7 @@ def _extract_effect_atoms(eff: Effect, card: Card, text: str, eid: int) -> None:
         T.ON_DAMAGE_STEP_AFTER, T.ON_DAMAGE_STEP_END,
         T.ON_BATTLE_DAMAGE, T.ON_ATTACK_DECLARED,
     })
-    if eff.trigger_condition in _battle_triggers and re.search(r'那只怪兽', text):
+    if eff._trigger_condition in _battle_triggers and re.search(r'那只怪兽', text):
         for a in eff.atoms:
             if hasattr(a, 'targets_how'):
                 a.targets_how = TargetType.NON_OBJECT

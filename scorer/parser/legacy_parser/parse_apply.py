@@ -96,7 +96,7 @@ def apply_legacy_fallback(effect: Effect, card, full_text: str = "") -> bool:
         effect.effect_text = effect_text
         if not effect.costs:
             effect.costs = costs
-            effect.is_mandatory = legacy_is_mandatory(effect.trigger_condition, effect.effect_text)
+            effect.is_mandatory = legacy_is_mandatory(effect._trigger_condition, effect.effect_text)
         else:
             # 补充可能遗漏的cost类型
             existing_types = {c.type for c in effect.costs}

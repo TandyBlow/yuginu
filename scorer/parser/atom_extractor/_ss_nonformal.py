@@ -95,7 +95,7 @@ def _extract_ss_nonformal(atoms: list[AtomEffect], text: str, card,
             _ss_ctx = (condition_text + ' ' + text) if condition_text else text
             if re.search(r'选[^。，\n]{0,40}特殊召唤', _ss_ctx) and \
                (re.search(r'从场上离开', condition_text or '') or \
-                re.search(r'从场上离开', card.effect_text or '')):
+                re.search(r'从场上离开', card.cdesc or '')):
                 rider = Rider.RIDER_IGNORE_SUMMON_COND if '无视召唤条件' in text else None
                 atoms.append(AtomEffect(type="SS_FROM_GY", base_value=1.5, source_locations={"GY"}, scopes_groups=scopes, rider=rider))
     # 装备怪兽卡再特殊召唤

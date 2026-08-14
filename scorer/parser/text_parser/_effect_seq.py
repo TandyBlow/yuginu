@@ -45,7 +45,7 @@ def _disambiguate_sequential(eff: Effect, card: Card, text: str, eid: int) -> No
     # P53-FIX-2: PASSIVE隐式出场条件——"这个方法特殊召唤的这张卡的XX变成N"
     from parser.atom_missing import _detect_passive_implicit_summon_condition
     if _detect_passive_implicit_summon_condition(text):
-        eff.trigger_condition = T.PASSIVE
+        eff._trigger_condition = T.PASSIVE
         eff.spell_speed = 0
         eff.is_mandatory = True
         eff.summon_origin_requirement = SummonOrigin.SPECIAL_SUMMONED_BY_OWN_RULE
