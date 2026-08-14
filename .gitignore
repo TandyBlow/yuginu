@@ -5,3 +5,29 @@ CLAUDE.md
 
 # --- workspace-private state (global rule) ---
 docs/
+
+# --- 诊断/运行产物 (2026-08-14) ---
+# 日志 / 输出 / 备份 / 构建产物，不提交
+*.log
+*.out
+*.err
+*.tar.gz
+*.bak
+*.pkl.bak_preGA
+*.ydk
+_equiv_*.log
+_tmp_*.txt
+_tmp_*.json
+*_state.json
+ga_log.txt
+hpc_manual.txt
+test_deck.txt
+test_effect.txt
+cards.cfg
+cards_backup_*.cdb
+banlists/
+build/
+decks/
+dist/
+card_review_outputs/
+review_outputs/
