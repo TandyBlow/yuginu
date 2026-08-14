@@ -147,3 +147,10 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **裁决**：`recompute_deckbuilding_availability_from_deck` 调用内聚进 `calculate_efficiency` 开头（消费方所在，`deck` 已具备）；删 `recompute_gameplay_availability_for_named_costs` + `NAMED_CARD_LOCATION_PROB`；`score_card` 不再显式调 recompute。
 - **验证**：recompute 幂等 + `deckbuilding_availability` 唯一写入者（recompute）/唯一读取者（`_has_unpayable_cost`）→ 放置无关（A/B 149 卡 0 漂移）；`gameplay_availability` 无消费方 → 删除零影响；refactor_equiv 重建基线 PASS。
 - **残留**：`gameplay_availability` 字段与 parse 期赋值（`parser/cost_extractor/_scope.py` 等）、`availability_factor` 字段仍由 parser 填充但无打分消费方（自 08-14 起），未删（parser 手术留待）；`framework/icp.md` 的 availability §描述仍为 08-12 旧版（"归 ACC"），需后续文档同步。
+
+## EffectMeta → EFFECT_HEAD 原子化（2026-08-15）
+
+- **背景**：效果级字段（id/文本/强制/自肃/costs/条件修饰/触发去归一化）以 `EffectMeta` 并行存储于 `card.effect_meta`，与 `ceffects` 原子行是两套数据；`atomize_effect` 返回 `(声明原子, 效果列表)` 元组，消费方需先组配再读。
+- **裁决（用户拍板）**：效果级字段全部原子化——每效果组一个 `EFFECT_HEAD` 原子（`is_meta=True` 不进动作聚合），`declaration_payload` 装效果级字段结构体（字段名不变）；`atomize_effect` 返回单一平铺原子列表（声明原子 effect_id=0 排最前，其后每效果组 = `EFFECT_HEAD` + 粒度原子）；`card.effect_meta` 字段删除，消费方经 `effect_heads(card,row)` 读组元数据。
+- **落地**：`parser/text_parser/_core.py`（fold 改 + `_head_atom.py`/`_freq_decl.py` 拆分，§5 200行内）；`model/card/_effect_access.py`（`iter_effect_groups` 改扫 EFFECT_HEAD 切组，签名不变）；62 消费文件 `card.effect_meta[ROW_MAIN]` → `effect_heads(card,ROW_MAIN)`；删 `_dataclass_card.py` 的 `effect_meta` 字段。
+- **验证**：refactor_equiv check 零漂移（80卡/36探针/2772调用）；150 卡结构不变量 0 异常（行首 head/无孤儿原子/id 对齐/trigger 去归一化一致/SUMMON_RULE 整组剔除）；40 卡五维打分 0 崩；sync_check 6/6。

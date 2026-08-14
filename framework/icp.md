@@ -574,6 +574,7 @@ opponent_zone_preference = {
 | TRANSFER_MATERIAL |  | 值=1.5（atom_catalog 基准） |
 | TURN_COUNT_ADVANCE |  | 值=1.0（atom_catalog 基准） |
 | TURN_SKIP_OPPONENT |  | 值=5.0（atom_catalog 基准） |
+| EFFECT_HEAD |  | 效果组头元数据原子（is_meta，不进动作聚合；payload=效果级字段结构体） |
 | LOCK_SPECIFIC_ZONE |  | 见正文 §3.2.1 G1 LOCK表（值2.0） |
 | LOCK_BANISH_ACTIVATION |  | 见正文 §3.2.1 G1 LOCK表（值1.5） |
 | LP_HALVE |  | 见正文 §3.2.1 J（-1.5自身/3.0对方；atom_catalog 4.0 与正文不一致，待裁决） |
