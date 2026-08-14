@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition
+
 """_bfs — 由 moves.py 拆出"""
 
 
 from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Tuple
+
 from model.card import Card, TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from ..atoms import _scope_matches_card
@@ -32,7 +35,7 @@ def _bfs_generate_moves(state: GameState, card_map: Dict[str, Card]) -> List[Tup
 
         # 手卡发动效果（自身特召 / 卡组特召）
         for eff_idx, eff in enumerate(card.ceffects[ROW_MAIN]):
-            if eff.trigger_condition not in (TriggerCondition.IGNITION_FROM_HAND, TriggerCondition.ON_ANY):
+            if get_trigger_condition(eff) not in (TriggerCondition.IGNITION_FROM_HAND, TriggerCondition.ON_ANY):
                 continue
             eff_key = (name, eff_idx)
             is_opt = any(a.type == "FREQUENCY_RESTRICTION" for a in eff.atoms)
@@ -75,7 +78,7 @@ def _bfs_generate_moves(state: GameState, card_map: Dict[str, Card]) -> List[Tup
         if not card:
             continue
         for eff_idx, eff in enumerate(card.ceffects[ROW_MAIN]):
-            if eff.trigger_condition != TriggerCondition.IGNITION:
+            if get_trigger_condition(eff) != TriggerCondition.IGNITION:
                 continue
             eff_key = (name, eff_idx)
             is_opt = any(a.type == "FREQUENCY_RESTRICTION" for a in eff.atoms)

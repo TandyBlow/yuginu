@@ -36,7 +36,7 @@ def estimate_P_state(condition_text: str, deck: list | None = None) -> float:
                 attr_found = a
                 break
         if attr_found and deck:
-            count = sum(1 for c in deck if getattr(c, 'attribute', '') == attr_found)
+            count = sum(1 for c in deck if getattr(c, 'cattr', '') == attr_found)
             arch_density = count / max(len(deck), 1)
             return min(1.0, 0.30 + 0.40 * min(arch_density, 1.0))
         return 0.35
@@ -63,13 +63,13 @@ def estimate_P_material(material_condition: str, deck: list | None = None) -> fl
     if card_name_match:
         target_name = card_name_match.group(1)
         # 查找D中是否存在该卡名的卡
-        matching_cards = [c for c in deck if getattr(c, 'name', '') == target_name]
+        matching_cards = [c for c in deck if getattr(c, 'cname', '') == target_name]
         if not matching_cards:
             return 0.05  # 极低概率（D中没有该指定素材卡）
         # 检查该卡是否有自身特召能力
         has_self_summon = False
         for c in matching_cards:
-            for e in getattr(c, 'effects', []):
+            for e in getattr(c, 'ceffects', []):
                 tc = getattr(e, 'trigger_condition', None)
                 if tc is not None:
                     tc_name = tc.name if hasattr(tc, 'name') else str(tc)
@@ -97,17 +97,17 @@ def estimate_P_material(material_condition: str, deck: list | None = None) -> fl
     attrs = ['光', '暗', '地', '水', '炎', '风', '神']
     for a in attrs:
         if a in material_condition and '属性' in material_condition:
-            filtered = [c for c in filtered if getattr(c, 'attribute', '') == a]
+            filtered = [c for c in filtered if getattr(c, 'cattr', '') == a]
             break
 
     # 卡类型过滤
     if '效果怪兽' in material_condition:
-        filtered = [c for c in filtered if (c.card_type & TYPE_EFFECT)
-                    and not (c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL | TYPE_PENDULUM))]
+        filtered = [c for c in filtered if (c.ctype & TYPE_EFFECT)
+                    and not (c.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_RITUAL | TYPE_PENDULUM))]
     elif '通常怪兽' in material_condition:
-        filtered = [c for c in filtered if c.card_type & TYPE_NORMAL]
+        filtered = [c for c in filtered if c.ctype & TYPE_NORMAL]
     elif '怪兽' in material_condition:
-        filtered = [c for c in filtered if c.card_type & TYPE_MONSTER]
+        filtered = [c for c in filtered if c.ctype & TYPE_MONSTER]
 
     if not filtered:
         return 0.05  # 极低概率

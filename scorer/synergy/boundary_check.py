@@ -72,7 +72,7 @@ def validate_boundary_coverage(cards: list[Card]) -> dict:
     import re
     
     for card in cards:
-        text = card.effect_text
+        text = card.cdesc
         card_issues = []
         
         # Check leave field scenarios
@@ -91,6 +91,6 @@ def validate_boundary_coverage(cards: list[Card]) -> dict:
                 results["cannot_ns_cases_found"] += 1
         
         if card_issues:
-            results["unhandled_cards"].append((card.name, card_issues))
+            results["unhandled_cards"].append((card.cname, card_issues))
     
     return results

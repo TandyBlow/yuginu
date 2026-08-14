@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
+from database.card_db import TYPE_PENDULUM
 
 def _find_all_cycles(graph: dict[str, set[str]], current: str,
                       visited: set[str], path: list[str],
@@ -38,7 +39,7 @@ def _evaluate_pendulum_loop_stability(deck: list[Card]) -> float:
     
     返回: stability ∈ [0.3, 1.0]
     """
-    pendulum_cards = [c for c in deck if c.pendulum_scale is not None]
+    pendulum_cards = [c for c in deck if c.ctype & TYPE_PENDULUM]
     n_pend = len(pendulum_cards)
     n_total = max(len(deck), 1)
     
@@ -61,7 +62,7 @@ def _evaluate_pendulum_loop_stability(deck: list[Card]) -> float:
     # (c) EX区可用性
     # 默认仅有1个EX怪兽区；若D中有链接怪兽（link_rating≥2）→可解锁额外区
     has_link_unlocker = any(
-        c.card_type and c.card_type_name == "LINK" and (c.link_rating or 0) >= 2
+        c.ctype and c.card_type_name == "LINK" and (c.clink or 0) >= 2
         for c in deck
     )
     ex_zone_availability = 0.65 if has_link_unlocker else 0.50  # 单EX区=0.50，链接解锁=0.65

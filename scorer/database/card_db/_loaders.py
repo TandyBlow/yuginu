@@ -1,10 +1,10 @@
-def _impl_resolve_alias(self, card_id: int):
+def _impl_resolve_alias(self, cid: int):
     """把异画解析到原画"""
-    cur = self.conn.execute("SELECT alias FROM datas WHERE id=?", (card_id,))
+    cur = self.conn.execute("SELECT alias FROM datas WHERE id=?", (cid,))
     row = cur.fetchone()
     if row and row[0] != 0:
         return row[0]
-    return card_id
+    return cid
 
 
 def _impl_get_card_raw(self, card_id: int):
@@ -38,44 +38,45 @@ def _impl_get_archetypes(self, setcode: int):
     return archetypes
 
 
-def _impl_get_card(self, card_id: int):
+def _impl_get_card(self, cid: int):
     """获取卡片（含别名解析+缓存）"""
-    card_id = self.resolve_alias(card_id)
-    if card_id in self._cache:
-        return self._cache[card_id]
+    cid = self.resolve_alias(cid)
+    if cid in self._cache:
+        return self._cache[cid]
     
-    card = self._load_card(card_id)
+    card = self._load_card(cid)
     if card:
-        self._cache[card_id] = card
+        self._cache[cid] = card
     return card
 
 
-def _impl__load_card(self, card_id: int):
+def _impl__load_card(self, cid: int):
     cur = self.conn.execute(
         "SELECT d.id, d.ot, d.alias, d.setcode, d.type, d.atk, d.def, "
         "d.level, d.race, d.attribute, d.category, "
         "t.name, t.desc, t.str1 "
         "FROM datas d LEFT JOIN texts t ON d.id=t.id "
         "WHERE d.id=?",
-        (card_id,)
+        (cid,)
     )
     row = cur.fetchone()
     if not row:
         return None
-    
-    card_type = row[4]
-    atk_raw = row[5]
-    def_raw = row[6]
-    level_raw = row[7]
-    race_code = row[8]
-    attr_code = row[9]
-    name = row[11] or ""
-    desc = row[12] or ""
-    pend_effect = row[13] or ""
+
+    csetcode = row[3] # 字段
+    ctype = row[4] # 种类
+    catk = row[5] # 攻击力
+    cdef = row[6] # 防御力
+    clevel = row[7] # 等级
+    crace = row[8] # 种族
+    cattr = row[9] # 属性
+    cname = row[11] or "" # 卡名
+    cdesc = row[12] or "" # 效果
+    cpend = "" # 灵摆效果文本（str1 在本库为标签列不可信；真源在 cdesc 内嵌段，由 _extract_pendulum_text 拆分）
     
     return self._build_card(
-        card_id, name, card_type, atk_raw, def_raw, level_raw,
-        race_code, attr_code, desc, pend_effect, row[3]  # setcode
+        cid, cname, ctype, catk, cdef, clevel,
+        crace, cattr, cdesc, cpend, csetcode  
     )
 
 

@@ -5,7 +5,6 @@ import sqlite3
 from ._string_table import StringTable
 from model.card import Card
 from ._builders import _impl__build_card
-from ._infer import _impl_extract_text_inferred
 from ._loaders import _impl_resolve_alias, _impl_get_card_raw, _impl_get_archetypes, _impl_get_card, _impl__load_card, _impl_get_card_by_name, _impl_load_deck, _impl_load_deck_by_names, _impl_get_all_cards
 from ._search import _impl_search, _impl__find_setcodes, _impl_search_ids, _impl_search_quick, _ARCHETYPE_ALIASES
 
@@ -23,7 +22,6 @@ class CardDatabase:
     get_archetypes = _impl_get_archetypes
     get_card = _impl_get_card
     _load_card = _impl__load_card
-    _extract_text_inferred = _impl_extract_text_inferred
     _build_card = _impl__build_card
     get_card_by_name = _impl_get_card_by_name
     load_deck = _impl_load_deck

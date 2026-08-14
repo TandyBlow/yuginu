@@ -51,7 +51,7 @@ def estimate_P_linked(C, D):
 
     底层假设：多箭头、高链接怪兽密度、对角箭头布局都增加P(linked)。
     """
-    if not (C.card_type & TYPE_LINK) or getattr(C, 'link_arrow_count', None) is None:
+    if not (C.ctype & TYPE_LINK) or getattr(C, 'link_arrow_count', None) is None:
         return 0.0
 
     # 因素1：链接箭头数量贡献
@@ -63,7 +63,7 @@ def estimate_P_linked(C, D):
     density_factor = min(1.0, link_density * 2.0)
 
     # 因素3：对角箭头溢价
-    c_arrows = getattr(C, 'link_arrows', set()) or set()
+    c_arrows = getattr(C, 'carrows', set()) or set()
     has_diagonal = any(a in DIAGONAL_ARROWS for a in c_arrows)
     diagonal_bonus = 0.10 if has_diagonal else 0.0
 
@@ -92,7 +92,7 @@ def estimate_P_mutual_linked(C, D):
     P_linked = estimate_P_linked(C, D)
     # 互相连接是连接状态的子集：需双向箭头满足
     # 对于有对角箭头的怪兽（↙↗等），形成互相连接的概率更高
-    c_arrows = getattr(C, 'link_arrows', set()) or set()
+    c_arrows = getattr(C, 'carrows', set()) or set()
     has_diagonal = any(a in DIAGONAL_ARROWS for a in c_arrows)
     mutual_factor = 0.70 if has_diagonal else 0.50
     P_mutual_linked = P_linked * mutual_factor

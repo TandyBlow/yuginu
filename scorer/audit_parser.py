@@ -1,3 +1,5 @@
+from model.card import get_trigger_condition
+
 #!/usr/bin/env python3
 """
 audit_parser.py — 全卡池解析质量审计
@@ -11,7 +13,8 @@ sys.path.insert(0, '.')
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 from database.card_db import CardDatabase
-from parser.text_parser import segment_effects
+from parser.text_parser import segment_card
+
 from model.card import TriggerCondition as TC, ROW_MAIN
 from database.card_db import TYPE_NORMAL
 
@@ -34,13 +37,13 @@ for i, cid in enumerate(all_ids):
         continue  # 通常怪兽无效果文本
 
     try:
-        effects = segment_effects(card)[ROW_MAIN]  # 行1=主要效果（2D，声明行不进审计）
+        effects = segment_card(card)[ROW_MAIN]  # 行1=主要效果（2D，声明行不进审计）
     except Exception as e:
         anomalies["PARSE_ERROR"].append((card.cname, cid, str(e)))
         continue
 
     for eff in effects:
-        tc_name = eff.trigger_condition.name if eff.trigger_condition else "None"
+        tc_name = get_trigger_condition(eff).name if get_trigger_condition(eff) else "None"
         atom_types = [a.type for a in eff.atoms] if eff.atoms else []
         cost_types = [c.type for c in eff.costs] if eff.costs else []
         has_caidong = '才能发动' in eff.effect_text
@@ -185,8 +188,8 @@ for cid in all_ids:
     if card.ctype & TYPE_NORMAL:
         continue
     try:
-        for eff in segment_effects(card)[ROW_MAIN]:  # 行1=主要效果（2D）
-            tc_counter[eff.trigger_condition.name if eff.trigger_condition else "None"] += 1
+        for eff in segment_card(card)[ROW_MAIN]:  # 行1=主要效果（2D）
+            tc_counter[get_trigger_condition(eff).name if get_trigger_condition(eff) else "None"] += 1
             for a in (eff.atoms or []):
                 atom_counter[a.type] += 1
     except:

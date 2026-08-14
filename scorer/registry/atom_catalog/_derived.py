@@ -6,8 +6,9 @@ from ._spec import AtomSpec
 from ._data_a import _CATALOG_A
 from ._data_b import _CATALOG_B
 from ._data_c import _CATALOG_C
+from ._data_d import _CATALOG_D
 
-ATOM_CATALOG: dict[str, AtomSpec] = {**_CATALOG_A, **_CATALOG_B, **_CATALOG_C}
+ATOM_CATALOG: dict[str, AtomSpec] = {**_CATALOG_A, **_CATALOG_B, **_CATALOG_C, **_CATALOG_D}
 
 
 # ===== 派生数据 =====

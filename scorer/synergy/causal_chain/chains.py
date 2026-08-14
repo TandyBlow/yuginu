@@ -1,7 +1,10 @@
+from model.card import get_trigger_condition
+
 """chains — 由 causal_chain.py 拆出"""
 
 from typing import Optional, List
 from dataclasses import dataclass, field
+
 from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
@@ -53,7 +56,7 @@ def _dfs_chain(current: Card, target: Card,
             
             # 查找：target中是否有监听此事件的effect
             for t_eff in target.ceffects[ROW_MAIN]:
-                tc_name = t_eff.trigger_condition.name if hasattr(t_eff.trigger_condition, 'name') else ""
+                tc_name = get_trigger_condition(t_eff).name if hasattr(get_trigger_condition(t_eff), 'name') else ""
                 if tc_name == event:
                     # 找到一条直达链
                     new_path = path + [(current.cname, at, target.cname)]

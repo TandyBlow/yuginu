@@ -19,6 +19,3 @@ class RawCardData:
     name: str = ""
     desc: str = ""
     pendulum_effect: str = ""
-
-
-# 常见英中字段名映射（英文名 → 中文 setname）

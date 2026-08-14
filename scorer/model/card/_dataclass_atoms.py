@@ -78,6 +78,10 @@ class AtomEffect:
     declaration_payload: object | None = None
     # 乘数原子语义：base_value 作为整体乘数而非加法项（频率限制等）
     is_multiplier: bool = False
+    # 分类标签：trigger/frequency/declaration/动作类别（draw/search/removal/...）
+    category: str = ""
+    # 元数据原子标记（TRIGGER 等）：不进 base_value 动作价值聚合
+    is_meta: bool = False
     # SHARED_OPT：共享使用次数的效果 index 列表（如 [1,2] 表示效果①②共享一次使用）
     shared_effect_ids: list[int] = field(default_factory=list)
 

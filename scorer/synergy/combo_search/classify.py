@@ -1,5 +1,8 @@
+from model.card import get_trigger_condition
+
 """synergy/combo_search/classify.py — Starter/Extender/Handtrap 分类 + 检索范围解析（§3.2）。"""
 from typing import List
+
 
 from model.card import Card, Effect, TriggerCondition, ROW_MAIN
 
@@ -74,7 +77,7 @@ def classify_handtraps(deck_names: List[str], card_db) -> List[str]:
         if card is None:
             continue
         for eff in card.ceffects[ROW_MAIN]:
-            if eff.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
+            if get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND:
                 has_disrupt = any(
                     a.type and (a.type.startswith("NEGATE") or a.type.startswith("LOCK") or
                                 a.type in ("DESTROY", "BANISH", "BOUNCE"))

@@ -96,6 +96,18 @@ class ConditionalSelfDestruct:
 
 
 @dataclass
+class UseRestriction:
+    """P28/P54: USE_RESTRICTION 使用方式限制声明（卡级声明原子 payload）。
+
+    2026-08-13 迁移：USE_RESTRICTION 从 row1 Effect 迁为 ceffects[0] 声明原子，
+    payload 携带限制原文（供 acc/_use_restriction.py 禁止型/条件约束型分类 +
+    forbidden_methods 关键词计数、syn/_to.py 素材路径判定）与时效维度。
+    """
+    text: str = ""                    # 限制原文（完整声明句）
+    duration: str = "PERMANENT"       # RestrictionDuration 名（PERMANENT/THIS_TURN/WHILE_ON_FIELD/WHILE_ON_FIELD_THIS_TURN）
+
+
+@dataclass
 class Effect:
     """解析后的效果对象"""
     id: int = -1

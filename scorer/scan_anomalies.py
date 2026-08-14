@@ -1,11 +1,14 @@
+from model.card import get_trigger_condition
+
 #!/usr/bin/env python3
 """主动排查：全卡池扫描，发现所有解析异常"""
 from database.card_db import TYPE_MONSTER, TYPE_TRAP, TYPE_NORMAL, TYPE_PENDULUM
 import sys, re
 sys.path.insert(0, '.')
 from database.card_db import CardDatabase
-from parser.text_parser import segment_effects
+from parser.text_parser import segment_card
 from parser.text_parser._pendulum import _extract_pendulum_text
+
 from model.card import TriggerCondition, ROW_MAIN, ROW_PENDULUM
 
 db = CardDatabase('../cards.cdb', '../strings.conf')
@@ -27,7 +30,7 @@ for row in cur:
     pend_text = _extract_pendulum_text(card)[1] if card.ctype & TYPE_PENDULUM else ""
 
     try:
-        card.ceffects = segment_effects(card)
+        card.ceffects = segment_card(card)
     except Exception as e:
         anomalies.append((card.cname, card.cid, f'CRASH: {e}'))
         continue
@@ -38,7 +41,7 @@ for row in cur:
             anomalies.append((card.cname, card.cid, 'Pendulum text but zero pendulum_effects'))
 
     for e in card.ceffects[ROW_MAIN]:
-        tc = e.trigger_condition.name if e.trigger_condition else 'NONE'
+        tc = get_trigger_condition(e).name if get_trigger_condition(e) else 'NONE'
         
         # Anomaly 1: Has atoms but UNKNOWN trigger
         if tc == 'UNKNOWN' and len(e.atoms) > 0:

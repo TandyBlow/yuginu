@@ -3,7 +3,9 @@
 from dataclasses import dataclass, field
 from typing import Optional, List
 from enum import Enum, auto
-from ._enums_field import TriggerRelation
+from ._enums_field import TriggerRelation, TriggerSubject
+from ._enums_trigger import TriggerCondition
+from ._dataclass_scopes import TriggerConstraint
 
 @dataclass
 class TriggerOption:
@@ -28,3 +30,18 @@ class CompoundTrigger:
     primary_trigger: str = ""
     secondary_constraint: str = ""
     temporal_relation: str = "SAME_TURN"
+
+
+@dataclass
+class TriggerDecl:
+    """P??-TRIGGER-ATOMS: TRIGGER_<NAME> 原子的 payload（折叠整个触发家族）。
+
+    主枚举不在此（编码在原子类型名 TRIGGER_<NAME> 中，单真源）；
+    这里只装公共字段未覆盖的复杂触发结构。
+    """
+    compound_trigger: Optional['CompoundTrigger'] = None
+    alternative_trigger: Optional['AlternativeTrigger'] = None
+    alt_largest_window_enum: Optional['TriggerCondition'] = None
+    trigger_constraint: Optional['TriggerConstraint'] = None
+    trigger_subject: Optional['TriggerSubject'] = None
+    on_targeted_sub_type: str = ""

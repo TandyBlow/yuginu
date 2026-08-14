@@ -21,7 +21,7 @@ def _python_filter(
     """
     # ── 效果文本正则 ──
     if criteria.effect_regex:
-        text = card.effect_text + (card.pendulum_effect or "")
+        text = card.cdesc + (card.cpend or "")
         if not re.search(criteria.effect_regex, text):
             return False
 
@@ -30,19 +30,19 @@ def _python_filter(
         archetype = criteria.archetype
         found = False
         # 检查 Card 的 archetypes 集合
-        for arch in card.archetypes:
+        for arch in card.carchetypes:
             if archetype in arch or arch in archetype:
                 found = True
                 break
         # 也检查 effect_text 中的「」引用
-        if not found and f"「{archetype}」" in card.effect_text:
+        if not found and f"「{archetype}」" in card.cdesc:
             found = True
         if not found:
             return False
 
     # ── 效果文本关键词（如果 SQL 层已经处理，这里可做二次精确过滤） ──
     if criteria.effect_keywords and criteria.effect_keyword_mode.upper() == "AND":
-        text = card.effect_text + (card.pendulum_effect or "")
+        text = card.cdesc + (card.cpend or "")
         for kw in criteria.effect_keywords:
             if kw not in text:
                 return False

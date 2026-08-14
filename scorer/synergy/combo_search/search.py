@@ -41,9 +41,9 @@ def search_combos(
         if time.time() - start_time > timeout_ms / 1000.0:
             break
 
-        hand_names = random.sample([c.name for c in deck], min(5, len(deck)))
-        deck_names = [c.name for c in deck if c.name not in hand_names]
-        extra_names = [c.name for c in deck if c.card_type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)]
+        hand_names = random.sample([c.cname for c in deck], min(5, len(deck)))
+        deck_names = [c.cname for c in deck if c.cname not in hand_names]
+        extra_names = [c.cname for c in deck if c.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)]
 
         # 剪枝策略1：只考虑可检索的起手（至少含1张Starter）
         if not _has_starter_in_hand(hand_names, deck):
@@ -78,7 +78,7 @@ def _bfs_search(
     max_depth: int, max_states: int, start_time: float, timeout_ms: float,
 ) -> Tuple[List[ComboPath], int, int]:
     """BFS单次搜索，返回 (paths, states_explored, max_depth_reached)"""
-    card_map = {c.name: c for c in deck}
+    card_map = {c.cname: c for c in deck}
     visited = set()
     queue = deque()
     queue.append((initial, [], [initial], 0))

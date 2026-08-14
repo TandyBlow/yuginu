@@ -1,7 +1,10 @@
+from model.card import get_trigger_condition
+
 """ti_match — 由 causal_chain.py 拆出"""
 
 from typing import Optional, List
 from dataclasses import dataclass, field
+
 from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
@@ -46,7 +49,7 @@ def check_ti_match(atom: AtomEffect, other_card: Card, source_card: Optional[Car
 
     for event in events:
         for effect in other_card.ceffects[ROW_MAIN]:
-            tc_name = effect.trigger_condition.name if hasattr(effect.trigger_condition, 'name') else ""
+            tc_name = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else ""
             if tc_name == event:
                 # §2.4.2 / §5.9.2 TRIGGER_SOURCE_SCOPE：触发源卡C须满足X的scope约束
                 tc = getattr(effect, 'trigger_constraint', None)
@@ -64,7 +67,7 @@ def check_ti_match(atom: AtomEffect, other_card: Card, source_card: Optional[Car
                 # 估算触发概率
                 if effect.is_mandatory:
                     prob = 1.0
-                elif effect.trigger_condition in (
+                elif get_trigger_condition(effect) in (
                     TriggerCondition.IGNITION,
                     TriggerCondition.IGNITION_FROM_HAND,
                     TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
@@ -97,6 +100,8 @@ def calculate_pairwise_ti(card1: Card, card2: Card) -> float:
     total_ti = 0.0
     for eff in card1.ceffects[ROW_MAIN]:
         for atom in eff.atoms:
+            if atom.is_meta:
+                continue  # 元数据原子（TRIGGER）不是 TI 产出方
             match = check_ti_match(atom, card2)
             if match and match.probability > 0:
                 atom_value = abs(atom.base_value) if atom.base_value != 0.0 else 0.5

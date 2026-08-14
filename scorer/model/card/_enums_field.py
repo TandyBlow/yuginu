@@ -12,16 +12,13 @@ class TriggerSubject(Enum):
 
 
 class ActivationSource(Enum):
-    """P57-ARCH-1/P49-FIX-1: 效果发动源位置"""
+    """P57-ARCH-1/P49-FIX-1: 效果发动源位置（真实区域；未提取时 Effect.activation_source 为 None）"""
     FIELD = auto()
     HAND = auto()
     GY = auto()
     BANISH = auto()
     EXTRA_DECK = auto()
     PENDULUM_ZONE = auto()
-    MONSTER_TEXT = auto()     # 怪兽效果文本
-    PENDULUM_TEXT = auto()    # 灵摆效果文本
-    SELF_LOCK_EXTRACTED = auto()
 
 
 class EffectSourceZone(Enum):

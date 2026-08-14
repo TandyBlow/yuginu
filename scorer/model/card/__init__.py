@@ -17,17 +17,19 @@ from ._helpers import MaterialCondition, _normalize_scope_key, _compute_material
 
 from ._dataclass_scopes import RelationalConstraint, ScopeCondition, ScopeGroup, FieldStatComparison, TriggerConstraint
 
-from ._dataclass_triggers import TriggerOption, AlternativeTrigger, CompoundTrigger
+from ._dataclass_triggers import TriggerOption, AlternativeTrigger, CompoundTrigger, TriggerDecl
 
 from ._dataclass_atoms import AtomEffect, ParameterizedProtection, CostEvent, ThresholdConvergeInfo
 
 from ._dataclass_costs import CostAtom, Lock, StapleCard, LockOpportunityConstraint
 
-from ._dataclass_effects import ConditionalEffectGrant, OptionalAlternativeActivationCost, ConditionalChoiceUpgrade, AmplificationCondition, ConditionalEffectAmplification, ConditionalAtomGroup, ConditionalSelfDestruct, Effect
+from ._dataclass_effects import ConditionalEffectGrant, OptionalAlternativeActivationCost, ConditionalChoiceUpgrade, AmplificationCondition, ConditionalEffectAmplification, ConditionalAtomGroup, ConditionalSelfDestruct, UseRestriction, Effect
 
 from ._dataclass_material import SummonMaterialCondition, MaterialRequirement
 
 from ._dataclass_card import NamedCardDependencyProfile, Card, LoopEdge, ClosedLoop, ROW_DECLARATION, ROW_MAIN, ROW_PENDULUM
 
 from ._declaration_access import declaration_atoms_by_type, has_declaration, declaration_names, declaration_first_name, declaration_pairs, declaration_payload, material_requirement
+
+from ._trigger_access import get_trigger_atom, get_trigger_condition, get_trigger_decl, has_trigger
 

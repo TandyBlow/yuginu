@@ -1,8 +1,11 @@
+from model.card import get_trigger_condition
+
 """_public — 由 moves.py 拆出"""
 
 
 from database.card_db import TYPE_MONSTER
 from typing import List, Tuple
+
 from model.card import  TriggerCondition, ROW_MAIN
 from database.card_db import TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from ..atoms import has_atom_type
@@ -46,7 +49,7 @@ def generate_legal_moves(state: GameState, card_db=None) -> List[Tuple[str, str]
                     moves.append((f"{card_name} 从手卡自身特召", str(card.cid)))
 
             # 2b. 手卡检索（SEARCH）
-            if has_atom_type(effect, "SEARCH") and effect.trigger_condition in (
+            if has_atom_type(effect, "SEARCH") and get_trigger_condition(effect) in (
                 TriggerCondition.IGNITION_FROM_HAND,
                 TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
                 TriggerCondition.ON_ANY,
@@ -61,7 +64,7 @@ def generate_legal_moves(state: GameState, card_db=None) -> List[Tuple[str, str]
 
         # 3. 启动连锁中的效果（场上怪兽的起动效果）
         for effect in card.ceffects[ROW_MAIN]:
-            if effect.trigger_condition == TriggerCondition.IGNITION and card_name in state.field:
+            if get_trigger_condition(effect) == TriggerCondition.IGNITION and card_name in state.field:
                 if can_pay_cost(state, effect.costs):
                     moves.append((f"{card_name} 发动起动效果", str(card.cid)))
 

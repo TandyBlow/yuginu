@@ -126,6 +126,7 @@ _CATALOG_C: dict[str, AtomSpec] = {
     "CONDITIONAL_SELF_DESTRUCT":   AtomSpec("CONDITIONAL_SELF_DESTRUCT", 0.0, "declaration", []),
     "SUMMON_FREQUENCY_RESTRICTION": AtomSpec("SUMMON_FREQUENCY_RESTRICTION", 0.0, "declaration", []),
     "EQUIPMENT_CAP":               AtomSpec("EQUIPMENT_CAP", 0.0, "declaration", []),
+    "USE_RESTRICTION":             AtomSpec("USE_RESTRICTION", 0.0, "declaration", []),
     # ── FREQUENCY_RESTRICTION: 效果级频率限制原子（2026-08-11 由 Effect.frequency_restriction 迁移）──
     # 乘数原子：base_value = 频率乘数（FREQUENCY 表），is_multiplier=True，聚合时跳过加法改作整体乘数
     "FREQUENCY_RESTRICTION":       AtomSpec("FREQUENCY_RESTRICTION", 0.0, "frequency", []),
