@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
 from database.card_db import TYPE_NORMAL
 from utils import clamp
 
@@ -36,7 +36,7 @@ def _count_negate_cards(opponent_deck: list[Card]) -> int:
     count = 0
     for c in opponent_deck:
         if any(a.type and a.type.startswith("NEGATE")
-               for eff in c.ceffects[ROW_MAIN] for a in eff.atoms):
+               for a in all_atoms(c, ROW_MAIN)):
             count += 1
     return count
 
@@ -73,8 +73,8 @@ def get_disruption_power(card: Card) -> float:
     - 手坑（从手卡发动）: +1.0
     """
     disrupt_value = 0.0
-    for eff in card.ceffects[ROW_MAIN]:
-        for a in eff.atoms:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        for a in atoms:
             at = a.type or ""
             if at.startswith("NEGATE"):
                 disrupt_value += 2.0
@@ -86,9 +86,9 @@ def get_disruption_power(card: Card) -> float:
                 disrupt_value += 1.5
             if at.startswith("LOCK"):
                 disrupt_value += 1.5
-        if eff.spell_speed >= 2:
+        if m.spell_speed >= 2:
             disrupt_value += 0.5
-        full_text = eff.condition_text + eff.cost_text + eff.effect_text
+        full_text = m.condition_text + m.cost_text + m.effect_text
         if "从手卡" in full_text or "手卡" in full_text[:50]:
             disrupt_value += 1.0
             break

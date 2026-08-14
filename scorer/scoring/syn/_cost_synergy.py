@@ -5,9 +5,9 @@ from model.card import get_trigger_condition
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, iter_effect_groups,
 
 )
 from utils import clamp
@@ -48,8 +48,8 @@ def _populate_cost_synergy_rebate(card, deck):
     
     D_size = max(len(deck), 1)
     
-    for eff in card.ceffects[ROW_MAIN]:
-        for cost in eff.costs:
+    for m in card.effect_meta[ROW_MAIN]:
+        for cost in m.costs:
             # synergy_rebate已被cost_as_effect设置的高值覆盖时跳过
             if cost.synergy_rebate > 0.0:
                 continue
@@ -62,8 +62,8 @@ def _populate_cost_synergy_rebate(card, deck):
                 for other in deck:
                     if other.cname == card.cname:
                         continue
-                    for o_eff in other.ceffects[ROW_MAIN]:
-                        tc_name = get_trigger_condition(o_eff).name if hasattr(get_trigger_condition(o_eff), "name") else ""
+                    for m_o in other.effect_meta[ROW_MAIN]:
+                        tc_name = get_trigger_condition(m_o).name if hasattr(get_trigger_condition(m_o), "name") else ""
                         if tc_name in expected_tcs:
                             # 检查scope匹配
                             scope_match = True
@@ -104,19 +104,19 @@ def _calc_cost_synergy_bonus(card, deck):
     _populate_cost_synergy_rebate(card, deck)
 
     # spec §补充7: 核心三重循环
-    for eff in card.ceffects[ROW_MAIN]:
-        for cost in eff.costs:
+    for m in card.effect_meta[ROW_MAIN]:
+        for cost in m.costs:
             # P52-ARCH-4: cost_as_effect_flag——"成本即价值"标记
             # TI匹配时cost权重≥effect权重
             cost_weight_boost = 1.5 if cost.cost_as_effect_flag else 1.0
             for other in deck:
                 if other.cname == card.cname:
                     continue
-                for o_eff in other.ceffects[ROW_MAIN]:
+                for m_o, o_atoms in iter_effect_groups(other, ROW_MAIN):
                     # 使用cost_matches_trigger检查cost是否匹配X的触发条件
-                    if cost_matches_trigger(cost, o_eff, other):
+                    if cost_matches_trigger(cost, m_o, o_atoms, other):
                         # X被触发效果的价值 * 20%传导率
-                        triggered_value = get_effect_raw_value(other, o_eff)
+                        triggered_value = get_effect_raw_value(other, o_atoms)
                         # 字段协同加成（额外信号，不违反spec核心公式）
                         archetype_bonus = 1.0
                         if card.carchetypes & other.carchetypes:

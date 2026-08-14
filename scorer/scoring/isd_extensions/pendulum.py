@@ -1,7 +1,7 @@
 """isd_extensions.pendulum — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_PENDULUM
 import re
 
@@ -60,8 +60,8 @@ def _calculate_pendulum_eda(card: Card, deck: list[Card]) -> float:
     for other in deck:
         if other.cname == card.cname:
             continue
-        for eff in other.ceffects[ROW_MAIN]:
-            for atom in eff.atoms:
+        for _, atoms in iter_effect_groups(other, ROW_MAIN):
+            for atom in atoms:
                 if atom.type is None:
                     continue
                 # 从卡组直接放置到灵摆区

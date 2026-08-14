@@ -6,10 +6,10 @@ import re
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
-    declaration_names,
+    declaration_names, iter_effect_groups,
 
 )
 
@@ -62,8 +62,8 @@ def _populate_reference_graph_edges(card):
     seen_targets: Set[Tuple[str, str]] = set()  # (target_name, edge_type)
 
     # 1. TO 方向：遍历所有effect的atom，寻找SEARCH/SS/RECOVER/PLACE/MILL类atom中的EXACT_NAME scope
-    for eff in card.ceffects[ROW_MAIN]:
-        for atom in eff.atoms:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        for atom in atoms:
             _is_ref_type = (
                 atom.type.startswith("SEARCH")
                 or atom.type.startswith("SS_")
@@ -85,8 +85,8 @@ def _populate_reference_graph_edges(card):
 
         # 2. TI 方向：trigger_condition为SELF_SPECIAL_SUMMONS_EXACT_NAME时，
         #    从效果文本中提取精确卡名
-        if get_trigger_condition(eff) == TriggerCondition.SELF_SPECIAL_SUMMONS_EXACT_NAME:
-            _ti_text = eff.condition_text or eff.effect_text or ""
+        if get_trigger_condition(m) == TriggerCondition.SELF_SPECIAL_SUMMONS_EXACT_NAME:
+            _ti_text = m.condition_text or m.effect_text or ""
             _ti_m = re.search(r'「([^」]+)」', _ti_text)
             if _ti_m and _ti_m.group(1) and _ti_m.group(1) != card.cname:
                 key = (_ti_m.group(1), "TI")

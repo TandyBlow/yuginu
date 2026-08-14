@@ -1,14 +1,12 @@
-from model.card import get_trigger_condition
-
 """_roles_aux — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from database.card_db import TYPE_MONSTER, TYPE_TRAP, TYPE_TUNER, TYPE_PENDULUM
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, all_atoms, iter_effect_groups, get_trigger_condition,
 
 )
 
@@ -16,10 +14,10 @@ from model.card import (
 def _classify_aux_roles(card, deck, roles):
     # 收集原子统计
     # 收集原子统计
-    all_atoms = [a for e in card.ceffects[ROW_MAIN] for a in e.atoms]
-    all_costs = [c for e in card.ceffects[ROW_MAIN] for c in e.costs]
-    atom_types = {a.type for a in all_atoms if a.type}
-    cost_types = {c.type for c in all_costs}
+    row_atoms = list(all_atoms(card, ROW_MAIN))
+    row_costs = [c for m in card.effect_meta[ROW_MAIN] for c in m.costs]
+    atom_types = {a.type for a in row_atoms if a.type}
+    cost_types = {c.type for c in row_costs}
     
     has_negate = any(t and t.startswith("NEGATE") for t in atom_types)
     has_removal = any(t in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS") for t in atom_types)
@@ -34,12 +32,12 @@ def _classify_aux_roles(card, deck, roles):
     has_destroy_sub = any(t and t.startswith("DESTROY_SUBSTITUTE") for t in atom_types)
     
     # Quick Effect / SS2检测
-    has_quick = any(e.spell_speed >= 2 for e in card.ceffects[ROW_MAIN])
-    has_quick_effect = any(e.is_quick_effect for e in card.ceffects[ROW_MAIN])
+    has_quick = any(m.spell_speed >= 2 for m in card.effect_meta[ROW_MAIN])
+    has_quick_effect = any(m.is_quick_effect for m in card.effect_meta[ROW_MAIN])
     is_trap = card.ctype & TYPE_TRAP
-    
+
     # ICP估算（用于Garnet判定）
-    icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0 and not a.is_multiplier)
+    icp_raw = sum(abs(a.base_value) for a in row_atoms if a.type and a.base_value != 0.0 and not a.is_multiplier)
 
     # ============ R9: Buffer ============
     # §5.5 R9: ATK_GAIN ≥ 1 OR DEF_GAIN ≥ 1
@@ -49,7 +47,7 @@ def _classify_aux_roles(card, deck, roles):
     
     # ============ R10: Utility ============
     # §5.5 R10: 有正面原子但不在R1-R9中
-    if not roles and any(a.base_value > 0 and not a.is_multiplier for a in all_atoms):
+    if not roles and any(a.base_value > 0 and not a.is_multiplier for a in row_atoms):
         roles.append("Utility")
     
     # ============ R11: Beatstick ============
@@ -62,9 +60,8 @@ def _classify_aux_roles(card, deck, roles):
     # ============ R12: GrudgeFloater ============
     # §5.5 R12: trigger ∈ {ON_SENT_TO_GY, FLOAT_SENT_TO_GY, AUTO_APPLY_FLAG_THEN_TRIGGER}
     #           AND has SEARCH/SS/RECOVER (非自身特召) AND not R5(Handtrap) or R4(EndBoard)
-    for e in card.ceffects[ROW_MAIN]:
-        tc = get_trigger_condition(e)
-        if tc in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.FLOAT_SENT_TO_GY, TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER):
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        if get_trigger_condition(m) in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.FLOAT_SENT_TO_GY, TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER):
             # 非自身特召：排除 SS_SELF_* 类型原子
             has_resource = any(
                 a.type and (
@@ -72,7 +69,7 @@ def _classify_aux_roles(card, deck, roles):
                     a.type.startswith("RECOVER") or
                     (a.type.startswith("SS_") and "SELF" not in a.type)
                 )
-                for a in e.atoms
+                for a in atoms
             )
             if has_resource and "Handtrap" not in roles and "EndBoard" not in roles:
                 roles.append("GrudgeFloater")
@@ -107,7 +104,7 @@ def _classify_aux_roles(card, deck, roles):
     has_mill = any(
         a.type and a.type.startswith("MILL")
         and ("DECK" in {loc.upper() for loc in a.source_locations} if a.source_locations else True)
-        for a in all_atoms
+        for a in row_atoms
     )
     if has_mill:
         # 检查该 MILL 可触发 D 中 ≥ 1 张卡的 ON_SENT_TO_GY 或 ON_DESTROYED 效果
@@ -115,8 +112,8 @@ def _classify_aux_roles(card, deck, roles):
         for other in deck:
             if other.cname == card.cname:
                 continue
-            for o_eff in other.ceffects[ROW_MAIN]:
-                if get_trigger_condition(o_eff) in (
+            for m_o in other.effect_meta[ROW_MAIN]:
+                if get_trigger_condition(m_o) in (
                     TriggerCondition.ON_SENT_TO_GY,
                     TriggerCondition.ON_DESTROYED,
                     TriggerCondition.ON_DESTROYED_BY_OPPONENT,
@@ -134,7 +131,7 @@ def _classify_aux_roles(card, deck, roles):
     # §5.5 R16: BATTLE_POSITION_CHANGE atom（任何子类型）且价值 ≥ 0.8
     has_pos_change = any(
         a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE") and abs(a.base_value) >= 0.8
-        for a in all_atoms
+        for a in row_atoms
     )
     if has_pos_change:
         roles.append("BattlePositionChanger")

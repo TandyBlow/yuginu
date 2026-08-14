@@ -3,7 +3,7 @@
 from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN, all_atoms
 from database.card_db import TYPE_COUNTER
 from utils import clamp
 
@@ -19,18 +19,18 @@ def _profile_opponent(opp: list[Card]) -> dict:
         "trap_count": len(traps),
         "avg_atk": sum(c.catk for c in monsters if c.catk) / max(len([c for c in monsters if c.catk]), 1),
         "max_atk": max((c.catk for c in monsters if c.catk), default=0),
-        "handtraps": sum(1 for c in opp for e in c.ceffects[ROW_MAIN]
-                         if e.spell_speed >= 2 and '手卡' in (e.condition_text + e.effect_text)),
-        "negates": sum(1 for c in opp for e in c.ceffects[ROW_MAIN]
-                       for a in e.atoms if a.type and a.type.startswith("NEGATE")),
-        "removals": sum(1 for c in opp for e in c.ceffects[ROW_MAIN]
-                        for a in e.atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN",
-                                                       "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY")),
-        "floodgates": sum(1 for c in opp for e in c.ceffects[ROW_MAIN]
-                          for a in e.atoms if a.type and a.type.startswith("LOCK")),
+        "handtraps": sum(1 for c in opp for m in c.effect_meta[ROW_MAIN]
+                         if m.spell_speed >= 2 and '手卡' in (m.condition_text + m.effect_text)),
+        "negates": sum(1 for c in opp for a in all_atoms(c, ROW_MAIN)
+                       if a.type and a.type.startswith("NEGATE")),
+        "removals": sum(1 for c in opp for a in all_atoms(c, ROW_MAIN)
+                        if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN",
+                                      "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY")),
+        "floodgates": sum(1 for c in opp for a in all_atoms(c, ROW_MAIN)
+                          if a.type and a.type.startswith("LOCK")),
         "has_counter_trap": any(c.ctype & TYPE_COUNTER for c in traps),
-        "destroy_count": sum(1 for c in opp for e in c.ceffects[ROW_MAIN]
-                              for a in e.atoms if a.type in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI")),
+        "destroy_count": sum(1 for c in opp for a in all_atoms(c, ROW_MAIN)
+                              if a.type in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI")),
         "archetypes": set().union(*(c.carchetypes for c in opp)),
     }
 
@@ -56,7 +56,7 @@ def estimate_opponent_removal_density(O: list[Card]) -> float:
     """估算对手卡组中有去除效果的卡密度
     默认值≈0.35（现代游戏王环境中约35%的卡有去除/干扰能力）
     """
-    removals = sum(1 for c in O for e in c.ceffects[ROW_MAIN]
-                   for a in e.atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN",
-                                                  "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY"))
+    removals = sum(1 for c in O for a in all_atoms(c, ROW_MAIN)
+                   if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN",
+                                 "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY"))
     return removals / max(len(O), 1)

@@ -6,9 +6,9 @@ from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, all_atoms,
 
 )
 
@@ -23,7 +23,7 @@ def _score_tribute_fodder(card, deck, roles, base):
         base -= _OTHER_ROLE_SCORES.get("TributeFodder", 1.2)
 
         # 提取TRIBUTE_SUBSTITUTE_DOUBLE原子的倍率（默认2）
-        tf_all_atoms = [a for e in card.ceffects[ROW_MAIN] for a in e.atoms]
+        tf_all_atoms = list(all_atoms(card, ROW_MAIN))
         tribute_count = 2
         for a in tf_all_atoms:
             if a.type == "TRIBUTE_SUBSTITUTE_DOUBLE":
@@ -44,8 +44,8 @@ def _score_tribute_fodder(card, deck, roles, base):
             a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "IGNITION_FROM_HAND")
             for a in tf_all_atoms
         ) or any(
-            get_trigger_condition(e) == TriggerCondition.IGNITION_FROM_HAND
-            for e in card.ceffects[ROW_MAIN]
+            get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND
+            for m in card.effect_meta[ROW_MAIN]
         )
         if has_self_ss_fodder:
             base_bonus *= 1.5  # 自跳后立即充当祭品，战略价值倍增

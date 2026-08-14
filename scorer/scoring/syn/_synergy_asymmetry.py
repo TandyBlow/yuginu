@@ -5,10 +5,10 @@ from model.card import get_trigger_condition
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
-    has_declaration, material_requirement,
+    has_declaration, material_requirement, iter_effect_groups,
 
 )
 from database.card_db import TYPE_RITUAL, TYPE_TUNER, TYPE_SPIRIT, TYPE_GEMINI, TYPE_UNION
@@ -82,8 +82,8 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
     if bool(card.ctype & TYPE_TUNER):
         cannot_ns = "不能通常召唤" in (card.cdesc or "")
         has_synchro_trigger = any(
-            get_trigger_condition(eff) == TriggerCondition.ON_SYNCHRO_SUMMON
-            for eff in card.ceffects[ROW_MAIN]
+            get_trigger_condition(m) == TriggerCondition.ON_SYNCHRO_SUMMON
+            for m in card.effect_meta[ROW_MAIN]
         )
         if cannot_ns or has_synchro_trigger:
             penalty = min(penalty, 0.5)
@@ -103,13 +103,13 @@ def calc_ability_tag_contradiction_penalty(card, deck=None):
                 # 但若C有死后遗产（如token/墓地效果）来弥补短命损失→部分豁免
                 has_post_departure = any(
                     atom.type == "SS_TOKEN"
-                    or get_trigger_condition(eff) in (
+                    or get_trigger_condition(m) in (
                         TriggerCondition.ON_DESTROYED,
                         TriggerCondition.ON_SENT_TO_GY,
                         TriggerCondition.ON_BANISHED,
                     )
-                    for eff in card.ceffects[ROW_MAIN]
-                    for atom in eff.atoms
+                    for m, atoms in iter_effect_groups(card, ROW_MAIN)
+                    for atom in atoms
                 )
                 if has_post_departure:
                     pf = 0.55  # 有死后遗产→惩罚部分缓解

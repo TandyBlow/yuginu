@@ -6,9 +6,9 @@ from database.card_db import TYPE_TRAP
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, all_atoms, iter_effect_groups,
 
 )
 
@@ -26,14 +26,13 @@ def _assess_searcher_quality(card: Card) -> float:
     }
     quality = 0.0
     atom_count = 0
-    for e in card.ceffects[ROW_MAIN]:
-        for a in e.atoms:
-            if a.type and a.type.startswith("SEARCH"):
-                atom_count += 1
-                precision_score = SEARCH_PRECISION_MAP.get(a.sub_type, 1.0)
-                self_search_bonus = 0.3 if (a.sub_type == "SEARCH_EXACT_NAME" and a.is_self_search) else 0.0
-                or_bonus = 0.2 if len(a.scopes_groups) > 1 else 0.0
-                quality += precision_score + self_search_bonus + or_bonus
+    for a in all_atoms(card, ROW_MAIN):
+        if a.type and a.type.startswith("SEARCH"):
+            atom_count += 1
+            precision_score = SEARCH_PRECISION_MAP.get(a.sub_type, 1.0)
+            self_search_bonus = 0.3 if (a.sub_type == "SEARCH_EXACT_NAME" and a.is_self_search) else 0.0
+            or_bonus = 0.2 if len(a.scopes_groups) > 1 else 0.0
+            quality += precision_score + self_search_bonus + or_bonus
     return quality / max(1, atom_count)
 
 
@@ -41,8 +40,8 @@ def _assess_endboard_quality(card: Card) -> float:
     """评估终端的质量（阻抗覆盖面+原子价值总和）"""
     # counter_coverage 见 §5.5 R4 覆盖面评估
     coverage = 0.0
-    all_atom_types = {a.type for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type}
-    has_ss2 = any(e.spell_speed >= 2 for e in card.ceffects[ROW_MAIN])
+    all_atom_types = {a.type for a in all_atoms(card, ROW_MAIN) if a.type}
+    has_ss2 = any(m.spell_speed >= 2 for m in card.effect_meta[ROW_MAIN])
     is_trap = card.ctype & TYPE_TRAP
     can_activate_opponent_turn = has_ss2 or is_trap
     if can_activate_opponent_turn:
@@ -50,8 +49,8 @@ def _assess_endboard_quality(card: Card) -> float:
         has_negate_any = any(t and t.startswith("NEGATE") for t in all_atom_types)
         has_removal_ss2 = any(
             a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS")
-            for e in card.ceffects[ROW_MAIN] if e.spell_speed >= 2 or (is_trap and e.spell_speed >= 1)
-            for a in e.atoms if a.type
+            for m, atoms in iter_effect_groups(card, ROW_MAIN) if m.spell_speed >= 2 or (is_trap and m.spell_speed >= 1)
+            for a in atoms if a.type
         )
         has_lock = any(t and t.startswith("LOCK") for t in all_atom_types)
         if has_negate_any or has_removal_ss2:
@@ -62,39 +61,38 @@ def _assess_endboard_quality(card: Card) -> float:
             coverage += 0.6
         has_summon_response = any(t == "NEGATE_SUMMON" for t in all_atom_types) or (
             has_removal_ss2 and any(
-                get_trigger_condition(e) in (
+                get_trigger_condition(m) in (
                     TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON,
                     TriggerCondition.ON_SPECIAL_SUMMON, TriggerCondition.ON_SYNCHRO_SUMMON,
                     TriggerCondition.ON_FUSION_SUMMON, TriggerCondition.ON_XYZ_SUMMON,
                     TriggerCondition.ON_LINK_SUMMON, TriggerCondition.ON_PENDULUM_SUMMON,
                     TriggerCondition.ON_FLIP_SUMMON, TriggerCondition.ON_ANY,
                 )
-                for e in card.ceffects[ROW_MAIN]
+                for m in card.effect_meta[ROW_MAIN]
             )
         )
         if has_summon_response:
             coverage += 1.0
         has_attack_response = any(
-            get_trigger_condition(e) == TriggerCondition.ON_ATTACK_DECLARED
-            for e in card.ceffects[ROW_MAIN]
+            get_trigger_condition(m) == TriggerCondition.ON_ATTACK_DECLARED
+            for m in card.effect_meta[ROW_MAIN]
         ) or any(t in ("NEGATE_ATTACK", "DESTROY_ATTACKING") for t in all_atom_types)
         if has_attack_response:
             coverage += 0.5
         if has_lock:
             coverage += 1.5
         coverage = min(coverage, 5.4)
-    negation_value = sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and a.type.startswith("NEGATE"))
-    removal_value = sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"))
-    lock_value = sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and a.type.startswith("LOCK"))
+    negation_value = sum(a.base_value for a in all_atoms(card, ROW_MAIN) if a.type and a.type.startswith("NEGATE"))
+    removal_value = sum(a.base_value for a in all_atoms(card, ROW_MAIN) if a.type and a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"))
+    lock_value = sum(a.base_value for a in all_atoms(card, ROW_MAIN) if a.type and a.type.startswith("LOCK"))
     return (coverage / 5.4) * 3.0 + (negation_value + removal_value + lock_value) * 0.5
 
 
 def _assess_breaker_quality(card: Card) -> float:
     """评估解场件的质量（去除原子价值+非取对象+scope广度）"""
     quality = 0.0
-    for e in card.ceffects[ROW_MAIN]:
-        for a in e.atoms:
-            if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
+    for a in all_atoms(card, ROW_MAIN):
+        if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
                 quality += a.base_value
                 if not a.is_targeting:
                     quality += 1.0  # 非取对象加成
@@ -119,30 +117,30 @@ def _assess_generic_role_quality(card: Card, role: str) -> float:
         return _assess_breaker_quality(card)
     elif role == "Starter":
         # Starter质量：自跳原子价值总和
-        return float(sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and a.type.startswith("SS_SELF")))
+        return float(sum(a.base_value for a in all_atoms(card, ROW_MAIN) if a.type and a.type.startswith("SS_SELF")))
     elif role == "Extender":
         # Extender质量：SS类原子价值总和
-        return float(sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and a.type.startswith("SS_")))
+        return float(sum(a.base_value for a in all_atoms(card, ROW_MAIN) if a.type and a.type.startswith("SS_")))
     elif role == "Handtrap":
         # Handtrap质量：手坑阻抗原子价值
-        return float(sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and (a.type.startswith("NEGATE") or a.type in ("DESTROY", "BANISH", "BOUNCE", "SPIN", "SEND_TO_GY"))))
+        return float(sum(a.base_value for a in all_atoms(card, ROW_MAIN) if a.type and (a.type.startswith("NEGATE") or a.type in ("DESTROY", "BANISH", "BOUNCE", "SPIN", "SEND_TO_GY"))))
     elif role == "Recovery":
         # Recovery质量：RECOVER/SS_FROM_GY原子价值
-        return float(sum(a.base_value for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type and (a.type.startswith("RECOVER") or a.type == "SS_FROM_GY")))
+        return float(sum(a.base_value for a in all_atoms(card, ROW_MAIN) if a.type and (a.type.startswith("RECOVER") or a.type == "SS_FROM_GY")))
     return 1.0
 
 
 def _has_self_constraint_trigger(card: Card, target_tc: TriggerCondition) -> bool:
     """检查卡是否包含指定触发条件的自身约束版本（文本含"这张卡"）"""
-    for e in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(e) == target_tc:
+    for m in card.effect_meta[ROW_MAIN]:
+        if get_trigger_condition(m) == target_tc:
             # 检查替代触发中的has_self_constraint
-            if get_trigger_decl(e).alternative_trigger:
-                for opt in get_trigger_decl(e).alternative_trigger.triggers:
+            if get_trigger_decl(m).alternative_trigger:
+                for opt in get_trigger_decl(m).alternative_trigger.triggers:
                     if opt.has_self_constraint:
                         return True
             # 检查效果/条件文本中是否含"这张卡"（自身约束的近似判定）
-            if "这张卡" in e.condition_text or "这张卡" in e.effect_text:
+            if "这张卡" in m.condition_text or "这张卡" in m.effect_text:
                 return True
     return False
 

@@ -1,13 +1,11 @@
-from model.card import get_trigger_condition
-
 """_causal_role — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, all_atoms, get_trigger_condition,
 
 )
 
@@ -21,13 +19,13 @@ def detect_causal_role(C):
 
     # 检测1：被动依赖型——需要通过条件性自身限制/需要其他怪兽在场
     has_conditional_self_restriction = any(
-        get_trigger_condition(eff) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION
-        for eff in C.ceffects[ROW_MAIN]
+        get_trigger_condition(m) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+        for m in C.effect_meta[ROW_MAIN]
     )
     has_cross_effect_constraints = len(getattr(C, 'cross_effect_constraints', [])) > 0
     has_field_dependency_condition = any(
-        "场上有" in (eff.condition_text or "") and "张以上" in (eff.condition_text or "")
-        for eff in C.ceffects[ROW_MAIN] if eff.condition_text
+        "场上有" in (m.condition_text or "") and "张以上" in (m.condition_text or "")
+        for m in C.effect_meta[ROW_MAIN] if m.condition_text
     )
 
     if has_conditional_self_restriction or has_field_dependency_condition:
@@ -37,17 +35,17 @@ def detect_causal_role(C):
     has_search_for_archetype = any(
         atom.type and atom.type.startswith("SEARCH") and
         any(scope.scope_type == "ARCHETYPE" for group in atom.scopes_groups for scope in group)
-        for eff in C.ceffects[ROW_MAIN] for atom in eff.atoms
+        for atom in all_atoms(C, ROW_MAIN)
     )
     has_ss_for_archetype = any(
         atom.type and atom.type.startswith("SS_") and
         any(scope.scope_type == "ARCHETYPE" for group in atom.scopes_groups for scope in group)
-        for eff in C.ceffects[ROW_MAIN] for atom in eff.atoms
+        for atom in all_atoms(C, ROW_MAIN)
     )
     has_protection_for_archetype = any(
         atom.type and ("IMMUNE" in atom.type or "UNAFFECTED" in atom.type or atom.type.startswith("DESTROY_SUBSTITUTE")) and
         any(scope.scope_type == "ARCHETYPE" for group in atom.scopes_groups for scope in group)
-        for eff in C.ceffects[ROW_MAIN] for atom in eff.atoms
+        for atom in all_atoms(C, ROW_MAIN)
     )
 
     if has_search_for_archetype or has_ss_for_archetype or has_protection_for_archetype:
@@ -55,8 +53,8 @@ def detect_causal_role(C):
 
     # 检测3：条件性终端——有CONDITIONAL_NORMAL_SUMMON_MODIFICATION
     has_conditional_summon = any(
-        get_trigger_condition(eff) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION
-        for eff in C.ceffects[ROW_MAIN]
+        get_trigger_condition(m) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION
+        for m in C.effect_meta[ROW_MAIN]
     )
     if has_conditional_summon:
         return CausalRole.CONDITIONAL_TERMINAL
@@ -84,13 +82,13 @@ def estimate_dependency_severity(C):
     """
     severity = 0.0
 
-    for eff in C.ceffects[ROW_MAIN]:
-        if get_trigger_condition(eff) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION:
-            if "不能攻击" in eff.effect_text:
+    for m in C.effect_meta[ROW_MAIN]:
+        if get_trigger_condition(m) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION:
+            if "不能攻击" in m.effect_text:
                 severity += 1.5
-            if "不能发动" in eff.effect_text:
+            if "不能发动" in m.effect_text:
                 severity += 2.0
-        if get_trigger_condition(eff) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
+        if get_trigger_condition(m) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
             severity += 0.5
 
     # 检查跨效果约束
@@ -110,15 +108,14 @@ def estimate_supporter_scope(C, D):
     通过C的SEARCH/SS/PROTECTION原子检查scope中ARCHETYPE类型的范围。
     """
     supported_archetypes = set()
-    for eff in C.ceffects[ROW_MAIN]:
-        for atom in eff.atoms:
-            if atom.type and (atom.type.startswith("SEARCH") or
-                              atom.type.startswith("SS_") or
-                              ("IMMUNE" in atom.type or "UNAFFECTED" in atom.type or atom.type.startswith("DESTROY_SUBSTITUTE"))):
-                for group in (atom.scopes_groups or []):
-                    for scope in group:
-                        if scope.scope_type == "ARCHETYPE" and scope.value:
-                            supported_archetypes.add(scope.value)
+    for atom in all_atoms(C, ROW_MAIN):
+        if atom.type and (atom.type.startswith("SEARCH") or
+                          atom.type.startswith("SS_") or
+                          ("IMMUNE" in atom.type or "UNAFFECTED" in atom.type or atom.type.startswith("DESTROY_SUBSTITUTE"))):
+            for group in (atom.scopes_groups or []):
+                for scope in group:
+                    if scope.scope_type == "ARCHETYPE" and scope.value:
+                        supported_archetypes.add(scope.value)
 
     # 统计D中属于这些字段的卡数量（排除C自身）
     count = 0

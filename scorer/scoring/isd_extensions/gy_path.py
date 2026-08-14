@@ -1,7 +1,7 @@
 """isd_extensions.gy_path — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_MONSTER, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_TUNER
 import re
 
@@ -16,8 +16,8 @@ def _card_has_protection_from(C: Card, protection_type: str) -> bool:
     atom_names = target_types.get(protection_type, set())
     if not atom_names:
         return False
-    for eff in C.ceffects[ROW_MAIN]:
-        for a in eff.atoms:
+    for _, atoms in iter_effect_groups(C, ROW_MAIN):
+        for a in atoms:
             if a.type in atom_names:
                 return True
     return False
@@ -34,9 +34,9 @@ def _count_cards_that_can_send_to_gy(C: Card, deck: list[Card]) -> int:
     for other in deck:
         if other.cname == C.cname:
             continue
-        for eff in other.ceffects[ROW_MAIN]:
+        for _, atoms in iter_effect_groups(other, ROW_MAIN):
             found = False
-            for a in eff.atoms:
+            for a in atoms:
                 if a.type in send_atom_types:
                     # 检查范围是否涵盖C
                     if not a.scopes_groups:
@@ -87,15 +87,15 @@ def calculate_gy_path_reachability(card: Card, deck: list[Card]) -> float:
 
     # 自身有送墓/解放/破坏自身的效果
     has_self_send = False
-    for eff in card.ceffects[ROW_MAIN]:
-        for a in eff.atoms:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        for a in atoms:
             if a.type in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI", "TRIBUTE", "SEND_TO_GY"):
                 if a.target_owner in (TargetOwner.OWN, TargetOwner.SELF) or a.is_self:
                     has_self_send = True
                     break
         if has_self_send:
             break
-        for c in eff.costs:
+        for c in m.costs:
             if c.type in ("COST_DESTROY_SELF", "COST_TRIBUTE_SELF", "COST_SEND_SELF_TO_GY",
                           "COST_SEND_SELF_TO_GY_FROM_HAND"):
                 has_self_send = True
@@ -161,8 +161,8 @@ def two_stage_gy_banish_isd(card: Card, deck: list[Card], base_isd: float) -> fl
 
     # 检测是否有效果从GY/BANISH发动的
     has_gy_banish_activation = any(
-        getattr(eff, 'activation_source', None) in (ActivationSource.GY, ActivationSource.BANISH)
-        for eff in card.ceffects[ROW_MAIN]
+        m.activation_source in (ActivationSource.GY, ActivationSource.BANISH)
+        for m in card.effect_meta[ROW_MAIN]
     )
     if not has_gy_banish_activation:
         return base_isd

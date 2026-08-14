@@ -5,7 +5,7 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER, TYPE_GEMINI, TYPE_UNION, TYPE_TRAP_MONSTER
 from utils import clamp
 
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_RITUAL
 import re
 
@@ -15,8 +15,8 @@ def extract_token_level(card: Card) -> int:
     若C有多个SS_TOKEN原子，返回第一个有明确等级的；
     若均无明确等级，返回0。
     """
-    for eff in card.ceffects[ROW_MAIN]:
-        for a in eff.atoms:
+    for _, atoms in iter_effect_groups(card, ROW_MAIN):
+        for a in atoms:
             if a.type == "SS_TOKEN" and a.token_level > 0:
                 return a.token_level
     return 0
@@ -28,8 +28,8 @@ def extract_token_count(card: Card) -> float:
     若C有多个SS_TOKEN原子，求和。
     """
     total = 0.0
-    for eff in card.ceffects[ROW_MAIN]:
-        for a in eff.atoms:
+    for _, atoms in iter_effect_groups(card, ROW_MAIN):
+        for a in atoms:
             if a.type == "SS_TOKEN":
                 total += a.quantity
     return total
@@ -51,8 +51,8 @@ def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:
     generates_tokens = False
     token_level = 0
     token_count = 0.0
-    for eff in card.ceffects[ROW_MAIN]:
-        for a in eff.atoms:
+    for _, atoms in iter_effect_groups(card, ROW_MAIN):
+        for a in atoms:
             if a.type == "SS_TOKEN":
                 generates_tokens = True
                 if a.token_level > 0:
@@ -133,17 +133,17 @@ def union_equip_state_vul(card: Card, deck: list[Card]) -> float:
     
     # 装备态: 免疫战斗破坏
     has_equip_ability = any(
-        re.search(r"(?:当作装备卡|给.*装备|可以装备)", e.effect_text)
-        for e in card.ceffects[ROW_MAIN]
+        re.search(r"(?:当作装备卡|给.*装备|可以装备)", m.effect_text)
+        for m in card.effect_meta[ROW_MAIN]
     )
     if has_equip_ability:
         vul_bonus += 0.5  # 战斗免疫
         vul_bonus -= 0.3  # 魔陷区更易被风除去
-    
+
     # 代破能力
     has_substitute = any(
-        get_trigger_condition(e) == TriggerCondition.PASSIVE_SUBSTITUTE
-        for e in card.ceffects[ROW_MAIN]
+        get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE
+        for m in card.effect_meta[ROW_MAIN]
     )
     if has_substitute:
         vul_bonus += 0.8  # 代破 = 双倍生存

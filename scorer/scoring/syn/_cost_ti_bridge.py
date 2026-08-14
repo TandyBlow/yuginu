@@ -5,7 +5,7 @@ from model.card import get_trigger_condition, get_trigger_decl
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord, DISCARD_SUBTYPE_COST_TYPES,
 
@@ -14,7 +14,7 @@ from model.card import (
 
 from ._ti_matching import scope_matches_card
 
-def cost_matches_trigger(cost_atom: CostAtom, effect: Effect, card: Card) -> bool:
+def cost_matches_trigger(cost_atom: CostAtom, meta, atoms, card: Card) -> bool:
     """
     spec §补充7: 判断cost原子是否能触发指定效果。
 
@@ -39,20 +39,20 @@ def cost_matches_trigger(cost_atom: CostAtom, effect: Effect, card: Card) -> boo
         return False
 
     # 检查触发条件匹配
-    tc_name = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else str(get_trigger_condition(effect))
+    tc_name = get_trigger_condition(meta).name if hasattr(get_trigger_condition(meta), 'name') else str(get_trigger_condition(meta))
     if tc_name != expected_trigger:
         # 如果是AlternativeTrigger，检查任一子选项
-        if get_trigger_decl(effect).alternative_trigger:
+        if get_trigger_decl(meta).alternative_trigger:
             if not any(opt.trigger_condition == expected_trigger
-                       for opt in get_trigger_decl(effect).alternative_trigger.triggers):
+                       for opt in get_trigger_decl(meta).alternative_trigger.triggers):
                 return False
         else:
             return False
 
     # 检查scope匹配（cost操作的对象是否在effect的scope内）
-    if effect.atoms:
+    if atoms:
         has_scope_constraint = False
-        for atom in effect.atoms:
+        for atom in atoms:
             if atom.scopes_groups:
                 has_scope_constraint = True
                 for scopes in atom.scopes_groups:

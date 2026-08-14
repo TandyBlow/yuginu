@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement, has_declaration
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement, has_declaration, iter_effect_groups
 import re
 
 from .summon_method import calculate_summon_method_availability
@@ -44,8 +44,8 @@ def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
             for X in deck:
                 if X.cname == card.cname:
                     continue
-                for eff in X.ceffects[ROW_MAIN]:
-                    for a in eff.atoms:
+                for _, atoms in iter_effect_groups(X, ROW_MAIN):
+                    for a in atoms:
                         if a.type and a.type.startswith('SEARCH'):
                             if named in str(a.target or '') or named in str(a.scopes_groups or ''):
                                 material_reachability += 1.5
@@ -58,8 +58,8 @@ def calculate_material_reachability(card: Card, deck: list[Card]) -> float:
                 for X in deck:
                     if X.cname == named:
                         continue
-                    for eff in X.ceffects[ROW_MAIN]:
-                        for a in eff.atoms:
+                    for _, atoms in iter_effect_groups(X, ROW_MAIN):
+                        for a in atoms:
                             if a.type and a.type.startswith('SEARCH'):
                                 if named in str(a.target or '') or named in str(a.scopes_groups or ''):
                                     material_reachability += 2.0
@@ -155,8 +155,8 @@ def calculate_material_availability(
         a.type in ('SS_SELF_FROM_HAND', 'SS_SELF_FROM_GY', 'SS_SELF_FROM_HAND_GY',
                    'SS_SELF_FROM_BANISH', 'SS_SELF_FROM_PENDULUM_ZONE',
                    'SS_SELF_FROM_EXTRA_DECK')
-        for eff in card.ceffects[ROW_MAIN]
-        for a in eff.atoms
+        for _, atoms in iter_effect_groups(card, ROW_MAIN)
+        for a in atoms
     )
     if not has_self_ss:
         availability *= 0.5

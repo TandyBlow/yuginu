@@ -1,13 +1,11 @@
-from model.card import get_trigger_condition
-
 """synergy/combo_search/classify.py — Starter/Extender/Handtrap 分类 + 检索范围解析（§3.2）。"""
 from typing import List
 
 
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups
 
 
-def resolve_search_scope(effect: Effect, card_db=None) -> list:
+def resolve_search_scope(atoms, card_db=None) -> list:
     """
     解析检索范围。
     返回可能检索到的卡片（带name属性的对象）列表。
@@ -16,7 +14,7 @@ def resolve_search_scope(effect: Effect, card_db=None) -> list:
     if card_db is None:
         return []
     targets = []
-    for atom in effect.atoms:
+    for atom in atoms:
         if atom.type and "SEARCH" in atom.type:
             target_location = getattr(atom, 'target_location', '')
             if target_location in ('DECK', '') or not target_location:
@@ -40,8 +38,8 @@ def classify_starters(deck_names: List[str], card_db) -> List[str]:
         if card is None:
             continue
         atom_types = set()
-        for eff in card.ceffects[ROW_MAIN]:
-            for atom in eff.atoms:
+        for _, atoms in iter_effect_groups(card, ROW_MAIN):
+            for atom in atoms:
                 if atom.type:
                     atom_types.add(atom.type)
         if "SS_FROM_DECK" in atom_types:
@@ -60,8 +58,8 @@ def classify_extenders(deck_names: List[str], card_db) -> List[str]:
         if card is None:
             continue
         atom_types = set()
-        for eff in card.ceffects[ROW_MAIN]:
-            for atom in eff.atoms:
+        for _, atoms in iter_effect_groups(card, ROW_MAIN):
+            for atom in atoms:
                 if atom.type:
                     atom_types.add(atom.type)
         if "SS_SELF_FROM_HAND" in atom_types or "SS_FROM_GY" in atom_types:
@@ -76,12 +74,12 @@ def classify_handtraps(deck_names: List[str], card_db) -> List[str]:
         card = card_db.get_card_by_name(name) if hasattr(card_db, 'get_card_by_name') else None
         if card is None:
             continue
-        for eff in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND:
+        for m, atoms in iter_effect_groups(card, ROW_MAIN):
+            if m.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
                 has_disrupt = any(
                     a.type and (a.type.startswith("NEGATE") or a.type.startswith("LOCK") or
                                 a.type in ("DESTROY", "BANISH", "BOUNCE"))
-                    for a in eff.atoms
+                    for a in atoms
                 )
                 if has_disrupt:
                     handtraps.append(name)
@@ -104,8 +102,8 @@ def _has_starter_in_hand(hand_names: List[str], deck: List[Card]) -> bool:
             continue
         # 收集该卡所有原子类型
         atom_types = set()
-        for eff in card.ceffects[ROW_MAIN]:
-            for atom in eff.atoms:
+        for _, atoms in iter_effect_groups(card, ROW_MAIN):
+            for atom in atoms:
                 if atom.type:
                     atom_types.add(atom.type)
         # 检查Starter条件

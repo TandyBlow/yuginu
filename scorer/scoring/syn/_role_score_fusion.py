@@ -5,9 +5,9 @@ from model.card import get_trigger_condition
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, material_requirement,
+    TargetType, TimingWord, material_requirement, iter_effect_groups,
 
 )
 
@@ -26,10 +26,10 @@ def _score_fusion_payout(card, deck, roles, base, bs_component):
         # 先移除R9+阶段已加的flat值（2.0），后续以精确计算替换
         base -= _OTHER_ROLE_SCORES.get("FusionPayout", 2.0)
         payout_type_count = 0
-        for e in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(e) == TriggerCondition.ON_FUSION_SUMMON:
+        for m, atoms in iter_effect_groups(card, ROW_MAIN):
+            if get_trigger_condition(m) == TriggerCondition.ON_FUSION_SUMMON:
                 payout_types = set()
-                for a in e.atoms:
+                for a in atoms:
                     at = a.type or ""
                     if at.startswith("LP_DAMAGE"): payout_types.add("burn")
                     if at in ("DESTROY", "BANISH", "BOUNCE", "SEND_TO_GY"): payout_types.add("removal")

@@ -3,9 +3,9 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, all_atoms,
 )
 from database.card_db import TYPE_NORMAL
 
@@ -24,30 +24,29 @@ def _trait_archetype_synergy_bonus(card, deck, D_size):
             for X in deck:
                 if X.cname == card.cname:
                     continue
-                for eff in X.ceffects[ROW_MAIN]:
-                    for atom in eff.atoms:
-                        if atom.type and atom.type.startswith("SEARCH"):
-                            for sg in (atom.scopes_groups or []):
-                                for sc in sg:
-                                    if getattr(sc, 'scope_type', None) == "ARCHETYPE" \
-                                            and getattr(sc, 'value', None) == arch:
-                                        searcher_count += 1
-                                        break
-                                else:
-                                    continue
-                                break
-                        # 检查D中是否有卡的效果以该字段怪兽为对象/素材
-                        if atom.type and atom.type in ("SS_FROM_DECK", "SS_FROM_GY", "RECOVER_TO_FIELD",
-                                                       "RECOVER_TO_HAND", "DESTROY", "BOUNCE", "BANISH"):
-                            for sg in (atom.scopes_groups or []):
-                                for sc in sg:
-                                    if getattr(sc, 'scope_type', None) == "ARCHETYPE" \
-                                            and getattr(sc, 'value', None) == arch:
-                                        user_count += 1
-                                        break
-                                else:
-                                    continue
-                                break
+                for atom in all_atoms(X, ROW_MAIN):
+                    if atom.type and atom.type.startswith("SEARCH"):
+                        for sg in (atom.scopes_groups or []):
+                            for sc in sg:
+                                if getattr(sc, 'scope_type', None) == "ARCHETYPE" \
+                                        and getattr(sc, 'value', None) == arch:
+                                    searcher_count += 1
+                                    break
+                            else:
+                                continue
+                            break
+                    # 检查D中是否有卡的效果以该字段怪兽为对象/素材
+                    if atom.type and atom.type in ("SS_FROM_DECK", "SS_FROM_GY", "RECOVER_TO_FIELD",
+                                                   "RECOVER_TO_HAND", "DESTROY", "BOUNCE", "BANISH"):
+                        for sg in (atom.scopes_groups or []):
+                            for sc in sg:
+                                if getattr(sc, 'scope_type', None) == "ARCHETYPE" \
+                                        and getattr(sc, 'value', None) == arch:
+                                    user_count += 1
+                                    break
+                            else:
+                                continue
+                            break
             if searcher_count + user_count > 0:
                 archetype_synergy_bonus += 0.5  # 字段在D中确实有协同价值
             else:

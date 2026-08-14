@@ -1,7 +1,7 @@
 """synergy/combo_search/scoring.py — 终场质量/阻抗/一致性/combo bonus（§3.3 §8.3）。"""
 from database.card_db import TYPE_TRAP
 from typing import List
-from model.card import ROW_MAIN
+from model.card import ROW_MAIN, iter_effect_groups
 
 
 from utils import clamp
@@ -36,9 +36,9 @@ def _count_disruption(state: GameState, card_map) -> int:
         if not card:
             continue
         counted = False
-        for eff in card.ceffects[ROW_MAIN]:
-            if eff.is_quick_effect or eff.spell_speed >= 2:
-                if any(_is_disruption_atom(a) for a in eff.atoms):
+        for m, atoms in iter_effect_groups(card, ROW_MAIN):
+            if m.is_quick_effect or m.spell_speed >= 2:
+                if any(_is_disruption_atom(a) for a in atoms):
                     count += 1
                     counted = True
                     break
@@ -95,9 +95,9 @@ def is_end_board(state: GameState, card_db=None) -> bool:
         if not parsed:
             continue
         counted = False
-        for effect in parsed.ceffects[ROW_MAIN]:
-            if effect.is_quick_effect or effect.spell_speed >= 2:
-                if any(_is_disruption_atom(a) for a in effect.atoms):
+        for m, atoms in iter_effect_groups(parsed, ROW_MAIN):
+            if m.is_quick_effect or m.spell_speed >= 2:
+                if any(_is_disruption_atom(a) for a in atoms):
                     disruption_count += 1
                     counted = True
                     break

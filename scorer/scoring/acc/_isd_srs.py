@@ -30,8 +30,8 @@ def _isd_summon_rule_self(card: Card, deck: List[Card]) -> float:
     is_summon_rule_self = (
         has_declaration(card, "CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD")
         or any(
-            get_trigger_condition(eff) == TriggerCondition.INHERENT_SUMMON
-            for eff in card.ceffects[ROW_MAIN]
+            get_trigger_condition(m) == TriggerCondition.INHERENT_SUMMON
+            for m in card.effect_meta[ROW_MAIN]
         )
     )
     # spec: 三条伴必须同时满足

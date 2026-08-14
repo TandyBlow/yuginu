@@ -5,6 +5,7 @@ from model.card import get_trigger_condition
 
 from model.card import (
     Card, ROW_MAIN, ROW_PENDULUM,
+    iter_effect_groups,
 
 )
 from database.card_db import TYPE_PENDULUM
@@ -15,22 +16,23 @@ def _post_success_self_destruct_cost(card: Card) -> float:
     "那之后，这张卡破坏"——不是cost/状态条件自毁
     """
     total_penalty = 0.0
-    for effect in (card.ceffects[ROW_MAIN] + card.ceffects[ROW_PENDULUM]):
-        for atom in effect.atoms:
-            if atom.self_destruct_consequence:
-                is_pendulum = bool(card.ctype & TYPE_PENDULUM)  # 原 OR 左侧 cplevel is not None 冗余，TYPE_PENDULUM 位已覆盖
-                if is_pendulum:
-                    base = -1.5 * 0.55  # 灵摆：表侧进额外→可回收，net≈-0.83
-                else:
-                    base = -2.5  # 非灵摆：永久损失场上存在+墓地资源位置
-                # 检查自身墓地触发效果（补偿）
-                has_gy_compensation = any(
-                    get_trigger_condition(ef2).name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
-                    for ef2 in card.ceffects[ROW_MAIN]
-                )
-                if has_gy_compensation:
-                    base *= 0.75  # designed_synergy_discount
-                total_penalty += base
+    for row in (ROW_MAIN, ROW_PENDULUM):
+        for _, atoms in iter_effect_groups(card, row):
+            for atom in atoms:
+                if atom.self_destruct_consequence:
+                    is_pendulum = bool(card.ctype & TYPE_PENDULUM)  # 原 OR 左侧 cplevel is not None 冗余，TYPE_PENDULUM 位已覆盖
+                    if is_pendulum:
+                        base = -1.5 * 0.55  # 灵摆：表侧进额外→可回收，net≈-0.83
+                    else:
+                        base = -2.5  # 非灵摆：永久损失场上存在+墓地资源位置
+                    # 检查自身墓地触发效果（补偿）
+                    has_gy_compensation = any(
+                        get_trigger_condition(m).name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
+                        for m in card.effect_meta[ROW_MAIN]
+                    )
+                    if has_gy_compensation:
+                        base *= 0.75  # designed_synergy_discount
+                    total_penalty += base
     return total_penalty
 
 
@@ -41,23 +43,23 @@ def _self_destruct_design_cost(card: Card) -> float:
     """自毁型卡片的净收益建模
     P50-FIX-5: conditional_negative_removability——可主动解除的负面弹性折扣
     """
-    for effect in card.ceffects[ROW_MAIN]:
-        tc_name = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else ""
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else ""
         if tc_name in ("ON_SUMMON", "ON_NORMAL_SUMMON"):
             has_self_destroy = any(
-                a.type == "DESTROY" for a in effect.atoms
-            ) and effect.is_mandatory and '这张卡' in effect.effect_text
+                a.type == "DESTROY" for a in atoms
+            ) and m.is_mandatory and '这张卡' in m.effect_text
             if has_self_destroy:
                 base_cost = 2.5
                 # 检查墓地触发效果（补偿）
-                for ef2 in card.ceffects[ROW_MAIN]:
-                    if get_trigger_condition(ef2).name in ("ON_DESTROYED", "ON_SENT_TO_GY"):
-                        discount = min(0.80, abs(sum(a.base_value for a in ef2.atoms if not a.is_multiplier)) / 5.0)
+                for m2, atoms2 in iter_effect_groups(card, ROW_MAIN):
+                    if get_trigger_condition(m2).name in ("ON_DESTROYED", "ON_SENT_TO_GY"):
+                        discount = min(0.80, abs(sum(a.base_value for a in atoms2 if not a.is_multiplier)) / 5.0)
                         return base_cost * (1.0 - discount)
                 return base_cost
     # P50-FIX-5: NEGATIVE_AURA + PASSIVE_CONDITIONAL_SELF_DESTROY → 可主动解除
-    has_negative_aura = any(a.type == 'NEGATIVE_AURA' for e in card.ceffects[ROW_MAIN] for a in e.atoms)
-    has_conditional_destruct = any(a.type == 'PASSIVE_CONDITIONAL_SELF_DESTROY' for e in card.ceffects[ROW_MAIN] for a in e.atoms)
+    has_negative_aura = any(a.type == 'NEGATIVE_AURA' for _, atoms in iter_effect_groups(card, ROW_MAIN) for a in atoms)
+    has_conditional_destruct = any(a.type == 'PASSIVE_CONDITIONAL_SELF_DESTROY' for _, atoms in iter_effect_groups(card, ROW_MAIN) for a in atoms)
     if has_negative_aura and has_conditional_destruct:
         return -1.0 * 0.25  # 战术弹性折扣：75%负面减免
     return 0.0

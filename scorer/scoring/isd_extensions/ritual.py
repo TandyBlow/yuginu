@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_SPELL
 from utils import clamp
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_RITUAL
 import re
 
@@ -52,8 +52,8 @@ def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
     has_searcher = any(
         other.cname != card.cname
         for other in deck
-        for eff in other.ceffects[ROW_MAIN]
-        for a in eff.atoms
+        for _, atoms in iter_effect_groups(other, ROW_MAIN)
+        for a in atoms
         if a.type.startswith('SEARCH') and (
             any(required in str(sg) for sg in (a.scopes_groups or []))
         )
@@ -110,9 +110,9 @@ def ritual_source_restriction_multiplier(card: Card) -> float:
     if not (card.ctype & TYPE_RITUAL):
         return 1.0
     has_field_only = any(
-        "只有场上" in (e.condition_text + e.effect_text) or
-        re.search(r"只用自己场上", (e.condition_text + e.effect_text))
-        for e in card.ceffects[ROW_MAIN]
+        "只有场上" in (m.condition_text + m.effect_text) or
+        re.search(r"只用自己场上", (m.condition_text + m.effect_text))
+        for m in card.effect_meta[ROW_MAIN]
     )
     if has_field_only:
         return 0.85  # spec: ISD额外×0.85

@@ -1,11 +1,9 @@
-from model.card import get_trigger_condition
-
 """chains — 由 causal_chain.py 拆出"""
 
 from typing import Optional, List
 from dataclasses import dataclass, field
 
-from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN
+from model.card import Card, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN, iter_effect_groups
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 
@@ -47,24 +45,24 @@ def _dfs_chain(current: Card, target: Card,
     
     visited.add(current.cname)
 
-    for eff in current.ceffects[ROW_MAIN]:
-        for atom in eff.atoms:
+    for _, atoms in iter_effect_groups(current, ROW_MAIN):
+        for atom in atoms:
             at = atom.type or ""
             event = ATOM_TO_EVENT.get(at)
             if not event:
                 continue
-            
+
             # 查找：target中是否有监听此事件的effect
-            for t_eff in target.ceffects[ROW_MAIN]:
-                tc_name = get_trigger_condition(t_eff).name if hasattr(get_trigger_condition(t_eff), 'name') else ""
+            for t_m, t_atoms in iter_effect_groups(target, ROW_MAIN):
+                tc_name = t_m.trigger_condition.name if hasattr(t_m.trigger_condition, 'name') else ""
                 if tc_name == event:
                     # 找到一条直达链
                     new_path = path + [(current.cname, at, target.cname)]
                     chains.append(new_path)
-                    
+
                     # 继续深层搜索：target的产出是否能继续触发其他卡？
                     if len(new_path) < max_depth:
-                        for t_atom in t_eff.atoms:
+                        for t_atom in t_atoms:
                             t_event = ATOM_TO_EVENT.get(t_atom.type or "")
                             if t_event:
                                 # target的产出触发更远的目标

@@ -3,11 +3,12 @@
 from typing import List, Set
 
 from model.card import (
-    Card, Effect, ROW_MAIN,
+    Card, ROW_MAIN,
+    iter_effect_groups,
 )
 
 
-def effect_named_card_available(effect: Effect, card: Card, deck: List[Card]) -> float:
+def effect_named_card_available(atoms, card: Card, deck: List[Card]) -> float:
     """P56-FIX-4 重做（2026-08-14）：效果 scope 指名卡可用性门。
 
     效果原子 scope 中 EXACT_NAME 指名的卡，若卡组 0 张 → 该效果价值归 0（动作=0）；
@@ -19,7 +20,7 @@ def effect_named_card_available(effect: Effect, card: Card, deck: List[Card]) ->
     """
     if not deck:
         return 1.0
-    for atom in effect.atoms:
+    for atom in atoms:
         for scopes in atom.scopes_groups:
             for scope in scopes:
                 if scope.scope_type == "EXACT_NAME" and scope.value != card.cname:
@@ -37,13 +38,13 @@ def named_card_slot_cost(card: Card, deck: List[Card]) -> float:
     if not deck:
         return 0.0
     named: Set[str] = set()
-    for effect in card.ceffects[ROW_MAIN]:
-        for atom in effect.atoms:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        for atom in atoms:
             for scopes in atom.scopes_groups:
                 for scope in scopes:
                     if scope.scope_type == "EXACT_NAME" and scope.value != card.cname:
                         named.add(scope.value)
-        for cost in effect.costs:
+        for cost in m.costs:
             if cost.scope and cost.scope.scope_type == "EXACT_NAME" and cost.scope.value != card.cname:
                 named.add(cost.scope.value)
             for sc in cost.scope_constraints:

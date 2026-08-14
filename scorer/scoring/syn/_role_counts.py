@@ -5,9 +5,9 @@ from model.card import get_trigger_condition
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, all_atoms,
 
 )
 from database.card_db import TYPE_SYNCHRO
@@ -41,8 +41,7 @@ def count_cards_triggered_by_mill(deck: List[Card], mill_card: Card) -> int:
     """§5.5 R15: 统计 D 中可以被 mill_card 的堆墓（MILL）效果触发的卡的数量"""
     has_mill = any(
         a.type and a.type.startswith("MILL")
-        for e in mill_card.ceffects[ROW_MAIN]
-        for a in e.atoms
+        for a in all_atoms(mill_card, ROW_MAIN)
     )
     if not has_mill:
         return 0
@@ -50,8 +49,8 @@ def count_cards_triggered_by_mill(deck: List[Card], mill_card: Card) -> int:
     for other in deck:
         if other.cname == mill_card.cname:
             continue
-        for o_eff in other.ceffects[ROW_MAIN]:
-            if get_trigger_condition(o_eff) in (
+        for m_o in other.effect_meta[ROW_MAIN]:
+            if get_trigger_condition(m_o) in (
                 TriggerCondition.ON_SENT_TO_GY,
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_DESTROYED_BY_OPPONENT,

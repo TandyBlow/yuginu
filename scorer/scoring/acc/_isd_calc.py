@@ -26,7 +26,7 @@ from scoring.isd_extensions import (
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, declaration_pairs, ROW_MAIN, ROW_PENDULUM
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, declaration_pairs, ROW_MAIN, ROW_PENDULUM, iter_effect_groups
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from utils import clamp
 import re
@@ -54,8 +54,8 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
     is_summon_rule_self = (
         has_declaration(card, "CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD")
         or any(
-            get_trigger_condition(eff) == TriggerCondition.INHERENT_SUMMON
-            for eff in card.ceffects[ROW_MAIN]
+            get_trigger_condition(m) == TriggerCondition.INHERENT_SUMMON
+            for m in card.effect_meta[ROW_MAIN]
         )
     )
     if is_summon_rule_self and has_declaration(card, "CANNOT_NORMAL_SUMMON") and not (card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)):
@@ -71,15 +71,15 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         if bool(card.ctype & TYPE_SPIRIT):
             base *= 0.80
         has_ignition_from_hand = any(
-            get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND
-            for eff in card.ceffects[ROW_MAIN]
+            get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND
+            for m in card.effect_meta[ROW_MAIN]
         )
         if has_ignition_from_hand:
             base = max(base, 10.0)
         else:
             has_self_ss = any(
                 a.type in ("SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH")
-                for eff in card.ceffects[ROW_MAIN] for a in eff.atoms
+                for m, atoms in iter_effect_groups(card, ROW_MAIN) for a in atoms
             )
             if has_self_ss:
                 base = max(base, 8.5)
@@ -103,7 +103,7 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         base = max(base, multi_step_isd)
 
     # §4.1.2: 灵摆怪兽双路径ISD
-    if card.ctype & TYPE_PENDULUM and card.ceffects[ROW_PENDULUM]:
+    if card.ctype & TYPE_PENDULUM and card.effect_meta[ROW_PENDULUM]:
         from scoring.isd_extensions import calculate_pendulum_summon_availability
         psa = calculate_pendulum_summon_availability(card, deck)
         pendulum_summon_isd = 7.0 + 3.0 * (psa - 0.7) / 0.3
@@ -131,17 +131,17 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
     # P36新增·出场即自毁型怪兽 ISD 折扣
     has_self_destruct_on_summon = False
     has_grave_trigger_for_value = False
-    for eff in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(eff) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
-            for atom in eff.atoms:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        if m.trigger_condition in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
+            for atom in atoms:
                 if atom.type in ("DESTROY", "DESTROY_MASS") and atom.target_owner.name == "OWN":
                     has_self_destruct_on_summon = True
                     break
             if has_self_destruct_on_summon:
                 break
     if has_self_destruct_on_summon:
-        for eff in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(eff) in (
+        for m in card.effect_meta[ROW_MAIN]:
+            if m.trigger_condition in (
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_SENT_TO_GY,
                 TriggerCondition.ON_DESTROYED_BY_OWN,
@@ -154,20 +154,20 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
         else:
             self_destruct_discount = 0.65
         has_ignition_from_hand = any(
-            get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND
-            for eff in card.ceffects[ROW_MAIN]
+            get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND
+            for m in card.effect_meta[ROW_MAIN]
         )
         has_ss_self_from_hand = any(
             a.type == "SS_SELF_FROM_HAND" and "HAND" in a.source_locations
-            for eff in card.ceffects[ROW_MAIN] for a in eff.atoms
+            for m, atoms in iter_effect_groups(card, ROW_MAIN) for a in atoms
         )
         has_self_ss = any(
             a.type in ("SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH")
-            for eff in card.ceffects[ROW_MAIN] for a in eff.atoms
+            for m, atoms in iter_effect_groups(card, ROW_MAIN) for a in atoms
         )
         has_hand_modifier = any(
-            getattr(eff, 'isd_modifier', '') == "can_activate_from_hand"
-            for eff in card.ceffects[ROW_MAIN]
+            m.isd_modifier == "can_activate_from_hand"
+            for m in card.effect_meta[ROW_MAIN]
         )
         has_ss_path = (has_ignition_from_hand or has_ss_self_from_hand
                        or has_self_ss or has_hand_modifier)

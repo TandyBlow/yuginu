@@ -3,9 +3,9 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, iter_effect_groups,
 )
 from database.card_db import TYPE_LINK
 from utils import clamp
@@ -45,10 +45,10 @@ def calculate_syn(card, deck, icp_scores=None, card_db=None):
     # → 该效果利用了 card 自己创造的链接区域，形成"自协同"（self synergy）
     self_link_zone_synergy = 0.0
     if card.ctype & TYPE_LINK and card.carrows:
-        for eff in card.ceffects[ROW_MAIN]:
+        for _, atoms in iter_effect_groups(card, ROW_MAIN):
             # 每效果最多 +0.2（§5.7 spec：上限 0.2，避免多效果重复叠加过高）
             eff_bonus = 0.0
-            for atom in eff.atoms:
+            for atom in atoms:
                 if atom.scopes_groups:
                     has_linked_zone = any(
                         sc.scope_type == "SPATIAL" and sc.value == "LINKED_ZONE"

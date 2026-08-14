@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
 from utils import clamp
 
 from .obb_loop import _obb_break_loop
@@ -23,9 +23,9 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         for o_k in opp:
             if o_k.cname == o_j.cname:
                 continue
-            for e in o_k.ceffects[ROW_MAIN]:
-                full_text = e.condition_text + e.effect_text
-                for a in e.atoms:
+            for m, atoms in iter_effect_groups(o_k, ROW_MAIN):
+                full_text = m.condition_text + m.effect_text
+                for a in atoms:
                     at = a.type or ""
                     # 精确检索卡名
                     if at == "SEARCH_EXACT_NAME" and a.scopes_groups:
@@ -55,20 +55,20 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         core_scores[o_j.cname] = cs
 
     # ===== 2. 收集C的所有去除/无效原子（含scope信息）=====
-    c_removal_atoms: list[tuple[str, object, object]] = []  # (type, atom, effect)
+    c_removal_atoms: list[tuple[str, object, object]] = []  # (type, atom, meta)
     c_negate_atoms: list[tuple[str, object, object]] = []
     c_has_non_target = False
-    for e in card.ceffects[ROW_MAIN]:
-        for a in e.atoms:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        for a in atoms:
             at = a.type or ""
             if at in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "SPIN_TO_BOTTOM",
                       "BOUNCE", "BOUNCE_MASS", "TRIBUTE", "SEND_TO_GY",
                       "DESTROY_MASS", "DESTROY_MULTI",
                       "TAKE_CONTROL_FROM_OPPONENT"):
-                c_removal_atoms.append((at, a, e))
+                c_removal_atoms.append((at, a, m))
             if at.startswith("NEGATE"):
-                c_negate_atoms.append((at, a, e))
-        if hasattr(e, 'targets_how') and hasattr(e.targets_how, 'name') and e.targets_how.name == "NON_OBJECT":
+                c_negate_atoms.append((at, a, m))
+        if m.targets_how.name == "NON_OBJECT":
             c_has_non_target = True
 
     # P44-GAP-3A: 对方自选去除检测
@@ -78,7 +78,7 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         r'由对方(?:选择|挑选)',
         r'对方(?:把|将).{0,10}自身选',
     ]
-    _all_text = ' '.join(e.condition_text + e.effect_text for e in card.ceffects[ROW_MAIN])
+    _all_text = ' '.join(m.condition_text + m.effect_text for m in card.effect_meta[ROW_MAIN])
     _mat_opponent_self_select = any(
         bool(re.search(pattern, _all_text))
         for pattern in _mat_self_select_patterns
@@ -113,7 +113,7 @@ def _obb_tail(card, opp, profile, ctx, obb_score):
     # ATK lone_attacker_discount / 超高ATK
     has_attack_restriction_aura = any(
         a.type == 'NEGATIVE_AURA' and a.aura_type == 'CANNOT_ATTACK'
-        for e in card.ceffects[ROW_MAIN] for a in e.atoms
+        for a in all_atoms(card, ROW_MAIN)
     )
     atk_mult = 1.0
     if has_attack_restriction_aura:
@@ -133,17 +133,17 @@ def _obb_tail(card, opp, profile, ctx, obb_score):
     elif card.catk and card.catk >= 2500:
         score += 0.5
 
-    has_piercing = any(a.type == "PIERCING_DAMAGE" for e in card.ceffects[ROW_MAIN] for a in e.atoms)
+    has_piercing = any(a.type == "PIERCING_DAMAGE" for a in all_atoms(card, ROW_MAIN))
     if has_piercing:
         score += 0.5
     if profile["floodgates"] >= 2:
         score -= 0.5
     if profile["floodgates"] >= 4:
         score -= 1.0
-    has_direct = any(a.type == "DIRECT_ATTACK" for e in card.ceffects[ROW_MAIN] for a in e.atoms)
+    has_direct = any(a.type == "DIRECT_ATTACK" for a in all_atoms(card, ROW_MAIN))
     if has_direct:
         score += 0.3
-    has_multi = any(a.type == "MULTI_ATTACK" for e in card.ceffects[ROW_MAIN] for a in e.atoms)
+    has_multi = any(a.type == "MULTI_ATTACK" for a in all_atoms(card, ROW_MAIN))
     if has_multi:
         score += 0.5
 

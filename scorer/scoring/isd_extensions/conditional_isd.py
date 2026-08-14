@@ -34,14 +34,14 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
     conditional_isd_value = base_isd
     p_condition_met = 0.0
 
-    for effect in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(effect) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
+    for m in card.effect_meta[ROW_MAIN]:
+        if get_trigger_condition(m) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
             has_conditional_bypass = True
 
             # 提取减免后的等效ISD（免祭品→等同Lv4的10.0）
             # 对于双祭品减免（Lv7+）→等效ISD=7.0（仅需1祭品，而非2只）
             if level >= 7:
-                effect_text = effect.effect_text or ''
+                effect_text = m.effect_text or ''
                 if '不用解放' in effect_text:
                     idx = effect_text.index('不用解放')
                     if '解放' not in effect_text[idx + 4:]:
@@ -56,7 +56,7 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
                 conditional_isd_value = base_isd  # Lv1-4无需祭品，不受影响
 
             # === 条件满足概率 P(condition_met | D) ===
-            condition_text = effect.condition_text or ''
+            condition_text = m.condition_text or ''
 
             # 模式1：场上有N张以上字段卡（如"自己场上有「娱乐伙伴」卡2张以上存在"）
             if '场上有' in condition_text and '以上' in condition_text:

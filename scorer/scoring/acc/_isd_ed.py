@@ -1,5 +1,3 @@
-from model.card import get_trigger_condition
-
 """_isd_ed — 由 acc.py 拆出"""
 
 
@@ -25,7 +23,7 @@ from scoring.isd_extensions import (
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, material_requirement
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, material_requirement, iter_effect_groups
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 import re
@@ -66,10 +64,10 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
                     base -= (mat_total - 2) * 0.8
                 fusion_enablers = sum(1 for other in deck
                                      if other.cname != card.cname
-                                     for eff in other.ceffects[ROW_MAIN]
-                                     for a in eff.atoms
-                                     if a.type in ("FUSION_SUMMON",) or 
-                                        ('融合' in (eff.effect_text + eff.condition_text)))
+                                     for m, atoms in iter_effect_groups(other, ROW_MAIN)
+                                     for a in atoms
+                                     if a.type in ("FUSION_SUMMON",) or
+                                        ('融合' in (m.effect_text + m.condition_text)))
                 has_fusion_spell = any(
                     '融合' in (other.cdesc) or '融合' in other.cname
                     for other in deck if other.cname != card.cname
@@ -84,11 +82,11 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
             elif card.ctype & TYPE_LINK:
                 base += 0.5
         # 自我出场手段（绕过素材约束的限制）
-        for eff in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND:
+        for m in card.effect_meta[ROW_MAIN]:
+            if m.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
                 base = max(base, 10.0)
-        for eff in card.ceffects[ROW_MAIN]:
-            if getattr(eff, 'isd_modifier', '') == "can_activate_from_hand":
+        for m in card.effect_meta[ROW_MAIN]:
+            if m.isd_modifier == "can_activate_from_hand":
                 base = max(base, 9.5)
         if card.ctype & TYPE_LINK and mat is None:
             base += 0.5

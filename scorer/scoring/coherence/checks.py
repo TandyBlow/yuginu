@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TUNER
 from typing import Dict, List, Optional, Tuple
-from model.card import Card, TriggerCondition, has_declaration, ROW_MAIN
+from model.card import Card, TriggerCondition, has_declaration, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, determine_monster_type
 
 def _check_extra_deck_accessibility(deck: List[Card]) -> Tuple[float, dict]:
@@ -30,8 +30,8 @@ def _check_extra_deck_accessibility(deck: List[Card]) -> Tuple[float, dict]:
     # 检测融合手段（只统计真正能执行融合召唤的卡）
     fusion_enablers = 0
     for c in deck:
-        for eff in c.ceffects[ROW_MAIN]:
-            for a in eff.atoms:
+        for _meta, atoms in iter_effect_groups(c, ROW_MAIN):
+            for a in atoms:
                 if a.type == 'FUSION_SUMMON':
                     fusion_enablers += 2  # 融合召唤效果权重更高
         # 检测融合魔法卡（卡名含「融合」且是魔法卡）
@@ -135,14 +135,14 @@ def _check_tribute_accessibility(deck: List[Card]) -> Tuple[float, dict]:
     for c in deck:
         text = (getattr(c, 'cdesc', '') or '') + (c.cname or '')
         # Token 生成
-        for eff in c.ceffects[ROW_MAIN]:
-            for a in eff.atoms:
+        for _meta, atoms in iter_effect_groups(c, ROW_MAIN):
+            for a in atoms:
                 if a.type == 'SS_TOKEN':
                     tribute_support += a.quantity
         # 特殊召唤自身（可作祭品）
         has_self_ss = any(
             a.type in ('SS_SELF_FROM_HAND', 'SS_SELF_FROM_GY', 'SS_SELF_FROM_HAND_GY')
-            for eff in c.ceffects[ROW_MAIN] for a in eff.atoms
+            for _meta, atoms in iter_effect_groups(c, ROW_MAIN) for a in atoms
         )
         if has_self_ss and (c.clevel or 0) <= 4:
             tribute_support += 1

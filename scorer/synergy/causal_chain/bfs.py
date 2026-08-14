@@ -2,7 +2,7 @@
 
 from typing import Optional, List
 from dataclasses import dataclass, field
-from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN
+from model.card import Card, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN, iter_effect_groups
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 
@@ -43,8 +43,8 @@ def bfs_causal_paths(start_card: Card, start_state: str, deck: list[Card],
             if other_card == card and len(path) > 0:
                 continue  # 不回访（除了检测环闭合时）
 
-            for effect in card.ceffects[ROW_MAIN]:
-                for atom in effect.atoms:
+            for _, atoms in iter_effect_groups(card, ROW_MAIN):
+                for atom in atoms:
                     ti_match = check_ti_match(atom, other_card)
                     if ti_match and ti_match.probability > 0:
                         new_path = path + [(card, other_card, ti_match)]
@@ -117,7 +117,7 @@ def detect_closed_loops_in_deck(deck: list[Card]) -> list[ClosedLoop]:
                         ))
 
                     total_value = sum(
-                        sum(a.base_value or 0.0 for eff in c.ceffects[ROW_MAIN] for a in eff.atoms if not a.is_multiplier)
+                        sum(a.base_value or 0.0 for _, atoms in iter_effect_groups(c, ROW_MAIN) for a in atoms if not a.is_multiplier)
                         for c in loop_cards if hasattr(c, 'ceffects')
                     )
 

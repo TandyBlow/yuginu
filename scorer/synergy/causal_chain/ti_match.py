@@ -1,11 +1,9 @@
-from model.card import get_trigger_condition
-
 """ti_match — 由 causal_chain.py 拆出"""
 
 from typing import Optional, List
 from dataclasses import dataclass, field
 
-from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN
+from model.card import Card, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN, iter_effect_groups
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 
@@ -48,11 +46,11 @@ def check_ti_match(atom: AtomEffect, other_card: Card, source_card: Optional[Car
         return TiMatchResult(is_match=False, probability=0.0)
 
     for event in events:
-        for effect in other_card.ceffects[ROW_MAIN]:
-            tc_name = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else ""
+        for m in other_card.effect_meta[ROW_MAIN]:
+            tc_name = m.trigger_condition.name if hasattr(m.trigger_condition, 'name') else ""
             if tc_name == event:
                 # §2.4.2 / §5.9.2 TRIGGER_SOURCE_SCOPE：触发源卡C须满足X的scope约束
-                tc = getattr(effect, 'trigger_constraint', None)
+                tc = getattr(m, 'trigger_constraint', None)
                 if source_card is not None and tc and getattr(tc, 'constraint_type', '') == 'TRIGGER_SOURCE_SCOPE' and tc.scope:
                     from scoring.syn._scope_match import _trigger_source_scope_matches
                     if not _trigger_source_scope_matches(source_card, tc.scope):
@@ -65,9 +63,9 @@ def check_ti_match(atom: AtomEffect, other_card: Card, source_card: Optional[Car
                 discount = _get_listener_specificity_discount(tc_name, tc)
 
                 # 估算触发概率
-                if effect.is_mandatory:
+                if m.is_mandatory:
                     prob = 1.0
-                elif get_trigger_condition(effect) in (
+                elif m.trigger_condition in (
                     TriggerCondition.IGNITION,
                     TriggerCondition.IGNITION_FROM_HAND,
                     TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
@@ -77,8 +75,8 @@ def check_ti_match(atom: AtomEffect, other_card: Card, source_card: Optional[Car
                     TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
                 ):
                     prob = 0.8
-                elif effect.spell_speed >= 2:
-                    eff_text = (effect.effect_text or '') + (effect.condition_text or '')
+                elif m.spell_speed >= 2:
+                    eff_text = (m.effect_text or '') + (m.condition_text or '')
                     if '对方' in eff_text:
                         prob = 0.6 if '回合' in eff_text else 0.7
                     else:
@@ -98,8 +96,8 @@ def calculate_pairwise_ti(card1: Card, card2: Card) -> float:
     累计其base_value × 触发概率。
     """
     total_ti = 0.0
-    for eff in card1.ceffects[ROW_MAIN]:
-        for atom in eff.atoms:
+    for _, atoms in iter_effect_groups(card1, ROW_MAIN):
+        for atom in atoms:
             if atom.is_meta:
                 continue  # 元数据原子（TRIGGER）不是 TI 产出方
             match = check_ti_match(atom, card2)

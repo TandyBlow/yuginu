@@ -4,7 +4,7 @@
 from scoring.isd_extensions import demand_driven_accessibility_bonus, tribute_accessibility, tribute_accessibility_by_atk_def, summon_rule_cost_feasibility, summon_rule_cost_ease
 from probability_tables import ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups
 from utils import clamp
 import re
 
@@ -39,8 +39,8 @@ def has_self_ss(card: Card) -> bool:
     返回值 True/False。
     (spec §补充 16 has_self_ss)
     """
-    for eff in card.ceffects[ROW_MAIN]:
-        for a in eff.atoms:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        for a in atoms:
             if a.type in (
                 "SS_SELF_FROM_HAND",
                 "SS_SELF_FROM_GY",
@@ -52,13 +52,13 @@ def has_self_ss(card: Card) -> bool:
     return False
 
 
-def _has_atom_with_scope(effect, atom_type: str, scope_type_val: str) -> bool:
+def _has_atom_with_scope(atoms, atom_type: str, scope_type_val: str) -> bool:
     """
-    检查 effect 是否有指定 atom_type 的原子，且其 scopes_groups 中包含
+    检查 atoms 是否有指定 atom_type 的原子，且其 scopes_groups 中包含
     scope_type == scope_type_val 的 ScopeCondition。
     (spec §补充 16 has_atom_with_scope)
     """
-    for a in effect.atoms:
+    for a in atoms:
         if a.type == atom_type:
             for sg in (a.scopes_groups or []):
                 for s in sg:

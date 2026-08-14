@@ -5,9 +5,9 @@ from model.card import get_trigger_condition
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, all_atoms, iter_effect_groups,
 
 )
 
@@ -20,9 +20,9 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
     if card.carchetypes and any(card.ceffects):
         # 收集C的所有触发条件
         C_trigger_conditions = {
-            get_trigger_condition(eff)
-            for eff in card.ceffects[ROW_MAIN]
-            if get_trigger_condition(eff) is not None
+            get_trigger_condition(m)
+            for m in card.effect_meta[ROW_MAIN]
+            if get_trigger_condition(m) is not None
         }
         if C_trigger_conditions:
             for arch in card.carchetypes:
@@ -34,8 +34,8 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                     continue
                 dependent_cards = []
                 for X in same_arch_cards:
-                    for x_eff in X.ceffects[ROW_MAIN]:
-                        if get_trigger_condition(x_eff) in C_trigger_conditions:
+                    for m_x in X.effect_meta[ROW_MAIN]:
+                        if get_trigger_condition(m_x) in C_trigger_conditions:
                             dependent_cards.append(X)
                             break
                 if not dependent_cards:
@@ -47,13 +47,13 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                     and X not in same_arch_cards
                     and (
                         any(a.type in ("SS_FROM_EXTRA", "SS_FROM_DECK", "SS_SYNCHRO")
-                            for eff in X.ceffects[ROW_MAIN] for a in eff.atoms)
+                            for a in all_atoms(X, ROW_MAIN))
                         or any(a.type.startswith("SEARCH")
-                               for eff in X.ceffects[ROW_MAIN] for a in eff.atoms)
+                               for a in all_atoms(X, ROW_MAIN))
                     )
                     and not any(
-                        get_trigger_condition(eff) in C_trigger_conditions
-                        for eff in X.ceffects[ROW_MAIN]
+                        get_trigger_condition(m) in C_trigger_conditions
+                        for m in X.effect_meta[ROW_MAIN]
                     )
                 ]
                 if not independent_starters:
@@ -75,14 +75,14 @@ def _trait_apply_lone_attacker_discount(card, trait_synergy, archetype_overlap_t
     # 当C有NEGATIVE_AURA限制其他怪兽攻击时（如"其他的自己怪兽不能攻击宣言"），
     # C的ATK从"额外打点"变为"唯一打点"——在场时牺牲了其他怪兽的战斗输出。
     has_attack_restriction_aura = any(
-        get_trigger_condition(eff) is not None
-        and get_trigger_condition(eff).name == "PASSIVE"
+        get_trigger_condition(m) is not None
+        and get_trigger_condition(m).name == "PASSIVE"
         and any(
             a.type == "NEGATIVE_AURA"
             and (a.aura_type == "CANNOT_ATTACK" if hasattr(a, 'aura_type') and a.aura_type else True)
-            for a in eff.atoms
+            for a in atoms
         )
-        for eff in card.ceffects[ROW_MAIN]
+        for m, atoms in iter_effect_groups(card, ROW_MAIN)
     )
     if has_attack_restriction_aura:
         lone_attacker_discount = 0.75

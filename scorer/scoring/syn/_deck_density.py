@@ -6,7 +6,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import (
     Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, iter_effect_groups,
 )
 
 
@@ -45,8 +45,8 @@ def _compute_density_metrics(deck: List[Card]) -> Dict[str, float]:
         card_protection = 0
         card_burn = 0
 
-        for e in c.ceffects[ROW_MAIN]:
-            for a in e.atoms:
+        for m, atoms in iter_effect_groups(c, ROW_MAIN):
+            for a in atoms:
                 at = a.type or ''
                 if at.startswith('SS_') or at == 'SS_TOKEN':
                     card_ss += a.quantity
@@ -55,7 +55,7 @@ def _compute_density_metrics(deck: List[Card]) -> Dict[str, float]:
                 if (at.startswith('NEGATE') or
                     at in ('DESTROY', 'BANISH', 'BANISH_FACEDOWN', 'SPIN', 'BOUNCE',
                            'SEND_TO_GY', 'DESTROY_MASS', 'BOUNCE_MASS')):
-                    if e.spell_speed >= 2:
+                    if m.spell_speed >= 2:
                         card_negation += a.quantity
                 if at.startswith('MILL'):
                     card_mill += a.quantity

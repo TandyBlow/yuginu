@@ -5,9 +5,9 @@ from model.card import get_trigger_condition, get_trigger_decl
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, iter_effect_groups,
 
 )
 
@@ -28,12 +28,12 @@ def _calc_ti(card, deck):
     for other in deck:
         if other.cname == card.cname:
             continue
-        for x_eff in other.ceffects[ROW_MAIN]:
+        for m_x, x_atoms in iter_effect_groups(other, ROW_MAIN):
             # §2.4.3: AlternativeTrigger各子选项分别作为独立事件入口
-            if get_trigger_decl(x_eff).alternative_trigger:
-                tc_names = [opt.trigger_condition for opt in get_trigger_decl(x_eff).alternative_trigger.triggers]
+            if get_trigger_decl(m_x).alternative_trigger:
+                tc_names = [opt.trigger_condition for opt in get_trigger_decl(m_x).alternative_trigger.triggers]
             else:
-                tc_name = get_trigger_condition(x_eff).name if hasattr(get_trigger_condition(x_eff), 'name') else ""
+                tc_name = get_trigger_condition(m_x).name if hasattr(get_trigger_condition(m_x), 'name') else ""
                 tc_names = [tc_name]
             for tc_name in tc_names:
                 if not tc_name:
@@ -52,17 +52,17 @@ def _calc_ti(card, deck):
                     continue
                 # §5.2 listener_specificity: 计算 X 的监听泛用性折扣
                 # 纯 ON_SUMMON/ON_SPECIAL_SUMMON 无 scope→×~0.35; 有 scope 约束→×0.55-0.85
-                tc = getattr(x_eff, 'trigger_constraint', None)
+                tc = getattr(m_x, 'trigger_constraint', None)
                 listener_discount = _get_listener_specificity_discount(tc_name, tc)
-                for c_eff in card.ceffects[ROW_MAIN]:
-                    for atom in c_eff.atoms:
+                for m_c, c_atoms in iter_effect_groups(card, ROW_MAIN):
+                    for atom in c_atoms:
                         if not atom.type:
                             continue
                         is_match, discount = atom_matches_trigger(
                             atom.type,
                             tc_name,
                             atom_scopes=atom.scopes_groups,
-                            trigger_scopes=get_trigger_decl(x_eff).trigger_constraint,
+                            trigger_scopes=get_trigger_decl(m_x).trigger_constraint,
                             destroyed_card_type=getattr(atom, 'destroyed_card_type', ''),
                             atom_source_locations=getattr(atom, 'source_locations', None)
                         )
@@ -73,11 +73,11 @@ def _calc_ti(card, deck):
                             if not _trigger_source_scope_matches(card, tc.scope):
                                 continue
                         # trigger_value = 该触发效果的ICP价值（spec：get_effect_value(X, matched_effect)）
-                        trigger_value = get_effect_value(other, x_eff)
+                        trigger_value = get_effect_value(other, x_atoms)
                         # trigger_prob = 触发概率（基于C的效果性质）
-                        trigger_prob = get_trigger_probability(atom.type, c_eff)
+                        trigger_prob = get_trigger_probability(atom.type, m_c)
                         # timing_modifier: 场合→1.0, 时→0.6
-                        tw = x_eff.timing_word.name if hasattr(x_eff.timing_word, 'name') else ''
+                        tw = m_x.timing_word.name if hasattr(m_x.timing_word, 'name') else ''
                         timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)
                         # spec公式: TI += trigger_value × trigger_prob × timing_mod × match_discount × listener_discount
                         score += trigger_value * trigger_prob * timing_mod * discount * listener_discount

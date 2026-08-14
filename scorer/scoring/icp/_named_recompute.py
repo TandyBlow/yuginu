@@ -4,6 +4,7 @@ from typing import List, Set
 
 from model.card import (
     Card, ROW_MAIN, ROW_PENDULUM,
+    iter_effect_groups,
 )
 
 
@@ -54,30 +55,30 @@ def recompute_deckbuilding_availability_from_deck(card: Card, deck: List[Card]):
     """
     deck_counts_map = {0: 0.0, 1: 0.33, 2: 0.67, 3: 1.0}
 
-    all_effects = card.ceffects[ROW_MAIN] + card.ceffects[ROW_PENDULUM]
-    for effect in all_effects:
-        for cost in effect.costs:
-            # 收集指名卡
-            named_cards: Set[str] = set()
-            if cost.scope and cost.scope.scope_type == "EXACT_NAME":
-                named_cards.add(cost.scope.value)
-            for sc in cost.scope_constraints:
-                if sc.scope_type == "EXACT_NAME":
-                    named_cards.add(sc.value)
+    for row in (ROW_MAIN, ROW_PENDULUM):
+        for m, atoms in iter_effect_groups(card, row):
+            for cost in m.costs:
+                # 收集指名卡
+                named_cards: Set[str] = set()
+                if cost.scope and cost.scope.scope_type == "EXACT_NAME":
+                    named_cards.add(cost.scope.value)
+                for sc in cost.scope_constraints:
+                    if sc.scope_type == "EXACT_NAME":
+                        named_cards.add(sc.value)
 
-            if named_cards:
-                # 取所有指名卡中count的最小值（最保守估计——"最缺的那个card"决定可得性）
-                min_count = 3
-                for card_name in named_cards:
-                    count_in_D = sum(1 for c in deck if c.cname == card_name)
-                    min_count = min(min_count, count_in_D)
-                cost.deckbuilding_availability = deck_counts_map.get(min(min_count, 3), 0.0)
-            elif cost.scope_constraints:
-                # 非指名但带 scope → deck-derived 供给数（统一分支，替代旧 ACC 特化分支）
-                count = _count_deck_matching_scope(cost, deck)
-                if count >= 0:
-                    cost.deckbuilding_availability = min(1.0, count / 3.0)
-            # 无 scope 的泛指 cost 保持 parse-time 默认不变
+                if named_cards:
+                    # 取所有指名卡中count的最小值（最保守估计——"最缺的那个card"决定可得性）
+                    min_count = 3
+                    for card_name in named_cards:
+                        count_in_D = sum(1 for c in deck if c.cname == card_name)
+                        min_count = min(min_count, count_in_D)
+                    cost.deckbuilding_availability = deck_counts_map.get(min(min_count, 3), 0.0)
+                elif cost.scope_constraints:
+                    # 非指名但带 scope → deck-derived 供给数（统一分支，替代旧 ACC 特化分支）
+                    count = _count_deck_matching_scope(cost, deck)
+                    if count >= 0:
+                        cost.deckbuilding_availability = min(1.0, count / 3.0)
+                # 无 scope 的泛指 cost 保持 parse-time 默认不变
 
 
 # ===== 补充6: 自肃扣分独立函数 =====

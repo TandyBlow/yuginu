@@ -19,8 +19,8 @@ def _calculate_delay_discount(card: Card) -> float:
       - ON_END_PHASE + 需前置事件 → 0.85
     """
     delay_discount = 1.0
-    for eff in card.ceffects[ROW_MAIN]:
-        tc = get_trigger_condition(eff)
+    for m in card.effect_meta[ROW_MAIN]:
+        tc = get_trigger_condition(m)
         if tc == TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER:
             delay_discount = min(delay_discount, 0.85)
         if tc in {

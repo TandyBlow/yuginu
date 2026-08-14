@@ -6,7 +6,7 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER, TYPE_SPIRIT, TYPE_FLIP, TYPE_TUNER
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, ROW_MAIN
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_SYNCHRO, TYPE_NORMAL
 from utils import clamp
 from ._search_util import _search_scope_allows_card_type, _search_scope_matches_card
@@ -24,8 +24,8 @@ def _count_searchable_cards(card: Card, deck: List[Card]) -> int:
         if other.cname == card.cname:
             continue
         can_search = False
-        for eff in other.ceffects[ROW_MAIN]:
-            for atom in eff.atoms:
+        for m, atoms in iter_effect_groups(other, ROW_MAIN):
+            for atom in atoms:
                 if atom.type is None or not atom.type.startswith("SEARCH"):
                     continue
                 if not _search_scope_allows_card_type(card_type_name, atom.scopes_groups):
@@ -104,8 +104,8 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # ISD = max(discounted_tribute_path × 折扣, ss_self_isd)
     # §4.1.1: Lv7+按检索密度公式（见_from_hand_isd），Lv<7取平顶10.0
     has_ignition_from_hand = any(
-        get_trigger_condition(eff) == TriggerCondition.IGNITION_FROM_HAND
-        for eff in card.ceffects[ROW_MAIN]
+        get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND
+        for m in card.effect_meta[ROW_MAIN]
     )
     if has_ignition_from_hand:
         base = max(base, _from_hand_isd(level, card, deck))
@@ -115,7 +115,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # → 该卡不需要通召即可从手卡特殊召唤自身上场，ISD=10.0（Lv7+按检索密度公式）
     has_ss_self_from_hand = any(
         a.type == "SS_SELF_FROM_HAND" and "HAND" in a.source_locations
-        for eff in card.ceffects[ROW_MAIN] for a in eff.atoms
+        for m, atoms in iter_effect_groups(card, ROW_MAIN) for a in atoms
     )
     if has_ss_self_from_hand:
         base = max(base, _from_hand_isd(level, card, deck))
@@ -123,14 +123,14 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # 自跳手段覆盖（其他来源的SS_SELF）
     has_self_ss = any(
         a.type in ("SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH")
-        for eff in card.ceffects[ROW_MAIN] for a in eff.atoms
+        for m, atoms in iter_effect_groups(card, ROW_MAIN) for a in atoms
     )
     if has_self_ss:
         base = max(base, 8.5)
     # §2.4.1.7: IGNITION边界——cost从手卡发动（ISD≥9.5）
     has_hand_modifier = any(
-        getattr(eff, 'isd_modifier', '') == "can_activate_from_hand"
-        for eff in card.ceffects[ROW_MAIN]
+        m.isd_modifier == "can_activate_from_hand"
+        for m in card.effect_meta[ROW_MAIN]
     )
     if has_hand_modifier:
         base = max(base, 9.5)
@@ -155,12 +155,12 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
                 # P24扩展·G14: 若该卡自身可特召上场，则提供2x祭品供给
                 has_self_ss_tribute = any(
                     a.type in ("SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY")
-                    for eff in other.ceffects[ROW_MAIN] for a in eff.atoms
+                    for m, atoms in iter_effect_groups(other, ROW_MAIN) for a in atoms
                 )
                 tribute_substitute_count += 2 if has_self_ss_tribute else 1
             # 衍生物产量估算：提取SS_TOKEN原子quantity（token_count）
-            for eff in other.ceffects[ROW_MAIN]:
-                for a in eff.atoms:
+            for m, atoms in iter_effect_groups(other, ROW_MAIN):
+                for a in atoms:
                     if a.type == "SS_TOKEN":
                         token_quantities.append(a.quantity)
         

@@ -10,19 +10,19 @@ from model.card import get_trigger_condition
 import re
 
 
-from model.card import Effect, TriggerCondition
+from model.card import TriggerCondition
 
 from ._constants import opponent_self_select_patterns
 from ._factors import compute_self_select_discount
 
 
-def _apply_cond_timing_discount(effect: Effect):
+def _apply_cond_timing_discount(meta, atoms):
     """P44-DIV-5: COND→timing_window 条件联动折扣。
 
     spec §4.3: cond_timing_discount = 0.50 + 0.50 × P_cond_met
     P_cond_met = max(0.1, 1.0 - abs(cond_penalty) / 5.0)
     适用范围: CONDITIONAL_IGNITION_FROM_*, IGNITION_FROM_HAND, ON_ACTIVATION_CONDITIONAL
-    就地变异 effect.atoms[].timing_window_multiplier。
+    就地变异 atoms[].timing_window_multiplier。
     """
     _cond_timing_triggers = frozenset({
         TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
@@ -33,13 +33,13 @@ def _apply_cond_timing_discount(effect: Effect):
         TriggerCondition.IGNITION_FROM_HAND,
         TriggerCondition.ON_ACTIVATION_CONDITIONAL,
     })
-    if get_trigger_condition(effect) not in _cond_timing_triggers:
+    if get_trigger_condition(meta) not in _cond_timing_triggers:
         return
     # 估算cond_penalty（spec §4.3：COND扣分 = 条件文本扣分，不含trigger_condition基础扣分）
     # trigger_condition基础扣分(-1.5)已在acc.py的COND扣分表中处理，此处只取条件文本扣分
     cond_penalty_est = 0
-    if effect.condition_text:
-        ct = effect.condition_text
+    if meta.condition_text:
+        ct = meta.condition_text
         # 自己场上没有怪兽存在的场合才能发动 → -1.0
         if re.search(r'自己场上没有怪兽存在的场合才能发动', ct):
             cond_penalty_est += -1.0
@@ -64,17 +64,17 @@ def _apply_cond_timing_discount(effect: Effect):
             cond_penalty_est += len_penalty
     P_cond_met = max(0.1, 1.0 - abs(cond_penalty_est) / 5.0)
     cond_timing_discount = 0.50 + 0.50 * P_cond_met
-    for atom in effect.atoms:
+    for atom in atoms:
         atom.timing_window_multiplier *= cond_timing_discount
 
 
-def _compute_opponent_self_select(effect: Effect):
+def _compute_opponent_self_select(meta):
     """P44-GAP-3A/B/C: opponent_self_select_discount — 对方自选去除打折。
 
     P44-GAP-3C增强: 多区域OR选择时按对手偏好重新加权（§3.4.1.1）。
     返回 (self_select_discount, opponent_self_select)。
     """
-    all_text = effect.condition_text + effect.effect_text
+    all_text = meta.condition_text + meta.effect_text
     opponent_self_select = any(
         bool(re.search(pattern, all_text))
         for pattern in opponent_self_select_patterns

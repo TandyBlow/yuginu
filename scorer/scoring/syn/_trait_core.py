@@ -3,9 +3,9 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, all_atoms,
     declaration_first_name,
 )
 from database.card_db import TYPE_SYNCHRO, TYPE_XYZ, TYPE_TUNER, TYPE_SPIRIT
@@ -40,13 +40,12 @@ def _calc_trait_synergy(card, deck, card_db=None):
 
 def _extract_delta_level(card_obj):
     """从LEVEL_CHANGE_SELF原子中提取等级变化量（上升为正，下降为负）"""
-    for eff in card_obj.ceffects[ROW_MAIN]:
-        for atom in eff.atoms:
-            if atom.type == "LEVEL_CHANGE_SELF":
-                if hasattr(atom, 'quantity') and atom.quantity:
-                    return int(atom.quantity)
-                if hasattr(atom, 'base_value') and atom.base_value:
-                    return int(atom.base_value)
+    for atom in all_atoms(card_obj, ROW_MAIN):
+        if atom.type == "LEVEL_CHANGE_SELF":
+            if hasattr(atom, 'quantity') and atom.quantity:
+                return int(atom.quantity)
+            if hasattr(atom, 'base_value') and atom.base_value:
+                return int(atom.base_value)
     return 0
 
 
@@ -61,10 +60,9 @@ def _trait_overlap_core(card, deck, card_db):
 
     # 收集C的所有原子类型（用于LEVEL_CHANGE路径）
     all_atom_types = set()
-    for eff in card.ceffects[ROW_MAIN]:
-        for atom in eff.atoms:
-            if atom.type:
-                all_atom_types.add(atom.type)
+    for atom in all_atoms(card, ROW_MAIN):
+        if atom.type:
+            all_atom_types.add(atom.type)
     
     has_level_change_self = "LEVEL_CHANGE_SELF" in all_atom_types
     has_level_change_other = "LEVEL_CHANGE_OTHER" in all_atom_types
@@ -129,14 +127,13 @@ def _trait_overlap_core(card, deck, card_db):
             if treat_name in x_effect_text or X.cname == treat_name:
                 overlap += 0.6  # 卡名级别的间接协同
             # 2b. 若X能检索treated_as_name（精确卡名检索），则X也能检索C
-            for x_eff in X.ceffects[ROW_MAIN]:
-                for x_atom in x_eff.atoms:
-                    if x_atom.type and x_atom.type.startswith("SEARCH"):
-                        for sg in (x_atom.scopes_groups or []):
-                            for sc in sg:
-                                if getattr(sc, 'scope_type', None) == "EXACT_NAME" \
-                                        and getattr(sc, 'value', None) == treat_name:
-                                    overlap += 1.2  # 精确卡名检索的协同价值
+            for x_atom in all_atoms(X, ROW_MAIN):
+                if x_atom.type and x_atom.type.startswith("SEARCH"):
+                    for sg in (x_atom.scopes_groups or []):
+                        for sc in sg:
+                            if getattr(sc, 'scope_type', None) == "EXACT_NAME" \
+                                    and getattr(sc, 'value', None) == treat_name:
+                                overlap += 1.2  # 精确卡名检索的协同价值
             # 2c. 若X能检索treated_as_name所属字段，则间接覆盖C
             if card.treated_as_archetypes:
                 for arch in card.treated_as_archetypes:

@@ -4,6 +4,7 @@ import re
 
 from model.card import (
     Card, CostAtom, ROW_MAIN, ROW_PENDULUM,
+    iter_effect_groups,
 )
 
 
@@ -107,9 +108,10 @@ def _sum_cost_card_advantage(card: Card) -> float:
     total = 0.0
     # 2026-08-13 迁移：排除列表删除——SUMMON_RULE/USE_RESTRICTION/RITUAL_CONDITION/
     # NAME_TREATED_AS_* 已迁为 ceffects[0] 声明原子，parser 不再生成 row1 效果。
-    for eff in card.ceffects[ROW_MAIN] + card.ceffects[ROW_PENDULUM]:
-        for cost in eff.costs:
-            total += _calculate_cost_penalty(cost, card)
+    for row in (ROW_MAIN, ROW_PENDULUM):
+        for m, atoms in iter_effect_groups(card, row):
+            for cost in m.costs:
+                total += _calculate_cost_penalty(cost, card)
     return total
 
 
@@ -120,10 +122,11 @@ def _has_unpayable_cost(card: Card) -> bool:
     deckbuilding_availability 在 score_card 前奏里已按 D 实算（指名卡计数 / scope 供给计数），
     仅当所需卡/scope 目标在 D 中 0 张时为 0.0；其余 cost 解析期即 ≥0.33，不受此闸门影响。
     """
-    for eff in card.ceffects[ROW_MAIN] + card.ceffects[ROW_PENDULUM]:
-        for cost in eff.costs:
-            if cost.deckbuilding_availability <= 0.0:
-                return True
+    for row in (ROW_MAIN, ROW_PENDULUM):
+        for m, atoms in iter_effect_groups(card, row):
+            for cost in m.costs:
+                if cost.deckbuilding_availability <= 0.0:
+                    return True
     return False
 
 
@@ -138,9 +141,9 @@ def estimate_db_delta_from_ss_upgrade(X: Card) -> float:
     """
     total_delta = 0.0
     from ._meta_value import effect_can_be_useful_in_opponent_turn  # lazy: 避 _quality_cost↔_meta_value 环
-    for effect in X.ceffects[ROW_MAIN]:
-        if effect.spell_speed == 1 and effect_can_be_useful_in_opponent_turn(effect):
-            icp_before = sum(a.base_value for a in effect.atoms if not a.is_multiplier)
+    for m, atoms in iter_effect_groups(X, ROW_MAIN):
+        if m.spell_speed == 1 and effect_can_be_useful_in_opponent_turn(m):
+            icp_before = sum(a.base_value for a in atoms if not a.is_multiplier)
             total_delta += icp_before * 0.3
     return total_delta
 

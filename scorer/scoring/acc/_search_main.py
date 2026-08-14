@@ -3,7 +3,7 @@
 
 from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, ROW_PENDULUM
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, ROW_PENDULUM, iter_effect_groups
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_PENDULUM
 from utils import clamp
 import re
@@ -49,8 +49,8 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
     for other in deck:
         if other.cname == card.cname:
             continue
-        for eff in other.ceffects[ROW_MAIN]:
-            for atom in eff.atoms:
+        for m, atoms in iter_effect_groups(other, ROW_MAIN):
+            for atom in atoms:
                 if atom.type is None:
                     continue
                 if not _scope_allows_card_type(atom.scopes_groups):
@@ -82,7 +82,7 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
     is_pendulum = card.ctype & TYPE_PENDULUM
     has_pendulum_scale = (
         is_pendulum
-        and card.ceffects[ROW_PENDULUM]
+        and card.effect_meta[ROW_PENDULUM]
     )
 
     if is_extra_monster:
@@ -123,8 +123,8 @@ def _calculate_searchability(card: Card, deck: List[Card]) -> float:
         if searcher.cname == card.cname:
             continue
         can_search_C = False
-        for eff in searcher.ceffects[ROW_MAIN]:
-            for atom in eff.atoms:
+        for m, atoms in iter_effect_groups(searcher, ROW_MAIN):
+            for atom in atoms:
                 if atom.type and atom.type.startswith("SEARCH"):
                     if atom.scopes_groups:
                         for sg in atom.scopes_groups:

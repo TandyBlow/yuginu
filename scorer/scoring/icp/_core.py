@@ -8,8 +8,9 @@ from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition,
+    Card, EffectMeta, TriggerCondition,
     declaration_pairs, ROW_MAIN, ROW_PENDULUM,
+    iter_effect_groups,
 
 )
 from database.card_db import TYPE_PENDULUM
@@ -31,10 +32,10 @@ from ._meta_synergy import _meta_effect_grant_bonus
 from ._synergy_bonuses import _self_enabling_chain_bonus, _cost_reuse_bonus
 from ._cost_as_effect import apply_cost_as_effect_modifications
 
-def _mutual_exclusive_gid(effect: Effect):
+def _mutual_exclusive_gid(atoms):
     """读互斥组id：FREQUENCY_RESTRICTION 原子的 shared_effect_ids 非空时返回（tuple），否则 None。
     统一 CHOOSE_ONE 与 SHARED_OPT 两种检测模式的组身份（2026-08-12）。"""
-    for a in effect.atoms:
+    for a in atoms:
         if a.type == "FREQUENCY_RESTRICTION" and a.shared_effect_ids:
             return tuple(a.shared_effect_ids)
     return None
@@ -52,15 +53,15 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     # 2026-08-13 迁移：原排除列表（SUMMON_RULE/USE_RESTRICTION/RITUAL_CONDITION/NAME_TREATED_AS_*）
     # 全部删除——这些声明/规则/限制已迁为 ceffects[0] 声明原子，parser 不再生成 row1 效果，
     # 行1 纯净（仅真效果 + INHERENT_SUMMON）。
-    _eff_icp_cache: List[Tuple[Effect, float]] = []
-    for effect in card.ceffects[ROW_MAIN]:
-        eff_value = calculate_effect_icp(effect, card, deck) * effect_named_card_available(effect, card, deck)
-        _eff_icp_cache.append((effect, eff_value))
+    _eff_icp_cache: List[Tuple[EffectMeta, List, float]] = []
+    for meta, atoms in iter_effect_groups(card, ROW_MAIN):
+        eff_value = calculate_effect_icp(meta, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
+        _eff_icp_cache.append((meta, atoms, eff_value))
 
     # 2026-08-12 统一互斥组聚合：组内 sum×1/√n（n≥2），n=1 不打折。其余正常求和。
     _me_groups: Dict[tuple, List[float]] = {}
-    for effect, eff_value in _eff_icp_cache:
-        gid = _mutual_exclusive_gid(effect)
+    for meta, atoms, eff_value in _eff_icp_cache:
+        gid = _mutual_exclusive_gid(atoms)
         if gid is not None:
             _me_groups.setdefault(gid, []).append(eff_value)
         else:
@@ -75,8 +76,8 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
 
     # === P57-ARCH-1: 灵摆效果独立解析和计分 ===
     # 2026-08-13 迁移：排除列表删除（同主效果行，见上方注释）。
-    for effect in card.ceffects[ROW_PENDULUM]:
-        eff_value = calculate_effect_icp(effect, card, deck) * effect_named_card_available(effect, card, deck)
+    for meta, atoms in iter_effect_groups(card, ROW_PENDULUM):
+        eff_value = calculate_effect_icp(meta, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
         total += eff_value
 
     # 所有怪兽添加身板价值（身体存在基线 + 战斗数值）
@@ -93,8 +94,8 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     total -= _post_success_self_destruct_cost(card)
 
     # §3.2.1 K3: CounterATK 指示物驱动动态ATK
-    for e in card.ceffects[ROW_MAIN]:
-        for a in e.atoms:
+    for _, atoms in iter_effect_groups(card, ROW_MAIN):
+        for a in atoms:
             if a.type == 'COUNTER_PLACE':
                 total += 0.3 * 3  # 期望3个指示物
 
@@ -129,8 +130,8 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     if _slot_limits:
         for archetype, limit in _slot_limits.items():
             # 若为TriggerCondition指定了字段限制，据此计算惩罚
-            for effect in card.ceffects[ROW_MAIN]:
-                if get_trigger_condition(effect) == TriggerCondition.FIELD_ARCHETYPE_LIMIT:
+            for m in card.effect_meta[ROW_MAIN]:
+                if get_trigger_condition(m) == TriggerCondition.FIELD_ARCHETYPE_LIMIT:
                     penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
                     penalty += (limit - 1) * 0.5  # limit≥1时递增
                     total += penalty
@@ -141,24 +142,24 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
                 # P??-FIX: 同时检查field_slot_limits的key是否等于卡自身名（NAME限），
                 # 不依赖trigger_condition，因含「才能发动」的卡其触发条件为IGNITION而非NAME_ON_FIELD_LIMIT
                 _is_name_limit = any(
-                    get_trigger_condition(e) == TriggerCondition.NAME_ON_FIELD_LIMIT
-                    for e in card.ceffects[ROW_MAIN]
+                    get_trigger_condition(m) == TriggerCondition.NAME_ON_FIELD_LIMIT
+                    for m in card.effect_meta[ROW_MAIN]
                 ) or archetype == card.cname
                 if not _is_name_limit:
                     penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
                     penalty += (limit - 1) * 0.5
                     total += penalty
         # 检查是否有NAME_ON_FIELD_LIMIT效果
-        for effect in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(effect) == TriggerCondition.NAME_ON_FIELD_LIMIT:
+        for m in card.effect_meta[ROW_MAIN]:
+            if get_trigger_condition(m) == TriggerCondition.NAME_ON_FIELD_LIMIT:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
                 break
         else:
             # P??-FIX: 无NAME_ON_FIELD_LIMIT效果时，检查field_slot_limits是否含自名（如「才能发动」卡）
             if _slot_limits and card.cname in _slot_limits:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
-        for effect in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(effect) == TriggerCondition.CARD_TYPE_ON_FIELD_LIMIT:
+        for m in card.effect_meta[ROW_MAIN]:
+            if get_trigger_condition(m) == TriggerCondition.CARD_TYPE_ON_FIELD_LIMIT:
                 total += FIELD_STATE_CONSTRAINT_PENALTIES.get('CARD_TYPE_ON_FIELD_LIMIT', -2.0)
                 break
 

@@ -4,7 +4,7 @@ from model.card import get_trigger_condition
 
 from utils import clamp
 
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
 import re
 
 def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
@@ -22,9 +22,9 @@ def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
 
     # 1. 检查C在墓地中是否有保护效果
     has_gy_protection = False
-    for eff in card.ceffects[ROW_MAIN]:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
         # 检查原子级保护（DESTROY_SUBSTITUTE在墓地适用等）
-        for a in eff.atoms:
+        for a in atoms:
             if a.type == 'DESTROY_SUBSTITUTE':
                 source_locs = a.source_locations or set()
                 if 'GY' in source_locs or 'HAND_GY' in source_locs:
@@ -32,14 +32,14 @@ def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
                     break
             if a.type in ('BANISH_IMMUNE', 'IMMUNE_ACTIVATED_EFFECTS'):
                 # 墓地中也能适用的保护
-                tc_name = get_trigger_condition(eff).name if hasattr(get_trigger_condition(eff), 'name') else str(get_trigger_condition(eff))
+                tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else str(get_trigger_condition(m))
                 if tc_name in ('PASSIVE', 'PASSIVE_SUBSTITUTE'):
                     has_gy_protection = True
                     break
         if has_gy_protection:
             break
         # 检查效果文本中的墓地保护关键词
-        eff_text = (eff.effect_text or '') + (eff.condition_text or '')
+        eff_text = (m.effect_text or '') + (m.condition_text or '')
         if any(kw in eff_text for kw in ['不会从墓地除外', '在墓地存在时不能被除外', '不会被除外']):
             has_gy_protection = True
             break
@@ -76,8 +76,8 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
     由调用方与祭品路径ISD取max。
     """
     max_banished_isd = 0.0
-    for eff in card.ceffects[ROW_MAIN]:
-        tc = get_trigger_condition(eff)
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        tc = get_trigger_condition(m)
         if tc in (
             TriggerCondition.ON_BANISHED,
             TriggerCondition.ON_BANISHED_FROM_HAND,
@@ -85,7 +85,7 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
             TriggerCondition.ON_BANISHED_FROM_HAND_GY,
             TriggerCondition.ON_BANISHED_FROM_FIELD,
         ):
-            has_ss_self_from_banish = any(a.type == 'SS_SELF_FROM_BANISH' for a in eff.atoms)
+            has_ss_self_from_banish = any(a.type == 'SS_SELF_FROM_BANISH' for a in atoms)
             if has_ss_self_from_banish:
                 from probability_tables import TIMING_WINDOW
                 tc_str = tc.name if hasattr(tc, 'name') else str(tc)
@@ -96,11 +96,11 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
                 # §4.1.1: if C has DESTROY_SUBSTITUTE_BANISH_SELF atom → banished_isd = min(10.0, banished_isd × 1.5)
                 has_destroy_sub_banish_self = any(
                     a.type == 'DESTROY_SUBSTITUTE_BANISH_SELF'
-                    for eff2 in card.ceffects[ROW_MAIN] for a in eff2.atoms
+                    for _, atoms2 in iter_effect_groups(card, ROW_MAIN) for a in atoms2
                 )
                 has_self_banish_cost = any(
                     c.type in ('COST_BANISH_SELF', 'COST_BANISH_SELF_FROM_FIELD', 'COST_BANISH_SELF_FROM_GY')
-                    for eff2 in card.ceffects[ROW_MAIN] for c in eff2.costs
+                    for m2 in card.effect_meta[ROW_MAIN] for c in m2.costs
                 )
                 if has_destroy_sub_banish_self or has_self_banish_cost:
                     banished_isd = min(10.0, banished_isd * 1.5)

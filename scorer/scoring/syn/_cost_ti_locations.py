@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord, DISCARD_SUBTYPE_COST_TYPES,
 )
@@ -95,7 +95,7 @@ def extract_target_card_info_from_cost(cost, card):
     return info
 
 
-def effect_uses_location_as_source(effect, location):
+def effect_uses_location_as_source(atoms, location):
     """判断效果是否以指定位置为操作源（spec P54-FIX-2 语义）
 
     例：伽拉忒亚效果②"以自己除外状态的1只机械族怪兽为对象"
@@ -103,14 +103,14 @@ def effect_uses_location_as_source(effect, location):
     或atom.targets_how==OBJECT且atom.scopes_groups含BANISH位置。
 
     Args:
-        effect: Effect对象
+        atoms: 效果的原子列表（去 Effect 包装后由调用方传入）
         location: str（如"GY" / "BANISH" / "HAND" / "DECK"）
 
     Returns:
         bool
     """
     loc_upper = location.upper()
-    for atom in effect.atoms:
+    for atom in atoms:
         if hasattr(atom, 'source_locations') and atom.source_locations:
             if loc_upper in {s.upper() for s in atom.source_locations}:
                 return True

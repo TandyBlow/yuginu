@@ -2,7 +2,7 @@
 
 from typing import Optional, List
 from dataclasses import dataclass, field
-from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge
+from model.card import Card, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 from database.card_db import TYPE_PENDULUM

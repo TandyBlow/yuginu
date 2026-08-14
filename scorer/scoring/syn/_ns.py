@@ -3,9 +3,9 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, all_atoms,
 )
 
 
@@ -18,10 +18,9 @@ def _calc_ns(card, deck):
     ns = 0.0
     # 收集C的自肃（LOCK原子）
     c_locks = []
-    for eff in card.ceffects[ROW_MAIN]:
-        for atom in eff.atoms:
-            if atom.type and atom.type.startswith("LOCK"):
-                c_locks.append(atom.type)
+    for atom in all_atoms(card, ROW_MAIN):
+        if atom.type and atom.type.startswith("LOCK"):
+            c_locks.append(atom.type)
 
     for other in deck:
         if other.cname == card.cname:
@@ -29,23 +28,19 @@ def _calc_ns(card, deck):
 
         # 自肃冲突：C的LOCK封锁了X的核心效果
         if c_locks:
-            for o_eff in other.ceffects[ROW_MAIN]:
-                for o_atom in o_eff.atoms:
-                    if o_atom.type and o_atom.type.startswith("SS_") and any(
-                        lock_type in ("LOCK_SS_FROM_DECK", "LOCK_SS_FROM_EXTRA", "LOCK_SS_FROM_GY", "LOCK_NO_SS_AT_ALL", "LOCK_SEARCH_DECK")
-                        for lock_type in c_locks
-                    ):
-                        ns += 2.0  # C的自肃封锁了X的核心效果
-                        break
-                else:
-                    continue
-                break
+            for o_atom in all_atoms(other, ROW_MAIN):
+                if o_atom.type and o_atom.type.startswith("SS_") and any(
+                    lock_type in ("LOCK_SS_FROM_DECK", "LOCK_SS_FROM_EXTRA", "LOCK_SS_FROM_GY", "LOCK_NO_SS_AT_ALL", "LOCK_SEARCH_DECK")
+                    for lock_type in c_locks
+                ):
+                    ns += 2.0  # C的自肃封锁了X的核心效果
+                    break
 
         # 资源冲突：C和X竞争同一类资源
         # （简化检测：双方都需要除外/送墓/丢弃同类资源）
         c_resources = set()
-        for eff in card.ceffects[ROW_MAIN]:
-            for cost in eff.costs:
+        for m in card.effect_meta[ROW_MAIN]:
+            for cost in m.costs:
                 if "BANISH" in cost.type:
                     c_resources.add("BANISH")
                 if "SEND_TO_GY" in cost.type or "DISCARD" in cost.type:
@@ -53,8 +48,8 @@ def _calc_ns(card, deck):
                 if "TRIBUTE" in cost.type:
                     c_resources.add("TRIBUTE")
         o_resources = set()
-        for eff in other.ceffects[ROW_MAIN]:
-            for cost in eff.costs:
+        for m in other.effect_meta[ROW_MAIN]:
+            for cost in m.costs:
                 if "BANISH" in cost.type:
                     o_resources.add("BANISH")
                 if "SEND_TO_GY" in cost.type or "DISCARD" in cost.type:

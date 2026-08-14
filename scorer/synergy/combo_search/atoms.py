@@ -24,19 +24,19 @@ def _race_attr_eq(scope_val: str, card_val: set[str]) -> bool:
     return scope_val in card_val
 
 
-def has_atom_type(effect, atom_type: str) -> bool:
-    """检查Effect中是否包含指定类型的原子效果"""
-    for atom in effect.atoms:
+def has_atom_type(atoms, atom_type: str) -> bool:
+    """检查原子列表中是否包含指定类型的原子效果"""
+    for atom in atoms:
         if atom.type == atom_type:
             return True
     return False
 
 
-def has_any_atom_type(effect, atom_types: List[str]) -> bool:
-    """检查Effect中是否包含指定类型列表中的任意原子效果
-    spec §3.3 签名: has_any_atom_type(effect, ["NEGATE", "REMOVAL", "LOCK"])
+def has_any_atom_type(atoms, atom_types: List[str]) -> bool:
+    """检查原子列表中是否包含指定类型列表中的任意原子效果
+    spec §3.3 签名: has_any_atom_type(atoms, ["NEGATE", "REMOVAL", "LOCK"])
     """
-    for atom in effect.atoms:
+    for atom in atoms:
         if atom.type in atom_types:
             return True
     return False

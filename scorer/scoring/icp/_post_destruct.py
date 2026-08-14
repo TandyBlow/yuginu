@@ -13,12 +13,12 @@ def _check_post_destruct_synergy(card: Card, atom: AtomEffect) -> bool:
     """检查自毁后自身其他效果可否再利用该状态
     若有墓地效果/除外区触发等→designed_synergy
     """
-    for ef2 in card.ceffects[ROW_MAIN]:
-        tc_name = get_trigger_condition(ef2).name if hasattr(get_trigger_condition(ef2), 'name') else ""
+    for m in card.effect_meta[ROW_MAIN]:
+        tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else ""
         if tc_name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_BANISHED", "ON_LEAVE_FIELD"):
             return True
         # 墓地发动效果
-        if ef2.activation_source in (ActivationSource.GY,):  # GY
+        if m.activation_source in (ActivationSource.GY,):  # GY
             return True
     return False
 

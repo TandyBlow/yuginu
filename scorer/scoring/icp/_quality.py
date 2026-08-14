@@ -5,7 +5,7 @@ from model.card import get_trigger_condition
 from typing import Optional
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, EffectMeta, TriggerCondition, AtomEffect,
 
 )
 from probability_tables import (
@@ -13,7 +13,7 @@ from probability_tables import (
 )
 
 
-def _calculate_quality(atom: AtomEffect, card: Card, effect: Optional[Effect] = None) -> float:
+def _calculate_quality(atom: AtomEffect, card: Card, meta: Optional[EffectMeta] = None) -> float:
     # P20修复·SEARCH原子不使用quality_multiplier（改用search_precision_multiplier）
     if atom.type and atom.type.startswith("SEARCH"):
         return 1.0
@@ -69,7 +69,7 @@ def _calculate_quality(atom: AtomEffect, card: Card, effect: Optional[Effect] = 
         if atom.source_locations and any(loc == "HAND" for loc in atom.source_locations):
             quality *= 1.25
         # IGNITION/QUICK修正×1.15：发动前提已被ISD惩罚过，SPATIAL不应重复叠加
-        if effect is not None and effect.spell_speed >= 1:
+        if meta is not None and meta.spell_speed >= 1:
             _departure_triggers = frozenset({
                 TriggerCondition.ON_LEAVE_FIELD,
                 TriggerCondition.ON_SENT_TO_GY,
@@ -88,7 +88,7 @@ def _calculate_quality(atom: AtomEffect, card: Card, effect: Optional[Effect] = 
                 TriggerCondition.ON_BANISHED_FROM_DECK,
                 TriggerCondition.ON_TRIBUTED,
             })
-            if get_trigger_condition(effect) is None or get_trigger_condition(effect) not in _departure_triggers:
+            if get_trigger_condition(meta) is None or get_trigger_condition(meta) not in _departure_triggers:
                 quality *= 1.15
     # P47-FIX-4: 代破scope四层复合折扣（含所有代破子类型）
     if atom.type and (atom.type.startswith("DESTROY_SUBSTITUTE") or atom.type == "DESTROY_SUBSTITUTE") and atom.scopes_groups:

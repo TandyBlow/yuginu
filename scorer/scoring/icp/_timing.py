@@ -6,7 +6,7 @@ from database.card_db import TYPE_MONSTER
 import re
 
 from model.card import (
-    Card, Effect,
+    Card,
 
 )
 from database.card_db import TYPE_LINK
@@ -17,9 +17,9 @@ from probability_tables import (
 from utils import clamp
 
 
-def _get_timing_window(effect: Effect, card: Card) -> float:
+def _get_timing_window(meta, card: Card) -> float:
     """时机窗口乘数"""
-    tc = get_trigger_condition(effect)
+    tc = get_trigger_condition(meta)
     tc_str = tc.name if hasattr(tc, 'name') else str(tc)
 
     # §2.4.0.3 OR复合触发检测：ON_DESTROYED_BY_OPPONENT + 战破/效破 OR 文本
@@ -27,7 +27,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     # 1-(1-0.35)×(1-0.25)=0.513；送墓是破坏后的必然结果（AND关系），不额外乘窗口折扣
     _or_destroyed = False
     if tc_str == "ON_DESTROYED_BY_OPPONENT":
-        _full_text = (effect.condition_text or "") + " " + (effect.effect_text or "")
+        _full_text = (meta.condition_text or "") + " " + (meta.effect_text or "")
         if re.search(r'被对方(?:的)?(?:怪兽的攻击|战斗).{0,20}或者.{0,20}的效果破坏', _full_text):
             _or_destroyed = True
 
@@ -48,7 +48,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     }
     _float_applied = False
     if tc_str in _float_tcs and not _or_destroyed:
-        _full = (effect.condition_text or "") + " " + (effect.effect_text or "")
+        _full = (meta.condition_text or "") + " " + (meta.effect_text or "")
         # 但须排除"才能发动"主动效果（此时离场词是 cost 而非触发时机）
         if '才能发动' not in _full:
             for _pat, _float_key in FLOAT_TEXT_PATTERNS:
@@ -65,7 +65,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
                         # 被动折扣（框架 §3.2.1 I L5300-5301）：
                         # 场合(IF) 无卡时点 → 折扣系数 0.85（宽松被动折扣，已含被动折扣）
                         # 时(WHEN) 卡时点风险 → ×0.6（时机）×0.75（被动）= ×0.45
-                        _tw = effect.timing_word.name if hasattr(effect.timing_word, 'name') else ''
+                        _tw = meta.timing_word.name if hasattr(meta.timing_word, 'name') else ''
                         if _tw == "IF":
                             base *= 0.85
                         elif _tw == "WHEN":
@@ -81,13 +81,13 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
         else:
             base = TIMING_WINDOW.get(tc_str, 0.50)
     # §2.4.0.2: ON_TARGETED 子类型 timing_window 覆写
-    if tc_str == "ON_TARGETED" and get_trigger_decl(effect).on_targeted_sub_type:
-        sub_tw_key = f"ON_TARGETED_{get_trigger_decl(effect).on_targeted_sub_type}"
+    if tc_str == "ON_TARGETED" and get_trigger_decl(meta).on_targeted_sub_type:
+        sub_tw_key = f"ON_TARGETED_{get_trigger_decl(meta).on_targeted_sub_type}"
         if sub_tw_key in TIMING_WINDOW:
             base = TIMING_WINDOW[sub_tw_key]
     # P45-FIX: 双方主要阶段timing_window精细化——区分自己/对方/任意主要阶段
     if tc_str == "ON_MAIN_PHASE":
-        all_text = effect.condition_text + effect.effect_text
+        all_text = meta.condition_text + meta.effect_text
         if re.search(r'任意.*主要阶段|双方.*主要阶段|自己[·.．]?对方.*主要阶段', all_text):
             base = 1.0  # 任意/双方主要阶段→无窗口限制
         elif re.search(r'对方.*主要阶段', all_text) and not re.search(r'自己', all_text):
@@ -98,13 +98,13 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     # 连锁2以上=0.7 / 连锁3以上=0.6 / 连锁4以上=0.5 / 连锁5以上=0.4
     if tc_str == "ON_CHAIN":
         chain_num = 2  # default chain link
-        m = re.search(r'连锁(\d+)以上', effect.condition_text + effect.effect_text)
+        m = re.search(r'连锁(\d+)以上', meta.condition_text + meta.effect_text)
         if m: chain_num = int(m.group(1))
         base = max(0.05, 0.7 - 0.1 * (chain_num - 2))
     # §2.4.1/P43-ISSUE-1: CompoundTrigger复合概率直接替代标准timing_window
     # compound_timing_window = min(primary_trigger_prob, secondary_survival_prob)
     # 必须在proactive/constraint调整之前执行，因为compound值替代的是§3.3的标准窗口值
-    if get_trigger_decl(effect).compound_trigger:
+    if get_trigger_decl(meta).compound_trigger:
         from probability_tables import PHASE_SURVIVAL
         # §2.4.1/P43-ISSUE-1: CompoundTrigger复合概率
         # compound_timing_window = min(primary_trigger_prob, secondary_survival_prob)
@@ -117,7 +117,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
             '被除外': 'ON_BANISHED', '被解放': 'ON_TRIBUTED',
             '被特殊召唤': 'ON_SPECIAL_SUMMON',
         }
-        pt = get_trigger_decl(effect).compound_trigger.primary_trigger
+        pt = get_trigger_decl(meta).compound_trigger.primary_trigger
         if pt in _primary_map:
             primary_prob = TIMING_WINDOW.get(_primary_map[pt], 0.50)
         elif pt in TIMING_WINDOW:
@@ -127,7 +127,7 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
             primary_prob = 1.0  # 自身召唤是确定性事件
         else:
             primary_prob = base  # fallback: use trigger_condition's own window
-        phase = get_trigger_decl(effect).compound_trigger.secondary_constraint
+        phase = get_trigger_decl(meta).compound_trigger.secondary_constraint
         survival = PHASE_SURVIVAL.get(phase, 0.70)
         # P41-9: survival_VUL联动——VUL越低存活越难
         atk = card.catk or 1500
@@ -146,12 +146,12 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     # proactive（主动产出破坏的加成）与遗言被动触发语义正交，双重放大会抵消细分价值。
     if tc_str in PROACTIVE_TRIGGERS and not _float_applied:
         base *= PROACTIVE_TRIGGERS.get(tc_str, DEFAULT_PROACTIVE_CORRECTION)
-    if get_trigger_decl(effect).trigger_constraint:
-        ct = get_trigger_decl(effect).trigger_constraint.constraint_type
+    if get_trigger_decl(meta).trigger_constraint:
+        ct = get_trigger_decl(meta).trigger_constraint.constraint_type
         # P43新增·GAP-1: TRIGGER_SOURCE_SCOPE 使用 scope quality_multiplier（不用通用惩罚）
-        if ct == "TRIGGER_SOURCE_SCOPE" and get_trigger_decl(effect).trigger_constraint.scope:
+        if ct == "TRIGGER_SOURCE_SCOPE" and get_trigger_decl(meta).trigger_constraint.scope:
             from probability_tables import QUALITY
-            s = get_trigger_decl(effect).trigger_constraint.scope
+            s = get_trigger_decl(meta).trigger_constraint.scope
             st = s.scope_type if hasattr(s, 'scope_type') else ""
             sv = s.value if hasattr(s, 'value') and s.value else ""
             lookup_key = st
@@ -166,10 +166,10 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
         else:
             base *= TRIGGER_CONSTRAINT.get("GENERIC_TRIGGER_CONSTRAINT", 0.85)
         # §2.4.2: trigger_source_self_excluded — 触发源中排除自身，×0.92
-        if get_trigger_decl(effect).trigger_constraint.trigger_source_self_excluded:
+        if get_trigger_decl(meta).trigger_constraint.trigger_source_self_excluded:
             base *= 0.92
     # §4.3 BATTLE_OPPONENT_ATK_RANGE 双惩罚说明: 自身参战怪兽 → ×0.9
-    if get_trigger_decl(effect).trigger_constraint and get_trigger_decl(effect).trigger_constraint.constraint_type == "BATTLE_OPPONENT_ATK_RANGE":
+    if get_trigger_decl(meta).trigger_constraint and get_trigger_decl(meta).trigger_constraint.constraint_type == "BATTLE_OPPONENT_ATK_RANGE":
         # BATTLE_OPPONENT_ATK_RANGE 隐含 card 自身是参战怪兽
         battle_tcs = {"ON_ATTACK_DECLARED", "ON_DAMAGE_STEP", "ON_DAMAGE_STEP_START",
                       "ON_DAMAGE_STEP_CALC", "ON_DAMAGE_STEP_AFTER", "ON_DAMAGE_STEP_END"}
@@ -180,12 +180,12 @@ def _get_timing_window(effect: Effect, card: Card) -> float:
     summon_tcs = {"ON_SUMMON", "ON_NORMAL_SUMMON", "ON_SYNCHRO_SUMMON", "ON_FUSION_SUMMON",
                   "ON_XYZ_SUMMON", "ON_LINK_SUMMON", "ON_RITUAL_SUMMON", "ON_SPECIAL_SUMMON"}
     if tc_str in summon_tcs:
-        _full_text = (effect.condition_text or "") + " " + (effect.effect_text or "")
+        _full_text = (meta.condition_text or "") + " " + (meta.effect_text or "")
         if re.search(r'这张卡(?:的)?[^。，\n]{0,10}(?:同调|融合|超量|链接|连接|仪式|通常|特殊)?召唤成功', _full_text):
             base *= 0.65  # 自身约束折扣
-    if get_trigger_decl(effect).alternative_trigger:
+    if get_trigger_decl(meta).alternative_trigger:
         alt_window = 1.0
-        for opt in get_trigger_decl(effect).alternative_trigger.triggers:
+        for opt in get_trigger_decl(meta).alternative_trigger.triggers:
             p = opt.timing_window if hasattr(opt, "timing_window") else opt.get("timing_window", 0.3)
             alt_window *= (1.0 - p)
         base = 1.0 - alt_window

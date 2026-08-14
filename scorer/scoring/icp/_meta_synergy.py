@@ -5,7 +5,8 @@ from model.card import get_trigger_condition
 from typing import List, Optional
 
 from model.card import (
-    Card, Effect, TriggerCondition, ScopeCondition, MetaEffectType, ROW_MAIN,
+    Card, TriggerCondition, ScopeCondition, MetaEffectType, ROW_MAIN,
+    iter_effect_groups,
 
 )
 
@@ -21,8 +22,8 @@ def _calc_meta_effect_synergy(card: Card, deck: List[Card]) -> float:
     进行完整的卡组扫描，计算被影响卡的价值增量总和。
     """
     total = 0.0
-    for effect in card.ceffects[ROW_MAIN]:
-        for atom in effect.atoms:
+    for _, atoms in iter_effect_groups(card, ROW_MAIN):
+        for atom in atoms:
             if atom.meta_effect_type is not None:
                 mt = atom.meta_effect_type
                 scope = atom.meta_effect_scope
@@ -44,9 +45,9 @@ def calculate_meta_effect_synergy(C: Card, D: List[Card]) -> float:
     meta_synergy = 0.0
 
     # §5.10 spec精确路径：仅处理effect.trigger_condition == PASSIVE_META_GRANT
-    for effect in C.ceffects[ROW_MAIN]:
-        if get_trigger_condition(effect) == TriggerCondition.PASSIVE_META_GRANT:
-            meta = parse_meta_effect_grant(effect)
+    for m, atoms in iter_effect_groups(C, ROW_MAIN):
+        if get_trigger_condition(m) == TriggerCondition.PASSIVE_META_GRANT:
+            meta = parse_meta_effect_grant(m, atoms)
             if meta is None:
                 continue
             for X in D:
@@ -74,31 +75,31 @@ def calculate_meta_effect_synergy(C: Card, D: List[Card]) -> float:
 def _calc_meta_effect_synergy_non_passive_meta_grant(card: Card, deck: List[Card]) -> float:
     """扫描非PASSIVE_META_GRANT效果中的meta_effect_type原子（兜底路径）"""
     total = 0.0
-    for effect in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(effect) == TriggerCondition.PASSIVE_META_GRANT:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        if get_trigger_condition(m) == TriggerCondition.PASSIVE_META_GRANT:
             continue  # 已在calculate_meta_effect_synergy主路径处理
-        for atom in effect.atoms:
+        for atom in atoms:
             if atom.meta_effect_type is not None:
                 total += calculate_meta_effect_value(card, deck, atom.meta_effect_type, atom.meta_effect_scope)
     return total
 
 
-def parse_meta_effect_grant(effect: Effect) -> Optional[dict]:
-    """§5.10 spec: 从effect中提取元效果信息（meta.meta_type, meta.affected_scope）
+def parse_meta_effect_grant(meta, atoms) -> Optional[dict]:
+    """§5.10 spec: 从效果中提取元效果信息（meta.meta_type, meta.affected_scope）
 
-    从effect的atoms中查找第一个带meta_effect_type的atom，
+    从效果的atoms中查找第一个带meta_effect_type的atom，
     返回 {"meta_type": MetaEffectType, "affected_scope": List[ScopeCondition]}。
     若无任何atom携带meta_effect_type，返回None。
 
     与原detect_passive_meta_grant的区别：后者从原始文本检测元效果模式
     （parser阶段），而此函数在scoring阶段从已解析的原子中提取信息。
     """
-    for atom in effect.atoms:
+    for atom in atoms:
         if atom.meta_effect_type is not None:
             return {
                 "meta_type": atom.meta_effect_type,
                 "affected_scope": atom.meta_effect_scope or [],
-                "source_text": effect.effect_text or "",
+                "source_text": meta.effect_text or "",
             }
     return None
 
@@ -112,8 +113,8 @@ def _meta_effect_grant_bonus(card: Card) -> float:
     SYN阶段的完整D-scan通过 _calc_meta_effect_synergy 给出精确值。
     """
     bonus = 0.0
-    for effect in card.ceffects[ROW_MAIN]:
-        for atom in effect.atoms:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        for atom in atoms:
             if atom.meta_effect_type is not None:
                 mt = atom.meta_effect_type.name if hasattr(atom.meta_effect_type, 'name') else str(atom.meta_effect_type)
                 base = atom.base_value if atom.base_value != 0.0 else 2.5
@@ -148,7 +149,7 @@ def _meta_effect_grant_bonus(card: Card) -> float:
                 elif atk >= 1500: P_persist = 0.65
                 else: P_persist = 0.50
                 # PASSIVE_META_GRANT: 只要卡在场上一直适用
-                if get_trigger_condition(effect).name == "PASSIVE_META_GRANT":
+                if get_trigger_condition(m).name == "PASSIVE_META_GRANT":
                     P_affected = P_persist  # 持续适用，但C越脆弱有效期越短
                 else:
                     P_affected = 0.70

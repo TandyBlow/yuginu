@@ -7,49 +7,49 @@ import re
 from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP, TYPE_SPIRIT
 
 from model.card import (
-    Card, Effect, FrequencyRestriction,
+    Card, FrequencyRestriction,
 
 )
 
 
-def get_frequency_decl(effect: Effect):
+def get_frequency_decl(atoms):
     """从效果的 FREQUENCY_RESTRICTION 乘数原子读频率声明；无原子 → None（= NO_RESTRICTION）。"""
-    for a in effect.atoms:
+    for a in atoms:
         if a.type == "FREQUENCY_RESTRICTION":
             return a.declaration_payload
     return None
 
 
-def calculate_resource_bound(effect: Effect, card: Card) -> float:
+def calculate_resource_bound(meta, card: Card) -> float:
     """
     RESOURCE_BOUNDED计算：1.0 + 0.3×(max_uses-1), 上限×2.0
     """
     max_uses = 2
-    m_max = re.search(r'最多[まで]?(\d+)', effect.effect_text + effect.condition_text)
+    m_max = re.search(r'最多[まで]?(\d+)', meta.effect_text + meta.condition_text)
     if m_max:
         max_uses = max(int(m_max.group(1)), 2)
     resource_mult = 1.0 + 0.3 * (max_uses - 1)
     return min(resource_mult, 2.0)
 
 
-def has_ss_self_atom(effect: Effect) -> bool:
+def has_ss_self_atom(atoms) -> bool:
     """检查效果是否包含SS_SELF类主动特召原子"""
     ss_self_types = {"SS_SELF_FROM_HAND", "SS_SELF_FROM_GY", "SS_SELF_FROM_HAND_GY",
                      "SS_SELF_FROM_BANISH"}
-    return any(a.type in ss_self_types for a in effect.atoms)
+    return any(a.type in ss_self_types for a in atoms)
 
 
-def is_grave_recovery_effect(effect: Effect) -> bool:
+def is_grave_recovery_effect(meta, atoms) -> bool:
     """检查是否为墓地触发回收效果"""
     grave_recovery_triggers = {"ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_SENT_TO_GY", "ON_BANISHED"}
-    tc_str = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else ""
+    tc_str = get_trigger_condition(meta).name if hasattr(get_trigger_condition(meta), 'name') else ""
     if tc_str not in grave_recovery_triggers:
         return False
     recovery_types = {"RECOVER_TO_HAND", "RECOVER_TO_FIELD", "RECOVER_TO_DECK"}
-    return any(a.type in recovery_types for a in effect.atoms)
+    return any(a.type in recovery_types for a in atoms)
 
 
-def check_physical_one_time(effect: Effect, card: Card) -> bool:
+def check_physical_one_time(meta, atoms, card: Card) -> bool:
     """
     检查是否为物理一次性效果（P35/P36/P42-GAP-5）：
     - 额外卡组特殊召唤触发 + 自身约束
@@ -63,14 +63,14 @@ def check_physical_one_time(effect: Effect, card: Card) -> bool:
     }
     normal_summon_triggers = {"ON_SUMMON", "ON_NORMAL_SUMMON"}
     physical_one_shot_triggers = extra_deck_triggers | normal_summon_triggers
-    tc_str = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else ""
-    combined_text = effect.condition_text + effect.effect_text
+    tc_str = get_trigger_condition(meta).name if hasattr(get_trigger_condition(meta), 'name') else ""
+    combined_text = meta.condition_text + meta.effect_text
     if tc_str in physical_one_shot_triggers and '这张卡' in combined_text:
         if tc_str in extra_deck_triggers or '这张卡破坏' in combined_text:
             return True
     # P42-GAP-5: Spirit回手
     if bool(card.ctype & TYPE_SPIRIT):
-        if any(a.type == "SELF_RETURN_TO_HAND" for a in effect.atoms):
+        if any(a.type == "SELF_RETURN_TO_HAND" for a in atoms):
             return True
     # 不可逆离场触发 + 无自身回收
     irreversible_triggers = {
@@ -83,13 +83,13 @@ def check_physical_one_time(effect: Effect, card: Card) -> bool:
             "RECOVER_TO_HAND", "RECOVER_TO_FIELD", "RECOVER_TO_DECK",
             "SELF_RETURN_TO_HAND",
         }
-        has_self_recovery = any(a.type in self_recovery_types for a in effect.atoms)
+        has_self_recovery = any(a.type in self_recovery_types for a in atoms)
         if not has_self_recovery:
             return True
     return False
 
 
-def aggregate_frequency_multiplier(effect: Effect, card: Card) -> float:
+def aggregate_frequency_multiplier(meta, atoms, card: Card) -> float:
     """
     聚合所有频率约束，取最严格的（最低值）。
     约束来源优先级：
@@ -118,28 +118,28 @@ def aggregate_frequency_multiplier(effect: Effect, card: Card) -> float:
         "SOFT_OPT": 1.5,
         "NO_RESTRICTION": 2.0,
     }
-    freq_decl = get_frequency_decl(effect)
+    freq_decl = get_frequency_decl(atoms)
     freq_str = freq_decl.name if freq_decl is not None else "NO_RESTRICTION"
     if freq_str in freq_map:
         multipliers.append(freq_map[freq_str])
 
     # RESOURCE_BOUNDED计算
     if freq_str == "RESOURCE_BOUNDED":
-        resource_limit = calculate_resource_bound(effect, card)
+        resource_limit = calculate_resource_bound(meta, card)
         multipliers.append(resource_limit)
 
     # 物理一次性修正（P35/P36/P42-GAP-5）
-    physical_one_time = check_physical_one_time(effect, card)
+    physical_one_time = check_physical_one_time(meta, atoms, card)
     if physical_one_time:
         multipliers.append(1.0)
 
     # NO_RESTRICTION特殊修正
     if freq_str == "NO_RESTRICTION":
         # SS_SELF类主动效果默认折扣×1.5（P24-G13）
-        if has_ss_self_atom(effect) and card.ctype & TYPE_MONSTER:
+        if has_ss_self_atom(atoms) and card.ctype & TYPE_MONSTER:
             multipliers.append(1.5)
         # 墓地触发回收效果物理约束×1.5（P36）
-        if is_grave_recovery_effect(effect):
+        if is_grave_recovery_effect(meta, atoms):
             multipliers.append(1.5)
 
     if not multipliers:

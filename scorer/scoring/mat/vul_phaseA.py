@@ -6,7 +6,7 @@ from database.card_db import TYPE_MONSTER
 from math import comb
 import re
 
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_LINK
 from utils import clamp
 
@@ -44,9 +44,9 @@ def _vul_phaseA(card, opp, profile, ctx, score):
         has_co_linked_bonus = False
         has_co_linked_battle_protect = False
         if not is_designed_floater and not is_ignition_only:
-            for effect in card.ceffects[ROW_MAIN]:
-                if get_trigger_condition(effect) == TriggerCondition.PASSIVE:
-                    for atom in effect.atoms:
+            for m, atoms in iter_effect_groups(card, ROW_MAIN):
+                if get_trigger_condition(m) == TriggerCondition.PASSIVE:
+                    for atom in atoms:
                         # 检查scopes_groups含SPATIAL=LINKED_ZONE或LINK_STATE=MUTUAL_LINKED
                         has_link_zone_scope = False
                         for sg in (atom.scopes_groups or []):
@@ -58,7 +58,7 @@ def _vul_phaseA(card, opp, profile, ctx, score):
                             if has_link_zone_scope:
                                 break
                         # 也检查effect文本中的'互相连接'
-                        if not has_link_zone_scope and '互相连接' in (effect.effect_text + effect.condition_text):
+                        if not has_link_zone_scope and '互相连接' in (m.effect_text + m.condition_text):
                             has_link_zone_scope = True
                         if has_link_zone_scope:
                             has_co_linked_bonus = True

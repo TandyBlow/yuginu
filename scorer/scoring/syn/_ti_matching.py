@@ -5,7 +5,7 @@ from model.card import get_trigger_condition, get_trigger_decl
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect,
+    Card, TriggerCondition, AtomEffect, EffectMeta,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 
@@ -129,7 +129,7 @@ def atom_matches_trigger(atom_type: str, trigger_condition_name: str, atom_scope
     return True, discount
 
 
-def get_effect_value(target_card: Card, effect: Effect) -> float:
+def get_effect_value(target_card: Card, atoms) -> float:
     """估算触发效果的ICP价值（spec TI_score公式中的trigger_value）
 
     取该效果所有原子的base_value绝对值之和作为触发后的价值。
@@ -137,42 +137,42 @@ def get_effect_value(target_card: Card, effect: Effect) -> float:
 
     Args:
         target_card: 被触发卡X（用于上下文，暂未使用）
-        effect: 被触发的效果对象
+        atoms: 被触发效果的原子列表（去 Effect 包装后由调用方传入）
 
     Returns:
         trigger_value: 该触发效果的ICP价值估值
     """
     # 2026-08-11: 跳过 is_meta（TRIGGER 触发原子，base=0 不应按 0.5 计入）与 is_multiplier（freq 乘数原子）
     value = sum(abs(a.base_value) if a.base_value != 0.0 else 0.5
-                for a in effect.atoms if a.type and not a.is_meta and not a.is_multiplier)
+                for a in atoms if a.type and not a.is_meta and not a.is_multiplier)
     if value == 0.0:
         return 0.5
     return value
 
 
-def get_trigger_probability(atom_type: str, effect: Optional[Effect] = None) -> float:
+def get_trigger_probability(atom_type: str, meta: Optional[EffectMeta] = None) -> float:
     """获取触发概率（spec §2.4.2 触发概率表）
 
     基于C的产出性质和效果类型估算触发概率。
 
     Args:
         atom_type: 产出原子类型
-        effect: C的效果对象（可选，用于判断必发/选发等）
+        meta: C的效果组元数据（可选，用于判断必发/选发等）
 
     Returns:
         触发概率 ∈ [0.0, 1.0]
     """
     from probability_tables import TI_TRIGGER_PROBABILITY
 
-    if effect is None:
+    if meta is None:
         return TI_TRIGGER_PROBABILITY["OPTIONAL_CONDITIONAL"]
 
     # 必发效果
-    if getattr(effect, 'is_mandatory', False):
+    if getattr(meta, 'is_mandatory', False):
         return TI_TRIGGER_PROBABILITY["MANDATORY"]
 
     # 主动发动且激活后必然产生该产出
-    tc_name = get_trigger_condition(effect).name if hasattr(get_trigger_condition(effect), 'name') else ''
+    tc_name = get_trigger_condition(meta).name if hasattr(get_trigger_condition(meta), 'name') else ''
     ignition_types = {'IGNITION', 'IGNITION_FROM_HAND', 'IGNITION_FROM_PENDULUM_ZONE',
                       'CONDITIONAL_IGNITION_FROM_HAND', 'CONDITIONAL_IGNITION_FROM_GY',
                       'CONDITIONAL_IGNITION_FROM_HAND_GY', 'CONDITIONAL_IGNITION_FROM_BANISH'}
@@ -180,14 +180,14 @@ def get_trigger_probability(atom_type: str, effect: Optional[Effect] = None) -> 
         return TI_TRIGGER_PROBABILITY["ACTIVE_CERTAIN"]
 
     # 需要在对手回合发动的效果
-    if getattr(effect, 'spell_speed', 1) >= 2:
-        eff_text = (effect.effect_text or '') + (effect.condition_text or '')
+    if getattr(meta, 'spell_speed', 1) >= 2:
+        eff_text = (meta.effect_text or '') + (meta.condition_text or '')
         if '对方回合' in eff_text:
             return TI_TRIGGER_PROBABILITY["OPPONENT_TURN"]
 
     # 需要对手配合（如「对方把怪兽召唤时」）
-    if get_trigger_decl(effect).trigger_constraint:
-        ct = get_trigger_decl(effect).trigger_constraint.constraint_type if hasattr(get_trigger_decl(effect).trigger_constraint, 'constraint_type') else ''
+    if get_trigger_decl(meta).trigger_constraint:
+        ct = get_trigger_decl(meta).trigger_constraint.constraint_type if hasattr(get_trigger_decl(meta).trigger_constraint, 'constraint_type') else ''
         if ct and 'OPPONENT' in ct:
             return TI_TRIGGER_PROBABILITY["OPPONENT_COOPERATION"]
 
@@ -195,14 +195,14 @@ def get_trigger_probability(atom_type: str, effect: Optional[Effect] = None) -> 
     return TI_TRIGGER_PROBABILITY["OPTIONAL_CONDITIONAL"]
 
 
-def get_effect_raw_value(target_card: Card, effect: Effect) -> float:
+def get_effect_raw_value(target_card: Card, atoms) -> float:
     """
     spec §补充7: 获取效果的原始ICP价值（get_effect_value的spec别名）
 
     委托给 get_effect_value，保持spec命名一致性。
     取该效果所有原子的base_value绝对值之和作为触发后的价值。
     """
-    return get_effect_value(target_card, effect)
+    return get_effect_value(target_card, atoms)
 
 
 def scope_matches_card(scope_cond: ScopeCondition, card: Card) -> bool:

@@ -1,9 +1,7 @@
-from model.card import get_trigger_condition
-
 """_to — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 
-from model.card import ROW_MAIN, declaration_atoms_by_type
+from model.card import ROW_MAIN, declaration_atoms_by_type, iter_effect_groups, all_atoms
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 from ._scope_match import _card_in_atom_scope
@@ -27,11 +25,11 @@ def _calc_to(card, deck):
     for other in deck:
         if other.cname == card.cname:
             continue
-        for x_eff in other.ceffects[ROW_MAIN]:
-            for x_atom in x_eff.atoms:
+        for _, x_atoms in iter_effect_groups(other, ROW_MAIN):
+            for x_atom in x_atoms:
                 if x_atom.type in ("EQUIP_FROM_FIELD_TO_SELF", "EQUIP_TRANSFER"):
-                    for c_eff in card.ceffects[ROW_MAIN]:
-                        tc_name = get_trigger_condition(c_eff).name if hasattr(get_trigger_condition(c_eff), 'name') else ""
+                    for m_c in card.effect_meta[ROW_MAIN]:
+                        tc_name = m_c.trigger_condition.name if m_c.trigger_condition else ""
                         if tc_name == "ON_EQUIPPED":
                             score += 0.5
                             break
@@ -39,9 +37,8 @@ def _calc_to(card, deck):
     # === 自我检索闭环检测（P20修复） ===
     # 若C有效果检索自身同名卡（SEARCH + is_self_search=True），
     # 且D中C的数量≥2，则形成自维持闭环
-    for c_eff in card.ceffects[ROW_MAIN]:
-        for atom in c_eff.atoms:
-            if atom.type and atom.type.startswith("SEARCH") and atom.is_self_search:
+    for atom in all_atoms(card, ROW_MAIN):
+        if atom.type and atom.type.startswith("SEARCH") and atom.is_self_search:
                 copies_in_D = sum(1 for c2 in deck if c2.cname == card.cname)
                 if copies_in_D >= 2:
                     loop_value = atom.base_value * (copies_in_D - 1) * 0.15
@@ -68,8 +65,8 @@ def _calc_to(card, deck):
             for other in deck:
                 if other.cname == card.cname:
                     continue
-                for x_eff in other.ceffects[ROW_MAIN]:
-                    for x_atom in x_eff.atoms:
+                for _, x_atoms in iter_effect_groups(other, ROW_MAIN):
+                    for x_atom in x_atoms:
                         if x_atom.type not in _SS_OTHER_TYPES:
                             continue
                         if not _card_in_atom_scope(card, x_atom):
@@ -89,8 +86,8 @@ def _calc_to(card, deck):
             for other in deck:
                 if other.cname == card.cname:
                     continue
-                for x_eff in other.ceffects[ROW_MAIN]:
-                    if any(a.type in removal_types for a in x_eff.atoms):
+                for _, x_atoms in iter_effect_groups(other, ROW_MAIN):
+                    if any(a.type in removal_types for a in x_atoms):
                         score += 0.3
                         break
 
@@ -99,8 +96,8 @@ def _calc_to(card, deck):
     for other in deck:
         if other.cname == card.cname:
             continue
-        for x_eff in other.ceffects[ROW_MAIN]:
-            for x_atom in x_eff.atoms:
+        for _, x_atoms in iter_effect_groups(other, ROW_MAIN):
+            for x_atom in x_atoms:
                 if x_atom.type and x_atom.type.startswith("RECOVER"):
                     # 检查scope是否匹配魔陷
                     scope_matches_st = False
@@ -136,8 +133,7 @@ def _calc_to(card, deck):
                             if synchro.ctype & TYPE_SYNCHRO:
                                 synchro_icp = sum(
                                     abs(a.base_value)
-                                    for syn_eff in synchro.ceffects[ROW_MAIN]
-                                    for a in syn_eff.atoms
+                                    for a in all_atoms(synchro, ROW_MAIN)
                                     if a.type and a.base_value != 0.0 and not a.is_multiplier
                                 )
                                 score += min(synchro_icp, 5.0) * 0.05

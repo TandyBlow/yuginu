@@ -6,7 +6,7 @@ from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from math import comb
 import re
 
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN, all_atoms
 from utils import clamp
 
 def _obb_break_loop(card, opp, profile, ctx, obb_score):
@@ -23,27 +23,27 @@ def _obb_break_loop(card, opp, profile, ctx, obb_score):
 
         # 检查O_j的免疫类型
         o_j_has_destroy_immune = any(
-            a.type == "EFFECT_DESTROY_IMMUNE" for e in o_j.ceffects[ROW_MAIN] for a in e.atoms
+            a.type == "EFFECT_DESTROY_IMMUNE" for a in all_atoms(o_j, ROW_MAIN)
         )
         o_j_has_target_immune = any(
             a.type in ("TARGET_IMMUNE", "TARGET_IMMUNE_CANNOT_BE_TARGETED")
-            for e in o_j.ceffects[ROW_MAIN] for a in e.atoms
+            for a in all_atoms(o_j, ROW_MAIN)
         )
         o_j_has_all_immune = any(
-            a.type == "UNAFFECTED_BY_EFFECTS" for e in o_j.ceffects[ROW_MAIN] for a in e.atoms
+            a.type == "UNAFFECTED_BY_EFFECTS" for a in all_atoms(o_j, ROW_MAIN)
         )
         o_j_has_battle_immune = any(
-            a.type == "BATTLE_DESTROY_IMMUNE" for e in o_j.ceffects[ROW_MAIN] for a in e.atoms
+            a.type == "BATTLE_DESTROY_IMMUNE" for a in all_atoms(o_j, ROW_MAIN)
         ) or any(
             # P49-FIX-7: DESTROY_SUBSTITUTE（代破）覆盖战斗破坏→O_j战斗免疫
-            a.type and a.type.startswith("DESTROY_SUBSTITUTE") for e in o_j.ceffects[ROW_MAIN] for a in e.atoms
+            a.type and a.type.startswith("DESTROY_SUBSTITUTE") for a in all_atoms(o_j, ROW_MAIN)
         )
 
         # 根据免疫类型调整bypass
         c_uses_destroy = any(at == "DESTROY" for at, _, _ in c_removal_atoms)
         c_uses_target = not c_has_non_target and any(
-            hasattr(e, 'targets_how') and hasattr(e.targets_how, 'name') and e.targets_how.name == "OBJECT"
-            for _, _, e in c_removal_atoms
+            m.targets_how.name == "OBJECT"
+            for _, _, m in c_removal_atoms
         )
         c_uses_non_target_non_destroy = c_has_non_target and any(
             at not in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI")
@@ -63,7 +63,7 @@ def _obb_break_loop(card, opp, profile, ctx, obb_score):
 
         # ===== 去除路径可行性检查 =====
         removal_feasible = False
-        for at, a, e in c_removal_atoms + c_negate_atoms:
+        for at, a, m in c_removal_atoms + c_negate_atoms:
             # 1. 检查scope卡片类型匹配
             scope_limits_monster = False
             scope_limits_spell = False
@@ -85,8 +85,8 @@ def _obb_break_loop(card, opp, profile, ctx, obb_score):
                     continue
 
             # 2. 检查触发时机（ON_OTHER_CARD_ACTIVATE不能去除未发动的怪兽）
-            if get_trigger_condition(e) is not None:
-                tc_name = get_trigger_condition(e).name if hasattr(get_trigger_condition(e), 'name') else str(get_trigger_condition(e))
+            if get_trigger_condition(m) is not None:
+                tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else str(get_trigger_condition(m))
                 if tc_name == "ON_OTHER_CARD_ACTIVATE" and o_j.ctype & TYPE_MONSTER:
                     # P52/ARCH-2: CHAIN_REFERENCE检查——若去除范围仅限"发动中的卡"
                     # （ScopeCondition.scope_type == "CHAIN_REFERENCE" value=="TRIGGERING_EFFECT"）
@@ -107,19 +107,16 @@ def _obb_break_loop(card, opp, profile, ctx, obb_score):
 
             # 3. 检查O_j的保护
             o_j_protected = False
-            for pe in o_j.ceffects[ROW_MAIN]:
-                for pa in pe.atoms:
-                    pat = pa.type or ""
-                    if pat == "UNAFFECTED_BY_EFFECTS":
-                        o_j_protected = True
-                        break
-                    if pat == "EFFECT_DESTROY_IMMUNE" and at in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI"):
-                        o_j_protected = True
-                        break
-                    if pat in ("TARGET_IMMUNE", "TARGET_IMMUNE_CANNOT_BE_TARGETED") and at.startswith("NEGATE"):
-                        o_j_protected = True
-                        break
-                if o_j_protected:
+            for pa in all_atoms(o_j, ROW_MAIN):
+                pat = pa.type or ""
+                if pat == "UNAFFECTED_BY_EFFECTS":
+                    o_j_protected = True
+                    break
+                if pat == "EFFECT_DESTROY_IMMUNE" and at in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI"):
+                    o_j_protected = True
+                    break
+                if pat in ("TARGET_IMMUNE", "TARGET_IMMUNE_CANNOT_BE_TARGETED") and at.startswith("NEGATE"):
+                    o_j_protected = True
                     break
             if o_j_protected:
                 continue

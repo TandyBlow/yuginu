@@ -4,7 +4,7 @@ from model.card import get_trigger_condition
 
 from utils import clamp
 
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_names, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, declaration_names, ROW_MAIN, iter_effect_groups
 import re
 
 def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
@@ -28,8 +28,8 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
     # 2026-08-13 迁移：Type 1 SUMMON_RULE 纯限制无 cost，迁为声明原子后不在 row1，
     # 其无指名卡费用，此惩罚不适用（指定卡名依赖已由 NAME_REFERENCE 声明原子承担）。
     has_summon_rule = any(
-        get_trigger_condition(eff) == TriggerCondition.INHERENT_SUMMON
-        for eff in card.ceffects[ROW_MAIN]
+        get_trigger_condition(m) == TriggerCondition.INHERENT_SUMMON
+        for m in card.effect_meta[ROW_MAIN]
     )
     if not has_summon_rule:
         return 0.0
@@ -37,21 +37,21 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
     # 从召唤规则效果的cost中提取指定卡名
     named_cards_from_summon_rule: set[str] = set()
 
-    for eff in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(eff) != TriggerCondition.INHERENT_SUMMON:
+    for m in card.effect_meta[ROW_MAIN]:
+        if get_trigger_condition(m) != TriggerCondition.INHERENT_SUMMON:
             continue
         # 从cost scope中提取EXACT_NAME
-        for cost in eff.costs:
+        for cost in m.costs:
             if cost.scope and cost.scope.scope_type == "EXACT_NAME":
                 named_cards_from_summon_rule.add(cost.scope.value)
             # 也检查scope_constraints中的EXACT_NAME
             for sc in cost.scope_constraints:
                 if sc.scope_type == "EXACT_NAME":
                     named_cards_from_summon_rule.add(sc.value)
-        # 从eff.cost_text中用「」提取精确卡名
-        if eff.cost_text:
+        # 从m.cost_text中用「」提取精确卡名
+        if m.cost_text:
             from scoring.icp import extract_exact_names
-            for name in extract_exact_names(eff.cost_text):
+            for name in extract_exact_names(m.cost_text):
                 named_cards_from_summon_rule.add(name)
         # 也从NAME_REFERENCE声明原子中提取（覆盖cost_text未能捕获的场景）
         for ref in declaration_names(card, "NAME_REFERENCE"):
@@ -79,8 +79,8 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
                 has_recovery = any(
                     a.type in ("RECOVER_FROM_BANISH", "SS_FROM_BANISH",
                                "RECOVER_FROM_EXCLUDED", "SS_SELF_FROM_BANISH")
-                    for eff_tc in target_card.ceffects[ROW_MAIN]
-                    for a in eff_tc.atoms
+                    for _, atoms in iter_effect_groups(target_card, ROW_MAIN)
+                    for a in atoms
                 )
                 if has_recovery:
                     penalty += 1.0  # 部分减免

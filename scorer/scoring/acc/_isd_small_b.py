@@ -1,5 +1,3 @@
-from model.card import get_trigger_condition
-
 """_isd_small_b — 由 acc.py 拆出"""
 
 
@@ -8,7 +6,7 @@ from scoring.isd_extensions import demand_driven_accessibility_bonus, tribute_ac
 from probability_tables import ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups
 from utils import clamp
 import re
 
@@ -122,8 +120,8 @@ def _detect_implicit_zone_condition(card: Card) -> Tuple[Optional[str], bool]:
     """
     et = card.cdesc or ''
     # 如果已有显式条件（ON_ACTIVATION_CONDITIONAL），无需重复检测
-    for eff in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(eff) == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
+    for m in card.effect_meta[ROW_MAIN]:
+        if m.trigger_condition == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
             return (None, False)
     # 检测模式：区域 + 破坏/去除/弹回
     # ordered: 更具体的模式优先（如"双方场上"在"场上"之前）
@@ -167,12 +165,12 @@ def tribute_ease(card: Card, deck: List[Card]) -> float:
     for other in deck:
         if other.cname == card.cname:
             continue
-        for effect in other.ceffects[ROW_MAIN]:
+        for m, atoms in iter_effect_groups(other, ROW_MAIN):
             # Token生成（提供祭品）
-            if _has_atom_with_scope(effect, "SS_TOKEN", "SELF_ONLY"):
+            if _has_atom_with_scope(atoms, "SS_TOKEN", "SELF_ONLY"):
                 bonus += 0.5
             # 双重祭品（USE_FACILITATION + TRIBUTE_SUBSTITUTE_DOUBLE）
-            if get_trigger_condition(effect) == TriggerCondition.USE_FACILITATION:
-                if any(cost.type == "TRIBUTE_SUBSTITUTE_DOUBLE" for cost in effect.costs):
+            if m.trigger_condition == TriggerCondition.USE_FACILITATION:
+                if any(cost.type == "TRIBUTE_SUBSTITUTE_DOUBLE" for cost in m.costs):
                     bonus += 0.8
     return clamp(bonus, -1.0, 2.0)

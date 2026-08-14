@@ -6,7 +6,7 @@ from database.card_db import TYPE_MONSTER, TYPE_PENDULUM
 from math import comb
 import re
 
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
 from utils import clamp
 
 from ._common import _profile_opponent
@@ -24,15 +24,15 @@ def _vul_prologue(card, opp, profile, ctx, score):
         score -= st_removal_density * 0.5  # S/T去除威胁
         # 灵摆怪兽离场去额外卡组→对墓地除外/封印免疫
         has_gy_hate = any(
-            "墓地" in (e.effect_text + e.condition_text) and ("除外" in e.effect_text or "不能" in e.effect_text)
-            for c in opp for e in c.ceffects[ROW_MAIN]
+            "墓地" in (m.effect_text + m.condition_text) and ("除外" in m.effect_text or "不能" in m.effect_text)
+            for c in opp for m in c.effect_meta[ROW_MAIN]
         )
         if has_gy_hate:
             score += 0.8  # 灵摆离场去额外→免疫墓地针对
         # 对手有"增殖的G"类手坑→灵摆召唤更危险
         has_maxx_c_like = any(
-            "抽" in (e.effect_text + e.condition_text) and "特殊召唤" in (e.effect_text + e.condition_text)
-            for c in opp for e in c.ceffects[ROW_MAIN] if e.spell_speed >= 2
+            "抽" in (m.effect_text + m.condition_text) and "特殊召唤" in (m.effect_text + m.condition_text)
+            for c in opp for m in c.effect_meta[ROW_MAIN] if m.spell_speed >= 2
         )
         if has_maxx_c_like:
             score -= 1.5  # 灵摆一次性铺场→对手抽更多
@@ -41,19 +41,19 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 触发∈{被破坏/送墓/除外/解放} + 产出正面价值(特召/检索/抽卡等) + 自身低ATK/DEF → 设计性脆弱
     # P49-FIX-7扩展：GY-watcher模式（activation_source=GY + 非自身主语触发）也属于designed_floater
     is_designed_floater = False
-    for e in card.ceffects[ROW_MAIN]:
-        tc_name = get_trigger_condition(e).name if hasattr(get_trigger_condition(e), 'name') else str(get_trigger_condition(e))
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else str(get_trigger_condition(m))
         floater_triggers = {"ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED",
                            "ON_SENT_TO_GY", "ON_BANISHED", "ON_TRIBUTED"}
         # P49-FIX-7: 检查标准离场触发 或 GY-watcher模式（非自身主语触发+GY发动源+SELF_IN_GY约束）
         gy_watcher_triggers = {"ON_BATTLE_DESTROYED_MONSTER_ALL",
                                "ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER"}
         is_gy_watcher_trigger = (
-            hasattr(e, 'activation_source') and e.activation_source == 'GY'
+            m.activation_source == 'GY'
             and tc_name in gy_watcher_triggers
-            and get_trigger_decl(e).trigger_constraint is not None
-            and ('SELF_IN_GY' in str(get_trigger_decl(e).trigger_constraint)
-                 or 'GY' in str(get_trigger_decl(e).trigger_constraint))
+            and get_trigger_decl(m).trigger_constraint is not None
+            and ('SELF_IN_GY' in str(get_trigger_decl(m).trigger_constraint)
+                 or 'GY' in str(get_trigger_decl(m).trigger_constraint))
         )
         if tc_name in floater_triggers or is_gy_watcher_trigger:
             positive_atoms = {"SS_FROM_DECK", "SS_FROM_GY", "SS_FROM_BANISH", "SS_SELF_FROM_GY",
@@ -62,7 +62,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
                             "SS_FROM_HAND", "SS_FROM_EXTRA_DECK", "DESTROY", "BANISH", "BOUNCE",
                             # P49-FIX-7: 烧血也是正面产出（浮游设计意图）
                             "LP_DAMAGE", "LP_DAMAGE_EQUAL_TO_ATK"}
-            if any(a.type in positive_atoms for a in e.atoms):
+            if any(a.type in positive_atoms for a in atoms):
                 atk = card.catk or 0
                 if atk < 1500:  # 低ATK = 易被战破，脆弱的本质是帮助触发
                     is_designed_floater = True
@@ -75,10 +75,10 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 对手去除威胁值×0.20（仅反制"召唤被无效"可影响IGNITION效果）
     # 关键守卫：无视CompoundTrigger（无需存活到特定阶段）
     has_compound_trigger = any(
-        get_trigger_decl(e).compound_trigger is not None for e in card.ceffects[ROW_MAIN]
+        get_trigger_decl(m).compound_trigger is not None for m in card.effect_meta[ROW_MAIN]
     )
     is_ignition_only = all(
-        get_trigger_condition(e) in (
+        get_trigger_condition(m) in (
             TriggerCondition.IGNITION, TriggerCondition.IGNITION_FROM_HAND,
             TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
             TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
@@ -89,7 +89,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
             TriggerCondition.PASSIVE,
             TriggerCondition.PASSIVE_SUBSTITUTE,
         )
-        for e in card.ceffects[ROW_MAIN] if get_trigger_condition(e) != TriggerCondition.UNKNOWN
+        for m in card.effect_meta[ROW_MAIN] if get_trigger_condition(m) != TriggerCondition.UNKNOWN
     ) and any(card.ceffects) and not has_compound_trigger
 
     # P36新增·GAP修复：出场即自毁型怪兽 VUL 豁免检测
@@ -98,21 +98,21 @@ def _vul_prologue(card, opp, profile, ctx, score):
     has_self_destruct_on_summon = False
     self_destruct_is_mandatory = False
     self_destruct_has_grave_outlet = False
-    for e in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(e) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
-            for a in e.atoms:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        if get_trigger_condition(m) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
+            for a in atoms:
                 if a.type in ("DESTROY", "DESTROY_MASS"):
                     target_own = getattr(a, 'target_owner', None)
                     if target_own == 'OWN':
                         has_self_destruct_on_summon = True
-                        self_destruct_is_mandatory = getattr(e, 'is_mandatory', False)
+                        self_destruct_is_mandatory = m.is_mandatory
                         break
             if has_self_destruct_on_summon:
                 break
     if has_self_destruct_on_summon:
         # 检查是否有墓地触发效果作为价值的转化出口
-        for e in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(e) in (
+        for m in card.effect_meta[ROW_MAIN]:
+            if get_trigger_condition(m) in (
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_SENT_TO_GY,
                 TriggerCondition.ON_DESTROYED_BY_OWN,
@@ -125,13 +125,13 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 仅考虑triggered_passive=False（真正的永续效果），排除"一次性触发→持续生效"复合模式
     effective_atk = card.catk
     if card.ctype & TYPE_MONSTER and not is_ignition_only:
-        for e in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(e) in (
+        for m, atoms in iter_effect_groups(card, ROW_MAIN):
+            if get_trigger_condition(m) in (
                 TriggerCondition.PASSIVE,
                 TriggerCondition.PASSIVE_SUBSTITUTE,
                 TriggerCondition.PASSIVE_META_GRANT,
-            ) and not e.triggered_passive:
-                for a in e.atoms:
+            ) and not m.triggered_passive:
+                for a in atoms:
                     if a.type and a.type == "ATK_GAIN_WHILE_ON_FIELD":
                         # AtomEffect 无 value 属性(仅 base_value/quantity)，
                         # 默认+500ATK（从base_value 0.38反推≈500/500*0.38）
@@ -144,8 +144,8 @@ def _vul_prologue(card, opp, profile, ctx, score):
     is_floodgate_flip_vul = False
     if card.ctype & TYPE_MONSTER and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
         has_passive_lock = any(
-            get_trigger_condition(e) in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE)
-            for e in card.ceffects[ROW_MAIN]
+            get_trigger_condition(m) in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE)
+            for m in card.effect_meta[ROW_MAIN]
         )
         if has_passive_lock:
             has_lock_atom = any(
@@ -154,7 +154,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
                     "LOCK_SS_FROM_GY", "LOCK_DECK_TO_GY", "LOCK_ACTIVATE_SPELL",
                     "LOCK_ACTIVATE_TRAP", "LOCK_ACTIVATE_SPELL_TRAP", "LOCK_NO_SS_AT_ALL",
                 ))
-                for e in card.ceffects[ROW_MAIN] for a in e.atoms
+                for a in all_atoms(card, ROW_MAIN)
             )
             if has_lock_atom:
                 def_val = card.def_value or 0

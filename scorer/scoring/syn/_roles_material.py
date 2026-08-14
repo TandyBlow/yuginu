@@ -6,9 +6,9 @@ from database.card_db import TYPE_TRAP
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, all_atoms, iter_effect_groups,
 
 )
 from database.card_db import TYPE_COUNTER, TYPE_FUSION, TYPE_LINK
@@ -17,10 +17,10 @@ from database.card_db import TYPE_COUNTER, TYPE_FUSION, TYPE_LINK
 def _classify_material_roles(card, deck, roles):
     # 收集原子统计
     # 收集原子统计
-    all_atoms = [a for e in card.ceffects[ROW_MAIN] for a in e.atoms]
-    all_costs = [c for e in card.ceffects[ROW_MAIN] for c in e.costs]
-    atom_types = {a.type for a in all_atoms if a.type}
-    cost_types = {c.type for c in all_costs}
+    row_atoms = list(all_atoms(card, ROW_MAIN))
+    row_costs = [c for m in card.effect_meta[ROW_MAIN] for c in m.costs]
+    atom_types = {a.type for a in row_atoms if a.type}
+    cost_types = {c.type for c in row_costs}
     
     has_negate = any(t and t.startswith("NEGATE") for t in atom_types)
     has_removal = any(t in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS") for t in atom_types)
@@ -35,20 +35,20 @@ def _classify_material_roles(card, deck, roles):
     has_destroy_sub = any(t and t.startswith("DESTROY_SUBSTITUTE") for t in atom_types)
     
     # Quick Effect / SS2检测
-    has_quick = any(e.spell_speed >= 2 for e in card.ceffects[ROW_MAIN])
-    has_quick_effect = any(e.is_quick_effect for e in card.ceffects[ROW_MAIN])
+    has_quick = any(m.spell_speed >= 2 for m in card.effect_meta[ROW_MAIN])
+    has_quick_effect = any(m.is_quick_effect for m in card.effect_meta[ROW_MAIN])
     is_trap = card.ctype & TYPE_TRAP
-    
+
     # ICP估算（用于Garnet判定）
-    icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0 and not a.is_multiplier)
+    icp_raw = sum(abs(a.base_value) for a in row_atoms if a.type and a.base_value != 0.0 and not a.is_multiplier)
 
     # ============ R17: FusionPayout ============
     # §5.5 R17: FUSION + ON_FUSION_SUMMON + 2+ types of output
     if card.ctype & TYPE_FUSION:
-        for e in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(e) == TriggerCondition.ON_FUSION_SUMMON:
+        for m, atoms in iter_effect_groups(card, ROW_MAIN):
+            if get_trigger_condition(m) == TriggerCondition.ON_FUSION_SUMMON:
                 payout_types = set()
-                for a in e.atoms:
+                for a in atoms:
                     at = a.type or ""
                     if at.startswith("LP_DAMAGE"): payout_types.add("burn")
                     if at in ("DESTROY", "BANISH", "BOUNCE", "SEND_TO_GY"): payout_types.add("removal")
@@ -66,10 +66,10 @@ def _classify_material_roles(card, deck, roles):
     #   b. 素材转化+资源：ON_LINK_SUMMON + DRAW/SEARCH/RECOVER ≥ 1
     _lc_removal_types = {"DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"}
     if card.ctype & TYPE_LINK and card.clink and card.clink <= 3:
-        for e in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(e) == TriggerCondition.ON_LINK_SUMMON:
+        for m, atoms in iter_effect_groups(card, ROW_MAIN):
+            if get_trigger_condition(m) == TriggerCondition.ON_LINK_SUMMON:
                 # 条件a：去除 + 素材要求不苛刻（specificity ≥ 0.4）
-                has_removal_lc = any(a.type in _lc_removal_types for a in e.atoms)
+                has_removal_lc = any(a.type in _lc_removal_types for a in atoms)
                 spec_ok = False
                 try:
                     spec_ok = card.material_specificity >= 0.4
@@ -77,14 +77,14 @@ def _classify_material_roles(card, deck, roles):
                     spec_ok = True  # 无法获取specificity时不阻断
                 cond_a = has_removal_lc and spec_ok
                 # 条件b：DRAW/SEARCH/RECOVER ≥ 1
-                cond_b = any(a.type and (a.type.startswith("SEARCH") or a.type.startswith("DRAW") or a.type.startswith("RECOVER")) for a in e.atoms)
+                cond_b = any(a.type and (a.type.startswith("SEARCH") or a.type.startswith("DRAW") or a.type.startswith("RECOVER")) for a in atoms)
                 if cond_a or cond_b:
                     roles.append("LinkClimber")
                     break
     
     # ============ R19: TributeFodder ============
     # §5.5 祭品提供件：TRIBUTE_SUBSTITUTE_DOUBLE
-    if any(a.type == "TRIBUTE_SUBSTITUTE_DOUBLE" for a in all_atoms):
+    if any(a.type == "TRIBUTE_SUBSTITUTE_DOUBLE" for a in row_atoms):
         roles.append("TributeFodder")
     
     # ============ R20: GenericMaterialFodder（泛用素材件·P37新增·通常怪兽覆盖修复）============
@@ -96,7 +96,7 @@ def _classify_material_roles(card, deck, roles):
     if card.card_type_name == "MONSTER":
         # 条件1：仅BATTLE_STAT_VALUE原子或无正面效果原子
         has_only_battle_stat_or_empty = True
-        for a in all_atoms:
+        for a in row_atoms:
             if a.type and a.type != "BATTLE_STAT_VALUE":
                 has_only_battle_stat_or_empty = False
                 break
@@ -113,24 +113,24 @@ def _classify_material_roles(card, deck, roles):
         roles.append("SpellRemoval")
     
     # ============ R21: SacrificeOutlet (P52-FIX-6) ============
-    has_sacrifice_cost = any(c.type in ("COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY", "COST_DESTROY_OWN", "COST_TRIBUTE") for c in all_costs)
+    has_sacrifice_cost = any(c.type in ("COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY", "COST_DESTROY_OWN", "COST_TRIBUTE") for c in row_costs)
     if has_sacrifice_cost and icp_raw < 1.0:
         # D中≥2张卡可被cost事件触发
         cost_events = {"ON_SENT_TO_GY", "ON_DESTROYED", "ON_TRIBUTED", "ON_BANISHED"}
         triggerable_count = sum(1 for other in deck if other.cname != card.cname
-                               for o_eff in other.ceffects[ROW_MAIN]
-                               if get_trigger_condition(o_eff).name in cost_events)
+                               for m_o in other.effect_meta[ROW_MAIN]
+                               if get_trigger_condition(m_o).name in cost_events)
         if triggerable_count >= 2:
             roles.append("SacrificeOutlet")
     
     # ============ R22: SelfSacrificingProtector (P57-FIX-4) ============
     has_protect_others = any(
         a.type and ("NEGATE" in a.type or a.type.startswith("DESTROY_SUBSTITUTE")) and a.protection_target in ("SCOPE_OTHERS", "SCOPE_ALL")
-        for a in all_atoms
+        for a in row_atoms
     )
     has_self_sacrifice = any(
-        a.self_destruct_consequence for a in all_atoms
-    ) or any(c.type in ("COST_DESTROY_SELF", "COST_TRIBUTE_SELF") for c in all_costs)
+        a.self_destruct_consequence for a in row_atoms
+    ) or any(c.type in ("COST_DESTROY_SELF", "COST_TRIBUTE_SELF") for c in row_costs)
     if has_protect_others and has_self_sacrifice:
         roles.append("SelfSacrificingProtector")
 

@@ -2,7 +2,7 @@
 from database.card_db import TYPE_MONSTER, TYPE_SPELL
 import re
 from typing import List, Optional
-from model.card import Card, TriggerCondition, ROW_MAIN
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_SYNCHRO, TYPE_FUSION, TYPE_XYZ, TYPE_RITUAL
 from utils import clamp
 from ._isd_small_b import _detect_implicit_zone_condition
@@ -14,9 +14,9 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
     """
     total = 0.0
     combined_text = card.cdesc
-    for eff in card.ceffects[ROW_MAIN]:
-        if eff.condition_text:
-            combined_text += ' ' + eff.condition_text
+    for m in card.effect_meta[ROW_MAIN]:
+        if m.condition_text:
+            combined_text += ' ' + m.condition_text
     def _density(scope_type: str, scope_value: str) -> float:
         """估算 D 中满足 scope 的卡占比"""
         if not deck:
@@ -159,12 +159,12 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
             total += penalty
         else:
             total += 1.0
-    for eff in card.ceffects[ROW_MAIN]:
-        if eff.targets_how and 'OBJECT' in str(eff.targets_how):
-            condition_text = ' '.join(filter(None, [eff.condition_text, card.cdesc or '']))
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        if m.targets_how and 'OBJECT' in str(m.targets_how):
+            condition_text = ' '.join(filter(None, [m.condition_text, card.cdesc or '']))
             if re.search(r'自己墓地(?:有|有\d+张以上).{0,5}卡的场合才能发动', condition_text):
                 continue
-            for atom in eff.atoms:
+            for atom in atoms:
                 if atom.scopes_groups:
                     for sg in atom.scopes_groups:
                         for s in sg:
@@ -230,10 +230,10 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
         total += 2.0
     if re.search(r'只使用通常怪兽作仪式召唤的这张卡', combined_text):
         total += 1.5
-    for eff in card.ceffects[ROW_MAIN]:
-        if (eff.conditional_enhancement is not None
-                and eff.conditional_enhancement.amplification_condition.condition_type == AmplificationConditionType.MATERIAL_CONDITION):
-            P = eff.conditional_enhancement.P_amplification_condition_met
+    for m in card.effect_meta[ROW_MAIN]:
+        if (m.conditional_enhancement is not None
+                and m.conditional_enhancement.amplification_condition.condition_type == AmplificationConditionType.MATERIAL_CONDITION):
+            P = m.conditional_enhancement.P_amplification_condition_met
             if P <= 0:
                 P = 0.30  # 默认值
             total += 1.0 + (1.0 - P) * 3.0

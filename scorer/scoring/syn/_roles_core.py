@@ -1,15 +1,13 @@
-from model.card import get_trigger_condition
-
 """_roles_core — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from database.card_db import TYPE_MONSTER, TYPE_TRAP
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
-    declaration_names,
+    TargetType, TimingWord, all_atoms, iter_effect_groups,
+    declaration_names, get_trigger_condition,
 
 )
 
@@ -29,10 +27,10 @@ def classify_roles_full(card: Card, deck: List[Card]) -> List[str]:
 def _classify_core_roles(card, deck, roles):
     # 收集原子统计
     # 收集原子统计
-    all_atoms = [a for e in card.ceffects[ROW_MAIN] for a in e.atoms]
-    all_costs = [c for e in card.ceffects[ROW_MAIN] for c in e.costs]
-    atom_types = {a.type for a in all_atoms if a.type}
-    cost_types = {c.type for c in all_costs}
+    row_atoms = list(all_atoms(card, ROW_MAIN))
+    row_costs = [c for m in card.effect_meta[ROW_MAIN] for c in m.costs]
+    atom_types = {a.type for a in row_atoms if a.type}
+    cost_types = {c.type for c in row_costs}
     
     has_negate = any(t and t.startswith("NEGATE") for t in atom_types)
     has_removal = any(t in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS") for t in atom_types)
@@ -47,12 +45,12 @@ def _classify_core_roles(card, deck, roles):
     has_destroy_sub = any(t and t.startswith("DESTROY_SUBSTITUTE") for t in atom_types)
     
     # Quick Effect / SS2检测
-    has_quick = any(e.spell_speed >= 2 for e in card.ceffects[ROW_MAIN])
-    has_quick_effect = any(e.is_quick_effect for e in card.ceffects[ROW_MAIN])
+    has_quick = any(m.spell_speed >= 2 for m in card.effect_meta[ROW_MAIN])
+    has_quick_effect = any(m.is_quick_effect for m in card.effect_meta[ROW_MAIN])
     is_trap = card.ctype & TYPE_TRAP
-    
+
     # ICP估算（用于Garnet判定）
-    icp_raw = sum(abs(a.base_value) for a in all_atoms if a.type and a.base_value != 0.0 and not a.is_multiplier)
+    icp_raw = sum(abs(a.base_value) for a in row_atoms if a.type and a.base_value != 0.0 and not a.is_multiplier)
 
     # ============ R1: Starter ============
     # §5.5 R1: SS_FROM_DECK ≥ 1, OR (SEARCH ≥ 1 AND SS_SELF ≥ 1)
@@ -82,9 +80,9 @@ def _classify_core_roles(card, deck, roles):
     if (has_quick or has_quick_effect or is_trap) and (has_negate or has_removal or has_lock):
         is_endboard = True
     # PASSIVE + LOCK = Floodgate → EndBoard（软终端判定移至_calc_role_score）
-    for e in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(e) == TriggerCondition.PASSIVE:
-            for a in e.atoms:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        if get_trigger_condition(m) == TriggerCondition.PASSIVE:
+            for a in atoms:
                 if a.type and a.type.startswith("LOCK"):
                     is_endboard = True
     # 陷阱卡天然对方回合可用
@@ -96,9 +94,9 @@ def _classify_core_roles(card, deck, roles):
     # ============ R5: Handtrap ============
     # §5.5 R5: spell_speed ≥ 2 AND condition_text/cost_text含"从手卡" AND (NEGATE ≥ 1 OR REMOVAL ≥ 1)
     is_handtrap = False
-    for e in card.ceffects[ROW_MAIN]:
-        if e.spell_speed >= 2:
-            full_cond = e.condition_text + e.cost_text  # cost_text中常含"从手卡把这张卡丢弃"
+    for m in card.effect_meta[ROW_MAIN]:
+        if m.spell_speed >= 2:
+            full_cond = m.condition_text + m.cost_text  # cost_text中常含"从手卡把这张卡丢弃"
             if "从手卡" in full_cond:
                 if has_negate or has_removal:
                     is_handtrap = True
@@ -113,13 +111,13 @@ def _classify_core_roles(card, deck, roles):
     
     # ============ R7: BoardBreaker ============
     # §5.5 R7: REMOVAL ≥ 2, OR (REMOVAL ≥ 1 AND non-targeting AND "全部"), OR (REMOVAL ≥ 1 AND scope泛用单点)
-    removal_count = sum(a.quantity for a in all_atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"))
-    has_mass = any(a.type in ("DESTROY_MASS", "BOUNCE_MASS") for a in all_atoms)
-    has_non_target = any(hasattr(e, 'targets_how') and e.targets_how.name == "NON_OBJECT" for e in card.ceffects[ROW_MAIN])
+    removal_count = sum(a.quantity for a in row_atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"))
+    has_mass = any(a.type in ("DESTROY_MASS", "BOUNCE_MASS") for a in row_atoms)
+    has_non_target = any(hasattr(m, 'targets_how') and m.targets_how.name == "NON_OBJECT" for m in card.effect_meta[ROW_MAIN])
     # 检查 scope 中是否包含 ANY_CARD（场上任意1张，泛用单点去除）
     has_any_card_scope = any(
         any(s.scope_type in ("ANY_CARD", "ANY_MONSTER") for s in sg)
-        for e in card.ceffects[ROW_MAIN] for a in e.atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY")
+        for a in row_atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY")
         for sg in (a.scopes_groups or [])
     )
     if removal_count >= 2 or has_mass:

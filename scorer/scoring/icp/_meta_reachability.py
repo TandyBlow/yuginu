@@ -6,20 +6,20 @@ from database.card_db import TYPE_MONSTER
 from typing import List
 
 from model.card import (
-    Card, Effect, TriggerCondition, ScopeCondition,
+    Card, TriggerCondition, ScopeCondition,
 
 )
 
 
 
-def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
+def effect_can_be_useful_in_opponent_turn(meta) -> bool:
     """判断效果在对方回合是否有用（§2.3.2.2规范）
 
     - 触发效果(ON_*)→在对方回合触发时天然有用（阻抗/干扰）
     - IGNITION效果→对方回合无用（只能在己方主要阶段发动）
     - CONDITIONAL_IGNITION_FROM_GY→升级SS2后在对方回合极其有用（墓地阻抗）
     """
-    tc = get_trigger_condition(effect)
+    tc = get_trigger_condition(meta)
     tc_name = tc.name if hasattr(tc, 'name') else str(tc)
 
     # 触发效果被动反应，天然在对方回合有用
@@ -54,7 +54,7 @@ def effect_can_be_useful_in_opponent_turn(effect: Effect) -> bool:
         return True
 
     # SS2/Quick效果天然对方回合可用
-    if effect.spell_speed >= 2:
+    if meta.spell_speed >= 2:
         return True
 
     return False

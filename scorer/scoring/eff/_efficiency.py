@@ -96,18 +96,18 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     # 内部 extract_summon_rule_text 却认 INHERENT_SUMMON——结果 INHERENT_SUMMON 卡的召唤成本
     # 从未计入 EFF 分母（framework/audit 发现）。迁移后统一判 INHERENT_SUMMON。
     has_summon_rule = any(
-        get_trigger_condition(eff) == TriggerCondition.INHERENT_SUMMON for eff in card.ceffects[ROW_MAIN]
+        get_trigger_condition(m) == TriggerCondition.INHERENT_SUMMON for m in card.effect_meta[ROW_MAIN]
     )
     if has_summon_rule:
         raw_cost_flat += calculate_summon_rule_cost(card, deck)
 
     # §4.3: lock_penalty_normalized（自肃惩罚）
-    if deck is not None and any(card.ceffects):
+    if deck is not None and any(card.effect_meta):
         from scoring.acc import _calculate_lock_opportunity_cost
         raw_cost_flat += clamp(_calculate_lock_opportunity_cost(card, deck), 0.0, 3.0)
 
     # is_one_time_use——检查card是否有效果被标记为一次性使用
-    if any(eff.is_one_time_use for eff in card.ceffects[ROW_MAIN]):
+    if any(m.is_one_time_use for m in card.effect_meta[ROW_MAIN]):
         raw_cost_flat += 0.5
 
     # trap_retention_cost

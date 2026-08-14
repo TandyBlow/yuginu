@@ -6,7 +6,7 @@ from database.card_db import TYPE_MONSTER
 from math import comb
 import re
 
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
 from database.card_db import TYPE_TOKEN, TYPE_LINK
 from utils import clamp
 
@@ -41,9 +41,9 @@ def _vul_phaseD(card, opp, profile, ctx, score):
     # 条件：activation_source=GY + 非自身主语触发 + 战斗/破坏/送墓事件 + ATK<1500
     is_gy_watcher = False
     if is_designed_floater:
-        for e in card.ceffects[ROW_MAIN]:
-            if hasattr(e, 'activation_source') and e.activation_source == 'GY':
-                tc_name = get_trigger_condition(e).name if hasattr(get_trigger_condition(e), 'name') else str(get_trigger_condition(e))
+        for m in card.effect_meta[ROW_MAIN]:
+            if m.activation_source == 'GY':
+                tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else str(get_trigger_condition(m))
                 # 非自身主语触发：触发事件的主体不是C自身
                 non_self_triggers = {
                     "ON_BATTLE_DESTROYED_MONSTER_ALL",
@@ -53,11 +53,11 @@ def _vul_phaseD(card, opp, profile, ctx, score):
                 if tc_name in non_self_triggers:
                     # 检查trigger_constraint含SELF_IN_GY（墓地监视模式）
                     has_self_in_gy = False
-                    if get_trigger_decl(e).trigger_constraint is not None:
-                        tc_str = get_trigger_decl(e).trigger_constraint.name if hasattr(get_trigger_decl(e).trigger_constraint, 'name') else str(get_trigger_decl(e).trigger_constraint)
+                    if get_trigger_decl(m).trigger_constraint is not None:
+                        tc_str = get_trigger_decl(m).trigger_constraint.name if hasattr(get_trigger_decl(m).trigger_constraint, 'name') else str(get_trigger_decl(m).trigger_constraint)
                         if 'SELF_IN_GY' in tc_str or 'GY' in tc_str:
                             has_self_in_gy = True
-                    if has_self_in_gy or any('墓地' in (e.condition_text + e.effect_text) for e in card.ceffects[ROW_MAIN]):
+                    if has_self_in_gy or any('墓地' in (m2.condition_text + m2.effect_text) for m2 in card.effect_meta[ROW_MAIN]):
                         is_gy_watcher = True
                         break
     if is_gy_watcher:
@@ -106,15 +106,15 @@ def _vul_phaseD(card, opp, profile, ctx, score):
         # 对手可通过去除与C共链接的怪兽来间接解除C的连接状态保护
         # 共链接破坏威胁 = 对手有去除能力 × 单点故障权重 × P(连接时保护有价值)
         protection_depends_on_link = False
-        for effect in card.ceffects[ROW_MAIN]:
+        for m, atoms in iter_effect_groups(card, ROW_MAIN):
             # 检测保护效果是否依赖连接状态（效果文本中的"连接状态"+保护关键词）
-            if re.search(r'连接状态', effect.effect_text) and re.search(r'(?:不会|不被)(?:战斗|效果|成为)', effect.effect_text):
+            if re.search(r'连接状态', m.effect_text) and re.search(r'(?:不会|不被)(?:战斗|效果|成为)', m.effect_text):
                 protection_depends_on_link = True
                 break
             # 补充检测：PASSIVE效果的IMMUNE原子且效果提及连接状态
-            if get_trigger_condition(effect) == TriggerCondition.PASSIVE and not effect.triggered_passive:
-                for atom in effect.atoms:
-                    if atom.type and "IMMUNE" in atom.type and '连接' in effect.effect_text:
+            if get_trigger_condition(m) == TriggerCondition.PASSIVE and not m.triggered_passive:
+                for atom in atoms:
+                    if atom.type and "IMMUNE" in atom.type and '连接' in m.effect_text:
                         protection_depends_on_link = True
                         break
                 if protection_depends_on_link:
@@ -164,11 +164,10 @@ def _vul_phaseD(card, opp, profile, ctx, score):
         score += 0.3
 
     # P50-FIX-2: Indirect Threat Vector——条件自毁为对手创造额外去除路径
-    for e in card.ceffects[ROW_MAIN]:
-        for a in e.atoms:
-            if a.type == 'PASSIVE_CONDITIONAL_SELF_DESTROY':
-                # 对手可通过去除条件依赖物（如场地魔法）间接消灭C
-                opponent_removal_density = profile["removals"] / max(len(opp), 1)
-                score -= min(opponent_removal_density * 0.5, 1.5)
-                break
+    for a in all_atoms(card, ROW_MAIN):
+        if a.type == 'PASSIVE_CONDITIONAL_SELF_DESTROY':
+            # 对手可通过去除条件依赖物（如场地魔法）间接消灭C
+            opponent_removal_density = profile["removals"] / max(len(opp), 1)
+            score -= min(opponent_removal_density * 0.5, 1.5)
+            break
     return score

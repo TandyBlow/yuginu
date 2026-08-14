@@ -19,7 +19,7 @@ for i, cid in enumerate(ids):
     if card is None:
         continue
     try:
-        card.ceffects = segment_card(card)
+        card = segment_card(card)
     except Exception as e:
         crashes.append((cid, card.cname, repr(e)))
         if len(crashes) >= 20:

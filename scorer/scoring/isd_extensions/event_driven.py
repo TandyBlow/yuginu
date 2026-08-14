@@ -5,7 +5,7 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER
 from utils import clamp
 
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
 import re
 
 from .event_stats import _count_event_producers_in_D, _P_EVENT_MAP_SPEC
@@ -50,16 +50,16 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
         TriggerCondition.ON_PENDULUM_SUMMON,
     }
 
-    for eff in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(eff) in event_trigger_conditions:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        if get_trigger_condition(m) in event_trigger_conditions:
             # 检查是否包含SS_SELF类型的原子
-            for a in eff.atoms:
+            for a in atoms:
                 if a.type in (
                     "SS_SELF_FROM_HAND", "SS_SELF_FROM_GY",
                     "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH",
                 ):
                     is_event_driven = True
-                    event_type = get_trigger_condition(eff)
+                    event_type = get_trigger_condition(m)
                     break
             if is_event_driven:
                 break
@@ -75,13 +75,13 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
     for other in deck:
         if other.cname == card.cname:
             continue
-        for eff in other.ceffects[ROW_MAIN]:
-            for a in eff.atoms:
+        for _, atoms in iter_effect_groups(other, ROW_MAIN):
+            for a in atoms:
                 if a.type and a.type.startswith("SEARCH"):
                     base_availability += 0.3
                     break
             # 字段检索（SEARCH + scope含字段匹配）
-            for a in eff.atoms:
+            for a in atoms:
                 if a.type and a.type.startswith("SEARCH") and a.scopes_groups:
                     for sg in a.scopes_groups:
                         for sc in sg:
@@ -103,8 +103,8 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
     # 若 C 自身能制造该事件
     self_produces_event = any(
         a.type in {"SYNCHRO_SUMMON", "FUSION_SUMMON", "XYZ_SUMMON", "LINK_SUMMON"}
-        for eff in card.ceffects[ROW_MAIN]
-        for a in eff.atoms
+        for _, atoms in iter_effect_groups(card, ROW_MAIN)
+        for a in atoms
     )
     if self_produces_event:
         p_event += 0.1

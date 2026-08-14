@@ -1,11 +1,9 @@
-from model.card import get_trigger_condition
-
 """closed_loops — 由 causal_chain.py 拆出"""
 
 from typing import Optional, List
 from dataclasses import dataclass, field
 
-from model.card import Card, Effect, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN
+from model.card import Card, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_CONTINUOUS, TYPE_EQUIP, TYPE_FIELD, TYPE_PENDULUM
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
@@ -43,8 +41,8 @@ def _card_resource_flow(card: Card) -> tuple[float, int]:
     """计算单卡净资源产出：回环原子 +1、消耗原子 -1（§5.9.1 v2 判据）"""
     net = 0.0
     recycled = 0
-    for eff in card.ceffects[ROW_MAIN]:
-        for atom in eff.atoms:
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        for atom in atoms:
             at = atom.type or ""
             if at in _RECYCLE_RESOURCE_ATOMS:
                 net += 1.0
@@ -53,7 +51,7 @@ def _card_resource_flow(card: Card) -> tuple[float, int]:
                 net -= 1.0
             elif at.startswith("COST_"):
                 net -= 1.0
-        for cost in eff.costs:
+        for cost in m.costs:
             net -= 1.0  # 每个 cost 动作消耗资源
     return net, recycled
 
@@ -114,16 +112,16 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
         if c.ctype & TYPE_PENDULUM:
             ct = "PENDULUM"
         card_types[c.cname] = ct
-        for eff in c.ceffects[ROW_MAIN]:
-            for atom in eff.atoms:
+        for _, atoms in iter_effect_groups(c, ROW_MAIN):
+            for atom in atoms:
                 for other in deck:
                     if other.cname == c.cname:
                         continue
                     match = check_ti_match(atom, other, source_card=c)
                     if not match or match.discount < 0.44:
                         continue
-                    for o_eff in other.ceffects[ROW_MAIN]:
-                        tc_name = get_trigger_condition(o_eff).name if hasattr(get_trigger_condition(o_eff), 'name') else ""
+                    for o_m in other.effect_meta[ROW_MAIN]:
+                        tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
                         if tc_name.startswith("ON_"):
                             break
                     else:
@@ -132,8 +130,8 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
                     loop_edges[(c.cname, other.cname)] = f"TI_{ct}->{card_types.get(other.cname, 'MONSTER')}"
                     _edge_weights[(c.cname, other.cname)] = match.discount
         # 魔陷→怪兽回收路径（与 detect_closed_loops 一致）
-        for eff in c.ceffects[ROW_MAIN]:
-            for atom in eff.atoms:
+        for _, atoms in iter_effect_groups(c, ROW_MAIN):
+            for atom in atoms:
                 if atom.type in ("RECOVER_TO_DECK", "RECOVER_TO_HAND", "RECOVER_TO_FIELD"):
                     for scopes in atom.scopes_groups:
                         for scope in scopes:
@@ -158,11 +156,11 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
                 for other in deck:
                     if other.cname == c.cname:
                         continue
-                    for o_eff in other.ceffects[ROW_MAIN]:
-                        tc_name = get_trigger_condition(o_eff).name if hasattr(get_trigger_condition(o_eff), 'name') else ""
+                    for o_m in other.effect_meta[ROW_MAIN]:
+                        tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
                         if tc_name == sp_event or tc_name == "ON_ANY":
                             from scoring.syn._ti_matching import _get_listener_specificity_discount
-                            tc = getattr(o_eff, 'trigger_constraint', None)
+                            tc = getattr(o_m, 'trigger_constraint', None)
                             disc = _get_listener_specificity_discount(tc_name, tc)
                             if disc >= 0.44:
                                 graph[c.cname].add(other.cname)
@@ -253,8 +251,8 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
             ct = "PENDULUM"
         card_types[c.cname] = ct
         
-        for eff in c.ceffects[ROW_MAIN]:
-            for atom in eff.atoms:
+        for _, atoms in iter_effect_groups(c, ROW_MAIN):
+            for atom in atoms:
                 for other in deck:
                     if other.cname == c.cname:
                         continue
@@ -264,8 +262,8 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                         continue
                     # 额外守卫：只匹配监听型触发条件(ON_*)，排除 IGNITION/PASSIVE 等非监听型
                     # IGNITION/PASSIVE get inherent=0.5 default→pass filter but aren't listeners
-                    for o_eff in other.ceffects[ROW_MAIN]:
-                        tc_name = get_trigger_condition(o_eff).name if hasattr(get_trigger_condition(o_eff), 'name') else ""
+                    for o_m in other.effect_meta[ROW_MAIN]:
+                        tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
                         if tc_name.startswith("ON_"):
                             break
                     else:
@@ -280,8 +278,8 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
         # P56-FIX-3(b): 魔陷→怪兽的回收路径检测
         # 若C怪兽的effect含RETURN_TO_DECK（source_location=GY, scope=EXACT_NAME+SPELL）
         # 则C能将指定魔法卡从墓地回收→形成"魔法卡进墓地→C回收魔法卡"跨类型闭环
-        for eff in c.ceffects[ROW_MAIN]:
-            for atom in eff.atoms:
+        for _, atoms in iter_effect_groups(c, ROW_MAIN):
+            for atom in atoms:
                 if atom.type in ("RECOVER_TO_DECK", "RECOVER_TO_HAND", "RECOVER_TO_FIELD"):
                     for scopes in atom.scopes_groups:
                         for scope in scopes:
@@ -313,12 +311,12 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                 for other in deck:
                     if other.cname == c.cname:
                         continue
-                    for o_eff in other.ceffects[ROW_MAIN]:
-                        tc_name = get_trigger_condition(o_eff).name if hasattr(get_trigger_condition(o_eff), 'name') else ""
+                    for o_m in other.effect_meta[ROW_MAIN]:
+                        tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
                         if tc_name == sp_event or tc_name == "ON_ANY":
                             # 跟主怪兽段一样的 listener_specificity 过滤
                             from scoring.syn._ti_matching import _get_listener_specificity_discount
-                            tc = getattr(o_eff, 'trigger_constraint', None)
+                            tc = getattr(o_m, 'trigger_constraint', None)
                             discount = _get_listener_specificity_discount(tc_name, tc)
                             if discount >= 0.44:
                                 graph[c.cname].add(other.cname)

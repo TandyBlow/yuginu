@@ -1,5 +1,3 @@
-from model.card import get_trigger_condition
-
 """_lock_deck — 由 acc.py 拆出"""
 
 
@@ -32,16 +30,16 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
     # 2026-08-13 迁移：Type 1 SUMMON_RULE 纯限制无 cost，迁为声明原子后不在 row1；
     # 指名卡依赖已由下方 declaration_names(NAME_REFERENCE) 覆盖。
     required_cards: Set[str] = set()
-    for eff in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(eff) != TriggerCondition.INHERENT_SUMMON:
+    for m in card.effect_meta[ROW_MAIN]:
+        if m.trigger_condition != TriggerCondition.INHERENT_SUMMON:
             continue
-        sr_text = eff.cost_text or ''
+        sr_text = m.cost_text or ''
         # 从「」中提取卡名
         for name in re.findall(r'「([^」]+)」', sr_text):
             if name != card.cname:
                 required_cards.add(name)
         # 从cost scope中提取EXACT_NAME
-        for cost in eff.costs:
+        for cost in m.costs:
             if cost.scope and cost.scope.scope_type == 'EXACT_NAME':
                 if cost.scope.value != card.cname:
                     required_cards.add(cost.scope.value)
@@ -68,12 +66,12 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
 
         # 出场后永久损失风险：检查召唤规则成本中是否涉及"除外"该卡名
         # 2026-08-13 迁移：只查 INHERENT_SUMMON（Type 1 无 cost）。
-        for eff in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(eff) != TriggerCondition.INHERENT_SUMMON:
+        for m in card.effect_meta[ROW_MAIN]:
+            if m.trigger_condition != TriggerCondition.INHERENT_SUMMON:
                 continue
-            if not eff.cost_text:
+            if not m.cost_text:
                 continue
-            if '除外' in eff.cost_text and card_name in eff.cost_text:
+            if '除外' in m.cost_text and card_name in m.cost_text:
                 if count_in_D == 1:
                     slot_cost += 1.5
                 elif count_in_D == 2:

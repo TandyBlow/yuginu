@@ -6,14 +6,14 @@ from database.card_db import TYPE_MONSTER
 from math import comb
 import re
 
-from model.card import Card, Effect, TriggerCondition, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
 from utils import clamp
 
 def _vul_phaseC1(card, opp, profile, ctx, score):
     is_ignition_only = ctx["is_ignition_only"]
     # 7. P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_self_lock = any(
-        lock for e in card.ceffects[ROW_MAIN] for lock in e.self_lock if lock.scope != 'OPPONENT_ONLY'
+        lock for m in card.effect_meta[ROW_MAIN] for lock in m.self_lock if lock.scope != 'OPPONENT_ONLY'
     )
     if not has_self_lock:
         score += 0.3  # 无自肃 = 更灵活，对手更难预测
@@ -49,9 +49,9 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
             stat_vul_penalty += min(0.8, (1500 - defense) / 1500)
 
         # 代破检查：有DESTROY_SUBSTITUTE原子可挡战斗破坏
-        for e in card.ceffects[ROW_MAIN]:
-            if get_trigger_condition(e) == TriggerCondition.PASSIVE_SUBSTITUTE:
-                for a in e.atoms:
+        for m, atoms in iter_effect_groups(card, ROW_MAIN):
+            if get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE:
+                for a in atoms:
                     if a.type and (a.type.startswith("DESTROY_SUBSTITUTE")):
                         stat_vul_penalty *= 0.3
                         break
@@ -91,19 +91,19 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
     protection_atom_prefixes = {"IMMUNE", "DESTROY_SUBSTITUTE", "TRIBUTE_SUBSTITUTE",
                                 "BATTLE_DESTROY_IMMUNE", "EFFECT_DESTROY_IMMUNE",
                                 "TARGET_IMMUNE", "UNAFFECTED", "CANNOT_BE_ATTACK"}
-    for e in card.ceffects[ROW_MAIN]:
-        if get_trigger_condition(e) in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE):
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        if get_trigger_condition(m) in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE):
             has_protection_atom = any(
                 a.type and (a.type.startswith("IMMUNE") or a.type.startswith("DESTROY_SUBSTITUTE")
                            or a.type in protection_atom_prefixes)
-                for a in e.atoms
+                for a in atoms
             )
             has_extra_immunities = bool(card.parameterized_protections)
             if has_protection_atom or has_extra_immunities:
                 # 检测保护是否依赖外部条件
                 protection_conditional = False
                 conditional_fragility = 1.0
-                combined_text = e.condition_text + e.effect_text
+                combined_text = m.condition_text + m.effect_text
 
                 # 检测模式1：装备状态条件——保护以"有「XX」装备"为前提
                 if '有「' in combined_text and '」装备' in combined_text:
@@ -130,14 +130,14 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
                     conditional_fragility = 0.75
 
                 # 检测模式5：trigger_constraint非空（通用条件性保护检测）
-                elif get_trigger_decl(e).trigger_constraint is not None:
+                elif get_trigger_decl(m).trigger_constraint is not None:
                     protection_conditional = True
                     conditional_fragility = 0.60
 
                 if protection_conditional:
                     # 估算保护效果在ICP中的贡献（基于原子base_value）
                     prot_icp_est = sum(
-                        a.base_value for a in e.atoms
+                        a.base_value for a in atoms
                         if a.base_value and (a.type and (a.type.startswith("IMMUNE")
                                           or a.type.startswith("DESTROY_SUBSTITUTE")
                                           or a.type.startswith("TARGET_IMMUNE")
@@ -147,7 +147,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
 
                     # 特殊处理：若C有 EQUIP_TRANSFER 原子，条件可被主动解除
                     has_equip_transfer = any(
-                        a.type == "EQUIP_TRANSFER" for eff in card.ceffects[ROW_MAIN] for a in eff.atoms
+                        a.type == "EQUIP_TRANSFER" for a in all_atoms(card, ROW_MAIN)
                     )
                     if has_equip_transfer:
                         conditional_protection_vul_penalty *= 0.70

@@ -44,8 +44,8 @@ def tribute_accessibility_by_atk_def(card: Card, deck: list[Card]) -> float:
     # 估算所需总ATK+DEF阈值（默认10000，参考万物创世龙示例）
     # 若card有COST_TRIBUTE_THRESHOLD，取其threshold_value
     threshold = 10000  # 默认阈值
-    for eff in card.ceffects[ROW_MAIN]:
-        for cost in eff.costs:
+    for m in card.effect_meta[ROW_MAIN]:
+        for cost in m.costs:
             if cost.type == "COST_TRIBUTE_THRESHOLD" and cost.threshold_converge is not None:
                 threshold = max(threshold, cost.threshold_converge.threshold_value)
     

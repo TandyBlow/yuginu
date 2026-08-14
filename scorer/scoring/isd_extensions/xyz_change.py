@@ -4,7 +4,7 @@ from model.card import get_trigger_condition
 
 from utils import clamp
 
-from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
 from database.card_db import TYPE_XYZ
 import re
 
@@ -65,13 +65,13 @@ def xyz_change_path_bonus(card: Card, deck: list[Card]) -> float:
 
 def counter_atk_estimate(card: Card, deck: list[Card]) -> float:
     has_counter_atk = any(
-        re.search(r'攻击力.*指示物', e.effect_text)
-        for e in card.ceffects[ROW_MAIN]
+        re.search(r'攻击力.*指示物', m.effect_text)
+        for m in card.effect_meta[ROW_MAIN]
     )
     if not has_counter_atk: return 0.0
     # 期望3个指示物 × 典型每指示物300ATK = 900额外ATK
     counter_support = sum(1 for c in deck if any(
-        a.type == 'COUNTER_PLACE' for eff in c.ceffects[ROW_MAIN] for a in eff.atoms
+        a.type == 'COUNTER_PLACE' for _, atoms in iter_effect_groups(c, ROW_MAIN) for a in atoms
     ))
     expected_counters = min(3 + counter_support * 0.5, 6)
     return expected_counters * 0.3  # 每指示物≈0.3 ATK归一化值

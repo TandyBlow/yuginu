@@ -1,11 +1,11 @@
-from model.card import get_trigger_condition, get_trigger_decl
+from model.card import get_trigger_decl
 
 """_cond_detect — 由 acc.py 拆出"""
 
 
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups
 from utils import clamp
 import re
 from ._cond_util import matches_card_type_str
@@ -24,10 +24,10 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
     """
     prerequisites = []
 
-    for effect in C.ceffects[ROW_MAIN]:
+    for m in C.effect_meta[ROW_MAIN]:
         # 类型1：检测GY_HAS_ARCHETYPE_CARDTYPE约束
-        if get_trigger_decl(effect).trigger_constraint:
-            tc = get_trigger_decl(effect).trigger_constraint
+        if get_trigger_decl(m).trigger_constraint:
+            tc = get_trigger_decl(m).trigger_constraint
             if tc.constraint_type == 'GY_HAS_ARCHETYPE_CARDTYPE':
                 if tc.scope:
                     archetype = getattr(tc.scope, 'value', '')
@@ -69,7 +69,7 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
                         })
 
         # 类型2：检测cost中的EXACT_NAME要求（对方需要特定卡在场）
-        for cost_atom in effect.costs:
+        for cost_atom in m.costs:
             if hasattr(cost_atom, 'exact_name_targets'):
                 for target_name in cost_atom.exact_name_targets:
                     matching = [c for c in D if c.cname == target_name]
@@ -98,14 +98,14 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
             TriggerCondition.ON_RITUAL_SUMMON: ('RITUAL_SUMMON', '仪式'),
             TriggerCondition.ON_PENDULUM_SUMMON: ('PENDULUM_SUMMON', '灵摆'),
         }
-        if get_trigger_condition(effect) in event_dependency_map:
-            atom_keyword, _label = event_dependency_map[get_trigger_condition(effect)]
+        if m.trigger_condition in event_dependency_map:
+            atom_keyword, _label = event_dependency_map[m.trigger_condition]
             producers = 0
             for c in D:
                 if c.cname == C.cname:
                     continue
-                for eff2 in c.ceffects[ROW_MAIN]:
-                    for a in eff2.atoms:
+                for m2, atoms2 in iter_effect_groups(c, ROW_MAIN):
+                    for a in atoms2:
                         if a.type and atom_keyword in a.type:
                             producers += 1
                             break

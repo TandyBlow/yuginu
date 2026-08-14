@@ -91,8 +91,8 @@ def _calculate_lock_opportunity_cost(card: Card, deck: List[Card]) -> float:
     对card所有自肃分别计算机会成本后累加。
     """
     total_cost = 0.0
-    for eff in card.ceffects[ROW_MAIN]:
-        for lock in eff.self_lock:
+    for m in card.effect_meta[ROW_MAIN]:
+        for lock in m.self_lock:
             if lock.scope == 'OPPONENT_ONLY':
                 continue
             total_cost += calculate_self_lock_opportunity_cost(

@@ -18,11 +18,11 @@ from ._post_destruct import _check_post_destruct_synergy
 from database.card_db import TYPE_PENDULUM
 
 
-def _accumulate_atoms_icp(effect, card, deck, mults):
+def _accumulate_atoms_icp(meta, atoms, card, deck, mults):
     freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult, self_select_discount, opponent_self_select = mults
     _atoms_total = 0.0
     max_atom_value = 0.0
-    for atom in effect.atoms:
+    for atom in atoms:
         if atom.is_multiplier:
             continue  # 乘数原子（FREQUENCY_RESTRICTION）不进加法聚合，由 freq_mult 整体作用
         base = atom.base_value
@@ -31,7 +31,7 @@ def _accumulate_atoms_icp(effect, card, deck, mults):
         if base == 0.0:
             continue
 
-        quality = _calculate_quality(atom, card, effect)
+        quality = _calculate_quality(atom, card, meta)
         source = _calculate_source(atom)
         if atom.rider == Rider.RIDER_IGNORE_SUMMON_COND:
             base = adjust_ignore_summon_cond_bonus(atom, base, deck)
@@ -143,7 +143,7 @@ def _accumulate_atoms_icp(effect, card, deck, mults):
         if atom.type and atom.type.startswith("SEARCH") and atom.search_precision_multiplier > 0:
             _eff_quality = atom.search_precision_multiplier
         atom_value = base * _eff_quality * source * placement_fd_mult * speed_mult * timing_mult * atom.timing_window_multiplier * tword_mult * freq_mult * mandatory_mult
-        if re.search(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)', effect.condition_text + effect.effect_text):
+        if re.search(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)', meta.condition_text + meta.effect_text):
             atom_value *= 0.80
         # §3.3: 非取对象加成 — 对方自选时从×1.3降为×1.05
         _atom_removal_set = frozenset({'DESTROY', 'BANISH', 'BANISH_FACEDOWN', 'SPIN', 'BOUNCE', 'TRIBUTE', 'SEND_TO_GY', 'DESTROY_MASS', 'BOUNCE_MASS', 'SPIN_TO_BOTTOM'})

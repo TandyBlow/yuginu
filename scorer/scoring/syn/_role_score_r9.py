@@ -3,9 +3,9 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, all_atoms,
 )
 
 
@@ -175,7 +175,7 @@ def _score_r13_r16(card, deck, roles, base):
         has_to_defense_all = any(
             a.type in ("CHANGE_BATTLE_POSITION", "BATTLE_POSITION_CHANGE")
             and a.sub_type and "TO_DEFENSE_OPPONENT_ALL" in a.sub_type.upper()
-            for e in card.ceffects[ROW_MAIN] for a in e.atoms
+            for a in all_atoms(card, ROW_MAIN)
         )
         if has_to_defense_all:
             base_bonus_raw = 2.5

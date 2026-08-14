@@ -5,7 +5,7 @@ from model.card import get_trigger_condition
 from math import comb
 import re
 
-from model.card import Card, Effect, TriggerCondition, declaration_payload, ROW_MAIN
+from model.card import Card, Effect, TriggerCondition, declaration_payload, ROW_MAIN, iter_effect_groups, all_atoms
 from utils import clamp
 
 from ._common import _profile_opponent
@@ -21,8 +21,8 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
     departure_predictability = 1.0
 
     # 扫描C的效果，检测自身回手/送墓/除外模式
-    for effect in card.ceffects[ROW_MAIN]:
-        effect_text = getattr(effect, 'effect_text', '') or ''
+    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        effect_text = getattr(m, 'effect_text', '') or ''
 
         # 模式1：结束阶段回手（灵魂怪兽/Spirit-like）
         if re.search(r'(?:结束阶段|エンドフェイズ).*(?:这张卡|此卡).*(?:回到持有者手卡|返回手卡)', effect_text):
@@ -32,8 +32,8 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
             break
 
         # 模式2：自身作为cost解放（出场后自毁型）
-        if get_trigger_condition(effect) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
-            for a in effect.atoms:
+        if get_trigger_condition(m) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
+            for a in atoms:
                 if a.type in ("DESTROY", "DESTROY_MASS"):
                     target_own = getattr(a, 'target_owner', None)
                     if target_own == 'OWN':
@@ -71,10 +71,9 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
     # 1. 离场后是否有"死后遗产"（如衍生物）→ 降低时间脆弱性
     if departure_timing == "END_PHASE":
         token_value_sum = 0.0
-        for effect in card.ceffects[ROW_MAIN]:
-            for atom in effect.atoms:
-                if atom.type == "SS_TOKEN":
-                    token_value_sum += getattr(atom, 'base_value', 1.3)
+        for atom in all_atoms(card, ROW_MAIN):
+            if atom.type == "SS_TOKEN":
+                token_value_sum += getattr(atom, 'base_value', 1.3)
         if token_value_sum > 0:
             discount = max(0.4, 1.0 - token_value_sum / 5.0)
             wait_strategy_value *= discount
@@ -163,18 +162,18 @@ def _calc_pendulum_matchup_factor(card: Card, opp: list[Card]) -> float | None:
 
     # (b) 灵摆离场去额外→免疫墓地除外/封印
     has_gy_hate = any(
-        ("墓地" in (e.effect_text + e.condition_text) and
-         ("除外" in e.effect_text or "不能" in e.effect_text))
-        for c in opp for e in c.ceffects[ROW_MAIN]
+        ("墓地" in (m.effect_text + m.condition_text) and
+         ("除外" in m.effect_text or "不能" in m.effect_text))
+        for c in opp for m in c.effect_meta[ROW_MAIN]
     )
     if has_gy_hate:
         factor += 0.05  # 额外免疫溢价
 
     # (c) 灵摆召唤场面爆发→对手有"增殖的G"类手坑
     has_maxx_c_like = any(
-        "抽" in (e.effect_text + e.condition_text) and
-        "特殊召唤" in (e.effect_text + e.condition_text)
-        for c in opp for e in c.ceffects[ROW_MAIN] if e.spell_speed >= 2
+        "抽" in (m.effect_text + m.condition_text) and
+        "特殊召唤" in (m.effect_text + m.condition_text)
+        for c in opp for m in c.effect_meta[ROW_MAIN] if m.spell_speed >= 2
     )
     if has_maxx_c_like:
         factor -= 0.10  # 对手有召唤响应型手坑→额外惩罚

@@ -3,20 +3,20 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, iter_effect_groups,
 )
 
 
 from ._cost_ti_locations import get_cost_target_location, extract_target_card_info_from_cost, effect_uses_location_as_source, scope_matches_target_card, get_scope_locations
 from ._ti_matching import get_effect_value
 
-def estimate_expected_targets(effect, location, deck):
+def estimate_expected_targets(atoms, location, deck):
     """估算D中满足effect的scope且在指定位置存在的卡的期望数量（spec P54-FIX-2）
 
     Args:
-        effect: Effect对象
+        atoms: 效果的原子列表（去 Effect 包装后由调用方传入）
         location: str（如"GY" / "BANISH"）
         deck: List[Card]
 
@@ -35,7 +35,7 @@ def estimate_expected_targets(effect, location, deck):
             'card_type': c.card_type_name,
         }
         # 检查effect的scope（取第一个有效scope组）
-        for atom in effect.atoms:
+        for atom in atoms:
             scopes = getattr(atom, 'scopes_groups', [])
             for group in scopes:
                 if all(scope_matches_target_card([sc], info) for sc in group):
@@ -48,13 +48,13 @@ def estimate_expected_targets(effect, location, deck):
     return max(1, len(target_info_list) / 3.0)
 
 
-def calculate_reachability_for_target(card, target_location, effect):
+def calculate_reachability_for_target(card, target_location, atoms):
     """计算C的cost使目标卡到达指定位置后，effect能利用该目标的可达性
 
     Args:
         card: 卡C
         target_location: str
-        effect: D中卡的效果
+        atoms: D中卡的效果原子列表（去 Effect 包装后由调用方传入）
 
     Returns:
         float: 可达性因子 ∈ [0, 1]
@@ -66,7 +66,7 @@ def calculate_reachability_for_target(card, target_location, effect):
     if target_location.upper() == "BANISH":
         reachability = 0.65
     # 若effect有source_locations限定，验证
-    for atom in effect.atoms:
+    for atom in atoms:
         src_locs = getattr(atom, 'source_locations', None)
         if src_locs and target_location.upper() not in {s.upper() for s in src_locs}:
             return 0.0  # effect不能操作该位置
@@ -97,8 +97,8 @@ def calculate_active_utilization_synergy(card, deck):
     if not deck:
         return 0.0
 
-    for eff in card.ceffects[ROW_MAIN]:
-        for cost in eff.costs:
+    for m in card.effect_meta[ROW_MAIN]:
+        for cost in m.costs:
             # 1. 确定cost产生的"可利用目标"的位置
             target_location = get_cost_target_location(cost)
             target_card_info = extract_target_card_info_from_cost(cost, card)
@@ -107,14 +107,14 @@ def calculate_active_utilization_synergy(card, deck):
             for other in deck:
                 if other.cname == card.cname:
                     continue
-                for o_eff in other.ceffects[ROW_MAIN]:
+                for _, o_atoms in iter_effect_groups(other, ROW_MAIN):
                     # 检测X是否有以该位置为source_location的效果
-                    if not effect_uses_location_as_source(o_eff, target_location):
+                    if not effect_uses_location_as_source(o_atoms, target_location):
                         continue
 
                     # 检查effect scope是否匹配C被移动的卡
                     effect_scope_ok = False
-                    for atom in o_eff.atoms:
+                    for atom in o_atoms:
                         scopes = getattr(atom, 'scopes_groups', [])
                         for group in scopes:
                             if scope_matches_target_card(group, target_card_info):
@@ -126,14 +126,14 @@ def calculate_active_utilization_synergy(card, deck):
                         continue
 
                     # C的cost为X的效果贡献了1个额外目标
-                    N_expected = estimate_expected_targets(o_eff, target_location, deck)
+                    N_expected = estimate_expected_targets(o_atoms, target_location, deck)
                     if N_expected > 0:
                         # 用get_effect_value估算效果价值（复用现有函数）
-                        atom_val = get_effect_value(other, o_eff)
+                        atom_val = get_effect_value(other, o_atoms)
                         # C的贡献 = X效果价值的1/N（每增加一个目标，边际价值递减）
                         contribution = atom_val / N_expected
                         contribution *= calculate_reachability_for_target(
-                            card, target_location, o_eff
+                            card, target_location, o_atoms
                         )
                         active_util_score += contribution * 0.25  # 主动利用折扣
                         break  # 每个other只计一次

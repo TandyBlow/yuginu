@@ -5,9 +5,9 @@ from model.card import get_trigger_condition
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, Effect, TriggerCondition, AtomEffect, ROW_MAIN,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    TargetType, TimingWord, iter_effect_groups,
 
 )
 
@@ -28,8 +28,8 @@ def get_cost_ti_events(card: Card) -> List[CostEvent]:
         CostEvent列表（各CostAtom预建的triggers_ti_events的展平集合）
     """
     events: List[CostEvent] = []
-    for eff in card.ceffects[ROW_MAIN]:
-        for cost in eff.costs:
+    for m in card.effect_meta[ROW_MAIN]:
+        for cost in m.costs:
             if cost.triggers_ti_events:
                 events.extend(cost.triggers_ti_events)
     return events
@@ -68,8 +68,8 @@ def calculate_cost_ti_score(card: Card, deck: List[Card]) -> float:
     # 2. 从cost事件中收集唯一的事件类型（含scope参数）
     #    构建cost_event_type → (event_params, source_cost)映射
     event_type_to_info = {}
-    for eff in card.ceffects[ROW_MAIN]:
-        for cost in eff.costs:
+    for m in card.effect_meta[ROW_MAIN]:
+        for cost in m.costs:
             if not cost.triggers_ti_events:
                 continue
             for ce in cost.triggers_ti_events:
@@ -93,24 +93,24 @@ def calculate_cost_ti_score(card: Card, deck: List[Card]) -> float:
         for other in deck:
             if other == card:
                 continue
-            for o_eff in other.ceffects[ROW_MAIN]:
+            for m_o, o_atoms in iter_effect_groups(other, ROW_MAIN):
                 # 检查X的trigger_condition是否匹配cost_event_type
                 if not trigger_matches_cost_event(
-                    get_trigger_condition(o_eff), cost_event_type, event_params
+                    get_trigger_condition(m_o), cost_event_type, event_params
                 ):
                     continue
 
                 # 检查X的触发约束是否被cost违反
                 if violates_cost_event_constraint(
-                    getattr(o_eff, 'trigger_constraint', None), cost
+                    getattr(m_o, 'trigger_constraint', None), cost
                 ):
                     continue
 
                 # 估算触发价值（复用get_effect_value）
-                triggered_value = get_effect_value(other, o_eff)
+                triggered_value = get_effect_value(other, o_atoms)
 
                 # trigger_prob: spec对齐—调用get_trigger_probability估算触发概率
-                trigger_prob = get_trigger_probability('', o_eff)
+                trigger_prob = get_trigger_probability('', m_o)
 
                 # 传导效率公式：chain_efficiency += triggered_value × trigger_prob × 0.35（spec §2.4.2）
                 cost_ti_score += triggered_value * trigger_prob * 0.35
