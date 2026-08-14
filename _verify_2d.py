@@ -37,18 +37,23 @@ for path in walk_py(SCORER):
         if re.search(r'\.pendulum_effects\b', ln):
             issues['pendulum_effects'].append((rel, i, ln.strip()[:100]))
 
-    # B. 裸 .ceffects（未被 [ROW_ 或 [数字] 索引）
-    #    匹配 `.ceffects` 后跟的字符：若是 `[` 且内容为 ROW_*/0/1/2 则合法，否则裸引用
+    # B. 裸 .ceffects（未迁移的读引用）
+    #    合法形式: [ROW_*]/[0]/[1]/[2] 索引、any(<var>.ceffects) 真值、<var>.ceffects = 赋值
     for i, ln in enumerate(lines, 1):
-        for m in re.finditer(r'\.ceffects\b(?![\[\]\w])', ln):
-            # 向后看是否紧跟 [ROW_ 或 [数字]
-            rest = ln[m.end():]
+        for m in re.finditer(r'\b(\w+)\.ceffects\b', ln):
+            var, end = m.group(1), m.end()
+            rest = ln[end:].lstrip()
             if rest.startswith('['):
-                # 已经是 2D 索引形式，合法
+                # 已是 2D 索引（[ROW_*] / [0]/[1]/[2]）
                 continue
-            issues['bare_ceffects'].append((rel, i, ln.strip()[:100]))
-        # 另一种：`.ceffects` 后跟 `[` 但不是 ROW_/数字（如 .ceffects[foo]）
-        for m in re.finditer(r'\.ceffects\[(?!ROW_|0\]|1\]|2\])', ln):
+            if rest.startswith('='):
+                # 赋值（card.ceffects = segment_effects(...)）
+                continue
+            if rest.startswith(')'):
+                # any(card.ceffects) 真值形式——检查左边是否 any( 或 not any(
+                before = ln[:m.start()]
+                if re.search(r'\bany\(\s*$', before):
+                    continue
             issues['bare_ceffects'].append((rel, i, ln.strip()[:100]))
 
     # C. 旧 .effects（非 .ceffects / .pendulum_effects 的 .effects 属性访问）

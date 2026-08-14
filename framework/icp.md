@@ -595,6 +595,8 @@ opponent_zone_preference = {
 | EQUIPMENT_CAP | 卡级声明·装备上限 | 声明原子（不入 ICP） |
 | MATERIAL_REQUIREMENT | 卡级声明·素材要求（payload=MaterialRequirement，供 ISD/SYN/ACC 显式消费） | 声明原子（不入 ICP） |
 
+> **声明原子提取范围**（2026-08-13 补设计）：`extract_declaration_atoms(card)` 扫描**主文本（card.cdesc）+ 灵摆文本（card.cpend）**，卡级声明覆盖整张卡。灵摆效果文本里的声明（如"这张卡不能特殊召唤"写在灵摆段）同样被提取为声明原子进 ceffects[0]。此前实现只扫主文本 cdesc，未覆盖灵摆文本。
+
 ##### A. DRAW（抽卡）
 
 判定边界：从**卡组**将卡**不经过指定**地加入手卡。区别于"检索"（指定范围）、"翻看后加入"（先翻看再选择）。
@@ -3221,7 +3223,7 @@ def model_and_cost_targets(cost_text, C):
 | **COST_BANISH_SELF_FROM_GY** | **-1.5** | **P49-FIX-6·从墓地除外自身**：将自身从墓地除外作为费用。卡在墓地属于"死资源"（已离场、不再占用场上卡位），从墓地除外的机会成本远低于从场上除外——不需要通召权、不需要出场保护、不存在"出场后立即牺牲"的隐性亏损。基准值-1.5（约为FIELD版本的一半）。适用条件：cost_text含"把这张卡除外"且(activation_source=GY 或 condition_text含"这张卡在墓地存在的状态" 或 trigger_condition∈{CONDITIONAL_IGNITION_FROM_GY})。
 > **P49-FIX-6·位置转移价值建模**：若C从GY除外后进入除外区，且：(a) D中存在可从除外区回收/利用"淘气仙星"字段卡的卡→cost扣分额外+0.3修正（除外不是终点，而是中转站）；(b) C自身有ON_BANISHED触发效果→cost扣分额外+0.5修正（除外自身同时触发自身正面效果，形成自洽闭环）。若(a)(b)同时满足→取max修正值（不叠加，因为两者代表同一逻辑的不同侧面） |
 | COST_BANISH_DECK_TOP | -1.5 | 里侧除外卡组上方X张 |
-| **COST_BANISH_FROM_DECK_NAMED** | **-3.5** | **（P50新增·FIX-8）从卡组将指定卡名的卡表侧除外**：与COST_BANISH_DECK_TOP（-1.5，里侧随机除外未知卡）本质不同：(1) 表侧除外（卡仍是"可见"的，可被检索/追踪）；(2) 指定卡名（确定性地失去一张特定卡，损失是确定的而非期望的）；(3) 若D中仅投入1张该卡名→永久损失此资源。base_cost=-3.5（比COST_BANISH_DECK_TOP的-1.5更重，比COST_SEND_SELF_TO_GY的-2.5更重，因为除外比送墓更不可逆，且从卡组直接除外比从场上送墓更隐蔽地消耗资源）。若D中投入≥3张该卡名→cost折扣至-2.0（仍有备份可检索）。此成本也适用于SUMMON_RULE中的资源消耗（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"），通过named_card_summon_cost参与ICP和EFF计算（见§3.4、§7 P50-FIX-4）。提取正则：`从(?:手卡·卡组|卡组)把(\d+)只「([^」]+)」除外`——数量默认为1，卡名从「」提取。在§4.6 deckbuilding_constraints中与此成本联动评估卡组建设约束 |
+| **COST_BANISH_FROM_DECK_NAMED** | **-3.5** | **（P50新增·FIX-8）从卡组将指定卡名的卡表侧除外**：与COST_BANISH_DECK_TOP（-1.5，里侧随机除外未知卡）本质不同：(1) 表侧除外（卡仍是"可见"的，可被检索/追踪）；(2) 指定卡名（确定性地失去一张特定卡，损失是确定的而非期望的）；(3) 若D中仅投入1张该卡名→永久损失此资源。base_cost=-3.5（比COST_BANISH_DECK_TOP的-1.5更重，比COST_SEND_SELF_TO_GY的-2.5更重，因为除外比送墓更不可逆，且从卡组直接除外比从场上送墓更隐蔽地消耗资源）。若D中投入≥3张该卡名→cost折扣至-2.0（仍有备份可检索）。此成本适用于 INHERENT_SUMMON（Type 2 固有自召）中的资源消耗（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"，2026-08-13 迁移：原写 SUMMON_RULE，Type 1 纯限制无 cost），通过named_card_summon_cost参与ICP和EFF计算（见§3.4、§7 P50-FIX-4）。提取正则：`从(?:手卡·卡组|卡组)把(\d+)只「([^」]+)」除外`——数量默认为1，卡名从「」提取。在§4.6 deckbuilding_constraints中与此成本联动评估卡组建设约束 |
 | COST_RETURN_TO_DECK | -1.5 | 回卡组1张 |
 | COST_LP | -0.5 / 1000 LP | 支付基本分 |
 | COST_SELF_LP_HALF | -4.0 | LP 减半 |
@@ -3770,7 +3772,7 @@ for each cost_atom in parsed_C.effects[*].costs:
 
 **排除规则**：
 - FLOATING 效果（FLOAT_*）的原子不参与 Σ(atom.value × ...) 求和，仅通过 `floating_score` 路径贡献
-- SUMMON_RULE 效果完全跳过，不参与 ICP 任何部分
+- **SUMMON_RULE（Type 1）不进 ICP**：2026-08-13 迁移后，SUMMON_RULE 是 ceffects[0] 声明原子（`CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD`），parser 不再生成 row1 效果，故 ICP 效果循环天然不含它，无需排除规则；其"禁止替代出场路径"约束由 ISD 读声明原子消费
 
 **equipment_synergy_bonus（装备-免疫负向转化联动·P29新增·缺口3补充）**：
 当 C 同时满足以下两个条件时，说明 C 可将一张对大多数怪兽有害的装备卡转化为对自身的纯增益：
@@ -4947,9 +4949,9 @@ cost_effective = -11.2 × 1.25 × 1.0 × 0.68 = -9.52（availability_factor 直�
 | 典型场景 | 仪式召唤素材凑星 | "直到满足条件X为止"型出场条件 |
 | 典型卡片 | 仪式怪兽、巳剑之勾玉 | 万物创世龙、究极封印神 艾克佐迪奥斯 |
 
-**在SUMMON_RULE中的应用**：
+**在INHERENT_SUMMON中的应用**（2026-08-13 迁移：原写 SUMMON_RULE，但含资源成本/cost 的召唤句属 Type 2 INHERENT_SUMMON，Type 1 SUMMON_RULE 纯限制声明无 cost）：
 
-当SUMMON_RULE的cost部分匹配COST_TRIBUTE_THRESHOLD模式时：
+当INHERENT_SUMMON的cost部分匹配COST_TRIBUTE_THRESHOLD模式时：
 1. cost被提取为CostAtom(type=COST_TRIBUTE_THRESHOLD, threshold_converge_info=...)
 2. ICP中：cost_effective参与cost_atom扣分（负贡献）
 3. EFF中：cost_actual参与raw_cost总和（分母增大，EFF降低）

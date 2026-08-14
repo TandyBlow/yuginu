@@ -46,7 +46,7 @@ CREATE TABLE texts (
     id INTEGER,                   -- 卡号
     name TEXT,                    -- 卡名
     desc TEXT,                    -- 效果文本
-    str1 TEXT,                    -- 灵摆效果文本（仅灵摆怪兽）
+    str1 TEXT,                    -- 灵摆效果文本（标准库 schema）；⚠ 本项目实际 cards.cdb 为效果标签列（"特殊召唤"/"发动"等短词），0/370 灵摆卡含①-⑳编号→不可信，真源在 desc 内嵌段
     str2 TEXT,                    -- P效果补充
     str3 TEXT,
     str4 TEXT,

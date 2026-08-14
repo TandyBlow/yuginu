@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """card_inspector_gui.py — 随机抽卡解析检视器
 
-按钮 → 从 cards.cdb 随机抽一张卡 → segment_effects 全量解析 →
+按钮 → 从 cards.cdb 随机抽一张卡 → segment_card 全量解析 →
 卡片信息 / 原始文本 / 效果解析 / 剥离产物 四块展示。
 
 打包: pyinstaller --onefile --windowed --name card_inspector \
@@ -23,7 +23,7 @@ STRINGS_PATH = os.path.join(BASE_DIR, 'strings.conf')
 TOKEN_BIT = 0x4000
 
 from database.card_db import CardDatabase, TYPE_TUNER, TYPE_GEMINI, TYPE_SPIRIT, TYPE_FLIP, TYPE_TOON, TYPE_UNION, TYPE_TRAP_MONSTER
-from parser.text_parser import segment_effects
+from parser.text_parser import segment_card
 from model.card import declaration_names, declaration_first_name, has_declaration, declaration_pairs, declaration_payload, material_requirement
 
 _db = None
@@ -185,7 +185,7 @@ def random_card_digest() -> dict:
     card = _db.get_card(cid)
     if card is None:
         raise RuntimeError(f"卡 {cid} 加载失败")
-    card.effects = segment_effects(card)
+    card.effects = segment_card(card)
     return {"id": cid, "name": card.name, "blocks": digest_card(card)}
 
 

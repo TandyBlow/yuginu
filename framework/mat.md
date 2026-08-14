@@ -2,6 +2,10 @@
 
 > 来源：原文档对应章节。编号修复见各 Task。
 
+> **2026-08-11 表示说明**：本文中 `C.trigger_condition` / `trigger_constraint` 等字段名均指效果的触发条件，
+> 代码中已迁移为 `TRIGGER_<NAME>` 原子（`Effect.atoms`，payload `TriggerDecl`），经 `get_trigger_condition` /
+> `get_trigger_decl` 读取。语义不变。
+
 ## 目录
 
 - [六、D₄：对局相性（Matchup, MAT）](#六d₄对局相性matchup-mat)

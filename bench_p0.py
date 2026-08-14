@@ -6,7 +6,7 @@ if sys.stdout.encoding != 'utf-8':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 from database.card_db import CardDatabase
-from parser.text_parser import segment_effects
+from parser.text_parser import segment_card
 from scoring.aggregator import score_deck
 
 db = CardDatabase(
@@ -41,7 +41,7 @@ def load_ydk(path):
             missing.append(cid)
             continue
         try:
-            card.effects = segment_effects(card)
+            card.effects = segment_card(card)
         except Exception as e:
             print(f"    解析失败 id={cid} {getattr(card,'name','?')}: {e}")
             card.effects = []
@@ -53,7 +53,7 @@ def load_ydk(path):
 for name, path in DECKS:
     print(f"=== {name} ({path}) ===")
     deck = load_ydk(path)
-    result = score_deck(deck, enable_combo_search=False)
+    result = score_deck(deck)
     cards = result['cards']
     n_eff0 = sum(1 for c in deck if not c.effects)
     print(f"  {result['card_count']} cards (无effect解析: {n_eff0})")

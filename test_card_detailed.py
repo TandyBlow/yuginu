@@ -3,7 +3,7 @@ import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'scorer'))
 
 from database.card_db import CardDatabase
-from parser.text_parser import segment_effects
+from parser.text_parser import segment_card
 
 BASE = os.path.dirname(__file__)
 db = CardDatabase(
@@ -11,7 +11,7 @@ db = CardDatabase(
     os.path.join(BASE, 'strings.conf')
 )
 card = db.get_card(365213)
-effects = segment_effects(card)[1]  # 行1=主要效果（2026-08-11 ceffects 二维化）
+effects = segment_card(card)[1]  # 行1=主要效果（2026-08-11 ceffects 二维化）
 
 for e in effects:
     print(f"Effect {e.id}:")

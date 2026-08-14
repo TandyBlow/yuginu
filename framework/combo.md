@@ -195,10 +195,8 @@ def score_card(C, deck_D, opponent_deck_O=None):
     parsed_D = [parse_card_text(c) for c in deck_D]
     parsed_O = [parse_card_text(c) for c in opponent_deck_O] if opponent_deck_O else None
     
-    # Step 0.5: 过滤SUMMON_RULE效果（不参与ICP计分，仅在ISD中使用）
-    for effect in parsed_C.effects:
-        if effect.trigger_condition == SUMMON_RULE:
-            effect.atoms = []  # 清空原子效果，不参与ICP
+    # Step 0.5: （2026-08-13 迁移删除）SUMMON_RULE 已为 ceffects[0] 声明原子，
+    # parser 不再生成 row1 SUMMON_RULE 效果，此处过滤/清空原子不再需要。
     
     # Step 1: 提取原子效果
     atoms_C = extract_atoms(parsed_C)
@@ -541,6 +539,8 @@ def combo_bonus_for_card(
     return clamp(bonus, 0.0, 2.0)  # combo bonus上限2.0
 ```
 
+> **2026-08-14 移除**：`combo_bonus_for_card` 不再被 `score_card` / `calculate_syn` 调用——combo 路径搜索已退出打分流程（§5.7 SYN 聚合不再含 combo_bonus）。`search_combos` / `ComboSearchResult` 整套保留为离线分析工具，不喂逐卡 SYN。
+
 ---
 
 
@@ -574,10 +574,7 @@ def score_card(C: Card, deck_D: list[Card], opponent_deck_O: Optional[list[Card]
     # Step 0: 解析（假设Card已从数据库加载并解析）
     # parsed_C = C  (Card对象已含所有解析信息)
     
-    # Step 1: 过滤SUMMON_RULE效果
-    for effect in C.effects:
-        if effect.trigger_condition == "SUMMON_RULE":
-            effect.atoms = []
+    # Step 1: （2026-08-13 迁移删除）SUMMON_RULE 已为 ceffects[0] 声明原子，不再有 row1 效果需过滤。
     
     # Step 2: 计算D₁ (ICP) - 无跨卡依赖，可直接算
     icp_raw = calculate_icp_raw_contribution(C)

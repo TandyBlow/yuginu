@@ -10,7 +10,7 @@ if sys.stdout.encoding != 'utf-8':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 from database.card_db import CardDatabase, TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
-from parser.text_parser import segment_effects
+from parser.text_parser import segment_card
 from scoring.aggregator import score_deck
 
 db = CardDatabase(os.path.join(os.path.dirname(__file__), 'cards.cdb'),
@@ -23,7 +23,7 @@ def load_and_score(ids):
         if c is None:
             continue
         try:
-            c.ceffects = segment_effects(c)
+            c.ceffects = segment_card(c)
         except Exception:
             continue
         deck.append(c)

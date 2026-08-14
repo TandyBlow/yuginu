@@ -16,6 +16,10 @@
 
 框架在 §2.4、§2.4.1、§2.4.0.2、§2.4.0.3、§3.3 等多处零散描述 timing_window_multiplier。以下为完整汇总，可直接作为代码中的查找表：
 
+> **2026-08-11 表示说明**：表中 key 为 `TriggerCondition` 枚举名。代码中效果的触发条件已迁移为
+> `TRIGGER_<NAME>` 原子（`Effect.atoms`），消费方经 `get_trigger_condition(eff).name` 取得枚举名
+> 后查本表——表与 key 均零改动，仅读取入口从字段变为原子。
+
 > **Phase B 裁决（WP-2·timing_window 唯一化）**：本表为陈旧汇总，曾混用 PHASE_SURVIVAL 值（如 ON_END_PHASE=0.75 实为阶段存活概率）。权威值以代码 `TIMING_WINDOW`（`probability_tables/timing.py`）为准，与 icp.md §3.3 主干表一致。下表为代码现行值。
 
 ```python

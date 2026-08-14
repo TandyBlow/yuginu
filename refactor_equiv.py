@@ -7,7 +7,7 @@
 
 原理:
   取固定多样化样本 (~120张, 覆盖怪/魔/陷/仪式/融合/同调/超量/连接/灵摆),
-  每张新鲜加载 + segment_effects, 复刻 score_card 前奏 (SUMMON_RULE 过滤 +
+  每张新鲜加载 + segment_card, 复刻 score_card 前奏 (SUMMON_RULE 过滤 +
   recompute_deckbuilding/gameplay), 然后直接调用五维函数捕获【全精度】
   icp/acc/syn/mat/eff + roles, 序列化为稳定 JSON。
   重构前后指纹逐字段相同 = 零行为变更。
@@ -23,8 +23,9 @@ if sys.stdout.encoding != 'utf-8':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 from database.card_db import CardDatabase, determine_monster_type, TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
-from parser.text_parser import segment_effects
-from model.card import TriggerCondition, ROW_MAIN
+from parser.text_parser import segment_card
+
+from model.card import get_trigger_condition, TriggerCondition, ROW_MAIN
 from scoring.icp import (calculate_icp, recompute_deckbuilding_availability_from_deck,
                          recompute_gameplay_availability_for_named_costs)
 from scoring.acc import calculate_acc
@@ -71,7 +72,7 @@ def select_sample(db):
 def score_one(card, deck, opponent):
     """复刻 aggregator.score_card 的前奏, 捕获五维全精度原值。card 必须是新鲜对象。"""
     for effect in card.ceffects[ROW_MAIN]:
-        if effect.trigger_condition == TriggerCondition.SUMMON_RULE:
+        if get_trigger_condition(effect) == TriggerCondition.SUMMON_RULE:
             effect.atoms = []
     recompute_deckbuilding_availability_from_deck(card, deck)
     recompute_gameplay_availability_for_named_costs(card)
@@ -134,7 +135,7 @@ def build(db):
         c = db.get_card(cid)
         if c is None:
             continue
-        c.ceffects = segment_effects(c)
+        c.ceffects = segment_card(c)
         deck.append(c)
     opponent = None  # 无对手: MAT 返回None, 绕过 _calc_vul 的既存 a.value bug (mat.py:771)
     cards = {}

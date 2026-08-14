@@ -127,7 +127,7 @@ def build_anomaly_fix_prompt(
 
     anomaly_labels = {
         "ANOMALY_NO_EFFECTS_PARSED": (
-            "The card has non-empty effect text, but segment_effects() returned zero Effect objects. "
+            "The card has non-empty effect text, but segment_card() returned zero Effect objects. "
             "This means the parser failed to recognize the card's effect structure. "
             "Common causes: (a) text is flavor/lore only (no actual game effect), "
             "(b) very short text like '由「XX」的效果特殊召唤' has no trigger pattern match, "
@@ -503,7 +503,7 @@ def compute_icp_for_card(card_id: int) -> tuple:
     ok=False, anomaly_info=str  → exception thrown (triggers pi fix)
     """
     from database.card_db import CardDatabase
-    from parser.text_parser import segment_effects
+    from parser.text_parser import segment_card
     from scoring.icp import calculate_icp
 
     db = CardDatabase(CDB_PATH, STRINGS_PATH)
@@ -516,7 +516,7 @@ def compute_icp_for_card(card_id: int) -> tuple:
 
     # --- Step 1: Parse effects ---
     try:
-        card.effects = segment_effects(card)
+        card.effects = segment_card(card)
     except Exception as e:
         exc_type = type(e).__name__
         exc_msg = str(e)[:500]
@@ -535,7 +535,7 @@ def compute_icp_for_card(card_id: int) -> tuple:
             pass
         else:
             anomaly = (f"ANOMALY_NO_EFFECTS_PARSED|card has {len(effect_text)} chars of effect text "
-                       f"but segment_effects returned 0 effects|"
+                       f"but segment_card returned 0 effects|"
                        f"{card_name}|{effect_text[:2000]}")
             return True, 0.0, anomaly
 

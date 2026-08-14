@@ -934,10 +934,10 @@ PASSIVE_META_GRANT的spell_speed=0（不进入连锁），timing_window=1.0（�
 | AUTO_APPLY_FLAG_THEN_TRIGGER | "被送去墓地的回合的结束阶段才能发动" / "被[事件X]的回合的[阶段Y]才能发动" | **复合/延迟触发**：一级事件（送墓）标记卡片状态，在当回合特定阶段延迟触发二级效果。需要两个条件同时满足：（1）一级事件已发生；（2）特定阶段已到达。实现为 CompoundTrigger（见下文） |
 | PENDULUM_SCALE_PASSIVE | 灵摆效果文本中无"发动"关键词、无触发条件、且在灵摆区持续适用的效果（如"自己不是X属性怪兽不能灵摆召唤"） | **灵摆区持续规则效果**：只要该卡在灵摆区存在就持续适用的规则/自肃效果，不进入连锁、无需发动声明。区别于 PASSIVE（怪兽区），此效果的作用域是灵摆区。spell_speed = 0（不适用spell_speed体系），timing_word = N/A。在 §3.2.1 H1.1 中，此类型的自肃效果使用 pendulum_scale_lock 模型单独计分 |
 | UNKNOWN | 文本不含任何已知触发条件模式、无 PASSIVE、无 IGNITION、无 ON_* 模式匹配，且非 USE_RESTRICTION / SUMMON_RULE / NAME_TREATED_AS_* 等非效果性声明（P37新增） | **无法解析的回退类型**：此枚举作为 trigger_condition 的最保守回退。触发条件判定流程中，若所有已知模式均未命中，则 fallback 到此类型。触发场景包括：(1) 通常怪兽的风味文本（如"用神圣之力守护弱者..."不含任何触发词）→ 不创建无效 Effect；(2) 极罕见的OCG文本格式变体未被现有正则覆盖 → 标记为 UNKNOWN 保留人工审查；(3) 结构化解析失败的非效果性文本。在 ICP 计分中：若 monster_type==NORMAL → 跳过此 Effect（风味文本是正常现象，不需要纠正）；若 monster_type!=NORMAL → 该 Effect 的 ICP 贡献为 0（保守处理，避免虚构效果价值）。此枚举的引入修复了"风味文本被错误当作空 Effect 处理"的缺口——此前无回退枚举，trigger_condition 判定无明确输出，可能导致空 Effect 的 frequency_restriction 被错误传入其他子系统 |
-| USE_RESTRICTION | "把这张卡作为同调素材的场合，不是[约束]的同调召唤不能使用" / "这张卡不能作为[同调/链接/超量/融合]素材" | **使用方式限制**：怪兽自身的素材使用约束，限制该卡能/不能参与哪种召唤、被用于什么用途。非触发条件、非自肃（不限制玩家整回合行为），而是该卡自身的使用规则。spell_speed = N/A（不进入连锁）。在 §4.3 自肃体系中使用专门的 use_restriction_penalty 建模 |
+| USE_RESTRICTION | "把这张卡作为同调素材的场合，不是[约束]的同调召唤不能使用" / "这张卡不能作为[同调/链接/超量/融合]素材" | **使用方式限制（卡级声明原子，2026-08-13 迁移）**：怪兽自身的素材使用约束，限制该卡能/不能参与哪种召唤、被用于什么用途。非触发条件、非自肃（不限制玩家整回合行为），而是该卡自身的使用规则。**仅作为声明原子（ceffects[0]，`USE_RESTRICTION`）存在**，不生成 row1 效果；payload=`UseRestriction{text, duration}`，text 剥离前导条件从句。在 §4.3 自肃体系中使用专门的 use_restriction_penalty 建模（读声明原子） |
 | USE_FACILITATION | "这张卡可以作为[数字]只的数量解放" / "这张卡可以当作[数字]只的祭品"（P24新增·G11） / "可以把这张卡当作调整以外的怪兽使用"（P27新增·GAP-2） | **使用方式增益**（P24新增·M2·P27扩展·GAP-2）：怪兽自身带有的被动召唤便利性。两种子类型：(1) **祭品倍化**：该卡被用作上级召唤/仪式召唤/融合召唤素材时，可以作为**多隻**的等效素材对待——映射为 TRIBUTE_SUBSTITUTE_DOUBLE 原子（base_value=1.2，见 §3.2.1 U）；(2) **素材角色翻转**（P27新增）：在同调召唤时，该卡可以临时放弃其 Tuner 身份，充当非调整素材使用——映射为 MATERIAL_ROLE_FLEX 原子（base_value=1.3，见 §3.2.1 V）。这是 USE_RESTRICTION 的镜像概念（正面增益 vs 负面限制）。spell_speed = 0（不进入连锁，自动适用），timing_word = N/A。提取正则：(1) `这张卡可以作为(\d+)只的(数量解放|解放|祭品)` / `这张卡可以当作(\d+)只(的)?(祭品|解放)`；(2) P27新增：`(可以)?把这张卡当作调整(以外)?的怪兽使用` / `(可以)?当作(调整|非调整)怪兽使用`。在 ICP 中分别映射为对应原子，在 ISD 中为 D 中其他同调/上级怪兽提供等效素材供给修正 |
 | INHERENT_SUMMON | "[动作]的场合才能/可以特殊召唤"（"把对方场上1张陷阱卡送去墓地的场合才能特殊召唤"）/ "把自己墓地1只光属性怪兽除外的场合可以特殊召唤" / "也能在自己场上...重叠来超量召唤" / "也能把N只怪兽解放作召唤" / "做祭品特殊召唤" | **不入连锁的固有召唤效果（Type 2）**：卡片自身的特殊召唤手续，含玩家动作/cost，不进入连锁、不需要发动声明（spell_speed=0）。区别于 SUMMON_RULE（Type 1 纯限制声明，见下）：本触发描述的是"以XX动作/代价为前提的自召"，本身是有效果价值的行为（SS_SELF/SS_FROM 原子正常提取、正常计分 ICP）。因不入连锁，只能被"召唤无效"类卡（神宣/神警）拦截，不能被灰流丽/效果遮蒙者/无限泡影等效果无效拦截 → 比入连锁自召更可靠 → ICP 中 SS 原子 quality 额外 ×1.1 非连锁溢价（见 icp.md）。**P53-FIX-1 语境校正**：原 SUMMON_RULE 判据中"[动作]的场合才能特殊召唤"（万物创世龙"把...解放的场合才能特殊召唤"）归入 INHERENT_SUMMON——"场合"不代表触发式效果（整句语义是"只有通过XX途径才能特殊召唤"），而是固有自召声明。判定分界：召唤句含玩家动作动词（送去墓地|除外|解放|祭品|丢弃|回到手卡|重叠来超量召唤）→ INHERENT_SUMMON；无动作的纯方法限制（"用[方式]才能特殊召唤"/"只能通过[方式]"）→ SUMMON_RULE（Type 1 声明）。ISD 约束见 §4.1.2 / P53-ARCH-9 |
-| SUMMON_RULE | "这张卡用[方式]才能从额外卡组特殊召唤" / "这张卡不能通常召唤。必须用[方式]才能特殊召唤" / "不用[方式]召唤不能特殊召唤" / "只能通过[方式]的特殊召唤" / "用卡的效果才能特殊召唤" | **召唤限制/正规出场手续声明（Type 1）**：纯限制声明，无玩家动作——不是效果、不进入连锁、不需要发动声明。**仅作为声明原子（ceffects[0]）存在**，不生成 row1 效果；ISD（§4.1.2）读 CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD 声明作"禁止替代出场路径"约束。**P50-FIX-4**：SUMMON_RULE 若含资源成本（如"从手卡·卡组把1只「究极宝玉神 虹龙」除外"），该成本经 named_card_summon_cost 参与 ICP 的 cost_atom 计分（见§3.2.2 COST_BANISH_FROM_DECK_NAMED）与 EFF 分母（见§7 summon_rule_cost）——此路径在 Type 2（INHERENT_SUMMON）拆分后由其自带 cost 原子承担。spell_speed = 0（不进入连锁）。判定分界：无玩家动作的纯方法限制 → SUMMON_RULE；含动作 → INHERENT_SUMMON |
+| SUMMON_RULE | "这张卡用[方式]才能从额外卡组特殊召唤" / "这张卡不能通常召唤。必须用[方式]才能特殊召唤" / "不用[方式]召唤不能特殊召唤" / "只能通过[方式]的特殊召唤" / "用卡的效果才能特殊召唤" / "不能从[区域]特殊召唤" / "使用「卡名」特殊召唤" | **召唤限制/正规出场手续声明（Type 1）**：纯限制声明，无玩家动作、**无资源 cost**——不是效果、不进入连锁、不需要发动声明。**仅作为声明原子（ceffects[0]）存在**（`CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD`，payload=出场方式/指定卡名），不生成 row1 效果；ISD（§4.1.2）读该声明作"禁止替代出场路径"约束。**2026-08-13 迁移**：parser 不再生成 row1 SUMMON_RULE 效果，声明原子由 `_declaration.py` 从 cdesc 提取（覆盖 用X召唤才能从额外卡组 / 不用X召唤不能 / 只能通过 / 必须用X才能 / 这张卡用X才能 / 用卡的效果 / 不是从X不能 / 不能从X特殊召唤 / 使用「卡名」 / 召唤不在X不能进行 等全部 Type 1 变体）。含资源成本的召唤句（"从手卡·卡组把1只「究极宝玉神 虹龙」除外"）属 Type 2 **INHERENT_SUMMON**，其 cost 经其自带 cost 原子承担（见 §3.2.2 COST_BANISH_FROM_DECK_NAMED / §7 summon_rule_cost），不再归 SUMMON_RULE。spell_speed = 0（不进入连锁）。判定分界：无玩家动作的纯方法限制 → SUMMON_RULE；含动作 → INHERENT_SUMMON |
 | FIELD_ARCHETYPE_LIMIT | "「XX」怪兽在场上只能有N只表侧表示存在" / "「XX」怪兽在场上只能有1只表侧表示存在"（P50新增·ARCH-1） | **P50新增·字段级场上数量锁**：场域状态约束——限制"什么能同时在场"，非玩家行为自肃。与LOCK（限制玩家操作）本质不同。spell_speed=0（永续适用的场域规则，不进入连锁）。提取正则：`「([^」]+)」怪兽在场上只能有(\d+)只表侧表示存在`。存入Card.field_slot_limits。在§4.3 FIELD_STATE_CONSTRAINT、§5.6 field_slot_conflict_discount、§4.1.1 same_archetype_field_conflict中联动使用 |
 | PASSIVE_CONDITIONAL_SELF_DESTROY | "没有[条件]的场合这张卡破坏" / "[条件]不存在的场合这张卡破坏"（P50新增·ARCH-1） | **P50新增·状态条件自毁**：环境依赖型持续脆弱性——只要特定游戏状态不满足，C就被规则破坏。区别于ON_DESTROYED（事件触发）：它是在"条件不满足"的持续状态下自动触发的规则破坏（不进入连锁，不可被代破，不可被"不会被效果破坏"免疫）。spell_speed=0（规则破坏，不进入连锁）。存入Card.conditional_self_destruct结构。提取正则：`没有(.+?)表侧表示存在的场合这张卡破坏`。在§6.3 conditional_self_destruct_vul、§3.4.1 conditional_negative_removability中联动使用 |
 | NAME_TREATED_AS_ARCHETYPE | "在规则上也当作「XX」卡使用" | **非效果性规则声明**：该卡在规则上被视为另一个字段的成员。这不是效果，不能被无效化。实际影响：（1）在规则上属于目标字段 → 可被该字段的检索/支援卡触及；（2）可作为仅限该字段召唤的素材。在 ICP 计分中**不参与**原子效果计分；仅在 SYN 的 trait_synergy 中产生字段协同分，以及 SEARCH_ACC 中提升检索可达性。提取后将目标字段追加到 Card.archetypes。spell_speed = 0（不进入连锁）。提取正则：`规则上也当作「([^」]+)」卡使用` |
@@ -1068,20 +1068,23 @@ if C.atk and C.atk >= 2500 and C.monster_type != "LINK":
 **判定优先级**（从高到低，匹配后立即返回）：
 0. RITUAL_CONDITION（仪式召唤条件「XX」降临）→ 预处理剥离，不生成Effect
 1. AUTO_APPLY_FLAG_THEN_TRIGGER（复合延迟触发）
-2. SUMMON_RULE（召唤规则）
+2. INHERENT_SUMMON（Type 2 固有自召，含玩家动作/cost）
 3. AUTO_APPLY_ON_SUMMON（自动适用效果）
 4. PENDULUM_SCALE_PASSIVE（灵摆区持续效果）
 5. USE_FACILITATION（使用方式增益·P24新增）
-6. USE_RESTRICTION（使用方式限制）
-7. NAME_TREATED_AS_ARCHETYPE（规则上也当作「XX」卡使用）
-8. NAME_TREATED_AS_SPECIFIC_CARD（卡名当作「XX」使用）
-9. **PASSIVE_SUBSTITUTE（代破效果·P47新增）**→ 优先级高于所有CONDITIONAL_IGNITION/IGNITION/ON_*，先检测"可以作为代替"关键词（含"解放"变体），若匹配→直接设置为PASSIVE_SUBSTITUTE，spell_speed强制=0。详见§2.3 PASSIVE_SUBSTITUTE条目
-10. CONDITIONAL_IGNITION_FROM_*（条件式起动效果）
-11. IGNITION_FROM_HAND / IGNITION_FROM_PENDULUM_ZONE（手发/灵摆区起动）
-12. ON_ACTIVATION_CONDITIONAL（魔陷带条件发动）
-13. **AlternativeTrigger检测（双事件OR触发·P47新增）**→ 优先级高于ON_FLIP和ON_*，先检测文本是否含"或者"连接两个触发事件（如"召唤·特殊召唤的场合或者被解放的场合"），若匹配→创建AlternativeTrigger结构（见§2.4.3），不继续向下搜索。详见§2.4.3 AlternativeTrigger
-14. ON_FLIP（经典FLIP触发·P26新增）→ 优先级高于 ON_FLIP_SUMMON，先检测 `^反转[：:]` 格式再回退至 ON_FLIP_SUMMON
-15. ON_* 标准触发条件枚举匹配
+6. PASSIVE_SUBSTITUTE（代破效果·P47新增）→ 优先级高于所有CONDITIONAL_IGNITION/IGNITION/ON_*，先检测"可以作为代替"关键词（含"解放"变体），若匹配→直接设置为PASSIVE_SUBSTITUTE，spell_speed强制=0。详见§2.3 PASSIVE_SUBSTITUTE条目
+7. CONDITIONAL_IGNITION_FROM_*（条件式起动效果）
+8. IGNITION_FROM_HAND / IGNITION_FROM_PENDULUM_ZONE（手发/灵摆区起动）
+9. ON_ACTIVATION_CONDITIONAL（魔陷带条件发动）
+10. **AlternativeTrigger检测（双事件OR触发·P47新增）**→ 优先级高于ON_FLIP和ON_*，先检测文本是否含"或者"连接两个触发事件（如"召唤·特殊召唤的场合或者被解放的场合"），若匹配→创建AlternativeTrigger结构（见§2.4.3），不继续向下搜索。详见§2.4.3 AlternativeTrigger
+11. ON_FLIP（经典FLIP触发·P26新增）→ 优先级高于 ON_FLIP_SUMMON，先检测 `^反转[：:]` 格式再回退至 ON_FLIP_SUMMON
+12. ON_* 标准触发条件枚举匹配
+
+> **2026-08-13 迁移**：原优先级链中的 SUMMON_RULE（Type 1）与 USE_RESTRICTION 已移出触发条件判定——
+> 二者与 RITUAL_CONDITION / NAME_TREATED_AS_* 同属"非效果性声明/规则/限制"，由
+> `_declaration.py` 从 cdesc 提取为 ceffects[0] 声明原子（`CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD`
+> / `USE_RESTRICTION`），不再经 detect_trigger 生成 row1 效果。保留 INHERENT_SUMMON（Type 2）
+> 在触发链中的位置。
 
 > 各类型的详细判定逻辑见下方子章节。
 
@@ -1135,9 +1138,15 @@ if C.atk and C.atk >= 2500 and C.monster_type != "LINK":
 
 #### 2.4.1.5 USE_RESTRICTION（使用方式限制）
 
-文本含"把这张卡作为[同调/融合/链接/超量]素材的场合...不能使用"或"这张卡不能作为[XX]素材"。spell_speed=N/A。在 §4.3 中以 use_restriction_penalty 处理。区别于自肃：只限制该卡自身的素材路径，不限制玩家全局行为。
+文本含"把这张卡作为[同调/融合/链接/超量]素材的场合...不能使用"或"这张卡不能作为[XX]素材"。**卡级声明原子（ceffects[0]）**，不生成 row1 效果（2026-08-13 迁移：与 SUMMON_RULE Type 1 同型，属"非效果性声明/规则/限制"）。spell_speed=N/A。在 §4.3 中以 use_restriction_penalty 处理。区别于自肃：只限制该卡自身的素材路径，不限制玩家全局行为。
 
-**P28新增·时效维度 duration**：USE_RESTRICTION 可能有时效性——限制仅在特定时间段生效（如"在连接召唤的回合不能作为连接素材"只限制出场当回合）。为此在 USE_RESTRICTION 解析时新增 `restriction_duration` 字段：
+**声明原子（2026-08-13 迁移）**：`extract_declaration_atoms` 逐句扫描 desc（复用 trigger_detector 的 USE_RESTRICTION 判定），产出 `USE_RESTRICTION` 原子，`declaration_payload` = `UseRestriction{text, duration}`：
+- `text`：限制主体原文——**剥离前导条件从句**（如"把这张卡作为同调素材的场合，"），与 parser `parse_effect_parts` 对 effect_text 的剥离对齐，避免条件从句中的素材关键词被二次计数（如 彼岸的恶鬼：同调素材+同调召唤=2 而非 1）
+- `duration`：时效维度（见下 P28 字段）
+
+消费方（acc §4.3 use_restriction_penalty、syn TO×0.7）经 `declaration_atoms_by_type(card, "USE_RESTRICTION")` 读取。
+
+**P28新增·时效维度 duration**：USE_RESTRICTION 可能有时效性——限制仅在特定时间段生效（如"在连接召唤的回合不能作为连接素材"只限制出场当回合）。`restriction_duration()` 从原文提取，存入声明原子 payload：
 - `PERMANENT`：永久性使用限制（如"这张卡不能作为同调素材"）→ use_restriction_penalty = 全额。判定：文本不含时间限定词（回合/阶段/直到...时），或含"只要...存在"等持续性条件
 - `THIS_TURN`：仅当前回合生效（如"在[XX召唤]的回合不能作为[XX]素材"）→ use_restriction_penalty × 0.35（同 THIS_TURN duration 的折扣系数，临时限制仅持续1回合）。判定：文本含"在...的回合"、"这个回合"等时间限定
 - `WHILE_ON_FIELD`：只在场上时受限（离场后可正常作为素材）→ use_restriction_penalty × 0.60（比永久性宽松）。判定：文本含"只要这张卡在场上存在"配合素材限制
@@ -1147,7 +1156,7 @@ if C.atk and C.atk >= 2500 and C.monster_type != "LINK":
 - 时效检测：`在(.+?)的回合` / `这个回合` → duration=THIS_TURN
 - 场上条件：`只要这张卡在场上存在` 且 文本含素材限制 → duration=WHILE_ON_FIELD
 
-**对 TO 角色评分的间接修正（P28新增·ISSUE-1）**：若 C 有 USE_RESTRICTION 且限制类型恰好是链接/同调/超量/融合素材，在 TO 角色评分中该卡作为"素材供给中转件"的价值因限制而降低：TO 贡献 × 0.7（限制此卡即时作为后续展开跳板的价值）
+**对 TO 角色评分的间接修正（P28新增·ISSUE-1）**：若 C 有 USE_RESTRICTION 且限制类型恰好是链接/同调/超量/融合素材，在 TO 角色评分中该卡作为"素材供给中转件"的价值因限制而降低：TO 贡献 × 0.7（限制此卡即时作为后续展开跳板的价值）。消费方（syn/_to.py）从声明原子 payload.text 判素材关键词。
 
 #### 2.4.1.5b USE_FACILITATION（使用方式增益·P24新增·G11·P27扩展·GAP-2）
 
@@ -1629,7 +1638,7 @@ def detect_shared_opt_effects(card):
 
 ### 2.6 效果文本分段
 
-**P48新增·前导剥离规则精化（EMP-2/INFRA-1修复）**：`_strip_preamble`仅剥离**卡片级别**的规则声明与召唤条件，不处理编号效果内部文本。关键修正：(1) 移除对`1回合1次...发动`模式的剥离——此模式常出现在编号效果内部（如"②：1回合1次，自己主要阶段才能发动"），剥离会导致IGNITION触发词丢失，频率限制由`_frequency()`独立处理。影响~500+卡。(2) 新增融合素材行剥离正则——4种模式覆盖「指定卡名」＋怪兽×N、种族/属性怪兽×N、怪兽×N只等格式，剥离后素材行不参与效果段落解析。(3) 新增`●.{0,10}(?:再度召唤|二重召唤)`二重怪兽前导和`自己...不能(?:灵摆|特殊)召唤`灵摆自肃前导剥离。详见代码中`_strip_preamble`函数注释 |
+**P48新增·前导剥离规则精化（EMP-2/INFRA-1修复）**：`_strip_preamble`仅剥离**卡片级别**的规则声明与召唤条件，不处理编号效果内部文本。关键修正：(1) 移除对`1回合1次...发动`模式的剥离——此模式常出现在编号效果内部（如"②：1回合1次，自己主要阶段才能发动"），剥离会导致IGNITION触发词丢失，频率限制由`_frequency()`独立处理。影响~500+卡。(2) 新增融合素材行剥离正则——4种模式覆盖「指定卡名」＋怪兽×N、种族/属性怪兽×N、怪兽×N只等格式，剥离后素材行不参与效果段落解析。(3) 新增`●.{0,10}(?:再度召唤|二重召唤)`二重怪兽前导剥离。详见代码中`_strip_preamble`函数注释 |
 
 将 effect_text 按以下规则拆分为多个 Effect：
 
@@ -1638,7 +1647,7 @@ def detect_shared_opt_effects(card):
    **"不能通常召唤"前导声明的智能分段（P17修复）**：当无编号文本以"这张卡不能通常召唤。"开头时，此句是限制性声明（非效果），应剥离为独立的 SUMMON_RULE 或特殊标记。此句后的效果文本（如"自己对同调怪兽的同调召唤成功时..."）作为独立 Effect 解析。剥离正则：`^这张卡不能通常召唤。` → 提取为 cannot_normal_summon 标记，从 effect_text 中移除该前缀后再进行效果解析。此剥离防止限制性声明被误当作 cost_text / condition_text 的一部分。
    **"不能特殊召唤"前导声明的智能分段（P42新增·GAP-2）**：当无编号文本以"这张卡不能特殊召唤。"开头时（常见于Spirit怪兽、某些早期旧卡、特定系列下级怪兽），此句是特召限制声明（非效果），应剥离为独立的 SS_RESTRICTION 标记。剥离正则：`^这张卡不能特殊召唤。` → 提取为 `Card.cannot_be_special_summoned = True`，从 effect_text 中移除该前缀后再进行效果解析。此剥离与"不能通常召唤"剥离对等——两者都是对卡片出场方式的规则性限制，不属于任何编号效果。剥离后：(1) Card.cannot_be_special_summoned = True 标记在 ACC（§9.4）中影响特殊召唤路径 ISD=0；(2) 在 ISD 中该卡的特召路径全部关闭（仅保留通召路径）；(3) 在 DB 中此标记使对手无法从墓地/除外区特召此卡（免疫"死者苏生"类掠夺），产生微量被动保护加分（见 §9.4）。此剥离规则也适用于有编号效果文本中该句作为编号效果前的独立前导句（如灵魂鸟-巫鹤："这张卡不能特殊召唤。\r\n①：..."），前导句剥离后再按编号①/②进行标准分段
    **"此外"连接词语义分段（P29新增·缺口1修复）**：当无编号文本中含有"此外。"（简体中文）或"また、"（日文）或"Also，" / "also，"（英文）等语义并列连接词时，以该连接词为界将文本拆分为多个独立的 Effect（id 依次为 -1, -2, -3...）。每个拆分后的 Effect 段独立进行触发条件判定、原子效果提取和频率限制分配。"此外"在游戏王文本中的语义是**功能块并列**——前后文之间无时序依赖（非"那之后"或"再"）、无条件分支（非"的场合"），是多个独立功能的简单罗列。此拆分规则的应用条件：(1) 文本中无编号（①②③...），若有编号则以编号为准而非"此外"；(2) "此外"前后的段落都是完整的语义单元（含主语+谓语+宾语）；(3) 拆分后各 Effect 的频率限制从各段自身的文本中独立提取（段1含"这个效果1回合只能使用1次"仅约束段1，段2若无频率声明则按 NO_RESTRICTION 处理）。此修复解决了火石战机等"此外"连接的复合效果被错误合并为单个 Effect 导致频率限制错配、trigger_condition 错配的问题。
-   **"通常怪兽风味文本跳过规则"（P37新增·通常怪兽覆盖修复）**：当 `monster_type == NORMAL` 时，`segment_effects` 类型分派将主效果文本置空，风味文本不进分段管线，`_segment_effect_text` 直接跳过 Effect 对象的创建（`effects = []`，不生成 id=-1 的空 Effect）。此规则防止风味文本（如"用神圣之力守护弱者，给予逆转之力的女神。"）被当作"含有 0 个原子的合法 Effect"进入后续解析管线。判断逻辑：`segment_effects` 对 TYPE_NORMAL 置空主文本（灵摆通常怪兽仅解析灵摆段），`_segment_effect_text` 不再含类型守卫（原 `source == MAIN_TEXT` 守卫已随 `src` 参数一并删除），不做任何关键词预扫描。游戏规则上类型 NORMAL 即无效果，风味文本不含任何机制信息，不应产生任何效果对象，也不应参与任何效果维度的计分（ICP/TI/TO 均为 0 或跳过）。**P37 原案（关键词预扫描 + 命中时强制 UNKNOWN 保留审查机会）已废弃**：预扫描命中的 UNKNOWN Effect 无任何消费端——ICP 对 NORMAL 直接跳过、审计脚本 `scan_anomalies.py` 对 NORMAL 卡 `continue`、其他打分维度一律将其排除（`!=`/`not in`），"审查机会"从未有机制接住；且风味文本被忽略在规则上本就正确，无需为"罕见命中"保留解析路径。灵摆通常怪兽的主效果侧同属 TYPE_NORMAL，被 return [] 覆盖；但**灵摆效果侧仍需识别【怪兽描述】分隔符以正确拆分 desc**（见下条"灵摆怪兽解析"）——P37 的 return [] 只拦截主效果文本，不拦截灵摆效果文本。
+   **"通常怪兽风味文本跳过规则"（P37新增·通常怪兽覆盖修复）**：当 `monster_type == NORMAL` 时，`segment_card` 类型分派将主效果文本置空，风味文本不进分段管线，`atomize_effect` 直接跳过 Effect 对象的创建（`effects = []`，不生成 id=-1 的空 Effect）。此规则防止风味文本（如"用神圣之力守护弱者，给予逆转之力的女神。"）被当作"含有 0 个原子的合法 Effect"进入后续解析管线。判断逻辑：`segment_card` 对 TYPE_NORMAL 置空主文本（灵摆通常怪兽仅解析灵摆段），`atomize_effect` 不再含类型守卫（原 `source == MAIN_TEXT` 守卫已随 `src` 参数一并删除），不做任何关键词预扫描。游戏规则上类型 NORMAL 即无效果，风味文本不含任何机制信息，不应产生任何效果对象，也不应参与任何效果维度的计分（ICP/TI/TO 均为 0 或跳过）。**P37 原案（关键词预扫描 + 命中时强制 UNKNOWN 保留审查机会）已废弃**：预扫描命中的 UNKNOWN Effect 无任何消费端——ICP 对 NORMAL 直接跳过、审计脚本 `scan_anomalies.py` 对 NORMAL 卡 `continue`、其他打分维度一律将其排除（`!=`/`not in`），"审查机会"从未有机制接住；且风味文本被忽略在规则上本就正确，无需为"罕见命中"保留解析路径。灵摆通常怪兽的主效果侧同属 TYPE_NORMAL，被 return [] 覆盖；但**灵摆效果侧仍需识别【怪兽描述】分隔符以正确拆分 desc**（见下条"灵摆怪兽解析"）——P37 的 return [] 只拦截主效果文本，不拦截灵摆效果文本。
 3. **灵摆怪兽**：灵摆效果文本独立解析，怪兽效果文本独立解析，两部分 Effect 列表合并但来源区域不同（PENDULUM_ZONE vs MONSTER_ZONE）。
    - **灵摆文本真源在 desc 内嵌段**（P?补设计·灵摆文本来源修复）：灵摆卡 `desc` 为合并格式 `←N 【灵摆】 N→\r?\n{灵摆效果}\r?\n{分隔符}\r?\n{怪兽侧}`，由 `_extract_pendulum_text` 一次拆分为 (主效果文本, 灵摆效果文本)。
    - **分隔符两种**：效果灵摆用 `【怪兽效果】`（其后为怪兽效果）；通常灵摆（TYPE_PENDULUM|TYPE_NORMAL）用 `【怪兽描述】`（其后为风味文本，非效果）。全库 370 张灵摆卡按此干净分界（333 效果灵摆 / 37 通常灵摆）。

@@ -54,6 +54,12 @@
 
 ### 5.2 触发入（Trigger-In, TI）
 
+> **2026-08-11 表示说明**：本文中 `trigger_condition` / `trigger_constraint` 等字段名均指
+> 效果的触发条件，代码中已迁移为 `Effect.atoms` 里的 `TRIGGER_<NAME>` 原子（payload `TriggerDecl` 装家族结构），
+> 经 `model/card/_trigger_access.py`（`get_trigger_condition` / `get_trigger_decl`）读取。下文伪代码沿用旧字段名，
+> 语义不变（触发条件枚举、约束、主语等），`atom_matches_trigger(atom, trigger_condition, X)` 的
+> `trigger_condition` 实参为 `get_trigger_condition(X_effect).name`。
+
 C 的效果是否触发 D 中其他卡的效果？
 
 **TI 的 owner 方向性（ISSUE-3澄清）**：TI 仅扫描己方卡组 D，C 的产出若作用于对手场上（如"破坏对方场上1只怪兽"），该产出对己方 D 中"自己怪兽被破坏时"的触发条件不匹配（因为破坏的是对方怪兽）。对方怪兽被破坏应触发对手卡组 O 中的相关效果，这已在 MAT 的 OBB（§6.2）中体现（C 的去除能力对对手终端的压制），而非在己方 TI 中。框架此设计正确，无需修改。
@@ -438,9 +444,6 @@ for each X in D (X ≠ C):
     
     # X 能否通过清除对手场面为 C 创造安全的出场/站场环境？
     # （间接协同："战术空隙创造"型协同）
-    if X 包含 REMOVAL 原子 and C.requires_normal_summon:
-        # X 清除对手阻抗后，C 的通召更安全
-        TO_score += 0.5  # 弱协同，但从场上清除阻抗的价值真实存在
     if X 包含 REMOVAL 原子 and C 是额外卡组怪兽 and C.ISD < 6:
         # X 清除对手场面后，C 的素材更安全出场
         TO_score += 0.3
@@ -478,10 +481,6 @@ for each X in D (X ≠ C):
 ```
 NS_score = 0
 for each X in D (X ≠ C):
-    # 通召权冲突
-    if C.requires_normal_summon and X.requires_normal_summon:
-        NS_score += 1.0  # 两者争夺同一次通召权
-    
     # 自肃冲突
     for each lock in C.self_locks:
         if card_affected_by_lock(X, lock):
@@ -1685,8 +1684,9 @@ SYN = clamp(
 
 # ===== P58-1（定案）：聚合层最终 sigmoid 重标定 =====
 # 代码实现另附加变更日志已文档化的扩展项：cost_bonus（P45-DIV-2/P52-ARCH-2）、
-# chain_bonus（=loop_bonus，P54-ARCH-2/§5.9.5 去重）、combo_bonus（补充3.4）、
 # pendulum_scale_bonus（P57-FIX-6）、meta_synergy_bonus（§5.10，集成权重 ×1.0，P58-1 定案见 §5.10）。
+# 2026-08-14 移除：chain_bonus（=loop_bonus，§5.9）与 combo_bonus（补充3.4）不再进 SYN——
+# combo 路径搜索是 TI/TO/trait 成对协同的传递闭包重导出（冗余），链闭环检测一并退出（见 decisions.md）。
 # 聚合末尾套用最终 sigmoid：syn = 10 / (1 + exp(-0.5 × (raw_syn - 1.0)))，作为 0~10 分尺度的
 # 非线性重标定（防止 raw 常超 10 被 clamp 饱和、丧失区分度）。注意 raw_syn 为**未加 +5 基线**
 # 的聚合和（TI_norm+TO_norm-NS_norm+role_score×0.3+trait_synergy×2+self_link_zone_synergy，
@@ -1880,6 +1880,8 @@ A(嬉游曲恶魔·回到墓地): COST_BANISH_SELF_FROM_GY → ... 循环继续
 
 此loop_bonus在实际SYN聚合中加到每张环中卡的SYN得分中——
 反映"这张卡不仅是好卡，它在闭环中占据不可替代的位置"。
+
+> **2026-08-14 移除**：`calculate_chain_bonus`（=loop_bonus）已从 `_orchestrator.py` 的 SYN 聚合中移除（§5.7），本节 loop_bonus 不再进 SYN。理由：闭环是 TI/TO 成对协同的传递闭包，若 TI/TO 已捕获则 loop_bonus≈0（本节 5.9.5 自己承认），显式闭环检测收益低、脆弱性高。
 ```
 
 #### 5.9.5 闭环与现有SYN维度的关系
@@ -1936,7 +1938,7 @@ def calculate_meta_effect_synergy(C, D):
     return meta_synergy
 ```
 
-> **P58-1 定案（2026-08-02）— 集成权重 ×1.0**：`meta_synergy_bonus` 以 ×1.0 权重直接加入 raw_syn 聚合（`scorer/scoring/syn/_orchestrator.py` `calculate_syn`，与 cost_bonus/chain_bonus/pendulum_scale_bonus 同为裸加），再套最终 sigmoid。因返回值已 `÷max(len(D),1)` 归一化，量级与其他 bonus 相当，×1.0 无需额外折扣。此前目录标注「集成权重为框架留白」作废。
+> **P58-1 定案（2026-08-02）— 集成权重 ×1.0**：`meta_synergy_bonus` 以 ×1.0 权重直接加入 raw_syn 聚合（`scorer/scoring/syn/_orchestrator.py` `calculate_syn`，与 cost_bonus/pendulum_scale_bonus 同为裸加，chain_bonus/combo_bonus 已于 08-14 移除），再套最终 sigmoid。因返回值已 `÷max(len(D),1)` 归一化，量级与其他 bonus 相当，×1.0 无需额外折扣。此前目录标注「集成权重为框架留白」作废。
 
 ---
 

@@ -3,7 +3,7 @@ import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'scorer'))
 
 from database.card_db import CardDatabase
-from parser.text_parser import segment_effects
+from parser.text_parser import segment_card
 from parser.atom_extractor import extract_atoms
 import re
 
@@ -53,7 +53,7 @@ if m:
 
 # Now parse the full card
 print("\n" + "=" * 60)
-effects = segment_effects(card)[1]  # 行1=主要效果（2026-08-11 ceffects 二维化）
+effects = segment_card(card)[1]  # 行1=主要效果（2026-08-11 ceffects 二维化）
 print(f"Effects: {len(effects)}")
 for e in effects:
     print(f"  Effect {e.id}: tc={e.trigger_condition}")
