@@ -77,7 +77,6 @@ def _effect_to_meta(eff: EffectMeta) -> EffectMeta:
         is_negation_immune=eff.is_negation_immune,
         conditional_effect_grant=eff.conditional_effect_grant,
         no_sequential_discount=eff.no_sequential_discount,
-        restriction_duration=eff.restriction_duration,
         isd_modifier=eff.isd_modifier,
         conditional_groups=eff.conditional_groups,
         has_activation_state_condition=eff.has_activation_state_condition,

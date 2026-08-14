@@ -8,17 +8,12 @@ from parser.lock_extractor import extract_locks
 from parser.cost_extractor import extract_costs
 from parser.trigger_detector import (
     build_compound_trigger, build_alternative_trigger,
-    restriction_duration,
 )
 
 def _extract_effect_atoms(eff: EffectMeta, card: Card, text: str, eid: int) -> None:
     """Extract atoms, self_lock, costs, and propagate targets_how to atoms."""
 
     eff.self_lock = extract_locks(text)
-
-    # P28: USE_RESTRICTION 时效维度提取
-    if eff._trigger_condition == T.USE_RESTRICTION:
-        eff.restriction_duration = restriction_duration(text)
 
     eff._compound_trigger = build_compound_trigger(text, eff)
 

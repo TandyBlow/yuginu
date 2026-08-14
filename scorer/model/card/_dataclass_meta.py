@@ -54,7 +54,6 @@ class EffectMeta:
     is_negation_immune: bool = False
     conditional_effect_grant: Optional[ConditionalEffectGrant] = None
     no_sequential_discount: bool = False
-    restriction_duration: str = "PERMANENT"
     isd_modifier: str = ""      # "" / "can_activate_from_hand"
     conditional_groups: list[ConditionalAtomGroup] = field(default_factory=list)
     has_activation_state_condition: bool = False
