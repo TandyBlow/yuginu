@@ -7,6 +7,8 @@
 
 from model.card import AtomEffect, EffectMeta
 
+from ._condition_class import classify_condition_class
+
 
 def _meta_atom(type_: str, payload, eff_id: int, seq: int) -> AtomEffect:
     return AtomEffect(
@@ -94,4 +96,7 @@ def build_metadata_atoms(eff: EffectMeta) -> list[AtomEffect]:
         a("OPTIONAL_ALT_COST", eff.optional_alt_cost)
     if not _is_default(eff.conditional_choice_upgrade):
         a("CONDITIONAL_CHOICE_UPGRADE", eff.conditional_choice_upgrade)
+    cc = classify_condition_class(eff.condition_text)  # Step A: COND→timing 折扣语义
+    if cc is not None:
+        a("CONDITION_CLASS", cc)
     return atoms

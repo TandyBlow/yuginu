@@ -135,7 +135,7 @@ def _compute_effect_multipliers(meta, full, atoms, card):
         elif passive_zone == "SPELL_TRAP_ZONE":
             timing_mult *= 0.90  # 仅魔陷区→被移动到怪兽区时失效
 
-    _apply_cond_timing_discount(meta, atoms)  # 文本读（条件分类语义原子发射后迁 full）
+    _apply_cond_timing_discount(full, atoms)  # CONDITION_CLASS 原子读（Step A 发射后禁读原文）
     self_select_discount, opponent_self_select = _compute_opponent_self_select(meta)  # 文本读
     return (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
             self_select_discount, opponent_self_select)
