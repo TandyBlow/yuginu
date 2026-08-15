@@ -7,6 +7,7 @@
 import re
 
 from database.card_db import TYPE_RITUAL
+from model.card import TriggerCondition
 
 _RITUAL_FIELD_ONLY_RE = re.compile(r"只用自己场上")
 
@@ -21,11 +22,26 @@ def detect_ritual_material_source_restriction(eff, card):
     return None
 
 
+def detect_self_attack_activation_blocked(eff, card):
+    """条件性自身限制的不能攻击/不能发动（syn/_causal_role.py:88-90 同款）。
+
+    仅 PASSIVE_CONDITIONAL_SELF_RESTRICTION 效果发射；effect_text 子串与旧读一致。
+    """
+    if eff._trigger_condition != TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION:
+        return []
+    res = []
+    if "不能攻击" in eff.effect_text:
+        res.append(("SELF_ATTACK_BLOCKED", True))
+    if "不能发动" in eff.effect_text:
+        res.append(("ACTIVATION_BLOCKED", True))
+    return res
+
+
 def detect_semantic_atoms(eff, card):
     """全部 Step A-5 语义原子检测；返回 [(type, payload), ...]（未命中过滤）。"""
-    return [
-        r for r in (
-            detect_ritual_material_source_restriction(eff, card),
-            # 后续: SELF_ATTACK_BLOCKED / ACTIVATION_BLOCKED / SELF_EXILE_END_PHASE / ...
-        ) if r is not None
-    ]
+    atoms = []
+    _r = detect_ritual_material_source_restriction(eff, card)
+    if _r:
+        atoms.append(_r)
+    atoms.extend(detect_self_attack_activation_blocked(eff, card))
+    return atoms

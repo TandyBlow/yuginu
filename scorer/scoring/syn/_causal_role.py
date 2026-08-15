@@ -7,6 +7,7 @@ from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord, all_atoms, get_trigger_condition,
+    iter_effect_groups_full, meta_value,
 
 )
 
@@ -83,11 +84,12 @@ def estimate_dependency_severity(C):
     """
     severity = 0.0
 
-    for m in effect_heads(C, ROW_MAIN):
+    # Step A-5: 不能攻击/不能发动 由 parser 发 SELF_ATTACK_BLOCKED/ACTIVATION_BLOCKED 原子
+    for m, full, _ in iter_effect_groups_full(C, ROW_MAIN):
         if get_trigger_condition(m) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION:
-            if "不能攻击" in m.effect_text:
+            if meta_value(full, 'SELF_ATTACK_BLOCKED', False):
                 severity += 1.5
-            if "不能发动" in m.effect_text:
+            if meta_value(full, 'ACTIVATION_BLOCKED', False):
                 severity += 2.0
         if get_trigger_condition(m) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
             severity += 0.5
