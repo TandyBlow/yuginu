@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_delay — 由 scoring/eff.py 拆出"""
@@ -7,7 +6,7 @@ import re
 from typing import Optional
 
 
-from model.card import Card, TriggerCondition, ROW_MAIN
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups_full
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
@@ -20,8 +19,8 @@ def _calculate_delay_discount(card: Card) -> float:
       - ON_END_PHASE + 需前置事件 → 0.85
     """
     delay_discount = 1.0
-    for m in effect_heads(card, ROW_MAIN):
-        tc = get_trigger_condition(m)
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        tc = get_trigger_condition(full)
         if tc == TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER:
             delay_discount = min(delay_discount, 0.85)
         if tc in {

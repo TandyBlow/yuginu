@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition, iter_effect_groups_full, meta_value
 
 """_efficiency — 由 scoring/eff.py 拆出"""
@@ -97,13 +96,13 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     # 内部 extract_summon_rule_text 却认 INHERENT_SUMMON——结果 INHERENT_SUMMON 卡的召唤成本
     # 从未计入 EFF 分母（framework/audit 发现）。迁移后统一判 INHERENT_SUMMON。
     has_summon_rule = any(
-        get_trigger_condition(m) == TriggerCondition.INHERENT_SUMMON for m in effect_heads(card, ROW_MAIN)
+        get_trigger_condition(full) == TriggerCondition.INHERENT_SUMMON for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
     )
     if has_summon_rule:
         raw_cost_flat += calculate_summon_rule_cost(card, deck)
 
     # §4.3: lock_penalty_normalized（自肃惩罚）
-    if deck is not None and any(effect_heads(card, i) for i in range(3)):
+    if deck is not None and any(True for i in range(3) for _ in iter_effect_groups_full(card, i)):
         from scoring.acc import _calculate_lock_opportunity_cost
         raw_cost_flat += clamp(_calculate_lock_opportunity_cost(card, deck), 0.0, 3.0)
 
