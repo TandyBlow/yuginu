@@ -1,10 +1,8 @@
 """_cost — 由 _quality_cost.py 二次拆出"""
 
-import re
-
 from model.card import (
     Card, CostAtom, ROW_MAIN, ROW_PENDULUM,
-    iter_effect_groups,
+    iter_effect_groups, iter_effect_groups_full, meta_value, declaration_payload,
 )
 
 
@@ -141,8 +139,8 @@ def estimate_db_delta_from_ss_upgrade(X: Card) -> float:
     """
     total_delta = 0.0
     from ._meta_value import effect_can_be_useful_in_opponent_turn  # lazy: 避 _quality_cost↔_meta_value 环
-    for m, atoms in iter_effect_groups(X, ROW_MAIN):
-        if m.spell_speed == 1 and effect_can_be_useful_in_opponent_turn(m):
+    for m, full, atoms in iter_effect_groups_full(X, ROW_MAIN):
+        if meta_value(full, 'SPELL_SPEED', 1) == 1 and effect_can_be_useful_in_opponent_turn(full):
             icp_before = sum(a.base_value for a in atoms if not a.is_multiplier)
             total_delta += icp_before * 0.3
     return total_delta
@@ -159,20 +157,16 @@ def estimate_vul_improvement(X: Card, meta: dict) -> float:
     return vul_delta
 
 
-def estimate_combat_value_gain(X: Card, meta: dict) -> float:
+def estimate_combat_value_gain(C: Card, X: Card, meta: dict) -> float:
     """§5.10 spec: 评估卡X因ATK/DEF光环提升的战斗价值增量
 
     战斗价值增量 = ATK_bonus / 2000.0
-    从meta关联的C的效果文本解析ATK上升数值，默认500。
+    从C的 META_ATK_AURA_VALUE 声明原子读ATK上升数值，默认500。
     """
     atk_bonus = 500
-    # 从meta来源的effect_text中提取ATK上升数值
-    # meta dict不计C的引用，暂返回默认值；若meta携带source_text字段则使用
-    source_text = meta.get("source_text", "")
-    if source_text:
-        m = re.search(r'攻击力.{0,5}(?:上升|下降)(\d+)', source_text)
-        if m:
-            atk_bonus = int(m.group(1))
+    _ab = declaration_payload(C, 'META_ATK_AURA_VALUE')
+    if _ab is not None:
+        atk_bonus = int(_ab)
     return atk_bonus / 2000.0
 
 

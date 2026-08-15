@@ -47,7 +47,7 @@ def calculate_meta_effect_synergy(C: Card, D: List[Card]) -> float:
     # §5.10 spec精确路径：仅处理effect.trigger_condition == PASSIVE_META_GRANT
     for m, atoms in iter_effect_groups(C, ROW_MAIN):
         if get_trigger_condition(m) == TriggerCondition.PASSIVE_META_GRANT:
-            meta = parse_meta_effect_grant(m, atoms)
+            meta = parse_meta_effect_grant(atoms)
             if meta is None:
                 continue
             for X in D:
@@ -62,7 +62,7 @@ def calculate_meta_effect_synergy(C: Card, D: List[Card]) -> float:
                         vul_improvement = estimate_vul_improvement(X, meta)
                         meta_synergy += vul_improvement * 0.5
                     elif mt == MetaEffectType.META_ATK_DEF_AURA:
-                        combat_gain = estimate_combat_value_gain(X, meta)
+                        combat_gain = estimate_combat_value_gain(C, X, meta)
                         meta_synergy += combat_gain * 0.3
 
     # 非PASSIVE_META_GRANT但含meta effect atom的效果 → 全面扫描兜底
@@ -84,7 +84,7 @@ def _calc_meta_effect_synergy_non_passive_meta_grant(card: Card, deck: List[Card
     return total
 
 
-def parse_meta_effect_grant(meta, atoms) -> Optional[dict]:
+def parse_meta_effect_grant(atoms) -> Optional[dict]:
     """§5.10 spec: 从效果中提取元效果信息（meta.meta_type, meta.affected_scope）
 
     从效果的atoms中查找第一个带meta_effect_type的atom，
@@ -99,7 +99,6 @@ def parse_meta_effect_grant(meta, atoms) -> Optional[dict]:
             return {
                 "meta_type": atom.meta_effect_type,
                 "affected_scope": atom.meta_effect_scope or [],
-                "source_text": meta.effect_text or "",
             }
     return None
 

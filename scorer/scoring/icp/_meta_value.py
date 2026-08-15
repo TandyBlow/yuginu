@@ -4,7 +4,7 @@ from typing import List
 
 from model.card import (
     Card, ScopeCondition, MetaEffectType, ROW_MAIN,
-    iter_effect_groups, declaration_payload,
+    iter_effect_groups, iter_effect_groups_full, meta_value, declaration_payload,
 )
 
 
@@ -51,8 +51,8 @@ def calculate_meta_effect_value(
 
         if meta_type == MetaEffectType.META_SPELL_SPEED_UPGRADE:
             # spell_speed升级：X的每个SS1效果→临时变为SS2
-            for m, atoms in iter_effect_groups(X, ROW_MAIN):
-                if m.spell_speed == 1 and effect_can_be_useful_in_opponent_turn(m):
+            for m, full, atoms in iter_effect_groups_full(X, ROW_MAIN):
+                if meta_value(full, 'SPELL_SPEED', 1) == 1 and effect_can_be_useful_in_opponent_turn(full):
                     icp_before = sum(a.base_value for a in atoms if not a.is_multiplier)
                     # SS1→SS2：speed_mult从1.0→1.3，增量=0.3×ICP_before
                     value_delta = icp_before * 0.3
@@ -60,8 +60,8 @@ def calculate_meta_effect_value(
 
         elif meta_type == MetaEffectType.META_SPELL_SPEED_DOWNGRADE:
             # 降级：X的每个SS2效果→降到SS1
-            for m, atoms in iter_effect_groups(X, ROW_MAIN):
-                if m.spell_speed >= 2:
+            for m, full, atoms in iter_effect_groups_full(X, ROW_MAIN):
+                if meta_value(full, 'SPELL_SPEED', 1) >= 2:
                     icp_before = sum(a.base_value for a in atoms if not a.is_multiplier)
                     # SS2→SS1：speed_mult从1.3→1.0，降幅≈0.23
                     value_delta = icp_before * 0.23
@@ -69,8 +69,8 @@ def calculate_meta_effect_value(
 
         elif meta_type == MetaEffectType.META_ACTIVATION_TIMING_EXPAND:
             # 时间窗口扩展：扩展X的可用时间窗口
-            for m, atoms in iter_effect_groups(X, ROW_MAIN):
-                if m.spell_speed == 1:
+            for m, full, atoms in iter_effect_groups_full(X, ROW_MAIN):
+                if meta_value(full, 'SPELL_SPEED', 1) == 1:
                     icp_before = sum(a.base_value for a in atoms if not a.is_multiplier)
                     # 窗口扩展增量≈20%
                     value_delta = icp_before * 0.20
