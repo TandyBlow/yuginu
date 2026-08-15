@@ -92,8 +92,8 @@ def build_metadata_atoms(eff: EffectMeta, card=None) -> list[AtomEffect]:
         a("ISD_MODIFIER", eff.isd_modifier)
     if not _is_default(eff.conditional_groups):
         a("CONDITIONAL_GROUPS", eff.conditional_groups)
-    if not _is_default(eff.has_activation_state_condition):
-        a("ACTIVATION_STATE_CONDITION", eff.has_activation_state_condition)
+    if not _is_default(eff.activation_state_class):
+        a("ACTIVATION_STATE_CONDITION", eff.activation_state_class)
     if not _is_default(eff.optional_alt_cost):
         a("OPTIONAL_ALT_COST", eff.optional_alt_cost)
     if not _is_default(eff.conditional_choice_upgrade):

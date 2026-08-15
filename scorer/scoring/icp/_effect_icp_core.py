@@ -38,6 +38,6 @@ def calculate_effect_icp(meta: EffectMeta, full: List, atoms: List, card: Card, 
             and not any(a.shared_effect_ids for a in atoms if a.type == "FREQUENCY_RESTRICTION")):
         total = _atoms_total / math.sqrt(len(_me_atoms))
     total += _accumulate_conditional_amplification_icp(
-        meta, card, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult))
+        meta, full, card, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult))
     # cost 已移出 ICP (归 EFF 分子 + ACC availability), 见 framework/decisions.md
     return _apply_effect_level_finalizers(meta, atoms, card, total)

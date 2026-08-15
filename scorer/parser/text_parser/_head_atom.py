@@ -41,7 +41,7 @@ def _effect_to_meta(eff: EffectMeta) -> EffectMeta:
         no_sequential_discount=eff.no_sequential_discount,
         isd_modifier=eff.isd_modifier,
         conditional_groups=eff.conditional_groups,
-        has_activation_state_condition=eff.has_activation_state_condition,
+        activation_state_class=eff.activation_state_class,
         optional_alt_cost=eff.optional_alt_cost,
         conditional_choice_upgrade=eff.conditional_choice_upgrade,
         trigger_condition=get_trigger_condition(eff),

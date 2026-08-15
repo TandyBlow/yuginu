@@ -37,12 +37,28 @@ def _apply_effect_init(card: Card, text: str, eid: int):
     # 分段条件/效果文本
     parse_effect_parts(eff, text)
 
-    # P22: 发动时状态条件检测——互相连接状态/额外连接状态/属性条件
-    # 当condition/effect文本包含这类条件时，标记has_activation_state_condition=True
-    # 供ICP阶段调用estimate_P_state进行概率估算
+    # 阶段0语义盘点（P22）: 发动状态条件分类——类别在 estimate_P_state 的输入
+    # （condition+effect，无空格）上按 MUTUAL>EXTRA>ATTRIBUTE 优先顺位判定，替代旧
+    # bool+打分端原文文本读。门控（是否发 ACTIVATION_STATE_CONDITION 原子）逐字复刻
+    # 旧 bool 检测：_check_text（condition 非空拼 ' '，空则回退原始 text）三正则任一命中。
     _check_text = eff.condition_text + ' ' + eff.effect_text if eff.condition_text else text
-    if re.search(r'互相连接状态', _check_text) or re.search(r'额外连接状态', _check_text) or re.search(r'场上有.*属性怪兽存在的场合', _check_text):
-        eff.has_activation_state_condition = True
+    _gate = ('互相连接状态' in _check_text or '额外连接状态' in _check_text
+             or re.search(r'场上有.*属性怪兽存在的场合', _check_text))
+    if _gate:
+        _est = eff.condition_text + eff.effect_text
+        if '互相连接状态' in _est:
+            eff.activation_state_class = 'MUTUAL_LINKED'
+        elif '额外连接状态' in _est:
+            eff.activation_state_class = 'EXTRA_LINKED'
+        elif '属性怪兽存在的场合' in _est:
+            for _a in ('光', '暗', '地', '水', '炎', '风', '神'):
+                if _a in _est:
+                    eff.activation_state_class = f'ATTRIBUTE_ON_FIELD:{_a}'
+                    break
+            else:
+                eff.activation_state_class = 'ATTRIBUTE_ON_FIELD'
+        else:
+            eff.activation_state_class = 'UNCLASSIFIED'  # 门命中但 estimate 无关键词 → 0.35
 
     # P47: AlternativeTrigger 优先级高于 ON_FLIP 和 ON_* (§2.4.3)
     alt = build_alternative_trigger(text, card)

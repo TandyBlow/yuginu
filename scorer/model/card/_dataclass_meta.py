@@ -58,7 +58,9 @@ class EffectMeta:
     no_sequential_discount: bool = False
     isd_modifier: str = ""      # "" / "can_activate_from_hand"
     conditional_groups: list[ConditionalAtomGroup] = field(default_factory=list)
-    has_activation_state_condition: bool = False
+    # 阶段0语义盘点: 发动状态条件类别（MUTUAL_LINKED/EXTRA_LINKED/ATTRIBUTE_ON_FIELD[:属性]/UNCLASSIFIED），
+    # 打分端 estimate_P_state 按类别查表（替代旧 bool+原文文本读）；空=无条件。
+    activation_state_class: str = ""
     optional_alt_cost: Optional[OptionalAlternativeActivationCost] = None
     conditional_choice_upgrade: Optional[ConditionalChoiceUpgrade] = None
     # 触发家族（从 TRIGGER_* 原子去归一化；消费方经 _trigger_access 读 meta）

@@ -5,20 +5,22 @@ from probability_tables import (
     ATOM_BASE_VALUES,
 )
 from database.card_db import TYPE_SPIRIT
+from model.card import meta_value
 
 
 from ._quality import _calculate_quality, _calculate_source
 
-def _accumulate_conditional_amplification_icp(meta, card, mults):
+def _accumulate_conditional_amplification_icp(meta, full, card, mults):
     if meta.conditional_amplification is None:  # 原守卫 `if ... is not None` 提进函数
         return 0.0
     freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult = mults[:5]
     _amp_total = 0.0
     ca = meta.conditional_amplification
-    # P22: 当 has_activation_state_condition=True 时，使用 estimate_P_state 估算
-    if meta.has_activation_state_condition:
+    # 阶段0语义盘点: 有发动状态条件类别时按类别查 P_state（替代旧 bool+原文文本读）
+    st_cls = meta_value(full, 'ACTIVATION_STATE_CONDITION', None)
+    if st_cls is not None:
         from probability_tables import estimate_P_state
-        P_state = estimate_P_state(meta.condition_text + meta.effect_text)
+        P_state = estimate_P_state(st_cls)
         amplification_prob = ca.P_amplification_condition_met * P_state
     else:
         amplification_prob = ca.P_amplification_condition_met

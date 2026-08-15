@@ -5,12 +5,14 @@ from registry.atom_catalog import ATOM_BASE_VALUES as _CATALOG_BASE_VALUES, ATOM
 from utils import clamp, lookup_norm, estimate_variable_cost as _estimate_variable_cost
 from database.card_db import TYPE_EFFECT, TYPE_NORMAL, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM
 
-def estimate_P_state(condition_text: str, deck: list | None = None) -> float:
-    """根据发动时状态条件文本估算 P_state（发动时刻该状态成立的概率）
-    
-    公式见 spec §发动时状态条件概率 P(co-linked) 的默认估算模型（P22新增）
+def estimate_P_state(state_condition: str, deck: list | None = None) -> float:
+    """按发动状态条件类别查表估算 P_state（发动时刻该状态成立的概率）。
+
+    类别由 parser 分类（MUTUAL_LINKED/EXTRA_LINKED/ATTRIBUTE_ON_FIELD[:属性]/UNCLASSIFIED），
+    替代旧签名（condition_text 原文）。deck 分支保留供 deck 可得时的精确估算。
+    公式见 spec §发动时状态条件概率 P(co-linked) 的默认估算模型（P22新增）。
     """
-    if '互相连接状态' in condition_text:
+    if state_condition == 'MUTUAL_LINKED':
         # 互相连接状态 = 该链接怪兽与另一只链接怪兽的箭头互相指向
         # 需要场上至少有2只链接怪兽且它们的箭头双向对齐
         if deck:
@@ -25,23 +27,18 @@ def estimate_P_state(condition_text: str, deck: list | None = None) -> float:
             return 0.25  # 低链接密度
         else:
             return 0.15  # D中无其他链接怪兽，几乎不可能互相连接
-    elif '额外连接状态' in condition_text:
+    if state_condition == 'EXTRA_LINKED':
         return 0.10  # 额外连接状态极罕见（需3只以上链接怪兽的特定排列）
-    elif '属性怪兽存在的场合' in condition_text and deck:
-        # 属性条件：估算 D 中该属性怪兽的密度
-        attrs = ['光', '暗', '地', '水', '炎', '风', '神']
-        attr_found = ''
-        for a in attrs:
-            if a in condition_text:
-                attr_found = a
-                break
-        if attr_found and deck:
-            count = sum(1 for c in deck if getattr(c, 'cattr', '') == attr_found)
-            arch_density = count / max(len(deck), 1)
-            return min(1.0, 0.30 + 0.40 * min(arch_density, 1.0))
+    if state_condition.startswith('ATTRIBUTE_ON_FIELD'):
+        # 属性条件：估算 D 中该属性怪兽的密度（类别串带 :属性 后缀，供 deck 分支使用）
+        if deck:
+            attr = state_condition.split(':', 1)[1] if ':' in state_condition else ''
+            if attr:
+                count = sum(1 for c in deck if getattr(c, 'cattr', '') == attr)
+                arch_density = count / max(len(deck), 1)
+                return min(1.0, 0.30 + 0.40 * min(arch_density, 1.0))
         return 0.35
-    else:
-        return 0.35  # 通用默认值
+    return 0.35  # UNCLASSIFIED/未知 → 通用默认值
 
 
 # ===== P22: 素材条件概率 P_material 默认估算模型 =====
