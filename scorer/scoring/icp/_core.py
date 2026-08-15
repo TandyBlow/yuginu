@@ -46,7 +46,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
 
     _eff_icp_cache: List[Tuple[EffectMeta, List, List, float]] = []
     for meta, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
-        eff_value = calculate_effect_icp(meta, full, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
+        eff_value = calculate_effect_icp(full, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
         _eff_icp_cache.append((meta, full, atoms, eff_value))
 
     # 统一互斥组聚合：组内 sum×1/√n（n≥2），n=1 不打折。其余正常求和。
@@ -68,7 +68,7 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     # === P57-ARCH-1: 灵摆效果独立解析和计分 ===
     # 2026-08-13 迁移：排除列表删除（同主效果行，见上方注释）。
     for meta, full, atoms in iter_effect_groups_full(card, ROW_PENDULUM):
-        eff_value = calculate_effect_icp(meta, full, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
+        eff_value = calculate_effect_icp(full, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
         total += eff_value
 
     # 所有怪兽添加身板价值（身体存在基线 + 战斗数值）

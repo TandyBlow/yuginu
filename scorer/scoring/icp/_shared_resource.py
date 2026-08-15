@@ -8,7 +8,7 @@ from typing import List
 
 from model.card import (
     Card, TriggerCondition, ROW_MAIN,
-    iter_effect_groups,
+    iter_effect_groups, iter_effect_groups_full,
 
 )
 from database.card_db import TYPE_XYZ
@@ -121,18 +121,18 @@ def apply_shared_resource_penalty(icp_raw: float, card: Card, pools: List[Shared
     """
     penalty = 0.0
     for pool in pools:
-        consuming_effects = [(m, atoms) for m, atoms in iter_effect_groups(card, ROW_MAIN)
+        consuming_effects = [(m, full, atoms) for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN)
                              if m.id in pool.consuming_effects]
         if len(consuming_effects) < 2:
             continue
         # 按价值排序，最优效果全额，其余35%
         sorted_effects = sorted(consuming_effects,
-                                key=lambda pair: get_effect_icp_raw(pair[0], pair[1], card),
+                                key=lambda pair: get_effect_icp_raw(pair[1], pair[2], card),
                                 reverse=True)
-        naive_sum = sum(get_effect_icp_raw(m, atoms, card) for m, atoms in sorted_effects)
-        adjusted = get_effect_icp_raw(sorted_effects[0][0], sorted_effects[0][1], card)
-        for m, atoms in sorted_effects[1:]:
-            adjusted += get_effect_icp_raw(m, atoms, card) * 0.35
+        naive_sum = sum(get_effect_icp_raw(full, atoms, card) for _, full, atoms in sorted_effects)
+        adjusted = get_effect_icp_raw(sorted_effects[0][1], sorted_effects[0][2], card)
+        for _, full, atoms in sorted_effects[1:]:
+            adjusted += get_effect_icp_raw(full, atoms, card) * 0.35
         penalty += naive_sum - adjusted
     return clamp(icp_raw - penalty, 0.0, 10.0)
 

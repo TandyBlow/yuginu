@@ -5,7 +5,7 @@ from typing import Dict, List, Optional
 
 from model.card import (
     Card, EffectMeta, ROW_MAIN,
-    iter_effect_groups,
+    iter_effect_groups, iter_effect_groups_full,
 )
 
 
@@ -14,12 +14,12 @@ from ._effect_icp_core import calculate_effect_icp
 
 def _shared_effect_groups(card: Card) -> Dict[tuple, List[tuple]]:
     """按 SHARED_OPT 原子的 shared_effect_ids 分组效果（2026-08-11 由 shared_opt_group 字段迁移）。
-    每组值 = [(meta, atoms), ...] 效果组。"""
+    每组值 = [(meta, full, atoms), ...] 效果组。"""
     shared_groups: Dict[tuple, List[tuple]] = {}
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for a in atoms:
             if a.type == "FREQUENCY_RESTRICTION" and a.shared_effect_ids:
-                shared_groups.setdefault(tuple(sorted(a.shared_effect_ids)), []).append((m, atoms))
+                shared_groups.setdefault(tuple(sorted(a.shared_effect_ids)), []).append((m, full, atoms))
                 break
     return shared_groups
 
@@ -29,14 +29,14 @@ def detect_shared_opt_effects(card: Card) -> List[List[EffectMeta]]:
     每组中所有effect共享同一次使用次数（"这个卡名的①②的效果1回合只能有1次使用其中任意1个"）。
     例：自奏之阶（Crescendo）→ ①和②共享OPT → [[eff_1, eff_2]]
     """
-    return [[m for m, atoms in group] for group in _shared_effect_groups(card).values()]
+    return [[m for m, full, atoms in group] for group in _shared_effect_groups(card).values()]
 
 
 def extract_affected_effect_numbers(card: Card) -> List[int]:
     """提取共享OPT声明的受影响编号列表（从 SHARED_OPT 原子的 shared_effect_ids 读）。
     如"这个卡名的①②的效果1回合只能有1次使用其中任意1个" → [1, 2]
     """
-    for _, atoms in iter_effect_groups(card, ROW_MAIN):
+    for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for a in atoms:
             if a.type == "FREQUENCY_RESTRICTION" and a.shared_effect_ids:
                 return sorted(a.shared_effect_ids)
@@ -69,15 +69,11 @@ def _shared_opt_adjustment(card: Card, deck: Optional[List[Card]] = None) -> flo
     card.effect_group_icp.clear()
     for gid, group in shared_groups.items():
         values = []
-        for m, atoms in group:
+        for m, full, atoms in group:
             # §2.5 spec对齐: 标记组内效果为MAX_IN_GROUP聚合模式
             m.aggregation_mode = 'MAX_IN_GROUP'
             # 计算该效果的ICP贡献
-            try:
-                eff_val = calculate_effect_icp(m, atoms, card, deck)
-            except:
-                eff_val = sum(a.base_value for a in atoms if not a.is_multiplier) * 0.5
-            values.append(eff_val)
+            values.append(calculate_effect_icp(full, atoms, card, deck))
 
         if len(values) >= 2:
             sum_val = sum(values)

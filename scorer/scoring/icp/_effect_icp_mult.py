@@ -17,9 +17,9 @@ from ._frequency import _aggregate_frequency
 from ._timing import _get_timing_window
 from ._effect_icp_mult_helpers import _apply_cond_timing_discount, _compute_opponent_self_select
 
-def _compute_effect_multipliers(meta, full, atoms, card):
-    freq_mult = _aggregate_frequency(meta, full, atoms, card)
-    timing_mult = _get_timing_window(meta, full, card)
+def _compute_effect_multipliers(full, atoms, card):
+    freq_mult = _aggregate_frequency(full, atoms, card)
+    timing_mult = _get_timing_window(full, card)
     # §2.4.3: AlternativeTrigger的spell_speed = max(各子选项spell_speed)
     if get_trigger_decl(full).alternative_trigger and get_trigger_decl(full).alternative_trigger.triggers:
         alt_ss = max(opt.spell_speed for opt in get_trigger_decl(full).alternative_trigger.triggers)

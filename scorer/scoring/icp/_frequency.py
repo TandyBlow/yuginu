@@ -15,8 +15,8 @@ from probability_tables import (
 
 
 
-def _aggregate_frequency(meta, full, atoms, card: Card) -> float:
-    """聚合所有频率约束 — min规则（§2.5）。meta=文本读过渡，full=全原子含元数据。"""
+def _aggregate_frequency(full, atoms, card: Card) -> float:
+    """聚合所有频率约束 — min规则（§2.5）。full=全原子含元数据。"""
     freq_atom = next((a for a in atoms if a.type == "FREQUENCY_RESTRICTION"), None)
     if freq_atom is not None:
         freq_str = freq_atom.declaration_payload.name if hasattr(freq_atom.declaration_payload, 'name') else str(freq_atom.declaration_payload)
@@ -54,7 +54,7 @@ def _aggregate_frequency(meta, full, atoms, card: Card) -> float:
             "ON_SUMMON", "ON_NORMAL_SUMMON",
         }
         physical_one_shot_triggers = extra_deck_triggers | normal_summon_triggers
-        tc_str = get_trigger_condition(meta).name if hasattr(get_trigger_condition(meta), 'name') else ""
+        tc_str = get_trigger_condition(full).name if hasattr(get_trigger_condition(full), 'name') else ""
         if tc_str in physical_one_shot_triggers and _sr and _sr.get('in_cond_effect'):
             if tc_str in extra_deck_triggers or (_sr and _sr.get('destroy_self')):
                 mult = min(mult, 1.0)
@@ -101,7 +101,7 @@ def _aggregate_frequency(meta, full, atoms, card: Card) -> float:
         # P47-FIX-6: PASSIVE_SUBSTITUTE（代破）使用RESOURCE_BOUNDED频率模型
         # §2.5: 代破默认max_uses=2 → ×1.3, 受HARD_OPT约束时取min
         # Step A: max_uses 由 parser 附到 DESTROY_SUBSTITUTE 原子字段（禁读原文）
-        if get_trigger_condition(meta) == TriggerCondition.PASSIVE_SUBSTITUTE:
+        if get_trigger_condition(full) == TriggerCondition.PASSIVE_SUBSTITUTE:
             _ds = next((a for a in atoms if a.type.startswith("DESTROY_SUBSTITUTE")), None)
             max_uses = (_ds.max_uses or 2) if _ds else 2  # 代破默认2
             resource_mult = 1.0 + 0.3 * (max_uses - 1)
@@ -129,11 +129,11 @@ def _aggregate_frequency(meta, full, atoms, card: Card) -> float:
                                             "DESTROY_SUBSTITUTE_TRIBUTE_SELF", "DESTROY_SUBSTITUTE_BANISH_SELF",
                                             "DESTROY_SUBSTITUTE_DETACH") for a in atoms)
     if (
-        not meta.triggered_passive
+        not meta_value(full, 'TRIGGERED_PASSIVE', False)
         and not has_lock_atom
         and not has_floating_atom
         and not has_destroy_substitute_atom
-        and get_trigger_condition(meta) in (
+        and get_trigger_condition(full) in (
             TriggerCondition.RITUAL_CONDITION,
             TriggerCondition.PASSIVE,
             TriggerCondition.PASSIVE_META_GRANT,
@@ -147,7 +147,7 @@ def _aggregate_frequency(meta, full, atoms, card: Card) -> float:
     # P26-I2: FLIP 怪兽 frequency_multiplier 自动修正 ×1.5
     # FLIP怪兽效果可通过重新盖放→翻开多次重复使用被翻开的场合效果
     # 频率上限比普通怪兽高50%（×1.5 vs ×1.0），但不高于硬性频率限制
-    if bool(card.ctype & TYPE_FLIP) and get_trigger_condition(meta) in (
+    if bool(card.ctype & TYPE_FLIP) and get_trigger_condition(full) in (
         TriggerCondition.ON_FLIP,
         TriggerCondition.ON_FLIP_SUMMON,
     ):

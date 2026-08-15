@@ -10,7 +10,7 @@ from model.card import meta_value
 
 from ._quality import _calculate_quality, _calculate_source
 
-def _accumulate_conditional_amplification_icp(meta, full, card, mults):
+def _accumulate_conditional_amplification_icp(full, card, mults):
     # 4b 收尾: meta.conditional_amplification 字段读 → CONDITIONAL_AMPLIFICATION 原子
     ca = meta_value(full, 'CONDITIONAL_AMPLIFICATION', None)
     if ca is None:
@@ -29,7 +29,7 @@ def _accumulate_conditional_amplification_icp(meta, full, card, mults):
         a_base = atom.base_value if atom.base_value != 0.0 else ATOM_BASE_VALUES.get(atom.type, 0.0)
         if a_base == 0.0:
             continue
-        _a_quality = _calculate_quality(atom, card, meta)
+        _a_quality = _calculate_quality(atom, card, full)
         # P20修复·SEARCH原子使用search_precision_multiplier替代quality_multiplier
         if atom.type and atom.type.startswith("SEARCH") and atom.search_precision_multiplier > 0:
             _a_quality = atom.search_precision_multiplier

@@ -13,7 +13,7 @@ from ._factors import removal_diminishing_factor
 from ._quality import _calculate_quality, _calculate_source
 from model.card import meta_value
 
-def _accumulate_conditional_group_icp(meta, full, card, mults):
+def _accumulate_conditional_group_icp(full, card, mults):
     freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult, self_select_discount, opponent_self_select = mults
     _gi_total = 0.0
     # 前段期望产出量估算（简版：基于阈值来源和文本线索）
@@ -53,7 +53,7 @@ def _accumulate_conditional_group_icp(meta, full, card, mults):
                 gbase = ATOM_BASE_VALUES[gatom.type]
             if gbase == 0.0:
                 continue
-            gquality = _calculate_quality(gatom, card, meta)
+            gquality = _calculate_quality(gatom, card, full)
             gsource = _calculate_source(gatom)
             # P20修复·SEARCH原子使用search_precision_multiplier替代quality_multiplier
             _eff_gquality = gquality

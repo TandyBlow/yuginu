@@ -16,7 +16,7 @@ from ._post_destruct import _check_post_destruct_synergy
 from database.card_db import TYPE_PENDULUM
 
 
-def _accumulate_atoms_icp(meta, full, atoms, card, deck, mults):
+def _accumulate_atoms_icp(full, atoms, card, deck, mults):
     freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult, self_select_discount, opponent_self_select = mults
     _atoms_total = 0.0
     max_atom_value = 0.0
@@ -30,7 +30,7 @@ def _accumulate_atoms_icp(meta, full, atoms, card, deck, mults):
         if base == 0.0:
             continue
 
-        quality = _calculate_quality(atom, card, meta)
+        quality = _calculate_quality(atom, card, full)
         source = _calculate_source(atom)
         if atom.rider == Rider.RIDER_IGNORE_SUMMON_COND:
             base = adjust_ignore_summon_cond_bonus(atom, base, deck)
