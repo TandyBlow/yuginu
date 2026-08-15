@@ -1,8 +1,8 @@
-"""_effect_access — 消费方统一访问契约：效果组（EffectMeta + 原子列表）遍历。
+"""_effect_access — 消费方统一访问契约：按 effect_id 分组的效果原子列表遍历。
 
-去 Effect 包装后的统一入口。ceffects 行 = 平铺 AtomEffect，每效果组以 EFFECT_HEAD 原子
-开头（payload=EffectMeta 结构体），其后依次为：元数据原子（效果级语义，is_meta）+ 粒度原子，
-effect_id 归组。本模块按 EFFECT_HEAD 切分供给效果组。消费方禁止直接遍历 ceffects 行。
+去 Effect 包装后的统一入口。ceffects 行 = 平铺 AtomEffect，每效果组以 effect_id 归组
+（元数据原子 is_meta 供 find_atom/meta_value 读取效果级语义，粒度原子进动作视图）。
+本模块按 effect_id 变化切分供给效果组。消费方禁止直接遍历 ceffects 行。
 """
 
 # 效果级元数据原子类型（parser/_metadata_atoms.py 发出；iter_effect_groups 从动作视图排除，

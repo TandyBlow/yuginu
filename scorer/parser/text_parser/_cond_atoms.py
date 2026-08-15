@@ -60,7 +60,7 @@ def _payload(kind: str, **kw):
 def extract_cond_table_atoms(card, main_metas) -> list:
     """复刻 _cond_table combined_text（cdesc + ROW_MAIN 条件句）扫描，发 FIELD_PRESENCE 与 4b-8..13 COND 原子。
 
-    main_metas = ROW_MAIN 效果组 EffectMeta 列表（声明过滤后，与消费端 effect_heads 一致）。
+    main_metas = ROW_MAIN 效果组 EffectMeta 列表（声明过滤后，parser 内部 EFFECT_HEAD payload）。
     payload kind 分派惩罚公式；region_prefixed 供消费端跳过密度型站点（区域型由本组单独发）。
     """
     text = card.cdesc or ''
