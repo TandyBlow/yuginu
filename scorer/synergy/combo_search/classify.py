@@ -2,7 +2,7 @@
 from typing import List
 
 
-from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups, iter_effect_groups_full, get_trigger_condition
 
 
 def resolve_search_scope(atoms, card_db=None) -> list:
@@ -74,8 +74,8 @@ def classify_handtraps(deck_names: List[str], card_db) -> List[str]:
         card = card_db.get_card_by_name(name) if hasattr(card_db, 'get_card_by_name') else None
         if card is None:
             continue
-        for m, atoms in iter_effect_groups(card, ROW_MAIN):
-            if m.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
+        for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+            if get_trigger_condition(full) == TriggerCondition.IGNITION_FROM_HAND:
                 has_disrupt = any(
                     a.type and (a.type.startswith("NEGATE") or a.type.startswith("LOCK") or
                                 a.type in ("DESTROY", "BANISH", "BOUNCE"))

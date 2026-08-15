@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_public — 由 moves.py 拆出"""
@@ -7,7 +6,7 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER
 from typing import List, Tuple
 
-from model.card import TriggerCondition, ROW_MAIN, iter_effect_groups
+from model.card import TriggerCondition, ROW_MAIN, iter_effect_groups_full, meta_value
 from database.card_db import TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from ..atoms import has_atom_type
 from ..classify import resolve_search_scope
@@ -43,19 +42,20 @@ def generate_legal_moves(state: GameState, card_db=None) -> List[Tuple[str, str]
                     moves.append((f"上级召唤 {card_name}（解放2只）", str(card.cid)))
 
         # 2. 手卡发动效果
-        for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+            costs = meta_value(full, 'COSTS', [])
             # 2a. 从手卡自身特召（SS_SELF_FROM_HAND）
             if has_atom_type(atoms, "SS_SELF_FROM_HAND"):
-                if can_pay_cost(state, m.costs):
+                if can_pay_cost(state, costs):
                     moves.append((f"{card_name} 从手卡自身特召", str(card.cid)))
 
             # 2b. 手卡检索（SEARCH）
-            if has_atom_type(atoms, "SEARCH") and get_trigger_condition(m) in (
+            if has_atom_type(atoms, "SEARCH") and get_trigger_condition(full) in (
                 TriggerCondition.IGNITION_FROM_HAND,
                 TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
                 TriggerCondition.ON_ANY,
             ):
-                if can_pay_cost(state, m.costs):
+                if can_pay_cost(state, costs):
                     target_cards = resolve_search_scope(atoms, card_db)
                     # 限制候选项最多5个
                     for i, target in enumerate(target_cards[:5]):
@@ -64,9 +64,9 @@ def generate_legal_moves(state: GameState, card_db=None) -> List[Tuple[str, str]
                         moves.append((f"{card_name} 检索 {target_name}", str(target_id)))
 
         # 3. 启动连锁中的效果（场上怪兽的起动效果）
-        for m in effect_heads(card, ROW_MAIN):
-            if m.trigger_condition == TriggerCondition.IGNITION and card_name in state.field:
-                if can_pay_cost(state, m.costs):
+        for m, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+            if get_trigger_condition(full) == TriggerCondition.IGNITION and card_name in state.field:
+                if can_pay_cost(state, meta_value(full, 'COSTS', [])):
                     moves.append((f"{card_name} 发动起动效果", str(card.cid)))
 
     return moves

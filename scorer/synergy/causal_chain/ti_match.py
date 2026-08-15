@@ -3,8 +3,7 @@
 from typing import Optional, List
 from dataclasses import dataclass, field
 
-from model.card import effect_heads
-from model.card import Card, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN, iter_effect_groups
+from model.card import Card, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN, iter_effect_groups, iter_effect_groups_full, meta_value, get_trigger_condition
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
 
@@ -47,8 +46,9 @@ def check_ti_match(atom: AtomEffect, other_card: Card, source_card: Optional[Car
         return TiMatchResult(is_match=False, probability=0.0)
 
     for event in events:
-        for m in effect_heads(other_card, ROW_MAIN):
-            tc_name = m.trigger_condition.name if hasattr(m.trigger_condition, 'name') else ""
+        for m, full, _ in iter_effect_groups_full(other_card, ROW_MAIN):
+            tc_cond = get_trigger_condition(full)
+            tc_name = tc_cond.name
             if tc_name == event:
                 # §2.4.2 / §5.9.2 TRIGGER_SOURCE_SCOPE：触发源卡C须满足X的scope约束
                 tc = getattr(m, 'trigger_constraint', None)
@@ -64,9 +64,9 @@ def check_ti_match(atom: AtomEffect, other_card: Card, source_card: Optional[Car
                 discount = _get_listener_specificity_discount(tc_name, tc)
 
                 # 估算触发概率
-                if m.is_mandatory:
+                if meta_value(full, 'MANDATORY', False):
                     prob = 1.0
-                elif m.trigger_condition in (
+                elif tc_cond in (
                     TriggerCondition.IGNITION,
                     TriggerCondition.IGNITION_FROM_HAND,
                     TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
@@ -76,7 +76,7 @@ def check_ti_match(atom: AtomEffect, other_card: Card, source_card: Optional[Car
                     TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH,
                 ):
                     prob = 0.8
-                elif m.spell_speed >= 2:
+                elif meta_value(full, 'SPELL_SPEED', 1) >= 2:
                     eff_text = (m.effect_text or '') + (m.condition_text or '')
                     if '对方' in eff_text:
                         prob = 0.6 if '回合' in eff_text else 0.7

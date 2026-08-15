@@ -3,8 +3,7 @@
 from typing import Optional, List
 from dataclasses import dataclass, field
 
-from model.card import effect_heads
-from model.card import Card, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN, iter_effect_groups
+from model.card import Card, AtomEffect, TriggerCondition, ClosedLoop, LoopEdge, ROW_MAIN, iter_effect_groups, iter_effect_groups_full, meta_value, get_trigger_condition
 from database.card_db import TYPE_CONTINUOUS, TYPE_EQUIP, TYPE_FIELD, TYPE_PENDULUM
 from utils import clamp
 from registry.atom_catalog import ATOM_TO_EVENTS
@@ -42,7 +41,7 @@ def _card_resource_flow(card: Card) -> tuple[float, int]:
     """计算单卡净资源产出：回环原子 +1、消耗原子 -1（§5.9.1 v2 判据）"""
     net = 0.0
     recycled = 0
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for atom in atoms:
             at = atom.type or ""
             if at in _RECYCLE_RESOURCE_ATOMS:
@@ -52,7 +51,7 @@ def _card_resource_flow(card: Card) -> tuple[float, int]:
                 net -= 1.0
             elif at.startswith("COST_"):
                 net -= 1.0
-        for cost in m.costs:
+        for cost in meta_value(full, 'COSTS', []):
             net -= 1.0  # 每个 cost 动作消耗资源
     return net, recycled
 
@@ -121,8 +120,8 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
                     match = check_ti_match(atom, other, source_card=c)
                     if not match or match.discount < 0.44:
                         continue
-                    for o_m in effect_heads(other, ROW_MAIN):
-                        tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
+                    for o_m, full, _ in iter_effect_groups_full(other, ROW_MAIN):
+                        tc_name = get_trigger_condition(full).name
                         if tc_name.startswith("ON_"):
                             break
                     else:
@@ -157,8 +156,8 @@ def calculate_loop_bonus_per_card(deck: list[Card]) -> dict[str, float]:
                 for other in deck:
                     if other.cname == c.cname:
                         continue
-                    for o_m in effect_heads(other, ROW_MAIN):
-                        tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
+                    for o_m, full, _ in iter_effect_groups_full(other, ROW_MAIN):
+                        tc_name = get_trigger_condition(full).name
                         if tc_name == sp_event or tc_name == "ON_ANY":
                             from scoring.syn._ti_matching import _get_listener_specificity_discount
                             tc = getattr(o_m, 'trigger_constraint', None)
@@ -263,8 +262,8 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                         continue
                     # 额外守卫：只匹配监听型触发条件(ON_*)，排除 IGNITION/PASSIVE 等非监听型
                     # IGNITION/PASSIVE get inherent=0.5 default→pass filter but aren't listeners
-                    for o_m in effect_heads(other, ROW_MAIN):
-                        tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
+                    for o_m, full, _ in iter_effect_groups_full(other, ROW_MAIN):
+                        tc_name = get_trigger_condition(full).name
                         if tc_name.startswith("ON_"):
                             break
                     else:
@@ -312,8 +311,8 @@ def detect_closed_loops(card: Card, deck: list[Card]) -> float:
                 for other in deck:
                     if other.cname == c.cname:
                         continue
-                    for o_m in effect_heads(other, ROW_MAIN):
-                        tc_name = o_m.trigger_condition.name if hasattr(o_m.trigger_condition, 'name') else ""
+                    for o_m, full, _ in iter_effect_groups_full(other, ROW_MAIN):
+                        tc_name = get_trigger_condition(full).name
                         if tc_name == sp_event or tc_name == "ON_ANY":
                             # 跟主怪兽段一样的 listener_specificity 过滤
                             from scoring.syn._ti_matching import _get_listener_specificity_discount
