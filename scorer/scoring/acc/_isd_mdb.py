@@ -7,7 +7,7 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER, TYPE_SPIRIT, TYPE_FLIP, TYPE_TUNER
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, ROW_MAIN, iter_effect_groups, iter_effect_groups_full, meta_value
 from database.card_db import TYPE_SYNCHRO, TYPE_NORMAL
 from utils import clamp
 from ._search_util import _search_scope_allows_card_type, _search_scope_matches_card
@@ -130,8 +130,8 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
         base = max(base, 8.5)
     # §2.4.1.7: IGNITION边界——cost从手卡发动（ISD≥9.5）
     has_hand_modifier = any(
-        m.isd_modifier == "can_activate_from_hand"
-        for m in effect_heads(card, ROW_MAIN)
+        meta_value(full, 'ISD_MODIFIER', '') == "can_activate_from_hand"
+        for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
     )
     if has_hand_modifier:
         base = max(base, 9.5)

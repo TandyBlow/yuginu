@@ -2,8 +2,7 @@
 
 
 from typing import Dict, List, Optional, Set, Tuple
-from model.card import effect_heads
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups_full
 from utils import clamp
 import re
 from ._lock_staples import get_excluded_staples, get_exclusion_degree, calculate_archetype_purity
@@ -92,8 +91,8 @@ def _calculate_lock_opportunity_cost(card: Card, deck: List[Card]) -> float:
     对card所有自肃分别计算机会成本后累加。
     """
     total_cost = 0.0
-    for m in effect_heads(card, ROW_MAIN):
-        for lock in m.self_lock:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        for lock in [a.declaration_payload for a in full if a.type == 'SELF_LOCK']:
             if lock.scope == 'OPPONENT_ONLY':
                 continue
             total_cost += calculate_self_lock_opportunity_cost(

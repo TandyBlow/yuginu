@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_decl
 
 """_cond_detect — 由 acc.py 拆出"""
@@ -6,7 +5,7 @@ from model.card import get_trigger_decl
 
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups, iter_effect_groups_full, meta_value
 from utils import clamp
 import re
 from ._cond_util import matches_card_type_str
@@ -25,7 +24,7 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
     """
     prerequisites = []
 
-    for m in effect_heads(C, ROW_MAIN):
+    for m, full, _ in iter_effect_groups_full(C, ROW_MAIN):
         # 类型1：检测GY_HAS_ARCHETYPE_CARDTYPE约束
         if get_trigger_decl(m).trigger_constraint:
             tc = get_trigger_decl(m).trigger_constraint
@@ -70,7 +69,7 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
                         })
 
         # 类型2：检测cost中的EXACT_NAME要求（对方需要特定卡在场）
-        for cost_atom in m.costs:
+        for cost_atom in meta_value(full, 'COSTS', []):
             if hasattr(cost_atom, 'exact_name_targets'):
                 for target_name in cost_atom.exact_name_targets:
                     matching = [c for c in D if c.cname == target_name]

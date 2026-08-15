@@ -6,7 +6,7 @@ from model.card import get_trigger_decl
 
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups_full, meta_value
 from utils import clamp
 import re
 from ._cond_table import _calculate_cond_table_penalty
@@ -40,8 +40,8 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
 
     # ===== PASSIVE/AUTO_APPLY效果前置出场方式条件扣分 =====
     # spec: "仪式召唤的这张卡在怪兽区域存在" → -1.0
-    for m in effect_heads(card, ROW_MAIN):
-        if m.summon_origin_requirement not in (SummonOrigin.ANY, None):
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        if meta_value(full, 'SUMMON_ORIGIN_REQUIREMENT', SummonOrigin.ANY) not in (SummonOrigin.ANY, None):
             base -= 1.0
 
     # ===== 事件触发型COND扣分（P17修复） =====
@@ -95,8 +95,8 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
             base += penalty
 
     # 自肃扣分（排除OPPONENT_ONLY正面封锁）
-    for m in effect_heads(card, ROW_MAIN):
-        for lock in m.self_lock:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        for lock in [a.declaration_payload for a in full if a.type == 'SELF_LOCK']:
             if lock.scope == 'OPPONENT_ONLY':
                 continue
             base -= 0.5

@@ -24,7 +24,7 @@ from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import effect_heads
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, material_requirement, iter_effect_groups
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, material_requirement, iter_effect_groups, iter_effect_groups_full, meta_value
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 import re
@@ -86,8 +86,8 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
         for m in effect_heads(card, ROW_MAIN):
             if m.trigger_condition == TriggerCondition.IGNITION_FROM_HAND:
                 base = max(base, 10.0)
-        for m in effect_heads(card, ROW_MAIN):
-            if m.isd_modifier == "can_activate_from_hand":
+        for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+            if meta_value(full, 'ISD_MODIFIER', '') == "can_activate_from_hand":
                 base = max(base, 9.5)
         if card.ctype & TYPE_LINK and mat is None:
             base += 0.5

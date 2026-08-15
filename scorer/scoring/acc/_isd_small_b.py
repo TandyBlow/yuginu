@@ -7,7 +7,7 @@ from probability_tables import ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import effect_heads
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups_full, meta_value
 from utils import clamp
 import re
 
@@ -166,12 +166,12 @@ def tribute_ease(card: Card, deck: List[Card]) -> float:
     for other in deck:
         if other.cname == card.cname:
             continue
-        for m, atoms in iter_effect_groups(other, ROW_MAIN):
+        for m, full, atoms in iter_effect_groups_full(other, ROW_MAIN):
             # Token生成（提供祭品）
             if _has_atom_with_scope(atoms, "SS_TOKEN", "SELF_ONLY"):
                 bonus += 0.5
             # 双重祭品（USE_FACILITATION + TRIBUTE_SUBSTITUTE_DOUBLE）
             if m.trigger_condition == TriggerCondition.USE_FACILITATION:
-                if any(cost.type == "TRIBUTE_SUBSTITUTE_DOUBLE" for cost in m.costs):
+                if any(cost.type == "TRIBUTE_SUBSTITUTE_DOUBLE" for cost in meta_value(full, 'COSTS', [])):
                     bonus += 0.8
     return clamp(bonus, -1.0, 2.0)

@@ -27,7 +27,7 @@ from scoring.isd_extensions import (
 from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, declaration_pairs, ROW_MAIN, ROW_PENDULUM, iter_effect_groups
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, declaration_pairs, ROW_MAIN, ROW_PENDULUM, iter_effect_groups, iter_effect_groups_full, meta_value
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
 from utils import clamp
 import re
@@ -167,8 +167,8 @@ def _calculate_isd(card: Card, deck: List[Card]) -> float:
             for m, atoms in iter_effect_groups(card, ROW_MAIN) for a in atoms
         )
         has_hand_modifier = any(
-            m.isd_modifier == "can_activate_from_hand"
-            for m in effect_heads(card, ROW_MAIN)
+            meta_value(full, 'ISD_MODIFIER', '') == "can_activate_from_hand"
+            for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
         )
         has_ss_path = (has_ignition_from_hand or has_ss_self_from_hand
                        or has_self_ss or has_hand_modifier)

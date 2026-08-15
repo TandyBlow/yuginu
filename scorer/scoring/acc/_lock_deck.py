@@ -4,7 +4,7 @@
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import effect_heads
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, declaration_names, ROW_MAIN
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, declaration_names, ROW_MAIN, iter_effect_groups_full, meta_value
 from utils import clamp
 import re
 from ._isd_small_a import has_self_ss
@@ -31,7 +31,7 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
     # 2026-08-13 迁移：Type 1 SUMMON_RULE 纯限制无 cost，迁为声明原子后不在 row1；
     # 指名卡依赖已由下方 declaration_names(NAME_REFERENCE) 覆盖。
     required_cards: Set[str] = set()
-    for m in effect_heads(card, ROW_MAIN):
+    for m, full, _ in iter_effect_groups_full(card, ROW_MAIN):
         if m.trigger_condition != TriggerCondition.INHERENT_SUMMON:
             continue
         sr_text = m.cost_text or ''
@@ -40,7 +40,7 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
             if name != card.cname:
                 required_cards.add(name)
         # 从cost scope中提取EXACT_NAME
-        for cost in m.costs:
+        for cost in meta_value(full, 'COSTS', []):
             if cost.scope and cost.scope.scope_type == 'EXACT_NAME':
                 if cost.scope.value != card.cname:
                     required_cards.add(cost.scope.value)
