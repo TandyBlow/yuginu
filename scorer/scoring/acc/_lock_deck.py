@@ -30,8 +30,8 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
     # 2026-08-13 迁移：Type 1 SUMMON_RULE 纯限制无 cost，迁为声明原子后不在 row1；
     # 指名卡依赖已由下方 declaration_names(NAME_REFERENCE) 覆盖。
     required_cards: Set[str] = set()
-    for m, full, _ in iter_effect_groups_full(card, ROW_MAIN):
-        if m.trigger_condition != TriggerCondition.INHERENT_SUMMON:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) != TriggerCondition.INHERENT_SUMMON:
             continue
         # 从「」中提取卡名（MENTIONS_CARD_NAME 原子 cost 列表，替代原文 cost_text 读）
         mentions = meta_value(full, 'MENTIONS_CARD_NAME', None)

@@ -5,7 +5,7 @@ EffectMeta 结构体（效果级字段）；trigger_condition/trigger_decl 从 T
 与 _trigger_access 读法一致。由 parser 折叠点（atomize_effect / segment_card）调用。
 """
 
-from model.card import AtomEffect, EffectMeta, TriggerDecl, get_trigger_condition, get_trigger_decl
+from model.card import AtomEffect, EffectMeta, TriggerDecl
 
 
 def _effect_to_meta(eff: EffectMeta) -> EffectMeta:
@@ -44,8 +44,19 @@ def _effect_to_meta(eff: EffectMeta) -> EffectMeta:
         activation_state_class=eff.activation_state_class,
         optional_alt_cost=eff.optional_alt_cost,
         conditional_choice_upgrade=eff.conditional_choice_upgrade,
-        trigger_condition=get_trigger_condition(eff),
-        trigger_decl=get_trigger_decl(eff),
+        trigger_condition=eff._trigger_condition,
+        trigger_decl=TriggerDecl(
+            compound_trigger=eff._compound_trigger,
+            alternative_trigger=eff._alternative_trigger,
+            alt_largest_window_enum=eff._alt_largest_window_enum,
+            trigger_constraint=eff._trigger_constraint,
+            trigger_subject=eff._trigger_subject,
+            on_targeted_sub_type=eff._on_targeted_sub_type,
+            on_destroyed_combine_effect_battle=eff._on_destroyed_combine_effect_battle,
+            float_leave_key=eff._float_leave_key,
+            main_phase_scope=eff._main_phase_scope,
+            chain_link_above=eff._chain_link_above,
+        ),
     )
 
 

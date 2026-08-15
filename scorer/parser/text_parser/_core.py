@@ -3,7 +3,7 @@ import os
 import re
 
 from model.card import (
-    Card, EffectMeta, TriggerCondition, get_trigger_condition,
+    Card, EffectMeta, TriggerCondition,
     FrequencyRestriction, ActivationSource, AtomEffect,
 )
 from database.card_db import TYPE_NORMAL, TYPE_PENDULUM
@@ -62,7 +62,7 @@ def segment_card(card: Card) -> Card:
     def _filter_decl(atoms: list[AtomEffect]) -> list[AtomEffect]:
         _drop = {a.effect_id for a in atoms
                  if a.type == "EFFECT_HEAD"
-                 and get_trigger_condition(a.declaration_payload) in _decl_triggers}
+                 and getattr(a.declaration_payload, 'trigger_condition', None) in _decl_triggers}
         return [a for a in atoms if a.effect_id not in _drop]
 
     if not os.environ.get('SKIP_DECL_FILTER'):

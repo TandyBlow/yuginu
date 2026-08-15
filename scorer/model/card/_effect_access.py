@@ -42,38 +42,37 @@ _EFFECT_HEAD = "EFFECT_HEAD"
 
 
 def iter_effect_groups(card, row_idx):
-    """按效果组遍历：yield (EffectMeta, 动作原子列表)。row_idx 为 ROW_MAIN/ROW_PENDULUM/ROW_DECLARATION。
+    """按效果组遍历：yield (None, 动作原子列表)。row_idx 为 ROW_MAIN/ROW_PENDULUM/ROW_DECLARATION。
 
-    以 EFFECT_HEAD 原子为组边界切分：head 的 payload 即组元数据；动作原子不含 head 与
-    元数据原子（元数据经 iter_effect_groups_full / find_atom 读取）。无 head 的行不 yield。
+    以 effect_id 变化为组边界切分（EFFECT_HEAD 已废弃）。元数据经 iter_effect_groups_full /
+    find_atom 读取。无效果组（空行）不 yield。meta 位保留 None 以维持 3 元组解包签名。
     """
     for meta, full, action in iter_effect_groups_full(card, row_idx):
         yield meta, action
 
 
 def iter_effect_groups_full(card, row_idx):
-    """按效果组遍历（完整视图）：yield (EffectMeta, 全原子列表, 动作原子列表)。
+    """按效果组遍历（完整视图）：yield (None, 全原子列表, 动作原子列表)。
 
-    全原子列表含 head 外的元数据原子（供 find_atom 读取效果级语义）；动作原子为
-    排除元数据后的粒度原子（评分动作流）。2026-08-15 完整语义模型过渡期接口。
+    以 effect_id 变化切组（2026-08-15 完整语义模型：EFFECT_HEAD 删除，effect_id 自带归属）。
+    全原子列表含元数据原子（供 find_atom 读取效果级语义）；动作原子为排除元数据后的
+    粒度原子（评分动作流）。meta 位保留 None 以维持 3 元组解包签名。
     """
     row = card.ceffects[row_idx]
-    meta = None
+    if not row:
+        return
     start = 0
+    cur_id = row[0].effect_id
     for i, a in enumerate(row):
-        if a.type == _EFFECT_HEAD:
-            if meta is not None:
-                yield meta, row[start:i], _action_only(row[start:i])
-            meta = a.declaration_payload
-            start = i + 1
-    if meta is None and row:
-        raise AssertionError(f'row {row_idx}: 平铺行有原子但无 EFFECT_HEAD 组头')
-    if meta is not None:
-        yield meta, row[start:], _action_only(row[start:])
+        if a.effect_id != cur_id:
+            yield None, row[start:i], _action_only(row[start:i])
+            cur_id = a.effect_id
+            start = i
+    yield None, row[start:], _action_only(row[start:])
 
 
 def _action_only(atoms):
-    return [a for a in atoms if a.type not in _METADATA_TYPES]
+    return [a for a in atoms if a.type != _EFFECT_HEAD and a.type not in _METADATA_TYPES]
 
 
 def find_atom(atoms, type_):
@@ -90,22 +89,7 @@ def meta_value(full, type_, default=None):
     return a.declaration_payload if a is not None else default
 
 
-def group_metadata(atoms):
-    """从（full 视图的）组原子列表取出全部元数据原子。"""
-    return [a for a in atoms if a.type in _METADATA_TYPES]
-
-
-def effect_heads(card, row_idx):
-    """该行全部 EFFECT_HEAD payload（效果组元数据），顺序即效果组顺序。"""
-    return [a.declaration_payload for a in card.ceffects[row_idx] if a.type == _EFFECT_HEAD]
-
-
 def all_atoms(card, row_idx):
     """行内全部动作原子（平铺，跨效果组；不含 EFFECT_HEAD 与元数据原子）。"""
     for _, _, action in iter_effect_groups_full(card, row_idx):
         yield from action
-
-
-def meta_rows(card):
-    """全部效果组元数据（3 行，与 ceffects 行对齐）。"""
-    return [effect_heads(card, i) for i in range(3)]
