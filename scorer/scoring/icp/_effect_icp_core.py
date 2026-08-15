@@ -5,7 +5,7 @@ import math
 from typing import List, Optional
 
 from model.card import (
-    Card, EffectMeta, FrequencyRestriction,
+    Card, EffectMeta, FrequencyRestriction, meta_value,
 )
 
 
@@ -19,10 +19,10 @@ def calculate_effect_icp(meta: EffectMeta, full: List, atoms: List, card: Card, 
     total = 0.0
     (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
      self_select_discount, opponent_self_select) = _compute_effect_multipliers(meta, full, atoms, card)
-    if meta.conditional_groups:
+    if meta_value(full, 'CONDITIONAL_GROUPS', None):
         total += _accumulate_conditional_group_icp(
-            meta, card, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
-                         self_select_discount, opponent_self_select))
+            meta, full, card, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
+                               self_select_discount, opponent_self_select))
     else:
         _atoms_total, _ = _accumulate_atoms_icp(
             meta, full, atoms, card, deck, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
@@ -40,4 +40,4 @@ def calculate_effect_icp(meta: EffectMeta, full: List, atoms: List, card: Card, 
     total += _accumulate_conditional_amplification_icp(
         meta, full, card, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult))
     # cost 已移出 ICP (归 EFF 分子 + ACC availability), 见 framework/decisions.md
-    return _apply_effect_level_finalizers(meta, atoms, card, total)
+    return _apply_effect_level_finalizers(full, atoms, card, total)

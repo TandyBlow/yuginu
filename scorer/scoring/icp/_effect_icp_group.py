@@ -11,14 +11,16 @@ from probability_tables import (
 
 from ._factors import removal_diminishing_factor
 from ._quality import _calculate_quality, _calculate_source
+from model.card import meta_value
 
-def _accumulate_conditional_group_icp(meta, card, mults):
+def _accumulate_conditional_group_icp(meta, full, card, mults):
     freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult, self_select_discount, opponent_self_select = mults
     _gi_total = 0.0
     # 前段期望产出量估算（简版：基于阈值来源和文本线索）
     # P(≥k) = max(0, min(1, (expected - k + 1) / expected))
     expected_count = 2  # 默认期望数量
-    for group in meta.conditional_groups:
+    _groups = meta_value(full, 'CONDITIONAL_GROUPS', None) or []
+    for group in _groups:
         if group.threshold_source == ThresholdSource.PRECEDING_DESTROY_COUNT:
             expected_count = 2  # 默认双方灵摆区/场上卡
         elif group.threshold_source == ThresholdSource.PRECEDING_SPECIAL_SUMMON_COUNT:
