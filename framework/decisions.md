@@ -165,3 +165,10 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **反击陷阱频率补设计（Type 3，已批）**：`frequency.py` 注释称"反击陷阱发动后留在场上"——OCG 错误（反击陷阱与通常陷阱一样送墓）→ 无频率句反击陷阱落 NO_RESTRICTION ×2.0 高估。补设计：反击陷阱归 ONE_TIME_USE ×1.0。
 - **撤回**：强欲之壶/死者苏生 无频率句却得 ONE_TIME_USE ×1.0 —— 框架 icp.md:5262 明文"魔陷天然一次性"，非 bug，撤回误判。
 - **文档**：parser.md §2.4/附录A/P52-FIX-9、icp.md §3.3/§2.5/is_mandatory 注释 全部同步；sync_check 需重跑确认 6/6。
+
+## 4b 语义原子化决策（2026-08-15 会话4）
+
+- **裁决默认（用户拍板）**：4b 剩余 ~20 项"需裁决"（三处手卡发动启发式矛盾 / mat 6 个对手画像启发式 / 仪式 GY 除外 canonical / obb MENTIONS_CARD_NAME 扩展 等）一律**忠实原子化**——parser 发原子但逐站点保现状（各启发式语义不变，矛盾原样保留），`refactor_equiv` 零漂移，矛盾待阶段5 统一裁决。
+- **已按此落地**：`FROM_HAND_ACTIVATION`（mat/_common:23 + db_phase1:63 的 `手卡+SS≥2`、mat/_api:91 的 `从手卡/前50字符`、eff/_retention:90 的 `可以从手卡` 三语义并存，payload 3 标志）。
+- **跨效果假阳性（_cond_table combined_text）**：旧 `_calculate_cond_table_penalty` 扫 `cdesc + ROW_MAIN条件句`，`re.search` 的 `.*?` 可跨效果配对——18548966 的 GY 模式把效果③"墓地存在"与效果①"场上有战士族2只"配对命中，cdesc 单独扫不出。→ COND 系原子**不能在 `_declaration.py`（声明提取先于效果分段）发射**，须在效果解析+声明过滤后按同一 combined_text 扫描（新模块 `parser/text_parser/_cond_atoms.py`，`_core.py` 挂载）。
+- **已按此落地**：`FIELD_PRESENCE_REQUIREMENT`（§4.3/§4.3.1 场上条件 16 站点，payload kind/scope/quantity/level/summon_type/region_prefixed 分派惩罚公式）。全库 119 命中卡 + 60 随机卡 0 漂移；区域前缀排除在发射端标注（密度型跳过，区域型由 HAND/GY/HAND_GY/PENDULUM 单独发）。
