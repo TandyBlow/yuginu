@@ -19,6 +19,7 @@ from ._cardlevel_restriction import _extract_cardlevel_use_restriction
 from ._declaration import extract_declaration_atoms
 from ._head_atom import _effect_to_head_atom, _build_trigger_atom, _replace_effect
 from ._freq_decl import finalize_effect_atoms
+from ._metadata_atoms import build_metadata_atoms
 
 
 # ===== 效果文本分段（入口） =====
@@ -149,12 +150,13 @@ def atomize_effect(card: Card, text: str,
         a.effect_id = 0
         a.seq = i
 
-    # 单一平铺列表：声明原子 + 每效果组（EFFECT_HEAD + 粒度原子）
+    # 单一平铺列表：声明原子 + 每效果组（EFFECT_HEAD + 元数据原子 + 粒度原子）
     flat: list[AtomEffect] = list(decl_atoms)
     for eff in new_effects:
         head = _effect_to_head_atom(eff)
         head.effect_id = eff.id
         head.seq = -1  # 组头标记（seq 打分期零消费）
         flat.append(head)
+        flat.extend(build_metadata_atoms(eff))  # 元数据原子（effect_id 已在构造时设置）
         flat.extend(eff.atoms)
     return flat

@@ -1,0 +1,95 @@
+"""_metadata_atoms — 效果级语义原子构造：从解析中间态 EffectMeta 折叠元数据原子。
+
+2026-08-15 完整语义模型：EffectMeta 每个结构化字段 → 一个语义原子（is_meta=True），
+消费方只从原子读、禁读原文文本。只发非默认值（find_atom 未命中=默认语义）。
+由 atomize_effect 折叠点调用，原子 effect_id=所属效果，插在 head 之后。
+"""
+
+from model.card import AtomEffect, EffectMeta
+
+
+def _meta_atom(type_: str, payload, eff_id: int, seq: int) -> AtomEffect:
+    return AtomEffect(
+        type=type_,
+        base_value=0.0,
+        is_meta=True,
+        category="effect_meta",
+        declaration_payload=payload,
+        effect_id=eff_id,
+        seq=seq,
+    )
+
+
+def _is_default(v) -> bool:
+    """非默认值才发原子；None/空串/空list/False 视为默认。"""
+    if v is None:
+        return True
+    if v is False:
+        return True
+    if v == "":
+        return True
+    if isinstance(v, (list, tuple, set, dict)) and len(v) == 0:
+        return True
+    return False
+
+
+def build_metadata_atoms(eff: EffectMeta) -> list[AtomEffect]:
+    """把效果级字段折叠成语义原子序列（每非默认字段一个，is_meta，effect_id=eff.id）。
+
+    seq 从 0 起自增；触发去归一化已由 TRIGGER 原子承担（头 payload 不再依赖）。
+    """
+    atoms: list[AtomEffect] = []
+    i = 0
+
+    def a(type_: str, payload):
+        nonlocal i
+        atoms.append(_meta_atom(type_, payload, eff.id, i))
+        i += 1
+
+    if not _is_default(eff.is_mandatory):
+        a("MANDATORY", eff.is_mandatory)
+    if not _is_default(eff.is_quick_effect):
+        a("QUICK_EFFECT", eff.is_quick_effect)
+    if eff.spell_speed != 1:
+        a("SPELL_SPEED", eff.spell_speed)
+    if not _is_default(eff.timing_word):
+        a("TIMING_WORD", eff.timing_word)
+    if not _is_default(eff.targets_how):
+        a("TARGETS_HOW", eff.targets_how)
+    if not _is_default(eff.is_one_time_use):
+        a("ONE_TIME_USE", eff.is_one_time_use)
+    if not _is_default(eff.triggered_passive):
+        a("TRIGGERED_PASSIVE", eff.triggered_passive)
+    if not _is_default(eff.activation_source):
+        a("ACTIVATION_SOURCE", eff.activation_source)
+    if not _is_default(eff.passive_zone):
+        a("PASSIVE_ZONE", eff.passive_zone)
+    if not _is_default(eff.is_negation_immune):
+        a("NEGATION_IMMUNE", eff.is_negation_immune)
+    for lock in eff.self_lock:
+        a("SELF_LOCK", lock)
+    if not _is_default(eff.summon_origin_requirement):
+        a("SUMMON_ORIGIN_REQUIREMENT", eff.summon_origin_requirement)
+    if not _is_default(eff.summon_material_condition):
+        a("SUMMON_MATERIAL_CONDITION", eff.summon_material_condition)
+    if not _is_default(eff.conditional_amplification):
+        a("CONDITIONAL_AMPLIFICATION", eff.conditional_amplification)
+    if not _is_default(eff.conditional_enhancement):
+        a("CONDITIONAL_ENHANCEMENT", eff.conditional_enhancement)
+    if not _is_default(eff.aggregation_mode):
+        a("AGGREGATION_MODE", eff.aggregation_mode)
+    if not _is_default(eff.conditional_effect_grant):
+        a("CONDITIONAL_EFFECT_GRANT", eff.conditional_effect_grant)
+    if not _is_default(eff.no_sequential_discount):
+        a("NO_SEQUENTIAL_DISCOUNT", eff.no_sequential_discount)
+    if not _is_default(eff.isd_modifier):
+        a("ISD_MODIFIER", eff.isd_modifier)
+    if not _is_default(eff.conditional_groups):
+        a("CONDITIONAL_GROUPS", eff.conditional_groups)
+    if not _is_default(eff.has_activation_state_condition):
+        a("ACTIVATION_STATE_CONDITION", eff.has_activation_state_condition)
+    if not _is_default(eff.optional_alt_cost):
+        a("OPTIONAL_ALT_COST", eff.optional_alt_cost)
+    if not _is_default(eff.conditional_choice_upgrade):
+        a("CONDITIONAL_CHOICE_UPGRADE", eff.conditional_choice_upgrade)
+    return atoms
