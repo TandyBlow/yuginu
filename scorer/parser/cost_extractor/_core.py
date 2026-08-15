@@ -36,8 +36,8 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_SEND_CONTINUOUS_ST_FROM_FIELD_TO_GY", quantity=1,
                             availability_factor=av, condition_rarity_penalty=rp))
 
-    # COST_SEND_SELF_TO_GY_FROM_HAND: "把手卡的这张卡送去墓地"（必须在泛用"送去墓地"之前，含「·」变体）
-    if re.search(r'把手卡(?:·|的)这张卡(?:送去墓地|送入墓地)', text):
+    # COST_SEND_SELF_TO_GY_FROM_HAND: "把手卡的这张卡送去墓地" / "把这张卡从手卡送去墓地"（必须在泛用"送去墓地"之前）
+    if re.search(r'(?:把手卡(?:·|的)这张卡|把(?:这张卡|此卡)从手卡)(?:送去墓地|送入墓地)', text):
         has_send_self_hand = True
         costs.append(CostAtom(type="COST_SEND_SELF_TO_GY_FROM_HAND", quantity=1,
                             availability_factor=1.0, condition_rarity_penalty=0.0))
@@ -98,6 +98,12 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_TRIBUTE", quantity=int(m.group(1)),
                             availability_factor=_cost_avail(text, 'field_monster'),
                             condition_rarity_penalty=_rarity_penalty(text, 'field_monster')))
+    # P??-FIX: 宾语前置/混合源解放——"把这张卡以外的自己的手卡·场上1只「恶魔」怪兽解放"
+    # （parser.md CostVerbPattern 解放行：把自己场上N只怪兽解放 的宾语前置变体）
+    if not costs and (m := re.search(r'把[^。，\n]{0,30}?(?:手卡·)?场上(\d+)只[^。，\n]{0,12}怪兽(?:解放|作为祭品)', text)):
+        costs.append(CostAtom(type="COST_TRIBUTE", quantity=int(m.group(1)),
+                            availability_factor=_cost_avail(text, 'field_monster'),
+                            condition_rarity_penalty=_rarity_penalty(text, 'field_monster')))
     # §3.2.2 L5885-5890: 丢弃限定子类型（从手卡把/将N张/只X丢弃、从手卡丢弃N张/只X、丢弃N张手卡）
     if m := re.search(r'从手卡(?:把|将)(\d+)[张只][^，。\n]{0,12}丢弃', text):
         costs.append(CostAtom(type=_discard_cost_subtype(m.group(0)), quantity=int(m.group(1)),
@@ -108,6 +114,10 @@ def extract_costs(text: str) -> list[CostAtom]:
                             availability_factor=0.90, condition_rarity_penalty=0.0))
     elif m := re.search(r'丢弃(\d+)张手卡', text):
         costs.append(CostAtom(type="COST_DISCARD", quantity=int(m.group(1)),
+                            availability_factor=0.90, condition_rarity_penalty=0.0))
+    elif re.search(r'把(?:这张卡|此卡)从手卡丢弃', text):
+        # P??-FIX: 自指手卡丢弃（手坑发动代价，无数量词形式）
+        costs.append(CostAtom(type="COST_DISCARD", quantity=1,
                             availability_factor=0.90, condition_rarity_penalty=0.0))
     # 泛用"送去/送入墓地才能发动"（跳过已匹配的特定子类型）
     # P??-FIX: 任意数量检测——「任意数量」cost采用期望值3
