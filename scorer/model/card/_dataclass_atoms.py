@@ -89,6 +89,14 @@ class AtomEffect:
     # 增量元信息，不改打分语义；-1=未标注（非 parser 产出路径）。
     effect_id: int = -1
     seq: int = -1
+    # 2026-08-15 文本启发式→结构化字段（阶段0语义盘点；打分禁读原文，由 parser 填充）
+    max_uses: int = 0                       # RESOURCE_BOUNDED "最多N次"上限（FREQUENCY/DESTROY_SUBSTITUTE）
+    counter_effect_target: str = ""         # COUNTER_PLACE 指示物作用目标（ATK/DEF/...）
+    aura_atk_bonus: int = 0                 # META_ATK_DEF_AURA 攻击力上升值
+    target_selection: str = ""              # TARGET_SELECTION: OPPONENT_CHOOSES（对方自选目标）
+    protection_condition_type: str = ""     # 条件性保护依赖外部状态 EQUIP/COUNTER/OTHER_CARD_FIELD/CARD_TYPE_COUNT
+    tribute_bypass_degree: str = ""         # CONDITIONAL_NORMAL_SUMMON 免祭品程度 full/partial/0
+    condition_kind: str = ""                # CONDITIONAL_NORMAL_SUMMON 条件模式
 
 
 @dataclass

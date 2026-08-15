@@ -69,6 +69,8 @@ class ConditionalEffectAmplification:
     amplified_atoms: list[AtomEffect] = field(default_factory=list)
     P_amplification_condition_met: float = 0.5
     is_pre_condition_not_post: bool = True  # True="的场合"=发动时判定（默认）；False=适用时判定
+    # 2026-08-15 阶段0盘点：发动状态条件类型（LINKED/MUTUAL_LINKED/属性在场类），estimate_P_state 改按此枚举分发
+    state_condition: str = ""
 
 
 @dataclass

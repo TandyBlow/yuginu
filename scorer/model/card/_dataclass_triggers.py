@@ -45,3 +45,8 @@ class TriggerDecl:
     trigger_constraint: Optional['TriggerConstraint'] = None
     trigger_subject: Optional['TriggerSubject'] = None
     on_targeted_sub_type: str = ""
+    # 2026-08-15 文本启发式→结构化字段（阶段0盘点）
+    on_destroyed_combine_effect_battle: bool = False  # ON_DESTROYED_BY_OPPONENT "攻击或者效果"OR文本
+    float_leave_key: str = ""                          # FLOATING离场方式 SENT_TO_GY/BANISHED/DESTROYED
+    main_phase_scope: str = ""                         # ON_MAIN_PHASE BOTH/OPPONENT/OWN
+    chain_link_above: int = 0                          # ON_CHAIN "连锁X以上"阈值

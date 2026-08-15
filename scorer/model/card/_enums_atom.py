@@ -284,7 +284,45 @@ class AtomType(Enum):
     TURN_COUNT_ADVANCE = auto()
     TURN_SKIP_OPPONENT = auto()
 
+    # === 效果级语义原子（2026-08-15 完整语义模型：EffectMeta 字段→原子，消费方只从原子读） ===
+    # 每效果组一个，is_meta=True；declaration_payload 装结构化语义（枚举/数值/结构体）。
+    # 打分禁读原文文本，本批原子是文本启发式的结构化替代。
+    MANDATORY = auto()               # 必发/选发
+    SPELL_SPEED = auto()             # 魔法速度 1/2/3
+    QUICK_EFFECT = auto()            # 是否诱发即时效果
+    TIMING_WORD = auto()             # IF/WHEN 时机词
+    TARGETS_HOW = auto()             # 取对象方式
+    ONE_TIME_USE = auto()            # 一回合一次（区别于频率乘数原子）
+    TRIGGERED_PASSIVE = auto()       # 一次性触发→持续生效复合模式
+    ACTIVATION_SOURCE = auto()       # 发动来源（手卡/墓地/灵摆区...）
+    PASSIVE_ZONE = auto()            # 被动效果生效区域
+    NEGATION_IMMUNE = auto()         # 免疫无效
+    SELF_LOCK = auto()               # 自肃（每锁一个原子）
+    SUMMON_ORIGIN_REQUIREMENT = auto()  # 召唤来源要求
+    SUMMON_MATERIAL_CONDITION = auto()  # 素材条件
+    CONDITIONAL_AMPLIFICATION = auto()  # 条件放大
+    CONDITIONAL_ENHANCEMENT = auto()    # 条件增强
+    AGGREGATION_MODE = auto()        # 组内聚合模式（MAX_IN_GROUP）
+    CONDITIONAL_EFFECT_GRANT = auto()   # 条件性赋予效果
+    NO_SEQUENTIAL_DISCOUNT = auto()     # 免顺序折扣
+    ISD_MODIFIER = auto()            # 独立发动判定修饰（can_activate_from_hand）
+    CONDITIONAL_GROUPS = auto()      # 条件组
+    ACTIVATION_STATE_CONDITION = auto() # 有发动状态条件
+    OPTIONAL_ALT_COST = auto()       # 可选替代代价
+    CONDITIONAL_CHOICE_UPGRADE = auto() # 条件性选择升级
+    CONDITION_CLASS = auto()         # 发动条件分类（FIELD_EMPTY/HAND_EMPTY/LP_LOW/...，COND→timing 折扣）
+    # 文本启发式→结构化声明原子（阶段0语义盘点 2026-08-15）
+    IMPLICIT_ZONE_OPERATION = auto()     # 隐式区域操作（目标LOCATION+操作类型）
+    RITUAL_MATERIAL_SOURCE_RESTRICTION = auto()  # 仪式素材来源限制（仅场上）
+    XYZ_CHANGE_PATH = auto()             # 叠放/升阶超量替代出场路径
+    ADDITIONAL_NORMAL_SUMMON_GRANT = auto()  # 追加通召供给
+    MENTIONS_CARD_NAME = auto()          # 文本提及卡名/字段（供提及兜底）
+    SELF_EXILE_END_PHASE = auto()        # 结束阶段自身除外（灵魂型离场）
+    SELF_ATTACK_BLOCKED = auto()         # 自身攻击被限制
+    ACTIVATION_BLOCKED = auto()          # 自身发动被限制
+
     # === 效果级元数据原子（2026-08-15：EffectMeta → EFFECT_HEAD payload 原子化） ===
     # 每效果组一个，is_meta=True 不进动作聚合；declaration_payload 装效果级字段结构体
     # （原 EffectMeta 的 id/文本/强制/自肃/costs/条件修饰/触发去归一化 等）。
+    # 2026-08-15 完整语义模型：EFFECT_HEAD 将被上述语义原子取代，阶段4删除。
     EFFECT_HEAD = auto()
