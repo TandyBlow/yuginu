@@ -1,8 +1,6 @@
 """obb — 由 mat.py 拆出(surgery 后切片)"""
 
 from math import comb
-import re
-from model.card import effect_heads
 from model.card import Card, TriggerCondition, TargetType, ROW_MAIN, iter_effect_groups_full, all_atoms, meta_value
 from utils import clamp
 
@@ -73,24 +71,10 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         if meta_value(full, 'TARGETS_HOW', TargetType.NOT_APPLICABLE).name == "NON_OBJECT":
             c_has_non_target = True
 
-    # P44-GAP-3A: 对方自选去除检测
-    _mat_self_select_patterns = [
-        r'对方(?:必须)?从(?:自身|自己)的',
-        r'对方(?:必须)?选',
-        r'由对方(?:选择|挑选)',
-        r'对方(?:把|将).{0,10}自身选',
-    ]
-    _all_text = ' '.join(m.condition_text + m.effect_text for m in effect_heads(card, ROW_MAIN))
-    _mat_opponent_self_select = any(
-        bool(re.search(pattern, _all_text))
-        for pattern in _mat_self_select_patterns
-    )
-
     # ===== 3. 遍历高核心对手卡，评估去除可行性 =====
     obb_score = 0.0
     ctx = {"core_scores": core_scores, "c_removal_atoms": c_removal_atoms,
-           "c_negate_atoms": c_negate_atoms, "c_has_non_target": c_has_non_target,
-           "_mat_opponent_self_select": _mat_opponent_self_select}
+           "c_negate_atoms": c_negate_atoms, "c_has_non_target": c_has_non_target}
     obb_score = _obb_break_loop(card, opp, None, ctx, obb_score)
     score = _obb_tail(card, opp, None, ctx, obb_score)
     return clamp(score, 0, 10)

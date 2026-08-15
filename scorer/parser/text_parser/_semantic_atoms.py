@@ -303,6 +303,32 @@ def detect_opponent_turn_mention(eff, card):
     return None
 
 
+def detect_opponent_hand_disruption(eff, card):
+    """对手手牌破坏威胁（mat/vul_phaseC2:37-45 同款；full_ot = condition+cost+effect 无空格）。
+
+    - 丢弃类（丢弃对方手卡/确认对方手卡并选1张丢弃/随机丢弃/手卡.*丢弃）→ 威胁 1.0
+    - 除外送墓回手类（对方手卡.*除外|送墓|回到）→ 威胁 0.8
+    只发命中值（1.0 优先于 0.8，复刻原 elif 顺序）。
+    """
+    _t = (eff.condition_text or '') + (eff.cost_text or '') + (eff.effect_text or '')
+    if (any(kw in _t for kw in ['丢弃对方手卡', '确认对方手卡并选1张丢弃', '随机丢弃'])
+            or re.search(r'手卡.*丢弃', _t)):
+        return "OPPONENT_HAND_DISRUPTION", {'threat': 1.0}
+    if (re.search(r'对方手卡.*除外', _t) or re.search(r'对方手卡.*送墓', _t)
+            or re.search(r'对方手卡.*回到', _t)):
+        return "OPPONENT_HAND_DISRUPTION", {'threat': 0.8}
+    return None
+
+
+def detect_spell_trap_removal(eff, card):
+    """魔陷去除提及（mat/vul_phaseC2:71-75 同款；full_ot = condition+effect 无空格）。"""
+    _t = (eff.condition_text or '') + (eff.effect_text or '')
+    if any(kw in _t for kw in ['魔法·陷阱卡', '魔法＆陷阱卡', '魔法卡', '陷阱卡',
+                               '魔法·陷阱', '魔法＆陷阱', '魔陷']):
+        return "SPELL_TRAP_REMOVAL", True
+    return None
+
+
 def detect_semantic_atoms(eff, card):
     """全部 Step A-5 语义原子检测；返回 [(type, payload), ...]（未命中过滤）。"""
     atoms = []
@@ -373,4 +399,10 @@ def detect_semantic_atoms(eff, card):
     _r = detect_opponent_zone_set(eff, card)
     if _r:
         atoms.append(("IMPLICIT_ZONE_OPERATION", _r))
+    _r = detect_opponent_hand_disruption(eff, card)
+    if _r:
+        atoms.append(("OPPONENT_HAND_DISRUPTION", _r))
+    _r = detect_spell_trap_removal(eff, card)
+    if _r:
+        atoms.append(("SPELL_TRAP_REMOVAL", _r))
     return atoms
