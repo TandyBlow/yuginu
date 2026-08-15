@@ -20,7 +20,8 @@ def _profile_opponent(opp: list[Card]) -> dict:
         "avg_atk": sum(c.catk for c in monsters if c.catk) / max(len([c for c in monsters if c.catk]), 1),
         "max_atk": max((c.catk for c in monsters if c.catk), default=0),
         "handtraps": sum(1 for c in opp for m, full, _ in iter_effect_groups_full(c, ROW_MAIN)
-                         if meta_value(full, 'SPELL_SPEED', 1) >= 2 and '手卡' in (m.condition_text + m.effect_text)),
+                         if meta_value(full, 'SPELL_SPEED', 1) >= 2
+                         and (meta_value(full, 'FROM_HAND_ACTIVATION', None) or {}).get('mentions_hand')),
         "negates": sum(1 for c in opp for a in all_atoms(c, ROW_MAIN)
                        if a.type and a.type.startswith("NEGATE")),
         "removals": sum(1 for c in opp for a in all_atoms(c, ROW_MAIN)

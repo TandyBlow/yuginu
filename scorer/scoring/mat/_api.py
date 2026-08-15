@@ -88,8 +88,7 @@ def get_disruption_power(card: Card) -> float:
                 disrupt_value += 1.5
         if meta_value(full, 'SPELL_SPEED', 1) >= 2:
             disrupt_value += 0.5
-        full_text = m.condition_text + m.cost_text + m.effect_text
-        if "从手卡" in full_text or "手卡" in full_text[:50]:
+        if (meta_value(full, 'FROM_HAND_ACTIVATION', None) or {}).get('from_hand_any'):
             disrupt_value += 1.0
             break
     return disrupt_value

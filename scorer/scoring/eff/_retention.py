@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition, get_trigger_decl, iter_effect_groups_full, meta_value
 
 """_retention — 由 scoring/eff.py 拆出"""
@@ -87,7 +86,8 @@ def _calculate_trap_retention_cost(card: Card) -> float:
         cost *= 0.3
     # "可以从手卡发动"→不留存期
     has_hand_trap = any(
-        '可以从手卡' in (m.effect_text or '') for m in effect_heads(card, ROW_MAIN)
+        (meta_value(full, 'FROM_HAND_ACTIVATION', None) or {}).get('can_activate_from_hand')
+        for m, full, _ in iter_effect_groups_full(card, ROW_MAIN)
     )
     if has_hand_trap:
         cost = 0.0

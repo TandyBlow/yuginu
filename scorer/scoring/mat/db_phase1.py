@@ -60,7 +60,8 @@ def _db_phase1(card, opp, profile, ctx, score):
 
     # 4. 手坑检测 — C能否从手卡发动（最佳DB方式）
     has_hand_activation = any(
-        '手卡' in (m.condition_text + m.effect_text) and meta_value(full, 'SPELL_SPEED', 1) >= 2
+        (meta_value(full, 'FROM_HAND_ACTIVATION', None) or {}).get('mentions_hand')
+        and meta_value(full, 'SPELL_SPEED', 1) >= 2
         for m, full, _ in iter_effect_groups_full(card, ROW_MAIN)
     )
     if has_hand_activation: score += 1.5

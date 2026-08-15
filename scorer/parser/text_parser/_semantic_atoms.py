@@ -152,6 +152,26 @@ def detect_self_reference(eff, card):
     return ("SELF_REFERENCE", payload) if payload else None
 
 
+def detect_from_hand_activation(eff, card):
+    """手卡发动相关标志（mat/eff 4 站点忠实原子化，各保现状零漂移）。
+
+    - mentions_hand：'手卡' in condition+effect（无空格）→ mat/_common:23 + db_phase1:63（SS≥2 门控留消费端）
+    - from_hand_any：'从手卡' in condition+cost+effect 或 '手卡' in 前50字符 → mat/_api:91
+    - can_activate_from_hand：'可以从手卡' in effect → eff/_retention:90
+    """
+    cond = eff.condition_text or ""
+    efft = eff.effect_text or ""
+    payload = {}
+    if "手卡" in (cond + efft):
+        payload["mentions_hand"] = True
+    full3 = cond + (eff.cost_text or "") + efft
+    if "从手卡" in full3 or "手卡" in full3[:50]:
+        payload["from_hand_any"] = True
+    if "可以从手卡" in efft:
+        payload["can_activate_from_hand"] = True
+    return ("FROM_HAND_ACTIVATION", payload) if payload else None
+
+
 def detect_semantic_atoms(eff, card):
     """全部 Step A-5 语义原子检测；返回 [(type, payload), ...]（未命中过滤）。"""
     atoms = []
@@ -175,6 +195,9 @@ def detect_semantic_atoms(eff, card):
     if _r:
         atoms.append(_r)
     _r = detect_self_reference(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_from_hand_activation(eff, card)
     if _r:
         atoms.append(_r)
     _r = detect_mentions_card_name(eff, card)
