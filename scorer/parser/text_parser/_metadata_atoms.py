@@ -5,7 +5,7 @@
 由 atomize_effect 折叠点调用，原子 effect_id=所属效果，插在 head 之后。
 """
 
-from model.card import AtomEffect, EffectMeta
+from model.card import AtomEffect, EffectMeta, TriggerCondition
 
 from ._condition_class import classify_condition_class
 from ._semantic_atoms import detect_semantic_atoms
@@ -102,6 +102,10 @@ def build_metadata_atoms(eff: EffectMeta, card=None) -> list[AtomEffect]:
     cc = classify_condition_class(eff.condition_text)  # Step A: COND→timing 折扣语义
     if cc is not None:
         a("CONDITION_CLASS", cc)
+    # 阶段5 切片3: INHERENT_SUMMON 固有自召的召唤规则原文（eff/_summon_rule 正则 cost 提取用；
+    # COSTS 对 INHERENT_SUMMON 不发射，先原子化保现状，语义化留待 cost_extractor 修）
+    if eff._trigger_condition == TriggerCondition.INHERENT_SUMMON:
+        a("INHERENT_SUMMON_COST_TEXT", eff.effect_text or '')
     # 4b-8: GY 目标守卫（_cond_table TARGETS_HOW 循环 continue 的 1:1 复刻；join 顺序
     # [condition_text, cdesc] 逐字一致。仅 ROW_MAIN 消费；pend/被滤组原子无消费方无害）
     if GY_CONTENT_ANY_RE.search(' '.join(filter(None, [eff.condition_text, (card.cdesc or '') if card else '']))):

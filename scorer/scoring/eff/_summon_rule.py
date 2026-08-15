@@ -1,5 +1,4 @@
-from model.card import effect_heads
-from model.card import get_trigger_condition
+from model.card import get_trigger_condition, meta_value
 
 """_summon_rule — 由 scoring/eff.py 拆出"""
 
@@ -7,7 +6,7 @@ import re
 from typing import Optional
 
 
-from model.card import Card, TriggerCondition, ROW_MAIN
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups_full
 from utils import clamp, converge_factor_for_threshold
 from probability_tables import STAT_EXPECT
 
@@ -19,9 +18,9 @@ def extract_summon_rule_text(card: Card) -> str:
     如门之守护神"解放三魔神"）。SUMMON_RULE 迁为声明原子后不再出现在 row1，
     此处只读 INHERENT_SUMMON。
     """
-    for m in effect_heads(card, ROW_MAIN):
-        if get_trigger_condition(m) == TriggerCondition.INHERENT_SUMMON:
-            return m.effect_text or ''
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) == TriggerCondition.INHERENT_SUMMON:
+            return meta_value(full, 'INHERENT_SUMMON_COST_TEXT', '') or ''
     return ''
 
 
