@@ -10,6 +10,8 @@ from database.card_db import TYPE_RITUAL
 from model.card import TriggerCondition
 
 _RITUAL_FIELD_ONLY_RE = re.compile(r"只用自己场上")
+_SELF_EQUIP_RE = re.compile(r'(?:当作装备卡|给.*装备|可以装备)')   # 4b-18: dual_state union 装备态（逐字复刻）
+_COUNTER_ATK_RE = re.compile(r'攻击力.*指示物')                    # 4b-19: xyz_change counter_atk（逐字复刻）
 _SELF_EXILE_END_PHASE_RE = re.compile(r'(?:这张卡|此卡).*(?:的回合).{0,10}(?:发动).*(?:这张卡|此卡).*(?:除外)')
 _SELF_RETURN_HAND_END_PHASE_RE = re.compile(r'(?:结束阶段|エンドフェイズ).*(?:这张卡|此卡).*(?:回到持有者手卡|返回手卡)')
 _SYMMETRIC_EFFECT_RE = re.compile(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)')
@@ -184,6 +186,23 @@ def detect_from_hand_mention(eff, card):
     return None
 
 
+def detect_self_equip_ability(eff, card):
+    """装备能力提及（isd/dual_state:137 union 装备态同款；逐字复刻宽松正则）。
+
+    正则本身会过匹配（给.*装备 跨从句），消费端 TYPE_UNION 门控兜底。
+    """
+    if _SELF_EQUIP_RE.search(eff.effect_text or ''):
+        return "SELF_EQUIP_ABILITY", True
+    return None
+
+
+def detect_counter_atk_scaling(eff, card):
+    """指示物驱动 ATK（isd/xyz_change:56 counter_atk_estimate 同款；逐字复刻）。"""
+    if _COUNTER_ATK_RE.search(eff.effect_text or ''):
+        return "COUNTER_ATK_SCALING", True
+    return None
+
+
 def detect_opponent_turn_mention(eff, card):
     """对方回合提及（syn/_ti_matching:184 同款；effect+condition 无空格，effect 在前）。
 
@@ -226,6 +245,12 @@ def detect_semantic_atoms(eff, card):
     if _r:
         atoms.append(_r)
     _r = detect_opponent_turn_mention(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_self_equip_ability(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_counter_atk_scaling(eff, card)
     if _r:
         atoms.append(_r)
     _r = detect_mentions_card_name(eff, card)

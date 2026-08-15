@@ -3,6 +3,7 @@
 
 def _extract_atoms_group3(atoms, text, card, original_text, existing, scopes):
     import re
+    from ._group1 import _waiver_degree
     from model.card import AtomEffect, TargetOwner
     # ===== SET_IN_SLOT =====
     # 魔法/陷阱卡直接在场上盖放（非发动）
@@ -112,16 +113,19 @@ def _extract_atoms_group3(atoms, text, card, original_text, existing, scopes):
     # 这张卡也能通过...来发动
     if re.search(r'(?:这张卡|此卡)也能.{0,30}(?:解放|送去墓地|除外)来发动', text):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
+                                declaration_payload={'waiver_degree': _waiver_degree(text)},
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # 也能通过...来发动
     if re.search(r'也能通过.{0,20}来发动', text) and 'NORMAL_SUMMON_COST_REDUCTION' not in str([a.type for a in atoms]):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=1.5,
+                                declaration_payload={'waiver_degree': _waiver_degree(text)},
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # P??-FIX: 上级召唤替代条件——「这张卡也能把N只怪兽解放作召唤」（如神兽王 巴巴罗斯③）
     # 匹配与 trigger_detector._rule_summon_rule 相同的模式，避免 ANOMALY_EMPTY_ATOMS
     # 与 trigger_detector._rule_summon_rule 同步
     if 'NORMAL_SUMMON_COST_REDUCTION' not in existing and re.search(r'也能把[^，。]*解放[^，。]*作召唤', text):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
+                                declaration_payload={'waiver_degree': _waiver_degree(text)},
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # 装备转移：把这张卡装备的N张给M只装备
     m = re.search(r'装备的(\d+)张「([^」]+)」给.{0,10}(\d+)只', text)

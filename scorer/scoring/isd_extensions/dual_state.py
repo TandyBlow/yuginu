@@ -6,9 +6,8 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER, TYPE_GEMINI, TYPE_UNION, TYPE_TRAP_MONSTER
 from utils import clamp
 
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups_full
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups_full, meta_value
 from database.card_db import TYPE_RITUAL
-import re
 
 def extract_token_level(card: Card) -> int:
     """
@@ -132,10 +131,10 @@ def union_equip_state_vul(card: Card, deck: list[Card]) -> float:
     
     vul_bonus = 0.0
     
-    # 装备态: 免疫战斗破坏
+    # 装备态: 免疫战斗破坏（SELF_EQUIP_ABILITY 原子读，4b-18）
     has_equip_ability = any(
-        re.search(r"(?:当作装备卡|给.*装备|可以装备)", m.effect_text)
-        for m in effect_heads(card, ROW_MAIN)
+        meta_value(full, 'SELF_EQUIP_ABILITY', None) is not None
+        for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
     )
     if has_equip_ability:
         vul_bonus += 0.5  # 战斗免疫

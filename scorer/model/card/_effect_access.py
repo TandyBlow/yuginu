@@ -23,6 +23,8 @@ _METADATA_TYPES = frozenset({
     'GY_CONTENT_MENTION',
     # 4b-14/16: syn 批（handtrap 从手卡提及 / OPPONENT_TURN 对方回合提及）
     'FROM_HAND_MENTION', 'OPPONENT_TURN_MENTION',
+    # 4b-18/19: isd 批（union 装备能力 / 指示物 ATK）
+    'SELF_EQUIP_ABILITY', 'COUNTER_ATK_SCALING',
 })
 
 _EFFECT_HEAD = "EFFECT_HEAD"

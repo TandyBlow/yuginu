@@ -1,6 +1,14 @@
 """_group1 — 由 atom_missing.py 拆出"""
 
 
+def _waiver_degree(text: str) -> str:
+    """4b-20: 祭品减免程度（conditional_isd 同款：'不用解放' 后无 '解放' → full，否则 partial）。"""
+    if '不用解放' in text:
+        idx = text.index('不用解放')
+        return 'full' if '解放' not in text[idx + 4:] else 'partial'
+    return 'partial'
+
+
 def _extract_atoms_group1(atoms, text, card, original_text, existing, scopes):
     import re
     from model.card import AtomEffect
@@ -100,6 +108,7 @@ def _extract_atoms_group1(atoms, text, card, original_text, existing, scopes):
     # 注意：照应词解析器可能已移去 "这张卡" （P54-ARCH-3），因此用 (?:这张卡)? 使其可选
     if re.search(r'(?:存在的场合|时)[,，](?:(?:这张|这个)卡)?可以不用解放作(?:通常)?召唤', text):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
+                                declaration_payload={'waiver_degree': _waiver_degree(text)},
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # P??-FIX: 免解放通常召唤句型（条件已在parse_effect_parts中被剥离到condition_text）
     # 「这张卡可以不用解放作召唤」——不含「存在的场合」前缀（条件文本已被parse_effect_parts拆分）
@@ -108,19 +117,23 @@ def _extract_atoms_group1(atoms, text, card, original_text, existing, scopes):
     # 在完整文本（条件未拆分时）已可能命中同一原子。
     if 'NORMAL_SUMMON_COST_REDUCTION' not in existing and re.search(r'(?:这张卡|这个卡)可以不用解放(?:作|并作为)(?:\d*星?怪兽?)?(?:通常)?召唤', text):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
+                                declaration_payload={'waiver_degree': _waiver_degree(text)},
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # P??-FIX: 「召唤的场合需要的解放可以不用」→祭品减免（如「古代的进军」③：省略上级召唤的解放）
     # 匹配「XX召唤的场合需要的解放可以不用」句式，与上方「可以不用解放作召唤」结构互补
     if re.search(r'召唤的场合需要的解放可以不用', text):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
+                                declaration_payload={'waiver_degree': _waiver_degree(text)},
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # P??-FIX: 「召唤的场合需要的解放可以减少X只」→祭品减免变体
     # 如卡4756629（入魔双蛇杖使）③效果：「入魔」怪兽召唤的场合需要的解放可以减少1只
     if re.search(r'召唤的场合需要的解放可以减少', text):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
+                                declaration_payload={'waiver_degree': _waiver_degree(text)},
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # P??-FIX: 「召唤的场合需要的解放减少X只」句式变体——「可以」在「召唤」之前非「解放可以减少」语序
     # 如卡83108603（阳炎柱）：「阳炎兽」怪兽召唤的场合需要的解放减少1只
     if 'NORMAL_SUMMON_COST_REDUCTION' not in existing and re.search(r'召唤的场合需要的解放减少\d+只', text):
         atoms.append(AtomEffect(type='NORMAL_SUMMON_COST_REDUCTION', base_value=2.0,
+                                declaration_payload={'waiver_degree': _waiver_degree(text)},
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))

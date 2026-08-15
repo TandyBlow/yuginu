@@ -1,11 +1,10 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """isd_extensions.conditional_isd — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
 
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full, meta_value
 import re
 
 from .event_stats import poisson_cdf
@@ -35,22 +34,17 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
     conditional_isd_value = base_isd
     p_condition_met = 0.0
 
-    for m in effect_heads(card, ROW_MAIN):
+    for m, full, _ in iter_effect_groups_full(card, ROW_MAIN):
         if get_trigger_condition(m) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
             has_conditional_bypass = True
 
             # 提取减免后的等效ISD（免祭品→等同Lv4的10.0）
             # 对于双祭品减免（Lv7+）→等效ISD=7.0（仅需1祭品，而非2只）
+            # 4b-20: waiver_degree 原子读（NORMAL_SUMMON_COST_REDUCTION payload，同组，100% 覆盖）
             if level >= 7:
-                effect_text = m.effect_text or ''
-                if '不用解放' in effect_text:
-                    idx = effect_text.index('不用解放')
-                    if '解放' not in effect_text[idx + 4:]:
-                        conditional_isd_value = 10.0  # 完全免祭品
-                    else:
-                        conditional_isd_value = 7.0   # 减免1只，仍需1只
-                else:
-                    conditional_isd_value = 7.0
+                _nsm = meta_value(full, 'NORMAL_SUMMON_COST_REDUCTION', None) or {}
+                _degree = _nsm.get('waiver_degree', 'partial') if isinstance(_nsm, dict) else 'partial'
+                conditional_isd_value = 10.0 if _degree == 'full' else 7.0
             elif 5 <= level <= 6:
                 conditional_isd_value = 10.0  # 原本1祭品→免祭品
             else:
