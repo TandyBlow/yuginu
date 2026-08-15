@@ -322,6 +322,7 @@ class AtomType(Enum):
     SYMMETRIC_EFFECT = auto()            # 双方对称影响（双方抽卡/特召/破坏/除外/送墓 → ICP×0.80）
     FIELD_COUNT_CONDITION = auto()       # 条件含 场上有...张以上（syn causal_role 被动依赖）
     GY_BANISH_IMMUNE = auto()            # 墓地除外免疫关键词（isd grave.py 墓地保护）
+    SELF_REFERENCE = auto()              # 自身指代（这张卡）位置标志（payload 5 布尔）
     SELF_ATTACK_BLOCKED = auto()         # 自身攻击被限制
     ACTIVATION_BLOCKED = auto()          # 自身发动被限制
 

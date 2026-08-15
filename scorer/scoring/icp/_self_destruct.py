@@ -6,7 +6,7 @@ from model.card import get_trigger_condition
 
 from model.card import (
     Card, ROW_MAIN, ROW_PENDULUM,
-    iter_effect_groups,
+    iter_effect_groups, iter_effect_groups_full, meta_value,
 
 )
 from database.card_db import TYPE_PENDULUM
@@ -44,12 +44,12 @@ def _self_destruct_design_cost(card: Card) -> float:
     """自毁型卡片的净收益建模
     P50-FIX-5: conditional_negative_removability——可主动解除的负面弹性折扣
     """
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else ""
         if tc_name in ("ON_SUMMON", "ON_NORMAL_SUMMON"):
             has_self_destroy = any(
                 a.type == "DESTROY" for a in atoms
-            ) and m.is_mandatory and '这张卡' in m.effect_text
+            ) and m.is_mandatory and bool((meta_value(full, 'SELF_REFERENCE', None) or {}).get('in_effect'))
             if has_self_destroy:
                 base_cost = 2.5
                 # 检查墓地触发效果（补偿）

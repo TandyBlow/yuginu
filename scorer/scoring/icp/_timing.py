@@ -1,9 +1,8 @@
-from model.card import get_trigger_condition, get_trigger_decl
+from model.card import get_trigger_condition, get_trigger_decl, meta_value
 
 """_timing — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 from database.card_db import TYPE_MONSTER
-import re
 
 from model.card import (
     Card,
@@ -17,7 +16,7 @@ from probability_tables import (
 from utils import clamp
 
 
-def _get_timing_window(meta, card: Card) -> float:
+def _get_timing_window(meta, full, card: Card) -> float:
     """时机窗口乘数"""
     tc = get_trigger_condition(meta)
     tc_str = tc.name if hasattr(tc, 'name') else str(tc)
@@ -178,8 +177,8 @@ def _get_timing_window(meta, card: Card) -> float:
     summon_tcs = {"ON_SUMMON", "ON_NORMAL_SUMMON", "ON_SYNCHRO_SUMMON", "ON_FUSION_SUMMON",
                   "ON_XYZ_SUMMON", "ON_LINK_SUMMON", "ON_RITUAL_SUMMON", "ON_SPECIAL_SUMMON"}
     if tc_str in summon_tcs:
-        _full_text = (meta.condition_text or "") + " " + (meta.effect_text or "")
-        if re.search(r'这张卡(?:的)?[^。，\n]{0,10}(?:同调|融合|超量|链接|连接|仪式|通常|特殊)?召唤成功', _full_text):
+        _sr = meta_value(full, 'SELF_REFERENCE', None)
+        if _sr and _sr.get('summon_success_self'):
             base *= 0.65  # 自身约束折扣
     if get_trigger_decl(meta).alternative_trigger:
         alt_window = 1.0

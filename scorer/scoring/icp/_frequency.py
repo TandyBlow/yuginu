@@ -3,7 +3,6 @@ from model.card import get_trigger_condition, meta_value
 """_frequency — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 from database.card_db import TYPE_MONSTER, TYPE_SPIRIT, TYPE_FLIP
-import re
 
 from model.card import (
     Card, TriggerCondition, FrequencyRestriction,
@@ -42,6 +41,7 @@ def _aggregate_frequency(meta, full, atoms, card: Card) -> float:
 
     # NO_RESTRICTION → ×2.0
     # 但物理一次性修正可能降级
+    _sr = meta_value(full, 'SELF_REFERENCE', None)  # 自身指代标志（Step 4b-3 原子读）
 
     # P35: 自身召唤触发 + 自身约束 → 物理一次性
     if freq_str == "NO_RESTRICTION":
@@ -55,8 +55,8 @@ def _aggregate_frequency(meta, full, atoms, card: Card) -> float:
         }
         physical_one_shot_triggers = extra_deck_triggers | normal_summon_triggers
         tc_str = get_trigger_condition(meta).name if hasattr(get_trigger_condition(meta), 'name') else ""
-        if tc_str in physical_one_shot_triggers and '这张卡' in (meta.condition_text + meta.effect_text):
-            if tc_str in extra_deck_triggers or '这张卡破坏' in (meta.condition_text + meta.effect_text):
+        if tc_str in physical_one_shot_triggers and _sr and _sr.get('in_cond_effect'):
+            if tc_str in extra_deck_triggers or (_sr and _sr.get('destroy_self')):
                 mult = min(mult, 1.0)
 
         # SS_SELF类主动效果默认折扣 ×1.5（P24-G13）
@@ -113,8 +113,7 @@ def _aggregate_frequency(meta, full, atoms, card: Card) -> float:
         # 卡离开场地后也无法再次触发（卡已离场）→频率上限×1.0
         # 检测：原子类型为BANISH_SELF且效果文本含"这张卡...除外"模式
         if any(a.type == "BANISH_SELF" for a in atoms):
-            combined = (meta.condition_text or "") + (meta.effect_text or "")
-            if re.search(r"这张卡.{0,40}除外", combined):
+            if _sr and _sr.get('banish_self'):
                 mult = min(mult, 1.0)
 
     # P30-GAP-1: PASSIVE 永续效果 frequency_multiplier 显式拦截为 ×1.0

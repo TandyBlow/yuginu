@@ -14,6 +14,8 @@ _SELF_EXILE_END_PHASE_RE = re.compile(r'(?:这张卡|此卡).*(?:的回合).{0,1
 _SELF_RETURN_HAND_END_PHASE_RE = re.compile(r'(?:结束阶段|エンドフェイズ).*(?:这张卡|此卡).*(?:回到持有者手卡|返回手卡)')
 _SYMMETRIC_EFFECT_RE = re.compile(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)')
 _GY_BANISH_IMMUNE_KWS = ['不会从墓地除外', '在墓地存在时不能被除外', '不会被除外']
+_SELF_BANISH_RE = re.compile(r"这张卡.{0,40}除外")
+_SELF_SUMMON_SUCCESS_RE = re.compile(r'这张卡(?:的)?[^。，\n]{0,10}(?:同调|融合|超量|链接|连接|仪式|通常|特殊)?召唤成功')
 
 # Step A-5g(b): OPPONENT_CHOOSES 效果的对方区域关键词（icp/_effect_icp_mult_helpers 同款）
 _OPP_ZONE_KEYWORDS = {
@@ -125,6 +127,31 @@ def detect_mentions_card_name(eff, card):
     return {"cond_or_effect": cond_or_effect, "cost": cost, "cost_exact": cost_exact}
 
 
+def detect_self_reference(eff, card):
+    """自身指代（这张卡）位置标志（icp 5 消费点各不同拼接，逐字复刻）。
+
+    - in_cond_effect：'这张卡' in condition+effect（无空格）→ _frequency:58
+    - destroy_self：'这张卡破坏' in condition+effect → _frequency:59
+    - banish_self：正则 这张卡.{0,40}除外 in condition+effect → _frequency:117
+    - in_effect：'这张卡' in effect → _self_destruct:52
+    - summon_success_self：正则 这张卡...召唤成功 in condition+' '+effect（带空格）→ _timing:182
+    """
+    cond = eff.condition_text or ""
+    efft = eff.effect_text or ""
+    payload = {}
+    if "这张卡" in (cond + efft):
+        payload["in_cond_effect"] = True
+    if "这张卡破坏" in (cond + efft):
+        payload["destroy_self"] = True
+    if _SELF_BANISH_RE.search(cond + efft):
+        payload["banish_self"] = True
+    if "这张卡" in efft:
+        payload["in_effect"] = True
+    if _SELF_SUMMON_SUCCESS_RE.search(cond + " " + efft):
+        payload["summon_success_self"] = True
+    return ("SELF_REFERENCE", payload) if payload else None
+
+
 def detect_semantic_atoms(eff, card):
     """全部 Step A-5 语义原子检测；返回 [(type, payload), ...]（未命中过滤）。"""
     atoms = []
@@ -145,6 +172,9 @@ def detect_semantic_atoms(eff, card):
     if _r:
         atoms.append(_r)
     _r = detect_gy_banish_immune(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_self_reference(eff, card)
     if _r:
         atoms.append(_r)
     _r = detect_mentions_card_name(eff, card)
