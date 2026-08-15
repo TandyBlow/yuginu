@@ -5,6 +5,8 @@ atomize_effect 调用：对分段后的效果列表，按频率声明优先级�
 TRIGGER_<NAME> 触发原子，并应用 activation_source 覆盖。纯函数：返回新 EffectMeta 列表。
 """
 
+import re
+from dataclasses import replace as _dataclass_replace
 from typing import Dict
 
 from model.card import (
@@ -14,6 +16,15 @@ from probability_tables import FREQUENCY
 
 from ._head_atom import _build_trigger_atom, _replace_effect
 from ._trigger_heuristics import apply_trigger_heuristics
+
+# Step A: RESOURCE_BOUNDED/代破 "最多N次" 提取（与 _frequency.py 旧正则/拼接一致）
+_MAX_USES_PAT = re.compile(r'最多[まで]?(\d+)')
+
+
+def _extract_max_uses(eff: EffectMeta, floor: int) -> int:
+    """从 effect_text+condition_text 提取最大使用次数；无命中 → 默认2。"""
+    m = _MAX_USES_PAT.search(eff.effect_text + eff.condition_text)
+    return max(int(m.group(1)), floor) if m else 2
 
 
 def finalize_effect_atoms(
@@ -54,6 +65,8 @@ def finalize_effect_atoms(
             gid = shared_groups.get(eff.id)
             if gid is not None:
                 shared_ids = sorted(_me_groups.get(gid, []))
+            # Step A: RESOURCE_BOUNDED 的 max_uses 提取进频率原子字段（禁读原文）
+            _mu = _extract_max_uses(eff, 2) if _freq == FrequencyRestriction.RESOURCE_BOUNDED else 0
             eff = _replace_effect(eff, atoms=eff.atoms + [AtomEffect(
                 type="FREQUENCY_RESTRICTION",
                 base_value=FREQUENCY.get(_freq.name, 2.0),
@@ -61,7 +74,16 @@ def finalize_effect_atoms(
                 is_multiplier=True,
                 category="frequency",
                 shared_effect_ids=shared_ids,
+                max_uses=_mu,
             )])
+        # Step A: PASSIVE_SUBSTITUTE 代破的 max_uses 附到 DESTROY_SUBSTITUTE 原子（floor=1）
+        if eff._trigger_condition == TriggerCondition.PASSIVE_SUBSTITUTE:
+            _mu = _extract_max_uses(eff, 1)
+            if any(a.type.startswith("DESTROY_SUBSTITUTE") for a in eff.atoms):
+                _new_atoms = [_dataclass_replace(a, max_uses=_mu)
+                              if a.type.startswith("DESTROY_SUBSTITUTE") else a
+                              for a in eff.atoms]
+                eff = _replace_effect(eff, atoms=_new_atoms)
         # 触发声明 → TRIGGER_<NAME> 原子同步（UNKNOWN 不建原子 = 无触发机制，
         # get_trigger_condition 无原子时返回 UNKNOWN 兜底）
         if eff._trigger_condition is not None and eff._trigger_condition != TriggerCondition.UNKNOWN:

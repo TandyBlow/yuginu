@@ -31,14 +31,10 @@ def _aggregate_frequency(meta, full, atoms, card: Card) -> float:
         mult = min(mult, FREQUENCY.get("ONE_TIME_USE", 1.0))
 
     # RESOURCE_BOUNDED: 动态公式 1.0 + 0.3 × (max_uses - 1), 上限 ×2.0
-    # 默认 max_uses=2 → ×1.3; 尝试从效果文本提取 max_uses
-    # spec: 代破 max_uses=2→×1.3, 3→×1.6, 4+→×2.0
+    # 默认 max_uses=2 → ×1.3; spec: 代破 max_uses=2→×1.3, 3→×1.6, 4+→×2.0
+    # Step A: max_uses 由 parser 提取进 FREQUENCY_RESTRICTION 原子字段（禁读原文）
     if freq_str == "RESOURCE_BOUNDED":
-        # 从效果文本中提取最大使用次数
-        max_uses = 2  # 默认值
-        m_max = re.search(r'最多[まで]?(\d+)', meta.effect_text + meta.condition_text)
-        if m_max:
-            max_uses = max(int(m_max.group(1)), 2)
+        max_uses = freq_atom.max_uses or 2  # 默认值
         # 计算动态乘数
         resource_mult = 1.0 + 0.3 * (max_uses - 1)
         resource_mult = min(resource_mult, 2.0)  # 上限 ×2.0
@@ -104,12 +100,10 @@ def _aggregate_frequency(meta, full, atoms, card: Card) -> float:
 
         # P47-FIX-6: PASSIVE_SUBSTITUTE（代破）使用RESOURCE_BOUNDED频率模型
         # §2.5: 代破默认max_uses=2 → ×1.3, 受HARD_OPT约束时取min
+        # Step A: max_uses 由 parser 附到 DESTROY_SUBSTITUTE 原子字段（禁读原文）
         if get_trigger_condition(meta) == TriggerCondition.PASSIVE_SUBSTITUTE:
-            # 从效果文本提取max_uses（代破默认2）
-            max_uses = 2
-            m_max = re.search(r'最多[まで]?(\d+)', meta.effect_text + meta.condition_text)
-            if m_max:
-                max_uses = max(int(m_max.group(1)), 1)
+            _ds = next((a for a in atoms if a.type.startswith("DESTROY_SUBSTITUTE")), None)
+            max_uses = (_ds.max_uses or 2) if _ds else 2  # 代破默认2
             resource_mult = 1.0 + 0.3 * (max_uses - 1)
             resource_mult = min(resource_mult, 2.0)  # 上限 ×2.0
             mult = min(mult, resource_mult)
