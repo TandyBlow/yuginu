@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_cost_ti_score — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -8,7 +7,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, iter_effect_groups,
+    TargetType, TimingWord, iter_effect_groups, iter_effect_groups_full, meta_value,
 
 )
 
@@ -29,8 +28,8 @@ def get_cost_ti_events(card: Card) -> List[CostEvent]:
         CostEvent列表（各CostAtom预建的triggers_ti_events的展平集合）
     """
     events: List[CostEvent] = []
-    for m in effect_heads(card, ROW_MAIN):
-        for cost in m.costs:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        for cost in meta_value(full, 'COSTS', []):
             if cost.triggers_ti_events:
                 events.extend(cost.triggers_ti_events)
     return events
@@ -69,8 +68,8 @@ def calculate_cost_ti_score(card: Card, deck: List[Card]) -> float:
     # 2. 从cost事件中收集唯一的事件类型（含scope参数）
     #    构建cost_event_type → (event_params, source_cost)映射
     event_type_to_info = {}
-    for m in effect_heads(card, ROW_MAIN):
-        for cost in m.costs:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        for cost in meta_value(full, 'COSTS', []):
             if not cost.triggers_ti_events:
                 continue
             for ce in cost.triggers_ti_events:

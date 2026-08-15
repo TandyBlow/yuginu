@@ -7,7 +7,8 @@ from model.card import effect_heads
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, all_atoms, iter_effect_groups, get_trigger_condition,
+    TargetType, TimingWord, all_atoms, iter_effect_groups, iter_effect_groups_full,
+    meta_value, get_trigger_condition,
 
 )
 
@@ -16,7 +17,7 @@ def _classify_aux_roles(card, deck, roles):
     # 收集原子统计
     # 收集原子统计
     row_atoms = list(all_atoms(card, ROW_MAIN))
-    row_costs = [c for m in effect_heads(card, ROW_MAIN) for c in m.costs]
+    row_costs = [c for _, full, _ in iter_effect_groups_full(card, ROW_MAIN) for c in meta_value(full, 'COSTS', [])]
     atom_types = {a.type for a in row_atoms if a.type}
     cost_types = {c.type for c in row_costs}
     
@@ -33,8 +34,8 @@ def _classify_aux_roles(card, deck, roles):
     has_destroy_sub = any(t and t.startswith("DESTROY_SUBSTITUTE") for t in atom_types)
     
     # Quick Effect / SS2检测
-    has_quick = any(m.spell_speed >= 2 for m in effect_heads(card, ROW_MAIN))
-    has_quick_effect = any(m.is_quick_effect for m in effect_heads(card, ROW_MAIN))
+    has_quick = any(meta_value(full, 'SPELL_SPEED', 1) >= 2 for _, full, _ in iter_effect_groups_full(card, ROW_MAIN))
+    has_quick_effect = any(meta_value(full, 'QUICK_EFFECT', False) for _, full, _ in iter_effect_groups_full(card, ROW_MAIN))
     is_trap = card.ctype & TYPE_TRAP
 
     # ICP估算（用于Garnet判定）

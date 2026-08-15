@@ -9,7 +9,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, all_atoms, iter_effect_groups,
+    TargetType, TimingWord, all_atoms, iter_effect_groups_full, meta_value,
 
 )
 
@@ -42,7 +42,7 @@ def _assess_endboard_quality(card: Card) -> float:
     # counter_coverage 见 §5.5 R4 覆盖面评估
     coverage = 0.0
     all_atom_types = {a.type for a in all_atoms(card, ROW_MAIN) if a.type}
-    has_ss2 = any(m.spell_speed >= 2 for m in effect_heads(card, ROW_MAIN))
+    has_ss2 = any(meta_value(full, 'SPELL_SPEED', 1) >= 2 for _, full, _ in iter_effect_groups_full(card, ROW_MAIN))
     is_trap = card.ctype & TYPE_TRAP
     can_activate_opponent_turn = has_ss2 or is_trap
     if can_activate_opponent_turn:
@@ -50,7 +50,7 @@ def _assess_endboard_quality(card: Card) -> float:
         has_negate_any = any(t and t.startswith("NEGATE") for t in all_atom_types)
         has_removal_ss2 = any(
             a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS")
-            for m, atoms in iter_effect_groups(card, ROW_MAIN) if m.spell_speed >= 2 or (is_trap and m.spell_speed >= 1)
+            for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN) if meta_value(full, 'SPELL_SPEED', 1) >= 2 or (is_trap and meta_value(full, 'SPELL_SPEED', 1) >= 1)
             for a in atoms if a.type
         )
         has_lock = any(t and t.startswith("LOCK") for t in all_atom_types)

@@ -3,12 +3,11 @@
 from database.card_db import TYPE_MONSTER, TYPE_TRAP
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import effect_heads
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, all_atoms, iter_effect_groups,
-    declaration_names, get_trigger_condition,
+    TargetType, TimingWord, all_atoms, iter_effect_groups, iter_effect_groups_full,
+    meta_value, declaration_names, get_trigger_condition,
 
 )
 
@@ -29,7 +28,7 @@ def _classify_core_roles(card, deck, roles):
     # 收集原子统计
     # 收集原子统计
     row_atoms = list(all_atoms(card, ROW_MAIN))
-    row_costs = [c for m in effect_heads(card, ROW_MAIN) for c in m.costs]
+    row_costs = [c for _, full, _ in iter_effect_groups_full(card, ROW_MAIN) for c in meta_value(full, 'COSTS', [])]
     atom_types = {a.type for a in row_atoms if a.type}
     cost_types = {c.type for c in row_costs}
     
@@ -46,8 +45,8 @@ def _classify_core_roles(card, deck, roles):
     has_destroy_sub = any(t and t.startswith("DESTROY_SUBSTITUTE") for t in atom_types)
     
     # Quick Effect / SS2检测
-    has_quick = any(m.spell_speed >= 2 for m in effect_heads(card, ROW_MAIN))
-    has_quick_effect = any(m.is_quick_effect for m in effect_heads(card, ROW_MAIN))
+    has_quick = any(meta_value(full, 'SPELL_SPEED', 1) >= 2 for _, full, _ in iter_effect_groups_full(card, ROW_MAIN))
+    has_quick_effect = any(meta_value(full, 'QUICK_EFFECT', False) for _, full, _ in iter_effect_groups_full(card, ROW_MAIN))
     is_trap = card.ctype & TYPE_TRAP
 
     # ICP估算（用于Garnet判定）
@@ -95,8 +94,8 @@ def _classify_core_roles(card, deck, roles):
     # ============ R5: Handtrap ============
     # §5.5 R5: spell_speed ≥ 2 AND condition_text/cost_text含"从手卡" AND (NEGATE ≥ 1 OR REMOVAL ≥ 1)
     is_handtrap = False
-    for m in effect_heads(card, ROW_MAIN):
-        if m.spell_speed >= 2:
+    for m, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        if meta_value(full, 'SPELL_SPEED', 1) >= 2:
             full_cond = m.condition_text + m.cost_text  # cost_text中常含"从手卡把这张卡丢弃"
             if "从手卡" in full_cond:
                 if has_negate or has_removal:
@@ -114,7 +113,7 @@ def _classify_core_roles(card, deck, roles):
     # §5.5 R7: REMOVAL ≥ 2, OR (REMOVAL ≥ 1 AND non-targeting AND "全部"), OR (REMOVAL ≥ 1 AND scope泛用单点)
     removal_count = sum(a.quantity for a in row_atoms if a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"))
     has_mass = any(a.type in ("DESTROY_MASS", "BOUNCE_MASS") for a in row_atoms)
-    has_non_target = any(hasattr(m, 'targets_how') and m.targets_how.name == "NON_OBJECT" for m in effect_heads(card, ROW_MAIN))
+    has_non_target = any(meta_value(full, 'TARGETS_HOW', TargetType.NOT_APPLICABLE).name == "NON_OBJECT" for _, full, _ in iter_effect_groups_full(card, ROW_MAIN))
     # 检查 scope 中是否包含 ANY_CARD（场上任意1张，泛用单点去除）
     has_any_card_scope = any(
         any(s.scope_type in ("ANY_CARD", "ANY_MONSTER") for s in sg)

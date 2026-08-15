@@ -8,7 +8,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, iter_effect_groups,
+    TargetType, TimingWord, iter_effect_groups, iter_effect_groups_full, meta_value,
 
 )
 from utils import clamp
@@ -49,8 +49,8 @@ def _populate_cost_synergy_rebate(card, deck):
     
     D_size = max(len(deck), 1)
     
-    for m in effect_heads(card, ROW_MAIN):
-        for cost in m.costs:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        for cost in meta_value(full, 'COSTS', []):
             # synergy_rebate已被cost_as_effect设置的高值覆盖时跳过
             if cost.synergy_rebate > 0.0:
                 continue
@@ -105,8 +105,8 @@ def _calc_cost_synergy_bonus(card, deck):
     _populate_cost_synergy_rebate(card, deck)
 
     # spec §补充7: 核心三重循环
-    for m in effect_heads(card, ROW_MAIN):
-        for cost in m.costs:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        for cost in meta_value(full, 'COSTS', []):
             # P52-ARCH-4: cost_as_effect_flag——"成本即价值"标记
             # TI匹配时cost权重≥effect权重
             cost_weight_boost = 1.5 if cost.cost_as_effect_flag else 1.0

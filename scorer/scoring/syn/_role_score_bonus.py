@@ -9,7 +9,8 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, all_atoms, iter_effect_groups,
+    TargetType, TimingWord, all_atoms, iter_effect_groups, iter_effect_groups_full,
+    meta_value,
 
 )
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL
@@ -91,7 +92,7 @@ def _calc_endboard_coverage(card, deck, roles, base):
     # EndBoard 角色的阻抗覆盖面决定其作为终端的实际价值。
     # counter_coverage 统计 C 的阻抗能响应哪些对方操作类型
     if "EndBoard" in roles:
-        has_ss2 = any(m.spell_speed >= 2 for m in effect_heads(card, ROW_MAIN))
+        has_ss2 = any(meta_value(full, 'SPELL_SPEED', 1) >= 2 for _, full, _ in iter_effect_groups_full(card, ROW_MAIN))
         is_trap = card.ctype & TYPE_TRAP
         can_activate_opponent_turn = has_ss2 or is_trap
 
@@ -103,7 +104,7 @@ def _calc_endboard_coverage(card, deck, roles, base):
             has_negate_any = any(t and t.startswith("NEGATE") for t in all_atom_types)
             has_removal = any(
                 a.type in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS")
-                for m, atoms in iter_effect_groups(card, ROW_MAIN) if m.spell_speed >= 2 or (is_trap and m.spell_speed >= 1)
+                for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN) if meta_value(full, 'SPELL_SPEED', 1) >= 2 or (is_trap and meta_value(full, 'SPELL_SPEED', 1) >= 1)
                 for a in atoms if a.type
             )
             has_lock = any(t and t.startswith("LOCK") for t in all_atom_types)
