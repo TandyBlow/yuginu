@@ -1,4 +1,4 @@
-from model.card import iter_effect_groups_full, get_trigger_condition
+from model.card import iter_effect_groups_full, get_trigger_condition, meta_value
 
 #!/usr/bin/env python3
 """
@@ -43,41 +43,41 @@ for i, cid in enumerate(all_ids):
         continue
 
     for _, full, atoms in iter_effect_groups_full(parsed, ROW_MAIN):
-        m = full[0].declaration_payload if full and full[0].type == 'EFFECT_HEAD' else None
-        tc_name = m.trigger_condition.name if m and m.trigger_condition else "None"
+        tc = get_trigger_condition(full)
+        tc_name = tc.name if tc else "None"
         atom_types = [a.type for a in atoms] if atoms else []
-        cost_types = [c.type for c in m.costs] if m and m.costs else []
-        has_caidong = '才能发动' in (m.effect_text if m else '')
+        cost_types = [c.type for c in meta_value(full, 'COSTS', [])]
+        has_caidong = '才能发动' in (parsed.cdesc or '')
 
         # --- A: tc=UNKNOWN 但有原子 ---
         if tc_name == "UNKNOWN" and atom_types:
             anomalies["A_UNKNOWN_WITH_ATOMS"].append(
-                (card.cname, cid, tc_name, atom_types, m.effect_text[:120])
+                (card.cname, cid, tc_name, atom_types, parsed.cdesc[:120])
             )
 
         # --- B: tc=UNKNOWN 但有cost ---
         if tc_name == "UNKNOWN" and cost_types:
             anomalies["B_UNKNOWN_WITH_COSTS"].append(
-                (card.cname, cid, tc_name, cost_types, m.effect_text[:120])
+                (card.cname, cid, tc_name, cost_types, parsed.cdesc[:120])
             )
 
         # --- C: 阶段触发 + 才能发动（应为IGNITION） ---
         if tc_name in ("ON_END_PHASE", "ON_STANDBY_PHASE") and has_caidong:
             anomalies["C_PHASE_TRIGGER_WITH_CAIDONG"].append(
-                (card.cname, cid, tc_name, atom_types, m.effect_text[:120])
+                (card.cname, cid, tc_name, atom_types, parsed.cdesc[:120])
             )
 
         # --- D: tc=ON_OTHER_CARD_ACTIVATE 但可疑 ---
         if tc_name == "ON_OTHER_CARD_ACTIVATE":
             # 检查是否真的是对手行为触发（可能有误判）
-            text = m.effect_text
+            text = parsed.cdesc or ''
             opponent_action = re.search(
                 r'对方(?:把|怪兽|魔法|陷阱|卡|从|在|的效果|手卡).{0,15}(?:发动|召唤|特殊召唤)',
                 text
             )
             if not opponent_action:
                 anomalies["D_OTHER_CARD_ACTIVATE_SUSPECT"].append(
-                    (card.cname, cid, tc_name, atom_types, m.effect_text[:120])
+                    (card.cname, cid, tc_name, atom_types, parsed.cdesc[:120])
                 )
 
         # --- E: 有效果文本但0原子 ---
@@ -93,9 +93,9 @@ for i, cid in enumerate(all_ids):
                 '攻击力', '守备力', '控制权', '送去墓地', '回到', '解放',
                 '指示物', 'token', '衍生物', '不能', '得到', '给予',
             ]
-            if any(kw in m.effect_text for kw in obvious_effect_keywords):
+            if any(kw in (parsed.cdesc or '') for kw in obvious_effect_keywords):
                 anomalies["E_ZERO_ATOMS_WITH_KEYWORDS"].append(
-                    (card.cname, cid, tc_name, m.effect_text[:120])
+                    (card.cname, cid, tc_name, parsed.cdesc[:120])
                 )
 
         # --- F: NEGATE 原子但 tc 不像无效系 ---
@@ -107,7 +107,7 @@ for i, cid in enumerate(all_ids):
         )
         if negate_atoms and passive_tc:
             anomalies["F_NEGATE_ON_PASSIVE"].append(
-                (card.cname, cid, tc_name, negate_atoms, m.effect_text[:120])
+                (card.cname, cid, tc_name, negate_atoms, parsed.cdesc[:120])
             )
 
         # --- G: SS原子但 tc 是被动触发 ---

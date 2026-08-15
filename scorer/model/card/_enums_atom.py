@@ -360,8 +360,7 @@ class AtomType(Enum):
     SPELL_TRAP_REMOVAL = auto()          # 魔陷去除提及（mat/vul_phaseC2 backrow threat）
     INHERENT_SUMMON_COST_TEXT = auto()   # 固有自召召唤规则原文（eff/_summon_rule cost 正则用；过渡原子）
 
-    # === 效果级元数据原子（2026-08-15：EffectMeta → EFFECT_HEAD payload 原子化） ===
-    # 每效果组一个，is_meta=True 不进动作聚合；declaration_payload 装效果级字段结构体
-    # （原 EffectMeta 的 id/文本/强制/自肃/costs/条件修饰/触发去归一化 等）。
-    # 2026-08-15 完整语义模型：EFFECT_HEAD 将被上述语义原子取代，阶段4删除。
-    EFFECT_HEAD = auto()
+    # === 效果级元数据原子（2026-08-15：EffectMeta 字段 → 语义原子） ===
+    # 每效果组若干，is_meta=True 不进动作聚合；declaration_payload 装效果级字段结构体
+    # （原 EffectMeta 的 id/文本/强制/自肃/costs/条件修饰/触发去归一化 等）。EFFECT_HEAD
+    # 已于阶段5删除，效果级字段全由本组语义原子承载。

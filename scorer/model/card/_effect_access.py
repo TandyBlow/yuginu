@@ -38,13 +38,10 @@ _METADATA_TYPES = frozenset({
     'INHERENT_SUMMON_COST_TEXT',
 })
 
-_EFFECT_HEAD = "EFFECT_HEAD"
-
-
 def iter_effect_groups(card, row_idx):
     """按效果组遍历：yield (None, 动作原子列表)。row_idx 为 ROW_MAIN/ROW_PENDULUM/ROW_DECLARATION。
 
-    以 effect_id 变化为组边界切分（EFFECT_HEAD 已废弃）。元数据经 iter_effect_groups_full /
+    以 effect_id 变化为组边界切分。元数据经 iter_effect_groups_full /
     find_atom 读取。无效果组（空行）不 yield。meta 位保留 None 以维持 3 元组解包签名。
     """
     for meta, full, action in iter_effect_groups_full(card, row_idx):
@@ -54,7 +51,7 @@ def iter_effect_groups(card, row_idx):
 def iter_effect_groups_full(card, row_idx):
     """按效果组遍历（完整视图）：yield (None, 全原子列表, 动作原子列表)。
 
-    以 effect_id 变化切组（2026-08-15 完整语义模型：EFFECT_HEAD 删除，effect_id 自带归属）。
+    以 effect_id 变化切组（2026-08-15 完整语义模型：effect_id 自带归属）。
     全原子列表含元数据原子（供 find_atom 读取效果级语义）；动作原子为排除元数据后的
     粒度原子（评分动作流）。meta 位保留 None 以维持 3 元组解包签名。
     """
@@ -72,7 +69,7 @@ def iter_effect_groups_full(card, row_idx):
 
 
 def _action_only(atoms):
-    return [a for a in atoms if a.type != _EFFECT_HEAD and a.type not in _METADATA_TYPES]
+    return [a for a in atoms if a.type not in _METADATA_TYPES]
 
 
 def find_atom(atoms, type_):
@@ -90,6 +87,6 @@ def meta_value(full, type_, default=None):
 
 
 def all_atoms(card, row_idx):
-    """行内全部动作原子（平铺，跨效果组；不含 EFFECT_HEAD 与元数据原子）。"""
+    """行内全部动作原子（平铺，跨效果组；不含元数据原子）。"""
     for _, _, action in iter_effect_groups_full(card, row_idx):
         yield from action
