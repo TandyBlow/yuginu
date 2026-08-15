@@ -1,5 +1,6 @@
 from model.card import effect_heads
 from model.card import get_trigger_condition, get_trigger_decl
+from model.card import iter_effect_groups_full, meta_value
 
 """_role_quality — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
@@ -133,15 +134,16 @@ def _assess_generic_role_quality(card: Card, role: str) -> float:
 
 def _has_self_constraint_trigger(card: Card, target_tc: TriggerCondition) -> bool:
     """检查卡是否包含指定触发条件的自身约束版本（文本含"这张卡"）"""
-    for m in effect_heads(card, ROW_MAIN):
+    for m, full, _ in iter_effect_groups_full(card, ROW_MAIN):
         if get_trigger_condition(m) == target_tc:
             # 检查替代触发中的has_self_constraint
             if get_trigger_decl(m).alternative_trigger:
                 for opt in get_trigger_decl(m).alternative_trigger.triggers:
                     if opt.has_self_constraint:
                         return True
-            # 检查效果/条件文本中是否含"这张卡"（自身约束的近似判定）
-            if "这张卡" in m.condition_text or "这张卡" in m.effect_text:
+            # 检查 SELF_REFERENCE 原子 in_cond_or_effect（cond/eff 各自含"这张卡"）
+            _sr = meta_value(full, 'SELF_REFERENCE', None) or {}
+            if _sr.get('in_cond_or_effect'):
                 return True
     return False
 

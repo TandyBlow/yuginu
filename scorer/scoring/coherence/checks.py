@@ -1,6 +1,6 @@
 """checks — 由 coherence.py 拆出"""
 
-from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TUNER
+from database.card_db import TYPE_MONSTER, TYPE_TUNER
 from typing import Dict, List, Optional, Tuple
 from model.card import Card, TriggerCondition, has_declaration, ROW_MAIN, iter_effect_groups_full
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, determine_monster_type
@@ -34,10 +34,8 @@ def _check_extra_deck_accessibility(deck: List[Card]) -> Tuple[float, dict]:
             for a in atoms:
                 if a.type == 'FUSION_SUMMON':
                     fusion_enablers += 2  # 融合召唤效果权重更高
-        # 检测融合魔法卡（卡名含「融合」且是魔法卡）
-        text = getattr(c, 'cdesc', '') or ''
-        name = c.cname or ''
-        if c.ctype & TYPE_SPELL and ('融合' in name or '融合' in text[:50]):
+        # 检测融合魔法卡（FUSION_SPELL 声明原子：TYPE_SPELL + 融合 in cname/cdesc[:50]）
+        if has_declaration(c, 'FUSION_SPELL'):
             fusion_enablers += 1
 
     summonable = 0

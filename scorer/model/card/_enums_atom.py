@@ -219,6 +219,7 @@ class AtomType(Enum):
     PHASE_BOUND_ACTIVATION = auto()      # 阶段绑定发动（L160 准备/结束阶段，卡级声明）
     RITUAL_MATERIAL_TYPE_RESTRICTION = auto()  # 仪式召唤素材类型限制（L162 仪式/L164 通常，卡级声明）
     CARD_CONDITION_CLASS = auto()        # 卡级条件分类（ACC 惩罚 L103/L105/L107；勿与逐效果 CONDITION_CLASS 混淆）
+    FUSION_SPELL = auto()                # 融合魔法卡（coherence/checks 同款：TYPE_SPELL + 融合 in cname/cdesc[:50]）
 
     # === Phase B 枚举对齐（2026-08-01）：代码发出的原子类型未入枚举，逐一补入 ===
     # 封锁/自肃原子（LOCK 提取器 _lock.py 发出的字符串类型）
@@ -335,6 +336,8 @@ class AtomType(Enum):
     SELF_ATTACK_BLOCKED = auto()         # 自身攻击被限制
     ACTIVATION_BLOCKED = auto()          # 自身发动被限制
     GY_CONTENT_MENTION = auto()          # 效果条件/cdesc 提及墓地有卡（_cond_table GY 目标守卫）
+    FROM_HAND_MENTION = auto()           # 从手卡提及（syn handtrap，'从手卡' in cond+cost）
+    OPPONENT_TURN_MENTION = auto()       # 对方回合提及（syn get_trigger_probability OPPONENT_TURN 分支）
 
     # === 效果级元数据原子（2026-08-15：EffectMeta → EFFECT_HEAD payload 原子化） ===
     # 每效果组一个，is_meta=True 不进动作聚合；declaration_payload 装效果级字段结构体

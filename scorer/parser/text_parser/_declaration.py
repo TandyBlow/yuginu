@@ -5,6 +5,7 @@ from model.card import (
     ConditionalSelfDestruct, FrequencyRestriction, AtomEffect, ScopeCondition,
     TriggerCondition, UseRestriction,
 )
+from database.card_db import TYPE_SPELL
 from parser.trigger_detector import detect_trigger
 from parser.trigger_detector.compound_trigger import restriction_duration
 
@@ -270,6 +271,11 @@ def extract_declaration_atoms(card) -> list:
     _iz = _implicit_zone_payload(card.cdesc or '')
     if _iz is not None:
         atoms.append(AtomEffect(type="IMPLICIT_ZONE_OPERATION", declaration_payload=_iz))
+
+    # 4b-17: 融合魔法卡（coherence/checks.py:40 同款；TYPE_SPELL + 融合 in cname/cdesc[:50]。
+    # 直切 card.cdesc[:50]——desc=cdesc+'\n'+cpend 的 '\n' 会移动 [:50] 边界，8 卡漂移）
+    if card.ctype & TYPE_SPELL and ('融合' in (card.cname or '') or '融合' in (card.cdesc or '')[:50]):
+        atoms.append(AtomEffect(type="FUSION_SPELL", declaration_payload=True))
 
     # 分类标签盖章：声明原子统一 category="declaration"
     for a in atoms:

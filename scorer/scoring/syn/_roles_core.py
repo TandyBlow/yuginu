@@ -94,10 +94,10 @@ def _classify_core_roles(card, deck, roles):
     # ============ R5: Handtrap ============
     # §5.5 R5: spell_speed ≥ 2 AND condition_text/cost_text含"从手卡" AND (NEGATE ≥ 1 OR REMOVAL ≥ 1)
     is_handtrap = False
-    for m, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
         if meta_value(full, 'SPELL_SPEED', 1) >= 2:
-            full_cond = m.condition_text + m.cost_text  # cost_text中常含"从手卡把这张卡丢弃"
-            if "从手卡" in full_cond:
+            # 4b-14: 从手卡提及原子（勿用 FROM_HAND_ACTIVATION.from_hand_any superset）
+            if meta_value(full, 'FROM_HAND_MENTION', None) is not None:
                 if has_negate or has_removal:
                     is_handtrap = True
     if is_handtrap and card.ctype & TYPE_MONSTER:

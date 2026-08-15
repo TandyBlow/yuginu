@@ -7,7 +7,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, iter_effect_groups, iter_effect_groups_full, meta_value,
+    TargetType, TimingWord, iter_effect_groups_full, meta_value,
 
 )
 
@@ -54,7 +54,7 @@ def _calc_ti(card, deck):
                 # 纯 ON_SUMMON/ON_SPECIAL_SUMMON 无 scope→×~0.35; 有 scope 约束→×0.55-0.85
                 tc = getattr(m_x, 'trigger_constraint', None)
                 listener_discount = _get_listener_specificity_discount(tc_name, tc)
-                for m_c, c_atoms in iter_effect_groups(card, ROW_MAIN):
+                for m_c, c_full, c_atoms in iter_effect_groups_full(card, ROW_MAIN):
                     for atom in c_atoms:
                         if not atom.type:
                             continue
@@ -75,7 +75,7 @@ def _calc_ti(card, deck):
                         # trigger_value = 该触发效果的ICP价值（spec：get_effect_value(X, matched_effect)）
                         trigger_value = get_effect_value(other, x_atoms)
                         # trigger_prob = 触发概率（基于C的效果性质）
-                        trigger_prob = get_trigger_probability(atom.type, m_c)
+                        trigger_prob = get_trigger_probability(atom.type, m_c, c_full)
                         # timing_modifier: 场合→1.0, 时→0.6
                         tw = meta_value(full, 'TIMING_WORD', TimingWord.IF).name
                         timing_mod = TI_TIMING_MODIFIER.get(tw, 0.8)

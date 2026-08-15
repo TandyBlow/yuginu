@@ -21,6 +21,8 @@ _METADATA_TYPES = frozenset({
     'MENTIONS_CARD_NAME', 'IMPLICIT_ZONE_OPERATION',
     # 4b-8: GY 目标守卫（效果条件/cdesc 提及墓地有卡；_cond_table TARGETS_HOW 循环 continue）
     'GY_CONTENT_MENTION',
+    # 4b-14/16: syn 批（handtrap 从手卡提及 / OPPONENT_TURN 对方回合提及）
+    'FROM_HAND_MENTION', 'OPPONENT_TURN_MENTION',
 })
 
 _EFFECT_HEAD = "EFFECT_HEAD"

@@ -1,4 +1,4 @@
-from model.card import get_trigger_condition, get_trigger_decl
+from model.card import get_trigger_condition, get_trigger_decl, meta_value
 
 """_ti_matching — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
@@ -150,7 +150,8 @@ def get_effect_value(target_card: Card, atoms) -> float:
     return value
 
 
-def get_trigger_probability(atom_type: str, meta: Optional[EffectMeta] = None) -> float:
+def get_trigger_probability(atom_type: str, meta: Optional[EffectMeta] = None,
+                            full: Optional[list] = None) -> float:
     """获取触发概率（spec §2.4.2 触发概率表）
 
     基于C的产出性质和效果类型估算触发概率。
@@ -158,6 +159,7 @@ def get_trigger_probability(atom_type: str, meta: Optional[EffectMeta] = None) -
     Args:
         atom_type: 产出原子类型
         meta: C的效果组元数据（可选，用于判断必发/选发等）
+        full: 效果组原子全列表（4b-16 起，读 SPELL_SPEED/OPPONENT_TURN_MENTION 原子）
 
     Returns:
         触发概率 ∈ [0.0, 1.0]
@@ -179,10 +181,9 @@ def get_trigger_probability(atom_type: str, meta: Optional[EffectMeta] = None) -
     if tc_name in ignition_types:
         return TI_TRIGGER_PROBABILITY["ACTIVE_CERTAIN"]
 
-    # 需要在对手回合发动的效果
-    if getattr(meta, 'spell_speed', 1) >= 2:
-        eff_text = (meta.effect_text or '') + (meta.condition_text or '')
-        if '对方回合' in eff_text:
+    # 需要在对手回合发动的效果（保留 spell_speed>=2 门控：SPELL_SPEED 原子仅 !=1 发射，缺省回退 1）
+    if full is not None and meta_value(full, 'SPELL_SPEED', 1) >= 2:
+        if meta_value(full, 'OPPONENT_TURN_MENTION', None) is not None:
             return TI_TRIGGER_PROBABILITY["OPPONENT_TURN"]
 
     # 需要对手配合（如「对方把怪兽召唤时」）

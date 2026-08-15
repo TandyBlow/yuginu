@@ -141,6 +141,8 @@ def detect_self_reference(eff, card):
     payload = {}
     if "这张卡" in (cond + efft):
         payload["in_cond_effect"] = True
+    if ("这张卡" in cond) or ("这张卡" in efft):  # 4b-15: _has_self_constraint_trigger 同款（cond/eff 各自 OR）
+        payload["in_cond_or_effect"] = True
     if "这张卡破坏" in (cond + efft):
         payload["destroy_self"] = True
     if _SELF_BANISH_RE.search(cond + efft):
@@ -172,6 +174,26 @@ def detect_from_hand_activation(eff, card):
     return ("FROM_HAND_ACTIVATION", payload) if payload else None
 
 
+def detect_from_hand_mention(eff, card):
+    """从手卡提及（syn/_roles_core:99 handtrap 同款；'从手卡' in condition+cost）。
+
+    勿用 FROM_HAND_ACTIVATION.from_hand_any（superset 含 effect+[:50]，会误判 handtrap）。
+    """
+    if "从手卡" in (eff.condition_text or '') + (eff.cost_text or ''):
+        return "FROM_HAND_MENTION", True
+    return None
+
+
+def detect_opponent_turn_mention(eff, card):
+    """对方回合提及（syn/_ti_matching:184 同款；effect+condition 无空格，effect 在前）。
+
+    消费端 get_trigger_probability 须保留 spell_speed>=2 门控（SPELL_SPEED 原子读）。
+    """
+    if '对方回合' in (eff.effect_text or '') + (eff.condition_text or ''):
+        return "OPPONENT_TURN_MENTION", True
+    return None
+
+
 def detect_semantic_atoms(eff, card):
     """全部 Step A-5 语义原子检测；返回 [(type, payload), ...]（未命中过滤）。"""
     atoms = []
@@ -198,6 +220,12 @@ def detect_semantic_atoms(eff, card):
     if _r:
         atoms.append(_r)
     _r = detect_from_hand_activation(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_from_hand_mention(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_opponent_turn_mention(eff, card)
     if _r:
         atoms.append(_r)
     _r = detect_mentions_card_name(eff, card)
