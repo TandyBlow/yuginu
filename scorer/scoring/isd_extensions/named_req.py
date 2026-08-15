@@ -5,7 +5,7 @@ from model.card import get_trigger_condition
 
 from utils import clamp
 
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_names, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_names, ROW_MAIN, iter_effect_groups_full, meta_value
 import re
 
 def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
@@ -38,11 +38,11 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
     # 从召唤规则效果的cost中提取指定卡名
     named_cards_from_summon_rule: set[str] = set()
 
-    for m in effect_heads(card, ROW_MAIN):
-        if get_trigger_condition(m) != TriggerCondition.INHERENT_SUMMON:
+    for m, full, _atoms in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) != TriggerCondition.INHERENT_SUMMON:
             continue
         # 从cost scope中提取EXACT_NAME
-        for cost in m.costs:
+        for cost in meta_value(full, 'COSTS', []):
             if cost.scope and cost.scope.scope_type == "EXACT_NAME":
                 named_cards_from_summon_rule.add(cost.scope.value)
             # 也检查scope_constraints中的EXACT_NAME
@@ -80,7 +80,7 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
                 has_recovery = any(
                     a.type in ("RECOVER_FROM_BANISH", "SS_FROM_BANISH",
                                "RECOVER_FROM_EXCLUDED", "SS_SELF_FROM_BANISH")
-                    for _, atoms in iter_effect_groups(target_card, ROW_MAIN)
+                    for _, _, atoms in iter_effect_groups_full(target_card, ROW_MAIN)
                     for a in atoms
                 )
                 if has_recovery:

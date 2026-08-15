@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_TUNER
 from utils import clamp
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement, iter_effect_groups_full
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_PENDULUM
 import re
 
@@ -51,7 +51,7 @@ def calculate_extra_deck_accessibility(card: Card, deck: list[Card]) -> float:
     for other in deck:
         if other.cname == card.cname:
             continue
-        for _, atoms in iter_effect_groups(other, ROW_MAIN):
+        for _, _, atoms in iter_effect_groups_full(other, ROW_MAIN):
             for atom in atoms:
                 # --- 1. 直接从额外卡组特殊召唤（无视正规手续） ---
                 # SS_SELF_FROM_EXTRA_DECK 或 SS_FROM_EXTRA_DECK

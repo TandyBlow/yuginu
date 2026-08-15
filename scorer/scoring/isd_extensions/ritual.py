@@ -3,7 +3,7 @@
 from database.card_db import TYPE_SPELL
 from utils import clamp
 from model.card import effect_heads
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups_full
 from database.card_db import TYPE_RITUAL
 import re
 
@@ -53,7 +53,7 @@ def ritual_spell_accessibility(card: Card, deck: list[Card]) -> float:
     has_searcher = any(
         other.cname != card.cname
         for other in deck
-        for _, atoms in iter_effect_groups(other, ROW_MAIN)
+        for _, _, atoms in iter_effect_groups_full(other, ROW_MAIN)
         for a in atoms
         if a.type.startswith('SEARCH') and (
             any(required in str(sg) for sg in (a.scopes_groups or []))

@@ -1,5 +1,5 @@
 from model.card import effect_heads
-from model.card import get_trigger_condition
+from model.card import get_trigger_condition, iter_effect_groups_full, meta_value
 
 """_efficiency — 由 scoring/eff.py 拆出"""
 
@@ -108,7 +108,7 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
         raw_cost_flat += clamp(_calculate_lock_opportunity_cost(card, deck), 0.0, 3.0)
 
     # is_one_time_use——检查card是否有效果被标记为一次性使用
-    if any(m.is_one_time_use for m in effect_heads(card, ROW_MAIN)):
+    if any(bool(meta_value(full, 'ONE_TIME_USE', False)) for m, full, _atoms in iter_effect_groups_full(card, ROW_MAIN)):
         raw_cost_flat += 0.5
 
     # trap_retention_cost

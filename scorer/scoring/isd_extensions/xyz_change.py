@@ -5,7 +5,7 @@ from model.card import get_trigger_condition
 
 from utils import clamp
 
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full
 from database.card_db import TYPE_XYZ
 import re
 
@@ -72,7 +72,7 @@ def counter_atk_estimate(card: Card, deck: list[Card]) -> float:
     if not has_counter_atk: return 0.0
     # 期望3个指示物 × 典型每指示物300ATK = 900额外ATK
     counter_support = sum(1 for c in deck if any(
-        a.type == 'COUNTER_PLACE' for _, atoms in iter_effect_groups(c, ROW_MAIN) for a in atoms
+        a.type == 'COUNTER_PLACE' for _, _, atoms in iter_effect_groups_full(c, ROW_MAIN) for a in atoms
     ))
     expected_counters = min(3 + counter_support * 0.5, 6)
     return expected_counters * 0.3  # 每指示物≈0.3 ATK归一化值

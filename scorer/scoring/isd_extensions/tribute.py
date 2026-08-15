@@ -2,8 +2,7 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_SPELL
 from utils import clamp
-from model.card import effect_heads
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups_full, meta_value
 import re
 
 from .tribute_helpers import calculate_tribute_feasibility, extract_banish_alternative_condition, count_qualifying_monsters_in_GY
@@ -45,8 +44,8 @@ def tribute_accessibility_by_atk_def(card: Card, deck: list[Card]) -> float:
     # 估算所需总ATK+DEF阈值（默认10000，参考万物创世龙示例）
     # 若card有COST_TRIBUTE_THRESHOLD，取其threshold_value
     threshold = 10000  # 默认阈值
-    for m in effect_heads(card, ROW_MAIN):
-        for cost in m.costs:
+    for m, full, _atoms in iter_effect_groups_full(card, ROW_MAIN):
+        for cost in meta_value(full, 'COSTS', []):
             if cost.type == "COST_TRIBUTE_THRESHOLD" and cost.threshold_converge is not None:
                 threshold = max(threshold, cost.threshold_converge.threshold_value)
     

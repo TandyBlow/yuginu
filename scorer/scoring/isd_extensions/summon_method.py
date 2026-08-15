@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_TUNER
 from utils import clamp
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 import re
 
@@ -25,7 +25,7 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
         # 自身有"把自己场上...送入墓地...从额外卡组特殊召唤（视为融合召唤）"效果
         has_self_fusion = any(
             a.type == 'SS_SELF_FROM_EXTRA_DECK' or a.type == 'SELF_FUSION'
-            for _, atoms in iter_effect_groups(card, ROW_MAIN)
+            for _, _, atoms in iter_effect_groups_full(card, ROW_MAIN)
             for a in atoms
         )
         # 也检查效果文本中的自融合模式
@@ -66,7 +66,7 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
             for other in deck:
                 if other.cname == card.cname:
                     continue
-                for _, atoms in iter_effect_groups(other, ROW_MAIN):
+                for _, _, atoms in iter_effect_groups_full(other, ROW_MAIN):
                     for a in atoms:
                         if a.type and a.type.startswith('SS_FROM_'):
                             # 检查scope是否为调整怪兽
@@ -129,7 +129,7 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
         field_values: list[float] = []
         for other in deck:
             val = 0.0
-            for _, atoms in iter_effect_groups(other, ROW_MAIN):
+            for _, _, atoms in iter_effect_groups_full(other, ROW_MAIN):
                 for a in atoms:
                     if a.type == 'SS_TOKEN':
                         val += a.quantity if hasattr(a, 'quantity') and a.quantity else 1.0

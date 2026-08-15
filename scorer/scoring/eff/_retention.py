@@ -1,5 +1,5 @@
 from model.card import effect_heads
-from model.card import get_trigger_condition, get_trigger_decl, iter_effect_groups
+from model.card import get_trigger_condition, get_trigger_decl, iter_effect_groups_full, meta_value
 
 """_retention — 由 scoring/eff.py 拆出"""
 
@@ -29,8 +29,8 @@ def _calculate_tribute_cost(card: Card) -> float:
     level = card.clevel or 0
     if level < 5:
         return 0.0
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        if get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND:
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) == TriggerCondition.IGNITION_FROM_HAND:
             return 0.0
         for atom in atoms:
             if atom.type and atom.type.startswith("SS_SELF"):
@@ -52,7 +52,7 @@ def _calculate_tribute_cost(card: Card) -> float:
     else:
         cost = 0.0
     # 若有祭品倍化效果 → 成本减半
-    for _, atoms in iter_effect_groups(card, ROW_MAIN):
+    for _, _, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for atom in atoms:
             if atom.type in ("TRIBUTE_SUBSTITUTE_DOUBLE", "USE_FACILITATION"):
                 cost *= 0.5
@@ -73,14 +73,14 @@ def _calculate_trap_retention_cost(card: Card) -> float:
     if not (card.ctype & TYPE_TRAP):
         return 0.0
     cost = 0.3  # 基础留存成本
-    for m in effect_heads(card, ROW_MAIN):
-        tc = get_trigger_condition(m)
+    for m, full, _atoms in iter_effect_groups_full(card, ROW_MAIN):
+        tc = get_trigger_condition(full)
         if tc == TriggerCondition.ON_DAMAGE_STEP:
             cost += 0.2
         if tc == TriggerCondition.ON_BATTLE_PHASE:
             cost += 0.1
         # OPPONENT_TURN 约束
-        if get_trigger_decl(m).trigger_constraint is not None and get_trigger_decl(m).trigger_constraint.constraint_type == "OPPONENT_TURN":
+        if get_trigger_decl(full).trigger_constraint is not None and get_trigger_decl(full).trigger_constraint.constraint_type == "OPPONENT_TURN":
             cost += 0.1
     # 反击陷阱→留存成本低
     if card.ctype & TYPE_COUNTER:
@@ -102,8 +102,8 @@ def _calculate_monster_hand_retention_cost(card: Card) -> float:
     if not (card.ctype & TYPE_MONSTER):
         return 0.0
     cost = 0.0
-    for m in effect_heads(card, ROW_MAIN):
-        tc = get_trigger_condition(m)
+    for m, full, _atoms in iter_effect_groups_full(card, ROW_MAIN):
+        tc = get_trigger_condition(full)
         if tc in {
             TriggerCondition.ON_RITUAL_SUMMON,
         }:
@@ -123,11 +123,11 @@ def _calculate_monster_hand_retention_cost(card: Card) -> float:
         elif tc == TriggerCondition.ON_SPECIAL_SUMMON:
             cost += 0.10
         # "时"（WHEN）→可能卡时点→留存期更长
-        if m.timing_word == TimingWord.WHEN:
+        if meta_value(full, 'TIMING_WORD', TimingWord.IF) == TimingWord.WHEN:
             cost += 0.10
     # IGNITION_FROM_HAND（TriggerCondition）/ SS_SELF_FROM_HAND（AtomType）→ 可主动出场，留存成本归零
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        if get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND:
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) == TriggerCondition.IGNITION_FROM_HAND:
             return 0.0
         for atom in atoms:
             if atom.type == "SS_SELF_FROM_HAND":

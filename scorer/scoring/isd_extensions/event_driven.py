@@ -5,7 +5,7 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER
 from utils import clamp
 
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full
 import re
 
 from .event_stats import _count_event_producers_in_D, _P_EVENT_MAP_SPEC
@@ -50,8 +50,8 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
         TriggerCondition.ON_PENDULUM_SUMMON,
     }
 
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        if get_trigger_condition(m) in event_trigger_conditions:
+    for _m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) in event_trigger_conditions:
             # 检查是否包含SS_SELF类型的原子
             for a in atoms:
                 if a.type in (
@@ -59,7 +59,7 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
                     "SS_SELF_FROM_HAND_GY", "SS_SELF_FROM_BANISH",
                 ):
                     is_event_driven = True
-                    event_type = get_trigger_condition(m)
+                    event_type = get_trigger_condition(full)
                     break
             if is_event_driven:
                 break
@@ -75,7 +75,7 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
     for other in deck:
         if other.cname == card.cname:
             continue
-        for _, atoms in iter_effect_groups(other, ROW_MAIN):
+        for _, _, atoms in iter_effect_groups_full(other, ROW_MAIN):
             for a in atoms:
                 if a.type and a.type.startswith("SEARCH"):
                     base_availability += 0.3
@@ -103,7 +103,7 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
     # 若 C 自身能制造该事件
     self_produces_event = any(
         a.type in {"SYNCHRO_SUMMON", "FUSION_SUMMON", "XYZ_SUMMON", "LINK_SUMMON"}
-        for _, atoms in iter_effect_groups(card, ROW_MAIN)
+        for _, _, atoms in iter_effect_groups_full(card, ROW_MAIN)
         for a in atoms
     )
     if self_produces_event:

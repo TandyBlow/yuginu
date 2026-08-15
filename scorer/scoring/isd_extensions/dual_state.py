@@ -6,7 +6,7 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER, TYPE_GEMINI, TYPE_UNION, TYPE_TRAP_MONSTER
 from utils import clamp
 
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups_full
 from database.card_db import TYPE_RITUAL
 import re
 
@@ -16,7 +16,7 @@ def extract_token_level(card: Card) -> int:
     若C有多个SS_TOKEN原子，返回第一个有明确等级的；
     若均无明确等级，返回0。
     """
-    for _, atoms in iter_effect_groups(card, ROW_MAIN):
+    for _, _, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for a in atoms:
             if a.type == "SS_TOKEN" and a.token_level > 0:
                 return a.token_level
@@ -29,7 +29,7 @@ def extract_token_count(card: Card) -> float:
     若C有多个SS_TOKEN原子，求和。
     """
     total = 0.0
-    for _, atoms in iter_effect_groups(card, ROW_MAIN):
+    for _, _, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for a in atoms:
             if a.type == "SS_TOKEN":
                 total += a.quantity
@@ -52,7 +52,7 @@ def token_closed_loop_bonus(card: Card, deck: list[Card]) -> float:
     generates_tokens = False
     token_level = 0
     token_count = 0.0
-    for _, atoms in iter_effect_groups(card, ROW_MAIN):
+    for _, _, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for a in atoms:
             if a.type == "SS_TOKEN":
                 generates_tokens = True

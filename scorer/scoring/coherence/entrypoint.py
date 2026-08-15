@@ -6,7 +6,7 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER
 from typing import Dict, List, Optional, Tuple
 
-from model.card import Card, TriggerCondition, has_declaration, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, has_declaration, ROW_MAIN, iter_effect_groups_full
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 
 from .checks import _check_extra_deck_accessibility, _check_tribute_accessibility
@@ -75,7 +75,7 @@ def _check_normal_summon_competition(deck: List[Card]) -> Tuple[float, dict]:
         has_self_ss = any(
             a.type in ('SS_SELF_FROM_HAND', 'SS_SELF_FROM_GY', 'SS_SELF_FROM_HAND_GY',
                        'SS_SELF_FROM_BANISH', 'SS_SELF_FROM_PENDULUM_ZONE')
-            for _meta, atoms in iter_effect_groups(c, ROW_MAIN) for a in atoms
+            for _meta, _full, atoms in iter_effect_groups_full(c, ROW_MAIN) for a in atoms
         )
         has_ignition_hand = any(
             get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND

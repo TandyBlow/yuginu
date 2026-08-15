@@ -1,11 +1,10 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """isd_extensions.grave — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
 
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full, meta_value
 import re
 
 def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
@@ -23,7 +22,7 @@ def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
 
     # 1. 检查C在墓地中是否有保护效果
     has_gy_protection = False
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         # 检查原子级保护（DESTROY_SUBSTITUTE在墓地适用等）
         for a in atoms:
             if a.type == 'DESTROY_SUBSTITUTE':
@@ -33,7 +32,7 @@ def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
                     break
             if a.type in ('BANISH_IMMUNE', 'IMMUNE_ACTIVATED_EFFECTS'):
                 # 墓地中也能适用的保护
-                tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else str(get_trigger_condition(m))
+                tc_name = get_trigger_condition(full).name if hasattr(get_trigger_condition(full), 'name') else str(get_trigger_condition(full))
                 if tc_name in ('PASSIVE', 'PASSIVE_SUBSTITUTE'):
                     has_gy_protection = True
                     break
@@ -77,8 +76,8 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
     由调用方与祭品路径ISD取max。
     """
     max_banished_isd = 0.0
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        tc = get_trigger_condition(m)
+    for _m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        tc = get_trigger_condition(full)
         if tc in (
             TriggerCondition.ON_BANISHED,
             TriggerCondition.ON_BANISHED_FROM_HAND,
@@ -97,11 +96,11 @@ def banished_multi_step_isd(card: Card, deck: list[Card]) -> float:
                 # §4.1.1: if C has DESTROY_SUBSTITUTE_BANISH_SELF atom → banished_isd = min(10.0, banished_isd × 1.5)
                 has_destroy_sub_banish_self = any(
                     a.type == 'DESTROY_SUBSTITUTE_BANISH_SELF'
-                    for _, atoms2 in iter_effect_groups(card, ROW_MAIN) for a in atoms2
+                    for _, _, atoms2 in iter_effect_groups_full(card, ROW_MAIN) for a in atoms2
                 )
                 has_self_banish_cost = any(
                     c.type in ('COST_BANISH_SELF', 'COST_BANISH_SELF_FROM_FIELD', 'COST_BANISH_SELF_FROM_GY')
-                    for m2 in effect_heads(card, ROW_MAIN) for c in m2.costs
+                    for m2, full2, _atoms2 in iter_effect_groups_full(card, ROW_MAIN) for c in meta_value(full2, 'COSTS', [])
                 )
                 if has_destroy_sub_banish_self or has_self_banish_cost:
                     banished_isd = min(10.0, banished_isd * 1.5)

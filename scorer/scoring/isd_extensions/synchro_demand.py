@@ -1,7 +1,7 @@
 """isd_extensions.synchro_demand — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, material_requirement, iter_effect_groups_full, meta_value
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM, TYPE_TUNER)
 import re
@@ -17,7 +17,7 @@ def find_synchro_combinations(card: Card, deck: list[Card]) -> float:
     flex_providers = [
         other for other in deck
         if other.cname != card.cname
-        for _, atoms in iter_effect_groups(other, ROW_MAIN)
+        for _, _, atoms in iter_effect_groups_full(other, ROW_MAIN)
         for a in atoms
         if a.type == 'MATERIAL_ROLE_FLEX'
     ]
@@ -147,7 +147,7 @@ def demand_driven_accessibility_bonus(card: Card, deck: list[Card]) -> float:
                 if card.carchetypes and mat.archetype_restriction in card.carchetypes:
                     bonus += 0.2
 
-        for m, atoms in iter_effect_groups(other, ROW_MAIN):
+        for _m, full, atoms in iter_effect_groups_full(other, ROW_MAIN):
             # --- 原子作用域需求 ---
             for a in atoms:
                 for sg in (a.scopes_groups or []):
@@ -163,7 +163,7 @@ def demand_driven_accessibility_bonus(card: Card, deck: list[Card]) -> float:
                         if st == 'EXACT_NAME' and sv == card.cname:
                             bonus += 0.3  # 精确指名需求
             # --- Cost需求 ---
-            for cost in m.costs:
+            for cost in meta_value(full, 'COSTS', []):
                 # 泛用cost（丢弃、解放、送墓等）——任何卡都可以作为cost载体
                 if cost.type in (
                     'COST_DISCARD',

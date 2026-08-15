@@ -2,8 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import effect_heads
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full, meta_value
 import re
 
 def summon_rule_cost_feasibility(card: Card, deck: list[Card] | None = None) -> float:
@@ -21,8 +20,8 @@ def summon_rule_cost_feasibility(card: Card, deck: list[Card] | None = None) -> 
     - 文本型（无具体数值）→ feasibility=0.50
     """
     worst = 1.0
-    for m in effect_heads(card, ROW_MAIN):
-        for cost in m.costs:
+    for _m, full, _atoms in iter_effect_groups_full(card, ROW_MAIN):
+        for cost in meta_value(full, 'COSTS', []):
             if cost.type == "COST_TRIBUTE_THRESHOLD" and cost.threshold_converge is not None:
                 tc = cost.threshold_converge
                 n_exp = max(tc.N_expected, 1)
@@ -86,7 +85,7 @@ def summon_rule_cost_ease(card: Card, deck: list[Card]) -> float:
             # 检查是否已通过原子提取为TRIBUTE_SUBSTITUTE_DOUBLE
             has_sub_atom = any(
                 a.type == 'TRIBUTE_SUBSTITUTE_DOUBLE'
-                for _, atoms in iter_effect_groups(other, ROW_MAIN) for a in atoms
+                for _, _, atoms in iter_effect_groups_full(other, ROW_MAIN) for a in atoms
             )
             if not has_sub_atom:
                 # 未提取但文本匹配，仍计入
@@ -98,7 +97,7 @@ def summon_rule_cost_ease(card: Card, deck: list[Card]) -> float:
             # 检查是否有SS_TOKEN原子
             has_token_atom = any(
                 a.type == 'SS_TOKEN'
-                for _, atoms in iter_effect_groups(other, ROW_MAIN) for a in atoms
+                for _, _, atoms in iter_effect_groups_full(other, ROW_MAIN) for a in atoms
             )
             if has_token_atom:
                 token_produce_count += 1
