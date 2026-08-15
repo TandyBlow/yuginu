@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """isd_extensions.named_req — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
@@ -29,8 +28,8 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
     # 2026-08-13 迁移：Type 1 SUMMON_RULE 纯限制无 cost，迁为声明原子后不在 row1，
     # 其无指名卡费用，此惩罚不适用（指定卡名依赖已由 NAME_REFERENCE 声明原子承担）。
     has_summon_rule = any(
-        get_trigger_condition(m) == TriggerCondition.INHERENT_SUMMON
-        for m in effect_heads(card, ROW_MAIN)
+        get_trigger_condition(full) == TriggerCondition.INHERENT_SUMMON
+        for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
     )
     if not has_summon_rule:
         return 0.0

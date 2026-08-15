@@ -34,8 +34,8 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
     conditional_isd_value = base_isd
     p_condition_met = 0.0
 
-    for m, full, _ in iter_effect_groups_full(card, ROW_MAIN):
-        if get_trigger_condition(m) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
             has_conditional_bypass = True
 
             # 提取减免后的等效ISD（免祭品→等同Lv4的10.0）

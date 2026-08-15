@@ -10,7 +10,6 @@ from scoring.acc import calculate_acc
 from scoring.syn import calculate_syn, classify_roles_full
 from scoring.mat import calculate_mat
 from scoring.eff import calculate_efficiency
-from synergy.combo_search import search_combos, combo_bonus_for_card, ComboSearchResult
 from database.card_db import CardDatabase
 
 def score_all_cards_iteratively(
