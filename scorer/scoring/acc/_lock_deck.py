@@ -6,7 +6,6 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import effect_heads
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, declaration_names, ROW_MAIN, iter_effect_groups_full, meta_value
 from utils import clamp
-import re
 from ._isd_small_a import has_self_ss
 from ._isd_small_b import tribute_ease
 from ._search_chain import check_search_chain_feasibility
@@ -34,11 +33,12 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
     for m, full, _ in iter_effect_groups_full(card, ROW_MAIN):
         if m.trigger_condition != TriggerCondition.INHERENT_SUMMON:
             continue
-        sr_text = m.cost_text or ''
-        # 从「」中提取卡名
-        for name in re.findall(r'「([^」]+)」', sr_text):
-            if name != card.cname:
-                required_cards.add(name)
+        # 从「」中提取卡名（MENTIONS_CARD_NAME 原子 cost 列表，替代原文 cost_text 读）
+        mentions = meta_value(full, 'MENTIONS_CARD_NAME', None)
+        if mentions:
+            for name in mentions.get('cost', []):
+                if name != card.cname:
+                    required_cards.add(name)
         # 从cost scope中提取EXACT_NAME
         for cost in meta_value(full, 'COSTS', []):
             if cost.scope and cost.scope.scope_type == 'EXACT_NAME':

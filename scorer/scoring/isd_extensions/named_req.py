@@ -49,10 +49,10 @@ def named_card_requirement_isd_penalty(card: Card, deck: list[Card]) -> float:
             for sc in cost.scope_constraints:
                 if sc.scope_type == "EXACT_NAME":
                     named_cards_from_summon_rule.add(sc.value)
-        # 从m.cost_text中用「」提取精确卡名
-        if m.cost_text:
-            from scoring.icp import extract_exact_names
-            for name in extract_exact_names(m.cost_text):
+        # 从「」中提取精确卡名（MENTIONS_CARD_NAME 原子 cost_exact 列表，替代原文 cost_text 读）
+        mentions = meta_value(full, 'MENTIONS_CARD_NAME', None)
+        if mentions:
+            for name in mentions.get('cost_exact', []):
                 named_cards_from_summon_rule.add(name)
         # 也从NAME_REFERENCE声明原子中提取（覆盖cost_text未能捕获的场景）
         for ref in declaration_names(card, "NAME_REFERENCE"):

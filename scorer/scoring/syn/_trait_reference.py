@@ -2,14 +2,13 @@ from model.card import get_trigger_condition
 
 """_trait_reference — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-import re
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
-    declaration_names, iter_effect_groups,
+    declaration_names, iter_effect_groups_full, meta_value,
 
 )
 
@@ -62,7 +61,7 @@ def _populate_reference_graph_edges(card):
     seen_targets: Set[Tuple[str, str]] = set()  # (target_name, edge_type)
 
     # 1. TO 方向：遍历所有effect的atom，寻找SEARCH/SS/RECOVER/PLACE/MILL类atom中的EXACT_NAME scope
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for atom in atoms:
             _is_ref_type = (
                 atom.type.startswith("SEARCH")
@@ -84,15 +83,17 @@ def _populate_reference_graph_edges(card):
                             edges.append((scope.value, "TO", 1.0))
 
         # 2. TI 方向：trigger_condition为SELF_SPECIAL_SUMMONS_EXACT_NAME时，
-        #    从效果文本中提取精确卡名
+        #    从 MENTIONS_CARD_NAME 原子取 cond_or_effect 首名（替代原文「」读）
         if get_trigger_condition(m) == TriggerCondition.SELF_SPECIAL_SUMMONS_EXACT_NAME:
-            _ti_text = m.condition_text or m.effect_text or ""
-            _ti_m = re.search(r'「([^」]+)」', _ti_text)
-            if _ti_m and _ti_m.group(1) and _ti_m.group(1) != card.cname:
-                key = (_ti_m.group(1), "TI")
-                if key not in seen_targets:
-                    seen_targets.add(key)
-                    edges.append((_ti_m.group(1), "TI", 0.8))
+            _mentions = meta_value(full, 'MENTIONS_CARD_NAME', None)
+            _names = _mentions.get('cond_or_effect') if _mentions else None
+            if _names:
+                _name = _names[0]
+                if _name and _name != card.cname:
+                    key = (_name, "TI")
+                    if key not in seen_targets:
+                        seen_targets.add(key)
+                        edges.append((_name, "TI", 0.8))
 
     # 3. NAMED_REF 方向：从named_references（已在card_db.py中从「」扫描获得）
     for ref_name in declaration_names(card, "NAME_REFERENCE"):

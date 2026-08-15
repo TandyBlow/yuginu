@@ -1,34 +1,11 @@
 """_named_util — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
-import re
-from typing import List, Optional, Set
+from typing import List, Optional
 
 from model.card import (
     Card, ROW_MAIN,
     iter_effect_groups,
 )
-
-
-def extract_exact_names(text: str) -> Set[str]:
-    """从效果/成本文本中提取精确卡名引用（「XX」格式）
-
-    排除字段引用模式：「XX」后跟怪兽/卡/魔法/陷阱等→字段引用而非精确卡名。
-
-    Args:
-        text: 效果或成本文本
-
-    Returns:
-        精确卡名集合
-    """
-    names = set()
-    for m in re.finditer(r'「([^」]+)」', text):
-        name = m.group(1)
-        # 排除字段引用模式
-        after = text[m.end():m.end()+5]
-        if re.match(r'(?:怪兽|卡|魔法|陷阱|字段)', after):
-            continue
-        names.add(name)
-    return names
 
 
 def compute_base_ICP(card: Card, deck: Optional[List[Card]] = None) -> float:

@@ -45,6 +45,32 @@ def detect_self_exile_end_phase(eff, card):
     return None
 
 
+def detect_mentions_card_name(eff, card):
+    """「」卡名提及 → 三分段列表（cond_or_effect/cost/cost_exact），替代原文读。
+
+    供 TI（syn/_trait_reference 首名）、指名卡 deckbuilding（acc/_lock_deck raw cost）、
+    召唤规则 ISD 惩罚（isd_extensions/named_req exact cost）三个消费方。逐字复刻旧扫描面：
+    - cond_or_effect：eff.condition_text or eff.effect_text（TI 方向，绝不含 cost）
+    - cost：eff.cost_text 全部 raw 提及（含字段引用，lock_deck 用）
+    - cost_exact：eff.cost_text 排除字段引用（5 字符 lookahead 复刻 extract_exact_names）
+    列表含自名（消费方各自 != card.cname 跳过，保 TI 首名跳自名语义）。
+    """
+    cond_or_effect, cost, cost_exact = [], [], []
+    _ti_text = eff.condition_text or eff.effect_text or ""
+    for _m in re.finditer(r'「([^」]+)」', _ti_text):
+        cond_or_effect.append(_m.group(1))
+    if eff.cost_text:
+        for _m in re.finditer(r'「([^」]+)」', eff.cost_text):
+            _name = _m.group(1)
+            cost.append(_name)
+            if re.match(r'(?:怪兽|卡|魔法|陷阱|字段)', eff.cost_text[_m.end():_m.end() + 5]):
+                continue
+            cost_exact.append(_name)
+    if not (cond_or_effect or cost or cost_exact):
+        return None
+    return {"cond_or_effect": cond_or_effect, "cost": cost, "cost_exact": cost_exact}
+
+
 def detect_semantic_atoms(eff, card):
     """全部 Step A-5 语义原子检测；返回 [(type, payload), ...]（未命中过滤）。"""
     atoms = []
@@ -55,4 +81,7 @@ def detect_semantic_atoms(eff, card):
     _r = detect_self_exile_end_phase(eff, card)
     if _r:
         atoms.append(_r)
+    _r = detect_mentions_card_name(eff, card)
+    if _r:
+        atoms.append(("MENTIONS_CARD_NAME", _r))
     return atoms
