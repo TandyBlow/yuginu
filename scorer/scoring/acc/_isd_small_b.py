@@ -7,7 +7,7 @@ from probability_tables import ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import get_trigger_condition
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups_full, meta_value, declaration_payload
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups_full, declaration_payload
 from utils import clamp
 
 def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -> float:
@@ -139,8 +139,8 @@ def tribute_ease(card: Card, deck: List[Card]) -> float:
             # Token生成（提供祭品）
             if _has_atom_with_scope(atoms, "SS_TOKEN", "SELF_ONLY"):
                 bonus += 0.5
-            # 双重祭品（USE_FACILITATION + TRIBUTE_SUBSTITUTE_DOUBLE）
+            # 双重祭品（USE_FACILITATION + TRIBUTE_SUBSTITUTE_DOUBLE；TSD 为 action 原子）
             if get_trigger_condition(full) == TriggerCondition.USE_FACILITATION:
-                if any(cost.type == "TRIBUTE_SUBSTITUTE_DOUBLE" for cost in meta_value(full, 'COSTS', [])):
+                if any(a.type == "TRIBUTE_SUBSTITUTE_DOUBLE" for a in atoms):
                     bonus += 0.8
     return clamp(bonus, -1.0, 2.0)
