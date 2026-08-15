@@ -154,6 +154,7 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **裁决（用户拍板）**：效果级字段全部原子化——每效果组一个 `EFFECT_HEAD` 原子（`is_meta=True` 不进动作聚合），`declaration_payload` 装效果级字段结构体（字段名不变）；`atomize_effect` 返回单一平铺原子列表（声明原子 effect_id=0 排最前，其后每效果组 = `EFFECT_HEAD` + 粒度原子）；`card.effect_meta` 字段删除，消费方经 `effect_heads(card,row)` 读组元数据。
 - **落地**：`parser/text_parser/_core.py`（fold 改 + `_head_atom.py`/`_freq_decl.py` 拆分，§5 200行内）；`model/card/_effect_access.py`（`iter_effect_groups` 改扫 EFFECT_HEAD 切组，签名不变）；62 消费文件 `card.effect_meta[ROW_MAIN]` → `effect_heads(card,ROW_MAIN)`；删 `_dataclass_card.py` 的 `effect_meta` 字段。
 - **验证**：refactor_equiv check 零漂移（80卡/36探针/2772调用）；150 卡结构不变量 0 异常（行首 head/无孤儿原子/id 对齐/trigger 去归一化一致/SUMMON_RULE 整组剔除）；40 卡五维打分 0 崩；sync_check 6/6。
+- **演进（2026-08-16 阶段5 切片4）**：EFFECT_HEAD 原子完全删除——`atomize_effect` 返回 `(flat, effects)` 元组（effects 供声明过滤/cond_table 取 condition_text）；`_filter_decl` 改按 `TRIGGER_<NAME>` 原子判 SUMMON_RULE/USE_RESTRICTION；效果级字段全由语义原子承载（`_metadata_atoms` 折叠）；`iter_effect_groups_full` 按 effect_id 切组（meta 位恒 None 保留 3 元组签名）；`audit_parser` 迁原子读。同时 `INHERENT_SUMMON_COST_TEXT` 原文过渡原子语义化为 `INHERENT_SUMMON_COST`（结构化 payload：banish_deck_named/send_to_gy_from_hand/banish_own_gy/tribute）。验证：refactor_equiv 逐批 PASS 零漂移。
 
 ## 小样本审计补设计（2026-08-15）
 

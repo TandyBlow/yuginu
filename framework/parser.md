@@ -1879,34 +1879,21 @@ def detect_shared_opt_effects(card):
            P_material = 0.30  # 默认保守估计
    ```
 
-   **发动时状态条件概率 P(co-linked) 的默认估算模型（P22新增）**：
-   当效果包含发动时状态条件附加（如"互相连接状态"），需估算该状态在发动时刻成立的概率：
+   **发动时状态条件概率 P(state) 的默认估算模型（P22新增）**：
+   当效果包含发动时状态条件附加（如"互相连接状态"），需估算该状态在发动时刻成立的概率。
+   发动状态条件已由 parser 分类为 `ACTIVATION_STATE_CONDITION` 原子（类别 payload：
+   `MUTUAL_LINKED`/`EXTRA_LINKED`/`ATTRIBUTE_ON_FIELD[:属性]`/`UNCLASSIFIED`），打分端按类别查表：
    
    ```
-   # 常见发动时状态条件的 P(state) 默认值
-   if condition_text 含 "互相连接状态":
-       # 互相连接状态 = 该链接怪兽与另一只链接怪兽的箭头互相指向
-       # 需要场上至少有2只链接怪兽且它们的箭头双向对齐
-       link_count_in_D = D 中链接怪兽数量
-       if link_count_in_D >= 5:
-           P_co_linked = 0.55  # 链接密度高，互相连接概率提高
-       elif link_count_in_D >= 3:
-           P_co_linked = 0.40  # 中等链接密度
-       elif link_count_in_D >= 1:
-           P_co_linked = 0.25  # 低链接密度，难以凑齐2只链接怪兽
-       else:
-           P_co_linked = 0.15  # D中无其他链接怪兽，几乎不可能互相连接
-       P_state = P_co_linked
-   elif condition_text 含 "额外连接状态":
-       P_state = 0.10  # 额外连接状态极罕见（需3只以上链接怪兽的特定排列）
-   elif condition_text 含 "场上有.*属性怪兽存在的场合":
-       # 属性条件：估算 D 中该属性怪兽的密度
-       arch_density = count_attribute_in_D(D, 属性) / len(D)
-       P_state = 0.30 + 0.40 × min(arch_density, 1.0)  # 范围 0.30~0.70
+   # estimate_P_state(类别, deck) 按类别查表（probability_tables/state_material_estimates）
+   st_cls = 组内 ACTIVATION_STATE_CONDITION 原子的 payload  # None 表示无条件
+   if st_cls is not None:
+       P_state = estimate_P_state(st_cls)   # MUTUAL_LINKED 按 D 中链接密度、EXTRA_LINKED=0.10、
+                                            # ATTRIBUTE_ON_FIELD 按该属性密度、UNCLASSIFIED=0.35
    else:
-       P_state = 0.35  # 通用默认值
+       P_state = 1.0  # 无条件时不折扣
    
-   if effect.conditional_enhancement is not None and effect.activation_state_class is not None:
+   if 组内含 CONDITIONAL_ENHANCEMENT 原子 and 组内含 ACTIVATION_STATE_CONDITION 原子:
        enhanced_icp = Σ(enhanced_atoms 的标准 ICP)
        effect_icp = base_icp + enhanced_icp × P_state
    ```

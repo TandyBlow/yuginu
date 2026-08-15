@@ -574,7 +574,6 @@ opponent_zone_preference = {
 | TRANSFER_MATERIAL |  | 值=1.5（atom_catalog 基准） |
 | TURN_COUNT_ADVANCE |  | 值=1.0（atom_catalog 基准） |
 | TURN_SKIP_OPPONENT |  | 值=5.0（atom_catalog 基准） |
-| EFFECT_HEAD |  | 效果组头元数据原子（is_meta，不进动作聚合；payload=效果级字段结构体） |
 | LOCK_SPECIFIC_ZONE |  | 见正文 §3.2.1 G1 LOCK表（值2.0） |
 | LOCK_BANISH_ACTIVATION |  | 见正文 §3.2.1 G1 LOCK表（值1.5） |
 | LP_HALVE |  | 见正文 §3.2.1 J（-1.5自身/3.0对方；atom_catalog 4.0 与正文不一致，待裁决） |
@@ -665,7 +664,7 @@ opponent_zone_preference = {
 | CONDITIONAL_NSM | 条件性通召豁免的场上条件分类（conditional_isd P(condition_met)） | 语义原子（payload 结构化语义） |
 | OPPONENT_HAND_DISRUPTION | 对手手牌破坏威胁（mat/vul_phaseC2，丢弃/除外/送墓/回手，payload threat 1.0/0.8） | 语义原子（payload 结构化语义） |
 | SPELL_TRAP_REMOVAL | 魔陷去除提及（mat/vul_phaseC2 backrow threat gate） | 语义原子（payload 结构化语义） |
-| INHERENT_SUMMON_COST_TEXT | 固有自召召唤规则原文（eff/_summon_rule cost 正则用；COSTS 不发射的过渡原子） | 语义原子（payload 原文） |
+| INHERENT_SUMMON_COST | 固有自召召唤资源成本（parser 4 正则结构化 payload：banish_deck_named/send_to_gy_from_hand/banish_own_gy/tribute；eff/_summon_rule 读，替代原文扫描） | 语义原子（payload 结构化语义） |
 
 > **声明原子提取范围**（2026-08-13 补设计）：`extract_declaration_atoms(card)` 扫描**主文本（card.cdesc）+ 灵摆文本（card.cpend）**，卡级声明覆盖整张卡。灵摆效果文本里的声明（如"这张卡不能特殊召唤"写在灵摆段）同样被提取为声明原子进 ceffects[0]。此前实现只扫主文本 cdesc，未覆盖灵摆文本。
 
@@ -5240,9 +5239,9 @@ def named_card_dependency_score(C, D):
     # 1. 扫描所有指名卡引用
     all_named_refs = set()
     for effect in C.effects:
-        if effect.cost_text:
-            for name in extract_exact_names(effect.cost_text):
-                all_named_refs.add(name)
+        mentions = meta_value(effect.atoms, 'MENTIONS_CARD_NAME', {})
+        for name in mentions.get('cost_exact', []):
+            all_named_refs.add(name)
         for atom in effect.atoms:
             for scope_group in atom.scopes_groups:
                 for scope in scope_group.scopes:
@@ -5254,9 +5253,12 @@ def named_card_dependency_score(C, D):
         if card_name == C.name:
             continue  # 跳过自身引用
         
-        # 计算依赖严重度
+        # 计算依赖严重度（effect+cost 提及并集；MENTIONS_CARD_NAME 原子 payload）
         dependent_value = sum(effect_icp for effect in C.effects
-                             if card_name in extract_exact_names(effect.effect_text + effect.cost_text))
+                             if card_name in (meta_value(effect.atoms, 'MENTIONS_CARD_NAME', {})
+                                              .get('cond_or_effect', [])
+                                              + meta_value(effect.atoms, 'MENTIONS_CARD_NAME', {})
+                                              .get('cost_exact', [])))
         severity = dependent_value / max(base_ICP, 0.1)
         
         # D中的可得性
