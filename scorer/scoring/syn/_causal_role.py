@@ -26,8 +26,8 @@ def detect_causal_role(C):
     )
     has_cross_effect_constraints = len(getattr(C, 'cross_effect_constraints', [])) > 0
     has_field_dependency_condition = any(
-        "场上有" in (m.condition_text or "") and "张以上" in (m.condition_text or "")
-        for m in effect_heads(C, ROW_MAIN) if m.condition_text
+        meta_value(full, 'FIELD_COUNT_CONDITION', False)
+        for _, full, _ in iter_effect_groups_full(C, ROW_MAIN)
     )
 
     if has_conditional_self_restriction or has_field_dependency_condition:

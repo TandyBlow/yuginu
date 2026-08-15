@@ -13,6 +13,7 @@ _RITUAL_FIELD_ONLY_RE = re.compile(r"只用自己场上")
 _SELF_EXILE_END_PHASE_RE = re.compile(r'(?:这张卡|此卡).*(?:的回合).{0,10}(?:发动).*(?:这张卡|此卡).*(?:除外)')
 _SELF_RETURN_HAND_END_PHASE_RE = re.compile(r'(?:结束阶段|エンドフェイズ).*(?:这张卡|此卡).*(?:回到持有者手卡|返回手卡)')
 _SYMMETRIC_EFFECT_RE = re.compile(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)')
+_GY_BANISH_IMMUNE_KWS = ['不会从墓地除外', '在墓地存在时不能被除外', '不会被除外']
 
 # Step A-5g(b): OPPONENT_CHOOSES 效果的对方区域关键词（icp/_effect_icp_mult_helpers 同款）
 _OPP_ZONE_KEYWORDS = {
@@ -82,6 +83,22 @@ def detect_symmetric_effect(eff, card):
     return None
 
 
+def detect_field_count_condition(eff, card):
+    """条件含 场上有...张以上（syn/_causal_role.py:29 同款；仅 condition_text）。"""
+    cond = eff.condition_text or ""
+    if "场上有" in cond and "张以上" in cond:
+        return "FIELD_COUNT_CONDITION", True
+    return None
+
+
+def detect_gy_banish_immune(eff, card):
+    """墓地除外免疫关键词（isd_extensions/grave.py:42-43 同款；effect+condition 无空格）。"""
+    eff_text = (eff.effect_text or '') + (eff.condition_text or '')
+    if any(kw in eff_text for kw in _GY_BANISH_IMMUNE_KWS):
+        return "GY_BANISH_IMMUNE", True
+    return None
+
+
 def detect_mentions_card_name(eff, card):
     """「」卡名提及 → 三分段列表（cond_or_effect/cost/cost_exact），替代原文读。
 
@@ -122,6 +139,12 @@ def detect_semantic_atoms(eff, card):
     if _r:
         atoms.append(_r)
     _r = detect_symmetric_effect(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_field_count_condition(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_gy_banish_immune(eff, card)
     if _r:
         atoms.append(_r)
     _r = detect_mentions_card_name(eff, card)

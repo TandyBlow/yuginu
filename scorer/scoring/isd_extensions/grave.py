@@ -5,7 +5,6 @@ from model.card import get_trigger_condition
 from utils import clamp
 
 from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full, meta_value
-import re
 
 def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
     """P39-8 通用墓地脆弱性（全怪兽覆盖）
@@ -38,9 +37,8 @@ def grave_vulnerability_bonus(card: Card, deck: list[Card]) -> float:
                     break
         if has_gy_protection:
             break
-        # 检查效果文本中的墓地保护关键词
-        eff_text = (m.effect_text or '') + (m.condition_text or '')
-        if any(kw in eff_text for kw in ['不会从墓地除外', '在墓地存在时不能被除外', '不会被除外']):
+        # 检查效果文本中的墓地保护关键词（GY_BANISH_IMMUNE 原子读）
+        if meta_value(full, 'GY_BANISH_IMMUNE', False):
             has_gy_protection = True
             break
 
