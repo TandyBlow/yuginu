@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_roles_material — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -47,8 +46,8 @@ def _classify_material_roles(card, deck, roles):
     # ============ R17: FusionPayout ============
     # §5.5 R17: FUSION + ON_FUSION_SUMMON + 2+ types of output
     if card.ctype & TYPE_FUSION:
-        for m, atoms in iter_effect_groups(card, ROW_MAIN):
-            if get_trigger_condition(m) == TriggerCondition.ON_FUSION_SUMMON:
+        for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+            if get_trigger_condition(full) == TriggerCondition.ON_FUSION_SUMMON:
                 payout_types = set()
                 for a in atoms:
                     at = a.type or ""
@@ -68,8 +67,8 @@ def _classify_material_roles(card, deck, roles):
     #   b. 素材转化+资源：ON_LINK_SUMMON + DRAW/SEARCH/RECOVER ≥ 1
     _lc_removal_types = {"DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE", "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"}
     if card.ctype & TYPE_LINK and card.clink and card.clink <= 3:
-        for m, atoms in iter_effect_groups(card, ROW_MAIN):
-            if get_trigger_condition(m) == TriggerCondition.ON_LINK_SUMMON:
+        for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+            if get_trigger_condition(full) == TriggerCondition.ON_LINK_SUMMON:
                 # 条件a：去除 + 素材要求不苛刻（specificity ≥ 0.4）
                 has_removal_lc = any(a.type in _lc_removal_types for a in atoms)
                 spec_ok = False
@@ -120,8 +119,8 @@ def _classify_material_roles(card, deck, roles):
         # D中≥2张卡可被cost事件触发
         cost_events = {"ON_SENT_TO_GY", "ON_DESTROYED", "ON_TRIBUTED", "ON_BANISHED"}
         triggerable_count = sum(1 for other in deck if other.cname != card.cname
-                               for m_o in effect_heads(other, ROW_MAIN)
-                               if get_trigger_condition(m_o).name in cost_events)
+                               for _, o_full, _ in iter_effect_groups_full(other, ROW_MAIN)
+                               if get_trigger_condition(o_full).name in cost_events)
         if triggerable_count >= 2:
             roles.append("SacrificeOutlet")
     

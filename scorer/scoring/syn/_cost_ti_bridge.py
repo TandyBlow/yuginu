@@ -14,7 +14,7 @@ from model.card import (
 
 from ._ti_matching import scope_matches_card
 
-def cost_matches_trigger(cost_atom: CostAtom, meta, atoms, card: Card) -> bool:
+def cost_matches_trigger(cost_atom: CostAtom, full, atoms, card: Card) -> bool:
     """
     spec §补充7: 判断cost原子是否能触发指定效果。
 
@@ -39,12 +39,12 @@ def cost_matches_trigger(cost_atom: CostAtom, meta, atoms, card: Card) -> bool:
         return False
 
     # 检查触发条件匹配
-    tc_name = get_trigger_condition(meta).name if hasattr(get_trigger_condition(meta), 'name') else str(get_trigger_condition(meta))
+    tc_name = get_trigger_condition(full).name if hasattr(get_trigger_condition(full), 'name') else str(get_trigger_condition(full))
     if tc_name != expected_trigger:
         # 如果是AlternativeTrigger，检查任一子选项
-        if get_trigger_decl(meta).alternative_trigger:
+        if get_trigger_decl(full).alternative_trigger:
             if not any(opt.trigger_condition == expected_trigger
-                       for opt in get_trigger_decl(meta).alternative_trigger.triggers):
+                       for opt in get_trigger_decl(full).alternative_trigger.triggers):
                 return False
         else:
             return False

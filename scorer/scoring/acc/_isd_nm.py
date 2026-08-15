@@ -1,4 +1,4 @@
-from model.card import get_trigger_decl
+from model.card import get_trigger_condition, get_trigger_decl
 
 """_isd_nm — 由 acc.py 拆出"""
 
@@ -22,8 +22,8 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
             base = 7.0  # §4.1.4: 陷阱卡基础ISD=7.0（需要盖放一回合才能发动）
             # §4.1.4 情境触发式陷阱的ISD微分调整
             trap_adj = 0.0
-            for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
-                tc = m.trigger_condition
+            for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+                tc = get_trigger_condition(full)
                 # 泛用反击/无效类 → +1.5（可在对方大部分操作时发动）
                 # 简化检测：卡有NEGATE原子且为非条件性
                 has_broad_negate = any(
@@ -59,8 +59,8 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
                           TriggerCondition.ON_ACTIVATION_CONDITIONAL):
                     trap_adj -= 1.0
                 # TriggerConstraint → 每个 -0.3（特殊类型有专用折扣）
-                if get_trigger_decl(m).trigger_constraint is not None:
-                    ct = get_trigger_decl(m).trigger_constraint.constraint_type
+                if get_trigger_decl(full).trigger_constraint is not None:
+                    ct = get_trigger_decl(full).trigger_constraint.constraint_type
                     if ct == 'OPPONENT_TURN':
                         trap_adj -= 0.5  # 仅对方回合
                     elif ct == 'OWN_TURN':

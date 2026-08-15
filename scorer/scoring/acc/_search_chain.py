@@ -3,8 +3,8 @@
 
 from typing import List, Optional, Tuple
 
-from model.card import effect_heads
-from model.card import Card, TriggerCondition, SummonOrigin, StapleCard, ROW_MAIN, iter_effect_groups
+from model.card import get_trigger_condition
+from model.card import Card, TriggerCondition, SummonOrigin, StapleCard, ROW_MAIN, iter_effect_groups, iter_effect_groups_full
 from database.card_db import TYPE_SYNCHRO
 from utils import clamp
 import re
@@ -51,11 +51,11 @@ def check_search_chain_feasibility(C: Card, D: List[Card]) -> Tuple[bool, List[s
         # searcher 可以检索 C — 检查循环依赖
         # 检查 searcher 的触发条件是否与 C 的出场条件冲突
         searcher_needs_synchro = any(
-            m.trigger_condition in (
+            get_trigger_condition(full) in (
                 TriggerCondition.ON_SYNCHRO_SUMMON,
             )
             and any(getattr(a, 'type', '') in ('SS_FROM_DECK', 'SS_SELF_FROM_DECK', 'SEARCH') for a in atoms)
-            for m, atoms in iter_effect_groups(searcher, ROW_MAIN)
+            for _, full, atoms in iter_effect_groups_full(searcher, ROW_MAIN)
         )
         C_needs_synchro = bool(C.ctype & TYPE_SYNCHRO)
         
@@ -65,13 +65,13 @@ def check_search_chain_feasibility(C: Card, D: List[Card]) -> Tuple[bool, List[s
             standalone_starters = [
                 x for x in D if x.cname != searcher.cname and x.cname != C.cname
                 and any(
-                    m.trigger_condition in (
+                    get_trigger_condition(full) in (
                         TriggerCondition.IGNITION,
                         TriggerCondition.ON_SUMMON,
                         TriggerCondition.ON_NORMAL_SUMMON,
                         TriggerCondition.ON_SPECIAL_SUMMON,
                     )
-                    for m in effect_heads(x, ROW_MAIN)
+                    for _, full, _ in iter_effect_groups_full(x, ROW_MAIN)
                 )
                 and not (x.ctype & TYPE_SYNCHRO)  # 不需要同调召唤
             ]

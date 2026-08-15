@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_isd_srs — 由 acc.py 拆出"""
@@ -6,7 +5,7 @@ from model.card import get_trigger_condition
 
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, ROW_MAIN
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, has_declaration, ROW_MAIN, iter_effect_groups_full
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 import re
@@ -31,8 +30,8 @@ def _isd_summon_rule_self(card: Card, deck: List[Card]) -> float:
     is_summon_rule_self = (
         has_declaration(card, "CANNOT_SPECIAL_SUMMON_EXCEPT_OWN_METHOD")
         or any(
-            get_trigger_condition(m) == TriggerCondition.INHERENT_SUMMON
-            for m in effect_heads(card, ROW_MAIN)
+            get_trigger_condition(full) == TriggerCondition.INHERENT_SUMMON
+            for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
         )
     )
     # spec: 三条伴必须同时满足

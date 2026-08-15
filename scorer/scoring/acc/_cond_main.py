@@ -1,5 +1,4 @@
-from model.card import effect_heads
-from model.card import get_trigger_decl
+from model.card import get_trigger_condition, get_trigger_decl
 
 """_cond_main — 由 acc.py 拆出"""
 
@@ -24,18 +23,19 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
     # spec §4.3.1: 状态触发式发动条件的特殊处理 — 自身存在区域判定
     # 当trigger_condition属于CONDITIONAL_IGNITION_FROM_*系列时,
     # 按区域差异化扣分（取代旧的统一-1.5）
-    for m in effect_heads(card, ROW_MAIN):
-        if m.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        _tc = get_trigger_condition(full)
+        if _tc == TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND:
             pass  # 手卡存在 → 基础分无扣减（手卡是天然资源池）
-        elif m.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_GY:
+        elif _tc == TriggerCondition.CONDITIONAL_IGNITION_FROM_GY:
             base -= 0.5  # 墓地存在 → 需要先有办法把该卡送去墓地
-        elif m.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY:
+        elif _tc == TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND_GY:
             pass  # 手卡·墓地均可 → 取最优区域（手卡=0，无扣减）
-        elif m.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH:
+        elif _tc == TriggerCondition.CONDITIONAL_IGNITION_FROM_BANISH:
             base -= 0.8  # 除外状态 → 需要先被除外，比墓地更难达成
-        elif m.trigger_condition == TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE:
+        elif _tc == TriggerCondition.CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE:
             base -= 0.2  # 灵摆区存在 → 消耗一次灵摆放置机会但成本较低
-        elif m.trigger_condition == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
+        elif _tc == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
             base -= 1.5  # 魔陷带条件发动 — 非CONDITIONAL_IGNITION_FROM_*系列，保持原值
 
     # ===== PASSIVE/AUTO_APPLY效果前置出场方式条件扣分 =====
@@ -56,16 +56,17 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
         TriggerCondition.ON_PENDULUM_SUMMON: 0.30,
     }
     _EVENT_TRIGGER_CONDITIONS = set(_COND_EVENT_P_MAP.keys())
-    for m in effect_heads(card, ROW_MAIN):
-        if m.trigger_condition in _EVENT_TRIGGER_CONDITIONS:
-            p_event = _COND_EVENT_P_MAP.get(m.trigger_condition, 0.50)
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        _tc = get_trigger_condition(full)
+        if _tc in _EVENT_TRIGGER_CONDITIONS:
+            p_event = _COND_EVENT_P_MAP.get(_tc, 0.50)
             # 扣分 = -(1.5 + (1-P)*3) → 正向penalty = 1.5 + (1-P)*3
             cond_penalty = 1.5 + (1.0 - p_event) * 3.0
             base -= cond_penalty
         # 对方把怪兽特殊召唤成功时 → -2.0 + P(对手特召)
-        if (m.trigger_condition == TriggerCondition.ON_SPECIAL_SUMMON
-                and getattr(m, 'trigger_subject', None) is not None
-                and 'OPPONENT' in str(get_trigger_decl(m).trigger_subject)):
+        if (_tc == TriggerCondition.ON_SPECIAL_SUMMON
+                and get_trigger_decl(full).trigger_subject is not None
+                and 'OPPONENT' in str(get_trigger_decl(full).trigger_subject)):
             p_opponent_ss = 0.7  # 默认
             cond_penalty = 2.0 - p_opponent_ss
             base -= cond_penalty

@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """vul_phaseB — 由 mat.py 拆出(surgery 后切片)"""
@@ -23,27 +22,27 @@ def _vul_phaseB(card, opp, profile, ctx, score):
         if "IMMUNE" in at: score += 0.8
 
     # 5. 代破
-    has_sub = any(get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE for m in effect_heads(card, ROW_MAIN))
+    has_sub = any(get_trigger_condition(full) == TriggerCondition.PASSIVE_SUBSTITUTE for _, full, _ in iter_effect_groups_full(card, ROW_MAIN))
     if has_sub: score += 1.0
 
     # P47新增·FIX-5·自愿牺牲VUL修正（self_sacrifice_vul_modifier）
     # 当C的代破动作是自身解放/送墓/除外时，C的脆弱性因自愿牺牲倾向而获得正向修正
     self_sacrifice_vul_modifier = 0.0
     sacrifice_subtypes = {"DESTROY_SUBSTITUTE_SEND_SELF", "DESTROY_SUBSTITUTE_TRIBUTE_SELF", "DESTROY_SUBSTITUTE_BANISH_SELF", "DESTROY_SUBSTITUTE_DETACH"}
-    metas_main = effect_heads(card, ROW_MAIN)
-    for m, _, atoms in iter_effect_groups_full(card, ROW_MAIN):
+    metas_main = [full for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)]
+    for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for a in atoms:
             if a.type in sacrifice_subtypes:
                 # 检测因果链：代破动作 → 触发C的另一正面效果
                 casual_chain_detected = False
-                for other in metas_main:
-                    if other is m:
+                for other_full in metas_main:
+                    if other_full is full:
                         continue
-                    if a.type == "DESTROY_SUBSTITUTE_TRIBUTE_SELF" and get_trigger_condition(other) == TriggerCondition.ON_TRIBUTED:
+                    if a.type == "DESTROY_SUBSTITUTE_TRIBUTE_SELF" and get_trigger_condition(other_full) == TriggerCondition.ON_TRIBUTED:
                         casual_chain_detected = True
-                    if a.type == "DESTROY_SUBSTITUTE_SEND_SELF" and get_trigger_condition(other) in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.ON_DESTROYED):
+                    if a.type == "DESTROY_SUBSTITUTE_SEND_SELF" and get_trigger_condition(other_full) in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.ON_DESTROYED):
                         casual_chain_detected = True
-                    if a.type == "DESTROY_SUBSTITUTE_BANISH_SELF" and get_trigger_condition(other) in (TriggerCondition.ON_BANISHED, TriggerCondition.ON_BANISHED_FROM_FIELD):
+                    if a.type == "DESTROY_SUBSTITUTE_BANISH_SELF" and get_trigger_condition(other_full) in (TriggerCondition.ON_BANISHED, TriggerCondition.ON_BANISHED_FROM_FIELD):
                         casual_chain_detected = True
                 self_sacrifice_vul_modifier = 0.30
                 if casual_chain_detected:

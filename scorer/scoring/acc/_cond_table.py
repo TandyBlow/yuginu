@@ -1,8 +1,6 @@
 """_cond_table — 由 acc.py 拆出"""
 from database.card_db import TYPE_MONSTER, TYPE_SPELL
-import re
 from typing import List, Optional
-from model.card import effect_heads
 from model.card import Card, TriggerCondition, ROW_MAIN, TargetType, AmplificationConditionType, iter_effect_groups_full, meta_value, declaration_atoms_by_type
 from database.card_db import TYPE_SYNCHRO, TYPE_FUSION, TYPE_XYZ, TYPE_RITUAL
 from utils import clamp
@@ -14,10 +12,6 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
     与 trigger_condition 扣分（-1.5/-2.0）和 implicit_zone_condition 扣分无关不重叠。
     """
     total = 0.0
-    combined_text = card.cdesc
-    for m in effect_heads(card, ROW_MAIN):
-        if m.condition_text:
-            combined_text += ' ' + m.condition_text
     def _density(scope_type: str, scope_value: str) -> float:
         """估算 D 中满足 scope 的卡占比"""
         if not deck:
@@ -163,7 +157,8 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
             total += 4.0
         elif _ak == 'TRIBUTE_ALL_MONSTERS':
             total += 3.5
-    if re.search(r'不能通常召唤[。，].{0,30}从自己墓地把.{0,10}除外[可]?[以]?特殊召唤', combined_text):
+    # COND_GY_BANISH_SS（L166 原文正则残留的原子化）：墓地除外后特召 → +1.0
+    if declaration_atoms_by_type(card, 'COND_GY_BANISH_SS'):
         total += 1.0
     # PHASE_BOUND_ACTIVATION（准备/结束阶段才可发动 +2.0，首匹配单发）
     if declaration_atoms_by_type(card, 'PHASE_BOUND_ACTIVATION'):
@@ -183,9 +178,9 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
             if P <= 0:
                 P = 0.30  # 默认值
             total += 1.0 + (1.0 - P) * 3.0
-    m = re.search(r'自己场上有「([^」]+)」怪兽存在的场合[，,].{0,20}这张卡从灵摆区特殊召唤', combined_text)
-    if m:
-        arch = m.group(1)
+    # COND_PENDULUM_ARCH_SS（L186 原文正则残留的原子化）：灵摆区自召 + 字段密度
+    for _ps in declaration_atoms_by_type(card, 'COND_PENDULUM_ARCH_SS'):
+        arch = _ps.declaration_payload.get('scope', '')
         d = _density('ARCHETYPE', arch)
         total += 2.0 - d * 2.0
     return total

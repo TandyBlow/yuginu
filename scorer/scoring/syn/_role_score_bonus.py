@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_role_score_bonus — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -26,8 +25,8 @@ def _calc_soft_endboard_bonus(card, roles, base):
     # "其他怪兽"判定：scope != SELF_ONLY 或 scopes_groups 中包含 ARCHETYPE/RACE/MONSTER_CARD_TYPE
     if "EndBoard" not in roles:
         soft_bonus = 0.0
-        for m, atoms in iter_effect_groups(card, ROW_MAIN):
-            if get_trigger_condition(m) == TriggerCondition.PASSIVE:
+        for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+            if get_trigger_condition(full) == TriggerCondition.PASSIVE:
                 for a in atoms:
                     if a.type and ("IMMUNE" in a.type or "UNAFFECTED" in a.type or a.type.startswith("DESTROY_SUBSTITUTE")) \
                             and _covers_other_monsters(a):
@@ -42,8 +41,8 @@ def _calc_passive_lock_bonus(card, base):
     # --- PASSIVE 型封锁（Floodgate）+ LOCK 原子：+0.5 / 每个 LOCK 原子 ---
     # 当 Card 有 PASSIVE + LOCK 原子时（已在 classify_roles_full 中被标记为 EndBoard）
     # role_score 贡献 +0.5 per LOCK 原子
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        if get_trigger_condition(m) == TriggerCondition.PASSIVE:
+    for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) == TriggerCondition.PASSIVE:
             for a in atoms:
                 if a.type and a.type.startswith("LOCK"):
                     base += 0.5
@@ -70,7 +69,7 @@ def _calc_event_summon_bonus(card, deck, base):
         TriggerCondition.ON_RITUAL_SUMMON: TYPE_RITUAL,
         TriggerCondition.ON_PENDULUM_SUMMON: None,  # special: check any ED monster
     }
-    eff_tcs = {get_trigger_condition(m) for m in effect_heads(card, ROW_MAIN)}
+    eff_tcs = {get_trigger_condition(full) for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)}
     matched_event_tc = next((tc for tc in event_summon_tcs_map if tc in eff_tcs), None)
     if matched_event_tc is not None:
         expected_bit = event_summon_tcs_map[matched_event_tc]
@@ -121,22 +120,22 @@ def _calc_endboard_coverage(card, deck, roles, base):
             # 能响应怪兽召唤/特殊召唤 → +1.0
             has_summon_response = any(t == "NEGATE_SUMMON" for t in all_atom_types) or (
                 has_removal and any(
-                    get_trigger_condition(m) in (
+                    get_trigger_condition(full) in (
                         TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON,
                         TriggerCondition.ON_SPECIAL_SUMMON, TriggerCondition.ON_SYNCHRO_SUMMON,
                         TriggerCondition.ON_FUSION_SUMMON, TriggerCondition.ON_XYZ_SUMMON,
                         TriggerCondition.ON_LINK_SUMMON, TriggerCondition.ON_PENDULUM_SUMMON,
                         TriggerCondition.ON_FLIP_SUMMON, TriggerCondition.ON_ANY,
                     )
-                    for m in effect_heads(card, ROW_MAIN)
+                    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
                 )
             )
             if has_summon_response:
                 counter_coverage += 1.0
             # 能响应攻击宣言 → +0.5
             has_attack_response = any(
-                get_trigger_condition(m) == TriggerCondition.ON_ATTACK_DECLARED
-                for m in effect_heads(card, ROW_MAIN)
+                get_trigger_condition(full) == TriggerCondition.ON_ATTACK_DECLARED
+                for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
             ) or any(t in ("NEGATE_ATTACK", "DESTROY_ATTACKING") for t in all_atom_types)
             if has_attack_response:
                 counter_coverage += 0.5

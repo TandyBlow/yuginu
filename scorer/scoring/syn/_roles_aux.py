@@ -3,7 +3,6 @@
 from database.card_db import TYPE_MONSTER, TYPE_TRAP, TYPE_TUNER, TYPE_PENDULUM
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import effect_heads
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
@@ -62,8 +61,8 @@ def _classify_aux_roles(card, deck, roles):
     # ============ R12: GrudgeFloater ============
     # §5.5 R12: trigger ∈ {ON_SENT_TO_GY, FLOAT_SENT_TO_GY, AUTO_APPLY_FLAG_THEN_TRIGGER}
     #           AND has SEARCH/SS/RECOVER (非自身特召) AND not R5(Handtrap) or R4(EndBoard)
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        if get_trigger_condition(m) in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.FLOAT_SENT_TO_GY, TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER):
+    for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) in (TriggerCondition.ON_SENT_TO_GY, TriggerCondition.FLOAT_SENT_TO_GY, TriggerCondition.AUTO_APPLY_FLAG_THEN_TRIGGER):
             # 非自身特召：排除 SS_SELF_* 类型原子
             has_resource = any(
                 a.type and (
@@ -114,8 +113,8 @@ def _classify_aux_roles(card, deck, roles):
         for other in deck:
             if other.cname == card.cname:
                 continue
-            for m_o in effect_heads(other, ROW_MAIN):
-                if get_trigger_condition(m_o) in (
+            for _, o_full, _ in iter_effect_groups_full(other, ROW_MAIN):
+                if get_trigger_condition(o_full) in (
                     TriggerCondition.ON_SENT_TO_GY,
                     TriggerCondition.ON_DESTROYED,
                     TriggerCondition.ON_DESTROYED_BY_OPPONENT,

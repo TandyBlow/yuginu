@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition, get_trigger_decl
 
 """vul_prologue — 由 mat.py 拆出(surgery 后切片)"""
@@ -76,10 +75,10 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 对手去除威胁值×0.20（仅反制"召唤被无效"可影响IGNITION效果）
     # 关键守卫：无视CompoundTrigger（无需存活到特定阶段）
     has_compound_trigger = any(
-        get_trigger_decl(m).compound_trigger is not None for m in effect_heads(card, ROW_MAIN)
+        get_trigger_decl(full).compound_trigger is not None for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
     )
     is_ignition_only = all(
-        get_trigger_condition(m) in (
+        get_trigger_condition(full) in (
             TriggerCondition.IGNITION, TriggerCondition.IGNITION_FROM_HAND,
             TriggerCondition.IGNITION_FROM_PENDULUM_ZONE,
             TriggerCondition.CONDITIONAL_IGNITION_FROM_HAND,
@@ -90,7 +89,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
             TriggerCondition.PASSIVE,
             TriggerCondition.PASSIVE_SUBSTITUTE,
         )
-        for m in effect_heads(card, ROW_MAIN) if get_trigger_condition(m) != TriggerCondition.UNKNOWN
+        for _, full, _ in iter_effect_groups_full(card, ROW_MAIN) if get_trigger_condition(full) != TriggerCondition.UNKNOWN
     ) and any(card.ceffects) and not has_compound_trigger
 
     # P36新增·GAP修复：出场即自毁型怪兽 VUL 豁免检测
@@ -112,8 +111,8 @@ def _vul_prologue(card, opp, profile, ctx, score):
                 break
     if has_self_destruct_on_summon:
         # 检查是否有墓地触发效果作为价值的转化出口
-        for m in effect_heads(card, ROW_MAIN):
-            if get_trigger_condition(m) in (
+        for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+            if get_trigger_condition(full) in (
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_SENT_TO_GY,
                 TriggerCondition.ON_DESTROYED_BY_OWN,
@@ -145,8 +144,8 @@ def _vul_prologue(card, opp, profile, ctx, score):
     is_floodgate_flip_vul = False
     if card.ctype & TYPE_MONSTER and not is_ignition_only and not (has_self_destruct_on_summon and self_destruct_is_mandatory):
         has_passive_lock = any(
-            get_trigger_condition(m) in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE)
-            for m in effect_heads(card, ROW_MAIN)
+            get_trigger_condition(full) in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE)
+            for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
         )
         if has_passive_lock:
             has_lock_atom = any(

@@ -145,6 +145,15 @@ def extract_cond_table_atoms(card, main_metas) -> list:
         atoms.append(AtomEffect(type="CARD_CONDITION_CLASS", declaration_payload=_payload('LP_LOWER_THAN_OPPONENT', penalty=-1.5)))
     if re.search(r'自己基本分[是]?1000以下的场合才能发动', text):
         atoms.append(AtomEffect(type="CARD_CONDITION_CLASS", declaration_payload=_payload('LP_LOW', penalty=-3.0)))
+    # _cond_table L166/L186 残留原文正则（跨会话遗留的最后两条）：atom 化承接
+    # L166: 不能通常召唤[。，].{0,30}从自己墓地把.{0,10}除外[可]?[以]?特殊召唤 → +1.0
+    if re.search(r'不能通常召唤[。，].{0,30}从自己墓地把.{0,10}除外[可]?[以]?特殊召唤', text):
+        atoms.append(AtomEffect(type="COND_GY_BANISH_SS", declaration_payload=_payload('GY_BANISH_SS')))
+    # L186: 自己场上有「XX」怪兽存在的场合[，,].{0,20}这张卡从灵摆区特殊召唤 → 2.0 - d*2.0
+    m_pend = re.search(r'自己场上有「([^」]+)」怪兽存在的场合[，,].{0,20}这张卡从灵摆区特殊召唤', text)
+    if m_pend is not None:
+        atoms.append(AtomEffect(type="COND_PENDULUM_ARCH_SS",
+                                declaration_payload=_payload('PENDULUM_ARCH_SS', scope=m_pend.group(1))))
 
     for a in atoms:
         a.category = "declaration"

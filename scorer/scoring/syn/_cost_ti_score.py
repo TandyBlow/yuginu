@@ -93,16 +93,16 @@ def calculate_cost_ti_score(card: Card, deck: List[Card]) -> float:
         for other in deck:
             if other == card:
                 continue
-            for m_o, o_full, o_atoms in iter_effect_groups_full(other, ROW_MAIN):
+            for _, o_full, o_atoms in iter_effect_groups_full(other, ROW_MAIN):
                 # 检查X的trigger_condition是否匹配cost_event_type
                 if not trigger_matches_cost_event(
-                    get_trigger_condition(m_o), cost_event_type, event_params
+                    get_trigger_condition(o_full), cost_event_type, event_params
                 ):
                     continue
 
                 # 检查X的触发约束是否被cost违反
                 if violates_cost_event_constraint(
-                    getattr(m_o, 'trigger_constraint', None), cost
+                    None, cost  # 原 getattr(m_o, 'trigger_constraint', None) 恒 None（EffectMeta 无公共字段）
                 ):
                     continue
 
@@ -110,7 +110,7 @@ def calculate_cost_ti_score(card: Card, deck: List[Card]) -> float:
                 triggered_value = get_effect_value(other, o_atoms)
 
                 # trigger_prob: spec对齐—调用get_trigger_probability估算触发概率
-                trigger_prob = get_trigger_probability('', m_o, o_full)
+                trigger_prob = get_trigger_probability('', o_full)
 
                 # 传导效率公式：chain_efficiency += triggered_value × trigger_prob × 0.35（spec §2.4.2）
                 cost_ti_score += triggered_value * trigger_prob * 0.35

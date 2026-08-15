@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_isd_mdb — 由 acc.py 拆出"""
@@ -105,8 +104,8 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
     # ISD = max(discounted_tribute_path × 折扣, ss_self_isd)
     # §4.1.1: Lv7+按检索密度公式（见_from_hand_isd），Lv<7取平顶10.0
     has_ignition_from_hand = any(
-        get_trigger_condition(m) == TriggerCondition.IGNITION_FROM_HAND
-        for m in effect_heads(card, ROW_MAIN)
+        get_trigger_condition(full) == TriggerCondition.IGNITION_FROM_HAND
+        for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
     )
     if has_ignition_from_hand:
         base = max(base, _from_hand_isd(level, card, deck))

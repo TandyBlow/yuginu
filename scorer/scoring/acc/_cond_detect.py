@@ -1,4 +1,4 @@
-from model.card import get_trigger_decl
+from model.card import get_trigger_condition, get_trigger_decl
 
 """_cond_detect — 由 acc.py 拆出"""
 
@@ -26,8 +26,8 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
 
     for m, full, _ in iter_effect_groups_full(C, ROW_MAIN):
         # 类型1：检测GY_HAS_ARCHETYPE_CARDTYPE约束
-        if get_trigger_decl(m).trigger_constraint:
-            tc = get_trigger_decl(m).trigger_constraint
+        if get_trigger_decl(full).trigger_constraint:
+            tc = get_trigger_decl(full).trigger_constraint
             if tc.constraint_type == 'GY_HAS_ARCHETYPE_CARDTYPE':
                 if tc.scope:
                     archetype = getattr(tc.scope, 'value', '')
@@ -98,8 +98,8 @@ def detect_cross_card_prerequisites(C: Card, D: List[Card]) -> Tuple[float, List
             TriggerCondition.ON_RITUAL_SUMMON: ('RITUAL_SUMMON', '仪式'),
             TriggerCondition.ON_PENDULUM_SUMMON: ('PENDULUM_SUMMON', '灵摆'),
         }
-        if m.trigger_condition in event_dependency_map:
-            atom_keyword, _label = event_dependency_map[m.trigger_condition]
+        if get_trigger_condition(full) in event_dependency_map:
+            atom_keyword, _label = event_dependency_map[get_trigger_condition(full)]
             producers = 0
             for c in D:
                 if c.cname == C.cname:

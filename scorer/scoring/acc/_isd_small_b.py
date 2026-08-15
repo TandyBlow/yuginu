@@ -6,7 +6,7 @@ from scoring.isd_extensions import demand_driven_accessibility_bonus, tribute_ac
 from probability_tables import ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import effect_heads
+from model.card import get_trigger_condition
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups_full, meta_value, declaration_payload
 from utils import clamp
 
@@ -116,8 +116,8 @@ def _detect_implicit_zone_condition(card: Card) -> Tuple[Optional[str], bool]:
         has_all: 是否含"全部"关键词（加强隐式条件）
     """
     # 如果已有显式条件（ON_ACTIVATION_CONDITIONAL），无需重复检测
-    for m in effect_heads(card, ROW_MAIN):
-        if m.trigger_condition == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
             return (None, False)
     payload = declaration_payload(card, 'IMPLICIT_ZONE_OPERATION')
     if payload is None:
@@ -140,7 +140,7 @@ def tribute_ease(card: Card, deck: List[Card]) -> float:
             if _has_atom_with_scope(atoms, "SS_TOKEN", "SELF_ONLY"):
                 bonus += 0.5
             # 双重祭品（USE_FACILITATION + TRIBUTE_SUBSTITUTE_DOUBLE）
-            if m.trigger_condition == TriggerCondition.USE_FACILITATION:
+            if get_trigger_condition(full) == TriggerCondition.USE_FACILITATION:
                 if any(cost.type == "TRIBUTE_SUBSTITUTE_DOUBLE" for cost in meta_value(full, 'COSTS', [])):
                     bonus += 0.8
     return clamp(bonus, -1.0, 2.0)

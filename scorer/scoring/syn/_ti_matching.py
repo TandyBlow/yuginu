@@ -5,7 +5,7 @@ from model.card import get_trigger_condition, get_trigger_decl, meta_value
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, TriggerCondition, AtomEffect, EffectMeta,
+    Card, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
     TargetType, TimingWord,
 
@@ -150,31 +150,29 @@ def get_effect_value(target_card: Card, atoms) -> float:
     return value
 
 
-def get_trigger_probability(atom_type: str, meta: Optional[EffectMeta] = None,
-                            full: Optional[list] = None) -> float:
+def get_trigger_probability(atom_type: str, full: Optional[list] = None) -> float:
     """获取触发概率（spec §2.4.2 触发概率表）
 
     基于C的产出性质和效果类型估算触发概率。
 
     Args:
         atom_type: 产出原子类型
-        meta: C的效果组元数据（可选，用于判断必发/选发等）
-        full: 效果组原子全列表（4b-16 起，读 SPELL_SPEED/OPPONENT_TURN_MENTION 原子）
+        full: 效果组原子全列表（读 MANDATORY/SPELL_SPEED/OPPONENT_TURN_MENTION/TRIGGER_* 原子）
 
     Returns:
         触发概率 ∈ [0.0, 1.0]
     """
     from probability_tables import TI_TRIGGER_PROBABILITY
 
-    if meta is None:
+    if full is None:
         return TI_TRIGGER_PROBABILITY["OPTIONAL_CONDITIONAL"]
 
     # 必发效果
-    if getattr(meta, 'is_mandatory', False):
+    if meta_value(full, 'MANDATORY', False):
         return TI_TRIGGER_PROBABILITY["MANDATORY"]
 
     # 主动发动且激活后必然产生该产出
-    tc_name = get_trigger_condition(meta).name if hasattr(get_trigger_condition(meta), 'name') else ''
+    tc_name = get_trigger_condition(full).name if hasattr(get_trigger_condition(full), 'name') else ''
     ignition_types = {'IGNITION', 'IGNITION_FROM_HAND', 'IGNITION_FROM_PENDULUM_ZONE',
                       'CONDITIONAL_IGNITION_FROM_HAND', 'CONDITIONAL_IGNITION_FROM_GY',
                       'CONDITIONAL_IGNITION_FROM_HAND_GY', 'CONDITIONAL_IGNITION_FROM_BANISH'}
@@ -182,13 +180,13 @@ def get_trigger_probability(atom_type: str, meta: Optional[EffectMeta] = None,
         return TI_TRIGGER_PROBABILITY["ACTIVE_CERTAIN"]
 
     # 需要在对手回合发动的效果（保留 spell_speed>=2 门控：SPELL_SPEED 原子仅 !=1 发射，缺省回退 1）
-    if full is not None and meta_value(full, 'SPELL_SPEED', 1) >= 2:
+    if meta_value(full, 'SPELL_SPEED', 1) >= 2:
         if meta_value(full, 'OPPONENT_TURN_MENTION', None) is not None:
             return TI_TRIGGER_PROBABILITY["OPPONENT_TURN"]
 
     # 需要对手配合（如「对方把怪兽召唤时」）
-    if get_trigger_decl(meta).trigger_constraint:
-        ct = get_trigger_decl(meta).trigger_constraint.constraint_type if hasattr(get_trigger_decl(meta).trigger_constraint, 'constraint_type') else ''
+    if get_trigger_decl(full).trigger_constraint:
+        ct = get_trigger_decl(full).trigger_constraint.constraint_type if hasattr(get_trigger_decl(full).trigger_constraint, 'constraint_type') else ''
         if ct and 'OPPONENT' in ct:
             return TI_TRIGGER_PROBABILITY["OPPONENT_COOPERATION"]
 

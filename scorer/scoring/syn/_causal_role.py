@@ -2,7 +2,6 @@
 
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import effect_heads
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
@@ -21,8 +20,8 @@ def detect_causal_role(C):
 
     # 检测1：被动依赖型——需要通过条件性自身限制/需要其他怪兽在场
     has_conditional_self_restriction = any(
-        get_trigger_condition(m) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION
-        for m in effect_heads(C, ROW_MAIN)
+        get_trigger_condition(full) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION
+        for _, full, _ in iter_effect_groups_full(C, ROW_MAIN)
     )
     has_cross_effect_constraints = len(getattr(C, 'cross_effect_constraints', [])) > 0
     has_field_dependency_condition = any(
@@ -55,8 +54,8 @@ def detect_causal_role(C):
 
     # 检测3：条件性终端——有CONDITIONAL_NORMAL_SUMMON_MODIFICATION
     has_conditional_summon = any(
-        get_trigger_condition(m) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION
-        for m in effect_heads(C, ROW_MAIN)
+        get_trigger_condition(full) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION
+        for _, full, _ in iter_effect_groups_full(C, ROW_MAIN)
     )
     if has_conditional_summon:
         return CausalRole.CONDITIONAL_TERMINAL
@@ -85,13 +84,13 @@ def estimate_dependency_severity(C):
     severity = 0.0
 
     # Step A-5: 不能攻击/不能发动 由 parser 发 SELF_ATTACK_BLOCKED/ACTIVATION_BLOCKED 原子
-    for m, full, _ in iter_effect_groups_full(C, ROW_MAIN):
-        if get_trigger_condition(m) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION:
+    for _, full, _ in iter_effect_groups_full(C, ROW_MAIN):
+        if get_trigger_condition(full) == TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION:
             if meta_value(full, 'SELF_ATTACK_BLOCKED', False):
                 severity += 1.5
             if meta_value(full, 'ACTIVATION_BLOCKED', False):
                 severity += 2.0
-        if get_trigger_condition(m) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
+        if get_trigger_condition(full) == TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
             severity += 0.5
 
     # 检查跨效果约束

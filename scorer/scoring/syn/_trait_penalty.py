@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_trait_penalty — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -8,7 +7,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import (
     Card, TriggerCondition, AtomEffect, ROW_MAIN,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, all_atoms, iter_effect_groups,
+    TargetType, TimingWord, all_atoms, iter_effect_groups, iter_effect_groups_full,
 
 )
 
@@ -21,9 +20,9 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
     if card.carchetypes and any(card.ceffects):
         # 收集C的所有触发条件
         C_trigger_conditions = {
-            get_trigger_condition(m)
-            for m in effect_heads(card, ROW_MAIN)
-            if get_trigger_condition(m) is not None
+            get_trigger_condition(full)
+            for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
+            if get_trigger_condition(full) != TriggerCondition.UNKNOWN
         }
         if C_trigger_conditions:
             for arch in card.carchetypes:
@@ -35,8 +34,8 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                     continue
                 dependent_cards = []
                 for X in same_arch_cards:
-                    for m_x in effect_heads(X, ROW_MAIN):
-                        if get_trigger_condition(m_x) in C_trigger_conditions:
+                    for _, x_full, _ in iter_effect_groups_full(X, ROW_MAIN):
+                        if get_trigger_condition(x_full) in C_trigger_conditions:
                             dependent_cards.append(X)
                             break
                 if not dependent_cards:
@@ -53,8 +52,8 @@ def _trait_apply_field_cycle_penalty(card, deck, trait_synergy, archetype_overla
                                for a in all_atoms(X, ROW_MAIN))
                     )
                     and not any(
-                        get_trigger_condition(m) in C_trigger_conditions
-                        for m in effect_heads(X, ROW_MAIN)
+                        get_trigger_condition(x_full) in C_trigger_conditions
+                        for _, x_full, _ in iter_effect_groups_full(X, ROW_MAIN)
                     )
                 ]
                 if not independent_starters:
@@ -76,14 +75,14 @@ def _trait_apply_lone_attacker_discount(card, trait_synergy, archetype_overlap_t
     # 当C有NEGATIVE_AURA限制其他怪兽攻击时（如"其他的自己怪兽不能攻击宣言"），
     # C的ATK从"额外打点"变为"唯一打点"——在场时牺牲了其他怪兽的战斗输出。
     has_attack_restriction_aura = any(
-        get_trigger_condition(m) is not None
-        and get_trigger_condition(m).name == "PASSIVE"
+        get_trigger_condition(full) != TriggerCondition.UNKNOWN
+        and get_trigger_condition(full).name == "PASSIVE"
         and any(
             a.type == "NEGATIVE_AURA"
             and (a.aura_type == "CANNOT_ATTACK" if hasattr(a, 'aura_type') and a.aura_type else True)
             for a in atoms
         )
-        for m, atoms in iter_effect_groups(card, ROW_MAIN)
+        for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN)
     )
     if has_attack_restriction_aura:
         lone_attacker_discount = 0.75

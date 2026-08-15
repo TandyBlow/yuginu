@@ -80,8 +80,8 @@ def _classify_core_roles(card, deck, roles):
     if (has_quick or has_quick_effect or is_trap) and (has_negate or has_removal or has_lock):
         is_endboard = True
     # PASSIVE + LOCK = Floodgate → EndBoard（软终端判定移至_calc_role_score）
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        if get_trigger_condition(m) == TriggerCondition.PASSIVE:
+    for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) == TriggerCondition.PASSIVE:
             for a in atoms:
                 if a.type and a.type.startswith("LOCK"):
                     is_endboard = True

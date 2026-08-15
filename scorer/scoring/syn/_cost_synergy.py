@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_cost_synergy — 由 syn.py 拆出(含 3 巨函数手术产物)"""
@@ -63,8 +62,8 @@ def _populate_cost_synergy_rebate(card, deck):
                 for other in deck:
                     if other.cname == card.cname:
                         continue
-                    for m_o in effect_heads(other, ROW_MAIN):
-                        tc_name = get_trigger_condition(m_o).name if hasattr(get_trigger_condition(m_o), "name") else ""
+                    for _, o_full, _ in iter_effect_groups_full(other, ROW_MAIN):
+                        tc_name = get_trigger_condition(o_full).name if hasattr(get_trigger_condition(o_full), "name") else ""
                         if tc_name in expected_tcs:
                             # 检查scope匹配
                             scope_match = True
@@ -113,9 +112,9 @@ def _calc_cost_synergy_bonus(card, deck):
             for other in deck:
                 if other.cname == card.cname:
                     continue
-                for m_o, o_atoms in iter_effect_groups(other, ROW_MAIN):
+                for _, o_full, o_atoms in iter_effect_groups_full(other, ROW_MAIN):
                     # 使用cost_matches_trigger检查cost是否匹配X的触发条件
-                    if cost_matches_trigger(cost, m_o, o_atoms, other):
+                    if cost_matches_trigger(cost, o_full, o_atoms, other):
                         # X被触发效果的价值 * 20%传导率
                         triggered_value = get_effect_raw_value(other, o_atoms)
                         # 字段协同加成（额外信号，不违反spec核心公式）

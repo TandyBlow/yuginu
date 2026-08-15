@@ -8,7 +8,7 @@ conflict 语义对齐 acc.md:1953: count_cards_that_cannot_use_C_as_material(D)/
 from typing import List, Optional
 
 from model.card import (
-    Card, TriggerCondition, ROW_MAIN, iter_effect_groups, declaration_atoms_by_type,
+    Card, TriggerCondition, get_trigger_condition, ROW_MAIN, iter_effect_groups_full, declaration_atoms_by_type,
 )
 from probability_tables import DURATION_MODIFIERS
 
@@ -49,8 +49,8 @@ def _use_restriction_penalty(card: Card, deck: Optional[List[Card]]) -> float:
             for other in deck:
                 if other.cname == card.cname:
                     continue
-                for m, atoms in iter_effect_groups(other, ROW_MAIN):
-                    tc_name = m.trigger_condition.name if hasattr(m.trigger_condition, 'name') else ''
+                for _, full, atoms in iter_effect_groups_full(other, ROW_MAIN):
+                    tc_name = get_trigger_condition(full).name if hasattr(get_trigger_condition(full), 'name') else ''
                     # 2026-08-13 迁移：SUMMON_RULE 已为声明原子（不进 row1），跳过只需 INHERENT_SUMMON/RITUAL_CONDITION
                     if tc_name in ("INHERENT_SUMMON", "RITUAL_CONDITION"):
                         continue

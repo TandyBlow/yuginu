@@ -3,7 +3,7 @@
 
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import effect_heads
+from model.card import get_trigger_condition
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, declaration_names, ROW_MAIN, iter_effect_groups_full, meta_value
 from utils import clamp
 from ._isd_small_a import has_self_ss
@@ -67,17 +67,26 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
 
         # 出场后永久损失风险：检查召唤规则成本中是否涉及"除外"该卡名
         # 2026-08-13 迁移：只查 INHERENT_SUMMON（Type 1 无 cost）。
-        for m in effect_heads(card, ROW_MAIN):
-            if m.trigger_condition != TriggerCondition.INHERENT_SUMMON:
+        for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+            if get_trigger_condition(full) != TriggerCondition.INHERENT_SUMMON:
                 continue
-            if not m.cost_text:
+            # COSTS 原子：COST_BANISH_* 且 scope/scope_constraints 含 EXACT_NAME==card_name（原文 cost_text 读的语义化）
+            _banishes_card = False
+            for _cost in meta_value(full, 'COSTS', []):
+                if not (_cost.type or '').startswith('COST_BANISH'):
+                    continue
+                _scopes = (list(_cost.scope_constraints)
+                           + ([_cost.scope] if _cost.scope is not None else []))
+                if any(getattr(_sc, 'scope_type', '') == 'EXACT_NAME' and getattr(_sc, 'value', '') == card_name for _sc in _scopes):
+                    _banishes_card = True
+                    break
+            if not _banishes_card:
                 continue
-            if '除外' in m.cost_text and card_name in m.cost_text:
-                if count_in_D == 1:
-                    slot_cost += 1.5
-                elif count_in_D == 2:
-                    slot_cost += 0.5
-                break
+            if count_in_D == 1:
+                slot_cost += 1.5
+            elif count_in_D == 2:
+                slot_cost += 0.5
+            break
 
         constraint_cost += slot_cost
 
