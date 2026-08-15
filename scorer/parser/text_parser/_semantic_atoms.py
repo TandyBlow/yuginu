@@ -10,6 +10,7 @@ from database.card_db import TYPE_RITUAL
 from model.card import TriggerCondition
 
 _RITUAL_FIELD_ONLY_RE = re.compile(r"只用自己场上")
+_SELF_EXILE_END_PHASE_RE = re.compile(r'(?:这张卡|此卡).*(?:的回合).{0,10}(?:发动).*(?:这张卡|此卡).*(?:除外)')
 
 
 def detect_ritual_material_source_restriction(eff, card):
@@ -37,6 +38,13 @@ def detect_self_attack_activation_blocked(eff, card):
     return res
 
 
+def detect_self_exile_end_phase(eff, card):
+    """特定阶段自动除外（mat/vul_helpers.py:49 模式3 同款；'这张卡...发动...除外'）。"""
+    if _SELF_EXILE_END_PHASE_RE.search(eff.effect_text):
+        return "SELF_EXILE_END_PHASE", True
+    return None
+
+
 def detect_semantic_atoms(eff, card):
     """全部 Step A-5 语义原子检测；返回 [(type, payload), ...]（未命中过滤）。"""
     atoms = []
@@ -44,4 +52,7 @@ def detect_semantic_atoms(eff, card):
     if _r:
         atoms.append(_r)
     atoms.extend(detect_self_attack_activation_blocked(eff, card))
+    _r = detect_self_exile_end_phase(eff, card)
+    if _r:
+        atoms.append(_r)
     return atoms

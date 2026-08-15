@@ -45,8 +45,8 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
             if has_self_departure:
                 break
 
-        # 模式3：特定阶段自动除外
-        if re.search(r'(?:这张卡|此卡).*(?:的回合).{0,10}(?:发动).*(?:这张卡|此卡).*(?:除外)', effect_text):
+        # 模式3：特定阶段自动除外（Step A-5: SELF_EXILE_END_PHASE 原子读）
+        if meta_value(full, 'SELF_EXILE_END_PHASE', False):
             has_self_departure = True
             departure_timing = "END_PHASE"
             departure_predictability = 0.9
