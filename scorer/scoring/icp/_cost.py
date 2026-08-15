@@ -107,8 +107,8 @@ def _sum_cost_card_advantage(card: Card) -> float:
     # 2026-08-13 迁移：排除列表删除——SUMMON_RULE/USE_RESTRICTION/RITUAL_CONDITION/
     # NAME_TREATED_AS_* 已迁为 ceffects[0] 声明原子，parser 不再生成 row1 效果。
     for row in (ROW_MAIN, ROW_PENDULUM):
-        for m, atoms in iter_effect_groups(card, row):
-            for cost in m.costs:
+        for _, full, _ in iter_effect_groups_full(card, row):
+            for cost in meta_value(full, 'COSTS', []):
                 total += _calculate_cost_penalty(cost, card)
     return total
 
@@ -121,8 +121,8 @@ def _has_unpayable_cost(card: Card) -> bool:
     仅当所需卡/scope 目标在 D 中 0 张时为 0.0；其余 cost 解析期即 ≥0.33，不受此闸门影响。
     """
     for row in (ROW_MAIN, ROW_PENDULUM):
-        for m, atoms in iter_effect_groups(card, row):
-            for cost in m.costs:
+        for _, full, _ in iter_effect_groups_full(card, row):
+            for cost in meta_value(full, 'COSTS', []):
                 if cost.deckbuilding_availability <= 0.0:
                     return True
     return False

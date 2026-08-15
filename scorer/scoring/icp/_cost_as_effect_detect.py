@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_cost_as_effect_detect — 由 _frequency.py 二次拆出"""
@@ -7,7 +6,7 @@ from typing import List, Optional, Set
 
 from model.card import (
     Card, ROW_MAIN,
-    iter_effect_groups,
+    iter_effect_groups, iter_effect_groups_full, meta_value,
 
 )
 
@@ -38,8 +37,8 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
     # 收集cost产生的TI事件及其期望触发的触发条件
     cost_trigger_conditions: Set[str] = set()
     cost_event_types: Set[str] = set()
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        for cost in m.costs:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        for cost in meta_value(full, 'COSTS', []):
             for event in cost.triggers_ti_events:
                 cost_event_types.add(event.event_type)
                 # 从映射表中获取常见触发条件
@@ -53,13 +52,13 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
         for other in deck:
             if other.cname == card.cname:
                 continue
-            for om in effect_heads(other, ROW_MAIN):
-                tc_name = get_trigger_condition(om).name if hasattr(get_trigger_condition(om), "name") else ""
+            for _, o_full, _ in iter_effect_groups_full(other, ROW_MAIN):
+                tc_name = get_trigger_condition(o_full).name if hasattr(get_trigger_condition(o_full), "name") else ""
                 if tc_name in cost_trigger_conditions:
                     # 额外检查scope匹配（cost_event的target_scope）
                     scope_matched = True
-                    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-                        for cost in m.costs:
+                    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+                        for cost in meta_value(full, 'COSTS', []):
                             for event in cost.triggers_ti_events:
                                 if event.target_scope:
                                     # 检查被cost的卡是否符合other的scope
@@ -87,8 +86,8 @@ def _detect_cost_as_effect(card: Card, deck: Optional[List[Card]] = None):
             detected = True
     
     if detected:
-        for m, atoms in iter_effect_groups(card, ROW_MAIN):
-            for cost in m.costs:
+        for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+            for cost in meta_value(full, 'COSTS', []):
                 cost.cost_as_effect_flag = True
         # 设置Card级别标记（应用层变更由apply_cost_as_effect_modifications处理）
         card.cost_as_effect_flag = True

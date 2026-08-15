@@ -10,7 +10,6 @@ from ._body_stats import adjust_ignore_summon_cond_bonus, dynamic_body_baseline,
 from ._effect_icp_core import calculate_effect_icp
 
 from ._frequency import _aggregate_frequency
-from ._frequency_helpers import calculate_resource_bound, has_ss_self_atom, is_grave_recovery_effect, check_physical_one_time, aggregate_frequency_multiplier
 from ._cost_as_effect_detect import _detect_cost_as_effect
 
 from ._timing import _get_timing_window
@@ -20,7 +19,7 @@ from ._cost import _calculate_cost_penalty, estimate_db_delta_from_ss_upgrade, e
 
 from ._shared_resource import SharedResourcePool, detect_shared_resource_pools, _shared_resource_penalty, apply_shared_resource_penalty
 
-from ._restriction import _resource_conversion_bonus, _extract_costs_for_icp, _cross_effect_constraint_penalty
+from ._restriction import _resource_conversion_bonus, _cross_effect_constraint_penalty
 from ._self_destruct import _post_success_self_destruct_cost, _self_destruct_design_cost
 
 from ._meta_value import calculate_meta_effect_value, _persistence_factor
@@ -30,7 +29,7 @@ from ._meta_synergy import _calc_meta_effect_synergy, calculate_meta_effect_syne
 
 from ._scope_match import _scope_condition_matches_card, match_single_scope, matches, matches_group
 
-from ._shared_opt import detect_shared_opt_effects, extract_affected_effect_numbers, extract_affected_numbers_from_freq_text, _shared_opt_adjustment, _detect_stat_replacement
+from ._shared_opt import _detect_stat_replacement
 
 from ._post_destruct import _check_post_destruct_synergy
 
@@ -42,8 +41,6 @@ from ._named_recompute import recompute_deckbuilding_availability_from_deck
 from ._synergy_bonuses import _self_enabling_chain_bonus, _cost_reuse_bonus
 
 from ._cost_as_effect import apply_cost_as_effect_modifications
-
-from ._self_lock import calculate_self_lock_penalty
 
 from ._core import calculate_icp
 

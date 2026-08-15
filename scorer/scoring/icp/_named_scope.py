@@ -4,7 +4,7 @@ from typing import List, Set
 
 from model.card import (
     Card, ROW_MAIN,
-    iter_effect_groups,
+    iter_effect_groups_full, meta_value,
 )
 
 
@@ -38,13 +38,13 @@ def named_card_slot_cost(card: Card, deck: List[Card]) -> float:
     if not deck:
         return 0.0
     named: Set[str] = set()
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+    for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for atom in atoms:
             for scopes in atom.scopes_groups:
                 for scope in scopes:
                     if scope.scope_type == "EXACT_NAME" and scope.value != card.cname:
                         named.add(scope.value)
-        for cost in m.costs:
+        for cost in meta_value(full, 'COSTS', []):
             if cost.scope and cost.scope.scope_type == "EXACT_NAME" and cost.scope.value != card.cname:
                 named.add(cost.scope.value)
             for sc in cost.scope_constraints:

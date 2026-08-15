@@ -5,8 +5,8 @@ from model.card import get_trigger_condition
 from typing import List
 
 from model.card import (
-    Card, CostAtom, ROW_MAIN,
-    iter_effect_groups,
+    Card, ROW_MAIN,
+    iter_effect_groups_full, meta_value,
 )
 
 
@@ -17,10 +17,10 @@ def _resource_conversion_bonus(card: Card) -> float:
     """付出→收益链条的投入产出比"""
     has_self_destruct = False
     has_grave_trigger = False
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else ""
+    for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        tc_name = get_trigger_condition(full).name if hasattr(get_trigger_condition(full), 'name') else ""
         if tc_name in ("ON_SUMMON", "ON_NORMAL_SUMMON"):
-            if any(a.type == "DESTROY" for a in atoms) and m.is_mandatory:
+            if any(a.type == "DESTROY" for a in atoms) and meta_value(full, 'MANDATORY', False):
                 has_self_destruct = True
         if tc_name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED"):
             has_grave_trigger = True
@@ -29,8 +29,8 @@ def _resource_conversion_bonus(card: Card) -> float:
         input_cost = 1.0 + 1.5  # 手卡 + 通召权
         output_value = sum(
             sum(a.base_value for a in atoms if not a.is_multiplier)
-            for m, atoms in iter_effect_groups(card, ROW_MAIN)
-            if get_trigger_condition(m).name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
+            for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN)
+            if get_trigger_condition(full).name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
         )
         net_efficiency = output_value / max(input_cost, 0.5)
         if net_efficiency >= 2.0:
@@ -40,11 +40,6 @@ def _resource_conversion_bonus(card: Card) -> float:
         elif net_efficiency >= 0.5:
             return 0.3
     return 0.0
-
-
-def _extract_costs_for_icp(meta) -> List[CostAtom]:
-    """取效果的costs（兼容同名函数）"""
-    return meta.costs
 
 
 # ===== P57-FIX-2: 效果副作用自毁成本 =====
@@ -59,10 +54,11 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
     模式3: 召唤限制→召唤触发失效
     """
     penalty = 0.0
-    row = list(iter_effect_groups(card, ROW_MAIN))
-    for i, (mi, atoms_i) in enumerate(row):
+    row = list(iter_effect_groups_full(card, ROW_MAIN))
+    for i, (_, full_i, atoms_i) in enumerate(row):
         # 收集mi的锁类型
-        ei_lock_types = {lock.lock_type for lock in mi.self_lock if lock.scope != 'OPPONENT_ONLY'}
+        _locks_i = [a.declaration_payload for a in full_i if a.type == 'SELF_LOCK']
+        ei_lock_types = {lock.lock_type for lock in _locks_i if lock.scope != 'OPPONENT_ONLY'}
         has_activation_lock = bool(ei_lock_types & {
             'LOCK_NO_MONSTER_EFFECT', 'LOCK_ACTIVATE_SPELL',
             'LOCK_ACTIVATE_TRAP', 'LOCK_ACTIVATE_SPELL_TRAP'
@@ -77,15 +73,15 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
             # ===== 模式1: 攻击限制→攻击宣言触发失效 =====
             # SELF_BEHAVIOR_RESTRICTION（条件性不能攻击）
             if a.type == 'SELF_BEHAVIOR_RESTRICTION':
-                for j, (mj, atoms_j) in enumerate(row):
+                for j, (_, full_j, _) in enumerate(row):
                     if i == j: continue
-                    if get_trigger_condition(mj).name == 'ON_ATTACK_DECLARED':
+                    if get_trigger_condition(full_j).name == 'ON_ATTACK_DECLARED':
                         penalty += 0.15
             # NEGATIVE_AURA（不能攻击）→同样封锁攻击触发
             if a.type == 'NEGATIVE_AURA':
-                for j, (mj, atoms_j) in enumerate(row):
+                for j, (_, full_j, _) in enumerate(row):
                     if i == j: continue
-                    if get_trigger_condition(mj).name == 'ON_ATTACK_DECLARED':
+                    if get_trigger_condition(full_j).name == 'ON_ATTACK_DECLARED':
                         penalty += 0.2
 
         # ===== 模式2: 不能发动效果→ON_*触发失效 =====
@@ -96,16 +92,16 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
             'CONDITIONAL_IGNITION_FROM_BANISH', 'CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE'
         }
         if has_activation_lock:
-            for j, (mj, atoms_j) in enumerate(row):
+            for j, (_, full_j, _) in enumerate(row):
                 if i == j: continue
-                if get_trigger_condition(mj).name in blocked_effect_triggers:
+                if get_trigger_condition(full_j).name in blocked_effect_triggers:
                     penalty += 0.30
         # 额外检测: SELF_BEHAVIOR_RESTRICTION涉及'不能发动效果'变体（sub_type=SELF_CANNOT_ACTIVATE）
         for a in atoms_i:
             if a.type == 'SELF_BEHAVIOR_RESTRICTION' and a.sub_type == 'SELF_CANNOT_ACTIVATE':
-                for j, (mj, atoms_j) in enumerate(row):
+                for j, (_, full_j, _) in enumerate(row):
                     if i == j: continue
-                    if get_trigger_condition(mj).name in blocked_effect_triggers:
+                    if get_trigger_condition(full_j).name in blocked_effect_triggers:
                         penalty += 0.25
 
         # ===== 模式3: 召唤限制→召唤触发失效 =====
@@ -113,9 +109,9 @@ def _cross_effect_constraint_penalty(card: Card) -> float:
             'ON_SUMMON', 'ON_SPECIAL_SUMMON', 'ON_NORMAL_SUMMON', 'ON_FLIP_SUMMON'
         }
         if has_summon_lock:
-            for j, (mj, atoms_j) in enumerate(row):
+            for j, (_, full_j, _) in enumerate(row):
                 if i == j: continue
-                if get_trigger_condition(mj).name in blocked_summon_triggers:
+                if get_trigger_condition(full_j).name in blocked_summon_triggers:
                     penalty += 0.40  # 召唤方式被封锁→完全无法触发
     return min(penalty, 1.0)
 

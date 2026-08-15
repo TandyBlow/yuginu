@@ -4,7 +4,7 @@ from typing import List, Set
 
 from model.card import (
     Card, ROW_MAIN, ROW_PENDULUM,
-    iter_effect_groups,
+    iter_effect_groups_full, meta_value,
 )
 
 
@@ -56,8 +56,8 @@ def recompute_deckbuilding_availability_from_deck(card: Card, deck: List[Card]):
     deck_counts_map = {0: 0.0, 1: 0.33, 2: 0.67, 3: 1.0}
 
     for row in (ROW_MAIN, ROW_PENDULUM):
-        for m, atoms in iter_effect_groups(card, row):
-            for cost in m.costs:
+        for _, full, _ in iter_effect_groups_full(card, row):
+            for cost in meta_value(full, 'COSTS', []):
                 # 收集指名卡
                 named_cards: Set[str] = set()
                 if cost.scope and cost.scope.scope_type == "EXACT_NAME":

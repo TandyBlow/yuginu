@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """_self_destruct — 由 _restriction.py 二次拆出"""
@@ -28,8 +27,8 @@ def _post_success_self_destruct_cost(card: Card) -> float:
                         base = -2.5  # 非灵摆：永久损失场上存在+墓地资源位置
                     # 检查自身墓地触发效果（补偿）
                     has_gy_compensation = any(
-                        get_trigger_condition(m).name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
-                        for m in effect_heads(card, ROW_MAIN)
+                        get_trigger_condition(full).name in ("ON_DESTROYED", "ON_SENT_TO_GY", "ON_EFFECT_DESTROYED")
+                        for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
                     )
                     if has_gy_compensation:
                         base *= 0.75  # designed_synergy_discount
@@ -44,17 +43,17 @@ def _self_destruct_design_cost(card: Card) -> float:
     """自毁型卡片的净收益建模
     P50-FIX-5: conditional_negative_removability——可主动解除的负面弹性折扣
     """
-    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
-        tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else ""
+    for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        tc_name = get_trigger_condition(full).name if hasattr(get_trigger_condition(full), 'name') else ""
         if tc_name in ("ON_SUMMON", "ON_NORMAL_SUMMON"):
             has_self_destroy = any(
                 a.type == "DESTROY" for a in atoms
-            ) and m.is_mandatory and bool((meta_value(full, 'SELF_REFERENCE', None) or {}).get('in_effect'))
+            ) and meta_value(full, 'MANDATORY', False) and bool((meta_value(full, 'SELF_REFERENCE', None) or {}).get('in_effect'))
             if has_self_destroy:
                 base_cost = 2.5
                 # 检查墓地触发效果（补偿）
-                for m2, atoms2 in iter_effect_groups(card, ROW_MAIN):
-                    if get_trigger_condition(m2).name in ("ON_DESTROYED", "ON_SENT_TO_GY"):
+                for _, g_full, atoms2 in iter_effect_groups_full(card, ROW_MAIN):
+                    if get_trigger_condition(g_full).name in ("ON_DESTROYED", "ON_SENT_TO_GY"):
                         discount = min(0.80, abs(sum(a.base_value for a in atoms2 if not a.is_multiplier)) / 5.0)
                         return base_cost * (1.0 - discount)
                 return base_cost

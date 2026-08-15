@@ -4,7 +4,7 @@ from typing import List, Optional
 
 from model.card import (
     Card, ROW_MAIN,
-    iter_effect_groups,
+    iter_effect_groups_full, meta_value,
 )
 
 
@@ -29,8 +29,8 @@ def apply_cost_as_effect_modifications(card: Card, deck: Optional[List[Card]] = 
         return
 
     # 变更1：cost synergy_rebate提升至0.8~1.0
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        for cost in m.costs:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        for cost in meta_value(full, 'COSTS', []):
             if cost.synergy_rebate:
                 cost.synergy_rebate = max(0.80, cost.synergy_rebate)
 

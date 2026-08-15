@@ -1,27 +1,12 @@
 """_self_lock — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
 
-from model.card import effect_heads
 from model.card import (
-    Card, ROW_MAIN,
+    Card, ROW_MAIN, iter_effect_groups_full, meta_value,
 )
 from probability_tables import (
     SELF_LOCK_PENALTIES, DURATION_MODIFIERS, TIMING_MODIFIERS,
 )
-
-
-def calculate_self_lock_penalty(meta) -> float:
-    """补充6: 计算单个效果的自肃扣分
-
-    spec §4.3: lock_penalty = SELF_LOCK_PENALTIES[lock.lock_type] × DURATION_PENALTY_MODIFIERS[lock.duration]
-    """
-    from probability_tables import SELF_LOCK_PENALTIES, DURATION_PENALTY_MODIFIERS
-    penalty = 0.0
-    for lock in meta.self_lock:
-        base = SELF_LOCK_PENALTIES.get(lock.lock_type, -0.5)
-        duration_mod = DURATION_PENALTY_MODIFIERS.get(lock.duration, 1.0)
-        penalty += base * duration_mod
-    return penalty
 
 
 def _apply_self_lock_penalty(card: Card) -> float:
@@ -31,8 +16,8 @@ def _apply_self_lock_penalty(card: Card) -> float:
     零行为变更。OPPONENT_ONLY scope 的 LOCK 是正面封锁, 跳过。
     """
     total = 0.0
-    for m in effect_heads(card, ROW_MAIN):
-        for lock in m.self_lock:
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        for lock in [a.declaration_payload for a in full if a.type == 'SELF_LOCK']:
             # §4.3.0.3: OPPONENT_ONLY scope的LOCK是正面封锁（非自肃），跳过扣分
             if lock.scope == 'OPPONENT_ONLY':
                 continue
@@ -42,7 +27,7 @@ def _apply_self_lock_penalty(card: Card) -> float:
                 continue
             penalty = SELF_LOCK_PENALTIES.get(lock.lock_type, -0.5)
             # §3.2.1 H2: 自肃效果含 is_negation_immune → 不可被无效规避 → 惩罚 ×1.3
-            if m.is_negation_immune:
+            if meta_value(full, 'NEGATION_IMMUNE', False):
                 penalty *= 1.3
             duration_mod = DURATION_MODIFIERS.get(lock.duration, 1.0)
             timing_mod = TIMING_MODIFIERS.get(lock.timing, 1.0)

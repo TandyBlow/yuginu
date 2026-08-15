@@ -4,7 +4,7 @@ from typing import List, Optional
 
 from model.card import (
     Card, ROW_MAIN,
-    iter_effect_groups,
+    iter_effect_groups_full, meta_value,
 )
 
 
@@ -41,9 +41,9 @@ def infer_required_location(card: Card, card_name: str) -> str:
     Returns:
         位置字符串: GY / FIELD / HAND / BANISH / DECK
     """
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
         # 1. 检查cost scope指向此card_name的位置
-        for cost in m.costs:
+        for cost in meta_value(full, 'COSTS', []):
             # 检查scope_constraints中的LOCATION
             for sc in cost.scope_constraints:
                 if sc.scope_type == "LOCATION":
