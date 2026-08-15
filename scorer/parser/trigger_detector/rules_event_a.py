@@ -107,10 +107,15 @@ def _rule_summon_events(rule: TriggerRule, text: str, card: Card) -> Optional[TC
     return None
 
 
-@register_rule("特殊召唤之际(非手坑)", 9)
+@register_rule("召唤之际/特殊召唤之际", 9)
 def _rule_ss_attempt(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
-    if '之际' in text and '才能发动' not in text and '特殊召唤之际' in text:
+    # 纯"特殊召唤之际"（非"召唤·…·特殊召唤之际"复合）→ ON_SPECIAL_SUMMON_ATTEMPT（框架附录A）
+    # 2026-08-15：移除原"才能发动 not in text"守卫——标准反击措辞"之际才能发动"被挡导致落 IGNITION
+    if '特殊召唤之际' in text and '召唤·' not in text:
         return TC.ON_SPECIAL_SUMMON_ATTEMPT
+    # 泛用召唤之际（召唤·反转召唤·特殊召唤之际 / 召唤之际 / 灵摆召唤之际）→ ON_SUMMON_ATTEMPT（补设计）
+    if '之际' in text and re.search(r'(?:召唤|反转召唤|灵摆召唤)', text):
+        return TC.ON_SUMMON_ATTEMPT
     return None
 
 

@@ -104,12 +104,13 @@ def frequency(text: str, card: Card) -> FrequencyRestriction:
 
     # ONE_TIME_USE 自动判定规则（§2.5）：仅对NORMAL/QUICKPLAY/RITUAL魔法和NORMAL陷阱自动标记
     # 放在RESOURCE_BOUNDED之前，确保一次性魔法·陷阱的cost不误判为资源绑定型频率
-    # 永续魔法·场地魔法·装备魔法·永续陷阱·反击陷阱发动后留在场上→不在此列
+    # 永续魔法·场地魔法·装备魔法·永续陷阱发动后留在场上→不在此列
+    # 补设计2026-08-15：反击陷阱与通常陷阱一样发动后送墓→也归 ONE_TIME_USE（原误以为留在场上）
     if card.ctype & TYPE_SPELL:
         if not (card.ctype & (TYPE_CONTINUOUS | TYPE_FIELD | TYPE_EQUIP)):
             return FrequencyRestriction.ONE_TIME_USE
     elif card.ctype & TYPE_TRAP:
-        if not (card.ctype & (TYPE_CONTINUOUS | TYPE_COUNTER)):
+        if not (card.ctype & TYPE_CONTINUOUS):
             return FrequencyRestriction.ONE_TIME_USE
 
     # P30-GAP-6: RESOURCE_BOUNDED自检——素材/指示物消耗效果

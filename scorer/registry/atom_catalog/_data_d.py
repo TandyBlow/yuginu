@@ -21,6 +21,7 @@ _CATALOG_D: dict[str, AtomSpec] = {
     "TRIGGER_ON_FLIP_SUMMON":            AtomSpec("TRIGGER_ON_FLIP_SUMMON", 0.0, "trigger", []),
     "TRIGGER_ON_FLIP":            AtomSpec("TRIGGER_ON_FLIP", 0.0, "trigger", []),
     "TRIGGER_ON_SPECIAL_SUMMON_ATTEMPT":            AtomSpec("TRIGGER_ON_SPECIAL_SUMMON_ATTEMPT", 0.0, "trigger", []),
+    "TRIGGER_ON_SUMMON_ATTEMPT":                    AtomSpec("TRIGGER_ON_SUMMON_ATTEMPT", 0.0, "trigger", []),
     "TRIGGER_ON_DESTROYED":            AtomSpec("TRIGGER_ON_DESTROYED", 0.0, "trigger", []),
     "TRIGGER_ON_BATTLE_DESTROYED":            AtomSpec("TRIGGER_ON_BATTLE_DESTROYED", 0.0, "trigger", []),
     "TRIGGER_ON_EFFECT_DESTROYED":            AtomSpec("TRIGGER_ON_EFFECT_DESTROYED", 0.0, "trigger", []),

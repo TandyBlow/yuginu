@@ -56,7 +56,7 @@ def spell_speed(eff: EffectMeta, card: Card, text: str) -> int:
         for p in QUICK_EFFECT_PATTERNS:
             if re.search(p, text):
                 return 2
-    if tc == TC.ON_SPECIAL_SUMMON_ATTEMPT:
+    if tc in (TC.ON_SPECIAL_SUMMON_ATTEMPT, TC.ON_SUMMON_ATTEMPT):
         return 2
     # P56-ARCH-2: "其他卡"主语→SS2
     if card.ctype & TYPE_MONSTER and re.search(r'(?:其他卡|另外的)', text):
@@ -90,7 +90,7 @@ def is_mandatory(text: str, trigger_condition=None) -> bool:
     仅当触发条件为ON_*（被动触发）且无"可以"时默认is_mandatory=True。
     IGNITION（主动发动）效果本质上是玩家选择是否发动的，旧卡文本使用陈述句是措辞惯例而非必发约束。
     """
-    has_optional = '可以' in text.split('。')[0]
+    has_optional = ('可以' in text.split('。')[0]) or ('才能发动' in text.split('。')[0])  # 补设计2026-08-15：OCG"才能发动"=选发
     if has_optional:
         return False
     # P52-FIX-9: IGNITION/主动发动效果默认可选（非强制）

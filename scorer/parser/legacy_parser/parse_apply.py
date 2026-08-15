@@ -57,7 +57,7 @@ def legacy_parse_cost_effect(effect_text: str) -> tuple[str, str, list[CostAtom]
 
 
 def legacy_is_mandatory(trigger_condition: TriggerCondition, text: str) -> bool:
-    has_optional = '可以' in text
+    has_optional = ('可以' in text) or ('才能发动' in text)  # 补设计2026-08-15：与 is_mandatory 对齐，OCG"才能发动"=选发
     if has_optional:
         return False
     if trigger_condition in (

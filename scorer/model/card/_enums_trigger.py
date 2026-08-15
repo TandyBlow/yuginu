@@ -21,6 +21,7 @@ class TriggerCondition(Enum):
     ON_FLIP_SUMMON = auto()
     ON_FLIP = auto()
     ON_SPECIAL_SUMMON_ATTEMPT = auto()
+    ON_SUMMON_ATTEMPT = auto()   # 补设计2026-08-15：泛用"召唤之际/召唤·反转召唤·特殊召唤之际"全三态召唤无效窗口
     ON_DESTROYED = auto()
     ON_BATTLE_DESTROYED = auto()
     ON_EFFECT_DESTROYED = auto()
