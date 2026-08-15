@@ -224,6 +224,11 @@ def extract_declaration_atoms(card) -> list:
             or re.search(r'也能把.{0,30}叠放来超量召唤', _xyz_text)
             or re.search(r'升阶魔法|RUM|Rank-Up|Rank[ -]?Up', _xyz_text, re.IGNORECASE)):
         atoms.append(AtomEffect(type="XYZ_CHANGE_PATH"))
+    # Step A-5: 追加通召供给（scoring/coherence/checks.py:150 同款；text=cdesc+cname）
+    _extra_ns_text = (card.cdesc or "") + (card.cname or "")
+    if ('通常召唤' in _extra_ns_text
+            and ('外加上' in _extra_ns_text or '之外' in _extra_ns_text or '追加' in _extra_ns_text)):
+        atoms.append(AtomEffect(type="ADDITIONAL_NORMAL_SUMMON_GRANT"))
 
     # 2026-08-13: USE_RESTRICTION 声明原子（从 row1 EffectMeta 迁移）——逐句判定，
     # 复用 detect_trigger 的 rules_cardtype._rule_use_restriction 判定，保证与原

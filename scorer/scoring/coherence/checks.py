@@ -146,8 +146,8 @@ def _check_tribute_accessibility(deck: List[Card]) -> Tuple[float, dict]:
         )
         if has_self_ss and (c.clevel or 0) <= 4:
             tribute_support += 1
-        # 追加通召
-        if '通常召唤' in text and ('外加上' in text or '之外' in text or '追加' in text):
+        # 追加通召（Step A-5: ADDITIONAL_NORMAL_SUMMON_GRANT 声明原子读）
+        if has_declaration(c, "ADDITIONAL_NORMAL_SUMMON_GRANT"):
             tribute_support += 2
         # 代替解放
         if '可以作为' in text and '解放' in text and '代替' in text:
