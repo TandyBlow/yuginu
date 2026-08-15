@@ -34,8 +34,8 @@ _METADATA_TYPES = frozenset({
     'CONDITIONAL_NSM',
     # 阶段5 切片3: mat vul_phaseC2 手牌破坏威胁 / 魔陷去除提及（原文读语义化）
     'OPPONENT_HAND_DISRUPTION', 'SPELL_TRAP_REMOVAL',
-    # 阶段5 切片3: INHERENT_SUMMON 召唤规则原文（_summon_rule cost 正则用；COSTS 不发射的过渡原子）
-    'INHERENT_SUMMON_COST_TEXT',
+    # 阶段5 切片4: INHERENT_SUMMON 召唤资源成本（结构化 payload；_summon_rule 读，替代原文）
+    'INHERENT_SUMMON_COST',
 })
 
 def iter_effect_groups(card, row_idx):

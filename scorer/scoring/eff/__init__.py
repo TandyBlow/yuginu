@@ -1,7 +1,7 @@
 """eff — 拆分包, 公开面保持不变。"""
 
 
-from ._summon_rule import extract_summon_rule_text, calculate_summon_rule_cost
+from ._summon_rule import extract_summon_rule_cost, calculate_summon_rule_cost
 
 from ._stat_costs import calculate_stat_opportunity_cost, calculate_extra_deck_slot_cost
 

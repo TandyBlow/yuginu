@@ -358,7 +358,7 @@ class AtomType(Enum):
     CONDITIONAL_NSM = auto()             # 条件性通召豁免的场上条件分类（conditional_isd P(condition_met)）
     OPPONENT_HAND_DISRUPTION = auto()    # 对手手牌破坏威胁（mat/vul_phaseC2，丢弃/除外/送墓/回手）
     SPELL_TRAP_REMOVAL = auto()          # 魔陷去除提及（mat/vul_phaseC2 backrow threat）
-    INHERENT_SUMMON_COST_TEXT = auto()   # 固有自召召唤规则原文（eff/_summon_rule cost 正则用；过渡原子）
+    INHERENT_SUMMON_COST = auto()        # 固有自召召唤资源成本（结构化 payload；eff/_summon_rule 读，替代原文）
 
     # === 效果级元数据原子（2026-08-15：EffectMeta 字段 → 语义原子） ===
     # 每效果组若干，is_meta=True 不进动作聚合；declaration_payload 装效果级字段结构体

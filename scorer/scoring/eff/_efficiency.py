@@ -93,7 +93,7 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
     # P50-FIX-4: summon_rule_cost——只对 Type 2 INHERENT_SUMMON（含玩家动作/cost 的固有自召）
     # 叠加召唤成本；Type 1 SUMMON_RULE 纯限制声明无 cost，且迁为声明原子后不再出现在 row1。
     # 2026-08-13 修复：原 gate 只判 SUMMON_RULE、漏 INHERENT_SUMMON，而 calculate_summon_rule_cost
-    # 内部 extract_summon_rule_text 却认 INHERENT_SUMMON——结果 INHERENT_SUMMON 卡的召唤成本
+    # 内部 extract_summon_rule_cost 却认 INHERENT_SUMMON——结果 INHERENT_SUMMON 卡的召唤成本
     # 从未计入 EFF 分母（framework/audit 发现）。迁移后统一判 INHERENT_SUMMON。
     has_summon_rule = any(
         get_trigger_condition(full) == TriggerCondition.INHERENT_SUMMON for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
