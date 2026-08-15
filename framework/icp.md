@@ -1127,7 +1127,7 @@ opponent_self_select_patterns = [
 def compute_self_select_discount(N_cards, zones, is_mandatory):
     # N_cards: 需去除的卡数量
     # zones: 涉及的区域集合 {HAND, EXTRA_DECK, FIELD, GY}
-    # is_mandatory: 是否强制（"必须"=True, "可以"=False）
+    # is_mandatory: 是否强制（"必须"=True, "可以"/"才能发动"=False；补设计2026-08-15）
     
     base_discount = 0.65  # 基础：对方自选 ≈ 65% 价值
     
@@ -3582,6 +3582,7 @@ group_quality = min(各scope类型乘数) × 复合惩罚因子
 | 伤害步骤开始时 | 0.25 | 伤害步骤子阶段①，窗口比"伤害计算时"略宽 |
 | 伤害计算时 | 0.15 | 伤害步骤子阶段③，极窄窗口，仅在伤害计算那一瞬间可发动 |
 | 召唤之际（特殊召唤无效窗口） | 0.10 | 仅比伤害计算时略宽，但极窄：仅在召唤行为正在发生但尚未成功时。须在该窗口发动才能无效召唤。用于 ON_SPECIAL_SUMMON_ATTEMPT 触发条件 |
+| 召唤之际（全三态召唤无效窗口） | 0.15 | 补设计2026-08-15：覆盖通常/反转/特殊召唤三种召唤尝试，含通常召唤（己方回合也可反制通召）故宽于纯特殊召唤之际 0.10。用于 ON_SUMMON_ATTEMPT 触发条件 |
 | 同调召唤成功时 | 0.28 | ON_SPECIAL_SUMMON(0.45) × 同调比率(0.40) × 己方主要阶段主动加成(1.5) = 0.27 → 取0.28。己方主要阶段可主动执行同调召唤，有主动性加成 |
 | 融合召唤成功时 | 0.26 | ON_SPECIAL_SUMMON(0.45) × 融合比率(0.38) × 主动加成(1.5) = 0.2565 → 取0.26 |
 | 超量召唤成功时 | 0.30 | ON_SPECIAL_SUMMON(0.45) × 超量比率(0.45) × 主动加成(1.5) = 0.30375 → 取0.30 |
@@ -5262,10 +5263,11 @@ DEFAULT_LOCATION_PROBS = {
 - **ONE_TIME_USE**：效果价值 × 1.0（天然一次性，魔法/陷阱卡发动后送墓不可复用）
   - 自动判定：若 card_type == SPELL 且 spell_type ∈ {NORMAL, QUICKPLAY, RITUAL} → 所有效果自动标记 ONE_TIME_USE
   - 自动判定：若 card_type == TRAP 且 trap_type == NORMAL → 所有效果自动标记 ONE_TIME_USE
+  - 自动判定：若 card_type == TRAP 且 trap_type == COUNTER → 所有效果自动标记 ONE_TIME_USE（补设计2026-08-15：反击陷阱与通常陷阱一样发动后送墓，原误以为留在场上）
   - 即使效果文本中无频率限制文本（匹配为 NO_RESTRICTION），也按 ONE_TIME_USE ×1.0 处理
 - **PASSIVE 永续效果（P30新增·GAP-1）**：若 trigger_condition == PASSIVE 且 triggered_passive == False 且 效果不包含 LOCK 原子 且 效果不包含 FLOATING 原子 且 效果不包含 DESTROY_SUBSTITUTE 原子 → frequency_multiplier 强制 ×1.0（永续效果是"持续适用"而非"每次发动"，×2.0 或 ×1.5 均无语义对应）。**触发条件判别**：PASSIVE 类型的增益（ATK_GAIN_WHILE_ON_FIELD、DEF_GAIN 等）、保护（PROTECTION）、代破（DESTROY_SUBSTITUTE）、永续减益等天然无"使用次数"概念，其价值体现为"持续在场时的收益"而非"每回合可执行N次操作的产出"。例外：(1) triggered_passive == True（如 FLIP→PASSIVE 复合模式）→ 按触发源的频率规则处理（不应用此拦截），因为复合模式中"触发"环节具有一次性/频率约束；(2) LOCK 原子 → 通过 lock_score 独立路径计分（§3.2.1 G1-G2），不经过主求和路径，故不适用此拦截；(3) FLOATING 原子 → 通过 floating_score 独立路径计分（§3.2.1 I），不适用此拦截；(4) DESTROY_SUBSTITUTE 原子 → 通过 destroy_substitute_score 独立路径计分（§3.2.1 S），使用 RESOURCE_BOUNDED 频率模型，不适用此拦截。此规则修复了 PASSIVE ATK_GAIN_WHILE_ON_FIELD（如本卡效果①）被错误赋予 NO_RESTRICTION ×2.0 的高估问题。**与 RESOURCE_BOUNDED 的关系**：PASSIVE 效果不是 RESOURCE_BOUNDED（后者有"每次消耗"语义），PASSIVE 的 frequency 是完全独立的概念——"持续适用"→ ×1.0
 - **timing_word IGNITION 语义显式澄清（P30新增·ISSUE-4）**：IGNITION（起动效果）无触发时机词（文本不含"时"/"场合"）。timing_word_multiplier 强制 ×1.0——起动效果无"miss timing"风险，也无 IF/WHEN 的语义二元性。此规则在 §3.3 timing_word 体系中已隐含正确（未匹配到 IF/WHEN → 默认 ×1.0），此处做显式声明以消除歧义
-  - 永续魔法/永续陷阱/场地魔法/装备魔法/反击陷阱不在此列（可留在场上或持续影响）
+  - 永续魔法/永续陷阱/场地魔法/装备魔法不在此列（可留在场上或持续影响）；反击陷阱除外（补设计2026-08-15：发动后送墓，归 ONE_TIME_USE）
 - **HARD_OPT_DUEL**：效果价值 × 1.0（只有1次，但价值不变）
 - **RESOURCE_BOUNDED**（新增）：效果价值 × (1.0 + 0.3 × (max_uses - 1))，上限 ×2.0。代破 max_uses=2→×1.3，3→×1.6，4+→×2.0
 

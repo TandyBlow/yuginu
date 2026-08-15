@@ -154,3 +154,14 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **裁决（用户拍板）**：效果级字段全部原子化——每效果组一个 `EFFECT_HEAD` 原子（`is_meta=True` 不进动作聚合），`declaration_payload` 装效果级字段结构体（字段名不变）；`atomize_effect` 返回单一平铺原子列表（声明原子 effect_id=0 排最前，其后每效果组 = `EFFECT_HEAD` + 粒度原子）；`card.effect_meta` 字段删除，消费方经 `effect_heads(card,row)` 读组元数据。
 - **落地**：`parser/text_parser/_core.py`（fold 改 + `_head_atom.py`/`_freq_decl.py` 拆分，§5 200行内）；`model/card/_effect_access.py`（`iter_effect_groups` 改扫 EFFECT_HEAD 切组，签名不变）；62 消费文件 `card.effect_meta[ROW_MAIN]` → `effect_heads(card,ROW_MAIN)`；删 `_dataclass_card.py` 的 `effect_meta` 字段。
 - **验证**：refactor_equiv check 零漂移（80卡/36探针/2772调用）；150 卡结构不变量 0 异常（行首 head/无孤儿原子/id 对齐/trigger 去归一化一致/SUMMON_RULE 整组剔除）；40 卡五维打分 0 崩；sync_check 6/6。
+
+## 小样本审计补设计（2026-08-15）
+
+> 用户对原子化产出逐卡审计，发现 4 类疑点。经框架分类：2 真 bug（Type 2）+ 2 框架留白（Type 3，用户批准补设计）+ 1 误判撤回。
+
+- **cost 提取缺口（Type 2，已修）**：框架 §3.2.2 定义 COST_TRIBUTE/DISCARD/SEND_TO_GY（parser.md:176-189 句式），但 `cost_extractor/_core.py` pattern 不覆盖宾语前置（"把这张卡以外的...1只「恶魔」怪兽解放"）、自指无数量（"把这张卡从手卡丢弃"）、混合源（"手卡·场上"）；且 `_patterns_data_a.py:50` preamble 越权剥离真实 cost（增殖的G 整句被删）。修：`_core.py` 加 3 个 pattern + 删 preamble。600 卡样本零双计（熔岩魔神 INHERENT_SUMMON 路径未误加 COST_TRIBUTE）。
+- **is_mandatory 补设计（Type 3，已批）**：P52-FIX-9 只认"可以"为选发标记，OCG 标准选发措辞"才能发动"被漏→大量"...才能发动"触发效果误判必发（×1.1 高估）。补设计：`is_mandatory`/`legacy_is_mandatory` 把"才能发动"加入选发标记。
+- **召唤之际补设计（Type 3，已批）+ 守卫误用（Type 2）**：框架附录A 只定义"特殊召唤之际"→ON_SPECIAL_SUMMON_ATTEMPT；泛用"召唤·反转召唤·特殊召唤之际"（神之宣告 bullet② 家族）无枚举→落 IGNITION。补设计：新增 `ON_SUMMON_ATTEMPT`（全三态，timing_window=0.15，ss=2）。伴生 Type 2：`rules_event_a.py:112` 的 `'才能发动' not in text` 守卫挡掉"之际才能发动"标准反击措辞（23 卡）→ 移除守卫。
+- **反击陷阱频率补设计（Type 3，已批）**：`frequency.py` 注释称"反击陷阱发动后留在场上"——OCG 错误（反击陷阱与通常陷阱一样送墓）→ 无频率句反击陷阱落 NO_RESTRICTION ×2.0 高估。补设计：反击陷阱归 ONE_TIME_USE ×1.0。
+- **撤回**：强欲之壶/死者苏生 无频率句却得 ONE_TIME_USE ×1.0 —— 框架 icp.md:5262 明文"魔陷天然一次性"，非 bug，撤回误判。
+- **文档**：parser.md §2.4/附录A/P52-FIX-9、icp.md §3.3/§2.5/is_mandatory 注释 全部同步；sync_check 需重跑确认 6/6。

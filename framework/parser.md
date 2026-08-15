@@ -491,6 +491,7 @@ Effect {
 | ON_LINK_SUMMON | "链接召唤成功时/场合" | **链接召唤作为触发条件**（P17修复）：链接召唤需要任意怪兽凑齐LINK值，门槛最低。触发概率 = ON_SPECIAL_SUMMON 概率 × 0.55（链接召唤门槛最低：不需调整/魔法/同等级）。spell_speed=1（默认仅在己方回合触发），若 D 中存在可在对方回合链接召唤的卡（如"I:P伪装舞会莱娜"类效果）→ spell_speed=2。**自身约束区分（P18修复）**：若文本为"这张卡连接召唤的场合"（自身召唤触发），timing_window_multiplier 额外 ×0.65（必须此卡自身被链接召唤，而非场上任意链接召唤）。泛用链接触发（如"怪兽链接召唤成功时"）不适用此折扣。区分正则：含"这张卡"+"链接/连接召唤"= 自身约束；不含= 泛用触发 |
 | ON_RITUAL_SUMMON | "仪式召唤成功时/场合" | **仪式召唤作为触发条件**（P17修复）：仪式召唤需要仪式魔法+素材。触发概率 = ON_SPECIAL_SUMMON 概率 × 0.30（仪式召唤额外门槛最高：需特定仪式魔法+凑齐素材等级）。spell_speed=1（默认仅在己方回合触发）。**自身约束区分（P18修复）**：同 ON_SYNCHRO_SUMMON 规则 |
 | ON_SPECIAL_SUMMON_ATTEMPT | "对方只把怪兽1只特殊召唤之际" / "对方特殊召唤之际" / "怪兽特殊召唤之际" | **召唤之际（召唤无效窗口）**：比 ON_SPECIAL_SUMMON（召唤成功时）更窄的窗口，在召唤行为正在发生但尚未成功时发动。类似于反击陷阱的"发动之际"窗口。timing_window_multiplier = 0.10（极窄窗口，仅次于伤害计算时的 0.15）。默认 spell_speed=2（只能在召唤发生过程中响应，通常发生在对方回合）。详见 §3.3 时机窗口乘数表 |
+| ON_SUMMON_ATTEMPT | "召唤·反转召唤·特殊召唤之际" / "召唤之际" / "灵摆召唤之际" | **泛用召唤之际（全三态召唤无效窗口，补设计2026-08-15）**：覆盖通常/反转/特殊召唤三种召唤尝试窗口，比 ON_SPECIAL_SUMMON_ATTEMPT（仅特殊召唤）宽——含通常召唤尝试（己方回合也可反制通召）。timing_window_multiplier = 0.15。默认 spell_speed=2。判定：纯"特殊召唤之际"（非"召唤·…·"复合）→ ON_SPECIAL_SUMMON_ATTEMPT；含通常/反转召唤的复合"之际"→ ON_SUMMON_ATTEMPT |
 | ON_SENT_TO_GY | "被送去墓地时/场合" | 从场上 |
 | ON_DESTROYED | "被破坏时/场合" | 区分战斗破坏和效果破坏 |
 | ON_BATTLE_DESTROYED | "被战斗破坏时/场合" | |
@@ -757,6 +758,7 @@ PASSIVE_META_GRANT的spell_speed=0（不进入连锁），timing_window=1.0（�
 | ON_FLIP_SUMMON |  | 见正文 |
 | ON_FLIP |  | 见正文 |
 | ON_SPECIAL_SUMMON_ATTEMPT |  | 见正文 |
+| ON_SUMMON_ATTEMPT |  | 见正文 |
 | ON_DESTROYED |  | 见正文 |
 | ON_BATTLE_DESTROYED |  | 见正文 |
 | ON_EFFECT_DESTROYED |  | 见正文 |
@@ -2125,7 +2127,7 @@ def detect_shared_opt_effects(card):
 - is_mandatory = False → 效果可选发动，触发概率 = 0.9（默认玩家会在有利时发动），受 timing_word 惩罚（WHEN × 0.85）
 - 在 TI 匹配（§5.2）中，is_mandatory = True 的原子触发概率 = 1.0；False 的原子 = 0.8
 
-**P52-FIX-9·旧卡文本is_mandatory判定修正**：对于通过LegacyFallbackParser（见下方）解析的旧卡文本IGNITION效果，默认`is_mandatory=False`（可选发动）。规则依据：OCG起动效果本质上是玩家选择是否发动的——旧卡文本使用陈述句（"给与对方500分伤害"而非"可以给与"）是措辞惯例，不代表该效果必发。仅当触发条件为ON_*（被动触发事件）且文本无"可以"时默认`is_mandatory=True`。判定流程：(1) 若文本含"可以"→is_mandatory=False；(2) 若文本不含"可以"且trigger_condition∈{IGNITION, CONDITIONAL_IGNITION_*}→is_mandatory=False（P52修正）；(3) 若文本不含"可以"且trigger_condition∈{ON_*}→is_mandatory=True（被动触发无"可以"关键词=必发）。此修正消除旧卡~2%的mandatory_mult高估
+**P52-FIX-9·旧卡文本is_mandatory判定修正**：对于通过LegacyFallbackParser（见下方）解析的旧卡文本IGNITION效果，默认`is_mandatory=False`（可选发动）。规则依据：OCG起动效果本质上是玩家选择是否发动的——旧卡文本使用陈述句（"给与对方500分伤害"而非"可以给与"）是措辞惯例，不代表该效果必发。仅当触发条件为ON_*（被动触发事件）且文本无"可以"时默认`is_mandatory=True`。判定流程：(1) 若文本含"可以"或"才能发动"→is_mandatory=False；(2) 若文本不含"可以"/"才能发动"且trigger_condition∈{IGNITION, CONDITIONAL_IGNITION_*}→is_mandatory=False（P52修正）；(3) 若文本不含"可以"/"才能发动"且trigger_condition∈{ON_*}→is_mandatory=True（被动触发无选发词=必发）。**补设计2026-08-15**："才能发动"（OCG标准选发措辞，如"召唤成功的场合才能发动"）加入选发标记——原规则只认"可以"，把大量"...才能发动"的选发触发效果误判为必发。此修正消除旧卡~2%的mandatory_mult高估
 
 #### 2.6.1 效果文本照应词指代链解析（Anaphoric Reference Resolution·P54新增·ARCH-3）
 
@@ -2788,6 +2790,11 @@ def legacy_fallback_parse(effect_text, C):
         → ON_SPECIAL_SUMMON_ATTEMPT
 中文: 怪兽(把)?特殊召唤之际
         → ON_SPECIAL_SUMMON_ATTEMPT
+# === 泛用召唤之际（全三态，补设计2026-08-15） ===
+中文: 召唤·反转召唤·特殊召唤之际
+        → ON_SUMMON_ATTEMPT
+中文: 召唤·特殊召唤之际 / 召唤之际 / 反转召唤之际 / 灵摆召唤之际
+        → ON_SUMMON_ATTEMPT
 
 # === 召唤无效（NEGATE_SUMMON） ===
 中文: 那次特殊召唤无效(，|。)那只怪兽破坏
