@@ -2,10 +2,8 @@
 
 from database.card_db import TYPE_SPELL
 from utils import clamp
-from model.card import effect_heads
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups_full
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups_full, meta_value
 from database.card_db import TYPE_RITUAL
-import re
 
 from .tribute import tribute_accessibility_dual_channel
 
@@ -110,10 +108,10 @@ def ritual_source_restriction_multiplier(card: Card) -> float:
     """
     if not (card.ctype & TYPE_RITUAL):
         return 1.0
+    # Step A-5: "只有场上"/"只用自己场上" 由 parser 发 RITUAL_MATERIAL_SOURCE_RESTRICTION 原子
     has_field_only = any(
-        "只有场上" in (m.condition_text + m.effect_text) or
-        re.search(r"只用自己场上", (m.condition_text + m.effect_text))
-        for m in effect_heads(card, ROW_MAIN)
+        meta_value(full, 'RITUAL_MATERIAL_SOURCE_RESTRICTION', False)
+        for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
     )
     if has_field_only:
         return 0.85  # spec: ISD额外×0.85

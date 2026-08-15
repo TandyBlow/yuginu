@@ -157,6 +157,6 @@ def atomize_effect(card: Card, text: str,
         head.effect_id = eff.id
         head.seq = -1  # 组头标记（seq 打分期零消费）
         flat.append(head)
-        flat.extend(build_metadata_atoms(eff))  # 元数据原子（effect_id 已在构造时设置）
+        flat.extend(build_metadata_atoms(eff, card))  # 元数据原子（effect_id 已在构造时设置）
         flat.extend(eff.atoms)
     return flat

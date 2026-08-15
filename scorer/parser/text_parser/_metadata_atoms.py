@@ -8,6 +8,7 @@
 from model.card import AtomEffect, EffectMeta
 
 from ._condition_class import classify_condition_class
+from ._semantic_atoms import detect_semantic_atoms
 
 
 def _meta_atom(type_: str, payload, eff_id: int, seq: int) -> AtomEffect:
@@ -35,10 +36,11 @@ def _is_default(v) -> bool:
     return False
 
 
-def build_metadata_atoms(eff: EffectMeta) -> list[AtomEffect]:
+def build_metadata_atoms(eff: EffectMeta, card=None) -> list[AtomEffect]:
     """把效果级字段折叠成语义原子序列（每非默认字段一个，is_meta，effect_id=eff.id）。
 
     seq 从 0 起自增；触发去归一化已由 TRIGGER 原子承担（头 payload 不再依赖）。
+    card 供 Step A-5 语义原子按卡类型门控（仅仪式怪兽发 RITUAL_MATERIAL_SOURCE_RESTRICTION）。
     """
     atoms: list[AtomEffect] = []
     i = 0
@@ -99,4 +101,6 @@ def build_metadata_atoms(eff: EffectMeta) -> list[AtomEffect]:
     cc = classify_condition_class(eff.condition_text)  # Step A: COND→timing 折扣语义
     if cc is not None:
         a("CONDITION_CLASS", cc)
+    for _type, _payload in detect_semantic_atoms(eff, card):  # Step A-5: 其余声明原子
+        a(_type, _payload)
     return atoms
