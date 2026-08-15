@@ -212,6 +212,7 @@ class AtomType(Enum):
     EQUIPMENT_CAP = auto()
     MATERIAL_REQUIREMENT = auto()  # 素材要求（payload=MaterialRequirement，供 ISD/SYN/ACC 显式消费）
     META_ATK_AURA_VALUE = auto()   # 攻守光环数值（icp/_meta_value META_ATK_DEF_AURA 读 cdesc）
+    FIELD_PRESENCE_REQUIREMENT = auto()  # 场上条件要求（acc/_cond_table §4.3/§4.3.1，卡级声明）
 
     # === Phase B 枚举对齐（2026-08-01）：代码发出的原子类型未入枚举，逐一补入 ===
     # 封锁/自肃原子（LOCK 提取器 _lock.py 发出的字符串类型）
