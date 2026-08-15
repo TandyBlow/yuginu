@@ -7,9 +7,8 @@ from probability_tables import ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import effect_heads
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups_full, meta_value
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups_full, meta_value, declaration_payload
 from utils import clamp
-import re
 
 def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -> float:
     """P56-FIX-6: 基于D中符合条件的怪兽密度对specificity做动态修正（spec §4.1.2）。
@@ -108,52 +107,22 @@ def _apply_dynamic_specificity(spec: float, mat, card: Card, deck: List[Card]) -
 
 def _detect_implicit_zone_condition(card: Card) -> Tuple[Optional[str], bool]:
     """
-    §4.1.3: 检测隐式发动条件（P20修复·§4.1.3·spec lines 9002-9007）
-    检查魔法/陷阱卡的效果文本，推断是否隐含区域条件：
-    - 若效果的前段操作指定了特定区域（如"灵摆区域"、"主要怪兽区域"等）
-    - 且操作是破坏/去除/弹回
-    - 且无显式"才能发动"条件
-    → 推断隐式条件："该区域至少需要1张卡"
+    §4.1.3: 隐式发动条件（P20修复·§4.1.3·spec lines 9002-9007）
+    读 IMPLICIT_ZONE_OPERATION 声明原子（parser 按 cdesc 扫描发射，替代原文 cdesc 读）。
+    ON_ACTIVATION_CONDITIONAL 门控保留消费端（声明提取先于效果分段，parser 不判）。
 
     返回值: (zone_name, has_all)
         zone_name: ZONE_OCCUPANCY_PROBS中的区域键名，None表示无隐式条件
         has_all: 是否含"全部"关键词（加强隐式条件）
     """
-    et = card.cdesc or ''
     # 如果已有显式条件（ON_ACTIVATION_CONDITIONAL），无需重复检测
     for m in effect_heads(card, ROW_MAIN):
         if m.trigger_condition == TriggerCondition.ON_ACTIVATION_CONDITIONAL:
             return (None, False)
-    # 检测模式：区域 + 破坏/去除/弹回
-    # ordered: 更具体的模式优先（如"双方场上"在"场上"之前）
-    zone_patterns: List[Tuple[str, str]] = [
-        (r'灵摆区域', 'PENDULUM_ZONE'),
-        (r'魔法与陷阱区域', 'SPELL_TRAP_ZONE'),
-        (r'魔法陷阱区域', 'SPELL_TRAP_ZONE'),
-        (r'主要怪兽区域', 'FIELD_MONSTER'),
-        (r'怪兽区域', 'FIELD_MONSTER'),
-        (r'双方场上', 'BOTH_FIELD_MONSTER'),
-        (r'场上(?!的这张卡)', 'FIELD'),
-    ]
-    operation_patterns = [
-        r'破坏',
-        r'除外',
-        r'弹回',
-        r'回到手卡',
-        r'回到卡组',
-        r'送去墓地',
-    ]
-    for zone_re, zone_name in zone_patterns:
-        if not re.search(zone_re, et):
-            continue
-        for op in operation_patterns:
-            if re.search(op, et):
-                # 检查是否已有"才能发动"条件覆盖
-                if re.search(r'的场合才能发动|才能发动', et):
-                    return (None, False)
-                has_all = bool(re.search(r'全部', et))
-                return (zone_name, has_all)
-    return (None, False)
+    payload = declaration_payload(card, 'IMPLICIT_ZONE_OPERATION')
+    if payload is None:
+        return (None, False)
+    return (payload['zone'], payload['has_all'])
 
 
 def tribute_ease(card: Card, deck: List[Card]) -> float:

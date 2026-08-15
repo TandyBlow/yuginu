@@ -16,6 +16,32 @@ _BROAD_UR_PATTERN = re.compile(
     r'不能(?:作为|当作)(?:[^。①②③④⑤⑥⑦⑧⑨⑩\n]{0,20}?)'
     r'(?:同调|融合|超量|链接|连接|XYZ|仪式)[^。①②③④⑤⑥⑦⑧⑨⑩\n]*素材')
 
+# Step A-5g: 隐式区域条件（acc/_isd_small_b._detect_implicit_zone_condition 同款）
+_IZ_ZONE_PATTERNS = [
+    (r'灵摆区域', 'PENDULUM_ZONE'),
+    (r'魔法与陷阱区域', 'SPELL_TRAP_ZONE'),
+    (r'魔法陷阱区域', 'SPELL_TRAP_ZONE'),
+    (r'主要怪兽区域', 'FIELD_MONSTER'),
+    (r'怪兽区域', 'FIELD_MONSTER'),
+    (r'双方场上', 'BOTH_FIELD_MONSTER'),
+    (r'场上(?!的这张卡)', 'FIELD'),
+]
+_IZ_OP_PATTERNS = [r'破坏', r'除外', r'弹回', r'回到手卡', r'回到卡组', r'送去墓地']
+
+
+def _implicit_zone_payload(cdesc: str):
+    """复刻 _detect_implicit_zone_condition 的 cdesc 扫描（不含 ON_ACTIVATION_CONDITIONAL
+    门控——声明提取先于效果分段，门控留消费端）。返回 {"zone","has_all"} 或 None。"""
+    for _zre, _zname in _IZ_ZONE_PATTERNS:
+        if not re.search(_zre, cdesc):
+            continue
+        for _op in _IZ_OP_PATTERNS:
+            if re.search(_op, cdesc):
+                if re.search(r'的场合才能发动|才能发动', cdesc):
+                    return None
+                return {"zone": _zname, "has_all": bool(re.search(r'全部', cdesc))}
+    return None
+
 
 def extract_declaration_atoms(card) -> list:
     """从卡面文本提取卡级规则声明，返回 Card 级声明原子（declaration_atoms）。
@@ -235,6 +261,11 @@ def extract_declaration_atoms(card) -> list:
     # row1 USE_RESTRICTION 效果一一对应。payload=UseRestriction(全文+duration)。
     for _ur in _extract_use_restrictions(card):
         atoms.append(AtomEffect(type="USE_RESTRICTION", declaration_payload=_ur))
+
+    # Step A-5g: 隐式区域条件（acc/_isd_small_b.py:109 同款，framework acc.md §4.1.3）
+    _iz = _implicit_zone_payload(card.cdesc or '')
+    if _iz is not None:
+        atoms.append(AtomEffect(type="IMPLICIT_ZONE_OPERATION", declaration_payload=_iz))
 
     # 分类标签盖章：声明原子统一 category="declaration"
     for a in atoms:

@@ -12,6 +12,27 @@ from model.card import TriggerCondition
 _RITUAL_FIELD_ONLY_RE = re.compile(r"只用自己场上")
 _SELF_EXILE_END_PHASE_RE = re.compile(r'(?:这张卡|此卡).*(?:的回合).{0,10}(?:发动).*(?:这张卡|此卡).*(?:除外)')
 
+# Step A-5g(b): OPPONENT_CHOOSES 效果的对方区域关键词（icp/_effect_icp_mult_helpers 同款）
+_OPP_ZONE_KEYWORDS = {
+    '额外卡组': 'OPPONENT_EXTRA_DECK',
+    '场上': 'OPPONENT_FIELD',
+    '手卡': 'OPPONENT_HAND',
+    '墓地': 'OPPONENT_GY',
+}
+
+
+def detect_opponent_zone_set(eff, card):
+    """OPPONENT_CHOOSES 效果的对方区域集合（icp/_effect_icp_mult_helpers 自选折扣用）。
+
+    复刻 zone_keywords 子串扫描 + '必须' 前50字符判定（condition+effect 无空格拼接）。
+    仅 target_selection='OPPONENT_CHOOSES' 效果发射（apply_target_selection 先于本钩子）。
+    """
+    if not any(a.target_selection == 'OPPONENT_CHOOSES' for a in eff.atoms):
+        return None
+    _text = eff.condition_text + eff.effect_text
+    _zones = [pref for kw, pref in _OPP_ZONE_KEYWORDS.items() if kw in _text]
+    return {"zones": _zones, "is_mandatory": '必须' in _text[:50]}
+
 
 def detect_ritual_material_source_restriction(eff, card):
     """仪式素材来源仅场上（isd_extensions/ritual.py:114 同款；仅仪式怪兽卡发射）。"""
@@ -84,4 +105,7 @@ def detect_semantic_atoms(eff, card):
     _r = detect_mentions_card_name(eff, card)
     if _r:
         atoms.append(("MENTIONS_CARD_NAME", _r))
+    _r = detect_opponent_zone_set(eff, card)
+    if _r:
+        atoms.append(("IMPLICIT_ZONE_OPERATION", _r))
     return atoms

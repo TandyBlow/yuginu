@@ -45,31 +45,21 @@ def _apply_cond_timing_discount(full, atoms):
         atom.timing_window_multiplier *= cond_timing_discount
 
 
-def _compute_opponent_self_select(meta, atoms):
+def _compute_opponent_self_select(full, atoms):
     """P44-GAP-3A/B/C: opponent_self_select_discount — 对方自选去除打折。
 
     P44-GAP-3C增强: 多区域OR选择时按对手偏好重新加权（§3.4.1.1）。
     返回 (self_select_discount, opponent_self_select)。
-    Step A: 对方自选检测由 parser 算好进原子 target_selection 字段（禁读原文正则）；
-    区域/强制细分（zones/is_mandatory）仍读原文（4b 迁）。
+    Step A: 对方自选检测由 parser 算好进原子 target_selection 字段；Step A-5g(b):
+    zones/is_mandatory 由 parser 算好进 IMPLICIT_ZONE_OPERATION 原子（禁读原文文本）。
     """
-    all_text = meta.condition_text + meta.effect_text
     opponent_self_select = any(
         a.target_selection == "OPPONENT_CHOOSES" for a in atoms
     )
     if opponent_self_select:
-        # P44-GAP-3C: 从文本中检测涉及的区域，按对手偏好加权
-        zone_keywords = {
-            '额外卡组': 'OPPONENT_EXTRA_DECK',
-            '场上': 'OPPONENT_FIELD',
-            '手卡': 'OPPONENT_HAND',
-            '墓地': 'OPPONENT_GY',
-        }
-        detected_zones = [
-            pref_key for kw, pref_key in zone_keywords.items()
-            if kw in all_text
-        ]
-        is_mandatory = '必须' in all_text[:50]
+        oz = meta_value(full, 'IMPLICIT_ZONE_OPERATION', None)
+        detected_zones = oz['zones'] if oz is not None else []
+        is_mandatory = oz['is_mandatory'] if oz is not None else False
         self_select_discount = compute_self_select_discount(
             N_cards=1, zones=detected_zones, is_mandatory=is_mandatory
         )
