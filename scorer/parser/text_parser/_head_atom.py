@@ -66,6 +66,11 @@ def _build_trigger_atom(eff: EffectMeta) -> AtomEffect:
             trigger_constraint=eff._trigger_constraint,
             trigger_subject=eff._trigger_subject,
             on_targeted_sub_type=eff._on_targeted_sub_type,
+            # Step A: 文本启发式字段（_trigger_heuristics 填槽）
+            on_destroyed_combine_effect_battle=eff._on_destroyed_combine_effect_battle,
+            float_leave_key=eff._float_leave_key,
+            main_phase_scope=eff._main_phase_scope,
+            chain_link_above=eff._chain_link_above,
         ),
     )
 

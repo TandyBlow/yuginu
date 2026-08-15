@@ -13,6 +13,7 @@ from model.card import (
 from probability_tables import FREQUENCY
 
 from ._head_atom import _build_trigger_atom, _replace_effect
+from ._trigger_heuristics import apply_trigger_heuristics
 
 
 def finalize_effect_atoms(
@@ -46,6 +47,7 @@ def finalize_effect_atoms(
 
     new_effects = []
     for eff in effects:
+        apply_trigger_heuristics(eff)  # Step A: TriggerDecl 文本启发式字段（finalize 前置）
         _freq = freq_decls.get(eff.id)
         if _freq is not None and _freq != FrequencyRestriction.NO_RESTRICTION:
             shared_ids: list[int] = []

@@ -12,7 +12,7 @@ from model.card import (
 from database.card_db import TYPE_LINK
 from probability_tables import (
     TIMING_WINDOW, PROACTIVE_TRIGGERS, DEFAULT_PROACTIVE_CORRECTION, TRIGGER_CONSTRAINT,
-    FLOAT_TRIGGER_PROB, FLOAT_TEXT_PATTERNS,
+    FLOAT_TRIGGER_PROB,
 )
 from utils import clamp
 
@@ -21,20 +21,21 @@ def _get_timing_window(meta, card: Card) -> float:
     """时机窗口乘数"""
     tc = get_trigger_condition(meta)
     tc_str = tc.name if hasattr(tc, 'name') else str(tc)
+    _decl = get_trigger_decl(meta)
 
     # §2.4.0.3 OR复合触发检测：ON_DESTROYED_BY_OPPONENT + 战破/效破 OR 文本
     # "被对方怪兽的攻击或者对方的效果破坏" → 两个 owner 子类型取 OR 概率
     # 1-(1-0.35)×(1-0.25)=0.513；送墓是破坏后的必然结果（AND关系），不额外乘窗口折扣
+    # Step A: OR 文本匹配由 parser 算好进 TriggerDecl.on_destroyed_combine_effect_battle
     _or_destroyed = False
     if tc_str == "ON_DESTROYED_BY_OPPONENT":
-        _full_text = (meta.condition_text or "") + " " + (meta.effect_text or "")
-        if re.search(r'被对方(?:的)?(?:怪兽的攻击|战斗).{0,20}或者.{0,20}的效果破坏', _full_text):
-            _or_destroyed = True
+        _or_destroyed = _decl.on_destroyed_combine_effect_battle
 
     # §3.2.1 I FLOATING：离场触发效果使用专属细分概率 + 被动折扣
     # 触发条件为离场类 ON_* 时，按效果文本命中的具体离场方式替换通用窗口值。
     # 设计：不动 trigger_detector 输出（避免下游枚举名断裂），仅在此处细分概率。
     # 被动折扣：遗言产出原子 ×0.75（"场合"IF 宽松→×0.85），遗言"时"×0.6（L5242-5244）。
+    # Step A: FLOAT 键值由 parser 算好进 TriggerDecl.float_leave_key，概率查表留在打分端
     _float_tcs = {
         "ON_DESTROYED", "ON_BATTLE_DESTROYED", "ON_EFFECT_DESTROYED",
         "ON_DESTROYED_BY_OPPONENT", "ON_DESTROYED_BY_OPPONENT_EFFECT",
@@ -48,32 +49,29 @@ def _get_timing_window(meta, card: Card) -> float:
     }
     _float_applied = False
     if tc_str in _float_tcs and not _or_destroyed:
-        _full = (meta.condition_text or "") + " " + (meta.effect_text or "")
-        # 但须排除"才能发动"主动效果（此时离场词是 cost 而非触发时机）
-        if '才能发动' not in _full:
-            for _pat, _float_key in FLOAT_TEXT_PATTERNS:
-                if re.search(_pat, _full):
-                    _monster_prob, _st_prob = FLOAT_TRIGGER_PROB.get(_float_key, (None, None))
-                    if _monster_prob is None:
-                        break
-                    if card.ctype & TYPE_MONSTER:
-                        _float_prob = _monster_prob
+        _float_key = _decl.float_leave_key  # 空串=无命中（parser 已排除"才能发动"主动效果）
+        if _float_key:
+            _monster_prob, _st_prob = FLOAT_TRIGGER_PROB.get(_float_key, (None, None))
+            if _monster_prob is None:
+                pass  # 旧 break 语义：未命中概率表 → 不应用 FLOAT（全库不可达）
+            else:
+                if card.ctype & TYPE_MONSTER:
+                    _float_prob = _monster_prob
+                else:
+                    _float_prob = _st_prob if _st_prob is not None else _monster_prob
+                if _float_prob is not None:
+                    base = _float_prob
+                    # 被动折扣（框架 §3.2.1 I L5300-5301）：
+                    # 场合(IF) 无卡时点 → 折扣系数 0.85（宽松被动折扣，已含被动折扣）
+                    # 时(WHEN) 卡时点风险 → ×0.6（时机）×0.75（被动）= ×0.45
+                    _tw = meta.timing_word.name if hasattr(meta.timing_word, 'name') else ''
+                    if _tw == "IF":
+                        base *= 0.85
+                    elif _tw == "WHEN":
+                        base *= 0.6 * 0.75
                     else:
-                        _float_prob = _st_prob if _st_prob is not None else _monster_prob
-                    if _float_prob is not None:
-                        base = _float_prob
-                        # 被动折扣（框架 §3.2.1 I L5300-5301）：
-                        # 场合(IF) 无卡时点 → 折扣系数 0.85（宽松被动折扣，已含被动折扣）
-                        # 时(WHEN) 卡时点风险 → ×0.6（时机）×0.75（被动）= ×0.45
-                        _tw = meta.timing_word.name if hasattr(meta.timing_word, 'name') else ''
-                        if _tw == "IF":
-                            base *= 0.85
-                        elif _tw == "WHEN":
-                            base *= 0.6 * 0.75
-                        else:
-                            base *= 0.75
-                        _float_applied = True
-                    break
+                        base *= 0.75
+                    _float_applied = True
 
     if not _float_applied:
         if _or_destroyed:
@@ -86,20 +84,20 @@ def _get_timing_window(meta, card: Card) -> float:
         if sub_tw_key in TIMING_WINDOW:
             base = TIMING_WINDOW[sub_tw_key]
     # P45-FIX: 双方主要阶段timing_window精细化——区分自己/对方/任意主要阶段
+    # Step A: 范围由 parser 算好进 TriggerDecl.main_phase_scope（BOTH/OPPONENT/OWN）
     if tc_str == "ON_MAIN_PHASE":
-        all_text = meta.condition_text + meta.effect_text
-        if re.search(r'任意.*主要阶段|双方.*主要阶段|自己[·.．]?对方.*主要阶段', all_text):
+        _scope = _decl.main_phase_scope
+        if _scope == "BOTH":
             base = 1.0  # 任意/双方主要阶段→无窗口限制
-        elif re.search(r'对方.*主要阶段', all_text) and not re.search(r'自己', all_text):
+        elif _scope == "OPPONENT":
             base = 0.5  # 仅对方主要阶段→窗口仅一半回合
-        elif re.search(r'自己.*主要阶段', all_text) and not re.search(r'对方|双方|任意', all_text):
+        elif _scope == "OWN":
             base = 0.9  # 仅自己主要阶段→窗口略窄
     # §3.3 ON_CHAIN dynamic: "连锁X以上" = 0.7 - 0.1×(X-2)，X≥2，下限0.05
     # 连锁2以上=0.7 / 连锁3以上=0.6 / 连锁4以上=0.5 / 连锁5以上=0.4
+    # Step A: 阈值由 parser 算好进 TriggerDecl.chain_link_above（默认2）
     if tc_str == "ON_CHAIN":
-        chain_num = 2  # default chain link
-        m = re.search(r'连锁(\d+)以上', meta.condition_text + meta.effect_text)
-        if m: chain_num = int(m.group(1))
+        chain_num = _decl.chain_link_above or 2
         base = max(0.05, 0.7 - 0.1 * (chain_num - 2))
     # §2.4.1/P43-ISSUE-1: CompoundTrigger复合概率直接替代标准timing_window
     # compound_timing_window = min(primary_trigger_prob, secondary_survival_prob)

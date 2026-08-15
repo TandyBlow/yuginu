@@ -72,5 +72,10 @@ class EffectMeta:
     _trigger_constraint: Optional[TriggerConstraint] = field(default=None, init=False, repr=False)
     _trigger_subject: Optional[TriggerSubject] = field(default=None, init=False, repr=False)
     _on_targeted_sub_type: str = field(default="", init=False, repr=False)
+    # 2026-08-15 Step A: 文本启发式 TriggerDecl 字段的解析期私有槽（finalize 折叠进 payload）
+    _on_destroyed_combine_effect_battle: bool = field(default=False, init=False, repr=False)
+    _float_leave_key: str = field(default="", init=False, repr=False)
+    _main_phase_scope: str = field(default="", init=False, repr=False)
+    _chain_link_above: int = field(default=0, init=False, repr=False)
     _freq_decl: Optional[FrequencyRestriction] = field(default=None, init=False, repr=False)
     _shared_opt_group_id: Optional[int] = field(default=None, init=False, repr=False)
