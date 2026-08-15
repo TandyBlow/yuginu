@@ -6,7 +6,7 @@ from model.card import get_trigger_condition
 from math import comb
 import re
 
-from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups_full, all_atoms, meta_value
 from database.card_db import TYPE_NORMAL
 from utils import clamp
 
@@ -50,9 +50,9 @@ def _db_phase1(card, opp, profile, ctx, score):
     has_sub_atom = any(a.type and (a.type.startswith("DESTROY_SUBSTITUTE")) for a in all_atoms(card, ROW_MAIN))
     if (has_sub_trigger or has_sub_atom) and profile["destroy_count"] > 0:
         remaining_uses = 2  # 默认新上场代破次数=2
-        for m in effect_heads(card, ROW_MAIN):
-            if get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE:
-                for c in m.costs:
+        for m, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+            if get_trigger_condition(full) == TriggerCondition.PASSIVE_SUBSTITUTE:
+                for c in meta_value(full, 'COSTS', []):
                     if hasattr(c, 'quantity') and c.quantity:
                         remaining_uses = max(remaining_uses, c.quantity)
         if remaining_uses >= 1:
@@ -60,8 +60,8 @@ def _db_phase1(card, opp, profile, ctx, score):
 
     # 4. 手坑检测 — C能否从手卡发动（最佳DB方式）
     has_hand_activation = any(
-        '手卡' in (m.condition_text + m.effect_text) and m.spell_speed >= 2
-        for m in effect_heads(card, ROW_MAIN)
+        '手卡' in (m.condition_text + m.effect_text) and meta_value(full, 'SPELL_SPEED', 1) >= 2
+        for m, full, _ in iter_effect_groups_full(card, ROW_MAIN)
     )
     if has_hand_activation: score += 1.5
 
@@ -90,8 +90,8 @@ def _db_phase1(card, opp, profile, ctx, score):
     found_on_destruction_compensation = False
     has_destroy_threat = profile["destroy_count"] > 0
     if has_destroy_threat:
-        for m, atoms in iter_effect_groups(card, ROW_MAIN):
-            if get_trigger_condition(m) in (
+        for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+            if get_trigger_condition(full) in (
                 TriggerCondition.ON_DESTROYED,
                 TriggerCondition.ON_EFFECT_DESTROYED,
                 TriggerCondition.ON_BATTLE_DESTROYED,
@@ -118,9 +118,9 @@ def _db_phase1(card, opp, profile, ctx, score):
         else:
             # fallback: 使用旧版简单检测（仅当对手有破坏威胁时）
             has_float = any(
-                get_trigger_condition(m).name in ('ON_DESTROYED','ON_SENT_TO_GY','ON_BANISHED','ON_TRIBUTED')
+                get_trigger_condition(full).name in ('ON_DESTROYED','ON_SENT_TO_GY','ON_BANISHED','ON_TRIBUTED')
                 and any(a.type and a.type.startswith('SS_') for a in atoms)
-                for m, atoms in iter_effect_groups(card, ROW_MAIN)
+                for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN)
             )
             if has_float: score += 0.6
     return score

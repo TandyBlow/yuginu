@@ -3,7 +3,7 @@
 from math import comb
 import re
 from model.card import effect_heads
-from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
+from model.card import Card, TriggerCondition, TargetType, ROW_MAIN, iter_effect_groups_full, all_atoms, meta_value
 from utils import clamp
 
 from .obb_loop import _obb_break_loop
@@ -24,7 +24,7 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         for o_k in opp:
             if o_k.cname == o_j.cname:
                 continue
-            for m, atoms in iter_effect_groups(o_k, ROW_MAIN):
+            for m, _, atoms in iter_effect_groups_full(o_k, ROW_MAIN):
                 full_text = m.condition_text + m.effect_text
                 for a in atoms:
                     at = a.type or ""
@@ -56,20 +56,20 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         core_scores[o_j.cname] = cs
 
     # ===== 2. 收集C的所有去除/无效原子（含scope信息）=====
-    c_removal_atoms: list[tuple[str, object, object]] = []  # (type, atom, meta)
+    c_removal_atoms: list[tuple[str, object, object]] = []  # (type, atom, full)
     c_negate_atoms: list[tuple[str, object, object]] = []
     c_has_non_target = False
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for a in atoms:
             at = a.type or ""
             if at in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "SPIN_TO_BOTTOM",
                       "BOUNCE", "BOUNCE_MASS", "TRIBUTE", "SEND_TO_GY",
                       "DESTROY_MASS", "DESTROY_MULTI",
                       "TAKE_CONTROL_FROM_OPPONENT"):
-                c_removal_atoms.append((at, a, m))
+                c_removal_atoms.append((at, a, full))
             if at.startswith("NEGATE"):
-                c_negate_atoms.append((at, a, m))
-        if m.targets_how.name == "NON_OBJECT":
+                c_negate_atoms.append((at, a, full))
+        if meta_value(full, 'TARGETS_HOW', TargetType.NOT_APPLICABLE).name == "NON_OBJECT":
             c_has_non_target = True
 
     # P44-GAP-3A: 对方自选去除检测

@@ -6,7 +6,7 @@ from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from math import comb
 import re
 
-from model.card import Card, TriggerCondition, ROW_MAIN, all_atoms
+from model.card import Card, TriggerCondition, TargetType, ROW_MAIN, all_atoms, meta_value
 from utils import clamp
 
 def _obb_break_loop(card, opp, profile, ctx, obb_score):
@@ -42,8 +42,8 @@ def _obb_break_loop(card, opp, profile, ctx, obb_score):
         # 根据免疫类型调整bypass
         c_uses_destroy = any(at == "DESTROY" for at, _, _ in c_removal_atoms)
         c_uses_target = not c_has_non_target and any(
-            m.targets_how.name == "OBJECT"
-            for _, _, m in c_removal_atoms
+            meta_value(full, 'TARGETS_HOW', TargetType.NOT_APPLICABLE).name == "OBJECT"
+            for _, _, full in c_removal_atoms
         )
         c_uses_non_target_non_destroy = c_has_non_target and any(
             at not in ("DESTROY", "DESTROY_MASS", "DESTROY_MULTI")
@@ -63,7 +63,7 @@ def _obb_break_loop(card, opp, profile, ctx, obb_score):
 
         # ===== 去除路径可行性检查 =====
         removal_feasible = False
-        for at, a, m in c_removal_atoms + c_negate_atoms:
+        for at, a, full in c_removal_atoms + c_negate_atoms:
             # 1. 检查scope卡片类型匹配
             scope_limits_monster = False
             scope_limits_spell = False
@@ -85,8 +85,8 @@ def _obb_break_loop(card, opp, profile, ctx, obb_score):
                     continue
 
             # 2. 检查触发时机（ON_OTHER_CARD_ACTIVATE不能去除未发动的怪兽）
-            if get_trigger_condition(m) is not None:
-                tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else str(get_trigger_condition(m))
+            if get_trigger_condition(full) is not None:
+                tc_name = get_trigger_condition(full).name if hasattr(get_trigger_condition(full), 'name') else str(get_trigger_condition(full))
                 if tc_name == "ON_OTHER_CARD_ACTIVATE" and o_j.ctype & TYPE_MONSTER:
                     # P52/ARCH-2: CHAIN_REFERENCE检查——若去除范围仅限"发动中的卡"
                     # （ScopeCondition.scope_type == "CHAIN_REFERENCE" value=="TRIGGERING_EFFECT"）

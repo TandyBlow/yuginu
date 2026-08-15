@@ -2,7 +2,7 @@
 
 from math import comb
 import re
-from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups_full, all_atoms, meta_value
 from database.card_db import TYPE_NORMAL
 from utils import clamp
 
@@ -73,7 +73,7 @@ def get_disruption_power(card: Card) -> float:
     - 手坑（从手卡发动）: +1.0
     """
     disrupt_value = 0.0
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for a in atoms:
             at = a.type or ""
             if at.startswith("NEGATE"):
@@ -86,7 +86,7 @@ def get_disruption_power(card: Card) -> float:
                 disrupt_value += 1.5
             if at.startswith("LOCK"):
                 disrupt_value += 1.5
-        if m.spell_speed >= 2:
+        if meta_value(full, 'SPELL_SPEED', 1) >= 2:
             disrupt_value += 0.5
         full_text = m.condition_text + m.cost_text + m.effect_text
         if "从手卡" in full_text or "手卡" in full_text[:50]:

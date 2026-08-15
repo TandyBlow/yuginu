@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition, get_trigger_decl
 
 """vul_phaseC — 由 mat.py 拆出(surgery 后切片)"""
@@ -7,14 +6,16 @@ from database.card_db import TYPE_MONSTER
 from math import comb
 import re
 
-from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups_full, all_atoms, meta_value
 from utils import clamp
 
 def _vul_phaseC1(card, opp, profile, ctx, score):
     is_ignition_only = ctx["is_ignition_only"]
     # 7. P39-6: 零自肃概率期望阈值（排除OPPONENT_ONLY正面封锁）
     has_self_lock = any(
-        lock for m in effect_heads(card, ROW_MAIN) for lock in m.self_lock if lock.scope != 'OPPONENT_ONLY'
+        lock for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
+        for lock in [a.declaration_payload for a in full if a.type == 'SELF_LOCK']
+        if lock.scope != 'OPPONENT_ONLY'
     )
     if not has_self_lock:
         score += 0.3  # 无自肃 = 更灵活，对手更难预测
@@ -50,8 +51,8 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
             stat_vul_penalty += min(0.8, (1500 - defense) / 1500)
 
         # 代破检查：有DESTROY_SUBSTITUTE原子可挡战斗破坏
-        for m, atoms in iter_effect_groups(card, ROW_MAIN):
-            if get_trigger_condition(m) == TriggerCondition.PASSIVE_SUBSTITUTE:
+        for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+            if get_trigger_condition(full) == TriggerCondition.PASSIVE_SUBSTITUTE:
                 for a in atoms:
                     if a.type and (a.type.startswith("DESTROY_SUBSTITUTE")):
                         stat_vul_penalty *= 0.3
@@ -92,8 +93,8 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
     protection_atom_prefixes = {"IMMUNE", "DESTROY_SUBSTITUTE", "TRIBUTE_SUBSTITUTE",
                                 "BATTLE_DESTROY_IMMUNE", "EFFECT_DESTROY_IMMUNE",
                                 "TARGET_IMMUNE", "UNAFFECTED", "CANNOT_BE_ATTACK"}
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        if get_trigger_condition(m) in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE):
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE):
             has_protection_atom = any(
                 a.type and (a.type.startswith("IMMUNE") or a.type.startswith("DESTROY_SUBSTITUTE")
                            or a.type in protection_atom_prefixes)
@@ -131,7 +132,7 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
                     conditional_fragility = 0.75
 
                 # 检测模式5：trigger_constraint非空（通用条件性保护检测）
-                elif get_trigger_decl(m).trigger_constraint is not None:
+                elif get_trigger_decl(full).trigger_constraint is not None:
                     protection_conditional = True
                     conditional_fragility = 0.60
 

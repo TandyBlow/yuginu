@@ -6,7 +6,7 @@ from model.card import get_trigger_condition
 from math import comb
 import re
 
-from model.card import Card, TriggerCondition, declaration_payload, ROW_MAIN, iter_effect_groups, all_atoms
+from model.card import Card, TriggerCondition, declaration_payload, ROW_MAIN, iter_effect_groups_full, all_atoms, meta_value
 from utils import clamp
 
 from ._common import _profile_opponent
@@ -22,7 +22,7 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
     departure_predictability = 1.0
 
     # 扫描C的效果，检测自身回手/送墓/除外模式
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         effect_text = getattr(m, 'effect_text', '') or ''
 
         # 模式1：结束阶段回手（灵魂怪兽/Spirit-like）
@@ -33,7 +33,7 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
             break
 
         # 模式2：自身作为cost解放（出场后自毁型）
-        if get_trigger_condition(m) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
+        if get_trigger_condition(full) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
             for a in atoms:
                 if a.type in ("DESTROY", "DESTROY_MASS"):
                     target_own = getattr(a, 'target_owner', None)
@@ -174,7 +174,7 @@ def _calc_pendulum_matchup_factor(card: Card, opp: list[Card]) -> float | None:
     has_maxx_c_like = any(
         "抽" in (m.effect_text + m.condition_text) and
         "特殊召唤" in (m.effect_text + m.condition_text)
-        for c in opp for m in effect_heads(c, ROW_MAIN) if m.spell_speed >= 2
+        for c in opp for m, full, _ in iter_effect_groups_full(c, ROW_MAIN) if meta_value(full, 'SPELL_SPEED', 1) >= 2
     )
     if has_maxx_c_like:
         factor -= 0.10  # 对手有召唤响应型手坑→额外惩罚

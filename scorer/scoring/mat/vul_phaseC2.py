@@ -7,7 +7,7 @@ from database.card_db import TYPE_TRAP
 from math import comb
 import re
 
-from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups_full
 from database.card_db import TYPE_COUNTER, TYPE_CONTINUOUS
 from utils import clamp
 
@@ -64,7 +64,7 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
         backrow_threat = 0.0
         deck_size = max(len(opp), 40)
         for o_card in opp:
-            for o_m, o_atoms in iter_effect_groups(o_card, ROW_MAIN):
+            for o_m, _, o_atoms in iter_effect_groups_full(o_card, ROW_MAIN):
                 for o_a in o_atoms:
                     if not o_a.type:
                         continue

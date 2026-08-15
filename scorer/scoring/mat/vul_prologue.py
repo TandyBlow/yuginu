@@ -7,7 +7,7 @@ from database.card_db import TYPE_MONSTER, TYPE_PENDULUM
 from math import comb
 import re
 
-from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups_full, all_atoms, meta_value
 from utils import clamp
 
 from ._common import _profile_opponent
@@ -33,7 +33,7 @@ def _vul_prologue(card, opp, profile, ctx, score):
         # 对手有"增殖的G"类手坑→灵摆召唤更危险
         has_maxx_c_like = any(
             "抽" in (m.effect_text + m.condition_text) and "特殊召唤" in (m.effect_text + m.condition_text)
-            for c in opp for m in effect_heads(c, ROW_MAIN) if m.spell_speed >= 2
+            for c in opp for m, full, _ in iter_effect_groups_full(c, ROW_MAIN) if meta_value(full, 'SPELL_SPEED', 1) >= 2
         )
         if has_maxx_c_like:
             score -= 1.5  # 灵摆一次性铺场→对手抽更多
@@ -42,19 +42,19 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 触发∈{被破坏/送墓/除外/解放} + 产出正面价值(特召/检索/抽卡等) + 自身低ATK/DEF → 设计性脆弱
     # P49-FIX-7扩展：GY-watcher模式（activation_source=GY + 非自身主语触发）也属于designed_floater
     is_designed_floater = False
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else str(get_trigger_condition(m))
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        tc_name = get_trigger_condition(full).name if hasattr(get_trigger_condition(full), 'name') else str(get_trigger_condition(full))
         floater_triggers = {"ON_DESTROYED", "ON_EFFECT_DESTROYED", "ON_BATTLE_DESTROYED",
                            "ON_SENT_TO_GY", "ON_BANISHED", "ON_TRIBUTED"}
         # P49-FIX-7: 检查标准离场触发 或 GY-watcher模式（非自身主语触发+GY发动源+SELF_IN_GY约束）
         gy_watcher_triggers = {"ON_BATTLE_DESTROYED_MONSTER_ALL",
                                "ON_BATTLE_DESTROYED_ARCHETYPE_MONSTER"}
         is_gy_watcher_trigger = (
-            m.activation_source == 'GY'
+            meta_value(full, 'ACTIVATION_SOURCE', None) == 'GY'
             and tc_name in gy_watcher_triggers
-            and get_trigger_decl(m).trigger_constraint is not None
-            and ('SELF_IN_GY' in str(get_trigger_decl(m).trigger_constraint)
-                 or 'GY' in str(get_trigger_decl(m).trigger_constraint))
+            and get_trigger_decl(full).trigger_constraint is not None
+            and ('SELF_IN_GY' in str(get_trigger_decl(full).trigger_constraint)
+                 or 'GY' in str(get_trigger_decl(full).trigger_constraint))
         )
         if tc_name in floater_triggers or is_gy_watcher_trigger:
             positive_atoms = {"SS_FROM_DECK", "SS_FROM_GY", "SS_FROM_BANISH", "SS_SELF_FROM_GY",
@@ -99,14 +99,14 @@ def _vul_prologue(card, opp, profile, ctx, score):
     has_self_destruct_on_summon = False
     self_destruct_is_mandatory = False
     self_destruct_has_grave_outlet = False
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        if get_trigger_condition(m) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
+    for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) in (TriggerCondition.ON_SUMMON, TriggerCondition.ON_NORMAL_SUMMON):
             for a in atoms:
                 if a.type in ("DESTROY", "DESTROY_MASS"):
                     target_own = getattr(a, 'target_owner', None)
                     if target_own == 'OWN':
                         has_self_destruct_on_summon = True
-                        self_destruct_is_mandatory = m.is_mandatory
+                        self_destruct_is_mandatory = bool(meta_value(full, 'MANDATORY', False))
                         break
             if has_self_destruct_on_summon:
                 break
@@ -126,12 +126,12 @@ def _vul_prologue(card, opp, profile, ctx, score):
     # 仅考虑triggered_passive=False（真正的永续效果），排除"一次性触发→持续生效"复合模式
     effective_atk = card.catk
     if card.ctype & TYPE_MONSTER and not is_ignition_only:
-        for m, atoms in iter_effect_groups(card, ROW_MAIN):
-            if get_trigger_condition(m) in (
+        for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+            if get_trigger_condition(full) in (
                 TriggerCondition.PASSIVE,
                 TriggerCondition.PASSIVE_SUBSTITUTE,
                 TriggerCondition.PASSIVE_META_GRANT,
-            ) and not m.triggered_passive:
+            ) and not meta_value(full, 'TRIGGERED_PASSIVE', False):
                 for a in atoms:
                     if a.type and a.type == "ATK_GAIN_WHILE_ON_FIELD":
                         # AtomEffect 无 value 属性(仅 base_value/quantity)，

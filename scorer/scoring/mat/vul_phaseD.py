@@ -7,7 +7,7 @@ from database.card_db import TYPE_MONSTER
 from math import comb
 import re
 
-from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups, all_atoms
+from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups_full, all_atoms, meta_value
 from database.card_db import TYPE_TOKEN, TYPE_LINK
 from utils import clamp
 
@@ -42,9 +42,9 @@ def _vul_phaseD(card, opp, profile, ctx, score):
     # 条件：activation_source=GY + 非自身主语触发 + 战斗/破坏/送墓事件 + ATK<1500
     is_gy_watcher = False
     if is_designed_floater:
-        for m in effect_heads(card, ROW_MAIN):
-            if m.activation_source == 'GY':
-                tc_name = get_trigger_condition(m).name if hasattr(get_trigger_condition(m), 'name') else str(get_trigger_condition(m))
+        for m, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+            if meta_value(full, 'ACTIVATION_SOURCE', None) == 'GY':
+                tc_name = get_trigger_condition(full).name if hasattr(get_trigger_condition(full), 'name') else str(get_trigger_condition(full))
                 # 非自身主语触发：触发事件的主体不是C自身
                 non_self_triggers = {
                     "ON_BATTLE_DESTROYED_MONSTER_ALL",
@@ -54,8 +54,8 @@ def _vul_phaseD(card, opp, profile, ctx, score):
                 if tc_name in non_self_triggers:
                     # 检查trigger_constraint含SELF_IN_GY（墓地监视模式）
                     has_self_in_gy = False
-                    if get_trigger_decl(m).trigger_constraint is not None:
-                        tc_str = get_trigger_decl(m).trigger_constraint.name if hasattr(get_trigger_decl(m).trigger_constraint, 'name') else str(get_trigger_decl(m).trigger_constraint)
+                    if get_trigger_decl(full).trigger_constraint is not None:
+                        tc_str = get_trigger_decl(full).trigger_constraint.name if hasattr(get_trigger_decl(full).trigger_constraint, 'name') else str(get_trigger_decl(full).trigger_constraint)
                         if 'SELF_IN_GY' in tc_str or 'GY' in tc_str:
                             has_self_in_gy = True
                     if has_self_in_gy or any('墓地' in (m2.condition_text + m2.effect_text) for m2 in effect_heads(card, ROW_MAIN)):
@@ -107,13 +107,13 @@ def _vul_phaseD(card, opp, profile, ctx, score):
         # 对手可通过去除与C共链接的怪兽来间接解除C的连接状态保护
         # 共链接破坏威胁 = 对手有去除能力 × 单点故障权重 × P(连接时保护有价值)
         protection_depends_on_link = False
-        for m, atoms in iter_effect_groups(card, ROW_MAIN):
+        for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
             # 检测保护效果是否依赖连接状态（效果文本中的"连接状态"+保护关键词）
             if re.search(r'连接状态', m.effect_text) and re.search(r'(?:不会|不被)(?:战斗|效果|成为)', m.effect_text):
                 protection_depends_on_link = True
                 break
             # 补充检测：PASSIVE效果的IMMUNE原子且效果提及连接状态
-            if get_trigger_condition(m) == TriggerCondition.PASSIVE and not m.triggered_passive:
+            if get_trigger_condition(full) == TriggerCondition.PASSIVE and not meta_value(full, 'TRIGGERED_PASSIVE', False):
                 for atom in atoms:
                     if atom.type and "IMMUNE" in atom.type and '连接' in m.effect_text:
                         protection_depends_on_link = True

@@ -3,8 +3,7 @@
 from database.card_db import TYPE_MONSTER, TYPE_SPELL, TYPE_TRAP
 from math import comb
 import re
-from model.card import effect_heads
-from model.card import Card, TriggerCondition, ROW_MAIN, all_atoms
+from model.card import Card, TriggerCondition, ROW_MAIN, all_atoms, iter_effect_groups_full, meta_value
 from database.card_db import TYPE_COUNTER
 from utils import clamp
 
@@ -20,8 +19,8 @@ def _profile_opponent(opp: list[Card]) -> dict:
         "trap_count": len(traps),
         "avg_atk": sum(c.catk for c in monsters if c.catk) / max(len([c for c in monsters if c.catk]), 1),
         "max_atk": max((c.catk for c in monsters if c.catk), default=0),
-        "handtraps": sum(1 for c in opp for m in effect_heads(c, ROW_MAIN)
-                         if m.spell_speed >= 2 and '手卡' in (m.condition_text + m.effect_text)),
+        "handtraps": sum(1 for c in opp for m, full, _ in iter_effect_groups_full(c, ROW_MAIN)
+                         if meta_value(full, 'SPELL_SPEED', 1) >= 2 and '手卡' in (m.condition_text + m.effect_text)),
         "negates": sum(1 for c in opp for a in all_atoms(c, ROW_MAIN)
                        if a.type and a.type.startswith("NEGATE")),
         "removals": sum(1 for c in opp for a in all_atoms(c, ROW_MAIN)
