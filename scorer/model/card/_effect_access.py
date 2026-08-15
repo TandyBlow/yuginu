@@ -25,6 +25,13 @@ _METADATA_TYPES = frozenset({
     'FROM_HAND_MENTION', 'OPPONENT_TURN_MENTION',
     # 4b-18/19: isd 批（union 装备能力 / 指示物 ATK）
     'SELF_EQUIP_ABILITY', 'COUNTER_ATK_SCALING',
+    # 4b-21+: mat 批（墓地针对/抽特召手坑/对方目标/墓地涉入/连接条件保护/条件保护脆弱性）
+    'GY_HATE', 'DRAW_ON_SS_HANDTRAP', 'TARGETS_OPPONENT', 'GY_INVOLVED',
+    'LINK_CONDITIONED_PROTECTION', 'CONDITIONAL_PROTECTION',
+    # 4b-22: acc 跨卡（融合提及）
+    'FUSION_ENABLER',
+    # 4b-23: isd 批2（条件性通召豁免的场上条件分类）
+    'CONDITIONAL_NSM',
 })
 
 _EFFECT_HEAD = "EFFECT_HEAD"

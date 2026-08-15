@@ -150,7 +150,7 @@ def _isd_main_deck_base(card: Card, deck: List[Card]) -> float:
             if other.cname == card.cname:
                 continue
             effect_text = (getattr(other, 'desc', '') or other.cdesc or '')
-            if _re_acc.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤|召唤(?:手续|条件)不需要)', effect_text):
+            if has_declaration(other, 'ADDITIONAL_NORMAL_SUMMON_GRANT'):
                 extra_normal_count += 1
             if _re_acc.search(r'(?:可以作为\d只解放的代替|当作\d只(?:的)?解放|可以(?:把|将).*作为解放的代替|不需要解放|可以作为\d只的数量解放|可以作为\d只的(?:数量)?(?:解放|祭品))', effect_text):
                 # P24扩展·G14: 若该卡自身可特召上场，则提供2x祭品供给

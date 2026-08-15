@@ -1,11 +1,9 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition, get_trigger_decl
 
 """vul_phaseD — 由 mat.py 拆出(surgery 后切片)"""
 
 from database.card_db import TYPE_MONSTER
 from math import comb
-import re
 
 from model.card import Card, TriggerCondition, ROW_MAIN, iter_effect_groups_full, all_atoms, meta_value
 from database.card_db import TYPE_TOKEN, TYPE_LINK
@@ -58,7 +56,7 @@ def _vul_phaseD(card, opp, profile, ctx, score):
                         tc_str = get_trigger_decl(full).trigger_constraint.name if hasattr(get_trigger_decl(full).trigger_constraint, 'name') else str(get_trigger_decl(full).trigger_constraint)
                         if 'SELF_IN_GY' in tc_str or 'GY' in tc_str:
                             has_self_in_gy = True
-                    if has_self_in_gy or any('墓地' in (m2.condition_text + m2.effect_text) for m2 in effect_heads(card, ROW_MAIN)):
+                    if has_self_in_gy or any(meta_value(full2, 'GY_INVOLVED', False) for _, full2, _ in iter_effect_groups_full(card, ROW_MAIN)):
                         is_gy_watcher = True
                         break
     if is_gy_watcher:
@@ -108,16 +106,18 @@ def _vul_phaseD(card, opp, profile, ctx, score):
         # 共链接破坏威胁 = 对手有去除能力 × 单点故障权重 × P(连接时保护有价值)
         protection_depends_on_link = False
         for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
-            # 检测保护效果是否依赖连接状态（效果文本中的"连接状态"+保护关键词）
-            if re.search(r'连接状态', m.effect_text) and re.search(r'(?:不会|不被)(?:战斗|效果|成为)', m.effect_text):
+            # 检测保护效果是否依赖连接状态（LINK_CONDITIONED_PROTECTION 原子读）
+            _lcp = meta_value(full, 'LINK_CONDITIONED_PROTECTION', None) or {}
+            if _lcp.get('link_state_immune'):
                 protection_depends_on_link = True
                 break
             # 补充检测：PASSIVE效果的IMMUNE原子且效果提及连接状态
             if get_trigger_condition(full) == TriggerCondition.PASSIVE and not meta_value(full, 'TRIGGERED_PASSIVE', False):
-                for atom in atoms:
-                    if atom.type and "IMMUNE" in atom.type and '连接' in m.effect_text:
-                        protection_depends_on_link = True
-                        break
+                if _lcp.get('link_mention'):
+                    for atom in atoms:
+                        if atom.type and "IMMUNE" in atom.type:
+                            protection_depends_on_link = True
+                            break
                 if protection_depends_on_link:
                     break
         

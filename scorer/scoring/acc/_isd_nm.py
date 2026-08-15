@@ -6,10 +6,9 @@ from model.card import get_trigger_decl
 from database.card_db import TYPE_MONSTER, TYPE_TRAP, TYPE_PENDULUM
 from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups, iter_effect_groups_full, meta_value
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups, iter_effect_groups_full, meta_value, has_declaration
 from database.card_db import TYPE_COUNTER, TYPE_CONTINUOUS, TYPE_RITUAL, TYPE_FIELD, TYPE_QUICKPLAY
 from utils import clamp
-import re
 from ._isd_small_b import _detect_implicit_zone_condition
 from probability_tables import ZONE_OCCUPANCY_PROBS
 
@@ -109,12 +108,11 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
                                     else:
                                         continue
                                     break
-                # 也检查效果文本中的仪式检索关键词
+                # 也检查效果文本中的仪式检索关键词（RITUAL_SEARCH_SUPPORT 声明原子读）
                 for other in deck:
                     if other.cname == card.cname:
                         continue
-                    ot = other.cdesc or ''
-                    if re.search(r'(?:仪式魔法|仪式怪兽).{0,10}(?:检索|加入手卡)', ot):
+                    if has_declaration(other, 'RITUAL_SEARCH_SUPPORT'):
                         ritual_search_bonus += 1.0
                 base += min(ritual_search_bonus, 3.0)
             elif card.ctype & TYPE_FIELD:

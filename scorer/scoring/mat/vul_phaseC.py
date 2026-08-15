@@ -102,36 +102,14 @@ def _vul_phaseC1(card, opp, profile, ctx, score):
             )
             has_extra_immunities = bool(card.parameterized_protections)
             if has_protection_atom or has_extra_immunities:
-                # 检测保护是否依赖外部条件
+                # 检测保护是否依赖外部条件（CONDITIONAL_PROTECTION 原子读 pat1-4，pat5 trigger_constraint 留消费端）
                 protection_conditional = False
                 conditional_fragility = 1.0
-                combined_text = m.condition_text + m.effect_text
 
-                # 检测模式1：装备状态条件——保护以"有「XX」装备"为前提
-                if '有「' in combined_text and '」装备' in combined_text:
+                _cp = meta_value(full, 'CONDITIONAL_PROTECTION', None)
+                if _cp is not None:
                     protection_conditional = True
-                    conditional_fragility = 0.65
-
-                # 检测模式2：指示物条件——保护以"有X个指示物"为前提
-                elif '指示物' in combined_text and any(kw in combined_text for kw in ['有', '放置', '搭载']):
-                    protection_conditional = True
-                    if '魔力指示物' in combined_text or '武士道指示物' in combined_text:
-                        conditional_fragility = 0.55
-                    else:
-                        conditional_fragility = 0.70
-
-                # 检测模式3：另一张特定卡在场条件
-                elif '场上有表侧表示的「' in combined_text or \
-                     ('场上有「' in combined_text and '」存在' in combined_text):
-                    protection_conditional = True
-                    conditional_fragility = 0.50  # 更脆弱，因为依赖的另一张卡可能是怪兽
-
-                # 检测模式4：特定怪兽卡类型在场条件
-                elif '有X只以上' in combined_text or '怪兽存在的场合' in combined_text:
-                    protection_conditional = True
-                    conditional_fragility = 0.75
-
-                # 检测模式5：trigger_constraint非空（通用条件性保护检测）
+                    conditional_fragility = _cp['fragility']
                 elif get_trigger_decl(full).trigger_constraint is not None:
                     protection_conditional = True
                     conditional_fragility = 0.60

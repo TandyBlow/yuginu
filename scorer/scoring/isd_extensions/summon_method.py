@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_TUNER
 from utils import clamp
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full, has_declaration
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 import re
 
@@ -20,25 +20,9 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
     import re
     availability = 0.0
 
-    if card.ctype & TYPE_FUSION:
-        # --- 融合 ---
-        # 自身有"把自己场上...送入墓地...从额外卡组特殊召唤（视为融合召唤）"效果
-        has_self_fusion = any(
-            a.type == 'SS_SELF_FROM_EXTRA_DECK' or a.type == 'SELF_FUSION'
-            for _, _, atoms in iter_effect_groups_full(card, ROW_MAIN)
-            for a in atoms
-        )
-        # 也检查效果文本中的自融合模式
-        if not has_self_fusion:
-            et = card.cdesc or ''
-            has_self_fusion = bool(re.search(
-                r'(?:把自己场上|从自己场上).{0,30}(?:送入墓地|解放).{0,30}(?:从额外卡组特殊召唤|从额外卡组.*特殊召唤)',
-                et
-            )) and '视为融合召唤' in et
-        if has_self_fusion:
-            availability = 1.0  # spec: self-fusion → availability = 1.0
-
-    elif card.ctype & TYPE_SYNCHRO:
+    # 融合分支：SELF_FUSION 检测为死分支（'视为融合召唤' 全库 0 命中 + SS_SELF_FROM_EXTRA_DECK 无发射），
+    # 4b-23 删除 has_self_fusion 块（零漂移，FUSION availability 恒 0.0 不变）。
+    if card.ctype & TYPE_SYNCHRO:
         # --- 同调 ---
         target_level = card.clevel or 0
         if target_level > 0:
@@ -81,12 +65,11 @@ def calculate_summon_method_availability(card: Card, deck: list[Card]) -> float:
                                 else:
                                     continue
                                 break
-            # 也检查效果文本中是否含"调整"关键词的特召
+            # 也检查效果文本中是否含"调整"关键词的特召（TUNER_RECRUITER 声明原子读）
             for other in deck:
                 if other.cname == card.cname:
                     continue
-                ot = other.cdesc or ''
-                if re.search(r'调整.{0,10}(?:特殊召唤|从卡组|从手卡)', ot):
+                if has_declaration(other, 'TUNER_RECRUITER'):
                     tuner_pullers += 1
             availability += tuner_pullers * 0.1
 

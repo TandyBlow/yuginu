@@ -1,7 +1,7 @@
 """isd_extensions.event_stats — 由 split_isd_extensions.py 从 isd_extensions.py 逐字切出。"""
 
 from utils import clamp
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full, declaration_atoms_by_type
 import re
 
 def poisson_cdf(k: int, lambda_: float) -> float:
@@ -61,12 +61,14 @@ def _count_event_producers_in_D(card: Card, deck: list[Card], event_tc: TriggerC
         # 对于无对应原子类型的触发事件（ON_NORMAL_SUMMON等），
         # 回退：检查D中是否有卡的效果文本包含相关关键词
         event_keywords = {
-            TriggerCondition.ON_NORMAL_SUMMON: "通常召唤",
-            TriggerCondition.ON_PENDULUM_SUMMON: "灵摆召唤",
+            TriggerCondition.ON_NORMAL_SUMMON: 'ON_NORMAL_SUMMON',
+            TriggerCondition.ON_PENDULUM_SUMMON: 'ON_PENDULUM_SUMMON',
         }
-        keyword = event_keywords.get(event_tc, "")
-        if keyword:
-            return sum(1 for other in deck if other.cname != card.cname and keyword in (other.cdesc or ""))
+        event = event_keywords.get(event_tc, "")
+        if event:
+            return sum(1 for other in deck if other.cname != card.cname
+                       and any(event in (a.declaration_payload or {}).get('events', [])
+                               for a in declaration_atoms_by_type(other, 'EVENT_KEYWORD_PRODUCER')))
         return 0
 
     count = 0

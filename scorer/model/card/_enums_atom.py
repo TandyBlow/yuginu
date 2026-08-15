@@ -220,6 +220,14 @@ class AtomType(Enum):
     RITUAL_MATERIAL_TYPE_RESTRICTION = auto()  # 仪式召唤素材类型限制（L162 仪式/L164 通常，卡级声明）
     CARD_CONDITION_CLASS = auto()        # 卡级条件分类（ACC 惩罚 L103/L105/L107；勿与逐效果 CONDITION_CLASS 混淆）
     FUSION_SPELL = auto()                # 融合魔法卡（coherence/checks 同款：TYPE_SPELL + 融合 in cname/cdesc[:50]）
+    RITUAL_BANISH_ALTERNATIVE = auto()   # 仪式魔法墓地除外替代（isd/tribute channel B）
+    FUSION_SPELL_PRESENCE = auto()       # 融合提及（acc/_isd_ed has_fusion_spell：全文 cdesc/cname）
+    RITUAL_SEARCH_SUPPORT = auto()       # 仪式检索支持（acc/_isd_nm ritual_search_bonus：宽松正则）
+    HAND_DISCARD_EFFECT = auto()         # 手牌破坏提及（isd/event_driven：丢弃/手札 in cdesc）
+    EVENT_KEYWORD_PRODUCER = auto()      # 事件关键词产生（isd/event_stats：通常召唤/灵摆召唤 in cdesc）
+    TUNER_RECRUITER = auto()             # 调整特召提及（isd/summon_method：调整.{0,10}特召/卡组/手卡 in cdesc）
+    NORMAL_MONSTER_SUPPORT = auto()      # 通常怪兽支援（syn/_role_score_extra：5 上下文）
+    TRIBUTE_SUBSTITUTE = auto()          # 解放代用（coherence/checks：三词共现）
 
     # === Phase B 枚举对齐（2026-08-01）：代码发出的原子类型未入枚举，逐一补入 ===
     # 封锁/自肃原子（LOCK 提取器 _lock.py 发出的字符串类型）
@@ -340,6 +348,14 @@ class AtomType(Enum):
     OPPONENT_TURN_MENTION = auto()       # 对方回合提及（syn get_trigger_probability OPPONENT_TURN 分支）
     SELF_EQUIP_ABILITY = auto()          # 装备能力提及（isd union 装备态 VUL）
     COUNTER_ATK_SCALING = auto()         # 指示物驱动 ATK（isd counter_atk_estimate）
+    GY_HATE = auto()                     # 墓地针对（mat vul 对手画像，墓地+除外/不能）
+    DRAW_ON_SS_HANDTRAP = auto()         # 抽+特召手坑画像（mat vul has_maxx_c_like）
+    TARGETS_OPPONENT = auto()            # 目标指向对方（mat/db active_disruption）
+    GY_INVOLVED = auto()                 # 墓地涉入（mat/vul_phaseD GY-watcher）
+    LINK_CONDITIONED_PROTECTION = auto() # 连接状态条件保护（mat/vul_phaseD P55-FIX-1）
+    CONDITIONAL_PROTECTION = auto()      # 条件性保护脆弱性（mat/vul_phaseC P29-GAP-4）
+    FUSION_ENABLER = auto()              # 融合提及（acc/_isd_ed fusion_enablers）
+    CONDITIONAL_NSM = auto()             # 条件性通召豁免的场上条件分类（conditional_isd P(condition_met)）
 
     # === 效果级元数据原子（2026-08-15：EffectMeta → EFFECT_HEAD payload 原子化） ===
     # 每效果组一个，is_meta=True 不进动作聚合；declaration_payload 装效果级字段结构体

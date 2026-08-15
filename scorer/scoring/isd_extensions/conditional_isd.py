@@ -50,18 +50,12 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
             else:
                 conditional_isd_value = base_isd  # Lv1-4无需祭品，不受影响
 
-            # === 条件满足概率 P(condition_met | D) ===
-            condition_text = m.condition_text or ''
-
-            # 模式1：场上有N张以上字段卡（如"自己场上有「娱乐伙伴」卡2张以上存在"）
-            if '场上有' in condition_text and '以上' in condition_text:
-                import re as _re
-                # 提取字段名（位于「」内）
-                archetype_match = _re.search(r'「([^」]+)」', condition_text)
-                threshold_match = _re.search(r'(\d+)张以上', condition_text)
-                archetype = archetype_match.group(1) if archetype_match else ''
-                threshold = int(threshold_match.group(1)) if threshold_match else 2
-
+            # === 条件满足概率 P(condition_met | D)（CONDITIONAL_NSM 原子读，4b-23）===
+            _cn = meta_value(full, 'CONDITIONAL_NSM', None) or {}
+            _mode = _cn.get('mode', 'GENERIC') if isinstance(_cn, dict) else 'GENERIC'
+            if _mode == 'FIELD_COUNT':
+                archetype = _cn.get('archetype', '')
+                threshold = _cn.get('threshold', 2)
                 # P(条件满足) = P(D中该字段卡铺开≥threshold张)
                 field_card_count = sum(
                     1 for other in deck
@@ -73,11 +67,9 @@ def calculate_conditional_ISD(card: Card, deck: list[Card]) -> float:
                 p_condition_met = 1.0 - poisson_cdf(threshold - 1, expected_on_field)
                 # 范围限制
                 p_condition_met = max(0.05, min(0.95, p_condition_met))
-
-            # 模式2：通用条件（如"对方场上有怪兽存在"）
-            elif '对方场上有' in condition_text:
+            elif _mode == 'OPPONENT_FIELD':
                 p_condition_met = 0.85
-            elif '自己场上没有怪兽' in condition_text:
+            elif _mode == 'OWN_NO_MONSTER':
                 p_condition_met = 0.60
             else:
                 # 通用估计

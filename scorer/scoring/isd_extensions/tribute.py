@@ -2,10 +2,9 @@
 
 from database.card_db import TYPE_MONSTER, TYPE_SPELL
 from utils import clamp
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups_full, meta_value
-import re
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, declaration_first_name, ROW_MAIN, iter_effect_groups_full, meta_value, declaration_payload
 
-from .tribute_helpers import calculate_tribute_feasibility, extract_banish_alternative_condition, count_qualifying_monsters_in_GY
+from .tribute_helpers import calculate_tribute_feasibility, count_qualifying_monsters_in_GY
 
 def tribute_accessibility(card: Card, deck: list[Card]) -> float:
     """
@@ -110,16 +109,10 @@ def tribute_accessibility_dual_channel(
                 break
 
     if ritual_spell is not None:
-        ritual_text = ritual_spell.desc if hasattr(ritual_spell, 'desc') else (ritual_spell.cdesc or '')
-        # Spec §4.1.1 检测正则 (line 8202-8204):
-        # r'(?:作为解放|作为祭品)的代替而?把.{0,20}(?:墓地|除外).{0,10}除外'
-        has_banish_alternative = re.search(
-            r'(?:作为解放|作为祭品)的代替而?把.{0,20}(?:墓地|除外).{0,10}除外',
-            ritual_text
-        ) is not None
-
-        if has_banish_alternative:
-            banish_scope = extract_banish_alternative_condition(ritual_text)
+        # 4b-21: RITUAL_BANISH_ALTERNATIVE 声明原子读（parser 发射，含 banish_scope）
+        _rba = declaration_payload(ritual_spell, "RITUAL_BANISH_ALTERNATIVE")
+        if _rba is not None and _rba.get('has_banish_alternative'):
+            banish_scope = _rba.get('banish_scope', '')
             qualifying_in_gy = count_qualifying_monsters_in_GY(deck, banish_scope)
 
             if qualifying_in_gy >= 1 and len(deck) > 0:

@@ -25,15 +25,15 @@ def _vul_prologue(card, opp, profile, ctx, score):
         score -= st_removal_density * 0.5  # S/T去除威胁
         # 灵摆怪兽离场去额外卡组→对墓地除外/封印免疫
         has_gy_hate = any(
-            "墓地" in (m.effect_text + m.condition_text) and ("除外" in m.effect_text or "不能" in m.effect_text)
-            for c in opp for m in effect_heads(c, ROW_MAIN)
+            meta_value(full, 'GY_HATE', False)
+            for c in opp for _, full, _ in iter_effect_groups_full(c, ROW_MAIN)
         )
         if has_gy_hate:
             score += 0.8  # 灵摆离场去额外→免疫墓地针对
         # 对手有"增殖的G"类手坑→灵摆召唤更危险
         has_maxx_c_like = any(
-            "抽" in (m.effect_text + m.condition_text) and "特殊召唤" in (m.effect_text + m.condition_text)
-            for c in opp for m, full, _ in iter_effect_groups_full(c, ROW_MAIN) if meta_value(full, 'SPELL_SPEED', 1) >= 2
+            meta_value(full, 'DRAW_ON_SS_HANDTRAP', False) and meta_value(full, 'SPELL_SPEED', 1) >= 2
+            for c in opp for _, full, _ in iter_effect_groups_full(c, ROW_MAIN)
         )
         if has_maxx_c_like:
             score -= 1.5  # 灵摆一次性铺场→对手抽更多

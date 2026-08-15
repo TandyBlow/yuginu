@@ -18,6 +18,7 @@ from ._fallback import _apply_fallback_effects
 from ._cardlevel_restriction import _extract_cardlevel_use_restriction
 from ._declaration import extract_declaration_atoms
 from ._cond_atoms import extract_cond_table_atoms
+from ._support_atoms import extract_support_atoms
 from ._head_atom import _effect_to_head_atom, _build_trigger_atom, _replace_effect
 from ._freq_decl import finalize_effect_atoms
 from ._metadata_atoms import build_metadata_atoms
@@ -72,6 +73,7 @@ def segment_card(card: Card) -> Card:
     # 精确复刻跨效果假阳性（如 18548966），须在效果解析+声明过滤后按同一 text 扫描。
     _main_metas = [a.declaration_payload for a in main_atoms if a.type == "EFFECT_HEAD"]
     decl_atoms = decl_atoms + extract_cond_table_atoms(card, _main_metas)
+    decl_atoms = decl_atoms + extract_support_atoms(card)
 
     # 卡级声明原子 → 合成"声明 EffectMeta"（id=0，trigger=RITUAL_CONDITION）→ EFFECT_HEAD 进 row0。
     # extract_declaration_atoms 扫主+灵摆全文（卡级声明覆盖整卡）。detect_trigger 需读

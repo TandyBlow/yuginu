@@ -1,12 +1,11 @@
 """_role_score_extra — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-import re
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
     Card, TriggerCondition, AtomEffect,
     CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, material_requirement,
+    TargetType, TimingWord, material_requirement, declaration_atoms_by_type,
 )
 from database.card_db import TYPE_NORMAL
 
@@ -55,34 +54,20 @@ def _score_generic_material_fodder(card, deck, roles, base):
 
         # === P38增强·G3/G4：通常怪兽专用支援卡的分层协同价值 ===
         if card.ctype & TYPE_NORMAL:
+            # NORMAL_MONSTER_SUPPORT 声明原子读（跨卡，parser _support_atoms 发射）
             normal_fodder_bonus = 0.0
-            for X in deck:
-                if X.cname == card.cname:
-                    continue
-                eff_text = X.cdesc or ""
-                if "通常怪兽" not in eff_text:
-                    continue
-                # 按上下文分类（spec P38: 丢弃通常怪兽抽2→0.8, 加攻/仅对象→0.5, 检索/特召→0.6, 素材收益→0.4）
-                if re.search(r'(丢弃|破坏).{0,20}通常怪兽.{0,20}(抽|draw)', eff_text, re.I):
-                    normal_fodder_bonus += 0.8
-                elif re.search(r'(仅以通常怪兽为对象|只能选择通常怪兽|通常怪兽才能攻击)', eff_text):
-                    normal_fodder_bonus += 0.5
-                elif re.search(r'(检索|加入手卡|特殊召唤|特召).{0,20}通常怪兽', eff_text, re.I):
-                    normal_fodder_bonus += 0.6
-                elif re.search(r'通常怪兽.{0,20}(素材|祭品|解放).{0,20}(场合|时|可以)', eff_text):
-                    normal_fodder_bonus += 0.4
-                else:
-                    normal_fodder_bonus += 0.2  # 低价值：泛用提及"通常怪兽"
-            normal_fodder_bonus = min(2.0, normal_fodder_bonus)
-
-            # === P38新增·G4：通常怪兽作为"不可替代专用目标"的额外溢价 ===
             dedicated_target_bonus = 0.0
+            _ctx_score = {'DISCARD_DRAW': 0.8, 'OBJECT_ONLY': 0.5,
+                          'SEARCH_SS': 0.6, 'MATERIAL': 0.4, 'GENERIC': 0.2}
             for X in deck:
                 if X.cname == card.cname:
                     continue
-                eff_text = X.cdesc or ""
-                if re.search(r'(以通常怪兽为对象|选通常怪兽|选择通常怪兽)', eff_text):
-                    dedicated_target_bonus += 0.7
+                for _a in declaration_atoms_by_type(X, 'NORMAL_MONSTER_SUPPORT'):
+                    _p = _a.declaration_payload or {}
+                    normal_fodder_bonus += _ctx_score.get(_p.get('context'), 0.2)
+                    if _p.get('dedicated_target'):
+                        dedicated_target_bonus += 0.7
+            normal_fodder_bonus = min(2.0, normal_fodder_bonus)
             dedicated_target_bonus = min(1.5, dedicated_target_bonus)
             base_bonus += normal_fodder_bonus + dedicated_target_bonus
 

@@ -5,7 +5,7 @@ from model.card import (
     ConditionalSelfDestruct, FrequencyRestriction, AtomEffect, ScopeCondition,
     TriggerCondition, UseRestriction,
 )
-from database.card_db import TYPE_SPELL
+from database.card_db import TYPE_SPELL, TYPE_RITUAL
 from parser.trigger_detector import detect_trigger
 from parser.trigger_detector.compound_trigger import restriction_duration
 
@@ -28,6 +28,20 @@ _IZ_ZONE_PATTERNS = [
     (r'场上(?!的这张卡)', 'FIELD'),
 ]
 _IZ_OP_PATTERNS = [r'破坏', r'除外', r'弹回', r'回到手卡', r'回到卡组', r'送去墓地']
+
+
+def _ritual_banish_scope(ritual_text: str) -> str:
+    """4b-21: 仪式魔法墓地除外替代的约束提取（isd/tribute_helpers 3 回退正则逐字复刻）。"""
+    m = re.search(r'作为(?:解放|祭品)的代替而?把(?:自己墓地|自己·对方墓地)的?(.{1,20})除外', ritual_text)
+    if m:
+        return m.group(1)
+    m = re.search(r'「([^」]+)」', ritual_text)
+    if m:
+        return m.group(1)
+    m = re.search(r'把自己墓地的(.{1,20}怪兽)除外', ritual_text)
+    if m:
+        return m.group(1)
+    return ''
 
 
 def _implicit_zone_payload(cdesc: str):
@@ -276,6 +290,35 @@ def extract_declaration_atoms(card) -> list:
     # 直切 card.cdesc[:50]——desc=cdesc+'\n'+cpend 的 '\n' 会移动 [:50] 边界，8 卡漂移）
     if card.ctype & TYPE_SPELL and ('融合' in (card.cname or '') or '融合' in (card.cdesc or '')[:50]):
         atoms.append(AtomEffect(type="FUSION_SPELL", declaration_payload=True))
+
+    # 4b-22: 融合提及（acc/_isd_ed has_fusion_spell 同款：全文 cdesc 或 cname，不限卡型、无 [:50] 窗口）
+    if '融合' in (card.cdesc or '') or '融合' in (card.cname or ''):
+        atoms.append(AtomEffect(type="FUSION_SPELL_PRESENCE", declaration_payload=True))
+
+    # 4b-22: 仪式检索支持（acc/_isd_nm ritual_search_bonus 同款；全文 cdesc 宽松正则，忠实复刻）
+    if re.search(r'(?:仪式魔法|仪式怪兽).{0,10}(?:检索|加入手卡)', card.cdesc or ''):
+        atoms.append(AtomEffect(type="RITUAL_SEARCH_SUPPORT", declaration_payload=True))
+
+    # 4b-23: isd 批2 卡级声明原子（全部直切 card.cdesc——消费端读 other.cdesc，灵摆段(cpend)不算）
+    if re.search(r'丢弃|手札', card.cdesc or ''):
+        atoms.append(AtomEffect(type="HAND_DISCARD_EFFECT", declaration_payload=True))
+    _evs = []
+    if '通常召唤' in (card.cdesc or ''):
+        _evs.append('ON_NORMAL_SUMMON')
+    if '灵摆召唤' in (card.cdesc or ''):
+        _evs.append('ON_PENDULUM_SUMMON')
+    if _evs:
+        atoms.append(AtomEffect(type="EVENT_KEYWORD_PRODUCER", declaration_payload={'events': _evs}))
+    if re.search(r'调整.{0,10}(?:特殊召唤|从卡组|从手卡)', card.cdesc or ''):
+        atoms.append(AtomEffect(type="TUNER_RECRUITER", declaration_payload=True))
+
+    # 4b-21: 仪式魔法墓地除外替代（isd/tribute.py channel B 同款；仅仪式魔法卡，正则(1) 命中才取 scope）
+    if card.ctype & TYPE_SPELL and card.ctype & TYPE_RITUAL:
+        _rt = card.cdesc or ''
+        if re.search(r'(?:作为解放|作为祭品)的代替而?把.{0,20}(?:墓地|除外).{0,10}除外', _rt):
+            atoms.append(AtomEffect(type="RITUAL_BANISH_ALTERNATIVE",
+                                    declaration_payload={'has_banish_alternative': True,
+                                                         'banish_scope': _ritual_banish_scope(_rt)}))
 
     # 分类标签盖章：声明原子统一 category="declaration"
     for a in atoms:

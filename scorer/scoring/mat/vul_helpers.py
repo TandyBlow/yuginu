@@ -1,4 +1,3 @@
-from model.card import effect_heads
 from model.card import get_trigger_condition
 
 """vul_helpers — 由 mat.py 拆出(surgery 后切片)"""
@@ -160,18 +159,16 @@ def _calc_pendulum_matchup_factor(card: Card, opp: list[Card]) -> float | None:
 
     # (b) 灵摆离场去额外→免疫墓地除外/封印
     has_gy_hate = any(
-        ("墓地" in (m.effect_text + m.condition_text) and
-         ("除外" in m.effect_text or "不能" in m.effect_text))
-        for c in opp for m in effect_heads(c, ROW_MAIN)
+        meta_value(full, 'GY_HATE', False)
+        for c in opp for _, full, _ in iter_effect_groups_full(c, ROW_MAIN)
     )
     if has_gy_hate:
         factor += 0.05  # 额外免疫溢价
 
     # (c) 灵摆召唤场面爆发→对手有"增殖的G"类手坑
     has_maxx_c_like = any(
-        "抽" in (m.effect_text + m.condition_text) and
-        "特殊召唤" in (m.effect_text + m.condition_text)
-        for c in opp for m, full, _ in iter_effect_groups_full(c, ROW_MAIN) if meta_value(full, 'SPELL_SPEED', 1) >= 2
+        meta_value(full, 'DRAW_ON_SS_HANDTRAP', False) and meta_value(full, 'SPELL_SPEED', 1) >= 2
+        for c in opp for _, full, _ in iter_effect_groups_full(c, ROW_MAIN)
     )
     if has_maxx_c_like:
         factor -= 0.10  # 对手有召唤响应型手坑→额外惩罚

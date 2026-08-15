@@ -2,7 +2,7 @@
 
 from database.card_db import TYPE_MONSTER
 from utils import clamp
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full, meta_value
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full, meta_value, has_declaration
 import re
 
 def summon_rule_cost_feasibility(card: Card, deck: list[Card] | None = None) -> float:
@@ -76,8 +76,8 @@ def summon_rule_cost_ease(card: Card, deck: list[Card]) -> float:
     for other in deck:
         effect_text = (getattr(other, 'desc', '') or other.cdesc or '')
         
-        # 检测增加通召权
-        if _re.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤|召唤(?:手续|条件)不需要)', effect_text):
+        # 检测增加通召权（ADDITIONAL_NORMAL_SUMMON_GRANT 声明原子读）
+        if has_declaration(other, 'ADDITIONAL_NORMAL_SUMMON_GRANT'):
             extra_normal_count += 1
         
         # 检测代替祭品

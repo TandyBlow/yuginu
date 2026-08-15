@@ -5,7 +5,7 @@ from model.card import get_trigger_condition
 from database.card_db import TYPE_MONSTER
 from utils import clamp
 
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full, has_declaration
 import re
 
 from .event_stats import _count_event_producers_in_D, _P_EVENT_MAP_SPEC
@@ -111,9 +111,9 @@ def event_driven_isd(card: Card, deck: list[Card]) -> float:
 
     # ===== P(card_survives_until_event)：手卡存活到事件发生 =====
     p_survive = 0.85
-    # 对手有手牌破坏手段？粗略检查D中是否有相关卡
+    # 对手有手牌破坏手段？粗略检查D中是否有相关卡（HAND_DISCARD_EFFECT 声明原子读）
     has_hand_destruction = any(
-        "丢弃" in (getattr(c, 'desc', '') or c.cdesc or '') or "手札" in (getattr(c, 'desc', '') or c.cdesc or '')
+        has_declaration(c, 'HAND_DISCARD_EFFECT')
         for c in deck if c.cname != card.cname
     )
     if has_hand_destruction:

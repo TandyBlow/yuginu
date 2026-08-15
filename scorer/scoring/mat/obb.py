@@ -24,8 +24,9 @@ def _calc_obb(card: Card, opp: list[Card]) -> float:
         for o_k in opp:
             if o_k.cname == o_j.cname:
                 continue
-            for m, _, atoms in iter_effect_groups_full(o_k, ROW_MAIN):
-                full_text = m.condition_text + m.effect_text
+            for m, full, atoms in iter_effect_groups_full(o_k, ROW_MAIN):
+                # 4b-24: MENTIONS_CARD_NAME cond_effect_text（cond+eff 原始拼接，obb 子串匹配用）
+                full_text = (meta_value(full, 'MENTIONS_CARD_NAME', {}) or {}).get('cond_effect_text', '')
                 for a in atoms:
                     at = a.type or ""
                     # 精确检索卡名

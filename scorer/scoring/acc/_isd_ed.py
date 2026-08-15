@@ -24,7 +24,7 @@ from probability_tables import PENDULUM_PLACEMENT_ISD, ZONE_OCCUPANCY_PROBS
 from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import effect_heads
-from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, material_requirement, iter_effect_groups, iter_effect_groups_full, meta_value
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, material_requirement, iter_effect_groups_full, meta_value, has_declaration
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 import re
@@ -65,12 +65,11 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
                     base -= (mat_total - 2) * 0.8
                 fusion_enablers = sum(1 for other in deck
                                      if other.cname != card.cname
-                                     for m, atoms in iter_effect_groups(other, ROW_MAIN)
+                                     for m, full, atoms in iter_effect_groups_full(other, ROW_MAIN)
                                      for a in atoms
-                                     if a.type in ("FUSION_SUMMON",) or
-                                        ('融合' in (m.effect_text + m.condition_text)))
+                                     if a.type == "FUSION_SUMMON" or meta_value(full, 'FUSION_ENABLER', False))
                 has_fusion_spell = any(
-                    '融合' in (other.cdesc) or '融合' in other.cname
+                    has_declaration(other, 'FUSION_SPELL_PRESENCE')
                     for other in deck if other.cname != card.cname
                 )
                 if fusion_enablers > 0 or has_fusion_spell:

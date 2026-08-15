@@ -124,10 +124,8 @@ def _db_phase3(card, opp, profile, ctx, score):
                     # 对方回合响应型去除（P56-ARCH-2/FIX-7: 触发主语检测扩展—同时接受"其他卡"）
                     if at in ("DESTROY", "BANISH", "BANISH_FACEDOWN", "SPIN", "BOUNCE",
                               "TRIBUTE", "SEND_TO_GY", "DESTROY_MASS", "BOUNCE_MASS"):
-                        # P56-ARCH-2: 触发文本含"对方"或"其他卡"→主动干扰+1.0
-                        if ('对方' in (m.condition_text + m.effect_text) or
-                            '其他卡' in (m.condition_text + m.effect_text) or
-                            '另外的' in (m.condition_text + m.effect_text)):
+                        # P56-ARCH-2: 目标指向对方原子读→主动干扰+1.0
+                        if meta_value(full, 'TARGETS_OPPONENT', False):
                             active_disruption += 1.0 * surprise_premium
                     # 对方回合无效效果
                     if at.startswith("NEGATE"):

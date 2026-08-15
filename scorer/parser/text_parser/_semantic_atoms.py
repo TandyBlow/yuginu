@@ -12,6 +12,8 @@ from model.card import TriggerCondition
 _RITUAL_FIELD_ONLY_RE = re.compile(r"只用自己场上")
 _SELF_EQUIP_RE = re.compile(r'(?:当作装备卡|给.*装备|可以装备)')   # 4b-18: dual_state union 装备态（逐字复刻）
 _COUNTER_ATK_RE = re.compile(r'攻击力.*指示物')                    # 4b-19: xyz_change counter_atk（逐字复刻）
+# 4b-21 起 mat 批：vul_phaseD P1 连接状态保护（立即相邻，勿"修复"）
+_LINK_STATE_IMMUNE_RE = re.compile(r'(?:不会|不被)(?:战斗|效果|成为)')
 _SELF_EXILE_END_PHASE_RE = re.compile(r'(?:这张卡|此卡).*(?:的回合).{0,10}(?:发动).*(?:这张卡|此卡).*(?:除外)')
 _SELF_RETURN_HAND_END_PHASE_RE = re.compile(r'(?:结束阶段|エンドフェイズ).*(?:这张卡|此卡).*(?:回到持有者手卡|返回手卡)')
 _SYMMETRIC_EFFECT_RE = re.compile(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)')
@@ -124,9 +126,12 @@ def detect_mentions_card_name(eff, card):
             if re.match(r'(?:怪兽|卡|魔法|陷阱|字段)', eff.cost_text[_m.end():_m.end() + 5]):
                 continue
             cost_exact.append(_name)
-    if not (cond_or_effect or cost or cost_exact):
+    # 4b-24: obb 原始拼接（mat/obb full_text 同款，cond+eff 无空格；供卡名子串匹配，deck 依赖不可解析期知）
+    cond_effect_text = (eff.condition_text or '') + (eff.effect_text or '')
+    if not (cond_or_effect or cost or cost_exact or cond_effect_text):
         return None
-    return {"cond_or_effect": cond_or_effect, "cost": cost, "cost_exact": cost_exact}
+    return {"cond_or_effect": cond_or_effect, "cost": cost, "cost_exact": cost_exact,
+            "cond_effect_text": cond_effect_text}
 
 
 def detect_self_reference(eff, card):
@@ -203,6 +208,91 @@ def detect_counter_atk_scaling(eff, card):
     return None
 
 
+def detect_conditional_nsm(eff, card):
+    """条件性通召豁免的场上条件分类（conditional_isd P(condition_met) 同款；仅 CONDITIONAL_NSM 触发发）。
+
+    分支序逐字复刻：场上有+以上 → 对方场上有 → 自己场上没有怪兽 → else。
+    """
+    if eff._trigger_condition != TriggerCondition.CONDITIONAL_NORMAL_SUMMON_MODIFICATION:
+        return None
+    _cond = eff.condition_text or ''
+    if '场上有' in _cond and '以上' in _cond:
+        _am = re.search(r'「([^」]+)」', _cond)
+        _tm = re.search(r'(\d+)张以上', _cond)
+        return "CONDITIONAL_NSM", {'mode': 'FIELD_COUNT',
+                                   'archetype': _am.group(1) if _am else '',
+                                   'threshold': int(_tm.group(1)) if _tm else 2}
+    if '对方场上有' in _cond:
+        return "CONDITIONAL_NSM", {'mode': 'OPPONENT_FIELD'}
+    if '自己场上没有怪兽' in _cond:
+        return "CONDITIONAL_NSM", {'mode': 'OWN_NO_MONSTER'}
+    return "CONDITIONAL_NSM", {'mode': 'GENERIC'}
+
+
+def detect_fusion_enabler(eff, card):
+    """融合提及（acc/_isd_ed fusion_enablers 同款；'融合' in eff+cond）。"""
+    if '融合' in (eff.effect_text or '') + (eff.condition_text or ''):
+        return "FUSION_ENABLER", True
+    return None
+
+
+def detect_gy_hate(eff, card):
+    """墓地针对（mat vul_prologue/vul_helpers 同款；墓地 in eff+cond，除外/不能 in eff 单独）。"""
+    if '墓地' in (eff.effect_text or '') + (eff.condition_text or ''):
+        if '除外' in (eff.effect_text or '') or '不能' in (eff.effect_text or ''):
+            return "GY_HATE", True
+    return None
+
+
+def detect_draw_on_ss_handtrap(eff, card):
+    """抽+特召手坑画像（mat vul_prologue/vul_helpers has_maxx_c_like 同款；SS>=2 门控留消费端）。"""
+    if ('抽' in (eff.effect_text or '') + (eff.condition_text or '')
+            and '特殊召唤' in (eff.effect_text or '') + (eff.condition_text or '')):
+        return "DRAW_ON_SS_HANDTRAP", True
+    return None
+
+
+def detect_targets_opponent(eff, card):
+    """目标指向对方（mat/db active_disruption 同款；对方/其他卡/另外的 in cond+eff）。"""
+    _t = (eff.condition_text or '') + (eff.effect_text or '')
+    if '对方' in _t or '其他卡' in _t or '另外的' in _t:
+        return "TARGETS_OPPONENT", True
+    return None
+
+
+def detect_gy_involved(eff, card):
+    """墓地涉入（mat/vul_phaseD GY-watcher 同款；墓地 in cond+eff）。"""
+    if '墓地' in (eff.condition_text or '') + (eff.effect_text or ''):
+        return "GY_INVOLVED", True
+    return None
+
+
+def detect_link_conditioned_protection(eff, card):
+    """连接状态条件保护（mat/vul_phaseD P55-FIX-1 同款；仅 effect_text）。"""
+    _e = eff.effect_text or ''
+    payload = {}
+    if '连接状态' in _e and _LINK_STATE_IMMUNE_RE.search(_e):
+        payload['link_state_immune'] = True
+    if '连接' in _e:
+        payload['link_mention'] = True
+    return ("LINK_CONDITIONED_PROTECTION", payload) if payload else None
+
+
+def detect_conditional_protection(eff, card):
+    """条件性保护脆弱性（mat/vul_phaseC P29-GAP-4 同款 pat1-4 elif 优先级；pat5 trigger_constraint 留消费端）。"""
+    _t = (eff.condition_text or '') + (eff.effect_text or '')
+    if '有「' in _t and '」装备' in _t:
+        return "CONDITIONAL_PROTECTION", {'fragility': 0.65, 'pattern': 'equip'}
+    if '指示物' in _t and any(kw in _t for kw in ['有', '放置', '搭载']):
+        fragility = 0.55 if ('魔力指示物' in _t or '武士道指示物' in _t) else 0.70
+        return "CONDITIONAL_PROTECTION", {'fragility': fragility, 'pattern': 'counter'}
+    if '场上有表侧表示的「' in _t or ('场上有「' in _t and '」存在' in _t):
+        return "CONDITIONAL_PROTECTION", {'fragility': 0.50, 'pattern': 'named_field'}
+    if '有X只以上' in _t or '怪兽存在的场合' in _t:
+        return "CONDITIONAL_PROTECTION", {'fragility': 0.75, 'pattern': 'count_field'}
+    return None
+
+
 def detect_opponent_turn_mention(eff, card):
     """对方回合提及（syn/_ti_matching:184 同款；effect+condition 无空格，effect 在前）。
 
@@ -251,6 +341,30 @@ def detect_semantic_atoms(eff, card):
     if _r:
         atoms.append(_r)
     _r = detect_counter_atk_scaling(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_fusion_enabler(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_conditional_nsm(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_gy_hate(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_draw_on_ss_handtrap(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_targets_opponent(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_gy_involved(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_link_conditioned_protection(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_conditional_protection(eff, card)
     if _r:
         atoms.append(_r)
     _r = detect_mentions_card_name(eff, card)

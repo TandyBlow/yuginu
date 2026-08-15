@@ -131,7 +131,6 @@ def _check_tribute_accessibility(deck: List[Card]) -> Tuple[float, dict]:
 
     # 统计祭品支援
     for c in deck:
-        text = (getattr(c, 'cdesc', '') or '') + (c.cname or '')
         # Token 生成
         for _meta, _full, atoms in iter_effect_groups_full(c, ROW_MAIN):
             for a in atoms:
@@ -147,8 +146,8 @@ def _check_tribute_accessibility(deck: List[Card]) -> Tuple[float, dict]:
         # 追加通召（Step A-5: ADDITIONAL_NORMAL_SUMMON_GRANT 声明原子读）
         if has_declaration(c, "ADDITIONAL_NORMAL_SUMMON_GRANT"):
             tribute_support += 2
-        # 代替解放
-        if '可以作为' in text and '解放' in text and '代替' in text:
+        # 代替解放（TRIBUTE_SUBSTITUTE 声明原子读，parser _support_atoms 发射）
+        if has_declaration(c, "TRIBUTE_SUBSTITUTE"):
             tribute_support += 1
 
     if tribute_needs == 0:
