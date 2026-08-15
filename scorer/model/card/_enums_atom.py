@@ -213,6 +213,12 @@ class AtomType(Enum):
     MATERIAL_REQUIREMENT = auto()  # 素材要求（payload=MaterialRequirement，供 ISD/SYN/ACC 显式消费）
     META_ATK_AURA_VALUE = auto()   # 攻守光环数值（icp/_meta_value META_ATK_DEF_AURA 读 cdesc）
     FIELD_PRESENCE_REQUIREMENT = auto()  # 场上条件要求（acc/_cond_table §4.3/§4.3.1，卡级声明）
+    GY_CONTENT_REQUIREMENT = auto()      # 墓地内容条件（§4.3 L109 ANY/L111 ARCHETYPE，卡级声明）
+    BANISH_STATE_REQUIREMENT = auto()    # 除外状态条件（L148 EXILED_OWN/L152 SELF_EXILED，卡级声明）
+    ALL_RESOURCE_ACTIVATION_COST = auto()  # 全资源代价条件（L154 手卡全弃/L156 场上全解放，卡级声明）
+    PHASE_BOUND_ACTIVATION = auto()      # 阶段绑定发动（L160 准备/结束阶段，卡级声明）
+    RITUAL_MATERIAL_TYPE_RESTRICTION = auto()  # 仪式召唤素材类型限制（L162 仪式/L164 通常，卡级声明）
+    CARD_CONDITION_CLASS = auto()        # 卡级条件分类（ACC 惩罚 L103/L105/L107；勿与逐效果 CONDITION_CLASS 混淆）
 
     # === Phase B 枚举对齐（2026-08-01）：代码发出的原子类型未入枚举，逐一补入 ===
     # 封锁/自肃原子（LOCK 提取器 _lock.py 发出的字符串类型）
@@ -328,6 +334,7 @@ class AtomType(Enum):
     FROM_HAND_ACTIVATION = auto()        # 手卡发动标志（mat/eff 3 标志忠实原子化）
     SELF_ATTACK_BLOCKED = auto()         # 自身攻击被限制
     ACTIVATION_BLOCKED = auto()          # 自身发动被限制
+    GY_CONTENT_MENTION = auto()          # 效果条件/cdesc 提及墓地有卡（_cond_table GY 目标守卫）
 
     # === 效果级元数据原子（2026-08-15：EffectMeta → EFFECT_HEAD payload 原子化） ===
     # 每效果组一个，is_meta=True 不进动作聚合；declaration_payload 装效果级字段结构体

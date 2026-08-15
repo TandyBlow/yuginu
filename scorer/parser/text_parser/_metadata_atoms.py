@@ -9,6 +9,7 @@ from model.card import AtomEffect, EffectMeta
 
 from ._condition_class import classify_condition_class
 from ._semantic_atoms import detect_semantic_atoms
+from ._cond_atoms import GY_CONTENT_ANY_RE
 
 
 def _meta_atom(type_: str, payload, eff_id: int, seq: int) -> AtomEffect:
@@ -101,6 +102,10 @@ def build_metadata_atoms(eff: EffectMeta, card=None) -> list[AtomEffect]:
     cc = classify_condition_class(eff.condition_text)  # Step A: COND→timing 折扣语义
     if cc is not None:
         a("CONDITION_CLASS", cc)
+    # 4b-8: GY 目标守卫（_cond_table TARGETS_HOW 循环 continue 的 1:1 复刻；join 顺序
+    # [condition_text, cdesc] 逐字一致。仅 ROW_MAIN 消费；pend/被滤组原子无消费方无害）
+    if GY_CONTENT_ANY_RE.search(' '.join(filter(None, [eff.condition_text, (card.cdesc or '') if card else '']))):
+        a("GY_CONTENT_MENTION", True)
     for _type, _payload in detect_semantic_atoms(eff, card):  # Step A-5: 其余声明原子
         a(_type, _payload)
     return atoms

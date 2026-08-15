@@ -100,37 +100,41 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
             total += base - d * 1.5
             if p.get('quantity', 1) >= 2:
                 total += (p['quantity'] - 1) * (0.3 if kind == 'HAND' else 0.2)
-    if re.search(r'自己手卡[是]?0张的场合才能发动', combined_text):
-        total += 3.0
-    if re.search(r'自己基本分比对方少的场合才能发动', combined_text):
-        total += 1.5
-    if re.search(r'自己基本分[是]?1000以下的场合才能发动', combined_text):
-        total += 3.0
-    if re.search(r'自己墓地(?:有|有\d+张以上).{0,5}卡的场合才能发动', combined_text):
-        total += 1.0
-    m = re.search(r'自己墓地有「([^」]+)」(.{0,15})卡存在的场合', combined_text)
-    if m:
-        arch = m.group(1)
-        d = _density('ARCHETYPE', arch)
-        # P44·DIV-1: 字段+卡片类型+区域的三维复合条件扣分
-        card_desc = m.group(2).strip()
-        if '仪式魔法' in card_desc:
-            arch_ritual_count = sum(1 for c in deck
-                                    if arch in c.carchetypes
-                                    and c.ctype & TYPE_SPELL
-                                    and (c.ctype & TYPE_RITUAL))
-            if arch_ritual_count == 0:
-                penalty = 4.5  # 完全不可满足
-            else:
-                penalty = 2.5 - d * 2.0
-            total += penalty
-        else:
+    # §4.3 卡级条件惩罚（CARD_CONDITION_CLASS：手卡0张/基本分比对方少/基本分1000以下）
+    for _cc in declaration_atoms_by_type(card, 'CARD_CONDITION_CLASS'):
+        _k = _cc.declaration_payload.get('kind')
+        if _k == 'HAND_EMPTY':
+            total += 3.0
+        elif _k == 'LP_LOWER_THAN_OPPONENT':
+            total += 1.5
+        elif _k == 'LP_LOW':
+            total += 3.0
+    # GY_CONTENT_REQUIREMENT（墓地有卡 ANY；墓地有「XX」卡 ARCHETYPE + P44·DIV-1 仪式分支）
+    for _gy in declaration_atoms_by_type(card, 'GY_CONTENT_REQUIREMENT'):
+        _gp = _gy.declaration_payload
+        if _gp.get('kind') == 'ANY':
             total += 1.0
+        elif _gp.get('kind') == 'ARCHETYPE':
+            arch = _gp.get('scope', '')
+            d = _density('ARCHETYPE', arch)
+            card_desc = _gp.get('card_desc', '')  # 空串被 _payload 丢弃，缺省走 else +1.0
+            if '仪式魔法' in card_desc:
+                arch_ritual_count = sum(1 for c in deck
+                                        if arch in c.carchetypes
+                                        and c.ctype & TYPE_SPELL
+                                        and (c.ctype & TYPE_RITUAL))
+                if arch_ritual_count == 0:
+                    penalty = 4.5  # 完全不可满足
+                else:
+                    penalty = 2.5 - d * 2.0
+                total += penalty
+            else:
+                total += 1.0
     for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         targets_how = meta_value(full, 'TARGETS_HOW', TargetType.NOT_APPLICABLE)
         if targets_how and 'OBJECT' in str(targets_how):
-            condition_text = ' '.join(filter(None, [m.condition_text, card.cdesc or '']))
-            if re.search(r'自己墓地(?:有|有\d+张以上).{0,5}卡的场合才能发动', condition_text):
+            # 守卫：效果条件/cdesc 已要求墓地有卡 → 跳过 GY 目标惩罚（防与 GY_CONTENT ANY 双计）
+            if meta_value(full, 'GY_CONTENT_MENTION', None) is not None:
                 continue
             for atom in atoms:
                 if atom.scopes_groups:
@@ -145,24 +149,32 @@ def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
                                 else:
                                     total += 0.5
                                 break
-    if re.search(r'从游戏中除外的自己的卡.{0,10}(?:\d+张以上|存在的场合)', combined_text):
-        total += 2.0
-    # §4.3: "这张卡在除外状态，[条件]的场合才能发动" → -1.5
-    # 区别于上一行"除外区的自己的卡"条件：此处限定"这张卡"自身处于除外状态
-    if re.search(r'这张卡在除外状态.{0,40}的场合才能发动', combined_text):
-        total += 1.5
-    if re.search(r'将手卡全部丢弃才能发动|把手卡全部丢弃才能发动', combined_text):
-        total += 4.0
-    if re.search(r'将自己场上怪兽全部解放才能发动|把自己场上怪兽全部解放才能发动', combined_text):
-        total += 3.5
+    # BANISH_STATE_REQUIREMENT（除外区自己的卡 +2.0；这张卡除外状态 +1.5）
+    for _bs in declaration_atoms_by_type(card, 'BANISH_STATE_REQUIREMENT'):
+        _bk = _bs.declaration_payload.get('kind')
+        if _bk == 'EXILED_OWN':
+            total += 2.0
+        elif _bk == 'SELF_EXILED':
+            total += 1.5
+    # ALL_RESOURCE_ACTIVATION_COST（手卡全部丢弃 +4.0；场上怪兽全部解放 +3.5）
+    for _ar in declaration_atoms_by_type(card, 'ALL_RESOURCE_ACTIVATION_COST'):
+        _ak = _ar.declaration_payload.get('kind')
+        if _ak == 'DISCARD_ALL_HAND':
+            total += 4.0
+        elif _ak == 'TRIBUTE_ALL_MONSTERS':
+            total += 3.5
     if re.search(r'不能通常召唤[。，].{0,30}从自己墓地把.{0,10}除外[可]?[以]?特殊召唤', combined_text):
         total += 1.0
-    if re.search(r'(?:我方的|自己的)?(?:准备阶段|结束阶段).{0,20}才能发动', combined_text):
+    # PHASE_BOUND_ACTIVATION（准备/结束阶段才可发动 +2.0，首匹配单发）
+    if declaration_atoms_by_type(card, 'PHASE_BOUND_ACTIVATION'):
         total += 2.0
-    if re.search(r'只使用仪式怪兽作仪式召唤的这张卡', combined_text):
-        total += 2.0
-    if re.search(r'只使用通常怪兽作仪式召唤的这张卡', combined_text):
-        total += 1.5
+    # RITUAL_MATERIAL_TYPE_RESTRICTION（仪式召唤只用仪式怪兽 +2.0 / 通常怪兽 +1.5）
+    for _rm in declaration_atoms_by_type(card, 'RITUAL_MATERIAL_TYPE_RESTRICTION'):
+        _rk = _rm.declaration_payload.get('kind')
+        if _rk == 'RITUAL_ONLY':
+            total += 2.0
+        elif _rk == 'NORMAL_ONLY':
+            total += 1.5
     for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
         ce = meta_value(full, 'CONDITIONAL_ENHANCEMENT', None)
         if (ce is not None

@@ -5,7 +5,9 @@
 跨效果配对命中，cdesc 单独扫不出）。因此本发射必须在效果解析+声明过滤后按同一 text 扫描，
 不能放 _declaration.py（声明提取先于效果分段）。
 
-本模块发射 FIELD_PRESENCE_REQUIREMENT；后续 GY_CONTENT/BANISH_STATE 等 COND 原子同挂此处。
+本模块发射 FIELD_PRESENCE_REQUIREMENT 及 4b-8..13 其余 COND 原子
+（GY_CONTENT/BANISH_STATE/ALL_RESOURCE/PHASE_BOUND/RITUAL_MATERIAL/CARD_CONDITION_CLASS）。
+各模式一律 re.search 首匹配单发（旧消费端同 first-match，findall 会致双计）。
 """
 
 import re
@@ -39,6 +41,10 @@ _REGION_PATTERNS = [
     (r'这张卡在灵摆区存在[，,].*?自己场上有([一-鿟]+族|「[^」]+」)怪兽(\d+)只以上', 'PENDULUM'),
 ]
 
+# 4b-8: 墓地有卡正则（GY_CONTENT ANY + per-effect GY_CONTENT_MENTION 守卫共用）。
+# join 顺序 [condition_text, cdesc] 须与 _cond_table TARGETS_HOW 循环守卫逐字一致。
+GY_CONTENT_ANY_RE = re.compile(r'自己墓地(?:有|有\d+张以上).{0,5}卡的场合才能发动')
+
 
 def _region_prefixed(text: str, start: int) -> bool:
     prefix = text[max(0, start - 16):start]
@@ -52,7 +58,7 @@ def _payload(kind: str, **kw):
 
 
 def extract_cond_table_atoms(card, main_metas) -> list:
-    """复刻 _cond_table combined_text（cdesc + ROW_MAIN 条件句）扫描，发 FIELD_PRESENCE_REQUIREMENT。
+    """复刻 _cond_table combined_text（cdesc + ROW_MAIN 条件句）扫描，发 FIELD_PRESENCE 与 4b-8..13 COND 原子。
 
     main_metas = ROW_MAIN 效果组 EffectMeta 列表（声明过滤后，与消费端 effect_heads 一致）。
     payload kind 分派惩罚公式；region_prefixed 供消费端跳过密度型站点（区域型由本组单独发）。
@@ -105,6 +111,40 @@ def extract_cond_table_atoms(card, main_metas) -> list:
                      scope=scope_val.strip('「」'),
                      quantity=int(mm.group(2)))
         atoms.append(AtomEffect(type="FIELD_PRESENCE_REQUIREMENT", declaration_payload=p))
+
+    # ===== 4b-8..13: _cond_table 余下 COND 扣分项原子（同 combined_text，re.search 首匹配单发） =====
+    # GY_CONTENT_REQUIREMENT（墓地有卡 ANY；墓地有「XX」卡 ARCHETYPE，card_desc 可能为空串被 _payload 丢弃）
+    if GY_CONTENT_ANY_RE.search(text):
+        atoms.append(AtomEffect(type="GY_CONTENT_REQUIREMENT", declaration_payload=_payload('ANY')))
+    m = re.search(r'自己墓地有「([^」]+)」(.{0,15})卡存在的场合', text)
+    if m is not None:
+        atoms.append(AtomEffect(type="GY_CONTENT_REQUIREMENT",
+                                declaration_payload=_payload('ARCHETYPE', scope=m.group(1), card_desc=m.group(2).strip())))
+    # BANISH_STATE_REQUIREMENT（除外区自己的卡；这张卡除外状态）
+    if re.search(r'从游戏中除外的自己的卡.{0,10}(?:\d+张以上|存在的场合)', text):
+        atoms.append(AtomEffect(type="BANISH_STATE_REQUIREMENT", declaration_payload=_payload('EXILED_OWN')))
+    if re.search(r'这张卡在除外状态.{0,40}的场合才能发动', text):
+        atoms.append(AtomEffect(type="BANISH_STATE_REQUIREMENT", declaration_payload=_payload('SELF_EXILED')))
+    # ALL_RESOURCE_ACTIVATION_COST（手卡全部丢弃；场上怪兽全部解放）
+    if re.search(r'将手卡全部丢弃才能发动|把手卡全部丢弃才能发动', text):
+        atoms.append(AtomEffect(type="ALL_RESOURCE_ACTIVATION_COST", declaration_payload=_payload('DISCARD_ALL_HAND')))
+    if re.search(r'将自己场上怪兽全部解放才能发动|把自己场上怪兽全部解放才能发动', text):
+        atoms.append(AtomEffect(type="ALL_RESOURCE_ACTIVATION_COST", declaration_payload=_payload('TRIBUTE_ALL_MONSTERS')))
+    # PHASE_BOUND_ACTIVATION（准备/结束阶段才可发动）
+    if re.search(r'(?:我方的|自己的)?(?:准备阶段|结束阶段).{0,20}才能发动', text):
+        atoms.append(AtomEffect(type="PHASE_BOUND_ACTIVATION", declaration_payload=_payload('PHASE')))
+    # RITUAL_MATERIAL_TYPE_RESTRICTION（仪式召唤只使用仪式/通常怪兽，无 TYPE_RITUAL 门控——旧代码不判型）
+    if re.search(r'只使用仪式怪兽作仪式召唤的这张卡', text):
+        atoms.append(AtomEffect(type="RITUAL_MATERIAL_TYPE_RESTRICTION", declaration_payload=_payload('RITUAL_ONLY')))
+    if re.search(r'只使用通常怪兽作仪式召唤的这张卡', text):
+        atoms.append(AtomEffect(type="RITUAL_MATERIAL_TYPE_RESTRICTION", declaration_payload=_payload('NORMAL_ONLY')))
+    # CARD_CONDITION_CLASS（卡级 ACC 条件惩罚；独立类型名，勿与逐效果 CONDITION_CLASS(ICP timing) 混淆）
+    if re.search(r'自己手卡[是]?0张的场合才能发动', text):
+        atoms.append(AtomEffect(type="CARD_CONDITION_CLASS", declaration_payload=_payload('HAND_EMPTY', penalty=-3.0)))
+    if re.search(r'自己基本分比对方少的场合才能发动', text):
+        atoms.append(AtomEffect(type="CARD_CONDITION_CLASS", declaration_payload=_payload('LP_LOWER_THAN_OPPONENT', penalty=-1.5)))
+    if re.search(r'自己基本分[是]?1000以下的场合才能发动', text):
+        atoms.append(AtomEffect(type="CARD_CONDITION_CLASS", declaration_payload=_payload('LP_LOW', penalty=-3.0)))
 
     for a in atoms:
         a.category = "declaration"
