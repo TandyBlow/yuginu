@@ -11,7 +11,7 @@ from typing import Dict, List, Optional, Tuple
 from model.card import (
     Card, EffectMeta, TriggerCondition,
     declaration_pairs, ROW_MAIN, ROW_PENDULUM,
-    iter_effect_groups,
+    iter_effect_groups, iter_effect_groups_full,
 
 )
 from database.card_db import TYPE_PENDULUM
@@ -34,8 +34,7 @@ from ._synergy_bonuses import _self_enabling_chain_bonus, _cost_reuse_bonus
 from ._cost_as_effect import apply_cost_as_effect_modifications
 
 def _mutual_exclusive_gid(atoms):
-    """读互斥组id：FREQUENCY_RESTRICTION 原子的 shared_effect_ids 非空时返回（tuple），否则 None。
-    统一 CHOOSE_ONE 与 SHARED_OPT 两种检测模式的组身份（2026-08-12）。"""
+
     for a in atoms:
         if a.type == "FREQUENCY_RESTRICTION" and a.shared_effect_ids:
             return tuple(a.shared_effect_ids)
@@ -43,25 +42,16 @@ def _mutual_exclusive_gid(atoms):
 
 
 def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
-    """计算D₁ ICP（0~10）
-    P52-ARCH-4: deck参数用于cost_as_effect_flag的精确检测
-    """
-
     total = 0.0
 
-    # === 怪兽效果（含互斥组聚合） ===
-    # 先计算所有效果的ICP，再按 shared_effect_ids 统一分组（CHOOSE_ONE + SHARED_OPT 两种检测模式）
-    # 2026-08-13 迁移：原排除列表（SUMMON_RULE/USE_RESTRICTION/RITUAL_CONDITION/NAME_TREATED_AS_*）
-    # 全部删除——这些声明/规则/限制已迁为 ceffects[0] 声明原子，parser 不再生成 row1 效果，
-    # 行1 纯净（仅真效果 + INHERENT_SUMMON）。
-    _eff_icp_cache: List[Tuple[EffectMeta, List, float]] = []
-    for meta, atoms in iter_effect_groups(card, ROW_MAIN):
-        eff_value = calculate_effect_icp(meta, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
-        _eff_icp_cache.append((meta, atoms, eff_value))
+    _eff_icp_cache: List[Tuple[EffectMeta, List, List, float]] = []
+    for meta, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        eff_value = calculate_effect_icp(meta, full, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
+        _eff_icp_cache.append((meta, full, atoms, eff_value))
 
-    # 2026-08-12 统一互斥组聚合：组内 sum×1/√n（n≥2），n=1 不打折。其余正常求和。
+    # 统一互斥组聚合：组内 sum×1/√n（n≥2），n=1 不打折。其余正常求和。
     _me_groups: Dict[tuple, List[float]] = {}
-    for meta, atoms, eff_value in _eff_icp_cache:
+    for meta, full, atoms, eff_value in _eff_icp_cache:
         gid = _mutual_exclusive_gid(atoms)
         if gid is not None:
             _me_groups.setdefault(gid, []).append(eff_value)
@@ -77,8 +67,8 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
 
     # === P57-ARCH-1: 灵摆效果独立解析和计分 ===
     # 2026-08-13 迁移：排除列表删除（同主效果行，见上方注释）。
-    for meta, atoms in iter_effect_groups(card, ROW_PENDULUM):
-        eff_value = calculate_effect_icp(meta, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
+    for meta, full, atoms in iter_effect_groups_full(card, ROW_PENDULUM):
+        eff_value = calculate_effect_icp(meta, full, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
         total += eff_value
 
     # 所有怪兽添加身板价值（身体存在基线 + 战斗数值）

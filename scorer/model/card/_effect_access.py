@@ -13,7 +13,7 @@ _METADATA_TYPES = frozenset({
     'SUMMON_ORIGIN_REQUIREMENT', 'SUMMON_MATERIAL_CONDITION', 'CONDITIONAL_AMPLIFICATION',
     'CONDITIONAL_ENHANCEMENT', 'AGGREGATION_MODE', 'CONDITIONAL_EFFECT_GRANT', 'NO_SEQUENTIAL_DISCOUNT',
     'ISD_MODIFIER', 'CONDITIONAL_GROUPS', 'ACTIVATION_STATE_CONDITION', 'OPTIONAL_ALT_COST',
-    'CONDITIONAL_CHOICE_UPGRADE', 'CONDITION_CLASS',
+    'CONDITIONAL_CHOICE_UPGRADE', 'CONDITION_CLASS', 'COSTS',
 })
 
 _EFFECT_HEAD = "EFFECT_HEAD"
@@ -60,6 +60,12 @@ def find_atom(atoms, type_):
         if a.type == type_:
             return a
     return None
+
+
+def meta_value(full, type_, default=None):
+    """读元数据原子 payload；原子未命中返回 default。打分只从原子入手的主读法。"""
+    a = find_atom(full, type_)
+    return a.declaration_payload if a is not None else default
 
 
 def group_metadata(atoms):

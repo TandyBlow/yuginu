@@ -11,15 +11,16 @@ _PREFIX = "TRIGGER_"
 
 
 def get_trigger_atom(eff):
-    """返回效果的第一个 TRIGGER_* 原子；无触发原子 → None。"""
-    for a in eff.atoms:
+    """返回效果的第一个 TRIGGER_* 原子；输入 EffectMeta（.atoms）或原子列表；无 → None。"""
+    atoms = eff.atoms if hasattr(eff, 'atoms') else eff
+    for a in atoms:
         if a.type.startswith(_PREFIX):
             return a
     return None
 
 
 def get_trigger_condition(eff_or_meta) -> TriggerCondition:
-    """反解触发条件枚举；输入 EffectMeta 直读 meta.trigger_condition，输入 Effect 从 TRIGGER_* 原子反解；无 → UNKNOWN。"""
+    """反解触发条件枚举；输入 EffectMeta 直读 meta.trigger_condition，输入原子列表从 TRIGGER_* 反解；无 → UNKNOWN。"""
     tc = getattr(eff_or_meta, 'trigger_condition', None)
     if tc is not None:
         return tc
@@ -34,7 +35,7 @@ def get_trigger_condition(eff_or_meta) -> TriggerCondition:
 
 
 def get_trigger_decl(eff_or_meta) -> TriggerDecl:
-    """读取触发家族结构；输入 EffectMeta 直读 meta.trigger_decl，输入 Effect 读原子 payload。
+    """读取触发家族结构；输入 EffectMeta 直读 meta.trigger_decl，输入原子列表读 TRIGGER payload。
 
     返回空 TriggerDecl 而非 None：消费方直接 `.trigger_subject` / `.compound_trigger` 等
     字段访问不炸；需判"是否有触发原子"用 get_trigger_atom / get_trigger_condition。
@@ -49,11 +50,12 @@ def get_trigger_decl(eff_or_meta) -> TriggerDecl:
 
 
 def has_trigger(eff_or_meta, name: str) -> bool:
-    """是否含指定触发；EffectMeta 比对 trigger_condition，Effect 查 TRIGGER_* 原子。"""
+    """是否含指定触发；EffectMeta 比对 trigger_condition，原子列表查 TRIGGER_* 原子。"""
     tc = getattr(eff_or_meta, 'trigger_condition', None)
     if tc is not None:
         try:
             return tc == TriggerCondition[name]
         except KeyError:
             return False
-    return any(a.type == _PREFIX + name for a in eff_or_meta.atoms)
+    atoms = eff_or_meta.atoms if hasattr(eff_or_meta, 'atoms') else eff_or_meta
+    return any(a.type == _PREFIX + name for a in atoms)

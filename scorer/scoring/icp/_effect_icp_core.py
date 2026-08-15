@@ -14,11 +14,11 @@ from ._effect_icp_atoms import _accumulate_atoms_icp
 from ._effect_icp_group import _accumulate_conditional_group_icp
 from ._effect_icp_post import (_accumulate_conditional_amplification_icp, _apply_effect_level_finalizers)
 
-def calculate_effect_icp(meta: EffectMeta, atoms: List, card: Card, deck: Optional[List[Card]] = None) -> float:
-    """计算单个效果的ICP贡献（公开接口，eff.py 复用）。meta=效果级字段，atoms=该组原子列表。"""
+def calculate_effect_icp(meta: EffectMeta, full: List, atoms: List, card: Card, deck: Optional[List[Card]] = None) -> float:
+    """计算单个效果的ICP贡献（公开接口，eff.py 复用）。meta=效果级字段（文本读过渡），full=全原子含元数据，atoms=动作原子。"""
     total = 0.0
     (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
-     self_select_discount, opponent_self_select) = _compute_effect_multipliers(meta, atoms, card)
+     self_select_discount, opponent_self_select) = _compute_effect_multipliers(meta, full, atoms, card)
     if meta.conditional_groups:
         total += _accumulate_conditional_group_icp(
             meta, card, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,

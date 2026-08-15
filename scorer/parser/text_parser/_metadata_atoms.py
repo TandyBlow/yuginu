@@ -66,6 +66,8 @@ def build_metadata_atoms(eff: EffectMeta) -> list[AtomEffect]:
         a("PASSIVE_ZONE", eff.passive_zone)
     if not _is_default(eff.is_negation_immune):
         a("NEGATION_IMMUNE", eff.is_negation_immune)
+    if not _is_default(eff.costs):
+        a("COSTS", eff.costs)
     for lock in eff.self_lock:
         a("SELF_LOCK", lock)
     if not _is_default(eff.summon_origin_requirement):

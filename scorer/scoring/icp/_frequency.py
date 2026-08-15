@@ -1,4 +1,4 @@
-from model.card import get_trigger_condition
+from model.card import get_trigger_condition, meta_value
 
 """_frequency — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
@@ -16,8 +16,8 @@ from probability_tables import (
 
 
 
-def _aggregate_frequency(meta, atoms, card: Card) -> float:
-    """聚合所有频率约束 — min规则（§2.5）"""
+def _aggregate_frequency(meta, full, atoms, card: Card) -> float:
+    """聚合所有频率约束 — min规则（§2.5）。meta=文本读过渡，full=全原子含元数据。"""
     freq_atom = next((a for a in atoms if a.type == "FREQUENCY_RESTRICTION"), None)
     if freq_atom is not None:
         freq_str = freq_atom.declaration_payload.name if hasattr(freq_atom.declaration_payload, 'name') else str(freq_atom.declaration_payload)
@@ -27,7 +27,7 @@ def _aggregate_frequency(meta, atoms, card: Card) -> float:
         mult = FREQUENCY.get("NO_RESTRICTION", 2.0)
 
     # P45-FIX: 通用min规则——所有频率限制取最严格值
-    if meta.is_one_time_use:
+    if meta_value(full, 'ONE_TIME_USE', False):
         mult = min(mult, FREQUENCY.get("ONE_TIME_USE", 1.0))
 
     # RESOURCE_BOUNDED: 动态公式 1.0 + 0.3 × (max_uses - 1), 上限 ×2.0
