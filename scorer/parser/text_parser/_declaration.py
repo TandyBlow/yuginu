@@ -217,6 +217,13 @@ def extract_declaration_atoms(card) -> list:
     for nm, cap in sorted(equipment_cap.items()):
         atoms.append(AtomEffect(type="EQUIPMENT_CAP", quantity=float(cap),
                                 scopes_groups=[[ScopeCondition(scope_type="EXACT_NAME", value=nm)]]))
+    # Step A-5: 超量叠放/升阶替代出场路径（scoring/isd_extensions/xyz_change.py:12 同款）
+    _xyz_text = (card.cdesc or "") + (card.cpend or "")
+    if (re.search(r'(?:叠放|重叠).{0,10}(?:超量召唤|XYZ召唤)', _xyz_text)
+            or re.search(r'以.{0,10}作为超量素材(?:来|进行)超量召唤', _xyz_text)
+            or re.search(r'也能把.{0,30}叠放来超量召唤', _xyz_text)
+            or re.search(r'升阶魔法|RUM|Rank-Up|Rank[ -]?Up', _xyz_text, re.IGNORECASE)):
+        atoms.append(AtomEffect(type="XYZ_CHANGE_PATH"))
 
     # 2026-08-13: USE_RESTRICTION 声明原子（从 row1 EffectMeta 迁移）——逐句判定，
     # 复用 detect_trigger 的 rules_cardtype._rule_use_restriction 判定，保证与原

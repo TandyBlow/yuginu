@@ -5,27 +5,14 @@ from model.card import get_trigger_condition
 
 from utils import clamp
 
-from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full
+from model.card import Card, TriggerCondition, AtomEffect, TargetOwner, ROW_MAIN, iter_effect_groups_full, has_declaration
 from database.card_db import TYPE_XYZ
 import re
 
-_XYZ_CHANGE_PATTERNS = [
-    re.compile(r'(?:叠放|重叠).{0,10}(?:超量召唤|XYZ召唤)'),
-    re.compile(r'以.{0,10}作为超量素材(?:来|进行)超量召唤'),
-    re.compile(r'也能把.{0,30}叠放来超量召唤'),
-]
-
 
 def _has_xyz_change_path(card: Card) -> bool:
-    """检测卡片是否具有叠放召唤替代路径（spec正则匹配）"""
-    text = (card.cdesc or '') + (card.cpend or '')
-    for pattern in _XYZ_CHANGE_PATTERNS:
-        if pattern.search(text):
-            return True
-    # 也检查效果文本中是否包含Rank-Up魔法类模式
-    if re.search(r'升阶魔法|RUM|Rank-Up|Rank[ -]?Up', text, re.IGNORECASE):
-        return True
-    return False
+    """检测卡片是否具有叠放召唤替代路径（Step A-5: XYZ_CHANGE_PATH 声明原子读）"""
+    return has_declaration(card, "XYZ_CHANGE_PATH")
 
 
 def apply_use_restriction_with_xyz_change_exemption(card: Card, deck: list[Card]) -> None:
