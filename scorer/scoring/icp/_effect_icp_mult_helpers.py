@@ -7,12 +7,9 @@ _compute_effect_multipliers 单函数体超 200 行, 抽尾段两块独立逻辑
 """
 from model.card import get_trigger_condition, meta_value
 
-import re
-
 
 from model.card import TriggerCondition
 
-from ._constants import opponent_self_select_patterns
 from ._factors import compute_self_select_discount
 
 
@@ -48,16 +45,17 @@ def _apply_cond_timing_discount(full, atoms):
         atom.timing_window_multiplier *= cond_timing_discount
 
 
-def _compute_opponent_self_select(meta):
+def _compute_opponent_self_select(meta, atoms):
     """P44-GAP-3A/B/C: opponent_self_select_discount — 对方自选去除打折。
 
     P44-GAP-3C增强: 多区域OR选择时按对手偏好重新加权（§3.4.1.1）。
     返回 (self_select_discount, opponent_self_select)。
+    Step A: 对方自选检测由 parser 算好进原子 target_selection 字段（禁读原文正则）；
+    区域/强制细分（zones/is_mandatory）仍读原文（4b 迁）。
     """
     all_text = meta.condition_text + meta.effect_text
     opponent_self_select = any(
-        bool(re.search(pattern, all_text))
-        for pattern in opponent_self_select_patterns
+        a.target_selection == "OPPONENT_CHOOSES" for a in atoms
     )
     if opponent_self_select:
         # P44-GAP-3C: 从文本中检测涉及的区域，按对手偏好加权
