@@ -181,3 +181,10 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **首匹配单发约束**：旧消费端每模式 `re.search` 首匹配单次惩罚；发射端必须每卡每模式最多发 1 原子（PHASE 全库 283 卡中 2 卡文本含两处"准备/结束阶段"——findall 会双计致 +4.0）。`_cond_atoms.py` 模块注释固化此约束。
 - **GY 目标守卫**：`_cond_table` TARGETS_HOW 循环的 `continue` 守卫（效果条件/cdesc 含"墓地有卡"则跳过 GY 目标惩罚）由新 per-effect 元数据原子 `GY_CONTENT_MENTION` 承接——`build_metadata_atoms` 内 `' '.join(filter(None,[condition_text, cdesc]))` 与消费端逐字一致，防双计。死路径（全库 0 命中）仍保留原子以完成禁读原文。
 - **验证**：4 并行对抗 agent 全 CONFIRM（含发射端/消费端 combined_text 逐字同构实证）；443 候选卡（全模式 cdesc 命中 + 27 workflow 样本）迁移前后 `_calculate_cond_table_penalty` 0 漂移（空 deck + 候选 deck 双套）；`_cond_table` 残留原文扫描仅 L158（不能通常召唤除外特召）与 L186（灵摆区特召）两条，属预期渐进迁移。
+
+## 4b 批3：syn 批原子化（2026-08-15 会话4）
+
+- **FROM_HAND_MENTION（4b-14）**：syn handtrap 角色（`_roles_core` R5）"从手卡" in condition+cost → 新 per-effect 原子。**勿用 `FROM_HAND_ACTIVATION.from_hand_any`**（superset：含 effect+[:50]，实测 997 from_hand_any vs 223 handtrap，GAP=774，误用会虚增 Handtrap 角色）。注册 _METADATA_TYPES 是硬要求（仅 enum 会让原子泄漏进 all_atoms 动作视图被当粒度原子计分）。
+- **SELF_REFERENCE +in_cond_or_effect（4b-15）**：`_has_self_constraint_trigger`（`_role_score_fusion` 两调用方）"这张卡" in cond **各自** eff → 新增独立 OR 标志（勿复用 in_cond_effect 拼接——解析器分隔符≥2 字符使跨边界实为 0，但标志承载消费端精确谓词）。消费端 `(meta_value(...) or {}).get('in_cond_or_effect', False)`；保留 alternative_trigger.has_self_constraint 分支（既存死分支，原样保现状）。
+- **OPPONENT_TURN_MENTION + get_trigger_probability full 参（4b-16）**：`_ti_matching` OPPONENT_TURN 分支文本读 → 新 per-effect 原子。**必须保留 spell_speed>=2 门控**（丢弃会致 SPEED-1 效果从 OPTIONAL_CONDITIONAL/OPPONENT_COOPERATION 漂到 OPPONENT_TURN，实测 8 组真漂移）：分支读 `meta_value(full,'SPELL_SPEED',1)>=2`（SPELL_SPEED 原子仅 !=1 发射、缺省回退 1，天然等效旧逻辑）。`get_trigger_probability` 加 `full` 参，2 调用方（`_ti:78`/`_cost_ti_score:113`）改 iter_effect_groups_full 传 full，动作原子列表恒等。
+- **FUSION_SPELL（4b-17）**：coherence/checks 融合魔法判定 → 卡级声明原子，`_declaration.py` 发射。**必须直切 `card.cdesc[:50]`**（`desc=cdesc+'\n'+cpend` 的 '\n' 移动 [:50] 边界致 8 卡漂移）。保留旧 [:50] 窗口启发式（蒂迈欧之眼/法之圣典等 融合 在 50 后仍不计——忠实复刻旧语义）。仅替换 coherence/checks:40，勿用于 acc/_isd_ed（不同谓词）。
