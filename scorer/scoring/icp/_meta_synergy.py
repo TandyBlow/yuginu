@@ -6,7 +6,7 @@ from typing import List, Optional
 
 from model.card import (
     Card, TriggerCondition, ScopeCondition, MetaEffectType, ROW_MAIN,
-    iter_effect_groups,
+    iter_effect_groups_full,
 
 )
 
@@ -22,7 +22,7 @@ def _calc_meta_effect_synergy(card: Card, deck: List[Card]) -> float:
     进行完整的卡组扫描，计算被影响卡的价值增量总和。
     """
     total = 0.0
-    for _, atoms in iter_effect_groups(card, ROW_MAIN):
+    for _, _, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for atom in atoms:
             if atom.meta_effect_type is not None:
                 mt = atom.meta_effect_type
@@ -45,8 +45,8 @@ def calculate_meta_effect_synergy(C: Card, D: List[Card]) -> float:
     meta_synergy = 0.0
 
     # §5.10 spec精确路径：仅处理effect.trigger_condition == PASSIVE_META_GRANT
-    for m, atoms in iter_effect_groups(C, ROW_MAIN):
-        if get_trigger_condition(m) == TriggerCondition.PASSIVE_META_GRANT:
+    for _, full, atoms in iter_effect_groups_full(C, ROW_MAIN):
+        if get_trigger_condition(full) == TriggerCondition.PASSIVE_META_GRANT:
             meta = parse_meta_effect_grant(atoms)
             if meta is None:
                 continue
@@ -75,8 +75,8 @@ def calculate_meta_effect_synergy(C: Card, D: List[Card]) -> float:
 def _calc_meta_effect_synergy_non_passive_meta_grant(card: Card, deck: List[Card]) -> float:
     """扫描非PASSIVE_META_GRANT效果中的meta_effect_type原子（兜底路径）"""
     total = 0.0
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
-        if get_trigger_condition(m) == TriggerCondition.PASSIVE_META_GRANT:
+    for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
+        if get_trigger_condition(full) == TriggerCondition.PASSIVE_META_GRANT:
             continue  # 已在calculate_meta_effect_synergy主路径处理
         for atom in atoms:
             if atom.meta_effect_type is not None:
@@ -112,7 +112,7 @@ def _meta_effect_grant_bonus(card: Card) -> float:
     SYN阶段的完整D-scan通过 _calc_meta_effect_synergy 给出精确值。
     """
     bonus = 0.0
-    for m, atoms in iter_effect_groups(card, ROW_MAIN):
+    for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
         for atom in atoms:
             if atom.meta_effect_type is not None:
                 mt = atom.meta_effect_type.name if hasattr(atom.meta_effect_type, 'name') else str(atom.meta_effect_type)
@@ -148,7 +148,7 @@ def _meta_effect_grant_bonus(card: Card) -> float:
                 elif atk >= 1500: P_persist = 0.65
                 else: P_persist = 0.50
                 # PASSIVE_META_GRANT: 只要卡在场上一直适用
-                if get_trigger_condition(m).name == "PASSIVE_META_GRANT":
+                if get_trigger_condition(full).name == "PASSIVE_META_GRANT":
                     P_affected = P_persist  # 持续适用，但C越脆弱有效期越短
                 else:
                     P_affected = 0.70
