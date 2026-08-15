@@ -1,4 +1,4 @@
-from model.card import iter_effect_groups
+from model.card import iter_effect_groups_full, get_trigger_condition
 
 #!/usr/bin/env python3
 """
@@ -42,11 +42,12 @@ for i, cid in enumerate(all_ids):
         anomalies["PARSE_ERROR"].append((card.cname, cid, str(e)))
         continue
 
-    for m, atoms in iter_effect_groups(parsed, ROW_MAIN):
-        tc_name = m.trigger_condition.name if m.trigger_condition else "None"
+    for _, full, atoms in iter_effect_groups_full(parsed, ROW_MAIN):
+        m = full[0].declaration_payload if full and full[0].type == 'EFFECT_HEAD' else None
+        tc_name = m.trigger_condition.name if m and m.trigger_condition else "None"
         atom_types = [a.type for a in atoms] if atoms else []
-        cost_types = [c.type for c in m.costs] if m.costs else []
-        has_caidong = '才能发动' in m.effect_text
+        cost_types = [c.type for c in m.costs] if m and m.costs else []
+        has_caidong = '才能发动' in (m.effect_text if m else '')
 
         # --- A: tc=UNKNOWN 但有原子 ---
         if tc_name == "UNKNOWN" and atom_types:
@@ -188,8 +189,8 @@ for cid in all_ids:
     if card.ctype & TYPE_NORMAL:
         continue
     try:
-        for m, atoms in iter_effect_groups(segment_card(card), ROW_MAIN):  # 行1=主要效果（2D）
-            tc_counter[m.trigger_condition.name if m.trigger_condition else "None"] += 1
+        for _, full, atoms in iter_effect_groups_full(segment_card(card), ROW_MAIN):  # 行1=主要效果（2D）
+            tc_counter[get_trigger_condition(full).name if get_trigger_condition(full) else "None"] += 1
             for a in atoms:
                 atom_counter[a.type] += 1
     except:
