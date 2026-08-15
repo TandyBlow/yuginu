@@ -595,6 +595,74 @@ opponent_zone_preference = {
 | SUMMON_FREQUENCY_RESTRICTION | 卡级声明·召唤频率限制（payload=FrequencyRestriction） | 声明原子（不入 ICP） |
 | EQUIPMENT_CAP | 卡级声明·装备上限 | 声明原子（不入 ICP） |
 | MATERIAL_REQUIREMENT | 卡级声明·素材要求（payload=MaterialRequirement，供 ISD/SYN/ACC 显式消费） | 声明原子（不入 ICP） |
+| META_ATK_AURA_VALUE | 卡级声明·攻守光环数值（META_ATK_DEF_AURA 读 cdesc 攻击力±N） | 声明原子（不入 ICP） |
+| FIELD_PRESENCE_REQUIREMENT | 卡级声明·场上条件要求（acc §4.3/§4.3.1） | 声明原子（不入 ICP） |
+| GY_CONTENT_REQUIREMENT | 卡级声明·墓地内容条件（§4.3 ANY/ARCHETYPE） | 声明原子（不入 ICP） |
+| BANISH_STATE_REQUIREMENT | 卡级声明·除外状态条件（EXILED_OWN/SELF_EXILED） | 声明原子（不入 ICP） |
+| ALL_RESOURCE_ACTIVATION_COST | 卡级声明·全资源代价条件（手卡全弃/场上全解放） | 声明原子（不入 ICP） |
+| PHASE_BOUND_ACTIVATION | 卡级声明·阶段绑定发动（准备/结束阶段） | 声明原子（不入 ICP） |
+| RITUAL_MATERIAL_TYPE_RESTRICTION | 卡级声明·仪式素材类型限制（仪式/通常） | 声明原子（不入 ICP） |
+| CARD_CONDITION_CLASS | 卡级声明·卡级条件分类（HAND_EMPTY/LP_LOW；勿与逐效果 CONDITION_CLASS 混淆） | 声明原子（不入 ICP） |
+| FUSION_SPELL | 卡级声明·融合魔法卡（TYPE_SPELL+融合 in cname/cdesc[:50]） | 声明原子（不入 ICP） |
+| RITUAL_BANISH_ALTERNATIVE | 卡级声明·仪式魔法墓地除外替代（isd tribute channel B） | 声明原子（不入 ICP） |
+| FUSION_SPELL_PRESENCE | 卡级声明·融合提及（全文 cdesc/cname） | 声明原子（不入 ICP） |
+| RITUAL_SEARCH_SUPPORT | 卡级声明·仪式检索支持（宽松正则） | 声明原子（不入 ICP） |
+| HAND_DISCARD_EFFECT | 卡级声明·手牌破坏提及（isd event_driven） | 声明原子（不入 ICP） |
+| EVENT_KEYWORD_PRODUCER | 卡级声明·事件关键词产生（isd event_stats） | 声明原子（不入 ICP） |
+| TUNER_RECRUITER | 卡级声明·调整特召提及（isd summon_method） | 声明原子（不入 ICP） |
+| NORMAL_MONSTER_SUPPORT | 卡级声明·通常怪兽支援（syn 5 上下文） | 声明原子（不入 ICP） |
+| TRIBUTE_SUBSTITUTE | 卡级声明·解放代用（coherence 三词共现） | 声明原子（不入 ICP） |
+| MANDATORY | 必发/选发 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| SPELL_SPEED | 魔法速度 1/2/3 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| QUICK_EFFECT | 是否诱发即时效果 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| TIMING_WORD | IF/WHEN 时机词 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| TARGETS_HOW | 取对象方式 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| ONE_TIME_USE | 一回合一次（区别于频率乘数原子） | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| TRIGGERED_PASSIVE | 一次性触发→持续生效复合模式 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| ACTIVATION_SOURCE | 发动来源（手卡/墓地/灵摆区...） | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| PASSIVE_ZONE | 被动效果生效区域 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| NEGATION_IMMUNE | 免疫无效 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| SELF_LOCK | 自肃（每锁一个原子） | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| SUMMON_ORIGIN_REQUIREMENT | 召唤来源要求 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| SUMMON_MATERIAL_CONDITION | 素材条件 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| CONDITIONAL_AMPLIFICATION | 条件放大 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| CONDITIONAL_ENHANCEMENT | 条件增强 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| AGGREGATION_MODE | 组内聚合模式（MAX_IN_GROUP） | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| CONDITIONAL_EFFECT_GRANT | 条件性赋予效果 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| NO_SEQUENTIAL_DISCOUNT | 免顺序折扣 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| ISD_MODIFIER | 独立发动判定修饰（can_activate_from_hand） | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| CONDITIONAL_GROUPS | 条件组 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| ACTIVATION_STATE_CONDITION | 有发动状态条件 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| OPTIONAL_ALT_COST | 可选替代代价 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| CONDITIONAL_CHOICE_UPGRADE | 条件性选择升级 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| CONDITION_CLASS | 发动条件分类（FIELD_EMPTY/HAND_EMPTY/LP_LOW → COND→timing 折扣） | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| IMPLICIT_ZONE_OPERATION | 隐式区域操作（目标LOCATION+操作类型） | 语义原子（payload 结构化语义） |
+| RITUAL_MATERIAL_SOURCE_RESTRICTION | 仪式素材来源限制（仅场上） | 语义原子（payload 结构化语义） |
+| XYZ_CHANGE_PATH | 叠放/升阶超量替代出场路径 | 语义原子（payload 结构化语义） |
+| ADDITIONAL_NORMAL_SUMMON_GRANT | 追加通召供给 | 语义原子（payload 结构化语义） |
+| MENTIONS_CARD_NAME | 文本提及卡名/字段（供提及兜底） | 语义原子（payload 结构化语义） |
+| SELF_EXILE_END_PHASE | 结束阶段自身除外（灵魂型离场） | 语义原子（payload 结构化语义） |
+| SELF_RETURN_HAND_END_PHASE | 结束阶段自身回手（灵魂怪兽 vul_helpers 模式1） | 语义原子（payload 结构化语义） |
+| SYMMETRIC_EFFECT | 双方对称影响（双方抽卡/特召/破坏/除外/送墓 → ICP×0.80） | 语义原子（payload 结构化语义） |
+| FIELD_COUNT_CONDITION | 条件含 场上有...张以上（syn causal_role 被动依赖） | 语义原子（payload 结构化语义） |
+| GY_BANISH_IMMUNE | 墓地除外免疫关键词（isd grave.py 墓地保护） | 语义原子（payload 结构化语义） |
+| SELF_REFERENCE | 自身指代（这张卡）位置标志（payload 5 布尔） | 语义原子（payload 结构化语义） |
+| FROM_HAND_ACTIVATION | 手卡发动标志（mat/eff 3 标志忠实原子化） | 语义原子（payload 结构化语义） |
+| SELF_ATTACK_BLOCKED | 自身攻击被限制 | 语义原子（payload 结构化语义） |
+| ACTIVATION_BLOCKED | 自身发动被限制 | 语义原子（payload 结构化语义） |
+| GY_CONTENT_MENTION | 效果条件/cdesc 提及墓地有卡（_cond_table GY 目标守卫） | 语义原子（payload 结构化语义） |
+| FROM_HAND_MENTION | 从手卡提及（syn handtrap，从手卡 in cond+cost） | 语义原子（payload 结构化语义） |
+| OPPONENT_TURN_MENTION | 对方回合提及（syn get_trigger_probability OPPONENT_TURN 分支） | 语义原子（payload 结构化语义） |
+| SELF_EQUIP_ABILITY | 装备能力提及（isd union 装备态 VUL） | 语义原子（payload 结构化语义） |
+| COUNTER_ATK_SCALING | 指示物驱动 ATK（isd counter_atk_estimate） | 语义原子（payload 结构化语义） |
+| GY_HATE | 墓地针对（mat vul 对手画像） | 语义原子（payload 结构化语义） |
+| DRAW_ON_SS_HANDTRAP | 抽+特召手坑画像（mat vul has_maxx_c_like） | 语义原子（payload 结构化语义） |
+| TARGETS_OPPONENT | 目标指向对方（mat/db active_disruption） | 语义原子（payload 结构化语义） |
+| GY_INVOLVED | 墓地涉入（mat/vul_phaseD GY-watcher） | 语义原子（payload 结构化语义） |
+| LINK_CONDITIONED_PROTECTION | 连接状态条件保护（mat/vul_phaseD P55-FIX-1） | 语义原子（payload 结构化语义） |
+| CONDITIONAL_PROTECTION | 条件性保护脆弱性（mat/vul_phaseC P29-GAP-4） | 语义原子（payload 结构化语义） |
+| FUSION_ENABLER | 融合提及（acc/_isd_ed fusion_enablers） | 语义原子（payload 结构化语义） |
+| CONDITIONAL_NSM | 条件性通召豁免的场上条件分类（conditional_isd P(condition_met)） | 语义原子（payload 结构化语义） |
 
 > **声明原子提取范围**（2026-08-13 补设计）：`extract_declaration_atoms(card)` 扫描**主文本（card.cdesc）+ 灵摆文本（card.cpend）**，卡级声明覆盖整张卡。灵摆效果文本里的声明（如"这张卡不能特殊召唤"写在灵摆段）同样被提取为声明原子进 ceffects[0]。此前实现只扫主文本 cdesc，未覆盖灵摆文本。
 

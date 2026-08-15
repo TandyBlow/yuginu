@@ -1906,7 +1906,7 @@ def detect_shared_opt_effects(card):
    else:
        P_state = 0.35  # 通用默认值
    
-   if effect.conditional_enhancement is not None and has_activation_state_condition:
+   if effect.conditional_enhancement is not None and effect.activation_state_class is not None:
        enhanced_icp = Σ(enhanced_atoms 的标准 ICP)
        effect_icp = base_icp + enhanced_icp × P_state
    ```
