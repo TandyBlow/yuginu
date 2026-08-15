@@ -172,3 +172,12 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **已按此落地**：`FROM_HAND_ACTIVATION`（mat/_common:23 + db_phase1:63 的 `手卡+SS≥2`、mat/_api:91 的 `从手卡/前50字符`、eff/_retention:90 的 `可以从手卡` 三语义并存，payload 3 标志）。
 - **跨效果假阳性（_cond_table combined_text）**：旧 `_calculate_cond_table_penalty` 扫 `cdesc + ROW_MAIN条件句`，`re.search` 的 `.*?` 可跨效果配对——18548966 的 GY 模式把效果③"墓地存在"与效果①"场上有战士族2只"配对命中，cdesc 单独扫不出。→ COND 系原子**不能在 `_declaration.py`（声明提取先于效果分段）发射**，须在效果解析+声明过滤后按同一 combined_text 扫描（新模块 `parser/text_parser/_cond_atoms.py`，`_core.py` 挂载）。
 - **已按此落地**：`FIELD_PRESENCE_REQUIREMENT`（§4.3/§4.3.1 场上条件 16 站点，payload kind/scope/quantity/level/summon_type/region_prefixed 分派惩罚公式）。全库 119 命中卡 + 60 随机卡 0 漂移；区域前缀排除在发射端标注（密度型跳过，区域型由 HAND/GY/HAND_GY/PENDULUM 单独发）。
+
+## 4b 批2：_cond_table 余下 COND 扣分项原子化（2026-08-15 会话4）
+
+- **裁决默认延续**：`_cond_table` 余下 12 处原文扫描（GY/除外/全资源/阶段/仪式素材/手卡与LP条件）按忠实原子化落地——`_cond_atoms.py` 同 combined_text 扫描发卡级原子，消费端 dispatch，`refactor_equiv` 零漂移。
+- **CARD_CONDITION_CLASS 独立类型名（对抗审查修正）**：原计划复用 `CONDITION_CLASS` 类型名发卡级原子（LP_LOWER_THAN_OPPONENT 新 kind）——但 `CONDITION_CLASS` 已是逐效果元数据原子（ICP timing 折扣，payload 含 penalty），复用会造成同类型名下两套 payload schema + HAND_EMPTY/LP_LOW 同名 kind 碰撞，且 `CONDITION_CLASS ∈ _METADATA_TYPES` 会污染行0 的 iter_effect_groups 视图。改为独立类型名 `CARD_CONDITION_CLASS`（不进 _METADATA_TYPES）。**不动逐效果 classify_condition_class**（给 LP_LOWER_THAN_OPPONENT 加 per-effect kind 会改 ICP timing 折扣 ~0.9825→0.70，不忠实）。
+- **empirical 死分支（全库实证，忠实复刻 0→0）**：`BANISH_STATE_REQUIREMENT` 两 kind 全库 0 命中（"这张卡在除外状态"零 cdesc）；`ALL_RESOURCE` TRIBUTE_ALL_MONSTERS 0 命中；`RITUAL_MATERIAL` NORMAL_ONLY 0 命中（70551291 缺"只"字）；`GY_CONTENT` ANY 与守卫 `GY_CONTENT_MENTION` 0 命中（仅 P2 ARCHETYPE 3 卡存活）。死分支照搬发射+消费，保留未来文本命中时原子可用，不删原文语义。
+- **首匹配单发约束**：旧消费端每模式 `re.search` 首匹配单次惩罚；发射端必须每卡每模式最多发 1 原子（PHASE 全库 283 卡中 2 卡文本含两处"准备/结束阶段"——findall 会双计致 +4.0）。`_cond_atoms.py` 模块注释固化此约束。
+- **GY 目标守卫**：`_cond_table` TARGETS_HOW 循环的 `continue` 守卫（效果条件/cdesc 含"墓地有卡"则跳过 GY 目标惩罚）由新 per-effect 元数据原子 `GY_CONTENT_MENTION` 承接——`build_metadata_atoms` 内 `' '.join(filter(None,[condition_text, cdesc]))` 与消费端逐字一致，防双计。死路径（全库 0 命中）仍保留原子以完成禁读原文。
+- **验证**：4 并行对抗 agent 全 CONFIRM（含发射端/消费端 combined_text 逐字同构实证）；443 候选卡（全模式 cdesc 命中 + 27 workflow 样本）迁移前后 `_calculate_cond_table_penalty` 0 漂移（空 deck + 候选 deck 双套）；`_cond_table` 残留原文扫描仅 L158（不能通常召唤除外特召）与 L186（灵摆区特召）两条，属预期渐进迁移。
