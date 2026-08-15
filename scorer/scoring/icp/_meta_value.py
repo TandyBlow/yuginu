@@ -1,11 +1,10 @@
 """_meta_value — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
 
-import re
 from typing import List
 
 from model.card import (
     Card, ScopeCondition, MetaEffectType, ROW_MAIN,
-    iter_effect_groups,
+    iter_effect_groups, declaration_payload,
 )
 
 
@@ -94,10 +93,8 @@ def calculate_meta_effect_value(
         elif meta_type == MetaEffectType.META_ATK_DEF_AURA:
             # ATK/DEF光环
             # §5.10 spec系数: combat_gain × 0.3
-            atk_bonus = 500
-            m = re.search(r'攻击力.{0,5}(?:上升|下降)(\d+)', C.cdesc)
-            if m:
-                atk_bonus = int(m.group(1))
+            _ab = declaration_payload(C, 'META_ATK_AURA_VALUE')
+            atk_bonus = _ab if _ab is not None else 500
             combat_gain = atk_bonus / 2000.0
             total_value += combat_gain * 0.3 * reachability
 

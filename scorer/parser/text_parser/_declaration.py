@@ -255,6 +255,10 @@ def extract_declaration_atoms(card) -> list:
     if ('通常召唤' in _extra_ns_text
             and ('外加上' in _extra_ns_text or '之外' in _extra_ns_text or '追加' in _extra_ns_text)):
         atoms.append(AtomEffect(type="ADDITIONAL_NORMAL_SUMMON_GRANT"))
+    # Step 4b: 攻守光环数值（icp/_meta_value.py:98 同款；META_ATK_DEF_AURA 只读 cdesc 攻击力±N）
+    _aura_m = re.search(r'攻击力.{0,5}(?:上升|下降)(\d+)', card.cdesc or '')
+    if _aura_m:
+        atoms.append(AtomEffect(type="META_ATK_AURA_VALUE", declaration_payload=int(_aura_m.group(1))))
 
     # 2026-08-13: USE_RESTRICTION 声明原子（从 row1 EffectMeta 迁移）——逐句判定，
     # 复用 detect_trigger 的 rules_cardtype._rule_use_restriction 判定，保证与原
