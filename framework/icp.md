@@ -663,6 +663,9 @@ opponent_zone_preference = {
 | CONDITIONAL_PROTECTION | 条件性保护脆弱性（mat/vul_phaseC P29-GAP-4） | 语义原子（payload 结构化语义） |
 | FUSION_ENABLER | 融合提及（acc/_isd_ed fusion_enablers） | 语义原子（payload 结构化语义） |
 | CONDITIONAL_NSM | 条件性通召豁免的场上条件分类（conditional_isd P(condition_met)） | 语义原子（payload 结构化语义） |
+| OPPONENT_HAND_DISRUPTION | 对手手牌破坏威胁（mat/vul_phaseC2，丢弃/除外/送墓/回手，payload threat 1.0/0.8） | 语义原子（payload 结构化语义） |
+| SPELL_TRAP_REMOVAL | 魔陷去除提及（mat/vul_phaseC2 backrow threat gate） | 语义原子（payload 结构化语义） |
+| INHERENT_SUMMON_COST_TEXT | 固有自召召唤规则原文（eff/_summon_rule cost 正则用；COSTS 不发射的过渡原子） | 语义原子（payload 原文） |
 
 > **声明原子提取范围**（2026-08-13 补设计）：`extract_declaration_atoms(card)` 扫描**主文本（card.cdesc）+ 灵摆文本（card.cpend）**，卡级声明覆盖整张卡。灵摆效果文本里的声明（如"这张卡不能特殊召唤"写在灵摆段）同样被提取为声明原子进 ceffects[0]。此前实现只扫主文本 cdesc，未覆盖灵摆文本。
 
