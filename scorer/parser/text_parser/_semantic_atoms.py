@@ -11,6 +11,8 @@ from model.card import TriggerCondition
 
 _RITUAL_FIELD_ONLY_RE = re.compile(r"只用自己场上")
 _SELF_EXILE_END_PHASE_RE = re.compile(r'(?:这张卡|此卡).*(?:的回合).{0,10}(?:发动).*(?:这张卡|此卡).*(?:除外)')
+_SELF_RETURN_HAND_END_PHASE_RE = re.compile(r'(?:结束阶段|エンドフェイズ).*(?:这张卡|此卡).*(?:回到持有者手卡|返回手卡)')
+_SYMMETRIC_EFFECT_RE = re.compile(r'双方.{0,10}(?:抽卡|特殊召唤|破坏|除外|送去墓地)|(?:各自|双方玩家).{0,10}(?:抽|特殊召唤)')
 
 # Step A-5g(b): OPPONENT_CHOOSES 效果的对方区域关键词（icp/_effect_icp_mult_helpers 同款）
 _OPP_ZONE_KEYWORDS = {
@@ -66,6 +68,20 @@ def detect_self_exile_end_phase(eff, card):
     return None
 
 
+def detect_self_return_hand_end_phase(eff, card):
+    """结束阶段自身回手（mat/vul_helpers.py:29 模式1 同款；'结束阶段...这张卡...回到手卡'）。"""
+    if _SELF_RETURN_HAND_END_PHASE_RE.search(eff.effect_text):
+        return "SELF_RETURN_HAND_END_PHASE", True
+    return None
+
+
+def detect_symmetric_effect(eff, card):
+    """双方对称影响（icp/_effect_icp_atoms.py:146 同款；condition+effect 无空格拼接）。"""
+    if _SYMMETRIC_EFFECT_RE.search(eff.condition_text + eff.effect_text):
+        return "SYMMETRIC_EFFECT", True
+    return None
+
+
 def detect_mentions_card_name(eff, card):
     """「」卡名提及 → 三分段列表（cond_or_effect/cost/cost_exact），替代原文读。
 
@@ -100,6 +116,12 @@ def detect_semantic_atoms(eff, card):
         atoms.append(_r)
     atoms.extend(detect_self_attack_activation_blocked(eff, card))
     _r = detect_self_exile_end_phase(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_self_return_hand_end_phase(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_symmetric_effect(eff, card)
     if _r:
         atoms.append(_r)
     _r = detect_mentions_card_name(eff, card)

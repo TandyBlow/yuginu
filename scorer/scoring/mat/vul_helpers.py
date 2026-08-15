@@ -4,7 +4,6 @@ from model.card import get_trigger_condition
 """vul_helpers — 由 mat.py 拆出(surgery 后切片)"""
 
 from math import comb
-import re
 
 from model.card import Card, TriggerCondition, declaration_payload, ROW_MAIN, iter_effect_groups_full, all_atoms, meta_value
 from utils import clamp
@@ -23,10 +22,8 @@ def evaluate_self_departure_vulnerability(card: Card) -> float:
 
     # 扫描C的效果，检测自身回手/送墓/除外模式
     for m, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
-        effect_text = getattr(m, 'effect_text', '') or ''
-
-        # 模式1：结束阶段回手（灵魂怪兽/Spirit-like）
-        if re.search(r'(?:结束阶段|エンドフェイズ).*(?:这张卡|此卡).*(?:回到持有者手卡|返回手卡)', effect_text):
+        # 模式1：结束阶段回手（灵魂怪兽/Spirit-like，SELF_RETURN_HAND_END_PHASE 原子读）
+        if meta_value(full, 'SELF_RETURN_HAND_END_PHASE', False):
             has_self_departure = True
             departure_timing = "END_PHASE"
             departure_predictability = 1.0

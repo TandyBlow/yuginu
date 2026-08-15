@@ -25,7 +25,7 @@ def calculate_effect_icp(meta: EffectMeta, full: List, atoms: List, card: Card, 
                          self_select_discount, opponent_self_select))
     else:
         _atoms_total, _ = _accumulate_atoms_icp(
-            meta, atoms, card, deck, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
+            meta, full, atoms, card, deck, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
                                      self_select_discount, opponent_self_select))
         total += _atoms_total
     # P45/2026-08-12: effect内原子级互斥聚合——仅当效果非互斥组子效果（无shared_effect_ids）

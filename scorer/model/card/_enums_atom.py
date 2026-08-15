@@ -318,6 +318,8 @@ class AtomType(Enum):
     ADDITIONAL_NORMAL_SUMMON_GRANT = auto()  # 追加通召供给
     MENTIONS_CARD_NAME = auto()          # 文本提及卡名/字段（供提及兜底）
     SELF_EXILE_END_PHASE = auto()        # 结束阶段自身除外（灵魂型离场）
+    SELF_RETURN_HAND_END_PHASE = auto()  # 结束阶段自身回手（灵魂怪兽，vul_helpers 模式1）
+    SYMMETRIC_EFFECT = auto()            # 双方对称影响（双方抽卡/特召/破坏/除外/送墓 → ICP×0.80）
     SELF_ATTACK_BLOCKED = auto()         # 自身攻击被限制
     ACTIVATION_BLOCKED = auto()          # 自身发动被限制
 
