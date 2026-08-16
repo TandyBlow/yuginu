@@ -92,12 +92,17 @@ def _classify_core_roles(card, deck, roles):
         roles.append("EndBoard")
     
     # ============ R5: Handtrap ============
-    # §5.5 R5: spell_speed ≥ 2 AND condition_text/cost_text含"从手卡" AND (NEGATE ≥ 1 OR REMOVAL ≥ 1)
+    # §5.5 R5: spell_speed ≥ 2 AND 从手卡发动 AND (NEGATE ≥ 1 OR REMOVAL ≥ 1)
+    # 2026-08-16: 旧用 FROM_HAND_MENTION（'从手卡' in cond+cost）只判"提及从手卡"，
+    # 场上卡带手卡丢弃代价被误判为手坑。改为"从手卡发动"精确信号：
+    #   ACTIVATION_SOURCE==HAND（自弃手卡为代价发动，灰流丽型）或 can_activate_from_hand（"可以从手卡发动"）。
     is_handtrap = False
     for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
         if meta_value(full, 'SPELL_SPEED', 1) >= 2:
-            # 4b-14: 从手卡提及原子（勿用 FROM_HAND_ACTIVATION.from_hand_any superset）
-            if meta_value(full, 'FROM_HAND_MENTION', None) is not None:
+            _asrc = getattr(meta_value(full, 'ACTIVATION_SOURCE', None), 'name', '')
+            _fha = meta_value(full, 'FROM_HAND_ACTIVATION', None) or {}
+            acts_from_hand = (_asrc == 'HAND') or bool(_fha.get('can_activate_from_hand'))
+            if acts_from_hand:
                 if has_negate or has_removal:
                     is_handtrap = True
     if is_handtrap and card.ctype & TYPE_MONSTER:

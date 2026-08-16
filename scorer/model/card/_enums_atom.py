@@ -344,7 +344,6 @@ class AtomType(Enum):
     SELF_ATTACK_BLOCKED = auto()         # 自身攻击被限制
     ACTIVATION_BLOCKED = auto()          # 自身发动被限制
     GY_CONTENT_MENTION = auto()          # 效果条件/cdesc 提及墓地有卡（_cond_table GY 目标守卫）
-    FROM_HAND_MENTION = auto()           # 从手卡提及（syn handtrap，'从手卡' in cond+cost）
     OPPONENT_TURN_MENTION = auto()       # 对方回合提及（syn get_trigger_probability OPPONENT_TURN 分支）
     SELF_EQUIP_ABILITY = auto()          # 装备能力提及（isd union 装备态 VUL）
     COUNTER_ATK_SCALING = auto()         # 指示物驱动 ATK（isd counter_atk_estimate）

@@ -181,16 +181,6 @@ def detect_from_hand_activation(eff, card):
     return ("FROM_HAND_ACTIVATION", payload) if payload else None
 
 
-def detect_from_hand_mention(eff, card):
-    """从手卡提及（syn/_roles_core:99 handtrap 同款；'从手卡' in condition+cost）。
-
-    勿用 FROM_HAND_ACTIVATION.from_hand_any（superset 含 effect+[:50]，会误判 handtrap）。
-    """
-    if "从手卡" in (eff.condition_text or '') + (eff.cost_text or ''):
-        return "FROM_HAND_MENTION", True
-    return None
-
-
 def detect_self_equip_ability(eff, card):
     """装备能力提及（isd/dual_state:137 union 装备态同款；逐字复刻宽松正则）。
 
@@ -349,9 +339,6 @@ def detect_semantic_atoms(eff, card):
     if _r:
         atoms.append(_r)
     _r = detect_from_hand_activation(eff, card)
-    if _r:
-        atoms.append(_r)
-    _r = detect_from_hand_mention(eff, card)
     if _r:
         atoms.append(_r)
     _r = detect_opponent_turn_mention(eff, card)
