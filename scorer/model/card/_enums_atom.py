@@ -86,8 +86,9 @@ class AtomType(Enum):
     NEGATE_EFFECT_AND_DESTROY = auto()
     NEGATE_ACTIVATION = auto()
     NEGATE_ACTIVATION_AND_DESTROY = auto()
-    NEGATE_EFFECT_ONLY = auto()
-    NEGATE_EFFECT_PERMANENTLY = auto()
+    NEGATE_EFFECT_UNTIL_END = auto()    # 擦·时限：效果直到回合结束时无效（效果遮蒙者型）
+    NEGATE_EFFECT = auto()              # 康：单次效果无效（灰流丽型，无期限关键词）
+    NEGATE_EFFECT_WHILE_FIELD = auto()  # 擦·持续：在场期间效果无效化（装备怪兽等）
     NEGATE_SUMMON = auto()
     NEGATE_ATTACK = auto()
     NEGATE_ALL_ON_FIELD = auto()

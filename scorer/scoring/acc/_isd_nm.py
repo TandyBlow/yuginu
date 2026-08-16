@@ -27,7 +27,7 @@ def _isd_non_monster(card: Card, deck: List[Card]) -> float:
                 # 泛用反击/无效类 → +1.5（可在对方大部分操作时发动）
                 # 简化检测：卡有NEGATE原子且为非条件性
                 has_broad_negate = any(
-                    a.type in ('NEGATE_SUMMON', 'NEGATE_EFFECT_AND_DESTROY', 'NEGATE_EFFECT_ONLY', 'NEGATE_ACTIVATION')
+                    a.type in ('NEGATE_SUMMON', 'NEGATE_EFFECT_AND_DESTROY', 'NEGATE_EFFECT_UNTIL_END', 'NEGATE_EFFECT', 'NEGATE_ACTIVATION')
                     for a in atoms
                 )
                 if has_broad_negate:
