@@ -313,6 +313,24 @@ def detect_opponent_hand_disruption(eff, card):
     return None
 
 
+def detect_add_global_effect(eff, card):
+    """'这个回合...以下效果适用 / 不能X' → 添加全局效果标记（增殖的G/小丑与锁鸟型）。
+
+    外层效果的动作 = 添加一个本回合持续的全局效果（用户设计 2026-08-16）；子效果（bullet/LOCK）
+    平铺同组。本原子是结构化标记（is_meta），子效果的动作原子已独立计分。
+    """
+    _t = (eff.condition_text or '') + (eff.effect_text or '')
+    if '这个回合' in _t and ('以下效果适用' in _t or '不能' in _t):
+        # player_scope 优先级：双方 > 自己 > 对方（增殖的G"自己抽1张"受益者=自己，
+        # 不能从子句"对方把怪兽特殊召唤"误判为对方）
+        _ps = 'BOTH' if '双方' in _t else ('SELF' if '自己' in _t else ('OPPONENT' if '对方' in _t else 'ANY'))
+        return "ADD_GLOBAL_EFFECT", {
+            'duration': 'THIS_TURN',
+            'player_scope': _ps,
+        }
+    return None
+
+
 def detect_semantic_atoms(eff, card):
     """全部 Step A-5 语义原子检测；返回 [(type, payload), ...]（未命中过滤）。"""
     atoms = []
@@ -383,4 +401,7 @@ def detect_semantic_atoms(eff, card):
     _r = detect_opponent_hand_disruption(eff, card)
     if _r:
         atoms.append(("OPPONENT_HAND_DISRUPTION", _r))
+    _r = detect_add_global_effect(eff, card)
+    if _r:
+        atoms.append(_r)
     return atoms

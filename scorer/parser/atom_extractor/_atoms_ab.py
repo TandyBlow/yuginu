@@ -57,6 +57,12 @@ def _extract_atoms_b(atoms, text, card, is_negate, condition_text='', _original_
     # B. 检索（§3.2.1 B SEARCH 判定边界）
     _search_re = re.search(r'(?:从(?:自己)?卡组).{0,50}(?:加入手卡|加手|加入手牌|加入手中)', text)
     if _search_re and not is_negate:
+        # 2026-08-16 阶段C: "不能从卡组把卡加入手卡" 是锁定行为（LOCK_SEARCH_DECK），
+        # 非自身检索（小丑与锁鸟"双方不能从卡组把卡加入手卡"被误提取 SEARCH_ANY_CARD）。
+        _before = text[max(0, _search_re.start() - 15):_search_re.start()]
+        if re.search(r'不能[^。，；\n]{0,8}$', _before):
+            _search_re = None
+    if _search_re and not is_negate:
         st = "SEARCH_ANY_CARD"; base = 1.6
         if re.search(r'「[^」]+」.{0,10}(?:字段|卡[^名]|怪兽|魔法|陷阱)', text):
             st = "SEARCH_ARCHETYPE"; base = 1.8

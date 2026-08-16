@@ -36,6 +36,8 @@ _METADATA_TYPES = frozenset({
     'OPPONENT_HAND_DISRUPTION',
     # 阶段5 切片4: INHERENT_SUMMON 召唤资源成本（结构化 payload；_summon_rule 读，替代原文）
     'INHERENT_SUMMON_COST',
+    # 2026-08-16 阶段C: 添加本回合全局效果标记（增殖的G/小丑与锁鸟型）
+    'ADD_GLOBAL_EFFECT',
 })
 
 def iter_effect_groups(card, row_idx):

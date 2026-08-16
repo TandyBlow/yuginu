@@ -115,6 +115,9 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         return
 
     _lock_start = len(atoms)
+    # 2026-08-16 阶段C C4: "这个回合"限时的 LOCK 带 THIS_TURN duration
+    # （小丑与锁鸟"这个回合，双方不能从卡组把卡加入手卡"——全局效果仅本回合）
+    _dur = "THIS_TURN" if re.search(r'这个回合', text) else ""
     for pat, lt, bv in locks:
         m = re.search(pat, text)
         if m:
@@ -122,7 +125,7 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
                 # §4.3.0.3：自己主语 = 自肃，由 self_lock 路径计负分，不发正面原子
                 continue
             base_val = bv * symmetry_mult
-            atoms.append(AtomEffect(type=lt, base_value=base_val, scopes_groups=scopes))
+            atoms.append(AtomEffect(type=lt, base_value=base_val, scopes_groups=scopes, duration=_dur))
     # 去重：同一 (type, base_value, scopes) 只保留一个（如雷王 LOCK_SEARCH_DECK 双 pattern 命中）
     _seen = set()
     _dedup = []
