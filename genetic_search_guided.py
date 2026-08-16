@@ -25,6 +25,7 @@ if sys.stdout.encoding != 'utf-8':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 from model.card import Card
+from database.card_db import determine_monster_type
 
 
 # ============================================================
@@ -98,10 +99,10 @@ class DeckIndividual:
         return getattr(self, '_card_syn', {}).get(card_id, 5.0)
 
     def mutable_main(self) -> list[Card]:
-        return [c for c in self.main if c.id not in self.fixed_main_ids]
+        return [c for c in self.main if c.cid not in self.fixed_main_ids]
 
     def mutable_extra(self) -> list[Card]:
-        return [c for c in self.extra if c.id not in self.fixed_extra_ids]
+        return [c for c in self.extra if c.cid not in self.fixed_extra_ids]
 
     def copy(self):
         new = DeckIndividual(list(self.main), list(self.extra),
@@ -139,9 +140,9 @@ class GuidedGA:
 
         # 分类卡池
         self.main_pool = [c for c in all_cards.values()
-                         if not self._is_extra_deck(c) and c.id not in self.fixed_main_ids]
+                         if not self._is_extra_deck(c) and c.cid not in self.fixed_main_ids]
         self.extra_pool = [c for c in all_cards.values()
-                          if self._is_extra_deck(c) and c.id not in self.fixed_extra_ids]
+                          if self._is_extra_deck(c) and c.cid not in self.fixed_extra_ids]
 
         # ICP 预计算（已在上一步完成，这里只是读取作为采样权重）
         self._icp_cache: dict[int, float] = {}
@@ -153,9 +154,7 @@ class GuidedGA:
 
     @staticmethod
     def _is_extra_deck(card: Card) -> bool:
-        if card.monster_type is None:
-            return False
-        return card.monster_type.name in ('FUSION', 'SYNCHRO', 'XYZ', 'LINK')
+        return determine_monster_type(card.ctype) in ('FUSION', 'SYNCHRO', 'XYZ', 'LINK')
 
     # ========== 初始化种群 ==========
 
@@ -185,7 +184,7 @@ class GuidedGA:
     def _weighted_sample(self, pool: list[Card]) -> Card:
         """ICP 加权 + 温度采样"""
         t = self.config.sampling_temperature
-        w = [max(0.01, self._icp_cache.get(c.id, 5.0)) ** (1.0 / max(t, 0.01))
+        w = [max(0.01, self._icp_cache.get(c.cid, 5.0)) ** (1.0 / max(t, 0.01))
              for c in pool]
         total = sum(w)
         r = random.random() * total
@@ -229,12 +228,12 @@ class GuidedGA:
             pool = self.extra_pool
             section = individual.extra
 
-        mutable = [c for c in section if c.id not in fixed_ids]
+        mutable = [c for c in section if c.cid not in fixed_ids]
         if not mutable:
             return
 
         # Step 1: 从 score_deck 结果读取 SYN（免费！），找最差的卡移除
-        sorted_by_syn = sorted(mutable, key=lambda c: individual.get_syn(c.id))
+        sorted_by_syn = sorted(mutable, key=lambda c: individual.get_syn(c.cid))
         num_replace = min(self.config.replace_count, len(sorted_by_syn))
         cards_to_remove = random.sample(
             sorted_by_syn[:max(num_replace, len(sorted_by_syn) // 3)],
@@ -250,7 +249,7 @@ class GuidedGA:
             candidates = random.sample(pool, min(self.config.candidate_pool_size, len(pool)))
             # 过滤同名卡超过 3 张的
             valid = [c for c in candidates
-                    if sum(1 for x in individual.all_cards if x.id == c.id) < 3]
+                    if sum(1 for x in individual.all_cards if x.cid == c.cid) < 3]
             if not valid:
                 card = random.choice(pool)
             else:
@@ -268,14 +267,14 @@ class GuidedGA:
         seen = set()
         gene_main = []
         for c in p1.mutable_main() + p2.mutable_main():
-            if c.id not in seen:
-                seen.add(c.id)
+            if c.cid not in seen:
+                seen.add(c.cid)
                 gene_main.append(c)
         seen = set()
         gene_extra = []
         for c in p1.mutable_extra() + p2.mutable_extra():
-            if c.id not in seen:
-                seen.add(c.id)
+            if c.cid not in seen:
+                seen.add(c.cid)
                 gene_extra.append(c)
 
         # 导向填充
@@ -295,7 +294,7 @@ class GuidedGA:
         for _ in range(slots):
             pool = gene_pool if gene_pool else fallback_pool
             valid = [c for c in pool
-                    if sum(1 for x in existing if x.id == c.id) < 3]
+                    if sum(1 for x in existing if x.cid == c.cid) < 3]
             if not valid:
                 card = random.choice(fallback_pool)
             else:
@@ -418,14 +417,14 @@ class GuidedGA:
 
         print(f"\n主卡组 ({len(best.main)}张):")
         for c in best.main:
-            marker = " [固定]" if c.id in self.fixed_main_ids else ""
+            marker = " [固定]" if c.cid in self.fixed_main_ids else ""
             copies = best.main.count(c)
-            print(f"  {c.name} ×{copies}{marker}")
+            print(f"  {c.cname} ×{copies}{marker}")
 
         print(f"\n额外卡组 ({len(best.extra)}张):")
         for c in best.extra:
-            marker = " [固定]" if c.id in self.fixed_extra_ids else ""
-            print(f"  {c.name}{marker}")
+            marker = " [固定]" if c.cid in self.fixed_extra_ids else ""
+            print(f"  {c.cname}{marker}")
 
         print(f"\n进化曲线:")
         for s in self.generation_stats:
@@ -503,12 +502,12 @@ def main():
     # 如果指定了候选池上限
     if args.main_pool_limit > 0:
         ga.main_pool = sorted(ga.main_pool,
-                             key=lambda c: ga._icp_cache.get(c.id, 0), reverse=True)
+                             key=lambda c: ga._icp_cache.get(c.cid, 0), reverse=True)
         ga.main_pool = ga.main_pool[:args.main_pool_limit]
         print(f"主卡候选池缩减至: {len(ga.main_pool)}")
     if args.extra_pool_limit > 0:
         ga.extra_pool = sorted(ga.extra_pool,
-                              key=lambda c: ga._icp_cache.get(c.id, 0), reverse=True)
+                              key=lambda c: ga._icp_cache.get(c.cid, 0), reverse=True)
         ga.extra_pool = ga.extra_pool[:args.extra_pool_limit]
         print(f"额外候选池缩减至: {len(ga.extra_pool)}")
 
@@ -520,10 +519,10 @@ def main():
     with open(ydk, 'w', encoding='utf-8') as f:
         f.write("#created by genetic_search_guided.py\n#main\n")
         for c in best.main:
-            f.write(f"{c.id}\n")
+            f.write(f"{c.cid}\n")
         f.write("#extra\n")
         for c in best.extra:
-            f.write(f"{c.id}\n")
+            f.write(f"{c.cid}\n")
         f.write("!side\n")
     print(f"\n卡组已保存: {ydk}")
 
