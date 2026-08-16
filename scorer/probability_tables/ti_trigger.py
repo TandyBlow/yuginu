@@ -9,6 +9,7 @@ TI_TRIGGER_PROBABILITY = {
     "OPTIONAL_CONDITIONAL": 0.8,  # C的效果是选发但有明确条件（如"1回合1次"）
     "OPPONENT_COOPERATION": 0.3,  # C的效果触发需要对手配合（如"对方把怪兽召唤时"）
     "OPPONENT_TURN": 0.6,        # C的效果触发在对手回合（如"对方回合也能发动"）
+    "RESPONSIVE_CONTENT": 0.65,  # 2026-08-16 阶段B: 响应型触发+内容约束（灰流丽型，响应任意玩家但限定检索/特召/送墓scope）
     "COMPOUND_TRIGGER": None,    # C的效果为复合延迟触发 → compound_trigger_prob（动态计算）
 }
 

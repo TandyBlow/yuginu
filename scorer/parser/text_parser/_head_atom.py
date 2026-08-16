@@ -30,6 +30,11 @@ def _build_trigger_atom(eff: EffectMeta) -> AtomEffect:
             float_leave_key=eff._float_leave_key,
             main_phase_scope=eff._main_phase_scope,
             chain_link_above=eff._chain_link_above,
+            # 2026-08-16 阶段B: 触发三元组
+            response_target_types=eff._response_target_types,
+            content_filters=eff._content_filters,
+            player_side=eff._player_side,
+            condition_exclusions=eff._condition_exclusions,
         ),
     )
 

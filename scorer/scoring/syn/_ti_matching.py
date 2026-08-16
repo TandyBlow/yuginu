@@ -184,7 +184,15 @@ def get_trigger_probability(atom_type: str, full: Optional[list] = None) -> floa
         if meta_value(full, 'OPPONENT_TURN_MENTION', None) is not None:
             return TI_TRIGGER_PROBABILITY["OPPONENT_TURN"]
 
-    # 需要对手配合（如「对方把怪兽召唤时」）
+    # 2026-08-16 阶段B: 触发三元组——响应对象玩家侧（替代旧 constraint 误判）
+    _decl = get_trigger_decl(full)
+    if _decl.player_side == 'OPPONENT':
+        return TI_TRIGGER_PROBABILITY["OPPONENT_COOPERATION"]
+    # 响应型触发 + 内容约束（灰流丽型：响应任意玩家的检索/特召/送墓类效果）→ 窗口收窄
+    if _decl.content_filters:
+        return TI_TRIGGER_PROBABILITY["RESPONSIVE_CONTENT"]
+
+    # 需要对手配合（约束型，非三元组路径）
     if get_trigger_decl(full).trigger_constraint:
         ct = get_trigger_decl(full).trigger_constraint.constraint_type if hasattr(get_trigger_decl(full).trigger_constraint, 'constraint_type') else ''
         if ct and 'OPPONENT' in ct:

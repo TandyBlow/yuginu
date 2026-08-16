@@ -9,6 +9,39 @@ from model.card import (
 )
 T = TriggerCondition
 
+# 2026-08-16 阶段B: 触发内容约束——被 _filter_psct_notes 当附注剥离的 ●子弹
+# （"●从卡组把卡加入手卡的效果"等，是触发条件"包含以下其中任意种效果"引用的内容规格）。
+# 从 card.cdesc（未剥离原文）恢复，parse 成 content_filters。
+_PSCT_BULLET_RE = re.compile(
+    r'^●?(从卡组|从墓地|从手卡|从额外卡组|把场上|把墓地|把额外卡组)(.{0,30})的效果[。]?\s*$',
+    re.MULTILINE)
+_SOURCE_MAP = {'从卡组': 'DECK', '从墓地': 'GY', '从手卡': 'HAND',
+               '从额外卡组': 'EXTRA_DECK', '把场上': 'FIELD', '把墓地': 'GY', '把额外卡组': 'EXTRA_DECK'}
+
+
+def _extract_content_filters(cdesc: str) -> list[dict]:
+    """从卡原文的 ●子弹 提取被响应效果的内容约束（触发三元组·内容scope）。"""
+    filters = []
+    for m in _PSCT_BULLET_RE.finditer(cdesc):
+        src = _SOURCE_MAP.get(m.group(1), m.group(1))
+        body = m.group(2)
+        f: dict = {'source': src}
+        if '加入手卡' in body or ('加入' in body and '手卡' in body):
+            f['action'] = 'SEARCH'; f['dest'] = 'HAND'
+        elif '特殊召唤' in body:
+            f['action'] = 'SS'
+        elif '送去墓地' in body:
+            f['action'] = 'MILL'; f['dest'] = 'GY'
+        elif '除外' in body:
+            f['action'] = 'BANISH'
+        elif '破坏' in body:
+            f['action'] = 'DESTROY'
+        else:
+            f['action'] = 'OTHER'
+        filters.append(f)
+    return filters
+
+
 def _apply_effect_enhancements(eff: EffectMeta, card: Card, text: str, eid: int) -> Optional[EffectMeta]:
     """Apply final enhancements and guards. Returns eff if the effect should be kept,
     or None if it should be discarded (final guard)."""
@@ -109,6 +142,23 @@ def _apply_effect_enhancements(eff: EffectMeta, card: Card, text: str, eid: int)
                 eff._trigger_constraint = TC(constraint_type=sub_type_ct)
             elif eff._trigger_constraint.constraint_type in ("FIELD_CONDITION", "FIELD_CONDITION_CARDTYPE_COUNT"):
                 eff._trigger_constraint.scope = ScopeCondition(scope_type="TRIGGER_SUBTYPE", value=sub_type_ct)
+        # 2026-08-16 阶段B: 触发三元组——响应对象卡类型 × 内容scope × 玩家侧
+        # 灰流丽"魔法·陷阱·怪兽的效果发动时"（可无效自己·对方效果）→ ['SPELL','TRAP','MONSTER'] × ANY
+        eff._player_side = 'OPPONENT' if '对方' in text else ('BOTH' if ('自己·对方' in text or '双方' in text) else 'ANY')
+        _types = []
+        if re.search(r'魔法(?:[·＆&]|卡|的)', text):
+            _types.append('SPELL')
+        if re.search(r'陷阱(?:[·＆&]|卡|的)', text):
+            _types.append('TRAP')
+        if re.search(r'(?:怪兽(?:的)?效果|怪兽效果|效果怪兽)', text):
+            _types.append('MONSTER')
+        if _types:
+            eff._response_target_types = list(dict.fromkeys(_types))
+        # 内容约束：条件引用"以下"bullet（触发规格）时从 cdesc 恢复被剥离的 ●子弹
+        if card is not None and ('包含以下' in text or '以下其中' in text):
+            _cf = _extract_content_filters(card.cdesc or '')
+            if _cf:
+                eff._content_filters = _cf
 
     # §2.4.0.2: ON_TARGETED 子类型拆分
     if eff._trigger_condition == T.ON_TARGETED:

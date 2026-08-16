@@ -50,3 +50,8 @@ class TriggerDecl:
     float_leave_key: str = ""                          # FLOATING离场方式 SENT_TO_GY/BANISHED/DESTROYED
     main_phase_scope: str = ""                         # ON_MAIN_PHASE BOTH/OPPONENT/OWN
     chain_link_above: int = 0                          # ON_CHAIN "连锁X以上"阈值
+    # 2026-08-16 阶段B: 触发三元组（用户设计）——响应对象卡类型 × 内容scope × 玩家侧
+    response_target_types: list[str] = field(default_factory=list)  # ['SPELL','TRAP','MONSTER'] 响应对象卡类型
+    content_filters: list[dict] = field(default_factory=list)       # [{'action':'SEARCH','source':'DECK','dest':'HAND'},...] 被响应效果的内容约束
+    player_side: str = "ANY"                          # ANY/OPPONENT/SELF 响应哪方玩家（灰流丽=ANY 可无效自己·对方）
+    condition_exclusions: list[str] = field(default_factory=list)   # ['DRAW_PHASE'] 条件排除（如"抽卡阶段以外"）
