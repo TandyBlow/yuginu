@@ -6,6 +6,7 @@ from model.card import (
     Card, ROW_MAIN, ROW_PENDULUM,
     iter_effect_groups_full, meta_value,
 )
+from ._deck_cost_earn import is_deck_sourced_cost, _cost_deck_candidates
 
 
 def _count_deck_matching_scope(cost, deck) -> int:
@@ -58,6 +59,15 @@ def recompute_deckbuilding_availability_from_deck(card: Card, deck: List[Card]):
     for row in (ROW_MAIN, ROW_PENDULUM):
         for _, full, _ in iter_effect_groups_full(card, row):
             for cost in meta_value(full, 'COSTS', []):
+                # 从卡组送墓/除外类cost：候选卡判定（无候选→availability 0→付不起死卡；
+                # 有候选→按候选数分层，替代通用 OR 语义的 deck 供给计数）
+                if is_deck_sourced_cost(cost):
+                    cands = _cost_deck_candidates(cost, card, deck)
+                    if not cands:
+                        cost.deckbuilding_availability = 0.0
+                    else:
+                        cost.deckbuilding_availability = min(1.0, len(cands) / 3.0)
+                    continue
                 # 收集指名卡
                 named_cards: Set[str] = set()
                 if cost.scope and cost.scope.scope_type == "EXACT_NAME":

@@ -4,6 +4,7 @@ from model.card import (
     Card, CostAtom, ROW_MAIN, ROW_PENDULUM,
     iter_effect_groups, iter_effect_groups_full, meta_value, declaration_payload,
 )
+from ._deck_cost_earn import cost_deck_earn_value
 
 
 _COST_PENALTIES = {
@@ -52,12 +53,17 @@ _COST_PENALTIES = {
 }
 
 
-def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
+def _calculate_cost_penalty(cost: CostAtom, card: Card = None, deck: list[Card] = None) -> float:
     """cost 的带符号卡差（card-advantage）——EFF 分子消费。
 
     cost_effective = base_penalty × (1 + condition_rarity_penalty) × (1 - synergy_rebate) × threshold...
     availability（deckbuilding/gameplay）供不供得起的信号不在此处，由 calculate_efficiency 的 _has_unpayable_cost 收益闸门处理。
+
+    从卡组送墓/除外类cost：走±1规则（候选卡有墓地/除外效果→+1，否则-1），不走下式。
     """
+    deck_earn = cost_deck_earn_value(cost, card, deck)
+    if deck_earn is not None:
+        return deck_earn
     base = _COST_PENALTIES.get(cost.type, -0.5)
     if cost.type == "COST_LP":
         return base * cost.quantity  # LP cost = 每1000点扣0.5 (按spec §3.2.2)
@@ -97,7 +103,7 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None) -> float:
     return effective
 
 
-def _sum_cost_card_advantage(card: Card) -> float:
+def _sum_cost_card_advantage(card: Card, deck: list[Card] | None = None) -> float:
     """EFF 分子 cost 卡差 = Σ signed cost card-advantage（有符号，当前数据多为负）。
 
     与旧 icp_cost_total 同口径：ROW_MAIN + ROW_PENDULUM，跳过声明/召唤规则/自肃限制效果。
@@ -109,7 +115,7 @@ def _sum_cost_card_advantage(card: Card) -> float:
     for row in (ROW_MAIN, ROW_PENDULUM):
         for _, full, _ in iter_effect_groups_full(card, row):
             for cost in meta_value(full, 'COSTS', []):
-                total += _calculate_cost_penalty(cost, card)
+                total += _calculate_cost_penalty(cost, card, deck)
     return total
 
 

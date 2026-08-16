@@ -52,7 +52,7 @@ def calculate_efficiency(card: Card, icp_raw: float, deck: list[Card] | None = N
 
     # cost 已从 ICP 移出（framework/decisions.md）：ICP 为纯动作价值，cost 卡差在此进分子。
     # raw_benefit = ICP_raw(动作价值) + Σ cost 卡差（有符号，当前数据多为负）→ 净卡差
-    cost_advantage = _sum_cost_card_advantage(card)
+    cost_advantage = _sum_cost_card_advantage(card, deck)
     raw_benefit_base = icp_raw + cost_advantage
 
     # 供不起的 cost（指名/带 scope cost 在 D 中缺席，deckbuilding_availability == 0）→ 效果价值归零（死卡）
