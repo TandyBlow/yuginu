@@ -37,6 +37,35 @@ def _split_inherent_summon_lead(card: Card, seg: str) -> List[str]:
     return [seg]
 
 
+# 2026-08-17 全池审计#7：无①编号整段若含声明句（SUMMON_RULE/USE_RESTRICTION/卡名替代），
+# 整段被声明处理吞并 → 段内真效果句全丢（玩具骑士/垃圾王/奇迹反转士/武神降临/忘却的海底
+# 神殿类）。声明原子已由 extract_declaration_atoms / _effect_init 卡级提取，此处仅剥离
+# 声明句、重连其余效果句为单一效果。仅整段触发为声明类时启用（零回归面）。
+_DECL_STRIP_TRIGGERS = (TriggerCondition.SUMMON_RULE, TriggerCondition.USE_RESTRICTION)
+# 卡名替代句（_effect_init 同款）："卡名当作「海」使用" / "规则上也当作「同调龙」使用"
+_NAME_TREATED_RE = re.compile(
+    r'(?:这张卡的卡名(?:只要在[^存]*存在)?|卡名只要在[^存]*存在)当作「[^」]+」使用'
+    r'|(?:在)?规则上也当作(?:「[^」]+」卡?[、，]?)+使用')
+
+
+def _split_declaration_sentences(card: Card, seg: str) -> List[str]:
+    """剥离整段中的声明句，保留其余效果句（仅整段为声明/卡名替代触发时启用）。"""
+    if '。' not in seg:
+        return [seg]
+    if detect_trigger(seg, card) not in _DECL_STRIP_TRIGGERS and not _NAME_TREATED_RE.search(seg):
+        return [seg]
+    sentences = [s.strip() + '。' for s in seg.split('。') if s.strip()]
+    decls, effects = [], []
+    for sent in sentences:
+        if detect_trigger(sent, card) in _DECL_STRIP_TRIGGERS or _NAME_TREATED_RE.search(sent):
+            decls.append(sent)
+        else:
+            effects.append(sent)
+    if not decls or not effects:
+        return [seg]
+    return [''.join(effects)]
+
+
 def _segment_text(card: Card, text: str):
     """按编号/CHOOSE_ONE/此外分段。返回 (effects, numbered_effect_ids)。
 
@@ -58,6 +87,8 @@ def _segment_text(card: Card, text: str):
 
     # 2026-08-11 Type2 拆分：前导固有自召句独立成段（防后续真效果继承 INHERENT_SUMMON 触发）
     segments = [sub for seg in segments for sub in _split_inherent_summon_lead(card, seg)]
+    # 2026-08-17 全池审计#7：整段为声明触发时剥离声明句、保真效果句
+    segments = [sub for seg in segments for sub in _split_declaration_sentences(card, seg)]
 
     if not segments and text:
         segments = [text]
