@@ -42,17 +42,27 @@ def _extract_misc_meta(atoms: list[AtomEffect], text: str, card):
                                     data_source_layer='L0_TEXT_EXTRACTABLE'))
 
     # BATTLE_PHASE_SKIP_SELF: 跳过自己回合的战斗阶段（自肃/弱点）
+    # 全池审计#7: 加"对方"排除——"跳过对方的下一个战斗阶段"会误配到 自己(可选) 分支
     if not any(a.type == 'BATTLE_PHASE_SKIP_SELF' for a in atoms):
-        if re.search(r'(?:跳过|跳過).{0,20}(?:自己(?:回合)?)?.{0,5}(?:战斗阶段|バトルフェイズ)', text) or \
-           re.search(r'(?:自己(?:回合)?).{0,10}(?:战斗阶段|バトルフェイズ).{0,5}(?:跳过|跳過)', text):
+        if '对方' not in text and (re.search(r'(?:跳过|跳過).{0,20}(?:自己(?:回合)?)?.{0,5}(?:战斗阶段|バトルフェイズ)', text) or \
+           re.search(r'(?:自己(?:回合)?).{0,10}(?:战斗阶段|バトルフェイズ).{0,5}(?:跳过|跳過)', text)):
             atoms.append(AtomEffect(type='BATTLE_PHASE_SKIP_SELF', base_value=-1.5,
                                     data_source_layer='L0_TEXT_EXTRACTABLE'))
 
     # BATTLE_PHASE_LOCK_OPPONENT: 封锁对方本回合的战斗阶段
+    # 全池审计#7: 补"双方...不能...战斗阶段"（异次元的境界线）+ "略过/跳过对方...战斗阶段"（魂之冰结）
     if not any(a.type == 'BATTLE_PHASE_LOCK_OPPONENT' for a in atoms):
         if re.search(r'(?:对方|對手|对手).{0,30}不能.{0,20}(?:战斗阶段|バトルフェイズ)', text) or \
-           re.search(r'(?:对方|對手|对手).{0,30}(?:战斗阶段|バトルフェイズ).{0,20}不能', text):
+           re.search(r'(?:对方|對手|对手).{0,30}(?:战斗阶段|バトルフェイズ).{0,20}不能', text) or \
+           re.search(r'(?:双方|雙方).{0,20}(?:玩家)?.{0,5}(?:不能|无法).{0,15}(?:进入)?(?:战斗阶段|バトルフェイズ)', text) or \
+           re.search(r'(?:略过|略過|跳过|跳過).{0,15}(?:对方|對手|对手).{0,15}(?:的)?(?:下一)?(?:个)?(?:战斗阶段|バトルフェイズ)', text):
             atoms.append(AtomEffect(type='BATTLE_PHASE_LOCK_OPPONENT', base_value=2.5,
+                                    data_source_layer='L0_TEXT_EXTRACTABLE'))
+
+    # BATTLE_PHASE_END: 结束战斗阶段（强制终了/灯泡萤火虫"那之后战斗阶段结束"）
+    if not any(a.type == 'BATTLE_PHASE_END' for a in atoms):
+        if re.search(r'(?:战斗阶段|バトルフェイズ)结束(?!时|的场合|以|后)', text):
+            atoms.append(AtomEffect(type='BATTLE_PHASE_END', base_value=2.0,
                                     data_source_layer='L0_TEXT_EXTRACTABLE'))
 
     # LOCK_SKIP_MAIN_PHASE_1/_2: 跳过对方主要阶段

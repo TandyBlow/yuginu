@@ -76,6 +76,12 @@ def _extract_misc_offense(atoms: list[AtomEffect], text: str, card,
         else:
             atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5))
 
+    # EXTRA_ATTACK: 再攻击（利刃保镖"只有1次可以向对方怪兽再攻击"，11 个 MULTI_ATTACK 分支未覆盖）
+    if not any(a.type in ('MULTI_ATTACK', 'EXTRA_ATTACK') for a in atoms):
+        if re.search(r'(?<!不能)再[^。，\n]{0,8}攻击(?!无效)', text):
+            atoms.append(AtomEffect(type='EXTRA_ATTACK', base_value=1.5,
+                                    data_source_layer='L0_TEXT_EXTRACTABLE'))
+
     # ATTACK_WHILE_DEFENSE
     if not any(a.type == 'ATTACK_WHILE_DEFENSE' for a in atoms):
         if re.search(r'可以用.{0,20}(?:守备表示).{0,10}(?:作出攻击|攻击)', text):
