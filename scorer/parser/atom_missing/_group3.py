@@ -158,10 +158,13 @@ def _extract_atoms_group3(atoms, text, card, original_text, existing, scopes):
     if re.search(r'不能为(?:上级召唤|仪式召唤|特殊召唤)而解放', text):
         atoms.append(AtomEffect(type='TRIBUTE_IMMUNE', base_value=1.5,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
-    # 攻击力上升指示物数量×N
+    # 攻击力上升指示物数量×N（全池审计#8: base 原为 N*0.3（×1000→300 等异常巨大，非归一化），
+    # 改固定权重 0.35（与 _atoms_j 一致）；_atoms_j 已覆盖的卡跳过防双提取——25 卡中 24 张已由
+    # _atoms_j 提取归一化原子，本分支仅补 G石人·水晶心 等 _atoms_j 未覆盖者）
     m = re.search(r'(?:攻击力|守备力)上升(?:这张卡的)?(.+?)指示物数量×?(\d+)', text)
-    if m:
-        atoms.append(AtomEffect(type='ATK_GAIN', base_value=float(m.group(2))*0.3,
+    if m and not any(a.type in ('ATK_GAIN', 'ATK_GAIN_WHILE_ON_FIELD', 'ATK_GAIN_TEMPORARY', 'ATK_BECOME',
+                                'DEF_GAIN', 'DEF_BECOME') for a in atoms):
+        atoms.append(AtomEffect(type='ATK_GAIN', base_value=0.35,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     # 原本卡名是「XX」的
     if re.search(r'原本卡名是「([^」]+)」的', text):
