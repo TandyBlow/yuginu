@@ -176,6 +176,7 @@ class GuidedGAParallel:
 
         self.population = []
         self.generation_stats = []
+        self._pool = None  # 惰性建一次复用，避免每代重建+全池pkl重载
 
     @staticmethod
     def _is_extra_deck(card):
@@ -500,14 +501,19 @@ class GuidedGAParallel:
                 gene_pool.remove(card)
 
     # ===== Scoring (per-generation Pool, like original) =====
+    def _ensure_pool(self):
+        """惰性建 Pool（worker 载入全池pkl一次），跨代复用。"""
+        if self._pool is None:
+            self._pool = Pool(processes=self.config.num_workers,
+                              initializer=_init_worker, initargs=(self.cards_pkl_path,))
+        return self._pool
+
     def _score_all(self):
         unscored = [(i, ind) for i, ind in enumerate(self.population) if ind.score is None]
         if not unscored:
             return
         tasks = [[c.cid for c in ind.all_cards] for _, ind in unscored]
-        with Pool(processes=self.config.num_workers,
-                  initializer=_init_worker, initargs=(self.cards_pkl_path,)) as pool:
-            results = pool.map(_score_one_deck, tasks)
+        results = self._ensure_pool().map(_score_one_deck, tasks)
         for (idx, ind), result in zip(unscored, results):
             ind.set_score(result['score'], {
                 'avg_icp': result['avg_icp'], 'avg_acc': result['avg_acc'],
@@ -587,6 +593,10 @@ class GuidedGAParallel:
         print(f"\n最终评分...")
         self._score_all()
         best = max(self.population, key=lambda ind: ind.score or 0)
+        if self._pool is not None:
+            self._pool.close()
+            self._pool.join()
+            self._pool = None
         return best
 
     def print_result(self, best):
