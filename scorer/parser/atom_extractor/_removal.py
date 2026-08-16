@@ -11,7 +11,7 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
     """提取去除型原子效果"""
     if is_negate:
         return
-    _protect_match = re.search(r'(?:不会|不能|免疫|免受|防止)(.{0,10})(?:破坏|除外|回到|解放)', text)
+    _protect_match = re.search(r'(?:不会|不能|免疫|免受|防止)[^。，；\n]{0,10}(?:破坏|除外|回到|解放)', text)
     if _protect_match:
         # P??-FIX: "不能把XX除外/破坏" 是封锁限制效果（LOCK），非去除动作。
         # 例如「青眼究极灵龙」①: "对方不能把自己墓地的卡除外"
@@ -19,7 +19,7 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
         # 由 _extract_lock 创建对应 LOCK_* 原子。
         return
     scopes = extract_scope(text, card)
-    if '里侧表示除外' in text:
+    if re.search(r'里侧表示.{0,8}除外', text):
         atoms.append(AtomEffect(type="BANISH_FACEDOWN", base_value=3.2, scopes_groups=scopes))
     elif re.search(r'除外(?!.*无效)', text):
         # PXX-FIX: 排除自身惩罚性除外（如"这个效果适用召唤的怪兽在下个回合的结束阶段除外"）
@@ -41,7 +41,8 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
             # 当效果使卡自身除外时（如"发动后这张卡除外"、"这张卡从场上离开的场合除外"），
             # 创建BANISH_SELF原子用于ICP频率封顶（×1.0）。
             # 排除相互除外（和对方卡一起除外），此时BANISH_SELF是代价而非纯负面。
-            if re.search(r'(?:这张卡|此卡).{0,40}除外', text) and '才能发动' not in text:
+            if (re.search(r'(?:这张卡|此卡|(?:选择|选)的?|那只|那些|那张|自己(?:的)?(?:墓地|场上|手卡|卡组)).{0,40}除外', text)
+                    and '才能发动' not in text.split('除外', 1)[0]):
                 _is_mutual_banish = bool(
                     re.search(r'(?:对方|对手)', text)
                     and re.search(r'[和与].{0,15}(?:这张卡|此卡).{0,30}除外', text)
