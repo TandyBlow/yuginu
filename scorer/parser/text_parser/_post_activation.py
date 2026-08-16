@@ -84,7 +84,15 @@ def _extract_activation_source(text: str, eff: EffectMeta) -> ActivationSource:
 
         return ActivationSource.FIELD
 
-    # 规则10: 默认回退 → FIELD
+    # 规则10: "把这张卡从手卡丢弃/送去墓地...才能发动"（自弃手卡为发动代价，灰流丽/屋敷童/效果遮蒙者型）→ HAND
+    # P??-FIX: 旧 10 条规则漏判自手卡发动的手坑（灰流丽"把这张卡从手卡丢弃才能发动"落默认 FIELD）。
+    # 自弃手卡短语本身即证明卡在手卡，不绑定"才能发动"（取对象子句可插在中间）。
+
+    if re.search(r'(?:把这张卡从手卡|从手卡把这张卡(?!以外的))[^，。\n]{0,15}(?:丢弃|送去墓地|除外|回到卡组)', text):
+
+        return ActivationSource.HAND
+
+    # 规则11: 默认回退 → FIELD
 
     return ActivationSource.FIELD
 
