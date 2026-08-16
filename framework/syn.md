@@ -567,7 +567,8 @@ for each X in D (X ≠ C):
 
 **R5: 阻抗件（Handtrap / Disruption）**
 - 能从手卡在对方回合发动，提供无效/去除
-- 判定：spell_speed ≥ 2 且 condition_text 含"从手卡"且 (NEGATE ≥ 1 或 REMOVAL ≥ 1)
+- 判定：spell_speed ≥ 2 且 **从手卡发动**（`ACTIVATION_SOURCE==HAND`——自弃手卡为代价发动，灰流丽型；或 `FROM_HAND_ACTIVATION.can_activate_from_hand`——"可以从手卡发动"）且 (NEGATE ≥ 1 或 REMOVAL ≥ 1)
+- 2026-08-16：旧判定"condition_text 含'从手卡'"只判提及，场上卡带手卡丢弃代价（新炎狱女郎）被误判手坑。废弃 `FROM_HAND_MENTION` 原子（仅 R5 一个消费端）。
 
 **R6: 续航件（Recovery）**
 - 判定：RECOVER ≥ 1 或 SS_SELF_FROM_GY/BANISH ≥ 1

@@ -646,11 +646,10 @@ opponent_zone_preference = {
 | FIELD_COUNT_CONDITION | 条件含 场上有...张以上（syn causal_role 被动依赖） | 语义原子（payload 结构化语义） |
 | GY_BANISH_IMMUNE | 墓地除外免疫关键词（isd grave.py 墓地保护） | 语义原子（payload 结构化语义） |
 | SELF_REFERENCE | 自身指代（这张卡）位置标志（payload 5 布尔） | 语义原子（payload 结构化语义） |
-| FROM_HAND_ACTIVATION | 手卡发动标志（mat/eff 3 标志忠实原子化） | 语义原子（payload 结构化语义） |
+| FROM_HAND_ACTIVATION | 手卡发动标志（mat/eff 3 标志忠实原子化；payload 含 can_activate_from_hand） | 语义原子（payload 结构化语义） |
 | SELF_ATTACK_BLOCKED | 自身攻击被限制 | 语义原子（payload 结构化语义） |
 | ACTIVATION_BLOCKED | 自身发动被限制 | 语义原子（payload 结构化语义） |
 | GY_CONTENT_MENTION | 效果条件/cdesc 提及墓地有卡（_cond_table GY 目标守卫） | 语义原子（payload 结构化语义） |
-| FROM_HAND_MENTION | 从手卡提及（syn handtrap，从手卡 in cond+cost） | 语义原子（payload 结构化语义） |
 | OPPONENT_TURN_MENTION | 对方回合提及（syn get_trigger_probability OPPONENT_TURN 分支） | 语义原子（payload 结构化语义） |
 | SELF_EQUIP_ABILITY | 装备能力提及（isd union 装备态 VUL） | 语义原子（payload 结构化语义） |
 | COUNTER_ATK_SCALING | 指示物驱动 ATK（isd counter_atk_estimate） | 语义原子（payload 结构化语义） |

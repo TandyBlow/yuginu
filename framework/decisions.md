@@ -234,3 +234,10 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **CONDITION_CLASS 删除（用户裁决）**：六档 + OTHER=-len/80 长度算分荒谬，整个逐效果 CONDITION_CLASS 原子删除（含 _apply_cond_timing_discount 消费端）。CARD_CONDITION_CLASS（ACC 卡级）保留。
 - **SPELL_TRAP_REMOVAL 废弃（用户裁决）**：后场威胁改按去除原子 scope 精确判断（排除 NEGATE 无效/纯怪兽去除），提及门控废弃，原子孤儿化删除。
 - **NEGATE 康/擦拆分（用户裁决）**：NEGATE_EFFECT_ONLY→NEGATE_EFFECT_UNTIL_END（擦·时限）、NEGATE_EFFECT_PERMANENTLY→NEGATE_EFFECT（康·单次，灰流丽型）、新增 NEGATE_EFFECT_WHILE_FIELD（擦·持续）。用户语义：康=效果无效一次；擦=在场时它发动的所有效果无效。
+
+## Q9 手坑角色误判修复（2026-08-16）
+
+- **问题**：Handtrap 角色 R5 用 `FROM_HAND_MENTION`（'从手卡' in cond+cost）作信号，只判"提及从手卡"——场上卡带手卡丢弃代价（新炎狱女郎"从手卡把1只炎属性怪兽送去墓地...才能发动" SS2+去除）被误判手坑。用户："不应该从手卡发动的才是手坑吗？"
+- **修复**：R5 改"从手卡发动"精确信号 = `ACTIVATION_SOURCE==HAND`（自弃手卡为代价发动，灰流丽型，规则10 发射）或 `FROM_HAND_ACTIVATION.can_activate_from_hand`（"可以从手卡发动"）。
+- **FROM_HAND_MENTION 删除**：仅 R5 一个消费端，孤儿化（semantic_atoms 发射 + _METADATA_TYPES + AtomType 枚举）。
+- **验证**：灰流丽/屋敷童/效果遮蒙者仍 Handtrap；新炎狱女郎/召唤僧不再误判。
