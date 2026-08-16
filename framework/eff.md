@@ -16,6 +16,16 @@
 # cost 卡差 = Σ _calculate_cost_penalty(cost)（去 availability 因子，有符号，多为负）
 cost_advantage = Σ(cost 卡差)   # 见 scoring/icp/_cost.py:_sum_cost_card_advantage
 
+# === 2026-08-17 修订（用户模型·赚卡差）：从卡组送墓/除外类cost 不走本表 ===
+# 适用：COST_SEND_TO_GY / COST_BANISH / COST_BANISH_FROM_DECK_NAMED 且 source_location=DECK
+#   （parser cost_extractor 对"从卡组…送去墓地/除外"填 source_location=DECK；_deck_named.py 管指名除外）。
+# cost 卡差 = +1.0（卡组候选卡中有带"在墓地/除外发动"效果者）或 -1.0（皆无）——见 _deck_cost_earn.py。
+#   候选 = 卡组中匹配 cost scope 的卡（identity 约束 AND 语义，排除自身同名）；
+#   墓地/除外效果判据 = 触发条件族 CONDITIONAL_IGNITION_FROM_{GY,HAND_GY,BANISH} / ON_SENT_TO_GY /
+#   ON_BANISHED / ON_DESTROYED 等遗言浮游。
+# 无候选卡 → availability 0 → 死卡（_has_unpayable_cost 归零，非 -1）。
+# 手卡/场上来源的 cost 不套此规则，仍走下方本表负值。
+
 raw_benefit = ICP_raw + cost_advantage   # 净卡差（动作价值 + cost 卡差）
 
 # === 2026-08-14：cost 供不起 → 效果归零（_has_unpayable_cost 收益闸门）===

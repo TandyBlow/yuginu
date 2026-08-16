@@ -250,3 +250,19 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **阶段B（213ab20）**：TriggerDecl/EffectMeta 加 response_target_types/content_filters/player_side/condition_exclusions。`_effect_enhance` 对 ON_OTHER_CARD_ACTIVATE 提取三元组；content_filters 从 card.cdesc 恢复被 _filter_psct_notes 剥离的 ●子弹。SYN 触发概率接线：player_side=OPPONENT→0.3（补旧 constraint 漏判"对方把怪兽特殊召唤"类）、content_filters→0.65（RESPONSIVE_CONTENT 新档）。灰流丽 constraint 从 None→完整三元组（SPELL/TRAP/MONSTER×检索/特召/送墓×ANY）。
 - **阶段C（7af7b39）**：修 SEARCH 假阳性（"不能从卡组加手"是锁定行为非自身检索，_atoms_ab 加"不能"守卫）。ADD_GLOBAL_EFFECT 语义原子（"这个回合...以下效果适用/不能X"→添加本回合全局效果，payload duration+player_scope 双方>自己>对方）。LOCK 带 THIS_TURN duration。**C2 嵌套 parent 标记延后**（ADD_GLOBAL_EFFECT 标记+子效果同组已表达结构）。
 - **坑**：_atoms_ab 守卫必须加第二道 `if _search_re`（单 if 内设 None 不阻止后续体）；player_scope 优先级 双方>自己>对方（增殖的G 不能从子句"对方把怪兽特殊召唤"误判）；_core.py 用户并行四段拆分重构（5aa0104）与阶段A钩子同文件，确认 _region_decl/parser.md/_dataclass_card/_declaration_access 同一单元后一起 commit。
+
+## EFF 从卡组送墓/除外 cost ±1 卡差规则（2026-08-17）
+
+- **用户模型**：EFF 应描述"赚卡差的能力"。从卡组送墓/除外作为 cost 时值多少，取决于卡组里能被作为 cost 的卡中是否有带"在墓地/除外发动"效果的卡——有则 +1，没有则 -1。
+- **落地**：
+  - parser `cost_extractor/_core.py`：泛用"送去墓地/除外"cost 检测"从卡组"→ 填 `source_location='DECK'`（此前字段从没被赋值，恒 'FIELD'）。
+  - parser `cost_extractor/_scope.py`：修"「斩机 圆武」以外的1只「斩机」怪兽"误抓 ARCHETYPE='斩机 圆武'（"以外的"子句卡名被当字段）→ 优先取紧邻目标名词的括号（=斩机），回退旧行为。
+  - `scoring/icp/_deck_cost_earn.py`（新）：候选卡 = 卡组中匹配 cost scope 的卡（identity 约束 AND 语义，排除自身同名，跳过 BATTLE_POSITION/CONTROL）；墓地/除外效果判据 = 触发条件族 CONDITIONAL_IGNITION_FROM_{GY,HAND_GY,BANISH}/ON_SENT_TO_GY/ON_BANISHED/ON_DESTROYED 等遗言浮游；`cost_deck_earn_value` → ±1。
+  - `_cost.py` `_calculate_cost_penalty(cost, card, deck)`：从卡组类 cost 走 ±1（跳过原 base×modifier 链）；`_sum_cost_card_advantage(card, deck)` 接 deck。
+  - `_named_recompute.py`：从卡组类 cost 的 availability 改候选卡判定（无候选→0=死卡，替代原 OR 语义 deck 供给计数）。
+- **裁决**：
+  - `COST_BANISH_FROM_DECK_NAMED` 的 -3.5（P50-FIX-8"确定性永久损失"）被 ±1 规则覆盖（从卡组除外同样赚卡差——用户明示）。差值约 4.5 分，属设计值反转。
+  - "无候选卡→死卡"（availability 0）与"有候选但无墓地效果→-1"分开。
+  - 手卡/场上来源 cost 不套规则（手牌内容打分时不可知），维持原负值。
+  - 已知简化：径武型"作为素材给同调怪加康"的非墓地价值不在此规则内（只认墓地/除外发动）。
+- **验证**：斩机圆武（斩机卡组）cost +1 / EFF 0→1.4；非斩机卡组死卡；纯白板斩机卡组 -1；神眼幻龙（灵摆自送墓 FIELD）回归不变；随机 10 卡无崩溃；sync_check 全过。commit 547f6a7/5509477/629b44f/bbd9157。
