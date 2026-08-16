@@ -327,7 +327,6 @@ class AtomType(Enum):
     ACTIVATION_STATE_CONDITION = auto() # 有发动状态条件
     OPTIONAL_ALT_COST = auto()       # 可选替代代价
     CONDITIONAL_CHOICE_UPGRADE = auto() # 条件性选择升级
-    CONDITION_CLASS = auto()         # 发动条件分类（FIELD_EMPTY/HAND_EMPTY/LP_LOW/...，COND→timing 折扣）
     # 文本启发式→结构化声明原子（阶段0语义盘点 2026-08-15）
     IMPLICIT_ZONE_OPERATION = auto()     # 隐式区域操作（目标LOCATION+操作类型）
     RITUAL_MATERIAL_SOURCE_RESTRICTION = auto()  # 仪式素材来源限制（仅场上）

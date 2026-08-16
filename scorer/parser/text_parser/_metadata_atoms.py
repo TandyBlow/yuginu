@@ -9,7 +9,6 @@ import re
 
 from model.card import AtomEffect, EffectMeta, TriggerCondition
 
-from ._condition_class import classify_condition_class
 from ._semantic_atoms import detect_semantic_atoms
 from ._cond_atoms import GY_CONTENT_ANY_RE
 
@@ -121,9 +120,6 @@ def build_metadata_atoms(eff: EffectMeta, card=None) -> list[AtomEffect]:
         a("OPTIONAL_ALT_COST", eff.optional_alt_cost)
     if not _is_default(eff.conditional_choice_upgrade):
         a("CONDITIONAL_CHOICE_UPGRADE", eff.conditional_choice_upgrade)
-    cc = classify_condition_class(eff.condition_text)  # Step A: COND→timing 折扣语义
-    if cc is not None:
-        a("CONDITION_CLASS", cc)
     # 阶段5 切片4: INHERENT_SUMMON 固有自召的召唤资源成本（结构化语义，替代原文；
     # 4 正则与 eff/_summon_rule 逐字一致，打分端读 payload 免原文扫描）
     if eff._trigger_condition == TriggerCondition.INHERENT_SUMMON:

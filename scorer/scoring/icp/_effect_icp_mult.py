@@ -15,7 +15,7 @@ from probability_tables import (
 
 from ._frequency import _aggregate_frequency
 from ._timing import _get_timing_window
-from ._effect_icp_mult_helpers import _apply_cond_timing_discount, _compute_opponent_self_select
+from ._effect_icp_mult_helpers import _compute_opponent_self_select
 
 def _compute_effect_multipliers(full, atoms, card):
     freq_mult = _aggregate_frequency(full, atoms, card)
@@ -135,7 +135,6 @@ def _compute_effect_multipliers(full, atoms, card):
         elif passive_zone == "SPELL_TRAP_ZONE":
             timing_mult *= 0.90  # 仅魔陷区→被移动到怪兽区时失效
 
-    _apply_cond_timing_discount(full, atoms)  # CONDITION_CLASS 原子读（Step A 发射后禁读原文）
     self_select_discount, opponent_self_select = _compute_opponent_self_select(full, atoms)  # 原子读
     return (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
             self_select_discount, opponent_self_select)
