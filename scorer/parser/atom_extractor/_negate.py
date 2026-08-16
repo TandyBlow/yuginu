@@ -65,8 +65,9 @@ def _extract_negate(atoms: list[AtomEffect], text: str, card: Card, trigger_cond
 
     # NEGATE_ATTACK: 攻击无效（如"把那只怪兽的攻击无效"）/ 战斗无效（如"把那次战斗无效"）
     # 匹配无"发动"关键词的攻击无效效果（"发动"在trigger condition中，不在effect_text中）
+    # 2026-08-16 全池审计#7: 放宽到 "攻击X无效"（中间字，死灵守卫者"攻击只有1次无效"）
     if not any(a.type and a.type.startswith("NEGATE") for a in atoms):
-        if re.search(r'攻击无效|战斗无效', text):
+        if re.search(r'攻击[^。，；\n]{0,15}无效|战斗[^。，；\n]{0,10}无效', text):
             atoms.append(AtomEffect(type="NEGATE_ATTACK", base_value=1.5, scopes_groups=scopes))
 
     # P33-G6: Duration auto-inference — 无持续时间关键词的有时限擦提升为康（单次效果无效）
