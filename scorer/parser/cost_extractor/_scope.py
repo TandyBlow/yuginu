@@ -48,8 +48,11 @@ def _populate_cost_scope_constraints(costs: list[CostAtom], text: str):
             scopes.append(ScopeCondition(scope_type="CONTROL", value="OPPONENT"))
         if re.search(r'怪兽', text) and '永续' not in text:
             scopes.append(ScopeCondition(scope_type="CARD_TYPE", value="MONSTER"))
-        # 字段约束
-        field_m = re.search(r'「([^」]+)」', text)
+        # 字段约束——优先取紧邻目标名词的括号（「斩机 圆武」以外的1只「斩机」怪兽 → 「斩机」），
+        # 避免把"以外的"子句里的卡名误当字段；无名词限定则回退首个括号（旧行为）
+        field_m = re.search(r'「([^」]+)」\s*(?:怪兽|魔法|陷阱|卡)', text)
+        if not field_m:
+            field_m = re.search(r'「([^」]+)」', text)
         if field_m:
             scopes.append(ScopeCondition(scope_type="ARCHETYPE", value=field_m.group(1)))
         if scopes:
