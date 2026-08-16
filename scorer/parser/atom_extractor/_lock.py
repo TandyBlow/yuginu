@@ -38,6 +38,11 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
         (r'不能从卡组把卡送去墓地', "LOCK_DECK_TO_GY", 3.0),
         (r'不能把.{0,5}魔法卡发动', "LOCK_ACTIVATE_SPELL", 2.0),
         (r'不能作.{0,20}发动', "LOCK_ACTIVATE_SPELL", 2.0),  # PXX-FIX: 作-variant (e.g. "不能作场地魔法卡的发动")
+        # 全池审计#7: 无把主语前置变体——"魔法卡不能发动"/"陷阱卡不能发动"/"魔法·陷阱卡不能发动"
+        # （灯泡萤火虫"对方直到伤害步骤结束时魔法·陷阱卡不能发动"等；全池 3+44+36 张）
+        (r'魔法卡不能发动(?!的场合|时)', "LOCK_ACTIVATE_SPELL", 2.0),
+        (r'(?<!魔法[·・])陷阱卡不能发动(?!的场合|时)', "LOCK_ACTIVATE_TRAP", 1.5),
+        (r'魔法[·・]陷阱卡不能发动(?!的场合|时)', "LOCK_ACTIVATE_SPELL_TRAP", 2.5),
         (r'不能把.{0,5}陷阱卡发动', "LOCK_ACTIVATE_TRAP", 1.5),
         (r'不能把魔法.{0,3}陷阱卡发动', "LOCK_ACTIVATE_SPELL_TRAP", 2.5),
         # Lock activation count: "只能有N张/次魔法·陷阱卡发动" — soft lock, not complete block
