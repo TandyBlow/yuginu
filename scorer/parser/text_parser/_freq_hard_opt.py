@@ -45,6 +45,19 @@ def _extract_selective_hard_opt(text: str) -> Dict[int, FrequencyRestriction]:
     m = re.search(r'(?:这个卡名的|「[^」]+」的)(?:怪兽|灵摆)?效果1回合只能使用1次', text)
     if m:
         result[0] = FrequencyRestriction.HARD_OPT_CARDNAME
+    # 2026-08-16 全池审计#3: 频率前导句（首个"①："前）里所有编号效果频率变体。
+    # 补 逗号分隔（月之守卫者"这个卡名的①的方法的特殊召唤1回合只能有1次，②的效果1回合只能使用1次"）
+    # 与 "只能"变体（星圣暴风"「XX」的①的效果在决斗中只能使用1次"——旧模式只认"才能"）。
+    _pre = re.split(r'[①-⑳]：', text)[0]
+    for _m in re.finditer(r'([①-⑳]+)的?(?:怪兽|灵摆)?效果(?:1回合(?:只能|各能)使用1次|在[^。，\n]*?决斗中(?:才|只)能使用1次)', _pre):
+        for _ch in _m.group(1):
+            _num = ord(_ch) - ord('①') + 1
+            if '各能' in _m.group(0):
+                result[_num] = FrequencyRestriction.HARD_OPT_PER_EFFECT
+            elif '决斗中' in _m.group(0):
+                result[_num] = FrequencyRestriction.HARD_OPT_DUEL
+            else:
+                result[_num] = FrequencyRestriction.HARD_OPT_PER_EFFECT_SELECTIVE
     return result
 
 
