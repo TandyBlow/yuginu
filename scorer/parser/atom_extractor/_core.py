@@ -96,7 +96,28 @@ def extract_atoms(text: str, card: Card, condition_text: str = "", trigger_condi
     # 分类标签盖章：动作原子从 catalog 盖 category（触发/频率/声明原子在各自创建点显式盖）
     _stamp_atom_categories(atoms)
 
+    # 2026-08-16 全池审计#2: 去重——同一效果内完全相同的动作原子（双提取：同一子句被多个
+    # 提取器命中，如 魔神火焰炮 DESTROY_MASS×2 / 昆虫机甲铠 EQUIP_SELF×2）。
+    # 仅去 type+sub_type+value+quantity+source+scope 全同者；真多动作（不同值/scope）不受影响。
+    atoms = _dedup_identical_atoms(atoms)
+
     return atoms
+
+
+def _dedup_identical_atoms(atoms):
+    """去重完全相同的动作原子（双提取产物）。is_meta 原子保留（SELF_LOCK 每锁一条等）。"""
+    seen = set()
+    out = []
+    for a in atoms:
+        if a.is_meta:
+            out.append(a)
+            continue
+        key = (a.type, a.sub_type, a.base_value, a.quantity,
+               tuple(sorted(a.source_locations)), str(a.scopes_groups))
+        if key not in seen:
+            seen.add(key)
+            out.append(a)
+    return out
 
 
 def _stamp_atom_categories(atoms: list) -> None:
