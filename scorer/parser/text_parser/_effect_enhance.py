@@ -91,12 +91,18 @@ def _apply_effect_enhancements(eff: EffectMeta, card: Card, text: str, eid: int)
     # ON_OTHER_CARD_ACTIVATE sub_type推断
     if eff._trigger_condition == T.ON_OTHER_CARD_ACTIVATE:
         sub_type_ct = None
-        if re.search(r'(?:怪兽的效果|怪兽效果)', text):
-            sub_type_ct = "OPPONENT_MONSTER_EFFECT_ACTIVATION"
-        elif re.search(r'魔法卡', text):
-            sub_type_ct = "OPPONENT_SPELL_ACTIVATION"
-        elif re.search(r'陷阱卡', text):
-            sub_type_ct = "OPPONENT_TRAP_ACTIVATION"
+        # P??-FIX: 旧 elif 只取第一个匹配类型，且硬编码 OPPONENT_——灰流丽
+        # "魔法·陷阱·怪兽的效果发动时"（可无效自己·对方效果）被误判为 OPPONENT_MONSTER，
+        # 触发 syn TI 的 OPPONENT_COOPERATION 折扣。复合类型→不窄化；单类型仅"对方"主语才 OPPONENT_*。
+        if re.search(r'魔法[·＆&]陷阱|怪兽[·＆&]魔法|怪兽[·＆&]陷阱', text):
+            sub_type_ct = None
+        elif '对方' in text:
+            if re.search(r'(?:怪兽的效果|怪兽效果)', text):
+                sub_type_ct = "OPPONENT_MONSTER_EFFECT_ACTIVATION"
+            elif re.search(r'魔法卡', text):
+                sub_type_ct = "OPPONENT_SPELL_ACTIVATION"
+            elif re.search(r'陷阱卡', text):
+                sub_type_ct = "OPPONENT_TRAP_ACTIVATION"
         if sub_type_ct:
             if eff._trigger_constraint is None:
                 from model.card import TriggerConstraint as TC
