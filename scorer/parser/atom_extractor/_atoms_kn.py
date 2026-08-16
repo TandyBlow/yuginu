@@ -47,9 +47,13 @@ def _extract_atoms_l(atoms, text, card, is_negate, condition_text='', _original_
 
 def _extract_atoms_m(atoms, text, card, is_negate, condition_text='', _original_text='', _anaphoric_pos=-1):
     # M. 控制权
+    # 全池审计#7: 3a 去掉"对方"硬门——"得到...控制权"即从对方夺取，无"对方"词
+    # （截获/来自惑星的物体A）；3b 新增无"控制权"关键词的"得到对方场上的...怪兽"句式
     if re.search(r'控制权回归', text):
         atoms.append(AtomEffect(type="TAKE_CONTROL_FROM_OPPONENT", base_value=2.5))
-    elif re.search(r'(?:得到|获得).{0,30}控制权|控制权.{0,30}(?:得到|获得)', text) and ('对方' in text or '对方' in condition_text or '装备怪兽' in text):
+    elif re.search(r'(?:得到|获得).{0,30}控制权|控制权.{0,30}(?:得到|获得)', text) and not re.search(r'对方(?:得到|获得).{0,20}控制权', text):
+        atoms.append(AtomEffect(type="TAKE_CONTROL_FROM_OPPONENT", base_value=2.5))
+    elif re.search(r'(?:得到|获得)对方场上的[^。，\n]{0,30}?(?:怪兽|卡)(?=[。，\n]|$)', text) and '控制权' not in text:
         atoms.append(AtomEffect(type="TAKE_CONTROL_FROM_OPPONENT", base_value=2.5))
     elif re.search(r'(?:控制权|得到这张卡).{0,30}对方', text):
         if re.search(r'直到.{0,30}(?:结束阶段|回合结束|回合的|结束)', text):

@@ -110,7 +110,8 @@ def _extract_atoms_group2(atoms, text, card, original_text, existing, scopes):
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # EQUIP_TRANSFER: 「把这张卡装备的装备卡转移到正确对象」
-    if re.search(r'装备卡.{0,5}转移', text):
+    # 全池审计#7: 补"转换"动词（善变的裁缝师"装备卡，转换给"）
+    if re.search(r'装备卡.{0,5}(?:转移|转换)', text):
         atoms.append(AtomEffect(type='EQUIP_TRANSFER', base_value=1.5,
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
 
@@ -141,7 +142,8 @@ def _extract_atoms_group2(atoms, text, card, original_text, existing, scopes):
     # P??-FIX: 扩展匹配「将...存在于自己墓地里的...装备在」句式
     # 例: 「蹴杀者」90407382：将1张存在于自己墓地里的装备魔法卡装备在这张卡身上。
     if (re.search(r'把(?:自己)?墓地存在的装备卡[^。，\n]*?装备到', text) or
-        re.search(r'(?:把|将)[^。，\n]*?存在于(?:自己)?墓地里的[^。，\n]*?装备[在到]', text)):
+        re.search(r'(?:把|将)[^。，\n]*?存在于(?:自己)?墓地里的[^。，\n]*?装备[在到]', text) or
+        re.search(r'从(?:自己)?的?墓地(?:里|中)?(?:选择|选)[^。，\n]*?装备[在到]', text)):
         if not any(a.type in ('EQUIP_OPPONENT',) for a in atoms):
             atoms.append(AtomEffect(type='EQUIP_SELF', base_value=1.0,
                                      source_locations={'GY'},
