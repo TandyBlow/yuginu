@@ -152,6 +152,9 @@ def extract_costs(text: str) -> list[CostAtom]:
             costs.append(CostAtom(type="COST_LP", quantity=1500,
                                 availability_factor=0.90, condition_rarity_penalty=0.10))
     # 泛用"除外才能发动"（跳过已匹配的BANISH_SELF位置子类型和自除外模式以及指定卡名除外cost）
+    # 注：该门因 cost_text 被 parse_effect_parts 剥离"才能发动"而为死代码（遗留，勿改回裸 '除外'
+    # 匹配——全池 461 张新增 COST_BANISH 且带 scope 者样本 D 无支持卡→availability 0→icp/acc/eff
+    # 全维度归零，变化面过大，见 audit-full-pool.md 待办）。
     is_self_banish = bool(re.search(r'(?:这张卡|此卡).{0,5}(?:从游戏中除外|除外)', text))
     if '除外才能发动' in text and not has_banish_self_location and not is_self_banish and not has_deck_named_cost:
         costs.append(CostAtom(type="COST_BANISH", quantity=1,
