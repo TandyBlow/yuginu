@@ -76,6 +76,7 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(
             type="COST_BANISH_FROM_DECK_NAMED", quantity=qty,
             scope=ScopeCondition(scope_type="EXACT_NAME", value=card_name),
+            source_location="DECK",  # 从卡组除外
             availability_factor=0.80,  # 若D中有该卡
             condition_rarity_penalty=0.40,  # 确定性损失→额外惩罚
             deckbuilding_availability=0.33,  # 需要投入该卡名
@@ -121,9 +122,11 @@ def extract_costs(text: str) -> list[CostAtom]:
                             availability_factor=0.90, condition_rarity_penalty=0.0))
     # 泛用"送去/送入墓地才能发动"（跳过已匹配的特定子类型）
     # P??-FIX: 任意数量检测——「任意数量」cost采用期望值3
+    # P??-FIX: 从卡组送墓→source_location=DECK（EFF按"卡组候选卡是否有墓地效果"定±1）
     if re.search(r'(?:送去|送入)墓地才能发动', text) and not has_continuous_st_cost and not has_send_self_hand:
         _send_qty = 3 if '任意数量' in text else 1
         costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=_send_qty,
+                            source_location="DECK" if re.search(r'从(?:自己)?卡组', text) else "FIELD",
                             availability_factor=_cost_avail(text, 'send_to_gy'),
                             condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
     # P65-FIX: cost_text 不含「才能发动」（已被 parse_effect_parts 剥离）时回退匹配
@@ -134,6 +137,7 @@ def extract_costs(text: str) -> list[CostAtom]:
             and not any(c.type == 'COST_SEND_TO_GY' for c in costs)):
         _send_qty = 3 if '任意数量' in text else 1
         costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=_send_qty,
+                            source_location="DECK" if re.search(r'从(?:自己)?卡组', text) else "FIELD",
                             availability_factor=_cost_avail(text, 'send_to_gy'),
                             condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
     if m := re.search(r'支付(\d+)(?:基本分|生命值)', text):
@@ -151,6 +155,7 @@ def extract_costs(text: str) -> list[CostAtom]:
     is_self_banish = bool(re.search(r'(?:这张卡|此卡).{0,5}(?:从游戏中除外|除外)', text))
     if '除外才能发动' in text and not has_banish_self_location and not is_self_banish and not has_deck_named_cost:
         costs.append(CostAtom(type="COST_BANISH", quantity=1,
+                            source_location="DECK" if re.search(r'从(?:自己)?卡组', text) else "FIELD",
                             availability_factor=_cost_avail(text, 'banish'),
                             condition_rarity_penalty=_rarity_penalty(text, 'banish')))
     # P30-GAP-3: COST_DETACH_XYZ_MATERIAL_MULTI「任意数量」期望策略估值模型
