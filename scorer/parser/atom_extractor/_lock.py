@@ -161,13 +161,15 @@ def _extract_lock(atoms: list[AtomEffect], text: str, card: Card):
     if not _lp_damage_negate_matched:
         if re.search(r'对方怪兽的战斗发生的对自己的战斗伤害变成0', text):
             atoms.append(AtomEffect(type="LP_DAMAGE_NEGATE", base_value=1.5 * symmetry_mult, scopes_groups=scopes))
-        elif re.search(r'(?:那次)?战斗(?:发生的)?(?:对自己的)?(?:战斗)?伤害变成0(?!.*回合)', text):
+        elif re.search(r'(?:那次)?战斗(?:发生的)?(?:对自己的)?(?:战斗)?伤害变[成为](?:0|零)(?!.*回合)', text):
             atoms.append(AtomEffect(type="LP_DAMAGE_NEGATE", base_value=1.5 * symmetry_mult, scopes_groups=scopes))
-        elif re.search(r'那次伤害变成0(?!.*回合)', text):
+        elif re.search(r'那次伤害(?:变[成为])?(?:0|零)(?!.*回合)', text):
             atoms.append(AtomEffect(type="LP_DAMAGE_NEGATE", base_value=1.5 * symmetry_mult, scopes_groups=scopes))
-        elif re.search(r'进行战斗.{0,30}战斗伤害[为是]0', text):
+        elif re.search(r'进行战斗.{0,30}战斗伤害[为是][0零]', text):
             atoms.append(AtomEffect(type="LP_DAMAGE_NEGATE", base_value=1.5 * symmetry_mult, scopes_groups=scopes))
-        elif re.search(r'造成的战斗伤害[为是]0', text):
+        elif re.search(r'造成的战斗伤害[为是][0零]', text):
+            atoms.append(AtomEffect(type="LP_DAMAGE_NEGATE", base_value=1.5 * symmetry_mult, scopes_groups=scopes))
+        elif re.search(r'伤害[为是](?:0|零)(?!以外)(?!.*回合)', text):
             atoms.append(AtomEffect(type="LP_DAMAGE_NEGATE", base_value=1.5 * symmetry_mult, scopes_groups=scopes))
         elif re.search(r'battle damage.*becomes 0', text):
             atoms.append(AtomEffect(type="LP_DAMAGE_NEGATE", base_value=1.5 * symmetry_mult, scopes_groups=scopes))

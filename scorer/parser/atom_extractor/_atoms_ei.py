@@ -56,7 +56,7 @@ def _extract_atoms_h(atoms, text, card, is_negate, condition_text='', _original_
 
 
 def _extract_atoms_i(atoms, text, card, is_negate, condition_text='', _original_text='', _anaphoric_pos=-1):
-    m = re.search(r'(?:给予|给与|受到)(?:\D*?)(\d+)(?:分)?伤害', text)
+    m = re.search(r'(?:给予|给与|受到|造成)(?:\D*?)(\d+)(?:[分点])?[^。，；\n]{0,4}伤害', text)
     if m:
         damage = int(m.group(1))
         atoms.append(AtomEffect(type="LP_DAMAGE", base_value=0.5, quantity=damage))
