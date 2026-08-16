@@ -359,6 +359,7 @@ class AtomType(Enum):
     OPPONENT_HAND_DISRUPTION = auto()    # 对手手牌破坏威胁（mat/vul_phaseC2，丢弃/除外/送墓/回手）
     INHERENT_SUMMON_COST = auto()        # 固有自召召唤资源成本（结构化 payload；eff/_summon_rule 读，替代原文）
     ADD_GLOBAL_EFFECT = auto()           # 添加本回合全局效果标记（增殖的G/小丑与锁鸟型，2026-08-16 阶段C）
+    TRAP_ACTIVATION_ON_SET_TURN = auto() # 陷阱盖放当回合发动授予（白银之城的狂时钟①型，2026-08-16 阶段C收尾）
 
     # === 效果级元数据原子（2026-08-15：EffectMeta 字段 → 语义原子） ===
     # 每效果组若干，is_meta=True 不进动作聚合；declaration_payload 装效果级字段结构体

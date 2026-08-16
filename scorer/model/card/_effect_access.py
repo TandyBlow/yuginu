@@ -38,6 +38,8 @@ _METADATA_TYPES = frozenset({
     'INHERENT_SUMMON_COST',
     # 2026-08-16 阶段C: 添加本回合全局效果标记（增殖的G/小丑与锁鸟型）
     'ADD_GLOBAL_EFFECT',
+    # 2026-08-16 阶段C收尾: 陷阱盖放当回合发动授予（白银之城的狂时钟①型）
+    'TRAP_ACTIVATION_ON_SET_TURN',
 })
 
 def iter_effect_groups(card, row_idx):

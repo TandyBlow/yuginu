@@ -23,7 +23,24 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card, conditio
             atoms.append(AtomEffect(type='DESTROY', base_value=1.8, target_owner=bare_destroy_owner, scopes_groups=[]))
 
     if not any(t and t.startswith('SEARCH') for t in existing):
-        if re.search(r'(?:加入(?:自己)?手卡|加入到手卡|拿回手卡)', text) and '从卡组' not in text:
+        # 2026-08-16 修复: "这张卡/此卡...加入手卡" 是自回收（回手），非检索。
+        # 白银之城的狂时钟②"这张卡加入手卡或特殊召唤"被误判 SEARCH_ANY_CARD。
+        # 仅限"这张卡/此卡"自回手（避免"场上的/那只"弹回对方手卡的 BOUNCE 语境误伤）。
+        _recover_m = re.search(r'(?:这张卡|此卡).{0,15}加入(?:自己)?手卡', text)
+        if _recover_m and not any(t and t.startswith('RECOVER') for t in existing):
+            _src = set()
+            _near = text[max(0, _recover_m.start() - 30):_recover_m.end() + 10]
+            if '墓地' in _near:
+                _src.add('GY')
+            if '除外' in _near:
+                _src.add('BANISH')
+            if '场上' in _near:
+                _src.add('FIELD')
+            atoms.append(AtomEffect(type='RECOVER_TO_HAND', base_value=1.5, source_locations=_src))
+        elif (not any(t and t.startswith('RECOVER') for t in existing)
+              and re.search(r'(?:加入(?:自己)?手卡|加入到手卡|拿回手卡)', text) and '从卡组' not in text):
+            # RECOVER 已存在（"从墓地...加入手卡"等）时不再补假 SEARCH——圣光之宣告者
+            # "那只怪兽加入手卡"（回收）重复误判 SEARCH_ANY_CARD
             atoms.append(AtomEffect(type='SEARCH_ANY_CARD', base_value=1.2))
 
     if not any(t and (t.startswith('SS_') or 'SUMMON' in t) for t in existing):

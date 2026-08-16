@@ -331,6 +331,18 @@ def detect_add_global_effect(eff, card):
     return None
 
 
+def detect_trap_activation_grant(eff, card):
+    """'可以把陷阱卡在盖放的回合发动' → 陷阱盖放当回合发动授予（白银之城的狂时钟①型）。
+
+    规则修改类授予（类似 ADDITIONAL_NORMAL_SUMMON_GRANT 追加通召）：让通常陷阱卡
+    盖放当回合就能发动。is_meta 标记，消费端可后续接线。
+    """
+    _t = (eff.condition_text or '') + (eff.effect_text or '')
+    if re.search(r'(?:通常陷阱卡|陷阱卡)[^。，\n]{0,10}在盖放的回合[^。，\n]{0,10}(?:才)?能?发动', _t):
+        return "TRAP_ACTIVATION_ON_SET_TURN", True
+    return None
+
+
 def detect_semantic_atoms(eff, card):
     """全部 Step A-5 语义原子检测；返回 [(type, payload), ...]（未命中过滤）。"""
     atoms = []
@@ -402,6 +414,9 @@ def detect_semantic_atoms(eff, card):
     if _r:
         atoms.append(("OPPONENT_HAND_DISRUPTION", _r))
     _r = detect_add_global_effect(eff, card)
+    if _r:
+        atoms.append(_r)
+    _r = detect_trap_activation_grant(eff, card)
     if _r:
         atoms.append(_r)
     return atoms

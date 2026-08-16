@@ -665,6 +665,7 @@ opponent_zone_preference = {
 | OPPONENT_HAND_DISRUPTION | 对手手牌破坏威胁（mat/vul_phaseC2，丢弃/除外/送墓/回手，payload threat 1.0/0.8；仅限"丢弃对方手卡"语义，自弃手卡不计） | 语义原子（payload 结构化语义） |
 | INHERENT_SUMMON_COST | 固有自召召唤资源成本（parser 4 正则结构化 payload：banish_deck_named/send_to_gy_from_hand/banish_own_gy/tribute；eff/_summon_rule 读，替代原文扫描） | 语义原子（payload 结构化语义） |
 | ADD_GLOBAL_EFFECT | 添加本回合全局效果标记（增殖的G"这个回合中以下效果适用"/小丑与锁鸟"这个回合双方不能X"，payload duration+player_scope，2026-08-16 阶段C） | 语义原子（payload 结构化语义） |
+| TRAP_ACTIVATION_ON_SET_TURN | 陷阱盖放当回合发动授予（"可以把陷阱卡在盖放的回合发动"规则修改，白银之城的狂时钟①型，2026-08-16 阶段C收尾） | 语义原子（payload 结构化语义） |
 
 > **声明原子提取范围**（2026-08-13 补设计）：`extract_declaration_atoms(card)` 扫描**主文本（card.cdesc）+ 灵摆文本（card.cpend）**，卡级声明覆盖整张卡。灵摆效果文本里的声明（如"这张卡不能特殊召唤"写在灵摆段）同样被提取为声明原子进 ceffects[0]。此前实现只扫主文本 cdesc，未覆盖灵摆文本。
 
