@@ -311,8 +311,11 @@ def detect_opponent_hand_disruption(eff, card):
     只发命中值（1.0 优先于 0.8，复刻原 elif 顺序）。
     """
     _t = (eff.condition_text or '') + (eff.cost_text or '') + (eff.effect_text or '')
-    if (any(kw in _t for kw in ['丢弃对方手卡', '确认对方手卡并选1张丢弃', '随机丢弃'])
-            or re.search(r'手卡.*丢弃', _t)):
+    # P??-FIX: 旧 `手卡.*丢弃` 把"从手卡丢弃自己"（灰流丽/屋敷童自弃代价）误判为手牌破坏。
+    # 收紧为"丢弃对方手卡/对方手卡被弃"（对方手卡语义），排除自弃代价。
+    if (any(kw in _t for kw in ['确认对方手卡并选1张丢弃'])
+            or re.search(r'对方.{0,8}手卡.{0,10}(?:丢弃|选)', _t)
+            or re.search(r'(?:随机)?丢弃.{0,8}对方.{0,8}手卡', _t)):
         return "OPPONENT_HAND_DISRUPTION", {'threat': 1.0}
     if (re.search(r'对方手卡.*除外', _t) or re.search(r'对方手卡.*送墓', _t)
             or re.search(r'对方手卡.*回到', _t)):
