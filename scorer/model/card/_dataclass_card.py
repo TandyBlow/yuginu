@@ -8,7 +8,7 @@ from ._enums_field import GeminiState
 from ._dataclass_atoms import AtomEffect, ParameterizedProtection
 
 # ceffects 二维结构行索引（2026-08-11 重构）
-ROW_DECLARATION = 0  # 行0：效果外原子（合成声明 Effect，id=0 + RITUAL_CONDITION），恒一列
+ROW_DECLARATION = 0  # 行0：效果外原子（平铺声明原子，effect_id=0），恒一列
 ROW_MAIN = 1         # 行1：主要效果（主效果文本解析）
 ROW_PENDULUM = 2     # 行2：灵摆效果（从灵摆区发动，activation_source=PENDULUM_ZONE）
 

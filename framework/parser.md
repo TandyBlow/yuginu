@@ -1640,6 +1640,14 @@ def detect_shared_opt_effects(card):
 
 ### 2.6 效果文本分段
 
+**代码结构（2026-08-16 四段拆分）**：`segment_card` 按 主/灵摆 × 声明/效果 四次调用解析。
+`extract_region_declarations(card, text)`（`text_parser/_region_decl.py`，由原 `atomize_effect`
+声明识别段提出）承担声明识别：素材行 → `MATERIAL_REQUIREMENT` 声明原子；选择性/区域级频率 →
+`selective_hard_opts`（跨段传给效果段打频率原子）；剥离卡名频率句/前导句/仪式前导/PSCT 附注。
+返回 `(声明原子, selective_hard_opts, 剥离后效果文本)`。`atomize_effect(card, 剥离后文本,
+selective_hard_opts=...)` 只做效果分段 + 频率/触发原子同步。声明进 ceffects[0]，主效果进 [1]，
+灵摆效果进 [2]。剥离行为与拆分前逐字一致（全池声明段逐区域等价 + 抽样端到端逐原子等价验证）。
+
 **P48新增·前导剥离规则精化（EMP-2/INFRA-1修复）**：`_strip_preamble`仅剥离**卡片级别**的规则声明与召唤条件，不处理编号效果内部文本。关键修正：(1) 移除对`1回合1次...发动`模式的剥离——此模式常出现在编号效果内部（如"②：1回合1次，自己主要阶段才能发动"），剥离会导致IGNITION触发词丢失，频率限制由`_frequency()`独立处理。影响~500+卡。(2) 新增融合素材行剥离正则——4种模式覆盖「指定卡名」＋怪兽×N、种族/属性怪兽×N、怪兽×N只等格式，剥离后素材行不参与效果段落解析。(3) 新增`●.{0,10}(?:再度召唤|二重召唤)`二重怪兽前导剥离。详见代码中`_strip_preamble`函数注释 |
 
 将 effect_text 按以下规则拆分为多个 Effect：

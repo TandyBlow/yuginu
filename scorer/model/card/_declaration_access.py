@@ -1,8 +1,7 @@
 """_declaration_access — Card 级声明原子统一访问 helper。
 
-2026-08-10：原 10 个 Card 散字段迁移为声明原子后，声明原子挂在合成"声明 Effect"
-的 .atoms；2026-08-11 ceffects 二维化后位于 ceffects[0][0]（行0=效果外原子，
-id=0 + trigger=RITUAL_CONDITION，由 parser 构建）。各维度（ISD/SYN/MAT/ACC/COH/ICP）
+2026-08-10：原 10 个 Card 散字段迁移为声明原子后，声明原子位于 ceffects[0]
+（行0=效果外原子平铺，effect_id=0，由 parser 构建）。各维度（ISD/SYN/MAT/ACC/COH/ICP）
 通过本模块读取，避免在消费者里散落遍历逻辑。
 """
 

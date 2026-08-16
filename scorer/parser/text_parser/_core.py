@@ -1,6 +1,5 @@
 import copy
 import os
-import re
 
 from model.card import (
     Card, EffectMeta, TriggerCondition,
@@ -8,20 +7,19 @@ from model.card import (
 )
 from database.card_db import TYPE_NORMAL, TYPE_PENDULUM
 
-from ._text_utils import _normalize_newlines, _filter_psct_notes
-from ._preamble import _strip_preamble
-from ._freq import _extract_cardname_frequency, _extract_selective_hard_opt, _apply_selective_hard_opt
+from ._text_utils import _normalize_newlines
+from ._freq import _apply_selective_hard_opt
 from ._segment_group import _segment_text
-from ._material import _extract_material_requirement
 from ._pendulum import _extract_pendulum_text
 from ._fallback import _apply_fallback_effects
 from ._cardlevel_restriction import _extract_cardlevel_use_restriction
 from ._declaration import extract_declaration_atoms
 from ._cond_atoms import extract_cond_table_atoms
 from ._support_atoms import extract_support_atoms
-from ._head_atom import _build_trigger_atom, _replace_effect
 from ._freq_decl import finalize_effect_atoms
 from ._metadata_atoms import build_metadata_atoms
+from ._role_order import order_effect_atoms
+from ._region_decl import extract_region_declarations
 
 
 # ===== 效果文本分段（入口） =====
@@ -41,16 +39,16 @@ def segment_card(card: Card) -> Card:
     else:
         card.cdesc, card.cpend = card.cdesc, ""
 
-    # atomize_effect 返回 (平铺原子列表, 效果组列表)。平铺：声明原子（effect_id=0）排最前，
-    # 其后每效果组 = 元数据原子 + 粒度原子。灵摆效果从灵摆区发动 → activation_source 覆盖。
-    main_flat, main_effects = atomize_effect(card, card.cdesc)
-    pend_flat, pend_effects = atomize_effect(card, card.cpend, activation_source=ActivationSource.PENDULUM_ZONE)
+    # 四段：主声明 + 主效果、灵摆声明 + 灵摆效果。声明段（extract_region_declarations）产出
+    # 声明原子 + selective_hard_opts（跨段喂效果段）+ 剥离后效果文本；效果段（atomize_effect）
+    # 只处理剥离后的效果文本。声明进 ceffect[0]，主效果进 [1]，灵摆效果进 [2]。
+    main_decl, main_sel, main_clean = extract_region_declarations(card, card.cdesc)
+    pend_decl, pend_sel, pend_clean = extract_region_declarations(card, card.cpend)
 
-    # 按 effect_id 分声明行/效果行
-    main_decl = [a for a in main_flat if a.effect_id == 0]
-    main_atoms = [a for a in main_flat if a.effect_id != 0]
-    pend_decl = [a for a in pend_flat if a.effect_id == 0]
-    pend_atoms = [a for a in pend_flat if a.effect_id != 0]
+    main_atoms, main_effects = atomize_effect(card, main_clean, selective_hard_opts=main_sel)
+    pend_atoms, pend_effects = atomize_effect(card, pend_clean,
+                                              activation_source=ActivationSource.PENDULUM_ZONE,
+                                              selective_hard_opts=pend_sel)
 
     decl_atoms = extract_declaration_atoms(card) + main_decl + pend_decl
 
@@ -76,20 +74,16 @@ def segment_card(card: Card) -> Card:
     decl_atoms = decl_atoms + extract_cond_table_atoms(card, main_effects)
     decl_atoms = decl_atoms + extract_support_atoms(card)
 
-    # 卡级声明原子 → 合成"声明 EffectMeta"（id=0，trigger=RITUAL_CONDITION）进 row0。
-    # extract_declaration_atoms 扫主+灵摆全文（卡级声明覆盖整卡）。detect_trigger 需读
-    # 卡类型/卡名，card.cdesc/cpend 已写入。声明效果不经 atomize_effect 同步，手动补触发原子。
-    decl_eff = EffectMeta(id=0, atoms=decl_atoms)
-    decl_eff = _replace_effect(decl_eff, _trigger_condition=TriggerCondition.RITUAL_CONDITION)
-    decl_eff = _replace_effect(decl_eff, atoms=decl_atoms + [_build_trigger_atom(decl_eff)])
-    for i, a in enumerate(decl_eff.atoms):
+    # 卡级声明原子 → 直接平铺进 row0（effect_id=0，无 EffectMeta 载体）。
+    # extract_declaration_atoms 扫主+灵摆全文（卡级声明覆盖整卡）。
+    for i, a in enumerate(decl_atoms):
         a.effect_id = 0
         a.seq = i
 
     # ceffects 行 = 平铺 AtomEffect（effect_id 归组；元数据原子 is_meta 供 find_atom 读）。
-    # 声明行=声明原子 + RITUAL_CONDITION 触发原子（effect_id=0）；行1/2=效果组平铺。
+    # 声明行=声明原子（effect_id=0）；行1/2=效果组平铺。
     card.ceffects = [
-        decl_eff.atoms,   # 声明行（effect_id=0）
+        decl_atoms,       # 声明行（effect_id=0）
         main_atoms,
         pend_atoms,
     ]
@@ -97,14 +91,15 @@ def segment_card(card: Card) -> Card:
 
 
 def atomize_effect(card: Card, text: str,
-                   activation_source: ActivationSource | None = None) -> tuple[list[AtomEffect], list[EffectMeta]]:
-    """统一处理器：完整文本 → (平铺原子列表, 效果组列表)。平铺列表声明原子 effect_id=0 排最前，
-    其后每效果组 = 元数据原子 + 粒度原子。
+                   activation_source: ActivationSource | None = None,
+                   selective_hard_opts: dict[int, FrequencyRestriction] | None = None,
+                   ) -> tuple[list[AtomEffect], list[EffectMeta]]:
+    """效果段处理：剥离后的效果文本 → (平铺原子列表, 效果组列表)。
 
-    声明识别（剥离前）：素材行 → MATERIAL_REQUIREMENT 原子（payload=MaterialRequirement）；
-    选择性/区域级频率 → 效果分段后按编号分配（key 0 区域级卡名频率作用该区全部效果）。
-    效果：剥离声明（含卡名级频率句，_extract_cardname_frequency 只剥离不提取）后分段 +
-    频率/触发原子同步（finalize_effect_atoms）。activation_source 覆盖作用于效果级字段。
+    声明识别已由 extract_region_declarations 完成（素材行/前导句/频率句已剥离），
+    本函数只做效果分段 + 频率/触发原子同步（finalize_effect_atoms）。
+    selective_hard_opts 由声明段传入（跨段数据流：频率句在声明段、频率原子打在效果段），
+    按编号分配到效果上；None=无选择性频率声明。activation_source 覆盖作用于效果级字段。
     纯函数：不修改传入对象。
     """
     if not text.strip():
@@ -112,54 +107,26 @@ def atomize_effect(card: Card, text: str,
 
     text = _normalize_newlines(text)
 
-    # 通常怪兽（TYPE_NORMAL）无效果文本，风味文本不进管线：类型分派在 segment_card
-    # 已将其主效果文本置空（P37 · 灵摆通常怪兽仅解析灵摆段），此处无需再判类型。
-
-    # 声明识别（必须在剥离前进行，剥离会移去素材行/频率句）
-    selective_hard_opts = _extract_selective_hard_opt(text)
-    text = _extract_cardname_frequency(text)
-    material_req = _extract_material_requirement(text)
-
-    text = _strip_preamble(text, card)
-    # 在剥离前导句后进行频率限制行过滤，确保频率句位于行首（前导句可能和频率句在同一行）
-    # 注意：必须先剥离「XX」降临 等行首前导文本（包括 降临 召唤条件行），
-    # 否则其后的频率句因位于同一行首位置被 「占位」 而导致 freq_effect 等 ^-anchored 模式无法匹配。
-    text = re.sub(r'「[^」]+」[^。，\n]*?降临[^。，\n]*[。，]?', '', text).strip()
-    # 仪式魔法通用前导句（无「」字段引用）——"暗属性仪式怪兽的降临必需。" 等
-    text = re.sub(r'[^。\n]*仪式怪兽[^。，\n]*?降临必需[。，]?', '', text).strip()
-    text = _filter_psct_notes(text)
-
     # 效果分段
     effects, numbered_effect_ids = _segment_text(card, text)
 
     effects = _apply_fallback_effects(card, effects, text)
 
-    _sel_freq, _sel_shared = _apply_selective_hard_opt(effects, selective_hard_opts, numbered_effect_ids)
+    _sel_freq, _sel_shared = _apply_selective_hard_opt(effects, selective_hard_opts or {}, numbered_effect_ids)
 
     # Fix A: 补卡级 USE_RESTRICTION 声明(§2.4.1.5 行1412)（返回新列表）
     effects = _extract_cardlevel_use_restriction(card, effects)
     # 频率/触发原子同步 + activation_source 覆盖
     new_effects = finalize_effect_atoms(effects, _sel_freq, _sel_shared, activation_source)
 
-    # 声明原子（素材行，剥离前提取的 MaterialRequirement；灵摆文本无素材行恒空）
-    decl_atoms = []
-    if material_req is not None:
-        decl_atoms.append(AtomEffect(type="MATERIAL_REQUIREMENT", declaration_payload=material_req))
-
-    # 所属效果标签 + 效果内序号：原子自带归属/顺序（便于理解前后关系与归类）。
-    # 声明原子归声明效果（effect_id=0）；效果原子归各自 EffectMeta.id，seq 为效果内 0 起。
+    # 所属效果标签：效果原子归各自 EffectMeta.id。
+    # 效果内序号由 order_effect_atoms 按文本序角色重排后重标（seq=文本序位置）。
     for eff in new_effects:
-        for i, a in enumerate(eff.atoms):
+        for a in eff.atoms:
             a.effect_id = eff.id
-            a.seq = i
-    for i, a in enumerate(decl_atoms):
-        a.effect_id = 0
-        a.seq = i
 
-    # 单一平铺列表：声明原子 + 每效果组（元数据原子 + 粒度原子）。返回 effects 供
-    # segment_card 声明过滤/cond_table 取 condition_text（EFFECT_HEAD 已删除）。
-    flat: list[AtomEffect] = list(decl_atoms)
+    # 单一平铺列表：每效果组（元数据原子 + 粒度原子，按文本序语义角色重排，2026-08-16 阶段A）。
+    flat: list[AtomEffect] = []
     for eff in new_effects:
-        flat.extend(build_metadata_atoms(eff, card))  # 元数据原子（effect_id 已在构造时设置）
-        flat.extend(eff.atoms)
+        flat.extend(order_effect_atoms(build_metadata_atoms(eff, card) + eff.atoms))
     return flat, new_effects
