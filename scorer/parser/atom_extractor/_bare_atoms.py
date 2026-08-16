@@ -22,26 +22,28 @@ def _extract_bare_atoms(atoms: list[AtomEffect], text: str, card: Card, conditio
                 bare_destroy_owner = TargetOwner.OPPONENT
             atoms.append(AtomEffect(type='DESTROY', base_value=1.8, target_owner=bare_destroy_owner, scopes_groups=[]))
 
-    if not any(t and t.startswith('SEARCH') for t in existing):
-        # 2026-08-16 修复: "这张卡/此卡...加入手卡" 是自回收（回手），非检索。
-        # 白银之城的狂时钟②"这张卡加入手卡或特殊召唤"被误判 SEARCH_ANY_CARD。
-        # 仅限"这张卡/此卡"自回手（避免"场上的/那只"弹回对方手卡的 BOUNCE 语境误伤）。
-        _recover_m = re.search(r'(?:这张卡|此卡).{0,15}加入(?:自己)?手卡', text)
-        if _recover_m and not any(t and t.startswith('RECOVER') for t in existing):
-            _src = set()
-            _near = text[max(0, _recover_m.start() - 30):_recover_m.end() + 10]
-            if '墓地' in _near:
-                _src.add('GY')
-            if '除外' in _near:
-                _src.add('BANISH')
-            if '场上' in _near:
-                _src.add('FIELD')
-            atoms.append(AtomEffect(type='RECOVER_TO_HAND', base_value=1.5, source_locations=_src))
-        elif (not any(t and t.startswith('RECOVER') for t in existing)
-              and re.search(r'(?:加入(?:自己)?手卡|加入到手卡|拿回手卡)', text) and '从卡组' not in text):
-            # RECOVER 已存在（"从墓地...加入手卡"等）时不再补假 SEARCH——圣光之宣告者
-            # "那只怪兽加入手卡"（回收）重复误判 SEARCH_ANY_CARD
-            atoms.append(AtomEffect(type='SEARCH_ANY_CARD', base_value=1.2))
+    # 2026-08-16 全池审计修复: "加入手卡" 按来源区分 检索(卡组) vs 回收(墓地/除外/场上/自身)。
+    # 真检索前 40 字含"卡组"（从卡组/从自己卡组/卡组·墓地）；无卡组来源="加入手卡"是回收
+    # （暗黑爆发"以墓地为对象...那只怪兽加入手卡"、白银之城的狂时钟"这张卡加入手卡"）。
+    # "拿回手卡"恒为取回（回收）。
+    _add_h = re.search(r'(?:加入(?:自己)?手卡|加入到手卡|拿回手卡)', text)
+    if _add_h:
+        _clause = text[max(0, _add_h.start() - 40):_add_h.end()]
+        _from_deck = '卡组' in _clause and '拿回' not in _add_h.group(0)
+        if _from_deck:
+            if not any(t and t.startswith('SEARCH') for t in existing):
+                atoms.append(AtomEffect(type='SEARCH_ANY_CARD', base_value=1.2))
+        else:
+            if not any(t and t.startswith('RECOVER') for t in existing):
+                _src = set()
+                _near = (condition_text or '') + text
+                if '墓地' in _near:
+                    _src.add('GY')
+                if '除外' in _near:
+                    _src.add('BANISH')
+                if '场上' in _near:
+                    _src.add('FIELD')
+                atoms.append(AtomEffect(type='RECOVER_TO_HAND', base_value=1.5, source_locations=_src))
 
     if not any(t and (t.startswith('SS_') or 'SUMMON' in t) for t in existing):
         if '特殊召唤' in text and not re.search(r'从(?:卡组|手卡|墓地|除外|额外卡组).{0,20}特殊召唤', text):
