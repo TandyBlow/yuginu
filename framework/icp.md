@@ -410,8 +410,9 @@ opponent_zone_preference = {
 | NEGATE_EFFECT_AND_DESTROY | 无效 / 阻抗 ── | 见正文 |
 | NEGATE_ACTIVATION |  | 见正文 |
 | NEGATE_ACTIVATION_AND_DESTROY |  | 见正文 |
-| NEGATE_EFFECT_ONLY |  | 见正文 |
-| NEGATE_EFFECT_PERMANENTLY |  | 见正文 |
+| NEGATE_EFFECT_UNTIL_END | 擦·时限（效果直到回合结束时无效，效果遮蒙者型；base=2.5） | 见正文 |
+| NEGATE_EFFECT | 康（单次效果无效，灰流丽型；base=3.0） | 见正文 |
+| NEGATE_EFFECT_WHILE_FIELD | 擦·持续（在场期间效果无效化，装备怪兽型；base=3.0） | 见正文 |
 | NEGATE_SUMMON |  | 见正文 |
 | NEGATE_ATTACK |  | 值=1.5（atom_catalog 基准） |
 | NEGATE_ALL_ON_FIELD |  | 见正文 |
@@ -601,7 +602,7 @@ opponent_zone_preference = {
 | ALL_RESOURCE_ACTIVATION_COST | 卡级声明·全资源代价条件（手卡全弃/场上全解放） | 声明原子（不入 ICP） |
 | PHASE_BOUND_ACTIVATION | 卡级声明·阶段绑定发动（准备/结束阶段） | 声明原子（不入 ICP） |
 | RITUAL_MATERIAL_TYPE_RESTRICTION | 卡级声明·仪式素材类型限制（仪式/通常） | 声明原子（不入 ICP） |
-| CARD_CONDITION_CLASS | 卡级声明·卡级条件分类（HAND_EMPTY/LP_LOW；勿与逐效果 CONDITION_CLASS 混淆） | 声明原子（不入 ICP） |
+| CARD_CONDITION_CLASS | 卡级声明·卡级条件分类（HAND_EMPTY/LP_LOW；逐效果 CONDITION_CLASS 已删除 2026-08-16） | 声明原子（不入 ICP） |
 | FUSION_SPELL | 卡级声明·融合魔法卡（TYPE_SPELL+融合 in cname/cdesc[:50]） | 声明原子（不入 ICP） |
 | RITUAL_BANISH_ALTERNATIVE | 卡级声明·仪式魔法墓地除外替代（isd tribute channel B） | 声明原子（不入 ICP） |
 | FUSION_SPELL_PRESENCE | 卡级声明·融合提及（全文 cdesc/cname） | 声明原子（不入 ICP） |
@@ -634,7 +635,6 @@ opponent_zone_preference = {
 | ACTIVATION_STATE_CONDITION | 有发动状态条件 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
 | OPTIONAL_ALT_COST | 可选替代代价 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
 | CONDITIONAL_CHOICE_UPGRADE | 条件性选择升级 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
-| CONDITION_CLASS | 发动条件分类（FIELD_EMPTY/HAND_EMPTY/LP_LOW → COND→timing 折扣） | 效果级元数据原子（is_meta，消费方 meta_value 读） |
 | IMPLICIT_ZONE_OPERATION | 隐式区域操作（目标LOCATION+操作类型） | 语义原子（payload 结构化语义） |
 | RITUAL_MATERIAL_SOURCE_RESTRICTION | 仪式素材来源限制（仅场上） | 语义原子（payload 结构化语义） |
 | XYZ_CHANGE_PATH | 叠放/升阶超量替代出场路径 | 语义原子（payload 结构化语义） |
@@ -662,8 +662,7 @@ opponent_zone_preference = {
 | CONDITIONAL_PROTECTION | 条件性保护脆弱性（mat/vul_phaseC P29-GAP-4） | 语义原子（payload 结构化语义） |
 | FUSION_ENABLER | 融合提及（acc/_isd_ed fusion_enablers） | 语义原子（payload 结构化语义） |
 | CONDITIONAL_NSM | 条件性通召豁免的场上条件分类（conditional_isd P(condition_met)） | 语义原子（payload 结构化语义） |
-| OPPONENT_HAND_DISRUPTION | 对手手牌破坏威胁（mat/vul_phaseC2，丢弃/除外/送墓/回手，payload threat 1.0/0.8） | 语义原子（payload 结构化语义） |
-| SPELL_TRAP_REMOVAL | 魔陷去除提及（mat/vul_phaseC2 backrow threat gate） | 语义原子（payload 结构化语义） |
+| OPPONENT_HAND_DISRUPTION | 对手手牌破坏威胁（mat/vul_phaseC2，丢弃/除外/送墓/回手，payload threat 1.0/0.8；仅限"丢弃对方手卡"语义，自弃手卡不计） | 语义原子（payload 结构化语义） |
 | INHERENT_SUMMON_COST | 固有自召召唤资源成本（parser 4 正则结构化 payload：banish_deck_named/send_to_gy_from_hand/banish_own_gy/tribute；eff/_summon_rule 读，替代原文扫描） | 语义原子（payload 结构化语义） |
 
 > **声明原子提取范围**（2026-08-13 补设计）：`extract_declaration_atoms(card)` 扫描**主文本（card.cdesc）+ 灵摆文本（card.cpend）**，卡级声明覆盖整张卡。灵摆效果文本里的声明（如"这张卡不能特殊召唤"写在灵摆段）同样被提取为声明原子进 ceffects[0]。此前实现只扫主文本 cdesc，未覆盖灵摆文本。
@@ -1351,9 +1350,10 @@ RETURN_TO_DECK原子类型新增`return_position: Enum`字段（TOP/BOTTOM/RANDO
 |--------|------|------|
 | NEGATE_ACTIVATION | 3.0 | 无效发动（卡被无效后送墓，不计算为场上发动） |
 | NEGATE_ACTIVATION_AND_DESTROY | 3.5 | 无效并破坏 |
-| NEGATE_SUMMON | 3.5 | 无效特殊召唤（如"那次特殊召唤无效，那只怪兽破坏"）。**区别于 NEGATE_ACTIVATION（无效卡的发动）**：召唤本身不是"发动"行为，而是召唤行为。NEGATE_SUMMON 反制的是"召唤"这一动作，而非"卡的发动"。在 OCG 规则中两者窗口不同（召唤之际 vs 卡发动之际），但战术价值相近。提取：文本含"那次特殊召唤无效"+"破坏"→ NEGATE_SUMMON。NEGATE_SUMMON 的基础价值与 NEGATE_ACTIVATION_AND_DESTROY 相同（3.5），因为无效+破坏的组合价值等价。若仅含"无效"不含"破坏"→ 价值降至 2.5（相当于 NEGATE_EFFECT 等级） |
-| NEGATE_EFFECT | 2.5 | 仅无效效果（卡仍留在场上）——**默认值**，适用于含持续时间关键词（如"直到回合结束时"）的临时无效 |
-| NEGATE_EFFECT_PERMANENTLY | 3.0 | 永久无效——**直接匹配**文本含"永久无效"等关键词，**或**由 duration 推断规则自动提升（见下方⚠️规则） |
+| NEGATE_SUMMON | 3.5 | 无效特殊召唤（如"那次特殊召唤无效，那只怪兽破坏"）。**区别于 NEGATE_ACTIVATION（无效卡的发动）**：召唤本身不是"发动"行为，而是召唤行为。NEGATE_SUMMON 反制的是"召唤"这一动作，而非"卡的发动"。在 OCG 规则中两者窗口不同（召唤之际 vs 卡发动之际），但战术价值相近。提取：文本含"那次特殊召唤无效"+"破坏"→ NEGATE_SUMMON。NEGATE_SUMMON 的基础价值与 NEGATE_ACTIVATION_AND_DESTROY 相同（3.5），因为无效+破坏的组合价值等价。若仅含"无效"不含"破坏"→ 价值降至 2.5（相当于 NEGATE_EFFECT_UNTIL_END 等级） |
+| NEGATE_EFFECT_UNTIL_END | 2.5 | 擦·时限（仅无效效果，卡仍留场，含持续时间关键词如"直到回合结束时"的临时无效；效果遮蒙者型） |
+| NEGATE_EFFECT | 3.0 | 康（单次效果无效，无持续时间关键词；灰流丽型"那个效果无效"；由 duration 推断从 UNTIL_END 提升，见下方⚠️规则） |
+| NEGATE_EFFECT_WHILE_FIELD | 3.0 | 擦·持续（"装备怪兽的效果无效化"等持续无效，在场期间生效；非一次性结算） |
 | NEGATE_ALL_ON_FIELD | 4.0 | 全场无效 |
 
 **P45新增·GAP-17修复 — NEGATE 发动位置差异化（negate_source_location）**：
@@ -1380,7 +1380,7 @@ RETURN_TO_DECK原子类型新增`return_position: Enum`字段（TOP/BOTTOM/RANDO
 
 **⚠️ duration 自动推断规则（P33新增·G6修复·OCG规则书 3.2.3/3.2.5 依据）**：
 
-当 NEGATE_EFFECT 匹配成功（初步atom_type=NEGATE_EFFECT, base=2.5）后，在以下条件**全部满足**时，自动将 atom_type 提升为 NEGATE_EFFECT_PERMANENTLY（base=3.0）：
+当 NEGATE_EFFECT_UNTIL_END 匹配成功（初步atom_type=NEGATE_EFFECT_UNTIL_END, base=2.5）后，在以下条件**全部满足**时，自动将 atom_type 提升为 NEGATE_EFFECT（base=3.0）：
 
 1. **无持续时间关键词**：文本不含 `直到回合结束时` / `这个回合中` / `直到结束阶段` / `只要.{0,10}(存在|在场)` / `在.{0,10}期间` / `暂时` 等任何临时性/条件性持续时间标记
 2. **效果来源是诱发类型**：Effect.trigger_condition ∈ {所有 ON_* 触发条件} ∪ {CONDITIONAL_IGNITION_FROM_*} ——即效果是一次性结算的（非 PASSIVE 永续、非 AUTO_APPLY）
@@ -1389,8 +1389,8 @@ RETURN_TO_DECK原子类型新增`return_position: Enum`字段（TOP/BOTTOM/RANDO
 **推断逻辑伪代码**：
 ```python
 def infer_negate_duration(atom, effect):
-    if atom.type != "NEGATE_EFFECT":
-        return atom  # 不是无效类效果，不干预
+    if atom.type != "NEGATE_EFFECT_UNTIL_END":
+        return atom  # 不是有时限擦，不干预
     
     # 检查1：无持续时间关键词
     DURATION_KEYWORDS = [
@@ -1400,7 +1400,7 @@ def infer_negate_duration(atom, effect):
     ]
     has_duration = any(re.search(kw, effect.effect_text) for kw in DURATION_KEYWORDS)
     if has_duration:
-        return atom  # 有显式持续时间 → 保持 NEGATE_EFFECT (base=2.5)
+        return atom  # 有显式持续时间 → 保持 NEGATE_EFFECT_UNTIL_END (base=2.5)
     
     # 检查2：是诱发类型（一次性结算）
     tc = effect.trigger_condition
@@ -1412,19 +1412,21 @@ def infer_negate_duration(atom, effect):
                   "CONDITIONAL_IGNITION_FROM_PENDULUM_ZONE"]
     )
     if not is_trigger_type:
-        return atom  # PASSIVE/AUTO_APPLY/IGNITION → 不自动推断，保持 NEGATE_EFFECT
+        return atom  # PASSIVE/AUTO_APPLY/IGNITION → 不自动推断，保持 NEGATE_EFFECT_UNTIL_END
     
-    # 通过 → 提升为永久无效
-    atom.type = "NEGATE_EFFECT_PERMANENTLY"
+    # 通过 → 提升为康（单次效果无效）
+    atom.type = "NEGATE_EFFECT"
     atom.base_value = 3.0
     return atom
 ```
 
 **适用示例**：
-- ✅ 星辰龙天蝎龙效果②「可以把对方场上1只表侧表示怪兽的效果无效」→ 无duration关键词 + 诱发效果(ON_USED_AS_MATERIAL) → 自动提升为 NEGATE_EFFECT_PERMANENTLY (3.0)
-- ❌ 效果遮蒙者「直到回合结束时无效」→ 含duration关键词 → 保持 NEGATE_EFFECT (2.5)
+- ✅ 星辰龙天蝎龙效果②「可以把对方场上1只表侧表示怪兽的效果无效」→ 无duration关键词 + 诱发效果(ON_USED_AS_MATERIAL) → 自动提升为 NEGATE_EFFECT (康, 3.0)
+- ❌ 效果遮蒙者「直到回合结束时无效」→ 含duration关键词 → 保持 NEGATE_EFFECT_UNTIL_END (擦·时限, 2.5)
 - ❌ 血魔D「只要这张卡在场上表侧表示存在，对方场上的怪兽的效果无效化」→ PASSIVE永续，非诱发类型 → 走LOCK路径，不适用此推断
-- ✅ 「这张卡被战斗破坏送去墓地时，以场上1只怪兽为对象才能发动。那只怪兽的效果无效。」→ 无duration + ON_BATTLE_DESTROYED诱发 → 自动提升为 NEGATE_EFFECT_PERMANENTLY (3.0)
+- ✅ 「这张卡被战斗破坏送去墓地时，以场上1只怪兽为对象才能发动。那只怪兽的效果无效。」→ 无duration + ON_BATTLE_DESTROYED诱发 → 自动提升为 NEGATE_EFFECT (康, 3.0)
+- ✅ 灰流丽「那个效果无效」→ 无duration + ON_OTHER_CARD_ACTIVATE诱发 → NEGATE_EFFECT（康）
+- ✅ 「装备怪兽的效果无效化」（连续无效，非"发动时"响应）→ NEGATE_EFFECT_WHILE_FIELD（擦·持续）
 
 ### G0. 链式隐式无效检测（Implicit Chain Negation）
 

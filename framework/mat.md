@@ -998,6 +998,8 @@ if C.card_type == TRAP:
     VUL = max(0, VUL - backrow_threat × 2)
 ```
 
+**2026-08-16 实现注记**：`O_j 具有'破坏场上的魔法·陷阱卡'效果` 的判定由代码按去除原子 scope 精确实现（`vul_phaseC2._removal_atom_hits_spell_trap`）——仅去除类原子（DESTROY/MASS/BANISH/BOUNCE 等）且 scope 非显式纯怪兽才计威胁。无效原子（NEGATE）与纯怪兽去除（雷击型 CARD_TYPE:MONSTER）不计后场威胁。废弃旧"文本提及魔陷"布尔门控。
+
 **Spell Speed 层级压制（陷阱卡对反击陷阱）**：
 
 陷阱卡的 Spell Speed=2，反击陷阱的 Spell Speed=3。当对手有反击陷阱（如"神之宣告"）时，陷阱卡无法连锁反击陷阱、只能被无效。此层级差在 §6.1 DB 中独立评估：若 C 无 is_negation_immune 或"不能对应这张卡的发动把效果发动"等保护声明，则对反击陷阱的 bypass_value 默认为 0（完全无法自卫）。具体见 §6.1 的 bypass_value 评估表。

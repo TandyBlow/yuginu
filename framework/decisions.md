@@ -177,7 +177,7 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 ## 4b 批2：_cond_table 余下 COND 扣分项原子化（2026-08-15 会话4）
 
 - **裁决默认延续**：`_cond_table` 余下 12 处原文扫描（GY/除外/全资源/阶段/仪式素材/手卡与LP条件）按忠实原子化落地——`_cond_atoms.py` 同 combined_text 扫描发卡级原子，消费端 dispatch，`refactor_equiv` 零漂移。
-- **CARD_CONDITION_CLASS 独立类型名（对抗审查修正）**：原计划复用 `CONDITION_CLASS` 类型名发卡级原子（LP_LOWER_THAN_OPPONENT 新 kind）——但 `CONDITION_CLASS` 已是逐效果元数据原子（ICP timing 折扣，payload 含 penalty），复用会造成同类型名下两套 payload schema + HAND_EMPTY/LP_LOW 同名 kind 碰撞，且 `CONDITION_CLASS ∈ _METADATA_TYPES` 会污染行0 的 iter_effect_groups 视图。改为独立类型名 `CARD_CONDITION_CLASS`（不进 _METADATA_TYPES）。**不动逐效果 classify_condition_class**（给 LP_LOWER_THAN_OPPONENT 加 per-effect kind 会改 ICP timing 折扣 ~0.9825→0.70，不忠实）。
+- **CARD_CONDITION_CLASS 独立类型名（对抗审查修正）**：原计划复用 `CONDITION_CLASS` 类型名发卡级原子（LP_LOWER_THAN_OPPONENT 新 kind）——但 `CONDITION_CLASS` 已是逐效果元数据原子（ICP timing 折扣，payload 含 penalty），复用会造成同类型名下两套 payload schema + HAND_EMPTY/LP_LOW 同名 kind 碰撞，且 `CONDITION_CLASS ∈ _METADATA_TYPES` 会污染行0 的 iter_effect_groups 视图。改为独立类型名 `CARD_CONDITION_CLASS`（不进 _METADATA_TYPES）。**不动逐效果 classify_condition_class**（给 LP_LOWER_THAN_OPPONENT 加 per-effect kind 会改 ICP timing 折扣 ~0.9825→0.70，不忠实）。**（2026-08-16 用户裁决：逐效果 CONDITION_CLASS 原子整体删除——六档+OTHER=-len/80 长度算分荒谬；CARD_CONDITION_CLASS 保留）**
 - **empirical 死分支（全库实证，忠实复刻 0→0）**：`BANISH_STATE_REQUIREMENT` 两 kind 全库 0 命中（"这张卡在除外状态"零 cdesc）；`ALL_RESOURCE` TRIBUTE_ALL_MONSTERS 0 命中；`RITUAL_MATERIAL` NORMAL_ONLY 0 命中（70551291 缺"只"字）；`GY_CONTENT` ANY 与守卫 `GY_CONTENT_MENTION` 0 命中（仅 P2 ARCHETYPE 3 卡存活）。死分支照搬发射+消费，保留未来文本命中时原子可用，不删原文语义。
 - **首匹配单发约束**：旧消费端每模式 `re.search` 首匹配单次惩罚；发射端必须每卡每模式最多发 1 原子（PHASE 全库 283 卡中 2 卡文本含两处"准备/结束阶段"——findall 会双计致 +4.0）。`_cond_atoms.py` 模块注释固化此约束。
 - **GY 目标守卫**：`_cond_table` TARGETS_HOW 循环的 `continue` 守卫（效果条件/cdesc 含"墓地有卡"则跳过 GY 目标惩罚）由新 per-effect 元数据原子 `GY_CONTENT_MENTION` 承接——`build_metadata_atoms` 内 `' '.join(filter(None,[condition_text, cdesc]))` 与消费端逐字一致，防双计。死路径（全库 0 命中）仍保留原子以完成禁读原文。
@@ -218,3 +218,19 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **parser.md P22 伪代码字段名**：`has_activation_state_condition` → `effect.activation_state_class`（现行 EffectMeta 字段名）。
 - **验证**：refactor_equiv check 零漂移（80卡/36探针/2772调用）；sync_check 6/6。
 - **遗留（跨会话）**：全库 ~45 文件 EffectMeta 移除（`m.trigger_condition` 23 处 + `condition_text` 6 + `effect_text` 5）；`_frequency_helpers.py` 5 死函数保留；`_cond_table` L158/L186 原文扫描；TRIBUTE_SUBSTITUTE_DOUBLE 消费端；INHERENT_SUMMON_NAMED_COST（cost_extractor 缺口）。
+
+## 声明行去 EffectMeta 载体（2026-08-16）
+
+- **背景**：`segment_card` 把卡级声明原子合成一个临时 `EffectMeta(id=0, atoms=decl_atoms)`，设 `_trigger_condition=RITUAL_CONDITION` 后经 `_build_trigger_atom` 补一个 `TRIGGER_RITUAL_CONDITION` 原子，再取 `.atoms` 进 `ceffects[0]`。该 EffectMeta 纯为喂 `_build_trigger_atom` 而生（该函数只认 EffectMeta 私有触发槽折叠 TriggerDecl payload），EffectMeta 本身不入存储。
+- **实证（全库 grep）**：`ROW_DECLARATION` 消费方仅 `_declaration_access.py`（按声明类型过滤读原始原子）；无任何代码对声明行跑 `iter_effect_groups_full`/`get_trigger_condition`（`main.py`/`audit_parser.py` 只迭代 ROW_MAIN/ROW_PENDULUM）。`TRIGGER_RITUAL_CONDITION` 仅注册于 atom_catalog `_data_d.py:82`，无消费方 = 死原子。
+- **裁决（用户拍板）**：声明行不合成 EffectMeta/触发原子，直接平铺声明原子进 `ceffects[0]`（effect_id=0，seq 归一）。`_core.py` 删 `_build_trigger_atom`/`_replace_effect` import；`_head_atom.py` 两 helper 保留（`_freq_decl.py` 仍在用）。
+- **验证**：全池 14810 卡 0 崩溃，声明行 0 `TRIGGER_*` 原子，effect_id/seq 归一不变。
+
+## 灰流丽演示审计批次（2026-08-16）
+
+- **ACTIVATION_SOURCE 手卡漏判（4f4cfb7）**：10 条启发式规则漏判自弃手卡为发动代价的手坑（灰流丽"把这张卡从手卡丢弃才能发动"落默认 FIELD）。新增规则10：`把这张卡从手卡|从手卡把这张卡(?!以外的)...丢弃|送去墓地|除外|回到卡组`→HAND。验证：灰流丽/屋敷童/效果遮蒙者 FIELD→HAND。
+- **OPPONENT_HAND_DISRUPTION 误判（d40dc33）**：旧 `手卡.*丢弃` 把自弃手卡代价（灰流丽）误判为手牌破坏 threat=1.0。收紧为"对方手卡被丢弃/丢弃对方手卡"语义（`对方.{0,8}手卡.{0,10}(?:丢弃|选)` / `(?:随机)?丢弃.{0,8}对方.{0,8}手卡`）。
+- **ON_OTHER_CARD_ACTIVATE 约束窄化（f5e148e）**：旧 elif 只取首个匹配类型且硬编码 OPPONENT_，灰流丽"魔法·陷阱·怪兽的效果发动时"（可无效自己·对方效果）被误判 OPPONENT_MONSTER，触发 syn TI 的 OPPONENT_COOPERATION 折扣。改：复合类型不窄化；单类型仅"对方"主语才 OPPONENT_*。
+- **CONDITION_CLASS 删除（用户裁决）**：六档 + OTHER=-len/80 长度算分荒谬，整个逐效果 CONDITION_CLASS 原子删除（含 _apply_cond_timing_discount 消费端）。CARD_CONDITION_CLASS（ACC 卡级）保留。
+- **SPELL_TRAP_REMOVAL 废弃（用户裁决）**：后场威胁改按去除原子 scope 精确判断（排除 NEGATE 无效/纯怪兽去除），提及门控废弃，原子孤儿化删除。
+- **NEGATE 康/擦拆分（用户裁决）**：NEGATE_EFFECT_ONLY→NEGATE_EFFECT_UNTIL_END（擦·时限）、NEGATE_EFFECT_PERMANENTLY→NEGATE_EFFECT（康·单次，灰流丽型）、新增 NEGATE_EFFECT_WHILE_FIELD（擦·持续）。用户语义：康=效果无效一次；擦=在场时它发动的所有效果无效。

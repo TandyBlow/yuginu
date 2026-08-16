@@ -95,8 +95,9 @@ def extract_enum_from_doc(doc_path: str, section: str) -> list[tuple[str, str]]:
         'MIDRANGE', 'AGGRO', 'BURN', 'COMBO',
         'ADJACENT_ZONE', 'PENDULUM_ZONE',
         # 值表内的非目标枚举假阳性（§3.2.1 NEGATE 子类型行、§3.2.2 RIDER 修饰器行）
+        # 2026-08-16: NEGATE_EFFECT 已是真实原子类型（康），从跳过集移除
         'NEGATE_FROM_BANISH', 'NEGATE_FROM_FIELD', 'NEGATE_FROM_GY', 'NEGATE_FROM_HAND',
-        'NEGATE_EFFECT', 'NEGATE_ACTIVATION_VALUE',
+        'NEGATE_ACTIVATION_VALUE',
         'SELF_DESTROY', 'DAMAGE_TO_SELF',
         'RIDER_BANISH_ON_LEAVE', 'RIDER_DESTROY_ON_LEAVE', 'RIDER_NEGATE_EFFECTS_AFTER',
         'RIDER_NO_TRIBUTE', 'RIDER_RETURN_TO_HAND_ON_LEAVE', 'RIDER_DESTROY_END_PHASE',

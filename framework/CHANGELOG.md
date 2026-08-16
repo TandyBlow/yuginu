@@ -3,6 +3,19 @@
 > 本文件由 ygo_card_scoring_framework.md 原 L1-502 迁出（Phase A，2026-08-01）。
 > 版本序已按 P 号重排（最大在前）。缺失版本（P27/P35/P44/P59~P92）见各块下方注。
 
+## 2026-08-16 · 灰流丽演示审计批次：parser 3 修复 + CONDITION_CLASS/SPELL_TRAP_REMOVAL 删除 + NEGATE 康/擦拆分
+
+> 以灰流丽逐原子演示为起点，审计 14 项语义问题，落地 6 处行为变更（commit 4f4cfb7/d40dc33/f5e148e + Q6/Q11/Q13）。
+>
+> 1. **ACTIVATION_SOURCE 手卡漏判**（`_post_activation.py` 规则10 新增）：自弃手卡为发动代价的手坑（灰流丽"把这张卡从手卡丢弃才能发动"）由默认 FIELD 改为 HAND。验证：灰流丽/屋敷童/效果遮蒙者。
+> 2. **OPPONENT_HAND_DISRUPTION 误判**：旧 `手卡.*丢弃` 把自弃手卡代价误判为手牌破坏（threat=1.0）。收紧为"对方手卡被丢弃/丢弃对方手卡"语义（`对方.{0,8}手卡.{0,10}(?:丢弃|选)` / `(?:随机)?丢弃.{0,8}对方.{0,8}手卡`）。
+> 3. **ON_OTHER_CARD_ACTIVATE 约束窄化**：旧 elif 只取首个匹配类型且硬编码 OPPONENT_，灰流丽"魔法·陷阱·怪兽的效果发动时"（可无效自己·对方效果）被误判 OPPONENT_MONSTER → 触发 syn TI 的 OPPONENT_COOPERATION 折扣。改：复合类型不窄化；单类型仅"对方"主语才 OPPONENT_*。
+> 4. **CONDITION_CLASS 原子整体删除**（用户裁决：六档+OTHER=-len/80 长度算分荒谬）：`_condition_class.py` 删除、`_apply_cond_timing_discount`（COND→timing 折扣）随之移除。CARD_CONDITION_CLASS（ACC 卡级）保留。
+> 5. **SPELL_TRAP_REMOVAL 废弃 + mat 后场威胁按 scope**（用户裁决：无效≠去除、提及≠作用于魔陷）：`vul_phaseC2` 改读去除原子 scope（`_removal_atom_hits_spell_trap`），排除 NEGATE 无效/纯怪兽去除（CARD_TYPE:MONSTER）。原子孤儿化删除。
+> 6. **NEGATE 康/擦语义拆分**（用户裁决：康=效果无效一次；擦=在场时它发动的所有效果无效）：NEGATE_EFFECT_ONLY→NEGATE_EFFECT_UNTIL_END（擦·时限）、NEGATE_EFFECT_PERMANENTLY→NEGATE_EFFECT（康·单次，灰流丽型）、新增 NEGATE_EFFECT_WHILE_FIELD（擦·持续）。基准值不变（2.5/3.0/3.0）。
+> 7. **验证**：灰流丽/效果遮蒙者/屋敷童 逐原子核对；sync_check 6/6（§3.2.1 原子枚举 332→331 同步）；`_removal_atom_hits_spell_trap` 单测（纯怪兽 False / 泛用 True / 魔陷 True）。
+> 8. **框架文档同步**：icp.md 原子表（删 CONDITION_CLASS/SPELL_TRAP_REMOVAL、NEGATE 三原子）、NEGATE 正文、decisions.md 裁决记录、mat.md §6.3 后场威胁注记、parser.md 补充19、enum_doc.py SKIP_HEADERS 移除 NEGATE_EFFECT。
+
 ## 2026-08-11 · 移除通常怪兽替代ICP路径，dynamic_body_baseline 挪入正常路径统一加
 
 > **删除 §3.4.4 P37"通常怪兽替代ICP计算路径"（`normal_monster_icp_path` + `calculate_icp` 入口早退块）**，`dynamic_body_baseline` 成为所有怪兽的统一身板分量。

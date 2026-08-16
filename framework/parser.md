@@ -3796,7 +3796,7 @@ if not any(a.type == 'MILL_DECK_TOP' for a in atoms):
 
 ### 19.1 问题
 
-框架 §3.2.1 G 定义了 NEGATE 原子（NEGATE_EFFECT_ONLY、NEGATE_EFFECT_AND_DESTROY 等），但未区分"主动无效"（对方发动效果→连锁无效）和"永续阻止"（只要这张卡在场上存在，对方不能发动XX）。
+框架 §3.2.1 G 定义了 NEGATE 原子（NEGATE_EFFECT_UNTIL_END、NEGATE_EFFECT、NEGATE_EFFECT_WHILE_FIELD、NEGATE_EFFECT_AND_DESTROY 等；2026-08-16 按康/擦语义拆分命名），但未区分"主动无效"（对方发动效果→连锁无效）和"永续阻止"（只要这张卡在场上存在，对方不能发动XX）。
 
 在 PASSIVE 或 PASSIVE_SUBSTITUTE 触发条件下，文本中的"不能发动"、"效果无效"等关键词表示的是**持续预防**（永续效果/永续类效果），不是**反应式无效**（进入连锁的无效效果）。但当前代码将两类均提取为 NEGATE 原子，导致 ~131 张卡的 PASSIVE 效果被错误赋予 NEGATE 价值。
 
