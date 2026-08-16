@@ -612,7 +612,8 @@ opponent_zone_preference = {
 | TUNER_RECRUITER | 卡级声明·调整特召提及（isd summon_method） | 声明原子（不入 ICP） |
 | NORMAL_MONSTER_SUPPORT | 卡级声明·通常怪兽支援（syn 5 上下文） | 声明原子（不入 ICP） |
 | TRIBUTE_SUBSTITUTE | 卡级声明·解放代用（coherence 三词共现） | 声明原子（不入 ICP） |
-| MANDATORY | 必发/选发 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| MANDATORY | 必发/选发（选发恒发；消费端缺省 False） | 效果级元数据原子（is_meta，消费方 meta_value 读） |
+| CHAIN | 是否入连锁（spell_speed>0=发动入连锁；PASSIVE/固有特召=False，2026-08-16 阶段A） | 效果级元数据原子（is_meta，消费方 meta_value 读） |
 | SPELL_SPEED | 魔法速度 1/2/3 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
 | QUICK_EFFECT | 是否诱发即时效果 | 效果级元数据原子（is_meta，消费方 meta_value 读） |
 | TIMING_WORD | IF/WHEN 时机词 | 效果级元数据原子（is_meta，消费方 meta_value 读） |

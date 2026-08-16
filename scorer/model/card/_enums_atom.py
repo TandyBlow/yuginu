@@ -305,12 +305,13 @@ class AtomType(Enum):
     # === 效果级语义原子（2026-08-15 完整语义模型：EffectMeta 字段→原子，消费方只从原子读） ===
     # 每效果组一个，is_meta=True；declaration_payload 装结构化语义（枚举/数值/结构体）。
     # 打分禁读原文文本，本批原子是文本启发式的结构化替代。
-    MANDATORY = auto()               # 必发/选发
+    MANDATORY = auto()               # 必发/选发（选发恒发，2026-08-16 阶段A）
     SPELL_SPEED = auto()             # 魔法速度 1/2/3
     QUICK_EFFECT = auto()            # 是否诱发即时效果
     TIMING_WORD = auto()             # IF/WHEN 时机词
     TARGETS_HOW = auto()             # 取对象方式
     ONE_TIME_USE = auto()            # 一回合一次（区别于频率乘数原子）
+    CHAIN = auto()                   # 是否入连锁（spell_speed>0=发动入连锁；PASSIVE/固有特召=False，2026-08-16 阶段A）
     TRIGGERED_PASSIVE = auto()       # 一次性触发→持续生效复合模式
     ACTIVATION_SOURCE = auto()       # 发动来源（手卡/墓地/灵摆区...）
     PASSIVE_ZONE = auto()            # 被动效果生效区域

@@ -72,8 +72,10 @@ def build_metadata_atoms(eff: EffectMeta, card=None) -> list[AtomEffect]:
         atoms.append(_meta_atom(type_, payload, eff.id, i))
         i += 1
 
-    if not _is_default(eff.is_mandatory):
-        a("MANDATORY", eff.is_mandatory)
+    # 选发/必发恒发（角色4；6 消费端全 meta_value('MANDATORY', False) 缺省，加显式 False 零漂移）
+    a("MANDATORY", eff.is_mandatory)
+    # 是否入连锁（角色5；spell_speed>0=发动入连锁，PASSIVE/固有特召=0 不入连锁）
+    a("CHAIN", eff.spell_speed > 0)
     if not _is_default(eff.is_quick_effect):
         a("QUICK_EFFECT", eff.is_quick_effect)
     if eff.spell_speed != 1:
