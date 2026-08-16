@@ -1640,6 +1640,12 @@ def detect_shared_opt_effects(card):
 
 ### 2.6 效果文本分段
 
+**原子平铺顺序（2026-08-16 阶段A·文本序语义角色）**：每个效果组的平铺原子按**阅读顺序**稳定重排
+（`text_parser/_role_order.py`）：`0频率(FREQUENCY_RESTRICTION) → 1条件(TRIGGER_*) → 2时机(TIMING_WORD)
+→ 3代价(COSTS) → 4选发/必发(MANDATORY) → 5入连锁(CHAIN) → 6动作(其余原子) → 7派生属性(is_meta 非角色，
+如 SPELL_SPEED/TARGETS_HOW/ACTIVATION_SOURCE/语义原子)`. seq 重标为效果内全局文本序位置（原元数据/动作
+两段各自 0 起，无全局意义）。打分零影响（消费端全部按类型读，不依赖位置）；refactor_equiv 隔离实验验证。
+
 **代码结构（2026-08-16 四段拆分）**：`segment_card` 按 主/灵摆 × 声明/效果 四次调用解析。
 `extract_region_declarations(card, text)`（`text_parser/_region_decl.py`，由原 `atomize_effect`
 声明识别段提出）承担声明识别：素材行 → `MATERIAL_REQUIREMENT` 声明原子；选择性/区域级频率 →

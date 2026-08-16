@@ -3,6 +3,16 @@
 > 本文件由 ygo_card_scoring_framework.md 原 L1-502 迁出（Phase A，2026-08-01）。
 > 版本序已按 P 号重排（最大在前）。缺失版本（P27/P35/P44/P59~P92）见各块下方注。
 
+## 2026-08-16 · 效果语义角色模型 阶段A/B/C：文本序重排 + 触发三元组 + 嵌套全局效果
+
+> 用户提出"效果 = 文本序语义角色序列"设计，分三阶段落地（2851205/213ab20/7af7b39）。
+>
+> - **阶段A**：`_role_order.py` 原子按 0频率→1条件→2时机→3代价→4选发→5入连锁→6动作→7派生 文本序稳定重排，seq 重标为全局文本序位置（原元数据/动作两段各自0起）。CHAIN 原子新增（spell_speed>0=入连锁）。MANDATORY 选发恒发（6 消费端全缺省 False，零漂移）。隔离实验证重排/CHAIN/选发全部零漂移。
+> - **阶段B**：触发三元组——TriggerDecl 加 response_target_types/content_filters/player_side/condition_exclusions；ON_OTHER_CARD_ACTIVATE 提取（灰流丽=['SPELL','TRAP','MONSTER']×[检索/特召/送墓]×ANY）；content_filters 从 cdesc 恢复被 PSCT 附注过滤剥离的 ●子弹。SYN 触发概率接线：player_side=OPPONENT→0.3、content_filters→0.65（新 RESPONSIVE_CONTENT 档）。
+> - **阶段C**：修 SEARCH 假阳性（"不能从卡组加手"是锁定行为，非自身检索，_atoms_ab 加"不能"守卫）。ADD_GLOBAL_EFFECT 语义原子（"这个回合...以下效果适用/不能X"→添加本回合全局效果）。LOCK 带 THIS_TURN duration。
+> - **验证**：每阶段 refactor_equiv（A/B 基线重建吸收有意变更，C 样本零漂移）+ sync_check 6/6。阶段A 隔离实验证明重排/CHAIN/选发零漂移（5 处漂移全来自之前 CONDITION_CLASS 删除/Q9，基线吸收）。
+> - **延后**：C2 嵌套 parent 标记；阶段D 消费端接线（CHAIN/ADD_GLOBAL_EFFECT 无高价值消费端，强接有回归风险）；框架文档角色顺序说明见 parser.md。
+
 ## 2026-08-16 · 灰流丽演示审计批次：parser 3 修复 + CONDITION_CLASS/SPELL_TRAP_REMOVAL 删除 + NEGATE 康/擦拆分
 
 > 以灰流丽逐原子演示为起点，审计 14 项语义问题，落地 6 处行为变更（commit 4f4cfb7/d40dc33/f5e148e + Q6/Q11/Q13）。

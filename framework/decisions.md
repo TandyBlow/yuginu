@@ -241,3 +241,12 @@ changelog `500~1000` vs 正文 §3.2.1 `501~1000`（边界含混：都含 500）
 - **修复**：R5 改"从手卡发动"精确信号 = `ACTIVATION_SOURCE==HAND`（自弃手卡为代价发动，灰流丽型，规则10 发射）或 `FROM_HAND_ACTIVATION.can_activate_from_hand`（"可以从手卡发动"）。
 - **FROM_HAND_MENTION 删除**：仅 R5 一个消费端，孤儿化（semantic_atoms 发射 + _METADATA_TYPES + AtomType 枚举）。
 - **验证**：灰流丽/屋敷童/效果遮蒙者仍 Handtrap；新炎狱女郎/召唤僧不再误判。
+
+## 效果语义角色模型 阶段 A/B/C（2026-08-16）
+
+**设计方向（用户提出，未全落地）**：效果 = 文本序语义角色序列 `[频率][条件][时机][代价][选发/必发][入连锁][动作*][派生属性*]`。每个原子对应原文一个语法语义片段，按阅读顺序。用户以增殖的G/小丑与锁鸟演示**嵌套全局效果**（"这个回合中以下效果适用"=ADD_GLOBAL_EFFECT 动作，bullet=被添加的子效果，有完整角色分解）；触发条件表达**三元组**（响应对象卡类型×内容scope×玩家侧）。
+
+- **阶段A（2851205）**：`_role_order.py` 文本序稳定重排 + seq 重标（原元数据/动作两段各自0起→全局文本序）。CHAIN 原子（spell_speed>0=入连锁）。MANDATORY 选发恒发（6 消费端全缺省 False 零漂移）。隔离实验证零漂移。
+- **阶段B（213ab20）**：TriggerDecl/EffectMeta 加 response_target_types/content_filters/player_side/condition_exclusions。`_effect_enhance` 对 ON_OTHER_CARD_ACTIVATE 提取三元组；content_filters 从 card.cdesc 恢复被 _filter_psct_notes 剥离的 ●子弹。SYN 触发概率接线：player_side=OPPONENT→0.3（补旧 constraint 漏判"对方把怪兽特殊召唤"类）、content_filters→0.65（RESPONSIVE_CONTENT 新档）。灰流丽 constraint 从 None→完整三元组（SPELL/TRAP/MONSTER×检索/特召/送墓×ANY）。
+- **阶段C（7af7b39）**：修 SEARCH 假阳性（"不能从卡组加手"是锁定行为非自身检索，_atoms_ab 加"不能"守卫）。ADD_GLOBAL_EFFECT 语义原子（"这个回合...以下效果适用/不能X"→添加本回合全局效果，payload duration+player_scope 双方>自己>对方）。LOCK 带 THIS_TURN duration。**C2 嵌套 parent 标记延后**（ADD_GLOBAL_EFFECT 标记+子效果同组已表达结构）。
+- **坑**：_atoms_ab 守卫必须加第二道 `if _search_re`（单 if 内设 None 不阻止后续体）；player_scope 优先级 双方>自己>对方（增殖的G 不能从子句"对方把怪兽特殊召唤"误判）；_core.py 用户并行四段拆分重构（5aa0104）与阶段A钩子同文件，确认 _region_decl/parser.md/_dataclass_card/_declaration_access 同一单元后一起 commit。
