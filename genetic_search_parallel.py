@@ -17,7 +17,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'scorer'))
 if sys.stdout.encoding != 'utf-8':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
-from model.card import Card
+from model.card import Card, ROW_MAIN, ROW_PENDULUM, iter_effect_groups_full, get_trigger_condition
+from database.card_db import determine_monster_type
 
 # ============================================================
 # Worker functions (module-level for Pool)
@@ -129,10 +130,10 @@ class DeckIndividual:
         return role_dist
 
     def mutable_main(self):
-        return [c for c in self.main if c.id not in self.fixed_main_ids]
+        return [c for c in self.main if c.cid not in self.fixed_main_ids]
 
     def mutable_extra(self):
-        return [c for c in self.extra if c.id not in self.fixed_extra_ids]
+        return [c for c in self.extra if c.cid not in self.fixed_extra_ids]
 
     def copy(self):
         new = DeckIndividual(list(self.main), list(self.extra),
@@ -165,9 +166,9 @@ class GuidedGAParallel:
         self.free_extra = extra_size - len(self.fixed_extra_cards)
 
         self.main_pool = [c for c in all_cards.values()
-                         if not self._is_extra_deck(c) and c.id not in self.fixed_main_ids]
+                         if not self._is_extra_deck(c) and c.cid not in self.fixed_main_ids]
         self.extra_pool = [c for c in all_cards.values()
-                          if self._is_extra_deck(c) and c.id not in self.fixed_extra_ids]
+                          if self._is_extra_deck(c) and c.cid not in self.fixed_extra_ids]
 
         self._card_max_copies = {}
         self._icp_cache = {cid: getattr(card, 'icp', 5.0) for cid, card in all_cards.items()}
@@ -178,12 +179,10 @@ class GuidedGAParallel:
 
     @staticmethod
     def _is_extra_deck(card):
-        if card.monster_type is None:
-            return False
-        return card.monster_type.name in ('FUSION', 'SYNCHRO', 'XYZ', 'LINK')
+        return determine_monster_type(card.ctype) in ('FUSION', 'SYNCHRO', 'XYZ', 'LINK')
 
     def _max_copies(self, card):
-        return self._card_max_copies.get(card.id, 3)
+        return self._card_max_copies.get(card.cid, 3)
 
     def set_pool(self, main_pool, extra_pool, card_max_copies=None):
         self.main_pool = main_pool
@@ -210,7 +209,7 @@ class GuidedGAParallel:
 
     def _weighted_sample(self, pool):
         t = max(self.config.sampling_temperature, 0.01)
-        w = [max(0.01, self._icp_cache.get(c.id, 5.0)) ** (1.0 / t) for c in pool]
+        w = [max(0.01, self._icp_cache.get(c.cid, 5.0)) ** (1.0 / t) for c in pool]
         total = sum(w)
         r = random.random() * total
         cum = 0
@@ -232,17 +231,17 @@ class GuidedGAParallel:
 
     def _build_deck_profiles(self, deck_context):
         """构建卡组的原子类型集合和触发条件集合（用于快速TI/TO估计）"""
-        from model.card import TriggerCondition
         atom_types = set()
         trigger_conditions = set()
         for c in deck_context:
-            for eff in c.effects:
-                for a in eff.atoms:
-                    if a.type:
-                        atom_types.add(a.type)
-                tc = eff.trigger_condition
-                if tc:
-                    trigger_conditions.add(tc.name if hasattr(tc, 'name') else str(tc))
+            for row_idx in (ROW_MAIN, ROW_PENDULUM):
+                for _, full, action in iter_effect_groups_full(c, row_idx):
+                    for a in action:
+                        if a.type:
+                            atom_types.add(a.type)
+                    tc = get_trigger_condition(full)
+                    if tc is not None and tc.name != 'UNKNOWN':
+                        trigger_conditions.add(tc.name)
         return atom_types, trigger_conditions
 
     def _eval_ti_to_estimate(self, candidate, deck_context):
@@ -256,13 +255,14 @@ class GuidedGAParallel:
         # 候选卡的原子类型
         cand_atoms = set()
         cand_triggers = set()
-        for eff in candidate.effects:
-            for a in eff.atoms:
-                if a.type:
-                    cand_atoms.add(a.type)
-            tc = eff.trigger_condition
-            if tc:
-                cand_triggers.add(tc.name if hasattr(tc, 'name') else str(tc))
+        for row_idx in (ROW_MAIN, ROW_PENDULUM):
+            for _, full, action in iter_effect_groups_full(candidate, row_idx):
+                for a in action:
+                    if a.type:
+                        cand_atoms.add(a.type)
+                tc = get_trigger_condition(full)
+                if tc is not None and tc.name != 'UNKNOWN':
+                    cand_triggers.add(tc.name)
 
         # TI: 候选卡产生的事件能否触发卡组中卡的效果？
         # 简化：检查原子类型→触发条件的映射
@@ -325,7 +325,7 @@ class GuidedGAParallel:
     def _eval_role_diversity_fast(self, candidate, existing_roles):
         """Evaluate how candidate fills role gaps. 0~10."""
         from scoring.syn import classify_roles_full
-        cid = candidate.id
+        cid = candidate.cid
         if cid not in self._role_cache:
             try:
                 self._role_cache[cid] = set(classify_roles_full(candidate, []))
@@ -361,13 +361,13 @@ class GuidedGAParallel:
         pool = self.main_pool if is_main else self.extra_pool
         section = ind.main if is_main else ind.extra
 
-        mutable = [c for c in section if c.id not in fixed_ids]
+        mutable = [c for c in section if c.cid not in fixed_ids]
         if not mutable:
             return
 
         # Remove lowest-SYN cards
         if hasattr(ind, '_card_syn') and ind._card_syn:
-            worst = sorted(mutable, key=lambda c: ind.get_syn(c.id))
+            worst = sorted(mutable, key=lambda c: ind.get_syn(c.cid))
             worst_pool = worst[:max(1, len(worst) // 4)]
         else:
             worst_pool = mutable
@@ -383,7 +383,7 @@ class GuidedGAParallel:
         for _ in range(len(to_remove)):
             candidates = random.sample(pool, min(self.config.candidate_pool_size, len(pool)))
             valid = [c for c in candidates
-                    if sum(1 for x in full_context if x.id == c.id) < self._max_copies(c)]
+                    if sum(1 for x in full_context if x.cid == c.cid) < self._max_copies(c)]
             if not valid:
                 section.append(random.choice(pool))
                 continue
@@ -391,7 +391,7 @@ class GuidedGAParallel:
             # Stage 1: ICP + Trait (fast, 80 -> 10)
             scored = []
             for c in valid:
-                icp = self._icp_cache.get(c.id, 5.0)
+                icp = self._icp_cache.get(c.cid, 5.0)
                 ti_to = self._eval_ti_to_estimate(c, full_context)
                 scored.append((c, icp * 0.2 + ti_to * 0.8))
             top_n = min(10, len(scored))
@@ -401,7 +401,7 @@ class GuidedGAParallel:
             best_card = None
             best_score = -1.0
             for candidate in top:
-                icp = self._icp_cache.get(candidate.id, 5.0)
+                icp = self._icp_cache.get(candidate.cid, 5.0)
                 ti_to = self._eval_ti_to_estimate(candidate, full_context)
                 role = self._eval_role_diversity_fast(candidate, role_dist)
                 score = (self.config.eval_icp_weight * icp +
@@ -424,15 +424,15 @@ class GuidedGAParallel:
         seen = set()
         gene_main = []
         for c in p1.mutable_main() + p2.mutable_main():
-            if c.id not in seen:
-                seen.add(c.id)
+            if c.cid not in seen:
+                seen.add(c.cid)
                 gene_main.append(c)
 
         seen = set()
         gene_extra = []
         for c in p1.mutable_extra() + p2.mutable_extra():
-            if c.id not in seen:
-                seen.add(c.id)
+            if c.cid not in seen:
+                seen.add(c.cid)
                 gene_extra.append(c)
 
         fixed_all = self.fixed_main_cards + self.fixed_extra_cards
@@ -448,7 +448,7 @@ class GuidedGAParallel:
             pool = gene_pool if gene_pool else fallback_pool
             candidates = pool[:min(40, len(pool))]
             valid = [c for c in candidates
-                    if sum(1 for x in existing if x.id == c.id) < self._max_copies(c)]
+                    if sum(1 for x in existing if x.cid == c.cid) < self._max_copies(c)]
             if not valid:
                 card = random.choice(fallback_pool)
             else:
@@ -458,7 +458,7 @@ class GuidedGAParallel:
                 from scoring.syn import classify_roles_full
                 role_dist = {}
                 for c in context:
-                    oid = c.id
+                    oid = c.cid
                     if oid not in self._role_cache:
                         try:
                             self._role_cache[oid] = set(classify_roles_full(c, []))
@@ -470,7 +470,7 @@ class GuidedGAParallel:
                 # Stage 1: ICP + Trait
                 scored = []
                 for c in valid:
-                    icp = self._icp_cache.get(c.id, 5.0)
+                    icp = self._icp_cache.get(c.cid, 5.0)
                     ti_to = self._eval_ti_to_estimate(c, context)
                     scored.append((c, icp * 0.2 + ti_to * 0.8))
                 top_n = min(5, len(scored))
@@ -480,7 +480,7 @@ class GuidedGAParallel:
                 best_card = None
                 best_score = -1.0
                 for candidate in top:
-                    icp = self._icp_cache.get(candidate.id, 5.0)
+                    icp = self._icp_cache.get(candidate.cid, 5.0)
                     ti_to = self._eval_ti_to_estimate(candidate, context)
                     role = self._eval_role_diversity_fast(candidate, role_dist)
                     score = (self.config.eval_icp_weight * icp +
@@ -504,7 +504,7 @@ class GuidedGAParallel:
         unscored = [(i, ind) for i, ind in enumerate(self.population) if ind.score is None]
         if not unscored:
             return
-        tasks = [[c.id for c in ind.all_cards] for _, ind in unscored]
+        tasks = [[c.cid for c in ind.all_cards] for _, ind in unscored]
         with Pool(processes=self.config.num_workers,
                   initializer=_init_worker, initargs=(self.cards_pkl_path,)) as pool:
             results = pool.map(_score_one_deck, tasks)
@@ -600,12 +600,12 @@ class GuidedGAParallel:
             print(f"  ICP={d['avg_icp']} ACC={d['avg_acc']} SYN={d['avg_syn']} EFF={d['avg_eff']} COH={coh:.1f} (×{cmult:.3f})")
         print(f"\n主卡组 ({len(best.main)}张):")
         for c in best.main:
-            marker = " [固定]" if c.id in self.fixed_main_ids else ""
-            print(f"  {c.name} ×{best.main.count(c)}{marker}")
+            marker = " [固定]" if c.cid in self.fixed_main_ids else ""
+            print(f"  {c.cname} ×{best.main.count(c)}{marker}")
         print(f"\n额外卡组 ({len(best.extra)}张):")
         for c in best.extra:
-            marker = " [固定]" if c.id in self.fixed_extra_ids else ""
-            print(f"  {c.name}{marker}")
+            marker = " [固定]" if c.cid in self.fixed_extra_ids else ""
+            print(f"  {c.cname}{marker}")
         print(f"\n进化曲线:")
         for s in self.generation_stats:
             print(f"  代{s['gen']:3d}: 均={s['avg']:5.1f} 优={s['best']:5.1f} "
@@ -666,11 +666,11 @@ def main():
         print(f"从池文件加载: 主卡 {len(pool_data['main_pool'])} 张, 额外 {len(pool_data['extra_pool'])} 张")
     else:
         if args.main_pool_limit > 0:
-            ga.main_pool = sorted(ga.main_pool, key=lambda c: ga._icp_cache.get(c.id,0), reverse=True)
+            ga.main_pool = sorted(ga.main_pool, key=lambda c: ga._icp_cache.get(c.cid,0), reverse=True)
             ga.main_pool = ga.main_pool[:args.main_pool_limit]
             print(f"主卡候选池缩减至: {len(ga.main_pool)}")
         if args.extra_pool_limit > 0:
-            ga.extra_pool = sorted(ga.extra_pool, key=lambda c: ga._icp_cache.get(c.id,0), reverse=True)
+            ga.extra_pool = sorted(ga.extra_pool, key=lambda c: ga._icp_cache.get(c.cid,0), reverse=True)
             ga.extra_pool = ga.extra_pool[:args.extra_pool_limit]
             print(f"额外候选池缩减至: {len(ga.extra_pool)}")
 
@@ -681,10 +681,10 @@ def main():
     with open(ydk, 'w', encoding='utf-8') as f:
         f.write("#created by genetic_search_parallel.py v2\n#main\n")
         for c in best.main:
-            f.write(f"{c.id}\n")
+            f.write(f"{c.cid}\n")
         f.write("#extra\n")
         for c in best.extra:
-            f.write(f"{c.id}\n")
+            f.write(f"{c.cid}\n")
         f.write("!side\n")
     print(f"\n卡组已保存: {ydk}")
 
