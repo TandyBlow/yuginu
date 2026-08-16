@@ -323,15 +323,6 @@ def detect_opponent_hand_disruption(eff, card):
     return None
 
 
-def detect_spell_trap_removal(eff, card):
-    """魔陷去除提及（mat/vul_phaseC2:71-75 同款；full_ot = condition+effect 无空格）。"""
-    _t = (eff.condition_text or '') + (eff.effect_text or '')
-    if any(kw in _t for kw in ['魔法·陷阱卡', '魔法＆陷阱卡', '魔法卡', '陷阱卡',
-                               '魔法·陷阱', '魔法＆陷阱', '魔陷']):
-        return "SPELL_TRAP_REMOVAL", True
-    return None
-
-
 def detect_semantic_atoms(eff, card):
     """全部 Step A-5 语义原子检测；返回 [(type, payload), ...]（未命中过滤）。"""
     atoms = []
@@ -405,7 +396,4 @@ def detect_semantic_atoms(eff, card):
     _r = detect_opponent_hand_disruption(eff, card)
     if _r:
         atoms.append(("OPPONENT_HAND_DISRUPTION", _r))
-    _r = detect_spell_trap_removal(eff, card)
-    if _r:
-        atoms.append(("SPELL_TRAP_REMOVAL", _r))
     return atoms

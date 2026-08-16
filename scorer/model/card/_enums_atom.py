@@ -357,7 +357,6 @@ class AtomType(Enum):
     FUSION_ENABLER = auto()              # 融合提及（acc/_isd_ed fusion_enablers）
     CONDITIONAL_NSM = auto()             # 条件性通召豁免的场上条件分类（conditional_isd P(condition_met)）
     OPPONENT_HAND_DISRUPTION = auto()    # 对手手牌破坏威胁（mat/vul_phaseC2，丢弃/除外/送墓/回手）
-    SPELL_TRAP_REMOVAL = auto()          # 魔陷去除提及（mat/vul_phaseC2 backrow threat）
     INHERENT_SUMMON_COST = auto()        # 固有自召召唤资源成本（结构化 payload；eff/_summon_rule 读，替代原文）
 
     # === 效果级元数据原子（2026-08-15：EffectMeta 字段 → 语义原子） ===

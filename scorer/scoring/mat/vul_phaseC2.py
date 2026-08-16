@@ -1,4 +1,34 @@
-from model.card import get_trigger_condition, get_trigger_decl
+from model.card import get_trigger_condition, get_trigger_decl, ScopeCondition
+
+# 2026-08-16: 后场威胁改按去除原子的 scope 判断（用户裁决：'提及魔陷'布尔门控误判，
+# 含无效原子与纯怪兽去除；改 scope 精确判断）。SPELL_TRAP_REMOVAL 原子随之废弃。
+_BACKROW_REMOVAL_TYPES = frozenset({
+    "DESTROY", "DESTROY_MASS", "DESTROY_MULTI", "BANISH", "BANISH_FACEDOWN",
+    "BOUNCE", "SPIN", "SEND_TO_GY", "TRIBUTE",
+})
+
+
+def _removal_atom_hits_spell_trap(atom) -> bool:
+    """去除原子是否可能作用于魔法·陷阱卡（scope 判断）。
+
+    - 无 scope 约束 = 泛用（可能打魔陷）→ True
+    - scope 显式限制纯怪兽（CARD_TYPE:MONSTER / MONSTER_CARD_TYPE* / ANY_MONSTER）→ False
+    - 其他（CARD_TYPE:SPELL/TRAP、ANY_CARD、EXACT_NAME、ARCHETYPE 等）→ True
+    """
+    if not atom.scopes_groups:
+        return True
+    for sg in atom.scopes_groups:
+        allows = True
+        for s in sg:
+            if s.scope_type == "CARD_TYPE" and s.value == "MONSTER":
+                allows = False
+                break
+            if s.scope_type in ("MONSTER_CARD_TYPE", "MONSTER_CARD_TYPE_SINGLE", "ANY_MONSTER"):
+                allows = False
+                break
+        if allows:
+            return True
+    return False
 
 """vul_phaseC2 — 由 mat.py 拆出(surgery 后切片)"""
 
@@ -59,11 +89,12 @@ def _vul_phaseC2(card, opp, profile, ctx, score):
         deck_size = max(len(opp), 40)
         for o_card in opp:
             for _, o_full, o_atoms in iter_effect_groups_full(o_card, ROW_MAIN):
-                # 检测是否针对魔法·陷阱卡（SPELL_TRAP_REMOVAL 原子读，parser 复刻 full_ot 扫描）
-                if not meta_value(o_full, 'SPELL_TRAP_REMOVAL', False):
-                    continue
                 for o_a in o_atoms:
-                    if not o_a.type:
+                    # 仅去除类原子（排除 NEGATE/LOCK/SEARCH 等非去除）；无效≠去除
+                    if o_a.type not in _BACKROW_REMOVAL_TYPES:
+                        continue
+                    # 按 scope 判断是否可能作用于魔陷（纯怪兽去除不计后场威胁）
+                    if not _removal_atom_hits_spell_trap(o_a):
                         continue
 
                     # 基础威胁值 = 投入数(默认1)/deck_size × 5

@@ -32,8 +32,8 @@ _METADATA_TYPES = frozenset({
     'FUSION_ENABLER',
     # 4b-23: isd 批2（条件性通召豁免的场上条件分类）
     'CONDITIONAL_NSM',
-    # 阶段5 切片3: mat vul_phaseC2 手牌破坏威胁 / 魔陷去除提及（原文读语义化）
-    'OPPONENT_HAND_DISRUPTION', 'SPELL_TRAP_REMOVAL',
+    # 阶段5 切片3: mat vul_phaseC2 手牌破坏威胁（原文读语义化）
+    'OPPONENT_HAND_DISRUPTION',
     # 阶段5 切片4: INHERENT_SUMMON 召唤资源成本（结构化 payload；_summon_rule 读，替代原文）
     'INHERENT_SUMMON_COST',
 })
