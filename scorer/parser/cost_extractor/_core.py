@@ -2,9 +2,10 @@
 
 
 import re
-from model.card import CostAtom, ScopeCondition
+from model.card import CostAtom
 from ._estimates import _cost_avail, _rarity_penalty
 from ._extract import _extract_threshold_costs, _extract_material_costs
+from ._deck_named import extract_deck_named_cost
 from ._scope import _postprocess_costs
 from ._discard import _discard_cost_subtype
 
@@ -64,28 +65,10 @@ def extract_costs(text: str) -> list[CostAtom]:
 
     # ===== 高优先级：指定卡名cost（须在泛用cost之前检测） =====
 
-    # P50-FIX-8: COST_BANISH_FROM_DECK_NAMED——从卡组除外指定卡名
-    # "从卡组把1张「XX」除外" / "从自己卡组把1张「XX」除外"
-    # 区别于COST_BANISH_DECK_TOP（里侧随机除外→-1.5），指定卡名的表侧除外是确定性永久损失→-3.5
-    # 若D中仅1张该卡名→永久性不可逆损失
-    deck_named_match = re.search(r'从(?:自己)?卡组把(\d+)张?「([^」]+)」除外', text)
-    if deck_named_match:
-        qty = int(deck_named_match.group(1))
-        card_name = deck_named_match.group(2)
-        # 指定卡名cost——若D中仅1张→永久损失，高惩罚
-        costs.append(CostAtom(
-            type="COST_BANISH_FROM_DECK_NAMED", quantity=qty,
-            scope=ScopeCondition(scope_type="EXACT_NAME", value=card_name),
-            source_location="DECK",  # 从卡组除外
-            availability_factor=0.80,  # 若D中有该卡
-            condition_rarity_penalty=0.40,  # 确定性损失→额外惩罚
-            deckbuilding_availability=0.33,  # 需要投入该卡名
-            gameplay_availability=0.80,  # 在卡组中即可
-        ))
-        # 跳过后续cost匹配，避免重复
-        has_deck_named_cost = True
-    else:
-        has_deck_named_cost = False
+    # P50-FIX-8: COST_BANISH_FROM_DECK_NAMED（从卡组除外指定卡名，见 _deck_named.py）
+    _deck_named_cost, has_deck_named_cost = extract_deck_named_cost(text)
+    if _deck_named_cost is not None:
+        costs.append(_deck_named_cost)
 
     # ===== 标准cost模式 =====
     
