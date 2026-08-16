@@ -17,6 +17,7 @@ if sys.stdout.encoding != 'utf-8':
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(BASE, 'scorer'))
 from model.card import Card
+from database.card_db import determine_monster_type
 
 # ============================================================
 # 1. 加载预解析卡片
@@ -45,7 +46,7 @@ for name in banlist.get('semi_limited', []):
 # card_id → 最大允许数量
 card_max_copies: dict[int, int] = {}
 for cid, card in all_cards.items():
-    mx = card_max_by_name.get(card.name, 3)
+    mx = card_max_by_name.get(card.cname, 3)
     if mx == 0:
         card_max_copies[cid] = 0  # 禁止
     else:
@@ -92,22 +93,21 @@ not_found = []
 for name, min_count in REQUIRED:
     card = None
     for cid, c in all_cards.items():
-        if c.name == name:
+        if c.cname == name:
             card = c; break
     if not card:
         not_found.append(name); continue
 
-    is_extra = (card.monster_type and
-                card.monster_type.name in ('FUSION', 'SYNCHRO', 'XYZ', 'LINK'))
-    max_by_ban = card_max_copies.get(card.id, 3)
+    is_extra = determine_monster_type(card.ctype) in ('FUSION', 'SYNCHRO', 'XYZ', 'LINK')
+    max_by_ban = card_max_copies.get(card.cid, 3)
     actual = min(min_count, max_by_ban)
     if max_by_ban == 0:
         print(f"  ✗ {name} 被禁止!")
     else:
         for _ in range(actual):
-            if is_extra: fixed_extra.append(card.id)
-            else: fixed_main.append(card.id)
-        rarity = card_rarity.get(card.id, '?')
+            if is_extra: fixed_extra.append(card.cid)
+            else: fixed_main.append(card.cid)
+        rarity = card_rarity.get(card.cid, '?')
         print(f"  ✓ {name} ×{actual} (禁卡表最多{max_by_ban}) [{rarity}]")
 
 if not_found:
@@ -133,8 +133,7 @@ for cid, card in all_cards.items():
     if rarity not in ALLOWED_RARITIES:
         continue  # 不是 SR/R/N 也没有稀有度数据
 
-    is_extra = (card.monster_type and
-                card.monster_type.name in ('FUSION', 'SYNCHRO', 'XYZ', 'LINK'))
+    is_extra = determine_monster_type(card.ctype) in ('FUSION', 'SYNCHRO', 'XYZ', 'LINK')
     if is_extra:
         extra_pool.append(card)
     else:
@@ -142,9 +141,9 @@ for cid, card in all_cards.items():
 
 # 去重
 seen = set()
-main_pool = [c for c in main_pool if not (c.id in seen or seen.add(c.id))]
+main_pool = [c for c in main_pool if not (c.cid in seen or seen.add(c.cid))]
 seen = set()
-extra_pool = [c for c in extra_pool if not (c.id in seen or seen.add(c.id))]
+extra_pool = [c for c in extra_pool if not (c.cid in seen or seen.add(c.cid))]
 
 print(f"\n卡池:")
 print(f"  主卡组候选: {len(main_pool)} 张")
