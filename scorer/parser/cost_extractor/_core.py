@@ -109,7 +109,7 @@ def extract_costs(text: str) -> list[CostAtom]:
     if re.search(r'(?:送去|送入)墓地才能发动', text) and not has_continuous_st_cost and not has_send_self_hand:
         _send_qty = 3 if '任意数量' in text else 1
         costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=_send_qty,
-                            source_location="DECK" if re.search(r'从(?:自己)?卡组', text) else "FIELD",
+                            source_location="DECK" if re.search(r'从(?:自己)?的?卡组', text) else "FIELD",
                             availability_factor=_cost_avail(text, 'send_to_gy'),
                             condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
     # P65-FIX: cost_text 不含「才能发动」（已被 parse_effect_parts 剥离）时回退匹配
@@ -120,7 +120,7 @@ def extract_costs(text: str) -> list[CostAtom]:
             and not any(c.type == 'COST_SEND_TO_GY' for c in costs)):
         _send_qty = 3 if '任意数量' in text else 1
         costs.append(CostAtom(type="COST_SEND_TO_GY", quantity=_send_qty,
-                            source_location="DECK" if re.search(r'从(?:自己)?卡组', text) else "FIELD",
+                            source_location="DECK" if re.search(r'从(?:自己)?的?卡组', text) else "FIELD",
                             availability_factor=_cost_avail(text, 'send_to_gy'),
                             condition_rarity_penalty=_rarity_penalty(text, 'send_to_gy')))
     if m := re.search(r'支付(\d+)(?:基本分|生命值)', text):
@@ -141,7 +141,7 @@ def extract_costs(text: str) -> list[CostAtom]:
     is_self_banish = bool(re.search(r'(?:这张卡|此卡).{0,5}(?:从游戏中除外|除外)', text))
     if '除外才能发动' in text and not has_banish_self_location and not is_self_banish and not has_deck_named_cost:
         costs.append(CostAtom(type="COST_BANISH", quantity=1,
-                            source_location="DECK" if re.search(r'从(?:自己)?卡组', text) else "FIELD",
+                            source_location="DECK" if re.search(r'从(?:自己)?的?卡组', text) else "FIELD",
                             availability_factor=_cost_avail(text, 'banish'),
                             condition_rarity_penalty=_rarity_penalty(text, 'banish')))
     # P30-GAP-3: COST_DETACH_XYZ_MATERIAL_MULTI「任意数量」期望策略估值模型
