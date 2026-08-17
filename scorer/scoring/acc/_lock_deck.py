@@ -10,7 +10,7 @@ from ._isd_small_a import has_self_ss
 from ._isd_small_b import tribute_ease
 from ._search_chain import check_search_chain_feasibility
 from ._isd_calc import _calculate_isd
-from ._lock_self import calculate_self_lock_opportunity_cost
+from ._lock_self import calculate_self_lock_opportunity_cost, _calculate_lock_opportunity_cost
 from ._lock_staples import calculate_archetype_purity
 
 def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
@@ -89,6 +89,25 @@ def evaluate_deckbuilding_constraint(card: Card, deck: List[Card]) -> tuple:
             break
 
         constraint_cost += slot_cost
+
+    # 4b. COST_REVEAL_WITH_ATTRIBUTE：效果发动依赖观看手卡中某属性怪兽（蛟龙②）
+    # 卡组无该属性怪兽 → 效果无法发动（致命依赖）；有 → 依赖满足，象征性机会成本
+    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN):
+        for cost in meta_value(full, 'COSTS', []):
+            if cost.type != 'COST_REVEAL_WITH_ATTRIBUTE':
+                continue
+            _attr = None
+            for _sc in cost.scope_constraints:
+                if _sc.scope_type == 'ATTRIBUTE':
+                    _attr = _sc.value
+                    break
+            if not _attr:
+                continue  # 属性未知（"那属性"未解析）→ 保守跳过
+            _attr_count = sum(1 for c in deck if _attr in c.cattr)
+            if _attr_count == 0:
+                constraint_cost += 6.0  # 无该属性 → 效果空转
+            else:
+                constraint_cost += 0.5
 
     # 5. 加上自肃机会成本
     constraint_cost += _calculate_lock_opportunity_cost(card, deck) * 0.5

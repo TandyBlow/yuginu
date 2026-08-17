@@ -50,6 +50,9 @@ _COST_PENALTIES = {
         "COST_XYZ_MATERIAL_FIELD": -1.0,
         # 从卡组取素材 → 素材消耗扣分（§3.2.2 L5914: -1.0）
         "COST_FUSION_MATERIAL_DECK": -1.0,
+        # COST_REVEAL_WITH_ATTRIBUTE: 观看不消耗卡，仅损失手卡信息 → 轻惩罚
+        # availability（卡组有无该属性怪兽）由 ACC 卡组约束 / EFF 闸门处理
+        "COST_REVEAL_WITH_ATTRIBUTE": -0.5,
 }
 
 
