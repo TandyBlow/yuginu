@@ -19,41 +19,19 @@ def _atom_produces_event(atom_type, trigger_name):
 
 
 def _scope_matches(atom, target_card):
-    if not atom.scopes_groups: return True
-    for scopes in atom.scopes_groups:
-        for scope in scopes:
-            if _scope_condition_matches_card(scope, target_card):
-                return True
-    return False
+    """组间 OR、组内 AND（委托 ICP 规范匹配器 matches）。空 scopes_groups=无限制=匹配。"""
+    from scoring.icp import matches
+    return matches(target_card, atom.scopes_groups)
 
 
 def _scope_condition_matches_card(scope, target_card):
-    """单个 ScopeCondition 是否匹配 target_card（§2.4.2 TRIGGER_SOURCE_SCOPE 复用）。"""
-    st = scope.scope_type if hasattr(scope, 'scope_type') else ""
-    sv = scope.value if hasattr(scope, 'value') else ""
-    op = getattr(scope, 'operator', 'EQ')
-    if st in ("ARCHETYPE", "ARCHETYPE_MONSTER", "ARCHETYPE_CARD"):
-        hit = sv in target_card.carchetypes
-    elif st == "RACE":
-        hit = sv in target_card.crace
-    elif st == "ATTRIBUTE":
-        if not sv:  # P69522668-FIX: empty value = dynamic attribute qualifier (e.g. "相同属性"), match any
-            hit = True
-        else:
-            hit = sv in target_card.cattr
-    elif st == "EXACT_NAME":
-        hit = sv == target_card.cname
-    elif st == "MONSTER_CARD_TYPE_SINGLE" and (target_card.ctype & TYPE_MONSTER):
-        tm = {'RITUAL':TYPE_RITUAL,'FUSION':TYPE_FUSION,'SYNCHRO':TYPE_SYNCHRO,'XYZ':TYPE_XYZ,'LINK':TYPE_LINK,'PENDULUM':TYPE_PENDULUM,'NORMAL':TYPE_NORMAL,'EFFECT':TYPE_EFFECT}
-        hit = bool(target_card.ctype & tm.get(sv, 0))
-    elif st == "ABILITY":
-        am = {'SPIRIT':bool(target_card.ctype & TYPE_SPIRIT),'TUNER':bool(target_card.ctype & TYPE_TUNER),'GEMINI':bool(target_card.ctype & TYPE_GEMINI),'FLIP':bool(target_card.ctype & TYPE_FLIP),'TOON':bool(target_card.ctype & TYPE_TOON),'UNION':bool(target_card.ctype & TYPE_UNION)}
-        hit = bool(am.get(sv, False))
-    elif st == "SELF_ONLY":
-        hit = sv == target_card.cname
-    else:
-        return False
-    return (not hit) if op == "NEQ" else hit
+    """单个 ScopeCondition 匹配（委托 ICP 规范匹配器，全 scope_type 覆盖）。
+
+    原 SYN 副本仅覆盖部分 scope_type 且组内误用 OR，导致「咒」的 SS_FROM_DECK
+    （scope=K9 且 非机械）误覆盖「蛟龙」。现统一委托 ICP 的 match_single_scope。
+    """
+    from scoring.icp import match_single_scope
+    return match_single_scope(scope, target_card)
 
 
 def _trigger_source_scope_matches(card, scope):
