@@ -73,6 +73,14 @@ def _calc_to(card, deck):
                             continue
                         locs = x_atom.source_locations
                         if locs:
+                            loc_upper = {str(l).upper() for l in locs}
+                            is_extra = bool(card.ctype & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK))
+                            # 来源位置与卡组类型一致：额外来源→目标须额外卡组怪兽；
+                            # 主卡组(DECK)来源→目标须主卡组怪兽
+                            if "EXTRA_DECK" in loc_upper and not is_extra:
+                                continue
+                            if "DECK" in loc_upper and is_extra:
+                                continue
                             loc_rarity = max(_SOURCE_RARITY.get(str(l).upper(), 0.5) for l in locs)
                         else:
                             loc_rarity = 0.5
