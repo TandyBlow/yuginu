@@ -8,7 +8,10 @@ def _extract_ss_nonformal(atoms: list[AtomEffect], text: str, card,
     """提取非正规召唤原子：复合来源→个体来源→隐式来源→自身特召→衍生物→表示形式"""
     # 非正规召唤 — 复合来源检测
     _has_formal_summon_in_text = bool(re.search(r'融合召唤|同调召唤|超量召唤|链接召唤|连接召唤|仪式召唤|灵摆召唤', text))
-    if not _has_formal_summon_in_text:
+    # P??-FIX: 复合来源须主语非自身——"这张卡从手卡·墓地特殊召唤"是自身特召(走下方
+    # SS_SELF_* 分支)，此处从(手卡|卡组|墓地|除外)[·・]复合来源仅指召唤"其他"卡。
+    _self_lead = re.compile(r'(?:这张卡|此卡).{0,15}从[^。，\n]{0,10}(?:手卡|卡组|墓地|除外)[·・]')
+    if not _has_formal_summon_in_text and not _self_lead.search(text):
         _combined_ss = re.search(r'(?:从|自己的).{0,20}(?:手卡|卡组|墓地|除外)[·・].{0,40}特殊召唤', text)
     else:
         _combined_ss = None
