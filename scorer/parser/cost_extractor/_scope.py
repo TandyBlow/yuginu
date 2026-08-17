@@ -30,6 +30,9 @@ def _populate_cost_scope_constraints(costs: list[CostAtom], text: str):
         # 自指向cost跳过scope约束提取（卡支付自身，不依赖外部卡）
         if c.type in _SELF_COST_TYPES:
             continue
+        # COST_REVEAL_WITH_ATTRIBUTE: 保留 extract 阶段填的属性 scope（观看需求）
+        if c.type == "COST_REVEAL_WITH_ATTRIBUTE":
+            continue
         scopes: list[ScopeCondition] = []
         # 提取cost目标修饰词
         if re.search(r'表侧表示', text):
@@ -89,6 +92,7 @@ def _recompute_availability_from_scope(costs: list[CostAtom]):
         "CONTROL:OWN": 0.50,
         "CONTROL:OPPONENT": 0.10,
         "ARCHETYPE": 0.35,  # 默认字段候选池
+        "ATTRIBUTE": 0.17,  # 单属性候选池占比（光暗水火风地炎神~1/6）
     }
     for c in costs:
         if not c.scope_constraints:

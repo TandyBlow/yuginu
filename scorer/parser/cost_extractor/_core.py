@@ -2,7 +2,7 @@
 
 
 import re
-from model.card import CostAtom
+from model.card import CostAtom, ScopeCondition
 from ._estimates import _cost_avail, _rarity_penalty
 from ._extract import _extract_threshold_costs, _extract_material_costs
 from ._deck_named import extract_deck_named_cost
@@ -103,6 +103,25 @@ def extract_costs(text: str) -> list[CostAtom]:
         # P??-FIX: 自指手卡丢弃（手坑发动代价，无数量词形式）
         costs.append(CostAtom(type="COST_DISCARD", quantity=1,
                             availability_factor=0.90, condition_rarity_penalty=0.0))
+    # COST_REVEAL_WITH_ATTRIBUTE: 把手卡的X属性怪兽给对方观看才能发动（蛟龙②）
+    # 仅当属性可确定时建成本——避免"展示额外怪兽/魔法卡给对手确认"等确认机制误报
+    #（爆裂狙击手/电子龙二型类，无 availability 依赖）。属性从"X属性"或 ●属性 标记提取。
+    if re.search(r'手卡[^，。\n]{0,15}?(?:的)?[^，。\n]{0,8}?(?:怪兽|卡)[^，。\n]{0,15}?(?:给对方|给人)(?:观看|确认)', text) \
+       or re.search(r'(?:把|将)[^，。\n]{0,12}?(?:那|该|相同)?属性[^，。\n]{0,8}?手卡[^，。\n]{0,10}?(?:给对方|给人)(?:观看|确认)', text):
+        _attr = ""
+        _attr_m = re.search(r'(光|暗|水|火|风|地|炎|神)属性', text)
+        if _attr_m:
+            _attr = _attr_m.group(1)
+        else:
+            _bullets = set(re.findall(r'●([光暗水火风地炎神])', text))
+            if len(_bullets) == 1:
+                _attr = _bullets.pop()
+        if _attr:
+            _qty_m = re.search(r'各(\d+)只', text)
+            _qty = int(_qty_m.group(1)) if _qty_m else 1
+            costs.append(CostAtom(type="COST_REVEAL_WITH_ATTRIBUTE", quantity=_qty,
+                                availability_factor=0.60, condition_rarity_penalty=0.30,
+                                scope_constraints=[ScopeCondition(scope_type="ATTRIBUTE", value=_attr)]))
     # 泛用"送去/送入墓地才能发动"（跳过已匹配的特定子类型）
     # P??-FIX: 任意数量检测——「任意数量」cost采用期望值3
     # P??-FIX: 从卡组送墓→source_location=DECK（EFF按"卡组候选卡是否有墓地效果"定±1）

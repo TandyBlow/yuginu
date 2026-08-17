@@ -49,6 +49,7 @@ class CostType(Enum):
     COST_SKIP_MAIN_PHASE = auto()
     COST_SKIP_BATTLE_PHASE = auto()
     COST_END_BATTLE_PHASE = auto()
+    COST_REVEAL_WITH_ATTRIBUTE = auto()   # 把手的X属性怪兽给对方观看（如征服斗魂 蛟龙②）
 
 
 # P58: COST_DISCARD 的限定子类型（§3.2.2 L5886-5890）。

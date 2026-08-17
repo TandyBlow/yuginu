@@ -32,12 +32,19 @@ def _parse_choose_one(card: Card, text: str, choose_match) -> List[EffectMeta]:
 
     effects = []
 
+    # P??-FIX: choose 段公共前置 reveal 成本（"把那属性的手卡怪兽给对方观看发动"）
+    # 位于 ●bullet 之前，_parse_single_effect 看不到 → 对整段 text（含 ●属性 标记）提取
+    from parser.cost_extractor import extract_costs
+    _reveal_costs = [c for c in extract_costs(text) if c.type == 'COST_REVEAL_WITH_ATTRIBUTE']
+
     # 使用统一互斥组id标记同属一个CHOOSE_ONE组的子Effect
     # 负值key避免与SHARED_OPT的正值哈希(1..100)碰撞；同段子弹共享同一组ID
     me_group_key = -id(text)
     for i, bt in enumerate(bullets):
         e = _parse_single_effect(card, bt.strip(), i + 1)
         if e:
+            if _reveal_costs:
+                e.costs = _reveal_costs + (list(e.costs) if e.costs else [])
             if e._trigger_condition == T.UNKNOWN and preamble_ignition:
                 e._trigger_condition = T.IGNITION
             elif e._trigger_condition == T.UNKNOWN and _preamble_tc not in (T.UNKNOWN, T.IGNITION):

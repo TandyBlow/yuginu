@@ -70,3 +70,10 @@ def _extract_effect_atoms(eff: EffectMeta, card: Card, text: str, eid: int) -> N
         # can cause the cost extractor's P65-FIX pattern to misidentify effect
         # "送去墓地" as a cost (e.g., foam collapse 61622107).
         eff.costs = []
+
+    # COST_REVEAL_WITH_ATTRIBUTE: 观看手卡怪兽的发动前置常落在 condition_text
+    #（蛟龙①"把手卡给人观看的场合"类，无「才能发动」边界）→ 补充检测。
+    if eff.condition_text and not any(c.type == 'COST_REVEAL_WITH_ATTRIBUTE' for c in eff.costs):
+        _rev = [c for c in extract_costs(eff.condition_text) if c.type == 'COST_REVEAL_WITH_ATTRIBUTE']
+        if _rev:
+            eff.costs = list(eff.costs) + _rev

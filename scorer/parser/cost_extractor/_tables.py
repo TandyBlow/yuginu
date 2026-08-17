@@ -30,6 +30,7 @@ DEFAULT_AVAILABILITY_FACTORS: dict[str, float | str] = {
     "COST_REMOVE_COUNTERS": 0.70,
     "COST_TRIBUTE_THRESHOLD": 'from_scope',
     "COST_BANISH_FROM_DECK_NAMED": 0.50,                # 需在卡组中
+    "COST_REVEAL_WITH_ATTRIBUTE": 'from_scope',          # 取决于卡组/手卡有无该属性怪兽
 }
 
 
