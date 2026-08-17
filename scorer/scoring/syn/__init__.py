@@ -61,5 +61,7 @@ from ._cost_ti_util import estimate_expected_targets, calculate_reachability_for
 
 from ._cost_ti_score import get_cost_ti_events, calculate_cost_ti_score
 
+from ._reveal_dependency import _calc_reveal_dependency_synergy
+
 from ._orchestrator import calculate_syn, _sigmoid_scale
 

@@ -18,6 +18,7 @@ from ._role_score_core import _calc_role_score
 from ._trait_core import _calc_trait_synergy
 from ._synergy_asymmetry import calculate_synergy_asymmetry
 from ._cost_synergy import _calc_cost_synergy_bonus, _calc_pendulum_scale_synergy
+from ._reveal_dependency import _calc_reveal_dependency_synergy
 
 def calculate_syn(card, deck, icp_scores=None, card_db=None):
     """计算D3 SYN (0~10)"""
@@ -34,6 +35,7 @@ def calculate_syn(card, deck, icp_scores=None, card_db=None):
     trait_synergy = raw_trait_syn * asymmetry_mult
     cost_bonus = _calc_cost_synergy_bonus(card, deck)
     pendulum_scale_bonus = _calc_pendulum_scale_synergy(card, deck)
+    reveal_dependency_bonus = _calc_reveal_dependency_synergy(card, deck)
 
     # P54-ARCH-1: 元效果协同（§2.3.2.5→§5.10 meta_effect_synergy）
     # C的元效果赋予X属性→X的价值提升反映为C→X的TO（触发出）贡献
@@ -81,6 +83,7 @@ def calculate_syn(card, deck, icp_scores=None, card_db=None):
         + pendulum_scale_bonus
         + meta_synergy_bonus
         + self_link_zone_synergy
+        + reveal_dependency_bonus
     )
     syn = _sigmoid_scale(syn)
     return round(clamp(syn, 0, 10), 1)
