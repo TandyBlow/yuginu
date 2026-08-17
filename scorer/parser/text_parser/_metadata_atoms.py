@@ -75,7 +75,13 @@ def build_metadata_atoms(eff: EffectMeta, card=None) -> list[AtomEffect]:
     # 选发/必发恒发（角色4；6 消费端全 meta_value('MANDATORY', False) 缺省，加显式 False 零漂移）
     a("MANDATORY", eff.is_mandatory)
     # 是否入连锁（角色5；spell_speed>0=发动入连锁，PASSIVE/固有特召=0 不入连锁）
-    a("CHAIN", eff.spell_speed > 0)
+    # 全池审计#6: PASSIVE 类触发（持续效果）不入连锁，即使 spell_speed>0（陷阱/速攻的持续效果）
+    a("CHAIN", eff.spell_speed > 0 and eff._trigger_condition not in (
+        TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE,
+        TriggerCondition.PASSIVE_CONDITIONAL_SELF_RESTRICTION,
+        TriggerCondition.PASSIVE_CONDITIONAL_SELF_DESTROY,
+        TriggerCondition.PASSIVE_META_GRANT, TriggerCondition.PENDULUM_SCALE_PASSIVE,
+    ))
     if not _is_default(eff.is_quick_effect):
         a("QUICK_EFFECT", eff.is_quick_effect)
     if eff.spell_speed != 1:
