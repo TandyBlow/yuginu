@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 
 from ._registry import register_rule, TriggerRule
+from ._activation_gate import CAN_ACTIVATE_RE
 
 @register_rule("仪式召唤条件", 0)
 def _rule_ritual(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
@@ -150,10 +151,11 @@ def _rule_use_restriction(rule: TriggerRule, text: str, card: Card) -> Optional[
         # 当文本含"才能发动"时，该模式若出现在"才能发动"之后则属于效果动作描述，
         # 而非规则声明（如"始源的帝王"②效果）。仅当匹配在"才能发动"之前或文本无"才能发动"时
         # 才视为USE_FACILITATION。
-        if '才能发动' not in text:
+        _gate = CAN_ACTIVATE_RE.search(text)
+        if _gate is None:
             return TC.USE_FACILITATION
         m = re.search(r'(?:可以作为|可以当作)\d+只(?:份)?(?:的)?(?:数量解放|解放|祭品)', text)
-        if m and m.end() <= text.find('才能发动'):
+        if m and m.end() <= _gate.start():
             return TC.USE_FACILITATION
     # P27新增·GAP-2 MATERIAL_ROLE_FLEX: 素材角色翻转——当作调整以外的怪兽使用
     # §2.4.1.5b: 正则覆盖「把这张卡当作调整以外的怪兽使用」「可以当作调整怪兽使用/作为素材」

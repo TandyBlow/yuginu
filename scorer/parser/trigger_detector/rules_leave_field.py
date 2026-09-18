@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 
 from ._registry import register_rule, TriggerRule
+from ._activation_gate import has_activation_gate
 from .rules_leave_field_data import _EVENT_TRIGGER_EVENTS, _PHASE_EVENTS, _LEAVE_FIELD_EVENTS
 
 
@@ -35,7 +36,7 @@ def _rule_leave_field_events(rule, text, card):
 
     # 若文本含"才能发动"，阶段描述是发动条件而非被动触发时机
     # 例："自己的主要阶段时...才能发动" → IGNITION（由优先级12的规则处理）
-    if '才能发动' not in text:
+    if not has_activation_gate(text):
         for pat, tc in _PHASE_EVENTS:
             m = re.search(pat, text)
             if m:

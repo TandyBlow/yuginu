@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 
 from ._registry import register_rule, TriggerRule
+from ._activation_gate import has_activation_gate
 
 @register_rule("PASSIVE_META_GRANT", 2)  # P54-FIX-7
 def _rule_passive_meta_grant(rule, text, card):
@@ -19,7 +20,7 @@ def _rule_passive_meta_grant(rule, text, card):
     # Match: "怪兽...效果变成...效果/发动" (passive effect property modification)
     # Example: "原本卡名包含「魅惑的女王」的自己怪兽持有的自身把怪兽装备的效果变成对方回合也能发动的效果"
     if re.search(r'怪兽[^。，\n]{0,40}(?:的|发动的|持有的)[^。，\n]{0,40}效果变成[^。，\n]{0,30}(?:效果|发动)', text):
-        if '才能发动' not in text and '可以发动' not in text:
+        if not has_activation_gate(text) and '可以发动' not in text:
             return TC.PASSIVE_META_GRANT
     return None
 

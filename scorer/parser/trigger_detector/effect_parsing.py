@@ -5,6 +5,9 @@ from typing import Optional, Callable
 from dataclasses import dataclass, field
 from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 
+from ._activation_gate import has_activation_gate
+
+
 def parse_effect_parts(eff: EffectMeta, text: str):
     """§2.6规则4-10: 效果文本分段边界情况
     
@@ -83,10 +86,10 @@ def parse_effect_parts(eff: EffectMeta, text: str):
     else:
         eff.effect_text = text
     # P45新增·GAP-18修复: 无"才能发动"且含"丢弃"+"那之后/再"+"可以" → 整段视为effect
-    if '才能发动' not in text and '丢弃' in text and ('那之后' in text or '再' in text) and '可以' in text:
+    if not has_activation_gate(text) and '丢弃' in text and ('那之后' in text or '再' in text) and '可以' in text:
         # 检查"可以"之前是否有"才能发动"
         can_pos = text.find('可以')
         pre_can = text[:can_pos] if can_pos >= 0 else ''
-        if '才能发动' not in pre_can:
+        if not has_activation_gate(pre_can):
             # 确认无cost边界 → 整段视为effect，使用特殊标记指示不计cost
             eff.cost_text = 'GAP18_NO_COST'  # 特殊标记：明确无cost

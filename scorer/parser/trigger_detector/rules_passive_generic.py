@@ -8,6 +8,7 @@ from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestr
 from database.card_db import TYPE_CONTINUOUS, TYPE_FIELD, TYPE_EQUIP
 
 from ._registry import register_rule, TriggerRule
+from ._activation_gate import has_activation_gate
 
 @register_rule("PASSIVE / 代破", 3)
 def _rule_passive(rule, text, card):
@@ -15,10 +16,10 @@ def _rule_passive(rule, text, card):
     # 原匹配仅检查连续"作为代替"或"可以作为代替"，但部分卡片使用
     # 「可以作为<对象>的代替」句式（"作为"和"代替"之间插入了替代对象）。
     # 用正则统一匹配两种模式。
-    if ('作为代替' in text or '可以作为代替' in text or '可以代替' in text or re.search(r'可以作为[^。，\n]*?的代替', text)) and '才能发动' not in text:
+    if ('作为代替' in text or '可以作为代替' in text or '可以代替' in text or re.search(r'可以作为[^。，\n]*?的代替', text)) and not has_activation_gate(text):
         return TC.PASSIVE_SUBSTITUTE
     # 标准PASSIVE
-    if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text:
+    if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and not has_activation_gate(text):
         # P??-FIX: 文本含主动发动描述（"可以...发动"等）→ 非PASSIVE
         # 如"自己·对方回合自己可以把「魔弹」魔法·陷阱卡从手卡发动"
         # 这类文本应交由IGNITION/Quick Effect规则处理
@@ -33,34 +34,34 @@ def _rule_passive(rule, text, card):
     # PASSIVE: 只要基本分条件——LP-based永续效果（如「只要自己基本分是2000以下…变成不需要」）
     # 条件用「基本分…以下/以上」而非「存在/限」表达，属于永续规则修改效果
     if (re.search(r'只要.{0,60}(?:基本分|LP).{0,20}(?:以下|以上)', text)
-        and '才能发动' not in text
+        and not has_activation_gate(text)
         and '可以发动' not in text):
         return TC.PASSIVE
     # PASSIVE_CONDITIONAL_SELF_DESTROY: "没有XX的场合这张卡破坏/送去墓地"
     # P??-FIX: 支持「这只怪兽送去墓地」变体——例：高等宝玉兽 青玉飞马(71620241)①
-    if re.search(r'没有.{0,30}(?:的场合|时).{0,5}(?:这张卡|这只怪兽)(?:破坏|送去墓地)', text) and '才能发动' not in text:
+    if re.search(r'没有.{0,30}(?:的场合|时).{0,5}(?:这张卡|这只怪兽)(?:破坏|送去墓地)', text) and not has_activation_gate(text):
         return TC.PASSIVE_CONDITIONAL_SELF_DESTROY
     # AUTO_APPLY stat: "用原本攻击力上升" / "用原本攻击力和原本守备力上升"
-    if re.search(r'用原本(?:攻击力|守备力|攻击力和原本守备力)(?:上升|变成)', text) and '才能发动' not in text:
+    if re.search(r'用原本(?:攻击力|守备力|攻击力和原本守备力)(?:上升|变成)', text) and not has_activation_gate(text):
         return TC.PASSIVE
     # 条件性自肃: "没有...的场合，这张卡不能攻击"
-    if re.search(r'没有.{0,20}(?:的场合|时).{0,5}这张卡不能', text) and '才能发动' not in text:
+    if re.search(r'没有.{0,20}(?:的场合|时).{0,5}这张卡不能', text) and not has_activation_gate(text):
         return TC.PASSIVE_CONDITIONAL_SELF_RESTRICTION
     # PASSIVE immunity: "不受XX影响"/"不会成为XX对象"/"不会被XX破坏"/"以...为对象的XX无效"
     if (re.search(r'(?:不受|不会成为|不会被|以[^。，\n]{0,40}为对象[^。，\n]{0,40}(?:效果)?无效[化]?)', text)
-        and '才能发动' not in text
+        and not has_activation_gate(text)
         and '可以发动' not in text):
         return TC.PASSIVE
     # PASSIVE attack restriction: "对方不能选择...作为攻击对象"（被动攻击限制）
     # 卡例：协议守卫者 5329790 ①“对方不能选择这张卡所连接区的怪兽作为攻击对象”
     if (re.search(r'不能选择.{0,80}作为攻击对象', text)
-        and '才能发动' not in text
+        and not has_activation_gate(text)
         and '可以发动' not in text):
         return TC.PASSIVE
     # PASSIVE effect target immunity: "不能把...作为效果的对象"（被动效果对象免疫）
     # 卡例：码丽丝<兵卒>三月兔 20938824 ②“对方不能把有这张卡位于所连接区的「码丽丝」连接怪兽作为效果的对象。”
     if (re.search(r'不能把[^。，\n]{0,80}作为[^。，\n]{0,30}效果的对象', text)
-        and '才能发动' not in text
+        and not has_activation_gate(text)
         and '可以发动' not in text):
         return TC.PASSIVE
     # PENDULUM_SCALE_PASSIVE: 灵摆区持续自肃效果（无"发动"关键词、无触发条件）
@@ -83,23 +84,23 @@ def _rule_passive(rule, text, card):
         re.search(r'(?<!没)有[^。，\n]{0,40}存在[，,]\s*[^。\n]{0,60}的场合', text)
     )
     if (_passive_exist_cond
-        and '才能发动' not in text
+        and not has_activation_gate(text)
         and '可以发动' not in text
         and not re.search(r'(?:从[^。，\n]{0,15}(?:手卡|墓地|卡组|额外卡组)[^。，\n]{0,15}特殊召唤|通常召唤|特殊召唤[\u3002])', text)):
         return TC.PASSIVE
     # PASSIVE: 永续置换效果——"不去[位置]而[动作]"（如"战斗破坏的怪兽不去墓地而除外"）
     # 匹配「不去墓地而除外」「不去墓地回到卡组」「不去墓地从游戏中除外」等无发动关键词的永续置换效果
     if re.search(r'不去[^。，\n]{0,15}(?:墓地|手卡|卡组|场上)(?:而|回到|返回|从[^。，\n]{0,15}除外)', text):
-        if '才能发动' not in text and '可以发动' not in text:
+        if not has_activation_gate(text) and '可以发动' not in text:
             return TC.PASSIVE
     # PXX-FIX: 「当作魔法卡使用」——怪兽作为魔法卡在魔法与陷阱区域盖放的永续效果
     # 如「古遗物-死镰」(20292186) ① / 「古遗物-环刃」(8873112) ①
-    if re.search(r'当作魔法卡使用', text) and '才能发动' not in text:
+    if re.search(r'当作魔法卡使用', text) and not has_activation_gate(text):
         return TC.PASSIVE
     # PASSIVE: 守备表示攻击——「这张卡可以用表侧守备表示的状态作出攻击」
     # 永续效果：允许这张卡以表侧守备表示状态攻击（如超重剑圣 武藏-C②）
     if (re.search(r'可以.{0,30}?(?:表侧守备表示|守备表示).{0,20}?(?:作出攻击|进行攻击|攻击)', text)
-        and '才能发动' not in text
+        and not has_activation_gate(text)
         and '可以发动' not in text):
         return TC.PASSIVE
     # PASSIVE: 通用「不能攻击」永续限制——主体不能攻击的被动效果
@@ -107,27 +108,27 @@ def _rule_passive(rule, text, card):
     # 例：No.63 机关人偶-小矮蛋(40091528)「这张卡不能攻击」
     # 排除：「这个回合」语境（回合限制是效果副产物，非永续PASSIVE）
     if (re.search(r'不能攻击', text)
-        and '才能发动' not in text
+        and not has_activation_gate(text)
         and '可以发动' not in text
         and '这个回合' not in text):
         return TC.PASSIVE
     # PASSIVE: 永续控制权变更限制——「不能把控制权变更」「控制权不能变更」
     # 例：魔龙星-饕餮(99946920)③「这张卡为同调素材的同调怪兽不能把控制权变更。」
     if (re.search(r'不能把控制权变更|控制权不能变更', text)
-        and '才能发动' not in text
+        and not has_activation_gate(text)
         and '可以发动' not in text):
         return TC.PASSIVE
     # PASSIVE: 装备中永续效果——「这张卡装备中的场合，[永续效果]」
     # 例：破坏剑-龙破坏之剑(76218313)②「这张卡装备中的场合，对方不能从额外卡组把怪兽特殊召唤」
     # 「装备中」= 永续条件，等价于「只要这张卡装备中」，无触发动作
     if (re.search(r'这张卡装备中', text)
-        and '才能发动' not in text
+        and not has_activation_gate(text)
         and '可以发动' not in text):
         return TC.PASSIVE
     # PASSIVE: 场地型永续种族/属性变更——"场上的「妖精王子」变成魔法师族"等
     # 永续效果，无条件地将场上的指定卡片变为特定种族或属性
     if (re.search(r'场上的[^。，\n]{0,60}变成[^。，\n]{0,20}(?:族|属性)', text)
-        and '才能发动' not in text
+        and not has_activation_gate(text)
         and '可以发动' not in text
         and '回合' not in text):
         return TC.PASSIVE
