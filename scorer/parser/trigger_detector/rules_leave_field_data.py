@@ -1,6 +1,12 @@
 """rules_leave_field_data — _rule_leave_field_events 的只读模式表 (数据/逻辑分离)。"""
 
+import re
+
 from model.card import TriggerCondition as TC
+
+# 离场置换子句（"从场上离开的场合除外/回到卡组"）——去向是结果，不是触发条件
+_LEAVE_REPLACEMENT_RE = re.compile(
+    r'从场上离开的场合(?:除外|从游戏[内外]?除外|送入墓地|送去墓地|加入手卡|回到[^。，\n]{0,8}|返回[^。，\n]{0,8})')
 
 # 事件型触发条件（即使含"才能发动"也是触发，非cost）
 # 注意：_EVENT_TRIGGER_EVENTS 在 _PHASE_EVENTS 之前检查，因为"怪兽的效果·魔法·陷阱卡发动时"等

@@ -8,11 +8,17 @@ from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestr
 
 from ._registry import register_rule, TriggerRule
 from ._activation_gate import has_activation_gate
-from .rules_leave_field_data import _EVENT_TRIGGER_EVENTS, _PHASE_EVENTS, _LEAVE_FIELD_EVENTS
+from .rules_leave_field_data import (
+    _EVENT_TRIGGER_EVENTS, _PHASE_EVENTS, _LEAVE_FIELD_EVENTS, _LEAVE_REPLACEMENT_RE,
+)
 
 
 @register_rule("离场/战斗/交互事件", 11)
 def _rule_leave_field_events(rule, text, card):
+    # 先摘掉离场置换子句（"从场上离开的场合除外"），其去向词不是触发
+    _masked = _LEAVE_REPLACEMENT_RE.sub('', text)
+    _had_replacement = _masked != text
+    text = _masked
     # P??-FIX: 排除"直到…结束阶段时"等持续时间描述——此时"结束阶段时"是
     # 效果持续时长的限定语（如"直到这个回合的结束阶段时"），并非触发时机。
     # 若"结束阶段/准备阶段/战斗阶段/主要阶段"前有"直到/直至/为止"等
@@ -49,7 +55,7 @@ def _rule_leave_field_events(rule, text, card):
     # 若文本含"才能发动"，这是主动效果(IGNITION类)，不是被动触发
     # 事件词(除外/破坏/回到手卡等)即使出现在"才能发动"之前也是cost/条件，不是触发
     # 交给CONDITIONAL_IGNITION规则处理
-    if '才能发动' in text:
+    if has_activation_gate(text):
         return None
 
     # Spell/Trap卡不能作为融合/同调/超量/链接素材——跳过ON_USED_AS_MATERIAL模式
@@ -69,4 +75,9 @@ def _rule_leave_field_events(rule, text, card):
                 if _is_duration_phrase(text, m.group(), m.start()):
                     continue
             return tc
+    # 只剩离场置换子句 → 持续置换效果（如"从场上离开的场合除外"），非触发
+    # 限定：怪兽卡，且残余文本无其他条件/时点线索（否则交给 12/14 号规则判发动型）
+    if _had_replacement and not (card.ctype & (TYPE_SPELL | TYPE_TRAP)):
+        if not re.search(r'时|的场合|阶段|发动', text):
+            return TC.PASSIVE
     return None
