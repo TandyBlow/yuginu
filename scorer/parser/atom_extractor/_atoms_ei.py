@@ -56,7 +56,12 @@ def _extract_atoms_h(atoms, text, card, is_negate, condition_text='', _original_
 
 
 def _extract_atoms_i(atoms, text, card, is_negate, condition_text='', _original_text='', _anaphoric_pos=-1):
-    m = re.search(r'(?:给予|给与|受到|造成)(?:\D*?)(\d+)(?:[分点])?[^。，；\n]{0,4}伤害', text)
+    # 自己/自身受到伤害走 SELF_LP_DAMAGE 负分，不再按"给予伤害"正分计
+    m = re.search(r'(?:给予|给与|造成)(?:\D*?)(\d+)(?:[分点])?[^。，；\n]{0,4}伤害', text)
+    if not m:
+        m = re.search(r'受到(?:\D*?)(\d+)(?:[分点])?[^。，；\n]{0,4}伤害', text)
+        if m and re.search(r'自己|自身', text[max(0, m.start() - 12):m.start()]):
+            m = None  # 自己受伤
     if m:
         damage = int(m.group(1))
         atoms.append(AtomEffect(type="LP_DAMAGE", base_value=0.5, quantity=damage))

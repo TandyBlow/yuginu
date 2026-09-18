@@ -22,8 +22,11 @@ def _extract_misc_offense(atoms: list[AtomEffect], text: str, card,
              and '这张卡' not in text:
             atoms.append(AtomEffect(type='BOUNCE', base_value=1.3, target_owner=TargetOwner.OPPONENT))
 
-    # LP_DAMAGE无具体数值
-    if re.search(r'(?:给与|受到).*?(?:伤害|效果伤害)', text) and not any(
+    # LP_DAMAGE无具体数值（自己/自身受到伤害走 SELF_LP_DAMAGE，不计正分）
+    _lp = re.search(r'(?:给与|受到).*?(?:伤害|效果伤害)', text)
+    if _lp and _lp.group().startswith('受到') and re.search(r'自己|自身', text[max(0, _lp.start() - 12):_lp.start()]):
+        _lp = None  # 自己受伤
+    if _lp and not any(
         a.type in ('LP_DAMAGE', 'LP_DAMAGE_EQUAL_TO_ATK') for a in atoms):
         m = re.search(r'(\d+)', text)
         if m:

@@ -51,7 +51,7 @@ def _extract_atoms_group1(atoms, text, card, original_text, existing, scopes):
                                 data_source_layer='L0_TEXT_EXTRACTABLE'))
     
     # ===== SELF_LP_DAMAGE =====
-    if re.search(r'(?:自己|自身)受到\d+伤害', text) and '给与' not in text[:30]:
+    if re.search(r'(?:自己|自身)[^。，；\n]{0,12}?受到\d+[分点]?的?伤害', text) and '给与' not in text[:30]:
         m = re.search(r'(\d+)伤害', text)
         dmg = int(m.group(1)) if m else 500
         atoms.append(AtomEffect(type='SELF_LP_DAMAGE', base_value=-min(dmg/1000*0.3, 1.5),
