@@ -34,8 +34,7 @@ def _rule_position_change(rule, text, card):
 @register_rule("CONDITIONAL_IGNITION / IGNITION", 12)
 def _rule_conditional_ignition(rule: TriggerRule, text: str, card: Card) -> Optional[TC]:
     has_activation = (
-        '才能发动' in text or
-        '可以发动' in text or
+        has_activation_gate(text) or
         bool(re.search(r'可以.{0,60}(?:特殊召唤|加入手卡|破坏|除外|送去墓地|回到|上升|下降|使用)', text)) or
         '1回合1次' in text or
         re.search(r'1回合.{0,6}1次', text) or
@@ -96,7 +95,7 @@ def _rule_ignition_fallback(rule, text, card):
     "回合/阶段仅排除触发语境（"对方回合""准备阶段时"），
     不排除持续时间描述（"这个回合""战斗阶段中"）。
     """
-    if '才能发动' in text or '可以发动' in text:
+    if has_activation_gate(text):
         return None
     # 时/的场合/攻击宣言/伤害计算 → 明确时机关键词，出现即排除
     # P??-FIX: 只检查第一个句子（主效果句），避免限制从句中的

@@ -6,10 +6,11 @@ from dataclasses import dataclass, field
 from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 
 from ._registry import register_rule, TriggerRule
+from ._activation_gate import has_activation_gate
 
 @register_rule("手坑/从手卡发动", 6)
 def _rule_handtrap(rule, text, card):
-    if re.search(r'(?:从手卡|把这张卡从手卡).{0,10}(?:丢弃|送去墓地).{0,20}才能发动', text):
+    if re.search(r'(?:从手卡|把这张卡从手卡).{0,10}(?:丢弃|送去墓地).{0,20}才能(?:把[^。，\n]{0,12})?发动', text):
         if re.search(r'(?:怪兽效果|魔法|陷阱).{0,5}发动', text) and '之际' in text:
             return TC.ON_ANY
         if '之际' in text and '特殊召唤' in text:
@@ -53,7 +54,7 @@ def _rule_field_archetype_limit(rule, text, card):
     # PXX-FIX: 支持"在自己场上"变体（如"「坏兽」怪兽在自己场上只能有1只表侧表示存在"）
     if re.search(r'「([^」]+)」怪兽在(?:自己)?场上只能有(\d+)只表侧表示存在', text):
         # 若文本同时含「才能发动」(主动效果标记)，则该限制为卡级约束，非效果本身
-        if '才能发动' in text:
+        if has_activation_gate(text):
             return None
         return TC.FIELD_ARCHETYPE_LIMIT
     return None
@@ -65,7 +66,7 @@ def _rule_name_on_field_limit(rule, text, card):
     # PXX-FIX: 支持"「坏兽」怪兽在自己场上只能有"变体（`」`和`在`之间可能有"怪兽"）
     if re.search(r'「([^」]+)」(?:怪兽)?在(?:自己)?场上只能有(\d+)[张只]表侧表示存在', text):
         # 若文本同时含「才能发动」(主动效果标记)，则该限制为卡级约束，非效果本身
-        if '才能发动' in text:
+        if has_activation_gate(text):
             return None
         return TC.NAME_ON_FIELD_LIMIT
     return None

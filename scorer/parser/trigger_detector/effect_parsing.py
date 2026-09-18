@@ -5,7 +5,7 @@ from typing import Optional, Callable
 from dataclasses import dataclass, field
 from model.card import (Card, EffectMeta, TriggerCondition as TC, FrequencyRestriction, TimingWord, TargetType, TriggerConstraint, CompoundTrigger, AlternativeTrigger, TriggerOption, TriggerRelation, ScopeCondition)
 
-from ._activation_gate import has_activation_gate
+from ._activation_gate import CAN_ACTIVATE_RE, has_activation_gate
 
 
 def parse_effect_parts(eff: EffectMeta, text: str):
@@ -16,11 +16,12 @@ def parse_effect_parts(eff: EffectMeta, text: str):
     - 判定流程：先检测"才能发动"定位cost/effect边界 → 若无"才能发动" → 整段视为effect
     - 若有"丢弃"+"那之后/再"+"可以"→检测"可以"前的"才能发动"→若无→整段effect
     """
-    # 规则4: '才能发动'分割
-    if '才能发动' in text:
-        parts = text.split('才能发动', 1)
-        eff.condition_text = parts[0]
-        eff.effect_text = parts[1] if len(parts) > 1 else ''
+    # 规则4: 发动闸门分割（才能发动 / 才能把X发动 / 可以发动）
+    _gate = CAN_ACTIVATE_RE.search(text)
+    if _gate:
+        _head = text[:_gate.start()]
+        eff.condition_text = _head
+        eff.effect_text = text[_gate.end():]
         # P??-FIX: 排除尾随时点限制句误切——「这个效果在对方回合才能发动」等句式中
         # 「才能发动」不是cost/effect边界，而是整个效果的发动时点限制。
         # 特征：effect_text为空或仅剩标点（句号/逗号），说明真实效果在split前已描述完毕。
@@ -37,8 +38,8 @@ def parse_effect_parts(eff: EffectMeta, text: str):
             # P??-FIX: Strip leading punctuation from effect_text after "才能发动" split
             # e.g. "才能发动。场上最多3张卡回到手卡" → effect_text becomes "场上最多3张卡回到手卡"
             eff.effect_text = re.sub(r'^[。，、；：.．,;:\s]+', '', eff.effect_text)
-        if '把' in parts[0] and re.search(r'(?:送去墓地|解放|除外|丢弃|回到手卡|取除)', parts[0]):
-            eff.cost_text = parts[0]
+        if '把' in _head and re.search(r'(?:送去墓地|解放|除外|丢弃|回到手卡|取除)', _head):
+            eff.cost_text = _head
         if '那之后' in eff.effect_text and '可以' in eff.effect_text:
             # §2.6规则5a/规则10: "那之后，可以"——后段可选效果拆分
             parts = re.split(r'那之后[,，]可以', eff.effect_text, maxsplit=1)
