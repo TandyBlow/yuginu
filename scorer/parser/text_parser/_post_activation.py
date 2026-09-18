@@ -14,7 +14,7 @@ from model.card import (
 )
 T = TriggerCondition  # shorthand
 
-def _extract_activation_source(text: str, eff: EffectMeta) -> ActivationSource:
+def _extract_activation_source(text: str, eff: EffectMeta) -> Optional[ActivationSource]:
 
     """从效果文本推断效果发动源位置
 
@@ -92,8 +92,8 @@ def _extract_activation_source(text: str, eff: EffectMeta) -> ActivationSource:
 
         return ActivationSource.HAND
 
-    # 规则11: 默认回退 → FIELD
+    # 规则11: 无依据时返回 None（不发 ACTIVATION_SOURCE 原子）
 
-    return ActivationSource.FIELD
+    return None
 
 # ===== 卡名级频率声明前导句提取（§2.6） =====

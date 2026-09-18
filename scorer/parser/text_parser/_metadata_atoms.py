@@ -7,7 +7,7 @@
 
 import re
 
-from model.card import AtomEffect, EffectMeta, TriggerCondition
+from model.card import AtomEffect, EffectMeta, TriggerCondition, SummonOrigin
 
 from ._semantic_atoms import detect_semantic_atoms
 from ._cond_atoms import GY_CONTENT_ANY_RE
@@ -104,7 +104,8 @@ def build_metadata_atoms(eff: EffectMeta, card=None) -> list[AtomEffect]:
         a("COSTS", eff.costs)
     for lock in eff.self_lock:
         a("SELF_LOCK", lock)
-    if not _is_default(eff.summon_origin_requirement):
+    # ANY=无要求（消费端默认），原文没写来源时不发原子
+    if eff.summon_origin_requirement not in (None, SummonOrigin.ANY):
         a("SUMMON_ORIGIN_REQUIREMENT", eff.summon_origin_requirement)
     if not _is_default(eff.summon_material_condition):
         a("SUMMON_MATERIAL_CONDITION", eff.summon_material_condition)
