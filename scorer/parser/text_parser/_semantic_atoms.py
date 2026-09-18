@@ -269,8 +269,14 @@ def detect_link_conditioned_protection(eff, card):
 
 
 def detect_conditional_protection(eff, card):
-    """条件性保护脆弱性（mat/vul_phaseC P29-GAP-4 同款 pat1-4 elif 优先级；pat5 trigger_constraint 留消费端）。"""
+    """条件性保护脆弱性（mat/vul_phaseC P29-GAP-4 同款 pat1-4 elif 优先级；pat5 trigger_constraint 留消费端）。
+
+    2026-09-18: 先要求同段确有自身保护语义——否则"怪兽存在的场合"这类发动条件会误标保护脆弱性。
+    只认自身保护措辞（不受/不会被/不能成为对象…），"把对方效果无效化"不算。
+    """
     _t = (eff.condition_text or '') + (eff.effect_text or '')
+    if not re.search(r'不受|不会?被|不会?成为|不能成为|不能把|作为[^。，\n]{0,10}代替|为对象[^。]{0,20}无效', _t):
+        return None
     if '有「' in _t and '」装备' in _t:
         return "CONDITIONAL_PROTECTION", {'fragility': 0.65, 'pattern': 'equip'}
     if '指示物' in _t and any(kw in _t for kw in ['有', '放置', '搭载']):
