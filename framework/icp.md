@@ -3137,7 +3137,7 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 
 #### 3.2.2 负收益原子（费用与自我惩罚）
 
-> **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_cost.py`，P52-ARCH-5）**：下表为代码枚举全部成员（44），语义取自代码注释；「留白」= 框架正文尚无该成员设计定义值，属 Phase B 待补。
+> **code_gen_ident 全量目录（Phase B 对齐代码 `scorer/model/card/_enums_cost.py`，P52-ARCH-5）**：下表为代码枚举全部成员（45），语义取自代码注释；「留白」= 框架正文尚无该成员设计定义值，属 Phase B 待补。
 
 | code_gen_ident | 语义（代码注释） | 定义状态 |
 |----------------|------------------|----------|
@@ -3185,6 +3185,7 @@ ATTACH_AS_XYZ_MATERIAL 的价值本质是**资源形态转换**：
 | COST_SKIP_MAIN_PHASE |  | 见正文 |
 | COST_SKIP_BATTLE_PHASE |  | 见正文 |
 | COST_END_BATTLE_PHASE |  | 见正文 |
+| COST_REVEAL_WITH_ATTRIBUTE | 把手的X属性怪兽给对方观看（如征服斗魂 蛟龙②） | 见正文（eaec103 提取，ICP 侧代价因子恒 1.0，见 _effect_icp_chain.COST_MULT） |
 
 ##### O. 费用（COST）
 
