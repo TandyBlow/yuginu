@@ -115,6 +115,11 @@ def adjust_ignore_summon_cond_bonus(atom: AtomEffect, current_base: float, deck:
         return current_base * 1.15
 
 
+def _body_compressed(card: Card) -> float:
+    """身板压缩 [0,2]：纯攻防归一化（2026-08-16 用户模型），无 level 基线。"""
+    return clamp((lookup_norm(ATK_NORM, card.catk) + lookup_norm(DEF_NORM, card.def_value)) / 5.0, 0.0, 2.0)
+
+
 def dynamic_body_baseline(card: Card) -> float:
     """动态身板基线（§3.4.4 P38新增·I1修复）
     反映卡在场上作为一个怪兽身体的基础存在价值。

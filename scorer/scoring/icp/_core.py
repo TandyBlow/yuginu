@@ -1,6 +1,10 @@
 from model.card import get_trigger_condition
 
-"""_core — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
+"""_core — calculate_icp 顶层：effect_id 切换效果的原子链循环。
+
+2026-08-16 用户链模型：逐效果按原子顺序读算链分，effect_id 变化切下一个效果；
+身板压缩 [0,2]；去掉 ×0.6 缩放（ICP_SCALE_FACTOR=1.0）。
+"""
 
 import math
 
@@ -13,16 +17,16 @@ from model.card import (
     iter_effect_groups, iter_effect_groups_full,
 
 )
-from database.card_db import TYPE_PENDULUM
 from probability_tables import (
-    ICP_SCALE_FACTOR, FIELD_STATE_CONSTRAINT_PENALTIES,
+    FIELD_STATE_CONSTRAINT_PENALTIES,
 )
 from utils import clamp
+from model.card._effect_access import _action_only
 
 
 from ._effect_icp_core import calculate_effect_icp
 from ._named_scope import effect_named_card_available
-from ._body_stats import _calculate_battle_stat_icp, dynamic_body_baseline
+from ._body_stats import _body_compressed
 from ._cost_as_effect_detect import _detect_cost_as_effect
 from ._shared_resource import _shared_resource_penalty
 from ._restriction import (_resource_conversion_bonus, _cross_effect_constraint_penalty)
@@ -44,9 +48,23 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     total = 0.0
 
     _eff_icp_cache: List[Tuple[List, List, float]] = []
-    for _, full, atoms in iter_effect_groups_full(card, ROW_MAIN):
-        eff_value = calculate_effect_icp(full, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
-        _eff_icp_cache.append((full, atoms, eff_value))
+    # 逐效果链：按 effect_id 变化切下一个效果（主效果行 + 灵摆行）
+    for row_idx in (ROW_MAIN, ROW_PENDULUM):
+        row = card.ceffects[row_idx]
+        if not row:
+            continue
+        start = 0
+        cur_id = row[0].effect_id
+        for i, a in enumerate(row):
+            if a.effect_id != cur_id:
+                _slice = row[start:i]
+                atoms = _action_only(_slice)
+                _eff_icp_cache.append((_slice, atoms, calculate_effect_icp(_slice, atoms, card, deck) * effect_named_card_available(atoms, card, deck)))
+                cur_id = a.effect_id
+                start = i
+        _slice = row[start:]
+        atoms = _action_only(_slice)
+        _eff_icp_cache.append((_slice, atoms, calculate_effect_icp(_slice, atoms, card, deck) * effect_named_card_available(atoms, card, deck)))
 
     # 统一互斥组聚合：组内 sum×1/√n（n≥2），n=1 不打折。其余正常求和。
     _me_groups: Dict[tuple, List[float]] = {}
@@ -64,15 +82,9 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
         else:
             total += values[0]
 
-    # === P57-ARCH-1: 灵摆效果独立解析和计分 ===
-    # 2026-08-13 迁移：排除列表删除（同主效果行，见上方注释）。
-    for _, full, atoms in iter_effect_groups_full(card, ROW_PENDULUM):
-        eff_value = calculate_effect_icp(full, atoms, card, deck) * effect_named_card_available(atoms, card, deck)
-        total += eff_value
-
-    # 所有怪兽添加身板价值（身体存在基线 + 战斗数值）
+    # 所有怪兽添加身板价值（压缩 [0,2]，纯攻防归一化）
     if card.ctype & TYPE_MONSTER:
-        total += dynamic_body_baseline(card) + _calculate_battle_stat_icp(card)
+        total += _body_compressed(card)
 
     # 共享资源池竞争惩罚（§3.4 ISSUE-1）
     total -= _shared_resource_penalty(card)
@@ -166,5 +178,5 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     _detect_cost_as_effect(card, deck)
     apply_cost_as_effect_modifications(card, deck)
 
-    icp = clamp(total * ICP_SCALE_FACTOR, 0, 10)
+    icp = clamp(total, 0, 10)  # ICP_SCALE_FACTOR=1.0（已去缩放）
     return round(icp, 1)

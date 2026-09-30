@@ -15,7 +15,7 @@ def _extract_atoms_a(atoms, text, card, is_negate, condition_text='', _original_
             pass
         else:
             draw_type = "DRAW_PURE"
-            base_val = 2.0
+            base_val = 2.5  # 2026-08-16 用户：抽卡动作价值 2.5
             if re.search(r'抽.*后.*(?:丢弃|舍弃)', text):
                 draw_type = "DRAW_THEN_DISCARD"; base_val = 1.2
             elif re.search(r'抽.*后.*(?:回到|返回)卡组', text):
@@ -25,7 +25,7 @@ def _extract_atoms_a(atoms, text, card, is_negate, condition_text='', _original_
             elif re.search(r'抽.*(?:展示|给双方确认)', text):
                 draw_type = "DRAW_THEN_REVEAL"; base_val = 1.5
             elif re.search(r'(?:每次|每回合|准备阶段).*抽', text):
-                draw_type = "DRAW_PER_TURN"; base_val = 1.8
+                draw_type = "DRAW_PER_TURN"; base_val = 2.5  # 2026-08-16 用户：抽卡动作价值 2.5
             max_m = re.search(r'最多(\d+)张', text)
             if max_m:
                 max_q = int(max_m.group(1)); qty = max(max_q // 2, 1)
@@ -37,12 +37,12 @@ def _extract_atoms_a(atoms, text, card, is_negate, condition_text='', _original_
     if not m and not is_negate:
         if re.search(r'抽.{0,15}数目.{0,5}卡', text):
             scopes = extract_scope(text, card)
-            atoms.append(AtomEffect(type='DRAW_PURE', base_value=2.0, quantity=3, scopes_groups=scopes))
+            atoms.append(AtomEffect(type='DRAW_PURE', base_value=2.5, quantity=3, scopes_groups=scopes))
     # A2b. 抽卡数量参照型
     if not m and not is_negate:
         if re.search(r'抽出[^。]{0,60}(?:数量|数目)', text):
             scopes = extract_scope(text, card)
-            atoms.append(AtomEffect(type='DRAW_PURE', base_value=2.0, quantity=2, scopes_groups=scopes))
+            atoms.append(AtomEffect(type='DRAW_PURE', base_value=2.5, quantity=2, scopes_groups=scopes))
     # A3. 抽卡阶段通常抽卡修改
     if not m and not is_negate:
         m2 = re.search(r'抽卡阶段的?通常抽卡变[成]?(\d+)张', text)
@@ -50,7 +50,7 @@ def _extract_atoms_a(atoms, text, card, is_negate, condition_text='', _original_
             extra_qty = int(m2.group(1)) - 1
             if extra_qty > 0:
                 scopes = extract_scope(text, card)
-                atoms.append(AtomEffect(type='DRAW_PER_TURN', base_value=1.8, quantity=extra_qty, scopes_groups=scopes))
+                atoms.append(AtomEffect(type='DRAW_PER_TURN', base_value=2.5, quantity=extra_qty, scopes_groups=scopes))
 
 
 def _extract_atoms_b(atoms, text, card, is_negate, condition_text='', _original_text='', _anaphoric_pos=-1):

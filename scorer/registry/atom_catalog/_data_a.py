@@ -5,15 +5,15 @@ from ._spec import AtomSpec
 
 _CATALOG_A: dict[str, AtomSpec] = {
     # ── 抽卡 / 检索 ──
-    "DRAW_PURE":             AtomSpec("DRAW_PURE", 2.0, "draw", ["ON_DRAW"]),
+    "DRAW_PURE":             AtomSpec("DRAW_PURE", 2.5, "draw", ["ON_DRAW"]),
     "DRAW_AND_REVEAL":       AtomSpec("DRAW_AND_REVEAL", 1.5, "draw", ["ON_DRAW"]),
     "DRAW_THEN_REVEAL":      AtomSpec("DRAW_THEN_REVEAL", 1.5, "draw", ["ON_DRAW"]),  # §3.2.1: 抽卡后展示
     "DRAW_THEN_DISCARD":     AtomSpec("DRAW_THEN_DISCARD", 1.2, "draw", ["ON_DRAW"]),
     "DRAW_THEN_RETURN":      AtomSpec("DRAW_THEN_RETURN", 0.8, "draw", ["ON_DRAW"]),  # §3.2.1: 抽卡后返回
     "DRAW_THEN_BANISH":      AtomSpec("DRAW_THEN_BANISH", 0.9, "draw", ["ON_DRAW"]),  # §3.2.1: 抽卡后除外
     "DRAW_UNTIL":            AtomSpec("DRAW_UNTIL", 1.2, "draw", ["ON_DRAW"]),
-    "PER_TURN_DRAW":         AtomSpec("PER_TURN_DRAW", 1.8, "draw", ["ON_DRAW"]),
-    "DRAW_PER_TURN":         AtomSpec("DRAW_PER_TURN", 1.8, "draw", ["ON_DRAW"]),    # §3.2.1: 每回合抽卡
+    "PER_TURN_DRAW":         AtomSpec("PER_TURN_DRAW", 2.5, "draw", ["ON_DRAW"]),
+    "DRAW_PER_TURN":         AtomSpec("DRAW_PER_TURN", 2.5, "draw", ["ON_DRAW"]),    # §3.2.1: 每回合抽卡
     "TRIGGER_DRAW":          AtomSpec("TRIGGER_DRAW", 0.8, "draw", ["ON_DRAW"]),
     "OPPONENT_DRAW":         AtomSpec("OPPONENT_DRAW", -0.3, "draw", []),
     "BOTH_DRAW":             AtomSpec("BOTH_DRAW", 0.5, "draw", ["ON_DRAW"]),

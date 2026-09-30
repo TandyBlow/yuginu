@@ -32,7 +32,7 @@ _CATALOG_B: dict[str, AtomSpec] = {
     "NEGATE_ACTIVATION":           AtomSpec("NEGATE_ACTIVATION", 3.0, "negate", []),
     "NEGATE_ACTIVATION_AND_DESTROY": AtomSpec("NEGATE_ACTIVATION_AND_DESTROY", 4.0, "negate", []),
     "NEGATE_EFFECT_UNTIL_END":       AtomSpec("NEGATE_EFFECT_UNTIL_END", 2.5, "negate", []),
-    "NEGATE_EFFECT":                AtomSpec("NEGATE_EFFECT", 3.0, "negate", []),
+    "NEGATE_EFFECT":                AtomSpec("NEGATE_EFFECT", 4.0, "negate", []),
     "NEGATE_EFFECT_WHILE_FIELD":    AtomSpec("NEGATE_EFFECT_WHILE_FIELD", 3.0, "negate", []),
     "NEGATE_SUMMON":                AtomSpec("NEGATE_SUMMON", 3.5, "negate", ["ON_SPECIAL_SUMMON_ATTEMPT"]),
     "NEGATE_ATTACK":                AtomSpec("NEGATE_ATTACK", 1.5, "negate", []),

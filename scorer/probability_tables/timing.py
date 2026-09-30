@@ -4,16 +4,16 @@ from registry.atom_catalog import ATOM_BASE_VALUES as _CATALOG_BASE_VALUES, ATOM
 from utils import clamp, lookup_norm, estimate_variable_cost as _estimate_variable_cost
 
 TIMING_WORD: dict[str, float] = {
-    "IF": 1.0, "WHEN": 0.85, "AT_THE_MOMENT_OF": 1.0,
+    "IF": 1.0, "WHEN": 0.5, "AT_THE_MOMENT_OF": 0.5,
 }
 
 
 def get_timing_word_multiplier(timing_word: str) -> float:
     """
-    P42-CR-2修正：
+    2026-08-16 用户链模型：
     - IF（场合）：×1.0（不卡时点）
-    - WHEN（时）：×0.85（可能miss timing）
-    - AT_THE_MOMENT_OF（之际）：×1.0（不会miss timing，"之际"窗口窄度已由timing_window单独建模）
+    - WHEN（时）：×0.5（miss timing 风险）
+    - AT_THE_MOMENT_OF（之际）：×0.5（时点窄）
     """
     return TIMING_WORD.get(timing_word, 1.0)
 

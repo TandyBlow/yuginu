@@ -11,7 +11,7 @@ WEIGHTS_WITHOUT_OPPONENT = [0.235, 0.294, 0.353, 0, 0.118]
 # ===== timing_word 乘数 =====
 
 
-ICP_SCALE_FACTOR = 0.6
+ICP_SCALE_FACTOR = 1.0
 
 # §9.6: 同名卡1回合1次 expected uses — 已迁至 utils.py
 from utils import expected_uses_per_turn, resolve_unknown_atk  # noqa: F401 — 后向兼容

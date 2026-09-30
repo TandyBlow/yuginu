@@ -1,43 +1,64 @@
-"""_effect_icp_core — 由 icp.py 拆出(含 calculate_effect_icp 手术产物)"""
+"""_effect_icp_core — 效果链：按原子顺序读，规则循环。
 
-import math
+2026-08-16 用户链模型：
+    effect_icp = 频率 × 条件因子 × 时机词 × 代价 × 入连锁 × 动作权重和 + 加法尾件
+动作原子 = category 非 effect_meta/trigger/frequency/declaration 且有 base_value 的原子。
+"""
 
-from typing import List, Optional
+from model.card import meta_value
+from probability_tables import ATOM_BASE_VALUES
 
-from model.card import (
-    Card, FrequencyRestriction, meta_value,
+from ._effect_icp_cond import _condition_factor
+from ._effect_icp_chain import (
+    _freq_atom_value, _freq_default, _cost_value, _chain_mult, _timing_word_value,
 )
-
-
-from ._effect_icp_mult import _compute_effect_multipliers
-from ._effect_icp_atoms import _accumulate_atoms_icp
 from ._effect_icp_group import _accumulate_conditional_group_icp
-from ._effect_icp_post import (_accumulate_conditional_amplification_icp, _apply_effect_level_finalizers)
+from ._effect_icp_post import _accumulate_conditional_amplification_icp, _apply_effect_level_finalizers
 
-def calculate_effect_icp(full: List, atoms: List, card: Card, deck: Optional[List[Card]] = None) -> float:
-    """计算单个效果的ICP贡献（公开接口，eff.py 复用）。full=全原子含元数据，atoms=动作原子。"""
-    total = 0.0
-    (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
-     self_select_discount, opponent_self_select) = _compute_effect_multipliers(full, atoms, card)
+# 非动作原子类别（元数据/触发/频率/声明）
+_NON_ACTION_CATEGORIES = frozenset({'effect_meta', 'trigger', 'frequency', 'declaration'})
+
+
+def calculate_effect_icp(full, atoms, card, deck=None):
+    freq = 1.0
+    cond = 1.0
+    tword = 1.0
+    cost = 1.0
+    action_sum = 0.0
+    global_mult = 1.0  # ADD_GLOBAL_EFFECT：全局/永续效果动作无次数限制 ×2
+    has_freq = False
+    for a in full:
+        t = a.type
+        if t == 'FREQUENCY_RESTRICTION':
+            has_freq = True
+            freq = _freq_atom_value(a)
+        elif a.category == 'trigger':
+            cond = _condition_factor(a)
+        elif t == 'TIMING_WORD':
+            tword = _timing_word_value(a)
+        elif t == 'COSTS':
+            cost = _cost_value(a)
+        elif t == 'ADD_GLOBAL_EFFECT':
+            global_mult = 2.0  # 完整效果：无次数限制 ×2（增殖的G 全局抽卡）
+        elif t == 'MANDATORY':
+            pass  # 选发/必发 ×1
+        elif a.is_multiplier:
+            continue
+        elif a.category in _NON_ACTION_CATEGORIES:
+            continue  # 其余元数据原子（SPELL_SPEED/ACTIVATION_SOURCE/...）不参与
+        else:
+            base = a.base_value
+            if base == 0.0 and t in ATOM_BASE_VALUES:
+                base = ATOM_BASE_VALUES[t]
+            if base != 0.0:
+                action_sum += base
+    if not has_freq:
+        freq = _freq_default(full)
+    chain = _chain_mult(full)
+    total = freq * cond * tword * cost * chain * (action_sum * global_mult)
+    # 条件组/放大（加法项，乘数用新链值）
+    mults = (freq, 1.0, 1.0, tword, 1.0, 1.0, 0)
     if meta_value(full, 'CONDITIONAL_GROUPS', None):
-        total += _accumulate_conditional_group_icp(
-            full, card, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
-                         self_select_discount, opponent_self_select))
-    else:
-        _atoms_total, _ = _accumulate_atoms_icp(
-            full, atoms, card, deck, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult,
-                                      self_select_discount, opponent_self_select))
-        total += _atoms_total
-    # P45/2026-08-12: effect内原子级互斥聚合——仅当效果非互斥组子效果（无shared_effect_ids）
-    # 且含 CHOOSE_ONE_PER_TURN 频率 + 多选项原子时生效。子效果的互斥聚合由 calculate_icp
-    # 按 shared_effect_ids 统一处理。组内 sum×1/√n（n=选项原子数）。
-    _me_atoms = [a for a in atoms if not a.is_multiplier]
-    if (any(a.declaration_payload == FrequencyRestriction.CHOOSE_ONE_PER_TURN
-            for a in atoms if a.type == "FREQUENCY_RESTRICTION")
-            and len(_me_atoms) > 1
-            and not any(a.shared_effect_ids for a in atoms if a.type == "FREQUENCY_RESTRICTION")):
-        total = _atoms_total / math.sqrt(len(_me_atoms))
-    total += _accumulate_conditional_amplification_icp(
-        full, card, (freq_mult, timing_mult, speed_mult, tword_mult, mandatory_mult))
-    # cost 已移出 ICP (归 EFF 分子 + ACC availability), 见 framework/decisions.md
+        total += _accumulate_conditional_group_icp(full, card, mults)
+    total += _accumulate_conditional_amplification_icp(full, card, mults[:5])
     return _apply_effect_level_finalizers(full, atoms, card, total)
