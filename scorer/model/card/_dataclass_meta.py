@@ -77,6 +77,10 @@ class EffectMeta:
     _content_filters: list[dict] = field(default_factory=list, init=False, repr=False)
     _player_side: str = field(default="ANY", init=False, repr=False)
     _condition_exclusions: list[str] = field(default_factory=list, init=False, repr=False)
+    # 2026-08-16 阶段B+: 条件轴值（_effect_enhance 填，fold 进 TriggerDecl；打分链读原子）
+    _event_value: float = field(default=1.0, init=False, repr=False)
+    _constraint_value: float = field(default=1.0, init=False, repr=False)
+    _player_value: float = field(default=1.0, init=False, repr=False)
     # 2026-08-15 Step A: 文本启发式 TriggerDecl 字段的解析期私有槽（finalize 折叠进 payload）
     _on_destroyed_combine_effect_battle: bool = field(default=False, init=False, repr=False)
     _float_leave_key: str = field(default="", init=False, repr=False)

@@ -38,6 +38,7 @@ def _extract_content_filters(cdesc: str) -> list[dict]:
             f['action'] = 'DESTROY'
         else:
             f['action'] = 'OTHER'
+        f['value'] = 0.5  # 阶段B+: 内容轴项值（打分链读原子，非写死）
         filters.append(f)
     return filters
 
@@ -153,7 +154,7 @@ def _apply_effect_enhancements(eff: EffectMeta, card: Card, text: str, eid: int)
         if re.search(r'(?:怪兽(?:的)?效果|怪兽效果|效果怪兽)', text):
             _types.append('MONSTER')
         if _types:
-            eff._response_target_types = list(dict.fromkeys(_types))
+            eff._response_target_types = [{'type': t, 'value': 0.5} for t in dict.fromkeys(_types)]
         # 内容约束：条件引用"以下"bullet（触发规格）时从 cdesc 恢复被剥离的 ●子弹
         if card is not None and ('包含以下' in text or '以下其中' in text):
             _cf = _extract_content_filters(card.cdesc or '')
@@ -177,4 +178,9 @@ def _apply_effect_enhancements(eff: EffectMeta, card: Card, text: str, eid: int)
         if len(text.strip()) <= 15:
             return None
 
+    # 2026-08-16 阶段B+: 条件轴值附着（打分链读 trigger 原子 payload，值来自原子）
+    from ._condition_values import EVENT_VALUES, CONSTRAINT_VALUES, PLAYER_VALUES
+    eff._event_value = EVENT_VALUES.get(eff._trigger_condition.name if eff._trigger_condition else '', 1.0)
+    eff._constraint_value = CONSTRAINT_VALUES.get(eff._trigger_constraint.constraint_type, 1.0) if eff._trigger_constraint else 1.0
+    eff._player_value = PLAYER_VALUES.get(eff._player_side or 'ANY', 1.0)
     return eff

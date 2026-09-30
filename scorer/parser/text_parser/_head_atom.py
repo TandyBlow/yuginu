@@ -35,6 +35,10 @@ def _build_trigger_atom(eff: EffectMeta) -> AtomEffect:
             content_filters=eff._content_filters,
             player_side=eff._player_side,
             condition_exclusions=eff._condition_exclusions,
+            # 阶段B+: 条件轴值
+            event_value=eff._event_value,
+            constraint_value=eff._constraint_value,
+            player_value=eff._player_value,
         ),
     )
 

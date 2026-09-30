@@ -55,3 +55,7 @@ class TriggerDecl:
     content_filters: list[dict] = field(default_factory=list)       # [{'action':'SEARCH','source':'DECK','dest':'HAND'},...] 被响应效果的内容约束
     player_side: str = "ANY"                          # ANY/OPPONENT/SELF 响应哪方玩家（灰流丽=ANY 可无效自己·对方）
     condition_exclusions: list[str] = field(default_factory=list)   # ['DRAW_PHASE'] 条件排除（如"抽卡阶段以外"）
+    # 2026-08-16 阶段B+: 条件轴值（parser 附；打分链条件因子=事件×约束×玩家×Σ卡型×Σ内容）
+    event_value: float = 1.0      # 触发事件轴值
+    constraint_value: float = 1.0 # 触发约束轴值（无约束=1.0）
+    player_value: float = 1.0     # 玩家侧轴值
