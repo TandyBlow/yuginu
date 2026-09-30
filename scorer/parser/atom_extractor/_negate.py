@@ -18,7 +18,10 @@ def _extract_negate(atoms: list[AtomEffect], text: str, card: Card, trigger_cond
     """
     if trigger_condition in (TriggerCondition.PASSIVE, TriggerCondition.PASSIVE_SUBSTITUTE,
                              TriggerCondition.PENDULUM_SCALE_PASSIVE):
-        return
+        # 全池审计#7: PASSIVE 下"效果无效化"持续擦应放行（NEGATE_EFFECT_WHILE_FIELD），
+        # 仍挡"不能发动"预防（→LOCK）与"不会被...无效化"保护。
+        if not (re.search(r'无效化', text) and '不会被' not in text):
+            return
     if re.search(r'(?:只要|若).{0,40}(?:存在|限)', text) and '才能发动' not in text and '的场合' not in text:
         # 持续无效效果（含无效化等关键词）不应跳过
         if not re.search(r'无效(?:化)?|不能发动', text):
@@ -53,15 +56,29 @@ def _extract_negate(atoms: list[AtomEffect], text: str, card: Card, trigger_cond
 
     # P??-FIX: Negation with 无效 but without 发动 (e.g., "效果直到回合结束时无效")
     if not any(a.type and a.type.startswith("NEGATE") for a in atoms):
-        if re.search(r'效果.{0,60}无效', text) and '发动' not in text and '不会被' not in text and not re.search(r'不能.{0,10}无效', text):
+        if re.search(r'效果.{0,60}无效(?!化)', text) and '发动' not in text and '不会被' not in text and not re.search(r'不能.{0,10}无效', text):
             atoms.append(AtomEffect(type="NEGATE_EFFECT_UNTIL_END", base_value=2.5, scopes_groups=scopes))
 
     # P??-FIX: Fallback for continuous negation without "发动" keyword
     # e.g., "装备怪兽的效果无效化" (equipped monster's effects negated)
     # 2026-08-16: 持续无效=擦→NEGATE_EFFECT_WHILE_FIELD（区分于康 NEGATE_EFFECT）
+    # 2026-09-18: 带时限关键词（"直到回合结束时"）→ 有时限擦，不判 WHILE_FIELD
+    _DURATION_KW = [
+        r'直到回合结束时', r'这个回合中', r'直到结束阶段', r'直到回合结束',
+        r'只要.{0,10}(?:存在|在场)', r'在.{0,10}期间', r'暂时',
+        r'这个回合', r'直到下个回合', r'直到战斗阶段结束时',
+    ]
+    has_dur = any(re.search(kw, text) for kw in _DURATION_KW)
+    # 时限类（直到回合结束…）才是 UNTIL_END；"只要…存在"是 WHILE_FIELD 语义
+    _TIME_LIMIT_KW = (r'直到回合结束时', r'这个回合中', r'直到结束阶段', r'直到回合结束',
+                      r'暂时', r'直到下个回合', r'直到战斗阶段结束时')
+    has_time_limit = any(re.search(kw, text) for kw in _TIME_LIMIT_KW)
     if not any(a.type and a.type.startswith("NEGATE") for a in atoms):
         if re.search(r'无效化', text) and '发动' not in text and '不会被' not in text:
-            atoms.append(AtomEffect(type="NEGATE_EFFECT_WHILE_FIELD", base_value=3.0, scopes_groups=scopes))
+            if has_time_limit:
+                atoms.append(AtomEffect(type="NEGATE_EFFECT_UNTIL_END", base_value=2.5, scopes_groups=scopes))
+            else:
+                atoms.append(AtomEffect(type="NEGATE_EFFECT_WHILE_FIELD", base_value=3.0, scopes_groups=scopes))
 
     # NEGATE_ATTACK: 攻击无效（如"把那只怪兽的攻击无效"）/ 战斗无效（如"把那次战斗无效"）
     # 匹配无"发动"关键词的攻击无效效果（"发动"在trigger condition中，不在effect_text中）
@@ -72,16 +89,10 @@ def _extract_negate(atoms: list[AtomEffect], text: str, card: Card, trigger_cond
 
     # P33-G6: Duration auto-inference — 无持续时间关键词的有时限擦提升为康（单次效果无效）
     # 2026-08-16: NEGATE_EFFECT_UNTIL_END（有时限擦）→ NEGATE_EFFECT（康）
-    _DURATION_KW = [
-        r'直到回合结束时', r'这个回合中', r'直到结束阶段', r'直到回合结束',
-        r'只要.{0,10}(?:存在|在场)', r'在.{0,10}期间', r'暂时',
-        r'这个回合', r'直到下个回合', r'直到战斗阶段结束时',
-    ]
-    has_dur = any(re.search(kw, text) for kw in _DURATION_KW)
     for atom in atoms:
         if atom.type == "NEGATE_EFFECT_UNTIL_END" and not has_dur:
             atom.type = "NEGATE_EFFECT"
-            atom.base_value = 3.0
+            atom.base_value = 4.0  # 2026-08-16 用户链模型：无效1次效果 ×4
     
     # P45-GAP-NEGLOC: negate_source_location推断
     for atom in atoms:
