@@ -41,8 +41,12 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
             # 当效果使卡自身除外时（如"发动后这张卡除外"、"这张卡从场上离开的场合除外"），
             # 创建BANISH_SELF原子用于ICP频率封顶（×1.0）。
             # 排除相互除外（和对方卡一起除外），此时BANISH_SELF是代价而非纯负面。
-            if (re.search(r'(?:这张卡|此卡|(?:选择|选)的?|那只|那些|那张|自己(?:的)?(?:墓地|场上|手卡|卡组)).{0,40}除外', text)
-                    and '才能发动' not in text.split('除外', 1)[0]):
+            # 2026-09-30 全池审计: 除外紧跟"的/数量"是回指修饰语（"除外的那只怪兽"
+            # "除外数量的数值"——回指cost剥除后的除外动作），非动作本身，跳过。
+            _m_selfbanish = re.search(r'(?:这张卡|此卡|(?:选择|选)的?|那只|那些|那张|自己(?:的)?(?:墓地|场上|手卡|卡组)).{0,40}除外', text)
+            if (_m_selfbanish
+                    and '才能发动' not in text.split('除外', 1)[0]
+                    and not re.match(r'(?:的|数量)', text[_m_selfbanish.end():_m_selfbanish.end() + 2])):
                 _is_mutual_banish = bool(
                     re.search(r'(?:对方|对手)', text)
                     and re.search(r'[和与].{0,15}(?:这张卡|此卡).{0,30}除外', text)
@@ -175,7 +179,12 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
     # P??-FIX: mutual bounce -- when both opponent's card and this card are returned to hand
     # in the same clause (connected by a conjunction), the self-return is part of the removal,
     # not an additional penalty. Skip SELF_RETURN_TO_HAND in this case.
-    if re.search(r'(?:这张卡|此卡).{0,10}(?:回到持有者手卡|返回手卡|回到手卡)', text) and '才能发动' not in text:
+    # 2026-09-30 全池审计: 间隔以"怪兽"结尾=回手主语是那只怪兽而非自身
+    # （幻影壁"向这张卡攻击的怪兽回到持有者手卡"曾误发 SELF_RETURN_TO_HAND(-2.5)
+    # 抵死 BOUNCE(+1.3) → ICP 归零）。
+    _m_selfret = re.search(r'(?:这张卡|此卡)([^。，\n]{0,10}?)(?:回到持有者手卡|返回手卡|回到手卡)', text)
+    if (_m_selfret and not _m_selfret.group(1).endswith('怪兽')
+            and '才能发动' not in text):
         _is_mutual_bounce = bool(
             re.search(r'(?:对方|对手)', text)
             and re.search(r'(?:[和与]).{0,15}(?:这张卡|此卡).{0,15}(?:回到持有者手卡|返回手卡|回到手卡)', text)
