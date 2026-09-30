@@ -15,7 +15,7 @@ def extract_locks(text: str) -> list[Lock]:
     P18: duration + timing 双维度提取
     """
     locks = []
-    
+
     # P54-FIX-8: "对方不能..."→对方行为的封锁(正面效果)，非自肃
     # 使用§4.3.0.3 detect_lock_subject增强检测
     # spec §4.3.0.3 使用规则：
@@ -23,14 +23,19 @@ def extract_locks(text: str) -> list[Lock]:
     #   subject=SELF     → 自肃，按§4.3常规流程处理
     lock_subject = detect_lock_subject(text)
     if lock_subject == 'OPPONENT':
-        # 正面LOCK原子（非自肃）→ 归类为LOCK_POSITIVE
-        lock_type = classifiy_opponent_lock(text)
-        # 作为Lock返回（scope=OPPONENT_ONLY标记对手向封锁）
-        # 注：此Lock被标记为对手向，ICP扣分循环中会跳过
-        dur, timing = _parse_duration_and_timing(text)
-        locks.append(Lock(lock_type=lock_type, lock_value='',
-                          duration=dur, timing=timing, scope='OPPONENT_ONLY'))
-        return locks
+        # bug4: 仅当"对方"紧邻封锁动词时才判对方封锁——"给与对方伤害"
+        # 这类文本"对方"是伤害对象不是封锁主语，不应产出正面LOCK原子
+        if not re.search(r'对方(?:[^。]{0,8})?(?:不能|不可|禁止|不得)', text):
+            pass  # 落到标准流程，不产出对方向Lock
+        else:
+            # 正面LOCK原子（非自肃）→ 归类为LOCK_POSITIVE
+            lock_type = classifiy_opponent_lock(text)
+            # 作为Lock返回（scope=OPPONENT_ONLY标记对手向封锁）
+            # 注：此Lock被标记为对手向，ICP扣分循环中会跳过
+            dur, timing = _parse_duration_and_timing(text)
+            locks.append(Lock(lock_type=lock_type, lock_value='',
+                              duration=dur, timing=timing, scope='OPPONENT_ONLY'))
+            return locks
     elif lock_subject == 'BOTH_PLAYERS':
         # 双方封锁——同时影响自己和对手，symmetry_multiplier=0.80
         # 让标准模式处理匹配（scope由后续标准模式统一设置）
