@@ -24,6 +24,12 @@ def _extract_protection(atoms: list[AtomEffect], text: str, card: Card):
     if re.search(r'不会成为[^。，\n]{0,20}对象', text):
         atoms.append(AtomEffect(type="TARGET_IMMUNE", base_value=1.5,
                                 protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
+    # 2026-09-30 全池审计: "不能以…为对象"变体（荷鲁斯的仆人——保护同字段怪兽组，
+    # 全池仅 1 张但属完整性缺口）；与上面"不会成为"互斥句式，去重防双发
+    if re.search(r'不能以[^。，\n]{0,30}为对象', text) and not any(
+        a.type in ('TARGET_IMMUNE', 'TARGET_IMMUNE_CANNOT_BE_TARGETED') for a in atoms):
+        atoms.append(AtomEffect(type="TARGET_IMMUNE_CANNOT_BE_TARGETED", base_value=1.6,
+                                protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
     if re.search(r'不能(?:把|选择).{0,30}作为.{0,40}对象', text):
         atoms.append(AtomEffect(type="TARGET_IMMUNE_CANNOT_BE_TARGETED", base_value=1.6,
                                 protection_target=_prot_target, per_beneficiary_frequency=_per_ben_freq))
