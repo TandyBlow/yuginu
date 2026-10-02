@@ -53,6 +53,9 @@ _COST_PENALTIES = {
         # COST_REVEAL_WITH_ATTRIBUTE: 观看不消耗卡，仅损失手卡信息 → 轻惩罚
         # availability（卡组有无该属性怪兽）由 ACC 卡组约束 / EFF 闸门处理
         "COST_REVEAL_WITH_ATTRIBUTE": -0.5,
+        # 2026-10-02 全池完整性: 卡组顶N张里侧除外（强欲而贪欲之壶型）——固定"卡组资源损耗"
+        # 卡差，不按张数线性计（随机+里侧：不可再利用、不触发墓地效果，10张是标准设计非10倍代价）
+        "COST_BANISH_DECK_TOP": -1.0,
 }
 
 
@@ -70,6 +73,8 @@ def _calculate_cost_penalty(cost: CostAtom, card: Card = None, deck: list[Card] 
     base = _COST_PENALTIES.get(cost.type, -0.5)
     if cost.type == "COST_LP":
         return base * cost.quantity  # LP cost = 每1000点扣0.5 (按spec §3.2.2)
+    if cost.type == "COST_BANISH_DECK_TOP":
+        return base  # 卡组顶里侧除外不×张数（见 _COST_PENALTIES 注）
 
     effective = base * cost.quantity
     # condition_rarity_penalty反映"需前置条件"vs"手卡随时可付"的差异

@@ -130,6 +130,7 @@ def _populate_availability_layers(costs: list[CostAtom], text: str):
         # 含 COST_DISCARD 限定子类型（P58）：基础惩罚已编码收窄池，availability 保持 1.0
         if c.type in ("COST_DISCARD", "COST_TRIBUTE_SELF", "COST_BANISH_SELF",
                        "COST_SEND_SELF_TO_GY_FROM_HAND", "COST_SELF_LP_HALF",
+                       "COST_BANISH_DECK_TOP",
                        "COST_LP") or c.type in DISCARD_SUBTYPE_COST_TYPES:
             c.deckbuilding_availability = 1.0
             c.gameplay_availability = 1.0

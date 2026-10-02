@@ -190,6 +190,18 @@ def extract_costs(text: str) -> list[CostAtom]:
         costs.append(CostAtom(type="COST_DESTROY_OWN", quantity=1,
                             availability_factor=_cost_avail(text, 'destroy_own'),
                             condition_rarity_penalty=_rarity_penalty(text, 'destroy_own')))
+    # 2026-10-02 全池完整性: 卡组顶N张里侧除外 cost——目录已有 COST_BANISH_DECK_TOP 但无提取器
+    # （强欲而贪欲之壶"从自己卡组上面把10张卡里侧表示除外才能发动"型，全池抽检 455 张缺原子段 2/16 此家族）
+    if m := re.search(r'从(?:自己)?的?卡组(?:上面|最上面|顶端)把(\d+)张卡[^。]{0,8}除外', text):
+        costs.append(CostAtom(type="COST_BANISH_DECK_TOP", quantity=int(m.group(1)),
+                            availability_factor=1.0, condition_rarity_penalty=0.0))
+    # 多来源怪兽除外 cost——"从手卡以及自己场上的表侧表示怪兽之中把2只不能通常召唤的怪兽里侧表示除外"（极超辰醒型）
+    if (m := re.search(r'从[^。]{0,30}之中把(\d+)只[^。]{0,30}怪兽[^。]{0,8}(?:里侧表示)?除外', text)) \
+            and not is_self_banish and not has_banish_self_location:
+        costs.append(CostAtom(type="COST_BANISH", quantity=int(m.group(1)),
+                            source_location="FIELD",
+                            availability_factor=_cost_avail(text, 'banish'),
+                            condition_rarity_penalty=_rarity_penalty(text, 'banish')))
     if m := re.search(r'(?:取除(\d+)个.{0,5}指示物|(\d+)个.{0,5}指示物取除)', text):
         qty = int(m.group(1) or m.group(2))
         costs.append(CostAtom(type="COST_REMOVE_COUNTERS", quantity=qty,
