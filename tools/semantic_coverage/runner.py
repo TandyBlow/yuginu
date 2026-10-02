@@ -47,6 +47,9 @@ def parse_worker(task):
         card = _db.get_card(cid)
         if card is None:
             return idx, cid, ''
+        # 原文必须在 segment_card 之前取：segment 会把灵摆文本搬进 ROW_PENDULUM
+        # 并清空 cdesc（灵摆卡曾因此全部被误判"无文本"丢弃）。
+        raw_text = card.cdesc or ''
         c = segment_card(card)
         groups = [render_group(full)
                   for row in (ROW_MAIN, ROW_PENDULUM, ROW_DECLARATION)
@@ -54,7 +57,7 @@ def parse_worker(task):
         groups = [g for g in groups if g]
         if not groups:
             return idx, cid, ''
-        pre, segs = segment_text(c.cdesc or '')
+        pre, segs = segment_text(raw_text)
         if not segs:
             return idx, cid, ''
         sep = lambda xs: SEPARATOR.join(sanitize(x) for x in xs)  # noqa: E731
