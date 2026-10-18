@@ -91,6 +91,7 @@ Invoke。**多值调整三规则**（Lua 手册 §3.4.9/3.4.6，二轮评审补�
    多值、`f(h(), g())` 仅 g 展开；实参位置的 `table.unpack(t)`/`select(...)`
    即此规则；
 2. **Paren**=`(exp)` 单值调整——`f((g()))` 以 Paren 包裹与 `f(g())` 区分；
+   Paren 作 callee 时静态性随内层表达式（`(f)(x)` 视为静态，不强制 rt_det）；
 3. TableLit **entries 源序**：末位 entry 且 key 为空（数组部形式）时其 value
    展开，否则截断——`{a=1, g()}` 展开、`{g(), a=1}` 截断。
    ReturnStep.values 末位同理展开。
@@ -263,7 +264,7 @@ e2.value 处理函数读取——效果间经标签对象传值的完整链路�
 - **语法读取**：JSON Schema（draft 2020-12）+ round-trip——`python -m
   script_model.format.check` **十道检查**全过，负例与序列化约定固化为
   `python -m unittest discover -s script_model/format/tests`（或
-  `python -m unittest script_model.format.tests`，26 例=负例 18+约定 8）：样例清单与 .lua SHA/zip SHA、
+  `python -m unittest script_model.format.tests`，29 例=负例 9+结构 12+约定 8）：样例清单与 .lua SHA/zip SHA、
   schema-first 校验、落盘防漂移（含字段缺显式记号即报错）、round-trip 结构等价
   **与键序稳定**（canonical 逐键一致，非字节比较）、类型树、goto 同作用域可解析、
   引用解析（fn/ 步骤引用 fn@行号、AssocCheck.against）、view↔handlers 一致、
