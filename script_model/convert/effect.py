@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""effect — initial_effect 函数体的效果装配（处理函数优先模型的转换规则）。
-
-装配口径（样例 6 张驱动）：
+"""effect — initial_effect 效果装配（处理函数优先，样例 6 张驱动口径）：
 - 效果变量：`local eN=Effect.CreateEffect(c)` 或库 helper 调用
   （aux.Add* 等非 CreateEffect 创建——附 lib_created_effect UNEXPLAINED）；
 - 其后 `eN:SetX(args)` 按接收者变量名归入该效果：全部入 attrs（有序不合并）；
@@ -52,10 +50,8 @@ def _tail_name(fn):
 
 
 def assemble(fn_body, unexplained_ids, fn_bodies=None):
-    """initial_effect 体 → [EffectRecord]（format 实例列表）。
-
-    fn_bodies={函数名: AST 体}——处理函数体内的 SetOperationInfo 同样提升
-    （样例 A/B/C/D 的口径）。"""
+    """initial_effect 体 → [EffectRecord]；fn_bodies 的处理函数体内
+    SetOperationInfo 同样提升（样例 A/B/C/D 口径）。"""
     fn_bodies = fn_bodies or {}
     effects, cur = [], None
     for s in fn_body.body:
@@ -96,8 +92,7 @@ def _new_effect(vid, s, unexplained_ids):
     if lib_created:
         rec.unexplained = Unexplained(
             code="lib_created_effect",
-            detail="效果由公共库 helper 创建并装配槽位，静态不可见；"
-                   "槽位语义待依赖确认")
+            detail="效果由公共库 helper 创建并装配槽位，静态不可见，槽位语义待依赖确认")
         unexplained_ids.append(vid)
     return rec
 
@@ -155,8 +150,8 @@ def _absorb(rec, s, unexplained_ids):
 def _register(rec, s, recv):
     via = {"c": "c:RegisterEffect", "Duel": "Duel.RegisterEffect",
            "tc": "tc:RegisterEffect"}.get(recv, "other")
-    target = cv_expr(s.source) if s.source is not None else None
-    rec.register.append(RegEntry(via=via, span=s.line, target=target))
+    rec.register.append(RegEntry(via=via, span=s.line,
+                                 target=cv_expr(s.source)))
 
 
 def _static_name(e):
@@ -205,6 +200,6 @@ def _const_chain(e):
 
 
 def _const_name(e):
-    d = to_dict(e)
-    return d.get("name") if d.get("node") == "ConstRef" else None
+    chain = _const_chain(e)
+    return chain[0] if len(chain) == 1 else None
 
