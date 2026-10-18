@@ -39,6 +39,7 @@ def check_files(samples_dir, raw_by_card, errs):
             continue
         if raw.get("kind") == "card" and (
                 raw.get("card_id") != cid or path.stem != f"c{cid}"):
+            # kind 必填由 schema 兜底；缺失时此分支不触发（schema 已 FAIL）
             errs.append(f"{path.name}: card_id 与文件名不符")
         lua = path.with_suffix(".lua")
         if not lua.exists():

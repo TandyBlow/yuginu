@@ -37,7 +37,7 @@ def _refkey(d, scope):
     if d.get("node") == "SharedSlot":
         return f"slot/{d.get('name')}"
     sp = d.get("span")
-    return f"{scope}@{sp}" if isinstance(sp, int) else None
+    return f"{scope}@{sp}" if isinstance(sp, int) and sp >= 1 else None
 
 
 def _walk(d, scope, label_scope, chk):

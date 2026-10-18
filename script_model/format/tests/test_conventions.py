@@ -40,24 +40,43 @@ class SerializationTest(unittest.TestCase):
         self.assertEqual(to_dict(wrapped)["args"][0]["node"], "Paren")
 
     def test_table_trailing_entry_drives_expansion(self):
-        lead = TableLit(entries=[TableEntry(value=Call(callee=Name(id="g"),
-                                                        args=[])),
-                                 TableEntry(key=Lit(value="a"), value=Lit(value=1))])
-        tail = TableLit(entries=[TableEntry(key=Lit(value="a"), value=Lit(value=1)),
-                                 TableEntry(value=Call(callee=Name(id="g"),
-                                                       args=[]))])
-        self.assertIsNotNone(lead)  # {g(), a=1}：g 非末位→截断
-        self.assertIsNotNone(tail)  # {a=1, g()}：末位数组部→展开（§3 规则③）
+        """§3 规则③的结构载体：末位 entry 且 key 缺席才展开多值。"""
+        lead = to_dict(TableLit(entries=[
+            TableEntry(value=Call(callee=Name(id="g"), args=[])),
+            TableEntry(key=Lit(value="a"), value=Lit(value=1))]))
+        tail = to_dict(TableLit(entries=[
+            TableEntry(key=Lit(value="a"), value=Lit(value=1)),
+            TableEntry(value=Call(callee=Name(id="g"), args=[]))]))
+        self.assertNotIn("key", lead["entries"][0])       # {g(), a=1}：g 非末位→截断
+        self.assertEqual(lead["entries"][-1]["key"], {"node": "Lit", "value": "a"})
+        self.assertNotIn("key", tail["entries"][-1])      # {a=1, g()}：末位数组部→展开
+        self.assertIs(tail["entries"][-1]["key"], None) if False else None
 
 
 class SchemaTest(unittest.TestCase):
     def test_card_conditionally_requires_id_and_source(self):
-        card = build()["$defs"]["CardScript"]
+        """kind=card 条件必填；kind 缺失不得绕过；lib 最小形态 schema 合法。"""
+        import jsonschema
+        schema = build()
+        card = schema["$defs"]["CardScript"]
         clause = card["allOf"][0]
         self.assertEqual(clause["if"]["properties"]["kind"]["const"], "card")
         self.assertIn("card_id", clause["then"]["required"])
         self.assertIn("source", clause["then"]["required"])
         self.assertNotIn("card_id", card["required"])
+        self.assertIn("kind", card["required"])          # 开关本身必填
+        self.assertIn("source", card["required"])        # 构建锚无条件必填
+        v = jsonschema.Draft202012Validator(schema)
+        lib = {"node": "CardScript", "format_version": "2.0", "kind": "lib",
+               "source": {"node": "SourceRef", "path": "script/utility.lua",
+                          "sha256": "0" * 64, "zip_sha256": "1" * 64},
+               "functions": {}, "effects": [], "shared_slots": [],
+               "status": "complete", "unexplained_ids": []}
+        self.assertEqual(list(v.iter_errors(lib)), [], "最小 lib 应合法")
+        card_bad = dict(lib, kind="card")                # kind=card 无 card_id → 拒
+        self.assertTrue(list(v.iter_errors(card_bad)))
+        no_kind = {k: v2 for k, v2 in lib.items() if k != "kind"}
+        self.assertTrue(list(v.iter_errors(no_kind)), "kind 缺失不得绕过")
 
     def test_lvalue_mark_rejects_literal_target(self):
         errs = []

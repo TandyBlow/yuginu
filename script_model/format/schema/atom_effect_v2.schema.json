@@ -12,7 +12,8 @@
      "const": "Assign"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -97,7 +98,8 @@
      "const": "AssocCheck"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -125,7 +127,8 @@
      "const": "AttrAction"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -197,7 +200,8 @@
      "const": "BinOp"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -310,7 +314,8 @@
      "const": "Block"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -384,7 +389,8 @@
      "const": "Branch"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -453,7 +459,8 @@
      "const": "BreakStep"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -474,7 +481,8 @@
      "const": "Call"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -586,7 +594,8 @@
      "const": "CallStep"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -651,7 +660,8 @@
      "const": "CardScript"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -716,6 +726,8 @@
    "required": [
     "node",
     "format_version",
+    "kind",
+    "source",
     "status",
     "unexplained_ids"
    ],
@@ -748,7 +760,8 @@
      "const": "ChainParam"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -792,7 +805,8 @@
      "const": "ConstRef"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -817,7 +831,8 @@
      "const": "DoStep"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -842,7 +857,8 @@
      "const": "DynIndex"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -951,7 +967,8 @@
      "const": "EffectRecord"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1106,7 +1123,8 @@
      "const": "EngineEnv"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1148,7 +1166,8 @@
      "const": "Field"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1217,7 +1236,8 @@
      "const": "ForInStep"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1296,7 +1316,8 @@
      "const": "ForNumStep"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1456,7 +1477,8 @@
      "const": "FuncLit"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1491,7 +1513,8 @@
      "const": "FunctionDef"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1529,7 +1552,8 @@
      "const": "GotoStep"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1554,7 +1578,8 @@
      "const": "IfStep"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1585,7 +1610,8 @@
      "const": "Invoke"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1701,7 +1727,8 @@
      "const": "LabelAction"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1776,7 +1803,8 @@
      "const": "LabelStep"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1801,7 +1829,8 @@
      "const": "LibRef"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1830,7 +1859,8 @@
      "const": "Lit"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1853,7 +1883,8 @@
      "const": "LocalAssign"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1928,7 +1959,8 @@
      "const": "LocalFuncDef"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1957,7 +1989,8 @@
      "const": "Name"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -1982,7 +2015,8 @@
      "const": "Node"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2003,7 +2037,8 @@
      "const": "OpInfo"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2169,7 +2204,8 @@
      "const": "Paren"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2234,7 +2270,8 @@
      "const": "PhasesView"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2267,7 +2304,8 @@
      "const": "RefNode"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2356,7 +2394,8 @@
      "const": "RegEntry"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2430,7 +2469,8 @@
      "const": "RepeatStep"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2499,7 +2539,8 @@
      "const": "ReturnStep"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2566,7 +2607,8 @@
      "const": "SharedSlot"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2617,7 +2659,8 @@
      "const": "SourceRef"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2650,7 +2693,8 @@
      "const": "TableEntry"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2758,7 +2802,8 @@
      "const": "TableLit"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2786,7 +2831,8 @@
      "const": "UnOp"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2855,7 +2901,8 @@
      "const": "Unexplained"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2883,7 +2930,8 @@
      "const": "Vararg"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"
@@ -2904,7 +2952,8 @@
      "const": "WhileStep"
     },
     "span": {
-     "type": "integer"
+     "type": "integer",
+     "minimum": 1
     },
     "unexplained": {
      "$ref": "#/$defs/Unexplained"

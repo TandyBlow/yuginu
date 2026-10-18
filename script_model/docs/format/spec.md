@@ -41,7 +41,7 @@
 ## 2. 节点身份与溯源
 
 - **node 标签**：每个 JSON 对象首键 `node`=节点类名；dataclass ⇄ JSON 一一对应
-  （`from_dict`/`to_dict` 逐字节 round-trip，checker 强制）。
+  （`from_dict`/`to_dict` 结构等价 round-trip + 键序稳定，checker 强制）。
 - **稳定引用键**：
   - 函数：`fn/<dotted 名>`（如 `fn/c2139640.target`）；
   - 效果：创建处局部变量名；非 `initial_effect` 作用域创建的加 `@<函数名>`
@@ -262,8 +262,8 @@ e2.value 处理函数读取——效果间经标签对象传值的完整链路�
 
 - **语法读取**：JSON Schema（draft 2020-12）+ round-trip——`python -m
   script_model.format.check` **十道检查**全过，负例与序列化约定固化为
-  `python -m unittest script_model.format.tests`（两轮评审全部反例 +
-  key 缺席/Paren/条件必填等约定）：样例清单与 .lua SHA/zip SHA、
+  `python -m unittest discover -s script_model/format/tests`（或
+  `python -m unittest script_model.format.tests`，26 例=负例 18+约定 8）：样例清单与 .lua SHA/zip SHA、
   schema-first 校验、落盘防漂移（含字段缺显式记号即报错）、round-trip 结构等价
   **与键序稳定**（canonical 逐键一致，非字节比较）、类型树、goto 同作用域可解析、
   引用解析（fn/ 步骤引用 fn@行号、AssocCheck.against）、view↔handlers 一致、

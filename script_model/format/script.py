@@ -45,8 +45,8 @@ class EngineEnv(Node):
 class CardScript(Node):
     format_version: str    # 恒显式，const "2.0"（格式头）
     card_id: int = None    # kind=card 时必填（schema allOf 条件必填）；lib 省略
-    kind: object = None            # ("enum", card/lib)
-    source: object = None          # SourceRef
+    kind: object           # ("enum", card/lib)（必填——条件必填的开关）
+    source: object         # SourceRef（必填，两种 kind 通用的构建一致性锚）
     engine_env: object = None      # EngineEnv
     top_body: object = None        # Block 脚本顶层语句（如 local s,id=GetID() 绑定）
     functions: object = None       # {dotted_name: FunctionDef}
@@ -73,7 +73,7 @@ for _c, _e in _CARD_ENUMS.items():
         "name": "str",
         "namespaces": ["str"], "injected_globals": ["str"],
         "constants_policy": "str", "libs": ["node:LibRef"],
-        "format_version": "str", "card_id": "int",
+        "card_id": "int",
         "kind": ("enum", _e.get("kind", ())),
         "format_version": ("const", "2.0"),
         "top_body": "node:Block",

@@ -49,7 +49,8 @@ def _required(f):
 
 
 def _convert(v):
-    if isinstance(v, dict) and "node" in v:
+    if (isinstance(v, dict) and isinstance(v.get("node"), str)
+            and v["node"] in NODES):
         return from_dict(v)
     if isinstance(v, list):
         return [_convert(x) for x in v]
@@ -85,17 +86,16 @@ def to_dict(n):
 
 
 def check_key_order(d, errs, path):
-    """键序必须符合 dataclass 声明序，值等于默认值的可选键必须省略（check 用）。
-
-    普通映射容器（如 functions 的 {名: FunctionDef}）不下钻会漏检——递归
-    覆盖所有 dict/list（二轮评审：FunctionDef 键序逆转曾静默通过）。"""
+    """键序须符合声明序、默认值可选键省略；递归覆盖所有容器（含 functions
+    这类普通映射，否则 FunctionDef 键序逆转静默）。"""
     if isinstance(d, list):
         for i, x in enumerate(d):
             check_key_order(x, errs, f"{path}[{i}]")
         return
     if not isinstance(d, dict):
         return
-    cls = NODES.get(d.get("node")) if "node" in d else None
+    tag = d.get("node")
+    cls = NODES.get(tag) if isinstance(tag, str) else None
     if cls is not None:
         expected = ["node"]
         for f in fields(cls):

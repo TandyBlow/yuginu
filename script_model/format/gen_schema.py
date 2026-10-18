@@ -63,7 +63,7 @@ def build():
             if f.default is dataclasses.MISSING:
                 req.append(f.name)
             if f.name == "span":
-                props[f.name] = {"type": "integer"}
+                props[f.name] = {"type": "integer", "minimum": 1}
             elif f.name == "rt_det":
                 props[f.name] = {"type": "boolean"}
             elif f.name == "unexplained":
