@@ -1,10 +1,14 @@
-# ①-2 结构统计（解析成功 13222 文件）
+# ①-2 结构统计（卡片脚本 13222 + 公共库 2）
 
-> 生成命令：`python -m script_model.cli inventory --zip D:/software/MDPro3/Data/script.zip --db D:\others\yuginu\script_model\_out\inventory.sqlite3 && python -m script_model.cli report --db D:\others\yuginu\script_model\_out\inventory.sqlite3`
+> 生成命令：`python -m script_model.cli inventory --zip D:/software/MDPro3/Data/script.zip --db D:\others\yuginu\script_model\_out\inventory.sqlite3 && python -m script_model.cli report --zip D:/software/MDPro3/Data/script.zip --db D:\others\yuginu\script_model\_out\inventory.sqlite3`
 
-> 运行元数据：{'files': '13222', 'parse_ok': '13222', 'parse_seconds': '594.18', 'analyze_seconds': '53.84', 'wall_seconds': '82.43', 'workers': '8'}
+> 运行元数据：{'build_zip_hash': 'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef', 'files': '13224', 'card_files': '13222', 'lib_files': '2', 'parse_ok': '13224', 'parse_seconds': '520.0', 'analyze_seconds': '47.29', 'wall_seconds': '75.29', 'workers': '8', 'zip_hash_short': 'daeb84794eb19d31', 'schema_version': '2'}
 
-## 命名空间调用面（calls，Top 40 / 全部见 sqlite）
+> 术语：Goto/Label=Lua 跳转语法；SetLabel/GetLabel=Effect 数值标签，两者无关。
+
+## A. 卡片脚本（kind=card）
+
+### 调用面（calls，Top 40）
 
 | 名称 | 次数 |
 |---|---|
@@ -49,7 +53,7 @@
 | Duel.SelectOption | 859 |
 | Duel.SpecialSummonStep | 857 |
 
-## 方法调用面（methods，Top 40）
+### 方法调用面（methods，Top 40）
 
 | 名称 | 次数 |
 |---|---|
@@ -94,44 +98,69 @@
 | GetControler | 1833 |
 | IsAttribute | 1726 |
 
-## Set* 三类分类（接收者=效果变量）
+### Set* 三类（接口含义口径，接收者=效果变量）
 
-- attr_set：24930
-- func_arg_other：96654
-- handler_slot：58086
-- unknown：44464
+- attr_set：114729
+- handler_slot：58404
+- setvalue：9660
+- unknown：44610
 
-### SetValue 首参参数类型
+#### SetValue 首参参数类型（当次聚合实测，动态输出）
 
-- expression：470
-- integer：2878
-- name_ref：5201
-- other：779
+- expression：991
+- integer：3265
+- name_ref：5403
+- other：1
 
-### 处理函数槽位（SetCondition/SetCost/SetTarget/SetOperation）
+#### 处理函数槽位
 
-- SetCondition：12705
-- SetCost：5188
-- SetOperation：21072
-- SetTarget：19121
+- SetCondition：12900
+- SetCost：5192
+- SetOperation：21128
+- SetTarget：19184
 
-## Effect 对象生命周期
+### 未知接收者的 Set*（receiver_unknown，保留记录）
 
-- clone：2
+| 名称 | 次数 |
+|---|---|
+| SetLabel | 2063 |
+| SetLabelObject | 869 |
+| SetCategory | 543 |
+| SetMaterial | 475 |
+| SetUniqueOnField | 164 |
+| SetProperty | 162 |
+| SetCardTarget | 122 |
+| SetStatus | 118 |
+| SetTurnCounter | 86 |
+| SetSPSummonOnce | 75 |
+| SetOperation | 68 |
+| SetCounterLimit | 35 |
+| SetCountLimit | 29 |
+| SetDescription | 21 |
+| SetHint | 20 |
+| SetFlagEffectLabel | 19 |
+| SetType | 13 |
+| SetRange | 13 |
+| SetCost | 10 |
+| SetValue | 9 |
+
+### Effect 对象生命周期
+
+- clone：2906
 - create：35476
 - global_effect：0
 - register：35544
 
-## 函数与 chk 形态
+### 函数与 chk
 
-- chk0_if：21233
-- chkc_if：5840
+- chk0_if：21237
+- chkc_if：5846
 - funcs_with_chk：21700
 - anon：57
 - defs：93309
 - vararg_defs：0
 
-## 控制流与表达式形态
+### 控制流
 
 - Break：41
 - ElseIf：940
@@ -147,7 +176,7 @@
 - multi_return：61
 - vararg_use：9
 
-## 关键结构出现文件数（files_affected）
+### 特殊结构出现文件数
 
 - Break：31
 - Forin：294
@@ -163,7 +192,7 @@
 - vararg_defs：0
 - vararg_use：7
 
-## 状态读写相关调用（calls 静态 + methods 方法两口径）
+### 状态读写相关调用（calls+methods 两口径合计）
 
 - Duel.GetChainInfo：2342
 - Duel.SetTargetPlayer：976
@@ -171,7 +200,6 @@
 - Duel.GetFirstTarget：5125
 - Duel.SetOperationInfo：16648
 - Duel.RegisterEffect：2839
-- GetFirstTarget：1
 - IsRelateToEffect：10142
 - GetLabel：2514
 - SetLabel：2870
@@ -180,8 +208,59 @@
 - SetReset：8271
 - SetHintTiming：1976
 - SetDescription：13936
+- Clone：3152
 
-### SetValue 三参数类型备注
+## B. 公共库（kind=lib，utility.lua+procedure.lua）
 
-- 本语料卡片脚本中 SetValue(function)/SetValue(boolean) 为 0 次；函数与布尔形态由公共库内部使用（如 SetValue(function)），V2 仍须支持三态。
+### 调用面（Top 20）
+
+| 名称 | 次数 |
+|---|---|
+| Effect.CreateEffect | 47 |
+| f | 41 |
+| table.unpack | 36 |
+| Duel.Hint | 31 |
+| Group.CreateGroup | 25 |
+| ipairs | 23 |
+| Duel.GetMatchingGroup | 18 |
+| type | 18 |
+| Duel.SetOperationInfo | 18 |
+| Duel.IsPlayerAffectedByEffect | 17 |
+| Duel.RegisterEffect | 15 |
+| Auxiliary.Next | 12 |
+| Duel.GetLocationCountFromEx | 12 |
+| Group.FromCards | 10 |
+| Duel.SetSelectedCard | 10 |
+| Auxiliary.AddCodeList | 10 |
+| Duel.SendtoGrave | 9 |
+| pairs | 9 |
+| getmetatable | 9 |
+| Auxiliary.MustMaterialCheck | 8 |
+
+### 控制流与函数形态
+
+- Break：8
+- ElseIf：23
+- Forin：44
+- Fornum：11
+- Goto：8
+- If：536
+- Label：3
+- While：13
+- multi_assign：3
+- multi_local：15
+- multi_return：6
+- vararg_use：59
+- anon：68
+- defs：441
+- vararg_defs：0
+
+### aux 定义面
+
+- 定义名总数：381（明细见 detail 导出）
+
+## 汇总口径说明
+
+- 缺口表（①-4）使用 card+lib 合并聚合；本文件 A/B 分列满足
+  「分别输出卡片脚本和公共库统计」要求。
 

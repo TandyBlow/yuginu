@@ -2,12 +2,13 @@
 """cli — script_model 命令行入口。
 
 用法（.venv-scriptmodel 环境，仓库根执行）：
-  python -m script_model.cli inventory --zip <script.zip> [--db <sqlite>] [--workers 8]
-  python -m script_model.cli manifest  --zip <script.zip> --cdb cards.cdb --strings strings.conf
-  python -m script_model.cli report    [--db <sqlite>]
+  python -m script_model.cli inventory [--zip <script.zip>] [--db <sqlite>] [--workers 8]
+  python -m script_model.cli manifest  --zip <zip> --cdb cards.cdb --strings strings.conf
+  python -m script_model.cli report    --zip <zip> [--db <sqlite>]
 
-产物默认写入 script_model/docs/inventory/：
-  1-versions.md / 2-structures.md / 3-failures.md / 4-gaps.md
+产物写 script_model/docs/inventory/：1-versions.md / 2-structures.md / 3-failures.md /
+4-gaps.md / 5-detail.tsv.gz（可追溯明细）。
+manifest/report 前核对数据库 build_zip_hash 与 --zip 一致，不一致拒绝执行（评审要求）。
 """
 import argparse
 import io
@@ -18,6 +19,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.environ.get("YUGINU_ROOT") or os.path.abspath(os.path.join(_HERE, ".."))
 _DEFAULT_DB = os.path.join(_HERE, "_out", "inventory.sqlite3")
 _OUT_DIR = os.path.join(_HERE, "docs", "inventory")
+_DEFAULT_ZIP = "D:/software/MDPro3/Data/script.zip"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
@@ -42,25 +44,32 @@ def cmd_manifest(args):
     from .store import connect
     conn = connect(args.db)
     agg = aggregate(conn)
-    m, unconfirmed = build_manifest(args.zip, args.cdb, args.strings, agg, conn,
-                                    _out("1-versions.md"))
-    print("manifest done. 库外引用脚本:", len(unconfirmed))
+    m, xc = build_manifest(args.zip, args.cdb, args.strings, agg, conn,
+                           _out("1-versions.md"))
+    print("manifest done. aux 未解析:", len(xc["unresolved"]))
 
 
 def cmd_report(args):
-    from .inventory.gaps import gaps_md
-    from .inventory.reports import failures_md, structures_md
-    from .inventory.manifest import aux_crosscheck
-    from .inventory.run import aggregate
+    from .inventory import auxcheck, gaps, reports
+    from .inventory.manifest import ensure_build_matches
+    from .inventory.run import aggregate, load_all
     from .store import connect, load_meta
     conn = connect(args.db)
-    agg = aggregate(conn)
+    ensure_build_matches(conn, args.zip)
+    agg_card = aggregate(conn, "card")
+    agg_lib = aggregate(conn, "lib")
+    agg_all = aggregate(conn)
+    xc = auxcheck.check(list(load_all(conn)))
+    agg_all["cross_script_uses"] = len(
+        [u for u in xc["unresolved"] if u[3].startswith("cross_script")])
     meta = load_meta(conn)
-    structures_md(agg, meta, _out("2-structures.md"), args.zip, args.db)
-    xc = aux_crosscheck(args.zip, agg, conn)
-    failures_md(conn, xc["unconfirmed"], _out("3-failures.md"), args.db)
-    n_miss = gaps_md(agg, _out("4-gaps.md"), args.db)
-    print(f"report done. MISS 缺口: {n_miss}")
+    reports.structures_md(agg_card, agg_lib, meta, _out("2-structures.md"),
+                          args.zip, args.db)
+    reports.failures_md(conn, xc, _out("3-failures.md"), args.db)
+    n_miss = gaps.gaps_md(agg_all, _out("4-gaps.md"), args.db)
+    n_detail = reports.export_detail(conn, _out("5-detail.tsv.gz"))
+    print(f"report done. MISS={n_miss} 未解析依赖={len(xc['unresolved'])} "
+          f"明细行={n_detail}")
 
 
 def main(argv=None):
@@ -68,20 +77,20 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p1 = sub.add_parser("inventory")
-    p1.add_argument("--zip", default="D:/software/MDPro3/Data/script.zip")
+    p1.add_argument("--zip", default=_DEFAULT_ZIP)
     p1.add_argument("--db", default=_DEFAULT_DB)
     p1.add_argument("--workers", type=int, default=8)
     p1.set_defaults(fn=cmd_inventory)
 
     p2 = sub.add_parser("manifest")
-    p2.add_argument("--zip", default="D:/software/MDPro3/Data/script.zip")
+    p2.add_argument("--zip", default=_DEFAULT_ZIP)
     p2.add_argument("--cdb", default=os.path.join(_ROOT, "cards.cdb"))
     p2.add_argument("--strings", default=os.path.join(_ROOT, "strings.conf"))
     p2.add_argument("--db", default=_DEFAULT_DB)
     p2.set_defaults(fn=cmd_manifest)
 
     p3 = sub.add_parser("report")
-    p3.add_argument("--zip", default="D:/software/MDPro3/Data/script.zip")
+    p3.add_argument("--zip", default=_DEFAULT_ZIP)
     p3.add_argument("--db", default=_DEFAULT_DB)
     p3.set_defaults(fn=cmd_report)
 

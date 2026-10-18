@@ -1,6 +1,6 @@
 # ①-3 解析失败与依赖未确认清单
 
-> 生成命令：`python -m script_model.cli report --db D:\others\yuginu\script_model\_out\inventory.sqlite3`
+> 生成命令：`python -m script_model.cli report --zip <zip> --db D:\others\yuginu\script_model\_out\inventory.sqlite3`
 
 ## 语法解析失败：0 件
 
@@ -10,9 +10,21 @@
 
 - （无）
 
-## 依赖未确认脚本：1 件
+## aux 依赖未解析
 
-（引用了公共库与全部脚本定义面均没有的 aux 名——成因可能是脚本笔误、
-脚本包与公共库版本错配、或动态构造；逐件人工裁决）
+- 全池 aux 调用 18490 / 引用 3560 / 已覆盖 22037
+- **未解析 13 条**（口径：调用要求可调用定义；引用要求有声明；=nil 不算函数定义；跨脚本定义静态不可知加载顺序）
 
-- `script/c63972571.lua`：引用 TURE
+- `script/c12381100.lua`：call `aux.FCheckAdditional` → lib_nil_field
+- `script/c12381100.lua`：call `aux.FGoalCheckAdditional` → lib_nil_field
+- `script/c22398665.lua`：call `aux.RCheckAdditional` → lib_nil_field
+- `script/c22398665.lua`：call `aux.RGCheckAdditional` → lib_nil_field
+- `script/c24166324.lua`：call `aux.RCheckAdditional` → lib_nil_field
+- `script/c24166324.lua`：call `aux.RGCheckAdditional` → lib_nil_field
+- `script/c32467459.lua`：call `aux.FCheckAdditional` → lib_nil_field
+- `script/c32467459.lua`：call `aux.FGoalCheckAdditional` → lib_nil_field
+- `script/c50907446.lua`：call `aux.FCheckAdditional` → lib_nil_field
+- `script/c50907446.lua`：call `aux.FGoalCheckAdditional` → lib_nil_field
+- `script/c63972571.lua`：ref `aux.TURE` → no_def
+- `script/c93053159.lua`：call `aux.FCheckAdditional` → lib_nil_field
+- `script/c93053159.lua`：call `aux.FGoalCheckAdditional` → lib_nil_field

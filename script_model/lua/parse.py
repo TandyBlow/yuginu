@@ -77,3 +77,10 @@ def invoke_parts(n):
         return None
     src = dotted_name(n.source)
     return src, _name_str(n.func)
+
+
+def node_line(n):
+    """节点行号（1 基）。走 luaparser 私有 _first_token（4.2.0 实证），升级需复检。"""
+    tok = getattr(n, "_first_token", None)
+    line = getattr(tok, "line", None)
+    return line if isinstance(line, int) and line > 0 else 0

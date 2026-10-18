@@ -1,15 +1,13 @@
 # -*- coding: utf-8 -*-
-"""run — ①全池编排：解码+解析（计时）→ 结构分析（计时）→ 入库 → 聚合。
+"""run — ①全池编排 v2：卡片脚本+公共库同池清点、构建隔离、明细入库。
 
-计时口径：
-- parse_seconds：解码 + luaparser AST 解析的累计耗时（worker 内分段实测求和）。
-- analyze_seconds：结构遍历 + Set* 三类分类的累计耗时。
-- wall_seconds：run_inventory 总墙钟。多进程 worker 返回分段耗时，主进程累加。
-聚合口径：
-- 求和类：calls/methods/set_class/slot/setvalue_param/ctrl/lifecycle 按 file 表
-  stats_json 全量求和（只计 parse_ok=1 的行）。
-- files_affected：关键结构在多少个解析成功文件中出现（>0 即计）。
-- aux_used：各文件 aux.* 引用名并集（供 manifest 交叉核对）。
+入口口径（评审修正）：
+- 卡片脚本：zip 内 c*.lua（kind=card）
+- **公共库：script/utility.lua + script/procedure.lua 同样走 AST 清点**（kind=lib），
+  控制流/函数形态/依赖进结构统计；报告分列输出后再汇总缺口
+计时口径：parse_seconds=解码+AST 解析累计；analyze_seconds=结构遍历+分类累计；
+wall_seconds=总墙钟。worker 分段计时，主进程累加。
+隔离口径：begin_build 按 zip 哈希+文件集合清空旧输入（评审要求：重复运行不混数据）。
 """
 import hashlib
 import json
@@ -18,13 +16,15 @@ import zipfile
 from collections import Counter
 from multiprocessing import Pool
 
-from ..lua.parse import decode_source
-from ..lua.parse import parse_source
+from ..lua.parse import decode_source, parse_source
+from ..store import begin_build, get_meta, insert_details, insert_file, set_meta
 from .walk import walk_file
+
+LIB_FILES = ("script/utility.lua", "script/procedure.lua")
 
 
 def _worker(item):
-    path, sha, data = item
+    path, kind, sha, data = item
     p_t = a_t = 0.0
     try:
         t0 = time.perf_counter()
@@ -32,93 +32,115 @@ def _worker(item):
         tree = parse_source(text)
         p_t = time.perf_counter() - t0
         t0 = time.perf_counter()
-        stats = walk_file(tree)
+        stats, detail = walk_file(tree)
         a_t = time.perf_counter() - t0
         stats = {k: (dict(v) if isinstance(v, Counter) else v)
                  for k, v in stats.items()}
-        return path, sha, enc, 1, None, json.dumps(stats, ensure_ascii=False), p_t, a_t
+        return (path, kind, sha, enc, 1, None,
+                json.dumps(stats, ensure_ascii=False), detail, p_t, a_t)
     except Exception as e:  # 解码/解析失败：带摘要入账，不静默
-        kind = "DECODE" if isinstance(e, UnicodeDecodeError) else "PARSE"
-        return path, sha, "", 0, f"{kind}: {type(e).__name__}: {str(e)[:160]}", None, p_t, a_t
+        tag = "DECODE" if isinstance(e, UnicodeDecodeError) else "PARSE"
+        return (path, kind, sha, "", 0,
+                f"{tag}: {type(e).__name__}: {str(e)[:160]}", None, [], p_t, a_t)
+
+
+def collect_entries(zf):
+    """卡片脚本 c*.lua + 公共库，统一 → [(path, kind, sha, bytes)]"""
+    entries = []
+    for i in zf.infolist():
+        name = i.filename
+        base = name.split("/")[-1]
+        if not name.endswith(".lua") or name.endswith("/"):
+            continue
+        data = zf.read(i)
+        sha = hashlib.sha256(data).hexdigest()
+        if base.startswith("c"):
+            entries.append((name, "card", sha, data))
+        elif name in LIB_FILES:
+            entries.append((name, "lib", sha, data))
+    return entries
 
 
 def run_inventory(zip_path, conn, workers=8):
     zf = zipfile.ZipFile(zip_path)
-    entries = [(i.filename, hashlib.sha256(zf.read(i)).hexdigest(), zf.read(i))
-               for i in zf.infolist()
-               if i.filename.endswith(".lua") and not i.filename.endswith("/")
-               and i.filename.split("/")[-1][:1] == "c"]
+    entries = collect_entries(zf)
+    zip_hash = hashlib.sha256(open(zip_path, "rb").read()).hexdigest()
+    begin_build(conn, zip_hash, [e[0] for e in entries])
+
     t0 = time.perf_counter()
-    n = ok = 0
+    n = ok = n_card = 0
     p_sum = a_sum = 0.0
+
+    def _absorb(row):
+        nonlocal n, ok, n_card, p_sum, a_sum
+        path, kind, sha, enc, okf, err, sj, detail, p_t, a_t = row
+        insert_file(conn, path, kind, sha, enc, okf, err, sj)
+        if detail:
+            insert_details(conn, path, detail)
+        n += 1
+        ok += okf
+        n_card += kind == "card"
+        p_sum += p_t
+        a_sum += a_t
+
     if workers > 1:
         with Pool(workers) as pool:
             for row in pool.imap_unordered(_worker, entries, chunksize=32):
-                path, sha, enc, okf, err, sj, p_t, a_t = row
-                conn.execute("INSERT OR REPLACE INTO file VALUES(?,?,?,?,?,?)",
-                             (path, sha, enc, okf, err, sj))
-                n += 1
-                ok += okf
-                p_sum += p_t
-                a_sum += a_t
+                _absorb(row)
     else:
         for item in entries:
-            row = _worker(item)
-            path, sha, enc, okf, err, sj, p_t, a_t = row
-            conn.execute("INSERT OR REPLACE INTO file VALUES(?,?,?,?,?,?)",
-                         (path, sha, enc, okf, err, sj))
-            n += 1
-            ok += okf
-            p_sum += p_t
-            a_sum += a_t
+            _absorb(_worker(item))
     conn.commit()
     wall = time.perf_counter() - t0
-    meta = {"files": n, "parse_ok": ok, "parse_seconds": round(p_sum, 2),
+    meta = {"files": n, "card_files": n_card, "lib_files": n - n_card,
+            "parse_ok": ok, "parse_seconds": round(p_sum, 2),
             "analyze_seconds": round(a_sum, 2), "wall_seconds": round(wall, 2),
             "workers": workers}
     for k, v in meta.items():
-        conn.execute("INSERT OR REPLACE INTO meta VALUES(?,?)", (k, str(v)))
+        set_meta(conn, k, v)
+    set_meta(conn, "zip_hash_short", zip_hash[:16])
     conn.commit()
     return meta
 
 
-def aggregate(conn):
-    """全池聚合 → dict（供产物生成）。"""
-    agg = {
-        "calls": Counter(), "methods": Counter(), "aux_used": Counter(),
-        "set_class": Counter(), "setvalue_param": Counter(), "slot": Counter(),
-        "ctrl": Counter(), "lifecycle": Counter(),
-        "chk": Counter(), "func": Counter(),
-        "files_affected": {k: 0 for k in (
-            "Repeat", "Fornum", "Forin", "Goto", "Label", "While", "Break",
-            "multi_return", "multi_assign", "multi_local", "vararg_use",
-            "anon", "vararg_defs")},
-    }
-    _FA_SOURCES = (
-        ("Repeat", "ctrl"), ("Fornum", "ctrl"), ("Forin", "ctrl"),
-        ("Goto", "ctrl"), ("Label", "ctrl"), ("While", "ctrl"),
-        ("Break", "ctrl"), ("multi_return", "ctrl"), ("multi_assign", "ctrl"),
-        ("multi_local", "ctrl"), ("vararg_use", "ctrl"),
-        ("anon", "func"), ("vararg_defs", "func"))
+_AGG_FIELDS = ("calls", "methods", "aux_calls", "aux_refs", "set_class",
+               "setvalue_param", "slot", "receiver_unknown", "ctrl",
+               "lifecycle", "chk", "func")
+_FA_SOURCES = (
+    ("Repeat", "ctrl"), ("Fornum", "ctrl"), ("Forin", "ctrl"), ("Goto", "ctrl"),
+    ("Label", "ctrl"), ("While", "ctrl"), ("Break", "ctrl"),
+    ("multi_return", "ctrl"), ("multi_assign", "ctrl"), ("multi_local", "ctrl"),
+    ("vararg_use", "ctrl"), ("anon", "func"), ("vararg_defs", "func"))
+
+
+def aggregate(conn, kind=None):
+    """kind=None 合并 card+lib；kind='card'/'lib' 分列（评审要求分列后汇总）。"""
+    agg = {f: Counter() for f in _AGG_FIELDS}
+    agg["aux_defs"] = set()
+    agg["files_affected"] = {k: 0 for k, _ in _FA_SOURCES}
     n_files = 0
-    for path, sha, enc, okf, err, stats in load_all(conn):
-        if not okf or stats is None:
+    for path, fkind, okf, err, stats in load_all(conn):
+        if not okf or stats is None or (kind and fkind != kind):
             continue
         n_files += 1
-        for field in ("calls", "methods", "set_class", "setvalue_param",
-                      "slot", "ctrl", "lifecycle", "chk", "func"):
-            agg[field].update(stats.get(field, {}))
-        for name in stats.get("aux", []):
-            agg["aux_used"][name] += 1
-        for k, src_name in _FA_SOURCES:
-            if stats.get(src_name, {}).get(k, 0):
+        for f in _AGG_FIELDS:
+            agg[f].update(stats.get(f, {}))
+        agg["aux_defs"].update(map(tuple, stats.get("aux_defs", [])))
+        for k, src in _FA_SOURCES:
+            if stats.get(src, {}).get(k, 0):
                 agg["files_affected"][k] += 1
+    agg["aux_defs"] = sorted(agg["aux_defs"])
     agg["n_files"] = n_files
     return agg
 
 
 def load_all(conn):
+    """→ [(path, kind, parse_ok, error, stats_dict|None)]（path 序，稳定输出）"""
     import json as _j
-    for path, sha, enc, okf, err, sj in conn.execute(
-            "SELECT path,sha256,encoding,parse_ok,error,stats_json FROM file"):
-        yield path, sha, enc, okf, err, _j.loads(sj) if sj else None
+    for path, kind, okf, err, sj in conn.execute(
+            "SELECT path,kind,parse_ok,error,stats_json FROM file ORDER BY path"):
+        yield path, kind, okf, err, _j.loads(sj) if sj else None
+
+
+def build_zip_hash(conn):
+    return get_meta(conn, "build_zip_hash")

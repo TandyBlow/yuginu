@@ -1,35 +1,36 @@
 # -*- coding: utf-8 -*-
-"""walk — ①结构统计：通用调用面 / 控制流形态 / 函数与 chk 形态。
+"""walk — ①结构统计 v2：通用调用面/控制流/函数与 chk/aux 三口径。
 
-口径：
-- calls：点分静态调用 a.b(...) 按完整名计数；func 不可解析为纯点分名时记
-  '<complex>'。裸全局调用 f(...) 记 'f'。
-- methods：方法调用 a:b(...) 按方法名计数（不区分接收者变量）。RegisterEffect
-  （注册 Effect 对象本身）另计入 lifecycle 字段。
-- ctrl：If/While/Repeat/Fornum/Forin/Goto/Label/Break 节点计数；
-  multi_assign=Assign 多目标；multi_local=LocalAssign 多目标；
-  multi_return=Return 多值；vararg_use=Dots（...）出现；anon_func=匿名函数。
-- func/chk：函数定义计数（Function/LocalFunction/Method）；参数含 chk 的函数数；
-  其函数体内直接 If 的 test 子树同时含 chk 与 0 记 chk0_if，含 chkc 记 chkc_if。
-- aux：本文件引用与定义的 aux.* 名（供依赖交叉核对）。
-  口径：引用=全部点分名 aux.X（调用、实参、嵌套都算）；定义=以 aux.X 为名的
-  函数定义或 aux.X=function 赋值（卡片脚本可向 aux 表挂自己的扩展，如
-  c2344618 的 fus_mat_hack_exmat_filter）。
+口径（v2 评审修正）：
+- chk0_if：If 的 test 是 EqToOp/NotEqToOp 且一侧为名字 chk、另一侧为整数 0——
+  `chk==1` 不计入。chkc_if：test 为名字 chkc。两处只在主循环计一次。
+- ctrl：If/ElseIf 只聚合计数；特殊结构（While/Repeat/Fornum/Forin/Goto/Label/
+  Break/multi_return/multi_assign/multi_local/vararg_use）聚合并进明细。
+- aux 三口径（aux./Auxiliary. 前缀归一）：
+  * aux_calls：被调用的 aux.X；aux_refs：实参/表达式位置被引用的 aux.X
+  * aux_defs：(名字, 形态)：func=可调用（函数定义或赋函数字面量）/
+    field_nil=赋值为 nil / field_other=赋其它值（=nil 不是函数定义）
+  库文件（utility/procedure）与卡片脚本同一套口径；依赖判定见 auxcheck.py。
+- 返回 (stats, detail)：stats→stats_json；detail→(construct,key,line,extra) 行，
+  入 detail 表（可追溯到文件与行号，行号取 luaparser _first_token）。
 """
 from collections import Counter
 
-from ..lua.parse import dotted_name, invoke_parts, iter_nodes
+from ..lua.parse import dotted_name, invoke_parts, iter_nodes, node_line
 from .effects import classify_set, collect_effect_vars
 
-_CTRL = ("While", "Repeat", "Fornum", "Forin", "Goto", "Label", "Break",
-         "If", "ElseIf")
+_CTRL_DETAIL = ("While", "Repeat", "Fornum", "Forin", "Goto", "Label", "Break")
 _FUNCS = ("Function", "LocalFunction", "Method")
+_AUX_PREFIXES = ("aux", "Auxiliary")
+_CMP_OPS = ("EqToOp", "NotEqToOp")
 
 
 def _empty():
     return {
-        "calls": Counter(), "methods": Counter(), "aux": [], "aux_defined": [],
+        "calls": Counter(), "methods": Counter(),
+        "aux_calls": Counter(), "aux_refs": Counter(), "aux_defs": [],
         "set_class": Counter(), "setvalue_param": Counter(), "slot": Counter(),
+        "receiver_unknown": Counter(),
         "lifecycle": {"create": 0, "global_effect": 0, "clone": 0, "register": 0},
         "func": {"defs": 0, "vararg_defs": 0, "anon": 0},
         "chk": {"funcs_with_chk": 0, "chk0_if": 0, "chkc_if": 0},
@@ -37,62 +38,80 @@ def _empty():
     }
 
 
-def _subtree_names(node):
-    return {dotted_name(x) for x in iter_nodes(node)
-            if type(x).__name__ == "Name"}
+def _aux_name(d):
+    parts = d.split(".", 1)
+    return parts[1] if len(parts) == 2 and parts[0] in _AUX_PREFIXES and parts[1] else None
 
 
-def _walk_function(stats, fn, has_name=True):
-    stats["func"]["defs"] += 1
-    if has_name is False:
-        stats["func"]["anon"] += 1
-    params = [type(a).__name__ for a in fn.args]
-    if "Dots" in params:
-        stats["func"]["vararg_defs"] += 1
-    pnames = {dotted_name(a) for a in fn.args}
-    if "chk" in pnames:
-        stats["chk"]["funcs_with_chk"] += 1
-        for st in fn.body.body:
-            if type(st).__name__ != "If":
-                continue
-            names = _subtree_names(st.test)
-            if "chk" in names and any(type(x).__name__ == "Number" for x in iter_nodes(st.test)):
-                stats["chk"]["chk0_if"] += 1
-            if "chkc" in names:
-                stats["chk"]["chkc_if"] += 1
+def _is_chk0(test):
+    """EqToOp/NotEqToOp，一侧名字 chk、另一侧整数 0。"""
+    if type(test).__name__ not in _CMP_OPS:
+        return False
+    for a, b in ((test.left, test.right), (test.right, test.left)):
+        if type(a).__name__ == "Name" and str(a.id) == "chk" \
+                and type(b).__name__ == "Number" and float(b.n) == 0:
+            return True
+    return False
 
 
 def walk_file(tree):
-    """pass2：全量统计 → stats dict（Counter 序列化为 dict 由调用方处理）。"""
-    stats = _empty()
-    eff_vars, life = collect_effect_vars(tree)
-    stats["lifecycle"]["create"] = life["create"]
-    stats["lifecycle"]["global_effect"] = life["global"]
-    stats["lifecycle"]["clone"] = life["clone"]
+    """两遍扫描 → (stats, detail)。"""
+    stats, detail = _empty(), []
+    eff_vars, life = collect_effect_vars(tree, detail)
+    stats["lifecycle"].update(life)
 
     for n in iter_nodes(tree):
         t = type(n).__name__
         if t == "Call":
             key = dotted_name(n.func) or "<complex>"
             stats["calls"][key] += 1
+            aname = _aux_name(key) if key != "<complex>" else None
+            if aname:
+                stats["aux_calls"][aname] += 1
+                detail.append(("aux_call", aname, node_line(n), ""))
         elif t == "Index":
             d = dotted_name(n)
-            if d and d.startswith("aux."):
-                stats["aux"].append(d[4:])
+            if d:
+                aname = _aux_name(d)
+                if aname:
+                    stats["aux_refs"][aname] += 1
+                    detail.append(("aux_ref", aname, node_line(n), ""))
         elif t == "Invoke":
             recv, method = invoke_parts(n)
             stats["methods"][method] += 1
             if method == "RegisterEffect":
                 stats["lifecycle"]["register"] += 1
-            if recv in eff_vars and method.startswith("Set"):
-                classify_set(stats, method, n.args)
-        elif t in _CTRL:
+                detail.append(("lifecycle", "register", node_line(n), str(recv)))
+            elif method.startswith("Set"):
+                if recv in eff_vars:
+                    classify_set(stats, detail, method, n.args, node_line(n))
+                else:
+                    stats["receiver_unknown"][method] += 1
+                    detail.append(("receiver_unknown", method, node_line(n), str(recv)))
+        elif t == "If":
+            stats["ctrl"]["If"] += 1
+            if _is_chk0(n.test):
+                stats["chk"]["chk0_if"] += 1
+                detail.append(("chk0", "", node_line(n), ""))
+            elif type(n.test).__name__ == "Name" and str(n.test.id) == "chkc":
+                stats["chk"]["chkc_if"] += 1
+                detail.append(("chkc", "", node_line(n), ""))
+        elif t == "ElseIf":
+            stats["ctrl"]["ElseIf"] += 1
+        elif t in _CTRL_DETAIL:
             stats["ctrl"][t] += 1
+            detail.append(("ctrl", t, node_line(n), ""))
         elif t in _FUNCS:
-            _walk_function(stats, n, has_name=(t != "AnonymousFunction"))
+            stats["func"]["defs"] += 1
+            if any(type(a).__name__ == "Dots" for a in n.args):
+                stats["func"]["vararg_defs"] += 1
+            if "chk" in {dotted_name(a) for a in n.args}:
+                stats["chk"]["funcs_with_chk"] += 1
             fd = dotted_name(getattr(n, "name", None))
-            if fd and fd.startswith("aux."):
-                stats["aux_defined"].append(fd[4:])
+            aname = _aux_name(fd) if fd else None
+            if aname:
+                stats["aux_defs"].append((aname, "func"))
+                detail.append(("aux_def", aname, node_line(n), "func"))
         elif t == "AnonymousFunction":
             stats["func"]["anon"] += 1
             stats["func"]["defs"] += 1
@@ -100,19 +119,26 @@ def walk_file(tree):
                 stats["func"]["vararg_defs"] += 1
         elif t == "Dots":
             stats["ctrl"]["vararg_use"] += 1
-        elif t == "Return":
-            if len(n.values) > 1:
-                stats["ctrl"]["multi_return"] += 1
-        elif t == "Assign" and len(n.targets) > 1:
-            stats["ctrl"]["multi_assign"] += 1
-        elif t == "LocalAssign" and len(n.targets) > 1:
-            stats["ctrl"]["multi_local"] += 1
+            detail.append(("ctrl", "vararg_use", node_line(n), ""))
+        elif t == "Return" and len(n.values) > 1:
+            stats["ctrl"]["multi_return"] += 1
+            detail.append(("ctrl", "multi_return", node_line(n), ""))
         elif t in ("Assign", "LocalAssign"):
-            for tgt in n.targets:
+            if len(n.targets) > 1:
+                key = "multi_assign" if t == "Assign" else "multi_local"
+                stats["ctrl"][key] += 1
+                detail.append(("ctrl", key, node_line(n), ""))
+            padded = list(n.values) + [None] * len(n.targets)
+            for tgt, val in zip(n.targets, padded):
                 td = dotted_name(tgt)
-                if td and td.startswith("aux."):
-                    stats["aux_defined"].append(td[4:])
+                aname = _aux_name(td) if td else None
+                if not aname:
+                    continue
+                vt = type(val).__name__ if val is not None else "none"
+                kind = ("func" if vt in ("Function", "AnonymousFunction")
+                        else "field_nil" if vt == "Nil" else "field_other")
+                stats["aux_defs"].append((aname, kind))
+                detail.append(("aux_def", aname, node_line(n), kind))
 
-    stats["aux"] = sorted(set(stats["aux"]))
-    stats["aux_defined"] = sorted(set(stats["aux_defined"]))
-    return stats
+    stats["aux_defs"] = sorted(set(stats["aux_defs"]))
+    return stats, detail
