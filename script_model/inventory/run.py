@@ -5,8 +5,10 @@
 - 卡片脚本：zip 内 c*.lua（kind=card）
 - **公共库：script/utility.lua + script/procedure.lua 同样走 AST 清点**（kind=lib），
   控制流/函数形态/依赖进结构统计；报告分列输出后再汇总缺口
-计时口径：parse_seconds=解码+AST 解析累计；analyze_seconds=结构遍历+分类累计；
-wall_seconds=总墙钟。worker 分段计时，主进程累加。
+计时口径：parse_seconds=解码+AST 解析累计；analyze_seconds=结构遍历+分类累计
+（均为 worker 分段跨进程累加，大于墙钟）；wall_seconds=清点段墙钟（Pool 消费
+全程：并行 parse+分类+入库），不含 zip 读取/构建清空与报告生成——作业总耗时
+另以调度器 Elapsed 为准。
 隔离口径：begin_build 按 zip 哈希+文件集合清空旧输入（评审要求：重复运行不混数据）。
 """
 import hashlib

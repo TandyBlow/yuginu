@@ -38,6 +38,10 @@ def structures_md(agg_card, agg_lib, meta, out_path, zip_path, db_path):
            f"&& python -m script_model.cli report --zip {zip_path} --db {db_path}")
     L = [f"# ①-2 结构统计（卡片脚本 {agg_card['n_files']} + 公共库 {agg_lib['n_files']}）",
          "", f"> 生成命令：`{cmd}`", "", f"> 运行元数据：{meta}", "",
+         "> 计时口径：parse_seconds/analyze_seconds 为各 worker 分段耗时的跨进程累加"
+         "（累计值，大于墙钟）；wall_seconds 为清点段（并行 parse+分类+入库）墙钟，"
+         "不含 zip 读取与构建清空、报告生成、作业排队与启动；作业总耗时以调度器"
+         " Elapsed 为准。各轮同口径数值可不同，以本库元数据为准。",
          "> 术语：Goto/Label=Lua 跳转语法；SetLabel/GetLabel=Effect 数值标签，两者无关。",
          "",
          "## A. 卡片脚本（kind=card）", "",

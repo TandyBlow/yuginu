@@ -17,7 +17,8 @@
 from collections import Counter
 
 from ..lua.parse import dotted_name, invoke_parts, iter_nodes, node_line
-from .effects import classify_set, scan_effect_vars
+from .effects import scan_effect_vars
+from .setclass import classify_set
 
 _CTRL_DETAIL = ("While", "Repeat", "Fornum", "Forin", "Goto", "Label", "Break")
 _FUNCS = ("Function", "LocalFunction", "Method")
