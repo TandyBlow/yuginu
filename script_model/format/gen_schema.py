@@ -75,6 +75,10 @@ def build():
             "properties": {"node": {"const": name}, **props},
             "required": ["node"] + req,
         }
+    _DEFS["CardScript"]["allOf"] = [{
+        "if": {"properties": {"kind": {"const": "card"}}, "required": ["kind"]},
+        "then": {"required": ["card_id", "source"]},
+    }]  # kind=card 条件必填；kind=lib（utility/procedure）省略 card_id
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "$id": "https://yuginu.local/script_model/format/atom_effect_v2.schema.json",

@@ -718,6 +718,26 @@
     "format_version",
     "status",
     "unexplained_ids"
+   ],
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "card"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "card_id",
+       "source"
+      ]
+     }
+    }
    ]
   },
   "ChainParam": {

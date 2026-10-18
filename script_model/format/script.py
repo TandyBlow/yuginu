@@ -44,7 +44,7 @@ class EngineEnv(Node):
 @node
 class CardScript(Node):
     format_version: str    # 恒显式，const "2.0"（格式头）
-    card_id: int = None
+    card_id: int = None    # kind=card 时必填（schema allOf 条件必填）；lib 省略
     kind: object = None            # ("enum", card/lib)
     source: object = None          # SourceRef
     engine_env: object = None      # EngineEnv

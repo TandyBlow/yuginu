@@ -123,6 +123,13 @@ def _check_val(mark, v, path):
         return [] if v in mark[1] else [f"{path}: {v!r} 不在枚举 {mark[1]}"]
     if isinstance(mark, tuple) and mark[0] == "const":
         return [] if v == mark[1] else [f"{path}: {v!r} != 常量 {mark[1]!r}"]
+    if mark == "lvalue":
+        return [] if _is_kind(v, {"Name", "Field", "DynIndex"}) else             [f"{path}: 赋值目标须为 Name/Field/DynIndex，得 {type(v).__name__}"]
+    if mark == "role_map":
+        if not isinstance(v, dict):
+            return [f"{path}: 应为对象"]
+        return [f"{path}: handlers 值须为字符串（node_id）"
+                for k, x in v.items() if not isinstance(x, str)]
     if mark == "func_map":
         errs = []
         for k, x in (v or {}).items():

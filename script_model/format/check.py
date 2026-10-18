@@ -43,14 +43,16 @@ def _canon(obj):
 
 
 def check_sample(path, schema, errs):
-    raw = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as e:  # 非法 JSON 也进清单（三审：文件级异常不许 traceback）
+        errs.append(f"{path.name}: JSON 解析失败 {type(e).__name__}: {e}")
+        return (path, {})
     for e in jsonschema.Draft202012Validator(schema).iter_errors(raw):
         errs.append(f"{path.name}: schema: {e.message[:160]}")
-    if not isinstance(raw, dict) or not all(
-            k in raw for k in ("node", "source", "card_id", "status",
-                               "unexplained_ids")):
-        errs.append(f"{path.name}: 顶层关键字段缺失（详见 schema 错误），跳过对象级检查")
-        return (path, raw)
+    if not isinstance(raw, dict):
+        errs.append(f"{path.name}: 顶层不是对象（详见 schema 错误），跳过对象级检查")
+        return (path, {})
     try:
         check_key_order(raw, errs, path.name)
         cs = from_dict(raw)
@@ -65,7 +67,7 @@ def check_sample(path, schema, errs):
         _resolve(chk, raw, errs, path.name)
     except Exception as e:  # 结构性意外一律进清单，不中断
         errs.append(f"{path.name}: 对象级检查异常 {type(e).__name__}: {e}")
-    return (path, raw)
+    return (path, raw if isinstance(raw, dict) else {})
 
 
 def main():
@@ -81,7 +83,10 @@ def main():
     for p in sorted(SAMPLES.glob("*.json")):
         cid = int(p.stem[1:]) if p.stem[1:].isdigit() else -1
         raw_by_card[cid] = check_sample(p, schema, errs)
-    check_files(SAMPLES, raw_by_card, errs)
+    try:
+        check_files(SAMPLES, raw_by_card, errs)
+    except Exception as e:
+        errs.append(f"文件完整性检查异常 {type(e).__name__}: {e}")
     for e in errs:
         print("FAIL", e)
     print(f"check: {len(errs)} 处不一致" if errs else "check: 全部通过")

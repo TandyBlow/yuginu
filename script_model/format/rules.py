@@ -7,11 +7,19 @@
   顶域多算出 top@行号 的假引用键）；
 - unexplained/SharedSlot 等登记先于 FuncLit 特例，匿名函数节点的标记不漏；
 - 语句行登记只认 STEP 组节点（排除容器 Block）——函数声明行不是步骤，
-  `<函数>@<声明行>` 不再被当成步骤引用接受；
+  `<函数>@<声明行>` 不再被当成步骤引用接受；#n 的序号上界=**已登记语句数**
+  （带 span 的语句；三审裁决：手写样例允许分支体内语句省略 span，③转换器
+  生成时全部语句带 span）；
+- UNEXPLAINED 的引用键锚定 span：**无 span 的节点不可携带 UNEXPLAINED**
+  （三审修正：`<函数>@None` 无定位意义，登记即 FAIL；EffectRecord/SharedSlot
+  以 node_id/slot/<名> 定位，不在此限）；
 - 步骤引用支持 `#n` 同行序号（spec §2：同行多语句 `#2` 起递增），n 必须落在
-  该行实际语句数内；
+  该行语句数内；
 - view↔handlers 一致性仅在 view 存在时双向校验（四阶段视图只适用发动型，
-  持续型/被动型设 Condition 不该被要求四槽位）。
+  持续型/被动型设 Condition 不该被要求四槽位）；
+- LabelAction 按 target 做 one-of：self ⇒ value 必填且 obj_ref 缺席；
+  label_object ⇒ obj_ref 必填且 value 缺席；
+- Call 的 callee 非 Name/Field（间接调用）时必须 rt_det——目标绑定属运行时。
 """
 import re
 
@@ -23,12 +31,13 @@ _VIEW_ROLES = (("activation_check", "condition"), ("cost", "cost"),
 
 
 def _refkey(d, scope):
-    """可携带 unexplained 的节点的引用键。"""
+    """可携带 unexplained 的节点的引用键（无 span 的普通节点返回 None=非法）。"""
     if d.get("node") == "EffectRecord":
         return d.get("node_id")
     if d.get("node") == "SharedSlot":
         return f"slot/{d.get('name')}"
-    return f"{scope}@{d.get('span')}"
+    sp = d.get("span")
+    return f"{scope}@{sp}" if isinstance(sp, int) else None
 
 
 def _walk(d, scope, label_scope, chk):
@@ -40,13 +49,29 @@ def _walk(d, scope, label_scope, chk):
         return
     kind = d.get("node")
     sp = d.get("span")
-    if kind in STEP and kind != "Block" and isinstance(sp, int):
-        counts = chk.setdefault("step_counts", {}).setdefault(scope, {})
-        counts[sp] = counts.get(sp, 0) + 1
+    if kind in STEP and kind != "Block":
+        if isinstance(sp, int):
+            counts = chk.setdefault("step_counts", {}).setdefault(scope, {})
+            counts[sp] = counts.get(sp, 0) + 1
     if isinstance(d.get("unexplained"), dict):
-        chk.setdefault("unexp", set()).add(_refkey(d, scope))
+        key = _refkey(d, scope)
+        if key is None:
+            chk.setdefault("unexp_nospan", []).append(f"{scope}/{kind}")
+        else:
+            chk.setdefault("unexp", set()).add(key)
     if kind == "SharedSlot" and isinstance(d.get("unresolved_writer"), dict):
         chk.setdefault("unexp", set()).add(f"slot/{d.get('name')}")
+    if kind == "LabelAction":
+        t, v, o = d.get("target"), d.get("value"), d.get("obj_ref")
+        if t == "self" and (v is None or o is not None):
+            chk.setdefault("label_bad", []).append(f"{scope}@{sp}(self)")
+        if t == "label_object" and (o is None or v is not None):
+            chk.setdefault("label_bad", []).append(f"{scope}@{sp}(label_object)")
+    if kind == "Call":
+        callee = d.get("callee")
+        ck = callee.get("node") if isinstance(callee, dict) else None
+        if ck not in (None, "Name", "Field") and d.get("rt_det") is not True:
+            chk.setdefault("rt_det_missing", []).append(f"{scope}@{sp}")
     if kind == "EffectRecord":
         chk.setdefault("eff_ids", []).append(d.get("node_id"))
         hs = d.get("handlers")
@@ -140,3 +165,11 @@ def _resolve(chk, raw, errs, name):
                     f"节点 {sorted(unexp)} vs 汇总 {sorted(listed)}")
     if bool(unexp) != (raw.get("status") == "partial"):
         errs.append(f"{name}: UNEXPLAINED({len(unexp)}) 与 status 不一致")
+    for k in chk.get("unexp_nospan", []):
+        errs.append(f"{name}: 节点 {k} 无 span 不可携带 UNEXPLAINED"
+                    "（引用键须可定位）")
+    for k in chk.get("label_bad", []):
+        errs.append(f"{name}: LabelAction {k} 与 target 不匹配"
+                    "（self⇒value；label_object⇒obj_ref）")
+    for k in chk.get("rt_det_missing", []):
+        errs.append(f"{name}: 间接调用 {k} 的 callee 非静态名，必须 rt_det")

@@ -24,21 +24,32 @@ def _zip_sha():
 
 
 def check_files(samples_dir, raw_by_card, errs):
-    """清单与文件完整性；raw_by_card={card_id: (path, raw)} 由 check.py 装配。"""
+    """清单与文件完整性；raw_by_card={card_id: (path, raw)} 由 check.py 装配。
+
+    单样例的结构缺损（非对象/缺 source/SHA 缺失）记 FAIL 后继续，不抛异常
+    （三审：文件级异常与对象级同等对待）。"""
     found = sorted(p.stem for p in samples_dir.glob("*.json"))
     want = sorted(f"c{c}" for c in EXPECTED_CARDS)
     if found != want:
         errs.append(f"样例清单不符：期望 {want}，实际 {found}")
     zip_sha = _zip_sha()
     for cid, (path, raw) in sorted(raw_by_card.items()):
-        if raw.get("card_id") != cid or path.stem != f"c{cid}":
+        if not isinstance(raw, dict) or raw.get("node") != "CardScript":
+            errs.append(f"{path.name}: 顶层缺损，跳过文件完整性检查")
+            continue
+        if raw.get("kind") == "card" and (
+                raw.get("card_id") != cid or path.stem != f"c{cid}"):
             errs.append(f"{path.name}: card_id 与文件名不符")
         lua = path.with_suffix(".lua")
         if not lua.exists():
             errs.append(f"{path.name}: 缺 {lua.name}")
             continue
-        sha = hashlib.sha256(lua.read_bytes()).hexdigest()
-        if sha != raw["source"]["sha256"]:
+        src = raw.get("source")
+        sha = src.get("sha256") if isinstance(src, dict) else None
+        if not isinstance(sha, str):
+            errs.append(f"{path.name}: source.sha256 缺失或非字符串")
+            continue
+        if hashlib.sha256(lua.read_bytes()).hexdigest() != sha:
             errs.append(f"{path.name}: .lua SHA 与 source.sha256 不符")
-        if zip_sha is not None and raw["source"]["zip_sha256"] != zip_sha:
+        if zip_sha is not None and src.get("zip_sha256") != zip_sha:
             errs.append(f"{path.name}: zip_sha256 与本机 script.zip 不符")

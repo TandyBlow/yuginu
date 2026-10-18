@@ -46,13 +46,17 @@
   - 函数：`fn/<dotted 名>`（如 `fn/c2139640.target`）；
   - 效果：创建处局部变量名；非 `initial_effect` 作用域创建的加 `@<函数名>`
     （如 `e1@desop`）；
-  - 步骤级引用（SharedSlot writers/readers 等）：`<函数名>@<行号>`（同函数同行
-    多语句时追加 `#2` 起递增）；跨脚本引用加 `ext:<文件>@<符号>` 前缀；
+  - 步骤级引用（SharedSlot writers/readers 等）：`<函数名>@<行号>`，只可指向
+    带 span 的语句；同行多语句追加 `#2` 起递增，n 不得超该行**已登记语句数**
+    （③转换器生成时全部语句带 span）；跨脚本引用加 `ext:<文件>@<符号>` 前缀；
   - 共享槽：`slot/<name>`（UNEXPLAINED 汇总时的引用键）。
 - **键序约定**：对象键按 dataclass 声明序（node、基类字段 span/unexplained/
   rt_det、业务字段）；值等于默认值的可选键必须省略——checker 强制（schema 之外
   加键序约束，键序打乱即 FAIL）。
 - **source_span**：所有节点可带 `span`（源码起始行，1 基，与①明细同一行号源）。
+- **UNEXPLAINED 的可定位约束**（三审补）：除 EffectRecord（node_id）与
+  SharedSlot（slot/<名>）外，携带 unexplained 的节点必须带 span——`<函数>@None`
+  无定位意义，checker 记 FAIL；官方序列化中 key 省略即"取默认值"。
 - **未知两分**（评审定稿口径）：
   - `rt_det: true` = **RUNTIME_DETERMINED**：运行时求值但计算方式完整保存
     （玩家选择/随机/引擎状态），**不计未解释**；
@@ -78,7 +82,7 @@
 | UnOp | op, operand | 一元运算（not/-/#） |
 | Vararg | — | 表达式位置的 `...` |
 | TableLit | entries | 表构造器 `{}`，**源序保真**（多值规则 ③） |
-| TableEntry | key, value | TableLit 字段：key=None 是数组部 `exp`，否则 `[k]=exp`/`name=exp` |
+| TableEntry | key, value | TableLit 字段：**key 缺席**（canonical 序列化省略默认 None）是数组部 `exp`，否则 `[k]=exp`/`name=exp`——③勿写字面 `"key": null` |
 
 约定：`Duel.X(...)` = Call(Field(Name Duel, X), args)；`g:GetFirst()` =
 Invoke。**多值调整三规则**（Lua 手册 §3.4.9/3.4.6，二轮评审补表达）：
@@ -196,8 +200,8 @@ Invoke。**多值调整三规则**（Lua 手册 §3.4.9/3.4.6，二轮评审补�
 | SetTargetPlayer/Param（1904） | ChainParam 槽 | ◆ |
 | SetLabel/GetLabel（5402） | attrs+labels 提升视图+步骤动态读写 | ✅ E |
 | **SetLabelObject/GetLabelObject（4610）** | §8.3 | ✅ E |
-| GetFirstTarget（5128） | 多返回值绑定（rt_det）+ RefNode.assoc_checks | ✅ B |
-| IsRelateToEffect（10156） | AssocCheck | ✅ B（含 IsRelateToChain 见 F） |
+| GetFirstTarget（5128） | 多返回值绑定（rt_det）+ RefNode.assoc_checks 提升视图 | ✅ B（绑定）/◆（提升视图） |
+| IsRelateToEffect（10156） | 步骤保留为普通 Invoke（✅ B/F 均）；AssocCheck 为提升视图 | ◆（提升视图，against 解析有 checker） |
 | SetOperationInfo（16666） | OpInfo 保真 | ✅ A/B/C/D/F |
 | SetValue 实参形态（②按实测桶更正） | attrs 实参表达式 | ✅ B/E（ConstRef）、E（函数引用） |
 | **引擎注入全局（self_code/self_table）** | §8.4 | ✅ F（injected_globals 落实） |
@@ -225,7 +229,8 @@ checker 强制可解析），语义注记为选才重试/分流控制；不做�
 惯用法：`aux.NecroValleyFilter()(tc)`（过滤器工厂返回函数即调）。V2 表达边界：
 Call.callee 是**任意表达式**（静态结构完整保留），调用目标绑定属运行时，按
 rt_det 记——静态结构可见、目标解析归运行时，两头都不丢失。样例 F 的 tdop
-即真实立即调用（`aux.NecroValleyFilter()(c)`，callee 本身是 Call）。
+即真实立即调用（`aux.NecroValleyFilter()(c)`，callee 本身是 Call，外层 Call
+按裁决记 `rt_det: true`；checker 强制非 Name/Field callee 必须 rt_det）。
 
 ### 8.3 SetLabelObject/GetLabelObject（TBD 裁决）
 
@@ -256,7 +261,9 @@ e2.value 处理函数读取——效果间经标签对象传值的完整链路�
 ## 9. 验收三层与样例索引
 
 - **语法读取**：JSON Schema（draft 2020-12）+ round-trip——`python -m
-  script_model.format.check` **十道检查**全过：样例清单与 .lua SHA/zip SHA、
+  script_model.format.check` **十道检查**全过，负例与序列化约定固化为
+  `python -m unittest script_model.format.tests`（两轮评审全部反例 +
+  key 缺席/Paren/条件必填等约定）：样例清单与 .lua SHA/zip SHA、
   schema-first 校验、落盘防漂移（含字段缺显式记号即报错）、round-trip 结构等价
   **与键序稳定**（canonical 逐键一致，非字节比较）、类型树、goto 同作用域可解析、
   引用解析（fn/ 步骤引用 fn@行号、AssocCheck.against）、view↔handlers 一致、
