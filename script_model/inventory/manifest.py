@@ -51,19 +51,19 @@ def ensure_build_matches(conn, zip_path):
             f"数据库所属构建 zip_hash={recorded[:16]}… 与当前 zip {actual[:16]}… 不一致，"
             f"请先重跑 inventory（python -m script_model.cli inventory）")
     zf = zipfile.ZipFile(zip_path)
-    expect = {"card": 0, "lib": 0}
+    expect = set()
     for name in zf.namelist():
         base = name.split("/")[-1]
         if name.endswith(".lua") and base.startswith("c"):
-            expect["card"] += 1
+            expect.add((name, "card"))
         elif name in ("script/utility.lua", "script/procedure.lua"):
-            expect["lib"] += 1
-    for kind, want in expect.items():
-        got = conn.execute("SELECT COUNT(*) FROM file WHERE kind=?",
-                           (kind,)).fetchone()[0]
-        if got != want:
-            raise BuildMismatch(
-                f"文件集不符：库内 kind={kind} {got} 件，当前 zip 应为 {want} 件，拒绝出报告")
+            expect.add((name, "lib"))
+    got = {(p, k) for p, k in conn.execute("SELECT path,kind FROM file")}
+    if got != expect:
+        missing, extra = expect - got, got - expect
+        raise BuildMismatch(
+            f"文件集不符：缺 {len(missing)} 项（如 {sorted(missing)[:2]}）、"
+            f"多 {len(extra)} 项（如 {sorted(extra)[:2]}），拒绝出报告")
     return actual
 
 

@@ -1,18 +1,21 @@
 # -*- coding: utf-8 -*-
-"""effects — 效果变量识别（v3：作用域感知）与 Set* 按接口含义分类。
+"""effects — 效果变量识别（v4：作用域机——独立分支环境+汇合不确定）。
 
-v3 评审修正：
-- **作用域栈**：函数体/do 块/循环体各开新作用域；for 循环变量、函数参数在子作用域
-  绑定（参数绑定为"未知"，遮蔽外层同名）。
-- **改赋值失效**：已确认的效果变量被重赋值为非效果值（含被局部声明遮蔽）后，失效
-  ——后续 Set* 归 receiver_unknown。
-- **返回值改为"已确认的 Set* 调用节点 id 集"**（statement 位置的 Invoke；嵌在
-  表达式内的 Set* 不识别，落 receiver_unknown——局限已记）。walk 侧按 id(n) 判定。
-- 无法确认的接收者（未绑定/参数/已失效/嵌套表达式）→ receiver_unknown。
+v4 评审修正：
+- **函数体完全独立**：新作用域栈，参数绑定为未知，体内改写不外溢（未调用的
+  函数不再污染外层——unused() 反例已修）。
+- **分支独立分析+汇合**：If/ElseIf/循环体在"外层环境拷贝"里分析，块内经 Assign
+  改写的外层名，块后统一汇合为**未知**（路径不确定 → 后续 Set* 归
+  receiver_unknown）；块内新声明（LocalAssign）不外溢。
+- **ElseIf 补扫**：此前类名比对写成 If 恒不匹配 ElseIf，elseif 分支里的
+  Effect 创建与槽位全部漏记——已修。
+- 绑定三态：E=已确认效果变量 / N=非效果 / U=未知（参数、汇合不确定）。
+  Set* 仅在接收者解析为 E 时入已确认集；N/U/未绑定 → receiver_unknown。
 
-Set* 三类（接口含义口径，同 v2）：handler_slot 四槽位+函数引用；setvalue 按首参
-参数类型分桶（name_ref 仅名字引用）；attr_set 属性数据（含常量名引用）；inline_func
-非槽位传函数字面量；unknown 形态不明；receiver_unknown 接收者不可确认。
+Set* 三类（接口含义口径，同 v3）：handler_slot 四槽位+函数引用；setvalue 按首参
+参数类型分桶（name_ref 仅名字引用）；attr_set 属性数据（含常量名引用）；
+inline_func 非槽位传函数字面量；unknown 形态不明。函数字面量内的 Set* 不识别
+（表达式位置局限同前），clone 口径：:Clone() 方法与 Effect.Clone 静态都计。
 """
 from ..lua.parse import dotted_name, invoke_parts, node_line
 
@@ -21,10 +24,10 @@ _STATICS = {"Effect.CreateEffect": "create", "Effect.GlobalEffect": "global_effe
             "Effect.Clone": "clone"}
 _BLOCKS = ("While", "Repeat", "Fornum", "Forin", "Do")
 _FUNCS = ("Function", "LocalFunction", "Method", "AnonymousFunction")
+E, N, U = True, False, None
 
 
 def _is_funcref(arg):
-    """函数引用（按槽位接口含义）：函数字面量或可解析点分名。"""
     t = type(arg).__name__
     if t in ("Function", "AnonymousFunction"):
         return True
@@ -55,7 +58,6 @@ def _param_kind(arg):
 
 
 def classify_set(stats, detail, method, args, line):
-    """效果变量上的一条 Set* 调用 → 三类（接口含义口径）。"""
     if method == "SetValue":
         kind = _param_kind(args[0] if args else None)
         stats["setvalue_param"][kind] += 1
@@ -82,17 +84,24 @@ def classify_set(stats, detail, method, args, line):
 
 
 def _lookup(name, scopes):
-    """True=效果变量 / False=非效果 / None=未绑定（参数、未声明）。"""
     if not name:
-        return None
+        return "absent"
     for s in reversed(scopes):
         if name in s:
             return s[name]
-    return None
+    return "absent"
+
+
+def _assign_write(scopes, name, val):
+    for s in reversed(scopes):
+        if name in s:
+            s[name] = val
+            return
+    scopes[0][name] = val
 
 
 def scan_effect_vars(tree, detail):
-    """文档序 + 作用域栈扫描 → (已确认 Set* 调用节点 id 集, lifecycle dict)。"""
+    """作用域机扫描 → (已确认 Set* 调用节点 id 集, lifecycle dict)。"""
     ids, life = set(), {"create": 0, "global_effect": 0, "clone": 0}
 
     def is_effect_expr(v, scopes):
@@ -101,22 +110,24 @@ def scan_effect_vars(tree, detail):
             return _STATICS.get(dotted_name(v.func)) is not None
         if vt == "Invoke":
             src, method = invoke_parts(v)
-            return method == "Clone" and _lookup(src, scopes) is True
+            return method == "Clone" and _lookup(src, scopes) is E
         if vt == "Name":
-            return _lookup(dotted_name(v), scopes) is True
+            return _lookup(dotted_name(v), scopes) is E
         return False
 
-    def bind(scopes, name, val):
-        scopes[-1][name] = val
-
-    def assign(scopes, name, val):
-        for s in reversed(scopes):
-            if name in s:
-                s[name] = val
-                return
-        scopes[0][name] = val  # 脚本级全局
+    def bind_life(nm, v, line):
+        vt = type(v).__name__
+        kind = "alias"
+        if vt == "Call":
+            kind = _STATICS.get(dotted_name(v.func), "alias")
+        elif vt == "Invoke":
+            kind = "clone"
+        life[kind] = life.get(kind, 0) + 1
+        detail.append(("lifecycle", kind, line, nm))
 
     def walk_block(block, scopes):
+        """→ 本块内经 Assign 改写的外层可见名集合（供分支汇合）。"""
+        written = set()
         for st in block.body:
             t = type(st).__name__
             if t in ("Assign", "LocalAssign"):
@@ -125,58 +136,60 @@ def scan_effect_vars(tree, detail):
                     nm = dotted_name(tgt)
                     if not nm:
                         continue
-                    val = vals[i] if i < len(vals) else False
-                    (bind if t == "LocalAssign" else assign)(scopes, nm, val)
-                    if val:
-                        kind = "alias"
-                        v = st.values[i]
-                        if type(v).__name__ == "Call":
-                            kind = _STATICS.get(dotted_name(v.func), "alias")
-                        elif type(v).__name__ == "Invoke":
-                            kind = "clone"
-                        life[kind] = life.get(kind, 0) + 1
-                        detail.append(("lifecycle", kind, node_line(st), nm))
+                    val = vals[i] if i < len(vals) else N
+                    if t == "LocalAssign":
+                        scopes[-1][nm] = val
+                    else:
+                        if _lookup(nm, scopes) != "absent":
+                            _assign_write(scopes, nm, val)
+                            written.add(nm)
+                        else:
+                            scopes[0][nm] = val
+                    if val and st.values:
+                        bind_life(nm, st.values[i] if i < len(st.values) else None,
+                                  node_line(st))
             elif t == "Invoke":
                 recv, method = invoke_parts(st)
                 if method and method.startswith("Set") \
-                        and _lookup(recv, scopes) is True:
+                        and _lookup(recv, scopes) is E:
                     ids.add(id(st))
-            elif t in _BLOCKS:
-                child = scopes + [{}]
-                if t == "Forin":
-                    for tgt in st.targets:
-                        nm = dotted_name(tgt)
-                        if nm:
-                            bind(child, nm, None)
-                elif t == "Fornum":
-                    nm = dotted_name(st.target)
-                    if nm:
-                        bind(child, nm, None)
-                walk_block(st.body, child)
             elif t == "If":
-                walk_block(st.body, scopes + [{}])
-                orelse = st.orelse
+                branches, orelse = [st.body], st.orelse
                 while orelse is not None:
                     ot = type(orelse).__name__
                     if ot == "Block":
-                        walk_block(orelse, scopes + [{}])
+                        branches.append(orelse)
                         break
-                    if ot == "If":
-                        walk_block(orelse.body, scopes + [{}])
+                    if ot == "ElseIf":
+                        branches.append(orelse.body)
                         orelse = orelse.orelse
                         continue
                     break
+                for body in branches:
+                    touched = walk_block(body, [dict(s) for s in scopes])
+                    for nm in touched:
+                        _assign_write(scopes, nm, U)
+                        written.add(nm)  # 嵌套块改写向父级传播
+            elif t in _BLOCKS:
+                touched = walk_block(st.body, [dict(s) for s in scopes])
+                for nm in touched:
+                    _assign_write(scopes, nm, U)
+                    written.add(nm)
             elif t in _FUNCS:
-                child = scopes + [{}]
+                child = [{}]
                 for a in st.args:
                     nm = dotted_name(a)
                     if nm:
-                        bind(child, nm, None)  # 参数：未知，遮蔽外层
+                        child[0][nm] = U  # 参数未知
                 if t != "AnonymousFunction":
                     nm = dotted_name(st.name)
                     if nm:
-                        bind(scopes, nm, False)  # 函数对象本身非效果
-                walk_block(st.body, child)
+                        bind(scopes, nm, N)  # 函数对象本身非效果
+                walk_block(st.body, child)  # 独立环境：体内改写不外溢
+        return written
+
+    def bind(scopes, name, val):
+        scopes[-1][name] = val
 
     walk_block(tree.body, [{}])
     return ids, life

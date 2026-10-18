@@ -118,6 +118,7 @@ def walk_file(tree):
             stats["func"]["defs"] += 1
             if any(type(a).__name__ in ("Dots", "Varargs") for a in n.args):
                 stats["func"]["vararg_defs"] += 1
+                detail.append(("ctrl", "vararg_def", node_line(n), "anon"))
         elif t == "Dots":
             stats["ctrl"]["vararg_use"] += 1
             detail.append(("ctrl", "vararg_use", node_line(n), ""))

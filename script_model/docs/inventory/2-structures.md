@@ -2,7 +2,7 @@
 
 > 生成命令：`python -m script_model.cli inventory --zip /home/student/t330034047/semcov/script.zip --db /home/student/t330034047/semcov/script_model/_out/inventory.sqlite3 && python -m script_model.cli report --zip /home/student/t330034047/semcov/script.zip --db /home/student/t330034047/semcov/script_model/_out/inventory.sqlite3`
 
-> 运行元数据：{'build_zip_hash': 'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef', 'files': '13224', 'card_files': '13222', 'lib_files': '2', 'parse_ok': '13224', 'parse_seconds': '249.38', 'analyze_seconds': '14.34', 'wall_seconds': '7.45', 'workers': '48', 'zip_hash_short': 'daeb84794eb19d31', 'build_complete': '1', 'schema_version': '2'}
+> 运行元数据：{'build_zip_hash': 'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef', 'files': '13224', 'card_files': '13222', 'lib_files': '2', 'parse_ok': '13224', 'parse_seconds': '247.51', 'analyze_seconds': '13.98', 'wall_seconds': '6.9', 'workers': '48', 'zip_hash_short': 'daeb84794eb19d31', 'build_complete': '1', 'schema_version': '2'}
 
 > 术语：Goto/Label=Lua 跳转语法；SetLabel/GetLabel=Effect 数值标签，两者无关。
 
@@ -100,55 +100,55 @@
 
 ### Set* 三类（接口含义口径，接收者=效果变量）
 
-- attr_set：114384
-- handler_slot：58352
-- setvalue：9597
-- unknown：44444
+- attr_set：114707
+- handler_slot：58404
+- setvalue：9655
+- unknown：44597
 
 #### SetValue 首参参数类型（当次聚合实测，动态输出）
 
-- expression：985
-- integer：3251
-- name_ref：5360
+- expression：988
+- integer：3264
+- name_ref：5402
 - other：1
 
 #### 处理函数槽位
 
-- SetCondition：12886
+- SetCondition：12900
 - SetCost：5192
-- SetOperation：21097
-- SetTarget：19177
+- SetOperation：21128
+- SetTarget：19184
 
 ### 未知接收者的 Set*（receiver_unknown，保留记录）
 
 | 名称 | 次数 |
 |---|---|
-| SetLabel | 2074 |
-| SetLabelObject | 881 |
-| SetCategory | 544 |
+| SetLabel | 2069 |
+| SetLabelObject | 871 |
+| SetCategory | 543 |
 | SetMaterial | 475 |
-| SetProperty | 214 |
+| SetProperty | 167 |
 | SetUniqueOnField | 164 |
-| SetCode | 153 |
-| SetType | 129 |
-| SetReset | 125 |
 | SetCardTarget | 122 |
 | SetStatus | 118 |
-| SetOperation | 99 |
 | SetTurnCounter | 86 |
 | SetSPSummonOnce | 75 |
-| SetValue | 72 |
-| SetDescription | 41 |
+| SetOperation | 68 |
 | SetCounterLimit | 35 |
-| SetCountLimit | 35 |
+| SetCountLimit | 31 |
+| SetDescription | 22 |
 | SetHint | 20 |
-| SetRange | 19 |
+| SetFlagEffectLabel | 19 |
+| SetType | 17 |
+| SetValue | 14 |
+| SetRange | 13 |
+| SetCode | 12 |
 
 ### Effect 对象生命周期
 
 - alias：51
-- clone：2874
-- create：35360
+- clone：2903
+- create：35472
 - global_effect：0
 - register：35544
 

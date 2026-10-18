@@ -43,16 +43,18 @@ def connect(db_path):
 
 
 def begin_build(conn, zip_hash, paths):
-    """构建隔离（v3）：记录哈希；detail 全量替换（同哈希重跑不追加重复行）；
-    完成标记清零，构建结束后由 run_inventory 置 1——期间 manifest/report 拒绝出报告。
+    """构建隔离（v4）：**先持久化未完成标记并提交，再清库**——中断后
+    build_complete 保持 0，报告命令一律拒绝（评审要求）。detail 整表随构建重建。
     """
+    set_meta(conn, "build_complete", "0")
+    conn.commit()  # 未完成状态先落库：任何中断都停留在"未完成"
     old_hash = get_meta(conn, "build_zip_hash")
     old_paths = {r[0] for r in conn.execute("SELECT path FROM file")}
     if old_hash != zip_hash or old_paths - set(paths):
         conn.executescript("DELETE FROM file;")
-    conn.executescript("DELETE FROM detail;")  # detail 永远整表随当次构建重建
+    conn.executescript("DELETE FROM detail;")
     set_meta(conn, "build_zip_hash", zip_hash)
-    set_meta(conn, "build_complete", "0")
+    conn.commit()
 
 
 def insert_file(conn, path, kind, sha256, encoding, parse_ok, error, stats_json):
