@@ -1,19 +1,14 @@
 # -*- coding: utf-8 -*-
 """effect — initial_effect 效果装配（处理函数优先，样例 6 张驱动口径）：
-- 效果变量：`local eN=Effect.CreateEffect(c)` 或库 helper 调用
-  （aux.Add* 等非 CreateEffect 创建——附 lib_created_effect UNEXPLAINED）；
-- 其后 `eN:SetX(args)` 按接收者变量名归入该效果：全部入 attrs（有序不合并）；
-  SetCondition/Cost/Target/Operation/Value 按角色进 handlers（fn/ 引用），
-  并派生 PhasesView（角色存在才填——仅发动型有完整四槽）；
-  SetLabel/SetLabelObject 提升 labels/label_object；SetOperationInfo 提升
-  OpInfo（categories 按 BinOp+ 展开、count/target/locations 提取列）；
-- c:RegisterEffect(eN) / tc:RegisterEffect(eN) / Duel.RegisterEffect(eN,tp)
-  → register（via 按调用形态，target=效果对象之外的实参）。
+效果变量=CreateEffect/库 helper 创建（后者附 lib_created_effect UNEXPLAINED）；
+其后 eN:SetX(args) 按接收者归入 attrs（有序不合并），五类角色进 handlers 并
+派生 PhasesView，SetLabel/SetLabelObject 提升 labels/label_object，
+SetOperationInfo 提升 OpInfo；RegisterEffect 各形态 → register。
 """
 from script_model.format.base import Unexplained, to_dict
-from script_model.lua.parse import dotted_name
 from script_model.format.effect import (AttrAction, EffectRecord, PhasesView,
                                         RegEntry)
+from script_model.lua.parse import dotted_name
 from script_model.format.refs import LabelAction, OpInfo, RefNode
 
 from .expr import _cls, cv_expr
