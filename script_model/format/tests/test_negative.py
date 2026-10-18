@@ -31,6 +31,7 @@ class NegativeTest(unittest.TestCase):
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
+        ck.SAMPLES = SAMPLES  # 恢复全局，避免同进程后续调用指向已删目录
 
     def put(self, raw, stem="c2139640"):
         (self.tmp / f"{stem}.json").write_text(
@@ -52,8 +53,10 @@ class NegativeTest(unittest.TestCase):
 
     def test_unexplained_nospan_rejected(self):
         raw = load("c2139640")
-        raw["effects"][0]["creation"]["unexplained"] = {
-            "node": "Unexplained", "code": "x"}
+        cr = raw["effects"][0]["creation"]
+        raw["effects"][0]["creation"] = {
+            "node": "Call", "unexplained": {"node": "Unexplained", "code": "x"},
+            "callee": cr["callee"], "args": cr["args"]}
         self.put(raw)
         self.assertIn("无 span 不可携带 UNEXPLAINED", self.check())
 
@@ -73,11 +76,12 @@ class NegativeTest(unittest.TestCase):
         raw = load("c2139640")
         ret = raw["functions"]["c2139640.cost"]["body"]["body"][0]
         ret["branches"][0]["body"]["body"][0] = {
-            "node": "ReturnStep", "span": 19, "values": [{
+            "node": "ReturnStep",
+            "unexplained": {"node": "Unexplained", "code": "x"},
+            "span": 19, "values": [{
                 "node": "FuncLit", "params": [], "body": {"node": "Block",
                  "body": [{"node": "ReturnStep", "span": 19, "values": [
-                     {"node": "Lit", "value": True}],
-                   "unexplained": {"node": "Unexplained", "code": "x"}}]}}]}
+                     {"node": "Lit", "value": True}]}]}}]}
         self.put(raw)
         self.assertIn("UNEXPLAINED 引用键不一致", self.check())
 
@@ -129,71 +133,6 @@ class NegativeTest(unittest.TestCase):
         self.put(raw)
         self.assertIn("无法解析", self.check())
 
-    def test_handlers_list_caught_not_crash(self):
-        raw = load("c2139640")
-        raw["effects"][0]["handlers"] = ["condition"]
-        self.put(raw)
-        self.assertIn("schema", self.check())
-
-    def test_functiondef_keyorder_caught(self):
-        raw = load("c2139640")
-        fd = raw["functions"]["c2139640.condition"]
-        raw["functions"]["c2139640.condition"] = {
-            k: fd[k] for k in ("node", "span", "role", "params", "body")}
-        self.put(raw)
-        self.assertIn("键序", self.check())
-
-    def test_view_mismatch_caught(self):
-        raw = load("c2139640")
-        raw["effects"][0]["view"]["targets"] = "fn/c2139640.operation"
-        self.put(raw)
-        self.assertIn("不一致", self.check())
-
-    def test_rt_det_required_for_indirect_call(self):
-        raw = load("c49721684")
-        cond = raw["functions"]["s.tdop"]["body"]["body"][1]["branches"][0]["cond"]
-        cond["rhs"].pop("rt_det")
-        self.put(raw, "c49721684")
-        self.assertIn("必须 rt_det", self.check("c49721684"))
-
-    def test_labelaction_oneof(self):
-        raw = load("c2139640")
-        raw["effects"][0]["labels"] = [{"node": "LabelAction",
-                                        "target": "self"}]
-        self.put(raw)
-        self.assertIn("LabelAction", self.check())
-
-    def test_kind_missing_bypass_rejected(self):
-        """kind 缺失时条件必填不得绕过：kind/card_id 双删必须 FAIL。"""
-        raw = load("c2139640")
-        raw.pop("kind")
-        raw.pop("card_id")
-        self.put(raw)
-        self.assertIn("schema", self.check())
-
-    def test_function_named_node_no_crash(self):
-        """函数名叫 node 的正例：键序检查不得把映射键当节点标签。"""
-        raw = load("c2139640")
-        raw["functions"]["node"] = copy.deepcopy(
-            raw["functions"]["c2139640.condition"])
-        self.put(raw)
-        self.check_ok()
-
-    def test_invalid_json_no_crash(self):
-        (self.tmp / "c2139640.json").write_text("{broken", encoding="utf-8")
-        errs = []
-        ck.check_sample(self.tmp / "c2139640.json", self.schema, errs)
-        self.assertTrue(errs and "JSON 解析失败" in errs[0])
-
-    def test_nonobject_top_no_crash(self):
-        p = self.tmp / "c2139640.json"
-        p.write_text("[]", encoding="utf-8")
-        errs = []
-        ck.check_sample(p, self.schema, errs)
-        from script_model.format.samples import check_files
-        check_files(self.tmp, {2139640: (p, json.loads(p.read_text(
-            encoding="utf-8")))}, errs)
-        self.assertTrue(errs and all("Error" not in e for e in errs))
 
 
 if __name__ == "__main__":

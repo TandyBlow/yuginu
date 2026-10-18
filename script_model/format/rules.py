@@ -40,6 +40,19 @@ def _refkey(d, scope):
     return f"{scope}@{sp}" if isinstance(sp, int) and sp >= 1 else None
 
 
+def _static_path(d):
+    """静态调用路径：Name，或 Field 且 obj 递归静态（`a.b.c` / `tc.mat_filter`）；
+    `g().x` 这类动态接收者不计——目标绑定属运行时，必须 rt_det（四审 P1）。"""
+    if not isinstance(d, dict):
+        return False
+    k = d.get("node")
+    if k == "Name":
+        return True
+    if k == "Field":
+        return _static_path(d.get("obj"))
+    return False
+
+
 def _walk(d, scope, label_scope, chk):
     if isinstance(d, list):
         for x in d:
@@ -68,9 +81,7 @@ def _walk(d, scope, label_scope, chk):
         if t == "label_object" and (o is None or v is not None):
             chk.setdefault("label_bad", []).append(f"{scope}@{sp}(label_object)")
     if kind == "Call":
-        callee = d.get("callee")
-        ck = callee.get("node") if isinstance(callee, dict) else None
-        if ck not in (None, "Name", "Field") and d.get("rt_det") is not True:
+        if not _static_path(d.get("callee")) and d.get("rt_det") is not True:
             chk.setdefault("rt_det_missing", []).append(f"{scope}@{sp}")
     if kind == "EffectRecord":
         chk.setdefault("eff_ids", []).append(d.get("node_id"))

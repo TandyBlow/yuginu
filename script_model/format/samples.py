@@ -37,7 +37,10 @@ def check_files(samples_dir, raw_by_card, errs):
         if not isinstance(raw, dict) or raw.get("node") != "CardScript":
             errs.append(f"{path.name}: 顶层缺损，跳过文件完整性检查")
             continue
-        if raw.get("kind") == "card" and (
+        kind = raw.get("kind")
+        if path.stem[1:].isdigit() and kind != "card":
+            errs.append(f"{path.name}: c<id> 文件名要求 kind=card，得 {kind!r}")
+        if kind == "card" and (
                 raw.get("card_id") != cid or path.stem != f"c{cid}"):
             # kind 必填由 schema 兜底；缺失时此分支不触发（schema 已 FAIL）
             errs.append(f"{path.name}: card_id 与文件名不符")
