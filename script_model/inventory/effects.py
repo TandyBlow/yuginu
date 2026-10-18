@@ -126,7 +126,16 @@ def scan_effect_vars(tree, detail):
         detail.append(("lifecycle", kind, line, nm))
 
     def walk_block(block, scopes):
-        """→ 本块内经 Assign 改写的外层可见名集合（供分支汇合）。"""
+        """→ 本块内"跨块写"的名字集合（最近绑定不在本块作用域的 Assign 写）。
+
+        语义（v5 评审修正）：
+        - 循环变量（Fornum.target/Forin.targets）绑定为本块局部非效果值——遮蔽外层
+          同名（`for e=1,2 do e:SetType(..) end` 的 e 不再误认外层 Effect）；
+        - If/ElseIf/else 与循环体各自在"外层环境拷贝"中分析，互不可见、也不在分析
+          途中污染外层；全部分支结束后按"改写过外层名的并集"一次性汇合为 U；
+        - 写入本块已声明名字（LocalAssign 声明或块内遮蔽）不外溢——
+          `do local e=5; e=nil end` 不影响外层。
+        """
         written = set()
         for st in block.body:
             t = type(st).__name__
@@ -140,11 +149,12 @@ def scan_effect_vars(tree, detail):
                     if t == "LocalAssign":
                         scopes[-1][nm] = val
                     else:
-                        if _lookup(nm, scopes) != "absent":
-                            _assign_write(scopes, nm, val)
-                            written.add(nm)
-                        else:
+                        if _lookup(nm, scopes) == "absent":
                             scopes[0][nm] = val
+                        else:
+                            _assign_write(scopes, nm, val)
+                            if nm not in scopes[-1]:
+                                written.add(nm)  # 最近绑定不在本块——跨块写
                     if val and st.values:
                         bind_life(nm, st.values[i] if i < len(st.values) else None,
                                   node_line(st))
@@ -165,16 +175,29 @@ def scan_effect_vars(tree, detail):
                         orelse = orelse.orelse
                         continue
                     break
-                for body in branches:
-                    touched = walk_block(body, [dict(s) for s in scopes])
-                    for nm in touched:
-                        _assign_write(scopes, nm, U)
-                        written.add(nm)  # 嵌套块改写向父级传播
-            elif t in _BLOCKS:
-                touched = walk_block(st.body, [dict(s) for s in scopes])
-                for nm in touched:
+                touched = set()
+                for body in branches:  # 各分支从同一份进入前环境独立分析
+                    touched |= walk_block(body, [dict(s) for s in scopes] + [{}])
+                for nm in touched:  # 全部分支结束后一次性汇合
                     _assign_write(scopes, nm, U)
-                    written.add(nm)
+                    if nm not in scopes[-1]:
+                        written.add(nm)
+            elif t in _BLOCKS:
+                child = [dict(s) for s in scopes] + [{}]
+                if t == "Forin":
+                    for tgt in st.targets:
+                        nm = dotted_name(tgt)
+                        if nm:
+                            child[-1][nm] = N  # 循环变量：非效果，遮蔽外层
+                elif t == "Fornum":
+                    nm = dotted_name(st.target)
+                    if nm:
+                        child[-1][nm] = N
+                touched = walk_block(st.body, child)
+                for nm in touched:  # 逃出循环体的写才汇合；块内局部写丢弃
+                    _assign_write(scopes, nm, U)
+                    if nm not in scopes[-1]:
+                        written.add(nm)
             elif t in _FUNCS:
                 child = [{}]
                 for a in st.args:
