@@ -43,12 +43,16 @@ def connect(db_path):
 
 
 def begin_build(conn, zip_hash, paths):
-    """构建隔离：zip 哈希变化或文件集合变化 → 清空重建。"""
+    """构建隔离（v3）：记录哈希；detail 全量替换（同哈希重跑不追加重复行）；
+    完成标记清零，构建结束后由 run_inventory 置 1——期间 manifest/report 拒绝出报告。
+    """
     old_hash = get_meta(conn, "build_zip_hash")
     old_paths = {r[0] for r in conn.execute("SELECT path FROM file")}
     if old_hash != zip_hash or old_paths - set(paths):
-        conn.executescript("DELETE FROM file; DELETE FROM detail;")
+        conn.executescript("DELETE FROM file;")
+    conn.executescript("DELETE FROM detail;")  # detail 永远整表随当次构建重建
     set_meta(conn, "build_zip_hash", zip_hash)
+    set_meta(conn, "build_complete", "0")
 
 
 def insert_file(conn, path, kind, sha256, encoding, parse_ok, error, stats_json):

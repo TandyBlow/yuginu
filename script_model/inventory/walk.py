@@ -17,7 +17,7 @@
 from collections import Counter
 
 from ..lua.parse import dotted_name, invoke_parts, iter_nodes, node_line
-from .effects import classify_set, collect_effect_vars
+from .effects import classify_set, scan_effect_vars
 
 _CTRL_DETAIL = ("While", "Repeat", "Fornum", "Forin", "Goto", "Label", "Break")
 _FUNCS = ("Function", "LocalFunction", "Method")
@@ -57,7 +57,7 @@ def _is_chk0(test):
 def walk_file(tree):
     """两遍扫描 → (stats, detail)。"""
     stats, detail = _empty(), []
-    eff_vars, life = collect_effect_vars(tree, detail)
+    eff_ids, life = scan_effect_vars(tree, detail)
     stats["lifecycle"].update(life)
 
     for n in iter_nodes(tree):
@@ -83,7 +83,7 @@ def walk_file(tree):
                 stats["lifecycle"]["register"] += 1
                 detail.append(("lifecycle", "register", node_line(n), str(recv)))
             elif method.startswith("Set"):
-                if recv in eff_vars:
+                if id(n) in eff_ids:
                     classify_set(stats, detail, method, n.args, node_line(n))
                 else:
                     stats["receiver_unknown"][method] += 1
@@ -103,8 +103,9 @@ def walk_file(tree):
             detail.append(("ctrl", t, node_line(n), ""))
         elif t in _FUNCS:
             stats["func"]["defs"] += 1
-            if any(type(a).__name__ == "Dots" for a in n.args):
+            if any(type(a).__name__ in ("Dots", "Varargs") for a in n.args):
                 stats["func"]["vararg_defs"] += 1
+                detail.append(("ctrl", "vararg_def", node_line(n), ""))
             if "chk" in {dotted_name(a) for a in n.args}:
                 stats["chk"]["funcs_with_chk"] += 1
             fd = dotted_name(getattr(n, "name", None))
@@ -115,7 +116,7 @@ def walk_file(tree):
         elif t == "AnonymousFunction":
             stats["func"]["anon"] += 1
             stats["func"]["defs"] += 1
-            if any(type(a).__name__ == "Dots" for a in n.args):
+            if any(type(a).__name__ in ("Dots", "Varargs") for a in n.args):
                 stats["func"]["vararg_defs"] += 1
         elif t == "Dots":
             stats["ctrl"]["vararg_use"] += 1

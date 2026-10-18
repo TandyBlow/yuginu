@@ -67,7 +67,7 @@ def cmd_report(args):
                           args.zip, args.db)
     reports.failures_md(conn, xc, _out("3-failures.md"), args.db)
     n_miss = gaps.gaps_md(agg_all, _out("4-gaps.md"), args.db)
-    n_detail = reports.export_detail(conn, _out("5-detail.tsv.gz"))
+    n_detail = reports.export_detail(conn, _OUT_DIR)
     print(f"report done. MISS={n_miss} 未解析依赖={len(xc['unresolved'])} "
           f"明细行={n_detail}")
 

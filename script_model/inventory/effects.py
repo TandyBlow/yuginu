@@ -1,31 +1,26 @@
 # -*- coding: utf-8 -*-
-"""effects — 效果变量识别与 Set* 按接口含义分类（①②评审修正版）。
+"""effects — 效果变量识别（v3：作用域感知）与 Set* 按接口含义分类。
 
-效果变量识别口径：
-- Effect.CreateEffect / Effect.GlobalEffect / Effect.Clone 静态调用的赋值目标
-- **:Clone() 方法形态**：local e2 = e1:Clone() —— e2 入效果变量集，计 clone
-- **别名**：local e3 = e1（e1 已是效果变量）—— e3 入效果变量集
-- 作用域：全文件扁平（文档顺序、赋值先于使用）；函数级作用域不作区分（局限已记）
+v3 评审修正：
+- **作用域栈**：函数体/do 块/循环体各开新作用域；for 循环变量、函数参数在子作用域
+  绑定（参数绑定为"未知"，遮蔽外层同名）。
+- **改赋值失效**：已确认的效果变量被重赋值为非效果值（含被局部声明遮蔽）后，失效
+  ——后续 Set* 归 receiver_unknown。
+- **返回值改为"已确认的 Set* 调用节点 id 集"**（statement 位置的 Invoke；嵌在
+  表达式内的 Set* 不识别，落 receiver_unknown——局限已记）。walk 侧按 id(n) 判定。
+- 无法确认的接收者（未绑定/参数/已失效/嵌套表达式）→ receiver_unknown。
 
-Set* 三类（接收者=效果变量，按接口含义分类）：
-- handler_slot：SetCondition/SetCost/SetTarget/SetOperation 且实参为函数或可解析
-  点分名（槽位接口即"注册处理函数"，名字引用按函数引用解释）
-- setvalue：SetValue，首参参数类型另表（function/integer/boolean/name_ref/
-  expression/other——name_ref 仅表示名字引用，指向类型未解析）
-- attr_set：其余 Set* 的属性数据写入——**SetType(EFFECT_TYPE_SINGLE) 这类常量名
-  引用归此，不算函数引用**；SetLabel（标签数据、后写覆盖）在此类
-- inline_func：非四槽位但实参为函数字面量（匿名/内联 function）
-- unknown：无法归类的实参形态
-- **receiver_unknown：接收者不是已识别效果变量的 Set*** ——不参与上述分类，单独
-  计数并进明细（评审要求：未确认的接收者保留记录）
-
-clone 口径：:Clone() 方法与 Effect.Clone 静态都计入 lifecycle.clone。
+Set* 三类（接口含义口径，同 v2）：handler_slot 四槽位+函数引用；setvalue 按首参
+参数类型分桶（name_ref 仅名字引用）；attr_set 属性数据（含常量名引用）；inline_func
+非槽位传函数字面量；unknown 形态不明；receiver_unknown 接收者不可确认。
 """
 from ..lua.parse import dotted_name, invoke_parts, node_line
 
 SLOTS = ("SetCondition", "SetCost", "SetTarget", "SetOperation")
 _STATICS = {"Effect.CreateEffect": "create", "Effect.GlobalEffect": "global_effect",
             "Effect.Clone": "clone"}
+_BLOCKS = ("While", "Repeat", "Fornum", "Forin", "Do")
+_FUNCS = ("Function", "LocalFunction", "Method", "AnonymousFunction")
 
 
 def _is_funcref(arg):
@@ -54,42 +49,9 @@ def _param_kind(arg):
         return "boolean"
     if t == "Name" or (t == "Index" and dotted_name(arg) is not None):
         return "name_ref"
-    if t.endswith("Op") or t in ("Invoke", "Call", "Dots"):
+    if t.endswith("Op") or t in ("Invoke", "Call", "Dots", "Varargs"):
         return "expression"
     return "other"
-
-
-def iter_nodes_assigns(tree):
-    from ..lua.parse import iter_nodes
-    for n in iter_nodes(tree):
-        if type(n).__name__ in ("Assign", "LocalAssign"):
-            yield n
-
-
-def collect_effect_vars(tree, detail):
-    """pass1：效果变量集（含 Clone/别名）+ 生命周期 → (set, dict)。"""
-    eff_vars, life = set(), {"create": 0, "global_effect": 0, "clone": 0}
-    for n in iter_nodes_assigns(tree):
-        if len(n.targets) != 1:
-            continue
-        name = dotted_name(n.targets[0])
-        if not name or not n.values:
-            continue
-        v = n.values[0]
-        vt = type(v).__name__
-        kind = _STATICS.get(dotted_name(v.func)) if vt == "Call" else None
-        src, method = invoke_parts(v) if vt == "Invoke" else (None, None)
-        vname = dotted_name(v) if vt == "Name" else None
-        alias = vname is not None and vname in eff_vars
-        if kind or (method == "Clone" and src in eff_vars) or alias:
-            if kind:
-                life[kind] += 1
-            elif method == "Clone":
-                life["clone"] += 1
-            eff_vars.add(name)
-            detail.append(("lifecycle", kind or ("clone" if method == "Clone" else "alias"),
-                           node_line(n), name))
-    return eff_vars, life
 
 
 def classify_set(stats, detail, method, args, line):
@@ -110,11 +72,111 @@ def classify_set(stats, detail, method, args, line):
         bucket = "unknown"
     elif t in ("Function", "AnonymousFunction"):
         bucket = "inline_func"
-    elif t in ("Name", "Index", "Number", "TrueExpr", "FalseExpr", "String"):
-        bucket = "attr_set"
-    elif t == "UMinusOp" and type(args[0].operand).__name__ == "Number":
+    elif t in ("Name", "Index", "Number", "TrueExpr", "FalseExpr", "String") \
+            or (t == "UMinusOp" and type(args[0].operand).__name__ == "Number"):
         bucket = "attr_set"
     else:
         bucket = "unknown"
     stats["set_class"][bucket] += 1
     detail.append(("set_class", f"{method}:{bucket}", line, ""))
+
+
+def _lookup(name, scopes):
+    """True=效果变量 / False=非效果 / None=未绑定（参数、未声明）。"""
+    if not name:
+        return None
+    for s in reversed(scopes):
+        if name in s:
+            return s[name]
+    return None
+
+
+def scan_effect_vars(tree, detail):
+    """文档序 + 作用域栈扫描 → (已确认 Set* 调用节点 id 集, lifecycle dict)。"""
+    ids, life = set(), {"create": 0, "global_effect": 0, "clone": 0}
+
+    def is_effect_expr(v, scopes):
+        vt = type(v).__name__
+        if vt == "Call":
+            return _STATICS.get(dotted_name(v.func)) is not None
+        if vt == "Invoke":
+            src, method = invoke_parts(v)
+            return method == "Clone" and _lookup(src, scopes) is True
+        if vt == "Name":
+            return _lookup(dotted_name(v), scopes) is True
+        return False
+
+    def bind(scopes, name, val):
+        scopes[-1][name] = val
+
+    def assign(scopes, name, val):
+        for s in reversed(scopes):
+            if name in s:
+                s[name] = val
+                return
+        scopes[0][name] = val  # 脚本级全局
+
+    def walk_block(block, scopes):
+        for st in block.body:
+            t = type(st).__name__
+            if t in ("Assign", "LocalAssign"):
+                vals = [is_effect_expr(v, scopes) for v in st.values]
+                for i, tgt in enumerate(st.targets):
+                    nm = dotted_name(tgt)
+                    if not nm:
+                        continue
+                    val = vals[i] if i < len(vals) else False
+                    (bind if t == "LocalAssign" else assign)(scopes, nm, val)
+                    if val:
+                        kind = "alias"
+                        v = st.values[i]
+                        if type(v).__name__ == "Call":
+                            kind = _STATICS.get(dotted_name(v.func), "alias")
+                        elif type(v).__name__ == "Invoke":
+                            kind = "clone"
+                        life[kind] = life.get(kind, 0) + 1
+                        detail.append(("lifecycle", kind, node_line(st), nm))
+            elif t == "Invoke":
+                recv, method = invoke_parts(st)
+                if method and method.startswith("Set") \
+                        and _lookup(recv, scopes) is True:
+                    ids.add(id(st))
+            elif t in _BLOCKS:
+                child = scopes + [{}]
+                if t == "Forin":
+                    for tgt in st.targets:
+                        nm = dotted_name(tgt)
+                        if nm:
+                            bind(child, nm, None)
+                elif t == "Fornum":
+                    nm = dotted_name(st.target)
+                    if nm:
+                        bind(child, nm, None)
+                walk_block(st.body, child)
+            elif t == "If":
+                walk_block(st.body, scopes + [{}])
+                orelse = st.orelse
+                while orelse is not None:
+                    ot = type(orelse).__name__
+                    if ot == "Block":
+                        walk_block(orelse, scopes + [{}])
+                        break
+                    if ot == "If":
+                        walk_block(orelse.body, scopes + [{}])
+                        orelse = orelse.orelse
+                        continue
+                    break
+            elif t in _FUNCS:
+                child = scopes + [{}]
+                for a in st.args:
+                    nm = dotted_name(a)
+                    if nm:
+                        bind(child, nm, None)  # 参数：未知，遮蔽外层
+                if t != "AnonymousFunction":
+                    nm = dotted_name(st.name)
+                    if nm:
+                        bind(scopes, nm, False)  # 函数对象本身非效果
+                walk_block(st.body, child)
+
+    walk_block(tree.body, [{}])
+    return ids, life

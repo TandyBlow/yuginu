@@ -33,16 +33,37 @@ def sha256_file(path):
 
 
 def ensure_build_matches(conn, zip_path):
+    """报告命令的放行条件（评审 v3）：哈希存在且一致、构建已完成、文件集一致。"""
     actual = sha256_file(zip_path)
     recorded = None
     row = conn.execute(
         "SELECT value FROM meta WHERE key='build_zip_hash'").fetchone()
     if row:
         recorded = row[0]
-    if recorded and recorded != actual:
+    if not recorded:
+        raise BuildMismatch("数据库没有 build_zip_hash（空库或未跑过 inventory），拒绝出报告")
+    done = conn.execute(
+        "SELECT value FROM meta WHERE key='build_complete'").fetchone()
+    if not done or done[0] != "1":
+        raise BuildMismatch("构建未完成（build_complete≠1），拒绝出报告")
+    if recorded != actual:
         raise BuildMismatch(
             f"数据库所属构建 zip_hash={recorded[:16]}… 与当前 zip {actual[:16]}… 不一致，"
             f"请先重跑 inventory（python -m script_model.cli inventory）")
+    zf = zipfile.ZipFile(zip_path)
+    expect = {"card": 0, "lib": 0}
+    for name in zf.namelist():
+        base = name.split("/")[-1]
+        if name.endswith(".lua") and base.startswith("c"):
+            expect["card"] += 1
+        elif name in ("script/utility.lua", "script/procedure.lua"):
+            expect["lib"] += 1
+    for kind, want in expect.items():
+        got = conn.execute("SELECT COUNT(*) FROM file WHERE kind=?",
+                           (kind,)).fetchone()[0]
+        if got != want:
+            raise BuildMismatch(
+                f"文件集不符：库内 kind={kind} {got} 件，当前 zip 应为 {want} 件，拒绝出报告")
     return actual
 
 

@@ -99,6 +99,7 @@ def run_inventory(zip_path, conn, workers=8):
     for k, v in meta.items():
         set_meta(conn, k, v)
     set_meta(conn, "zip_hash_short", zip_hash[:16])
+    set_meta(conn, "build_complete", "1")  # 完成标记：报告命令的放行条件之一
     conn.commit()
     return meta
 

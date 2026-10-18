@@ -26,10 +26,10 @@
 - 库可调用名：360
 - 库字段名：375
 - 卡片脚本内自定义 aux 的文件数：143
-- 全池调用：18490
-- 全池引用：3560
-- 已覆盖：22037
-- 未解析：13
+- 全池调用：18596
+- 全池引用：3838
+- 已覆盖：22417
+- 未解析：17
 - 口径：调用要求可调用定义；引用要求有声明；=nil 不算函数定义；跨脚本定义记未解析（加载顺序静态不可知）
 
 - **常量表**：zip 内无 constant.lua；常量由引擎注入（YGOSharp 核心），⑤引擎对照核实
@@ -59,7 +59,7 @@
 
 - **转换规则**：尚未建立（③阶段生成，届时带版本号）
 
-## aux 未解析明细（13 条，进①-3）
+## aux 未解析明细（17 条，进①-3）
 
 - `script/c12381100.lua`：call `aux.FCheckAdditional` → lib_nil_field
 - `script/c12381100.lua`：call `aux.FGoalCheckAdditional` → lib_nil_field
@@ -74,3 +74,7 @@
 - `script/c63972571.lua`：ref `aux.TURE` → no_def
 - `script/c93053159.lua`：call `aux.FCheckAdditional` → lib_nil_field
 - `script/c93053159.lua`：call `aux.FGoalCheckAdditional` → lib_nil_field
+- `script/procedure.lua`：call `aux.FCheckAdditional` → lib_nil_field
+- `script/procedure.lua`：call `aux.FGoalCheckAdditional` → lib_nil_field
+- `script/procedure.lua`：call `aux.RCheckAdditional` → lib_nil_field
+- `script/procedure.lua`：call `aux.RGCheckAdditional` → lib_nil_field

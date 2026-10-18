@@ -39,18 +39,26 @@ def _merge_defs(rows):
 
 
 def check(rows):
-    """rows = [(path, kind, parse_ok, err, stats)] → dict(summary, unresolved)"""
+    """rows = [(path, kind, parse_ok, err, stats)] → dict(summary, unresolved)
+
+    计数口径：调用/引用次数按（文件, 名称）去重统计；调用位置级次数以 detail 表
+    aux_call/aux_ref 行为准。**库文件自身也是 aux 的使用方**：lib 内调用/引用
+    只被 lib 自己的定义覆盖（引擎先载公共库，卡片脚本定义不可能覆盖库内使用）。
+    """
     lib_funcs, lib_fields, card_defs = _merge_defs(rows)
     unresolved = []
     n_call = n_ref = n_cov = 0
     for path, kind, _ok, _err, stats in rows:
-        if kind != "card" or not stats:
+        if not stats or kind not in ("card", "lib"):
             continue
-        own = card_defs.get(path, {})
-        others_callable = {n for p, d in card_defs.items() if p != path
-                           for n, k in d.items() if k == "func"}
-        others_declared = {n for p, d in card_defs.items() if p != path
-                           for n in d}
+        if kind == "card":
+            own = card_defs.get(path, {})
+            others_callable = {n for p, d in card_defs.items() if p != path
+                               for n, k in d.items() if k == "func"}
+            others_declared = {n for p, d in card_defs.items() if p != path
+                               for n in d}
+        else:  # lib：只能被 lib 自身覆盖
+            own, others_callable, others_declared = {}, set(), set()
         for name in stats.get("aux_calls", {}):
             n_call += 1
             if name in lib_funcs or lib_fields.get(name) == "func":

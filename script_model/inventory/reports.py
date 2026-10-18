@@ -11,6 +11,7 @@
   line,extra），可追溯到文件与行号。
 """
 import gzip
+import os
 
 from .run import load_all
 
@@ -97,16 +98,22 @@ def failures_md(conn, xc, out_path, db_path):
     _write(out_path, L)
 
 
-def export_detail(conn, out_path):
-    """detail 表全量 → gzip TSV（可追溯到文件与行号）。"""
-    n = 0
-    with gzip.open(out_path, "wt", encoding="utf-8", compresslevel=6) as f:
-        f.write("path\tconstruct\tkey\tline\textra\n")
-        for row in conn.execute(
-                "SELECT path,construct,key,line,extra FROM detail ORDER BY path,line"):
-            f.write("\t".join(str(x) for x in row) + "\n")
-            n += 1
-    return n
+def export_detail(conn, out_dir):
+    """detail 表全量 → 3 份 gzip TSV 分片（单批 ~0.65MB，适配推送网络阈值）。"""
+    rows = conn.execute(
+        "SELECT path,construct,key,line,extra FROM detail ORDER BY path,line").fetchall()
+    k = 3
+    n_total = 0
+    for i in range(k):
+        part = rows[i * len(rows) // k:(i + 1) * len(rows) // k]
+        out_path = os.path.join(out_dir, f"5-detail.part{i + 1}of{k}.tsv.gz")
+        with gzip.open(out_path, "wt", encoding="utf-8", compresslevel=9) as f:
+            if i == 0:
+                f.write("path\tconstruct\tkey\tline\textra\n")
+            for r in part:
+                f.write("\t".join(str(x) for x in r) + "\n")
+        n_total += len(part)
+    return n_total
 
 
 def _write(out_path, lines):

@@ -2,7 +2,7 @@
 
 > 生成命令：`python -m script_model.cli inventory --zip D:/software/MDPro3/Data/script.zip --db D:\others\yuginu\script_model\_out\inventory.sqlite3 && python -m script_model.cli report --zip D:/software/MDPro3/Data/script.zip --db D:\others\yuginu\script_model\_out\inventory.sqlite3`
 
-> 运行元数据：{'build_zip_hash': 'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef', 'files': '13224', 'card_files': '13222', 'lib_files': '2', 'parse_ok': '13224', 'parse_seconds': '520.0', 'analyze_seconds': '47.29', 'wall_seconds': '75.29', 'workers': '8', 'zip_hash_short': 'daeb84794eb19d31', 'schema_version': '2'}
+> 运行元数据：{'build_zip_hash': 'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef', 'files': '13224', 'card_files': '13222', 'lib_files': '2', 'parse_ok': '13224', 'parse_seconds': '778.02', 'analyze_seconds': '44.23', 'wall_seconds': '107.42', 'workers': '8', 'zip_hash_short': 'daeb84794eb19d31', 'build_complete': '1', 'schema_version': '2'}
 
 > 术语：Goto/Label=Lua 跳转语法；SetLabel/GetLabel=Effect 数值标签，两者无关。
 
@@ -100,54 +100,55 @@
 
 ### Set* 三类（接口含义口径，接收者=效果变量）
 
-- attr_set：114729
-- handler_slot：58404
-- setvalue：9660
-- unknown：44610
+- attr_set：114384
+- handler_slot：58352
+- setvalue：9597
+- unknown：44444
 
 #### SetValue 首参参数类型（当次聚合实测，动态输出）
 
-- expression：991
-- integer：3265
-- name_ref：5403
+- expression：985
+- integer：3251
+- name_ref：5360
 - other：1
 
 #### 处理函数槽位
 
-- SetCondition：12900
+- SetCondition：12886
 - SetCost：5192
-- SetOperation：21128
-- SetTarget：19184
+- SetOperation：21097
+- SetTarget：19177
 
 ### 未知接收者的 Set*（receiver_unknown，保留记录）
 
 | 名称 | 次数 |
 |---|---|
-| SetLabel | 2063 |
-| SetLabelObject | 869 |
-| SetCategory | 543 |
+| SetLabel | 2074 |
+| SetLabelObject | 881 |
+| SetCategory | 544 |
 | SetMaterial | 475 |
+| SetProperty | 214 |
 | SetUniqueOnField | 164 |
-| SetProperty | 162 |
+| SetCode | 153 |
+| SetType | 129 |
+| SetReset | 125 |
 | SetCardTarget | 122 |
 | SetStatus | 118 |
+| SetOperation | 99 |
 | SetTurnCounter | 86 |
 | SetSPSummonOnce | 75 |
-| SetOperation | 68 |
+| SetValue | 72 |
+| SetDescription | 41 |
 | SetCounterLimit | 35 |
-| SetCountLimit | 29 |
-| SetDescription | 21 |
+| SetCountLimit | 35 |
 | SetHint | 20 |
-| SetFlagEffectLabel | 19 |
-| SetType | 13 |
-| SetRange | 13 |
-| SetCost | 10 |
-| SetValue | 9 |
+| SetRange | 19 |
 
 ### Effect 对象生命周期
 
-- clone：2906
-- create：35476
+- alias：51
+- clone：2874
+- create：35360
 - global_effect：0
 - register：35544
 
@@ -158,7 +159,7 @@
 - funcs_with_chk：21700
 - anon：57
 - defs：93309
-- vararg_defs：0
+- vararg_defs：7
 
 ### 控制流
 
@@ -189,7 +190,7 @@
 - multi_assign：83
 - multi_local：2945
 - multi_return：45
-- vararg_defs：0
+- vararg_defs：7
 - vararg_use：7
 
 ### 状态读写相关调用（calls+methods 两口径合计）
@@ -253,7 +254,7 @@
 - vararg_use：59
 - anon：68
 - defs：441
-- vararg_defs：0
+- vararg_defs：44
 
 ### aux 定义面
 
