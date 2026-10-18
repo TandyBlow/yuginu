@@ -76,9 +76,9 @@ class NegativeTest(unittest.TestCase):
         raw = load("c2139640")
         ret = raw["functions"]["c2139640.cost"]["body"]["body"][0]
         ret["branches"][0]["body"]["body"][0] = {
-            "node": "ReturnStep",
+            "node": "ReturnStep", "span": 19,
             "unexplained": {"node": "Unexplained", "code": "x"},
-            "span": 19, "values": [{
+            "values": [{
                 "node": "FuncLit", "params": [], "body": {"node": "Block",
                  "body": [{"node": "ReturnStep", "span": 19, "values": [
                      {"node": "Lit", "value": True}]}]}}]}
@@ -106,8 +106,11 @@ class NegativeTest(unittest.TestCase):
 
     def test_fake_id_rejected(self):
         raw = load("c2139640")
-        raw["functions"]["c2139640.cost"]["unexplained"] = {
-            "node": "Unexplained", "code": "x"}
+        fd = raw["functions"]["c2139640.cost"]
+        new = {"node": "FunctionDef", "span": fd["span"],
+               "unexplained": {"node": "Unexplained", "code": "x"}}
+        new.update({k: v for k, v in fd.items() if k not in ("node", "span")})
+        raw["functions"]["c2139640.cost"] = new
         raw.update(status="partial", unexplained_ids=["fake/key"])
         self.put(raw)
         self.assertIn("引用键不一致", self.check())

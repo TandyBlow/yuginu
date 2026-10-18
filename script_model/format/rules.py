@@ -50,6 +50,8 @@ def _static_path(d):
         return True
     if k == "Field":
         return _static_path(d.get("obj"))
+    if k == "Paren":  # (f)(x) 是静态调用——括号只做单值调整，不改变绑定
+        return _static_path(d.get("expr"))
     return False
 
 

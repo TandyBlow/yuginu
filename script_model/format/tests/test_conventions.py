@@ -50,7 +50,6 @@ class SerializationTest(unittest.TestCase):
         self.assertNotIn("key", lead["entries"][0])       # {g(), a=1}：g 非末位→截断
         self.assertEqual(lead["entries"][-1]["key"], {"node": "Lit", "value": "a"})
         self.assertNotIn("key", tail["entries"][-1])      # {a=1, g()}：末位数组部→展开
-        self.assertIs(tail["entries"][-1]["key"], None) if False else None
 
 
 class SchemaTest(unittest.TestCase):

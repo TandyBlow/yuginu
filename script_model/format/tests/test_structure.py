@@ -109,6 +109,19 @@ class StructureTest(unittest.TestCase):
         self.put(raw)
         self.assertIn("必须 rt_det", self.check())
 
+    def test_paren_static_callee_passes(self):
+        """(f)(x)：Paren 只做单值调整，静态性随内层 Name——不强制 rt_det。"""
+        raw = load("c2139640")
+        raw["functions"]["c2139640.operation"]["body"]["body"][0] = {
+            "node": "CallStep", "expr": {"node": "Call",
+             "callee": {"node": "Paren",
+              "expr": {"node": "Name", "id": "c2139640.operation"}},
+             "args": []}}
+        self.put(raw)
+        errs = []
+        ck.check_sample(self.tmp / "c2139640.json", self.schema, errs)
+        self.assertEqual(errs, [], f"(f)(x) 应静态合法：{errs}")
+
     def test_card_filename_requires_card_kind(self):
         """c<id> 文件名 ⇒ kind 必须 card；lib 不允许占用卡片样例名。"""
         raw = load("c2139640")
