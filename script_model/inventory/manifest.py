@@ -24,6 +24,12 @@ class BuildMismatch(RuntimeError):
     pass
 
 
+def _scrub(s):
+    """产物中的路径脱敏：家目录以 ~ 呈现，不携带部署机用户名/绝对路径。"""
+    home = os.path.expanduser("~")
+    return s.replace(home, "~") if home and home != "/" else s
+
+
 def sha256_file(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -126,7 +132,7 @@ def build_manifest(zip_path, cdb_path, strings_path, agg, conn, out_path,
     m = {
         "构建一致性": {"数据库 build_zip_hash": actual_hash,
                         "核对结果": "一致（manifest/report 前强制核对）"},
-        "脚本包": {"路径": zip_path, "SHA-256": actual_hash,
+        "脚本包": {"路径": _scrub(zip_path), "SHA-256": actual_hash,
                    "条目数": len(zf.namelist()),
                    "lua数（含公共库2件）": len(luas),
                    "卡片脚本数（c*.lua）": len(luas) - 2,
@@ -143,9 +149,9 @@ def build_manifest(zip_path, cdb_path, strings_path, agg, conn, out_path,
             "口径": "调用要求可调用定义；引用要求有声明；=nil 不算函数定义；"
                     "跨脚本定义记未解析（加载顺序静态不可知）"},
         "常量表": "zip 内无 constant.lua；常量由引擎注入（YGOSharp 核心），⑤引擎对照核实",
-        "卡片数据库": {"路径": cdb_path, "SHA-256": sha256_file(cdb_path),
+        "卡片数据库": {"路径": _scrub(cdb_path), "SHA-256": sha256_file(cdb_path),
                        "datas 行数": _cdb_count(cdb_path)},
-        "卡名字符串": {"路径": strings_path, "SHA-256": sha256_file(strings_path),
+        "卡名字符串": {"路径": _scrub(strings_path), "SHA-256": sha256_file(strings_path),
                        "!setname 行数": setname_n},
         "引擎": _engine_facts(engine_dir or _ENGINE_DIR)
                 | {"参考源码仓库": "github.com/SethPDA/MDPro3（仅对照用）"},
@@ -158,8 +164,8 @@ def build_manifest(zip_path, cdb_path, strings_path, agg, conn, out_path,
 
 
 def _write_md(m, xc, out_path, zip_path, cdb_path, strings_path):
-    cmd = (f"python -m script_model.cli manifest --zip {zip_path} "
-           f"--cdb {cdb_path} --strings {strings_path}")
+    cmd = (f"python -m script_model.cli manifest --zip {_scrub(zip_path)} "
+           f"--cdb {_scrub(cdb_path)} --strings {_scrub(strings_path)}")
     lines = ["# ①-1 版本清单", "", f"> 生成命令：`{cmd}`", "",
              "> 规则：依赖版本来源确认后使用，记录出处与文件哈希；签名核对仅作辅助。", ""]
     for k, v in m.items():

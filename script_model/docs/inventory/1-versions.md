@@ -1,6 +1,6 @@
 # ①-1 版本清单
 
-> 生成命令：`python -m script_model.cli manifest --zip /home/student/t330034047/semcov/script.zip --cdb /home/student/t330034047/semcov/cards.cdb --strings /home/student/t330034047/semcov/strings.conf`
+> 生成命令：`python -m script_model.cli manifest --zip ~/semcov/script.zip --cdb ~/semcov/cards.cdb --strings ~/semcov/strings.conf`
 
 > 规则：依赖版本来源确认后使用，记录出处与文件哈希；签名核对仅作辅助。
 
@@ -9,7 +9,7 @@
 - 核对结果：一致（manifest/report 前强制核对）
 
 ## 脚本包
-- 路径：/home/student/t330034047/semcov/script.zip
+- 路径：~/semcov/script.zip
 - SHA-256：daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef
 - 条目数：13226
 - lua数（含公共库2件）：13224
@@ -35,12 +35,12 @@
 - **常量表**：zip 内无 constant.lua；常量由引擎注入（YGOSharp 核心），⑤引擎对照核实
 
 ## 卡片数据库
-- 路径：/home/student/t330034047/semcov/cards.cdb
+- 路径：~/semcov/cards.cdb
 - SHA-256：38084ff65a34891bd7f791c3b2ca9edc8f406d68b036bbb7f4ecf8a4af6364a3
 - datas 行数：14810
 
 ## 卡名字符串
-- 路径：/home/student/t330034047/semcov/strings.conf
+- 路径：~/semcov/strings.conf
 - SHA-256：e04547dcf27d61a2c768c6bce68a83d1096ce5dc0e43ec453b6645a7be364a94
 - !setname 行数：579
 

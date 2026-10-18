@@ -1,6 +1,6 @@
 # ①-4 V2 表达缺口表（卡片脚本+公共库合并口径）
 
-> 生成命令：`python -m script_model.cli report --zip <zip> --db /home/student/t330034047/semcov/script_model/_out/inventory.sqlite3`
+> 生成命令：`python -m script_model.cli report --zip <zip> --db ~/semcov/script_model/_out/inventory.sqlite3`
 
 状态：OK=草案有表达；**MISS=草案缺表达，②必须补**；TBD=待②裁决。
 

@@ -1,6 +1,6 @@
 # ①-3 解析失败与依赖未确认清单
 
-> 生成命令：`python -m script_model.cli report --zip <zip> --db /home/student/t330034047/semcov/script_model/_out/inventory.sqlite3`
+> 生成命令：`python -m script_model.cli report --zip <zip> --db ~/semcov/script_model/_out/inventory.sqlite3`
 
 ## 语法解析失败：0 件
 

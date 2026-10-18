@@ -16,6 +16,12 @@ import os
 from .run import load_all
 
 
+def _scrub(s):
+    """产物中的路径脱敏：家目录以 ~ 呈现，不携带部署机用户名/绝对路径。"""
+    home = os.path.expanduser("~")
+    return s.replace(home, "~") if home and home != "/" else s
+
+
 def _table(counter, top=40):
     lines = ["| 名称 | 次数 |", "|---|---|"]
     lines += [f"| {k} | {v} |" for k, v in counter.most_common(top)]
@@ -27,6 +33,7 @@ def _kv(counter):
 
 
 def structures_md(agg_card, agg_lib, meta, out_path, zip_path, db_path):
+    zip_path, db_path = _scrub(zip_path), _scrub(db_path)
     cmd = (f"python -m script_model.cli inventory --zip {zip_path} --db {db_path} "
            f"&& python -m script_model.cli report --zip {zip_path} --db {db_path}")
     L = [f"# ①-2 结构统计（卡片脚本 {agg_card['n_files']} + 公共库 {agg_lib['n_files']}）",
@@ -77,6 +84,7 @@ def structures_md(agg_card, agg_lib, meta, out_path, zip_path, db_path):
 
 
 def failures_md(conn, xc, out_path, db_path):
+    db_path = _scrub(db_path)
     parse_fail, decode_fail = [], []
     for path, kind, okf, err, stats in load_all(conn):
         if okf:

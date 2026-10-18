@@ -1,6 +1,6 @@
 # ①-2 结构统计（卡片脚本 13222 + 公共库 2）
 
-> 生成命令：`python -m script_model.cli inventory --zip /home/student/t330034047/semcov/script.zip --db /home/student/t330034047/semcov/script_model/_out/inventory.sqlite3 && python -m script_model.cli report --zip /home/student/t330034047/semcov/script.zip --db /home/student/t330034047/semcov/script_model/_out/inventory.sqlite3`
+> 生成命令：`python -m script_model.cli inventory --zip ~/semcov/script.zip --db ~/semcov/script_model/_out/inventory.sqlite3 && python -m script_model.cli report --zip ~/semcov/script.zip --db ~/semcov/script_model/_out/inventory.sqlite3`
 
 > 运行元数据：{'build_zip_hash': 'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef', 'files': '13224', 'card_files': '13222', 'lib_files': '2', 'parse_ok': '13224', 'parse_seconds': '247.51', 'analyze_seconds': '13.98', 'wall_seconds': '6.9', 'workers': '48', 'zip_hash_short': 'daeb84794eb19d31', 'build_complete': '1', 'schema_version': '2'}
 

@@ -2,10 +2,12 @@
 """gaps — ①-4 V2 表达缺口表（card+lib 合并口径）。
 
 口径：把全池清点（卡片脚本+公共库）出现的结构/写法逐项对照 V2 草案（历轮评审
-已接受的表达清单），标注 OK=有表达 / **MISS=缺表达，②必须补** / TBD=待②裁决。
+已接受的表达清单），标注：有表达 / 缺表达（②必须补）/ 待②裁决。
 次数与出现文件数来自①-2 同一聚合；**表内数字全部当次动态生成**。
 术语：Goto/Label=Lua 跳转语法；SetLabel/GetLabel=Effect 数值标签，两者无关。
 """
+import os
+
 _ROWS = [
     ("repeat…until 循环", [("ctrl", "Repeat")], "循环节点已纳入", "OK"),
     ("while / for（含泛型 for-in）",
@@ -65,6 +67,8 @@ def _count(agg, sources):
 
 
 def gaps_md(agg, out_path, db_path):
+    home = os.path.expanduser("~")
+    db_path = db_path.replace(home, "~") if home and home != "/" else db_path
     L = ["# ①-4 V2 表达缺口表（卡片脚本+公共库合并口径）", "",
          f"> 生成命令：`python -m script_model.cli report --zip <zip> --db {db_path}`", "",
          "状态：OK=草案有表达；**MISS=草案缺表达，②必须补**；TBD=待②裁决。", "",
