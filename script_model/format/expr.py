@@ -7,6 +7,12 @@
 - Call.callee 是任意表达式——静态可见的间接调用（如 aux.NecroValleyFilter()(tc)）
   由此表达，目标绑定属运行时（<complex> 268 处的边界裁决，见 spec §8）；
 - Invoke 是方法调用 obj:method(args)；Field 是字段访问 obj.name；
+- **多值调整三规则**（Lua 手册 §3.4.9/3.4.6，二轮评审补）：
+  ① Call/Invoke 实参列表末位表达式展开多值，其余位置单值截断；
+  ② Paren 节点=`(exp)` 单值调整——`f((g()))` 与 `f(g())` 由此区分；
+  ③ TableLit.entries 源序保真：**末位 entry 且 key 为空**（数组部形式）时其
+    value 展开，否则截断——`{a=1, g()}` 展开、`{g(), a=1}` 截断。
+  ReturnStep.values 末位同理展开；
 - rt_det 已上移基类（Invoke/Call 的结果同样可为运行时值）。
 """
 from .base import EXPR, Node, node
@@ -53,6 +59,12 @@ class Call(Node):
 
 
 @node
+class Paren(Node):
+    """`(exp)`：单值调整（截断内层调用的多值展开）。"""
+    expr: object  # expr
+
+
+@node
 class FuncLit(Node):
     params: list   # [str]
     body: object   # Block
@@ -78,29 +90,30 @@ class Vararg(Node):
 
 
 @node
-class TablePair(Node):
-    key: object    # expr（[k]= 形式；name=v 的键为 Lit 字符串）
-    value: object  # expr
+class TableEntry(Node):
+    """表构造器字段（源序保真）：key=None 是数组部 `exp`，否则 `[k]=exp` 或
+    `name=exp`（name=v 的键为 Lit 字符串）。"""
+    key: object = None   # expr | None
+    value: object        # expr
 
 
 @node
 class TableLit(Node):
-    items: list = None  # [expr] 数组部
-    pairs: list = None  # [TablePair] 键值部
+    entries: list  # [TableEntry] 按源码顺序（末位数组部 entry 决定多值展开）
 
 
-EXPR_CLASSES = (Lit, ConstRef, Name, Field, DynIndex, Invoke, Call, FuncLit,
-                BinOp, UnOp, Vararg, TablePair, TableLit)
-# TablePair 是 TableLit 的部件，不是独立表达式——不进 EXPR 组
-EXPR.extend(c.__name__ for c in EXPR_CLASSES if c is not TablePair)
+EXPR_CLASSES = (Lit, ConstRef, Name, Field, DynIndex, Invoke, Call, Paren,
+                FuncLit, BinOp, UnOp, Vararg, TableEntry, TableLit)
+# TableEntry 是 TableLit 的部件，不是独立表达式——不进 EXPR 组
+EXPR.extend(c.__name__ for c in EXPR_CLASSES if c is not TableEntry)
 
 for _c in EXPR_CLASSES:
     _c.SCHEMA = {
         "value": "any", "name": "str", "id": "str",
         "obj": "expr", "key": "expr", "method": "str", "args": ["expr"],
-        "callee": "expr",
+        "callee": "expr", "expr": "expr",
         "params": ["str"], "varargs": "bool", "body": "node:Block",
         "op": "str", "lhs": "expr", "rhs": "expr", "operand": "expr",
-        "items": ["expr"], "pairs": ["node:TablePair"],
+        "entries": ["node:TableEntry"],
     }
-TablePair.SCHEMA = {"key": "expr", "value": "expr"}
+TableEntry.SCHEMA = {"key": "expr", "value": "expr"}

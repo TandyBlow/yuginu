@@ -34,7 +34,6 @@
   "c2139640.initial_effect": {
    "node": "FunctionDef",
    "span": 2,
-   "role": "initial",
    "params": [
     "c"
    ],
@@ -250,12 +249,12 @@
       }
      }
     ]
-   }
+   },
+   "role": "initial"
   },
   "c2139640.condition": {
    "node": "FunctionDef",
    "span": 15,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -316,12 +315,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "handler"
   },
   "c2139640.cost": {
    "node": "FunctionDef",
    "span": 18,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -386,12 +385,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "handler"
   },
   "c2139640.target": {
    "node": "FunctionDef",
    "span": 21,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -480,12 +479,12 @@
       }
      }
     ]
-   }
+   },
+   "role": "handler"
   },
   "c2139640.operation": {
    "node": "FunctionDef",
    "span": 25,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -560,7 +559,8 @@
       }
      }
     ]
-   }
+   },
+   "role": "handler"
   }
  },
  "effects": [

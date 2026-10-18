@@ -34,7 +34,6 @@
   "c74701381.initial_effect": {
    "node": "FunctionDef",
    "span": 2,
-   "role": "initial",
    "params": [
     "c"
    ],
@@ -302,12 +301,12 @@
       }
      }
     ]
-   }
+   },
+   "role": "initial"
   },
   "c74701381.target": {
    "node": "FunctionDef",
    "span": 19,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -395,6 +394,7 @@
       "values": [
        {
         "node": "Call",
+        "rt_det": true,
         "callee": {
          "node": "Field",
          "obj": {
@@ -416,8 +416,7 @@
           "node": "ConstRef",
           "name": "RACE_ALL"
          }
-        ],
-        "rt_det": true
+        ]
        }
       ]
      },
@@ -472,12 +471,12 @@
       }
      }
     ]
-   }
+   },
+   "role": "handler"
   },
   "c74701381.value": {
    "node": "FunctionDef",
    "span": 26,
-   "role": "handler",
    "params": [
     "e",
     "c"
@@ -491,18 +490,19 @@
       "values": [
        {
         "node": "Invoke",
+        "rt_det": true,
         "obj": {
          "node": "Name",
          "id": "e"
         },
         "method": "GetLabel",
-        "args": [],
-        "rt_det": true
+        "args": []
        }
       ]
      }
     ]
-   }
+   },
+   "role": "handler"
   }
  },
  "effects": [

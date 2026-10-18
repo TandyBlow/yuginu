@@ -35,7 +35,6 @@
   "c11398951.initial_effect": {
    "node": "FunctionDef",
    "span": 2,
-   "role": "initial",
    "params": [
     "c"
    ],
@@ -180,12 +179,12 @@
       }
      }
     ]
-   }
+   },
+   "role": "initial"
   },
   "c11398951.filter": {
    "node": "FunctionDef",
    "span": 12,
-   "role": "filter",
    "params": [
     "c",
     "e",
@@ -215,12 +214,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "filter"
   },
   "c11398951.mfilter": {
    "node": "FunctionDef",
    "span": 15,
-   "role": "filter",
    "params": [
     "c"
    ],
@@ -290,12 +289,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "filter"
   },
   "c11398951.target": {
    "node": "FunctionDef",
    "span": 18,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -343,6 +342,7 @@
            "values": [
             {
              "node": "Call",
+             "rt_det": true,
              "callee": {
               "node": "Field",
               "obj": {
@@ -356,8 +356,7 @@
                "node": "Name",
                "id": "tp"
               }
-             ],
-             "rt_det": true
+             ]
             }
            ]
           },
@@ -559,12 +558,12 @@
       }
      }
     ]
-   }
+   },
+   "role": "handler"
   },
   "c11398951.activate": {
    "node": "FunctionDef",
    "span": 27,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -595,6 +594,7 @@
       "values": [
        {
         "node": "Call",
+        "rt_det": true,
         "callee": {
          "node": "Field",
          "obj": {
@@ -608,8 +608,7 @@
           "node": "Name",
           "id": "tp"
          }
-        ],
-        "rt_det": true
+        ]
        }
       ]
      },
@@ -709,6 +708,7 @@
       "values": [
        {
         "node": "Call",
+        "rt_det": true,
         "callee": {
          "node": "Field",
          "obj": {
@@ -778,8 +778,7 @@
           "node": "Lit",
           "value": "Equal"
          }
-        ],
-        "rt_det": true
+        ]
        }
       ]
      },
@@ -795,13 +794,13 @@
       "values": [
        {
         "node": "Invoke",
+        "rt_det": true,
         "obj": {
          "node": "Name",
          "id": "g"
         },
         "method": "GetFirst",
-        "args": [],
-        "rt_det": true
+        "args": []
        }
       ]
      },
@@ -1033,6 +1032,7 @@
            "values": [
             {
              "node": "Invoke",
+             "rt_det": true,
              "obj": {
               "node": "Name",
               "id": "mg"
@@ -1085,8 +1085,7 @@
                "node": "Lit",
                "value": "Equal"
               }
-             ],
-             "rt_det": true
+             ]
             }
            ]
           },
@@ -1414,7 +1413,8 @@
       ]
      }
     ]
-   }
+   },
+   "role": "handler"
   }
  },
  "effects": [

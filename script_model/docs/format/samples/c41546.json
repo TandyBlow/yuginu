@@ -34,7 +34,6 @@
   "c41546.initial_effect": {
    "node": "FunctionDef",
    "span": 2,
-   "role": "initial",
    "params": [
     "c"
    ],
@@ -477,12 +476,12 @@
       }
      }
     ]
-   }
+   },
+   "role": "initial"
   },
   "c41546.thfilter": {
    "node": "FunctionDef",
    "span": 27,
-   "role": "filter",
    "params": [
     "c"
    ],
@@ -554,12 +553,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "filter"
   },
   "c41546.thtg": {
    "node": "FunctionDef",
    "span": 30,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -681,12 +680,12 @@
       }
      }
     ]
-   }
+   },
+   "role": "handler"
   },
   "c41546.thop": {
    "node": "FunctionDef",
    "span": 34,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -871,12 +870,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "handler"
   },
   "c41546.desfilter": {
    "node": "FunctionDef",
    "span": 42,
-   "role": "filter",
    "params": [
     "c"
    ],
@@ -904,12 +903,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "filter"
   },
   "c41546.spfilter": {
    "node": "FunctionDef",
    "span": 45,
-   "role": "filter",
    "params": [
     "c",
     "e",
@@ -995,12 +994,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "filter"
   },
   "c41546.destg": {
    "node": "FunctionDef",
    "span": 48,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -1398,12 +1397,12 @@
       }
      }
     ]
-   }
+   },
+   "role": "handler"
   },
   "c41546.desop": {
    "node": "FunctionDef",
    "span": 58,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -1450,6 +1449,7 @@
       "values": [
        {
         "node": "Call",
+        "rt_det": true,
         "callee": {
          "node": "Field",
          "obj": {
@@ -1458,8 +1458,7 @@
          },
          "name": "GetFirstTarget"
         },
-        "args": [],
-        "rt_det": true
+        "args": []
        }
       ]
      },
@@ -1666,13 +1665,13 @@
            "values": [
             {
              "node": "Invoke",
+             "rt_det": true,
              "obj": {
               "node": "Name",
               "id": "g"
              },
              "method": "GetFirst",
-             "args": [],
-             "rt_det": true
+             "args": []
             }
            ]
           },
@@ -2194,7 +2193,8 @@
       }
      }
     ]
-   }
+   },
+   "role": "handler"
   }
  },
  "effects": [

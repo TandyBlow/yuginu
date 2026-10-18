@@ -85,24 +85,26 @@ def to_dict(n):
 
 
 def check_key_order(d, errs, path):
-    """键序必须符合 dataclass 声明序，值等于默认值的可选键必须省略（check 用）。"""
+    """键序必须符合 dataclass 声明序，值等于默认值的可选键必须省略（check 用）。
+
+    普通映射容器（如 functions 的 {名: FunctionDef}）不下钻会漏检——递归
+    覆盖所有 dict/list（二轮评审：FunctionDef 键序逆转曾静默通过）。"""
     if isinstance(d, list):
         for i, x in enumerate(d):
             check_key_order(x, errs, f"{path}[{i}]")
         return
-    if not (isinstance(d, dict) and "node" in d):
+    if not isinstance(d, dict):
         return
-    cls = NODES.get(d.get("node"))
-    if cls is None:
-        return
-    expected = ["node"]
-    for f in fields(cls):
-        if f.name in d:
-            if not _required(f) and d[f.name] == f.default:
-                errs.append(f"{path}: {f.name} 等于默认值应省略")
-            expected.append(f.name)
-    if list(d.keys()) != expected:
-        errs.append(f"{path}: 键序 {list(d.keys())} != 声明序 {expected}")
+    cls = NODES.get(d.get("node")) if "node" in d else None
+    if cls is not None:
+        expected = ["node"]
+        for f in fields(cls):
+            if f.name in d:
+                if not _required(f) and d[f.name] == f.default:
+                    errs.append(f"{path}: {f.name} 等于默认值应省略")
+                expected.append(f.name)
+        if list(d.keys()) != expected:
+            errs.append(f"{path}: 键序 {list(d.keys())} != 声明序 {expected}")
     for v in d.values():
         check_key_order(v, errs, path)
 

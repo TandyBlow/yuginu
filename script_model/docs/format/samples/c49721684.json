@@ -71,7 +71,6 @@
   "s.initial_effect": {
    "node": "FunctionDef",
    "span": 3,
-   "role": "initial",
    "params": [
     "c"
    ],
@@ -185,8 +184,8 @@
         },
         {
          "node": "Name",
-         "id": "id",
-         "rt_det": true
+         "rt_det": true,
+         "id": "id"
         }
        ]
       }
@@ -262,8 +261,8 @@
          "args": [
           {
            "node": "Name",
-           "id": "id",
-           "rt_det": true
+           "rt_det": true,
+           "id": "id"
           },
           {
            "node": "Lit",
@@ -392,13 +391,13 @@
          "op": "+",
          "lhs": {
           "node": "Name",
-          "id": "id",
-          "rt_det": true
+          "rt_det": true,
+          "id": "id"
          },
          "rhs": {
           "node": "Name",
-          "id": "o",
-          "rt_det": true
+          "rt_det": true,
+          "id": "o"
          }
         }
        ]
@@ -477,12 +476,12 @@
       }
      }
     ]
-   }
+   },
+   "role": "initial"
   },
   "s.spfilter": {
    "node": "FunctionDef",
    "span": 23,
-   "role": "filter",
    "params": [
     "c"
    ],
@@ -510,12 +509,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "filter"
   },
   "s.mfilter": {
    "node": "FunctionDef",
    "span": 26,
-   "role": "filter",
    "params": [
     "c"
    ],
@@ -543,12 +542,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "filter"
   },
   "s.cfilter": {
    "node": "FunctionDef",
    "span": 29,
-   "role": "filter",
    "params": [
     "c",
     "tp"
@@ -658,12 +657,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "filter"
   },
   "s.tdcon": {
    "node": "FunctionDef",
    "span": 33,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -737,12 +736,12 @@
       ]
      }
     ]
-   }
+   },
+   "role": "handler"
   },
   "s.tdtg": {
    "node": "FunctionDef",
    "span": 36,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -846,12 +845,12 @@
       }
      }
     ]
-   }
+   },
+   "role": "handler"
   },
   "s.tdop": {
    "node": "FunctionDef",
    "span": 40,
-   "role": "handler",
    "params": [
     "e",
     "tp",
@@ -964,7 +963,8 @@
       ]
      }
     ]
-   }
+   },
+   "role": "handler"
   }
  },
  "effects": [

@@ -72,17 +72,27 @@
 | DynIndex | obj, key | 动态索引 `obj[expr]` |
 | Invoke | obj, method, args | 方法调用 `obj:method(args)` |
 | Call | callee, args | 函数调用；**callee 是任意表达式**（§8 动态分派裁决） |
+| Paren | expr | `(exp)` 单值调整——多值规则 ②（样例 ◆，③转换即得） |
 | FuncLit | params, body, varargs | 匿名函数（内联处理函数） |
 | BinOp | op, lhs, rhs | 二元运算（左结合展开） |
 | UnOp | op, operand | 一元运算（not/-/#） |
 | Vararg | — | 表达式位置的 `...` |
-| TableLit | items, pairs | 表构造器 `{}`（items 数组部 / pairs 键值部） |
-| TablePair | key, value | TableLit 键值对 |
+| TableLit | entries | 表构造器 `{}`，**源序保真**（多值规则 ③） |
+| TableEntry | key, value | TableLit 字段：key=None 是数组部 `exp`，否则 `[k]=exp`/`name=exp` |
 
 约定：`Duel.X(...)` = Call(Field(Name Duel, X), args)；`g:GetFirst()` =
-Invoke；实参列表**末尾**的 `table.unpack(t)`/`select(...)` 继承 Lua 多值展开语义
-（由参数位置定义，无需专门节点）；位于实参/返回值位置的处理函数引用是
-function 引用值（样例 D 的 `Card.GetLevel` 实参）。
+Invoke。**多值调整三规则**（Lua 手册 §3.4.9/3.4.6，二轮评审补表达）：
+
+1. Call/Invoke **实参列表末位**表达式展开多值，其余位置单值截断——`f(g())`
+   多值、`f(h(), g())` 仅 g 展开；实参位置的 `table.unpack(t)`/`select(...)`
+   即此规则；
+2. **Paren**=`(exp)` 单值调整——`f((g()))` 以 Paren 包裹与 `f(g())` 区分；
+3. TableLit **entries 源序**：末位 entry 且 key 为空（数组部形式）时其 value
+   展开，否则截断——`{a=1, g()}` 展开、`{g(), a=1}` 截断。
+   ReturnStep.values 末位同理展开。
+
+处理函数引用作实参/返回值是 function 引用值（样例 D 的 `Card.GetLevel`
+实参）。
 
 ## 4. 步骤与控制流（steps）
 

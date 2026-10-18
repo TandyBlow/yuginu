@@ -62,6 +62,9 @@
         "$ref": "#/$defs/Call"
        },
        {
+        "$ref": "#/$defs/Paren"
+       },
+       {
         "$ref": "#/$defs/FuncLit"
        },
        {
@@ -159,6 +162,9 @@
         "$ref": "#/$defs/Call"
        },
        {
+        "$ref": "#/$defs/Paren"
+       },
+       {
         "$ref": "#/$defs/FuncLit"
        },
        {
@@ -226,6 +232,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -264,6 +273,9 @@
       },
       {
        "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
       },
       {
        "$ref": "#/$defs/FuncLit"
@@ -404,6 +416,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -491,6 +506,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -531,6 +549,9 @@
        },
        {
         "$ref": "#/$defs/Call"
+       },
+       {
+        "$ref": "#/$defs/Paren"
        },
        {
         "$ref": "#/$defs/FuncLit"
@@ -595,6 +616,9 @@
       },
       {
        "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
       },
       {
        "$ref": "#/$defs/FuncLit"
@@ -830,6 +854,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -868,6 +895,9 @@
       },
       {
        "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
       },
       {
        "$ref": "#/$defs/FuncLit"
@@ -944,6 +974,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -982,6 +1015,9 @@
       },
       {
        "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
       },
       {
        "$ref": "#/$defs/FuncLit"
@@ -1124,6 +1160,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -1198,6 +1237,9 @@
         "$ref": "#/$defs/Call"
        },
        {
+        "$ref": "#/$defs/Paren"
+       },
+       {
         "$ref": "#/$defs/FuncLit"
        },
        {
@@ -1269,6 +1311,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -1307,6 +1352,9 @@
       },
       {
        "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
       },
       {
        "$ref": "#/$defs/FuncLit"
@@ -1350,6 +1398,9 @@
       },
       {
        "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
       },
       {
        "$ref": "#/$defs/FuncLit"
@@ -1546,6 +1597,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -1589,6 +1643,9 @@
        },
        {
         "$ref": "#/$defs/Call"
+       },
+       {
+        "$ref": "#/$defs/Paren"
        },
        {
         "$ref": "#/$defs/FuncLit"
@@ -1661,6 +1718,9 @@
       },
       {
        "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
       },
       {
        "$ref": "#/$defs/FuncLit"
@@ -1813,6 +1873,9 @@
         "$ref": "#/$defs/Call"
        },
        {
+        "$ref": "#/$defs/Paren"
+       },
+       {
         "$ref": "#/$defs/FuncLit"
        },
        {
@@ -1954,6 +2017,9 @@
         "$ref": "#/$defs/Call"
        },
        {
+        "$ref": "#/$defs/Paren"
+       },
+       {
         "$ref": "#/$defs/FuncLit"
        },
        {
@@ -2001,6 +2067,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -2041,6 +2110,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -2067,6 +2139,71 @@
    "required": [
     "node",
     "args"
+   ]
+  },
+  "Paren": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Paren"
+    },
+    "span": {
+     "type": "integer"
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "expr": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    }
+   },
+   "required": [
+    "node",
+    "expr"
    ]
   },
   "PhasesView": {
@@ -2154,6 +2291,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -2237,6 +2377,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -2302,6 +2445,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -2365,6 +2511,9 @@
        },
        {
         "$ref": "#/$defs/Call"
+       },
+       {
+        "$ref": "#/$defs/Paren"
        },
        {
         "$ref": "#/$defs/FuncLit"
@@ -2473,82 +2622,12 @@
     "zip_sha256"
    ]
   },
-  "TableLit": {
+  "TableEntry": {
    "type": "object",
    "additionalProperties": false,
    "properties": {
     "node": {
-     "const": "TableLit"
-    },
-    "span": {
-     "type": "integer"
-    },
-    "unexplained": {
-     "$ref": "#/$defs/Unexplained"
-    },
-    "rt_det": {
-     "type": "boolean"
-    },
-    "items": {
-     "type": "array",
-     "items": {
-      "anyOf": [
-       {
-        "$ref": "#/$defs/Lit"
-       },
-       {
-        "$ref": "#/$defs/ConstRef"
-       },
-       {
-        "$ref": "#/$defs/Name"
-       },
-       {
-        "$ref": "#/$defs/Field"
-       },
-       {
-        "$ref": "#/$defs/DynIndex"
-       },
-       {
-        "$ref": "#/$defs/Invoke"
-       },
-       {
-        "$ref": "#/$defs/Call"
-       },
-       {
-        "$ref": "#/$defs/FuncLit"
-       },
-       {
-        "$ref": "#/$defs/BinOp"
-       },
-       {
-        "$ref": "#/$defs/UnOp"
-       },
-       {
-        "$ref": "#/$defs/Vararg"
-       },
-       {
-        "$ref": "#/$defs/TableLit"
-       }
-      ]
-     }
-    },
-    "pairs": {
-     "type": "array",
-     "items": {
-      "$ref": "#/$defs/TablePair"
-     }
-    }
-   },
-   "required": [
-    "node"
-   ]
-  },
-  "TablePair": {
-   "type": "object",
-   "additionalProperties": false,
-   "properties": {
-    "node": {
-     "const": "TablePair"
+     "const": "TableEntry"
     },
     "span": {
      "type": "integer"
@@ -2581,6 +2660,9 @@
       },
       {
        "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
       },
       {
        "$ref": "#/$defs/FuncLit"
@@ -2623,6 +2705,9 @@
        "$ref": "#/$defs/Call"
       },
       {
+       "$ref": "#/$defs/Paren"
+      },
+      {
        "$ref": "#/$defs/FuncLit"
       },
       {
@@ -2642,8 +2727,35 @@
    },
    "required": [
     "node",
-    "key",
     "value"
+   ]
+  },
+  "TableLit": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "TableLit"
+    },
+    "span": {
+     "type": "integer"
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "entries": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TableEntry"
+     }
+    }
+   },
+   "required": [
+    "node",
+    "entries"
    ]
   },
   "UnOp": {
@@ -2687,6 +2799,9 @@
       },
       {
        "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
       },
       {
        "$ref": "#/$defs/FuncLit"
@@ -2799,6 +2914,9 @@
       },
       {
        "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
       },
       {
        "$ref": "#/$defs/FuncLit"

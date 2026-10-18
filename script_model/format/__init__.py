@@ -6,7 +6,7 @@
 from .base import Node, Unexplained, check_types, from_dict, to_dict, NODES
 from . import expr, steps, refs, effect, script  # noqa: F401 注册全部节点类
 from .expr import (BinOp, Call, ConstRef, DynIndex, Field, FuncLit, Invoke, Lit,
-                   Name, TableLit, TablePair, UnOp, Vararg)
+                   Name, Paren, TableEntry, TableLit, UnOp, Vararg)
 from .steps import (Assign, Block, Branch, BreakStep, CallStep, DoStep,
                     ForInStep, ForNumStep, GotoStep, IfStep, LabelStep,
                     LocalAssign, LocalFuncDef, RepeatStep, ReturnStep,
@@ -17,7 +17,7 @@ from .script import CardScript, EngineEnv, FunctionDef, LibRef, SourceRef
 
 __all__ = ["NODES", "Node", "Unexplained", "check_types", "from_dict", "to_dict",
            "Lit", "ConstRef", "Name", "Field", "DynIndex", "Invoke", "Call",
-           "FuncLit", "BinOp", "UnOp", "Vararg", "TableLit", "TablePair",
+           "FuncLit", "BinOp", "UnOp", "Vararg", "Paren", "TableLit", "TableEntry",
            "Block", "Branch", "CallStep",
            "LocalAssign", "Assign", "IfStep", "WhileStep", "RepeatStep",
            "ForNumStep", "ForInStep", "DoStep", "BreakStep", "ReturnStep",
