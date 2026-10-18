@@ -1,0 +1,175 @@
+{
+ "node": "CardScript",
+ "format_version": "2.0",
+ "card_id": 2139640,
+ "kind": "card",
+ "source": {
+  "node": "SourceRef",
+  "path": "script/c2139640.lua",
+  "sha256": "ca0dcc25097bee676511516774cf8d8e93e1a42d5c44bf7bb40d85b747ab3877",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ },
+ "engine_env": {
+  "node": "EngineEnv",
+  "namespaces": ["Duel", "Effect"],
+  "injected_globals": [],
+  "constants_policy": "常量以符号名保留（ConstRef）；取值由引擎注入，依赖确认后解析，含义层不写死数值",
+  "libs": [
+   {"node": "LibRef", "name": "utility",
+    "sha256": "923b4aab1add3b310bf680481026f9e04cc8ac68e35f4dc859b3971ca4e193c6"},
+   {"node": "LibRef", "name": "procedure",
+    "sha256": "099862c70884af9e913ab2cee25a518c4a612b1d45ec47f8a2bc0ca2e0c23314"}
+  ]
+ },
+ "functions": {
+  "c2139640.initial_effect": {
+   "node": "FunctionDef", "span": 2, "role": "initial", "params": ["c"],
+   "body": {"node": "Block", "body": [
+    {"node": "LocalAssign", "span": 4,
+     "targets": [{"node": "Name", "id": "e1"}],
+     "values": [{"node": "Call",
+       "callee": {"node": "Field", "obj": {"node": "Name", "id": "Effect"}, "name": "CreateEffect"},
+       "args": [{"node": "Name", "id": "c"}]}]},
+    {"node": "CallStep", "span": 5,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "e1"}, "method": "SetDescription",
+      "args": [{"node": "Call",
+        "callee": {"node": "Field", "obj": {"node": "Name", "id": "aux"}, "name": "Stringid"},
+        "args": [{"node": "Lit", "value": 2139640}, {"node": "Lit", "value": 0}]}]}},
+    {"node": "CallStep", "span": 6,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "e1"}, "method": "SetCategory",
+      "args": [{"node": "ConstRef", "name": "CATEGORY_RECOVER"}]}},
+    {"node": "CallStep", "span": 7,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "e1"}, "method": "SetType",
+      "args": [{"node": "ConstRef", "name": "EFFECT_TYPE_IGNITION"}]}},
+    {"node": "CallStep", "span": 8,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "e1"}, "method": "SetRange",
+      "args": [{"node": "ConstRef", "name": "LOCATION_HAND"}]}},
+    {"node": "CallStep", "span": 9,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "e1"}, "method": "SetCondition",
+      "args": [{"node": "Name", "id": "c2139640.condition"}]}},
+    {"node": "CallStep", "span": 10,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "e1"}, "method": "SetCost",
+      "args": [{"node": "Name", "id": "c2139640.cost"}]}},
+    {"node": "CallStep", "span": 11,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "e1"}, "method": "SetTarget",
+      "args": [{"node": "Name", "id": "c2139640.target"}]}},
+    {"node": "CallStep", "span": 12,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "e1"}, "method": "SetOperation",
+      "args": [{"node": "Name", "id": "c2139640.operation"}]}},
+    {"node": "CallStep", "span": 13,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "c"}, "method": "RegisterEffect",
+      "args": [{"node": "Name", "id": "e1"}]}}
+   ]}
+  },
+  "c2139640.condition": {
+   "node": "FunctionDef", "span": 15, "role": "handler",
+   "params": ["e", "tp", "eg", "ep", "ev", "re", "r", "rp"],
+   "body": {"node": "Block", "body": [
+    {"node": "ReturnStep", "span": 16, "values": [
+     {"node": "BinOp", "op": "and",
+      "lhs": {"node": "BinOp", "op": "==",
+       "lhs": {"node": "Call",
+        "callee": {"node": "Field", "obj": {"node": "Name", "id": "Duel"}, "name": "GetCurrentPhase"},
+        "args": []},
+       "rhs": {"node": "ConstRef", "name": "PHASE_MAIN1"}},
+      "rhs": {"node": "UnOp", "op": "not",
+       "operand": {"node": "Call",
+        "callee": {"node": "Field", "obj": {"node": "Name", "id": "Duel"}, "name": "CheckPhaseActivity"},
+        "args": []}}}]}
+   ]}
+  },
+  "c2139640.cost": {
+   "node": "FunctionDef", "span": 18, "role": "handler",
+   "params": ["e", "tp", "eg", "ep", "ev", "re", "r", "rp", "chk"],
+   "body": {"node": "Block", "body": [
+    {"node": "IfStep", "span": 19, "branches": [
+     {"node": "Branch",
+      "cond": {"node": "BinOp", "op": "==",
+       "lhs": {"node": "Name", "id": "chk"}, "rhs": {"node": "Lit", "value": 0}},
+      "body": {"node": "Block", "body": [
+       {"node": "ReturnStep", "values": [
+        {"node": "UnOp", "op": "not",
+         "operand": {"node": "Invoke",
+          "obj": {"node": "Invoke", "obj": {"node": "Name", "id": "e"}, "method": "GetHandler", "args": []},
+          "method": "IsPublic", "args": []}}]}]}}]}
+   ]}
+  },
+  "c2139640.target": {
+   "node": "FunctionDef", "span": 21, "role": "handler",
+   "params": ["e", "tp", "eg", "ep", "ev", "re", "r", "rp", "chk"],
+   "body": {"node": "Block", "body": [
+    {"node": "IfStep", "span": 22, "branches": [
+     {"node": "Branch",
+      "cond": {"node": "BinOp", "op": "==",
+       "lhs": {"node": "Name", "id": "chk"}, "rhs": {"node": "Lit", "value": 0}},
+      "body": {"node": "Block", "body": [
+       {"node": "ReturnStep", "values": [{"node": "Lit", "value": true}]}]}}]},
+    {"node": "CallStep", "span": 23,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "Duel"}, "method": "SetOperationInfo",
+      "args": [{"node": "Lit", "value": 0}, {"node": "ConstRef", "name": "CATEGORY_RECOVER"},
+       {"node": "Lit", "value": null}, {"node": "Lit", "value": 0},
+       {"node": "ConstRef", "name": "PLAYER_ALL"}, {"node": "Lit", "value": 300}]}}
+   ]}
+  },
+  "c2139640.operation": {
+   "node": "FunctionDef", "span": 25, "role": "handler",
+   "params": ["e", "tp", "eg", "ep", "ev", "re", "r", "rp"],
+   "body": {"node": "Block", "body": [
+    {"node": "CallStep", "span": 26,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "Duel"}, "method": "Recover",
+      "args": [{"node": "Name", "id": "tp"}, {"node": "Lit", "value": 300},
+       {"node": "ConstRef", "name": "REASON_EFFECT"}]}},
+    {"node": "CallStep", "span": 27,
+     "expr": {"node": "Invoke", "obj": {"node": "Name", "id": "Duel"}, "method": "Recover",
+      "args": [{"node": "BinOp", "op": "-",
+        "lhs": {"node": "Lit", "value": 1}, "rhs": {"node": "Name", "id": "tp"}},
+       {"node": "Lit", "value": 300},
+       {"node": "ConstRef", "name": "REASON_EFFECT"}]}}
+   ]}
+  }
+ },
+ "effects": [
+  {"node": "EffectRecord", "node_id": "e1", "origin": "create", "span": 4,
+   "creation": {"node": "Call",
+    "callee": {"node": "Field", "obj": {"node": "Name", "id": "Effect"}, "name": "CreateEffect"},
+    "args": [{"node": "Name", "id": "c"}]},
+   "register": [
+    {"node": "RegEntry", "via": "c:RegisterEffect", "span": 13,
+     "target": {"node": "Name", "id": "c"}}],
+   "attrs": [
+    {"node": "AttrAction", "span": 5, "set": "SetDescription",
+     "args": [{"node": "Call",
+      "callee": {"node": "Field", "obj": {"node": "Name", "id": "aux"}, "name": "Stringid"},
+      "args": [{"node": "Lit", "value": 2139640}, {"node": "Lit", "value": 0}]}]},
+    {"node": "AttrAction", "span": 6, "set": "SetCategory",
+     "args": [{"node": "ConstRef", "name": "CATEGORY_RECOVER"}]},
+    {"node": "AttrAction", "span": 7, "set": "SetType",
+     "args": [{"node": "ConstRef", "name": "EFFECT_TYPE_IGNITION"}]},
+    {"node": "AttrAction", "span": 8, "set": "SetRange",
+     "args": [{"node": "ConstRef", "name": "LOCATION_HAND"}]},
+    {"node": "AttrAction", "span": 9, "set": "SetCondition",
+     "args": [{"node": "Name", "id": "c2139640.condition"}]},
+    {"node": "AttrAction", "span": 10, "set": "SetCost",
+     "args": [{"node": "Name", "id": "c2139640.cost"}]},
+    {"node": "AttrAction", "span": 11, "set": "SetTarget",
+     "args": [{"node": "Name", "id": "c2139640.target"}]},
+    {"node": "AttrAction", "span": 12, "set": "SetOperation",
+     "args": [{"node": "Name", "id": "c2139640.operation"}]}],
+   "handlers": {
+    "condition": "fn/c2139640.condition", "cost": "fn/c2139640.cost",
+    "target": "fn/c2139640.target", "operation": "fn/c2139640.operation"},
+   "view": {"node": "PhasesView", "activation_check": "fn/c2139640.condition",
+    "cost": "fn/c2139640.cost", "targets": "fn/c2139640.target",
+    "resolution": "fn/c2139640.operation"},
+   "op_info": [
+    {"node": "OpInfo", "span": 23,
+     "args": [{"node": "Lit", "value": 0}, {"node": "ConstRef", "name": "CATEGORY_RECOVER"},
+      {"node": "Lit", "value": null}, {"node": "Lit", "value": 0},
+      {"node": "ConstRef", "name": "PLAYER_ALL"}, {"node": "Lit", "value": 300}],
+     "categories": ["CATEGORY_RECOVER"], "count": {"node": "Lit", "value": 0},
+     "target": {"node": "ConstRef", "name": "PLAYER_ALL"}, "locations": []}]}
+ ],
+ "shared_slots": [],
+ "status": "complete",
+ "unexplained_ids": []
+}
