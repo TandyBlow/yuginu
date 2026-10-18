@@ -91,7 +91,8 @@ class TableLit(Node):
 
 EXPR_CLASSES = (Lit, ConstRef, Name, Field, DynIndex, Invoke, Call, FuncLit,
                 BinOp, UnOp, Vararg, TablePair, TableLit)
-EXPR.extend(c.__name__ for c in EXPR_CLASSES)
+# TablePair 是 TableLit 的部件，不是独立表达式——不进 EXPR 组
+EXPR.extend(c.__name__ for c in EXPR_CLASSES if c is not TablePair)
 
 for _c in EXPR_CLASSES:
     _c.SCHEMA = {

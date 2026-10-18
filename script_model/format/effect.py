@@ -56,7 +56,8 @@ EffectRecord.SCHEMA = {
     "node_id": "str",
     "origin": ("enum", EffectRecord.ENUMS["origin"]),
     "clone_of": "expr", "creation": "expr", "register": ["node:RegEntry"],
-    "attrs": ["node:AttrAction"], "handlers": "any",  # {role: node_id}，指向校验在 check.py
+    "attrs": ["node:AttrAction"],
+    "handlers": "role_map",  # {角色: node_id 字符串}；指向校验在 check.py
     "view": "node:PhasesView", "op_info": ["node:OpInfo"],
     "labels": ["node:LabelAction"], "label_object": "node:RefNode",
 }

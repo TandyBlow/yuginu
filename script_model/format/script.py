@@ -43,16 +43,17 @@ class EngineEnv(Node):
 
 @node
 class CardScript(Node):
-    format_version: str    # 恒显式（"2.0"，格式头）
+    format_version: str    # 恒显式，const "2.0"（格式头）
     card_id: int = None
     kind: object = None            # ("enum", card/lib)
     source: object = None          # SourceRef
     engine_env: object = None      # EngineEnv
+    top_body: object = None        # Block 脚本顶层语句（如 local s,id=GetID() 绑定）
     functions: object = None       # {dotted_name: FunctionDef}
     effects: list = None           # [EffectRecord]
     shared_slots: list = None      # [SharedSlot]
-    status: object = None          # ("enum", complete/partial)
-    unexplained_ids: list = None   # [str] node_id 汇总（逐节点标记不挪动）
+    status: object                 # ("enum", complete/partial)（必填）
+    unexplained_ids: list          # [str] 引用键汇总（必填；逐节点标记不挪动）
 
 
 _CARD_ENUMS = {
@@ -74,6 +75,8 @@ for _c, _e in _CARD_ENUMS.items():
         "constants_policy": "str", "libs": ["node:LibRef"],
         "format_version": "str", "card_id": "int",
         "kind": ("enum", _e.get("kind", ())),
+        "format_version": ("const", "2.0"),
+        "top_body": "node:Block",
         "source": "node:SourceRef", "engine_env": "node:EngineEnv",
         "functions": "func_map", "effects": ["node:EffectRecord"],
         "shared_slots": ["node:SharedSlot"],

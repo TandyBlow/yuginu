@@ -19,6 +19,8 @@ _DEFS = {}
 def _mark_to_schema(mark):
     if isinstance(mark, tuple) and mark[0] == "enum":
         return {"type": "string", "enum": list(mark[1])}
+    if isinstance(mark, tuple) and mark[0] == "const":
+        return {"const": mark[1]}
     if isinstance(mark, list):
         return {"type": "array", "items": _mark_to_schema(mark[0])}
     if mark == "str":
@@ -33,6 +35,11 @@ def _mark_to_schema(mark):
         return {}
     if mark == "func_map":
         return {"type": "object", "additionalProperties": {"$ref": "#/$defs/FunctionDef"}}
+    if mark == "role_map":
+        return {"type": "object", "additionalProperties": {"type": "string"}}
+    if mark == "lvalue":
+        return {"anyOf": [{"$ref": f"#/$defs/{n}"}
+                          for n in ("Name", "Field", "DynIndex")]}
     if mark.startswith("node:"):
         return {"$ref": f"#/$defs/{mark[5:]}"}
     if mark == "expr":
@@ -46,6 +53,12 @@ def build():
     for name, cls in sorted(NODES.items()):
         req, props = [], {}
         marks = getattr(cls, "SCHEMA", {})
+        for f in dataclasses.fields(cls):
+            if f.name in ("span", "unexplained", "rt_det"):
+                continue
+            if f.name not in marks:
+                raise ValueError(f"{name}.{f.name} 缺显式 SCHEMA 记号"
+                                 "（漏写会静默变 any——禁止）")
         for f in dataclasses.fields(cls):
             if f.default is dataclasses.MISSING:
                 req.append(f.name)

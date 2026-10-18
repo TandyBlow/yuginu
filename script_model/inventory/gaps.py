@@ -48,11 +48,16 @@ _ROWS = [
     ("SetOperationInfo（脚本原生操作信息）",
      [("calls", "Duel.SetOperationInfo"), ("methods", "SetOperationInfo")],
      "脚本原生语义保留", "OK"),
-    ("SetValue 三参数形态（function/integer/boolean）",
-     [("setvalue_param", "function"), ("setvalue_param", "boolean")],
-     "三态支持；实测分布见①-2（动态）", "OK"),
-    ("引擎注入全局（GetID/self_code 等）", [("calls", "GetID")],
-     "依赖清单已记录；转换需引擎环境假设——②须列全", "TBD"),
+    ("SetValue 实参形态分桶（②更正：按 _param_kind 实测桶聚合）",
+     [("setvalue_all", None)],
+     "V2 按表达式记录（函数引用/ConstRef/表达式均见样例）；各桶分布见①-2（动态）",
+     "OK"),
+    ("GetID（②更正：utility.lua 库函数，非引擎注入）", [("calls", "GetID")],
+     "utility.lua:8 定义（哈希见①-1）；V2 经普通 Call+顶层绑定（top_body）表达",
+     "OK"),
+    ("引擎注入全局（self_code/self_table）", [("injected", None)],
+     "引擎向每脚本注入，①清点未计引用数；V2 以 engine_env.injected_globals "
+     "逐脚本记录（样例 c49721684）", "OK"),
     ("aux 跨脚本依赖", [("cross_script", None)],
      "引用模型须支持脚本间加载依赖——②须定义未解析时的降级表达", "TBD"),
 ]
@@ -63,6 +68,10 @@ def _count(agg, sources):
         return agg["calls"].get("<complex>", 0)
     if sources == [("cross_script", None)]:
         return agg.get("cross_script_uses", 0)
+    if sources == [("setvalue_all", None)]:
+        return sum(agg.get("setvalue_param", {}).values())
+    if sources == [("injected", None)]:
+        return "—"  # 引擎注入引用数未入①清点口径
     return sum(agg[b].get(k, 0) for b, k in sources)
 
 

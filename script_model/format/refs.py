@@ -28,7 +28,7 @@ class RefNode(Node):
 
 @node
 class LabelAction(Node):
-    target: object = None  # ("enum", self/label_object)（SetLabel / SetLabelObject）
+    target: object         # ("enum", self/label_object)（SetLabel / SetLabelObject）
     value: object = None   # expr（数值标签）
     obj_ref: object = None # RefNode（对象标签指向什么）
 

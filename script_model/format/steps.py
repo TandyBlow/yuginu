@@ -63,8 +63,8 @@ class ForNumStep(Node):
     var: str       # 循环变量名（块内遮蔽外层，同①作用域机）
     start: object  # expr
     stop: object   # expr
+    body: object   # Block（无体的循环不合法）
     step: object = None  # expr | None（步长，缺省 1）
-    body: object = None  # Block
 
 
 @node
@@ -108,7 +108,8 @@ class LocalFuncDef(Node):
 STEP_CLASSES = (Block, Branch, CallStep, LocalAssign, Assign, IfStep, WhileStep,
                 RepeatStep, ForNumStep, ForInStep, DoStep, BreakStep, ReturnStep,
                 GotoStep, LabelStep, LocalFuncDef)
-STEP.extend(c.__name__ for c in STEP_CLASSES)
+# Branch 是 IfStep 的部件，不是独立步骤——不进 STEP 组
+STEP.extend(c.__name__ for c in STEP_CLASSES if c is not Branch)
 
 for _c in STEP_CLASSES:
     _c.SCHEMA = {
@@ -121,6 +122,6 @@ for _c in STEP_CLASSES:
     }
 Branch.SCHEMA = {"cond": "expr", "body": "node:Block"}
 LocalAssign.SCHEMA["targets"] = ["node:Name"]  # 局部声明目标恒为名字
-Assign.SCHEMA["targets"] = ["expr"]            # 赋值目标可为名字/字段/动态索引
+Assign.SCHEMA["targets"] = ["lvalue"]          # 赋值目标限名字/字段/动态索引
 for _c in (WhileStep, RepeatStep, ForNumStep, ForInStep, DoStep):
     _c.SCHEMA["body"] = "node:Block"  # 循环/纯块的体是块，不是语句列表

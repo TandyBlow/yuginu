@@ -9,6 +9,7 @@
   （单一事实源）。
 - 记号："str"/"int"/"num"/"bool"/"any" 标量；"expr"/"step" 任意表达式/步骤节点；
   "node:类名" 具名节点；[记号] 列表；("enum",(值,...)) 受限字符串；
+  ("const",v) 字面常量；"role_map" dict[str,str]；"lvalue" Name/Field/DynIndex；
   "func_map" dict[str,FunctionDef]。
   必填字段（无默认值）取 None（nil 字面量等）也照常序列化。
 """
@@ -37,6 +38,9 @@ class Unexplained(Node):
     """UNEXPLAINED：附失败原因，计入未完成（区别于运行时求值 rt_det）。"""
     code: str
     detail: str = ""
+
+
+Unexplained.SCHEMA = {"code": "str", "detail": "str"}
 
 
 def _required(f):
@@ -80,6 +84,29 @@ def to_dict(n):
     return d
 
 
+def check_key_order(d, errs, path):
+    """键序必须符合 dataclass 声明序，值等于默认值的可选键必须省略（check 用）。"""
+    if isinstance(d, list):
+        for i, x in enumerate(d):
+            check_key_order(x, errs, f"{path}[{i}]")
+        return
+    if not (isinstance(d, dict) and "node" in d):
+        return
+    cls = NODES.get(d.get("node"))
+    if cls is None:
+        return
+    expected = ["node"]
+    for f in fields(cls):
+        if f.name in d:
+            if not _required(f) and d[f.name] == f.default:
+                errs.append(f"{path}: {f.name} 等于默认值应省略")
+            expected.append(f.name)
+    if list(d.keys()) != expected:
+        errs.append(f"{path}: 键序 {list(d.keys())} != 声明序 {expected}")
+    for v in d.values():
+        check_key_order(v, errs, path)
+
+
 EXPR: List[str] = []   # expr.py 填充
 STEP: List[str] = []   # steps.py 填充
 
@@ -92,6 +119,8 @@ def _check_val(mark, v, path):
     """标量记号校验单个值 → 错误列表。"""
     if isinstance(mark, tuple) and mark[0] == "enum":
         return [] if v in mark[1] else [f"{path}: {v!r} 不在枚举 {mark[1]}"]
+    if isinstance(mark, tuple) and mark[0] == "const":
+        return [] if v == mark[1] else [f"{path}: {v!r} != 常量 {mark[1]!r}"]
     if mark == "func_map":
         errs = []
         for k, x in (v or {}).items():

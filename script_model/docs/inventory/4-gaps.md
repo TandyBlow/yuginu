@@ -26,9 +26,16 @@
 | GetFirstTarget（连锁目标卡多返回值） | 5128 | 有表达 | 引用模型：指向/关联有效性/清除事件分开记录 |
 | IsRelateToEffect（关联有效性检查） | 10156 | 有表达 | 引用模型 |
 | SetOperationInfo（脚本原生操作信息） | 16666 | 有表达 | 脚本原生语义保留 |
-| SetValue 三参数形态（function/integer/boolean） | 0 | 有表达 | 三态支持；实测分布见①-2（动态） |
-| 引擎注入全局（GetID/self_code 等） | 1965 | 待②裁决 | 依赖清单已记录；转换需引擎环境假设——②须列全 |
+| SetValue 实参形态分桶（②更正：按实测桶聚合） | 9613 | 有表达 | V2 按表达式记录（函数引用/ConstRef/表达式均见样例）；各桶分布见①-2（动态） |
+| GetID（②更正：utility.lua 库函数，非引擎注入） | 1965 | 有表达 | utility.lua:8 定义（哈希见①-1）；V2 经普通 Call+顶层绑定（top_body）表达 |
+| 引擎注入全局（self_code/self_table） | — | 有表达（②已裁决） | 引擎向每脚本注入，①清点未计引用数；V2 以 engine_env.injected_globals 逐脚本记录（样例 c49721684） |
 | aux 跨脚本依赖 | 0 | 待②裁决 | 引用模型须支持脚本间加载依赖——②须定义未解析时的降级表达 |
 
 结论：MISS 且全池出现的条目 **2 项**，②格式定稿前必须逐项给出表达。
+
+> ②更正（2026-10-18，格式定稿随附）：①「SetValue 三参数形态 0」系查了不存在的
+> 聚合键（function/boolean 非实测桶）——按实测桶合并为 9613；「引擎注入全局」行
+> 拆分——GetID 为 utility.lua 库函数（1965 次调用），引擎注入仅 self_code/
+> self_table。gaps.py 已同步，下次重跑 report 自洽。②的表达方式见
+> `docs/format/spec.md` §8。
 

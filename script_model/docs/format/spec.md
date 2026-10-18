@@ -2,7 +2,10 @@
 
 > 依据：V2 定稿规格（一轮十二条+二轮九项+三轮修正）与①全量清点缺口表。
 > 本文是含义层的唯一权威描述；配套交付：`script_model/format/`（dataclass+JSON Schema+
-> 校验器）与 `script_model/docs/format/samples/`（固定样例 5 张，含原始 .lua）。
+> 校验器）与 `script_model/docs/format/samples/`（固定样例 6 张，含原始 .lua）。
+> ②评审修正（2026-10-18 二轮）：round-trip 措辞由"逐字节"更正为「结构等价+键序
+> 稳定」；新增样例 c49721684 落实 GetID/注入全局/立即调用/真多重绑定；
+> c3280747 误合并的两条赋值已拆分；checker 升级为十道（schema-first）。
 
 ## 0. 定位与分层
 
@@ -23,16 +26,17 @@
 | 字段 | 类型 | 说明 |
 |---|---|---|
 | node | 常量 "CardScript" | 节点标签（所有对象带 `node`=类名） |
-| format_version | "2.0" | 必填，格式头 |
+| format_version | const "2.0" | 必填，格式头（schema 层面即 const，别值拒绝） |
 | card_id | int | 与 cards.cdb `datas.id` 同 id 空间 |
 | kind | card/lib | 公共库 utility/procedure 同一结构 |
-| source | SourceRef | zip 内路径 + 文件 SHA-256 + zip SHA-256（构建一致性锚） |
-| engine_env | EngineEnv | 引擎环境假设（§9） |
+| source | SourceRef | zip 内路径 + 文件 SHA-256 + zip SHA-256（构建一致性锚，checker 复核） |
+| engine_env | EngineEnv | 引擎环境假设（§8.4）；namespaces/injected_globals 记**本脚本实际引用**者 |
+| top_body | Block | 脚本顶层语句（如 `local s,id=GetID()` 绑定；无则省略） |
 | functions | {名: FunctionDef} | 脚本全部命名函数，处理函数体的唯一存储 |
 | effects | [EffectRecord] | 全部实际注册的效果（origin 与①lifecycle 同口径） |
 | shared_slots | [SharedSlot] | 共享变量台账（含 aux 槽与未解析写者降级） |
-| status | complete/partial | 存在 UNEXPLAINED 节点 ⇔ partial |
-| unexplained_ids | [str] | UNEXPLAINED 节点 id 汇总（逐节点标记不挪动） |
+| status | complete/partial | **必填**；存在 UNEXPLAINED 节点（含 SharedSlot.unresolved_writer）⇔ partial |
+| unexplained_ids | [str] | **必填**；UNEXPLAINED 节点引用键汇总，checker 校验集合相等 |
 
 ## 2. 节点身份与溯源
 
@@ -43,7 +47,11 @@
   - 效果：创建处局部变量名；非 `initial_effect` 作用域创建的加 `@<函数名>`
     （如 `e1@desop`）；
   - 步骤级引用（SharedSlot writers/readers 等）：`<函数名>@<行号>`（同函数同行
-    多语句时追加 `#2` 起递增）；跨脚本引用加 `ext:<文件>@<符号>` 前缀。
+    多语句时追加 `#2` 起递增）；跨脚本引用加 `ext:<文件>@<符号>` 前缀；
+  - 共享槽：`slot/<name>`（UNEXPLAINED 汇总时的引用键）。
+- **键序约定**：对象键按 dataclass 声明序（node、基类字段 span/unexplained/
+  rt_det、业务字段）；值等于默认值的可选键必须省略——checker 强制（schema 之外
+  加键序约束，键序打乱即 FAIL）。
 - **source_span**：所有节点可带 `span`（源码起始行，1 基，与①明细同一行号源）。
 - **未知两分**（评审定稿口径）：
   - `rt_det: true` = **RUNTIME_DETERMINED**：运行时求值但计算方式完整保存
@@ -166,12 +174,12 @@ function 引用值（样例 D 的 `Card.GetLevel` 实参）。
 | **goto（82）** | GotoStep/LabelStep，§8.1 | ✅ D |
 | **Lua Label（58）** | 同上 | ✅ D |
 | break（49） | BreakStep | ◆ |
-| 多返回值（67） | ReturnStep.values/多目标绑定+尾参展开语义 | ✅ C（table.unpack） |
-| 多重赋值（3343） | Assign 多目标多值保序 | ✅ C |
+| 多返回值（67） | ReturnStep.values/多目标绑定+尾参展开语义 | ✅ C（table.unpack）/F（多目标绑定） |
+| 多重赋值（3343） | Assign 多目标多值保序 | ✅ F（`local s,id,o=GetID()`） |
 | 变参（119） | FuncLit.varargs + Vararg | ◆ |
 | 匿名函数（125） | FuncLit 内联处理函数 | ◆ |
 | **pcall（0）** | 不设专用节点：pcall 即普通 Call（callee=Name "pcall"），返回 (ok,result\|err) 按多值绑定处理；全池 0 次，③遇实例再评估升级 | — |
-| **动态分派 <complex>（268）** | §8.2 | ✅ D |
+| **动态分派 <complex>（268）** | §8.2 | ✅ F（`aux.NecroValleyFilter()(c)`） |
 | Effect.GlobalEffect（4） | origin=global_effect（调用位置单口径） | ◆ |
 | 效果复制（3175） | origin=clone+clone_of（:Clone 别名入效果变量集，①v2 已修） | ◆ |
 | GetChainInfo（2342） | ChainParam 槽 | ◆ |
@@ -179,11 +187,15 @@ function 引用值（样例 D 的 `Card.GetLevel` 实参）。
 | SetLabel/GetLabel（5402） | attrs+labels 提升视图+步骤动态读写 | ✅ E |
 | **SetLabelObject/GetLabelObject（4610）** | §8.3 | ✅ E |
 | GetFirstTarget（5128） | 多返回值绑定（rt_det）+ RefNode.assoc_checks | ✅ B |
-| IsRelateToEffect（10156） | AssocCheck | ✅ B |
-| SetOperationInfo（16666） | OpInfo 保真 | ✅ A/B/C/D |
-| SetValue 三态 | attrs 实参表达式（函数引用/ConstRef/表达式） | ✅ E |
-| **引擎注入全局（1965）** | §8.4 | ✅（engine_env） |
+| IsRelateToEffect（10156） | AssocCheck | ✅ B（含 IsRelateToChain 见 F） |
+| SetOperationInfo（16666） | OpInfo 保真 | ✅ A/B/C/D/F |
+| SetValue 实参形态（②按实测桶更正） | attrs 实参表达式 | ✅ B/E（ConstRef）、E（函数引用） |
+| **引擎注入全局（self_code/self_table）** | §8.4 | ✅ F（injected_globals 落实） |
 | **aux 跨脚本依赖** | §7.3 降级表达 | ✅ D |
+
+> 初版覆盖表两处更正（②评审）：`<complex>` 原标 ✅D 不成立（D 中
+> NecroValleyFilter 系作实参非立即调用）；多重赋值原标 ✅C 不成立（c3280747
+> 第 23 行是两条独立赋值，初版误合并——已拆分，样例 C 该行改 ◆ 由 F 补位）。
 
 ### 8.1 goto/Label（MISS 两项的裁决：定义，不证伪）
 
@@ -191,6 +203,8 @@ function 引用值（样例 D 的 `Card.GetLevel` 实参）。
 cancel1/2×2、SynMixTargetSelectCancel×4、SynMixTargetSelectStart×3、
 RitualUltimateSelectStart×1；仅 4 处前向跳转（Start 系）。**全部出现在玩家多段
 选择流程**（仪式/融合/同调召唤模板）：选材失败 `goto cancel` 跳回标签重选。
+逐点普查随提交落库：`docs/format/goto-census.tsv`（140 行：path/line/kind/label/
+forward，由①明细 5-detail.tsv.gz 的 Goto/Label 行 + zip 原文可复现）。
 V2 以 GotoStep/LabelStep 原样保留跳转结构（目标=同函数作用域同名标签，
 checker 强制可解析），语义注记为选才重试/分流控制；不做结构化改写（证据不完备
 前不猜控制流等价形式）。
@@ -200,7 +214,8 @@ checker 强制可解析），语义注记为选才重试/分流控制；不做�
 ①口径 `<complex>`=callee 静态不可 dotted（268 处），主流为高阶库函数立即调用
 惯用法：`aux.NecroValleyFilter()(tc)`（过滤器工厂返回函数即调）。V2 表达边界：
 Call.callee 是**任意表达式**（静态结构完整保留），调用目标绑定属运行时，按
-rt_det 记——静态结构可见、目标解析归运行时，两头都不丢失。
+rt_det 记——静态结构可见、目标解析归运行时，两头都不丢失。样例 F 的 tdop
+即真实立即调用（`aux.NecroValleyFilter()(c)`，callee 本身是 Call）。
 
 ### 8.3 SetLabelObject/GetLabelObject（TBD 裁决）
 
@@ -215,19 +230,28 @@ e2.value 处理函数读取——效果间经标签对象传值的完整链路�
 清点更正：**GetID 不是引擎注入**，是 utility.lua:8 的库函数（函数体引用引擎注入
 的 `self_code`/`self_table`）。V2 的引擎环境假设=engine_env：
 
-- namespaces：Duel/Effect/Group/Card（+Lua 基础库 table/math/string 与 utility
-  补丁的 bit）；
-- injected_globals：`self_code`（卡密）、`self_table`（脚本表 cXXXXXXXX）——
-  卡片脚本硬编码的 `c11398951.*` 前缀即 self_table 的字面展开；
+- namespaces：本脚本实际引用的引擎/基础命名空间（Duel/Effect/Group/Card，+Lua
+  基础库 table/math/string 与 utility 补丁的 bit）；
+- injected_globals：本脚本实际引用的注入全局——引擎向每脚本提供 `self_code`
+  （卡密）与 `self_table`（脚本表 cXXXXXXXX），卡片脚本硬编码的 `c11398951.*`
+  前缀即 self_table 的字面展开，现代格式 `local s,id=GetID()` 的 `s` 同理
+  （样例 F：injected_globals=[self_table, self_code]）；未引用则为空；
 - constants_policy：常量一律 ConstRef 符号名，**取值由引擎注入，依赖确认后解析**
-  （④/⑤对照同版引擎核实），含义层不写死数值；
-- libs：utility/procedure 的 SHA-256（依赖确认记录出处+哈希）。
+  （④/⑤对照同版引擎核实），含义层不写死数值；注入派生值（id/o 等）记 rt_det；
+- libs：utility/procedure 的 SHA-256（依赖确认记录出处+哈希）；
+- 库 helper 创建的效果（如 aux.AddRitualProcGreater2 装配仪式手续槽位）静态
+  不可见：效果记录照常入库，handlers 留空并附 UNEXPLAINED（code=
+  lib_created_effect，样例 F 的 e1，status=partial）——依赖确认后解除。
 
 ## 9. 验收三层与样例索引
 
 - **语法读取**：JSON Schema（draft 2020-12）+ round-trip——`python -m
-  script_model.format.check` 六道检查（round-trip/类型树/schema/防漂移/goto
-  可解析/引用完整）全过。
+  script_model.format.check` **十道检查**全过：样例清单与 .lua SHA/zip SHA、
+  schema-first 校验、落盘防漂移（含字段缺显式记号即报错）、round-trip 结构等价
+  **与键序稳定**（canonical 逐键一致，非字节比较）、类型树、goto 同作用域可解析、
+  引用解析（fn/ 步骤引用 fn@行号、AssocCheck.against）、view↔handlers 一致、
+  UNEXPLAINED 集合一致（含 unresolved_writer）、状态一致。反例批测（评审 13 例）
+  全部 FAIL-DETECTED，转换崩溃汇总为 FAIL 不抛 traceback。
 - **含义转换**：固定样例按结构类型挑（定稿要求：灵摆/重复动作/跨函数传值齐），
   ④ 以样例验证器读取 V2 对照同版引擎执行（读取 V2 执行才算数，人工对照只计
   人工核对）。
@@ -237,9 +261,10 @@ e2.value 处理函数读取——效果间经标签对象传值的完整链路�
 |---|---|---|
 | c2139640.json | あまびえさん | 基本发动型四槽位、chk 分支、双玩家结算、OpInfo |
 | c41546.json | DD魔導賢者トーマス | **灵摆**（lib 协助）、卡对象指定+chkc 复核+目标关联检查、效果授予（tc/RegisterEffect×2）、玩家字段效果、CountLimit |
-| c3280747.json | 第六感 | **重复动作**（Fornum 循环+动态索引+多重赋值）、表构造器、分支 or、骰子 rt_det |
-| c11398951.json | 機械天使の絶対儀式 | **goto 重试**、aux 共享槽写入、仪式手续（CompleteProcedure）、BreakEffect、方法链、函数引用实参、高阶库调用 |
+| c3280747.json | 第六感 | **重复动作**（Fornum 循环+动态索引）、表构造器、分支 or、骰子 rt_det |
+| c11398951.json | 機械天使の絶対儀式 | **goto 重试**、aux 共享槽写入、仪式手续（CompleteProcedure）、BreakEffect、方法链、函数引用实参、高阶库实参 |
 | c74701381.json | DNA改造手術 | **标签对象**（效果→效果引用）、**跨处理函数经标签传值**、持续型 FIELD、SetValue 处理函数、AnnounceRace rt_det |
+| c49721684.json | 巳剣之神鏡 | **GetID 注入链**（top_body 多目标绑定 s/id/o）、**立即调用**（NecroValleyFilter()(c)）、IsRelateToChain、注入派生值 rt_det、库 helper 创建效果（UNEXPLAINED 示范）、Trigger_O 事件效果 |
 
 未入样的结构（RepeatStep/BreakStep/Vararg/匿名函数/ChainParam/Clone/
 GlobalEffect）节点均已定义且有 schema 约束，③全量转换时按缺口表口径落位。
@@ -247,7 +272,8 @@ GlobalEffect）节点均已定义且有 schema 约束，③全量转换时按缺
 ## 10. 工具链
 
 - `python -m script_model.format.gen_schema > schema/atom_effect_v2.schema.json`
-  ——由 dataclass 模型生成 JSON Schema（落盘文件受防漂移检查约束）；
-- `python -m script_model.format.check` ——五张样例六道检查；
+  ——由 dataclass 模型生成 JSON Schema（落盘文件受防漂移检查约束；字段缺显式
+  SCHEMA 记号直接生成报错，杜绝静默 any）；
+- `python -m script_model.format.check` ——六张样例十道检查；
 - 依赖：luaparser（①同版 4.2.0，本阶段不解析）+ jsonschema（本地校验工具，
   非转换运行时依赖）。
