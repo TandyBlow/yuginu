@@ -1,8 +1,8 @@
 # ①-2 结构统计（卡片脚本 13222 + 公共库 2）
 
-> 生成命令：`python -m script_model.cli inventory --zip D:/software/MDPro3/Data/script.zip --db D:\others\yuginu\script_model\_out\inventory.sqlite3 && python -m script_model.cli report --zip D:/software/MDPro3/Data/script.zip --db D:\others\yuginu\script_model\_out\inventory.sqlite3`
+> 生成命令：`python -m script_model.cli inventory --zip /home/student/t330034047/semcov/script.zip --db /home/student/t330034047/semcov/script_model/_out/inventory.sqlite3 && python -m script_model.cli report --zip /home/student/t330034047/semcov/script.zip --db /home/student/t330034047/semcov/script_model/_out/inventory.sqlite3`
 
-> 运行元数据：{'build_zip_hash': 'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef', 'files': '13224', 'card_files': '13222', 'lib_files': '2', 'parse_ok': '13224', 'parse_seconds': '778.02', 'analyze_seconds': '44.23', 'wall_seconds': '107.42', 'workers': '8', 'zip_hash_short': 'daeb84794eb19d31', 'build_complete': '1', 'schema_version': '2'}
+> 运行元数据：{'build_zip_hash': 'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef', 'files': '13224', 'card_files': '13222', 'lib_files': '2', 'parse_ok': '13224', 'parse_seconds': '249.38', 'analyze_seconds': '14.34', 'wall_seconds': '7.45', 'workers': '48', 'zip_hash_short': 'daeb84794eb19d31', 'build_complete': '1', 'schema_version': '2'}
 
 > 术语：Goto/Label=Lua 跳转语法；SetLabel/GetLabel=Effect 数值标签，两者无关。
 

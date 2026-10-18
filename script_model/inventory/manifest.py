@@ -68,6 +68,8 @@ def ensure_build_matches(conn, zip_path):
 
 
 def _exe_version(path):
+    if os.name != "nt":
+        return "非 Windows 环境不查（版本串见本机清单）"
     try:
         r = subprocess.run(
             ["powershell", "-Command",
@@ -78,9 +80,9 @@ def _exe_version(path):
         return "查询失败"
 
 
-def _engine_facts():
-    exe = os.path.join(_ENGINE_DIR, "MDPro3.exe")
-    core = os.path.join(_ENGINE_DIR, "MDPro3_Data/Plugins/x86_64/ocgcore.dll")
+def _engine_facts(engine_dir):
+    exe = os.path.join(engine_dir, "MDPro3.exe")
+    core = os.path.join(engine_dir, "MDPro3_Data/Plugins/x86_64/ocgcore.dll")
     out = {}
     for key, path in (("MDPro3.exe", exe), ("ocgcore.dll", core)):
         if not os.path.exists(path):
@@ -110,7 +112,8 @@ def _parser_version():
         return "未知"
 
 
-def build_manifest(zip_path, cdb_path, strings_path, agg, conn, out_path):
+def build_manifest(zip_path, cdb_path, strings_path, agg, conn, out_path,
+                   engine_dir=None):
     actual_hash = ensure_build_matches(conn, zip_path)
     zf = zipfile.ZipFile(zip_path)
     luas = [i for i in zf.infolist() if i.filename.endswith(".lua")]
@@ -144,7 +147,8 @@ def build_manifest(zip_path, cdb_path, strings_path, agg, conn, out_path):
                        "datas 行数": _cdb_count(cdb_path)},
         "卡名字符串": {"路径": strings_path, "SHA-256": sha256_file(strings_path),
                        "!setname 行数": setname_n},
-        "引擎": _engine_facts() | {"参考源码仓库": "github.com/SethPDA/MDPro3（仅对照用）"},
+        "引擎": _engine_facts(engine_dir or _ENGINE_DIR)
+                | {"参考源码仓库": "github.com/SethPDA/MDPro3（仅对照用）"},
         "解析器": {"luaparser": _parser_version(),
                     "维护者声明": "解析成功不等价同版 luac 校验（记录在案）"},
         "转换规则": "尚未建立（③阶段生成，届时带版本号）",

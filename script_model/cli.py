@@ -20,6 +20,7 @@ _ROOT = os.environ.get("YUGINU_ROOT") or os.path.abspath(os.path.join(_HERE, "..
 _DEFAULT_DB = os.path.join(_HERE, "_out", "inventory.sqlite3")
 _OUT_DIR = os.path.join(_HERE, "docs", "inventory")
 _DEFAULT_ZIP = "D:/software/MDPro3/Data/script.zip"
+_ENGINE_DIR_DEFAULT = "D:/software/MDPro3"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
@@ -45,7 +46,7 @@ def cmd_manifest(args):
     conn = connect(args.db)
     agg = aggregate(conn)
     m, xc = build_manifest(args.zip, args.cdb, args.strings, agg, conn,
-                           _out("1-versions.md"))
+                           _out("1-versions.md"), engine_dir=args.engine_dir)
     print("manifest done. aux 未解析:", len(xc["unresolved"]))
 
 
@@ -86,6 +87,7 @@ def main(argv=None):
     p2.add_argument("--zip", default=_DEFAULT_ZIP)
     p2.add_argument("--cdb", default=os.path.join(_ROOT, "cards.cdb"))
     p2.add_argument("--strings", default=os.path.join(_ROOT, "strings.conf"))
+    p2.add_argument("--engine-dir", default=os.environ.get("SCRIPT_MODEL_ENGINE_DIR", _ENGINE_DIR_DEFAULT))
     p2.add_argument("--db", default=_DEFAULT_DB)
     p2.set_defaults(fn=cmd_manifest)
 
