@@ -102,6 +102,22 @@ class MergeTest(unittest.TestCase):
         self.assertIs(merged["effects"][0]["rt_det"], True)
         self.assertTrue(any("e2" in c for c in _CONFLICTS))
 
+    def test_type_mismatch_loss_reported(self):
+        hand = {"node": "X",
+                "field": {"node": "Y", "rt_det": True}}
+        auto = {"node": "X", "field": "auto"}
+        merged = _merge(auto, hand)
+        self.assertEqual(merged["field"], "auto")
+        self.assertTrue(any("结构类型不一致" in c for c in _CONFLICTS))
+
+    def test_mixed_list_loss_reported(self):
+        hand = {"node": "X",
+                "items": ["a", {"node": "Y", "rt_det": True}]}
+        auto = {"node": "X", "items": ["a", {"node": "Y"}]}
+        merged = _merge(auto, hand)
+        self.assertNotIn("rt_det", merged["items"][1])
+        self.assertTrue(any("列表元素类型不一致" in c for c in _CONFLICTS))
+
     def test_dict_field_deletion_reported(self):
         hand = {"node": "EffectRecord", "node_id": "e1",
                 "label_object": {"node": "RefNode", "rt_det": True}}

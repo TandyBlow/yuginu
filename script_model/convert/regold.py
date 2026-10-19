@@ -53,7 +53,8 @@ def regold(stem, zf, zip_sha):
 
 def _merge(auto, hand, path="root"):
     """L1 取 auto；L2 标注键取 hand；列表配对见 _merge_list；手写独有字段
-    内含标注时经 _lost 报告（字典子树删除不静默）。"""
+    内含标注时经 _lost 报告（字典子树删除不静默）；结构类型不匹配且手写侧
+    含标注时同样报冲突，不静默丢 L2。"""
     if isinstance(auto, dict) and isinstance(hand, dict):
         skip = _ANNOTATION_KEYS + _L2_KEYS.get(auto.get("node"), ())
         out = {k: (v if k in skip or k not in hand
@@ -67,6 +68,8 @@ def _merge(auto, hand, path="root"):
         return out
     if isinstance(auto, list) and isinstance(hand, list):
         return _merge_list(auto, hand, path)
+    if _n_l2(hand):
+        _CONFLICTS.append(f"{path}: 结构类型不一致，手写 L2 不迁移")
     return auto
 
 
@@ -124,6 +127,8 @@ def _merge_list(auto, hand, path):
     if len(auto) != len(hand):
         _CONFLICTS.append(f"{path}: 列表长 {len(auto)}/{len(hand)}，无可配对"
                           f"键，手写 L2 不迁移")
+    elif _n_l2(hand):
+        _CONFLICTS.append(f"{path}: 列表元素类型不一致，手写 L2 不迁移")
     return auto
 
 

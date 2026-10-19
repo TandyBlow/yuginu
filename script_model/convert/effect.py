@@ -8,8 +8,7 @@ labels/label_object；SetOperationInfo 提升 OpInfo；RegisterEffect → regist
 效果建模含非 initial 顶层函数（script 层加 @函数末段名 后缀）。
 """
 from script_model.format.base import Unexplained, to_dict
-from script_model.format.effect import (AttrAction, EffectRecord, PhasesView,
-                                        RegEntry)
+from script_model.format.effect import AttrAction, EffectRecord, PhasesView
 from script_model.format.refs import LabelAction, RefNode
 
 from .creator import (_register, _unresolved_register, _callee_name, _kind,
@@ -65,7 +64,7 @@ def _block(st, body, pre=None):
         if rec is not None:
             _absorb(rec, s, name)
         elif method == "RegisterEffect":
-            _unresolved_register(st, s)
+            _unresolved_register(st, s, recv)
         var_pre = _loop_vars(s) if k in _LOOP_KINDS else None
         for b in _blocks(s):
             _block(st, b, var_pre)

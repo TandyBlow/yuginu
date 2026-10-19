@@ -5,6 +5,7 @@
 import unittest
 
 from script_model.convert.script import convert_source
+from script_model.format.base import to_dict
 
 
 def conv(lua, card=123456):
@@ -115,6 +116,20 @@ class AssembleTest(unittest.TestCase):
         self.assertFalse(cs.effects[0].register)
         for e in cs.effects[1:]:
             self.assertEqual(e.unexplained.code, "unresolved_register")
+
+    def test_unresolved_register_entry_metadata(self):
+        cs = conv(script(
+            "\tlocal e=c\n"
+            "\tc:RegisterEffect(e)\n"
+            "\ttc:RegisterEffect(e)\n"
+            "\tDuel.RegisterEffect(e, 0)\n"))
+        regs = [e.register[0] for e in cs.effects]
+        self.assertEqual([r.via for r in regs],
+                         ["c:RegisterEffect", "tc:RegisterEffect",
+                          "Duel.RegisterEffect"])
+        self.assertEqual([to_dict(r.target) for r in regs[1:]],
+                         [{"node": "Name", "id": "tc"},
+                          {"node": "Lit", "value": 0}])
 
     def test_aux_filter_not_creator(self):
         cs = conv(script("\tlocal filter=aux.NecroValleyFilter(c)\n"))

@@ -69,17 +69,18 @@ def _register_entry(s, recv=None):
                     target=cv_expr(src) if src else None)
 
 
-def _unresolved_register(st, s):
+def _unresolved_register(st, s, recv=None):
     """注册实参静态不可解析（动态/被遮蔽/函数外效果）→ 合成 reg@<行> 记录，
     附 unresolved_register UNEXPLAINED 并计入 unexplained_ids（partial），
-    注册行为不静默丢失、也不误挂到已知效果。"""
+    注册行为不静默丢失、也不误挂到已知效果；接收者仍按语法保留 via/目标。"""
     name, n = f"reg@{s.line}", 1
     while name in st["used"]:
         n += 1
         name = f"reg@{s.line}#{n}"
     st["used"].add(name)
     rec = EffectRecord(node_id=name, span=s.line, attrs=[], handlers={},
-                       register=[_register_entry(s)], op_info=[], labels=[])
+                       register=[_register_entry(s, recv)], op_info=[],
+                       labels=[])
     rec.unexplained = Unexplained(
         code="unresolved_register", detail="注册实参静态不可解析，效果本体未建模")
     st["unexp"].append(name)
