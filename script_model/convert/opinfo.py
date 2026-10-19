@@ -33,8 +33,10 @@ def opinfo(args, span):
 
 
 def const_chain(e):
-    """CATEGORY_A+CATEGORY_B 的和式展开为符号名列表。"""
-    d = to_dict(e)
+    """CATEGORY_A+CATEGORY_B 的和式展开为符号名列表（节点/dict 均可）。"""
+    d = e if isinstance(e, dict) else to_dict(e)
+    if d.get("node") == "Paren":
+        return const_chain(d.get("expr"))
     if d.get("node") == "BinOp" and d.get("op") == "+":
         return const_chain(d["lhs"]) + const_chain(d["rhs"])
     if d.get("node") == "ConstRef":

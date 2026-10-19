@@ -15,7 +15,7 @@ from script_model.format.steps import (Assign, Block, Branch, BreakStep,
 
 from luaparser.astnodes import Node
 
-from .expr import _cls, _params, cv_expr
+from .expr import _cls, _field_name, _params, cv_expr
 from .runtime import mark
 
 _STMT = {}
@@ -29,8 +29,13 @@ def stmt(k):
 
 
 def cv_block(n):
-    """AST Block → V2 Block（body 逐语句）。"""
-    return Block(body=[cv_stmt(s) for s in n.body])
+    """AST Block → V2 Block（body 逐语句；分号分隔节点不产生步骤）。"""
+    body = []
+    for s in n.body:
+        x = cv_stmt(s)
+        if x is not None:
+            body.append(x)
+    return Block(body=body)
 
 
 def cv_stmt(s):
@@ -160,6 +165,11 @@ def _(n):
                         func=_funclit(params, varargs, n.body), span=_line(n))
 
 
+@stmt("SemiColon")
+def _(n):
+    return None
+
+
 @stmt("Method")
 def _(n):
     name = _dotted(n.source) + ":" + str(n.name.id)
@@ -180,7 +190,7 @@ def _dotted(n):
     if k == "Name":
         return str(n.id)
     if k == "Index":
-        return f"{_dotted(n.value)}.{str(n.idx.raw)}"
+        return f"{_dotted(n.value)}.{_field_name(n.idx)}"
     if k == "Method":
         return f"{_dotted(n.source)}:{str(n.name.id)}"
     return "<complex>"
