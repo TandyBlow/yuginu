@@ -52,7 +52,8 @@ def regold(stem, zf, zip_sha):
 
 
 def _merge(auto, hand, path="root"):
-    """L1 取 auto；L2 标注键取 hand；列表配对见 _merge_list。"""
+    """L1 取 auto；L2 标注键取 hand；列表配对见 _merge_list；手写独有字段
+    内含标注时经 _lost 报告（字典子树删除不静默）。"""
     if isinstance(auto, dict) and isinstance(hand, dict):
         skip = _ANNOTATION_KEYS + _L2_KEYS.get(auto.get("node"), ())
         out = {k: (v if k in skip or k not in hand
@@ -61,6 +62,8 @@ def _merge(auto, hand, path="root"):
         for k in skip:
             if k in hand:
                 out[k] = hand[k]
+        _lost(path, [k for k in hand if k not in auto and k not in skip
+                     and _n_l2(hand[k])], "字段无对应，")
         return out
     if isinstance(auto, list) and isinstance(hand, list):
         return _merge_list(auto, hand, path)
@@ -68,15 +71,16 @@ def _merge(auto, hand, path="root"):
 
 
 def _merge_list(auto, hand, path):
-    """配对可靠性递减；歧义即冲突，不做位置外推。"""
-    if _keyed(auto) and _keyed(hand):
-        hmap = {h.get("node_id") or h.get("name"): h for h in hand}
-        out = [_merge(a, hmap.get(a.get("node_id") or a.get("name"), {}),
-                      f"{path}[{a.get('node_id') or a.get('name')}]")
+    """配对可靠性递减；歧义即冲突，不做位置外推。身份键=node_id（或
+    SharedSlot 的 name）且须唯一；同签名 (node,span) 组须内容一一对应
+    （L1 串相等）才按内容配，等数但内容重复/不齐即冲突。"""
+    key = _keyed(auto)
+    if key and _keyed(hand) == key:
+        hmap = {h[key]: h for h in hand}
+        out = [_merge(a, hmap.get(a[key], {}), f"{path}[{a[key]}]")
                for a in auto]
-        used = {a.get("node_id") or a.get("name") for a in auto}
-        _lost(path, [h.get("node_id") or h.get("name") for h in hand
-                     if (h.get("node_id") or h.get("name")) not in used],
+        used = {a[key] for a in auto}
+        _lost(path, [h[key] for h in hand if h[key] not in used],
               "键无对应，")
         return out
     if _signed(auto) and _signed(hand):
@@ -88,17 +92,21 @@ def _merge_list(auto, hand, path):
             hg.setdefault(sig(h), []).append(h)
         pairs, amb = {}, []
         for s, hs in hg.items():
-            if len(ag.get(s, [])) == len(hs):
-                pairs[s] = list(hs)
+            akeys = [_l1(x) for x in ag.get(s, [])]
+            hkeys = [_l1(x) for x in hs]
+            if len(akeys) == len(hkeys) and len(set(akeys)) == len(akeys) \
+                    and set(akeys) == set(hkeys):
+                pairs[s] = {_l1(x): x for x in hs}
             else:
                 amb.append(s)
         out = []
         for a in auto:
-            hs = pairs.get(sig(a))
-            out.append(_merge(a, hs.pop(0) if hs else {},
-                              f"{path}[{sig(a)[0]}@{sig(a)[1]}]"))
+            s = sig(a)
+            m = pairs.get(s)
+            out.append(_merge(a, m.get(_l1(a), {}) if m else {},
+                              f"{path}[{s[0]}@{s[1]}]"))
         _lost(path, [f"{s[0]}@{s[1]}" for s in amb for _ in hg[s]],
-              "同签名数目不等，")
+              "同签名歧义，")
         return out
     if len(auto) == len(hand) and all(isinstance(x, dict)
                                       for x in auto + hand):
@@ -129,9 +137,22 @@ def _lost(path, labels, why):
 
 
 def _keyed(xs):
-    """列表所有元素均带 node_id/name 键（可按键配对）。"""
-    return all(isinstance(x, dict) and (x.get("node_id") or x.get("name"))
-               for x in xs)
+    """身份键字段名（node_id，或 SharedSlot 的 name）；键须唯一，否则 None。
+    普通节点的 name（如 Field.value）不作身份——同名碰撞会静默覆盖。"""
+    if not xs or not all(isinstance(x, dict) for x in xs):
+        return None
+    for k in ("node_id", "name"):
+        if k == "name" and any(x.get("node") != "SharedSlot" for x in xs):
+            continue
+        vs = [x.get(k) for x in xs]
+        if all(vs) and len(vs) == len(set(vs)):
+            return k
+    return None
+
+
+def _n_l2(x):
+    """子树语义标注数（非破坏计数）。"""
+    return len(strip_annotations(json.loads(json.dumps(x))))
 
 
 def _signed(xs):

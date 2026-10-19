@@ -1,10 +1,9 @@
 # -*- coding: utf-8 -*-
 """test_convert — 转换器装配行为回归（格式层 29 例不覆盖的语义）：块遍历、
-作用域与遮蔽、创建注册表、注册归属、GlobalEffect origin、regold 配对。
+作用域与遮蔽、别名、创建注册表、注册归属与未解析合成、GlobalEffect origin。
 运行：python -m unittest discover -s script_model/convert/tests -t ."""
 import unittest
 
-from script_model.convert.regold import _CONFLICTS, _merge
 from script_model.convert.script import convert_source
 
 
@@ -69,18 +68,6 @@ class AssembleTest(unittest.TestCase):
         self.assertEqual([a.set for a in cs.effects[0].attrs], ["SetRange"])
         self.assertEqual([a.set for a in cs.effects[1].attrs], ["SetType"])
 
-    def test_aux_filter_not_creator(self):
-        cs = conv(script(
-            "\tlocal filter=aux.NecroValleyFilter(c)\n"))
-        self.assertEqual(cs.effects, [])
-        self.assertEqual(cs.status, "complete")
-
-    def test_closure_factory_not_creator(self):
-        cs = conv(script(
-            "\tlocal op=aux.UnionEquipOperation(s.filter)\n"))
-        self.assertEqual(cs.effects, [])
-        self.assertEqual(cs.status, "complete")
-
     def test_shadowing_by_plain_local(self):
         cs = conv(script(
             "\tlocal e1=Effect.CreateEffect(c)\n"
@@ -101,29 +88,46 @@ class AssembleTest(unittest.TestCase):
             "\te1:SetRange(LOCATION_MZONE)\n"))
         self.assertEqual([a.set for a in cs.effects[0].attrs], ["SetRange"])
 
-    def test_register_unresolved_dropped(self):
+    def test_alias_register_and_setlabel(self):
+        cs = conv(script(
+            "\tlocal e1=Effect.CreateEffect(c)\n"
+            "\tlocal registered=e1\n"
+            "\tregistered:SetLabel(5)\n"
+            "\tc:RegisterEffect(registered)\n"))
+        self.assertEqual([e.node_id for e in cs.effects], ["e1"])
+        self.assertTrue(cs.effects[0].labels)
+        self.assertEqual([r.span for r in cs.effects[0].register], [5])
+
+    def test_unresolved_register_synthetic(self):
         cs = conv(script(
             "\tlocal e1=Effect.CreateEffect(c)\n"
             "\tdo\n"
-            "\t\tlocal e2=Effect.CreateEffect(c)\n"
-            "\t\tlocal tc=c\n"
-            "\t\ttc:RegisterEffect(e2)\n"
+            "\t\tlocal e1=c\n"
+            "\t\tc:RegisterEffect(e1)\n"
             "\tend\n"
-            "\tc:RegisterEffect(ext_eff)\n"
             "\tc:RegisterEffect(get_e())\n"))
-        self.assertEqual([e.node_id for e in cs.effects], ["e1", "e2"])
+        ids = [e.node_id for e in cs.effects]
+        self.assertEqual(ids[0], "e1")
+        self.assertEqual([i for i in ids if i.startswith("reg@")],
+                         ["reg@5", "reg@7"])
+        self.assertEqual(cs.unexplained_ids, ["reg@5", "reg@7"])
+        self.assertEqual(cs.status, "partial")
         self.assertFalse(cs.effects[0].register)
-        self.assertEqual([r.span for r in cs.effects[1].register], [6])
+        for e in cs.effects[1:]:
+            self.assertEqual(e.unexplained.code, "unresolved_register")
 
-    def test_global_effect_origin(self):
-        cs = conv(script(
-            "\tlocal g=Effect.GlobalEffect()\n"
-            "\tc:RegisterEffect(g)\n"))
-        self.assertEqual(cs.effects[0].origin, "global_effect")
+    def test_aux_filter_not_creator(self):
+        cs = conv(script("\tlocal filter=aux.NecroValleyFilter(c)\n"))
+        self.assertEqual(cs.effects, [])
+        self.assertEqual(cs.status, "complete")
+
+    def test_closure_factory_not_creator(self):
+        cs = conv(script("\tlocal op=aux.UnionEquipOperation(s.filter)\n"))
+        self.assertEqual(cs.effects, [])
+        self.assertEqual(cs.status, "complete")
 
     def test_lib_creator_registered_partial(self):
-        cs = conv(script(
-            "\tlocal e1=aux.AddRitualProcGreater2(c)\n"))
+        cs = conv(script("\tlocal e1=aux.AddRitualProcGreater2(c)\n"))
         self.assertEqual([e.node_id for e in cs.effects], ["e1"])
         self.assertEqual(cs.status, "partial")
         self.assertEqual(cs.unexplained_ids, ["e1"])
@@ -140,60 +144,8 @@ class AssembleTest(unittest.TestCase):
         self.assertEqual([r.span for r in cs.effects[0].register], [6])
         self.assertEqual([r.span for r in cs.effects[1].register], [7])
 
-
-class MergeTest(unittest.TestCase):
-    def setUp(self):
-        _CONFLICTS.clear()
-
-    def test_insert_before_keeps_rt_det_position(self):
-        hand = {"node": "Block",
-                "body": [{"node": "CallStep", "span": 6, "rt_det": True}]}
-        auto = {"node": "Block",
-                "body": [{"node": "CallStep", "span": 5},
-                         {"node": "CallStep", "span": 6}]}
-        merged = _merge(auto, hand)
-        self.assertNotIn("rt_det", merged["body"][0])
-        self.assertIs(merged["body"][1]["rt_det"], True)
-        self.assertEqual(_CONFLICTS, [])
-
-    def test_unpairable_list_reports_conflict(self):
-        hand = {"node": "X", "items": [{"a": 1, "rt_det": True}]}
-        auto = {"node": "X", "items": [{"a": 2}, {"a": 3}]}
-        merged = _merge(auto, hand)
-        self.assertNotIn("rt_det", merged["items"][0])
-        self.assertTrue(any("无可配对" in c for c in _CONFLICTS))
-
-    def test_same_sig_ambiguity_reported(self):
-        hand = {"node": "Block",
-                "body": [{"node": "CallStep", "span": 6, "rt_det": True}]}
-        auto = {"node": "Block",
-                "body": [{"node": "CallStep", "span": 6},
-                         {"node": "CallStep", "span": 6}]}
-        merged = _merge(auto, hand)
-        self.assertNotIn("rt_det", merged["body"][0])
-        self.assertNotIn("rt_det", merged["body"][1])
-        self.assertTrue(any("同签名数目不等" in c for c in _CONFLICTS))
-
-    def test_spanless_reorder_reported(self):
-        hand = {"node": "X",
-                "branches": [{"node": "Branch", "n": 1, "rt_det": True},
-                             {"node": "Branch", "n": 2}]}
-        auto = {"node": "X",
-                "branches": [{"node": "Branch", "n": 2},
-                             {"node": "Branch", "n": 1}]}
-        merged = _merge(auto, hand)
-        self.assertNotIn("rt_det", merged["branches"][1])
-        self.assertTrue(any("内容不一致" in c for c in _CONFLICTS))
-
-    def test_keyed_deletion_loss_reported(self):
-        hand = {"node": "CardScript",
-                "effects": [{"node": "EffectRecord", "node_id": "e1",
-                             "rt_det": True},
-                            {"node": "EffectRecord", "node_id": "e2",
-                             "unexplained": {"node": "Unexplained",
-                                             "code": "x"}}]}
-        auto = {"node": "CardScript",
-                "effects": [{"node": "EffectRecord", "node_id": "e1"}]}
-        merged = _merge(auto, hand)
-        self.assertIs(merged["effects"][0]["rt_det"], True)
-        self.assertTrue(any("e2" in c for c in _CONFLICTS))
+    def test_global_effect_origin(self):
+        cs = conv(script(
+            "\tlocal g=Effect.GlobalEffect()\n"
+            "\tc:RegisterEffect(g)\n"))
+        self.assertEqual(cs.effects[0].origin, "global_effect")

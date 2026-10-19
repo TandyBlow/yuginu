@@ -12,7 +12,8 @@ from script_model.format.effect import (AttrAction, EffectRecord, PhasesView,
                                         RegEntry)
 from script_model.format.refs import LabelAction, RefNode
 
-from .creator import _callee_name, _kind, is_creator
+from .creator import (_register, _unresolved_register, _callee_name, _kind,
+                      is_creator)
 from .expr import (_LOOP_KINDS, _blocks, _call_parts, _cls, _loop_vars,
                    cv_expr)
 from .opinfo import lift, opinfo
@@ -43,8 +44,8 @@ def assemble(fn_body, unexplained_ids, fn_bodies=None):
 
 
 def _block(st, body, pre=None):
-    """块遍历：进块压作用域（pre=循环变量遮蔽标记）、出块弹出；普通 local
-    与 LocalFunction 同样登记（遮蔽外层同名效果变量）；If/循环子块按源序
+    """块遍历：进块压作用域（pre=循环变量遮蔽）、出块弹出；普通 local 按
+    右值登记（Name→别名/遮蔽）、LocalFunction 登记遮蔽；If/循环子块按源序
     递归（expr._blocks）。"""
     st["scopes"].append(dict(pre) if pre else {})
     for s in body.body:
@@ -54,25 +55,32 @@ def _block(st, body, pre=None):
             continue
         k = _cls(s)
         if k == "LocalAssign":
-            for t in s.targets:
-                _bind(st, t)
+            pair = len(s.values) == len(s.targets)
+            for i, t in enumerate(s.targets):
+                _bind(st, t, s.values[i] if pair else None)
         elif k == "LocalFunction":
             _bind(st, s.name)
         recv, method = _call_parts(s)
         rec, name = _route(st, s, recv, method)
         if rec is not None:
             _absorb(rec, s, name)
+        elif method == "RegisterEffect":
+            _unresolved_register(st, s)
         var_pre = _loop_vars(s) if k in _LOOP_KINDS else None
         for b in _blocks(s):
             _block(st, b, var_pre)
     st["scopes"].pop()
 
 
-def _bind(st, t):
-    """普通局部绑定登记为遮蔽标记（值 None）：同名效果变量在本块不可见。"""
+def _bind(st, t, v=None):
+    """局部绑定登记：右值为 Name 且解析到效果记录 → 记为同一记录的别名；
+    否则记遮蔽标记（值 None），本块内同名效果变量不可见。"""
     name = getattr(t, "id", None)
-    if name:
-        st["scopes"][-1][str(name)] = None
+    if not name:
+        return
+    hit = _lookup(st, str(v.id)) if v is not None and _cls(v) == "Name" \
+        else _UNBOUND
+    st["scopes"][-1][str(name)] = hit if hit is not _UNBOUND else None
 
 
 def _lookup(st, name):
@@ -157,15 +165,6 @@ def _absorb(rec, s, name):
                                       obj_ref=ref))
     elif method == "SetOperationInfo":
         rec.op_info.append(opinfo(args, span))
-
-
-def _register(rec, s, recv):
-    via = {"c": "c:RegisterEffect", "Duel": "Duel.RegisterEffect",
-           "tc": "tc:RegisterEffect"}.get(recv, "other")
-    src = s.source if _cls(s) == "Invoke" else (
-        s.args[1] if recv == "Duel" and len(s.args) > 1 else None)
-    rec.register.append(RegEntry(via=via, span=s.line,
-                                 target=cv_expr(src) if src else None))
 
 
 def _static_name(e):
