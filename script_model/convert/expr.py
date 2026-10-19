@@ -20,10 +20,12 @@ from script_model.lua.parse import dotted_name
 from .runtime import mark
 
 _OP = {"AddOp": "+", "SubOp": "-", "MultOp": "*", "FloatDivOp": "/",
-       "ModOp": "%", "ExpoOp": "^", "Concat": "..", "LessThanOp": "<",
-       "GreaterThanOp": ">", "LessOrEqThanOp": "<=", "GreaterOrEqThanOp": ">=",
-       "EqToOp": "==", "NotEqToOp": "~=", "AndLoOp": "and", "OrLoOp": "or"}
-_UNOP = {"ULengthOp": "#", "UMinusOp": "-", "ULNotOp": "not"}
+       "FloorDivOp": "//", "ModOp": "%", "ExpoOp": "^", "Concat": "..",
+       "LessThanOp": "<", "GreaterThanOp": ">", "LessOrEqThanOp": "<=",
+       "GreaterOrEqThanOp": ">=", "EqToOp": "==", "NotEqToOp": "~=",
+       "AndLoOp": "and", "OrLoOp": "or", "BAndOp": "&", "BOrOp": "|",
+       "BXorOp": "~", "BShiftLOp": "<<", "BShiftROp": ">>"}
+_UNOP = {"ULengthOp": "#", "UMinusOp": "-", "ULNotOp": "not", "UBNotOp": "~"}
 _LIT = {"TrueExpr": True, "FalseExpr": False, "Nil": None}
 _CONST = re.compile(r"[A-Z][A-Z0-9_]*\Z")
 # luaparser 运算符类名大小写不一致（ULengthOp/ULengthOP、UMinusOp）——casefold 索引

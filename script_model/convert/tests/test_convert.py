@@ -164,3 +164,26 @@ class AssembleTest(unittest.TestCase):
             "\tlocal g=Effect.GlobalEffect()\n"
             "\tc:RegisterEffect(g)\n"))
         self.assertEqual(cs.effects[0].origin, "global_effect")
+
+    def test_bitwise_floordiv_and_bnot(self):
+        cs = conv(script(
+            "\tlocal x=a&b|c~d<<e>>f\n"
+            "\tlocal y=g//h\n"
+            "\tlocal z=~i\n"))
+        ops, unops = set(), set()
+
+        def walk(v):
+            if isinstance(v, dict):
+                if v.get("node") == "BinOp":
+                    ops.add(v["op"])
+                elif v.get("node") == "UnOp":
+                    unops.add(v["op"])
+                for c in v.values():
+                    walk(c)
+            elif isinstance(v, list):
+                for c in v:
+                    walk(c)
+
+        walk(to_dict(cs))
+        self.assertEqual(ops, {"&", "|", "~", "<<", ">>", "//"})
+        self.assertEqual(unops, {"~"})

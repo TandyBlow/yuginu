@@ -73,14 +73,14 @@ class FuncLit(Node):
 
 @node
 class BinOp(Node):
-    op: str      # + - * / % .. == ~= < <= > >= and or ^ //
+    op: str      # + - // % ^ .. == ~= < <= > >= and or & | ~ << >>（* / 同族）
     lhs: object  # expr
     rhs: object  # expr
 
 
 @node
 class UnOp(Node):
-    op: str       # not - # (取长)
+    op: str       # not - # ~（按位非）
     operand: object  # expr
 
 
