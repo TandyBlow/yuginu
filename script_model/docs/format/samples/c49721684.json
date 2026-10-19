@@ -136,8 +136,12 @@
           "id": "c"
          },
          {
-          "node": "Name",
-          "id": "s.spfilter"
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "s"
+          },
+          "name": "spfilter"
          },
          {
           "node": "BinOp",
@@ -156,8 +160,12 @@
           "value": null
          },
          {
-          "node": "Name",
-          "id": "s.mfilter"
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "s"
+          },
+          "name": "mfilter"
          },
          {
           "node": "Lit",
@@ -415,8 +423,12 @@
        "method": "SetCondition",
        "args": [
         {
-         "node": "Name",
-         "id": "s.tdcon"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "s"
+         },
+         "name": "tdcon"
         }
        ]
       }
@@ -433,8 +445,12 @@
        "method": "SetTarget",
        "args": [
         {
-         "node": "Name",
-         "id": "s.tdtg"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "s"
+         },
+         "name": "tdtg"
         }
        ]
       }
@@ -451,8 +467,12 @@
        "method": "SetOperation",
        "args": [
         {
-         "node": "Name",
-         "id": "s.tdop"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "s"
+         },
+         "name": "tdop"
         }
        ]
       }
@@ -510,7 +530,7 @@
      }
     ]
    },
-   "role": "filter"
+   "role": "handler"
   },
   "s.mfilter": {
    "node": "FunctionDef",
@@ -543,7 +563,7 @@
      }
     ]
    },
-   "role": "filter"
+   "role": "handler"
   },
   "s.cfilter": {
    "node": "FunctionDef",
@@ -595,26 +615,46 @@
          }
         },
         "rhs": {
-         "node": "BinOp",
-         "op": "or",
-         "lhs": {
+         "node": "Paren",
+         "expr": {
           "node": "BinOp",
           "op": "or",
           "lhs": {
            "node": "BinOp",
-           "op": "==",
+           "op": "or",
            "lhs": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "c"
+            "node": "BinOp",
+            "op": "==",
+            "lhs": {
+             "node": "Invoke",
+             "obj": {
+              "node": "Name",
+              "id": "c"
+             },
+             "method": "GetPreviousCodeOnField",
+             "args": []
             },
-            "method": "GetPreviousCodeOnField",
-            "args": []
+            "rhs": {
+             "node": "Lit",
+             "value": 13332685
+            }
            },
            "rhs": {
-            "node": "Lit",
-            "value": 13332685
+            "node": "BinOp",
+            "op": "==",
+            "lhs": {
+             "node": "Invoke",
+             "obj": {
+              "node": "Name",
+              "id": "c"
+             },
+             "method": "GetPreviousCodeOnField",
+             "args": []
+            },
+            "rhs": {
+             "node": "Lit",
+             "value": 19899073
+            }
            }
           },
           "rhs": {
@@ -631,25 +671,8 @@
            },
            "rhs": {
             "node": "Lit",
-            "value": 19899073
+            "value": 55397172
            }
-          }
-         },
-         "rhs": {
-          "node": "BinOp",
-          "op": "==",
-          "lhs": {
-           "node": "Invoke",
-           "obj": {
-            "node": "Name",
-            "id": "c"
-           },
-           "method": "GetPreviousCodeOnField",
-           "args": []
-          },
-          "rhs": {
-           "node": "Lit",
-           "value": 55397172
           }
          }
         }
@@ -658,7 +681,7 @@
      }
     ]
    },
-   "role": "filter"
+   "role": "handler"
   },
   "s.tdcon": {
    "node": "FunctionDef",
@@ -692,8 +715,12 @@
          "method": "IsExists",
          "args": [
           {
-           "node": "Name",
-           "id": "s.cfilter"
+           "node": "Field",
+           "obj": {
+            "node": "Name",
+            "id": "s"
+           },
+           "name": "cfilter"
           },
           {
            "node": "Lit",
@@ -779,6 +806,7 @@
          "body": [
           {
            "node": "ReturnStep",
+           "span": 37,
            "values": [
             {
              "node": "Invoke",
@@ -805,12 +833,15 @@
       "node": "CallStep",
       "span": 38,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
        },
-       "method": "SetOperationInfo",
        "args": [
         {
          "node": "Lit",
@@ -931,13 +962,17 @@
          "body": [
           {
            "node": "CallStep",
+           "span": 43,
            "expr": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "Duel"
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "SendtoDeck"
             },
-            "method": "SendtoDeck",
             "args": [
              {
               "node": "Name",
@@ -995,8 +1030,12 @@
       "id": "c"
      },
      {
-      "node": "Name",
-      "id": "s.spfilter"
+      "node": "Field",
+      "obj": {
+       "node": "Name",
+       "id": "s"
+      },
+      "name": "spfilter"
      },
      {
       "node": "BinOp",
@@ -1015,8 +1054,12 @@
       "value": null
      },
      {
-      "node": "Name",
-      "id": "s.mfilter"
+      "node": "Field",
+      "obj": {
+       "node": "Name",
+       "id": "s"
+      },
+      "name": "mfilter"
      },
      {
       "node": "Lit",
@@ -1212,8 +1255,12 @@
      "set": "SetCondition",
      "args": [
       {
-       "node": "Name",
-       "id": "s.tdcon"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "s"
+       },
+       "name": "tdcon"
       }
      ]
     },
@@ -1223,8 +1270,12 @@
      "set": "SetTarget",
      "args": [
       {
-       "node": "Name",
-       "id": "s.tdtg"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "s"
+       },
+       "name": "tdtg"
       }
      ]
     },
@@ -1234,8 +1285,12 @@
      "set": "SetOperation",
      "args": [
       {
-       "node": "Name",
-       "id": "s.tdop"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "s"
+       },
+       "name": "tdop"
       }
      ]
     }
@@ -1296,8 +1351,7 @@
      "target": {
       "node": "Lit",
       "value": 0
-     },
-     "locations": []
+     }
     }
    ]
   }

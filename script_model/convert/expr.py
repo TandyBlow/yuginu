@@ -15,6 +15,7 @@ import re
 from script_model.format.expr import (BinOp, Call, ConstRef, DynIndex, Field,
                                       FuncLit, Invoke, Lit, Name, Paren,
                                       TableEntry, TableLit, UnOp, Vararg)
+from script_model.lua.parse import dotted_name
 
 _OP = {"AddOp": "+", "SubOp": "-", "MultOp": "*", "FloatDivOp": "/",
        "ModOp": "%", "ExpoOp": "^", "Concat": "..", "LessThanOp": "<",
@@ -104,3 +105,22 @@ def _params(args):
 def _body(n):
     from .steps import cv_block
     return cv_block(n)
+
+
+def _tail_name(fn):
+    """调用名末段：Name.id 或 Index.idx（Name/String）。"""
+    idx = getattr(fn, "idx", None)
+    return str(getattr(fn, "id", "") or getattr(fn, "raw", "") or
+               getattr(idx, "id", "") or getattr(idx, "raw", ""))
+
+
+def _call_parts(n):
+    """统一取 (接收者点路径或None, 方法末段名)：a:b(...) 与 a.b(...) 两形态。"""
+    if _cls(n) == "Invoke":
+        return dotted_name(n.source), str(getattr(n.func, "id", ""))
+    if _cls(n) == "Call":
+        fn = n.func
+        if _cls(fn) == "Index":
+            return dotted_name(fn.value), _tail_name(fn)
+        return None, _tail_name(fn)
+    return None, None

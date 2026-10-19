@@ -30,6 +30,10 @@
    }
   ]
  },
+ "top_body": {
+  "node": "Block",
+  "body": []
+ },
  "functions": {
   "c41546.initial_effect": {
    "node": "FunctionDef",
@@ -213,8 +217,12 @@
        "method": "SetTarget",
        "args": [
         {
-         "node": "Name",
-         "id": "c41546.thtg"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c41546"
+         },
+         "name": "thtg"
         }
        ]
       }
@@ -231,8 +239,12 @@
        "method": "SetOperation",
        "args": [
         {
-         "node": "Name",
-         "id": "c41546.thop"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c41546"
+         },
+         "name": "thop"
         }
        ]
       }
@@ -433,8 +445,12 @@
        "method": "SetTarget",
        "args": [
         {
-         "node": "Name",
-         "id": "c41546.destg"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c41546"
+         },
+         "name": "destg"
         }
        ]
       }
@@ -451,8 +467,12 @@
        "method": "SetOperation",
        "args": [
         {
-         "node": "Name",
-         "id": "c41546.desop"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c41546"
+         },
+         "name": "desop"
         }
        ]
       }
@@ -499,33 +519,33 @@
          "node": "BinOp",
          "op": "and",
          "lhs": {
-          "node": "Invoke",
-          "obj": {
-           "node": "Name",
-           "id": "c"
+          "node": "BinOp",
+          "op": "and",
+          "lhs": {
+           "node": "Invoke",
+           "obj": {
+            "node": "Name",
+            "id": "c"
+           },
+           "method": "IsFaceup",
+           "args": []
           },
-          "method": "IsFaceup",
-          "args": []
+          "rhs": {
+           "node": "Invoke",
+           "obj": {
+            "node": "Name",
+            "id": "c"
+           },
+           "method": "IsSetCard",
+           "args": [
+            {
+             "node": "Lit",
+             "value": 175
+            }
+           ]
+          }
          },
          "rhs": {
-          "node": "Invoke",
-          "obj": {
-           "node": "Name",
-           "id": "c"
-          },
-          "method": "IsSetCard",
-          "args": [
-           {
-            "node": "Lit",
-            "value": 175
-           }
-          ]
-         }
-        },
-        "rhs": {
-         "node": "BinOp",
-         "op": "and",
-         "lhs": {
           "node": "Invoke",
           "obj": {
            "node": "Name",
@@ -538,23 +558,23 @@
             "name": "TYPE_PENDULUM"
            }
           ]
-         },
-         "rhs": {
-          "node": "Invoke",
-          "obj": {
-           "node": "Name",
-           "id": "c"
-          },
-          "method": "IsAbleToHand",
-          "args": []
          }
+        },
+        "rhs": {
+         "node": "Invoke",
+         "obj": {
+          "node": "Name",
+          "id": "c"
+         },
+         "method": "IsAbleToHand",
+         "args": []
         }
        }
       ]
      }
     ]
    },
-   "role": "filter"
+   "role": "handler"
   },
   "c41546.thtg": {
    "node": "FunctionDef",
@@ -596,6 +616,7 @@
          "body": [
           {
            "node": "ReturnStep",
+           "span": 31,
            "values": [
             {
              "node": "Call",
@@ -609,8 +630,12 @@
              },
              "args": [
               {
-               "node": "Name",
-               "id": "c41546.thfilter"
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "c41546"
+               },
+               "name": "thfilter"
               },
               {
                "node": "Name",
@@ -645,12 +670,15 @@
       "node": "CallStep",
       "span": 32,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
        },
-       "method": "SetOperationInfo",
        "args": [
         {
          "node": "Lit",
@@ -703,12 +731,15 @@
       "node": "CallStep",
       "span": 35,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "Hint"
        },
-       "method": "Hint",
        "args": [
         {
          "node": "ConstRef",
@@ -751,8 +782,12 @@
           "id": "tp"
          },
          {
-          "node": "Name",
-          "id": "c41546.thfilter"
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "c41546"
+          },
+          "name": "thfilter"
          },
          {
           "node": "Name",
@@ -812,12 +847,15 @@
            "node": "CallStep",
            "span": 38,
            "expr": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "Duel"
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "SendtoHand"
             },
-            "method": "SendtoHand",
             "args": [
              {
               "node": "Name",
@@ -838,12 +876,15 @@
            "node": "CallStep",
            "span": 39,
            "expr": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "Duel"
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "ConfirmCards"
             },
-            "method": "ConfirmCards",
             "args": [
              {
               "node": "BinOp",
@@ -904,7 +945,7 @@
      }
     ]
    },
-   "role": "filter"
+   "role": "handler"
   },
   "c41546.spfilter": {
    "node": "FunctionDef",
@@ -995,7 +1036,7 @@
      }
     ]
    },
-   "role": "filter"
+   "role": "handler"
   },
   "c41546.destg": {
    "node": "FunctionDef",
@@ -1030,6 +1071,7 @@
          "body": [
           {
            "node": "ReturnStep",
+           "span": 49,
            "values": [
             {
              "node": "BinOp",
@@ -1069,8 +1111,12 @@
              "rhs": {
               "node": "Call",
               "callee": {
-               "node": "Name",
-               "id": "c41546.desfilter"
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "c41546"
+               },
+               "name": "desfilter"
               },
               "args": [
                {
@@ -1110,6 +1156,7 @@
          "body": [
           {
            "node": "ReturnStep",
+           "span": 50,
            "values": [
             {
              "node": "BinOp",
@@ -1129,8 +1176,12 @@
                },
                "args": [
                 {
-                 "node": "Name",
-                 "id": "c41546.desfilter"
+                 "node": "Field",
+                 "obj": {
+                  "node": "Name",
+                  "id": "c41546"
+                 },
+                 "name": "desfilter"
                 },
                 {
                  "node": "Name",
@@ -1196,8 +1247,12 @@
               },
               "args": [
                {
-                "node": "Name",
-                "id": "c41546.spfilter"
+                "node": "Field",
+                "obj": {
+                 "node": "Name",
+                 "id": "c41546"
+                },
+                "name": "spfilter"
                },
                {
                 "node": "Name",
@@ -1241,12 +1296,15 @@
       "node": "CallStep",
       "span": 53,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "Hint"
        },
-       "method": "Hint",
        "args": [
         {
          "node": "ConstRef",
@@ -1289,8 +1347,12 @@
           "id": "tp"
          },
          {
-          "node": "Name",
-          "id": "c41546.desfilter"
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "c41546"
+          },
+          "name": "desfilter"
          },
          {
           "node": "Name",
@@ -1324,12 +1386,15 @@
       "node": "CallStep",
       "span": 55,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
        },
-       "method": "SetOperationInfo",
        "args": [
         {
          "node": "Lit",
@@ -1362,12 +1427,15 @@
       "node": "CallStep",
       "span": 56,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
        },
-       "method": "SetOperationInfo",
        "args": [
         {
          "node": "Lit",
@@ -1489,12 +1557,15 @@
           "node": "BinOp",
           "op": "~=",
           "lhs": {
-           "node": "Invoke",
-           "obj": {
-            "node": "Name",
-            "id": "Duel"
+           "node": "Call",
+           "callee": {
+            "node": "Field",
+            "obj": {
+             "node": "Name",
+             "id": "Duel"
+            },
+            "name": "Destroy"
            },
-           "method": "Destroy",
            "args": [
             {
              "node": "Name",
@@ -1555,6 +1626,7 @@
               "body": [
                {
                 "node": "ReturnStep",
+                "span": 62,
                 "values": []
                }
               ]
@@ -1566,12 +1638,15 @@
            "node": "CallStep",
            "span": 63,
            "expr": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "Duel"
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "Hint"
             },
-            "method": "Hint",
             "args": [
              {
               "node": "ConstRef",
@@ -1614,8 +1689,12 @@
                "id": "tp"
               },
               {
-               "node": "Name",
-               "id": "c41546.spfilter"
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "c41546"
+               },
+               "name": "spfilter"
               },
               {
                "node": "Name",
@@ -1689,12 +1768,15 @@
                "id": "tc"
               },
               "rhs": {
-               "node": "Invoke",
-               "obj": {
-                "node": "Name",
-                "id": "Duel"
+               "node": "Call",
+               "callee": {
+                "node": "Field",
+                "obj": {
+                 "node": "Name",
+                 "id": "Duel"
+                },
+                "name": "SpecialSummonStep"
                },
-               "method": "SpecialSummonStep",
                "args": [
                 {
                  "node": "Name",
@@ -2007,12 +2089,15 @@
            "node": "CallStep",
            "span": 79,
            "expr": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "Duel"
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "SpecialSummonComplete"
             },
-            "method": "SpecialSummonComplete",
             "args": []
            }
           }
@@ -2174,12 +2259,15 @@
       "node": "CallStep",
       "span": 88,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "RegisterEffect"
        },
-       "method": "RegisterEffect",
        "args": [
         {
          "node": "Name",
@@ -2314,8 +2402,12 @@
      "set": "SetTarget",
      "args": [
       {
-       "node": "Name",
-       "id": "c41546.thtg"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c41546"
+       },
+       "name": "thtg"
       }
      ]
     },
@@ -2325,8 +2417,12 @@
      "set": "SetOperation",
      "args": [
       {
-       "node": "Name",
-       "id": "c41546.thop"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c41546"
+       },
+       "name": "thop"
       }
      ]
     }
@@ -2522,8 +2618,12 @@
      "set": "SetTarget",
      "args": [
       {
-       "node": "Name",
-       "id": "c41546.destg"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c41546"
+       },
+       "name": "destg"
       }
      ]
     },
@@ -2533,8 +2633,12 @@
      "set": "SetOperation",
      "args": [
       {
-       "node": "Name",
-       "id": "c41546.desop"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c41546"
+       },
+       "name": "desop"
       }
      ]
     }
@@ -2586,10 +2690,9 @@
       "value": 1
      },
      "target": {
-      "node": "Name",
-      "id": "g"
-     },
-     "locations": []
+      "node": "Lit",
+      "value": 0
+     }
     },
     {
      "node": "OpInfo",
@@ -2728,7 +2831,8 @@
       }
      ]
     }
-   ]
+   ],
+   "handlers": {}
   },
   {
    "node": "EffectRecord",
@@ -2832,7 +2936,8 @@
       }
      ]
     }
-   ]
+   ],
+   "handlers": {}
   },
   {
    "node": "EffectRecord",
@@ -2946,7 +3051,8 @@
       }
      ]
     }
-   ]
+   ],
+   "handlers": {}
   }
  ],
  "shared_slots": [],

@@ -31,6 +31,10 @@
    }
   ]
  },
+ "top_body": {
+  "node": "Block",
+  "body": []
+ },
  "functions": {
   "c3280747.initial_effect": {
    "node": "FunctionDef",
@@ -152,8 +156,12 @@
        "method": "SetTarget",
        "args": [
         {
-         "node": "Name",
-         "id": "c3280747.target"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c3280747"
+         },
+         "name": "target"
         }
        ]
       }
@@ -170,8 +178,12 @@
        "method": "SetOperation",
        "args": [
         {
-         "node": "Name",
-         "id": "c3280747.activate"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c3280747"
+         },
+         "name": "activate"
         }
        ]
       }
@@ -238,6 +250,7 @@
          "body": [
           {
            "node": "ReturnStep",
+           "span": 13,
            "values": [
             {
              "node": "BinOp",
@@ -283,12 +296,15 @@
       "node": "CallStep",
       "span": 14,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
        },
-       "method": "SetOperationInfo",
        "args": [
         {
          "node": "Lit",
@@ -402,6 +418,7 @@
        "body": [
         {
          "node": "Assign",
+         "span": 20,
          "targets": [
           {
            "node": "DynIndex",
@@ -489,6 +506,7 @@
        "body": [
         {
          "node": "IfStep",
+         "span": 23,
          "branches": [
           {
            "node": "Branch",
@@ -713,13 +731,17 @@
          "body": [
           {
            "node": "CallStep",
+           "span": 28,
            "expr": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "Duel"
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "Draw"
             },
-            "method": "Draw",
             "args": [
              {
               "node": "Name",
@@ -745,13 +767,17 @@
        "body": [
         {
          "node": "CallStep",
+         "span": 29,
          "expr": {
-          "node": "Invoke",
-          "obj": {
-           "node": "Name",
-           "id": "Duel"
+          "node": "Call",
+          "callee": {
+           "node": "Field",
+           "obj": {
+            "node": "Name",
+            "id": "Duel"
+           },
+           "name": "DiscardDeck"
           },
-          "method": "DiscardDeck",
           "args": [
            {
             "node": "Name",
@@ -866,8 +892,12 @@
      "set": "SetTarget",
      "args": [
       {
-       "node": "Name",
-       "id": "c3280747.target"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c3280747"
+       },
+       "name": "target"
       }
      ]
     },
@@ -877,8 +907,12 @@
      "set": "SetOperation",
      "args": [
       {
-       "node": "Name",
-       "id": "c3280747.activate"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c3280747"
+       },
+       "name": "activate"
       }
      ]
     }
@@ -932,8 +966,7 @@
      "target": {
       "node": "Name",
       "id": "tp"
-     },
-     "locations": []
+     }
     }
    ]
   }

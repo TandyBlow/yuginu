@@ -9,12 +9,27 @@ import unittest
 from pathlib import Path
 
 import script_model.format.check as ck
+from script_model.format.base import STEP
 
 SAMPLES = Path(ck.SAMPLES)
 
 
 def load(stem):
     return json.loads((SAMPLES / f"{stem}.json").read_text(encoding="utf-8"))
+
+
+def steps_on(node, line):
+    """与 rules._walk 同口径：node 子树内 span==line 的步骤节点数
+    （黄金样例 L1 以转换器为基准后，同行节点数随 span 全量而变，序号超界
+    反例须动态取 cnt+1，不得硬编码）。"""
+    if isinstance(node, list):
+        return sum(steps_on(x, line) for x in node)
+    if not isinstance(node, dict):
+        return 0
+    kind = node.get("node")
+    n = 1 if kind in STEP and kind != "Block" \
+        and node.get("span") == line else 0
+    return n + sum(steps_on(v, line) for v in node.values())
 
 
 
@@ -124,8 +139,10 @@ class NegativeTest(unittest.TestCase):
 
     def test_seq3_reference_rejected(self):
         raw = load("c3280747")
+        cnt = steps_on(raw["functions"]["c3280747.activate"], 23)
         raw["shared_slots"].append({"node": "SharedSlot", "name": "aux.T",
-                                    "writers": ["c3280747.activate@23#3"]})
+                                    "writers":
+                                    [f"c3280747.activate@23#{cnt + 1}"]})
         self.put(raw, "c3280747")
         self.assertIn("序号超界", self.check("c3280747"))
 

@@ -7,14 +7,15 @@
   injected_globals/libs）后逐键比对——期望六张零差异；
 - L2 标注层：被忽略字段单独列出，供人工裁决（规则名单 vs 样例手写）。
 
-用法：python -m script_model.convert.align [stem ...]（缺省全部六张）
+用法：python -m script_model.convert.align [--regold] [stem ...]（缺省全部六张；
+--regold 重出黄金样例：L1 以转换器输出为准，L2 标注原样保留手写口径）
 """
 import json
 import sys
 import zipfile
 from pathlib import Path
 
-from script_model.format.base import to_dict
+from script_model.format.base import from_dict, to_dict
 
 from .script import convert_source, sha256_of
 
@@ -22,43 +23,73 @@ SAMPLES = Path(__file__).resolve().parent.parent / "docs" / "format" / "samples"
 ZIP = Path(r"D:/software/MDPro3/Data/script.zip")
 _LIBS = ("script/utility.lua", "script/procedure.lua")
 _ANNOTATION_KEYS = ("rt_det", "unexplained")
-_ANNOTATED_NODES = ("EffectRecord", "SharedSlot")
+_L2_KEYS = {"SharedSlot": ("declared", "readers"),
+            "CardScript": ("status", "unexplained_ids"),
+            "EngineEnv": ("constants_policy", "injected_globals", "libs")}
 
 
-def strip_annotations(d):
-    """L1 语义标注剥离（就地剪枝，返回副本路径计数）。"""
+def strip_annotations(d, path="root"):
+    """L1 语义标注剥离（就地剪枝）；返回 [(位置, 键, 值摘要)] 供 L2 裁决。"""
     removed = []
     if isinstance(d, list):
-        for x in d:
-            removed += strip_annotations(x)
+        for i, x in enumerate(d):
+            removed += strip_annotations(x, f"{path}[{i}]")
         return removed
     if not isinstance(d, dict):
         return removed
     kind = d.get("node")
-    for k in _ANNOTATION_KEYS:
+    here = f"{path}.{kind}" if kind else path
+    for k in _ANNOTATION_KEYS + _L2_KEYS.get(kind, ()):
         if k in d:
-            removed.append(f"{kind}.{k}")
-            if k == "unexplained" or k == "rt_det":
-                del d[k]
-    if kind == "SharedSlot":
-        for k in ("declared", "readers"):
-            if k in d:
-                removed.append(f"SharedSlot.{k}")
-                del d[k]
-    if kind == "CardScript":
-        for k in ("status", "unexplained_ids"):
-            if k in d:
-                removed.append(f"CardScript.{k}")
-                del d[k]
-        ee = d.get("engine_env")
-        if isinstance(ee, dict):
-            for k in ("constants_policy", "injected_globals", "libs"):
-                if k in ee:
-                    removed.append(f"EngineEnv.{k}")
-                    del ee[k]
-    for v in d.values():
-        removed += strip_annotations(v)
+            removed.append((here, k, json.dumps(d[k], ensure_ascii=False)[:60]))
+            del d[k]
+    for k, v in d.items():
+        removed += strip_annotations(v, f"{here}.{k}")
     return removed
+
+
+def regold(stem, zf, zip_sha):
+    """重出黄金样例：L1=转换器输出，L2 标注=手写保留；round-trip 规范化键序。
+    返回 (手写 L2 数, 合并后保留数)，丢失即结构无对应（人工补）。"""
+    text = (SAMPLES / f"{stem}.json").read_text(encoding="utf-8")
+    n_hand = len(strip_annotations(json.loads(text)))
+    auto = convert_sample(stem, zf, zip_sha)
+    merged = to_dict(from_dict(_merge(auto, json.loads(text))))
+    n_keep = len(strip_annotations(json.loads(json.dumps(merged))))
+    (SAMPLES / f"{stem}.json").write_text(
+        json.dumps(merged, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+    return n_hand, n_keep
+
+
+def _merge(auto, hand):
+    """L1 取 auto；L2 标注键取 hand。带 node_id/name 的 dict 列表按键配对
+    （顺序无关，SharedSlot 排序差异不丢标注）；无键列表等长按位；叶子 auto 胜
+    （裁决一：转换器为 L1 基准）。"""
+    if isinstance(auto, dict) and isinstance(hand, dict):
+        skip = _ANNOTATION_KEYS + _L2_KEYS.get(auto.get("node"), ())
+        out = {k: (v if k in skip or k not in hand else _merge(v, hand[k]))
+               for k, v in auto.items()}
+        for k in skip:
+            if k in hand:
+                out[k] = hand[k]
+        return out
+    if isinstance(auto, list) and isinstance(hand, list):
+        if _keyed(auto) and _keyed(hand):
+            hmap = {h.get("node_id") or h.get("name"): h for h in hand}
+            return [_merge(a, hmap.get(a.get("node_id") or a.get("name"), {}))
+                    for a in auto]
+        if len(auto) == len(hand):
+            return [_merge(a, h) for a, h in zip(auto, hand)]
+        return [_merge(a, hand[i] if i < len(hand) else {})
+                for i, a in enumerate(auto)]
+    return auto
+
+
+def _keyed(xs):
+    """列表所有元素均为带 node_id/name 的 dict（可按键配对）。"""
+    return all(isinstance(x, dict) and (x.get("node_id") or x.get("name"))
+               for x in xs)
 
 
 def convert_sample(stem, zf, zip_sha):
@@ -79,14 +110,14 @@ def _decode(data):
 
 
 def align(stem, zf, zip_sha):
-    """→ (stem, 结构差异列表, 标注剥离清单)。"""
+    """→ (stem, L1 结构差异列表, (手写 L2 清单, 自动 L2 清单))。"""
     hand = json.loads((SAMPLES / f"{stem}.json").read_text(encoding="utf-8"))
     auto = convert_sample(stem, zf, zip_sha)
-    strip_annotations(hand)
-    strip_annotations(auto)
+    hand_l2 = strip_annotations(hand)
+    auto_l2 = strip_annotations(auto)
     diffs = []
     _diff(hand, auto, stem, diffs)
-    return stem, diffs, []
+    return stem, diffs, (hand_l2, auto_l2)
 
 
 def _diff(a, b, path, out):
@@ -108,19 +139,44 @@ def _diff(a, b, path, out):
         out.append(f"{path}: {json.dumps(a)[:60]} != {json.dumps(b)[:60]}")
 
 
+def _print_l2(hand_l2, auto_l2):
+    """L2 标注层清单：手写 vs 自动规则两侧对照，供人工裁决。"""
+    hmap = {(p, k): v for p, k, v in hand_l2}
+    amap = {(p, k): v for p, k, v in auto_l2}
+    print(f"  -- L2 标注：手写 {len(hmap)} / 自动 {len(amap)} 处")
+    for pos, k in sorted(set(hmap) | set(amap)):
+        hv, av = hmap.get((pos, k)), amap.get((pos, k))
+        tag = "两侧" if hv is not None and av is not None else (
+            "仅手写" if hv is not None else "仅自动")
+        if hv == av:
+            print(f"  L2[{tag}] {pos}.{k} = {hv}")
+        else:
+            print(f"  L2[{tag}] {pos}.{k}: 手写={hv} 自动={av}")
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    regold_mode = "--regold" in argv
+    argv = [a for a in argv if a != "--regold"]
     stems = sorted(p.stem for p in SAMPLES.glob("*.json")) \
         if not argv else argv
     zf = zipfile.ZipFile(ZIP)
     zip_sha = sha256_of(ZIP.read_bytes())
+    if regold_mode:
+        for stem in stems:
+            n0, n1 = regold(stem, zf, zip_sha)
+            warn = "" if n0 == n1 else \
+                f"（警告：{n0 - n1} 处手写 L2 结构无对应被丢弃）"
+            print(f"regold: {stem} 重出，L2 手写 {n0} → 保留 {n1}{warn}")
+        return 0
     total = 0
     for stem in stems:
-        stem, diffs, _ = align(stem, zf, zip_sha)
+        stem, diffs, (hand_l2, auto_l2) = align(stem, zf, zip_sha)
         print(f"== {stem}: {len(diffs)} 处结构差异")
         for d in diffs[:20]:
             print("  ", d)
         total += len(diffs)
+        _print_l2(hand_l2, auto_l2)
     print(f"align: 六张共 {total} 处结构差异" if total
           else "align: 全部对齐")
     return 1 if total else 0

@@ -12,9 +12,9 @@
  "engine_env": {
   "node": "EngineEnv",
   "namespaces": [
+   "Card",
    "Duel",
-   "Effect",
-   "Card"
+   "Effect"
   ],
   "injected_globals": [],
   "constants_policy": "常量以符号名保留（ConstRef）；取值由引擎注入，依赖确认后解析；数值字面量按 Lua 语义记录（0x2093→8339）",
@@ -30,6 +30,10 @@
     "sha256": "099862c70884af9e913ab2cee25a518c4a612b1d45ec47f8a2bc0ca2e0c23314"
    }
   ]
+ },
+ "top_body": {
+  "node": "Block",
+  "body": []
  },
  "functions": {
   "c11398951.initial_effect": {
@@ -136,8 +140,12 @@
        "method": "SetTarget",
        "args": [
         {
-         "node": "Name",
-         "id": "c11398951.target"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c11398951"
+         },
+         "name": "target"
         }
        ]
       }
@@ -154,8 +162,12 @@
        "method": "SetOperation",
        "args": [
         {
-         "node": "Name",
-         "id": "c11398951.activate"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c11398951"
+         },
+         "name": "activate"
         }
        ]
       }
@@ -215,7 +227,7 @@
      }
     ]
    },
-   "role": "filter"
+   "role": "handler"
   },
   "c11398951.mfilter": {
    "node": "FunctionDef",
@@ -290,7 +302,7 @@
      }
     ]
    },
-   "role": "filter"
+   "role": "handler"
   },
   "c11398951.target": {
    "node": "FunctionDef",
@@ -382,8 +394,12 @@
              },
              "args": [
               {
-               "node": "Name",
-               "id": "c11398951.mfilter"
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "c11398951"
+               },
+               "name": "mfilter"
               },
               {
                "node": "Name",
@@ -421,8 +437,12 @@
              },
              "args": [
               {
-               "node": "Name",
-               "id": "aux.RitualUltimateFilter"
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "aux"
+               },
+               "name": "RitualUltimateFilter"
               },
               {
                "node": "Name",
@@ -445,8 +465,12 @@
                "value": null
               },
               {
-               "node": "Name",
-               "id": "c11398951.filter"
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "c11398951"
+               },
+               "name": "filter"
               },
               {
                "node": "Name",
@@ -465,8 +489,12 @@
                "id": "mg2"
               },
               {
-               "node": "Name",
-               "id": "Card.GetLevel"
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "Card"
+               },
+               "name": "GetLevel"
               },
               {
                "node": "Lit",
@@ -485,12 +513,15 @@
       "node": "CallStep",
       "span": 24,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
        },
-       "method": "SetOperationInfo",
        "args": [
         {
          "node": "Lit",
@@ -523,12 +554,15 @@
       "node": "CallStep",
       "span": 25,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
        },
-       "method": "SetOperationInfo",
        "args": [
         {
          "node": "Lit",
@@ -645,8 +679,12 @@
           },
           "args": [
            {
-            "node": "Name",
-            "id": "c11398951.mfilter"
+            "node": "Field",
+            "obj": {
+             "node": "Name",
+             "id": "c11398951"
+            },
+            "name": "mfilter"
            }
           ]
          },
@@ -674,12 +712,15 @@
       "node": "CallStep",
       "span": 31,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "Hint"
        },
-       "method": "Hint",
        "args": [
         {
          "node": "ConstRef",
@@ -723,8 +764,12 @@
           "id": "tp"
          },
          {
-          "node": "Name",
-          "id": "aux.RitualUltimateFilter"
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "aux"
+          },
+          "name": "RitualUltimateFilter"
          },
          {
           "node": "Name",
@@ -751,8 +796,12 @@
           "value": null
          },
          {
-          "node": "Name",
-          "id": "c11398951.filter"
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "c11398951"
+          },
+          "name": "filter"
          },
          {
           "node": "Name",
@@ -771,8 +820,12 @@
           "id": "mg2"
          },
          {
-          "node": "Name",
-          "id": "Card.GetLevel"
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "Card"
+          },
+          "name": "GetLevel"
          },
          {
           "node": "Lit",
@@ -836,8 +889,12 @@
              "method": "Filter",
              "args": [
               {
-               "node": "Name",
-               "id": "Card.IsCanBeRitualMaterial"
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "Card"
+               },
+               "name": "IsCanBeRitualMaterial"
               },
               {
                "node": "Name",
@@ -887,7 +944,7 @@
               "node": "Block",
               "body": [
                {
-                "node": "LocalAssign",
+                "node": "Assign",
                 "span": 38,
                 "targets": [
                  {
@@ -956,12 +1013,15 @@
            "node": "CallStep",
            "span": 42,
            "expr": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "Duel"
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "Hint"
             },
-            "method": "Hint",
             "args": [
              {
               "node": "ConstRef",
@@ -983,8 +1043,12 @@
            "span": 43,
            "targets": [
             {
-             "node": "Name",
-             "id": "aux.GCheckAdditional"
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "aux"
+             },
+             "name": "GCheckAdditional"
             }
            ],
            "values": [
@@ -1044,8 +1108,12 @@
                "id": "tp"
               },
               {
-               "node": "Name",
-               "id": "aux.RitualCheck"
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "aux"
+               },
+               "name": "RitualCheck"
               },
               {
                "node": "Lit",
@@ -1094,8 +1162,12 @@
            "span": 45,
            "targets": [
             {
-             "node": "Name",
-             "id": "aux.GCheckAdditional"
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "aux"
+             },
+             "name": "GCheckAdditional"
             }
            ],
            "values": [
@@ -1124,6 +1196,7 @@
               "body": [
                {
                 "node": "GotoStep",
+                "span": 46,
                 "label": "cancel"
                }
               ]
@@ -1170,8 +1243,12 @@
               "method": "Filter",
               "args": [
                {
-                "node": "Name",
-                "id": "Card.IsLocation"
+                "node": "Field",
+                "obj": {
+                 "node": "Name",
+                 "id": "Card"
+                },
+                "name": "IsLocation"
                },
                {
                 "node": "Lit",
@@ -1186,8 +1263,12 @@
              "method": "Filter",
              "args": [
               {
-               "node": "Name",
-               "id": "Card.IsRace"
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "Card"
+               },
+               "name": "IsRace"
               },
               {
                "node": "Lit",
@@ -1238,12 +1319,15 @@
                 "node": "CallStep",
                 "span": 50,
                 "expr": {
-                 "node": "Invoke",
-                 "obj": {
-                  "node": "Name",
-                  "id": "Duel"
+                 "node": "Call",
+                 "callee": {
+                  "node": "Field",
+                  "obj": {
+                   "node": "Name",
+                   "id": "Duel"
+                  },
+                  "name": "HintSelection"
                  },
-                 "method": "HintSelection",
                  "args": [
                   {
                    "node": "Name",
@@ -1279,12 +1363,15 @@
            "node": "CallStep",
            "span": 53,
            "expr": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "Duel"
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "ReleaseRitualMaterial"
             },
-            "method": "ReleaseRitualMaterial",
             "args": [
              {
               "node": "Name",
@@ -1297,12 +1384,15 @@
            "node": "CallStep",
            "span": 54,
            "expr": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "Duel"
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "SendtoDeck"
             },
-            "method": "SendtoDeck",
             "args": [
              {
               "node": "Name",
@@ -1343,12 +1433,15 @@
            "node": "CallStep",
            "span": 55,
            "expr": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "Duel"
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "BreakEffect"
             },
-            "method": "BreakEffect",
             "args": []
            }
           },
@@ -1356,12 +1449,15 @@
            "node": "CallStep",
            "span": 56,
            "expr": {
-            "node": "Invoke",
-            "obj": {
-             "node": "Name",
-             "id": "Duel"
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "SpecialSummon"
             },
-            "method": "SpecialSummon",
             "args": [
              {
               "node": "Name",
@@ -1491,8 +1587,12 @@
      "set": "SetTarget",
      "args": [
       {
-       "node": "Name",
-       "id": "c11398951.target"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c11398951"
+       },
+       "name": "target"
       }
      ]
     },
@@ -1502,8 +1602,12 @@
      "set": "SetOperation",
      "args": [
       {
-       "node": "Name",
-       "id": "c11398951.activate"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c11398951"
+       },
+       "name": "activate"
       }
      ]
     }
@@ -1616,7 +1720,8 @@
    "scope": "aux",
    "declared": "公共库协议槽位：procedure.lua 声明为 nil 的运行时注入点（①口径 lib_nil_field）；仪式选材期间由卡片脚本写入检查用闭包，用毕清空",
    "writers": [
-    "c11398951.activate@43"
+    "c11398951.activate@43",
+    "c11398951.activate@45"
    ],
    "readers": [
     "ext:procedure.lua@aux.RitualCheck"

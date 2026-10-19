@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
-"""effect — initial_effect 效果装配（处理函数优先，样例 6 张驱动口径）：
-效果变量=CreateEffect/库 helper 创建（后者附 lib_created_effect UNEXPLAINED）；
-其后 eN:SetX(args) 按接收者归入 attrs（有序不合并），五类角色进 handlers 并
-派生 PhasesView，SetLabel/SetLabelObject 提升 labels/label_object，
-SetOperationInfo 提升 OpInfo；RegisterEffect 各形态 → register。
+"""effect — initial_effect 效果装配：效果变量=CreateEffect/库 helper 创建
+（后者附 lib_created_effect UNEXPLAINED）；块结构展平（源序）后调用按接收者
+变量归属；SetX 进 attrs/五类角色进 handlers 派生 PhasesView；SetLabel
+(SetObject) 提升 labels/label_object；SetOperationInfo 提升 OpInfo；
+RegisterEffect → register。效果建模含非 initial 顶层函数（@函数名 后缀）。
 """
 from script_model.format.base import Unexplained, to_dict
 from script_model.format.effect import (AttrAction, EffectRecord, PhasesView,
                                         RegEntry)
+from script_model.format.refs import LabelAction, RefNode
 from script_model.lua.parse import dotted_name
-from script_model.format.refs import LabelAction, OpInfo, RefNode
 
-from .expr import _cls, cv_expr
+from .expr import _call_parts, _cls, cv_expr
+from .opinfo import lift, opinfo
 
 _ROLE = {"SetCondition": ("condition", "activation_check"),
          "SetCost": ("cost", "cost"), "SetTarget": ("target", "targets"),
@@ -22,42 +23,47 @@ _VIEW_ORDER = (("activation_check", "condition"), ("cost", "cost"),
 
 
 def is_creator(s):
-    """`local eN=<创建调用>`：Effect.CreateEffect 或公共库 helper。"""
-    if _cls(s) != "LocalAssign" or len(s.values) != 1:
+    """`local eN=<创建调用>`：…CreateEffect 或公共库 helper（aux.* 点路径）。"""
+    if _cls(s) != "LocalAssign" or len(s.values) != 1 or not s.targets:
         return None
     v = s.values[0]
-    if _cls(v) not in ("Call", "Invoke") or not s.targets:
+    if _cls(v) not in ("Call", "Invoke"):
         return None
-    fn = getattr(v, "func", None)
-    fid = _tail_name(fn)
-    if fid == "CreateEffect" or fid.startswith("aux."):
-        return str(s.targets[0].id)
-    return None
+    return str(s.targets[0].id) if _creator_kind(_callee_name(v)) else None
+
+
+def _creator_kind(path):
+    """创建调用分类：engine=…CreateEffect；lib=公共库 helper（aux.*）。"""
+    if path.rsplit(".", 1)[-1] == "CreateEffect":
+        return "engine"
+    return "lib" if path.startswith("aux.") else None
 
 
 def _tail_name(fn):
     """调用名的末段：Name.id 或 Index.idx（Name/String）。"""
-    if fn is None:
-        return ""
+    idx = getattr(fn, "idx", None)
     return str(getattr(fn, "id", "") or getattr(fn, "raw", "") or
-               getattr(getattr(fn, "idx", None), "id", "") or
-               getattr(getattr(fn, "idx", None), "raw", ""))
+               getattr(idx, "id", "") or getattr(idx, "raw", ""))
 
 
 def assemble(fn_body, unexplained_ids, fn_bodies=None):
-    """initial_effect 体 → [EffectRecord]；fn_bodies 的处理函数体内
-    SetOperationInfo 同样提升（样例 A/B/C/D 口径）。"""
+    """initial_effect 体 → [EffectRecord]；创建后调用按接收者变量经
+    effects_by_id 归属（未知顺延 cur）；处理函数体内 SetOperationInfo 同提升。"""
     fn_bodies = fn_bodies or {}
-    effects, cur = [], None
-    for s in fn_body.body:
+    effects, by_id, cur = [], {}, None
+    for s in _walk(fn_body):
         vid = is_creator(s)
         if vid is not None:
             cur = _new_effect(vid, s, unexplained_ids)
             effects.append(cur)
-        elif cur is not None:
-            _absorb(cur, s, unexplained_ids)
+            by_id[vid] = cur
+            continue
+        recv = _call_parts(s)[0]
+        rec = by_id.get(recv) or cur
+        if rec is not None:
+            _absorb(rec, s, unexplained_ids)
     for rec in effects:
-        _absorb_opinfo_from_handlers(rec, fn_bodies)
+        lift(rec, fn_bodies)
         _derive_view(rec)
         rec.labels = rec.labels or None
         rec.op_info = rec.op_info or None
@@ -65,22 +71,31 @@ def assemble(fn_body, unexplained_ids, fn_bodies=None):
     return effects
 
 
-def _absorb_opinfo_from_handlers(rec, fn_bodies):
-    """handlers 引用的处理函数体内的 SetOperationInfo → rec.op_info。"""
-    for role, ref in (rec.handlers or {}).items():
-        body = fn_bodies.get(ref[3:] if ref.startswith("fn/") else ref)
-        if body is None:
-            continue
-        for st in body.body:
-            recv, method = _call_parts(st)
-            if recv is not None and method == "SetOperationInfo":
-                rec.op_info.append(_opinfo(
-                    [cv_expr(a) for a in st.args], st.line))
+def _walk(body):
+    """块内语句展平（源序）：If 含 elseif/else 链、循环/Do 深入；函数体不深入。"""
+    for s in body.body:
+        yield s
+        for b in _blocks(s):
+            yield from _walk(b)
+
+
+def _blocks(s):
+    """s 的嵌套块序列：If 为 test 块→elseif 链→else 块；循环/Do 取 body。"""
+    k = _cls(s)
+    if k in ("Do", "While", "For", "Forin"):
+        return [s.body]
+    if k != "If":
+        return []
+    out, o = [s.body], s.orelse
+    while o is not None:
+        out.append(o)
+        o = None if _cls(o) == "Block" else o.orelse
+    return out
 
 
 def _new_effect(vid, s, unexplained_ids):
     call = s.values[0]
-    lib_created = "CreateEffect" not in _callee_name(call)
+    lib_created = _creator_kind(_callee_name(call)) == "lib"
     rec = EffectRecord(node_id=vid, origin="create", span=s.line,
                        creation=cv_expr(call), attrs=[], handlers={},
                        register=[], op_info=[], labels=[])
@@ -93,13 +108,8 @@ def _new_effect(vid, s, unexplained_ids):
 
 
 def _callee_name(call):
-    """创建调用的末段名（CreateEffect / AddRitualProcGreater2…）。"""
-    fn = getattr(call, "func", None)
-    if fn is not None:
-        return str(getattr(fn, "id", ""))
-    src = getattr(call, "source", None)
-    return str(getattr(call, "id", "")) if src is None else str(
-        getattr(call, "id", ""))
+    """被调名完整点路径（Effect.CreateEffect / aux.AddRitualProcGreater2…）。"""
+    return dotted_name(getattr(call, "func", None)) or ""
 
 
 def _call_parts(n):
@@ -139,14 +149,16 @@ def _absorb(rec, s, unexplained_ids):
         rec.labels.append(LabelAction(target="label_object", span=span,
                                       obj_ref=ref))
     elif method == "SetOperationInfo":
-        rec.op_info.append(_opinfo(args, span))
+        rec.op_info.append(opinfo(args, span))
 
 
 def _register(rec, s, recv):
     via = {"c": "c:RegisterEffect", "Duel": "Duel.RegisterEffect",
            "tc": "tc:RegisterEffect"}.get(recv, "other")
+    src = s.source if _cls(s) == "Invoke" else (
+        s.args[1] if recv == "Duel" and len(s.args) > 1 else None)
     rec.register.append(RegEntry(via=via, span=s.line,
-                                 target=cv_expr(s.source)))
+                                 target=cv_expr(src) if src else None))
 
 
 def _static_name(e):
@@ -164,37 +176,11 @@ def _static_name(e):
 
 def _derive_view(rec):
     """PhasesView 从 handlers 派生（发动型四槽存在才填，仅视图非存储）。"""
-    view = PhasesView()
-    filled = False
+    view, filled = PhasesView(), False
     for vk, role in _VIEW_ORDER:
         ref = rec.handlers.get(role)
         if ref:
             setattr(view, vk, ref)
             filled = True
-    if filled:
-        rec.view = view
-
-
-def _opinfo(args, span):
-    cats = _const_chain(args[1]) if len(args) > 1 else []
-    count = args[3] if len(args) > 3 else None
-    target = args[4] if len(args) > 4 else None
-    locs = _const_name(args[5]) if len(args) > 5 else None
-    return OpInfo(args=args, span=span, categories=cats or None, count=count,
-                  target=target, locations=[locs] if locs else None)
-
-
-def _const_chain(e):
-    """CATEGORY_A+CATEGORY_B 的和式展开为符号名列表。"""
-    d = to_dict(e)
-    if d.get("node") == "BinOp" and d.get("op") == "+":
-        return _const_chain(d["lhs"]) + _const_chain(d["rhs"])
-    if d.get("node") == "ConstRef":
-        return [d["name"]]
-    return []
-
-
-def _const_name(e):
-    chain = _const_chain(e)
-    return chain[0] if len(chain) == 1 else None
+    rec.view = view if filled else None
 

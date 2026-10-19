@@ -30,6 +30,10 @@
    }
   ]
  },
+ "top_body": {
+  "node": "Block",
+  "body": []
+ },
  "functions": {
   "c2139640.initial_effect": {
    "node": "FunctionDef",
@@ -170,8 +174,12 @@
        "method": "SetCondition",
        "args": [
         {
-         "node": "Name",
-         "id": "c2139640.condition"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c2139640"
+         },
+         "name": "condition"
         }
        ]
       }
@@ -188,8 +196,12 @@
        "method": "SetCost",
        "args": [
         {
-         "node": "Name",
-         "id": "c2139640.cost"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c2139640"
+         },
+         "name": "cost"
         }
        ]
       }
@@ -206,8 +218,12 @@
        "method": "SetTarget",
        "args": [
         {
-         "node": "Name",
-         "id": "c2139640.target"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c2139640"
+         },
+         "name": "target"
         }
        ]
       }
@@ -224,8 +240,12 @@
        "method": "SetOperation",
        "args": [
         {
-         "node": "Name",
-         "id": "c2139640.operation"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c2139640"
+         },
+         "name": "operation"
         }
        ]
       }
@@ -358,6 +378,7 @@
          "body": [
           {
            "node": "ReturnStep",
+           "span": 19,
            "values": [
             {
              "node": "UnOp",
@@ -428,6 +449,7 @@
          "body": [
           {
            "node": "ReturnStep",
+           "span": 22,
            "values": [
             {
              "node": "Lit",
@@ -444,12 +466,15 @@
       "node": "CallStep",
       "span": 23,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
        },
-       "method": "SetOperationInfo",
        "args": [
         {
          "node": "Lit",
@@ -502,12 +527,15 @@
       "node": "CallStep",
       "span": 26,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "Recover"
        },
-       "method": "Recover",
        "args": [
         {
          "node": "Name",
@@ -528,12 +556,15 @@
       "node": "CallStep",
       "span": 27,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "Recover"
        },
-       "method": "Recover",
        "args": [
         {
          "node": "BinOp",
@@ -665,8 +696,12 @@
      "set": "SetCondition",
      "args": [
       {
-       "node": "Name",
-       "id": "c2139640.condition"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c2139640"
+       },
+       "name": "condition"
       }
      ]
     },
@@ -676,8 +711,12 @@
      "set": "SetCost",
      "args": [
       {
-       "node": "Name",
-       "id": "c2139640.cost"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c2139640"
+       },
+       "name": "cost"
       }
      ]
     },
@@ -687,8 +726,12 @@
      "set": "SetTarget",
      "args": [
       {
-       "node": "Name",
-       "id": "c2139640.target"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c2139640"
+       },
+       "name": "target"
       }
      ]
     },
@@ -698,8 +741,12 @@
      "set": "SetOperation",
      "args": [
       {
-       "node": "Name",
-       "id": "c2139640.operation"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c2139640"
+       },
+       "name": "operation"
       }
      ]
     }
@@ -757,8 +804,7 @@
      "target": {
       "node": "ConstRef",
       "name": "PLAYER_ALL"
-     },
-     "locations": []
+     }
     }
    ]
   }

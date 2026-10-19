@@ -30,6 +30,10 @@
    }
   ]
  },
+ "top_body": {
+  "node": "Block",
+  "body": []
+ },
  "functions": {
   "c74701381.initial_effect": {
    "node": "FunctionDef",
@@ -117,8 +121,12 @@
        "method": "SetTarget",
        "args": [
         {
-         "node": "Name",
-         "id": "c74701381.target"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c74701381"
+         },
+         "name": "target"
         }
        ]
       }
@@ -258,8 +266,12 @@
        "method": "SetValue",
        "args": [
         {
-         "node": "Name",
-         "id": "c74701381.value"
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c74701381"
+         },
+         "name": "value"
         }
        ]
       }
@@ -344,6 +356,7 @@
          "body": [
           {
            "node": "ReturnStep",
+           "span": 20,
            "values": [
             {
              "node": "Lit",
@@ -360,12 +373,15 @@
       "node": "CallStep",
       "span": 21,
       "expr": {
-       "node": "Invoke",
-       "obj": {
-        "node": "Name",
-        "id": "Duel"
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "Hint"
        },
-       "method": "Hint",
        "args": [
         {
          "node": "ConstRef",
@@ -568,8 +584,12 @@
      "set": "SetTarget",
      "args": [
       {
-       "node": "Name",
-       "id": "c74701381.target"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c74701381"
+       },
+       "name": "target"
       }
      ]
     },
@@ -599,6 +619,7 @@
      "target": "label_object",
      "obj_ref": {
       "node": "RefNode",
+      "span": 17,
       "ref_kind": "effect",
       "points_to": {
        "node": "Name",
@@ -707,8 +728,12 @@
      "set": "SetValue",
      "args": [
       {
-       "node": "Name",
-       "id": "c74701381.value"
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c74701381"
+       },
+       "name": "value"
       }
      ]
     }
