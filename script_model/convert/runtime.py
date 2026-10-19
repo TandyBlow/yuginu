@@ -1,19 +1,17 @@
 # -*- coding: utf-8 -*-
 """runtime — rt_det 生成（裁决二口径 A）：调用按方法类别语义完整分类——
 runtime=读取/玩家输入（Get*/Is*/Check*/Select*/Announce*/Toss*/Filter 等，
-结果由引擎状态或玩家决定，恒标）；action=写操作（Destroy/Draw 等，仅结果
-被消费时标）；pure=工具与其他（不标）。手写 22 点仅为初始正例，不按位置
-特判；新增候选经 regold（rt_det=手写∨自动，布尔标注唯一）入样例，逐条
-清单供人工确认，误标修正走本表而非样例。静态性判定与
-format.rules._static_path 同口径（Name/Field 递归/Paren 透传）。
-
-_READ_PREFIX 覆盖 Duel/Card/Group/Effect 各类读取与方法名段（GetID 注入
-值同属读取类）；_ACTION_EXACT 只列"结果可能被消费"的写操作，丢弃结果的
-写操作不标（spec：仅在 CallStep 丢弃结果的写操作不需要）。
+结果由引擎状态或玩家决定，恒标）；action=写操作（Merge/Destroy/Draw 等，
+仅结果被消费时标——Merge 是变更操作，复核裁定归 action）；pure=工具与其他
+（不标）。rt_det 判"值由运行时状态/玩家输入决定"，非"函数对给定输入是否
+确定性"。静态性判定与 format.rules._static_path 同口径；动态接收者的调用
+连带标出（目标绑定属运行时）。另含 GetID 派生引用的作用域标注
+（apply_getid_derivation）。手写 22 点仅为初始正例，不按位置特判；新增
+候选经 regold（rt_det=auto 权威，改表即生效）入样例，逐条清单供人工确认，
+误标修正走本表而非样例。
 """
 _READ_PREFIX = ("Select", "Announce", "Toss", "Get", "Is", "Check", "Filter")
-_READ_EXACT = {"Merge"}
-_ACTION_EXACT = {"Destroy", "Release", "Remove", "SpecialSummon",
+_ACTION_EXACT = {"Merge", "Destroy", "Release", "Remove", "SpecialSummon",
                  "SpecialSummonStep", "Draw", "DiscardDeck", "SendtoGrave",
                  "SendtoHand", "SendtoDeck", "ShuffleDeck", "ShuffleHand",
                  "ShuffleExtra"}
@@ -21,7 +19,7 @@ _ACTION_EXACT = {"Destroy", "Release", "Remove", "SpecialSummon",
 
 def classify_method(m):
     """'runtime'（读取/玩家输入）/ 'action'（写操作）/ 'pure'（工具等）。"""
-    if m.startswith(_READ_PREFIX) or m in _READ_EXACT:
+    if m.startswith(_READ_PREFIX):
         return "runtime"
     return "action" if m in _ACTION_EXACT else "pure"
 
@@ -59,3 +57,99 @@ def _method(callee):
     k = type(callee).__name__
     return callee.name if k == "Field" else (
         callee.id if k == "Name" else "")
+
+
+def apply_getid_derivation(card, top_stmts):
+    """GetID 派生标注入口：顶层 GetID 绑定名（除首个表参数）按作用域全树
+    标引用 rt_det。函数参数/local/循环变量在块作用域内遮蔽派生名；赋值
+    targets 顶层 Name 是绑定不标，复合目标（t[id]）内部是引用照标。"""
+    names = _getid_names(top_stmts)
+    if not names:
+        return card
+    from script_model.format.base import from_dict, to_dict
+    return from_dict(_mark_refs(to_dict(card), names))
+
+
+def _getid_names(top_stmts):
+    """顶层 GetID 派生绑定名（local s,id,o=GetID() → {id,o}）。"""
+    out = set()
+    for st in top_stmts:
+        if type(st).__name__ != "LocalAssign":
+            continue
+        for t, v in zip(st.targets, st.values):
+            if str(getattr(getattr(v, "func", None), "id", "")) == "GetID":
+                out |= {str(x.id) for x in st.targets[1:]
+                        if getattr(x, "id", None)}
+    return out
+
+
+def _mark_refs(d, names):
+    """文件作用域播种派生名后走树（就地）。"""
+    _walk(d, [dict.fromkeys(names)])
+    return d
+
+
+def _is_derived(name, scopes):
+    """名字解析到文件作用域（第 0 层）即派生引用；内层绑定遮蔽。"""
+    for i in range(len(scopes) - 1, -1, -1):
+        if name in scopes[i]:
+            return i == 0
+    return False
+
+
+def _walk(d, scopes):
+    """泛递归；作用域承载节点（Block/FunctionDef/循环/If/局部函数/局部赋值）
+    单独分发，其余字典泛展开。"""
+    if isinstance(d, list):
+        for x in d:
+            _walk(x, scopes)
+        return
+    if not isinstance(d, dict):
+        return
+    k = d.get("node")
+    if k == "Block":
+        scopes.append({})
+        for s in d.get("body", []):
+            _walk(s, scopes)
+        scopes.pop()
+    elif k == "FunctionDef":
+        scopes.append(dict.fromkeys(d.get("params", [])))
+        _walk(d.get("body"), scopes)
+        scopes.pop()
+    elif k == "ForNumStep":
+        for key in ("start", "stop", "step"):
+            _walk(d.get(key), scopes)
+        scopes.append({d["var"]: None})
+        _walk(d.get("body"), scopes)
+        scopes.pop()
+    elif k == "ForInStep":
+        for v in d.get("iter_exprs", []):
+            _walk(v, scopes)
+        scopes.append(dict.fromkeys(d.get("targets", [])))
+        _walk(d.get("body"), scopes)
+        scopes.pop()
+    elif k == "IfStep":
+        for br in d.get("branches", []):
+            _walk(br.get("cond"), scopes)
+            _walk(br.get("body"), scopes)
+        _walk(d.get("orelse"), scopes)
+    elif k == "LocalFuncDef":
+        scopes[-1][d.get("name")] = None
+        fn = d.get("func") or {}
+        scopes.append(dict.fromkeys(fn.get("params", [])))
+        _walk(fn.get("body"), scopes)
+        scopes.pop()
+    elif k == "LocalAssign":
+        for v in d.get("values", []):
+            _walk(v, scopes)
+        for t in d.get("targets", []):
+            if t.get("node") == "Name":
+                scopes[-1][t.get("id")] = None
+            else:
+                _walk(t, scopes)
+    elif k == "Name":
+        if _is_derived(str(d.get("id")), scopes):
+            d["rt_det"] = True
+    else:
+        for v in d.values():
+            _walk(v, scopes)

@@ -18,6 +18,7 @@ from script_model.lua.parse import dotted_name
 
 from .effect import assemble
 from .expr import _cls, _walk
+from .runtime import apply_getid_derivation
 from .steps import cv_block
 
 _NAMESPACES = ("Duel", "Effect", "Group", "Card", "table", "math", "string",
@@ -55,42 +56,7 @@ def convert_source(text, path, sha256, zip_sha256, card_id=None, kind="card",
         functions=functions, effects=effects, shared_slots=shared,
         status="partial" if detail["unexplained_ids"] else "complete",
         unexplained_ids=detail["unexplained_ids"])
-    derived = _getid_names(top_stmts)
-    if derived:
-        from script_model.format.base import from_dict, to_dict
-        cs = from_dict(_mark_derived(to_dict(cs), derived))
-    return cs
-
-
-def _getid_names(top_stmts):
-    """GetID 派生绑定名（除首个表参数外）：local s,id,o=GetID() → {id,o}。
-    注入值由引擎运行时决定，其引用须标 rt_det（样例 F 口径）。"""
-    out = set()
-    for st in top_stmts:
-        if _cls(st) != "LocalAssign":
-            continue
-        for t, v in zip(st.targets, st.values):
-            if str(getattr(getattr(v, "func", None), "id", "")) == "GetID":
-                out |= {str(x.id) for x in st.targets[1:]
-                        if getattr(x, "id", None)}
-    return out
-
-
-def _mark_derived(d, names, mark=True):
-    """全树 Name 引用 GetID 派生变量 → rt_det（就地）；赋值 targets 是
-    绑定不是引用，不标（样例 F 口径：top_body 仅 GetID 调用带标记）。"""
-    if isinstance(d, dict):
-        k = d.get("node")
-        if mark and k == "Name" and d.get("id") in names:
-            d["rt_det"] = True
-        for key, v in d.items():
-            _mark_derived(v, names,
-                          mark and not (k in ("Assign", "LocalAssign")
-                                        and key == "targets"))
-    elif isinstance(d, list):
-        for x in d:
-            _mark_derived(x, names, mark)
-    return d
+    return apply_getid_derivation(cs, top_stmts)
 
 
 def _side_effects(ast_bodies, initial_name, detail):

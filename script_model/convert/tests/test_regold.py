@@ -11,16 +11,22 @@ class MergeTest(unittest.TestCase):
     def setUp(self):
         _CONFLICTS.clear()
 
-    def test_insert_before_keeps_rt_det_position(self):
+    def test_insert_before_auto_authoritative(self):
         hand = {"node": "Block",
                 "body": [{"node": "CallStep", "span": 6, "rt_det": True}]}
         auto = {"node": "Block",
                 "body": [{"node": "CallStep", "span": 5},
-                         {"node": "CallStep", "span": 6}]}
+                         {"node": "CallStep", "span": 6, "rt_det": True}]}
         merged = _merge(auto, hand)
         self.assertNotIn("rt_det", merged["body"][0])
         self.assertIs(merged["body"][1]["rt_det"], True)
         self.assertEqual(_CONFLICTS, [])
+
+    def test_rt_det_auto_authoritative(self):
+        """rt_det 以 auto 为权威：改表去标后 regold 不再保留手写旧标。"""
+        hand = {"node": "CallStep", "span": 6, "rt_det": True}
+        merged = _merge({"node": "CallStep", "span": 6}, hand)
+        self.assertNotIn("rt_det", merged)
 
     def test_unpairable_list_reports_conflict(self):
         hand = {"node": "X", "items": [{"a": 1, "rt_det": True}]}
@@ -44,10 +50,10 @@ class MergeTest(unittest.TestCase):
         def mk(nid):
             return {"node": "CallStep", "span": 6,
                     "expr": {"node": "Name", "id": nid}}
-        auto = {"node": "Block", "body": [mk("a"), mk("b")]}
-        hb, ha = mk("b"), mk("a")
-        ha["rt_det"] = True
-        hand = {"node": "Block", "body": [hb, ha]}
+        a, b = mk("a"), mk("b")
+        a["rt_det"] = True   # auto 权威：标注由自动侧携带，配对按内容落位
+        auto = {"node": "Block", "body": [a, b]}
+        hand = {"node": "Block", "body": [mk("b"), mk("a"), ]}
         merged = _merge(auto, hand)
         self.assertIs(merged["body"][0]["rt_det"], True)
         self.assertNotIn("rt_det", merged["body"][1])
@@ -80,10 +86,10 @@ class MergeTest(unittest.TestCase):
     def test_name_collision_not_identity(self):
         fld = lambda oid: {"node": "Field", "name": "value",
                            "obj": {"node": "Name", "id": oid}}
-        ha = fld("a")
-        ha["rt_det"] = True
-        auto = {"node": "AttrAction", "args": [fld("a"), fld("b")]}
-        hand = {"node": "AttrAction", "args": [ha, fld("b")]}
+        fa = fld("a")
+        fa["rt_det"] = True   # auto 权威：同名 Field 不作身份，按内容落位
+        auto = {"node": "AttrAction", "args": [fa, fld("b")]}
+        hand = {"node": "AttrAction", "args": [fld("a"), fld("b")]}
         merged = _merge(auto, hand)
         self.assertIs(merged["args"][0]["rt_det"], True)
         self.assertNotIn("rt_det", merged["args"][1])
@@ -97,7 +103,8 @@ class MergeTest(unittest.TestCase):
                              "unexplained": {"node": "Unexplained",
                                              "code": "x"}}]}
         auto = {"node": "CardScript",
-                "effects": [{"node": "EffectRecord", "node_id": "e1"}]}
+                "effects": [{"node": "EffectRecord", "node_id": "e1",
+                             "rt_det": True}]}
         merged = _merge(auto, hand)
         self.assertIs(merged["effects"][0]["rt_det"], True)
         self.assertTrue(any("e2" in c for c in _CONFLICTS))

@@ -1,16 +1,14 @@
 # -*- coding: utf-8 -*-
 """test_runtime — rt_det 生成回归（裁决二口径 A）：方法类别表、消费位/
-丢弃位、间接调用、GetID 派生引用、以及"转换器 rt_det ⊇ 样例手写 rt_det"
-覆盖不变式（22 点初始正例 + regold 后并集）。运行：
-python -m unittest discover -s script_model/convert/tests -t ."""
+丢弃位、间接调用、GetID 派生的作用域收窄、样例级位置感知覆盖与 pure 负例。
+运行：python -m unittest discover -s script_model/convert/tests -t ."""
 import json
 import zipfile
 from collections import Counter
-from pathlib import Path
 import unittest
 
 from script_model.convert.align import SAMPLES, ZIP, convert_sample, sha256_of
-from script_model.convert.runtime import classify_method, mark
+from script_model.convert.runtime import classify_method
 from script_model.convert.tests.test_convert import conv, script
 
 RUNTIME_METHODS = ("SelectMatchingCard", "GetMatchingGroup", "GetCount",
@@ -19,6 +17,8 @@ RUNTIME_METHODS = ("SelectMatchingCard", "GetMatchingGroup", "GetCount",
                    "GetFirst", "GetLabel", "GetID", "TossDice", "AnnounceRace",
                    "AnnounceNumber", "GetFirstTarget", "GetRitualMaterial",
                    "SelectSubGroup")
+PURE_METHODS = ("Hint", "SetType", "RegisterEffect", "SetOperationInfo",
+                "SetProperty", "SetCountLimit")
 
 
 class ClassifyTest(unittest.TestCase):
@@ -27,12 +27,10 @@ class ClassifyTest(unittest.TestCase):
             self.assertEqual(classify_method(m), "runtime", m)
 
     def test_action_and_pure(self):
-        self.assertEqual(classify_method("Destroy"), "action")
-        self.assertEqual(classify_method("SpecialSummonStep"), "action")
-        self.assertEqual(classify_method("Draw"), "action")
-        self.assertEqual(classify_method("Hint"), "pure")
-        self.assertEqual(classify_method("SetType"), "pure")
-        self.assertEqual(classify_method("RegisterEffect"), "pure")
+        for m in ("Merge", "Destroy", "SpecialSummonStep", "Draw"):
+            self.assertEqual(classify_method(m), "action", m)
+        for m in PURE_METHODS:
+            self.assertEqual(classify_method(m), "pure", m)
 
 
 class MarkTest(unittest.TestCase):
@@ -54,72 +52,114 @@ class MarkTest(unittest.TestCase):
         self.assertIs(br.body.body[0].expr.rt_det, False)
 
     def test_indirect_callee_marked(self):
-        cs = conv(script(
-            "\tlocal x=aux.NecroValleyFilter()(c)\n"))
+        cs = conv(script("\tlocal x=aux.NecroValleyFilter()(c)\n"))
         call = cs.functions["c123456.initial_effect"].body.body[0].values[0]
         self.assertIs(call.rt_det, True)
 
-    def test_getid_derived_names_marked(self):
+    def test_getid_scope_narrowed(self):
         cs = conv(
             "local s,id,o=GetID()\n"
+            "function c123456.chk(c,id,eg)\n"
+            "\treturn id\n"
+            "end\n"
             "function c123456.initial_effect(c)\n"
             "\tlocal e1=Effect.CreateEffect(c)\n"
-            "\te1:SetProperty(EFFECT_FLAG_CARD_TARGET, id)\n"
-            "\tif o then end\n"
+            "\te1:SetProperty(0, id)\n"
+            "\tt[id]=1\n"
+            "\tdo local id=7 end\n"
             "end\n")
-        d = _walk_collect(cs)
-        self.assertEqual(d[("Name", "id")], 2)   # 函数体引用 + attrs 副本
-        self.assertEqual(d[("Name", "o")], 1)
-        self.assertEqual(d[("Name", "s")], 0)    # 绑定目标不标（样例 F 口径）
-        self.assertGreaterEqual(d[("Call", "GetID")], 1)
-        self.assertEqual(cs.status, "complete")
+        chk = cs.functions["c123456.chk"]
+        init = cs.functions["c123456.initial_effect"]
+        self.assertIs(chk.body.body[0].values[0].rt_det, False)     # 参数遮蔽
+        self.assertIs(init.body.body[1].expr.args[1].rt_det, True)  # 引用
+        self.assertIs(init.body.body[2].targets[0].key.rt_det, True)
+        self.assertIs(init.body.body[3].body.body[0].targets[0].rt_det, False)
+        top = cs.top_body.body[0]
+        self.assertIs(top.targets[1].rt_det, False)   # 绑定目标不标（样例 F）
+        self.assertIs(top.values[0].rt_det, True)     # GetID 调用本身
 
 
 class CoverageTest(unittest.TestCase):
-    def test_converter_covers_sample_rt_det(self):
-        """转换器 rt_det 点（按 节点×方法 计数）⊇ 六张样例手写 rt_det。"""
+    def test_converter_covers_sample_rt_det_by_position(self):
+        """转换器 rt_det 点（节点×方法×最近语句行）⊇ 样例 rt_det（22 点
+        初始正例 + regold 并集；改表减标会让本例失败）。"""
         zf = zipfile.ZipFile(ZIP)
         zip_sha = sha256_of(ZIP.read_bytes())
         for p in sorted(SAMPLES.glob("*.json")):
             hand = json.loads(p.read_text(encoding="utf-8"))
             auto = convert_sample(p.stem, zf, zip_sha)
             hs, as_ = _rt_points(hand), _rt_points(auto)
-            for k, n in hs.items():
-                self.assertGreaterEqual(as_.get(k, 0), n,
-                                        f"{p.stem}: {k} 手写 {n} 处未命中")
+            for key, n in hs.items():
+                self.assertGreaterEqual(as_.get(key, 0), n,
+                                        f"{p.stem}: {key} 手写 {n} 处未命中")
+
+    def test_pure_methods_unmarked_in_samples(self):
+        """pure 类方法在六张转换结果中不得带 rt_det（含语句位写操作）。"""
+        zf = zipfile.ZipFile(ZIP)
+        zip_sha = sha256_of(ZIP.read_bytes())
+        for p in sorted(SAMPLES.glob("*.json")):
+            for bad in _pure_marks(convert_sample(p.stem, zf, zip_sha)):
+                self.fail(f"{p.stem}: pure 方法 {bad} 被误标 rt_det")
 
 
 def _rt_points(d):
-    """树内 rt_det 节点签名计数：(节点类型, 方法名/标识符)。"""
+    """树内 rt_det 节点签名计数：Call/Invoke 带最近语句行，Name 只计标识。"""
+
+    def signature(x, ln):
+        k = x.get("node")
+        if k == "Call":
+            c = x.get("callee") or {}
+            return (k, ln, c.get("name") or c.get("id"))
+        if k == "Invoke":
+            return (k, ln, x.get("method"))
+        if k == "Name":
+            return (k, None, x.get("id"))
+        return None
+
     out = Counter()
 
-    def walk(x):
+    def walk(x, ln):
         if isinstance(x, dict):
+            sp = x.get("span")
+            if isinstance(sp, int):
+                ln = sp
             if x.get("rt_det"):
-                k = x.get("node")
-                if k == "Call":
-                    c = x.get("callee") or {}
-                    m = c.get("name") or c.get("id")
-                    out[(k, m)] += 1
-                elif k == "Invoke":
-                    out[(k, x.get("method"))] += 1
-                elif k == "Name":
-                    out[(k, x.get("id"))] += 1
+                sig = signature(x, ln)
+                if sig:
+                    out[sig] += 1
             for v in x.values():
-                walk(v)
+                walk(v, ln)
         elif isinstance(x, list):
             for v in x:
-                walk(v)
+                walk(v, ln)
 
-    walk(d)
+    walk(d, None)
     return out
 
 
-def _walk_collect(cs):
-    """CardScript 树内 rt_det 的 Name/Call 计数（GetID 派生断言用）。"""
-    return _rt_points(_to_dict(cs))
+def _pure_marks(d):
+    """转换结果中被误标 rt_det 的 pure 方法调用签名列表。"""
+    bad = []
 
+    def method(x):
+        if x.get("node") == "Invoke":
+            return x.get("method")
+        c = x.get("callee") or {}
+        return c.get("name") or c.get("id")
 
-def _to_dict(cs):
-    from script_model.format.base import to_dict
-    return to_dict(cs)
+    def walk(x, ln):
+        if isinstance(x, dict):
+            sp = x.get("span")
+            if isinstance(sp, int):
+                ln = sp
+            if x.get("rt_det") and x.get("node") in ("Call", "Invoke") \
+                    and method(x) in PURE_METHODS:
+                bad.append(f"L{ln}:{method(x)}")
+            for v in x.values():
+                walk(v, ln)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, ln)
+
+    walk(d, None)
+    return bad
