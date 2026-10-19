@@ -114,6 +114,33 @@ def _tail_name(fn):
                getattr(idx, "id", "") or getattr(idx, "raw", ""))
 
 
+_LOOP_KINDS = ("Do", "While", "Fornum", "Forin", "Repeat")
+
+
+def _blocks(s):
+    """s 的子块列表（源序）：If 为 test 块→elseif 链各块→else 块（ElseIf/
+    Block 均取 .body）；循环/Do 取 body。luaparser 4.2：数值 for=Fornum、
+    do-while=Repeat、generic=Forin。"""
+    k = _cls(s)
+    if k in _LOOP_KINDS:
+        return [s.body]
+    if k != "If":
+        return []
+    out, o = [s.body], s.orelse
+    while o is not None:
+        out.append(o if _cls(o) == "Block" else o.body)
+        o = None if _cls(o) == "Block" else o.orelse
+    return out
+
+
+def _walk(body):
+    """块内语句展平（源序），供 shared_slots 扫描等无作用域用途。"""
+    for s in body.body:
+        yield s
+        for b in _blocks(s):
+            yield from _walk(b)
+
+
 def _call_parts(n):
     """统一取 (接收者点路径或None, 方法末段名)：a:b(...) 与 a.b(...) 两形态。"""
     if _cls(n) == "Invoke":

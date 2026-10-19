@@ -16,8 +16,8 @@ from script_model.format.script import (CardScript, EngineEnv, FunctionDef,
                                         SourceRef)
 from script_model.lua.parse import dotted_name
 
-from .effect import _walk, assemble
-from .expr import _cls
+from .effect import assemble
+from .expr import _cls, _walk
 from .steps import cv_block
 
 _NAMESPACES = ("Duel", "Effect", "Group", "Card", "table", "math", "string",
