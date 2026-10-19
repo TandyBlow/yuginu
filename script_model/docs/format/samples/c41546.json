@@ -523,6 +523,7 @@
           "op": "and",
           "lhs": {
            "node": "Invoke",
+           "rt_det": true,
            "obj": {
             "node": "Name",
             "id": "c"
@@ -532,6 +533,7 @@
           },
           "rhs": {
            "node": "Invoke",
+           "rt_det": true,
            "obj": {
             "node": "Name",
             "id": "c"
@@ -547,6 +549,7 @@
          },
          "rhs": {
           "node": "Invoke",
+          "rt_det": true,
           "obj": {
            "node": "Name",
            "id": "c"
@@ -562,6 +565,7 @@
         },
         "rhs": {
          "node": "Invoke",
+         "rt_det": true,
          "obj": {
           "node": "Name",
           "id": "c"
@@ -620,6 +624,7 @@
            "values": [
             {
              "node": "Call",
+             "rt_det": true,
              "callee": {
               "node": "Field",
               "obj": {
@@ -768,6 +773,7 @@
       "values": [
        {
         "node": "Call",
+        "rt_det": true,
         "callee": {
          "node": "Field",
          "obj": {
@@ -828,6 +834,7 @@
          "op": ">",
          "lhs": {
           "node": "Invoke",
+          "rt_det": true,
           "obj": {
            "node": "Name",
            "id": "g"
@@ -929,6 +936,7 @@
       "values": [
        {
         "node": "Invoke",
+        "rt_det": true,
         "obj": {
          "node": "Name",
          "id": "c"
@@ -970,6 +978,7 @@
          "op": "and",
          "lhs": {
           "node": "Invoke",
+          "rt_det": true,
           "obj": {
            "node": "Name",
            "id": "c"
@@ -984,6 +993,7 @@
          },
          "rhs": {
           "node": "Invoke",
+          "rt_det": true,
           "obj": {
            "node": "Name",
            "id": "c"
@@ -999,6 +1009,7 @@
         },
         "rhs": {
          "node": "Invoke",
+         "rt_det": true,
          "obj": {
           "node": "Name",
           "id": "c"
@@ -1081,6 +1092,7 @@
               "op": "and",
               "lhs": {
                "node": "Invoke",
+               "rt_det": true,
                "obj": {
                 "node": "Name",
                 "id": "chkc"
@@ -1095,6 +1107,7 @@
               },
               "rhs": {
                "node": "Invoke",
+               "rt_det": true,
                "obj": {
                 "node": "Name",
                 "id": "chkc"
@@ -1166,6 +1179,7 @@
               "op": "and",
               "lhs": {
                "node": "Call",
+               "rt_det": true,
                "callee": {
                 "node": "Field",
                 "obj": {
@@ -1210,6 +1224,7 @@
                "op": ">",
                "lhs": {
                 "node": "Call",
+                "rt_det": true,
                 "callee": {
                  "node": "Field",
                  "obj": {
@@ -1237,6 +1252,7 @@
              },
              "rhs": {
               "node": "Call",
+              "rt_det": true,
               "callee": {
                "node": "Field",
                "obj": {
@@ -1333,6 +1349,7 @@
       "values": [
        {
         "node": "Call",
+        "rt_det": true,
         "callee": {
          "node": "Field",
          "obj": {
@@ -1496,6 +1513,7 @@
       "values": [
        {
         "node": "Invoke",
+        "rt_det": true,
         "obj": {
          "node": "Name",
          "id": "e"
@@ -1541,6 +1559,7 @@
          "op": "and",
          "lhs": {
           "node": "Invoke",
+          "rt_det": true,
           "obj": {
            "node": "Name",
            "id": "tc"
@@ -1558,6 +1577,7 @@
           "op": "~=",
           "lhs": {
            "node": "Call",
+           "rt_det": true,
            "callee": {
             "node": "Field",
             "obj": {
@@ -1597,6 +1617,7 @@
               "op": "<=",
               "lhs": {
                "node": "Call",
+               "rt_det": true,
                "callee": {
                 "node": "Field",
                 "obj": {
@@ -1675,6 +1696,7 @@
            "values": [
             {
              "node": "Call",
+             "rt_det": true,
              "callee": {
               "node": "Field",
               "obj": {
@@ -1769,6 +1791,7 @@
               },
               "rhs": {
                "node": "Call",
+               "rt_det": true,
                "callee": {
                 "node": "Field",
                 "obj": {

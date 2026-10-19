@@ -257,6 +257,7 @@
              "op": ">=",
              "lhs": {
               "node": "Call",
+              "rt_det": true,
               "callee": {
                "node": "Field",
                "obj": {

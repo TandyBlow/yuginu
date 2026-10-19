@@ -211,6 +211,7 @@
       "values": [
        {
         "node": "Invoke",
+        "rt_det": true,
         "obj": {
          "node": "Name",
          "id": "c"
@@ -253,6 +254,7 @@
           "op": ">",
           "lhs": {
            "node": "Invoke",
+           "rt_det": true,
            "obj": {
             "node": "Name",
             "id": "c"
@@ -267,6 +269,7 @@
          },
          "rhs": {
           "node": "Invoke",
+          "rt_det": true,
           "obj": {
            "node": "Name",
            "id": "c"
@@ -290,6 +293,7 @@
         },
         "rhs": {
          "node": "Invoke",
+         "rt_det": true,
          "obj": {
           "node": "Name",
           "id": "c"
@@ -384,6 +388,7 @@
            "values": [
             {
              "node": "Call",
+             "rt_det": true,
              "callee": {
               "node": "Field",
               "obj": {
@@ -427,6 +432,7 @@
            "values": [
             {
              "node": "Call",
+             "rt_det": true,
              "callee": {
               "node": "Field",
               "obj": {
@@ -658,6 +664,7 @@
       "values": [
        {
         "node": "Call",
+        "rt_det": true,
         "callee": {
          "node": "Field",
          "obj": {
@@ -882,6 +889,7 @@
            "values": [
             {
              "node": "Invoke",
+             "rt_det": true,
              "obj": {
               "node": "Name",
               "id": "mg1"
@@ -913,6 +921,7 @@
            "span": 36,
            "expr": {
             "node": "Invoke",
+            "rt_det": true,
             "obj": {
              "node": "Name",
              "id": "mg"
@@ -955,6 +964,7 @@
                 "values": [
                  {
                   "node": "Invoke",
+                  "rt_det": true,
                   "obj": {
                    "node": "Name",
                    "id": "mg"
@@ -1069,6 +1079,7 @@
               },
               {
                "node": "Invoke",
+               "rt_det": true,
                "obj": {
                 "node": "Name",
                 "id": "tc"
@@ -1125,6 +1136,7 @@
               },
               {
                "node": "Invoke",
+               "rt_det": true,
                "obj": {
                 "node": "Name",
                 "id": "tc"
@@ -1142,6 +1154,7 @@
               },
               {
                "node": "Invoke",
+               "rt_det": true,
                "obj": {
                 "node": "Name",
                 "id": "tc"
@@ -1234,8 +1247,10 @@
            "values": [
             {
              "node": "Invoke",
+             "rt_det": true,
              "obj": {
               "node": "Invoke",
+              "rt_det": true,
               "obj": {
                "node": "Name",
                "id": "mat"

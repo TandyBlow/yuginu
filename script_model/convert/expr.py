@@ -17,6 +17,8 @@ from script_model.format.expr import (BinOp, Call, ConstRef, DynIndex, Field,
                                       TableEntry, TableLit, UnOp, Vararg)
 from script_model.lua.parse import dotted_name
 
+from .runtime import mark
+
 _OP = {"AddOp": "+", "SubOp": "-", "MultOp": "*", "FloatDivOp": "/",
        "ModOp": "%", "ExpoOp": "^", "Concat": "..", "LessThanOp": "<",
        "GreaterThanOp": ">", "LessOrEqThanOp": "<=", "GreaterOrEqThanOp": ">=",
@@ -62,10 +64,14 @@ def cv_expr(n):
         callee = (Field(obj=cv_expr(fn.value), name=_field_name(fn.idx))
                   if _cls(fn) == "Index" and "DOT" in str(
                       getattr(fn, "notation", "")) else cv_expr(fn))
-        return Call(callee=callee, args=[cv_expr(a) for a in n.args])
+        call = Call(callee=callee, args=[cv_expr(a) for a in n.args])
+        mark(call)   # 消费位缺省：读取类/间接 callee 标 rt_det
+        return call
     if k == "Invoke":
-        return Invoke(obj=cv_expr(n.source), method=str(n.func.id),
-                      args=[cv_expr(a) for a in n.args])
+        inv = Invoke(obj=cv_expr(n.source), method=str(n.func.id),
+                     args=[cv_expr(a) for a in n.args])
+        mark(inv)
+        return inv
     if k == "AnonymousFunction":
         params, varargs = _params(n.args)
         return FuncLit(params=params, varargs=varargs, body=_body(n.body))

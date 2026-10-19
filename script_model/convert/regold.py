@@ -63,6 +63,9 @@ def _merge(auto, hand, path="root"):
         for k in skip:
             if k in hand:
                 out[k] = hand[k]
+        if "rt_det" in hand or "rt_det" in auto:
+            out["rt_det"] = bool(hand.get("rt_det")) or bool(
+                auto.get("rt_det"))   # 唯一布尔标注取手写∨自动，修正走注册表
         _lost(path, [k for k in hand if k not in auto and k not in skip
                      and _n_l2(hand[k])], "字段无对应，")
         return out

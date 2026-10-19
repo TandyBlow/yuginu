@@ -16,6 +16,7 @@ from script_model.format.steps import (Assign, Block, Branch, BreakStep,
 from luaparser.astnodes import Node
 
 from .expr import _cls, _params, cv_expr
+from .runtime import mark
 
 _STMT = {}
 
@@ -62,12 +63,20 @@ def _(n):
 
 @stmt("Call")
 def _(n):
-    return CallStep(expr=cv_expr(n), span=_line(n))
+    return _call_step(n)
 
 
 @stmt("Invoke")
 def _(n):
-    return CallStep(expr=cv_expr(n), span=_line(n))
+    return _call_step(n)
+
+
+def _call_step(n):
+    """语句位调用：结果被丢弃，写操作类不标 rt_det（消费位由 cv_expr 缺省
+    标记，此处按丢弃位重算）。"""
+    e = cv_expr(n)
+    mark(e, consumed=False)
+    return CallStep(expr=e, span=_line(n))
 
 
 @stmt("If")

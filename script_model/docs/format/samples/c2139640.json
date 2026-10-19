@@ -300,6 +300,7 @@
          "op": "==",
          "lhs": {
           "node": "Call",
+          "rt_det": true,
           "callee": {
            "node": "Field",
            "obj": {
@@ -320,6 +321,7 @@
          "op": "not",
          "operand": {
           "node": "Call",
+          "rt_det": true,
           "callee": {
            "node": "Field",
            "obj": {
@@ -385,8 +387,10 @@
              "op": "not",
              "operand": {
               "node": "Invoke",
+              "rt_det": true,
               "obj": {
                "node": "Invoke",
+               "rt_det": true,
                "obj": {
                 "node": "Name",
                 "id": "e"
