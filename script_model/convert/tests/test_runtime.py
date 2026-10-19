@@ -56,6 +56,29 @@ class MarkTest(unittest.TestCase):
         call = cs.functions["c123456.initial_effect"].body.body[0].values[0]
         self.assertIs(call.rt_det, True)
 
+    def test_getid_scope_edge_cases(self):
+        cs = conv(
+            "local s,id,o=GetID()\n"
+            "local x=id\n"
+            "t[id]=1\n"
+            "function s.f()\n"
+            "\tid=5\n"
+            "\tlocal g=function(id) return id end\n"
+            "\trepeat\n"
+            "\t\tlocal id=7\n"
+            "\tuntil id\n"
+            "\treturn id\n"
+            "end\n")
+        top = cs.top_body.body
+        self.assertIs(top[1].values[0].rt_det, True)   # GetID 绑定后顶层引用
+        self.assertIs(top[2].targets[0].key.rt_det, True)  # 顶层复合目标
+        body = cs.functions["s.f"].body.body
+        self.assertIs(body[0].targets[0].rt_det, False)    # Assign 顶层 Name
+        lit = body[1].values[0].body.body[0].values[0]
+        self.assertIs(lit.rt_det, False)                   # 匿名函数参数遮蔽
+        self.assertIs(body[2].cond.rt_det, False)          # repeat 条件可见体内 local
+        self.assertIs(body[3].values[0].rt_det, True)      # 函数内引用
+
     def test_getid_scope_narrowed(self):
         cs = conv(
             "local s,id,o=GetID()\n"
@@ -113,7 +136,7 @@ def _rt_points(d):
         if k == "Invoke":
             return (k, ln, x.get("method"))
         if k == "Name":
-            return (k, None, x.get("id"))
+            return (k, ln, x.get("id"))
         return None
 
     out = Counter()

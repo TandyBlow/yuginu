@@ -61,8 +61,9 @@ def _method(callee):
 
 def apply_getid_derivation(card, top_stmts):
     """GetID 派生标注入口：顶层 GetID 绑定名（除首个表参数）按作用域全树
-    标引用 rt_det。函数参数/local/循环变量在块作用域内遮蔽派生名；赋值
-    targets 顶层 Name 是绑定不标，复合目标（t[id]）内部是引用照标。"""
+    标引用 rt_det。函数/匿名函数参数、local、循环变量、repeat 体局部在
+    作用域内遮蔽派生名；GetID 绑定自身仍是派生名。赋值 targets 顶层 Name
+    是绑定不标，复合目标（t[id]）内部是引用照标。"""
     names = _getid_names(top_stmts)
     if not names:
         return card
@@ -85,21 +86,33 @@ def _getid_names(top_stmts):
 
 def _mark_refs(d, names):
     """文件作用域播种派生名后走树（就地）。"""
-    _walk(d, [dict.fromkeys(names)])
+    _walk(d, [dict.fromkeys(names, True)])
     return d
 
 
 def _is_derived(name, scopes):
-    """名字解析到文件作用域（第 0 层）即派生引用；内层绑定遮蔽。"""
-    for i in range(len(scopes) - 1, -1, -1):
-        if name in scopes[i]:
-            return i == 0
+    """名字解析到派生绑定（True）即标；内层 None 绑定=非派生遮蔽。"""
+    for sc in reversed(scopes):
+        if name in sc:
+            return bool(sc[name])
     return False
 
 
+def _is_getid(v):
+    """V2 值是否为 GetID() 调用（含括号与辅助点路径）。"""
+    while isinstance(v, dict) and v.get("node") == "Paren":
+        v = v.get("expr")
+    if not isinstance(v, dict) or v.get("node") != "Call":
+        return False
+    callee = v.get("callee") or {}
+    return (callee.get("node") in ("Name", "Field")
+            and (callee.get("id") == "GetID"
+                 or callee.get("name") == "GetID"))
+
+
 def _walk(d, scopes):
-    """泛递归；作用域承载节点（Block/FunctionDef/循环/If/局部函数/局部赋值）
-    单独分发，其余字典泛展开。"""
+    """泛递归；作用域承载节点（Block/FunctionDef/FuncLit/循环/If/Repeat/
+    局部函数/赋值）单独分发，其余字典泛展开。"""
     if isinstance(d, list):
         for x in d:
             _walk(x, scopes)
@@ -140,13 +153,35 @@ def _walk(d, scopes):
         _walk(fn.get("body"), scopes)
         scopes.pop()
     elif k == "LocalAssign":
+        values = d.get("values", [])
+        for v in values:
+            _walk(v, scopes)
+        getid = any(_is_getid(v) for v in values)
+        for t in d.get("targets", []):
+            if t.get("node") == "Name":
+                nm = str(t.get("id"))
+                # GetID 绑定本身仍是派生名；其余 local 才是遮蔽。
+                scopes[-1][nm] = True if getid and nm in scopes[0] else None
+            else:
+                _walk(t, scopes)
+    elif k == "Assign":
         for v in d.get("values", []):
             _walk(v, scopes)
         for t in d.get("targets", []):
-            if t.get("node") == "Name":
-                scopes[-1][t.get("id")] = None
-            else:
-                _walk(t, scopes)
+            if t.get("node") != "Name":
+                _walk(t, scopes)   # 顶层 Name 是绑定；复合目标内部是引用
+    elif k == "FuncLit":
+        scopes.append(dict.fromkeys(d.get("params", [])))
+        _walk(d.get("body"), scopes)
+        scopes.pop()
+    elif k == "RepeatStep":
+        # repeat 体的 local 在 until 条件内仍可见。
+        scopes.append({})
+        body = d.get("body") or {}
+        for s in body.get("body", []):
+            _walk(s, scopes)
+        _walk(d.get("cond"), scopes)
+        scopes.pop()
     elif k == "Name":
         if _is_derived(str(d.get("id")), scopes):
             d["rt_det"] = True
