@@ -141,6 +141,16 @@ def _walk(body):
             yield from _walk(b)
 
 
+def _loop_vars(s):
+    """循环语句的循环变量名 → 遮蔽标记表（块内作用域）；非循环返回 {}。"""
+    if _cls(s) == "Fornum":
+        t = getattr(s, "target", None)
+        return {str(t.id): None} if t is not None else {}
+    if _cls(s) == "Forin":
+        return {str(t.id): None for t in getattr(s, "targets", []) or []}
+    return {}
+
+
 def _call_parts(n):
     """统一取 (接收者点路径或None, 方法末段名)：a:b(...) 与 a.b(...) 两形态。"""
     if _cls(n) == "Invoke":

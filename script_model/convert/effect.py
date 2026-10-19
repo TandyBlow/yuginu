@@ -13,8 +13,11 @@ from script_model.format.effect import (AttrAction, EffectRecord, PhasesView,
 from script_model.format.refs import LabelAction, RefNode
 
 from .creator import _callee_name, _kind, is_creator
-from .expr import _blocks, _call_parts, _cls, cv_expr
+from .expr import (_LOOP_KINDS, _blocks, _call_parts, _cls, _loop_vars,
+                   cv_expr)
 from .opinfo import lift, opinfo
+
+_UNBOUND = object()   # 作用域未命中（区别于命中 None=被非效果局部绑定遮蔽）
 
 _ROLE = {"SetCondition": ("condition", "activation_check"),
          "SetCost": ("cost", "cost"), "SetTarget": ("target", "targets"),
@@ -28,7 +31,7 @@ def assemble(fn_body, unexplained_ids, fn_bodies=None):
     """函数体 → [EffectRecord]；块作用域与归属见 _block/_route；处理函数
     体内 SetOperationInfo 同提升。"""
     st = {"unexp": unexplained_ids, "fns": fn_bodies or {}, "effects": [],
-          "scopes": [{}], "used": set(), "cur": None}
+          "scopes": [{}], "used": set()}
     _block(st, fn_body)
     for rec in st["effects"]:
         lift(rec, st["fns"])
@@ -39,29 +42,46 @@ def assemble(fn_body, unexplained_ids, fn_bodies=None):
     return st["effects"]
 
 
-def _block(st, body):
-    """块遍历：进块压作用域、出块弹出；If/循环子块按源序递归（expr._blocks）。"""
-    st["scopes"].append({})
+def _block(st, body, pre=None):
+    """块遍历：进块压作用域（pre=循环变量遮蔽标记）、出块弹出；普通 local
+    与 LocalFunction 同样登记（遮蔽外层同名效果变量）；If/循环子块按源序
+    递归（expr._blocks）。"""
+    st["scopes"].append(dict(pre) if pre else {})
     for s in body.body:
         vid = is_creator(s)
         if vid is not None:
             _create(st, vid, s)
             continue
+        k = _cls(s)
+        if k == "LocalAssign":
+            for t in s.targets:
+                _bind(st, t)
+        elif k == "LocalFunction":
+            _bind(st, s.name)
         recv, method = _call_parts(s)
         rec, name = _route(st, s, recv, method)
         if rec is not None:
             _absorb(rec, s, name)
+        var_pre = _loop_vars(s) if k in _LOOP_KINDS else None
         for b in _blocks(s):
-            _block(st, b)
+            _block(st, b, var_pre)
     st["scopes"].pop()
 
 
+def _bind(st, t):
+    """普通局部绑定登记为遮蔽标记（值 None）：同名效果变量在本块不可见。"""
+    name = getattr(t, "id", None)
+    if name:
+        st["scopes"][-1][str(name)] = None
+
+
 def _lookup(st, name):
-    """效果变量按作用域栈由内向外解析。"""
+    """效果变量由内向外解析；命中返回记录或 None（非效果绑定遮蔽），
+    未命中返回 _UNBOUND 哨兵。"""
     for sc in reversed(st["scopes"]):
         if name in sc:
             return sc[name]
-    return None
+    return _UNBOUND
 
 
 def _create(st, vid, s):
@@ -74,32 +94,35 @@ def _create(st, vid, s):
     rec = _new_effect(name, s, st["unexp"])
     st["scopes"][-1][vid] = rec
     st["effects"].append(rec)
-    st["cur"] = rec
 
 
 def _route(st, s, recv, method):
-    """归属 → (记录, 作用域变量名或None)。RegisterEffect 读效果实参（动态
-    形态顺延 cur）；Set* 按接收者；其余未知接收者顺延 cur（变量名 None，
-    仅供 Set* 归属校验，RegisterEffect 不受限）。"""
+    """归属 → (记录或None, 作用域变量名或None)。RegisterEffect 只看效果
+    实参（接收者绑定无关），被遮蔽、动态形态、函数外效果均视为未解析，
+    注册丢弃；其余 Set* 按接收者（None=被非效果绑定遮蔽，不归属）。"""
     if method == "RegisterEffect":
         a = s.args[0] if s.args else None
         name = str(getattr(a, "id", "")) or ""
-        rec = _lookup(st, name) if name else None
-        return (rec or st["cur"]), (name if rec is not None else None)
+        if name:
+            hit = _lookup(st, name)
+            if hit is not None and hit is not _UNBOUND:
+                return hit, name
+        return None, None
     if recv:
-        rec = _lookup(st, recv)
-        if rec is not None:
-            return rec, recv
-    return st["cur"], None
+        hit = _lookup(st, recv)
+        if hit is not _UNBOUND:
+            return hit, recv
+    return None, None
 
 
 def _new_effect(vid, s, unexplained_ids):
     call = s.values[0]
-    lib_created = _kind(_callee_name(call)) == "lib"
-    rec = EffectRecord(node_id=vid, origin="create", span=s.line,
-                       creation=cv_expr(call), attrs=[], handlers={},
-                       register=[], op_info=[], labels=[])
-    if lib_created:
+    path = _callee_name(call)
+    rec = EffectRecord(node_id=vid, origin="global_effect"
+                       if path.endswith("GlobalEffect") else "create",
+                       span=s.line, creation=cv_expr(call), attrs=[],
+                       handlers={}, register=[], op_info=[], labels=[])
+    if _kind(path) == "lib":
         rec.unexplained = Unexplained(
             code="lib_created_effect",
             detail="效果由公共库 helper 创建并装配槽位，静态不可见，槽位语义待依赖确认")

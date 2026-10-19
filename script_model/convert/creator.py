@@ -1,42 +1,28 @@
 # -*- coding: utf-8 -*-
 """creator — 效果创建识别：`local eN=<创建调用>` 的两类来源——引擎
-Effect.CreateEffect（含点路径限定形态与 GlobalEffect）与公共库 helper
-注册表。注册表只收"确认会创建引擎效果"的 aux.* 尾名：依据=script.zip
-公共库（procedure/utility）中函数体直接含 Effect.CreateEffect/
-GlobalEffect、及其调用链闭包（2026-10-19 扫描得 64 名）；不收
-NecroValleyFilter 等返回闭包/普通值的 helper。新依赖确认后扩充。
+Effect.CreateEffect/GlobalEffect 与公共库 helper 注册表。注册表语义=
+"本次调用返回效果"：只收 return 首表达式求值为引擎效果的 aux.* 尾名（AST
+分析：引擎构造调用/经返回效果的调用链/返回本函数内创建效果的局部变量，跨
+函数 fixpoint；2026-10-19 扫描 procedure/utility 得 22 名）。返回闭包/
+普通值/无返回的 helper（UnionEquipOperation、NecroValleyFilter、
+EnablePendulumAttribute 等）不收——闭包内的效果创建发生在后续调用链。
+新依赖确认后扩充。
 """
 from script_model.lua.parse import dotted_name
 
 from .expr import _cls
 
 _LIB_CREATORS = frozenset({
-    "AddBanishRedirect", "AddContactFusionProcedure",
-    "AddDrytronSpSummonEffect", "AddEquipSpellEffect", "AddFusionEffectProc",
-    "AddFusionEffectProcUltimate", "AddFusionProcCode2",
-    "AddFusionProcCode2FunRep", "AddFusionProcCode3", "AddFusionProcCode4",
-    "AddFusionProcCodeFun", "AddFusionProcCodeFunRep", "AddFusionProcCodeRep",
-    "AddFusionProcCodeRep2", "AddFusionProcFun2", "AddFusionProcFunFun",
-    "AddFusionProcFunFunRep", "AddFusionProcFunRep", "AddFusionProcFunRep2",
-    "AddFusionProcMix", "AddFusionProcMixRep", "AddFusionProcShaddoll",
-    "AddLinkProcedure", "AddRitualProcEqual", "AddRitualProcEqual2",
-    "AddRitualProcEqual2Code", "AddRitualProcEqual2Code2",
-    "AddRitualProcEqualCode", "AddRitualProcGreater", "AddRitualProcGreater2",
+    "AddContactFusionProcedure", "AddDrytronSpSummonEffect",
+    "AddEquipSpellEffect", "AddFusionEffectProc",
+    "AddFusionEffectProcUltimate", "AddLinkProcedure", "AddRitualProcEqual",
+    "AddRitualProcEqual2", "AddRitualProcEqual2Code",
+    "AddRitualProcEqual2Code2", "AddRitualProcEqualCode",
+    "AddRitualProcGreater", "AddRitualProcGreater2",
     "AddRitualProcGreater2Code", "AddRitualProcGreater2Code2",
     "AddRitualProcGreaterCode", "AddRitualProcUltimate",
-    "AddSynchroMixProcedure", "AddSynchroProcedure", "AddSynchroProcedure2",
     "AddThisCardInGraveAlreadyCheck", "AddUrsarcticSpSummonEffect",
-    "AddXyzProcedure", "AddXyzProcedureLevelFree", "BecomeOriginalCode",
-    "BeginPuzzle", "CreateMaterialReasonCardRelation", "DrytronSpSummonCost",
-    "EnableArcanaCoin", "EnableBESRemove", "EnableChangeCode",
-    "EnableDualAttribute", "EnableExtraDeckSummonCountLimit",
-    "EnableNeosReturn", "EnablePendulumAttribute",
-    "EnableReviveLimitPendulumSummonable", "EnableSpiritReturn",
-    "EnableUnionAttribute", "GiveUpNormalDraw", "RegisterMergedDelayedEvent",
-    "RegisterMergedDelayedEvent_ToSingleCard",
-    "RegisterMergedDelayedEvent_ToSingleCard_AddOperation", "SetUnionState",
-    "SpiritReturnReg", "ThisCardInGraveAlreadyCheckReg",
-    "UnionEquipOperation", "UrsarcticSpSummonOperation"})
+    "BecomeOriginalCode", "EnableChangeCode", "EnableNeosReturn"})
 
 
 def is_creator(s):
@@ -51,7 +37,7 @@ def is_creator(s):
 
 def _kind(path):
     """创建调用分类：engine=引擎效果构造（…CreateEffect/GlobalEffect）；
-    lib=注册表内 aux.* helper；其余（含返回闭包/普通值的 aux.*）→ None。"""
+    lib=注册表内 aux.*；其余（闭包工厂/普通值/未知）→ None。"""
     if not path:
         return None
     tail = path.rsplit(".", 1)[-1]

@@ -4,114 +4,21 @@ L1 结构层：忽略语义标注（rt_det/unexplained/status/unexplained_ids、
 SharedSlot.declared/readers、engine_env.constants_policy/injected_globals/
 libs）逐键比对，期望六张零差异；L2 标注层：被忽略字段按两侧清单列出供人工
 裁决。用法：python -m script_model.convert.align [--regold] [stem ...]
-（缺省全部六张；--regold 重出样例：L1=转换器、L2=手写保留）
+（缺省全部六张；--regold 重出样例：L1=转换器、L2=手写保留，见 regold.py）
 """
 import json
 import sys
 import zipfile
 from pathlib import Path
 
-from script_model.format.base import from_dict, to_dict
+from script_model.format.base import to_dict
 
+from .regold import regold, strip_annotations
 from .script import convert_source, sha256_of
 
 SAMPLES = Path(__file__).resolve().parent.parent / "docs" / "format" / "samples"
 ZIP = Path(r"D:/software/MDPro3/Data/script.zip")
 _LIBS = ("script/utility.lua", "script/procedure.lua")
-_ANNOTATION_KEYS = ("rt_det", "unexplained")
-_L2_KEYS = {"SharedSlot": ("declared", "readers"),
-            "CardScript": ("status", "unexplained_ids"),
-            "EngineEnv": ("constants_policy", "injected_globals", "libs")}
-_CONFLICTS = []   # regold 配对冲突（手写 L2 丢弃位置）；main 打印后随 regold 清空
-
-
-def strip_annotations(d, path="root"):
-    """L1 语义标注剥离（就地剪枝）；返回 [(位置, 键, 值摘要)] 供 L2 裁决。"""
-    removed = []
-    if isinstance(d, list):
-        for i, x in enumerate(d):
-            removed += strip_annotations(x, f"{path}[{i}]")
-        return removed
-    if not isinstance(d, dict):
-        return removed
-    kind = d.get("node")
-    here = f"{path}.{kind}" if kind else path
-    for k in _ANNOTATION_KEYS + _L2_KEYS.get(kind, ()):
-        if k in d:
-            removed.append((here, k,
-                            json.dumps(d.pop(k), ensure_ascii=False)[:60]))
-    for k, v in d.items():
-        removed += strip_annotations(v, f"{here}.{k}")
-    return removed
-
-
-def regold(stem, zf, zip_sha):
-    """重出样例：L1=转换器/L2=手写保留；→ (手写 L2 数, 保留数, 冲突清单)。"""
-    text = (SAMPLES / f"{stem}.json").read_text(encoding="utf-8")
-    n_hand = len(strip_annotations(json.loads(text)))
-    auto = convert_sample(stem, zf, zip_sha)
-    _CONFLICTS.clear()
-    merged = to_dict(from_dict(_merge(auto, json.loads(text), stem)))
-    n_keep = len(strip_annotations(json.loads(json.dumps(merged))))
-    out = json.dumps(merged, ensure_ascii=False, indent=1) + "\n"
-    (SAMPLES / f"{stem}.json").write_text(out, encoding="utf-8")
-    return n_hand, n_keep, list(_CONFLICTS)
-
-
-def _merge(auto, hand, path="root"):
-    """L1 取 auto；L2 标注键取 hand。列表配对可靠性递减：node_id/name 键 >
-    (node,span) 多重集（插入/删除不串位）> 等长按位；不等长且无判别键则放弃
-    迁移并记冲突——宁可丢标注，不把 L2 挂到错误节点。"""
-    if isinstance(auto, dict) and isinstance(hand, dict):
-        skip = _ANNOTATION_KEYS + _L2_KEYS.get(auto.get("node"), ())
-        out = {k: (v if k in skip or k not in hand
-                   else _merge(v, hand[k], f"{path}.{k}"))
-               for k, v in auto.items()}
-        for k in skip:
-            if k in hand:
-                out[k] = hand[k]
-        return out
-    if isinstance(auto, list) and isinstance(hand, list):
-        return _merge_list(auto, hand, path)
-    return auto
-
-
-def _merge_list(auto, hand, path):
-    if _keyed(auto) and _keyed(hand):
-        hmap = {h.get("node_id") or h.get("name"): h for h in hand}
-        return [_merge(a, hmap.get(a.get("node_id") or a.get("name"), {}),
-                       f"{path}[{a.get('node_id') or a.get('name')}]")
-                for a in auto]
-    if _signed(auto) and _signed(hand):
-        groups = {}
-        for h in hand:
-            groups.setdefault((h["node"], h["span"]), []).append(h)
-        out = []
-        for i, a in enumerate(auto):
-            g = groups.get((a["node"], a["span"]))
-            h = g.pop(0) if g else {}
-            out.append(_merge(a, h, f"{path}[{i}]"))
-        lost = sum(len(g) for g in groups.values())
-        if lost:
-            _CONFLICTS.append(f"{path}: 手写 {lost} 个节点无对应，其 L2 丢弃")
-        return out
-    if len(auto) != len(hand):
-        _CONFLICTS.append(f"{path}: 列表长 {len(auto)}/{len(hand)} 无可配对键")
-        return auto
-    return [_merge(a, h, f"{path}[{i}]") for i, (a, h) in
-            enumerate(zip(auto, hand))]
-
-
-def _keyed(xs):
-    """列表所有元素均带 node_id/name 键（可按键配对）。"""
-    return all(isinstance(x, dict) and (x.get("node_id") or x.get("name"))
-               for x in xs)
-
-
-def _signed(xs):
-    """列表所有元素均带 node+span（可按多重集配对）。"""
-    return all(isinstance(x, dict) and isinstance(x.get("node"), str)
-               and isinstance(x.get("span"), int) for x in xs)
 
 
 def convert_sample(stem, zf, zip_sha):
