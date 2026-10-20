@@ -1,11 +1,10 @@
-# ①-2 结构统计（卡片脚本 13222 + 公共库 2）
+# ①-2 结构统计（卡片脚本 13221 + 公共库 3）
 
-> 生成命令：`python -m script_model.cli inventory --zip script.zip --db script_model/_out/inventory.sqlite3 && python -m script_model.cli report --zip script.zip --db script_model/_out/inventory.sqlite3`
+> 生成命令：`python -m script_model.cli inventory --zip D:/software/MDPro3/Data/script.zip --db D:\others\yuginu\script_model\_out\inventory.sqlite3 && python -m script_model.cli report --zip D:/software/MDPro3/Data/script.zip --db D:\others\yuginu\script_model\_out\inventory.sqlite3`
 
-> 运行元数据：{'build_zip_hash': 'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef', 'files': '13224', 'card_files': '13222', 'lib_files': '2', 'parse_ok': '13224', 'parse_seconds': '248.5', 'analyze_seconds': '14.15', 'wall_seconds': '6.99', 'workers': '48', 'zip_hash_short': 'daeb84794eb19d31', 'build_complete': '1', 'schema_version': '2'}
+> 运行元数据：{'build_zip_hash': 'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef', 'files': '13224', 'card_files': '13221', 'lib_files': '3', 'parse_ok': '13224', 'parse_seconds': '782.87', 'analyze_seconds': '44.59', 'wall_seconds': '108.26', 'workers': '8', 'zip_hash_short': 'daeb84794eb19d31', 'build_complete': '1', 'schema_version': '2'}
 
 > 计时口径：parse_seconds/analyze_seconds 为各 worker 分段耗时的跨进程累加（累计值，大于墙钟）；wall_seconds 为清点段（并行 parse+分类+入库）墙钟，不含 zip 读取与构建清空、报告生成、作业排队与启动；作业总耗时以调度器 Elapsed 为准。各轮同口径数值可不同，以本库元数据为准。
-
 > 术语：Goto/Label=Lua 跳转语法；SetLabel/GetLabel=Effect 数值标签，两者无关。
 
 ## A. 卡片脚本（kind=card）

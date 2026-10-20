@@ -164,4 +164,3 @@ class AssembleTest(unittest.TestCase):
             "\tlocal g=Effect.GlobalEffect()\n"
             "\tc:RegisterEffect(g)\n"))
         self.assertEqual(cs.effects[0].origin, "global_effect")
-

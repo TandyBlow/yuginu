@@ -58,6 +58,8 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(s["complete"], 2)  # GOOD 卡 + 无效果库 utility
         self.assertGreater(s["rt_det"], 0)
         self.assertEqual(get_meta(self.conn, "build_complete"), "1")
+        self.assertEqual(json.loads(get_meta(self.conn, "skipped_lua")),
+                         ["script/other.lua"])   # 其余 .lua 不静默丢弃
 
     def test_rows_kind_and_error(self):
         rows = {p: (k, st, err) for p, k, st, _, _, err
@@ -76,21 +78,54 @@ class BuildTest(unittest.TestCase):
         run_build(str(zip2), self.conn, workers=1)
         self.assertEqual(len(load_report_rows(self.conn)), 1)    # 集变化清库
 
+    def test_metadata_card_id_zip_libs(self):
+        row = self.conn.execute(
+            "SELECT json FROM v2_script WHERE path='script/c123456.lua'"
+        ).fetchone()[0]
+        d = json.loads(row)
+        self.assertEqual(d["card_id"], 123456)
+        self.assertEqual(len(d["source"]["zip_sha256"]), 64)
+        self.assertEqual([l["name"] for l in d["engine_env"]["libs"]],
+                         ["utility"])   # 合成 zip 仅含此库
+        self.assertTrue(all(l["sha256"] for l in d["engine_env"]["libs"]))
+
     def test_report_guard_and_output(self):
         zh = sha(str(self.zip))
-        path, agg = write_report(self.conn, str(self.zip), zh,
-                                 str(self.tmp / "rep"))
+        path, agg = write_report(self.conn, zh, str(self.tmp / "rep"))
         text = Path(path).read_text(encoding="utf-8")
         self.assertIn("数字卡", text) and self.assertIn("公共库", text)
         self.assertIn("c11111111", text)                        # 失败可追溯
+        self.assertIn("未分类 lua（未入池）：1", text)           # 其余 .lua 告警
+        self.assertIn("script/other.lua", text)
         self.assertEqual(agg["card"]["files"], 3)
+        val = agg["validation"]
+        self.assertEqual(val["bad_card_id"], [])
+        self.assertEqual(val["bad_targets"], [])
+        self.assertEqual(val["no_libs"], [])
+        self.assertGreaterEqual(val["sampled"], 1)
         with self.assertRaises(SystemExit):                     # 未完成拒绝
             begin_build(self.conn, zh, ["x"])
-            write_report(self.conn, str(self.zip), zh, str(self.tmp / "r2"))
+            write_report(self.conn, zh, str(self.tmp / "r2"))
         self.conn.commit()
         with self.assertRaises(SystemExit):                     # 哈希不符拒绝
-            write_report(self.conn, str(self.zip), "deadbeef",
-                         str(self.tmp / "r3"))
+            write_report(self.conn, "deadbeef", str(self.tmp / "r3"))
+
+    def test_validation_blocks_before_write(self):
+        zh = sha(str(self.zip))
+        row = self.conn.execute(
+            "SELECT json FROM v2_script WHERE path='script/c123456.lua'"
+        ).fetchone()[0]
+        d = json.loads(row)
+        d["card_id"] = None
+        self.conn.execute(
+            "UPDATE v2_script SET json=? WHERE path='script/c123456.lua'",
+            (json.dumps(d),))
+        self.conn.commit()
+        out = self.tmp / "blocked"
+        with self.assertRaises(SystemExit):
+            write_report(self.conn, zh, str(out))
+        self.assertFalse((out / "build.md").exists())           # 校验失败不写盘
+        self.assertFalse((out / "failures.tsv.gz").exists())
 
 
 if __name__ == "__main__":

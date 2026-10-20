@@ -95,7 +95,7 @@ def cmd_convert_report(args):
     conn = connect(args.db)
     with open(args.zip, "rb") as f:
         zip_hash = hashlib.sha256(f.read()).hexdigest()
-    path, agg = write_report(conn, args.zip, zip_hash, _CONVERT_OUT)
+    path, agg = write_report(conn, zip_hash, _CONVERT_OUT)
     c, a = agg["card"], agg["all"]
     print(f"convert-report done: {path} 卡片 {c['files']} "
           f"(失败 {c['fail']}, partial {c['partial']}) "

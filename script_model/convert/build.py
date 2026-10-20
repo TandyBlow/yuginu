@@ -76,12 +76,13 @@ def ensure_buildable(conn, zip_hash):
 
 
 def _worker(item):
-    path, kind, sha, data = item
+    path, kind, sha, card_id, data, zip_hash, libs = item
     t0 = time.perf_counter()
     try:
         text, _ = decode_source(data)
-        cs = convert_source(text, path=path, sha256=sha, zip_sha256="",
-                            card_id=None, kind=kind, libs=None)
+        cs = convert_source(text, path=path, sha256=sha,
+                            zip_sha256=zip_hash, card_id=card_id,
+                            kind=kind, libs=libs)
         d = _json_of(cs)
         return (path, kind, sha, d.get("status"), len(d.get("unexplained_ids")
                                                     or []), _count_rt(d),
@@ -116,27 +117,38 @@ def _count_rt(d):
 
 
 def collect_entries(zf):
-    """数字卡（正则）+ 三个公共库 → [(path, kind, sha, bytes)]。"""
-    entries = []
+    """数字卡（正则）+ 三个公共库 → (entries, skipped)；其余 .lua 记入
+    skipped 不静默丢弃。entry = (path, kind, sha, card_id, data)。"""
+    entries, skipped = [], []
     for i in zf.infolist():
         name = i.filename
         if not name.endswith(".lua") or name.endswith("/"):
             continue
-        kind = "card" if _CARD.fullmatch(name) else (
-            "lib" if name in LIB_FILES else None)
-        if kind is None:
+        if _CARD.fullmatch(name):
+            kind, cid = "card", int(name[8:-4])
+        elif name in LIB_FILES:
+            kind, cid = "lib", None
+        else:
+            skipped.append(name)
             continue
         data = zf.read(i)
-        entries.append((name, kind, hashlib.sha256(data).hexdigest(), data))
-    return entries
+        entries.append((name, kind, hashlib.sha256(data).hexdigest(), cid,
+                        data))
+    return entries, skipped
 
 
 def run_build(zip_path, conn, workers=8):
-    zf = zipfile.ZipFile(zip_path)
-    entries = collect_entries(zf)
     with open(zip_path, "rb") as f:
         zip_hash = hashlib.sha256(f.read()).hexdigest()
+    with zipfile.ZipFile(zip_path) as zf:
+        entries, skipped = collect_entries(zf)
+    lib_shas = {p: s for p, k, s, cid, data in entries if k == "lib"}
+    libs = [{"node": "LibRef", "name": p.split("/")[-1][:-4],
+             "sha256": lib_shas[p]} for p in sorted(lib_shas)]
+    items = [(p, k, s, cid, data, zip_hash, libs)
+             for p, k, s, cid, data in entries]
     begin_build(conn, zip_hash, [e[0] for e in entries])
+    set_meta(conn, "skipped_lua", json.dumps(skipped))
     t0 = time.perf_counter()
     stats = {"files": 0, "ok": 0, "fail": 0, "card": 0, "lib": 0,
              "partial": 0, "complete": 0, "unexplained": 0, "rt_det": 0}
@@ -157,10 +169,10 @@ def run_build(zip_path, conn, workers=8):
 
     if workers > 1:
         with Pool(workers) as pool:
-            for row in pool.imap_unordered(_worker, entries, chunksize=16):
+            for row in pool.imap_unordered(_worker, items, chunksize=16):
                 _absorb(row)
     else:
-        for item in entries:
+        for item in items:
             _absorb(_worker(item))
     conn.commit()
     wall = time.perf_counter() - t0

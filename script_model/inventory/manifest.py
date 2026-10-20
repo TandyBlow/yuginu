@@ -12,7 +12,10 @@ import hashlib
 import os
 import sqlite3
 import subprocess
+import re
 import zipfile
+
+_CARD = re.compile(r"script/c\d+\.lua")
 
 from . import auxcheck
 from .run import load_all
@@ -59,10 +62,10 @@ def ensure_build_matches(conn, zip_path):
     zf = zipfile.ZipFile(zip_path)
     expect = set()
     for name in zf.namelist():
-        base = name.split("/")[-1]
-        if name.endswith(".lua") and base.startswith("c"):
-            expect.add((name, "card"))
-        elif name in ("script/utility.lua", "script/procedure.lua"):
+        if name.endswith(".lua") and _CARD.fullmatch(name):
+            expect.add((name, "card"))   # 正则：constant.lua 同以 c 开头
+        elif name in ("script/constant.lua", "script/utility.lua",
+                      "script/procedure.lua"):
             expect.add((name, "lib"))
     got = {(p, k) for p, k in conn.execute("SELECT path,kind FROM file")}
     if got != expect:
@@ -124,7 +127,9 @@ def build_manifest(zip_path, cdb_path, strings_path, agg, conn, out_path,
     zf = zipfile.ZipFile(zip_path)
     luas = [i for i in zf.infolist() if i.filename.endswith(".lua")]
     dates = [i.date_time for i in luas]
-    util, proc = zf.read("script/utility.lua"), zf.read("script/procedure.lua")
+    const, util, proc = (zf.read("script/constant.lua"),
+                         zf.read("script/utility.lua"),
+                         zf.read("script/procedure.lua"))
     rows = list(load_all(conn))
     xc = auxcheck.check(rows)
     setname_n = sum(1 for line in open(strings_path, encoding="utf-8", errors="replace")
@@ -134,13 +139,15 @@ def build_manifest(zip_path, cdb_path, strings_path, agg, conn, out_path,
                         "核对结果": "一致（manifest/report 前强制核对）"},
         "脚本包": {"路径": _scrub(zip_path), "SHA-256": actual_hash,
                    "条目数": len(zf.namelist()),
-                   "lua数（含公共库2件）": len(luas),
-                   "卡片脚本数（c*.lua）": len(luas) - 2,
+                   "lua数（含公共库3件）": len(luas),
+                   "卡片脚本数（c<数字>.lua）": sum(1 for i in luas if _CARD.fullmatch(i.filename)),
                    "内容日期范围": f"{min(dates)} ~ {max(dates)}"},
-        "公共库": {"来源确认": "zip 同包随附（script/utility.lua + script/procedure.lua）",
+        "公共库": {"来源确认": "zip 同包随附（script/constant.lua + "
+                              "script/utility.lua + script/procedure.lua）",
+                   "constant.lua SHA-256": hashlib.sha256(const).hexdigest(),
                    "utility.lua SHA-256": hashlib.sha256(util).hexdigest(),
                    "procedure.lua SHA-256": hashlib.sha256(proc).hexdigest(),
-                   "AST 清点": "两件均入池（kind=lib），控制流/函数/依赖进结构统计"},
+                   "AST 清点": "三件均入池（kind=lib），控制流/函数/依赖进结构统计"},
         "aux 依赖判定": {
             "库可调用名": xc["lib_funcs"], "库字段名": xc["lib_fields"],
             "卡片脚本内自定义 aux 的文件数": xc["card_def_files"],
@@ -148,7 +155,7 @@ def build_manifest(zip_path, cdb_path, strings_path, agg, conn, out_path,
             "已覆盖": xc["covered"], "未解析": len(xc["unresolved"]),
             "口径": "调用要求可调用定义；引用要求有声明；=nil 不算函数定义；"
                     "跨脚本定义记未解析（加载顺序静态不可知）"},
-        "常量表": "zip 内无 constant.lua；常量由引擎注入（YGOSharp 核心），⑤引擎对照核实",
+        "常量表": "script/constant.lua 定义常量（SHA 见公共库）；引擎注入值待⑤对照",
         "卡片数据库": {"路径": _scrub(cdb_path), "SHA-256": sha256_file(cdb_path),
                        "datas 行数": _cdb_count(cdb_path)},
         "卡名字符串": {"路径": _scrub(strings_path), "SHA-256": sha256_file(strings_path),

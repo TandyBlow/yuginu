@@ -99,6 +99,17 @@ def cv_expr(n):
                      f" repr={repr(n)[:120]}")
 
 
+def cv_lvalue(n):
+    """赋值目标：恒为 Name/Field/DynIndex（schema 限定），全大写蛇形也不转
+    ConstRef——绑定不是常量读取；Field.obj/DynIndex.key 仍是读取走 cv_expr。"""
+    k = _cls(n)
+    if k == "Index":
+        if "DOT" in str(getattr(n, "notation", "")):
+            return Field(obj=cv_expr(n.value), name=_field_name(n.idx))
+        return DynIndex(obj=cv_expr(n.value), key=cv_expr(n.idx))
+    return Name(id=str(n.id))
+
+
 def _field_name(idx):
     """点访问字段名：idx 是 Name（a.b）或 String（a["b"]）。"""
     return str(idx.raw) if _cls(idx) == "String" else str(idx.id)

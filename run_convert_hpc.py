@@ -80,6 +80,7 @@ cd ~/semcov
 """, encoding="utf-8", newline="\n")
     scp_up(sb, f"{SEMCOV}/smconv.sbatch")
     print("== 解包 + 冒烟 ==")
+    sh("~/miniconda3/bin/python -m pip install -q jsonschema")
     sh(f"cd ~/{SEMCOV} && for d in convert format lua inventory; do "
        "rm -rf script_model/$d; done && tar xzf sm_code3.tgz && "
        "~/miniconda3/bin/python -X utf8 -c "
@@ -89,18 +90,35 @@ cd ~/semcov
     job = out.strip().split()[-1]
     print(f"job={job}")
     print("== 轮询 ==")
+    done_flag = False
     for _ in range(60):
         time.sleep(10)
         st = sh(f"squeue -j {job} -h -o %T", check=False).strip()
         if not st:
+            done_flag = True
             break
         print(f"  {st}")
-    print("== 作业输出 ==")
-    sh(f"cd ~/{SEMCOV} && tail -5 smconv_{job}.out")
+    if not done_flag:
+        raise SystemExit(f"作业 {job} 超时未结束，拒绝回传（防旧产物误导）")
+    out_log = sh(f"cd ~/{SEMCOV} && cat smconv_{job}.out")
+    if "convert done" not in out_log or "'fail': 0" not in out_log:
+        raise SystemExit(f"作业 {job} 输出缺 convert done 或存在失败，拒绝回传")
+    if "convert-report done" not in out_log:
+        raise SystemExit(f"作业 {job} 的 convert-report 未成功，拒绝回传")
     print("== 回传产物 ==")
     JOB_OUT_DIR.mkdir(parents=True, exist_ok=True)
     scp_down(f"{SEMCOV}/script_model/_out/v2.sqlite3",
              ROOT / "script_model" / "_out" / "v2.hpc.sqlite3")
+    import sqlite3
+    db = sqlite3.connect(ROOT / "script_model" / "_out" / "v2.hpc.sqlite3")
+    if db.execute("SELECT value FROM meta WHERE key='build_complete'"
+                  ).fetchone()[0] != "1":
+        raise SystemExit("回传库 build_complete=0，拒绝")
+    import json as _j
+    for p, js in db.execute("SELECT path,json FROM v2_script WHERE"
+                            " json IS NOT NULL ORDER BY RANDOM() LIMIT 50"):
+        d = _j.loads(js)
+        assert d.get("source", {}).get("zip_sha256"), f"{p} 缺 zip_sha256"
     scp_down(f"{SEMCOV}/script_model/docs/convert/build.md",
              JOB_OUT_DIR / "build.md")
     scp_down(f"{SEMCOV}/smconv_{job}.out", JOB_OUT_DIR / f"smconv_{job}.out")

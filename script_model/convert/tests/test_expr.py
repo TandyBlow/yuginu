@@ -55,3 +55,49 @@ class ExprTest(unittest.TestCase):
             "end\n")
         self.assertEqual(cs.effects[0].op_info[0].categories,
                          ["CATEGORY_DESTROY", "CATEGORY_SPECIAL_SUMMON"])
+
+    def test_lvalue_targets_stay_name(self):
+        cs = conv(script(
+            "\tlocal WIN_X=0x13\n"
+            "\tWIN_Y=1\n"
+            "\tT[WIN_X]=1\n"))
+        d = to_dict(cs)
+        nodes = []
+
+        def walk(v):
+            if isinstance(v, dict):
+                nodes.append(v)
+                for c in v.values():
+                    walk(c)
+            elif isinstance(v, list):
+                for c in v:
+                    walk(c)
+
+        walk(d)
+        la = next(n for n in nodes if n.get("node") == "LocalAssign")
+        self.assertEqual(la["targets"][0]["node"], "Name")     # 非 ConstRef
+        asg = next(n for n in nodes if n.get("node") == "Assign"
+                   and n.get("targets"))
+        self.assertEqual(asg["targets"][0]["node"], "Name")
+        dyn = next(n for n in nodes if n.get("node") == "DynIndex")
+        self.assertEqual(dyn["key"]["node"], "ConstRef")       # key 是读取
+
+    def test_file_scope_caps_local_reads_are_name(self):
+        cs = conv(
+            "local WIN_X=0x13\n" + script(
+                "\tlocal e1=Effect.CreateEffect(c)\n"
+                "\te1:SetProperty(WIN_X, 1)\n"))
+        consts = []
+
+        def walk(v):
+            if isinstance(v, dict):
+                if v.get("node") == "ConstRef" and                         v.get("name") == "WIN_X":
+                    consts.append(v)
+                for c in v.values():
+                    walk(c)
+            elif isinstance(v, list):
+                for c in v:
+                    walk(c)
+
+        walk(to_dict(cs))
+        self.assertEqual(consts, [])   # 读侧修正：本地绑定非引擎常量

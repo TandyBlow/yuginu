@@ -13,6 +13,7 @@
 """
 import hashlib
 import json
+import re
 import time
 import zipfile
 from collections import Counter
@@ -22,7 +23,9 @@ from ..lua.parse import decode_source, parse_source
 from ..store import begin_build, get_meta, insert_details, insert_file, set_meta
 from .walk import walk_file
 
-LIB_FILES = ("script/utility.lua", "script/procedure.lua")
+LIB_FILES = ("script/constant.lua", "script/utility.lua",
+             "script/procedure.lua")
+_CARD = re.compile(r"script/c\d+\.lua")
 
 
 def _worker(item):
@@ -56,8 +59,8 @@ def collect_entries(zf):
             continue
         data = zf.read(i)
         sha = hashlib.sha256(data).hexdigest()
-        if base.startswith("c"):
-            entries.append((name, "card", sha, data))
+        if _CARD.fullmatch(name):   # 正则而非 startswith("c")：
+            entries.append((name, "card", sha, data))   # constant.lua 同以 c 开头
         elif name in LIB_FILES:
             entries.append((name, "lib", sha, data))
     return entries

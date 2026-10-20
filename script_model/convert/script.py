@@ -56,7 +56,39 @@ def convert_source(text, path, sha256, zip_sha256, card_id=None, kind="card",
         functions=functions, effects=effects, shared_slots=shared,
         status="partial" if detail["unexplained_ids"] else "complete",
         unexplained_ids=detail["unexplained_ids"])
-    return apply_getid_derivation(cs, top_stmts)
+    cs = apply_getid_derivation(cs, top_stmts)
+    return apply_local_const_refs(cs, top_stmts)
+
+
+def apply_local_const_refs(cs, top_stmts):
+    """文件级 ALL-CAPS local：读侧 ConstRef -> Name（本地绑定不是引擎常量，
+    c10000040 口径）；仅限顶层 LocalAssign 绑定的名字，函数内 local 的
+    全作用域解析属①作用域机/消费层，此处不展开。"""
+    from script_model.format.base import from_dict, to_dict
+    from .expr import _CONST
+    names = {str(t.id) for st in top_stmts
+             if type(st).__name__ == "LocalAssign"
+             for t in st.targets
+             if getattr(t, "id", None) and _CONST.fullmatch(str(t.id))}
+    if not names:
+        return cs
+    d = to_dict(cs)
+
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get("node") == "ConstRef" and x.get("name") in names:
+                name = x.pop("name")
+                x["node"] = "Name"
+                x["id"] = name
+            else:
+                for v in x.values():
+                    walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(d)
+    return from_dict(d)
 
 
 def _side_effects(ast_bodies, initial_name, detail):

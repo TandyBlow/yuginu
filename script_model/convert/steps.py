@@ -15,7 +15,7 @@ from script_model.format.steps import (Assign, Block, Branch, BreakStep,
 
 from luaparser.astnodes import Node
 
-from .expr import _cls, _field_name, _params, cv_expr
+from .expr import _cls, _field_name, _params, cv_expr, cv_lvalue
 from .runtime import mark
 
 _STMT = {}
@@ -56,13 +56,13 @@ def _lvalues(targets):
 
 @stmt("Assign")
 def _(n):
-    return Assign(targets=[cv_expr(t) for t in n.targets],
+    return Assign(targets=[cv_lvalue(t) for t in n.targets],
                   values=[cv_expr(v) for v in n.values], span=_line(n))
 
 
 @stmt("LocalAssign")
 def _(n):
-    return LocalAssign(targets=[cv_expr(t) for t in n.targets],
+    return LocalAssign(targets=[cv_lvalue(t) for t in n.targets],
                        values=[cv_expr(v) for v in n.values], span=_line(n))
 
 
