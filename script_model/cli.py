@@ -9,6 +9,13 @@
 产物写 script_model/docs/inventory/：1-versions.md / 2-structures.md / 3-failures.md /
 4-gaps.md / 5-detail.tsv.gz（可追溯明细）。
 manifest/report 前核对数据库 build_zip_hash 与 --zip 一致，不一致拒绝执行（评审要求）。
+
+③ 转换子命令：
+  python -m script_model.cli convert        [--zip <script.zip>] [--db v2.sqlite3] [--workers 8]
+  python -m script_model.cli convert-report [--zip <script.zip>] [--db v2.sqlite3]
+产物：_out/v2.sqlite3（逐脚本 V2 JSON）+ docs/convert/build.md（card/lib 分列+
+汇总+失败明细，failures.tsv.gz 备查）。convert-report 前核对 build_complete 与
+build_zip_hash（中断即拒绝）。
 """
 import argparse
 import io
@@ -19,6 +26,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.environ.get("YUGINU_ROOT") or os.path.abspath(os.path.join(_HERE, ".."))
 _DEFAULT_DB = os.path.join(_HERE, "_out", "inventory.sqlite3")
 _OUT_DIR = os.path.join(_HERE, "docs", "inventory")
+_CONVERT_OUT = os.path.join(_HERE, "docs", "convert")
 _DEFAULT_ZIP = "D:/software/MDPro3/Data/script.zip"
 _ENGINE_DIR_DEFAULT = "D:/software/MDPro3"
 
@@ -73,6 +81,27 @@ def cmd_report(args):
           f"明细行={n_detail}")
 
 
+def cmd_convert(args):
+    from .convert.build import connect, run_build
+    conn = connect(args.db)
+    stats = run_build(args.zip, conn, args.workers)
+    print("convert done:", stats)
+
+
+def cmd_convert_report(args):
+    import hashlib
+    from .convert.build import connect
+    from .convert.report import write_report
+    conn = connect(args.db)
+    with open(args.zip, "rb") as f:
+        zip_hash = hashlib.sha256(f.read()).hexdigest()
+    path, agg = write_report(conn, args.zip, zip_hash, _CONVERT_OUT)
+    c, a = agg["card"], agg["all"]
+    print(f"convert-report done: {path} 卡片 {c['files']} "
+          f"(失败 {c['fail']}, partial {c['partial']}) "
+          f"库 {agg['lib']['files']} rt_det {a['rt_det']}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="script_model")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -95,6 +124,17 @@ def main(argv=None):
     p3.add_argument("--zip", default=_DEFAULT_ZIP)
     p3.add_argument("--db", default=_DEFAULT_DB)
     p3.set_defaults(fn=cmd_report)
+
+    p4 = sub.add_parser("convert", help="③全池 V2 转换入库（v2.sqlite3）")
+    p4.add_argument("--zip", default=_DEFAULT_ZIP)
+    p4.add_argument("--db", default=os.path.join(_HERE, "_out", "v2.sqlite3"))
+    p4.add_argument("--workers", type=int, default=8)
+    p4.set_defaults(fn=cmd_convert)
+
+    p5 = sub.add_parser("convert-report", help="③转换报告（docs/convert/build.md）")
+    p5.add_argument("--zip", default=_DEFAULT_ZIP)
+    p5.add_argument("--db", default=os.path.join(_HERE, "_out", "v2.sqlite3"))
+    p5.set_defaults(fn=cmd_convert_report)
 
     args = ap.parse_args(argv)
     args.fn(args)
