@@ -13,9 +13,11 @@ manifest/report 前核对数据库 build_zip_hash 与 --zip 一致，不一致�
 ③ 转换子命令：
   python -m script_model.cli convert        [--zip <script.zip>] [--db v2.sqlite3] [--workers 8]
   python -m script_model.cli convert-report [--zip <script.zip>] [--db v2.sqlite3]
+  python -m script_model.cli convert-ledger [--zip <script.zip>] [--db v2.sqlite3]
 产物：_out/v2.sqlite3（逐脚本 V2 JSON）+ docs/convert/build.md（card/lib 分列+
-汇总+失败明细，failures.tsv.gz 备查）。convert-report 前核对 build_complete 与
-build_zip_hash（中断即拒绝）。
+汇总+失败明细，failures.tsv.gz 备查）+ docs/convert/ledger.{md,tsv.gz}
+（完成率台账，④消费层直接输入）。convert-report/convert-ledger 前核对
+build_complete 与 build_zip_hash（中断即拒绝）。
 """
 import argparse
 import io
@@ -102,6 +104,20 @@ def cmd_convert_report(args):
           f"库 {agg['lib']['files']} rt_det {a['rt_det']}")
 
 
+def cmd_convert_ledger(args):
+    import hashlib
+    from .convert.build import connect
+    from .convert.ledger import write_ledger
+    conn = connect(args.db)
+    with open(args.zip, "rb") as f:
+        zip_hash = hashlib.sha256(f.read()).hexdigest()
+    path, agg = write_ledger(conn, zip_hash, _CONVERT_OUT)
+    c = agg["card"]
+    print(f"convert-ledger done: {path} 明细行 {agg['rows']} "
+          f"(complete {c['complete']}, partial {c['partial']}) "
+          f"unexplained {sum(v for k, v in agg['cls'].items())}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="script_model")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -135,6 +151,11 @@ def main(argv=None):
     p5.add_argument("--zip", default=_DEFAULT_ZIP)
     p5.add_argument("--db", default=os.path.join(_HERE, "_out", "v2.sqlite3"))
     p5.set_defaults(fn=cmd_convert_report)
+
+    p6 = sub.add_parser("convert-ledger", help="③完成率台账（ledger.md/tsv.gz）")
+    p6.add_argument("--zip", default=_DEFAULT_ZIP)
+    p6.add_argument("--db", default=os.path.join(_HERE, "_out", "v2.sqlite3"))
+    p6.set_defaults(fn=cmd_convert_ledger)
 
     args = ap.parse_args(argv)
     args.fn(args)
