@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""effect — 效果装配：`local eN=<创建调用>`（识别见 creator.py）建
+"""effect — 效果装配：LocalAssign/Assign 创建调用（识别见 creator.py）建
 EffectRecord（库 helper 附 lib_created_effect UNEXPLAINED）；块结构按源序
 递归，作用域栈隔离同名效果变量（创建点重名消歧 #2/#3…），其后调用按接收者
-归属：RegisterEffect 读效果实参、Set* 按接收者、未知接收者顺延 cur。
+归属：RegisterEffect 读已绑定效果实参、Set* 按已绑定接收者。
 SetX 进 attrs/五类角色进 handlers 派生 PhasesView；SetLabel(SetObject) 提升
 labels/label_object；SetOperationInfo 提升 OpInfo；RegisterEffect → register。
 效果建模含非 initial 顶层函数（script 层加 @函数末段名 后缀）。
@@ -12,7 +12,7 @@ from script_model.format.effect import AttrAction, EffectRecord, PhasesView
 from script_model.format.refs import LabelAction, RefNode
 
 from .creator import (_register, _unresolved_register, _callee_name, _kind,
-                      is_creator)
+                      clone_source, is_creator)
 from .expr import (_LOOP_KINDS, _blocks, _call_parts, _cls, _loop_vars,
                    cv_expr)
 from .opinfo import lift, opinfo
@@ -43,20 +43,28 @@ def assemble(fn_body, unexplained_ids, fn_bodies=None):
 
 
 def _block(st, body, pre=None):
-    """块遍历：进块压作用域（pre=循环变量遮蔽）、出块弹出；普通 local 按
-    右值登记（Name→别名/遮蔽）、LocalFunction 登记遮蔽；If/循环子块按源序
+    """块遍历：进块压作用域（pre=循环变量遮蔽）、出块弹出；普通绑定按
+    右值登记（Name→别名/遮蔽），Assign 写回已有绑定；LocalFunction 登记遮蔽；子块按源序
     递归（expr._blocks）。"""
     st["scopes"].append(dict(pre) if pre else {})
     for s in body.body:
         vid = is_creator(s)
         if vid is not None:
-            _create(st, vid, s)
-            continue
+            source = clone_source(s.values[0])
+            is_clone = source is not None or _kind(
+                _callee_name(s.values[0])) == "clone"
+            hit = _lookup(st, str(source.id)) if _cls(source) == "Name" \
+                else _UNBOUND
+            # 与 inventory.effects.is_effect_expr 同口径：源已绑定为效果才是 clone。
+            if not is_clone or isinstance(hit, EffectRecord):
+                _create(st, vid, s, source)
+                continue
         k = _cls(s)
-        if k == "LocalAssign":
+        if k in ("LocalAssign", "Assign"):
             pair = len(s.values) == len(s.targets)
             for i, t in enumerate(s.targets):
-                _bind(st, t, s.values[i] if pair else None)
+                _bind(st, t, s.values[i] if pair else None,
+                      local=k == "LocalAssign")
         elif k == "LocalFunction":
             _bind(st, s.name)
         recv, method = _call_parts(s)
@@ -71,15 +79,25 @@ def _block(st, body, pre=None):
     st["scopes"].pop()
 
 
-def _bind(st, t, v=None):
-    """局部绑定登记：右值为 Name 且解析到效果记录 → 记为同一记录的别名；
-    否则记遮蔽标记（值 None），本块内同名效果变量不可见。"""
+def _bind(st, t, v=None, local=True):
+    """绑定登记：右值为 Name 且解析到效果记录 → 同一记录的别名；
+    否则记非效果标记（None）。local 声明新绑定，Assign 写回已有绑定。"""
     name = getattr(t, "id", None)
     if not name:
         return
     hit = _lookup(st, str(v.id)) if v is not None and _cls(v) == "Name" \
         else _UNBOUND
-    st["scopes"][-1][str(name)] = hit if hit is not _UNBOUND else None
+    _write(st, str(name), hit if hit is not _UNBOUND else None, local)
+
+
+def _write(st, name, value, local):
+    """local 写当前块；Assign 写最近已有绑定，未声明名写函数根环境。"""
+    if not local:
+        for scope in reversed(st["scopes"]):
+            if name in scope:
+                scope[name] = value
+                return
+    st["scopes"][-1 if local else 0][name] = value
 
 
 def _lookup(st, name):
@@ -91,15 +109,15 @@ def _lookup(st, name):
     return _UNBOUND
 
 
-def _create(st, vid, s):
-    """创建入当前作用域；node_id 全函数唯一，重名追加 #2/#3…（对齐步骤 #n）。"""
+def _create(st, vid, s, source=None):
+    """创建写入声明/赋值对应绑定；node_id 全函数唯一，重名追加 #2/#3…。"""
     name, k = vid, 1
     while name in st["used"]:
         k += 1
         name = f"{vid}#{k}"
     st["used"].add(name)
-    rec = _new_effect(name, s, st["unexp"])
-    st["scopes"][-1][vid] = rec
+    rec = _new_effect(name, s, st["unexp"], source)
+    _write(st, vid, rec, local=_cls(s) == "LocalAssign")
     st["effects"].append(rec)
 
 
@@ -122,11 +140,13 @@ def _route(st, s, recv, method):
     return None, None
 
 
-def _new_effect(vid, s, unexplained_ids):
+def _new_effect(vid, s, unexplained_ids, source=None):
     call = s.values[0]
     path = _callee_name(call)
-    rec = EffectRecord(node_id=vid, origin="global_effect"
-                       if path.endswith("GlobalEffect") else "create",
+    origin = "clone" if source is not None else (
+        "global_effect" if path == "Effect.GlobalEffect" else "create")
+    rec = EffectRecord(node_id=vid, origin=origin,
+                       clone_of=cv_expr(source) if source is not None else None,
                        span=s.line, creation=cv_expr(call), attrs=[],
                        handlers={}, register=[], op_info=[], labels=[])
     if _kind(path) == "lib":

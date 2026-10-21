@@ -44,8 +44,39 @@
 - 放行门槛：`build_complete=1` 且 `build_zip_hash` 与当前 zip 一致（中断
   即拒绝）；入库校验先于写盘：card_id/赋值目标/libs 全量 + jsonschema 抽样
   （`report.py`）；完成率台账同门槛（`ledger.py`）；
-- unexplained 前缀分类（ledger 口径）：`reg@行号`＝register/顶层、
-  `reg@行号@末段`＝register/处理函数（按末段名分槽）、裸 `e<编号>`＝
-  effect_var、其余＝other；
+- unexplained 按效果 JSON 的 `unexplained.code` 分类，不从 node_id 前缀猜测
+  缺口类型；`e1@operation`/`e1@regop` 同样属于 `lib_created_effect`。
+  `ledger.tsv.gz` 的 `code` 列与 `unexplained_ids` 按位置一一对应（分号分隔）；
+  定位用 `@handler` 后缀结合 `functions` 表，无后缀的 `reg@行号` 位于
+  `initial_effect` 体，不能称为顶层 chunk；缺 code 显式记 `missing_code`；
 - 消费边界：静态不可见处不臆测——lib helper 装配的槽位（lib_created_
   effect）、运行时注入值（rt_det）、跨脚本 readers（shared_slots L2）。
+
+## 5. ③.1 创建识别补漏（2026-10-21 裁决）
+
+- 原 2,910 条 `unresolved_register` 按 via 为 c:RegisterEffect 2,144、
+  tc:RegisterEffect 345、Duel.RegisterEffect 275、other 146；不是统一的
+  “Duel.RegisterEffect 未解析”。源码回溯为 2,905 条 clone（:Clone 2,903、
+  Effect.Clone 2）和 5 条非 local 的 CreateEffect，真正动态实参 0。
+- creator 在 `LocalAssign`/`Assign` 中识别 `Effect.CreateEffect`、
+  `Effect.GlobalEffect`、`Effect.Clone(source)` 和 `source:Clone()`。
+  Assign 写回最近的已有 local 绑定；未声明名写入本次装配根环境，块外仍可注册。
+  普通 Assign 同样更新别名/非效果绑定，避免沿用已经被覆盖的效果。
+- Clone 采用 inventory/effects.py 的 source-sensitive 规则：创建前先按当前
+  作用域查源，只有命中效果记录才建 clone；Group:Clone、未绑定或被遮蔽的源
+  回落普通绑定。全池 3,138 处 `local x=y:Clone()` 中源未绑定的 42 处均为
+  Group:Clone，不能仅按方法名推断效果创建。
+- clone 保存 `origin=clone`、`clone_of=源表达式` 和原始 `creation` 调用；
+  `attrs` 仅含 clone 后增量 Set*，handlers/labels/view 等也只由增量派生。
+  **④ 消费者须按克隆发生时的源绑定及属性状态，沿 clone_of 解析继承快照，
+  再应用 clone 自身增量；转换器不复制源属性。** 源变量后续重绑定不改变该次
+  克隆的来源，源效果后续 Set* 不反向影响已有 clone；链式 clone 同样逐次取快照。
+  例如源先 SetCode(A)、随后 clone、再对源 SetCode(B)，clone 继承的仍是 A。
+  clone_of 保持源表达式形态，不能把它误读为已展开的源属性副本。
+- `_route` 维持只认已绑定效果记录的规则；真正动态注册继续生成
+  `unresolved_register` 不透明节点，不能由消费层补上本应由 creator 建立的作用域。
+- ④ 暂不开工；③.1 重转并重出台账后，以 `lib_created_effect`、`rt_det`、
+  clone 结构保真、残余动态注册闸门四类为输入，旧 2,986 条底册作废。
+- 本轮重转与全量差异验收见 [acceptance-3.1.md](acceptance-3.1.md)：
+  unresolved_register 归零，剩余 76 条均为 lib_created_effect；rt_det 因新增
+  效果记录中的表达式净增 95 至 287,847，原函数表及其运行时标记未变。

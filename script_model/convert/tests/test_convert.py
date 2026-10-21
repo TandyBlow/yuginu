@@ -164,3 +164,72 @@ class AssembleTest(unittest.TestCase):
             "\tlocal g=Effect.GlobalEffect()\n"
             "\tc:RegisterEffect(g)\n"))
         self.assertEqual(cs.effects[0].origin, "global_effect")
+
+    def test_clone_chain_stores_source_and_only_incremental_attrs(self):
+        cs = conv(script(
+            "local e1=Effect.CreateEffect(c)\n"
+            "e1:SetType(EFFECT_TYPE_SINGLE)\n"
+            "e1:SetOperation(c123456.op)\n"
+            "local e2=e1:Clone()\n"
+            "e2:SetCode(EVENT_SUMMON_SUCCESS)\n"
+            "local e3=Effect.Clone(e2)\n"
+            "c:RegisterEffect(e2)\n"
+            "Duel.RegisterEffect(e3,0)\n"))
+        self.assertEqual(cs.status, "complete")
+        self.assertEqual([e.origin for e in cs.effects],
+                         ["create", "clone", "clone"])
+        self.assertEqual([to_dict(e.clone_of) for e in cs.effects[1:]],
+                         [{"node": "Name", "id": "e1"},
+                          {"node": "Name", "id": "e2"}])
+        self.assertEqual([a.set for a in cs.effects[1].attrs], ["SetCode"])
+        self.assertEqual(cs.effects[2].attrs, [])
+        self.assertEqual(cs.effects[1].handlers, {})
+        self.assertEqual([len(e.register or []) for e in cs.effects], [0, 1, 1])
+
+    def test_assign_creator_writes_existing_binding_across_block(self):
+        for call, origin in (("Effect.CreateEffect(c)", "create"),
+                             ("Effect.GlobalEffect()", "global_effect"),
+                             ("source:Clone()", "clone"),
+                             ("Effect.Clone(source)", "clone")):
+            with self.subTest(call=call):
+                cs = conv(script(
+                    "local source=Effect.CreateEffect(c)\n"
+                    "local e\n"
+                    f"do e={call} end\n"
+                    "e:SetLabel(7)\n"
+                    "c:RegisterEffect(e)\n"))
+                self.assertEqual(cs.status, "complete")
+                self.assertEqual(cs.effects[1].origin, origin)
+                self.assertEqual([a.set for a in cs.effects[1].attrs],
+                                 ["SetLabel"])
+                self.assertEqual(len(cs.effects[1].register), 1)
+
+    def test_assign_creator_without_local_and_rebinding(self):
+        cs = conv(script(
+            "do e=Effect.CreateEffect(c) end\n"
+            "c:RegisterEffect(e)\n"
+            "do e=e:Clone() end\n"
+            "c:RegisterEffect(e)\n"))
+        self.assertEqual(cs.status, "complete")
+        self.assertEqual([e.node_id for e in cs.effects], ["e", "e#2"])
+        self.assertEqual([len(e.register) for e in cs.effects], [1, 1])
+
+    def test_clone_source_sensitive_alias_shadow_and_assign(self):
+        cs = conv(script(
+            "local e=Effect.CreateEffect(c)\n"
+            "local alias=e\n"
+            "local copy=alias:Clone()\n"
+            "do\n"
+            "local e=Group.CreateGroup()\n"
+            "local g=e:Clone()\n"
+            "local h=Effect.Clone(e)\n"
+            "end\n"
+            "e=Group.CreateGroup()\n"
+            "local g=e:Clone()\n"
+            "local unknown=missing:Clone()\n"
+            "c:RegisterEffect(unknown)\n"
+            "c:RegisterEffect(make_effect())\n"))
+        self.assertEqual([e.origin for e in cs.effects[:2]], ["create", "clone"])
+        self.assertEqual(len(cs.effects), 4)
+        self.assertEqual([e.unexplained.code for e in cs.effects[2:]],
+                         ["unresolved_register", "unresolved_register"])

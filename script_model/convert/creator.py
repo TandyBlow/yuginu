@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""creator — 效果创建识别与注册条目：`local eN=<创建调用>` 的两类来源——
-引擎 Effect.CreateEffect/GlobalEffect 与公共库 helper 注册表。注册表语义=
+"""creator — LocalAssign/Assign 效果创建候选与注册条目：引擎
+Effect.CreateEffect/GlobalEffect/Clone、source:Clone 与公共库 helper 注册表。
+Clone 候选由 effect._block 按源绑定复核（Group:Clone 不是效果）。注册表语义=
 "本次调用返回效果"：只收 return 首表达式求值为引擎效果的 aux.* 尾名（AST
 分析：引擎构造调用/经返回效果的调用链/返回本函数内创建效果的局部变量，跨
 函数 fixpoint；2026-10-19 扫描 procedure/utility 得 22 名）。返回闭包/
@@ -28,23 +29,37 @@ _LIB_CREATORS = frozenset({
 
 
 def is_creator(s):
-    """`local eN=<创建调用>` → 变量名；其余语句 → None。"""
-    if _cls(s) != "LocalAssign" or len(s.values) != 1 or not s.targets:
+    """`[local] name=<创建调用>` → 变量名；Clone 还需按源绑定复核。"""
+    if _cls(s) not in ("LocalAssign", "Assign") \
+            or len(s.values) != 1 or not s.targets \
+            or _cls(s.targets[0]) != "Name":
         return None
     v = s.values[0]
     if _cls(v) not in ("Call", "Invoke"):
         return None
-    return str(s.targets[0].id) if _kind(_callee_name(v)) else None
+    clone = _cls(v) == "Invoke" and str(v.func.id) == "Clone"
+    return str(s.targets[0].id) if clone or _kind(_callee_name(v)) else None
+
+
+def clone_source(call):
+    """Clone 的源 AST 表达式；普通创建调用返回 None。"""
+    if _cls(call) == "Invoke" and str(call.func.id) == "Clone":
+        return call.source
+    if _callee_name(call) == "Effect.Clone" and call.args:
+        return call.args[0]
+    return None
 
 
 def _kind(path):
-    """创建调用分类：engine=引擎效果构造（…CreateEffect/GlobalEffect）；
+    """创建调用分类：engine=引擎效果构造，clone=静态 Clone 候选；
     lib=注册表内 aux.*；其余（闭包工厂/普通值/未知）→ None。"""
     if not path:
         return None
     tail = path.rsplit(".", 1)[-1]
-    if tail in ("CreateEffect", "GlobalEffect"):
+    if path in ("Effect.CreateEffect", "Effect.GlobalEffect"):
         return "engine"
+    if path == "Effect.Clone":
+        return "clone"
     if path.startswith("aux.") and tail in _LIB_CREATORS:
         return "lib"
     return None

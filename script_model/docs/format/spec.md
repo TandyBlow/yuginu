@@ -125,7 +125,12 @@ Invoke。**多值调整三规则**（Lua 手册 §3.4.9/3.4.6，二轮评审补�
   处理函数由 EffectRecord.handlers 按角色引用（`fn/` 键）。
 - **EffectRecord**：
   - `origin`：create / global_effect / clone（与①lifecycle 调用位置单口径一致，
-    不重复相加）；clone 带 `clone_of`（:Clone 方法与 Effect.Clone 静态都计）；
+    不重复相加）；clone 带 `clone_of`（:Clone 方法与 Effect.Clone 静态都计，
+    源须解析为已绑定效果记录）；`clone_of` 保存源表达式，`attrs` 仅存 clone 后
+    的增量 Set*，handlers/labels/view 也仅由增量派生。消费者按克隆发生时的
+    源绑定及属性状态，沿 clone_of 解析继承快照后再应用自身增量；源变量后续
+    重绑定或源效果后续 Set* 均不改变已有 clone，链式 clone 也逐次取快照。
+    clone_of 保持源表达式形态，不是已展开的源属性副本；
   - `creation`：CreateEffect 调用表达式；`register`：[RegEntry]（via 枚举
     c:RegisterEffect / tc:RegisterEffect / Duel.RegisterEffect / other + 目标表达式
     ——效果授予（tc）与玩家字段效果（Duel）由此区分）；

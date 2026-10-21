@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """test_ledger — 完成率台账回归：门槛（build_complete/zip 哈希）拒绝、
-unexplained 前缀分类（register 顶层/处理函数、effect_var、other 明细）、
+unexplained 按 JSON code 分类（包括带 @handler 的库效果）、
 分桶与 tsv 明细行。运行：python -m unittest discover -s script_model/convert/tests -t ."""
 import gzip
 import json
@@ -37,6 +37,16 @@ def _fixture_db():
         ("script/c4.lua", "card", None, 0, 0, None, "ValueError: 坏了"),
     ]
     for p, k, st, nu, nr, js, err in rows:
+        if js:
+            js["effects"] = [
+                {"node_id": uid, "unexplained": {"code":
+                 "unresolved_register" if uid.startswith("reg@") else
+                 "lib_created_effect" if uid != "odd_id@x" else "new_gap"}}
+                for uid in js.get("unexplained_ids", [])]
+            js["functions"] = {"s.initial_effect": {"role": "initial"},
+                               "s.activate": {"role": "handler"},
+                               "s.regop": {"role": "handler"},
+                               "s.x": {"role": "handler"}}
         conn.execute("INSERT INTO v2_script VALUES(?,?,?,?,?,?,?,?,?)",
                      (p, k, "0" * 64, st, nu, nr,
                       json.dumps(js) if js else None, err, 0.1))
@@ -66,13 +76,19 @@ class LedgerTest(unittest.TestCase):
             write_ledger(conn, "b" * 64, self.dir)   # 哈希错配
         self.assertEqual(os.listdir(self.dir), [])   # 拒绝时不落盘
 
-    def test_classify_prefix_buckets(self):
-        cls, slots, other = classify("p", ["reg@5", "reg@9@activate",
-                                           "e3", "e12", "e1@regop", "x@y"])
-        self.assertEqual(cls, {"register/top": 1, "register/handler": 1,
-                               "effect_var": 2, "other": 2})
-        self.assertEqual(slots, {"activate": 1})
-        self.assertEqual(other, [("p", "e1@regop"), ("p", "x@y")])
+    def test_classify_json_code_overrides_id_prefix(self):
+        script = {"unexplained_ids": ["reg@5", "e1@regop", "missing"],
+                  "effects": [
+                      {"node_id": "reg@5", "unexplained": {"code": "new_gap"}},
+                      {"node_id": "e1@regop", "unexplained": {
+                          "code": "lib_created_effect"}}],
+                  "functions": {"s.initial_effect": {"role": "initial"},
+                                "s.regop": {"role": "handler"}}}
+        cls, slots, other = classify("p", script)
+        self.assertEqual(cls, {"new_gap": 1, "lib_created_effect": 1,
+                               "missing_code": 1})
+        self.assertEqual(slots, {"s.initial_effect": 2, "s.regop": 1})
+        self.assertEqual(other, [("p", "missing")])
 
     def test_ledger_outputs(self):
         conn = _fixture_db()
@@ -81,19 +97,18 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(agg["card"]["complete"], 1)
         self.assertEqual(agg["card"]["partial"], 2)
         self.assertEqual(agg["card"]["fail"], 1)
-        self.assertEqual(agg["cls"]["register/top"], 1)
-        self.assertEqual(agg["cls"]["register/handler"], 2)
-        self.assertEqual(agg["slots"]["activate"], 2)
-        self.assertEqual(agg["cls"]["effect_var"], 1)
-        self.assertEqual(agg["others"], [("script/c3.lua", "e1@regop"),
-                                         ("script/c3.lua", "odd_id@x")])
+        self.assertEqual(agg["cls"], {"unresolved_register": 3,
+                                      "lib_created_effect": 2, "new_gap": 1})
+        self.assertEqual(agg["slots"]["s.activate"], 2)
+        self.assertEqual(agg["slots"]["s.regop"], 1)
+        self.assertEqual(agg["others"], [])
         self.assertEqual(agg["ux_buckets"], {"2": 1, "3-5": 1})
         with open(path, encoding="utf-8") as f:
             md = f.read()
-        self.assertIn("register：3（顶层 1 / 处理函数 2）", md)
-        self.assertIn("activate 2", md)
-        self.assertIn("other：2", md)
-        self.assertIn("`script/c3.lua`：`e1@regop`", md)
+        self.assertIn("unresolved_register：3", md)
+        self.assertIn("s.activate 2", md)
+        self.assertIn("lib_created_effect：2", md)
+        self.assertIn("initial_effect 体，不是顶层 chunk", md)
         tsv_path = os.path.join(self.dir, "ledger.tsv.gz")
         with gzip.open(tsv_path, "rt", encoding="utf-8") as f:
             lines = f.read().strip().split("\n")
@@ -105,7 +120,13 @@ class LedgerTest(unittest.TestCase):
                          "reg@5;reg@9@activate;reg@12@activate;e3")
         self.assertEqual(by_path["script/c1.lua"][2], "1")
         self.assertEqual(by_path["script/constant.lua"][2], "")
-        self.assertEqual(by_path["script/c4.lua"][7], "ValueError: 坏了")
+        self.assertEqual(header[7:9], ["code", "error"])
+        self.assertEqual(by_path["script/c2.lua"][7],
+                         "unresolved_register;unresolved_register;"
+                         "unresolved_register;lib_created_effect")
+        self.assertEqual(by_path["script/c3.lua"][7],
+                         "lib_created_effect;new_gap")
+        self.assertEqual(by_path["script/c4.lua"][8], "ValueError: 坏了")
 
 
 if __name__ == "__main__":
