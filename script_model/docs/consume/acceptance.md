@@ -1,7 +1,10 @@
 # ④ 验收样例草案
 
-状态：仅设计，尚未建立消费执行器或运行这些样例。契约见 [contract.md](contract.md)。
-下面用 Lua 简写展示动作顺序；后续夹具须提供对应 V2 functions/steps/effects，
+状态：首批消费执行器已建立并运行（20 例单元验收 + 全量 76 条逐条报告）。
+C1–C6、R2–R4、D2–D3、L1 结构层通过；C7/C8 与未支持控制流按 §4 第 3 步
+保持显式 pending/unsupported；同版引擎行为对照仍未开始，结构通过不宣称
+语义等价。契约见 [contract.md](contract.md)。
+下面用 Lua 简写展示动作顺序；夹具以对应 V2 functions/steps/effects 表达，
 被测消费者实际读取 V2 执行。只对照 Lua 或直接返回预填期望值不能计为通过。
 符号 A/B/C 代表不同 SetCode 参数，涉及数值运算或引擎比较时使用同包 constant 定义。
 

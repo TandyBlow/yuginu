@@ -118,6 +118,23 @@ def cmd_convert_ledger(args):
           f"unexplained {sum(v for k, v in agg['cls'].items())}")
 
 
+def cmd_consume(args):
+    """④消费：闸门→76 条逐卡执行→report-76.tsv + report-run.md。
+    只读库，不经过③构建连接（避免载入 Lua 解析依赖）。"""
+    import json
+    import sqlite3
+    from .consume import run_consume
+    conn = sqlite3.connect(args.db)
+    with open(args.baseline, encoding="utf-8") as f:
+        baseline = json.load(f)
+    out = run_consume(conn, baseline, args.tsv, args.out,
+                      full_scan=not args.skip_scan)
+    print(f"consume done: {out['rows']} 行 {out['counts']} -> {out['tsv']}")
+    if out.get("scan"):
+        print(f"  全池重数 rt_det={out['scan']['rt_det']} "
+              f"unresolved_register={out['scan']['unresolved_register']}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="script_model")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -156,6 +173,18 @@ def main(argv=None):
     p6.add_argument("--zip", default=_DEFAULT_ZIP)
     p6.add_argument("--db", default=os.path.join(_HERE, "_out", "v2.sqlite3"))
     p6.set_defaults(fn=cmd_convert_ledger)
+
+    _CONSUME_DIR = os.path.join(_HERE, "docs", "consume")
+    p7 = sub.add_parser("consume", help="④消费执行（76 条逐条状态报告）")
+    p7.add_argument("--db", default=os.path.join(_HERE, "_out", "v2.sqlite3"))
+    p7.add_argument("--baseline",
+                    default=os.path.join(_CONSUME_DIR, "baseline.json"))
+    p7.add_argument("--tsv", default=os.path.join(
+        _CONSUME_DIR, "lib-created-effects.tsv"))
+    p7.add_argument("--out", default=_CONSUME_DIR)
+    p7.add_argument("--skip-scan", action="store_true",
+                    help="跳过全池重数（R1/D1），仅 meta 快闸门")
+    p7.set_defaults(fn=cmd_consume)
 
     args = ap.parse_args(argv)
     args.fn(args)

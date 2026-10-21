@@ -1,6 +1,8 @@
 # ④ 消费契约草案
 
-状态：契约与样例设计；消费实现未启动。本目录不改变③.1的输入 JSON、转换器或台账。
+状态：契约与样例定稿；首批消费已实现并运行（C1–C6、R2–R4、D2–D3、L1；
+结果见 [report-run.md](report-run.md) 与 [report-76.tsv](report-76.tsv)）。
+本目录不改变③.1的输入 JSON、转换器或台账。
 ③.1基线提交为 `684dbb0`；具体哈希及计数见 [baseline.json](baseline.json)。
 
 ## 1. 输入与完成标准
