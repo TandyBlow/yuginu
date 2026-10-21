@@ -3,19 +3,23 @@
 
 - 执行序唯一依据：top_body 与被调函数体的步骤（契约 §2）；effects 索引
   仅用于认领（claim）与对账，handlers/labels/view/op_info 不当独立写操作；
-- 直线装配：块/局部声明/赋值/调用/返回/字面量条件分支；循环与 goto 显式
-  unsupported（放行顺序第 3 步），待求值分支条件保留待解析（C7）；
+- 块/局部声明/赋值/调用/返回及有界循环；未知条件保留候选路径（C7），
+  未知循环边界与 goto 明确留待求值/unsupported；
 - 每步预算递减，超限即停并留诊断，不静默吞控制流；
 - 动作只执行一次：同一次 Set*/RegisterEffect 只在步骤流中发生。
 """
 from .calls import CallMixin, ReturnEx
+from .control import BreakEx, ControlMixin
+from .claims import ClaimMixin
 from .evalexpr import Env, eval_expr, expand_values
 from .values import (AuxTable, CardRef, EffectInstance, FunctionValue,
                      PendingValue, ScriptTable, Site, SymbolicConst)
+from .tables import TableValue
+from .operations import number
 
 _MAX_STEPS = 20000
 
-class Interp(CallMixin):
+class Interp(CallMixin, ControlMixin, ClaimMixin):
     def __init__(self, script, registry, card_id=None):
         self.script, self.registry = script, registry
         self.card_id = card_id or script.get("card_id")
@@ -31,20 +35,28 @@ class Interp(CallMixin):
         self.globals.declare("aux", AuxTable(registry))
         self.globals.declare("Auxiliary", registry.aux_table())
         self.events, self.instances, self.claimed = [], [], {}
+        self.executed_functions = set()
         self.unresolved, self.unsupported = [], []
         self.fn_key, self.budget, self.halted = None, _MAX_STEPS, None
+        self.call_serial, self.loop_depth = 0, 0
+        self.call_depth = 0
+        self.decisions, self.path_conditions, self.alternatives = (), [], []
+        self.path_limit_reached = False
 
     # —— 事件与认领 ——————————————————————————————
     def emit(self, kind, site, **payload):
         ev = {"seq": len(self.events), "kind": kind, "path": site.path,
               "fn": site.fn, "span": site.span}
         ev.update(payload)
+        if self.path_conditions:
+            ev["path_conditions"] = list(self.path_conditions)
         self.events.append(ev)
 
     def site(self, span, var=None):
         return Site(self.cur_path, self.fn_key, span, var)
 
     def register_instance(self, inst, site):
+        inst.path_cond = list(self.path_conditions) or None
         self.instances.append(inst)
         self.emit("create", site, effect=inst.id, origin=inst.origin,
                   card=inst.card.card_id if isinstance(inst.card, CardRef)
@@ -57,21 +69,25 @@ class Interp(CallMixin):
         self.emit("register_unresolved", site, reason=reason)
 
     # —— 入口 ————————————————————————————————
-    def run(self):
+    def run(self, explore=True):
         entry = [k for k in self.functions if k.endswith(".initial_effect")]
         top = self.script.get("top_body") or {"node": "Block", "body": []}
         env = Env(parent=self.globals)
+        self.script_env = env
         try:
             self._block(top, env)
             if entry and not self.halted:
                 self.fn_key = entry[0]
                 fndef = self.functions[entry[0]]
                 fv = FunctionValue(entry[0], fndef.get("params") or [],
-                                   fndef["body"], capture=self.globals,
+                                   fndef["body"], capture=env,
                                    path=self.path, fn_key=entry[0])
                 self._call(fv, [CardRef(self.card_id)], self.site(None))
         except ReturnEx:  # 顶层 return 合法终止
             pass
+        if explore:
+            from .paths import expand_paths
+            expand_paths(self)
         return self
 
     # —— 步骤 —————————————————————————————————
@@ -121,26 +137,17 @@ class Interp(CallMixin):
                                          site))
         elif tag == "LocalFuncDef":
             env.declare(s["name"], FunctionValue(s["name"], s["func"]["params"],
-                        s["func"]["body"], capture=env, path=self.path))
+                        s["func"]["body"], capture=env, path=self.cur_path))
+        elif tag in ("ForNumStep", "ForInStep", "WhileStep", "RepeatStep"):
+            self._loop(s, env, site)
+        elif tag == "BreakStep":
+            if self.loop_depth:
+                raise BreakEx()
+            self._halt("break_outside_loop", s)
         elif tag == "LabelStep":
             pass
         else:
             self._halt("unsupported_control_flow", s)
-
-    def _if(self, s, env, site):
-        for br in s["branches"]:
-            cond = eval_expr(br["cond"], env, self, site)
-            if isinstance(cond, (PendingValue, SymbolicConst)):
-                self.emit("pending_cond", site, cond=br["cond"],
-                          note="branch_cond_pending")
-                self.halted = self.halted or "branch_cond_pending"
-                return False
-            if cond is not None and cond is not False:
-                self._block(br["body"], Env(parent=env))
-                return True
-        if s.get("orelse"):
-            self._block(s["orelse"], Env(parent=env))
-        return True
 
     def _assign_to(self, t, v, env, site):
         if t["node"] == "Name":
@@ -152,31 +159,20 @@ class Interp(CallMixin):
             obj = eval_expr(t["obj"], env, self, site)
             if isinstance(obj, ScriptTable):
                 obj.fields[t["name"]] = v
+            elif isinstance(obj, TableValue):
+                obj.set(t["name"], v)
             else:
                 self.emit("field_write_pending", site,
                           obj=t["obj"], name=t["name"])
-        elif isinstance(v, EffectInstance):
-            v.path_cond = "dynindex_write"
+        elif t["node"] == "DynIndex":
+            obj = eval_expr(t["obj"], env, self, site)
+            key = eval_expr(t["key"], env, self, site)
+            if isinstance(obj, TableValue) and not isinstance(key, PendingValue):
+                obj.set(number(key), v)
+            else:
+                self.emit("field_write_pending", site, target=t["node"])
         else:
             self.emit("field_write_pending", site, target=t["node"])
-
-    def _cands(self, var, fn):
-        short = fn.rsplit(".", 1)[-1] if fn else ""
-        return [c for c in (var, f"{var}@{short}") if var]
-
-    def _claim_var(self, var, v, site):
-        if not isinstance(v, EffectInstance):
-            return  # 待求值/非效果绑定不冒充已执行装配
-        if site.path != self.path:
-            return  # 库函数体内的同名局部不认领卡侧记录（e1 撞名）
-        for cand in self._cands(var, site.fn):
-            if cand in self.records and cand not in self.claimed:
-                self.claimed[cand] = {"effect": v.id,
-                                      "site": site.to_json()}
-
-    def claim_for(self, node_id):
-        return self.claimed.get(node_id)
-
 
 def _table_prefix(functions, card_id):
     from collections import Counter

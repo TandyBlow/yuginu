@@ -13,7 +13,7 @@ from collections import Counter
 from . import gate, runner
 
 _STATUS_ORDER = ("executed_structural", "helper_pending", "handler_scope",
-                 "exec_error", "input_gap", "record_missing")
+                 "execution_pending", "exec_error", "input_gap", "record_missing")
 
 
 def write_tsv(rows, path):
@@ -27,9 +27,9 @@ def write_tsv(rows, path):
     return path
 
 
-def summarize(rows, gate_meta_bad, scan, unchanged_all):
+def summarize(rows, gate_meta_bad, scan, unchanged_all, runs=None):
     cnt = Counter(r["status"] for r in rows)
-    lines = ["# ④ 消费运行报告（首批：C1–C6、R2–R4、D2–D3、L1）", ""]
+    lines = ["# ④ 消费运行报告（helper 扩展与 C7–C8 控制流）", ""]
     lines.append("- 闸门 check_meta：" + ("通过" if not gate_meta_bad
                                          else f"不符 {gate_meta_bad}"))
     if scan is not None:
@@ -39,11 +39,26 @@ def summarize(rows, gate_meta_bad, scan, unchanged_all):
                         else f"，不符：{scan['bad']}"))
     lines.append(f"- 输入不可变：{'全部通过' if unchanged_all else '存在改动（失败）'}")
     lines.append(f"- 76 条状态分布：{dict(cnt)}")
+    lines.append("- 运行时适配：未接入决斗引擎；状态读取及副作用请求保留待执行调用")
+    lines.append("- 同版引擎对照：未执行；六张样例行为验收仍待完成")
+    lines.append("- 完整派生轨迹：[report-traces.jsonl](report-traces.jsonl)"
+                 "（实例、快照、闭包捕获、调用实参、副作用和未支持项）")
+    events = [e for run in (runs or {}).values() if run.get("interp")
+              for e in run["interp"].events]
+    deferred = Counter(e["helper"] for e in events if e["kind"] == "side_effect_pending")
+    pending = Counter(e["helper"] for e in events if e["kind"] == "helper_pending")
+    runtime = Counter(e["value"]["note"] for e in events if e["kind"] == "runtime_pending")
+    lines.append(f"- 引擎依赖 helper 副作用：{dict(deferred)}（AddCodeList 未执行其 IsStatus 分支）")
+    lines.append(f"- 其他卡内 helper 待实现：{dict(pending)}（不属于本轮 76 个创建点；见轨迹）")
+    lines.append(f"- 其他引擎待求值调用：{dict(runtime)}")
     lines.append("")
     lines.append("## 状态说明")
     lines.append("- executed_structural：结构装配已执行（绑定/快照/注册有 trace）；"
                  "不等于同版引擎行为已验证")
-    lines.append("- helper_pending：helper 定义已定位，首批未实现装配，显式待实现")
+    lines.append("- helper_pending：helper 尚未实现装配，显式待实现")
+    lines.append("- handler_scope：运行期函数未进入；L11/L12 的 helper 结构另有显式调用测试，"
+                 "不将其计作载入期执行")
+    lines.append("- execution_pending：函数受未知控制流或预算阻止，候选快照不冒充确定成功")
     lines.append("- input_gap / record_missing / exec_error：输入缺口或执行中止，"
                  "逐条留账不冲抵")
     lines.append("")
@@ -65,18 +80,29 @@ def run_consume(conn, baseline, tsv_in, out_dir, full_scan=True):
     if scan and scan["bad"]:
         raise GateFail(f"全池闸门不符（R1/D1/L14）：{scan['bad']}")
     rows = runner.load_rows(tsv_in)
+    if (len(rows) != baseline["lib_created_effect"]
+            or len({(r["path"], r["node_id"]) for r in rows}) != len(rows)
+            or Counter(r["helper"] for r in rows) != Counter(baseline["helper_counts"])):
+        raise GateFail("L13 输入清单行数、唯一键或逐入口计数不符")
     registry = _registry(conn, baseline)
-    status_rows, unchanged = runner.consume_rows(conn, registry, rows)
+    # 即使跳过全池扫描，库哈希也须在求值前全部验证。
+    for path in baseline.get("libs_sha256", {}):
+        registry.script(path)
+    runs = {}
+    status_rows, unchanged = runner.consume_rows(conn, registry, rows, runs)
     tsv_path = write_tsv(status_rows,
                          os.path.join(out_dir, "report-76.tsv"))
-    md = summarize(status_rows, meta_bad, scan, unchanged)
+    from .traces import write_traces
+    traces_path = write_traces(runs, os.path.join(out_dir, "report-traces.jsonl"))
+    md = summarize(status_rows, meta_bad, scan, unchanged, runs)
     md_path = os.path.join(out_dir, "report-run.md")
     os.makedirs(out_dir, exist_ok=True)
     with open(md_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(md)
     cnt = Counter(r["status"] for r in status_rows)
     return {"tsv": tsv_path, "md": md_path, "rows": len(status_rows),
-            "counts": dict(cnt), "scan": scan, "meta_bad": meta_bad}
+            "counts": dict(cnt), "scan": scan, "meta_bad": meta_bad,
+            "traces": traces_path, "unchanged": unchanged}
 
 
 def _registry(conn, baseline):

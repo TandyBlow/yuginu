@@ -1,7 +1,9 @@
 # ④ 消费契约草案
 
-状态：契约与样例定稿；首批消费已实现并运行（C1–C6、R2–R4、D2–D3、L1；
-结果见 [report-run.md](report-run.md) 与 [report-76.tsv](report-76.tsv)）。
+状态：已扩展 12 类 helper 入口及闭包工厂，C7 条件快照与 C8 循环已实现；
+45 例消费测试通过，载入期 74 条结构装配、2 条 handler_scope（L11/L12 单独显式调用测试）。
+结果见 [report-run.md](report-run.md)、[report-76.tsv](report-76.tsv) 与
+[完整派生轨迹](report-traces.jsonl)。AddCodeList 副作用仍待引擎状态，明确留账。
 本目录不改变③.1的输入 JSON、转换器或台账。
 ③.1基线提交为 `684dbb0`；具体哈希及计数见 [baseline.json](baseline.json)。
 
@@ -66,6 +68,12 @@
 
 `clone_of` 仍为源表达式，原 attrs 仍只存增量；快照属于④派生结果，不回填③记录。
 
+C7 的未知条件在主轨迹上停止并标记 pending；独立重放候选路径形成带条件的快照，
+不把候选视为已确定路径。候选事件与实例放在 alternatives，独立于主轨迹和 rt_det 基线。
+最多推导 16 次候选；到限保留 pending 和 path_limit_reached。循环每轮新建局部作用域，
+支持数值 for、确定表的 ipairs、while/repeat、break/return；未知数值边界或迭代器不猜值。
+空循环也消耗步数预算；goto 仍为 unsupported。
+
 ## 4. 76条库效果的范围
 
 逐条输入见 [lib-created-effects.tsv](lib-created-effects.tsv)：76个 `(path,node_id)`
@@ -94,6 +102,12 @@ helper 扩展须将实参与形参绑定，闭包保留其捕获环境；命名 
 不能把返回闭包当成当场执行 callback，也不能只实例化首个返回效果而忽略其余副作用。
 helper 内创建的实例使用调用位置与调用实例标识区分，不与卡内同名 e1 冲突。
 
+当前 12 类入口与所需闭包工厂均执行同版 V2 函数体。AddCodeList 的 IsStatus 分支
+依赖引擎状态，完整调用连同定义哈希/位置与实参作为 side_effect_pending 保存；不执行
+其条件写入，也不假定复制状态为 false。Drytron 的 AddCustomActivityCounter 等调用
+作为 runtime_pending 保存。结构装配完成并不表示这些副作用已在引擎落地。
+76 个创建点以外的卡内未支持 helper 同样出现在报告与轨迹，不宣称整卡已完全消费。
+
 可解析范围是“装配结构、引用、参数传递及有条件的动作”，不是“76条都能静态求出最终行为”。
 任何未实现 helper 或未知状态，均保留带依赖的未完成项；找到了12个定义不能将76条直接清零。
 
@@ -113,8 +127,7 @@ helper 内创建的实例使用调用位置与调用实例标识区分，不与�
 
 ## 6. 实现前验收样例与最小闭环
 
-样例与判据见 [acceptance.md](acceptance.md)。本轮仅定义，尚无消费执行通过结论。
-后续最小闭环先读 V2，完成可控直线装配、绑定/克隆快照、运行时待求值和不透明节点，
-再以 grave_check 验证一个真实 helper 的定义/引用解析；其余 profile 保持可追溯待实现。
-即使只实现一个 profile，仍须逐条接收和报告全部76个输入，不能漏记未支持项。
-通过后再扩大 helper、控制流和同版引擎对照范围，另记实现及验收提交。
+样例与判据见 [acceptance.md](acceptance.md)。已完成直线装配、12 类 helper 的结构层、
+条件候选快照和有界控制流扩展；76 行恰各一次，逐入口计数与 baseline 精确对表。
+载入期保留 2 个 handler_scope，显式调用测试只验证其 helper 创建表达式，不声称完整 handler
+或运行时上下文已验证。下一阶段接入运行时适配并执行六张样例的同版引擎行为对照。

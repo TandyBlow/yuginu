@@ -8,9 +8,10 @@
   函数值；无法分派一律 PendingValue，不伪造目标；
 - helper 调用经注册表：未支持显式留待实现诊断（L14），支持则进 lib 函数体。
 """
-from . import enginefx
+from . import enginefx, native
 from .evalexpr import Env, eval_expr, expand_values
-from .helpers import HelperEntry
+from .helpers import DEFERRED, HelperEntry
+from .serialize import plain
 from .values import (Builtin, CardRef, EffectInstance, FunctionValue,
                      PendingValue, ScriptTable)
 
@@ -56,38 +57,57 @@ class CallMixin:
                 return self._call(self.function_value(fn, obj.path,
                                   f"{obj.name}.{x['method']}"), args, site)
         if isinstance(obj, Builtin):
-            return [PendingValue(x, site, f"engine_call:{obj.name}.{x['method']}")]
-        return [PendingValue(x, site, "invoke_opaque")]
+            return [self.pending(x, site, f"engine_call:{obj.name}.{x['method']}", args, obj)]
+        return [self.pending(x, site, "invoke_opaque", args, obj)]
 
     def _call_value(self, callee, x, args, site):
         if isinstance(callee, Builtin):
             if callee.name == "Duel.RegisterEffect":
                 return enginefx.duel_register(self, x, args, site)
+            got = native.call(callee.name, args)
+            if got is not None:
+                return got
             got = enginefx.factory(self, callee, x, args, site)
             if got is None:
-                return [PendingValue(x, site, f"engine_call:{callee.name}")]
+                return [self.pending(x, site, f"engine_call:{callee.name}", args)]
             return got if isinstance(got, list) else [got]
         if isinstance(callee, HelperEntry):
             return self._helper(callee, args, site)
         if isinstance(callee, FunctionValue):
             return self._call(callee, args, site)
-        return [PendingValue(x, site, "call_opaque")]
+        return [self.pending(x, site, "call_opaque", args, callee)]
+
+    def pending(self, x, site, note, args, receiver=None):
+        context = {"args": plain(args), "receiver": plain(receiver),
+                   "call": self.call_serial}
+        v = PendingValue(x, site, note, site.path != self.path, context)
+        self.emit("runtime_pending", site, value=plain(v))
+        return v
 
     def function_value(self, fndef, path, key, capture=None):
         return FunctionValue(key, fndef.get("params") or [], fndef["body"],
                              capture=capture if capture is not None
-                             else self.globals, path=path, fn_key=key)
+                             else getattr(self, "script_env", self.globals),
+                             path=path, fn_key=key)
 
     def _call(self, fv, args, site):
+        if self.call_depth >= 64:
+            self._halt("call_depth_exceeded", {"node": "Call", "span": site.span})
+            return []
         if self.budget <= 0:
             self.halted = self.halted or "budget_exceeded"
             return []
         self.budget -= 1
+        self.call_serial += 1
+        self.call_depth += 1
         env = Env(parent=fv.capture)
         env.vars["..."] = list(args[len(fv.params):])
-        saved_f, saved_p = self.fn_key, self.cur_path
+        saved_f, saved_p, saved_loop = self.fn_key, self.cur_path, self.loop_depth
+        self.loop_depth = 0
         if fv.fn_key:
             self.fn_key = fv.fn_key
+            if fv.path == self.path:
+                self.executed_functions.add(fv.fn_key)
         if fv.path:
             self.cur_path = fv.path
         try:
@@ -98,9 +118,17 @@ class CallMixin:
         except ReturnEx as r:
             return r.values
         finally:
-            self.fn_key, self.cur_path = saved_f, saved_p
+            self.call_depth -= 1
+            self.fn_key, self.cur_path, self.loop_depth = saved_f, saved_p, saved_loop
 
     def _helper(self, entry, args, site):
+        self.emit("helper_call", site, helper=entry.name, args=plain(args),
+                  definition=plain(entry))
+        if entry.name in DEFERRED and entry.definition is not None:
+            self.emit("side_effect_pending", site, helper=entry.name,
+                      definition=plain(entry), args=plain(args),
+                      reason="engine_state_required")
+            return []
         if not entry.supported:
             self.emit("helper_pending", site, helper=entry.name,
                       definition_line=entry.definition_line)
@@ -108,11 +136,14 @@ class CallMixin:
                                  site, "helper_not_implemented")]
         fv = self.function_value(entry.definition, entry.path, entry.key,
                                  capture=self.registry.lib_globals())
-        return self._call(fv, args, site)
+        out = self._call(fv, args, site)
+        self.emit("helper_return", site, helper=entry.name, values=plain(out))
+        return out
 
     def clone_effect(self, src, x, site):
         if isinstance(src, EffectInstance):
             inst = EffectInstance(site, "clone", card=src.card, parent=src)
+            inst.path_cond = list(self.path_conditions) or None
             self.emit("clone", site, effect=inst.id, parent=src.id)
             self.instances.append(inst)
             return inst

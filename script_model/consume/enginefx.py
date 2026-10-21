@@ -11,6 +11,7 @@
 """
 from .values import (Builtin, CardRef, EffectInstance, FunctionValue,
                      GroupRef, PendingValue, ScriptTable, Site)
+from .serialize import plain as _ref
 
 
 def effect_method(rt, inst, x, method, args, site):
@@ -23,7 +24,9 @@ def effect_method(rt, inst, x, method, args, site):
         return None
     if method.startswith("Get"):
         v = inst.effective(f"Set{method[3:]}")
-        return v[-1] if isinstance(v, list) and v else v
+        if v is not None:
+            return v
+        return rt.pending(x, site, f"effect_method:{method}", args, inst)
     return PendingValue(x, site, f"effect_method:{method}", True)
 
 
@@ -38,7 +41,7 @@ def card_method(rt, card, x, method, args, site):
                     target=_ref(card))
             return None
         return rt.unresolved_register(x, site, reason="arg_not_effect")
-    return PendingValue(x, site, f"card_method:{method}")
+    return rt.pending(x, site, f"card_method:{method}", args, card)
 
 
 def duel_call(rt, x, args, site):
@@ -101,19 +104,3 @@ def _callee_text(x):
     if x["node"] == "Call":
         return _src(x["callee"])
     return f"{_src(x['obj'])}:{x['method']}"
-
-
-def _ref(v):
-    if isinstance(v, EffectInstance):
-        return {"$effect": v.id}
-    if isinstance(v, CardRef):
-        return {"$card": v.card_id}
-    if isinstance(v, GroupRef):
-        return {"$group": v.gid}
-    if isinstance(v, FunctionValue):
-        return {"$fn": v.name}
-    if isinstance(v, Builtin):
-        return {"$builtin": v.name}
-    if isinstance(v, PendingValue):
-        return {"$pending": v.site.span}
-    return v

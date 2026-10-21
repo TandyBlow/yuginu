@@ -2,7 +2,7 @@
 """consume.tests.test_c — clone 独立状态与绑定（验收 §1：C1–C8）。
 
 判定读消费执行结果（实例有效槽位/快照/身份），不对照 Lua；
-C7/C8 按放行顺序第 3 步验收「显式 pending/unsupported，不伪造成功」。
+C7 主结果保持 pending、候选路径独立留账；C8 每轮创建独立实例。
 """
 import unittest
 
@@ -157,8 +157,8 @@ class TestCloneIndependent(unittest.TestCase):
         e1 = fx.instance_by_var(it, "e1")
         self.assertIsNone(e1.effective("SetCode"))  # A/B 均未声称
 
-    def test_c8_loop_explicitly_unsupported(self):
-        # 每轮循环 clone：首批显式 unsupported，不伪造独立实例结论
+    def test_c8_loop_independent_instances(self):
+        # 相同创建点执行三轮：每轮独立实例与标签，不合并 span。
         fornum = {"node": "ForNumStep", "var": "i", "start": fx.lit(1),
                   "stop": fx.lit(3), "body": fx.block(
                       fx.local_(["ei"], [fx.clone_of("e1")]),
@@ -167,9 +167,13 @@ class TestCloneIndependent(unittest.TestCase):
         d = fx.script(10000004, {"s.initial_effect": fx.init_fn(
             fx.local_(["e1"], [fx.create()]), fornum)}, [])
         it = fx.run(d)
-        self.assertEqual(it.halted, "unsupported_control_flow")
-        self.assertIn("unsupported", [e["kind"] for e in it.events])
-        self.assertEqual(len(it.instances), 1)  # 循环体未执行
+        self.assertIsNone(it.halted)
+        self.assertEqual(len(it.instances), 4)
+        source, *clones = it.instances
+        self.assertEqual([i.effective("SetLabel") for i in clones], [1, 2, 3])
+        self.assertEqual(len({i.id for i in clones}), 3)
+        self.assertTrue(all(i.parent is source for i in clones))
+        self.assertIsNone(source.effective("SetLabel"))
 
 
 if __name__ == "__main__":

@@ -39,13 +39,15 @@ class PendingValue(Value):
 
     KIND = "pending"
 
-    def __init__(self, expr, site, note="", derived=False):
+    def __init__(self, expr, site, note="", derived=False, context=None):
         self.expr, self.site, self.note = expr, site, note
         self.derived = derived  # clone 继承/helper 展开的派生表达式（R4）
+        self.context = context
 
     def to_json(self):
         return {"kind": self.KIND, "expr": self.expr, "site": self.site.to_json(),
-                "note": self.note, "derived": self.derived}
+                "note": self.note, "derived": self.derived,
+                "context": self.context}
 
 
 class SymbolicConst(Value):
@@ -53,8 +55,8 @@ class SymbolicConst(Value):
 
     KIND = "const"
 
-    def __init__(self, name):
-        self.name = name
+    def __init__(self, name, value=None):
+        self.name, self.value = name, value
 
 
 class Builtin(Value):
@@ -167,24 +169,18 @@ class EffectInstance:
                 if k.startswith("Set") and k[3:] in _HANDLER_ROLES and v}
 
     def to_json(self):
+        from .serialize import plain
         return {"id": self.id, "origin": self.origin, "site": self.site.to_json(),
                 "card": getattr(self.card, "card_id", None),
                 "parent": self.parent.id if self.parent else None,
-                "own": [{"set": s, "args": _plain(a), "span": sp}
+                "own": [{"set": s, "args": plain(a), "span": sp}
                         for s, a, sp in self.own],
                 "registrations": self.registrations,
-                "path_cond": self.path_cond}
+                "path_cond": self.path_cond,
+                "snapshot": plain(self.snapshot),
+                "effective": plain(self.effective_state()),
+                "handlers": plain(self.handler_map())}
 
 
 _HANDLER_ROLES = {"Condition", "Cost", "Target", "Operation", "Value",
                   "Procedure"}
-
-
-def _plain(v):
-    if isinstance(v, EffectInstance):
-        return {"$effect": v.id}
-    if isinstance(v, Value):
-        return {"$kind": v.KIND}
-    if isinstance(v, list):
-        return [_plain(x) for x in v]
-    return v

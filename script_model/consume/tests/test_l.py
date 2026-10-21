@@ -8,6 +8,7 @@ L15 验证两次 helper 调用的闭包捕获互不串用。缺真库时 L1/L13 
 import json
 import os
 import unittest
+from pathlib import Path
 
 from . import fx
 from .fx import call, field, name
@@ -29,7 +30,7 @@ def _conn():
 def _registry(conn, expected=None):
     from script_model.consume.helpers import LibRegistry
     if expected is None:
-        expected = json.load(open(_BASE, encoding="utf-8"))["libs_sha256"]
+        expected = json.loads(Path(_BASE).read_text(encoding="utf-8"))["libs_sha256"]
 
     def loader(path):
         row = conn.execute("select json from v2_script where path=?",
@@ -79,7 +80,7 @@ class TestL13All76(unittest.TestCase):
     def test_l13_every_row_reported_once(self):
         from collections import Counter
         from script_model.consume.runner import consume_rows, load_rows
-        conn, base = _conn(), json.load(open(_BASE, encoding="utf-8"))
+        conn, base = _conn(), json.loads(Path(_BASE).read_text(encoding="utf-8"))
         rows = load_rows(_TSV)
         self.assertEqual(len(rows), 76)
         reg = _registry(conn)
@@ -87,21 +88,20 @@ class TestL13All76(unittest.TestCase):
         self.assertTrue(unchanged)
         self.assertEqual(len(out), 76)                     # 恰好各一次
         self.assertEqual(len({(r["path"], r["node_id"]) for r in out}), 76)
-        want = Counter(base["helper_counts"].values())
-        got = Counter(Counter(r["helper"] for r in out).values())
+        want = Counter(base["helper_counts"])
+        got = Counter(r["helper"] for r in out)
         self.assertEqual(got, want)                        # 12 入口计数一致
         allowed = {"executed_structural", "helper_pending", "handler_scope",
                    "exec_error", "input_gap", "record_missing"}
         stat = Counter(r["status"] for r in out)
         self.assertTrue(set(stat) <= allowed)
-        # 首批：grave_check 结构执行；其余明示待实现；不得出现静默成功
-        self.assertGreater(stat["executed_structural"], 0)
+        self.assertEqual(stat, {"executed_structural": 74, "handler_scope": 2})
         for r in out:
             if r["helper"] == "aux.AddThisCardInGraveAlreadyCheck":
                 self.assertEqual(r["status"], "executed_structural",
                                  r["detail"])
             elif r["function"].endswith("initial_effect"):
-                self.assertEqual(r["status"], "helper_pending", r["detail"])
+                self.assertEqual(r["status"], "executed_structural", r["detail"])
             else:
                 # 运行期 handler 内创建（如 @operation/@regop）：载入期不进入
                 self.assertEqual(r["status"], "handler_scope", r["detail"])

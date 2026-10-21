@@ -48,7 +48,7 @@ def consume_card(conn, registry, path, card_id=None):
 def _owned_by_executed(interp):
     """已执行函数集合：initial_effect（含 top_body 中的装配）；其余为
     handler 作用域，载入期不进入。"""
-    return {k for k in interp.functions if k.endswith(".initial_effect")}
+    return set(interp.executed_functions)
 
 
 def owner_of(node_id, functions):
@@ -74,25 +74,27 @@ def classify(run, node_id):
     if owner not in run["owned"]:
         return "handler_scope", f"创建位于未执行函数 {owner}（载入期不进入）", ""
     claim = run["interp"].claim_for(node_id)
+    if run["interp"].halted:
+        return "execution_pending", f"执行未完成：{run['interp'].halted}（候选路径另账）", ""
     if claim:
         tr = _trace(run, claim)
         return "executed_structural", "结构装配已执行（快照/绑定见 trace）", tr
-    reason = _pending_helper(rec)
+    reason = _pending_helper(rec, run["interp"].registry)
     if reason:
         return "helper_pending", f"{reason}（定义已定位，未执行装配）", ""
-    if run["interp"].halted:
-        return "exec_error", f"执行在创建前中止：{run['interp'].halted}", ""
     return "input_gap", "归属函数已执行但无创建认领（输入缺口）", ""
 
 
-def _pending_helper(rec):
+def _pending_helper(rec, registry):
     cre = rec.get("creation") or {}
     if cre.get("node") != "Call":
         return None
     cal = cre.get("callee") or {}
     if cal.get("node") == "Field" and (cal.get("obj") or {}).get("id") in (
             "aux", "Auxiliary"):
-        return f"helper {cal.get('name')} 未在首批支持"
+        name = cal.get("name")
+        if not registry.entry(name).supported:
+            return f"helper {name} 尚未支持"
     return None
 
 
@@ -106,7 +108,7 @@ def _trace(run, claim):
     return f"{eff_id} [{' '.join(steps)}] reg={reg or '-'}"
 
 
-def consume_rows(conn, registry, rows):
+def consume_rows(conn, registry, rows, runs_out=None):
     """按 TSV 逐行产出状态行；同卡只执行一次（L13 计数与基线对表）。
     返回 (状态行, 输入不可变校验全过标志)。"""
     out, cache = [], {}
@@ -126,6 +128,8 @@ def consume_rows(conn, registry, rows):
                     "scope_profile": r.get("scope_profile"),
                     "status": status, "detail": detail, "trace": trace})
     unchanged = all(run.get("unchanged") for run in cache.values())
+    if runs_out is not None:
+        runs_out.update(cache)
     return out, unchanged
 
 

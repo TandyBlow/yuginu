@@ -13,8 +13,21 @@ from .values import AuxTable
 
 LIB_PATHS = ("script/constant.lua", "script/procedure.lua",
              "script/utility.lua")
-# 首批放行：仅 grave_check 一个 profile（验收文档 §4 第 2 步）
-SUPPORTED = {"AddThisCardInGraveAlreadyCheck"}
+# 装配入口与其传递调用；命名 handler 只保留引用，不提前执行。
+SUPPORTED = {
+    "AddThisCardInGraveAlreadyCheck", "AddRitualProcEqual2",
+    "AddRitualProcGreater2", "AddRitualProcEqualCode",
+    "AddRitualProcGreater2Code2", "AddRitualProcEqual",
+    "AddRitualProcUltimate", "RitualUltimateTarget", "RitualUltimateOperation",
+    "AddUrsarcticSpSummonEffect", "AddDrytronSpSummonEffect",
+    "DrytronSpSummonOperation", "EnableNeosReturn",
+    "NeosReturnTargetForced", "NeosReturnTargetOptional", "AddLinkProcedure",
+    "LinkCondition", "LinkTarget", "LinkOperation", "AddEquipSpellEffect",
+    "EquipSpellTarget", "EquipSpellOperation", "BecomeOriginalCode",
+    "EnableChangeCode", "FilterBoolFunction", "TargetBoolFunction", "Stringid",
+}
+# 依赖引擎的副作用作为完整调用留账，不猜 IsStatus 或执行初始化语句。
+DEFERRED = {"AddCodeList"}
 
 
 class HelperEntry:
@@ -35,6 +48,7 @@ class LibRegistry:
         self._loader, self.expected_sha = loader, expected_sha or {}
         self._cache, self.poisoned = {}, None
         self._lib_globals = None
+        self._constants = None
 
     def script(self, path):
         if self.poisoned:
@@ -70,11 +84,18 @@ class LibRegistry:
 
     def _script_opt(self, path):
         if self.poisoned:
-            return None
-        try:
-            return self.script(path)
-        except LibRefused:
-            return None
+            raise LibRefused(self.poisoned)
+        # 缺库可以未定位；哈希错配必须传播，不能降为 helper_pending。
+        if path not in self._cache:
+            self._cache[path] = self._loader(path)
+        return self.script(path) if self._cache[path] is not None else None
+
+    def constant(self, name):
+        from .constants import load_constants
+        if self._constants is None:
+            d = self._script_opt("script/constant.lua")
+            self._constants = load_constants(d) if d else {}
+        return self._constants.get(name)
 
     def aux_table(self):
         return AuxTable(self)
