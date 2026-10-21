@@ -254,7 +254,9 @@ e2.value 处理函数读取——效果间经标签对象传值的完整链路�
   （样例 F：injected_globals=[self_table, self_code]）；未引用则为空；
 - constants_policy：常量一律 ConstRef 符号名，**取值由引擎注入，依赖确认后解析**
   （④/⑤对照同版引擎核实），含义层不写死数值；注入派生值（id/o 等）记 rt_det；
-- libs：utility/procedure 的 SHA-256（依赖确认记录出处+哈希）；
+- libs：constant/procedure/utility 三库的 SHA-256（运行时加载出处清单+
+  哈希，构建序 constant/procedure/utility；出处清单语义非依赖图——三库无
+  命名空间互引，裁决见 docs/convert/spec.md；align 与 build 同集同序）；
 - 库 helper 创建的效果（如 aux.AddRitualProcGreater2 装配仪式手续槽位）静态
   不可见：效果记录照常入库，handlers 留空并附 UNEXPLAINED（code=
   lib_created_effect，样例 F 的 e1，status=partial）——依赖确认后解除。
