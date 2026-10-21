@@ -4,8 +4,8 @@
 - 全池重数（R1/D1）：rt_det=287847，unresolved_register=0，全部相符
 - 输入不可变：全部通过
 - 76 条状态分布：{'executed_structural': 74, 'handler_scope': 2}
-- 运行时适配：未接入决斗引擎；状态读取及副作用请求保留待执行调用
-- 同版引擎对照：未执行；六张样例行为验收仍待完成
+- 本报告为无 live adapter 的结构模式；状态读取及副作用请求保留待执行调用
+- live 适配与六张样例同版引擎对照另报：[engine/engine-run.md](engine/engine-run.md)；本结构命令不重复执行引擎场景
 - 完整派生轨迹：[report-traces.jsonl](report-traces.jsonl)（实例、快照、闭包捕获、调用实参、副作用和未支持项）
 - 引擎依赖 helper 副作用：{'AddCodeList': 16}（AddCodeList 未执行其 IsStatus 分支）
 - 其他卡内 helper 待实现：{'AddSetNameMonsterList': 1, 'AddFusionProcCode3': 2, 'ContactFusionSendToDeck': 2, 'AddContactFusionProcedure': 2, 'AddXyzProcedure': 1, 'NonTuner': 1, 'AddSynchroProcedure': 1, 'RegisterMergedDelayedEvent_ToSingleCard': 1, 'EnablePendulumAttribute': 1, 'RegisterMergedDelayedEvent': 1}（不属于本轮 76 个创建点；见轨迹）

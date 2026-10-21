@@ -18,6 +18,8 @@ def effect_method(rt, inst, x, method, args, site):
     if method == "Clone":
         return rt.clone_effect(inst, x, site)
     if method.startswith("Set"):
+        if rt.adapter and not rt.adapter.effect(inst, method, args):
+            rt.emit("native_action_pending", site, effect=inst.id, method=method)
         inst.apply(method, args, x.get("span") or site.span)
         rt.emit("set_action", site, effect=inst.id, set=method,
                 args=[_ref(a) for a in args])
@@ -34,6 +36,10 @@ def card_method(rt, card, x, method, args, site):
     if method == "RegisterEffect":
         eff = args[0] if args else None
         if isinstance(eff, EffectInstance):
+            if rt.adapter and not getattr(eff, "native_pending", False):
+                rt.adapter.invoke("RegisterEffect", [eff], card)
+            elif rt.adapter:
+                rt.emit("native_register_pending", site, effect=eff.id)
             via = _via_of(x)
             eff.registrations.append({"via": via, "span": site.span,
                                       "target": _ref(card)})
@@ -62,6 +68,15 @@ def factory(rt, callee, x, args, site):
     if name == "Effect.Clone":
         return rt.clone_effect(args[0] if args else None, x, site)
     if name == "GetID":
+        d = rt.registry._script_opt("script/utility.lua")
+        fn = (d or {}).get("functions", {}).get("GetID")
+        if fn:
+            from .evalexpr import Env
+            env = Env(parent=rt.registry.lib_globals())
+            env.declare("self_code", rt.card_id)
+            env.declare("self_table", rt.self_table)
+            fv = rt.function_value(fn, "script/utility.lua", "GetID", capture=env)
+            return rt._call(fv, [], site)
         return [rt.self_table, rt.card_id]
     return None
 
@@ -71,6 +86,8 @@ def duel_register(rt, x, args, site):
     不透明实参→未解析注册，保留实参与位置（D3），不静默丢弃。"""
     eff = args[0] if args else None
     if isinstance(eff, EffectInstance):
+        if rt.adapter:
+            rt.adapter.register(eff, args[1] if len(args) > 1 else None)
         eff.registrations.append({"via": "Duel.RegisterEffect",
                                   "span": site.span,
                                   "target": _ref(args[1] if len(args) > 1

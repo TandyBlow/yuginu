@@ -39,8 +39,9 @@ def summarize(rows, gate_meta_bad, scan, unchanged_all, runs=None):
                         else f"，不符：{scan['bad']}"))
     lines.append(f"- 输入不可变：{'全部通过' if unchanged_all else '存在改动（失败）'}")
     lines.append(f"- 76 条状态分布：{dict(cnt)}")
-    lines.append("- 运行时适配：未接入决斗引擎；状态读取及副作用请求保留待执行调用")
-    lines.append("- 同版引擎对照：未执行；六张样例行为验收仍待完成")
+    lines.append("- 本报告为无 live adapter 的结构模式；状态读取及副作用请求保留待执行调用")
+    lines.append("- live 适配与六张样例同版引擎对照另报：[engine/engine-run.md](engine/engine-run.md)；"
+                 "本结构命令不重复执行引擎场景")
     lines.append("- 完整派生轨迹：[report-traces.jsonl](report-traces.jsonl)"
                  "（实例、快照、闭包捕获、调用实参、副作用和未支持项）")
     events = [e for run in (runs or {}).values() if run.get("interp")

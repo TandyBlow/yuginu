@@ -20,8 +20,9 @@ from .operations import number
 _MAX_STEPS = 20000
 
 class Interp(CallMixin, ControlMixin, ClaimMixin):
-    def __init__(self, script, registry, card_id=None):
+    def __init__(self, script, registry, card_id=None, adapter=None):
         self.script, self.registry = script, registry
+        self.adapter = adapter
         self.card_id = card_id or script.get("card_id")
         self.path = script.get("source", {}).get("path", "")
         self.cur_path = self.path
@@ -56,6 +57,8 @@ class Interp(CallMixin, ControlMixin, ClaimMixin):
         return Site(self.cur_path, self.fn_key, span, var)
 
     def register_instance(self, inst, site):
+        if self.adapter:
+            self.adapter.create(inst)
         inst.path_cond = list(self.path_conditions) or None
         self.instances.append(inst)
         self.emit("create", site, effect=inst.id, origin=inst.origin,

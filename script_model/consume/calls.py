@@ -78,6 +78,11 @@ class CallMixin:
         return [self.pending(x, site, "call_opaque", args, callee)]
 
     def pending(self, x, site, note, args, receiver=None):
+        if self.adapter:
+            handled, result = self.adapter.resolve(note, args, receiver, site)
+            if handled:
+                self.emit("runtime_resolved", site, note=note, result=plain(result))
+                return result
         context = {"args": plain(args), "receiver": plain(receiver),
                    "call": self.call_serial}
         v = PendingValue(x, site, note, site.path != self.path, context)
@@ -125,6 +130,9 @@ class CallMixin:
         self.emit("helper_call", site, helper=entry.name, args=plain(args),
                   definition=plain(entry))
         if entry.name in DEFERRED and entry.definition is not None:
+            if self.adapter and self.adapter.helper(entry, args, site):
+                self.emit("side_effect_executed", site, helper=entry.name, args=plain(args))
+                return []
             self.emit("side_effect_pending", site, helper=entry.name,
                       definition=plain(entry), args=plain(args),
                       reason="engine_state_required")
@@ -144,6 +152,8 @@ class CallMixin:
         if isinstance(src, EffectInstance):
             inst = EffectInstance(site, "clone", card=src.card, parent=src)
             inst.path_cond = list(self.path_conditions) or None
+            if self.adapter:
+                self.adapter.clone(src, inst)
             self.emit("clone", site, effect=inst.id, parent=src.id)
             self.instances.append(inst)
             return inst

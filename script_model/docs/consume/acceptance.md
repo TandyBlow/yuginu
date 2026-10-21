@@ -5,8 +5,9 @@ C1–C8、R2–R4、D2–D3、L1–L10 的适用结构层通过；C7 主轨迹�
 候选路径携带条件与独立快照；C8 按实际循环创建独立实例。L11/L12 显式调用真库
 创建表达式的结构测试通过，载入报告仍保留 2 条 handler_scope。未知循环边界/迭代器、
 路径超限和 goto 保持显式诊断；AddCodeList 等引擎副作用另账。
-同版引擎行为对照仍未开始，结构通过不宣称
-语义等价。契约见 [contract.md](contract.md)。
+另已完成 47 次列明运行时请求及六张样例 11 个同版引擎场景差分，结果见
+[engine/engine-run.md](engine/engine-run.md)，范围见 [engine-acceptance.md](engine-acceptance.md)。
+结构通过与有限场景通过均不宣称全池语义等价。契约见 [contract.md](contract.md)。
 下面用 Lua 简写展示动作顺序；夹具以对应 V2 functions/steps/effects 表达，
 被测消费者实际读取 V2 执行。只对照 Lua 或直接返回预填期望值不能计为通过。
 符号 A/B/C 代表不同 SetCode 参数，涉及数值运算或引擎比较时使用同包 constant 定义。
@@ -75,7 +76,8 @@ L15：闭包捕获分别来自两次 helper 调用，调用时不得串用最后
 当前执行到第 4 步的结构扩展：12 类入口与闭包工厂均读取同版 V2 函数体。
 验收命令 `python -m unittest discover -s script_model/consume/tests -t .`；
 全池命令 `python -m script_model.cli consume`，生成 76 行状态与完整派生轨迹。
-本次未启动运行时适配和同版引擎对照；保留 [报告](report-run.md) 中所有引擎依赖及
-76 个创建点以外的未支持 helper，不以 74 条结构装配推导整卡语义已验证。
+运行时适配和同版引擎对照以独立命令 `python -m script_model.engine` 执行；
+列明的请求和场景已通过，结构模式本身仍保留 [报告](report-run.md) 中的引擎需求。
+76 个创建点以外的未支持 helper 与 1 次原生 SetCode 动作继续留账，不以结构或场景通过推导整卡语义已验证。
 
 以上是待执行的验收计划，不改变③.1已经完成的59+29测试与六张黄金对齐结论。

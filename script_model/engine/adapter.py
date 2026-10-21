@@ -1,0 +1,111 @@
+"""Python V2 执行器的 live 适配：显式白名单，不为缺状态填默认值。"""
+from script_model.consume.helpers import HelperEntry
+from script_model.consume.tables import TableValue
+from script_model.consume.values import (Builtin, CardRef, EffectInstance,
+                                         FunctionValue, PendingValue, SymbolicConst)
+from .emitexpr import expr, literal
+
+
+class Unavailable(Exception):
+    pass
+
+
+class Adapter:
+    READS = {"card_method:GetOriginalType", "card_method:GetLink",
+             "card_method:EnableReviveLimit", "card_method:SetSPSummonOnce",
+             "engine_call:Duel.AddCustomActivityCounter", "card_method:IsStatus",
+             "engine_call:Duel.GetLP"}
+
+    def __init__(self, session):
+        self.session, self.resolved, self.failures = session, [], []
+
+    def lua(self, value, seen=None):
+        seen = set() if seen is None else seen
+        if isinstance(value, PendingValue):
+            raise Unavailable("argument is pending")
+        if isinstance(value, CardRef):
+            ref = getattr(value, "native_id", None)
+            if ref is None:
+                if value.card_id != self.session.cid:
+                    raise Unavailable("card instance has no native identity")
+                ref = self.session.card["ref"]
+            return f"SM.refs[{ref}]"
+        if isinstance(value, EffectInstance):
+            if not hasattr(value, "native_id"):
+                raise Unavailable("effect has no native identity")
+            return f"SM.refs[{value.native_id}]"
+        if isinstance(value, SymbolicConst):
+            return value.name
+        if isinstance(value, Builtin):
+            return value.name
+        if isinstance(value, HelperEntry):
+            if not value.definition:
+                raise Unavailable("helper definition missing")
+            return value.key
+        if isinstance(value, FunctionValue):
+            if value.name != "<funclit>":
+                name = value.name
+                if name.startswith("s."):
+                    name = f"c{self.session.cid}." + name[2:]
+                return name
+            if id(value) in seen:
+                raise Unavailable("cyclic closure")
+            seen = seen | {id(value)}
+            bindings, env = {}, value.capture
+            while hasattr(env, "vars") and env.parent is not None:
+                for key, v in env.vars.items():
+                    if key != "..." and key not in bindings:
+                        bindings[key] = v
+                env = env.parent
+            statements = [f"local {k}={self.lua(v, seen)}" for k, v in bindings.items()]
+            fn = expr({"node": "FuncLit", "params": value.params, "body": value.body})
+            return "(function() " + ";".join(statements) + ";return " + fn + " end)()"
+        if isinstance(value, TableValue):
+            return "{" + ",".join(self.lua(v, seen) for v in value.array) + "}"
+        return literal(value)
+
+    def invoke(self, name, args, receiver=None):
+        values = ",".join(self.lua(v) for v in args)
+        callee = f"{self.lua(receiver)}:{name}" if receiver is not None else name
+        return self.session.eval(f"return {callee}({values})")
+
+    def resolve(self, note, args, receiver, site):
+        if note not in self.READS:
+            return False, None
+        name = note.split(":", 1)[1]
+        try:
+            result = self.invoke(name, args, receiver)
+        except Unavailable as exc:
+            self.failures.append({"note": note, "reason": str(exc), "site": site.to_json()})
+            return False, None
+        self.resolved.append({"note": note, "site": site.to_json(), "result": result})
+        return True, result[0] if result else None
+
+    def helper(self, entry, args, site):
+        if entry.name != "AddCodeList":
+            return False
+        self.invoke(entry.key, args)
+        self.resolved.append({"note": "helper:AddCodeList", "site": site.to_json(), "result": []})
+        return True
+
+    def create(self, inst):
+        name, args = ("Effect.GlobalEffect", []) if inst.origin == "global_effect" else ("Effect.CreateEffect", [inst.card])
+        result = self.invoke(name, args)
+        inst.native_id = result[0]["ref"]
+
+    def clone(self, source, inst):
+        inst.native_id = self.invoke("Clone", [], source)[0]["ref"]
+        if getattr(source, "native_pending", False):
+            inst.native_pending = True
+
+    def effect(self, inst, method, args):
+        try:
+            self.invoke(method, args, inst)
+            return True
+        except Unavailable as exc:
+            inst.native_pending = True
+            self.failures.append({"note": method, "effect": inst.id, "reason": str(exc)})
+            return False
+
+    def register(self, inst, target):
+        self.invoke("Duel.RegisterEffect", [inst, target])
