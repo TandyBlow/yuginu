@@ -63,19 +63,24 @@ def _add_dir(tar, path, arc):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--workers", type=int, default=48,
+                    help="并行核数；队列 48 核资源紧张时可降（如 16）")
+    workers = ap.parse_args().workers
     pack()
     print("== 上传代码与 sbatch ==")
     scp_up(PKG, f"{SEMCOV}/sm_code3.tgz")
     sb = ROOT / "smconv.sbatch"
-    sb.write_text("""#!/bin/bash
+    sb.write_text(f"""#!/bin/bash
 #SBATCH --job-name=smconv
 #SBATCH --partition=cpu
-#SBATCH --cpus-per-task=48
+#SBATCH --cpus-per-task={workers}
 #SBATCH --time=00:20:00
 #SBATCH --mem=32G
 #SBATCH --output=smconv_%j.out
 cd ~/semcov
-~/miniconda3/bin/python -X utf8 -m script_model.cli convert --zip script.zip --db script_model/_out/v2.sqlite3 --workers 48
+~/miniconda3/bin/python -X utf8 -m script_model.cli convert --zip script.zip --db script_model/_out/v2.sqlite3 --workers {workers}
 ~/miniconda3/bin/python -X utf8 -m script_model.cli convert-report --zip script.zip --db script_model/_out/v2.sqlite3
 """, encoding="utf-8", newline="\n")
     scp_up(sb, f"{SEMCOV}/smconv.sbatch")

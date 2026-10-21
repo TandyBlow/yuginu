@@ -1,6 +1,6 @@
 # ③ 全池 V2 转换报告
 
-- zip 哈希：`daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef`；wall_seconds：102.01；workers：8
+- zip 哈希：`daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef`；wall_seconds：22.19；workers：16
 
 ## 数字卡（kind=card）
 
