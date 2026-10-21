@@ -87,3 +87,27 @@ Python 后端当前只放行列明的非协程调用；需要玩家输入/挂起
 
 本轮还修正 GetID：读取同包 utility.lua 函数体，保留第三返回值 offset（本例为 1）；
 因此 c49721684 的第二个 CountLimit 参数可解析为 49721685，而不会因丢掉 o 留待求值。
+
+## 加固轮（评审三缺口修复，负例入回归）
+
+1. **注册拦截统一**：`Card.RegisterEffect` 与 `Duel.RegisterEffect` 走同一路径
+   `_register_native`——效果带 native_pending 或注册落地失败（Unavailable）都不得
+   提交原生，改留 `native_register_pending` 并在 adapter.failures 记录位置；
+   失败效果标记沿克隆传播。负例：合成装配中 SetLabel 待求值后两种注册形态均拦截
+   （test_adapter）。
+2. **表元素语义**：`TableValue.set` 逐位追加进序列部、末位 nil 截短、稀疏位入哈希；
+   `table.unpack`/`ipairs` 与 live 转码（序列部+`[k]=v` 哈希部，nil 键值剔除，
+   待求值键拒绝）一致返回真实元素。负例：`t[1]=11; t[2]=22` 后 unpack 得
+   `[11,22]`，转码得 `{11,22}`（test_tables）。
+3. **验收闸门自证完成**：`wellformed` 要求分支结果含起止标记、states≥2、loaded、
+   responses_used 且 errors 为空——双方各自成立才进入差分，双空比较不得判通过；
+   runtime 闸门把允许保留的 pending（13 条卡内 helper + c72705654 SetCode/注册两条）
+   与原生失败（SetCode@33）按 (kind, path, span, method) 位置声明为清单
+   （runtime_report.ALLOWED_PENDING/ALLOWED_FAILURES），任何增量、缺失或位移即失败。
+   负例：worker 只回 `{"errors":[]}`、缺 done 标记、缺字段均拒收；pending 增量/
+   位移/缺失均拒收（test_gates）。
+4. **双后端对照回归**：共同支持的功能（装载装配段）以 Python live 发出的原生调用
+   序列为 V2 原生编译后端装载窗口的前缀断言（同序同参，harness 自身装配尾随
+   允许）（test_backends）。
+
+上述负例为后续回归项；本节不改变上文场景范围申明。

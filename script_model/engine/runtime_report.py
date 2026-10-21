@@ -8,6 +8,36 @@ from script_model.consume.runner import classify, load_rows
 from .adapter import Adapter
 from .session import Session
 
+# 允许保留的 pending（kind, path, span, method/helper）与原生失败
+# （note, span）按位置声明；任何增量或位移都使闸门失败（回归项）。
+ALLOWED_PENDING = tuple(sorted(
+    [("helper_pending", f"script/{p}", s, h) for p, s, h in [
+        ("c26913989.lua", 5, "AddSetNameMonsterList"),
+        ("c49352945.lua", 5, "AddFusionProcCode3"),
+        ("c49352945.lua", 6, "ContactFusionSendToDeck"),
+        ("c49352945.lua", 6, "AddContactFusionProcedure"),
+        ("c5088741.lua", 5, "AddXyzProcedure"),
+        ("c66787942.lua", 8, "NonTuner"),
+        ("c66787942.lua", 8, "AddSynchroProcedure"),
+        ("c72705654.lua", 29, "RegisterMergedDelayedEvent_ToSingleCard"),
+        ("c78512663.lua", 5, "AddFusionProcCode3"),
+        ("c78512663.lua", 6, "ContactFusionSendToDeck"),
+        ("c78512663.lua", 6, "AddContactFusionProcedure"),
+        ("c84388461.lua", 4, "EnablePendulumAttribute"),
+        ("c99176254.lua", 18, "RegisterMergedDelayedEvent")]]
+    + [("native_action_pending", "script/c72705654.lua", 33, "SetCode"),
+       ("native_register_pending", "script/c72705654.lua", 41, "")]))
+ALLOWED_FAILURES = (("SetCode", 33),)
+
+
+def pending_key(e):
+    return (e["kind"], e["path"], e["span"],
+            e.get("method") or e.get("helper") or "")
+
+
+def failure_key(f):
+    return (f["note"], (f.get("site") or {}).get("span"))
+
 
 def runtime_report(corpus):
     registry = LibRegistry(corpus.document, corpus.baseline["libs_sha256"])
@@ -38,6 +68,9 @@ def runtime_report(corpus):
     expected = {"card_method:EnableReviveLimit": 18, "helper:AddCodeList": 16,
                 "engine_call:Duel.AddCustomActivityCounter": 7, "card_method:GetLink": 3,
                 "card_method:GetOriginalType": 2, "card_method:SetSPSummonOnce": 1}
+    got_pending = sorted(pending_key(e) for r in results for e in r["pending"])
+    got_failures = sorted(failure_key(f) for r in results
+                          for f in r["native_actions_pending"])
     pending = sum(e["kind"] in ("runtime_pending", "side_effect_pending")
                   for r in results for e in r["pending"])
     counts = dict(Counter(r["status"] for r in results))
@@ -45,7 +78,10 @@ def runtime_report(corpus):
     return {"rows": results, "counts": counts,
             "resolved": dict(resolved), "resolved_total": sum(resolved.values()),
             "requests_passed": dict(resolved) == expected and pending == 0 and keys_ok
-            and counts == {"executed_structural": 74, "handler_scope": 2},
+            and counts == {"executed_structural": 74, "handler_scope": 2}
+            and got_pending == list(ALLOWED_PENDING)
+            and got_failures == list(ALLOWED_FAILURES),
+            "pending_matches_allowlist": got_pending == list(ALLOWED_PENDING),
             "runtime_requests_pending": pending,
             "native_actions_pending": sum(len(r["native_actions_pending"]) for r in results),
             "input_unchanged": all(r["input_unchanged"] for r in results)}

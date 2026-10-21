@@ -15,7 +15,13 @@ class TableValue(Value):
 
     def set(self, key, value):
         if type(key) is int and 1 <= key <= len(self.array):
-            self.array[key - 1] = value
+            if value is None and key == len(self.array):
+                self.array.pop()  # 末位赋 nil 截短序列（Lua 语义）
+            else:
+                self.array[key - 1] = value
+        elif (type(key) is int and key == len(self.array) + 1
+                and value is not None):
+            self.array.append(value)  # 逐位追加扩展序列，进 array 部
         else:
             self.hash_[key] = value
 

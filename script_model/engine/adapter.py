@@ -61,7 +61,12 @@ class Adapter:
             fn = expr({"node": "FuncLit", "params": value.params, "body": value.body})
             return "(function() " + ";".join(statements) + ";return " + fn + " end)()"
         if isinstance(value, TableValue):
-            return "{" + ",".join(self.lua(v, seen) for v in value.array) + "}"
+            parts = [self.lua(v, seen) for v in value.array if v is not None]
+            for k, v in value.hash_.items():
+                if v is None:
+                    continue  # nil 值即删除，构造器不出现
+                parts.append(f"[{self.lua(k, seen)}]={self.lua(v, seen)}")
+            return "{" + ",".join(parts) + "}"
         return literal(value)
 
     def invoke(self, name, args, receiver=None):
@@ -98,14 +103,25 @@ class Adapter:
         if getattr(source, "native_pending", False):
             inst.native_pending = True
 
-    def effect(self, inst, method, args):
+    def effect(self, inst, method, args, site=None):
         try:
             self.invoke(method, args, inst)
             return True
         except Unavailable as exc:
             inst.native_pending = True
-            self.failures.append({"note": method, "effect": inst.id, "reason": str(exc)})
+            self.failures.append({"note": method, "effect": inst.id,
+                                  "reason": str(exc),
+                                  "site": site.to_json() if site else None})
             return False
 
-    def register(self, inst, target):
-        self.invoke("Duel.RegisterEffect", [inst, target])
+    def try_register(self, inst, args, receiver, site):
+        """注册落地：失败即标 native_pending 并留诊断，不静默提交。"""
+        name = "RegisterEffect" if receiver is not None else "Duel.RegisterEffect"
+        try:
+            self.invoke(name, args, receiver)
+            return True
+        except Unavailable as exc:
+            inst.native_pending = True
+            self.failures.append({"note": name, "effect": inst.id,
+                                  "reason": str(exc), "site": site.to_json()})
+            return False

@@ -80,6 +80,10 @@
       "card_id": 2139640,
       "passed": true,
       "differences": [],
+      "gate_failures": [
+        [],
+        []
+      ],
       "fixture": {
         "name": "recover_both_players",
         "card_id": 2139640,
@@ -877,6 +881,10 @@
       "card_id": 3280747,
       "passed": true,
       "differences": [],
+      "gate_failures": [
+        [],
+        []
+      ],
       "fixture": {
         "name": "sixth_sense",
         "card_id": 3280747,
@@ -1984,6 +1992,10 @@
       "card_id": 74701381,
       "passed": true,
       "differences": [],
+      "gate_failures": [
+        [],
+        []
+      ],
       "fixture": {
         "name": "dna_label_cross_handler",
         "card_id": 74701381,
@@ -2913,6 +2925,10 @@
       "card_id": 41546,
       "passed": true,
       "differences": [],
+      "gate_failures": [
+        [],
+        []
+      ],
       "fixture": {
         "name": "thomas_target_and_return",
         "card_id": 41546,
@@ -5267,6 +5283,10 @@
       "card_id": 11398951,
       "passed": true,
       "differences": [],
+      "gate_failures": [
+        [],
+        []
+      ],
       "fixture": {
         "name": "absolute_ritual_empty_target",
         "card_id": 11398951,
@@ -6018,6 +6038,10 @@
       "card_id": 49721684,
       "passed": true,
       "differences": [],
+      "gate_failures": [
+        [],
+        []
+      ],
       "fixture": {
         "name": "mitsurugi_filter_and_empty_release",
         "card_id": 49721684,
@@ -7149,6 +7173,10 @@
       "card_id": 3280747,
       "passed": true,
       "differences": [],
+      "gate_failures": [
+        [],
+        []
+      ],
       "fixture": {
         "name": "sixth_sense_draw",
         "card_id": 3280747,
@@ -8256,6 +8284,10 @@
       "card_id": 11398951,
       "passed": true,
       "differences": [],
+      "gate_failures": [
+        [],
+        []
+      ],
       "fixture": {
         "name": "absolute_ritual_cancel_retry",
         "card_id": 11398951,
@@ -9788,6 +9820,10 @@
       "card_id": 49721684,
       "passed": true,
       "differences": [],
+      "gate_failures": [
+        [],
+        []
+      ],
       "fixture": {
         "name": "mitsurugi_related_chain",
         "card_id": 49721684,
@@ -11024,6 +11060,10 @@
       "card_id": 49721684,
       "passed": true,
       "differences": [],
+      "gate_failures": [
+        [],
+        []
+      ],
       "fixture": {
         "name": "mitsurugi_unrelated_chain",
         "card_id": 49721684,
@@ -12230,6 +12270,10 @@
       "card_id": 41546,
       "passed": true,
       "differences": [],
+      "gate_failures": [
+        [],
+        []
+      ],
       "fixture": {
         "name": "thomas_destroy_grant",
         "card_id": 41546,
@@ -34413,7 +34457,12 @@
           {
             "note": "SetCode",
             "effect": "#165",
-            "reason": "argument is pending"
+            "reason": "argument is pending",
+            "site": {
+              "path": "script/c72705654.lua",
+              "fn": "s.initial_effect",
+              "span": 33
+            }
           }
         ],
         "pending": [
@@ -42044,6 +42093,7 @@
     },
     "resolved_total": 47,
     "requests_passed": true,
+    "pending_matches_allowlist": true,
     "runtime_requests_pending": 0,
     "native_actions_pending": 1,
     "input_unchanged": true

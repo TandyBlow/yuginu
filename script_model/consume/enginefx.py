@@ -18,7 +18,7 @@ def effect_method(rt, inst, x, method, args, site):
     if method == "Clone":
         return rt.clone_effect(inst, x, site)
     if method.startswith("Set"):
-        if rt.adapter and not rt.adapter.effect(inst, method, args):
+        if rt.adapter and not rt.adapter.effect(inst, method, args, site):
             rt.emit("native_action_pending", site, effect=inst.id, method=method)
         inst.apply(method, args, x.get("span") or site.span)
         rt.emit("set_action", site, effect=inst.id, set=method,
@@ -32,14 +32,20 @@ def effect_method(rt, inst, x, method, args, site):
     return PendingValue(x, site, f"effect_method:{method}", True)
 
 
+def _register_native(rt, eff, args, receiver, site):
+    """两种注册形态同一拦截：native_pending 或落地失败都不得提交原生，
+    留 native_register_pending 诊断（清单内允许项由验收闸门按位置核对）。"""
+    if rt.adapter:
+        if getattr(eff, "native_pending", False) or \
+                not rt.adapter.try_register(eff, args, receiver, site):
+            rt.emit("native_register_pending", site, effect=eff.id)
+
+
 def card_method(rt, card, x, method, args, site):
     if method == "RegisterEffect":
         eff = args[0] if args else None
         if isinstance(eff, EffectInstance):
-            if rt.adapter and not getattr(eff, "native_pending", False):
-                rt.adapter.invoke("RegisterEffect", [eff], card)
-            elif rt.adapter:
-                rt.emit("native_register_pending", site, effect=eff.id)
+            _register_native(rt, eff, [eff], card, site)
             via = _via_of(x)
             eff.registrations.append({"via": via, "span": site.span,
                                       "target": _ref(card)})
@@ -82,18 +88,18 @@ def factory(rt, callee, x, args, site):
 
 
 def duel_register(rt, x, args, site):
-    """Duel.RegisterEffect：已解析效果→注册事件（via=Duel.RegisterEffect）；
-    不透明实参→未解析注册，保留实参与位置（D3），不静默丢弃。"""
+    """Duel.RegisterEffect 与卡侧同一拦截（缺口加固：不再直呼原生注册）；
+    已解析效果→注册事件（via=Duel.RegisterEffect）；不透明实参→未解析
+    注册，保留实参与位置（D3），不静默丢弃。"""
     eff = args[0] if args else None
     if isinstance(eff, EffectInstance):
-        if rt.adapter:
-            rt.adapter.register(eff, args[1] if len(args) > 1 else None)
+        target = args[1] if len(args) > 1 else None
+        _register_native(rt, eff, [eff, target], None, site)
         eff.registrations.append({"via": "Duel.RegisterEffect",
                                   "span": site.span,
-                                  "target": _ref(args[1] if len(args) > 1
-                                                 else None)})
+                                  "target": _ref(target)})
         rt.emit("register", site, effect=eff.id, via="Duel.RegisterEffect",
-                target=_ref(args[1] if len(args) > 1 else None))
+                target=_ref(target))
         return []
     rt.unresolved_register(x, site, reason="opaque_register")
     return []

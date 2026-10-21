@@ -50,6 +50,41 @@ class TestAdapter(unittest.TestCase):
         other = next(r for r in result["rows"] if r["path"] == "script/c72705654.lua")
         self.assertEqual(other["native_actions_pending"][0]["note"], "SetCode")
 
+    def test_duel_register_intercepts_pending_effect(self):
+        # 缺口1负例：native_pending 效果经卡侧或 Duel 注册都不得直呼原生
+        session = Session(self.corpus, 2139640)
+        try:
+            adapter = Adapter(session)
+            reg = LibRegistry(self.corpus.document,
+                              self.corpus.baseline["libs_sha256"])
+            pending_set = {"node": "CallStep", "span": 7,
+                           "expr": fx.invoke(fx.name("e1"), "SetLabel",
+                                             fx.call(fx.field(fx.name("Duel"),
+                                                        "GetFieldGroup"),
+                                                     fx.lit(0)))}
+            d = fx.script(2139640, {"s.initial_effect": fx.init_fn(
+                fx.local_(["e1"], [fx.create()]),
+                pending_set,
+                fx.callstep(fx.invoke(fx.name("c"), "RegisterEffect",
+                                      fx.name("e1"))),
+                fx.callstep(fx.call(fx.field(fx.name("Duel"),
+                                             "RegisterEffect"),
+                                    fx.name("e1"), fx.lit(0))),
+            )}, [])
+            pre = session.observations()
+            it = Interp(d, reg, adapter=adapter).run()
+            e1 = fx.instance_by_var(it, "e1")
+            self.assertTrue(getattr(e1, "native_pending", False))
+            pend = [e for e in it.events
+                    if e["kind"] == "native_register_pending"]
+            self.assertEqual(len(pend), 2)   # 两种形态都拦截并留诊断
+            names = [o["name"] for o in session.observations()[len(pre):]]
+            self.assertNotIn("Card.RegisterEffect", names)
+            self.assertNotIn("Duel.RegisterEffect", names)
+            self.assertEqual(adapter.failures[0]["site"]["span"], 7)
+        finally:
+            session.close()
+
     def test_codelist_written_by_engine_not_assumed(self):
         session = Session(self.corpus, 49721684)
         try:
