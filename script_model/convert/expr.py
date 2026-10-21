@@ -52,7 +52,7 @@ def cv_expr(n):
         return Lit(value=_LIT[k])
     if k == "Name":
         ident = str(n.id)
-        if _CONST.fullmatch(ident):
+        if _CONST.fullmatch(ident) and not getattr(n, "_sm_local", False):
             return ConstRef(name=ident)  # 全大写蛇形=引擎/库常量（spec §3）
         return Name(id=ident)
     if k == "Dots":

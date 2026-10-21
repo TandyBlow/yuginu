@@ -60,7 +60,7 @@ class ExprTest(unittest.TestCase):
         cs = conv(script(
             "\tlocal WIN_X=0x13\n"
             "\tWIN_Y=1\n"
-            "\tT[WIN_X]=1\n"))
+            "\tT[CONST_K]=1\n"))
         d = to_dict(cs)
         nodes = []
 
@@ -80,7 +80,7 @@ class ExprTest(unittest.TestCase):
                    and n.get("targets"))
         self.assertEqual(asg["targets"][0]["node"], "Name")
         dyn = next(n for n in nodes if n.get("node") == "DynIndex")
-        self.assertEqual(dyn["key"]["node"], "ConstRef")       # key 是读取
+        self.assertEqual(dyn["key"]["node"], "ConstRef")   # key 是读取：真常量
 
     def test_file_scope_caps_local_reads_are_name(self):
         cs = conv(
