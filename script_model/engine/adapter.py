@@ -61,10 +61,16 @@ class Adapter:
             fn = expr({"node": "FuncLit", "params": value.params, "body": value.body})
             return "(function() " + ";".join(statements) + ";return " + fn + " end)()"
         if isinstance(value, TableValue):
-            parts = [self.lua(v, seen) for v in value.array if v is not None]
+            arr = value.array
+            if any(v is None for v in arr):
+                # 序列中位 nil：逐位下标，不给后续元素左移
+                parts = [f"[{i}]={self.lua(v, seen)}"
+                         for i, v in enumerate(arr, 1) if v is not None]
+            else:
+                parts = [self.lua(v, seen) for v in arr]
             for k, v in value.hash_.items():
-                if v is None:
-                    continue  # nil 值即删除，构造器不出现
+                if v is None or (type(k) is int and 1 <= k <= len(arr)):
+                    continue  # 序列部范围内的键以序列部为准
                 parts.append(f"[{self.lua(k, seen)}]={self.lua(v, seen)}")
             return "{" + ",".join(parts) + "}"
         return literal(value)
@@ -89,19 +95,40 @@ class Adapter:
     def helper(self, entry, args, site):
         if entry.name != "AddCodeList":
             return False
-        self.invoke(entry.key, args)
+        try:
+            self.invoke(entry.key, args)
+        except Unavailable as exc:
+            self.failures.append({"note": f"helper:{entry.name}",
+                                  "reason": str(exc), "site": site.to_json()})
+            return False
         self.resolved.append({"note": "helper:AddCodeList", "site": site.to_json(), "result": []})
         return True
 
-    def create(self, inst):
+    def create(self, inst, site=None):
         name, args = ("Effect.GlobalEffect", []) if inst.origin == "global_effect" else ("Effect.CreateEffect", [inst.card])
-        result = self.invoke(name, args)
+        try:
+            result = self.invoke(name, args)
+        except Unavailable as exc:
+            inst.native_pending = True
+            self.failures.append({"note": name, "effect": inst.id,
+                                  "reason": str(exc),
+                                  "site": site.to_json() if site else None})
+            return False
         inst.native_id = result[0]["ref"]
+        return True
 
-    def clone(self, source, inst):
-        inst.native_id = self.invoke("Clone", [], source)[0]["ref"]
+    def clone(self, source, inst, site=None):
+        try:
+            inst.native_id = self.invoke("Clone", [], source)[0]["ref"]
+        except Unavailable as exc:
+            inst.native_pending = True
+            self.failures.append({"note": "Clone", "effect": inst.id,
+                                  "reason": str(exc),
+                                  "site": site.to_json() if site else None})
+            return False
         if getattr(source, "native_pending", False):
             inst.native_pending = True
+        return True
 
     def effect(self, inst, method, args, site=None):
         try:

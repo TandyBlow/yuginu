@@ -85,6 +85,42 @@ class TestAdapter(unittest.TestCase):
         finally:
             session.close()
 
+    def test_register_effect_forced_flag_reaches_native(self):
+        # 缺口2负例：RegisterEffect 实参整体透传；待求值实参拦截不静默
+        session = Session(self.corpus, 2139640)
+        try:
+            adapter = Adapter(session)
+            reg = LibRegistry(self.corpus.document,
+                              self.corpus.baseline["libs_sha256"])
+            forced = {"node": "CallStep", "span": 8,
+                      "expr": fx.invoke(fx.name("c"), "RegisterEffect",
+                                        fx.name("e1"), fx.lit(True))}
+            opaque = {"node": "CallStep", "span": 9,
+                      "expr": fx.invoke(fx.name("c"), "RegisterEffect",
+                                        fx.name("e2"),
+                                        fx.call(fx.field(fx.name("Duel"),
+                                                   "GetFieldGroup"),
+                                                fx.lit(0)))}
+            d = fx.script(2139640, {"s.initial_effect": fx.init_fn(
+                fx.local_(["e1"], [fx.create()]), forced,
+                fx.local_(["e2"], [fx.create()]), opaque,
+            )}, [])
+            pre = session.observations()
+            it = Interp(d, reg, adapter=adapter).run()
+            regs = [o for o in session.observations()[len(pre):]
+                    if o["name"] == "Card.RegisterEffect"]
+            self.assertEqual(len(regs), 1)      # 只落地 forced 那次
+            # observer 编码：args = [接收者, 实参...]；第二实参 true 到达原生
+            self.assertEqual(len(regs[0]["args"]), 3)
+            self.assertIs(regs[0]["args"][2], True)
+            pend = [e for e in it.events
+                    if e["kind"] == "native_register_pending"]
+            self.assertEqual(len(pend), 1)      # 待求值实参：拦截留账
+            self.assertEqual(adapter.failures[-1]["note"],
+                             "RegisterEffect")
+        finally:
+            session.close()
+
     def test_codelist_written_by_engine_not_assumed(self):
         session = Session(self.corpus, 49721684)
         try:

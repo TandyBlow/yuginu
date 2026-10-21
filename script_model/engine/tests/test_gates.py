@@ -2,8 +2,8 @@
 import unittest
 
 from script_model.engine.runtime_report import (ALLOWED_FAILURES,
-                                                ALLOWED_PENDING, failure_key,
-                                                pending_key)
+                                                ALLOWED_PENDING, _diff,
+                                                failure_key, pending_key)
 from script_model.engine.verify import wellformed
 
 
@@ -41,6 +41,19 @@ class TestWellformed(unittest.TestCase):
         r["errors"] = ["boom"]
         self.assertEqual(wellformed(r, "s"), ["errors"])
 
+    def test_begin_after_done_rejected(self):
+        r = good()
+        r["events"] = list(reversed(r["events"]))
+        self.assertEqual(wellformed(r, "s"), ["scenario_order"])
+
+    def test_trailing_events_after_done_rejected(self):
+        r = good()
+        r["events"].append({"name": "Effect.SetCode", "args": []})
+        self.assertEqual(wellformed(r, "s"), ["scenario_done_last"])
+
+    def test_name_mismatch_rejected(self):
+        self.assertEqual(wellformed(good(), "other"), ["scenario_name"])
+
 
 class TestPendingAllowlist(unittest.TestCase):
     def test_declared_allowlist_matches_itself(self):
@@ -64,6 +77,18 @@ class TestPendingAllowlist(unittest.TestCase):
     def test_missing_allowlisted_pending_rejected(self):
         got = [e for e in ALLOWED_PENDING if e[2] != 33]
         self.assertNotEqual(sorted(got), list(ALLOWED_PENDING))
+
+    def test_diff_reports_extra_and_missing(self):
+        got = list(ALLOWED_PENDING[:3]) + [("native_action_pending",
+                                            "script/x.lua", 9, "SetCode")]
+        extra, absent = _diff(got, ALLOWED_PENDING)
+        self.assertEqual(extra, [("native_action_pending",
+                                  "script/x.lua", 9, "SetCode")])
+        self.assertEqual(len(absent), len(ALLOWED_PENDING) - 3)
+        f_extra, f_absent = _diff(list(ALLOWED_FAILURES) + [("Clone", 5)],
+                                  ALLOWED_FAILURES)
+        self.assertEqual(f_extra, [("Clone", 5)])
+        self.assertEqual(f_absent, [])
 
     def test_failure_allowlist_shape(self):
         self.assertEqual(ALLOWED_FAILURES, (("SetCode", 33),))

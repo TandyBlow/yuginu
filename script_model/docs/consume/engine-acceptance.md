@@ -111,3 +111,20 @@ Python 后端当前只放行列明的非协程调用；需要玩家输入/挂起
    允许）（test_backends）。
 
 上述负例为后续回归项；本节不改变上文场景范围申明。
+
+### 加固轮复核补丁（2026-10-21 第二轮）
+
+- **三个 live 入口补齐降级**：`create`/`clone`/`helper` 与注册同法捕获
+  `Unavailable`——失败标 `native_pending`、failures 记位置、返回 False 走
+  既有 pending 路径，不再穿透 `runtime_report` 的证据生成（stub 负例
+  test_adapter_guards 五入口逐一断言）。
+- **RegisterEffect 实参整体透传**：卡侧与 Duel 侧均传全量实参，
+  `c:RegisterEffect(e,true)` 的 forced 位到达原生（observer 编码
+  `[接收者, 实参...]` 有断言）；待求值实参自然走 Unavailable → 拦截留账。
+- **表语义收尾**：稀疏写后同位补齐清哈希键（get 与转码不再自相矛盾）；
+  序列中位 nil 转码改逐位 `[i]=v` 不左移；序列范围内的哈希键转码时以
+  序列部为准（负例覆盖稀疏补齐/未补齐/中位 nil 三态）。
+- **闸门差集可读**：runtime 闸门输出 `pending_unexpected/pending_missing/
+  failures_unexpected/failures_missing` 与独立的 `failures_matches_allowlist`
+  （多重集差，逐条可读）；`wellformed` 增序校验（begin 在 done 之前、done
+  收尾、场景名匹配）。收口 c72705654 时按差集字段改清单，不再手工对表。

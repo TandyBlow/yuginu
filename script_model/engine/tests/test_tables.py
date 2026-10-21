@@ -37,6 +37,19 @@ class TestTableSequence(unittest.TestCase):
         rows = list(native_call("ipairs", [t2])[0].rows())
         self.assertEqual(rows, [[1, 11]])
 
+    def test_sparse_then_fill_stays_consistent(self):
+        # 稀疏写后补齐：同位键以序列部为准，get 与转码不得自相矛盾
+        t = built([(3, 99), (1, 1), (2, 2), (3, 33)])
+        self.assertEqual(t.get(3), 33)
+        self.assertNotIn(3, t.hash_)
+        self.assertEqual(native_call("table.unpack", [t]), [1, 2, 33])
+
+    def test_sparse_without_fill_still_reads(self):
+        t = built([(3, 99), (1, 1), (2, 2)])
+        self.assertEqual(t.get(3), 99)          # 未补齐：稀疏位仍可读
+        rows = list(native_call("ipairs", [t])[0].rows())
+        self.assertEqual(rows, [[1, 1], [2, 2], [3, 99]])  # 同真 Lua
+
     def test_literal_shape_unchanged(self):
         t = built([(1, 5), ("k", 7)])
         self.assertEqual(t.get(1), 5)
@@ -53,6 +66,11 @@ class TestLiveTableTranscode(unittest.TestCase):
         self.assertEqual(self.adapter.lua(t), "{11,22}")
         t2 = built([(1, 11), ("k", 7), (3, 13)])
         self.assertEqual(self.adapter.lua(t2), '{11,["k"]=7,[3]=13}')
+
+    def test_mid_nil_keeps_positions(self):
+        # 序列中位 nil：转码逐位下标，不左移后续元素
+        t = TableValue([11, None, 33], {})
+        self.assertEqual(self.adapter.lua(t), "{[1]=11,[3]=33}")
 
     def test_pending_member_refused(self):
         from script_model.consume.values import PendingValue

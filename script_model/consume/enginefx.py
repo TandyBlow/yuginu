@@ -45,7 +45,7 @@ def card_method(rt, card, x, method, args, site):
     if method == "RegisterEffect":
         eff = args[0] if args else None
         if isinstance(eff, EffectInstance):
-            _register_native(rt, eff, [eff], card, site)
+            _register_native(rt, eff, list(args), card, site)
             via = _via_of(x)
             eff.registrations.append({"via": via, "span": site.span,
                                       "target": _ref(card)})
@@ -94,7 +94,7 @@ def duel_register(rt, x, args, site):
     eff = args[0] if args else None
     if isinstance(eff, EffectInstance):
         target = args[1] if len(args) > 1 else None
-        _register_native(rt, eff, [eff, target], None, site)
+        _register_native(rt, eff, list(args), None, site)
         eff.registrations.append({"via": "Duel.RegisterEffect",
                                   "span": site.span,
                                   "target": _ref(target)})

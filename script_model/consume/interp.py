@@ -58,7 +58,7 @@ class Interp(CallMixin, ControlMixin, ClaimMixin):
 
     def register_instance(self, inst, site):
         if self.adapter:
-            self.adapter.create(inst)
+            self.adapter.create(inst, site)
         inst.path_cond = list(self.path_conditions) or None
         self.instances.append(inst)
         self.emit("create", site, effect=inst.id, origin=inst.origin,

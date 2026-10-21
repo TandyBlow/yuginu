@@ -71,17 +71,31 @@ def runtime_report(corpus):
     got_pending = sorted(pending_key(e) for r in results for e in r["pending"])
     got_failures = sorted(failure_key(f) for r in results
                           for f in r["native_actions_pending"])
+    pending_extra, pending_absent = _diff(got_pending, ALLOWED_PENDING)
+    failures_extra, failures_absent = _diff(got_failures, ALLOWED_FAILURES)
     pending = sum(e["kind"] in ("runtime_pending", "side_effect_pending")
                   for r in results for e in r["pending"])
     counts = dict(Counter(r["status"] for r in results))
     keys_ok = len({(r["path"], r["node_id"]) for r in results}) == len(results) == 76
+    pending_ok = not pending_extra and not pending_absent
+    failures_ok = not failures_extra and not failures_absent
     return {"rows": results, "counts": counts,
             "resolved": dict(resolved), "resolved_total": sum(resolved.values()),
             "requests_passed": dict(resolved) == expected and pending == 0 and keys_ok
             and counts == {"executed_structural": 74, "handler_scope": 2}
-            and got_pending == list(ALLOWED_PENDING)
-            and got_failures == list(ALLOWED_FAILURES),
-            "pending_matches_allowlist": got_pending == list(ALLOWED_PENDING),
+            and pending_ok and failures_ok,
+            "pending_matches_allowlist": pending_ok,
+            "failures_matches_allowlist": failures_ok,
+            "pending_unexpected": pending_extra, "pending_missing": pending_absent,
+            "failures_unexpected": failures_extra,
+            "failures_missing": failures_absent,
             "runtime_requests_pending": pending,
             "native_actions_pending": sum(len(r["native_actions_pending"]) for r in results),
             "input_unchanged": all(r["input_unchanged"] for r in results)}
+
+
+def _diff(got, allowed):
+    """多重集差集：清单外的增量与清单内缺失的条目，逐条可读。"""
+    extra = Counter(got) - Counter(allowed)
+    absent = Counter(allowed) - Counter(got)
+    return sorted(extra.elements()), sorted(absent.elements())

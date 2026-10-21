@@ -27,16 +27,24 @@ def isolated(case, mode, root):
 
 
 def wellformed(result, name):
-    """分支结果须自证完成：错误为空、含场景起止标记与必要字段；
-    两边各自成立才进入差分，否则一律失败（双空比较不得判通过）。"""
+    """分支结果须自证完成：错误为空、含场景起止标记（名称匹配、begin 在
+    done 之前且 done 收尾）与必要字段；双方各自成立才进入差分，否则一律
+    失败（双空比较不得判通过）。"""
     if not isinstance(result, dict) or result.get("errors") != []:
         return ["errors"]
     events = result.get("events")
     if not isinstance(events, list) or not events:
         return ["events"]
-    marks = {(e or {}).get("name"): 1 for e in events if isinstance(e, dict)}
-    if "scenario.begin" not in marks or "scenario.done" not in marks:
+    seq = [(e or {}).get("name") for e in events if isinstance(e, dict)]
+    if "scenario.begin" not in seq or "scenario.done" not in seq:
         return ["scenario_markers"]
+    if seq.index("scenario.begin") > seq.index("scenario.done"):
+        return ["scenario_order"]
+    if seq[-1] != "scenario.done":
+        return ["scenario_done_last"]
+    if not any((e or {}).get("args") and e["args"][0] == name
+               for e in events if (e or {}).get("name") == "scenario.begin"):
+        return ["scenario_name"]
     states, loaded = result.get("states"), result.get("loaded")
     if not isinstance(states, list) or len(states) < 2:
         return ["states"]

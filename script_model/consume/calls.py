@@ -153,7 +153,7 @@ class CallMixin:
             inst = EffectInstance(site, "clone", card=src.card, parent=src)
             inst.path_cond = list(self.path_conditions) or None
             if self.adapter:
-                self.adapter.clone(src, inst)
+                self.adapter.clone(src, inst, site)
             self.emit("clone", site, effect=inst.id, parent=src.id)
             self.instances.append(inst)
             return inst

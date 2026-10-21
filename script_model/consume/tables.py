@@ -21,6 +21,7 @@ class TableValue(Value):
                 self.array[key - 1] = value
         elif (type(key) is int and key == len(self.array) + 1
                 and value is not None):
+            self.hash_.pop(key, None)  # 稀疏期遗留的同位键以序列部为准
             self.array.append(value)  # 逐位追加扩展序列，进 array 部
         else:
             self.hash_[key] = value
