@@ -88,7 +88,8 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(agg["others"], [("script/c3.lua", "e1@regop"),
                                          ("script/c3.lua", "odd_id@x")])
         self.assertEqual(agg["ux_buckets"], {"2": 1, "3-5": 1})
-        md = open(path, encoding="utf-8").read()
+        with open(path, encoding="utf-8") as f:
+            md = f.read()
         self.assertIn("register：3（顶层 1 / 处理函数 2）", md)
         self.assertIn("activate 2", md)
         self.assertIn("other：2", md)

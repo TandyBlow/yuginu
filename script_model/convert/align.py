@@ -18,8 +18,9 @@ from .script import convert_source, sha256_of
 
 SAMPLES = Path(__file__).resolve().parent.parent / "docs" / "format" / "samples"
 ZIP = Path(r"D:/software/MDPro3/Data/script.zip")
-# 与 build.LIB_FILES 同集同序（constant/procedure/utility）：样例与全池的
-# engine_env.libs 必须一致——运行时加载出处清单，非依赖图（convert-spec 裁决）。
+# 与 build 注入的 LibRef 同集同序（build 取 LIB_FILES sorted 后发列——
+# constant/procedure/utility 即 sorted 序）：样例与全池的 engine_env.libs
+# 必须一致——运行时加载出处清单，非依赖图（convert-spec 裁决）。
 _LIBS = ("script/constant.lua", "script/procedure.lua", "script/utility.lua")
 
 

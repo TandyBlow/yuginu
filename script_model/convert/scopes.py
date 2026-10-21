@@ -7,6 +7,7 @@ Name 节点记 _sm_local，expr.cv_expr 据此对全大写蛇形不再转 ConstR
 Lua 静态作用域规则（luaparser 4.2 节点口径）：
 - LocalAssign 目标自下一语句起可见：`local X = X` 右值仍读外层绑定；
 - 参数/循环变量在体/循环体内全程可见；LocalFunction 名递归可见；
+  方法定义（`function T:foo`）体同样覆盖，显式参数+隐式 self 入作用域；
 - 内层块遮蔽同名绑定；块内读到未生效的内层声明按外层绑定解析；
 - Repeat 体 local 对 until 条件可见（Lua 5.x）；FuncLit 体捕获外层局部，
   文件级 local 对其后定义的函数体同样可见（闭包捕获）。
@@ -72,11 +73,13 @@ def _stmt(s, stack, sc):
                 sc[str(t.id)] = True
     elif k == "LocalFunction":
         sc[str(s.name.id)] = True
-    if k in ("Function", "LocalFunction"):
+    if k in ("Function", "LocalFunction", "Method"):
         params, _ = _params(s.args)
         pre = {p: True for p in params}
         if k == "LocalFunction":
             pre[str(s.name.id)] = True   # 递归自见
+        if k == "Method":
+            pre["self"] = True   # 隐式 self（steps 层补参同口径）
         _block(s.body, stack, pre=pre)
     elif k == "Repeat":
         _repeat(s, stack)

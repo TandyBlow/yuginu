@@ -83,6 +83,20 @@ class ScopeMarkTest(unittest.TestCase):
         self.assertNotIn("RETRY", consts)
         self.assertEqual(names.count("RETRY"), 2)   # 声明目标+until 读
 
+    def test_method_body_scope(self):
+        """方法定义体（T:foo）同在作用域机覆盖内：文件级 local 读取与
+        方法内 local 读取均 Name（评审补漏：Method 曾整体不遍历）。"""
+        cs = conv(
+            "local WIN_X=1\n"
+            "function T:foo(a)\n"
+            "\tlocal WIN_Y=2\n"
+            "\tDuel.Win(a, WIN_X+WIN_Y)\n"
+            "end\n")
+        consts, names = _names(to_dict(cs))
+        self.assertEqual(consts, set())
+        self.assertIn("WIN_X", names)
+        self.assertIn("WIN_Y", names)
+
     def test_true_constant_unaffected(self):
         """无本地绑定的全大写名仍 ConstRef（守卫：打标不误伤）。"""
         cs = conv(script(
