@@ -94,3 +94,37 @@ def write_residual(path, derivation):
         writer.writeheader()
         writer.writerows(rows)
     return len(rows)
+
+
+def archive_sources(out, entries):
+    """Copy audit/runtime sources into out/scanner preserving existing frozen archives.
+
+    entries: [(rel_posix, absolute_path)]。已存在的 scanner 文件一概不覆盖——复验不得把
+    增长后的活表写回归档（复核者实测：覆盖后第二次复验必因缺新键而失败）。返回 manifest
+    的 runtime_and_audit_sources 条目，sha256 取归档字节，故跨复验稳定。
+    """
+    import hashlib
+    import shutil
+    sources = []
+    for rel, path in entries:
+        destination = out / 'scanner' / rel
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if not destination.exists():
+            shutil.copyfile(path, destination)
+        digest = hashlib.sha256()
+        with destination.open('rb') as stream:
+            for block in iter(lambda: stream.read(1 << 20), b''):
+                digest.update(block)
+        sources.append({'path': rel, 'sha256': digest.hexdigest(), 'archive': f'scanner/{rel}'})
+    return sources
+
+
+def assert_scanner_matches_previous_manifest(out, sources):
+    """防篡改对照：既有 manifest 已记录的 scanner 来源哈希必须与本次归档一致。"""
+    manifest_path = out / 'manifest.json'
+    if not manifest_path.is_file():
+        return
+    recorded = {x['path']: x['sha256']
+                for x in json.loads(manifest_path.read_text(encoding='utf-8'))['runtime_and_audit_sources']}
+    drifted = [e['path'] for e in sources if e['path'] in recorded and recorded[e['path']] != e['sha256']]
+    assert not drifted, drifted

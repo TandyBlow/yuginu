@@ -1,5 +1,9 @@
 """Round-six table integrity: same-shape tranche continuation."""
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from ..destroy2.closed_set import archive_sources, assert_scanner_matches_previous_manifest
 from ..destroy2.ownership import OWNERSHIP, OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED
 from ..destroy2.reviews116 import REVIEWS
 
@@ -31,6 +35,39 @@ class TestRoundSixTable(unittest.TestCase):
         self.assertFalse(route_cards & set(SKIPPED))
         self.assertFalse(route_cards & set(REVIEWS))
         self.assertFalse(route_cards & set(OWNERSHIP))
+
+
+class TestArchivePreservation(unittest.TestCase):
+    def test_two_consecutive_archives_preserve_frozen_scanner(self):
+        # 复核者场景回归：活表增长后连续两次复验，scanner 冻结归档必须原样保留、哈希不变
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            live = Path(tmp) / 'live'
+            live.mkdir(parents=True)
+            rel_dir = out / 'scanner' / 'tools' / 'x'
+            rel_dir.mkdir(parents=True)
+            (rel_dir / 'ownership.py').write_bytes(b'FROZEN_71_KEYS')
+            (live / 'ownership.py').write_bytes(b'GROWN_103_KEYS')
+            entries = [('tools/x/ownership.py', live / 'ownership.py')]
+            s1 = archive_sources(out, entries)
+            (live / 'ownership.py').write_bytes(b'GROWN_MORE_KEYS')
+            s2 = archive_sources(out, entries)
+            self.assertEqual(s1, s2)
+            self.assertEqual((rel_dir / 'ownership.py').read_bytes(), b'FROZEN_71_KEYS')
+            assert_scanner_matches_previous_manifest(out, s1 + s1)
+
+    def test_assert_scanner_detects_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            live = Path(tmp) / 'live'
+            live.mkdir(parents=True)
+            (live / 'm.py').write_bytes(b'CODE')
+            entries = [('tools/x/m.py', live / 'm.py')]
+            s = archive_sources(out, entries)
+            (out / 'manifest.json').write_text(json.dumps(
+                {'runtime_and_audit_sources': [{'path': 'tools/x/m.py', 'sha256': '0' * 64}]}), encoding='utf-8')
+            with self.assertRaises(AssertionError):
+                assert_scanner_matches_previous_manifest(out, s)
 
 
 if __name__ == '__main__':

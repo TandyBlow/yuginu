@@ -9,7 +9,7 @@ import shutil
 import sys
 import unittest
 from ..common import read_lines, sha, write_json
-from ..destroy2.closed_set import derive, group_mismatches, load_frozen_ownership, write_residual
+from ..destroy2.closed_set import archive_sources, assert_scanner_matches_previous_manifest, derive, group_mismatches, load_frozen_ownership, write_residual
 from ..snapshot import check_frozen
 from ..destroy2.native import DLL_SHA
 from .render import render
@@ -141,7 +141,6 @@ def verify(base, prior, out):
         'DESTROY_closed': False, 'overall_acceptance': 'not_accepted', 'C_final_decisions': 0}
     write_json(out / 'verification.json', checks)
     render(base, prior, out)
-    sources = []
     audit_files = list((root / 'tools/atom_contract').rglob('*.py')) + list((root / 'tools/atom_contract/destroy2').glob('*.lua'))
     runtime_files = {pathlib.Path(m.__file__).resolve() for key, m in sys.modules.copy().items()
                      if key.startswith('script_model.') and getattr(m, '__file__', None)}
@@ -149,11 +148,9 @@ def verify(base, prior, out):
     for path in sorted(set(audit_files) | runtime_files):
         if path.suffix == '.py' and path in audit_files:
             assert len(path.read_text(encoding='utf-8').splitlines()) <= 200, path
-        rel = path.relative_to(root)
-        destination = out / 'scanner' / rel
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(path, destination)
-        sources.append({'path': rel.as_posix(), 'sha256': sha(path), 'archive': destination.relative_to(out).as_posix()})
+    # 归档保留守卫：既有 scanner 文件不覆盖（复验不得写回活表），新文件才落盘
+    sources = archive_sources(out, [(p.relative_to(root).as_posix(), p) for p in sorted(set(audit_files) | runtime_files)])
+    assert_scanner_matches_previous_manifest(out, sources)
     manifest = {'status': 'DESTROY_round5_draft_not_accepted', 'immutable_inputs': inputs,
         'run_dir': str(out), 'runtime_and_audit_sources': sources,
         'commands': ['python -m tools.atom_contract.destroy5 ' + stage + ' --base ' + base.as_posix() +
