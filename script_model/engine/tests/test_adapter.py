@@ -39,16 +39,18 @@ class TestAdapter(unittest.TestCase):
         finally:
             session.close()
 
-    def test_all_47_existing_requests_consumed_without_hiding_other_pending(self):
+    def test_all_listed_requests_consumed_without_hiding_other_pending(self):
         result = runtime_report(self.corpus)
-        self.assertEqual(result["resolved_total"], 47)
+        self.assertEqual(result["resolved_total"], 48)
         self.assertTrue(result["requests_passed"])
         self.assertTrue(result["input_unchanged"])
         self.assertEqual(result["runtime_requests_pending"], 0)
         self.assertEqual(result["counts"], {"executed_structural": 74, "handler_scope": 2})
-        self.assertEqual(result["native_actions_pending"], 1)
+        self.assertEqual(result["native_actions_pending"], 0)
+        self.assertEqual(result["failures_unexpected"], [])
+        self.assertEqual(result["failures_missing"], [])
         other = next(r for r in result["rows"] if r["path"] == "script/c72705654.lua")
-        self.assertEqual(other["native_actions_pending"][0]["note"], "SetCode")
+        self.assertEqual(other["native_actions_pending"], [])
 
     def test_duel_register_intercepts_pending_effect(self):
         # 缺口1负例：native_pending 效果经卡侧或 Duel 注册都不得直呼原生
@@ -120,6 +122,44 @@ class TestAdapter(unittest.TestCase):
                              "RegisterEffect")
         finally:
             session.close()
+
+    def test_c72705654_merged_delayed_event_lands(self):
+        # 收口验收：helper 整调用原生执行并回填 custom_code，
+        # SetCode@33 与注册@41 实际落地原生；跨会话确定性
+        reg = LibRegistry(self.corpus.document,
+                          self.corpus.baseline["libs_sha256"])
+        codes = []
+        for _ in range(2):
+            session = Session(self.corpus, 72705654)
+            try:
+                adapter = Adapter(session)
+                pre = session.observations()
+                it = Interp(self.corpus.document("script/c72705654.lua"),
+                            reg, adapter=adapter).run()
+                self.assertIsNone(it.halted)
+                kinds = ("runtime_pending", "side_effect_pending",
+                         "helper_pending", "native_action_pending",
+                         "native_register_pending")
+                self.assertEqual(
+                    [e for e in it.events if e["kind"] in kinds], [])
+                self.assertEqual(adapter.failures, [])
+                self.assertIn("helper:RegisterMergedDelayedEvent_ToSingleCard",
+                              [r["note"] for r in adapter.resolved])
+                e3 = next(i for i in it.instances if i.site.var == "e3")
+                code = e3.effective("SetCode")
+                self.assertIsInstance(code, int)
+                obs = session.observations()[len(pre):]
+                sets = [o for o in obs if o["name"] == "Effect.SetCode"
+                        and o["args"][0].get("ref") == e3.native_id]
+                self.assertEqual(len(sets), 1)
+                self.assertEqual(sets[0]["args"][1], code)  # 落地原生
+                regs = [o for o in obs if o["name"] == "Card.RegisterEffect"
+                        and o["args"][0].get("ref") == session.card["ref"]]
+                self.assertGreaterEqual(len(regs), 3)  # e0/e1/e2/e3 卡侧注册
+                codes.append(code)
+            finally:
+                session.close()
+        self.assertEqual(codes[0], codes[1])  # fresh duel 下确定性
 
     def test_codelist_written_by_engine_not_assumed(self):
         session = Session(self.corpus, 49721684)

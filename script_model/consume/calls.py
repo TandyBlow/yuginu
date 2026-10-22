@@ -130,9 +130,12 @@ class CallMixin:
         self.emit("helper_call", site, helper=entry.name, args=plain(args),
                   definition=plain(entry))
         if entry.name in DEFERRED and entry.definition is not None:
-            if self.adapter and self.adapter.helper(entry, args, site):
-                self.emit("side_effect_executed", site, helper=entry.name, args=plain(args))
-                return []
+            got = self.adapter.helper(entry, args, site) if self.adapter \
+                else None
+            if got is not None:
+                self.emit("side_effect_executed", site, helper=entry.name,
+                          args=plain(args), values=plain(got))
+                return got
             self.emit("side_effect_pending", site, helper=entry.name,
                       definition=plain(entry), args=plain(args),
                       reason="engine_state_required")

@@ -90,7 +90,7 @@ class TestPendingAllowlist(unittest.TestCase):
         self.assertNotEqual(sorted(got), list(ALLOWED_PENDING))
 
     def test_missing_allowlisted_pending_rejected(self):
-        got = [e for e in ALLOWED_PENDING if e[2] != 33]
+        got = [e for e in ALLOWED_PENDING if e[2] != 18]
         self.assertNotEqual(sorted(got), list(ALLOWED_PENDING))
 
     def test_diff_reports_extra_and_missing(self):
@@ -106,12 +106,13 @@ class TestPendingAllowlist(unittest.TestCase):
         self.assertEqual(f_absent, [])
 
     def test_failure_allowlist_shape(self):
-        self.assertEqual(ALLOWED_FAILURES, (("SetCode", 33),))
+        # c72705654 收口后允许清单为空：任何原生失败都是闸门失败
+        self.assertEqual(ALLOWED_FAILURES, ())
         self.assertEqual(failure_key({"note": "SetCode",
                                       "site": {"span": 33}}), ("SetCode", 33))
-        self.assertNotEqual((failure_key({"note": "SetCode",
-                                          "site": {"span": 34}}),),
-                            list(ALLOWED_FAILURES))
+        extra, absent = _diff([("SetCode", 33)], ALLOWED_FAILURES)
+        self.assertEqual(extra, [("SetCode", 33)])
+        self.assertEqual(absent, [])
 
 
 if __name__ == "__main__":

@@ -65,11 +65,12 @@ DLL 直接取自版本清单中的本机 MDPro3 安装。C ABI 参考维护者�
 从 V2 编译的函数定义并抑制自动 initial_effect，再由 Python 的 V2 步骤执行器唯一负责装配，
 避免双重创建/注册。创建、Clone、Set* 和注册映射为真实引擎对象；函数参数与捕获环境从 V2 生成。
 
-原 76 条清单执行中列明的需求共 47 次：
+原 76 条清单执行中列明的需求共 48 次：
 
 | 请求 | 次数 |
 | --- | ---: |
 | AddCodeList | 16 |
+| RegisterMergedDelayedEvent_ToSingleCard | 1 |
 | Duel.AddCustomActivityCounter | 7 |
 | Card.GetOriginalType | 2 |
 | Card.GetLink | 3 |
@@ -80,8 +81,8 @@ DLL 直接取自版本清单中的本机 MDPro3 安装。C ABI 参考维护者�
 测试回读 card_code_list 三个条目，未按 helper 名预填成功；同一 GetLP 节点在修改真实 LP 后
 分别取得 7100/7200，验证不复用上下文旧值。缺原生身份或待求值实参仍保留待实现。
 
-清单外尚有 `c72705654` 中的 SetCode 依赖未实现的 `RegisterMergedDelayedEvent_ToSingleCard`；
-该原生动作及其注册单独标记 pending，不给引擎提交默认 Code 效果。其他未支持 helper 原样留账。
+~~清单外尚有 `c72705654` 中的 SetCode 依赖未实现的 `RegisterMergedDelayedEvent_ToSingleCard`~~
+（已收口，见下节）。其他未支持 helper 原样留账。
 live 清单仍为 74 个载入期结构创建点与 2 个 handler_scope；不是“76 张卡所有操作均可由 Python 执行”。
 Python 后端当前只放行列明的非协程调用；需要玩家输入/挂起的 handler 行为由上述 V2 原生编译后端验证。
 
@@ -111,6 +112,22 @@ Python 后端当前只放行列明的非协程调用；需要玩家输入/挂起
    允许）（test_backends）。
 
 上述负例为后续回归项；本节不改变上文场景范围申明。
+
+## c72705654 收口（merged delayed event helper 落地）
+
+`Auxiliary.RegisterMergedDelayedEvent_ToSingleCard` 进入 DEFERRED 清单：
+live 模式整调用原生执行（同 AddCodeList 路径），**返回值回填卡侧绑定**——
+`custom_code = aux.RegisterMergedDelayedEvent_ToSingleCard(c, id, EVENT_SPSUMMON_SUCCESS)`
+取得引擎真实分配的合并事件码（本次 270231158，跨 fresh 会话确定性相等），
+随后 `e3:SetCode(custom_code)`（span 33）与 `c:RegisterEffect(e3)`（span 41）
+实际落地原生，不再拦截留账。结构模式（无 adapter）该调用仍为
+side_effect_pending 完整留账，不猜返回码。
+
+闸门清单相应收窄：允许保留的 pending 由 15 条降至 12 条（c99176254 的
+`RegisterMergedDelayedEvent` 仍在），原生失败允许清单清空（任何原生失败即
+闸门失败）；列明请求 47→48 次。gated 验收：三条 pending 与一条 failure
+全部消失、SetCode 实参等于引擎返回码、卡侧注册保持落地、跨会话码相等
+（test_adapter.test_c72705654_merged_delayed_event_lands）。
 
 ### 加固轮复核补丁（2026-10-21 第二轮）
 

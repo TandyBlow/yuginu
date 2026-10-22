@@ -34452,47 +34452,21 @@
         "detail": "结构装配已执行（快照/绑定见 trace）",
         "trace": "#162 [create@1500 set_action@1501 set_action@1502 set_action@1503 register@1504] reg=['c:RegisterEffect']",
         "input_unchanged": true,
-        "resolved": [],
-        "native_actions_pending": [
+        "resolved": [
           {
-            "note": "SetCode",
-            "effect": "#165",
-            "reason": "argument is pending",
+            "note": "helper:RegisterMergedDelayedEvent_ToSingleCard",
             "site": {
               "path": "script/c72705654.lua",
               "fn": "s.initial_effect",
-              "span": 33
-            }
+              "span": 29
+            },
+            "result": [
+              270231158
+            ]
           }
         ],
-        "pending": [
-          {
-            "seq": 56,
-            "kind": "helper_pending",
-            "path": "script/c72705654.lua",
-            "fn": "s.initial_effect",
-            "span": 29,
-            "helper": "RegisterMergedDelayedEvent_ToSingleCard",
-            "definition_line": 1635
-          },
-          {
-            "seq": 64,
-            "kind": "native_action_pending",
-            "path": "script/c72705654.lua",
-            "fn": "s.initial_effect",
-            "span": 33,
-            "effect": "#165",
-            "method": "SetCode"
-          },
-          {
-            "seq": 81,
-            "kind": "native_register_pending",
-            "path": "script/c72705654.lua",
-            "fn": "s.initial_effect",
-            "span": 41,
-            "effect": "#165"
-          }
-        ],
+        "native_actions_pending": [],
+        "pending": [],
         "native_events": [
           {
             "name": "Effect.CreateEffect",
@@ -34809,23 +34783,23 @@
             ]
           },
           {
-            "name": "Effect.SetDescription",
-            "args": [
-              {
-                "kind": "effect",
-                "ref": 5
-              },
-              1163290466
-            ]
-          },
-          {
             "name": "Effect.SetType",
             "args": [
               {
                 "kind": "effect",
                 "ref": 5
               },
-              130
+              2050
+            ]
+          },
+          {
+            "name": "Effect.SetCode",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 5
+              },
+              1102
             ]
           },
           {
@@ -34835,7 +34809,7 @@
                 "kind": "effect",
                 "ref": 5
               },
-              65552
+              1280
             ]
           },
           {
@@ -34845,18 +34819,18 @@
                 "kind": "effect",
                 "ref": 5
               },
-              18
+              255
             ]
           },
           {
-            "name": "Effect.SetCountLimit",
+            "name": "Effect.SetLabel",
             "args": [
               {
                 "kind": "effect",
                 "ref": 5
               },
-              1,
-              72705656
+              270231158,
+              1102
             ]
           },
           {
@@ -34867,32 +34841,8 @@
                 "ref": 5
               },
               {
-                "kind": "effect",
-                "ref": 2
-              }
-            ]
-          },
-          {
-            "name": "Effect.SetCondition",
-            "args": [
-              {
-                "kind": "effect",
-                "ref": 5
-              },
-              {
-                "kind": "function"
-              }
-            ]
-          },
-          {
-            "name": "Effect.SetTarget",
-            "args": [
-              {
-                "kind": "effect",
-                "ref": 5
-              },
-              {
-                "kind": "function"
+                "kind": "group",
+                "ref": 6
               }
             ]
           },
@@ -34905,6 +34855,356 @@
               },
               {
                 "kind": "function"
+              }
+            ]
+          },
+          {
+            "name": "Card.RegisterEffect",
+            "args": [
+              {
+                "kind": "card",
+                "ref": 1,
+                "code": 72705654
+              },
+              {
+                "kind": "effect",
+                "ref": 5
+              }
+            ]
+          },
+          {
+            "name": "Effect.Clone",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 5
+              },
+              {
+                "kind": "effect",
+                "ref": 7
+              }
+            ]
+          },
+          {
+            "name": "Effect.SetCode",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 7
+              },
+              1026
+            ]
+          },
+          {
+            "name": "Effect.SetOperation",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 7
+              },
+              {
+                "kind": "function"
+              }
+            ]
+          },
+          {
+            "name": "Card.RegisterEffect",
+            "args": [
+              {
+                "kind": "card",
+                "ref": 1,
+                "code": 72705654
+              },
+              {
+                "kind": "effect",
+                "ref": 7
+              }
+            ]
+          },
+          {
+            "name": "Effect.CreateEffect",
+            "args": [
+              {
+                "kind": "card",
+                "ref": 1,
+                "code": 72705654
+              },
+              {
+                "kind": "effect",
+                "ref": 8
+              }
+            ]
+          },
+          {
+            "name": "Effect.SetType",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 8
+              },
+              2049
+            ]
+          },
+          {
+            "name": "Effect.SetProperty",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 8
+              },
+              1280
+            ]
+          },
+          {
+            "name": "Effect.SetCode",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 8
+              },
+              1030
+            ]
+          },
+          {
+            "name": "Effect.SetLabel",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 8
+              },
+              270231158
+            ]
+          },
+          {
+            "name": "Effect.SetLabelObject",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 8
+              },
+              {
+                "kind": "group",
+                "ref": 6
+              }
+            ]
+          },
+          {
+            "name": "Effect.SetOperation",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 8
+              },
+              {
+                "kind": "function"
+              }
+            ]
+          },
+          {
+            "name": "Card.RegisterEffect",
+            "args": [
+              {
+                "kind": "card",
+                "ref": 1,
+                "code": 72705654
+              },
+              {
+                "kind": "effect",
+                "ref": 8
+              }
+            ]
+          },
+          {
+            "name": "Effect.CreateEffect",
+            "args": [
+              {
+                "kind": "card",
+                "ref": 1,
+                "code": 72705654
+              },
+              {
+                "kind": "effect",
+                "ref": 9
+              }
+            ]
+          },
+          {
+            "name": "Effect.SetType",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 9
+              },
+              2050
+            ]
+          },
+          {
+            "name": "Effect.SetCode",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 9
+              },
+              1026
+            ]
+          },
+          {
+            "name": "Effect.SetOperation",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 9
+              },
+              {
+                "kind": "function"
+              }
+            ]
+          },
+          {
+            "name": "Duel.RegisterEffect",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 9
+              },
+              0
+            ]
+          },
+          {
+            "name": "Effect.CreateEffect",
+            "args": [
+              {
+                "kind": "card",
+                "ref": 1,
+                "code": 72705654
+              },
+              {
+                "kind": "effect",
+                "ref": 10
+              }
+            ]
+          },
+          {
+            "name": "Effect.SetDescription",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 10
+              },
+              1163290466
+            ]
+          },
+          {
+            "name": "Effect.SetType",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 10
+              },
+              130
+            ]
+          },
+          {
+            "name": "Effect.SetCode",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 10
+              },
+              270231158
+            ]
+          },
+          {
+            "name": "Effect.SetProperty",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 10
+              },
+              65552
+            ]
+          },
+          {
+            "name": "Effect.SetRange",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 10
+              },
+              18
+            ]
+          },
+          {
+            "name": "Effect.SetCountLimit",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 10
+              },
+              1,
+              72705656
+            ]
+          },
+          {
+            "name": "Effect.SetLabelObject",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 10
+              },
+              {
+                "kind": "effect",
+                "ref": 2
+              }
+            ]
+          },
+          {
+            "name": "Effect.SetCondition",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 10
+              },
+              {
+                "kind": "function"
+              }
+            ]
+          },
+          {
+            "name": "Effect.SetTarget",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 10
+              },
+              {
+                "kind": "function"
+              }
+            ]
+          },
+          {
+            "name": "Effect.SetOperation",
+            "args": [
+              {
+                "kind": "effect",
+                "ref": 10
+              },
+              {
+                "kind": "function"
+              }
+            ]
+          },
+          {
+            "name": "Card.RegisterEffect",
+            "args": [
+              {
+                "kind": "card",
+                "ref": 1,
+                "code": 72705654
+              },
+              {
+                "kind": "effect",
+                "ref": 10
               }
             ]
           }
@@ -42089,9 +42389,10 @@
       "engine_call:Duel.AddCustomActivityCounter": 7,
       "card_method:GetLink": 3,
       "card_method:EnableReviveLimit": 18,
-      "card_method:SetSPSummonOnce": 1
+      "card_method:SetSPSummonOnce": 1,
+      "helper:RegisterMergedDelayedEvent_ToSingleCard": 1
     },
-    "resolved_total": 47,
+    "resolved_total": 48,
     "requests_passed": true,
     "pending_matches_allowlist": true,
     "failures_matches_allowlist": true,
@@ -42100,7 +42401,7 @@
     "failures_unexpected": [],
     "failures_missing": [],
     "runtime_requests_pending": 0,
-    "native_actions_pending": 1,
+    "native_actions_pending": 0,
     "input_unchanged": true
   },
   "mutation": {

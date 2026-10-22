@@ -26,8 +26,9 @@ SUPPORTED = {
     "EquipSpellTarget", "EquipSpellOperation", "BecomeOriginalCode",
     "EnableChangeCode", "FilterBoolFunction", "TargetBoolFunction", "Stringid",
 }
-# 依赖引擎的副作用作为完整调用留账，不猜 IsStatus 或执行初始化语句。
-DEFERRED = {"AddCodeList"}
+# 依赖引擎的副作用作为完整调用留账，不猜 IsStatus 或执行初始化语句；
+# live 模式整调用原生执行，返回值回填卡侧绑定（c72705654 收口）。
+DEFERRED = {"AddCodeList", "RegisterMergedDelayedEvent_ToSingleCard"}
 
 
 class HelperEntry:

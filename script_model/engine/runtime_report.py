@@ -10,6 +10,9 @@ from .session import Session
 
 # 允许保留的 pending（kind, path, span, method/helper）与原生失败
 # （note, span）按位置声明；任何增量或位移都使闸门失败（回归项）。
+# c72705654 的 merged delayed event 已收口（helper 整调用原生执行，
+# SetCode/注册实际落地），原 helper@29/SetCode@33/register@41 与
+# SetCode 失败四条自清单移除。
 ALLOWED_PENDING = tuple(sorted(
     [("helper_pending", f"script/{p}", s, h) for p, s, h in [
         ("c26913989.lua", 5, "AddSetNameMonsterList"),
@@ -19,15 +22,12 @@ ALLOWED_PENDING = tuple(sorted(
         ("c5088741.lua", 5, "AddXyzProcedure"),
         ("c66787942.lua", 8, "NonTuner"),
         ("c66787942.lua", 8, "AddSynchroProcedure"),
-        ("c72705654.lua", 29, "RegisterMergedDelayedEvent_ToSingleCard"),
         ("c78512663.lua", 5, "AddFusionProcCode3"),
         ("c78512663.lua", 6, "ContactFusionSendToDeck"),
         ("c78512663.lua", 6, "AddContactFusionProcedure"),
         ("c84388461.lua", 4, "EnablePendulumAttribute"),
-        ("c99176254.lua", 18, "RegisterMergedDelayedEvent")]]
-    + [("native_action_pending", "script/c72705654.lua", 33, "SetCode"),
-       ("native_register_pending", "script/c72705654.lua", 41, "")]))
-ALLOWED_FAILURES = (("SetCode", 33),)
+        ("c99176254.lua", 18, "RegisterMergedDelayedEvent")]]))
+ALLOWED_FAILURES = tuple()
 
 
 def pending_key(e):
@@ -67,7 +67,8 @@ def runtime_report(corpus):
             session.close()
     expected = {"card_method:EnableReviveLimit": 18, "helper:AddCodeList": 16,
                 "engine_call:Duel.AddCustomActivityCounter": 7, "card_method:GetLink": 3,
-                "card_method:GetOriginalType": 2, "card_method:SetSPSummonOnce": 1}
+                "card_method:GetOriginalType": 2, "card_method:SetSPSummonOnce": 1,
+                "helper:RegisterMergedDelayedEvent_ToSingleCard": 1}
     got_pending = sorted(pending_key(e) for r in results for e in r["pending"])
     got_failures = sorted(failure_key(f) for r in results
                           for f in r["native_actions_pending"])

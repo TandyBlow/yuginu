@@ -93,16 +93,17 @@ class Adapter:
         return True, result[0] if result else None
 
     def helper(self, entry, args, site):
-        if entry.name != "AddCodeList":
-            return False
+        """DEFERRED helper 整调用原生执行；成功返回结果值列表供绑定回填，
+        失败返回 None 走留账路径。"""
         try:
-            self.invoke(entry.key, args)
+            result = self.invoke(entry.key, args)
         except Unavailable as exc:
             self.failures.append({"note": f"helper:{entry.name}",
                                   "reason": str(exc), "site": site.to_json()})
-            return False
-        self.resolved.append({"note": "helper:AddCodeList", "site": site.to_json(), "result": []})
-        return True
+            return None
+        self.resolved.append({"note": f"helper:{entry.name}",
+                              "site": site.to_json(), "result": result})
+        return result
 
     def create(self, inst, site=None):
         name, args = ("Effect.GlobalEffect", []) if inst.origin == "global_effect" else ("Effect.CreateEffect", [inst.card])
