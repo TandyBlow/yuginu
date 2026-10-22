@@ -37,12 +37,12 @@ def _extract_atoms_a(atoms, text, card, is_negate, condition_text='', _original_
     if not m and not is_negate:
         if re.search(r'抽.{0,15}数目.{0,5}卡', text):
             scopes = extract_scope(text, card)
-            atoms.append(AtomEffect(type='DRAW_PURE', base_value=2.5, quantity=3, scopes_groups=scopes))
-    # A2b. 抽卡数量参照型
-    if not m and not is_negate:
+            atoms.append(AtomEffect(type='DRAW_PURE', base_value=2.5 * 3, quantity=3, scopes_groups=scopes))
+    # A2b. 抽卡数量参照型（A2 已发 DRAW_PURE 则跳过——两兜底对同一文本双发会重复计分，搅乱作战）
+    if not m and not is_negate and not any(a.type == 'DRAW_PURE' for a in atoms):
         if re.search(r'抽出[^。]{0,60}(?:数量|数目)', text):
             scopes = extract_scope(text, card)
-            atoms.append(AtomEffect(type='DRAW_PURE', base_value=2.5, quantity=2, scopes_groups=scopes))
+            atoms.append(AtomEffect(type='DRAW_PURE', base_value=2.5 * 2, quantity=2, scopes_groups=scopes))
     # A3. 抽卡阶段通常抽卡修改
     if not m and not is_negate:
         m2 = re.search(r'抽卡阶段的?通常抽卡变[成]?(\d+)张', text)
@@ -50,7 +50,7 @@ def _extract_atoms_a(atoms, text, card, is_negate, condition_text='', _original_
             extra_qty = int(m2.group(1)) - 1
             if extra_qty > 0:
                 scopes = extract_scope(text, card)
-                atoms.append(AtomEffect(type='DRAW_PER_TURN', base_value=2.5, quantity=extra_qty, scopes_groups=scopes))
+                atoms.append(AtomEffect(type='DRAW_PER_TURN', base_value=2.5 * extra_qty, quantity=extra_qty, scopes_groups=scopes))
 
 
 def _extract_atoms_b(atoms, text, card, is_negate, condition_text='', _original_text='', _anaphoric_pos=-1):

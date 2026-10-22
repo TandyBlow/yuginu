@@ -156,7 +156,7 @@ def _extract_ss_nonformal(atoms: list[AtomEffect], text: str, card,
                   re.search(r'レベル[\s:]*?(\d+)', text)
         if level_m:
             token_level = int(level_m.group(1))
-        atoms.append(AtomEffect(type="SS_TOKEN", base_value=token_value, quantity=qty,
+        atoms.append(AtomEffect(type="SS_TOKEN", base_value=token_value * qty, quantity=qty,
                                 scopes_groups=scopes, target_owner=target_owner,
                                 token_level=token_level))
 

@@ -170,7 +170,8 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
     elif '送去墓地' in text and re.search(r'场上\s*\d+\s*张', text) and '破坏' not in text:
         qty_m = re.search(r'场上\s*(\d+)\s*张', text)
         qty = int(qty_m.group(1)) if qty_m else 1
-        atoms.append(AtomEffect(type="SEND_TO_GY", base_value=2.0, quantity=qty))
+        # 解析出的具体数量折进 base（占位型"全部→3"上方分支保持扁平，P48 口径）
+        atoms.append(AtomEffect(type="SEND_TO_GY", base_value=2.0 * qty, quantity=qty))
     # P??-FIX: 自身送去墓地——"这张卡送去墓地"作为效果动作（非cost）
     # 通过"才能发动"分割后，"这张卡送去墓地"是效果执行部分，
     # 卡片从场上主动送入墓地以完成效果流程（如时间跳跃类效果）。
