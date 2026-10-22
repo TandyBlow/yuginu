@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 from . import fx
-from .fx import call, field, name
+from .fx import call, const, field, lit, name
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.abspath(os.path.join(_HERE, "..", "..", ".."))
@@ -186,6 +186,40 @@ class TestL15CaptureIsolation(unittest.TestCase):
             self.assertEqual(e2.handler_map()["operation"].name, "s.f2")
         finally:
             H.SUPPORTED = saved
+
+
+class TestDeferredReturnPending(unittest.TestCase):
+    def test_deferred_without_adapter_yields_pending_not_nil(self):
+        # 结构模式：DEFERRED helper 未执行，返回待求值而非确定的 nil，
+        # 下游 SetCode 槽位保持 pending（P2 复核负例）
+        from script_model.consume.helpers import LibRegistry
+        from script_model.consume.values import PendingValue
+        util = {"node": "CardScript", "format_version": "2.0", "kind": "lib",
+                "source": {"node": "SourceRef", "path": "script/utility.lua",
+                           "sha256": "cc" * 32, "zip_sha256": "cc" * 32},
+                "functions": {"Auxiliary.RegisterMergedDelayedEvent_ToSingleCard":
+                              fx.fndef(["c", "code", "events"],
+                                       {"node": "ReturnStep",
+                                        "values": [lit(0)]})},
+                "effects": [], "status": "complete", "unexplained_ids": []}
+        reg = LibRegistry(loader=lambda p: util
+                          if p == "script/utility.lua" else None)
+        d = fx.script(10000033, {"s.initial_effect": fx.init_fn(
+            fx.local_(["custom_code"],
+                      [call(field(name("aux"),
+                                  "RegisterMergedDelayedEvent_ToSingleCard"),
+                            name("c"), lit(72705654),
+                            const("EVENT_SPSUMMON_SUCCESS"))]),
+            fx.local_(["e3"], [fx.create()]),
+            fx.callstep(fx.invoke(name("e3"), "SetCode",
+                                  name("custom_code"))),
+        )}, [])
+        it = fx.run(d, reg)
+        e3 = fx.instance_by_var(it, "e3")
+        self.assertIsInstance(e3.effective("SetCode"), PendingValue)
+        self.assertIn("side_effect_pending",
+                      [e["kind"] for e in it.events])
+        self.assertNotIn("helper_pending", [e["kind"] for e in it.events])
 
 
 if __name__ == "__main__":

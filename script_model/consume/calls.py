@@ -139,7 +139,9 @@ class CallMixin:
             self.emit("side_effect_pending", site, helper=entry.name,
                       definition=plain(entry), args=plain(args),
                       reason="engine_state_required")
-            return []
+            # 未执行≠确定 nil：返回待求值，下游 SetCode/注册继续拦截
+            return [PendingValue({"node": "Name", "id": f"aux.{entry.name}"},
+                                 site, "deferred_helper_not_executed")]
         if not entry.supported:
             self.emit("helper_pending", site, helper=entry.name,
                       definition_line=entry.definition_line)

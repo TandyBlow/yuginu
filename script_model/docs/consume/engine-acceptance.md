@@ -126,8 +126,17 @@ side_effect_pending 完整留账，不猜返回码。
 闸门清单相应收窄：允许保留的 pending 由 15 条降至 12 条（c99176254 的
 `RegisterMergedDelayedEvent` 仍在），原生失败允许清单清空（任何原生失败即
 闸门失败）；列明请求 47→48 次。gated 验收：三条 pending 与一条 failure
-全部消失、SetCode 实参等于引擎返回码、卡侧注册保持落地、跨会话码相等
+全部消失、SetCode 实参等于引擎返回码、卡侧注册保持落地（按接收卡+实例身份
+精确断言一次）、跨会话码相等
 （test_adapter.test_c72705654_merged_delayed_event_lands）。
+
+**失败路径语义**（复核补）：DEFERRED helper 未执行（结构模式）或执行不可用
+（live 注入 Unavailable）时返回**待求值**而非确定的 nil——下游
+`SetCode(custom_code)` 与注册继续被拦截（native_action_pending /
+native_register_pending，效果标 native_pending），不向引擎提交
+`SetCode(nil)`（复核曾实测该路径落了 Code=0）。负例两条：结构模式槽位保持
+PendingValue（test_l）；live 失败注入后 e3 无任何 SetCode/注册落地原生
+（test_adapter）。收口测试同步锁定 e3 注册事件按接收卡+native_id 恰一次。
 
 ### 加固轮复核补丁（2026-10-21 第二轮）
 

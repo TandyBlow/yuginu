@@ -2,6 +2,7 @@
 import unittest
 
 from .test_native import AVAILABLE
+from script_model.engine.adapter import Unavailable
 from script_model.engine.corpus import Corpus
 from script_model.engine.session import Session
 from script_model.engine.adapter import Adapter
@@ -156,10 +157,53 @@ class TestAdapter(unittest.TestCase):
                 regs = [o for o in obs if o["name"] == "Card.RegisterEffect"
                         and o["args"][0].get("ref") == session.card["ref"]]
                 self.assertGreaterEqual(len(regs), 3)  # e0/e1/e2/e3 卡侧注册
+                # 精确锁：e3 的注册必须按接收卡+实例身份落地一次
+                regs_e3 = [o for o in regs
+                           if o["args"][1].get("ref") == e3.native_id]
+                self.assertEqual(len(regs_e3), 1)
                 codes.append(code)
             finally:
                 session.close()
         self.assertEqual(codes[0], codes[1])  # fresh duel 下确定性
+
+    def test_deferred_helper_failure_keeps_interception(self):
+        # P2 负例：helper 失败后返回待求值而非确定 nil——
+        # SetCode 与注册继续被拦截，不向引擎提交 SetCode(nil)
+        session = Session(self.corpus, 72705654)
+        try:
+            adapter = Adapter(session)
+            reg = LibRegistry(self.corpus.document,
+                              self.corpus.baseline["libs_sha256"])
+            orig_eval = session.eval
+
+            def failing_eval(body):
+                if "RegisterMergedDelayedEvent_ToSingleCard" in body:
+                    raise Unavailable("injected")
+                return orig_eval(body)
+
+            session.eval = failing_eval
+            pre = session.observations()
+            it = Interp(self.corpus.document("script/c72705654.lua"),
+                        reg, adapter=adapter).run()
+            self.assertIsNone(it.halted)
+            self.assertIn("helper:RegisterMergedDelayedEvent_ToSingleCard",
+                          [f["note"] for f in adapter.failures])
+            e3 = next(i for i in it.instances if i.site.var == "e3")
+            self.assertTrue(getattr(e3, "native_pending", False))
+            kinds = [e["kind"] for e in it.events]
+            self.assertIn("native_action_pending", kinds)
+            self.assertIn("native_register_pending", kinds)
+            from script_model.consume.values import PendingValue
+            self.assertIsInstance(e3.effective("SetCode"), PendingValue)
+            obs = session.observations()[len(pre):]
+            self.assertFalse(  # SetCode(nil) 未落原生
+                any(o["name"] == "Effect.SetCode"
+                    and o["args"][0].get("ref") == e3.native_id for o in obs))
+            self.assertFalse(  # e3 注册未落原生
+                any(o["name"] == "Card.RegisterEffect"
+                    and o["args"][1].get("ref") == e3.native_id for o in obs))
+        finally:
+            session.close()
 
     def test_codelist_written_by_engine_not_assumed(self):
         session = Session(self.corpus, 49721684)
