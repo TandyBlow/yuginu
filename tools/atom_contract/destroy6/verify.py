@@ -9,9 +9,9 @@ import shutil
 import sys
 import unittest
 from ..common import read_lines, sha, write_json
+from ..destroy2.closed_set import derive, group_mismatches, load_frozen_ownership, write_residual
 from ..snapshot import check_frozen
 from ..destroy2.native import DLL_SHA
-from ..destroy2.ownership import OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED
 from .render import render
 
 STABLE = ['assembly.jsonl.gz', 'native-results.json', 'main-cause-resolutions.json',
@@ -47,6 +47,8 @@ def verify(base, prior, out):
                and sha(root / r['path']) != r['sha256']]
     assert not changed, changed
     assert sha(out / 'inputs/ocgcore.dll') == DLL_SHA
+    # 本轮冻结表：归档 scanner 优先（活表后续轮次增长不影响旧轮复验）
+    OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED = load_frozen_ownership(out)
     write_json(out / 'baseline.json', {'immutable_inputs': inputs, 'native_dll_sha256': DLL_SHA,
         'production_changes': changed, 'python': platform.python_version()})
     before_resolution = sha(out / 'main-cause-resolutions.json')
@@ -62,10 +64,9 @@ def verify(base, prior, out):
     assembly = list(read_lines(out / 'assembly.jsonl.gz'))
     assert len(assembly) == len({r['card_id'] for r in assembly}) == 3251
     assert all(r['status'] == 'observed' and not r['operations_executed'] and not r['exception'] and not r['errors'] for r in assembly)
-    from ..destroy2.closed_set import derive, group_mismatches, write_residual
     bindings, fields = read_csv(out / 'bindings.csv'), read_csv(out / 'field-proofs.csv')
     owned = [b for b in bindings if b['binding_method'] == 'manual_ownership_correspondence']
-    # 期望值按本轮定稿字面量钉死，与后续轮次增长的活表解耦：destroy-05 = 106 路由 / 71 卡
+    # 期望值按本轮定稿字面量钉死，与后续轮次增长的活表解耦：destroy-06 = 138 路由 / 87 卡
     expected_cards = { '10266279', '10669138', '10875327', '11232355', '12289247', '12670770', '13331639', '14553285',
          '14756848', '14934922', '15308295', '1580833', '16313112', '17151328', '17473466', '1764972',
          '17760003', '18621798', '18634367', '18897163', '19025379', '1953925', '19688343', '20281581',
@@ -98,7 +99,7 @@ def verify(base, prior, out):
         assert ledger_meta[key] == OWNERSHIP_ROUTE_META[key], (key, ledger_meta[key], OWNERSHIP_ROUTE_META[key])
     assert not expected_cards & {str(cid) for cid in SKIPPED}
     # 封闭集完备性：population = bound ∪ skipped ∪ residual；同形（恰 2 路由×恰 2 组）残余定稿 54 张
-    derivation = derive(out / 'bindings.csv', out / 'differences.csv')
+    derivation = derive(out / 'bindings.csv', out / 'differences.csv', skipped=SKIPPED)
     pop_keys = {(r['card_id'], r['fact_id']) for r in derivation['population']}
     covered = bound_keys | {(int(r['card_id']), r['fact_id']) for r in derivation['skipped']} \
         | {(r['card_id'], r['fact_id']) for r in derivation['residual']}
@@ -163,13 +164,14 @@ def verify(base, prior, out):
                      ' --prior ' + prior.as_posix() + ' --out ' + out.as_posix()
                      for stage in ['native', 'assembly', 'audit', 'implicit', 'verify']],
         'repeat_method': 'native/assembly/audit/implicit stages repeated with --out run_dir/repeat; identical DLL copy; see determinism.json',
-        'scope': 'Round-two ledgers plus card-level and fact-level manual ownership bindings (35 + 71 routes) and 9 recorded skips',
+        'scope': 'Round-two ledgers plus card-level and fact-level manual ownership bindings (35 + 103 routes) and 11 recorded skips',
         'semantic_limit': 'No whole-effect equivalence or final C decision; no production migration',
         'artifacts': {p.relative_to(out).as_posix(): {'sha256': sha(p), 'bytes': p.stat().st_size}
             for p in sorted(out.rglob('*')) if p.is_file() and p.name != 'manifest.json'
             and not any(part in ['repeat', 'scanner', '__pycache__'] for part in p.relative_to(out).parts)}}
     write_json(out / 'manifest.json', manifest)
     for source, target in [('report.md', 'destroy-round6-report.md'), ('differences.csv', 'destroy-round6-differences.csv'),
-                           ('bindings.csv', 'destroy-round6-bindings.csv'), ('manifest.json', 'destroy-round6-manifest.json')]:
+                           ('bindings.csv', 'destroy-round6-bindings.csv'), ('manifest.json', 'destroy-round6-manifest.json'),
+                           ('ownership-residual.csv', 'destroy-ownership-residual.csv')]:
         shutil.copyfile(out / source, root / 'docs/tasks/atom-contract-v2' / target)
     return checks

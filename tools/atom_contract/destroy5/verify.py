@@ -9,9 +9,9 @@ import shutil
 import sys
 import unittest
 from ..common import read_lines, sha, write_json
+from ..destroy2.closed_set import derive, group_mismatches, load_frozen_ownership, write_residual
 from ..snapshot import check_frozen
 from ..destroy2.native import DLL_SHA
-from ..destroy2.ownership import OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED
 from .render import render
 
 STABLE = ['assembly.jsonl.gz', 'native-results.json', 'main-cause-resolutions.json',
@@ -46,6 +46,8 @@ def verify(base, prior, out):
                and sha(root / r['path']) != r['sha256']]
     assert not changed, changed
     assert sha(out / 'inputs/ocgcore.dll') == DLL_SHA
+    # 本轮冻结表：归档 scanner 优先（活表后续轮次增长不影响旧轮复验）
+    OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED = load_frozen_ownership(out)
     write_json(out / 'baseline.json', {'immutable_inputs': inputs, 'native_dll_sha256': DLL_SHA,
         'production_changes': changed, 'python': platform.python_version()})
     before_resolution = sha(out / 'main-cause-resolutions.json')
@@ -61,7 +63,6 @@ def verify(base, prior, out):
     assembly = list(read_lines(out / 'assembly.jsonl.gz'))
     assert len(assembly) == len({r['card_id'] for r in assembly}) == 3251
     assert all(r['status'] == 'observed' and not r['operations_executed'] and not r['exception'] and not r['errors'] for r in assembly)
-    from ..destroy2.closed_set import derive, group_mismatches, write_residual
     bindings, fields = read_csv(out / 'bindings.csv'), read_csv(out / 'field-proofs.csv')
     owned = [b for b in bindings if b['binding_method'] == 'manual_ownership_correspondence']
     # 期望值按本轮定稿字面量钉死，与后续轮次增长的活表解耦：destroy-05 = 106 路由 / 71 卡
@@ -94,7 +95,7 @@ def verify(base, prior, out):
         assert ledger_meta[key] == OWNERSHIP_ROUTE_META[key], (key, ledger_meta[key], OWNERSHIP_ROUTE_META[key])
     assert not expected_cards & {str(cid) for cid in SKIPPED}
     # 封闭集完备性：population = bound ∪ skipped ∪ residual；同形（恰 2 路由×恰 2 组）残余定稿 54 张
-    derivation = derive(out / 'bindings.csv', out / 'differences.csv')
+    derivation = derive(out / 'bindings.csv', out / 'differences.csv', skipped=SKIPPED)
     pop_keys = {(r['card_id'], r['fact_id']) for r in derivation['population']}
     covered = bound_keys | {(int(r['card_id']), r['fact_id']) for r in derivation['skipped']} \
         | {(r['card_id'], r['fact_id']) for r in derivation['residual']}

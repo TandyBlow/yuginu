@@ -8,10 +8,28 @@ matches the derivation byte-for-byte.
 import collections
 import csv
 import json
+import sys
+from importlib.util import module_from_spec, spec_from_file_location
 
-from .ownership import SKIPPED
+from .ownership import SKIPPED as LIVE_SKIPPED
 
 REVIEWED_METHOD = 'manual_ownership_correspondence'
+
+
+def load_frozen_ownership(out):
+    """Archived scanner tables when present (stable re-runs after later rounds grow the live
+    tables), else the live module (first verification of a brand-new run directory)."""
+    archived = out / 'scanner/tools/atom_contract/destroy2/ownership.py'
+    if archived.is_file():
+        name = 'tools.atom_contract.destroy2._archived_ownership'
+        spec = spec_from_file_location(name, archived)
+        mod = module_from_spec(spec)
+        mod.__package__ = 'tools.atom_contract.destroy2'
+        sys.modules[name] = mod
+        spec.loader.exec_module(mod)
+        return mod.OWNERSHIP_ROUTES, mod.OWNERSHIP_ROUTE_META, mod.SKIPPED
+    from .ownership import OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED
+    return OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED
 
 
 def read_csv(path):
@@ -19,12 +37,15 @@ def read_csv(path):
         return list(csv.DictReader(stream))
 
 
-def derive(bindings_path, differences_path):
-    """Population = operation-path routes on both-cohort cards; split into bound/skipped/residual."""
+def derive(bindings_path, differences_path, skipped=None):
+    """Population = operation-path routes on both-cohort cards; split into bound/skipped/residual.
+
+    skipped: 该轮冻结的跳过卡集合（verify 从归档 scanner 注入），缺省用活表。
+    """
     bindings = read_csv(bindings_path)
     cohorts = {r['card_id']: r['raw_cohort'] for r in read_csv(differences_path)}
     op_routes = collections.Counter(r['card_id'] for r in bindings if r['schedule'] == 'operation_call_path')
-    population, bound, skipped = [], [], []
+    population, bound, skipped_rows = [], [], []
     for r in bindings:
         if r['schedule'] != 'operation_call_path' or cohorts.get(r['card_id']) != 'both':
             continue
@@ -36,16 +57,16 @@ def derive(bindings_path, differences_path):
         population.append(row)
         if r['binding_method'] == REVIEWED_METHOD:
             bound.append(row)
-        elif int(r['card_id']) in SKIPPED:
-            skipped.append(row)
+        elif int(r['card_id']) in (LIVE_SKIPPED if skipped is None else skipped):
+            skipped_rows.append(row)
     bound_keys = {(r['card_id'], r['fact_id']) for r in bound}
-    skipped_keys = {(int(r['card_id']), r['fact_id']) for r in skipped}
+    skipped_keys = {(int(r['card_id']), r['fact_id']) for r in skipped_rows}
     assert not bound_keys & skipped_keys, bound_keys & skipped_keys
     reviewed_keys = bound_keys | skipped_keys
     residual = [r for r in population if (r['card_id'], r['fact_id']) not in reviewed_keys]
     shapes = collections.Counter((r['routes_per_card'], min(len(json.loads(r['candidate_groups'])), 9))
                                  for r in residual)
-    return {'population': population, 'bound': bound, 'skipped': skipped, 'residual': residual,
+    return {'population': population, 'bound': bound, 'skipped': skipped_rows, 'residual': residual,
             'shapes': {f'{k[0]}route_{k[1]}group': v for k, v in sorted(shapes.items())}}
 
 

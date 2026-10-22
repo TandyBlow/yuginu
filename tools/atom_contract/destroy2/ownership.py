@@ -146,6 +146,9 @@ ROUTES = '''
 44822037 D44822037.1 76 c44822037.desop 1.3 $.body[1].branches[0].body.body[0].expr
 45533023 D45533023.0 51 c45533023.desop1 1.2 $.body[1].branches[0].body.body[0].expr
 45533023 D45533023.1 69 c45533023.desop2 1.3 $.body[1].values[0]
+# 47363932 锚为完整选择链：spop1 选 (LOCATION_ONFIELD, 0)、spop2 选双方 LOCATION_ONFIELD，
+# 再由墓地复活/卡组特召辅助区分；旧组 (1,2) 另有一条触发条件误发的 DESTROY 原子——绑定只证
+# 破坏动作子句对应，不连带认可组内全部原子。
 47363932 D47363932.0 55 c47363932.spop1 1.1 $.body[1].branches[0].body.body[2].branches[0].body.body[2].expr
 47363932 D47363932.1 82 c47363932.spop2 1.2 $.body[3].branches[0].body.body[2].branches[0].body.body[2].expr
 47766694 D47766694.0 36 c47766694.activate 1.1 $.body[1].branches[0].cond.rhs.lhs
