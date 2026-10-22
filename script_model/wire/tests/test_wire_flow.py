@@ -142,5 +142,55 @@ class TestCondSpan(unittest.TestCase):
                          [("LP_RECOVER", 73)])
 
 
+class TestSourceInterning(unittest.TestCase):
+    def test_same_source_across_distinct_selects_confirms(self):
+        # 两分支各自 LOCATION_DECK 选卡（不同节点对象）：语义同源驻留后合并
+        # → confirmed（全池 c91188343 形态，P2 负例）
+        from script_model.wire import map_script
+        deck_a, deck_b = _select("LOCATION_DECK"), _select("LOCATION_DECK")
+        body = [{"node": "IfStep", "branches": [
+            {"node": "Branch", "cond": _name("cond"),
+             "body": {"node": "Block", "body": [_local("g", deck_a)]}}],
+            "orelse": {"node": "Block", "body": [_local("g", deck_b)]}},
+            _send("g")]
+        recs = map_script(_fx(body))
+        self.assertEqual([r["linkage"] for r in recs], ["confirmed"])
+
+    def test_same_nondeck_source_across_distinct_selects(self):
+        # 两分支各自 LOCATION_MZONE 选卡：语义同源可证明非检索 → 无记录
+        # （全池 c17719582/c21050476/c70538272 形态，不得残留 unresolved）
+        from script_model.wire import map_script
+        mz_a, mz_b = _select("LOCATION_MZONE"), _select("LOCATION_MZONE")
+        body = [{"node": "IfStep", "branches": [
+            {"node": "Branch", "cond": _name("cond"),
+             "body": {"node": "Block", "body": [_local("g", mz_a)]}}],
+            "orelse": {"node": "Block", "body": [_local("g", mz_b)]}},
+            _send("g")]
+        self.assertEqual(map_script(_fx(body)), [])
+
+
+class TestBindingInvariant(unittest.TestCase):
+    def test_merge_binding_is_unknown_not_none(self):
+        # while 体首绑写不入分支子绑定：merge 缺省取 UNKNOWN 不落 None（P2）
+        from script_model.wire import walk
+
+        def while_g(val):
+            return {"node": "WhileStep", "cond": _lit(True),
+                    "body": {"node": "Block", "body": [
+                        {"node": "Assign", "targets": [_name("g")],
+                         "values": [val]}]}}
+
+        body = [{"node": "IfStep", "branches": [
+            {"node": "Branch", "cond": _name("c1"),
+             "body": {"node": "Block", "body": [while_g(_name("gval"))]}}],
+            "orelse": {"node": "Block",
+                       "body": [while_g(_name("other"))]}}]
+        bindings = {}
+        walk.visit({"node": "Block", "body": body}, bindings,
+                   lambda e, sp, b: None, lambda v, b: v)
+        self.assertIn("g", bindings)
+        self.assertIs(bindings["g"], walk.UNKNOWN)
+
+
 if __name__ == "__main__":
     unittest.main()

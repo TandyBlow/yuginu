@@ -12,8 +12,9 @@
 - 分支合并：字面量真分支必然执行，其写入生效；字面量假分支不可达不
   访问；分支必然执行仅当其前条件全为字面量假——开放条件之后（含
   elseif true 与 orelse）一律按条件写入合并：全部分支写入且来源相同才
-  保留，否则 UNKNOWN（无 orelse 时全假路径绕过所有分支，写入必降
-  UNKNOWN）；分支内首次绑定的名字同样回流（扁平绑定表不区分遮蔽）；
+  保留，否则 UNKNOWN（来源相同=同一来源节点对象，语义同源的驻留在
+  类别层；无 orelse 时全假路径绕过所有分支，写入必降 UNKNOWN，绑定值
+  恒为来源节点或 UNKNOWN，不落 None）；分支内首次绑定的名字同样回流（扁平绑定表不区分遮蔽）；
   while/for 体 0 次可进入 → 写入降 UNKNOWN；repeat 先行至少
   一次 → 体写入按实际值保留。
 """
@@ -126,7 +127,7 @@ def _visit_if(step, span, bindings, on_expr, provenance):
             bindings[n] = sure[0].get(n, UNKNOWN)
     else:
         for n in all_w:
-            vals = [c.get(n) for c, w, _s in visited if n in w]
+            vals = [c.get(n, UNKNOWN) for c, w, _s in visited if n in w]
             same = (len(vals) == len(visited) and not open_path
                     and len({id(v) for v in vals}) == 1)
             bindings[n] = vals[0] if same else UNKNOWN

@@ -9,6 +9,8 @@
   立即解引用，后续重绑定不影响先前调用与别名）：LOCATION_DECK 选卡→确认；
   显式其他 LOCATION_*→可证明非检索无记录；来源非选卡/未知→unresolved 留
   via；分支写入按 walk 合并规则回流（字面量真生效，开放条件降 UNKNOWN）；
+  同源=同一来源节点——语义同源（区域集合+是否选卡）的来源节点经本卡级
+  驻留共享对象，节点本身只用于读 LOCATION_*；
 - 不携带 base_value/权重；局限：绑定表不区分遮蔽，跨函数视为未解析。
 """
 from . import walk
@@ -140,13 +142,28 @@ def _scan(expr, span, bindings, records, ctx):
             _search_record(node, sp, bindings, records, ctx)
 
 
+def _prov_key(sel):
+    """来源键：区域集合 + 是否选卡——语义同源的判定与节点身份解耦。"""
+    return (tuple(sorted(c for c in _const_names(sel)
+                         if c.startswith("LOCATION_"))),
+            bool(_find_callee(sel, "SelectMatchingCard")))
+
+
 def map_script(script):
     """一张 CardScript 的函数体 → 接线记录列表（不携带评分参数）。"""
     records = []
     path = (script.get("source") or {}).get("path", "")
+    interned = {}  # 来源键 → 驻留节点：walk 同对象=同源，语义同源须先驻留
+
+    def _prov(value, bindings):
+        p = _provenance(value, bindings)
+        if not isinstance(p, dict):
+            return p
+        return interned.setdefault(_prov_key(p), p)
+
     for fname, fndef in (script.get("functions") or {}).items():
         ctx = (script.get("card_id"), path, fname)
         walk.visit(fndef.get("body"), {},
                    lambda e, sp, b: _scan(e, sp, b, records, ctx),
-                   lambda v, b: _provenance(v, b))
+                   _prov)
     return records
