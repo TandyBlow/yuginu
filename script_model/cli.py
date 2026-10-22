@@ -118,24 +118,10 @@ def cmd_convert_ledger(args):
           f"unexplained {sum(v for k, v in agg['cls'].items())}")
 
 
-def cmd_consume(args):
-    """④消费：闸门→76 条逐卡执行→report-76.tsv + report-run.md。
-    只读库，不经过③构建连接（避免载入 Lua 解析依赖）。"""
-    import json
-    import sqlite3
-    from .consume import run_consume
-    conn = sqlite3.connect(args.db)
-    with open(args.baseline, encoding="utf-8") as f:
-        baseline = json.load(f)
-    out = run_consume(conn, baseline, args.tsv, args.out,
-                      full_scan=not args.skip_scan)
-    print(f"consume done: {out['rows']} 行 {out['counts']} -> {out['tsv']}")
-    if out.get("scan"):
-        print(f"  全池重数 rt_det={out['scan']['rt_det']} "
-              f"unresolved_register={out['scan']['unresolved_register']}")
 
 
 def main(argv=None):
+    from .cli_phases import cmd_consume, cmd_wire_report
     ap = argparse.ArgumentParser(prog="script_model")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -185,6 +171,16 @@ def main(argv=None):
     p7.add_argument("--skip-scan", action="store_true",
                     help="跳过全池重数（R1/D1），仅 meta 快闸门")
     p7.set_defaults(fn=cmd_consume)
+
+    _WIRE_DIR = os.path.join(_HERE, "docs", "wire")
+    p8 = sub.add_parser("wire-report",
+                        help="⑤最小评分接线差异报告（三类探针）")
+    p8.add_argument("--db", default=os.path.join(_HERE, "_out", "v2.sqlite3"))
+    p8.add_argument("--cdb", default=os.path.join(_ROOT, "cards.cdb"))
+    p8.add_argument("--strings", default=os.path.join(_ROOT, "strings.conf"))
+    p8.add_argument("--cards", default="12021072,10532969,1050684")
+    p8.add_argument("--out", default=_WIRE_DIR)
+    p8.set_defaults(fn=cmd_wire_report)
 
     args = ap.parse_args(argv)
     args.fn(args)
