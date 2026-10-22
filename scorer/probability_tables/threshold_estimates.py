@@ -47,6 +47,17 @@ LP_DAMAGE_THRESHOLDS: list[tuple[int, int | None, float]] = [
 ]
 
 
+def lookup_lp_damage_base(damage: float) -> float:
+    """P52-FIX-2: 按伤害量查 LP_DAMAGE 分段 base_value（icp.md §3.2.2 L5911）。
+
+    档位值即 base（替代旧的固定 0.5）；未落入任何档位（如负值）按最低档 0.18。
+    """
+    for hi, lo, val in LP_DAMAGE_THRESHOLDS:
+        if damage >= hi and (lo is None or damage <= lo):
+            return val
+    return 0.18
+
+
 # ===== P55-ARCH-3: CoLinkModel 统一共链接概率 =====
 
 
