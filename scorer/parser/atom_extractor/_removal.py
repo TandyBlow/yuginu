@@ -6,8 +6,6 @@ from model.card import (
 )
 from parser.scope_extractor import extract_scope
 from parser.anaphoric_resolver import resolve_anaphoric_references, extract_antecedent_scope
-from parser.atom_extractor._destroy_atoms import _destroy_quantity, _destroy, _destroy_mass
-
 
 def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: Card, condition_text: str = ""):
     """提取去除型原子效果"""
@@ -63,45 +61,46 @@ def _extract_removal(atoms: list[AtomEffect], text: str, is_negate: bool, card: 
             destroy_target_owner = TargetOwner.BOTH
         elif re.search(r'自己场上.{0,10}破坏', text):
             destroy_target_owner = TargetOwner.OWN
-        elif not re.search(r'(?:对方|对手)', text) and '场上' in text:
-            destroy_target_owner = TargetOwner.BOTH  # 「场上」不限侧（如"选场上1张卡破坏"），原误记 OPPONENT
         else:
             destroy_target_owner = TargetOwner.OPPONENT
-        qty_d = _destroy_quantity(text)
-        _targeting = bool(re.search(r'以.{0,60}为对象', text)
-                          or (condition_text and re.search(r'以.{0,60}为对象', condition_text)))
-        _is_resp = bool(re.search(
-            r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
         if re.search(r'被.{0,10}破坏', text):
             active_destroy = re.search(r'(?<!被)(?:选|选择|把|将|那些|那张|对方场上|自己场上).{0,10}破坏', text)
             if active_destroy:
-                _destroy(atoms, qty_d, scopes, destroy_target_owner, _targeting)
+                atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, target_owner=destroy_target_owner))
             elif re.search(r'[。！？]\s*破坏', text):
                 if '全部' in text:
-                    _destroy_mass(atoms, scopes, destroy_target_owner, _targeting)
+                    atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
                 else:
-                    _destroy(atoms, qty_d, scopes, destroy_target_owner, _targeting, is_resp=_is_resp)
+                    is_resp = bool(re.search(
+                        r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
+                    atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
             elif re.search(r'(?:场合|时)[。，]?\s*这张卡破坏(?!\s*(?:对方|那只|那些|场上))', text):
                 pass
             else:
-                # P??-FIX: 纯被动"被...破坏"条件句不计入DESTROY原子，仅当存在主动破坏表述时才添加
+                # P??-FIX: 纯被动"被...破坏"条件句不计入DESTROY原子
+                # 仅当存在主动破坏表述时才添加DESTROY
                 if re.search(r'(?:把|将|选|选择|那只|那些|这张|对方|场上).{0,20}破坏', text):
                     if '全部' in text:
-                        _destroy_mass(atoms, scopes, destroy_target_owner, _targeting)
+                        atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
                     else:
-                        _destroy(atoms, qty_d, scopes, destroy_target_owner, _targeting, is_resp=_is_resp)
-                # P??-FIX: 被动"被破坏"旧卡语境——"被破坏"指代他者怪兽（非"这张卡"）且无主动破坏关键词
+                        is_resp = bool(re.search(
+                            r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
+                        atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
+                # P??-FIX: 被动"被破坏"旧卡语境——当"被破坏"指代他者怪兽（非"这张卡"），
+                # 且无主动破坏关键词时，匹配为旧卡被动语态的他者去除效果
                 # 框架§3.2.1 F·P48-FIX-6仅禁止从"这张卡被破坏"等自毁触发语境提取DESTROY原子
                 elif '这张卡' not in text:
                     if '全部' in text:
-                        _destroy_mass(atoms, scopes, destroy_target_owner, _targeting)
+                        atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
                     else:
-                        _destroy(atoms, qty_d, scopes, destroy_target_owner, _targeting)
+                        atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, target_owner=destroy_target_owner))
         else:
             if '全部' in text:
-                _destroy_mass(atoms, scopes, destroy_target_owner, _targeting)
+                atoms.append(AtomEffect(type="DESTROY_MASS", base_value=3.5, quantity=3, scopes_groups=scopes, target_owner=destroy_target_owner))
             else:
-                _destroy(atoms, qty_d, scopes, destroy_target_owner, _targeting, is_resp=_is_resp)
+                is_resp = bool(re.search(
+                    r'(?:对方|其他卡).{0,15}(?:怪兽|的效果|魔法|陷阱).{0,10}(?:发动|召唤).{0,10}才能发动.{0,10}(?:那只|那些)怪兽破坏', text))
+                atoms.append(AtomEffect(type="DESTROY", base_value=2.0, quantity=1, scopes_groups=scopes, is_responsive_removal=is_resp, target_owner=destroy_target_owner))
     if re.search(r'(?:(?:把|将|选).{0,30}作为.{0,30}超量素材|(?:在.{0,10}下面重叠|重叠在.{0,10}下面|下面重叠)|叠放|叠光|attach\s+.*(?:as|to)\s+.*Xyz\s+Material|エクシーズ素材とする|(?<!可以)作为.{0,30}超量素材)', text, re.IGNORECASE):
         # 从手卡/墓地叠放作为超量素材（ATTACH_FROM_HAND/GY）
         if re.search(r'手卡|手牌', text):
