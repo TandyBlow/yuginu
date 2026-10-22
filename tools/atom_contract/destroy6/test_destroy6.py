@@ -17,7 +17,8 @@ ROUND6_NEW_ROUTE_CARDS = ['37818794', '38459905', '39853199', '42776855', '44052
 
 class TestRoundSixTable(unittest.TestCase):
     def test_table_shape(self):
-        self.assertEqual(len(OWNERSHIP_ROUTES), ROUND6_ROUTE_TOTAL)
+        # 表随轮次增长；六轮定稿值 103 由当轮 verify 字面量钉，本测试锁六轮成员与下界
+        self.assertGreaterEqual(len(OWNERSHIP_ROUTES), ROUND6_ROUTE_TOTAL)
         self.assertEqual(set(OWNERSHIP_ROUTES), set(OWNERSHIP_ROUTE_META))
         self.assertEqual(len(OWNERSHIP), 35)
 
@@ -28,7 +29,7 @@ class TestRoundSixTable(unittest.TestCase):
             self.assertEqual(len({OWNERSHIP_ROUTES[k] for k in routes}), 2, f'{cid} two distinct groups')
 
     def test_skip_accounting(self):
-        self.assertEqual(len(SKIPPED), ROUND6_SKIP_TOTAL)
+        self.assertGreaterEqual(len(SKIPPED), ROUND6_SKIP_TOTAL)
         self.assertIn(38275183, SKIPPED)
         self.assertIn(39109382, SKIPPED)
         route_cards = {cid for cid, _ in OWNERSHIP_ROUTES}
