@@ -2,74 +2,93 @@
 """wire.map — V2 函数体 → 三类动作原子记录：LP_RECOVER / DESTROY / SEARCH。
 
 - 探测形态：Duel 调用恒为 Call(Field(Name "Duel", 方法), 实参)；
-- LP_RECOVER ← Duel.Recover(玩家, 数量, reason)：数量仅实参为字面量时记录；
-- DESTROY ← Duel.Destroy(组, reason)：目标表达式保真，数量静态不可知记 None；
-- SEARCH ← 同函数内 SelectMatchingCard(含 LOCATION_DECK 实参) + SendtoHand；
-- 记录不携带 base_value/权重（评分层所有）；每条可溯源 (path, function, span)。
+- 位置溯源：span 取自外围步骤（调用节点本身不带 span），步骤表达式全遍历
+  （实参列表/分支与循环条件不漏检）；
+- LP_RECOVER ← Duel.Recover(玩家, 数量, reason)：数量仅字面量时记录；
+- DESTROY ← Duel.Destroy(组, reason)：目标表达式保真，数量不可知记 None；
+- SEARCH ← SendtoHand 的组实参经本地绑定解析到含 LOCATION_DECK 的
+  SelectMatchingCard（关联证实才判检索）；绑定存在但来源非选卡 → 无记录；
+  无法确认 → linkage=unresolved 保留原始表达式，不静默；
+- 记录不携带 base_value/权重（评分层所有）；已知局限：函数级绑定表不区分
+  遮蔽，跨函数来源视为未解析。
 """
-import json
 
 WIRED_TYPES = ("LP_RECOVER", "DESTROY", "SEARCH")
 
 
-def _walk(node, fn):
-    """深度优先遍历步骤树，产出 (表达式节点) —— 块/分支/循环全展开。"""
-    if isinstance(node, dict):
-        if node.get("node") == "Block":
-            for step in node.get("body") or []:
-                yield from _exprs_of_step(step, fn)
+def _walk_calls(expr, out, span):
+    """收集 expr 树内全部 Duel.X 调用为 (方法名, 节点, 外围步骤 span)。"""
+    if isinstance(expr, list):
+        for v in expr:
+            _walk_calls(v, out, span)
         return
-    for v in (node.values() if isinstance(node, dict) else node):
-        yield from _walk(v, fn)
-
-
-def _exprs_of_step(step, fn):
-    if not isinstance(step, dict):
-        return
-    tag = step["node"]
-    if tag == "DoStep":
-        yield from _walk(step.get("body"), fn)
-    elif tag == "IfStep":
-        for br in step.get("branches") or []:
-            yield from _walk(br.get("body"), fn)
-        if step.get("orelse"):
-            yield from _walk(step["orelse"], fn)
-    elif tag in ("WhileStep", "RepeatStep", "ForNumStep", "ForInStep"):
-        yield from _walk(step.get("body"), fn)
-    elif tag in ("CallStep", "LocalAssign", "Assign", "ReturnStep"):
-        for e in step.get("exprs") or []:
-            yield e
-        for e in step.get("values") or []:
-            yield e
-        yield step.get("expr")
-
-
-def _duel_calls(expr, out):
-    """收集 expr 树内全部 Duel.X 调用节点。"""
     if not isinstance(expr, dict):
         return
     if (expr.get("node") == "Call"
             and (expr.get("callee") or {}).get("node") == "Field"
             and (expr["callee"].get("obj") or {}).get("id") == "Duel"):
-        out.append(expr)
+        out.append((expr["callee"].get("name"), expr, span))
     for v in expr.values():
-        if isinstance(v, (dict, list)):
-            _duel_calls(v, out)
+        _walk_calls(v, out, span)
 
 
-def _lit(args, i):
-    if len(args) > i and args[i].get("node") == "Lit":
-        return args[i].get("value")
-    return None
+def _visit(block, calls, bindings):
+    """按步骤遍历：调用带外围 span；LocalAssign/Assign 记本地绑定。"""
+    if not isinstance(block, dict):
+        return
+    for step in block.get("body") or []:
+        if not isinstance(step, dict):
+            continue
+        span, tag = step.get("span"), step.get("node")
+        if tag in ("LocalAssign", "Assign"):
+            vals = step.get("values") or []
+            for i, t in enumerate(step.get("targets") or []):
+                if i < len(vals) and t.get("node") == "Name":
+                    bindings[t["id"]] = vals[i]
+            for v in vals:
+                _walk_calls(v, calls, span)
+        elif tag == "CallStep":
+            _walk_calls(step.get("expr"), calls, span)
+        elif tag == "ReturnStep":
+            for v in step.get("values") or []:
+                _walk_calls(v, calls, span)
+        elif tag == "IfStep":
+            for br in step.get("branches") or []:
+                _walk_calls(br.get("cond"), calls, span)
+                _visit(br.get("body"), calls, bindings)
+            if step.get("orelse"):
+                _visit(step["orelse"], calls, bindings)
+        elif tag == "DoStep":
+            _visit(step.get("body"), calls, bindings)
+        elif tag == "WhileStep":
+            _walk_calls(step.get("cond"), calls, span)
+            _visit(step.get("body"), calls, bindings)
+        elif tag == "RepeatStep":
+            _visit(step.get("body"), calls, bindings)
+            _walk_calls(step.get("cond"), calls, span)
+        elif tag == "ForNumStep":
+            for k in ("start", "stop", "step"):
+                _walk_calls(step.get(k), calls, span)
+            _visit(step.get("body"), calls, bindings)
+        elif tag == "ForInStep":
+            for e in step.get("iter_exprs") or []:
+                _walk_calls(e, calls, span)
+            _visit(step.get("body"), calls, bindings)
 
 
-def _const_names(expr):
+def _find_callee(expr, name):
+    found = []
+    _walk_calls(expr, found, None)
+    return next((_e for n, _e, _s in found if n == name), None)
+
+
+def _has_const(expr, const):
     out = []
 
     def walk(x):
         if isinstance(x, dict):
-            if x.get("node") == "ConstRef":
-                out.append(x.get("name"))
+            if x.get("node") == "ConstRef" and x.get("name") == const:
+                out.append(x)
             for v in x.values():
                 walk(v)
         elif isinstance(x, list):
@@ -77,7 +96,13 @@ def _const_names(expr):
                 walk(v)
 
     walk(expr)
-    return out
+    return bool(out)
+
+
+def _lit(args, i):
+    if len(args) > i and args[i].get("node") == "Lit":
+        return args[i].get("value")
+    return None
 
 
 def _src(e):
@@ -92,43 +117,51 @@ def _src(e):
     return f"<{e['node']}>"
 
 
+def _search_records(calls, bindings, cid, path, fname):
+    records = []
+    for name, node, span in calls:
+        if name != "SendtoHand":
+            continue
+        arg0 = (node.get("args") or [{}])[0]
+        if arg0.get("node") == "Name" and arg0.get("id") in bindings:
+            sel = _find_callee(bindings[arg0["id"]], "SelectMatchingCard")
+            if sel is not None and _has_const(sel, "LOCATION_DECK"):
+                records.append({
+                    "card_id": cid, "path": path, "function": fname,
+                    "span": span, "atom_type": "SEARCH", "sub_type": "",
+                    "source_locations": ["DECK"], "quantity": None,
+                    "linkage": "confirmed", "via": _src(arg0)})
+            # 绑定可解析但来源非 DECK 选卡：不是检索，无记录
+        else:
+            records.append({
+                "card_id": cid, "path": path, "function": fname,
+                "span": span, "atom_type": "SEARCH", "sub_type": "",
+                "source_locations": [], "quantity": None,
+                "linkage": "unresolved", "via": _src(arg0)})
+    return records
+
+
 def map_script(script):
     """一张 CardScript 的函数体 → 接线记录列表（不携带评分参数）。"""
     records = []
     path = (script.get("source") or {}).get("path", "")
     cid = script.get("card_id")
     for fname, fndef in (script.get("functions") or {}).items():
-        exprs = list(_walk(fndef.get("body"), fname))
-        calls = []
-        for e in exprs:
-            _duel_calls(e, calls)
-        by_name = {}
-        for c in calls:
-            by_name.setdefault(c["callee"]["name"], []).append(c)
-        for c in by_name.get("Recover", []):
-            records.append({
-                "card_id": cid, "path": path, "function": fname,
-                "span": c.get("span"), "atom_type": "LP_RECOVER",
-                "amount": _lit(c.get("args") or [], 1),
-                "quantity": None, "player_arg": _src((c.get("args") or
-                                                      [None])[0])})
-        for c in by_name.get("Destroy", []):
-            records.append({
-                "card_id": cid, "path": path, "function": fname,
-                "span": c.get("span"), "atom_type": "DESTROY",
-                "target": _src((c.get("args") or [None])[0]),
-                "quantity": None})
-        if by_name.get("SendtoHand") and by_name.get("SelectMatchingCard"):
-            deck = any("LOCATION_DECK" in _const_names(sel)
-                       for sel in by_name["SelectMatchingCard"])
-            if deck:
+        calls, bindings = [], {}
+        _visit(fndef.get("body"), calls, bindings)
+        for name, node, span in calls:
+            args = node.get("args") or []
+            if name == "Recover":
                 records.append({
                     "card_id": cid, "path": path, "function": fname,
-                    "span": by_name["SendtoHand"][0].get("span"),
-                    "atom_type": "SEARCH", "sub_type": "",
-                    "source_locations": ["DECK"], "quantity": None})
+                    "span": span, "atom_type": "LP_RECOVER",
+                    "amount": _lit(args, 1), "quantity": None,
+                    "player_arg": _src(args[0] if args else None)})
+            elif name == "Destroy":
+                records.append({
+                    "card_id": cid, "path": path, "function": fname,
+                    "span": span, "atom_type": "DESTROY",
+                    "target": _src(args[0] if args else None),
+                    "quantity": None})
+        records += _search_records(calls, bindings, cid, path, fname)
     return records
-
-
-def dump_records(records):
-    return json.dumps(records, ensure_ascii=False, indent=1)

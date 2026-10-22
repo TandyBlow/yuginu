@@ -7,7 +7,9 @@
 - c1050684 废铁区：SelectMatchingCard(DECK)+SendtoHand → SEARCH
   （文本 SEARCH_ARCHETYPE v=1.8 q=1 {DECK}——接线未细分，报告须记粒度差）
 真库/评分层缺失时跳过。
-"""
+
+合成夹具负例（不依赖真库）：嵌套/条件调用检测、SEARCH 关联验证、
+范围内缺失分类。"""
 import json
 import os
 import unittest
@@ -37,6 +39,22 @@ def _script(cid):
 
 @unittest.skipUnless(_ready(), "真库/cards.cdb/strings.conf 不在本机")
 class TestMap(unittest.TestCase):
+    def test_probe_spans_fully_attributed(self):
+        # 位置在外围步骤（40/28/23），调用节点本身无 span（P2 负例回归）
+        from script_model.wire import map_script
+        for cid in (12021072, 10532969, 1050684):
+            for r in map_script(_script(cid)):
+                self.assertIsNotNone(r["span"], r)
+                self.assertTrue(r["function"])
+        recs = {cid: map_script(_script(cid))
+                for cid in (12021072, 10532969, 1050684)}
+        self.assertEqual(next(r["span"] for r in recs[12021072]
+                              if r["atom_type"] == "LP_RECOVER"), 40)
+        self.assertEqual(next(r["span"] for r in recs[10532969]
+                              if r["atom_type"] == "DESTROY"), 28)
+        self.assertEqual(next(r["span"] for r in recs[1050684]
+                              if r["atom_type"] == "SEARCH"), 23)
+
     def test_recover_maps_with_literal_amount(self):
         from script_model.wire import map_script
         recs = [r for r in map_script(_script(12021072))

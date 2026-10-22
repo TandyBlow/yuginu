@@ -137,7 +137,7 @@
      "card_id": 12021072,
      "path": "script/c12021072.lua",
      "function": "c12021072.recop",
-     "span": null,
+     "span": 40,
      "atom_type": "LP_RECOVER",
      "amount": 300,
      "quantity": null,
@@ -147,6 +147,7 @@
    "matched": [
     "LP_RECOVER"
    ],
+   "text_missing_wired": [],
    "text_unwired": [
     "BATTLE_DESTROY_IMMUNE",
     "CHAIN",
@@ -160,6 +161,7 @@
     "TRIGGER_PASSIVE"
    ],
    "v2_only": [],
+   "v2_unresolved": [],
    "notes": []
   },
   {
@@ -259,7 +261,7 @@
      "card_id": 10532969,
      "path": "script/c10532969.lua",
      "function": "c10532969.operation",
-     "span": null,
+     "span": 28,
      "atom_type": "DESTROY",
      "target": "tc",
      "quantity": null
@@ -268,6 +270,7 @@
    "matched": [
     "DESTROY"
    ],
+   "text_missing_wired": [],
    "text_unwired": [
     "CHAIN",
     "LP_DAMAGE",
@@ -281,6 +284,7 @@
     "TRIGGER_ON_BATTLE_DAMAGE"
    ],
    "v2_only": [],
+   "v2_unresolved": [],
    "notes": []
   },
   {
@@ -374,18 +378,21 @@
      "card_id": 1050684,
      "path": "script/c1050684.lua",
      "function": "c1050684.activate",
-     "span": null,
+     "span": 23,
      "atom_type": "SEARCH",
      "sub_type": "",
      "source_locations": [
       "DECK"
      ],
-     "quantity": null
+     "quantity": null,
+     "linkage": "confirmed",
+     "via": "g"
     }
    ],
    "matched": [
     "SEARCH"
    ],
+   "text_missing_wired": [],
    "text_unwired": [
     "CHAIN",
     "FREQUENCY_RESTRICTION",
@@ -398,10 +405,11 @@
     "TRIGGER_IGNITION"
    ],
    "v2_only": [],
+   "v2_unresolved": [],
    "notes": [
     "SEARCH: 文本侧 type=SEARCH_ARCHETYPE（接线未细分，基值按评分层子类计）"
    ]
   }
  ],
- "declaration": "最小接线仅覆盖 LP_RECOVER/DESTROY/SEARCH 三类动作原子；text_unwired 只列出不判缺失；base_value 归评分层不随映射移植"
+ "declaration": "最小接线仅覆盖 LP_RECOVER/DESTROY/SEARCH 三类动作原子；text_missing_wired=范围内缺失（缺口信号）；text_unwired 只列出不判缺失；base_value 归评分层不随映射移植"
 }

@@ -13,6 +13,8 @@ import json
 import os
 import sys
 
+from .map import map_script
+
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.abspath(os.path.join(_HERE, "..", ".."))
 _SCORER = os.path.join(_ROOT, "scorer")
@@ -62,11 +64,13 @@ def build_report(conn, cdb, strings, cards):
         if row is None:
             cards_out.append({"card_id": cid, "error": "V2 缺记录"})
             continue
-        from .map import map_script
         records = map_script(json.loads(row[0]))
+        confirmed = {r["atom_type"] for r in records
+                     if r.get("linkage") != "unresolved"}
+        unresolved = [r for r in records
+                      if r.get("linkage") == "unresolved"]
         texts = text_atoms(cid, cdb, strings)
         text_types = {_family(t["type"]) for t in texts}
-        rec_types = {r["atom_type"] for r in records}
         notes = []
         for r in records:
             for t in texts:
@@ -79,13 +83,19 @@ def build_report(conn, cdb, strings, cards):
             "card_id": cid,
             "text_atoms": texts,
             "v2_records": records,
-            "matched": sorted(wired & text_types & rec_types),
+            "matched": sorted(wired & text_types & confirmed),
+            # 已接线类别文本有、V2 未检出：范围内缺失（真实缺口信号）
+            "text_missing_wired": sorted((text_types & wired) - confirmed),
             "text_unwired": sorted(text_types - wired),
-            "v2_only": sorted(rec_types - text_types),
+            "v2_only": sorted(confirmed - text_types),
+            "v2_unresolved": [{"atom_type": r["atom_type"],
+                               "via": r.get("via"), "span": r.get("span")}
+                              for r in unresolved],
             "notes": notes})
     return {"cards": cards_out,
             "declaration": "最小接线仅覆盖 LP_RECOVER/DESTROY/SEARCH 三类"
-                           "动作原子；text_unwired 只列出不判缺失；"
+                           "动作原子；text_missing_wired=范围内缺失（缺口"
+                           "信号）；text_unwired 只列出不判缺失；"
                            "base_value 归评分层不随映射移植"}
 
 
@@ -102,7 +112,12 @@ def write_report(report, out_dir):
             continue
         lines += [f"## c{c['card_id']}", "",
                   f"- matched：{c['matched']}；v2_only：{c['v2_only']}",
+                  f"- 范围内缺失（已接线类别文本有而 V2 未检出，缺口信号）："
+                  f"{c['text_missing_wired']}",
                   f"- 文本侧未接线原子（只列出不判缺失）：{c['text_unwired']}"]
+        for u in c["v2_unresolved"]:
+            lines.append(f"- 检索关联未解析：via={u['via']} "
+                         f"@span {u['span']}（不计 matched）")
         for n in c["notes"]:
             lines.append(f"- 粒度差：{n}")
         lines += ["", "| 侧 | 类型 | sub_type | 数量 | 基值/备注 |",
