@@ -1,13 +1,13 @@
-from model.card import get_trigger_condition
-
 """_cost_synergy — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from typing import Dict, List, Optional, Set, Tuple
+from model.card import get_trigger_condition
+
+
+from typing import List
 
 from model.card import (
-    Card, TriggerCondition, AtomEffect, ROW_MAIN,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, iter_effect_groups, iter_effect_groups_full, meta_value,
+    Card, ROW_MAIN,
+    iter_effect_groups_full, meta_value,
 
 )
 from utils import clamp
@@ -17,6 +17,12 @@ from database.card_db import TYPE_PENDULUM
 from ._ti_matching import get_effect_raw_value
 from ._cost_ti_bridge import cost_matches_trigger
 from ._cost_ti_util import calculate_active_utilization_synergy
+from ._iter import iter_others, iter_other_groups_full
+from ._weights import (
+    COST_CONDUCTION_RATE, COST_AS_EFFECT_WEIGHT, COST_ARCHETYPE_BONUS, COST_BONUS_CAP,
+    REBATE_DENSITY_CAP, REBATE_DENSITY_SCALE, REBATE_MAX,
+    PEND_COVER_RATE, PEND_CROSS_SCALE_BONUS, PEND_EXTREME_BONUS, PEND_BONUS_CAP,
+)
 
 def _populate_cost_synergy_rebate(card, deck):
     """P52-ARCH-1: 为每个CostAtom填充synergy_rebate
@@ -59,9 +65,8 @@ def _populate_cost_synergy_rebate(card, deck):
                 expected_tcs = cost_event_to_tc.get(event.event_type, [])
                 if not expected_tcs:
                     continue
-                for other in deck:
-                    if other.cname == card.cname:
-                        continue
+                # 注意：break 只跳出内层效果循环——每张其他卡最多计 1 次，多张卡可各计 1 次
+                for other in iter_others(card, deck):
                     for _, o_full, _ in iter_effect_groups_full(other, ROW_MAIN):
                         tc_name = get_trigger_condition(o_full).name if hasattr(get_trigger_condition(o_full), "name") else ""
                         if tc_name in expected_tcs:
@@ -76,11 +81,10 @@ def _populate_cost_synergy_rebate(card, deck):
                                 matched_count += 1
                                 break
             
-            # 归一化synergy_rebate ∈ [0, 0.40]
-            # matched_count/D_size: 触发密度
-            # 0.40为最大rebate（即成本参与触发其他卡的最大折扣）
-            density = min(matched_count / max(D_size, 1), 0.5)
-            cost.synergy_rebate = min(density * 0.40 * 2.0, 0.40)  # ×2归一化
+            # 归一化synergy_rebate ∈ [0, REBATE_MAX]（0.40为最大rebate，即成本参与触发其他卡的最大折扣）
+            # density: 触发密度
+            density = min(matched_count / max(D_size, 1), REBATE_DENSITY_CAP)
+            cost.synergy_rebate = min(density * REBATE_MAX * REBATE_DENSITY_SCALE, REBATE_MAX)
 
 
 # ===== P52-ARCH-2: cost→TI桥接层 =====
@@ -108,26 +112,21 @@ def _calc_cost_synergy_bonus(card, deck):
         for cost in meta_value(full, 'COSTS', []):
             # P52-ARCH-4: cost_as_effect_flag——"成本即价值"标记
             # TI匹配时cost权重≥effect权重
-            cost_weight_boost = 1.5 if cost.cost_as_effect_flag else 1.0
-            for other in deck:
-                if other.cname == card.cname:
-                    continue
-                for _, o_full, o_atoms in iter_effect_groups_full(other, ROW_MAIN):
-                    # 使用cost_matches_trigger检查cost是否匹配X的触发条件
-                    if cost_matches_trigger(cost, o_full, o_atoms, other):
-                        # X被触发效果的价值 * 20%传导率
-                        triggered_value = get_effect_raw_value(other, o_atoms)
-                        # 字段协同加成（额外信号，不违反spec核心公式）
-                        archetype_bonus = 1.0
-                        if card.carchetypes & other.carchetypes:
-                            archetype_bonus = 1.5
-                        bonus += triggered_value * 0.20 * cost_weight_boost * archetype_bonus
+            cost_weight_boost = COST_AS_EFFECT_WEIGHT if cost.cost_as_effect_flag else 1.0
+            for other, _, o_full, o_atoms in iter_other_groups_full(card, deck):
+                # 使用cost_matches_trigger检查cost是否匹配X的触发条件
+                if cost_matches_trigger(cost, o_full, o_atoms, other):
+                    # X被触发效果的价值 × COST_CONDUCTION_RATE(20%)传导率
+                    triggered_value = get_effect_raw_value(other, o_atoms)
+                    # 字段协同加成（额外信号，不违反spec核心公式）
+                    archetype_bonus = COST_ARCHETYPE_BONUS if card.carchetypes & other.carchetypes else 1.0
+                    bonus += triggered_value * COST_CONDUCTION_RATE * cost_weight_boost * archetype_bonus
 
     # P54-FIX-2: 主动利用路径
     bonus += calculate_active_utilization_synergy(card, deck)
 
-    # 聚合: clamp(bonus, 0.0, 3.0) per spec §补充7
-    return clamp(bonus, 0.0, 3.0)
+    # 聚合: clamp(bonus, 0.0, COST_BONUS_CAP) per spec §补充7
+    return clamp(bonus, 0.0, COST_BONUS_CAP)
 
 
 # ===== 补充7: cost_synergy_bonus 公开API =====
@@ -159,9 +158,9 @@ def _calc_pendulum_scale_synergy(card, deck):
     mx = max(scale, max(osc, default=scale))
     cov = sum(1 for l in plvls if mn < l < mx)
     covr = cov/len(plvls) if plvls else 0
-    cb = 0.3 if any(s==13-scale for s in osc) else 0.0
-    eb = 0.2 if scale<=2 or scale>=11 else 0.0
-    return min(covr*2.0+cb+eb, 2.5)
+    cb = PEND_CROSS_SCALE_BONUS if any(s==13-scale for s in osc) else 0.0
+    eb = PEND_EXTREME_BONUS if scale<=2 or scale>=11 else 0.0
+    return min(covr*PEND_COVER_RATE+cb+eb, PEND_BONUS_CAP)
 
 
 # ===== §5.1 卡组策略类型判定 =====
