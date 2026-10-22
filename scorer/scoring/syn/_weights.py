@@ -63,9 +63,7 @@ TO_SYNCHRO_VALUE_CAP = 5.0
 # USE_RESTRICTION 声明限定"仅可作为XX素材"→ TO 贡献 ×0.7（素材中转价值降级）
 TO_USE_RESTRICTION_DISCOUNT = 0.7
 
-# ===== §5.6 trait 字段/卡名协同（_trait_core.py / _trait_bonus.py） =====
-# 原 _trait_penalty.py（field_cycle / lone_attacker）已删：两项修正的输入
-# archetype_overlap_total / tuner_overlap 在 overlap_core 中从未累加，恒为 no-op。
+# ===== §5.6 trait 字段/卡名协同（_trait_core.py / _trait_bonus.py / _trait_penalty.py） =====
 
 # C 卡名被当作 treat_name 使用：X 文本/卡名涉及该名 +0.6
 TRAIT_NAME_REF_BONUS = 0.6
