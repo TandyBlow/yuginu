@@ -45,3 +45,6 @@ script_model/_out/
 !decks/
 !decks/他妈西.ydk
 !decks/_regression_coverage.ydk
+
+# --- HPC 作业脚本含凭据，永不入库 ---
+slurm_*.sh
