@@ -54,6 +54,21 @@ class TestWellformed(unittest.TestCase):
     def test_name_mismatch_rejected(self):
         self.assertEqual(wellformed(good(), "other"), ["scenario_name"])
 
+    def test_done_name_mismatch_rejected(self):
+        # done 实参与场景名不符同样拒收（P2 残留负例）
+        r = good()
+        r["events"][-1]["args"] = ["wrong"]
+        self.assertEqual(wellformed(r, "s"), ["scenario_name"])
+        r2 = good()
+        r2["events"][-1]["args"] = []
+        self.assertEqual(wellformed(r2, "s"), ["scenario_name"])
+
+    def test_illegal_tail_event_rejected(self):
+        # 尾部追加非 dict 事件不得绕过 done 收尾校验（P2 残留负例）
+        r = good()
+        r["events"].append(None)
+        self.assertEqual(wellformed(r, "s"), ["events"])
+
 
 class TestPendingAllowlist(unittest.TestCase):
     def test_declared_allowlist_matches_itself(self):

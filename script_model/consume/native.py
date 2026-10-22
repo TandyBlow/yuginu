@@ -21,10 +21,20 @@ def call(name, args):
             return ["function"]
         return ["table" if isinstance(v, TableValue) else "userdata"]
     if name == "table.unpack" and args and isinstance(args[0], TableValue):
+        t = args[0]
         start = args[1] if len(args) > 1 else 1
-        stop = args[2] if len(args) > 2 else len(args[0].array)
+        stop = args[2] if len(args) > 2 else _border(t)
         if type(start) is int and type(stop) is int:
-            return [args[0].get(i) for i in range(start, stop + 1)]
+            return [t.get(i) for i in range(start, stop + 1)]
     if name == "ipairs" and args and isinstance(args[0], TableValue):
         return [ArrayIterator(args[0])]
     return None
+
+
+def _border(t):
+    """Lua 序列边界：len(array) 之后补齐的稀疏位也算（t[3]=99;t[1]=1;
+    t[2]=2 → 边界 3），首个缺位即停。"""
+    n = len(t.array)
+    while t.get(n + 1) is not None:
+        n += 1
+    return n

@@ -128,3 +128,8 @@ Python 后端当前只放行列明的非协程调用；需要玩家输入/挂起
   failures_unexpected/failures_missing` 与独立的 `failures_matches_allowlist`
   （多重集差，逐条可读）；`wellformed` 增序校验（begin 在 done 之前、done
   收尾、场景名匹配）。收口 c72705654 时按差集字段改清单，不再手工对表。
+- **第二轮复核补丁**：`wellformed` 的名称匹配扩到 done 实参（`["wrong"]`/
+  `[]` 拒收），事件列表含非 dict（如尾部 None）整体拒收，不再被过滤绕过
+  收尾校验；`table.unpack` 缺省终点改 Lua 边界——len(array) 之后补齐的
+  稀疏位计入（`t[3]=99;t[1]=1;t[2]=2` → `[1,2,99]`，与真引擎及转码一致），
+  首个缺位即停。负例四条入回归（test_gates/test_tables）。

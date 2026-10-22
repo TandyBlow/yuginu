@@ -44,6 +44,11 @@ class TestTableSequence(unittest.TestCase):
         self.assertNotIn(3, t.hash_)
         self.assertEqual(native_call("table.unpack", [t]), [1, 2, 33])
 
+    def test_sparse_default_unpack_includes_hash_tail(self):
+        # t[3]=99;t[1]=1;t[2]=2：默认 unpack 到边界 3（P2 残留负例）
+        t = built([(3, 99), (1, 1), (2, 2)])
+        self.assertEqual(native_call("table.unpack", [t]), [1, 2, 99])
+
     def test_sparse_without_fill_still_reads(self):
         t = built([(3, 99), (1, 1), (2, 2)])
         self.assertEqual(t.get(3), 99)          # 未补齐：稀疏位仍可读
