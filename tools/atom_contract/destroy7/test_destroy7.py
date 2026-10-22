@@ -16,7 +16,8 @@ ROUND7_NEW_ROUTE_CARDS = ['56322832', '57624336', '57793869', '58153103', '58672
 
 class TestRoundSevenTable(unittest.TestCase):
     def test_table_shape(self):
-        self.assertEqual(len(OWNERSHIP_ROUTES), ROUND7_ROUTE_TOTAL)
+        # 表随轮次增长；七轮定稿值 137 由当轮 verify 字面量钉，本测试锁七轮成员与下界
+        self.assertGreaterEqual(len(OWNERSHIP_ROUTES), ROUND7_ROUTE_TOTAL)
         self.assertEqual(set(OWNERSHIP_ROUTES), set(OWNERSHIP_ROUTE_META))
         self.assertEqual(len(OWNERSHIP), 35)
 
@@ -27,7 +28,7 @@ class TestRoundSevenTable(unittest.TestCase):
             self.assertEqual(len({OWNERSHIP_ROUTES[k] for k in routes}), 2, f'{cid} two distinct groups')
 
     def test_skip_accounting(self):
-        self.assertEqual(len(SKIPPED), ROUND7_SKIP_TOTAL)
+        self.assertGreaterEqual(len(SKIPPED), ROUND7_SKIP_TOTAL)
         self.assertIn(68077936, SKIPPED)
         route_cards = {cid for cid, _ in OWNERSHIP_ROUTES}
         self.assertFalse(route_cards & set(SKIPPED))
@@ -40,13 +41,13 @@ class TestRoundSevenTable(unittest.TestCase):
         from ..destroy2 import routes_67 as live
         RUN = Path(__file__).resolve().parents[3] / 'docs/tasks/atom-contract-v2/runs/20261022-destroy-07'
         original = live.entries
-        live.entries = lambda: list(original) + [(9999999, 'D9999999.0', 1, 'f', (1, 1), '$.x')]
+        live.entries = lambda: list(original()) + [(9999999, 'D9999999.0', 1, 'f', (1, 1), '$.x')]
         try:
             routes, meta, skipped = load_frozen_ownership(RUN)
             self.assertEqual((len(routes), len(skipped)), (137, 12))
         finally:
             live.entries = original
-        self.assertEqual(len(OWNERSHIP_ROUTES), 137)
+        # 活聚合表随轮次增长，此处不断言其长度——冻结隔离的正确性只看冻结加载结果
         self.assertTrue(sys.modules['tools.atom_contract.destroy2.routes_67'] is live)
 
 

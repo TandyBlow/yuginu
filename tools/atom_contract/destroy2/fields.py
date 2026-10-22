@@ -39,9 +39,17 @@ def emit(binding, fact, effect, observations, constants, card):
         'unique_unfiltered_monster_population' else 'symbolic_predicates_require_review',
         'Retain complete source predicates, exclusions and label context; do not flatten them into legacy scope equality.')
     properties = sorted({e['property'] for e in observations if e['registered_to']})
-    row('is_targeting', [{'property': p, 'CARD_TARGET': bool(p & constants['EFFECT_FLAG_CARD_TARGET'])} for p in properties],
-        'initialized_callback_family_property_observed' if properties else 'unresolved',
-        'Observed properties belong to this callback family; sibling/clone identity and later modifications are not collapsed.')
+    flag = constants['EFFECT_FLAG_CARD_TARGET']
+    # 注册时刻观察不到 target() 内动态 SetProperty 的 CARD_TARGET：文本侧声明 OBJECT
+    # 而观察全 false 时不得把 false 当答案，改判动态未观察。
+    text_targets = any(a['type'] == 'TARGETS_HOW' and (a['row'], a['effect_id']) in keys
+                       and isinstance(a['fields'].get('declaration_payload'), dict)
+                       and a['fields']['declaration_payload'].get('name') == 'OBJECT' for a in card['atoms'])
+    row('is_targeting', [{'property': p, 'CARD_TARGET': bool(p & flag)} for p in properties],
+        'dynamic_property_unobserved' if text_targets and properties and not any(p & flag for p in properties)
+        else 'initialized_callback_family_property_observed' if properties else 'unresolved',
+        'Observed properties belong to this callback family; registration cannot see SetProperty inside '
+        'target(), so OBJECT-worded text with all-false flags is dynamic_property_unobserved, not proof of non-targeting.')
     row('effect_row', [{'runtime_ref': e['runtime_ref'], 'range': e['range']} for e in observations],
         'pendulum_range_observed' if observations and all(e['range'] == constants['LOCATION_PZONE'] for e in observations)
         else 'unresolved_row_mapping', 'PZONE target selection does not imply a pendulum effect row.')

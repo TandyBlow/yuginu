@@ -42,7 +42,7 @@ def render(base, prior, out):
         '完整字段证明、helper 参数／闭包／标签／延迟注册与个案 C 终审。', '',
         '## 验证', '',
         '本轮全部四阶段派生在主目录与 repeat 目录完整重跑，18 份关键产物逐字节一致（determinism.json）；',
-        '36/27/24/24/24/25/25 七版前序 manifest 逐件复核未变，生产文件与冻结快照一致，48 项测试通过。',
+        '36/27/24/24/24/25/25 七版前序 manifest 逐件复核未变，生产文件与冻结快照一致，49 项测试通过。',
         '验收状态不变：**草稿，DESTROY 未闭合，整体未验收**。', '']
     (out / 'report.md').write_text('\n'.join(lines), encoding='utf-8')
     return summary

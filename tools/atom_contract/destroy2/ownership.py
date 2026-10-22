@@ -76,4 +76,5 @@ SKIPPED = {
     38275183: 'shared_handler_across_two_bullet_options_needs_effect_attribution',
     39109382: 'shared_handler_across_two_effects_needs_effect_attribution',
     68077936: 'shared_handler_across_two_effects_needs_effect_attribution',
+    99940363: 'shared_handler_across_two_effects_identical_set_card_targets',
 }

@@ -78,6 +78,48 @@ ENTRIES_RAW = '''
 73193552 D73193552.1 114 c73193552.desrepop 1.3 $.body[2].expr
 75180828 D75180828.0 79 c75180828.desop 1.1 $.body[3].expr
 75180828 D75180828.2 119 c75180828.desop2 1.2 $.body[1].branches[0].body.body[0].expr
+# round eight (同形收官): 17 cards / 34 routes;
+# 99940363 skipped (shared handler across two effects with identical set-card targets,
+# registration-order proof required)——同形双候选批至此残差归零
+75775867 D75775867.0 47 c75775867.desop 1.1 $.body[1].branches[0].body.body[0].expr
+75775867 D75775867.1 69 c75775867.repop 1.2 $.body[2].expr
+76895648 D76895648.0 41 c76895648.operation 1.5 $.body[1].branches[4].body.body[2].expr
+76895648 D76895648.1 43 c76895648.operation 1.6 $.body[1].branches[5].body.body[0].expr
+78744660 D78744660.0 62 s.thop 1.1 $.body[2].branches[0].cond.lhs.lhs.rhs.lhs
+78744660 D78744660.1 85 s.desop 2.1 $.body[2].branches[0].cond.lhs.lhs.lhs.lhs.lhs
+78783557 D78783557.0 52 s.spop 1.1 $.body[1].branches[0].body.body[1].branches[0].cond.rhs.lhs
+78783557 D78783557.1 83 s.desop 1.2 $.body[1].expr
+82466274 D82466274.0 76 c82466274.desop1 1.2 $.body[1].branches[0].body.body[0].expr
+82466274 D82466274.1 94 c82466274.desop2 1.3 $.body[1].branches[0].body.body[3].expr
+87468732 D87468732.0 97 c87468732.desop 1.1 $.body[0].expr
+87468732 D87468732.1 116 c87468732.tpop 1.3 $.body[2].branches[0].cond.rhs.lhs
+88176533 D88176533.1 70 c88176533.spop2 1.2 $.body[3].branches[0].cond.lhs.rhs.lhs
+88176533 D88176533.2 56 c88176533.desop 1.1 $.body[0].expr
+89477759 D89477759.0 57 c89477759.desop1 1.1 $.body[2].branches[0].body.body[1].expr
+89477759 D89477759.1 70 c89477759.desop2 1.2 $.body[1].branches[0].cond.lhs.lhs
+89544521 D89544521.0 70 c89544521.spop 1.2 $.body[1].branches[0].cond.rhs.lhs
+89544521 D89544521.1 99 c89544521.desop 1.3 $.body[1].branches[0].body.body[0].expr
+89824842 D89824842.0 45 s.desop 1.1 $.body[1].branches[0].body.body[0].expr
+89824842 D89824842.1 66 s.desop2 1.2 $.body[1].branches[0].body.body[0].expr
+90397998 D90397998.0 55 c90397998.desop 1.1 $.body[2].branches[0].body.body[0].expr
+90397998 D90397998.1 77 c90397998.desrepop 1.2 $.body[2].expr
+# 92359409 边界：组 (1,3) 实为 DESTROY + NEGATE_EFFECT_AND_DESTROY 多原子组（沿 71801447 口径），
+# 局部绑定不代表两者全部语义成立；(1,4) 为自破组。
+92359409 D92359409.0 55 s.disop 1.3 $.body[0].branches[0].cond.rhs.lhs
+92359409 D92359409.1 69 s.rmop 1.4 $.body[1].orelse.body[0].expr
+92487128 D92487128.0 53 s.thop 1.2 $.body[3].branches[0].body.body[2].branches[0].body.body[1].expr
+92487128 D92487128.1 102 s.spop 2.1 $.body[3].branches[0].body.body[1].branches[0].body.body[4].values[0]
+# 93130021 边界：组 (1,3) 为多原子组（SS_TOKEN + SS_SELF_FROM_GY + DESTROY），SS_SELF_FROM_GY 系
+# 衍生物特召误发；tokendesop 绑定（e6 由 XX03 创建并注册至衍生物，IsRelateToCard 断链即 REASON_RULE
+# 状态性自坏）只证破坏子句对应，不代表组内特召原子成立。
+93130021 D93130021.0 60 c93130021.operation 1.2 $.body[1].branches[0].body.body[1].branches[0].body.body[0].expr
+93130021 D93130021.2 142 c93130021.tokendesop 1.3 $.body[0].expr
+95519486 D95519486.0 37 c95519486.desop 1.1 $.body[1].branches[0].body.body[0].expr
+95519486 D95519486.1 59 c95519486.desrepop 1.2 $.body[2].expr
+97417863 D97417863.1 112 c97417863.spop 1.1 $.body[5].branches[0].cond.lhs.lhs
+97417863 D97417863.2 85 c97417863.desop 2.1 $.body[1].expr
+98462037 D98462037.0 46 c98462037.desop1 1.1 $.body[2].branches[0].cond.lhs.lhs.rhs.lhs
+98462037 D98462037.1 70 c98462037.desop2 1.2 $.body[1].branches[0].body.body[0].expr
 '''
 
 
