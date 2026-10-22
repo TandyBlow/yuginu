@@ -11,6 +11,7 @@ import json
 import sys
 from importlib.util import module_from_spec, spec_from_file_location
 
+from ..common import sha
 from .ownership import SKIPPED as LIVE_SKIPPED
 
 REVIEWED_METHOD = 'manual_ownership_correspondence'
@@ -19,6 +20,7 @@ REVIEWED_METHOD = 'manual_ownership_correspondence'
 def load_frozen_ownership(out):
     """Archived scanner tables when present (stable re-runs after later rounds grow the live
     tables), else the live module (first verification of a brand-new run directory)."""
+    assert_scanner_matches_previous_manifest(out, _recorded_sources(out))
     archived = out / 'scanner/tools/atom_contract/destroy2/ownership.py'
     if archived.is_file():
         name = 'tools.atom_contract.destroy2._archived_ownership'
@@ -96,35 +98,47 @@ def write_residual(path, derivation):
     return len(rows)
 
 
+def _recorded_sources(out):
+    manifest_path = out / 'manifest.json'
+    if not manifest_path.is_file():
+        return []
+    return json.loads(manifest_path.read_text(encoding='utf-8'))['runtime_and_audit_sources']
+
+
 def archive_sources(out, entries):
     """Copy audit/runtime sources into out/scanner preserving existing frozen archives.
 
     entries: [(rel_posix, absolute_path)]。已存在的 scanner 文件一概不覆盖——复验不得把
     增长后的活表写回归档（复核者实测：覆盖后第二次复验必因缺新键而失败）。返回 manifest
-    的 runtime_and_audit_sources 条目，sha256 取归档字节，故跨复验稳定。
+    的 runtime_and_audit_sources 条目包含全部历史来源，即使活码已删除或移动。
+    先检查历史归档，缺失或漂移时失败，不用活码补写已冻结的文件。
     """
-    import hashlib
     import shutil
-    sources = []
+    recorded = _recorded_sources(out)
+    assert_scanner_matches_previous_manifest(out, recorded)
+    sources = {entry['path']: dict(entry) for entry in recorded}
     for rel, path in entries:
+        if rel in sources:
+            continue
         destination = out / 'scanner' / rel
         destination.parent.mkdir(parents=True, exist_ok=True)
         if not destination.exists():
             shutil.copyfile(path, destination)
-        digest = hashlib.sha256()
-        with destination.open('rb') as stream:
-            for block in iter(lambda: stream.read(1 << 20), b''):
-                digest.update(block)
-        sources.append({'path': rel, 'sha256': digest.hexdigest(), 'archive': f'scanner/{rel}'})
-    return sources
+        sources[rel] = {'path': rel, 'sha256': sha(destination), 'archive': f'scanner/{rel}'}
+    return list(sources.values())
 
 
 def assert_scanner_matches_previous_manifest(out, sources):
-    """防篡改对照：既有 manifest 已记录的 scanner 来源哈希必须与本次归档一致。"""
-    manifest_path = out / 'manifest.json'
-    if not manifest_path.is_file():
-        return
-    recorded = {x['path']: x['sha256']
-                for x in json.loads(manifest_path.read_text(encoding='utf-8'))['runtime_and_audit_sources']}
-    drifted = [e['path'] for e in sources if e['path'] in recorded and recorded[e['path']] != e['sha256']]
+    """逐项核对旧 manifest：归档字节与来源记录都必须保留，不受当前活码集合影响。"""
+    current = {entry['path']: entry for entry in sources}
+    drifted = []
+    for entry in _recorded_sources(out):
+        path = entry['path']
+        archive = entry.get('archive', f'scanner/{path}')
+        archived = out / archive
+        proposed = current.get(path, {})
+        if (not archived.is_file() or sha(archived) != entry['sha256']
+                or proposed.get('sha256') != entry['sha256']
+                or proposed.get('archive', archive) != archive):
+            drifted.append(path)
     assert not drifted, drifted

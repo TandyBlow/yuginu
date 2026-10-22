@@ -69,6 +69,44 @@ class TestArchivePreservation(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 assert_scanner_matches_previous_manifest(out, s)
 
+    def test_removed_live_source_keeps_archive_and_manifest_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            live = out / 'removed.py'
+            live.write_bytes(b'ORIGINAL')
+            original = archive_sources(out, [('tools/removed.py', live)])
+            manifest = out / 'manifest.json'
+            manifest.write_text(json.dumps({'runtime_and_audit_sources': original}), encoding='utf-8')
+            live.unlink()
+            for _ in range(2):
+                sources = archive_sources(out, [])
+                self.assertEqual(sources, original)
+                assert_scanner_matches_previous_manifest(out, sources)
+                manifest.write_text(json.dumps({'runtime_and_audit_sources': sources}), encoding='utf-8')
+            self.assertEqual((out / original[0]['archive']).read_bytes(), b'ORIGINAL')
+            with self.assertRaises(AssertionError):
+                assert_scanner_matches_previous_manifest(out, [])
+
+    def test_removed_live_source_cannot_hide_archive_drift_or_loss(self):
+        for missing in [False, True]:
+            with self.subTest(missing=missing), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp)
+                live = out / 'removed.py'
+                live.write_bytes(b'ORIGINAL')
+                sources = archive_sources(out, [('tools/removed.py', live)])
+                (out / 'manifest.json').write_text(json.dumps(
+                    {'runtime_and_audit_sources': sources}), encoding='utf-8')
+                live.unlink()
+                archived = out / sources[0]['archive']
+                if missing:
+                    archived.unlink()
+                else:
+                    archived.write_bytes(b'CHANGED')
+                with self.assertRaises(AssertionError):
+                    archive_sources(out, [])
+                with self.assertRaises(AssertionError):
+                    assert_scanner_matches_previous_manifest(out, sources)
+
 
 if __name__ == '__main__':
     unittest.main()
