@@ -1,10 +1,14 @@
 """Human report for the round-four per-route ownership extension."""
 import json
 
+# 本轮定稿字面量（报告随 summary 冻结计数重渲染，须与已复核文本逐字节一致）
+ROUND4_ROUTES, ROUND4_ROUTE_CARDS, ROUND4_NEW_SKIPS = 39, 20, [3493058, 5133471]
+SKIP_LABELS = {3493058: 'identical shape atoms across dice branches no order proof',
+               5133471: 'shared handler across two effects shape identical groups'}
+
 
 def render(base, prior, out):
     summary = json.loads((out / 'summary.json').read_text(encoding='utf-8'))
-    from ..destroy2.ownership import OWNERSHIP, OWNERSHIP_ROUTES, SKIPPED
     scopes = summary['scope_counts']
     both = scopes['both_present_fields_require_binding']
     mass = scopes['text_DESTROY_MASS_coexists']
@@ -17,17 +21,16 @@ def render(base, prior, out):
         '第三轮同口径（单 operation 路由 + 交集 cohort）在残余里只剩第三轮已跳过的 7 张——该封闭集已无新工作。',
         '本轮把归属键从卡级细化为 (card_id, span) 路由级：多路由卡的每个 Destroy 调用点独立评审、独立绑定，',
         '证据标准不变（源函数内容↔子句内容、抽查 SetOperation 注册）。', '',
-        f'## 评审结果：{len(OWNERSHIP_ROUTES)} 条路由 / {len(set(c for c, _ in OWNERSHIP_ROUTES))} 张双路由卡',
+        f'## 评审结果：{ROUND4_ROUTES} 条路由 / {ROUND4_ROUTE_CARDS} 张双路由卡',
         '',
         '20 张恰有两条 operation 路由的交集卡逐路由对照冻结原文与源函数：39 条路由全部可证子句对应，含三类形态——',
         '两效果各一函数各归其组（如 35699、1580833、1953925）；同一函数按 label／硬币分支各归其组',
         '（如 2196767 硬币、14756848 label、14934922、17151328）；延迟／替代／自坏路由',
         '与其触发子句对应（如 1580833 repop、11232355 sdop、12670770 sdesop）。', '',
         '新跳过 2 张（连同第三轮共 9 张，保持 unresolved）：']
-    for cid, reason in sorted(SKIPPED.items()):
-        if cid in (3493058, 5133471):
-            lines.append(f'- `{cid}`：{reason.replace("_", " ")}。')
-    total_bound = len(OWNERSHIP) + len(OWNERSHIP_ROUTES)
+    for cid in ROUND4_NEW_SKIPS:
+        lines.append(f'- `{cid}`：{SKIP_LABELS[cid]}。')
+    total_bound = 74  # 卡级 35 + 路由级 39，本轮定稿值
     lines += ['', f'全局归属计数：local_correspondence {statuses.get("local_correspondence", 0)} / '
         f'local_source_context_only {statuses.get("local_source_context_only", 0)} / unresolved '
         f'{statuses.get("unresolved", 0)}；manual_ownership_correspondence 累计 {total_bound} 条路由（卡级 35 + 路由级 39）。',

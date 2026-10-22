@@ -94,8 +94,8 @@ def decisions(card, evidence, functions):
         elif cid in OWNERSHIP and phase == 'operation_call_path':
             group_choices = [OWNERSHIP[cid]]
             method, scope = 'manual_ownership_correspondence', 'local_clause_not_full_contract'
-        elif (cid, fact['span']) in OWNERSHIP_ROUTES and phase == 'operation_call_path':
-            group_choices = [OWNERSHIP_ROUTES[(cid, fact['span'])]]
+        elif (cid, fact['fact_id']) in OWNERSHIP_ROUTES and phase == 'operation_call_path':
+            group_choices = [OWNERSHIP_ROUTES[(cid, fact['fact_id'])]]
             method, scope = 'manual_ownership_correspondence', 'local_clause_not_full_contract'
         elif phase == 'operation_call_path' and fact['route'] == 'A' and fact['api'] == 'Duel.Destroy':
             definition = functions.get(fact['function'], ('', '', {}))[2]

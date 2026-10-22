@@ -47,51 +47,64 @@ REVIEWS = '''
 OWNERSHIP = {int(cid): tuple(map(int, group.split('.')))
              for cid, group, _ in map(str.split, REVIEWS.strip().splitlines())}
 
-# Round four: per-route ownership for multi-route cards; key is (card_id, span) of the
-# Duel.Destroy call itself, so same-function branch pairs bind independently.
+# Round four onward: per-fact ownership for multi-route cards. Key is (card_id, fact_id) —
+# unique per ledger row, so same-span branch pairs bind independently and (card_id, span) is
+# provably non-injective (110 duplicate spans over 107 cards; 5133471's two facts share span 40).
+# META keeps (span, function) for review traceability; the round verify cross-checks META against
+# the ledger so stale entries fail loudly.
 ROUTES = '''
-35699 86 1.1 desop
-35699 104 1.2 spop
-1580833 39 2.1 repop
-1580833 59 1.1 desop
-1953925 55 1.1 disop
-1953925 81 1.3 desop
-2196767 22 1.1 desop
-2196767 29 1.3 desop
-2526224 48 1.1 spsop
-2526224 73 1.2 spop
-2572890 41 1.2 activate1
-3611830 88 2.1 desop
-3611830 116 1.1 negop
-3743515 47 1.1 desop
-3743515 76 1.2 atkop
-8540986 68 1.1 desop
-8540986 90 1.3 desop2
-9888196 63 1.1 desop1
-9888196 83 1.2 desop2
-10266279 60 2.1 drop
-10266279 92 1.2 spop
-11232355 44 1.1 desop
-11232355 60 1.2 sdop
-12670770 89 1.1 sdesop
-12670770 134 1.3 spop
-13331639 108 2.2 ddop
-13331639 119 1.2 desop
-14756848 87 1.2 desop
-14756848 100 1.3 desop
-14934922 71 1.1 activate
-14934922 80 1.2 activate
-15308295 72 2.1 ctop
-15308295 101 1.3 desop
-16313112 40 1.1 desop
-16313112 92 1.2 desop2
-17151328 67 1.1 desop
-17151328 72 1.2 desop
-17473466 53 2.1 negop
-17473466 77 1.2 spop
+35699 D35699.0 86 c35699.desop 1.1
+35699 D35699.1 104 c35699.spop 1.2
+1580833 D1580833.0 39 c1580833.repop 2.1
+1580833 D1580833.1 59 c1580833.desop 1.1
+1953925 D1953925.0 55 c1953925.disop 1.1
+1953925 D1953925.1 81 c1953925.desop 1.3
+2196767 D2196767.0 22 c2196767.desop 1.1
+2196767 D2196767.1 29 c2196767.desop 1.3
+2526224 D2526224.0 48 s.spsop 1.1
+2526224 D2526224.1 73 s.spop 1.2
+2572890 D2572890.0 41 c2572890.activate1 1.2
+3611830 D3611830.0 88 c3611830.desop 2.1
+3611830 D3611830.1 116 c3611830.negop 1.1
+3743515 D3743515.0 47 s.desop 1.1
+3743515 D3743515.1 76 s.atkop 1.2
+8540986 D8540986.0 68 s.desop 1.1
+8540986 D8540986.1 90 s.desop2 1.3
+9888196 D9888196.0 63 c9888196.desop1 1.1
+9888196 D9888196.1 83 c9888196.desop2 1.2
+10266279 D10266279.0 60 s.drop 2.1
+10266279 D10266279.1 92 s.spop 1.2
+11232355 D11232355.0 44 c11232355.desop 1.1
+11232355 D11232355.1 60 c11232355.sdop 1.2
+12670770 D12670770.2 89 c12670770.sdesop 1.1
+12670770 D12670770.1 134 c12670770.spop 1.3
+13331639 D13331639.0 108 c13331639.ddop 2.2
+13331639 D13331639.1 119 c13331639.desop 1.2
+14756848 D14756848.0 87 c14756848.desop 1.2
+14756848 D14756848.1 100 c14756848.desop 1.3
+14934922 D14934922.0 71 c14934922.activate 1.1
+14934922 D14934922.1 80 c14934922.activate 1.2
+15308295 D15308295.0 72 c15308295.ctop 2.1
+15308295 D15308295.1 101 c15308295.desop 1.3
+16313112 D16313112.0 40 c16313112.desop 1.1
+16313112 D16313112.2 92 c16313112.desop2 1.2
+17151328 D17151328.0 67 s.desop 1.1
+17151328 D17151328.1 72 s.desop 1.2
+17473466 D17473466.0 53 s.negop 2.1
+17473466 D17473466.1 77 s.spop 1.2
+# round five: 3493058 re-judged by content (quantity is the discriminator; the third bullet's
+# SELF_LP_DAMAGE atom pins eid3, so eid1/eid2 are the two destroy bullets in text order)
+3493058 D3493058.0 30 c3493058.activate 1.2
+3493058 D3493058.1 35 c3493058.activate 1.1
 '''
-OWNERSHIP_ROUTES = {(int(cid), int(span)): tuple(map(int, group.split('.')))
-                    for cid, span, group, _ in map(str.split, ROUTES.strip().splitlines())}
+OWNERSHIP_ROUTES = {}
+OWNERSHIP_ROUTE_META = {}
+for _line in ROUTES.strip().splitlines():
+    if _line.startswith('#'):
+        continue
+    _cid, _fid, _span, _fn, _group = _line.split()
+    OWNERSHIP_ROUTES[(int(_cid), _fid)] = tuple(map(int, _group.split('.')))
+    OWNERSHIP_ROUTE_META[(int(_cid), _fid)] = (int(_span), _fn)
 
 SKIPPED = {
     31386180: 'parser_split_both_groups_from_clause_2',
@@ -101,6 +114,5 @@ SKIPPED = {
     72427512: 'parser_split_action_fragments_across_same_effect_groups',
     62892347: 'runtime_coin_branch_serves_both_clauses',
     70488851: 'runtime_label_branch_serves_both_clauses',
-    3493058: 'identical_shape_atoms_across_dice_branches_no_order_proof',
     5133471: 'shared_handler_across_two_effects_shape_identical_groups',
 }

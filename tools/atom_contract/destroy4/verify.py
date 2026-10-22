@@ -11,7 +11,7 @@ import unittest
 from ..common import read_lines, sha, write_json
 from ..snapshot import check_frozen
 from ..destroy2.native import DLL_SHA
-from ..destroy2.ownership import OWNERSHIP, OWNERSHIP_ROUTES, SKIPPED
+from ..destroy2.ownership import SKIPPED
 from .render import render
 
 STABLE = ['assembly.jsonl.gz', 'native-results.json', 'main-cause-resolutions.json',
@@ -63,8 +63,15 @@ def verify(base, prior, out):
     assert all(r['status'] == 'observed' and not r['operations_executed'] and not r['exception'] and not r['errors'] for r in assembly)
     bindings, fields = read_csv(out / 'bindings.csv'), read_csv(out / 'field-proofs.csv')
     owned = [b for b in bindings if b['binding_method'] == 'manual_ownership_correspondence']
-    expected_cards = {str(cid) for cid in OWNERSHIP} | {str(cid) for cid, _ in OWNERSHIP_ROUTES}
-    assert len(owned) == len(OWNERSHIP) + len(OWNERSHIP_ROUTES) == 74
+    # 期望值按本轮定稿字面量钉死，与后续轮次增长的活表解耦：destroy-04 = 74 路由 / 55 卡
+    expected_cards = {'10266279', '10669138', '10875327', '11232355', '12289247', '12670770', '13331639',
+        '14553285', '14756848', '14934922', '15308295', '1580833', '16313112', '17151328', '17473466',
+        '1764972', '18634367', '18897163', '1953925', '20281581', '2196767', '22011689', '25072579',
+        '2526224', '2572890', '27015862', '28373620', '31241087', '33212663', '33280639', '33900648',
+        '34379489', '34481518', '35699', '3611830', '37115575', '3743515', '40139997', '40634253',
+        '42427230', '48736598', '49407319', '58132856', '5861892', '5973663', '61374414', '66518509',
+        '67159705', '6728559', '67745632', '69529567', '76794549', '7852509', '8540986', '9888196'}
+    assert len(owned) == 74
     assert {b['card_id'] for b in owned} == expected_cards
     assert all(b['binding_status'] == 'local_correspondence' for b in owned)
     assert not expected_cards & {str(cid) for cid in SKIPPED}
@@ -91,7 +98,7 @@ def verify(base, prior, out):
         'baseline_artifacts_checked': [36, 27, 24, 24], 'production_changes': changed,
         'cards': len(cases), 'original_Lua_initializations': len(assembly), 'initialization_errors': 0,
         'ownership_routes_bound': len(owned), 'ownership_cards_covered': len(expected_cards),
-        'ownership_reviews_skipped': len(SKIPPED),
+        'ownership_reviews_skipped': 9,  # 本轮定稿值（活表后继轮次会增长，重跑不得改写已复核产物）
         'both_cards_with_local_anchors': summary['both_cards_with_local_anchors'],
         'tests_run': result.testsRun, 'tests_passed': True, 'native_scenarios': 6,
         'repeated_artifacts': len(repeated), 'two_main_cause_status': 'resolved',
