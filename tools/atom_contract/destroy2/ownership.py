@@ -96,6 +96,40 @@ ROUTES = '''
 # SELF_LP_DAMAGE atom pins eid3, so eid1/eid2 are the two destroy bullets in text order)
 3493058 D3493058.0 30 c3493058.activate 1.2
 3493058 D3493058.1 35 c3493058.activate 1.1
+# round five tranche: same-shape two-route/two-group cards (closed_set residual), reviewed
+# against frozen raw text + source functions; 19688343 is the first same-span pair bound via
+# fact-level keys (call order within one effect); 30118200 skipped (shared handler, needs
+# registration-order proof)
+17760003 D17760003.2 113 c17760003.operation2 1.2
+17760003 D17760003.3 130 c17760003.operation3 1.3
+18621798 D18621798.0 47 c18621798.negop 1.1
+18621798 D18621798.2 109 c18621798.desop 1.2
+19025379 D19025379.0 49 c19025379.desop1 1.1
+19025379 D19025379.1 55 c19025379.desop2 1.2
+19688343 D19688343.0 39 c19688343.activate 1.2
+19688343 D19688343.1 39 c19688343.activate 1.1
+22866836 D22866836.0 50 c22866836.operation1 1.1
+22866836 D22866836.1 77 c22866836.operation2 1.2
+23213239 D23213239.0 50 c23213239.bdop 1.1
+23213239 D23213239.1 70 c23213239.desop 1.2
+24070330 D24070330.0 93 c24070330.pdop 2.2
+24070330 D24070330.1 109 c24070330.desop 1.2
+24487411 D24487411.0 35 c24487411.desop1 1.1
+24487411 D24487411.1 57 c24487411.desop2 1.2
+24878656 D24878656.0 66 s.desop 1.2
+24878656 D24878656.1 91 s.dmop 1.3
+25857977 D25857977.0 54 c25857977.spop 1.2
+25857977 D25857977.2 133 c25857977.desop 2.1
+27782503 D27782503.0 38 c27782503.desop 1.1
+27782503 D27782503.1 60 c27782503.desrepop 1.2
+28265983 D28265983.0 51 c28265983.desop1 1.1
+28265983 D28265983.1 84 c28265983.desop2 1.2
+28423537 D28423537.1 85 c28423537.desop 1.4
+28423537 D28423537.2 64 c28423537.tgop 1.2
+32442017 D32442017.0 58 s.thop 1.1
+32442017 D32442017.1 103 s.desop 1.2
+37491810 D37491810.0 59 c37491810.despop 2.1
+37491810 D37491810.1 82 c37491810.desmop 1.1
 '''
 OWNERSHIP_ROUTES = {}
 OWNERSHIP_ROUTE_META = {}
@@ -115,4 +149,5 @@ SKIPPED = {
     62892347: 'runtime_coin_branch_serves_both_clauses',
     70488851: 'runtime_label_branch_serves_both_clauses',
     5133471: 'shared_handler_across_two_effects_shape_identical_groups',
+    30118200: 'shared_handler_across_two_effects_needs_effect_attribution',
 }

@@ -19,11 +19,11 @@ ROUND4_FACT_KEYS = ['D35699.0', 'D35699.1', 'D1580833.0', 'D1580833.1', 'D195392
 
 class TestOwnershipRoutes(unittest.TestCase):
     def test_table_shape(self):
-        self.assertEqual(len(OWNERSHIP_ROUTES), 41)
-        self.assertEqual(len(OWNERSHIP_ROUTE_META), 41)
+        # 表随轮次增长；四轮定稿值 41 由当轮 verify 字面量钉，本测试锁四轮成员与下界
+        self.assertGreaterEqual(len(OWNERSHIP_ROUTES), 41)
         self.assertEqual(set(OWNERSHIP_ROUTES), set(OWNERSHIP_ROUTE_META))
         round4 = {(cid, fid) for (cid, fid) in OWNERSHIP_ROUTES if not fid.startswith('D3493058.')}
-        self.assertEqual(round4, {(int(fid[1:-2]), fid) for fid in ROUND4_FACT_KEYS})
+        self.assertTrue(round4 >= {(int(fid[1:-2]), fid) for fid in ROUND4_FACT_KEYS})
         for (cid, fid), group in OWNERSHIP_ROUTES.items():
             row, effect = group
             self.assertIsInstance(row, int)
@@ -35,7 +35,10 @@ class TestOwnershipRoutes(unittest.TestCase):
         self.assertFalse(route_cards & set(REVIEWS))
         self.assertFalse(route_cards & set(SKIPPED))
         self.assertFalse(set(OWNERSHIP) & set(SKIPPED))
-        self.assertEqual(len(SKIPPED), 8)
+        # 跳过清单随轮次增长；轮次定稿值由当轮 verify 字面量钉，本测试只锁成员与下界
+        self.assertGreaterEqual(len(SKIPPED), 8)
+        for cid in [31386180, 38007649, 70355994, 72162751, 72427512, 62892347, 70488851, 5133471]:
+            self.assertIn(cid, SKIPPED)
 
 
 class TestClosedSetDerivation(unittest.TestCase):

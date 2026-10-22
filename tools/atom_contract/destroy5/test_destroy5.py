@@ -1,0 +1,42 @@
+"""Round-five table integrity: same-shape tranche bindings and skip accounting."""
+import unittest
+from ..destroy2.ownership import OWNERSHIP, OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED
+from ..destroy2.reviews116 import REVIEWS
+
+# 本轮定稿：路由级表 71 条（四轮 39 + 3493058 改判 2 + 同形批 30），卡级 35 不变
+ROUND5_ROUTE_TOTAL = 71
+ROUND5_SKIP_TOTAL = 9
+ROUND5_NEW_ROUTE_CARDS = ['17760003', '18621798', '19025379', '19688343', '22866836', '23213239',
+    '24070330', '24487411', '24878656', '25857977', '27782503', '28265983', '28423537', '32442017',
+    '37491810']
+
+
+class TestRoundFiveTable(unittest.TestCase):
+    def test_table_shape(self):
+        self.assertEqual(len(OWNERSHIP_ROUTES), ROUND5_ROUTE_TOTAL)
+        self.assertEqual(set(OWNERSHIP_ROUTES), set(OWNERSHIP_ROUTE_META))
+        self.assertEqual(len(OWNERSHIP), 35)
+
+    def test_new_tranche_cards_each_have_two_routes(self):
+        for cid in ROUND5_NEW_ROUTE_CARDS:
+            routes = [k for k in OWNERSHIP_ROUTES if k[0] == int(cid)]
+            self.assertEqual(len(routes), 2, cid)
+            groups = {OWNERSHIP_ROUTES[k] for k in routes}
+            self.assertEqual(len(groups), 2, f'{cid} two routes must bind distinct groups')
+
+    def test_same_span_pair_bound_distinctly(self):
+        # 19688343：同 span 39 两条 fact 各归其组——(cid, span) 旧键做不到的形态
+        pair = {OWNERSHIP_ROUTES[(19688343, fid)] for fid in ['D19688343.0', 'D19688343.1']}
+        self.assertEqual(pair, {(1, 2), (1, 1)})
+
+    def test_skip_accounting(self):
+        self.assertEqual(len(SKIPPED), ROUND5_SKIP_TOTAL)
+        self.assertIn(30118200, SKIPPED)
+        route_cards = {cid for cid, _ in OWNERSHIP_ROUTES}
+        self.assertFalse(route_cards & set(SKIPPED))
+        self.assertFalse(route_cards & set(REVIEWS))
+        self.assertFalse(route_cards & set(OWNERSHIP))
+
+
+if __name__ == '__main__':
+    unittest.main()
