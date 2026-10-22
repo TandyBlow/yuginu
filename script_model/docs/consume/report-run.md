@@ -7,8 +7,8 @@
 - 本报告为无 live adapter 的结构模式；状态读取及副作用请求保留待执行调用
 - live 适配与六张样例同版引擎对照另报：[engine/engine-run.md](engine/engine-run.md)；本结构命令不重复执行引擎场景
 - 完整派生轨迹：[report-traces.jsonl](report-traces.jsonl)（实例、快照、闭包捕获、调用实参、副作用和未支持项）
-- 引擎依赖 helper 副作用：{'AddCodeList': 16}（AddCodeList 未执行其 IsStatus 分支）
-- 其他卡内 helper 待实现：{'AddSetNameMonsterList': 1, 'AddFusionProcCode3': 2, 'ContactFusionSendToDeck': 2, 'AddContactFusionProcedure': 2, 'AddXyzProcedure': 1, 'NonTuner': 1, 'AddSynchroProcedure': 1, 'RegisterMergedDelayedEvent_ToSingleCard': 1, 'EnablePendulumAttribute': 1, 'RegisterMergedDelayedEvent': 1}（不属于本轮 76 个创建点；见轨迹）
+- 引擎依赖 helper 副作用：{'AddCodeList': 16, 'RegisterMergedDelayedEvent_ToSingleCard': 1}（AddCodeList 未执行其 IsStatus 分支）
+- 其他卡内 helper 待实现：{'AddSetNameMonsterList': 1, 'AddFusionProcCode3': 2, 'ContactFusionSendToDeck': 2, 'AddContactFusionProcedure': 2, 'AddXyzProcedure': 1, 'NonTuner': 1, 'AddSynchroProcedure': 1, 'EnablePendulumAttribute': 1, 'RegisterMergedDelayedEvent': 1}（不属于本轮 76 个创建点；见轨迹）
 - 其他引擎待求值调用：{'card_method:GetOriginalType': 2, 'engine_call:Duel.AddCustomActivityCounter': 7, 'card_method:GetLink': 3, 'card_method:EnableReviveLimit': 18, 'card_method:SetSPSummonOnce': 1}
 
 ## 状态说明
