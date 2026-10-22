@@ -47,6 +47,52 @@ REVIEWS = '''
 OWNERSHIP = {int(cid): tuple(map(int, group.split('.')))
              for cid, group, _ in map(str.split, REVIEWS.strip().splitlines())}
 
+# Round four: per-route ownership for multi-route cards; key is (card_id, span) of the
+# Duel.Destroy call itself, so same-function branch pairs bind independently.
+ROUTES = '''
+35699 86 1.1 desop
+35699 104 1.2 spop
+1580833 39 2.1 repop
+1580833 59 1.1 desop
+1953925 55 1.1 disop
+1953925 81 1.3 desop
+2196767 22 1.1 desop
+2196767 29 1.3 desop
+2526224 48 1.1 spsop
+2526224 73 1.2 spop
+2572890 41 1.2 activate1
+3611830 88 2.1 desop
+3611830 116 1.1 negop
+3743515 47 1.1 desop
+3743515 76 1.2 atkop
+8540986 68 1.1 desop
+8540986 90 1.3 desop2
+9888196 63 1.1 desop1
+9888196 83 1.2 desop2
+10266279 60 2.1 drop
+10266279 92 1.2 spop
+11232355 44 1.1 desop
+11232355 60 1.2 sdop
+12670770 89 1.1 sdesop
+12670770 134 1.3 spop
+13331639 108 2.2 ddop
+13331639 119 1.2 desop
+14756848 87 1.2 desop
+14756848 100 1.3 desop
+14934922 71 1.1 activate
+14934922 80 1.2 activate
+15308295 72 2.1 ctop
+15308295 101 1.3 desop
+16313112 40 1.1 desop
+16313112 92 1.2 desop2
+17151328 67 1.1 desop
+17151328 72 1.2 desop
+17473466 53 2.1 negop
+17473466 77 1.2 spop
+'''
+OWNERSHIP_ROUTES = {(int(cid), int(span)): tuple(map(int, group.split('.')))
+                    for cid, span, group, _ in map(str.split, ROUTES.strip().splitlines())}
+
 SKIPPED = {
     31386180: 'parser_split_both_groups_from_clause_2',
     38007649: 'parser_split_identical_scopes_both_groups',
@@ -55,4 +101,6 @@ SKIPPED = {
     72427512: 'parser_split_action_fragments_across_same_effect_groups',
     62892347: 'runtime_coin_branch_serves_both_clauses',
     70488851: 'runtime_label_branch_serves_both_clauses',
+    3493058: 'identical_shape_atoms_across_dice_branches_no_order_proof',
+    5133471: 'shared_handler_across_two_effects_shape_identical_groups',
 }

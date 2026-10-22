@@ -3,7 +3,7 @@ from ..common import dumps
 from ..destroy.targets import symbols
 from .flow import negation_guard
 from .observed import schedule
-from .ownership import OWNERSHIP
+from .ownership import OWNERSHIP, OWNERSHIP_ROUTES
 from .reviews116 import REVIEWS
 
 REMOVAL = {'DESTROY', 'DESTROY_MASS', 'NEGATE_EFFECT_AND_DESTROY',
@@ -93,6 +93,9 @@ def decisions(card, evidence, functions):
             method, scope = 'manual_source_clause_correspondence', 'local_clause_not_full_contract'
         elif cid in OWNERSHIP and phase == 'operation_call_path':
             group_choices = [OWNERSHIP[cid]]
+            method, scope = 'manual_ownership_correspondence', 'local_clause_not_full_contract'
+        elif (cid, fact['span']) in OWNERSHIP_ROUTES and phase == 'operation_call_path':
+            group_choices = [OWNERSHIP_ROUTES[(cid, fact['span'])]]
             method, scope = 'manual_ownership_correspondence', 'local_clause_not_full_contract'
         elif phase == 'operation_call_path' and fact['route'] == 'A' and fact['api'] == 'Duel.Destroy':
             definition = functions.get(fact['function'], ('', '', {}))[2]
