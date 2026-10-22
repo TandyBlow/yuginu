@@ -28,7 +28,33 @@ from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, Amp
 from database.card_db import TYPE_FUSION, TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK
 from utils import clamp
 import re
-from ._isd_small_b import _apply_dynamic_specificity
+from ._isd_support import _apply_dynamic_specificity
+
+def _fusion_fallback_base(card: Card, deck: List[Card]) -> float:
+    """无 MaterialRequirement 时的融合怪兽回退：从效果文本粗提素材约束扣分，
+    并按 D 中融合手段密度回加（P48·GAP-11）。"""
+    et = card.cdesc
+    exact_names = len(re.findall(r'\u300c([^\u300d]+)\u300d', et.split('\u3000')[0] if '\u3000' in et else et[:100]))
+    archetype_mats = len(re.findall(r'\u300c[^\u300d]+\u300d怪兽', et))
+    m_count = re.search(r'[×x](\d+)', et)
+    mat_total = int(m_count.group(1)) if m_count else 2
+    base = 5.0 - exact_names * 1.0
+    base -= min(archetype_mats * 0.5, 1.5)
+    if mat_total >= 3:
+        base -= (mat_total - 2) * 0.8
+    fusion_enablers = sum(1 for other in deck
+                         if other.cname != card.cname
+                         for m, full, atoms in iter_effect_groups_full(other, ROW_MAIN)
+                         for a in atoms
+                         if a.type == "FUSION_SUMMON" or meta_value(full, 'FUSION_ENABLER', False))
+    has_fusion_spell = any(
+        has_declaration(other, 'FUSION_SPELL_PRESENCE')
+        for other in deck if other.cname != card.cname
+    )
+    if fusion_enablers > 0 or has_fusion_spell:
+        base += min(fusion_enablers * 0.3 + (0.5 if has_fusion_spell else 0), 1.5)
+    return base
+
 
 def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
     """额外卡组怪兽ISD (spec §4.1.2)"""
@@ -54,26 +80,7 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
             # 回退：从效果文本中粗略提取素材约束（原有逻辑）
             base = 5.0
             if card.ctype & TYPE_FUSION:
-                et = card.cdesc
-                exact_names = len(re.findall(r'\u300c([^\u300d]+)\u300d', et.split('\u3000')[0] if '\u3000' in et else et[:100]))
-                archetype_mats = len(re.findall(r'\u300c[^\u300d]+\u300d怪兽', et))
-                m_count = re.search(r'[×x](\d+)', et)
-                mat_total = int(m_count.group(1)) if m_count else 2
-                base -= exact_names * 1.0
-                base -= min(archetype_mats * 0.5, 1.5)
-                if mat_total >= 3:
-                    base -= (mat_total - 2) * 0.8
-                fusion_enablers = sum(1 for other in deck
-                                     if other.cname != card.cname
-                                     for m, full, atoms in iter_effect_groups_full(other, ROW_MAIN)
-                                     for a in atoms
-                                     if a.type == "FUSION_SUMMON" or meta_value(full, 'FUSION_ENABLER', False))
-                has_fusion_spell = any(
-                    has_declaration(other, 'FUSION_SPELL_PRESENCE')
-                    for other in deck if other.cname != card.cname
-                )
-                if fusion_enablers > 0 or has_fusion_spell:
-                    base += min(fusion_enablers * 0.3 + (0.5 if has_fusion_spell else 0), 1.5)
+                base = _fusion_fallback_base(card, deck)
             elif card.ctype & TYPE_SYNCHRO:
                 # §9.5 同调素材组合枚举（2026-08-02 实现）：
                 # D 中凑不出"1调整+N非调整"等级和==目标 → 压低 ISD（难出场）
@@ -103,4 +110,7 @@ def _isd_extra_deck(card: Card, deck: List[Card]) -> float:
         xyz_isd = xyz_change_path_isd(card, deck)
         if xyz_isd > 0:
             base = max(base, xyz_isd)
-        return base
+        # spec §4.1.2: ISD_ED = material_availability × 10，availability ∈ [0,1]，
+        # ISD 本应落在 [1,10]。2026-10-02 补 clamp：修复 26+ 张额外怪兽 ISD 越界
+        # （实测最高 15.9，经 ACC 0.30 权重系统性高估额外卡组怪兽可出性）。
+        return clamp(base, 1, 10)

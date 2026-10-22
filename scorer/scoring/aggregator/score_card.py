@@ -13,7 +13,8 @@ from scoring.eff import calculate_efficiency
 from database.card_db import CardDatabase, determine_monster_type
 
 def score_card(card: Card, deck: List[Card],
-               opponent_deck: Optional[List[Card]] = None) -> dict:
+               opponent_deck: Optional[List[Card]] = None,
+               ctx=None) -> dict:
     """
     综合评分入口。整合：
     - ICP独立计算（无跨卡依赖）
@@ -28,7 +29,7 @@ def score_card(card: Card, deck: List[Card],
 
     icp = calculate_icp(card, deck)
     # §5.9.3: 存储ICP到card，供calculate_loop_bonus等函数使用
-    acc = calculate_acc(card, deck)
+    acc = calculate_acc(card, deck, ctx)
     syn = calculate_syn(card, deck)
     # P52-ARCH-4: deck-aware cost_as_effect re-evaluation
     # _detect_cost_as_effect在ICP阶段已做保守估算（无deck），
