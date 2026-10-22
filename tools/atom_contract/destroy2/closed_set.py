@@ -23,12 +23,35 @@ def load_frozen_ownership(out):
     assert_scanner_matches_previous_manifest(out, _recorded_sources(out))
     archived = out / 'scanner/tools/atom_contract/destroy2/ownership.py'
     if archived.is_file():
-        name = 'tools.atom_contract.destroy2._archived_ownership'
-        spec = spec_from_file_location(name, archived)
-        mod = module_from_spec(spec)
-        mod.__package__ = 'tools.atom_contract.destroy2'
-        sys.modules[name] = mod
-        spec.loader.exec_module(mod)
+        pkg = 'tools.atom_contract.destroy2'
+        # 归档依赖隔离：拆表后的归档 ownership 会 from .routes_45/.routes_67 导入——
+        # 先把该轮 scanner 里的依赖模块以正式名插入 sys.modules 遮蔽活模块，exec 完毕
+        # 按 saved 还原（复核者实测：否则活 routes 增长会改变冻结加载结果且归档哈希不变）
+        saved, inserted = {}, {}
+        for dep in ['routes_45', 'routes_67']:
+            dep_file = archived.parent / (dep + '.py')
+            if not dep_file.is_file():
+                continue  # 单体归档（第五/六轮）无拆分依赖，直接执行归档本体
+            name = pkg + '.' + dep
+            saved[name] = sys.modules.get(name)
+            dep_spec = spec_from_file_location(name, dep_file)
+            dep_mod = module_from_spec(dep_spec)
+            dep_mod.__package__ = pkg
+            sys.modules[name] = dep_mod
+            dep_spec.loader.exec_module(dep_mod)
+            inserted[name] = dep_mod
+        try:
+            spec = spec_from_file_location(pkg + '._archived_ownership', archived)
+            mod = module_from_spec(spec)
+            mod.__package__ = pkg
+            sys.modules[spec.name] = mod
+            spec.loader.exec_module(mod)
+        finally:
+            for name in inserted:
+                if saved[name] is None:
+                    del sys.modules[name]
+                else:
+                    sys.modules[name] = saved[name]
         return mod.OWNERSHIP_ROUTES, mod.OWNERSHIP_ROUTE_META, mod.SKIPPED
     from .ownership import OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED
     return OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED

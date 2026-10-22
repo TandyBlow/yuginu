@@ -54,6 +54,8 @@ ENTRIES_RAW = '''
 59712426 D59712426.1 88 s.fdesop 1.3 $.body[1].expr
 61465001 D61465001.0 91 c61465001.desop1 1.3 $.body[3].branches[0].body.body[0].branches[0].cond.lhs.lhs.lhs.lhs
 61465001 D61465001.1 124 c61465001.desop2 1.4 $.body[1].branches[0].body.body[0].expr
+# 61529473 边界：组 (1,1) 的唯一去除原子即 ordinal5 的 DESTROY_MASS（源自减半子句），
+# 不视为该 MASS 原子已对应——绑定只证①「那张卡破坏」的原文子句对应。
 61529473 D61529473.0 70 c61529473.atkop 1.1 $.body[2].branches[0].cond.rhs.lhs
 61529473 D61529473.1 120 c61529473.desop 1.3 $.body[1].branches[0].body.body[0].expr
 64182380 D64182380.0 54 s.dmop 1.1 $.body[1].expr
@@ -68,6 +70,8 @@ ENTRIES_RAW = '''
 70569684 D70569684.1 60 c70569684.setop 1.2 $.body[2].branches[0].cond.lhs.lhs.rhs.lhs
 70771599 D70771599.0 53 c70771599.desop 1.1 $.body[1].branches[0].body.body[0].expr
 70771599 D70771599.1 72 c70771599.ddop 1.2 $.body[3].branches[0].cond.rhs.lhs
+# 71801447 边界：组 (1,2) 实为 DESTROY_MASS + NEGATE_EFFECT_AND_DESTROY +
+# NEGATE_ACTIVATION_AND_DESTROY 三种旧原子；局部绑定不代表三者全部语义成立。
 71801447 D71801447.0 94 s.desop 2.2 $.body[1].branches[0].body.body[0].expr
 71801447 D71801447.1 187 s.negop 1.2 $.body[2].expr
 73193552 D73193552.0 92 c73193552.atkop 1.2 $.body[1].branches[0].body.body[0].expr

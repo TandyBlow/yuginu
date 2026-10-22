@@ -1,5 +1,8 @@
 """Round-seven table integrity: same-shape tranche continuation."""
+import sys
 import unittest
+from pathlib import Path
+from ..destroy2.closed_set import load_frozen_ownership
 from ..destroy2.ownership import OWNERSHIP, OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED
 from ..destroy2.reviews116 import REVIEWS
 
@@ -30,6 +33,21 @@ class TestRoundSevenTable(unittest.TestCase):
         self.assertFalse(route_cards & set(SKIPPED))
         self.assertFalse(route_cards & set(REVIEWS))
         self.assertFalse(route_cards & set(OWNERSHIP))
+
+
+    def test_frozen_load_immune_to_live_routes_growth(self):
+        # P1 回归：活 routes_67 增长后，冻结加载仍为本轮定稿 137/12，且活模块身份还原
+        from ..destroy2 import routes_67 as live
+        RUN = Path(__file__).resolve().parents[3] / 'docs/tasks/atom-contract-v2/runs/20261022-destroy-07'
+        original = live.entries
+        live.entries = lambda: list(original) + [(9999999, 'D9999999.0', 1, 'f', (1, 1), '$.x')]
+        try:
+            routes, meta, skipped = load_frozen_ownership(RUN)
+            self.assertEqual((len(routes), len(skipped)), (137, 12))
+        finally:
+            live.entries = original
+        self.assertEqual(len(OWNERSHIP_ROUTES), 137)
+        self.assertTrue(sys.modules['tools.atom_contract.destroy2.routes_67'] is live)
 
 
 if __name__ == '__main__':
