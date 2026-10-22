@@ -49,6 +49,22 @@ def derive(bindings_path, differences_path):
             'shapes': {f'{k[0]}route_{k[1]}group': v for k, v in sorted(shapes.items())}}
 
 
+def group_mismatches(bound_rows, routes):
+    """fact→文本组的组值断言：META 只锁 AST 路径，交换同 span 两条绑定的组值须在此拦下。
+
+    bound_rows: {(card_id, fact_id): row}，row 需含 text_groups（JSON，如 "[[1,2]]"）。
+    返回 [(key, ledger_text_groups)]，空列表即全一致。
+    """
+    bad = []
+    for key, group in routes.items():
+        row = bound_rows.get(key)
+        if row is None:
+            bad.append((key, 'unbound'))
+        elif json.loads(row['text_groups']) != [list(group)]:
+            bad.append((key, row['text_groups']))
+    return bad
+
+
 def write_residual(path, derivation):
     fields = ['card_id', 'fact_id', 'span', 'routes_per_card', 'candidate_groups', 'binding_method', 'binding_status']
     rows = sorted(derivation['residual'], key=lambda r: (r['card_id'], r['fact_id']))

@@ -61,6 +61,7 @@ def verify(base, prior, out):
     assembly = list(read_lines(out / 'assembly.jsonl.gz'))
     assert len(assembly) == len({r['card_id'] for r in assembly}) == 3251
     assert all(r['status'] == 'observed' and not r['operations_executed'] and not r['exception'] and not r['errors'] for r in assembly)
+    from ..destroy2.closed_set import derive, group_mismatches, write_residual
     bindings, fields = read_csv(out / 'bindings.csv'), read_csv(out / 'field-proofs.csv')
     owned = [b for b in bindings if b['binding_method'] == 'manual_ownership_correspondence']
     # 期望值按本轮定稿字面量钉死，与后续轮次增长的活表解耦：destroy-05 = 106 路由 / 71 卡
@@ -86,11 +87,13 @@ def verify(base, prior, out):
     bound_keys = {(int(r['card_id']), r['fact_id']) for r in owned}
     # 路由级表 ⊆ 绑定（差集即卡级表 OWNERSHIP 的绑定，各卡恰一条 op 路由无交换面）
     assert OWNERSHIP_ROUTES.keys() <= bound_keys, (OWNERSHIP_ROUTES.keys() - bound_keys)
+    # 组值断言：META 只锁 fact→AST 路径，fact→文本组须逐键比对——交换同 span 绑定的组值在此拦下
+    bound_by_key = {(int(r['card_id']), r['fact_id']): r for r in owned}
+    assert not group_mismatches(bound_by_key, OWNERSHIP_ROUTES)
     for key in OWNERSHIP_ROUTES:
         assert ledger_meta[key] == OWNERSHIP_ROUTE_META[key], (key, ledger_meta[key], OWNERSHIP_ROUTE_META[key])
     assert not expected_cards & {str(cid) for cid in SKIPPED}
     # 封闭集完备性：population = bound ∪ skipped ∪ residual；同形（恰 2 路由×恰 2 组）残余定稿 54 张
-    from ..destroy2.closed_set import derive, write_residual
     derivation = derive(out / 'bindings.csv', out / 'differences.csv')
     pop_keys = {(r['card_id'], r['fact_id']) for r in derivation['population']}
     covered = bound_keys | {(int(r['card_id']), r['fact_id']) for r in derivation['skipped']} \
@@ -129,6 +132,7 @@ def verify(base, prior, out):
         'ownership_routes_bound': len(owned), 'ownership_cards_covered': len(expected_cards),
         'ownership_reviews_skipped': 9,  # 本轮定稿值（活表后继轮次会增长，重跑不得改写已复核产物）
         'same_shape_residual_cards': 54, 'meta_triples_checked': len(OWNERSHIP_ROUTES),
+        'group_values_checked': len(OWNERSHIP_ROUTES),
         'both_cards_with_local_anchors': summary['both_cards_with_local_anchors'],
         'tests_run': result.testsRun, 'tests_passed': True, 'native_scenarios': 6,
         'repeated_artifacts': len(repeated), 'two_main_cause_status': 'resolved',

@@ -1,4 +1,5 @@
 """Round-five table integrity: same-shape tranche bindings and skip accounting."""
+import json
 import unittest
 from ..destroy2.ownership import OWNERSHIP, OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED
 from ..destroy2.reviews116 import REVIEWS
@@ -33,6 +34,17 @@ class TestRoundFiveTable(unittest.TestCase):
         self.assertTrue(OWNERSHIP_ROUTE_META[(19688343, 'D19688343.1')][2].endswith('cond.rhs.lhs'))
         for key in OWNERSHIP_ROUTE_META:
             self.assertEqual(len(OWNERSHIP_ROUTE_META[key]), 3)
+
+    def test_group_value_swap_detected_on_non_special_card(self):
+        # 非特例交换负例：19025379（两函数各一 Destroy）组值互换 → 组值断言必报；
+        # 全表一致 → 空列表。verify5 对全部 71 键调用同一函数。
+        from ..destroy2.closed_set import group_mismatches
+        rows = {k: {'text_groups': json.dumps([list(g)])} for k, g in OWNERSHIP_ROUTES.items()}
+        self.assertEqual(group_mismatches(rows, OWNERSHIP_ROUTES), [])
+        rows[(19025379, 'D19025379.0')]['text_groups'] = '[[1,2]]'  # 表值 (1,1)
+        rows[(19025379, 'D19025379.1')]['text_groups'] = '[[1,1]]'  # 表值 (1,2)
+        bad = group_mismatches(rows, OWNERSHIP_ROUTES)
+        self.assertEqual({k for k, _ in bad}, {(19025379, 'D19025379.0'), (19025379, 'D19025379.1')})
 
     def test_skip_accounting(self):
         self.assertEqual(len(SKIPPED), ROUND5_SKIP_TOTAL)
