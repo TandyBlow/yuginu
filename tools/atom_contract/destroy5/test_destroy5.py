@@ -14,7 +14,8 @@ ROUND5_NEW_ROUTE_CARDS = ['17760003', '18621798', '19025379', '19688343', '22866
 
 class TestRoundFiveTable(unittest.TestCase):
     def test_table_shape(self):
-        self.assertEqual(len(OWNERSHIP_ROUTES), ROUND5_ROUTE_TOTAL)
+        # 表随轮次增长；五轮定稿值 71 由当轮 verify 字面量钉，本测试锁五轮成员与下界
+        self.assertGreaterEqual(len(OWNERSHIP_ROUTES), ROUND5_ROUTE_TOTAL)
         self.assertEqual(set(OWNERSHIP_ROUTES), set(OWNERSHIP_ROUTE_META))
         self.assertEqual(len(OWNERSHIP), 35)
 
@@ -47,7 +48,7 @@ class TestRoundFiveTable(unittest.TestCase):
         self.assertEqual({k for k, _ in bad}, {(19025379, 'D19025379.0'), (19025379, 'D19025379.1')})
 
     def test_skip_accounting(self):
-        self.assertEqual(len(SKIPPED), ROUND5_SKIP_TOTAL)
+        self.assertGreaterEqual(len(SKIPPED), ROUND5_SKIP_TOTAL)
         self.assertIn(30118200, SKIPPED)
         route_cards = {cid for cid, _ in OWNERSHIP_ROUTES}
         self.assertFalse(route_cards & set(SKIPPED))

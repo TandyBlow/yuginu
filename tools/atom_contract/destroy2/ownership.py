@@ -129,6 +129,41 @@ ROUTES = '''
 32442017 D32442017.1 103 s.desop 1.2 $.body[1].branches[0].body.body[0].expr
 37491810 D37491810.0 59 c37491810.despop 2.1 $.body[1].branches[0].body.body[0].expr
 37491810 D37491810.1 82 c37491810.desmop 1.1 $.body[4].branches[0].body.body[0].expr
+# round six tranche: 17 cards / 34 routes of the same-shape cohort (closed_set residual);
+# 38275183 and 39109382 skipped (shared handler across two bullet options / effects,
+# registration-order proof required)
+37818794 D37818794.0 82 c37818794.desop 1.2 $.body[2].branches[0].body.body[3].branches[0].cond.lhs
+37818794 D37818794.1 105 c37818794.disop 1.3 $.body[1].branches[0].cond.lhs.lhs.rhs.lhs
+38459905 D38459905.0 45 c38459905.activate 1.1 $.body[1].branches[0].body.body[5].expr
+38459905 D38459905.1 65 c38459905.spop 1.2 $.body[1].branches[0].cond.rhs.lhs
+39853199 D39853199.0 54 c39853199.desop1 1.1 $.body[1].branches[0].body.body[0].expr
+39853199 D39853199.1 70 c39853199.desop2 1.2 $.body[1].branches[0].body.body[0].expr
+42776855 D42776855.0 75 c42776855.atkop 1.2 $.body[5].branches[0].cond.lhs.rhs.lhs
+42776855 D42776855.1 89 c42776855.desop2 1.3 $.body[0].expr
+44052074 D44052074.0 46 c44052074.spop 1.1 $.body[1].branches[0].cond.rhs.lhs
+44052074 D44052074.1 74 c44052074.tkop 1.2 $.body[1].branches[0].cond.rhs.lhs
+44822037 D44822037.0 66 c44822037.disop 1.2 $.body[1].expr
+44822037 D44822037.1 76 c44822037.desop 1.3 $.body[1].branches[0].body.body[0].expr
+45533023 D45533023.0 51 c45533023.desop1 1.2 $.body[1].branches[0].body.body[0].expr
+45533023 D45533023.1 69 c45533023.desop2 1.3 $.body[1].values[0]
+47363932 D47363932.0 55 c47363932.spop1 1.1 $.body[1].branches[0].body.body[2].branches[0].body.body[2].expr
+47363932 D47363932.1 82 c47363932.spop2 1.2 $.body[3].branches[0].body.body[2].branches[0].body.body[2].expr
+47766694 D47766694.0 36 c47766694.activate 1.1 $.body[1].branches[0].cond.rhs.lhs
+47766694 D47766694.1 65 c47766694.desop 1.2 $.body[1].branches[0].body.body[0].expr
+48461764 D48461764.0 52 c48461764.atkop 2.1 $.body[4].branches[0].body.body[7].expr
+48461764 D48461764.1 68 c48461764.desop 1.1 $.body[1].branches[0].body.body[0].expr
+49181828 D49181828.0 45 s.spop 1.1 $.body[2].branches[0].cond.rhs.lhs
+49181828 D49181828.1 71 s.desop 1.2 $.body[1].branches[0].cond.lhs.lhs.lhs.lhs.lhs.rhs.lhs
+51028231 D51028231.0 60 c51028231.repop 2.1 $.body[0].expr
+51028231 D51028231.1 102 c51028231.desop 1.3 $.body[1].branches[0].body.body[0].expr
+51497409 D51497409.0 45 c51497409.ddop 1.1 $.body[1].branches[0].cond.rhs.lhs
+51497409 D51497409.2 74 c51497409.desop 1.2 $.body[2].branches[0].cond.rhs.lhs
+51782995 D51782995.0 49 c51782995.spop 1.1 $.body[3].branches[0].cond.lhs
+51782995 D51782995.1 87 c51782995.desop 1.2 $.body[2].branches[0].body.body[0].expr
+52711246 D52711246.0 56 c52711246.operation 1.3 $.body[7].branches[0].body.body[4].branches[0].body.body[4].expr
+52711246 D52711246.1 63 c52711246.operation 1.4 $.body[7].branches[0].body.body[5].branches[0].body.body[4].expr
+55749927 D55749927.0 67 c55749927.activate 1.1 $.body[1].branches[0].body.body[4].branches[0].body.body[4].expr
+55749927 D55749927.1 75 c55749927.activate 1.2 $.body[1].orelse.body[3].branches[0].body.body[1].branches[0].cond.lhs
 '''
 OWNERSHIP_ROUTES = {}
 OWNERSHIP_ROUTE_META = {}
@@ -149,4 +184,6 @@ SKIPPED = {
     70488851: 'runtime_label_branch_serves_both_clauses',
     5133471: 'shared_handler_across_two_effects_shape_identical_groups',
     30118200: 'shared_handler_across_two_effects_needs_effect_attribution',
+    38275183: 'shared_handler_across_two_bullet_options_needs_effect_attribution',
+    39109382: 'shared_handler_across_two_effects_needs_effect_attribution',
 }
