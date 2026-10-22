@@ -68,6 +68,8 @@ def _probe_cmd(name: str, baseline_dir: str, runner) -> int:
     for rel in REGRESSION_DECKS:
         deck_path = os.path.join(BASE_DIR, rel)
         if not os.path.exists(deck_path):
+            print(f"[缺失] 卡组未入库: {rel}")
+            any_diff = True
             continue
         label = _deck_label(rel)
         base_path = os.path.join(baseline_dir, f"{label}.json")
@@ -101,3 +103,12 @@ def isd_cmd() -> int:
 
 def dims_cmd() -> int:
     return _probe_cmd("dims", DIMS_BASELINE_DIR, _run_dims)
+
+
+if __name__ == "__main__":
+    import argparse
+    _p = argparse.ArgumentParser(
+        description="ISD/dims 直连探针（等价 score_regression.py isd|dims）")
+    _p.add_argument("cmd", choices=["isd", "dims"])
+    _args = _p.parse_args()
+    sys.exit({"isd": isd_cmd, "dims": dims_cmd}[_args.cmd]())

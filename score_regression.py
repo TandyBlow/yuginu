@@ -69,7 +69,8 @@ def snapshot() -> int:
     for rel in REGRESSION_DECKS:
         deck_path = os.path.join(BASE, rel)
         if not os.path.exists(deck_path):
-            print(f"[跳过] 卡组不存在: {rel}")
+            print(f"[缺失] 卡组未入库: {rel}")
+            failed += 1
             continue
         label = _deck_label(rel)
         try:
@@ -123,6 +124,8 @@ def diff() -> int:
     any_diff = False
     for rel in REGRESSION_DECKS:
         if not os.path.exists(os.path.join(BASE, rel)):
+            print(f"[缺失] 卡组未入库: {rel}")
+            any_diff = True
             continue
         try:
             any_diff = _diff_deck(rel) or any_diff

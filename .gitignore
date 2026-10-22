@@ -38,3 +38,10 @@ review_outputs/
 script_model/_out/
 !script_model/docs/
 !script_model/docs/convert/hpc/*.out
+
+# --- ③回归闸门卡组反排除（score_regression.py/scorer/tests 依赖，2026-10-22）---
+# 仅闸门三件入库；其余 ydk 实验卡组维持 *.ydk/decks/ 不入库
+!best_deck.ydk
+!decks/
+!decks/他妈西.ydk
+!decks/_regression_coverage.ydk
