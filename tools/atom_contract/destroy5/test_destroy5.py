@@ -25,9 +25,14 @@ class TestRoundFiveTable(unittest.TestCase):
             self.assertEqual(len(groups), 2, f'{cid} two routes must bind distinct groups')
 
     def test_same_span_pair_bound_distinctly(self):
-        # 19688343：同 span 39 两条 fact 各归其组——(cid, span) 旧键做不到的形态
-        pair = {OWNERSHIP_ROUTES[(19688343, fid)] for fid in ['D19688343.0', 'D19688343.1']}
-        self.assertEqual(pair, {(1, 2), (1, 1)})
+        # 反绑负例：逐条锁 fact→组→AST 路径（verify 的 META↔账本对照会拦下任何交换）
+        # 19688343 锚强于调用序：.0=Destroy(tc)（tc 溯到己方怪兽选择）、.1=Destroy(eg)（短路守卫内）
+        self.assertEqual(OWNERSHIP_ROUTES[(19688343, 'D19688343.0')], (1, 2))
+        self.assertEqual(OWNERSHIP_ROUTES[(19688343, 'D19688343.1')], (1, 1))
+        self.assertTrue(OWNERSHIP_ROUTE_META[(19688343, 'D19688343.0')][2].endswith('cond.lhs.lhs.lhs.lhs'))
+        self.assertTrue(OWNERSHIP_ROUTE_META[(19688343, 'D19688343.1')][2].endswith('cond.rhs.lhs'))
+        for key in OWNERSHIP_ROUTE_META:
+            self.assertEqual(len(OWNERSHIP_ROUTE_META[key]), 3)
 
     def test_skip_accounting(self):
         self.assertEqual(len(SKIPPED), ROUND5_SKIP_TOTAL)

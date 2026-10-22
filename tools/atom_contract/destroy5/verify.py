@@ -11,7 +11,7 @@ import unittest
 from ..common import read_lines, sha, write_json
 from ..snapshot import check_frozen
 from ..destroy2.native import DLL_SHA
-from ..destroy2.ownership import SKIPPED
+from ..destroy2.ownership import OWNERSHIP_ROUTES, OWNERSHIP_ROUTE_META, SKIPPED
 from .render import render
 
 STABLE = ['assembly.jsonl.gz', 'native-results.json', 'main-cause-resolutions.json',
@@ -76,7 +76,33 @@ def verify(base, prior, out):
     assert len(owned) == 106
     assert {b['card_id'] for b in owned} == expected_cards
     assert all(b['binding_status'] == 'local_correspondence' for b in owned)
+    # 表↔账本双射 + META 逐条对照：span/function/json_path 三元组任一不符即失败，
+    # 交换同 span 两条 fact 的绑定（如 19688343 .0/.1）会因 json_path 错位在此暴露
+    ledger_meta = {}
+    for b in bindings:
+        if b['schedule'] == 'operation_call_path':
+            parts = b['source_ref'].split('::')[1].split(':', 2)
+            ledger_meta[(int(b['card_id']), b['fact_id'])] = (int(parts[1]), parts[0], parts[2])
+    bound_keys = {(int(r['card_id']), r['fact_id']) for r in owned}
+    # 路由级表 ⊆ 绑定（差集即卡级表 OWNERSHIP 的绑定，各卡恰一条 op 路由无交换面）
+    assert OWNERSHIP_ROUTES.keys() <= bound_keys, (OWNERSHIP_ROUTES.keys() - bound_keys)
+    for key in OWNERSHIP_ROUTES:
+        assert ledger_meta[key] == OWNERSHIP_ROUTE_META[key], (key, ledger_meta[key], OWNERSHIP_ROUTE_META[key])
     assert not expected_cards & {str(cid) for cid in SKIPPED}
+    # 封闭集完备性：population = bound ∪ skipped ∪ residual；同形（恰 2 路由×恰 2 组）残余定稿 54 张
+    from ..destroy2.closed_set import derive, write_residual
+    derivation = derive(out / 'bindings.csv', out / 'differences.csv')
+    pop_keys = {(r['card_id'], r['fact_id']) for r in derivation['population']}
+    covered = bound_keys | {(int(r['card_id']), r['fact_id']) for r in derivation['skipped']} \
+        | {(r['card_id'], r['fact_id']) for r in derivation['residual']}
+    assert covered == pop_keys, len(covered ^ pop_keys)
+    resid_by_card = collections.defaultdict(list)
+    for r in derivation['residual']:
+        resid_by_card[r['card_id']].append(r)
+    same_shape = {c for c, rs in resid_by_card.items()
+                  if len(rs) == 2 and all(len(json.loads(r['candidate_groups'])) == 2 for r in rs)}
+    assert len(same_shape) == 54, len(same_shape)
+    assert write_residual(out / 'ownership-residual.csv', derivation) == len(derivation['residual'])
     by_field = collections.defaultdict(set)
     for field in fields:
         by_field[field['fact_id']].add(field['field'])
@@ -102,6 +128,7 @@ def verify(base, prior, out):
         'cards': len(cases), 'original_Lua_initializations': len(assembly), 'initialization_errors': 0,
         'ownership_routes_bound': len(owned), 'ownership_cards_covered': len(expected_cards),
         'ownership_reviews_skipped': 9,  # 本轮定稿值（活表后继轮次会增长，重跑不得改写已复核产物）
+        'same_shape_residual_cards': 54, 'meta_triples_checked': len(OWNERSHIP_ROUTES),
         'both_cards_with_local_anchors': summary['both_cards_with_local_anchors'],
         'tests_run': result.testsRun, 'tests_passed': True, 'native_scenarios': 6,
         'repeated_artifacts': len(repeated), 'two_main_cause_status': 'resolved',
