@@ -9,8 +9,9 @@
   立即解引用，后续重绑定不影响先前调用与别名）：LOCATION_DECK 选卡→确认；
   显式其他 LOCATION_*→可证明非检索无记录；来源非选卡/未知→unresolved 留
   via；分支写入按 walk 合并规则回流（字面量真生效，开放条件降 UNKNOWN）；
-  同源=同一来源节点——语义同源（区域集合+是否选卡）的来源节点经本卡级
-  驻留共享对象，节点本身只用于读 LOCATION_*；
+  同源=同一来源节点——来源节点经本卡级驻留（跨函数共享），LOCATION_*
+  集合相同即共享对象，节点本身只用于读 LOCATION_*（键的"是否选卡"分量
+  系前向防御恒 True；将来来源要读节点自身信息须收到函数级）；
 - 不携带 base_value/权重；局限：绑定表不区分遮蔽，跨函数视为未解析。
 """
 from . import walk
@@ -143,7 +144,8 @@ def _scan(expr, span, bindings, records, ctx):
 
 
 def _prov_key(sel):
-    """来源键：区域集合 + 是否选卡——语义同源的判定与节点身份解耦。"""
+    """来源键：LOCATION_* 集合是今日实际判据；"是否选卡"系前向防御
+    （provenance 现只产选卡节点，该分量恒 True）——语义同源与节点身份解耦。"""
     return (tuple(sorted(c for c in _const_names(sel)
                          if c.startswith("LOCATION_"))),
             bool(_find_callee(sel, "SelectMatchingCard")))
