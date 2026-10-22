@@ -110,11 +110,15 @@ def extract_scope(text: str, card: Card) -> List[List[ScopeCondition]]:
     if atk_m:
         primary.append(ScopeCondition(scope_type="ATK_RANGE", value=atk_m.group(1)))
 
-    # CARD_TYPE
-    if re.search(r'魔法卡', text):
+    # CARD_TYPE：「魔法·陷阱」熔断形式拆双类型（原仅落 TRAP，SPELL 丢失）
+    if re.search(r'魔法\s*[·・与和]\s*陷阱', text):
         primary.append(ScopeCondition(scope_type="CARD_TYPE", value="SPELL"))
-    if re.search(r'陷阱卡', text):
         primary.append(ScopeCondition(scope_type="CARD_TYPE", value="TRAP"))
+    else:
+        if re.search(r'魔法卡', text):
+            primary.append(ScopeCondition(scope_type="CARD_TYPE", value="SPELL"))
+        if re.search(r'陷阱卡', text):
+            primary.append(ScopeCondition(scope_type="CARD_TYPE", value="TRAP"))
     if re.search(r'怪兽卡|怪兽', text) and not any(s.scope_type == "CARD_TYPE" for s in primary):
         primary.append(ScopeCondition(scope_type="CARD_TYPE", value="MONSTER"))
 
