@@ -2,14 +2,20 @@
 """wire.walk — V2 步骤树通用遍历：位置透传、调用时点绑定、分支写入合并。
 
 - visit 按执行序扫描表达式 on_expr(expr, span, bindings)；span 取自外围
-  步骤；实参列表与分支/循环条件不漏检；
+  步骤（if 分支条件也用 IfStep 的 span——表达式节点自身无 span）；实参
+  列表与分支/循环条件不漏检；
 - 绑定按赋值时点更新：先扫值后绑定（RHS 内调用见赋值前绑定，同 Lua），
-  绑定值 = provenance(value, bindings)（类别层提供：名字别名立即解引用，
-  冻结赋值时点来源）；
-- 分支合并：字面量真分支必然执行，其写入直接生效；字面量假分支不可达不
-  访问；开放条件下全部分支写入且来源相同才保留，否则 UNKNOWN（含无
-  orelse 的不进入路径）；while/for 体 0 次可进入 → 写入降 UNKNOWN；
-  repeat 先行至少一次 → 体写入按实际值保留。
+  多目标赋值先对全部 RHS 求值再统一写入（a,b=b,a 是交换）；目标多于值
+  时补 nil 的目标绑 UNKNOWN（不沿用旧绑定）；绑定值 =
+  provenance(value, bindings)（类别层提供：名字别名立即解引用，冻结赋值
+  时点来源）；
+- 分支合并：字面量真分支必然执行，其写入生效；字面量假分支不可达不
+  访问；分支必然执行仅当其前条件全为字面量假——开放条件之后（含
+  elseif true 与 orelse）一律按条件写入合并：全部分支写入且来源相同才
+  保留，否则 UNKNOWN（无 orelse 时全假路径绕过所有分支，写入必降
+  UNKNOWN）；分支内首次绑定的名字同样回流（扁平绑定表不区分遮蔽）；
+  while/for 体 0 次可进入 → 写入降 UNKNOWN；repeat 先行至少
+  一次 → 体写入按实际值保留。
 """
 
 UNKNOWN = object()  # 绑定值哨兵：来源未知
@@ -36,17 +42,23 @@ def visit(block, bindings, on_expr, provenance):
             vals = step.get("values") or []
             for v in vals:
                 on_expr(v, span, bindings)
+            updates = []
             for i, t in enumerate(step.get("targets") or []):
-                if i < len(vals) and t.get("node") == "Name":
-                    bindings[t["id"]] = provenance(vals[i], bindings)
-                    written.add(t["id"])
+                if t.get("node") != "Name":
+                    continue
+                updates.append((t["id"],
+                                provenance(vals[i], bindings)
+                                if i < len(vals) else UNKNOWN))
+                written.add(t["id"])
+            for n, p in updates:  # 全部 RHS 求值完才写入
+                bindings[n] = p
         elif tag == "CallStep":
             on_expr(step.get("expr"), span, bindings)
         elif tag == "ReturnStep":
             for v in step.get("values") or []:
                 on_expr(v, span, bindings)
         elif tag == "IfStep":
-            written |= _visit_if(step, bindings, on_expr, provenance)
+            written |= _visit_if(step, span, bindings, on_expr, provenance)
         elif tag == "DoStep":
             written |= visit(step.get("body"), bindings, on_expr,
                              provenance)
@@ -81,27 +93,28 @@ def _zero_or_more(body, bindings, on_expr, provenance):
     return w
 
 
-def _visit_if(step, bindings, on_expr, provenance):
-    written = set()
-    visited, taken = [], False
+def _visit_if(step, span, bindings, on_expr, provenance):
+    visited, taken, open_cond = [], False, False
     for br in step.get("branches") or []:
         if taken:
-            break  # 字面量真之后的分支不可达，不访问
+            break  # 链已收口（真分支执行或其前开放分支二选一），后不可达
         lit = _lit_truth(br.get("cond"))
         if lit is False:
-            continue
-        on_expr(br.get("cond"), br.get("cond", {}).get("span"), bindings)
+            continue  # 字面量假：不可达，不访问
+        on_expr(br.get("cond"), span, bindings)
         child = dict(bindings)
         w = visit(br.get("body"), child, on_expr, provenance)
-        visited.append((child, w, lit is True))
+        visited.append((child, w, lit is True and not open_cond))
         if lit is True:
             taken = True
+        else:
+            open_cond = True  # 开放条件之后无必然执行分支
     if not taken:
         if step.get("orelse"):
             child = dict(bindings)
             w = visit(step["orelse"], child, on_expr, provenance)
-            visited.append((child, w, True))
-        open_path = True  # 存在不进入路径（无 orelse）或条件开放
+            visited.append((child, w, not visited))  # 前无开放条件才必然
+        open_path = not step.get("orelse")  # 无 orelse：全假路径绕过所有分支
     else:
         open_path = False
     all_w = set()
@@ -109,15 +122,12 @@ def _visit_if(step, bindings, on_expr, provenance):
         all_w |= w
     sure = next(((c, w) for c, w, s in visited if s), None)
     if sure is not None:
-        for n in sure[1]:  # 必然执行分支：写入直接生效
-            if n in bindings:
-                bindings[n] = sure[0].get(n, UNKNOWN)
+        for n in sure[1]:  # 必然执行分支：写入生效（首次绑定也引入）
+            bindings[n] = sure[0].get(n, UNKNOWN)
     else:
         for n in all_w:
-            if n not in bindings:
-                continue
             vals = [c.get(n) for c, w, _s in visited if n in w]
-            same = (vals and len(vals) == len(visited) and not open_path
+            same = (len(vals) == len(visited) and not open_path
                     and len({id(v) for v in vals}) == 1)
             bindings[n] = vals[0] if same else UNKNOWN
-    return written | all_w
+    return all_w

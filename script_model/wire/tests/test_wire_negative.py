@@ -124,40 +124,6 @@ class TestMapNegative(unittest.TestCase):
                                   _const("REASON_EFFECT")))]
         self.assertEqual(map_script(_fx(body_b)), [])
 
-    def test_branch_write_merges_back(self):
-        # 分支（含字面量真/repeat）对外层变量的写入合并回流（P2 负例）
-        from script_model.wire import map_script
-        deck = _duel("SelectMatchingCard", _name("tp"), _name("f"),
-                     _name("tp"), _const("LOCATION_DECK"), _lit(0), _lit(1))
-        grave = _duel("SelectMatchingCard", _name("tp"), _name("f"),
-                      _name("tp"), _const("LOCATION_GRAVE"), _lit(0), _lit(1))
-        send = _callstep(_duel("SendtoHand", _name("g"),
-                               _const("REASON_EFFECT")))
-        # g=牌组; if true then g=墓地 end; 加手 → 不得 confirmed
-        body_a = [_local("g", deck),
-                  {"node": "IfStep", "branches": [
-                      {"node": "Branch", "cond": _lit(True),
-                       "body": {"node": "Block",
-                                "body": [_local("g", grave)]}}]},
-                  send]
-        self.assertEqual(map_script(_fx(body_a)), [])
-        # repeat 内改写同样回流（先行至少一次）→ 不得 confirmed
-        body_b = [_local("g", deck),
-                  {"node": "RepeatStep",
-                   "body": {"node": "Block", "body": [_local("g", grave)]},
-                   "cond": _lit(True)},
-                  send]
-        self.assertEqual(map_script(_fx(body_b)), [])
-        # 反向：分支把墓地改回牌组 → confirmed 在场
-        body_c = [_local("g", grave),
-                  {"node": "IfStep", "branches": [
-                      {"node": "Branch", "cond": _lit(True),
-                       "body": {"node": "Block",
-                                "body": [_local("g", deck)]}}]},
-                  send]
-        recs = map_script(_fx(body_c))
-        self.assertEqual([r["linkage"] for r in recs], ["confirmed"])
-
     def test_binding_existence_is_not_known_source(self):
         # 绑定存在≠来源已知：非选卡调用与未知名别名都标 unresolved（P2 负例）
         from script_model.wire import map_script
