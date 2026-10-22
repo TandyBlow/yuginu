@@ -82,6 +82,58 @@ class TestMapNegative(unittest.TestCase):
         ]
         self.assertEqual(map_script(_fx(body)), [])
 
+    def test_search_binding_resolved_at_call_time(self):
+        # 绑定按调用时点解析：后续重绑定不影响先前调用（P2 负例）
+        from script_model.wire import map_script
+        grave = _duel("SelectMatchingCard", _name("tp"), _name("f"),
+                      _name("tp"), _const("LOCATION_GRAVE"), _lit(0), _lit(1))
+        deck = _duel("SelectMatchingCard", _name("tp"), _name("f"),
+                     _name("tp"), _const("LOCATION_DECK"), _lit(0), _lit(1))
+        # 先墓地选卡加手，后 g 重绑牌组选卡：先前加手不得判 DECK 检索
+        body_a = [_local("g", grave),
+                  _callstep(_duel("SendtoHand", _name("g"),
+                                  _const("REASON_EFFECT"))),
+                  _local("g", deck)]
+        self.assertEqual(map_script(_fx(body_a)), [])
+        # 反向：真实检索在前、重绑定在后——不得漏判
+        body_b = [_local("g", deck),
+                  _callstep(_duel("SendtoHand", _name("g"),
+                                  _const("REASON_EFFECT"))),
+                  _local("g", grave)]
+        recs = map_script(_fx(body_b))
+        self.assertEqual([r["linkage"] for r in recs], ["confirmed"])
+
+    def test_binding_existence_is_not_known_source(self):
+        # 绑定存在≠来源已知：非选卡调用与未知名别名都标 unresolved（P2 负例）
+        from script_model.wire import map_script
+        body = [
+            _local("g", {"node": "Call",
+                         "callee": {"node": "Field", "obj": _name("s"),
+                                    "name": "makegroup"}, "args": []}),
+            _callstep(_duel("SendtoHand", _name("g"),
+                            _const("REASON_EFFECT"))),
+            _local("h", _name("deck_group")),   # 别名到未知名
+            _callstep(_duel("SendtoHand", _name("h"),
+                            _const("REASON_EFFECT"))),
+        ]
+        recs = map_script(_fx(body))
+        self.assertEqual([r["linkage"] for r in recs],
+                         ["unresolved", "unresolved"])
+        self.assertEqual(recs[0]["via"], "g")
+        self.assertEqual(recs[1]["via"], "h")
+
+    def test_alias_follow_reaches_deck_select(self):
+        # 名字别名限深跟随：g2=g1=DECK 选卡 → confirmed
+        from script_model.wire import map_script
+        deck = _duel("SelectMatchingCard", _name("tp"), _name("f"),
+                     _name("tp"), _const("LOCATION_DECK"), _lit(0), _lit(1))
+        body = [_local("g1", deck),
+                _local("g2", _name("g1")),
+                _callstep(_duel("SendtoHand", _name("g2"),
+                                _const("REASON_EFFECT")))]
+        recs = map_script(_fx(body))
+        self.assertEqual([r["linkage"] for r in recs], ["confirmed"])
+
     def test_unresolvable_search_linkage_recorded(self):
         # SendtoHand(unk) 绑定未知：linkage=unresolved 保留原始表达式
         from script_model.wire import map_script
