@@ -129,6 +129,23 @@ class WireDrawDamageTests(unittest.TestCase):
         self.assertEqual(atoms["c44.op"]["atom_type"], "DRAW")
         self.assertEqual(atoms["c44.cost"]["effects"][0]["role"], "cost")
 
+    def test_missing_param_no_dangling_pointer(self):
+        from .export_fixtures import resolve_pointer
+        call = _draw(1, reason=None)
+        self._run([_card(48, {"c48.op": _call(call)})])
+        atom = self._load("atoms.jsonl")[0]
+        self.assertEqual(atom["reason"], None)
+        self.assertEqual(atom["reason_expr"], None)  # 缺参不生成悬空 Pointer
+        self.assertEqual(atom["amount_expr"], atom["site"] + "/args/1")
+        self.assertEqual(atom["player_expr"], atom["site"] + "/args/0")
+        self.assertEqual(resolve_pointer(call, "/args/1")["value"], 1)
+        coverage = json.load(open(os.path.join(self.out, "coverage.json"),
+                                  encoding="utf-8"))
+        expr = {k: v for k, v in coverage["fields"]["DRAW"].items()
+                if "expr" in k}
+        self.assertEqual(expr["reason_expr"]["known"], 0)
+        self.assertEqual(expr["reason_expr"]["unknown"], 1)
+
     def test_invoke_form_is_uncovered(self):
         invoke = {"node": "Invoke", "method": "Draw",
                   "obj": {"node": "Name", "id": "Duel"}, "args": []}

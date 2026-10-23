@@ -164,8 +164,11 @@ def _scan(expr, span, bindings, records, ctx):
                 "amount": _lit(args, 1),
                 "amount_src": _src(args[1] if len(args) > 1 else None),
                 "reason": _src(args[2] if len(args) > 2 else None),
-                "expr_args": {"player_expr": 0, "amount_expr": 1,
-                              "reason_expr": 2}})
+                # 缺参参数位记 None（不生成悬空 Pointer），字段本身恒在
+                "expr_args": {field: (idx if len(args) > idx else None)
+                              for field, idx in
+                              (("player_expr", 0), ("amount_expr", 1),
+                               ("reason_expr", 2))}})
 
 
 def _prov_key(sel):

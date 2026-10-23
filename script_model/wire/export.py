@@ -72,10 +72,10 @@ def _export_row(row, secrets):
                            _ATOM_METHOD[record["atom_type"]])
                     paths = record_sites.get(key, [])
                     record["site"] = site = paths.pop(0) if paths else None
-                    expr_args = record.pop("expr_args", None)
-                    for field, idx in (expr_args or {}).items():
+                    expr_args = record.pop("expr_args", None) or {}
+                    for field, idx in expr_args.items():
                         record[field] = (f"{site}/args/{idx}"
-                                         if site else None)
+                                         if site and idx is not None else None)
                 for site in uncovered:
                     gaps.append(_gap(cid, kind, path, "uncovered_wired_site",
                                      site=site["path"], function=site["fname"],
