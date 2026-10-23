@@ -23,7 +23,7 @@ def _send(var):
 class TestBranchMerge(unittest.TestCase):
     def test_branch_write_merges_back(self):
         # 分支（含字面量真/repeat）对外层变量的写入合并回流（P2 负例）
-        from script_model.wire import map_script
+        from .test_wire_negative import search_records as map_script
         deck, grave = _select("LOCATION_DECK"), _select("LOCATION_GRAVE")
         send = _send("g")
         # g=牌组; if true then g=墓地 end; 加手 → 不得 confirmed
@@ -55,7 +55,7 @@ class TestBranchMerge(unittest.TestCase):
 class TestBranchCertainty(unittest.TestCase):
     def test_else_under_open_condition_merges_unknown(self):
         # 开放条件下两条路径都可能执行，写入来源不同合并 UNKNOWN（P2）
-        from script_model.wire import map_script
+        from .test_wire_negative import search_records as map_script
         deck, grave = _select("LOCATION_DECK"), _select("LOCATION_GRAVE")
 
         def _if(then_sel, else_sel):
@@ -81,7 +81,7 @@ class TestBranchCertainty(unittest.TestCase):
 
     def test_elseif_true_after_open_condition_not_certain(self):
         # elseif true 前存在开放条件：该分支不必然执行（P2）
-        from script_model.wire import map_script
+        from .test_wire_negative import search_records as map_script
         deck, grave = _select("LOCATION_DECK"), _select("LOCATION_GRAVE")
         # cond 开放 + elseif true 改墓地：两分支合并 UNKNOWN → unresolved
         body_a = [{"node": "IfStep", "branches": [
@@ -105,7 +105,7 @@ class TestBranchCertainty(unittest.TestCase):
 class TestAssignTimepoint(unittest.TestCase):
     def test_multi_assign_evaluates_all_rhs_before_writes(self):
         # a,b=b,a 交换：全部 RHS 基于旧绑定求值后才统一写入（P2）
-        from script_model.wire import map_script
+        from .test_wire_negative import search_records as map_script
         deck, grave = _select("LOCATION_DECK"), _select("LOCATION_GRAVE")
         swap = {"node": "Assign", "targets": [_name("g1"), _name("g2")],
                 "values": [_name("g2"), _name("g1")]}
@@ -119,7 +119,7 @@ class TestAssignTimepoint(unittest.TestCase):
 
     def test_assign_value_shortfall_drops_stale_source(self):
         # 目标多于值：补 nil 的目标不得沿用旧绑定（时点后已非原组）
-        from script_model.wire import map_script
+        from .test_wire_negative import search_records as map_script
         body = [_local("g2", _select("LOCATION_DECK")),
                 {"node": "Assign", "targets": [_name("g"), _name("g2")],
                  "values": [_name("g")]},
@@ -146,7 +146,7 @@ class TestSourceInterning(unittest.TestCase):
     def test_same_source_across_distinct_selects_confirms(self):
         # 两分支各自 LOCATION_DECK 选卡（不同节点对象）：语义同源驻留后合并
         # → confirmed（全池 c91188343 形态，P2 负例）
-        from script_model.wire import map_script
+        from .test_wire_negative import search_records as map_script
         deck_a, deck_b = _select("LOCATION_DECK"), _select("LOCATION_DECK")
         body = [{"node": "IfStep", "branches": [
             {"node": "Branch", "cond": _name("cond"),
@@ -159,7 +159,7 @@ class TestSourceInterning(unittest.TestCase):
     def test_same_nondeck_source_across_distinct_selects(self):
         # 两分支各自 LOCATION_MZONE 选卡：语义同源可证明非检索 → 无记录
         # （全池 c17719582/c21050476/c70538272 形态，不得残留 unresolved）
-        from script_model.wire import map_script
+        from .test_wire_negative import search_records as map_script
         mz_a, mz_b = _select("LOCATION_MZONE"), _select("LOCATION_MZONE")
         body = [{"node": "IfStep", "branches": [
             {"node": "Branch", "cond": _name("cond"),

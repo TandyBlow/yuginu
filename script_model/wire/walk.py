@@ -30,6 +30,11 @@ def _lit_truth(cond):
     return None
 
 
+def escape(token):
+    """JSON Pointer (RFC 6901)：~→~0、/→~1；函数名（含点）为完整键。"""
+    return token.replace("~", "~0").replace("/", "~1")
+
+
 def visit(block, bindings, on_expr, provenance):
     """遍历块；返回本块写入的名字集合（供上层合并）。"""
     written = set()

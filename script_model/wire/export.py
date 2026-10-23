@@ -17,10 +17,7 @@ from .gate import DEFAULT_BUILD_ZIP_HASH, EXPECTED_FORMAT_VERSION, load_rows, sa
 from .ledger import build_coverage, finalize_card
 from .map import map_script
 from .sites import WIRED_METHODS, classify, scan_sources
-
-_ATOM_METHOD = {"LP_RECOVER": "Recover", "DESTROY": "Destroy",
-                "SEARCH": "SendtoHand", "DRAW": "Draw", "LP_DAMAGE": "Damage"}
-
+from .summon_groups import annotate_protocol
 
 def _gap(card_id, source_kind, path, gap_kind, site=None, function=None,
          **detail):
@@ -34,12 +31,12 @@ def _gap(card_id, source_kind, path, gap_kind, site=None, function=None,
 
 
 def _export_row(row, secrets):
-    """一行 v2_script → (per_card 基础信息, atoms, gaps, version_ok, sites 统计)。
+    """一行 → per_card/atoms/gaps/version_ok/sites 统计/特召结构组。
 
     解析/校验/映射/扫描全程逐卡隔离：任何异常记 error、零 atoms，
     其余卡继续（结尾 exit 1）。"""
     path, kind, v2_status, sha, blob = row
-    errors, gaps, atoms, sites = [], [], [], []
+    errors, gaps, atoms, sites, groups = [], [], [], [], []
     version_ok = True
     script, cid = None, None
     try:
@@ -69,13 +66,19 @@ def _export_row(row, secrets):
                 _cls, uncovered, record_sites = classify(script, sites)
                 for record in atoms:
                     key = (record.get("function"), record.get("span"),
-                           _ATOM_METHOD[record["atom_type"]])
+                           record["atom_type"])
                     paths = record_sites.get(key, [])
                     record["site"] = site = paths.pop(0) if paths else None
                     expr_args = record.pop("expr_args", None) or {}
                     for field, idx in expr_args.items():
                         record[field] = (f"{site}/args/{idx}"
                                          if site and idx is not None else None)
+                missing = sum(1 for r in atoms if r["site"] is None)
+                if missing:
+                    # 身份对齐失败（如 map/scan 间经历深拷贝或 json 往返）＝
+                    # 全部退化为 unsupported 的前兆：按卡级 error 交付，不静默
+                    errors.append(f"records_without_site:{missing}")
+                groups = annotate_protocol(script, atoms, sites)
                 for site in uncovered:
                     gaps.append(_gap(cid, kind, path, "uncovered_wired_site",
                                      site=site["path"], function=site["fname"],
@@ -94,16 +97,17 @@ def _export_row(row, secrets):
             errors.append(sanitize(f"{type(exc).__name__}: {exc}", secrets))
             atoms.clear()
             sites = []
+            groups = []
     stats = {}
     for site in sites:
-        if site["method"] in WIRED_METHODS:
-            slot = stats.setdefault(site["method"], {})
-            slot[site["classification"]] = slot.get(site["classification"], 0) + 1
+        for family, outcome in site.get("family_classifications", {}).items():
+            slot = stats.setdefault(family, {})
+            slot[outcome] = slot.get(outcome, 0) + 1
     for message in errors:
         gaps.append(_gap(cid, kind, path, "error", exception=message))
     card = {"card_id": cid, "source_kind": kind, "path": path,
             "v2_status": v2_status, "errors": errors}
-    return card, atoms, gaps, version_ok, stats
+    return card, atoms, gaps, version_ok, stats, groups
 
 
 def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
@@ -120,23 +124,24 @@ def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
     rows, meta, gate = load_rows(db, cards, expect_zip)
     if gate:
         return 2, gate if isinstance(gate, str) else gate[0]
-    per_card, atoms, gaps, stats = [], [], [], {}
+    per_card, atoms, gaps, stats, groups = [], [], [], {}, []
     version_ok = True
     for row in rows:
-        card, row_atoms, row_gaps, vok, row_stats = _export_row(row, secrets)
+        card, row_atoms, row_gaps, vok, row_stats, row_groups = _export_row(row, secrets)
         version_ok = version_ok and vok
         per_card.append(finalize_card(card, len(row_atoms), len(row_gaps)))
         atoms.extend(row_atoms)
         gaps.extend(row_gaps)
-        for method, counts in row_stats.items():
-            slot = stats.setdefault(method, {})
+        groups.extend(row_groups)
+        for family, counts in row_stats.items():
+            slot = stats.setdefault(family, {})
             for key, n in counts.items():
                 slot[key] = slot.get(key, 0) + n
     if not version_ok:
         return 2, "format_version_policy"
     selected = None if cards is None else {int(c) for c in cards}
     coverage = build_coverage(meta, per_card, atoms, gaps, evidence=evidence,
-                              selected_cards=selected, site_stats=stats)
+                              selected_cards=selected, site_stats=stats, protocol_groups=groups)
     out.mkdir(parents=True, exist_ok=True)
     _dump(out / "atoms.jsonl", atoms)
     _dump(out / "gaps.jsonl", gaps)

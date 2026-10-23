@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """wire.ledger — coverage.json：真实完成度账本（确定性构造）。
 
-- families：状态 ∈ 未实现/部分支持/已实现/已验证；本批三类均「部分支持」
+- families：状态 ∈ 未实现/部分支持/已实现/已验证；十二族均「部分支持」
   + mapper_available + 已实现规则——交叉命中不升级类级状态；
 - reviewed_source_sites_check：证据=冻结 DESTROY 账本（bindings.csv，
   sha256 入账），分别报告事实条数/唯一位置数/命中/缺失；子集范围无证据时
@@ -13,32 +13,10 @@ import collections
 import csv
 import hashlib
 import pathlib
-
-_FAMILY_METHOD = {"LP_RECOVER": "Recover", "DESTROY": "Destroy",
-                  "SEARCH": "SendtoHand", "DRAW": "Draw",
-                  "LP_DAMAGE": "Damage"}
-
-FAMILIES = {
-    "LP_RECOVER": {"status": "partial_support", "mapper_available": True,
-                   "rules": ["Duel.Recover(玩家,数量,reason)→LP_RECOVER；"
-                             "数量仅字面量记录，quantity 恒 None（动态数值未追踪）"]},
-    "DESTROY": {"status": "partial_support", "mapper_available": True,
-                "rules": ["Duel.Destroy(组,reason)→DESTROY；目标表达式保真"
-                          "（_src 摘要），quantity 恒 None"]},
-    "SEARCH": {"status": "partial_support", "mapper_available": True,
-               "rules": ["Duel.SendtoHand 组实参赋值时点来源：LOCATION_DECK 选卡→"
-                         "confirmed、显式非 DECK→规则排除不落记录、否则 unresolved；"
-                         "跨函数/遮蔽视为未解析"]},
-    "DRAW": {"status": "partial_support", "mapper_available": True,
-             "rules": ["Duel.Draw(玩家,张数,reason)→DRAW 候选；player/张数/reason "
-                       "保留原始表达式，张数字面量可解析、动态记 None；不默认 "
-                       "DRAW_PURE——抽后 reveal/discard/return/banish 细分与对象"
-                       "归属未证明；字面量张数≤0 规则排除"]},
-    "LP_DAMAGE": {"status": "partial_support", "mapper_available": True,
-                  "rules": ["Duel.Damage(玩家,数值,reason)→LP_DAMAGE 候选；参数"
-                            "保留同 DRAW，对象玩家以原始表达式为准、不默认对方；"
-                            "字面量数值≤0 规则排除"]},
-}
+from .fields import field_counts as _fields
+from .relationships import record_counts
+from .family_rules import FAMILIES
+from .summon_ledger import protocol_ledger
 
 SCHEMA_NOTES = [
     "effects/effect_context_status 仅证明直接源码引用（handlers 键→fn/<名>），"
@@ -46,7 +24,8 @@ SCHEMA_NOTES = [
     "缺口扫描源=functions{}.body+top_body 规范语句树（Call+Invoke 双形态），"
     "不扫 effects/creation/attrs 派生索引；site 为 RFC 6901 JSON Pointer，"
     "可回查原 JSON 节点（函数名为完整键）；未支持 API 含查询/提示/选卡接口，"
-    "不等同待开发动作族",
+    "不等同待开发动作族；记录对不齐调用点（records_without_site）按卡级 "
+    "error 交付（exit 1），不静默出账",
     "no_detected_gap_rate 只表示当前扫描范围内未发现缺口，"
     "semantic_completeness 尚不可测（未知数量/未追 helper/未解析归属仍开放）",
     "quantity 恒 None（未知不默认 1）；SEARCH unresolved、值来源限制见 fields",
@@ -55,6 +34,20 @@ SCHEMA_NOTES = [
     "JSON Pointer（site+args/i，可解析回原 AST 子树）——表达式保真（expr 字段）"
     "与值已解析（amount 字段）在 fields 分列；site_accounting 把该族全部调用点"
     "分计 mapped/rule_excluded/unsupported，三者和=调用点总数",
+    "SEND_TO_GY/BANISH 只证明 SendtoGrave/Remove 调用候选；target_expr/"
+    "pos_expr/reason_expr 指向实际参数（缺参为 None），摘要不等于值已求解；"
+    "quantity 未知，来源区域、目标所有者、cost/effect、破坏及除外细分均不默认。"
+    "SEND_TO_GY 的 pos=None 只作稳定摘要占位，pos_expr 仅 BANISH 适用",
+    "SEND_TO_HAND/SEND_TO_DECK 为基础调用候选，不自动等价旧 BOUNCE/SPIN/回收原子；"
+    "目标/接收玩家/sequence/reason 仅保留表达式，额外实参仍可由 site 回查。"
+    "SEND_TO_HAND 与 SEARCH 记录可共享 (path,site)，overlaps_with 表示记录重叠，"
+    "不证明第二次动作；site_accounting 按族独立计，不可跨族相加当调用次数",
+    "特召三 API 分别记录 direct/step/complete；Complete 为 protocol_event 而非"
+    "额外召唤动作，契约 arity=0：带参调用不落 COMPLETE 记录、site 记 "
+    "unsupported（uncovered_wired_site 入缺口账），参数不静默丢弃。"
+    "special_summon_protocol 只关联同函数同块结构候选，"
+    "helper/Invoke/跳转/闭包等阻断时 unresolved；循环/条件不求值，成功次数恒未知。"
+    "组数、Step 位置数和 Complete 位置数不能当作实际召唤次数",
 ]
 
 
@@ -88,37 +81,6 @@ def finalize_card(card, n_atoms, n_gaps):
     return {"card_id": card.get("card_id"), "source_kind": card["source_kind"],
             "path": card["path"], "status": status,
             "n_atoms": n_atoms, "n_gaps": n_gaps}
-
-
-def _fields(atoms):
-    stats = {}
-
-    def bump(family, field, known):
-        slot = stats.setdefault(family, {}).setdefault(field, {"known": 0,
-                                                               "unknown": 0})
-        slot["known" if known else "unknown"] += 1
-    for a in atoms:
-        t = a["atom_type"]
-        if t == "LP_RECOVER":
-            bump(t, "amount", a.get("amount") is not None)
-            bump(t, "player_arg", a.get("player_arg") is not None)
-        elif t == "DESTROY":
-            bump(t, "target", a.get("target") is not None)
-        elif t == "SEARCH":
-            bump(t, "source_locations", bool(a.get("source_locations")))
-            link = a.get("linkage")
-            stats.setdefault(t, {}).setdefault("linkage", {
-                "confirmed": 0, "unresolved": 0})[link] += 1
-        elif t in ("DRAW", "LP_DAMAGE"):
-            bump(t, "amount", a.get("amount") is not None)
-            bump(t, "amount_src", a.get("amount_src") is not None)
-            bump(t, "player_arg", a.get("player_arg") is not None)
-            bump(t, "reason", a.get("reason") is not None)
-            for field in ("player_expr", "amount_expr", "reason_expr"):
-                bump(t, field, a.get(field) is not None)
-        bump(t, "quantity", a.get("quantity") is not None)
-        bump(t, "effects", bool(a.get("effects")))
-    return stats
 
 
 def reviewed_source_sites_check(evidence, atoms, selected_cards):
@@ -156,7 +118,7 @@ def reviewed_source_sites_check(evidence, atoms, selected_cards):
 
 
 def build_coverage(meta, per_card, atoms, gaps, evidence=None,
-                   selected_cards=None, site_stats=None):
+                   selected_cards=None, site_stats=None, protocol_groups=None):
     histogram = collections.Counter()
     cards_by_method = collections.defaultdict(set)
     for g in gaps:
@@ -168,7 +130,7 @@ def build_coverage(meta, per_card, atoms, gaps, evidence=None,
     lib_rows = [r for r in per_card if r["source_kind"] == "lib"]
     families = {name: {**spec, "site_accounting":
                {**{"mapped": 0, "rule_excluded": 0, "unsupported": 0},
-                **dict(site_stats or {}).get(_FAMILY_METHOD[name], {})}}
+                **dict(site_stats or {}).get(name, {})}}
                for name, spec in FAMILIES.items()}
     return {
         "schema_version": 1,
@@ -182,6 +144,8 @@ def build_coverage(meta, per_card, atoms, gaps, evidence=None,
             m: {"call_sites": n, "cards": len(cards_by_method[m])}
             for m, n in histogram.most_common()},
         "fields": _fields(atoms),
+        "record_accounting": record_counts(atoms),
+        "special_summon_protocol": protocol_ledger(atoms, protocol_groups or []),
         "schema_notes": SCHEMA_NOTES,
         "per_card": per_card,
         "rates": {"cards": _rates(card_rows), "libs": _rates(lib_rows),

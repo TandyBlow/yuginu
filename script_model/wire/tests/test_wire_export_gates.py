@@ -9,8 +9,9 @@ import os
 import sqlite3
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from .export_fixtures import _DB, _EVIDENCE, _card, _make_db, _step
+from .export_fixtures import _DB, _EVIDENCE, _card, _duel, _make_db, _step
 
 
 class WireExportGateTests(unittest.TestCase):
@@ -66,6 +67,30 @@ class WireExportGateTests(unittest.TestCase):
         self.assertEqual((code, reason), (2, "format_version_policy"))
         self.assertFalse(os.path.exists(os.path.join(self.out,
                                                      "coverage.json")))
+
+    def test_lost_site_alignment_is_error_not_silent_accounting(self):
+        # map/scan 间身份对齐被破坏（模拟 json 往返）：记录全体失 site，
+        # 必须按卡级 error + exit 1 交付，而非静默记 records_without_site
+        from script_model.wire import export as export_module
+        real_scan = export_module.scan_sources
+
+        def round_tripped(script):
+            return real_scan(json.loads(json.dumps(script)))
+
+        script = _card(10, {"c10.op": {"body": {"node": "Block",
+                                                "body": [_step(_duel("Draw"))]}}})
+        with patch.object(export_module, "scan_sources", round_tripped):
+            code, reason = self._run([script])
+        self.assertEqual((code, reason), (1, None))
+        coverage = json.load(open(os.path.join(self.out, "coverage.json"),
+                                  encoding="utf-8"))
+        self.assertEqual(coverage["record_accounting"]["records_without_site"], 1)
+        self.assertEqual([r["status"] for r in coverage["per_card"]], ["error"])
+        gaps = [json.loads(line) for line in open(
+            os.path.join(self.out, "gaps.jsonl"), encoding="utf-8")]
+        self.assertTrue(any(g["gap_kind"] == "error"
+                            and "records_without_site:1" in g["detail"]["exception"]
+                            for g in gaps))
 
     @unittest.skipUnless(os.path.exists(_DB) and os.path.exists(_EVIDENCE),
                          "真库/08c 账本不在本机")

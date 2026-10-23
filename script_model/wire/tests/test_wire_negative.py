@@ -49,6 +49,12 @@ def _fx(body_steps):
             "effects": []}
 
 
+def search_records(script):
+    """SEARCH 回归只断言原细分视图；基础送手候选由 transfer 测试独立验证。"""
+    from script_model.wire import map_script
+    return [r for r in map_script(script) if r["atom_type"] == "SEARCH"]
+
+
 class TestMapNegative(unittest.TestCase):
     def test_nested_and_conditional_calls_detected(self):
         # f(Duel.Recover(...)) 嵌套实参与分支条件中的 Destroy 不漏检（P2 负例）
@@ -66,7 +72,8 @@ class TestMapNegative(unittest.TestCase):
                          ["DESTROY", "LP_RECOVER"])
 
     def test_search_requires_deck_linkage(self):
-        # 牌组选出的 g1 送墓、墓地选出的 g2 加手：不得判 SEARCH{DECK}
+        # 牌组选出的 g1 送墓、墓地选出的 g2 加手：不得判 SEARCH{DECK}；
+        # g1→SendtoGrave 自第三批起产出 SEND_TO_GY 候选；不据此推断目标来源
         from script_model.wire import map_script
         body = [
             _local("g1", _duel("SelectMatchingCard", _name("tp"),
@@ -80,11 +87,14 @@ class TestMapNegative(unittest.TestCase):
             _callstep(_duel("SendtoHand", _name("g2"),
                             _const("REASON_EFFECT"))),
         ]
-        self.assertEqual(map_script(_fx(body)), [])
+        recs = map_script(_fx(body))
+        self.assertEqual([(r["atom_type"], r["function"]) for r in recs],
+                         [("SEND_TO_GY", "s.initial_effect"),
+                          ("SEND_TO_HAND", "s.initial_effect")])
 
     def test_search_binding_resolved_at_call_time(self):
         # 绑定按调用时点解析：后续重绑定不影响先前调用（P2 负例）
-        from script_model.wire import map_script
+        map_script = search_records
         grave = _duel("SelectMatchingCard", _name("tp"), _name("f"),
                       _name("tp"), _const("LOCATION_GRAVE"), _lit(0), _lit(1))
         deck = _duel("SelectMatchingCard", _name("tp"), _name("f"),
@@ -105,7 +115,7 @@ class TestMapNegative(unittest.TestCase):
 
     def test_alias_freezes_source_at_assignment(self):
         # 别名在赋值时点冻结来源：g1 后续重绑定不影响 g2（P2 负例）
-        from script_model.wire import map_script
+        map_script = search_records
         deck = _duel("SelectMatchingCard", _name("tp"), _name("f"),
                      _name("tp"), _const("LOCATION_DECK"), _lit(0), _lit(1))
         grave = _duel("SelectMatchingCard", _name("tp"), _name("f"),
@@ -126,7 +136,7 @@ class TestMapNegative(unittest.TestCase):
 
     def test_binding_existence_is_not_known_source(self):
         # 绑定存在≠来源已知：非选卡调用与未知名别名都标 unresolved（P2 负例）
-        from script_model.wire import map_script
+        map_script = search_records
         body = [
             _local("g", {"node": "Call",
                          "callee": {"node": "Field", "obj": _name("s"),
@@ -145,7 +155,7 @@ class TestMapNegative(unittest.TestCase):
 
     def test_alias_follow_reaches_deck_select(self):
         # 名字别名限深跟随：g2=g1=DECK 选卡 → confirmed
-        from script_model.wire import map_script
+        map_script = search_records
         deck = _duel("SelectMatchingCard", _name("tp"), _name("f"),
                      _name("tp"), _const("LOCATION_DECK"), _lit(0), _lit(1))
         body = [_local("g1", deck),
@@ -157,7 +167,7 @@ class TestMapNegative(unittest.TestCase):
 
     def test_unresolvable_search_linkage_recorded(self):
         # SendtoHand(unk) 绑定未知：linkage=unresolved 保留原始表达式
-        from script_model.wire import map_script
+        map_script = search_records
         body = [_callstep(_duel("SendtoHand", _name("unk"),
                                 _const("REASON_EFFECT")))]
         recs = map_script(_fx(body))

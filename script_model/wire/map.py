@@ -1,25 +1,29 @@
 # -*- coding: utf-8 -*-
-"""wire.map — V2 函数体 → 五类动作原子记录：LP_RECOVER / DESTROY / SEARCH /
-DRAW / LP_DAMAGE。
+"""wire.map — V2 函数体 → 十二族调用记录，含 SEARCH 细分与特召协议事件。
 
 - Duel 调用恒为 Call(Field(Name "Duel", 方法), 实参)；span 取自外围步骤，
   步骤表达式全遍历（walk.visit：实参列表/分支与循环条件不漏检）；
-- LP_RECOVER ← Duel.Recover(玩家, 数量, reason)，数量仅字面量时记录；
-- DESTROY ← Duel.Destroy(组, reason)，目标表达式保真，数量不可知记 None；
-- SEARCH ← SendtoHand 组实参的**赋值时点冻结来源**（provenance：名字别名
-  立即解引用，后续重绑定不影响先前调用与别名）：LOCATION_DECK 选卡→确认；
-  显式其他 LOCATION_*→可证明非检索无记录；来源非选卡/未知→unresolved 留
-  via；分支写入按 walk 合并规则回流（字面量真生效，开放条件降 UNKNOWN）；
-  同源=同一来源节点——来源节点经本卡级驻留（跨函数共享），LOCATION_*
-  集合相同即共享对象，节点本身只用于读 LOCATION_*（键的"是否选卡"分量
-  系前向防御恒 True；将来来源要读节点自身信息须收到函数级）；
+- LP_RECOVER←Recover(玩家,数量,reason) 数量仅字面量；DESTROY←Destroy(组,
+  reason) 目标表达式保真；DRAW/LP_DAMAGE←Draw/Damage(玩家,张数/数值,reason)
+  参数双轨（摘要+expr_args 参数位，缺参位 None）、字面量≤0 规则排除；
+- SEARCH←SendtoHand 组实参的赋值时点冻结来源（provenance：名字别名立即解
+  引用，重绑定不影响先前调用）：LOCATION_DECK 选卡→确认、显式其他
+  LOCATION_*→可证明非检索无记录、未知→unresolved 留 via；分支写入按 walk
+  合并规则回流；同源=同一来源节点（本卡级驻留，LOCATION_* 集合相同即共享）；
+- SEND_TO_GY/BANISH←SendtoGrave(组,reason)/Remove(组,pos,reason)：只证明调用点，
+  不把 reason 默认成效果、不推断来源区域，BANISH_FACEDOWN 细分亦不默认；
+- SendtoHand 同时保留既有 SEARCH 候选和基础 SEND_TO_HAND 候选，共用 site，
+  不代表两个动作；SendtoDeck→SEND_TO_DECK，不默认 SPIN/RECOVER/洗回细分；
 - 不携带 base_value/权重；局限：绑定表不区分遮蔽，跨函数视为未解析。
 """
 from . import walk
+from .arguments import expression_slots, summary as _src
+from .movement import movement_record
+from .transfers import transfer_record
+from .summon import SUMMON_PHASE, complete_arity_violation, summon_record
 from .walk import UNKNOWN
 
-WIRED_TYPES = ("LP_RECOVER", "DESTROY", "SEARCH", "DRAW", "LP_DAMAGE")
-# ⑤wire-report 文本对齐仍限前三类探针；DRAW/LP_DAMAGE 目前仅导出层消费
+# ⑤wire-report 文本对齐仍限前三类探针；其余族只用于候选/协议导出
 
 
 def _walk_calls(expr, out, span):
@@ -50,18 +54,14 @@ def _has_const(expr, const):
 
 def _const_names(expr):
     out = []
-
-    def walk_(x):
-        if isinstance(x, dict):
-            if x.get("node") == "ConstRef":
-                out.append(x.get("name"))
-            for v in x.values():
-                walk_(v)
-        elif isinstance(x, list):
-            for v in x:
-                walk_(v)
-
-    walk_(expr)
+    if isinstance(expr, dict):
+        if expr.get("node") == "ConstRef":
+            out.append(expr.get("name"))
+        for v in expr.values():
+            out += _const_names(v)
+    elif isinstance(expr, list):
+        for v in expr:
+            out += _const_names(v)
     return out
 
 
@@ -75,18 +75,6 @@ def _literal_nonpositive(args, i=1):
     """字面量张数/数值≤0：可证明无抽卡/无伤害（mapper 与分类镜像同一判据）。"""
     value = _lit(args, i)
     return isinstance(value, (int, float)) and value <= 0
-
-
-def _src(e):
-    if not isinstance(e, dict):
-        return None
-    if e["node"] == "Name":
-        return e["id"]
-    if e["node"] == "Lit":
-        return repr(e.get("value"))
-    if e["node"] == "ConstRef":
-        return e["name"]
-    return f"<{e['node']}>"
 
 
 def _provenance(value, bindings):
@@ -148,7 +136,19 @@ def _scan(expr, span, bindings, records, ctx):
                 "span": sp, "atom_type": "DESTROY",
                 "target": _src(args[0] if args else None), "quantity": None})
         elif name == "SendtoHand":
+            before = len(records)
             _search_record(node, sp, bindings, records, ctx)
+            records.append(transfer_record(name, args, sp, ctx,
+                           ("SEARCH",) if len(records) > before else ()))
+        elif name == "SendtoDeck":
+            records.append(transfer_record(name, args, sp, ctx))
+        elif name in ("SendtoGrave", "Remove"):
+            records.append(movement_record(name, args, sp, ctx))
+        elif name in SUMMON_PHASE:
+            if name == "SpecialSummonComplete" \
+                    and complete_arity_violation(args):
+                continue  # Complete 契约 arity=0：带参不落记录，site 记 unsupported
+            records.append(summon_record(name, args, sp, ctx))
         elif name in ("Draw", "Damage"):
             # DRAW/LP_DAMAGE 候选：player/张数(数值)/reason 三参数双轨保留——
             # 摘要（_src）+ 参数级表达式指针（expr_args：导出层结合 site 展开为
@@ -165,10 +165,8 @@ def _scan(expr, span, bindings, records, ctx):
                 "amount_src": _src(args[1] if len(args) > 1 else None),
                 "reason": _src(args[2] if len(args) > 2 else None),
                 # 缺参参数位记 None（不生成悬空 Pointer），字段本身恒在
-                "expr_args": {field: (idx if len(args) > idx else None)
-                              for field, idx in
-                              (("player_expr", 0), ("amount_expr", 1),
-                               ("reason_expr", 2))}})
+                "expr_args": expression_slots(args, (("player_expr", 0),
+                             ("amount_expr", 1), ("reason_expr", 2)))})
 
 
 def _prov_key(sel):

@@ -64,7 +64,8 @@ def build_report(conn, cdb, strings, cards):
         if row is None:
             cards_out.append({"card_id": cid, "error": "V2 缺记录"})
             continue
-        records = map_script(json.loads(row[0]))
+        records = [r for r in map_script(json.loads(row[0]))
+                   if r["atom_type"] in wired]  # 新增族只在 wire-export 中消费
         confirmed = {r["atom_type"] for r in records
                      if r.get("linkage") != "unresolved"}
         unresolved = [r for r in records

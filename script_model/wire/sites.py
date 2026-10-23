@@ -8,15 +8,13 @@
   同一函数；可达性语义与 walk.visit 逐位一致：真分支收口后不再访问、假分支
   连条件一起跳过、repeat 先体后测）；unsupported=mapper 不支持的位置或形态
   （top_body、Invoke、赋值目标表达式）；
-- mapper 范围仪表化遍历与 map_script 同构（同一 walk.visit、同一 provenance
-  驻留），只读分类不改 map_script 返回值；记录↔调用点按 (函数, span, 方法)
-  组内顺序对应，atom 由此获得 site JSON path。
+- mapper 与扫描器先按原 AST 对象临时身份对齐（不落盘），避免同 span 未覆盖
+  调用抢占位置；SEARCH 与 SEND_TO_HAND 各有分类，再按族分配持久 JSON Pointer。
 """
 from . import walk
-from .map import (_has_const, _literal_nonpositive, _prov_key, _provenance,
-                  _walk_calls)
+from .capabilities import METHOD_FAMILIES, WIRED_METHODS
+from .outcomes import mapper_outcomes
 
-WIRED_METHODS = ("Recover", "Destroy", "SendtoHand", "Draw", "Damage")
 MAPPED, RULE_EXCLUDED, UNSUPPORTED = ("mapped", "rule_excluded", "unsupported")
 
 # 各步骤类型的表达式扫描序——与 walk.visit 的 on_expr 调用序逐位一致；
@@ -28,11 +26,6 @@ _STEP_KEYS = {
     "ForNumStep": ("start", "stop", "step", "body"),
     "ForInStep": ("iter_exprs", "body"), "DoStep": ("body",),
 }
-
-
-def _escape(token):
-    """JSON Pointer (RFC 6901)：~→~0、/→~1；函数名（含点）为完整键。"""
-    return token.replace("~", "~0").replace("/", "~1")
 
 
 def _is_duel(node):
@@ -54,9 +47,10 @@ def _scan_expr(expr, path, span, fname, out, unreachable):
     duel, method = _is_duel(expr)
     if duel:
         out.append({"fname": fname, "method": method, "form": expr.get("node"),
-                    "path": path, "span": span, "unreachable": unreachable})
+                    "path": path, "span": span, "unreachable": unreachable,
+                    "_call_id": id(expr)})
     for key, v in expr.items():
-        _scan_expr(v, f"{path}/{_escape(key)}", span, fname, out, unreachable)
+        _scan_expr(v, f"{path}/{walk.escape(key)}", span, fname, out, unreachable)
 
 
 def _scan_block(block_ptr, block, fname, out, unreachable):
@@ -107,49 +101,10 @@ def scan_sources(script):
     每个 path 可回查原 JSON 节点）。"""
     out = []
     for fname, fndef in (script.get("functions") or {}).items():
-        _scan_block(f"/functions/{_escape(fname)}/body", fndef.get("body"),
+        _scan_block(f"/functions/{walk.escape(fname)}/body", fndef.get("body"),
                     fname, out, False)
     _scan_block("/top_body", script.get("top_body"), None, out, False)
     return out
-
-
-def mapper_outcomes(script):
-    """map_script 同构遍历下的有线调用点裁决：[(fname, span, method, outcome)]。
-    provenance 与 map_script 同一驻留，分支合并语义逐位一致。"""
-    from .map import _explicit_nondeck
-    outcomes, interned = [], {}
-
-    def prov(value, bindings):
-        p = _provenance(value, bindings)
-        if isinstance(p, dict):
-            p = interned.setdefault(_prov_key(p), p)
-        return p
-
-    for fname, fndef in (script.get("functions") or {}).items():
-        found = []
-
-        def on_expr(expr, span, bindings, fname=fname, found=found):
-            calls = []
-            _walk_calls(expr, calls, span)
-            for name, node, sp in calls:
-                if name not in WIRED_METHODS:
-                    continue
-                outcome = MAPPED
-                if name == "SendtoHand":
-                    arg0 = (node.get("args") or [{}])[0]
-                    value = bindings.get(arg0.get("id")) \
-                        if arg0.get("node") == "Name" else None
-                    if isinstance(value, dict) and value is not walk.UNKNOWN \
-                            and not _has_const(value, "LOCATION_DECK") \
-                            and _explicit_nondeck(value):
-                        outcome = RULE_EXCLUDED
-                elif name in ("Draw", "Damage") \
-                        and _literal_nonpositive(node.get("args") or []):
-                    outcome = RULE_EXCLUDED  # 字面量张数/数值≤0：可证明无操作
-                found.append((sp, name, outcome))
-        walk.visit(fndef.get("body"), {}, on_expr, prov)
-        outcomes.extend((fname, sp, name, oc) for sp, name, oc in found)
-    return outcomes
 
 
 def classify(script, sites=None):
@@ -158,35 +113,32 @@ def classify(script, sites=None):
     返回 (sites, uncovered, record_sites)：
     - sites: 全部 Duel 调用点（wired 分类，非 wired 原样带出供缺口清单）；
     - uncovered: wired 中 unsupported 子集；
-    - record_sites: {(fname, span, method): [path]} 按组内顺序供 atom 对位。
+    - record_sites: {(fname, span, family): [path]} 按族对位，共用 site 不互相消耗。
     """
     sites = sites or scan_sources(script)
-    outcomes = mapper_outcomes(script)
-    outcome_lists, by_span = {}, {}
-    for fname, sp, name, oc in outcomes:
-        outcome_lists.setdefault((fname, sp, name), []).append(oc)
+    outcomes = {(identity, family): outcome for identity, family, outcome
+                in mapper_outcomes(script)}
     for s in sites:
-        if s["method"] in WIRED_METHODS and not s["unreachable"] \
-                and s["fname"] is not None and s["form"] == "Call":
-            by_span.setdefault((s["fname"], s["span"], s["method"]),
-                               []).append(s)
-    for key, ocs in outcome_lists.items():
-        group = by_span.get(key, [])
-        for s, oc in zip(group, ocs):
-            s["classification"] = oc
-        for s in group[len(ocs):]:
-            s["classification"] = UNSUPPORTED
-    for s in sites:
-        if "classification" not in s:
-            s["classification"] = UNSUPPORTED
-    for s in sites:
-        if s["unreachable"]:
+        statuses = s.setdefault("family_classifications", {})
+        for family in METHOD_FAMILIES.get(s["method"], ()):
+            if s["unreachable"]:
+                statuses[family] = RULE_EXCLUDED
+            else:
+                statuses[family] = outcomes.get((s["_call_id"], family),
+                                                UNSUPPORTED)
+        if MAPPED in statuses.values():
+            s["classification"] = MAPPED
+        elif s["unreachable"] or (statuses and all(
+                v == RULE_EXCLUDED for v in statuses.values())):
             s["classification"] = RULE_EXCLUDED
+        else:
+            s["classification"] = UNSUPPORTED  # 含非 wired 方法（statuses 空）
     record_sites = {}
     for s in sites:
-        if s.get("classification") == MAPPED:
-            record_sites.setdefault((s["fname"], s["span"], s["method"]),
-                                    []).append(s["path"])
+        for family, outcome in s["family_classifications"].items():
+            if outcome == MAPPED:
+                record_sites.setdefault((s["fname"], s["span"], family),
+                                        []).append(s["path"])
     uncovered = [s for s in sites if s["classification"] == UNSUPPORTED
                  and s["method"] in WIRED_METHODS]
     return sites, uncovered, record_sites
