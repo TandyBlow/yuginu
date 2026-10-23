@@ -60,7 +60,8 @@ class WireExportTests(unittest.TestCase):
         self.assertEqual(sum(r["n_gaps"] for r in per_card), len(gaps))
         atom = atoms[0]
         for key in ("site", "effects", "effect_context_status", "source_kind",
-                    "script_sha256", "function", "span", "atom_type"):
+                    "script_sha256", "function", "span", "atom_type",
+                    "sub_type"):
             self.assertIn(key, atom)
         self.assertEqual(atom["effect_context_status"], "direct_reference")
         self.assertEqual(gaps[0]["gap_kind"], "unsupported_call")
@@ -76,7 +77,47 @@ class WireExportTests(unittest.TestCase):
         self.assertEqual(gaps[0]["gap_kind"], "uncovered_wired_site")
         self.assertEqual(gaps[0]["detail"], {"method": "Destroy",
                                              "form": "Call"})
-        self.assertTrue(gaps[0]["site"].startswith("top_body."))
+        self.assertTrue(gaps[0]["site"].startswith("/top_body/"))
+
+    def test_site_pointer_resolves_to_call_node(self):
+        fn = {"c30.op": {"body": {"node": "Block",
+                                  "body": [_step(_duel("Destroy"))]}}}
+        script = _card(30, fn)
+        self._run([script])
+        atom = self._load("atoms.jsonl")[0]
+        self.assertTrue(atom["site"].startswith("/functions/c30.op/body/"))
+        node = script
+        for token in atom["site"].split("/")[1:]:
+            token = token.replace("~1", "/").replace("~0", "~")
+            node = node[int(token)] if isinstance(node, list) else node[token]
+        self.assertEqual(node["node"], "Call")
+        self.assertEqual(node["callee"]["name"], "Destroy")
+
+    def test_null_script_and_null_functions_isolated(self):
+        good = _card(31, {"c31.f": {"body": {"node": "Block",
+                                             "body": [_step(_duel("Recover"))],
+                                             }}})
+        broken_fns = _card(32)
+        broken_fns["functions"] = {"c32.op": None}
+        code, _ = self._run([good, "null", broken_fns])
+        self.assertEqual(code, 1)
+        per_card = json.load(open(os.path.join(self.out, "coverage.json"),
+                                  encoding="utf-8"))["per_card"]
+        statuses = [r["status"] for r in per_card]
+        self.assertEqual(statuses.count("error"), 2)
+        self.assertEqual(statuses.count("ok_records"), 1)
+        atoms = self._load("atoms.jsonl")
+        self.assertEqual([a["card_id"] for a in atoms], [31])
+        self.assertIn("sub_type", atoms[0])
+
+    def test_empty_database_refused_full_mode(self):
+        _make_db(self.db, [])
+        from ..export import DEFAULT_BUILD_ZIP_HASH, run_export
+        self.assertEqual(run_export(self.db, self.out,
+                                    expect_zip=DEFAULT_BUILD_ZIP_HASH),
+                         (2, "empty_selection"))
+        self.assertFalse(os.path.exists(os.path.join(self.out,
+                                                     "coverage.json")))
 
     def test_anonymous_function_no_direct_reference(self):
         fn = {"c4.anon": {"body": {"node": "Block",

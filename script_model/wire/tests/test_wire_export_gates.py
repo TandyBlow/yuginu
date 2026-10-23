@@ -88,6 +88,24 @@ class WireExportGateTests(unittest.TestCase):
         self.assertEqual(coverage["meta"]["row_counts"]["card"], 1)
         self.assertEqual(coverage["rates"]["libs"]["total"], 0)
 
+    @unittest.skipUnless(os.path.exists(_DB), "真库不在本机")
+    def test_real_atom_site_pointer_roundtrip(self):
+        from ..export import DEFAULT_BUILD_ZIP_HASH, run_export
+        code, _ = run_export(_DB, self.out, cards=[10532969],
+                             expect_zip=DEFAULT_BUILD_ZIP_HASH)
+        self.assertEqual(code, 0)
+        atom = json.loads(open(os.path.join(self.out, "atoms.jsonl"),
+                               encoding="utf-8").read())
+        script = json.loads(sqlite3.connect(_DB).execute(
+            "SELECT json FROM v2_script WHERE path=?",
+            (atom["path"],)).fetchone()[0])
+        node = script
+        for token in atom["site"].split("/")[1:]:
+            token = token.replace("~1", "/").replace("~0", "~")
+            node = node[int(token)] if isinstance(node, list) else node[token]
+        self.assertEqual(node["node"], "Call")
+        self.assertEqual(node["callee"]["name"], "Destroy")
+
 
 if __name__ == "__main__":
     unittest.main()

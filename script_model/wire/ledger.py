@@ -31,7 +31,8 @@ SCHEMA_NOTES = [
     "effects/effect_context_status 仅证明直接源码引用（handlers 键→fn/<名>），"
     "Clone 继承/匿名回调/别名/动态绑定不在范围内；no_direct_reference≠helper",
     "缺口扫描源=functions{}.body+top_body 规范语句树（Call+Invoke 双形态），"
-    "不扫 effects/creation/attrs 派生索引；未支持 API 含查询/提示/选卡接口，"
+    "不扫 effects/creation/attrs 派生索引；site 为 RFC 6901 JSON Pointer，"
+    "可回查原 JSON 节点（函数名为完整键）；未支持 API 含查询/提示/选卡接口，"
     "不等同待开发动作族",
     "no_detected_gap_rate 只表示当前扫描范围内未发现缺口，"
     "semantic_completeness 尚不可测（未知数量/未追 helper/未解析归属仍开放）",

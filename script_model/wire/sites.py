@@ -29,6 +29,11 @@ _STEP_KEYS = {
 }
 
 
+def _escape(token):
+    """JSON Pointer (RFC 6901)：~→~0、/→~1；函数名（含点）为完整键。"""
+    return token.replace("~", "~0").replace("/", "~1")
+
+
 def _is_duel(node):
     if node.get("node") == "Call":
         callee = node.get("callee") or {}
@@ -41,7 +46,7 @@ def _is_duel(node):
 def _scan_expr(expr, path, span, fname, out, unreachable):
     if isinstance(expr, list):
         for i, v in enumerate(expr):
-            _scan_expr(v, f"{path}[{i}]", span, fname, out, unreachable)
+            _scan_expr(v, f"{path}/{i}", span, fname, out, unreachable)
         return
     if not isinstance(expr, dict):
         return
@@ -50,58 +55,60 @@ def _scan_expr(expr, path, span, fname, out, unreachable):
         out.append({"fname": fname, "method": method, "form": expr.get("node"),
                     "path": path, "span": span, "unreachable": unreachable})
     for key, v in expr.items():
-        _scan_expr(v, f"{path}.{key}", span, fname, out, unreachable)
+        _scan_expr(v, f"{path}/{_escape(key)}", span, fname, out, unreachable)
 
 
-def _scan_block(block, prefix, span, fname, out, unreachable):
+def _scan_block(block_ptr, block, fname, out, unreachable):
+    """block_ptr 指向 Block 节点本身（JSON Pointer）；语句在 <ptr>/body/{i}。"""
     if not isinstance(block, dict):
         return
     for i, step in enumerate(block.get("body") or []):
         if not isinstance(step, dict):
             continue
-        base, tag = f"{prefix}.body[{i}]", step.get("node")
+        base, tag = f"{block_ptr}/body/{i}", step.get("node")
         span = step.get("span")  # 步骤 span 透传到其表达式（与 walk 一致，可为 None）
         if tag == "IfStep":
             _scan_if(step, base, span, fname, out, unreachable)
             continue
         for key in _STEP_KEYS.get(tag, ()):
             if key == "body":
-                _scan_block(step.get("body"), f"{base}.body", span, fname,
+                _scan_block(f"{base}/body", step.get("body"), fname,
                             out, unreachable)
             elif step.get(key) is not None:
-                _scan_expr(step.get(key), f"{base}.{key}", span, fname,
+                _scan_expr(step.get(key), f"{base}/{key}", span, fname,
                            out, unreachable)
         if tag not in _STEP_KEYS and step.get("body") is not None:
-            _scan_block(step.get("body"), f"{base}.body", span, fname,
+            _scan_block(f"{base}/body", step.get("body"), fname,
                         out, unreachable)
 
 
 def _scan_if(step, base, span, fname, out, unreachable):
     taken = False
     for j, br in enumerate(step.get("branches") or []):
-        bpath, lit = f"{base}.branches[{j}]", walk._lit_truth(br.get("cond"))
+        bpath, lit = f"{base}/branches/{j}", walk._lit_truth(br.get("cond"))
         if lit is False or taken:
             dead = True  # walk：假分支连条件一起跳过；真分支收口后不可达
-            _scan_expr(br.get("cond"), f"{bpath}.cond", span, fname, out, dead)
+            _scan_expr(br.get("cond"), f"{bpath}/cond", span, fname, out, dead)
         else:
-            _scan_expr(br.get("cond"), f"{bpath}.cond", span, fname, out,
+            _scan_expr(br.get("cond"), f"{bpath}/cond", span, fname, out,
                        unreachable)
             dead = unreachable
-        _scan_block(br.get("body"), f"{bpath}.body", span, fname, out, dead)
+        _scan_block(f"{bpath}/body", br.get("body"), fname, out, dead)
         if lit is True:
             taken = True
     if step.get("orelse") is not None:
         dead = unreachable or taken
-        _scan_block(step["orelse"], f"{base}.orelse", span, fname, out, dead)
+        _scan_block(f"{base}/orelse", step["orelse"], fname, out, dead)
 
 
 def scan_sources(script):
-    """规范语句树内全部 Duel 调用点（functions + top_body，JSON path 寻址）。"""
+    """规范语句树内全部 Duel 调用点（functions + top_body，JSON Pointer 寻址，
+    每个 path 可回查原 JSON 节点）。"""
     out = []
     for fname, fndef in (script.get("functions") or {}).items():
-        _scan_block(fndef.get("body"), f"functions.{fname}", None, fname,
-                    out, False)
-    _scan_block(script.get("top_body"), "top_body", None, None, out, False)
+        _scan_block(f"/functions/{_escape(fname)}/body", fndef.get("body"),
+                    fname, out, False)
+    _scan_block("/top_body", script.get("top_body"), None, out, False)
     return out
 
 
