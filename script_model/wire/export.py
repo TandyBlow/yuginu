@@ -76,7 +76,7 @@ def _export_row(row, secrets):
         script = json.loads(blob)
         if not isinstance(script, dict):
             errors.append(f"script_not_object:{type(script).__name__}")
-    except ValueError as exc:
+    except (TypeError, ValueError) as exc:  # TypeError：SQL NULL 的 json 列
         errors.append(_sanitize(str(exc), secrets))
     if not errors:
         cid = script.get("card_id")

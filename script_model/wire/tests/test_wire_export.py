@@ -110,6 +110,28 @@ class WireExportTests(unittest.TestCase):
         self.assertEqual([a["card_id"] for a in atoms], [31])
         self.assertIn("sub_type", atoms[0])
 
+    def test_sql_null_json_isolated(self):
+        good = _card(33, {"c33.f": {"body": {"node": "Block",
+                                             "body": [_step(_duel("Recover"))],
+                                             }}})
+        _make_db(self.db, [("script/c33.lua", "card", "complete", "a" * 64,
+                            json.dumps(good)),
+                           ("script/cnull.lua", "card", "complete",
+                            "a" * 64, None)])
+        from ..export import DEFAULT_BUILD_ZIP_HASH, run_export
+        code, _ = run_export(self.db, self.out,
+                             expect_zip=DEFAULT_BUILD_ZIP_HASH)
+        self.assertEqual(code, 1)
+        per_card = json.load(open(os.path.join(self.out, "coverage.json"),
+                                  encoding="utf-8"))["per_card"]
+        statuses = {r["path"]: r["status"] for r in per_card}
+        self.assertEqual(statuses["script/cnull.lua"], "error")
+        self.assertEqual(statuses["script/c33.lua"], "ok_records")
+        error_rows = [g for g in self._load("gaps.jsonl")
+                      if g["gap_kind"] == "error"]
+        self.assertEqual(len(error_rows), 1)
+        self.assertIn("NoneType", error_rows[0]["detail"]["exception"])
+
     def test_empty_database_refused_full_mode(self):
         _make_db(self.db, [])
         from ..export import DEFAULT_BUILD_ZIP_HASH, run_export
