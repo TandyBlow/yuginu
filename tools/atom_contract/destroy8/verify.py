@@ -125,6 +125,8 @@ def verify(base, prior, out):
     required = {'target_owner', 'quantity', 'scopes_groups', 'is_targeting', 'effect_row', 'is_self', 'effect_ownership', 'event_frequency'}
     assert all(v == required for v in by_field.values())
     assert set(by_field) == {b['fact_id'] for b in bindings if b['binding_status'] != 'unresolved'}
+    # 判据只取 Lua 侧（target 回调内动态设卡/SelectTarget 而注册未观察）；legacy 文本原子只是对照栏
+    dynamic_fields = sum(1 for r in fields if r['field'] == 'is_targeting' and r['status'] == 'dynamic_property_unobserved')
     assert len(read_csv(out / 'review116.csv')) == 116
     repeated = {name: {'sha256': sha(out / name), 'repeat_sha256': sha(out / 'repeat' / name)} for name in STABLE}
     assert all(v['sha256'] == v['repeat_sha256'] for v in repeated.values())
@@ -147,6 +149,7 @@ def verify(base, prior, out):
         'same_shape_residual_cards': len(same_shape), 'meta_triples_checked': len(OWNERSHIP_ROUTES),
         'group_values_checked': len(OWNERSHIP_ROUTES),
         'both_cards_with_local_anchors': summary['both_cards_with_local_anchors'],
+        'dynamic_property_unobserved_fields': dynamic_fields,
         'tests_run': result.testsRun, 'tests_passed': True, 'native_scenarios': 6,
         'repeated_artifacts': len(repeated), 'two_main_cause_status': 'resolved',
         'review116_scope': 'source_routine_and_clause_not_full_contract',

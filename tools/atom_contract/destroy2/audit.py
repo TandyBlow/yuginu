@@ -55,7 +55,7 @@ def audit(base, prior, out):
                     continue
                 fact = facts_by_id[binding['fact_id']]
                 card_fields += emit(binding, fact, by_ref.get(fact['effect_ref'], {}),
-                                    fact['native_callback_candidates'], constants, card)
+                                    fact['native_callback_candidates'], constants, card, functions)
             all_fields += card_fields
             all_bindings += binds
             local = review(card, evidence) if cid in REVIEWS else None

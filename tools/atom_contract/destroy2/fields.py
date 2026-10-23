@@ -3,7 +3,7 @@ from ..common import dumps
 import json
 
 
-def emit(binding, fact, effect, observations, constants, card):
+def emit(binding, fact, effect, observations, constants, card, functions):
     target = fact.get('target_provenance', {})
     safe = fact['route'] == 'A' and binding['schedule'] == 'operation_call_path'
     common = {k: binding[k] for k in ['card_id', 'fact_id', 'source_effect_ref', 'text_groups',
@@ -40,16 +40,15 @@ def emit(binding, fact, effect, observations, constants, card):
         'Retain complete source predicates, exclusions and label context; do not flatten them into legacy scope equality.')
     properties = sorted({e['property'] for e in observations if e['registered_to']})
     flag = constants['EFFECT_FLAG_CARD_TARGET']
-    # 注册时刻观察不到 target() 内动态 SetProperty 的 CARD_TARGET：文本侧声明 OBJECT
-    # 而观察全 false 时不得把 false 当答案，改判动态未观察。
-    text_targets = any(a['type'] == 'TARGETS_HOW' and (a['row'], a['effect_id']) in keys
-                       and isinstance(a['fields'].get('declaration_payload'), dict)
-                       and a['fields']['declaration_payload'].get('name') == 'OBJECT' for a in card['atoms'])
+    # 注册时刻观察不到 target 回调内动态设置的 CARD_TARGET（解析期 SelectTarget 同理）。
+    # 判据只取 Lua 侧：该 fact 所属效果的 target 回调体内出现 SetProperty(EFFECT_FLAG_CARD_TARGET)
+    # 或 SelectTarget，而注册属性无该位 → 注册观察不完整，不得把 false 当答案。
+    dynamic = _target_sets_flag_dynamically(effect, functions, constants)
     row('is_targeting', [{'property': p, 'CARD_TARGET': bool(p & flag)} for p in properties],
-        'dynamic_property_unobserved' if text_targets and properties and not any(p & flag for p in properties)
+        'dynamic_property_unobserved' if dynamic and properties and not any(p & flag for p in properties)
         else 'initialized_callback_family_property_observed' if properties else 'unresolved',
-        'Observed properties belong to this callback family; registration cannot see SetProperty inside '
-        'target(), so OBJECT-worded text with all-false flags is dynamic_property_unobserved, not proof of non-targeting.')
+        'Observed properties belong to this callback family; registration cannot see flags set inside the '
+        'target callback, so dynamic_property_unobserved marks an unobserved dynamic flag, not resolved targeting.')
     row('effect_row', [{'runtime_ref': e['runtime_ref'], 'range': e['range']} for e in observations],
         'pendulum_range_observed' if observations and all(e['range'] == constants['LOCATION_PZONE'] for e in observations)
         else 'unresolved_row_mapping', 'PZONE target selection does not imply a pendulum effect row.')
@@ -60,3 +59,43 @@ def emit(binding, fact, effect, observations, constants, card):
         'source_setters_preserved_not_frequency_equivalence',
         'Code/type/count/reset are separate facts. Shared keys, trigger eligibility and optionality require distinct contracts.')
     return rows
+
+
+def _calls(node):
+    if isinstance(node, dict):
+        # AST 两种调用形态：Invoke（method/callee+内联 args）与 Call（callee+args）
+        if node.get('node') in ('Call', 'Invoke'):
+            yield node
+        for value in node.values():
+            yield from _calls(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _calls(value)
+
+
+def _call_name(call):
+    if call.get('node') == 'Invoke':
+        return call.get('method') or (call.get('callee') or {}).get('name')
+    return (call.get('callee') or {}).get('name')
+
+
+def _sets_card_target_flag(call, constants):
+    if _call_name(call) != 'SetProperty':
+        return False
+    for arg in call.get('args', []):
+        if arg.get('node') == 'ConstRef' and arg.get('name') == 'EFFECT_FLAG_CARD_TARGET':
+            return True
+        if arg.get('node') == 'Lit' and arg.get('value') == constants['EFFECT_FLAG_CARD_TARGET']:
+            return True
+    return False
+
+
+def _target_sets_flag_dynamically(effect, functions, constants):
+    """该 effect 的 target 回调体内动态 SetProperty(EFFECT_FLAG_CARD_TARGET)/SelectTarget。"""
+    for entry in effect.get('attrs', {}).get('SetTarget', []):
+        obj, name = entry.get('obj', {}).get('id'), entry.get('name')
+        definition = functions.get(f'{obj}.{name}', ('', '', {}))[2] if obj and name else {}
+        for call in _calls(definition.get('body', {})):
+            if _sets_card_target_flag(call, constants) or _call_name(call) == 'SelectTarget':
+                return True
+    return False

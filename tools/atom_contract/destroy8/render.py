@@ -50,6 +50,9 @@ def render(base, prior, out):
         '116 张逐卡局部复核、两条主归因、3,251 张初始化观察、IMPLICIT 两份契约沿用前轮产物与结论；',
         f'同形双候选批收官后，逐效果实例归属（交集未锚定路由 {both["unanchored_source_routes"]} 条）转入开放式归因；',
         '同 span 已绑事实旁的 deferred_callback_reference 行（全表 18 处，如 D93130021.1）按账本逐行计，随开放式归因统一处置；',
+        f'字段证明判据只取 Lua 侧（target 回调内动态 SetProperty(EFFECT_FLAG_CARD_TARGET)/SelectTarget 且注册观察不含该 flag 位；'
+        f'观察为空者维持 unresolved）：本轮 {checks["dynamic_property_unobserved_fields"]} 条——17151328 .0/.1、67038874.0、93130021.0；'
+        '19025379 .0/.1 的观察位系回调匹配继承 e1 flag、true 值保留；legacy 文本原子仅入 legacy_removal_atoms 对照栏；',
         '完整字段证明、helper 参数／闭包／标签／延迟注册与个案 C 终审仍开放。', '',
         '## 验证', '',
         '本轮全部四阶段派生在主目录与 repeat 目录完整重跑，'
