@@ -14,10 +14,11 @@ from .export_fixtures import _card, _duel, _make_db, _step
 
 
 def _draw(count="2", player="tp", reason="REASON_EFFECT", method="Draw"):
-    """完整 Duel.<method> 调用节点（player 可为表达式节点或名字 id）。"""
+    """完整 Duel.<method> 调用节点；count/player 可为表达式节点或名字 id。"""
     args = [player if isinstance(player, dict)
             else {"node": "Name", "id": player}]
-    args.append({"node": "Lit", "value": count} if isinstance(count, int)
+    args.append(count if isinstance(count, dict)
+                else {"node": "Lit", "value": count} if isinstance(count, int)
                 else {"node": "Name", "id": count})
     if reason:
         args.append({"node": "ConstRef", "name": reason})
@@ -62,6 +63,9 @@ class WireDrawDamageTests(unittest.TestCase):
         self.assertEqual(atom["quantity"], None)
         self.assertEqual(atom["effects"][0]["role"], "operation")
         self.assertEqual(atom["effect_context_status"], "direct_reference")
+        self.assertEqual(atom["player_expr"], atom["site"] + "/args/0")
+        self.assertEqual(atom["amount_expr"], atom["site"] + "/args/1")
+        self.assertEqual(atom["reason_expr"], atom["site"] + "/args/2")
 
     def test_dynamic_amount_stays_unknown(self):
         self._run([_card(41, {"c41.op": _call(_draw("n"))})])
@@ -71,14 +75,33 @@ class WireDrawDamageTests(unittest.TestCase):
         self.assertEqual(atom["atom_type"], "DRAW")
 
     def test_player_expression_not_defaulted(self):
+        from .export_fixtures import resolve_pointer
         opponent = {"node": "BinOp", "op": "-", "lhs": {"node": "Lit",
                     "value": 1}, "rhs": {"node": "Name", "id": "tp"}}
-        damage = _draw(500, player=opponent, method="Damage")
-        self._run([_card(42, {"c42.op": _call(damage)})])
-        atom = self._load("atoms.jsonl")[0]
-        self.assertEqual(atom["atom_type"], "LP_DAMAGE")
-        self.assertEqual(atom["player_arg"], "<BinOp>")
-        self.assertEqual(atom["amount"], 500)
+        mult = {"node": "BinOp", "op": "*", "lhs": {"node": "Name", "id": "ct"},
+                "rhs": {"node": "Lit", "value": 100}}
+        scripts = {42: _card(42, {"c42.op": _call(
+            _draw(500, player=opponent, method="Damage"))}),
+            47: _card(47, {"c47.op": _call(
+                _draw(mult, player="tp", reason="REASON_BATTLE",
+                      method="Damage"))})}
+        self._run(list(scripts.values()))
+        atoms = {a["card_id"]: a for a in self._load("atoms.jsonl")}
+        a1, a2 = atoms[42], atoms[47]
+        for atom in (a1, a2):
+            self.assertEqual(atom["atom_type"], "LP_DAMAGE")
+        # 摘要字段：动态表达式压缩为节点类型摘要（两族一致）
+        self.assertEqual(a1["player_arg"], "<BinOp>")
+        self.assertEqual(a2["amount_src"], "<BinOp>")
+        # 表达式字段：参数级 Pointer 可还原回原 AST 子树，且互不相同
+        n1 = resolve_pointer(scripts[42], a1["player_expr"])
+        self.assertEqual((n1["op"], n1["lhs"]["value"], n1["rhs"]["id"]),
+                         ("-", 1, "tp"))
+        n2 = resolve_pointer(scripts[47], a2["amount_expr"])
+        self.assertEqual((n2["op"], n2["rhs"]["value"]), ("*", 100))
+        self.assertNotEqual(n1, n2)
+        self.assertEqual(a2["reason_expr"], a2["site"] + "/args/2")
+        self.assertEqual(a2["reason"], "REASON_BATTLE")
 
     def test_literal_zero_rule_excluded(self):
         code, _ = self._run([_card(43, {"c43.op": _call(_draw(0))})])

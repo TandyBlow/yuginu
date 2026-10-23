@@ -51,8 +51,10 @@ SCHEMA_NOTES = [
     "semantic_completeness 尚不可测（未知数量/未追 helper/未解析归属仍开放）",
     "quantity 恒 None（未知不默认 1）；SEARCH unresolved、值来源限制见 fields",
     "DRAW/LP_DAMAGE 为 Lua 调用候选：不默认 DRAW_PURE 或对象归属（legacy 文本"
-    "细分需后继行为语境）；site_accounting 把该族全部调用点分计 "
-    "mapped/rule_excluded/unsupported，三者和=调用点总数",
+    "细分需后继行为语境）；player_expr/amount_expr/reason_expr 为参数级 "
+    "JSON Pointer（site+args/i，可解析回原 AST 子树）——表达式保真（expr 字段）"
+    "与值已解析（amount 字段）在 fields 分列；site_accounting 把该族全部调用点"
+    "分计 mapped/rule_excluded/unsupported，三者和=调用点总数",
 ]
 
 
@@ -68,6 +70,24 @@ def _rates(rows):
     return {"total": total, "no_error": no_err,
             "traversal_success_rate": pct(no_err),
             "no_detected_gap_rate": pct(ok)}
+
+
+def finalize_card(card, n_atoms, n_gaps):
+    """逐卡状态：error > v2_partial > gaps_detected > ok_records > ok_empty
+    （ok_records=有原子且无已检测缺口；ok_empty=原子与缺口全零且 v2 complete）。"""
+    if card.get("errors"):
+        status = "error"
+    elif card.get("v2_status") == "partial":
+        status = "v2_partial"
+    elif n_gaps:
+        status = "gaps_detected"
+    elif n_atoms:
+        status = "ok_records"
+    else:
+        status = "ok_empty"
+    return {"card_id": card.get("card_id"), "source_kind": card["source_kind"],
+            "path": card["path"], "status": status,
+            "n_atoms": n_atoms, "n_gaps": n_gaps}
 
 
 def _fields(atoms):
@@ -94,6 +114,8 @@ def _fields(atoms):
             bump(t, "amount_src", a.get("amount_src") is not None)
             bump(t, "player_arg", a.get("player_arg") is not None)
             bump(t, "reason", a.get("reason") is not None)
+            for field in ("player_expr", "amount_expr", "reason_expr"):
+                bump(t, field, a.get(field) is not None)
         bump(t, "quantity", a.get("quantity") is not None)
         bump(t, "effects", bool(a.get("effects")))
     return stats

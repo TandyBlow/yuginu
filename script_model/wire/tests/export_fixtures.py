@@ -47,3 +47,12 @@ def _make_db(path, rows):
         conn.commit()
     finally:
         conn.close()
+
+
+def resolve_pointer(doc, pointer):
+    """RFC 6901 解析：返回指针指向的原 JSON 节点。"""
+    node = doc
+    for token in pointer.split("/")[1:]:
+        token = token.replace("~1", "/").replace("~0", "~")
+        node = node[int(token)] if isinstance(node, list) else node[token]
+    return node

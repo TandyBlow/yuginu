@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""wire.map — V2 函数体 → 三类动作原子记录：LP_RECOVER / DESTROY / SEARCH。
+"""wire.map — V2 函数体 → 五类动作原子记录：LP_RECOVER / DESTROY / SEARCH /
+DRAW / LP_DAMAGE。
 
 - Duel 调用恒为 Call(Field(Name "Duel", 方法), 实参)；span 取自外围步骤，
   步骤表达式全遍历（walk.visit：实参列表/分支与循环条件不漏检）；
@@ -17,7 +18,8 @@
 from . import walk
 from .walk import UNKNOWN
 
-WIRED_TYPES = ("LP_RECOVER", "DESTROY", "SEARCH")
+WIRED_TYPES = ("LP_RECOVER", "DESTROY", "SEARCH", "DRAW", "LP_DAMAGE")
+# ⑤wire-report 文本对齐仍限前三类探针；DRAW/LP_DAMAGE 目前仅导出层消费
 
 
 def _walk_calls(expr, out, span):
@@ -148,9 +150,10 @@ def _scan(expr, span, bindings, records, ctx):
         elif name == "SendtoHand":
             _search_record(node, sp, bindings, records, ctx)
         elif name in ("Draw", "Damage"):
-            # DRAW/LP_DAMAGE 候选：player/张数(数值)/reason 保留原始表达式，
-            # 字面量可解析、动态记 None；不默认 DRAW_PURE/对方伤害——文本侧
-            # 细分（reveal/discard/对象归属）需后继行为与语境，本层不证。
+            # DRAW/LP_DAMAGE 候选：player/张数(数值)/reason 三参数双轨保留——
+            # 摘要（_src）+ 参数级表达式指针（expr_args：导出层结合 site 展开为
+            # <site>/args/<i>，可解析回原 AST 子树）；字面量可解析、动态记 None。
+            # 不默认 DRAW_PURE/对方伤害——文本侧细分需后继行为与语境，本层不证。
             if _literal_nonpositive(args):
                 continue  # 字面量张数/数值≤0：可证明无抽卡/无伤害，规则排除
             records.append({
@@ -160,7 +163,9 @@ def _scan(expr, span, bindings, records, ctx):
                 "player_arg": _src(args[0] if args else None),
                 "amount": _lit(args, 1),
                 "amount_src": _src(args[1] if len(args) > 1 else None),
-                "reason": _src(args[2] if len(args) > 2 else None)})
+                "reason": _src(args[2] if len(args) > 2 else None),
+                "expr_args": {"player_expr": 0, "amount_expr": 1,
+                              "reason_expr": 2}})
 
 
 def _prov_key(sel):

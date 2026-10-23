@@ -14,7 +14,7 @@ import json
 import pathlib, time
 from .context import annotate, effect_refs
 from .gate import DEFAULT_BUILD_ZIP_HASH, EXPECTED_FORMAT_VERSION, load_rows, sanitize
-from .ledger import build_coverage
+from .ledger import build_coverage, finalize_card
 from .map import map_script
 from .sites import WIRED_METHODS, classify, scan_sources
 
@@ -71,7 +71,11 @@ def _export_row(row, secrets):
                     key = (record.get("function"), record.get("span"),
                            _ATOM_METHOD[record["atom_type"]])
                     paths = record_sites.get(key, [])
-                    record["site"] = paths.pop(0) if paths else None
+                    record["site"] = site = paths.pop(0) if paths else None
+                    expr_args = record.pop("expr_args", None)
+                    for field, idx in (expr_args or {}).items():
+                        record[field] = (f"{site}/args/{idx}"
+                                         if site else None)
                 for site in uncovered:
                     gaps.append(_gap(cid, kind, path, "uncovered_wired_site",
                                      site=site["path"], function=site["fname"],
@@ -102,22 +106,6 @@ def _export_row(row, secrets):
     return card, atoms, gaps, version_ok, stats
 
 
-def _finalize(card, n_atoms, n_gaps):
-    if card.get("errors"):
-        status = "error"
-    elif card.get("v2_status") == "partial":
-        status = "v2_partial"
-    elif n_gaps:
-        status = "gaps_detected"
-    elif n_atoms:
-        status = "ok_records"
-    else:
-        status = "ok_empty"
-    return {"card_id": card.get("card_id"), "source_kind": card["source_kind"],
-            "path": card["path"], "status": status,
-            "n_atoms": n_atoms, "n_gaps": n_gaps}
-
-
 def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
                evidence=None):
     """返回退出码；三件语义产物确定性地写入 out，run.json 单独。
@@ -137,7 +125,7 @@ def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
     for row in rows:
         card, row_atoms, row_gaps, vok, row_stats = _export_row(row, secrets)
         version_ok = version_ok and vok
-        per_card.append(_finalize(card, len(row_atoms), len(row_gaps)))
+        per_card.append(finalize_card(card, len(row_atoms), len(row_gaps)))
         atoms.extend(row_atoms)
         gaps.extend(row_gaps)
         for method, counts in row_stats.items():
