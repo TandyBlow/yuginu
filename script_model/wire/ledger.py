@@ -14,6 +14,10 @@ import csv
 import hashlib
 import pathlib
 
+_FAMILY_METHOD = {"LP_RECOVER": "Recover", "DESTROY": "Destroy",
+                  "SEARCH": "SendtoHand", "DRAW": "Draw",
+                  "LP_DAMAGE": "Damage"}
+
 FAMILIES = {
     "LP_RECOVER": {"status": "partial_support", "mapper_available": True,
                    "rules": ["Duel.Recover(玩家,数量,reason)→LP_RECOVER；"
@@ -25,6 +29,15 @@ FAMILIES = {
                "rules": ["Duel.SendtoHand 组实参赋值时点来源：LOCATION_DECK 选卡→"
                          "confirmed、显式非 DECK→规则排除不落记录、否则 unresolved；"
                          "跨函数/遮蔽视为未解析"]},
+    "DRAW": {"status": "partial_support", "mapper_available": True,
+             "rules": ["Duel.Draw(玩家,张数,reason)→DRAW 候选；player/张数/reason "
+                       "保留原始表达式，张数字面量可解析、动态记 None；不默认 "
+                       "DRAW_PURE——抽后 reveal/discard/return/banish 细分与对象"
+                       "归属未证明；字面量张数≤0 规则排除"]},
+    "LP_DAMAGE": {"status": "partial_support", "mapper_available": True,
+                  "rules": ["Duel.Damage(玩家,数值,reason)→LP_DAMAGE 候选；参数"
+                            "保留同 DRAW，对象玩家以原始表达式为准、不默认对方；"
+                            "字面量数值≤0 规则排除"]},
 }
 
 SCHEMA_NOTES = [
@@ -37,6 +50,9 @@ SCHEMA_NOTES = [
     "no_detected_gap_rate 只表示当前扫描范围内未发现缺口，"
     "semantic_completeness 尚不可测（未知数量/未追 helper/未解析归属仍开放）",
     "quantity 恒 None（未知不默认 1）；SEARCH unresolved、值来源限制见 fields",
+    "DRAW/LP_DAMAGE 为 Lua 调用候选：不默认 DRAW_PURE 或对象归属（legacy 文本"
+    "细分需后继行为语境）；site_accounting 把该族全部调用点分计 "
+    "mapped/rule_excluded/unsupported，三者和=调用点总数",
 ]
 
 
@@ -73,6 +89,11 @@ def _fields(atoms):
             link = a.get("linkage")
             stats.setdefault(t, {}).setdefault("linkage", {
                 "confirmed": 0, "unresolved": 0})[link] += 1
+        elif t in ("DRAW", "LP_DAMAGE"):
+            bump(t, "amount", a.get("amount") is not None)
+            bump(t, "amount_src", a.get("amount_src") is not None)
+            bump(t, "player_arg", a.get("player_arg") is not None)
+            bump(t, "reason", a.get("reason") is not None)
         bump(t, "quantity", a.get("quantity") is not None)
         bump(t, "effects", bool(a.get("effects")))
     return stats
@@ -113,7 +134,7 @@ def reviewed_source_sites_check(evidence, atoms, selected_cards):
 
 
 def build_coverage(meta, per_card, atoms, gaps, evidence=None,
-                   selected_cards=None):
+                   selected_cards=None, site_stats=None):
     histogram = collections.Counter()
     cards_by_method = collections.defaultdict(set)
     for g in gaps:
@@ -123,12 +144,16 @@ def build_coverage(meta, per_card, atoms, gaps, evidence=None,
                 g["path"] or str(g["card_id"]))
     card_rows = [r for r in per_card if r["source_kind"] == "card"]
     lib_rows = [r for r in per_card if r["source_kind"] == "lib"]
+    families = {name: {**spec, "site_accounting":
+               {**{"mapped": 0, "rule_excluded": 0, "unsupported": 0},
+                **dict(site_stats or {}).get(_FAMILY_METHOD[name], {})}}
+               for name, spec in FAMILIES.items()}
     return {
         "schema_version": 1,
         "meta": {"build_zip_hash": meta.get("build_zip_hash"),
                  "row_counts": {"card": len(card_rows), "lib": len(lib_rows)},
                  "cards_selected_only": selected_cards is not None},
-        "families": FAMILIES,
+        "families": families,
         "reviewed_source_sites_check": reviewed_source_sites_check(
             evidence, atoms, selected_cards),
         "unsupported_api_histogram": {

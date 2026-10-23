@@ -13,9 +13,10 @@
   组内顺序对应，atom 由此获得 site JSON path。
 """
 from . import walk
-from .map import _has_const, _prov_key, _provenance, _walk_calls
+from .map import (_has_const, _literal_nonpositive, _prov_key, _provenance,
+                  _walk_calls)
 
-WIRED_METHODS = ("Recover", "Destroy", "SendtoHand")
+WIRED_METHODS = ("Recover", "Destroy", "SendtoHand", "Draw", "Damage")
 MAPPED, RULE_EXCLUDED, UNSUPPORTED = ("mapped", "rule_excluded", "unsupported")
 
 # 各步骤类型的表达式扫描序——与 walk.visit 的 on_expr 调用序逐位一致；
@@ -142,6 +143,9 @@ def mapper_outcomes(script):
                             and not _has_const(value, "LOCATION_DECK") \
                             and _explicit_nondeck(value):
                         outcome = RULE_EXCLUDED
+                elif name in ("Draw", "Damage") \
+                        and _literal_nonpositive(node.get("args") or []):
+                    outcome = RULE_EXCLUDED  # 字面量张数/数值≤0：可证明无操作
                 found.append((sp, name, outcome))
         walk.visit(fndef.get("body"), {}, on_expr, prov)
         outcomes.extend((fname, sp, name, oc) for sp, name, oc in found)

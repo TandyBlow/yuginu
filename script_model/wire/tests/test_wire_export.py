@@ -50,7 +50,7 @@ class WireExportTests(unittest.TestCase):
                                  "body": [_step(_duel("Recover"))]}}}
         code, _ = self._run([_card(1, fn, effects=effects),
                              _card(2, {"c2.f": {"body": {"node": "Block",
-                                         "body": [_step(_duel("Draw"))]}}})])
+                                         "body": [_step(_duel("Shuffle"))]}}})])
         self.assertEqual(code, 0)
         atoms, gaps = self._load("atoms.jsonl"), self._load("gaps.jsonl")
         per_card = json.load(open(os.path.join(self.out, "coverage.json"),
@@ -65,7 +65,7 @@ class WireExportTests(unittest.TestCase):
             self.assertIn(key, atom)
         self.assertEqual(atom["effect_context_status"], "direct_reference")
         self.assertEqual(gaps[0]["gap_kind"], "unsupported_call")
-        self.assertEqual(gaps[0]["detail"]["method"], "Draw")
+        self.assertEqual(gaps[0]["detail"]["method"], "Shuffle")
         by_path = {r["path"]: r["status"] for r in per_card}
         self.assertEqual(by_path["script/c1.lua"], "ok_records")
         self.assertEqual(by_path["script/c2.lua"], "gaps_detected")

@@ -69,6 +69,12 @@ def _lit(args, i):
     return None
 
 
+def _literal_nonpositive(args, i=1):
+    """字面量张数/数值≤0：可证明无抽卡/无伤害（mapper 与分类镜像同一判据）。"""
+    value = _lit(args, i)
+    return isinstance(value, (int, float)) and value <= 0
+
+
 def _src(e):
     if not isinstance(e, dict):
         return None
@@ -141,6 +147,20 @@ def _scan(expr, span, bindings, records, ctx):
                 "target": _src(args[0] if args else None), "quantity": None})
         elif name == "SendtoHand":
             _search_record(node, sp, bindings, records, ctx)
+        elif name in ("Draw", "Damage"):
+            # DRAW/LP_DAMAGE 候选：player/张数(数值)/reason 保留原始表达式，
+            # 字面量可解析、动态记 None；不默认 DRAW_PURE/对方伤害——文本侧
+            # 细分（reveal/discard/对象归属）需后继行为与语境，本层不证。
+            if _literal_nonpositive(args):
+                continue  # 字面量张数/数值≤0：可证明无抽卡/无伤害，规则排除
+            records.append({
+                "card_id": cid, "path": path, "function": fname,
+                "span": sp, "atom_type": "DRAW" if name == "Draw"
+                else "LP_DAMAGE", "sub_type": "", "quantity": None,
+                "player_arg": _src(args[0] if args else None),
+                "amount": _lit(args, 1),
+                "amount_src": _src(args[1] if len(args) > 1 else None),
+                "reason": _src(args[2] if len(args) > 2 else None)})
 
 
 def _prov_key(sel):

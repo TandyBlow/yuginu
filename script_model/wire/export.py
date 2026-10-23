@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """wire.export — 全池原子导出：一条命令产出 atoms/gaps/coverage/run 四件。
 
-- 库级闸门：只读、存在性、meta.build_complete、表结构、预期 build_zip_hash、
-  选集非空且全部存在——任一失败 exit 2、零产物；版本失败策略同拒绝交付；
+- 库级闸门（gate.py）：只读、存在性、meta.build_complete、表结构、预期
+  build_zip_hash、选集非空且全部存在——任一失败 exit 2、零产物；版本失败
+  策略同拒绝交付；
 - 逐行校验（JSON 对象/format_version/行哈希）与映射扫描全程逐卡隔离，
   error 卡零 atoms 后继续，结尾有 error 即 exit 1（产物照交）；
 - 状态优先级 error > v2_partial > gaps_detected > ok_records > ok_empty；
@@ -10,46 +11,15 @@
   全池 13,224 = 13,221 卡 + 3 库，子集模式 = 精确选中卡（不含库）。
 """
 import json
-import sqlite3
+import pathlib, time
 from .context import annotate, effect_refs
+from .gate import DEFAULT_BUILD_ZIP_HASH, EXPECTED_FORMAT_VERSION, load_rows, sanitize
 from .ledger import build_coverage
 from .map import map_script
 from .sites import WIRED_METHODS, classify, scan_sources
 
-EXPECTED_FORMAT_VERSION = "2.0"
-DEFAULT_BUILD_ZIP_HASH = \
-    "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
 _ATOM_METHOD = {"LP_RECOVER": "Recover", "DESTROY": "Destroy",
-                "SEARCH": "SendtoHand"}
-
-
-def _sanitize(text, secrets):
-    for raw, tag in secrets:
-        text = text.replace(raw, tag)
-    return text[:300]
-
-
-def _load_rows(conn, cards, expect_zip):
-    meta = dict(conn.execute("SELECT key, value FROM meta"))
-    tables = {r[0] for r in conn.execute(
-        "SELECT name FROM sqlite_master WHERE type='table'")}
-    if not {"meta", "v2_script"} <= tables:
-        return None, meta, "missing_tables"
-    if str(meta.get("build_complete")) != "1":
-        return None, meta, "build_incomplete"
-    if expect_zip and meta.get("build_zip_hash") != expect_zip:
-        return None, meta, "build_zip_hash_mismatch"
-    rows = conn.execute("SELECT path, kind, status, sha256, json "
-                        "FROM v2_script ORDER BY path").fetchall()
-    if not rows:
-        return None, meta, "empty_selection"
-    if cards is not None:
-        wanted = {f"script/c{int(c)}.lua" for c in cards}
-        missing = sorted(wanted - {r[0] for r in rows})
-        if missing:
-            return None, meta, ("cards_not_found", missing[:5])
-        rows = [r for r in rows if r[0] in wanted]
-    return rows, meta, None
+                "SEARCH": "SendtoHand", "DRAW": "Draw", "LP_DAMAGE": "Damage"}
 
 
 def _gap(card_id, source_kind, path, gap_kind, site=None, function=None,
@@ -64,12 +34,12 @@ def _gap(card_id, source_kind, path, gap_kind, site=None, function=None,
 
 
 def _export_row(row, secrets):
-    """一行 v2_script → (per_card 基础信息, atoms, gaps, version_ok)。
+    """一行 v2_script → (per_card 基础信息, atoms, gaps, version_ok, sites 统计)。
 
     解析/校验/映射/扫描全程逐卡隔离：任何异常记 error、零 atoms，
     其余卡继续（结尾 exit 1）。"""
     path, kind, v2_status, sha, blob = row
-    errors, gaps, atoms = [], [], []
+    errors, gaps, atoms, sites = [], [], [], []
     version_ok = True
     script, cid = None, None
     try:
@@ -77,7 +47,7 @@ def _export_row(row, secrets):
         if not isinstance(script, dict):
             errors.append(f"script_not_object:{type(script).__name__}")
     except (TypeError, ValueError) as exc:  # TypeError：SQL NULL 的 json 列
-        errors.append(_sanitize(str(exc), secrets))
+        errors.append(sanitize(str(exc), secrets))
     if not errors:
         cid = script.get("card_id")
         try:
@@ -117,13 +87,19 @@ def _export_row(row, secrets):
                     gaps.append(_gap(cid, kind, path, "unexplained_construct",
                                      unexplained_id=uid))
         except Exception as exc:  # 逐卡隔离：映射/扫描崩溃不中止全池
-            errors.append(_sanitize(f"{type(exc).__name__}: {exc}", secrets))
+            errors.append(sanitize(f"{type(exc).__name__}: {exc}", secrets))
             atoms.clear()
+            sites = []
+    stats = {}
+    for site in sites:
+        if site["method"] in WIRED_METHODS:
+            slot = stats.setdefault(site["method"], {})
+            slot[site["classification"]] = slot.get(site["classification"], 0) + 1
     for message in errors:
         gaps.append(_gap(cid, kind, path, "error", exception=message))
     card = {"card_id": cid, "source_kind": kind, "path": path,
             "v2_status": v2_status, "errors": errors}
-    return card, atoms, gaps, version_ok
+    return card, atoms, gaps, version_ok, stats
 
 
 def _finalize(card, n_atoms, n_gaps):
@@ -148,34 +124,31 @@ def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
 
     退出码：0=闸门全过且零 per-card error；1=产物已交付但存在 error 行；
     2=闸门/版本失败策略——非零、零产物。"""
-    import pathlib, time
     started = time.time()
     out = pathlib.Path(out)
     secrets = [(str(db), "<db>"), (str(out), "<out>")]
     if cards is not None and len(cards) == 0:
         return 2, "empty_selection"
-    if not pathlib.Path(db).is_file():
-        return 2, "db_missing"
-    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
-    try:
-        rows, meta, gate = _load_rows(conn, cards, expect_zip)
-    finally:
-        conn.close()
+    rows, meta, gate = load_rows(db, cards, expect_zip)
     if gate:
         return 2, gate if isinstance(gate, str) else gate[0]
-    per_card, atoms, gaps = [], [], []
+    per_card, atoms, gaps, stats = [], [], [], {}
     version_ok = True
     for row in rows:
-        card, row_atoms, row_gaps, vok = _export_row(row, secrets)
+        card, row_atoms, row_gaps, vok, row_stats = _export_row(row, secrets)
         version_ok = version_ok and vok
         per_card.append(_finalize(card, len(row_atoms), len(row_gaps)))
         atoms.extend(row_atoms)
         gaps.extend(row_gaps)
+        for method, counts in row_stats.items():
+            slot = stats.setdefault(method, {})
+            for key, n in counts.items():
+                slot[key] = slot.get(key, 0) + n
     if not version_ok:
         return 2, "format_version_policy"
     selected = None if cards is None else {int(c) for c in cards}
     coverage = build_coverage(meta, per_card, atoms, gaps, evidence=evidence,
-                              selected_cards=selected)
+                              selected_cards=selected, site_stats=stats)
     out.mkdir(parents=True, exist_ok=True)
     _dump(out / "atoms.jsonl", atoms)
     _dump(out / "gaps.jsonl", gaps)
