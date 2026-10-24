@@ -9,10 +9,12 @@ from .walk import escape
 class _Scanner:
     """按语句位置扫描一个函数体：维护 binds/dead，产边与动态计数。"""
 
-    def __init__(self, keys, top, fname, edges, dynamic):
+    def __init__(self, keys, top, fname, edges, dynamic, namespace=False):
+        self.namespace = namespace  # 顶层 TableLit=命名空间自声明
         self.keys, self.top, self.fname = keys, top, fname
         self.binds, self.dead = dict(top), set()
         self.edges, self.dynamic = edges, dynamic
+        self._frame = set()  # 当前线性段写入名（构造出口降级用）
 
     def _value(self, node, ptr, consumer, arg_index, receiver):
         key, root = _field_key(node)
@@ -29,6 +31,7 @@ class _Scanner:
                                    mechanism="value_arg", consumer=consumer,
                                    arg_index=arg_index, ptr=ptr,
                                    receiver=receiver))
+        self.expr(node, ptr)  # 实参内嵌套调用/引用递归扫描
 
     def expr(self, node, ptr):
         if isinstance(node, list):
@@ -61,8 +64,14 @@ class _Scanner:
                                        receiver=None))
             elif callee.get("node") not in ("Name", "Field"):
                 self.dynamic.append(1)
+            api = _api(callee)
+            if api.startswith("aux."):  # 普通工厂调用也入账（lib pass-through）
+                self.edges.append(dict(src=self.fname, dst=api,
+                                       mechanism="aux_call", consumer=api,
+                                       arg_index=None, ptr=ptr + "/callee",
+                                       receiver=None))
             for i, a in enumerate(node.get("args") or []):
-                self._value(a, f"{ptr}/args/{i}", _api(callee), i, None)
+                self._value(a, f"{ptr}/args/{i}", api, i, None)
         elif tag == "Invoke":
             obj = node.get("obj") or {}
             receiver = obj.get("id") if obj.get("node") == "Name" else None
@@ -74,27 +83,54 @@ class _Scanner:
             if k not in ("callee", "args", "obj"):
                 self.expr(v, f"{ptr}/{escape(k)}")
 
+    def _scoped(self, body_scan):
+        """拷贝进入/出口保守降级：体内绑定写不按分支泄漏，但任一路径
+        写过的名字出构造后降 other（路径相关值不可证=保守丢失不误认）。
+        返回体内写入名集（供外层帧继续追踪）。"""
+        snap_binds, snap_frame = dict(self.binds), self._frame
+        self._frame = set()
+        body_scan()
+        written, self._frame = self._frame, snap_frame
+        self.binds = snap_binds
+        for n in written:
+            self.binds[n] = "other"
+        snap_frame |= written
+        return written
+
     def _nested(self, node, ptr):
-        """嵌套语句/块：按语句路径处理（绑定按位置生效，块内同名保守）。"""
+        """嵌套语句：If 各分支独立拷贝进入（兄弟互不泄漏）；循环体/If
+        出口按写入集降级；DoStep 同层顺序（Lua 作用域内赋值外流）。"""
         tag = node.get("node")
         if tag == "IfStep":
+            merged = set()
             for j, br in enumerate(node.get("branches") or []):
-                self.expr(br.get("cond"), f"{ptr}/branches/{j}/cond")
-                self.block(br.get("body"), f"{ptr}/branches/{j}/body")
+                def branch(j=j, br=br):
+                    self.expr(br.get("cond"), f"{ptr}/branches/{j}/cond")
+                    self.block(br.get("body"), f"{ptr}/branches/{j}/body")
+                merged |= self._scoped(branch)
             if node.get("orelse") is not None:
-                self.block(node["orelse"], ptr + "/orelse")
+                merged |= self._scoped(
+                    lambda: self.block(node["orelse"], ptr + "/orelse"))  # noqa
         elif tag in ("WhileStep", "RepeatStep"):
-            self.expr(node.get("cond"), ptr + "/cond")
-            self.block(node.get("body"), ptr + "/body")
+            def loop_body():
+                self.expr(node.get("cond"), ptr + "/cond")
+                self.block(node.get("body"), ptr + "/body")
+            self._scoped(loop_body)
         elif tag == "ForNumStep":
             for k in ("start", "stop", "step"):
                 self.expr(node.get(k), f"{ptr}/{k}")
-            self.binds[node.get("var")] = "other"
-            self.block(node.get("body"), ptr + "/body")
+            def num_body():
+                self.binds[node.get("var")] = "other"
+                self._frame.add(node.get("var"))
+                self.block(node.get("body"), ptr + "/body")
+            self._scoped(num_body)
         elif tag == "ForInStep":
-            self.expr(node.get("iter_exprs"), ptr + "/iter_exprs")
-            self.binds.update({t: "other" for t in node.get("targets") or []})
-            self.block(node.get("body"), ptr + "/body")
+            def in_body():
+                self.expr(node.get("iter_exprs"), ptr + "/iter_exprs")
+                self.binds.update({t: "other" for t in node.get("targets") or []})
+                self._frame.update(node.get("targets") or [])
+                self.block(node.get("body"), ptr + "/body")
+            self._scoped(in_body)
         else:
             self.block(node, ptr)
 
@@ -105,9 +141,8 @@ class _Scanner:
             ptr = f"{base}/body/{i}"
             tag = step.get("node")
             if tag in ("LocalAssign", "Assign"):
-                for k in ("values",):
-                    if step.get(k) is not None:
-                        self.expr(step[k], f"{ptr}/{escape(k)}")
+                if step.get("values") is not None:
+                    self.expr(step["values"], ptr + "/values")
                 for t in step.get("targets") or []:  # 目标下标表达式求值
                     if isinstance(t, dict):
                         self.expr(t.get("obj"), ptr + "/targets/x")
@@ -115,11 +150,12 @@ class _Scanner:
                 self._bind(step)
             elif tag == "LocalFuncDef":
                 self.binds[step.get("name")] = "other"  # 体不扫
+            elif tag in ("IfStep", "WhileStep", "RepeatStep", "ForNumStep",
+                         "ForInStep", "DoStep", "Block"):
+                self._nested(step, ptr)  # 语句级控制流统一走专用路径
             else:
                 for k, v in step.items():
-                    if k == "body":
-                        self.block(v, ptr + "/body")
-                    elif isinstance(v, (dict, list)):
+                    if isinstance(v, (dict, list)):
                         self.expr(v, f"{ptr}/{escape(k)}")
 
     def _bind(self, step):
@@ -128,7 +164,10 @@ class _Scanner:
             v = values[i] if i < len(values) else (
                 values[-1] if values else None)
             if isinstance(t, dict) and t.get("node") == "Name":
-                self.binds[t["id"]] = "self" if _is_getid(v) else "other"
+                self.binds[t["id"]] = "self" if (
+                    _is_getid(v) or (self.namespace and isinstance(v, dict)
+                                     and v.get("node") == "TableLit")) else "other"
+                self._frame.add(t["id"])
             else:
                 key, root = _field_key(t)
                 if key and key in self.keys \
@@ -140,7 +179,7 @@ def scan_edges(script):
     """全部引用边 + 动态 callee 计数（闭包体内不计入执行图）。"""
     keys, top, _assigns, params = card_context(script)
     edges, dynamic = [], []
-    scanner = _Scanner(keys, top, TOP, edges, dynamic)
+    scanner = _Scanner(keys, top, TOP, edges, dynamic, namespace=True)
     scanner.block(script.get("top_body"), "/top_body")
     top_dead, top_final = set(scanner.dead), dict(scanner.binds)
     for fname, fndef in (script.get("functions") or {}).items():

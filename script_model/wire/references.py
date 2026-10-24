@@ -26,8 +26,12 @@ def _is_getid(node):
         and node["callee"].get("id") == "GetID"
 
 
-def flat_binds(block):
-    """块的最终扁平绑定：名 → self|other（供函数初值/接收者改写判别）。"""
+def flat_binds(block, namespace_top=False):
+    """块的最终扁平绑定：名 → self|other（供函数初值/接收者改写判别）。
+
+    namespace_top：顶层扫描时 TableLit 值=命名空间自声明（lib 的
+    Auxiliary={}，该表恰为限定函数键的根）记 self；函数内 TableLit
+    一律 other（局部表不等于命名空间）。"""
     binds = {}
     for _p, n in walk_nodes(block or {}, ""):
         tag = n.get("node")
@@ -37,7 +41,13 @@ def flat_binds(block):
                 if isinstance(t, dict) and t.get("node") == "Name":
                     v = values[i] if i < len(values) else (
                         values[-1] if values else None)
-                    binds[t["id"]] = "self" if _is_getid(v) else "other"
+                    if _is_getid(v):
+                        binds[t["id"]] = "self"
+                    elif namespace_top and isinstance(v, dict) \
+                            and v.get("node") == "TableLit":
+                        binds[t["id"]] = "self"
+                    else:
+                        binds[t["id"]] = "other"
         elif tag == "LocalFuncDef":
             binds[n.get("name")] = "other"
         elif tag == "ForNumStep":
@@ -50,7 +60,7 @@ def flat_binds(block):
 def card_context(script):
     """(函数键集, top 最终绑定, 最终赋值名表{fn}, 有序参数表{fn})。"""
     keys = set(script.get("functions") or {})
-    top = flat_binds(script.get("top_body"))
+    top = flat_binds(script.get("top_body"), namespace_top=True)
     assigns, params = {TOP: set(top)}, {TOP: []}
     for fname, fndef in (script.get("functions") or {}).items():
         params[fname] = list(fndef.get("params") or [])

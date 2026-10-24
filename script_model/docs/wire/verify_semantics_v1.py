@@ -10,6 +10,7 @@ import pathlib
 import sqlite3
 
 from verify_semantics_ground import CCO_ROWS, GROUND
+from verify_semantics_proofs import handlers_of, validate_entry
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -61,7 +62,7 @@ def closure_flag(script, site):
 
 def check_against_v2(rows, db_path):
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-    blobs = {}
+    blobs, handler_cache = {}, {}
     for row in rows:
         path = row["path"]
         if path not in blobs:
@@ -69,6 +70,7 @@ def check_against_v2(rows, db_path):
                                 (path,)).fetchone()
             assert blob is not None, f"V2 缺行 {path}"
             blobs[path] = json.loads(blob[0])
+            handler_cache[path] = handlers_of(blobs[path])
         script = blobs[path]
         n_effects = len(script.get("effects") or [])
         fn = row["function"] or ""
@@ -76,15 +78,13 @@ def check_against_v2(rows, db_path):
             assert isinstance(entry["effect_index"], int) \
                 and 0 <= entry["effect_index"] < n_effects, \
                 f"效果号越界 {path} {entry['effect_index']}"
-            for ptr in entry["evidence"]:
-                node = resolve(script, ptr)  # 不可解析即抛=红
-                assert references_function(node, fn), \
-                    f"证据未引用本行函数 {path} {ptr}"
+            validate_entry(script, fn, entry, handler_cache[path])
         assert row["closure_lexical"] == closure_flag(script, row["site"]), \
             f"闭包标记不符 {path} {row['site']}"
         for reg in row["registrations"]:
-            node = resolve(script, reg["ptr"])
-            assert references_function(node, fn), f"注册指针失真 {path}"
+            if reg["mechanism"] == "lib_pass_through":
+                continue  # 指针位于卡侧脚本（跨文件语境），不在本库回查
+            assert references_function(resolve(script, reg["ptr"]), fn), path
             if reg["anchor"] is not None:
                 assert 0 <= reg["anchor"] < n_effects, f"锚越界 {path}"
     conn.close()
