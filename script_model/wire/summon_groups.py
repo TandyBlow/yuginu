@@ -24,7 +24,9 @@ def annotate_protocol(script, atoms, sites=(), snapshots=None, stats=None):
     """结构组组合。snapshots=receiver_provenance.build_env 产物（None=不
     放行，opaque_invoke 全阻断）；stats 就地累计 Invoke 接收者三格计数与
     释放语句数，供 coverage.special_summon_protocol 入账。"""
-    stats = stats if stats is not None else {}
+    stats = stats if stats is not None else {
+        "passed_native": 0, "blocked_unprovable": 0,
+        "blocked_user_value": 0, "invoke_barriers_released": 0}
     protocol = [a for a in atoms if a.get("summon_phase") in ("step", "complete")]
     if not protocol:
         return []

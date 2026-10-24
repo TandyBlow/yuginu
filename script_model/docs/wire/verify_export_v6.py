@@ -30,6 +30,25 @@ def handler_fns(script):
     return out
 
 
+def assert_summon_records_stable(baseline_atoms, atoms, expected=6690):
+    """v5→v6 summon 记录除三协议字段外逐字段一致（P1 验收断言，非声明）。"""
+    proto = {"protocol_group", "protocol_status", "protocol_reason"}
+
+    def key(record):
+        return f'{record["path"]}#{record["site"]}'
+
+    old = {key(r): r for r in baseline_atoms if r["atom_type"] in NEW}
+    fresh = {key(r): r for r in atoms if r["atom_type"] in NEW}
+    assert len(old) == len(fresh) == expected and set(old) == set(fresh), \
+        "summon 记录集变化"
+    for at, record in old.items():
+        new = fresh[at]
+        assert set(record) == set(new), at
+        changed = {k for k in record if record[k] != new.get(k)}
+        assert changed <= proto, f"{at} 非协议字段被改 {changed - proto}"
+    return len(old)
+
+
 def verify(baseline, exported, repeated, db_path):
     v5 = json.loads((baseline / "coverage.json").read_text(encoding="utf-8"))
     coverage = json.loads((exported / "coverage.json").read_text(encoding="utf-8"))
@@ -42,6 +61,7 @@ def verify(baseline, exported, repeated, db_path):
     kept_gaps = b"".join(line for line in (baseline / "gaps.jsonl").read_bytes().splitlines(True)
                          if json.loads(line).get("detail", {}).get("method") not in NEW.values())
     assert kept_gaps == (exported / "gaps.jsonl").read_bytes(), "unrelated gaps changed"
+    stable = assert_summon_records_stable(lines(baseline / "atoms.jsonl"), atoms)
     for family in v5["families"]:
         assert v5["families"][family] == coverage["families"][family], family
         if family in NEW:
@@ -148,8 +168,7 @@ def verify(baseline, exported, repeated, db_path):
             "gaps_by_kind": dict(collections.Counter(g["gap_kind"] for g in gaps)),
             "old_nine_records_and_ledgers_identical": True,
             "unrelated_gaps_identical": True,
-            "summon_records_changed_fields": ["protocol_group", "protocol_status",
-                                              "protocol_reason"],
+            "summon_records_stable_non_protocol": stable,
             "raw_source_calls_match": {family: sum(n.values()) for family, n in actual.items()},
             "summon_parameters_roundtripped": expr_count,
             "targets_verified": TARGETS,

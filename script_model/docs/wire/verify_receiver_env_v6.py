@@ -158,6 +158,11 @@ def build_envs(script, handler_fns):
                 written.add(step.get("name"))
             for child, body in child_blocks(step, base):
                 child_env = dict(env)
+                if tag == "ForInStep":
+                    child_env.update({x: "unknown"
+                                      for x in step.get("targets") or []})
+                elif tag == "ForNumStep":
+                    child_env[step.get("var")] = "unknown"
                 if tag in LOOPS:
                     child_env.update({x: "unknown"
                                       for x in bound_names(body)})

@@ -51,6 +51,7 @@ def check_groups(script, path, records, groups, snaps):
             parent, index = region.rsplit("/body/", 1)
             assert parent == owner and int(index) < complete_index
             indices.append(int(index))
+        assert indices == sorted(set(indices)), f"regions 乱序/重复 {group['id']}"
         for site in group["step_sites"]:
             assert site not in used_steps and by_site[site]["summon_phase"] == "step"
             assert any(site.startswith(region + "/") for region in regions)
