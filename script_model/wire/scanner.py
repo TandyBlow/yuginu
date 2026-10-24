@@ -98,8 +98,8 @@ class _Scanner:
         return written
 
     def _nested(self, node, ptr):
-        """嵌套语句：If 各分支独立拷贝进入（兄弟互不泄漏）；循环体/If
-        出口按写入集降级；DoStep 同层顺序（Lua 作用域内赋值外流）。"""
+        """嵌套语句：If 各分支独立拷贝进入（兄弟互不泄漏）；循环体/If/
+        DoStep 出口按写入集降级；While/Repeat 条件在体后（降级视角）。"""
         tag = node.get("node")
         if tag == "IfStep":
             merged = set()
@@ -112,10 +112,12 @@ class _Scanner:
                 merged |= self._scoped(
                     lambda: self.block(node["orelse"], ptr + "/orelse"))  # noqa
         elif tag in ("WhileStep", "RepeatStep"):
+            # 条件在体之后求值（repeat 至少晚体一轮；while 第 2+ 轮亦然，
+            # 首轮按降级保守）；_scoped 出口降级后再扫条件。
             def loop_body():
-                self.expr(node.get("cond"), ptr + "/cond")
                 self.block(node.get("body"), ptr + "/body")
             self._scoped(loop_body)
+            self.expr(node.get("cond"), ptr + "/cond")
         elif tag == "ForNumStep":
             for k in ("start", "stop", "step"):
                 self.expr(node.get(k), f"{ptr}/{k}")
@@ -131,6 +133,10 @@ class _Scanner:
                 self._frame.update(node.get("targets") or [])
                 self.block(node.get("body"), ptr + "/body")
             self._scoped(in_body)
+        elif tag == "DoStep":
+            # 体是真正的 Block（此前误把语句节点当 Block 枚举键，整块漏扫）
+            self._scoped(lambda: self.block(node.get("body"),
+                                            ptr + "/body"))
         else:
             self.block(node, ptr)
 

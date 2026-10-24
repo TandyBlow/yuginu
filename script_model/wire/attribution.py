@@ -16,7 +16,7 @@ from .scanner import scan_edges
 
 REASON_PRIORITY = ["closure_returned", "lib_definition", "chain_truncated",
                    "ambiguous_anchor", "receiver_unresolved",
-                   "runtime_replacement_target",
+                   "runtime_replacement_target", "undeclared_slot",
                    "aux_created_effect_untracked", "creation_span_missing",
                    "unclassified_consumer", "anchor_no_handler",
                    "top_level", "no_entry"]

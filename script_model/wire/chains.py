@@ -85,6 +85,10 @@ def classify_registration(script, edge, handlers, params, assigns):
                 "why": "runtime_replacement_target"}
     if consumer.startswith("invoke:"):
         slot = consumer.split(":", 1)[1]
+        if slot not in SLOT_ROLES:
+            return {"mechanism": "attr_registration", "slot": slot,
+                    "slot_role": None, "anchor": None, "by": by,
+                    "why": "undeclared_slot"}  # 未声明槽位不算注册
         slot_role = SLOT_ROLES.get(slot)
         recv = edge.get("receiver")
         first_param = params.get(src, [None])[0] if params.get(src) else None

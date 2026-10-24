@@ -10,7 +10,8 @@ import pathlib
 import sqlite3
 
 from verify_semantics_ground import CCO_ROWS, GROUND
-from verify_semantics_proofs import handlers_of, validate_entry
+from verify_semantics_proofs import (handlers_of, validate_entry,
+                                     validate_lib_context)
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -62,7 +63,15 @@ def closure_flag(script, site):
 
 def check_against_v2(rows, db_path):
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-    blobs, handler_cache = {}, {}
+    blobs, handler_cache, card_cache = {}, {}, {}
+
+    def _load_card(p):
+        if p not in card_cache:
+            hit = conn.execute("SELECT json FROM v2_script WHERE path=?",
+                               (p,)).fetchone()
+            card_cache[p] = json.loads(hit[0]) if hit else None
+        return card_cache[p]
+
     for row in rows:
         path = row["path"]
         if path not in blobs:
@@ -83,7 +92,8 @@ def check_against_v2(rows, db_path):
             f"闭包标记不符 {path} {row['site']}"
         for reg in row["registrations"]:
             if reg["mechanism"] == "lib_pass_through":
-                continue  # 指针位于卡侧脚本（跨文件语境），不在本库回查
+                validate_lib_context(script, reg, fn, _load_card)
+                continue
             assert references_function(resolve(script, reg["ptr"]), fn), path
             if reg["anchor"] is not None:
                 assert 0 <= reg["anchor"] < n_effects, f"锚越界 {path}"

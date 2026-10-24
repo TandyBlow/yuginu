@@ -130,14 +130,20 @@ def validate_entry(script, row_fn, entry, handlers):
                 f"注册证据不成锚 {row_fn} {ptr}"
         elif mechanism == "call_chain":
             assert evidence, f"call_chain 缺证据 {row_fn}"
+            for ptr in evidence:  # 边类型：必须是 Call 节点的 callee 位
+                assert ptr.endswith("/callee"), f"非调用边指针 {row_fn} {ptr}"
+                host = resolve(script, ptr[: -len("/callee")])
+                assert isinstance(host, dict) and host.get("node") == "Call" \
+                    and host.get("callee") is resolve(script, ptr), \
+                    f"指针不在 Call.callee 位 {row_fn} {ptr}"
             assert ref_target(resolve(script, evidence[0])) == row_fn, \
                 f"首跳未指向本行函数 {row_fn}"
             for prev, nxt in zip(evidence, evidence[1:]):
                 assert ref_target(resolve(script, nxt)) == \
                     enclosing_function(prev), f"跳间断裂 {row_fn} {nxt}"
             origin = enclosing_function(evidence[-1])
-            assert origin is None or _justify_origin(script, origin, eff,
-                                                     role, handlers), \
+            assert origin is not None, f"top_body 来源不得充当入口 {row_fn}"
+            assert _justify_origin(script, origin, eff, role, handlers), \
                 f"origin 入口无关联 {row_fn} {origin}"
         elif mechanism == "aux_factory":
             ptr = evidence[0]
@@ -151,6 +157,33 @@ def validate_entry(script, row_fn, entry, handlers):
                 == json.dumps(host, sort_keys=True), f"工厂锚不成 {row_fn}"
         else:
             raise AssertionError(f"未知机制 {mechanism}")
+
+
+def validate_lib_context(lib_script, reg, row_fn, load_card):
+    """跨文件语境核验：卡路径存在且指针解析到该 aux 调用的 callee 位；
+    库侧入口函数体内确实引用本行函数（两侧任一失真即红）。"""
+    card_path = reg["src"].split("#", 1)[0]
+    card = load_card(card_path)
+    assert card is not None, f"跨文件语境卡缺失 {card_path}"
+    node = resolve(card, reg["ptr"])
+    if reg["ptr"].endswith("/callee"):  # 普通工厂调用形态
+        host = resolve(card, reg["ptr"][: -len("/callee")])
+        assert isinstance(host, dict) and host.get("node") == "Call" \
+            and host.get("callee") is node \
+            and ref_target(node) == reg["consumer"], \
+            f"卡侧语境失真 {card_path}"
+    else:  # 函数值实参形态（卡函数传入 aux 入口）
+        assert "/args/" in reg["ptr"], f"非调用语境指针 {reg['ptr']}"
+        host = resolve(card, reg["ptr"].rsplit("/args/", 1)[0])
+        callee = (host or {}).get("callee") if isinstance(host, dict) else None
+        assert isinstance(host, dict) and host.get("node") == "Call" \
+            and ref_target(callee) == reg["consumer"], \
+            f"卡侧语境失真 {card_path}"
+    entry = "Auxiliary." + reg["consumer"].split(".", 1)[1]
+    body = (lib_script.get("functions") or {}).get(entry, {}).get("body")
+    assert body is not None, f"库入口缺失 {entry}"
+    assert any(ref_target(n) == row_fn for _p, n in _walk(body)), \
+        f"库侧未引用 {row_fn} @ {entry}"
 
 
 def _stmt_span(script, ptr):
