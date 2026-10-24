@@ -6,7 +6,8 @@ import unittest
 from .semantics_fixtures import (card, destroy_step, effect, field, fndef,
                                  inv, name, rows_by_function, self_top, step)
 from .test_receiver_provenance import assign, call
-from script_model.wire.references import (SHADOWED, card_context, scan_edges)
+from script_model.wire.references import (SHADOWED, card_context, root_state)
+from script_model.wire.scanner import scan_edges
 
 
 def _shadow(branch_body):
@@ -30,9 +31,8 @@ class RootResolutionNegatives(unittest.TestCase):
         script = card({"s.op": fndef(step(call("s", "repop"))),
                        "s.repop": fndef(destroy_step())},
                       top_body=self_top(assign(["s"], [name("cfg")])))
-        ctx = card_context(script)
-        from script_model.wire.references import root_state
-        self.assertEqual(root_state("s", "s.op", ctx), SHADOWED)
+        keys, top, _assigns, _params = card_context(script)
+        self.assertEqual(root_state("s", top, keys), SHADOWED)
         edges, _ = scan_edges(script)
         self.assertEqual([e for e in edges if e["dst"] == "s.repop"], [])
 

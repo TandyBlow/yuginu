@@ -11,10 +11,12 @@ entry → slot_semantics_undeclared；多 role 可比冲突 → phase_conflict�
 """
 from . import chains
 from .context import effect_refs
-from .references import TOP, card_context, scan_edges
+from .references import TOP, card_context
+from .scanner import scan_edges
 
-REASON_PRIORITY = ["closure_returned", "lib_definition", "ambiguous_anchor",
-                   "receiver_unresolved", "runtime_replacement_target",
+REASON_PRIORITY = ["closure_returned", "lib_definition", "chain_truncated",
+                   "ambiguous_anchor", "receiver_unresolved",
+                   "runtime_replacement_target",
                    "aux_created_effect_untracked", "creation_span_missing",
                    "unclassified_consumer", "anchor_no_handler",
                    "top_level", "no_entry"]
@@ -26,8 +28,10 @@ def build_context(script):
     handlers = {fn: sorted([r["effect_index"], r["role"]] for r in rs)
                 for fn, rs in refs.items()}
     keys, top, assigns, params = card_context(script)
+    entries_of = chains.entry_map(script, edges, handlers, params, assigns)
     return {"script": script, "edges": edges, "dynamic": dynamic,
             "handlers": handlers, "params": params, "assigns": assigns,
+            "entries_of": entries_of,
             "lib": script.get("kind") == "lib"}
 
 
@@ -47,31 +51,29 @@ def conclude(ctx, record):
     regs = chains.registrations(fn, ctx["edges"], script, ctx["handlers"],
                                 ctx["params"], ctx["assigns"])
     closure = chains.closure_lexical(script, site) if site else False
+    truncated = False
     if ctx["lib"]:
         reasons.append("lib_definition")
     elif closure:
         reasons.append("closure_returned")
     else:
-        for eff, role in ctx["handlers"].get(fn, []):
-            _entry(entries, eff, role, "direct", [])
-        found, _truncated = chains.reach_entries(fn, ctx["edges"],
-                                                 ctx["handlers"])
-        for entry_fn, eff, role, chain in found:
-            if entry_fn == fn and not chain:
-                continue  # 自身即入口：direct 已覆盖，避免空链噪声
-            _entry(entries, eff, role, "call_chain",
-                   [e["ptr"] for e in chain])
+        found, truncated = chains.reach_entries(fn, ctx["edges"],
+                                                ctx["entries_of"])
+        for origin, eff, role, mechanism, chain, ptr in found:
+            own = mechanism if origin == fn else "call_chain"
+            evidence = ([ptr] if ptr and origin == fn else []) + list(chain)
+            _entry(entries, eff, role, own, evidence)
         for reg in regs:
-            if reg["mechanism"] == "attr_registration" and reg["why"] is None:
-                _entry(entries, reg["anchor"], reg["slot_role"],
-                       "attr_registration", [reg["ptr"]])
-            elif reg["mechanism"] == "aux_factory" and reg["anchor"] is not None:
+            if reg["mechanism"] == "aux_factory" and reg["anchor"] is not None:
                 _entry(entries, reg["anchor"], None, "aux_factory",
                        [reg["ptr"]])
                 candidates = True
             elif reg["why"]:
                 reasons.append(reg["why"])
-        if not entries and not reasons:
+        if truncated and "chain_truncated" not in reasons:
+            reasons.append("chain_truncated")
+        if not entries and not [r for r in reasons
+                                if r != "chain_truncated"]:
             reasons.append(_no_entry_reason(ctx, fn))
     ordered = [entries[k] for k in sorted(entries)]
     candidate_only = candidates and all(
@@ -89,10 +91,11 @@ def conclude(ctx, record):
            "atom_type": record["atom_type"], "function": fn,
            "lib": ctx["lib"],
            "closure_lexical": closure,
+           "chain_truncated": truncated,
            "effect_attribution": {
                "status": status,
                "entries": ordered,
-               "resolution_complete": ctx["dynamic"] == 0},
+               "resolution_complete": ctx["dynamic"] == 0 and not truncated},
            "phase": _phase(ordered, unknown, candidate_only),
            "unknown_reasons": unknown if status == "unattributed" else [],
            "registrations": [{"src": r["src"], "consumer": r["consumer"],

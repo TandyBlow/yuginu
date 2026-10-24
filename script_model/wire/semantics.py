@@ -17,6 +17,31 @@ from .map import map_script
 from .sites import classify, scan_sources
 
 
+def _attach_lib_context(ctx, lib_rows, aux_uses, cap=5):
+    """一层跨库：卡调 aux.G、G 体内引用库函数 F → F 行获得调用语境
+    （lib_definition 归属不变，仅补 context 证据；每函数至多 cap 条）。"""
+    refs_of = {}
+    for e in ctx["edges"]:
+        if e["mechanism"] == "value_arg" and e["src"].startswith("Auxiliary."):
+            refs_of.setdefault(e["src"], []).append(e["dst"])
+    uses_by_target = {}
+    for use in aux_uses:
+        entry = "Auxiliary." + use["consumer"].split(".", 1)[1]
+        for target in refs_of.get(entry, ()):  # 一层：仅 G 体内直接引用
+            bucket = uses_by_target.setdefault(target, [])
+            if len(bucket) < cap:
+                bucket.append({"src": use["card"] + "#" + use["fn"],
+                               "consumer": use["consumer"],
+                               "mechanism": "lib_pass_through",
+                               "anchor": None, "by": [], "why": None,
+                               "ptr": use["ptr"]})
+            else:
+                bucket[-1].setdefault("_overflow", 0)
+                bucket[-1]["_overflow"] += 1
+    for row in lib_rows:
+        row["registrations"].extend(uses_by_target.get(row["function"], []))
+
+
 def _records(script):
     """与 export._export_row 同管线的记录+site 分配（逐字节同键）。"""
     records = map_script(script)
@@ -37,18 +62,30 @@ def run_semantics(db, out, expect_zip=DEFAULT_BUILD_ZIP_HASH):
     if failed:
         return 2, failed if isinstance(failed, str) else failed[0]
     secrets = [(str(db), "<db>")]
-    sem_rows, errors = [], []
+    sem_rows, errors, pending_lib = [], [], {}
+    aux_uses = []  # {card, fn, ptr, consumer}——卡侧 aux.* 调用（一层跨库）
     for path, kind, status, sha, blob in rows:
         try:
             script = json.loads(blob)
             if not isinstance(script, dict):
                 raise ValueError("script_not_object")
             ctx = build_context(script)
-            sem_rows.extend(conclude(ctx, r) for r in _records(script))
+            new_rows = [conclude(ctx, r) for r in _records(script)]
+            if ctx["lib"]:
+                pending_lib[path] = (script, ctx, new_rows)
+            else:
+                sem_rows.extend(new_rows)
+            aux_uses.extend({"card": path, "fn": e["src"], "ptr": e["ptr"],
+                             "consumer": e["consumer"]}
+                            for e in ctx["edges"]
+                            if e["consumer"].startswith("aux."))
         except Exception as exc:  # 逐卡隔离：失败卡零行继续，结尾 exit 1
             errors.append({"path": path,
                            "error": sanitize(f"{type(exc).__name__}: {exc}",
                                              secrets)})
+    for path, (script, ctx, lib_rows) in pending_lib.items():
+        _attach_lib_context(ctx, lib_rows, aux_uses)
+        sem_rows.extend(lib_rows)
     sem_rows.sort(key=lambda r: (r["path"], r["site"] or "", r["atom_type"]))
     keys = [(r["path"], r["site"], r["atom_type"]) for r in sem_rows]
     assert len(set(keys)) == len(keys), "主键 (path,site,atom_type) 不唯一"
