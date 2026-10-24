@@ -1,10 +1,30 @@
 """Same-function structural Step/Complete candidates, without execution/count proofs."""
+from .receiver_provenance import step_invoke_classes
 from .summon_structure import blockers, child_blocks, context_flags
 from .summon import SUMMON_PHASE
 from .walk import escape
 
 
-def annotate_protocol(script, atoms, sites=()):
+def _barriers(step, base, allowed, snapshots, stats):
+    """opaque_invoke 仅当子树全部 Invoke 接收者可证原生时移除（接收者
+    provenance）；放行/阻断计数入 stats（账目三格+释放语句数）。"""
+    reasons = blockers(step, base, allowed)
+    if snapshots is None or "opaque_invoke" not in reasons:
+        return reasons
+    classes = step_invoke_classes(step, base, snapshots)
+    for c in classes:
+        stats[c] += 1
+    if classes and all(c == "passed_native" for c in classes):
+        stats["invoke_barriers_released"] += 1
+        return [r for r in reasons if r != "opaque_invoke"]
+    return reasons
+
+
+def annotate_protocol(script, atoms, sites=(), snapshots=None, stats=None):
+    """结构组组合。snapshots=receiver_provenance.build_env 产物（None=不
+    放行，opaque_invoke 全阻断）；stats 就地累计 Invoke 接收者三格计数与
+    释放语句数，供 coverage.special_summon_protocol 入账。"""
+    stats = stats if stats is not None else {}
     protocol = [a for a in atoms if a.get("summon_phase") in ("step", "complete")]
     if not protocol:
         return []
@@ -33,7 +53,7 @@ def annotate_protocol(script, atoms, sites=()):
             steps = [a for a in members if a["summon_phase"] == "step"]
             completes = [a for a in members if a["summon_phase"] == "complete"]
             direct = any(a["summon_phase"] == "direct" for a in members)
-            barriers = blockers(step, base, allowed_sites)
+            barriers = _barriers(step, base, allowed_sites, snapshots, stats)
             root_complete = next((a for a in completes if a["site"] == base + "/expr"), None)
             if root_complete and len(members) == 1 and not barriers:
                 if pending:

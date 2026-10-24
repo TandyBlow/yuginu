@@ -92,6 +92,27 @@ class WireSummonTests(SummonFixture):
                     self.export(script)
                     self.assert_summon(script, self.atoms[0])
 
+    def test_provable_receiver_invoke_groups_under_release(self):
+        # ② 生产放行：g=Duel.GetMatchingGroup(); Step(g:GetFirst()); Complete
+        # —— 可证原生接收者的 Invoke 不再阻断，组成立且计数入账
+        invoke = lambda obj, method: {"node": "Invoke", "obj": obj,  # noqa: E731
+                                      "method": method, "args": []}
+        local_g = {"node": "LocalAssign", "targets": [name("g")],
+                   "values": [call("Duel", "GetMatchingGroup")]}
+        script = _card(119, {"c119.op": function(
+            local_g,
+            _step(summon(target=invoke(name("g"), "GetFirst"))),
+            _step(summon("SpecialSummonComplete")))})
+        self.export(script)
+        self.assertEqual(self.protocol()["source_groups"], 1)
+        self.assertEqual(len(self.protocol()["groups"][0]["step_sites"]), 1)
+        self.assertTrue(all(a["protocol_group"] for a in self.atoms))
+        stats = self.protocol()["invoke_receiver"]
+        self.assertGreaterEqual(stats["passed_native"], 1)
+        self.assertEqual(stats["blocked_unprovable"], 0)
+        self.assertEqual(stats["blocked_user_value"], 0)
+        self.assertGreaterEqual(self.protocol()["invoke_barriers_released"], 1)
+
     def test_complete_inside_loop_keeps_repetition_unknown(self):
         loop = {"node": "WhileStep", "cond": name("flag"), "body": {"node": "Block",
                 "body": [_step(summon()), _step(summon("SpecialSummonComplete"))]}}

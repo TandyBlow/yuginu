@@ -45,8 +45,12 @@ SCHEMA_NOTES = [
     "特召三 API 分别记录 direct/step/complete；Complete 为 protocol_event 而非"
     "额外召唤动作，契约 arity=0：带参调用不落 COMPLETE 记录、site 记 "
     "unsupported（uncovered_wired_site 入缺口账），参数不静默丢弃。"
-    "special_summon_protocol 只关联同函数同块结构候选，"
-    "helper/Invoke/跳转/闭包等阻断时 unresolved；循环/条件不求值，成功次数恒未知。"
+    "special_summon_protocol 只关联同函数同块结构候选，helper/跳转/闭包与"
+    "接收者不可证的 Invoke 阻断时 unresolved——opaque_invoke 理由现指接收者"
+    "不可证（接收者 provenance：Duel.X 返回值、NATIVE_RETURN 白名单静态调用、"
+    "handler 形参可证原生即放行关联；table.*/math.max·min 单实参/"
+    "GetLabelObject 类不可证），invoke_receiver 三格与 invoke_barriers_released "
+    "入账；循环/条件不求值，成功次数恒未知。"
     "组数、Step 位置数和 Complete 位置数不能当作实际召唤次数",
 ]
 
@@ -118,7 +122,8 @@ def reviewed_source_sites_check(evidence, atoms, selected_cards):
 
 
 def build_coverage(meta, per_card, atoms, gaps, evidence=None,
-                   selected_cards=None, site_stats=None, protocol_groups=None):
+                   selected_cards=None, site_stats=None, protocol_groups=None,
+                   invoke_stats=None):
     histogram = collections.Counter()
     cards_by_method = collections.defaultdict(set)
     for g in gaps:
@@ -145,7 +150,8 @@ def build_coverage(meta, per_card, atoms, gaps, evidence=None,
             for m, n in histogram.most_common()},
         "fields": _fields(atoms),
         "record_accounting": record_counts(atoms),
-        "special_summon_protocol": protocol_ledger(atoms, protocol_groups or []),
+        "special_summon_protocol": protocol_ledger(atoms, protocol_groups or [],
+                                                   invoke_stats),
         "schema_notes": SCHEMA_NOTES,
         "per_card": per_card,
         "rates": {"cards": _rates(card_rows), "libs": _rates(lib_rows),

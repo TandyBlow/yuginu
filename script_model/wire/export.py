@@ -16,6 +16,7 @@ from .context import annotate, effect_refs
 from .gate import DEFAULT_BUILD_ZIP_HASH, EXPECTED_FORMAT_VERSION, load_rows, sanitize
 from .ledger import build_coverage, finalize_card
 from .map import map_script
+from .receiver_provenance import build_env as receiver_env
 from .sites import WIRED_METHODS, classify, scan_sources
 from .summon_groups import annotate_protocol
 
@@ -30,7 +31,7 @@ def _gap(card_id, source_kind, path, gap_kind, site=None, function=None,
     return row
 
 
-def _export_row(row, secrets):
+def _export_row(row, secrets, invoke_stats=None):
     """一行 → per_card/atoms/gaps/version_ok/sites 统计/特召结构组。
 
     解析/校验/映射/扫描全程逐卡隔离：任何异常记 error、零 atoms，
@@ -78,7 +79,10 @@ def _export_row(row, secrets):
                     # 身份对齐失败（如 map/scan 间经历深拷贝或 json 往返）＝
                     # 全部退化为 unsupported 的前兆：按卡级 error 交付，不静默
                     errors.append(f"records_without_site:{missing}")
-                groups = annotate_protocol(script, atoms, sites)
+                snapshots = receiver_env(script, refs) \
+                    if any(a.get("summon_phase") for a in atoms) else None
+                groups = annotate_protocol(script, atoms, sites, snapshots,
+                                           invoke_stats)
                 for site in uncovered:
                     gaps.append(_gap(cid, kind, path, "uncovered_wired_site",
                                      site=site["path"], function=site["fname"],
@@ -125,9 +129,12 @@ def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
     if gate:
         return 2, gate if isinstance(gate, str) else gate[0]
     per_card, atoms, gaps, stats, groups = [], [], [], {}, []
+    invoke_stats = {"passed_native": 0, "blocked_unprovable": 0,
+                    "blocked_user_value": 0, "invoke_barriers_released": 0}
     version_ok = True
     for row in rows:
-        card, row_atoms, row_gaps, vok, row_stats, row_groups = _export_row(row, secrets)
+        card, row_atoms, row_gaps, vok, row_stats, row_groups = _export_row(
+            row, secrets, invoke_stats)
         version_ok = version_ok and vok
         per_card.append(finalize_card(card, len(row_atoms), len(row_gaps)))
         atoms.extend(row_atoms)
@@ -141,7 +148,8 @@ def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
         return 2, "format_version_policy"
     selected = None if cards is None else {int(c) for c in cards}
     coverage = build_coverage(meta, per_card, atoms, gaps, evidence=evidence,
-                              selected_cards=selected, site_stats=stats, protocol_groups=groups)
+                              selected_cards=selected, site_stats=stats,
+                              protocol_groups=groups, invoke_stats=invoke_stats)
     out.mkdir(parents=True, exist_ok=True)
     _dump(out / "atoms.jsonl", atoms)
     _dump(out / "gaps.jsonl", gaps)
