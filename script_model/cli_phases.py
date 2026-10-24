@@ -41,6 +41,53 @@ def cmd_wire_export(args):
     sys.exit(code)
 
 
+def cmd_wire_semantics(args):
+    """step-2 共享语义层（旁路产物）：semantics.jsonl + coverage 摘要。
+
+    退出码：0=全卡成功；1=存在逐卡 error（产物照交）；2=闸门失败零产物。"""
+    from .wire.semantics import run_semantics
+    code, reason = run_semantics(args.db, args.out)
+    if code == 2:
+        print(f"wire-semantics REFUSED: {reason}")
+        sys.exit(2)
+    print(f"wire-semantics done (exit={code}) -> {args.out}")
+    sys.exit(code)
+
+
+def register_wire_parsers(sub):
+    """wire 系子命令装配集中地（cli.py 只保留一行调用）。"""
+    import os
+    from . import cli_phases
+    wire_dir = os.path.join(_HERE, "docs", "wire")
+    root = os.path.abspath(os.path.join(_HERE, "..", ".."))
+    db = os.path.join(_HERE, "_out", "v2.sqlite3")
+    p8 = sub.add_parser("wire-report",
+                        help="⑤最小评分接线差异报告（三类探针）")
+    p8.add_argument("--db", default=db)
+    p8.add_argument("--cdb", default=os.path.join(root, "cards.cdb"))
+    p8.add_argument("--strings", default=os.path.join(root, "strings.conf"))
+    p8.add_argument("--cards", default="12021072,10532969,1050684")
+    p8.add_argument("--out", default=wire_dir)
+    p8.set_defaults(fn=cli_phases.cmd_wire_report)
+    p9 = sub.add_parser("wire-export",
+                        help="全池原子导出：atoms/gaps/coverage/run 四件")
+    p9.add_argument("--db", default=db)
+    p9.add_argument("--out", default=os.path.join(wire_dir, "export"))
+    p9.add_argument("--cards", default=None,
+                    help="逗号分隔卡 id 子集（缺省=全池 13,221 卡+3 库）")
+    p9.add_argument("--expect-build-zip-hash", default=None,
+                    help="预期 meta.build_zip_hash（缺省=当前生产库值）")
+    p9.add_argument("--evidence-bindings", default=None,
+                    help="冻结 DESTROY 账本 bindings.csv（08c），供交叉核对")
+    p9.set_defaults(fn=cli_phases.cmd_wire_export)
+    p10 = sub.add_parser("wire-semantics",
+                         help="step-2 共享语义：归属/阶段/注册证据（旁路）")
+    p10.add_argument("--db", default=db)
+    p10.add_argument("--out", default=os.path.join(wire_dir, "semantics_v1"))
+    p10.add_argument("--expect-build-zip-hash", default=None)
+    p10.set_defaults(fn=cli_phases.cmd_wire_semantics)
+
+
 def cmd_consume(args):
     """④消费：闸门→76 条逐卡执行→report-76.tsv + report-run.md。
     只读库，不经过③构建连接（避免载入 Lua 解析依赖）。"""

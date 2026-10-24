@@ -172,27 +172,8 @@ def main(argv=None):
                     help="跳过全池重数（R1/D1），仅 meta 快闸门")
     p7.set_defaults(fn=cmd_consume)
 
-    _WIRE_DIR = os.path.join(_HERE, "docs", "wire")
-    p8 = sub.add_parser("wire-report",
-                        help="⑤最小评分接线差异报告（三类探针）")
-    p8.add_argument("--db", default=os.path.join(_HERE, "_out", "v2.sqlite3"))
-    p8.add_argument("--cdb", default=os.path.join(_ROOT, "cards.cdb"))
-    p8.add_argument("--strings", default=os.path.join(_ROOT, "strings.conf"))
-    p8.add_argument("--cards", default="12021072,10532969,1050684")
-    p8.add_argument("--out", default=_WIRE_DIR)
-    p8.set_defaults(fn=cmd_wire_report)
-
-    p9 = sub.add_parser("wire-export",
-                        help="全池原子导出：atoms/gaps/coverage/run 四件")
-    p9.add_argument("--db", default=os.path.join(_HERE, "_out", "v2.sqlite3"))
-    p9.add_argument("--out", default=os.path.join(_WIRE_DIR, "export"))
-    p9.add_argument("--cards", default=None,
-                    help="逗号分隔卡 id 子集（缺省=全池 13,221 卡+3 库）")
-    p9.add_argument("--expect-build-zip-hash", default=None,
-                    help="预期 meta.build_zip_hash（缺省=当前生产库值）")
-    p9.add_argument("--evidence-bindings", default=None,
-                    help="冻结 DESTROY 账本 bindings.csv（08c），供交叉核对")
-    p9.set_defaults(fn=cmd_wire_export)
+    from .cli_phases import register_wire_parsers
+    register_wire_parsers(sub)
 
     args = ap.parse_args(argv)
     args.fn(args)
