@@ -72,8 +72,10 @@ def scan_function(engine, legacy, script, fname):
                 and d.get("kind") not in (None, "unknown"):
             alias = engine.desc(("alias", id(d), value.get("id")),
                                 kind="alias", base=d, op="alias",
-                                src_name=value.get("id"), ptrs=[])
-            engine._event(alias, paired, id(bindings), engine.ptr(value))
+                                src_name=value.get("id"))
+            view = engine._self_view(
+                alias, engine.ptr(value))  # U04：创建时点冻结来源证明
+            engine._record(alias, paired, id(bindings), view)
             return alias
         return d
 

@@ -3,11 +3,12 @@
 链求值（unknown 沿包装传播、组合一致才继承）。供重放器驱动。"""
 from verify_targets_mirror import (CORES, DERIVE_METHODS,
                                    ENGINE_VALUE_APIS, RECEIVER_ENGINE_METHODS,
-                                   SELECT_REGIONS, UNKNOWN_, gate_check)
+                                   SELECT_REGIONS, UNKNOWN_, gate_check,
+                                   namespace_shadowed)
+from verify_targets_views import ViewsMixin
 
 
-
-class Sources:
+class Sources(ViewsMixin):
     def __init__(self, script, fname, params, entries, loops, closures,
                  id2ptr):
         self.script, self.fname, self.params, self.entries = \
@@ -41,13 +42,6 @@ class Sources:
         lst = d.setdefault("events", {}).setdefault(name, [])
         lst[:] = [e for e in lst if e[0] != scope]
         lst.append((scope, ptr))
-
-    def _keep(self, d, name, scope, ptr):
-        if d.get("fresh"):
-            if ptr:
-                d["ptrs"].append(ptr)
-        else:
-            self._event(d, name, scope, ptr)
 
     def classify(self, node, bindings, name=None, scope=None):
         if node is None:
@@ -84,7 +78,8 @@ class Sources:
         method, obj = node.get("method"), node.get("obj")
         nid = obj.get("id") if isinstance(obj, dict) else None
         base = self.classify(obj, bindings)
-        sub = self._eval(base, nid) if base is not None             else {"origin": "unknown"}
+        sub = self._eval(base, nid) if base is not None \
+            else {"origin": "unknown"}
         provable = sub["origin"] in CORES
         if method in RECEIVER_ENGINE_METHODS and not provable:
             return self.unknown("receiver_unprovable")
@@ -94,23 +89,31 @@ class Sources:
             d = self.rec(("engine_value", method, id(base)),
                          kind="engine_value", api=method, events={}, ptrs=[],
                          receiver=base, receiver_name=nid)
-        elif method in DERIVE_METHODS:
+            if d.get("fresh"):
+                if p:
+                    d["ptrs"].append(p)
+                return d
+            self._event(d, name, scope, p)  # core：指针载荷
+            return d
+        if method in DERIVE_METHODS:
             d = self.rec(("derived", id(base), method), kind="derived",
-                         base=base, op=method, events={}, ptrs=[],
+                         base=base, op=method, events={},
                          base_name=nid)
-        elif method == "GetLabelObject":
+            self._keep(d, name, scope, self._self_view(d, p), p)
+            return d
+        if method == "GetLabelObject":
             return self.unknown("getlabelobject_opaque")
-        else:
-            return self.unknown("undeclared_method")
-        self._keep(d, name, scope, p)
-        return d
+        return self.unknown("undeclared_method")
+
     def _call(self, node, bindings, name, scope, p):
         callee = node.get("callee") or {}
         if callee.get("node") != "Field":
             return self.unknown("dynamic_expression")
         obj, api = (callee.get("obj") or {}).get("id"), callee.get("name")
         if obj == "Duel":
-            if "Duel" in self.params or bindings.get("Duel") is not None:
+            if "Duel" in self.params or bindings.get("Duel") is not None \
+                    or namespace_shadowed(self.loops, self.closures, p,
+                                          "Duel"):
                 return self.unknown("shadowed_namespace")
             if api in SELECT_REGIONS:
                 args = node.get("args") or []
@@ -121,12 +124,20 @@ class Sources:
                                .startswith("LOCATION_")})
                 d = self.rec(("select", tuple(locs)), kind="select",
                              locations=locs, events={}, ptrs=[])
-                self._keep(d, name, scope, p)
+                if d.get("fresh"):
+                    if p:
+                        d["ptrs"].append(p)
+                    return d
+                self._event(d, name, scope, p)
                 return d
             if api in ENGINE_VALUE_APIS:
                 d = self.rec(("engine_value", api, None), kind="engine_value",
                              api=api, events={}, ptrs=[])
-                self._keep(d, name, scope, p)
+                if d.get("fresh"):
+                    if p:
+                        d["ptrs"].append(p)
+                    return d
+                self._event(d, name, scope, p)
                 return d
             return self.unknown("undeclared_api")
         if obj == "Effect" and api == "GetLabelObject":
@@ -136,63 +147,9 @@ class Sources:
             inputs = [self.classify(a, bindings) for a in args]
             d = self.rec(("composite", tuple(id(x) for x in inputs)),
                          kind="composite", base=inputs, op="FromCards",
-                         events={}, ptrs=[],
+                         events={},
                          input_names=[a.get("id") if isinstance(a, dict)
                                       else None for a in args])
-            self._keep(d, name, scope, p)
+            self._keep(d, name, scope, self._self_view(d, p), p)
             return d
         return self.unknown("dynamic_expression")
-
-    def _eval(self, d, name):
-        if d is None:
-            return {"origin": "unknown", "reason": "unresolved_binding",
-                    "locations": [], "witnesses": [], "derivations": []}
-        kind = d.get("kind")
-        if kind == "alias":
-            sub = self._eval(d["base"], d.get("src_name"))
-            if sub["origin"] != "unknown":
-                sub["derivations"] = sub["derivations"] + [
-                    {"op": "alias", "name": d.get("src_name"),
-                     "ptrs": self._evl(d, name)}]
-            return sub
-        if kind == "derived":
-            sub = self._eval(d["base"], d.get("base_name"))
-            if sub["origin"] == "unknown":
-                return sub
-            sub["derivations"] = sub["derivations"] + [
-                {"op": d["op"], "ptrs": self._evl(d, name)}]
-            return sub
-        if kind == "composite":
-            subs = [self._eval(x, nm) for x, nm in
-                    zip(d["base"], d.get("input_names") or [])]
-            step = {"op": "Group.FromCards", "ptrs": self._evl(d, name),
-                    "inputs": [{"origin": s["origin"], "reason": s["reason"],
-                                "locations": s["locations"]} for s in subs]}
-            heads = {(s["origin"], tuple(s["locations"])) for s in subs}
-            if len(heads) == 1 and subs[0]["origin"] == "select":
-                return {"origin": "select", "reason": None,
-                        "locations": list(subs[0]["locations"]),
-                        "witnesses": sorted({w for s in subs
-                                             for w in s["witnesses"]}),
-                        "derivations": [step]}
-            return {"origin": "unknown", "reason": "mixed_composition",
-                    "locations": [], "witnesses": [], "derivations": [step]}
-        if kind == "select":
-            return {"origin": "select", "reason": None,
-                    "locations": list(d["locations"]),
-                    "witnesses": self._evl(d, name), "derivations": []}
-        if kind == "handler_param":
-            return {"origin": "handler_param", "reason": None, "locations": [],
-                    "witnesses": [], "derivations": [],
-                    "param_index": d["param_index"], "function": d["function"]}
-        if kind == "engine_value":
-            out = {"origin": "engine_value", "reason": None, "locations": [],
-                   "witnesses": self._evl(d, name), "derivations": [],
-                   "engine_api": d["api"]}
-            if d.get("receiver") is not None:
-                sub = self._eval(d["receiver"], d.get("receiver_name"))
-                out["receiver"] = {"origin": sub["origin"],
-                                   "reason": sub["reason"]}
-            return out
-        return {"origin": "unknown", "reason": d.get("reason"),
-                "locations": [], "witnesses": [], "derivations": []}

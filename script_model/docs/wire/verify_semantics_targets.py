@@ -66,13 +66,14 @@ def check_row(script, row, caches, atoms_row=None):
     assert callee.get("node") == "Field" \
         and (callee.get("obj") or {}).get("id") == "Duel" \
         and callee.get("name") == FAMILY_OF_ATOM[row["atom_type"]], path
-    assert row.get("target_ptr") == f"{row['site']}/args/{slot}", \
-        f"目标槽位指针不符 {path} {row.get('target_ptr')}"
     rec = evaluate(script, fn, entries_map, row["site"], slot)
     if rec.get("missing"):
+        # U06：缺参先按实际参数长度独立核验，target_ptr=None 合法
         assert row["unknown_reason"] == "missing_argument" \
             and row.get("target_ptr") is None, path
         return
+    assert row.get("target_ptr") == f"{row['site']}/args/{slot}", \
+        f"目标槽位指针不符 {path} {row.get('target_ptr')}"
     assert row["origin"] == rec["origin"], \
         f"origin 与重算不符 {path}: {row['origin']} != {rec['origin']}"
     assert row["unknown_reason"] == rec["reason"], \
@@ -84,8 +85,9 @@ def check_row(script, row, caches, atoms_row=None):
         assert row["witnesses"] == rec["witnesses"], f"见证与重算不符 {path}"
     else:
         assert "source_locations" not in row and "witnesses" not in row, path
-    assert [d["op"] for d in row.get("derivations") or []] == \
-        [d["op"] for d in rec["derivations"]], f"派生算子不符 {path}"
+    # U05：派生链全字段比对（算子+指针+别名名+组合输入），重算为凭
+    assert row.get("derivations") == rec["derivations"], \
+        f"派生与重算不符 {path}: {row.get('derivations')} != {rec['derivations']}"
     for d in row.get("derivations") or []:
         for p in d.get("ptrs") or []:
             resolve(script, p)

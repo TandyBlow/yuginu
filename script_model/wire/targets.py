@@ -71,13 +71,6 @@ class Engine(EvalMixin):
             return list(d.get("ptrs") or [])
         return [p for _s, p in d.get("events", {}).get(name, [])]
 
-    def _event(self, d, name, scope, ptr):
-        # name=None（接收者位中间链）也记账：链求值按 None 键取中间指针
-        ev = d.setdefault("events", {})
-        lst = ev.setdefault(name, [])
-        lst[:] = [e for e in lst if e[0] != scope]  # 同作用域覆盖
-        lst.append((scope, ptr))
-
     def _select(self, call, ptr, name, scope, fresh):
         api = call["callee"].get("name")
         args = call.get("args") or []
@@ -150,10 +143,8 @@ class Engine(EvalMixin):
             d = self.desc(("derived", id(base), method), fresh=fresh,
                           kind="derived", base=base, op=method,
                           base_name=obj.get("id")
-                          if isinstance(obj, dict) else None, ptrs=[])
-            if ptr:
-                d["ptrs"].append(ptr) if d.get("fresh") else \
-                    self._event(d, name, scope, ptr)
+                          if isinstance(obj, dict) else None)
+            self._keep(d, name, scope, self._self_view(d, ptr), ptr)
             return d
         if method == "GetLabelObject":
             return self._unknown("getlabelobject_opaque", fresh)
@@ -166,7 +157,9 @@ class Engine(EvalMixin):
             return self._unknown("dynamic_expression", fresh)
         obj, api = (callee.get("obj") or {}).get("id"), callee.get("name")
         if obj == "Duel":
-            if "Duel" in self.params or bindings.get("Duel") is not None:
+            if "Duel" in self.params or bindings.get("Duel") is not None \
+                    or (self.gates is not None
+                        and self.gates.namespace_shadowed(ptr, "Duel")):
                 return self._unknown("shadowed_namespace", fresh)
             if api in SELECT_REGIONS:
                 return self._select(node, ptr, name, scope, fresh)
@@ -187,9 +180,7 @@ class Engine(EvalMixin):
                      for a in node.get("args") or []]
             d = self.desc(("composite", tuple(id(x) for x in inputs)),
                           fresh=fresh, kind="composite", base=inputs,
-                          input_names=names, op="FromCards", ptrs=[])
-            if ptr:
-                d["ptrs"].append(ptr) if d.get("fresh") else \
-                    self._event(d, name, scope, ptr)
+                          input_names=names, op="FromCards")
+            self._keep(d, name, scope, self._self_view(d, ptr), ptr)
             return d
         return self._unknown("dynamic_expression", fresh)

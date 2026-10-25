@@ -20,14 +20,13 @@ def ptr_key(ptr):
 
 
 def _writes(node, base, out):
-    """收集子树内全部 Name 赋值写入：名字 → [写入指针]；跳过闭包子树。"""
+    """收集子树内全部 Name 赋值写入：名字 → [写入指针]；缺 RHS 的目标
+    （隐式 nil 写入）同样入账；跳过闭包子树。"""
     if not isinstance(node, dict):
         return
     if node.get("node") in ("LocalAssign", "Assign"):
-        vals = node.get("values") or []
         for i, t in enumerate(node.get("targets") or []):
-            if isinstance(t, dict) and t.get("node") == "Name" \
-                    and i < len(vals):
+            if isinstance(t, dict) and t.get("node") == "Name":
                 out.setdefault(t["id"], []).append(f"{base}/targets/{i}")
     for k, v in node.items():
         if k in ("targets", "values"):
@@ -56,7 +55,7 @@ def _scan(node, ptr, loops, closures):
             vars_ = {node.get("var")} if node.get("var") else set()
         else:
             vars_ = set(node.get("targets") or [])
-        loops.append((ptr, vars_, writes))
+        loops.append((ptr, tag, vars_, writes))
     elif tag == "FuncLit":
         writes = {}
         _writes(node.get("body"), f"{ptr}/body", writes)
@@ -88,14 +87,29 @@ class Gates:
         for def_ptr, _params, writes in self.closures:
             if name in writes and ptr_key(use_ptr) > ptr_key(def_ptr):
                 return "closure_write"
-        for ptr, vars_, writes in self.loops:
-            inside = use_ptr.startswith(ptr + "/body/") \
-                or use_ptr.startswith(ptr + "/cond")
-            if not inside:
+        for ptr, tag, vars_, writes in self.loops:
+            in_body = use_ptr.startswith(ptr + "/body/")
+            in_cond = use_ptr.startswith(ptr + "/cond")
+            if not in_body and not in_cond:
                 continue
             if name in vars_:
                 return "loop_variable"
+            if in_cond and tag == "WhileStep" and name in writes:
+                # walk 首过先扫条件后扫体：条件使用在迭代 2+ 可见体写入，
+                # 不能用文档序（body<cond）判定——任何体写入即失效
+                return "loop_rebind"
             for wptr in writes.get(name, ()):
                 if ptr_key(wptr) > ptr_key(use_ptr):
                     return "loop_rebind"
         return None
+
+    def namespace_shadowed(self, use_ptr, name):
+        """引擎命名空间名（如 Duel）被循环变量/闭包形参遮蔽的判定——
+        静态调用遮蔽检查与普通 Name 目标共用同一绑定/遮蔽证据。"""
+        for def_ptr, params, _writes in self.closures:
+            if use_ptr.startswith(def_ptr + "/") and name in params:
+                return True
+        for ptr, _tag, vars_, _writes in self.loops:
+            if use_ptr.startswith(ptr + "/body/") and name in vars_:
+                return True
+        return False

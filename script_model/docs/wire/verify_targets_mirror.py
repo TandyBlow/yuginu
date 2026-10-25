@@ -94,7 +94,7 @@ def scan_regions(node, ptr, loops, closures):
             vars_ = {node.get("var")} if node.get("var") else set()
         else:
             vars_ = set(node.get("targets") or [])
-        loops.append((ptr, vars_, writes))
+        loops.append((ptr, tag, vars_, writes))
     elif tag == "FuncLit":
         writes = {}
         collect_writes(node.get("body"), f"{ptr}/body", writes)
@@ -119,16 +119,29 @@ def gate_check(loops, closures, use_ptr, name):
     for def_ptr, _params, writes in closures:
         if name in writes and ptr_key(use_ptr) > ptr_key(def_ptr):
             return "closure_write"
-    for ptr, vars_, writes in loops:
-        if not (use_ptr.startswith(ptr + "/body/")
-                or use_ptr.startswith(ptr + "/cond")):
+    for ptr, tag, vars_, writes in loops:
+        in_body = use_ptr.startswith(ptr + "/body/")
+        in_cond = use_ptr.startswith(ptr + "/cond")
+        if not in_body and not in_cond:
             continue
         if name in vars_:
             return "loop_variable"
+        if in_cond and tag == "WhileStep" and name in writes:
+            return "loop_rebind"  # while 条件跨迭代可见体写入
         for wptr in writes.get(name, ()):
             if ptr_key(wptr) > ptr_key(use_ptr):
                 return "loop_rebind"
     return None
+
+
+def namespace_shadowed(loops, closures, use_ptr, name):
+    for def_ptr, params, _writes in closures:
+        if use_ptr.startswith(def_ptr + "/") and name in params:
+            return True
+    for ptr, _tag, vars_, _writes in loops:
+        if use_ptr.startswith(ptr + "/body/") and name in vars_:
+            return True
+    return False
 
 
 def lit_truth(cond):
