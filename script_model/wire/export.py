@@ -18,6 +18,8 @@ from .ledger import build_coverage, finalize_card
 from .map import map_script
 from .receiver_provenance import build_env as receiver_env
 from .sites import WIRED_METHODS, classify, scan_sources
+
+_INVOKE_KEYS = ("passed_native", "blocked_unprovable", "blocked_user_value", "invoke_barriers_released")
 from .summon_groups import annotate_protocol
 
 def _gap(card_id, source_kind, path, gap_kind, site=None, function=None,
@@ -38,9 +40,7 @@ def _export_row(row, secrets, invoke_stats=None, sem=False):
     path, kind, v2_status, sha, blob = row
     errors, gaps, atoms, sites, groups = [], [], [], [], []
     sem_out, version_ok = None, True
-    card_invoke = ({"passed_native": 0, "blocked_unprovable": 0,
-                    "blocked_user_value": 0, "invoke_barriers_released": 0}
-                   if sem else invoke_stats)
+    card_invoke = dict.fromkeys(_INVOKE_KEYS, 0) if sem else invoke_stats
     script, cid = None, None
     try:
         script = json.loads(blob)
@@ -78,8 +78,8 @@ def _export_row(row, secrets, invoke_stats=None, sem=False):
                                          if site and idx is not None else None)
                 missing = sum(1 for r in atoms if r["site"] is None)
                 if missing:
-                    # 身份对齐失败（如 map/scan 间经历深拷贝或 json 往返）＝
-                    # 全部退化为 unsupported 的前兆：按卡级 error 交付，不静默
+                    # 身份对齐失败（map/scan 间深拷贝或 json 往返）＝全部退化
+                    # 为 unsupported 的前兆：按卡级 error 交付，不静默
                     errors.append(f"records_without_site:{missing}")
                 snapshots = receiver_env(script, refs) \
                     if any(a.get("summon_phase") for a in atoms) else None
@@ -87,7 +87,9 @@ def _export_row(row, secrets, invoke_stats=None, sem=False):
                                            card_invoke)
                 if sem:
                     from .export_sem import enrich
-                    sem_out = enrich(script, atoms, groups, path)
+                    try: sem_out = enrich(script, atoms, groups, path)
+                    except Exception:
+                        sem_out = "failed"; raise  # 窄边界：仅语义失败记 failed
                 for site in uncovered:
                     gaps.append(_gap(cid, kind, path, "uncovered_wired_site",
                                      site=site["path"], function=site["fname"],
@@ -106,7 +108,7 @@ def _export_row(row, secrets, invoke_stats=None, sem=False):
             errors.append(sanitize(f"{type(exc).__name__}: {exc}", secrets))
             atoms.clear()
             sites, groups = [], []
-            sem_out = "failed" if sem else None  # 语义装配失败哨兵
+            if sem_out != "failed": sem_out = None  # 非语义阶段失败不计账
     if sem and not errors:  # 逐键相加（dict.update 会用本卡 0 覆盖池值）
         for k, v in card_invoke.items(): invoke_stats[k] += v
     stats = {}
@@ -141,8 +143,7 @@ def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
         from . import export_sem as sem_mod
         summary = sem_mod.new_summary()
     per_card, atoms, gaps, stats, groups = [], [], [], {}, []
-    invoke_stats = {"passed_native": 0, "blocked_unprovable": 0,
-                    "blocked_user_value": 0, "invoke_barriers_released": 0}
+    invoke_stats = dict.fromkeys(_INVOKE_KEYS, 0)
     version_ok = True
     for row in rows:
         card, row_atoms, row_gaps, vok, row_stats, row_groups, sem_out = \
@@ -185,9 +186,8 @@ def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
                "expect_build_zip_hash": expect_zip, "evidence": evidence,
                "rows": len(rows), "atoms": len(atoms), "gaps": len(gaps),
                "exit_code": exit_code}
-    if sem:
-        run_row.update({"schema": "v7", "sem": True,
-                        "guards": len(guard_rows)})
+    if sem: run_row.update({"schema": "v7", "sem": True,
+                            "guards": len(guard_rows)})
     (out / "run.json").write_text(json.dumps(run_row, ensure_ascii=False,
                                              indent=1) + "\n",
                                   encoding="utf-8")

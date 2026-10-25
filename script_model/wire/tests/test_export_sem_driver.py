@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""S4 v7 驱动级：双路线产物、卡内注入隔离、池计数锁、摘要分账。"""
+"""S4 v7 驱动级：双路线产物、注入隔离、池计数锁、摘要分账。"""
 import json
 import os
 import tempfile
@@ -139,34 +139,50 @@ class DriverTests(unittest.TestCase):
                          ["script/c12.lua"])
 
     def test_second_record_injection_quarantine(self):
-        """坏卡第二条 S2 记录处注入（非 enrich 入口）：整卡零提交。"""
-        from .. import export_sem
+        """坏卡卡内第二条记录注入：首条成功、次条失败；协议/Invoke 零残留。"""
+        from .summon_fixtures import summon
         from ..export import DEFAULT_BUILD_ZIP_HASH, run_export
-        good = _op(14, _step(_duel("Destroy", TP)))
-        bad = _op(15, _step(_duel("Destroy", TP)),
-                  _step(_duel("SendtoHand", TP)))
+        invoke = {"node": "Invoke", "obj": {"node": "Name", "id": "tc"},
+                  "method": "custom", "args": []}
+        proto = [invoke, _step(summon()), _step(_duel("SpecialSummonComplete"))]
+        good = _op(18, _step(_duel("Destroy", TP)), *proto)
+        bad = _op(19, _step(_duel("Destroy", TP)), *proto)
+        self.assertEqual(self._run([good], sem=True), (0, None))
+        base_recv = self._json("coverage.json")["special_summon_protocol"][
+            "invoke_receiver"]
+        base_atoms = len(self._json("atoms.jsonl"))
+        self.assertGreater(sum(base_recv.values()), 0)
         _make_db(self.db, [(s["source"]["path"], "card", "complete",
                             "a" * 64, json.dumps(s)) for s in (good, bad)])
-        real, calls = export_sem._row, []
+        from .. import export_sem
+        from ..export import DEFAULT_BUILD_ZIP_HASH, run_export
+        real, seen = export_sem._row, []
 
         def flaky(script, record, engines, legacy):
-            calls.append(record["site"])
-            if len(calls) == 2 and record["path"] == "script/c15.lua":
-                raise RuntimeError("injected_second_record_failure")
+            if record["path"] == "script/c19.lua":
+                seen.append(record["site"])
+                if len(seen) == 2:  # 卡内序第二条才失败（首条已成功处理）
+                    raise RuntimeError("injected_second_record_failure")
             return real(script, record, engines, legacy)
 
         with patch.object(export_sem, "_row", flaky):
             code, _ = run_export(self.db, self.out,
                                  expect_zip=DEFAULT_BUILD_ZIP_HASH, sem=True)
         self.assertEqual(code, 1)
-        self.assertEqual([a["path"] for a in self._json("atoms.jsonl")],
-                         ["script/c14.lua"])
-        self.assertTrue(all(g["path"] == "script/c14.lua"
+        self.assertEqual(len(seen), 2)
+        atoms = self._json("atoms.jsonl")  # atoms/guards/协议组/Invoke 零残留
+        self.assertTrue(atoms and all(a["path"] == "script/c18.lua"
+                                      for a in atoms))
+        self.assertEqual(len(atoms), base_atoms)
+        self.assertTrue(all(g["path"] == "script/c18.lua"
                             for g in self._json("guards.jsonl")))
+        ssp = self._json("coverage.json")["special_summon_protocol"]
+        self.assertEqual(ssp["invoke_receiver"], base_recv)
+        self.assertTrue(all(g["path"] != "script/c19.lua"
+                            for g in ssp["groups"]))
         sm = self._json("coverage.json")["semantics_summary"]
         self.assertEqual((sm["semantic_error_cards"], sm["s1"]["rows"]),
-                         (1, 1))
-
+                         (1, base_atoms))
 
 if __name__ == "__main__":
     unittest.main()
