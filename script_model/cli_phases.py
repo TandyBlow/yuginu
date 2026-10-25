@@ -54,6 +54,19 @@ def cmd_wire_semantics(args):
     sys.exit(code)
 
 
+def cmd_wire_targets(args):
+    """S2 目标来源（旁路产物）：semantics-targets.jsonl + coverage 摘要。
+
+    退出码：0=全卡成功；1=存在逐卡 error（产物照交）；2=闸门失败零产物。"""
+    from .wire.targets_run import run_targets
+    code, reason = run_targets(args.db, args.out)
+    if code == 2:
+        print(f"wire-targets REFUSED: {reason}")
+        sys.exit(2)
+    print(f"wire-targets done (exit={code}) -> {args.out}")
+    sys.exit(code)
+
+
 def register_wire_parsers(sub):
     """wire 系子命令装配集中地（cli.py 只保留一行调用）。"""
     import os
@@ -86,6 +99,13 @@ def register_wire_parsers(sub):
     p10.add_argument("--out", default=os.path.join(wire_dir, "semantics_v1"))
     p10.add_argument("--expect-build-zip-hash", default=None)
     p10.set_defaults(fn=cli_phases.cmd_wire_semantics)
+    p11 = sub.add_parser("wire-targets",
+                         help="step-2 S2 目标来源：origin/派生/legacy 复算")
+    p11.add_argument("--db", default=db)
+    p11.add_argument("--out", default=os.path.join(wire_dir,
+                                                   "semantics-targets"))
+    p11.add_argument("--expect-build-zip-hash", default=None)
+    p11.set_defaults(fn=cli_phases.cmd_wire_targets)
 
 
 def cmd_consume(args):
