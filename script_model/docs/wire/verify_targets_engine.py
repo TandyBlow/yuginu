@@ -32,10 +32,13 @@ class Sources(ViewsMixin):
         return self.rec(("unknown", reason), kind="unknown", reason=reason,
                         events={}, ptrs=[])
 
-    def _evl(self, d, name):
+    def _evl(self, d, name, at_ptr=None):
         if d.get("fresh"):
             return list(d.get("ptrs") or [])
-        return [p for _s, p in d.get("events", {}).get(name, [])]
+        live = self._live([(s, None, p)
+                           for s, p in d.get("events", {}).get(name, [])],
+                          at_ptr)
+        return [p for _s, _v, p in live]
 
     def _event(self, d, name, scope, ptr):
         # name=None（接收者位中间链）也记账，与生产一致
@@ -43,7 +46,7 @@ class Sources(ViewsMixin):
         lst[:] = [e for e in lst if e[0] != scope]
         lst.append((scope, ptr))
 
-    def classify(self, node, bindings, name=None, scope=None):
+    def classify(self, node, bindings, name=None, scope=None, at_ptr=None):
         if node is None:
             return None
         p = self.id2ptr.get(id(node))
@@ -51,9 +54,9 @@ class Sources(ViewsMixin):
         if tag == "Name":
             return self._name(node, bindings, p)
         if tag == "Invoke":
-            return self._invoke(node, bindings, name, scope, p)
+            return self._invoke(node, bindings, name, scope, p, at_ptr)
         if tag == "Call":
-            return self._call(node, bindings, name, scope, p)
+            return self._call(node, bindings, name, scope, p, at_ptr)
         return self.unknown("dynamic_expression")
 
     def _name(self, node, bindings, p):
@@ -74,7 +77,7 @@ class Sources(ViewsMixin):
                                 else "unresolved_name")
         return d
 
-    def _invoke(self, node, bindings, name, scope, p):
+    def _invoke(self, node, bindings, name, scope, p, at_ptr=None):
         method, obj = node.get("method"), node.get("obj")
         nid = obj.get("id") if isinstance(obj, dict) else None
         base = self.classify(obj, bindings)
@@ -105,7 +108,7 @@ class Sources(ViewsMixin):
             return self.unknown("getlabelobject_opaque")
         return self.unknown("undeclared_method")
 
-    def _call(self, node, bindings, name, scope, p):
+    def _call(self, node, bindings, name, scope, p, at_ptr=None):
         callee = node.get("callee") or {}
         if callee.get("node") != "Field":
             return self.unknown("dynamic_expression")
@@ -144,12 +147,13 @@ class Sources(ViewsMixin):
             return self.unknown("getlabelobject_opaque")
         if obj == "Group" and api == "FromCards":
             args = node.get("args") or []
-            inputs = [self.classify(a, bindings) for a in args]
+            inputs = [self.classify(a, bindings, at_ptr=at_ptr)
+                      for a in args]
             d = self.rec(("composite", tuple(id(x) for x in inputs)),
                          kind="composite", base=inputs, op="FromCards",
                          events={},
                          input_names=[a.get("id") if isinstance(a, dict)
                                       else None for a in args])
-            self._keep(d, name, scope, self._self_view(d, p), p)
+            self._keep(d, name, scope, self._self_view(d, p, at_ptr), p)
             return d
         return self.unknown("dynamic_expression")

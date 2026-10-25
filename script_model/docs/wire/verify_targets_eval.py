@@ -165,25 +165,29 @@ class _Replay:
             and arg.get("node") == "Name" else None
         self.src.fresh_mode, self.src.fresh_registry = True, {}
         try:
-            d = self.src.classify(arg, bindings)
+            d = self.src.classify(arg, bindings,
+                                  at_ptr=f"{self.call_ptr}/args/{self.slot}")
         finally:
             self.src.fresh_mode, self.src.fresh_registry = False, None
-        raise _Found(self.src._eval(d, nm))
+        raise _Found(self.src._eval(d, nm,
+                                    f"{self.call_ptr}/args/{self.slot}"))
 
     def _prov(self, value, bindings):
         if not isinstance(value, dict):
             return UNKNOWN_
         paired = self._pairing.get(id(value))
         scope = id(bindings)
-        d = self.src.classify(value, bindings, name=paired, scope=scope)
+        at_ptr = self.src.id2ptr.get(id(value))
+        d = self.src.classify(value, bindings, name=paired, scope=scope,
+                              at_ptr=at_ptr)
         if d is None:
             return UNKNOWN_
         if value.get("node") == "Name" \
                 and d.get("kind") not in (None, "unknown"):
             alias = self.src.rec(("alias", id(d), value.get("id")),
                                  kind="alias", base=d, op="alias",
-                                 src_name=value.get("id"), events={}, ptrs=[])
-            self.src._event(alias, paired, scope,
-                            self.src.id2ptr.get(id(value)))
+                                 src_name=value.get("id"), events={})
+            view = self.src._self_view(alias, at_ptr)
+            self.src._record(alias, paired, scope, view, at_ptr)
             return alias
         return d

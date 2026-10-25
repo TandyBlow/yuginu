@@ -66,11 +66,6 @@ class Engine(EvalMixin):
         return self.desc(("unknown", reason), fresh=fresh, kind="unknown",
                          reason=reason)
 
-    def _evlist(self, d, name):
-        if d.get("fresh"):
-            return list(d.get("ptrs") or [])
-        return [p for _s, p in d.get("events", {}).get(name, [])]
-
     def _select(self, call, ptr, name, scope, fresh):
         api = call["callee"].get("name")
         args = call.get("args") or []
@@ -87,16 +82,17 @@ class Engine(EvalMixin):
         self._event(d, name, scope, ptr)
         return d
 
-    def classify(self, node, bindings, name=None, scope=None, fresh=None):
+    def classify(self, node, bindings, name=None, scope=None, fresh=None,
+                 at_ptr=None):
         if node is None:
             return None
         tag = node.get("node")
         if tag == "Name":
             return self._name(node, bindings, fresh)
         if tag == "Invoke":
-            return self._invoke(node, bindings, name, scope, fresh)
+            return self._invoke(node, bindings, name, scope, fresh, at_ptr)
         if tag == "Call":
-            return self._call(node, bindings, name, scope, fresh)
+            return self._call(node, bindings, name, scope, fresh, at_ptr)
         return self._unknown("dynamic_expression", fresh)
 
     def _name(self, node, bindings, fresh):
@@ -118,12 +114,12 @@ class Engine(EvalMixin):
                                  else "unresolved_name", fresh)
         return d
 
-    def _invoke(self, node, bindings, name, scope, fresh):
+    def _invoke(self, node, bindings, name, scope, fresh, at_ptr=None):
         method, ptr = node.get("method"), self.ptr(node)
         obj = node.get("obj")
-        base = self.classify(obj, bindings, fresh=fresh)
+        base = self.classify(obj, bindings, fresh=fresh, at_ptr=at_ptr)
         provable = base is not None and self._eval(
-            base, obj.get("id") if isinstance(obj, dict) else None
+            base, obj.get("id") if isinstance(obj, dict) else None, at_ptr
         )["origin"] in CORE_KINDS
         if method in RECEIVER_ENGINE_METHODS:
             if not provable:
@@ -144,13 +140,14 @@ class Engine(EvalMixin):
                           kind="derived", base=base, op=method,
                           base_name=obj.get("id")
                           if isinstance(obj, dict) else None)
-            self._keep(d, name, scope, self._self_view(d, ptr), ptr)
+            self._keep(d, name, scope, self._self_view(d, ptr, at_ptr),
+                       ptr)
             return d
         if method == "GetLabelObject":
             return self._unknown("getlabelobject_opaque", fresh)
         return self._unknown("undeclared_method", fresh)
 
-    def _call(self, node, bindings, name, scope, fresh):
+    def _call(self, node, bindings, name, scope, fresh, at_ptr=None):
         callee = node.get("callee") or {}
         ptr = self.ptr(node)
         if callee.get("node") != "Field":
@@ -174,13 +171,14 @@ class Engine(EvalMixin):
         if obj == "Effect" and api == "GetLabelObject":
             return self._unknown("getlabelobject_opaque", fresh)
         if obj == "Group" and api == "FromCards":
-            inputs = [self.classify(a, bindings, fresh=fresh)
+            inputs = [self.classify(a, bindings, fresh=fresh, at_ptr=at_ptr)
                       for a in node.get("args") or []]
             names = [a.get("id") if isinstance(a, dict) else None
                      for a in node.get("args") or []]
             d = self.desc(("composite", tuple(id(x) for x in inputs)),
                           fresh=fresh, kind="composite", base=inputs,
                           input_names=names, op="FromCards")
-            self._keep(d, name, scope, self._self_view(d, ptr), ptr)
+            self._keep(d, name, scope, self._self_view(d, ptr, at_ptr),
+                       ptr)
             return d
         return self._unknown("dynamic_expression", fresh)

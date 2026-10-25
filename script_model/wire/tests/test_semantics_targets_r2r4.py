@@ -10,9 +10,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 from .semantics_fixtures import card, effect, fndef, name, step
-from .test_receiver_provenance import assign, call
+from .test_receiver_provenance import assign, call, if_step
 from .test_semantics_targets import DECK, rows_of, sel
 from .test_semantics_targets_r1r2 import MZONE, destroys, op_script
+
+
+def destroy(arg):
+    return step(call("Duel", "Destroy", arg))
 
 
 class EvidenceLifetimeTests(unittest.TestCase):
@@ -53,6 +57,30 @@ class EvidenceLifetimeTests(unittest.TestCase):
                                    "method": "GetHandler", "args": []})))
         row = destroys(doc)[0]
         self.assertEqual(row["origin"], "unknown")
+
+    def test_branch_overwrite_excludes_ancestor_witness(self):
+        # 758537a 复核样本 #19 模型：分支内 local g 覆盖外层同名值——
+        # 使用点只保内层见证（支配过滤），祖先旧绑定出局
+        doc = op_script(assign(["g"], [sel(DECK)]),
+                        if_step([assign(["g"], [sel(DECK)]),
+                                 destroy(name("g"))]))
+        row = destroys(doc)[0]
+        self.assertEqual(row["witnesses"],
+                         ["/functions/s.op/body/body/1/branches/0/body"
+                          "/body/0/values/0"])
+        self.assertEqual(row["source_locations"], ["DECK"])
+
+    def test_sibling_merge_keeps_both_witnesses(self):
+        # 真实兄弟分支汇合：双见证保留（正控制，防支配过滤误伤）
+        branch = if_step([assign(["g"], [sel(DECK)]),
+                          step(call("Duel", "Destroy", name("g")))],
+                         orelse=[assign(["g"], [sel(DECK)]),
+                                 step(call("Duel", "Destroy", name("g")))])
+        doc = op_script(branch)
+        rows = destroys(doc)
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all(len(r["witnesses"]) == 1 for r in rows))
+        self.assertNotEqual(rows[0]["witnesses"], rows[1]["witnesses"])
 
     def test_e05_overlay_group_is_engine_value(self):
         doc = op_script(assign(["g"], [sel(MZONE)]),

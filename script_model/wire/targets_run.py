@@ -65,7 +65,9 @@ def scan_function(engine, legacy, script, fname):
 
     def prov(value, bindings):
         paired = pairing.get(id(value))
-        d = engine.classify(value, bindings, name=paired, scope=id(bindings))
+        at_ptr = engine.ptr(value)
+        d = engine.classify(value, bindings, name=paired, scope=id(bindings),
+                            at_ptr=at_ptr)
         if d is None:
             return UNKNOWN
         if isinstance(value, dict) and value.get("node") == "Name" \
@@ -74,8 +76,8 @@ def scan_function(engine, legacy, script, fname):
                                 kind="alias", base=d, op="alias",
                                 src_name=value.get("id"))
             view = engine._self_view(
-                alias, engine.ptr(value))  # U04：创建时点冻结来源证明
-            engine._record(alias, paired, id(bindings), view)
+                alias, at_ptr)  # U04：创建时点冻结来源证明
+            engine._record(alias, paired, id(bindings), view, at_ptr)
             return alias
         return d
 
