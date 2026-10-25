@@ -67,6 +67,22 @@ def cmd_wire_targets(args):
     sys.exit(code)
 
 
+def cmd_wire_guards(args):
+    """S3 分支守卫（旁路产物）：semantics-guards.jsonl + coverage 摘要。
+
+    退出码：0=全卡成功；1=存在逐卡 error（产物照交）；2=闸门失败零产物。"""
+    from .wire.gate import DEFAULT_BUILD_ZIP_HASH
+    from .wire.guards_run import run_guards
+    code, reason = run_guards(args.db, args.out, args.targets, args.v6,
+                              expect_zip=args.expect_build_zip_hash
+                              or DEFAULT_BUILD_ZIP_HASH)
+    if code == 2:
+        print(f"wire-guards REFUSED: {reason}")
+        sys.exit(2)
+    print(f"wire-guards done (exit={code}) -> {args.out}")
+    sys.exit(code)
+
+
 def register_wire_parsers(sub):
     """wire 系子命令装配集中地（cli.py 只保留一行调用）。"""
     import os
@@ -106,6 +122,17 @@ def register_wire_parsers(sub):
                                                    "semantics-targets"))
     p11.add_argument("--expect-build-zip-hash", default=None)
     p11.set_defaults(fn=cli_phases.cmd_wire_targets)
+    p12 = sub.add_parser("wire-guards",
+                         help="step-2 S3 分支守卫：条件指针/极性/外罩（旁路）")
+    p12.add_argument("--db", default=db)
+    p12.add_argument("--out", default=os.path.join(wire_dir,
+                                                   "semantics-guards"))
+    p12.add_argument("--targets", default=None,
+                     help="冻结 semantics-targets.jsonl（缺省=仓库冻结件）")
+    p12.add_argument("--v6", default=None,
+                     help="冻结 export_v6/coverage.json（缺省=仓库冻结件）")
+    p12.add_argument("--expect-build-zip-hash", default=None)
+    p12.set_defaults(fn=cli_phases.cmd_wire_guards)
 
 
 def cmd_consume(args):
