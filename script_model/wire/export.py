@@ -31,14 +31,17 @@ def _gap(card_id, source_kind, path, gap_kind, site=None, function=None,
     return row
 
 
-def _export_row(row, secrets, invoke_stats=None):
+def _export_row(row, secrets, invoke_stats=None, sem=False):
     """一行 → per_card/atoms/gaps/version_ok/sites 统计/特召结构组。
-
-    解析/校验/映射/扫描全程逐卡隔离：任何异常记 error、零 atoms，
-    其余卡继续（结尾 exit 1）。"""
+    解析/校验/映射/扫描/语义装配全程逐卡隔离：任何异常记 error、零
+    atoms，其余卡继续（结尾 exit 1）；sem=True 时 invoke 计数用卡级桶，
+    成功后才并入池级。"""
     path, kind, v2_status, sha, blob = row
     errors, gaps, atoms, sites, groups = [], [], [], [], []
-    version_ok = True
+    sem_out, version_ok = None, True
+    card_invoke = ({"passed_native": 0, "blocked_unprovable": 0,
+                    "blocked_user_value": 0, "invoke_barriers_released": 0}
+                   if sem else invoke_stats)
     script, cid = None, None
     try:
         script = json.loads(blob)
@@ -82,7 +85,10 @@ def _export_row(row, secrets, invoke_stats=None):
                 snapshots = receiver_env(script, refs) \
                     if any(a.get("summon_phase") for a in atoms) else None
                 groups = annotate_protocol(script, atoms, sites, snapshots,
-                                           invoke_stats)
+                                           card_invoke)
+                if sem:
+                    from .export_sem import enrich
+                    sem_out = enrich(script, atoms, groups, path)
                 for site in uncovered:
                     gaps.append(_gap(cid, kind, path, "uncovered_wired_site",
                                      site=site["path"], function=site["fname"],
@@ -97,11 +103,12 @@ def _export_row(row, secrets, invoke_stats=None):
                 for uid in script.get("unexplained_ids") or []:
                     gaps.append(_gap(cid, kind, path, "unexplained_construct",
                                      unexplained_id=uid))
-        except Exception as exc:  # 逐卡隔离：映射/扫描崩溃不中止全池
+        except Exception as exc:  # 逐卡隔离：映射/扫描/语义崩溃不中止全池
             errors.append(sanitize(f"{type(exc).__name__}: {exc}", secrets))
             atoms.clear()
-            sites = []
-            groups = []
+            sites, groups, sem_out = [], [], None
+    if sem and not errors:  # 逐键相加（dict.update 会用本卡 0 覆盖池值）
+        for k, v in card_invoke.items(): invoke_stats[k] += v
     stats = {}
     for site in sites:
         for family, outcome in site.get("family_classifications", {}).items():
@@ -111,15 +118,17 @@ def _export_row(row, secrets, invoke_stats=None):
         gaps.append(_gap(cid, kind, path, "error", exception=message))
     card = {"card_id": cid, "source_kind": kind, "path": path,
             "v2_status": v2_status, "errors": errors}
-    return card, atoms, gaps, version_ok, stats, groups
+    return card, atoms, gaps, version_ok, stats, groups, \
+        sem_out if sem and not errors else None
 
 
 def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
-               evidence=None):
+               evidence=None, sem=False):
     """返回退出码；三件语义产物确定性地写入 out，run.json 单独。
-
     退出码：0=闸门全过且零 per-card error；1=产物已交付但存在 error 行；
-    2=闸门/版本失败策略——非零、零产物。"""
+    2=闸门/版本失败策略——非零、零产物。sem=True（v7）：语义装配失败卡
+    只提交 error 账（普通产物与池级计数均不入池），另写 guards.jsonl
+    与 coverage.semantics_summary。"""
     started = time.time()
     out = pathlib.Path(out)
     secrets = [(str(db), "<db>"), (str(out), "<out>")]
@@ -128,18 +137,29 @@ def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
     rows, meta, gate = load_rows(db, cards, expect_zip)
     if gate:
         return 2, gate if isinstance(gate, str) else gate[0]
+    sem_mod, guard_rows, summary = None, [], None
+    if sem:
+        from . import export_sem as sem_mod
+        summary = sem_mod.new_summary()
     per_card, atoms, gaps, stats, groups = [], [], [], {}, []
     invoke_stats = {"passed_native": 0, "blocked_unprovable": 0,
                     "blocked_user_value": 0, "invoke_barriers_released": 0}
     version_ok = True
     for row in rows:
-        card, row_atoms, row_gaps, vok, row_stats, row_groups = _export_row(
-            row, secrets, invoke_stats)
+        card, row_atoms, row_gaps, vok, row_stats, row_groups, sem_out = \
+            _export_row(row, secrets, invoke_stats, sem=sem)
         version_ok = version_ok and vok
+        if sem and card["errors"]:
+            row_gaps = [g for g in row_gaps if g["gap_kind"] == "error"]
+            row_atoms, row_groups, row_stats, sem_out = [], [], {}, None
+            summary["semantic_error_cards"] += 1
         per_card.append(finalize_card(card, len(row_atoms), len(row_gaps)))
         atoms.extend(row_atoms)
         gaps.extend(row_gaps)
         groups.extend(row_groups)
+        if sem_out:
+            guard_rows.extend(sem_out[0])
+            sem_mod.add_summary(summary, sem_out[1])
         for family, counts in row_stats.items():
             slot = stats.setdefault(family, {})
             for key, n in counts.items():
@@ -150,21 +170,27 @@ def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
     coverage = build_coverage(meta, per_card, atoms, gaps, evidence=evidence,
                               selected_cards=selected, site_stats=stats,
                               protocol_groups=groups, invoke_stats=invoke_stats)
+    if sem: coverage["semantics_summary"] = sem_mod.finalize_summary(summary)
     out.mkdir(parents=True, exist_ok=True)
     _dump(out / "atoms.jsonl", atoms)
     _dump(out / "gaps.jsonl", gaps)
+    if sem: _dump(out / "guards.jsonl", guard_rows)
     (out / "coverage.json").write_text(
         json.dumps(coverage, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8")
     exit_code = 0 if all(r["status"] != "error" for r in per_card) else 1
-    (out / "run.json").write_text(json.dumps({
-        "started_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "wall_seconds": round(time.time() - started, 3),
-        "db": str(db), "out": str(out), "cards": cards,
-        "expect_build_zip_hash": expect_zip, "evidence": evidence,
-        "rows": len(rows), "atoms": len(atoms), "gaps": len(gaps),
-        "exit_code": exit_code}, ensure_ascii=False, indent=1) + "\n",
-        encoding="utf-8")
+    run_row = {"started_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+               "wall_seconds": round(time.time() - started, 3),
+               "db": str(db), "out": str(out), "cards": cards,
+               "expect_build_zip_hash": expect_zip, "evidence": evidence,
+               "rows": len(rows), "atoms": len(atoms), "gaps": len(gaps),
+               "exit_code": exit_code}
+    if sem:
+        run_row.update({"schema": "v7", "sem": True,
+                        "guards": len(guard_rows)})
+    (out / "run.json").write_text(json.dumps(run_row, ensure_ascii=False,
+                                             indent=1) + "\n",
+                                  encoding="utf-8")
     return exit_code, None
 
 

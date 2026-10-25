@@ -41,6 +41,26 @@ def cmd_wire_export(args):
     sys.exit(code)
 
 
+def cmd_wire_export_v7(args):
+    """S4 v7 全池导出：v6 四件（atoms 旧字段字节前缀不变+三语义键、gaps、
+    coverage+semantics_summary、run）+ guards.jsonl 档案。
+
+    退出码同 wire-export：0/1/2 策略一致；语义装配失败卡只留 error 账。"""
+    from .wire.export import DEFAULT_BUILD_ZIP_HASH, run_export
+    cards = None if args.cards is None else [int(x) for x in
+                                             args.cards.split(",") if x]
+    expect_zip = args.expect_build_zip_hash or DEFAULT_BUILD_ZIP_HASH
+    code, reason = run_export(args.db, args.out, cards=cards,
+                              expect_zip=expect_zip,
+                              evidence=args.evidence_bindings,
+                              sem=True)
+    if code == 2:
+        print(f"wire-export-v7 REFUSED: {reason}")
+        sys.exit(2)
+    print(f"wire-export-v7 done (exit={code}) -> {args.out}")
+    sys.exit(code)
+
+
 def cmd_wire_semantics(args):
     """step-2 共享语义层（旁路产物）：semantics.jsonl + coverage 摘要。
 
@@ -109,6 +129,17 @@ def register_wire_parsers(sub):
     p9.add_argument("--evidence-bindings", default=None,
                     help="冻结 DESTROY 账本 bindings.csv（08c），供交叉核对")
     p9.set_defaults(fn=cli_phases.cmd_wire_export)
+    p9b = sub.add_parser("wire-export-v7",
+                         help="S4 v7 全池导出：atoms+三语义键/guards/摘要")
+    p9b.add_argument("--db", default=db)
+    p9b.add_argument("--out", default=os.path.join(wire_dir, "export_v7"))
+    p9b.add_argument("--cards", default=None,
+                     help="逗号分隔卡 id 子集（缺省=全池 13,221 卡+3 库）")
+    p9b.add_argument("--expect-build-zip-hash", default=None,
+                     help="预期 meta.build_zip_hash（缺省=当前生产库值）")
+    p9b.add_argument("--evidence-bindings", default=None,
+                     help="冻结 DESTROY 账本 bindings.csv（08c），供交叉核对")
+    p9b.set_defaults(fn=cli_phases.cmd_wire_export_v7)
     p10 = sub.add_parser("wire-semantics",
                          help="step-2 共享语义：归属/阶段/注册证据（旁路）")
     p10.add_argument("--db", default=db)
