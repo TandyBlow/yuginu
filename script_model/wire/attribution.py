@@ -36,12 +36,15 @@ def build_context(script):
 
 
 def _entry(entries, effect, role, mechanism, evidence):
+    """每机制保留首个完整见证：同 (effect,role) 的多条路径不拼接成
+    不存在的线性链（A01），机制并列与各自证据仍全保留。"""
     slot = entries.setdefault((effect, role),
                               {"effect_index": effect, "role": role,
                                "mechanisms": [], "evidence": []})
     if mechanism not in slot["mechanisms"]:
         slot["mechanisms"].append(mechanism)
-    slot["evidence"].extend(e for e in evidence if e not in slot["evidence"])
+        slot["evidence"].extend(e for e in evidence
+                                if e not in slot["evidence"])
 
 
 def conclude(ctx, record):
@@ -75,7 +78,8 @@ def conclude(ctx, record):
         if not entries and not [r for r in reasons
                                 if r != "chain_truncated"]:
             reasons.append(_no_entry_reason(ctx, fn))
-    ordered = [entries[k] for k in sorted(entries)]
+    ordered = [entries[k] for k in
+               sorted(entries, key=lambda k: (k[0], k[1] is None, k[1] or ""))]
     candidate_only = candidates and all(
         m == "aux_factory" for e in ordered for m in e["mechanisms"])
     if len(ordered) == 1 and not candidate_only:
@@ -109,11 +113,13 @@ def conclude(ctx, record):
 def _phase(ordered, unknown, candidate_only):
     if not ordered:
         return {"value": None, "reason": unknown[0] if unknown else "no_entry"}
-    if candidate_only:
-        return {"value": None, "reason": "slot_semantics_undeclared"}
     roles = {e["role"] for e in ordered if e["role"] is not None}
-    if not roles:
-        return {"value": None, "reason": "slot_semantics_undeclared"}
+    if candidate_only or any(e["role"] is None for e in ordered) or not roles:
+        # 存在未声明槽位候选：主阶段保持未知；已知角色仅作解释信息保留
+        out = {"value": None, "reason": "slot_semantics_undeclared"}
+        if roles:
+            out["roles"] = sorted(roles)
+        return out
     if len(roles) == 1:
         return {"value": next(iter(roles)), "reason": None}
     return {"value": None, "reason": "phase_conflict",

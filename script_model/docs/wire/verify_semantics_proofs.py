@@ -14,9 +14,9 @@
 """
 import json
 
-from verify_semantics_bindings import (assigned_names, closure_contained,
-                                       enclosing_function, reference_valid,
-                                       resolve, stmt_span)
+from verify_semantics_bindings import (assigned_names, callee_root_unshadowed,
+                                       closure_contained, enclosing_function,
+                                       reference_valid, resolve, stmt_span)
 
 SLOT_ROLES = {"SetOperation": "operation", "SetCost": "cost",
               "SetCondition": "condition", "SetTarget": "target",
@@ -107,8 +107,8 @@ def validate_entry(script, row_fn, entry, handlers):
     evidence = entry["evidence"]
     for mechanism in entry["mechanisms"]:
         if mechanism == "direct":
-            assert _justify_origin(script, row_fn, eff, role, handlers), \
-                f"direct 入口无 handler/锚关联 {row_fn} {eff}"
+            assert [eff, role] in handlers.get(row_fn, []), \
+                f"direct 须精确来自 handlers {row_fn} {eff}"
         elif mechanism == "attr_registration":
             ptr = evidence[0]
             g = enclosing_function(ptr)
@@ -172,17 +172,21 @@ def validate_lib_context(lib_script, reg, row_fn, load_card):
     assert card is not None, f"跨文件语境卡缺失 {card_path}"
     node = resolve(card, reg["ptr"])
     if reg["ptr"].endswith("/callee"):  # 普通工厂调用形态
-        host = resolve(card, reg["ptr"][: -len("/callee")])
+        host_ptr = reg["ptr"][: -len("/callee")]
+        host = resolve(card, host_ptr)
         assert isinstance(host, dict) and host.get("node") == "Call" \
             and host.get("callee") is node \
-            and ref_target(node) == reg["consumer"], \
+            and ref_target(node) == reg["consumer"] \
+            and callee_root_unshadowed(card, host_ptr), \
             f"卡侧语境失真 {card_path}"
     else:  # 函数值实参形态（卡函数传入 aux 入口）
         assert "/args/" in reg["ptr"], f"非调用语境指针 {reg['ptr']}"
-        host = resolve(card, reg["ptr"].rsplit("/args/", 1)[0])
+        host_ptr = reg["ptr"].rsplit("/args/", 1)[0]
+        host = resolve(card, host_ptr)
         callee = (host or {}).get("callee") if isinstance(host, dict) else None
         assert isinstance(host, dict) and host.get("node") == "Call" \
-            and ref_target(callee) == reg["consumer"], \
+            and ref_target(callee) == reg["consumer"] \
+            and callee_root_unshadowed(card, host_ptr), \
             f"卡侧语境失真 {card_path}"
     entry = "Auxiliary." + reg["consumer"].split(".", 1)[1]
     body = (lib_script.get("functions") or {}).get(entry, {}).get("body")

@@ -41,7 +41,7 @@ def flat_binds(block, namespace_top=False):
                 if isinstance(t, dict) and t.get("node") == "Name":
                     v = values[i] if i < len(values) else (
                         values[-1] if values else None)
-                    if _is_getid(v):
+                    if _is_getid(v) and "GetID" not in binds:
                         binds[t["id"]] = "self"
                     elif namespace_top and isinstance(v, dict) \
                             and v.get("node") == "TableLit":

@@ -12,25 +12,42 @@ class _Scanner:
     def __init__(self, keys, top, fname, edges, dynamic, namespace=False):
         self.namespace = namespace  # 顶层 TableLit=命名空间自声明
         self.keys, self.top, self.fname = keys, top, fname
-        self.binds, self.dead = dict(top), set()
-        self.edges, self.dynamic = edges, dynamic
+        self.binds, self.dead, self.edges, self.dynamic = dict(top), set(), edges, dynamic
         self._frame = set()  # 当前线性段写入名（构造出口降级用）
+
+    def _emit(self, dst, mechanism, ptr, consumer, arg_index, receiver):
+        self.edges.append(dict(src=self.fname, dst=dst, mechanism=mechanism,
+                               consumer=consumer, arg_index=arg_index,
+                               ptr=ptr, receiver=receiver))
+
+    def _resolve_callee(self, callee):
+        """callee 静态解析：可出边→dst；绑定名（形参/局部）或非
+        「裸名/名根 Field」形状不可静态解析，计入动态（图不完整）。"""
+        key, root = _field_key(callee)
+        if callee.get("node") == "Name" and callee.get("id") in self.keys \
+                and callee.get("id") not in self.binds:
+            return callee["id"]
+        if key and key in self.keys and key not in self.dead \
+                and root_state(root, self.binds, self.keys) == SELF:
+            return key
+        if callee.get("node") == "Name":
+            if callee.get("id") in self.binds:
+                self.dynamic.append(1)  # 绑定名作 callee
+        elif callee.get("node") != "Field" \
+                or (callee.get("obj") or {}).get("node") != "Name":
+            self.dynamic.append(1)
+        return None
 
     def _value(self, node, ptr, consumer, arg_index, receiver):
         key, root = _field_key(node)
         if key and key in self.keys and key not in self.dead \
                 and root_state(root, self.binds, self.keys) == SELF:
-            self.edges.append(dict(src=self.fname, dst=key,
-                                   mechanism="value_arg", consumer=consumer,
-                                   arg_index=arg_index, ptr=ptr,
-                                   receiver=receiver))
+            self._emit(key, "value_arg", ptr, consumer, arg_index, receiver)
         elif isinstance(node, dict) and node.get("node") == "Name" \
-                and node.get("id") in self.keys \
-                and node.get("id") not in self.binds:
-            self.edges.append(dict(src=self.fname, dst=node["id"],
-                                   mechanism="value_arg", consumer=consumer,
-                                   arg_index=arg_index, ptr=ptr,
-                                   receiver=receiver))
+                and node.get("id") in self.keys and node.get("id") \
+                not in self.binds:
+            self._emit(node["id"], "value_arg", ptr, consumer, arg_index,
+                      receiver)
         self.expr(node, ptr)  # 实参内嵌套调用/引用递归扫描
 
     def expr(self, node, ptr):
@@ -48,28 +65,15 @@ class _Scanner:
             return
         if tag == "Call":
             callee = node.get("callee") or {}
-            key, root = _field_key(callee)
-            if callee.get("node") == "Name" and callee.get("id") in self.keys \
-                    and callee.get("id") not in self.binds:
-                self.edges.append(dict(src=self.fname, dst=callee["id"],
-                                       mechanism="call",
-                                       consumer=callee["id"],
-                                       arg_index=None, ptr=ptr + "/callee",
-                                       receiver=None))
-            elif key and key in self.keys and key not in self.dead \
-                    and root_state(root, self.binds, self.keys) == SELF:
-                self.edges.append(dict(src=self.fname, dst=key,
-                                       mechanism="call", consumer=key,
-                                       arg_index=None, ptr=ptr + "/callee",
-                                       receiver=None))
-            elif callee.get("node") not in ("Name", "Field"):
-                self.dynamic.append(1)
+            dst = self._resolve_callee(callee)
+            if dst is not None:
+                self._emit(dst, "call", ptr + "/callee", dst, None, None)
+            self.expr(callee, ptr + "/callee")  # callee 子表达式求值
             api = _api(callee)
-            if api.startswith("aux."):  # 普通工厂调用也入账（lib pass-through）
-                self.edges.append(dict(src=self.fname, dst=api,
-                                       mechanism="aux_call", consumer=api,
-                                       arg_index=None, ptr=ptr + "/callee",
-                                       receiver=None))
+            if api.startswith("aux.") \
+                    and api.split(".", 1)[0] not in self.binds:
+                # 普通工厂调用入账（lib pass-through）；aux 根被遮蔽不入账
+                self._emit(api, "aux_call", ptr + "/callee", api, None, None)
             for i, a in enumerate(node.get("args") or []):
                 self._value(a, f"{ptr}/args/{i}", api, i, None)
         elif tag == "Invoke":
@@ -79,14 +83,15 @@ class _Scanner:
             for i, a in enumerate(node.get("args") or []):
                 self._value(a, f"{ptr}/args/{i}",
                             "invoke:" + str(node.get("method")), i, receiver)
-        for k, v in node.items():
-            if k not in ("callee", "args", "obj"):
+        skip = ("callee", "args") if tag == "Call" else \
+            ("obj", "args") if tag == "Invoke" else ()
+        for k, v in node.items():  # 其余子表达式（Field/DynIndex 的 obj 等）
+            if k not in skip:
                 self.expr(v, f"{ptr}/{escape(k)}")
 
     def _scoped(self, body_scan):
         """拷贝进入/出口保守降级：体内绑定写不按分支泄漏，但任一路径
-        写过的名字出构造后降 other（路径相关值不可证=保守丢失不误认）。
-        返回体内写入名集（供外层帧继续追踪）。"""
+        写过的名字出构造后降 other（路径相关值不可证=保守丢失不误认）。"""
         snap_binds, snap_frame = dict(self.binds), self._frame
         self._frame = set()
         body_scan()
@@ -112,8 +117,7 @@ class _Scanner:
                 merged |= self._scoped(
                     lambda: self.block(node["orelse"], ptr + "/orelse"))  # noqa
         elif tag in ("WhileStep", "RepeatStep"):
-            # 条件在体之后求值（repeat 至少晚体一轮；while 第 2+ 轮亦然，
-            # 首轮按降级保守）；_scoped 出口降级后再扫条件。
+            # 条件在体后求值（repeat 晚体一轮/while 2+ 轮）；出口降级后再扫
             def loop_body():
                 self.block(node.get("body"), ptr + "/body")
             self._scoped(loop_body)
@@ -133,10 +137,8 @@ class _Scanner:
                 self._frame.update(node.get("targets") or [])
                 self.block(node.get("body"), ptr + "/body")
             self._scoped(in_body)
-        elif tag == "DoStep":
-            # 体是真正的 Block（此前误把语句节点当 Block 枚举键，整块漏扫）
-            self._scoped(lambda: self.block(node.get("body"),
-                                            ptr + "/body"))
+        elif tag == "DoStep":  # 体是真正的 Block（当语句枚举键会整块漏扫）
+            self._scoped(lambda: self.block(node.get("body"), ptr + "/body"))
         else:
             self.block(node, ptr)
 
@@ -149,10 +151,10 @@ class _Scanner:
             if tag in ("LocalAssign", "Assign"):
                 if step.get("values") is not None:
                     self.expr(step["values"], ptr + "/values")
-                for i, t in enumerate(step.get("targets") or []):
+                for j, t in enumerate(step.get("targets") or []):
                     if isinstance(t, dict):  # 目标下标表达式求值
-                        self.expr(t.get("obj"), ptr + f"/targets/{i}/obj")
-                        self.expr(t.get("key"), ptr + f"/targets/{i}/key")
+                        self.expr(t.get("obj"), ptr + f"/targets/{j}/obj")
+                        self.expr(t.get("key"), ptr + f"/targets/{j}/key")
                 self._bind(step)
             elif tag == "LocalFuncDef":
                 self.binds[step.get("name")] = "other"  # 体不扫
@@ -166,18 +168,20 @@ class _Scanner:
 
     def _bind(self, step):
         targets, values = step.get("targets") or [], step.get("values") or []
+        pre = dict(self.binds)  # 先求值后写：地址/GetID 判定用赋值前语境
         for i, t in enumerate(targets):
             v = values[i] if i < len(values) else (
                 values[-1] if values else None)
             if isinstance(t, dict) and t.get("node") == "Name":
                 self.binds[t["id"]] = "self" if (
-                    _is_getid(v) or (self.namespace and isinstance(v, dict)
-                                     and v.get("node") == "TableLit")) else "other"
+                    _is_getid(v) and "GetID" not in pre
+                    or (self.namespace and isinstance(v, dict)
+                        and v.get("node") == "TableLit")) else "other"
                 self._frame.add(t["id"])
             else:
                 key, root = _field_key(t)
                 if key and key in self.keys \
-                        and root_state(root, self.binds, self.keys) == SELF:
+                        and root_state(root, pre, self.keys) == SELF:
                     self.dead.add(key)  # 函数字段被覆写：此后失效
 
 

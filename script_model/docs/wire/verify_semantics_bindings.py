@@ -6,6 +6,12 @@
 - reference_valid：指针处的引用按冻结规则是否真实（生产可出边）——
   闭包体内、根遮蔽/未解析、函数键覆写失效、裸名已绑定、指针不可解析、
   top_body 位置（不充当入口）均 False；
+- callee_root_unshadowed：调用位名字根未被局部绑定遮蔽（aux 命名空间
+  语境，非文本拼写）；
+- validate_row_facts：行级身份与完整性——function 须与 site 词法身份
+  一致（不可替换函数保留原 site）；no_entry 须有输入依据（fn 非
+  handler）；resolution_complete 且在支持范围内时已知 handler 入口
+  不得缺失；
 - stmt_span：指针最近语句祖先的 span（工厂锚深度核验用）。
 """
 from verify_semantics_binding_path import _PathBinding, _field_key, _nodes
@@ -86,3 +92,36 @@ def reference_valid(script, ptr):
     nid = node.get("id") if isinstance(node, dict) else None
     return node.get("node") == "Name" and nid in path.keys \
         and nid not in binds
+
+
+def callee_root_unshadowed(doc, call_ptr):
+    """调用位 callee 的名字根未被局部绑定遮蔽（跨库语境非文本拼写）。"""
+    try:
+        node = resolve(doc, call_ptr + "/callee")
+        path = _PathBinding(doc, call_ptr + "/callee")
+    except (KeyError, IndexError, ValueError, TypeError):
+        return False
+    if path.state is None:
+        return False
+    _key, root = _field_key(node)
+    root = root or (node.get("id") if isinstance(node, dict)
+                    and node.get("node") == "Name" else None)
+    return root is not None and root not in path.state["binds"]
+
+
+def validate_row_facts(script, row, handlers):
+    """行级身份与结论完整性：结论不得无输入依据（V05/V06 面）。"""
+    site = row.get("site")
+    fn = row.get("function") or None
+    if site and site.startswith("/functions/"):
+        assert enclosing_function(site) == fn, \
+            f"行函数与 site 词法身份不符 {site} {fn}"
+    if "no_entry" in (row.get("unknown_reasons") or []):
+        assert not handlers.get(fn or ""), f"no_entry 缺输入依据 {fn}"
+    if row["effect_attribution"]["resolution_complete"] and not row["lib"] \
+            and not row["closure_lexical"] and not row["chain_truncated"]:
+        covered = {(e["effect_index"], e["role"])
+                   for e in row["effect_attribution"]["entries"]}
+        missing = [tuple(hr) for hr in handlers.get(fn or "", [])
+                   if tuple(hr) not in covered]
+        assert not missing, f"已知 handler 入口缺失 {fn} {missing}"

@@ -2,10 +2,10 @@
 
 求值 (binds, dead) 于函数体内某指针位置：初值=top 终态（flat 预载 +
 位置化重放；TableLit 仅顶层=命名空间自声明）+形参遮蔽；块内先值后绑、
-后写覆盖；If 兄弟分支拷贝进入、出口按帧写入名降级（局部函数名不入帧，
-快照还原即消失）；While/Repeat 条件晚于体（降级视角）；For 变量遮蔽；
-dead（函数字段覆写）不快照、跨构造单调泄漏。仅支持 /functions/{fn}/body
-下行；top_body 指针不充当入口（与 origin 检查一致），由调用方拒绝。
+后写覆盖（地址/GetID 判定用赋值前语境）；If 兄弟分支拷贝进入、出口按
+帧写入名降级（局部函数名不入帧，快照还原即消失）；While/Repeat 条件
+晚于体（降级视角）；For 变量遮蔽；dead（函数字段覆写）不快照、跨构造
+单调泄漏。仅支持 /functions/{fn}/body 下行；top_body 指针不充当入口。
 """
 
 
@@ -33,9 +33,10 @@ def _field_key(node):
     return None, None
 
 
-def _self_value(value, namespace):
-    return _is_getid(value) or (namespace and isinstance(value, dict)
-                                and value.get("node") == "TableLit")
+def _self_value(value, namespace, binds):
+    return _is_getid(value) and "GetID" not in binds \
+        or (namespace and isinstance(value, dict)
+            and value.get("node") == "TableLit")
 
 
 def _flat_binds(body, namespace_top):
@@ -49,8 +50,8 @@ def _flat_binds(body, namespace_top):
                 if isinstance(t, dict) and t.get("node") == "Name":
                     v = vals[i] if i < len(vals) else (
                         vals[-1] if vals else None)
-                    binds[t["id"]] = "self" if _self_value(v, namespace_top) \
-                        else "other"
+                    binds[t["id"]] = "self" if _self_value(
+                        v, namespace_top, binds) else "other"
         elif tag == "LocalFuncDef":
             binds[n.get("name")] = "other"
         elif tag == "ForNumStep":
@@ -67,10 +68,10 @@ class _PathBinding:
         self.script, self.ptr = script, ptr
         self.keys = set(script.get("functions") or {})
         self.roots = {k.split(".")[0] for k in self.keys if "." in k}
-        fn = ptr.split("/")[2] if len(ptr.split("/")) > 2 else ""
-        fn = fn.replace("~1", "/").replace("~0", "~")
-        fndef = (script.get("functions") or {}).get(fn)
         segs = ptr.split("/")
+        fn = segs[2].replace("~1", "/").replace("~0", "~") \
+            if len(segs) > 2 else ""
+        fndef = (script.get("functions") or {}).get(fn)
         if fndef is None or len(segs) < 5 or segs[1] != "functions" \
                 or segs[3] != "body":
             self.state = None
@@ -138,8 +139,7 @@ class _PathBinding:
                 self._descend(branches[j].get("body"), rest[3:], st)
 
     def _scoped(self, st, run):
-        """拷贝进入/出口降级：体内绑定不按分支泄漏，任一路径写过的名出
-        构造降 other；dead 不还原（单调泄漏）。"""
+        """拷贝进入/出口降级：写过的名出构造降 other；dead 不还原。"""
         snap_binds, snap_frame = dict(st["binds"]), st["frame"]
         st["frame"] = set()
         run()
@@ -186,15 +186,15 @@ class _PathBinding:
 
     def _bind(self, s, st):
         targets, values = s.get("targets") or [], s.get("values") or []
+        pre = dict(st["binds"])  # 先求值后写：地址/GetID 判定用赋值前语境
         for i, t in enumerate(targets):
             v = values[i] if i < len(values) else (
                 values[-1] if values else None)
             if isinstance(t, dict) and t.get("node") == "Name":
                 st["binds"][t["id"]] = "self" if _self_value(
-                    v, self.namespace) else "other"
+                    v, self.namespace, pre) else "other"
                 st["frame"].add(t["id"])
             else:
                 key, root = _field_key(t)
-                if key and key in self.keys \
-                        and self.root_self(root, st["binds"]):
+                if key and key in self.keys and self.root_self(root, pre):
                     st["dead"].add(key)  # 函数字段被覆写：此后失效

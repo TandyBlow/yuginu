@@ -9,8 +9,9 @@ import json
 import pathlib
 import sqlite3
 
+from verify_semantics_bindings import validate_row_facts
 from verify_semantics_ground import CCO_ROWS, GROUND
-from verify_semantics_proofs import (handlers_of, validate_entry,
+from verify_semantics_proofs import (handlers_of, resolve, validate_entry,
                                      validate_lib_context)
 
 def sha(path):
@@ -19,14 +20,6 @@ def sha(path):
 
 def rows_of(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
-
-
-def resolve(doc, pointer):
-    node = doc
-    for token in pointer.split("/")[1:]:
-        token = token.replace("~1", "/").replace("~0", "~")
-        node = node[int(token)] if isinstance(node, list) else node[token]
-    return node
 
 
 def references_function(node, function):
@@ -83,6 +76,7 @@ def check_against_v2(rows, db_path):
         script = blobs[path]
         n_effects = len(script.get("effects") or [])
         fn = row["function"] or ""
+        validate_row_facts(script, row, handler_cache[path])
         for entry in row["effect_attribution"]["entries"]:
             assert isinstance(entry["effect_index"], int) \
                 and 0 <= entry["effect_index"] < n_effects, \
@@ -126,9 +120,11 @@ def verify(exported, repeated, atoms_v6, report_path, db_path=None):
             assert status == "unattributed" and not entries \
                 and r["unknown_reasons"]
         assert [(e["effect_index"], e["role"]) for e in entries] == \
-            sorted((e["effect_index"], e["role"]) for e in entries)
+            sorted(((e["effect_index"], e["role"]) for e in entries),
+                   key=lambda er: (er[0], er[1] is None, er[1] or ""))
         roles = {e["role"] for e in entries if e["role"] is not None}
-        if roles and len(roles) == 1:
+        if roles and len(roles) == 1 \
+                and all(e["role"] is not None for e in entries):
             assert r["phase"]["value"] == next(iter(roles))
         if r["chain_truncated"]:
             assert not r["effect_attribution"]["resolution_complete"]
