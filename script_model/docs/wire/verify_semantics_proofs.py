@@ -1,37 +1,27 @@
 """Independent attribution-proof validation: every entry justified hop by hop.
 
-零生产导入（SLOT_ROLES/CCO 常量镜像）。逐机制独立验证：
+零生产导入（绑定/闭包事实层见 verify_semantics_bindings）。逐机制：
 - direct：handlers 含 (eff, role)；
 - attr_registration：证据指针的宿主 Invoke 槽位∈SLOT_ROLES、实参引用本行
-  函数、接收者=注册方首参、注册方 handler 唯一归属该效果；
-- call_chain：证据=hops（fn→origin 序）：hops[0] 引用本行函数、相邻跳
-  target(hops[i+1])==enclosing_fn(hops[i])、origin 入口经 direct/锚定注册
-  证成——效果号在界内但无关联（5→0 篡改）即红；
-- aux_factory：宿主调用 aux.*、effects[eff].creation 与该调用节点深度
-  相等（span 仅筛选）。
-锚定注册独立重找（不 import 生产分类器）。
+  函数且绑定有效、接收者=注册方首参且未被改写、注册方 handler 唯一
+  归属该效果；
+- call_chain：证据=hops（fn→origin 序）：每跳为 Call.callee 位且该处
+  引用绑定有效（根遮蔽/闭包体内/字段覆写后即红）、hops[0] 引用本行
+  函数、相邻跳衔接、origin 入口经 direct/锚定注册证成；
+- aux_factory：宿主调用 aux.*、实参引用本行函数且绑定有效、
+  effects[eff].creation 与该调用节点深度相等（span 仅筛选）。
+锚定注册独立重找：闭包体内/接收者改写/实参绑定失效均不成锚。
 """
 import json
+
+from verify_semantics_bindings import (assigned_names, closure_contained,
+                                       enclosing_function, reference_valid,
+                                       resolve, stmt_span)
 
 SLOT_ROLES = {"SetOperation": "operation", "SetCost": "cost",
               "SetCondition": "condition", "SetTarget": "target",
               "SetValue": "value"}
 CCO = "Duel.ChangeChainOperation"
-
-
-def resolve(doc, pointer):
-    node = doc
-    for token in pointer.split("/")[1:]:
-        token = token.replace("~1", "/").replace("~0", "~")
-        node = node[int(token)] if isinstance(node, list) else node[token]
-    return node
-
-
-def enclosing_function(ptr):
-    segs = ptr.split("/")
-    if len(segs) > 2 and segs[1] == "functions":
-        return segs[2].replace("~1", "/").replace("~0", "~")
-    return None
 
 
 def ref_target(node):
@@ -77,7 +67,7 @@ def first_param(script, fn):
 
 
 def anchored_entries(script, fn, handlers=None):
-    """独立重找 fn 的锚定注册：(eff, slot_role) 列表。"""
+    """独立重找 fn 的锚定注册：(eff, slot_role, ptr) 列表。"""
     handlers = handlers if handlers is not None else handlers_of(script)
     found = []
     for fname, fndef in (script.get("functions") or {}).items():
@@ -90,10 +80,15 @@ def anchored_entries(script, fn, handlers=None):
             args = node.get("args") or []
             if not args or ref_target(args[0]) != fn:
                 continue
+            if closure_contained(script, ptr):
+                continue  # 闭包体内词法定义≠执行
             obj = node.get("obj") or {}
             if obj.get("node") != "Name" or obj.get("id") != first_param(
                     script, fname):
                 continue
+            if obj.get("id") in assigned_names(script, fname) \
+                    or not reference_valid(script, ptr + "/args/0"):
+                continue  # 接收者被改写/实参绑定失效：不成锚
             by = handlers.get(fname) or []
             if len(by) == 1:
                 found.append((by[0][0], SLOT_ROLES[node.get("method")], ptr))
@@ -120,14 +115,19 @@ def validate_entry(script, row_fn, entry, handlers):
             assert g is not None, f"注册证据不在函数体 {row_fn} {ptr}"
             node = resolve(script, ptr)
             host = resolve(script, ptr.rsplit("/args/", 1)[0])
+            recv = (host.get("obj") or {}).get("id")
             assert host.get("node") == "Invoke" \
                 and host.get("method") in SLOT_ROLES \
                 and ref_target(node) == row_fn \
-                and (host.get("obj") or {}).get("id") == first_param(script, g) \
+                and recv == first_param(script, g) \
                 and len(handlers.get(g) or []) == 1 \
                 and handlers[g][0][0] == eff \
                 and role == SLOT_ROLES[host.get("method")], \
                 f"注册证据不成锚 {row_fn} {ptr}"
+            assert recv not in assigned_names(script, g), \
+                f"注册接收者被改写 {row_fn} {ptr}"
+            assert reference_valid(script, ptr), \
+                f"注册实参绑定失效 {row_fn} {ptr}"
         elif mechanism == "call_chain":
             assert evidence, f"call_chain 缺证据 {row_fn}"
             for ptr in evidence:  # 边类型：必须是 Call 节点的 callee 位
@@ -136,6 +136,8 @@ def validate_entry(script, row_fn, entry, handlers):
                 assert isinstance(host, dict) and host.get("node") == "Call" \
                     and host.get("callee") is resolve(script, ptr), \
                     f"指针不在 Call.callee 位 {row_fn} {ptr}"
+                assert reference_valid(script, ptr), \
+                    f"调用边绑定/闭包失效 {row_fn} {ptr}"
             assert ref_target(resolve(script, evidence[0])) == row_fn, \
                 f"首跳未指向本行函数 {row_fn}"
             for prev, nxt in zip(evidence, evidence[1:]):
@@ -152,9 +154,12 @@ def validate_entry(script, row_fn, entry, handlers):
             eff_record = (script.get("effects") or [])[eff]
             assert str(api or "").startswith("aux.") \
                 and eff_record.get("span") is not None \
-                and _stmt_span(script, ptr) == eff_record.get("span") \
+                and stmt_span(script, ptr) == eff_record.get("span") \
                 and json.dumps(eff_record.get("creation"), sort_keys=True) \
                 == json.dumps(host, sort_keys=True), f"工厂锚不成 {row_fn}"
+            assert ref_target(resolve(script, ptr)) == row_fn \
+                and reference_valid(script, ptr), \
+                f"工厂实参引用/绑定失效 {row_fn} {ptr}"
         else:
             raise AssertionError(f"未知机制 {mechanism}")
 
@@ -184,15 +189,3 @@ def validate_lib_context(lib_script, reg, row_fn, load_card):
     assert body is not None, f"库入口缺失 {entry}"
     assert any(ref_target(n) == row_fn for _p, n in _walk(body)), \
         f"库侧未引用 {row_fn} @ {entry}"
-
-
-def _stmt_span(script, ptr):
-    segs = ptr.split("/")
-    for end in range(len(segs) - 1, 1, -1):
-        try:
-            node = resolve(script, "/".join(segs[:end]))
-        except (KeyError, IndexError, ValueError, TypeError):
-            continue
-        if isinstance(node, dict) and "span" in node:
-            return node.get("span")
-    return None

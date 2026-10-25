@@ -149,10 +149,10 @@ class _Scanner:
             if tag in ("LocalAssign", "Assign"):
                 if step.get("values") is not None:
                     self.expr(step["values"], ptr + "/values")
-                for t in step.get("targets") or []:  # 目标下标表达式求值
-                    if isinstance(t, dict):
-                        self.expr(t.get("obj"), ptr + "/targets/x")
-                        self.expr(t.get("key"), ptr + "/targets/x")
+                for i, t in enumerate(step.get("targets") or []):
+                    if isinstance(t, dict):  # 目标下标表达式求值
+                        self.expr(t.get("obj"), ptr + f"/targets/{i}/obj")
+                        self.expr(t.get("key"), ptr + f"/targets/{i}/key")
                 self._bind(step)
             elif tag == "LocalFuncDef":
                 self.binds[step.get("name")] = "other"  # 体不扫
