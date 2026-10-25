@@ -1,87 +1,118 @@
 # -*- coding: utf-8 -*-
-"""S2 verifier 自身负例：篡改行（origin/见证/legacy/入口/缺参）各自精确变红。"""
+"""S2 verifier 自身负例（V01-V07 面）：独立重放比对抓伪造——无关见证/
+无源引擎值/擦除区域/改函数/参数与入口伪造/伪造派生；真实行与诚实
+unknown 放行。"""
+import copy
+import json
+import sqlite3
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from .semantics_fixtures import card, effect, fndef, name, step
 from .test_receiver_provenance import assign, call
-from .test_semantics_targets import rows_of, sel
+from .test_semantics_targets import DECK, rows_of, sel
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "docs" / "wire"))
 from verify_semantics_targets import check_legacy, check_row  # noqa: E402
 
-DECK = {"node": "ConstRef", "name": "LOCATION_DECK"}
+
+def checked(script, row):
+    try:
+        check_row(script, row, {}, {"function": row["function"]})
+        return True
+    except AssertionError:
+        return False
 
 
-def script_and_rows():
-    script = card({"s.op": fndef(
-        assign(["g"], [sel(DECK)]),
-        step(call("Duel", "Destroy", name("g"))),
-        step(call("Duel", "SendtoHand", name("g"))), params=("e", "tp"))},
-        effects=[effect({"operation": "fn/s.op"})])
-    recs = {r["atom_type"]: r for r in rows_of(script)}
-    return script, recs
-
-
-class VerifyRowNegativeTests(unittest.TestCase):
+class VerifyRowTests(unittest.TestCase):
     def setUp(self):
-        self.script, self.recs = script_and_rows()
-        self.destroy = self.recs["DESTROY"]["_row"]
+        self.normal = card({"s.op": fndef(
+            assign(["g"], [sel(DECK)]),
+            step(call("Duel", "Destroy", name("g"))), params=("e", "tp"))},
+            effects=[effect({"operation": "fn/s.op"})])
+        self.unknown_doc = card({"s.op": fndef(
+            step(call("Duel", "Destroy", name("cfg"))), params=("e", "tp"))},
+            effects=[effect({"operation": "fn/s.op"})])
+        recs = {r["atom_type"]: r["_row"] for r in rows_of(self.normal)}
+        self.genuine = recs["DESTROY"]
+        unk = [r["_row"] for r in rows_of(self.unknown_doc)
+               if r["atom_type"] == "DESTROY"]
+        self.genuine_unknown = unk[0]
 
-    def test_genuine_rows_pass(self):
-        for atom in ("DESTROY", "SEARCH", "SEND_TO_HAND"):
-            check_row(self.script, self.recs[atom]["_row"], {})
+    def test_controls_genuine_rows_accepted(self):
+        self.assertTrue(checked(self.normal, self.genuine))
+        self.assertTrue(checked(self.unknown_doc, self.genuine_unknown))
 
-    def test_foreign_witness_api_rejected(self):
-        row = dict(self.destroy)
-        row["witnesses"] = ["/functions/s.op/body/body/2/expr"]
-        with self.assertRaises(AssertionError):
-            check_row(self.script, row, {})
+    def test_v01_unrelated_selector_rejected(self):
+        forged = copy.deepcopy(self.genuine_unknown)
+        forged.update(origin="select", unknown_reason=None,
+                      source_locations=["DECK"],
+                      witnesses=["/functions/s.op/body/body/0/values/0"])
+        self.assertFalse(checked(self.unknown_doc, forged))
 
-    def test_locations_beyond_witness_regions_rejected(self):
-        row = dict(self.destroy, source_locations=["HAND"])
-        with self.assertRaises(AssertionError):
-            check_row(self.script, row, {})
+    def test_v02_engine_without_source_rejected(self):
+        forged = copy.deepcopy(self.genuine_unknown)
+        forged.update(origin="engine_value", unknown_reason=None,
+                      engine_api="GetFirstTarget", witnesses=[])
+        self.assertFalse(checked(self.unknown_doc, forged))
 
-    def test_broken_pointer_rejected(self):
-        row = dict(self.destroy, target_ptr="/functions/s.op/body/body/9/x")
-        with self.assertRaises(AssertionError):
-            check_row(self.script, row, {})
+    def test_v03_erased_known_locations_rejected(self):
+        forged = copy.deepcopy(self.genuine)
+        forged["source_locations"] = []
+        self.assertFalse(checked(self.normal, forged))
 
-    def test_wrong_slot_pointer_rejected(self):
-        ptr = self.destroy["target_ptr"].replace("/args/0", "/args/1")
-        row = dict(self.destroy, target_ptr=ptr)
-        with self.assertRaises(AssertionError):
-            check_row(self.script, row, {})
+    def test_v04_function_identity_rejected(self):
+        forged = copy.deepcopy(self.genuine)
+        forged["function"] = "FORGED_FUNCTION"
+        self.assertFalse(checked(self.normal, forged))
 
-    def test_unknown_row_without_reason_rejected(self):
-        row = dict(self.destroy, origin="unknown", unknown_reason=None)
-        with self.assertRaises(AssertionError):
-            check_row(self.script, row, {})
+    def test_v05_parameter_and_entry_forgery_rejected(self):
+        doc = card({"s.destroy": fndef(
+            step(call("Duel", "Destroy", name("tc"))), params=("e", "tc"))},
+            effects=[effect({"operation": "fn/s.destroy"})])
+        genuine = [r["_row"] for r in rows_of(doc)
+                   if r["atom_type"] == "DESTROY"][0]
+        forged = copy.deepcopy(genuine)
+        forged["param_index"] = -1
+        forged["entry"] = [[999999, "operation", "direct", None]]
+        self.assertFalse(checked(doc, forged))
 
-    def test_missing_argument_needs_short_args(self):
-        row = dict(self.destroy, unknown_reason="missing_argument")
-        with self.assertRaises(AssertionError):
-            check_row(self.script, row, {})
+    def test_v06_forged_derivation_rejected(self):
+        forged = copy.deepcopy(self.genuine)
+        forged["derivations"] = [{"op": "FORGED_OPERATION",
+                                  "ptrs": [forged["target_ptr"]]}]
+        self.assertFalse(checked(self.normal, forged))
 
-    def test_not_applicable_row_shape(self):
-        draw = dict(self.destroy, atom_type="DRAW", applicable=False,
-                    origin=None, unknown_reason="not_applicable")
-        check_row(self.script, draw, {})  # 形状合法即过
+    def test_v06b_real_node_as_operation_evidence_rejected(self):
+        # 合法节点≠合法来源：真选卡指针充当派生证据同样与重算不符
+        forged = copy.deepcopy(self.genuine)
+        forged["derivations"] = [{"op": "Filter",
+                                  "ptrs": [forged["witnesses"][0]]}]
+        self.assertFalse(checked(self.normal, forged))
 
 
 class VerifyLegacyTests(unittest.TestCase):
     def test_legacy_mismatch_rejected(self):
-        _script, recs = script_and_rows()
+        doc = self.normal = card({"s.op": fndef(
+            assign(["g"], [sel(DECK)]),
+            step(call("Duel", "SendtoHand", name("g"))), params=("e", "tp"))},
+            effects=[effect({"operation": "fn/s.op"})])
+        recs = {r["atom_type"]: r["_row"] for r in rows_of(doc)}
         frozen = {("script/c1.lua", recs["SEARCH"]["site"], "SEARCH"): {
             "linkage": "unresolved", "source_locations": [], "via": "g"}}
         with self.assertRaises(AssertionError):
-            check_legacy([recs["SEARCH"]["_row"]], frozen)
+            check_legacy([recs["SEARCH"]], frozen)
 
     def test_legacy_equal_passes(self):
-        _script, recs = script_and_rows()
-        row = recs["SEARCH"]["_row"]
+        doc = card({"s.op": fndef(
+            assign(["g"], [sel(DECK)]),
+            step(call("Duel", "SendtoHand", name("g"))), params=("e", "tp"))},
+            effects=[effect({"operation": "fn/s.op"})])
+        recs = {r["atom_type"]: r["_row"] for r in rows_of(doc)}
+        row = recs["SEARCH"]
         frozen = {("script/c1.lua", recs["SEARCH"]["site"], "SEARCH"):
                   dict(row["legacy_search"])}
         self.assertEqual(check_legacy([row], frozen), 1)

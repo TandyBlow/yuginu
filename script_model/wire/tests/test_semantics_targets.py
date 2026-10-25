@@ -8,11 +8,15 @@ from .test_receiver_provenance import assign, call, field, if_step
 from script_model.wire.attribution import build_context
 from script_model.wire.legacy_search import LegacySearch
 from script_model.wire.semantics import _records
+from script_model.wire.summon_structure import nodes
 from script_model.wire.targets import Engine
+from script_model.wire.targets_gates import Gates
 from script_model.wire.targets_run import _row, scan_function
+from script_model.wire.walk import escape
 
 LIT0 = {"node": "Lit", "value": 0}
 LIT1 = {"node": "Lit", "value": 1}
+DECK = {"node": "ConstRef", "name": "LOCATION_DECK"}
 
 
 def sel(region):
@@ -22,11 +26,16 @@ def sel(region):
 
 def rows_of(script):
     ctx = build_context(script)
-    engine = Engine(script, ctx["entries_of"])
-    legacy = LegacySearch()
-    for fn in script["functions"]:
+    id2ptr = {id(n): p for p, n in nodes(script, "")}
+    engines, legacy = {}, LegacySearch()
+    for fn, fndef in (script.get("functions") or {}).items():
+        engine = Engine(fn, list(fndef.get("params") or []),
+                        ctx["entries_of"], id2ptr,
+                        Gates(fndef.get("body"),
+                              f"/functions/{escape(fn)}/body"))
         scan_function(engine, legacy, script, fn)
-    return [dict(r, **{"_row": _row(script, r, engine, legacy)})
+        engines[fn] = engine
+    return [dict(r, **{"_row": _row(script, r, engines, legacy)})
             for r in _records(script)]
 
 

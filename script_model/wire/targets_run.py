@@ -2,11 +2,12 @@
 """wire.targets_run — S2 驱动：semantics-targets.jsonl + coverage（旁路）。
 
 行身份与 S1 相同 (path, site, atom_type)，覆盖全部 23,162 记录键；八个
-适用族按族槽分类（origin 与 derivations 分离）；DRAW/LP_DAMAGE/
-LP_RECOVER/SPECIAL_SUMMON_COMPLETE 记 not_applicable（不计 unknown）；
-适用族缺参记 unknown(missing_argument)。逐卡隔离，失败卡零行入 errors
-结尾 exit 1；确定性：行按主键稳定排序、摘要无时间字段。SEARCH 行随带
-legacy_search 复算三元组，与冻结 atoms 的一致由独立 verifier 硬闸。
+适用族按族槽分类；DRAW/LP_DAMAGE/LP_RECOVER/SPECIAL_SUMMON_COMPLETE 记
+not_applicable（不计 unknown）；缺参记 unknown(missing_argument)。
+R1 闸门：每函数 Engine+Gates（循环变量/循环重绑/闭包参数·捕获写），
+Duel 命名空间遮蔽在分类器内判定。R2 证据：Engine 每函数、事件按绑定名
+记账、使用点快照（scan_function 内 prov 配对绑定名）。R4 原子化：单卡
+行先完整构建、成功后才入总表——失败卡零行，其他卡继续。
 """
 import collections
 import json
@@ -17,14 +18,37 @@ from .chains import resolve
 from .gate import DEFAULT_BUILD_ZIP_HASH, load_rows, sanitize
 from .legacy_search import LegacySearch
 from .semantics import _records
-from .targets import Engine, FAMILY_APIS, FAMILY_TARGET_SLOTS
+from .targets import ENGINE_VALUE_APIS, Engine, FAMILY_APIS, \
+    FAMILY_TARGET_SLOTS
+from .summon_structure import nodes
+from .targets_gates import Gates
 from .treewalk import duel_calls
 from .walk import UNKNOWN, visit as _visit
+from .walk import escape
+
+
+def _pair_names(node, out):
+    """静态配对：RHS 节点 id → Name 目标名（与 walk 配对同口径）。"""
+    if isinstance(node, dict):
+        if node.get("node") in ("LocalAssign", "Assign"):
+            vals = node.get("values") or []
+            for i, t in enumerate(node.get("targets") or []):
+                if isinstance(t, dict) and t.get("node") == "Name" \
+                        and i < len(vals) and isinstance(vals[i], dict):
+                    out[id(vals[i])] = t["id"]
+        for v in node.values():
+            _pair_names(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _pair_names(v, out)
 
 
 def scan_function(engine, legacy, script, fname):
-    """walk.visit 驱动单函数：目标族实参分类（live bindings）+ legacy 复算。
-    遍历与 map._walk_calls 同形（含闭包内嵌调用——与冻结 ⑤ 口径一致）。"""
+    """walk.visit 驱动单函数：目标族实参使用点求值 + legacy 复算。"""
+    fndef = (script.get("functions") or {})[fname]
+    body = fndef.get("body")
+    pairing = {}
+    _pair_names(body, pairing)
 
     def cb(expr, span, bindings):
         found = []
@@ -36,63 +60,61 @@ def scan_function(engine, legacy, script, fname):
             slot = FAMILY_TARGET_SLOTS[fam]
             args = node.get("args") or []
             arg = args[slot] if slot < len(args) else None
-            engine.targets[id(node)] = {
-                "family": fam, "arg": arg,
-                "arg_ptr": engine.ptr(arg) if arg is not None else None,
-                "desc": engine.classify(arg, bindings, fname)
-                if arg is not None else None}
+            engine.targets[id(node)] = {"missing": True} if arg is None \
+                else engine.use(arg, bindings)
 
     def prov(value, bindings):
-        d = engine.classify(value, bindings, fname)
+        paired = pairing.get(id(value))
+        d = engine.classify(value, bindings, name=paired, scope=id(bindings))
         if d is None:
             return UNKNOWN
-        if value.get("node") == "Name" and d.get("kind") != "unknown":
-            return engine.desc(("alias", id(d), value.get("id")),
-                               kind="alias", base=d, op="alias",
-                               name=value.get("id"),
-                               ptrs=[engine.ptr(value)])
+        if isinstance(value, dict) and value.get("node") == "Name" \
+                and d.get("kind") not in (None, "unknown"):
+            alias = engine.desc(("alias", id(d), value.get("id")),
+                                kind="alias", base=d, op="alias",
+                                src_name=value.get("id"), ptrs=[])
+            engine._event(alias, paired, id(bindings), engine.ptr(value))
+            return alias
         return d
 
-    _visit((script.get("functions") or {})[fname].get("body"), {}, cb, prov)
+    _visit(body, {}, cb, prov)
     legacy.scan(script, fname)
 
 
-def _row(script, record, engine, legacy):
+def _row(script, record, engines, legacy):
     site, atom = record.get("site"), record["atom_type"]
     base = {"path": record.get("path"), "site": site, "atom_type": atom,
             "function": record.get("function")}
     if atom not in FAMILY_TARGET_SLOTS:
         return {**base, "applicable": False, "origin": None,
                 "unknown_reason": "not_applicable"}
-    info = engine.targets.get(id(resolve(script, site))) if site else None
+    engine = engines[record["function"]]
+    node = resolve(script, site)
+    info = engine.targets.get(id(node))
     if info is None:
         return {**base, "applicable": True, "origin": "unknown",
                 "unknown_reason": "unclassified_call"}
-    if info["desc"] is None:
+    if info.get("missing"):
         return {**base, "applicable": True, "origin": "unknown",
-                "unknown_reason": "missing_argument",
-                "target_ptr": info["arg_ptr"]}
-    origin, reason, locs, derivations, core = engine.unwrap(info["desc"])
-    row = {**base, "applicable": True, "origin": origin,
-           "unknown_reason": reason, "target_ptr": info["arg_ptr"],
-           "derivations": derivations}
-    if origin == "select":
-        row["source_locations"] = locs
-        row["witnesses"] = list(core.get("witnesses") or [])
-    if origin == "handler_param":
+                "unknown_reason": "missing_argument", "target_ptr": None}
+    row = {**base, "applicable": True, "origin": info["origin"],
+           "unknown_reason": info["reason"],
+           "target_ptr": f"{site}/args/{FAMILY_TARGET_SLOTS[atom]}",
+           "derivations": info["derivations"]}
+    if info["origin"] == "select":
+        row["source_locations"] = info["locations"]
+        row["witnesses"] = info["witnesses"]
+    if info["origin"] == "handler_param":
+        row["param_index"] = info["param_index"]
         row["entry"] = [list(e) for e in
-                        (engine.entries.get(core["function"]) or [])]
-        row["param_index"] = core["param_index"]
-    if origin == "engine_value":
-        row["engine_api"] = core.get("api")
-        if core.get("ptrs"):
-            row["witnesses"] = list(core["ptrs"])
-        if core.get("receiver") is not None:
-            r_origin, r_reason, _l, _d, _c = engine.unwrap(core["receiver"])
-            row["receiver"] = {"origin": r_origin,
-                               "unknown_reason": r_reason}
+                        (engine.entries.get(info["function"]) or [])]
+    if info["origin"] == "engine_value":
+        row["engine_api"] = info["engine_api"]
+        row["witnesses"] = info["witnesses"]
+        if info.get("receiver") is not None:
+            row["receiver"] = info["receiver"]
     if atom == "SEARCH":
-        triple = legacy.out.get(id(resolve(script, site)))
+        triple = legacy.out.get(id(node))
         row["legacy_search"] = None if triple is None else {
             "linkage": triple[0], "source_locations": triple[1],
             "via": triple[2]}
@@ -108,7 +130,7 @@ def _summary(rows, errors, total):
                                  for r in applicable)
     search = [r for r in rows if r["atom_type"] == "SEARCH"]
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "rows": len(rows), "input_rows": total,
         "key_check": {"records": len(rows),
                       "unique_path_site_atom": len(
@@ -139,12 +161,17 @@ def run_targets(db, out, expect_zip=DEFAULT_BUILD_ZIP_HASH):
                 raise ValueError("script_not_object")
             records = _records(script)
             ctx = build_context(script)
-            engine = Engine(script, ctx["entries_of"])
-            legacy = LegacySearch()
-            for fname in (script.get("functions") or {}):
+            id2ptr = {id(n): p for p, n in nodes(script, "")}
+            engines, legacy = {}, LegacySearch()
+            for fname, fndef in (script.get("functions") or {}).items():
+                engine = Engine(fname, list(fndef.get("params") or []),
+                                ctx["entries_of"], id2ptr,
+                                Gates(fndef.get("body"),
+                                      f"/functions/{escape(fname)}/body"))
                 scan_function(engine, legacy, script, fname)
-            out_rows.extend(_row(script, r, engine, legacy)
-                            for r in records)
+                engines[fname] = engine
+            card_rows = [_row(script, r, engines, legacy) for r in records]
+            out_rows.extend(card_rows)  # R4：整卡构建成功后才入总表
         except Exception as exc:  # 逐卡隔离：失败卡零行继续，结尾 exit 1
             errors.append({"path": path,
                            "error": sanitize(f"{type(exc).__name__}: {exc}",

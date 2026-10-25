@@ -25,6 +25,21 @@ class BindingTimingTests(unittest.TestCase):
                          [["DECK"], ["HAND"]])
         self.assertEqual(len(destroys[1]["witnesses"]), 1)  # 旧见证不残留
 
+    def test_same_region_rebind_replaces_scope_events(self):
+        # 同名重绑且区域相同（同一描述符）：后用只见后一次绑定
+        script = card({"s.op": fndef(
+            assign(["g"], [sel(DECK)]),
+            step(call("Duel", "Destroy", name("g"))),
+            assign(["g"], [sel(DECK)]),
+            step(call("Duel", "Destroy", name("g"))), params=("e", "tp"))},
+            effects=[effect({"operation": "fn/s.op"})])
+        destroys = [r["_row"] for r in rows_of(script)
+                    if r["atom_type"] == "DESTROY"]
+        self.assertEqual(destroys[0]["witnesses"],
+                         ["/functions/s.op/body/body/0/values/0"])
+        self.assertEqual(destroys[1]["witnesses"],
+                         ["/functions/s.op/body/body/2/values/0"])
+
     def test_loop_first_bound_name_absent_after_loop(self):
         # walk 冻结语义：循环体内首绑名不入外层——循环后该名不存在
         loop = {"node": "WhileStep", "cond": name("c"),
