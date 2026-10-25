@@ -106,6 +106,11 @@ def run_guards(db, out, targets_path=None, v6_path=None,
         return 2, f"frozen_input_invalid: {type(exc).__name__}: {exc}"
     secrets = [(str(db), "<db>")]
     out_rows, errors = [], []
+    db_paths = {r[0] for r in rows}
+    absent = sorted({p for p in list(evidence) + list(regions)
+                     if p not in db_paths})
+    if absent:  # 冻结请求 path 必须全部可消费，缺卡拒绝（不得静默成功）
+        return 2, f"request_paths_missing_from_db: {absent[:5]}"
     for path, kind, status, sha, blob in rows:
         try:
             script = json.loads(blob)
@@ -114,9 +119,10 @@ def run_guards(db, out, targets_path=None, v6_path=None,
             records = _records(script)
             ptr_fams = collect(records, evidence.get(path, ()),
                                regions.get(path, ()))
-            out_rows.extend({"path": path, "ptr": ptr, "families": fams,
-                             "guards": chain(script, ptr)}
-                            for ptr, fams in sorted(ptr_fams.items()))
+            card_rows = [{"path": path, "ptr": ptr, "families": fams,
+                          "guards": chain(script, ptr)}
+                         for ptr, fams in sorted(ptr_fams.items())]
+            out_rows.extend(card_rows)  # R4：整卡构建成功后才入总表
         except Exception as exc:  # 逐卡隔离：失败卡零行继续，结尾 exit 1
             errors.append({"path": path,
                            "error": sanitize(f"{type(exc).__name__}: {exc}",
