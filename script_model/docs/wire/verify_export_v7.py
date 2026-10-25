@@ -60,8 +60,8 @@ def _retally(atoms, guard_rows):
         if a["atom_type"] == "SEARCH":
             s2["legacy_search"]["rows"] += 1
             link = (t.get("legacy_search") or {}).get("linkage")
-            if link:
-                s2["legacy_search"][link] += 1
+            s2["legacy_search"]["confirmed" if link == "confirmed"
+                else "unresolved"] += 1
     s3 = {"rows": len(guard_rows), "families": c(), "guard_kinds": c(),
           "closure_crossings": 0}
     for g in guard_rows:
@@ -84,8 +84,11 @@ def verify(art, repeat, v6, s1p, s2p, s3p, report):
     atoms, s1_idx, s2_idx, s3_idx = [], {}, {}, {}
     s1_rows = [json.loads(l) for l in _lines(s1p)]
     s2_rows = [json.loads(l) for l in _lines(s2p)]
+    assert len(s1_rows) == 23162 and len(s2_rows) == 23162, "S1/S2 行数"
     for r in s1_rows:
-        s1_idx[(r["path"], r["site"], r["atom_type"])] = r
+        key = (r["path"], r["site"], r["atom_type"])
+        assert key not in s1_idx, f"S1 重复身份行 {key}"
+        s1_idx[key] = r
     for r in s2_rows:
         key = (r["path"], r["site"], r["atom_type"])
         assert key not in s2_idx, f"S2 重复键 {key}"
@@ -132,6 +135,11 @@ def verify(art, repeat, v6, s1p, s2p, s3p, report):
         assert cov7[k] == v, f"coverage 旧键变化 {k}"
     want = _retally(atoms, guard_rows)
     got = cov7["semantics_summary"]
+    assert set(got) == {"schema_version", "rows", "semantic_error_cards",
+                        "scope_notes", "s1", "s2", "s3"}, "摘要键集"
+    assert got["schema_version"] == 1, "摘要 schema_version"
+    assert isinstance(got["scope_notes"], dict) and set(got["scope_notes"]) \
+        == {"semantics", "targets", "guards", "legacy"}, "scope_notes 键集"
     assert got["rows"] == 23162 and got["semantic_error_cards"] == 0
     assert got["s1"] == want["s1"] and got["s2"] == want["s2"] \
         and got["s3"] == want["s3"], "摘要重算不符"
@@ -146,6 +154,15 @@ def verify(art, repeat, v6, s1p, s2p, s3p, report):
               "guards", "expect_build_zip_hash", "evidence", "cards")
     assert {k: run[k] for k in stable} == {k: run2[k] for k in stable}
     assert (run["schema"], run["sem"], run["guards"]) == ("v7", True, 38887)
+    run6 = json.loads((v6 / "run.json").read_text(encoding="utf-8"))
+    assert run["rows"] == 13224 and run["atoms"] == 23162 \
+        and run["gaps"] == run6["gaps"], "run 行数事实"
+    assert run["exit_code"] == 0, "零错误全池验收的退出码"
+    assert run["evidence"] == run6["evidence"] \
+        and run["expect_build_zip_hash"] == run6["expect_build_zip_hash"], \
+        "v6 同参数验收"
+    assert all(r["status"] != "error" for r in cov7["per_card"]), \
+        "per_card 零错误"
     result = {"rows": len(atoms), "guards_rows": len(guard_rows),
               "s1_by_status": want["s1"]["by_status"],
               "s2_by_origin": want["s2"]["by_origin"],

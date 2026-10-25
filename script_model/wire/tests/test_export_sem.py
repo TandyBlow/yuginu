@@ -64,6 +64,8 @@ class EnrichTests(unittest.TestCase):
         enrich(script, atoms, groups, script["source"]["path"])
         by = {a["atom_type"]: a for a in atoms}
         d = by["DESTROY"]
+        for k in ("semantics", "targets", "guards"):  # 契约断言（非访问）
+            self.assertIn(k, d)
         self.assertEqual(d["targets"]["origin"], "handler_param")
         self.assertEqual(d["semantics"]["effect_attribution"]["status"],
                          "attributed")
@@ -83,9 +85,14 @@ class EnrichTests(unittest.TestCase):
                                      "name": "REASON_EFFECT"})))
         atoms, groups = _prep(script)
         path = script["source"]["path"]
-        enrich(script, atoms, groups, path)
+        try:
+            enrich(script, atoms, groups, path)
+        except ValueError as exc:  # 同 site 双族必须分别保留（S02 判据）
+            self.fail(f"同 site 不同 atom_type 不得整卡拒绝: {exc}")
         self.assertEqual(len(atoms), 2)
         self.assertEqual(atoms[0]["site"], atoms[1]["site"])
+        self.assertNotEqual(atoms[0]["targets"], atoms[1]["targets"],
+                            "同 site 双族必须各自联表（禁止 site 级共享）")
         self.assertEqual({a["atom_type"] for a in atoms},
                          {"SEARCH", "SEND_TO_HAND"})
         self.assertEqual(atoms[0]["guards"], atoms[1]["guards"])

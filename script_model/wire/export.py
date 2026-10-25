@@ -33,9 +33,8 @@ def _gap(card_id, source_kind, path, gap_kind, site=None, function=None,
 
 def _export_row(row, secrets, invoke_stats=None, sem=False):
     """一行 → per_card/atoms/gaps/version_ok/sites 统计/特召结构组。
-    解析/校验/映射/扫描/语义装配全程逐卡隔离：任何异常记 error、零
-    atoms，其余卡继续（结尾 exit 1）；sem=True 时 invoke 计数用卡级桶，
-    成功后才并入池级。"""
+    解析/校验/映射/扫描/语义装配全程逐卡隔离：异常记 error、零 atoms，
+    其余卡继续（结尾 exit 1）；sem=True 时 invoke 用卡级桶成功才并入。"""
     path, kind, v2_status, sha, blob = row
     errors, gaps, atoms, sites, groups = [], [], [], [], []
     sem_out, version_ok = None, True
@@ -106,7 +105,8 @@ def _export_row(row, secrets, invoke_stats=None, sem=False):
         except Exception as exc:  # 逐卡隔离：映射/扫描/语义崩溃不中止全池
             errors.append(sanitize(f"{type(exc).__name__}: {exc}", secrets))
             atoms.clear()
-            sites, groups, sem_out = [], [], None
+            sites, groups = [], []
+            sem_out = "failed" if sem else None  # 语义装配失败哨兵
     if sem and not errors:  # 逐键相加（dict.update 会用本卡 0 覆盖池值）
         for k, v in card_invoke.items(): invoke_stats[k] += v
     stats = {}
@@ -119,16 +119,15 @@ def _export_row(row, secrets, invoke_stats=None, sem=False):
     card = {"card_id": cid, "source_kind": kind, "path": path,
             "v2_status": v2_status, "errors": errors}
     return card, atoms, gaps, version_ok, stats, groups, \
-        sem_out if sem and not errors else None
+        sem_out if sem else None
 
 
 def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
                evidence=None, sem=False):
     """返回退出码；三件语义产物确定性地写入 out，run.json 单独。
-    退出码：0=闸门全过且零 per-card error；1=产物已交付但存在 error 行；
+    退出码：0=闸门全过且零 per-card error；1=已交付但有 error 行；
     2=闸门/版本失败策略——非零、零产物。sem=True（v7）：语义装配失败卡
-    只提交 error 账（普通产物与池级计数均不入池），另写 guards.jsonl
-    与 coverage.semantics_summary。"""
+    只提交 error 账（普通产物与池级计数不入池），另写 guards 与摘要。"""
     started = time.time()
     out = pathlib.Path(out)
     secrets = [(str(db), "<db>"), (str(out), "<out>")]
@@ -151,13 +150,14 @@ def run_export(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
         version_ok = version_ok and vok
         if sem and card["errors"]:
             row_gaps = [g for g in row_gaps if g["gap_kind"] == "error"]
-            row_atoms, row_groups, row_stats, sem_out = [], [], {}, None
-            summary["semantic_error_cards"] += 1
+            row_atoms, row_groups, row_stats = [], [], {}
+            summary["semantic_error_cards"] += sem_out == "failed"
+            sem_out = None
         per_card.append(finalize_card(card, len(row_atoms), len(row_gaps)))
         atoms.extend(row_atoms)
         gaps.extend(row_gaps)
         groups.extend(row_groups)
-        if sem_out:
+        if sem_out and sem_out != "failed":
             guard_rows.extend(sem_out[0])
             sem_mod.add_summary(summary, sem_out[1])
         for family, counts in row_stats.items():

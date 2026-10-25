@@ -108,8 +108,10 @@ def _tally(atoms, guard_rows):
         if a["atom_type"] == "SEARCH":
             s2["legacy_search"]["rows"] += 1
             link = (t.get("legacy_search") or {}).get("linkage")
-            if link:
-                s2["legacy_search"][link] += 1
+            # 缺参早返行无 legacy_search（合法保守记录）：计入 unresolved，
+            # rows 恒等于 confirmed+unresolved
+            s2["legacy_search"]["confirmed" if link == "confirmed"
+                else "unresolved"] += 1
     s3 = {"rows": len(guard_rows), "families": c(), "guard_kinds": c(),
           "closure_crossings": 0}
     for g in guard_rows:

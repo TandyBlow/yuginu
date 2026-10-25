@@ -27,8 +27,7 @@ class DriverTests(unittest.TestCase):
         p = os.path.join(self.out, name)
         if not os.path.exists(p):
             return None
-        with open(p, encoding="utf-8") as f:
-            return json.load(f) if name.endswith(".json") else \
+        with open(p, encoding="utf-8") as f:            return json.load(f) if name.endswith(".json") else \
                 [json.loads(line) for line in f]
 
     def test_sem_false_path_unchanged(self):
@@ -104,6 +103,69 @@ class DriverTests(unittest.TestCase):
         self.assertEqual(sm["s1"]["by_status"],
                          {"attributed": 1, "unattributed": 1})
         self.assertEqual(sm["semantic_error_cards"], 0)
+
+    def test_missing_argument_search_ledger_closed(self):
+        """缺参 SendtoHand：合法保守行，SEARCH 计 unresolved 分账闭合。"""
+        sh_empty = _duel("SendtoHand")
+        sh_ok = _duel("SendtoHand", TP,
+                      {"node": "ConstRef", "name": "REASON_EFFECT"})
+        card = _card(11, functions={"c11.op": _fn(_step(sh_empty),
+                                                  _step(sh_ok),
+                                                  params=("tp",))},
+                     effects=[{"handlers":
+                               {"operation": "fn/c11.op"}}])
+        self.assertEqual(self._run([card], sem=True), (0, None))
+        leg = self._json("coverage.json")["semantics_summary"]["s2"][
+            "legacy_search"]
+        self.assertEqual(leg["rows"], 2)
+        self.assertEqual(leg["rows"], leg["confirmed"] + leg["unresolved"])
+        self.assertGreaterEqual(leg["unresolved"], 1)
+
+    def test_pre_enrich_error_not_semantic(self):
+        """source_sha_mismatch 在 enrich 前失败：不计 semantic_error_cards。"""
+        good = _op(12, _step(_duel("Destroy", TP)))
+        bad = _op(13, _step(_duel("Destroy", TP)))
+        rows = [(s["source"]["path"], "card", "complete",
+                 "a" * 64 if s is good else "b" * 64, json.dumps(s))
+                for s in (good, bad)]
+        _make_db(self.db, rows)
+        from ..export import DEFAULT_BUILD_ZIP_HASH, run_export
+        code, _ = run_export(self.db, self.out,
+                             expect_zip=DEFAULT_BUILD_ZIP_HASH, sem=True)
+        self.assertEqual(code, 1)
+        sm = self._json("coverage.json")["semantics_summary"]
+        self.assertEqual(sm["semantic_error_cards"], 0)
+        self.assertEqual([a["path"] for a in self._json("atoms.jsonl")],
+                         ["script/c12.lua"])
+
+    def test_second_record_injection_quarantine(self):
+        """坏卡第二条 S2 记录处注入（非 enrich 入口）：整卡零提交。"""
+        from .. import export_sem
+        from ..export import DEFAULT_BUILD_ZIP_HASH, run_export
+        good = _op(14, _step(_duel("Destroy", TP)))
+        bad = _op(15, _step(_duel("Destroy", TP)),
+                  _step(_duel("SendtoHand", TP)))
+        _make_db(self.db, [(s["source"]["path"], "card", "complete",
+                            "a" * 64, json.dumps(s)) for s in (good, bad)])
+        real, calls = export_sem._row, []
+
+        def flaky(script, record, engines, legacy):
+            calls.append(record["site"])
+            if len(calls) == 2 and record["path"] == "script/c15.lua":
+                raise RuntimeError("injected_second_record_failure")
+            return real(script, record, engines, legacy)
+
+        with patch.object(export_sem, "_row", flaky):
+            code, _ = run_export(self.db, self.out,
+                                 expect_zip=DEFAULT_BUILD_ZIP_HASH, sem=True)
+        self.assertEqual(code, 1)
+        self.assertEqual([a["path"] for a in self._json("atoms.jsonl")],
+                         ["script/c14.lua"])
+        self.assertTrue(all(g["path"] == "script/c14.lua"
+                            for g in self._json("guards.jsonl")))
+        sm = self._json("coverage.json")["semantics_summary"]
+        self.assertEqual((sm["semantic_error_cards"], sm["s1"]["rows"]),
+                         (1, 1))
 
 
 if __name__ == "__main__":
