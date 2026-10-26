@@ -21,6 +21,23 @@ step-3 按 `95e164d` 关闭。本轮仅新增计划和只读探测附件，未�
 前冻结）机械核对全过。产物五件与 review_outputs 附件留本地不入库（§六.5
 边界）。
 
+首轮独立复核五项整改（2026-10-26，暂不通过→整改后复送）：
+①P1 候选完整身份——attach 逐行校验行自身 path 与驱动 SQL path 一致
+（param_path_mismatch），attach+fold 合并为 assemble 单点入口，折叠期
+KeyError/ValueError 折入 ParamError(assembly)，驱动逐卡隔离边界完整；
+②P2 run 契约独立成 verify_export_v8_contract.py：两份 run 各自固定 15 键/
+精确类型（bool≠int）/版本标记全真、计数与实际产物行数对账、环境字段存在
+与类型另核；③P2 摘要递归严格相等（bool/int/float 不混、dict 键序参与）+
+scope_notes 固定字符串契约+错误账非负整数；④P2 输入契约——verify_core
+可带 db：build_complete=1、meta/coverage/run 三方 zip hash 一致、per_card
+请求 path 去重=run.rows 且 ⊆ DB 实际集（全池=DB 全集，零原子卡必查）；
+⑤P2 证据——audit30 逐键证据链（先例引用 7 键=reasons-8e8452f
+source-review + 95024c6 reviewer-audit，23 键本轮补做源码审阅：script.zip
+Lua SHA 对账+span±4 行摘录+逐键注记，先例复用不冒充新增审阅数量）；
+交付说明补附件清单+SHA256。回归：373 测试（+9）、sweep 24 面（M21-M24
+双份同步篡改）、双跑逐字节且 atoms SHA 仍=00d208…bed6、四面池级核验与
+旧核验器复跑全过。
+
 本阶段把已关闭的动作参数层与 REASON 源码参数层装配进 **export_v8**。
 族、槽位、三态、符号分解和 S1–S3 判据全部沿用；v6/v7、两个旁路层和评分消费侧保持既有边界。
 本计划需审定：atoms 两个尾键、独立参数摘要、五件产物与卡包提交边界。

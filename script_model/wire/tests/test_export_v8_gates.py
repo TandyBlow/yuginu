@@ -19,27 +19,35 @@ class AttachUnitTests(unittest.TestCase):
                                       atom="SEND_TO_DECK")
         with self.assertRaises(ParamError) as ctx:
             attach(doc, "script/c1.lua",
-                   [dict(record, site="/functions/nope/body/body/0/expr")])
+                   [dict(record, path="script/c1.lua",
+                         site="/functions/nope/body/body/0/expr")])
         self.assertEqual(ctx.exception.stage, "actions")
         doc2, rec2 = expression_card(
             {"node": "BinOp", "op": "", "lhs": name("a"),
              "rhs": name("b")}, atom="SEND_TO_DECK")
         with self.assertRaises(ParamError) as ctx:
-            attach(doc2, "script/c1.lua", [dict(rec2)])
+            attach(doc2, "script/c1.lua", [dict(rec2, path="script/c1.lua")])
         self.assertEqual(ctx.exception.stage, "reasons")
-        reserved = dict(rec2)
+        reserved = dict(rec2, path="script/c1.lua")
         reserved["actions"] = {}
         with self.assertRaises(ParamError) as ctx:
             attach(doc2, "script/c1.lua", [reserved])
         self.assertEqual(ctx.exception.stage, "assembly")
         with self.assertRaises(ParamError) as ctx:
-            attach(doc, "script/c1.lua", [dict(record), dict(record)])
+            attach(doc, "script/c1.lua",
+                   [dict(record, path="script/c1.lua"),
+                    dict(record, path="script/c1.lua")])
         self.assertEqual(ctx.exception.stage, "assembly")
+        with self.assertRaises(ParamError) as ctx:
+            attach(doc, "script/c1.lua",
+                   [dict(record, path="script/c999.lua")])
+        self.assertEqual(ctx.exception.stage, "assembly")
+        self.assertIn("param_path_mismatch", str(ctx.exception))
 
     def test_success_embeds_and_reports_kinds(self):
         doc, record = expression_card(const("SEQ_DECKTOP"),
                                       atom="SEND_TO_DECK")
-        rows = [dict(record)]
+        rows = [dict(record, path="script/c1.lua")]
         kinds = attach(doc, "script/c1.lua", rows)
         self.assertEqual(rows[0]["actions"],
                          {"applicable": True, "dimensions": {

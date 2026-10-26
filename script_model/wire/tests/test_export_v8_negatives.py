@@ -5,11 +5,12 @@ import io
 import json
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from ..export_v8 import run_export_v8
 from .reasons_fixtures import name
-from .v8_fixtures import COV, Env
+from .v8_fixtures import ATM, COV, Env
 
 ACOV = "semantics-actions-coverage.json"
 RCOV = "semantics-reasons-coverage.json"
@@ -60,7 +61,7 @@ class StageAtomicityTests(unittest.TestCase):
                           | {stage: 1}))
         self.assertEqual(ps["rows"], 8)
         self.assertEqual(cov["semantics_summary"]["semantic_error_cards"], 0)
-        rows, guard_paths = env.committed("fail")
+        rows, guard_paths = env.committed(folder.name)
         self.assertNotIn("script/c2.lua", guard_paths)
         self.assertEqual([r for r in rows if r["path"] == "script/c2.lua"],
                          [])
@@ -134,6 +135,52 @@ class StageAtomicityTests(unittest.TestCase):
         self.assertNotIn((first["path"], first["site"], first["atom_type"]),
                          {(r["path"], r["site"], r["atom_type"])
                           for r in rows})
+
+    def test_source_path_mismatch_isolated_by_input(self):
+        """P1 复现（47aedd9 复核）：候选行自身 path（源自脚本内
+        source.path）与 SQL 行 path 错位＝assembly 错误，整卡回滚，
+        健康卡继续——不得让 KeyError 越过逐卡隔离边界中止整池。"""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        env = Env(tmp.name)
+        clean = env.rows()
+        env.tamper_card(2, lambda doc: doc["source"].update(
+            path="script/c999.lua"))
+        code, reason = env.rerun("badpath")
+        self.assertEqual((code, reason), (1, None))
+        self.assertTrue((Path(tmp.name) / "badpath" / ATM).exists())
+        self._assert_card2_dropped(env, Path(tmp.name) / "badpath", clean,
+                                   "assembly")
+
+    def test_summary_fold_failure_isolated_as_assembly(self):
+        """P1 附加注入（复核 summary_fold_failure）：折叠期节点类型缺失
+        按 ParamError(assembly) 折入参数错误边界，不逃逸、不中止整池。"""
+        from .. import export_params
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        env = Env(tmp.name)
+        original = export_params._actions_row
+
+        def broken(script, record):
+            result, kinds = original(script, record)
+            if script["card_id"] == 2 \
+                    and record["atom_type"] == "SEND_TO_DECK":
+                result["dimensions"]["sequence"] = {
+                    "value": None, "ptr": record["site"] + "/args/2",
+                    "lit": "non_literal"}
+                kinds["sequence"] = None
+            return result, kinds
+
+        with unittest.mock.patch.object(export_params, "_actions_row",
+                                        broken):
+            code, reason = env.rerun("failure")
+        self.assertEqual((code, reason), (1, None))
+        cov = json.loads((Path(tmp.name) / "failure" / COV)
+                         .read_text(encoding="utf-8"))
+        ps = cov["parameters_summary"]
+        self.assertEqual(ps["error_stages"],
+                         {"actions": 0, "reasons": 0, "assembly": 1})
+        self.assertEqual(ps["rows"], 8)
 
 
 if __name__ == "__main__":

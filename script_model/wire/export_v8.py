@@ -19,9 +19,9 @@ import time
 
 from . import export_sem
 from .export import _dump, _export_row, _gap, _INVOKE_KEYS
-from .export_params import ParamError, attach
+from .export_params import ParamError, assemble
 from .export_params_summary import (accumulate, count_error, finalize,
-                                    fold, new_pool)
+                                    new_pool)
 from .gate import DEFAULT_BUILD_ZIP_HASH, load_rows, sanitize
 from .ledger import build_coverage, finalize_card
 
@@ -78,8 +78,7 @@ def run_export_v8(db, out, cards=None,
             sem_out = None
         else:
             try:
-                kinds = attach(json.loads(blob), path, row_atoms)
-                inc = fold(row_atoms, kinds)
+                kinds, inc = assemble(json.loads(blob), path, row_atoms)
             except ParamError as exc:
                 message = sanitize(f"parameter_{exc.stage}: {exc}", secrets)
                 card["errors"].append(message)

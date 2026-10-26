@@ -19,6 +19,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from verify_export_v8_anchors import (PROJECTION_SHA256, SOURCE_SHA256,
                                       check_manifest, load_manifest, sha)
+from verify_export_v8_contract import check_input_contract, check_run
 
 NEW_KEYS = ("actions", "reasons")
 DETERMINISTIC = ("atoms.jsonl", "gaps.jsonl", "guards.jsonl",
@@ -82,23 +83,9 @@ def check_frozen_compat(art, v7_dir):
     return cov8
 
 
-def check_run(art, repeat, v7_dir):
-    runs = [json.loads((pathlib.Path(folder) / "run.json")
-                       .read_text(encoding="utf-8"))
-            for folder in (art, repeat, v7_dir)]
-    stable = ("rows", "atoms", "gaps", "exit_code", "sem", "guards",
-              "expect_build_zip_hash", "evidence", "cards")
-    assert {k: runs[0][k] for k in stable} == \
-        {k: runs[1][k] for k in stable}, "run stable fields vs repeat"
-    assert {k: runs[0][k] for k in stable[4:]} == \
-        {k: runs[2][k] for k in stable[4:]}, "run parameters vs v7"
-    assert (runs[0]["schema"], runs[0]["parameters"]) == ("v8", True), \
-        "run schema/parameters"
-    return runs[0]
-
-
-def verify_core(art, repeat, v7, acts_path, reas_path):
-    """结构面（夹具可复用）：双跑/前缀/联表/冻结兼容/run 契约。"""
+def verify_core(art, repeat, v7, acts_path, reas_path, db=None):
+    """结构面（夹具可复用）：双跑/前缀/联表/冻结兼容/run 契约/输入契约。
+    给出 db 时另核 DB 元数据与请求脚本集（计划 §四.4）。"""
     art, repeat, v7 = pathlib.Path(art), pathlib.Path(repeat), \
         pathlib.Path(v7)
     for name in DETERMINISTIC:
@@ -108,6 +95,10 @@ def verify_core(art, repeat, v7, acts_path, reas_path):
     cov = check_frozen_compat(art, v7)
     run = check_run(art, repeat, v7)
     assert run["exit_code"] == 0, "zero-error acceptance exit code"
+    assert run["atoms"] == len(atoms), "run atoms vs joined rows"
+    assert run["rows"] == len(cov["per_card"]), "run rows vs per_card"
+    if db is not None:
+        check_input_contract(cov, run, db)
     assert all(r["status"] != "error" for r in cov["per_card"]), \
         "per_card zero error"
     return {"rows": len(atoms), "guards": run["guards"],
@@ -119,10 +110,10 @@ def verify_core(art, repeat, v7, acts_path, reas_path):
                                      if r["reasons"]["applicable"])}
 
 
-def verify(art, repeat, v7, acts_path, reas_path, report,
+def verify(art, repeat, v7, acts_path, reas_path, report, db,
            manifest_override=None):
     root = pathlib.Path(__file__).resolve().parents[3]
-    result = verify_core(art, repeat, v7, acts_path, reas_path)
+    result = verify_core(art, repeat, v7, acts_path, reas_path, db)
     manifest_count = check_manifest(load_manifest(manifest_override), root)
     assert manifest_count >= 38, "frozen manifest size"
     result["manifest_checked"] = manifest_count
@@ -157,11 +148,13 @@ if __name__ == "__main__":
                                / "semantics-reasons.jsonl")
     parser.add_argument("--report", type=pathlib.Path,
                         default=here / "export-v8-verification.json")
+    parser.add_argument("--db", default="script_model/_out/v2.sqlite3",
+                        help="源库：输入契约核对（meta/请求脚本集）")
     parser.add_argument("--frozen-manifest", default=None,
                         help="本地 38 件清单 JSON，覆盖内嵌默认锚")
     args = parser.parse_args()
     out = verify(args.art, args.repeat, args.v7, args.actions, args.reasons,
-                 args.report, args.frozen_manifest)
+                 args.report, args.db, args.frozen_manifest)
     print(json.dumps({k: out[k] for k in ("rows", "guards",
                                           "manifest_checked")},
                      ensure_ascii=False))

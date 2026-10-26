@@ -13,6 +13,7 @@ actions={applicable,dimensions}、reasons={applicable,reason,syntax}，
 摘要 non_const_nodes/root_nodes 记账。
 """
 from .actions import DIMENSIONS, dimension_states, identity
+from .export_params_summary import fold
 from .reasons import record_facts
 
 
@@ -44,9 +45,14 @@ def _reasons_row(script, record):
 def attach(script, path, atoms):
     """整脚本参数装配：成功就地尾追 actions/reasons 两键，返回
     {(path,site,atom_type): {"dims": {维: 根类型}, "root": 根类型}}；
-    任何失败 raise ParamError，调用方丢弃该卡全部成功贡献。"""
+    任何失败 raise ParamError，调用方丢弃该卡全部成功贡献。候选完整
+    身份（含行自身 path——源自脚本内 source.path）必须与驱动 SQL path
+    一致，摘要折叠按行自身 path 查节点类型，错位即结构损坏。"""
     temp, kinds = {}, {}
     for record in atoms:
+        if record.get("path") != path:
+            raise ParamError("assembly", f"param_path_mismatch "
+                             f"{record.get('path')!r} != {path!r}")
         key = (path, record["site"], record["atom_type"])
         if key in temp:
             raise ParamError("assembly", f"param_duplicate_key {key}")
@@ -73,3 +79,14 @@ def attach(script, path, atoms):
             raise ParamError("assembly", f"param_function_mismatch {key}")
         record["actions"], record["reasons"] = act, rea
     return kinds
+
+
+def assemble(script, path, atoms):
+    """attach+fold 合一入口：折叠期节点类型缺失等装配缺陷同样按
+    ParamError(assembly) 抛出——驱动单点捕获，逐卡隔离边界完整。"""
+    kinds = attach(script, path, atoms)
+    try:
+        return kinds, fold(atoms, kinds)
+    except (KeyError, ValueError) as exc:
+        raise ParamError("assembly", f"{type(exc).__name__}: {exc}") \
+            from None
