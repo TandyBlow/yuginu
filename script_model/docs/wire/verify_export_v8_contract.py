@@ -29,8 +29,8 @@ def check_run(art, repeat, v7_dir):
             for folder in (art, repeat, v7_dir)]
     for run, label in ((runs[0], "art"), (runs[1], "repeat")):
         assert list(run) == RUN_KEYS, f"{label} run key set"
-        assert (run["schema"], run["parameters"], run["sem"]) == \
-            ("v8", True, True), f"{label} run version marks"
+        assert run["schema"] == "v8" and run["parameters"] is True \
+            and run["sem"] is True, f"{label} run version marks"
         for key in ("rows", "atoms", "gaps", "guards", "exit_code"):
             assert _is_int(run[key]), f"{label} run {key} type"
         assert isinstance(run["started_at"], str) and run["started_at"]

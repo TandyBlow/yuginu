@@ -34,21 +34,58 @@ class RunContractTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.env = Env(self.tmp.name)
+        self._runs = {folder: (self.env.root / folder / RUN).read_bytes()
+                      for folder in ("art", "repeat")}
+
+    def _restore_runs(self):
+        for folder, data in self._runs.items():
+            (self.env.root / folder / RUN).write_bytes(data)
 
     def test_positive_with_input_contract(self):
         self.assertEqual(_core(self.env)["rows"], 14)
 
     def _reject(self, name, mutate):
         _mutate_both(self.env, name, mutate)
-        with self.assertRaises(AssertionError):
-            _core(self.env)
+        try:
+            with self.assertRaises(AssertionError):
+                _core(self.env)
+        finally:
+            self._restore_runs()
+
+    def _reject_one_side(self, folder, mutate):
+        path = self.env.root / folder / RUN
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        mutate(doc)
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=1)
+                        + "\n", encoding="utf-8")
+        try:
+            with self.assertRaises(AssertionError):
+                _core(self.env)
+        finally:
+            self._restore_runs()
 
     def test_counts_forged_rejected_by_artifacts(self):
         self._reject(RUN, lambda d: d.update(rows=999999, atoms=999999,
                                              gaps=999999))
 
     def test_repeat_run_wrong_version_marks_rejected(self):
-        self._reject(RUN, lambda d: d.update(schema="v6", parameters=False))
+        self._reject_one_side("repeat",
+                              lambda d: d.update(schema="v6"))
+
+    def test_run_boolean_markers_numeric_rejected(self):
+        """复核 P2（eaaa44d）：1/1.0 不得冒充 sem/parameters 的 true——
+        逐字段、逐副本独立负例，不与错误 schema 合并掩盖类型缺口。"""
+        for field in ("sem", "parameters"):
+            for forged in (1, 1.0):
+                for scope in ("both", "repeat"):
+                    with self.subTest(field=field, forged=forged,
+                                      scope=scope):
+                        mutate = (lambda d, f=field, v=forged:
+                                  d.update(**{f: v}))
+                        if scope == "both":
+                            self._reject(RUN, mutate)
+                        else:
+                            self._reject_one_side("repeat", mutate)
 
     def test_run_missing_env_keys_or_extra_field_rejected(self):
         def strip(doc):
