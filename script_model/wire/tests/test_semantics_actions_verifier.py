@@ -15,7 +15,10 @@ class CleanFixtureTests(unittest.TestCase):
     def test_clean_fixture_passes(self):
         with tempfile.TemporaryDirectory() as tmp:
             env = Env(tmp)
-            out = env.verify()
+            try:
+                out = env.verify()
+            except Exception as exc:  # noqa: BLE001
+                self.fail(f"干净夹具应通过: {exc}")
             self.assertEqual((out["rows"], out["applicable"],
                               out["not_applicable"], out["instances"]),
                              (6, 5, 1, 6))

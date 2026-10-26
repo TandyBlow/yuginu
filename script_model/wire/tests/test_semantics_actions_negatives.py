@@ -110,32 +110,6 @@ class MalformedArgTests(Harness):
         self.assertEqual(kinds["position"], "ConstRef")
 
 
-class IdentityGateTests(Harness):
-    def test_bad_site_on_no_dimension_row(self):
-        script = _op(1, _step(duel("Destroy", name("g"))))
-        for label, site, token in (
-                ("null", None, "record_without_site"),
-                ("bad_ptr", "/functions/c1.op/body/body/9/expr", "IndexError"),
-                ("fn_mismatch", "/functions/c1.tgop/body/body/0/expr",
-                 "site_function_mismatch")):
-            with self.subTest(label):
-                record = {"atom_type": "DESTROY", "function": "c1.op",
-                          "site": site, "span": 5}
-                code, rows, cov = self.run_cards([script],
-                                                 override=[record],
-                                                 tag=label)
-                self.assertEqual((code, rows), (1, []))
-                self.assertIn(token, cov["errors"][0]["error"])
-
-    def test_valid_no_dimension_row_passes(self):
-        script = _op(1, _step(duel("Destroy", name("g"))))
-        code, rows, cov = self.run_cards([script])
-        self.assertEqual((code, len(rows)), (0, 1))
-        self.assertEqual((rows[0]["applicable"], rows[0]["dimensions"]),
-                         (False, {}))
-        self.assertEqual(cov["errors"], [])
-
-
 class AccountingIsolationTests(Harness):
     def test_missing_never_enters_non_const_nodes(self):
         script = _op(1, _step(duel("Remove", name("g"))))

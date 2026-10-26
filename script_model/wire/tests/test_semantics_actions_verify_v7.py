@@ -12,8 +12,8 @@ sys.path.insert(0, str(_HERE.parents[2] / "docs" / "wire"))
 import verify_actions_contract as C  # noqa: E402
 import verify_actions_mirror as M  # noqa: E402
 
-from .actions_fixtures import Env  # noqa: E402
-from .test_semantics_actions import duel, name  # noqa: E402
+from .actions_fixtures import Env, escaped_function_card  # noqa: E402
+from .test_semantics_actions import duel, lit, name  # noqa: E402
 
 
 class V7BaselineTests(unittest.TestCase):
@@ -67,13 +67,63 @@ class NoDimensionIdentityTests(unittest.TestCase):
         self.assertIn("index out of range", str(ctx.exception))
 
 
+class NoDimensionCallIdentityTests(unittest.TestCase):
+    def assertRejected(self, script, site, function, atom):
+        with self.assertRaises(ValueError):
+            M.identity(script, site, function, atom)
+
+    def _script(self, expr):
+        return {"functions": {"c1.op": {"body": {"body": [
+            {"node": "CallStep", "expr": expr}]}}}}
+
+    def test_call_form_and_family_method(self):
+        site = "/functions/c1.op/body/body/0/expr"
+        self.assertRejected(self._script({"node": "Lit", "value": 1}),
+                            site, "c1.op", "DESTROY")
+        self.assertRejected(self._script(
+            duel("Draw", name("tp"), {"node": "Lit", "value": 1})),
+            site, "c1.op", "DESTROY")
+        self.assertRejected(self._script(duel("Destroy", name("g"))),
+                            "/functions/c1.op", "c1.op", "DESTROY")
+        node = M.identity(self._script(duel("Destroy", name("g"))), site,
+                          "c1.op", "DESTROY")
+        self.assertEqual(node["callee"]["name"], "Destroy")
+
+
+class EscapedFunctionKeyTests(unittest.TestCase):
+    SITE = "/functions/c908.op~0alias~11/body/body/0/expr"
+
+    def test_mirror_identity_decodes_once(self):
+        node = M.identity(escaped_function_card(), self.SITE,
+                          "c908.op~alias/1", "BANISH")
+        self.assertEqual(node["callee"]["name"], "Remove")
+        with self.assertRaises(ValueError):  # 不解码则错配
+            M.identity(escaped_function_card(), self.SITE,
+                       "c908.op~0alias~11", "BANISH")
+
+    def test_full_verify_accepts_escaped_key(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        env = Env(td.name, extra=[escaped_function_card()])
+        try:
+            out = env.verify()
+        except Exception as exc:  # noqa: BLE001
+            self.fail(f"合法 RFC6901 函数键被拒收: {exc}")
+        self.assertEqual((out["rows"], out["applicable"], out["instances"]),
+                         (7, 6, 7))
+        row = next(r for r in env.rows if r["function"] == "c908.op~alias/1")
+        self.assertEqual(row["site"], self.SITE)
+        self.assertEqual(row["dimensions"]["position"]["value"], "POS_FACEUP")
+
+
 class MirrorStructureTests(unittest.TestCase):
     def _dimension(self, *args):
         call = duel("Remove", name("g"), *args)
         script = {"functions": {"c1.op": {"body": {"body": [
             {"node": "CallStep", "expr": call}]}}}}
         site = "/functions/c1.op/body/body/0/expr"
-        self.assertEqual(M.identity(script, site, "c1.op")["node"], "Call")
+        self.assertEqual(M.identity(script, site, "c1.op", "BANISH")
+                         ["node"], "Call")
         return M.dimension(script, site, "BANISH")
 
     def test_bad_constref_rejected(self):

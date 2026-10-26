@@ -28,6 +28,7 @@ CHANGED = (
     "script_model/wire/tests/test_semantics_actions.py",
     "script_model/wire/tests/test_semantics_actions_run.py",
     "script_model/wire/tests/test_semantics_actions_negatives.py",
+    "script_model/wire/tests/test_semantics_actions_identity.py",
     "script_model/wire/tests/test_semantics_actions_verifier.py",
     "script_model/wire/tests/test_semantics_actions_verify_v7.py",
     "script_model/wire/tests/actions_fixtures.py",

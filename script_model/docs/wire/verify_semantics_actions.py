@@ -4,7 +4,8 @@
 与 coverage 契约（schema、源库元数据、三层账目闭合、零错误 errors=[]）；
 冻结 v7 基准按原始行数与身份唯一性装载，逐键对 function 与 *_expr
 （先断言字段存在再比较值）；全部行（含无维族）先过身份闸——site 指针
-形态、词法 function、RFC6901 可解析；有维行在源 AST 上按独立镜像重算
+形态、函数段 RFC6901 解码后与 function 相符、解析节点为本族 Duel 调用
+且 args 为列表（无维行同闸）；有维行在源 AST 上按独立镜像重算
 全字段（结构损坏与合法三态分开，坏 ConstRef/原始 null 明确拒收），
 存在实参的 ptr 全量回查。coverage 从产物独立重算比对。
 replay()/verify_core() 为可小夹具单测核心；池级计数与六组 census 基线
@@ -55,8 +56,8 @@ def replay(rows, v7_by_key, db):
         assert row["function"] == base["function"], f"function 不符 {row['path']}"
         script = cache.setdefault(row["path"],
                                   json.loads(blobs[row["path"]]))
-        identity(script, row["site"], row["function"])  # 无维行也回查身份
         atom = row["atom_type"]
+        identity(script, row["site"], row["function"], atom)  # 全部行
         if atom not in DIMS:
             continue
         states, kinds = dimension(script, row["site"], atom)

@@ -15,8 +15,8 @@ HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parents[2] / "docs" / "wire"))
 import verify_actions_contract as C  # noqa: E402
 
-from .export_fixtures import _make_db, _step  # noqa: E402
-from .test_export_sem import _op  # noqa: E402
+from .export_fixtures import _card, _make_db, _step  # noqa: E402
+from .test_export_sem import _fn, _op  # noqa: E402
 from .test_semantics_actions import (  # noqa: E402
     const, duel, lit, name)
 
@@ -34,9 +34,9 @@ def write_jsonl(path, rows):
                                   for r in rows), encoding="utf-8")
 
 
-def scripts():
+def scripts(extra=()):
     """两张卡：三态齐备的 BANISH/SEND_TO_DECK + 无维族 DESTROY +
-    双维 SPECIAL_SUMMON（槽位相邻放不同常量）。"""
+    双维 SPECIAL_SUMMON（槽位相邻放不同常量）；extra 供专项夹具追加。"""
     first = _op(1, _step(duel("Remove", name("g"), const("POS_FACEUP")),
                          span=5),
                 _step(duel("Remove", name("g"), lit(1)), span=6),
@@ -50,17 +50,29 @@ def scripts():
                             name("tc"), lit(False), lit(False),
                             const("POS_FACEDOWN_DEFENSE"),
                             const("POS_FACEUP")), span=6))
-    return [first, second]
+    return [first, second, *extra]
+
+
+def escaped_function_card():
+    """合法 RFC6901 转义函数键：function=c908.op~alias/1，
+    site=/functions/c908.op~0alias~11/...（~ → ~0、/ → ~1）。"""
+    key = "c908.op~alias/1"
+    return _card(908,
+                 functions={key: _fn(_step(duel("Remove", name("g"),
+                                                const("POS_FACEUP"))),
+                                     params=("tp",))},
+                 effects=[{"handlers": {"operation": "fn/" + key}}])
 
 
 class Env:
-    def __init__(self, root):
+    def __init__(self, root, extra=()):
         from script_model.wire.actions_run import run_actions
         from script_model.wire.gate import DEFAULT_BUILD_ZIP_HASH
         self.root = Path(root)
         self.db = self.root / "v2.sqlite3"
         _make_db(self.db, [(s["source"]["path"], "card", "complete",
-                            "a" * 64, json.dumps(s)) for s in scripts()])
+                            "a" * 64, json.dumps(s))
+                           for s in scripts(extra)])
         self.art, self.repeat = self.root / "art", self.root / "repeat"
         self.v7 = self.root / "v7"
         with contextlib.redirect_stdout(io.StringIO()):

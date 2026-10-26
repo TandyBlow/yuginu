@@ -4,8 +4,9 @@
 独立实现：存在实参根须为带非空 `node` 标签的映射（V2 节点形态），
 ConstRef 另须非空字符串 name；槽内原始 null/标量/无标签映射/无效
 ConstRef 均为结构损坏，不得降级成 non_literal 或 missing；missing 仅由
-`idx >= len(args)` 决定。行身份闸独立重写：site 必须是
-`/functions/<fn>/...` 形式指针且词法 function 与记录一致，解析成功。
+`idx >= len(args)` 决定。行身份闸独立重写（全部行，含无维族）：site 必须
+是 `/functions/<段>/...` 指针，函数段按 RFC6901 解码一次后与 function
+相符，解析节点须为本族 Duel.<API> 的 Call/Invoke 且 args 为列表。
 """
 DIMS = {
     "SEND_TO_DECK": (("sequence", 2),),
@@ -15,7 +16,11 @@ DIMS = {
 }
 API = {"SEND_TO_DECK": "SendtoDeck", "BANISH": "Remove",
        "SPECIAL_SUMMON": "SpecialSummon",
-       "SPECIAL_SUMMON_STEP": "SpecialSummonStep"}
+       "SPECIAL_SUMMON_STEP": "SpecialSummonStep",
+       "DESTROY": "Destroy", "DRAW": "Draw", "LP_DAMAGE": "Damage",
+       "LP_RECOVER": "Recover", "SEARCH": "SendtoHand",
+       "SEND_TO_GY": "SendtoGrave", "SEND_TO_HAND": "SendtoHand",
+       "SPECIAL_SUMMON_COMPLETE": "SpecialSummonComplete"}
 
 
 def resolve(doc, pointer):
@@ -26,14 +31,40 @@ def resolve(doc, pointer):
     return node
 
 
-def identity(script, site, function):
-    """行身份：site 指针形态 + 词法 function + 可解析；返回解析节点。"""
+def _unescape(token):
+    """RFC6901 段解码（先 ~1 再 ~0，只解一次，与 resolve 同步）。"""
+    return token.replace("~1", "/").replace("~0", "~")
+
+
+def identity(script, site, function, atom_type=None):
+    """行身份（全部行）：指针形态 + 函数段解码后相符 + Duel 调用形态；
+    给出 atom_type 时再校验族方法（驱动/核验器一律给出）。"""
     if not (isinstance(site, str) and site.startswith("/")):
         raise ValueError(f"record_without_site {function}")
     tokens = site.split("/")
-    if len(tokens) < 3 or tokens[1] != "functions" or tokens[2] != function:
+    if len(tokens) < 3 or tokens[1] != "functions":
         raise ValueError(f"site_function_mismatch {function}")
-    return resolve(script, site)
+    if _unescape(tokens[2]) != function:
+        raise ValueError(f"site_function_mismatch {function}")
+    node = resolve(script, site)
+    method = _call_method(node)
+    if atom_type is not None and method != API.get(atom_type):
+        raise ValueError(
+            f"call_shape {atom_type}: {method} != {API.get(atom_type)}")
+    if not isinstance(node.get("args"), list):
+        raise ValueError(f"args_not_list {atom_type}")
+    return node
+
+
+def _call_method(node):
+    """调用形态：Duel 接收者的 Call/Invoke，返回方法名。"""
+    if isinstance(node, dict) and node.get("node") == "Call":
+        callee = node.get("callee") or {}
+        if callee.get("node") == "Field"                 and (callee.get("obj") or {}).get("id") == "Duel":
+            return callee.get("name")
+    elif isinstance(node, dict) and node.get("node") == "Invoke"             and (node.get("obj") or {}).get("id") == "Duel":
+        return node.get("method")
+    raise ValueError("call_shape")
 
 
 def _api_node(script, site, atom_type):

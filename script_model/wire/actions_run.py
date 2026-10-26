@@ -9,7 +9,8 @@ JSON。逐脚本在局部完整构建行与统计包，成功后一次提交—�
 失败时该脚本零行、零成功统计，仅留错误账，健康脚本继续；退出码
 0=零脚本错误、1=交付健康部分并有错误账、2=池级闸门拒绝零产物。
 全部行（含无维族）先过 actions.identity 身份闸：site 须为 functions 下
-指针、词法 function 与记录一致且可解析；无维行不据此推导参数。
+指针、函数段 RFC6901 解码后与 function 一致且可解析、解析节点为本族
+Duel.<API> 的 Call/Invoke、args 为列表；无维行不据此推导参数。
 coverage：schema_version=1、build_zip_hash、input_rows、rows、
 key_check、by_family、dimension_instances、dimensions（族→维：rows、
 states{const,non_literal,missing}、const_names、non_const_nodes——后者
@@ -68,7 +69,7 @@ def run_actions(db, out, expect_zip=DEFAULT_BUILD_ZIP_HASH):
             card_rows, kinds_all = [], []
             for record in records:
                 site, atom = record.get("site"), record["atom_type"]
-                identity(script, site, record.get("function"))
+                identity(script, site, record.get("function"), atom)
                 if atom in DIMENSIONS:
                     states, kinds = dimension_states(script, site, atom)
                     card_rows.append({"path": path, "site": site,
