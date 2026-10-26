@@ -62,6 +62,27 @@ def cmd_wire_export_v7(args):
     sys.exit(code)
 
 
+def cmd_wire_export_v8(args):
+    """v8 全池导出：v7 五件字节契约 + atoms 尾部 actions/reasons 两键、
+    coverage 增 parameters_summary、run(schema=v8, parameters=true)。
+
+    退出码同 wire-export：0/1/2 策略一致；语义失败沿用 semantic_error_cards，
+    参数阶段失败只记 parameter_error_cards/error_stages。"""
+    from .wire.export import DEFAULT_BUILD_ZIP_HASH
+    from .wire.export_v8 import run_export_v8
+    cards = None if args.cards is None else [int(x) for x in
+                                             args.cards.split(",") if x]
+    expect_zip = args.expect_build_zip_hash or DEFAULT_BUILD_ZIP_HASH
+    code, reason = run_export_v8(args.db, args.out, cards=cards,
+                                 expect_zip=expect_zip,
+                                 evidence=args.evidence_bindings)
+    if code == 2:
+        print(f"wire-export-v8 REFUSED: {reason}")
+        sys.exit(2)
+    print(f"wire-export-v8 done (exit={code}) -> {args.out}")
+    sys.exit(code)
+
+
 def cmd_wire_semantics(args):
     """step-2 共享语义层（旁路产物）：semantics.jsonl + coverage 摘要。
 

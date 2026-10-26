@@ -45,6 +45,17 @@ def register_wire_parsers(sub):
     p9b.add_argument("--evidence-bindings", default=None,
                      help="冻结 DESTROY 账本 bindings.csv（08c），供交叉核对")
     p9b.set_defaults(fn=cli_phases.cmd_wire_export_v7)
+    p9c = sub.add_parser("wire-export-v8",
+                         help="v8 全池导出：v7 五件+atoms 尾部参数两键+参数摘要")
+    p9c.add_argument("--db", default=db)
+    p9c.add_argument("--out", default=os.path.join(wire_dir, "export_v8"))
+    p9c.add_argument("--cards", default=None,
+                     help="逗号分隔卡 id 子集（缺省=全池 13,221 卡+3 库）")
+    p9c.add_argument("--expect-build-zip-hash", default=None,
+                     help="预期 meta.build_zip_hash（缺省=当前生产库值）")
+    p9c.add_argument("--evidence-bindings", default=None,
+                     help="冻结 DESTROY 账本 bindings.csv（08c），供交叉核对")
+    p9c.set_defaults(fn=cli_phases.cmd_wire_export_v8)
     p10 = sub.add_parser("wire-semantics",
                          help="step-2 共享语义：归属/阶段/注册证据（旁路）")
     p10.add_argument("--db", default=db)
