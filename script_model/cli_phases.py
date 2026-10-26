@@ -104,6 +104,20 @@ def cmd_wire_actions(args):
     sys.exit(code)
 
 
+def cmd_wire_reasons(args):
+    """REASON source evidence; exit 0/1/2 follows the existing wire contract."""
+    from .wire.gate import DEFAULT_BUILD_ZIP_HASH
+    from .wire.reasons_run import run_reasons
+    code, reason = run_reasons(args.db, args.out,
+                               expect_zip=args.expect_build_zip_hash
+                               or DEFAULT_BUILD_ZIP_HASH)
+    if code == 2:
+        print(f"wire-reasons REFUSED: {reason}")
+        sys.exit(2)
+    print(f"wire-reasons done (exit={code}) -> {args.out}")
+    sys.exit(code)
+
+
 def cmd_wire_guards(args):
     """S3 分支守卫（旁路产物）：semantics-guards.jsonl + coverage 摘要。
 

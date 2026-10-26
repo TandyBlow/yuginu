@@ -76,3 +76,10 @@ def register_wire_parsers(sub):
                                                    "semantics-actions"))
     p13.add_argument("--expect-build-zip-hash", default=None)
     p13.set_defaults(fn=cli_phases.cmd_wire_actions)
+    p14 = sub.add_parser("wire-reasons",
+                         help="REASON 性质账：源码参数与完整符号树（旁路）")
+    p14.add_argument("--db", default=db)
+    p14.add_argument("--out", default=os.path.join(wire_dir,
+                                                   "semantics-reasons"))
+    p14.add_argument("--expect-build-zip-hash", default=None)
+    p14.set_defaults(fn=cli_phases.cmd_wire_reasons)
