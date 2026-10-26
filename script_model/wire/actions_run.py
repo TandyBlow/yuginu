@@ -8,16 +8,19 @@ applicable=false、dimensions={}）；同 site 的 SEARCH/SEND_TO_HAND 分别
 JSON。逐脚本在局部完整构建行与统计包，成功后一次提交——卡内后续记录
 失败时该脚本零行、零成功统计，仅留错误账，健康脚本继续；退出码
 0=零脚本错误、1=交付健康部分并有错误账、2=池级闸门拒绝零产物。
+全部行（含无维族）先过 actions.identity 身份闸：site 须为 functions 下
+指针、词法 function 与记录一致且可解析；无维行不据此推导参数。
 coverage：schema_version=1、build_zip_hash、input_rows、rows、
 key_check、by_family、dimension_instances、dimensions（族→维：rows、
-states{const,non_literal,missing}、const_names、non_const_nodes）、
-errors（按脚本 path 记账并清洗路径，无时间字段）；重跑逐字节一致。
+states{const,non_literal,missing}、const_names、non_const_nodes——后者
+只计 non_literal 的根节点类型，missing 无根节点）、errors（按脚本 path
+记账并清洗路径，无时间字段）；重跑逐字节一致。
 """
 import collections
 import json
 import pathlib
 
-from .actions import DIMENSIONS, dimension_states
+from .actions import DIMENSIONS, dimension_states, identity
 from .gate import DEFAULT_BUILD_ZIP_HASH, load_rows, sanitize
 from .semantics import _records
 
@@ -40,8 +43,9 @@ def _script_tally(rows, kinds_by_row):
             instances += 1
             if st["lit"] == "const":
                 slot["const_names"][st["value"]] += 1
-            else:
-                slot["non_const_nodes"][kinds[name] or "unknown"] += 1
+            elif st["lit"] == "non_literal":
+                # missing 无根节点，不得计入 non_const_nodes
+                slot["non_const_nodes"][kinds[name]] += 1
     return {"by_family": by_family, "dimensions": dims,
             "dimension_instances": instances}
 
@@ -64,6 +68,7 @@ def run_actions(db, out, expect_zip=DEFAULT_BUILD_ZIP_HASH):
             card_rows, kinds_all = [], []
             for record in records:
                 site, atom = record.get("site"), record["atom_type"]
+                identity(script, site, record.get("function"))
                 if atom in DIMENSIONS:
                     states, kinds = dimension_states(script, site, atom)
                     card_rows.append({"path": path, "site": site,

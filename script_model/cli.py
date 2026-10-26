@@ -172,7 +172,7 @@ def main(argv=None):
                     help="跳过全池重数（R1/D1），仅 meta 快闸门")
     p7.set_defaults(fn=cmd_consume)
 
-    from .cli_phases import register_wire_parsers
+    from .cli_wire import register_wire_parsers
     register_wire_parsers(sub)
 
     args = ap.parse_args(argv)
