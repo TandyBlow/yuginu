@@ -87,6 +87,19 @@ def cmd_wire_targets(args):
     sys.exit(code)
 
 
+def cmd_wire_actions(args):
+    """step-3 动作族细分（旁路）：semantics-actions.jsonl + coverage。
+    退出码：0=全脚本成功；1=有逐脚本 error（产物照交）；2=闸门失败。"""
+    from .wire.gate import DEFAULT_BUILD_ZIP_HASH
+    from .wire.actions_run import run_actions
+    code, reason = run_actions(args.db, args.out,
+                               expect_zip=args.expect_build_zip_hash
+                               or DEFAULT_BUILD_ZIP_HASH)
+    if code == 2: print(f"wire-actions REFUSED: {reason}"); sys.exit(2)
+    print(f"wire-actions done (exit={code}) -> {args.out}")
+    sys.exit(code)
+
+
 def cmd_wire_guards(args):
     """S3 分支守卫（旁路产物）：semantics-guards.jsonl + coverage 摘要。
 
@@ -164,9 +177,13 @@ def register_wire_parsers(sub):
                      help="冻结 export_v6/coverage.json（缺省=仓库冻结件）")
     p12.add_argument("--expect-build-zip-hash", default=None)
     p12.set_defaults(fn=cli_phases.cmd_wire_guards)
-
-
-def cmd_consume(args):
+    p13 = sub.add_parser("wire-actions",
+                         help="step-3 动作族细分：调用点参数事实（旁路）")
+    p13.add_argument("--db", default=db)
+    p13.add_argument("--out", default=os.path.join(wire_dir,
+                                                   "semantics-actions"))
+    p13.add_argument("--expect-build-zip-hash", default=None)
+    p13.set_defaults(fn=cli_phases.cmd_wire_actions)def cmd_consume(args):
     """④消费：闸门→76 条逐卡执行→report-76.tsv + report-run.md。
     只读库，不经过③构建连接（避免载入 Lua 解析依赖）。"""
     import json
