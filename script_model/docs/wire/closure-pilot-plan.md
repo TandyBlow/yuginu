@@ -1,15 +1,16 @@
-# 语义表示基础层与首批整卡翻译闭合试点——计划（送审稿 v2.1）
+# 语义表示基础层与首批整卡翻译闭合试点——计划（送审稿 v2.2）
 
 v1 暂不通过（2026-10-27 独立复核五处，见
 [review-v1](../../../review_outputs/closure-pilot-plan-independent/review-v1.md)），
-v2 整改后于 2026-10-27 复核：**R/D 逐键清单通过**（Ω=342，生成器重放逐字节
-一致）；判据/合同余三组整改（原语覆盖与 ABI、指针式豁免、字段/夹具一致性，
-见 [v2 复核](../../../review_outputs/closure-pilot-plan-v2-independent/review.md)）。
-本 v2.1 逐条整改三组，R/D 已通过范围保持不动（roster key 行逐字节不变）。
-本轮送审=**§三判据表、§六字段契约、原语合同、夹具**（材料包
-`review_outputs/closure-pilot-plan-v2/`，全部以
-`criteria-v3-draft / primitives-v2-draft / fields-v2-draft / fixtures-v2-draft`
-为准）；口径通过后放行闭合记录构造。
+v2 整改后于 2026-10-27 复核：**R/D 逐键清单通过**（Ω=342）；v2.1 复核
+（2026-10-28）确认 40 项原语、指针式豁免删除、Ω 键集与冻结 ZIP/DB SHA，
+余三组整改（委托目标可实现性、夹具重放纪律、字段/源锚一致性，见
+[v2.1 复核](../../../review_outputs/closure-pilot-plan-v21-independent/review.md)）。
+本 v2.2 逐条整改，R/D 已通过范围保持不动。本轮送审=**§三判据表、§六字段
+契约、原语合同、夹具**（材料包 `review_outputs/closure-pilot-plan-v2/`，
+以 `criteria-v4-draft / primitives-v2-draft / fields-v3-draft /
+fixtures-v3-draft` + anchors.json + fixtures_selfcheck.py 为准）；口径
+通过后放行闭合记录构造。
 **两个完成标准分开声明**：试点验收 = 判据冻结 + 8 张请求根卡 closed
 （267 开放实例逐实例有着落）+ 依赖域 D 闭合（75 键）+ 独立复核通过。
 全池扩产不获放行；G-dynamic（268）/G-review（72）不在本轮；评分/GA 后置；
@@ -64,7 +65,7 @@ EX-IDENT-PROVEN），每条须核验适用义务与源形态前提，不得只�
 | O-REPR-STRUCT | struct_slot（node_kind/子槽/运算符原拼写/字面量/ConstRef 名照录） | 逐槽与 V2 独立重放对应；负例=只有指针无载荷 |
 | O-IDENT | identity_proof（规则 id+绑定链） | identity_rules_v2 逐条命中（IR-PARAM-SELF/HANDLER、IR-LOCAL-CREATE/QUERY、IR-ALIAS、IR-LIB-NS/TABLE、IR-CHAIN-RECV、IR-FIELD-RECV）；证不出=不得 closed |
 | O-DEP | dep_record（target kind+实参事实照录） | primitive 在合同内；函数域在 roster 且递归闭合；负例=合同外终点、目标域未闭合仍 closed |
-| O-DECL-ATTR | decl_slot（role+效果对象绑定+实参事实） | role 与冻结 SET_ROLE 一致；槽挂错对象=红；**非字面量实参（ConstRef/参数引用/函数值）走委托规则**：target_refs 指向表达式表示+deps 引用实参自身实例键（须闭合），只有 ptr 无表示或 deps 开放=拒收（FX24） |
+| O-DECL-ATTR | decl_slot（role+效果对象绑定+实参事实） | role 与冻结 SET_ROLE 一致；槽挂错对象=红；**非字面量实参委托（父结构承载）**：总账不为叶节点建义务实例——parent_struct{key=Ω 内父调用 O-REPR-STRUCT 实例键, slot_ptr=子槽指针}，表达式载荷由父实例 struct_slot 承载且 deps 引用该父键（须闭合）；发明叶节点键/self-dep/仅 ptr 无载荷/父实例未闭合=拒收（FX03 正例、FX24/FX26 负例） |
 | O-TRIGGER | code_slot（effect_type+code+码册 class+装配语境） | 义务=effect_code_contextual，**不收窄为事件**：(type,code)∈码册**且与源调用及装配语境对应（source→payload 判据，FX02）**；七实例中仅 P7 EVENT_SUMMON_SUCCESS 是事件码，其余按 passive_property/rule_grant/rule_modifier/rule_restriction 分类（码册 7 项见判据表）；负例=非 EVENT 码冒充事件、载荷与源不符（两码均在码册时仍须红） |
 | O-CONDITION/COST/TARGET | handler_function（定义引用+体内域闭合） | 解析到函数定义+体内递归；S1–S3 覆盖内并引（带适用范围声明） |
 | O-OPERATION | handler_function **或 value_expression**（按载荷二分） | 函数回调按 PC-SET-VALUE **ABI 分派**：定义形参照录并逐个绑定（P6 valcon(e,re,r,rp) 四参、r 绑进 bit.band 域，FX06 正例/FX21 错位负例）；SetValue(code) 标量载荷=表达式+参数绑定闭合，不要求解析到函数定义；负例=标量被误判 handler（FX04）、按统一两参签名致实参无绑定 |
@@ -126,15 +127,19 @@ SetCondition(condition)@443 间接回调）；E5 P6→bit.band@utility.lua:15-16
   四版本+roster SHA。拒绝：重复认领、发明键、伪造豁免、身份错配、
   deps 目标开放仍 closed、ledger_ref 冒充表示。
 - `closure_cards.jsonl`：root/domain 两种行形、唯一键 (scope, path|domain_id)。
-  root 行含 base_verified（basis_id 规范值+ledger_basis 冻结原文双字段）、
-  supported_domains、failures（reason_code 枚举）；domain 行带 identity
-  （path+function+script_sha256）与 supports_roots。**共享域折叠规则**：
-  root closed ⟺ 本卡 unclaimed=0 且 base 全 pass 且 supported_domains
-  全 closed；共享域开放 ⇒ 其 supports_roots 全部 gap_listed；
-  audit_failed=该行零记录提交+failures 落账（S4 先例）。
-  payload_types 逐 kind 定型（13 种表示的必填键/类型/空值）。
+  root 行含 base_verified（**kind 二分**：atom_ref 时 basis_id/ledger_basis
+  为 null 且必须带 v8 身份 atom 字段；exemption 时 basis_id 规范值+
+  ledger_basis 冻结原文双字段必填）、supported_domains、failures
+  （reason_code 枚举）；domain 行带 identity（path+function+script_sha256）
+  与 supports_roots。**共享域折叠规则**：root closed ⟺ 本卡 unclaimed=0
+  且 base 全 pass 且 supported_domains 全 closed；共享域开放 ⇒ 其
+  supports_roots 全部 gap_listed；audit_failed=该行零记录提交+failures
+  落账（S4 先例）。payload_types 逐 kind 定型（13 种表示的必填键/类型/
+  空值；非字面量委托=parent_struct 字段落定）。
 - `closure_run.json`：schema=closure-run-v1；inputs 七件 SHA（总账五件+
-  v8 atoms+冻结 zip，source_db 仅 provenance 不入逐字节比较）；
+  v8 atoms+冻结 zip；source_db 仅 provenance）；**双跑比较=稳定投影**：
+  run 递归键序序列化后去除 inputs.source_db 的字节 + records/cards 全文件
+  （records/cards 内禁 provenance 字段；run 其余部分仍禁环境字段）；
   request=精确请求集；counts 逐字段类型化、分开统计
   cards_closed/cards_gap_listed/cards_audit_failed。
 - **退出码统一**：0=请求根卡全部 closed 且全域 unclaimed=0 且 base 全
@@ -148,10 +153,14 @@ SetCondition(condition)@443 间接回调）；E5 P6→bit.band@utility.lua:15-16
 verifier 零生产导入：①键守恒=「C 与 U 是 Ω 互斥分割，最终 |U|=0」
 （非「267 与认领集互补」）；②逐记录回放源+目标身份；③保真核心判据
 （同形错树/漏表达式/错绑定必须由它红，外层 SHA 不充数）；④独立折叠
-重算逐卡 status（单卡隔离）。夹具 24 项=**5 正例+19 负例**
-（fixtures-v2-draft，含真实最小记录对象与可复跑 JSON 指针变更定义；
-FX16 反自引与 FX17 身份错配均为合法形状的语义错件，不能靠结构枚举或
-SHA 门拒收）。纪律沿用：红灯=语义断言失败、突变可复跑（定义+锚点落
+重算逐卡 status（单卡隔离）。夹具 **26 项=6 正例+17 语义负例+2 结构
+负例+1 重放负例**（fixtures-v3-draft：完整记录对象或显式声明形状；
+负例=合法正控制+JSON 指针变更+具名判据拒收，变更目标存在且必变数据；
+**自检入口 fixtures_selfcheck.py**（≤200 行）实现轻量判据：展开→形状
+校验→变更重放→判定，26/26 全过；FX16 反自引=关系字段齐备的合法形状
+语义错件、FX17 身份错配继承完整正控制、FX21 八参完整仅错位）。锚点
+由 generate_anchors.py 从冻结 zip+V2 span 机械生成（anchors.json，
+span==行号实测对齐），原语目录行号不再手写。纪律沿用：红灯=语义断言失败、突变可复跑（定义+锚点落
 review_outputs/closure-{commit}/）、快照 try/finally、双跑逐字节。
 本轮仅 8 卡+四函数域，本机执行。
 
