@@ -1,149 +1,147 @@
-# 语义表示基础层与首批整卡翻译闭合试点——计划（送审稿 v1）
+# 语义表示基础层与首批整卡翻译闭合试点——计划（送审稿 v2）
 
-前置：完整性缺口总账已正式关闭（`92f9c11`，closed/gap_listed=0/13,224，
-[closeout](completeness-closeout.md)）；v8 与总账九件产物为只读基线。
-本轮按总账 backlog 另立补齐计划（总账计划 §五.4 约定）。
+v1 暂不通过（2026-10-27 独立复核五处，见
+[review-v1](../../../review_outputs/closure-pilot-plan-independent/review-v1.md)）：
+①表示不能自证闭合（O-REG 反自引）+缺目标语义合同；②O-TRIGGER/handler 判据
+不覆盖实际卡（非 EVENT 码、标量 SetValue）；③保真仅数量与跨度对账不足；
+④267 只是根卡集合，域边界未算清；⑤字段合同未定型+退出码口径冲突。
+八卡名单保留；独立重数确认 272/267/15 组。本 v2 逐条整改，本轮送审=
+**§三判据表、§六字段契约、§四 R/D 逐键清单**三项口径（材料包
+`review_outputs/closure-pilot-plan-v2/`）；口径通过后放行闭合记录构造。
+**两个完成标准分开声明**：试点验收 = 判据冻结 + 8 张请求根卡 closed
+（267 开放实例逐实例有着落）+ 依赖域 D 闭合（75 键）+ 独立复核通过。
+全池扩产不获放行；G-dynamic（268）/G-review（72）不在本轮；评分/GA 后置；
+v8 与已关闭总账只读。判据不满足宁可 gap_listed，不许冒充 closed。
 
-**本轮送审范围**：§三 翻译目标与证明规则（判据表）、§四 试点卡名单、
-§五 产物契约。批准后先交付「应闭合实例全集对账」原型复核口径，再进记录
-构造（沿总账 §五.1→§五.2 两步放行先例）。
+## 一、基线与数字宇宙（v2 更正，全部实测可复跑）
 
-**两个完成标准分开声明**：本试点验收 = **判据表冻结 + 8 张卡在新判据下
-translation_status=closed（267 个开放义务实例逐实例有着落）+ 独立复核
-通过**。**全池扩产不获放行**——试点通过后按共享能力/依赖簇另立扩池计划；
-G-dynamic（268 实例）与 G-review（72 实例）两族明确不在本轮；评分消费/
-调分/GA 接线继续后置。判据不满足宁可 gap_listed，不许冒充 closed。
-
-## 一、基线与数字宇宙（以下数字全部本机实测）
-
-- 总账：17 组缺口、2,647,430 个开放义务实例、13,224 卡（backlog.json
-  totals）。主要阻塞：O-REPR-STRUCT 1,143,778 / O-DEP 563,622 /
-  O-IDENT 470,709 / O-ACTION（非 wired）10,394。
-- 满足判据现状（`completeness_aggregate.instances_for`，冻结）：仅四条——
-  ①wired_action 的 O-ACTION 且有 v8 原子引用→translated；②text_only→
-  not_applicable；③O-IDENT 且身份 proven（Duel/Effect/aux 词法接收者）→
-  not_applicable；④needs_review→unproven。**其余一律 gap**：既有 v8
-  atoms/S1–S3 产物虽存在，但审计判据未把它们作为义务表示来源，试点
-  判据表是它们的首次入账通道。
-- 义务实例键 = `path#ptr#obligation[#role]`（审计冻结格式）；实例状态 ∈
-  translated / not_applicable（须 basis）/ gap / unproven。
-- 试点宇宙：8 张卡合计 **272** 个义务实例，其中开放 **267**、现判据已
-  闭合 **5**（wired 原子等）；覆盖 17 族中的 **15 族**。
-- 库卡 utility.lua 自身 4,448 实例全开放；本轮只做**可达函数域的部分
-  闭合**（见 §三 O-DEP），不宣称整库闭合，库卡 translation_status 保持
-  gap_listed。
+- 总账：17 组缺口、2,647,430 开放实例；**13,224=13,221 卡+3 库（脚本数）**。
+- 满足判据现状（冻结 instances_for 四条）：仅 wired 原子抵 O-ACTION、
+  text_only 豁免、O-IDENT 词法 proven（Duel/Effect/aux）、needs_review
+  记 unproven；其余一律 gap。v8/S1–S3 产物按已证明适用范围入账（P5 原则）。
+- **R（8 张请求根卡）=272 实例；R_open=267；R_base=5**。5 个既有满足
+  实例逐一列名核验（roster root_base 节）：P8 Stringid 结构豁免、
+  P8 SendtoGrave v8 原子（SEND_TO_GY）、P3/P4 aux 接收者身份豁免、
+  P5 Stringid 结构豁免——非「两个 wired 满足实例」。
+- **D（传递依赖域）=75 键**：AddCodeList 22、EnableChangeCode 50、
+  TRUE 1、bit.band 2（五个函数体合计 75 为已确认下界，进入边 E1–E5
+  逐条有依据）。utility.lua 4,448 总/4,435 开放（非全开放）。
+- **Ω=R_open∪D=342**。utility.lua V2 effects 数组为空：域内生命周期即
+  调用行 O-REG 实例（已含 75 内），**不存在可反引的 /effects/N 行**；
+  P4 卡内 EffectRecord=0（效果在 helper 域创建，属特设覆盖项）。
+- 域边界未预先封死：实施中发现 roster 外缺口按 P2 回报边界，不强制 closed。
 
 ## 二、目标与非目标
 
-目标：让第一批真实卡从 `gap_listed` 变为 `closed`，并在此过程中冻结
-「什么表示、什么证据、什么依赖闭合算完成一条义务」的基础判据，使同一套
-判据可直接用于扩池。非目标：全池扩产、G-dynamic/G-review 归类翻译、
-评分/GA 接线、任何冻结件改动。
+目标：冻结「什么表示、什么证据、什么依赖闭合计完成一条义务」并让 8 张
+请求根卡 closed（验收对象=请求根卡，**不要求 utility.lua 整库闭合**）。
+非目标：全池扩产、G-dynamic/G-review、评分/GA 接线、冻结件改动。
 
-## 三、翻译目标与证明规则（判据表，本轮冻结对象）
+## 三、翻译目标与证明规则 v2（判据表；机器版=criteria_draft.json）
 
-三条原则，先于逐类判据：
+五原则：**P1 判据守恒**——认领集 C 与未认领集 U 是所审域开放全集 Ω 的
+互斥分割，交付时 |U|=0；键逐字取自冻结总账，不得发明，R_base/域外键
+不得计入认领。**P2 依赖闭包递归**——依赖目标义务递归闭合；函数域按
+roster 边进入；函数值引用、默认实参、间接回调、跨文件边均入闭包
+（不只找 Call 节点）；未解析目标保留 gap；递归/互引函数只可经显式递归
+表示证明，禁止 visited 或互指 closed 记录自动销账。**P3 反向来源**——
+表示回指唯一源位置，目标引用带身份（path+function+SHA）；源删除/篡改
+须由核心判据变红。**P4 原语信任边界**（§四）。**P5 既有产物复用**——
+v8/S1–S3 按已证明适用范围入账，不足保留开放；R_base 5 键逐条核验既有
+证据，不跳过。
 
-1. **判据守恒**：闭合记录认领的实例键集合 ⊆ 冻结总账实例键全集
-   （逐键对账，不得发明义务；未认领实例=开放，双向断言）。
-2. **依赖闭包递归**：一条义务的表示所引用的依赖目标，其自身义务必须
-   同样闭合（handler 体、过滤器体、可达 helper 函数体均递归入账；
-   跨文件 helper 以函数为单位闭包，不扩展到整库）。
-3. **反向来源**：每条表示可回指唯一源位置（path+ptr+源 SHA）；源删除
-   或篡改后判据必须失败——此性质由突变负例承重，不由文档声明承重。
+逐义务判据（表示/闭合/负例；完整 payload 见 criteria_draft.json）：
 
-逐义务类判据（表示形态 / 证据 / 闭合判据）：
-
-| 义务 | 表示形态 | 闭合判据 |
+| 义务 | 表示 | 闭合判据与负例（要点） |
 |---|---|---|
-| O-REPR-STRUCT | 结构槽位记录：非调用节点（LocalAssign/BinOp/If/Return/Assign/FuncLit/Goto/Label）与调用实参树逐槽保存（节点类型、子键、字面量照录），不求值 | 记录槽与 V2 树逐槽对应、指针可解析；试点卡内全部结构节点全覆盖 |
-| O-IDENT | 身份证明记录：绑定链（`e1`←CreateEffect 返回@site、形参角色、`g`←查询返回）；Duel/Effect/aux 词法 proven 沿用 | 冻结身份规则逐条命中（沿 S1 绑定求值先例）；证不出=该卡不得 closed |
-| O-DEP | 依赖闭合记录：Duel 引擎调用→引擎 API 引用（名+实参事实照录）；Card/Group 过滤器→过滤器表示+体内递归；math/bit/string→标准库映射表；本地/跨文件 helper→函数闭包记录指针 | 依赖目标可解析且目标义务闭合（递归）；引用主形态=Field 点路径值引用（S1 教训，不按静态 Name 假设） |
-| O-DECL-ATTR | 声明槽位记录：每 Set* 调用→(role, 实参事实) | role 与冻结 SET_ROLE 表一致、实参可回查源 |
-| O-TRIGGER | 事件槽：SetCode(EVENT_*) 枚举+注册语境 | 同上，事件名进枚举闭集 |
-| O-CONDITION / O-COST / O-TARGET / O-OPERATION | handler 记录：函数身份解析到定义指针+体内义务递归闭合；该 site 在 S1–S3 覆盖内时并引既有产物 | 四角色与 ROLE_OBLIGATION 冻结表一致；handler 体不是豁免区 |
-| O-LIMIT / O-DURATION | 计数/重置槽：count、code 表达式事实、reset 掩码照录分解 | 槽位可回查源；掩码分解逐项对照枚举闭集 |
-| O-REG | 引用冻结总账 EffectRecord 行+逐源创建候选去向/不适理由 | 与 EffectRecord 逐键一致（总账已有账，闭合记录只引用不重算） |
-| O-ACTION | wired：既有 v8 原子引用（现状沿用）；非 wired：动作引用记录（动作名+实参事实+reason 槽照录，REASON 先例） | 记录回指调用点；wired 合成面逐字段锁 |
-| O-FIDELITY | 整卡保真：独立 Lua 侧语句清单（verifier 自带扫描，不导入转换器 parser）与 V2 树块级节点对账（函数数/语句数/跨度覆盖） | 全语句覆盖断言；**删一条语句后对账必须失败**（突变承重） |
-| O-UNCLASSIFIED-GAP | 无（不在试点） | 保持 unproven 开放 |
+| O-REPR-STRUCT | struct_slot（node_kind/子槽/运算符原拼写/字面量/ConstRef 名照录） | 逐槽与 V2 独立重放对应；负例=只有指针无载荷 |
+| O-IDENT | identity_proof（规则 id+绑定链） | identity_rules_v2 逐条命中（IR-PARAM-SELF/HANDLER、IR-LOCAL-CREATE/QUERY、IR-ALIAS、IR-LIB-NS/TABLE、IR-CHAIN-RECV、IR-FIELD-RECV）；证不出=不得 closed |
+| O-DEP | dep_record（target kind+实参事实照录） | primitive 在合同内；函数域在 roster 且递归闭合；负例=合同外终点、目标域未闭合仍 closed |
+| O-DECL-ATTR | decl_slot（role+效果对象绑定+实参） | role 与冻结 SET_ROLE 一致；槽挂错对象=红 |
+| O-TRIGGER | code_slot（effect_type+code+码册 class+装配语境） | 义务=effect_code_contextual，**不收窄为事件**：(type,code)∈码册；七实例中仅 P7 EVENT_SUMMON_SUCCESS 是事件码，其余按 passive_property/rule_grant/rule_modifier/rule_restriction 分类（码册 7 项见判据表）；负例=非 EVENT 码冒充事件、PIERCE↔DIRECT_ATTACK 互换 |
+| O-CONDITION/COST/TARGET | handler_function（定义引用+体内域闭合） | 解析到函数定义+体内递归；S1–S3 覆盖内并引（带适用范围声明） |
+| O-OPERATION | handler_function **或 value_expression**（按载荷二分） | SetValue(code) 标量载荷=表达式+参数绑定闭合，不要求解析到函数定义；负例=标量被误判 handler |
+| O-LIMIT / O-DURATION | limit_slot / duration_slot | count/code/scope 标志逐项对照枚举闭集；reset 掩码成员照录分解 |
+| O-REG | lifecycle_record（creation→assembly→registration→runtime_context 各关系独立取证） | **总账行仅作 source_ledger_refs 来源证据，禁止作表示本体（反自引删除）**；候选逐个判定去向；负例=ledger_ref 冒充表示 |
+| O-ACTION | wired=atom_ref（v8 身份字段逐字段锁）；非 wired=action_ref（**primitive_id+实参事实+reason 槽+合同状态影响约定**） | PayLPCost 落 PC-DUEL-PAYLPCOST 条目（写 LP）；合同外动作=红 |
+| O-FIDELITY | fidelity_report | **逐语句逐表达式对应**：独立 Lua 清单（verifier 自带扫描，不导入转换器 parser）×V2 清单，对应字段=种类/运算符/字面量/常量名/Name id/方法名/字段名/实参顺序/隐式 self/分支结构/返回个数/绑定目标；规范化白名单 N1–N5 外不允许；子集外构造拒绝闭合；范围=R 全卡+D 四函数域（utility.lua 整卡保真不在本轮）；负例=同形错树（==↔~=、3000↔300、PIERCE↔DIRECT_ATTACK）+漏表达式+错绑定必须由本判据红 |
 
-用户点名能力的落点：条件=O-CONDITION handler 记录+分支守卫进结构槽；
-分支=IfStep/orelse 结构槽（S3 先例，试点卡无 S3 覆盖 site 时由结构槽
-承重）；返回值=ReturnStep 结构槽+表达式事实（NATIVE_RETURN 先例）；
-变量=O-IDENT 绑定链；效果声明/次数限制/持续时间=声明槽；动作与函数
-依赖=O-ACTION/O-DEP 两行。
+## 四、R/D 逐键清单与依赖域（roster；生成器可复跑）
 
-## 四、试点卡名单（8 张，特征分层，数字实测）
+`domain_roster_draft.jsonl`（354 行）：meta+counts+**5 条进入边逐条依据**
+（E1 P3→AddCodeList 调用；E2 P4→EnableChangeCode 调用；E3
+EnableChangeCode→AddCodeList 传递调用；E4 EnableChangeCode→TRUE
+**默认实参函数值引用**（`condition=Auxiliary.TRUE`，非 Call 节点，
+SetCondition(condition) 间接回调）；E5 P6→bit.band——**本池有 Lua 实现
+（utility.lua:15-17）故入域而非引擎黑盒**）+267 个 R_open 键+5 个
+R_base 键（带既有证据种类）+75 个 D 键。键=总账 translation[i].id 原文。
+闭包以函数为单位；依赖环不得自动销账（P2）。域外目标未解析=保留 gap。
 
-| # | 卡 | 形状特征 | 义务总/开放 | 开放族分布 |
-|---|---|---|---|---|
-| P1 | c11125718 ランサー・ドラゴニュート | 静态单效果（PIERCE），最小真实卡 | 17/17 | decl2 dep3 reg2 struct5 ident3 trig1 fid1 |
-| P2 | c18724123 インフェルニティ・アーチャー | 静态+条件（手卡为零查询） | 29/29 | cond1 decl3 dep6 reg2 struct10 ident5 trig1 fid1 |
-| P3 | c64342551 バグロス Mk－3 | 条件+环境查询+aux.AddCodeList | 28/27 | cond1 helper1 decl3 dep5 reg2 struct9 ident4 trig1 fid1 |
-| P4 | c26439287 プロト・サイバー・ドラゴン | 单 helper（跨文件 EnableChangeCode，15 行） | 4/3 | helper1 struct1 fid1 |
-| P5 | c68018709 失楽の聖女 | 次数限制（DUEL 级）+文本描述 | 36/35 | limit1 decl6 dep7 reg2 struct10 ident7 trig1 fid1 |
-| P6 | c18325492 ジャイロイド | 次数限制+值函数（bit 引擎依赖） | 40/40 | limit1 oper1 decl6 dep8 reg2 struct12 ident8 trig1 fid1 |
-| P7 | c64892035 遅すぎたオーク | 持续时间 SetReset+运行时二级效果创建 | 53/53 | dur1 oper1 decl6 dep10 reg4 struct18 ident10 trig2 fid1 |
-| P8 | c16229315 ゲール・ドグラ | 全套 cost/target/operation；wired SendtoGrave（已闭合 2 实例）与非 wired PayLPCost 同卡呈现 | 65/63 | action1 cost1 target1 oper1 decl7 dep13 reg2 struct27 ident9 fid1 |
+## 五、试点卡名单（8 张保留；注释更正）
 
-按 P1→P8 顺序闭合，每卡闭合即独立可验收（先证明能完整翻译并独立验收
-一张卡，再谈批次）。P3/P4 的跨文件闭包域=utility.lua 中
-EnableChangeCode（15 行）、AddCodeList（14 行）可达函数体；P8 的
-SelectMatchingCard/Hint 走 O-DEP 过滤器/交互分支。选卡程序与逐卡统计
-可复跑：`_tmp_pilot_cardpick.py`（工作区根，含全部谓词与来源）。
+| # | 卡 | 形状特征 | 义务总/开放 |
+|---|---|---|---|
+| P1 | c11125718 | 静态单效果（**EFFECT_PIERCE，非 EVENT 码**） | 17/17 |
+| P2 | c18724123 | 静态+条件（手卡为零查询） | 29/29 |
+| P3 | c64342551 | 条件+环境查询+aux.AddCodeList | 28/27 |
+| P4 | c26439287 | 单 helper EnableChangeCode；**卡内 EffectRecord=0（效果在 helper 域创建，特设覆盖项）** | 4/3 |
+| P5 | c68018709 | 次数限制（DUEL 级）+文本描述 | 36/35 |
+| P6 | c18325492 | 次数限制+值函数（bit.band 入域） | 40/40 |
+| P7 | c64892035 | 持续时间 SetReset+运行时二级效果（EVENT_SUMMON_SUCCESS+运行时 CANNOT_ATTACK） | 53/53 |
+| P8 | c16229315 | 全套 cost/target/operation；wired SendtoGrave+非 wired PayLPCost 同卡 | 65/63 |
 
-## 五、产物契约（旁路层，冻结件只读）
+按 P1→P8 逐卡闭合，每卡独立可验收。选卡程序 `_tmp_pilot_cardpick.py`
+（工作区根，未入库）：八层池谓词可复跑（命中 30/138/15/163/11/10/53/176），
+点名卡逐张断言落在对应池内，末尾断言锚点 272/267/15。
 
-- `docs/wire/closure_contract/`：冻结判据表（机器可读）、实例键对账
-  manifest、最小正反夹具（入库，沿 completeness_contract 先例）。
-- 产物（留本地，不入库，沿 v8 边界先例）：`closure_records.jsonl`
-  （主产物，主键=实例键；列：表示、证据 kind、deps 实例键表、basis）、
-  `closure_cards.jsonl`（逐卡折叠：认领数/开放数/translation_status）、
-  `closure_run.json`（schema=closure v1：判据表版本、冻结总账五件与
-  源 zip SHA、产物 SHA、退出码 0/1/2）。
-- CLI：`wire-closure --cards <path…>`（cli_wire.py 追加入口）。退出码：
-  0=交付且逐卡 closed 判定成立；1=存在开放/失败卡；2=闸门/版本拒绝零产物。
-  exit 0 与 closed 数解耦陈述。
+## 六、产物与字段合同（机器版=field_contract_draft.json）
+
+- `closure_records.jsonl`：主键 id（Ω 内，全表唯一）；claim ∈
+  translated/not_applicable（basis_id 必须在豁免声明中）；representations
+  ≥1（kind/artifact/identity{path,function,script_sha256}/payload）；
+  evidence{source_ptr,源 SHA,target_refs}；**deps 为本合同新边格式**
+  （instance/function_domain{path,function}/primitive 三种，跨文件显式
+  声明，**不改写、不重释冻结总账 deps 字段**）；contract_versions 锁
+  四版本+roster SHA。拒绝：重复认领、发明键、伪造豁免、身份错配、
+  deps 目标开放仍 closed、ledger_ref 冒充表示。
+- `closure_cards.jsonl`：逐行 root/domain 两 scope；base_verified 逐条
+  （verdict pass/fail）；failures（stage+reason_code 枚举）；
+  audit_failed=整卡零记录提交（S4 先例）。
+- `closure_run.json`：schema=closure-run-v1；inputs 锁冻结总账五件+V8
+  atoms+源 zip+DB SHA；request=精确请求集；counts 分开统计
+  cards_closed/cards_gap_listed/cards_audit_failed。
+- **退出码统一**：0=请求根卡全部 closed 且全域 unclaimed=0 且 base 全
+  pass；1=存在 gap_listed 或 audit_failed；2=闸门/版本拒绝零产物。
+  删除 v1「exit 0 与 closed 数解耦」表述（口径冲突）。
+- 公共纪律：递归键序（禁构造序）、LF、精确类型（布尔非 0/1）、双跑
+  逐字节、run 无环境字段。
+
+## 七、独立核验与突变
+
+verifier 零生产导入：①键守恒=「C 与 U 是 Ω 互斥分割，最终 |U|=0」
+（非「267 与认领集互补」）；②逐记录回放源+目标身份；③保真核心判据
+（同形错树/漏表达式/错绑定必须由它红，外层 SHA 不充数）；④独立折叠
+重算逐卡 status（单卡隔离）。突变 ≥20（fixtures_draft.json FX01–FX20：
+判据 4+fidelity 5+守恒 4+合同 6+正例 2）。纪律沿用：红灯=语义断言
+失败、突变可复跑（定义+锚点落 review_outputs/closure-{commit}/）、
+快照 try/finally、双跑逐字节。本轮仅 8 卡+四函数域，本机执行。
+
+## 八、实施顺序（v2 收紧）
+
+1. **本轮**：判据表+字段契约+R/D 逐键清单三项口径送审复核。
+2. 口径通过后：判据表/原语合同/字段契约/夹具冻结入
+   `docs/wire/closure_contract/` → 记录构造放行，按 P1→P8 逐卡闭合
+   （每卡交付逐实例闭合清单+域清单对账）。
+3. CLI wire-closure+verifier 四件+突变 20+双跑逐字节。
+4. 归档 review_outputs/closure-{commit}/，提交推送送独立复核。
+5. 试点通过后另立扩池计划；评分接线继续后置。
 
 | 文件 | 职责 | 行限 |
 |---|---|---|
-| wire/closure_inputs.py | 总账实例键装载+守恒双向断言 | ≤200 |
-| wire/closure_structure.py | 结构槽位记录 | ≤200 |
-| wire/closure_identity.py | 身份证明（冻结规则装载+绑定链） | ≤200 |
-| wire/closure_deps.py | 依赖闭合（引擎/过滤器/标准库/helper 指针） | ≤200 |
-| wire/closure_declarations.py | 声明/触发/限制/时长槽 | ≤200 |
-| wire/closure_actions.py | 动作引用（wired 合成+非 wired） | ≤200 |
-| wire/closure_fidelity.py | 语句级保真对账 | ≤200 |
-| wire/closure_run.py | 装配+逐卡折叠+run | ≤200 |
-| wire/closure_rules.py | 判据表装载+逐实例裁决 | ≤200 |
+| wire/closure_inputs.py | Ω 键装载+守恒互斥分割断言 | ≤200 |
+| wire/closure_structure.py / _identity.py / _deps.py / _declarations.py / _actions.py / _fidelity.py | 各表示构造 | 各≤200 |
+| wire/closure_rules.py | 判据表+豁免+身份规则装载与逐实例裁决 | ≤200 |
+| wire/closure_run.py | 装配+折叠+run+退出码 | ≤200 |
 | cli_wire.py | wire-closure 入口 | ≤200 |
-| docs/wire/verify_closure_rows.py / _replay.py / _fidelity.py / _independent.py | 行守恒/回放/保真/独立折叠重算 | 各≤200 |
+| docs/wire/verify_closure_rows.py / _replay.py / _fidelity.py / _independent.py | 守恒/回放/保真/独立折叠 | 各≤200 |
 | wire/tests/test_closure_*.py | 夹具/负例/突变承重 | 各≤200 |
-
-## 六、独立核验与验收面
-
-1. **行守恒**：闭合记录键集 ⊆ 总账实例键集，且 267 个开放实例与记录
-   认领集恰互补（verifier 独立重算，零生产导入）。
-2. **回放（账→源）**：每条表示回查源 JSON+源 SHA+目标引用存在性；
-   deps 表逐键递归核对闭合状态。
-3. **保真**：独立语句清单对账+删语句负例必须红。
-4. **独立折叠**：verifier 从冻结总账+记录独立重算 8 卡
-   translation_status，与 closure_cards 逐字段全等；单卡隔离复算。
-5. **突变锁（≥12，全承重、可复跑）**：伪造 closed（无源指针/键不在账）、
-   发明义务键、deps 目标开放仍 closed、删语句对账仍绿、e1 冒充 proven、
-   声明 role 篡改、表示引用错 SHA、判据表与记录不一致、折叠与记录脱钩、
-   记录键序/精确类型漂移、wired 合成面字段篡改、库函数域越界（把整库
-   记成已闭合）。
-6. 纪律沿用：红灯=语义断言失败非无关异常；突变定义+锚点落
-   review_outputs/closure-{commit}/；快照改动 try/finally 恢复；双跑
-   逐字节；全池扫描不上（仅 8 卡+两库函数域，本机执行）。
-
-## 七、实施顺序（批准后）
-
-1. 判据表+夹具冻结 → 「应闭合实例全集对账」原型（267 实例逐键清单）
-   先行送审复核口径。
-2. 记录构造+保真对账，按 P1→P8 逐卡闭合；每卡交付逐实例闭合清单。
-3. CLI+verifier 四件+突变 12+双跑逐字节+编译与行限闸。
-4. 归档 review_outputs/closure-{commit}/，提交推送后送独立复核。
-5. 试点通过后另立扩池计划（按共享能力/依赖簇分批）；评分接线继续后置。
