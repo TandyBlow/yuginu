@@ -1,8 +1,9 @@
 """Independent folds from verified ledger rows; no producer imports."""
 import collections
 import json
-from verify_completeness_source import equal
+from verify_completeness_source import ordered_equal as equal
 from verify_completeness_rows import GAP, REASON
+from verify_completeness_dependencies import source_candidates
 
 KINDS = {"G-action": "action_family", "G-structure": "field", "G-decl": "declaration",
          "G-trigger": "declaration", "G-condition": "declaration", "G-cost": "declaration",
@@ -62,15 +63,16 @@ def check_card(actual, rows, source, library):
     path, kind, status, _, _ = source
     gaps = [{"gap_id": inst["gap_id"], "obligation": inst["obligation"], "ptr": r["ptr"], "reason": REASON}
             for r in rows for inst in r["translation"] if inst["status"] in ("gap", "unproven")]
-    methods = {r["callee"]["method"] for r in rows if r["primary_class"] == "helper_call"}
+    dependencies = source_candidates(source, rows, library)
     expected = {"path": path, "source_kind": kind, "accounting_status": "complete",
                 "translation_status": "gap_listed" if gaps else "closed",
                 "obligations_total": sum(len(r["translation"]) for r in rows),
                 "obligations_open": len(gaps),
                 "class_counts": dict(collections.Counter(r["primary_class"] for r in rows)),
                 "converter_status": status, "gaps": gaps,
-                "lib_deps": sorted({library[f"Auxiliary.{m}"] for m in methods if f"Auxiliary.{m}" in library})}
+                "lib_deps": sorted({p for c in dependencies for p in c["library_paths"]})}
     equal(actual, expected, f"per_card fold {path}")
+    return dependencies
 
 
 def check_backlog(actual, state):

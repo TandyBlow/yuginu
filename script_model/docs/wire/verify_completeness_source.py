@@ -36,6 +36,19 @@ def equal(left, right, label):
         right, sort_keys=True, ensure_ascii=False), label
 
 
+def ordered_equal(left, right, label):
+    """Keep exact value/type checks and validate every contractual object order."""
+    equal(left, right, label)
+    pending = [(left, right, "")]
+    while pending:
+        actual, expected, pointer = pending.pop()
+        if isinstance(expected, dict):
+            assert list(actual) == list(expected), f"{label}: field order {pointer}"
+            pending.extend((actual[k], expected[k], pointer + "/" + k) for k in expected)
+        elif isinstance(expected, list):
+            pending.extend((a, b, f"{pointer}/{i}") for i, (a, b) in enumerate(zip(actual, expected)))
+
+
 def frozen_classifier():
     manifest = read(CONTRACT / "manifest.json")
     for name, digest in manifest.items():
@@ -103,8 +116,8 @@ def atom_refs():
     for atom in jsonl(directory / "atoms.jsonl"):
         refs.setdefault((atom["path"], atom["site"]), []).append(
             {"path": atom["path"], "site": atom["site"], "atom_type": atom["atom_type"],
-             "script_sha256": atom["script_sha256"],
-             "function": atom["function"], "relation": "action"})
+             "function": atom["function"], "script_sha256": atom["script_sha256"],
+             "relation": "action"})
     for group in refs.values():
         group.sort(key=lambda r: r["atom_type"])
     return refs

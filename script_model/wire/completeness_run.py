@@ -10,6 +10,7 @@ from .completeness_rows import card_rows, fold_card
 from .completeness_scan import scan_script
 from .completeness_inputs import prepare_inputs, emit_manifest
 from .completeness_finish import finalize
+from .completeness_dependencies import library_candidates
 from .gate import DEFAULT_BUILD_ZIP_HASH, load_rows
 
 
@@ -36,7 +37,7 @@ def run_completeness(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
             except (ValueError, AttributeError):
                 names = {}
             for name in names:
-                library[name] = path
+                library.setdefault(name, []).append(path)
     summaries, backlog = [], {}
     matrix = {"classes": {}, "rules": collections.Counter(),
               "lifecycle": collections.defaultdict(collections.Counter),
@@ -66,10 +67,9 @@ def run_completeness(db, out, cards=None, expect_zip=DEFAULT_BUILD_ZIP_HASH,
                 continue
             from .completeness_collect import collect
             collect(entries, matrix, backlog, stats)
-            methods = {r["callee"]["method"] for r in entries
-                       if r["primary_class"] == "helper_call"}
-            summary["lib_deps"] = sorted({library[f"Auxiliary.{m}"]
-                                          for m in methods if f"Auxiliary.{m}" in library})
+            summary["_lib_candidates"] = library_candidates(entries, library)
+            summary["lib_deps"] = sorted({p for c in summary["_lib_candidates"]
+                                          for p in c["library_paths"]})
             for entry in entries:
                 stream.write(json.dumps(entry, ensure_ascii=False) + "\n")
             summaries.append(summary)

@@ -1,5 +1,12 @@
 {
- "status": "candidate_awaiting_independent_review",
+ "status": "candidate_awaiting_independent_recheck",
+ "previous_candidate": "f40264b",
+ "fixed_review_groups": [
+  "R1",
+  "R2",
+  "R3",
+  "R4"
+ ],
  "verification": {
   "scripts": 13224,
   "nodes": 1212575,
@@ -10,19 +17,24 @@
  },
  "artifacts": {
   "node_ledger.jsonl": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8",
-  "coverage_matrix.json": "eb7094627a319518616306b169b9198e89d80d7e8901bd0d59875d8a8f2f25de",
-  "per_card.jsonl": "ba1080b93b520b24c542d3371822e5101c5c539f745976dc9842730c0ba027b4",
+  "coverage_matrix.json": "bdfca237cb7ed27b2edd9b3732b0a94ed5eb11e0cc2c1e88ea28dc193967e28f",
+  "per_card.jsonl": "6ef9f0cab8aa0ed9f55ea9d9a1b144c766c4626d0adf797475fba1ea72e6c870",
   "backlog.json": "560fc254df6bd94aae806c1c7ba9a80ec7c7c8b8d12268990db63fe1e927ab32",
-  "source_manifest.json": "8352c85243a2aa8dbf1a920142531a18f3c60e23f8b8c6b02680cccd2005e516"
+  "source_manifest.json": "cfd63284584c428ddd6241bf5dea2425be69b3762b9a5d193a9e62e9ad93ad9b"
  },
- "regression_tests": 386,
- "final_targeted_tests": 10,
- "semantic_mutation_cases_rejected": 17,
- "compiled_files": 28,
+ "tests": 402,
+ "tests_exit": 0,
+ "new_R3_R4_negative_subcases": 85,
+ "original_review_required_counterexamples_rejected": 7,
+ "getid_previously_missing": 730,
+ "getid_remaining_missing": 0,
+ "wired_v8_sites": 20161,
+ "wired_v8_view_records": 23162,
+ "compiled_files": 33,
  "max_python_lines": 191,
- "source_samples": 30,
- "exclusion_witnesses": 9,
  "frozen_files_unchanged": 38,
+ "approved_files_unchanged": 9,
  "fresh_source_rows_identical": 13224,
- "meaning": "Gap ledger candidate; zero cards declared fully translated"
+ "node_ledger_and_backlog_sha_unchanged": true,
+ "meaning": "Gap ledger resubmission; no card declared fully translated"
 }

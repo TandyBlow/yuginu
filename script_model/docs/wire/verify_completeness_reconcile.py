@@ -34,7 +34,8 @@ def reconcile(state, paths):
                       "unmatched_source": len(extras), "unmatched_attrs": sum(counts.values()),
                       "unmatched_source_positions": extras[:40], "positions_more": max(0, len(extras) - 40)})
     related = {(r["path"], ptr) for r in state["records"] for ptr in r["source_candidates"]}
-    return {"wired_tree_calls": len(wired), "wired_v8_sites": len(atom_keys),
+    return {"wired_tree_calls": len(wired), "wired_v8_sites": len(represented),
+            "wired_v8_view_records": len(atom_keys),
             "wired_delta": len(wired) - len(represented),
             "wired_delta_explained": [f"{p}#{ptr}" for p, ptr in sorted(wired - represented)],
             "decl_source_vs_attrs": decls,

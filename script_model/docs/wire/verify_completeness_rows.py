@@ -1,5 +1,5 @@
 """Independently reconstruct each row's semantic contract from source and taxonomy."""
-from verify_completeness_source import call_parts, function, equal
+from verify_completeness_source import call_parts, function, ordered_equal
 
 GAP = {"O-ACTION": "G-action", "O-REPR-STRUCT": "G-structure", "O-DECL-ATTR": "G-decl",
        "O-TRIGGER": "G-trigger", "O-CONDITION": "G-condition", "O-COST": "G-cost",
@@ -45,7 +45,7 @@ def check_row(row, path, digest, ptr, node_info, all_nodes, classifier, catalog,
         expected.update(primary_class="lua_to_v2_fidelity", roles=["source_fidelity"], obligations=["O-FIDELITY"])
     expected["rule_id"] = expected["primary_class"]
     expected["translation"] = translations(expected, catalog, refs)
-    equal(row, expected, f"row contract: {path}#{ptr}")
+    ordered_equal(row, expected, f"row contract: {path}#{ptr}")
 
 
 def translations(row, catalog, refs):

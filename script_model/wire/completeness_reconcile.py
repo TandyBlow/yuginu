@@ -46,7 +46,8 @@ def reconciliation(matrix, paths):
     scan = {(p, s) for p, s, _ in matrix["nonwired"]}
     gap_sites = set(gaps)
     related = {(r["path"], p) for r in matrix["record_creation"] for p in r["source_candidates"]}
-    return {"wired_tree_calls": len(wired), "wired_v8_sites": len(atoms),
+    return {"wired_tree_calls": len(wired), "wired_v8_sites": len(sites),
+            "wired_v8_view_records": len(atoms),
             "wired_delta": len(wired) - len(sites),
             "wired_delta_explained": [f"{p}#{s}" for p, s in sorted(wired - sites)],
             "decl_source_vs_attrs": declarations(matrix["decl"], matrix["attrs"]),

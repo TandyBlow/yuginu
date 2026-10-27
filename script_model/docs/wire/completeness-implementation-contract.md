@@ -23,16 +23,31 @@
 - `coverage_matrix.totals` 保持原 8 键；SourceRef 通过 by_class 独立计数，
   不混入 12 类非调用结构节点。by_rule 值固定 `{calls: int}`。
   `reconciliation` 增 creation_candidates/effect_source_relations；
+  wired_v8_sites 单位固定为唯一 `(path,site)`，全池为 20,161；
+  wired_v8_view_records 另列视图记录数 23,162，二者分别独立重算。
   声明对账补收 attrs 实有的 SetLabel/SetLabelObject 同名源调用，仍不把
   同名调用当作 Effect 身份证明。未匹配位置截断可经主账全量恢复。
 - `source_manifest.json` 穷举每脚本 path/kind/status/Lua SHA/原始 V2 JSON
   SHA，绑定压缩包版本、冻结规则文件和本次生产模块 SHA；库符号及受影响卡
   路径映射同列。依赖是否闭合依旧由对应 O-DEP 缺口表达，不因解析到库文件
   就认为已翻译。所有 Lua→V2 保真义务保持开放。
+  library_symbols 为 `symbol: [候选库路径]`，保留跨库同名定义，不覆盖候选。
+  对有 O-DEP 的普通 Name 调用按完整名称查候选，静态字段调用按词法限定名
+  查候选（aux 仅作 Auxiliary 的词法别名）；不能证明唯一绑定时仍保留路径。
+  library_dependency_candidates 按脚本列出 `{ptr,symbol,library_paths,status,
+  obligation_id,gap_id}`，status 固定 unproven，指回主账已有的开放 O-DEP。
+  lib_deps 与 library_open_dependencies 为上述候选路径的并集。库节点本身
+  的候选边一并保留，可追查跨库开放依赖，不宣称依赖闭包已经证明。
 - `artifact_manifest.json` 绑定主账、matrix、per_card、backlog 和 source_manifest
   五件 SHA；run.fidelity_evidence 引用两个清单及其 SHA，明确它们只证明版本
   与产物完整性，不证明转换保真。run 顶层仍为原 16 键；时间/路径为环境字段，
   其余稳定字段双跑一致。artifact 清单所列五件及清单自身双跑逐字节相同。
+  两份 run 均须先独立核对全部字段、键序、精确类型与绑定值，再比较稳定
+  字段。started_at/db/out 必须是非空字符串，wall_seconds 为非 bool 的
+  有限非负数，环境字段仅允许值不同，不允许缺席或类型错误。
+  fidelity_evidence 恰为 source-manifest、artifact-manifest 两项；每项固定
+  name/artifact/sha256/scope 四键及顺序，前三项绑定各自清单，scope 固定为
+  生产器现有的两条版本/完整性范围声明，不接受空证据、扩展键或保真升级。
 - backlog 按 `(kind,id)` 排序，17 个稳定缺口桶覆盖所有开放义务；每条义务
   实例 ID、源位置和 gap_id 在主账完整保留。source_ptrs 仅显示前 20 项，
   positions_more 等于剩余义务实例数；distinct_cards 按完整路径集计算。
@@ -46,3 +61,9 @@
 类型复算引用及状态，再独立折叠 per_card、matrix、backlog、run。核验器
 不导入生产代码。源清单的原始 JSON SHA 对账可发现删掉 return 后两套
 walker 仍一致的陈旧版本问题；没有将版本一致当成 Lua→V2 语义等价证明。
+
+主账逐行顶层及全部嵌套对象、per_card、backlog、coverage_matrix 均核对
+构造序，先保留类型和值判据，再逐层检查键序。主账中源样保存的 handlers、
+view、unexplained 按原始源 JSON 的键序回放。source_manifest 的脚本记录
+及候选依赖条目同样检查键序；其顶层及按符号/文件名索引的映射未另设固定
+顶层序，仍按已有 SHA 与源/目标对应判据核对，不借此放宽主账字段合同。

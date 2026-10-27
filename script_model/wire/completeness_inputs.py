@@ -75,6 +75,11 @@ def emit_manifest(out, evidence, rows, library, summaries):
     evidence["library_open_dependencies"] = {
         entry["path"]: entry["lib_deps"] for entry in summaries
         if entry["lib_deps"]}
+    evidence["library_dependency_candidates"] = {}
+    for entry in summaries:
+        candidates = entry.pop("_lib_candidates", [])
+        if candidates:
+            evidence["library_dependency_candidates"][entry["path"]] = candidates
     evidence["producer_files"] = {p.name: sha(p) for p in
                                     sorted((ROOT / "script_model/wire").glob("completeness_*.py"))}
     write(out / "source_manifest.json", evidence)
