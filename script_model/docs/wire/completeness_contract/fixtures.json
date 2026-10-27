@@ -1,0 +1,217 @@
+{
+ "version": "completeness-fixtures-v2",
+ "note": "八类正反夹具（§五.1 整改后）。real=真实池锚点（SHA+ptr+span+lua，可解析核验）；synthetic=最小 V2 节点，由 check_fixtures.py 对草案分类器即时运行核对（本目录 check_output.json）。负向断言=错误分类必须变红。",
+ "fixtures": [
+  {
+   "id": "F1_getcontrol_prefix_counterexample",
+   "real": {
+    "path": "script/c10000030.lua",
+    "sha256": "79881b8f7b1309b32f13f4d92c903a9d33a5e86fb706e99a081218a2fbd3aa43",
+    "ptr": "/functions/c10000030.operation1/body/body/1/branches/0/body/body/0/branches/0/body/body/0/expr",
+    "span": 67,
+    "lua": "Duel.GetControl(tc,tp,PHASE_END,1)"
+   },
+   "expect": {
+    "primary_class": "action_candidate",
+    "roles": [
+     "action"
+    ],
+    "identity_status": "proven",
+    "object_type": "Duel"
+   },
+   "negative": "按 Get* 前缀归 interaction_query 即失败"
+  },
+  {
+   "id": "F2_getchaininfo_arg_dispatch",
+   "real_cond": {
+    "path": "script/c20073910.lua",
+    "sha256": "5bf10f675f63c2182109226a28c18b2fb3a079316fc5a912c2be12213b4c90b4",
+    "ptr": "/functions/c20073910.condition/body/body/1/values/0",
+    "span": 41
+   },
+   "synthetic": [
+    {
+     "node": "Invoke",
+     "obj": {
+      "node": "Name",
+      "id": "Duel"
+     },
+     "method": "GetChainInfo",
+     "args": [
+      {
+       "node": "Lit",
+       "value": 0
+      },
+      {
+       "node": "ConstRef",
+       "name": "CHAIN_TRIGGERING_EFFECT"
+      }
+     ]
+    },
+    {
+     "node": "Invoke",
+     "obj": {
+      "node": "Name",
+      "id": "Duel"
+     },
+     "method": "GetChainInfo",
+     "args": [
+      {
+       "node": "Lit",
+       "value": 0
+      },
+      {
+       "node": "ConstRef",
+       "name": "CHAIN_DISABLEING_EFFECT"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "primary_class_both": "chain_metadata",
+    "roles_differ_by_arg": [
+     "chain_info:CHAIN_TRIGGERING_EFFECT",
+     "chain_info:CHAIN_DISABLEING_EFFECT"
+    ]
+   },
+   "negative": "方法级唯一角色（无实参输入即返回同一角色）即失败"
+  },
+  {
+   "id": "F3_e1_binding_unproven",
+   "real": {
+    "path": "script/c12157563.lua",
+    "sha256": "bc1420dcc728f15b2cb9507629553ac2ad5a5b5e86ece171548301f8a05cfdbd",
+    "ptr": "/functions/s.initial_effect/body/body/0/targets/0",
+    "note": "ptr 解析为 Name(e1)；绑定来自 LocalAssign 值 aux.AddRitualProcEqual2(...) 返回，身份未证明"
+   },
+   "synthetic_negative": {
+    "node": "Invoke",
+    "obj": {
+     "node": "Name",
+     "id": "e1"
+    },
+    "method": "Clone",
+    "args": [],
+    "bind_hint": "local e1 = g  -- Group"
+   },
+   "expect": {
+    "receiver_identity": "unproven",
+    "object_type": null,
+    "obligations_include": "O-IDENT"
+   },
+   "negative": "按词法 e1 推定 Effect 类型即失败"
+  },
+  {
+   "id": "F4_plain_name_call",
+   "real": {
+    "path": "script/c10019086.lua",
+    "sha256": "e2aa25ed65562338c5baa6e3f879a78824ff3c21b2d018dec505ba9b27c62e4f",
+    "ptr": "/top_body/body/0/values/0",
+    "span": 2
+   },
+   "synthetic": {
+    "node": "Call",
+    "callee": {
+     "node": "Name",
+     "id": "GetID"
+    },
+    "args": []
+   },
+   "expect": {
+    "primary_class": "name_call",
+    "evidence_req": "target_function_proof",
+    "obligations_include": [
+     "O-DEP",
+     "O-IDENT"
+    ]
+   },
+   "negative": "并入动态接收者或宣称目标已证明均失败（Name 3,216/Call 262/DynIndex 6 分列）"
+  },
+  {
+   "id": "F5_noncall_structure",
+   "real_return": {
+    "path": "script/c10000.lua",
+    "sha256": "b1c12c4d819425996b6cf3c4248f00e4a603a822a7018a60151fcb60ac176e84",
+    "ptr": "/functions/c10000.spcon/body/body/0/branches/0/body/body/0",
+    "span": 32,
+    "node_kind": "ReturnStep",
+    "lua": "if c==nil then return true end"
+   },
+   "real_assign": {
+    "path": "script/c10032958.lua",
+    "sha256": "e1d3be02b8b07f4aea1e82929fe366b666e4b595d73cd656a02c28d5aaa87b74",
+    "ptr": "/functions/c10032958.effop/body/body/2/branches/0/body/body/0",
+    "span": 14,
+    "node_kind": "Assign",
+    "lua": "if ct>3 then ct=3 end"
+   },
+   "expect": {
+    "in_node_ledger": true,
+    "obligations": [
+     "O-REPR-STRUCT"
+    ]
+   },
+   "negative": "无调用结构从 node_ledger 消失即失败"
+  },
+  {
+   "id": "F6_helper_cross_file_dependency",
+   "real": {
+    "card": "script/c10000090.lua",
+    "card_sha": "594ce92522b1600ea0d9f3061ad7e24e7f9b891d2485f9e14838e7c5d12e4dea",
+    "ptr": "/functions/c10000090.spop2/body/body/1/branches/0/body/body/2/values/0/args/1",
+    "lib": "script/utility.lua",
+    "lib_symbol": "Auxiliary.NecroValleyFilter",
+    "lib_def_span": 920
+   },
+   "expect": {
+    "primary_class": "helper_call",
+    "identity_status": "proven_aux",
+    "obligations_include": "O-DEP",
+    "dep_edge": "script/c10000090.lua -> script/utility.lua"
+   },
+   "negative": "依赖边指向错误文件（procedure.lua）、或库内开放依赖不映到受影响卡，均失败"
+  },
+  {
+   "id": "F7_one_source_two_views",
+   "real": {
+    "path": "script/c10040267.lua",
+    "source_site": "/functions/c10040267.thop/body/body/2/branches/0/body/body/0/expr",
+    "v8_views": [
+     {
+      "path": "script/c10040267.lua",
+      "site": "/functions/c10040267.thop/body/body/2/branches/0/body/body/0/expr",
+      "atom_type": "SEARCH",
+      "function": "c10040267.thop"
+     },
+     {
+      "path": "script/c10040267.lua",
+      "site": "/functions/c10040267.thop/body/body/2/branches/0/body/body/0/expr",
+      "atom_type": "SEND_TO_HAND",
+      "function": "c10040267.thop"
+     }
+    ]
+   },
+   "expect": {
+    "source_nodes": 1,
+    "output_records": 2,
+    "node_ledger_refs": "一行两引用"
+   },
+   "negative": "node_ledger 按输出记录复制源行（两行）或将两视图合并为一条输出（一行一引用），均失败"
+  },
+  {
+   "id": "F8_obligation_driven_gap_listed",
+   "real": {
+    "path": "script/c10000000.lua",
+    "sha256": "121c3fbf3de62d2500581a39698546ee30f4b06f8fb928831a3d8d287438009a",
+    "mechanism": "O-ACTION 未满足→gap_id=G-…→per_card.translation_status=gap_listed；run.exit_code=0 照常"
+   },
+   "expect": {
+    "exit_code": 0,
+    "translation_status": "gap_listed",
+    "accounting_status": "complete",
+    "gap_id_present": true
+   },
+   "negative": "凭 v8 unsupported>0 直接推缺口、或缺口卡令审计 exit 1，均失败"
+  }
+ ]
+}

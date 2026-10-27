@@ -83,6 +83,24 @@ def cmd_wire_export_v8(args):
     sys.exit(code)
 
 
+def cmd_wire_completeness(args):
+    """完整性总账（§五.2）：node_ledger/coverage_matrix/per_card/backlog/run。
+
+    退出码：0=审计执行且总账交付（gap_listed 正常）；1=存在 audit_failed；
+    2=闸门/版本策略拒绝零产物。"""
+    from .wire.gate import DEFAULT_BUILD_ZIP_HASH
+    from .wire.completeness_run import run_completeness
+    code, reason = run_completeness(
+        args.db, args.out,
+        expect_zip=args.expect_build_zip_hash or DEFAULT_BUILD_ZIP_HASH,
+        lua_zip=args.lua_zip)
+    if code == 2:
+        print(f"wire-completeness REFUSED: {reason}")
+        sys.exit(2)
+    print(f"wire-completeness done (exit={code}) -> {args.out}")
+    sys.exit(code)
+
+
 def cmd_wire_semantics(args):
     """step-2 共享语义层（旁路产物）：semantics.jsonl + coverage 摘要。
 

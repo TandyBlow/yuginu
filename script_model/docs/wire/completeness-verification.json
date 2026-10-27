@@ -1,0 +1,28 @@
+{
+ "status": "candidate_awaiting_independent_review",
+ "verification": {
+  "scripts": 13224,
+  "nodes": 1212575,
+  "accounting": "complete",
+  "closed": 0,
+  "gap_listed": 13224,
+  "audit_failed": 0
+ },
+ "artifacts": {
+  "node_ledger.jsonl": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8",
+  "coverage_matrix.json": "eb7094627a319518616306b169b9198e89d80d7e8901bd0d59875d8a8f2f25de",
+  "per_card.jsonl": "ba1080b93b520b24c542d3371822e5101c5c539f745976dc9842730c0ba027b4",
+  "backlog.json": "560fc254df6bd94aae806c1c7ba9a80ec7c7c8b8d12268990db63fe1e927ab32",
+  "source_manifest.json": "8352c85243a2aa8dbf1a920142531a18f3c60e23f8b8c6b02680cccd2005e516"
+ },
+ "regression_tests": 386,
+ "final_targeted_tests": 10,
+ "semantic_mutation_cases_rejected": 17,
+ "compiled_files": 28,
+ "max_python_lines": 191,
+ "source_samples": 30,
+ "exclusion_witnesses": 9,
+ "frozen_files_unchanged": 38,
+ "fresh_source_rows_identical": 13224,
+ "meaning": "Gap ledger candidate; zero cards declared fully translated"
+}

@@ -56,6 +56,15 @@ def register_wire_parsers(sub):
     p9c.add_argument("--evidence-bindings", default=None,
                      help="冻结 DESTROY 账本 bindings.csv（08c），供交叉核对")
     p9c.set_defaults(fn=cli_phases.cmd_wire_export_v8)
+    p9d = sub.add_parser("wire-completeness",
+                         help="完整性总账：逐节点义务账+缺口清单+backlog")
+    p9d.add_argument("--db", default=db)
+    p9d.add_argument("--out", default=os.path.join(wire_dir,
+                                                   "completeness"))
+    p9d.add_argument("--expect-build-zip-hash", default=None)
+    p9d.add_argument("--lua-zip", default=None,
+                     help="原版 script.zip（可选；供 script_zip_sha256）")
+    p9d.set_defaults(fn=cli_phases.cmd_wire_completeness)
     p10 = sub.add_parser("wire-semantics",
                          help="step-2 共享语义：归属/阶段/注册证据（旁路）")
     p10.add_argument("--db", default=db)

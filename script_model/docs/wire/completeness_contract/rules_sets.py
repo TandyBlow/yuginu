@@ -1,0 +1,115 @@
+# -*- coding: utf-8 -*-
+"""分类规则数据表（§五.1 v3 拆分）：显式方法集与角色表，禁前缀判定。"""
+
+WIRED = {"SpecialSummon", "SendtoHand", "Destroy", "SendtoGrave", "Remove",
+         "SendtoDeck", "SpecialSummonStep", "SpecialSummonComplete",
+         "Damage", "Draw", "Recover"}
+
+DUEL_ACTION = {
+    "Equip", "EquipComplete", "Overlay", "RemoveOverlayCard", "MoveToField",
+    "ReturnToField", "MoveSequence", "SwapSequence", "ChangePosition",
+    "DiscardHand", "DiscardDeck", "ShuffleHand", "ShuffleDeck", "ShuffleExtra",
+    "ShuffleSetCard", "SortDecktop", "RevealSelectDeckSequence", "PayLPCost",
+    "SetLP", "Release", "ReleaseRitualMaterial", "SSet", "MSet", "Summon",
+    "SynchroSummon", "XyzSummon", "LinkSummon", "CreateToken",
+    "NegateActivation", "NegateEffect", "NegateRelatedChain", "NegateSummon",
+    "NegateAttack", "BreakEffect", "RaiseEvent", "RaiseSingleEvent",
+    "ChainAttack", "SwapControl", "GetControl", "SwapDeckAndGrave",
+    "ChangeBattleDamage", "AdjustInstantly", "Readjust", "AdjustAll", "Win",
+    "SkipPhase", "ChangeAttacker", "ChangeAttackTarget", "ChangeTargetCard",
+    "ChangeTargetPlayer", "ChangeTargetParam", "TossDice", "TossCoin",
+    "RockPaperScissors", "RemoveCounter", "SendtoExtraP",
+    "ChangeChainOperation", "MajesticCopy",
+}
+DUEL_PLAYER_INPUT = {
+    "SelectMatchingCard", "SelectTarget", "SelectYesNo", "SelectEffectYesNo",
+    "SelectOption", "SelectPosition", "SelectField", "SelectDisableField",
+    "SelectTribute", "SelectReleaseGroup", "SelectReleaseGroupEx",
+    "SelectFusionMaterial", "SelectTunerMaterial", "SelectSynchroMaterial",
+    "SelectXyzMaterial", "AnnounceNumber", "AnnounceAttribute", "AnnounceCard",
+    "AnnounceRace", "AnnounceLevel", "AnnounceType", "AnnounceCoin",
+    "ConfirmCards", "ConfirmDecktop", "ConfirmExtratop", "GrabSelectedCard",
+}
+DUEL_HINT = {"Hint", "HintSelection"}
+DUEL_CHAIN_METADATA = {
+    "SetOperationInfo", "ClearOperationInfo", "GetOperationInfo",
+    "GetOperationCount", "SetTargetPlayer", "SetTargetParam", "SetTargetCard",
+    "SetSelectedCard", "ClearTargetCard", "SetChainLimit",
+    "SetChainLimitTillChainEnd", "GetTargetCount", "GetReadyChain",
+    "GetCurrentChain", "GetTargetsRelateToChain", "SetFusionMaterial",
+    "SetSynchroMaterial", "AddCustomActivityCounter",
+}
+DUEL_QUERY = {
+    "IsExistingMatchingCard", "GetLocationCount", "IsExistingTarget",
+    "GetMatchingGroup", "GetFirstTarget", "GetFieldGroupCount",
+    "GetTurnPlayer", "GetAttacker", "IsPlayerAffectedByEffect",
+    "GetCurrentPhase", "GetAttackTarget", "GetMZoneCount",
+    "GetMatchingGroupCount", "IsPlayerCanDraw", "GetLocationCountFromEx",
+    "GetLP", "CheckReleaseGroup", "GetTurnCount", "GetChainMaterial",
+    "IsChainNegatable", "CheckLPCost", "CheckLocation", "GetFusionMaterial",
+    "GetOperatedGroup", "GetDecktopGroup", "IsChainDisablable",
+    "GetCustomActivityCount", "GetActivityCount", "GetReleaseGroup",
+    "GetFieldCard", "GetFirstMatchingCard", "IsAbleToEnterBP",
+    "IsCanRemoveCounter", "IsPlayerCanSpecialSummonCount",
+    "GetRitualMaterial", "CheckTribute", "IsMainPhase", "GetRitualMaterialEx",
+    "IsEnvironment", "GetFieldGroup", "IsChainSolving", "GetBattleMonster",
+    "GetBattleDamage", "GetSZoneCount", "GetUsableMZoneCount", "GetCounter",
+    "CheckChainTarget", "GetLinkedZone", "GetOverlayCount", "IsChainDisabled",
+    "GetLinkedGroup", "CheckChainUniqueness", "GetSynchroMaterial",
+    "GetMustMaterial", "GetOverlayGroup", "IsPlayerCanRelease",
+    "IsSummonCancelable", "GetDrawCount", "IsPlayerCanSendtoGrave",
+    "GetBattledCount", "CheckXyzMaterial", "IsPlayerCanSendtoDeck",
+    "GetExtraTopGroup", "CheckTunerMaterial", "CheckSynchroMaterial",
+    "IsBattlePhase", "IsTurnPlayer", "IsPlayerCanAdditionalSummon",
+    "IsDamageCalculated", "IsPlayerCanRemove", "IsPlayerCanSummon",
+    "IsPlayerCanDiscardDeckAsCost", "IsPlayerCanSSet", "CheckEvent",
+    "IsPlayerCanDiscardDeck", "IsPlayerCanSpecialSummonMonster",
+    "CheckPhaseActivity", "IsCanAddCounter", "CheckRemoveOverlayCard",
+    "CheckReleaseGroupEx", "IsPlayerCanSpecialSummon", "GetLastSelectHint",
+    "CheckMustMaterial",
+}
+DUEL_NEEDS_REVIEW = {"RDComplete", "CalculateDamage"}
+DUEL_FLAG_SYSTEM = {"GetFlagEffect", "SetFlagEffectLabel", "GetFlagEffectLabel",
+                    "ResetFlagEffect", "RegisterFlagEffect", "EnableGlobalFlag",
+                    "DisableShuffleCheck", "DisableSelfDestroyCheck",
+                    "SetDiceResult", "GetDiceResult", "SetCoinResult",
+                    "GetCoinResult"}
+
+SET_ROLE = {
+    "SetType": "effect_kind", "SetCode": "effect_code_contextual",
+    "SetOperation": "handler_operation", "SetTarget": "handler_target",
+    "SetCondition": "handler_condition", "SetCost": "handler_cost",
+    "SetValue": "handler_value", "SetProperty": "effect_property",
+    "SetCategory": "effect_category", "SetReset": "effect_duration",
+    "SetCountLimit": "effect_count_limit", "SetRange": "effect_range",
+    "SetDescription": "effect_text", "SetTargetRange": "effect_range",
+    "SetHintTiming": "effect_timing", "SetOwnerPlayer": "effect_owner",
+    "SetAbsoluteRange": "effect_range",
+}
+CARD_SIDE_SET = {"SetLabel", "SetLabelObject", "SetStatus", "SetCounterLimit",
+                 "SetUniqueOnField", "SetFlagEffectLabel", "SetHint",
+                 "SetCardTarget", "SetTurnCounter", "SetSPSummonOnce",
+                 "SetMaterial"}
+SET_DECL = set(SET_ROLE)
+LIFECYCLE = {"RegisterEffect", "RegisterFlagEffect", "CreateEffect",
+             "GlobalEffect", "ResetFlagEffect", "ResetEffect"}
+EFFECT_CLONE = {"Clone", "CopyEffect", "ReplaceEffect"}
+
+CARD_MUTATION = {
+    "AddCounter", "AddCard", "AddMonsterAttribute", "AssumeProperty",
+    "Remove", "RemoveCard", "CancelCardTarget", "CancelToGrave",
+    "RemoveOverlayCard", "ReverseInDeck", "KeepAlive", "Merge", "Sub",
+    "Clear", "UseCountLimit", "EnableCounterPermit", "EnableDualState",
+}
+CARD_SELECT = {
+    "RandomSelect", "Select", "SelectSubGroup", "SelectSubGroupEach",
+    "SelectUnselect", "SelectableSelect", "SelectWithSumEqual",
+    "SelectWithSumGreater", "FilterSelect",
+}
+GROUP_QUERY = {
+    "GetCount", "GetClassCount", "GetMaxGroup", "GetMinGroup", "GetFirst",
+    "GetNext", "GetSum", "IsExists", "Filter", "FilterCount", "CheckSubGroup",
+    "CheckSubGroupEach", "IsContains", "GetValue",
+}
+GROUP_MUTATION = {"AddCard", "DeleteGroup", "Clear", "Merge", "Sub",
+                  "KeepAlive"}
