@@ -1,4 +1,4 @@
-# 语义表示基础层与首批整卡翻译闭合试点——计划（送审稿 v2.2）
+# 语义表示基础层与首批整卡翻译闭合试点——计划（送审稿 v2.3）
 
 v1 暂不通过（2026-10-27 独立复核五处，见
 [review-v1](../../../review_outputs/closure-pilot-plan-independent/review-v1.md)），
@@ -6,11 +6,15 @@ v2 整改后于 2026-10-27 复核：**R/D 逐键清单通过**（Ω=342）；v2.
 （2026-10-28）确认 40 项原语、指针式豁免删除、Ω 键集与冻结 ZIP/DB SHA，
 余三组整改（委托目标可实现性、夹具重放纪律、字段/源锚一致性，见
 [v2.1 复核](../../../review_outputs/closure-pilot-plan-v21-independent/review.md)）。
-本 v2.2 逐条整改，R/D 已通过范围保持不动。本轮送审=**§三判据表、§六字段
-契约、原语合同、夹具**（材料包 `review_outputs/closure-pilot-plan-v2/`，
-以 `criteria-v4-draft / primitives-v2-draft / fields-v3-draft /
-fixtures-v3-draft` + anchors.json + fixtures_selfcheck.py 为准）；口径
-通过后放行闭合记录构造。
+v2.2 复核（2026-10-28）确认委托/原子分支/稳定投影/锚点修订，余一组
+阻断=自检器未兑现合同检查（
+[v2.2 复核](../../../review_outputs/closure-pilot-plan-v22-independent/review.md)）。
+本 v2.3 修正自检器（拆三件、Ω/Base 分账、委托引用实校验、规范序列化
+字节判据、FX20 实查+诚实分项、--selftest 对抗探针），R/D 与已通过
+范围保持不动。本轮送审=材料包 `review_outputs/closure-pilot-plan-v2/`
+（`criteria-v4-draft / primitives-v2-draft / fields-v3-draft /
+fixtures-v3-draft` + anchors.json + fixtures_shape/criteria/selfcheck）；
+口径通过后放行闭合记录构造。
 **两个完成标准分开声明**：试点验收 = 判据冻结 + 8 张请求根卡 closed
 （267 开放实例逐实例有着落）+ 依赖域 D 闭合（75 键）+ 独立复核通过。
 全池扩产不获放行；G-dynamic（268）/G-review（72）不在本轮；评分/GA 后置；
@@ -153,12 +157,19 @@ SetCondition(condition)@443 间接回调）；E5 P6→bit.band@utility.lua:15-16
 verifier 零生产导入：①键守恒=「C 与 U 是 Ω 互斥分割，最终 |U|=0」
 （非「267 与认领集互补」）；②逐记录回放源+目标身份；③保真核心判据
 （同形错树/漏表达式/错绑定必须由它红，外层 SHA 不充数）；④独立折叠
-重算逐卡 status（单卡隔离）。夹具 **26 项=6 正例+17 语义负例+2 结构
+重算逐卡 status（单卡隔离）。夹具 **27 项=6 正例+18 语义负例+2 结构
 负例+1 重放负例**（fixtures-v3-draft：完整记录对象或显式声明形状；
-负例=合法正控制+JSON 指针变更+具名判据拒收，变更目标存在且必变数据；
-**自检入口 fixtures_selfcheck.py**（≤200 行）实现轻量判据：展开→形状
-校验→变更重放→判定，26/26 全过；FX16 反自引=关系字段齐备的合法形状
-语义错件、FX17 身份错配继承完整正控制、FX21 八参完整仅错位）。锚点
+负例=合法正控制+JSON 指针变更+具名判据拒收；FX16 反自引=关系字段
+齐备的合法形状语义错件、FX17 身份错配继承完整正控制、FX21 八参完整
+仅错位、**FX27=R_base 键冒充新认领**）。**自检器拆三件各 ≤200 行**：
+fixtures_shape.py（按 field_contract 逐记录形状/载荷必填键/artifact
+枚举/identity 精确类型校验）+ fixtures_criteria.py（轻量判据：Ω=342
+与 R_base 分账、认领⊆Ω 且 ∩R_base=∅、委托父键∈Ω 且为 O-REPR-STRUCT
+且 slot 属源子树且 deps/target_refs 一致、原始序列化逐字节=规范序列）+
+fixtures_selfcheck.py（展开→形状→mutation→判据主循环+`--selftest`
+对抗探针五项：删必填字段/claim base 键/伪造父键/纯键序漂移/规范串
+正控制，全部检出）。当前 **checked=27/27 skipped=none failures=none
+exit 0**；FX20 边对象实查（E4 与 roster 边表一致+目标域在 Ω）。锚点
 由 generate_anchors.py 从冻结 zip+V2 span 机械生成（anchors.json，
 span==行号实测对齐），原语目录行号不再手写。纪律沿用：红灯=语义断言失败、突变可复跑（定义+锚点落
 review_outputs/closure-{commit}/）、快照 try/finally、双跑逐字节。
