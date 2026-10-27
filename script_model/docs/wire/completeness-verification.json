@@ -1,5 +1,5 @@
 {
- "status": "candidate_awaiting_independent_recheck",
+ "status": "accepted_closed",
  "previous_candidate": "f40264b",
  "fixed_review_groups": [
   "R1",
@@ -36,5 +36,30 @@
  "approved_files_unchanged": 9,
  "fresh_source_rows_identical": 13224,
  "node_ledger_and_backlog_sha_unchanged": true,
- "meaning": "Gap ledger resubmission; no card declared fully translated"
+ "meaning": "Accepted and archived gap ledger; full-card translation requires separate acceptance",
+ "accepted_commit": "8a817e8e4613f80c4e4192acf063504bce295c00",
+ "acceptance_date": "2026-10-27",
+ "acceptance_scope": "complete auditable gap ledger",
+ "acceptance_evidence": {
+  "review_outputs/completeness-independent-8a817e8/review.md": "a513f4c99fe1e1c72ed04f3fefb0c6670af7c8017de728264b646f216b85262c",
+  "review_outputs/completeness-independent-8a817e8/review-result.json": "fd8f400a52dc518f394520d05307afaf9a61b1c8e73a771973b328e00bfb996b",
+  "review_outputs/completeness-independent-8a817e8/final-checks.json": "d0e9e36c994f548628c670e636e519a62d6eaeb827663fa92f5d0205af96f993",
+  "review_outputs/completeness-independent-8a817e8/sha256.json": "cdd80b2dda0496ba410d0b285b4b99a519fb4ba5fe46f0d5aa2d3819c885cb3a"
+ },
+ "independent_rebuild_artifacts": {
+  "node_ledger.jsonl": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8",
+  "coverage_matrix.json": "bdfca237cb7ed27b2edd9b3732b0a94ed5eb11e0cc2c1e88ea28dc193967e28f",
+  "per_card.jsonl": "6ef9f0cab8aa0ed9f55ea9d9a1b144c766c4626d0adf797475fba1ea72e6c870",
+  "backlog.json": "560fc254df6bd94aae806c1c7ba9a80ec7c7c8b8d12268990db63fe1e927ab32",
+  "source_manifest.json": "a096f960ee4065a32e47a65bc1a29f43269cea8deb0b9ca82dc1e95a3e879b14",
+  "artifact_manifest.json": "a73b67e0171d2b30e97b8b02f2790b291a8112f9b679b5b051bba7da4bf47e2c"
+ },
+ "findings_closed": [
+  "R1",
+  "R2",
+  "R3",
+  "R4"
+ ],
+ "all_cards_translation_complete": false,
+ "gap_filling_or_scorer_authorized": false
 }

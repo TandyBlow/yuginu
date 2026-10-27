@@ -1,7 +1,8 @@
-# f40264b 独立复核四组整改复送
+# f40264b 独立复核四组整改记录（已验收）
 
-状态：整改与本轮验证完成，待独立复核。原候选 `f40264b` 未通过验收，
-本报告不替代复核签字，不宣告全卡 Lua→原子翻译完成。
+状态：`8a817e8` 独立验收通过，原候选 `f40264b` 的 R1–R4 全部闭合，
+缺口总账及实现附约已接受并收口。见[关闭记录](completeness-closeout.md)。
+本次通过不表示全卡 Lua→原子翻译已完成。
 
 ## 四组整改
 
@@ -61,4 +62,4 @@ unproven，现有主账 O-DEP 缺口继续开放。library_symbols 值改为候�
 .venv-scriptmodel/Scripts/python.exe -m unittest discover -s script_model/wire/tests -t . -q
 ```
 
-下一步仍为独立复核本总账候选；通过后才按 backlog 逐族另立补齐计划。
+本总账阶段已验收归档；后续按 backlog 逐族另立补齐计划并送审。
