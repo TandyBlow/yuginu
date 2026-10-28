@@ -3,11 +3,16 @@
 import json
 import pathlib
 import shutil
+import sys
 import unittest
 from unittest.mock import patch
 
 from .. import closure_base, closure_fidelity_v2
 from ..closure_run import run
+DOCS_PATH = pathlib.Path(__file__).resolve().parents[2] / 'docs/wire'
+sys.path.insert(0, str(DOCS_PATH))
+
+import verify_closure_contract as contract  # noqa: E402
 from ..closure_structure import build as real_build
 
 WORK = pathlib.Path(__file__).resolve().parents[2] / \
@@ -151,9 +156,10 @@ class IsolationTests(unittest.TestCase):
         bad = next(c for c in cards if c.get('path') == 'script/c64342551.lua')
         self.assertEqual(bad['translation_status'], 'audit_failed')
         self.assertEqual(bad['claimed'], 0)
-        self.assertTrue(any(f['stage'] == 'fold'
-                            and f['reason_code'] == 'fold_failed'
-                            for f in bad['failures']))
+        self.assertEqual(bad['failures'],
+                         [{'stage': 'records', 'key': 'script/c64342551.lua',
+                           'reason_code': 'missing_record'}])
+        self.assertEqual(bad['base_verified'], [])
         healthy = [c for c in cards if c['scope'] == 'root'
                    and c['path'] != bad['path']]
         self.assertEqual(len(healthy), 7)
@@ -167,6 +173,7 @@ class IsolationTests(unittest.TestCase):
             encoding='utf-8'))
         self.assertEqual(run_json['counts']['cards_audit_failed'], 1)
         self.assertEqual(run_json['exit_code'], 1)
+        self.assertEqual(contract.validate(WORK), ['unclaimed_nonzero:27'])
 
 
 if __name__ == '__main__':

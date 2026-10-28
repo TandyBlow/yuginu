@@ -2,7 +2,7 @@
 """verify_closure_contract_domains — 域闭包依赖传播的重算（核验器副本）。
 
 与生产侧规则独立实现：域→域依赖取自该域 O-DEP 记录的 function_domain dep；
-被依赖域未闭合或落环→本域开放（domain_open / domain_cycle）。
+被依赖域未闭合或落环→本域开放（domain_open / cycle_unproved）。
 """
 
 
@@ -59,7 +59,7 @@ def open_failures(deps, own):
         fails = list(own.get(fn) or [])
         if fn in cycles:
             fails.append({'stage': 'fold', 'key': fn,
-                          'reason_code': 'domain_cycle'})
+                          'reason_code': 'cycle_unproved'})
         elif not fails:
             fails += [{'stage': 'fold', 'key': dep,
                        'reason_code': 'domain_open'}

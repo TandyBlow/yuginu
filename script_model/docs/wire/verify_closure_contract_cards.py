@@ -2,6 +2,7 @@
 """verify_closure_contract_cards — root/domain 行精确集合、状态与 base 对账。"""
 from verify_closure_context import REQUEST, contract
 from verify_closure_contract_derive import derive, is_int
+from verify_closure_contract_schema import REASON_CODES, STAGES
 
 ROOT_KEYS = {'scope', 'path', 'instances_total', 'claimed', 'unclaimed',
              'base_verified', 'supported_domains', 'translation_status',
@@ -76,7 +77,7 @@ def _root_failures(card, expected):
     if card.get('failures') != want['failures']:
         out.append(f'root_failures@{path}')
     for fail in card.get('failures') or []:
-        if not isinstance(fail, dict) or set(fail) != FAIL_KEYS:
+        if not isinstance(fail, dict) or set(fail) != FAIL_KEYS or                 fail.get('stage') not in STAGES or                 fail.get('reason_code') not in REASON_CODES:
             out.append(f'root_failure_shape@{path}')
             break
     if card.get('translation_status') != want['translation_status']:
@@ -102,6 +103,10 @@ def _domain_failures(card, expected):
         out.append(f'domain_supports@{fn}')
     if card.get('failures') != want['failures']:
         out.append(f'domain_failures@{fn}')
+    for fail in card.get('failures') or []:
+        if not isinstance(fail, dict) or set(fail) != FAIL_KEYS or                 fail.get('stage') not in STAGES or                 fail.get('reason_code') not in REASON_CODES:
+            out.append(f'domain_failure_shape@{fn}')
+            break
     if card.get('translation_status') != want['translation_status']:
         out.append(f'domain_status@{fn}')
     return out

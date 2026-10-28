@@ -1,8 +1,10 @@
-# 语义表示基础层与首批整卡翻译闭合试点——交付报告 v3（第二轮整改后送审）
+# 语义表示基础层与首批整卡翻译闭合试点——交付报告 v4（第三轮整改后送审）
 
 计划口径：`closure-pilot-plan.md` v2.5；冻结合同：
 `script_model/docs/wire/closure_contract/`（manifest 逐件 SHA 闸，本轮未改动）。
-本版针对独立复核 `review_outputs/closure-independent-2d105e0/` 的剩余五项整改：
+本版针对独立复核 `review_outputs/closure-independent-2d105e0/` 五项整改 + 
+`review_outputs/closure-independent-d0b7561/` 的两项收口整改（失败合同对齐、30 键
+证据修正）：
 **8 张请求根卡 closed、Ω=342 全域 unclaimed=0、R_base 5/5 pass、D 四域 closed、
 退出码 0**。全池扩产、G-dynamic/G-review、评分/GA 不在本轮。
 
@@ -16,14 +18,26 @@
 | R4 精确类型/键集未递归覆盖载荷 | 新增 `verify_closure_contract_nested`：12 类表示载荷的**嵌套键集与精确类型** schema（bool≠int、`1.0`≠`1`、nullability、literal 允许真布尔），四个入口必经；语义比对统一改为 `strict_eq` 类型敏感递归相等 | 复核四错件（`count=true`、`count=1.0`、`mismatches=false`、dep `args[0]` 多一个 `FORGED` 键）四入口全部 exit 1 |
 | R5 折叠异常仍越界 | `fold` 改为**逐卡/逐域事务**：主体折叠异常→该主体 `audit_failed` + 失败账（`fold/fold_failed`），run 收到 `fold_errors` 后**抹掉该主体已写记录**并复折，健康主体照常完整交付，总退出 1；输入闸仍 exit 2 零产物 | 在 `_base_row` 注入 P3 异常：exit 1、三件产物齐全、P3 `audit_failed`/claimed=0/记录 0 条、其余 7 卡 closed（records 315） |
 
+## 零点五、第三轮收口整改（失败合同 + 30 键证据）
+
+| 复核项 | 整改 | 本版证据 |
+|---|---|---|
+| A 失败输出违反冻结失败合同 | 失败账只用冻结枚举：`reason_code` 取 `missing_record`/`domain_open`/`cycle_unproved` 等批准值（`fold_failed`、`domain_cycle` 已删除）；`audit_failed` 行按「该主体零记录提交」口径重写——`claimed=0`、`base_verified=[]`（未交付主体不报 base 账面），卡行因此只是「已提交记录集 + 合同 + 域依赖」的纯函数，与独立重算完全对齐。核验器新增 `STAGES`/`REASON_CODES` 枚举闸，任何枚举外取值直接拒收 | P3 折叠故障：`failures=[{records, P3 path, missing_record}]`、`base_verified=[]`、records 315、7 卡 closed、exit 1；`verify_closure_contract` 仅返回 `unclaimed_nonzero:27`（真实缺口），无形状/枚举/口径冲突。AddCodeList 构造故障：域 `audit_failed`/base 空、EnableChangeCode `gap_listed`（domain_open）、仅 `unclaimed_nonzero:22`。健康产物字节不变（records `8e94ac7b…`、cards `2098f73f…`、run `c3fbf759…`） |
+| B1 8 个义务标签取错字段 | `obligation` 一律取记录 `obligation` 字段（不再是 id 末段角色后缀），选择器也按该字段覆盖 14 类义务 | 30 条标签与记录、与 id 第三段三方一致；覆盖集合恰好 14 类义务 |
+| B2 注记与源码矛盾 | 30 条注记逐条重读冻结源码重写，行号引用一律用 `L<n>` 并可复核；三处错例（c18325492 无 SetCondition、c16229315 无 SetCode/SetCondition 且真装配为 SetCategory/SetDescription/SetType/SetRange/SetCost/SetTarget/SetOperation、c64892035 的 SetReset 属 atklimit 另建效果）已按源码更正 | 注记内每个 `L<n>` 与所引函数/方法名在该行原文中出现（脚本自动核对 0 冲突） |
+| B3 审阅核验器接受拼接/伪造 | `verify_closure_source_review` 现在校验：id 的 path/ptr/义务三段与条目一致、义务∈冻结 14 类且等于记录字段、表示类型等于记录、ZIP 正文 SHA 等于该卡正文且等于冻结 zip 哈希、保存的 V2 子树与实际节点逐字段类型敏感全等、语句行号由节点 span 独立重算、摘录等于该行原文、记录 `evidence.source_ptr` 指同一节点、覆盖集合（14 义务 / 8 根卡 / 4 域函数）完备 | 复核四类错件（伪造 v2_node、伪造义务、zip SHA 全零、跨卡拼接 path+正文 SHA）全部拒收；另有摘录换行、错表示、重复条目、空注记负例 |
+| 例行 行限 | `test_closure_review.py` 216→89 行，错件集合拆到 `closure_mutations_cases.py`（133 行） | 全部改动文件 ≤200 行 |
+
 ## 一、逐键源码抽审（补齐上轮材料缺口）
 
 `closure-pilot-source-review30.json`：30 个 Ω 键的逐键审阅记录，选择口径
 「义务全覆盖（14 类）+ 全 8 根卡 + 全 4 域函数 + 等距补足」。每条锁定：
 Ω 键、源指针、函数、义务、表示类型、ZIP 正文 SHA、所在语句行号、Lua 原文
 摘录、V2 节点摘录、机械核对项、**人工审阅注记**（30 条互不重复）。
-`verify_closure_source_review.py` 独立复核键∈Ω、指针可解析、SHA 与 ZIP 一致、
-行号处原文含摘录、记录指向同一 `source_ptr`、注记非空；生成器
+`verify_closure_source_review.py` 独立复核：id 的 path/ptr/义务三段一致、义务取
+记录字段且∈冻结 14 类、表示类型一致、ZIP 正文 SHA 与冻结 zip 哈希相符、保存的
+V2 子树与实际节点逐字段全等、语句行号由 span 重算、摘录等于该行原文、记录
+`evidence.source_ptr` 指同一节点、覆盖集合完备；生成器
 `build_closure_source_review.py` 重跑保持选择确定且不覆盖注记。
 
 ## 二、交付物
@@ -39,7 +53,7 @@
 | 核验 | `docs/wire/verify_closure_rows.py` / `verify_closure_replay.py` + `_common/_expect*/_payloads/_payload_handlers` | 键守恒/base 对账、逐记录独立重推（含 action 实参 slot/ptr） |
 | 核验 | `docs/wire/verify_closure_fidelity.py` + `verify_closure_scan*.py` | 核验器自带整脚本扫描器的独立复扫 + 15 面负例 + 域保真状态 |
 | 核验 | `docs/wire/verify_closure_independent.py` / `verify_closure_determinism.py` / `verify_closure_source_review.py` | 独立折叠/域状态/supports/counts、双跑逐字节、30 键抽审复核 |
-| 测试 | `wire/tests/test_closure_{records,mutations,review,fidelity,isolation,source_review}.py` | 16+22+4(27 sub)+9(37 sub)+5(18 sub)+5(7 sub)：含复核 21+7 错件、16 面保真、构造/域/折叠隔离、抽审篡改拒收 |
+| 测试 | `wire/tests/test_closure_{records,mutations,review,fidelity,isolation,source_review}.py` + `closure_mutations_cases.py` | 16+22+3(27 sub)+9(44 sub)+5(18 sub)+6(44 sub)：含复核 21+7 错件、16 面保真、构造/域/折叠隔离与失败合同对齐、抽审 8 类篡改拒收 |
 | 证据 | `docs/wire/closure-pilot-verification.json`、`docs/wire/closure-pilot-source-review30.json` | 数字、产物 SHA、合同版本、核验矩阵、30 键审阅记录 |
 
 产物（本地可再生，`script_model/_out/` 已 gitignore）：
@@ -78,8 +92,8 @@ limit_slot 2、value_expression 1、action_ref 1、duration_slot 1。
 | 保真独立复扫 | `python script_model/docs/wire/verify_closure_fidelity.py` | cards=8 faces=15 failures=none |
 | 独立折叠 | `python script_model/docs/wire/verify_closure_independent.py` | cards=12 closed=8 claimed=342 failures=none |
 | 双跑 | `python script_model/docs/wire/verify_closure_determinism.py` | exit=0，两文件逐字节一致，run 稳定投影一致 |
-| 30 键抽审 | `python script_model/docs/wire/verify_closure_source_review.py` | keys=30 failures=none |
-| 回归 | `python -m pytest script_model/wire/tests -q` | 464 passed, 295 subtests；闭包子集 60 passed / 69 subtests |
+| 30 键抽审 | `python script_model/docs/wire/verify_closure_source_review.py` | keys=30 failures=none（含身份三段/义务/表示/zip/子树/行号/摘录/覆盖） |
+| 回归 | `python -m pytest script_model/wire/tests -q` | 465 passed, 332 subtests；闭包子集 61 passed / 106 subtests |
 | 复核错件 | 21 + 7 项产物错件 × 四入口 | 全部 exit 1；正控制全绿 |
 | 保真面 | 15 面结构突变 + 2 面顶层上下文 | 全部拒收，正控制全绿 |
 | 隔离 | 单卡构造 / 单域构造 / 域保真 / 折叠期故障 | audit_failed 或 gap_listed 落账，健康主体继续交付，exit 1 |
@@ -105,9 +119,9 @@ limit_slot 2、value_expression 1、action_ref 1、duration_slot 1。
 4. **域依赖口径**：域闭合只承认「被依赖域已闭合」；依赖取自本域 O-DEP 记录的
    `function_domain` dep，环记为 `domain_cycle` 不得销账。本轮四域无环。
 5. **折叠事务口径**：主体（卡/域）折叠异常→该主体零记录提交、`audit_failed`、
-   失败账 `fold/fold_failed`；卡行在故障注入下 `base_verified` 用总账声明的占位
-   账面（verdict=fail），因此故障输出本身不满足字段合同——这是故障场景下的预期
-   降级，正常产物不受影响。
+   失败账 `records/missing_record`（key=主体），`base_verified=[]`。卡行因此是
+   「已提交记录集 + 合同 + 域依赖」的纯函数，故障输出与独立重算一致；故障运行
+   仍 exit 1，核验器如实报 `unclaimed_nonzero`（真实缺口）而不再有形状冲突。
 6. **核验器导入边界**：rows/replay/independent/source-review 零生产导入；fidelity
    使用 `docs/wire/verify_closure_scan*` 自带扫描器（不导入生产 parser/构造器）。
 7. **审计口径**：`audit_failed` 仅在构造/折叠异常（逐主体回滚）时产生；记录缺失

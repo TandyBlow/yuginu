@@ -50,8 +50,8 @@ def _domain_rows(records, omega, errors, fidelity_fail, reach):
             facts[fn] = _domain_own(fn, keys, records, errors, fidelity_fail)
         except Exception as exc:  # 逐域事务：该域零提交并落账
             fold_errors[fn] = f'{type(exc).__name__}: {exc}'
-            facts[fn] = (0, [{'stage': 'fold', 'key': fn,
-                              'reason_code': 'fold_failed'}], True)
+            facts[fn] = (0, [{'stage': 'records', 'key': fn,
+                              'reason_code': 'missing_record'}], True)
     own = {fn: fact[1] for fn, fact in facts.items()}
     deps = closure_domains.dependencies(records, keys_map)
     fails, _open, _cycles = closure_domains.open_failures(deps, own)
@@ -115,20 +115,21 @@ def _root_row(path, omega, records, base, base_rows, rules, reach, dom_status,
     return row
 
 
-def _root_audit_row(path, omega, records, base, base_rows, reach, dom_status):
+def _root_audit_row(path, omega, records, reach, dom_status):
+    """主体折叠失败：零记录提交、audit_failed、失败账用批准枚举。
+
+    audit_failed 行不报 base 账面（该卡未交付），因此卡行只是已提交记录集
+    与合同的函数，与独立重算口径一致。
+    """
     keys, claimed = _root_header(path, omega, records)
     return {'scope': 'root', 'path': path, 'instances_total': len(keys),
             'claimed': claimed, 'unclaimed': len(keys) - claimed,
-            'base_verified': [closure_base.base_placeholder(
-                {'id': b, 'row': base_rows[b]})
-                              for b in sorted(
-                                  b for b in base if b.startswith(
-                                      path + '#'))],
+            'base_verified': [],
             'supported_domains': sorted(d for d in reach[path]
                                         if d in dom_status),
             'translation_status': 'audit_failed',
-            'failures': [{'stage': 'fold', 'key': path,
-                          'reason_code': 'fold_failed'}]}
+            'failures': [{'stage': 'records', 'key': path,
+                          'reason_code': 'missing_record'}]}
 
 
 def fold(records, omega, base, edges, base_rows, rules, errors=None,
@@ -147,6 +148,6 @@ def fold(records, omega, base, edges, base_rows, rules, errors=None,
                                    rules, reach, dom_status, errors, atoms))
         except Exception as exc:  # 逐卡事务：该卡零提交并落账
             fold_errors[path] = f'{type(exc).__name__}: {exc}'
-            cards.append(_root_audit_row(path, omega, records, base,
-                                         base_rows, reach, dom_status))
+            cards.append(_root_audit_row(path, omega, records, reach,
+                                         dom_status))
     return cards + domain_rows, fold_errors

@@ -36,6 +36,11 @@
   "unclaimed": 0
  },
  "exit_code": 0,
+ "failure_contract": {
+  "audit_failed_rows": "zero records committed, claimed=0, base_verified=[]",
+  "fault_run_validation": "verify_closure_contract returns only unclaimed_nonzero (expected gap), exit 1",
+  "reason_codes": "frozen enum only (missing_record/.../domain_open, cycle_unproved)"
+ },
  "review_regressions": {
   "action_arg_cases": [
    "action_arg_slot_ptr"
@@ -52,6 +57,10 @@
    "domain_open_dependency_hidden",
    "AddCodeList fault => EnableChangeCode gap_listed"
   ],
+  "failure_contract_cases": [
+   "fold_fault_contract_alignment",
+   "domain_fault_contract_alignment"
+  ],
   "fidelity_faces": 15,
   "fidelity_scope_faces": 2,
   "fold_transaction_cases": [
@@ -67,9 +76,19 @@
    "limit_count_float",
    "fidelity_mismatches_bool",
    "dep_arg_extra_key"
+  ],
+  "source_review_negatives": [
+   "forged_v2_node",
+   "forged_obligation",
+   "forged_zip_sha",
+   "cross_card_splice",
+   "excerpt_splice",
+   "wrong_representation",
+   "duplicate_entry",
+   "empty_note"
   ]
  },
- "schema": "closure-pilot-verification-v3",
+ "schema": "closure-pilot-verification-v4",
  "scope": {
   "cards": [
    "script/c11125718.lua",
@@ -90,12 +109,22 @@
   "file": "script_model/docs/wire/closure-pilot-source-review30.json",
   "keys": 30,
   "selection": "义务全覆盖 + 全根卡 + 全域函数 + 等距补足",
-  "sha256": "a5578a347f44613cfcfab27467fe6069776998ff8a5efa5be9226a5143b503f5",
-  "verifier": "script_model/docs/wire/verify_closure_source_review.py"
+  "sha256": "b0d7a7443164d7255763e3f116c669c8734b67b50e9bacac7304c3e655fb6f34",
+  "verifier": "script_model/docs/wire/verify_closure_source_review.py",
+  "verifier_checks": [
+   "id_path_ptr_obligation_from_record",
+   "obligation_within_frozen_14",
+   "representation_matches_record",
+   "zip_sha256_matches_frozen_build",
+   "v2_node_equals_actual_subtree",
+   "statement_line_derived_from_span",
+   "excerpt_equals_source_line",
+   "coverage_sets_complete"
+  ]
  },
  "test_suite": {
-  "closure_tests": "60 passed, 69 subtests",
-  "wire_tests": "464 passed, 295 subtests"
+  "closure_tests": "61 passed, 106 subtests",
+  "wire_tests": "465 passed, 332 subtests"
  },
  "verifiers": {
   "determinism": "exit=0 byte_files=2 failures=none",

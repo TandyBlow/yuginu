@@ -44,6 +44,14 @@ PAYLOAD_KEYS = {
                         'correspondences', 'mismatches'}}
 
 
+STAGES = {'records', 'fold', 'verify', 'fidelity'}
+REASON_CODES = {'missing_record', 'invented_key', 'dep_open',
+                'exemption_undeclared', 'exemption_misapplied',
+                'identity_mismatch', 'duplicate_claim', 'fidelity_mismatch',
+                'roster_mismatch', 'primitive_out_of_contract',
+                'cycle_unproved', 'domain_open'}
+
+
 def _is_int(value):
     return isinstance(value, int) and not isinstance(value, bool)
 

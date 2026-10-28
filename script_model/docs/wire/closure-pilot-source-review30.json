@@ -10,7 +10,7 @@
    "function": "c16229315.cost",
    "id": "script/c16229315.lua#/functions/c16229315.cost/body/body/1/expr#O-ACTION",
    "lua_excerpt": "Duel.PayLPCost(tp,3000)",
-   "note": "cost 函数第 2 句是 Duel.PayLPCost(tp,3000)：tp 为 Name、3000 为 Lit，两实参按 slot 0/1 记入 action_ref；方法按合同反查为非 wired 原语 PC-DUEL-PAYLPCOST，effect_note 照原语 rw，非引擎 wired 动作故用 action_ref 而非 v8 原子。",
+   "note": "cost 体 L16 调用 Duel.PayLPCost(tp,3000)：实参 0 是 Name tp、实参 1 是 Lit 3000，按 slot 依次记入 action_ref；方法名反查合同得非 wired 原语 PC-DUEL-PAYLPCOST，effect_note 照其 rw，故走 action_ref 而非 v8 原子。",
    "obligation": "O-ACTION",
    "path": "script/c16229315.lua",
    "ptr": "/functions/c16229315.cost/body/body/1/expr",
@@ -47,10 +47,84 @@
     "statement_line_holds_excerpt",
     "record_targets_same_source_ptr"
    ],
+   "function": "c18724123.initial_effect",
+   "id": "script/c18724123.lua#/functions/c18724123.initial_effect/body/body/3/expr#O-CONDITION#handler_condition",
+   "lua_excerpt": "e1:SetCondition(c18724123.con)",
+   "note": "L7 e1:SetCondition(c18724123.con) 指向同文件 con 定义（形参 e）：handler_function 的 definition 记为 con、body_domain_id 为空（普通函数非四域之一），deps 7 条覆盖 con 体内语句键，定义 SHA 与脚本正文一致。",
+   "obligation": "O-CONDITION",
+   "path": "script/c18724123.lua",
+   "ptr": "/functions/c18724123.initial_effect/body/body/3/expr",
+   "representation": "handler_function",
+   "source_sha256": "58ed486090cdfc8e2af1a1e4a90016bebbc7f7ce8ea27c6e3b4a4f880c2d68cf",
+   "statement_line": 7,
+   "v2_node": {
+    "args": [
+     {
+      "name": "con",
+      "node": "Field",
+      "obj": {
+       "id": "c18724123",
+       "node": "Name"
+      }
+     }
+    ],
+    "method": "SetCondition",
+    "node": "Invoke",
+    "obj": {
+     "id": "e1",
+     "node": "Name"
+    }
+   },
+   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+  },
+  {
+   "checks": [
+    "ptr_resolves_to_v2_node",
+    "source_sha256_matches_zip",
+    "statement_line_holds_excerpt",
+    "record_targets_same_source_ptr"
+   ],
+   "function": "c16229315.initial_effect",
+   "id": "script/c16229315.lua#/functions/c16229315.initial_effect/body/body/5/expr#O-COST#handler_cost",
+   "lua_excerpt": "e1:SetCost(c16229315.cost)",
+   "note": "L9 e1:SetCost(c16229315.cost) 的目标是同文件 cost 函数，形参 9 个（e,tp,eg,ep,ev,re,r,rp,chk），deps 7 条覆盖其体内语句键；body_domain_id 为空表示未落到四域之一。",
+   "obligation": "O-COST",
+   "path": "script/c16229315.lua",
+   "ptr": "/functions/c16229315.initial_effect/body/body/5/expr",
+   "representation": "handler_function",
+   "source_sha256": "e20bfff2a7f8539deff29c637d5d69d8eb05714150da7a0b43b3d2cb6b6b04cd",
+   "statement_line": 9,
+   "v2_node": {
+    "args": [
+     {
+      "name": "cost",
+      "node": "Field",
+      "obj": {
+       "id": "c16229315",
+       "node": "Name"
+      }
+     }
+    ],
+    "method": "SetCost",
+    "node": "Invoke",
+    "obj": {
+     "id": "e1",
+     "node": "Name"
+    }
+   },
+   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+  },
+  {
+   "checks": [
+    "ptr_resolves_to_v2_node",
+    "source_sha256_matches_zip",
+    "statement_line_holds_excerpt",
+    "record_targets_same_source_ptr"
+   ],
    "function": "c11125718.initial_effect",
    "id": "script/c11125718.lua#/functions/c11125718.initial_effect/body/body/1/expr#O-DECL-ATTR",
    "lua_excerpt": "e1:SetType(EFFECT_TYPE_SINGLE)",
-   "note": "e1:SetType(EFFECT_TYPE_SINGLE) 的实参是常量 EFFECT_TYPE_SINGLE：role=effect_kind，effect_binding 指回第 1 句 CreateEffect 创建点，arg.parent_struct 指本句 struct 记录，无字面量/名字分支。",
+   "note": "L5 e1:SetType(EFFECT_TYPE_SINGLE) 的实参是常量：role=effect_kind，effect_binding 指回同函数的创建点 values/0，arg.parent_struct 指本句 struct 记录，arg 走 const_ref 分支（literal/name 为 null）。",
    "obligation": "O-DECL-ATTR",
    "path": "script/c11125718.lua",
    "ptr": "/functions/c11125718.initial_effect/body/body/1/expr",
@@ -83,7 +157,7 @@
    "function": "c11125718.initial_effect",
    "id": "script/c11125718.lua#/functions/c11125718.initial_effect/body/body/1/expr#O-DEP",
    "lua_excerpt": "e1:SetType(EFFECT_TYPE_SINGLE)",
-   "note": "同一 SetType 语句作为原语调用点复核：方法名反查得 PC-SET-TYPE，ref_kind=primitive，实参 EFFECT_TYPE_SINGLE 以 ConstRef 记入 args[0]，该原语不涉域依赖。",
+   "note": "同一 L5 语句作为原语调用点：方法名反查合同得 PC-SET-TYPE（ref_kind=primitive），实参 EFFECT_TYPE_SINGLE 以 const_ref 记入 args[0]；该原语不涉域依赖，故本记录无 deps。",
    "obligation": "O-DEP",
    "path": "script/c11125718.lua",
    "ptr": "/functions/c11125718.initial_effect/body/body/1/expr",
@@ -113,10 +187,67 @@
     "statement_line_holds_excerpt",
     "record_targets_same_source_ptr"
    ],
+   "function": "c64892035.atklimit",
+   "id": "script/c64892035.lua#/functions/c64892035.atklimit/body/body/3/expr#O-DURATION#effect_duration",
+   "lua_excerpt": "e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)",
+   "note": "atklimit 体 L14 e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)：+ 链四个常量按键序展开为 mask_members，无计数实参故 count=null；此效果由 atklimit 另行创建，不属初始效果。",
+   "obligation": "O-DURATION",
+   "path": "script/c64892035.lua",
+   "ptr": "/functions/c64892035.atklimit/body/body/3/expr",
+   "representation": "duration_slot",
+   "source_sha256": "7d186a5ec6766dbb688416aecc002520ea57bede4b518ae9532336ecf62cf993",
+   "statement_line": 14,
+   "v2_node": {
+    "args": [
+     {
+      "lhs": {
+       "lhs": {
+        "lhs": {
+         "name": "RESET_EVENT",
+         "node": "ConstRef"
+        },
+        "node": "BinOp",
+        "op": "+",
+        "rhs": {
+         "name": "RESETS_STANDARD",
+         "node": "ConstRef"
+        }
+       },
+       "node": "BinOp",
+       "op": "+",
+       "rhs": {
+        "name": "RESET_PHASE",
+        "node": "ConstRef"
+       }
+      },
+      "node": "BinOp",
+      "op": "+",
+      "rhs": {
+       "name": "PHASE_END",
+       "node": "ConstRef"
+      }
+     }
+    ],
+    "method": "SetReset",
+    "node": "Invoke",
+    "obj": {
+     "id": "e1",
+     "node": "Name"
+    }
+   },
+   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+  },
+  {
+   "checks": [
+    "ptr_resolves_to_v2_node",
+    "source_sha256_matches_zip",
+    "statement_line_holds_excerpt",
+    "record_targets_same_source_ptr"
+   ],
    "function": null,
    "id": "script/c11125718.lua#/source#O-FIDELITY",
    "lua_excerpt": "function c11125718.initial_effect(c)",
-   "note": "整卡 initial_effect 的 4 条语句经 Lua 结构解析与 V2 树逐节点全等（两清单哈希相同、mismatches=0）；顶层只有这一个函数定义，尾部无擦除赋值、未被条件包裹。",
+   "note": "整份 c11125718.lua 经结构解析与 V2 树逐节点全等（两清单哈希相同、mismatches=0、initial_effect 体 4 条语句），顶层只有 initial_effect 一个函数定义，尾部无擦除赋值、未被条件包裹。",
    "obligation": "O-FIDELITY",
    "path": "script/c11125718.lua",
    "ptr": "/source",
@@ -141,7 +272,7 @@
    "function": "c11125718.initial_effect",
    "id": "script/c11125718.lua#/functions/c11125718.initial_effect/body/body/1/expr#O-IDENT",
    "lua_excerpt": "e1:SetType(EFFECT_TYPE_SINGLE)",
-   "note": "SetType 调用的接收者 e1 由 IR-LOCAL-CREATE 绑定到第 1 句 CreateEffect，链为创建点→本调用点，recv_kind=Effect（不是 Card 也不是 Group）。",
+   "note": "L5 SetType 的接收者 e1 按 IR-LOCAL-CREATE 绑定到同函数 L4 values/0 的 Effect.CreateEffect(c)，链为创建点→本调用点两跳，recv_kind=Effect。",
    "obligation": "O-IDENT",
    "path": "script/c11125718.lua",
    "ptr": "/functions/c11125718.initial_effect/body/body/1/expr",
@@ -171,10 +302,80 @@
     "statement_line_holds_excerpt",
     "record_targets_same_source_ptr"
    ],
+   "function": "c18325492.initial_effect",
+   "id": "script/c18325492.lua#/functions/c18325492.initial_effect/body/body/5/expr#O-LIMIT#effect_count_limit",
+   "lua_excerpt": "e1:SetCountLimit(1)",
+   "note": "L9 e1:SetCountLimit(1)：count 取字面量整数 1（非布尔/非浮点），无第二实参故 code_expr=null，无 EFFECT_COUNT_CODE 常量故 scope_flags 为空。",
+   "obligation": "O-LIMIT",
+   "path": "script/c18325492.lua",
+   "ptr": "/functions/c18325492.initial_effect/body/body/5/expr",
+   "representation": "limit_slot",
+   "source_sha256": "e5032ee508267e1f17560cd07d6d5b24aab3c528a187244293d43827b97b875a",
+   "statement_line": 9,
+   "v2_node": {
+    "args": [
+     {
+      "node": "Lit",
+      "value": 1
+     }
+    ],
+    "method": "SetCountLimit",
+    "node": "Invoke",
+    "obj": {
+     "id": "e1",
+     "node": "Name"
+    }
+   },
+   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+  },
+  {
+   "checks": [
+    "ptr_resolves_to_v2_node",
+    "source_sha256_matches_zip",
+    "statement_line_holds_excerpt",
+    "record_targets_same_source_ptr"
+   ],
+   "function": "c16229315.initial_effect",
+   "id": "script/c16229315.lua#/functions/c16229315.initial_effect/body/body/7/expr#O-OPERATION#handler_operation",
+   "lua_excerpt": "e1:SetOperation(c16229315.operation)",
+   "note": "L11 e1:SetOperation(c16229315.operation) 的目标是同文件 operation 函数，形参 8 个（e,tp,eg,ep,ev,re,r,rp），deps 10 条覆盖其体内语句键，body_domain_id 为空。",
+   "obligation": "O-OPERATION",
+   "path": "script/c16229315.lua",
+   "ptr": "/functions/c16229315.initial_effect/body/body/7/expr",
+   "representation": "handler_function",
+   "source_sha256": "e20bfff2a7f8539deff29c637d5d69d8eb05714150da7a0b43b3d2cb6b6b04cd",
+   "statement_line": 11,
+   "v2_node": {
+    "args": [
+     {
+      "name": "operation",
+      "node": "Field",
+      "obj": {
+       "id": "c16229315",
+       "node": "Name"
+      }
+     }
+    ],
+    "method": "SetOperation",
+    "node": "Invoke",
+    "obj": {
+     "id": "e1",
+     "node": "Name"
+    }
+   },
+   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+  },
+  {
+   "checks": [
+    "ptr_resolves_to_v2_node",
+    "source_sha256_matches_zip",
+    "statement_line_holds_excerpt",
+    "record_targets_same_source_ptr"
+   ],
    "function": null,
    "id": "script/c11125718.lua#/effects/0#O-REG",
    "lua_excerpt": "local e1=Effect.CreateEffect(c)",
-   "note": "0 号效果：创建在第 1 句 values/0，装配两句 SetType/SetCode，注册 c:RegisterEffect(e1)（第 4 句），运行时 owner=e1；总账 /effects/0 仅作 source_ledger_refs，四关系分别独立取证。",
+   "note": "0 号效果：L4 创建 local e1=Effect.CreateEffect(c)，L5/L6 装配 SetType(EFFECT_TYPE_SINGLE)/SetCode(EFFECT_PIERCE)，L7 注册 c:RegisterEffect(e1)，运行时 owner=e1；总账 /effects/0 只作 source_ledger_refs。",
    "obligation": "O-REG",
    "path": "script/c11125718.lua",
    "ptr": "/effects/0",
@@ -252,7 +453,7 @@
    "function": "c11125718.initial_effect",
    "id": "script/c11125718.lua#/functions/c11125718.initial_effect/body/body/0#O-REPR-STRUCT",
    "lua_excerpt": "local e1=Effect.CreateEffect(c)",
-   "note": "第 1 句 local e1=Effect.CreateEffect(c) 是 LocalAssign：child_keys 只列 targets/values，绑定名 e1 不塞进结构键，由 identity/生命周期侧另证。",
+   "note": "L4 local e1=Effect.CreateEffect(c) 是 LocalAssign：node_kind/child_keys=[targets,values] 照录，绑定名 e1 不进结构键，由 identity 与生命周期记录另证。",
    "obligation": "O-REPR-STRUCT",
    "path": "script/c11125718.lua",
    "ptr": "/functions/c11125718.initial_effect/body/body/0",
@@ -297,245 +498,11 @@
     "statement_line_holds_excerpt",
     "record_targets_same_source_ptr"
    ],
-   "function": "c11125718.initial_effect",
-   "id": "script/c11125718.lua#/functions/c11125718.initial_effect/body/body/2/expr#O-TRIGGER#effect_code_contextual",
-   "lua_excerpt": "e1:SetCode(EFFECT_PIERCE)",
-   "note": "SetCode(EFFECT_PIERCE) 的码经装配上下文推得 EFFECT_TYPE_SINGLE ⇒ passive_property；本效果无 range/target_range/property，故 assembly_ctx 三项为空。",
-   "obligation": "effect_code_contextual",
-   "path": "script/c11125718.lua",
-   "ptr": "/functions/c11125718.initial_effect/body/body/2/expr",
-   "representation": "code_slot",
-   "source_sha256": "09ea85d972872a4e6f1370bc56837c323b3ffc6c83a80598ed38ee507cce0507",
-   "statement_line": 6,
-   "v2_node": {
-    "args": [
-     {
-      "name": "EFFECT_PIERCE",
-      "node": "ConstRef"
-     }
-    ],
-    "method": "SetCode",
-    "node": "Invoke",
-    "obj": {
-     "id": "e1",
-     "node": "Name"
-    }
-   },
-   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
-  },
-  {
-   "checks": [
-    "ptr_resolves_to_v2_node",
-    "source_sha256_matches_zip",
-    "statement_line_holds_excerpt",
-    "record_targets_same_source_ptr"
-   ],
-   "function": "c18325492.initial_effect",
-   "id": "script/c18325492.lua#/functions/c18325492.initial_effect/body/body/5/expr#O-LIMIT#effect_count_limit",
-   "lua_excerpt": "e1:SetCountLimit(1)",
-   "note": "SetCountLimit(1)：count 取字面量整数 1；没有 reset/flag 实参，故 scope_flags 为空、code_expr 为 null。",
-   "obligation": "effect_count_limit",
-   "path": "script/c18325492.lua",
-   "ptr": "/functions/c18325492.initial_effect/body/body/5/expr",
-   "representation": "limit_slot",
-   "source_sha256": "e5032ee508267e1f17560cd07d6d5b24aab3c528a187244293d43827b97b875a",
-   "statement_line": 9,
-   "v2_node": {
-    "args": [
-     {
-      "node": "Lit",
-      "value": 1
-     }
-    ],
-    "method": "SetCountLimit",
-    "node": "Invoke",
-    "obj": {
-     "id": "e1",
-     "node": "Name"
-    }
-   },
-   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
-  },
-  {
-   "checks": [
-    "ptr_resolves_to_v2_node",
-    "source_sha256_matches_zip",
-    "statement_line_holds_excerpt",
-    "record_targets_same_source_ptr"
-   ],
-   "function": "c64892035.atklimit",
-   "id": "script/c64892035.lua#/functions/c64892035.atklimit/body/body/3/expr#O-DURATION#effect_duration",
-   "lua_excerpt": "e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)",
-   "note": "SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)：四个常量按 + 链顺序展开，末位是相位常量；无计数实参故 count=null。",
-   "obligation": "effect_duration",
-   "path": "script/c64892035.lua",
-   "ptr": "/functions/c64892035.atklimit/body/body/3/expr",
-   "representation": "duration_slot",
-   "source_sha256": "7d186a5ec6766dbb688416aecc002520ea57bede4b518ae9532336ecf62cf993",
-   "statement_line": 14,
-   "v2_node": {
-    "args": [
-     {
-      "lhs": {
-       "lhs": {
-        "lhs": {
-         "name": "RESET_EVENT",
-         "node": "ConstRef"
-        },
-        "node": "BinOp",
-        "op": "+",
-        "rhs": {
-         "name": "RESETS_STANDARD",
-         "node": "ConstRef"
-        }
-       },
-       "node": "BinOp",
-       "op": "+",
-       "rhs": {
-        "name": "RESET_PHASE",
-        "node": "ConstRef"
-       }
-      },
-      "node": "BinOp",
-      "op": "+",
-      "rhs": {
-       "name": "PHASE_END",
-       "node": "ConstRef"
-      }
-     }
-    ],
-    "method": "SetReset",
-    "node": "Invoke",
-    "obj": {
-     "id": "e1",
-     "node": "Name"
-    }
-   },
-   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
-  },
-  {
-   "checks": [
-    "ptr_resolves_to_v2_node",
-    "source_sha256_matches_zip",
-    "statement_line_holds_excerpt",
-    "record_targets_same_source_ptr"
-   ],
-   "function": "c18724123.initial_effect",
-   "id": "script/c18724123.lua#/functions/c18724123.initial_effect/body/body/3/expr#O-CONDITION#handler_condition",
-   "lua_excerpt": "e1:SetCondition(c18724123.con)",
-   "note": "SetCondition(c18724123.con)：解析到同文件 con 定义（形参 e），deps 收录该函数体语句键；定义 SHA 与脚本正文一致，未跨文件猜目标。",
-   "obligation": "handler_condition",
-   "path": "script/c18724123.lua",
-   "ptr": "/functions/c18724123.initial_effect/body/body/3/expr",
-   "representation": "handler_function",
-   "source_sha256": "58ed486090cdfc8e2af1a1e4a90016bebbc7f7ce8ea27c6e3b4a4f880c2d68cf",
-   "statement_line": 7,
-   "v2_node": {
-    "args": [
-     {
-      "name": "con",
-      "node": "Field",
-      "obj": {
-       "id": "c18724123",
-       "node": "Name"
-      }
-     }
-    ],
-    "method": "SetCondition",
-    "node": "Invoke",
-    "obj": {
-     "id": "e1",
-     "node": "Name"
-    }
-   },
-   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
-  },
-  {
-   "checks": [
-    "ptr_resolves_to_v2_node",
-    "source_sha256_matches_zip",
-    "statement_line_holds_excerpt",
-    "record_targets_same_source_ptr"
-   ],
-   "function": "c16229315.initial_effect",
-   "id": "script/c16229315.lua#/functions/c16229315.initial_effect/body/body/5/expr#O-COST#handler_cost",
-   "lua_excerpt": "e1:SetCost(c16229315.cost)",
-   "note": "SetCost(c16229315.cost)：目标函数形参 9 个（e,tp,eg,ep,ev,re,r,rp,chk），deps 覆盖其函数体各语句键，body_domain_id 为空表示非域函数。",
-   "obligation": "handler_cost",
-   "path": "script/c16229315.lua",
-   "ptr": "/functions/c16229315.initial_effect/body/body/5/expr",
-   "representation": "handler_function",
-   "source_sha256": "e20bfff2a7f8539deff29c637d5d69d8eb05714150da7a0b43b3d2cb6b6b04cd",
-   "statement_line": 9,
-   "v2_node": {
-    "args": [
-     {
-      "name": "cost",
-      "node": "Field",
-      "obj": {
-       "id": "c16229315",
-       "node": "Name"
-      }
-     }
-    ],
-    "method": "SetCost",
-    "node": "Invoke",
-    "obj": {
-     "id": "e1",
-     "node": "Name"
-    }
-   },
-   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
-  },
-  {
-   "checks": [
-    "ptr_resolves_to_v2_node",
-    "source_sha256_matches_zip",
-    "statement_line_holds_excerpt",
-    "record_targets_same_source_ptr"
-   ],
-   "function": "c16229315.initial_effect",
-   "id": "script/c16229315.lua#/functions/c16229315.initial_effect/body/body/7/expr#O-OPERATION#handler_operation",
-   "lua_excerpt": "e1:SetOperation(c16229315.operation)",
-   "note": "SetOperation(c16229315.operation)：形参 8 个，目标函数体逐语句进 deps；函数体不含域函数调用，故 body_domain_id 为 null。",
-   "obligation": "handler_operation",
-   "path": "script/c16229315.lua",
-   "ptr": "/functions/c16229315.initial_effect/body/body/7/expr",
-   "representation": "handler_function",
-   "source_sha256": "e20bfff2a7f8539deff29c637d5d69d8eb05714150da7a0b43b3d2cb6b6b04cd",
-   "statement_line": 11,
-   "v2_node": {
-    "args": [
-     {
-      "name": "operation",
-      "node": "Field",
-      "obj": {
-       "id": "c16229315",
-       "node": "Name"
-      }
-     }
-    ],
-    "method": "SetOperation",
-    "node": "Invoke",
-    "obj": {
-     "id": "e1",
-     "node": "Name"
-    }
-   },
-   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
-  },
-  {
-   "checks": [
-    "ptr_resolves_to_v2_node",
-    "source_sha256_matches_zip",
-    "statement_line_holds_excerpt",
-    "record_targets_same_source_ptr"
-   ],
    "function": "c16229315.initial_effect",
    "id": "script/c16229315.lua#/functions/c16229315.initial_effect/body/body/6/expr#O-TARGET#handler_target",
    "lua_excerpt": "e1:SetTarget(c16229315.target)",
-   "note": "SetTarget(c16229315.target)：形参 9 个，目标函数体进 deps；定义 SHA 与 cost/operation 同文件一致。",
-   "obligation": "handler_target",
+   "note": "L10 e1:SetTarget(c16229315.target) 的目标是同文件 target 函数，形参 9 个（含 chk），deps 7 条覆盖体内语句键，定义 SHA 与 cost/operation 同文件一致。",
+   "obligation": "O-TARGET",
    "path": "script/c16229315.lua",
    "ptr": "/functions/c16229315.initial_effect/body/body/6/expr",
    "representation": "handler_function",
@@ -568,28 +535,24 @@
     "statement_line_holds_excerpt",
     "record_targets_same_source_ptr"
    ],
-   "function": "c18325492.initial_effect",
-   "id": "script/c18325492.lua#/functions/c18325492.initial_effect/body/body/6/expr#O-OPERATION#handler_value",
-   "lua_excerpt": "e1:SetValue(c18325492.valcon)",
-   "note": "SetValue(c18325492.valcon)：目标函数形参 4 个（e,re,r,rp），deps 含其语句键；本卡是函数引用，未走标量 SetValue 分支。",
-   "obligation": "handler_value",
-   "path": "script/c18325492.lua",
-   "ptr": "/functions/c18325492.initial_effect/body/body/6/expr",
-   "representation": "handler_function",
-   "source_sha256": "e5032ee508267e1f17560cd07d6d5b24aab3c528a187244293d43827b97b875a",
-   "statement_line": 10,
+   "function": "c11125718.initial_effect",
+   "id": "script/c11125718.lua#/functions/c11125718.initial_effect/body/body/2/expr#O-TRIGGER#effect_code_contextual",
+   "lua_excerpt": "e1:SetCode(EFFECT_PIERCE)",
+   "note": "L6 e1:SetCode(EFFECT_PIERCE)：effect_type 由装配点 L5 的 SetType 得 EFFECT_TYPE_SINGLE，码经合同码表判为 passive_property；本效果无 SetRange/SetTargetRange/SetProperty 实参，assembly_ctx 三项为空。",
+   "obligation": "O-TRIGGER",
+   "path": "script/c11125718.lua",
+   "ptr": "/functions/c11125718.initial_effect/body/body/2/expr",
+   "representation": "code_slot",
+   "source_sha256": "09ea85d972872a4e6f1370bc56837c323b3ffc6c83a80598ed38ee507cce0507",
+   "statement_line": 6,
    "v2_node": {
     "args": [
      {
-      "name": "valcon",
-      "node": "Field",
-      "obj": {
-       "id": "c18325492",
-       "node": "Name"
-      }
+      "name": "EFFECT_PIERCE",
+      "node": "ConstRef"
      }
     ],
-    "method": "SetValue",
+    "method": "SetCode",
     "node": "Invoke",
     "obj": {
      "id": "e1",
@@ -608,7 +571,7 @@
    "function": "c11125718.initial_effect",
    "id": "script/c11125718.lua#/functions/c11125718.initial_effect/body/body/0/values/0#O-REG",
    "lua_excerpt": "local e1=Effect.CreateEffect(c)",
-   "note": "同一效果以创建点 values/0 为键的 O-REG：创建/装配/注册/运行时四关系与 /effects/0 记录逐字段相同，仅 source_ledger_refs 为空（创建点不是总账条目），未重复计数。",
+   "note": "同一效果的创建点视角（L4 values/0）：创建/装配/注册/运行时四关系与 /effects/0 记录逐字段相同，仅 source_ledger_refs 为空（创建点不对应总账条目），未重复计数。",
    "obligation": "O-REG",
    "path": "script/c11125718.lua",
    "ptr": "/functions/c11125718.initial_effect/body/body/0/values/0",
@@ -644,7 +607,7 @@
    "function": null,
    "id": "script/c18724123.lua#/effects/0#O-REG",
    "lua_excerpt": "local e1=Effect.CreateEffect(c)",
-   "note": "c18724123 的 0 号效果：创建第 1 句、装配 3 句、注册第 5 句 c:RegisterEffect(e1)，运行时 owner=e1；与 /effects/0 记录一致。",
+   "note": "c18724123 的 0 号效果：L4 创建，L5 SetType(EFFECT_TYPE_SINGLE)、L6 SetCode(EFFECT_DIRECT_ATTACK)、L7 SetCondition(c18724123.con) 三句装配，L8 注册，运行时 owner=e1。",
    "obligation": "O-REG",
    "path": "script/c18724123.lua",
    "ptr": "/effects/0",
@@ -743,7 +706,7 @@
    "function": null,
    "id": "script/c64342551.lua#/effects/0#O-REG",
    "lua_excerpt": "local e1=Effect.CreateEffect(c)",
-   "note": "c64342551 的 0 号效果：创建第 2 句、装配 3 句（含 Auxiliary.AddCodeList 之前的 SetType/SetCode）、注册第 6 句，运行时 owner=e1。",
+   "note": "c64342551 的 0 号效果：L4 创建，L5 SetType(EFFECT_TYPE_SINGLE)、L6 SetCode(EFFECT_DIRECT_ATTACK)、L7 SetCondition(c64342551.dircon) 三句装配，L8 注册，运行时 owner=e1。",
    "obligation": "O-REG",
    "path": "script/c64342551.lua",
    "ptr": "/effects/0",
@@ -842,7 +805,7 @@
    "function": "c26439287.initial_effect",
    "id": "script/c26439287.lua#/functions/c26439287.initial_effect/body/body/0/expr#O-DEP",
    "lua_excerpt": "aux.EnableChangeCode(c,70095154)",
-   "note": "c26439287 第 1 句调用 aux.EnableChangeCode(c,70095154)：目标按方法名落到域 Auxiliary.EnableChangeCode（function_domain），两实参 Name/Lit 记入 args；该域闭合前本卡不得 closed。",
+   "note": "c26439287 L4 调用 aux.EnableChangeCode(c,70095154)：方法名落到域 Auxiliary.EnableChangeCode（ref_kind=function_domain），实参 Name c 与 Lit 70095154 记入 args；该域未闭合时本卡不得 closed。",
    "obligation": "O-DEP",
    "path": "script/c26439287.lua",
    "ptr": "/functions/c26439287.initial_effect/body/body/0/expr",
@@ -882,7 +845,7 @@
    "function": null,
    "id": "script/c68018709.lua#/effects/0#O-REG",
    "lua_excerpt": "local e1=Effect.CreateEffect(c)",
-   "note": "c68018709 的 0 号效果：创建第 1 句、装配 6 句、注册第 8 句，运行时 owner=e1；六句装配均属同一效果，未混入另一效果。",
+   "note": "c68018709 的 0 号效果：L4 创建，L5～L10 六句装配（SetDescription/SetType(EFFECT_TYPE_FIELD)/SetCode(EFFECT_QP_ACT_IN_NTPHAND)/SetRange(LOCATION_MZONE)/SetTargetRange(LOCATION_HAND,0)/SetCountLimit(1,68018709+…_DUEL)），L11 注册，运行时 owner=e1。",
    "obligation": "O-REG",
    "path": "script/c68018709.lua",
    "ptr": "/effects/0",
@@ -1037,7 +1000,7 @@
    "function": null,
    "id": "script/c18325492.lua#/effects/0#O-REG",
    "lua_excerpt": "local e1=Effect.CreateEffect(c)",
-   "note": "c18325492 的 0 号效果：创建第 1 句、装配 6 句（含 SetCountLimit/SetCondition/SetValue）、注册第 8 句，运行时 owner=e1。",
+   "note": "c18325492 的 0 号效果：L4 创建，L5～L10 六句装配（SetType(EFFECT_TYPE_SINGLE)/SetProperty(EFFECT_FLAG_SINGLE_RANGE)/SetRange(LOCATION_MZONE)/SetCode(EFFECT_INDESTRUCTABLE_COUNT)/SetCountLimit(1)/SetValue(c18325492.valcon)），L11 注册；该效果没有 SetCondition。",
    "obligation": "O-REG",
    "path": "script/c18325492.lua",
    "ptr": "/effects/0",
@@ -1165,7 +1128,7 @@
    "function": null,
    "id": "script/c64892035.lua#/effects/0#O-REG",
    "lua_excerpt": "local e1=Effect.CreateEffect(c)",
-   "note": "c64892035 的 0 号效果：创建第 1 句、装配 3 句、注册第 5 句，运行时 owner=e1；持续时间语句属该效果（见 atklimit 域外）。",
+   "note": "c64892035 的 0 号效果：L4 创建，L5～L7 三句装配（SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)/SetCode(EVENT_SUMMON_SUCCESS)/SetOperation(c64892035.atklimit)），L8 注册；带 SetReset 的持续时间是 atklimit 内另建的第二个效果，其同名 e1 不属本效果。",
    "obligation": "O-REG",
    "path": "script/c64892035.lua",
    "ptr": "/effects/0",
@@ -1272,7 +1235,7 @@
    "function": null,
    "id": "script/c16229315.lua#/effects/0#O-REG",
    "lua_excerpt": "local e1=Effect.CreateEffect(c)",
-   "note": "c16229315 的 0 号效果：创建第 1 句、装配 7 句（SetType/SetCode/SetRange/SetCondition/SetCost/SetTarget/SetOperation）、注册第 9 句，运行时 owner=e1。",
+   "note": "c16229315 的 0 号效果：L4 创建，L5～L11 七句装配（SetCategory(CATEGORY_TOGRAVE)/SetDescription(aux.Stringid(16229315,0))/SetType(EFFECT_TYPE_IGNITION)/SetRange(LOCATION_MZONE)/SetCost(c16229315.cost)/SetTarget(c16229315.target)/SetOperation(c16229315.operation)），L12 注册；本效果没有 SetCode 或 SetCondition。",
    "obligation": "O-REG",
    "path": "script/c16229315.lua",
    "ptr": "/effects/0",
@@ -1490,7 +1453,7 @@
    "function": "Auxiliary.AddCodeList",
    "id": "script/utility.lua#/functions/Auxiliary.AddCodeList/body/body/0#O-REPR-STRUCT",
    "lua_excerpt": "if c:IsStatus(STATUS_COPYING_EFFECT) then return end",
-   "note": "Auxiliary.AddCodeList 首句是 if c:IsStatus(STATUS_COPYING_EFFECT) then return end：早退保护而非取码逻辑；child_keys=branches，块归属完整保留。",
+   "note": "Auxiliary.AddCodeList 首句 L534 if c:IsStatus(STATUS_COPYING_EFFECT) then return end：早退保护而非取码逻辑本身；结构记 node_kind=IfStep、child_keys=[branches]，分支与条件完整保留。",
    "obligation": "O-REPR-STRUCT",
    "path": "script/utility.lua",
    "ptr": "/functions/Auxiliary.AddCodeList/body/body/0",
@@ -1543,7 +1506,7 @@
    "function": "Auxiliary.EnableChangeCode",
    "id": "script/utility.lua#/functions/Auxiliary.EnableChangeCode/body/body/0/expr#O-DEP",
    "lua_excerpt": "Auxiliary.AddCodeList(c,code)",
-   "note": "EnableChangeCode 首句 aux.EnableChangeCode 体内调用 Auxiliary.AddCodeList(c,code)：目标落到域 Auxiliary.AddCodeList，两实参 Name 记入 args；该域开放时本域必须随之开放。",
+   "note": "EnableChangeCode 体内首句 L434 Auxiliary.AddCodeLis(c,code)：目标按方法名落到域 Auxiliary.AddCodeList（function_domain），两实参 Name 记入 args[0]/args[1]；该域开放时本域必须随之开放。",
    "obligation": "O-DEP",
    "path": "script/utility.lua",
    "ptr": "/functions/Auxiliary.EnableChangeCode/body/body/0/expr",
@@ -1583,7 +1546,7 @@
    "function": "Auxiliary.TRUE",
    "id": "script/utility.lua#/functions/Auxiliary.TRUE/body/body/0#O-REPR-STRUCT",
    "lua_excerpt": "return true",
-   "note": "Auxiliary.TRUE 函数体只有 return true，child_keys=[values]；SetCondition(condition) 默认绑定到此函数时，这个体就是 handler 身份证明。",
+   "note": "Auxiliary.TRUE 函数体只有 L92 的 return true：child_keys=[values]；SetCondition(condition) 默认绑定到此函数时，这个体就是 handler 身份证明。",
    "obligation": "O-REPR-STRUCT",
    "path": "script/utility.lua",
    "ptr": "/functions/Auxiliary.TRUE/body/body/0",
@@ -1612,7 +1575,7 @@
    "function": "bit.band",
    "id": "script/utility.lua#/functions/bit.band/body/body/0#O-REPR-STRUCT",
    "lua_excerpt": "return a&b",
-   "note": "bit.band 函数体只有 return a&b：运算符 & 与两操作数都在结构树里（不是压平后的字符串比较），实参分组亦保留。",
+   "note": "bit.band 函数体只有 L16 的 return a&b：运算符 & 与两个操作数都留在结构树里（不是压平后的字符串比较），未丢括号与分组。",
    "obligation": "O-REPR-STRUCT",
    "path": "script/utility.lua",
    "ptr": "/functions/bit.band/body/body/0",
@@ -1649,7 +1612,7 @@
    "function": "c11125718.initial_effect",
    "id": "script/c11125718.lua#/functions/c11125718.initial_effect/body/body/0/values/0#O-REPR-STRUCT",
    "lua_excerpt": "local e1=Effect.CreateEffect(c)",
-   "note": "第 1 句 values/0 是 Call(Effect.CreateEffect,[c])：node_kind=Call，child_keys=[callee,args]，接收者命名空间与实参都完整。",
+   "note": "L4 的 values/0 是 Call：callee=Effect.CreateEffect、args=[Name c]，child_keys=[callee,args]，接收者命名空间与实参均照录，node_kind=Call。",
    "obligation": "O-REPR-STRUCT",
    "path": "script/c11125718.lua",
    "ptr": "/functions/c11125718.initial_effect/body/body/0/values/0",
@@ -1682,54 +1645,61 @@
     "statement_line_holds_excerpt",
     "record_targets_same_source_ptr"
    ],
-   "function": "c18724123.con",
-   "id": "script/c18724123.lua#/functions/c18724123.con/body/body/0/values/0#O-REPR-STRUCT",
-   "lua_excerpt": "return Duel.GetFieldGroupCount(e:GetHandlerPlayer(),LOCATION_HAND,0)==0",
-   "note": "con 函数第 1 句 values/0 是 BinOp '=='（handler 玩家比较）：操作符与 lhs/rhs 均保留，没有被压成常量或丢括号。",
-   "obligation": "O-REPR-STRUCT",
-   "path": "script/c18724123.lua",
-   "ptr": "/functions/c18724123.con/body/body/0/values/0",
-   "representation": "struct_slot",
-   "source_sha256": "58ed486090cdfc8e2af1a1e4a90016bebbc7f7ce8ea27c6e3b4a4f880c2d68cf",
-   "statement_line": 11,
+   "function": "c18325492.initial_effect",
+   "id": "script/c18325492.lua#/functions/c18325492.initial_effect/body/body/3/expr#O-DEP",
+   "lua_excerpt": "e1:SetRange(LOCATION_MZONE)",
+   "note": "L7 e1:SetRange(LOCATION_MZONE) 作为原语调用点：方法名反查得 PC-SET-RANGE（ref_kind=primitive），实参 LOCATION_MZONE 以 const_ref 记入 args[0]，该原语无域依赖。",
+   "obligation": "O-DEP",
+   "path": "script/c18325492.lua",
+   "ptr": "/functions/c18325492.initial_effect/body/body/3/expr",
+   "representation": "dep_record",
+   "source_sha256": "e5032ee508267e1f17560cd07d6d5b24aab3c528a187244293d43827b97b875a",
+   "statement_line": 7,
    "v2_node": {
-    "lhs": {
-     "args": [
-      {
-       "args": [],
-       "method": "GetHandlerPlayer",
-       "node": "Invoke",
-       "obj": {
-        "id": "e",
-        "node": "Name"
-       },
-       "rt_det": true
-      },
-      {
-       "name": "LOCATION_HAND",
-       "node": "ConstRef"
-      },
-      {
-       "node": "Lit",
-       "value": 0
-      }
-     ],
-     "callee": {
-      "name": "GetFieldGroupCount",
-      "node": "Field",
-      "obj": {
-       "id": "Duel",
-       "node": "Name"
-      }
-     },
-     "node": "Call",
-     "rt_det": true
-    },
-    "node": "BinOp",
-    "op": "==",
-    "rhs": {
-     "node": "Lit",
-     "value": 0
+    "args": [
+     {
+      "name": "LOCATION_MZONE",
+      "node": "ConstRef"
+     }
+    ],
+    "method": "SetRange",
+    "node": "Invoke",
+    "obj": {
+     "id": "e1",
+     "node": "Name"
+    }
+   },
+   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+  },
+  {
+   "checks": [
+    "ptr_resolves_to_v2_node",
+    "source_sha256_matches_zip",
+    "statement_line_holds_excerpt",
+    "record_targets_same_source_ptr"
+   ],
+   "function": "c64342551.initial_effect",
+   "id": "script/c64342551.lua#/functions/c64342551.initial_effect/body/body/5/expr#O-REPR-STRUCT",
+   "lua_excerpt": "c:RegisterEffect(e1)",
+   "note": "L8 的注册语句 c:RegisterEffect(e1) 是 Invoke：obj=Name c、method=RegisterEffect、args=[Name e1]，child_keys=[obj,method,args]，name 记为方法名；接收者为 Card，注册实参 e1 与创建点同源。",
+   "obligation": "O-REPR-STRUCT",
+   "path": "script/c64342551.lua",
+   "ptr": "/functions/c64342551.initial_effect/body/body/5/expr",
+   "representation": "struct_slot",
+   "source_sha256": "70818010f35a0faf084ca90ab63424492c517dab70ad012063e216e4f191b0d6",
+   "statement_line": 8,
+   "v2_node": {
+    "args": [
+     {
+      "id": "e1",
+      "node": "Name"
+     }
+    ],
+    "method": "RegisterEffect",
+    "node": "Invoke",
+    "obj": {
+     "id": "c",
+     "node": "Name"
     }
    },
    "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
@@ -1742,43 +1712,40 @@
     "record_targets_same_source_ptr"
    ],
    "function": "c68018709.initial_effect",
-   "id": "script/c68018709.lua#/functions/c68018709.initial_effect/body/body/0#O-REPR-STRUCT",
-   "lua_excerpt": "local e1=Effect.CreateEffect(c)",
-   "note": "c68018709 第 1 句 local ... = ... 是 LocalAssign：child_keys=[targets,values]；绑定目标名不塞进结构键，由 identity/生命周期侧另证。",
-   "obligation": "O-REPR-STRUCT",
+   "id": "script/c68018709.lua#/functions/c68018709.initial_effect/body/body/6/expr#O-IDENT",
+   "lua_excerpt": "e1:SetCountLimit(1,68018709+EFFECT_COUNT_CODE_DUEL)",
+   "note": "L10 e1:SetCountLimit(1,68018709+EFFECT_COUNT_CODE_DUEL) 的接收者 e1 按 IR-LOCAL-CREATE 绑定到同函数 L4 values/0 的 CreateEffect，链两跳、recv_kind=Effect；第二实参的 Lit+ConstRef 不改变身份。",
+   "obligation": "O-IDENT",
    "path": "script/c68018709.lua",
-   "ptr": "/functions/c68018709.initial_effect/body/body/0",
-   "representation": "struct_slot",
+   "ptr": "/functions/c68018709.initial_effect/body/body/6/expr",
+   "representation": "identity_proof",
    "source_sha256": "7230ef6f3446684e1509d784cec25a8fe128c7b964e30d6cefcfb6ed6efea780",
-   "statement_line": 4,
+   "statement_line": 10,
    "v2_node": {
-    "node": "LocalAssign",
-    "span": 4,
-    "targets": [
+    "args": [
      {
-      "id": "e1",
-      "node": "Name"
+      "node": "Lit",
+      "value": 1
+     },
+     {
+      "lhs": {
+       "node": "Lit",
+       "value": 68018709
+      },
+      "node": "BinOp",
+      "op": "+",
+      "rhs": {
+       "name": "EFFECT_COUNT_CODE_DUEL",
+       "node": "ConstRef"
+      }
      }
     ],
-    "values": [
-     {
-      "args": [
-       {
-        "id": "c",
-        "node": "Name"
-       }
-      ],
-      "callee": {
-       "name": "CreateEffect",
-       "node": "Field",
-       "obj": {
-        "id": "Effect",
-        "node": "Name"
-       }
-      },
-      "node": "Call"
-     }
-    ]
+    "method": "SetCountLimit",
+    "node": "Invoke",
+    "obj": {
+     "id": "e1",
+     "node": "Name"
+    }
    },
    "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
   }

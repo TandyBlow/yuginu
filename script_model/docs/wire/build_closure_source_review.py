@@ -34,11 +34,11 @@ def _records(out_dir):
                                       .splitlines() if line)}
 
 
-def _select(keys, records):
+def _select(keys, obligations):
+    """keys 排序后按义务/根卡/域函数/等距补足选 30 键（obligations: key→义务）。"""
     picked = []
-    obligations = sorted({key.rsplit('#', 1)[1] for key in keys})
-    for ob in obligations:  # 覆盖全部义务
-        hit = next((k for k in keys if k.endswith('#' + ob)), None)
+    for ob in sorted(set(obligations.values())):  # 覆盖全部义务
+        hit = next((k for k in keys if obligations.get(k) == ob), None)
         if hit and hit not in picked:
             picked.append(hit)
     for path in closure_inputs.REQUEST:  # 覆盖全部根卡
@@ -104,7 +104,8 @@ def entry(key, records, contract, sources, zip_sha):
         'id': key, 'path': path, 'ptr': ptr,
         'function': ptr.split('/')[2] if ptr.startswith('/functions/')
         else None,
-        'obligation': key.rsplit('#', 1)[1],
+        'obligation': (records.get(key) or {}).get('obligation')
+        or key.split('#')[2],
         'representation': rep.get('kind'),
         'source_sha256': sha,
         'zip_sha256': zip_sha,
@@ -131,8 +132,10 @@ def main(out_dir):
     if TARGET.is_file():
         for old in json.loads(TARGET.read_text(encoding='utf-8'))['entries']:
             previous[old['id']] = old.get('note') or ''
+    obligations = {key: (records.get(key) or {}).get('obligation')
+                   or key.split('#')[2] for key in keys}
     entries = []
-    for key in _select(keys, records):
+    for key in _select(keys, obligations):
         item = entry(key, records, contract, sources, zip_sha)
         item['note'] = previous.get(item['id'], '')
         entries.append(item)

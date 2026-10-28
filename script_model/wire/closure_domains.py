@@ -83,7 +83,7 @@ def open_failures(deps, own):
         fails = list(own.get(fn) or [])
         if fn in cycles:
             fails.append({'stage': 'fold', 'key': fn,
-                          'reason_code': 'domain_cycle'})
+                          'reason_code': 'cycle_unproved'})
         elif not fails:
             fails += [{'stage': 'fold', 'key': dep,
                        'reason_code': 'domain_open'}

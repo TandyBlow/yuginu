@@ -52,14 +52,3 @@ def base_row(item, rules, atoms):
                        'script_sha256': atom['script_sha256']}
         out['verdict'] = 'pass'
     return out
-
-
-def base_placeholder(item):
-    """折叠异常时的 base 账面（不查原子，仅照录总账声明）。"""
-    row = item['row']
-    kind = 'atom_ref' if row.get('existing_evidence') == 'atom_ref' \
-        else 'exemption'
-    return {'id': item['id'], 'kind': kind,
-            'basis_id': row.get('basis_id') if kind == 'exemption' else None,
-            'ledger_basis': row.get('ledger_basis') if kind == 'exemption'
-            else None, 'atom': None, 'verdict': 'fail'}

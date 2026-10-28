@@ -130,6 +130,7 @@ def derive(records):
             failures = [{'stage': 'records', 'key': path,
                          'reason_code': 'missing_record'}]
             status = 'audit_failed'
+            base = []
         else:
             failures = [{'stage': 'records', 'key': k,
                          'reason_code': 'missing_record'}
