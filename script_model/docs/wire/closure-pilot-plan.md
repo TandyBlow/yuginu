@@ -14,7 +14,7 @@ v2.2 复核确认委托/原子分支/稳定投影/锚点；v2.3 复核确认 27/
 [v2.4 复核](../../../review_outputs/closure-pilot-plan-v24-independent/review.md)）。
 本 v2.5 落实**共同判定入口**：evaluate()=闸门+判据的唯一通道，正控制与
 突变对象都强制经它裁决；main() 结束断言 **gate_calls ≥ 2×checked**
-（当前 54=2×27），接线丢失即转红不再静默绿；--selftest 扩为 **12 探针**
+（当前 54=2×27），接线丢失即转红不再静默绿；--selftest 扩为 **11 探针**
 （五个入口级：base 键认领/伪造父键/args999 同步引用/E4 from/E4 kind，
 全部经 evaluate 复测，且断言闸门确被调用）。R/D 与已通过范围保持不动。本轮送审=材料包
 `review_outputs/closure-pilot-plan-v2/`（四合同+anchors.json+
@@ -177,7 +177,7 @@ fixtures_gates.py（**入口级通用闸门**，对每个对象强制：G1 守�
 ABI/豁免前提/原始序列化逐字节=规范序列）+ fixtures_selfcheck.py
 （**共同判定入口 evaluate()=闸门+判据唯一通道**，正控制与突变对象都
 强制经它；主循环尾部断言 **gate_calls ≥ 2×checked**，接线丢失=红；
-`--selftest` **12 探针**：五个入口级经 evaluate 复测（base 键认领/
+`--selftest` **11 探针**：五个入口级经 evaluate 复测（base 键认领/
 伪造父键/args999 同步引用/E4 from/E4 kind，且断言闸门确被调用）+
 形状三件+纯键序漂移+规范串正控制——全部检出）。当前 **checked=27/27
 skipped=none failures=none gate_calls=54 exit 0**。锚点
