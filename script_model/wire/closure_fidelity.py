@@ -7,8 +7,6 @@ local/assign/if（含一行式）/for-in/return/call 语句与 Name/ConstRef/Lit
 BinOp/Field/Index/DynIndex/Invoke/Call/TableLit/Vararg 表达式；子集外构造
 → 拒绝闭合。记号规范化：ns（点路径前缀）/call/field/const/num/lit/name/op。
 """
-import hashlib
-import json
 import re
 import zipfile
 
@@ -89,9 +87,9 @@ def lua_statement(line):
     if not stripped or stripped.startswith('--') or stripped == 'end':
         return []
     if stripped.startswith('local '):
-        return [('LocalAssign', lua_tokens(line))]
+        return [('LocalAssign', lua_tokens(line), _lhs_names(line))]
     if re.match(r'^[\w.:!\[\]"\']+\s*=[^=]', stripped):
-        return [('Assign', lua_tokens(line))]
+        return [('Assign', lua_tokens(line), _lhs_names(line))]
     if stripped.startswith(('if ', 'elseif ')):
         out = []
         head, _, tail = stripped.partition(' then ')
@@ -111,6 +109,11 @@ def lua_statement(line):
     return [('CallStep', lua_tokens(line))]
 
 
+def _lhs_names(line):
+    lhs = line.split('=', 1)[0].replace('local', ' ')
+    return [w for w in IDENT.findall(lhs) if w not in KEYWORDS]
+
+
 def lua_inventory(src, names):
     out = {}
     for fn, lines in lua_file_functions(src, names).items():
@@ -119,3 +122,8 @@ def lua_inventory(src, names):
             stmts.extend(lua_statement(line))
         out[fn] = stmts
     return out
+
+
+def read_zip_lua(path):
+    with zipfile.ZipFile(ZIP) as z:
+        return z.read(path).decode('utf-8')

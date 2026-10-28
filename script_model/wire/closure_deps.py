@@ -1,8 +1,18 @@
 # -*- coding: utf-8 -*-
 """closure_deps — O-DEP 依赖闭合记录（原语合同查表+实参事实照录）。"""
-from . import closure_v2
+import hashlib
+
+from . import closure_fidelity, closure_v2
 
 _PRIM_BY_METHOD = {}
+_DOMAIN_SHA = {}
+
+
+def script_sha(path):
+    if path not in _DOMAIN_SHA:
+        src = closure_fidelity.read_zip_lua(path)
+        _DOMAIN_SHA[path] = hashlib.sha256(src.encode('utf-8')).hexdigest()
+    return _DOMAIN_SHA[path]
 
 
 def bind(rules):
@@ -42,12 +52,17 @@ def build(row, rules, versions):
     entry = _PRIM_BY_METHOD.get(method)
     if entry is None:
         return None
+    refs = []
     if entry.get('domain'):
         target = {'ref_kind': 'function_domain', 'primitive_id': None,
                   'domain_id': entry['domain']}
         deps = [{'kind': 'function_domain', 'key': None,
                  'domain_ref': {'domain_id': entry['domain']},
                  'primitive_id': None}]
+        refs = [{'path': 'script/utility.lua', 'artifact': 'closure',
+                 'key': f'script/utility.lua#/functions/{entry["domain"]}',
+                 'ptr': f'/functions/{entry["domain"]}',
+                 'sha256': script_sha('script/utility.lua')}]
     else:
         target = {'ref_kind': 'primitive', 'primitive_id': entry['id'],
                   'domain_id': None}
@@ -55,6 +70,8 @@ def build(row, rules, versions):
     with_ptr = dict(node)
     with_ptr['_ptr'] = row['ptr']
     payload = {'target': target, 'args': arg_facts(with_ptr)}
+    evidence = _ev(row)
+    evidence['target_refs'] = refs
     for inst in row['translation']:
         if inst['obligation'] == 'O-DEP':
             return {'id': inst['id'], 'obligation': 'O-DEP',
@@ -63,7 +80,7 @@ def build(row, rules, versions):
                                          'artifact': 'closure',
                                          'identity': _ident(row),
                                          'payload': payload}],
-                    'evidence': _ev(row), 'deps': deps,
+                    'evidence': evidence, 'deps': deps,
                     'contract_versions': versions}
     return None
 

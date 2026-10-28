@@ -33,7 +33,6 @@ def _arg_fact(row, node, i):
     if kind == 'Lit':
         return {'value_kind': 'lit', 'literal': arg.get('value'),
                 'const_ref': None, 'name': None, 'parent_struct': None}
-    ref = arg.get('name') if kind == 'ConstRef' else arg.get('id')
     return {'value_kind': 'const_ref' if kind == 'ConstRef' else
             ('name' if kind == 'Name' else 'expr'),
             'literal': None, 'const_ref': arg.get('name')

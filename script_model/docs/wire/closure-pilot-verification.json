@@ -1,0 +1,71 @@
+{
+ "artifact_sha256": {
+  "closure_cards.jsonl": "2098f73f4f22c266ea92879bdc6cb2a0947b242a8caceb533c299095d27eef2c",
+  "closure_records.jsonl": "f872b783316c72c09cf918ec4e5240bdb162c214075039672d87f2097352c222",
+  "closure_run.json": "c3fbf759fb67d1623db3ab53ea0933c20ca07852dd5fb93fc3b19d849fc952cb"
+ },
+ "artifacts": {
+  "dir": "script_model/_out/closure_pilot_p1",
+  "sha256": {
+   "closure_cards.jsonl": "2098f73f4f22c266ea92879bdc6cb2a0947b242a8caceb533c299095d27eef2c",
+   "closure_records.jsonl": "f872b783316c72c09cf918ec4e5240bdb162c214075039672d87f2097352c222",
+   "closure_run.json": "c3fbf759fb67d1623db3ab53ea0933c20ca07852dd5fb93fc3b19d849fc952cb"
+  }
+ },
+ "contract_versions": {
+  "criteria": "criteria-v4",
+  "fields": "fields-v3",
+  "primitives": "primitives-v2",
+  "roster_sha256": "5255fd383ca3f8b11b9d0298e001b2a2ab66bf88e891d3766bc8b927261f40b6"
+ },
+ "counts": {
+  "base_fail": 0,
+  "base_pass": 5,
+  "cards_audit_failed": 0,
+  "cards_closed": 8,
+  "cards_gap_listed": 0,
+  "claimed": 342,
+  "domain_keys": 75,
+  "domains_closed": 4,
+  "domains_open": 0,
+  "root_base": 5,
+  "root_cards": 8,
+  "root_open": 267,
+  "root_total": 272,
+  "unclaimed": 0
+ },
+ "exit_code": 0,
+ "mutation_controls": {
+  "fidelity_faces": 12,
+  "replay": 21,
+  "rows_and_independent": 15,
+  "total": 48
+ },
+ "schema": "closure-pilot-verification-v1",
+ "scope": {
+  "cards": [
+   "script/c11125718.lua",
+   "script/c18724123.lua",
+   "script/c64342551.lua",
+   "script/c26439287.lua",
+   "script/c68018709.lua",
+   "script/c18325492.lua",
+   "script/c64892035.lua",
+   "script/c16229315.lua"
+  ],
+  "domain_functions": 4,
+  "request_cards": 8,
+  "root_base": 5,
+  "universe_open": 342
+ },
+ "test_suite": {
+  "wire_tests": "442 passed, 226 subtests passed"
+ },
+ "verifiers": {
+  "determinism": "exit=0 byte_files=2 failures=none",
+  "fidelity": "cards=8 faces=12 failures=none",
+  "independent": "cards=12 closed=8 claimed=342 failures=none",
+  "replay": "records=342 failures=0",
+  "rows": "omega=342 base=5 claimed=342 unclaimed=0 failures=none"
+ }
+}

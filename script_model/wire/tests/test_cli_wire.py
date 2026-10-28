@@ -35,6 +35,20 @@ CHANGED = (
     "script_model/docs/wire/verify_semantics_actions.py",
     "script_model/docs/wire/verify_actions_mirror.py",
     "script_model/docs/wire/verify_actions_contract.py",
+    "script_model/wire/closure_run.py",
+    "script_model/wire/closure_runmeta.py",
+    "script_model/wire/closure_fold.py",
+    "script_model/wire/closure_identity.py",
+    "script_model/docs/wire/verify_closure_rows.py",
+    "script_model/docs/wire/verify_closure_replay.py",
+    "script_model/docs/wire/verify_closure_fidelity.py",
+    "script_model/docs/wire/verify_closure_independent.py",
+    "script_model/docs/wire/verify_closure_determinism.py",
+    "script_model/docs/wire/verify_closure_payloads.py",
+    "script_model/docs/wire/verify_closure_payload_handlers.py",
+    "script_model/docs/wire/verify_closure_common.py",
+    "script_model/wire/tests/test_closure_records.py",
+    "script_model/wire/tests/test_closure_mutations.py",
 )
 
 
@@ -102,10 +116,42 @@ class WireActionsCliTests(unittest.TestCase):
         self.assertFalse(os.path.exists(target))  # 闸门拒绝零产物
 
     def test_help_entries_start(self):
-        for cmd in ("wire-actions", "wire-export", "wire-export-v7"):
+        for cmd in ("wire-actions", "wire-export", "wire-export-v7",
+                    "wire-closure"):
             proc = _cli(cmd, "--help")
             self.assertEqual(proc.returncode, 0, f"{cmd}: {proc.stderr}")
             self.assertIn("--expect-build-zip-hash", proc.stdout)
+
+
+class WireClosureCliTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = os.path.join(self.tmp.name, "closure")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_closure_pilot_runs(self):
+        proc = _cli("wire-closure", "--out", self.out)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertEqual(set(os.listdir(self.out)),
+                         {"closure_records.jsonl", "closure_cards.jsonl",
+                          "closure_run.json"})
+        run = json.load(open(os.path.join(self.out, "closure_run.json"),
+                             encoding="utf-8"))
+        self.assertEqual(run["schema"], "closure-run-v1")
+        self.assertEqual(run["counts"]["root_cards"], 8)
+        self.assertEqual(run["counts"]["unclaimed"], 0)
+        self.assertEqual(run["counts"]["cards_closed"], 8)
+        self.assertEqual(run["exit_code"], 0)
+
+    def test_expect_hash_refusal(self):
+        out = os.path.join(self.tmp.name, "refused")
+        proc = _cli("wire-closure", "--out", out,
+                    "--expect-build-zip-hash", "FORGED")
+        self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+        self.assertIn("build_zip_hash_mismatch", proc.stdout)
+        self.assertFalse(os.path.exists(out))
 
 
 class ExistingExportCliTests(unittest.TestCase):

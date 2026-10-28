@@ -3,6 +3,7 @@
 import hashlib
 import json
 
+from .closure_fidelity import lua_inventory
 
 def v2_tokens(node):
     kind = node.get('node')
@@ -49,8 +50,10 @@ def v2_statement(stmt):
         return [('CallStep', v2_tokens(stmt['expr']))]
     if kind in ('LocalAssign', 'Assign'):
         out = [t for t in stmt.get('targets', []) for t in v2_tokens(t)]
+        meta = [x.get('id') for x in stmt.get('targets', [])
+                if isinstance(x, dict) and x.get('node') == 'Name']
         return [(kind, out + [t for v in stmt.get('values', [])
-                              for t in v2_tokens(v)])]
+                              for t in v2_tokens(v)], meta)]
     if kind == 'ReturnStep':
         return [(kind, [t for v in stmt.get('values', [])
                         for t in v2_tokens(v)])]
@@ -99,12 +102,11 @@ def report(lua_src, doc, scope_names):
             return None
         if [s[1] for s in lua[fn]] != [s[1] for s in v2[fn]]:
             return None
+        lua_lhs = [(s[2] if len(s) > 2 else None) for s in lua[fn]]
+        v2_lhs = [(s[2] if len(s) > 2 else None) for s in v2[fn]]
+        if lua_lhs != v2_lhs:
+            return None
     return {'lua_inventory_sha256': inv_hash(lua),
             'v2_inventory_sha256': inv_hash(v2),
             'correspondences': sum(len(v) for v in v2.values()),
             'mismatches': 0}
-
-
-def read_zip_lua(path):
-    with zipfile.ZipFile(ZIP) as z:
-        return z.read(path).decode('utf-8')

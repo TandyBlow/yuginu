@@ -143,6 +143,15 @@ def cmd_wire_actions(args):
     sys.exit(code)
 
 
+def cmd_wire_closure(args):
+    """wire-closure pilot: records/cards/run；exit 0=all closed, 1=open,
+    2=gate/version refused with zero artifacts."""
+    from .wire.closure_run import run
+    code = run(args.out, args.expect_build_zip_hash)
+    print(f"wire-closure done (exit={code}) -> {args.out}")
+    sys.exit(code)
+
+
 def cmd_wire_reasons(args):
     """REASON source evidence; exit 0/1/2 follows the existing wire contract."""
     from .wire.gate import DEFAULT_BUILD_ZIP_HASH

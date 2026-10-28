@@ -103,3 +103,9 @@ def register_wire_parsers(sub):
                                                    "semantics-reasons"))
     p14.add_argument("--expect-build-zip-hash", default=None)
     p14.set_defaults(fn=cli_phases.cmd_wire_reasons)
+    p15 = sub.add_parser("wire-closure",
+                         help="closure pilot: records/cards/run (bypass)")
+    p15.add_argument("--out", default=os.path.join(wire_dir,
+                                                   "closure_pilot"))
+    p15.add_argument("--expect-build-zip-hash", default=None)
+    p15.set_defaults(fn=cli_phases.cmd_wire_closure)

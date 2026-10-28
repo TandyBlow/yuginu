@@ -3,6 +3,8 @@
 import json
 import pathlib
 
+from . import closure_v2
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ATOMS = ROOT / 'script_model/docs/wire/export_v8/atoms.jsonl'
 _atom_index = None
@@ -35,7 +37,7 @@ def _ev(row):
 
 
 def build(row, versions):
-    node_a = row.get('_node')
+    node_a = closure_v2.try_node(row['path'], row['ptr'])
     method = (row.get('callee') or {}).get('method')
     entry = _PRIM_BY_METHOD.get(method)
     if entry is None:
@@ -68,7 +70,8 @@ def build(row, versions):
                          'const_ref' if kind == 'ConstRef' else
                          'name' if kind == 'Name' else 'expr',
                          'literal': arg.get('value') if kind == 'Lit' else
-                         (arg.get('name') if kind == 'ConstRef' else None),
+                         arg.get('name') if kind == 'ConstRef' else
+                         arg.get('id') if kind == 'Name' else None,
                          'ptr': f"{row['ptr']}/args/{i}"})
         reps = [{'kind': 'action_ref', 'artifact': 'closure',
                  'identity': _ident(row),
