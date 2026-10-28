@@ -1,4 +1,4 @@
-# 语义表示基础层与首批整卡翻译闭合试点——计划（送审稿 v2.4）
+# 语义表示基础层与首批整卡翻译闭合试点——计划（送审稿 v2.5）
 
 v1 暂不通过（2026-10-27 独立复核五处，见
 [review-v1](../../../review_outputs/closure-pilot-plan-independent/review-v1.md)），
@@ -6,18 +6,17 @@ v2 整改后于 2026-10-27 复核：**R/D 逐键清单通过**（Ω=342）；v2.
 （2026-10-28）确认 40 项原语、指针式豁免删除、Ω 键集与冻结 ZIP/DB SHA，
 余三组整改（委托目标可实现性、夹具重放纪律、字段/源锚一致性，见
 [v2.1 复核](../../../review_outputs/closure-pilot-plan-v21-independent/review.md)）。
-v2.2 复核确认委托/原子分支/稳定投影/锚点；v2.3 复核确认主检查 27/27
-与五探针，但指出四处**入口级漏检**（守恒只在专用夹具生效/类型漂移
-obligation=true·deps={}·effect_type=true 被接受/委托子槽 /args/999
-同步引用后通过/E4 字段改错通过，见
-[v2.3 复核](../../../review_outputs/closure-pilot-plan-v23-independent/review.md)）。
-本 v2.4 将守恒/精确类型/委托落地/边一致提升为**入口级通用闸门**
-（fixtures_gates.py：G1 认领⊆Ω\BASE+豁免注册表+claimed 分区；G2 委托
-父键=真实 O-REPR-STRUCT 实例且源 ptr 在 V2 解析为 Call/Invoke 且
-slot_ptr 命名真实存在的 args/N 槽；G3 边对象与 roster 边表全字段一致），
-对每个夹具对象强制执行；形状校验补精确类型（obligation 枚举、deps/
-representations 必须数组、载荷逐字段类型）。自检扩为**十探针**全部走
-入口级闸门。R/D 与已通过范围保持不动。本轮送审=材料包
+v2.2 复核确认委托/原子分支/稳定投影/锚点；v2.3 复核确认 27/27 与五探针，
+指出四处**入口级漏检**（守恒仅专用夹具/类型漂移被接受/委托子槽 /args/999
+同步引用通过/E4 字段改错通过）；v2.4 引入入口级闸门后 v2.4 复核确认闸门
+本体判据正确，但发现**接线缺陷：G1–G3 未接入主循环**（闸门调用次数=0，
+三个错件仍 exit 0，见
+[v2.4 复核](../../../review_outputs/closure-pilot-plan-v24-independent/review.md)）。
+本 v2.5 落实**共同判定入口**：evaluate()=闸门+判据的唯一通道，正控制与
+突变对象都强制经它裁决；main() 结束断言 **gate_calls ≥ 2×checked**
+（当前 54=2×27），接线丢失即转红不再静默绿；--selftest 扩为 **12 探针**
+（五个入口级：base 键认领/伪造父键/args999 同步引用/E4 from/E4 kind，
+全部经 evaluate 复测，且断言闸门确被调用）。R/D 与已通过范围保持不动。本轮送审=材料包
 `review_outputs/closure-pilot-plan-v2/`（四合同+anchors.json+
 fixtures_shape/gates/criteria/selfcheck 四件）；口径通过后放行闭合
 记录构造。
@@ -176,11 +175,12 @@ fixtures_gates.py（**入口级通用闸门**，对每个对象强制：G1 守�
 真实 args/N 槽（/args/999 拒）；G3 边=与 roster 边表 from/to/ptr/kind
 全字段一致）+ fixtures_criteria.py（轻量判据：反自引不变量/域闭包/
 ABI/豁免前提/原始序列化逐字节=规范序列）+ fixtures_selfcheck.py
-（展开→形状→**闸门**→mutation→闸门→判据主循环 + `--selftest` **十
-探针**全部走入口级：删必填字段/claim base 键/伪造父键/纯键序漂移/
-规范串正控制/obligation=true/deps={}/effect_type=true/args999 同步
-引用/E4 字段错——全部检出）。当前 **checked=27/27 skipped=none
-failures=none exit 0**。锚点
+（**共同判定入口 evaluate()=闸门+判据唯一通道**，正控制与突变对象都
+强制经它；主循环尾部断言 **gate_calls ≥ 2×checked**，接线丢失=红；
+`--selftest` **12 探针**：五个入口级经 evaluate 复测（base 键认领/
+伪造父键/args999 同步引用/E4 from/E4 kind，且断言闸门确被调用）+
+形状三件+纯键序漂移+规范串正控制——全部检出）。当前 **checked=27/27
+skipped=none failures=none gate_calls=54 exit 0**。锚点
 由 generate_anchors.py 从冻结 zip+V2 span 机械生成（anchors.json，
 span==行号实测对齐），原语目录行号不再手写。纪律沿用：红灯=语义断言失败、突变可复跑（定义+锚点落
 review_outputs/closure-{commit}/）、快照 try/finally、双跑逐字节。
