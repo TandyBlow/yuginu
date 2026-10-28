@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """verify_closure_contract_derive — 由冻结 roster/records 重算期望卡行。"""
+import verify_closure_contract_domains as domains_mod
 from verify_closure_context import (DOMAIN_PATH, REQUEST, contract, doc_at,
                                     sha_of)
 
@@ -61,12 +62,7 @@ def expected_domains():
     c = contract()
     adj = _adjacency(c['edges'])
     reach = {p: _reach(p, adj) for p in REQUEST}
-    dom_keys = {}
-    for key in c['omega']:
-        if key.startswith(DOMAIN_PATH + '#'):
-            fn = key.split('#')[1].split('/')[2]
-            dom_keys.setdefault(fn, set()).add(key)
-    return reach, dom_keys
+    return reach, domains_mod.dom_keys(c['omega'], DOMAIN_PATH)
 
 
 _FIDELITY = {}
@@ -82,7 +78,7 @@ def _domain_fidelity_failures():
         for fn in sorted({k.split('#')[1].split('/')[2]
                           for k in contract()['omega']
                           if k.startswith(DOMAIN_PATH + '#')}):
-            lua = lua_inventory(src, [fn]).get(fn)
+            lua = lua_inventory(src, [fn], False).get(fn)
             v2 = v2_inventory(doc_at(DOMAIN_PATH), [fn]).get(fn)
             if lua is None or lua != v2:
                 fails.append(fn)
@@ -96,7 +92,7 @@ def derive(records):
     reach, dom_keys = expected_domains()
     claimed = {r['id'] for r in records}
     fidelity_fail = _domain_fidelity_failures()
-    domains = {}
+    facts, own, audit = {}, {}, {}
     for fn, keys in sorted(dom_keys.items()):
         got = sum(1 for k in keys if k in claimed)
         missing = sorted(keys - claimed)
@@ -105,11 +101,17 @@ def derive(records):
         if fn in fidelity_fail:
             failures.append({'stage': 'fidelity', 'key': fn,
                              'reason_code': 'fidelity_mismatch'})
-        status = 'closed' if not failures else 'gap_listed'
-        if got == 0 and missing:
-            status = 'audit_failed'
-            failures = [{'stage': 'records', 'key': fn,
-                         'reason_code': 'missing_record'}]
+        audit[fn] = got == 0 and bool(missing)
+        facts[fn] = got
+        own[fn] = [{'stage': 'records', 'key': fn,
+                    'reason_code': 'missing_record'}] if audit[fn]             else failures
+    deps = domains_mod.dependencies(records, dom_keys)
+    fails, _open, _cycles = domains_mod.open_failures(deps, own)
+    domains = {}
+    for fn, keys in sorted(dom_keys.items()):
+        got = facts[fn]
+        status = 'audit_failed' if audit[fn] else (
+            'closed' if not fails[fn] else 'gap_listed')
         domains[fn] = {'scope': 'domain', 'domain_id': fn,
                        'identity': {'path': DOMAIN_PATH, 'function': fn,
                                     'script_sha256': sha_of(DOMAIN_PATH)},
@@ -117,7 +119,7 @@ def derive(records):
                            p for p in REQUEST if fn in reach[p]),
                        'instances_total': len(keys), 'claimed': got,
                        'unclaimed': len(keys) - got,
-                       'translation_status': status, 'failures': failures}
+                       'translation_status': status, 'failures': fails[fn]}
     roots = {}
     for path in REQUEST:
         keys = {k for k in c['omega'] if k.startswith(path + '#')}

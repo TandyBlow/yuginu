@@ -4,15 +4,16 @@ import json
 
 import verify_closure_payloads as payloads
 from verify_closure_common import try_resolve
-from verify_closure_context import contract, doc_at, ledger_rows, sha_of
+from verify_closure_context import contract, doc_at, ledger_rows
 from verify_closure_expect import expected_identity
-from verify_closure_expect_deps import expected_deps, expected_refs
+from verify_closure_expect_deps import expected_deps
 
-from verify_closure_contract_schema import (DEP_KEYS, EVIDENCE_KEYS,
-                                             IDENT_KEYS, KIND_FOR,
+from verify_closure_contract_evidence import check_evidence
+from verify_closure_contract_nested import check_payload
+from verify_closure_contract_schema import (DEP_KEYS, IDENT_KEYS, KIND_FOR,
                                              OBLIGATIONS, PAYLOAD_KEYS,
-                                             RECORD_KEYS, REF_KEYS,
-                                             REP_KEYS, _exact_keys)
+                                             RECORD_KEYS, REP_KEYS,
+                                             _exact_keys)
 
 def _dep_failure(dep):
     if not _exact_keys(dep, DEP_KEYS):
@@ -100,11 +101,15 @@ def check_records(records):
         if not _exact_keys(rep.get('payload'), PAYLOAD_KEYS[kind]):
             failures.append(f'payload_keys@{rid}')
             continue
+        nested = check_payload(kind, rep['payload'])
+        if nested:
+            failures.append(f'{nested}@{rid}')
+            continue
         if not _exact_keys(rep.get('identity'), IDENT_KEYS):
             failures.append(f'identity_shape@{rid}')
         elif rep['identity'] != expected_identity(record):
             failures.append(f'identity_object@{rid}')
-        failures.extend(_evidence_failures(record, ctx, sha_of))
+        failures.extend(check_evidence(record, ctx))
         failures.extend(_dep_failures(record, rep.get('payload')))
         reason = payloads.check(kind, rep.get('payload') or {}, ctx)
         if reason:
@@ -147,34 +152,6 @@ def _cycle_failures(records):
             return ['dep_cycle_unproved']
     return []
 
-def _evidence_failures(record, ctx, sha_of):
-    out = []
-    rid = record['id']
-    ev = record.get('evidence') or {}
-    if not _exact_keys(ev, EVIDENCE_KEYS):
-        return [f'evidence_keys@{rid}']
-    if ev.get('source_ptr') != ctx['ptr']:
-        out.append(f'evidence_ptr@{rid}')
-    if ev.get('source_sha256') != sha_of(ctx['path']):
-        out.append(f'evidence_sha@{rid}')
-    refs = ev.get('target_refs')
-    if not isinstance(refs, list):
-        return out + [f'target_refs_type@{rid}']
-    if refs != expected_refs(record, (record['representations'] or [{}])[0]
-                             .get('payload') or {}):
-        out.append(f'target_refs@{rid}')
-    for ref in refs:
-        if not _exact_keys(ref, REF_KEYS):
-            out.append(f'target_ref_shape@{rid}')
-            continue
-        if ref.get('sha256') != sha_of(ref.get('path')) or \
-                try_resolve(_doc(ref.get('path')), ref.get('ptr')) is None:
-            out.append(f'target_ref_identity@{rid}')
-    return out
-
-def _doc(path):
-    return doc_at(path)
-
 def _dep_failures(record, payload):
     rid = record['id']
     deps = record.get('deps')
@@ -194,4 +171,3 @@ def _dep_failures(record, payload):
                 contract()['omega']:
             out.append(f'dep_out_of_omega@{rid}')
     return out
-

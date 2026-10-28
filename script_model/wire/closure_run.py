@@ -4,10 +4,10 @@
 判据守恒：认领集 ⊆ Ω 且与未认领集互斥；折叠 root/domain；run 用稳定投影
 口径（source_db 仅 provenance）。产物写出为递归键序 JSONL。
 """
-import json
 import pathlib
 
 from . import (closure_actions, closure_declarations, closure_deps,
+               closure_domains,
                closure_fidelity, closure_fidelity_v2, closure_fold,
                closure_handler_bind, closure_handlers, closure_identity,
                closure_inputs, closure_lifecycle, closure_rules,
@@ -101,12 +101,6 @@ def _bind_rules(rules, omega, rows):
         if e.get('domain')}
 
 
-def _write_jsonl(path, rows):
-    path.write_text('\n'.join(json.dumps(r, ensure_ascii=False,
-                                         sort_keys=True) for r in rows)
-                    + ('\n' if rows else ''), encoding='utf-8', newline='\n')
-
-
 def _domain_fidelity_failures():
     """D 四函数保真复核（逐函数；失败⇒该域/支持根卡不得 closed）。"""
     src = closure_fidelity.read_zip_lua('script/utility.lua')
@@ -160,13 +154,19 @@ def run(out_dir, expect_zip=None):
             staging = []
         for record in staging:
             records[record['id']] = record
-    unclaimed = sorted(omega - set(records))
-    _write_jsonl(out / 'closure_records.jsonl',
-                 [records[k] for k in sorted(records)])
     fidelity_fail = _domain_fidelity_failures()
-    cards = closure_fold.fold(records, omega, base, edges, base_rows, rules,
-                              errors, fidelity_fail)
-    _write_jsonl(out / 'closure_cards.jsonl', cards)
+    cards, fold_errors = closure_fold.fold(
+        records, omega, base, edges, base_rows, rules, errors, fidelity_fail)
+    if fold_errors:  # 折叠异常主体零提交：抹记录后复折，其余主体照常交付
+        records = closure_domains.drop_scope(records, set(fold_errors))
+        errors.update(fold_errors)
+        cards, fold_errors = closure_fold.fold(
+            records, omega, base, edges, base_rows, rules, errors,
+            fidelity_fail)
+    unclaimed = sorted(omega - set(records))
+    closure_runmeta.write_jsonl(out / 'closure_records.jsonl',
+                                [records[k] for k in sorted(records)])
+    closure_runmeta.write_jsonl(out / 'closure_cards.jsonl', cards)
     payload = closure_runmeta.build(records, unclaimed, cards, omega, versions,
                                     inputs)
     ok = not unclaimed and payload['counts']['cards_closed'] == \

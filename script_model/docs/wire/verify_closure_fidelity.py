@@ -7,7 +7,6 @@
 分支/隐式 self/域函数）必须全部被拒收。exit 0=全部成立。
 """
 import pathlib
-import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -16,7 +15,8 @@ sys.path.insert(0, str(HERE))
 import verify_closure_contract as contract  # noqa: E402
 from verify_closure_context import (DOMAIN_PATH, REQUEST, contract as data,
                                     doc_at, jsonl, sha_of)  # noqa: E402
-from verify_closure_scan import lua_inventory  # noqa: E402
+from verify_closure_scan import parse_definition as scan_definition  # noqa: E402,E501
+from verify_closure_scan import script_layout as scan_layout  # noqa: E402
 from verify_closure_scan_v2 import inventory as v2_inventory  # noqa: E402
 from verify_closure_scan_v2 import inv_hash  # noqa: E402
 
@@ -73,15 +73,32 @@ def zip_sha(path):
 
 
 def header_count(src):
-    return len(re.findall(r'^function ([\w.]+)\(', src, re.M))
+    try:
+        return len(scan_layout(src, False)[0])
+    except (ValueError, IndexError):
+        return -1
 
 
 def _scan(path, src):
+    """整脚本顶层结构确认 → 逐函数结构全等（V2 侧同构规范形）。"""
     names = scope_of(path)
-    lua = lua_inventory(src, names)
+    strict = path != DOMAIN_PATH
+    try:
+        order, spans = scan_layout(src, strict)
+    except (ValueError, IndexError):
+        return names, {}, {}, None
+    if len(set(order)) != len(order):
+        return names, {}, {}, None
+    if strict and set(order) != set(names):
+        return names, {}, {}, None
+    if strict and (doc_at(path).get('top_body') or {}).get('body'):
+        return names, {}, {}, None
+    if not set(names) <= set(order):
+        return names, {}, {}, None
+    lua = {name: scan_definition(spans[name], name) for name in names}
     v2 = v2_inventory(doc_at(path), names)
-    if any(lua.get(n) is None for n in names):
-        return names, lua, v2, None
+    if v2 is None or any(lua.get(n) is None for n in names):
+        return names, lua, v2 or {}, None
     for name in names:
         if lua[name] != v2[name]:
             return names, lua, v2, None
@@ -102,8 +119,6 @@ def main():
     for path in REQUEST + [DOMAIN_PATH]:
         src = read_zip_lua(path)
         names, lua, v2, report = _scan(path, src)
-        if path != DOMAIN_PATH and header_count(src) != len(names):
-            failures.append(f'lua_function_count@{path}')
         if report is None:
             failures.append(f'positive_control_red@{path}')
             if path == DOMAIN_PATH:

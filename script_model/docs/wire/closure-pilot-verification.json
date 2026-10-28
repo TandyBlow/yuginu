@@ -37,6 +37,9 @@
  },
  "exit_code": 0,
  "review_regressions": {
+  "action_arg_cases": [
+   "action_arg_slot_ptr"
+  ],
   "artifact_mutation_entries": "rows/replay/independent/fidelity all exit 1",
   "artifact_mutations": 21,
   "dependency_negatives": [
@@ -45,14 +48,28 @@
    "parameter handler bound to Auxiliary.TRUE",
    "SetValue ABI binding note"
   ],
+  "domain_closure_cases": [
+   "domain_open_dependency_hidden",
+   "AddCodeList fault => EnableChangeCode gap_listed"
+  ],
   "fidelity_faces": 15,
+  "fidelity_scope_faces": 2,
+  "fold_transaction_cases": [
+   "fold_fault_one_root"
+  ],
   "isolation": [
    "single card construction fault",
    "single domain fault",
    "domain fidelity failure propagation"
+  ],
+  "nested_contract_cases": [
+   "limit_count_bool",
+   "limit_count_float",
+   "fidelity_mismatches_bool",
+   "dep_arg_extra_key"
   ]
  },
- "schema": "closure-pilot-verification-v2",
+ "schema": "closure-pilot-verification-v3",
  "scope": {
   "cards": [
    "script/c11125718.lua",
@@ -69,9 +86,16 @@
   "root_base": 5,
   "universe_open": 342
  },
+ "source_review": {
+  "file": "script_model/docs/wire/closure-pilot-source-review30.json",
+  "keys": 30,
+  "selection": "义务全覆盖 + 全根卡 + 全域函数 + 等距补足",
+  "sha256": "a5578a347f44613cfcfab27467fe6069776998ff8a5efa5be9226a5143b503f5",
+  "verifier": "script_model/docs/wire/verify_closure_source_review.py"
+ },
  "test_suite": {
-  "closure_tests": "52 passed, 54 subtests",
-  "wire_tests": "456 passed, 280 subtests"
+  "closure_tests": "60 passed, 69 subtests",
+  "wire_tests": "464 passed, 295 subtests"
  },
  "verifiers": {
   "determinism": "exit=0 byte_files=2 failures=none",

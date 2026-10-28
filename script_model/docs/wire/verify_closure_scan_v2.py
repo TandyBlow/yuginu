@@ -94,6 +94,7 @@ def inv_hash(inv):
 
 
 def inventory(doc, scope_names):
+    """逐函数 V2 规范形（顶层上下文由调用方对 Lua 侧确认）。"""
     v2, total = {}, 0
     for name in scope_names:
         fndef = (doc.get('functions') or {}).get(name)

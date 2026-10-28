@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """verify_closure_payload_handlers — 码/处理器/限制/时长/生命周期/动作重推。"""
 from verify_closure_common import arg, assembly_map, const_chain, value_fact
+from verify_closure_contract_nested import strict_eq
 from verify_closure_expect import row_of
 from verify_closure_expect_deps import expected_handler, expected_refs
 from verify_closure_expect_more import (expected_lifecycle,
@@ -29,7 +30,7 @@ def code_slot(payload, ctx):
             'assembly_ctx': {'range': asm.get('range'),
                              'target_range': asm.get('target_range'),
                              'property_flags': asm.get('property') or []}}
-    if want['code_class'] is None or payload != want:
+    if want['code_class'] is None or not strict_eq(payload, want):
         return 'code_payload'
     return None
 
@@ -41,7 +42,7 @@ def handler_function(payload, ctx):
         return 'handler_unresolved'
     want = {k: expected[k] for k in ('definition', 'params',
                                      'body_domain_id')}
-    if payload != want:
+    if not strict_eq(payload, want):
         return 'handler_payload'
     path, ptr, _row = row_of(ctx['record'])
     refs = expected_refs(ctx['record'], payload)
@@ -55,7 +56,7 @@ def value_expression(payload, ctx):
     expected = expected_value_expression(ctx['record'], ctx['node'])
     if expected is None:
         return 'valueexpr_source_unresolved'
-    if payload != expected:
+    if not strict_eq(payload, expected):
         return 'valueexpr_payload'
     return None
 
@@ -66,7 +67,7 @@ def limit_slot(payload, ctx):
     c0, c1 = arg(node, 0), arg(node, 1)
     if not isinstance(c0, dict) or c0.get('node') != 'Lit':
         return 'limit_count_src'
-    if payload.get('count') != c0.get('value'):
+    if not strict_eq(payload.get('count'), c0.get('value')):
         return 'limit_count'
     consts = []
     if c1 is not None:
@@ -93,7 +94,7 @@ def duration_slot(payload, ctx):
     count = arg(ctx['node'], 1)
     want = {'mask_members': members,
             'count': count.get('value') if isinstance(count, dict) else None}
-    return None if payload == want else 'duration_payload'
+    return None if strict_eq(payload, want) else 'duration_payload'
 
 
 @check
@@ -101,7 +102,7 @@ def lifecycle_record(payload, ctx):
     expected = expected_lifecycle(ctx['record'])
     if expected is None:
         return 'lifecycle_unresolved'
-    if payload != expected:
+    if not strict_eq(payload, expected):
         return 'lifecycle_payload'
     return None
 
@@ -130,11 +131,19 @@ def action_ref(payload, ctx):
     if payload.get('effect_note') != entry.get('rw'):
         return 'action_effect_note'
     args = payload.get('args') or []
-    if len(args) != len(ctx['node'].get('args') or []):
+    source_args = ctx['node'].get('args') or []
+    if not isinstance(args, list) or len(args) != len(source_args):
         return 'action_arg_count'
     for i, fact in enumerate(args):
-        want = value_fact(arg(ctx['node'], i))
-        if fact.get('value_kind') != want['kind'] or \
-                fact.get('literal') != want['value']:
+        fact_value = value_fact(arg(ctx['node'], i))
+        want = {'slot': i, 'ptr': f"{ctx['ptr']}/args/{i}",
+                'value_kind': fact_value['kind'],
+                'literal': fact_value['value']}
+        if not isinstance(fact, dict) or set(fact) != set(want):
+            return 'action_arg_keys'
+        if not strict_eq(fact, want):
             return 'action_arg_fact'
+    slots = [fact['slot'] for fact in args]
+    if slots != sorted(slots) or len(set(slots)) != len(slots):
+        return 'action_arg_slots'
     return None

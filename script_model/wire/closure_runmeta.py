@@ -20,6 +20,14 @@ BUILD_ZIP_HASH = \
     'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef'
 
 
+def write_jsonl(path, rows):
+    """递归键序 JSONL（无行尾空行、末尾换行固定）。"""
+    text = '\n'.join(json.dumps(row, ensure_ascii=False, sort_keys=True)
+                     for row in rows)
+    path.write_text(text + ('\n' if rows else ''), encoding='utf-8',
+                    newline='\n')
+
+
 def db_gate(expect=None):
     """库身份闸：build_complete + build_zip_hash 对账（不符=零产物）。"""
     db = str(closure_v2.DB)

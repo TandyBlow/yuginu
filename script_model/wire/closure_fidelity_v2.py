@@ -3,7 +3,7 @@
 import hashlib
 import json
 
-from .closure_fidelity import lua_inventory
+from .closure_fidelity import parse_definition, script_layout
 
 
 def v2_lit(value):
@@ -94,8 +94,29 @@ def inv_hash(inv):
                           .encode('utf-8')).hexdigest()
 
 
+def lua_inventory(lua_src, scope_names, strict):
+    """顶层结构确认后才逐函数比对：整脚本切分 → 定义片段 → 结构清单。"""
+    order, spans = script_layout(lua_src, strict)
+    lua = {}
+    for name in scope_names:
+        lua[name] = parse_definition(spans[name], name) if name in spans             else None
+    return order, lua
+
+
 def report(lua_src, doc, scope_names):
-    lua = lua_inventory(lua_src, scope_names)
+    strict = doc.get('card_id') is not None
+    try:
+        order, lua = lua_inventory(lua_src, scope_names, strict)
+    except (ValueError, IndexError):
+        return None
+    if len(set(order)) != len(order):
+        return None
+    if strict and set(order) != set(scope_names):
+        return None
+    if strict and (doc.get('top_body') or {}).get('body'):
+        return None  # V2 顶层语句未建模→不得静默通过
+    if not set(scope_names) <= set(order):
+        return None
     v2, total = {}, 0
     for name in scope_names:
         fndef = (doc.get('functions') or {}).get(name)

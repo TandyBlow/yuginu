@@ -1,127 +1,145 @@
 # -*- coding: utf-8 -*-
-"""closure_fidelity — Lua 侧结构扫描：词法 + 函数体抽取 + 结构清单。
+"""verify_closure_scan — 核验器自带整脚本结构扫描（独立副本）。
 
-与 V2 树对账的规范形保留**块归属、实参分组、运算符、绑定目标、返回值
-个数**：语句为嵌套列表，表达式为带运算符节点的树（不压平 if 子树、不丢
-括号）。支持的构造之外的语法直接抛错→调用方拒收（子集外拒绝闭合）。
+顶层不再按名称抽子串：整份源码先词法化，再沿顶层切出**语句**，只允许
+`function <name>(...) ... end` 定义（其余顶层构造一律拒收，含擦除型赋值与
+条件包裹）。每个函数的定义上下文（顶层、唯一）由该切分确定，函数体用语句
+层解析器还原为结构清单，保留块归属/实参分组/运算符/括号/绑定/返回值个数。
+子集外语法抛错→调用方拒收（不静默通过）。
 """
-import re
 import zipfile
 
 from verify_closure_scan_stmt import Parser
+from verify_closure_scan_tokens import CLOSER, OPENER, tokenize  # noqa: F401
 
 ZIP = 'D:/software/MDPro3/Data/script.zip'
-KEYWORDS = {'and', 'break', 'do', 'else', 'elseif', 'end', 'false', 'for',
-            'function', 'goto', 'if', 'in', 'local', 'nil', 'not', 'or',
-            'repeat', 'return', 'then', 'true', 'until', 'while'}
-OPS = ('...', '..', '==', '~=', '<=', '>=', '//', '<<', '>>', '::', '+',
-       '-', '*', '/', '%', '^', '#', '&', '~', '|', '<', '>', '=', '(',
-       ')', '{', '}', '[', ']', ';', ':', ',', '.')
-HEADER = re.compile(r'^\s*function\s+(?P<name>[\w.]+)\s*\(')
-OPENER = re.compile(r'\b(function|if|for|while|repeat)\b')
-CLOSER = re.compile(r'\b(end|until)\b')
 
 
-def tokenize(src):
-    toks, i, n = [], 0, len(src)
-    while i < n:
-        ch = src[i]
-        if ch in ' \t\r\n':
+def _header_name(toks, i):
+    """`function` 之后必须是 `name(.name)*(`；返回 (name, body_start)。"""
+    j = i + 1
+    if j >= len(toks) or toks[j][0] != 'name':
+        raise ValueError('anonymous or expression function at top level')
+    name = toks[j][1]
+    j += 1
+    while j < len(toks) and toks[j] == ('op', '.'):
+        if j + 1 >= len(toks) or toks[j + 1][0] != 'name':
+            raise ValueError('malformed function name')
+        name += '.' + toks[j + 1][1]
+        j += 2
+    if j >= len(toks) or toks[j] != ('op', '('):
+        raise ValueError('function header without parameter list')
+    return name, j
+
+
+def top_definitions(toks):
+    """沿顶层切出语句；只接受 function 定义。返回 [(name, tokens)]。"""
+    out, i = [], 0
+    while toks[i][0] != 'eof':
+        if toks[i] == ('op', ';'):
             i += 1
             continue
-        if src.startswith('--', i):
-            if src.startswith('--[[', i):
-                end = src.find(']]', i + 4)
-                i = n if end < 0 else end + 2
-            else:
-                end = src.find('\n', i)
-                i = n if end < 0 else end + 1
-            continue
-        if ch in '"\'':
-            j, buf = i + 1, []
-            while j < n and src[j] != ch:
-                if src[j] == '\\':
-                    buf.append(src[j + 1] if j + 1 < n else '')
-                    j += 2
-                else:
-                    buf.append(src[j])
-                    j += 1
-            toks.append(('str', ''.join(buf)))
+        if toks[i] != ('kw', 'function'):
+            raise ValueError(f'top-level statement outside subset: '
+                             f'{toks[i]!r}')
+        name, _ = _header_name(toks, i)
+        depth, j = 0, i
+        while j < len(toks):
+            kind, value = toks[j]
+            if kind == 'kw' and value in OPENER:
+                depth += 1
+            elif kind == 'kw' and value in CLOSER:
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        if depth != 0:
+            raise ValueError('unterminated block at top level')
+        out.append((name, toks[i:j + 1]))
+        i = j + 1
+    return out
+
+
+def _depth0_definitions(toks):
+    """宽松模式：只在块深度 0 采集 function 定义，其余顶层构造不纳入。"""
+    out, depth, i = [], 0, 0
+    while toks[i][0] != 'eof':
+        kind, value = toks[i]
+        if depth == 0 and kind == 'kw' and value == 'function':
+            try:
+                name, _ = _header_name(toks, i)
+            except ValueError:  # 顶层匿名函数表达式：其内部不是顶层定义
+                depth += 1
+                i += 1
+                continue
+            j = i
+            while j < len(toks):
+                k2, v2 = toks[j]
+                if k2 == 'kw' and v2 in OPENER:
+                    depth += 1
+                elif k2 == 'kw' and v2 in CLOSER:
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            if depth != 0:
+                raise ValueError('unterminated block at top level')
+            out.append((name, toks[i:j + 1]))
             i = j + 1
             continue
-        if src.startswith('[[', i):
-            end = src.find(']]', i + 2)
-            toks.append(('str', src[i + 2:end]))
-            i = end + 2
-            continue
-        if ch.isdigit():
-            j = i
-            while j < n and (src[j].isalnum() or src[j] == '.'):
-                j += 1
-            toks.append(('num', src[i:j]))
-            i = j
-            continue
-        if ch.isalpha() or ch == '_':
-            j = i
-            while j < n and (src[j].isalnum() or src[j] == '_'):
-                j += 1
-            word = src[i:j]
-            toks.append(('kw' if word in KEYWORDS else 'name', word))
-            i = j
-            continue
-        for op in OPS:
-            if src.startswith(op, i):
-                toks.append(('op', op))
-                i += len(op)
-                break
-        else:
-            raise ValueError(f'unsupported char {ch!r}')
-    toks.append(('eof', ''))
-    return toks
-
-
-def function_text(src, name):
-    """从 `function <name>(` 行起按块关键字配对抽取函数原文。"""
-    lines = src.splitlines(keepends=True)
-    start = None
-    for i, line in enumerate(lines):
-        hit = HEADER.match(line)
-        if hit and hit.group('name') == name:
-            start = i
-            break
-    if start is None:
-        return None
-    depth = 0
-    for i in range(start, len(lines)):
-        code = lines[i].split('--', 1)[0]
-        depth += len(OPENER.findall(code)) - len(CLOSER.findall(code))
-        if code.strip().startswith('do'):
+        if kind == 'kw' and value in OPENER:
             depth += 1
-        if depth <= 0:
-            return ''.join(lines[start:i + 1])
-    return None
+        elif kind == 'kw' and value in CLOSER:
+            depth -= 1
+        i += 1
+    return out
 
 
-def parse_function(src, name):
-    """返回 {params, varargs, body}；不支持的构造→None（拒收）。"""
-    text = function_text(src, name)
-    if text is None:
-        return None
+def script_layout(src, strict=True):
+    """整份源码 → 顶层函数名序列与定义片段。
+
+    strict=True（根卡脚本）：顶层只允许 function 定义，其余顶层构造拒收。
+    strict=False（库文件）：只采集块深度 0 的函数定义（整库保真不在本轮）。
+    """
+    toks = tokenize(src)
+    defs = top_definitions(toks) if strict else _depth0_definitions(toks)
+    names = [name for name, _ in defs]
+    if len(set(names)) != len(names):
+        raise ValueError('duplicate top-level function definition')
+    return names, dict(defs)
+
+
+def parse_definition(span, name):
+    """解析单个顶层定义片段为 {params, varargs, body}；不支持→None。"""
     try:
-        chunk = Parser(tokenize(text)).chunk()
+        chunk = Parser(list(span) + [('eof', '')]).chunk()
     except (ValueError, IndexError):
         return None
-    for stmt in chunk:
-        if stmt[0] == 'function' and stmt[1] == name:
-            return {'params': stmt[2], 'varargs': stmt[3], 'body': stmt[4]}
-    return None
+    if len(chunk) != 1 or chunk[0][0] != 'function' or chunk[0][1] != name:
+        return None
+    stmt = chunk[0]
+    return {'params': stmt[2], 'varargs': stmt[3], 'body': stmt[4]}
 
 
-def lua_inventory(src, names):
+def lua_inventory(src, names, strict=True):
+    """按名清单还原结构；顶层结构不合规→全部 None（调用方拒收）。"""
+    try:
+        order, spans = script_layout(src, strict)
+    except (ValueError, IndexError):
+        return {name: None for name in names}
     out = {}
     for name in names:
-        out[name] = parse_function(src, name)
+        out[name] = parse_definition(spans[name], name) if name in spans \
+            else None
     return out
+
+
+def header_count(src):
+    """顶层定义计数（复核探针沿用的统计口径）。"""
+    try:
+        return len(script_layout(src, None)[0])
+    except (ValueError, IndexError):
+        return -1
 
 
 def read_zip_lua(path):

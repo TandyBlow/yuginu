@@ -126,6 +126,31 @@ def mutations(records, cards, run):
     for i, r in enumerate(rec):
         rec[i] = dict(reversed(list(r.items())))
     out.append(('key_order', rec, cards, run))
+    rec = copy.deepcopy(records)
+    _first(rec, 'limit_slot')['representations'][0]['payload']['count'] = True
+    out.append(('limit_count_bool', rec, cards, run))
+    rec = copy.deepcopy(records)
+    _first(rec, 'limit_slot')['representations'][0]['payload']['count'] = 1.0
+    out.append(('limit_count_float', rec, cards, run))
+    rec = copy.deepcopy(records)
+    _first(rec, 'fidelity_report')['representations'][0]['payload'][
+        'mismatches'] = False
+    out.append(('fidelity_mismatches_bool', rec, cards, run))
+    rec = copy.deepcopy(records)
+    dep = next(r for r in rec if r['representations'][0]['kind'] ==
+               'dep_record' and r['representations'][0]['payload']['args'])
+    dep['representations'][0]['payload']['args'][0]['FORGED'] = 'extra'
+    out.append(('dep_arg_extra_key', rec, cards, run))
+    rec = copy.deepcopy(records)
+    _first(rec, 'action_ref')['representations'][0]['payload']['args'][
+        0].update(slot=99, ptr='/FORGED')
+    out.append(('action_arg_slot_ptr', rec, cards, run))
+    rec = copy.deepcopy(records)
+    drop = {r['id'] for r in rec
+            if r['id'].startswith('script/utility.lua#/functions/'
+                                  'Auxiliary.AddCodeList/')}
+    rec = [r for r in rec if r['id'] not in drop]
+    out.append(('domain_open_dependency_hidden', rec, cards, run))
     return out
 
 

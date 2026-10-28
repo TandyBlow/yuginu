@@ -66,8 +66,9 @@ class FidelityStructureTests(unittest.TestCase):
                      else DOMAIN_FNS)
             src = read_zip_lua(path)
             with self.subTest(path=path):
-                self.assertEqual(verify_lua(src, names),
-                                 verify_v2(doc(path), names))
+                self.assertEqual(
+                    verify_lua(src, names, path != DOMAIN_PATH),
+                    verify_v2(doc(path), names))
 
     def test_recorded_payloads_match_rescan(self):
         records = jsonl(self.out / 'closure_records.jsonl')
@@ -99,6 +100,24 @@ class FidelityStructureTests(unittest.TestCase):
                 self.assertIsNotNone(report(src, doc(path), names))
                 self.assertIsNone(report(src.replace(old, new, 1),
                                          doc(path), names))
+
+    def test_top_level_scope_negatives(self):
+        path = 'script/c11125718.lua'
+        src = read_zip_lua(path)
+        names = sorted(doc(path)['functions'])
+        cases = [('erase_initial_effect',
+                  src + chr(13) + chr(10) + 'c11125718.initial_effect=nil'
+                  + chr(13) + chr(10)),
+                 ('conditional_definition',
+                  'if false then' + chr(13) + chr(10) + src + chr(13)
+                  + chr(10) + 'end' + chr(13) + chr(10))]
+
+        for name, changed in cases:
+            with self.subTest(probe=name):
+                self.assertIsNotNone(report(src, doc(path), names))
+                self.assertIsNone(report(changed, doc(path), names))
+                self.assertIsNone(fidelity._scan(path, changed)[3])
+                self.assertIsNotNone(fidelity._scan(path, src)[3])
 
     def test_verifier_main_green(self):
         old = sys.argv

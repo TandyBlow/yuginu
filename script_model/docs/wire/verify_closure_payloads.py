@@ -5,6 +5,7 @@
 通过，否则返回原因码。
 """
 from verify_closure_common import arg, try_resolve, value_fact
+from verify_closure_contract_nested import strict_eq
 from verify_closure_expect_identity import expected_identity_proof
 from verify_closure_expect_more import (expected_decl_payload,
                                         expected_primitive)
@@ -32,7 +33,7 @@ def struct_slot(payload, ctx):
             'literal': node.get('value') if kind == 'Lit' else None,
             'const_ref': node.get('name') if kind == 'ConstRef' else None,
             'name': node.get('id') or node.get('method') or node.get('name')}
-    if payload != want:
+    if not strict_eq(payload, want):
         return 'struct_payload'
     return None
 
@@ -98,7 +99,7 @@ def decl_slot(payload, ctx):
     expected = expected_decl_payload(ctx['record'], ctx['node'])
     if expected is None:
         return 'decl_source_unresolved'
-    if payload != expected:
+    if not strict_eq(payload, expected):
         return 'decl_payload'
     return None
 
