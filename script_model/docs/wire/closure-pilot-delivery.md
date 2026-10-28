@@ -38,7 +38,7 @@ pass、D 四域 closed、退出码 0**。全池扩产、G-dynamic/G-review、评
 | 核验 | `docs/wire/verify_closure_fidelity.py` + `verify_closure_scan*.py` | 核验器自带扫描器的独立复扫 + 15 面负例矩阵 + 域保真状态 |
 | 核验 | `docs/wire/verify_closure_independent.py` | 独立折叠/域状态/supports/counts/无 provenance |
 | 核验 | `docs/wire/verify_closure_determinism.py` | 双跑逐字节 + 稳定投影 + 无环境字段 |
-| 测试 | `wire/tests/test_closure_records.py` / `test_closure_mutations.py` / `test_closure_review.py` / `test_closure_fidelity.py` / `test_closure_isolation.py` | 16+22+3(21 sub)+8(33 sub)+3 项，含复核 21 错件与 R5 隔离 |
+| 测试 | `wire/tests/test_closure_records.py` / `test_closure_mutations.py` / `test_closure_review.py` / `test_closure_fidelity.py` / `test_closure_isolation.py` | 16+22+3(21 sub)+8(33 sub)+3 项，共 52 passed / 54 subtests，含复核 21 错件与 R5 隔离 |
 | 证据 | `docs/wire/closure-pilot-verification.json` | 数字、产物 SHA、合同版本、核验矩阵 |
 
 产物（本地可再生，`script_model/_out/` 已 gitignore）：
@@ -76,7 +76,7 @@ limit_slot 2、value_expression 1、action_ref 1、duration_slot 1。
 | 保真独立复扫 | `python script_model/docs/wire/verify_closure_fidelity.py` | cards=8 faces=15 failures=none |
 | 独立折叠 | `python script_model/docs/wire/verify_closure_independent.py` | cards=12 closed=8 claimed=342 failures=none |
 | 双跑 | `python script_model/docs/wire/verify_closure_determinism.py` | exit=0，两文件逐字节一致，run 稳定投影一致 |
-| 回归 | `python -m pytest script_model/wire/tests -q` | 456 passed, 280 subtests passed |
+| 回归 | `python -m pytest script_model/wire/tests -q` | 456 passed, 280 subtests passed；闭包子集 52 passed / 54 subtests |
 | 复核错件 | 21 项产物错件 × 四入口 | 全部 exit 1；正控制全绿 |
 | 保真面 | 15 面（含复核四探针） | 全部拒收（report=None），正控制全绿 |
 | 隔离 | 注入单卡/单域构造异常、域保真失败 | audit_failed/gap_listed 落账，健康卡继续，exit 1 |
