@@ -167,8 +167,8 @@ def run(out_dir, expect_zip=None):
     closure_runmeta.write_jsonl(out / 'closure_records.jsonl',
                                 [records[k] for k in sorted(records)])
     closure_runmeta.write_jsonl(out / 'closure_cards.jsonl', cards)
-    payload = closure_runmeta.build(records, unclaimed, cards, omega, versions,
-                                    inputs)
+    payload = closure_runmeta.build(records, unclaimed, cards, omega, base,
+                                    versions, inputs)
     ok = not unclaimed and payload['counts']['cards_closed'] == \
         payload['counts']['root_cards'] and not payload['counts']['base_fail']
     payload['exit_code'] = 0 if ok else 1

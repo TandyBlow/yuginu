@@ -69,15 +69,16 @@ def inputs():
     return values
 
 
-def counts(records, unclaimed, cards, omega):
+def counts(records, unclaimed, cards, omega, base_ids):
+    """分母取冻结 roster（请求义务全集 + R_base 条数），分子按实际交付统计。"""
     roots = [c for c in cards if c['scope'] == 'root']
     domains = [c for c in cards if c['scope'] == 'domain']
     base = [v for c in roots for v in c['base_verified']]
     root_keys = [k for k in omega if not k.startswith('script/utility.lua#')]
     return {'root_cards': len(roots),
-            'root_total': len(root_keys) + len(base),
+            'root_total': len(root_keys) + len(base_ids),
             'root_open': len(root_keys),
-            'root_base': len(base),
+            'root_base': len(base_ids),
             'domain_keys': len(omega) - len(root_keys),
             'claimed': len(records),
             'unclaimed': len(unclaimed),
@@ -96,11 +97,11 @@ def counts(records, unclaimed, cards, omega):
                                 if d['translation_status'] != 'closed')}
 
 
-def build(records, unclaimed, cards, omega, versions, inputs_sha):
+def build(records, unclaimed, cards, omega, base_ids, versions, inputs_sha):
     return {'schema': 'closure-run-v1',
             'request': list(closure_inputs.REQUEST),
             'contract_versions': versions,
-            'counts': counts(records, unclaimed, cards, omega),
+            'counts': counts(records, unclaimed, cards, omega, base_ids),
             'inputs': inputs_sha,
             'exit_code': 0}
 

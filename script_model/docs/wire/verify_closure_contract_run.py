@@ -41,6 +41,7 @@ def _is_int(value):
 
 
 def expected_counts(records, cards):
+    """分母按冻结 roster 重算（请求义务全集 + R_base 条数），分子按交付统计。"""
     c = contract()
     roots = [x for x in cards if x.get('scope') == 'root']
     domains = [x for x in cards if x.get('scope') == 'domain']
@@ -48,9 +49,9 @@ def expected_counts(records, cards):
     root_keys = [k for k in c['omega'] if not k.startswith(DOMAIN_PATH + '#')]
     claimed = {r['id'] for r in records}
     return {'root_cards': len(roots),
-            'root_total': len(root_keys) + len(base),
+            'root_total': len(root_keys) + len(c['base']),
             'root_open': len(root_keys),
-            'root_base': len(base),
+            'root_base': len(c['base']),
             'domain_keys': len(c['omega']) - len(root_keys),
             'claimed': len(claimed),
             'unclaimed': len(c['omega'] - claimed),

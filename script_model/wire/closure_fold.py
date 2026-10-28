@@ -88,18 +88,13 @@ def _root_row(path, omega, records, base, base_rows, rules, reach, dom_status,
     row = {'scope': 'root', 'path': path, 'instances_total': len(keys),
            'claimed': claimed, 'unclaimed': len(keys) - claimed,
            'supported_domains': supported}
-    if path in errors:
-        row['base_verified'] = [_base_row(
-                    {'id': b, 'row': base_rows[b]}, rules, atoms)
-                                for b in sorted(
-                                    b for b in base if b.startswith(
-                                        path + '#'))]
+    if path in errors:  # 构造期失败：该卡零交付，不报 base 账面
+        row['base_verified'] = []
         row['failures'] = [{'stage': 'records', 'key': path,
                             'reason_code': 'missing_record'}]
         row['translation_status'] = 'audit_failed'
         return row
-    verified = [_base_row({'id': b, 'row': base_rows[b]}, rules,
-                                               atoms)
+    verified = [_base_row({'id': b, 'row': base_rows[b]}, rules, atoms)
                 for b in sorted(b for b in base if b.startswith(path + '#'))]
     failures = [{'stage': 'records', 'key': key,
                  'reason_code': 'missing_record'}
