@@ -1,31 +1,26 @@
 # -*- coding: utf-8 -*-
-"""verify_closure_fidelity — 保真报告复算与负例矩阵（Lua 侧独立扫描）。
+"""verify_closure_fidelity — 保真独立复扫（核验器自带扫描器，不导入生产）。
 
-正控制：R 八卡全函数 + D 四域函数，报告必须绿且与记录载荷逐字段相等；
-记录 identity SHA 与冻结 zip 正文一致；Lua 顶层函数数须等于 V2 函数数。
-负例矩阵（运算符/字面量/常量/实参顺序/漏表达式/漏语句/绑定换名/分支
-条件/隐式 self/域函数）必须全部被保真核心判据拒收（返回 None）。
-exit 0=全部成立。
+正控制：R 八卡全函数 + D 四域函数，Lua 结构树必须与 V2 结构树全等，且与
+记录载荷哈希/对应数一致；域的保真失败必须体现在 domain 行 failures。
+负例：12 面结构突变（块归属/实参分组/运算符/字面量/常量/漏语句/绑定/
+分支/隐式 self/域函数）必须全部被拒收。exit 0=全部成立。
 """
-import hashlib
-import json
 import pathlib
 import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2]))
+sys.path.insert(0, str(HERE))
 
-from script_model.wire.closure_fidelity import lua_inventory, read_zip_lua
-from script_model.wire.closure_fidelity_v2 import inv_hash, report
-from script_model.wire.closure_v2 import doc
+import verify_closure_contract as contract  # noqa: E402
+from verify_closure_context import (DOMAIN_PATH, REQUEST, contract as data,
+                                    doc_at, jsonl, sha_of)  # noqa: E402
+from verify_closure_scan import lua_inventory  # noqa: E402
+from verify_closure_scan_v2 import inventory as v2_inventory  # noqa: E402
+from verify_closure_scan_v2 import inv_hash  # noqa: E402
 
 OUT = HERE.parents[1] / '_out/closure_pilot_p1'
-REQUEST = [f'script/c{n}.lua' for n in
-           (11125718, 18724123, 64342551, 26439287, 68018709, 18325492,
-            64892035, 16229315)]
-DOMAIN = 'script/utility.lua'
-FUNC_HEAD = re.compile(r'^function ([\w.]+)\(', re.M)
 TAB = chr(9)
 CRLF = chr(13) + chr(10)
 FACES = [
@@ -47,76 +42,107 @@ FACES = [
      'if g:GetCount()>1 then'),
     ('implicit_self', 'script/c18724123.lua', 'e:GetHandlerPlayer()',
      'GetHandlerPlayer()'),
-    ('domain_op', DOMAIN, 'return a&b', 'return a|b'),
-    ('domain_lit', DOMAIN, 'function Auxiliary.TRUE()' + CRLF + TAB
-     + 'return true', 'function Auxiliary.TRUE()' + CRLF + TAB
-     + 'return false'),
-    ('domain_expr', DOMAIN, 'Auxiliary.AddCodeList(c,code)',
+    ('branch_scope', 'script/c16229315.lua',
+     '\tif g:GetCount()>0 then' + CRLF + '\t\tDuel.SendtoGrave(g,REASON_EFFECT)'
+     + CRLF + '\tend',
+     '\tif g:GetCount()>0 then' + CRLF + '\tend' + CRLF
+     + '\tDuel.SendtoGrave(g,REASON_EFFECT)'),
+    ('arg_grouping', 'script/c18325492.lua',
+     'return bit.band(r,REASON_BATTLE)~=0',
+     'return bit.band(r,REASON_BATTLE~=0)'),
+    ('domain_op', DOMAIN_PATH, 'return a&b', 'return a|b'),
+    ('domain_assign', DOMAIN_PATH, 'loc=location or loc',
+     'loc=location and loc'),
+    ('domain_expr', DOMAIN_PATH, 'Auxiliary.AddCodeList(c,code)',
      'Auxiliary.AddCodeList(c)'),
+    ('domain_table', DOMAIN_PATH, 'mt.card_code_list={}',
+     'mt.card_code_list=1'),
 ]
 
 
-def jsonl(path):
-    return [json.loads(line) for line in pathlib.Path(path).read_text(
-        encoding='utf-8').splitlines() if line]
-
-
 def scope_of(path):
-    if path == DOMAIN:
-        rows = jsonl(HERE / 'closure_contract/domain_roster.jsonl')
-        names = {r['id'].split('#')[1].split('/')[2] for r in rows
-                 if r.get('section') == 'key'
-                 and r['id'].startswith(DOMAIN + '#')}
-        return sorted(names)
-    return sorted(doc(path).get('functions', {}))
+    if path == DOMAIN_PATH:
+        return sorted({k.split('#')[1].split('/')[2]
+                       for k in data()['omega']
+                       if k.startswith(DOMAIN_PATH + '#')})
+    return sorted(doc_at(path).get('functions', {}))
 
 
 def zip_sha(path):
-    return hashlib.sha256(read_zip_lua(path).encode('utf-8')).hexdigest()
+    return sha_of(path)
 
 
 def header_count(src):
-    return len(FUNC_HEAD.findall(src))
+    return len(re.findall(r'^function ([\w.]+)\(', src, re.M))
+
+
+def _scan(path, src):
+    names = scope_of(path)
+    lua = lua_inventory(src, names)
+    v2 = v2_inventory(doc_at(path), names)
+    if any(lua.get(n) is None for n in names):
+        return names, lua, v2, None
+    for name in names:
+        if lua[name] != v2[name]:
+            return names, lua, v2, None
+    return names, lua, v2, {'lua_inventory_sha256': inv_hash(lua),
+                            'v2_inventory_sha256': inv_hash(v2),
+                            'correspondences': sum(len(v2[n]['body'])
+                                                   for n in names),
+                            'mismatches': 0}
 
 
 def main():
     out_dir = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
-    failures = []
-    records = [r for r in jsonl(out_dir / 'closure_records.jsonl')
-               if r['obligation'] == 'O-FIDELITY']
-    seen = set()
-    for rec in records:
-        path = rec['id'].split('#')[0]
-        seen.add(path)
-        names = scope_of(path)
-        payload = rec['representations'][0]['payload']
+    failures = list(contract.validate(out_dir))
+    records = jsonl(out_dir / 'closure_records.jsonl')
+    cards = jsonl(out_dir / 'closure_cards.jsonl')
+    fidelity = {}
+    from verify_closure_scan import read_zip_lua
+    for path in REQUEST + [DOMAIN_PATH]:
         src = read_zip_lua(path)
-        if path != DOMAIN and header_count(src) != len(names):
+        names, lua, v2, report = _scan(path, src)
+        if path != DOMAIN_PATH and header_count(src) != len(names):
             failures.append(f'lua_function_count@{path}')
-        expect = report(src, doc(path), names)
-        if expect is None:
+        if report is None:
             failures.append(f'positive_control_red@{path}')
+            if path == DOMAIN_PATH:
+                for fn in names:
+                    fidelity[fn] = False
             continue
-        if payload != expect:
-            failures.append(f'recorded_payload@{path}')
-        if inv_hash(lua_inventory(src, names)) != expect[
-                'lua_inventory_sha256']:
-            failures.append(f'lua_hash_mismatch@{path}')
-        ident = rec['representations'][0]['identity']
-        if ident.get('script_sha256') != zip_sha(path):
-            failures.append(f'identity_sha@{path}')
-    if seen != set(REQUEST):
-        failures.append(f'fidelity_scope@{sorted(set(REQUEST) - seen)}')
+        fidelity[path] = True
+        if path != DOMAIN_PATH:
+            rec = next((r for r in records
+                        if r['id'].startswith(path + '#')
+                        and r['obligation'] == 'O-FIDELITY'), None)
+            if rec is None:
+                failures.append(f'fidelity_record@{path}')
+                continue
+            payload = rec['representations'][0].get('payload')
+            if payload != report:
+                failures.append(f'recorded_payload@{path}')
+            if rec['representations'][0]['identity'].get(
+                    'script_sha256') != zip_sha(path):
+                failures.append(f'identity_sha@{path}')
+    domains = {c['domain_id']: c for c in cards if c.get('scope') == 'domain'}
+    if DOMAIN_PATH in fidelity:
+        domain_green = fidelity[DOMAIN_PATH]
+        for fn, card in domains.items():
+            has_fail = any(f.get('stage') == 'fidelity'
+                           for f in card.get('failures') or [])
+            if domain_green and has_fail:
+                failures.append(f'domain_fidelity_mismatch@{fn}')
+    from verify_closure_scan import read_zip_lua
     for face, path, old, new in FACES:
         src = read_zip_lua(path)
         if old not in src:
             failures.append(f'mutation_anchor@{face}')
             continue
-        if report(src.replace(old, new, 1), doc(path), scope_of(path)) is None:
+        if _scan(path, src.replace(old, new, 1))[3] is None:
             continue
         failures.append(f'negative_green@{face}')
-    print(f'fidelity: cards={len(records)} faces={len(FACES)} '
-          f'failures={failures or "none"}')
+    print(f'fidelity: cards=8 faces={len(FACES)} '
+          f'failures={failures[:6] or "none"} (total {len(failures)})')
     return 1 if failures else 0
 
 

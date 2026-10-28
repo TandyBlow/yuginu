@@ -35,7 +35,8 @@ def _reach(start, edges):
 
 def main(out_dir=DEFAULT_OUT):
     out = pathlib.Path(out_dir)
-    failures = []
+    from verify_closure_contract import validate
+    failures = list(validate(out_dir))
     omega, edges, base_paths = set(), {}, []
     roster = jsonl(CONTRACT / 'domain_roster.jsonl')
     for row in roster:

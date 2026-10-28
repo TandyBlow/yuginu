@@ -1,17 +1,18 @@
 {
  "artifact_sha256": {
   "closure_cards.jsonl": "2098f73f4f22c266ea92879bdc6cb2a0947b242a8caceb533c299095d27eef2c",
-  "closure_records.jsonl": "f872b783316c72c09cf918ec4e5240bdb162c214075039672d87f2097352c222",
+  "closure_records.jsonl": "8e94ac7b6a210452e7dc93ed4ab59c2c4af6692b1bbc1cde4c01146c53557060",
   "closure_run.json": "c3fbf759fb67d1623db3ab53ea0933c20ca07852dd5fb93fc3b19d849fc952cb"
  },
  "artifacts": {
   "dir": "script_model/_out/closure_pilot_p1",
   "sha256": {
    "closure_cards.jsonl": "2098f73f4f22c266ea92879bdc6cb2a0947b242a8caceb533c299095d27eef2c",
-   "closure_records.jsonl": "f872b783316c72c09cf918ec4e5240bdb162c214075039672d87f2097352c222",
+   "closure_records.jsonl": "8e94ac7b6a210452e7dc93ed4ab59c2c4af6692b1bbc1cde4c01146c53557060",
    "closure_run.json": "c3fbf759fb67d1623db3ab53ea0933c20ca07852dd5fb93fc3b19d849fc952cb"
   }
  },
+ "contract_gate": "all four verifier entries call verify_closure_contract.validate",
  "contract_versions": {
   "criteria": "criteria-v4",
   "fields": "fields-v3",
@@ -35,13 +36,23 @@
   "unclaimed": 0
  },
  "exit_code": 0,
- "mutation_controls": {
-  "fidelity_faces": 12,
-  "replay": 21,
-  "rows_and_independent": 15,
-  "total": 48
+ "review_regressions": {
+  "artifact_mutation_entries": "rows/replay/independent/fidelity all exit 1",
+  "artifact_mutations": 21,
+  "dependency_negatives": [
+   "drop_all_dependencies",
+   "unproved_self_cycle",
+   "parameter handler bound to Auxiliary.TRUE",
+   "SetValue ABI binding note"
+  ],
+  "fidelity_faces": 15,
+  "isolation": [
+   "single card construction fault",
+   "single domain fault",
+   "domain fidelity failure propagation"
+  ]
  },
- "schema": "closure-pilot-verification-v1",
+ "schema": "closure-pilot-verification-v2",
  "scope": {
   "cards": [
    "script/c11125718.lua",
@@ -59,11 +70,12 @@
   "universe_open": 342
  },
  "test_suite": {
-  "wire_tests": "442 passed, 226 subtests passed"
+  "closure_tests": "51 passed, 54 subtests",
+  "wire_tests": "456 passed, 280 subtests"
  },
  "verifiers": {
   "determinism": "exit=0 byte_files=2 failures=none",
-  "fidelity": "cards=8 faces=12 failures=none",
+  "fidelity": "cards=8 faces=15 failures=none",
   "independent": "cards=12 closed=8 claimed=342 failures=none",
   "replay": "records=342 failures=0",
   "rows": "omega=342 base=5 claimed=342 unclaimed=0 failures=none"

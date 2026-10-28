@@ -57,7 +57,8 @@ def jsonl(path):
 
 
 def main(out_dir=OUT):
-    failures = []
+    from verify_closure_contract import validate
+    failures = list(validate(out_dir))
     omega, base, edges, base_rows = set(), set(), {}, {}
     for row in jsonl(CONTRACT / 'domain_roster.jsonl'):
         sec = row.get('section')

@@ -1,126 +1,126 @@
 # -*- coding: utf-8 -*-
-"""closure_fidelity — 独立 Lua 侧语句/表达式清单扫描（不导入转换器 parser）。
+"""closure_fidelity — Lua 侧结构扫描：词法 + 函数体抽取 + 结构清单。
 
-verifier 自带扫描（不导入转换器 parser）：冻结 zip 原文 → 语句种类+表达式
-记号序列；V2 树同维度展平；逐函数逐语句全等。本轮支持的子集：function/
-local/assign/if（含一行式）/for-in/return/call 语句与 Name/ConstRef/Lit/
-BinOp/Field/Index/DynIndex/Invoke/Call/TableLit/Vararg 表达式；子集外构造
-→ 拒绝闭合。记号规范化：ns（点路径前缀）/call/field/const/num/lit/name/op。
+与 V2 树对账的规范形保留**块归属、实参分组、运算符、绑定目标、返回值
+个数**：语句为嵌套列表，表达式为带运算符节点的树（不压平 if 子树、不丢
+括号）。支持的构造之外的语法直接抛错→调用方拒收（子集外拒绝闭合）。
 """
 import re
 import zipfile
 
+from .closure_fidelity_statements import Parser
+
 ZIP = 'D:/software/MDPro3/Data/script.zip'
-KEYWORDS = {'function', 'local', 'if', 'then', 'else', 'elseif', 'end',
-            'for', 'in', 'do', 'return', 'and', 'or', 'not'}
-OPS = ('==', '~=', '<=', '>=', '..', '+', '-', '*', '/', '<', '>')
-IDENT = re.compile(r'[A-Za-z_]\w*')
-NUM = re.compile(r'\d+')
+KEYWORDS = {'and', 'break', 'do', 'else', 'elseif', 'end', 'false', 'for',
+            'function', 'goto', 'if', 'in', 'local', 'nil', 'not', 'or',
+            'repeat', 'return', 'then', 'true', 'until', 'while'}
+OPS = ('...', '..', '==', '~=', '<=', '>=', '//', '<<', '>>', '::', '+',
+       '-', '*', '/', '%', '^', '#', '&', '~', '|', '<', '>', '=', '(',
+       ')', '{', '}', '[', ']', ';', ':', ',', '.')
+HEADER = re.compile(r'^\s*function\s+(?P<name>[\w.]+)\s*\(')
+OPENER = re.compile(r'\b(function|if|for|while|repeat)\b')
+CLOSER = re.compile(r'\b(end|until)\b')
 
 
-def lua_tokens(line):
-    out, pos, member = [], 0, False
-    while pos < len(line):
-        if line.startswith('--', pos):
-            break
-        ch = line[pos]
-        if ch in ' \t([{}]),;':
-            pos += 1
+def tokenize(src):
+    toks, i, n = [], 0, len(src)
+    while i < n:
+        ch = src[i]
+        if ch in ' \t\r\n':
+            i += 1
             continue
-        if ch in ':.':
-            member = True
-            pos += 1
+        if src.startswith('--', i):
+            if src.startswith('--[[', i):
+                end = src.find(']]', i + 4)
+                i = n if end < 0 else end + 2
+            else:
+                end = src.find('\n', i)
+                i = n if end < 0 else end + 1
             continue
-        if any(line.startswith(o, pos) for o in OPS):
-            op = max((o for o in OPS if line.startswith(o, pos)), key=len)
-            out.append(('op', op))
-            pos += len(op)
-            member = False
+        if ch in '"\'':
+            j, buf = i + 1, []
+            while j < n and src[j] != ch:
+                if src[j] == '\\':
+                    buf.append(src[j + 1] if j + 1 < n else '')
+                    j += 2
+                else:
+                    buf.append(src[j])
+                    j += 1
+            toks.append(('str', ''.join(buf)))
+            i = j + 1
             continue
-        m = NUM.match(line, pos)
-        if m:
-            out.append(('num', m.group(0)))
-            pos = m.end()
+        if src.startswith('[[', i):
+            end = src.find(']]', i + 2)
+            toks.append(('str', src[i + 2:end]))
+            i = end + 2
             continue
-        m = IDENT.match(line, pos)
-        if not m:
-            pos += 1
-            continue
-        word, rest = m.group(0), line[m.end():].lstrip()
-        if word in KEYWORDS:
-            pos = m.end()
-            continue
-        if rest.startswith('.'):
-            out.append(('ns', word))
-            pos = m.end() + 1
-            member = True
-            continue
-        if member:
-            out.append(('call' if rest[:1] in ('(', '{') else 'field',
-                        word))
-        elif word in ('true', 'false', 'nil'):
-            out.append(('lit', word))
-        elif word.isupper():
-            out.append(('const', word))
-        else:
-            out.append(('name', word))
-        pos = m.end()
-        member = False
-    return out
-
-
-def lua_file_functions(src, names):
-    lines = src.splitlines()
-    spans = {}
-    for i, line in enumerate(lines):
-        m = re.match(r'function ([\w.]+)\(', line)
-        if m and m.group(1) in names:
-            j = i + 1
-            while j < len(lines) and lines[j] != 'end':
+        if ch.isdigit():
+            j = i
+            while j < n and (src[j].isalnum() or src[j] == '.'):
                 j += 1
-            spans[m.group(1)] = lines[i + 1:j]
-    return spans
+            toks.append(('num', src[i:j]))
+            i = j
+            continue
+        if ch.isalpha() or ch == '_':
+            j = i
+            while j < n and (src[j].isalnum() or src[j] == '_'):
+                j += 1
+            word = src[i:j]
+            toks.append(('kw' if word in KEYWORDS else 'name', word))
+            i = j
+            continue
+        for op in OPS:
+            if src.startswith(op, i):
+                toks.append(('op', op))
+                i += len(op)
+                break
+        else:
+            raise ValueError(f'unsupported char {ch!r}')
+    toks.append(('eof', ''))
+    return toks
 
 
-def lua_statement(line):
-    stripped = line.strip()
-    if not stripped or stripped.startswith('--') or stripped == 'end':
-        return []
-    if stripped.startswith('local '):
-        return [('LocalAssign', lua_tokens(line), _lhs_names(line))]
-    if re.match(r'^[\w.:!\[\]"\']+\s*=[^=]', stripped):
-        return [('Assign', lua_tokens(line), _lhs_names(line))]
-    if stripped.startswith(('if ', 'elseif ')):
-        out = []
-        head, _, tail = stripped.partition(' then ')
-        tail = tail.strip()
-        if tail.endswith('end'):
-            tail = tail[:-3].strip()
-        out.append(('IfStep', lua_tokens(head)))
-        if tail:
-            out.extend(lua_statement(tail))
-        return out
-    if stripped.startswith('for '):
-        return [('ForInStep', lua_tokens(line))]
-    if stripped.startswith('return'):
-        return [('ReturnStep', lua_tokens(line))]
-    if stripped.startswith(('while', 'repeat', 'goto')):
-        return [('UNSUPPORTED', [stripped.split()[0]])]
-    return [('CallStep', lua_tokens(line))]
+def function_text(src, name):
+    """从 `function <name>(` 行起按块关键字配对抽取函数原文。"""
+    lines = src.splitlines(keepends=True)
+    start = None
+    for i, line in enumerate(lines):
+        hit = HEADER.match(line)
+        if hit and hit.group('name') == name:
+            start = i
+            break
+    if start is None:
+        return None
+    depth = 0
+    for i in range(start, len(lines)):
+        code = lines[i].split('--', 1)[0]
+        depth += len(OPENER.findall(code)) - len(CLOSER.findall(code))
+        if code.strip().startswith('do'):
+            depth += 1
+        if depth <= 0:
+            return ''.join(lines[start:i + 1])
+    return None
 
 
-def _lhs_names(line):
-    lhs = line.split('=', 1)[0].replace('local', ' ')
-    return [w for w in IDENT.findall(lhs) if w not in KEYWORDS]
+def parse_function(src, name):
+    """返回 {params, varargs, body}；不支持的构造→None（拒收）。"""
+    text = function_text(src, name)
+    if text is None:
+        return None
+    try:
+        chunk = Parser(tokenize(text)).chunk()
+    except (ValueError, IndexError):
+        return None
+    for stmt in chunk:
+        if stmt[0] == 'function' and stmt[1] == name:
+            return {'params': stmt[2], 'varargs': stmt[3], 'body': stmt[4]}
+    return None
 
 
 def lua_inventory(src, names):
     out = {}
-    for fn, lines in lua_file_functions(src, names).items():
-        stmts = []
-        for line in lines:
-            stmts.extend(lua_statement(line))
-        out[fn] = stmts
+    for name in names:
+        out[name] = parse_function(src, name)
     return out
 
 

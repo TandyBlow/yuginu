@@ -91,7 +91,7 @@ def context(payloads_file):
 def record_ctx(rec, base):
     path, ptr = rec['id'].split('#')[0], rec['id'].split('#')[1]
     ctx = dict(base)
-    ctx.update({'path': path, 'ptr': ptr, 'doc': doc(path),
+    ctx.update({'record': rec, 'path': path, 'ptr': ptr, 'doc': doc(path),
                 'fn': ptr.split('/')[2] if ptr.startswith('/functions/')
                 else None, 'node': None, 'row': base['rows'].get((path, ptr)),
                 'sha_of': sha_of, 'doc_at': doc})
@@ -127,6 +127,15 @@ def main(out_dir, base=None):
     records = jsonl(out / 'closure_records.jsonl')
     cards = jsonl(out / 'closure_cards.jsonl')
     base = base or context(payloads)
+    from verify_closure_contract import validate
+    failures = list(validate(out_dir))
+    failures.extend(record_failures(records, cards, base))
+    print(f'replay: records={len(records)} failures={len(failures)} '
+          f'sample={failures[:5]}')
+    return 1 if failures else 0
+
+
+def record_failures(records, cards, base):
     claimed = {r['id'] for r in records}
     dom_status = {c['domain_id']: c['translation_status']
                   for c in cards if c['scope'] == 'domain'}
@@ -148,7 +157,8 @@ def main(out_dir, base=None):
         if refs is None:
             failures.append(f'evidence_target_refs@{rid}')
         for ref in refs or []:
-            if payloads.try_resolve(doc(ref.get('path')), ref.get('ptr'))                     is None:
+            if payloads.try_resolve(doc(ref.get('path')),
+                                  ref.get('ptr')) is None:
                 failures.append(f'target_ref_ptr@{rid}')
             if ref.get('sha256') != sha_of(ref.get('path')):
                 failures.append(f'target_ref_sha@{rid}')
@@ -164,9 +174,7 @@ def main(out_dir, base=None):
             reason = payloads.check(rep['kind'], rep.get('payload') or {}, ctx)
             if reason:
                 failures.append(f'{reason}@{rid}')
-    print(f'replay: records={len(records)} failures={len(failures)} '
-          f'sample={failures[:5]}')
-    return 1 if failures else 0
+    return failures
 
 
 if __name__ == '__main__':

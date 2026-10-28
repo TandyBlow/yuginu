@@ -72,7 +72,10 @@ def _base_row(item, rules, atoms):
     return out
 
 
-def fold(records, omega, base, edges, base_rows, rules):
+def fold(records, omega, base, edges, base_rows, rules, errors=None,
+         fidelity_fail=None):
+    errors = errors or {}
+    fidelity_fail = set(fidelity_fail or ())
     adj = _adjacency(edges)
     dom_keys = {}
     for key in omega:
@@ -85,11 +88,19 @@ def fold(records, omega, base, edges, base_rows, rules):
     for fn, keys in sorted(dom_keys.items()):
         claimed = sum(1 for k in keys if k in records)
         supports = sorted(p for p in closure_inputs.REQUEST if fn in reach[p])
-        status = 'closed' if claimed == len(keys) else 'gap_listed'
         failures = []
-        for key in sorted(keys - set(records)):
-            failures.append({'stage': 'records', 'key': key,
+        if fn in errors:
+            status = 'audit_failed'
+            failures.append({'stage': 'records', 'key': fn,
                              'reason_code': 'missing_record'})
+        else:
+            failures += [{'stage': 'records', 'key': key,
+                          'reason_code': 'missing_record'}
+                         for key in sorted(keys - set(records))]
+            if fn in fidelity_fail:
+                failures.append({'stage': 'fidelity', 'key': fn,
+                                 'reason_code': 'fidelity_mismatch'})
+            status = 'closed' if not failures else 'gap_listed'
         domain_rows.append({'scope': 'domain', 'domain_id': fn,
                             'identity': {'path': DOMAIN_PATH, 'function': fn,
                                          'script_sha256': sha},
@@ -109,6 +120,17 @@ def fold(records, omega, base, edges, base_rows, rules):
                               atom_index()) for b in sorted(bkeys)]
         claimed = sum(1 for k in keys if k in records)
         supported = sorted(d for d in reach[path] if d in dom_status)
+        if path in errors:
+            failures = [{'stage': 'records', 'key': path,
+                         'reason_code': 'missing_record'}]
+            cards.append({'scope': 'root', 'path': path,
+                          'instances_total': len(keys), 'claimed': claimed,
+                          'unclaimed': len(keys) - claimed,
+                          'base_verified': verified,
+                          'supported_domains': supported,
+                          'translation_status': 'audit_failed',
+                          'failures': failures})
+            continue
         failures = [{'stage': 'records', 'key': key,
                      'reason_code': 'missing_record'}
                     for key in sorted(keys - set(records))]

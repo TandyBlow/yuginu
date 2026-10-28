@@ -1,13 +1,20 @@
 # -*- coding: utf-8 -*-
 """verify_closure_payloads — 结构/身份/依赖/声明四类载荷独立重推。
 
-每个检查只吃冻结合同 + V2 文档 + 冻结总账行，自己重算期望值再与记录
-逐字段比对；返回 None=通过，否则返回原因码。
+期望值由 expect 模块从冻结合同+V2+总账重新推导，逐字段比较；返回 None=
+通过，否则返回原因码。
 """
-from verify_closure_common import (WIRING, arg, handlername, try_resolve,
-                                   value_fact)
+from verify_closure_common import arg, try_resolve, value_fact
+from verify_closure_expect_identity import expected_identity_proof
+from verify_closure_expect_more import (expected_decl_payload,
+                                        expected_primitive)
 
 CHECKS = {}
+SLOT_KEYS = ('body', 'values', 'args', 'branches', 'orelse', 'cond', 'lhs',
+             'rhs', 'expr', 'targets', 'obj', 'callee', 'method', 'op',
+             'name', 'id', 'value')
+RECV_KINDS = {'Card', 'Effect', 'Group', 'Auxiliary', 'Table', 'EngineNS',
+              'Player', 'Int'}
 
 
 def check(fn):
@@ -19,25 +26,19 @@ def check(fn):
 def struct_slot(payload, ctx):
     node = ctx['node']
     kind = node.get('node')
-    if payload.get('node_kind') != kind:
-        return 'struct_kind'
-    if payload.get('op') != node.get('op'):
-        return 'struct_op'
-    literal = node.get('value') if kind == 'Lit' else None
-    if payload.get('literal') != literal:
-        return 'struct_literal'
-    const_ref = node.get('name') if kind == 'ConstRef' else None
-    if payload.get('const_ref') != const_ref:
-        return 'struct_const_ref'
-    want = node.get('id') or node.get('method') or node.get('name')
-    if payload.get('name') != want:
-        return 'struct_name'
+    want = {'node_kind': kind,
+            'child_keys': [k for k in node if k in SLOT_KEYS],
+            'op': node.get('op'),
+            'literal': node.get('value') if kind == 'Lit' else None,
+            'const_ref': node.get('name') if kind == 'ConstRef' else None,
+            'name': node.get('id') or node.get('method') or node.get('name')}
+    if payload != want:
+        return 'struct_payload'
     return None
 
 
 @check
 def identity_proof(payload, ctx):
-    from verify_closure_common import RECV_KINDS, QUERY_CALLS
     if payload.get('rule_id') not in ctx['rules']:
         return 'identity_rule_unknown'
     if payload.get('recv_kind') not in RECV_KINDS:
@@ -46,57 +47,35 @@ def identity_proof(payload, ctx):
     if not chain:
         return 'identity_chain_empty'
     for ptr in chain:
-        if try_resolve(ctx['doc'], ptr) is None:
+        if not isinstance(ptr, str) or try_resolve(ctx['doc'], ptr) is None:
             return 'identity_chain_unresolved'
-    rule = payload['rule_id']
-    node = ctx['node']
-    if rule == 'IR-CHAIN-RECV':
-        if (node.get('obj') or {}).get('method') != 'GetHandler':
-            return 'identity_chain_recv_src'
-    if rule == 'IR-PARAM-HANDLER':
-        wiring = try_resolve(ctx['doc'], chain[1]) if len(chain) > 1 else None
-        if not isinstance(wiring, dict) or \
-                wiring.get('method') not in WIRING:
-            return 'identity_handler_wiring'
-        ref = handlername(arg(wiring, 0)) or ''
-        fn_name = ctx['ptr'].split('/')[2]
-        if not chain[0].endswith('/' + fn_name):
-            return 'identity_handler_scope'
-        if ref.split('.')[-1] != fn_name.split('.')[-1]:
-            return 'identity_handler_target'
-    if rule == 'IR-LOCAL-CREATE':
-        target = try_resolve(ctx['doc'], chain[0])
-        if not isinstance(target, dict) or \
-                (target.get('callee') or {}).get('name') != 'CreateEffect':
-            return 'identity_create_src'
-    if rule == 'IR-LOCAL-QUERY':
-        target = try_resolve(ctx['doc'], chain[0])
-        callee = (target or {}).get('callee') or {}
-        if callee.get('name') not in QUERY_CALLS:
-            return 'identity_query_src'
-    if rule == 'IR-LIB-NS' and payload['recv_kind'] not in (
-            'Auxiliary', 'EngineNS'):
-        return 'identity_ns_kind'
-    if rule == 'IR-LIB-TABLE' and payload['recv_kind'] != 'Table':
-        return 'identity_table_kind'
-    if rule == 'IR-FIELD-RECV' and payload['recv_kind'] != 'Table':
-        return 'identity_field_kind'
-    if rule == 'IR-PARAM-SELF' and payload['recv_kind'] != 'Card':
-        return 'identity_self_kind'
+    expected = expected_identity_proof(ctx['record'], ctx['node'])
+    if expected is None:
+        return 'identity_rule_mismatch'
+    if payload.get('rule_id') != expected['rule_id'] or \
+            payload.get('recv_kind') != expected['recv_kind']:
+        return 'identity_rule_mismatch'
+    if not expected['chain'](chain):
+        return 'identity_chain_shape'
     return None
 
 
 @check
 def dep_record(payload, ctx):
+    entry, ref_kind = expected_primitive(ctx['node'])
     target = payload.get('target') or {}
-    if target.get('ref_kind') == 'primitive':
-        if target.get('primitive_id') not in ctx['primitive_ids']:
-            return 'dep_primitive_unknown'
-    elif target.get('ref_kind') == 'function_domain':
-        if target.get('domain_id') not in ctx['domains']:
-            return 'dep_domain_unknown'
-    else:
+    if entry is None:
+        return 'dep_no_primitive'
+    if target.get('ref_kind') != ref_kind:
         return 'dep_ref_kind'
+    if ref_kind == 'primitive':
+        if target.get('primitive_id') != entry['id'] or \
+                target.get('domain_id') is not None:
+            return 'dep_primitive_mismatch'
+    else:
+        if target.get('domain_id') != entry.get('domain') or \
+                target.get('primitive_id') is not None:
+            return 'dep_domain_mismatch'
     node = ctx['node']
     facts = payload.get('args') or []
     if len(facts) != len(node.get('args') or []):
@@ -114,29 +93,17 @@ def dep_record(payload, ctx):
 
 @check
 def decl_slot(payload, ctx):
-    row = ctx['row']
-    if row is None:
+    if ctx['row'] is None:
         return 'decl_row_missing'
-    if payload.get('role') not in (row.get('roles') or []):
-        return 'decl_role'
-    fact = payload.get('arg') or {}
-    want = value_fact(arg(ctx['node'], 0))
-    if fact.get('value_kind') != want['kind']:
-        return 'decl_arg_kind'
-    if want['kind'] == 'lit':
-        if fact.get('literal') != want['value'] or \
-                fact.get('parent_struct') is not None:
-            return 'decl_arg_literal'
-        return None
-    parent = fact.get('parent_struct') or {}
-    if not parent.get('key') or \
-            not parent.get('key').endswith('#O-REPR-STRUCT'):
-        return 'decl_parent_form'
-    if parent.get('key') not in ctx['omega']:
-        return 'decl_parent_key'
-    if parent.get('slot_ptr') != f"{ctx['ptr']}/args/0":
-        return 'decl_parent_slot'
+    expected = expected_decl_payload(ctx['record'], ctx['node'])
+    if expected is None:
+        return 'decl_source_unresolved'
+    if payload != expected:
+        return 'decl_payload'
     return None
+
+
+SKIP = {'fidelity_report'}
 
 
 def _install_handlers():
@@ -145,9 +112,6 @@ def _install_handlers():
 
 
 _install_handlers()
-
-
-SKIP = {'fidelity_report'}
 
 
 def check(kind, payload, ctx):

@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """verify_closure_payload_handlers — 码/处理器/限制/时长/生命周期/动作重推。"""
-from verify_closure_common import (arg, assembly_map, const_chain,
-                                   try_resolve, value_fact)
+from verify_closure_common import arg, assembly_map, const_chain, value_fact
+from verify_closure_expect import row_of
+from verify_closure_expect_deps import expected_handler, expected_refs
+from verify_closure_expect_more import (expected_lifecycle,
+                                        expected_primitive,
+                                        expected_value_expression)
 
 CHECKS = {}
 
@@ -32,33 +36,27 @@ def code_slot(payload, ctx):
 
 @check
 def handler_function(payload, ctx):
-    definition = payload.get('definition') or {}
-    fn = definition.get('function')
-    path = definition.get('path')
-    doc = ctx['doc'] if path == ctx['path'] else ctx['doc_at'](path)
-    fndef = (doc or {}).get('functions', {}).get(fn)
-    if fndef is None:
+    expected = expected_handler(ctx['record'], ctx['node'])
+    if expected is None:
         return 'handler_unresolved'
-    if payload.get('params') != fndef.get('params'):
-        return 'handler_params'
-    if definition.get('script_sha256') != ctx['sha_of'](path):
-        return 'handler_sha'
-    if payload.get('body_domain_id') is not None and \
-            payload['body_domain_id'] not in ctx['domains']:
-        return 'handler_domain'
+    want = {k: expected[k] for k in ('definition', 'params',
+                                     'body_domain_id')}
+    if payload != want:
+        return 'handler_payload'
+    path, ptr, _row = row_of(ctx['record'])
+    refs = expected_refs(ctx['record'], payload)
+    if (ctx['record'].get('evidence') or {}).get('target_refs') != refs:
+        return 'handler_refs'
     return None
 
 
 @check
 def value_expression(payload, ctx):
-    want = value_fact(arg(ctx['node'], 0))
-    if want['kind'] not in ('const_ref', 'name', 'expr'):
-        return 'valueexpr_src'
-    if payload.get('expr_kind') != want['kind']:
-        return 'valueexpr_kind'
-    parent = payload.get('parent_struct') or {}
-    if parent.get('key') and parent['key'] not in ctx['omega']:
-        return 'valueexpr_parent'
+    expected = expected_value_expression(ctx['record'], ctx['node'])
+    if expected is None:
+        return 'valueexpr_source_unresolved'
+    if payload != expected:
+        return 'valueexpr_payload'
     return None
 
 
@@ -100,28 +98,11 @@ def duration_slot(payload, ctx):
 
 @check
 def lifecycle_record(payload, ctx):
-    doc = ctx['doc']
-    creation = payload.get('creation') or {}
-    target = try_resolve(doc, creation.get('call_ptr') or '')
-    if not isinstance(target, dict) or \
-            (target.get('callee') or {}).get('name') != 'CreateEffect':
-        return 'lifecycle_creation'
-    if not payload.get('assembly'):
-        return 'lifecycle_assembly_empty'
-    for key in payload['assembly']:
-        if key not in ctx['omega']:
-            return 'lifecycle_assembly_key'
-    reg = payload.get('registration') or {}
-    call = try_resolve(doc, reg.get('call_ptr') or '')
-    if not isinstance(call, dict) or call.get('method') != 'RegisterEffect':
-        return 'lifecycle_registration'
-    owner = (payload.get('runtime_context') or {}).get('owner')
-    if owner != (arg(call, 0) or {}).get('id'):
-        return 'lifecycle_owner'
-    if reg.get('arg_ptr') != reg.get('call_ptr', '') + '/args/0':
-        return 'lifecycle_arg_ptr'
-    if len(creation.get('source_candidates') or []) < 1:
-        return 'lifecycle_candidates'
+    expected = expected_lifecycle(ctx['record'])
+    if expected is None:
+        return 'lifecycle_unresolved'
+    if payload != expected:
+        return 'lifecycle_payload'
     return None
 
 
@@ -139,8 +120,15 @@ def atom_ref(payload, ctx):
 
 @check
 def action_ref(payload, ctx):
-    if payload.get('primitive_id') not in ctx['primitive_ids']:
+    entry, ref_kind = expected_primitive(ctx['node'])
+    if entry is None or ref_kind != 'primitive':
         return 'action_primitive_unknown'
+    if payload.get('primitive_id') != entry['id']:
+        return 'action_primitive_mismatch'
+    if payload.get('reason') is not None:
+        return 'action_reason'
+    if payload.get('effect_note') != entry.get('rw'):
+        return 'action_effect_note'
     args = payload.get('args') or []
     if len(args) != len(ctx['node'].get('args') or []):
         return 'action_arg_count'
