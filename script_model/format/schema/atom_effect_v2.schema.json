@@ -1,0 +1,3018 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://yuginu.local/script_model/format/atom_effect_v2.schema.json",
+ "title": "AtomEffect V2 CardScript",
+ "$ref": "#/$defs/CardScript",
+ "$defs": {
+  "Assign": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Assign"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Name"
+       },
+       {
+        "$ref": "#/$defs/Field"
+       },
+       {
+        "$ref": "#/$defs/DynIndex"
+       }
+      ]
+     }
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Lit"
+       },
+       {
+        "$ref": "#/$defs/ConstRef"
+       },
+       {
+        "$ref": "#/$defs/Name"
+       },
+       {
+        "$ref": "#/$defs/Field"
+       },
+       {
+        "$ref": "#/$defs/DynIndex"
+       },
+       {
+        "$ref": "#/$defs/Invoke"
+       },
+       {
+        "$ref": "#/$defs/Call"
+       },
+       {
+        "$ref": "#/$defs/Paren"
+       },
+       {
+        "$ref": "#/$defs/FuncLit"
+       },
+       {
+        "$ref": "#/$defs/BinOp"
+       },
+       {
+        "$ref": "#/$defs/UnOp"
+       },
+       {
+        "$ref": "#/$defs/Vararg"
+       },
+       {
+        "$ref": "#/$defs/TableLit"
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "node",
+    "targets",
+    "values"
+   ]
+  },
+  "AssocCheck": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "AssocCheck"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "op": {
+     "type": "string"
+    },
+    "against": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "node",
+    "op"
+   ]
+  },
+  "AttrAction": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "AttrAction"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "set": {
+     "type": "string"
+    },
+    "args": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Lit"
+       },
+       {
+        "$ref": "#/$defs/ConstRef"
+       },
+       {
+        "$ref": "#/$defs/Name"
+       },
+       {
+        "$ref": "#/$defs/Field"
+       },
+       {
+        "$ref": "#/$defs/DynIndex"
+       },
+       {
+        "$ref": "#/$defs/Invoke"
+       },
+       {
+        "$ref": "#/$defs/Call"
+       },
+       {
+        "$ref": "#/$defs/Paren"
+       },
+       {
+        "$ref": "#/$defs/FuncLit"
+       },
+       {
+        "$ref": "#/$defs/BinOp"
+       },
+       {
+        "$ref": "#/$defs/UnOp"
+       },
+       {
+        "$ref": "#/$defs/Vararg"
+       },
+       {
+        "$ref": "#/$defs/TableLit"
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "node",
+    "set",
+    "args"
+   ]
+  },
+  "BinOp": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "BinOp"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "op": {
+     "type": "string"
+    },
+    "lhs": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "rhs": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    }
+   },
+   "required": [
+    "node",
+    "op",
+    "lhs",
+    "rhs"
+   ]
+  },
+  "Block": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Block"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "body": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Block"
+       },
+       {
+        "$ref": "#/$defs/CallStep"
+       },
+       {
+        "$ref": "#/$defs/LocalAssign"
+       },
+       {
+        "$ref": "#/$defs/Assign"
+       },
+       {
+        "$ref": "#/$defs/IfStep"
+       },
+       {
+        "$ref": "#/$defs/WhileStep"
+       },
+       {
+        "$ref": "#/$defs/RepeatStep"
+       },
+       {
+        "$ref": "#/$defs/ForNumStep"
+       },
+       {
+        "$ref": "#/$defs/ForInStep"
+       },
+       {
+        "$ref": "#/$defs/DoStep"
+       },
+       {
+        "$ref": "#/$defs/BreakStep"
+       },
+       {
+        "$ref": "#/$defs/ReturnStep"
+       },
+       {
+        "$ref": "#/$defs/GotoStep"
+       },
+       {
+        "$ref": "#/$defs/LabelStep"
+       },
+       {
+        "$ref": "#/$defs/LocalFuncDef"
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "node",
+    "body"
+   ]
+  },
+  "Branch": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Branch"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "cond": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "body": {
+     "$ref": "#/$defs/Block"
+    }
+   },
+   "required": [
+    "node",
+    "cond",
+    "body"
+   ]
+  },
+  "BreakStep": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "BreakStep"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "node"
+   ]
+  },
+  "Call": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Call"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "callee": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "args": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Lit"
+       },
+       {
+        "$ref": "#/$defs/ConstRef"
+       },
+       {
+        "$ref": "#/$defs/Name"
+       },
+       {
+        "$ref": "#/$defs/Field"
+       },
+       {
+        "$ref": "#/$defs/DynIndex"
+       },
+       {
+        "$ref": "#/$defs/Invoke"
+       },
+       {
+        "$ref": "#/$defs/Call"
+       },
+       {
+        "$ref": "#/$defs/Paren"
+       },
+       {
+        "$ref": "#/$defs/FuncLit"
+       },
+       {
+        "$ref": "#/$defs/BinOp"
+       },
+       {
+        "$ref": "#/$defs/UnOp"
+       },
+       {
+        "$ref": "#/$defs/Vararg"
+       },
+       {
+        "$ref": "#/$defs/TableLit"
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "node",
+    "callee",
+    "args"
+   ]
+  },
+  "CallStep": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "CallStep"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "expr": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    }
+   },
+   "required": [
+    "node",
+    "expr"
+   ]
+  },
+  "CardScript": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "CardScript"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "format_version": {
+     "const": "2.0"
+    },
+    "card_id": {
+     "type": "integer"
+    },
+    "kind": {
+     "type": "string",
+     "enum": [
+      "card",
+      "lib"
+     ]
+    },
+    "source": {
+     "$ref": "#/$defs/SourceRef"
+    },
+    "engine_env": {
+     "$ref": "#/$defs/EngineEnv"
+    },
+    "top_body": {
+     "$ref": "#/$defs/Block"
+    },
+    "functions": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/FunctionDef"
+     }
+    },
+    "effects": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EffectRecord"
+     }
+    },
+    "shared_slots": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SharedSlot"
+     }
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "complete",
+      "partial"
+     ]
+    },
+    "unexplained_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "node",
+    "format_version",
+    "kind",
+    "source",
+    "status",
+    "unexplained_ids"
+   ],
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "card"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "card_id",
+       "source"
+      ]
+     }
+    }
+   ]
+  },
+  "ChainParam": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "ChainParam"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "slot": {
+     "type": "string",
+     "enum": [
+      "target_player",
+      "target_param",
+      "ev",
+      "ep",
+      "custom"
+     ]
+    },
+    "written_by": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "read_by": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "node",
+    "slot"
+   ]
+  },
+  "ConstRef": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "ConstRef"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "node",
+    "name"
+   ]
+  },
+  "DoStep": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "DoStep"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "body": {
+     "$ref": "#/$defs/Block"
+    }
+   },
+   "required": [
+    "node",
+    "body"
+   ]
+  },
+  "DynIndex": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "DynIndex"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "obj": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "key": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    }
+   },
+   "required": [
+    "node",
+    "obj",
+    "key"
+   ]
+  },
+  "EffectRecord": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "EffectRecord"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "node_id": {
+     "type": "string"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "create",
+      "global_effect",
+      "clone"
+     ]
+    },
+    "clone_of": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "creation": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "register": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RegEntry"
+     }
+    },
+    "attrs": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AttrAction"
+     }
+    },
+    "handlers": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "view": {
+     "$ref": "#/$defs/PhasesView"
+    },
+    "op_info": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/OpInfo"
+     }
+    },
+    "labels": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LabelAction"
+     }
+    },
+    "label_object": {
+     "$ref": "#/$defs/RefNode"
+    }
+   },
+   "required": [
+    "node",
+    "node_id"
+   ]
+  },
+  "EngineEnv": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "EngineEnv"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "namespaces": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "injected_globals": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "constants_policy": {
+     "type": "string"
+    },
+    "libs": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LibRef"
+     }
+    }
+   },
+   "required": [
+    "node"
+   ]
+  },
+  "Field": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Field"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "obj": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "node",
+    "obj",
+    "name"
+   ]
+  },
+  "ForInStep": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "ForInStep"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "iter_exprs": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Lit"
+       },
+       {
+        "$ref": "#/$defs/ConstRef"
+       },
+       {
+        "$ref": "#/$defs/Name"
+       },
+       {
+        "$ref": "#/$defs/Field"
+       },
+       {
+        "$ref": "#/$defs/DynIndex"
+       },
+       {
+        "$ref": "#/$defs/Invoke"
+       },
+       {
+        "$ref": "#/$defs/Call"
+       },
+       {
+        "$ref": "#/$defs/Paren"
+       },
+       {
+        "$ref": "#/$defs/FuncLit"
+       },
+       {
+        "$ref": "#/$defs/BinOp"
+       },
+       {
+        "$ref": "#/$defs/UnOp"
+       },
+       {
+        "$ref": "#/$defs/Vararg"
+       },
+       {
+        "$ref": "#/$defs/TableLit"
+       }
+      ]
+     }
+    },
+    "body": {
+     "$ref": "#/$defs/Block"
+    }
+   },
+   "required": [
+    "node",
+    "targets",
+    "iter_exprs",
+    "body"
+   ]
+  },
+  "ForNumStep": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "ForNumStep"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "var": {
+     "type": "string"
+    },
+    "start": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "stop": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "body": {
+     "$ref": "#/$defs/Block"
+    },
+    "step": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    }
+   },
+   "required": [
+    "node",
+    "var",
+    "start",
+    "stop",
+    "body"
+   ]
+  },
+  "FuncLit": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "FuncLit"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "params": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "body": {
+     "$ref": "#/$defs/Block"
+    },
+    "varargs": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "node",
+    "params",
+    "body"
+   ]
+  },
+  "FunctionDef": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "FunctionDef"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "params": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "body": {
+     "$ref": "#/$defs/Block"
+    },
+    "varargs": {
+     "type": "boolean"
+    },
+    "role": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "node",
+    "params",
+    "body"
+   ]
+  },
+  "GotoStep": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "GotoStep"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "label": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "node",
+    "label"
+   ]
+  },
+  "IfStep": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "IfStep"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "branches": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Branch"
+     }
+    },
+    "orelse": {
+     "$ref": "#/$defs/Block"
+    }
+   },
+   "required": [
+    "node",
+    "branches"
+   ]
+  },
+  "Invoke": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Invoke"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "obj": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "method": {
+     "type": "string"
+    },
+    "args": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Lit"
+       },
+       {
+        "$ref": "#/$defs/ConstRef"
+       },
+       {
+        "$ref": "#/$defs/Name"
+       },
+       {
+        "$ref": "#/$defs/Field"
+       },
+       {
+        "$ref": "#/$defs/DynIndex"
+       },
+       {
+        "$ref": "#/$defs/Invoke"
+       },
+       {
+        "$ref": "#/$defs/Call"
+       },
+       {
+        "$ref": "#/$defs/Paren"
+       },
+       {
+        "$ref": "#/$defs/FuncLit"
+       },
+       {
+        "$ref": "#/$defs/BinOp"
+       },
+       {
+        "$ref": "#/$defs/UnOp"
+       },
+       {
+        "$ref": "#/$defs/Vararg"
+       },
+       {
+        "$ref": "#/$defs/TableLit"
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "node",
+    "obj",
+    "method",
+    "args"
+   ]
+  },
+  "LabelAction": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "LabelAction"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "target": {
+     "type": "string",
+     "enum": [
+      "self",
+      "label_object"
+     ]
+    },
+    "value": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "obj_ref": {
+     "$ref": "#/$defs/RefNode"
+    }
+   },
+   "required": [
+    "node",
+    "target"
+   ]
+  },
+  "LabelStep": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "LabelStep"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "label": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "node",
+    "label"
+   ]
+  },
+  "LibRef": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "LibRef"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "name": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "node",
+    "name",
+    "sha256"
+   ]
+  },
+  "Lit": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Lit"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "value": {}
+   },
+   "required": [
+    "node",
+    "value"
+   ]
+  },
+  "LocalAssign": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "LocalAssign"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Name"
+     }
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Lit"
+       },
+       {
+        "$ref": "#/$defs/ConstRef"
+       },
+       {
+        "$ref": "#/$defs/Name"
+       },
+       {
+        "$ref": "#/$defs/Field"
+       },
+       {
+        "$ref": "#/$defs/DynIndex"
+       },
+       {
+        "$ref": "#/$defs/Invoke"
+       },
+       {
+        "$ref": "#/$defs/Call"
+       },
+       {
+        "$ref": "#/$defs/Paren"
+       },
+       {
+        "$ref": "#/$defs/FuncLit"
+       },
+       {
+        "$ref": "#/$defs/BinOp"
+       },
+       {
+        "$ref": "#/$defs/UnOp"
+       },
+       {
+        "$ref": "#/$defs/Vararg"
+       },
+       {
+        "$ref": "#/$defs/TableLit"
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "node",
+    "targets",
+    "values"
+   ]
+  },
+  "LocalFuncDef": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "LocalFuncDef"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "name": {
+     "type": "string"
+    },
+    "func": {
+     "$ref": "#/$defs/FuncLit"
+    }
+   },
+   "required": [
+    "node",
+    "name",
+    "func"
+   ]
+  },
+  "Name": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Name"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "node",
+    "id"
+   ]
+  },
+  "Node": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Node"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "node"
+   ]
+  },
+  "OpInfo": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "OpInfo"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "args": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Lit"
+       },
+       {
+        "$ref": "#/$defs/ConstRef"
+       },
+       {
+        "$ref": "#/$defs/Name"
+       },
+       {
+        "$ref": "#/$defs/Field"
+       },
+       {
+        "$ref": "#/$defs/DynIndex"
+       },
+       {
+        "$ref": "#/$defs/Invoke"
+       },
+       {
+        "$ref": "#/$defs/Call"
+       },
+       {
+        "$ref": "#/$defs/Paren"
+       },
+       {
+        "$ref": "#/$defs/FuncLit"
+       },
+       {
+        "$ref": "#/$defs/BinOp"
+       },
+       {
+        "$ref": "#/$defs/UnOp"
+       },
+       {
+        "$ref": "#/$defs/Vararg"
+       },
+       {
+        "$ref": "#/$defs/TableLit"
+       }
+      ]
+     }
+    },
+    "categories": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "count": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "target": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "locations": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "node",
+    "args"
+   ]
+  },
+  "Paren": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Paren"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "expr": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    }
+   },
+   "required": [
+    "node",
+    "expr"
+   ]
+  },
+  "PhasesView": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "PhasesView"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "activation_check": {
+     "type": "string"
+    },
+    "cost": {
+     "type": "string"
+    },
+    "targets": {
+     "type": "string"
+    },
+    "resolution": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "node"
+   ]
+  },
+  "RefNode": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "RefNode"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "ref_kind": {
+     "type": "string",
+     "enum": [
+      "player",
+      "card",
+      "group",
+      "effect",
+      "function",
+      "chain_param",
+      "unknown"
+     ]
+    },
+    "points_to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "assoc_checks": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AssocCheck"
+     }
+    },
+    "cleared_by": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "node",
+    "ref_kind"
+   ]
+  },
+  "RegEntry": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "RegEntry"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "via": {
+     "type": "string",
+     "enum": [
+      "c:RegisterEffect",
+      "Duel.RegisterEffect",
+      "tc:RegisterEffect",
+      "other"
+     ]
+    },
+    "target": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    }
+   },
+   "required": [
+    "node",
+    "via"
+   ]
+  },
+  "RepeatStep": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "RepeatStep"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "body": {
+     "$ref": "#/$defs/Block"
+    },
+    "cond": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    }
+   },
+   "required": [
+    "node",
+    "body",
+    "cond"
+   ]
+  },
+  "ReturnStep": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "ReturnStep"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Lit"
+       },
+       {
+        "$ref": "#/$defs/ConstRef"
+       },
+       {
+        "$ref": "#/$defs/Name"
+       },
+       {
+        "$ref": "#/$defs/Field"
+       },
+       {
+        "$ref": "#/$defs/DynIndex"
+       },
+       {
+        "$ref": "#/$defs/Invoke"
+       },
+       {
+        "$ref": "#/$defs/Call"
+       },
+       {
+        "$ref": "#/$defs/Paren"
+       },
+       {
+        "$ref": "#/$defs/FuncLit"
+       },
+       {
+        "$ref": "#/$defs/BinOp"
+       },
+       {
+        "$ref": "#/$defs/UnOp"
+       },
+       {
+        "$ref": "#/$defs/Vararg"
+       },
+       {
+        "$ref": "#/$defs/TableLit"
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "node"
+   ]
+  },
+  "SharedSlot": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "SharedSlot"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "name": {
+     "type": "string"
+    },
+    "scope": {
+     "type": "string",
+     "enum": [
+      "aux",
+      "script",
+      "global"
+     ]
+    },
+    "declared": {
+     "type": "string"
+    },
+    "writers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "readers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "unresolved_writer": {
+     "$ref": "#/$defs/Unexplained"
+    }
+   },
+   "required": [
+    "node",
+    "name"
+   ]
+  },
+  "SourceRef": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "SourceRef"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "path": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string"
+    },
+    "zip_sha256": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "node",
+    "path",
+    "sha256",
+    "zip_sha256"
+   ]
+  },
+  "TableEntry": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "TableEntry"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "key": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "value": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    }
+   },
+   "required": [
+    "node",
+    "value"
+   ]
+  },
+  "TableLit": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "TableLit"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "entries": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TableEntry"
+     }
+    }
+   },
+   "required": [
+    "node",
+    "entries"
+   ]
+  },
+  "UnOp": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "UnOp"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "op": {
+     "type": "string"
+    },
+    "operand": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    }
+   },
+   "required": [
+    "node",
+    "op",
+    "operand"
+   ]
+  },
+  "Unexplained": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Unexplained"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "code": {
+     "type": "string"
+    },
+    "detail": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "node",
+    "code"
+   ]
+  },
+  "Vararg": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "Vararg"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "node"
+   ]
+  },
+  "WhileStep": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "node": {
+     "const": "WhileStep"
+    },
+    "span": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "unexplained": {
+     "$ref": "#/$defs/Unexplained"
+    },
+    "rt_det": {
+     "type": "boolean"
+    },
+    "cond": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Lit"
+      },
+      {
+       "$ref": "#/$defs/ConstRef"
+      },
+      {
+       "$ref": "#/$defs/Name"
+      },
+      {
+       "$ref": "#/$defs/Field"
+      },
+      {
+       "$ref": "#/$defs/DynIndex"
+      },
+      {
+       "$ref": "#/$defs/Invoke"
+      },
+      {
+       "$ref": "#/$defs/Call"
+      },
+      {
+       "$ref": "#/$defs/Paren"
+      },
+      {
+       "$ref": "#/$defs/FuncLit"
+      },
+      {
+       "$ref": "#/$defs/BinOp"
+      },
+      {
+       "$ref": "#/$defs/UnOp"
+      },
+      {
+       "$ref": "#/$defs/Vararg"
+      },
+      {
+       "$ref": "#/$defs/TableLit"
+      }
+     ]
+    },
+    "body": {
+     "$ref": "#/$defs/Block"
+    }
+   },
+   "required": [
+    "node",
+    "cond",
+    "body"
+   ]
+  }
+ }
+}

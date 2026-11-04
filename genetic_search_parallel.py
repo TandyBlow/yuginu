@@ -12,6 +12,7 @@ genetic_search_parallel.py — v2 修复版
 import sys, os, pickle, time, random, io
 from typing import Optional
 from multiprocessing import Pool, cpu_count
+import traceback
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'scorer'))
 if sys.stdout.encoding != 'utf-8':
@@ -46,6 +47,10 @@ def _score_one_deck(card_ids):
                 'coh_mult': result.get('coherence_multiplier', 1.0),
                 'cards': card_details}
     except Exception:
+        # 评分崩溃不再静默——打印完整堆栈后仍按最差个体处理（保持选择行为），
+        # 但让异常在 GA 日志中可见，避免带 bug 的卡系被无声淘汰。
+        print(f"[GA] 评分崩溃 card_ids={card_ids[:5]}...", file=sys.stderr)
+        traceback.print_exc()
         return {'score': 0, 'avg_icp': 0, 'avg_acc': 0, 'avg_syn': 0, 'avg_eff': 0, 'cards': []}
 
 # ============================================================

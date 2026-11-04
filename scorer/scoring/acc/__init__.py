@@ -3,9 +3,10 @@
 
 from ._core import calculate_acc
 
-from ._isd_small_a import _calculate_dda, calculate_isd, has_self_ss, _has_atom_with_scope
+from ._dda import _calculate_dda
+from ._isd_util import calculate_isd, has_self_ss, _has_atom_with_scope
 
-from ._isd_small_b import _apply_dynamic_specificity, _detect_implicit_zone_condition, tribute_ease
+from ._isd_support import _apply_dynamic_specificity, _detect_implicit_zone_condition, tribute_ease
 
 from ._isd_nm import _isd_non_monster
 

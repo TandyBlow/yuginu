@@ -1,11 +1,9 @@
 """_deck_strategy — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from typing import Dict, List, Optional, Set, Tuple
+from typing import List, Tuple
 
 from model.card import (
-    Card, TriggerCondition, AtomEffect,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    Card,
 )
 
 

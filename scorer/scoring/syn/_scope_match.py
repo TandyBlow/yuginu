@@ -1,15 +1,6 @@
 """_scope_match — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import (
-    Card, TriggerCondition, AtomEffect,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
-)
-from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
-                              TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
-                              TYPE_SPIRIT, TYPE_TUNER, TYPE_GEMINI, TYPE_FLIP, TYPE_TOON, TYPE_UNION)
 
 
 def _atom_produces_event(atom_type, trigger_name):

@@ -4,7 +4,7 @@ from typing import List, Optional
 from model.card import Card, TriggerCondition, ROW_MAIN, TargetType, AmplificationConditionType, iter_effect_groups_full, meta_value, declaration_atoms_by_type
 from database.card_db import TYPE_SYNCHRO, TYPE_FUSION, TYPE_XYZ, TYPE_RITUAL
 from utils import clamp
-from ._isd_small_b import _detect_implicit_zone_condition
+from ._isd_support import _detect_implicit_zone_condition
 def _calculate_cond_table_penalty(card: Card, deck: List[Card]) -> float:
     """
     §4.3 COND扣分表 — 从效果文本中检测各类发动条件并计算扣分总和。

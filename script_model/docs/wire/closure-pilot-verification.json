@@ -1,0 +1,140 @@
+{
+ "artifact_sha256": {
+  "closure_cards.jsonl": "2098f73f4f22c266ea92879bdc6cb2a0947b242a8caceb533c299095d27eef2c",
+  "closure_records.jsonl": "8e94ac7b6a210452e7dc93ed4ab59c2c4af6692b1bbc1cde4c01146c53557060",
+  "closure_run.json": "c3fbf759fb67d1623db3ab53ea0933c20ca07852dd5fb93fc3b19d849fc952cb"
+ },
+ "artifacts": {
+  "dir": "script_model/_out/closure_pilot_p1",
+  "sha256": {
+   "closure_cards.jsonl": "2098f73f4f22c266ea92879bdc6cb2a0947b242a8caceb533c299095d27eef2c",
+   "closure_records.jsonl": "8e94ac7b6a210452e7dc93ed4ab59c2c4af6692b1bbc1cde4c01146c53557060",
+   "closure_run.json": "c3fbf759fb67d1623db3ab53ea0933c20ca07852dd5fb93fc3b19d849fc952cb"
+  }
+ },
+ "contract_gate": "all four verifier entries call verify_closure_contract.validate",
+ "contract_versions": {
+  "criteria": "criteria-v4",
+  "fields": "fields-v3",
+  "primitives": "primitives-v2",
+  "roster_sha256": "5255fd383ca3f8b11b9d0298e001b2a2ab66bf88e891d3766bc8b927261f40b6"
+ },
+ "counts": {
+  "base_fail": 0,
+  "base_pass": 5,
+  "cards_audit_failed": 0,
+  "cards_closed": 8,
+  "cards_gap_listed": 0,
+  "claimed": 342,
+  "domain_keys": 75,
+  "domains_closed": 4,
+  "domains_open": 0,
+  "root_base": 5,
+  "root_cards": 8,
+  "root_open": 267,
+  "root_total": 272,
+  "unclaimed": 0
+ },
+ "exit_code": 0,
+ "failure_contract": {
+  "audit_failed_rows": "zero records committed, claimed=0, base_verified=[] for both construction and fold faults",
+  "fault_run_validation": "verify_closure_contract returns only unclaimed_nonzero (expected gap), exit 1",
+  "frozen_denominators": "root_base/root_total from the frozen roster (5/272); base_pass/base_fail from delivered rows (fault run: 4 pass / 0 fail)",
+  "reason_codes": "frozen enum only (missing_record/.../domain_open, cycle_unproved)"
+ },
+ "review_regressions": {
+  "action_arg_cases": [
+   "action_arg_slot_ptr"
+  ],
+  "artifact_mutation_entries": "rows/replay/independent/fidelity all exit 1",
+  "artifact_mutations": 21,
+  "dependency_negatives": [
+   "drop_all_dependencies",
+   "unproved_self_cycle",
+   "parameter handler bound to Auxiliary.TRUE",
+   "SetValue ABI binding note"
+  ],
+  "domain_closure_cases": [
+   "domain_open_dependency_hidden",
+   "AddCodeList fault => EnableChangeCode gap_listed"
+  ],
+  "failure_contract_cases": [
+   "fold_fault_contract_alignment",
+   "construct_fault_without_base",
+   "construct_and_fold_fault_agreement",
+   "domain_fault_alignment",
+   "frozen_denominators_under_fault"
+  ],
+  "fidelity_faces": 15,
+  "fidelity_scope_faces": 2,
+  "fold_transaction_cases": [
+   "fold_fault_one_root"
+  ],
+  "isolation": [
+   "single card construction fault",
+   "single domain fault",
+   "domain fidelity failure propagation"
+  ],
+  "nested_contract_cases": [
+   "limit_count_bool",
+   "limit_count_float",
+   "fidelity_mismatches_bool",
+   "dep_arg_extra_key"
+  ],
+  "source_review_negatives": [
+   "forged_v2_node",
+   "forged_obligation",
+   "forged_zip_sha",
+   "cross_card_splice",
+   "excerpt_splice",
+   "wrong_representation",
+   "duplicate_entry",
+   "empty_note"
+  ]
+ },
+ "schema": "closure-pilot-verification-v5",
+ "scope": {
+  "cards": [
+   "script/c11125718.lua",
+   "script/c18724123.lua",
+   "script/c64342551.lua",
+   "script/c26439287.lua",
+   "script/c68018709.lua",
+   "script/c18325492.lua",
+   "script/c64892035.lua",
+   "script/c16229315.lua"
+  ],
+  "domain_functions": 4,
+  "request_cards": 8,
+  "root_base": 5,
+  "universe_open": 342
+ },
+ "source_review": {
+  "file": "script_model/docs/wire/closure-pilot-source-review30.json",
+  "keys": 30,
+  "selection": "义务全覆盖 + 全根卡 + 全域函数 + 等距补足",
+  "sha256": "221d38afa8233c4e0fb89b6b7438e30c93f7b1935719809807a7c02b8f88a1ae",
+  "verifier": "script_model/docs/wire/verify_closure_source_review.py",
+  "verifier_checks": [
+   "id_path_ptr_obligation_from_record",
+   "obligation_within_frozen_14",
+   "representation_matches_record",
+   "zip_sha256_matches_frozen_build",
+   "v2_node_equals_actual_subtree",
+   "statement_line_derived_from_span",
+   "excerpt_equals_source_line",
+   "coverage_sets_complete"
+  ]
+ },
+ "test_suite": {
+  "closure_tests": "63 passed, 106 subtests",
+  "wire_tests": "467 passed, 332 subtests"
+ },
+ "verifiers": {
+  "determinism": "exit=0 byte_files=2 failures=none",
+  "fidelity": "cards=8 faces=15 failures=none",
+  "independent": "cards=12 closed=8 claimed=342 failures=none",
+  "replay": "records=342 failures=0",
+  "rows": "omega=342 base=5 claimed=342 unclaimed=0 failures=none"
+ }
+}

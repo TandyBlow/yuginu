@@ -1,58 +1,40 @@
-"""_stat_costs — 由 scoring/eff.py 拆出"""
+"""scoring.eff._stat_costs — EFF 分母的白板属性机会成本与额外卡组卡位成本。"""
 
-import re
-from typing import Optional
-
-from model.card import Card, TriggerCondition, material_requirement
 from database.card_db import TYPE_NORMAL
-from utils import clamp, converge_factor_for_threshold
-from probability_tables import STAT_EXPECT
+from model.card import Card, material_requirement
+from probability_tables import (
+    STAT_EXPECT, STAT_EXPECT_FALLBACK,
+    STAT_OPPORTUNITY_CAP, STAT_GAP_ATK_WEIGHT, STAT_GAP_DEF_WEIGHT,
+    EXTRA_DECK_SLOT_TIERS, EXTRA_DECK_SLOT_FALLBACK,
+)
+
 
 def calculate_stat_opportunity_cost(card: Card) -> float:
-    """计算通常怪兽的stat机会成本——用低ATK怪兽占通召权的机会损失
+    """通常怪兽的 stat 机会成本(P40-2)——低 ATK 白板占通召权的机会损失。
 
-    spec §7 P40-2
+    与同等级 ATK/DEF 期望的加权差距,封顶 STAT_OPPORTUNITY_CAP。
     """
     if not (card.ctype & TYPE_NORMAL):
         return 0.0
     level = card.clevel or 4
-    expected_atk, expected_def = STAT_EXPECT.get(level, (1700, 1400))
+    expected_atk, expected_def = STAT_EXPECT.get(level, STAT_EXPECT_FALLBACK)
     atk = card.catk or 0
     def_val = card.def_value or 0
 
     atk_gap = max(0, expected_atk - atk) / max(expected_atk, 1)
     def_gap = max(0, expected_def - def_val) / max(expected_def, 1)
 
-    composite_gap = 0.7 * atk_gap + 0.3 * def_gap
-    return min(0.8, composite_gap * 1.0)
-
-
-# ============================================================
-# P22: calculate_extra_deck_slot_cost（额外卡组卡位成本）
-# ============================================================
+    composite_gap = STAT_GAP_ATK_WEIGHT * atk_gap + STAT_GAP_DEF_WEIGHT * def_gap
+    return min(STAT_OPPORTUNITY_CAP, composite_gap)
 
 
 def calculate_extra_deck_slot_cost(card: Card) -> float:
-    """根据素材泛用性区分额外卡组卡位成本
-
-    spec §7 P22
-    """
+    """额外卡组卡位成本(P22)——按素材专一度分档;越泛用挤占稀缺位越狠。"""
     spec_val = 0.5
     mr = material_requirement(card)
     if mr is not None:
         spec_val = mr.material_specificity
-    if spec_val >= 0.80:
-        return 0.30
-    elif spec_val >= 0.60:
-        return 0.40
-    elif spec_val >= 0.40:
-        return 0.50
-    elif spec_val >= 0.20:
-        return 0.60
-    else:
-        return 0.70
-
-
-# ============================================================
-# P37: tribute_cost_for_normal_summon（通常召唤祭品成本）
-# ============================================================
+    for spec_floor, slot_cost in EXTRA_DECK_SLOT_TIERS:
+        if spec_val >= spec_floor:
+            return slot_cost
+    return EXTRA_DECK_SLOT_FALLBACK

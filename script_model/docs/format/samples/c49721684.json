@@ -1,0 +1,1385 @@
+{
+ "node": "CardScript",
+ "format_version": "2.0",
+ "card_id": 49721684,
+ "kind": "card",
+ "source": {
+  "node": "SourceRef",
+  "path": "script/c49721684.lua",
+  "sha256": "b4818f6067a9849d6316f59253bd5726c2e03612476bed9f03cc6573c85af943",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ },
+ "engine_env": {
+  "node": "EngineEnv",
+  "namespaces": [
+   "Duel",
+   "Effect"
+  ],
+  "injected_globals": [
+   "self_table",
+   "self_code"
+  ],
+  "constants_policy": "常量以符号名保留（ConstRef）；取值由引擎注入，依赖确认后解析；id/o 等注入派生值记 rt_det",
+  "libs": [
+   {
+    "node": "LibRef",
+    "name": "constant",
+    "sha256": "3e6f6c90ccfe40b2d1033aa17ad52a247f92c45e6eea7b926601639ead95a6cf"
+   },
+   {
+    "node": "LibRef",
+    "name": "procedure",
+    "sha256": "099862c70884af9e913ab2cee25a518c4a612b1d45ec47f8a2bc0ca2e0c23314"
+   },
+   {
+    "node": "LibRef",
+    "name": "utility",
+    "sha256": "923b4aab1add3b310bf680481026f9e04cc8ac68e35f4dc859b3971ca4e193c6"
+   }
+  ]
+ },
+ "top_body": {
+  "node": "Block",
+  "body": [
+   {
+    "node": "LocalAssign",
+    "span": 2,
+    "targets": [
+     {
+      "node": "Name",
+      "id": "s"
+     },
+     {
+      "node": "Name",
+      "id": "id"
+     },
+     {
+      "node": "Name",
+      "id": "o"
+     }
+    ],
+    "values": [
+     {
+      "node": "Call",
+      "rt_det": true,
+      "callee": {
+       "node": "Name",
+       "id": "GetID"
+      },
+      "args": []
+     }
+    ]
+   }
+  ]
+ },
+ "functions": {
+  "s.initial_effect": {
+   "node": "FunctionDef",
+   "span": 3,
+   "params": [
+    "c"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "CallStep",
+      "span": 4,
+      "expr": {
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "aux"
+        },
+        "name": "AddCodeList"
+       },
+       "args": [
+        {
+         "node": "Name",
+         "id": "c"
+        },
+        {
+         "node": "Lit",
+         "value": 13332685
+        },
+        {
+         "node": "Lit",
+         "value": 19899073
+        },
+        {
+         "node": "Lit",
+         "value": 55397172
+        }
+       ]
+      }
+     },
+     {
+      "node": "LocalAssign",
+      "span": 6,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "e1"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "aux"
+         },
+         "name": "AddRitualProcGreater2"
+        },
+        "args": [
+         {
+          "node": "Name",
+          "id": "c"
+         },
+         {
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "s"
+          },
+          "name": "spfilter"
+         },
+         {
+          "node": "BinOp",
+          "op": "+",
+          "lhs": {
+           "node": "ConstRef",
+           "name": "LOCATION_HAND"
+          },
+          "rhs": {
+           "node": "ConstRef",
+           "name": "LOCATION_GRAVE"
+          }
+         },
+         {
+          "node": "Lit",
+          "value": null
+         },
+         {
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "s"
+          },
+          "name": "mfilter"
+         },
+         {
+          "node": "Lit",
+          "value": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 7,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetCountLimit",
+       "args": [
+        {
+         "node": "Lit",
+         "value": 1
+        },
+        {
+         "node": "Name",
+         "rt_det": true,
+         "id": "id"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 8,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "c"
+       },
+       "method": "RegisterEffect",
+       "args": [
+        {
+         "node": "Name",
+         "id": "e1"
+        }
+       ]
+      }
+     },
+     {
+      "node": "LocalAssign",
+      "span": 10,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "e2"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Effect"
+         },
+         "name": "CreateEffect"
+        },
+        "args": [
+         {
+          "node": "Name",
+          "id": "c"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 11,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetDescription",
+       "args": [
+        {
+         "node": "Call",
+         "callee": {
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "aux"
+          },
+          "name": "Stringid"
+         },
+         "args": [
+          {
+           "node": "Name",
+           "rt_det": true,
+           "id": "id"
+          },
+          {
+           "node": "Lit",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 12,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetCategory",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "CATEGORY_TODECK"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 13,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetType",
+       "args": [
+        {
+         "node": "BinOp",
+         "op": "+",
+         "lhs": {
+          "node": "ConstRef",
+          "name": "EFFECT_TYPE_FIELD"
+         },
+         "rhs": {
+          "node": "ConstRef",
+          "name": "EFFECT_TYPE_TRIGGER_O"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 14,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetCode",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "EVENT_RELEASE"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 15,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetProperty",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "EFFECT_FLAG_DELAY"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 16,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetRange",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "LOCATION_GRAVE"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 17,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetCountLimit",
+       "args": [
+        {
+         "node": "Lit",
+         "value": 1
+        },
+        {
+         "node": "BinOp",
+         "op": "+",
+         "lhs": {
+          "node": "Name",
+          "rt_det": true,
+          "id": "id"
+         },
+         "rhs": {
+          "node": "Name",
+          "rt_det": true,
+          "id": "o"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 18,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetCondition",
+       "args": [
+        {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "s"
+         },
+         "name": "tdcon"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 19,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetTarget",
+       "args": [
+        {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "s"
+         },
+         "name": "tdtg"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 20,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetOperation",
+       "args": [
+        {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "s"
+         },
+         "name": "tdop"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 21,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "c"
+       },
+       "method": "RegisterEffect",
+       "args": [
+        {
+         "node": "Name",
+         "id": "e2"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "role": "initial"
+  },
+  "s.spfilter": {
+   "node": "FunctionDef",
+   "span": 23,
+   "params": [
+    "c"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "ReturnStep",
+      "span": 24,
+      "values": [
+       {
+        "node": "Invoke",
+        "rt_det": true,
+        "obj": {
+         "node": "Name",
+         "id": "c"
+        },
+        "method": "IsRace",
+        "args": [
+         {
+          "node": "ConstRef",
+          "name": "RACE_REPTILE"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "role": "handler"
+  },
+  "s.mfilter": {
+   "node": "FunctionDef",
+   "span": 26,
+   "params": [
+    "c"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "ReturnStep",
+      "span": 27,
+      "values": [
+       {
+        "node": "Invoke",
+        "rt_det": true,
+        "obj": {
+         "node": "Name",
+         "id": "c"
+        },
+        "method": "IsRace",
+        "args": [
+         {
+          "node": "ConstRef",
+          "name": "RACE_REPTILE"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "role": "handler"
+  },
+  "s.cfilter": {
+   "node": "FunctionDef",
+   "span": 29,
+   "params": [
+    "c",
+    "tp"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "ReturnStep",
+      "span": 30,
+      "values": [
+       {
+        "node": "BinOp",
+        "op": "and",
+        "lhs": {
+         "node": "BinOp",
+         "op": "and",
+         "lhs": {
+          "node": "Invoke",
+          "rt_det": true,
+          "obj": {
+           "node": "Name",
+           "id": "c"
+          },
+          "method": "IsPreviousLocation",
+          "args": [
+           {
+            "node": "ConstRef",
+            "name": "LOCATION_ONFIELD"
+           }
+          ]
+         },
+         "rhs": {
+          "node": "Invoke",
+          "rt_det": true,
+          "obj": {
+           "node": "Name",
+           "id": "c"
+          },
+          "method": "IsPreviousControler",
+          "args": [
+           {
+            "node": "Name",
+            "id": "tp"
+           }
+          ]
+         }
+        },
+        "rhs": {
+         "node": "Paren",
+         "expr": {
+          "node": "BinOp",
+          "op": "or",
+          "lhs": {
+           "node": "BinOp",
+           "op": "or",
+           "lhs": {
+            "node": "BinOp",
+            "op": "==",
+            "lhs": {
+             "node": "Invoke",
+             "rt_det": true,
+             "obj": {
+              "node": "Name",
+              "id": "c"
+             },
+             "method": "GetPreviousCodeOnField",
+             "args": []
+            },
+            "rhs": {
+             "node": "Lit",
+             "value": 13332685
+            }
+           },
+           "rhs": {
+            "node": "BinOp",
+            "op": "==",
+            "lhs": {
+             "node": "Invoke",
+             "rt_det": true,
+             "obj": {
+              "node": "Name",
+              "id": "c"
+             },
+             "method": "GetPreviousCodeOnField",
+             "args": []
+            },
+            "rhs": {
+             "node": "Lit",
+             "value": 19899073
+            }
+           }
+          },
+          "rhs": {
+           "node": "BinOp",
+           "op": "==",
+           "lhs": {
+            "node": "Invoke",
+            "rt_det": true,
+            "obj": {
+             "node": "Name",
+             "id": "c"
+            },
+            "method": "GetPreviousCodeOnField",
+            "args": []
+           },
+           "rhs": {
+            "node": "Lit",
+            "value": 55397172
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "role": "handler"
+  },
+  "s.tdcon": {
+   "node": "FunctionDef",
+   "span": 33,
+   "params": [
+    "e",
+    "tp",
+    "eg",
+    "ep",
+    "ev",
+    "re",
+    "r",
+    "rp"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "ReturnStep",
+      "span": 34,
+      "values": [
+       {
+        "node": "BinOp",
+        "op": "and",
+        "lhs": {
+         "node": "Invoke",
+         "rt_det": true,
+         "obj": {
+          "node": "Name",
+          "id": "eg"
+         },
+         "method": "IsExists",
+         "args": [
+          {
+           "node": "Field",
+           "obj": {
+            "node": "Name",
+            "id": "s"
+           },
+           "name": "cfilter"
+          },
+          {
+           "node": "Lit",
+           "value": 1
+          },
+          {
+           "node": "Lit",
+           "value": null
+          },
+          {
+           "node": "Name",
+           "id": "tp"
+          }
+         ]
+        },
+        "rhs": {
+         "node": "UnOp",
+         "op": "not",
+         "operand": {
+          "node": "Invoke",
+          "rt_det": true,
+          "obj": {
+           "node": "Name",
+           "id": "eg"
+          },
+          "method": "IsContains",
+          "args": [
+           {
+            "node": "Invoke",
+            "rt_det": true,
+            "obj": {
+             "node": "Name",
+             "id": "e"
+            },
+            "method": "GetHandler",
+            "args": []
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "role": "handler"
+  },
+  "s.tdtg": {
+   "node": "FunctionDef",
+   "span": 36,
+   "params": [
+    "e",
+    "tp",
+    "eg",
+    "ep",
+    "ev",
+    "re",
+    "r",
+    "rp",
+    "chk"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "IfStep",
+      "span": 37,
+      "branches": [
+       {
+        "node": "Branch",
+        "cond": {
+         "node": "BinOp",
+         "op": "==",
+         "lhs": {
+          "node": "Name",
+          "id": "chk"
+         },
+         "rhs": {
+          "node": "Lit",
+          "value": 0
+         }
+        },
+        "body": {
+         "node": "Block",
+         "body": [
+          {
+           "node": "ReturnStep",
+           "span": 37,
+           "values": [
+            {
+             "node": "Invoke",
+             "rt_det": true,
+             "obj": {
+              "node": "Invoke",
+              "rt_det": true,
+              "obj": {
+               "node": "Name",
+               "id": "e"
+              },
+              "method": "GetHandler",
+              "args": []
+             },
+             "method": "IsAbleToDeck",
+             "args": []
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 38,
+      "expr": {
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
+       },
+       "args": [
+        {
+         "node": "Lit",
+         "value": 0
+        },
+        {
+         "node": "ConstRef",
+         "name": "CATEGORY_TODECK"
+        },
+        {
+         "node": "Invoke",
+         "rt_det": true,
+         "obj": {
+          "node": "Name",
+          "id": "e"
+         },
+         "method": "GetHandler",
+         "args": []
+        },
+        {
+         "node": "Lit",
+         "value": 1
+        },
+        {
+         "node": "Lit",
+         "value": 0
+        },
+        {
+         "node": "Lit",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "role": "handler"
+  },
+  "s.tdop": {
+   "node": "FunctionDef",
+   "span": 40,
+   "params": [
+    "e",
+    "tp",
+    "eg",
+    "ep",
+    "ev",
+    "re",
+    "r",
+    "rp"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "LocalAssign",
+      "span": 41,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "c"
+       }
+      ],
+      "values": [
+       {
+        "node": "Invoke",
+        "rt_det": true,
+        "obj": {
+         "node": "Name",
+         "id": "e"
+        },
+        "method": "GetHandler",
+        "args": []
+       }
+      ]
+     },
+     {
+      "node": "IfStep",
+      "span": 42,
+      "branches": [
+       {
+        "node": "Branch",
+        "cond": {
+         "node": "BinOp",
+         "op": "and",
+         "lhs": {
+          "node": "Invoke",
+          "rt_det": true,
+          "obj": {
+           "node": "Name",
+           "id": "c"
+          },
+          "method": "IsRelateToChain",
+          "args": []
+         },
+         "rhs": {
+          "node": "Call",
+          "rt_det": true,
+          "callee": {
+           "node": "Call",
+           "callee": {
+            "node": "Field",
+            "obj": {
+             "node": "Name",
+             "id": "aux"
+            },
+            "name": "NecroValleyFilter"
+           },
+           "args": []
+          },
+          "args": [
+           {
+            "node": "Name",
+            "id": "c"
+           }
+          ]
+         }
+        },
+        "body": {
+         "node": "Block",
+         "body": [
+          {
+           "node": "CallStep",
+           "span": 43,
+           "expr": {
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "SendtoDeck"
+            },
+            "args": [
+             {
+              "node": "Name",
+              "id": "c"
+             },
+             {
+              "node": "Lit",
+              "value": null
+             },
+             {
+              "node": "ConstRef",
+              "name": "SEQ_DECKSHUFFLE"
+             },
+             {
+              "node": "ConstRef",
+              "name": "REASON_EFFECT"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "role": "handler"
+  }
+ },
+ "effects": [
+  {
+   "node": "EffectRecord",
+   "span": 6,
+   "unexplained": {
+    "node": "Unexplained",
+    "code": "lib_created_effect",
+    "detail": "效果由公共库 helper aux.AddRitualProcGreater2 创建并装配槽位，静态不可见；槽位语义待依赖确认（spec §8.4 库 helper 口径）"
+   },
+   "node_id": "e1",
+   "origin": "create",
+   "creation": {
+    "node": "Call",
+    "callee": {
+     "node": "Field",
+     "obj": {
+      "node": "Name",
+      "id": "aux"
+     },
+     "name": "AddRitualProcGreater2"
+    },
+    "args": [
+     {
+      "node": "Name",
+      "id": "c"
+     },
+     {
+      "node": "Field",
+      "obj": {
+       "node": "Name",
+       "id": "s"
+      },
+      "name": "spfilter"
+     },
+     {
+      "node": "BinOp",
+      "op": "+",
+      "lhs": {
+       "node": "ConstRef",
+       "name": "LOCATION_HAND"
+      },
+      "rhs": {
+       "node": "ConstRef",
+       "name": "LOCATION_GRAVE"
+      }
+     },
+     {
+      "node": "Lit",
+      "value": null
+     },
+     {
+      "node": "Field",
+      "obj": {
+       "node": "Name",
+       "id": "s"
+      },
+      "name": "mfilter"
+     },
+     {
+      "node": "Lit",
+      "value": true
+     }
+    ]
+   },
+   "register": [
+    {
+     "node": "RegEntry",
+     "span": 8,
+     "via": "c:RegisterEffect",
+     "target": {
+      "node": "Name",
+      "id": "c"
+     }
+    }
+   ],
+   "attrs": [
+    {
+     "node": "AttrAction",
+     "span": 7,
+     "set": "SetCountLimit",
+     "args": [
+      {
+       "node": "Lit",
+       "value": 1
+      },
+      {
+       "node": "Name",
+       "rt_det": true,
+       "id": "id"
+      }
+     ]
+    }
+   ],
+   "handlers": {}
+  },
+  {
+   "node": "EffectRecord",
+   "span": 10,
+   "node_id": "e2",
+   "origin": "create",
+   "creation": {
+    "node": "Call",
+    "callee": {
+     "node": "Field",
+     "obj": {
+      "node": "Name",
+      "id": "Effect"
+     },
+     "name": "CreateEffect"
+    },
+    "args": [
+     {
+      "node": "Name",
+      "id": "c"
+     }
+    ]
+   },
+   "register": [
+    {
+     "node": "RegEntry",
+     "span": 21,
+     "via": "c:RegisterEffect",
+     "target": {
+      "node": "Name",
+      "id": "c"
+     }
+    }
+   ],
+   "attrs": [
+    {
+     "node": "AttrAction",
+     "span": 11,
+     "set": "SetDescription",
+     "args": [
+      {
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "aux"
+        },
+        "name": "Stringid"
+       },
+       "args": [
+        {
+         "node": "Name",
+         "rt_det": true,
+         "id": "id"
+        },
+        {
+         "node": "Lit",
+         "value": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 12,
+     "set": "SetCategory",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "CATEGORY_TODECK"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 13,
+     "set": "SetType",
+     "args": [
+      {
+       "node": "BinOp",
+       "op": "+",
+       "lhs": {
+        "node": "ConstRef",
+        "name": "EFFECT_TYPE_FIELD"
+       },
+       "rhs": {
+        "node": "ConstRef",
+        "name": "EFFECT_TYPE_TRIGGER_O"
+       }
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 14,
+     "set": "SetCode",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "EVENT_RELEASE"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 15,
+     "set": "SetProperty",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "EFFECT_FLAG_DELAY"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 16,
+     "set": "SetRange",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "LOCATION_GRAVE"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 17,
+     "set": "SetCountLimit",
+     "args": [
+      {
+       "node": "Lit",
+       "value": 1
+      },
+      {
+       "node": "BinOp",
+       "op": "+",
+       "lhs": {
+        "node": "Name",
+        "rt_det": true,
+        "id": "id"
+       },
+       "rhs": {
+        "node": "Name",
+        "rt_det": true,
+        "id": "o"
+       }
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 18,
+     "set": "SetCondition",
+     "args": [
+      {
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "s"
+       },
+       "name": "tdcon"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 19,
+     "set": "SetTarget",
+     "args": [
+      {
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "s"
+       },
+       "name": "tdtg"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 20,
+     "set": "SetOperation",
+     "args": [
+      {
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "s"
+       },
+       "name": "tdop"
+      }
+     ]
+    }
+   ],
+   "handlers": {
+    "condition": "fn/s.tdcon",
+    "target": "fn/s.tdtg",
+    "operation": "fn/s.tdop"
+   },
+   "view": {
+    "node": "PhasesView",
+    "activation_check": "fn/s.tdcon",
+    "targets": "fn/s.tdtg",
+    "resolution": "fn/s.tdop"
+   },
+   "op_info": [
+    {
+     "node": "OpInfo",
+     "span": 38,
+     "args": [
+      {
+       "node": "Lit",
+       "value": 0
+      },
+      {
+       "node": "ConstRef",
+       "name": "CATEGORY_TODECK"
+      },
+      {
+       "node": "Invoke",
+       "rt_det": true,
+       "obj": {
+        "node": "Name",
+        "id": "e"
+       },
+       "method": "GetHandler",
+       "args": []
+      },
+      {
+       "node": "Lit",
+       "value": 1
+      },
+      {
+       "node": "Lit",
+       "value": 0
+      },
+      {
+       "node": "Lit",
+       "value": 0
+      }
+     ],
+     "categories": [
+      "CATEGORY_TODECK"
+     ],
+     "count": {
+      "node": "Lit",
+      "value": 1
+     },
+     "target": {
+      "node": "Lit",
+      "value": 0
+     }
+    }
+   ]
+  }
+ ],
+ "shared_slots": [],
+ "status": "partial",
+ "unexplained_ids": [
+  "e1"
+ ]
+}

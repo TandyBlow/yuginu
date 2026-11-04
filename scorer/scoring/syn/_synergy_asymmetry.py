@@ -1,20 +1,24 @@
-from model.card import get_trigger_condition
-
 """_synergy_asymmetry — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from typing import Dict, List, Optional, Set, Tuple
+from model.card import get_trigger_condition
+
+
 
 from model.card import (
-    Card, TriggerCondition, AtomEffect, ROW_MAIN,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
-    has_declaration, material_requirement, iter_effect_groups, iter_effect_groups_full,
+    TriggerCondition, ROW_MAIN,
+    has_declaration, material_requirement, iter_effect_groups_full,
 
 )
 from database.card_db import TYPE_RITUAL, TYPE_TUNER, TYPE_SPIRIT, TYPE_GEMINI, TYPE_UNION
 
 
 from ._causal_role import detect_causal_role, estimate_dependency_severity, estimate_supporter_scope, estimate_condition_satisfaction
+from ._weights import (
+    DEP_SEVERITY_LIGHT_DISCOUNT, DEP_SEVERITY_MID_DISCOUNT, DEP_SEVERITY_HEAVY_DISCOUNT,
+    RISK_MITIGATION_CAP, RISK_MITIGATION_RATE,
+    SUPPORTER_WIDE_PREMIUM, SUPPORTER_MID_PREMIUM, SUPPORTER_NARROW_PREMIUM,
+    CONDITIONAL_TERMINAL_FLOOR,
+)
 
 def calculate_synergy_asymmetry(C, D):
     """
@@ -30,17 +34,17 @@ def calculate_synergy_asymmetry(C, D):
     if causal_role == CausalRole.PASSIVE_DEPENDENT:
         dependency_severity = estimate_dependency_severity(C)
         if dependency_severity <= 1:
-            dependency_discount = 0.85
+            dependency_discount = DEP_SEVERITY_LIGHT_DISCOUNT
         elif dependency_severity <= 2:
-            dependency_discount = 0.70
+            dependency_discount = DEP_SEVERITY_MID_DISCOUNT
         else:
-            dependency_discount = 0.55
+            dependency_discount = DEP_SEVERITY_HEAVY_DISCOUNT
 
         # 若D中字段密度高→依赖风险低→折扣减少
         field_density = 0.0
         if C.carchetypes and D:
             field_density = sum(1 for X in D if X.cname != C.cname and X.carchetypes & C.carchetypes) / len(D)
-        risk_mitigation = min(0.30, field_density * 0.6)
+        risk_mitigation = min(RISK_MITIGATION_CAP, field_density * RISK_MITIGATION_RATE)
         dependency_discount += risk_mitigation
         dependency_discount = min(1.0, dependency_discount)
 
@@ -50,16 +54,16 @@ def calculate_synergy_asymmetry(C, D):
     elif causal_role == CausalRole.ACTIVE_SUPPORTER:
         supporter_scope = estimate_supporter_scope(C, D)
         if supporter_scope >= 6:
-            return 1.30
+            return SUPPORTER_WIDE_PREMIUM
         elif supporter_scope >= 3:
-            return 1.20
+            return SUPPORTER_MID_PREMIUM
         else:
-            return 1.10
+            return SUPPORTER_NARROW_PREMIUM
 
     # === 条件性终端折扣 ===
     elif causal_role == CausalRole.CONDITIONAL_TERMINAL:
         p_condition_met = estimate_condition_satisfaction(C, D)
-        return 0.5 + 0.5 * p_condition_met
+        return CONDITIONAL_TERMINAL_FLOOR + (1.0 - CONDITIONAL_TERMINAL_FLOOR) * p_condition_met
 
     # === 自足型 / 中性：无不对称修正 ===
     return 1.0
