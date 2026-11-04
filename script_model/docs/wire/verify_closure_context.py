@@ -5,6 +5,7 @@
 """
 import hashlib
 import json
+import os
 import pathlib
 import sqlite3
 import zipfile
@@ -14,7 +15,8 @@ CONTRACT = HERE / 'closure_contract'
 ROOT = HERE.parents[1]
 LEDGER = ROOT / '_out/completeness_fix_f40264b/node_ledger.jsonl'
 DB = ROOT / '_out/v2.sqlite3'
-ZIP = pathlib.Path('D:/software/MDPro3/Data/script.zip')
+ZIP = pathlib.Path(os.environ.get('SCRIPT_MODEL_LUA_ZIP')
+                   or 'D:/software/MDPro3/Data/script.zip')
 V8 = HERE / 'export_v8/atoms.jsonl'
 REQUEST = [f'script/c{n}.lua' for n in
            (11125718, 18724123, 64342551, 26439287, 68018709, 18325492,

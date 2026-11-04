@@ -2,6 +2,7 @@
 """closure_runmeta — run.json 输入 SHA 闸与计数（稳定投影口径）。"""
 import hashlib
 import json
+import os
 import pathlib
 import sqlite3
 
@@ -15,7 +16,8 @@ ARTIFACTS = {'node_ledger_sha256': 'node_ledger.jsonl',
              'coverage_sha256': 'coverage_matrix.json',
              'source_manifest_sha256': 'source_manifest.json'}
 V8_ATOMS = closure_inputs.ROOT / 'script_model/docs/wire/export_v8/atoms.jsonl'
-LUA_ZIP = pathlib.Path('D:/software/MDPro3/Data/script.zip')
+LUA_ZIP = pathlib.Path(os.environ.get('SCRIPT_MODEL_LUA_ZIP')
+                       or 'D:/software/MDPro3/Data/script.zip')
 BUILD_ZIP_HASH = \
     'daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef'
 

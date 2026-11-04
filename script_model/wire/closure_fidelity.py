@@ -7,12 +7,14 @@
 层解析器还原为结构清单，保留块归属/实参分组/运算符/括号/绑定/返回值个数。
 子集外语法抛错→调用方拒收（不静默通过）。
 """
+import os
 import zipfile
 
 from .closure_fidelity_statements import Parser
 from .closure_fidelity_tokens import CLOSER, OPENER, tokenize  # noqa: F401
 
-ZIP = 'D:/software/MDPro3/Data/script.zip'
+ZIP = os.environ.get('SCRIPT_MODEL_LUA_ZIP') \
+    or 'D:/software/MDPro3/Data/script.zip'
 
 
 def _header_name(toks, i):

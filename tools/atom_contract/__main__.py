@@ -1,5 +1,6 @@
 """Incremental CLI. Every stage reads its own frozen inputs, never live parser code."""
 import argparse
+import os
 import pathlib
 from .common import write_json
 from .snapshot import check_frozen, freeze
@@ -9,7 +10,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('stage', choices=['freeze', 'text', 'refs', 'report', 'lua', 'history', 'verify'])
     p.add_argument('--out', type=pathlib.Path, required=True)
-    p.add_argument('--zip', type=pathlib.Path, default=pathlib.Path('D:/software/MDPro3/Data/script.zip'))
+    p.add_argument('--zip', type=pathlib.Path, default=pathlib.Path(
+        os.environ.get('SCRIPT_MODEL_LUA_ZIP')
+        or 'D:/software/MDPro3/Data/script.zip'))
     p.add_argument('--workers', type=int, default=4)
     p.add_argument('--limit', type=int)
     args = p.parse_args()

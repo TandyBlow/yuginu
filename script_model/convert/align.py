@@ -7,6 +7,7 @@ libs）逐键比对，期望六张零差异；L2 标注层：被忽略字段按�
 （缺省全部六张；--regold 重出样例：L1=转换器、L2=手写保留，见 regold.py）
 """
 import json
+import os
 import sys
 import zipfile
 from pathlib import Path
@@ -17,7 +18,8 @@ from .regold import regold, strip_annotations
 from .script import convert_source, sha256_of
 
 SAMPLES = Path(__file__).resolve().parent.parent / "docs" / "format" / "samples"
-ZIP = Path(r"D:/software/MDPro3/Data/script.zip")
+ZIP = Path(os.environ.get("SCRIPT_MODEL_LUA_ZIP")
+           or r"D:/software/MDPro3/Data/script.zip")
 # 与 build 注入的 LibRef 同集同序（build 取 LIB_FILES sorted 后发列——
 # constant/procedure/utility 即 sorted 序）：样例与全池的 engine_env.libs
 # 必须一致——运行时加载出处清单，非依赖图（convert-spec 裁决）。

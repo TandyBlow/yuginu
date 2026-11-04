@@ -102,6 +102,16 @@ limit_slot 2、value_expression 1、action_ref 1、duration_slot 1。
 
 ## 五、复跑与归档
 
+**一键复跑（推荐）**：`bash script_model/docs/wire/run_pilot_acceptance.sh <script.zip>`
+
+- 先校源身份：zip SHA-256 必须等于 `daeb8479…`（不是「差不多」的源就拒跑，exit 2）；
+- 再按 **convert → export_v8 → 完整性总账 → wire-closure → 五件核验器 + 双跑 + 30 键抽审**
+  依次执行，末尾按 §三 数字闸比对（342/0、8/8、4、272/267/5、5/0）；任一步失败即非 0；
+- 日志落 `script_model/_out/acceptance/<UTC>/`。
+- 源包用 `SCRIPT_MODEL_LUA_ZIP` 指定；CLI 与核验器均读该变量，不再依赖 `D:/` 绝对路径。
+- `--smoke` 只验证管线可运行（跳过源身份与数字闸，产物标 `smoke-only`），**不计入验收**。
+- 顺序注意：v8 导出必须先于完整性总账（总账输入闸读 `export_v8/atoms.jsonl`）。
+
 1. `python -m script_model.cli wire-closure --out script_model/_out/closure_pilot_p1`
 2. 依次跑上表五件核验器 + determinism + source-review。
 3. 归档 `review_outputs/closure-<commit>/`：本报告、`closure-pilot-verification.json`、

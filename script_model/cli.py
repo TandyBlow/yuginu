@@ -29,7 +29,8 @@ _ROOT = os.environ.get("YUGINU_ROOT") or os.path.abspath(os.path.join(_HERE, "..
 _DEFAULT_DB = os.path.join(_HERE, "_out", "inventory.sqlite3")
 _OUT_DIR = os.path.join(_HERE, "docs", "inventory")
 _CONVERT_OUT = os.path.join(_HERE, "docs", "convert")
-_DEFAULT_ZIP = "D:/software/MDPro3/Data/script.zip"
+_DEFAULT_ZIP = os.environ.get("SCRIPT_MODEL_LUA_ZIP") \
+    or "D:/software/MDPro3/Data/script.zip"
 _ENGINE_DIR_DEFAULT = "D:/software/MDPro3"
 
 if sys.stdout.encoding != "utf-8":

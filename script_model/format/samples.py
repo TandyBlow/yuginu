@@ -7,10 +7,12 @@
 - zip 不可达时**跳过** zip_sha256 复核（不产出误报），可达时核对。
 """
 import hashlib
+import os
 from pathlib import Path
 
 EXPECTED_CARDS = [2139640, 41546, 3280747, 11398951, 74701381, 49721684]
-ZIP = Path(r"D:/software/MDPro3/Data/script.zip")
+ZIP = Path(os.environ.get("SCRIPT_MODEL_LUA_ZIP")
+           or r"D:/software/MDPro3/Data/script.zip")
 _ZIP_SHA = None
 
 
