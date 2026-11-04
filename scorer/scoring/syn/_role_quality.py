@@ -1,14 +1,15 @@
-"""_role_quality — 由 syn.py 拆出(含 3 巨函数手术产物)"""
-
 from model.card import get_trigger_condition, get_trigger_decl
 from model.card import iter_effect_groups_full, meta_value
 
+"""_role_quality — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from database.card_db import TYPE_TRAP
+from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, TriggerCondition, ROW_MAIN,
-    all_atoms, iter_effect_groups_full, meta_value,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
+    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
+    TargetType, TimingWord, all_atoms, iter_effect_groups_full, meta_value,
 
 )
 
@@ -106,11 +107,6 @@ def _assess_breaker_quality(card: Card) -> float:
                     break
     return quality
 
-
-# ===== 角色质量评估函数（§5.5 P20修复） =====
-# 当角色计数溢出时，仍保留最低质量保底，防止独特能力被完全忽略
-# 每个角色的"溢出"分支不再返回 0，而是返回 quality_bonus（最低 0.15 × base_bonus）
-# （2026-10-02 整理包：本注释原误挂在 _ns.py 末尾，按归属移入此文件）
 
 def _assess_generic_role_quality(card: Card, role: str) -> float:
     """评估卡在指定角色上的通用质量（P20修复）"""

@@ -1,11 +1,13 @@
 """_search_util — 由 acc.py 拆出"""
 
 
-from typing import List
-from model.card import Card, ROW_MAIN, iter_effect_groups
+from typing import List, Optional, Tuple
+from model.card import Card, TriggerCondition, SummonOrigin, StapleCard
 from database.card_db import (TYPE_MONSTER, TYPE_NORMAL, TYPE_EFFECT, TYPE_FUSION,
                               TYPE_SYNCHRO, TYPE_XYZ, TYPE_LINK, TYPE_RITUAL, TYPE_PENDULUM,
                               TYPE_SPIRIT, TYPE_TUNER, TYPE_GEMINI, TYPE_FLIP, TYPE_TOON, TYPE_UNION)
+from utils import clamp
+import re
 
 def _search_cn_card_type_matches(card_type_name: str, scope_value: str) -> bool:
     """CARD_TYPE中文值匹配"""
@@ -40,7 +42,7 @@ def _search_scope_allows_card_type(card_type_name: str, scopes_groups) -> bool:
                     if sv != card_type_name:
                         group_ok = False
                         break
-                elif not _search_cn_card_type_matches(card_type_name, sv):
+                elif not _search_cn_card_type_matches(sv):
                     group_ok = False
                     break
         if group_ok and has_card_type:
@@ -89,7 +91,7 @@ def _search_scope_matches_card(card, card_type_name: str, atom_scopes_groups) ->
             elif st == 'CARD_TYPE':
                 if not (sv == 'MONSTER' and card_type_name == 'MONSTER') and \
                    not (sv in {"MONSTER", "SPELL", "TRAP"} and sv == card_type_name) and \
-                   not _search_cn_card_type_matches(card_type_name, sv):
+                   not _search_cn_card_type_matches(sv):
                     all_match = False
                     break
             elif st == 'MONSTER_CARD_TYPE' or st == 'MONSTER_CARD_TYPE_SINGLE':
@@ -154,16 +156,3 @@ def _search_scope_matches_card(card, card_type_name: str, atom_scopes_groups) ->
         if all_match:
             return True
     return False
-
-
-def _count_searchable_cards(card: Card, deck: List[Card], ctx=None) -> int:
-    """统计D中能检索该卡的卡数（SEARCH原子scope匹配，每张卡计1）。
-
-    spec §4.1.1 Lv7+行: ISD = min(10.0, 4.0 + 6.0 × (D中能检索此卡的卡数/max(D中怪兽总数,1)) × 3)。
-    复用SEARCH_ACC的scope匹配逻辑（_search_scope_matches_card）。
-    ctx（DeckContext）传入时走预计算索引；None 时现场构建。
-    """
-    if ctx is None:
-        from ._deck_ctx import DeckContext
-        ctx = DeckContext(deck)
-    return ctx.searchable_card_count(card)

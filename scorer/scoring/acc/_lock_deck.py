@@ -6,8 +6,8 @@ from typing import Dict, List, Optional, Set, Tuple
 from model.card import get_trigger_condition
 from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, declaration_names, ROW_MAIN, iter_effect_groups_full, meta_value
 from utils import clamp
-from ._isd_util import has_self_ss
-from ._isd_support import tribute_ease
+from ._isd_small_a import has_self_ss
+from ._isd_small_b import tribute_ease
 from ._search_chain import check_search_chain_feasibility
 from ._isd_calc import _calculate_isd
 from ._lock_self import calculate_self_lock_opportunity_cost, _calculate_lock_opportunity_cost

@@ -5044,34 +5044,38 @@ cost_effective = -11.2 × 1.25 × 1.0 × 0.68 = -9.52（availability_factor 直�
 2. **cost动作存在**：C至少有一个cost原子（cost_text非空，已通过主解析器或LegacyFallbackParser提取）
 3. **cost→TI链条存在**：C的cost动作通过cost TI桥接（§5.2）至少能触发D中≥1个卡的正面效果（即cost产生真实协同产出）
 
-**标记后的行为变更**（2026-10-02 按代码现状修订）：
+**标记后的行为变更**：
 
 ```python
 def apply_cost_as_effect_modifications(C, D):
     """
-    当C被标记为cost_as_effect时，抬升cost的synergy_rebate。
-    （原"变更2 cost权重 / 变更3 角色直分R21 / 变更4 EFF折扣"自引入起无任何
-    消费方，2026-10-02 删除；R21 SacrificeOutlet 由 _roles_material
-    按 cost 类型 + icp_raw 自判，不经此处。）
+    当C被标记为cost_as_effect_type时，对评分管线的多处修改。
     """
     if not C.cost_as_effect_flag:
         return
     
-    # === 唯一生效项：cost synergy_rebate提升至≥0.80 ===
+    # === 变更1：cost synergy_rebate提升至0.8~1.0 ===
     # 理由：cost=主要价值产出→"成本"的经济意义反转，
     # cost实际是"投资"而非"损失"
-    # 消费方：EFF 的 _calculate_cost_penalty（flag 下 rebate_cap=1.0）
     for each cost_atom in C.effects[*].costs:
         if cost_atom.synergy_rebate:
             cost_atom.synergy_rebate = max(0.80, cost_atom.synergy_rebate)
+    
+    # === 变更2：TI匹配时cost权重 ≥ effect权重 ===
+    # TI_score = effect_TI × 0.3 + cost_TI × 0.7（反转权重）
+    # 普通卡：TI_score = effect_TI × 0.7 + cost_TI × 0.3
+    C.cost_ti_weight = 0.70  # 默认0.30
+    C.effect_ti_weight = 0.30  # 默认0.70
+    
+    # === 变更3：角色分类优先→R21 SacrificeOutlet ===
+    # 自动跳过R1~R20角色匹配，直接分配到R21
+    C.primary_role = R21_SacrificeOutlet
+    
+    # === 变更4：EFF中的conditional_cost_penalty降低 ===
+    # 理由：cost即是目的→条件性惩罚中的"无法支付=价值损失"逻辑
+    # 变为"支付成本=兑现价值"→条件可实现性已反映在cost_TI中
+    C.eff_conditional_cost_discount = 0.50  # EFF中条件惩罚减半
 ```
-
-> **【2026-10-02 状态复位标注】**`cost_as_effect_flag` 与 `synergy_rebate` 在管线中
-> 只置位/只增不减（detect 只设 True、apply 只取 max、syn 的 populate 跳过非零）。
-> Card 对象在 GA 中跨候选卡组复用，上一副卡组的检测结论会污染下一副的
-> ICP/SYN/EFF 分数（实测同一张卡换卡组语境 EFF 可漂移 ±4）。
-> 现 `score_card` 入口统一复位（`_reset_mutable_cost_state`），标记按当前 D 重建；
-> 干净对象分数不受影响（逐卡与复位前基线一致）。
 
 **检测示例（板块轰击者）**：
 ```

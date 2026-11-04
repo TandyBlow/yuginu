@@ -73,11 +73,6 @@ EFF ← ICP + cost复用效率
 
 ### 4.2 定点迭代方案
 
-> **【2026-10-02 删除标注】**`aggregator/iterative.py`（`score_all_cards_iteratively`）
-> 全仓库无调用者（main.py 与 GA 均走单遍 `score_deck`），已删除。本节伪代码保留为
-> 设计存档；`score_card` 的 docstring 已同步改为"SYN单遍计算"。若未来重启迭代方案，
-> 以 git 历史中的 iterative.py 为起点。
-
 ```python
 def score_all_cards_iteratively(
     deck_D: list[Card], 

@@ -44,59 +44,6 @@ def _mutual_exclusive_gid(atoms):
     return None
 
 
-def _field_state_constraints_penalty(card: Card) -> float:
-    """§4.3.1 FIELD_STATE_CONSTRAINT（场域状态约束）扣分。
-
-    独立于LOCK自肃（两者叠加），反映场域状态层面的设计成本。公式：
-        FIELD_ARCHETYPE_LIMIT: -1.5 + (limit-1)×0.5
-        NAME_ON_FIELD_LIMIT:   -1.0
-        CARD_TYPE_ON_FIELD_LIMIT: -2.0
-    """
-    penalty_total = 0.0
-    _slot_limits = dict(declaration_pairs(card, "FIELD_SLOT_LIMIT"))
-    if _slot_limits:
-        for archetype, limit in _slot_limits.items():
-            # 若为TriggerCondition指定了字段限制，据此计算惩罚
-            _has_field_arch_limit = any(
-                get_trigger_condition(full) == TriggerCondition.FIELD_ARCHETYPE_LIMIT
-                for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
-            )
-            if _has_field_arch_limit:
-                penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
-                penalty += (limit - 1) * 0.5  # limit≥1时递增
-                penalty_total += penalty
-            else:
-                # 无FIELD_ARCHETYPE_LIMIT效果时，按默认字段限制扣分
-                # 但若实际为NAME_ON_FIELD_LIMIT（自名在场限制），跳过后由下方专用逻辑处理
-                # P??-FIX: 同时检查field_slot_limits的key是否等于卡自身名（NAME限），
-                # 不依赖trigger_condition，因含「才能发动」的卡其触发条件为IGNITION而非NAME_ON_FIELD_LIMIT
-                _is_name_limit = any(
-                    get_trigger_condition(full) == TriggerCondition.NAME_ON_FIELD_LIMIT
-                    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
-                ) or archetype == card.cname
-                if not _is_name_limit:
-                    penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
-                    penalty += (limit - 1) * 0.5
-                    penalty_total += penalty
-        # 检查是否有NAME_ON_FIELD_LIMIT效果
-        _has_name_limit = any(
-            get_trigger_condition(full) == TriggerCondition.NAME_ON_FIELD_LIMIT
-            for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
-        )
-        if _has_name_limit:
-            penalty_total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
-        else:
-            # P??-FIX: 无NAME_ON_FIELD_LIMIT效果时，检查field_slot_limits是否含自名（如「才能发动」卡）
-            if _slot_limits and card.cname in _slot_limits:
-                penalty_total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
-        if any(
-            get_trigger_condition(full) == TriggerCondition.CARD_TYPE_ON_FIELD_LIMIT
-            for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
-        ):
-            penalty_total += FIELD_STATE_CONSTRAINT_PENALTIES.get('CARD_TYPE_ON_FIELD_LIMIT', -2.0)
-    return penalty_total
-
-
 def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     total = 0.0
 
@@ -175,8 +122,53 @@ def calculate_icp(card: Card, deck: Optional[List[Card]] = None) -> float:
     # )
     total += _apply_self_lock_penalty(card)
 
-    # §4.3.1 FIELD_STATE_CONSTRAINT（场域状态约束）扣分——实现见 _field_state_constraints_penalty
-    total += _field_state_constraints_penalty(card)
+    # §4.3.1 FIELD_STATE_CONSTRAINT（场域状态约束）扣分
+    # 独立于LOCK自肃（两者叠加），反映场域状态层面的设计成本
+    # 公式：
+    #   FIELD_ARCHETYPE_LIMIT: -1.5 + (limit-1)×0.5
+    #   NAME_ON_FIELD_LIMIT:   -1.0
+    #   CARD_TYPE_ON_FIELD_LIMIT: -2.0
+    _slot_limits = dict(declaration_pairs(card, "FIELD_SLOT_LIMIT"))
+    if _slot_limits:
+        for archetype, limit in _slot_limits.items():
+            # 若为TriggerCondition指定了字段限制，据此计算惩罚
+            _has_field_arch_limit = any(
+                get_trigger_condition(full) == TriggerCondition.FIELD_ARCHETYPE_LIMIT
+                for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
+            )
+            if _has_field_arch_limit:
+                penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
+                penalty += (limit - 1) * 0.5  # limit≥1时递增
+                total += penalty
+            else:
+                # 无FIELD_ARCHETYPE_LIMIT效果时，按默认字段限制扣分
+                # 但若实际为NAME_ON_FIELD_LIMIT（自名在场限制），跳过后由下方专用逻辑处理
+                # P??-FIX: 同时检查field_slot_limits的key是否等于卡自身名（NAME限），
+                # 不依赖trigger_condition，因含「才能发动」的卡其触发条件为IGNITION而非NAME_ON_FIELD_LIMIT
+                _is_name_limit = any(
+                    get_trigger_condition(full) == TriggerCondition.NAME_ON_FIELD_LIMIT
+                    for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
+                ) or archetype == card.cname
+                if not _is_name_limit:
+                    penalty = FIELD_STATE_CONSTRAINT_PENALTIES.get('FIELD_ARCHETYPE_LIMIT', -1.5)
+                    penalty += (limit - 1) * 0.5
+                    total += penalty
+        # 检查是否有NAME_ON_FIELD_LIMIT效果
+        _has_name_limit = any(
+            get_trigger_condition(full) == TriggerCondition.NAME_ON_FIELD_LIMIT
+            for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
+        )
+        if _has_name_limit:
+            total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
+        else:
+            # P??-FIX: 无NAME_ON_FIELD_LIMIT效果时，检查field_slot_limits是否含自名（如「才能发动」卡）
+            if _slot_limits and card.cname in _slot_limits:
+                total += FIELD_STATE_CONSTRAINT_PENALTIES.get('NAME_ON_FIELD_LIMIT', -1.0)
+        if any(
+            get_trigger_condition(full) == TriggerCondition.CARD_TYPE_ON_FIELD_LIMIT
+            for _, full, _ in iter_effect_groups_full(card, ROW_MAIN)
+        ):
+            total += FIELD_STATE_CONSTRAINT_PENALTIES.get('CARD_TYPE_ON_FIELD_LIMIT', -2.0)
 
     # P51-ARCH-3: 跨效果约束传播——Effect[i]限制产出→封锁Effect[j]触发
     total -= _cross_effect_constraint_penalty(card)

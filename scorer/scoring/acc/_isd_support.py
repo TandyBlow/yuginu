@@ -1,4 +1,4 @@
-"""_isd_support — ISD 共享支撑：动态精确度修正 / 隐式区域条件 / tribute_ease"""
+"""_isd_small_b — 由 acc.py 拆出"""
 
 
 from database.card_db import TYPE_MONSTER

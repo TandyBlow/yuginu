@@ -32,7 +32,7 @@ def _extract_atoms_e(atoms, text, card, is_negate, condition_text='', _original_
         _qty_m = re.search(r'(\d+)只', text)
         _ss_qty = int(_qty_m.group(1)) if _qty_m else 1
         _normal_ss_scopes = extract_scope(text, card)
-        atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=1.0 * _ss_qty, quantity=_ss_qty, source_locations={'HAND'}, scopes_groups=_normal_ss_scopes))
+        atoms.append(AtomEffect(type='SS_FROM_HAND', base_value=1.0, quantity=_ss_qty, source_locations={'HAND'}, scopes_groups=_normal_ss_scopes))
     if not is_negate and re.search(r'(?:通常召唤外加上|在通常召唤之外|可以进行\d+次通常召唤|可以进行通常召唤(?:最多)?\d+次)', text):
         _extra_ns_scopes = extract_scope(text, card)
         atoms.append(AtomEffect(type='EXTRA_NORMAL_SUMMON', base_value=2.5, quantity=1, scopes_groups=_extra_ns_scopes))

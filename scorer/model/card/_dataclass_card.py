@@ -75,6 +75,12 @@ class Card:
     self_enabling_chain_bonus: float = 0.0
     # P52-ARCH-4: 成本即价值标记（Card级别，区别于CostAtom级别的同名字段）
     cost_as_effect_flag: bool = False
+    # P52-ARCH-4: TI匹配时cost权重（默认0.30，标记后→0.70）
+    cost_ti_weight: float = 0.30
+    # P52-ARCH-4: TI匹配时effect权重（默认0.70，标记后→0.30）
+    effect_ti_weight: float = 0.70
+    # P52-ARCH-4: EFF条件性cost折扣系数（默认1.0无折扣，标记后→0.50）
+    eff_conditional_cost_discount: float = 1.0
     # P23-G6: 间接检索增益（§5.6.2 SEARCH_ACC增强）
     indirect_searchability: float = 0.0
     # P23-G6: COND扣分减轻（§5.6.2 COND修正）

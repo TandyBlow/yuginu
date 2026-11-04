@@ -1,8 +1,11 @@
 """_role_score_extra — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
+from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    material_requirement, declaration_atoms_by_type,
+    Card, TriggerCondition, AtomEffect,
+    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
+    TargetType, TimingWord, material_requirement, declaration_atoms_by_type,
 )
 from database.card_db import TYPE_NORMAL
 
@@ -10,15 +13,17 @@ from database.card_db import TYPE_NORMAL
 from ._constants import _CORE_ROLES, _OTHER_ROLE_SCORES
 from ._role_counts import _count_cards_with_role
 from ._deck_strategy import classify_deck_strategy
+from ._synergy_asymmetry import count_cards_in_D_needing_combo
 from ._cost_ti_score import calculate_cost_ti_score
-from ._iter import iter_others
 
 def _score_generic_material_fodder(card, deck, roles, base):
     # === R20: GenericMaterialFodder（泛用素材件·P37新增·通常怪兽覆盖修复）===
     # §5.5 R20: 核心价值在于无特殊效果但等级/种族/属性适合作为D中其他怪兽的素材
     if "GenericMaterialFodder" in roles:
         material_adaptability = 0.0
-        for M in iter_others(card, deck):
+        for M in deck:
+            if M.cname == card.cname:
+                continue
             mr = material_requirement(M)
             if mr is None:
                 continue
@@ -54,7 +59,9 @@ def _score_generic_material_fodder(card, deck, roles, base):
             dedicated_target_bonus = 0.0
             _ctx_score = {'DISCARD_DRAW': 0.8, 'OBJECT_ONLY': 0.5,
                           'SEARCH_SS': 0.6, 'MATERIAL': 0.4, 'GENERIC': 0.2}
-            for X in iter_others(card, deck):
+            for X in deck:
+                if X.cname == card.cname:
+                    continue
                 for _a in declaration_atoms_by_type(X, 'NORMAL_MONSTER_SUPPORT'):
                     _p = _a.declaration_payload or {}
                     normal_fodder_bonus += _ctx_score.get(_p.get('context'), 0.2)

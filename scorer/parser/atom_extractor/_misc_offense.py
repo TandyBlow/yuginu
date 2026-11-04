@@ -67,15 +67,15 @@ def _extract_misc_offense(atoms: list[AtomEffect], text: str, card,
         re.search(r'(?:通常攻击外|通常攻击之外).{0,30}(?:追加|加上).{0,50}(?:最多).{0,50}(?:数量|数目).{0,30}(?:攻击|次)', text)) and \
        not any(a.type == 'MULTI_ATTACK' for a in atoms):
         if re.search(r'(?:同样|相同).{0,15}(?:数量|数目)', text):
-            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5 * 3.0, quantity=3.0))
+            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5, quantity=3.0))
         elif re.search(r'(?:那个|此|这).{0,5}(?:数量|数目)', text):
-            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5 * 2.0, quantity=2.0))
+            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5, quantity=2.0))
         elif re.search(r'各.{0,10}(?:作|进行).{0,10}\d次.{0,5}攻击', text):
-            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5 * 3.0, quantity=3.0))
+            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5, quantity=3.0))
         elif re.search(r'(?:追加|追加的).{0,60}(?:数量|数目)', text):
-            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5 * 2.0, quantity=2.0))
+            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5, quantity=2.0))
         elif re.search(r'通常攻击外.{0,80}(?:数量|数目)', text):
-            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5 * 3.0, quantity=3.0))
+            atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5, quantity=3.0))
         else:
             atoms.append(AtomEffect(type='MULTI_ATTACK', base_value=1.5))
 

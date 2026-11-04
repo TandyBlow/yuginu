@@ -1,13 +1,13 @@
-"""_cost_ti_bridge — 由 syn.py 拆出(含 3 巨函数手术产物)"""
-
 from model.card import get_trigger_condition, get_trigger_decl
 
+"""_cost_ti_bridge — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
+from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card,
-    CostAtom,
-    DISCARD_SUBTYPE_COST_TYPES,
+    Card, TriggerCondition, AtomEffect,
+    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
+    TargetType, TimingWord, DISCARD_SUBTYPE_COST_TYPES,
 
 )
 

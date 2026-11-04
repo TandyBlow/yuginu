@@ -1,9 +1,27 @@
-"""_isd_util — ISD 公开小工具（spec §补充16 API 面）"""
+"""_isd_small_a — 由 acc.py 拆出"""
 
 
-from typing import List
-from model.card import Card, ROW_MAIN, iter_effect_groups
-from ._isd_calc import _calculate_isd
+from scoring.isd_extensions import demand_driven_accessibility_bonus, tribute_accessibility, tribute_accessibility_by_atk_def, summon_rule_cost_feasibility, summon_rule_cost_ease
+from probability_tables import ZONE_OCCUPANCY_PROBS
+from typing import Dict, List, Optional, Set, Tuple
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups
+from utils import clamp
+import re
+
+def _calculate_dda(card: Card, deck: List[Card]) -> float:
+    """DDA（需求驱动可达性）——P39-7新增维度。
+    衡量D中其他卡对C的需求程度（作为素材、cost、效果目标等）。
+    返回0~10标尺值。
+
+    spec: DDA = min(10, raw_demand / (deck_size/40) × 3)
+    demand_driven_accessibility_bonus 返回原始需求累计值(≈0~6)，
+    此处按框架公式归一化到0~10。
+    """
+    from scoring.isd_extensions import demand_driven_accessibility_bonus
+    raw = demand_driven_accessibility_bonus(card, deck)
+    deck_size = max(len(deck), 40)
+    dda = raw / (deck_size / 40) * 3.0
+    return min(dda, 10.0)
 
 
 def calculate_isd(card: Card, deck: List[Card]) -> float:

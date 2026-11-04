@@ -1,17 +1,18 @@
+from model.card import get_trigger_condition, get_trigger_decl
+
 """_cond_main — 由 acc.py 拆出"""
 
 
-from typing import List
+from typing import Dict, List, Optional, Set, Tuple
 
-from model.card import get_trigger_condition, get_trigger_decl, Card, TriggerCondition, SummonOrigin, ROW_MAIN, iter_effect_groups_full, meta_value
-from probability_tables import ZONE_OCCUPANCY_PROBS
+from model.card import Card, TriggerCondition, SummonOrigin, TriggerSubject, AmplificationConditionType, StapleCard, Lock, ROW_MAIN, iter_effect_groups_full, meta_value
 from utils import clamp
+import re
 from ._cond_table import _calculate_cond_table_penalty
 from ._cond_detect import detect_cross_card_prerequisites
-from ._isd_support import _detect_implicit_zone_condition
+from ._isd_small_b import _detect_implicit_zone_condition, tribute_ease
+from ._isd_small_a import has_self_ss
 from ._isd_calc import _calculate_isd
-from ._lock_self import _calculate_lock_opportunity_cost
-from ._use_restriction import _use_restriction_penalty
 
 def _calculate_conditions(card: Card, deck: List[Card]) -> float:
     """条件约束扣分 — 效果发动所需的场上/墓地/手卡条件
@@ -125,6 +126,11 @@ def _calculate_conditions(card: Card, deck: List[Card]) -> float:
                     target_isd = _calculate_isd(target_card, deck)
                     if target_isd >= 7.0:
                         # B 容易出场 → C 的触发条件更易满足
+                        card.COND_penalty_relief += 0.5  # 减轻 COND 扣分
                         base = min(10.0, base + 0.5)
 
     return clamp(base, 0, 10)
+from ._lock_self import _calculate_lock_opportunity_cost
+from ._search_chain import check_search_chain_feasibility
+from probability_tables import ZONE_OCCUPANCY_PROBS
+from ._use_restriction import _use_restriction_penalty

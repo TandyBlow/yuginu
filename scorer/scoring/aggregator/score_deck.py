@@ -23,12 +23,10 @@ def score_deck(deck: List[Card],
         for od in opponent_decks:
             combined_opp.extend(od)
 
-    # 逐卡评分（DeckContext 每卡组构建一次：检索原子索引 O(N²)→O(N)）
-    from scoring.acc._deck_ctx import DeckContext
-    ctx = DeckContext(deck)
+    # 逐卡评分
     cards_results = []
     for card in deck:
-        result = score_card(card, deck, combined_opp, ctx)
+        result = score_card(card, deck, combined_opp)
         cards_results.append(result)
 
     # 统计

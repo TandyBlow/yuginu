@@ -557,7 +557,7 @@ def score_card(C: Card, deck_D: list[Card], opponent_deck_O: Optional[list[Card]
     综合评分入口。整合：
     - ICP独立计算（无跨卡依赖）
     - ACC依赖D上下文
-    - SYN单遍计算（"定点迭代收敛"从未启用：iterative.py 无调用者，2026-10-02 删除）
+    - SYN通过定点迭代收敛
     - MAT依赖对手卡组O
     - EFF依赖ICP_raw
     

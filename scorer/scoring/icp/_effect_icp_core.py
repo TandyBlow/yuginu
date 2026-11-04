@@ -6,9 +6,8 @@
 """
 
 from model.card import meta_value
-from probability_tables import ATOM_BASE_VALUES, lookup_lp_damage_base
+from probability_tables import ATOM_BASE_VALUES
 
-from ._factors import _marginal_factor_recover
 from ._effect_icp_cond import _condition_factor
 from ._effect_icp_chain import (
     _freq_atom_value, _freq_default, _cost_value, _chain_mult, _timing_word_value,
@@ -51,16 +50,6 @@ def calculate_effect_icp(full, atoms, card, deck=None):
             base = a.base_value
             if base == 0.0 and t in ATOM_BASE_VALUES:
                 base = ATOM_BASE_VALUES[t]
-            # P52-FIX-2 恢复（2026-10-02）：LP_DAMAGE 按 damage_amount 分段计值（icp.md §3.2.2）。
-            # 2026-08-16 链模型重写（3f61ba9）把旧累加器连同此缩放一并下线，提交说明未声明；
-            # 此前档位表 LP_DAMAGE_THRESHOLDS 全库无活消费方，烧血卡一律按旧固定 0.5 计值。
-            # quantity≤1（未捕获数值的变体，如 base=0.8）不缩放，与原实现边界一致。
-            if t == "LP_DAMAGE" and a.quantity > 1:
-                base = lookup_lp_damage_base(a.quantity)
-            elif t.startswith("RECOVER") and a.quantity > 1:
-                # P19-FIX 恢复（2026-10-02）：RECOVER 多张边际递减——base 为单张值，
-                # 乘有效张数（递减后）替代线性 ×quantity；链模型重写随旧累加器一并丢失。
-                base *= _marginal_factor_recover(a.quantity, t)
             if base != 0.0:
                 action_sum += base
     if not has_freq:

@@ -32,18 +32,18 @@ def _extract_misc_field(atoms: list[AtomEffect], text: str, card):
     # COUNTER_PLACE
     if (re.search(r'放置.*?指示物', text) or re.search(r'指示物.*?放置', text)) and not any(a.type == 'COUNTER_PLACE' for a in atoms):
         qty = int(m.group(1)) if (m := re.search(r'(\d+)个', text)) else 1
-        atoms.append(AtomEffect(type='COUNTER_PLACE', base_value=0.3 * qty, quantity=qty))
+        atoms.append(AtomEffect(type='COUNTER_PLACE', base_value=0.3, quantity=qty))
     # COUNTER_REMOVE — 上下文感知（对方/双方→正收益，仅自身→负收益）
     if re.search(r'(?:取除.*?指示物|指示物.*?取除|除去.*?指示物|指示物.*?除去)', text):
         _qty_m = re.search(r'(\d+)个', text)
         qty = int(_qty_m.group(1)) if _qty_m else (3 if '全部' in text else 1)
         _has_opponent = '对方' in text or '对手' in text or '双方' in text or '各自' in text
         _base_val = 0.5 if _has_opponent else -0.3
-        atoms.append(AtomEffect(type='COUNTER_REMOVE', base_value=_base_val * qty, quantity=qty))
+        atoms.append(AtomEffect(type='COUNTER_REMOVE', base_value=_base_val, quantity=qty))
     # DETACH_XYZ_MATERIAL: 超量素材取除（作为效果动作，非cost）
     if re.search(r'超量素材.{0,20}取除', text) and 'DETACH_XYZ_MATERIAL' not in {a.type for a in atoms}:
         if not re.search(r'(?:代替).{0,10}取除', text):
             _m_qty = re.search(r'(?:最多)?(\d+)个(?:超量|XYZ|エクシーズ)素材|(?:超量|XYZ|エクシーズ)素材(?:最多)?(\d+)个', text)
             _qty = int(_m_qty.group(1) or _m_qty.group(2)) if _m_qty else 1
-            atoms.append(AtomEffect(type='DETACH_XYZ_MATERIAL', base_value=1.2 * _qty, quantity=_qty,
+            atoms.append(AtomEffect(type='DETACH_XYZ_MATERIAL', base_value=1.2, quantity=_qty,
                                     data_source_layer='L0_TEXT_EXTRACTABLE'))

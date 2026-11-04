@@ -31,20 +31,3 @@ decks/
 dist/
 card_review_outputs/
 review_outputs/
-
-# --- script_model（V2 管线，2026-10-18）---
-# venv 与可再生的清点缓存不入库；产物目录反排除（全局 docs/ 规则勿动）
-.venv-scriptmodel/
-script_model/_out/
-!script_model/docs/
-!script_model/docs/convert/hpc/*.out
-
-# --- ③回归闸门卡组反排除（score_regression.py/scorer/tests 依赖，2026-10-22）---
-# 仅闸门三件入库；其余 ydk 实验卡组维持 *.ydk/decks/ 不入库
-!best_deck.ydk
-!decks/
-!decks/他妈西.ydk
-!decks/_regression_coverage.ydk
-
-# --- HPC 作业脚本含凭据，永不入库 ---
-slurm_*.sh

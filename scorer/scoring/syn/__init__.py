@@ -35,7 +35,9 @@ from ._role_score_tribute import _score_tribute_fodder
 
 from ._trait_core import _calc_trait_synergy, _extract_delta_level, _trait_overlap_core
 
-from ._trait_bonus import _trait_apply_scarcity_bonus
+from ._trait_bonus import _trait_archetype_synergy_bonus, _trait_apply_scarcity_bonus, _trait_apply_ability_tag_penalty
+
+from ._trait_penalty import _trait_apply_field_cycle_penalty, _trait_apply_lone_attacker_discount
 
 from ._trait_reference import _trait_named_reference_synergy, _populate_reference_graph_edges
 

@@ -1,8 +1,11 @@
 """_cost_ti_locations — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
+from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    TargetType, DISCARD_SUBTYPE_COST_TYPES,
+    Card, TriggerCondition, AtomEffect,
+    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
+    TargetType, TimingWord, DISCARD_SUBTYPE_COST_TYPES,
 )
 
 

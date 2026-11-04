@@ -13,10 +13,6 @@ WEIGHTS_WITHOUT_OPPONENT = [0.235, 0.294, 0.353, 0, 0.118]
 
 ICP_SCALE_FACTOR = 1.0
 
-# ICP 未缩放 raw 值的下限:ACC 低价值折扣路径消费(scoring/acc/_isd_calc、eff._calculate_icp_raw)。
-# score_card 传入 EFF 的 raw 无此下限——两条路径语义不同,勿在此"统一"。
-ICP_RAW_FLOOR = 0.5
-
 # §9.6: 同名卡1回合1次 expected uses — 已迁至 utils.py
 from utils import expected_uses_per_turn, resolve_unknown_atk  # noqa: F401 — 后向兼容
 

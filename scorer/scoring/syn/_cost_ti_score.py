@@ -1,14 +1,13 @@
-"""_cost_ti_score — 由 syn.py 拆出(含 3 巨函数手术产物)"""
-
 from model.card import get_trigger_condition
 
+"""_cost_ti_score — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from typing import List
+from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, ROW_MAIN,
-    CostEvent,
-    iter_effect_groups_full, meta_value,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
+    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
+    TargetType, TimingWord, iter_effect_groups_full, meta_value,
 
 )
 

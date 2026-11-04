@@ -32,10 +32,6 @@
 - [补充 6：自肃体系完整扣分表 (§4.3) (SCATTER)](#补充-6自肃体系完整扣分表-43-scatter)
 - [补充 16：ISD计算子函数 (GAP)](#补充-16isd计算子函数-gap)
 
-> 2026-10-22 acc 批入库说明（以 scorer 代码为准）：主卡组 ISD 修正按 _isd_rules.ISD_RULES 表序执行，魔法/陷阱规则见 _isd_nm_rules.py，DDA 独立在 _dda.py；旧 _isd_small_a/_isd_small_b 引用统一改为现有模块。额外怪兽 ISD 返回值截到 [1, 10]；低价值折扣直接使用 ICP 的 icp_to_raw(calculate_icp(...)) 并应用 ICP_RAW_FLOOR，不再反向导入 EFF。
->
-> score_deck 每副卡组创建 DeckContext，经 score_card(..., ctx) 透传给 ACC；旧调用省略 ctx 时仍可运行。上下文预计算检索原子的作用范围与同名卡计数；SEARCH 不再读写 indirect_searchability，COND 不再累加 COND_penalty_relief，跨卡前提满足时仍直接给当次 COND 加 0.5。
-
 ## 四、D₂：可出性（Accessibility, ACC）
 
 **cost 供不起 → EFF 效果归零（2026-08-14 修订，推翻 08-12「availability 进 ACC」）**：

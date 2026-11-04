@@ -1,19 +1,18 @@
-"""_roles_material — 由 syn.py 拆出(含 3 巨函数手术产物)"""
-
 from model.card import get_trigger_condition
 
+"""_roles_material — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from database.card_db import TYPE_TRAP
+from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    TriggerCondition, ROW_MAIN,
-    all_atoms, iter_effect_groups_full,
+    Card, TriggerCondition, AtomEffect, ROW_MAIN,
+    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
+    TargetType, TimingWord, all_atoms, iter_effect_groups, iter_effect_groups_full,
     meta_value,
 
 )
 from database.card_db import TYPE_COUNTER, TYPE_FUSION, TYPE_LINK
-
-from ._iter import iter_other_groups_full
 
 
 def _classify_material_roles(card, deck, roles):
@@ -119,8 +118,9 @@ def _classify_material_roles(card, deck, roles):
     if has_sacrifice_cost and icp_raw < 1.0:
         # D中≥2张卡可被cost事件触发
         cost_events = {"ON_SENT_TO_GY", "ON_DESTROYED", "ON_TRIBUTED", "ON_BANISHED"}
-        triggerable_count = sum(1 for _, _, o_full, _ in iter_other_groups_full(card, deck)
-                                if get_trigger_condition(o_full).name in cost_events)
+        triggerable_count = sum(1 for other in deck if other.cname != card.cname
+                               for _, o_full, _ in iter_effect_groups_full(other, ROW_MAIN)
+                               if get_trigger_condition(o_full).name in cost_events)
         if triggerable_count >= 2:
             roles.append("SacrificeOutlet")
     
