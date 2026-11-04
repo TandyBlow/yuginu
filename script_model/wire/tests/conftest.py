@@ -11,8 +11,13 @@ Here they are skipped with an explicit reason instead. When the artefacts are
 present nothing is skipped: the acceptance matrix in
 `script_model/docs/wire/closure-pilot-delivery.md` §五 stays the only way to
 claim the pilot is verified.
+
+「存在」按可用性判：`v2.sqlite3` 必须是带 `v2_script` 表的 sqlite。此前只判
+`.exists()`，任何一次跑到依赖真库的用例都会留下 0 字节空库，之后本应 skip 的
+用例全翻成 failed（实测 9 failed），使干净 checkout 的绿灯不可重现。
 """
 import pathlib
+import sqlite3
 
 import pytest
 
@@ -45,13 +50,39 @@ GATED = {
 }
 
 
+def _db_usable(path):
+    """库文件存在且是带 v2_script 表的 sqlite（0 字节/半成品不算，见 gh 污染）。
+
+    之前只判 .exists()：任何一次跑到依赖 _DB 的用例都会留下 0 字节空库，
+    之后所有本应 skip 的用例翻成 failed，使「干净 checkout 绿灯」不可重现。
+    只读打开，不在本机造出文件。
+    """
+    if not path.exists():
+        return False
+    try:
+        conn = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
+    except sqlite3.Error:
+        return False
+    try:
+        conn.execute('select 1 from v2_script limit 1').fetchall()
+        return True
+    except sqlite3.Error:
+        return False
+    finally:
+        conn.close()
+
+
+def _present(path):
+    return _db_usable(path) if path == DB else path.exists()
+
+
 def pytest_collection_modifyitems(config, items):
     for item in items:
         module = pathlib.Path(str(item.fspath)).name
         gate = GATED.get(module)
         if gate is None:
             continue
-        missing = [str(p.relative_to(ROOT)) for p in gate[0] if not p.exists()]
+        missing = [str(p.relative_to(ROOT)) for p in gate[0] if not _present(p)]
         if not missing:
             continue
         item.add_marker(pytest.mark.skip(
