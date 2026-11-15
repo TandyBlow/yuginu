@@ -143,5 +143,15 @@ def header_count(src):
 
 
 def read_zip_lua(path):
-    with zipfile.ZipFile(ZIP) as z:
-        return z.read(path).decode('utf-8')
+    """读冻结 zip 中的一份 Lua 源（进程内缓存 zip 索引）。
+
+    逐卡重新打开 zip 会把中央目录（1.3 万条）重扫一遍——全池因此多读十几 GB。
+    只读句柄在进程内复用，返回字节不变。
+    """
+    global _zip
+    if _zip is None:
+        _zip = zipfile.ZipFile(ZIP)
+    return _zip.read(path).decode('utf-8')
+
+
+_zip = None
