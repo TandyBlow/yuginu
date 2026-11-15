@@ -1,0 +1,113 @@
+{
+ "by_family": {
+  "O-ACTION": {
+   "claimed": 418,
+   "total": 10394,
+   "unclaimed": 9976
+  },
+  "O-CONDITION": {
+   "claimed": 12296,
+   "total": 12929,
+   "unclaimed": 633
+  },
+  "O-COST": {
+   "claimed": 4491,
+   "total": 5207,
+   "unclaimed": 716
+  },
+  "O-DECL-ATTR": {
+   "claimed": 226643,
+   "total": 232674,
+   "unclaimed": 6031
+  },
+  "O-DEP": {
+   "claimed": 342338,
+   "total": 577002,
+   "unclaimed": 234664
+  },
+  "O-DURATION": {
+   "claimed": 8125,
+   "total": 8280,
+   "unclaimed": 155
+  },
+  "O-FIDELITY": {
+   "claimed": 0,
+   "total": 13224,
+   "unclaimed": 13224
+  },
+  "O-IDENT": {
+   "claimed": 315551,
+   "total": 470709,
+   "unclaimed": 155158
+  },
+  "O-LIMIT": {
+   "claimed": 11726,
+   "total": 11727,
+   "unclaimed": 1
+  },
+  "O-OPERATION": {
+   "claimed": 27858,
+   "total": 30924,
+   "unclaimed": 3066
+  },
+  "O-REG": {
+   "claimed": 57953,
+   "total": 77270,
+   "unclaimed": 19317
+  },
+  "O-REPR-STRUCT": {
+   "claimed": 1143778,
+   "total": 1143778,
+   "unclaimed": 0
+  },
+  "O-TARGET": {
+   "claimed": 19158,
+   "total": 19660,
+   "unclaimed": 502
+  },
+  "O-TRIGGER": {
+   "claimed": 695,
+   "total": 33580,
+   "unclaimed": 32885
+  },
+  "O-UNCLASSIFIED-GAP": {
+   "claimed": 0,
+   "total": 72,
+   "unclaimed": 72
+  }
+ },
+ "claimed": 2171030,
+ "fidelity_accepted": 5483,
+ "fidelity_tally": {
+  "body_diff": 1,
+  "body_diff_numeric_only": 4504,
+  "layout_local": 1965,
+  "layout_other": 473,
+  "ok": 5483,
+  "v2_unsupported:expr:FuncLit": 23,
+  "v2_unsupported:stmt:BreakStep": 2,
+  "v2_unsupported:stmt:ForNumStep": 144,
+  "v2_unsupported:stmt:LabelStep": 20,
+  "v2_unsupported:stmt:LocalFuncDef": 2,
+  "v2_unsupported:stmt:RepeatStep": 7,
+  "v2_unsupported:stmt:WhileStep": 600
+ },
+ "fully_claimable": 29,
+ "fully_claimable_sample": [
+  "script/c11125718.lua",
+  "script/c12472242.lua",
+  "script/c16229315.lua",
+  "script/c18325492.lua",
+  "script/c18724123.lua"
+ ],
+ "fully_claimable_sha256": "19125a9e67e9f1eb1c61138d0e813fad05beb46e00fea2fd9b859474a5ce4a7c",
+ "inputs": {
+  "preview_rows": 13224,
+  "preview_sha256": "0133ca6cf7db2a48a770c046647c26e49b0d1afdbc91a4f075f1c9be38772bbb"
+ },
+ "instances_total": 2647430,
+ "schema": "pool-coverage-v1",
+ "scripts": 13224,
+ "structurally_claimable": 29,
+ "unclaimed": 476400
+}
