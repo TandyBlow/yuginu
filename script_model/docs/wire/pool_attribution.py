@@ -19,12 +19,14 @@ import json
 import pathlib
 import sys
 
-from script_model.wire import (closure_actions, closure_attr, closure_deps,
+from script_model.wire import (closure_actions, closure_attr,
+                               closure_attr_detail, closure_deps,
                                closure_handler_bind, closure_identity,
                                closure_inputs, closure_pool, closure_rules,
                                closure_run, closure_v2)
 
 SAMPLES = 3
+DETAILS = 40
 
 
 def _card(path, rows, rules, versions):
@@ -47,6 +49,20 @@ def _card(path, rows, rules, versions):
     return unclaimed
 
 
+def _detail(detail, family):
+    out = {}
+    for (fam, cause), counter in sorted(detail.items()):
+        if fam != family:
+            continue
+        top = counter.most_common(DETAILS)
+        row = dict(top)
+        rest = sum(counter.values()) - sum(row.values())
+        if rest:
+            row['<other>'] = rest
+        out[cause] = row
+    return out
+
+
 def build(ledger_counts, progress=1000):
     rules = closure_rules.Rules(closure_inputs.load_contract())
     versions = closure_pool.versions_of(rules)
@@ -59,12 +75,17 @@ def build(ledger_counts, progress=1000):
         e['domain'] for e in rules.primitives.get('lib_domain_functions', [])
         if e.get('domain')}
     tally, samples, seen = {}, {}, collections.Counter()
+    detail = {}
     for path, rows in closure_pool._ledger_groups():
         closure_v2._cache.clear()
         seen['cards'] += 1
-        for _row, inst, cause in _card(path, rows, rules, versions):
+        index = {(row['path'], row['ptr']): row for row in rows}
+        for row, inst, cause in _card(path, rows, rules, versions):
             family = tally.setdefault(inst['obligation'], {})
             family[cause] = family.get(cause, 0) + 1
+            bucket = detail.setdefault((inst['obligation'], cause),
+                                       collections.Counter())
+            bucket[closure_attr_detail.detail(row, inst, index, cause)] += 1
             key = inst['id']
             bucket = samples.setdefault(inst['obligation'], {}).setdefault(
                 cause, [])
@@ -72,7 +93,7 @@ def build(ledger_counts, progress=1000):
                 bucket.append(key)
         if seen['cards'] % progress == 0:
             print(f"progress {seen['cards']} cards", flush=True)
-    return tally, samples, seen, versions
+    return tally, samples, detail, seen, versions
 
 
 def check(tally, ledger_counts):
@@ -102,7 +123,8 @@ def main(argv=None):
     preview = json.loads(pathlib.Path(args.preview).read_text('utf-8'))
     ledger_counts = {family: row['unclaimed']
                      for family, row in preview['by_family'].items()}
-    tally, samples, seen, versions = build(ledger_counts, args.progress)
+    tally, samples, detail, seen, versions = build(ledger_counts,
+                                                   args.progress)
     failures = check(tally, ledger_counts)
     payload = {'schema': 'pool-attribution-v1',
                'status': 'diagnostic-hypothesis-labels',
@@ -110,6 +132,7 @@ def main(argv=None):
                'cards': seen['cards'],
                'by_family': {family: {'total': sum(counts.values()),
                                       'causes': dict(sorted(counts.items())),
+                                      'detail': _detail(detail, family),
                                       'samples': samples[family]}
                              for family, counts in sorted(tally.items())},
                'failures': failures}

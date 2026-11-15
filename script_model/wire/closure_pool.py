@@ -97,7 +97,8 @@ def versions_of(rules):
             'roster_sha256': closure_run._roster_sha()}
 
 
-def preview(out_dir, wanted=None, detail=False, progress=1000):
+def setup():
+    """装载冻结合同并绑定各构造器的只读上下文（分派前置条件）。"""
     rules = closure_rules.Rules(closure_inputs.load_contract())
     versions = versions_of(rules)
     closure_deps.bind(rules)
@@ -108,6 +109,11 @@ def preview(out_dir, wanted=None, detail=False, progress=1000):
     closure_identity.LIB_DOMAINS = {
         e['domain'] for e in rules.primitives.get('lib_domain_functions', [])
         if e.get('domain')}
+    return rules, versions
+
+
+def preview(out_dir, wanted=None, detail=False, progress=1000):
+    rules, versions = setup()
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     card_rows, family = [], {}
