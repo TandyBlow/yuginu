@@ -15,6 +15,7 @@
 | 冻结总账 | `node_ledger.jsonl`，1,212,575 行、13,224 路径；实例状态：`gap` 2,647,358 / `unproven` 72 / `translated` 20,161 / `not_applicable` 27,016 | `[本轮实测]` 流式统计 |
 | 开放实例总量 | **2,647,430** = gap 2,647,358 + unproven 72 | `[本轮实测]` 与 backlog 合计逐项相等 |
 | 17 组缺口 | `backlog.json`：17 项、合计 2,647,430 位点、13,224 去重卡 | `[本轮实测]` 见下表 |
+| 合同外方法面 | 167 个方法 / 4,981 张卡（13,221 卡口径，不含 3 库）；逐方法卡数与前 10 名已冻结 | `[本轮实测]` `contract-gap-v1.json` + `verify_contract_gap.py` |
 | 总账路径可解析 | 声明目录 `_out/completeness_fix_f40264b/node_ledger.jsonl` 已不在工作树；按该目录 `artifact_manifest.json` 的 SHA `83c250…` 在 `_out/completeness_final/` 找到逐字节相同副本 | `[本轮实测]` 本轮修复见 §五 |
 
 17 组缺口位点（`[本轮实测]`，与上表 open 合计一致）：
@@ -50,14 +51,14 @@
 
 | # | 目标要求 | 仓库入口 | 现状 | 证据 |
 |---|---|---|---|---|
-| R1 | 全集固定、缺口不能消失 | `wire/closure_inputs.py`（`LEDGER`/`resolve_ledger`）、`wire/closure_runmeta.py`（`BUILD_ZIP_HASH`）、`_out/completeness_final/node_ledger.jsonl`、`backlog.json` | 输入身份可解析、总账可读、分母不删 | `[本轮实测]` §一；`8d35e54` |
+| R1 | 全集固定、缺口不能消失 | `wire/closure_inputs.py`（`LEDGER`/`resolve_ledger`）、`wire/closure_runmeta.py`（`BUILD_ZIP_HASH`）、`_out/completeness_final/node_ledger.jsonl`、`backlog.json` | 输入身份可解析、总账可读、分母不删 | `[本轮实测]` §一；`8d35e54`；合同外方法面另有 `verify_contract_gap.py` |
 | R2 | 17 组缺口逐项留账 | `backlog.json`、`closure_contract/field_contract.json`（enum15）、`docs/wire/verify_closure_rows.py` | 账在；**全池逐实例闭合器只覆盖试点 12 个脚本（342/2,647,430）** | `[本轮实测]` backlog 合计；试点产物 SHA |
 | R3 | 动态内容保留完整表达式 | `convert/`（V2 构造）、`v2.sqlite3`、`wire/closure_fidelity_v2.py`（V2→规范形）、`wire/closure_fidelity_parse.py`（Lua→规范形） | 表达式层可达；**数值字面量原拼写丢失、子集外语句无规范化映射** | `[本轮实测]` §1.1 |
 | R4 | 裁定先于批量实施 | 本文件 §五；`second-impl-design-draft-v1.md` v148、`numeric-canonical-spec-draft-v1.md` v1、`expr-contract-expansion-draft-v1.md` | 未决裁定见 §五；既有已通过范围按 §三继承 | 本文件 |
 | R5a | 机器侧证据（形状/键集/双向覆盖/双跑/负控制） | `docs/wire/verify_closure_{contract,rows,replay,independent,fidelity,determinism,source_review}.py` | 试点范围内全绿且本轮复跑一致；**全池未跑** | `[本轮实测]` 五件核验器 exit 0 |
 | R5b | 内容侧独立重算 | `docs/wire/verify_closure_independent.py`（试点 12 脚本）、`second-impl-design-draft-v1.md` | 试点有独立重算；**全池第二实现未实现、设计未验收** | `[沿用]` 设计状态表「实施未执行/无授权」 |
 | R5c | 分层人工抽审 ≥1%（26,475 条） | `docs/wire/closure-pilot-source-review30.json`（30 键） | 试点 30 键；**全池抽样未开始** | `[本轮实测]` 文件存在与核验器 |
-| R6 | 逐脚本可查看（原文/翻译/位置/依赖/核验/缺口） | `v2.sqlite3`、`docs/wire/export_v8/atoms.jsonl`、`_out/closure_pilot_p1/` | 原料齐；**没有逐脚本汇成一处的查看交付** | `[本轮实测]` 目录盘点 |
+| R6 | 逐脚本可查看（原文/翻译/位置/依赖/核验/缺口） | `wire/card_view.py` + `wire/card_render.py`（本轮新增）；原料 `v2.sqlite3`、总账、`_out/closure_pilot_p1/` | **查看件已实现**（单脚本一件 Markdown：原文/翻译/效果属性/义务账/依赖/保真/剩余缺口）；**全池 13,224 件尚未成批生成** | `[本轮实测]` 测试 10 passed；样例 `script/c11125718.lua` |
 
 ## 三、批准范围对照（历史约束 vs 本次授权）
 
@@ -117,6 +118,11 @@
 | `8d35e54` | 总账按声明 manifest SHA 解析（声明目录缺件、镜像逐字节相同才接受） | 流程可跑；试点三件 SHA 逐字节复现；五件核验器 exit 0 |
 | `138a054` | `;` 空语句不再算语句（此前伪造 `noop` 把语句表错位） | 全池实测：保真通过 5,482→5,483；真实结构差异仅剩 1 卡；试点 SHA 不变 |
 | `64d6a7b` | closeout 两项加固：构造/折叠故障整文件逐字节比较；run 计数对冻结合同字面 pin 与 roster counts 行双核 | 故障双跑整文件一致；pin 漂移用例按预期报错；闭包子集 49+8 测试通过 |
+| `4b85f9d` | 首轮执行状态表（本文件） | 数字均为本轮实测 |
+| `503ef1f` | G-dynamic/G-review 全量清单 + 独立核验器 + 校准说明 | 清单核验 exit 0；篡改计数即 exit 1；两次生成逐字节相同 |
+| `5b216de` | 全池认领预览驱动器（测量，不是闭合交付） | 8 张试点卡认领数 = 试点记录数 − 1（O-FIDELITY 另计）；500 卡样本 104,731 位点/86,146 认领 |
+| `0092a8b` | 逐脚本查看件（Markdown：原文/翻译/效果/义务/依赖/保真/缺口） | 10 项测试通过，含缩进与源行号锚点 |
+| `5e23eda` | 合同外方法面独立核验器 + 冻结清单 | 167 方法/4,981 卡复现探测批数字；篡改即 exit 1 |
 
 ## 七、下一步（不需要裁定即可推进）
 
