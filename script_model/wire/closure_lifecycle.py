@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """closure_lifecycle — O-REG 生命周期记录（V2 调用行取证，反自引）。"""
-from . import closure_v2
+from . import closure_scope, closure_v2
 from .closure_rules import SET_ROLE
 
 DECL_METHODS = {m for m, r in SET_ROLE.items()
@@ -30,7 +30,8 @@ def _effect_var(row, node):
 
 def _record(row, rows, var, ledger_ptr):
     fn = row['function']
-    creation = closure_v2.creation_ptr(row['path'], fn, var) if var else None
+    creation = (closure_v2.creation_ptr(row['path'], fn, var) or
+                closure_scope.creation_ptr_unique(row['path'], fn, var))         if var else None
     assembly, registration = [], {'call_ptr': None, 'receiver_kind': None,
                                   'arg_ptr': None}
     for (path, ptr), other in rows.items():
@@ -60,14 +61,27 @@ def _record(row, rows, var, ledger_ptr):
                                if ledger_ptr else [])}
 
 
-def _fn_of_creation(path, creation, rows):
+def _fn_of_creation(path, creation, rows, span=None):
+    """创建点所属函数：有 span 时按 span 精确匹配（同形创建点不串行）。
+
+    多张卡把 `local e1..e7=Effect.CreateEffect(c)` 写成完全相同的表达式，
+    只比节点会把无 scope 的 /effects/N 行认到错的函数；span（源行/节点号）
+    把歧义消掉。
+    """
+    fallback = None
     for (path2, ptr), other in rows.items():
         if path2 != path or (other.get('callee') or {}).get('method') \
                 != 'CreateEffect':
             continue
-        if closure_v2.try_node(path, ptr) == creation:
-            return other.get('function')
-    return None
+        if closure_v2.try_node(path, ptr) != creation:
+            continue
+        if span is not None:
+            if other.get('span') == span:
+                return other.get('function')
+            continue
+        if fallback is None:
+            fallback = other.get('function')
+    return fallback
 
 
 def build(row, rows, versions):
@@ -83,7 +97,8 @@ def build(row, rows, versions):
                        ['functions'] if name.endswith('.' + scope)
                        or name == scope), None)
         else:
-            fn = _fn_of_creation(row['path'], node.get('creation'), rows)
+            fn = _fn_of_creation(row['path'], node.get('creation'), rows,
+                                 node.get('span'))
         row = dict(row)
         row['function'] = fn
     else:

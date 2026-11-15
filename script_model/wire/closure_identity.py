@@ -7,7 +7,7 @@ IR-PARAM-SELF 须给出首参调用点或 initial 语境（fn role/def+RegisterE
 IR-LOCAL-QUERY 须给出绑定赋值点且方法返回角色为 Group，
 IR-LIB-NS/TABLE 须给出定义点。
 """
-from . import closure_v2
+from . import closure_scope, closure_v2
 
 ROLE_PARAM_KINDS = {'e': 'Effect', 'tp': 'Player', 'eg': 'Group',
                     'ep': 'Event', 'ev': 'Event', 're': 'Effect',
@@ -123,7 +123,7 @@ def prove(row):
             return _pack('IR-PARAM-SELF', 'Card', chain=chain[:4])
         return _pack('IR-ALIAS', 'Param',
                      chain=[_def_ptr(fn), row['ptr']])
-    created = closure_v2.creation_ptr(row['path'], fn, receiver)
+    created = closure_v2.creation_ptr(row['path'], fn, receiver) or         closure_scope.creation_ptr(row['path'], row['ptr'], receiver)
     if created:
         return _pack('IR-LOCAL-CREATE', 'Effect', chain=[created,
                                                               row['ptr']])
