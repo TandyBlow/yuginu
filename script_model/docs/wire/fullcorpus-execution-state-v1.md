@@ -33,19 +33,21 @@
 
 ### 1.1 保真（O-FIDELITY）全池现状——本轮新测，替换旧口径
 
-冻结保真检查器 `closure_fidelity_v2.report` 对全池 13,224 脚本逐卡判定（`[本轮实测]`）：
+冻结保真检查器对全池逐脚本判定（`[本轮实测]`，证据=`fidelity-surface-v1.json` + `verify_fidelity_surface.py`）：
 
 | 结果 | 卡数 | 说明 |
 |---|---|---|
-| 通过 | **5,483** | 冻结口径下可闭合 O-FIDELITY |
+| 通过 | **5,482** | 冻结口径下可闭合 O-FIDELITY（另有公共库 `constant.lua` 通过） |
 | 仅数值字面量写法不同 | **4,504** | 源写 `0xff0000`、V2 记 `16711680`；两侧按数值相等后即通过 |
 | 真实结构差异 | **1** | `script/c15033525.lua`：源 `(TYPE_MONSTER)` 的括号在 V2 丢失 |
 | 顶层 `local` 语句 | **1,965** | 冻结扫描器 strict 模式只接受顶层 `function` 定义；V2 侧 `top_body` 已建模 |
 | 顶层其它语句 | **473** | 同上（顶层赋值等） |
-| 子集外语句/表达式 | **798** | WhileStep 600、ForNumStep 144、FuncLit 23、LabelStep 20、RepeatStep 7、LocalFuncDef 2、BreakStep 2 |
-| 合计 | 13,224 | 即冻结口径下 7,741 卡当前不可闭合 O-FIDELITY |
+| 子集外语句/表达式 | **796** | WhileStep 600、ForNumStep 143、FuncLit 22、LabelStep 20、RepeatStep 7、LocalFuncDef 2、BreakStep 2 |
+| 合计 | 13,221 | 即冻结口径下 **7,739 卡**当前不可闭合 O-FIDELITY |
 
-对既有「780 卡」说法的核对（`[本轮实测]`）：按探测报告自己的口径（V2 含 WhileStep/RepeatStep/GotoStep/BreakStep 节点 与 Lua 词法含 while/repeat/goto/break），复现为 **780 卡**，两种口径逐卡相同；另有 2 个公共库命中。**该 780 只是「含循环/跳转构造」的一个面，不等于保真拒收全貌**（上表 7,741 才是当前冻结检查器的拒收集合，其中 798 卡的首个拒因是这些构造）。
+公共库同口径：`constant.lua` 通过；`procedure.lua` 因 ForNumStep 拒收；`utility.lua` 因表达式层 FuncLit 拒收（2 库计入 7,741 个脚本级拒收）。
+
+对既有「780 卡」说法的核对（`[本轮实测]`）：按探测报告自己的口径（V2 含 WhileStep/RepeatStep/GotoStep/BreakStep 节点 与 Lua 词法含 while/repeat/goto/break），复现为 **780 卡**，两种口径逐卡相同；另有 2 个公共库命中。**该 780 只是「含循环/跳转构造」的一个面，不等于保真拒收全貌**（上表 7,739 卡才是当前冻结检查器的卡级拒收集合，其中 796 卡的首个拒因是这些构造）。
 
 ## 二、验收要求 → 仓库入口 → 现状 → 证据
 
@@ -53,7 +55,7 @@
 |---|---|---|---|---|
 | R1 | 全集固定、缺口不能消失 | `wire/closure_inputs.py`（`LEDGER`/`resolve_ledger`）、`wire/closure_runmeta.py`（`BUILD_ZIP_HASH`）、`_out/completeness_final/node_ledger.jsonl`、`backlog.json` | 输入身份可解析、总账可读、分母不删 | `[本轮实测]` §一；`8d35e54`；合同外方法面另有 `verify_contract_gap.py` |
 | R2 | 17 组缺口逐项留账 | `backlog.json`、`closure_contract/field_contract.json`（enum15）、`docs/wire/verify_closure_rows.py` | 账在；**全池逐实例闭合器只覆盖试点 12 个脚本（342/2,647,430）** | `[本轮实测]` backlog 合计；试点产物 SHA |
-| R3 | 动态内容保留完整表达式 | `convert/`（V2 构造）、`v2.sqlite3`、`wire/closure_fidelity_v2.py`（V2→规范形）、`wire/closure_fidelity_parse.py`（Lua→规范形） | 表达式层可达；**数值字面量原拼写丢失、子集外语句无规范化映射** | `[本轮实测]` §1.1 |
+| R3 | 动态内容保留完整表达式 | `convert/`（V2 构造）、`v2.sqlite3`、`wire/closure_fidelity_v2.py`（V2→规范形）、`wire/closure_fidelity_parse.py`（Lua→规范形） | 表达式层可达；**数值字面量原拼写丢失、子集外语句无规范化映射** | `[本轮实测]` §1.1 + `verify_fidelity_surface.py` |
 | R4 | 裁定先于批量实施 | 本文件 §五；`second-impl-design-draft-v1.md` v148、`numeric-canonical-spec-draft-v1.md` v1、`expr-contract-expansion-draft-v1.md` | 未决裁定见 §五；既有已通过范围按 §三继承 | 本文件 |
 | R5a | 机器侧证据（形状/键集/双向覆盖/双跑/负控制） | `docs/wire/verify_closure_{contract,rows,replay,independent,fidelity,determinism,source_review}.py` | 试点范围内全绿且本轮复跑一致；**全池未跑** | `[本轮实测]` 五件核验器 exit 0 |
 | R5b | 内容侧独立重算 | `docs/wire/verify_closure_independent.py`（试点 12 脚本）、`second-impl-design-draft-v1.md` | 试点有独立重算；**全池第二实现未实现、设计未验收** | `[沿用]` 设计状态表「实施未执行/无授权」 |
@@ -123,6 +125,7 @@
 | `5b216de` | 全池认领预览驱动器（测量，不是闭合交付） | 8 张试点卡认领数 = 试点记录数 − 1（O-FIDELITY 另计）；500 卡样本 104,731 位点/86,146 认领 |
 | `0092a8b` | 逐脚本查看件（Markdown：原文/翻译/效果/义务/依赖/保真/缺口） | 10 项测试通过，含缩进与源行号锚点 |
 | `5e23eda` | 合同外方法面独立核验器 + 冻结清单 | 167 方法/4,981 卡复现探测批数字；篡改即 exit 1 |
+| `（本次）` | 保真面全池独立核验器 + 冻结清单 `fidelity-surface-v1.json` | 13,224 脚本逐脚本重算，13 类计数与逐类卡片集合摘要冻结；两次重跑逐字节相同 |
 
 ## 七、下一步（不需要裁定即可推进）
 
