@@ -16,6 +16,7 @@ DOCS_PATH = pathlib.Path(__file__).resolve().parents[2] / 'docs/wire'
 sys.path.insert(0, str(DOCS_PATH))
 
 import verify_closure_contract as contract  # noqa: E402
+import verify_closure_contract_run as run_pins  # noqa: E402
 
 
 class FailureContractTests(unittest.TestCase):
@@ -76,6 +77,8 @@ class FailureContractTests(unittest.TestCase):
         with patch('script_model.wire.closure_structure.build',
                    self._fault_build_for('script/c64342551.lua')):
             self.assertEqual(run(str(WORK)), 1)
+        construct_records = (WORK / 'closure_records.jsonl').read_bytes()
+        construct_cards = (WORK / 'closure_cards.jsonl').read_bytes()
         construct = _jsonl(WORK / 'closure_records.jsonl')
         construct_card = next(
             c for c in _jsonl(WORK / 'closure_cards.jsonl')
@@ -99,7 +102,32 @@ class FailureContractTests(unittest.TestCase):
         self.assertEqual([json.dumps(r, sort_keys=True) for r in construct],
                          [json.dumps(r, sort_keys=True) for r in folded])
         self.assertEqual(construct_card, folded_card)
+        # 复核实测两份产物整文件逐字节相同：直接固定整文件比较，不只比坏卡行
+        self.assertEqual(construct_records,
+                         (WORK / 'closure_records.jsonl').read_bytes())
+        self.assertEqual(construct_cards,
+                         (WORK / 'closure_cards.jsonl').read_bytes())
         self.assertEqual(contract.validate(WORK), ['unclaimed_nonzero:27'])
+
+
+class CountPinTests(unittest.TestCase):
+    """冻结分母字面 pin：重算值必须同时等于合同字面与 roster counts 行。"""
+
+    WANT = {'root_cards': 8, 'root_total': 272, 'root_open': 267,
+            'root_base': 5, 'domain_keys': 75}
+
+    def test_valid_counts_pass(self):
+        self.assertEqual(run_pins.pin_crosscheck(dict(self.WANT)), [])
+
+    def test_contract_pin_detects_total_drift(self):
+        want = dict(self.WANT, root_total=273)
+        self.assertEqual(run_pins.pin_crosscheck(want),
+                         ['count_pin:root_total', 'count_pin:R_total'])
+
+    def test_contract_pin_detects_universe_drift(self):
+        want = dict(self.WANT, domain_keys=76)
+        self.assertEqual(run_pins.pin_crosscheck(want),
+                         ['count_pin:domain_keys', 'count_pin:universe_open'])
 
 
 if __name__ == '__main__':
