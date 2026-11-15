@@ -50,6 +50,23 @@ class FidelityStructureTests(unittest.TestCase):
                 self.assertIsNotNone(report(read_zip_lua(path), doc(path),
                                             names))
 
+    def test_empty_statement_is_not_a_statement(self):
+        """`;` 是空语句：不产出 noop 伪语句，含 `;` 的真实卡保真通过。"""
+        from script_model.wire.closure_fidelity import (parse_definition,
+                                                       script_layout)
+        from script_model.wire.closure_fidelity_statements import Parser
+        from script_model.wire.closure_fidelity_tokens import tokenize
+        body = Parser(list(tokenize('function f()\r\n\tg()\r\n\t;\r\nend'))) \
+            .chunk()
+        self.assertEqual(body[0][4],
+                         [['callstmt', ['call', ['name', 'g'], []]]])
+        path = 'script/c21070956.lua'
+        names = sorted(doc(path)['functions'])
+        self.assertIsNotNone(report(read_zip_lua(path), doc(path), names))
+        self.assertIsNotNone(parse_definition(
+            script_layout(read_zip_lua(path), True)[1]['c21070956.cost'],
+            'c21070956.cost'))
+
     def test_domain_positive_controls(self):
         src = read_zip_lua(DOMAIN_PATH)
         for fn in DOMAIN_FNS:

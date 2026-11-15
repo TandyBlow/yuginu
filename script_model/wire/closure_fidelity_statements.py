@@ -10,7 +10,9 @@ class Parser(ExprParser):
     def chunk(self):
         out = []
         while not self.at('eof'):
-            out.append(self.statement())
+            stmt = self.statement()
+            if stmt != ['noop']:  # `;` 是空语句，不属冻结清单的语句种类
+                out.append(stmt)
         return out
 
     def block(self):
@@ -19,7 +21,9 @@ class Parser(ExprParser):
             tok = self.peek()
             if tok[0] == 'eof' or (tok[0] == 'kw' and tok[1] in ENDERS):
                 return out
-            out.append(self.statement())
+            stmt = self.statement()
+            if stmt != ['noop']:
+                out.append(stmt)
 
     def statement(self):
         tok = self.peek()
