@@ -12,6 +12,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CONTRACT = ROOT / 'script_model/docs/wire/closure_contract'
 LEDGER = ROOT / 'script_model/_out/completeness_fix_f40264b/node_ledger.jsonl'
+LEDGER_MIRRORS = (ROOT / 'script_model/_out/completeness_final/node_ledger.jsonl',)
 REQUEST = [f'script/c{n}.lua' for n in
            (11125718, 18724123, 64342551, 26439287, 68018709, 18325492,
             64892035, 16229315)]
@@ -20,7 +21,39 @@ DOMAIN_FNS = ('Auxiliary.AddCodeList', 'Auxiliary.EnableChangeCode',
 
 
 def _sha(path):
-    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with open(path, 'rb') as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _manifest_pin(directory, name):
+    manifest = (pathlib.Path(directory) / 'artifact_manifest.json').read_text(
+        encoding='utf-8')
+    return json.loads(manifest)[name]
+
+
+def resolve_ledger(candidates=None, pin_sha=None):
+    """按声明 manifest 的 SHA 定位冻结 node_ledger 总账。
+
+    产物身份是 SHA 而不是路径：声明目录（LEDGER.parent）里的文件被清理后，
+    只接受与声明 manifest 逐字节相同的镜像；缺件或 SHA 不符一律拒收，不
+    降级到任何别的账本（否则分母会静默换源）。
+    """
+    candidates = tuple(candidates or ((LEDGER,) + LEDGER_MIRRORS))
+    pin_sha = pin_sha or _manifest_pin(pathlib.Path(LEDGER).parent,
+                                       'node_ledger.jsonl')
+    rejected = []
+    for cand in candidates:
+        cand = pathlib.Path(cand)
+        if not cand.is_file():
+            rejected.append(f'{cand.name}@{cand.parent.name}:absent')
+        elif _sha(cand) != pin_sha:
+            rejected.append(f'{cand.name}@{cand.parent.name}:sha_mismatch')
+        else:
+            return cand
+    raise ValueError('ledger_artifact_missing: ' + ', '.join(rejected))
 
 
 def load_contract():
@@ -61,7 +94,7 @@ def load_ledger_rows():
     """Rows for request cards + domain functions, keyed (path, ptr)."""
     want_paths = set(REQUEST) | {'script/utility.lua'}
     rows = {}
-    with open(LEDGER, encoding='utf-8') as stream:
+    with open(resolve_ledger(), encoding='utf-8') as stream:
         for line in stream:
             head = line[:100]
             if not any(p in head for p in want_paths):

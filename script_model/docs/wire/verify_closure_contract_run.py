@@ -3,7 +3,7 @@
 import hashlib
 
 from verify_closure_context import (DB, DOMAIN_PATH, REQUEST, V8, ZIP,
-                                   contract)
+                                   contract, resolve_ledger)
 
 RUN_KEYS = {'schema', 'request', 'contract_versions', 'counts', 'inputs',
             'exit_code'}
@@ -15,8 +15,7 @@ INPUT_KEYS = {'node_ledger_sha256', 'per_card_sha256', 'backlog_sha256',
               'coverage_sha256', 'source_manifest_sha256', 'v8_atoms_sha256',
               'lua_zip_sha256', 'source_db'}
 COMPLETENESS = DB.parent / 'completeness_fix_f40264b'
-FILES = {'node_ledger_sha256': COMPLETENESS / 'node_ledger.jsonl',
-         'per_card_sha256': COMPLETENESS / 'per_card.jsonl',
+FILES = {'per_card_sha256': COMPLETENESS / 'per_card.jsonl',
          'backlog_sha256': COMPLETENESS / 'backlog.json',
          'coverage_sha256': COMPLETENESS / 'coverage_matrix.json',
          'source_manifest_sha256': COMPLETENESS / 'source_manifest.json',
@@ -75,6 +74,7 @@ def expected_counts(records, cards):
 
 def expected_inputs():
     values = {key: _sha(path) for key, path in FILES.items()}
+    values['node_ledger_sha256'] = _sha(resolve_ledger())
     values['source_db'] = {'declared_path': str(DB), 'sha256': _sha(DB),
                            'role': 'provenance-only'}
     return values
