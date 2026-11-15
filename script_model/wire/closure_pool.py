@@ -11,6 +11,7 @@
 """
 import json
 import pathlib
+import sys
 
 from . import (closure_actions, closure_deps, closure_handler_bind,
                closure_identity, closure_inputs, closure_run, closure_rules,
@@ -96,7 +97,7 @@ def versions_of(rules):
             'roster_sha256': closure_run._roster_sha()}
 
 
-def preview(out_dir, wanted=None, detail=False):
+def preview(out_dir, wanted=None, detail=False, progress=1000):
     rules = closure_rules.Rules(closure_inputs.load_contract())
     versions = versions_of(rules)
     closure_deps.bind(rules)
@@ -110,17 +111,24 @@ def preview(out_dir, wanted=None, detail=False):
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     card_rows, family = [], {}
-    for path, rows in _ledger_groups(wanted):
-        closure_v2._cache.clear()  # 逐脚本释放：全池不能把 13k 文档常驻内存
-        card = _card_row(path, rows, rules, versions, detail)
-        card['script_sha256'] = rows[0]['source_sha256']
-        card_rows.append(card)
-        for obligation, counts in card['by_family'].items():
-            acc = family.setdefault(obligation, {'total': 0, 'claimed': 0,
-                                                 'unclaimed': 0})
-            for key in counts:
-                acc[key] += counts[key]
-    closure_runmeta_write(out / 'pool_preview.jsonl', card_rows)
+    target = out / 'pool_preview.jsonl'
+    with target.open('w', encoding='utf-8', newline='\n') as stream:
+        for path, rows in _ledger_groups(wanted):
+            closure_v2._cache.clear()  # 逐脚本释放：13k 文档不能常驻内存
+            card = _card_row(path, rows, rules, versions, detail)
+            card['script_sha256'] = rows[0]['source_sha256']
+            card_rows.append(card)
+            stream.write(json.dumps(card, ensure_ascii=False,
+                                    sort_keys=True) + '\n')
+            for obligation, counts in card['by_family'].items():
+                acc = family.setdefault(obligation, {'total': 0, 'claimed': 0,
+                                                     'unclaimed': 0})
+                for key in counts:
+                    acc[key] += counts[key]
+            if progress and len(card_rows) % progress == 0:
+                print(f'progress {len(card_rows)} cards '
+                      f'{sum(c["instances_total"] for c in card_rows)} sites',
+                      file=sys.stderr, flush=True)
     summary = {'schema': 'closure-pool-preview-v1',
                'scripts': len(card_rows),
                'closed_candidates': sum(1 for c in card_rows
