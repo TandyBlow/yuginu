@@ -97,7 +97,7 @@ def prove(row):
         return None
     if receiver is None and callee.get('method') in (STD_NAMES or ()):
         return _pack('IR-LIB-NS', 'EngineNS', chain=[row['ptr']])
-    if receiver == 'Auxiliary':
+    if receiver in ('Auxiliary', 'aux'):
         return _pack('IR-LIB-NS', 'Auxiliary',
                      chain=[row['ptr']])
     if receiver == 'bit':
@@ -140,18 +140,13 @@ def _query_binding(row, fn_name, var):
     ctx = closure_v2.fn_ctx(row['path'], f'/functions/{fn_name}')
     if ctx is None:
         return None
-    body = ctx['def'].get('body', {}).get('body', [])
-    for i, stmt in enumerate(body):
-        if stmt.get('node') != 'LocalAssign':
-            continue
-        targets = [t.get('id') for t in stmt.get('targets', [])
-                   if isinstance(t, dict)]
-        values = stmt.get('values', [])
-        if var in targets and values:
-            callee = values[0].get('callee', {})
-            if callee.get('name') == 'SelectMatchingCard' or \
-                    callee.get('name') == 'GetMatchingGroup':
-                return f'/functions/{fn_name}/body/body/{i}/values/0'
+    hit = closure_scope.assignment(row['path'], row['ptr'], var)
+    if hit is None:
+        return None
+    ptr, value = hit
+    callee = value.get('callee') or {}
+    if callee.get('name') in ('SelectMatchingCard', 'GetMatchingGroup'):
+        return f'{ptr}/values/0'
     return None
 
 
