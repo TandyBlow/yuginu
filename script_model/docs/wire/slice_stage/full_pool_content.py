@@ -20,8 +20,8 @@ import zipfile
 
 from second_impl import lua_parse_stmt
 
-from . import (records_attr, records_content, records_reg, records_repr,
-               records_role, records_trigger)
+from . import (records_alias, records_attr, records_content, records_reg,
+               records_repr, records_role, records_trigger)
 
 ZIP_PATH = 'D:/software/MDPro3/Data/script.zip'
 ZIP_SHA = ('daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef')
@@ -30,7 +30,7 @@ ROLE_METHODS = records_role.ROLE_METHODS
 
 # 状态三类：一致 / 如实未判 / 有差异。未判不是「一致」，也不算差异。
 UNJUDGED_STATUSES = ('chain_located_rule_unchecked', 'rule_unchecked',
-                     'effect_type_unchecked')
+                     'effect_type_unchecked', 'endpoint_not_in_contract')
 
 
 def _slug(path):
@@ -77,7 +77,8 @@ def load_view(src):
             'index': {'functions': functions, 'top': top}}
 
 
-def check_script(path, records, view, names, sources, funcs_cache):
+def check_script(path, records, view, names, sources, funcs_cache,
+                 returns=None):
     """按义务分派到对应检查器，返回逐记录结果。"""
     rows = []
     by_id = {record['id']: record for record in records}
@@ -90,8 +91,18 @@ def check_script(path, records, view, names, sources, funcs_cache):
             row = records_attr.check_decl_attr(path, record,
                                                view['statements'])
         elif obligation == 'O-IDENT':
-            row = records_attr.check_ident(path, record, view['statements'],
-                                           view['top'], view['functions'])
+            rule = ((record.get('representations') or [{}])[0]
+                    .get('payload') or {}).get('rule_id')
+            alias_rules = ('IR-ALIAS', 'IR-LOCAL-QUERY', 'IR-CHAIN-RECV',
+                           'IR-LIB-NS', 'IR-LIB-TABLE')
+            if rule in alias_rules and returns is not None:
+                row = records_alias.check_alias(path, record,
+                                                view['statements'], view['top'],
+                                                view['functions'], returns)
+            else:
+                row = records_attr.check_ident(path, record,
+                                               view['statements'], view['top'],
+                                               view['functions'])
         elif obligation == 'O-DEP':
             row = records_content.check_record(path, record, view['index'],
                                                names)
@@ -136,6 +147,7 @@ def run(delivery_dir, out_dir, wanted=None, heartbeat=10.0, limit=None,
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     names = records_content.primitive_names()
+    returns = records_alias.primitive_returns()
     source_cache = {}
     funcs_cache = {}
     started = time.monotonic()
@@ -162,7 +174,7 @@ def run(delivery_dir, out_dir, wanted=None, heartbeat=10.0, limit=None,
                        record_file.read_text('utf-8').splitlines()]
             view = load_view(archive.read(path).decode('utf-8'))
             rows = check_script(path, records, view, names, sources,
-                                funcs_cache)
+                                funcs_cache, returns)
             counts = {}
             for row in rows:
                 status = row['status']
