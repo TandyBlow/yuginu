@@ -131,6 +131,54 @@
    "scripts": 319
   }
  },
+ "pool_diagnostic": {
+  "agrees": 1967249,
+  "artifacts": {
+   "coverage_sha256": "57d265f1fec82facf4688bcbcded0de6e3fef6a274b0196f6ec32a5011365579",
+   "diffs_sha256": "2e7c9b05e16facfc613e867ff54096d89cec7dd435b12e372fb7d1c21e13f1a0",
+   "per_script_sha256": "b8b3c6aa32b7ab62d562f19de7b53dc568a84bcaba8c0084faaa0daa2c0ad050"
+  },
+  "coverage": {
+   "O-DEP": {
+    "recorded": 297672,
+    "sites": 451438,
+    "unrecorded_sites": 153766,
+    "unrecorded_with_contract_endpoint": 43877,
+    "unrecorded_without_contract_endpoint": 109889
+   },
+   "O-IDENT": {
+    "recorded": 33894,
+    "sites": 33979,
+    "unrecorded_sites": 85
+   },
+   "O-TRIGGER": {
+    "recorded": 695,
+    "sites": 31415,
+    "unrecorded_sites": 30720
+   }
+  },
+  "delivery": "script_model/_out/pool_delivery_full2 (gitignored)",
+  "differs": 0,
+  "dual_run": {
+   "coverage_sha256": "57d265f1fec82facf4688bcbcded0de6e3fef6a274b0196f6ec32a5011365579",
+   "diffs_sha256": "2e7c9b05e16facfc613e867ff54096d89cec7dd435b12e372fb7d1c21e13f1a0",
+   "elapsed_seconds": 538.0,
+   "identical": true,
+   "per_script_sha256": "b8b3c6aa32b7ab62d562f19de7b53dc568a84bcaba8c0084faaa0daa2c0ad050",
+   "second_run": ".git/pi-semantic-goal/runs/fpc_pool_scoped3"
+  },
+  "label": "diagnostic under the same checked fields; not whole semantic verification",
+  "one_production_defect_found_and_fixed": "closure-effect-type-binding-v1.md",
+  "records": 2229318,
+  "scripts": 13224,
+  "statuses": {
+   "endpoint_not_in_contract": 6208,
+   "endpoint_only": 149840,
+   "receiver_grounded_only": 105964,
+   "rule_unchecked": 57
+  },
+  "unjudged": 262069
+ },
  "schema": "second-impl-scoped-evidence-v1",
  "statuses": {
   "agrees": 68908,

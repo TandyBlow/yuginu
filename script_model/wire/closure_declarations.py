@@ -70,6 +70,42 @@ def decl_slot(row, node, rules, versions):
     return None
 
 
+def _span(row):
+    span = row.get('span')
+    return span if isinstance(span, int) else 0
+
+
+def _binding_spans(path, fn, var, rows):
+    """该函数里 var ← Effect.CreateEffect(...) 的绑定行（同一名字可被复用）。"""
+    spans = []
+    for (row_path, ptr), other in rows.items():
+        if row_path != path or other.get('function') != fn:
+            continue
+        method = (other.get('callee') or {}).get('method')
+        if method not in ('CreateEffect', 'Clone')                 or not ptr.endswith('/values/0'):
+            continue
+        stmt = closure_v2.try_node(path, ptr[:-len('/values/0')])
+        if not isinstance(stmt, dict):
+            continue
+        names = stmt.get('names') or [
+            target.get('id') or target.get('name')
+            for target in (stmt.get('targets') or []) if isinstance(target, dict)]
+        if var in names:
+            spans.append(_span(other))
+    return sorted(span for span in spans if span)
+
+
+def _nearest_binding(spans, span):
+    found = [bound for bound in spans if bound <= span]
+    return found[-1] if found else None
+
+
+def _same_binding(row, other, path, fn, var, spans):
+    if _span(other) == 0:
+        return False
+    return _nearest_binding(spans, _span(other))         == _nearest_binding(spans, _span(row))
+
+
 def _const_chain(node, out):
     if node.get('node') == 'ConstRef':
         out.append(node.get('name'))
@@ -86,7 +122,9 @@ def code_slot(row, node, rows, rules, versions):
     if code is None:
         return None
     effect_type = None
+    type_span = None
     ctx_flags = {'range': None, 'target_range': None, 'property_flags': []}
+    spans = _binding_spans(row['path'], row['function'], var, rows)
     for (path, ptr), other in rows.items():
         if path != row['path'] or other.get('function') != row['function']:
             continue
@@ -95,11 +133,17 @@ def code_slot(row, node, rows, rules, versions):
         if recv != var or method not in ('SetType', 'SetRange',
                                          'SetTargetRange', 'SetProperty'):
             continue
+        # 同名局部变量可被复用：只认最近一次 CreateEffect 之后的属性行
+        if not _same_binding(row, other, path, row['function'], var, spans):
+            continue
         other_node = closure_v2.try_node(path, ptr)
         consts = []
         _const_chain(_arg(other_node, 0), consts)
         if method == 'SetType':
-            effect_type = '+'.join(consts)
+            # 同一绑定内多行 SetType 时取离 SetCode 最近的一行（与遍历顺序无关）
+            if type_span is None or _span(other) >= type_span:
+                effect_type = '+'.join(consts)
+                type_span = _span(other)
         elif method == 'SetRange':
             ctx_flags['range'] = consts[0] if consts else None
         elif method == 'SetTargetRange':

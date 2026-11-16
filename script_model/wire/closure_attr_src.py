@@ -57,16 +57,23 @@ def value_label(node, endpoints):
 
 
 def effect_type_of(row, index, var):
-    """同一函数内该效果对象的 SetType 组合（'A+B'），没有则 None。"""
+    """同一函数、同一绑定内该效果对象的 SetType 组合（'A+B'），没有则 None。"""
     effect_type = None
+    type_span = None
+    spans = decl._binding_spans(row['path'], row['function'], var, index)
     for (path, ptr), other in index.items():
         if path != row['path'] or other.get('function') != row['function']:
             continue
         callee = other.get('callee') or {}
-        if callee.get('receiver_lexical') != var or                 callee.get('method') != 'SetType':
+        if callee.get('receiver_lexical') != var                 or callee.get('method') != 'SetType':
             continue
+        if not decl._same_binding(row, other, path, row['function'], var, spans):
+            continue
+        node = closure_v2.try_node(path, ptr) or {}
         consts = []
-        decl._const_chain((closure_v2.try_node(path, ptr) or {}).get('args')
-                          and closure_v2.try_node(path, ptr)['args'][0], consts)
-        effect_type = '+'.join(consts)
+        decl._const_chain((node.get('args') or [None])[0], consts)
+        span = decl._span(other)
+        if type_span is None or span >= type_span:
+            effect_type = '+'.join(consts)
+            type_span = span
     return effect_type
