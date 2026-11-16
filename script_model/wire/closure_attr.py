@@ -35,17 +35,7 @@ def _trigger(row, node, index, rules):
     if not (isinstance(arg, dict) and arg.get('node') == 'ConstRef'):
         return 'code_arg_not_const'
     var = (row.get('callee') or {}).get('receiver_lexical')
-    effect_type = None
-    for (path, ptr), other in index.items():
-        if path != row['path'] or other.get('function') != row['function']:
-            continue
-        callee = other.get('callee') or {}
-        if callee.get('receiver_lexical') != var or \
-                callee.get('method') != 'SetType':
-            continue
-        consts = []
-        decl._const_chain(_arg(closure_v2.try_node(path, ptr)), consts)
-        effect_type = '+'.join(consts)
+    effect_type = src.effect_type_of(row, index, var)
     if effect_type is None:
         label = src.value_label(src.assignment(row, row['function'], var),
                                 _ACTIVE['endpoints'])
@@ -86,6 +76,8 @@ def _handler(row, node, method):
 
 
 def _lifecycle(row, node, index):
+    if node.get('origin') == 'clone':
+        return 'effect_var_cloned'
     ledger_ptr = row['ptr'] if row['ptr'].startswith('/effects/') else None
     work = dict(row)
     if ledger_ptr:

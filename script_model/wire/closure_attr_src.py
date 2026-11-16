@@ -4,7 +4,7 @@
 与构造器共用同一遍历口径（closure_handler_bind._walk），只回答「这个变量
 是怎么来的」，不参与任何闭合判定。
 """
-from . import closure_handler_bind as hb, closure_v2
+from . import closure_declarations as decl, closure_handler_bind as hb,     closure_v2
 
 _ENDPOINTS = {}
 
@@ -54,3 +54,19 @@ def value_label(node, endpoints):
             return None
         return 'method_not_in_contract' if name else None
     return None
+
+
+def effect_type_of(row, index, var):
+    """同一函数内该效果对象的 SetType 组合（'A+B'），没有则 None。"""
+    effect_type = None
+    for (path, ptr), other in index.items():
+        if path != row['path'] or other.get('function') != row['function']:
+            continue
+        callee = other.get('callee') or {}
+        if callee.get('receiver_lexical') != var or                 callee.get('method') != 'SetType':
+            continue
+        consts = []
+        decl._const_chain((closure_v2.try_node(path, ptr) or {}).get('args')
+                          and closure_v2.try_node(path, ptr)['args'][0], consts)
+        effect_type = '+'.join(consts)
+    return effect_type

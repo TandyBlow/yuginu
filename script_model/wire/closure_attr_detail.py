@@ -36,7 +36,8 @@ def detail(row, inst, index, cause):
         return method or f"<{callee.get('form') or 'call'}>"
     if cause == 'action_not_wired':
         return method or f"<{callee.get('form') or 'call'}>"
-    if cause in ('query_not_in_contract', 'clone_chain'):
+    if cause in ('query_not_in_contract', 'clone_chain',
+                 'local_alias_unbound', 'created_but_unproven'):
         receiver = callee.get('receiver_lexical')
         value = src.assignment(row, row.get('function'), receiver) \
             if receiver else None
@@ -44,7 +45,10 @@ def detail(row, inst, index, cause):
             return (value.get('method') or
                     (value.get('callee') or {}).get('name') or 'value')
         return 'value'
-    if cause in ('role_not_in_SET_ROLE', 'handler_ns_out_of_contract'):
+    if cause == 'handler_ns_out_of_contract':
+        from .closure_identity import handler_ref
+        return handler_ref(_arg(node)) or '?'
+    if cause == 'role_not_in_SET_ROLE':
         return method or '?'
     if cause in ('param_not_in_role_table', 'role_param_without_wiring',
                  'self_param_no_call_site'):
@@ -65,6 +69,10 @@ def detail(row, inst, index, cause):
         if isinstance(value, dict):
             return (value.get('node') or 'value')
         return method or 'no_value'
+    if cause == 'code_arg_not_const':
+        arg = _arg(node) or {}
+        return '{}:{}'.format(arg.get('node') or 'no_arg',
+                              arg.get('name') or arg.get('id') or '')
     if cause == 'no_static_method':
         return callee.get('form') or 'call'
     if cause == 'no_receiver':
