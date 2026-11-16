@@ -59,6 +59,38 @@ def extract(discovery_path, out_path):
 
 
 
+def extract_top_shapes(discovery_path, out_path):
+    """独立提取：逐脚本顶层语句形状（不含函数定义）。"""
+    discovery = json.loads(pathlib.Path(discovery_path).read_text('utf-8'))
+    paths = discovery.get('paths')
+    if paths is None:
+        paths = sorted({p for fam in discovery['families'].values()
+                        for p in fam['paths']})
+    paths = sorted(paths)
+    from . import slice_shapes
+    tops = {}
+    with zipfile.ZipFile(ZIP) as archive:
+        loader = lambda path: archive.read(path).decode('utf-8')
+        index = source_cache.SourceIndex(loader)
+        for path in paths:
+            tops[path] = [list(shape) for shape in
+                          slice_shapes.top_shapes(index.text(path))]
+    payload = {'schema': 'second-impl-top-shapes-extract-v1',
+               'source': {'zip_sha256': hashlib.sha256(
+                   pathlib.Path(ZIP).read_bytes()).hexdigest(),
+                   'scripts': len(paths),
+                   'statements': sum(len(v) for v in tops.values()),
+                   'scripts_with_statements': sum(1 for v in tops.values()
+                                                  if v)},
+               'tops': tops}
+    pathlib.Path(out_path).write_text(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(f'top shapes: scripts={len(paths)} '
+          f'statements={payload["source"]["statements"]}')
+    return 0
+
+
 def extract_registrations(discovery_path, out_path):
     """独立提取：逐脚本注册点（按效果聚合，只读源码）。"""
     discovery = json.loads(pathlib.Path(discovery_path).read_text('utf-8'))
@@ -103,6 +135,8 @@ def main(argv=None):
     if len(argv) < 2:
         print(__doc__)
         return 2
+    if argv[0] == 'top-shapes':
+        return extract_top_shapes(argv[1], argv[2])
     if argv[0] == 'registrations':
         return extract_registrations(argv[1], argv[2])
     return extract(argv[0], argv[1])

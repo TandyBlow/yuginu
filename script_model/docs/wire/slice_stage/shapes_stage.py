@@ -64,6 +64,28 @@ def _as_list(shapes):
     return [list(s) for s in shapes]
 
 
+def prod_top_shapes(doc_obj):
+    body = (doc_obj.get('top_body') or {}).get('body') or []
+    return [prod_shape(stmt) for stmt in body]
+
+
+def compare_top(path, mine_top, doc_obj):
+    """顶层语句形状对账（不经过函数索引）。"""
+    left = _as_list(mine_top)
+    right = _as_list(prod_top_shapes(doc_obj))
+    first = None
+    for index in range(min(len(left), len(right))):
+        if left[index] != right[index]:
+            first = {'index': index, 'independent': left[index],
+                     'production': right[index]}
+            break
+    return {'path': path, 'scope': 'top_body', 'status': 'compared',
+            'independent_statements': len(left),
+            'production_statements': len(right),
+            'shape_agree': left == right, 'length_agree': len(left) == len(right),
+            'first_difference': first}
+
+
 def compare_script(path, mine, doc_obj):
     prod = prod_shapes(doc_obj)
     rows = []

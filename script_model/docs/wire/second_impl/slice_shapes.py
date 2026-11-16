@@ -82,6 +82,25 @@ def _text(node):
     return node.get('text') or ''
 
 
+def top_shapes(src):
+    """顶层语句形状序列：不属于任何函数的语句（声明、模块赋值、调用）。
+
+    生产把**函数定义**单独放进 `functions` 索引，`top_body` 只留其余顶层语句；这里
+    同样排除 `function ...` 定义与 `x=function(...)` 赋值，口径才可比。
+    """
+    out = []
+    for stmt in lua_parse_stmt.parse(src):
+        if stmt.get('kind') in ('function_def', 'local_function'):
+            continue
+        if stmt.get('kind') == 'assign':
+            values = stmt.get('values') or []
+            if len(values) == 1 and values[0].get('kind') in ('function',
+                                                              'function_def'):
+                continue
+        out.append(shape(stmt))
+    return out
+
+
 def function_shapes(src):
     """顶层函数（含 `x.y=function` 写法）→ 语句形状列表。
 

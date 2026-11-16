@@ -35,6 +35,27 @@ local function helper(c) return c end
 '''
 
 
+class TopShapeTests(unittest.TestCase):
+    def test_top_level_excludes_function_definitions(self):
+        src = ('local s,id=GetID()\n'
+               's.material_setcode=0x1093\n'
+               'function s.initial_effect(c)\n'
+               '\treturn\n'
+               'end\n'
+               's.filter=function(c) return c end\n')
+        self.assertEqual(slice_shapes.top_shapes(src),
+                         [('LocalAssign', 2, 1), ('Assign', 1, 1)])
+
+    def test_top_level_compare_reports_length_mismatch(self):
+        mine = [('Assign', 1, 1), ('LocalAssign', 1, 1)]
+        doc = {'top_body': {'node': 'Block', 'body': [
+            {'node': 'Assign', 'targets': [{}], 'values': [{}]}]}}
+        row = shapes_stage.compare_top('script/x.lua', mine, doc)
+        self.assertFalse(row['shape_agree'])
+        self.assertFalse(row['length_agree'])
+        self.assertIsNone(row['first_difference'])
+
+
 class ShapeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

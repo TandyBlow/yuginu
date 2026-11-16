@@ -370,6 +370,45 @@ def registrations_negatives(extract_path, out_path):
     return 0 if all(v['detected'] for v in cases.values()) else 1
 
 
+def top_shapes_compare(extract_path, out_path):
+    """顶层语句形状对账：独立顶层形状 vs 生产 `top_body`。"""
+    from script_model.wire import closure_v2
+
+    from . import shapes_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    rows = []
+    for path in sorted(payload['tops']):
+        rows.append(shapes_stage.compare_top(path, payload['tops'][path],
+                                             closure_v2.doc(path)))
+    pathlib.Path(out_path).write_text(
+        chr(10).join(json.dumps(row, ensure_ascii=False, sort_keys=True)
+                     for row in rows) + chr(10), encoding='utf-8',
+        newline=chr(10))
+    agree = sum(1 for r in rows if r['shape_agree'])
+    length = sum(1 for r in rows if r['length_agree'])
+    nonempty = [r for r in rows if r['independent_statements'] or
+                r['production_statements']]
+    summary = {'schema': 'second-impl-top-shapes-compare-v1',
+               'source': payload.get('source'), 'scripts': len(rows),
+               'scripts_shape_agree': agree, 'scripts_length_agree': length,
+               'scripts_with_statements': len(nonempty),
+               'scripts_with_statements_agree':
+                   sum(1 for r in nonempty if r['shape_agree']),
+               'statements_independent': sum(r['independent_statements']
+                                             for r in rows),
+               'statements_production': sum(r['production_statements']
+                                            for r in rows)}
+    pathlib.Path(out_path).with_suffix('.summary.json').write_text(
+        json.dumps(summary, ensure_ascii=False, sort_keys=True, indent=1)
+        + chr(10), encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: summary[k] for k in
+                      ('scripts', 'scripts_with_statements',
+                       'scripts_with_statements_agree',
+                       'statements_independent', 'statements_production')},
+                     ensure_ascii=False))
+    return 0 if agree == len(rows) else 1
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -386,6 +425,8 @@ def main(argv=None):
     if argv[0] == 'review-negatives':
         return review_negatives(argv[1] if len(argv) > 1 else
                                 'review-negatives.json')
+    if argv[0] == 'top-shapes-compare':
+        return top_shapes_compare(argv[1], argv[2])
     if argv[0] == 'registrations-compare':
         return registrations_compare(argv[1], argv[2])
     if argv[0] == 'registrations-negatives':

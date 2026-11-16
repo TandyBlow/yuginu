@@ -71,5 +71,16 @@
     "function_missing_in_production": 1
    }
   }
+ },
+ "top_level": {
+  "compare_sha256": "ebbcc2d09ed28d1eb788be01b68540958ef2c0152d7de611df61473f625511a0",
+  "difference": "script/utility.lua: independent 15 statements, production 16; Auxiliary.GCheckAdditional=function(...) is classified as a function by the independent side and kept in top_body by production",
+  "extract_sha256": "4bd51d0410fa31550f215450df858da078f5440b47d7ec348b9aeff9dd31373d",
+  "scope": "top_body (statements outside function definitions)",
+  "scripts": 13224,
+  "scripts_with_statements": 2441,
+  "scripts_with_statements_agree": 2440,
+  "statements_independent": 3450,
+  "statements_production": 3451
  }
 }
