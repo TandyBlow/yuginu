@@ -23,23 +23,22 @@ from . import slice_effects_helper as helper_mod
 EFFECT_OBJECT_FACTORY = 'Effect.CreateEffect'
 
 
-def effect_facts(src, path=None, loader=None, index=None):
+def effect_facts(src, path=None, loader=None, index=None, ast=None):
     """逐脚本 → 效果对象事实列表（含装配属性与身份）。
 
     `path`/`loader` 用于把辅助构造函数解析到定义（判定它是否返回效果对象）；
     不给时只认 `Effect.CreateEffect` 与同作用域已认定效果的 `Clone()`。
     """
     pairs = []
-    ast_mod._walk(lua_parse_stmt.parse(src), pairs, None)
+    ast_mod._walk(ast if ast is not None else lua_parse_stmt.parse(src),
+                  pairs, None)
     cache = {}
     candidates = []
     for scope, stmt in pairs:
         names, values = ast_mod._assigned(stmt)
         if len(names) != 1 or len(values) != 1:
             continue
-        kind = (ast_mod._target_text(names[0]) if stmt.get('kind') == 'assign'
-                else names[0])
-        candidates.append({'scope': scope, 'var': kind,
+        candidates.append({'scope': scope, 'var': names[0],
                            'line': stmt.get('line') or 0,
                            'value': values[0]})
     seen_effects = {}
@@ -47,8 +46,10 @@ def effect_facts(src, path=None, loader=None, index=None):
     for cand in sorted(candidates, key=lambda c: c['line']):
         scope, var, value = cand['scope'], cand['var'], cand['value']
         known = seen_effects.setdefault(scope, set())
-        if ast_mod._is_create(value):
+        if ast_mod._is_create(value) and not _is_static_clone(value):
             origin = 'create'
+        elif ast_mod._is_create(value) and _is_static_clone(value):
+            origin = 'clone'
         elif ast_mod._clone_of(value) in known:
             origin = 'clone'
         elif path and (index or loader) and helper_mod.returns_effect(
@@ -102,6 +103,12 @@ def effect_facts(src, path=None, loader=None, index=None):
                       'type_text': _first(attrs, 'SetType'),
                       'code_text': _first(attrs, 'SetCode')})
     return facts
+
+
+def _is_static_clone(value):
+    """`Effect.Clone(x)` 是克隆，`Effect.CreateEffect(x)` 是创建。"""
+    callee = (value or {}).get('callee') or {}
+    return callee.get('name') == 'Clone'
 
 
 def _first(attrs, method):

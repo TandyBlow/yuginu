@@ -13,7 +13,8 @@ import sys
 import time
 import zipfile
 
-from . import slice_exprs, source_cache
+from . import (lua_parse_stmt, slice_effects, slice_exprs,
+               slice_registrations, source_cache)
 
 ZIP = 'D:/software/MDPro3/Data/script.zip'
 
@@ -58,11 +59,52 @@ def extract(discovery_path, out_path):
 
 
 
+def extract_registrations(discovery_path, out_path):
+    """独立提取：逐脚本注册点（按效果聚合，只读源码）。"""
+    discovery = json.loads(pathlib.Path(discovery_path).read_text('utf-8'))
+    paths = discovery.get('paths')
+    if paths is None:
+        paths = sorted({p for fam in discovery['families'].values()
+                        for p in fam['paths']})
+    paths = sorted(paths)
+    facts = {}
+    started = time.monotonic()
+    with zipfile.ZipFile(ZIP) as archive:
+        loader = lambda path: archive.read(path).decode('utf-8')
+        index = source_cache.SourceIndex(loader)
+        for done, path in enumerate(paths, 1):
+            src = index.text(path)
+            ast = lua_parse_stmt.parse(src)   # 一次解析，两个提取器共用
+            effects = slice_effects.effect_facts(src, path, loader, index,
+                                                 ast=ast)
+            facts[path] = slice_registrations.by_effect(
+                slice_registrations.registrations(src, ast=ast),
+                slice_registrations.identities(effects))
+            if done == 1 or done % 200 == 0 or done == len(paths):
+                print(f'progress {done}/{len(paths)} '
+                      f'{time.monotonic() - started:.1f}s', flush=True)
+    payload = {'schema': 'second-impl-registrations-extract-v1',
+               'source': {'zip_sha256': hashlib.sha256(
+                   pathlib.Path(ZIP).read_bytes()).hexdigest(),
+                   'scripts': len(paths),
+                   'registrations': sum(len(v) for g in facts.values()
+                                        for v in g.values())},
+               'facts': facts}
+    pathlib.Path(out_path).write_text(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(f'registrations extract: scripts={len(paths)} '
+          f'regs={payload["source"]["registrations"]}')
+    return 0
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if len(argv) < 2:
         print(__doc__)
         return 2
+    if argv[0] == 'registrations':
+        return extract_registrations(argv[1], argv[2])
     return extract(argv[0], argv[1])
 
 
