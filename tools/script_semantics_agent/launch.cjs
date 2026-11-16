@@ -26,7 +26,7 @@ env[`GIT_CONFIG_VALUE_${gitConfigCount}`] = root.replaceAll('\\', '/');
 const cli = path.join(path.dirname(process.execPath), 'node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js');
 const args = [cli, '--mode', 'rpc', '--offline', '--approve', '--session-dir', path.join(runDir, 'sessions'),
   '--name', '固定全集 Lua 语义翻译与独立验收', '--append-system-prompt',
-  '用户明确要求启动后台总 goal、不设预算、每个完成的逻辑改动验证后立即提交。必须先读 script_model/docs/wire/project-goal-pi-v1.md。保留既有未跟踪文件，只暂存本次明确路径；不代替未决用户裁定，不擅改冻结合同。'];
+  '用户明确要求启动后台总 goal、不设预算、每个完成的逻辑改动验证后立即提交，并正常推送至 origin 的 script-model-v2-phase1 分支。必须先读 script_model/docs/wire/project-goal-pi-v1.md，按其中约定核验推送结果、重试连接失败；不得强推或推其他分支。保留既有未跟踪文件，只暂存本次明确路径；不代替未决用户裁定，不擅改冻结合同。'];
 if (previous?.session?.sessionFile) args.push('--session', previous.session.sessionFile);
 const agentDir = env.PI_CODING_AGENT_DIR || path.join(env.USERPROFILE, '.pi', 'agent');
 args.push('--no-extensions');
@@ -103,7 +103,7 @@ const controlTimer = setInterval(async () => {
   } catch (error) { record({ controlError: error.message }); }
   finally { reading = false; }
 }, 1000);
-const objective = '完成 script_model/docs/wire/project-goal-pi-v1.md 的锁定总目标及全部约束：固定 SHA daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef 的 13,224 件 Lua 脚本，全部翻译为完整、忠实、可查看、可追溯的语义原子表示；17 组起始缺口逐项留账，源码新增语义亦纳入。独立第二实现从源码重算内容与关系并自身验收，机器检查、实际负控制、双向覆盖、双跑及人工抽审按文件要求完成。先裁定与核验基础，再 G-dynamic/G-review 校准集，再按族扩展全池。每个完成的逻辑改动验证后立即显式暂存并提交；不设 token、费用或运行时间预算。读取并继承文件中的现状、授权及未决裁定边界，不以阶段成功或 unknown 占位宣布完成。只有固定全集逐脚本通过验收、未完成缺口为零才可 complete；需要用户的具体裁定留账并继续无阻塞工作。现在开始执行。';
+const objective = '完成 script_model/docs/wire/project-goal-pi-v1.md 的锁定总目标及全部约束：固定 SHA daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef 的 13,224 件 Lua 脚本，全部翻译为完整、忠实、可查看、可追溯的语义原子表示；17 组起始缺口逐项留账，源码新增语义亦纳入。独立第二实现从源码重算内容与关系并自身验收，机器检查、实际负控制、双向覆盖、双跑及人工抽审按文件要求完成。先裁定与核验基础，再 G-dynamic/G-review 校准集，再按族扩展全池。每个完成的逻辑改动验证后立即显式暂存、提交并正常推送至 origin/script-model-v2-phase1，按文件约定核验推送结果并重试连接失败；不设 token、费用或运行时间预算。读取并继承文件中的现状、授权及未决裁定边界，不以阶段成功或 unknown 占位宣布完成。只有固定全集逐脚本通过验收、未完成缺口为零才可 complete；需要用户的具体裁定留账并继续无阻塞工作。现在开始执行。';
 (async () => {
   try {
     const commands = await send({ type: 'get_commands' });
