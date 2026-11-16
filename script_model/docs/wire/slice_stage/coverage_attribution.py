@@ -200,6 +200,11 @@ def attribute_script(path, records, view, names, roster):
             kind = statement.get('kind')
             sample = f'{path}#/functions/{name}/body/body/{index}'
             if family == 'O-DEP':
+                labels = sites.get('_dep_covered', {}).get((name, index)) or []
+                key = 'covered=' + ','.join(labels or ['dependency_read'])
+                _bump(buckets, key, sample)
+                continue
+            if family.startswith('O-DEP@'):
                 endpoints = sites.get('_dep_endpoints', {}).get((name, index), [])
                 desc = _dep_descriptor(statement, endpoints, contract_names)
                 key = (f"{desc['shape']}|{kind}|"

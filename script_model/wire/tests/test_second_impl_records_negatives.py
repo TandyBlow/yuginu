@@ -124,9 +124,15 @@ class NegativeTests(unittest.TestCase):
         self.assertEqual(case['observed'], 'args_undeclared')
 
     def test_removed_record_detected(self):
+        # 语句 1 是依赖位点（`d:GetCount()` 的接收者是脚本内局部）
         records = [ident('/functions/s.f/body/body/1/branches/0/cond',
                          'IR-ALIAS', 'Param'),
-                   dep('/functions/s.f/body/body/2')]
+                   {'id': 'd', 'obligation': 'O-DEP',
+                    'evidence': {'source_ptr': '/functions/s.f/body/body/1'},
+                    'representations': [{'payload': {
+                        'target': {'primitive_id': 'PC-GROUP-GETCOUNT',
+                                   'domain_id': None,
+                                   'ref_kind': 'primitive'}, 'args': []}}]}]
         case = neg.removed_record('p', records, self.view, self.names)
         self.assertTrue(case['detected'])
         self.assertEqual(case['expected'], 'unrecorded_sites_increase')

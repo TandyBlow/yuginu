@@ -46,6 +46,38 @@ class EnumerationTests(unittest.TestCase):
         self.assertIn(('s.f', 3), self.sites['O-DEP'])
         self.assertNotIn(('s.f', 0), self.sites['O-OPERATION'])
 
+    def test_action_only_statement_is_not_a_dependency_site(self):
+        # `Duel.SendtoGrave` 是 engine_action_wired，由 O-ACTION 覆盖，不算依赖
+        source = SRC.replace('	Duel.SendtoGrave(a,REASON_EFFECT)',
+                             '	Duel.SendtoGrave(a,REASON_EFFECT)' + chr(10) +
+                             '	Duel.SendtoGrave(a,REASON_EFFECT)')
+        sites = so.enumerate_sites(fpc.load_view(source))
+        self.assertNotIn(('s.f', 5), sites['O-DEP'])
+        self.assertNotIn(('s.f', 5), sites['O-DEP@non_contract'])
+
+    def test_hint_statement_stays_a_dependency_site_for_now(self):
+        # 提示调用的归属未定（Q-HINT）：不静默剔除，仍算依赖位点并单独列账
+        source = SRC.replace('	Duel.SendtoGrave(a,REASON_EFFECT)',
+                             '	Duel.Hint(HINT_SELECTMSG,tp,0)')
+        sites = so.enumerate_sites(fpc.load_view(source))
+        self.assertIn(('s.f', 5), sites['O-DEP'])
+        self.assertEqual(sites['_dep_covered'][('s.f', 5)], ['hint'])
+
+    def test_contract_read_statement_is_a_dependency_site(self):
+        source = SRC.replace('	Duel.SendtoGrave(a,REASON_EFFECT)',
+                             '	Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)')
+        sites = so.enumerate_sites(fpc.load_view(source))
+        self.assertIn(('s.f', 5), sites['O-DEP'])
+        self.assertEqual(sites['_dep_covered'][('s.f', 5)],
+                         ['dependency_read'])
+
+    def test_local_receiver_outside_contract_is_split_out(self):
+        source = SRC.replace('	Duel.SendtoGrave(a,REASON_EFFECT)',
+                             '	a:IsAbleToHand()')
+        sites = so.enumerate_sites(fpc.load_view(source))
+        self.assertIn(('s.f', 5), sites['O-DEP@local_endpoint'])
+        self.assertNotIn(('s.f', 5), sites['O-DEP'])
+
     def test_setcode_site_is_trigger(self):
         source = SRC.replace('\te1:SetValue(s.f)', '\te1:SetCode(EFFECT_UPDATE_ATTACK)')
         sites = so.enumerate_sites(fpc.load_view(source))

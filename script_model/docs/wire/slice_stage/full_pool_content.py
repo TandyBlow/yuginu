@@ -206,7 +206,13 @@ def run(delivery_dir, out_dir, wanted=None, heartbeat=10.0, limit=None,
                                  'records_without_site': 0,
                                  'unrecorded_with_contract_endpoint': 0,
                                  'unrecorded_without_contract_endpoint': 0})
+                    by_kind = acc.setdefault('unrecorded_by_kind', {})
+                    for label, count in (entry.get('unrecorded_by_kind')
+                                         or {}).items():
+                        by_kind[label] = by_kind.get(label, 0) + count
                     for key in acc:
+                        if key == 'unrecorded_by_kind':
+                            continue
                         acc[key] += entry.get(key, 0)
             agrees = counts.get('agrees', 0)
             unjudged = sum(counts.get(status, 0)
