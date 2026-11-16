@@ -67,6 +67,8 @@ def load_view(src):
                     else (target.get('text') or '')
                 if name:
                     functions[name] = values[0]
+                # 仍算顶层语句：生产的 top_body 保留函数赋值形式（序号依赖它）
+                top.append(node)
                 continue
         top.append(node)
     statements = {}

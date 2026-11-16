@@ -73,8 +73,15 @@ def _number(text):
             return None
 
 
+TRUE_WORDS = ('true',)
+FALSE_WORDS = ('false',)
+
+
 def _same_literal(actual, claimed):
-    """字面量比较：数字按值比（拼写差异不算差异），其他按文本比。"""
+    """字面量比较：数字按值比、布尔按真假比（拼写差异不算差异），其他按文本比。"""
+    if isinstance(claimed, bool):
+        text = str(actual).strip().lower()
+        return (claimed and text == 'true') or (not claimed and text == 'false')
     actual_number = _number(actual)
     claimed_number = _number(claimed)
     if actual_number is not None and claimed_number is not None:
@@ -289,7 +296,7 @@ def check_ident(path, record, statements, top_statements=None, functions=None):
     last = located[-1][0]
     enclosing, _depth = _enclosing_statement(head_statement, head_tail)         if head_statement is not None else (None, 0)
     if rule == 'IR-LOCAL-CREATE':
-        if enclosing is None or enclosing.get('kind') != 'local':
+        if enclosing is None or                 enclosing.get('kind') not in ('local', 'assign'):
             row['status'] = 'chain_head_not_binding'
             row['enclosing_kind'] = (enclosing or {}).get('kind')
             return row
@@ -305,7 +312,9 @@ def check_ident(path, record, statements, top_statements=None, functions=None):
         if not verdict:
             row['status'] = 'recv_kind_differs'
             return row
-        local_name = (enclosing.get('names') or [None])[0]
+        local_name = (enclosing.get('names')
+                      or [node.get('name') for node in
+                          (enclosing.get('targets') or [])] or [None])[0]
         receiver = _receiver_name(last)
         row['local_name'] = local_name
         row['receiver'] = receiver

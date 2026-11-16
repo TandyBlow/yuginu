@@ -1,0 +1,25 @@
+{
+ "artifacts": {
+  "diffs_sha256": "3c281a2ef402c80135e6aa2657e0d0352f177dd132c8fa29bf773c54a1db59ae",
+  "per_script_sha256": "3b48900b47396bd4d59665ed3fe50fa9b45d78a5b25a380bcbe8bf82a3516226"
+ },
+ "delivery": ".git/pi-semantic-goal/runs/perf/calib_delivery",
+ "meaning": "every one of the 77,870 calibration records is either verified against source (77,691) or explicitly unjudged with a reason (179); zero records contradict the source",
+ "schema": "second-impl-calibration-zero-diff-v1",
+ "statuses": {
+  "agrees": 77691,
+  "endpoint_not_in_contract": 154,
+  "rule_unchecked": 25
+ },
+ "totals": {
+  "agrees": 77691,
+  "differs": 0,
+  "records": 77870,
+  "scripts": 319,
+  "unjudged": 179
+ },
+ "unjudged_split": {
+  "endpoint_not_in_contract": 154,
+  "rule_unchecked": 25
+ }
+}

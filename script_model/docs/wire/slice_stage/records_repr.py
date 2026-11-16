@@ -48,6 +48,26 @@ def _child(node, segment):
         return (node[index], True) if 0 <= index < len(node) else (None, False)
     if not isinstance(node, dict):
         return None, False
+    if segment == 'func':
+        # V2 把 `local function f() end` 记成 LocalFuncDef{name, func}；
+        # 独立 AST 直接是函数节点（local_function）或 `values[0]`。
+        kind = node.get('kind')
+        if kind in ('local_function', 'function_def'):
+            return node, True
+        values = node.get('values') or []
+        if kind in ('local', 'assign') and len(values) == 1 and                 values[0].get('kind') in ('function', 'function_def'):
+            return values[0], True
+        return None, False
+    if segment in ('start', 'stop', 'step') and node.get('kind') == 'for_num':
+        # V2 的数值 for 用 var/start/stop/step；独立 AST 存在 `exprs` 列表里。
+        exprs = node.get('exprs') or []
+        slot = {'start': 0, 'stop': 1, 'step': 2}[segment]
+        if slot < len(exprs):
+            return exprs[slot], True
+        return None, (segment != 'step')
+    if segment == 'stop':
+        # 其余场合：V2 的 break 节点带 `stop` 子键，独立 AST 的 break 节点自身就是该位置。
+        return node, True
     for key in KEY_ALIASES.get(segment, (segment,)):
         if key in node:
             value = node[key]
@@ -95,13 +115,19 @@ def mine_statements(src):
     return out
 
 
-def mine_top_statements(src):
-    """顶层语句节点列表（与 `top_shapes` 同一排除规则：不含函数定义）。"""
+def mine_top_statements(src, include_assign_functions=True):
+    """顶层语句节点列表。
+
+    生产把 `X=function() end` 留在 `top_body` 里（例如 `utility.lua` 的
+    `Auxiliary.GCheckAdditional`），所以默认也把它算作顶层语句——记录指针按生产的
+    序号走，排除它会让其后所有顶层序号错位。`include_assign_functions=False`
+    可回到「只算非函数赋值」的口径（骨架切片用）。
+    """
     out = []
     for stmt in lua_parse_stmt.parse(src):
         if stmt.get('kind') in ('function_def', 'local_function'):
             continue
-        if stmt.get('kind') == 'assign':
+        if stmt.get('kind') == 'assign' and not include_assign_functions:
             values = stmt.get('values') or []
             if len(values) == 1 and values[0].get('kind') in ('function',
                                                               'function_def'):
@@ -167,6 +193,10 @@ def check_record(path, record, statements, top_statements=None):
         return row
     claimed_kind = payload.get('node_kind')
     mine_kind = KIND_MAP.get(node.get('kind'), node.get('kind'))
+    if tail and tail[-1] == 'func' and node.get('kind') in (
+            'local_function', 'function_def', 'function'):
+        # V2 在 `func` 位置记 FuncLit；独立侧这里的节点是函数定义/字面量
+        mine_kind = 'FuncLit'
     row['claimed_kind'] = claimed_kind
     row['independent_kind'] = mine_kind
     if claimed_kind != mine_kind:
