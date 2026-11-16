@@ -1,0 +1,155 @@
+{
+ "delivery": ".git/pi-semantic-goal/runs/perf/calib_delivery",
+ "identical": true,
+ "matches_slice_reports": {
+  "agrees": true,
+  "agrees_equals_sum_of_slice_agrees": true,
+  "records": true
+ },
+ "purpose": "cross-check that the whole-delivery driver reproduces the per-slice calibration numbers, and that two runs are byte-identical",
+ "runs": [
+  {
+   "artifacts": {
+    "diffs_sha256": "ea402e5e9f6b18a71a47b898476e9318cfc4c2babffcff01842fc162db5be8cb",
+    "per_script_sha256": "4cbbf50a9888b1ef4d09e9a54238a044c5564ba2d51ebb21d083916ac0b66e5b"
+   },
+   "by_obligation": {
+    "O-ACTION": {
+     "agrees": 10
+    },
+    "O-CONDITION": {
+     "agrees": 392
+    },
+    "O-COST": {
+     "agrees": 145
+    },
+    "O-DECL-ATTR": {
+     "agrees": 7126
+    },
+    "O-DEP": {
+     "agrees": 10915
+    },
+    "O-DURATION": {
+     "agrees": 228
+    },
+    "O-IDENT": {
+     "agrees": 10107,
+     "chain_located_rule_unchecked": 1641,
+     "rule_unchecked": 4
+    },
+    "O-LIMIT": {
+     "agrees": 521
+    },
+    "O-OPERATION": {
+     "agrees": 838
+    },
+    "O-REG": {
+     "agrees": 2050
+    },
+    "O-REPR-STRUCT": {
+     "agrees": 43239,
+     "kind_differs": 2,
+     "path_not_comparable": 2,
+     "top_index_out_of_range": 1
+    },
+    "O-TARGET": {
+     "agrees": 638
+    },
+    "O-TRIGGER": {
+     "effect_type_unchecked": 11
+    }
+   },
+   "delivery": ".git/pi-semantic-goal/runs/perf/calib_delivery",
+   "schema": "second-impl-full-pool-content-v1",
+   "statuses": {
+    "agrees": 76209,
+    "chain_located_rule_unchecked": 1641,
+    "effect_type_unchecked": 11,
+    "kind_differs": 2,
+    "path_not_comparable": 2,
+    "rule_unchecked": 4,
+    "top_index_out_of_range": 1
+   },
+   "totals": {
+    "agrees": 76209,
+    "differs": 5,
+    "records": 77870,
+    "scripts": 319,
+    "unjudged": 1656
+   },
+   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+  },
+  {
+   "artifacts": {
+    "diffs_sha256": "ea402e5e9f6b18a71a47b898476e9318cfc4c2babffcff01842fc162db5be8cb",
+    "per_script_sha256": "4cbbf50a9888b1ef4d09e9a54238a044c5564ba2d51ebb21d083916ac0b66e5b"
+   },
+   "by_obligation": {
+    "O-ACTION": {
+     "agrees": 10
+    },
+    "O-CONDITION": {
+     "agrees": 392
+    },
+    "O-COST": {
+     "agrees": 145
+    },
+    "O-DECL-ATTR": {
+     "agrees": 7126
+    },
+    "O-DEP": {
+     "agrees": 10915
+    },
+    "O-DURATION": {
+     "agrees": 228
+    },
+    "O-IDENT": {
+     "agrees": 10107,
+     "chain_located_rule_unchecked": 1641,
+     "rule_unchecked": 4
+    },
+    "O-LIMIT": {
+     "agrees": 521
+    },
+    "O-OPERATION": {
+     "agrees": 838
+    },
+    "O-REG": {
+     "agrees": 2050
+    },
+    "O-REPR-STRUCT": {
+     "agrees": 43239,
+     "kind_differs": 2,
+     "path_not_comparable": 2,
+     "top_index_out_of_range": 1
+    },
+    "O-TARGET": {
+     "agrees": 638
+    },
+    "O-TRIGGER": {
+     "effect_type_unchecked": 11
+    }
+   },
+   "delivery": ".git/pi-semantic-goal/runs/perf/calib_delivery",
+   "schema": "second-impl-full-pool-content-v1",
+   "statuses": {
+    "agrees": 76209,
+    "chain_located_rule_unchecked": 1641,
+    "effect_type_unchecked": 11,
+    "kind_differs": 2,
+    "path_not_comparable": 2,
+    "rule_unchecked": 4,
+    "top_index_out_of_range": 1
+   },
+   "totals": {
+    "agrees": 76209,
+    "differs": 5,
+    "records": 77870,
+    "scripts": 319,
+    "unjudged": 1656
+   },
+   "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+  }
+ ],
+ "schema": "second-impl-full-pool-content-calibration-v1"
+}
