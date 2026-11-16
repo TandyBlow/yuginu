@@ -3,12 +3,15 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
+const { extensionPaths, latestGoal, isRetryableConnectionError } = require('./retry-policy.cjs');
+const { createReconnect } = require('./reconnect.cjs');
 const root = path.resolve(__dirname, '../..');
 const runDir = path.resolve(process.argv[2] || '');
 const runtimeBase = path.join(root, '.git', 'pi-semantic-goal') + path.sep;
 if (!runDir.startsWith(runtimeBase)) throw new Error('Runtime directory outside project .git/pi-semantic-goal');
 fs.mkdirSync(runDir, { recursive: true });
 const statusFile = path.join(runDir, 'status.json');
+const previous = fs.existsSync(statusFile) ? JSON.parse(fs.readFileSync(statusFile, 'utf8')) : null;
 const status = { supervisorPid: process.pid, startedAt: new Date().toISOString(), root, phase: 'starting', budget: null };
 const save = () => fs.writeFileSync(statusFile, JSON.stringify(status, null, 2));
 save();
@@ -24,6 +27,10 @@ const cli = path.join(path.dirname(process.execPath), 'node_modules/@earendil-wo
 const args = [cli, '--mode', 'rpc', '--offline', '--approve', '--session-dir', path.join(runDir, 'sessions'),
   '--name', '固定全集 Lua 语义翻译与独立验收', '--append-system-prompt',
   '用户明确要求启动后台总 goal、不设预算、每个完成的逻辑改动验证后立即提交。必须先读 script_model/docs/wire/project-goal-pi-v1.md。保留既有未跟踪文件，只暂存本次明确路径；不代替未决用户裁定，不擅改冻结合同。'];
+if (previous?.session?.sessionFile) args.push('--session', previous.session.sessionFile);
+const agentDir = env.PI_CODING_AGENT_DIR || path.join(env.USERPROFILE, '.pi', 'agent');
+args.push('--no-extensions');
+for (const extension of extensionPaths(agentDir, runDir)) args.push('--extension', extension);
 const child = spawn(process.execPath, args, { cwd: root, env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
 status.piPid = child.pid;
 save();
@@ -31,6 +38,7 @@ child.stderr.pipe(errors);
 const pending = new Map();
 let seq = 0;
 function send(command) {
+  reconnect.command(command);
   const id = `host-${++seq}`;
   record({ hostCommand: { ...command, id } });
   return new Promise((resolve, reject) => {
@@ -38,6 +46,7 @@ function send(command) {
     child.stdin.write(JSON.stringify({ ...command, id }) + '\n');
   });
 }
+const reconnect = createReconnect({ status, save, send, record });
 let buffer = '';
 child.stdout.setEncoding('utf8');
 child.stdout.on('data', chunk => {
@@ -63,16 +72,18 @@ child.stdout.on('data', chunk => {
       if (e.message.errorMessage) status.lastError = e.message.errorMessage;
       save();
     }
+    reconnect.event(e);
   }
 });
 child.on('error', error => { status.phase = 'failed'; status.error = error.message; save(); });
 child.on('exit', (code, signal) => {
+  reconnect.close();
   status.phase = 'exited'; status.exitCode = code; status.signal = signal; save();
   for (const p of pending.values()) p.reject(new Error(`pi exited ${code}`));
   pending.clear(); clearInterval(controlTimer); events.end(); errors.end();
 });
 // Append RPC commands to control.jsonl for inspection, steering, /goal pause or resume.
-let consumed = 0;
+let consumed = fs.existsSync(path.join(runDir, 'control.jsonl')) ? fs.statSync(path.join(runDir, 'control.jsonl')).size : 0;
 let reading = false;
 const controlFile = path.join(runDir, 'control.jsonl');
 fs.writeFileSync(controlFile, '', { flag: 'a' });
@@ -104,8 +115,13 @@ const objective = '完成 script_model/docs/wire/project-goal-pi-v1.md 的锁定
     await send({ type: 'prompt', message: '/ultracode status' });
     const initial = await send({ type: 'get_state' });
     status.session = initial.data; save();
-    await send({ type: 'prompt', message: '/goal ' + objective });
-    status.goalCommandAccepted = true; status.goalSetAt = new Date().toISOString(); save();
+    const goal = latestGoal(initial.data?.sessionFile);
+    if (goal) {
+      if (goal.status === 'active' || (goal.status === 'blocked' && isRetryableConnectionError(previous?.lastError))) {
+        await send({ type: 'prompt', message: '/goal resume' });
+      }
+    } else await send({ type: 'prompt', message: '/goal ' + objective });
+    status.goalCommandAccepted = true; status.goalSetAt = previous?.goalSetAt || new Date().toISOString(); save();
     await send({ type: 'prompt', message: '/goal' });
     const current = await send({ type: 'get_state' });
     status.session = current.data; save();
