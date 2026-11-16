@@ -158,6 +158,49 @@ def review_negatives(out_path):
     return 0 if all(v['detected'] for v in cases.values()) else 1
 
 
+def effects_compare(extract_path, out_path):
+    """效果事实对账：独立效果身份/类型/码/装配序列 vs 生产 V2。"""
+    from script_model.wire import closure_v2
+
+    from . import effects_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    rows = []
+    for path in sorted(payload['facts']):
+        rows.extend(effects_stage.compare_script(path, payload['facts'][path],
+                                                 closure_v2.doc(path)))
+    pathlib.Path(out_path).write_text(
+        chr(10).join(json.dumps(row, ensure_ascii=False, sort_keys=True)
+                     for row in rows) + chr(10), encoding='utf-8',
+        newline=chr(10))
+    summary = effects_stage.summarize(rows)
+    pathlib.Path(out_path).with_suffix('.summary.json').write_text(
+        json.dumps({'schema': 'second-impl-effects-compare-v1',
+                    'source': payload.get('source'), 'rows': len(rows),
+                    **summary}, ensure_ascii=False, sort_keys=True, indent=1)
+        + chr(10), encoding='utf-8', newline=chr(10))
+    print(json.dumps(summary, ensure_ascii=False))
+    return 0 if not any(v for k, v in summary['statuses'].items()
+                        if k != 'compared') else 1
+
+
+def effects_negatives(out_path):
+    """效果切片的负控制。"""
+    from . import effects_stage
+    cases = {}
+    for name, fn in (('drop_settype', effects_stage.negative_drop_settype),
+                     ('wrong_code', effects_stage.negative_wrong_code),
+                     ('invent_effect', effects_stage.negative_invent_effect)):
+        cases[name] = fn(_source)
+    payload = {'schema': 'second-impl-effects-negatives-v1',
+               'source': {'zip_sha256': _sha(ZIP)},
+               'cases': cases}
+    pathlib.Path(out_path).write_text(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=1)
+        + chr(10), encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: v['detected'] for k, v in cases.items()}))
+    return 0 if all(v['detected'] for v in cases.values()) else 1
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -174,6 +217,11 @@ def main(argv=None):
     if argv[0] == 'review-negatives':
         return review_negatives(argv[1] if len(argv) > 1 else
                                 'review-negatives.json')
+    if argv[0] == 'effects-compare':
+        return effects_compare(argv[1], argv[2])
+    if argv[0] == 'effects-negatives':
+        return effects_negatives(argv[1] if len(argv) > 1 else
+                                 'effects-negatives.json')
     if argv[0] == 'factory-negatives':
         return factory_negatives(argv[1] if len(argv) > 1 else
                                  'factory-negatives.json')

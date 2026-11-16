@@ -119,15 +119,20 @@ def arity(closures_params, vararg, arg_count):
     return 'more' if arg_count > len(closures_params) else 'fewer'
 
 
-def resolve(path, ref, loader, definitions):
-    """内层调用名 → 定义（同脚本优先，其次公共库）。"""
+def resolve(path, ref, loader, definitions, index=None):
+    """内层调用名 → 定义（同脚本优先，其次公共库）。
+
+    给了 `index`（`source_cache.SourceIndex`）时，公共库的定义表按源码身份复用，
+    不再每次重新解析；没给则保持逐次解析（小样本/单测路径）。
+    """
     name = short_name(ref)
     hit = definitions.get(name) or definitions.get(ref)
     if hit is not None:
         return {'where': path, **hit}
     for library in LIBRARIES:
-        lib_body = lua_parse_stmt.parse(loader(library))
-        candidate = _definitions(lib_body).get(name)
+        candidate = (index.definitions(library) if index is not None else
+                     _definitions(lua_parse_stmt.parse(loader(library))))
+        candidate = candidate.get(name)
         if candidate is not None:
             return {'where': library, **candidate}
     return None

@@ -11,9 +11,11 @@ import hashlib
 import json
 import pathlib
 import sys
+import time
 import zipfile
 
-from . import slice_factory, slice_role, slice_sites
+from . import (slice_discover, slice_effects, slice_factory,
+               slice_role, slice_sites, source_cache)
 
 ZIP = 'D:/software/MDPro3/Data/script.zip'
 
@@ -76,6 +78,54 @@ def extract_review(discovery_path, out_path):
     return 0
 
 
+def extract_effects(discovery_path, out_path):
+    """独立提取：逐脚本效果事实（类型组合/码/装配序列/身份）。
+
+    `discovery.json` 提供脚本清单；传 `-` 表示按固定语料全量（13,224）。
+    """
+    if discovery_path == '-':
+        with zipfile.ZipFile(ZIP) as archive:
+            paths = sorted(n for n in archive.namelist() if n.endswith('.lua'))
+    else:
+        discovery = json.loads(pathlib.Path(discovery_path).read_text('utf-8'))
+        paths = sorted(discovery.get('paths') or [])
+    facts = {}
+    checkpoint = pathlib.Path(out_path + '.progress')
+    started = time.monotonic()
+    last = [started]
+    with zipfile.ZipFile(ZIP) as archive:
+        loader = lambda path: archive.read(path).decode('utf-8')
+        index = source_cache.SourceIndex(loader)
+        for done, path in enumerate(paths, 1):
+            facts[path] = slice_effects.effect_facts(index.text(path), path,
+                                                     loader, index)
+            now = time.monotonic()
+            if (done == 1 or done % 200 == 0 or
+                    done == len(paths) or now - last[0] >= 10):
+                last[0] = now
+                elapsed = now - started
+                checkpoint.write_text(
+                    json.dumps({'done': done, 'total': len(paths),
+                                'elapsed_s': round(elapsed, 1),
+                                'effects': sum(len(v) for v in
+                                               facts.values()),
+                                'cache': index.counters},
+                               sort_keys=True) + chr(10), encoding='utf-8')
+                print(f'progress {done}/{len(paths)} '
+                      f'{elapsed:.1f}s cache={index.counters}', flush=True)
+    payload = {'schema': 'second-impl-effects-extract-v1',
+               'source': {'zip_sha256': hashlib.sha256(
+                   pathlib.Path(ZIP).read_bytes()).hexdigest(),
+                   'scripts': len(paths)},
+               'facts': facts}
+    pathlib.Path(out_path).write_text(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(f'effects extract: scripts={len(paths)} '
+          f'effects={sum(len(v) for v in facts.values())}')
+    return 0
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -85,6 +135,11 @@ def main(argv=None):
         return extract(argv[1], argv[2])
     if argv[0] == 'extract-review':
         return extract_review(argv[1], argv[2])
+    if argv[0] == 'extract-effects':
+        return extract_effects(argv[1], argv[2])
+    if argv[0] == 'code-pairs':
+        from . import run_codepairs
+        return run_codepairs.code_pairs(argv[1])
     print(f'unknown command {argv[0]} (compare/negatives live in '
           f'slice_stage.run_stage)')
     return 2
