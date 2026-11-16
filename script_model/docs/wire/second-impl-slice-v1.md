@@ -160,7 +160,14 @@ PYTHONPATH=script_model/docs/wire python -m slice_stage.run_stage  negatives <ne
   `aux.NecroValleyFilter()` 的内层空实参当作「无参工厂」）。要证伪这一点需要
   第三方依据（引擎/Lua 参考），不属本切片。
 
-## 8. 下一步（按缺口族扩大）
+## 8. 后续切片（已落地）
+
+- `second-impl-factory-v1.md`：G-dynamic 的**工厂关系**（262 个 chained call 全部
+  解析到「返回闭包」的定义，生产只保留嵌套调用形状）。
+- `second-impl-review-v1.md`：G-review 的**装配角色关系**（72 个位点里 71 个与
+  生产 role 一致，1 个两侧一致地判为未装配）。
+
+## 9. 下一步（按缺口族扩大）
 
 1. 把切片从「位点内容」扩到「位点语义」：G-dynamic 的闭包返回关系、G-review
    的端点缺失归类，各自需要独立侧从源码读出的前提（工厂函数定义体、调用点

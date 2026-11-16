@@ -1,0 +1,52 @@
+{
+ "cases": {
+  "no_invented_roles": {
+   "after": {
+    "mapping_size": 0
+   },
+   "before": {
+    "mapping_size": 0
+   },
+   "detected": true,
+   "expected": "no_invented_roles",
+   "mutation": "none (control: library file has no effect wiring)"
+  },
+  "wiring_removed": {
+   "after": {
+    "ctlop_roles": []
+   },
+   "before": {
+    "ctlop_roles": [
+     "operation"
+    ]
+   },
+   "detected": true,
+   "expected": "wiring_disappears",
+   "mutation": "replace the SetOperation target with nil"
+  },
+  "wiring_retargeted": {
+   "after": {
+    "ctlcon": [
+     "condition",
+     "operation"
+    ],
+    "ctlop": []
+   },
+   "before": {
+    "ctlcon": [
+     "condition"
+    ],
+    "ctlop": [
+     "operation"
+    ]
+   },
+   "detected": true,
+   "expected": "role_moves_to_other_function",
+   "mutation": "retarget SetOperation to c11508758.ctlcon"
+  }
+ },
+ "schema": "second-impl-review-negatives-v1",
+ "source": {
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}
