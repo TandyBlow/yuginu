@@ -1,0 +1,29 @@
+{
+ "attr_count_agrees": 2908,
+ "attr_sequence_agrees": 2908,
+ "code_status": {
+  "both_absent": 378,
+  "code_agrees": 2398,
+  "code_differs": 132
+ },
+ "compare_artifact_sha256": "8c81a65289a568bf26d32a1af19779779f070b3a5eee0b3f823b72a5da3ed1d0",
+ "effects_compared": 2908,
+ "effects_mine": 2908,
+ "rows": 2908,
+ "run": {
+  "commit": "fcab062"
+ },
+ "schema": "second-impl-effects-compare-v1",
+ "source": {
+  "command": "python -m slice_stage.run_stage effects-compare <extract> <out.jsonl>",
+  "scripts": 1018,
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ },
+ "statuses": {
+  "compared": 2908
+ },
+ "type_status": {
+  "both_absent": 215,
+  "type_agrees": 2693
+ }
+}

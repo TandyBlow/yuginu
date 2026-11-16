@@ -1,0 +1,54 @@
+{
+ "cases": {
+  "drop_settype": {
+   "after": {
+    "types": [
+     null,
+     "EFFECT_TYPE_FIELD",
+     "EFFECT_TYPE_SINGLE",
+     null
+    ]
+   },
+   "before": {
+    "type": "EFFECT_TYPE_SINGLE"
+   },
+   "detected": true,
+   "expected": "type_disappears",
+   "mutation": "replace the SetType argument with 0"
+  },
+  "invent_effect": {
+   "after": {
+    "effects": 5
+   },
+   "before": {
+    "effects": 4
+   },
+   "detected": true,
+   "expected": "effect_count_increases",
+   "mutation": "inject local e9=Effect.CreateEffect(c)"
+  },
+  "wrong_code": {
+   "after": {
+    "codes": [
+     "EVENT_TO_GRAVE",
+     "EFFECT_SPSUMMON_PROC",
+     "EFFECT_SET_ATTACK",
+     "EFFECT_SET_DEFENSE"
+    ]
+   },
+   "before": {
+    "code": "EFFECT_SPSUMMON_CONDITION"
+   },
+   "detected": true,
+   "expected": "code_changes",
+   "mutation": "replace EFFECT_SPSUMMON_CONDITION with EVENT_TO_GRAVE"
+  }
+ },
+ "run": {
+  "commit": "fcab062"
+ },
+ "schema": "second-impl-effects-negatives-v1",
+ "source": {
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}

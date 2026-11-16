@@ -13,7 +13,7 @@ import sys
 import time
 import zipfile
 
-from . import slice_effects, source_cache
+from . import slice_discover, slice_effects, source_cache
 
 ZIP = 'D:/software/MDPro3/Data/script.zip'
 

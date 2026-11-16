@@ -1,0 +1,20 @@
+{
+ "run": {
+  "commit": "fcab062",
+  "elapsed_s": 9.0
+ },
+ "schema": "second-impl-effects-v1",
+ "source": {
+  "command": "python -m second_impl.run_review extract-effects <sample.json> <out>",
+  "effects": 2908,
+  "extract_artifact_sha256": "ed558a029e4ba8b64bee31d7c27b45e2e865174107ce0b4c357b979a62745e91",
+  "origins": {
+   "clone": 214,
+   "create": 2689,
+   "helper_created": 5
+  },
+  "sample_basis": "sorted(corpus)[::13]",
+  "scripts": 1018,
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}

@@ -17,67 +17,10 @@
 
 只读源码，不查合同表、不判定合法性。
 """
-from . import lua_parse_stmt, slice_effects_ast as ast_mod, slice_factory
+from . import lua_parse_stmt, slice_effects_ast as ast_mod
+from . import slice_effects_helper as helper_mod
 
 EFFECT_OBJECT_FACTORY = 'Effect.CreateEffect'
-
-
-def helper_returns_effect(path, value, loader, cache, index=None):
-    """`x = f(...)` 里 f 的定义是否返回效果对象（只凭源码判定）。
-
-    判定方式：把 f 解析到定义（同脚本 → utility.lua → procedure.lua），看它的
-    返回表达式里有没有 `Effect.CreateEffect(...)`。解析不到就不判（不猜）。
-    """
-    if not isinstance(value, dict) or value.get('kind') != 'call':
-        return None
-    callee = value.get('callee') or {}
-    if callee.get('kind') == 'name':
-        ref = callee.get('name') or ''
-    elif callee.get('kind') == 'field':
-        obj = callee.get('obj') or {}
-        if obj.get('kind') != 'name':
-            return None
-        ref = f"{obj.get('name')}.{callee.get('name')}"
-    else:
-        return None
-    key = (path, ref)
-    if key in cache:
-        return cache[key]
-    if index is not None:
-        found = index.resolve(path, ref)
-    else:
-        definitions = slice_factory._definitions(lua_parse_stmt.parse(
-            loader(path)))
-        found = slice_factory.resolve(path, ref, loader, definitions)
-    verdict = None if found is None else _returns_effect(found['body'])
-    cache[key] = verdict
-    return verdict
-
-
-def _returns_effect(body):
-    """函数体是否「返回一个效果对象」（两种源码形态）：
-
-    - `return Effect.CreateEffect(...)`；
-    - `local x=Effect.CreateEffect(...) ... return x`（工厂把效果存本地再返回）。
-    """
-    created = set()
-    for stmt in body:
-        names, values = ast_mod._assigned(stmt)
-        for name, value in zip(names, values):
-            if ast_mod._is_create(value):
-                created.add(name)
-    for stmt in body:
-        if stmt.get('kind') != 'return':
-            continue
-        for expr in stmt.get('exprs') or []:
-            if isinstance(expr, dict) and expr.get('kind') == 'name' and                     expr.get('name') in created:
-                return True
-            found = []
-            ast_mod._calls(expr, found)
-            if any(ast_mod._is_create(call) for call in found):
-                return True
-        return False
-    return False
 
 
 def effect_facts(src, path=None, loader=None, index=None):
@@ -108,7 +51,7 @@ def effect_facts(src, path=None, loader=None, index=None):
             origin = 'create'
         elif ast_mod._clone_of(value) in known:
             origin = 'clone'
-        elif path and (index or loader) and helper_returns_effect(
+        elif path and (index or loader) and helper_mod.returns_effect(
                 path, value, loader, cache, index):
             origin = 'helper_created'
         else:
