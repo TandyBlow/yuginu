@@ -1,0 +1,73 @@
+{
+ "metric": "role bindings (condition/cost/target/operation/limit/duration): assembly method, bound function or value, definition existence, parameters and source sha256 vs independent parse",
+ "negatives": {
+  "cases": 1276,
+  "detected": 1014,
+  "kinds": [
+   "invent_role_function",
+   "wrong_params",
+   "wrong_script_sha",
+   "wrong_value"
+  ],
+  "no_fixture": 262,
+  "scripts": 319,
+  "sha256": "d70d6882e8edb432da94250c24ac63dbc9205319212f7d1e8c6916f415824d5e"
+ },
+ "not_covered": [
+  "body_domain_id mapping",
+  "runtime correctness of the bound function",
+  "role records outside the 319-script calibration set"
+ ],
+ "result": {
+  "by_obligation": {
+   "O-CONDITION": {
+    "agrees": 392
+   },
+   "O-COST": {
+    "agrees": 145
+   },
+   "O-DURATION": {
+    "agrees": 228
+   },
+   "O-LIMIT": {
+    "agrees": 521
+   },
+   "O-OPERATION": {
+    "agrees": 838
+   },
+   "O-TARGET": {
+    "agrees": 638
+   }
+  },
+  "limit": "binding consistency only; runtime behaviour of the bound function and effect-object identity are not judged",
+  "operation_methods_accepted": [
+   "SetOperation",
+   "SetValue"
+  ],
+  "statuses": {
+   "agrees": 2762
+  }
+ },
+ "run": {
+  "commits": [
+   "8581518"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-role-content-v1",
+ "source": {
+  "delivery_manifest_sha256": "cb555c2d3bd2376ac784edbad03d59a018e307c6fd7d688a47e0d85bb24f097d",
+  "obligations": [
+   "O-CONDITION",
+   "O-COST",
+   "O-DURATION",
+   "O-LIMIT",
+   "O-OPERATION",
+   "O-TARGET"
+  ],
+  "records": 2762,
+  "records_artifact_sha256": "0be82f1ef7d56dccd688d37ecf0b50fe03a11a44da46688685db532d90b05a03",
+  "scripts": 319,
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}
