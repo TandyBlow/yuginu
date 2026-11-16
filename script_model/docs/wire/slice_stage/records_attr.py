@@ -96,21 +96,61 @@ def _same_literal(actual, claimed):
     return actual is not None and _unquote(actual) == _unquote(claimed)
 
 
-def _is_effect_rhs(node):
-    """右值是否是效果创建/克隆/已认定的辅助工厂。"""
-    kind = (node or {}).get('kind')
+def _is_effect_rhs(node, function_node=None, line=0, depth=0):
+    """右值能否**由源码证明**新建了效果对象 → True / False / None（证不出）。
+
+    `Clone` 只是方法名：`Group.CreateGroup()` 的返回值也能 `:Clone()`，
+    `Unrelated.CreateEffect()` 也叫 CreateEffect。所以这里按接收者身份判：
+
+    - `Effect.CreateEffect(...)` / `Effect.Clone(x)`：接收者必须是未遮蔽的
+      `Effect` 命名空间（参数或同名局部即视为遮蔽 → 证不出）；
+    - `x:Clone()`：`x` 在使用点之前的最近局部绑定本身要能证明是效果对象；
+    - 其它（裸 `CreateEffect(...)`、`f():Clone()`、索引接收者）→ 证不出。
+
+    证明链最多 4 层，够覆盖 `e1=CreateEffect` → `e2=e1:Clone()` → `e3=e2:Clone()`。
+    """
+    if depth > 4 or not isinstance(node, dict):
+        return None
+    kind = node.get('kind')
     if kind == 'invoke' and node.get('method') == 'Clone':
-        return True
+        obj = node.get('obj') or {}
+        if obj.get('kind') != 'name':
+            return None
+        return _proven_effect_local(function_node, obj.get('name'),
+                                    line, depth + 1)
     if kind == 'call':
         callee = node.get('callee') or {}
-        if callee.get('kind') == 'field':
-            obj = callee.get('obj') or {}
-            name = callee.get('name')
-            if obj.get('kind') == 'name' and obj.get('name') == 'Effect' and \
-                    name in ('CreateEffect', 'Clone'):
-                return True
-        return None  # 辅助工厂需要解析定义，这里不判（不猜）
+        if callee.get('kind') != 'field':
+            return None                      # 裸 `CreateEffect(...)`：无证据
+        obj = callee.get('obj') or {}
+        if obj.get('kind') != 'name':
+            return None
+        if obj.get('name') != 'Effect':
+            return False                     # `Unrelated.CreateEffect(...)`
+        if records_scope.shadowed(function_node, 'Effect', line):
+            return None                      # `Effect` 被遮蔽，证明不出
+        name = callee.get('name')
+        if name == 'CreateEffect':
+            return True
+        if name == 'Clone':
+            args = node.get('args') or []
+            if not args or (args[0] or {}).get('kind') != 'name':
+                return None
+            return _proven_effect_local(function_node,
+                                        args[0].get('name'), line, depth + 1)
+        return False
     return False
+
+
+def _proven_effect_local(function_node, name, line, depth):
+    """局部绑定的值能否证明是效果对象；参数/无绑定 → 证不出。"""
+    if not name or function_node is None or depth > 4:
+        return None
+    hit = records_scope.binding(function_node, name, line)
+    if hit is None:
+        return None
+    bind_line, rhs = hit
+    return _is_effect_rhs(rhs, function_node, bind_line, depth)
 
 
 def check_decl_attr(path, record, statements):
@@ -316,22 +356,27 @@ def check_ident(path, record, statements, top_statements=None, functions=None):
             row['status'] = 'chain_head_not_binding'
             row['enclosing_kind'] = (enclosing or {}).get('kind')
             return row
-        verdict = _is_effect_rhs(head)
+        function_node = located[0][0] if isinstance(located[0][0], dict) and             located[0][0].get('kind') in ('function_def', 'local_function')             else None
+        if function_node is None:
+            parts = ptr.lstrip('/').split('/')
+            function_node = (functions or {}).get(parts[1])                 if len(parts) > 1 else None
+        creation_line = (enclosing.get('line') or head.get('line') or 0)
+        verdict = _is_effect_rhs(head, function_node, creation_line)
         if payload.get('recv_kind') != 'Effect':
             row['status'] = 'recv_kind_unchecked'
             row['reason'] = 'declared_receiver_not_effect'
             return row
         if verdict is None:
             row['status'] = 'recv_kind_unchecked'
-            row['reason'] = 'helper_factory_not_resolved'
+            row['reason'] = 'creation_receiver_unproven'
             return row
         if not verdict:
             row['status'] = 'recv_kind_differs'
+            row['reason'] = 'creation_receiver_not_effect'
             return row
         local_name = (enclosing.get('names')
                       or [node.get('name') for node in
                           (enclosing.get('targets') or [])] or [None])[0]
-        function_node = located[0][0] if isinstance(located[0][0], dict) and             located[0][0].get('kind') in ('function_def', 'local_function')             else None
         receiver = _receiver_name(last)
         row['local_name'] = local_name
         row['receiver'] = receiver

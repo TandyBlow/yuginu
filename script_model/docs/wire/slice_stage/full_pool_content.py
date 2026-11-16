@@ -29,10 +29,14 @@ ZIP_SHA = ('daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef')
 ROLE_METHODS = records_role.ROLE_METHODS
 
 # 状态三类：一致 / 如实未判 / 有差异。未判不是「一致」，也不算差异。
+# 「未判」= 受检字段没被证明，也没被推翻。任何**不能从源码闭合**的状态都在这里，
+# 否则会被算进「差异」，把诚实未判说成实现错误。
 UNJUDGED_STATUSES = ('chain_located_rule_unchecked', 'rule_unchecked',
                      'effect_type_unchecked', 'endpoint_not_in_contract',
                      'receiver_grounded_only', 'endpoint_only',
-                     'args_unverified')
+                     'args_unverified', 'recv_kind_unchecked',
+                     'receiver_unbound', 'ambiguous_call',
+                     'chain_head_not_binding', 'not_statement_scoped')
 
 
 def _slug(path):

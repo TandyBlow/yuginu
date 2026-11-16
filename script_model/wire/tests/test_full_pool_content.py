@@ -88,10 +88,13 @@ class ViewTests(unittest.TestCase):
         statuses = {row['status'] for row in rows}
         assert 'kind_differs' in statuses
         assert 'chain_located_rule_unchecked' in statuses
-        assert fpc.UNJUDGED_STATUSES == ('chain_located_rule_unchecked',
-                                         'rule_unchecked',
-                                         'effect_type_unchecked',
-                                         'endpoint_not_in_contract',
-                                         'receiver_grounded_only',
-                                         'endpoint_only',
-                                         'args_unverified')
+        for status in ('chain_located_rule_unchecked', 'rule_unchecked',
+                       'effect_type_unchecked', 'endpoint_not_in_contract',
+                       'receiver_grounded_only', 'endpoint_only',
+                       'args_unverified', 'recv_kind_unchecked',
+                       'receiver_unbound'):
+            assert status in fpc.UNJUDGED_STATUSES
+        # 「差异」只留给真正被推翻的字段
+        for status in ('kind_differs', 'args_differ', 'endpoint_differs',
+                       'recv_kind_differs', 'code_differs'):
+            assert status not in fpc.UNJUDGED_STATUSES

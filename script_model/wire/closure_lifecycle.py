@@ -5,6 +5,7 @@ from .closure_rules import SET_ROLE
 
 DECL_METHODS = {m for m, r in SET_ROLE.items()
                 if r.startswith(('effect_', 'handler_'))}
+CREATE_METHODS = ('CreateEffect', 'Clone')
 
 
 def _ident(row):
@@ -19,7 +20,7 @@ def _ev(row):
 
 def _effect_var(row, node):
     """Effect-object variable this row manipulates (create target or arg)."""
-    if (row['callee'] or {}).get('method') == 'CreateEffect':
+    if (row['callee'] or {}).get('method') in CREATE_METHODS:
         stmt = closure_v2.try_node(row['path'],
                                    row['ptr'].rsplit('/values/', 1)[0])
         targets = stmt.get('targets', []) if isinstance(stmt, dict) else []
@@ -49,6 +50,7 @@ def _record(row, rows, var, ledger_ptr):
                                 'arg_ptr': f'{ptr}/args/0'}
     if creation is None or not assembly or not registration['call_ptr']:
         return None
+        return None
     return {
         'creation': {'call_ptr': creation, 'owner_kind': 'Card',
                      'source_candidates': [{'ptr': creation,
@@ -71,7 +73,7 @@ def _fn_of_creation(path, creation, rows, span=None):
     fallback = None
     for (path2, ptr), other in rows.items():
         if path2 != path or (other.get('callee') or {}).get('method') \
-                != 'CreateEffect':
+                not in CREATE_METHODS:
             continue
         if closure_v2.try_node(path, ptr) != creation:
             continue

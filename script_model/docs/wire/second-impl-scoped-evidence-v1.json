@@ -1,8 +1,8 @@
 {
  "artifacts": {
-  "coverage_sha256": "e97c3b8eb8a01fe7050ae0ab4f04f6df67888214753a19591fc67484fd6e070a",
-  "diffs_sha256": "32d6b6389684117b5474a864a718f09b6295d54ff5c83499a93a812d0d9ed910",
-  "per_script_sha256": "3d6068b4e64af8358184666a44caa7e9127c295bb9af3b2a9475a8ad87a9cbba"
+  "coverage_sha256": "9dda0a1a9541a8d7f86716929eebd2f8a07cdb623f8b1c6e811bcf188f86b6cc",
+  "diffs_sha256": "234102e694363d57220806ab8e6015508e70b9e2f0c6bdaf896c13ab508cb557",
+  "per_script_sha256": "8e9c4a6b54d281da49452d536190edd30ec9d4c49a499eb50c6a31a8a6ed5de1"
  },
  "checked_fields": [
   "O-REPR-STRUCT node kind/const/name/literal/op at the same path",
@@ -15,13 +15,15 @@
   "O-IDENT IR-ALIAS Param claim: receiver is a function parameter, or a local bound directly from one",
   "role bindings: method, bound function (through alias), definition file/params/sha256",
   "O-REG assembly membership/cross-effect/creation-pointer",
-  "O-TRIGGER SetCode constant and SetType collected between binding and target"
+  "O-TRIGGER SetCode constant and SetType collected between binding and target",
+  "O-IDENT IR-LOCAL-CREATE / clone receivers: source binding proof of an effect object (Effect namespace unshadowed; x:Clone() receiver binding proven, max 4 links)"
  ],
  "coverage": {
   "O-CONDITION": {
    "recorded": 379,
    "records_without_site": 13,
    "sites": 379,
+   "unrecorded_by_kind": {},
    "unrecorded_sites": 0,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
@@ -30,31 +32,57 @@
    "recorded": 114,
    "records_without_site": 31,
    "sites": 114,
+   "unrecorded_by_kind": {},
    "unrecorded_sites": 0,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
   },
   "O-DEP": {
-   "recorded": 9445,
+   "recorded": 9335,
+   "records_without_site": 110,
+   "sites": 10631,
+   "unrecorded_by_kind": {
+    "creation": 799,
+    "hint": 440,
+    "registration": 57
+   },
+   "unrecorded_sites": 1296,
+   "unrecorded_with_contract_endpoint": 1239,
+   "unrecorded_without_contract_endpoint": 57
+  },
+  "O-DEP@local_endpoint": {
+   "recorded": 0,
    "records_without_site": 0,
-   "sites": 14608,
-   "unrecorded_sites": 5163,
-   "unrecorded_with_contract_endpoint": 1319,
-   "unrecorded_without_contract_endpoint": 3844
+   "sites": 2413,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 2413,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-DEP@non_contract": {
+   "recorded": 0,
+   "records_without_site": 0,
+   "sites": 1526,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 1526,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
   },
   "O-DURATION": {
    "recorded": 183,
    "records_without_site": 0,
    "sites": 189,
+   "unrecorded_by_kind": {},
    "unrecorded_sites": 6,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
   },
   "O-IDENT": {
-   "recorded": 964,
-   "records_without_site": 0,
+   "recorded": 965,
+   "records_without_site": 52,
    "sites": 967,
-   "unrecorded_sites": 3,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 2,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
   },
@@ -62,6 +90,7 @@
    "recorded": 521,
    "records_without_site": 0,
    "sites": 521,
+   "unrecorded_by_kind": {},
    "unrecorded_sites": 0,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
@@ -70,6 +99,7 @@
    "recorded": 723,
    "records_without_site": 98,
    "sites": 723,
+   "unrecorded_by_kind": {},
    "unrecorded_sites": 0,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
@@ -78,15 +108,17 @@
    "recorded": 637,
    "records_without_site": 1,
    "sites": 637,
+   "unrecorded_by_kind": {},
    "unrecorded_sites": 0,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
   },
   "O-TRIGGER": {
-   "recorded": 10,
+   "recorded": 11,
    "records_without_site": 0,
    "sites": 870,
-   "unrecorded_sites": 860,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 859,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
   }
@@ -110,44 +142,122 @@
   "records": 88427
  },
  "pool_diagnostic": {
-  "agrees": 2134626,
+  "agrees": 2141777,
   "artifacts": {
-   "coverage_sha256": "ec0cb76d67de8f9df9a4a6f9b437bc84f91b688b03fde64429160fc195d0a920",
+   "coverage_sha256": "8d117692ea09917808189ce847a7ed633bc5f27723dd88f264c1baa4bdd4e85e",
    "diffs_sha256": "c4387ac1848a7b54828febfd131bc14b8c6c9f609c5a6a44df10a0a6e5455aea",
-   "per_script_sha256": "300bc38df4ea11d05e69b22963954d69a1dca1eca1abd451ce01693f82a0141f"
+   "per_script_sha256": "2d22d74284461db489949d36e8aba5416c333686172ebec7371902cce4f7d1a1"
   },
   "coverage": {
+   "O-CONDITION": {
+    "recorded": 12250,
+    "records_without_site": 576,
+    "sites": 12250,
+    "unrecorded_by_kind": {},
+    "unrecorded_sites": 0,
+    "unrecorded_with_contract_endpoint": 0,
+    "unrecorded_without_contract_endpoint": 0
+   },
+   "O-COST": {
+    "recorded": 4491,
+    "records_without_site": 713,
+    "sites": 4491,
+    "unrecorded_by_kind": {},
+    "unrecorded_sites": 0,
+    "unrecorded_with_contract_endpoint": 0,
+    "unrecorded_without_contract_endpoint": 0
+   },
    "O-DEP": {
-    "recorded": 297672,
-    "sites": 451438,
-    "unrecorded_sites": 153766,
-    "unrecorded_with_contract_endpoint": 43877,
-    "unrecorded_without_contract_endpoint": 109889
+    "recorded": 295826,
+    "records_without_site": 1846,
+    "sites": 339335,
+    "unrecorded_by_kind": {
+     "creation": 28273,
+     "hint": 13463,
+     "registration": 1773
+    },
+    "unrecorded_sites": 43509,
+    "unrecorded_with_contract_endpoint": 41736,
+    "unrecorded_without_contract_endpoint": 1773
+   },
+   "O-DEP@local_endpoint": {
+    "recorded": 0,
+    "records_without_site": 0,
+    "sites": 63720,
+    "unrecorded_by_kind": {},
+    "unrecorded_sites": 63720,
+    "unrecorded_with_contract_endpoint": 0,
+    "unrecorded_without_contract_endpoint": 0
+   },
+   "O-DEP@non_contract": {
+    "recorded": 0,
+    "records_without_site": 0,
+    "sites": 47227,
+    "unrecorded_by_kind": {},
+    "unrecorded_sites": 47227,
+    "unrecorded_with_contract_endpoint": 0,
+    "unrecorded_without_contract_endpoint": 0
+   },
+   "O-DURATION": {
+    "recorded": 6622,
+    "records_without_site": 0,
+    "sites": 6742,
+    "unrecorded_by_kind": {},
+    "unrecorded_sites": 120,
+    "unrecorded_with_contract_endpoint": 0,
+    "unrecorded_without_contract_endpoint": 0
    },
    "O-IDENT": {
-    "recorded": 33894,
+    "recorded": 33899,
+    "records_without_site": 2234,
     "sites": 33979,
-    "unrecorded_sites": 85
+    "unrecorded_by_kind": {},
+    "unrecorded_sites": 80,
+    "unrecorded_with_contract_endpoint": 0,
+    "unrecorded_without_contract_endpoint": 0
+   },
+   "O-LIMIT": {
+    "recorded": 11722,
+    "records_without_site": 0,
+    "sites": 11723,
+    "unrecorded_by_kind": {},
+    "unrecorded_sites": 1,
+    "unrecorded_with_contract_endpoint": 0,
+    "unrecorded_without_contract_endpoint": 0
+   },
+   "O-OPERATION": {
+    "recorded": 23957,
+    "records_without_site": 3365,
+    "sites": 23958,
+    "unrecorded_by_kind": {},
+    "unrecorded_sites": 1,
+    "unrecorded_with_contract_endpoint": 0,
+    "unrecorded_without_contract_endpoint": 0
+   },
+   "O-TARGET": {
+    "recorded": 19146,
+    "records_without_site": 36,
+    "sites": 19146,
+    "unrecorded_by_kind": {},
+    "unrecorded_sites": 0,
+    "unrecorded_with_contract_endpoint": 0,
+    "unrecorded_without_contract_endpoint": 0
    },
    "O-TRIGGER": {
     "recorded": 695,
+    "records_without_site": 0,
     "sites": 31415,
-    "unrecorded_sites": 30720
+    "unrecorded_by_kind": {},
+    "unrecorded_sites": 30720,
+    "unrecorded_with_contract_endpoint": 0,
+    "unrecorded_without_contract_endpoint": 0
    }
   },
-  "delivery": "script_model/_out/pool_delivery_full2 (gitignored)",
+  "delivery": "script_model/_out/pool_delivery_full3",
   "differs": 0,
-  "dual_run": {
-   "elapsed_seconds": 170.7,
-   "identical": true,
-   "second_run": ".git/pi-semantic-goal/runs/fpc_pool_alias3"
-  },
-  "label": "diagnostic under the same checked fields; not whole semantic verification",
-  "one_production_defect_found_and_fixed": "closure-effect-type-binding-v1.md",
-  "records": 2229318,
-  "scripts": 13224,
+  "records": 2236469,
   "statuses": {
-   "agrees": 2134626,
+   "agrees": 2141777,
    "endpoint_not_in_contract": 6208,
    "receiver_grounded_only": 88427,
    "rule_unchecked": 57
@@ -156,16 +266,39 @@
  },
  "schema": "second-impl-scoped-evidence-v1",
  "statuses": {
-  "agrees": 74666,
+  "agrees": 74803,
   "endpoint_not_in_contract": 154,
   "receiver_grounded_only": 3025,
   "rule_unchecked": 25
  },
- "supersedes": "second-impl-calibration-zero-diff-v1.json (its wording \"no records contradict the source\" was too broad)",
+ "supersedes": {
+  "historics": [
+   {
+    "calibration_agrees": 68908,
+    "label": "record-to-source shape only"
+   },
+   {
+    "calibration_agrees": 72445,
+    "label": "after direction audit (dependency sites = any call)"
+   },
+   {
+    "calibration_agrees": 74666,
+    "calibration_records": 77870,
+    "label": "zero-arg comparison + Param assertion",
+    "pool_agrees": 2134626,
+    "pool_records": 2229318
+   },
+   {
+    "label": "clone creation claimed by method name (withdrawn as false positive)",
+    "pool_records": 2236910
+   }
+  ],
+  "second-impl-calibration-zero-diff-v1.json": "zero-difference wording withdrawn"
+ },
  "totals": {
-  "agrees": 74666,
+  "agrees": 74803,
   "differs": 0,
-  "records": 77870,
+  "records": 78007,
   "scripts": 319,
   "unjudged": 3204
  },
@@ -176,7 +309,8 @@
   "endpoints outside the frozen contract (Q10)",
   "cross-statement/cross-effect data flow, lifecycle, registration ownership",
   "O-REG whether an effect should be registered; O-ACTION note fields; O-FIDELITY",
-  "record omission beyond the enumerated site families"
+  "record omission beyond the enumerated site families",
+  "clone receivers that are parameters, cross-function returns or table entries: unproven, recorded as recv_kind_unchecked / creation_receiver_unproven"
  ],
- "wording": "zero differences detected within the checked fields listed above; this is not semantic acceptance and does not reduce any unclaimed obligation"
+ "wording": "No differences were found in the explicitly checked fields; the unjudged rows are not agreements, and this is not semantic acceptance."
 }

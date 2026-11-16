@@ -86,13 +86,91 @@ def assignment(path, use_ptr, var):
     return hit[1], hit[2]
 
 
+EFFECT_NAMESPACE = 'Effect'
+
+
+def _namespace_shadowed(path, use_ptr, name=EFFECT_NAMESPACE):
+    """函数内是否把 `Effect` 声明成了参数或局部变量。
+
+    遮蔽后 `Effect.CreateEffect(...)` 可能完全是别的对象；证明不出就不认领。
+    认不出函数语境时同样按「已遮蔽」处理（保守，宁可少认领）。
+    """
+    fn = use_ptr.split('/')[2] if use_ptr.startswith('/functions/') else None
+    fndef = ((closure_v2.doc(path) or {}).get('functions') or {}).get(fn)
+    if fndef is None:
+        return True
+    for param in fndef.get('params') or []:
+        if (param.get('name') if isinstance(param, dict) else param) == name:
+            return True
+    stack = [fndef.get('body')]
+    while stack:
+        node = stack.pop()
+        if isinstance(node, dict):
+            if node.get('node') == 'LocalAssign':
+                for target in node.get('targets') or []:
+                    if isinstance(target, dict) and target.get('id') == name:
+                        return True
+            stack.extend(value for value in node.values()
+                         if isinstance(value, (dict, list)))
+        elif isinstance(node, list):
+            stack.extend(node)
+    return False
+
+
+def _proven_local(path, use_ptr, name, depth):
+    if not name or depth > 4:
+        return False
+    hit = assignment(path, use_ptr, name)
+    if hit is None:
+        return False
+    ptr, value = hit
+    return proven_creation(path, ptr, value, name, depth + 1)
+
+
+def proven_creation(path, use_ptr, value, var=None, depth=0):
+    """源码能否证明 `value` 新建了一个**效果对象**。
+
+    形态相同不代表身份相同——`Group.CreateGroup()` 也能 `:Clone()`，
+    `Unrelated.CreateEffect()` 也叫 CreateEffect。所以要求：
+
+    - `Effect.CreateEffect(...)`：接收者是未遮蔽的 `Effect` 命名空间；
+    - `Effect.Clone(x)`：同上，且 `x` 本身已证明是效果对象；
+    - `x:Clone()`：`x` 在同一函数里、使用点之前的最近绑定已证明是效果对象；
+    - 其它形态（裸 `CreateEffect(...)`、`f():Clone()`、索引接收者）→ 证不出。
+
+    False 表示「不能证明」，调用方必须记未判或缺口，不得据此认领记录。
+    """
+    form = closure_v2.creation_form(value)
+    if form is None:
+        return False
+    callee = value.get('callee') or {}
+    if form == 'static':
+        obj = callee.get('obj') or {}
+        if not obj:
+            return False            # 裸 `CreateEffect(...)`：没有命名空间证据
+        if obj.get('node') != 'Name' or obj.get('id') != EFFECT_NAMESPACE:
+            return False
+        if _namespace_shadowed(path, use_ptr):
+            return False
+        if (callee.get('name') or '').split('.')[-1] == 'CreateEffect':
+            return True
+        args = value.get('args') or [{}]
+        if args[0].get('node') != 'Name':
+            return False
+        return _proven_local(path, use_ptr, args[0].get('id'), depth)
+    obj = value.get('obj') or {}
+    if obj.get('node') != 'Name':
+        return False
+    return _proven_local(path, use_ptr, obj.get('id'), depth)
+
+
 def creation_ptr(path, use_ptr, var):
-    """作用域感知的 `var = Effect.CreateEffect(...)` 创建点 ptr。"""
+    """作用域感知的创建点 ptr；只有证明是效果对象时才返回。"""
     hit = assignment(path, use_ptr, var)
     if hit is None:
         return None
     ptr, value = hit
-    if (value.get('callee') or {}).get('name') != 'CreateEffect':
+    if not proven_creation(path, ptr, value, var):
         return None
     return f'{ptr}/values/0'
 
@@ -107,7 +185,7 @@ def _all_assignments(stmts, prefix, var, out):
 
 
 def creation_ptr_unique(path, fn, var):
-    """函数内 var 唯一赋值且为 CreateEffect 时返回其 ptr（否则 None）。"""
+    """函数内 var 唯一赋值且为创建调用（CreateEffect/Clone）时返回其 ptr。"""
     doc = closure_v2.doc(path) or {}
     fndef = doc.get('functions', {}).get(fn)
     if fndef is None:
@@ -117,6 +195,6 @@ def creation_ptr_unique(path, fn, var):
     if len(hits) != 1:
         return None
     ptr, value = hits[0][1], hits[0][2]
-    if (value.get('callee') or {}).get('name') != 'CreateEffect':
+    if not proven_creation(path, ptr, value, var):
         return None
     return f'{ptr}/values/0'
