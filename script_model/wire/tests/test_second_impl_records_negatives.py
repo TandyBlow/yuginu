@@ -78,6 +78,27 @@ class NegativeTests(unittest.TestCase):
                               view['index'], self.names)
         self.assertEqual(row['status'], 'endpoint_receiver_shadowed')
 
+    def test_expression_argument_pointer_is_checked(self):
+        record = dep('/functions/s.f/body/body/2', args=[
+            {'slot': 0, 'literal': None, 'value_kind': 'expr',
+             'ptr': '/functions/s.f/body/body/2/expr/args/0'}])
+        row = fpc.check_script('p', [record], self.view, self.names,
+                               lambda _p: None, {}, {})[0]
+        self.assertEqual(row['status'], 'agrees')
+        case = neg.wrong_expr_slot('p', record, self.view, self.names, {})
+        self.assertTrue(case['detected'])
+        self.assertEqual(case['observed'], 'args_differ')
+
+    def test_unresolved_argument_pointer_is_reported(self):
+        record = dep('/functions/s.f/body/body/2', args=[
+            {'slot': 0, 'literal': None, 'value_kind': 'expr',
+             'ptr': '/functions/s.f/body/body/2/expr/args/9'}])
+        row = fpc.check_script('p', [record], self.view, self.names,
+                               lambda _p: None, {}, {})[0]
+        self.assertNotEqual(row['status'], 'agrees')
+        self.assertEqual(row['args_mismatched'][0]['reason'],
+                         'arg_ptr_unresolved')
+
     def test_removed_record_detected(self):
         records = [ident('/functions/s.f/body/body/1/branches/0/cond',
                          'IR-ALIAS', 'Param'),

@@ -177,6 +177,25 @@ def invented_record(path, records, view, names):
             'status': 'no_fixture', 'reason': 'no_sites'}
 
 
+def wrong_expr_slot(path, record, view, names, returns=None):
+    """把「表达式实参」的槽号改掉：必须报实参不一致，不能继续算一致。"""
+    payload = (record.get('representations') or [{}])[0].get('payload') or {}
+    args = payload.get('args') or []
+    index = next((i for i, item in enumerate(args)
+                  if item.get('literal') is None
+                  and item.get('value_kind') == 'expr'
+                  and isinstance(item.get('slot'), int)), None)
+    if index is None:
+        return {'name': 'wrong_expr_slot', 'status': 'no_fixture',
+                'detected': False, 'reason': 'no_expression_argument'}
+    forged = copy.deepcopy(record)
+    forged_args = forged['representations'][0]['payload']['args']
+    forged_args[index]['slot'] = args[index]['slot'] + 1
+    row = records_content.check_record(path, forged, view['index'], names)
+    return {'name': 'wrong_expr_slot', 'detected': row['status'] != 'agrees',
+            'observed': row['status'], 'expected': 'args_differ'}
+
+
 def run(path, records, view, names, returns, limit=None):
     cases = {}
     ident = [r for r in records if r.get('obligation') == 'O-IDENT']
@@ -212,4 +231,14 @@ def run(path, records, view, names, returns, limit=None):
             'name': 'same_method_other_receiver', 'detected': False,
             'status': 'no_fixture',
             'reason': 'no_pair_with_same_method_other_receiver'}
+    for record in dep:
+        case = wrong_expr_slot(path, record, view, names, returns)
+        if case.get('status') != 'no_fixture':
+            cases['wrong_expr_slot'] = case
+            break
+    else:
+        cases['wrong_expr_slot'] = {'name': 'wrong_expr_slot',
+                                    'detected': False,
+                                    'status': 'no_fixture',
+                                    'reason': 'no_expression_argument'}
     return cases

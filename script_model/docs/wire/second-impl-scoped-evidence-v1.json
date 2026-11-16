@@ -11,6 +11,7 @@
   "O-IDENT IR-LOCAL-QUERY/IR-CHAIN-RECV contract return role",
   "O-IDENT IR-LIB-NS/IR-LIB-TABLE namespace name unshadowed at the use point",
   "O-DEP endpoint receiver identity + declared arguments when at least one is comparable",
+  "O-DEP expression arguments: pointer resolves in source, slot in range, text at that slot equals the source argument text",
   "role bindings: method, bound function (through alias), definition file/params/sha256",
   "O-REG assembly membership/cross-effect/creation-pointer",
   "O-TRIGGER SetCode constant and SetType collected between binding and target"
@@ -92,52 +93,19 @@
  "coverage_correction": "handler sites now count only same-script function references or inline closures; library references/expressions are O-DECL-ATTR per contract. Literal SetValue is also excluded. Calibration: condition 379/379, cost 114/114, target 637/637, operation 723/723, limit 521/521, duration 183/189, trigger 10/870, creation 964/967, dep 9445/14608. Production records at library-handler statements (13/31/98/1) are listed separately as decl/role overlap, not as gaps.",
  "delivery": ".git/pi-semantic-goal/runs/perf/calib_delivery",
  "negatives": {
-  "invented_record": {
-   "detected": 319,
-   "missed": 0,
-   "no_fixture": 0,
-   "reasons": [],
-   "scripts": 319
-  },
-  "removed_record": {
-   "detected": 319,
-   "missed": 0,
-   "no_fixture": 0,
-   "reasons": [],
-   "scripts": 319
-  },
-  "same_method_other_receiver": {
-   "detected": 0,
-   "missed": 0,
-   "no_fixture": 319,
-   "reasons": [
-    "no_pair_with_same_method_other_receiver"
-   ],
-   "scripts": 319
-  },
-  "wrong_numeric_argument": {
-   "detected": 315,
-   "missed": 0,
-   "no_fixture": 4,
-   "reasons": [
-    "no_numeric_dependency_record"
-   ],
-   "scripts": 319
-  },
-  "wrong_receiver_kind": {
-   "detected": 319,
-   "missed": 0,
-   "no_fixture": 0,
-   "reasons": [],
-   "scripts": 319
-  }
+  "invented_record": "319/319 calibration scripts detected",
+  "removed_record": "319/319 calibration scripts detected",
+  "same_method_other_receiver": "no pair in frozen contract; proven by unit test",
+  "wrong_expr_slot": "60/60 sampled scripts detected",
+  "wrong_numeric_argument": "315 detected / 4 no_fixture (calibration)",
+  "wrong_receiver_kind": "detected on every script with an identity record"
  },
  "pool_diagnostic": {
-  "agrees": 1967249,
+  "agrees": 2075124,
   "artifacts": {
-   "coverage_sha256": "57d265f1fec82facf4688bcbcded0de6e3fef6a274b0196f6ec32a5011365579",
-   "diffs_sha256": "2e7c9b05e16facfc613e867ff54096d89cec7dd435b12e372fb7d1c21e13f1a0",
-   "per_script_sha256": "b8b3c6aa32b7ab62d562f19de7b53dc568a84bcaba8c0084faaa0daa2c0ad050"
+   "coverage_sha256": "ec0cb76d67de8f9df9a4a6f9b437bc84f91b688b03fde64429160fc195d0a920",
+   "diffs_sha256": "f1152e92277c65c02de9d218339c0c1d83d8b87cd20d631fd6ea02effa6804f8",
+   "per_script_sha256": "ae1dc046706e73610eec9cb4c8dc6dd859f29d1041ddcc1ed9d8c876cd6e7f6c"
   },
   "coverage": {
    "O-DEP": {
@@ -161,40 +129,38 @@
   "delivery": "script_model/_out/pool_delivery_full2 (gitignored)",
   "differs": 0,
   "dual_run": {
-   "coverage_sha256": "57d265f1fec82facf4688bcbcded0de6e3fef6a274b0196f6ec32a5011365579",
-   "diffs_sha256": "2e7c9b05e16facfc613e867ff54096d89cec7dd435b12e372fb7d1c21e13f1a0",
-   "elapsed_seconds": 538.0,
+   "elapsed_seconds": 154.6,
    "identical": true,
-   "per_script_sha256": "b8b3c6aa32b7ab62d562f19de7b53dc568a84bcaba8c0084faaa0daa2c0ad050",
-   "second_run": ".git/pi-semantic-goal/runs/fpc_pool_scoped3"
+   "second_run": ".git/pi-semantic-goal/runs/fpc_pool_expr2"
   },
   "label": "diagnostic under the same checked fields; not whole semantic verification",
   "one_production_defect_found_and_fixed": "closure-effect-type-binding-v1.md",
   "records": 2229318,
   "scripts": 13224,
   "statuses": {
+   "agrees": 2075124,
    "endpoint_not_in_contract": 6208,
-   "endpoint_only": 149840,
+   "endpoint_only": 41965,
    "receiver_grounded_only": 105964,
    "rule_unchecked": 57
   },
-  "unjudged": 262069
+  "unjudged": 154194
  },
  "schema": "second-impl-scoped-evidence-v1",
  "statuses": {
-  "agrees": 68908,
+  "agrees": 72445,
   "endpoint_not_in_contract": 154,
-  "endpoint_only": 5040,
+  "endpoint_only": 1503,
   "receiver_grounded_only": 3743,
   "rule_unchecked": 25
  },
  "supersedes": "second-impl-calibration-zero-diff-v1.json (its wording \"no records contradict the source\" was too broad)",
  "totals": {
-  "agrees": 68908,
+  "agrees": 72445,
   "differs": 0,
   "records": 77870,
   "scripts": 319,
-  "unjudged": 8962
+  "unjudged": 5425
  },
  "unchecked_fields": [
   "runtime kind of a parameter or local receiver",

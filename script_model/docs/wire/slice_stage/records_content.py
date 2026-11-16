@@ -230,6 +230,26 @@ def check_record(path, record, index, names):
     for arg in payload.get('args') or []:
         literal = arg.get('literal')
         slot = arg.get('slot')
+        if literal is None and arg.get('value_kind') == 'expr'                 and isinstance(slot, int):
+            # 记录声称「第 slot 个实参是这个表达式，指针在这儿」：两件都能查
+            arg_ptr = arg.get('ptr') or ''
+            node2, _why = _locate(arg_ptr, index)
+            if node2 is None:
+                mismatched.append({'slot': slot, 'claimed': 'expr',
+                                   'source': None,
+                                   'reason': 'arg_ptr_unresolved'})
+                continue
+            if not 0 <= slot < len(call['args']):
+                mismatched.append({'slot': slot, 'claimed': _text(node2),
+                                   'source': None,
+                                   'reason': 'slot_out_of_range'})
+                continue
+            compared += 1
+            if _text(node2) != call['args'][slot]:
+                mismatched.append({'slot': slot, 'claimed': _text(node2),
+                                   'source': call['args'][slot],
+                                   'reason': 'expr_text_differs'})
+            continue
         if literal is None or not isinstance(slot, int):
             skipped += 1
             continue
