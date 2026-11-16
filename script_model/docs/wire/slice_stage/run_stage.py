@@ -201,6 +201,58 @@ def effects_negatives(out_path):
     return 0 if all(v['detected'] for v in cases.values()) else 1
 
 
+def shapes_compare(extract_path, out_path):
+    """语句形状对账：独立形状序列 vs 生产 V2 语句序列。"""
+    from script_model.wire import closure_v2
+
+    from . import shapes_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    rows = []
+    for path in sorted(payload['shapes']):
+        rows.extend(shapes_stage.compare_script(
+            path, payload['shapes'][path], closure_v2.doc(path)))
+    pathlib.Path(out_path).write_text(
+        chr(10).join(json.dumps(row, ensure_ascii=False, sort_keys=True)
+                     for row in rows) + chr(10), encoding='utf-8',
+        newline=chr(10))
+    summary = shapes_stage.summarize(rows)
+    summary['differences_by_kind'] = shapes_stage.classify(rows)
+    pathlib.Path(out_path).with_suffix('.summary.json').write_text(
+        json.dumps({'schema': 'second-impl-shapes-compare-v1',
+                    'source': payload.get('source'), 'rows': len(rows),
+                    **summary}, ensure_ascii=False, sort_keys=True, indent=1)
+        + chr(10), encoding='utf-8', newline=chr(10))
+    print(json.dumps({'functions_compared': summary['functions_compared'],
+                      'shape_agree': summary['shape_agree'],
+                      'length_agree': summary['length_agree'],
+                      'statuses': summary['statuses'],
+                      'differences_by_kind': summary['differences_by_kind']},
+                     ensure_ascii=False))
+    return 0 if not [k for k in summary['statuses']
+                     if k.startswith('function_missing')] else 1
+
+
+def shapes_negatives(extract_path, out_path):
+    """语句形状切片负控制：在独立侧注入已知错误，看本阶段是否检出。"""
+    from script_model.wire import closure_v2
+
+    from . import shapes_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    cases = {}
+    for path in sorted(payload['shapes'])[:3]:
+        for name, case in shapes_stage.run_negatives(
+                path, payload['shapes'][path], closure_v2.doc(path)).items():
+            cases[f'{name}@{path}'] = case
+    payload_out = {'schema': 'second-impl-shapes-negatives-v1',
+                   'source': {'zip_sha256': _sha(ZIP)},
+                   'cases': cases}
+    pathlib.Path(out_path).write_text(
+        json.dumps(payload_out, ensure_ascii=False, sort_keys=True, indent=1)
+        + chr(10), encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: v['detected'] for k, v in cases.items()}))
+    return 0 if all(v['detected'] for v in cases.values()) else 1
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -217,6 +269,10 @@ def main(argv=None):
     if argv[0] == 'review-negatives':
         return review_negatives(argv[1] if len(argv) > 1 else
                                 'review-negatives.json')
+    if argv[0] == 'shapes-compare':
+        return shapes_compare(argv[1], argv[2])
+    if argv[0] == 'shapes-negatives':
+        return shapes_negatives(argv[1], argv[2])
     if argv[0] == 'effects-compare':
         return effects_compare(argv[1], argv[2])
     if argv[0] == 'effects-negatives':

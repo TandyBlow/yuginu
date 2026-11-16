@@ -4,7 +4,7 @@
 与 lua_parse_stmt 分工：块控制流（if/while/for/repeat）在那边，这里只处理不需要
 额外块结构的语句；节点仍保留逐字原文与行号。
 """
-from . import lua_expr
+from . import lua_expr, lua_parse_stmt
 
 
 def _span(parser, start_tok):
@@ -14,7 +14,7 @@ def _span(parser, start_tok):
 
 def _do(parser, start):
     parser.take('do')
-    body = block(parser)
+    body = lua_parse_stmt.block(parser)
     parser.expect('end')
     node = {'kind': 'do', 'body': body}
     node.update(_span(parser, start))

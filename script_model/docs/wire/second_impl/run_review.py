@@ -15,7 +15,7 @@ import time
 import zipfile
 
 from . import (slice_discover, slice_effects, slice_factory,
-               slice_role, slice_sites, source_cache)
+               slice_role, slice_shapes, slice_sites, source_cache)
 
 ZIP = 'D:/software/MDPro3/Data/script.zip'
 
@@ -126,6 +126,46 @@ def extract_effects(discovery_path, out_path):
     return 0
 
 
+def extract_shapes(discovery_path, out_path):
+    """独立提取：逐脚本的顶层函数语句形状序列（只读源码）。"""
+    discovery = json.loads(pathlib.Path(discovery_path).read_text('utf-8'))
+    paths = discovery.get('paths')
+    if paths is None:
+        paths = sorted({p for fam in discovery['families'].values()
+                        for p in fam['paths']})
+    paths = sorted(paths)
+    shapes = {}
+    started = time.monotonic()
+    checkpoint = pathlib.Path(out_path + '.progress')
+    with zipfile.ZipFile(ZIP) as archive:
+        loader = lambda path: archive.read(path).decode('utf-8')
+        index = source_cache.SourceIndex(loader)
+        for done, path in enumerate(paths, 1):
+            shapes[path] = _as_lists(slice_shapes.function_shapes(
+                index.text(path)))
+            if done == 1 or done % 50 == 0 or done == len(paths):
+                checkpoint.write_text(json.dumps(
+                    {'done': done, 'total': len(paths),
+                     'elapsed_s': round(time.monotonic() - started, 1)},
+                    sort_keys=True) + chr(10), encoding='utf-8')
+    payload = {'schema': 'second-impl-shapes-extract-v1',
+               'source': {'zip_sha256': hashlib.sha256(
+                   pathlib.Path(ZIP).read_bytes()).hexdigest(),
+                   'scripts': len(paths),
+                   'functions': sum(len(v) for v in shapes.values())},
+               'shapes': shapes}
+    pathlib.Path(out_path).write_text(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(f'shapes extract: scripts={len(paths)} '
+          f'functions={payload["source"]["functions"]}')
+    return 0
+
+
+def _as_lists(shapes):
+    return {name: [list(s) for s in rows] for name, rows in shapes.items()}
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -137,6 +177,8 @@ def main(argv=None):
         return extract_review(argv[1], argv[2])
     if argv[0] == 'extract-effects':
         return extract_effects(argv[1], argv[2])
+    if argv[0] == 'extract-shapes':
+        return extract_shapes(argv[1], argv[2])
     if argv[0] == 'code-pairs':
         from . import run_codepairs
         return run_codepairs.code_pairs(argv[1])
