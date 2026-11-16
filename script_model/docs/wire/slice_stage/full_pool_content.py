@@ -21,7 +21,7 @@ import zipfile
 from second_impl import lua_parse_stmt
 
 from . import (records_attr, records_content, records_reg, records_repr,
-               records_role)
+               records_role, records_trigger)
 
 ZIP_PATH = 'D:/software/MDPro3/Data/script.zip'
 ZIP_SHA = ('daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef')
@@ -102,7 +102,8 @@ def check_script(path, records, view, names, sources, funcs_cache):
             row = records_reg.check_registration(path, record, view['index'],
                                                  by_id)
         elif obligation == 'O-TRIGGER':
-            row = records_reg.check_trigger(path, record, view['index'])
+            row = records_trigger.check_trigger(path, record,
+                                                view['index'])
         elif obligation == 'O-ACTION':
             row = records_reg.check_action(path, record, view['index'], names)
         else:

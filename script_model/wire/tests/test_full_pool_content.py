@@ -79,14 +79,15 @@ class ViewTests(unittest.TestCase):
             'script/x.lua',
             [record('O-REPR-STRUCT', '/functions/s.con/body/body/0',
                     {'node_kind': 'InventedStep'}),
-             record('O-TRIGGER',
-                    '/functions/s.initial_effect/body/body/2/expr',
-                    {'code': 'EFFECT_CANNOT_ATTACK',
-                     'effect_type': 'EFFECT_TYPE_SINGLE'})],
+             record('O-IDENT',
+                    '/functions/s.initial_effect/body/body/4/expr',
+                    {'chain': ['/functions/s.initial_effect',
+                               '/functions/s.initial_effect/body/body/4/expr'],
+                     'recv_kind': 'Effect', 'rule_id': 'IR-ALIAS'})],
             self.view, self.names, self.sources, self.cache)
         statuses = {row['status'] for row in rows}
         assert 'kind_differs' in statuses
-        assert 'effect_type_unchecked' in statuses
+        assert 'chain_located_rule_unchecked' in statuses
         assert fpc.UNJUDGED_STATUSES == ('chain_located_rule_unchecked',
                                          'rule_unchecked',
                                          'effect_type_unchecked')

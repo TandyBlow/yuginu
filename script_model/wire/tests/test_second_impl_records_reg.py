@@ -87,7 +87,8 @@ class TriggerActionTests(unittest.TestCase):
         cls.index = rc.script_index(SRC)
         cls.names = rc.primitive_names()
 
-    def test_trigger_code_agrees_but_type_unchecked(self):
+    def test_trigger_code_and_type_agree(self):
+        # `SetType` 在上一句，跨语句收集后应判一致（见 records_trigger）
         record = {'id': 't', 'obligation': 'O-TRIGGER',
                   'evidence': {'source_ptr':
                                '/functions/s.initial_effect/body/body/2/expr'},
@@ -95,8 +96,9 @@ class TriggerActionTests(unittest.TestCase):
                       'code': 'EFFECT_CANNOT_ATTACK',
                       'effect_type': 'EFFECT_TYPE_SINGLE'}}]}
         row = rg.check_trigger('p', record, self.index)
-        self.assertEqual(row['status'], 'effect_type_unchecked')
+        self.assertEqual(row['status'], 'agrees')
         self.assertEqual(row['source_code'], 'EFFECT_CANNOT_ATTACK')
+        self.assertEqual(row['claimed_effect_type'], 'EFFECT_TYPE_SINGLE')
 
     def test_trigger_code_differs(self):
         record = {'id': 't', 'obligation': 'O-TRIGGER',

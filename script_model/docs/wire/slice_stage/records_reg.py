@@ -13,7 +13,7 @@
 - **O-ACTION（动作原语）**：某条语句调用了哪个动作原语、实参是什么。可核对：终点名映射
   自合同登记表，实参文本与记录一致（数字按值比）。
 """
-from . import records_attr, records_content, records_repr
+from . import records_attr, records_content, records_repr, records_trigger
 
 CREATE_ENDPOINTS = ('Effect.CreateEffect', 'CreateEffect', 'Clone')
 
@@ -72,43 +72,8 @@ def check_registration(path, record, index, records_by_id):
 
 
 def check_trigger(path, record, index):
-    payload = _payload(record)
-    ptr = (record.get('evidence') or {}).get('source_ptr') or ''
-    row = {'path': path, 'id': record.get('id'), 'obligation': 'O-TRIGGER',
-           'ptr': ptr}
-    node, reason = records_content._locate(ptr, index)
-    if node is None:
-        row['status'] = reason
-        return row
-    calls = records_content.calls_in(node)
-    set_code = [call for call in calls if call['endpoint'].endswith('SetCode')]
-    row['source_endpoints'] = [call['endpoint'] for call in calls]
-    if not set_code:
-        row['status'] = 'code_call_missing'
-        return row
-    claimed = payload.get('code')
-    actual = set_code[0]['args'][0] if set_code[0]['args'] else None
-    row['claimed_code'] = claimed
-    row['source_code'] = actual
-    if claimed is not None and actual is not None and \
-            records_attr._same_literal(actual, claimed) is False:
-        row['status'] = 'code_differs'
-        return row
-    claimed_type = payload.get('effect_type')
-    row['claimed_effect_type'] = claimed_type
-    if claimed_type:
-        types = [call for call in calls
-                 if call['endpoint'].endswith('SetType')]
-        if not types:
-            # 同一效果的 SetType 可能在前面的语句里：本片不猜，如实记未判
-            row['status'] = 'effect_type_unchecked'
-            return row
-        row['source_types'] = types[0]['args']
-        if not any(claimed_type in arg for arg in types[0]['args']):
-            row['status'] = 'effect_type_differs'
-            return row
-    row['status'] = 'agrees'
-    return row
+    """触发码检查委托给 `records_trigger`（含跨语句 SetType 收集）。"""
+    return records_trigger.check_trigger(path, record, index)
 
 
 def check_action(path, record, index, names):
