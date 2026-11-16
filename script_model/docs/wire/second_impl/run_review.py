@@ -14,7 +14,7 @@ import sys
 import time
 import zipfile
 
-from . import (slice_discover, slice_effects, slice_factory,
+from . import (slice_discover, slice_effects, slice_exprs, slice_factory,
                slice_role, slice_shapes, slice_sites, source_cache)
 
 ZIP = 'D:/software/MDPro3/Data/script.zip'
@@ -177,6 +177,9 @@ def main(argv=None):
         return extract_review(argv[1], argv[2])
     if argv[0] == 'extract-effects':
         return extract_effects(argv[1], argv[2])
+    if argv[0] == 'extract-exprs':
+        from . import run_exprs
+        return run_exprs.extract(argv[1], argv[2])
     if argv[0] == 'extract-shapes':
         return extract_shapes(argv[1], argv[2])
     if argv[0] == 'code-pairs':

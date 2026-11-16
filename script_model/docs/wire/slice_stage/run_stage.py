@@ -253,6 +253,77 @@ def shapes_negatives(extract_path, out_path):
     return 0 if all(v['detected'] for v in cases.values()) else 1
 
 
+def exprs_compare(extract_path, out_path):
+    """表达式内容对账：独立签名多重集摘要 vs 生产 V2（读源码仅为补差异明细）。"""
+    import zipfile
+
+    from script_model.wire import closure_v2
+
+    from . import exprs_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    digests = payload['digests']
+    rows = []
+    mismatched = []
+    for path in sorted(digests):
+        script_rows = exprs_stage.compare_script(path, digests[path],
+                                                 closure_v2.doc(path))
+        rows.extend(script_rows)
+        if any(r['status'] == 'compared' and not r['digest_agree']
+               for r in script_rows):
+            mismatched.append(path)
+    details = []
+    if mismatched:
+        with zipfile.ZipFile(ZIP) as archive:
+            sources = {p: archive.read(p).decode('utf-8') for p in mismatched}
+        docs = {p: closure_v2.doc(p) for p in mismatched}
+        rows = exprs_stage.attach_details(rows, sources, docs)
+        details = [r['detail'] for r in rows if r.get('detail')]
+    pathlib.Path(out_path).write_text(
+        chr(10).join(json.dumps(row, ensure_ascii=False, sort_keys=True)
+                     for row in rows) + chr(10), encoding='utf-8',
+        newline=chr(10))
+    summary = exprs_stage.summarize(rows)
+    summary['scripts_with_differences'] = len(mismatched)
+    summary['details'] = details[:20]
+    pathlib.Path(out_path).with_suffix('.summary.json').write_text(
+        json.dumps({'schema': 'second-impl-exprs-compare-v1',
+                    'source': payload.get('source'), 'rows': len(rows),
+                    **summary}, ensure_ascii=False, sort_keys=True, indent=1)
+        + chr(10), encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: summary[k] for k in
+                      ('functions_compared', 'digest_agree', 'count_agree',
+                       'calls_independent', 'calls_production',
+                       'scripts_with_differences', 'statuses')},
+                     ensure_ascii=False))
+    return 0 if summary['digest_agree'] == summary['functions_compared'] and         not [k for k in summary['statuses'] if k.startswith('function_missing')]         else 1
+
+
+def exprs_negatives(extract_path, out_path):
+    """表达式切片负控制：在独立侧注入已知错误，看比较阶段是否检出。"""
+    import zipfile
+
+    from script_model.wire import closure_v2
+
+    from . import exprs_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    cases = {}
+    with zipfile.ZipFile(ZIP) as archive:
+        for path in sorted(payload['digests'])[:3]:
+            src = archive.read(path).decode('utf-8')
+            from second_impl import slice_exprs
+            sigs = slice_exprs.function_sigs(src)
+            for name, case in exprs_stage.run_negatives(
+                    path, sigs, closure_v2.doc(path)).items():
+                cases[f'{name}@{path}'] = case
+    out = {'schema': 'second-impl-exprs-negatives-v1',
+           'source': {'zip_sha256': _sha(ZIP)}, 'cases': cases}
+    pathlib.Path(out_path).write_text(
+        json.dumps(out, ensure_ascii=False, sort_keys=True, indent=1) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: v['detected'] for k, v in cases.items()}))
+    return 0 if all(v['detected'] for v in cases.values()) else 1
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -269,6 +340,10 @@ def main(argv=None):
     if argv[0] == 'review-negatives':
         return review_negatives(argv[1] if len(argv) > 1 else
                                 'review-negatives.json')
+    if argv[0] == 'exprs-compare':
+        return exprs_compare(argv[1], argv[2])
+    if argv[0] == 'exprs-negatives':
+        return exprs_negatives(argv[1], argv[2])
     if argv[0] == 'shapes-compare':
         return shapes_compare(argv[1], argv[2])
     if argv[0] == 'shapes-negatives':

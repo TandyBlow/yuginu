@@ -139,9 +139,10 @@ def prod_sig(node):
     if kind == 'UnOp':
         return ('unop', node.get('op'),
                 prod_sig(node.get('operand') or node.get('expr')))
-    if kind == 'Table':
-        return ('table', len(node.get('items') or node.get('fields') or ()))
-    if kind == 'FuncLit':
+    if kind in ('Table', 'TableLit'):
+        return ('table', len(node.get('items') or node.get('entries') or
+                             node.get('fields') or ()))
+    if kind in ('FunctionLit', 'FuncLit'):
         return ('function', tuple(node.get('params') or ()))
     if kind == 'Vararg':
         return ('vararg',)
