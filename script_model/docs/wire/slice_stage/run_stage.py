@@ -409,6 +409,86 @@ def top_shapes_compare(extract_path, out_path):
     return 0 if agree == len(rows) else 1
 
 
+def literals_compare(extract_path, out_path):
+    """字面量值对账：独立值多重集 vs 生产 V2 `Lit`。"""
+    from script_model.wire import closure_v2
+
+    from . import literals_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    rows = []
+    for path in sorted(payload['facts']):
+        mine = {}
+        for name, entries in payload['facts'][path].items():
+            restored = []
+            for key, kind, text in entries:
+                restored.append((_value_from_key(key), kind, text))
+            mine[name] = restored
+        script_rows = literals_stage.compare_script(path, mine,
+                                                    closure_v2.doc(path))
+        rows.extend(script_rows)
+    pathlib.Path(out_path).write_text(
+        chr(10).join(json.dumps(row, ensure_ascii=False, sort_keys=True)
+                     for row in rows) + chr(10), encoding='utf-8',
+        newline=chr(10))
+    summary = literals_stage.summarize(rows)
+    summary['source'] = payload.get('source')
+    pathlib.Path(out_path).with_suffix('.summary.json').write_text(
+        json.dumps({'schema': 'second-impl-literals-compare-v1', **summary},
+                   ensure_ascii=False, sort_keys=True, indent=1) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: summary[k] for k in
+                      ('functions_compared', 'values_agree', 'count_agree',
+                       'literals_independent', 'literals_production',
+                       'statuses')}, ensure_ascii=False))
+    return 0 if summary['values_agree'] == summary['functions_compared'] else 1
+
+
+def _value_from_key(key):
+    """落盘的比较键 → 值签名（只为对账复原，不参与判定）。"""
+    if key == 'nil':
+        return ('nil',)
+    head, _, rest = key.partition(':')
+    if head == 'bool':
+        return ('bool', rest == 'True')
+    if head == 'string':
+        return ('string', rest)
+    if head == 'unknown':
+        return ('unknown', rest)
+    if head == 'raw':
+        return (None, rest)
+    if head == 'int':
+        return (True, int(rest))
+    if head == 'float':
+        return (False, float(rest))
+    return ('unknown', key)
+
+
+def literals_negatives(extract_path, out_path):
+    """字面量切片负控制。"""
+    from script_model.wire import closure_v2
+
+    from . import literals_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    cases = {}
+    for path in sorted(payload['facts'])[:3]:
+        mine = {}
+        for name, entries in payload['facts'][path].items():
+            mine[name] = [(_value_from_key(key), kind, text)
+                          for key, kind, text in entries]
+        for name, case in literals_stage.run_negatives(
+                path, mine, closure_v2.doc(path)).items():
+            cases[f'{name}@{path}'] = case
+    out = {'schema': 'second-impl-literals-negatives-v1',
+           'source': {'zip_sha256': _sha(ZIP)}, 'cases': cases}
+    pathlib.Path(out_path).write_text(
+        json.dumps(out, ensure_ascii=False, sort_keys=True, indent=1) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: v['detected'] for k, v in cases.items()}))
+    # `no_fixture` 是「本脚本没有可注入的对象」，不算失败，也不算检出。
+    return 0 if all(v['detected'] or v.get('status') == 'no_fixture'
+                    for v in cases.values()) else 1
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -425,6 +505,10 @@ def main(argv=None):
     if argv[0] == 'review-negatives':
         return review_negatives(argv[1] if len(argv) > 1 else
                                 'review-negatives.json')
+    if argv[0] == 'literals-compare':
+        return literals_compare(argv[1], argv[2])
+    if argv[0] == 'literals-negatives':
+        return literals_negatives(argv[1], argv[2])
     if argv[0] == 'top-shapes-compare':
         return top_shapes_compare(argv[1], argv[2])
     if argv[0] == 'registrations-compare':

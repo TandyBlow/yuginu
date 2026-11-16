@@ -59,6 +59,48 @@ def extract(discovery_path, out_path):
 
 
 
+def extract_literals(discovery_path, out_path):
+    """独立提取：逐脚本各顶层函数的字面量（值 + 拼写），并汇总拼写损失。"""
+    discovery = json.loads(pathlib.Path(discovery_path).read_text('utf-8'))
+    paths = discovery.get('paths')
+    if paths is None:
+        paths = sorted({p for fam in discovery['families'].values()
+                        for p in fam['paths']})
+    paths = sorted(paths)
+    from . import slice_literals
+    facts = {}
+    totals = {'literals': 0, 'spelling_differs': 0}
+    kinds = {}
+    with zipfile.ZipFile(ZIP) as archive:
+        loader = lambda path: archive.read(path).decode('utf-8')
+        index = source_cache.SourceIndex(loader)
+        for path in paths:
+            lits = slice_literals.function_literals(index.text(path))
+            facts[path] = {name: [[slice_literals.value_key(v), kind, text]
+                                  for v, kind, text in rows]
+                           for name, rows in lits.items()}
+            summary = slice_literals.summarize(lits)
+            loss = slice_literals.spelling_loss(lits)
+            totals['literals'] += summary['literals']
+            totals['spelling_differs'] += loss['spelling_differs_from_value']
+            for kind, count in summary['by_spelling'].items():
+                kinds[kind] = kinds.get(kind, 0) + count
+    payload = {'schema': 'second-impl-literals-extract-v1',
+               'source': {'zip_sha256': hashlib.sha256(
+                   pathlib.Path(ZIP).read_bytes()).hexdigest(),
+                   'scripts': len(paths), 'literals': totals['literals'],
+                   'spelling_differs': totals['spelling_differs'],
+                   'by_spelling': dict(sorted(kinds.items()))},
+               'facts': facts}
+    pathlib.Path(out_path).write_text(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(f'literals extract: scripts={len(paths)} '
+          f'literals={totals["literals"]} '
+          f'spelling_differs={totals["spelling_differs"]}')
+    return 0
+
+
 def extract_top_shapes(discovery_path, out_path):
     """独立提取：逐脚本顶层语句形状（不含函数定义）。"""
     discovery = json.loads(pathlib.Path(discovery_path).read_text('utf-8'))
@@ -135,6 +177,8 @@ def main(argv=None):
     if len(argv) < 2:
         print(__doc__)
         return 2
+    if argv[0] == 'literals':
+        return extract_literals(argv[1], argv[2])
     if argv[0] == 'top-shapes':
         return extract_top_shapes(argv[1], argv[2])
     if argv[0] == 'registrations':
