@@ -599,13 +599,15 @@ def records_check(delivery_dir, out_path):
             src = archive.read(path).decode('utf-8')
             records = [json.loads(line) for line in
                        record_file.read_text('utf-8').splitlines()]
-            script_rows, shapes = records_stage.check_script(
-                path, src, records, closure_v2.doc(path))
+            doc_for = lambda dep_path: closure_v2.doc(dep_path)
+            script_rows, shapes = records_stage.check_script_with_deps(
+                path, src, records, closure_v2.doc(path), doc_for)
             rows.extend(script_rows)
             coverage[path] = records_stage.statement_coverage(shapes,
                                                                script_rows)
     summary = records_stage.summarize(rows)
     summary['by_obligation'] = records_stage.by_obligation(rows)
+    summary['deps'] = records_stage.summarize_deps(rows)
     summary['statement_coverage'] = {
         'statements': sum(v['statements'] for v in coverage.values()),
         'statements_with_records': sum(v['statements_with_records']
