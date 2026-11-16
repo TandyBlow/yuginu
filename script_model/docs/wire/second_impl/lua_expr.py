@@ -101,6 +101,7 @@ class Parser:
             self.take()
             body = self.funcbody()
             return {'kind': 'function', 'params': body['params'],
+                    'vararg': body.get('vararg', False),
                     'body': body['body'], 'text': body['text'],
                     'line': tok[2]}
         if tok[1] == '{':

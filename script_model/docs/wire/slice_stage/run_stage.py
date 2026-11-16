@@ -69,6 +69,51 @@ def negatives(out_path):
     return 0 if all(v['detected'] for v in payload['cases'].values()) else 1
 
 
+def factory_compare(extract_path, out_path):
+    """工厂关系对账：独立事实 + 生产 V2 → 逐位点三分类。"""
+    from script_model.wire import closure_v2
+
+    from . import factory_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    rows = []
+    for path in sorted(payload['facts']):
+        rows.extend(factory_stage.classify(path, payload['facts'][path],
+                                          closure_v2.doc(path)))
+    pathlib.Path(out_path).write_text(
+        chr(10).join(json.dumps(row, ensure_ascii=False, sort_keys=True)
+                    for row in rows) + chr(10), encoding='utf-8',
+        newline=chr(10))
+    summary = factory_stage.summarize(rows)
+    pathlib.Path(out_path).with_suffix('.summary.json').write_text(
+        json.dumps({'schema': 'second-impl-factory-compare-v1',
+                    'source': payload.get('source'), 'rows': len(rows),
+                    **summary}, ensure_ascii=False, sort_keys=True, indent=1)
+        + chr(10), encoding='utf-8', newline=chr(10))
+    print(json.dumps(summary, ensure_ascii=False))
+    return 0
+
+
+def factory_negatives(out_path):
+    """工厂关系切片的负控制。"""
+    from . import factory_stage
+    cases = {}
+    for name, fn in (('factory_not_a_factory',
+                      factory_stage.negative_factory_not_a_factory),
+                     ('closure_arity_change',
+                      factory_stage.negative_arity_change),
+                     ('undefined_factory',
+                      factory_stage.negative_undefined_factory)):
+        cases[name] = fn(_source)
+    payload = {'schema': 'second-impl-factory-negatives-v1',
+               'source': {'zip_sha256': _sha(ZIP)},
+               'cases': cases}
+    pathlib.Path(out_path).write_text(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=1)
+        + chr(10), encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: v['detected'] for k, v in cases.items()}))
+    return 0 if all(v['detected'] for v in cases.values()) else 1
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -78,6 +123,11 @@ def main(argv=None):
         return compare(argv[1], argv[2])
     if argv[0] == 'negatives':
         return negatives(argv[1] if len(argv) > 1 else 'slice-negatives.json')
+    if argv[0] == 'factory-compare':
+        return factory_compare(argv[1], argv[2])
+    if argv[0] == 'factory-negatives':
+        return factory_negatives(argv[1] if len(argv) > 1 else
+                                 'factory-negatives.json')
     print(f'unknown command {argv[0]}')
     return 2
 
