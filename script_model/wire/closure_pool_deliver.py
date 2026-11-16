@@ -13,6 +13,7 @@
 import hashlib
 import json
 import pathlib
+import time
 
 from . import closure_pool, closure_run, closure_v2
 
@@ -29,7 +30,7 @@ def _write_records(target, records):
     return hashlib.sha256(blob).hexdigest(), len(blob)
 
 
-def deliver(out_dir, wanted=None, progress=500):
+def deliver(out_dir, wanted=None, progress=500, heartbeat=10.0):
     rules, versions = closure_pool.setup()
     out = pathlib.Path(out_dir)
     (out / 'records').mkdir(parents=True, exist_ok=True)
@@ -37,6 +38,9 @@ def deliver(out_dir, wanted=None, progress=500):
     totals = {'records': 0, 'instances': 0, 'claimed': 0, 'unclaimed': 0}
     by_family = {}
     manifest_sha = hashlib.sha256()
+    started = time.monotonic()
+    last_report = started
+    checkpoint = out / 'progress.json'
     with (out / 'manifest.jsonl').open('w', encoding='utf-8',
                                        newline='\n') as manifest:
         for path, rows in closure_pool._ledger_groups(wanted):
@@ -72,9 +76,18 @@ def deliver(out_dir, wanted=None, progress=500):
                                                     'unclaimed': 0})
                 for key in acc:
                     acc[key] += counts[key]
-            if cards % progress == 0:
-                print(f'progress {cards} cards {totals["records"]} records',
-                      flush=True)
+            now = time.monotonic()
+            if cards % progress == 0 or now - last_report >= heartbeat:
+                last_report = now
+                elapsed = round(now - started, 1)
+                print(f'progress {cards} cards {totals["records"]} records '
+                      f'{elapsed}s', flush=True)
+                checkpoint.write_text(
+                    json.dumps({'cards': cards,
+                                'records': totals['records'],
+                                'elapsed_s': elapsed},
+                               ensure_ascii=False, sort_keys=True),
+                    encoding='utf-8')
     payload = {'schema': 'closure-pool-delivery-v1',
                'status': 'records-only-no-closure-claim',
                'contract_versions': versions,
