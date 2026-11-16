@@ -101,6 +101,33 @@ class TraceabilityTests(unittest.TestCase):
         self.assertEqual(rows[0]['status'], 'construct_differs')
 
 
+class DependencyTests(unittest.TestCase):
+    def test_dep_key_with_three_and_four_segments(self):
+        self.assertEqual(
+            stage.split_dep_key('script/x.lua#/functions/s/body/body/1#O-DEP'),
+            ('script/x.lua', '/functions/s/body/body/1', 'O-DEP'))
+        self.assertEqual(
+            stage.split_dep_key('script/x.lua#/a#O-TRIGGER#effect_code'),
+            ('script/x.lua', '/a', 'O-TRIGGER'))
+
+    def test_domain_ref_dependency_is_not_a_failure(self):
+        record = {'deps': [{'domain_ref': {'domain_id': 'bit.band'},
+                            'key': None, 'kind': 'function_domain'}]}
+        rows = stage.check_deps(record, lambda path: None)
+        self.assertEqual(rows[0]['status'], 'dep_domain_ref')
+        self.assertEqual(rows[0]['domain'], 'bit.band')
+
+    def test_unresolvable_dep_pointer_is_reported(self):
+        record = {'deps': [{'key': 'script/x.lua#/nope/0#O-DEP'}]}
+        rows = stage.check_deps(record, lambda path: {'functions': {}})
+        self.assertEqual(rows[0]['status'], 'dep_ptr_unresolvable')
+
+    def test_missing_dep_document_is_reported(self):
+        record = {'deps': [{'key': 'script/x.lua#/a#O-DEP'}]}
+        rows = stage.check_deps(record, lambda path: None)
+        self.assertEqual(rows[0]['status'], 'dep_document_missing')
+
+
 class NegativeTests(unittest.TestCase):
     def setUp(self):
         self.shapes = {name: [list(shape) for shape in rows]

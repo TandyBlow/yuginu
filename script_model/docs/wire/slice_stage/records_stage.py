@@ -130,6 +130,44 @@ def check_record(path, record, doc_obj, mine_shapes, source_sha, n_lines,
     return row
 
 
+def split_dep_key(key):
+    """`script/x.lua#/functions/.../expr#O-DEP[#detail]` → (路径, 指针, 义务)。
+
+    指针里不含 `#`，因此按 `#` 顺序切分即可；第四段（若有）是义务内部细节标签，
+    不参与定位。
+    """
+    if not key or key.count('#') < 2:
+        return None
+    parts = key.split('#')
+    return parts[0], parts[1], parts[2]
+
+
+def check_deps(record, doc_for):
+    """依赖指针可追溯性：每个 dep 键的指针能否在对应文档里解析。"""
+    rows = []
+    for dep in record.get('deps') or []:
+        if not dep.get('key'):
+            # `function_domain` 型依赖用 domain_ref 指库函数域，没有源码指针；
+            # 单列，不当作解析失败。
+            rows.append({'status': 'dep_domain_ref',
+                         'domain': (dep.get('domain_ref') or {}).get('domain_id')})
+            continue
+        split = split_dep_key(dep.get('key') or '')
+        if split is None:
+            rows.append({'status': 'dep_key_unparsable', 'key': dep.get('key')})
+            continue
+        path, ptr, obligation = split
+        doc = doc_for(path)
+        if doc is None:
+            rows.append({'status': 'dep_document_missing', 'key': dep.get('key')})
+            continue
+        node = _resolve(doc, ptr)
+        rows.append({'status': 'dep_resolved' if node is not None else
+                     'dep_ptr_unresolvable',
+                     'key': dep.get('key'), 'obligation': obligation})
+    return rows
+
+
 def check_script(path, src, records, doc_obj, effect_ids=None,
                  shapes_override=None):
     from second_impl import slice_effects, source_cache
@@ -147,6 +185,21 @@ def check_script(path, src, records, doc_obj, effect_ids=None,
     rows = [check_record(path, record, doc_obj, mine_shapes, source_sha,
                          n_lines, effect_ids, tops) for record in records]
     return rows, mine_shapes
+
+
+def check_script_with_deps(path, src, records, doc_obj, doc_for):
+    rows, shapes = check_script(path, src, records, doc_obj)
+    for row, record in zip(rows, records):
+        row['deps'] = check_deps(record, doc_for)
+    return rows, shapes
+
+
+def summarize_deps(rows):
+    statuses = {}
+    for row in rows:
+        for dep in row.get('deps') or []:
+            statuses[dep['status']] = statuses.get(dep['status'], 0) + 1
+    return dict(sorted(statuses.items()))
 
 
 def statement_coverage(mine_shapes, rows):
