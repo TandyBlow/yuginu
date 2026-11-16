@@ -59,6 +59,42 @@ def extract(discovery_path, out_path):
 
 
 
+def extract_endpoints(discovery_path, out_path):
+    """独立提取：逐脚本终点计数（终点名 → 出现次数）。"""
+    discovery = json.loads(pathlib.Path(discovery_path).read_text('utf-8'))
+    paths = discovery.get('paths')
+    if paths is None:
+        paths = sorted({p for fam in discovery['families'].values()
+                        for p in fam['paths']})
+    paths = sorted(paths)
+    from . import slice_endpoints
+    facts = {}
+    totals = {}
+    with zipfile.ZipFile(ZIP) as archive:
+        loader = lambda path: archive.read(path).decode('utf-8')
+        index = source_cache.SourceIndex(loader)
+        for path in paths:
+            data = slice_endpoints.counts(
+                slice_endpoints.endpoints(index.text(path)))['endpoints']
+            facts[path] = data
+            for endpoint, count in data.items():
+                totals[endpoint] = totals.get(endpoint, 0) + count
+    payload = {'schema': 'second-impl-endpoints-extract-v1',
+               'source': {'zip_sha256': hashlib.sha256(
+                   pathlib.Path(ZIP).read_bytes()).hexdigest(),
+                   'scripts': len(paths),
+                   'sites': sum(totals.values()),
+                   'distinct_endpoints': len(totals)},
+               'facts': facts}
+    pathlib.Path(out_path).write_text(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(f'endpoints extract: scripts={len(paths)} '
+          f'sites={payload["source"]["sites"]} '
+          f'distinct={payload["source"]["distinct_endpoints"]}')
+    return 0
+
+
 def extract_binding(discovery_path, out_path):
     """独立提取：逐脚本形参、变长标记与局部别名的右值形态计数。"""
     discovery = json.loads(pathlib.Path(discovery_path).read_text('utf-8'))
@@ -220,6 +256,8 @@ def main(argv=None):
     if len(argv) < 2:
         print(__doc__)
         return 2
+    if argv[0] == 'endpoints':
+        return extract_endpoints(argv[1], argv[2])
     if argv[0] == 'binding':
         return extract_binding(argv[1], argv[2])
     if argv[0] == 'literals':

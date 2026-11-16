@@ -540,6 +540,48 @@ def binding_negatives(extract_path, out_path):
                     for v in cases.values()) else 1
 
 
+def endpoints_compare(extract_path, out_path):
+    """终点对账：源码实际终点 vs 冻结合同登记表。"""
+    from . import endpoints_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    result = endpoints_stage.summarize(payload['facts'], None)
+    pathlib.Path(out_path).write_text(
+        json.dumps({'schema': 'second-impl-endpoints-compare-v1',
+                    'source': payload.get('source'), **result},
+                   ensure_ascii=False, sort_keys=True, indent=1) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: result[k] for k in
+                      ('sites_total', 'distinct_endpoints',
+                       'sites_in_contract', 'sites_out_of_contract',
+                       'distinct_out_of_contract', 'contract_entries')},
+                     ensure_ascii=False))
+    return 0
+
+
+def endpoints_negatives(extract_path, out_path):
+    """终点切片负控制：合同内终点改名要判出合同外；合同条目改坏要掉出合同。"""
+    from . import endpoints_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    engine, libs, _entries = endpoints_stage.contract_endpoints()
+    totals = {}
+    for data in payload['facts'].values():
+        for endpoint, count in data.items():
+            totals[endpoint] = totals.get(endpoint, 0) + count
+    sample = next((name for name in totals
+                   if endpoints_stage.in_contract(name, engine, libs)), None)
+    if sample is None:
+        raise SystemExit('no in-contract endpoint in extract; cannot control')
+    cases = endpoints_stage.run_negatives(sample)
+    out = {'schema': 'second-impl-endpoints-negatives-v1',
+           'source': {'zip_sha256': _sha(ZIP), 'sample_endpoint': sample},
+           'cases': cases}
+    pathlib.Path(out_path).write_text(
+        json.dumps(out, ensure_ascii=False, sort_keys=True, indent=1) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: v['detected'] for k, v in cases.items()}))
+    return 0 if all(v['detected'] for v in cases.values()) else 1
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -556,6 +598,10 @@ def main(argv=None):
     if argv[0] == 'review-negatives':
         return review_negatives(argv[1] if len(argv) > 1 else
                                 'review-negatives.json')
+    if argv[0] == 'endpoints-compare':
+        return endpoints_compare(argv[1], argv[2])
+    if argv[0] == 'endpoints-negatives':
+        return endpoints_negatives(argv[1], argv[2])
     if argv[0] == 'binding-compare':
         return binding_compare(argv[1], argv[2])
     if argv[0] == 'binding-negatives':
