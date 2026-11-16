@@ -489,6 +489,57 @@ def literals_negatives(extract_path, out_path):
                     for v in cases.values()) else 1
 
 
+def binding_compare(extract_path, out_path):
+    """形参对账：独立形参序列 vs 生产 `functions[].params`。"""
+    from script_model.wire import closure_v2
+
+    from . import binding_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    rows = []
+    for path in sorted(payload['facts']):
+        rows.extend(binding_stage.compare_script(
+            path, payload['facts'][path]['functions'], closure_v2.doc(path)))
+    pathlib.Path(out_path).write_text(
+        chr(10).join(json.dumps(row, ensure_ascii=False, sort_keys=True)
+                     for row in rows) + chr(10), encoding='utf-8',
+        newline=chr(10))
+    summary = binding_stage.summarize(rows)
+    summary['differences_by_kind'] = binding_stage.classify(rows)
+    summary['source'] = payload.get('source')
+    pathlib.Path(out_path).with_suffix('.summary.json').write_text(
+        json.dumps({'schema': 'second-impl-binding-compare-v1', **summary},
+                   ensure_ascii=False, sort_keys=True, indent=1) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: summary[k] for k in
+                      ('functions_compared', 'params_agree',
+                       'params_independent', 'params_production',
+                       'vararg_functions', 'statuses',
+                       'differences_by_kind')}, ensure_ascii=False))
+    return 0 if summary['params_agree'] == summary['functions_compared'] and         not [k for k in summary['statuses'] if k.startswith('function_missing')]         else 1
+
+
+def binding_negatives(extract_path, out_path):
+    """形参切片负控制。"""
+    from script_model.wire import closure_v2
+
+    from . import binding_stage
+    payload = json.loads(pathlib.Path(extract_path).read_text('utf-8'))
+    cases = {}
+    for path in sorted(payload['facts'])[:3]:
+        for name, case in binding_stage.run_negatives(
+                path, payload['facts'][path]['functions'],
+                closure_v2.doc(path)).items():
+            cases[f'{name}@{path}'] = case
+    out = {'schema': 'second-impl-binding-negatives-v1',
+           'source': {'zip_sha256': _sha(ZIP)}, 'cases': cases}
+    pathlib.Path(out_path).write_text(
+        json.dumps(out, ensure_ascii=False, sort_keys=True, indent=1) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: v['detected'] for k, v in cases.items()}))
+    return 0 if all(v['detected'] or v.get('status') == 'no_fixture'
+                    for v in cases.values()) else 1
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -505,6 +556,10 @@ def main(argv=None):
     if argv[0] == 'review-negatives':
         return review_negatives(argv[1] if len(argv) > 1 else
                                 'review-negatives.json')
+    if argv[0] == 'binding-compare':
+        return binding_compare(argv[1], argv[2])
+    if argv[0] == 'binding-negatives':
+        return binding_negatives(argv[1], argv[2])
     if argv[0] == 'literals-compare':
         return literals_compare(argv[1], argv[2])
     if argv[0] == 'literals-negatives':

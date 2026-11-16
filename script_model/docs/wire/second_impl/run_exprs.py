@@ -59,6 +59,49 @@ def extract(discovery_path, out_path):
 
 
 
+def extract_binding(discovery_path, out_path):
+    """独立提取：逐脚本形参、变长标记与局部别名的右值形态计数。"""
+    discovery = json.loads(pathlib.Path(discovery_path).read_text('utf-8'))
+    paths = discovery.get('paths')
+    if paths is None:
+        paths = sorted({p for fam in discovery['families'].values()
+                        for p in fam['paths']})
+    paths = sorted(paths)
+    from . import slice_binding
+    facts = {}
+    totals = {'functions': 0, 'params': 0, 'vararg': 0, 'aliases': 0}
+    kinds = {}
+    with zipfile.ZipFile(ZIP) as archive:
+        loader = lambda path: archive.read(path).decode('utf-8')
+        index = source_cache.SourceIndex(loader)
+        for path in paths:
+            src = index.text(path)
+            signatures = slice_binding.function_signatures(src)
+            aliases = slice_binding.local_aliases(src)
+            summary = slice_binding.summarize(signatures, aliases)
+            facts[path] = {'functions': signatures,
+                           'alias_kinds': summary['alias_rhs_kinds']}
+            totals['functions'] += summary['functions']
+            totals['params'] += summary['params']
+            totals['vararg'] += summary['vararg_functions']
+            totals['aliases'] += summary['aliases']
+            for kind, count in summary['alias_rhs_kinds'].items():
+                kinds[kind] = kinds.get(kind, 0) + count
+    payload = {'schema': 'second-impl-binding-extract-v1',
+               'source': {'zip_sha256': hashlib.sha256(
+                   pathlib.Path(ZIP).read_bytes()).hexdigest(),
+                   'scripts': len(paths), **totals,
+                   'alias_rhs_kinds': dict(sorted(kinds.items()))},
+               'facts': facts}
+    pathlib.Path(out_path).write_text(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(f'binding extract: scripts={len(paths)} functions={totals["functions"]} '
+          f'params={totals["params"]} vararg={totals["vararg"]} '
+          f'aliases={totals["aliases"]}')
+    return 0
+
+
 def extract_literals(discovery_path, out_path):
     """独立提取：逐脚本各顶层函数的字面量（值 + 拼写），并汇总拼写损失。"""
     discovery = json.loads(pathlib.Path(discovery_path).read_text('utf-8'))
@@ -177,6 +220,8 @@ def main(argv=None):
     if len(argv) < 2:
         print(__doc__)
         return 2
+    if argv[0] == 'binding':
+        return extract_binding(argv[1], argv[2])
     if argv[0] == 'literals':
         return extract_literals(argv[1], argv[2])
     if argv[0] == 'top-shapes':

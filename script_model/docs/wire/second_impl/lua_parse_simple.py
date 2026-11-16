@@ -33,7 +33,8 @@ def _function(parser, start):
         method = parser.take()[1]
     body = parser.funcbody()
     node = {'kind': 'function_def', 'name': '.'.join(names), 'method': method,
-            'params': body['params'], 'body': body['body']}
+            'params': body['params'], 'vararg': body.get('vararg', False),
+            'body': body['body']}
     node.update(_span(parser, start))
     return node
 
@@ -45,7 +46,8 @@ def _local(parser, start):
         name = parser.take()[1]
         body = parser.funcbody()
         node = {'kind': 'local_function', 'name': name,
-                'params': body['params'], 'body': body['body']}
+                'params': body['params'], 'vararg': body.get('vararg', False),
+                'body': body['body']}
         node.update(_span(parser, start))
         return node
     names = [parser.take()[1]]
