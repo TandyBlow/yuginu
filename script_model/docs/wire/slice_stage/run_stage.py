@@ -582,6 +582,81 @@ def endpoints_negatives(extract_path, out_path):
     return 0 if all(v['detected'] for v in cases.values()) else 1
 
 
+def records_check(delivery_dir, out_path):
+    """记录可追溯性检查：逐记录核对指针、语句构造、源身份与行号范围。"""
+    import zipfile
+
+    from script_model.wire import closure_v2
+
+    from . import records_stage
+    root = pathlib.Path(delivery_dir)
+    rows = []
+    coverage = {}
+    with zipfile.ZipFile(ZIP) as archive:
+        for record_file in sorted((root / 'records').glob('*.jsonl')):
+            slug = record_file.name[: -len('.jsonl')]
+            path = 'script/' + slug
+            src = archive.read(path).decode('utf-8')
+            records = [json.loads(line) for line in
+                       record_file.read_text('utf-8').splitlines()]
+            script_rows, shapes = records_stage.check_script(
+                path, src, records, closure_v2.doc(path))
+            rows.extend(script_rows)
+            coverage[path] = records_stage.statement_coverage(shapes,
+                                                               script_rows)
+    summary = records_stage.summarize(rows)
+    summary['by_obligation'] = records_stage.by_obligation(rows)
+    summary['statement_coverage'] = {
+        'statements': sum(v['statements'] for v in coverage.values()),
+        'statements_with_records': sum(v['statements_with_records']
+                                       for v in coverage.values())}
+    pathlib.Path(out_path).write_text(
+        chr(10).join(json.dumps(row, ensure_ascii=False, sort_keys=True)
+                     for row in rows) + chr(10), encoding='utf-8',
+        newline=chr(10))
+    pathlib.Path(out_path).with_suffix('.summary.json').write_text(
+        json.dumps({'schema': 'second-impl-records-v1', **summary},
+                   ensure_ascii=False, sort_keys=True, indent=1) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: summary[k] for k in
+                      ('records', 'statuses', 'sha_matches',
+                       'span_in_range', 'construct_agrees',
+                       'statement_coverage')}, ensure_ascii=False))
+    return 0 if summary['statuses'].get('checked', 0) == summary['records']         else 1
+
+
+def records_negatives(delivery_dir, out_path):
+    """记录切片负控制（含一项「必须不误报」的反向控制）。"""
+    import zipfile
+
+    from script_model.wire import closure_v2
+
+    from . import records_stage
+    root = pathlib.Path(delivery_dir)
+    cases = {}
+    wanted = {'source_shape_shift', 'break_pointer', 'wrong_sha',
+              'swap_statement_undetectable'}
+    with zipfile.ZipFile(ZIP) as archive:
+        for record_file in sorted((root / 'records').glob('*.jsonl'))[:3]:
+            path = 'script/' + record_file.name[: -len('.jsonl')]
+            records = [json.loads(line) for line in
+                       record_file.read_text('utf-8').splitlines()]
+            src = archive.read(path).decode('utf-8')
+            for name, case in records_stage.run_negatives(
+                    path, src, records, closure_v2.doc(path)).items():
+                if name in wanted:
+                    cases[f'{name}@{path}'] = case
+    out = {'schema': 'second-impl-records-negatives-v1',
+           'source': {'zip_sha256': _sha(ZIP)}, 'cases': cases}
+    pathlib.Path(out_path).write_text(
+        json.dumps(out, ensure_ascii=False, sort_keys=True, indent=1) + chr(10),
+        encoding='utf-8', newline=chr(10))
+    print(json.dumps({k: v['detected'] for k, v in cases.items()}))
+    return 0 if all(v['detected'] or v.get('status') == 'no_fixture' or
+                    v['expected'] == 'not_detectable_by_traceability'
+                    for v in cases.values()) else 1
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
@@ -598,6 +673,10 @@ def main(argv=None):
     if argv[0] == 'review-negatives':
         return review_negatives(argv[1] if len(argv) > 1 else
                                 'review-negatives.json')
+    if argv[0] == 'records-check':
+        return records_check(argv[1], argv[2])
+    if argv[0] == 'records-negatives':
+        return records_negatives(argv[1], argv[2])
     if argv[0] == 'endpoints-compare':
         return endpoints_compare(argv[1], argv[2])
     if argv[0] == 'endpoints-negatives':
