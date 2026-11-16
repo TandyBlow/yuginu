@@ -1,0 +1,85 @@
+{
+ "cases": {
+  "compare_flags": {
+   "after": {
+    "statuses": [
+     "signature_mismatch"
+    ]
+   },
+   "before": {
+    "statuses": [
+     "matched"
+    ]
+   },
+   "detected": true,
+   "expected": "comparator_reports_difference",
+   "fixture": {
+    "call_text": "aux.NecroValleyFilter()(tc)",
+    "line": 81,
+    "path": "script/c10426067.lua"
+   },
+   "mutation": "replace '(tc)' with '(tp)' in the chained call",
+   "observed": [
+    "signature_mismatch"
+   ]
+  },
+  "drop_site": {
+   "after": {
+    "dynamic_sites": 0
+   },
+   "before": {
+    "call_text": "aux.NecroValleyFilter()(tc)",
+    "line": 81
+   },
+   "detected": true,
+   "expected": "independent_view_loses_site",
+   "fixture": {
+    "call_text": "aux.NecroValleyFilter()(tc)",
+    "line": 81,
+    "path": "script/c10426067.lua"
+   },
+   "mutation": "replace 'aux.NecroValleyFilter()(tc)' with 'false' (1x)",
+   "observed": "site_removed"
+  },
+  "invent_site": {
+   "after": {
+    "dynamic_sites": 2,
+    "injected": "aux.NecroValleyFilter()(nil)"
+   },
+   "before": {
+    "dynamic_sites": 1
+   },
+   "detected": true,
+   "expected": "independent_view_gains_site",
+   "fixture": {
+    "call_text": "aux.NecroValleyFilter()(tc)",
+    "line": 81,
+    "path": "script/c10426067.lua"
+   },
+   "mutation": "insert injected chained call before line 31",
+   "observed": "dynamic_sites 1->2"
+  },
+  "swap_args": {
+   "after": {
+    "signature": "('call', ('call', ('field', ('name', 'aux'), 'NecroValleyFilter'), ()), (('name', 'tp'),))"
+   },
+   "before": {
+    "change": "replace arg tc->tp",
+    "signature": "('call', ('call', ('field', ('name', 'aux'), 'NecroValleyFilter'), ()), (('name', 'tc'),))"
+   },
+   "detected": true,
+   "expected": "signature_changes_under_arg_edit",
+   "fixture": {
+    "call_text": "aux.NecroValleyFilter()(tc)",
+    "line": 81,
+    "path": "script/c10426067.lua"
+   },
+   "mutation": "replace '(tc)' with '(tp)' (1x)",
+   "observed": "signature_changed"
+  }
+ },
+ "schema": "second-impl-slice-negatives-v1",
+ "source": {
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}
