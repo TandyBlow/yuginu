@@ -122,4 +122,6 @@ def register_wire_parsers(sub):
     p17.add_argument("--out", default=os.path.join(wire_dir, "card_view"))
     p17.add_argument("--paths", default="",
                      help="逗号分隔的脚本路径；留空=全池")
+    p17.add_argument("--delivery", default="",
+                     help="记录交付目录（给了才写「独立核验」一节）")
     p17.set_defaults(fn=cli_view.cmd_wire_card_view)

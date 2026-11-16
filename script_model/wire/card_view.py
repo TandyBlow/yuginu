@@ -116,7 +116,7 @@ def fidelity_status(path):
     return '未通过（冻结检查器拒收）', None
 
 
-def render(path, rows):
+def render(path, rows, delivery=None):
     doc = closure_v2.doc(path) or {}
     source = source_lines(path)
     numbered = '\n'.join(f'{i:>4} {text}'
@@ -160,6 +160,10 @@ def render(path, rows):
     parts += [f'- `{key}`' for key in open_keys[:10]]
     if len(open_keys) > 10:
         parts.append(f'- …另有 {len(open_keys) - 10} 条，见义务账与总账。')
+    if delivery:
+        from . import card_view_verification
+        parts += card_view_verification.section(
+            path, delivery, closure_fidelity.read_zip_lua(path))
     return '\n'.join(parts) + '\n'
 
 
@@ -180,13 +184,13 @@ def _groups(wanted=None):
         yield current, rows
 
 
-def view_cards(out_dir, wanted=None):
+def view_cards(out_dir, wanted=None, delivery=None):
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     written = []
     for path, rows in _groups(wanted):
         closure_v2._cache.clear()
-        text = render(path, rows)
+        text = render(path, rows, delivery=delivery)
         target = out / (path.replace('/', '__') + '.md')
         target.write_text(text, encoding='utf-8', newline='\n')
         written.append(target.name)
