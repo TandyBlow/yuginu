@@ -14,6 +14,24 @@ ROLE_PARAM_KINDS = {'e': 'Effect', 'tp': 'Player', 'eg': 'Group',
                     'r': 'Event', 'rp': 'Player', 'chk': 'Int'}
 STD_NAMES = None  # bound from primitive contract
 LIB_DOMAINS = ()  # bound from primitive contract (domain fn names)
+FILTER_POSITIONS = {}  # 合同声明的过滤器参数位：method -> {arg index}
+
+
+def bind_primitives(rules):
+    """从 primitive 合同绑定身份判定所需的只读上下文。"""
+    global STD_NAMES, LIB_DOMAINS, FILTER_POSITIONS
+    from .closure_rules import method_of
+    STD_NAMES = {e['sig'].split('(')[0]
+                 for e in rules.primitives.get('lua_std_primitives', [])}
+    LIB_DOMAINS = {e['domain']
+                   for e in rules.primitives.get('lib_domain_functions', [])
+                   if e.get('domain')}
+    FILTER_POSITIONS = {}
+    for entry in rules.primitives.get('engine_endpoints', []):
+        method = method_of(entry['sig'])
+        for index, role in enumerate((entry.get('param_roles') or {}).values()):
+            if '函数值' in str(role):
+                FILTER_POSITIONS.setdefault(method, set()).add(index)
 
 
 WIRING_METHODS = ('SetCondition', 'SetCost', 'SetTarget', 'SetOperation',
@@ -51,21 +69,34 @@ def _wiring_ptr(row, fn_name):
 
 
 def _call_sites(row, fn_name):
-    """Ptrs that pass the card argument into fn (call site / handler wiring)."""
-    out = []
+    """Ptrs that pass the card argument into fn (call site / filter position).
+
+    IR-PARAM-SELF 的 basis 是「各调用点首参均为卡对象」。先按试点口径找直接
+    调用/接线点（逐字节保持既有 chain 形状）；一个都没有时，才用加法回退：
+    嵌套语句里的调用点，以及把 fn 作为函数值传给合同声明过滤器参数位的调用
+    点（该位置的 ABI 在 primitive 合同里写明 Card→bool）。
+    """
     short = fn_name.split('.')[-1]
     doc = closure_v2.doc(row['path'])
+    direct = _direct_sites(doc, short)
+    if direct:
+        return direct
+    return _widened_sites(doc, short)
+
+
+def _direct_sites(doc, short):
+    """试点口径的直接调用/接线位置（保持既有 chain 形状与截断）。"""
+    out = []
     for name, fndef in doc.get('functions', {}).items():
         body = fndef.get('body', {}).get('body', [])
         for i, stmt in enumerate(body):
             expr = stmt.get('expr') if isinstance(stmt, dict) else None
-            if isinstance(expr, dict) and expr.get('node') == 'Invoke' \
-                    and expr.get('method') in WIRING_METHODS:
+            if isinstance(expr, dict) and expr.get('node') == 'Invoke' and \
+                    expr.get('method') in WIRING_METHODS:
                 args = expr.get('args', [])
                 ref = handler_ref(args[0]) if args else None
                 if ref and ref.split('.')[-1] == short:
-                    out.append(f'/functions/{name}/body/body/{i}/expr'
-                               f'/args/0')
+                    out.append(f'/functions/{name}/body/body/{i}/expr/args/0')
                     continue
             values = stmt.get('values', []) if isinstance(stmt, dict) else []
             for c in [expr] + values:
@@ -76,6 +107,69 @@ def _call_sites(row, fn_name):
                     out.append(f'/functions/{name}/body/body/{i}')
                     break
     return out[:3]
+
+
+def _widened_sites(doc, short):
+    """加法回退：嵌套语句调用点 + 合同过滤器参数位。"""
+    out = []
+    for name, fndef in doc.get('functions', {}).items():
+        for stmt, ptr in closure_scope.walk(
+                fndef.get('body', {}).get('body', []),
+                f'/functions/{name}/body/body'):
+            expr = stmt.get('expr') if isinstance(stmt, dict) else None
+            for node in [expr] + list(stmt.get('values') or []):
+                out.extend(_call_hits(node, ptr, short))
+                out.extend(_filter_hits(node, ptr, short))
+    return out[:3]
+
+
+def _call_hits(node, ptr, short):
+    """节点自身是直接调用/方法引用 → 调用点 ptr 列表。"""
+    if not isinstance(node, dict):
+        return []
+    hits = []
+    for key in ('expr', 'values', 'body', 'lhs', 'rhs', 'cond'):
+        child = node.get(key)
+        if isinstance(child, dict):
+            hits.extend(_call_hits(child, ptr, short))
+        elif isinstance(child, list):
+            for item in child:
+                hits.extend(_call_hits(item, ptr, short))
+    if node.get('node') == 'Call':
+        callee = node.get('callee') or {}
+        name = callee.get('name') or callee.get('id') or ''
+        if name and str(name).endswith(short):
+            hits.append(ptr)
+        return hits
+    if node.get('node') != 'Invoke':
+        return hits
+    if node.get('obj'):
+        ref = handler_ref(node['obj'])
+        if ref and ref.split('.')[-1] == short:
+            hits.append(ptr)
+    return hits
+
+
+def _filter_hits(node, ptr, short):
+    """函数值落在合同声明的过滤器参数位 → 该参数位就是调用点。"""
+    if not isinstance(node, dict):
+        return []
+    hits = []
+    for key in ('expr', 'values', 'body', 'lhs', 'rhs', 'cond'):
+        child = node.get(key)
+        if isinstance(child, dict):
+            hits.extend(_filter_hits(child, ptr, short))
+        elif isinstance(child, list):
+            for item in child:
+                hits.extend(_filter_hits(item, ptr, short))
+    if node.get('node') != 'Invoke':
+        return hits
+    positions = FILTER_POSITIONS.get(node.get('method')) or ()
+    for i, arg in enumerate(node.get('args') or []):
+        ref = handler_ref(arg)
+        if ref and ref.split('.')[-1] == short and i in positions:
+            hits.append(f'{ptr}/args/{i}')
+    return hits
 
 
 def _def_ptr(fn_name):
@@ -123,7 +217,8 @@ def prove(row):
             return _pack('IR-PARAM-SELF', 'Card', chain=chain[:4])
         return _pack('IR-ALIAS', 'Param',
                      chain=[_def_ptr(fn), row['ptr']])
-    created = closure_v2.creation_ptr(row['path'], fn, receiver) or         closure_scope.creation_ptr(row['path'], row['ptr'], receiver)
+    created = closure_v2.creation_ptr(row['path'], fn, receiver) or \
+        closure_scope.creation_ptr(row['path'], row['ptr'], receiver)
     if created:
         return _pack('IR-LOCAL-CREATE', 'Effect', chain=[created,
                                                               row['ptr']])

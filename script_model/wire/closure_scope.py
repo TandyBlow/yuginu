@@ -12,6 +12,15 @@ from . import closure_v2
 BLOCK_KEYS = ('body', 'orelse')
 
 
+def walk(stmts, prefix):
+    """递归遍历语句块 → (stmt, ptr)（与 handler 绑定同一遍历口径）。"""
+    for i, stmt in enumerate(stmts):
+        ptr = f'{prefix}/{i}'
+        yield stmt, ptr
+        for suffix, block in _blocks(stmt):
+            yield from walk(block.get('body', []), f'{ptr}/{suffix}')
+
+
 def _blocks(stmt):
     """语句直接包含的子块：[('branches', j, body), ('body',), ('orelse',)]。"""
     out = []

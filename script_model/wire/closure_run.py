@@ -93,12 +93,7 @@ def _bind_rules(rules, omega, rows):
     closure_deps.bind(rules)
     closure_handler_bind.bind(omega, closure_inputs.DOMAIN_FNS, rows)
     closure_actions.bind(rules)
-    closure_identity.STD_NAMES = {
-        e['sig'].split('(')[0]
-        for e in rules.primitives.get('lua_std_primitives', [])}
-    closure_identity.LIB_DOMAINS = {
-        e['domain'] for e in rules.primitives.get('lib_domain_functions', [])
-        if e.get('domain')}
+    closure_identity.bind_primitives(rules)
 
 
 def _domain_fidelity_failures():
