@@ -1,6 +1,15 @@
 # 固定全集语义翻译——执行状态表 v1（首轮执行交付）
 
-2026-11-16 纠偏：现行执行顺序以 `project-direction-correction-v1.md` 为准，优先独立语义切片与实际负控制；下文既有计划不得据以继续扩大认领覆盖。本文件测量数字保留为对应运行快照，不能当作后续代码的实时验收状态。这里称“独立核验”的清单/统计工具，只能证明其实际检查的事实，不等于独立内容第二实现。
+2026-11-16 纠偏：现行执行顺序以 `project-direction-correction-v1.md` 为准，优先独立语义切片与实际负控制；下文既有计划不得据以继续扩大认领覆盖。本文件测量数字保留为对应运行快照，不能当作后续代码的实时验收状态。
+
+证据口径更正（逐件落实，不是措辞调整）：
+- `verify_closure_independent.py`：只复算 roster/records 的认领与折叠，**不读 Lua 源码**，因此**不是**内容侧第二实现；
+- `verify_pool_preview.py` / `verify_pool_delivery.py`：统计量、源字段、形状、总账核对，**不证明** Lua 语义的完整性与忠实度；
+- `verify_fidelity_surface.py`：调用生产保真模块，**不是**独立实现；
+- 29 卡交集、构造器认领数字都是**指定实现版本下的能力快照**，不是所有可能实现的上限，也不能单独用来证明合同必须修改；
+- 认领比例不是项目完成率；全池可查看不等于全池已验收；
+- 历史运行数字必须带提交、输入、命令、时间才有意义，不能当作当前代码的实时结果。
+- 真正的内容侧独立实现与验收证据见 §八（切片 v1–v6，逐片有实测与负控制）。
 
 - 编制：2026-11-16（后台 goal 首轮）
 - 上位目标：`project-goal-pi-v1.md`（锁定总目标，本文件不改变其任何条件）
@@ -90,7 +99,7 @@
 | R3 | 动态内容保留完整表达式 | `convert/`（V2 构造）、`v2.sqlite3`、`wire/closure_fidelity_v2.py`（V2→规范形）、`wire/closure_fidelity_parse.py`（Lua→规范形） | 表达式层可达；**数值字面量原拼写丢失、子集外语句无规范化映射** | `[本轮实测]` §1.1 + `verify_fidelity_surface.py` |
 | R4 | 裁定先于批量实施 | 本文件 §五；`second-impl-design-draft-v1.md` v148、`numeric-canonical-spec-draft-v1.md` v1、`expr-contract-expansion-draft-v1.md` | 未决裁定见 §五；既有已通过范围按 §三继承 | 本文件 |
 | R5a | 机器侧证据（形状/键集/双向覆盖/双跑/负控制） | `docs/wire/verify_closure_{contract,rows,replay,independent,fidelity,determinism,source_review}.py` | 试点范围内全绿且本轮复跑一致；**全池未跑** | `[本轮实测]` 五件核验器 exit 0 |
-| R5b | 内容侧独立重算 | `docs/wire/verify_closure_independent.py`（只复算 roster/records 的认领与折叠，不读 Lua）、`second-impl-design-draft-v1.md` | **该试点核验器不满足内容侧独立第二实现要求**；限定方法设计已有通过范围，不能扩大为整体通过；源码内容与关系的独立实现及实际验收证据仍待交付 | 以工具实际输入和检查对象为准；按 `project-direction-correction-v1.md` 优先落实有限切片 |
+| R5b | 内容侧独立重算 | 独立包 `docs/wire/second_impl/`（词法/表达式/语句解析、位点、工厂、角色、效果、语句骨架）+ 比较阶段 `docs/wire/slice_stage/` | **已交付 6 片有界切片**：位点内容 340/340、工厂关系 262/262、装配角色 71/72（1 处两侧同判 unwired）、效果属性 2,908/2,908（码差异 132 已归因）、语句骨架全池 93,609/93,609；每片有实际负控制与实测报告 | §八；`second-impl-*-v1.{md,json}` |
 | R5c | 分层人工抽审 ≥1%（26,475 条） | `docs/wire/closure-pilot-source-review30.json`（30 键） | 试点 30 键；**全池抽样未开始** | `[本轮实测]` 文件存在与核验器 |
 | R6 | 逐脚本可查看（原文/翻译/位置/依赖/核验/缺口） | `wire/card_view.py` + `wire/card_render.py`（本轮新增）；原料 `v2.sqlite3`、总账、`_out/closure_pilot_p1/` | **查看件已实现**（单脚本一件 Markdown：原文/翻译/效果属性/义务账/依赖/保真/剩余缺口）；**全池 13,224 件尚未成批生成** | `[本轮实测]` 测试 10 passed；样例 `script/c11125718.lua` |
 
@@ -143,12 +152,13 @@
 - Q1–Q4 的 A 方案、以及下面 Q7–Q10 都要动 `docs/wire/closure_contract/`。需要一次性说明：哪些条款可改、改后是否沿用试点 8 卡重跑、旧产物是否作废、谁能签。
 - 另有既有未决项沿用不动：A-1（L3）、A-2（Ω 对应）、A-3（must-alias）、A-4a（核验器选择与版本身份）、DEP-010 条文未入合同、IMPL-011 缺 K-3 外部保证。
 
-**Q6 G 族判据（影响 340 位点 / 320 卡）**
+**Q6 G 族判据（影响 340 位点 / 卡数已复核为 319）**
+- 集合复核（独立发现 `second-impl-slice-v1`）：G-dynamic 250 卡 / 268 位点，G-review 70 卡 / 72 位点，交集 1 卡（`script/c21501961.lua`）→ **并集 319 卡**（原「320/340 卡」把两张清单直接相加，多算 1 张；原始四个计数与 340 位点保持不变，缺口未减少）。
 - 详见 `gfamily-calibration-v1.md`：高阶调用 265 位点（`aux.NecroValleyFilter` 259 为主）、下标被调 6、缺引擎终点 72（`Duel.RDComplete` 42、`Duel.CalculateDamage` 30）。
 - 选项：A 扩「库函数域 + 高阶调用表示 + 两个引擎终点」；B 维持开放；C 拆开分别裁（三个形状影响不同）。
 
 **Q7 触发码册扩容（影响 O-TRIGGER 未认领 32,885 位点）**
-- 现状：冻结码册只有 7 个 `(effect_type, code)` 组合（试点选的），全池 33,580 个触发位点里只有 695 个能对上；典型未认领如 `EFFECT_SPSUMMON_CONDITION`、`EFFECT_UPDATE_ATTACK`、`EFFECT_CANNOT_ATTACK_ANNOUNCE`。
+- 现状：冻结码册只有 7 个 `(effect_type, code)` 组合（试点选的）。独立枚举（`second-impl-codepairs-v1.json`，13,224 脚本 194 秒）给出：带 `SetCode` 的效果位点 33,553 个、不同 `(类型,码)` 对 983 个，落在冻结 7 对上的位点 699 个（约 2.1%）。与账上 33,580/695 的差别来自计数口径（账按触发实例、独立按效果对象的 `SetCode`），两种口径都在，缺口未减少。典型未认领如 `EFFECT_SPSUMMON_CONDITION`、`EFFECT_UPDATE_ATTACK`、`EFFECT_CANNOT_ATTACK_ANNOUNCE`。
 - 选项 A：把码册扩到全池出现的码（判据+分类规则），B 维持 7 条（这 32,885 位点永久开放），C 按族分批扩容。
 
 **Q8 动作原子表（影响 O-ACTION 未认领 9,976 位点）**
@@ -168,8 +178,8 @@
 - 处置：下一轮做逐实例归因后再提裁定项；在此之前不把它们计入任何「可实现」估计。
 
 **Q12 抽审与第二实现口径**
-- 抽审：目标要求 ≥1%（26,475 条实例）；分层口径与分母需确认。
-- 第二实现：设计 v148 仍未验收（A-1/A-2/A-3/A-4a 未决），实施未开始。
+- 抽审：目标要求 ≥1%（26,475 条实例）；分层口径与分母需确认。**人工抽审尚未开始**，现有自动化核验与切片报告不得计入抽审。
+- 第二实现：独立包已交付 6 片（§八），每片覆盖一类事实并有负控制；**仍未覆盖**：表达式内部结构、常量拼写、绑定/身份语义、依赖终点、以及生产「认领」记录本身。设计 v148 的 A-1/A-2/A-3/A-4a 仍属未决裁定，不由切片自行选择。
 
 ## 六、本轮已提交改动（每项均已验证）
 
@@ -190,9 +200,21 @@
 | `9db3c88` / 其后 | 预览件独立核验器 + 自测 | 全池预览核对：scripts=13224、sites=2647430、claimed=2171030、unclaimed=476400、failures=none |
 | `e3f127f` | 认领面与保真合成账 `pool-coverage-v1.json` | 逐族认领/未认领；fully_claimable=29；两次重跑输出相同 |
 
+## 八、独立第二实现切片（实交，按提交顺序）
+
+| 提交 | 切片 | 覆盖 | 实测结果 | 报告 |
+|---|---|---|---|---|
+| （v1 提交） | 位点内容 | G-dynamic + G-review 340 位点 | 340/340 形状与实参文本一致；函数语境 340/340；条件语境 340/340 | `second-impl-slice-v1.md` |
+| `f7b2dbb` | 工厂关系 | 262 个 `f(a)(b)` 内层被调 | 262/262 解析到定义并判出返回闭包（259 vararg 经 `Auxiliary.NecroValleyFilter`，3 精确经 `RitualUltimateTarget/Operation`）；6 个下标被调记 `not_applicable_static` | `second-impl-factory-v1.md` |
+| `4fdcc5b` | 装配角色 | G-review 72 位点 | 71/72 角色一致，1 处两侧同判 `unwired`；暴露并修掉效果变量词法作用域缺陷 | `second-impl-review-v1.md` |
+| `fcab062` | 运行内缓存 + 进度 | 提取器 | 源码/定义按源码身份缓存；快照边界有用例固定；1,018 脚本 9–10 秒完成（此前全池 1,800 秒超时） | 提交说明 |
+| `857afff` | 效果事实 | 1,018 脚本 2,908 效果 | 身份 2,908/2,908；`SetType` 2,693/2,693（215 两侧皆无）；属性序列 2,908/2,908；`SetCode` 132 处差异全部为生产记 `None`（122 组合表达式 + 10 数字字面量） | `second-impl-effects-v1.md` |
+| `bd311a3` | 语句骨架 | 全池 93,609 函数 | 形状与语句数全一致，差异集合为空；唯一函数集合差异是 `Auxiliary.GCheckAdditional`（`utility.lua` 赋值形式定义未进生产函数索引） | `second-impl-shapes-v1.md` |
+
 ## 七、下一步（不需要裁定即可推进）
 
 1. 全池闭合驱动器（D2）：按总账逐脚本建 Ω、复用现有构造器、逐卡给 closed/gap_listed 与拒因；先在已通过保真的 5,483 卡上取实测通过率。
 2. 把探测批 30 件取证脚本中的核验入口转成版本化核验器并补独立复核（目标要求 6）。
 3. 逐脚本查看交付（D5）原型：单卡「原文 + V2 翻译 + 行号对应 + 依赖 + 核验状态 + 剩余缺口」。
 4. 全池核验器补齐：现有 rows/replay/independent/fidelity/determinism/source_review 均以试点 Ω 为输入，需要参数化到任意脚本集合。
+5. 独立切片继续按层推进（§八已交付到语句骨架）：下一层是表达式内部结构（运算符、实参个数与嵌套）与绑定/身份语义；每层仍按「独立提取 → 固化 → 中性对账 → 负控制 → 报告 → 提交推送」执行。
