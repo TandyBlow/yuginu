@@ -21,6 +21,11 @@ SRC = '''function s.con(e,tp)
 \tend
 \treturn Auxiliary.AND(g,tp)
 end
+function s.param(e,tp)
+	local p=tp
+	local k=1
+	return p, k
+end
 function s.chain(e,tp)
 \treturn e:GetHandler():IsFaceup()
 end
@@ -58,10 +63,10 @@ class AliasTests(unittest.TestCase):
                         '/functions/s.con/body/body/1/values/0/args/0'],
                        'IR-ALIAS', 'Param')
         row = self.check(record)
-        # 参数只能证明「名字有依据」，不能证明值/种类 → 如实未判
-        self.assertEqual(row['status'], 'receiver_grounded_only')
+        # 声称「来自参数」——源码参数表就能判，不需要引擎类型
+        self.assertEqual(row['status'], 'agrees')
         self.assertEqual(row['grounding'], 'parameter')
-        self.assertEqual(row['reason'], 'parameter_kind_not_in_source')
+        self.assertEqual(row['value_proof'], 'parameter tp')
 
     def test_alias_local_grounding(self):
         record = ident('/functions/s.con/body/body/3/cond',
@@ -73,6 +78,24 @@ class AliasTests(unittest.TestCase):
         self.assertEqual(row['status'], 'receiver_grounded_only')
         self.assertEqual(row['grounding'], 'local')
         self.assertEqual(row['reason'], 'alias_binding_kind_not_proven')
+
+    def test_alias_of_parameter_local_agrees(self):
+        record = ident('/functions/s.param/body/body/2/exprs/0',
+                       ['/functions/s.param',
+                        '/functions/s.param/body/body/2/exprs/0'],
+                       'IR-ALIAS', 'Param')
+        row = self.check(record)
+        self.assertEqual(row['status'], 'agrees')
+        self.assertEqual(row['grounding'], 'local_alias_of_parameter')
+
+    def test_alias_bound_to_literal_differs(self):
+        record = ident('/functions/s.param/body/body/2/exprs/1',
+                       ['/functions/s.param',
+                        '/functions/s.param/body/body/2/exprs/1'],
+                       'IR-ALIAS', 'Param')
+        row = self.check(record)
+        self.assertEqual(row['status'], 'recv_kind_differs')
+        self.assertEqual(row['reason'], 'alias_binding_is_a_literal')
 
     def test_alias_unbound_receiver_differs(self):
         record = ident('/functions/s.con/body/body/1/values/0',

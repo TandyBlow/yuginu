@@ -141,19 +141,37 @@ def check_alias(path, record, statements, top, functions, returns):
         row['target_line'] = target_line
         claimed = payload.get('recv_kind')
         if claimed == 'Param':
-            # `Param` 是「接收者由参数/别名提供」的说法，不是值种类；只能证明名字有依据
+            # 声称「这个值来自函数参数」——这是来源断言，源码的参数表就能判，不需要引擎类型
             if receiver in param_names:
-                row['status'] = 'receiver_grounded_only'
+                row['status'] = 'agrees'
                 row['grounding'] = 'parameter'
-                row['reason'] = 'parameter_kind_not_in_source'
+                row['value_proof'] = f'parameter {receiver}'
                 return row
-            visible = records_scope.visible_locals(function_node, target_line)
-            if receiver in visible:
-                row['status'] = 'receiver_grounded_only'
-                row['grounding'] = 'local'
-                row['reason'] = 'alias_binding_kind_not_proven'
+            bound = records_scope.binding(function_node, receiver, target_line)
+            if bound is None:
+                visible = records_scope.visible_locals(function_node, target_line)
+                if receiver in visible:
+                    row['status'] = 'receiver_grounded_only'
+                    row['grounding'] = 'local'
+                    row['reason'] = 'binding_ambiguous'
+                    return row
+                row['status'] = 'receiver_unbound'
                 return row
-            row['status'] = 'receiver_unbound'
+            line, rhs = bound
+            row['binding_line'] = line
+            if (rhs or {}).get('kind') == 'name'                     and rhs.get('name') in param_names:
+                row['status'] = 'agrees'
+                row['grounding'] = 'local_alias_of_parameter'
+                row['value_proof'] = f'parameter {rhs.get("name")}'
+                return row
+            if (rhs or {}).get('kind') in ('number', 'string', 'boolean',
+                                           'nil', 'table'):
+                row['status'] = 'recv_kind_differs'
+                row['reason'] = 'alias_binding_is_a_literal'
+                return row
+            row['status'] = 'receiver_grounded_only'
+            row['grounding'] = 'local'
+            row['reason'] = 'alias_binding_kind_not_proven'
             return row
         if receiver in param_names:
             row['status'] = 'receiver_grounded_only'

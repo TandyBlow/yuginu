@@ -250,6 +250,20 @@ def check_record(path, record, index, names):
                                    'source': call['args'][slot],
                                    'reason': 'expr_text_differs'})
             continue
+        if (literal is None and arg.get('value_kind') == 'lit'
+                and isinstance(slot, int)):
+            # `literal: null` 就是源码里的 nil：能比
+            if not 0 <= slot < len(call['args']):
+                mismatched.append({'slot': slot, 'claimed': None,
+                                   'source': None,
+                                   'reason': 'slot_out_of_range'})
+                continue
+            compared += 1
+            if call['args'][slot] != 'nil':
+                mismatched.append({'slot': slot, 'claimed': None,
+                                   'source': call['args'][slot],
+                                   'reason': 'claimed_nil_differs'})
+            continue
         if literal is None or not isinstance(slot, int):
             skipped += 1
             continue
@@ -268,8 +282,18 @@ def check_record(path, record, index, names):
     if mismatched:
         row['status'] = 'args_differ'
         return row
+    row['source_arg_count'] = len(call['args'])
+    row['args_declared'] = len(payload.get('args') or [])
     if compared == 0:
-        # 记录没有给出可比较的实参：终点一致只证明「这条语句调了这个方法」
+        if row['args_declared'] == 0 and row['source_arg_count'] == 0:
+            # 记录与源码都没有实参：声明的全部内容（终点+接收者+零实参）都核过了
+            row['status'] = 'agrees'
+            return row
+        if row['args_declared'] == 0:
+            # 记录对源码里真实存在的实参一字未提：这是覆盖缺口，不是一致
+            row['status'] = 'args_undeclared'
+            return row
+        # 记录声明了实参但没有一个能比：终点一致只证明「这条语句调了这个方法」
         row['status'] = 'endpoint_only'
         return row
     row['status'] = 'agrees'

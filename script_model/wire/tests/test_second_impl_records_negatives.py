@@ -99,6 +99,30 @@ class NegativeTests(unittest.TestCase):
         self.assertEqual(row['args_mismatched'][0]['reason'],
                          'arg_ptr_unresolved')
 
+    def test_zero_argument_call_is_fully_verified(self):
+        record = dep('/functions/s.f/body/body/2')
+        row = fpc.check_script('p', [record], self.view, self.names,
+                               lambda _p: None, {}, {})[0]
+        # 源码 `Duel.SendtoGrave(d,REASON_EFFECT,7)` 有 3 个实参而记录没写 → 覆盖缺口
+        self.assertEqual(row['status'], 'args_undeclared')
+        self.assertEqual(row['source_arg_count'], 3)
+
+    def test_nil_argument_is_compared(self):
+        record = dep('/functions/s.f/body/body/2', args=[
+            {'slot': 2, 'literal': None, 'value_kind': 'lit'}])
+        row = fpc.check_script('p', [record], self.view, self.names,
+                               lambda _p: None, {}, {})[0]
+        self.assertEqual(row['status'], 'args_differ')
+        self.assertEqual(row['args_mismatched'][0]['reason'],
+                         'claimed_nil_differs')
+
+    def test_dropped_arguments_are_detected(self):
+        record = dep('/functions/s.f/body/body/2', args=[
+            {'slot': 2, 'literal': 7, 'value_kind': 'lit'}])
+        case = neg.dropped_arguments('p', record, self.view, self.names, {})
+        self.assertTrue(case['detected'])
+        self.assertEqual(case['observed'], 'args_undeclared')
+
     def test_removed_record_detected(self):
         records = [ident('/functions/s.f/body/body/1/branches/0/cond',
                          'IR-ALIAS', 'Param'),

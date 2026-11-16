@@ -196,6 +196,37 @@ def wrong_expr_slot(path, record, view, names, returns=None):
             'observed': row['status'], 'expected': 'args_differ'}
 
 
+def dropped_arguments(path, record, view, names, returns=None):
+    """把记录里的实参全删掉：源码有实参时不能被当成一致。"""
+    payload = (record.get('representations') or [{}])[0].get('payload') or {}
+    if not payload.get('args'):
+        return {'name': 'dropped_arguments', 'status': 'no_fixture',
+                'detected': False, 'reason': 'no_declared_arguments'}
+    forged = copy.deepcopy(record)
+    forged['representations'][0]['payload']['args'] = []
+    row = records_content.check_record(path, forged, view['index'], names)
+    return {'name': 'dropped_arguments', 'detected': row['status'] != 'agrees',
+            'observed': row['status'], 'expected': 'args_undeclared'}
+
+
+def wrong_nil_argument(path, record, view, names, returns=None):
+    """把声明的 nil 实参改成 1：必须报不一致。"""
+    payload = (record.get('representations') or [{}])[0].get('payload') or {}
+    args = payload.get('args') or []
+    index = next((i for i, item in enumerate(args)
+                  if item.get('value_kind') == 'lit'
+                  and item.get('literal') is None
+                  and isinstance(item.get('slot'), int)), None)
+    if index is None:
+        return {'name': 'wrong_nil_argument', 'status': 'no_fixture',
+                'detected': False, 'reason': 'no_nil_argument'}
+    forged = copy.deepcopy(record)
+    forged['representations'][0]['payload']['args'][index]['literal'] = 1
+    row = records_content.check_record(path, forged, view['index'], names)
+    return {'name': 'wrong_nil_argument', 'detected': row['status'] != 'agrees',
+            'observed': row['status'], 'expected': 'args_differ'}
+
+
 def run(path, records, view, names, returns, limit=None):
     cases = {}
     ident = [r for r in records if r.get('obligation') == 'O-IDENT']
@@ -241,4 +272,24 @@ def run(path, records, view, names, returns, limit=None):
                                     'detected': False,
                                     'status': 'no_fixture',
                                     'reason': 'no_expression_argument'}
+    for record in dep:
+        case = dropped_arguments(path, record, view, names, returns)
+        if case.get('status') != 'no_fixture':
+            cases['dropped_arguments'] = case
+            break
+    else:
+        cases['dropped_arguments'] = {'name': 'dropped_arguments',
+                                      'detected': False,
+                                      'status': 'no_fixture',
+                                      'reason': 'no_declared_arguments'}
+    for record in dep:
+        case = wrong_nil_argument(path, record, view, names, returns)
+        if case.get('status') != 'no_fixture':
+            cases['wrong_nil_argument'] = case
+            break
+    else:
+        cases['wrong_nil_argument'] = {'name': 'wrong_nil_argument',
+                                       'detected': False,
+                                       'status': 'no_fixture',
+                                       'reason': 'no_nil_argument'}
     return cases
