@@ -21,7 +21,7 @@ import zipfile
 from second_impl import lua_parse_stmt
 
 from . import (records_alias, records_attr, records_content, records_reg,
-               records_repr, records_role, records_trigger)
+               records_repr, records_role, records_trigger, source_obligations)
 
 ZIP_PATH = 'D:/software/MDPro3/Data/script.zip'
 ZIP_SHA = ('daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef')
@@ -30,7 +30,9 @@ ROLE_METHODS = records_role.ROLE_METHODS
 
 # 状态三类：一致 / 如实未判 / 有差异。未判不是「一致」，也不算差异。
 UNJUDGED_STATUSES = ('chain_located_rule_unchecked', 'rule_unchecked',
-                     'effect_type_unchecked', 'endpoint_not_in_contract')
+                     'effect_type_unchecked', 'endpoint_not_in_contract',
+                     'receiver_grounded_only', 'endpoint_only',
+                     'args_unverified')
 
 
 def _slug(path):
@@ -140,7 +142,7 @@ def _source_loader(archive, cache):
 
 
 def run(delivery_dir, out_dir, wanted=None, heartbeat=10.0, limit=None,
-        verify_input=True):
+        verify_input=True, coverage=True):
     if verify_input:
         actual = zip_digest()
         if actual != ZIP_SHA:
@@ -158,11 +160,14 @@ def run(delivery_dir, out_dir, wanted=None, heartbeat=10.0, limit=None,
               'differs': 0}
     statuses = {}
     by_obligation = {}
+    coverage_totals = {}
     diffs_path = out / 'diffs.jsonl'
+    coverage_path = out / 'coverage.jsonl'
     with zipfile.ZipFile(ZIP_PATH) as archive, \
             (out / 'per_script.jsonl').open('w', encoding='utf-8',
                                             newline='\n') as per_script, \
-            diffs_path.open('w', encoding='utf-8', newline='\n') as diffs:
+            diffs_path.open('w', encoding='utf-8', newline=chr(10)) as diffs, \
+            coverage_path.open('w', encoding='utf-8', newline=chr(10)) as cov_out:
         sources = _source_loader(archive, source_cache)
         manifest = (delivery / 'manifest.jsonl').read_text('utf-8').splitlines()
         wanted_set = set(wanted) if wanted else None
@@ -187,6 +192,22 @@ def run(delivery_dir, out_dir, wanted=None, heartbeat=10.0, limit=None,
                 if status != 'agrees':
                     diffs.write(json.dumps(row, ensure_ascii=False,
                                            sort_keys=True) + '\n')
+            if coverage:
+                cov = source_obligations.coverage(records,
+                                                  source_obligations.enumerate_sites(view),
+                                                  names)
+                cov_out.write(json.dumps({'path': path, 'by_obligation': cov},
+                                         ensure_ascii=False, sort_keys=True)
+                              + chr(10))
+                for family, entry in cov.items():
+                    acc = coverage_totals.setdefault(
+                        family, {'sites': 0, 'recorded': 0,
+                                 'unrecorded_sites': 0,
+                                 'records_without_site': 0,
+                                 'unrecorded_with_contract_endpoint': 0,
+                                 'unrecorded_without_contract_endpoint': 0})
+                    for key in acc:
+                        acc[key] += entry.get(key, 0)
             agrees = counts.get('agrees', 0)
             unjudged = sum(counts.get(status, 0)
                            for status in UNJUDGED_STATUSES)
@@ -221,10 +242,13 @@ def run(delivery_dir, out_dir, wanted=None, heartbeat=10.0, limit=None,
                'statuses': dict(sorted(statuses.items())),
                'by_obligation': {key: dict(sorted(value.items()))
                                  for key, value in sorted(by_obligation.items())},
+               'coverage': dict(sorted(coverage_totals.items())),
                'artifacts': {
                    'per_script_sha256': hashlib.sha256(
                        (out / 'per_script.jsonl').read_bytes()).hexdigest(),
-                   'diffs_sha256': hashlib.sha256(diffs_path.read_bytes()).hexdigest()}}
+                   'diffs_sha256': hashlib.sha256(diffs_path.read_bytes()).hexdigest(),
+                   'coverage_sha256': hashlib.sha256(
+                       coverage_path.read_bytes()).hexdigest() if coverage else None}}
     (out / 'summary.json').write_text(
         json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=1),
         encoding='utf-8')

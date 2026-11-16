@@ -19,7 +19,7 @@
 """
 from second_impl import lua_parse_stmt
 
-from . import records_repr
+from . import records_repr, records_scope
 
 KIND_MAP = records_repr.KIND_MAP
 
@@ -77,8 +77,15 @@ TRUE_WORDS = ('true',)
 FALSE_WORDS = ('false',)
 
 
+def _unquote(text):
+    text = str(text)
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in ('"', "'"):
+        return text[1:-1]
+    return text
+
+
 def _same_literal(actual, claimed):
-    """字面量比较：数字按值比、布尔按真假比（拼写差异不算差异），其他按文本比。"""
+    """字面量比较：数字按值比、布尔按真假比、字符串去掉引号比，其他按文本比。"""
     if isinstance(claimed, bool):
         text = str(actual).strip().lower()
         return (claimed and text == 'true') or (not claimed and text == 'false')
@@ -86,7 +93,7 @@ def _same_literal(actual, claimed):
     claimed_number = _number(claimed)
     if actual_number is not None and claimed_number is not None:
         return actual_number == claimed_number
-    return actual is not None and str(actual) == str(claimed)
+    return actual is not None and _unquote(actual) == _unquote(claimed)
 
 
 def _is_effect_rhs(node):
@@ -246,6 +253,14 @@ def _local_names(function_node):
     return names
 
 
+def records_attr_receiver(node, rule):
+    """接收者名字：普通情形取 `_receiver_name`；处理者规则再找 `X:GetHandler()` 的 X。"""
+    receiver = _receiver_name(node)
+    if receiver is None and rule == 'IR-PARAM-HANDLER':
+        receiver = _find_handler_receiver(node)
+    return receiver
+
+
 def _find_handler_receiver(node):
     """在子树里找 `X:GetHandler()`，返回 X 的名字（找不到返回 None）。"""
     if isinstance(node, list):
@@ -277,6 +292,7 @@ def check_ident(path, record, statements, top_statements=None, functions=None):
     row = {'path': path, 'id': record.get('id'), 'obligation': 'O-IDENT',
            'ptr': (record.get('evidence') or {}).get('source_ptr')}
     payload = (record.get('representations') or [{}])[0].get('payload') or {}
+    ptr = row['ptr'] or ''
     chain = payload.get('chain') or []
     row['recv_kind'] = payload.get('recv_kind')
     row['rule_id'] = payload.get('rule_id')
@@ -315,6 +331,7 @@ def check_ident(path, record, statements, top_statements=None, functions=None):
         local_name = (enclosing.get('names')
                       or [node.get('name') for node in
                           (enclosing.get('targets') or [])] or [None])[0]
+        function_node = located[0][0] if isinstance(located[0][0], dict) and             located[0][0].get('kind') in ('function_def', 'local_function')             else None
         receiver = _receiver_name(last)
         row['local_name'] = local_name
         row['receiver'] = receiver
@@ -325,42 +342,34 @@ def check_ident(path, record, statements, top_statements=None, functions=None):
         return row
     if rule in ('IR-PARAM-SELF', 'IR-PARAM-HANDLER'):
         function_node = located[0][0]
-        params = _param_names(function_node)
-        receiver = _receiver_name(last)
-        if receiver is None and rule == 'IR-PARAM-HANDLER':
-            receiver = _find_handler_receiver(last)
+        if not (isinstance(function_node, dict) and function_node.get('kind')
+                in ('function_def', 'local_function')):
+            parts = ptr.lstrip('/').split('/')
+            function_node = (functions or {}).get(parts[1])                 if len(parts) > 1 else None
+        params = records_scope.params(function_node)
+        receiver = records_attr_receiver(last, rule)
         row['receiver'] = receiver
         row['params'] = params
         if receiver is None:
             row['status'] = 'rule_unchecked'
             row['reason'] = 'receiver_not_a_name'
             return row
-        # 只验「接收者是本函数声明过的名字」：参数，或本函数内先绑定的局部名。
-        # 不据此判断接收者的运行时种类（那需要别名/查询流分析）。
+        target_line = last.get('line') or 0
+        row['target_line'] = target_line
+        # 只证明「名字在作用域里有依据」，不证明它的值/类型：
+        # 参数与局部绑定都无法仅凭源码断言运行时种类，因此记为未判。
         if receiver in params:
-            row['status'] = 'agrees'
+            row['status'] = 'receiver_grounded_only'
             row['grounding'] = 'parameter'
+            row['reason'] = 'parameter_kind_not_in_source'
             return row
-        if receiver in _local_names(function_node):
-            row['status'] = 'agrees'
+        visible = records_scope.visible_locals(function_node, target_line)
+        if receiver in visible:
+            row['status'] = 'receiver_grounded_only'
             row['grounding'] = 'local'
+            row['reason'] = 'local_binding_kind_not_proven'
             return row
         row['status'] = 'receiver_unbound'
-        return row
-    if rule == 'IR-PARAM-HANDLER':
-        function_node = located[0][0]
-        params = _param_names(function_node)
-        row['params'] = params
-        if last.get('kind') != 'invoke' or last.get('method') != 'GetHandler':
-            row['status'] = 'rule_unchecked'
-            row['reason'] = 'not_a_handler_call'
-            return row
-        receiver = _receiver_name(last)
-        row['receiver'] = receiver
-        if len(params) >= 2 and receiver == params[1]:
-            row['status'] = 'agrees'
-            return row
-        row['status'] = 'receiver_differs'
         return row
     # IR-ALIAS / IR-LOCAL-QUERY：接收者身份需要别名/查询流分析，本模块不给结论，
     # 只确认链在源码上可定位。

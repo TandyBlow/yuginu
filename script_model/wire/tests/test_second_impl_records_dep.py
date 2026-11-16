@@ -43,13 +43,14 @@ class DepContentTests(unittest.TestCase):
         return rc.check_record('p', record, self.index, self.names)
 
     def test_endpoint_in_nested_function_is_found(self):
+        # 未声明实参 → 只证明「这条语句调了这个终点」，状态是 endpoint_only（未判）
         record = dep('/functions/s.target/body/body/4/values/0/body/body/0')
-        self.assertEqual(self.check(record)['status'], 'agrees')
+        self.assertEqual(self.check(record)['status'], 'endpoint_only')
 
     def test_std_primitive_maps_to_bare_name(self):
         record = dep('/functions/s.target/body/body/2',
                      primitive='PC-DUEL-SETOPINFO')
-        self.assertEqual(self.check(record)['status'], 'agrees')
+        self.assertEqual(self.check(record)['status'], 'endpoint_only')
 
     def test_wrong_endpoint_is_reported(self):
         record = dep('/functions/s.target/body/body/2',

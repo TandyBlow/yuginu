@@ -105,8 +105,10 @@ class IdentTests(unittest.TestCase):
              '/functions/s.spop/body/body/0/branches/0/body/body/0/values/0'],
             rule='IR-PARAM-HANDLER')
         case = self.check(record)
-        self.assertEqual(case['status'], 'agrees')
+        # 参数只能证明「名字有依据」，不能证明运行时种类 → 如实未判，不是 agrees
+        self.assertEqual(case['status'], 'receiver_grounded_only')
         self.assertEqual(case['grounding'], 'parameter')
+        self.assertEqual(case['reason'], 'parameter_kind_not_in_source')
 
     def test_unbound_receiver_is_reported(self):
         # s.spop 里没有声明 `c`，把别的函数的语句挂到它名下 → 接收者无依据

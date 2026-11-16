@@ -14,7 +14,7 @@
 import json
 import pathlib
 
-from . import records_attr, records_content
+from . import records_attr, records_content, records_scope
 
 CONTRACT = pathlib.Path(__file__).resolve().parents[1] / 'closure_contract'
 
@@ -126,27 +126,68 @@ def check_alias(path, record, statements, top, functions, returns):
     receiver = records_attr._receiver_name(located[-1])
     row['receiver'] = receiver
     if rule == 'IR-ALIAS':
-        function_node = located[0] if isinstance(located[0], dict) and \
-            located[0].get('kind') in ('function_def', 'local_function') else None
+        function_node = located[0] if isinstance(located[0], dict) and             located[0].get('kind') in ('function_def', 'local_function') else None
         if function_node is None:
             row['status'] = 'rule_unchecked'
             row['reason'] = 'chain_head_not_a_function'
             return row
-        params = records_attr._param_names(function_node)
-        row['params'] = params
+        param_names = records_scope.params(function_node)
+        row['params'] = param_names
         if receiver is None:
             row['status'] = 'rule_unchecked'
             row['reason'] = 'receiver_not_a_name'
             return row
-        if receiver in params:
-            row['status'] = 'agrees'
+        target_line = located[-1].get('line') or 0
+        row['target_line'] = target_line
+        claimed = payload.get('recv_kind')
+        if claimed == 'Param':
+            # `Param` 是「接收者由参数/别名提供」的说法，不是值种类；只能证明名字有依据
+            if receiver in param_names:
+                row['status'] = 'receiver_grounded_only'
+                row['grounding'] = 'parameter'
+                row['reason'] = 'parameter_kind_not_in_source'
+                return row
+            visible = records_scope.visible_locals(function_node, target_line)
+            if receiver in visible:
+                row['status'] = 'receiver_grounded_only'
+                row['grounding'] = 'local'
+                row['reason'] = 'alias_binding_kind_not_proven'
+                return row
+            row['status'] = 'receiver_unbound'
+            return row
+        if receiver in param_names:
+            row['status'] = 'receiver_grounded_only'
             row['grounding'] = 'parameter'
+            row['reason'] = 'parameter_kind_not_in_source'
             return row
-        if receiver in records_attr._local_names(function_node):
-            row['status'] = 'agrees'
+        bound = records_scope.binding(function_node, receiver, target_line)
+        if bound is None:
+            visible = records_scope.visible_locals(function_node, target_line)
+            if receiver in visible:
+                row['status'] = 'receiver_grounded_only'
+                row['grounding'] = 'local'
+                row['reason'] = 'binding_ambiguous'
+                return row
+            row['status'] = 'receiver_unbound'
+            return row
+        line, rhs = bound
+        endpoint = _endpoint(rhs)
+        role = returns.get(endpoint) if endpoint else None
+        row['binding_line'] = line
+        row['binding_endpoint'] = endpoint
+        row['contract_return_role'] = role
+        if role is None:
+            row['status'] = 'receiver_grounded_only'
             row['grounding'] = 'local'
+            row['reason'] = 'binding_endpoint_not_in_contract'
             return row
-        row['status'] = 'receiver_unbound'
+        accepted = RETURN_ALIASES.get(claimed, (claimed,))
+        if any(text and text in role for text in accepted if text):
+            row['status'] = 'agrees'
+            row['grounding'] = 'local_binding_contract_role'
+            row['value_proof'] = role
+            return row
+        row['status'] = 'recv_kind_differs'
         return row
     if rule in ('IR-LIB-NS', 'IR-LIB-TABLE'):
         parts = ptr.lstrip('/').split('/')
@@ -159,14 +200,14 @@ def check_alias(path, record, statements, top, functions, returns):
             row['reason'] = 'callee_not_a_simple_name'
             return row
         target = base if base is not None else name
-        shadow = _shadowed(function_node, target)
+        target_line = located[-1].get('line') or 0
+        shadow = None if function_node is None else             records_scope.shadowed(function_node, target, target_line)
         row['shadowed'] = shadow
         if shadow is None:
             row['status'] = 'rule_unchecked'
             row['reason'] = 'enclosing_function_not_found'
             return row
         if shadow:
-            # 名字被局部绑定遮蔽：它就不是库/命名空间，而是某个值
             row['status'] = 'receiver_kind_differs'
             return row
         claimed = payload.get('recv_kind')
@@ -177,7 +218,6 @@ def check_alias(path, record, statements, top, functions, returns):
             row['reason'] = 'recv_kind_not_in_namespace_table'
             return row
         if base is None:
-            # 裸全局函数调用：只在 EngineNS 语义下成立
             if claimed == 'EngineNS':
                 row['status'] = 'agrees'
                 row['grounding'] = 'global_function_unshadowed'
@@ -203,6 +243,7 @@ def check_alias(path, record, statements, top, functions, returns):
         accepted = RETURN_ALIASES.get(claimed, (claimed,))
         if any(text and text in role for text in accepted if text):
             row['status'] = 'agrees'
+            row['value_proof'] = role
             return row
         row['status'] = 'recv_kind_differs'
         return row

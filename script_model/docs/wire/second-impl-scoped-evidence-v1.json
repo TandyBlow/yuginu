@@ -1,0 +1,160 @@
+{
+ "artifacts": {
+  "coverage_sha256": "e97c3b8eb8a01fe7050ae0ab4f04f6df67888214753a19591fc67484fd6e070a",
+  "diffs_sha256": "32d6b6389684117b5474a864a718f09b6295d54ff5c83499a93a812d0d9ed910",
+  "per_script_sha256": "3d6068b4e64af8358184666a44caa7e9127c295bb9af3b2a9475a8ad87a9cbba"
+ },
+ "checked_fields": [
+  "O-REPR-STRUCT node kind/const/name/literal/op at the same path",
+  "O-DECL-ATTR assembly call and argument name/literal (value-aware)",
+  "O-IDENT IR-LOCAL-CREATE creation call + local name identity",
+  "O-IDENT IR-LOCAL-QUERY/IR-CHAIN-RECV contract return role",
+  "O-IDENT IR-LIB-NS/IR-LIB-TABLE namespace name unshadowed at the use point",
+  "O-DEP endpoint receiver identity + declared arguments when at least one is comparable",
+  "role bindings: method, bound function (through alias), definition file/params/sha256",
+  "O-REG assembly membership/cross-effect/creation-pointer",
+  "O-TRIGGER SetCode constant and SetType collected between binding and target"
+ ],
+ "coverage": {
+  "O-CONDITION": {
+   "recorded": 392,
+   "records_without_site": 0,
+   "sites": 402,
+   "unrecorded_sites": 10,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-COST": {
+   "recorded": 145,
+   "records_without_site": 0,
+   "sites": 145,
+   "unrecorded_sites": 0,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-DEP": {
+   "recorded": 9445,
+   "records_without_site": 0,
+   "sites": 14608,
+   "unrecorded_sites": 5163,
+   "unrecorded_with_contract_endpoint": 1319,
+   "unrecorded_without_contract_endpoint": 3844
+  },
+  "O-DURATION": {
+   "recorded": 183,
+   "records_without_site": 0,
+   "sites": 189,
+   "unrecorded_sites": 6,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-IDENT": {
+   "recorded": 964,
+   "records_without_site": 0,
+   "sites": 967,
+   "unrecorded_sites": 3,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-LIMIT": {
+   "recorded": 521,
+   "records_without_site": 0,
+   "sites": 521,
+   "unrecorded_sites": 0,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-OPERATION": {
+   "recorded": 821,
+   "records_without_site": 0,
+   "sites": 883,
+   "unrecorded_sites": 62,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-TARGET": {
+   "recorded": 638,
+   "records_without_site": 0,
+   "sites": 658,
+   "unrecorded_sites": 20,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-TRIGGER": {
+   "recorded": 10,
+   "records_without_site": 0,
+   "sites": 870,
+   "unrecorded_sites": 860,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  }
+ },
+ "delivery": ".git/pi-semantic-goal/runs/perf/calib_delivery",
+ "negatives": {
+  "invented_record": {
+   "detected": 319,
+   "missed": 0,
+   "no_fixture": 0,
+   "reasons": [],
+   "scripts": 319
+  },
+  "removed_record": {
+   "detected": 319,
+   "missed": 0,
+   "no_fixture": 0,
+   "reasons": [],
+   "scripts": 319
+  },
+  "same_method_other_receiver": {
+   "detected": 0,
+   "missed": 0,
+   "no_fixture": 319,
+   "reasons": [
+    "no_pair_with_same_method_other_receiver"
+   ],
+   "scripts": 319
+  },
+  "wrong_numeric_argument": {
+   "detected": 315,
+   "missed": 0,
+   "no_fixture": 4,
+   "reasons": [
+    "no_numeric_dependency_record"
+   ],
+   "scripts": 319
+  },
+  "wrong_receiver_kind": {
+   "detected": 319,
+   "missed": 0,
+   "no_fixture": 0,
+   "reasons": [],
+   "scripts": 319
+  }
+ },
+ "schema": "second-impl-scoped-evidence-v1",
+ "statuses": {
+  "agrees": 68908,
+  "endpoint_not_in_contract": 154,
+  "endpoint_only": 5040,
+  "receiver_grounded_only": 3743,
+  "rule_unchecked": 25
+ },
+ "supersedes": "second-impl-calibration-zero-diff-v1.json (its wording \"no records contradict the source\" was too broad)",
+ "totals": {
+  "agrees": 68908,
+  "differs": 0,
+  "records": 77870,
+  "scripts": 319,
+  "unjudged": 8962
+ },
+ "unchecked_fields": [
+  "runtime kind of a parameter or local receiver",
+  "IR-ALIAS recv_kind=Param value",
+  "dependency arguments when none are declared (endpoint_only)",
+  "endpoints outside the frozen contract (Q10)",
+  "cross-statement/cross-effect data flow, lifecycle, registration ownership",
+  "O-REG whether an effect should be registered; O-ACTION note fields; O-FIDELITY",
+  "record omission beyond the enumerated site families"
+ ],
+ "wording": "zero differences detected within the checked fields listed above; this is not semantic acceptance and does not reduce any unclaimed obligation"
+}

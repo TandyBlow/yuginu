@@ -91,4 +91,7 @@ class ViewTests(unittest.TestCase):
         assert fpc.UNJUDGED_STATUSES == ('chain_located_rule_unchecked',
                                          'rule_unchecked',
                                          'effect_type_unchecked',
-                                         'endpoint_not_in_contract')
+                                         'endpoint_not_in_contract',
+                                         'receiver_grounded_only',
+                                         'endpoint_only',
+                                         'args_unverified')

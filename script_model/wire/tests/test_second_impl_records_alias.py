@@ -58,8 +58,10 @@ class AliasTests(unittest.TestCase):
                         '/functions/s.con/body/body/1/values/0/args/0'],
                        'IR-ALIAS', 'Param')
         row = self.check(record)
-        self.assertEqual(row['status'], 'agrees')
+        # 参数只能证明「名字有依据」，不能证明值/种类 → 如实未判
+        self.assertEqual(row['status'], 'receiver_grounded_only')
         self.assertEqual(row['grounding'], 'parameter')
+        self.assertEqual(row['reason'], 'parameter_kind_not_in_source')
 
     def test_alias_local_grounding(self):
         record = ident('/functions/s.con/body/body/3/cond',
@@ -67,8 +69,10 @@ class AliasTests(unittest.TestCase):
                         '/functions/s.con/body/body/3/branches/0/cond'],
                        'IR-ALIAS', 'Param')
         row = self.check(record)
-        self.assertEqual(row['status'], 'agrees')
+        # `Param` 只是「由参数/别名提供」的说法，不等于种类证明 → 未判
+        self.assertEqual(row['status'], 'receiver_grounded_only')
         self.assertEqual(row['grounding'], 'local')
+        self.assertEqual(row['reason'], 'alias_binding_kind_not_proven')
 
     def test_alias_unbound_receiver_differs(self):
         record = ident('/functions/s.con/body/body/1/values/0',

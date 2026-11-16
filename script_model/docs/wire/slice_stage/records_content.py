@@ -18,7 +18,7 @@ import pathlib
 
 from second_impl import lua_parse_stmt, slice_effects_ast as ast_mod
 
-from . import records_repr
+from . import records_attr, records_repr, records_scope
 
 CONTRACT = pathlib.Path(__file__).resolve().parents[1] / 'closure_contract'
 
@@ -104,11 +104,21 @@ RECEIVERS = ('Card.', 'Duel.', 'Effect.', 'Auxiliary.', 'aux.', 'Group.')
 
 
 def _bare(name):
-    """终点名归一：去掉已知接收者前缀，用于「同一函数的不同写法」比较。"""
+    """终点名归一：只把 `aux.` 视作 `Auxiliary.` 的别名，其余接收者保留。
+
+    之前这里把所有接收者前缀都剥掉，于是 `Card.X` 与 `Duel.X` 会被当成同一个终点——
+    那是把「同名不同接收者」当成一致，不能作为证明。
+    """
+    if name.startswith('aux.'):
+        return 'Auxiliary.' + name[4:]
+    return name
+
+
+def _split(name):
     for prefix in RECEIVERS:
         if name.startswith(prefix):
-            return name[len(prefix):]
-    return name
+            return prefix[:-1], name[len(prefix):]
+    return None, name
 
 
 def _payload(record):
@@ -176,42 +186,73 @@ def check_record(path, record, index, names):
     endpoints = [entry['endpoint'] for entry in entries]
     row['expected_endpoint'] = expected
     row['source_endpoints'] = endpoints
-    matching = [entry for entry in entries
-                if _bare(entry['endpoint']) == _bare(expected)]
-    row['endpoint_matches'] = bool(matching)
-    if not matching:
+    expected_receiver, expected_name = _split(_bare(expected))
+    matches = []
+    receiver_differs = []
+    for entry in entries:
+        receiver, name = _split(_bare(entry['endpoint']))
+        if name != expected_name:
+            continue
+        if expected_receiver is None or receiver is None:
+            matches.append(entry)
+        elif receiver == expected_receiver:
+            matches.append(entry)
+        else:
+            receiver_differs.append(entry)
+    row['endpoint_matches'] = bool(matches)
+    if not matches:
+        if receiver_differs:
+            rows = ', '.join(entry['endpoint'] for entry in receiver_differs)
+            row['status'] = 'endpoint_receiver_differs'
+            row['candidates'] = [entry['line'] for entry in receiver_differs]
+            row['note'] = f'same method on a different receiver: {rows}'
+            return row
         row['status'] = 'endpoint_differs'
         return row
-    if len(matching) > 1:
-        # 同一条语句里有多处同名调用：无法确定记录指的是哪一处，不做内容判定。
+    if len(matches) > 1:
         row['status'] = 'ambiguous_call'
-        row['candidates'] = [entry['line'] for entry in matching]
+        row['candidates'] = [entry['line'] for entry in matches]
         return row
+    call = matches[0]
+    # 接收者是名字时，检查它在该行没有被局部/参数遮蔽（遮蔽后不是引擎/库对象）
+    receiver = _split(_bare(call['endpoint']))[0]
+    if receiver is not None:
+        parts = ptr.lstrip('/').split('/')
+        function_node = index.get('functions', {}).get(parts[1])             if len(parts) > 1 else None
+        shadowed = None if function_node is None else             records_scope.shadowed(function_node, receiver, call['line'])
+        row['receiver_shadowed'] = shadowed
+        if shadowed:
+            row['status'] = 'endpoint_receiver_shadowed'
+            return row
     mismatched = []
     compared = 0
+    skipped = 0
     for arg in payload.get('args') or []:
         literal = arg.get('literal')
-        if literal is None or arg.get('value_kind') not in ('const_ref',
-                                                            'name'):
-            continue
         slot = arg.get('slot')
-        actual = None
-        for entry in entries:
-            if entry['endpoint'] == expected and isinstance(slot, int) and \
-                    0 <= slot < len(entry['args']):
-                actual = entry['args'][slot]
-        if actual is None:
+        if literal is None or not isinstance(slot, int):
+            skipped += 1
             continue
+        if not 0 <= slot < len(call['args']):
+            mismatched.append({'slot': slot, 'claimed': literal,
+                               'source': None, 'reason': 'slot_out_of_range'})
+            continue
+        actual = call['args'][slot]
         compared += 1
-        if actual != literal:
+        if not records_attr._same_literal(actual, literal):
             mismatched.append({'slot': slot, 'claimed': literal,
                                'source': actual})
     row['args_compared'] = compared
+    row['args_skipped'] = skipped
     row['args_mismatched'] = mismatched
     if mismatched:
         row['status'] = 'args_differ'
-    else:
-        row['status'] = 'agrees'
+        return row
+    if compared == 0:
+        # 记录没有给出可比较的实参：终点一致只证明「这条语句调了这个方法」
+        row['status'] = 'endpoint_only'
+        return row
+    row['status'] = 'agrees'
     return row
 
 
