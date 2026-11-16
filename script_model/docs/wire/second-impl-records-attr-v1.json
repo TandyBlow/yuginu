@@ -1,0 +1,61 @@
+{
+ "metric": "O-DECL-ATTR argument constants and O-IDENT chain location/grounding vs independent parse",
+ "negatives": {
+  "cases": 10,
+  "detected": 9,
+  "kinds": [
+   "corrupt_chain",
+   "wrong_literal"
+  ],
+  "no_fixture": [
+   "wrong_literal@script/c11228035.lua"
+  ],
+  "sha256": "d4493c29c8c3e649fafbab795847cf52a360aa949ccb5d03896cea288a8515ec"
+ },
+ "not_covered": [
+  "IR-ALIAS / IR-LOCAL-QUERY receiver identity",
+  "whether the assembly call is the right action for that effect",
+  "creation-site to use-site same-object relation"
+ ],
+ "result": {
+  "by_obligation": {
+   "O-DECL-ATTR": {
+    "agrees": 7126
+   },
+   "O-IDENT": {
+    "agrees": 10107,
+    "chain_located_rule_unchecked": 1641,
+    "rule_unchecked": 4
+   }
+  },
+  "difference_attribution": {
+   "args_differ": 0,
+   "chain_located_rule_unchecked": "IR-ALIAS and IR-LOCAL-QUERY: chain locates in source, receiver identity needs alias/query flow analysis (not done)",
+   "rule_unchecked": "receiver is an index or table expression, not a name"
+  },
+  "statuses": {
+   "agrees": 17233,
+   "chain_located_rule_unchecked": 1641,
+   "rule_unchecked": 4
+  }
+ },
+ "run": {
+  "commits": [
+   "d8f84e0",
+   "52e8f23"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-records-attr-v1",
+ "source": {
+  "delivery_manifest_sha256": "cb555c2d3bd2376ac784edbad03d59a018e307c6fd7d688a47e0d85bb24f097d",
+  "obligations": [
+   "O-DECL-ATTR",
+   "O-IDENT"
+  ],
+  "records": 18878,
+  "records_artifact_sha256": "9e3273d3f4e380de8a4905dea3ba718013c11f95e2f5e7474b54a1d573370742",
+  "scripts": 319,
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}
