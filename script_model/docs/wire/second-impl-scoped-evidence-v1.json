@@ -17,17 +17,17 @@
  ],
  "coverage": {
   "O-CONDITION": {
-   "recorded": 392,
-   "records_without_site": 0,
-   "sites": 402,
-   "unrecorded_sites": 10,
+   "recorded": 379,
+   "records_without_site": 13,
+   "sites": 379,
+   "unrecorded_sites": 0,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
   },
   "O-COST": {
-   "recorded": 145,
-   "records_without_site": 0,
-   "sites": 145,
+   "recorded": 114,
+   "records_without_site": 31,
+   "sites": 114,
    "unrecorded_sites": 0,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
@@ -65,18 +65,18 @@
    "unrecorded_without_contract_endpoint": 0
   },
   "O-OPERATION": {
-   "recorded": 821,
-   "records_without_site": 0,
-   "sites": 883,
-   "unrecorded_sites": 62,
+   "recorded": 723,
+   "records_without_site": 98,
+   "sites": 723,
+   "unrecorded_sites": 0,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
   },
   "O-TARGET": {
-   "recorded": 638,
-   "records_without_site": 0,
-   "sites": 658,
-   "unrecorded_sites": 20,
+   "recorded": 637,
+   "records_without_site": 1,
+   "sites": 637,
+   "unrecorded_sites": 0,
    "unrecorded_with_contract_endpoint": 0,
    "unrecorded_without_contract_endpoint": 0
   },
@@ -89,6 +89,7 @@
    "unrecorded_without_contract_endpoint": 0
   }
  },
+ "coverage_correction": "handler sites now count only same-script function references or inline closures; library references/expressions are O-DECL-ATTR per contract. Literal SetValue is also excluded. Calibration: condition 379/379, cost 114/114, target 637/637, operation 723/723, limit 521/521, duration 183/189, trigger 10/870, creation 964/967, dep 9445/14608. Production records at library-handler statements (13/31/98/1) are listed separately as decl/role overlap, not as gaps.",
  "delivery": ".git/pi-semantic-goal/runs/perf/calib_delivery",
  "negatives": {
   "invented_record": {

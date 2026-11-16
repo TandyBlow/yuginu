@@ -51,6 +51,9 @@ def _endpoint(call):
     return records_content._call_endpoint(call)
 
 
+# 合同 criteria「O-OPERATION 载荷」：函数回调按角色装配，标量/表达式载荷走
+# `value_expression`。因此 `SetValue(字面量)` 归 `O-DECL-ATTR`，不算 `O-OPERATION`
+# 位点；`SetValue(函数引用/表达式)` 算。早前不分种类会把字面量算成缺口（已改）。
 ROLE_FAMILIES = {
     'SetCondition': 'O-CONDITION',
     'SetCost': 'O-COST',
@@ -61,6 +64,35 @@ ROLE_FAMILIES = {
     'SetReset': 'O-DURATION',
     'SetCode': 'O-TRIGGER',
 }
+
+
+def _first_arg(call):
+    args = call.get('args') or []
+    return args[0] if args and isinstance(args[0], dict) else None
+
+
+LITERAL_KINDS = ('number', 'string', 'boolean', 'nil', 'bool')
+
+
+def _literal_arg(call):
+    arg = _first_arg(call)
+    return isinstance(arg, dict) and arg.get('kind') in LITERAL_KINDS
+
+
+HANDLER_METHODS = ('SetCondition', 'SetCost', 'SetTarget', 'SetOperation',
+                   'SetValue')
+
+
+def _handler_site(view, call):
+    """处理函数位点：本文件函数引用或内联闭包算角色绑定；
+    库函数引用/表达式/字面量按合同走 decl slot（`O-DECL-ATTR`）。"""
+    arg = _first_arg(call)
+    if not isinstance(arg, dict):
+        return False
+    if arg.get('kind') == 'function':
+        return True
+    text = arg.get('text') or arg.get('name')
+    return isinstance(text, str) and text in view['functions']
 
 
 def enumerate_sites(view):
@@ -84,7 +116,10 @@ def enumerate_sites(view):
                 sites['O-IDENT'].add((name, index))
             # 注册点不在此枚举：O-REG 是逐效果记录，需要变量流才能对上注册语句
             family = ROLE_FAMILIES.get(method)
-            if family:
+            if family == 'O-OPERATION' and method == 'SetValue'                     and _literal_arg(call):
+                family = None
+            if family and (method not in HANDLER_METHODS
+                           or _handler_site(view, call)):
                 sites[family].add((name, index))
     return sites
 

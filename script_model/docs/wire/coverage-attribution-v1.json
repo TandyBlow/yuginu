@@ -1,0 +1,649 @@
+{
+ "enumerated_site_scope": {
+  "O-DEP": "any statement containing a call (maximal)",
+  "O-IDENT": "Effect.CreateEffect/Clone call",
+  "handler families": "SetCondition/SetCost/SetTarget/SetOperation/SetValue when the argument is a function defined in the same script or an inline closure; library references and expressions are declaration slots (O-DECL-ATTR)",
+  "value families": "SetCode/SetCountLimit/SetReset regardless of argument shape"
+ },
+ "input": {
+  "attribution_sha256": "72e00ab88467b48bfd07c8d5574ac63b12ac3436c234460714225d230c176d60",
+  "delivery": "script_model/_out/pool_delivery_full2",
+  "scripts": 13224
+ },
+ "label": "diagnostic attribution of unrecorded source sites; not acceptance",
+ "schema": "coverage-attribution-v1",
+ "totals": {
+  "O-DEP": {
+   "buckets": [
+    [
+     "outside_only|local|-|-",
+     {
+      "count": 32497,
+      "samples": [
+       "script/c10000.lua#/functions/c10000.spcon/body/body/1",
+       "script/c10000.lua#/functions/c10000.spcon/body/body/2",
+       "script/c10000.lua#/functions/c10000.spop/body/body/0"
+      ]
+     }
+    ],
+    [
+     "contract_only|local|Effect|CreateEffect",
+     {
+      "count": 28268,
+      "samples": [
+       "script/c10000.lua#/functions/c10000.initial_effect/body/body/1",
+       "script/c10000.lua#/functions/c10000.initial_effect/body/body/6",
+       "script/c10000.lua#/functions/c10000.spop/body/body/2"
+      ]
+     }
+    ],
+    [
+     "outside_only|return|-|-",
+     {
+      "count": 26350,
+      "samples": [
+       "script/c10000.lua#/functions/c10000.fselect/body/body/1",
+       "script/c10000.lua#/functions/c10000.rfilter/body/body/0",
+       "script/c10000.lua#/functions/c10000.sumfilter/body/body/0"
+      ]
+     }
+    ],
+    [
+     "outside_only|if|-|-",
+     {
+      "count": 25403,
+      "samples": [
+       "script/c10000.lua#/functions/c10000.sptg/body/body/3",
+       "script/c10000010.lua#/functions/c10000010.desop/body/body/1",
+       "script/c10000010.lua#/functions/c10000010.destg/body/body/0"
+      ]
+     }
+    ],
+    [
+     "outside_only|call_stmt|-|-",
+     {
+      "count": 25086,
+      "samples": [
+       "script/c10000.lua#/functions/c10000.fselect/body/body/0",
+       "script/c10000.lua#/functions/c10000.initial_effect/body/body/0",
+       "script/c10000.lua#/functions/c10000.spop/body/body/1"
+      ]
+     }
+    ],
+    [
+     "contract_only|call_stmt|Duel|Hint",
+     {
+      "count": 12399,
+      "samples": [
+       "script/c10000.lua#/functions/c10000.sptg/body/body/1",
+       "script/c10000010.lua#/functions/c10000010.destg/body/body/2",
+       "script/c10000030.lua#/functions/c10000030.cost/body/body/2"
+      ]
+     }
+    ],
+    [
+     "contract_only|call_stmt|Duel|SendtoGrave",
+     {
+      "count": 806,
+      "samples": [
+       "script/c10019086.lua#/functions/s.tgop/body/body/2",
+       "script/c10209545.lua#/functions/c10209545.hdop/body/body/3",
+       "script/c10236520.lua#/functions/c10236520.operation/body/body/3"
+      ]
+     }
+    ],
+    [
+     "mixed|call_stmt|Duel|Hint",
+     {
+      "count": 405,
+      "samples": [
+       "script/c10604644.lua#/functions/c10604644.distg/body/body/1",
+       "script/c10833828.lua#/functions/c10833828.sptg1/body/body/2",
+       "script/c10833828.lua#/functions/c10833828.sptg2/body/body/2"
+      ]
+     }
+    ],
+    [
+     "mixed|if|aux|Stringid",
+     {
+      "count": 322,
+      "samples": [
+       "script/c10000030.lua#/functions/c10000030.target1/body/body/5",
+       "script/c10032958.lua#/functions/c10032958.effop/body/body/3",
+       "script/c1006081.lua#/functions/c1006081.target/body/body/6"
+      ]
+     }
+    ],
+    [
+     "contract_only|call_stmt|Duel|PayLPCost",
+     {
+      "count": 313,
+      "samples": [
+       "script/c10000010.lua#/functions/c10000010.atkcost/body/body/3",
+       "script/c10000010.lua#/functions/c10000010.descost/body/body/1",
+       "script/c10000090.lua#/functions/c10000090.tgcost/body/body/1"
+      ]
+     }
+    ],
+    [
+     "mixed|if|Duel|SendtoGrave",
+     {
+      "count": 293,
+      "samples": [
+       "script/c10000000.lua#/functions/c10000000.tgop/body/body/1",
+       "script/c10000020.lua#/functions/c10000020.tgop/body/body/1",
+       "script/c10406322.lua#/functions/c10406322.operation/body/body/5"
+      ]
+     }
+    ],
+    [
+     "contract_only|call_stmt|Duel,aux|Hint,Stringid",
+     {
+      "count": 232,
+      "samples": [
+       "script/c1082946.lua#/functions/c1082946.activate/body/body/0",
+       "script/c11510448.lua#/functions/c11510448.target/body/body/3",
+       "script/c11881272.lua#/functions/c11881272.actop/body/body/0"
+      ]
+     }
+    ],
+    [
+     "outside_only|while|-|-",
+     {
+      "count": 211,
+      "samples": [
+       "script/c10584050.lua#/functions/c10584050.activate/body/body/7",
+       "script/c10613952.lua#/functions/c10613952.operation/body/body/6",
+       "script/c10669138.lua#/functions/c10669138.matcheck/body/body/3"
+      ]
+     }
+    ],
+    [
+     "mixed|if|Duel|Hint",
+     {
+      "count": 194,
+      "samples": [
+       "script/c10113611.lua#/functions/s.ssop/body/body/5",
+       "script/c10852583.lua#/functions/c10852583.seqop/body/body/4",
+       "script/c1127737.lua#/functions/c1127737.damop2/body/body/1"
+      ]
+     }
+    ],
+    [
+     "mixed|if|Duel,aux|Hint,Stringid",
+     {
+      "count": 134,
+      "samples": [
+       "script/c10125011.lua#/functions/c10125011.activate/body/body/1",
+       "script/c10753491.lua#/functions/c10753491.operation/body/body/4",
+       "script/c10780049.lua#/functions/s.operation/body/body/23"
+      ]
+     }
+    ],
+    [
+     "outside_only|assign|-|-",
+     {
+      "count": 132,
+      "samples": [
+       "script/c10833828.lua#/functions/c10833828.spop2/body/body/3",
+       "script/c12940613.lua#/functions/c12940613.activate/body/body/3",
+       "script/c13386407.lua#/functions/c13386407.RitualUltimateFilter/body/body/5"
+      ]
+     }
+    ],
+    [
+     "outside_only|for_in|-|-",
+     {
+      "count": 128,
+      "samples": [
+       "script/c11852093.lua#/functions/s.tfop/body/body/5",
+       "script/c1688285.lua#/functions/s.efilter/body/body/3",
+       "script/c16938770.lua#/functions/s.destg/body/body/3"
+      ]
+     }
+    ],
+    [
+     "mixed|call_stmt|aux|Stringid",
+     {
+      "count": 106,
+      "samples": [
+       "script/c10443957.lua#/functions/c10443957.initial_effect/body/body/0",
+       "script/c11132674.lua#/functions/c11132674.initial_effect/body/body/1",
+       "script/c11441009.lua#/functions/s.initial_effect/body/body/0"
+      ]
+     }
+    ],
+    [
+     "contract_only|if|aux|Stringid",
+     {
+      "count": 83,
+      "samples": [
+       "script/c12877076.lua#/functions/s.target/body/body/10",
+       "script/c12877076.lua#/functions/s.target/body/body/11",
+       "script/c12877076.lua#/functions/s.target/body/body/12"
+      ]
+     }
+    ],
+    [
+     "mixed|local|aux|Stringid",
+     {
+      "count": 82,
+      "samples": [
+       "script/c11677278.lua#/functions/s.spop/body/body/4",
+       "script/c13014905.lua#/functions/s.lvop/body/body/3",
+       "script/c15521027.lua#/functions/c15521027.opd/body/body/5"
+      ]
+     }
+    ]
+   ],
+   "unrecorded": 153766
+  },
+  "O-DURATION": {
+   "buckets": [
+    [
+     "method=SetReset|kind=if|arg=name",
+     {
+      "count": 75,
+      "samples": [
+       "script/c11136371.lua#/functions/c11136371.plop/body/body/4",
+       "script/c11155484.lua#/functions/s.placeop/body/body/4",
+       "script/c1164211.lua#/functions/s.operation/body/body/2"
+      ]
+     }
+    ],
+    [
+     "method=SetReset|kind=call_stmt|arg=binop",
+     {
+      "count": 33,
+      "samples": [
+       "script/c12975671.lua#/functions/s.sprop/body/body/5",
+       "script/c15610297.lua#/functions/c15610297.disop/body/body/7",
+       "script/c15629801.lua#/functions/c15629801.activate/body/body/9"
+      ]
+     }
+    ],
+    [
+     "method=SetReset|kind=for_in|arg=name",
+     {
+      "count": 4,
+      "samples": [
+       "script/c10732060.lua#/functions/s.lvop/body/body/1",
+       "script/c39341885.lua#/functions/s.mvop/body/body/4",
+       "script/c61950680.lua#/functions/s.setop/body/body/6"
+      ]
+     }
+    ],
+    [
+     "method=SetReset|kind=if|arg=number",
+     {
+      "count": 2,
+      "samples": [
+       "script/c14957440.lua#/functions/c14957440.tkop/body/body/2",
+       "script/c78665705.lua#/functions/c78665705.valcheck/body/body/0"
+      ]
+     }
+    ],
+    [
+     "method=SetReset|kind=if|arg=field",
+     {
+      "count": 2,
+      "samples": [
+       "script/c18300894.lua#/functions/s.dkop/body/body/3",
+       "script/c28429121.lua#/functions/c28429121.activate/body/body/8"
+      ]
+     }
+    ],
+    [
+     "method=SetReset|kind=while|arg=name",
+     {
+      "count": 1,
+      "samples": [
+       "script/c33814281.lua#/functions/c33814281.spop/body/body/4"
+      ]
+     }
+    ],
+    [
+     "method=SetReset|kind=while|arg=invoke",
+     {
+      "count": 1,
+      "samples": [
+       "script/c3752422.lua#/functions/c3752422.lvop/body/body/2"
+      ]
+     }
+    ],
+    [
+     "method=SetReset|kind=if|arg=binop",
+     {
+      "count": 1,
+      "samples": [
+       "script/c91870448.lua#/functions/c91870448.plop/body/body/2"
+      ]
+     }
+    ],
+    [
+     "method=SetReset|kind=call_stmt|arg=name",
+     {
+      "count": 1,
+      "samples": [
+       "script/utility.lua#/functions/Auxiliary.BecomeOriginalCode/body/body/7"
+      ]
+     }
+    ]
+   ],
+   "unrecorded": 120
+  },
+  "O-IDENT": {
+   "buckets": [
+    [
+     "kind=local|used_later=no",
+     {
+      "count": 44,
+      "samples": [
+       "script/c1127737.lua#/functions/c1127737.initial_effect/body/body/14",
+       "script/c12398280.lua#/functions/c12398280.initial_effect/body/body/11",
+       "script/c1353770.lua#/functions/c1353770.initial_effect/body/body/4"
+      ]
+     }
+    ],
+    [
+     "kind=if|used_later=no_local",
+     {
+      "count": 33,
+      "samples": [
+       "script/c11136371.lua#/functions/c11136371.plop/body/body/4",
+       "script/c12571621.lua#/functions/c12571621.spop/body/body/2",
+       "script/c15610297.lua#/functions/c15610297.disop/body/body/12"
+      ]
+     }
+    ],
+    [
+     "kind=return|used_later=no_local",
+     {
+      "count": 4,
+      "samples": [
+       "script/c18631392.lua#/functions/c18631392.retop/body/body/0",
+       "script/c79229522.lua#/functions/c79229522.sprop/body/body/0",
+       "script/c87116928.lua#/functions/c87116928.sprop/body/body/0"
+      ]
+     }
+    ],
+    [
+     "kind=while|used_later=no_local",
+     {
+      "count": 3,
+      "samples": [
+       "script/c12181376.lua#/functions/c12181376.activate/body/body/3",
+       "script/c22657402.lua#/functions/c22657402.operation/body/body/2",
+       "script/c61948106.lua#/functions/c61948106.spop/body/body/7"
+      ]
+     }
+    ],
+    [
+     "kind=for_in|used_later=no",
+     {
+      "count": 1,
+      "samples": [
+       "script/c18558867.lua#/functions/c18558867.draop/body/body/7"
+      ]
+     }
+    ]
+   ],
+   "unrecorded": 85
+  },
+  "O-LIMIT": {
+   "buckets": [
+    [
+     "method=SetCountLimit|kind=call_stmt|arg=name",
+     {
+      "count": 1,
+      "samples": [
+       "script/c95973569.lua#/functions/s.matchk/body/body/3"
+      ]
+     }
+    ]
+   ],
+   "unrecorded": 1
+  },
+  "O-OPERATION": {
+   "buckets": [
+    [
+     "method=SetOperation|kind=if|handler=missing_definition",
+     {
+      "count": 1,
+      "samples": [
+       "script/c12800564.lua#/functions/s.tpop/body/body/6"
+      ]
+     }
+    ]
+   ],
+   "unrecorded": 1
+  },
+  "O-TRIGGER": {
+   "buckets": [
+    [
+     "code=EVENT_FREE_CHAIN|roster=False|pair=False|type=EFFECT_TYPE_ACTIVATE",
+     {
+      "count": 4210,
+      "samples": [
+       "script/c10004783.lua#/functions/c10004783.initial_effect/body/body/3",
+       "script/c10012614.lua#/functions/c10012614.initial_effect/body/body/2",
+       "script/c10035717.lua#/functions/c10035717.initial_effect/body/body/2"
+      ]
+     }
+    ],
+    [
+     "code=EVENT_FREE_CHAIN|roster=False|pair=False|type=EFFECT_TYPE_QUICK_O",
+     {
+      "count": 1347,
+      "samples": [
+       "script/c10136446.lua#/functions/s.initial_effect/body/body/25",
+       "script/c10333641.lua#/functions/c10333641.initial_effect/body/body/11",
+       "script/c10497636.lua#/functions/c10497636.initial_effect/body/body/23"
+      ]
+     }
+    ],
+    [
+     "code=EVENT_SPSUMMON_SUCCESS|roster=False|pair=False|type=None",
+     {
+      "count": 1340,
+      "samples": [
+       "script/c1006081.lua#/functions/c1006081.initial_effect/body/body/10",
+       "script/c10136446.lua#/functions/s.initial_effect/body/body/6",
+       "script/c10266279.lua#/functions/s.initial_effect/body/body/7"
+      ]
+     }
+    ],
+    [
+     "code=EFFECT_UPDATE_ATTACK|roster=False|pair=False|type=None",
+     {
+      "count": 841,
+      "samples": [
+       "script/c10000010.lua#/functions/c10000010.atkop/body/body/1",
+       "script/c10000020.lua#/functions/c10000020.atkop/body/body/4",
+       "script/c10032958.lua#/functions/c10032958.reg/body/body/0"
+      ]
+     }
+    ],
+    [
+     "code=EVENT_SUMMON_SUCCESS|roster=True|pair=False|type=None",
+     {
+      "count": 829,
+      "samples": [
+       "script/c10032958.lua#/functions/c10032958.initial_effect/body/body/3",
+       "script/c1006081.lua#/functions/c1006081.initial_effect/body/body/3",
+       "script/c10097168.lua#/functions/c10097168.initial_effect/body/body/5"
+      ]
+     }
+    ],
+    [
+     "code=None|roster=False|pair=False|type=None",
+     {
+      "count": 793,
+      "samples": [
+       "script/c10000080.lua#/functions/c10000080.retreg/body/body/4",
+       "script/c10060427.lua#/functions/c10060427.initial_effect/body/body/4",
+       "script/c10065487.lua#/functions/c10065487.activate/body/body/1"
+      ]
+     }
+    ],
+    [
+     "code=EFFECT_CANNOT_SPECIAL_SUMMON|roster=False|pair=False|type=EFFECT_TYPE_FIELD",
+     {
+      "count": 746,
+      "samples": [
+       "script/c10117149.lua#/functions/c10117149.initial_effect/body/body/4",
+       "script/c10140443.lua#/functions/s.dlvop/body/body/3",
+       "script/c10158145.lua#/functions/c10158145.initial_effect/body/body/11"
+      ]
+     }
+    ],
+    [
+     "code=EFFECT_SPSUMMON_PROC|roster=False|pair=False|type=EFFECT_TYPE_FIELD",
+     {
+      "count": 671,
+      "samples": [
+       "script/c10000.lua#/functions/c10000.initial_effect/body/body/9",
+       "script/c10000040.lua#/functions/c10000040.initial_effect/body/body/4",
+       "script/c1003028.lua#/functions/c1003028.initial_effect/body/body/2"
+      ]
+     }
+    ],
+    [
+     "code=EFFECT_SPSUMMON_CONDITION|roster=False|pair=False|type=EFFECT_TYPE_SINGLE",
+     {
+      "count": 650,
+      "samples": [
+       "script/c10000.lua#/functions/c10000.initial_effect/body/body/4",
+       "script/c10000010.lua#/functions/c10000010.initial_effect/body/body/27",
+       "script/c10000040.lua#/functions/c10000040.initial_effect/body/body/14"
+      ]
+     }
+    ],
+    [
+     "code=EFFECT_UPDATE_ATTACK|roster=False|pair=False|type=EFFECT_TYPE_SINGLE",
+     {
+      "count": 529,
+      "samples": [
+       "script/c10000020.lua#/functions/c10000020.initial_effect/body/body/37",
+       "script/c10117149.lua#/functions/c10117149.initial_effect/body/body/22",
+       "script/c10182251.lua#/functions/c10182251.efop/body/body/5"
+      ]
+     }
+    ],
+    [
+     "code=EVENT_CHAINING|roster=False|pair=False|type=EFFECT_TYPE_QUICK_O",
+     {
+      "count": 487,
+      "samples": [
+       "script/c10071151.lua#/functions/c10071151.initial_effect/body/body/5",
+       "script/c10071151.lua#/functions/c10071151.initial_effect/body/body/17",
+       "script/c10131855.lua#/functions/c10131855.initial_effect/body/body/9"
+      ]
+     }
+    ],
+    [
+     "code=EVENT_TO_GRAVE|roster=False|pair=False|type=None",
+     {
+      "count": 474,
+      "samples": [
+       "script/c10163855.lua#/functions/c10163855.initial_effect/body/body/20",
+       "script/c1047075.lua#/functions/s.initial_effect/body/body/19",
+       "script/c10489311.lua#/functions/c10489311.initial_effect/body/body/4"
+      ]
+     }
+    ],
+    [
+     "code=EFFECT_DISABLE|roster=False|pair=False|type=None",
+     {
+      "count": 468,
+      "samples": [
+       "script/c10045474.lua#/functions/c10045474.activate/body/body/2",
+       "script/c1005587.lua#/functions/c1005587.activate/body/body/4",
+       "script/c10158145.lua#/functions/c10158145.spop/body/body/2"
+      ]
+     }
+    ],
+    [
+     "code=EFFECT_UPDATE_ATTACK|roster=False|pair=False|type=EFFECT_TYPE_FIELD",
+     {
+      "count": 364,
+      "samples": [
+       "script/c10002346.lua#/functions/c10002346.initial_effect/body/body/5",
+       "script/c10012614.lua#/functions/c10012614.initial_effect/body/body/8",
+       "script/c10080320.lua#/functions/c10080320.initial_effect/body/body/6"
+      ]
+     }
+    ],
+    [
+     "code=EFFECT_EQUIP_LIMIT|roster=False|pair=False|type=EFFECT_TYPE_SINGLE",
+     {
+      "count": 334,
+      "samples": [
+       "script/c10004783.lua#/functions/c10004783.initial_effect/body/body/15",
+       "script/c10352095.lua#/functions/c10352095.initial_effect/body/body/18",
+       "script/c10960419.lua#/functions/c10960419.eqop/body/body/8"
+      ]
+     }
+    ],
+    [
+     "code=EFFECT_SET_ATTACK_FINAL|roster=False|pair=False|type=None",
+     {
+      "count": 273,
+      "samples": [
+       "script/c10035717.lua#/functions/c10035717.adop/body/body/1",
+       "script/c10474647.lua#/functions/s.atkop/body/body/1",
+       "script/c10474647.lua#/functions/s.atkop2/body/body/1"
+      ]
+     }
+    ],
+    [
+     "code=EFFECT_INDESTRUCTABLE_BATTLE|roster=False|pair=False|type=EFFECT_TYPE_SINGLE",
+     {
+      "count": 255,
+      "samples": [
+       "script/c10248389.lua#/functions/c10248389.initial_effect/body/body/4",
+       "script/c10669138.lua#/functions/c10669138.initial_effect/body/body/32",
+       "script/c10796448.lua#/functions/c10796448.initial_effect/body/body/15"
+      ]
+     }
+    ],
+    [
+     "code=EFFECT_CANNOT_ACTIVATE|roster=False|pair=False|type=EFFECT_TYPE_FIELD",
+     {
+      "count": 253,
+      "samples": [
+       "script/c10509340.lua#/functions/c10509340.initial_effect/body/body/13",
+       "script/c11327848.lua#/functions/c11327848.initial_effect/body/body/11",
+       "script/c11760174.lua#/functions/c11760174.operation/body/body/3"
+      ]
+     }
+    ],
+    [
+     "code=EVENT_CHAINING|roster=False|pair=False|type=EFFECT_TYPE_ACTIVATE",
+     {
+      "count": 251,
+      "samples": [
+       "script/c10069180.lua#/functions/c10069180.initial_effect/body/body/3",
+       "script/c10651797.lua#/functions/c10651797.initial_effect/body/body/3",
+       "script/c11155484.lua#/functions/s.initial_effect/body/body/3"
+      ]
+     }
+    ],
+    [
+     "code=EVENT_SPSUMMON_SUCCESS|roster=False|pair=False|type=EFFECT_TYPE_IGNITION",
+     {
+      "count": 247,
+      "samples": [
+       "script/c1003840.lua#/functions/c1003840.initial_effect/body/body/17",
+       "script/c10474647.lua#/functions/s.initial_effect/body/body/13",
+       "script/c10808715.lua#/functions/s.initial_effect/body/body/21"
+      ]
+     }
+    ]
+   ],
+   "code_absent_from_roster": 29218,
+   "code_in_roster_but_unrecorded": 1502,
+   "unrecorded": 30720
+  }
+ }
+}
