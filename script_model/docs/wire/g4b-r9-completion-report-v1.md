@@ -75,7 +75,8 @@
 | `target_refs` 目标函数 | **实测（本回合重跑）** | `python -m slice_stage.target_refs_targets --out <run>` | 59,514 去重目标 | 全部存在、SHA 一致；SHA `30e7c2f4…`（双跑相同） |
 | representation `identity` 对象 | **实测（本回合重跑）** | `python -m slice_stage.identity_object_audit --out <run>` | 2,237,095 representation | 键集/路径/SHA/函数全过；SHA `7c9ce70f…`（双跑相同） |
 | manifest `by_family` 逐族 | **实测（本回合重跑）** | `python -m slice_stage.manifest_family_audit --out <run>` | 13,224 卡 / 117,764 族 | 不一致 0／0；SHA `2f88476d…`（双跑相同） |
-| 单测 165 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `165 passed` |
+| manifest 覆盖与源 SHA | **实测（本回合重跑）** | `python -m slice_stage.manifest_source_audit --out <run>` | 13,224 路径 | 缺/多 0／0；SHA 不符 0；SHA `625f7959…`（双跑相同） |
+| 单测 167 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `167 passed` |
 
 ## 4 与账本/交付不一致之处（留证，未改规则凑相等）
 
