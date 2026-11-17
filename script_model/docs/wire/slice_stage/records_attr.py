@@ -130,7 +130,7 @@ def _is_effect_rhs(node, function_node=None, line=0, depth=0):
         if records_scope.shadowed(function_node, 'Effect', line):
             return None                      # `Effect` 被遮蔽，证明不出
         name = callee.get('name')
-        if name == 'CreateEffect':
+        if name in ('CreateEffect', 'GlobalEffect'):
             return True
         if name == 'Clone':
             args = node.get('args') or []
