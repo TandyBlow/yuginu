@@ -56,7 +56,7 @@ def _plus(node, negated, out, state):
 
 
 def record(node, ptr, function, stmt_line, v2_kind, shape_name,
-           consts=frozenset()):
+           consts=frozenset(), lambda_depth=0):
     """调用节点 → 位点记录（位置、形状、逐字文本、接收者/方法、实参分类）。"""
     from .correspondence_source import classify_arg
     callee = node.get('callee') or {}
@@ -65,7 +65,8 @@ def record(node, ptr, function, stmt_line, v2_kind, shape_name,
            'call_text': _text(node),
            'args_texts': [_text(arg) for arg in node.get('args') or []],
            'args': [classify_arg(arg, consts) for arg in node.get('args') or []],
-           'arg_names': [], 'arg_plus_names': [], 'arg_mask_known': []}
+           'arg_names': [], 'arg_plus_names': [], 'arg_mask_known': [],
+           'lambda_depth': lambda_depth}
     for arg in node.get('args') or []:
         names = []
         _names(arg, names)

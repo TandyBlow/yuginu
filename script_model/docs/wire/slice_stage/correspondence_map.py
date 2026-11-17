@@ -19,6 +19,7 @@ class Mapper(StatementMixin):
         self.locals = []
         self.assigns = []
         self.functions = {}
+        self.lambda_depth = 0
         self.unmapped = []
         self.top_names = set()
         self.nested_names = set()
@@ -82,7 +83,9 @@ class Mapper(StatementMixin):
             self.expr(node.get('inner') or {}, f'{ptr}/expr', function, stmt_line)
             return
         if kind == 'function':
+            self.lambda_depth += 1
             self.block(node.get('body') or [], f'{ptr}/body', function)
+            self.lambda_depth -= 1
             return
         if kind == 'table':
             for slot, entry in enumerate(node.get('fields') or []):
@@ -110,14 +113,14 @@ class Mapper(StatementMixin):
         if kind == 'invoke':
             self.calls.append(map_call.record(
                 node, ptr, function, stmt_line, 'Invoke', 'invoke',
-                self.consts))
+                self.consts, self.lambda_depth))
             self.expr(node.get('obj') or {}, f'{ptr}/obj', function, stmt_line)
             self._args(node, ptr, function, stmt_line)
             return
         if kind == 'call':
             self.calls.append(map_call.record(
                 node, ptr, function, stmt_line, 'Call', map_call.shape(node),
-                self.consts))
+                self.consts, self.lambda_depth))
             self.expr(node.get('callee') or {}, f'{ptr}/callee',
                       function, stmt_line)
             self._args(node, ptr, function, stmt_line)
