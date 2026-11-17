@@ -24,6 +24,7 @@
 | `second-impl-identity-receiver-v1.md` | 全池 O-IDENT 接收者语法形态 | 361,517 | 360,943 proven / 574 ambiguous / 0 failed | `second-impl-identity-receiver-v1.json` |
 | `second-impl-identity-kind-v1.md` | O-IDENT `recv_kind` 可证子集 | 249,276 | 全部 proven；112,241 未判（ABI） | `second-impl-identity-kind-v1.json` |
 | `second-impl-artifacts-identity-v1.md` | V2 表示库 + `/source` 行身份 | 13,224 | 全部通过；76 个 partial = 公共库返回类 | `second-impl-artifacts-identity-v1.json` |
+| `second-impl-ledger-integrity-v1.md` | 冻结总账 + backlog 一致性 | 1,212,575 行 / 2,694,607 条 | 六维自洽；17/17 组计数与卡数相等 | `second-impl-ledger-integrity-v1.json` |
 
 **共同前提**：`Call`/`Invoke` 与 14 类节点的位置对应已由前四行证明；内容判据只在这之后读记录。
 **共同边界**：对应成立 ≠ 内容正确；内容 proven ≠ 未受检字段正确。
@@ -54,8 +55,9 @@
 | `correspondence_identity_receiver.py` | O-IDENT 接收者语法形态 |
 | `correspondence_identity_kind.py` | O-IDENT `recv_kind` 可证子集 |
 | `correspondence_artifacts.py` | V2 表示库 + `/source` 行 |
+| `ledger_integrity.py` | 总账 + backlog 一致性 |
 
-单测：`python -m pytest script_model/docs/wire/tests/ -q`（110 项）。
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（116 项）。
 
 ## 3 本轮发现的真实缺陷（留证，未修）
 
@@ -88,6 +90,6 @@ PYTHONPATH=script_model/docs/wire python -m slice_stage.<module> --out <dir>
 ```
 
 全池耗时：调用对应 ~2m40、节点对应 ~3m、O-DEP ~4m、O-DECL-ATTR ~3m50、
-O-DURATION/LIMIT ~2m45、角色族 ~4m24、O-IDENT ~3m05、O-REG ~2m49、O-TRIGGER ~2m44、O-ACTION ~2m50、`/effects` ~2m21、O-IDENT 结构 ~2m40、O-IDENT 接收者 ~2m39、O-IDENT recv_kind ~2m40、表示库身份 ~11s。
+O-DURATION/LIMIT ~2m45、角色族 ~4m24、O-IDENT ~3m05、O-REG ~2m49、O-TRIGGER ~2m44、O-ACTION ~2m50、`/effects` ~2m21、O-IDENT 结构 ~2m40、O-IDENT 接收者 ~2m39、O-IDENT recv_kind ~2m40、表示库身份 ~11s、总账一致性 ~59s。
 
 **本文件不构成条款、不构成实施授权，也不构成对任何未决裁定的代选。**
