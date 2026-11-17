@@ -81,7 +81,11 @@ def run(zip_path, ledger_path, delivery_dir, out_dir, limit=None,
             if call is None:
                 totals['decl_ptr_not_call'] += 1
                 continue
-            if call['shape'] != 'invoke' or call.get('receiver_kind') != 'name':
+            if call['shape'] == 'field_call' \
+                    and call.get('receiver_kind') != 'name':
+                totals['decl_shape_out'] += 1
+                continue
+            if call['shape'] != 'invoke' and call['shape'] != 'field_call':
                 totals['decl_shape_out'] += 1
                 continue
             totals['decl_records'] += 1

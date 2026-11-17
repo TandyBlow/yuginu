@@ -66,8 +66,9 @@
 | 各族内容核验计数 | 沿用 | 见 `second-impl-correspondence-suite-v1.md` §5 | 见各分文件 §复现 | 见各 `.json` |
 | 账本 16 类行划分 | **实测（本回合流式统计）+ 三份证据求和** | 见 §7 | `node_ledger.jsonl` 1,212,575 行 | 14 类节点 1,160,898 + `EffectRecord` 38,453 + `SourceRef` 13,224 = 1,212,575 |
 | 角色族公共库 handler 1,890 proven / 2 unjudged | **实测（本回合重跑）** | `python -m slice_stage.correspondence_roles --out <run>` | 13,224 脚本 / 65,199 记录 | `summary.json` SHA `aef1eed3…`（双跑相同）；`content_failed` 0 |
-| 字面量实参 25,156 槽全部 proven | **实测（本回合重跑）** | `python -m slice_stage.correspondence_dep` / `correspondence_decl` | 341,604 O-DEP 调用 / 226,639 O-DECL 记录 | dep SHA `98b81e20…`；decl SHA `cbffaf20…`；`unjudged_args` 0；双跑相同 |
-| 单测 141 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `141 passed` |
+| 字面量实参 25,156 槽全部 proven | **实测（本回合重跑）** | `python -m slice_stage.correspondence_dep` / `correspondence_decl` | 341,604 O-DEP 调用 / 226,639 O-DECL 记录（链式扩展前） | dep SHA `98b81e20…`；decl SHA `cbffaf20…`；`unjudged_args` 0；双跑相同 |
+| O-DECL 链式收尾调用 4 条纳入 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_decl --out <run>` | 226,643 记录 | `arg_proven` 226,643；`binding_null` 31,555；`shape_out` 0；SHA `53883db2…`（双跑相同） |
+| 单测 146 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `146 passed` |
 
 ## 4 与账本/交付不一致之处（留证，未改规则凑相等）
 

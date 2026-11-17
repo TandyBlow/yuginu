@@ -78,6 +78,61 @@ class DeclCheckTests(unittest.TestCase):
         self.assertEqual(total['C10_binding_mismatch'], 1)
         self.assertEqual(total['content_failed'], 1)
 
+    def test_dot_call_decl(self):
+        src = ('function f(c)\n'
+               ' local e1=Effect.CreateEffect(c)\n'
+               ' e1.SetCode(EFFECT_X)\n'
+               'end\n')
+        mapped = correspondence_map.map_tree(src, frozenset({'EFFECT_X'}))
+        call = next(item for item in mapped['calls']
+                    if item['method'] == 'SetCode')
+        self.assertEqual((call['shape'], call['receiver_kind'], call['method']),
+                         ('field_call', 'name', 'SetCode'))
+        ptr = call['ptr']
+        record = {'obligation': 'O-DECL-ATTR',
+                  'evidence': {'source_ptr': ptr, 'source_sha256': 's'},
+                  'representations': [{'kind': 'decl_slot', 'payload': {
+                      'role': 'r', 'effect_binding': f'{BASE}/0/values/0',
+                      'arg': {'value_kind': 'const_ref', 'const_ref': 'EFFECT_X',
+                              'parent_struct': {
+                                  'key': f'{PATH}#{ptr}#O-REPR-STRUCT',
+                                  'slot_ptr': f'{ptr}/args/0'}}}}]}
+        defs = collections.defaultdict(list)
+        for item in mapped['locals'] + mapped['assigns']:
+            defs[(item['function'], item['name'])].append(item)
+        row = {'translation': [{'obligation': 'O-REPR-STRUCT',
+                                'id': f'{PATH}#{ptr}#O-REPR-STRUCT'}]}
+        total = collections.Counter()
+        decl._check_record(record, row, call, defs,
+                           {item['ptr']: item for item in mapped['calls']},
+                           's', total)
+        self.assertEqual(total['content_proven'], 1, dict(total))
+
+    def test_chain_call_arg_only(self):
+        src = 'function f(c)\n aux.X(c):SetValue(1)\nend\n'
+        mapped = correspondence_map.map_tree(src, frozenset())
+        call = next(item for item in mapped['calls']
+                    if item['method'] == 'SetValue')
+        ptr = call['ptr']
+        self.assertEqual(call['receiver_kind'], 'call')
+        record = {'obligation': 'O-DECL-ATTR',
+                  'evidence': {'source_ptr': ptr, 'source_sha256': 's'},
+                  'representations': [{'kind': 'decl_slot', 'payload': {
+                      'role': 'r', 'effect_binding': None,
+                      'arg': {'value_kind': 'lit', 'literal': 1,
+                              'parent_struct': {
+                                  'key': f'{PATH}#{ptr}#O-REPR-STRUCT',
+                                  'slot_ptr': f'{ptr}/args/0'}}}}]}
+        row = {'translation': [{'obligation': 'O-REPR-STRUCT',
+                                'id': f'{PATH}#{ptr}#O-REPR-STRUCT'}]}
+        total = collections.Counter()
+        decl._check_record(record, row, call, collections.defaultdict(list),
+                           {item['ptr']: item for item in mapped['calls']},
+                           's', total)
+        self.assertEqual(total['arg_proven'], 1, dict(total))
+        self.assertEqual(total['binding_null'], 1)
+        self.assertEqual(total['content_unjudged'], 1)
+
     def test_null_binding_is_unjudged(self):
         record = records()[TYPE_PTR]
         record['representations'][0]['payload']['effect_binding'] = None
