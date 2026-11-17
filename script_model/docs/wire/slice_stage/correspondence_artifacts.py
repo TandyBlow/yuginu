@@ -25,6 +25,26 @@ _SOURCE_MARK = b'"ptr": "/source"'
 _EFFECT_MARK = b'"node_kind": "EffectRecord"'
 
 
+def _unexplained(doc):
+    """V2 文档里带 `unexplained` 的节点 → [(ptr, code)]。"""
+    out = []
+
+    def walk(node, ptr):
+        if isinstance(node, dict):
+            info = node.get('unexplained')
+            if isinstance(info, dict) and info.get('code'):
+                out.append((ptr, info['code']))
+            for key, value in node.items():
+                if key != 'text':
+                    walk(value, ptr + '/' + key)
+        elif isinstance(node, list):
+            for index, value in enumerate(node):
+                walk(value, ptr + '/' + str(index))
+
+    walk(doc, '')
+    return out
+
+
 def _file_sha(path):
     digest = hashlib.sha256()
     with open(path, 'rb') as stream:
@@ -51,7 +71,10 @@ def run(zip_path, ledger_path, db_path, out_dir):
     for path, sha, status, error, js in db.execute(
             'select path, sha256, status, error, json from v2_script'):
         v2[path] = {'sha256': sha, 'status': status, 'error': error,
-                    'json': js}
+                    'json': js, 'doc': None}
+    for path in v2:
+        if v2[path]['status'] == 'partial' and v2[path]['json']:
+            v2[path]['doc'] = json.loads(v2[path]['json'])
     db.close()
     totals['v2_rows'] = len(v2)
     for path in paths:
@@ -65,6 +88,13 @@ def run(zip_path, ledger_path, db_path, out_dir):
             totals['C22_v2_status'] += 1
         if row['status'] == 'partial':
             totals['v2_partial'] += 1
+            hits = _unexplained(row['doc'] or {})
+            totals['partial_unexplained_nodes'] += len(hits)
+            codes = [code for _ptr, code in hits]
+            if any(code != 'lib_created_effect' for code in codes):
+                totals['C22_partial_unexplained_other'] += 1
+            if len((row['doc'] or {}).get('unexplained_ids') or []) != len(hits):
+                totals['C22_partial_unexplained_ids'] += 1
         if row['error']:
             totals['C22_v2_error'] += 1
         if not row['json']:

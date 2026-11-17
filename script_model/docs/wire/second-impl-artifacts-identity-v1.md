@@ -29,8 +29,9 @@
 | `/source` 行 proven | **13,224**（每脚本 1 条） |
 | `C22_source_*` 冲突 | 全 0 |
 | `partial` 脚本命中非直接创建 | **76 / 76** |
+| `partial` 脚本的 unexplained 节点 | **76 个**（每脚本恰 1 个，code 全部为 `lib_created_effect`，`unexplained_ids` 长度一致） |
 | 输入身份 | zip `daeb8479…4b39ef`；账本 `83c250…3d8ae8`；`v2.sqlite3` |
-| 双跑一致 | `summary.json` SHA-256 `5e897423227b58328c5a89958e4d22d92d1cdd6f0d24347e9d1f18fc8353c337` |
+| 双跑一致 | `summary.json` SHA-256 `0fb24b34df4e0cf9261877a937c2ae38275a7a2145e505598e79bb45124ada48` |
 | 运行时长 | 约 11 秒 |
 
 ## 3 交叉确认：76 个 partial 脚本就是公共库返回效果类
@@ -39,6 +40,9 @@
 - 独立判据在同样 76 个脚本的 `/effects/N` 行里找到「候选不是直接 `Effect.CreateEffect`/`Clone`」
   的创建点（`second-impl-effects-correspondence-v1.md` 的 78 条 `creation_not_direct`）。
 - 两侧口径独立、结果重合：**76 个脚本 = Q-§7 的公共库返回效果类**。
+- `unexplained` 归因已逐脚本核过：76 个 `partial` 脚本各恰有 1 个 unexplained 节点，
+  code 全为 `lib_created_effect`（"效果由公共库 helper 创建"），`unexplained_ids`
+  长度与节点数一致；**没有第二个未归因节点**。
 
 这给出了 Q-§7 的精确范围：76 个脚本（78 条效果行）。裁定后可只重跑这一范围的表示与记录。
 
