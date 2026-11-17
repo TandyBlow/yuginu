@@ -9,13 +9,23 @@ from . import correspondence_map_call as map_call
 from second_impl import lua_parse_stmt
 
 FUNC_KINDS = ('function_def', 'local_function')
-STMT_LEAF = {'break', 'goto', 'label'}
+STMT_LEAF = {'break': 'BreakStep', 'goto': 'GotoStep', 'label': 'LabelStep'}
+STMT_KIND = {'local': 'LocalAssign', 'assign': 'Assign',
+             'call_stmt': 'CallStep', 'return': 'ReturnStep', 'if': 'IfStep',
+             'while': 'WhileStep', 'repeat': 'RepeatStep',
+             'for_num': 'ForNumStep', 'for_in': 'ForInStep', 'do': 'DoStep'}
+EXPR_KIND = {'name': 'Name', 'number': 'Lit', 'string': 'Lit',
+             'literal': 'Lit', 'vararg': 'Vararg', 'binop': 'BinOp',
+             'unop': 'UnOp', 'paren': 'Paren', 'function': 'FuncLit',
+             'table': 'TableLit', 'field': 'Field', 'index': 'DynIndex',
+             'invoke': 'Invoke', 'call': 'Call'}
 
 
 class Mapper:
 
     def __init__(self):
         self.calls = []
+        self.nodes = []
         self.unmapped = []
         self.top_names = set()
         self.nested_names = set()
@@ -28,13 +38,17 @@ class Mapper:
             if stmt.get('kind') in FUNC_KINDS:
                 name = stmt.get('name') or ''
                 self.top_names.add(name)
+                self.nodes.append({'ptr': f'/functions/{name}',
+                                   'v2_kind': 'FunctionDef',
+                                   'line': stmt.get('line')})
                 self.block(stmt.get('body') or [],
                            f'/functions/{name}/body', name)
             else:
                 self.stmt(stmt, f'/top_body/body/{index}', None)
                 index += 1
-        return {'calls': self.calls, 'unmapped': self.unmapped,
-                'top_names': self.top_names, 'nested_names': self.nested_names}
+        return {'calls': self.calls, 'nodes': self.nodes,
+                'unmapped': self.unmapped, 'top_names': self.top_names,
+                'nested_names': self.nested_names}
 
     def _skip(self, kind, function, line):
         self.unmapped.append({'kind': kind, 'function': function, 'line': line})
@@ -47,6 +61,9 @@ class Mapper:
     def stmt(self, node, ptr, function):
         kind = node.get('kind')
         line = node.get('line')
+        if kind in STMT_KIND:
+            self.nodes.append({'ptr': ptr, 'v2_kind': STMT_KIND[kind],
+                               'line': line})
         if kind == 'local' or kind == 'assign':
             for slot, value in enumerate(node.get('values') or []):
                 self.expr(value, f'{ptr}/values/{slot}', function, line)
@@ -63,6 +80,8 @@ class Mapper:
         if kind == 'if':
             for index, branch in enumerate(node.get('branches') or []):
                 base = f'{ptr}/branches/{index}'
+                self.nodes.append({'ptr': base, 'v2_kind': 'Branch',
+                                   'line': branch.get('cond', {}).get('line')})
                 self.expr(branch.get('cond') or {}, f'{base}/cond',
                           function, line)
                 self.block(branch.get('body') or [], f'{base}/body', function)
@@ -94,15 +113,23 @@ class Mapper:
             return
         if kind in FUNC_KINDS:
             self.nested_names.add(node.get('name') or '')
-            self.block(node.get('body') or [], f'{ptr}/func/body', function)
+            self.nodes.append({'ptr': ptr, 'v2_kind': 'LocalFuncDef',
+                               'line': line})
+            self.expr({'kind': 'function', 'body': node.get('body') or [],
+                       'line': line}, f'{ptr}/func', function, line)
             return
         if kind in STMT_LEAF:
+            self.nodes.append({'ptr': ptr, 'v2_kind': STMT_LEAF[kind],
+                               'line': line})
             return
         self._skip('stmt:' + str(kind), function, line)
 
     # -- 表达式 -----------------------------------------------------------
     def expr(self, node, ptr, function, stmt_line):
         kind = node.get('kind')
+        if kind in EXPR_KIND:
+            self.nodes.append({'ptr': ptr, 'v2_kind': EXPR_KIND[kind],
+                               'line': stmt_line})
         if kind in ('name', 'number', 'string', 'literal', 'vararg'):
             return
         if kind == 'binop':
@@ -122,6 +149,8 @@ class Mapper:
         if kind == 'table':
             for slot, entry in enumerate(node.get('fields') or []):
                 base = f'{ptr}/entries/{slot}'
+                self.nodes.append({'ptr': base, 'v2_kind': 'TableEntry',
+                                   'line': stmt_line})
                 if entry.get('kind') == 'item':
                     self.expr(entry.get('value') or {}, f'{base}/value',
                               function, stmt_line)

@@ -86,6 +86,33 @@ class PointerTests(unittest.TestCase):
         self.assertEqual(len(result['calls']), 1)
 
 
+class NodeKindTests(unittest.TestCase):
+
+    def test_statement_and_expression_kinds(self):
+        nodes = {(item['ptr'], item['v2_kind'])
+                 for item in correspondence_map.map_tree(SRC)['nodes']}
+        base = '/functions/M.f/body/body'
+        for item in [(f'{base}/0', 'LocalAssign'),
+                     (f'{base}/0/values/0', 'BinOp'),
+                     (f'{base}/1', 'IfStep'),
+                     (f'{base}/1/branches/0', 'Branch'),
+                     (f'{base}/1/branches/0/cond', 'Invoke'),
+                     (f'{base}/1/branches/0/body/body/0', 'ForNumStep'),
+                     (f'{base}/2', 'ReturnStep'),
+                     ('/functions/M.f', 'FunctionDef')]:
+            self.assertIn(item, nodes)
+
+    def test_nested_function_uses_func_path(self):
+        src = ('function f()\n local function g()\n  y:m()\n end\n'
+               ' g()\nend\n')
+        nodes = {(item['ptr'], item['v2_kind'])
+                 for item in correspondence_map.map_tree(src)['nodes']}
+        base = '/functions/f/body/body/0'
+        self.assertIn((base, 'LocalFuncDef'), nodes)
+        self.assertIn((f'{base}/func', 'FuncLit'), nodes)
+        self.assertIn((f'{base}/func/body/body/0/expr', 'Invoke'), nodes)
+
+
 class CalibrationCheckTests(unittest.TestCase):
 
     def _case(self):
