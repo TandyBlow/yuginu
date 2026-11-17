@@ -1,0 +1,75 @@
+# 对应 + 内容核验套件 · 状态索引（v1，2026-11-17）
+
+本文件只是**索引与现状表**，不构成验收、不改变任何既有结论。每一行的判据、失败出口、
+样本与「不表示什么」都在对应分文件里，必须连读。
+
+## 1 已交付的判据套件
+
+| 分文件 | 覆盖 | 判定规模 | 结果 | 证据 |
+| --- | --- | --- | --- | --- |
+| `second-impl-correspondence-v1.md` | 切片 S：语句位冒号调用 ↔ 账本行 | 25 脚本 / 568 调用 | 对应 568 proven；内容 545 proven / 23 unjudged；控制 K1–K5 全捕获 | `second-impl-correspondence-v1.json` |
+| `second-impl-calibration-correspondence-v1.md` | G-dynamic 268 + G-review 72 校准集 | 340 站点 / 24,337 调用节点 | 340/340；反向 0 差异；K6–K9 全捕获 | `second-impl-calibration-correspondence-v1.json` |
+| `second-impl-pool-correspondence-v1.md` | 全池 `Call`/`Invoke` 行 | 680,863 | 双向 0 差异；并留证 endpoint 862,979 口径问题 | `second-impl-pool-correspondence-v1.json` |
+| `second-impl-node-correspondence-v1.md` | 全池 14 类源码节点行 | 1,160,898 | 逐行命中；14 类计数相等 | `second-impl-node-correspondence-v1.json` |
+| `second-impl-dep-content-v1.md` | 全池合同终点 O-DEP | 341,604 欠义务调用 | 目标/实参 0 冲突；25,136 实参槽未判 | `second-impl-dep-content-pool-v1.json` |
+| `second-impl-decl-content-pool-v1.md` | 全池 O-DECL-ATTR | 226,639 | 实参 0 冲突；`effect_binding` **228 冲突**（60 脚本） | `second-impl-decl-content-pool-v1.json` |
+| `second-impl-duration-limit-content-v1.md` | 全池 O-DURATION / O-LIMIT | 19,851 | 19,770 proven / 81 unjudged / 0 failed | `second-impl-duration-limit-content-v1.json` |
+| `second-impl-roles-content-v1.md` | 全池 O-CONDITION / TARGET / OPERATION / COST | 65,199 | 63,307 proven / 1,892 unjudged / 0 failed | `second-impl-roles-content-v1.json` |
+| `second-impl-identity-local-rules-v1.md` | 全池 O-IDENT 本地规则 | 242,349 | 241,519 proven；**239 链头冲突**（60 脚本） | `second-impl-identity-local-rules-v1.json` |
+
+**共同前提**：`Call`/`Invoke` 与 14 类节点的位置对应已由前四行证明；内容判据只在这之后读记录。
+**共同边界**：对应成立 ≠ 内容正确；内容 proven ≠ 未受检字段正确。
+
+## 2 代码（`script_model/docs/wire/slice_stage/`）
+
+| 模块 | 职责 |
+| --- | --- |
+| `correspondence_map.py` + `_const` / `_stmt` / `_map_call` | 源码 AST → V2 指针（P-1…P-6 可执行版） |
+| `correspondence_source.py` | 切片 S 的源码事实与实参分类 |
+| `correspondence_data.py` | zip / 账本 / 交付 / 合同只读取数 |
+| `correspondence_checks.py` / `_content.py` | 切片 S 的 C1–C8 |
+| `correspondence_reverse.py` | 反向覆盖 |
+| `correspondence_controls*.py` | K1–K5 负控制 |
+| `correspondence_calibration*.py` | 校准集 T1–T4、K6–K9 |
+| `correspondence_pool.py` / `correspondence_nodes.py` | 全池调用行 / 14 类节点行 |
+| `correspondence_dep*.py` | O-DEP 内容 |
+| `correspondence_decl*.py` | O-DECL-ATTR 内容 + `effect_binding` |
+| `correspondence_binding.py` | 指针块路径的词法可见性 |
+| `correspondence_slots*.py` | O-DURATION / O-LIMIT |
+| `correspondence_roles*.py` | O-CONDITION / TARGET / OPERATION / COST |
+| `correspondence_identity.py` | O-IDENT 本地规则 |
+
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（63 项）。
+
+## 3 本轮发现的真实缺陷（留证，未修）
+
+| 缺陷 | 规模 | 证据 |
+| --- | --- | --- |
+| `effect_binding` / `identity chain[0]` 绑到调用点不可见或更晚的同名声明 | 228 + 239 条，60 个脚本 | 两族交叉确认；三例人工核对源码 |
+| `mask_members` 在含减法的掩码上只列减号之后的项 | 67 条 | 观测保留；语义待裁定，未判 |
+
+**未修原因**：`script_model/wire/` 生产代码冻结，改动需用户裁定。
+
+## 4 尚未覆盖（按规模）
+
+| 族 / 项 | 规模 | 缺什么 |
+| --- | --- | --- |
+| `O-IDENT` 其它规则 | 119,168 条记录 | A-3 / 跨脚本解析 / 规则语义 |
+| `O-TRIGGER` | 33,580 实例（记录 699） | 码册范围（Q7）、`code_class` 规则 |
+| `O-ACTION` | 10,394 | 动作原子表（Q8） |
+| `O-REG` 生命周期 | 77,270 | creation/registration/assembly 的独立推导 |
+| `O-FIDELITY` | 13,224 | 记录形态裁定 |
+| `/effects/N` 与 `/source` 行 | 51,677 | 合成记录对应 |
+
+## 5 复现
+
+每个分文件 §复现 给出各自命令；统一入口：
+
+```
+PYTHONPATH=script_model/docs/wire python -m slice_stage.<module> --out <dir>
+```
+
+全池耗时：调用对应 ~2m40、节点对应 ~3m、O-DEP ~4m、O-DECL-ATTR ~3m50、
+O-DURATION/LIMIT ~2m45、角色族 ~4m24、O-IDENT ~3m05。
+
+**本文件不构成条款、不构成实施授权，也不构成对任何未决裁定的代选。**
