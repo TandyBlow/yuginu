@@ -102,5 +102,8 @@ PYTHONPATH=script_model/docs/wire:. python -m slice_stage.instance_ledger \
 产出 `instances.jsonl`（2,647,430 行，逐实例：path / ptr / 义务 / 账本状态 / 判定 / 原因）
 与 `instance-ledger.json`（本文件 §2–§4 的汇总）。全池一次约 180 秒。
 
+双跑一致：同一输入跑两次，`instances.jsonl` 与 `instance-ledger.json` 逐字节相同
+（`0a823d5f…` / `d936e5d0…`），比较器是 `slice_stage/verify_determinism.py`。
+
 `test_instance_ledger.py` 钉住：分母必须等于账本实例条数、四类互斥穷举、
 `/effects/N` 与 `/functions/...` 两类 `no_record` 的归因分支、脚本级义务单列。

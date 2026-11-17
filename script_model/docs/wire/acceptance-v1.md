@@ -78,6 +78,9 @@ print(acceptance.run(
 ```
 
 产出 `scripts.jsonl`（每卡一行：记录数、一致/未判、逐实例判定、缺口清单、未判字段、
-待裁定项、最终判定）与 `summary.json`。`test_acceptance.py`（8 项）钉住：三种判定互斥、
+待裁定项、最终判定）与 `summary.json`。
+
+双跑一致：`scripts.jsonl` 逐字节相同；`summary.json` 里只有输入目录路径不同（记录的是
+输入位置，不是结果）。比较器 `slice_stage/verify_determinism.py`。`test_acceptance.py`（8 项）钉住：三种判定互斥、
 差异必 blocked、未判不算通过、效果键缺口 blocked、`/source` 待裁定不算缺陷、
 创建/注册/装配位点与 `hint` 不算真实缺口、纯读取位点算缺口。
