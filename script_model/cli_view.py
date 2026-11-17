@@ -36,6 +36,7 @@ def cmd_wire_card_view(args):
     from .wire.card_view import view_cards
     _gate('wire-card-view')
     summary = view_cards(args.out, _wanted(args.paths),
-                         delivery=args.delivery or None)
+                         delivery=args.delivery or None,
+                         acceptance=getattr(args, 'acceptance', '') or None)
     print(f"wire-card-view done: {summary}")
     sys.exit(0)

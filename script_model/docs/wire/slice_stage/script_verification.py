@@ -91,6 +91,48 @@ def verification_lines(path, records, view, names=None, returns=None,
     return lines
 
 
+def acceptance_lines(record):
+    """逐脚本验收判定 → 查看件的一段（数据来自 `slice_stage.acceptance`）。"""
+    label = {'blocked': '未通过（有矛盾或缺记录）',
+             'accepted_unverified': '未通过（无矛盾，但有字段核验不了）',
+             'accepted_clean': '通过（按现行口径：受检字段无矛盾、无未判）'}
+    lines = [f'- 判定：**{label.get(record["verdict"], record["verdict"])}**'
+             f'（`{record["verdict"]}`）',
+             f'- 记录 {record.get("records", 0)} 条：受检字段一致 '
+             f'{record.get("agrees", 0)}、如实未判 {record.get("unjudged", 0)}']
+    for item in record.get('blocked') or []:
+        lines.append(f'- 缺口 `{item["code"]}`：{item.get("count")} 条'
+                     + (f'（{item.get("reasons")}）' if item.get('reasons') else ''))
+    for item in record.get('unverified') or []:
+        lines.append(f'- 未判字段 `{item["code"]}`：{item.get("count")} 条'
+                     f'——{item.get("note", "")}')
+    for item in record.get('pending_rulings') or []:
+        lines.append(f'- 待裁定：{item.get("count")} 条实例（{item.get("note")}）')
+    return lines
+
+
+def acceptance_record(acceptance_dir, path):
+    target = pathlib.Path(acceptance_dir) / 'scripts.jsonl'
+    if not target.is_file():
+        return None
+    with target.open(encoding='utf-8') as stream:
+        for line in stream:
+            if line.strip() and f'"{path}"' in line:
+                import json as _json
+                row = _json.loads(line)
+                if row.get('path') == path:
+                    return row
+    return None
+
+
+def acceptance_section(path, acceptance_dir):
+    record = acceptance_record(acceptance_dir, path)
+    if record is None:
+        return ['', '## 9. 逐脚本验收判定', '',
+                f'- `{acceptance_dir}/scripts.jsonl` 里没有这张卡，无法给出判定']
+    return ['', '## 9. 逐脚本验收判定', ''] + acceptance_lines(record)
+
+
 def section(path, delivery, source_text):
     records = load_records(delivery, path)
     if records is None:

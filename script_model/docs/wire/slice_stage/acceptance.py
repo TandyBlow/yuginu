@@ -64,13 +64,17 @@ def _load_jsonl(path):
 
 
 def instance_counts(instances_path):
-    """逐实例账本 → {path: {verdict: n, reason: n, obligations: set}}。"""
+    """逐实例账本 → ({path: {verdict: n}}, {path: {reason: n}})。
+
+    第二个映射只统计 `no_record` 的原因：`record_same_ptr` 也会带 reason
+    （`other_obligation_same_ptr`），混进来会把「兄弟义务覆盖」误报成待裁定缺口。
+    """
     out = collections.defaultdict(lambda: collections.Counter())
     reasons = collections.defaultdict(collections.Counter)
     for row in _load_jsonl(instances_path):
         path = row['path']
         out[path][row['verdict']] += 1
-        if row.get('reason'):
+        if row['verdict'] == 'no_record' and row.get('reason'):
             reasons[path][row['reason']] += 1
     return out, reasons
 
