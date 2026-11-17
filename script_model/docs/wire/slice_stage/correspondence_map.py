@@ -94,7 +94,7 @@ class Mapper:
             return
         if kind in FUNC_KINDS:
             self.nested_names.add(node.get('name') or '')
-            self._skip('nested_' + kind, function, line)
+            self.block(node.get('body') or [], f'{ptr}/func/body', function)
             return
         if kind in STMT_LEAF:
             return

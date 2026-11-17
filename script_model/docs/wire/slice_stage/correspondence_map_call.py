@@ -23,9 +23,11 @@ def record(node, ptr, function, stmt_line, v2_kind, shape_name):
            'args_texts': [_text(arg) for arg in node.get('args') or []]}
     if shape_name == 'invoke':
         row.update(method=node.get('method'), receiver=_text(node.get('obj')),
+                   receiver_kind=(node.get('obj') or {}).get('kind'),
                    inner_callee_text=None)
     elif shape_name in ('field_call', 'name_call'):
         row.update(method=callee.get('name'), receiver=_text(callee.get('obj')),
+                   receiver_kind=(callee.get('obj') or {}).get('kind'),
                    inner_callee_text=_text(callee))
     elif shape_name == 'call_of_call':
         row.update(method=None, receiver=None,
@@ -34,8 +36,9 @@ def record(node, ptr, function, stmt_line, v2_kind, shape_name):
                                     callee.get('args') or []])
     elif shape_name == 'index_call':
         row.update(method=None, receiver=_text(callee.get('obj')),
+                   receiver_kind=(callee.get('obj') or {}).get('kind'),
                    inner_callee_text=_text(callee))
     else:
-        row.update(method=None, receiver=None,
+        row.update(method=None, receiver=None, receiver_kind=None,
                    inner_callee_text=_text(callee))
     return row

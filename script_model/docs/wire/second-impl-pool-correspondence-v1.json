@@ -1,0 +1,28 @@
+{
+ "inputs": {
+  "zip": "D:/software/MDPro3/Data/script.zip",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef",
+  "ledger": "script_model/_out/completeness_final/node_ledger.jsonl",
+  "ledger_sha256": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8",
+  "ledger_lines": 1212575
+ },
+ "totals": {
+  "ledger_calls": 680863,
+  "mapped": 680863,
+  "matched": 680863,
+  "receiver_form:call->chained_call": 1798,
+  "receiver_form:field->field": 2,
+  "receiver_form:index->other": 23,
+  "receiver_form:invoke->chained_call": 14472,
+  "receiver_form:paren->other": 22,
+  "scripts": 13224,
+  "shape:call_of_call": 262,
+  "shape:field_call": 218436,
+  "shape:index_call": 6,
+  "shape:invoke": 458943,
+  "shape:name_call": 3216,
+  "unmatched_ledger": 0,
+  "unmatched_source": 0
+ },
+ "difference_samples": []
+}
