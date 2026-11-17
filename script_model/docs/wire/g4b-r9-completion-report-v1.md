@@ -78,7 +78,8 @@
 | manifest 覆盖与源 SHA | **实测（本回合重跑）** | `python -m slice_stage.manifest_source_audit --out <run>` | 13,224 路径 | 缺/多 0／0；SHA 不符 0；SHA `625f7959…`（双跑相同） |
 | 记录/evidence 键集 | **实测（本回合重跑）** | `python -m slice_stage.record_keys_audit --out <run>` | 2,237,095 记录 | 不符 0／0；SHA `9d817bbc…`（双跑相同） |
 | summary `by_family` 三面 | **实测（本回合重跑）** | `python -m slice_stage.summary_family_audit --out <run>` | 15 族 | 不一致 0／0／0；SHA `510f7795…`（双跑相同） |
-| 单测 171 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `171 passed` |
+| summary `manifest_sha256` 约定 | **实测（本回合重跑）** | `python -m slice_stage.summary_manifest_hash --out <run>` | 13,224 行 manifest | 匹配无换行拼接、不匹配文件 SHA；SHA `e71a844a…`（双跑相同） |
+| 单测 173 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `173 passed` |
 
 ## 4 与账本/交付不一致之处（留证，未改规则凑相等）
 
@@ -90,6 +91,7 @@
 | 含减法的 `mask_members` 只列减后项 | 67 条 | 语义未定义，如实未判 |
 | `O-DEP` 映射表外记录 | 606 条（`IsAbleToGrave` 冒号/点号 604＋`Stringid` 2） | 单列，不判；见 `second-impl-dep-lua-std-v1.md` |
 | `target_refs.key` 键空间 | 64,181 引用 | 全部为函数根键，0 命中账本实例键；目标函数 59,514 全存在、SHA 一致；键空间待裁定，见 `target-refs-key-space-v1.md` |
+| `summary.manifest_sha256` 约定 | 13,224 行 manifest | 字段为无换行逐行拼接 SHA，不是文件 SHA；待裁定，见 `summary-manifest-hash-v1.md` |
 
 ## 5 未判与阻塞（不得由本报告代选）
 
