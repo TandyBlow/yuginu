@@ -36,6 +36,7 @@
 | `second-impl-function-anchors-v1.md` | 顶层函数下标锚定覆盖 | 93,607 函数 | 语句锚 92,398 + 枚举锚 1,209；无锚 0；未知种类 0 | `second-impl-function-anchors-v1.json` |
 | `second-impl-block-anchors-v1.md` | 语句块下标锚定覆盖（递归，含 FuncLit 体） | 163,323 块 | 语句锚 147,588 + 枚举锚 15,695 + 前缀锚 1；含调用无锚 0；无锚 39 均不含调用 | `second-impl-block-anchors-v1.json` |
 | `unrecorded-positions-full9-v1.md` | 剩余未记录源码位点归因 + 逐位置核验 | 253 位点 / 262 调用 | 131 调用账本欠而缺记录（时长 127/限制 1/处理 1/注册 2）；131 调用不在账本（身份 81/注册 50）；0 误分类 | `unrecorded-positions-full9-v1.json`、`unrecorded-positions-verify-v1.json` |
+| `acceptance-q7-impact-v1.md` | Q-§7 对逐脚本验收判定的影响 | 136 blocked 卡 | 全部为 Q-§7 原因；按待裁定处理则 0 blocked / 13,181 unverified / 43 clean | `acceptance-q7-impact-v1.json` |
 | `summary-manifest-hash-v1.md` | summary `manifest_sha256` 约定 | 13,224 行 manifest | 字段匹配无换行拼接，不匹配文件 SHA；算术自洽；待裁定 | `summary-manifest-hash-v1.json` |
 | `second-impl-identity-local-rules-v1.md` | 全池 O-IDENT 本地规则 | 242,349 | 241,519 proven；**239 链头冲突**（60 脚本） | `second-impl-identity-local-rules-v1.json` |
 | `second-impl-lifecycle-registration-v1.md` | 全池 O-REG 生命周期 | 38,353 唯一生命周期 | 38,266 proven / 87 unjudged / 0 failed；assembly 224,991 键全有效 | `second-impl-lifecycle-registration-v1.json` |
@@ -97,7 +98,7 @@
 | `function_anchor_pool.py` | 顶层函数下标锚定覆盖（只读） |
 | `block_anchor_pool.py` | 语句块下标锚定覆盖（只读） |
 
-单测：`python -m pytest script_model/docs/wire/tests/ -q`（183 项）。
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（186 项）。
 
 ## 3 本轮发现的真实缺陷（留证，未修）
 
