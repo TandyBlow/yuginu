@@ -18,6 +18,7 @@ class Mapper(StatementMixin):
         self.nodes = []
         self.locals = []
         self.assigns = []
+        self.functions = {}
         self.unmapped = []
         self.top_names = set()
         self.nested_names = set()
@@ -30,6 +31,7 @@ class Mapper(StatementMixin):
             if stmt.get('kind') in FUNC_KINDS:
                 name = stmt.get('name') or ''
                 self.top_names.add(name)
+                self.functions[name] = list(stmt.get('params') or [])
                 self.nodes.append({'ptr': f'/functions/{name}',
                                    'v2_kind': 'FunctionDef',
                                    'line': stmt.get('line')})
@@ -40,6 +42,7 @@ class Mapper(StatementMixin):
                 index += 1
         return {'calls': self.calls, 'nodes': self.nodes,
                 'locals': self.locals, 'assigns': self.assigns,
+                'functions': self.functions,
                 'unmapped': self.unmapped, 'top_names': self.top_names,
                 'nested_names': self.nested_names}
 
