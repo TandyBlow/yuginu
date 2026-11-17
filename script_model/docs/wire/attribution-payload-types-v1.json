@@ -1,0 +1,180 @@
+{
+ "inputs": {
+  "delivery": "script_model/_out/pool_delivery_full9",
+  "zip": "D:/software/MDPro3/Data/script.zip"
+ },
+ "totals": {
+  "decl_binding_clone_creation": 3942,
+  "decl_binding_local_assignment_other": 152,
+  "decl_binding_nested_create": 26681,
+  "decl_binding_no_assignment_in_function": 776,
+  "decl_binding_non_lexical_receiver": 4,
+  "decl_effect_binding_null": 31555,
+  "files": 13224,
+  "ident_recv_kind_outside_enum": 17561,
+  "limit_code_expr_null": 3255,
+  "records": 2237095
+ },
+ "by_rule": {
+  "IR-ALIAS|Param": 17559,
+  "IR-PARAM-HANDLER|Event": 2
+ },
+ "by_role_arg": {
+  "effect_code_contextual|const_ref": 8181,
+  "effect_duration|expr": 5561,
+  "effect_kind|const_ref": 5150,
+  "effect_property|const_ref": 2191,
+  "handler_value|expr": 1765,
+  "handler_value|lit": 1198,
+  "handler_operation|expr": 959,
+  "handler_value|const_ref": 876,
+  "effect_kind|expr": 864,
+  "handler_condition|expr": 757,
+  "effect_range|const_ref": 513,
+  "effect_count_limit|lit": 475,
+  "handler_value|name": 436,
+  "effect_code_contextual|expr": 429,
+  "handler_target|expr": 380,
+  "effect_category|const_ref": 329,
+  "effect_text|expr": 315,
+  "effect_range|lit": 293,
+  "effect_property|expr": 247,
+  "effect_category|expr": 245,
+  "effect_category|lit": 66,
+  "effect_property|lit": 60,
+  "effect_owner|name": 44,
+  "effect_range|name": 42,
+  "effect_duration|const_ref": 33,
+  "effect_timing|lit": 33,
+  "effect_code_contextual|lit": 27,
+  "handler_cost|expr": 24,
+  "handler_operation|lit": 20,
+  "effect_range|expr": 8,
+  "effect_timing|const_ref": 7,
+  "effect_text|lit": 6,
+  "effect_category|name": 6,
+  "effect_code_contextual|name": 6,
+  "effect_duration|name": 5,
+  "effect_timing|expr": 1,
+  "effect_property|name": 1,
+  "effect_text|const_ref": 1,
+  "effect_count_limit|name": 1
+ },
+ "samples": {
+  "clone_creation": [
+   {
+    "path": "script/c10000.lua",
+    "ptr": "/functions/c10000.spop/body/body/9/expr",
+    "function": "c10000.spop",
+    "receiver": "e2",
+    "method": "SetCode"
+   },
+   {
+    "path": "script/c10000010.lua",
+    "ptr": "/functions/c10000010.atkop/body/body/1/branches/0/body/body/9/expr",
+    "function": "c10000010.atkop",
+    "receiver": "e2",
+    "method": "SetCode"
+   },
+   {
+    "path": "script/c10000020.lua",
+    "ptr": "/functions/c10000020.initial_effect/body/body/43/expr",
+    "function": "c10000020.initial_effect",
+    "receiver": "e7",
+    "method": "SetCode"
+   }
+  ],
+  "nested_create": [
+   {
+    "path": "script/c10000010.lua",
+    "ptr": "/functions/c10000010.atkop/body/body/1/branches/0/body/body/1/expr",
+    "function": "c10000010.atkop",
+    "receiver": "e1",
+    "method": "SetType"
+   },
+   {
+    "path": "script/c10000010.lua",
+    "ptr": "/functions/c10000010.atkop/body/body/1/branches/0/body/body/2/expr",
+    "function": "c10000010.atkop",
+    "receiver": "e1",
+    "method": "SetProperty"
+   },
+   {
+    "path": "script/c10000010.lua",
+    "ptr": "/functions/c10000010.atkop/body/body/1/branches/0/body/body/3/expr",
+    "function": "c10000010.atkop",
+    "receiver": "e1",
+    "method": "SetRange"
+   }
+  ],
+  "no_assignment_in_function": [
+   {
+    "path": "script/c10000030.lua",
+    "ptr": "/functions/c10000030.target1/body/body/7/branches/0/body/body/0/expr",
+    "function": "c10000030.target1",
+    "receiver": "e",
+    "method": "SetCategory"
+   },
+   {
+    "path": "script/c10000030.lua",
+    "ptr": "/functions/c10000030.target1/body/body/7/orelse/body/0/expr",
+    "function": "c10000030.target1",
+    "receiver": "e",
+    "method": "SetCategory"
+   },
+   {
+    "path": "script/c10793085.lua",
+    "ptr": "/functions/c10793085.target/body/body/9/branches/0/body/body/0/expr",
+    "function": "c10793085.target",
+    "receiver": "e",
+    "method": "SetCategory"
+   }
+  ],
+  "local_assignment_other": [
+   {
+    "path": "script/c12157563.lua",
+    "ptr": "/functions/s.initial_effect/body/body/1/expr",
+    "function": "s.initial_effect",
+    "receiver": "e1",
+    "method": "SetDescription"
+   },
+   {
+    "path": "script/c12157563.lua",
+    "ptr": "/functions/s.initial_effect/body/body/2/expr",
+    "function": "s.initial_effect",
+    "receiver": "e1",
+    "method": "SetCountLimit"
+   },
+   {
+    "path": "script/c12157563.lua",
+    "ptr": "/functions/s.initial_effect/body/body/3/expr",
+    "function": "s.initial_effect",
+    "receiver": "e1",
+    "method": "SetHintTiming"
+   }
+  ],
+  "non_lexical_receiver": [
+   {
+    "path": "script/c15661378.lua",
+    "ptr": "/functions/c15661378.initial_effect/body/body/2/expr",
+    "function": "c15661378.initial_effect",
+    "receiver": "aux.AddContactFusionProcedure(c,Card.IsAbleToRemoveAsCost,LOCATION_MZONE,0,Duel.Remove,POS_FACEUP,REASON_COST+REASON_MATERIAL)",
+    "method": "SetValue"
+   },
+   {
+    "path": "script/c3779662.lua",
+    "ptr": "/functions/c3779662.initial_effect/body/body/2/expr",
+    "function": "c3779662.initial_effect",
+    "receiver": "aux.AddContactFusionProcedure(c,c3779662.cfilter,LOCATION_ONFIELD,0,aux.ContactFusionSendToDeck(c))",
+    "method": "SetValue"
+   },
+   {
+    "path": "script/c48958757.lua",
+    "ptr": "/functions/s.initial_effect/body/body/2/expr",
+    "function": "s.initial_effect",
+    "receiver": "aux.AddContactFusionProcedure(c,s.cfilter,LOCATION_MZONE+LOCATION_GRAVE,0,aux.ContactFusionSendToDeck(c))",
+    "method": "SetValue"
+   }
+  ]
+ }
+}

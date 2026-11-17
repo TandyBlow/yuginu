@@ -60,8 +60,9 @@
 | `ledger_integrity.py` | 总账 + backlog 一致性 |
 | `ledger_translated_atoms.py` / `ledger_status_consistency.py` | closed 状态 |
 | `atoms_content.py` | v8 原子内容 |
+| `payload_type_attribution.py` | 字段类型违规计数与 `effect_binding` 成因拆分（只读） |
 
-单测：`python -m pytest script_model/docs/wire/tests/ -q`（129 项）。
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（131 项）。
 
 ## 3 本轮发现的真实缺陷（留证，未修）
 
@@ -73,6 +74,9 @@
 **未修原因**：`script_model/wire/` 生产代码冻结，改动需用户裁定。
 **裁定准备**：`ruling-binding-scope-defect-v1.md`（A 修生产 / B 后处理改记录 / C 保留为已知未完成；
 只列选项与影响，不代选）。
+**字段类型违规归因**：`attribution-payload-types-v1.md`——52,371 = 31,555 + 17,561 + 3,255；
+`effect_binding` null 的成因拆分（26,681 分支内创建 / 3,942 `Clone` / 776 参数 / 152 库返回 /
+4 链式接收者）与 A/B/C 选项；未修、未选、未入主线。
 
 ## 4 尚未覆盖（按规模）
 
