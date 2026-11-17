@@ -1,0 +1,288 @@
+{
+ "inputs": {
+  "zip": "D:/software/MDPro3/Data/script.zip",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef",
+  "ledger": "script_model/_out/completeness_final/node_ledger.jsonl",
+  "ledger_sha256": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8",
+  "ledger_lines": 1212575,
+  "delivery": "script_model/_out/pool_delivery_full9",
+  "contract": "script_model/docs/wire/closure_contract/primitive_contract.json"
+ },
+ "endpoints": 35,
+ "endpoint_shapes": {
+  "colon": 20,
+  "dot": 15,
+  "bare": 0
+ },
+ "aliases": {
+  "aux": "Auxiliary",
+  "POS_FACEUP_DEFENCE": "POS_FACEUP_DEFENSE",
+  "POS_FACEDOWN_DEFENCE": "POS_FACEDOWN_DEFENSE",
+  "RACE_CYBERS": "RACE_CYBERSE"
+ },
+ "totals": {
+  "arg_const_ref": 140521,
+  "arg_expr": 141018,
+  "arg_lit": 149626,
+  "arg_name": 94125,
+  "checked": 341604,
+  "content_proven": 341604,
+  "dep_record_outside_endpoint_map": 734,
+  "scripts": 13224,
+  "target_calls": 396608,
+  "unjudged_args": 0,
+  "unjudged_ledger_obligation_absent": 55004
+ },
+ "samples": [
+  {
+   "kind": "outside",
+   "path": "script/c10019086.lua",
+   "ptr": "/functions/s.filter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c10300821.lua",
+   "ptr": "/functions/c10300821.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c1033312.lua",
+   "ptr": "/functions/c1033312.tgfilter/body/body/0/values/0/lhs/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c10406322.lua",
+   "ptr": "/functions/c10406322.target/body/body/2/targets/0/obj"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c10406322.lua",
+   "ptr": "/functions/c10406322.target/body/body/3/values/0/args/1/args/0/obj"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c1047075.lua",
+   "ptr": "/functions/s.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c1050186.lua",
+   "ptr": "/functions/c1050186.filter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c10602628.lua",
+   "ptr": "/functions/c10602628.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c10809984.lua",
+   "ptr": "/functions/c10809984.drtg/body/body/2/targets/0/obj"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c10809984.lua",
+   "ptr": "/functions/c10809984.drtg/body/body/3/values/0/args/1/args/0/obj"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c10833828.lua",
+   "ptr": "/functions/c10833828.fcheck2/body/body/0/iter_exprs/0"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11020863.lua",
+   "ptr": "/functions/s.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11335209.lua",
+   "ptr": "/functions/c11335209.count_unique_code/body/body/3/body/body/0/iter_exprs/0"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11375683.lua",
+   "ptr": "/functions/c11375683.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11464648.lua",
+   "ptr": "/functions/s.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11587414.lua",
+   "ptr": "/functions/s.tgfilter1/body/body/0/values/0/lhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11587414.lua",
+   "ptr": "/functions/s.tgfilter2/body/body/0/values/0/lhs/lhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11587414.lua",
+   "ptr": "/functions/s.tgop/body/body/2/branches/0/cond/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11587414.lua",
+   "ptr": "/functions/s.tgtg/body/body/0/branches/0/body/body/0/values/0/lhs/expr/lhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11654067.lua",
+   "ptr": "/functions/c11654067.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11722335.lua",
+   "ptr": "/functions/c11722335.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c1174075.lua",
+   "ptr": "/functions/c1174075.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11802691.lua",
+   "ptr": "/functions/s.activate/body/body/3/branches/0/body/body/6/branches/0/body/body/3/values/0"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c11802691.lua",
+   "ptr": "/functions/s.spfilter/body/body/1/branches/0/cond"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c12213463.lua",
+   "ptr": "/functions/c12213463.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c12262393.lua",
+   "ptr": "/functions/c12262393.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c12292422.lua",
+   "ptr": "/functions/c12292422.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c12397569.lua",
+   "ptr": "/functions/s.filter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c12571621.lua",
+   "ptr": "/functions/c12571621.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c12678601.lua",
+   "ptr": "/functions/c12678601.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c12877076.lua",
+   "ptr": "/functions/s.hfilter/body/body/0/values/0/rhs/expr/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c12877076.lua",
+   "ptr": "/functions/s.operation/body/body/2/branches/0/body/body/2/branches/0/cond/rhs/expr/lhs/operand"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c12930501.lua",
+   "ptr": "/functions/c12930501.tgfilter/body/body/0/values/0"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c1329620.lua",
+   "ptr": "/functions/c1329620.cfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c13893596.lua",
+   "ptr": "/functions/c13893596.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c13923256.lua",
+   "ptr": "/functions/c13923256.tgfilter/body/body/0/values/0/lhs/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c14055212.lua",
+   "ptr": "/functions/c14055212.filter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c14088859.lua",
+   "ptr": "/functions/c14088859.filter1/body/body/0/values/0/lhs/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c14152693.lua",
+   "ptr": "/functions/c14152693.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c14289852.lua",
+   "ptr": "/functions/c14289852.repfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c14513273.lua",
+   "ptr": "/functions/s.spfilter2/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c14529511.lua",
+   "ptr": "/functions/s.filter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c14536035.lua",
+   "ptr": "/functions/c14536035.filter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c14550855.lua",
+   "ptr": "/functions/c14550855.filter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c14771222.lua",
+   "ptr": "/functions/c14771222.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c15171722.lua",
+   "ptr": "/functions/s.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c1539051.lua",
+   "ptr": "/functions/c1539051.count_unique_code/body/body/3/body/body/0/iter_exprs/0"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c15397015.lua",
+   "ptr": "/functions/c15397015.elimit/body/body/2/iter_exprs/0"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c15464375.lua",
+   "ptr": "/functions/c15464375.tgfilter/body/body/0/values/0/rhs"
+  },
+  {
+   "kind": "outside",
+   "path": "script/c15792576.lua",
+   "ptr": "/functions/c15792576.tgfilter/body/body/0/values/0/rhs/rhs"
+  }
+ ]
+}

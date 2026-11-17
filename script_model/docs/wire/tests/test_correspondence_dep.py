@@ -50,6 +50,25 @@ class DepCheckTests(unittest.TestCase):
     def test_wrong_literal(self):
         self.assertEqual(run([record(literal=8)])['C8_arg_literal_mismatch'], 1)
 
+    def test_nil_literal_clean(self):
+        call = {'ptr': PTR, 'method': 'SetValue', 'shape': 'invoke',
+                'args': [{'value_kind': 'lit', 'literal': None}]}
+        entry = {'id': 'PC-SET-VALUE', 'kind': 'engine_assembly',
+                 'domain_id': None}
+        totals = __import__('collections').Counter()
+        dep.check_call(call, entry, True, [record(literal=None)], totals, 's')
+        self.assertEqual(totals['content_proven'], 1)
+
+    def test_wrong_string_literal(self):
+        call = {'ptr': PTR, 'method': 'SetValue', 'shape': 'invoke',
+                'args': [{'value_kind': 'lit', 'literal': 'Equal'}]}
+        entry = {'id': 'PC-SET-VALUE', 'kind': 'engine_assembly',
+                 'domain_id': None}
+        totals = __import__('collections').Counter()
+        dep.check_call(call, entry, True, [record(literal='Unequal')],
+                       totals, 's')
+        self.assertEqual(totals['C8_arg_literal_mismatch'], 1)
+
     def test_wrong_arg_ptr(self):
         bad = record()
         bad['representations'][0]['payload']['args'][0]['ptr'] = '/x'

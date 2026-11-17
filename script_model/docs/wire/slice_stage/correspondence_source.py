@@ -29,6 +29,14 @@ def _number(text):
         return float(text)
 
 
+def _string_value(text):
+    """Lua 引号串 → 内容；含转义或长字符串未建模时返回 None（保持未判）。"""
+    if len(text) >= 2 and text[0] in ('"', "'") and text[-1] == text[0]:
+        body = text[1:-1]
+        return None if '\\' in body else body
+    return None
+
+
 def classify_arg(node, consts):
     """源码实参 → 合同 dep_record.args 的预期值。`value_kind=None` 表示本片不判。"""
     kind = node.get('kind')
@@ -36,10 +44,17 @@ def classify_arg(node, consts):
         return {'value_kind': 'lit', 'literal': _number(node['value'])}
     if kind == 'literal' and node['value'] in ('true', 'false'):
         return {'value_kind': 'lit', 'literal': node['value'] == 'true'}
+    if kind == 'literal' and node['value'] == 'nil':
+        return {'value_kind': 'lit', 'literal': None}
     if kind == 'literal':
-        return {'value_kind': None, 'literal': None, 'unjudged': 'nil_literal'}
+        return {'value_kind': None, 'literal': None,
+                'unjudged': 'unexpected_literal'}
     if kind == 'string':
-        return {'value_kind': None, 'literal': None, 'unjudged': 'string_literal'}
+        value = _string_value(node.get('text') or '')
+        if value is None:
+            return {'value_kind': None, 'literal': None,
+                    'unjudged': 'string_unparsed'}
+        return {'value_kind': 'lit', 'literal': value}
     if kind == 'name':
         is_const = node['name'] in consts
         return {'value_kind': 'const_ref' if is_const else 'name',
