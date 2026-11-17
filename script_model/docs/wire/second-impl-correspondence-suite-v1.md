@@ -25,6 +25,7 @@
 | `second-impl-identity-kind-v1.md` | O-IDENT `recv_kind` 可证子集 | 249,276 | 全部 proven；112,241 未判（ABI） | `second-impl-identity-kind-v1.json` |
 | `second-impl-artifacts-identity-v1.md` | V2 表示库 + `/source` 行身份 | 13,224 | 全部通过；76 个 partial 各恰 1 个 `lib_created_effect` 未归因节点 | `second-impl-artifacts-identity-v1.json` |
 | `second-impl-ledger-integrity-v1.md` | 冻结总账 + backlog 一致性 | 1,212,575 行 / 2,694,607 条 | 六维自洽；17/17 组计数与卡数相等 | `second-impl-ledger-integrity-v1.json` |
+| `second-impl-closed-status-v1.md` | closed 状态：translated ↔ v8 原子 / not_applicable | 20,161 + 27,016 | translated 20,161 全配对 v8 原子（23,162 全覆盖）；NA 无 closure 记录 | `second-impl-closed-status-v1.json` |
 
 **共同前提**：`Call`/`Invoke` 与 14 类节点的位置对应已由前四行证明；内容判据只在这之后读记录。
 **共同边界**：对应成立 ≠ 内容正确；内容 proven ≠ 未受检字段正确。
@@ -56,8 +57,9 @@
 | `correspondence_identity_kind.py` | O-IDENT `recv_kind` 可证子集 |
 | `correspondence_artifacts.py` | V2 表示库 + `/source` 行 |
 | `ledger_integrity.py` | 总账 + backlog 一致性 |
+| `ledger_translated_atoms.py` / `ledger_status_consistency.py` | closed 状态 |
 
-单测：`python -m pytest script_model/docs/wire/tests/ -q`（116 项）。
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（123 项）。
 
 ## 3 本轮发现的真实缺陷（留证，未修）
 

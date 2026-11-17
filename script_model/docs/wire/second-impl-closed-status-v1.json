@@ -1,0 +1,34 @@
+{
+ "translated_atoms": {
+  "inputs": {
+   "ledger": "script_model/_out/completeness_final/node_ledger.jsonl",
+   "ledger_sha256": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8",
+   "atoms": "script_model/docs/wire/export_v8/atoms.jsonl",
+   "atoms_sha256": "00d208842d076ffe106a05f378aa65b54d31bdf95a6ff8178ef6b5d103d1bed6"
+  },
+  "totals": {
+   "atoms": 23162,
+   "atoms_referenced": 23162,
+   "atoms_unreferenced": 0,
+   "multi_key_entries": 3001,
+   "translated": 20161,
+   "translated_proven": 20161
+  },
+  "examples": []
+ },
+ "status_consistency": {
+  "inputs": {
+   "ledger": "script_model/_out/completeness_final/node_ledger.jsonl",
+   "ledger_sha256": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8",
+   "delivery": "script_model/_out/pool_delivery_full9"
+  },
+  "totals": {
+   "C25_not_applicable_record": 0,
+   "not_applicable": 27016,
+   "records": 2237095,
+   "translated": 20161,
+   "translated_in_closure": 0
+  },
+  "samples": []
+ }
+}
