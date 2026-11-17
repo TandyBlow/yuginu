@@ -37,7 +37,7 @@ def _binding_of(row, ptr, var):
     return hit[0] if hit else None
 
 
-def _record(row, rows, var, ledger_ptr):
+def _record(row, rows, var, ledger_ptr, creation_hint=None):
     """一条生命周期记录：创建点、装配清单、注册语句，三者必须属**同一次绑定**。
 
     同名局部在函数里常有多次绑定（不同分支各建一个 `e1`）。只按名字在整函数里找，
@@ -45,7 +45,13 @@ def _record(row, rows, var, ledger_ptr):
     实测 `script/c11136371.lua` 的注册记录就指到了另一个 `e1` 的创建点。
     """
     fn = row['function']
-    if var and row['ptr'].startswith('/functions/'):
+    if creation_hint:
+        # /effects/N 行：冻结总账自己指明创建点（source_candidates[0]），
+        # 仍需在源码里证明它确实新建了效果对象（`clone-creation-identity-v1.md`）。
+        node = closure_v2.try_node(row['path'], creation_hint)
+        creation = creation_hint if closure_scope.proven_creation(
+            row['path'], creation_hint, node) else None
+    elif var and row['ptr'].startswith('/functions/'):
         creation = closure_scope.creation_ptr(row['path'], row['ptr'], var)
     else:
         creation = (closure_v2.creation_ptr(row['path'], fn, var) or
@@ -121,6 +127,8 @@ def build(row, rows, versions):
     if ledger_ptr:
         raw = node.get('node_id') or ''
         var, _, scope = raw.partition('@')
+        # 总账用 `e1#2` / `e1#3` 区分同名效果变量；Lua 标识符不含 `#`，去掉后缀即源码名
+        var = var.split('#')[0] or None
         if scope:
             fn = next((name for name in closure_v2.doc(row['path'])
                        ['functions'] if name.endswith('.' + scope)
@@ -132,7 +140,11 @@ def build(row, rows, versions):
         row['function'] = fn
     else:
         var = _effect_var(row, node)
-    payload = _record(row, rows, var, ledger_ptr)
+    hint = None
+    if ledger_ptr:
+        candidates = row.get('source_candidates') or []
+        hint = candidates[0] if candidates else None
+    payload = _record(row, rows, var, ledger_ptr, creation_hint=hint)
     if payload is None:
         return None
     for inst in row['translation']:
