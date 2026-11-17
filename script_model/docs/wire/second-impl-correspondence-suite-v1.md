@@ -16,6 +16,7 @@
 | `second-impl-duration-limit-content-v1.md` | 全池 O-DURATION / O-LIMIT | 19,851 | 19,770 proven / 81 unjudged / 0 failed | `second-impl-duration-limit-content-v1.json` |
 | `second-impl-roles-content-v1.md` | 全池 O-CONDITION / TARGET / OPERATION / COST | 65,199 | 63,307 proven / 1,892 unjudged / 0 failed | `second-impl-roles-content-v1.json` |
 | `second-impl-identity-local-rules-v1.md` | 全池 O-IDENT 本地规则 | 242,349 | 241,519 proven；**239 链头冲突**（60 脚本） | `second-impl-identity-local-rules-v1.json` |
+| `second-impl-lifecycle-registration-v1.md` | 全池 O-REG 生命周期 | 38,353 唯一生命周期 | 38,266 proven / 87 unjudged / 0 failed；assembly 224,991 键全有效 | `second-impl-lifecycle-registration-v1.json` |
 
 **共同前提**：`Call`/`Invoke` 与 14 类节点的位置对应已由前四行证明；内容判据只在这之后读记录。
 **共同边界**：对应成立 ≠ 内容正确；内容 proven ≠ 未受检字段正确。
@@ -38,8 +39,9 @@
 | `correspondence_slots*.py` | O-DURATION / O-LIMIT |
 | `correspondence_roles*.py` | O-CONDITION / TARGET / OPERATION / COST |
 | `correspondence_identity.py` | O-IDENT 本地规则 |
+| `correspondence_lifecycle.py` | O-REG 生命周期 |
 
-单测：`python -m pytest script_model/docs/wire/tests/ -q`（63 项）。
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（69 项）。
 
 ## 3 本轮发现的真实缺陷（留证，未修）
 
@@ -57,7 +59,6 @@
 | `O-IDENT` 其它规则 | 119,168 条记录 | A-3 / 跨脚本解析 / 规则语义 |
 | `O-TRIGGER` | 33,580 实例（记录 699） | 码册范围（Q7）、`code_class` 规则 |
 | `O-ACTION` | 10,394 | 动作原子表（Q8） |
-| `O-REG` 生命周期 | 77,270 | creation/registration/assembly 的独立推导 |
 | `O-FIDELITY` | 13,224 | 记录形态裁定 |
 | `/effects/N` 与 `/source` 行 | 51,677 | 合成记录对应 |
 
@@ -70,6 +71,6 @@ PYTHONPATH=script_model/docs/wire python -m slice_stage.<module> --out <dir>
 ```
 
 全池耗时：调用对应 ~2m40、节点对应 ~3m、O-DEP ~4m、O-DECL-ATTR ~3m50、
-O-DURATION/LIMIT ~2m45、角色族 ~4m24、O-IDENT ~3m05。
+O-DURATION/LIMIT ~2m45、角色族 ~4m24、O-IDENT ~3m05、O-REG ~2m49。
 
 **本文件不构成条款、不构成实施授权，也不构成对任何未决裁定的代选。**
