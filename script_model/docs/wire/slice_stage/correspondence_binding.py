@@ -11,21 +11,17 @@
 
 
 def stmt_pos(ptr):
-    """`<block>/body/<i>[/expr]` → (block, i)；形态不符返回 (None, None)。"""
+    """最近一层 `<block>/body/<i>` → (block, i)；形态不符返回 (None, None)。"""
     parts = (ptr or '').split('/')
-    if parts[-1] == 'expr':
-        parts = parts[:-1]
-    if len(parts) < 2 or parts[-2] != 'body' or not parts[-1].isdigit():
-        return None, None
-    return '/'.join(parts[:-2]), int(parts[-1])
+    for index in range(len(parts) - 2, 0, -1):
+        if parts[index] == 'body' and parts[index + 1].isdigit():
+            return '/'.join(parts[:index]), int(parts[index + 1])
+    return None, None
 
 
 def value_pos(ptr):
-    """`<block>/body/<j>/values/<slot>` → (block, j)；形态不符返回 (None, None)。"""
-    parts = (ptr or '').split('/')
-    if len(parts) < 4 or parts[-2] != 'values' or not parts[-3].isdigit():
-        return None, None
-    return '/'.join(parts[:-4]), int(parts[-3])
+    """声明值 `<block>/body/<j>/values/<slot>` → (block, j)。"""
+    return stmt_pos(ptr)
 
 
 def visible(decl_block, decl_index, call_block, call_index):
