@@ -22,6 +22,7 @@
 | `second-impl-literal-args-v1.md` | O-DEP / O-DECL 字符串与 `nil` 字面量实参 | 25,156 槽 | 25,156 全部 proven；0 冲突 | `second-impl-literal-args-v1-dep.json`、`second-impl-literal-args-v1-decl.json` |
 | `contract-domain-reconciliation-v1.md` | 合同外方法 1,027 / 167 口径对账 | 275,159 实例 / 167 方法 | 1,027=1,026 具名+`None`；A 复现 167/4,981；交集 160；7 个 `bit.*` 有身份记录；不代选 | `contract-domain-reconciliation-v1.json` |
 | `second-impl-decl-chain-calls-v1.md` | O-DECL-ATTR 链式收尾调用纳入 | 4 条 | 4 条实参 proven；`binding_null` 31,551→31,555（与字段类型统计对齐）；`shape_out` 0 | `second-impl-decl-chain-calls-v1.json` |
+| `second-impl-dep-lua-std-v1.md` | O-DEP 终点表扩展（lua_std + 库别名） | 128 条 | 128/128 proven；表外 734→606；604 条冒号/点号等价未判、2 条 lib_ref 未判 | `second-impl-dep-lua-std-v1.json` |
 | `second-impl-identity-local-rules-v1.md` | 全池 O-IDENT 本地规则 | 242,349 | 241,519 proven；**239 链头冲突**（60 脚本） | `second-impl-identity-local-rules-v1.json` |
 | `second-impl-lifecycle-registration-v1.md` | 全池 O-REG 生命周期 | 38,353 唯一生命周期 | 38,266 proven / 87 unjudged / 0 failed；assembly 224,991 键全有效 | `second-impl-lifecycle-registration-v1.json` |
 | `second-impl-trigger-code-slot-v1.md` | 全池 O-TRIGGER 码槽 | 699 条记录 | code/effect_type 699/699 proven | `second-impl-trigger-code-slot-v1.json` |
@@ -69,7 +70,7 @@
 | `atoms_content.py` | v8 原子内容 |
 | `contract_domain_reconcile.py` | 合同外方法 1,027 / 167 口径对账（只读） |
 
-单测：`python -m pytest script_model/docs/wire/tests/ -q`（146 项）。
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（147 项）。
 
 ## 3 本轮发现的真实缺陷（留证，未修）
 

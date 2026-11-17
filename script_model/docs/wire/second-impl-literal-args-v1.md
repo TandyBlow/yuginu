@@ -46,8 +46,9 @@
 不是"把未建模写法算进 proven"。
 
 **后续分母变化**：本片之后 `O-DECL-ATTR` 纳入了 4 条链式收尾调用，记录分母变为
-226,643（实参仍全 proven），见 `second-impl-decl-chain-calls-v1.md`；本文件数字是
-本片运行时的分母，不回改。
+226,643（实参仍全 proven），见 `second-impl-decl-chain-calls-v1.md`；`O-DEP` 终点表
+扩展后 `checked` 为 341,732、表外记录 734→606，见 `second-impl-dep-lua-std-v1.md`。
+本文件数字是本片运行时的分母，不回改。
 
 ## 3 控制
 

@@ -68,7 +68,8 @@
 | 角色族公共库 handler 1,890 proven / 2 unjudged | **实测（本回合重跑）** | `python -m slice_stage.correspondence_roles --out <run>` | 13,224 脚本 / 65,199 记录 | `summary.json` SHA `aef1eed3…`（双跑相同）；`content_failed` 0 |
 | 字面量实参 25,156 槽全部 proven | **实测（本回合重跑）** | `python -m slice_stage.correspondence_dep` / `correspondence_decl` | 341,604 O-DEP 调用 / 226,639 O-DECL 记录（链式扩展前） | dep SHA `98b81e20…`；decl SHA `cbffaf20…`；`unjudged_args` 0；双跑相同 |
 | O-DECL 链式收尾调用 4 条纳入 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_decl --out <run>` | 226,643 记录 | `arg_proven` 226,643；`binding_null` 31,555；`shape_out` 0；SHA `53883db2…`（双跑相同） |
-| 单测 146 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `146 passed` |
+| O-DEP 终点表扩展 128 条 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_dep --out <run>` | 396,736 终点调用 | `checked` 341,732，全 proven；表外 734→606；SHA `8afb3560…`（双跑相同） |
+| 单测 147 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `147 passed` |
 
 ## 4 与账本/交付不一致之处（留证，未改规则凑相等）
 

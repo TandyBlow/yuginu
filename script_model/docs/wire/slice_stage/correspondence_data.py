@@ -10,6 +10,7 @@ import hashlib
 import json
 import pathlib
 import re
+import re
 import zipfile
 
 _PATH_RE = re.compile(rb'"path":\s*"([^"]+)"')
@@ -88,14 +89,19 @@ def contract_all_endpoints(contract_path, aliases=None):
     data = json.loads(pathlib.Path(contract_path).read_text(encoding='utf-8'))
     aliases = aliases or {}
     maps = {'colon': {}, 'dot': {}, 'bare': {}}
-    entries = list(data.get('engine_endpoints') or []) +         list(data.get('lib_domain_functions') or [])
+    entries = list(data.get('engine_endpoints') or []) + \
+        list(data.get('lib_domain_functions') or []) + \
+        list(data.get('lua_std_primitives') or [])
     for entry in entries:
         head = (entry.get('sig') or '').split('(', 1)[0]
+        if not re.match(r'^[A-Za-z_]\w*(?:[:.][A-Za-z_]\w*)*$', head):
+            continue
         item = {'id': entry['id'], 'kind': entry.get('kind'),
                 'domain_id': None}
         if item['kind'] == 'lib_function' and '.' in head:
             prefix, rest = head.split('.', 1)
             item['domain_id'] = f"{aliases.get(prefix, prefix)}.{rest}"
+            maps['dot'][item['domain_id']] = item
         if ':' in head:
             maps['colon'][head.split(':', 1)[1]] = item
         elif '.' in head:
