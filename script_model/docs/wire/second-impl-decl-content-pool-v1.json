@@ -1,0 +1,377 @@
+{
+ "inputs": {
+  "zip": "D:/software/MDPro3/Data/script.zip",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef",
+  "ledger": "script_model/_out/completeness_final/node_ledger.jsonl",
+  "ledger_sha256": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8",
+  "ledger_lines": 1212575,
+  "delivery": "script_model/_out/pool_delivery_full9"
+ },
+ "totals": {
+  "C10_binding_mismatch": 228,
+  "arg_proven": 226619,
+  "arg_unjudged": 20,
+  "binding_ambiguous": 422,
+  "binding_null": 31551,
+  "binding_proven": 194438,
+  "content_failed": 228,
+  "content_proven": 194438,
+  "content_unjudged": 31973,
+  "decl_records": 226639,
+  "decl_shape_out": 4,
+  "scripts": 13224
+ },
+ "scripts_with_content_failure": 60,
+ "samples": [
+  {
+   "path": "script/c10060427.lua",
+   "ptr": "/functions/c10060427.initial_effect/body/body/20/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c11136371.lua",
+   "ptr": "/functions/c11136371.plop/body/body/4/branches/0/body/body/1/body/body/2/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c11136371.lua",
+   "ptr": "/functions/c11136371.plop/body/body/4/branches/0/body/body/1/body/body/3/expr",
+   "method": "SetType",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c11136371.lua",
+   "ptr": "/functions/c11136371.plop/body/body/4/branches/0/body/body/1/body/body/4/expr",
+   "method": "SetProperty",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c11136371.lua",
+   "ptr": "/functions/c11136371.plop/body/body/4/branches/0/body/body/1/body/body/5/expr",
+   "method": "SetReset",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c11136371.lua",
+   "ptr": "/functions/c11136371.plop/body/body/4/branches/0/body/body/1/body/body/6/expr",
+   "method": "SetValue",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c12181376.lua",
+   "ptr": "/functions/c12181376.activate/body/body/3/body/body/1/expr",
+   "method": "SetType",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c12181376.lua",
+   "ptr": "/functions/c12181376.activate/body/body/3/body/body/2/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c12181376.lua",
+   "ptr": "/functions/c12181376.activate/body/body/3/body/body/3/expr",
+   "method": "SetValue",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c12181376.lua",
+   "ptr": "/functions/c12181376.activate/body/body/3/body/body/4/expr",
+   "method": "SetReset",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c12571621.lua",
+   "ptr": "/functions/c12571621.spop/body/body/2/branches/0/body/body/3/branches/0/body/body/1/expr",
+   "method": "SetType",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c12571621.lua",
+   "ptr": "/functions/c12571621.spop/body/body/2/branches/0/body/body/3/branches/0/body/body/2/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c12571621.lua",
+   "ptr": "/functions/c12571621.spop/body/body/2/branches/0/body/body/3/branches/0/body/body/3/expr",
+   "method": "SetCountLimit",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c12571621.lua",
+   "ptr": "/functions/c12571621.spop/body/body/2/branches/0/body/body/3/branches/0/body/body/4/expr",
+   "method": "SetCondition",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c12571621.lua",
+   "ptr": "/functions/c12571621.spop/body/body/2/branches/0/body/body/3/branches/0/body/body/5/expr",
+   "method": "SetOperation",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c12571621.lua",
+   "ptr": "/functions/c12571621.spop/body/body/2/branches/0/body/body/3/branches/0/body/body/6/expr",
+   "method": "SetReset",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c12958919.lua",
+   "ptr": "/functions/c12958919.initial_effect/body/body/9/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c15862758.lua",
+   "ptr": "/functions/c15862758.operation/body/body/12/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c16246535.lua",
+   "ptr": "/functions/s.spop/body/body/1/branches/0/body/body/2/expr",
+   "method": "SetType",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c16246535.lua",
+   "ptr": "/functions/s.spop/body/body/1/branches/0/body/body/3/expr",
+   "method": "SetProperty",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c16246535.lua",
+   "ptr": "/functions/s.spop/body/body/1/branches/0/body/body/4/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c16246535.lua",
+   "ptr": "/functions/s.spop/body/body/1/branches/0/body/body/5/expr",
+   "method": "SetReset",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c16246535.lua",
+   "ptr": "/functions/s.spop/body/body/1/branches/0/body/body/6/expr",
+   "method": "SetValue",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c16550875.lua",
+   "ptr": "/functions/c16550875.initial_effect/body/body/14/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c18027138.lua",
+   "ptr": "/functions/c18027138.activate/body/body/1/branches/0/body/body/0/body/body/3/expr",
+   "method": "SetType",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c18027138.lua",
+   "ptr": "/functions/c18027138.activate/body/body/1/branches/0/body/body/0/body/body/4/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c18027138.lua",
+   "ptr": "/functions/c18027138.activate/body/body/1/branches/0/body/body/0/body/body/5/expr",
+   "method": "SetProperty",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c18027138.lua",
+   "ptr": "/functions/c18027138.activate/body/body/1/branches/0/body/body/0/body/body/6/expr",
+   "method": "SetValue",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c18027138.lua",
+   "ptr": "/functions/c18027138.activate/body/body/1/branches/0/body/body/0/body/body/7/expr",
+   "method": "SetReset",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c19715246.lua",
+   "ptr": "/functions/s.spop/body/body/1/branches/0/body/body/3/branches/0/body/body/7/branches/1/body/body/2/expr",
+   "method": "SetType",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c19715246.lua",
+   "ptr": "/functions/s.spop/body/body/1/branches/0/body/body/3/branches/0/body/body/7/branches/1/body/body/3/expr",
+   "method": "SetProperty",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c19715246.lua",
+   "ptr": "/functions/s.spop/body/body/1/branches/0/body/body/3/branches/0/body/body/7/branches/1/body/body/4/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c19715246.lua",
+   "ptr": "/functions/s.spop/body/body/1/branches/0/body/body/3/branches/0/body/body/7/branches/1/body/body/5/expr",
+   "method": "SetReset",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c19715246.lua",
+   "ptr": "/functions/s.spop/body/body/1/branches/0/body/body/3/branches/0/body/body/7/branches/1/body/body/6/expr",
+   "method": "SetValue",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c22657402.lua",
+   "ptr": "/functions/c22657402.operation/body/body/2/body/body/1/expr",
+   "method": "SetType",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c22657402.lua",
+   "ptr": "/functions/c22657402.operation/body/body/2/body/body/2/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c22657402.lua",
+   "ptr": "/functions/c22657402.operation/body/body/2/body/body/3/expr",
+   "method": "SetProperty",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c22657402.lua",
+   "ptr": "/functions/c22657402.operation/body/body/2/body/body/4/expr",
+   "method": "SetValue",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c22657402.lua",
+   "ptr": "/functions/c22657402.operation/body/body/2/body/body/5/expr",
+   "method": "SetReset",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c23269426.lua",
+   "ptr": "/functions/c23269426.activate/body/body/5/branches/0/body/body/1/expr",
+   "method": "SetType",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c23269426.lua",
+   "ptr": "/functions/c23269426.activate/body/body/5/branches/0/body/body/2/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c23269426.lua",
+   "ptr": "/functions/c23269426.activate/body/body/5/branches/0/body/body/3/expr",
+   "method": "SetReset",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c23587624.lua",
+   "ptr": "/functions/c23587624.activate/body/body/1/branches/0/body/body/3/branches/0/body/body/1/expr",
+   "method": "SetType",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c23587624.lua",
+   "ptr": "/functions/c23587624.activate/body/body/1/branches/0/body/body/3/branches/0/body/body/2/expr",
+   "method": "SetProperty",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c23587624.lua",
+   "ptr": "/functions/c23587624.activate/body/body/1/branches/0/body/body/3/branches/0/body/body/3/expr",
+   "method": "SetRange",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c23587624.lua",
+   "ptr": "/functions/c23587624.activate/body/body/1/branches/0/body/body/3/branches/0/body/body/4/expr",
+   "method": "SetCode",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c23587624.lua",
+   "ptr": "/functions/c23587624.activate/body/body/1/branches/0/body/body/3/branches/0/body/body/5/expr",
+   "method": "SetReset",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c23587624.lua",
+   "ptr": "/functions/c23587624.activate/body/body/1/branches/0/body/body/3/branches/0/body/body/6/expr",
+   "method": "SetValue",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c23587624.lua",
+   "ptr": "/functions/c23587624.activate/body/body/1/branches/0/body/body/3/branches/0/body/body/7/expr",
+   "method": "SetOwnerPlayer",
+   "binding": true,
+   "arg": false
+  },
+  {
+   "path": "script/c23619206.lua",
+   "ptr": "/functions/c23619206.spop/body/body/1/branches/0/body/body/1/expr",
+   "method": "SetType",
+   "binding": true,
+   "arg": false
+  }
+ ]
+}

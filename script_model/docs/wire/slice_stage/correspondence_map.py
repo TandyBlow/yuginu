@@ -6,27 +6,18 @@ V2 字段名来自固定 schema `script_model/format/schema/atom_effect_v2.schem
 不猜；调用点同时记录形状与逐字实参，供上层的对应判据使用。
 """
 from . import correspondence_map_call as map_call
+from .correspondence_map_const import EXPR_KIND, FUNC_KINDS
+from .correspondence_map_stmt import StatementMixin
 from second_impl import lua_parse_stmt
 
-FUNC_KINDS = ('function_def', 'local_function')
-STMT_LEAF = {'break': 'BreakStep', 'goto': 'GotoStep', 'label': 'LabelStep'}
-STMT_KIND = {'local': 'LocalAssign', 'assign': 'Assign',
-             'call_stmt': 'CallStep', 'return': 'ReturnStep', 'if': 'IfStep',
-             'while': 'WhileStep', 'repeat': 'RepeatStep',
-             'for_num': 'ForNumStep', 'for_in': 'ForInStep', 'do': 'DoStep'}
-EXPR_KIND = {'name': 'Name', 'number': 'Lit', 'string': 'Lit',
-             'literal': 'Lit', 'vararg': 'Vararg', 'binop': 'BinOp',
-             'unop': 'UnOp', 'paren': 'Paren', 'function': 'FuncLit',
-             'table': 'TableLit', 'field': 'Field', 'index': 'DynIndex',
-             'invoke': 'Invoke', 'call': 'Call'}
-
-
-class Mapper:
+class Mapper(StatementMixin):
 
     def __init__(self, consts=None):
         self.consts = consts or frozenset()
         self.calls = []
         self.nodes = []
+        self.locals = []
+        self.assigns = []
         self.unmapped = []
         self.top_names = set()
         self.nested_names = set()
@@ -48,6 +39,7 @@ class Mapper:
                 self.stmt(stmt, f'/top_body/body/{index}', None)
                 index += 1
         return {'calls': self.calls, 'nodes': self.nodes,
+                'locals': self.locals, 'assigns': self.assigns,
                 'unmapped': self.unmapped, 'top_names': self.top_names,
                 'nested_names': self.nested_names}
 
@@ -59,71 +51,13 @@ class Mapper:
         for index, stmt in enumerate(statements):
             self.stmt(stmt, f'{ptr}/body/{index}', function)
 
-    def stmt(self, node, ptr, function):
-        kind = node.get('kind')
-        line = node.get('line')
-        if kind in STMT_KIND:
-            self.nodes.append({'ptr': ptr, 'v2_kind': STMT_KIND[kind],
-                               'line': line})
-        if kind == 'local' or kind == 'assign':
-            for slot, value in enumerate(node.get('values') or []):
-                self.expr(value, f'{ptr}/values/{slot}', function, line)
-            for slot, target in enumerate(node.get('targets') or []):
-                self.expr(target, f'{ptr}/targets/{slot}', function, line)
-            return
-        if kind == 'call_stmt':
-            self.expr(node.get('expr') or {}, f'{ptr}/expr', function, line)
-            return
-        if kind == 'return':
-            for slot, value in enumerate(node.get('exprs') or []):
-                self.expr(value, f'{ptr}/values/{slot}', function, line)
-            return
-        if kind == 'if':
-            for index, branch in enumerate(node.get('branches') or []):
-                base = f'{ptr}/branches/{index}'
-                self.nodes.append({'ptr': base, 'v2_kind': 'Branch',
-                                   'line': branch.get('cond', {}).get('line')})
-                self.expr(branch.get('cond') or {}, f'{base}/cond',
-                          function, line)
-                self.block(branch.get('body') or [], f'{base}/body', function)
-            if node.get('orelse') is not None:
-                self.block(node['orelse'], f'{ptr}/orelse', function)
-            return
-        if kind == 'while':
-            self.expr(node.get('cond') or {}, f'{ptr}/cond', function, line)
-            self.block(node.get('body') or [], f'{ptr}/body', function)
-            return
-        if kind == 'repeat':
-            self.block(node.get('body') or [], f'{ptr}/body', function)
-            self.expr(node.get('cond') or {}, f'{ptr}/cond', function, line)
-            return
-        if kind == 'for_num':
-            exprs = node.get('exprs') or []
-            for name, slot in (('start', 0), ('stop', 1), ('step', 2)):
-                if slot < len(exprs):
-                    self.expr(exprs[slot], f'{ptr}/{name}', function, line)
-            self.block(node.get('body') or [], f'{ptr}/body', function)
-            return
-        if kind == 'for_in':
-            for slot, value in enumerate(node.get('exprs') or []):
-                self.expr(value, f'{ptr}/iter_exprs/{slot}', function, line)
-            self.block(node.get('body') or [], f'{ptr}/body', function)
-            return
-        if kind == 'do':
-            self.block(node.get('body') or [], f'{ptr}/body', function)
-            return
-        if kind in FUNC_KINDS:
-            self.nested_names.add(node.get('name') or '')
-            self.nodes.append({'ptr': ptr, 'v2_kind': 'LocalFuncDef',
-                               'line': line})
-            self.expr({'kind': 'function', 'body': node.get('body') or [],
-                       'line': line}, f'{ptr}/func', function, line)
-            return
-        if kind in STMT_LEAF:
-            self.nodes.append({'ptr': ptr, 'v2_kind': STMT_LEAF[kind],
-                               'line': line})
-            return
-        self._skip('stmt:' + str(kind), function, line)
+    @staticmethod
+    def _value_ptr(stmt_ptr, slot, values, targets):
+        if values == targets:
+            return f'{stmt_ptr}/values/{slot}'
+        if values == 1 and targets == 1:
+            return f'{stmt_ptr}/values/0'
+        return None
 
     # -- 表达式 -----------------------------------------------------------
     def expr(self, node, ptr, function, stmt_line):
