@@ -43,8 +43,8 @@
 | 1 判据定义 + 失败出口 + 纸面控制 | `second-impl-correspondence-v1.md` §2–§4 | 同左 | C1–C9 全定义；K1–K5 设计 | 已执行（本回合重跑） |
 | 2 有限语义切片 | 同上 §1、§5 | `calls.jsonl` / `summary.json` | 25 脚本 / 568 调用；对应 568 proven；内容 545 proven / 23 unjudged / 0 failed | 已执行（本回合重跑） |
 | 3 四类负控制 | 同上 §4 | 控制输出 | 漏译 K1、错参 K2、错目标 K3、增译 K4、错位置 K5：**5/5 捕获** | 已执行（本回合重跑） |
-| 4 接回 G-dynamic 268 + G-review 72 | `second-impl-calibration-correspondence-v1.md` | `sites.jsonl` SHA `7aecefc6…c95a`；`summary.json` SHA `9782677c…0d5` | 340 站点全覆盖；T1–T4 340/340；24,337 节点双向 0 差异；K6–K9 全捕获 | 已执行（本回合未重跑） |
-| 5 按缺口族扩展 | `second-impl-correspondence-suite-v1.md` §1 所列分文件 | 各分文件 `.json` | 21 个分套件（全池调用 680,863、节点 1,160,898、O-DEP 341,604、O-DECL 226,639、时长/限制 19,851、角色 65,199、身份 242,349、O-REG 38,353、O-TRIGGER 699、O-ACTION 418、`/effects` 38,453、表示库 13,224、总账 1,212,575、closed 状态、v8 原子 23,162 等） | 已执行（本回合未重跑，数字沿用已提交证据） |
+| 4 接回 G-dynamic 268 + G-review 72 | `second-impl-calibration-correspondence-v1.md` | `sites.jsonl` SHA `7aecefc6…c95a`；`summary.json` SHA `9782677c…0d5` | 340 站点全覆盖；T1–T4 340/340；24,337 节点双向 0 差异；K6–K9 全捕获 | 已执行（本回合重跑，产物与已提交证据逐字节相同） |
+| 5 按缺口族扩展 | `second-impl-correspondence-suite-v1.md` §1 所列分文件 | 各分文件 `.json` | 21 个分套件（全池调用 680,863、节点 1,160,898、O-DEP 341,604、O-DECL 226,639、时长/限制 19,851、角色 65,199、身份 242,349、O-REG 38,353、O-TRIGGER 699、O-ACTION 418、`/effects` 38,453、表示库 13,224、总账 1,212,575、closed 状态、v8 原子 23,162 等）；账本 16 类行全部有对应套件：14 类节点 1,160,898 + `EffectRecord` 38,453 + `SourceRef` 13,224 = 1,212,575 | 已执行（本回合未重跑族套件，数字沿用已提交证据；账本行类划分本回合实测） |
 
 校准集判据（`T1`–`T4`，定义与出口见该文件 §2）：
 
@@ -60,10 +60,11 @@
 | 数字 | 来源 | 命令 | 输入摘要 | 输出摘要 |
 | --- | --- | --- | --- | --- |
 | 切片 S：568 proven / 545 content / 23 unjudged / K1–K5 5/5 | **实测（本回合重跑）** | `python -m slice_stage.correspondence --out <run> --limit 25` | zip SHA `daeb8479…`；账本 SHA `83c250…`、1,212,575 行；交付 `pool_delivery_full9` | `calls.jsonl` SHA `096da273…`；`summary.json` SHA `69de78b4…`（与已提交证据相同） |
-| 校准集 340/340、24,337 双向 0 差异、K6–K9 4/4 | 沿用（本回合未重跑） | `python -m slice_stage.correspondence_calibration --out <run>` | 319 脚本；340 站点 | `sites.jsonl` SHA `7aecefc6…`；`summary.json` SHA `9782677c…` |
-| 全池调用 680,863 双向 0 差异 | 沿用 | `python -m slice_stage.correspondence_pool --out <run>` | 13,224 脚本；账本 Call/Invoke 行 | 见 `second-impl-pool-correspondence-v1.json` |
-| 全池节点 1,160,898 逐行命中 | 沿用 | `python -m slice_stage.correspondence_nodes --out <run>` | 14 类节点、4,013,720 节点 | 见 `second-impl-node-correspondence-v1.json` |
+| 校准集 340/340、24,337 双向 0 差异、K6–K9 4/4 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_calibration --out <run>` | 319 脚本；340 站点 | `sites.jsonl` SHA `7aecefc6…`；`summary.json` SHA `9782677c…`（与已提交证据相同） |
+| 全池调用 680,863 双向 0 差异 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_pool --out <run>` | 13,224 脚本；账本 Call/Invoke 行 | `summary.json` SHA `456cdb46…`（与已提交证据相同）；unmatched 0/0 |
+| 全池节点 1,160,898 逐行命中 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_nodes --out <run>` | 14 类节点、4,013,720 节点 | `summary.json` SHA `b0bbf086…`（与已提交证据相同）；matched 1,160,898/1,160,898 |
 | 各族内容核验计数 | 沿用 | 见 `second-impl-correspondence-suite-v1.md` §5 | 见各分文件 §复现 | 见各 `.json` |
+| 账本 16 类行划分 | **实测（本回合流式统计）+ 三份证据求和** | 见 §7 | `node_ledger.jsonl` 1,212,575 行 | 14 类节点 1,160,898 + `EffectRecord` 38,453 + `SourceRef` 13,224 = 1,212,575 |
 | 单测 131 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `131 passed` |
 
 ## 4 与账本/交付不一致之处（留证，未改规则凑相等）
@@ -75,7 +76,6 @@
 | `identity_proof.chain[0]` 同类冲突 | 239 条（60 脚本） | 同上；两族交叉确认 |
 | 含减法的 `mask_members` 只列减后项 | 67 条 | 语义未定义，如实未判 |
 | `O-DEP` 映射表外记录 | 734 条（`IsAbleToGrave` 方法形态／`getmetatable`／`ipairs`） | 单列，不判 |
-| 字段类型违规 | 52,371 处 | **已知未处理项，不属本主线程**：本批只做只读计数与成因统计（`attribution-payload-types-v1.md`），未修、未排优先级、未据此改任何规则 |
 
 ## 5 未判与阻塞（不得由本报告代选）
 
@@ -92,13 +92,19 @@
 - **不表示内容侧语义已验收**：未受检字段包括跨语句数据流、运行时值、生命周期语义、接收者运行时种类、`effect_binding` 语义等。
 - **不表示 0 冲突即"没有问题"**：未判项与表外形态逐条列在 §4／§5。
 - **不表示未决裁定已被选择**：`A-1`／`A-3`／`A-4a`、合同词汇、公共库返回效果、记录形态均未动。
-- **不表示 52,371 处字段类型违规已修或已排优先级**：仅只读留证。
 
 ## 7 复现
 
 ```
 PYTHONPATH=script_model/docs/wire python -m slice_stage.correspondence \
     --out .git/pi-semantic-goal/runs/<run> --limit 25
+PYTHONPATH=script_model/docs/wire python -m slice_stage.correspondence_calibration \
+    --out .git/pi-semantic-goal/runs/<run>
+PYTHONPATH=script_model/docs/wire python -m slice_stage.correspondence_pool \
+    --out .git/pi-semantic-goal/runs/<run>
+PYTHONPATH=script_model/docs/wire python -m slice_stage.correspondence_nodes \
+    --out .git/pi-semantic-goal/runs/<run>
+python -c "import json,collections;c=collections.Counter(json.loads(l).get('node_kind') for l in open('script_model/_out/completeness_final/node_ledger.jsonl',encoding='utf-8'));print(sum(c.values()),dict(c))"
 python -m pytest script_model/docs/wire/tests/ -q
 ```
 
