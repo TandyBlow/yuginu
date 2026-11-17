@@ -1,0 +1,50 @@
+{
+ "inputs": {
+  "delivery": "script_model/_out/pool_delivery_full9",
+  "ledger": "script_model/_out/completeness_final/node_ledger.jsonl",
+  "zip": "D:/software/MDPro3/Data/script.zip"
+ },
+ "families": {
+  "O-DURATION": {
+   "counts": {
+    "sites": 120,
+    "calls": 127,
+    "owed_missing": 127
+   },
+   "samples": []
+  },
+  "O-IDENT": {
+   "counts": {
+    "sites": 80,
+    "calls": 81,
+    "not_in_ledger": 81
+   },
+   "samples": []
+  },
+  "O-REG": {
+   "counts": {
+    "sites": 51,
+    "calls": 52,
+    "not_in_ledger": 50,
+    "owed_missing": 2
+   },
+   "samples": []
+  },
+  "O-OPERATION": {
+   "counts": {
+    "sites": 1,
+    "calls": 1,
+    "owed_missing": 1
+   },
+   "samples": []
+  },
+  "O-LIMIT": {
+   "counts": {
+    "sites": 1,
+    "calls": 1,
+    "owed_missing": 1
+   },
+   "samples": []
+  }
+ }
+}

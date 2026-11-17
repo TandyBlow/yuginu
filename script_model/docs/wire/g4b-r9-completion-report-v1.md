@@ -95,7 +95,7 @@
 | 含减法的 `mask_members` 只列减后项 | 67 条 | 语义未定义，如实未判 |
 | `O-DEP` 映射表外记录 | 606 条（`IsAbleToGrave` 冒号/点号 604＋`Stringid` 2） | 单列，不判；见 `second-impl-dep-lua-std-v1.md` |
 | `target_refs.key` 键空间 | 64,181 引用 | 全部为函数根键，0 命中账本实例键；目标函数 59,514 全存在、SHA 一致；键空间待裁定，见 `target-refs-key-space-v1.md` |
-| 剩余未记录源码位点 | 253 条 | 122 条账本欠而交付缺记录（时长 120/限制 1/处理 1）；131 条源码语义不在账本（身份 80/注册 51）；见 `unrecorded-positions-full9-v1.md` |
+| 剩余未记录源码位点 | 253 位点 / 262 调用 | 131 调用账本欠而交付缺记录（时长 127/限制 1/处理 1/注册 2）；131 调用源码语义不在账本（身份 81/注册 50）；逐位置核验 0 误分类；见 `unrecorded-positions-full9-v1.md` |
 | `summary.manifest_sha256` 约定 | 13,224 行 manifest | 字段为无换行逐行拼接 SHA，不是文件 SHA；待裁定，见 `summary-manifest-hash-v1.md` |
 
 ## 5 未判与阻塞（不得由本报告代选）

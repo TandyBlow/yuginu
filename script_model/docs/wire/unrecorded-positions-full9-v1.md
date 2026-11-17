@@ -10,19 +10,24 @@
 
 | 族 | 未记录位点 | 分类 |
 | --- | --- | --- |
-| `O-DURATION` | **120** | 账本有 `O-DURATION` gap，交付无记录 |
-| `O-LIMIT` | **1** | 账本有 `O-LIMIT` gap，交付无记录 |
-| `O-OPERATION` | **1** | 账本有 `O-OPERATION` gap，交付无记录 |
-| `O-IDENT` | **80** | 账本**没有** `O-IDENT` 义务（源码语义不在账本） |
-| `O-REG` | **51** | 账本**没有** `O-REG` 义务（源码语义不在账本） |
+| `O-DURATION` | **120** 位点 / 127 调用 | 127 调用均为账本 gap、交付无记录 |
+| `O-LIMIT` | **1** | 账本 gap、交付无记录 |
+| `O-OPERATION` | **1** | 账本 gap、交付无记录 |
+| `O-IDENT` | **80** 位点 / 81 调用 | 81 调用均**不在账本**（无 `O-IDENT` 义务） |
+| `O-REG` | **51** 位点 / 52 调用 | **50 调用不在账本**；**2 调用为账本 gap、交付无记录** |
+
+**逐位置全量核验**（`[本轮实测]`，`unrecorded-positions-verify-v1.json`，SHA-256
+`4a0c9c97a9fda51e553c3f2bfe1d52bd4e1bf3945b453a87a1bcd8c0ea554efc`，双跑相同）：
+每个未记录位点用独立映射找到具体调用指针，逐调用查账本义务与交付记录。
+**无 `obligation_absent`／`record_present` 误分类**；即上文桶计数全部被逐位置核验坐实。
 
 其余大族：`O-DEP` 43,509（均为「另有义务覆盖」或提示，纯读取 0）、
 `O-DEP@local_endpoint` 63,720、`O-DEP@non_contract` 47,227、`O-TRIGGER` 30,720
 （Q7/Q10 口径，未变）。
 
-## 2 账本欠而交付缺记录（122 条）
+## 2 账本欠而交付缺记录（131 调用）
 
-### 2.1 `O-DURATION` 120：全部为 `SetReset`
+### 2.1 `O-DURATION` 120 位点 / 127 调用：全部为 `SetReset`
 
 | 桶（语句形态｜实参形态） | 数 | 样例 |
 | --- | --- | --- |
@@ -52,12 +57,12 @@
 `script/c12800564.lua` `s.tpop` 嵌套 `SetOperation(...)`；账本有 `O-OPERATION gap`，
 交付无记录（桶标签 `handler=missing_definition`）。
 
-## 3 源码语义不在账本（131 条）
+## 3 源码语义不在账本（131 调用）
 
 | 族 | 构成 | 说明 |
 | --- | --- | --- |
-| `O-IDENT` 80 | local 44（创建后未再被使用）、if 28、return 4、while 3、for_in 1，均为 `used_later=no/no_local` | 账本行只有 `O-REG`/`O-REPR-STRUCT`，不要求 `O-IDENT`；生产按「只记被使用的效果」执行 |
-| `O-REG` 51 | call_stmt 44、return 4、for_in 2、if 1；`RegisterEffect(e)` 的 `e` 来自公共库返回 | 账本行没有 `O-REG` 义务；属 Q-§7 公共库返回效果面 |
+| `O-IDENT` 80 位点 / 81 调用 | local 44（创建后未再被使用）、if 28、return 4、while 3、for_in 1，均为 `used_later=no/no_local` | 账本行只有 `O-REG`/`O-REPR-STRUCT`，不要求 `O-IDENT`；生产按「只记被使用的效果」执行 |
+| `O-REG` 51 位点 / 52 调用 | call_stmt 44、return 4、for_in 2、if 1；`RegisterEffect(e)` 的 `e` 来自公共库返回 | **50 调用**账本行没有 `O-REG` 义务（Q-§7 公共库返回面）；**2 调用**账本有 `O-REG` gap、交付无记录 |
 
 人工核对：`c1127737.initial_effect` 第 14 条语句的创建行账本为
 `O-REG + O-REPR-STRUCT`，无 `O-IDENT`；`c12157563.s.initial_effect` 的
@@ -68,15 +73,15 @@
 
 | 对象 | 选项 | 影响 |
 | --- | --- | --- |
-| `O-DURATION` 120 / `O-LIMIT` 1 / `O-OPERATION` 1 | A 改生产构造器（减法掩码、嵌套绑定、动态次数、handler 解析）；B 改合同允许这些形态；C 保留为已知缺口 | A 需解冻 `script_model/wire/` 并全池重生成；B 需合同修订；C 这 122 条永久缺口 |
-| `O-IDENT` 80 | A 扩账本义务（冻结账本不可改，需另立新账）；B 认「未使用效果不记身份」并写入验收口径；C 保留 | 影响 80 个创建点；与「完整表示」字面要求有张力 |
-| `O-REG` 51 | 与 Q-§7 同一裁定（A 认领库内创建点／B 维持／C 只记依赖） | 51 条注册语义；影响库返回效果的验收口径 |
+| `O-DURATION` 127 / `O-LIMIT` 1 / `O-OPERATION` 1 / `O-REG` 2（共 **131 调用**） | A 改生产构造器（减法掩码、嵌套绑定、动态次数、handler 解析）；B 改合同允许这些形态；C 保留为已知缺口 | A 需解冻 `script_model/wire/` 并全池重生成；B 需合同修订；C 这 131 调用永久缺口 |
+| `O-IDENT` 81 调用 | A 扩账本义务（冻结账本不可改，需另立新账）；B 认「未使用效果不记身份」并写入验收口径；C 保留 | 影响 81 个创建调用；与「完整表示」字面要求有张力 |
+| `O-REG` 50 调用 | 与 Q-§7 同一裁定（A 认领库内创建点／B 维持／C 只记依赖） | 50 条注册语义；影响库返回效果的验收口径 |
 
 ## 5 本批不表示什么
 
 - **不表示这些位点的语义错误**：只说明「无记录/不在账本」。
 - **不表示 `coverage_attribution` 的口径是验收判据**：它是缺口面测量，不是闭合规则。
-- **不表示 O-DURATION 的 120 条都已逐条核对**：桶由脚本自动分类，人工只核了 3 例。
+- **不表示这些位点的修复方案已选**：A/B/C 均需裁定；逐位置核验只确认了「账本欠/不在账本」。
 - **不表示账本可以修改**：账本冻结；新增义务需另立账或裁定。
 - **不表示全池验收**。
 
