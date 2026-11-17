@@ -62,6 +62,8 @@ def run(zip_path, ledger_path, delivery_dir, contract_path, out_dir,
                 totals['calls'] += 1
                 if not result['index_anchored']:
                     totals['index_not_anchored'] += 1
+                if result.get('index_anchor'):
+                    totals['index_anchor_' + result['index_anchor']] += 1
                 totals['correspondence_' + result['correspondence']] += 1
                 totals['content_' + result['content']] += 1
                 if result['content_reason']:

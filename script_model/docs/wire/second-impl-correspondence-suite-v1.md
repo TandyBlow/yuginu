@@ -11,7 +11,7 @@
 
 | 分文件 | 覆盖 | 判定规模 | 结果 | 证据 |
 | --- | --- | --- | --- | --- |
-| `second-impl-correspondence-v1.md` | 切片 S：语句位冒号调用 ↔ 账本行 | 25 脚本 / 568 调用 | 对应 568 proven；内容 545 proven / 23 unjudged；控制 K1–K5 全捕获 | `second-impl-correspondence-v1.json` |
+| `second-impl-correspondence-v1.md` | 切片 S：语句位冒号调用 ↔ 账本行 | 25 脚本 / 568 调用 | 对应 568 proven（语句锚 566 + C3' 枚举锚 2）；内容 545 proven / 23 unjudged；控制 K1–K5、K10 全捕获 | `second-impl-correspondence-v1.json` |
 | `second-impl-calibration-correspondence-v1.md` | G-dynamic 268 + G-review 72 校准集 | 340 站点 / 24,337 调用节点 | 340/340；反向 0 差异；K6–K9 全捕获 | `second-impl-calibration-correspondence-v1.json` |
 | `second-impl-pool-correspondence-v1.md` | 全池 `Call`/`Invoke` 行 | 680,863 | 双向 0 差异；并留证 endpoint 862,979 口径问题 | `second-impl-pool-correspondence-v1.json` |
 | `second-impl-node-correspondence-v1.md` | 全池 14 类源码节点行 | 1,160,898 | 逐行命中；14 类计数相等 | `second-impl-node-correspondence-v1.json` |

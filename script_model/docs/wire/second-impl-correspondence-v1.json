@@ -25,7 +25,8 @@
   "content_proven": 545,
   "content_unjudged": 23,
   "correspondence_proven": 568,
-  "index_not_anchored": 2,
+  "index_anchor_enumeration": 2,
+  "index_anchor_statement": 566,
   "reason:endpoint_outside_contract": 23
  },
  "reverse": {
@@ -111,6 +112,23 @@
    ],
    "caught": true,
    "detail": "row moved to index 1"
+  },
+  {
+   "id": "K10",
+   "class": "调用-only 锚点缺失",
+   "path": "script/c10000080.lua",
+   "ptr": "/functions/c10000080.reset/body/body/1/expr",
+   "mutation": "删除全调用函数中一条 Invoke 账本行",
+   "expected": [
+    "C3_enumeration_mismatch",
+    "C4_row_absent"
+   ],
+   "observed": [
+    "C3_enumeration_mismatch",
+    "C4_row_absent"
+   ],
+   "caught": true,
+   "detail": "call row removed from enumeration-anchored function"
   }
  ],
  "scripts": {
@@ -142,6 +160,8 @@
    "anchors": {
     "needed": 8,
     "ok": 8,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -199,6 +219,10 @@
    "anchors": {
     "needed": 10,
     "ok": 10,
+    "enumeration": 0,
+    "enumeration_failed": [
+     "c10000000.sumsuc"
+    ],
     "failures": {}
    },
    "reverse": {
@@ -257,6 +281,10 @@
    "anchors": {
     "needed": 10,
     "ok": 10,
+    "enumeration": 0,
+    "enumeration_failed": [
+     "c10000010.sumsuc"
+    ],
     "failures": {}
    },
    "reverse": {
@@ -311,6 +339,10 @@
    "anchors": {
     "needed": 13,
     "ok": 13,
+    "enumeration": 0,
+    "enumeration_failed": [
+     "c10000020.sumsuc"
+    ],
     "failures": {}
    },
    "reverse": {
@@ -346,6 +378,8 @@
    "anchors": {
     "needed": 3,
     "ok": 3,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -389,6 +423,8 @@
    "anchors": {
     "needed": 7,
     "ok": 7,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -471,6 +507,8 @@
    "anchors": {
     "needed": 20,
     "ok": 20,
+    "enumeration": 1,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -524,6 +562,8 @@
    "anchors": {
     "needed": 9,
     "ok": 9,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -556,6 +596,8 @@
    "anchors": {
     "needed": 4,
     "ok": 4,
+    "enumeration": 1,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -592,6 +634,8 @@
    "anchors": {
     "needed": 8,
     "ok": 8,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -609,6 +653,8 @@
    "anchors": {
     "needed": 5,
     "ok": 5,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -667,6 +713,8 @@
    "anchors": {
     "needed": 12,
     "ok": 12,
+    "enumeration": 1,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -713,6 +761,8 @@
    "anchors": {
     "needed": 6,
     "ok": 6,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -752,6 +802,8 @@
    "anchors": {
     "needed": 5,
     "ok": 5,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -778,6 +830,8 @@
    "anchors": {
     "needed": 4,
     "ok": 4,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -804,6 +858,8 @@
    "anchors": {
     "needed": 3,
     "ok": 3,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -844,6 +900,10 @@
    "anchors": {
     "needed": 3,
     "ok": 3,
+    "enumeration": 0,
+    "enumeration_failed": [
+     "c10032958.atop"
+    ],
     "failures": {}
    },
    "reverse": {
@@ -874,6 +934,8 @@
    "anchors": {
     "needed": 4,
     "ok": 4,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -912,6 +974,8 @@
    "anchors": {
     "needed": 8,
     "ok": 8,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -959,6 +1023,8 @@
    "anchors": {
     "needed": 6,
     "ok": 6,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -989,6 +1055,8 @@
    "anchors": {
     "needed": 6,
     "ok": 6,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -1015,6 +1083,8 @@
    "anchors": {
     "needed": 3,
     "ok": 3,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -1063,6 +1133,8 @@
    "anchors": {
     "needed": 11,
     "ok": 11,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -1089,6 +1161,8 @@
    "anchors": {
     "needed": 3,
     "ok": 3,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {
@@ -1136,6 +1210,8 @@
    "anchors": {
     "needed": 6,
     "ok": 6,
+    "enumeration": 0,
+    "enumeration_failed": [],
     "failures": {}
    },
    "reverse": {

@@ -16,13 +16,14 @@
 | zip SHA-256 | `daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef` |
 | 账本 SHA-256 / 行数 | `83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8` / 1,212,575 |
 | 切片 | 25 脚本（`sorted(script/c*.lua)[:25]`），568 次调用 |
-| 重跑产物 | `calls.jsonl` SHA-256 `096da27322317197d02191c8ff1b92e9cd5f0749a203c649c3e793465453984d`；`summary.json` SHA-256 `69de78b4d2473bfe182881cb31da6cd3bc8430b9f9f9704f043355ac19869ff8`（与已提交证据逐字节相同） |
+| 重跑产物 | `calls.jsonl` SHA-256 `6c98011458ce17d2208cf922734367bec5c7c79cafd1b2d2b61a43e79b8b314c`；`summary.json` SHA-256 `e437185eb033f0b2b1993b43e173a8ddc9596974802582b40a009ec094996ce3`（双跑逐字节相同；C3' 增补后） |
 
 | 判据 | 定义（摘要） | 失败出口 | 控制编号 | 执行状态 |
 | --- | --- | --- | --- | --- |
 | **C1 版本闸** | 脚本 sha256 等于该脚本每条账本行的 `source_sha256` | `C1_row_sha_mismatch` | 无专项控制 | 已执行，0 冲突 |
 | **C2 函数根** | 声明名脚本内唯一且不同名于嵌套函数 | `duplicate_function_name`／`name_collides_with_nested_function`（退出切片） | 无专项控制 | 已执行，0 退出 |
-| **C3 序号锚定** | 同函数每条非调用语句在对应 `/body/body/<i>` 恰有一行且 kind 相符 | `C3_anchor_absent`／`C3_anchor_kind_mismatch` | 无专项控制 | 已执行，锚点 177/177 一致；2 次调用所在函数无锚点 → `index_not_anchored`（未证，未升级） |
+| **C3 序号锚定** | 同函数每条非调用语句在对应 `/body/body/<i>` 恰有一行且 kind 相符 | `C3_anchor_absent`／`C3_anchor_kind_mismatch` | 无专项控制 | 已执行，锚点 177/177 一致 |
+| **C3' 枚举锚定** | 全调用函数：语句根 `/body/body/<i>/expr`（i=0..n-1）在账本恰各一行 Invoke | `C3_enumeration_mismatch` | **K10**（删行 → 显式失败） | 已执行，2 次调用转为枚举锚定；`index_not_anchored` 0 |
 | **C4 位置与字段** | 独立算出的指针上恰有一行，且 function／kind／method／receiver／span 全符 | `C4_row_absent`／`C4_row_multiple`／`C4_function_field_mismatch`／`C4_kind_mismatch`／`C4_method_mismatch`／`C4_receiver_mismatch`／`C4_span_mismatch` | **K5**（挪行 → `C4_row_absent`） | 已执行，568/568 |
 | **C5 置换歧义** | 两调用在账本可检字段全同则拒绝判为同一次出现 | `C5_swap_ambiguous` | 无专项控制 | 已执行，0 组 |
 | **C6 取键** | 该行 `O-REPR-STRUCT` 恰 1 条；交付中该 `id` 记录恰 1 条且指针/摘要一致 | `C6_key_absent`／`C6_key_multiple`／`C6_record_absent`／`C6_record_multiple`／`C6_record_obligation_mismatch`／`C6_record_ptr_mismatch`／`C6_record_sha_mismatch` | **K1**（删记录 → `C6_record_absent`） | 已执行，568/568 |
@@ -40,9 +41,9 @@
 
 | 步骤 | 交付 | 证据 | 结果 | 状态 |
 | --- | --- | --- | --- | --- |
-| 1 判据定义 + 失败出口 + 纸面控制 | `second-impl-correspondence-v1.md` §2–§4 | 同左 | C1–C9 全定义；K1–K5 设计 | 已执行（本回合重跑） |
+| 1 判据定义 + 失败出口 + 纸面控制 | `second-impl-correspondence-v1.md` §2–§4 | 同左 | C1–C9、C3' 全定义；K1–K5、K10 设计 | 已执行（本回合重跑） |
 | 2 有限语义切片 | 同上 §1、§5 | `calls.jsonl` / `summary.json` | 25 脚本 / 568 调用；对应 568 proven；内容 545 proven / 23 unjudged / 0 failed | 已执行（本回合重跑） |
-| 3 四类负控制 | 同上 §4 | 控制输出 | 漏译 K1、错参 K2、错目标 K3、增译 K4、错位置 K5：**5/5 捕获** | 已执行（本回合重跑） |
+| 3 四类负控制 | 同上 §4 | 控制输出 | 漏译 K1、错参 K2、错目标 K3、增译 K4、错位置 K5、枚举锚点 K10：**6/6 捕获** | 已执行（本回合重跑） |
 | 4 接回 G-dynamic 268 + G-review 72 | `second-impl-calibration-correspondence-v1.md` | `sites.jsonl` SHA `7aecefc6…c95a`；`summary.json` SHA `9782677c…0d5` | 340 站点全覆盖；T1–T4 340/340；24,337 节点双向 0 差异；K6–K9 全捕获 | 已执行（本回合重跑，产物与已提交证据逐字节相同） |
 | 5 按缺口族扩展 | `second-impl-correspondence-suite-v1.md` §1 所列分文件 | 各分文件 `.json` | 21 个分套件（全池调用 680,863、节点 1,160,898、O-DEP 341,604、O-DECL 226,639、时长/限制 19,851、角色 65,199、身份 242,349、O-REG 38,353、O-TRIGGER 699、O-ACTION 418、`/effects` 38,453、表示库 13,224、总账 1,212,575、closed 状态、v8 原子 23,162 等）；账本 16 类行全部有对应套件：14 类节点 1,160,898 + `EffectRecord` 38,453 + `SourceRef` 13,224 = 1,212,575。本回合另扩角色族公共库 handler：1,890 proven / 2 参数型未判 / 0 failed（`second-impl-roles-library-handlers-v1.md`）；字符串/`nil` 字面量实参：25,156 槽全部 proven（`second-impl-literal-args-v1.md`） | 已执行（本回合重跑角色族、O-DEP、O-DECL；其余族套件数字沿用已提交证据；账本行类划分本回合实测） |
 
@@ -59,7 +60,7 @@
 
 | 数字 | 来源 | 命令 | 输入摘要 | 输出摘要 |
 | --- | --- | --- | --- | --- |
-| 切片 S：568 proven / 545 content / 23 unjudged / K1–K5 5/5 | **实测（本回合重跑）** | `python -m slice_stage.correspondence --out <run> --limit 25` | zip SHA `daeb8479…`；账本 SHA `83c250…`、1,212,575 行；交付 `pool_delivery_full9` | `calls.jsonl` SHA `096da273…`；`summary.json` SHA `69de78b4…`（与已提交证据相同） |
+| 切片 S：568 proven / 545 content / 23 unjudged / K1–K5、K10 6/6 | **实测（本回合重跑）** | `python -m slice_stage.correspondence --out <run> --limit 25` | zip SHA `daeb8479…`；账本 SHA `83c250…`、1,212,575 行；交付 `pool_delivery_full9` | `calls.jsonl` SHA `6c980114…`；`summary.json` SHA `e437185e…`（双跑相同） |
 | 校准集 340/340、24,337 双向 0 差异、K6–K9 4/4 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_calibration --out <run>` | 319 脚本；340 站点 | `sites.jsonl` SHA `7aecefc6…`；`summary.json` SHA `9782677c…`（与已提交证据相同） |
 | 全池调用 680,863 双向 0 差异 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_pool --out <run>` | 13,224 脚本；账本 Call/Invoke 行 | `summary.json` SHA `456cdb46…`（与已提交证据相同）；unmatched 0/0 |
 | 全池节点 1,160,898 逐行命中 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_nodes --out <run>` | 14 类节点、4,013,720 节点 | `summary.json` SHA `b0bbf086…`（与已提交证据相同）；matched 1,160,898/1,160,898 |

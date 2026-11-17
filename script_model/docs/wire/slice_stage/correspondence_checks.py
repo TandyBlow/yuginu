@@ -58,6 +58,28 @@ def _check_position(call, row, multiple, exits):
     return 'disproven' if bad else 'proven'
 
 
+def _enumeration_anchors(slice_result, index):
+    """C3'：函数体全为 call_stmt 时，用 Invoke 行集合恰好覆盖全部语句下标来锚定。"""
+    blocks = {block['name']: block for block in slice_result['blocks']
+              if block['in_scope']}
+    ok, failed = set(), set()
+    for function, block in blocks.items():
+        body = block.get('body') or []
+        if not body or any(stmt.get('kind') != 'call_stmt' for stmt in body):
+            continue
+        prefix = f'/functions/{function}/body/body/'
+        expected = {f'{prefix}{slot}/expr' for slot in range(len(body))}
+        actual = set()
+        for ptr, row in index.items():
+            if row.get('node_kind') != 'Invoke' or not ptr.startswith(prefix):
+                continue
+            rest = ptr[len(prefix):]
+            if rest.endswith('/expr') and rest[:-len('/expr')].isdigit():
+                actual.add(ptr)
+        (ok if actual == expected else failed).add(function)
+    return ok, failed
+
+
 def check_calls(slice_result, rows, records, endpoints, sha):
     """逐调用判定。返回 (call 结果列表, 锚点统计)。"""
     index, multiple = _row_index(rows)
@@ -71,6 +93,7 @@ def check_calls(slice_result, rows, records, endpoints, sha):
             anchor_fail.setdefault(anchor['function'], []).append(
                 {'ptr': anchor['ptr'], 'exits': exits})
     anchored = {anchor['function'] for anchor in slice_result['anchors']}
+    enumerated, enum_failed = _enumeration_anchors(slice_result, index)
     swaps = correspondence_source.swap_ambiguous(slice_result['calls'])
     results = []
     for call in slice_result['calls']:
@@ -79,6 +102,8 @@ def check_calls(slice_result, rows, records, endpoints, sha):
             exits.append('C1_row_sha_mismatch')
         if call['function'] in anchor_fail:
             exits.append('C3_index_not_anchored')
+        if call['function'] in enum_failed:
+            exits.append('C3_enumeration_mismatch')
         status = _check_position(call, index.get(call['ptr']), multiple, exits)
         if not sha_ok and status == 'proven':
             status = 'unproven'
@@ -98,7 +123,13 @@ def check_calls(slice_result, rows, records, endpoints, sha):
             'method': call['method'], 'receiver': call['receiver'],
             'correspondence': status, 'content': content,
             'content_reason': reason, 'unjudged_args': unjudged,
-            'index_anchored': call['function'] in anchored,
+            'index_anchored': call['function'] in anchored
+            or call['function'] in enumerated,
+            'index_anchor': ('statement' if call['function'] in anchored
+                             else 'enumeration' if call['function'] in
+                             enumerated else None),
             'exits': exits})
     return results, {'needed': len(slice_result['anchors']), 'ok': anchor_ok,
+                     'enumeration': len(enumerated),
+                     'enumeration_failed': sorted(enum_failed),
                      'failures': anchor_fail}
