@@ -3,7 +3,9 @@
 import collections
 import pathlib
 import sys
+import tempfile
 import unittest
+import zipfile
 
 DOCS = pathlib.Path(__file__).resolve().parents[1]
 if str(DOCS) not in sys.path:
@@ -66,6 +68,34 @@ def run(record, ptr):
     return total
 
 
+LIB = 'Auxiliary={}\naux=Auxiliary\nfunction Auxiliary.f(e,c)\nend\n'
+
+
+def library():
+    with tempfile.TemporaryDirectory() as root:
+        target = pathlib.Path(root) / 's.zip'
+        with zipfile.ZipFile(target, 'w') as archive:
+            archive.writestr('script/utility.lua', LIB)
+        with zipfile.ZipFile(target) as archive:
+            return check.library_index(archive)
+
+
+def run_library(function, params, definition_path=None, source_name='f'):
+    index = library()
+    sha = index['files']['script/utility.lua']['sha']
+    src = f'function f()\n e:SetCost(aux.{source_name})\nend\n'
+    m = correspondence_map.map_tree(src, CONSTS)
+    item = m['calls'][0]
+    record = handler(item['ptr'], function, params)
+    payload = record['representations'][0]['payload']
+    payload['definition']['path'] = definition_path or 'script/utility.lua'
+    payload['definition']['script_sha256'] = sha
+    total = collections.Counter()
+    check.check_record(record, row(item['ptr']), item, m['functions'], PATH,
+                       SHA, total, index)
+    return total
+
+
 class RoleTests(unittest.TestCase):
 
     def test_handler_clean(self):
@@ -109,6 +139,23 @@ class RoleTests(unittest.TestCase):
         record['representations'][0]['payload']['parent_struct'] = None
         total = run(record, BASE + '/3/expr')
         self.assertEqual(total['C13_parent_missing'], 1)
+
+    def test_library_handler_clean(self):
+        total = run_library('Auxiliary.f', ['e', 'c'])
+        self.assertEqual(total['content_proven'], 1, dict(total))
+        self.assertEqual(total['handler_library'], 1)
+
+    def test_library_handler_wrong_params(self):
+        self.assertEqual(run_library('Auxiliary.f', ['e'])['C13_params'], 1)
+
+    def test_library_handler_wrong_path(self):
+        total = run_library('Auxiliary.f', ['e', 'c'], definition_path=PATH)
+        self.assertEqual(total['C13_definition_path'], 1)
+
+    def test_library_handler_absent(self):
+        total = run_library('Auxiliary.nope', [], source_name='nope')
+        self.assertEqual(total['handler_library_absent'], 1)
+        self.assertEqual(total['content_unjudged'], 1)
 
 
 if __name__ == '__main__':

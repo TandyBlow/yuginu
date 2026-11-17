@@ -44,7 +44,7 @@
 | 2 有限语义切片 | 同上 §1、§5 | `calls.jsonl` / `summary.json` | 25 脚本 / 568 调用；对应 568 proven；内容 545 proven / 23 unjudged / 0 failed | 已执行（本回合重跑） |
 | 3 四类负控制 | 同上 §4 | 控制输出 | 漏译 K1、错参 K2、错目标 K3、增译 K4、错位置 K5：**5/5 捕获** | 已执行（本回合重跑） |
 | 4 接回 G-dynamic 268 + G-review 72 | `second-impl-calibration-correspondence-v1.md` | `sites.jsonl` SHA `7aecefc6…c95a`；`summary.json` SHA `9782677c…0d5` | 340 站点全覆盖；T1–T4 340/340；24,337 节点双向 0 差异；K6–K9 全捕获 | 已执行（本回合重跑，产物与已提交证据逐字节相同） |
-| 5 按缺口族扩展 | `second-impl-correspondence-suite-v1.md` §1 所列分文件 | 各分文件 `.json` | 21 个分套件（全池调用 680,863、节点 1,160,898、O-DEP 341,604、O-DECL 226,639、时长/限制 19,851、角色 65,199、身份 242,349、O-REG 38,353、O-TRIGGER 699、O-ACTION 418、`/effects` 38,453、表示库 13,224、总账 1,212,575、closed 状态、v8 原子 23,162 等）；账本 16 类行全部有对应套件：14 类节点 1,160,898 + `EffectRecord` 38,453 + `SourceRef` 13,224 = 1,212,575 | 已执行（本回合未重跑族套件，数字沿用已提交证据；账本行类划分本回合实测） |
+| 5 按缺口族扩展 | `second-impl-correspondence-suite-v1.md` §1 所列分文件 | 各分文件 `.json` | 21 个分套件（全池调用 680,863、节点 1,160,898、O-DEP 341,604、O-DECL 226,639、时长/限制 19,851、角色 65,199、身份 242,349、O-REG 38,353、O-TRIGGER 699、O-ACTION 418、`/effects` 38,453、表示库 13,224、总账 1,212,575、closed 状态、v8 原子 23,162 等）；账本 16 类行全部有对应套件：14 类节点 1,160,898 + `EffectRecord` 38,453 + `SourceRef` 13,224 = 1,212,575。本回合另扩角色族公共库 handler：1,890 proven / 2 参数型未判 / 0 failed（`second-impl-roles-library-handlers-v1.md`） | 已执行（本回合重跑角色族；其余族套件数字沿用已提交证据；账本行类划分本回合实测） |
 
 校准集判据（`T1`–`T4`，定义与出口见该文件 §2）：
 
@@ -65,7 +65,8 @@
 | 全池节点 1,160,898 逐行命中 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_nodes --out <run>` | 14 类节点、4,013,720 节点 | `summary.json` SHA `b0bbf086…`（与已提交证据相同）；matched 1,160,898/1,160,898 |
 | 各族内容核验计数 | 沿用 | 见 `second-impl-correspondence-suite-v1.md` §5 | 见各分文件 §复现 | 见各 `.json` |
 | 账本 16 类行划分 | **实测（本回合流式统计）+ 三份证据求和** | 见 §7 | `node_ledger.jsonl` 1,212,575 行 | 14 类节点 1,160,898 + `EffectRecord` 38,453 + `SourceRef` 13,224 = 1,212,575 |
-| 单测 131 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `131 passed` |
+| 角色族公共库 handler 1,890 proven / 2 unjudged | **实测（本回合重跑）** | `python -m slice_stage.correspondence_roles --out <run>` | 13,224 脚本 / 65,199 记录 | `summary.json` SHA `aef1eed3…`（双跑相同）；`content_failed` 0 |
+| 单测 135 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `135 passed` |
 
 ## 4 与账本/交付不一致之处（留证，未改规则凑相等）
 

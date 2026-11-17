@@ -4,10 +4,72 @@
 两类载荷：
 - `handler_function`：实参是函数引用；同名顶层函数可核 definition（名字/路径/摘要）与 params；
 - `value_expression`：实参是值；核 expr_kind、名字、parent_struct 指回本行 O-REPR-STRUCT。
-外部/本地/内联函数与字面量的语义未建模时如实未判。
+公共库函数按库源声明判（表声明 + 别名 + 函数签名）；其余外部/本地/内联与字面量如实未判。
 """
+import hashlib
 
 METHODS = {'SetCondition', 'SetTarget', 'SetOperation', 'SetCost', 'SetValue'}
+LIB_PATHS = ('script/utility.lua', 'script/procedure.lua', 'script/constant.lua')
+
+
+def library_index(archive):
+    """公共库源侧事实：表声明→路径、别名、顶层函数形参。"""
+    from second_impl import lua_parse_stmt
+    tables, aliases, files = {}, {}, {}
+    for path in LIB_PATHS:
+        try:
+            raw = archive.read(path)
+        except KeyError:
+            continue
+        body = lua_parse_stmt.parse(raw.decode('utf-8', errors='replace'))
+        functions = {stmt.get('name'): stmt.get('params') for stmt in body
+                     if stmt.get('kind') in ('function_def', 'local_function')}
+        for stmt in body:
+            if stmt.get('kind') != 'assign':
+                continue
+            targets = stmt.get('targets') or []
+            values = stmt.get('values') or []
+            for target, value in zip(targets, values):
+                if target.get('kind') != 'name':
+                    continue
+                if value.get('kind') == 'name':
+                    aliases.setdefault(target['name'], value['name'])
+                elif value.get('kind') == 'table':
+                    tables.setdefault(target['name'], path)
+        files[path] = {'sha': hashlib.sha256(raw).hexdigest(),
+                       'functions': functions}
+    return {'tables': tables, 'aliases': aliases, 'files': files}
+
+
+def _library_handler(text, payload, libraries, totals):
+    parts = text.split('.')
+    if len(parts) != 2 or not all(part.isidentifier() for part in parts):
+        return None
+    resolved = libraries['aliases'].get(parts[0], parts[0])
+    path = libraries['tables'].get(resolved)
+    if path is None or path not in libraries['files']:
+        return None
+    expected = f'{resolved}.{parts[1]}'
+    definition = payload.get('definition') or {}
+    if definition.get('function') != expected:
+        totals['C13_definition_name'] += 1
+        return 'failed'
+    if definition.get('path') != path:
+        totals['C13_definition_path'] += 1
+        return 'failed'
+    library = libraries['files'][path]
+    if definition.get('script_sha256') != library['sha']:
+        totals['C13_definition_sha'] += 1
+        return 'failed'
+    params = library['functions'].get(expected)
+    if params is None:
+        totals['handler_library_absent'] += 1
+        return 'unjudged'
+    if payload.get('params') != params:
+        totals['C13_params'] += 1
+        return 'failed'
+    totals['handler_library'] += 1
+    return 'proven'
 
 
 def _parent(call, payload, struct_key, totals):
@@ -24,10 +86,14 @@ def _parent(call, payload, struct_key, totals):
     return True
 
 
-def _handler(call, payload, functions, path, sha, totals):
+def _handler(call, payload, functions, path, sha, totals, libraries=None):
     text = call['args_texts'][0] if call.get('args_texts') else ''
     definition = payload.get('definition') or {}
     if text not in functions:
+        if libraries is not None:
+            state = _library_handler(text, payload, libraries, totals)
+            if state is not None:
+                return state
         totals['handler_external'] += 1
         return 'unjudged'
     totals['handler_same_script'] += 1
@@ -74,7 +140,8 @@ def _value(call, payload, struct_key, totals):
     return 'proven'
 
 
-def check_record(record, row, call, functions, path, sha, totals):
+def check_record(record, row, call, functions, path, sha, totals,
+                 libraries=None):
     reps = record.get('representations') or []
     if len(reps) != 1 or reps[0].get('kind') not in (
             'handler_function', 'value_expression'):
@@ -94,7 +161,8 @@ def check_record(record, row, call, functions, path, sha, totals):
     if len(entries) == 1:
         struct_key = entries[0].get('id')
     if kind == 'handler_function':
-        state = _handler(call, payload, functions, path, sha, totals)
+        state = _handler(call, payload, functions, path, sha, totals,
+                         libraries)
     else:
         state = _value(call, payload, struct_key, totals)
     totals['content_' + state] += 1

@@ -18,6 +18,7 @@
 | `second-impl-decl-content-pool-v1.md` | 全池 O-DECL-ATTR | 226,639 | 实参 0 冲突；`effect_binding` **228 冲突**（60 脚本） | `second-impl-decl-content-pool-v1.json` |
 | `second-impl-duration-limit-content-v1.md` | 全池 O-DURATION / O-LIMIT | 19,851 | 19,770 proven / 81 unjudged / 0 failed | `second-impl-duration-limit-content-v1.json` |
 | `second-impl-roles-content-v1.md` | 全池 O-CONDITION / TARGET / OPERATION / COST | 65,199 | 63,307 proven / 1,892 unjudged / 0 failed | `second-impl-roles-content-v1.json` |
+| `second-impl-roles-library-handlers-v1.md` | 角色族公共库 handler 扩展 | 1,890 | 1,890 proven；2 参数型未判；0 failed（合计 65,197 / 2） | `second-impl-roles-library-handlers-v1.json` |
 | `second-impl-identity-local-rules-v1.md` | 全池 O-IDENT 本地规则 | 242,349 | 241,519 proven；**239 链头冲突**（60 脚本） | `second-impl-identity-local-rules-v1.json` |
 | `second-impl-lifecycle-registration-v1.md` | 全池 O-REG 生命周期 | 38,353 唯一生命周期 | 38,266 proven / 87 unjudged / 0 failed；assembly 224,991 键全有效 | `second-impl-lifecycle-registration-v1.json` |
 | `second-impl-trigger-code-slot-v1.md` | 全池 O-TRIGGER 码槽 | 699 条记录 | code/effect_type 699/699 proven | `second-impl-trigger-code-slot-v1.json` |
@@ -64,7 +65,7 @@
 | `ledger_translated_atoms.py` / `ledger_status_consistency.py` | closed 状态 |
 | `atoms_content.py` | v8 原子内容 |
 
-单测：`python -m pytest script_model/docs/wire/tests/ -q`（131 项）。
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（135 项）。
 
 ## 3 本轮发现的真实缺陷（留证，未修）
 

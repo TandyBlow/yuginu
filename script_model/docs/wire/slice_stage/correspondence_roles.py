@@ -47,6 +47,7 @@ def run(zip_path, ledger_path, delivery_dir, out_dir, limit=None,
     from .correspondence_source import constant_names
     consts = constant_names(archive.read('script/constant.lua').decode(
         'utf-8', errors='replace'))
+    libraries = check.library_index(archive)
     totals = collections.Counter()
     samples = []
     state = {'path': None, 'rows': [], 'scripts': 0}
@@ -78,7 +79,8 @@ def run(zip_path, ledger_path, delivery_dir, out_dir, limit=None,
             before = sum(value for key, value in totals.items()
                          if key.startswith('C13_'))
             check.check_record(record, index.get(ptr) or {}, call,
-                               mapped['functions'], path, sha, totals)
+                               mapped['functions'], path, sha, totals,
+                               libraries)
             after = sum(value for key, value in totals.items()
                         if key.startswith('C13_'))
             if after != before and len(samples) < 50:
