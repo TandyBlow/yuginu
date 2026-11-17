@@ -49,7 +49,10 @@ def fn_ctx(path, ptr):
 # 形态不等于身份：`Group.CreateGroup()` 的返回值也能 `:Clone()`，`Unrelated.CreateEffect()`
 # 也叫 CreateEffect。所以这里只回答「长得像创建」，真正认领由
 # `closure_scope.proven_creation()` 沿源码绑定证明（见该函数说明）。
-CREATION_METHODS = ('CreateEffect', 'Clone')
+# `Effect.GlobalEffect()` 也是新建效果对象（公共库用它注册全局效果）。它不在冻结
+# 合同的方法表里，但冻结总账已经给这类语句分配了 `O-REG` 实例，所以记录侧必须能建；
+# 身份证明与 `CreateEffect` 同标准（接收者是未遮蔽的 `Effect`）。
+CREATION_METHODS = ('CreateEffect', 'GlobalEffect', 'Clone')
 
 
 def creation_form(value):

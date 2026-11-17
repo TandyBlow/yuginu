@@ -49,6 +49,28 @@ def _scan_block(stmts, prefix, var, limit=None):
     return found
 
 
+def _nested_writes(stmts, start, end, var):
+    """[start, end] 这些语句的**子块**里是否有对 var 的赋值。
+
+    `local e=Effect.CreateEffect(); if f then e=Group.CreateGroup() end;`
+    之后再 `e:Clone()`：这条 `if` 可能改了 e 的值，同块内的最近赋值就不足以
+    证明身份。命中即返回 True，由调用方记「证不出」。
+
+    上界是**使用语句之前**（`end = head - 1`），不能包含使用语句自己的子块：
+    `local g=Duel.SelectMatchingCard(...); if g:GetCount()>0 then g=g:Select(...) end`
+    里，条件求值时分支体还没执行，把它算成「可能已改」会白白丢掉一条可证的记录。
+    """
+    for index in range(start, min(end + 1, len(stmts))):
+        for _suffix, block in _blocks(stmts[index]):
+            for stmt, _ptr in walk(block.get('body') or [], ''):
+                if stmt.get('node') not in ('Assign', 'LocalAssign'):
+                    continue
+                for target in stmt.get('targets') or []:
+                    if isinstance(target, dict) and target.get('id') == var:
+                        return True
+    return False
+
+
 def _resolve(stmts, prefix, tokens, var):
     """沿 tokens 下降到使用点所在的块；内层块命中优先。"""
     head = int(tokens[0]) if tokens and tokens[0].isdigit() else None
@@ -66,7 +88,43 @@ def _resolve(stmts, prefix, tokens, var):
             break
     if inner is not None:
         return inner
-    return here[-1] if here else None
+    if not here:
+        return None
+    hit_index = here[-1][0]
+    if head is not None and _nested_writes(stmts, hit_index + 1,
+                                           head - 1, var):
+        return None
+    return here[-1]
+
+
+def block_prefix(ptr):
+    """语句/表达式指针 → 它所在的**块**前缀（Lua 词法块嵌套的指针写法）。
+
+    `/functions/f/body/body/3/branches/0/body/body/1/values/0`
+    → `/functions/f/body/body/3/branches/0/body/body`
+    """
+    tokens = [token for token in (ptr or '').split('/') if token]
+    cut = 0
+    for index, token in enumerate(tokens):
+        if token == 'branches' and index + 3 < len(tokens)                 and tokens[index + 1].isdigit()                 and tokens[index + 2] == 'body' and tokens[index + 3] == 'body':
+            cut = index + 4
+        elif token in ('body', 'orelse') and index + 1 < len(tokens)                 and tokens[index + 1] == 'body' and (index == 0 or
+                                                     tokens[index - 1] != 'branches'):
+            cut = index + 2
+    return '/' + '/'.join(tokens[:cut]) if cut else None
+
+
+def visible_at(creation_ptr, use_ptr):
+    """创建点在使用点上是否**词法可见**（同块，或在它的祖先块里）。
+
+    V2 指针的层级就是 Lua 的词法块嵌套：创建点的块前缀必须是使用点指针的前缀。
+    同层兄弟块（`if` 的另一分支、循环体之外）不算可见——按行号取「最近创建」
+    会把别的分支里的 `local e1=Effect.CreateEffect()` 借给本分支的 `e1:SetCode(...)`。
+    """
+    block = block_prefix(creation_ptr)
+    if not block or not use_ptr:
+        return False
+    return use_ptr == block or use_ptr.startswith(block + '/')
 
 
 def assignment(path, use_ptr, var):
@@ -152,7 +210,8 @@ def proven_creation(path, use_ptr, value, var=None, depth=0):
             return False
         if _namespace_shadowed(path, use_ptr):
             return False
-        if (callee.get('name') or '').split('.')[-1] == 'CreateEffect':
+        if (callee.get('name') or '').split('.')[-1] in ('CreateEffect',
+                                                         'GlobalEffect'):
             return True
         args = value.get('args') or [{}]
         if args[0].get('node') != 'Name':

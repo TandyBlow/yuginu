@@ -67,7 +67,7 @@ def effect_type_of(row, index, var):
         callee = other.get('callee') or {}
         if callee.get('receiver_lexical') != var                 or callee.get('method') != 'SetType':
             continue
-        if not decl._same_binding(row, other, path, row['function'], var, spans):
+        if not decl._same_binding(row, other, spans):
             continue
         node = closure_v2.try_node(path, ptr) or {}
         consts = []

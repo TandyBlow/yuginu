@@ -142,6 +142,41 @@ class ShadowedEffectNamespaceTests(unittest.TestCase):
         self.assertEqual(row['reason'], 'creation_receiver_unproven')
 
 
+class GlobalEffectTests(unittest.TestCase):
+    """`Effect.GlobalEffect()`：公共库用它创建全局效果，同样是效果对象。"""
+
+    src = '''local s={}
+function s.f()
+	local e=Effect.GlobalEffect()
+	e:SetType(EFFECT_TYPE_FIELD)
+end
+return s
+'''
+
+    @classmethod
+    def setUpClass(cls):
+        cls.stmts = ra._statements(cls.src)
+        cls.tops = ra.records_repr.mine_top_statements(cls.src)
+        cls.fns = ra._functions(cls.src)
+
+    def test_global_effect_is_proven(self):
+        record = ident('/functions/s.f/body/body/1/expr', chain_for(0, 1))
+        row = ra.check_ident('script/audit.lua', record, self.stmts,
+                             self.tops, self.fns)
+        self.assertEqual(row['status'], 'agrees')
+        self.assertEqual(row['local_name'], 'e')
+
+    def test_unrelated_global_effect_is_not_proven(self):
+        src = self.src.replace('Effect.GlobalEffect()',
+                               'Unrelated.GlobalEffect()')
+        stmts = ra._statements(src)
+        tops = ra.records_repr.mine_top_statements(src)
+        fns = ra._functions(src)
+        record = ident('/functions/s.f/body/body/1/expr', chain_for(0, 1))
+        row = ra.check_ident('script/audit.lua', record, stmts, tops, fns)
+        self.assertEqual(row['status'], 'recv_kind_differs')
+
+
 class ProvenCloneTests(unittest.TestCase):
     """真正的效果克隆必须继续被证明（正控制，防过度收紧）。"""
 
@@ -175,6 +210,94 @@ class ProvenCloneTests(unittest.TestCase):
                              self.tops, self.fns)
         self.assertEqual(row['status'], 'agrees')
         self.assertEqual(row['local_name'], 'e3')
+
+
+class FlowAndScopeGateTests(unittest.TestCase):
+    """审计 20261116-2320 的反例：直线、同作用域的绑定才允许证明身份。"""
+
+    conditional = chr(10).join([
+        'local s={}',
+        'function s.f()',
+        '\tlocal e=Group.CreateGroup()',
+        '\tif flag then',
+        '\t\te=Effect.CreateEffect()',
+        '\tend',
+        '\tlocal h=e:Clone()',
+        '\th:GetType()',
+        'end',
+        'return s'])
+
+    out_of_scope = chr(10).join([
+        'local s={}',
+        'function s.f()',
+        '\tif flag then',
+        '\t\tlocal e=Effect.CreateEffect()',
+        '\tend',
+        '\tlocal h=e:Clone()',
+        '\th:GetType()',
+        'end',
+        'return s'])
+
+    after_use = chr(10).join([
+        'local s={}',
+        'function s.f()',
+        '\tlocal e=Effect.CreateEffect()',
+        '\tlocal h=e:Clone()',
+        '\te=Group.CreateGroup()',
+        '\th:GetType()',
+        'end',
+        'return s'])
+
+    straight_reassign = chr(10).join([
+        'local s={}',
+        'function s.f()',
+        '\tlocal e=Group.CreateGroup()',
+        '\te=Effect.CreateEffect()',
+        '\tlocal h=e:Clone()',
+        '\th:GetType()',
+        'end',
+        'return s'])
+
+    loop_write = chr(10).join([
+        'local s={}',
+        'function s.f()',
+        '\tlocal e=Effect.CreateEffect()',
+        '\twhile flag do',
+        '\t\te=Group.CreateGroup()',
+        '\tend',
+        '\tlocal h=e:Clone()',
+        'end',
+        'return s'])
+
+    def _verdict(self, src, receiver_line):
+        fn = ra._functions(src)['s.f']
+        node = {'kind': 'invoke', 'method': 'Clone',
+                'obj': {'kind': 'name', 'name': 'e', 'line': receiver_line}}
+        return ra._is_effect_rhs(node, fn, receiver_line), fn
+
+    def test_conditional_reassignment_is_unjudged(self):
+        verdict, fn = self._verdict(self.conditional, 6)
+        self.assertIsNone(verdict)
+        self.assertIsNone(ra.records_scope.binding(fn, 'e', 6))
+
+    def test_out_of_scope_local_is_unjudged(self):
+        verdict, fn = self._verdict(self.out_of_scope, 5)
+        self.assertIsNone(verdict)
+        self.assertIsNone(ra.records_scope.binding(fn, 'e', 5))
+
+    def test_loop_reassignment_is_unjudged(self):
+        verdict, fn = self._verdict(self.loop_write, 6)
+        self.assertIsNone(verdict)
+
+    def test_reassignment_after_use_keeps_proof(self):
+        verdict, fn = self._verdict(self.after_use, 4)
+        self.assertTrue(verdict)
+        self.assertEqual(ra.records_scope.binding(fn, 'e', 4)[0], 3)
+
+    def test_straight_line_reassignment_keeps_proof(self):
+        verdict, fn = self._verdict(self.straight_reassign, 5)
+        self.assertTrue(verdict)
+        self.assertEqual(ra.records_scope.binding(fn, 'e', 5)[0], 4)
 
 
 if __name__ == '__main__':

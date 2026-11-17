@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """closure_declarations — 声明槽/码册/限制/时长/handler/值表达式记录。"""
+from . import closure_scope
 from . import closure_v2
 
 CODE_CLASSES = None  # bound by run
@@ -76,13 +77,17 @@ def _span(row):
 
 
 def _binding_spans(path, fn, var, rows):
-    """该函数里 var ← Effect.CreateEffect(...) 的绑定行（同一名字可被复用）。"""
+    """该函数里 var ← Effect.CreateEffect(...) 的绑定 → [(行, 指针)]（按行排序）。
+
+    同一名字可被复用，所以要保留全部绑定；**是不是同一次绑定**由 `_binding_at`
+    在使用点各自算「最近且词法可见」的那个创建点来决定（见 `_same_binding`）。
+    """
     spans = []
     for (row_path, ptr), other in rows.items():
         if row_path != path or other.get('function') != fn:
             continue
         method = (other.get('callee') or {}).get('method')
-        if method not in ('CreateEffect', 'Clone')                 or not ptr.endswith('/values/0'):
+        if method not in ('CreateEffect', 'Clone') or not ptr.endswith('/values/0'):
             continue
         stmt = closure_v2.try_node(path, ptr[:-len('/values/0')])
         if not isinstance(stmt, dict):
@@ -90,20 +95,29 @@ def _binding_spans(path, fn, var, rows):
         names = stmt.get('names') or [
             target.get('id') or target.get('name')
             for target in (stmt.get('targets') or []) if isinstance(target, dict)]
-        if var in names:
-            spans.append(_span(other))
-    return sorted(span for span in spans if span)
+        if var in names and _span(other):
+            spans.append((_span(other), ptr))
+    return sorted(spans)
 
 
-def _nearest_binding(spans, span):
-    found = [bound for bound in spans if bound <= span]
-    return found[-1] if found else None
+def _binding_at(spans, use_ptr, span):
+    """使用点上 `var` 的最近绑定 → 创建点指针（要求词法可见），否则 None。
+
+    只按行号取最近创建会把 `if` 另一个分支里的 `local e1=Effect.CreateEffect()`
+    借给本分支的 `e1:SetCode(...)`：可见性由指针的块嵌套判断。
+    """
+    found = [(bound, ptr) for bound, ptr in spans
+             if bound <= span and closure_scope.visible_at(ptr, use_ptr)]
+    return found[-1][1] if found else None
 
 
-def _same_binding(row, other, path, fn, var, spans):
-    if _span(other) == 0:
+def _same_binding(row, other, spans):
+    """两个使用点是否处在**同一次** var 绑定下（各自最近且可见的创建点相同）。"""
+    if _span(other) == 0 or _span(row) == 0:
         return False
-    return _nearest_binding(spans, _span(other))         == _nearest_binding(spans, _span(row))
+    here = _binding_at(spans, row['ptr'], _span(row))
+    there = _binding_at(spans, other['ptr'], _span(other))
+    return here is not None and here == there
 
 
 def _const_chain(node, out):
@@ -134,7 +148,7 @@ def code_slot(row, node, rows, rules, versions):
                                          'SetTargetRange', 'SetProperty'):
             continue
         # 同名局部变量可被复用：只认最近一次 CreateEffect 之后的属性行
-        if not _same_binding(row, other, path, row['function'], var, spans):
+        if not _same_binding(row, other, spans):
             continue
         other_node = closure_v2.try_node(path, ptr)
         consts = []
