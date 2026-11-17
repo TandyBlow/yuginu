@@ -27,6 +27,7 @@
 | `second-impl-payload-keys-v1.md` | 全池 payload 必填键存在性 | 2,237,095 representation | 必填键缺失 0；13 种载荷类型全部可解析；`(opt)` 正确放宽 | `second-impl-payload-keys-v1.json` |
 | `second-impl-delivery-targets-v1.md` | deps 目标 / `target_refs` / 版本值 | 1,957,892 deps；64,181 refs | 失败全 0；版本值匹配合同；roster SHA 仅核格式 | `second-impl-delivery-targets-v1.json` |
 | `target-refs-key-space-v1.md` | `target_refs.key` 键空间核对 | 64,181 refs | 100% 函数根键；ptr 全等于键指针；0 命中账本实例键；目标函数 59,514 全存在、SHA 一致；待裁定 | `target-refs-key-space-v1.json`、`target-refs-targets-v1.json` |
+| `second-impl-identity-objects-v1.md` | representation `identity` 对象 | 2,237,095 | 键集/路径/SHA/函数全过；失败 0 | `second-impl-identity-objects-v1.json` |
 | `second-impl-identity-local-rules-v1.md` | 全池 O-IDENT 本地规则 | 242,349 | 241,519 proven；**239 链头冲突**（60 脚本） | `second-impl-identity-local-rules-v1.json` |
 | `second-impl-lifecycle-registration-v1.md` | 全池 O-REG 生命周期 | 38,353 唯一生命周期 | 38,266 proven / 87 unjudged / 0 failed；assembly 224,991 键全有效 | `second-impl-lifecycle-registration-v1.json` |
 | `second-impl-trigger-code-slot-v1.md` | 全池 O-TRIGGER 码槽 | 699 条记录 | code/effect_type 699/699 proven | `second-impl-trigger-code-slot-v1.json` |
@@ -77,8 +78,9 @@
 | `delivery_target_audit.py` | deps 目标 / `target_refs` / 版本值审计（只读） |
 | `target_refs_existence.py` | `target_refs.key` 形态与存在性核对（只读） |
 | `target_refs_targets.py` | `target_refs` 目标函数与脚本 SHA 核对（只读） |
+| `identity_object_audit.py` | representation `identity` 对象审计（只读） |
 
-单测：`python -m pytest script_model/docs/wire/tests/ -q`（161 项）。
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（163 项）。
 
 ## 3 本轮发现的真实缺陷（留证，未修）
 
