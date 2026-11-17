@@ -1,0 +1,29 @@
+{
+ "inputs": {
+  "delivery": "script_model/_out/pool_delivery_full9",
+  "contract": "script_model/docs/wire/closure_contract/primitive_contract.json",
+  "contract_dir": "script_model/docs/wire/closure_contract",
+  "records_sha256": "8e61ea2ba9aed10a036ea9884220f0cf2acb2f501d0dc2e93517094697c10b6f",
+  "expected_versions": {
+   "criteria": "criteria-v4",
+   "primitives": "primitives-v2",
+   "fields": "fields-v3"
+  },
+  "primitive_ids": 40,
+  "domains": [
+   "Auxiliary.AddCodeList",
+   "Auxiliary.EnableChangeCode",
+   "Auxiliary.TRUE",
+   "bit.band"
+  ]
+ },
+ "totals": {
+  "dep_function_domain": 2200,
+  "dep_instance": 1955692,
+  "deps": 1957892,
+  "records": 2237095,
+  "records_with_refs": 64181,
+  "target_refs": 64181
+ },
+ "samples": []
+}

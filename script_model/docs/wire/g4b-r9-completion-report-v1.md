@@ -70,7 +70,8 @@
 | O-DECL 链式收尾调用 4 条纳入 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_decl --out <run>` | 226,643 记录 | `arg_proven` 226,643；`binding_null` 31,555；`shape_out` 0；SHA `53883db2…`（双跑相同） |
 | O-DEP 终点表扩展 128 条 | **实测（本回合重跑）** | `python -m slice_stage.correspondence_dep --out <run>` | 396,736 终点调用 | `checked` 341,732，全 proven；表外 734→606；SHA `8afb3560…`（双跑相同） |
 | payload 必填键缺失 | **实测（本回合重跑）** | `python -m slice_stage.payload_key_audit --out <run>` | 2,237,095 representation | 缺失 **0**；SHA `6959c182…`（双跑相同） |
-| 单测 151 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `151 passed` |
+| deps 目标 / `target_refs` / 版本值 | **实测（本回合重跑）** | `python -m slice_stage.delivery_target_audit --out <run>` | 1,957,892 deps；64,181 refs | 失败全 0；SHA `fd302c9e…`（双跑相同） |
+| 单测 155 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `155 passed` |
 
 ## 4 与账本/交付不一致之处（留证，未改规则凑相等）
 
