@@ -41,6 +41,11 @@ PENDING_RULINGS = {
     'other_obligation_same_ptr': '兄弟义务覆盖是否算完成（Q6/Q11）',
 }
 
+# 只有结构原子（struct_slot：node_kind/child_keys/op/literal/const_ref/name）覆盖的实例：
+# 冻结合同没有能表达「调用了哪个终点、实参是什么」的载荷类型（Q-CONTRACT-DOMAIN）
+STRUCTURE_ONLY_NOTE = ('仅有结构原子覆盖（struct_slot 不含终点与实参），'
+                       '合同无对应载荷类型，待裁定 Q-CONTRACT-DOMAIN')
+
 # 覆盖里这些 kind 已有归属：创建→O-REG 生命周期，注册→O-REG，装配→O-DECL-ATTR，
 # 提示（hint）归属待裁定。它们出现在 O-DEP 的未记录里不是漏项。
 COVERED_KINDS = ('creation', 'registration', 'assembly', 'engine_assembly')
@@ -76,6 +81,8 @@ def instance_counts(instances_path):
         out[path][row['verdict']] += 1
         if row['verdict'] == 'no_record' and row.get('reason'):
             reasons[path][row['reason']] += 1
+        if row['verdict'] == 'record_same_ptr' and                 tuple(row.get('other_obligations') or ()) == ('O-REPR-STRUCT',):
+            out[path]['structure_only'] += 1
     return out, reasons
 
 
@@ -138,6 +145,10 @@ def judge(path, verification, instances, reasons, gaps, pending=None):
                             if reason in PENDING_RULINGS},
                 'note': {reason: PENDING_RULINGS[reason]
                          for reason in sorted(reasons) if reason in PENDING_RULINGS}})
+    structure_only = instances.get('structure_only') or 0
+    if structure_only:
+        pending_rulings.append({'count': structure_only,
+                                'note': STRUCTURE_ONLY_NOTE})
     for item in pending or []:
         pending_rulings.append({'count': item['covered_or_pending'],
                                 'obligation': item['obligation'],

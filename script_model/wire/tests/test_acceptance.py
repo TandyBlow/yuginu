@@ -64,6 +64,19 @@ class JudgeTests(unittest.TestCase):
         self.assertEqual(len(record['pending_rulings']), 1)
         self.assertIn('O-FIDELITY', json.dumps(record['pending_rulings']))
 
+    def test_structure_only_instances_are_a_pending_ruling(self):
+        """只有结构原子覆盖的实例：不算缺陷，但必须作为待裁定项出现。"""
+        record = acceptance.judge(
+            'script/a.lua', verification('script/a.lua'),
+            {'record_exact': 4, 'record_same_ptr': 3, 'structure_only': 2},
+            {}, [])
+        self.assertEqual(record['verdict'], 'accepted_clean')
+        notes = [item.get('note') for item in record['pending_rulings']]
+        self.assertTrue(any('Q-CONTRACT-DOMAIN' in str(note) for note in notes))
+        counts = [item['count'] for item in record['pending_rulings']
+                  if 'Q-CONTRACT-DOMAIN' in str(item.get('note'))]
+        self.assertEqual(counts, [2])
+
     def test_creation_and_hint_sites_are_not_gaps(self):
         """创建/注册/装配位点已有对应义务记录，hint 待裁定 → 都不算真实缺口。"""
         coverage = {'by_obligation': {'O-DEP': {

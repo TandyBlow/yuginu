@@ -108,3 +108,47 @@ local e0=aux.AddThisCardInGraveAlreadyCheck(c)   -- 卡脚本里的一行
 
 我按「不擅自决定」处理：现在如实记为 `no_record` + `reason=script_level_no_instance_record`。
 
+## 9. 第六个待裁定：合同外的引擎/卡方法没有可表示的载荷类型
+
+### 9.1 实测（交付 `pool_delivery_full9` × 冻结账本 2,647,430 个实例）
+
+| 事实 | 数字 |
+| --- | --- |
+| 只有结构原子覆盖的实例 | **275,190**（占 10.4%），涉及 **12,905** 张卡 |
+| 其中调用终点**不在冻结合同** | **275,159**，共 **1,027** 个不同方法 |
+| 其中终点**在合同**里（却仍只有结构原子） | 31（29 条 `engine_factory`、2 条 `engine_register`，即 §5/§7 那批证不出身份的效果） |
+
+最常见的 6 个方法（实例数）：`IsRelateToEffect` 17,958、`IsFaceup` 14,172、
+`IsSetCard` 12,120、`IsType` 11,492、`GetLocationCount` 8,543、`IsCanBeSpecialSummoned` 7,254。
+
+### 9.2 为什么现在表达不了
+
+冻结合同把两类载荷锁死了：
+
+- `struct_slot` 的字段是 `{node_kind, child_keys, op, literal, const_ref, name}` —— 一条
+  `c:IsFaceup()` 的原子只留下「node_kind=Call，子键是 callee/args」，**没有终点名、没有实参、
+  没有接收者**；
+- `dep_record` 的 `target` 必须是 `{ref_kind: primitive|function_domain, primitive_id|domain_id}`，
+  而 `domain_id` 只能取码册里的项；码册里 `lib_domain_functions` 只有 4 个
+  （`Auxiliary.AddCodeList`、`Auxiliary.EnableChangeCode`、`Auxiliary.TRUE`、`bit.band`）。
+
+所以这 1,027 个方法既进不了 `struct_slot`（字段不够），也进不了 `dep_record`（码册没有）。
+这不是实现偷懒，是**合同没有这个词汇**；而合同是冻结的，我不能自己加。
+
+### 9.3 三个方案
+
+| 方案 | 具体动作 | 直接后果 | 代价 |
+| --- | --- | --- | --- |
+| **A. 扩展合同词汇** | 新增载荷类型 `domain_call_slot`：`{endpoint, call_ptr, receiver{kind,ptr}, args[{slot,value_kind,literal,ptr}], order}`；并为引擎/卡方法建立码册条目（可先按「引擎方法」一类登记，`kind` 标 `engine_read`/`engine_action`） | 275,159 个实例有可核验的原子表示；独立实现可逐条比对终点名与实参 | 需要你签署合同修订；验收口径、独立核验器、逐脚本查看件都要相应更新 |
+| **B. `dep_record` 放宽 `domain_id`** | 允许 `ref_kind: function_domain` 且 `domain_id` = 方法名（不必在码册） | 不加新载荷类型，但破了合同现有拒收规则「deps 目标不在 roster/合同却记 closed」 | 需要修订冻结的拒收规则，等于改合同；且 `domain_id` 与码册混用，后续难分辨 |
+| **C. 认「不可表示」** | 不改合同；验收口径写明「合同外方法的调用语义不要求逐实例原子表示，只保留结构原子」 | 完成条件变成「不存在**可表示**的未完成语义」 | 与总目标「完整」的字面要求冲突：这些调用是效果语义的主要部分（条件、选卡、查询都在这里） |
+
+我的判断：只有 A 与总目标「完整、忠实」相容；B 是 A 的弱化版但会破坏码册的可追溯性；
+C 会把这 10.4% 的语义永久排除在验收之外。等你签署。
+
+### 9.4 我按 C 的现状执行的部分
+
+未改合同、未发明字段；这 275,190 个实例在逐实例账本里记 `record_same_ptr`（
+`other_obligations=['O-REPR-STRUCT']`），在逐脚本验收判定里作为**待裁定项**列出
+（`Q-CONTRACT-DOMAIN`），既不算缺陷也不算通过。
+

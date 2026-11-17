@@ -174,7 +174,8 @@ def run(ledger_path, delivery_dir, out_dir, limit=None, heartbeat=20000,
                     'obligation': obligation, 'status': instance.get('status'),
                     'verdict': verdict['class'], 'reason': verdict['reason'],
                     'primary_class': family,
-                    'gap_id': instance.get('gap_id')},
+                    'gap_id': instance.get('gap_id'),
+                    'other_obligations': verdict.get('other_obligations')},
                     ensure_ascii=False, sort_keys=True) + '\n')
                 processed += 1
                 if heartbeat and processed % heartbeat == 0:
