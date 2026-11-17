@@ -72,7 +72,8 @@
 | payload 必填键缺失 | **实测（本回合重跑）** | `python -m slice_stage.payload_key_audit --out <run>` | 2,237,095 representation | 缺失 **0**；SHA `6959c182…`（双跑相同） |
 | deps 目标 / `target_refs` / 版本值 | **实测（本回合重跑）** | `python -m slice_stage.delivery_target_audit --out <run>` | 1,957,892 deps；64,181 refs | 失败全 0；SHA `fd302c9e…`（双跑相同） |
 | `target_refs.key` 存在性 | **实测（本回合重跑）** | `python -m slice_stage.target_refs_existence --out <run>` | 64,181 refs / 59,514 去重键 | 函数根键 64,181；命中账本实例键 0；SHA `cbcdcf12…`（双跑相同） |
-| 单测 158 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `158 passed` |
+| `target_refs` 目标函数 | **实测（本回合重跑）** | `python -m slice_stage.target_refs_targets --out <run>` | 59,514 去重目标 | 全部存在、SHA 一致；SHA `30e7c2f4…`（双跑相同） |
+| 单测 161 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `161 passed` |
 
 ## 4 与账本/交付不一致之处（留证，未改规则凑相等）
 
@@ -83,7 +84,7 @@
 | `identity_proof.chain[0]` 同类冲突 | 239 条（60 脚本） | 同上；两族交叉确认 |
 | 含减法的 `mask_members` 只列减后项 | 67 条 | 语义未定义，如实未判 |
 | `O-DEP` 映射表外记录 | 606 条（`IsAbleToGrave` 冒号/点号 604＋`Stringid` 2） | 单列，不判；见 `second-impl-dep-lua-std-v1.md` |
-| `target_refs.key` 键空间 | 64,181 引用 | 全部为函数根键，0 命中账本实例键；待裁定，见 `target-refs-key-space-v1.md` |
+| `target_refs.key` 键空间 | 64,181 引用 | 全部为函数根键，0 命中账本实例键；目标函数 59,514 全存在、SHA 一致；键空间待裁定，见 `target-refs-key-space-v1.md` |
 
 ## 5 未判与阻塞（不得由本报告代选）
 
