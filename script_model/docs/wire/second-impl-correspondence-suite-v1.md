@@ -20,6 +20,7 @@
 | `second-impl-roles-content-v1.md` | 全池 O-CONDITION / TARGET / OPERATION / COST | 65,199 | 63,307 proven / 1,892 unjudged / 0 failed | `second-impl-roles-content-v1.json` |
 | `second-impl-roles-library-handlers-v1.md` | 角色族公共库 handler 扩展 | 1,890 | 1,890 proven；2 参数型未判；0 failed（合计 65,197 / 2） | `second-impl-roles-library-handlers-v1.json` |
 | `second-impl-literal-args-v1.md` | O-DEP / O-DECL 字符串与 `nil` 字面量实参 | 25,156 槽 | 25,156 全部 proven；0 冲突 | `second-impl-literal-args-v1-dep.json`、`second-impl-literal-args-v1-decl.json` |
+| `contract-domain-reconciliation-v1.md` | 合同外方法 1,027 / 167 口径对账 | 275,159 实例 / 167 方法 | 1,027=1,026 具名+`None`；A 复现 167/4,981；交集 160；7 个 `bit.*` 有身份记录；不代选 | `contract-domain-reconciliation-v1.json` |
 | `second-impl-identity-local-rules-v1.md` | 全池 O-IDENT 本地规则 | 242,349 | 241,519 proven；**239 链头冲突**（60 脚本） | `second-impl-identity-local-rules-v1.json` |
 | `second-impl-lifecycle-registration-v1.md` | 全池 O-REG 生命周期 | 38,353 唯一生命周期 | 38,266 proven / 87 unjudged / 0 failed；assembly 224,991 键全有效 | `second-impl-lifecycle-registration-v1.json` |
 | `second-impl-trigger-code-slot-v1.md` | 全池 O-TRIGGER 码槽 | 699 条记录 | code/effect_type 699/699 proven | `second-impl-trigger-code-slot-v1.json` |
@@ -65,8 +66,9 @@
 | `ledger_integrity.py` | 总账 + backlog 一致性 |
 | `ledger_translated_atoms.py` / `ledger_status_consistency.py` | closed 状态 |
 | `atoms_content.py` | v8 原子内容 |
+| `contract_domain_reconcile.py` | 合同外方法 1,027 / 167 口径对账（只读） |
 
-单测：`python -m pytest script_model/docs/wire/tests/ -q`（141 项）。
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（144 项）。
 
 ## 3 本轮发现的真实缺陷（留证，未修）
 

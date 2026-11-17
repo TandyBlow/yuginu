@@ -1,0 +1,420 @@
+{
+ "inputs": {
+  "instances": ".git/pi-semantic-goal/runs/instance_ledger_full4b/instances.jsonl",
+  "zip": "D:/software/MDPro3/Data/script.zip",
+  "contract": "script_model/docs/wire/closure_contract/primitive_contract.json",
+  "contract_gap": "script_model/docs/wire/contract-gap-v1.json"
+ },
+ "definitions": {
+  "structure_only": "instances.jsonl verdict==record_same_ptr and other_obligations==['O-REPR-STRUCT']",
+  "aux_receiver": "call receiver in (aux, Auxiliary, bit); card scripts only (three libraries excluded)",
+  "contract_method_set": "method_of(sig) over four primitive sections"
+ },
+ "totals": {
+  "contract_methods": 40,
+  "only_aux_explained": {
+   "bnot": {
+    "call_ptrs": 3,
+    "ptrs_with_identity_record": 3,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      3
+     ]
+    ]
+   },
+   "bor": {
+    "call_ptrs": 88,
+    "ptrs_with_identity_record": 88,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      88
+     ]
+    ]
+   },
+   "bxor": {
+    "call_ptrs": 10,
+    "ptrs_with_identity_record": 10,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      10
+     ]
+    ]
+   },
+   "extract": {
+    "call_ptrs": 36,
+    "ptrs_with_identity_record": 36,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      36
+     ]
+    ]
+   },
+   "lshift": {
+    "call_ptrs": 7,
+    "ptrs_with_identity_record": 7,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      7
+     ]
+    ]
+   },
+   "replace": {
+    "call_ptrs": 24,
+    "ptrs_with_identity_record": 24,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      24
+     ]
+    ]
+   },
+   "rshift": {
+    "call_ptrs": 8,
+    "ptrs_with_identity_record": 8,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      8
+     ]
+    ]
+   }
+  },
+  "scripts": 12905,
+  "structure_only_instances": 275190
+ },
+ "structure_only": {
+  "entries": 1027,
+  "named": 1026,
+  "none_pseudo": 536,
+  "instances": 275159,
+  "cards": 12905,
+  "top": [
+   [
+    "IsRelateToEffect",
+    17958
+   ],
+   [
+    "IsFaceup",
+    14172
+   ],
+   [
+    "IsSetCard",
+    12120
+   ],
+   [
+    "IsType",
+    11492
+   ],
+   [
+    "GetLocationCount",
+    8543
+   ],
+   [
+    "IsCanBeSpecialSummoned",
+    7254
+   ],
+   [
+    "SelectTarget",
+    5804
+   ],
+   [
+    "IsExistingTarget",
+    5672
+   ],
+   [
+    "GetMatchingGroup",
+    5462
+   ],
+   [
+    "IsCode",
+    5270
+   ]
+  ]
+ },
+ "aux_receiver": {
+  "methods": 167,
+  "cards": 4981,
+  "instances": 9037,
+  "matches_contract_gap": true,
+  "contract_gap_methods": 167,
+  "contract_gap_cards": 4981
+ },
+ "overlap": {
+  "both": 160,
+  "only_aux": [
+   "bnot",
+   "bor",
+   "bxor",
+   "extract",
+   "lshift",
+   "replace",
+   "rshift"
+  ],
+  "only_structure_named": 866,
+  "only_aux_explained": {
+   "bnot": {
+    "call_ptrs": 3,
+    "ptrs_with_identity_record": 3,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      3
+     ]
+    ]
+   },
+   "bor": {
+    "call_ptrs": 88,
+    "ptrs_with_identity_record": 88,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      88
+     ]
+    ]
+   },
+   "bxor": {
+    "call_ptrs": 10,
+    "ptrs_with_identity_record": 10,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      10
+     ]
+    ]
+   },
+   "extract": {
+    "call_ptrs": 36,
+    "ptrs_with_identity_record": 36,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      36
+     ]
+    ]
+   },
+   "lshift": {
+    "call_ptrs": 7,
+    "ptrs_with_identity_record": 7,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      7
+     ]
+    ]
+   },
+   "replace": {
+    "call_ptrs": 24,
+    "ptrs_with_identity_record": 24,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      24
+     ]
+    ]
+   },
+   "rshift": {
+    "call_ptrs": 8,
+    "ptrs_with_identity_record": 8,
+    "top_obligation_sets": [
+     [
+      [
+       [
+        "O-DEP",
+        "record_same_ptr"
+       ],
+       [
+        "O-IDENT",
+        "record_exact"
+       ],
+       [
+        "O-REPR-STRUCT",
+        "record_exact"
+       ]
+      ],
+      8
+     ]
+    ]
+   }
+  }
+ },
+ "all_call_context": {
+  "source": "second-impl-endpoints-v1.md (35-entry contract)",
+  "out_of_contract_names": 4862,
+  "out_of_contract_sites": 388070,
+  "note": "different denominator (all calls, not only record_same_ptr)"
+ }
+}
