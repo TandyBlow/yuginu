@@ -61,3 +61,50 @@ SetOperation` 的回调第一个参数是效果对象（`e`），`Card.IsXxx` �
 「这个值来自函数参数」是来源断言，源码的参数表和局部绑定就能核，已按此判定
 （参数直接使用 → 一致；`local p=tp` 再使用 → 一致，注 `local_alias_of_parameter`；
 绑定到字面量却声称 Param → 不一致）。所以本裁定只影响 88,427 条**种类断言**。
+
+## 7. 第四个待裁定：公共库返回的效果对象（`aux.AddXxx`）
+
+### 7.1 现象
+
+逐实例账本（`instance-ledger-v1.md` §5）里 `O-REG` 剩余 153 条，其中 **76 条**是这种写法：
+
+```lua
+local e0=aux.AddThisCardInGraveAlreadyCheck(c)   -- 卡脚本里的一行
+```
+
+`aux.AddThisCardInGraveAlreadyCheck` 在 `script/utility.lua` 里定义，它内部
+`local e1=Effect.CreateEffect(c)`、配好属性、`c:RegisterEffect(e1)`，然后 `return e1`
+（有些这种助手在某些分支 `return` 空值）。
+
+冻结总账把这些卡的这个效果记成一条 `O-REG`，`source_candidates` 指向**卡脚本里那次调用**。
+现行身份规则要求「创建点必须由源码绑定证明是效果对象」，跨函数返回值一律不认领，
+所以这 76 条没有记录 —— 这是**规则边界**，不是漏项。
+
+### 7.2 三个可选方案（请择一签署）
+
+| 方案 | 具体动作 | 直接后果 | 代价 |
+| --- | --- | --- | --- |
+| **A. 认领库内创建点** | 证明「helper 的每个 `return` 都返回同一个局部，且该局部由 `Effect.CreateEffect` 绑定」后，记录写 `creation.call_ptr = 卡内调用点`，另加 `origin: library_return` 与 `lib_creation_ptr`（指向 `script/utility.lua` 内创建点） | 76 条 `O-REG` 有记录；记录显式表达「效果对象由公共库创建并返回」 | 需要新字段（`origin`/`lib_creation_ptr`），属合同字段扩展 → 要你批；证明器要能分辨 `return false` 分支 |
+| **B. 维持不认领** | 不改 | 这 76 条永久记缺口；验收口径写「公共库返回效果不在认领范围」 | 全池完成率里这 76 条不能算通过 |
+| **C. 只记依赖** | 记录一条 `O-DEP`（卡 → `Auxiliary.AddXxx`），`O-REG` 仍算缺口 | 依赖关系被表达，注册语义仍缺 | 需要裁定「`O-REG` 缺口与 `O-DEP` 记录并存」是否可接受 |
+
+### 7.3 我按 B 执行的部分
+
+未改冻结总账、未改合同；这 76 条在逐实例账本里如实记 `no_record`
+（`reason=effect_key_without_records`，归因表见 `instance-ledger-v1.md` §5）。
+
+## 8. 第五个待裁定：`O-FIDELITY` 的逐实例记录形态
+
+逐实例账本里有 **13,224 条** `O-FIDELITY` 实例（每个脚本一条，`ptr=/source`）**没有任何
+记录**：保真检查现在是脚本级判定（`closure_fidelity` 报告），冻结总账却按脚本发实例。
+
+三个方案：
+
+| 方案 | 具体动作 | 直接后果 |
+| --- | --- | --- |
+| **A. 发脚本级记录** | 每个脚本发一条 `O-FIDELITY` 记录，`payload` 放保真报告摘要（语句数、差异类别、子集外语句数） | 13,224 条实例有记录；账本 `no_record` 归零 |
+| **B. 认账本口径** | 认定「`O-FIDELITY` 是脚本级义务，不要求逐实例记录」，在验收口径里把它单列，不参与实例完成率 | 实例账本保留 13,224 条 `no_record`，但明确不计入缺失 |
+| **C. 改账本** | 把 `/source` 实例改成脚本级条目 | **不可行**：账本冻结，不许改 |
+
+我按「不擅自决定」处理：现在如实记为 `no_record` + `reason=script_level_no_instance_record`。
+
