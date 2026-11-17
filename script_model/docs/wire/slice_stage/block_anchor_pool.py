@@ -45,6 +45,68 @@ def prefix_ok(statements, first_unknown, full, rows):
 def blocks_of(body, root):
     out = []
 
+    def walk_expr(node, ptr):
+        kind = node.get('kind')
+        if kind == 'function':
+            walk(f'{ptr}/body', node.get('body') or [])
+        elif kind == 'binop':
+            walk_expr(node.get('lhs') or {}, f'{ptr}/lhs')
+            walk_expr(node.get('rhs') or {}, f'{ptr}/rhs')
+        elif kind == 'unop':
+            walk_expr(node.get('operand') or {}, f'{ptr}/operand')
+        elif kind == 'paren':
+            walk_expr(node.get('inner') or {}, f'{ptr}/expr')
+        elif kind == 'table':
+            for slot, entry in enumerate(node.get('fields') or []):
+                base = f'{ptr}/entries/{slot}'
+                if entry.get('kind') == 'item':
+                    walk_expr(entry.get('value') or {}, f'{base}/value')
+                elif entry.get('kind') == 'index_field':
+                    walk_expr(entry.get('key') or {}, f'{base}/key')
+                    walk_expr(entry.get('value') or {}, f'{base}/value')
+        elif kind == 'field':
+            walk_expr(node.get('obj') or {}, f'{ptr}/obj')
+        elif kind == 'index':
+            walk_expr(node.get('obj') or {}, f'{ptr}/obj')
+            walk_expr(node.get('key') or {}, f'{ptr}/key')
+        elif kind == 'invoke':
+            walk_expr(node.get('obj') or {}, f'{ptr}/obj')
+            for slot, arg in enumerate(node.get('args') or []):
+                walk_expr(arg, f'{ptr}/args/{slot}')
+        elif kind == 'call':
+            walk_expr(node.get('callee') or {}, f'{ptr}/callee')
+            for slot, arg in enumerate(node.get('args') or []):
+                walk_expr(arg, f'{ptr}/args/{slot}')
+
+    def walk_stmt_exprs(stmt, ptr):
+        kind = stmt.get('kind')
+        if kind in ('local', 'assign'):
+            for slot, value in enumerate(stmt.get('values') or []):
+                walk_expr(value, f'{ptr}/values/{slot}')
+            for slot, target in enumerate(stmt.get('targets') or []):
+                walk_expr(target, f'{ptr}/targets/{slot}')
+        elif kind == 'call_stmt':
+            walk_expr(stmt.get('expr') or {}, f'{ptr}/expr')
+        elif kind == 'return':
+            for slot, value in enumerate(stmt.get('exprs') or []):
+                walk_expr(value, f'{ptr}/values/{slot}')
+        elif kind == 'if':
+            for slot, branch in enumerate(stmt.get('branches') or []):
+                walk_expr(branch.get('cond') or {},
+                          f'{ptr}/branches/{slot}/cond')
+        elif kind == 'while':
+            walk_expr(stmt.get('cond') or {}, f'{ptr}/cond')
+        elif kind == 'repeat':
+            walk_expr(stmt.get('cond') or {}, f'{ptr}/cond')
+        elif kind == 'for_num':
+            for name, slot in (('start', 0), ('stop', 1), ('step', 2)):
+                exprs = stmt.get('exprs') or []
+                if slot < len(exprs):
+                    walk_expr(exprs[slot], f'{ptr}/{name}')
+        elif kind == 'for_in':
+            for slot, value in enumerate(stmt.get('exprs') or []):
+                walk_expr(value, f'{ptr}/iter_exprs/{slot}')
+
     def walk(prefix, statements):
         out.append((prefix, statements))
         for index, stmt in enumerate(statements):
@@ -60,6 +122,7 @@ def blocks_of(body, root):
                 walk(f'{ptr}/body', stmt.get('body') or [])
             elif kind == 'local_function':
                 walk(f'{ptr}/func/body', stmt.get('body') or [])
+            walk_stmt_exprs(stmt, ptr)
 
     walk(root, body)
     return out

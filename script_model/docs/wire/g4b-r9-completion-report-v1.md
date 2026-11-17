@@ -45,7 +45,7 @@
 | 2 有限语义切片 | 同上 §1、§5 | `calls.jsonl` / `summary.json` | 25 脚本 / 568 调用；对应 568 proven；内容 545 proven / 23 unjudged / 0 failed | 已执行（本回合重跑） |
 | 3 四类负控制 | 同上 §4 | 控制输出 | 漏译 K1、错参 K2、错目标 K3、增译 K4、错位置 K5、枚举锚点 K10：**6/6 捕获** | 已执行（本回合重跑） |
 | 4 接回 G-dynamic 268 + G-review 72 | `second-impl-calibration-correspondence-v1.md` | `sites.jsonl` SHA `7aecefc6…c95a`；`summary.json` SHA `9782677c…0d5` | 340 站点全覆盖；T1–T4 340/340；24,337 节点双向 0 差异；K6–K9 全捕获 | 已执行（本回合重跑，产物与已提交证据逐字节相同） |
-| 5 按缺口族扩展 | `second-impl-correspondence-suite-v1.md` §1 所列分文件 | 各分文件 `.json` | 21 个分套件（全池调用 680,863、节点 1,160,898、O-DEP 341,604、O-DECL 226,639、时长/限制 19,851、角色 65,199、身份 242,349、O-REG 38,353、O-TRIGGER 699、O-ACTION 418、`/effects` 38,453、表示库 13,224、总账 1,212,575、closed 状态、v8 原子 23,162 等）；账本 16 类行全部有对应套件：14 类节点 1,160,898 + `EffectRecord` 38,453 + `SourceRef` 13,224 = 1,212,575。本回合另扩角色族公共库 handler：1,890 proven / 2 参数型未判 / 0 failed（`second-impl-roles-library-handlers-v1.md`）；字符串/`nil` 字面量实参：25,156 槽全部 proven（`second-impl-literal-args-v1.md`）；C3' 池级：1,209 全调用函数 / 1,485 语句全部锚定（`second-impl-call-only-anchor-pool-v1.md`）；顶层函数锚定：93,607 个函数全部有语句锚或枚举锚（`second-impl-function-anchors-v1.md`）；语句块锚定：162,901 块，含调用无锚 0（`second-impl-block-anchors-v1.md`） | 已执行（本回合重跑角色族、O-DEP、O-DECL、C3' 池级、顶层函数与语句块锚定；其余族套件数字沿用已提交证据；账本行类划分本回合实测） |
+| 5 按缺口族扩展 | `second-impl-correspondence-suite-v1.md` §1 所列分文件 | 各分文件 `.json` | 21 个分套件（全池调用 680,863、节点 1,160,898、O-DEP 341,604、O-DECL 226,639、时长/限制 19,851、角色 65,199、身份 242,349、O-REG 38,353、O-TRIGGER 699、O-ACTION 418、`/effects` 38,453、表示库 13,224、总账 1,212,575、closed 状态、v8 原子 23,162 等）；账本 16 类行全部有对应套件：14 类节点 1,160,898 + `EffectRecord` 38,453 + `SourceRef` 13,224 = 1,212,575。本回合另扩角色族公共库 handler：1,890 proven / 2 参数型未判 / 0 failed（`second-impl-roles-library-handlers-v1.md`）；字符串/`nil` 字面量实参：25,156 槽全部 proven（`second-impl-literal-args-v1.md`）；C3' 池级：1,209 全调用函数 / 1,485 语句全部锚定（`second-impl-call-only-anchor-pool-v1.md`）；顶层函数锚定：93,607 个函数全部有语句锚或枚举锚（`second-impl-function-anchors-v1.md`）；语句块锚定：163,323 块（含 FuncLit 体），含调用无锚 0（`second-impl-block-anchors-v1.md`） | 已执行（本回合重跑角色族、O-DEP、O-DECL、C3' 池级、顶层函数与语句块锚定；其余族套件数字沿用已提交证据；账本行类划分本回合实测） |
 
 校准集判据（`T1`–`T4`，定义与出口见该文件 §2）：
 
@@ -82,8 +82,8 @@
 | summary `manifest_sha256` 约定 | **实测（本回合重跑）** | `python -m slice_stage.summary_manifest_hash --out <run>` | 13,224 行 manifest | 匹配无换行拼接、不匹配文件 SHA；SHA `e71a844a…`（双跑相同） |
 | C3' 池级枚举锚点 | **实测（本回合重跑）** | `python -m slice_stage.call_only_anchor_pool --out <run>` | 13,224 脚本 / 1,209 函数 | 全部锚定；跳过同名/嵌套 0／0；不匹配/缺根/多根 0／0／0；SHA `6111c7eb…`（双跑相同） |
 | 顶层函数锚定覆盖 | **实测（本回合重跑）** | `python -m slice_stage.function_anchor_pool --out <run>` | 93,607 函数 | 语句锚 92,398 + 枚举锚 1,209；无锚 0；SHA `8a89fc58…`（双跑相同） |
-| 语句块锚定覆盖 | **实测（本回合重跑）** | `python -m slice_stage.block_anchor_pool --out <run>` | 162,901 块 | 语句锚 147,215 + 枚举锚 15,649 + 前缀锚 1；含调用无锚 0；SHA `1e1ae1cf…`（双跑相同） |
-| 单测 182 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `182 passed` |
+| 语句块锚定覆盖 | **实测（本回合重跑）** | `python -m slice_stage.block_anchor_pool --out <run>` | 163,323 块（含 FuncLit 体） | 语句锚 147,588 + 枚举锚 15,695 + 前缀锚 1；含调用无锚 0；SHA `cd5091e1…`（双跑相同） |
+| 单测 183 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `183 passed` |
 
 ## 4 与账本/交付不一致之处（留证，未改规则凑相等）
 

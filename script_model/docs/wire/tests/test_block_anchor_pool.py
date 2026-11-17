@@ -62,6 +62,29 @@ class BlockAnchorTests(unittest.TestCase):
         self.assertEqual(totals.get('anchored_enum', 0), 3)
         self.assertEqual(totals.get('unanchored', 0), 0)
 
+    def test_function_literal_body(self):
+        src = ('function f()\n local g=function()\n  c:A()\n end\nend\n')
+        rows = [
+            {'path': PATH, 'function': 'f', 'ptr': '/functions/f/body/body/0',
+             'node_kind': 'LocalAssign'},
+            {'path': PATH, 'function': 'f',
+             'ptr': '/functions/f/body/body/0/values/0/body/body/0/expr',
+             'node_kind': 'Invoke'},
+        ]
+        with tempfile.TemporaryDirectory() as root:
+            root = pathlib.Path(root)
+            archive = root / 's.zip'
+            with zipfile.ZipFile(archive, 'w') as out:
+                out.writestr(PATH, src)
+            ledger = root / 'ledger.jsonl'
+            ledger.write_text(
+                '\n'.join(json.dumps(row) for row in rows) + '\n',
+                encoding='utf-8')
+            totals = pool.run(archive, ledger, root / 'o')['totals']
+        self.assertEqual(totals['blocks'], 2, dict(totals))
+        self.assertEqual(totals.get('anchored_statement', 0), 1)
+        self.assertEqual(totals.get('anchored_enum', 0), 1)
+
     def test_prefix_before_break(self):
         src = ('function f()\n if x then\n  x:A()\n  break\n end\nend\n')
         base = '/functions/f/body/body/0'
