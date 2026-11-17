@@ -158,11 +158,15 @@ def _handler_site(view, call):
 def enumerate_sites(view, kinds=None):
     """→ {family: {(函数名, 语句序号)}}。
 
-    只枚举**记录与源码位点能直接对上**的族：角色装配各义务、触发码、效果创建、依赖调用。
-    `O-REG` 是「每个效果一条」，要先把效果变量连到注册语句（数据流），本轮不做，故不枚举。
+    只枚举**记录与源码位点能直接对上**的族：角色装配各义务、触发码、效果创建、注册、依赖调用。
+
+    `O-REG` 的位点是「注册语句」本身：合同要求每个被注册的效果有一条注册记录，记录里
+    写着 `registration.call_ptr`，所以两边能直接对上，不需要先做变量流分析。
+    接收者是不是效果对象由身份证明单独管（见 `clone-creation-identity-v1.md`），
+    这里不混进来。
     """
     kinds = endpoint_kinds() if kinds is None else kinds
-    sites = {'O-IDENT': set(), 'O-DEP': set(),
+    sites = {'O-IDENT': set(), 'O-REG': set(), 'O-DEP': set(),
              'O-DEP@local_endpoint': set(),
              'O-DEP@non_contract': set(), '_dep_endpoints': {},
              '_dep_covered': {}}
@@ -196,7 +200,8 @@ def enumerate_sites(view, kinds=None):
             method = endpoint.split('.')[-1] if endpoint else ''
             if method == 'CreateEffect' or endpoint == 'Effect.CreateEffect':
                 sites['O-IDENT'].add((name, index))
-            # 注册点不在此枚举：O-REG 是逐效果记录，需要变量流才能对上注册语句
+            if method == 'RegisterEffect':
+                sites['O-REG'].add((name, index))
             family = ROLE_FAMILIES.get(method)
             if family == 'O-OPERATION' and method == 'SetValue'                     and _literal_arg(call):
                 family = None
@@ -215,14 +220,25 @@ def kind_of(endpoint, kinds):
 
 
 def _record_key(record):
-    parts = ((record.get('evidence') or {}).get('source_ptr') or '') \
-        .lstrip('/').split('/')
-    if len(parts) >= 5 and parts[0] == 'functions' and parts[2] == 'body' and \
-            parts[3] == 'body':
-        try:
-            return (parts[1], int(parts[4]))
-        except ValueError:
-            return None
+    ptr = (record.get('evidence') or {}).get('source_ptr') or ''
+    if record.get('obligation') == 'O-REG':
+        payload = (record.get('representations') or [{}])[0].get('payload') or {}
+        # 注册记录的位点是「注册语句」，不是它的键（键可能是创建点或 /effects/N）
+        ptr = ((payload.get('registration') or {}).get('call_ptr')) or ptr
+    return _statement_key(ptr)
+
+
+def _statement_key(ptr):
+    """指针 → (函数名, 顶层语句序号)；取**最外层**的 `body/body/<n>`。"""
+    parts = (ptr or '').lstrip('/').split('/')
+    if len(parts) < 5 or parts[0] != 'functions':
+        return None
+    for position in range(len(parts) - 1):
+        if parts[position] == 'body' and parts[position + 1] == 'body':
+            try:
+                return (parts[1], int(parts[position + 2]))
+            except (IndexError, ValueError):
+                return None
     return None
 
 
