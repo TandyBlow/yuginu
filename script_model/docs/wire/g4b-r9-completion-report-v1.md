@@ -87,6 +87,7 @@
 - `script_model/wire/` 生产代码冻结冲突未裁定；本批未改该目录。
 - `Q-CONTRACT-DOMAIN` 口径未对齐（1,027 vs 167）；`Q7` 码册、`Q8` 动作原子表、`Q-§7` 公共库返回效果、`O-FIDELITY` 记录形态。
 - 未判规模：`O-IDENT` 接收者运行时种类 112,241 条；`O-TRIGGER` `same_ptr` 32,881 条；`O-ACTION` `same_ptr` 9,976 条；`/effects/N` 非直接创建 78 条。
+- 汇总登记见 `decision-register-v1.md`（范围、选项材料、被阻塞工作；不代选）。
 - 形态边界：`do/end`、`goto/label`、`t[k](args)`、`break` 等在 `a2-r1` 仍属映射表外；本套件对其账本行的处理以实测（节点/调用双向覆盖）为准，**不重开该子稿，也不宣称规则已闭合**。
 
 ## 6 本批不表示什么
