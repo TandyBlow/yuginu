@@ -77,7 +77,8 @@
 | manifest `by_family` 逐族 | **实测（本回合重跑）** | `python -m slice_stage.manifest_family_audit --out <run>` | 13,224 卡 / 117,764 族 | 不一致 0／0；SHA `2f88476d…`（双跑相同） |
 | manifest 覆盖与源 SHA | **实测（本回合重跑）** | `python -m slice_stage.manifest_source_audit --out <run>` | 13,224 路径 | 缺/多 0／0；SHA 不符 0；SHA `625f7959…`（双跑相同） |
 | 记录/evidence 键集 | **实测（本回合重跑）** | `python -m slice_stage.record_keys_audit --out <run>` | 2,237,095 记录 | 不符 0／0；SHA `9d817bbc…`（双跑相同） |
-| 单测 169 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `169 passed` |
+| summary `by_family` 三面 | **实测（本回合重跑）** | `python -m slice_stage.summary_family_audit --out <run>` | 15 族 | 不一致 0／0／0；SHA `510f7795…`（双跑相同） |
+| 单测 171 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `171 passed` |
 
 ## 4 与账本/交付不一致之处（留证，未改规则凑相等）
 

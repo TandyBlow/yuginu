@@ -31,6 +31,7 @@
 | `second-impl-manifest-families-v1.md` | manifest `by_family` 逐族对账 | 13,224 卡 / 117,764 族 | 不一致 0／0 | `second-impl-manifest-families-v1.json` |
 | `second-impl-manifest-source-v1.md` | manifest 路径覆盖与源 SHA | 13,224 路径 | 缺/多 0／0；SHA 不符 0 | `second-impl-manifest-source-v1.json` |
 | `second-impl-record-keys-v1.md` | 记录与 evidence 键集精确匹配 | 2,237,095 | 顶键集/evidence 不符 0／0 | `second-impl-record-keys-v1.json` |
+| `second-impl-summary-families-v1.md` | summary `by_family` 三面对账 | 15 族 | claimed/total/算术不一致 0／0／0 | `second-impl-summary-families-v1.json` |
 | `second-impl-identity-local-rules-v1.md` | 全池 O-IDENT 本地规则 | 242,349 | 241,519 proven；**239 链头冲突**（60 脚本） | `second-impl-identity-local-rules-v1.json` |
 | `second-impl-lifecycle-registration-v1.md` | 全池 O-REG 生命周期 | 38,353 唯一生命周期 | 38,266 proven / 87 unjudged / 0 failed；assembly 224,991 键全有效 | `second-impl-lifecycle-registration-v1.json` |
 | `second-impl-trigger-code-slot-v1.md` | 全池 O-TRIGGER 码槽 | 699 条记录 | code/effect_type 699/699 proven | `second-impl-trigger-code-slot-v1.json` |
@@ -85,8 +86,9 @@
 | `manifest_family_audit.py` | manifest `by_family` 逐族对账（只读） |
 | `manifest_source_audit.py` | manifest 路径覆盖与源 SHA（只读） |
 | `record_keys_audit.py` | 记录/evidence 键集精确审计（只读） |
+| `summary_family_audit.py` | summary `by_family` 三面对账（只读） |
 
-单测：`python -m pytest script_model/docs/wire/tests/ -q`（169 项）。
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（171 项）。
 
 ## 3 本轮发现的真实缺陷（留证，未修）
 
