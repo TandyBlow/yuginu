@@ -44,6 +44,68 @@ local e=Effect.CreateEffect()
 - 独立侧 `slice_stage/records_attr.py::_is_effect_rhs`（读自己解析的 Lua AST，
   用自己的 `records_scope` 作用域表）。两侧不共享代码，也不共享名字表。
 
+## 2b. 流与作用域闸门（审计 20261116-2320）
+
+第二份审计给出两条**仍然成立**的反例（`direction-audit-20261116-2320.json`）：
+
+```lua
+-- A) 条件分支里换过对象：flag=false 时 e 仍是 Group
+local e=Group.CreateGroup()
+if flag then e=Effect.CreateEffect() end
+local h=e:Clone()
+
+-- B) local 在 if 块里，块外根本看不见
+if flag then local e=Effect.CreateEffect() end
+local h=e:Clone()
+```
+
+修前两侧都返回「能证明是效果对象」。原因是我上一版只按**行号最近**取绑定：
+A 里最近的 `e` 赋值在 if 体内（可能没执行），B 里最近的 `local e` 在兄弟块里（不可见）。
+
+### 判据（两侧各自实现，不共享代码）
+
+| 侧 | 实现 | 规则 |
+| --- | --- | --- |
+| 独立侧 | `records_scope._path` / `_block_defs` / `binding` | 绑定必须与使用点**同一条块链**；选定「最近绑定」后，若它与使用点之间在任何**块链外**的块里还有同名定义 → 值不确定 → 返回 `None`（未判） |
+| 生产侧 | `closure_scope._nested_writes` + `_resolve` | 最近赋值之后、**使用语句之前**，若某个子块里出现对同名变量的赋值 → 放弃认领（记录不产生） |
+
+`_nested_writes` 的上界是「使用语句之前」而不是「含使用语句」：`if g:GetCount()>0 then g=g:Select(...) end`
+里条件求值时分支体还没执行，把它算成「可能已改」会白丢一条可证记录（实测会丢 35 条里的 33 条）。
+
+### 同一条弱点在生产侧的另一处：属性行借用创建点
+
+`closure_declarations._binding_spans` 原来只按行号取最近 `var ← Effect.CreateEffect(...)`。
+`script/c29265962.lua` 实录形态：
+
+```lua
+if cond then
+    while ec do
+        local e1=Effect.CreateEffect(...)   -- 45（循环体内）
+        e1:SetType(EFFECT_TYPE_SINGLE)      -- 46
+        ...
+    end
+    local e1=Effect.CreateEffect(...)       -- 56
+    e1:SetType(EFFECT_TYPE_SINGLE)          -- 57
+    e1:SetCode(EFFECT_CANNOT_ATTACK)        -- 58
+end
+if cond2 then
+    local e1=Effect.CreateEffect(...)       -- 71（另一个分支）
+    e1:SetType(EFFECT_EQUIP_LIMIT)          -- 72
+end
+```
+
+修前：行 58 的 `SetCode` 认领的是**行 72** 那个 `e1` 的 `SetType`（跨分支借对象）。
+中途我试过「把不可见的创建从候选里删掉」，结果更糟——最近值塌陷到 56，行 58 与行 72
+被判成同一次绑定。正确做法是**在每个使用点各自**算「最近且词法可见」的创建点，再比较
+是不是同一条：
+
+- `closure_scope.block_prefix(ptr)`：由指针取出它所在的**块**前缀（V2 指针的层级就是
+  Lua 的词法块嵌套）；`visible_at(creation, use)`：创建点的块前缀必须是使用点指针的前缀。
+- `closure_declarations._binding_at(spans, use_ptr, span)`：各自取最近且可见的创建点；
+  `_same_binding(row, other, spans)`：两个使用点的创建点指针相同才算同一次绑定。
+
+`closure_attr_src.effect_type_of`（触发效果类型）走同一判据，两处不再各写一套。
+
 ## 3. 全池实测（独立侧判定 × 交付记录）
 
 分母取自冻结总账里 `callee.method == "Clone"` 的 3,173 行（2,451 个脚本），
@@ -75,6 +137,18 @@ local e=Effect.CreateEffect()
 | 当前（身份门） | **2,236,469** | +3,095 `O-REG`、+4,056 `O-IDENT` |
 
 名字门那一版**没有**被当作成果发布：它正是审计要求撤销的「相关假阳性」。
+
+## 5b. 闸门带来的记录变化（相对 `full4`）
+
+| 交付 | 变化 | 判定 |
+| --- | --- | --- |
+| `full5`（只加生产侧流闸门，循环体内的属性还没接可见性） | −35 `O-IDENT` | 其中 33 条是「最近赋值在嵌套块里、可能没执行」的假身份；剩 2 条见下 |
+| `full6`（中途版，未发布） | — | 被 `full7` 取代 |
+| `full7`（＋属性可见性第一版：过滤候选） | −3/＋2/改 2 条 `effect_code_contextual` | 这一版**判据错了**（最近值塌陷），只作过程记录 |
+| `full8`（＋按使用点各自取最近可见创建点） | 见 §6 实测 | 发布版 |
+
+剩下 2 条（`c69164989`、`c98022050`）是真正的「嵌套块里可能改过同名变量」，记录不再
+产生 → 该位点变成未记录缺口，由 `coverage-attribution` 的 O-IDENT 未记录数体现。
 
 ## 6. 验证
 
