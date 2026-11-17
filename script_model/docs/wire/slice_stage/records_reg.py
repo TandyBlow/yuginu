@@ -15,10 +15,95 @@
 - **O-ACTION（动作原语）**：某条语句调用了哪个动作原语、实参是什么。可核对：终点名映射
   自合同登记表，实参文本与记录一致（数字按值比）。
 """
-from . import records_attr, records_content, records_repr, records_trigger
+import json
+import pathlib
+
+from . import (records_attr, records_content, records_repr, records_scope,
+               records_trigger)
 
 CREATE_ENDPOINTS = ('Effect.CreateEffect', 'CreateEffect',
                     'Effect.GlobalEffect', 'GlobalEffect', 'Clone')
+
+CONTRACT_DIR = (pathlib.Path(__file__).resolve().parents[1]
+                / 'closure_contract')
+_ASSEMBLY_CACHE = {}
+
+
+def assembly_methods():
+    """冻结合同里 `kind == engine_assembly` 的方法名 → 槽位。
+
+    只读合同（`primitive_contract.json`），不读生产实现：这样「记录漏了某条装配」
+    是独立判出来的，不是照着生产的装配表自证。
+    """
+    if 'methods' in _ASSEMBLY_CACHE:
+        return _ASSEMBLY_CACHE['methods']
+    data = json.loads((CONTRACT_DIR / 'primitive_contract.json')
+                      .read_text('utf-8'))
+    out = {}
+    for entry in data.get('engine_endpoints') or []:
+        if entry.get('kind') != 'engine_assembly':
+            continue
+        head = (entry.get('sig') or '').split('(')[0]
+        name = head.rsplit(':', 1)[-1].rsplit('.', 1)[-1]
+        out[name] = entry.get('slot')
+    _ASSEMBLY_CACHE['methods'] = out
+    return out
+
+
+STATEMENT_KINDS = ('local', 'assign', 'call_stmt', 'return', 'if', 'while',
+                   'for', 'repeat', 'do', 'break', 'function_def')
+
+
+def _walk_statements(node):
+    """递归产出函数体里的每条语句（含嵌套块）。
+
+    独立解析器的语句节点用 `kind` 区分（`local` / `call_stmt` / `if` / `while` …），
+    表达式节点用 `kind` 的另一组值（`call` / `invoke` / `name` …）。只产出语句，
+    否则同一个调用会被父语句和表达式各数一次。
+    """
+    if isinstance(node, list):
+        for item in node:
+            yield from _walk_statements(item)
+        return
+    if not isinstance(node, dict):
+        return
+    if node.get('kind') in STATEMENT_KINDS:
+        yield node
+    for key in ('body', 'branches', 'orelse'):
+        value = node.get(key)
+        if isinstance(value, (list, dict)):
+            yield from _walk_statements(value)
+
+
+def _invoke_of(statement):
+    """语句 → 它调用的 Invoke 节点（`e:SetType(...)` 这种），没有则 None。"""
+    if not isinstance(statement, dict):
+        return None
+    expr = statement.get('expr')
+    if isinstance(expr, dict) and expr.get('kind') == 'invoke':
+        return expr
+    return None
+
+
+def assembly_from_source(function_node, var, creation_line):
+    """源码里同一绑定内的装配调用 → {方法名: [行号]}（只收合同登记的方法）。"""
+    methods = assembly_methods()
+    out = {}
+    for statement in _walk_statements((function_node or {}).get('body')):
+        call = _invoke_of(statement)
+        if call is None or call.get('method') not in methods:
+            continue
+        obj = call.get('obj') or {}
+        if obj.get('kind') != 'name' or obj.get('name') != var:
+            continue
+        line = statement.get('line') or call.get('line')
+        if not line:
+            continue
+        hit = records_scope.binding(function_node, var, line)
+        if hit is None or hit[0] != creation_line:
+            continue
+        out.setdefault(call.get('method'), []).append(line)
+    return out
 
 
 def _payload(record):
@@ -86,8 +171,37 @@ def check_registration(path, record, index, records_by_id):
         if found != creation_line:
             row['status'] = 'registration_binding_differs'
             return row
+        # 装配完整性：同一绑定内、合同登记为 engine_assembly 的调用，一条都不能漏。
+        function_node = (index.get('functions') or {}).get(
+            _statement_key(creation)[0] if _statement_key(creation) else None)
+        if function_node is None:
+            parts = creation.lstrip('/').split('/')
+            function_node = (index.get('functions') or {}).get(
+                parts[1] if len(parts) > 1 else None)
+        var = ((payload.get('runtime_context') or {}).get('owner'))
+        if function_node is not None and var:
+            source_assembly = assembly_from_source(function_node, var,
+                                                   creation_line)
+            # 装配项是记录 id（`path#/functions/...#O-DECL-ATTR`），要先取出指针
+            listed = {_statement_line(index, _pointer_of(key))
+                      for key in assembly}
+            missing = {method: lines for method, lines in source_assembly.items()
+                       if not any(line in listed for line in lines)}
+            row['assembly_source_methods'] = sorted(source_assembly)
+            if missing:
+                row['assembly_missing_methods'] = sorted(missing)
+                row['status'] = 'assembly_incomplete'
+                return row
     row['status'] = 'agrees'
     return row
+
+
+def _pointer_of(record_key):
+    """记录 id → 指针：`path#/functions/...#O-DECL-ATTR` → `/functions/...`。"""
+    parts = (record_key or '').split('#')
+    if len(parts) >= 2 and parts[1].startswith('/'):
+        return parts[1]
+    return record_key or ''
 
 
 def _statement_key(ptr):
