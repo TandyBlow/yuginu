@@ -6,6 +6,8 @@
 """
 import json
 
+NL = chr(10)
+
 PREC = {'or': 1, 'and': 2, '<': 3, '>': 3, '<=': 3, '>=': 3, '~=': 3,
         '==': 3, '|': 4, '~': 5, '&': 6, '<<': 7, '>>': 7, '..': 8, '+': 9,
         '-': 9, '*': 10, '/': 10, '//': 10, '%': 10, '^': 12}
@@ -180,5 +182,7 @@ def function_text(name, fndef):
     params = list(fndef.get('params') or [])
     if fndef.get('varargs'):
         params.append('...')
-    head = f"function {name}({', '.join(params)})"
-    return f'{head}\n' + block(fndef.get('body'), 1) + 'end'
+    span = fndef.get('span')
+    mark = f'  -- L{span}' if isinstance(span, int) else ''
+    head = f"function {name}({', '.join(params)}){mark}"
+    return f'{head}' + NL + block(fndef.get('body'), 1) + 'end'
