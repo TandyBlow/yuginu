@@ -1,0 +1,83 @@
+{
+ "inputs": {
+  "extract": "script_model/docs/wire/second-impl-slice-v1.json",
+  "extract_sha256": "ddb0af33baca44cddb5768b927bdc067231af1bae4e1b1ed9b7cab133e7ebd0d",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef",
+  "ledger_sha256": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8"
+ },
+ "sites": 340,
+ "totals": {
+  "content_proven": 340,
+  "sites": 340,
+  "status_proven": 340
+ },
+ "reverse": {
+  "ledger": 24337,
+  "mapped": 24337,
+  "unmatched_ledger": 0,
+  "unmatched_source": 0
+ },
+ "controls": [
+  {
+   "id": "K6",
+   "class": "漏译（校准集）",
+   "path": "script/c10426067.lua",
+   "ptr": "/functions/s.thop/body/body/1/branches/0/cond/rhs",
+   "mutation": "删除站点的 O-REPR-STRUCT 记录",
+   "expected": [
+    "T3_record_absent"
+   ],
+   "observed": [
+    "T3_record_absent"
+   ],
+   "caught": true,
+   "detail": "record removed"
+  },
+  {
+   "id": "K7",
+   "class": "错目标（校准集）",
+   "path": "script/c10426067.lua",
+   "ptr": "/functions/s.thop/body/body/1/branches/0/cond/rhs",
+   "mutation": "把站点账本行的 callee.form 改成别的形状",
+   "expected": [
+    "T2_form_mismatch"
+   ],
+   "observed": [
+    "T2_form_mismatch"
+   ],
+   "caught": true,
+   "detail": "form -> 'field'"
+  },
+  {
+   "id": "K8",
+   "class": "增译（校准集）",
+   "path": "script/c10426067.lua",
+   "ptr": "/functions/s.thop/body/body/1/branches/0/cond/rhs/args/999",
+   "mutation": "在非调用位置插入一条 Call 账本行",
+   "expected": [
+    "T4_unmatched_ledger"
+   ],
+   "observed": [
+    "T4_unmatched_ledger"
+   ],
+   "caught": true,
+   "detail": "synthetic row added"
+  },
+  {
+   "id": "K9",
+   "class": "错位置（校准集）",
+   "path": "script/c10426067.lua",
+   "ptr": "/functions/s.thop/body/body/1/branches/0/cond/rhs",
+   "mutation": "把站点账本行挪到同脚本的另一处调用位置",
+   "expected": [
+    "T2_row_absent"
+   ],
+   "observed": [
+    "T2_row_absent"
+   ],
+   "caught": true,
+   "detail": "row moved to /top_body/body/0/values/0"
+  }
+ ],
+ "scripts": 319
+}
