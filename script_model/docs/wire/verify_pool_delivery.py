@@ -28,7 +28,7 @@ ARTIFACTS = {'closure', 'v8_atoms', 'semantics_s1', 'semantics_s2',
 
 
 def _check_record(record, index, kinds, allowed, versions_seen, failures,
-                  library_ids):
+                  library_ids, specs=None):
     rid = record.get('id')
     failures_here = []
     if rid not in index:
@@ -59,6 +59,11 @@ def _check_record(record, index, kinds, allowed, versions_seen, failures,
         if extra:
             failures_here.append(f'{rid}: {kind} extra keys '
                                  f'{sorted(extra)[:3]}')
+        if specs:
+            from verify_pool_delivery_types import payload_type_errors
+            for problem in payload_type_errors(
+                    kind, rep.get('payload') or {}, specs):
+                failures_here.append(f'{rid}: {kind} {problem}')
     for dep in record.get('deps') or []:
         present = [k for k in ('key', 'domain_ref', 'primitive_id')
                    if dep.get(k) is not None]
@@ -85,6 +90,7 @@ def main(argv=None):
     contract = json.loads((CONTRACT / 'field_contract.json')
                           .read_text('utf-8'))
     kinds = set(contract['payload_types'])
+    specs = dict(contract['payload_types'])
     allowed = {kind: io.payload_keys(spec)
                for kind, spec in contract['payload_types'].items()}
     cards = {}
@@ -122,7 +128,8 @@ def main(argv=None):
                 failures.append(f"{path}: duplicate id {record['id']}")
             seen[record['id']] = path
             claimed += _check_record(record, index, kinds, allowed,
-                                     versions_seen, failures, library_ids)
+                                     versions_seen, failures, library_ids,
+                                     specs)
         totals['records'] += claimed
         if claimed != sum(row['by_family'].values()):
             failures.append(f'{path}: by_family sum mismatch')
