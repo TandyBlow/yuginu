@@ -79,6 +79,32 @@ def contract_endpoints(contract_path):
     return {name: value for name, value in found.items() if value}
 
 
+def contract_all_endpoints(contract_path, aliases=None):
+    """冻结合同 → {'colon'|'dot'|'bare': {源码写法: 目标条目}}。
+
+    库函数域的名字按库源码里的别名解析（如 `utility.lua` 的 `aux=Auxiliary`），
+    解析后的名字就是交付记录里 `target.domain_id` 的预期值。
+    """
+    data = json.loads(pathlib.Path(contract_path).read_text(encoding='utf-8'))
+    aliases = aliases or {}
+    maps = {'colon': {}, 'dot': {}, 'bare': {}}
+    entries = list(data.get('engine_endpoints') or []) +         list(data.get('lib_domain_functions') or [])
+    for entry in entries:
+        head = (entry.get('sig') or '').split('(', 1)[0]
+        item = {'id': entry['id'], 'kind': entry.get('kind'),
+                'domain_id': None}
+        if item['kind'] == 'lib_function' and '.' in head:
+            prefix, rest = head.split('.', 1)
+            item['domain_id'] = f"{aliases.get(prefix, prefix)}.{rest}"
+        if ':' in head:
+            maps['colon'][head.split(':', 1)[1]] = item
+        elif '.' in head:
+            maps['dot'][head] = item
+        elif head:
+            maps['bare'][head] = item
+    return maps
+
+
 def script_paths(zip_path, limit=None):
     """冻结 zip 的卡片脚本路径，按字典序；limit 为切片上界（不是抽样）。"""
     with zipfile.ZipFile(zip_path) as archive:

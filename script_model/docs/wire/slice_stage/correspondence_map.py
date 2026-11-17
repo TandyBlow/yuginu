@@ -23,7 +23,8 @@ EXPR_KIND = {'name': 'Name', 'number': 'Lit', 'string': 'Lit',
 
 class Mapper:
 
-    def __init__(self):
+    def __init__(self, consts=None):
+        self.consts = consts or frozenset()
         self.calls = []
         self.nodes = []
         self.unmapped = []
@@ -171,13 +172,15 @@ class Mapper:
             return
         if kind == 'invoke':
             self.calls.append(map_call.record(
-                node, ptr, function, stmt_line, 'Invoke', 'invoke'))
+                node, ptr, function, stmt_line, 'Invoke', 'invoke',
+                self.consts))
             self.expr(node.get('obj') or {}, f'{ptr}/obj', function, stmt_line)
             self._args(node, ptr, function, stmt_line)
             return
         if kind == 'call':
             self.calls.append(map_call.record(
-                node, ptr, function, stmt_line, 'Call', map_call.shape(node)))
+                node, ptr, function, stmt_line, 'Call', map_call.shape(node),
+                self.consts))
             self.expr(node.get('callee') or {}, f'{ptr}/callee',
                       function, stmt_line)
             self._args(node, ptr, function, stmt_line)
@@ -188,5 +191,5 @@ class Mapper:
         for slot, arg in enumerate(node.get('args') or []):
             self.expr(arg, f'{ptr}/args/{slot}', function, stmt_line)
 
-def map_tree(src):
-    return Mapper().run(src)
+def map_tree(src, consts=None):
+    return Mapper(consts).run(src)

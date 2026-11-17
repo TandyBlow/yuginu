@@ -14,13 +14,16 @@ def shape(node):
                                                              'other_call')
 
 
-def record(node, ptr, function, stmt_line, v2_kind, shape_name):
-    """调用节点 → 位点记录（位置、形状、逐字文本、接收者/方法）。"""
+def record(node, ptr, function, stmt_line, v2_kind, shape_name,
+           consts=frozenset()):
+    """调用节点 → 位点记录（位置、形状、逐字文本、接收者/方法、实参分类）。"""
+    from .correspondence_source import classify_arg
     callee = node.get('callee') or {}
     row = {'ptr': ptr, 'function': function, 'line': node.get('line'),
            'stmt_line': stmt_line, 'v2_kind': v2_kind, 'shape': shape_name,
            'call_text': _text(node),
-           'args_texts': [_text(arg) for arg in node.get('args') or []]}
+           'args_texts': [_text(arg) for arg in node.get('args') or []],
+           'args': [classify_arg(arg, consts) for arg in node.get('args') or []]}
     if shape_name == 'invoke':
         row.update(method=node.get('method'), receiver=_text(node.get('obj')),
                    receiver_kind=(node.get('obj') or {}).get('kind'),
