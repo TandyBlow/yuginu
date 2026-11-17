@@ -5,7 +5,7 @@ from .closure_rules import SET_ROLE
 
 DECL_METHODS = {m for m, r in SET_ROLE.items()
                 if r.startswith(('effect_', 'handler_'))}
-CREATE_METHODS = ('CreateEffect', 'Clone')
+CREATE_METHODS = ('CreateEffect', 'GlobalEffect', 'Clone')
 
 
 def _ident(row):
@@ -29,33 +29,60 @@ def _effect_var(row, node):
     return arg.get('id') if isinstance(arg, dict) else None
 
 
+def _binding_of(row, ptr, var):
+    """`ptr` 处 `var` 的最近绑定（返回 LocalAssign 语句 ptr），没有则 None。"""
+    if not var or not ptr.startswith('/functions/'):
+        return None
+    hit = closure_scope.assignment(row['path'], ptr, var)
+    return hit[0] if hit else None
+
+
 def _record(row, rows, var, ledger_ptr):
+    """一条生命周期记录：创建点、装配清单、注册语句，三者必须属**同一次绑定**。
+
+    同名局部在函数里常有多次绑定（不同分支各建一个 `e1`）。只按名字在整函数里找，
+    会把别处的创建点、别处的 `SetCode`、别处的 `RegisterEffect` 拼到这条记录上——
+    实测 `script/c11136371.lua` 的注册记录就指到了另一个 `e1` 的创建点。
+    """
     fn = row['function']
-    creation = (closure_v2.creation_ptr(row['path'], fn, var) or
-                closure_scope.creation_ptr_unique(row['path'], fn, var))         if var else None
+    if var and row['ptr'].startswith('/functions/'):
+        creation = closure_scope.creation_ptr(row['path'], row['ptr'], var)
+    else:
+        creation = (closure_v2.creation_ptr(row['path'], fn, var) or
+                    closure_scope.creation_ptr_unique(row['path'], fn, var))             if var else None
+    if creation is None:
+        return None
+    creation_stmt = creation[:-len('/values/0')]         if creation.endswith('/values/0') else creation
     assembly, registration = [], {'call_ptr': None, 'receiver_kind': None,
                                   'arg_ptr': None}
     for (path, ptr), other in rows.items():
         if path != row['path'] or other.get('function') != fn:
             continue
         method = (other.get('callee') or {}).get('method')
-        recv = (other.get('callee') or {}).get('receiver_lexical')
-        if method in DECL_METHODS and recv == var:
+        if method in DECL_METHODS:
+            # 装配方法的接收者必须是这个变量，且落在同一次绑定里
+            if (other.get('callee') or {}).get('receiver_lexical') != var:
+                continue
+            if _binding_of(row, ptr, var) != creation_stmt:
+                continue
             assembly.append(f'{path}#{ptr}#O-DECL-ATTR')
-        if method == 'RegisterEffect':
+        elif method == 'RegisterEffect':
+            # 注册语句的接收者是卡/玩家，效果对象在**实参**里
             other_node = closure_v2.try_node(path, ptr)
             arg = (other_node.get('args') or [{}])[0] if other_node else {}
-            if arg.get('id') == var:
-                registration = {'call_ptr': ptr, 'receiver_kind': 'Card',
-                                'arg_ptr': f'{ptr}/args/0'}
-    if creation is None or not assembly or not registration['call_ptr']:
-        return None
+            if arg.get('id') != var:
+                continue
+            if _binding_of(row, ptr, var) != creation_stmt:
+                continue
+            registration = {'call_ptr': ptr, 'receiver_kind': 'Card',
+                            'arg_ptr': f'{ptr}/args/0'}
+    if not assembly or not registration['call_ptr']:
         return None
     return {
         'creation': {'call_ptr': creation, 'owner_kind': 'Card',
                      'source_candidates': [{'ptr': creation,
                                             'verdict': 'used',
-                                            'reason': '唯一创建点'}]},
+                                            'reason': '同一次绑定的创建点'}]},
         'assembly': sorted(assembly),
         'registration': registration,
         'runtime_context': {'owner': var, 'range': None},

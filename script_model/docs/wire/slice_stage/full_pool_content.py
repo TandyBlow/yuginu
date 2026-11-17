@@ -82,7 +82,8 @@ def load_view(src):
         for index, statement in enumerate(node.get('body') or []):
             statements[(name, index)] = statement
     return {'functions': functions, 'top': top, 'statements': statements,
-            'index': {'functions': functions, 'top': top}}
+            'index': {'functions': functions, 'top': top,
+                      'statements': statements}}
 
 
 def check_script(path, records, view, names, sources, funcs_cache,
