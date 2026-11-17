@@ -43,13 +43,17 @@ def functions_of(src):
     for stmt in body:
         if stmt.get('kind') not in FUNC_KINDS:
             _nested_names(stmt, nested)
-    out = {}
+    out, skipped = {}, collections.Counter()
     for stmt in tops:
         name = stmt.get('name')
-        if counts[name] > 1 or name in nested:
+        if counts[name] > 1:
+            skipped['duplicate'] += 1
+            continue
+        if name in nested:
+            skipped['nested_collision'] += 1
             continue
         out[name] = stmt.get('body') or []
-    return out
+    return out, skipped
 
 
 def run(zip_path, ledger_path, out_dir):
@@ -69,7 +73,10 @@ def run(zip_path, ledger_path, out_dir):
             totals['missing_source'] += 1
             return
         totals['scripts'] += 1
-        for function, body in functions_of(src).items():
+        functions, skipped = functions_of(src)
+        totals['skipped_duplicate'] += skipped['duplicate']
+        totals['skipped_nested_collision'] += skipped['nested_collision']
+        for function, body in functions.items():
             if not body or any(stmt.get('kind') != 'call_stmt'
                                for stmt in body):
                 continue

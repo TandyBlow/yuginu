@@ -52,6 +52,12 @@ class CallOnlyAnchorTests(unittest.TestCase):
         self.assertEqual(totals['mismatch_functions'], 1)
         self.assertEqual(totals['missing_roots'], 1)
 
+    def test_skipped_duplicate(self):
+        functions, skipped = pool.functions_of(
+            'function f()\n c:A()\nend\nfunction f()\n c:B()\nend\n')
+        self.assertEqual(functions, {})
+        self.assertEqual(skipped['duplicate'], 2)
+
     def test_extra_root(self):
         extra = {'path': PATH, 'ptr': '/functions/f/body/body/2/expr',
                  'node_kind': 'Invoke'}

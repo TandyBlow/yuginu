@@ -80,8 +80,8 @@
 | 记录/evidence 键集 | **实测（本回合重跑）** | `python -m slice_stage.record_keys_audit --out <run>` | 2,237,095 记录 | 不符 0／0；SHA `9d817bbc…`（双跑相同） |
 | summary `by_family` 三面 | **实测（本回合重跑）** | `python -m slice_stage.summary_family_audit --out <run>` | 15 族 | 不一致 0／0／0；SHA `510f7795…`（双跑相同） |
 | summary `manifest_sha256` 约定 | **实测（本回合重跑）** | `python -m slice_stage.summary_manifest_hash --out <run>` | 13,224 行 manifest | 匹配无换行拼接、不匹配文件 SHA；SHA `e71a844a…`（双跑相同） |
-| C3' 池级枚举锚点 | **实测（本回合重跑）** | `python -m slice_stage.call_only_anchor_pool --out <run>` | 13,224 脚本 / 1,209 函数 | 全部锚定；不匹配/缺根/多根 0／0／0；SHA `b5b4f0f4…`（双跑相同） |
-| 单测 176 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `176 passed` |
+| C3' 池级枚举锚点 | **实测（本回合重跑）** | `python -m slice_stage.call_only_anchor_pool --out <run>` | 13,224 脚本 / 1,209 函数 | 全部锚定；跳过同名/嵌套 0／0；不匹配/缺根/多根 0／0／0；SHA `6111c7eb…`（双跑相同） |
+| 单测 177 项 | **实测（本回合重跑）** | `python -m pytest script_model/docs/wire/tests/ -q` | — | `177 passed` |
 
 ## 4 与账本/交付不一致之处（留证，未改规则凑相等）
 
