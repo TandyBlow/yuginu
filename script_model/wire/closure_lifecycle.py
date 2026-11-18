@@ -47,6 +47,7 @@ def _record(row, rows, var, ledger_ptr, creation_hint=None):
     """
     fn = row['function']
     origin, lib_ptr = 'local_create', None
+    creation = None
     if creation_hint:
         # /effects/N 行：冻结总账自己指明创建点（source_candidates[0]），
         # 仍需在源码里证明它确实新建了效果对象（`clone-creation-identity-v1.md`）。
@@ -54,14 +55,17 @@ def _record(row, rows, var, ledger_ptr, creation_hint=None):
         if closure_scope.proven_creation(row['path'], creation_hint, node):
             creation = creation_hint
         else:
-            alt = lib.library_creation_at(row['path'], creation_hint)
+            alt = (lib.library_creation_at(row['path'], creation_hint)
+                   or lib.library_creation_via_clone(row['path'],
+                                                     creation_hint))
             creation, lib_ptr = alt if alt else (None, None)
             if alt:
                 origin = 'library_return'
     elif var and row['ptr'].startswith('/functions/'):
         creation = closure_scope.creation_ptr(row['path'], row['ptr'], var)
         if creation is None:
-            alt = lib.library_creation(row['path'], row['ptr'], var)
+            alt = (lib.library_creation(row['path'], row['ptr'], var)
+                   or lib.library_creation_via_clone(row['path'], row['ptr']))
             creation, lib_ptr = alt if alt else (None, None)
             if alt:
                 origin = 'library_return'
@@ -71,8 +75,15 @@ def _record(row, rows, var, ledger_ptr, creation_hint=None):
     if creation is None:
         return None
     creation_stmt = creation[:-len('/values/0')]         if creation.endswith('/values/0') else creation
+    creation_node = closure_v2.try_node(row['path'], creation) or {}
+    via_clone = ((creation_node.get('node') == 'Invoke'
+                  and creation_node.get('method') == 'Clone')
+                 or (creation_node.get('node') == 'Call'
+                     and ((creation_node.get('callee') or {}).get('name')
+                          or '').split('.')[-1] == 'Clone'))
     assembly, registration = [], {'call_ptr': None, 'receiver_kind': None,
                                   'arg_ptr': None}
+    grant_refs = []
     for (path, ptr), other in rows.items():
         if path != row['path'] or other.get('function') != fn:
             continue
@@ -94,19 +105,54 @@ def _record(row, rows, var, ledger_ptr, creation_hint=None):
                 continue
             registration = {'call_ptr': ptr, 'receiver_kind': 'Card',
                             'arg_ptr': f'{ptr}/args/0'}
-    if not assembly or not registration['call_ptr']:
-        return None
+        elif method == 'SetLabelObject':
+            other_node = closure_v2.try_node(path, ptr)
+            arg = (other_node.get('args') or [{}])[0] if other_node else {}
+            if arg.get('id') == var and \
+                    _binding_of(row, ptr, var) == creation_stmt:
+                grant_refs.append(ptr)
+    lib_owner, lib_registered = None, False
+    if origin == 'library_return' and lib_ptr and not via_clone:
+        life = lib.library_lifecycle(lib_ptr)
+        if life is not None:
+            lib_assembly = [f'{key}#O-DECL-ATTR'
+                            for key in life.get('assembly') or []]
+            if lib_assembly:
+                assembly.extend(lib_assembly)
+                lib_owner = life.get('var')
+            if not registration['call_ptr'] and life.get('registration'):
+                reg = life['registration']
+                registration = {'call_ptr': f'{life["path"]}#{reg}',
+                                'receiver_kind': 'Card',
+                                'arg_ptr': f'{life["path"]}#{reg}/args/0'}
+                lib_owner = life.get('var')
+                lib_registered = True
+    reason = '同一次绑定的创建点'
+    if origin == 'library_return':
+        base = (lib_ptr or '').split('#')[0]
+        if via_clone:
+            reason = f'Clone 自库返回效果（{base}）'
+        elif lib_registered:
+            reason = f'库函数内创建并注册（{base}）'
+        elif lib_owner:
+            reason = f'库函数内创建并装配（{base}）'
+        else:
+            reason = f'库函数返回创建点（{base}）'
+    elif via_clone:
+        reason = '同一次绑定的 Clone 创建点（无独立装配）'
+    elif not registration['call_ptr']:
+        reason = '同一次绑定的创建点（无直接注册）'
     return {
         'creation': {'call_ptr': creation, 'owner_kind': 'Card',
                      'origin': origin, 'lib_creation_ptr': lib_ptr,
                      'source_candidates': [{'ptr': creation,
                                             'verdict': 'used',
-                                            'reason': '库函数返回创建点（utility.lua）'
-                                                      if origin == 'library_return'
-                                                      else '同一次绑定的创建点'}]},
-        'assembly': sorted(assembly),
-        'registration': registration,
-        'runtime_context': {'owner': var, 'range': None},
+                                            'reason': reason}]},
+        'assembly': sorted(set(assembly)),
+        'registration': registration if registration['call_ptr'] else None,
+        'runtime_context': {'owner': var, 'range': None,
+                            'lib_owner': lib_owner,
+                            'grant_refs': sorted(set(grant_refs))},
         'source_ledger_refs': ([{'ledger_ptr': ledger_ptr}]
                                if ledger_ptr else [])}
 

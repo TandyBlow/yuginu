@@ -1,6 +1,6 @@
 {
  "schema": "closure-field-contract-draft-v3",
- "status": "冻结版（2026-10-28 口径复核通过，commit a1c11c6；勘误探针 11 条）；2026-11-18 Q-§7 A 修订：lifecycle_record.creation 增 origin/lib_creation_ptr，版本 fields-v3→fields-v4。",
+ "status": "冻结版（2026-10-28 口径复核通过，commit a1c11c6；勘误探针 11 条）；2026-11-18 Q-§7 A 修订：lifecycle_record.creation 增 origin/lib_creation_ptr，版本 fields-v3→fields-v4→fields-v5。",
  "common": {
   "key_order": "递归按键名排序序列化（v8 先例，禁按构造序）",
   "newline": "LF；jsonl 单行一记录；双跑逐字节（run 不含环境字段：无时间戳/主机/路径外变量）",
@@ -43,7 +43,7 @@
   "value_expression": "{expr_kind: enum{const_ref|name|expr}, const_ref: str|null, name: str|null, parent_struct: {key: str(Ω 内父 O-REPR-STRUCT 实例键), slot_ptr: str}|null, note: str|null}；非字面量载荷 parent_struct 必填（委托由父实例承载）",
   "limit_slot": "{count: int, code_expr: {value_kind: enum{const_ref|expr}, ptr: str|null, const_ref: str|null}, scope_flags: array<str>}",
   "duration_slot": "{mask_members: array<str>(常量名，照录分解), count: int|null}",
-  "lifecycle_record": "{creation: {call_ptr: str, owner_kind: str, origin: enum{local_create|library_return}, lib_creation_ptr: str|null（<公共库路径>#<创建点 JSON 指针>）, source_candidates: array<{ptr: str, verdict: enum{used|rejected}, reason: str}>≥1}, assembly: array<str>(decl 实例键), registration: {call_ptr: str, receiver_kind: str, arg_ptr: str}, runtime_context: {owner: str, range: str|null}, source_ledger_refs: array<{ledger_ptr: str}>（仅来源证据，可为空）}",
+  "lifecycle_record": "{creation: {call_ptr: str, owner_kind: str, origin: enum{local_create|library_return}, lib_creation_ptr: str|null（<公共库路径>#<创建点 JSON 指针>）, source_candidates: array<{ptr: str, verdict: enum{used|rejected}, reason: str}>≥1}, assembly: array<str>(decl 实例键；origin=library_return 时可为公共库语句键), registration: {call_ptr: str, receiver_kind: str, arg_ptr: str}|null（同绑定内无 RegisterEffect；库内注册指针为 <公共库路径>#<语句指针>）, runtime_context: {owner: str, range: str|null, lib_owner: str|null（库内装配/注册的变量）, grant_refs: array<str>（SetLabelObject 引用该效果的语句指针）}, source_ledger_refs: array<{ledger_ptr: str}>（仅来源证据，可为空）}",
   "atom_ref": "{path: str, site: str, atom_type: str, function: str, script_sha256: hex64, relation: str}",
   "action_ref": "{primitive_id: str, args: array<{slot: int, value_kind: enum{lit|const_ref|name|expr}, literal: str|int|float|bool|null, ptr: str|null}>, reason: str|null, effect_note: str|null}",
   "fidelity_report": "{lua_inventory_sha256: hex64, v2_inventory_sha256: hex64, correspondences: int, mismatches: 0}"
@@ -83,5 +83,5 @@
   "exit_semantics": "0=请求根卡全部 closed 且全域 unclaimed=0 且 base_verified 全 pass；1=存在 gap_listed 或 audit_failed；2=闸门/版本校验拒绝（零产物）。**无「exit 0 与 closed 数解耦」表述。**",
   "acceptance_target": "请求根卡（8 张）；不要求 utility.lua 整库闭合（其 translation_status 不由本层出具）"
  },
- "version": "fields-v4"
+ "version": "fields-v5"
 }

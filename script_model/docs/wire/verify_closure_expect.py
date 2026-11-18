@@ -249,14 +249,25 @@ def _utility_returns(name, depth=0, seen=None):
 
 
 def library_creation_at(doc, use_ptr, var):
-    """卡内调用返回公共库创建的效果对象 → (call_ptr, lib_ptr) 或 None。"""
+    """卡内调用返回公共库创建的效果对象 → (call_ptr, lib_ptr) 或 None。
+
+    右值是 `e1:Clone()` 且 e1 来自库时也按同一规则取库创建点。
+    """
     hit = assignment_at(doc, use_ptr, var)
     if hit is None:
         return None
     stmt_ptr, value = hit
-    if not isinstance(value, dict) or value.get('node') != 'Call':
+    creation = stmt_ptr + '/values/0'
+    if not isinstance(value, dict):
         return None
-    callee = value.get('callee') or {}
+    got = None
+    if value.get('node') == 'Call':
+        got = value
+    if got is None:
+        got = _lib_call_value(doc, creation, value)
+        if got is None:
+            return None
+    callee = got.get('callee') or {}
     name = (callee.get('name') or '').split('.')[-1]
     obj = callee.get('obj') or {}
     if not name:
@@ -265,12 +276,70 @@ def library_creation_at(doc, use_ptr, var):
                     and obj.get('id') in ('aux', 'Auxiliary')):
         return None
     check = obj.get('id') if obj else name
-    if _shadowed(doc, use_ptr, check):
+    if _shadowed(doc, creation, check):
         return None
     found = _utility_returns(name)
     if found is None:
         return None
-    return stmt_ptr + '/values/0', found
+    return creation, found
+
+
+def _lib_call_value(doc, use_ptr, value, depth=0):
+    """Clone 源 / 直接库调用 → 库调用值；不是则 None。"""
+    if depth > 4 or not isinstance(value, dict):
+        return None
+    if value.get('node') == 'Invoke' and value.get('method') == 'Clone':
+        obj = value.get('obj') or {}
+        if obj.get('node') != 'Name':
+            return None
+        hit = assignment_at(doc, use_ptr, obj.get('id'))
+        if hit is None:
+            return None
+        return _lib_call_value(doc, hit[0] + '/values/0', hit[1], depth + 1)
+    callee = value.get('callee') or {}
+    obj = callee.get('obj') or {}
+    name = (callee.get('name') or '').split('.')[-1]
+    if value.get('node') == 'Call' and name == 'Clone' \
+            and obj.get('node') == 'Name' and obj.get('id') == 'Effect':
+        args = value.get('args') or []
+        if not args or args[0].get('node') != 'Name':
+            return None
+        hit = assignment_at(doc, use_ptr, args[0].get('id'))
+        if hit is None:
+            return None
+        return _lib_call_value(doc, hit[0] + '/values/0', hit[1], depth + 1)
+    return value if name else None
+
+
+def _value_at(doc, ptr):
+    if not ptr.endswith('/values/0'):
+        return None
+    stmt_ptr = ptr[:-len('/values/0')]
+    for stmts, index, prefix in reversed(_block_chain(doc, ptr)):
+        if f'{prefix}/{index}' == stmt_ptr:
+            stmt = stmts[index]
+            values = stmt.get('values') or []
+            return values[0] if values else None
+    return None
+
+
+def library_creation_via_clone(doc, call_ptr):
+    """`e2=e1:Clone()` 且 e1 是库返回效果 → (Clone 指针, 库创建点)。"""
+    value = _value_at(doc, call_ptr)
+    if not isinstance(value, dict):
+        return None
+    got = _lib_call_value(doc, call_ptr, value)
+    if got is None:
+        return None
+    callee = got.get('callee') or {}
+    name = (callee.get('name') or '').split('.')[-1]
+    obj = callee.get('obj') or {}
+    if not name or (obj and obj.get('id') not in ('aux', 'Auxiliary')):
+        return None
+    found = _utility_returns(name)
+    if found is None:
+        return None
+    return call_ptr, found
 
 
 def query_binding(doc, fn, var):

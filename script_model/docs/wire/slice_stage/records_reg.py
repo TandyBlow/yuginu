@@ -115,13 +115,58 @@ def _call_text(node):
     return (node or {}).get('text') or ''
 
 
+LIBS = ('script/utility.lua', 'script/procedure.lua', 'script/constant.lua')
+
+
+def _split_ptr(ptr):
+    """`<lib path>#<ptr>` → (lib_path, ptr)；裸指针 → (None, ptr)。"""
+    if isinstance(ptr, str) and '#' in ptr:
+        head, tail = ptr.split('#', 1)
+        if head in LIBS and tail.startswith('/functions/'):
+            return head, tail
+    return None, ptr
+
+
+def _lib_call_value(doc, use_ptr, value, depth=0):
+    """库调用的右值：直接 `aux.X(...)` 或 `e1:Clone()` 的源是库调用。"""
+    if depth > 4 or not isinstance(value, dict):
+        return None
+    if value.get('node') == 'Invoke' and value.get('method') == 'Clone':
+        obj = value.get('obj') or {}
+        if obj.get('node') != 'Name':
+            return None
+        return _lib_call_value(doc, use_ptr, _assigned(doc, use_ptr,
+                                                      obj.get('id')),
+                               depth + 1)
+    callee = value.get('callee') or {}
+    obj = callee.get('obj') or {}
+    name = (callee.get('name') or '').split('.')[-1]
+    if value.get('node') == 'Call' and name == 'Clone' \
+            and obj.get('node') == 'Name' and obj.get('id') == 'Effect':
+        args = value.get('args') or []
+        if not args or args[0].get('node') != 'Name':
+            return None
+        return _lib_call_value(doc, use_ptr, _assigned(doc, use_ptr,
+                                                      args[0].get('id')),
+                               depth + 1)
+    return value if name else None
+
+
+def _assigned(doc, use_ptr, var):
+    from verify_closure_expect import assignment_at
+    hit = assignment_at(doc, use_ptr, var)
+    return hit[1] if hit else None
+
+
 def _library_creation_ok(path, call_ptr, lib_ref):
-    """Q-§7：卡内库调用 → 公共库内已证明创建点；独立复核。"""
+    """Q-§7：卡内库调用 → 公共库内已证明创建点；独立复核。
+
+    `e2=e1:Clone()` 且 e1 来自库时，Clone 的源也按同一规则复核（Q-§7 D）。
+    """
     if not isinstance(lib_ref, str) or '#' not in lib_ref:
         return False, 'lib_ref_missing'
     lib_path, ptr = lib_ref.split('#', 1)
-    if lib_path not in ('script/utility.lua', 'script/procedure.lua',
-                        'script/constant.lua'):
+    if lib_path not in LIBS:
         return False, 'lib_path_unknown'
     try:
         from verify_closure_context import doc_at
@@ -134,12 +179,174 @@ def _library_creation_ok(path, call_ptr, lib_ref):
     if not isinstance(node, dict) or not _proven(doc, ptr, node, 0):
         return False, 'lib_creation_not_proven'
     call = try_resolve(doc_at(path), call_ptr)
-    callee = (call or {}).get('callee') or {}
+    if not isinstance(call, dict):
+        return False, 'card_call_unresolved'
+    value = _lib_call_value(doc_at(path), call_ptr, call)
+    if value is None:
+        return False, 'card_call_unresolved'
+    callee = value.get('callee') or {}
     name = (callee.get('name') or '').split('.')[-1]
-    if not name:
+    obj = callee.get('object') or callee.get('obj') or {}
+    if not name or (obj and obj.get('id') not in ('aux', 'Auxiliary')):
         return False, 'card_call_unresolved'
     if _utility_returns(name) != lib_ref:
         return False, 'lib_return_mismatch'
+    return True, 'ok'
+
+
+def _lib_creation_context(lib_ref, owner):
+    """库创建点 → (lib_path, fn, creation_stmt, var)。"""
+    if not isinstance(lib_ref, str) or '#' not in lib_ref:
+        return None
+    lib_path, ptr = lib_ref.split('#', 1)
+    if lib_path not in LIBS or not ptr.startswith('/functions/') \
+            or not ptr.endswith('/values/0'):
+        return None
+    return lib_path, ptr.split('/')[2], ptr[:-len('/values/0')], owner
+
+
+def _lib_invoke_ok(lib_path, ptr, var, creation_stmt, register=False):
+    """库语句：同一绑定；装配方法接收者/注册实参必须是库内变量。"""
+    try:
+        from verify_closure_context import doc_at
+        from verify_closure_common import try_resolve
+        from verify_closure_expect import assignment_at
+    except ImportError:
+        return False, 'verifier_import_failed'
+    doc = doc_at(lib_path)
+    node = try_resolve(doc, ptr)
+    if not isinstance(node, dict) or node.get('node') != 'Invoke':
+        return False, 'lib_statement_unresolved'
+    if register:
+        if node.get('method') != 'RegisterEffect':
+            return False, 'lib_registration_not_register'
+        args = node.get('args') or []
+        if not args or args[0].get('node') != 'Name' \
+                or args[0].get('id') != var:
+            return False, 'lib_registration_arg_differs'
+    else:
+        if not node.get('method'):
+            return False, 'lib_assembly_method_unknown'
+        obj = node.get('obj') or {}
+        if obj.get('node') != 'Name' or obj.get('id') != var:
+            return False, 'lib_assembly_receiver_differs'
+    hit = assignment_at(doc, ptr, var)
+    if hit is None or hit[0] != creation_stmt:
+        return False, 'lib_binding_differs'
+    return True, 'ok'
+
+
+def _lib_assembly_from_source(lib_path, fn, var, creation_stmt):
+    """库函数内同一绑定的 engine_assembly 方法 → {方法: [指针]}。"""
+    try:
+        from verify_closure_context import doc_at
+        from verify_closure_expect import assignment_at, walk_stmts
+    except ImportError:
+        return {}
+    methods = assembly_methods()
+    fndef = (doc_at(lib_path) or {}).get('functions', {}).get(fn)
+    if fndef is None:
+        return {}
+    out = {}
+    for stmt, ptr in walk_stmts(fndef.get('body', {}).get('body', []),
+                                f'/functions/{fn}/body/body'):
+        expr = stmt.get('expr') if stmt.get('node') == 'CallStep' else None
+        if not isinstance(expr, dict) or expr.get('node') != 'Invoke':
+            continue
+        method = expr.get('method')
+        if method not in methods:
+            continue
+        obj = expr.get('obj') or {}
+        if obj.get('node') != 'Name' or obj.get('id') != var:
+            continue
+        hit = assignment_at(doc_at(lib_path), ptr, var)
+        if hit is None or hit[0] != creation_stmt:
+            continue
+        out.setdefault(method, []).append(f'{ptr}/expr')
+    return out
+
+
+def _lib_registration_present(lib_path, fn, var, creation_stmt):
+    try:
+        from verify_closure_context import doc_at
+        from verify_closure_expect import assignment_at, walk_stmts
+    except ImportError:
+        return False
+    fndef = (doc_at(lib_path) or {}).get('functions', {}).get(fn)
+    if fndef is None:
+        return False
+    for stmt, ptr in walk_stmts(fndef.get('body', {}).get('body', []),
+                                f'/functions/{fn}/body/body'):
+        expr = stmt.get('expr') if stmt.get('node') == 'CallStep' else None
+        if not isinstance(expr, dict) or expr.get('node') != 'Invoke' \
+                or expr.get('method') != 'RegisterEffect':
+            continue
+        args = expr.get('args') or []
+        if not args or args[0].get('node') != 'Name' \
+                or args[0].get('id') != var:
+            continue
+        hit = assignment_at(doc_at(lib_path), ptr, var)
+        if hit is not None and hit[0] == creation_stmt:
+            return True
+    return False
+
+
+def _card_registration_present(index, fn, owner, creation_line):
+    """卡内同一绑定是否有注册语句（独立 AST；invoke 与 field call 都算）。"""
+    from . import records_scope
+    fn_node = (index.get('functions') or {}).get(fn)
+    if fn_node is None or not owner or creation_line is None:
+        return False
+    for statement in _walk_statements(fn_node.get('body')):
+        expr = statement.get('expr') or {}
+        if expr.get('kind') == 'invoke':
+            if expr.get('method') != 'RegisterEffect':
+                continue
+        elif expr.get('kind') == 'call':
+            callee = expr.get('callee') or {}
+            if callee.get('kind') != 'field' \
+                    or callee.get('name') != 'RegisterEffect':
+                continue
+        else:
+            continue
+        args = expr.get('args') or []
+        if not args or args[0].get('kind') != 'name' \
+                or args[0].get('name') != owner:
+            continue
+        hit = records_scope.binding(fn_node, owner,
+                                    expr.get('line')
+                                    or statement.get('line') or 0)
+        if hit and hit[0] == creation_line:
+            return True
+    return False
+
+
+def _grant_refs_ok(path, creation, owner, refs, index):
+    if not refs:
+        return True, 'ok'
+    from . import records_scope
+    creation_line = _statement_line(index, creation)
+    for ref in refs:
+        key = _statement_key(ref)
+        if key is None:
+            return False, 'grant_ref_unresolved'
+        statement = (index.get('statements') or {}).get(key)
+        fnode = (index.get('functions') or {}).get(key[0])
+        if statement is None or fnode is None:
+            return False, 'grant_ref_unresolved'
+        node = _resolve_within(statement, ref)
+        if not isinstance(node, dict) or node.get('kind') != 'invoke' \
+                or node.get('method') != 'SetLabelObject':
+            return False, 'grant_ref_unresolved'
+        args = node.get('args') or []
+        if not args or args[0].get('kind') != 'name' \
+                or args[0].get('name') != owner:
+            return False, 'grant_ref_arg_differs'
+        hit = records_scope.binding(fnode, owner,
+                                    node.get('line')
+                                    or statement.get('line') or 0)
+        if hit is None or hit[0] != creation_line:
+            return False, 'grant_ref_binding_differs'
     return True, 'ok'
 
 
@@ -147,33 +354,80 @@ def check_registration(path, record, index, records_by_id):
     payload = _payload(record)
     row = {'path': path, 'id': record.get('id'), 'obligation': 'O-REG'}
     assembly = payload.get('assembly') or []
-    if not assembly:
-        row['status'] = 'assembly_empty'
-        return row
-    missing = [key for key in assembly if key not in records_by_id]
-    row['assembly_size'] = len(assembly)
-    row['assembly_missing'] = missing[:5]
-    if missing:
-        row['status'] = 'assembly_record_missing'
-        return row
-    bindings = set()
-    not_decl = []
+    creation_payload = payload.get('creation') or {}
+    creation = creation_payload.get('call_ptr')
+    origin = creation_payload.get('origin')
+    lib_ref = creation_payload.get('lib_creation_ptr')
+    ctx = payload.get('runtime_context') or {}
+    owner = ctx.get('owner')
+    lib_owner = ctx.get('lib_owner')
+    grant_refs = ctx.get('grant_refs') or []
+    card_keys, lib_keys = [], []
     for key in assembly:
-        entry = records_by_id[key]
-        if entry.get('obligation') != 'O-DECL-ATTR':
-            not_decl.append(key)
-            continue
-        bindings.add(_payload(entry).get('effect_binding'))
-    row['assembly_bindings'] = len(bindings)
-    row['assembly_not_decl_attr'] = not_decl[:5]
-    if not_decl:
-        row['status'] = 'assembly_not_decl_attr'
-        return row
-    if len(bindings) > 1:
-        row['status'] = 'assembly_cross_effect'
-        return row
-    creation = (payload.get('creation') or {}).get('call_ptr')
+        head = key.split('#', 1)[0]
+        if head in LIBS and head != path:
+            lib_keys.append(key)
+        else:
+            card_keys.append(key)
+    row['assembly_size'] = len(assembly)
+    row['assembly_library'] = len(lib_keys)
+
+    # 卡内装配：记录存在、都是 O-DECL-ATTR、指向同一效果绑定。
+    if card_keys:
+        missing = [key for key in card_keys if key not in records_by_id]
+        row['assembly_missing'] = missing[:5]
+        if missing:
+            row['status'] = 'assembly_record_missing'
+            return row
+        bindings, not_decl = set(), []
+        for key in card_keys:
+            entry = records_by_id[key]
+            if entry.get('obligation') != 'O-DECL-ATTR':
+                not_decl.append(key)
+                continue
+            bindings.add(_payload(entry).get('effect_binding'))
+        row['assembly_bindings'] = len(bindings)
+        row['assembly_not_decl_attr'] = not_decl[:5]
+        if not_decl:
+            row['status'] = 'assembly_not_decl_attr'
+            return row
+        if len(bindings) > 1:
+            row['status'] = 'assembly_cross_effect'
+            return row
+
+    # 库内装配：语句在库函数里，接收者是库内变量，绑定是库创建点。
+    lib_ctx = _lib_creation_context(lib_ref, lib_owner)
+    if lib_keys:
+        if lib_ctx is None or not lib_owner:
+            row['status'] = 'library_assembly_unresolved'
+            return row
+        lib_path, lib_fn, lib_stmt, lib_var = lib_ctx
+        for key in lib_keys:
+            head, ptr = key.split('#', 1)[0], key.split('#')[1] \
+                if '#' in key else ''
+            if head != lib_path:
+                row['status'] = 'library_assembly_path_mismatch'
+                return row
+            ok, detail = _lib_invoke_ok(head, ptr, lib_var, lib_stmt)
+            row['library_assembly'] = detail
+            if not ok:
+                row['status'] = 'library_assembly_unproved'
+                return row
+        listed = {key.split('#')[1] for key in lib_keys}
+        source = _lib_assembly_from_source(lib_path, lib_fn, lib_var,
+                                           lib_stmt)
+        row['library_assembly_source_methods'] = sorted(source)
+        missing_methods = {
+            method: ptrs for method, ptrs in source.items()
+            if not any(ptr in listed for ptr in ptrs)}
+        if missing_methods:
+            row['library_assembly_missing_methods'] = sorted(missing_methods)
+            row['status'] = 'library_assembly_incomplete'
+            return row
+
+    # 创建点：卡内创建 / 库返回（含 Clone 自库返回）。
     row['creation_call_ptr'] = creation
+    creation_line = None
     if creation:
         node, reason = records_content._locate(creation, index)
         if node is None:
@@ -181,10 +435,8 @@ def check_registration(path, record, index, records_by_id):
             return row
         text = _call_text(node)
         row['creation_text'] = text
-        creation_payload = payload.get('creation') or {}
-        if creation_payload.get('origin') == 'library_return':
-            ok, detail = _library_creation_ok(
-                path, creation, creation_payload.get('lib_creation_ptr'))
+        if origin == 'library_return':
+            ok, detail = _library_creation_ok(path, creation, lib_ref)
             row['library_creation'] = detail
             if not ok:
                 row['status'] = 'library_creation_unproved'
@@ -192,36 +444,64 @@ def check_registration(path, record, index, records_by_id):
         elif not any(endpoint in text for endpoint in CREATE_ENDPOINTS):
             row['status'] = 'creation_not_effect_creation'
             return row
-    registration = payload.get('registration') or {}
-    reg_ptr = registration.get('call_ptr')
-    row['registration_call_ptr'] = reg_ptr
-    if reg_ptr and creation:
-        # 注册语句里的效果变量，它的**最近绑定**必须就是这条记录声明的创建点；
-        # 否则记录把别处的创建点和别处的注册语句拼在了一起（同名局部有多处绑定）。
-        found = _effect_variable_binding(index, reg_ptr)
-        row['registration_binding_line'] = found
         creation_line = _statement_line(index, creation)
-        row['creation_line'] = creation_line
-        if found is None or creation_line is None:
-            row['status'] = 'registration_binding_unresolved'
+
+    # 卡内注册：最近绑定必须就是这条记录声明的创建点。
+    registration = payload.get('registration')
+    reg_path, reg_ptr = _split_ptr((registration or {}).get('call_ptr'))
+    row['registration_call_ptr'] = (registration or {}).get('call_ptr')
+    if reg_ptr and registration:
+        if reg_path:
+            if lib_ctx is None or not lib_owner:
+                row['status'] = 'library_registration_unresolved'
+                return row
+            lib_path, lib_fn, lib_stmt, lib_var = lib_ctx
+            if reg_path != lib_path:
+                row['status'] = 'library_registration_path_mismatch'
+                return row
+            ok, detail = _lib_invoke_ok(reg_path, reg_ptr, lib_var, lib_stmt,
+                                        register=True)
+            row['library_registration'] = detail
+            if not ok:
+                row['status'] = 'library_registration_unproved'
+                return row
+        elif creation:
+            found = _effect_variable_binding(index, reg_ptr)
+            row['registration_binding_line'] = found
+            row['creation_line'] = creation_line
+            if found is None or creation_line is None:
+                row['status'] = 'registration_binding_unresolved'
+                return row
+            if found != creation_line:
+                row['status'] = 'registration_binding_differs'
+                return row
+    elif creation:
+        # 无注册：必须证明同一绑定里确实没有 RegisterEffect（模板效果/死分支）。
+        if lib_ctx is not None and lib_owner:
+            present = _lib_registration_present(
+                lib_ctx[0], lib_ctx[1], lib_owner, lib_ctx[2])
+        else:
+            fn = _statement_key(creation)[0] if _statement_key(creation) \
+                else None
+            present = _card_registration_present(index, fn, owner,
+                                                 creation_line)
+        if present:
+            row['status'] = 'registration_missing_in_record'
             return row
-        if found != creation_line:
-            row['status'] = 'registration_binding_differs'
-            return row
-        # 装配完整性：同一绑定内、合同登记为 engine_assembly 的调用，一条都不能漏。
+
+    # 装配完整性（卡内）：同一绑定内合同登记的方法一条都不能漏。
+    if creation and creation_line is not None:
         function_node = (index.get('functions') or {}).get(
             _statement_key(creation)[0] if _statement_key(creation) else None)
         if function_node is None:
             parts = creation.lstrip('/').split('/')
             function_node = (index.get('functions') or {}).get(
                 parts[1] if len(parts) > 1 else None)
-        var = ((payload.get('runtime_context') or {}).get('owner'))
-        if function_node is not None and var:
-            source_assembly = assembly_from_source(function_node, var,
+        if function_node is not None and owner:
+            source_assembly = assembly_from_source(function_node, owner,
                                                    creation_line)
-            # 装配项是记录 id（`path#/functions/...#O-DECL-ATTR`），要先取出指针
             listed = {_statement_line(index, _pointer_of(key))
-                      for key in assembly}
+                      for key in card_keys}
             missing = {method: lines for method, lines in source_assembly.items()
                        if not any(line in listed for line in lines)}
             row['assembly_source_methods'] = sorted(source_assembly)
@@ -229,6 +509,12 @@ def check_registration(path, record, index, records_by_id):
                 row['assembly_missing_methods'] = sorted(missing)
                 row['status'] = 'assembly_incomplete'
                 return row
+
+    ok, detail = _grant_refs_ok(path, creation, owner, grant_refs, index)
+    if not ok:
+        row['grant_refs'] = detail
+        row['status'] = detail
+        return row
     row['status'] = 'agrees'
     return row
 
