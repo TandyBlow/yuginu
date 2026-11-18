@@ -1,0 +1,97 @@
+# full11 重生成与复测（v1，2026-11-18）
+
+本文件记录用 `745199c` 的生产修复重生成交付后的实测结果。**不构成验收**：
+全池内容核验（`full_pool_content`）被系统因内存不足停止，`acceptance11` 未产出；
+逐脚本判定仍是 full9 的旧数字。
+
+## 1 交付身份（`[本轮实测]`）
+
+| 项 | 值 |
+| --- | --- |
+| 目录 | `script_model/_out/pool_delivery_full11` |
+| 卡片 | **13,224** |
+| 记录 | **2,250,320** |
+| 开放实例 | 2,647,430；已认领 **2,250,320**；未认领 **397,110** |
+| 生成耗时 | 842.8s |
+| `manifest_sha256` | `711f7626efcf4810a916e1970e6edad396f8a9d44d1ea068b94388210372e85f` |
+
+逐族认领（`summary.json`）：
+
+| 族 | 认领 / 总数 | 备注 |
+| --- | --- | --- |
+| O-FIDELITY | **13,224 / 13,224** | 由 0 变全覆盖（Q1–Q4 保真子集） |
+| O-REG | **76,652 / 77,270** | 旧基线 57,953；A-1 修复后嵌套创建可记录 |
+| O-REPR-STRUCT | 1,143,778 / 1,143,778 | 不变 |
+| O-DECL-ATTR | 226,643 / 232,674 | 未认领 6,031 |
+| O-DEP | 342,338 / 577,002 | 未认领 234,664（Q10） |
+| O-IDENT | 361,517 / 470,709 | 未认领 109,192 |
+| O-OPERATION | 27,932 / 30,924 | 未认领 2,992 |
+| O-TARGET | 19,193 / 19,660 | 未认领 467 |
+| O-TRIGGER | 699 / 33,580 | 未认领 32,881（Q7） |
+| O-ACTION | 418 / 10,394 | 未认领 9,976（Q8） |
+
+## 2 A-1 修复的定向复测（`[本轮实测]`）
+
+| 套件 | full9 | full11 | 结论 |
+| --- | --- | --- | --- |
+| O-DECL-ATTR `C10_binding_mismatch` | 228（60 脚本） | **0** | 冲突消除 |
+| O-DECL `binding_null` | 31,555 | **922** | 嵌套/Clone 已绑定；余为 handler 参数/库返回/非词法接收者 |
+| O-DECL `binding_proven` | 194,438 | **225,209** | +30,771 |
+| O-IDENT `C14_chain_mismatch` | 239（60 脚本） | **0** | 冲突消除 |
+| O-IDENT `proven` | 241,519 | **241,758** | +239 |
+
+`summary.json` SHA：decl `5c393225…fdc7`；ident `d58ffb0d…623e`。
+两套件 `scripts_with_*_failure` 均为 **0**。
+
+## 3 记录→账本全池反向覆盖（`[本轮实测]`）
+
+| 项 | 值 |
+| --- | --- |
+| 记录 | **2,250,320** |
+| 账本实例 | 2,694,607（1,212,575 行） |
+| 匹配 | **2,250,320 / 2,250,320** |
+| 无行 / 指针错配 / 义务错配 / 重复记录 / 账本重复 id | **0 / 0 / 0 / 0 / 0** |
+| `summary.json` SHA | `2d281d66c2d2e4b4ea55a800cf2e0ce7678ca8acb80d5f866169f3bbf47b1e84` |
+
+另有 **444,287** 个账本实例无记录（2,694,607 − 2,250,320），属缺口账，不按 C11 判失败。
+
+## 4 切片 S 在 full11 上重跑（`[本轮实测]`）
+
+| 项 | 结果 |
+| --- | --- |
+| 对应 / 内容 | **568 / 568** proven；内容 545 proven / 23 unjudged（合同外终点） |
+| 记录→账本（切片） | **5,218 / 5,218** 匹配（比 full9 +25，新增 25 条 O-FIDELITY） |
+| 控制 | K1–K5、K10、P2、P8、P9、P10、P12、P13 **12/12 捕获** |
+| `calls.jsonl` SHA | `6c980114…b314c`（与 full9 相同，源码/账本侧未变） |
+| `summary.json` SHA | `2e8cc7e4ef6bc90aa9ec60c1ce4f10cfe946f874f5fb0f107379d6b6232b63d8` |
+
+## 5 未完成：acceptance11
+
+- `full_pool_content`（对 full11 的全池内容核验，产出 `per_script.jsonl` /
+  `coverage.jsonl`）在运行中被系统以「内存不足」停止；系统说明这是资源停止，
+  不是命令失败，并要求**不再自行重启**。因此本文件没有 `acceptance11` 判定。
+- 当前可引用的验收数字仍是 full9 的 **136 blocked / 13,045 accepted_unverified /
+  43 accepted_clean**；**不得**把 full11 的 `C10/C14 = 0` 读成验收改善或完成。
+- 待内存条件允许并由用户确认后，重跑：
+  ```
+  PYTHONPATH=script_model/docs/wire python -m slice_stage.full_pool_content \
+      script_model/_out/pool_delivery_full11 .git/pi-semantic-goal/runs/fpc11
+  PYTHONPATH=script_model/docs/wire python -c "
+  from slice_stage import acceptance
+  print(acceptance.run('script_model/_out/pool_delivery_full11',
+      '.git/pi-semantic-goal/runs/fpc11',
+      '.git/pi-semantic-goal/runs/instance_ledger_full2/instances.jsonl',
+      '.git/pi-semantic-goal/runs/acceptance11')['verdicts'])"
+  ```
+
+## 6 本批不表示什么
+
+- **不表示 full11 通过验收**：acceptance11 未运行；逐脚本判定未更新。
+- **不表示未认领面已被解决**：开放实例仍剩 **397,110** 未认领；账本实例中
+  **444,287** 个没有记录（含非开放状态）。Q10／Q7／Q8／Q-§7 等仍未实施。
+- **不表示 922 条 `binding_null` 是缺陷或可忽略**：其中 handler 参数、库返回效果、
+  非词法接收者各自需要裁定/规则，未逐条归因。
+- **不表示内容侧语义全验**：O-DECL／O-IDENT／C11 只覆盖各自受检字段。
+- **不表示人工抽审**：26,475 条仍未开始。
+
+**本文件不构成条款、不构成实施授权，也不构成对任何未决裁定的代选。**
