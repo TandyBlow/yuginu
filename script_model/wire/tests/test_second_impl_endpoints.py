@@ -80,6 +80,8 @@ class ContractClassificationTests(unittest.TestCase):
         self.assertTrue(receiver_ok(colon, {'receiver_lexical': 'e1'}))
         aux = {'sig': 'Auxiliary.X()'}
         self.assertTrue(receiver_ok(aux, {'receiver_lexical': 'aux'}))
+        card = {'sig': 'Card.IsAbleToGrave(c)'}
+        self.assertTrue(receiver_ok(card, {'receiver_lexical': 'c'}))
 
     def test_classify_splits_sites(self):
         result = stage.classify({'SetCode': 3, 'IsFaceup': 2, 'Duel.X': 1},

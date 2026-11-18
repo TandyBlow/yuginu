@@ -214,7 +214,10 @@ def prove(row):
             if not initial and not sites:
                 return None
             chain = [_def_ptr(fn)] + sites + [row['ptr']]
-            return _pack('IR-PARAM-SELF', 'Card', chain=chain[:4])
+            if len(chain) > 4:
+                # 链尾必须是用点；截断只能截中间的调用点，不能丢掉 row['ptr']
+                chain = chain[:3] + [row['ptr']]
+            return _pack('IR-PARAM-SELF', 'Card', chain=chain)
         return _pack('IR-ALIAS', 'Param',
                      chain=[_def_ptr(fn), row['ptr']])
     created = closure_scope.creation_ptr(row['path'], row['ptr'], receiver)

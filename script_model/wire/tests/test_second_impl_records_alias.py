@@ -33,6 +33,9 @@ function s.lib(e,tp)
 \tlocal bit=0
 \treturn bit.band(1,2), getmetatable(e)
 end
+function s.fieldcall(c,tp)
+\treturn c.mat_check(tp)
+end
 '''
 
 
@@ -103,6 +106,15 @@ class AliasTests(unittest.TestCase):
                         '/functions/s.con/body/body/1/values/0/callee/obj'],
                        'IR-ALIAS', 'Param')
         self.assertEqual(self.check(record)['status'], 'receiver_unbound')
+
+    def test_alias_field_call_receiver_is_base_parameter(self):
+        record = ident('/functions/s.fieldcall/body/body/0/values/0',
+                       ['/functions/s.fieldcall',
+                        '/functions/s.fieldcall/body/body/0/values/0'],
+                       'IR-ALIAS', 'Param')
+        row = self.check(record)
+        self.assertEqual(row['status'], 'agrees')
+        self.assertEqual(row['grounding'], 'parameter')
 
     def test_local_query_uses_contract_return_role(self):
         record = ident('/functions/s.con/body/body/4/cond',

@@ -84,6 +84,18 @@ def _locate_all(chain, statements, top, functions):
     return located, None
 
 
+def _alias_receiver(node):
+    """IR-ALIAS 的接收者：普通名字，或 `x.field(...)` 的基名 `x`。"""
+    receiver = records_attr._receiver_name(node)
+    if receiver is not None:
+        return receiver
+    if isinstance(node, dict) and node.get('kind') == 'call':
+        callee = node.get('callee') or {}
+        if callee.get('kind') in ('field', 'index'):
+            return records_attr._receiver_name(callee.get('obj'))
+    return None
+
+
 def _shadowed(function_node, name):
     """名字是否被本函数的参数或局部绑定遮蔽（遮蔽了就不是全局/库名）。"""
     if function_node is None:
@@ -123,7 +135,7 @@ def check_alias(path, record, statements, top, functions, returns):
         row['status'], depth, link = failure
         row['failed_link'] = {'depth': depth, 'ptr': link}
         return row
-    receiver = records_attr._receiver_name(located[-1])
+    receiver = _alias_receiver(located[-1])
     row['receiver'] = receiver
     if rule == 'IR-ALIAS':
         function_node = located[0] if isinstance(located[0], dict) and             located[0].get('kind') in ('function_def', 'local_function') else None

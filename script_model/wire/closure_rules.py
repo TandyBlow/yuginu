@@ -26,6 +26,9 @@ def receiver_ok(entry, callee):
     ns = head.rsplit('.', 1)[0]
     if ns not in ENGINE_NAMESPACES:
         return True
+    # Card/Group 是实例方法（源码 c:IsAbleToGrave()），接收者不是命名空间。
+    if ns in ('Card', 'Group'):
+        return True
     recv = (callee or {}).get('receiver_lexical')
     if recv is None:
         return False
