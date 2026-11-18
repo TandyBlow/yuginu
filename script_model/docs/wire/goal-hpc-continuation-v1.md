@@ -42,10 +42,16 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
 - 独立：`verify_closure_expect*.py` 同规则；`records_reg._library_creation_ok` 全池复核。
 - 定向：`c12157563 /effects/0` 已认领（`procedure.lua#…AddRitualProcUltimate…`）；4 卡 0 differs。
 - 测试：wire 741 passed/105 skipped/175 subtests；docs 201 passed。
-- **HPC job `263910`**：full12 重生成 → full_pool_content → acceptance → 取回；
-  首次提交在 `closure_inputs.load_contract` 报 `frozen_contract_drift: primitive_contract.json`——
-  是 zip 路径 sed 误改了合同 JSON，使 pin 失配。已恢复合同、只对 `*.py` 打补丁，
-  重新提交 **job `263912`**。结果未出，不预判 136 blocked 能降到多少。
+- **HPC job `263910`**：首次提交在 `closure_inputs.load_contract` 报
+  `frozen_contract_drift: primitive_contract.json`——zip 路径 sed 误改了合同 JSON，
+  使 pin 失配。已恢复合同、只对 `*.py` 打补丁。
+- **HPC job `263912`**：full12 重生成 + 内容核验 + acceptance（旧实例账本）：
+  2,250,343 记录、agrees 2,155,651、**differs 0**；判定 136/13,045/43（旧账本口径）。
+- **HPC job `264326`**：按 full12 重生成逐实例账本 + acceptance：
+  `no_record` **130**（O-FIDELITY 已全记录，剩 Q-§7 helper）；
+  判定 **43 clean / 13,068 unverified / 113 blocked**（136→113，23 卡解除 blocked）。
+- 口径坑：实例账本必须与被验收交付同一代重生成；旧账本会把新记录漏算。
+- 详见 `full12-acceptance-hpc-v1.md`；剩余 113 卡待逐条分析库 helper 形态。
 
 
 

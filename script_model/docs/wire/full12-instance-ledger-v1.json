@@ -1,0 +1,141 @@
+{
+ "ledger": "script_model/_out/completeness_final/node_ledger.jsonl",
+ "delivery": "script_model/_out/pool_delivery_full12",
+ "instances": 2647430,
+ "classes": {
+  "no_record": 130,
+  "record_exact": 2250343,
+  "record_same_ptr": 396957
+ },
+ "reasons": {
+  "effect_key_without_records": 130,
+  "other_obligation_same_ptr": 396957
+ },
+ "by_obligation": {
+  "O-ACTION": {
+   "record_exact": 418,
+   "record_same_ptr": 9976
+  },
+  "O-CONDITION": {
+   "record_exact": 12871,
+   "record_same_ptr": 58
+  },
+  "O-COST": {
+   "record_exact": 5204,
+   "record_same_ptr": 3
+  },
+  "O-DECL-ATTR": {
+   "record_exact": 226643,
+   "record_same_ptr": 6031
+  },
+  "O-DEP": {
+   "record_exact": 342338,
+   "record_same_ptr": 234664
+  },
+  "O-DURATION": {
+   "record_exact": 8125,
+   "record_same_ptr": 155
+  },
+  "O-FIDELITY": {
+   "record_exact": 13224
+  },
+  "O-IDENT": {
+   "record_exact": 361517,
+   "record_same_ptr": 109192
+  },
+  "O-LIMIT": {
+   "record_exact": 11726,
+   "record_same_ptr": 1
+  },
+  "O-OPERATION": {
+   "record_exact": 27932,
+   "record_same_ptr": 2992
+  },
+  "O-REG": {
+   "no_record": 130,
+   "record_exact": 76675,
+   "record_same_ptr": 465
+  },
+  "O-REPR-STRUCT": {
+   "record_exact": 1143778
+  },
+  "O-TARGET": {
+   "record_exact": 19193,
+   "record_same_ptr": 467
+  },
+  "O-TRIGGER": {
+   "record_exact": 699,
+   "record_same_ptr": 32881
+  },
+  "O-UNCLASSIFIED-GAP": {
+   "record_same_ptr": 72
+  }
+ },
+ "by_group": {
+  "action_candidate": {
+   "record_exact": 10808,
+   "record_same_ptr": 9972
+  },
+  "chain_metadata": {
+   "record_exact": 39141,
+   "record_same_ptr": 5809
+  },
+  "chained_call": {
+   "record_exact": 262,
+   "record_same_ptr": 524
+  },
+  "dynamic_call": {
+   "record_exact": 6,
+   "record_same_ptr": 12
+  },
+  "effect_record": {
+   "no_record": 130,
+   "record_exact": 38323
+  },
+  "flag_metadata": {
+   "record_exact": 793,
+   "record_same_ptr": 793
+  },
+  "helper_call": {
+   "record_exact": 10935,
+   "record_same_ptr": 8857
+  },
+  "identity_unproven": {
+   "record_exact": 1445133,
+   "record_same_ptr": 311523
+  },
+  "interaction_hint": {
+   "record_exact": 17297
+  },
+  "interaction_query": {
+   "record_exact": 67106,
+   "record_same_ptr": 40084
+  },
+  "interaction_select": {
+   "record_exact": 26422,
+   "record_same_ptr": 12646
+  },
+  "lua_to_v2_fidelity": {
+   "record_exact": 13224
+  },
+  "name_call": {
+   "record_exact": 3452,
+   "record_same_ptr": 6196
+  },
+  "needs_review": {
+   "record_exact": 72,
+   "record_same_ptr": 72
+  },
+  "noncall_structure": {
+   "record_exact": 480035
+  },
+  "registration": {
+   "record_exact": 77169,
+   "record_same_ptr": 465
+  },
+  "wired_action": {
+   "record_exact": 20165,
+   "record_same_ptr": 4
+  }
+ }
+}
