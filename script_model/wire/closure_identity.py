@@ -10,7 +10,7 @@ IR-LIB-NS/TABLE 须给出定义点。
 from . import closure_scope, closure_v2
 
 ROLE_PARAM_KINDS = {'e': 'Effect', 'tp': 'Player', 'eg': 'Group',
-                    'ep': 'Event', 'ev': 'Event', 're': 'Effect',
+                    'ep': 'Player', 'ev': 'Event', 're': 'Effect',
                     'r': 'Event', 'rp': 'Player', 'chk': 'Int'}
 STD_NAMES = None  # bound from primitive contract
 LIB_DOMAINS = ()  # bound from primitive contract (domain fn names)

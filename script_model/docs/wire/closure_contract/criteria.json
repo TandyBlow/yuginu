@@ -35,12 +35,28 @@
   {
    "id": "IR-PARAM-SELF",
    "conclusion": "库函数首参 c 为 Card",
-   "basis": "调用合同（各调用点首参均为卡对象）"
+   "basis": "调用合同（各调用点首参均为卡对象）",
+   "param_kinds": {
+    "c": "Card"
+   },
+   "param_note": "仅限函数首参（position 0）"
   },
   {
    "id": "IR-PARAM-HANDLER",
    "conclusion": "handler 形参 e/tp/eg/ep/ev/re/r/rp/chk 为 Effect/玩家/事件语境/整型（按回调合同）",
-   "basis": "S1 handlers 角色先例"
+   "basis": "S1 handlers 角色先例",
+   "param_kinds": {
+    "e": "Effect",
+    "tp": "Player",
+    "eg": "Group",
+    "ep": "Player",
+    "ev": "Event",
+    "re": "Effect",
+    "r": "Event",
+    "rp": "Player",
+    "chk": "Int"
+   },
+   "param_note": "handler 形参按 S1 角色表；ep 为事件玩家"
   },
   {
    "id": "IR-LOCAL-CREATE",
@@ -284,5 +300,5 @@
   ],
   "normalizations_beyond": "清单外任何规范化不允许；子集外构造=拒绝闭合"
  },
- "version": "criteria-v4"
+ "version": "criteria-v5"
 }

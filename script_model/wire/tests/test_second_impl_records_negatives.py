@@ -50,7 +50,8 @@ class NegativeTests(unittest.TestCase):
         case = neg.wrong_receiver_kind('p', record, self.view, self.names, {})
         self.assertTrue(case['detected'])
         self.assertNotEqual(case['observed'], 'agrees')
-        self.assertEqual(case['observed'], 'receiver_grounded_only')
+        self.assertIn(case['observed'], ('recv_kind_differs',
+                                        'receiver_grounded_only'))
 
     def test_wrong_numeric_argument_detected(self):
         record = dep('/functions/s.f/body/body/2',

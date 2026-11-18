@@ -17,11 +17,28 @@
 
 判据全部来自源码独立解析 + 记录字段，不读生产别的产物。
 """
+import json
+import pathlib
+
 from second_impl import lua_parse_stmt
 
 from . import records_repr, records_scope
 
 KIND_MAP = records_repr.KIND_MAP
+CONTRACT_DIR = (pathlib.Path(__file__).resolve().parents[1]
+                / 'closure_contract')
+_PARAM_KINDS = {}
+
+
+def param_kinds():
+    """冻结合同 A-3：身份规则的形参种类表（按参数名）。"""
+    if 'rules' not in _PARAM_KINDS:
+        data = json.loads((CONTRACT_DIR / 'criteria.json')
+                          .read_text('utf-8'))
+        _PARAM_KINDS['rules'] = {
+            rule['id']: rule.get('param_kinds') or {}
+            for rule in data.get('identity_rules_v2') or []}
+    return _PARAM_KINDS['rules']
 
 
 def _statements(src):
@@ -404,6 +421,17 @@ def check_ident(path, record, statements, top_statements=None, functions=None):
         # 只证明「名字在作用域里有依据」，不证明它的值/类型：
         # 参数与局部绑定都无法仅凭源码断言运行时种类，因此记为未判。
         if receiver in params:
+            expected = (param_kinds().get(rule) or {}).get(receiver)
+            if expected is not None:
+                if rule == 'IR-PARAM-SELF' and params[0] != receiver:
+                    row['status'] = 'rule_unchecked'
+                    row['reason'] = 'param_not_first'
+                    return row
+                row['expected_kind'] = expected
+                row['grounding'] = 'contract_abi'
+                row['status'] = ('agrees' if payload.get('recv_kind')
+                                 == expected else 'recv_kind_differs')
+                return row
             row['status'] = 'receiver_grounded_only'
             row['grounding'] = 'parameter'
             row['reason'] = 'parameter_kind_not_in_source'

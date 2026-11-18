@@ -70,18 +70,19 @@ class GroundingIsNotProofTests(unittest.TestCase):
                                 lambda _p: None, {}, self.returns)
         return rows[0]
 
-    def test_parameter_receiver_is_grounded_not_agreed(self):
+    def test_parameter_receiver_is_grounded_by_contract_abi(self):
         row = self.run_ident(ident('/functions/s.f/body/body/1/branches/0/cond',
                                    'IR-PARAM-SELF', 'Card'))
-        self.assertEqual(row['status'], 'receiver_grounded_only')
+        self.assertEqual(row['status'], 'agrees')
+        self.assertEqual(row['expected_kind'], 'Card')
 
-    def test_same_status_regardless_of_claimed_kind(self):
+    def test_claimed_kind_must_match_contract_abi(self):
         card = self.run_ident(ident('/functions/s.f/body/body/1/branches/0/cond',
                                     'IR-PARAM-SELF', 'Card'))
         effect = self.run_ident(ident('/functions/s.f/body/body/1/branches/0/cond',
                                       'IR-PARAM-SELF', 'Effect'))
-        self.assertEqual(card['status'], effect['status'])
-        self.assertNotEqual(card['status'], 'agrees')
+        self.assertEqual(card['status'], 'agrees')
+        self.assertEqual(effect['status'], 'recv_kind_differs')
 
     def test_unbound_receiver_is_reported(self):
         row = self.run_ident(ident('/functions/s.f/body/body/2/exprs/1/callee/obj',

@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """correspondence_identity_kind — O-IDENT `recv_kind` 的**可证子集**核验。
 
-只有四类接收者种类能从源码/冻结合同直接推出：
+从源码/冻结合同直接推出的接收者种类：
 - `IR-LOCAL-CREATE` → `Effect`（绑定右值是 `Effect.CreateEffect` 或 `x:Clone()`）；
 - `IR-ALIAS` → `Param`（接收者是函数形参）；
 - `IR-LIB-NS` → `EngineNS`/`Auxiliary`（全局命名空间调用）；
-- `IR-LIB-TABLE` → `Table`（库表点号调用）。
-其余（`Card`/`Effect`/`Group` 的运行时对象种类、`IR-PARAM-*`、`IR-CHAIN-RECV`）
-需要 ABI 参数类型/返回角色，未判。
+- `IR-LIB-TABLE` → `Table`（库表点号调用）；
+- `IR-PARAM-SELF` / `IR-PARAM-HANDLER` → 合同 `param_kinds` 的 ABI 种类
+  （A-3；首参/角色参数逐名登记）。
+其余（`IR-CHAIN-RECV`、未登记形参）未判。
 """
 import argparse
 import collections
@@ -22,6 +23,19 @@ from .correspondence_decl_check import _rhs_kind
 
 _MARKS = (b'"obligation": "O-IDENT"', b'"obligation":"O-IDENT"')
 LIB_KINDS = {'IR-LIB-NS': {'EngineNS', 'Auxiliary'}, 'IR-LIB-TABLE': {'Table'}}
+CONTRACT_DIR = (pathlib.Path(__file__).resolve().parents[1]
+                / 'closure_contract')
+_PARAM_KINDS = {}
+
+
+def param_kinds():
+    if 'rules' not in _PARAM_KINDS:
+        data = json.loads((CONTRACT_DIR / 'criteria.json')
+                          .read_text('utf-8'))
+        _PARAM_KINDS['rules'] = {
+            rule['id']: rule.get('param_kinds') or {}
+            for rule in data.get('identity_rules_v2') or []}
+    return _PARAM_KINDS['rules']
 
 
 def _file_sha(path):
@@ -88,6 +102,18 @@ def _check(record, call, params, defs, by_ptr, totals):
             totals['kind_unjudged'] += 1
             return
         if kind not in LIB_KINDS[rule]:
+            totals['C21_kind'] += 1
+            return
+    elif rule in ('IR-PARAM-SELF', 'IR-PARAM-HANDLER'):
+        receiver = call.get('receiver')
+        plist = params.get(call.get('function')) or []
+        expected = (param_kinds().get(rule) or {}).get(receiver)
+        if call.get('receiver_kind') != 'name' or expected is None \
+                or (rule == 'IR-PARAM-SELF'
+                    and (not plist or plist[0] != receiver)):
+            totals['kind_unjudged'] += 1
+            return
+        if kind != expected:
             totals['C21_kind'] += 1
             return
     else:

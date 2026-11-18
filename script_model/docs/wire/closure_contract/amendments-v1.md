@@ -30,3 +30,16 @@
 - 旧产物：`fields-v4` 的 full12 及此前交付保持原样，不重写；full13 起为 `fields-v5`。
 - 回滚：把 `field_contract.json` 恢复为 `fields-v4` 内容并重算 pin；full13 作废，
   重新生成 full14；full12 及旧交付 SHA 不变。
+
+## 2026-11-18 — `criteria-v4` → `criteria-v5`（A-3 形参 ABI）
+
+- 授权：`delegated-rulings-v1.md` §1 A-3 行（合同补 ABI 参数类型，逐角色附语料证据）。
+- 改动：`identity_rules_v2` 的 `IR-PARAM-SELF` 增 `param_kinds: {"c":"Card"}`
+  （仅首参）；`IR-PARAM-HANDLER` 增
+  `param_kinds: {"e":"Effect","tp":"Player","eg":"Group","ep":"Player","ev":"Event","re":"Effect","r":"Event","rp":"Player","chk":"Int"}`。
+- 修正：`ep`（事件玩家）在合同与生产/独立核验中统一为 `Player`；旧表误写 `Event`。
+- 同步：`manifest.json` pin；`slice_stage/records_attr.py`、
+  `slice_stage/correspondence_identity_kind.py` 据此判定 `recv_kind`；
+  `verify_closure_expect.ROLE_PARAM_KINDS` 同值。
+- 旧产物：`criteria-v4` 的 full12 及此前交付保持原样；full13 起为 `criteria-v5`。
+- 回滚：把 `criteria.json` 恢复为 v4 内容并重算 pin；full13 作废，重新生成 full14。

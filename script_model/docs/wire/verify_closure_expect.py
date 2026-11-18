@@ -7,7 +7,7 @@ from verify_closure_common import arg, body_of, handlername, try_resolve
 from verify_closure_context import DOMAIN_PATH, doc_at, ledger_rows
 
 ROLE_PARAM_KINDS = {'e': 'Effect', 'tp': 'Player', 'eg': 'Group',
-                    'ep': 'Event', 'ev': 'Event', 're': 'Effect',
+                    'ep': 'Player', 'ev': 'Event', 're': 'Effect',
                     'r': 'Event', 'rp': 'Player', 'chk': 'Int'}
 WIRING = ('SetCondition', 'SetCost', 'SetTarget', 'SetOperation', 'SetValue',
           'SetReplaceCode', 'SetDeclareCost')

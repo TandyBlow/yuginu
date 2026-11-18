@@ -18,6 +18,7 @@ SRC = ('function f(c,e)\n'
        ' e1:SetType(EFFECT_TYPE_SINGLE)\n'
        ' getmetatable(c)\n'
        ' bit.band(1,2)\n'
+       ' e:GetCode()\n'
        'end\n')
 CONSTS = frozenset({'EFFECT_TYPE_SINGLE'})
 B = '/functions/f/body/body'
@@ -25,6 +26,7 @@ PARAM = B + '/0/expr'
 LOCAL = B + '/2/expr'
 NS = B + '/3/expr'
 TABLE = B + '/4/expr'
+HANDLER = B + '/5/expr'
 
 
 def record(ptr, rule, recv_kind):
@@ -67,9 +69,21 @@ class KindTests(unittest.TestCase):
     def test_lib_table(self):
         self.assertEqual(run(TABLE, 'IR-LIB-TABLE', 'Table')['kind_proven'], 1)
 
-    def test_param_rule_unjudged(self):
+    def test_param_self_grounded_by_contract_abi(self):
         self.assertEqual(run(PARAM, 'IR-PARAM-SELF', 'Card')
-                         ['kind_unjudged'], 1)
+                         ['kind_proven'], 1)
+
+    def test_param_self_wrong_kind(self):
+        self.assertEqual(run(PARAM, 'IR-PARAM-SELF', 'Effect')
+                         ['C21_kind'], 1)
+
+    def test_param_handler_grounded_by_contract_abi(self):
+        self.assertEqual(run(HANDLER, 'IR-PARAM-HANDLER', 'Effect')
+                         ['kind_proven'], 1)
+
+    def test_param_handler_wrong_kind(self):
+        self.assertEqual(run(HANDLER, 'IR-PARAM-HANDLER', 'Card')
+                         ['C21_kind'], 1)
 
 
 if __name__ == '__main__':
