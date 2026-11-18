@@ -26,6 +26,7 @@
 | **新-4** | `summary.manifest_sha256` 的哈希约定：无换行逐行拼接 vs 文件字节 | 字段匹配无换行拼接（`6bf94fa8…`），文件 SHA 为 `3719846a…`；算术自洽`[实测]` | `summary-manifest-hash-v1.md`（A 认字段约定／B 改生成器／C 双字段） | 独立核验该字段的口径 |
 | **新-5** | 账本欠但交付无记录：`SetReset` 减法/嵌套、动态次数、未解析 handler、2 条注册 | **131 调用**（O-DURATION 127、O-LIMIT 1、O-OPERATION 1、O-REG 2）`[实测]` | `unrecorded-positions-full9-v1.md` §4（A 改生产／B 改合同／C 保留） | 131 调用的记录 |
 | **新-6** | 源码语义不在账本：未使用效果身份、公共库返回注册 | **131 调用**（O-IDENT 81、O-REG 50）`[实测]` | `unrecorded-positions-full9-v1.md` §4（身份：A 扩账/新账／B 认口径／C 保留；注册：并入 Q-§7） | 131 调用的登记口径 |
+| **新-7** | `struct_slot.child_keys` 缺 schema required 字段 | **963** 行（ForIn 418／ForNum 264／FuncLit 141／Goto 82／Label 58）`[实测]` | `second-impl-struct-child-keys-v1.md` §4（A 修生产／B 收窄合同／C 保留） | 963 行的结构完整性 |
 | **wire 冻结** | `script_model/wire/` 生产代码是否允许修改（既有 10+ 文件改动追认或回退） | 前一个 agent 已改 10+ 文件（未追认）；影响交付重生成与全部 SHA | `handover-state-v1.md` §二；当前无签字选项表 | 修绑定规则、扩码册/动作/终点、重生成交付 |
 
 ## 2 合同修订总开关（Q1–Q5，`[沿用]`）
