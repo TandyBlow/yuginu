@@ -53,6 +53,19 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
 - 口径坑：实例账本必须与被验收交付同一代重生成；旧账本会把新记录漏算。
 - 详见 `full12-acceptance-hpc-v1.md`；剩余 113 卡待逐条分析库 helper 形态。
 
+### 2026-11-18 晚批（Q-§7 B/C/D + A-3 + Q10，代码已提交）
+
+- Q-§7 B/C/D：130 个 `effect_key_without_records` 分四类（53 库内注册／51 空装配／
+  24 无直接注册／2 库效果 Clone），全部有可核记录；`fields-v5`。
+- A-3：`criteria-v5` 增 `IR-PARAM-SELF`/`IR-PARAM-HANDLER` 的 `param_kinds`；
+  `ep` 修正为 Player；`records_attr`/`correspondence_identity_kind` 据此接地。
+- Q10：`primitives-v3` 增 `PC-DUEL-GMATCHINGGROUP`（`return_roles=Group`）。
+- 本地 113 卡端到端：25,712 记录、0 differs、`no_record` 0、**113/113 clean**；
+  证据见 `q7-library-lifecycle-v2.md`、`a3-abi-grounding-v1.md`、
+  `q10-getmatchinggroup-v1.md`。
+- HPC 作业 `265377`（Q-§7+A-3，无 Q10）提交后，2026-11-18 20:20 起主机名与内网
+  地址均不可达（VPN 断开）；取回与 full14 提交待网络恢复。未用本地结果代替全池。
+
 
 
 ## 2 HPC 环境（只读探测，2026-11-18）

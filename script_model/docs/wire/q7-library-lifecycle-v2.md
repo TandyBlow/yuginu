@@ -56,10 +56,23 @@
 - `lifecycle_record` 形状：959/959 通过 `check_payload`。
 - 测试：wire+docs **953 passed / 105 skipped / 175 subtests**。
 
-## 5 HPC 待跑
+## 5 本地端到端（113 卡，`[本轮实测]`）
 
-- full13 全池重生成 + `full_pool_content` + **同代**逐实例账本 + acceptance。
-- full13 的 blocked / unverified / clean 以实测为准；本条不预写结果。
+在 Q-§7 B/C/D + A-3 + Q10 合并后的定向交付上：
+
+| 项 | 值 |
+| --- | --- |
+| 记录 | 25,712 |
+| `full_pool_content` | 25,712 `agrees` / **0 differs** |
+| 逐实例账本（113 卡裁剪账本） | `record_exact` 25,712 / `record_same_ptr` 4,800 / `no_record` **0** |
+| acceptance | **113 / 113 `accepted_clean`** |
+
+## 6 HPC 待跑
+
+- full14 全池重生成 + `full_pool_content` + **同代**逐实例账本 + acceptance。
+- full14 的 blocked / unverified / clean 以实测为准；本条不预写结果。
+- 2026-11-18 20:20 起 HPC 主机名/内网不可达（VPN 断开），full13 作业 `265377`
+  的取回与 full14 提交待网络恢复；不以本地 113 卡结果代替全池。
 - 旧 full12 与 full11 产物保留，不重写。
 
 ## 6 不表示什么
