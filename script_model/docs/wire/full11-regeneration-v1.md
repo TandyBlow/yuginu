@@ -92,7 +92,22 @@
 | `calls.jsonl` SHA | `6c980114…b314c`（与 full9 相同，源码/账本侧未变） |
 | `summary.json` SHA | `2e8cc7e4ef6bc90aa9ec60c1ce4f10cfe946f874f5fb0f107379d6b6232b63d8` |
 
-## 5 未完成：acceptance11
+## 5 子集验收（16 卡，`[本轮实测]`）
+
+为验证 A-1 修复对判定的影响，在 full11 上对 **16 个脚本**跑通了
+`full_pool_content` → `acceptance` 全链路（不是全池）：
+
+| 项 | 结果 |
+| --- | --- |
+| 脚本 | 3 个原绑定冲突脚本（`c10060427`／`c11136371`／`c12181376`）＋8 张试点卡＋5 个保真/内联 handler/循环/goto 样例 |
+| 记录 | 2,150（agrees 2,079／unjudged 71／**differs 0**） |
+| 判定 | **1 accepted_clean / 15 accepted_unverified / 0 blocked** |
+| 未判原因 | `receiver_grounded_only` 15（A-3 ABI）；`endpoint_not_in_contract` 2（Q10）；`pending_ruling` 16 |
+
+3 个原冲突脚本不再因 `differs` 落入 blocked；它们仍未通过，因为接收者种类与合同外终点
+两项未裁定。**不能把这 16 卡的结论外推到全池。**
+
+## 5b 未完成：acceptance11
 
 - `full_pool_content`（对 full11 的全池内容核验，产出 `per_script.jsonl` /
   `coverage.jsonl`）在运行中被系统以「内存不足」停止；系统说明这是资源停止，
