@@ -12,6 +12,7 @@
 
 判据只读源码独立解析 + 交付里的记录字段；不读生产别的产物。
 """
+import collections
 import hashlib
 import json
 import pathlib
@@ -137,14 +138,22 @@ def check_script(path, records, view, names, sources, funcs_cache,
     return rows
 
 
-def _source_loader(archive, cache):
+def _source_loader(archive, limit=256):
+    """有界源码缓存：逐脚本用完即走，避免 13k 份源码常驻内存。"""
+    cache = collections.OrderedDict()
+
     def load(path):
-        if path not in cache:
-            try:
-                cache[path] = archive.read(path).decode('utf-8')
-            except KeyError:
-                cache[path] = None
-        return cache[path]
+        if path in cache:
+            cache.move_to_end(path)
+            return cache[path]
+        try:
+            value = archive.read(path).decode('utf-8')
+        except KeyError:
+            value = None
+        cache[path] = value
+        if len(cache) > limit:
+            cache.popitem(last=False)
+        return value
 
     return load
 
@@ -160,7 +169,6 @@ def run(delivery_dir, out_dir, wanted=None, heartbeat=10.0, limit=None,
     out.mkdir(parents=True, exist_ok=True)
     names = records_content.primitive_names()
     returns = records_alias.primitive_returns()
-    source_cache = {}
     funcs_cache = {}
     started = time.monotonic()
     last_report = started
@@ -176,7 +184,7 @@ def run(delivery_dir, out_dir, wanted=None, heartbeat=10.0, limit=None,
                                             newline='\n') as per_script, \
             diffs_path.open('w', encoding='utf-8', newline=chr(10)) as diffs, \
             coverage_path.open('w', encoding='utf-8', newline=chr(10)) as cov_out:
-        sources = _source_loader(archive, source_cache)
+        sources = _source_loader(archive)
         manifest = (delivery / 'manifest.jsonl').read_text('utf-8').splitlines()
         wanted_set = set(wanted) if wanted else None
         for line in manifest:
