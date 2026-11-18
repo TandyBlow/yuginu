@@ -80,23 +80,24 @@
 | 控制 | 类别 | 动作 | 预期出口 | 状态 |
 | --- | --- | --- | --- | --- |
 | P1 | 漏译 | 删除该行的 `O-REPR-STRUCT` 记录 | `D7_record_absent` | 已执行（K1 同形） |
-| P2 | 重复行 | 复制该账本行 | `D4_row_multiple` | 纸面（未跑） |
+| P2 | 重复行 | 复制该账本行 | `D4_row_multiple` | 已执行（`C4_row_multiple`） |
 | P3 | 错字段 | 分别改 `function`/`kind`/`form`/`method`/`receiver`/`span` | `D5_*` | 已执行（K7 改 form；其余纸面） |
 | P4 | 错位置 | 把行挪到另一指针 | `D4_row_absent`＋`D10_row_without_source` | 已执行（K5/K9） |
 | P5 | 增译 | 在非调用位置插入 Invoke 行 | `D10_row_without_source` | 已执行（K4/K8） |
 | P6 | 置换歧义 | 同函数两次完全相同的调用，互换两行 | `D6_swap_ambiguous`（若 span 相同则不得判证） | 纸面（未跑） |
 | P7 | 记录缺失 | 删除交付记录 | `D7_record_absent` | 已执行（K1/K6） |
-| P8 | 记录指针 | 改记录 `evidence.source_ptr` | `D7_record_ptr_mismatch` | 纸面（未跑） |
-| P9 | 记录 SHA | 改记录 `identity.script_sha256` | `D7_record_sha_mismatch` | 纸面（未跑） |
-| P10 | 结构载荷 | 改 `struct_slot.name`／`child_keys` | `D8_name`／`D8_child_keys` | 纸面（未跑） |
+| P8 | 记录指针 | 改记录 `evidence.source_ptr` | `D7_record_ptr_mismatch` | 已执行（`C6_record_ptr_mismatch`） |
+| P9 | 记录 SHA | 改记录 `identity.script_sha256` | `D7_record_sha_mismatch` | 已执行（`C6_record_sha_mismatch`） |
+| P10 | 结构载荷 | 改 `struct_slot.name`／`child_keys` | `D8_name`／`D8_child_keys` | 已执行（`C7_struct_name`＋`C7_struct_child_keys`） |
 | P11 | 错参/错目标 | 改 `O-DEP` 的实参或终点 | `D9_arg_*`／`D9_endpoint_mismatch` | 已执行（K2/K3） |
 | P12 | 多余记录 | 插入一条无对应行的记录 | `D11_record_without_row` | 纸面（未跑） |
-| P13 | 版本闸 | 改账本行的 `source_sha256` | `D1`/C1 版本闸 | 纸面（未跑） |
+| P13 | 版本闸 | 改账本行的 `source_sha256` | `D1`/C1 版本闸 | 已执行（`C1_row_sha_mismatch`） |
 | P14 | 枚举锚 | 删调用-only 函数的语句行 | `D10_index_out_of_range`／`D4_row_absent` | 已执行（K10） |
 
-**已执行**的控制对应 `g4b-r9-rerun-2026-11-18.md` §4／§5 的 K1–K10；**纸面**控制只写了
-动作与预期出口，实例未跑，不得读成“已验证”。每类“故意造错 → 被捕获 → 归因”的记录在
-控制模块输出里，不在此表重复。
+**已执行**的控制对应 `g4b-r9-rerun-2026-11-18.md` §4／§5 的 K1–K10 与
+P2／P8／P9／P10／P13（共 11 项，11/11 捕获）；**纸面**控制（P6／P12，以及 P3 除 form
+外的字段）只写了动作与预期出口，实例未跑，不得读成“已验证”。每类“故意造错 →
+被捕获 → 归因”的记录在控制模块输出里，不在此表重复。
 
 ## 4 本文件不表示什么
 

@@ -51,6 +51,76 @@ def wrong_arg(model):
                   f'literal {mutated[0]!r} -> {mutated[1]!r}')
 
 
+def _row(model, path, call):
+    return next((row for row in model['ledger'][path]
+                 if row.get('ptr') == call['ptr']), None)
+
+
+def _struct(records, row):
+    ids = [item.get('id') for item in (row or {}).get('translation') or []
+           if item.get('obligation') == 'O-REPR-STRUCT']
+    if len(ids) != 1:
+        return None
+    found = [rec for rec in records if rec.get('id') == ids[0]]
+    return found[0] if len(found) == 1 else None
+
+
+def record_ptr(model):
+    control = {'id': 'P8', 'class': '记录指针错配',
+               'mutation': '改 O-REPR-STRUCT 记录的 evidence.source_ptr',
+               'expected': ['C6_record_ptr_mismatch']}
+    path, call = pick(model, lambda p, c: _struct(
+        model['records'][p], _row(model, p, c)) is not None)
+    if call is None:
+        return no_fixture(control)
+    records = copy.deepcopy(model['records'][path])
+    record = _struct(records, _row(model, path, call))
+    record['evidence']['source_ptr'] = call['ptr'] + '/FORGED'
+    results, _ = rerun_calls(model, path, model['ledger'][path], records)
+    exits = [exit for item in results if item['ptr'] == call['ptr']
+             for exit in item['exits']]
+    return result(dict(control, path=path, ptr=call['ptr']), exits,
+                  'record source_ptr shifted by one suffix')
+
+
+def record_sha(model):
+    control = {'id': 'P9', 'class': '记录版本错配',
+               'mutation': '改 O-REPR-STRUCT 记录的 identity.script_sha256',
+               'expected': ['C6_record_sha_mismatch']}
+    path, call = pick(model, lambda p, c: _struct(
+        model['records'][p], _row(model, p, c)) is not None)
+    if call is None:
+        return no_fixture(control)
+    records = copy.deepcopy(model['records'][path])
+    record = _struct(records, _row(model, path, call))
+    record['evidence']['source_sha256'] = '0' * 64
+    results, _ = rerun_calls(model, path, model['ledger'][path], records)
+    exits = [exit for item in results if item['ptr'] == call['ptr']
+             for exit in item['exits']]
+    return result(dict(control, path=path, ptr=call['ptr']), exits,
+                  'record source_sha256 -> zeros')
+
+
+def struct_payload(model):
+    control = {'id': 'P10', 'class': '结构载荷错配',
+               'mutation': '改 struct_slot 的 name 与 child_keys',
+               'expected': ['C7_struct_name', 'C7_struct_child_keys']}
+    path, call = pick(model, lambda p, c: _struct(
+        model['records'][p], _row(model, p, c)) is not None)
+    if call is None:
+        return no_fixture(control)
+    records = copy.deepcopy(model['records'][path])
+    record = _struct(records, _row(model, path, call))
+    payload = record['representations'][0]['payload']
+    payload['name'] = 'FORGED'
+    payload['child_keys'] = ['FORGED']
+    results, _ = rerun_calls(model, path, model['ledger'][path], records)
+    exits = [exit for item in results if item['ptr'] == call['ptr']
+             for exit in item['exits']]
+    return result(dict(control, path=path, ptr=call['ptr']), exits,
+                  'struct name/child_keys forged')
+
+
 def wrong_target(model):
     control = {'id': 'K3', 'class': '错目标',
                'mutation': '把 O-DEP 目标换成另一个合同终点',

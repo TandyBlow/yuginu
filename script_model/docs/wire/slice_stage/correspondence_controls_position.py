@@ -3,7 +3,8 @@
 import copy
 
 from . import correspondence_reverse
-from .correspondence_control_util import clean, no_fixture, rerun_calls, result
+from .correspondence_control_util import (clean, no_fixture, pick,
+                                          rerun_calls, result)
 
 
 def extra_row(model):
@@ -30,6 +31,40 @@ def extra_row(model):
         {call['ptr'] for call in model['slices'][path]['calls']})
     exits = [exit for item in reverse['unattributed'] for exit in item['exits']]
     return result(dict(control, path=path, ptr=ptr), exits, 'synthetic row added')
+
+
+def duplicate_row(model):
+    control = {'id': 'P2', 'class': '重复行',
+               'mutation': '复制一条真实账本行（同一指针两行）',
+               'expected': ['C4_row_multiple']}
+    path, call = pick(model, lambda p, c: True)
+    if call is None:
+        return no_fixture(control)
+    rows = copy.deepcopy(model['ledger'][path])
+    row = next(row for row in rows if row.get('ptr') == call['ptr'])
+    rows.append(copy.deepcopy(row))
+    results, _ = rerun_calls(model, path, rows, model['records'][path])
+    exits = [exit for item in results if item['ptr'] == call['ptr']
+             for exit in item['exits']]
+    return result(dict(control, path=path, ptr=call['ptr']), exits,
+                  'row duplicated at the same ptr')
+
+
+def row_sha(model):
+    control = {'id': 'P13', 'class': '版本闸',
+               'mutation': '把一条账本行的 source_sha256 改成零串',
+               'expected': ['C1_row_sha_mismatch']}
+    path, call = pick(model, lambda p, c: True)
+    if call is None:
+        return no_fixture(control)
+    rows = copy.deepcopy(model['ledger'][path])
+    row = next(row for row in rows if row.get('ptr') == call['ptr'])
+    row['source_sha256'] = '0' * 64
+    results, _ = rerun_calls(model, path, rows, model['records'][path])
+    exits = [exit for item in results if item['ptr'] == call['ptr']
+             for exit in item['exits']]
+    return result(dict(control, path=path, ptr=call['ptr']), exits,
+                  'row source_sha256 -> zeros')
 
 
 def enumeration_anchor(model):

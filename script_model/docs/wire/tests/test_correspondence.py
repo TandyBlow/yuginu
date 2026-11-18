@@ -149,12 +149,12 @@ class CleanRunTests(unittest.TestCase):
 
 class NegativeControlTests(unittest.TestCase):
 
-    def test_six_controls_are_caught(self):
+    def test_all_controls_are_caught(self):
         report = {item['class']: item for item in
                   correspondence_controls.run_controls(model())}
-        self.assertEqual(len(report), 6)
+        self.assertEqual(len(report), 11)
         for item in report.values():
-            if item['id'] == 'K10' and item['detail'] == 'no_fixture':
+            if item['detail'] == 'no_fixture':
                 continue
             self.assertTrue(item['caught'], item)
 

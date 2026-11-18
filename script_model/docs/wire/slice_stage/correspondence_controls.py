@@ -7,8 +7,9 @@ from . import correspondence_controls_content as content
 from . import correspondence_controls_position as position
 
 CONTROLS = (content.drop_record, content.wrong_arg, content.wrong_target,
-            position.extra_row, position.moved_row,
-            position.enumeration_anchor)
+            content.record_ptr, content.record_sha, content.struct_payload,
+            position.extra_row, position.moved_row, position.duplicate_row,
+            position.row_sha, position.enumeration_anchor)
 
 
 def run_controls(model):
