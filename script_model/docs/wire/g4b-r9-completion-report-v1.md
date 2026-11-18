@@ -99,6 +99,7 @@
 | acceptance `blocked` 分类 | 136 卡 | 全部由 Q-§7 `effect_key_without_records` 造成；按待裁定处理则 0 blocked / 13,181 unverified / 43 clean；见 `acceptance-q7-impact-v1.md` |
 | 结构载荷 `name` | 663,743 Call/Invoke 行 | 不符 0；literal/const_ref/op 非空 0／0／0；见 `second-impl-struct-call-names-v1.md` |
 | 结构载荷 `child_keys` | 1,143,778 行 | 缺 schema required **963** 行（ForIn 418/ForNum 264/FuncLit 141/Goto 82/Label 58）；待裁定，见 `second-impl-struct-child-keys-v1.md` |
+| 结构载荷 `op`（BinOp） | 227,795 行 | 不符 0；见 `second-impl-struct-binop-op-v1.md` |
 | `summary.manifest_sha256` 约定 | 13,224 行 manifest | 字段为无换行逐行拼接 SHA，不是文件 SHA；待裁定，见 `summary-manifest-hash-v1.md` |
 
 ## 5 未判与阻塞（不得由本报告代选）

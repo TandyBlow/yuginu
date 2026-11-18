@@ -39,6 +39,7 @@
 | `acceptance-q7-impact-v1.md` | Q-§7 对逐脚本验收判定的影响 | 136 blocked 卡 | 全部为 Q-§7 原因；按待裁定处理则 0 blocked / 13,181 unverified / 43 clean | `acceptance-q7-impact-v1.json` |
 | `second-impl-struct-call-names-v1.md` | 全池结构载荷 `name` 对账 | 663,743 行 | name 不符 0；literal/const_ref/op 非空 0／0／0 | `second-impl-struct-call-names-v1.json` |
 | `second-impl-struct-child-keys-v1.md` | `child_keys` 与 schema 字段集对账 | 1,143,778 行 | 缺 required **963**（ForIn 418/ForNum 264/FuncLit 141/Goto 82/Label 58）；多余 0 | `second-impl-struct-child-keys-v1.json` |
+| `second-impl-struct-binop-op-v1.md` | 结构载荷 `op` 全池对账 | 227,795 行 | `op` 不符 0；源码指针未命中 0 | `second-impl-struct-binop-op-v1.json` |
 | `summary-manifest-hash-v1.md` | summary `manifest_sha256` 约定 | 13,224 行 manifest | 字段匹配无换行拼接，不匹配文件 SHA；算术自洽；待裁定 | `summary-manifest-hash-v1.json` |
 | `second-impl-identity-local-rules-v1.md` | 全池 O-IDENT 本地规则 | 242,349 | 241,519 proven；**239 链头冲突**（60 脚本） | `second-impl-identity-local-rules-v1.json` |
 | `second-impl-lifecycle-registration-v1.md` | 全池 O-REG 生命周期 | 38,353 唯一生命周期 | 38,266 proven / 87 unjudged / 0 failed；assembly 224,991 键全有效 | `second-impl-lifecycle-registration-v1.json` |
@@ -98,11 +99,12 @@
 | `summary_manifest_hash.py` | summary `manifest_sha256` 约定核对（只读） |
 | `struct_call_names.py` | 全池结构载荷 name 对账（只读） |
 | `struct_child_keys_audit.py` | `child_keys` 与 schema 字段集对账（只读） |
+| `struct_binop_op.py` | BinOp 结构载荷 `op` 对账（只读） |
 | `call_only_anchor_pool.py` | C3' 池级全调用函数锚点（只读） |
 | `function_anchor_pool.py` | 顶层函数下标锚定覆盖（只读） |
 | `block_anchor_pool.py` | 语句块下标锚定覆盖（只读） |
 
-单测：`python -m pytest script_model/docs/wire/tests/ -q`（189 项）。
+单测：`python -m pytest script_model/docs/wire/tests/ -q`（191 项）。
 
 ## 3 本轮发现的真实缺陷（留证，未修）
 

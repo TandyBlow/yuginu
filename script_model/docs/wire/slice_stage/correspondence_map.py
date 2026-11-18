@@ -67,8 +67,12 @@ class Mapper(StatementMixin):
     def expr(self, node, ptr, function, stmt_line):
         kind = node.get('kind')
         if kind in EXPR_KIND:
-            self.nodes.append({'ptr': ptr, 'v2_kind': EXPR_KIND[kind],
-                               'line': stmt_line})
+            info = {'ptr': ptr, 'v2_kind': EXPR_KIND[kind], 'line': stmt_line}
+            if kind in ('binop', 'unop'):
+                info['op'] = node.get('op')
+            elif kind == 'name':
+                info['name'] = node.get('name')
+            self.nodes.append(info)
         if kind in ('name', 'number', 'string', 'literal', 'vararg'):
             return
         if kind == 'binop':
