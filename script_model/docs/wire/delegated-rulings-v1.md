@@ -75,14 +75,11 @@ agent 自动复核不得冒充；本文件不代签，项目完成仍以该条�
 - **不表示用户已逐项理解每个选项**：用户明确表示「看不懂」并委托决定；本文件用一句话
   理由与可逆性把每个选择固定下来，便于事后核对与撤销。
 
-**2026-11-18 状态注**：full12 为 43 clean／13,068 unverified／113 blocked；剩余 130 个
-`effect_key_without_records` 已按 Q-§7 B/C/D 逐条分类并在 113 卡定向交付中 130/130 有记录、
-`full_pool_content` 0 differs。A-3（`criteria-v5`）与 Q10（`primitives-v3`）合并后，
-同一 113 卡定向交付 25,712/25,712 `agrees`、0 differs、逐实例 `no_record` 0、
-acceptance **113/113 clean**。Q7 码册 7→689 对、Q8 动作 58 个后，同一 113 卡为
-**26,103 记录 / 0 differs / 113 clean**；2,204 卡样本 379,070 条 / 0 differs
-（9 条已知 `receiver_not_a_name` 未判）。**未做 full14 全池重生成与验收前，不得把
-113 blocked 或 88,427 `receiver_grounded_only`／6,208 `endpoint_not_in_contract` 读成 0**；
-HPC 于 2026-11-18 20:20 起不可达，全池结果待补。
+**2026-11-19 状态注**：full14（作业 266377）已完成：13,224 卡 / 2,294,354 记录 /
+agrees 2,294,354 / **differs 0**；同代逐实例账本 `record_exact` 2,294,354、
+`record_same_ptr` 353,076、`no_record` **0**；acceptance **13,224 accepted_clean**，
+blocked 0、unverified 0。**仍未完成**：353,076 个 `record_same_ptr` 是
+Q-CONTRACT-DOMAIN 待裁定项（`domain_call_slot` 未实现），O-UNCLASSIFIED-GAP 72，
+26,475 条人工抽审未做。`accepted_clean` 不等于全语义证明，不得读成项目完成。
 
 **本文件是用户授权下的代理裁定，不是用户逐项签署的专家意见；不构成对总目标的缩减。**
