@@ -4,7 +4,15 @@
 记录当前状态。**它不是项目完成，也不是验收通过**；它说明：在现有证据下，剩余工作全部
 需要用户裁定或人类抽审，agent 继续单方面推进只能重复同一条阻塞。
 
-## 1 当前逐脚本验收状态（`[沿用]` acceptance4，full9）
+## 1 当前逐脚本验收状态（`[本轮实测]` full11，HPC job 263674）
+
+2026-11-18 HPC 全池 acceptance 已完成（`full11-acceptance-hpc-v1.md`）：
+13,224 卡 **43 clean / 13,045 unverified / 136 blocked**，与 full9 判定相同；
+136 张 blocked 仍全部是 Q-§7 `instance_no_record`（153 实例）。full11 的
+`C10_binding_mismatch` 与 `C14_chain_mismatch` 已归零、C11 2,250,320/2,250,320，
+但这些内容修复没有改变验收判定——剩余门是 Q-§7／A-3／Q10。
+
+（以下为 full9 的原记录，保留对照。）
 
 | 判定 | 卡数 |
 | --- | --- |
