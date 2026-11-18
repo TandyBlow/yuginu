@@ -335,8 +335,17 @@ def _grant_refs_ok(path, creation, owner, refs, index):
         if statement is None or fnode is None:
             return False, 'grant_ref_unresolved'
         node = _resolve_within(statement, ref)
-        if not isinstance(node, dict) or node.get('kind') != 'invoke' \
-                or node.get('method') != 'SetLabelObject':
+        if not isinstance(node, dict):
+            return False, 'grant_ref_unresolved'
+        if node.get('kind') == 'invoke':
+            if node.get('method') != 'SetLabelObject':
+                return False, 'grant_ref_unresolved'
+        elif node.get('kind') == 'call':
+            callee = node.get('callee') or {}
+            if callee.get('kind') != 'field' \
+                    or callee.get('name') != 'SetLabelObject':
+                return False, 'grant_ref_unresolved'
+        else:
             return False, 'grant_ref_unresolved'
         args = node.get('args') or []
         if not args or args[0].get('kind') != 'name' \
