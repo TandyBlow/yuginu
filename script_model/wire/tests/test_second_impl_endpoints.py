@@ -68,8 +68,8 @@ class ContractClassificationTests(unittest.TestCase):
 
     def test_unregistered_names_are_out_of_contract(self):
         self.assertFalse(stage.in_contract('IsFaceup', self.engine, self.libs))
-        self.assertFalse(stage.in_contract('Duel.MoveToField', self.engine,
-                                           self.libs))
+        self.assertFalse(stage.in_contract('Duel.NotAContractEndpoint',
+                                           self.engine, self.libs))
 
     def test_classify_splits_sites(self):
         result = stage.classify({'SetCode': 3, 'IsFaceup': 2, 'Duel.X': 1},

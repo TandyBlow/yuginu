@@ -365,6 +365,412 @@
    },
    "return_roles": "Group",
    "basis": "full12 Q10：6,208 条 IR-LOCAL-QUERY 记录的 head_endpoint 均为 Duel.GetMatchingGroup（c20050865 等）"
+  },
+  {
+   "id": "PC-DUEL-BREAK-EFFECT",
+   "sig": "Duel.BreakEffect()",
+   "kind": "engine_action",
+   "rw": "BreakEffect 动作（Q8 全池终点）",
+   "basis": "full14 Q8：2095 条 O-ACTION 开放实例（Duel.BreakEffect）"
+  },
+  {
+   "id": "PC-DUEL-RELEASE",
+   "sig": "Duel.Release()",
+   "kind": "engine_action",
+   "rw": "Release 动作（Q8 全池终点）",
+   "basis": "full14 Q8：1092 条 O-ACTION 开放实例（Duel.Release）"
+  },
+  {
+   "id": "PC-DUEL-EQUIP",
+   "sig": "Duel.Equip()",
+   "kind": "engine_action",
+   "rw": "Equip 动作（Q8 全池终点）",
+   "basis": "full14 Q8：695 条 O-ACTION 开放实例（Duel.Equip）"
+  },
+  {
+   "id": "PC-DUEL-DISCARD-HAND",
+   "sig": "Duel.DiscardHand()",
+   "kind": "engine_action",
+   "rw": "DiscardHand 动作（Q8 全池终点）",
+   "basis": "full14 Q8：640 条 O-ACTION 开放实例（Duel.DiscardHand）"
+  },
+  {
+   "id": "PC-DUEL-CHANGE-POSITION",
+   "sig": "Duel.ChangePosition()",
+   "kind": "engine_action",
+   "rw": "ChangePosition 动作（Q8 全池终点）",
+   "basis": "full14 Q8：583 条 O-ACTION 开放实例（Duel.ChangePosition）"
+  },
+  {
+   "id": "PC-DUEL-SHUFFLE-HAND",
+   "sig": "Duel.ShuffleHand()",
+   "kind": "engine_action",
+   "rw": "ShuffleHand 动作（Q8 全池终点）",
+   "basis": "full14 Q8：549 条 O-ACTION 开放实例（Duel.ShuffleHand）"
+  },
+  {
+   "id": "PC-DUEL-NEGATE-ACTIVATION",
+   "sig": "Duel.NegateActivation()",
+   "kind": "engine_action",
+   "rw": "NegateActivation 动作（Q8 全池终点）",
+   "basis": "full14 Q8：382 条 O-ACTION 开放实例（Duel.NegateActivation）"
+  },
+  {
+   "id": "PC-DUEL-S-SET",
+   "sig": "Duel.SSet()",
+   "kind": "engine_action",
+   "rw": "SSet 动作（Q8 全池终点）",
+   "basis": "full14 Q8：345 条 O-ACTION 开放实例（Duel.SSet）"
+  },
+  {
+   "id": "PC-DUEL-OVERLAY",
+   "sig": "Duel.Overlay()",
+   "kind": "engine_action",
+   "rw": "Overlay 动作（Q8 全池终点）",
+   "basis": "full14 Q8：337 条 O-ACTION 开放实例（Duel.Overlay）"
+  },
+  {
+   "id": "PC-DUEL-MOVE-TO-FIELD",
+   "sig": "Duel.MoveToField()",
+   "kind": "engine_action",
+   "rw": "MoveToField 动作（Q8 全池终点）",
+   "basis": "full14 Q8：280 条 O-ACTION 开放实例（Duel.MoveToField）"
+  },
+  {
+   "id": "PC-DUEL-NEGATE-EFFECT",
+   "sig": "Duel.NegateEffect()",
+   "kind": "engine_action",
+   "rw": "NegateEffect 动作（Q8 全池终点）",
+   "basis": "full14 Q8：259 条 O-ACTION 开放实例（Duel.NegateEffect）"
+  },
+  {
+   "id": "PC-DUEL-SHUFFLE-DECK",
+   "sig": "Duel.ShuffleDeck()",
+   "kind": "engine_action",
+   "rw": "ShuffleDeck 动作（Q8 全池终点）",
+   "basis": "full14 Q8：256 条 O-ACTION 开放实例（Duel.ShuffleDeck）"
+  },
+  {
+   "id": "PC-DUEL-CREATE-TOKEN",
+   "sig": "Duel.CreateToken()",
+   "kind": "engine_action",
+   "rw": "CreateToken 动作（Q8 全池终点）",
+   "basis": "full14 Q8：250 条 O-ACTION 开放实例（Duel.CreateToken）"
+  },
+  {
+   "id": "PC-DUEL-NEGATE-RELATED-CHAIN",
+   "sig": "Duel.NegateRelatedChain()",
+   "kind": "engine_action",
+   "rw": "NegateRelatedChain 动作（Q8 全池终点）",
+   "basis": "full14 Q8：205 条 O-ACTION 开放实例（Duel.NegateRelatedChain）"
+  },
+  {
+   "id": "PC-DUEL-DISCARD-DECK",
+   "sig": "Duel.DiscardDeck()",
+   "kind": "engine_action",
+   "rw": "DiscardDeck 动作（Q8 全池终点）",
+   "basis": "full14 Q8：156 条 O-ACTION 开放实例（Duel.DiscardDeck）"
+  },
+  {
+   "id": "PC-DUEL-GET-CONTROL",
+   "sig": "Duel.GetControl()",
+   "kind": "engine_action",
+   "rw": "GetControl 动作（Q8 全池终点）",
+   "basis": "full14 Q8：153 条 O-ACTION 开放实例（Duel.GetControl）"
+  },
+  {
+   "id": "PC-DUEL-MOVE-SEQUENCE",
+   "sig": "Duel.MoveSequence()",
+   "kind": "engine_action",
+   "rw": "MoveSequence 动作（Q8 全池终点）",
+   "basis": "full14 Q8：152 条 O-ACTION 开放实例（Duel.MoveSequence）"
+  },
+  {
+   "id": "PC-DUEL-NEGATE-ATTACK",
+   "sig": "Duel.NegateAttack()",
+   "kind": "engine_action",
+   "rw": "NegateAttack 动作（Q8 全池终点）",
+   "basis": "full14 Q8：127 条 O-ACTION 开放实例（Duel.NegateAttack）"
+  },
+  {
+   "id": "PC-DUEL-RAISE-EVENT",
+   "sig": "Duel.RaiseEvent()",
+   "kind": "engine_action",
+   "rw": "RaiseEvent 动作（Q8 全池终点）",
+   "basis": "full14 Q8：124 条 O-ACTION 开放实例（Duel.RaiseEvent）"
+  },
+  {
+   "id": "PC-DUEL-SUMMON",
+   "sig": "Duel.Summon()",
+   "kind": "engine_action",
+   "rw": "Summon 动作（Q8 全池终点）",
+   "basis": "full14 Q8：96 条 O-ACTION 开放实例（Duel.Summon）"
+  },
+  {
+   "id": "PC-DUEL-RETURN-TO-FIELD",
+   "sig": "Duel.ReturnToField()",
+   "kind": "engine_action",
+   "rw": "ReturnToField 动作（Q8 全池终点）",
+   "basis": "full14 Q8：92 条 O-ACTION 开放实例（Duel.ReturnToField）"
+  },
+  {
+   "id": "PC-DUEL-SET-L-P",
+   "sig": "Duel.SetLP()",
+   "kind": "engine_action",
+   "rw": "SetLP 动作（Q8 全池终点）",
+   "basis": "full14 Q8：91 条 O-ACTION 开放实例（Duel.SetLP）"
+  },
+  {
+   "id": "PC-DUEL-SKIP-PHASE",
+   "sig": "Duel.SkipPhase()",
+   "kind": "engine_action",
+   "rw": "SkipPhase 动作（Q8 全池终点）",
+   "basis": "full14 Q8：79 条 O-ACTION 开放实例（Duel.SkipPhase）"
+  },
+  {
+   "id": "PC-DUEL-SYNCHRO-SUMMON",
+   "sig": "Duel.SynchroSummon()",
+   "kind": "engine_action",
+   "rw": "SynchroSummon 动作（Q8 全池终点）",
+   "basis": "full14 Q8：72 条 O-ACTION 开放实例（Duel.SynchroSummon）"
+  },
+  {
+   "id": "PC-DUEL-SORT-DECKTOP",
+   "sig": "Duel.SortDecktop()",
+   "kind": "engine_action",
+   "rw": "SortDecktop 动作（Q8 全池终点）",
+   "basis": "full14 Q8：71 条 O-ACTION 开放实例（Duel.SortDecktop）"
+  },
+  {
+   "id": "PC-DUEL-REMOVE-COUNTER",
+   "sig": "Duel.RemoveCounter()",
+   "kind": "engine_action",
+   "rw": "RemoveCounter 动作（Q8 全池终点）",
+   "basis": "full14 Q8：67 条 O-ACTION 开放实例（Duel.RemoveCounter）"
+  },
+  {
+   "id": "PC-DUEL-TOSS-DICE",
+   "sig": "Duel.TossDice()",
+   "kind": "engine_action",
+   "rw": "TossDice 动作（Q8 全池终点）",
+   "basis": "full14 Q8：64 条 O-ACTION 开放实例（Duel.TossDice）"
+  },
+  {
+   "id": "PC-DUEL-CHAIN-ATTACK",
+   "sig": "Duel.ChainAttack()",
+   "kind": "engine_action",
+   "rw": "ChainAttack 动作（Q8 全池终点）",
+   "basis": "full14 Q8：58 条 O-ACTION 开放实例（Duel.ChainAttack）"
+  },
+  {
+   "id": "PC-DUEL-NEGATE-SUMMON",
+   "sig": "Duel.NegateSummon()",
+   "kind": "engine_action",
+   "rw": "NegateSummon 动作（Q8 全池终点）",
+   "basis": "full14 Q8：50 条 O-ACTION 开放实例（Duel.NegateSummon）"
+  },
+  {
+   "id": "PC-DUEL-ADJUST-ALL",
+   "sig": "Duel.AdjustAll()",
+   "kind": "engine_action",
+   "rw": "AdjustAll 动作（Q8 全池终点）",
+   "basis": "full14 Q8：50 条 O-ACTION 开放实例（Duel.AdjustAll）"
+  },
+  {
+   "id": "PC-DUEL-TOSS-COIN",
+   "sig": "Duel.TossCoin()",
+   "kind": "engine_action",
+   "rw": "TossCoin 动作（Q8 全池终点）",
+   "basis": "full14 Q8：49 条 O-ACTION 开放实例（Duel.TossCoin）"
+  },
+  {
+   "id": "PC-DUEL-REMOVE-OVERLAY-CARD",
+   "sig": "Duel.RemoveOverlayCard()",
+   "kind": "engine_action",
+   "rw": "RemoveOverlayCard 动作（Q8 全池终点）",
+   "basis": "full14 Q8：42 条 O-ACTION 开放实例（Duel.RemoveOverlayCard）"
+  },
+  {
+   "id": "PC-DUEL-SHUFFLE-EXTRA",
+   "sig": "Duel.ShuffleExtra()",
+   "kind": "engine_action",
+   "rw": "ShuffleExtra 动作（Q8 全池终点）",
+   "basis": "full14 Q8：39 条 O-ACTION 开放实例（Duel.ShuffleExtra）"
+  },
+  {
+   "id": "PC-DUEL-ADJUST-INSTANTLY",
+   "sig": "Duel.AdjustInstantly()",
+   "kind": "engine_action",
+   "rw": "AdjustInstantly 动作（Q8 全池终点）",
+   "basis": "full14 Q8：38 条 O-ACTION 开放实例（Duel.AdjustInstantly）"
+  },
+  {
+   "id": "PC-DUEL-RELEASE-RITUAL-MATERIAL",
+   "sig": "Duel.ReleaseRitualMaterial()",
+   "kind": "engine_action",
+   "rw": "ReleaseRitualMaterial 动作（Q8 全池终点）",
+   "basis": "full14 Q8：38 条 O-ACTION 开放实例（Duel.ReleaseRitualMaterial）"
+  },
+  {
+   "id": "PC-DUEL-RAISE-SINGLE-EVENT",
+   "sig": "Duel.RaiseSingleEvent()",
+   "kind": "engine_action",
+   "rw": "RaiseSingleEvent 动作（Q8 全池终点）",
+   "basis": "full14 Q8：33 条 O-ACTION 开放实例（Duel.RaiseSingleEvent）"
+  },
+  {
+   "id": "PC-DUEL-CHANGE-ATTACK-TARGET",
+   "sig": "Duel.ChangeAttackTarget()",
+   "kind": "engine_action",
+   "rw": "ChangeAttackTarget 动作（Q8 全池终点）",
+   "basis": "full14 Q8：28 条 O-ACTION 开放实例（Duel.ChangeAttackTarget）"
+  },
+  {
+   "id": "PC-DUEL-CHANGE-TARGET-CARD",
+   "sig": "Duel.ChangeTargetCard()",
+   "kind": "engine_action",
+   "rw": "ChangeTargetCard 动作（Q8 全池终点）",
+   "basis": "full14 Q8：27 条 O-ACTION 开放实例（Duel.ChangeTargetCard）"
+  },
+  {
+   "id": "PC-DUEL-XYZ-SUMMON",
+   "sig": "Duel.XyzSummon()",
+   "kind": "engine_action",
+   "rw": "XyzSummon 动作（Q8 全池终点）",
+   "basis": "full14 Q8：27 条 O-ACTION 开放实例（Duel.XyzSummon）"
+  },
+  {
+   "id": "PC-DUEL-WIN",
+   "sig": "Duel.Win()",
+   "kind": "engine_action",
+   "rw": "Win 动作（Q8 全池终点）",
+   "basis": "full14 Q8：24 条 O-ACTION 开放实例（Duel.Win）"
+  },
+  {
+   "id": "PC-DUEL-SENDTO-EXTRA-P",
+   "sig": "Duel.SendtoExtraP()",
+   "kind": "engine_action",
+   "rw": "SendtoExtraP 动作（Q8 全池终点）",
+   "basis": "full14 Q8：24 条 O-ACTION 开放实例（Duel.SendtoExtraP）"
+  },
+  {
+   "id": "PC-DUEL-SWAP-CONTROL",
+   "sig": "Duel.SwapControl()",
+   "kind": "engine_action",
+   "rw": "SwapControl 动作（Q8 全池终点）",
+   "basis": "full14 Q8：20 条 O-ACTION 开放实例（Duel.SwapControl）"
+  },
+  {
+   "id": "PC-DUEL-CHANGE-CHAIN-OPERATION",
+   "sig": "Duel.ChangeChainOperation()",
+   "kind": "engine_action",
+   "rw": "ChangeChainOperation 动作（Q8 全池终点）",
+   "basis": "full14 Q8：19 条 O-ACTION 开放实例（Duel.ChangeChainOperation）"
+  },
+  {
+   "id": "PC-DUEL-EQUIP-COMPLETE",
+   "sig": "Duel.EquipComplete()",
+   "kind": "engine_action",
+   "rw": "EquipComplete 动作（Q8 全池终点）",
+   "basis": "full14 Q8：19 条 O-ACTION 开放实例（Duel.EquipComplete）"
+  },
+  {
+   "id": "PC-DUEL-LINK-SUMMON",
+   "sig": "Duel.LinkSummon()",
+   "kind": "engine_action",
+   "rw": "LinkSummon 动作（Q8 全池终点）",
+   "basis": "full14 Q8：18 条 O-ACTION 开放实例（Duel.LinkSummon）"
+  },
+  {
+   "id": "PC-DUEL-M-SET",
+   "sig": "Duel.MSet()",
+   "kind": "engine_action",
+   "rw": "MSet 动作（Q8 全池终点）",
+   "basis": "full14 Q8：15 条 O-ACTION 开放实例（Duel.MSet）"
+  },
+  {
+   "id": "PC-DUEL-READJUST",
+   "sig": "Duel.Readjust()",
+   "kind": "engine_action",
+   "rw": "Readjust 动作（Q8 全池终点）",
+   "basis": "full14 Q8：10 条 O-ACTION 开放实例（Duel.Readjust）"
+  },
+  {
+   "id": "PC-DUEL-REVEAL-SELECT-DECK-SEQUENCE",
+   "sig": "Duel.RevealSelectDeckSequence()",
+   "kind": "engine_action",
+   "rw": "RevealSelectDeckSequence 动作（Q8 全池终点）",
+   "basis": "full14 Q8：10 条 O-ACTION 开放实例（Duel.RevealSelectDeckSequence）"
+  },
+  {
+   "id": "PC-DUEL-SWAP-SEQUENCE",
+   "sig": "Duel.SwapSequence()",
+   "kind": "engine_action",
+   "rw": "SwapSequence 动作（Q8 全池终点）",
+   "basis": "full14 Q8：7 条 O-ACTION 开放实例（Duel.SwapSequence）"
+  },
+  {
+   "id": "PC-DUEL-SHUFFLE-SET-CARD",
+   "sig": "Duel.ShuffleSetCard()",
+   "kind": "engine_action",
+   "rw": "ShuffleSetCard 动作（Q8 全池终点）",
+   "basis": "full14 Q8：5 条 O-ACTION 开放实例（Duel.ShuffleSetCard）"
+  },
+  {
+   "id": "PC-DUEL-REMOVE",
+   "sig": "Duel.Remove()",
+   "kind": "engine_action",
+   "rw": "Remove 动作（Q8 全池终点）",
+   "basis": "full14 Q8：4 条 O-ACTION 开放实例（Duel.Remove）"
+  },
+  {
+   "id": "PC-DUEL-CHANGE-BATTLE-DAMAGE",
+   "sig": "Duel.ChangeBattleDamage()",
+   "kind": "engine_action",
+   "rw": "ChangeBattleDamage 动作（Q8 全池终点）",
+   "basis": "full14 Q8：3 条 O-ACTION 开放实例（Duel.ChangeBattleDamage）"
+  },
+  {
+   "id": "PC-DUEL-SWAP-DECK-AND-GRAVE",
+   "sig": "Duel.SwapDeckAndGrave()",
+   "kind": "engine_action",
+   "rw": "SwapDeckAndGrave 动作（Q8 全池终点）",
+   "basis": "full14 Q8：2 条 O-ACTION 开放实例（Duel.SwapDeckAndGrave）"
+  },
+  {
+   "id": "PC-DUEL-CHANGE-TARGET-PLAYER",
+   "sig": "Duel.ChangeTargetPlayer()",
+   "kind": "engine_action",
+   "rw": "ChangeTargetPlayer 动作（Q8 全池终点）",
+   "basis": "full14 Q8：1 条 O-ACTION 开放实例（Duel.ChangeTargetPlayer）"
+  },
+  {
+   "id": "PC-DUEL-CHANGE-TARGET-PARAM",
+   "sig": "Duel.ChangeTargetParam()",
+   "kind": "engine_action",
+   "rw": "ChangeTargetParam 动作（Q8 全池终点）",
+   "basis": "full14 Q8：1 条 O-ACTION 开放实例（Duel.ChangeTargetParam）"
+  },
+  {
+   "id": "PC-DUEL-ROCK-PAPER-SCISSORS",
+   "sig": "Duel.RockPaperScissors()",
+   "kind": "engine_action",
+   "rw": "RockPaperScissors 动作（Q8 全池终点）",
+   "basis": "full14 Q8：1 条 O-ACTION 开放实例（Duel.RockPaperScissors）"
+  },
+  {
+   "id": "PC-DUEL-MAJESTIC-COPY",
+   "sig": "Duel.MajesticCopy()",
+   "kind": "engine_action",
+   "rw": "MajesticCopy 动作（Q8 全池终点）",
+   "basis": "full14 Q8：1 条 O-ACTION 开放实例（Duel.MajesticCopy）"
+  },
+  {
+   "id": "PC-DUEL-CHANGE-ATTACKER",
+   "sig": "Duel.ChangeAttacker()",
+   "kind": "engine_action",
+   "rw": "ChangeAttacker 动作（Q8 全池终点）",
+   "basis": "full14 Q8：1 条 O-ACTION 开放实例（Duel.ChangeAttacker）"
   }
  ],
  "lib_domain_functions": [
@@ -437,5 +843,5 @@
    "basis": "D utility.lua:538/542"
   }
  ],
- "version": "primitives-v3"
+ "version": "primitives-v4"
 }

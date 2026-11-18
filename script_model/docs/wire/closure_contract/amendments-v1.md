@@ -71,3 +71,14 @@
   允许 `SetType` 写在 `SetCode` 之后（冻结语料实测 5 例）。
 - 旧产物：`criteria-v5` 的 full12 及此前交付保持原样；full14 起为 `criteria-v6`。
 - 回滚：把 `criteria.json` 恢复为 v5 内容并重算 pin；full14 作废。
+
+## 2026-11-18 — `primitives-v3` → `primitives-v4`（Q8 动作表）
+
+- 授权：`delegated-rulings-v1.md` §1 Q8 行（动作原子表扩到合同外 `Duel.*` 动作，
+  保留 `action_ref` 承载）。
+- 改动：`engine_endpoints` 增 58 个 `Duel.*` 动作，`kind=engine_action`（非 wired，
+  走 `action_ref`）；覆盖 full12 的 9,976 条 O-ACTION 开放实例。
+- 生成：从冻结总账 O-ACTION 开放实例枚举出未入合同的 `Duel` 方法（58 个）；
+  每个条目的 `sig`/`rw`/`basis` 记录方法与实例数。
+- 旧产物：`primitives-v3` 及此前交付保持原样；full14 起为 `primitives-v4`。
+- 回滚：把 `primitive_contract.json` 恢复为 v3 内容并重算 pin；full14 作废。
