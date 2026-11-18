@@ -60,9 +60,14 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
 - A-3：`criteria-v5` 增 `IR-PARAM-SELF`/`IR-PARAM-HANDLER` 的 `param_kinds`；
   `ep` 修正为 Player；`records_attr`/`correspondence_identity_kind` 据此接地。
 - Q10：`primitives-v3` 增 `PC-DUEL-GMATCHINGGROUP`（`return_roles=Group`）。
-- 本地 113 卡端到端：25,712 记录、0 differs、`no_record` 0、**113/113 clean**；
-  证据见 `q7-library-lifecycle-v2.md`、`a3-abi-grounding-v1.md`、
-  `q10-getmatchinggroup-v1.md`。
+- Q7：`criteria-v6` 码册 7→689 对（29,115 条 O-TRIGGER 实例）；
+  Q8：`primitives-v4` 增 58 个 `Duel.*` 动作（9,976 条 O-ACTION 实例）；
+  同名方法按接收者命名空间限定，避免 `aux.ChangeBattleDamage` 误配。
+- 本地 113 卡端到端（最终合同）：26,102 记录、0 differs、`no_record` 0、
+  **113/113 clean**；2,204 卡样本 379,070 条、0 differs（9 条已知
+  `receiver_not_a_name` 未判）。证据见 `q7-library-lifecycle-v2.md`、
+  `a3-abi-grounding-v1.md`、`q10-getmatchinggroup-v1.md`、
+  `q7-trigger-roster-v1.md`、`q8-action-table-v1.md`。
 - HPC 作业 `265377`（Q-§7+A-3，无 Q10）提交后，2026-11-18 20:20 起主机名与内网
   地址均不可达（VPN 断开）；取回与 full14 提交待网络恢复。未用本地结果代替全池。
 

@@ -79,8 +79,10 @@ agent 自动复核不得冒充；本文件不代签，项目完成仍以该条�
 `effect_key_without_records` 已按 Q-§7 B/C/D 逐条分类并在 113 卡定向交付中 130/130 有记录、
 `full_pool_content` 0 differs。A-3（`criteria-v5`）与 Q10（`primitives-v3`）合并后，
 同一 113 卡定向交付 25,712/25,712 `agrees`、0 differs、逐实例 `no_record` 0、
-acceptance **113/113 clean**。**未做 full14 全池重生成与验收前，不得把 113 blocked 或
-88,427 `receiver_grounded_only`／6,208 `endpoint_not_in_contract` 读成 0**；HPC 于
-2026-11-18 20:20 起不可达，全池结果待补。
+acceptance **113/113 clean**。Q7 码册 7→689 对、Q8 动作 58 个后，同一 113 卡为
+**26,102 记录 / 0 differs / 113 clean**；2,204 卡样本 379,070 条 / 0 differs
+（9 条已知 `receiver_not_a_name` 未判）。**未做 full14 全池重生成与验收前，不得把
+113 blocked 或 88,427 `receiver_grounded_only`／6,208 `endpoint_not_in_contract` 读成 0**；
+HPC 于 2026-11-18 20:20 起不可达，全池结果待补。
 
 **本文件是用户授权下的代理裁定，不是用户逐项签署的专家意见；不构成对总目标的缩减。**

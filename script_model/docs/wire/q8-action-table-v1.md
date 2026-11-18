@@ -35,11 +35,19 @@ basis: full14 Q8：<count> 条 O-ACTION 开放实例（Duel.<Method>）
 
 | 项 | 修前 | 修后 |
 | --- | --- | --- |
-| 记录数 | 26,025 | **26,104**（+79 O-ACTION） |
-| `full_pool_content` | 26,025 agrees | **26,104 / 26,104 agrees** |
+| 记录数 | 26,025 | **26,102**（+77 O-ACTION） |
+| `full_pool_content` | 26,025 agrees | **26,102 / 26,102 agrees** |
 | differs | 0 | **0** |
 | 逐实例 `no_record` | 0 | 0 |
 | acceptance | 113/113 clean | **113/113 clean** |
+
+## 3.1 接收者命名空间碰撞（已修）
+
+同名方法可能属于不同命名空间（如 `aux.ChangeBattleDamage` 与
+`Duel.ChangeBattleDamage`）。生产原先只按方法名查表，2,204 卡样本出现 9 条
+`endpoint_receiver_differs`。现在 `closure_rules.receiver_ok` 按合同签名的点号命名空间
+限定接收者（`Duel.`/`Effect.`/`Card.`/`Group.`/`Auxiliary.`）；冒号签名不变。
+修后同一 2,204 卡样本 **379,070 条、0 differs**（9 条 `rule_unchecked` 仍为已知未判）。
 
 ## 4 未完成
 
