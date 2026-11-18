@@ -8,15 +8,20 @@
 from . import closure_deps, closure_v2
 
 
+def _kind(node):
+    kind = node.get('node')
+    return 'Index' if kind == 'DynIndex' else kind
+
+
 def _receiver(node, ptr):
     if node.get('node') == 'Invoke':
         obj = node.get('obj') or {}
-        return {'kind': obj.get('node'), 'ptr': f"{ptr}/obj"}
+        return {'kind': _kind(obj), 'ptr': f"{ptr}/obj"}
     callee = node.get('callee') or {}
     if callee.get('node') == 'Field':
         obj = callee.get('obj') or {}
-        return {'kind': obj.get('node'), 'ptr': f"{ptr}/callee/obj"}
-    return {'kind': callee.get('node'), 'ptr': f"{ptr}/callee"}
+        return {'kind': _kind(obj), 'ptr': f"{ptr}/callee/obj"}
+    return {'kind': _kind(callee), 'ptr': f"{ptr}/callee"}
 
 
 def _endpoint(node):

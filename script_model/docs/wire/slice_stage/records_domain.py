@@ -18,6 +18,11 @@ def _endpoint(node):
     return callee.get('name')
 
 
+def _kind(value):
+    kind = str(value or '').lower()
+    return 'index' if kind == 'dynindex' else kind
+
+
 def _receiver(node, ptr):
     if node.get('kind') == 'invoke':
         return node.get('obj'), f'{ptr}/obj'
@@ -50,8 +55,8 @@ def check_record(path, record, index):
     recv, recv_ptr = _receiver(node, call_ptr)
     claimed = payload.get('receiver') or {}
     row['receiver_ptr'] = recv_ptr
-    claimed_kind = str(claimed.get('kind') or '').lower()
-    source_kind = str((recv or {}).get('kind') or '').lower()
+    claimed_kind = _kind(claimed.get('kind'))
+    source_kind = _kind((recv or {}).get('kind'))
     if claimed_kind != source_kind:
         row['status'] = 'receiver_kind_differs'
         return row

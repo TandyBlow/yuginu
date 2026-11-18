@@ -17,6 +17,9 @@ SRC = ('function s.f(c)\n'
        'end\n'
        'function s.g()\n'
        ' return Duel.GetMatchingGroup(nil,0,1,0,nil)\n'
+       'end\n'
+       'function s.h(c,p,race)\n'
+       ' return c[p][race]:Clear()\n'
        'end\n')
 PTR = '/functions/s.f/body/body/0/values/0'
 GPTR = '/functions/s.g/body/body/0/values/0'
@@ -67,6 +70,14 @@ class DomainRecordTests(unittest.TestCase):
         self.assertEqual(
             records_domain.check_record('p', payload, self.index)['status'],
             'args_differ')
+
+    def test_dynindex_receiver_agrees(self):
+        ptr = '/functions/s.h/body/body/0/values/0'
+        payload = record(ptr, 'Clear',
+                         {'kind': 'Index', 'ptr': ptr + '/obj'})
+        self.assertEqual(
+            records_domain.check_record('p', payload, self.index)['status'],
+            'agrees')
 
     def test_contract_shape(self):
         payload = record(PTR, 'IsFaceup')['representations'][0]['payload']
