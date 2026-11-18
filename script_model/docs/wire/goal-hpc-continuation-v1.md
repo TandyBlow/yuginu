@@ -64,8 +64,9 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
   Q8：`primitives-v4` 增 58 个 `Duel.*` 动作（9,976 条 O-ACTION 实例）；
   同名方法按接收者命名空间限定，避免 `aux.ChangeBattleDamage` 误配。
 - 本地 113 卡端到端（最终合同）：26,102 记录、0 differs、`no_record` 0、
-  **113/113 clean**；两个各 2,204 卡的互斥样本：379,070 条 / 0 differs（9 条已知
-  `receiver_not_a_name` 未判）与 382,954 条 / 0 differs（5 条同因未判）。证据见
+  **113/113 clean**；三个各 2,204 卡的互斥样本：379,070 条 / 0 differs（9 条已知
+  `receiver_not_a_name` 未判）、382,954 条 / 0 differs（5 条同因未判）、
+  382,903 条 / **382,903 agrees、0 differs、0 未判**。证据见
   `q7-library-lifecycle-v2.md`、`a3-abi-grounding-v1.md`、
   `q10-getmatchinggroup-v1.md`、`q7-trigger-roster-v1.md`、
   `q8-action-table-v1.md`。
