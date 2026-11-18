@@ -51,7 +51,7 @@
 | **D8 结构载荷** | 记录恰有 1 个 `struct_slot`；`node_kind`／`name`／`child_keys` 等于源码侧预期 | `D8_representation_count`／`D8_node_kind`／`D8_name`／`D8_child_keys` | 已执行（568/568） |
 | **D9 终点与实参** | 合同终点：`O-DEP` 的 target 与 args（数目/slot/ptr/kind/值）逐项相等；合同外终点：记 `D9_unjudged_endpoint`，不算失败 | `D9_dep_absent`／`D9_dep_multiple`／`D9_endpoint_mismatch`／`D9_argc_mismatch`／`D9_arg_slot_mismatch`／`D9_arg_ptr_mismatch`／`D9_arg_kind_mismatch`／`D9_arg_literal_mismatch`／`D9_unjudged_endpoint` | 已执行（545 proven／23 unjudged／0 failed） |
 | **D10 反向覆盖（账本→源码）** | 切片 `(path, fn)` 内每条 Invoke 行都是恰一个 `occ` 的像；无无源行、无越界下标、无无源函数 | `D10_row_without_source`／`D10_index_out_of_range`／`D10_function_without_source` | 已执行（568 命中；unattributed 0） |
-| **D11 反向覆盖（交付→账本）** | 切片内每条交付记录的 `id` 必须在账本 `translation[]` 中；`evidence.source_ptr` 等于该实例所在行的 ptr；义务码一致；无重复、无多余 | `D11_record_without_row`／`D11_record_ptr_mismatch`／`D11_record_obligation_mismatch`／`D11_record_multiple` | 已执行（5,193/5,193 匹配；0 未匹配／0 错配／0 重复） |
+| **D11 反向覆盖（交付→账本）** | 每条交付记录的 `id` 必须在账本 `translation[]` 中；`evidence.source_ptr` 等于该实例所在行的 ptr；义务码一致；无重复、无多余 | `D11_record_without_row`／`D11_record_ptr_mismatch`／`D11_record_obligation_mismatch`／`D11_record_multiple` | 已执行：切片 **5,193/5,193**；全池 **2,237,095/2,237,095**（0 伪造/0 错配/0 重复；另有 457,512 个无记录实例属缺口账，不在此判失败） |
 
 ### 2.1 充足性论证
 
