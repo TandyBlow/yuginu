@@ -64,10 +64,15 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
   Q8：`primitives-v4` 增 58 个 `Duel.*` 动作（9,976 条 O-ACTION 实例）；
   同名方法按接收者命名空间限定，避免 `aux.ChangeBattleDamage` 误配。
 - 本地 113 卡端到端（最终合同）：26,102 记录、0 differs、`no_record` 0、
-  **113/113 clean**；2,204 卡样本 379,070 条、0 differs（9 条已知
-  `receiver_not_a_name` 未判）。证据见 `q7-library-lifecycle-v2.md`、
-  `a3-abi-grounding-v1.md`、`q10-getmatchinggroup-v1.md`、
-  `q7-trigger-roster-v1.md`、`q8-action-table-v1.md`。
+  **113/113 clean**；两个各 2,204 卡的互斥样本：379,070 条 / 0 differs（9 条已知
+  `receiver_not_a_name` 未判）与 382,954 条 / 0 differs（5 条同因未判）。证据见
+  `q7-library-lifecycle-v2.md`、`a3-abi-grounding-v1.md`、
+  `q10-getmatchinggroup-v1.md`、`q7-trigger-roster-v1.md`、
+  `q8-action-table-v1.md`。
+- full14 输入包 `yuginu_q7v2c_patch.tar.gz` 与驱动 `_tmp_hpc_q7v2c.py` 已备好
+  （含 Q-§7/A-3/Q10/Q7/Q8 与接收者命名空间守卫）；VPN 恢复后提交。
+- 作业 `265377` 是 Q-§7+A-3 的 full13（无 Q10/Q7/Q8），若已完成也由 full14 取代；
+  其输出取回不改变完成判据。
 - HPC 作业 `265377`（Q-§7+A-3，无 Q10）提交后，2026-11-18 20:20 起主机名与内网
   地址均不可达（VPN 断开）；取回与 full14 提交待网络恢复。未用本地结果代替全池。
 
