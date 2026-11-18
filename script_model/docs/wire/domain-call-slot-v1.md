@@ -54,6 +54,13 @@ full16（作业 266424）：2,646,894 记录 / **agrees 2,646,894 / differs 0**�
 `aux.X()(c)` 这类被调者本身是调用的形态）；acceptance 13,224 clean。
 生产/核验器给这类动态调用写 `<dynamic>` 终点后，full17（作业 266488）重跑验证。
 
+本地对 full16 的 536 个 same_ptr 逐条重放（`[本轮实测]`）：524 个可由
+`domain_call_slot` 产出并通过独立核验；**12 个不是调用节点**（链式调用的
+`lhs`/`operand` 子表达式，如 `c22398665.RitualCheck` 的 `.../lhs/lhs/lhs`），
+`domain_call_slot` 不能也不应替它们编造 `call_ptr`。因此 full17 完成后的剩余
+`record_same_ptr` 预期为 **12**（若 full17 未超时），不是 0；这 12 个由结构原子覆盖，
+属 Q-CONTRACT-DOMAIN 的边界待裁定项。
+
 ## 4 未完成
 
 - full15 全池重生成 + 同代账本 + acceptance 未跑；上面的 113/2,204 是定向实测。
