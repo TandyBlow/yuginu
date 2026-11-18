@@ -1,0 +1,23 @@
+{
+ "delivery": "script_model/_out/pool_delivery_full11",
+ "run": "runs/fpc11_hpc",
+ "instances": "instance_ledger_full2/instances.jsonl",
+ "scripts": 13224,
+ "verdicts": {
+  "accepted_clean": 43,
+  "accepted_unverified": 13045,
+  "blocked": 136
+ },
+ "blocking_reasons": {
+  "endpoint_not_in_contract": 2723,
+  "instance_no_record": 136,
+  "pending_ruling": 13224,
+  "receiver_grounded_only": 13180,
+  "rule_unchecked": 15
+ },
+ "notes": {
+  "blocked": "有矛盾或缺记录，必须修代码或补记录",
+  "accepted_unverified": "无矛盾无缺记录，但有字段核验不了（不算通过）",
+  "accepted_clean": "三者皆无"
+ }
+}
