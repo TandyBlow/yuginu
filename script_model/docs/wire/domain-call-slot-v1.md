@@ -42,6 +42,14 @@ domain_call_slot: {endpoint: str, call_ptr: str,
 | 逐实例 | exact 383,034 / same_ptr 59,594 | **exact 442,520 / same_ptr 108** |
 | acceptance | 2,204 clean | **2,204 clean** |
 
+## 3.1 full15 实测与修正（`[本轮实测]`）
+
+full15（作业 266414）：13,224 脚本 / **2,646,894 记录** / agrees 2,646,852 /
+**differs 42**；42 条全是 `receiver_kind_differs`，集中在 `c24207889.lua`：
+V2 把 `c[p][race]:Clear()` 的接收者写成 `DynIndex`，独立 AST 写 `index`。
+生产与核验器统一 `DynIndex`→`Index` 后，单点复现为 `agrees`；full16 重跑验证。
+逐实例账本：`record_exact` 2,646,894、`record_same_ptr` **536**（full14 为 353,076）。
+
 ## 4 未完成
 
 - full15 全池重生成 + 同代账本 + acceptance 未跑；上面的 113/2,204 是定向实测。
