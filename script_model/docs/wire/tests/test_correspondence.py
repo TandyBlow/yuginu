@@ -147,12 +147,39 @@ class CleanRunTests(unittest.TestCase):
         self.assertEqual(reverse['unattributed'], [])
 
 
+class RecordReverseTests(unittest.TestCase):
+
+    def test_records_match_ledger(self):
+        rows, records, _base = build()
+        rev = correspondence_reverse.check_records(rows, records)
+        self.assertEqual(rev['unmatched'], [])
+        self.assertEqual(rev['mismatched'], [])
+        self.assertEqual(rev['matched'], 4)
+
+    def test_fabricated_record_is_flagged(self):
+        rows, records, _base = build()
+        fake = _record('/FORGED', 'O-REPR-STRUCT', 'struct_slot', {})
+        fake['id'] = 'script/c1.lua#/FORGED#O-REPR-STRUCT'
+        rev = correspondence_reverse.check_records(rows, records + [fake])
+        self.assertEqual(len(rev['unmatched']), 1)
+        self.assertIn('C11_record_without_row',
+                      rev['unmatched'][0]['exits'])
+
+    def test_record_ptr_mismatch_is_flagged(self):
+        rows, records, _base = build()
+        records[0]['evidence']['source_ptr'] = '/FORGED'
+        rev = correspondence_reverse.check_records(rows, records)
+        self.assertEqual(len(rev['mismatched']), 1)
+        self.assertIn('C11_record_ptr_mismatch',
+                      rev['mismatched'][0]['exits'])
+
+
 class NegativeControlTests(unittest.TestCase):
 
     def test_all_controls_are_caught(self):
         report = {item['class']: item for item in
                   correspondence_controls.run_controls(model())}
-        self.assertEqual(len(report), 11)
+        self.assertEqual(len(report), 12)
         for item in report.values():
             if item['detail'] == 'no_fixture':
                 continue

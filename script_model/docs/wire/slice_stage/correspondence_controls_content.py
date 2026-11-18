@@ -2,6 +2,7 @@
 """correspondence_controls_content — K1 漏译 / K2 错参 / K3 错目标。"""
 import copy
 
+from . import correspondence_reverse
 from .correspondence_control_util import (dep_args, dep_record, has_lit_arg,
                                           no_fixture, pick, rerun_calls, result)
 
@@ -119,6 +120,28 @@ def struct_payload(model):
              for exit in item['exits']]
     return result(dict(control, path=path, ptr=call['ptr']), exits,
                   'struct name/child_keys forged')
+
+
+def extra_record(model):
+    control = {'id': 'P12', 'class': '多余记录',
+               'mutation': '插入一条无对应账本实例的交付记录',
+               'expected': ['C11_record_without_row']}
+    path = sorted(model['paths'])[0] if model.get('paths') else None
+    if path is None:
+        return no_fixture(control)
+    records = copy.deepcopy(model['records'][path])
+    fake_id = f'{path}#/FORGED#O-REPR-STRUCT'
+    records.append({'id': fake_id, 'obligation': 'O-REPR-STRUCT',
+                    'claim': 'translated', 'basis_id': None,
+                    'representations': [],
+                    'evidence': {'source_ptr': '/FORGED',
+                                 'source_sha256': '0' * 64,
+                                 'target_refs': []},
+                    'deps': [], 'contract_versions': {}})
+    rev = correspondence_reverse.check_records(model['ledger'][path], records)
+    exits = [exit for item in rev['unmatched'] for exit in item['exits']]
+    return result(dict(control, path=path, ptr='/FORGED'), exits,
+                  'fake record added')
 
 
 def wrong_target(model):

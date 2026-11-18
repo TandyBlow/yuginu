@@ -56,3 +56,41 @@ def check_reverse(slice_result, rows, call_ptrs):
             out_of_scope[reason] = out_of_scope.get(reason, 0) + 1
     return {'matched': matched, 'out_of_scope': dict(sorted(out_of_scope.items())),
             'unattributed': unattributed}
+
+
+def check_records(rows, records):
+    """交付记录 → 账本实例（C11）：不得凭空增加，不得改指针/义务。
+
+    只查 `records → ledger`（伪造/错配），不查 `ledger → records`（未认领缺口
+    由缺口账登记，不在此判为失败）。
+    """
+    by_id, duplicate = {}, set()
+    for row in rows:
+        for inst in row.get('translation') or []:
+            iid = inst.get('id')
+            if iid in by_id:
+                duplicate.add(iid)
+            by_id[iid] = (row.get('ptr'), inst.get('obligation'))
+    matched, unmatched, mismatched, seen = 0, [], [], set()
+    for rec in records:
+        iid = rec.get('id')
+        if iid not in by_id:
+            unmatched.append({'id': iid, 'exits': ['C11_record_without_row']})
+            continue
+        if iid in seen:
+            mismatched.append({'id': iid, 'exits': ['C11_record_multiple']})
+            continue
+        seen.add(iid)
+        ptr, obligation = by_id[iid]
+        exits = []
+        if (rec.get('evidence') or {}).get('source_ptr') != ptr:
+            exits.append('C11_record_ptr_mismatch')
+        if rec.get('obligation') != obligation:
+            exits.append('C11_record_obligation_mismatch')
+        if exits:
+            mismatched.append({'id': iid, 'exits': exits})
+        else:
+            matched += 1
+    return {'records': len(records), 'matched': matched,
+            'unmatched': unmatched, 'mismatched': mismatched,
+            'ledger_duplicate_ids': sorted(duplicate)}

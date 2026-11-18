@@ -51,7 +51,7 @@
 | **D8 结构载荷** | 记录恰有 1 个 `struct_slot`；`node_kind`／`name`／`child_keys` 等于源码侧预期 | `D8_representation_count`／`D8_node_kind`／`D8_name`／`D8_child_keys` | 已执行（568/568） |
 | **D9 终点与实参** | 合同终点：`O-DEP` 的 target 与 args（数目/slot/ptr/kind/值）逐项相等；合同外终点：记 `D9_unjudged_endpoint`，不算失败 | `D9_dep_absent`／`D9_dep_multiple`／`D9_endpoint_mismatch`／`D9_argc_mismatch`／`D9_arg_slot_mismatch`／`D9_arg_ptr_mismatch`／`D9_arg_kind_mismatch`／`D9_arg_literal_mismatch`／`D9_unjudged_endpoint` | 已执行（545 proven／23 unjudged／0 failed） |
 | **D10 反向覆盖（账本→源码）** | 切片 `(path, fn)` 内每条 Invoke 行都是恰一个 `occ` 的像；无无源行、无越界下标、无无源函数 | `D10_row_without_source`／`D10_index_out_of_range`／`D10_function_without_source` | 已执行（568 命中；unattributed 0） |
-| **D11 反向覆盖（交付→账本）** | 切片实例集合内每条记录 `evidence.source_ptr` 等于其账本行的 ptr；无多余记录 | `D11_record_without_row`／`D11_record_ptr_mismatch`／`D11_record_extra` | 已执行（D7 覆盖正向；额外记录 0） |
+| **D11 反向覆盖（交付→账本）** | 切片内每条交付记录的 `id` 必须在账本 `translation[]` 中；`evidence.source_ptr` 等于该实例所在行的 ptr；义务码一致；无重复、无多余 | `D11_record_without_row`／`D11_record_ptr_mismatch`／`D11_record_obligation_mismatch`／`D11_record_multiple` | 已执行（5,193/5,193 匹配；0 未匹配／0 错配／0 重复） |
 
 ### 2.1 充足性论证
 
@@ -90,12 +90,12 @@
 | P9 | 记录 SHA | 改记录 `identity.script_sha256` | `D7_record_sha_mismatch` | 已执行（`C6_record_sha_mismatch`） |
 | P10 | 结构载荷 | 改 `struct_slot.name`／`child_keys` | `D8_name`／`D8_child_keys` | 已执行（`C7_struct_name`＋`C7_struct_child_keys`） |
 | P11 | 错参/错目标 | 改 `O-DEP` 的实参或终点 | `D9_arg_*`／`D9_endpoint_mismatch` | 已执行（K2/K3） |
-| P12 | 多余记录 | 插入一条无对应行的记录 | `D11_record_without_row` | 纸面（未跑） |
+| P12 | 多余记录 | 插入一条无对应行的记录 | `D11_record_without_row` | 已执行（`C11_record_without_row`） |
 | P13 | 版本闸 | 改账本行的 `source_sha256` | `D1`/C1 版本闸 | 已执行（`C1_row_sha_mismatch`） |
 | P14 | 枚举锚 | 删调用-only 函数的语句行 | `D10_index_out_of_range`／`D4_row_absent` | 已执行（K10） |
 
 **已执行**的控制对应 `g4b-r9-rerun-2026-11-18.md` §4／§5 的 K1–K10 与
-P2／P8／P9／P10／P13（共 11 项，11/11 捕获）；**纸面**控制（P6／P12，以及 P3 除 form
+P2／P8／P9／P10／P12／P13（共 12 项，12/12 捕获）；**纸面**控制（P6，以及 P3 除 form
 外的字段）只写了动作与预期出口，实例未跑，不得读成“已验证”。每类“故意造错 →
 被捕获 → 归因”的记录在控制模块输出里，不在此表重复。
 

@@ -8,6 +8,7 @@ from . import correspondence_controls_position as position
 
 CONTROLS = (content.drop_record, content.wrong_arg, content.wrong_target,
             content.record_ptr, content.record_sha, content.struct_payload,
+            content.extra_record,
             position.extra_row, position.moved_row, position.duplicate_row,
             position.row_sha, position.enumeration_anchor)
 

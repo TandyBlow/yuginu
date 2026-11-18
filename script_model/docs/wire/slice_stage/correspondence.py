@@ -41,6 +41,9 @@ def run(zip_path, ledger_path, delivery_dir, contract_path, out_dir,
              'slices': {}, 'baseline': {}}
     scripts, totals = {}, collections.Counter()
     reverse_all = collections.Counter()
+    records_reverse = {'records': 0, 'matched': 0, 'unmatched': 0,
+                       'mismatched': 0, 'ledger_duplicate_ids': 0}
+    records_bad = []
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     with (out / 'calls.jsonl').open('w', encoding='utf-8', newline='\n') as calls_out:
@@ -55,6 +58,8 @@ def run(zip_path, ledger_path, delivery_dir, contract_path, out_dir,
             reverse = correspondence_reverse.check_reverse(
                 slice_result, ledger.get(path, []),
                 {call['ptr'] for call in slice_result['calls']})
+            rec_reverse = correspondence_reverse.check_records(
+                ledger.get(path, []), records.get(path, []))
             for result in results:
                 calls_out.write(json.dumps(dict(result, path=path),
                                            ensure_ascii=False,
@@ -81,6 +86,15 @@ def run(zip_path, ledger_path, delivery_dir, contract_path, out_dir,
             reverse_all.update(reverse['out_of_scope'])
             reverse_all['matched'] += reverse['matched']
             reverse_all['unattributed'] += len(reverse['unattributed'])
+            records_reverse['records'] += rec_reverse['records']
+            records_reverse['matched'] += rec_reverse['matched']
+            records_reverse['unmatched'] += len(rec_reverse['unmatched'])
+            records_reverse['mismatched'] += len(rec_reverse['mismatched'])
+            records_reverse['ledger_duplicate_ids'] += len(
+                rec_reverse['ledger_duplicate_ids'])
+            records_bad.extend(dict(item, path=path)
+                               for item in (rec_reverse['unmatched']
+                                            + rec_reverse['mismatched']))
             scripts[path] = {
                 'sha256': sources[path]['sha256'],
                 'functions_in_scope': sum(1 for block in slice_result['blocks']
@@ -90,7 +104,8 @@ def run(zip_path, ledger_path, delivery_dir, contract_path, out_dir,
                 'calls': len(results),
                 'skipped': slice_result['skipped'],
                 'anchors': anchors,
-                'reverse': reverse}
+                'reverse': reverse,
+                'records_reverse': rec_reverse}
             if progress:
                 progress(f'{path}: {len(results)} calls')
     controls = correspondence_controls.run_controls(model)
@@ -104,6 +119,8 @@ def run(zip_path, ledger_path, delivery_dir, contract_path, out_dir,
                   'sorted(script/c*.lua)[:limit]；不是抽样'},
         'totals': dict(sorted(totals.items())),
         'reverse': dict(sorted(reverse_all.items())),
+        'records_reverse': dict(records_reverse,
+                                samples=records_bad[:10]),
         'controls': controls,
         'scripts': scripts}
     (out / 'summary.json').write_text(
