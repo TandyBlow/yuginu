@@ -135,9 +135,9 @@ def _proven(doc, use_ptr, value, depth):
     return False
 
 
-def creation_ptr_at(doc, use_ptr, var, depth=0):
-    """使用点处 var 的最近词法可见且已证明的效果创建点；证不出→None。"""
-    if not var or depth > 4 or not use_ptr.startswith('/functions/'):
+def assignment_at(doc, use_ptr, var):
+    """使用点处 var 的最近词法可见赋值 → (stmt_ptr, value) 或 None。"""
+    if not var or not use_ptr.startswith('/functions/'):
         return None
     for stmts, index, prefix in reversed(_block_chain(doc, use_ptr)):
         for i in range(min(index + 1, len(stmts)) - 1, -1, -1):
@@ -147,13 +147,130 @@ def creation_ptr_at(doc, use_ptr, var, depth=0):
                     if isinstance(t, dict)]:
                 continue
             values = stmt.get('values') or []
-            if not values or not _proven(
-                    doc, f'{prefix}/{i}/values/0', values[0], depth):
+            if not values or _nested_write(stmts, i + 1, index, var):
                 return None
-            if _nested_write(stmts, i + 1, index, var):
-                return None
-            return f'{prefix}/{i}/values/0'
+            return f'{prefix}/{i}', values[0]
     return None
+
+
+def creation_ptr_at(doc, use_ptr, var, depth=0):
+    """使用点处 var 的最近词法可见且已证明的效果创建点；证不出→None。"""
+    if depth > 4:
+        return None
+    hit = assignment_at(doc, use_ptr, var)
+    if hit is None:
+        return None
+    stmt_ptr, value = hit
+    if not _proven(doc, stmt_ptr + '/values/0', value, depth):
+        return None
+    return stmt_ptr + '/values/0'
+
+
+LIBS = ('script/utility.lua', 'script/procedure.lua',
+        'script/constant.lua')
+
+
+def _shadowed(doc, use_ptr, name):
+    fn = fn_of(use_ptr)
+    fndef = (doc.get('functions') or {}).get(fn)
+    if fndef is None:
+        return True
+    params = [p.get('name') if isinstance(p, dict) else p
+              for p in fndef.get('params') or []]
+    if name in params:
+        return True
+    stack = [fndef.get('body')]
+    while stack:
+        node = stack.pop()
+        if isinstance(node, dict):
+            if node.get('node') == 'LocalAssign' and any(
+                    isinstance(t, dict) and t.get('id') == name
+                    for t in node.get('targets') or []):
+                return True
+            stack.extend(v for v in node.values()
+                         if isinstance(v, (dict, list)))
+        elif isinstance(node, list):
+            stack.extend(node)
+    return False
+
+
+def _utility_returns(name, depth=0, seen=None):
+    if depth > 4:
+        return None
+    seen = set(seen or ())
+    if name in seen:
+        return None
+    seen.add(name)
+    for lib_path in LIBS:
+        doc = doc_at(lib_path)
+        funcs = doc.get('functions') or {}
+        actual = 'Auxiliary.' + name if 'Auxiliary.' + name in funcs else name
+        fndef = funcs.get(actual)
+        if fndef is None:
+            continue
+        created = []
+        prefix = f'/functions/{actual}/body/body'
+        for stmt, ptr in walk_stmts(fndef.get('body', {}).get('body', []),
+                                    prefix):
+            if stmt.get('node') != 'ReturnStep':
+                continue
+            values = stmt.get('values') or []
+            if not values:
+                continue
+            value = values[0]
+            if value.get('node') == 'Lit' and value.get('value') in (None,
+                                                                     False):
+                continue
+            if value.get('node') == 'Name':
+                creation = creation_ptr_at(doc, ptr, value.get('id'))
+                if creation is None:
+                    return None
+                created.append(f'{lib_path}#{creation}')
+            elif value.get('node') == 'Call':
+                callee = value.get('callee') or {}
+                sub = (callee.get('name') or '').split('.')[-1]
+                obj = callee.get('obj') or {}
+                if not sub:
+                    return None
+                if obj and not (obj.get('node') == 'Name'
+                                and obj.get('id') in ('aux', 'Auxiliary')):
+                    return None
+                if _shadowed(doc, ptr, obj.get('id') if obj else sub):
+                    return None
+                sub_created = _utility_returns(sub, depth + 1, seen)
+                if sub_created is None:
+                    return None
+                created.append(sub_created)
+            else:
+                return None
+        if created and len(set(created)) == 1:
+            return created[0]
+    return None
+
+
+def library_creation_at(doc, use_ptr, var):
+    """卡内调用返回公共库创建的效果对象 → (call_ptr, lib_ptr) 或 None。"""
+    hit = assignment_at(doc, use_ptr, var)
+    if hit is None:
+        return None
+    stmt_ptr, value = hit
+    if not isinstance(value, dict) or value.get('node') != 'Call':
+        return None
+    callee = value.get('callee') or {}
+    name = (callee.get('name') or '').split('.')[-1]
+    obj = callee.get('obj') or {}
+    if not name:
+        return None
+    if obj and not (obj.get('node') == 'Name'
+                    and obj.get('id') in ('aux', 'Auxiliary')):
+        return None
+    check = obj.get('id') if obj else name
+    if _shadowed(doc, use_ptr, check):
+        return None
+    found = _utility_returns(name)
+    if found is None:
+        return None
+    return stmt_ptr + '/values/0', found
 
 
 def query_binding(doc, fn, var):

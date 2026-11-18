@@ -2,8 +2,9 @@
 """verify_closure_expect_more — 身份/原语/生命周期/声明/值表达式独立推导。"""
 from verify_closure_common import arg, body_of, try_resolve, value_fact
 from verify_closure_context import contract, doc_at, ledger_rows
-from verify_closure_expect import (creation_ptr_at, fn_of, param_binding,
-                                   row_of, walk_stmts)
+from verify_closure_expect import (creation_ptr_at, fn_of,
+                                   library_creation_at, param_binding, row_of,
+                                   walk_stmts)
 
 
 from verify_closure_expect_identity import method_of
@@ -92,8 +93,12 @@ def _effect_context(record):
                 if stmt.get('node') == 'LocalAssign' and \
                         (stmt.get('values') or [{}])[0] == effect.get(
                             'creation'):
-                    return name, owner, p + '/values/0', [{'ledger_ptr':
-                                                           ptr}]
+                    creation = p + '/values/0'
+                    lib = library_creation_at(doc, creation, owner)
+                    return (name, owner, creation,
+                            [{'ledger_ptr': ptr}],
+                            'library_return' if lib else 'local_create',
+                            lib[1] if lib else None)
         return None
     fn = fn_of(ptr)
     node = try_resolve(doc, ptr)
@@ -103,20 +108,27 @@ def _effect_context(record):
         for stmt, p in walk_stmts(body_of(doc, fn),
                                   f'/functions/{fn}/body/body'):
             if p + '/values/0' == ptr and stmt.get('node') == 'LocalAssign':
-                return (fn, stmt['targets'][0].get('id'), ptr, [])
+                return (fn, stmt['targets'][0].get('id'), ptr, [],
+                        'local_create', None)
         return None
     owner = (arg(node, 0) or {}).get('id')
     creation = creation_ptr_at(doc, ptr, owner) if owner else None
+    origin, lib_ptr = 'local_create', None
+    if creation is None and owner:
+        lib = library_creation_at(doc, ptr, owner)
+        if lib:
+            creation, lib_ptr = lib
+            origin = 'library_return'
     if creation is None:
         return None
-    return fn, owner, creation, []
+    return fn, owner, creation, [], origin, lib_ptr
 
 
 def expected_lifecycle(record):
     got = _effect_context(record)
     if got is None:
         return None
-    fn, owner, creation, ledger_refs = got
+    fn, owner, creation, ledger_refs, origin, lib_ptr = got
     path = record['id'].split('#')[0]
     omega = contract()['omega']
     assembly = []
@@ -141,9 +153,12 @@ def expected_lifecycle(record):
     if reg is None:
         return None
     return {'creation': {'call_ptr': creation, 'owner_kind': 'Card',
+                         'origin': origin, 'lib_creation_ptr': lib_ptr,
                          'source_candidates': [{'ptr': creation,
                                                 'verdict': 'used',
-                                                'reason': '唯一创建点'}]},
+                                                'reason': '库函数返回创建点（utility.lua）'
+                                                          if origin == 'library_return'
+                                                          else '唯一创建点'}]},
             'assembly': sorted(assembly),
             'registration': reg,
             'runtime_context': {'owner': owner, 'range': None},

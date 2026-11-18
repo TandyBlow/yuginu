@@ -17,6 +17,7 @@
 """
 import json
 import pathlib
+import re
 
 from . import (records_attr, records_content, records_repr, records_scope,
                records_trigger)
@@ -114,6 +115,34 @@ def _call_text(node):
     return (node or {}).get('text') or ''
 
 
+def _library_creation_ok(path, call_ptr, lib_ref):
+    """Q-§7：卡内库调用 → 公共库内已证明创建点；独立复核。"""
+    if not isinstance(lib_ref, str) or '#' not in lib_ref:
+        return False, 'lib_ref_missing'
+    lib_path, ptr = lib_ref.split('#', 1)
+    if lib_path not in ('script/utility.lua', 'script/procedure.lua',
+                        'script/constant.lua'):
+        return False, 'lib_path_unknown'
+    try:
+        from verify_closure_context import doc_at
+        from verify_closure_common import try_resolve
+        from verify_closure_expect import _proven, _utility_returns
+    except ImportError:
+        return False, 'verifier_import_failed'
+    doc = doc_at(lib_path)
+    node = try_resolve(doc, ptr)
+    if not isinstance(node, dict) or not _proven(doc, ptr, node, 0):
+        return False, 'lib_creation_not_proven'
+    call = try_resolve(doc_at(path), call_ptr)
+    callee = (call or {}).get('callee') or {}
+    name = (callee.get('name') or '').split('.')[-1]
+    if not name:
+        return False, 'card_call_unresolved'
+    if _utility_returns(name) != lib_ref:
+        return False, 'lib_return_mismatch'
+    return True, 'ok'
+
+
 def check_registration(path, record, index, records_by_id):
     payload = _payload(record)
     row = {'path': path, 'id': record.get('id'), 'obligation': 'O-REG'}
@@ -152,7 +181,15 @@ def check_registration(path, record, index, records_by_id):
             return row
         text = _call_text(node)
         row['creation_text'] = text
-        if not any(endpoint in text for endpoint in CREATE_ENDPOINTS):
+        creation_payload = payload.get('creation') or {}
+        if creation_payload.get('origin') == 'library_return':
+            ok, detail = _library_creation_ok(
+                path, creation, creation_payload.get('lib_creation_ptr'))
+            row['library_creation'] = detail
+            if not ok:
+                row['status'] = 'library_creation_unproved'
+                return row
+        elif not any(endpoint in text for endpoint in CREATE_ENDPOINTS):
             row['status'] = 'creation_not_effect_creation'
             return row
     registration = payload.get('registration') or {}

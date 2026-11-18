@@ -68,6 +68,7 @@ SCHEMA = {
         'mask_members': _list(STR), 'count': _nullable(INT)}),
     'lifecycle_record': _dict({
         'creation': _dict({'call_ptr': STR, 'owner_kind': STR,
+                           'origin': STR, 'lib_creation_ptr': _nullable(STR),
                            'source_candidates': _list(_dict(
                                {'ptr': STR, 'reason': STR,
                                 'verdict': STR}))}),

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """closure_lifecycle — O-REG 生命周期记录（V2 调用行取证，反自引）。"""
+from . import closure_lifecycle_lib as lib
 from . import closure_scope, closure_v2
 from .closure_rules import SET_ROLE
 
@@ -45,14 +46,25 @@ def _record(row, rows, var, ledger_ptr, creation_hint=None):
     实测 `script/c11136371.lua` 的注册记录就指到了另一个 `e1` 的创建点。
     """
     fn = row['function']
+    origin, lib_ptr = 'local_create', None
     if creation_hint:
         # /effects/N 行：冻结总账自己指明创建点（source_candidates[0]），
         # 仍需在源码里证明它确实新建了效果对象（`clone-creation-identity-v1.md`）。
         node = closure_v2.try_node(row['path'], creation_hint)
-        creation = creation_hint if closure_scope.proven_creation(
-            row['path'], creation_hint, node) else None
+        if closure_scope.proven_creation(row['path'], creation_hint, node):
+            creation = creation_hint
+        else:
+            alt = lib.library_creation_at(row['path'], creation_hint)
+            creation, lib_ptr = alt if alt else (None, None)
+            if alt:
+                origin = 'library_return'
     elif var and row['ptr'].startswith('/functions/'):
         creation = closure_scope.creation_ptr(row['path'], row['ptr'], var)
+        if creation is None:
+            alt = lib.library_creation(row['path'], row['ptr'], var)
+            creation, lib_ptr = alt if alt else (None, None)
+            if alt:
+                origin = 'library_return'
     else:
         creation = (closure_v2.creation_ptr(row['path'], fn, var) or
                     closure_scope.creation_ptr_unique(row['path'], fn, var))             if var else None
@@ -86,9 +98,12 @@ def _record(row, rows, var, ledger_ptr, creation_hint=None):
         return None
     return {
         'creation': {'call_ptr': creation, 'owner_kind': 'Card',
+                     'origin': origin, 'lib_creation_ptr': lib_ptr,
                      'source_candidates': [{'ptr': creation,
                                             'verdict': 'used',
-                                            'reason': '同一次绑定的创建点'}]},
+                                            'reason': '库函数返回创建点（utility.lua）'
+                                                      if origin == 'library_return'
+                                                      else '同一次绑定的创建点'}]},
         'assembly': sorted(assembly),
         'registration': registration,
         'runtime_context': {'owner': var, 'range': None},
@@ -136,6 +151,10 @@ def build(row, rows, versions):
         else:
             fn = _fn_of_creation(row['path'], node.get('creation'), rows,
                                  node.get('span'))
+        if fn is None:
+            hint0 = (row.get('source_candidates') or [None])[0]
+            if isinstance(hint0, str) and hint0.startswith('/functions/'):
+                fn = hint0.split('/')[2]
         row = dict(row)
         row['function'] = fn
     else:
