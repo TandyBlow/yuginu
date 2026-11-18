@@ -107,6 +107,24 @@
 3 个原冲突脚本不再因 `differs` 落入 blocked；它们仍未通过，因为接收者种类与合同外终点
 两项未裁定。**不能把这 16 卡的结论外推到全池。**
 
+## 5c 分块全池核验（9,200 / 13,224，被内存停止）
+
+一次全池 `full_pool_content` 被系统因内存不足停止后，改用每 200 脚本一个独立进程
+分块重跑；完成 **46 块 / 9,200 脚本** 后再次被系统因内存不足停止。系统要求不再
+自行重启，因此 4,024 个脚本未跑。
+
+| 项 | 结果 |
+| --- | --- |
+| 脚本 | **9,200 / 13,224** |
+| 记录 | 1,500,732 agrees／66,026 unjudged／**0 differs** |
+| 判定 | **25 accepted_clean / 9,077 accepted_unverified / 98 blocked** |
+| 阻塞原因 | `instance_no_record` 98（Q-§7） |
+| 未判原因 | `receiver_grounded_only` 9,174（A-3）；`endpoint_not_in_contract` 1,922（Q10）；`rule_unchecked` 11 |
+| `summary.json` SHA | `5dbeb9cf…dbc6d`；`scripts.jsonl` `c06c4313…7e03d` |
+
+这 9,200 卡的 `differs` 为 0；98 张 blocked 全部是 Q-§7 的记录缺口，不是内容差异。
+**未跑的 4,024 卡不能外推**；全池判定仍以全量 `acceptance11` 为准。
+
 ## 5b 未完成：acceptance11
 
 - `full_pool_content`（对 full11 的全池内容核验，产出 `per_script.jsonl` /
