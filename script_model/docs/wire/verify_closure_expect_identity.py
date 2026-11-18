@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """verify_closure_expect_identity — 身份规则/接收者种类/绑定链期望值。"""
 from verify_closure_context import contract, doc_at
-from verify_closure_expect import (ROLE_PARAM_KINDS, creation_ptr, fn_of,
+from verify_closure_expect import (ROLE_PARAM_KINDS, creation_ptr_at, fn_of,
                                    query_binding, row_of, wiring_ptr)
 
 
@@ -66,7 +66,7 @@ def expected_identity_proof(record, node):
                     'chain': self_chain}
         return {'rule_id': 'IR-ALIAS', 'recv_kind': 'Param',
                 'chain': lambda c: c[-1:] == [ptr]}
-    created = creation_ptr(doc, fn, receiver)
+    created = creation_ptr_at(doc, ptr, receiver)
     if created:
         return {'rule_id': 'IR-LOCAL-CREATE', 'recv_kind': 'Effect',
                 'chain': lambda c, p=created: c == [p, ptr]}

@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
 """closure_fidelity — Lua 侧整脚本结构扫描（词法 + 顶层 + 函数体）。
 
-顶层不再按名称抽子串：整份源码先词法化，再沿顶层切出**语句**，只允许
-`function <name>(...) ... end` 定义（其余顶层构造一律拒收，含擦除型赋值与
-条件包裹）。每个函数的定义上下文（顶层、唯一）由该切分确定，函数体用语句
-层解析器还原为结构清单，保留块归属/实参分组/运算符/括号/绑定/返回值个数。
-子集外语法抛错→调用方拒收（不静默通过）。
+顶层不再按名称抽子串：整份源码先词法化，再切出**顶层语句**（function 定义
+与其它语句都保留，顺序照源码）。每个函数的定义上下文（顶层、唯一）由切分
+确定，函数体用语句层解析器还原为结构清单，保留块归属/实参分组/运算符/
+括号/绑定/返回值个数。子集外语法抛错→调用方拒收（不静默通过）。
 """
 import zipfile
 
@@ -30,34 +29,6 @@ def _header_name(toks, i):
     if j >= len(toks) or toks[j] != ('op', '('):
         raise ValueError('function header without parameter list')
     return name, j
-
-
-def top_definitions(toks):
-    """沿顶层切出语句；只接受 function 定义。返回 [(name, tokens)]。"""
-    out, i = [], 0
-    while toks[i][0] != 'eof':
-        if toks[i] == ('op', ';'):
-            i += 1
-            continue
-        if toks[i] != ('kw', 'function'):
-            raise ValueError(f'top-level statement outside subset: '
-                             f'{toks[i]!r}')
-        name, _ = _header_name(toks, i)
-        depth, j = 0, i
-        while j < len(toks):
-            kind, value = toks[j]
-            if kind == 'kw' and value in OPENER:
-                depth += 1
-            elif kind == 'kw' and value in CLOSER:
-                depth -= 1
-                if depth == 0:
-                    break
-            j += 1
-        if depth != 0:
-            raise ValueError('unterminated block at top level')
-        out.append((name, toks[i:j + 1]))
-        i = j + 1
-    return out
 
 
 def _depth0_definitions(toks):
@@ -95,18 +66,29 @@ def _depth0_definitions(toks):
     return out
 
 
-def script_layout(src, strict=True):
-    """整份源码 → 顶层函数名序列与定义片段。
+def _top_statements(toks):
+    """顶层非 function 语句（Q3 保真面），顺序照源码。"""
+    chunk = Parser(list(toks) + [('eof', '')]).chunk()
+    return [stmt for stmt in chunk if stmt[0] not in ('function', 'noop')]
 
-    strict=True（根卡脚本）：顶层只允许 function 定义，其余顶层构造拒收。
+
+def script_layout_full(src, strict=True):
+    """整份源码 → (函数名, 定义片段, 顶层非 function 语句)。
+
+    strict=True（根卡脚本）：顶层非 function 语句纳入保真对账（Q3）。
     strict=False（库文件）：只采集块深度 0 的函数定义（整库保真不在本轮）。
     """
     toks = tokenize(src)
-    defs = top_definitions(toks) if strict else _depth0_definitions(toks)
+    defs = _depth0_definitions(toks)
     names = [name for name, _ in defs]
     if len(set(names)) != len(names):
         raise ValueError('duplicate top-level function definition')
-    return names, dict(defs)
+    return names, dict(defs), (_top_statements(toks) if strict else [])
+
+
+def script_layout(src, strict=True):
+    names, spans, _tops = script_layout_full(src, strict)
+    return names, spans
 
 
 def parse_definition(span, name):

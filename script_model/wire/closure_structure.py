@@ -4,7 +4,8 @@ from . import closure_v2
 
 SLOT_KEYS = ('body', 'values', 'args', 'branches', 'orelse', 'cond', 'lhs',
              'rhs', 'expr', 'targets', 'obj', 'callee', 'method', 'op',
-             'name', 'id', 'value')
+             'name', 'id', 'value',
+             'iter_exprs', 'var', 'start', 'stop', 'params', 'label')
 
 
 def payload(path, ptr):

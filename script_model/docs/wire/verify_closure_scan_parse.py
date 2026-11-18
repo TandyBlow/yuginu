@@ -70,10 +70,15 @@ class ExprParser:
             return ['const', ident]
         return ['name', ident]
 
+    def function_expr(self):
+        raise ValueError('function literal unsupported')
+
     def primary(self):
         tok = self.next()
         if tok[0] == 'name':
             node = self.name_node(tok[1])
+        elif tok == ('kw', 'function'):
+            node = self.function_expr()
         elif tok[0] == 'num':
             node = ['num', normalize_num(tok[1])]
         elif tok[0] == 'str':
@@ -85,7 +90,8 @@ class ExprParser:
         elif tok == ('op', '('):
             inner = self.expr()
             self.expect('op', ')')
-            node = inner if inner[0] == 'name' else ['paren', inner]
+            node = inner if inner[0] in ('name', 'const', 'num', 'str',
+                                         'bool', 'nil') else ['paren', inner]
         elif tok == ('op', '{'):
             node = self.table_body()
         else:
@@ -157,7 +163,8 @@ class ExprParser:
         elif tok == ('op', '('):
             inner = self.expr()
             self.expect('op', ')')
-            node = inner if inner[0] == 'name' else ['paren', inner]
+            node = inner if inner[0] in ('name', 'const', 'num', 'str',
+                                         'bool', 'nil') else ['paren', inner]
         else:
             raise ValueError(f'bad prefix {tok!r}')
         return self.suffix(node)

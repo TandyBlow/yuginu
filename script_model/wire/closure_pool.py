@@ -7,7 +7,7 @@
   有多少能被既有构造器认领、剩下的是哪一族」。
 - Ω 逐脚本取总账 translation[] 的 gap/unproven 原文键（不发明键）；
 - 构造器与试点同一批（closure_run._dispatch），不新增判据；
-- O-FIDELITY 不在此重算（保真扫描单独有全池实测记录），此处只按族计数。
+- O-FIDELITY 走 closure_run._fidelity 的脚本级保真报告（子集外→未认领）。
 """
 import json
 import pathlib
@@ -38,9 +38,6 @@ def _card_row(path, rows, rules, versions, detail=False):
     claimed, unclaimed = {}, []
     error = None
     for row, inst in open_inst:
-        if inst['obligation'] == 'O-FIDELITY':
-            unclaimed.append(inst)
-            continue
         try:
             records = closure_run._dispatch(row, rules, index, versions)
         except Exception as exc:  # 逐实例隔离：坏实例不拖垮整卡账

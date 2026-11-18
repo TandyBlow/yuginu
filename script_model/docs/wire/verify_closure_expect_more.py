@@ -2,7 +2,7 @@
 """verify_closure_expect_more — 身份/原语/生命周期/声明/值表达式独立推导。"""
 from verify_closure_common import arg, body_of, try_resolve, value_fact
 from verify_closure_context import contract, doc_at, ledger_rows
-from verify_closure_expect import (creation_ptr, fn_of, param_binding,
+from verify_closure_expect import (creation_ptr_at, fn_of, param_binding,
                                    row_of, walk_stmts)
 
 
@@ -37,7 +37,7 @@ def expected_decl_payload(record, node):
     if not roles:
         return None
     var = (row.get('callee') or {}).get('receiver_lexical')
-    binding = creation_ptr(doc_at(path), fn_of(ptr), var) if var else None
+    binding = creation_ptr_at(doc_at(path), ptr, var) if var else None
     arg0 = arg(node, 0)
     fact = value_fact(arg0)
     if fact['kind'] == 'lit':
@@ -106,7 +106,7 @@ def _effect_context(record):
                 return (fn, stmt['targets'][0].get('id'), ptr, [])
         return None
     owner = (arg(node, 0) or {}).get('id')
-    creation = creation_ptr(doc, fn, owner) if owner else None
+    creation = creation_ptr_at(doc, ptr, owner) if owner else None
     if creation is None:
         return None
     return fn, owner, creation, []

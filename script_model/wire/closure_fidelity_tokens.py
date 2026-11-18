@@ -33,7 +33,8 @@ def is_binop(tok):
 
 def normalize_num(text):
     try:
-        val = float(text)
+        val = float(int(text, 0)) if text[:2].lower() == '0x' \
+            else float(text)
     except ValueError:
         return text
     if val.is_integer():

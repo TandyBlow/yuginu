@@ -49,8 +49,6 @@ def deliver(out_dir, wanted=None, progress=500, heartbeat=10.0):
             index = {(row['path'], row['ptr']): row for row in rows}
             records = {}
             for row, inst in closure_pool._open_instances(rows):
-                if inst['obligation'] == 'O-FIDELITY':
-                    continue
                 for record in closure_run._dispatch(row, rules, index,
                                                     versions):
                     records[record['id']] = record

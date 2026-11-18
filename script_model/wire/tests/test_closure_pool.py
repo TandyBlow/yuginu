@@ -42,23 +42,22 @@ class PoolPreviewTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIsNone(row['error'])
 
-    def test_pilot_cards_claim_everything_but_fidelity(self):
-        """试点卡上：除 O-FIDELITY 外的每个开放实例都被同一批构造器认领。"""
+    def test_pilot_cards_claim_everything(self):
+        """试点卡上：每个开放实例都被同一批构造器认领（含 O-FIDELITY）。"""
         for path in CARDS:
             row = self.rows[path]
             with self.subTest(path=path):
-                self.assertEqual(row['unclaimed'], 1)
-                self.assertEqual(row['unclaimed_samples'].keys(), {'O-FIDELITY'})
+                self.assertEqual(row['unclaimed'], 0)
 
     def test_pilot_claims_are_exactly_the_preview_claims(self):
-        """试点卡的认领面 = 预览认领面 + 1 条 O-FIDELITY（预览不重算保真）。"""
+        """试点卡的认领面 = 交付记录面（预览与交付同一批构造器）。"""
         per_card = {}
         for record in _jsonl(PILOT / 'closure_records.jsonl'):
             per_card.setdefault(record['id'].split('#')[0], 0)
             per_card[record['id'].split('#')[0]] += 1
         for path in CARDS:
             with self.subTest(path=path):
-                self.assertEqual(per_card[path], self.rows[path]['claimed'] + 1)
+                self.assertEqual(per_card[path], self.rows[path]['claimed'])
         self.assertLessEqual(per_card[DOMAIN], self.rows[DOMAIN]['claimed'])
 
     def test_preview_claims_are_the_committed_ids(self):
