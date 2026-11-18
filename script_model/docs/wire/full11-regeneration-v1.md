@@ -43,6 +43,18 @@
 `summary.json` SHA：decl `5c393225…fdc7`；ident `d58ffb0d…623e`。
 两套件 `scripts_with_*_failure` 均为 **0**。
 
+新增 O-REG 与角色族在 full11 上的复核（`[本轮实测]`）：
+
+| 套件 | 规模 | 结果 | `summary.json` SHA |
+| --- | --- | --- | --- |
+| O-REG 生命周期 | 38,353 唯一生命周期 | 38,266 proven／87 unjudged／0 failed；`registration_ok` 38,353 | `c37c929e…ac0ee` |
+| 角色族（条件/代价/目标/处理） | 65,200 记录 | 65,198 proven／2 unjudged；库 handler 1,890 | `377ea76f…73c91` |
+| 时长/限制 | 19,851 记录 | 19,770 proven／81 unjudged；`mask_with_subtraction` 67（已知） | `0979bf86…0f5b1a` |
+| 触发码 | 699 记录 | 699 proven；`type_proven` 699 | `536189d6…3d8e` |
+| 动作 | 418 记录 | 418 proven；`unjudged_args` 0 | `ecb14a50…c8b12` |
+| `/effects/N`（账本侧） | 38,453 行 | 38,375 proven／78 unjudged（公共库返回） | `dedb06f5…5fb9f` |
+| `child_keys`（新-7） | 1,143,778 行 | 缺字段 **0**（原 963）、多余字段 0 | `012e975d…a1f507` |
+
 ## 3 记录→账本全池反向覆盖（`[本轮实测]`）
 
 | 项 | 值 |
