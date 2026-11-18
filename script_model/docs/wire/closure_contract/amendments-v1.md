@@ -56,3 +56,18 @@
 - 旧产物：`primitives-v2` 的 full12 及此前交付保持原样；full14 起为 `primitives-v3`。
 - 回滚：把 `primitive_contract.json` 恢复为 v2 内容并重算 pin；full14 作废，
   重新生成后续交付。
+
+## 2026-11-18 — `criteria-v5` → `criteria-v6`（Q7 触发码册）
+
+- 授权：`delegated-rulings-v1.md` §1 Q7 行（触发码册扩到全池不同 `(type,code)` 对）。
+- 改动：`code_roster` 由 7 条扩到 **689** 条；来源是冻结总账里 O-TRIGGER 开放实例
+  经生产 `code_slot` 在「全部码可认」临时表下枚举出的实际 `(effect_type, code)` 对。
+- 分类：按常量前缀/模式表逐条赋值（`EVENT_*`→event_trigger；
+  `CANNOT/DISABLE/LOCK/LIMIT`→rule_restriction；`PROC/GRANT/QP_ACT/ADD_EXTRA`→rule_grant；
+  `UPDATE/SET/CHANGE/ADD/REMOVE/INDESTRUCTABLE/IMMUNE/REDIRECT` 等→rule_modifier；
+  其余→passive_property）。分布 330/162/98/92/7。**分类是规则生成，不是逐条人工复核**；
+  `records_trigger` 只核对 `code`/`effect_type`，不核对 `code_class`；人工抽审仍须覆盖。
+- 核验器修正：`records_trigger` 的 `SetType` 收集窗口改为「绑定后到下一次同名绑定前」，
+  允许 `SetType` 写在 `SetCode` 之后（冻结语料实测 5 例）。
+- 旧产物：`criteria-v5` 的 full12 及此前交付保持原样；full14 起为 `criteria-v6`。
+- 回滚：把 `criteria.json` 恢复为 v5 内容并重算 pin；full14 作废。

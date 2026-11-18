@@ -77,6 +77,19 @@ class TriggerTests(unittest.TestCase):
         self.assertEqual(row['status'], 'effect_type_unchecked')
         self.assertEqual(row['reason'], 'no_set_type_between_binding_and_target')
 
+    def test_set_type_after_set_code_is_collected(self):
+        source = ('function s.f(c)\n'
+                  ' local e1=Effect.CreateEffect(c)\n'
+                  ' e1:SetCode(EFFECT_CHANGE_TYPE)\n'
+                  ' e1:SetType(EFFECT_TYPE_SINGLE)\n'
+                  ' c:RegisterEffect(e1)\n'
+                  'end\n')
+        row = rt.check_trigger(
+            'p', record('/functions/s.f/body/body/1/expr',
+                        'EFFECT_CHANGE_TYPE', 'EFFECT_TYPE_SINGLE'),
+            fpc.load_view(source)['index'])
+        self.assertEqual(row['status'], 'agrees')
+
     def test_wrong_effect_type_differs(self):
         row = self.check('/functions/s.initial_effect/body/body/2/expr',
                          'EFFECT_CANNOT_ATTACK', 'EFFECT_TYPE_QUICK_O')

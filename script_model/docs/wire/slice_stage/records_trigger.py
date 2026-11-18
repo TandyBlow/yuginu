@@ -54,6 +54,28 @@ def _binding_line(function_node, receiver, target_line=None):
     return None, None
 
 
+def _next_binding_line(function_node, receiver, after_line):
+    """同一接收者在下一次 `local receiver=…` 的行号（无则 None）。"""
+    lines = []
+
+    def walk(node):
+        if not isinstance(node, dict):
+            return
+        if node.get('kind') == 'local' and \
+                (node.get('names') or []) == [receiver]:
+            lines.append(node.get('line') or 0)
+        for value in node.values():
+            if isinstance(value, dict):
+                walk(value)
+            elif isinstance(value, list):
+                for item in value:
+                    walk(item)
+
+    walk(function_node)
+    later = [line for line in lines if line and line > after_line]
+    return min(later) if later else None
+
+
 def _set_type_lines(function_node, receiver):
     """本函数里 `receiver:SetType(...)` 的 (行号, 实参文本列表) 列表。"""
     found = []
@@ -122,9 +144,11 @@ def check_trigger(path, record, index):
         row['status'] = 'effect_type_unchecked'
         row['reason'] = 'binding_ambiguous_or_missing'
         return row
+    end_line = _next_binding_line(function_node, receiver, start_line)
     collected = [(line, args) for line, args in
                  _set_type_lines(function_node, receiver)
-                 if start_line <= line <= target_line]
+                 if start_line <= line and (end_line is None or
+                                            line < end_line)]
     row['set_type_lines'] = [line for line, _ in collected]
     if not collected:
         row['status'] = 'effect_type_unchecked'
