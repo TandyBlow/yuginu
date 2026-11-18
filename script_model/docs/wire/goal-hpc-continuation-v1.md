@@ -33,6 +33,20 @@
 HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 full9 判定相同，
 说明剩余门是 Q-§7／A-3／Q10，而不是 A-1 绑定。
 
+### Q-§7 批次（2026-11-18，进行中）
+
+- 合同 `fields-v3`→`fields-v4`：`lifecycle_record.creation` 增 `origin`／`lib_creation_ptr`；
+  `manifest.json` pin 同步；修订记录 `closure_contract/amendments-v1.md`。
+- 生产：`closure_lifecycle_lib.py` 跨 `utility/procedure/constant` 三库递归证明；
+  `closure_lifecycle.py` 写库返回创建点；`/effects/N` 无函数时从 `source_candidates` 取函数。
+- 独立：`verify_closure_expect*.py` 同规则；`records_reg._library_creation_ok` 全池复核。
+- 定向：`c12157563 /effects/0` 已认领（`procedure.lua#…AddRitualProcUltimate…`）；4 卡 0 differs。
+- 测试：wire 741 passed/105 skipped/175 subtests；docs 201 passed。
+- **HPC job `263910`**：full12 重生成 → full_pool_content → acceptance → 取回；
+  结果未出，不预判 136 blocked 能降到多少。
+
+
+
 ## 2 HPC 环境（只读探测，2026-11-18）
 
 | 项 | 值 |
