@@ -49,6 +49,10 @@ full15（作业 266414）：13,224 脚本 / **2,646,894 记录** / agrees 2,646,
 V2 把 `c[p][race]:Clear()` 的接收者写成 `DynIndex`，独立 AST 写 `index`。
 生产与核验器统一 `DynIndex`→`Index` 后，单点复现为 `agrees`；full16 重跑验证。
 逐实例账本：`record_exact` 2,646,894、`record_same_ptr` **536**（full14 为 353,076）。
+full16（作业 266424）：2,646,894 记录 / **agrees 2,646,894 / differs 0**；
+同代账本 exact 2,646,894、same_ptr 536（全是 `chained_call`/`dynamic_call`：
+`aux.X()(c)` 这类被调者本身是调用的形态）；acceptance 13,224 clean。
+生产/核验器给这类动态调用写 `<dynamic>` 终点后，full17（作业 266488）重跑验证。
 
 ## 4 未完成
 
