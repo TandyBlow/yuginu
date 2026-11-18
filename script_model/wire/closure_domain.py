@@ -31,6 +31,8 @@ def _endpoint(node):
     obj = callee.get('obj') or {}
     if callee.get('node') == 'Field' and obj.get('node') == 'Name':
         return f"{obj.get('id')}.{callee.get('name')}"
+    if callee.get('node') == 'Call':
+        return '<dynamic>'
     return callee.get('name') or callee.get('id')
 
 

@@ -20,6 +20,9 @@ SRC = ('function s.f(c)\n'
        'end\n'
        'function s.h(c,p,race)\n'
        ' return c[p][race]:Clear()\n'
+       'end\n'
+       'function s.d(c)\n'
+       ' return aux.X()(c)\n'
        'end\n')
 PTR = '/functions/s.f/body/body/0/values/0'
 GPTR = '/functions/s.g/body/body/0/values/0'
@@ -75,6 +78,16 @@ class DomainRecordTests(unittest.TestCase):
         ptr = '/functions/s.h/body/body/0/values/0'
         payload = record(ptr, 'Clear',
                          {'kind': 'Index', 'ptr': ptr + '/obj'})
+        self.assertEqual(
+            records_domain.check_record('p', payload, self.index)['status'],
+            'agrees')
+
+    def test_dynamic_call_agrees(self):
+        ptr = '/functions/s.d/body/body/0/values/0'
+        args = [{'slot': 0, 'value_kind': 'name', 'literal': 'c',
+                 'ptr': None}]
+        payload = record(ptr, '<dynamic>',
+                         {'kind': 'call', 'ptr': ptr + '/callee'}, args)
         self.assertEqual(
             records_domain.check_record('p', payload, self.index)['status'],
             'agrees')
