@@ -217,7 +217,8 @@ def prove(row):
             return _pack('IR-PARAM-SELF', 'Card', chain=chain[:4])
         return _pack('IR-ALIAS', 'Param',
                      chain=[_def_ptr(fn), row['ptr']])
-    created = closure_scope.creation_ptr(row['path'], row['ptr'], receiver)
+    created = closure_v2.creation_ptr(row['path'], fn, receiver) or \
+        closure_scope.creation_ptr(row['path'], row['ptr'], receiver)
     if created:
         return _pack('IR-LOCAL-CREATE', 'Effect', chain=[created,
                                                               row['ptr']])

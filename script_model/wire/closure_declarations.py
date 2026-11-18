@@ -55,7 +55,7 @@ def decl_slot(row, node, rules, versions):
         return None
     fact = _arg_fact(row, node, 0)
     var = (row['callee'] or {}).get('receiver_lexical')
-    binding = closure_scope.creation_ptr(row['path'], row['ptr'], var) \
+    binding = closure_v2.creation_ptr(row['path'], row['function'], var) \
         if var else None
     payload = {'role': role, 'effect_binding': binding, 'arg': fact}
     for inst in row['translation']:
