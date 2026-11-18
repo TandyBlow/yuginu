@@ -1,0 +1,178 @@
+{
+ "artifacts": {
+  "coverage_sha256": "a83d02cc96d34581ee49829e6a0ae15e54d061f4c986e0b3df614715ac6fb8f7",
+  "diffs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "per_script_sha256": "6ef4fb3e50e26e20079f0ff4fa0190c05ad7591e6a7b2613539dcd055699f303"
+ },
+ "by_obligation": {
+  "O-ACTION": {
+   "agrees": 10394
+  },
+  "O-CONDITION": {
+   "agrees": 12871
+  },
+  "O-COST": {
+   "agrees": 5204
+  },
+  "O-DECL-ATTR": {
+   "agrees": 226643
+  },
+  "O-DEP": {
+   "agrees": 347800
+  },
+  "O-DURATION": {
+   "agrees": 8125
+  },
+  "O-FIDELITY": {
+   "agrees": 13224
+  },
+  "O-IDENT": {
+   "agrees": 361517
+  },
+  "O-LIMIT": {
+   "agrees": 11726
+  },
+  "O-OPERATION": {
+   "agrees": 27932
+  },
+  "O-REG": {
+   "agrees": 76832
+  },
+  "O-REPR-STRUCT": {
+   "agrees": 1143778
+  },
+  "O-TARGET": {
+   "agrees": 19193
+  },
+  "O-TRIGGER": {
+   "agrees": 29115
+  }
+ },
+ "coverage": {
+  "O-CONDITION": {
+   "recorded": 12250,
+   "records_without_site": 576,
+   "sites": 12250,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 0,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-COST": {
+   "recorded": 4491,
+   "records_without_site": 713,
+   "sites": 4491,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 0,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-DEP": {
+   "recorded": 300235,
+   "records_without_site": 1843,
+   "sites": 343696,
+   "unrecorded_by_kind": {
+    "creation": 28273,
+    "hint": 13415,
+    "registration": 1773
+   },
+   "unrecorded_sites": 43461,
+   "unrecorded_with_contract_endpoint": 41688,
+   "unrecorded_without_contract_endpoint": 1773
+  },
+  "O-DEP@local_endpoint": {
+   "recorded": 0,
+   "records_without_site": 0,
+   "sites": 63134,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 63134,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-DEP@non_contract": {
+   "recorded": 0,
+   "records_without_site": 0,
+   "sites": 39768,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 39768,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-DURATION": {
+   "recorded": 6622,
+   "records_without_site": 0,
+   "sites": 6742,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 120,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-IDENT": {
+   "recorded": 33975,
+   "records_without_site": 2249,
+   "sites": 33979,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 4,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-LIMIT": {
+   "recorded": 11722,
+   "records_without_site": 0,
+   "sites": 11723,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 1,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-OPERATION": {
+   "recorded": 23958,
+   "records_without_site": 3365,
+   "sites": 23958,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 0,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-REG": {
+   "recorded": 36226,
+   "records_without_site": 21,
+   "sites": 36237,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 11,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-TARGET": {
+   "recorded": 19146,
+   "records_without_site": 36,
+   "sites": 19146,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 0,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-TRIGGER": {
+   "recorded": 27731,
+   "records_without_site": 0,
+   "sites": 31415,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 3684,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  }
+ },
+ "delivery": "script_model/_out/pool_delivery_full14",
+ "schema": "second-impl-full-pool-content-v1",
+ "statuses": {
+  "agrees": 2294354
+ },
+ "totals": {
+  "agrees": 2294354,
+  "differs": 0,
+  "records": 2294354,
+  "scripts": 13224,
+  "unjudged": 0
+ },
+ "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+}

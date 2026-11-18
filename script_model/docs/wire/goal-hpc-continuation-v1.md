@@ -75,11 +75,14 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
   （含 Q-§7/A-3/Q10/Q7/Q8 与接收者命名空间守卫）；VPN 恢复后提交。
 - 作业 `265377` 是 Q-§7+A-3 的 full13（无 Q10/Q7/Q8），若已完成也由 full14 取代；
   其输出取回不改变完成判据。
-- 2026-11-19：用户恢复 VPN 并让重试。full14 已提交，作业 **266377**（`cpu`，64G，
-  Q-§7+A-3+Q10+Q7+Q8，含身份链/别名/命名空间修正）；当前 `RUNNING`。
-  后台守望未重启（系统曾因内存不足停止）；改为轻量单次状态检查。
-- HPC 作业 `265377`（Q-§7+A-3，无 Q10）提交后，2026-11-18 20:20 起主机名与内网
-  地址均不可达（VPN 断开）；取回与 full14 提交待网络恢复。未用本地结果代替全池。
+- 2026-11-19：用户恢复 VPN 并让重试。full14 作业 **266377** 已完成
+  （00:05:48–00:40:37 CST）：**13,224 卡 / 2,294,354 记录 / agrees 2,294,354 /
+  differs 0**；同代逐实例账本 `record_exact` 2,294,354／`record_same_ptr` 353,076／
+  `no_record` **0**；acceptance **13,224 accepted_clean**，blocked 0、unverified 0，
+  `pending_ruling` 13,204 卡。详见 `full14-acceptance-hpc-v1.md`。
+- **仍未完成**：353,076 个 `record_same_ptr` 是 Q-CONTRACT-DOMAIN 待裁定项
+  （`domain_call_slot` 与码册未实现）；O-UNCLASSIFIED-GAP 72；26,475 条人工抽审未做。
+  `accepted_clean` 不等于全语义证明，不得读成项目完成。
 
 
 
