@@ -88,6 +88,12 @@ SCHEMA = {
     'fidelity_report': _dict({
         'lua_inventory_sha256': HASH, 'v2_inventory_sha256': HASH,
         'correspondences': INT, 'mismatches': INT}),
+    'domain_call_slot': _dict({
+        'endpoint': STR, 'call_ptr': STR,
+        'receiver': _dict({'kind': STR, 'ptr': _nullable(STR)}),
+        'args': _list(_dict({'slot': INT, 'value_kind': STR,
+                             'literal': SCALAR, 'ptr': _nullable(STR)})),
+        'order': INT}),
 }
 
 

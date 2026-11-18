@@ -82,3 +82,18 @@
   每个条目的 `sig`/`rw`/`basis` 记录方法与实例数。
 - 旧产物：`primitives-v3` 及此前交付保持原样；full14 起为 `primitives-v4`。
 - 回滚：把 `primitive_contract.json` 恢复为 v3 内容并重算 pin；full14 作废。
+
+## 2026-11-19 — `fields-v5` → `fields-v6`（Q-CONTRACT-DOMAIN）
+
+- 授权：`delegated-rulings-v1.md` §1 Q-CONTRACT-DOMAIN A（新增 `domain_call_slot`
+  载荷+终点码册）。
+- 改动：`payload_types.domain_call_slot`：
+  `{endpoint: str, call_ptr: str, receiver: {kind: str, ptr: str|null},
+  args: array<{slot: int, value_kind: enum{lit|const_ref|name|expr},
+  literal: str|int|float|bool|null, ptr: str|null}>, order: int}`。
+- 生产：`closure_run._dispatch` 对没有义务记录、指针本身是 `Invoke`/`Call` 的开放实例，
+  用 `closure_domain` 产 `domain_call_slot`；id 仍为该实例 id。
+- 独立：`slice_stage/records_domain.py` 逐条核对终点、接收者和实参；`full_pool_content`
+  按表示 kind 分派。
+- 旧产物：`fields-v5` 的 full14 及此前交付保持原样；full15 起为 `fields-v6`。
+- 回滚：把 `field_contract.json` 恢复为 v5 内容并重算 pin；full15 作废。

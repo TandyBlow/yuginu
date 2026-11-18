@@ -1,0 +1,53 @@
+# Q-CONTRACT-DOMAIN `domain_call_slot`（v1，2026-11-19）
+
+按 `delegated-rulings-v1.md` Q-CONTRACT-DOMAIN A：给「只有结构原子/兄弟义务覆盖」的
+开放实例补**调用语义**载荷。**不改变义务标签**：记录仍用该实例的 obligation/id；
+`domain_call_slot` 证明的是指针处那次调用的终点、接收者位置与实参，不是该义务的
+专属关系（如身份链、注册绑定）。full15 未跑前不写全池数。
+
+## 1 合同（`fields-v5` → `fields-v6`）
+
+```
+domain_call_slot: {endpoint: str, call_ptr: str,
+  receiver: {kind: str, ptr: str|null},
+  args: array<{slot: int, value_kind: enum{lit|const_ref|name|expr},
+               literal: str|int|float|bool|null, ptr: str|null}>, order: int}
+```
+
+## 2 生产与核验
+
+- `wire/closure_domain.py`：仅对 `Invoke`/`Call` 指针兜底；非调用不产记录。
+- `wire/closure_run.py::_dispatch`：义务构造器未产出记录的开放实例，加兜底。
+- `slice_stage/records_domain.py`：独立 AST 重新取终点/接收者/实参；`expr` 实参只比
+  slot 数，`lit=null` 接受源码 `nil`，数字按值、字符串去引号。
+- `slice_stage/full_pool_content.py`：按表示 kind 分派到 `records_domain`。
+
+## 3 定向实测（`[本轮实测]`）
+
+113 卡（此前 full14 的 4,409 个 `record_same_ptr`）：
+
+| 项 | full14 | +Domain 兜底 |
+| --- | --- | --- |
+| 记录 | 26,103 | **30,504** |
+| `full_pool_content` | 26,103 agrees | **30,504 agrees / 0 differs** |
+| 逐实例 | exact 26,103 / same_ptr 4,409 | **exact 30,504 / same_ptr 8** |
+| acceptance | 113 clean | **113 clean** |
+
+2,204 卡样本（i%6==1）：
+
+| 项 | full14 同代码 | +Domain 兜底 |
+| --- | --- | --- |
+| 记录 | 383,034 | **442,520** |
+| `full_pool_content` | 383,034 agrees | **442,520 agrees / 0 differs** |
+| 逐实例 | exact 383,034 / same_ptr 59,594 | **exact 442,520 / same_ptr 108** |
+| acceptance | 2,204 clean | **2,204 clean** |
+
+## 4 未完成
+
+- full15 全池重生成 + 同代账本 + acceptance 未跑；上面的 113/2,204 是定向实测。
+- 非调用指针不兜底：113 卡剩 **8** 个、2,204 卡剩 **108** 个 `record_same_ptr`；
+  全池量待 full15 实测。这些是结构原子已表达、但没有调用可写的形态。
+- `domain_call_slot` **不证明**义务专属语义（身份/注册/角色）；它只证明调用。
+- 26,475 条人工抽审未做。
+
+**本文件不构成完成声明。**
