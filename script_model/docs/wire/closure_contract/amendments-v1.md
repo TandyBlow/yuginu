@@ -43,3 +43,16 @@
   `verify_closure_expect.ROLE_PARAM_KINDS` 同值。
 - 旧产物：`criteria-v4` 的 full12 及此前交付保持原样；full13 起为 `criteria-v5`。
 - 回滚：把 `criteria.json` 恢复为 v4 内容并重算 pin；full13 作废，重新生成 full14。
+
+## 2026-11-18 — `primitives-v2` → `primitives-v3`（Q10 终点表）
+
+- 授权：`delegated-rulings-v1.md` §1 Q10 行（O-DEP 终点表扩到全池方法，与
+  Q-CONTRACT-DOMAIN 共用同一码册）。
+- 改动：`engine_endpoints` 增 `PC-DUEL-GMATCHINGGROUP`
+  （`Duel.GetMatchingGroup(f,p,l1,l2,extra)`，`kind=engine_read`，
+  `return_roles=Group`）；full12 的 6,208 条 `endpoint_not_in_contract` 全部是它。
+- 同步：`manifest.json` pin；生产 `closure_deps.bind` 与独立
+  `records_alias.primitive_returns` 均从合同读表，无额外硬编码。
+- 旧产物：`primitives-v2` 的 full12 及此前交付保持原样；full14 起为 `primitives-v3`。
+- 回滚：把 `primitive_contract.json` 恢复为 v2 内容并重算 pin；full14 作废，
+  重新生成后续交付。

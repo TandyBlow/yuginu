@@ -351,6 +351,20 @@
    "kind": "engine_register",
    "lifecycle": "registration；接收者身份经 IR-PARAM-SELF/IR-CHAIN-RECV",
    "basis": "P1 c11125718.lua:7；D utility.lua:445"
+  },
+  {
+   "id": "PC-DUEL-GMATCHINGGROUP",
+   "sig": "Duel.GetMatchingGroup(f,p,l1,l2,extra)",
+   "kind": "engine_read",
+   "param_roles": {
+    "f": "过滤器函数值",
+    "p": "玩家",
+    "l1": "己方 location",
+    "l2": "对方 location",
+    "extra": "附加参数（函数值/表）"
+   },
+   "return_roles": "Group",
+   "basis": "full12 Q10：6,208 条 IR-LOCAL-QUERY 记录的 head_endpoint 均为 Duel.GetMatchingGroup（c20050865 等）"
   }
  ],
  "lib_domain_functions": [
@@ -423,5 +437,5 @@
    "basis": "D utility.lua:538/542"
   }
  ],
- "version": "primitives-v2"
+ "version": "primitives-v3"
 }
