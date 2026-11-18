@@ -71,6 +71,16 @@ class ContractClassificationTests(unittest.TestCase):
         self.assertFalse(stage.in_contract('Duel.NotAContractEndpoint',
                                            self.engine, self.libs))
 
+    def test_method_name_collision_is_receiver_scoped(self):
+        from ..closure_rules import receiver_ok
+        entry = {'sig': 'Duel.ChangeBattleDamage()'}
+        self.assertTrue(receiver_ok(entry, {'receiver_lexical': 'Duel'}))
+        self.assertFalse(receiver_ok(entry, {'receiver_lexical': 'aux'}))
+        colon = {'sig': 'e:SetType(t)'}
+        self.assertTrue(receiver_ok(colon, {'receiver_lexical': 'e1'}))
+        aux = {'sig': 'Auxiliary.X()'}
+        self.assertTrue(receiver_ok(aux, {'receiver_lexical': 'aux'}))
+
     def test_classify_splits_sites(self):
         result = stage.classify({'SetCode': 3, 'IsFaceup': 2, 'Duel.X': 1},
                                 self.engine, self.libs)
