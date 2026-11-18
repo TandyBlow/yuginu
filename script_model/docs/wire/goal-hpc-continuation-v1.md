@@ -43,7 +43,9 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
 - 定向：`c12157563 /effects/0` 已认领（`procedure.lua#…AddRitualProcUltimate…`）；4 卡 0 differs。
 - 测试：wire 741 passed/105 skipped/175 subtests；docs 201 passed。
 - **HPC job `263910`**：full12 重生成 → full_pool_content → acceptance → 取回；
-  结果未出，不预判 136 blocked 能降到多少。
+  首次提交在 `closure_inputs.load_contract` 报 `frozen_contract_drift: primitive_contract.json`——
+  是 zip 路径 sed 误改了合同 JSON，使 pin 失配。已恢复合同、只对 `*.py` 打补丁，
+  重新提交 **job `263912`**。结果未出，不预判 136 blocked 能降到多少。
 
 
 
