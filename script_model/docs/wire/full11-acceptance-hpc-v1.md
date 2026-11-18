@@ -50,6 +50,20 @@ unverified、26,475 条人工抽审未开始。
 
 `summary.json` SHA：`9488e9cb…d34e39`；`scripts.jsonl` SHA：`1e9057ec…108b47`。
 
+## 3b 独立复核（3-agent workflow，2026-11-18）
+
+三个只读 agent 分别复算并在 journal 留档：
+
+- 计数/重叠：13,224 脚本、2,250,320 记录、2,155,628 agrees、94,692 unjudged、
+  **0 differs**；coverage 13,224 行；本地 9,200 卡重叠 **0 mismatch**。
+- 判定：43 / 13,045 / 136；blocked 实例和 **153**；unverified 实例和
+  88,427 / 6,208 / 57。`summary.json` 的 `blocking_reasons` 是**按卡出现次数**
+  （13,180 / 2,723 / 15），不是实例和；153 与 136 的差是单位语义，不是漂移。
+- `diffs.jsonl`：94,692 行全部为非 agrees；**0 行 `differs`**；全部 `O-IDENT`；
+  13,181 个路径（43 卡无未判行）。
+- 唯一异常：`progress.json` 是跑到 13,113 卡时的中途快照（2,224,913 记录），
+  与最终 per_script 不一致；仅作进度提示，不作为结果。
+
 ## 4 与 full9 的关系
 
 | 项 | full9 | full11 |
