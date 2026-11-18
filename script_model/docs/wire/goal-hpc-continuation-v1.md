@@ -1,0 +1,74 @@
+# HPC 续跑 goal（v1，2026-11-18）
+
+本文件恢复并具体化 `project-goal-pi-v1.md` 的**执行方式**，不改变其总目标、授权边界与
+完成判据：13,224 个脚本及依赖全部通过验收，人工抽审 ≥26,475 条，未完成为零。
+
+## 0 为什么改到 HPC
+
+本机（15.6GB，剩余 3.7GB）连续两次被系统以内存不足停止全池 `full_pool_content`：
+一次 13,224 卡的整跑、一次 200 卡/块的分块跑到 9,200 卡。这是运行环境限制，不是判据或
+代码失败。HPC 单节点可给 64GB，足以一次跑完全池。
+
+## 1 本 goal 的交付物
+
+| # | 交付物 | 判定 |
+| --- | --- | --- |
+| H1 | full11 全池 `per_script.jsonl` / `coverage.jsonl`（13,224 卡） | 每卡一行；`differs` 逐条归因 |
+| H2 | `acceptance11` 逐脚本判定（clean / unverified / blocked） | 13,224 卡全覆盖；blocked 逐项列原因 |
+| H3 | 已跑 9,200 卡与 HPC 全量结果的一致性核对 | 重叠部分逐字段相同 |
+| H4 | 取回结果的 SHA 与摘要，提交到仓库 | 版本化、可复核 |
+
+**不把 H1–H4 中任何一项单独读成项目完成**；A-3／Q10／Q-§7／Q7／Q8 未闭合项仍按未判列示，
+26,475 条人工抽审仍需人类执行。
+
+## 2 HPC 环境（只读探测，2026-11-18）
+
+| 项 | 值 |
+| --- | --- |
+| 主机 | `hpc.bnbu.edu.cn`（解析 `172.31.10.90`），校园网/VPN |
+| 主目录 | `/home/student/t330034047`（Lustre，12T 可用） |
+| Slurm | `sbatch`/`squeue`/`sinfo` 可用；分区 `cpu*`／`gpu`／`gpua100` |
+| 资源 | 计划 `cpu` 分区，`--mem=64G`，`--cpus-per-task=8`，`--time=02:00:00` |
+
+凭据不写入本文件；运行时从既有 `run_hpc_now.py` 读取，不打印。
+
+## 3 输入包
+
+`yuginu_hpc.tar.gz`（本地打包，硬链接暂存后 `gzip -1`）包含：
+
+```
+yuginu/script_model/docs/wire/           # 核验代码 + 合同 + export_v8
+yuginu/script_model/_out/v2.sqlite3      # 262M
+yuginu/script_model/_out/completeness_final/node_ledger.jsonl   # 1.5G
+yuginu/script_model/_out/pool_delivery_full11                   # 2.5G
+yuginu/instance_ledger_full2/instances.jsonl                    # 574M
+yuginu/script.zip                                               # 14M，冻结语料
+```
+
+解包到 `$HOME/yuginu`；把代码里的 `D:/software/MDPro3/Data/script.zip` 统一改为
+`script.zip`（作业 cwd = `$HOME/yuginu`）。
+
+## 4 作业步骤
+
+1. `python -m slice_stage.full_pool_content script_model/_out/pool_delivery_full11 runs/fpc11_hpc`
+   （13,224 卡；`coverage=True` 同时写 `coverage.jsonl`）。
+2. `python -c "from slice_stage import acceptance; acceptance.run(...)"`
+   输入 full11、`runs/fpc11_hpc`、`instance_ledger_full2/instances.jsonl`，输出
+   `runs/acceptance11_hpc`。
+3. 打包 `runs/fpc11_hpc/{per_script,coverage,diffs}.jsonl` 与
+   `runs/acceptance11_hpc/{scripts.jsonl,summary.json}` 取回本地。
+
+## 5 验收口径
+
+- H1：脚本数 13,224；`differs` 0（若非 0，逐条留证，不改规则凑相等）。
+- H2：三判定互斥且合计 13,224；blocked 逐卡列 `code`；unverified 按原因计数。
+- H3：与本地 `.git/pi-semantic-goal/runs/fpc11_chunked` 的 9,200 卡重叠部分逐字段相等。
+- 任何一项失败或部分完成，如实记录，不标完成。
+
+## 6 后续（本 goal 之外，仍需裁定/人类）
+
+- A-3 ABI、Q10 终点表、Q-§7 库返回、Q7 码册、Q8 动作表：按 `delegated-rulings-v1.md` 的
+  选择，但需在 HPC 结果稳定后再改合同并重生成，避免基线漂移。
+- 26,475 条人工抽审：人类执行，agent 不得冒充。
+
+**本文件是执行 goal 的恢复与具体化，不构成完成声明，也不改变总目标的任何条件。**
