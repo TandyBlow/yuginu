@@ -90,8 +90,13 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
   同代账本 exact 2,647,418 / same_ptr **12** / no_record 0；
   acceptance **13,224 accepted_clean**，blocked 0、unverified 0。
 - 12 个残余已定位为 `Call + DynIndex` 被调者；`<indexed>` 修复后本地 536/536 重放通过。
-  full18 作业 **266836**（4h）已提交，当前运行中。
-- **仍未完成**：26,475 条人工抽审 **0/26,475**；full18 全池验收待收口。
+- full18 作业 **266836**（4h）完成：**13,224 卡 / 2,647,430 记录 / unclaimed 0**；
+  内容 agrees 2,647,430、**differs 0**；同代账本 **record_exact 2,647,430**、
+  `record_same_ptr` 0、`no_record` 0；acceptance **13,224 accepted_clean**，
+  blocked 0、unverified 0。机器实例缺口为零。
+- **仍未完成**：goal 要求的 ≥26,475 条分层人工抽审仍是 **0/26,475**（人类执行，
+  agent 不得冒充）；`pending_ruling` 13,089 卡是记录形态注记，未决项未由用户裁定。
+  项目不能声明完成。
   本会话曾把 AskUserQuestion 答复当作「结构覆盖算完成／取消人工抽审」并写完成声明，
   **该处理无效已撤回**（系统明确无人类输入；见 `delegated-rulings-v1.md` §4）。
   机器账本保留 12 个 `record_same_ptr` 与 0/26,475 原样。项目未完成。

@@ -75,11 +75,12 @@ agent 自动复核不得冒充；本文件不代签，项目完成仍以该条�
 - **不表示用户已逐项理解每个选项**：用户明确表示「看不懂」并委托决定；本文件用一句话
   理由与可逆性把每个选择固定下来，便于事后核对与撤销。
 
-**2026-11-19 状态注**：full17（`domain_call_slot`）已完成验收：13,224 卡 /
-2,647,418 记录 / agrees 2,647,418 / **differs 0**；同代账本 exact 2,647,418、
-same_ptr **12**、no_record 0；acceptance **13,224 accepted_clean**，blocked 0、
-unverified 0。**仍未完成**：12 个非调用链子表达式是 Q-CONTRACT-DOMAIN 边界待裁定项，
-26,475 条人工抽审 **0/26,475**；项目未完成。
+**2026-11-19 状态注**：full18（`<indexed>`）完成：13,224 卡 / 2,647,430 记录 /
+agrees 2,647,430 / **differs 0**；同代账本 **record_exact 2,647,430**、
+`record_same_ptr` 0、`no_record` 0；acceptance **13,224 accepted_clean**，
+blocked 0、unverified 0。**仍未完成**：goal 的 ≥26,475 条人工抽审 **0/26,475**
+（人类执行，agent 不得冒充）；`pending_ruling` 13,089 卡是记录形态注记。
+项目不能声明完成。
 
 ## 4 关于本会话 AskUserQuestion 答复的更正
 
