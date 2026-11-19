@@ -17,6 +17,8 @@ def _endpoint(node):
         return f"{obj.get('name')}.{callee.get('name')}"
     if callee.get('kind') == 'call':
         return '<dynamic>'
+    if callee.get('kind') == 'index':
+        return '<indexed>'
     return callee.get('name')
 
 
