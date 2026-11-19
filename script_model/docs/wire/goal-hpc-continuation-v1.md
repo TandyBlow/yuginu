@@ -95,11 +95,12 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
   `record_same_ptr` 0、`no_record` 0；acceptance **13,224 accepted_clean**，
   blocked 0、unverified 0。机器实例缺口为零。
 - **仍未完成**：goal 要求的 ≥26,475 条分层人工抽审仍是 **0/26,475**（人类执行，
-  agent 不得冒充）；`pending_ruling` 13,089 卡是记录形态注记，未决项未由用户裁定。
+  agent 不得冒充）；`pending_ruling` 13,089 卡对应 42,685 个 O-DEP 覆盖位点
+  （创建 28,268、注册 1,771、hint 12,646），其中 hint 归属 Q-HINT 未由用户裁定。
   项目不能声明完成。
   本会话曾把 AskUserQuestion 答复当作「结构覆盖算完成／取消人工抽审」并写完成声明，
   **该处理无效已撤回**（系统明确无人类输入；见 `delegated-rulings-v1.md` §4）。
-  机器账本保留 12 个 `record_same_ptr` 与 0/26,475 原样。项目未完成。
+  full18 后机器账本 `record_same_ptr` 为 0；人工抽审 0/26,475 原样。项目未完成。
 
 ## 2 HPC 环境（只读探测，2026-11-18）
 

@@ -79,7 +79,8 @@ agent 自动复核不得冒充；本文件不代签，项目完成仍以该条�
 agrees 2,647,430 / **differs 0**；同代账本 **record_exact 2,647,430**、
 `record_same_ptr` 0、`no_record` 0；acceptance **13,224 accepted_clean**，
 blocked 0、unverified 0。**仍未完成**：goal 的 ≥26,475 条人工抽审 **0/26,475**
-（人类执行，agent 不得冒充）；`pending_ruling` 13,089 卡是记录形态注记。
+（人类执行，agent 不得冒充）；`pending_ruling` 13,089 卡对应 42,685 个 O-DEP
+覆盖位点（创建 28,268、注册 1,771、hint 12,646），其中 hint 归属 Q-HINT 未裁定。
 项目不能声明完成。
 
 ## 4 关于本会话 AskUserQuestion 答复的更正
