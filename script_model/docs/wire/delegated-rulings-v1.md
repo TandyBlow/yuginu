@@ -75,11 +75,11 @@ agent 自动复核不得冒充；本文件不代签，项目完成仍以该条�
 - **不表示用户已逐项理解每个选项**：用户明确表示「看不懂」并委托决定；本文件用一句话
   理由与可逆性把每个选择固定下来，便于事后核对与撤销。
 
-**2026-11-19 状态注**：full14（作业 266377）已完成：13,224 卡 / 2,294,354 记录 /
-agrees 2,294,354 / **differs 0**；同代逐实例账本 `record_exact` 2,294,354、
-`record_same_ptr` 353,076、`no_record` **0**；acceptance **13,224 accepted_clean**，
-blocked 0、unverified 0。**仍未完成**：353,076 个 `record_same_ptr` 是
-Q-CONTRACT-DOMAIN 待裁定项（`domain_call_slot` 未实现），O-UNCLASSIFIED-GAP 72，
-26,475 条人工抽审未做。`accepted_clean` 不等于全语义证明，不得读成项目完成。
+**2026-11-19 状态注**：full17（`domain_call_slot`）已完成验收：13,224 卡 /
+2,647,418 记录 / agrees 2,647,418 / **differs 0**；同代账本 exact 2,647,418、
+same_ptr **12**、no_record 0；acceptance **13,224 accepted_clean**，blocked 0、
+unverified 0。**仍未完成**：12 个非调用链子表达式是 Q-CONTRACT-DOMAIN 边界待裁定项，
+`pending_ruling` 13,089 卡，26,475 条人工抽审 **0/26,475**。`accepted_clean` 不等于
+全语义证明，不得读成项目完成。
 
 **本文件是用户授权下的代理裁定，不是用户逐项签署的专家意见；不构成对总目标的缩减。**

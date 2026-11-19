@@ -80,15 +80,17 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
   differs 0**；同代逐实例账本 `record_exact` 2,294,354／`record_same_ptr` 353,076／
   `no_record` **0**；acceptance **13,224 accepted_clean**，blocked 0、unverified 0，
   `pending_ruling` 13,204 卡。详见 `full14-acceptance-hpc-v1.md`。
-- 2026-11-19：Q-CONTRACT-DOMAIN `domain_call_slot` 已实现并提交（`fields-v6`）。
-  113 卡定向：30,504 记录 / 30,504 agrees / 0 differs / exact 30,504、same_ptr 8；
-  2,204 卡样本：442,520 记录 / 0 differs / exact 442,520、same_ptr 108。
-  full15 作业 **266414** 已提交（重生成 + 内容 + 同代账本 + acceptance），当前运行中。
-- **仍未完成**：353,076 个 `record_same_ptr` 是 Q-CONTRACT-DOMAIN 待裁定项
-  （`domain_call_slot` 与码册未实现）；O-UNCLASSIFIED-GAP 72；26,475 条人工抽审未做。
-  `accepted_clean` 不等于全语义证明，不得读成项目完成。
-
-
+- 2026-11-19：Q-CONTRACT-DOMAIN `domain_call_slot`（`fields-v6`）已落地。
+  full15 曾 2,646,894 记录 / 42 differs（`DynIndex`）；full16 修正后
+  2,646,894 / **0 differs** / exact 2,646,894 / same_ptr 536。
+- full17：生成作业 `266488` 在 2h 限制下于内容核验阶段超时，但交付已完成：
+  **13,224 卡 / 2,647,418 记录 / unclaimed 12 / manifest d5b866bd…00efd5**。
+  eval-only 作业 `266730` 完成：**agrees 2,647,418 / differs 0 / unjudged 0**；
+  同代账本 exact 2,647,418 / same_ptr **12** / no_record 0；
+  acceptance **13,224 accepted_clean**，blocked 0、unverified 0。
+- **仍未完成**：12 个非调用链子表达式（`dynamic_call` 的 `lhs`/`operand`）是
+  Q-CONTRACT-DOMAIN 边界待裁定项；`pending_ruling` 13,089 卡；
+  26,475 条人工抽审 **0/26,475**。`accepted_clean` 不等于全语义证明，不得读成项目完成。
 
 ## 2 HPC 环境（只读探测，2026-11-18）
 
