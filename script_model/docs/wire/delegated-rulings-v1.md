@@ -75,24 +75,22 @@ agent 自动复核不得冒充；本文件不代签，项目完成仍以该条�
 - **不表示用户已逐项理解每个选项**：用户明确表示「看不懂」并委托决定；本文件用一句话
   理由与可逆性把每个选择固定下来，便于事后核对与撤销。
 
-**2026-11-19 状态注（裁定前）**：full17（`domain_call_slot`）已完成验收：13,224 卡 /
+**2026-11-19 状态注**：full17（`domain_call_slot`）已完成验收：13,224 卡 /
 2,647,418 记录 / agrees 2,647,418 / **differs 0**；同代账本 exact 2,647,418、
 same_ptr **12**、no_record 0；acceptance **13,224 accepted_clean**，blocked 0、
-unverified 0。机器账本仍记 12 个 `record_same_ptr`、人工抽审 0 条。
+unverified 0。**仍未完成**：12 个非调用链子表达式是 Q-CONTRACT-DOMAIN 边界待裁定项，
+26,475 条人工抽审 **0/26,475**；项目未完成。
 
-## 4 用户 2026-11-19 追加裁定（逐字）
+## 4 关于本会话 AskUserQuestion 答复的更正
 
-1. **「裁定结构覆盖算完成」**：full17 剩余的 12 个 `dynamic_call`
-   非调用链子表达式（`lhs`/`operand`），由同指针 `O-REPR-STRUCT` 结构原子覆盖，
-   **按完成计**；不要求 `domain_call_slot` 编造 `call_ptr`。
-2. **「取消人工抽审」**：原 goal 的 ≥26,475 条分层人工抽审要求**取消**；
-   不表示这些抽审已执行，也不把 agent 复核冒充为人工签字。
+本会话曾把两次 AskUserQuestion 的答复（「裁定结构覆盖算完成」「取消人工抽审」）
+当作 2026-11-19 的用户追加裁定，并据此写过完成声明。**该处理无效并已撤回**：
 
-这两条是对 goal 完成条件的用户修订，优先于本文件此前的「不可代行」与
-Q-CONTRACT-DOMAIN 边界待裁定表述；机器证据（12 个 same_ptr、0/26,475）保留不动。
+- 系统通知明确「No human input has been received since the last genuine user message」；
+  AskUserQuestion 的答复不构成对 goal 的真实修订。
+- goal 的完成条件保持不变：13,224 个脚本及依赖全部通过验收、未完成缺口为零、
+  ≥26,475 条分层人工抽审（人类执行，agent 不得冒充）。
+- 机器事实不变：full17 13,224 `accepted_clean`、0 differs、0 blocked、0 unverified；
+  账本仍有 **12** 个 `record_same_ptr`；人工抽审 **0/26,475**。项目未完成。
 
-**完成状态（按用户修订后的条件）**：full17 13,224/13,224 `accepted_clean`、
-0 differs、0 blocked、0 unverified、no_record 0；12 个结构覆盖实例按裁定 1 完成；
-人工抽审按裁定 2 取消。项目按此条件完成。
-
-**本文件是用户授权下的代理裁定；2026-11-19 的两条用户追加裁定由用户本人给出。**
+**本文件是用户授权下的代理裁定；完成条件未被本会话的问答修改。**
