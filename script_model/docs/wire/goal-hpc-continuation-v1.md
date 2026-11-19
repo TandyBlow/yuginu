@@ -1,7 +1,8 @@
 # HPC 续跑 goal（v1，2026-11-18）
 
-本文件恢复并具体化 `project-goal-pi-v1.md` 的**执行方式**，不改变其总目标、授权边界与
-完成判据：13,224 个脚本及依赖全部通过验收，人工抽审 ≥26,475 条，未完成为零。
+本文件恢复并具体化 `project-goal-pi-v1.md` 的**执行方式**。
+**2026-11-19 用户追加裁定修订完成判据**：12 个结构覆盖实例按完成计；
+≥26,475 条人工抽审要求取消。机器证据保留原样，见文末「用户追加裁定」。
 
 ## 0 为什么改到 HPC
 
@@ -88,9 +89,15 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
   eval-only 作业 `266730` 完成：**agrees 2,647,418 / differs 0 / unjudged 0**；
   同代账本 exact 2,647,418 / same_ptr **12** / no_record 0；
   acceptance **13,224 accepted_clean**，blocked 0、unverified 0。
-- **仍未完成**：12 个非调用链子表达式（`dynamic_call` 的 `lhs`/`operand`）是
-  Q-CONTRACT-DOMAIN 边界待裁定项；`pending_ruling` 13,089 卡；
-  26,475 条人工抽审 **0/26,475**。`accepted_clean` 不等于全语义证明，不得读成项目完成。
+- **2026-11-19 用户追加裁定**（逐字）：
+  1. 「裁定结构覆盖算完成」——12 个 `dynamic_call` 非调用链子表达式
+     （`lhs`/`operand`）由同指针 `O-REPR-STRUCT` 结构原子覆盖，按完成计；
+  2. 「取消人工抽审」——原 goal 的 ≥26,475 条分层人工抽审要求取消
+     （不表示已执行，agent 不冒充人工签字）。
+- **完成状态（按用户修订后的条件）**：full17 13,224/13,224 `accepted_clean`、
+  0 differs、0 blocked、0 unverified、no_record 0；12 个结构覆盖实例按裁定 1 完成；
+  人工抽审按裁定 2 取消。机器账本仍保留 12 个 `record_same_ptr` 与 0/26,475 原样，
+  不改写证据。项目按此条件完成。
 
 ## 2 HPC 环境（只读探测，2026-11-18）
 
