@@ -89,8 +89,9 @@ HPC job `263674`（`cpu`，64G，`hpccpu01`）17:32:32–17:55:46；结果与 fu
   eval-only 作业 `266730` 完成：**agrees 2,647,418 / differs 0 / unjudged 0**；
   同代账本 exact 2,647,418 / same_ptr **12** / no_record 0；
   acceptance **13,224 accepted_clean**，blocked 0、unverified 0。
-- **仍未完成**：12 个 `dynamic_call` 非调用链子表达式（`lhs`/`operand`）是
-  Q-CONTRACT-DOMAIN 边界待裁定项；26,475 条人工抽审 **0/26,475**。
+- 12 个残余已定位为 `Call + DynIndex` 被调者；`<indexed>` 修复后本地 536/536 重放通过。
+  full18 作业 **266836**（4h）已提交，当前运行中。
+- **仍未完成**：26,475 条人工抽审 **0/26,475**；full18 全池验收待收口。
   本会话曾把 AskUserQuestion 答复当作「结构覆盖算完成／取消人工抽审」并写完成声明，
   **该处理无效已撤回**（系统明确无人类输入；见 `delegated-rulings-v1.md` §4）。
   机器账本保留 12 个 `record_same_ptr` 与 0/26,475 原样。项目未完成。
