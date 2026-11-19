@@ -1,0 +1,157 @@
+{
+ "schema": "full17-acceptance-hpc-v1",
+ "delivery_job": 266488,
+ "eval_job": 266730,
+ "delivery": {
+  "by_family": {
+   "O-ACTION": {
+    "claimed": 10394,
+    "total": 10394,
+    "unclaimed": 0
+   },
+   "O-CONDITION": {
+    "claimed": 12929,
+    "total": 12929,
+    "unclaimed": 0
+   },
+   "O-COST": {
+    "claimed": 5207,
+    "total": 5207,
+    "unclaimed": 0
+   },
+   "O-DECL-ATTR": {
+    "claimed": 232674,
+    "total": 232674,
+    "unclaimed": 0
+   },
+   "O-DEP": {
+    "claimed": 576996,
+    "total": 577002,
+    "unclaimed": 6
+   },
+   "O-DURATION": {
+    "claimed": 8280,
+    "total": 8280,
+    "unclaimed": 0
+   },
+   "O-FIDELITY": {
+    "claimed": 13224,
+    "total": 13224,
+    "unclaimed": 0
+   },
+   "O-IDENT": {
+    "claimed": 470703,
+    "total": 470709,
+    "unclaimed": 6
+   },
+   "O-LIMIT": {
+    "claimed": 11727,
+    "total": 11727,
+    "unclaimed": 0
+   },
+   "O-OPERATION": {
+    "claimed": 30924,
+    "total": 30924,
+    "unclaimed": 0
+   },
+   "O-REG": {
+    "claimed": 77270,
+    "total": 77270,
+    "unclaimed": 0
+   },
+   "O-REPR-STRUCT": {
+    "claimed": 1143778,
+    "total": 1143778,
+    "unclaimed": 0
+   },
+   "O-TARGET": {
+    "claimed": 19660,
+    "total": 19660,
+    "unclaimed": 0
+   },
+   "O-TRIGGER": {
+    "claimed": 33580,
+    "total": 33580,
+    "unclaimed": 0
+   },
+   "O-UNCLASSIFIED-GAP": {
+    "claimed": 72,
+    "total": 72,
+    "unclaimed": 0
+   }
+  },
+  "cards": 13224,
+  "contract_versions": {
+   "criteria": "criteria-v6",
+   "fields": "fields-v6",
+   "primitives": "primitives-v4",
+   "roster_sha256": "5255fd383ca3f8b11b9d0298e001b2a2ab66bf88e891d3766bc8b927261f40b6"
+  },
+  "manifest_sha256": "d5b866bdb3b057065bb4815e70d8b88ced9d6318b9e7cd8f0446b0b5d600efd5",
+  "schema": "closure-pool-delivery-v1",
+  "status": "records-only-no-closure-claim",
+  "totals": {
+   "claimed": 2647418,
+   "instances": 2647430,
+   "records": 2647418,
+   "unclaimed": 12
+  }
+ },
+ "content": {
+  "agrees": 2647418,
+  "differs": 0,
+  "records": 2647418,
+  "scripts": 13224,
+  "unjudged": 0
+ },
+ "instance_ledger": {
+  "instances": 2647430,
+  "classes": {
+   "record_exact": 2647418,
+   "record_same_ptr": 12
+  },
+  "reasons": {
+   "other_obligation_same_ptr": 12
+  }
+ },
+ "acceptance": {
+  "scripts": 13224,
+  "verdicts": {
+   "accepted_clean": 13224
+  },
+  "blocking_reasons": {
+   "pending_ruling": 13089
+  }
+ },
+ "artifacts": {
+  "per_script.jsonl": {
+   "bytes": 1604249,
+   "sha256": "f37806715d21ae380fa5c313ece231afe5c5594807b506576d3f95322e3dcf04"
+  },
+  "coverage.jsonl": {
+   "bytes": 30903941,
+   "sha256": "baf24584406dae66b9ce81bb877cde2a423eb288b0a24049e31ef1d9f50538f1"
+  },
+  "diffs.jsonl": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "instances.jsonl": {
+   "bytes": 722303587,
+   "sha256": "36f36bb3fb5278f31f52312fe662b7f1054c7ea3b9db39f716d7b03321521379"
+  },
+  "scripts.jsonl": {
+   "bytes": 4416624,
+   "sha256": "e73822d40a3aaa07931c1d6444ed201ee2bbac50f67b48de30696f68305f4be0"
+  },
+  "manifest.jsonl": {
+   "bytes": 5631611,
+   "sha256": "02998c25d5234dc8333f730d5887832c62b9d415f65c4adb026fa45167f1f9d8"
+  }
+ },
+ "pending": {
+  "record_same_ptr": 12,
+  "unclassified_gap": 0,
+  "human_samples": 26475
+ }
+}
