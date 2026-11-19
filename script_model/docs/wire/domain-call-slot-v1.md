@@ -61,6 +61,11 @@ full16（作业 266424）：2,646,894 记录 / **agrees 2,646,894 / differs 0**�
 `record_same_ptr` 预期为 **12**（若 full17 未超时），不是 0；这 12 个由结构原子覆盖，
 属 Q-CONTRACT-DOMAIN 的边界待裁定项。
 
+full17 交付已实测（`[本轮实测]`）：`cards=13224`、`records=2647418`、
+`unclaimed=12`（O-DEP 6 + O-IDENT 6）、`manifest_sha256=d5b866bd…00efd5`、
+`fields-v6`。full17 原作业 `266488` 在 2h 限制下于内容核验阶段超时，但**交付本身已完整**；
+已另提 eval-only 作业 **266730**（不重生成，只跑内容核验 + 同代账本 + acceptance）。
+
 ## 4 未完成
 
 - full15 全池重生成 + 同代账本 + acceptance 未跑；上面的 113/2,204 是定向实测。
