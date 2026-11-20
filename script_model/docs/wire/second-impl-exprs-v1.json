@@ -1,0 +1,75 @@
+{
+ "metric": "per-function multiset of normalized call signatures (callee/receiver, argument expressions, nesting); order not compared",
+ "negatives": {
+  "cases": 9,
+  "detected": 9,
+  "kinds": [
+   "drop_argument",
+   "invent_call",
+   "swap_receiver"
+  ]
+ },
+ "run": {
+  "commits": [
+   "c51d2cc"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-exprs-v1",
+ "source": {
+  "command": "python -m second_impl.run_exprs <sample> <out> / python -m slice_stage.run_stage exprs-compare <extract> <out>",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ },
+ "tiers": {
+  "bounded_sample_1018": {
+   "calls_extracted": 51682,
+   "calls_independent": 51682,
+   "calls_production": 51682,
+   "compare_sha256": "ce32f4c194840fa97f7638bddcc5ae4a05127b99e07267313d4091d16e13b1a9",
+   "count_agree": 7167,
+   "digest_agree": 7167,
+   "extract_sha256": "bad42e642a8e87dd4a85dab2fa6d6eb3244c80213a28cd943b30c20e7777115e",
+   "functions_compared": 7167,
+   "functions_extracted": 7167,
+   "scripts": 1018,
+   "scripts_with_differences": 0,
+   "statuses": {
+    "compared": 7167
+   }
+  },
+  "calibration_union": {
+   "calls_extracted": 24110,
+   "calls_independent": 24110,
+   "calls_production": 24110,
+   "compare_sha256": "dd618ec7fa0964a02aeb5763f859142b6cd6f3e60e36b0caacba31cae45494b7",
+   "count_agree": 3168,
+   "digest_agree": 3168,
+   "extract_sha256": "02baebdbc7d3df9427b31dcb3adcc87af58f1cbc76d02284c66387cef77334b6",
+   "functions_compared": 3168,
+   "functions_extracted": 3169,
+   "scripts": 319,
+   "scripts_with_differences": 0,
+   "statuses": {
+    "compared": 3168,
+    "function_missing_in_production": 1
+   }
+  },
+  "full_pool": {
+   "calls_extracted": 678857,
+   "calls_independent": 678857,
+   "calls_production": 678857,
+   "compare_sha256": "6b00c031f85383b3971e3fc3dee78f921554c6b804a17368fc0bb75d3d863484",
+   "count_agree": 93609,
+   "digest_agree": 93609,
+   "extract_sha256": "266182d1b6b4c6b2ab9f003ef960e2beed73f4360cfd291306fb102dd330a094",
+   "functions_compared": 93609,
+   "functions_extracted": 93610,
+   "scripts": 13224,
+   "scripts_with_differences": 0,
+   "statuses": {
+    "compared": 93609,
+    "function_missing_in_production": 1
+   }
+  }
+ }
+}

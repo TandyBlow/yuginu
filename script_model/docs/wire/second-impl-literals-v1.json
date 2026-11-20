@@ -1,0 +1,72 @@
+{
+ "metric": "per-function multiset of value signatures (int/float separated, hex read as int, bool/nil distinct); spelling excluded by design",
+ "negatives": {
+  "cases": 9,
+  "detected": 8,
+  "no_fixture": 1
+ },
+ "not_compared": {
+  "strings": "excluded: production encodes some member names as string Lit"
+ },
+ "run": {
+  "commits": [
+   "ecffe41"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-literals-v1",
+ "spelling_loss": {
+  "kind": "hex",
+  "note": "all spelling losses are hex literals whose canonical value differs from source text",
+  "occurrences": 13075,
+  "scripts": 6177
+ },
+ "tiers": {
+  "calibration_union": {
+   "by_spelling": {
+    "bool": 1747,
+    "decimal": 10819,
+    "hex": 403,
+    "nil": 2151,
+    "string": 60
+   },
+   "compare_sha256": "c1b139345121f5461e9fa7027716ddc9798d90f647116a8807b76b45619e2cd8",
+   "count_agree": 3168,
+   "extract_sha256": "fab1b59a7d2b359c2704041119e2bef8cce03feed48768cdae56256de6d5a0f7",
+   "functions_compared": 3168,
+   "literals_independent": 15119,
+   "literals_production": 15119,
+   "literals_source": 15180,
+   "scripts": 319,
+   "spelling_differs": 403,
+   "statuses": {
+    "compared": 3168,
+    "function_missing_in_production": 1
+   },
+   "values_agree": 3168
+  },
+  "full_pool": {
+   "by_spelling": {
+    "bool": 35611,
+    "decimal": 316548,
+    "hex": 13075,
+    "nil": 60904,
+    "string": 196
+   },
+   "compare_sha256": "04c04a04c72f8f296ead1fd0a0a89708b65f5d79eb2fa5ca2a69845098c64109",
+   "count_agree": 93609,
+   "extract_sha256": "4348118b6e4e4d824fb816541bf81186c6f5ff38d05236cbb858a17e47b23997",
+   "functions_compared": 93609,
+   "literals_independent": 426137,
+   "literals_production": 426137,
+   "literals_source": 426334,
+   "scripts": 13224,
+   "spelling_differs": 13075,
+   "statuses": {
+    "compared": 93609,
+    "function_missing_in_production": 1
+   },
+   "values_agree": 93609
+  }
+ }
+}

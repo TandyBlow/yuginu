@@ -16,9 +16,9 @@ import verify_closure_contract as contract  # noqa: E402
 from verify_closure_context import (DOMAIN_PATH, REQUEST, contract as data,
                                     doc_at, jsonl, sha_of)  # noqa: E402
 from verify_closure_scan import parse_definition as scan_definition  # noqa: E402,E501
-from verify_closure_scan import script_layout as scan_layout  # noqa: E402
+from verify_closure_scan import script_layout_full as scan_layout_full  # noqa: E402,E501
 from verify_closure_scan_v2 import inventory as v2_inventory  # noqa: E402
-from verify_closure_scan_v2 import inv_hash  # noqa: E402
+from verify_closure_scan_v2 import inv_hash, v2_block  # noqa: E402
 
 OUT = HERE.parents[1] / '_out/closure_pilot_p1'
 TAB = chr(9)
@@ -84,14 +84,15 @@ def _scan(path, src):
     names = scope_of(path)
     strict = path != DOMAIN_PATH
     try:
-        order, spans = scan_layout(src, strict)
+        order, spans, tops = scan_layout_full(src, strict)
     except (ValueError, IndexError):
         return names, {}, {}, None
     if len(set(order)) != len(order):
         return names, {}, {}, None
     if strict and set(order) != set(names):
         return names, {}, {}, None
-    if strict and (doc_at(path).get('top_body') or {}).get('body'):
+    v2_top = v2_block(doc_at(path).get('top_body'))
+    if strict and tops != v2_top:
         return names, {}, {}, None
     if not set(names) <= set(order):
         return names, {}, {}, None

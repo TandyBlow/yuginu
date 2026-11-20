@@ -3,7 +3,8 @@
 import hashlib
 import json
 
-from .closure_fidelity import parse_definition, script_layout
+from .closure_fidelity import parse_definition, script_layout_full
+from .closure_fidelity_tokens import normalize_num
 
 
 def v2_lit(value):
@@ -12,7 +13,7 @@ def v2_lit(value):
     if isinstance(value, bool):
         return ['bool', value]
     if isinstance(value, (int, float)):
-        return ['num', str(value)]
+        return ['num', normalize_num(str(value))]
     return ['str', value]
 
 
@@ -29,7 +30,9 @@ def v2_expr(node):
     if kind == 'UnOp':
         return ['un', node['op'], v2_expr(node['operand'])]
     if kind == 'Paren':
-        return ['paren', v2_expr(node['expr'])]
+        inner = v2_expr(node['expr'])
+        return inner if inner[0] in ('name', 'const', 'num', 'str', 'bool',
+                                     'nil') else ['paren', inner]
     if kind == 'Field':
         return ['field', v2_expr(node['obj']), node.get('name')]
     if kind in ('DynIndex', 'Index'):
@@ -42,6 +45,9 @@ def v2_expr(node):
                 [v2_expr(a) for a in node.get('args', [])]]
     if kind == 'TableLit':
         return ['table', [v2_field(e) for e in node.get('entries', [])]]
+    if kind in ('FuncLit', 'FunctionDef'):
+        return ['funclit', list(node.get('params', [])),
+                bool(node.get('varargs')), v2_block(node.get('body'))]
     if kind == 'Vararg':
         return ['vararg']
     raise ValueError(f'unsupported expr {kind}')
@@ -78,6 +84,27 @@ def v2_stmt(stmt):
         return ['forin', list(stmt.get('targets', [])),
                 [v2_expr(e) for e in stmt.get('iter_exprs', [])],
                 v2_block(stmt.get('body'))]
+    if kind == 'ForNumStep':
+        step = stmt.get('step')
+        return ['fornum', stmt.get('var'), v2_expr(stmt['start']),
+                v2_expr(stmt['stop']), v2_expr(step) if step else None,
+                v2_block(stmt.get('body'))]
+    if kind == 'WhileStep':
+        return ['while', v2_expr(stmt['cond']), v2_block(stmt.get('body'))]
+    if kind == 'RepeatStep':
+        return ['repeat', v2_block(stmt.get('body')), v2_expr(stmt['cond'])]
+    if kind == 'DoStep':
+        return ['do', v2_block(stmt.get('body'))]
+    if kind == 'BreakStep':
+        return ['break']
+    if kind == 'GotoStep':
+        return ['goto', stmt.get('label')]
+    if kind == 'LabelStep':
+        return ['label', stmt.get('label')]
+    if kind == 'LocalFuncDef':
+        func = stmt.get('func') or {}
+        return ['function', stmt.get('name'), list(func.get('params', [])),
+                bool(func.get('varargs')), v2_block(func.get('body'))]
     if kind == 'ReturnStep':
         return ['return', [v2_expr(v) for v in stmt.get('values', [])]]
     raise ValueError(f'unsupported stmt {kind}')
@@ -94,29 +121,25 @@ def inv_hash(inv):
                           .encode('utf-8')).hexdigest()
 
 
-def lua_inventory(lua_src, scope_names, strict):
-    """顶层结构确认后才逐函数比对：整脚本切分 → 定义片段 → 结构清单。"""
-    order, spans = script_layout(lua_src, strict)
-    lua = {}
-    for name in scope_names:
-        lua[name] = parse_definition(spans[name], name) if name in spans             else None
-    return order, lua
-
-
 def report(lua_src, doc, scope_names):
     strict = doc.get('card_id') is not None
     try:
-        order, lua = lua_inventory(lua_src, scope_names, strict)
+        order, spans, tops = script_layout_full(lua_src, strict)
     except (ValueError, IndexError):
         return None
     if len(set(order)) != len(order):
         return None
     if strict and set(order) != set(scope_names):
         return None
-    if strict and (doc.get('top_body') or {}).get('body'):
-        return None  # V2 顶层语句未建模→不得静默通过
+    v2_top = v2_block(doc.get('top_body'))
+    if strict and tops != v2_top:
+        return None
     if not set(scope_names) <= set(order):
         return None
+    lua = {}
+    for name in scope_names:
+        lua[name] = parse_definition(spans[name], name) if name in spans \
+            else None
     v2, total = {}, 0
     for name in scope_names:
         fndef = (doc.get('functions') or {}).get(name)

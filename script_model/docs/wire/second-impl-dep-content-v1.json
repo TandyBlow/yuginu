@@ -1,0 +1,42 @@
+{
+ "metric": "O-DEP record endpoint (contract name mapping) and argument constants vs independent parse of the pointed node subtree",
+ "negatives": {
+  "cases": 24,
+  "detected": 24,
+  "kinds": [
+   "corrupt_ptr",
+   "invent_endpoint",
+   "wrong_arg"
+  ],
+  "sha256": "36842ec29765b125393e3fe44586203974b4489b90656d6c15a984a85c71ef4a"
+ },
+ "not_covered": [
+  "dependency semantic role (read/write, lifecycle, data flow)",
+  "args whose value_kind is an expression",
+  "O-DEP records outside the 319-script calibration set"
+ ],
+ "result": {
+  "agrees": 10915,
+  "args_checked_records": 5365,
+  "args_compared_slots": 7147,
+  "limit": "endpoint and argument identity only; dependency semantic role, lifecycle and cross-statement data flow are not judged",
+  "statuses": {
+   "agrees": 10915
+  }
+ },
+ "run": {
+  "commits": [
+   "752df04"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-dep-content-v1",
+ "source": {
+  "delivery_manifest_sha256": "cb555c2d3bd2376ac784edbad03d59a018e307c6fd7d688a47e0d85bb24f097d",
+  "obligation": "O-DEP",
+  "records": 10915,
+  "records_artifact_sha256": "9b5b4ddbcecf706d1736e6ab130ac26362daf003770cd54d2befcac6599b9cc3",
+  "scripts": 319,
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}

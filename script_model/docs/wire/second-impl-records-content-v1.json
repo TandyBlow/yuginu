@@ -1,0 +1,47 @@
+{
+ "metric": "O-REPR-STRUCT record content vs independent parse: node_kind, name/const_ref, literal, op at the same V2-style path; path mapping table documented in code",
+ "negatives": {
+  "cases": 10,
+  "detected": 10,
+  "kinds": [
+   "change_literal",
+   "claim_kind"
+  ],
+  "sha256": "bcdcb502bdd329d07a82a5cf9f215facf31dd1ea61d37656c8f183e88643d547"
+ },
+ "not_covered": [
+  "other obligations (O-IDENT, O-DECL-ATTR, O-REG, O-TRIGGER, ...)",
+  "child_keys field",
+  "/stop path segment"
+ ],
+ "result": {
+  "agrees": 43239,
+  "difference_attribution": {
+   "cause": "all five trace to one classification difference: utility.lua keeps Auxiliary.GCheckAdditional=function(...) in top_body (index 7) while the independent side counts it as a function, shifting later top-level indices; one path additionally uses a /stop segment the independent AST does not model",
+   "kind_differs": 2,
+   "path_not_comparable": 2,
+   "top_index_out_of_range": 1
+  },
+  "statuses": {
+   "agrees": 43239,
+   "kind_differs": 2,
+   "path_not_comparable": 2,
+   "top_index_out_of_range": 1
+  }
+ },
+ "run": {
+  "commits": [
+   "aa53048"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-records-content-v1",
+ "source": {
+  "delivery_manifest_sha256": "cb555c2d3bd2376ac784edbad03d59a018e307c6fd7d688a47e0d85bb24f097d",
+  "obligation": "O-REPR-STRUCT",
+  "records": 43244,
+  "records_artifact_sha256": "53374f2ea7cc3e318054340ca876e2d038532dd421a5591878157277b3f3fb94",
+  "scripts": 319,
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}

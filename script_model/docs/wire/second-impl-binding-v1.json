@@ -1,0 +1,81 @@
+{
+ "metric": "per-function parameter list comparison; vararg and local-alias facts are source-side only (no production counterpart)",
+ "negatives": {
+  "cases": 9,
+  "detected": 9
+ },
+ "negatives_sha256": "88fe9c6e85891c6868d1be875455ca7916bd7c1c597c18efc53a282224269b18",
+ "represented_only_in_source": [
+  "vararg marker",
+  "local alias bindings"
+ ],
+ "run": {
+  "commits": [
+   "522e25c"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-binding-v1",
+ "tiers": {
+  "calibration_union": {
+   "alias_rhs_kinds": {
+    "binop": 189,
+    "call": 2455,
+    "field": 32,
+    "index": 4,
+    "invoke": 1224,
+    "literal": 224,
+    "name": 112,
+    "paren": 3,
+    "table": 62,
+    "unop": 2
+   },
+   "aliases": 4307,
+   "compare_sha256": "b226644c151871b7dd32f45a7d06c201ba4a6c6a76b06ec6811d3dba65f6ae6b",
+   "differences_by_kind": {},
+   "extract_sha256": "39de3a38999be0c4a7765a94b05d51ab52e423d41ce3ce1edf8f4e3b0daf0ac4",
+   "functions": 3169,
+   "functions_compared": 3168,
+   "params": 17753,
+   "params_agree": 3168,
+   "params_independent": 17750,
+   "params_production": 17750,
+   "scripts": 319,
+   "statuses": {
+    "compared": 3168,
+    "function_missing_in_production": 1
+   },
+   "vararg_functions": 40
+  },
+  "full_pool": {
+   "alias_rhs_kinds": {
+    "binop": 2591,
+    "call": 70804,
+    "field": 266,
+    "index": 72,
+    "invoke": 30451,
+    "literal": 4797,
+    "name": 990,
+    "paren": 11,
+    "table": 393,
+    "unop": 56
+   },
+   "aliases": 110431,
+   "compare_sha256": "c1166b5ced57c01a4530de5e324893da4775abe7b0dfaf17e7df0411d067f990",
+   "differences_by_kind": {},
+   "extract_sha256": "acc3a336d556e65bd7f174fd565e221be7468b61abbe6b46a981127974243b2f",
+   "functions": 93610,
+   "functions_compared": 93609,
+   "params": 516169,
+   "params_agree": 93609,
+   "params_independent": 516166,
+   "params_production": 516166,
+   "scripts": 13224,
+   "statuses": {
+    "compared": 93609,
+    "function_missing_in_production": 1
+   },
+   "vararg_functions": 47
+  }
+ }
+}

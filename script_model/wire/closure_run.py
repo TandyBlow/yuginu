@@ -7,7 +7,7 @@
 import pathlib
 
 from . import (closure_actions, closure_declarations, closure_deps,
-               closure_domains,
+               closure_domain, closure_domains,
                closure_fidelity, closure_fidelity_v2, closure_fold,
                closure_handler_bind, closure_handlers, closure_identity,
                closure_inputs, closure_lifecycle, closure_rules,
@@ -86,19 +86,22 @@ def _dispatch(row, rules, rows, versions):
             builders.append(closure_actions.build(row, versions))
         elif ob == 'O-FIDELITY':
             builders.append(_fidelity(row, inst, versions))
-    return [b for b in builders if b]
+    records = [b for b in builders if b]
+    claimed = {record['id'] for record in records}
+    for inst in row['translation']:
+        if inst['status'] not in ('gap', 'unproven') or inst['id'] in claimed:
+            continue
+        record = closure_domain.build(row, inst, versions)
+        if record:
+            records.append(record)
+    return records
 
 
 def _bind_rules(rules, omega, rows):
     closure_deps.bind(rules)
     closure_handler_bind.bind(omega, closure_inputs.DOMAIN_FNS, rows)
     closure_actions.bind(rules)
-    closure_identity.STD_NAMES = {
-        e['sig'].split('(')[0]
-        for e in rules.primitives.get('lua_std_primitives', [])}
-    closure_identity.LIB_DOMAINS = {
-        e['domain'] for e in rules.primitives.get('lib_domain_functions', [])
-        if e.get('domain')}
+    closure_identity.bind_primitives(rules)
 
 
 def _domain_fidelity_failures():

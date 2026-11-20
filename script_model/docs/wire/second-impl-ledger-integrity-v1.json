@@ -1,0 +1,128 @@
+{
+ "inputs": {
+  "ledger": "script_model/_out/completeness_final/node_ledger.jsonl",
+  "ledger_sha256": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8",
+  "backlog": "script_model/_out/completeness_final/backlog.json",
+  "backlog_sha256": "560fc254df6bd94aae806c1c7ba9a80ec7c7c8b8d12268990db63fe1e927ab32"
+ },
+ "totals": {
+  "entries": 2694607,
+  "id_with_role": 122307,
+  "rows": 1212575
+ },
+ "groups": {
+  "G-action": {
+   "open": 10394,
+   "cards": 6557,
+   "backlog_sites": 10394,
+   "backlog_cards": 6557
+  },
+  "G-condition": {
+   "open": 12929,
+   "cards": 8846,
+   "backlog_sites": 12929,
+   "backlog_cards": 8846
+  },
+  "G-cost": {
+   "open": 5207,
+   "cards": 4623,
+   "backlog_sites": 5207,
+   "backlog_cards": 4623
+  },
+  "G-decl": {
+   "open": 232674,
+   "cards": 13093,
+   "backlog_sites": 232674,
+   "backlog_cards": 13093
+  },
+  "G-dep": {
+   "open": 563622,
+   "cards": 13190,
+   "backlog_sites": 563622,
+   "backlog_cards": 13190
+  },
+  "G-duration": {
+   "open": 8280,
+   "cards": 5202,
+   "backlog_sites": 8280,
+   "backlog_cards": 5202
+  },
+  "G-dynamic": {
+   "open": 268,
+   "cards": 250,
+   "backlog_sites": 268,
+   "backlog_cards": 250
+  },
+  "G-fidelity": {
+   "open": 13224,
+   "cards": 13224,
+   "backlog_sites": 13224,
+   "backlog_cards": 13224
+  },
+  "G-helper": {
+   "open": 13112,
+   "cards": 6110,
+   "backlog_sites": 13112,
+   "backlog_cards": 6110
+  },
+  "G-identity": {
+   "open": 470709,
+   "cards": 13191,
+   "backlog_sites": 470709,
+   "backlog_cards": 13191
+  },
+  "G-limit": {
+   "open": 11727,
+   "cards": 7695,
+   "backlog_sites": 11727,
+   "backlog_cards": 7695
+  },
+  "G-oper": {
+   "open": 30924,
+   "cards": 12914,
+   "backlog_sites": 30924,
+   "backlog_cards": 12914
+  },
+  "G-reg": {
+   "open": 77270,
+   "cards": 13093,
+   "backlog_sites": 77270,
+   "backlog_cards": 13093
+  },
+  "G-review": {
+   "open": 72,
+   "cards": 70,
+   "backlog_sites": 72,
+   "backlog_cards": 70
+  },
+  "G-structure": {
+   "open": 1143778,
+   "cards": 13223,
+   "backlog_sites": 1143778,
+   "backlog_cards": 13223
+  },
+  "G-target": {
+   "open": 19660,
+   "cards": 12084,
+   "backlog_sites": 19660,
+   "backlog_cards": 12084
+  },
+  "G-trigger": {
+   "open": 33580,
+   "cards": 12522,
+   "backlog_sites": 33580,
+   "backlog_cards": 12522
+  }
+ },
+ "roles": {
+  "effect_code_contextual": 33580,
+  "effect_count_limit": 11727,
+  "effect_duration": 8280,
+  "handler_condition": 12929,
+  "handler_cost": 5207,
+  "handler_operation": 21239,
+  "handler_target": 19660,
+  "handler_value": 9685
+ },
+ "examples": []
+}

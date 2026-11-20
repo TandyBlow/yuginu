@@ -1,0 +1,1226 @@
+{
+ "inputs": {
+  "zip": "D:/software/MDPro3/Data/script.zip",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef",
+  "ledger": "script_model/_out/completeness_final/node_ledger.jsonl",
+  "ledger_sha256": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8",
+  "ledger_lines": 1212575,
+  "delivery": "script_model/_out/pool_delivery_full9",
+  "contract": "script_model/docs/wire/closure_contract/primitive_contract.json"
+ },
+ "slice": {
+  "paths": 25,
+  "rule": "sorted(script/c*.lua)[:limit]；不是抽样"
+ },
+ "totals": {
+  "arg_compared_const_ref": 213,
+  "arg_compared_expr": 229,
+  "arg_compared_lit": 29,
+  "arg_compared_name": 87,
+  "arg_const_ref": 214,
+  "arg_expr": 231,
+  "arg_lit": 33,
+  "arg_name": 96,
+  "calls": 568,
+  "content_proven": 545,
+  "content_unjudged": 23,
+  "correspondence_proven": 568,
+  "index_anchor_enumeration": 2,
+  "index_anchor_statement": 566,
+  "reason:endpoint_outside_contract": 23
+ },
+ "reverse": {
+  "matched": 568,
+  "out_of_scope_function": 12,
+  "out_of_scope_shape": 3,
+  "unattributed": 0
+ },
+ "controls": [
+  {
+   "id": "K1",
+   "class": "漏译",
+   "path": "script/c10000.lua",
+   "ptr": "/functions/c10000.initial_effect/body/body/0/expr",
+   "mutation": "删除 O-REPR-STRUCT 记录",
+   "expected": [
+    "C6_record_absent"
+   ],
+   "observed": [
+    "C6_record_absent"
+   ],
+   "caught": true,
+   "detail": "record removed from in-memory copy"
+  },
+  {
+   "id": "K2",
+   "class": "错参",
+   "path": "script/c10000.lua",
+   "ptr": "/functions/c10000.spop/body/body/5/expr",
+   "mutation": "把 O-DEP 实参字面量改错",
+   "expected": [
+    "C8_arg_literal_mismatch"
+   ],
+   "observed": [
+    "C8_arg_literal_mismatch"
+   ],
+   "caught": true,
+   "detail": "literal 10000 -> 10001"
+  },
+  {
+   "id": "K3",
+   "class": "错目标",
+   "path": "script/c10000.lua",
+   "ptr": "/functions/c10000.initial_effect/body/body/2/expr",
+   "mutation": "把 O-DEP 目标换成另一个合同终点",
+   "expected": [
+    "C8_endpoint_mismatch"
+   ],
+   "observed": [
+    "C8_endpoint_mismatch"
+   ],
+   "caught": true,
+   "detail": "PC-SET-TYPE -> PC-GETHANDLER"
+  },
+  {
+   "id": "K4",
+   "class": "增译",
+   "path": "script/c10000.lua",
+   "ptr": "/functions/c10000.initial_effect/body/body/1/expr",
+   "mutation": "在无调用的语句位置插入一条 Invoke 账本行",
+   "expected": [
+    "C9_row_without_source"
+   ],
+   "observed": [
+    "C9_row_without_source"
+   ],
+   "caught": true,
+   "detail": "synthetic row added"
+  },
+  {
+   "id": "K5",
+   "class": "错位置（同一次出现的直接检验）",
+   "path": "script/c10000.lua",
+   "ptr": "/functions/c10000.initial_effect/body/body/0/expr",
+   "mutation": "把一条真实账本行挪到相邻的非调用语句位置",
+   "expected": [
+    "C4_row_absent",
+    "C9_row_without_source"
+   ],
+   "observed": [
+    "C4_row_absent",
+    "C9_row_without_source"
+   ],
+   "caught": true,
+   "detail": "row moved to index 1"
+  },
+  {
+   "id": "K10",
+   "class": "调用-only 锚点缺失",
+   "path": "script/c10000080.lua",
+   "ptr": "/functions/c10000080.reset/body/body/1/expr",
+   "mutation": "删除全调用函数中一条 Invoke 账本行",
+   "expected": [
+    "C3_enumeration_mismatch",
+    "C4_row_absent"
+   ],
+   "observed": [
+    "C3_enumeration_mismatch",
+    "C4_row_absent"
+   ],
+   "caught": true,
+   "detail": "call row removed from enumeration-anchored function"
+  }
+ ],
+ "scripts": {
+  "script/c10000.lua": {
+   "sha256": "b1c12c4d819425996b6cf3c4248f00e4a603a822a7018a60151fcb60ac176e84",
+   "functions_in_scope": 5,
+   "functions_out_of_scope": 2,
+   "calls": 21,
+   "skipped": [
+    {
+     "function": "c10000.fselect",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000.spcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000.sptg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000.spop",
+     "index": 1,
+     "reason": "call_stmt_not_invoke"
+    }
+   ],
+   "anchors": {
+    "needed": 8,
+    "ok": 8,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 21,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10000000.lua": {
+   "sha256": "121c3fbf3de62d2500581a39698546ee30f4b06f8fb928831a3d8d287438009a",
+   "functions_in_scope": 5,
+   "functions_out_of_scope": 6,
+   "calls": 45,
+   "skipped": [
+    {
+     "function": "c10000000.ttcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000000.ttop",
+     "index": 2,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000000.setcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000000.sumsuc",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000000.tgtg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000000.tgop",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000000.descost",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000000.destg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000000.desop",
+     "index": 1,
+     "reason": "call_stmt_not_invoke"
+    }
+   ],
+   "anchors": {
+    "needed": 10,
+    "ok": 10,
+    "enumeration": 0,
+    "enumeration_failed": [
+     "c10000000.sumsuc"
+    ],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 45,
+    "out_of_scope": {
+     "out_of_scope_function": 5
+    },
+    "unattributed": []
+   }
+  },
+  "script/c10000010.lua": {
+   "sha256": "f72d77f1071515ae0ebebec7f338c52c079cf6a68787944db5596a24dc9791aa",
+   "functions_in_scope": 5,
+   "functions_out_of_scope": 7,
+   "calls": 42,
+   "skipped": [
+    {
+     "function": "c10000010.ttcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000010.ttop",
+     "index": 2,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000010.setcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000010.sumsuc",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000010.atkcost",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000010.atkop",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000010.descost",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000010.destg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000010.desop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 10,
+    "ok": 10,
+    "enumeration": 0,
+    "enumeration_failed": [
+     "c10000010.sumsuc"
+    ],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 42,
+    "out_of_scope": {
+     "out_of_scope_function": 1
+    },
+    "unattributed": []
+   }
+  },
+  "script/c10000020.lua": {
+   "sha256": "28eadc76f98a33c54b5bc79a9f6cfa9acd97c9e519cf3bcf232c0e17ef400cf8",
+   "functions_in_scope": 6,
+   "functions_out_of_scope": 6,
+   "calls": 49,
+   "skipped": [
+    {
+     "function": "c10000020.ttcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000020.ttop",
+     "index": 2,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000020.setcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000020.sumsuc",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000020.tgtg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000020.tgop",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000020.atktg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000020.atkop",
+     "reason": "unsupported_statement:while"
+    }
+   ],
+   "anchors": {
+    "needed": 13,
+    "ok": 13,
+    "enumeration": 0,
+    "enumeration_failed": [
+     "c10000020.sumsuc"
+    ],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 49,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10000030.lua": {
+   "sha256": "79881b8f7b1309b32f13f4d92c903a9d33a5e86fb706e99a081218a2fbd3aa43",
+   "functions_in_scope": 3,
+   "functions_out_of_scope": 3,
+   "calls": 9,
+   "skipped": [
+    {
+     "function": "c10000030.initial_effect",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000030.cost",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000030.target1",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000030.operation1",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 3,
+    "ok": 3,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 9,
+    "out_of_scope": {
+     "out_of_scope_function": 2
+    },
+    "unattributed": []
+   }
+  },
+  "script/c10000040.lua": {
+   "sha256": "c43576e50180796dccffb266b8ec16aa2ecf5faecb5aa7546fab996e31cd5850",
+   "functions_in_scope": 3,
+   "functions_out_of_scope": 2,
+   "calls": 23,
+   "skipped": [
+    {
+     "function": "c10000040.initial_effect",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000040.spcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000040.sptg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000040.spop",
+     "index": 1,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000040.winop",
+     "index": 2,
+     "reason": "call_stmt_not_invoke"
+    }
+   ],
+   "anchors": {
+    "needed": 7,
+    "ok": 7,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 23,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10000080.lua": {
+   "sha256": "68dc257c6f7d1bada3bf93a31cacb868e5816f83d45a5ce272e678c58a267f89",
+   "functions_in_scope": 9,
+   "functions_out_of_scope": 6,
+   "calls": 72,
+   "skipped": [
+    {
+     "function": "c10000080.initial_effect",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000080.initial_effect",
+     "index": 1,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000080.ttcon1",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000080.ttop1",
+     "index": 2,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000080.ttcon2",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000080.ttop2",
+     "index": 3,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000080.setcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000080.retreg",
+     "index": 11,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000080.retop",
+     "index": 8,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000080.retop",
+     "index": 14,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000080.reset",
+     "index": 0,
+     "reason": "receiver_not_simple_name"
+    },
+    {
+     "function": "c10000080.spcost",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000080.sptg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000080.spop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 20,
+    "ok": 20,
+    "enumeration": 1,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 72,
+    "out_of_scope": {
+     "out_of_scope_shape": 1
+    },
+    "unattributed": []
+   }
+  },
+  "script/c10000090.lua": {
+   "sha256": "594ce92522b1600ea0d9f3061ad7e24e7f9b891d2485f9e14838e7c5d12e4dea",
+   "functions_in_scope": 5,
+   "functions_out_of_scope": 7,
+   "calls": 37,
+   "skipped": [
+    {
+     "function": "c10000090.initial_effect",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10000090.sptg1",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000090.spop1",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000090.tgcost",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000090.tgtg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000090.tgop",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000090.sptg2",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10000090.spop2",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 9,
+    "ok": 9,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 37,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10002346.lua": {
+   "sha256": "7c60b2dcbcddc01536840286edfb148d01284f3421cb26e75480bd423e8fbedc",
+   "functions_in_scope": 3,
+   "functions_out_of_scope": 1,
+   "calls": 16,
+   "skipped": [
+    {
+     "function": "c10002346.initial_effect",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10002346.reptg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10002346.repop",
+     "index": 0,
+     "reason": "receiver_not_simple_name"
+    }
+   ],
+   "anchors": {
+    "needed": 4,
+    "ok": 4,
+    "enumeration": 1,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 16,
+    "out_of_scope": {
+     "out_of_scope_shape": 1
+    },
+    "unattributed": []
+   }
+  },
+  "script/c10004783.lua": {
+   "sha256": "f76598543059a1de81a7d9f4914e5fea651e6717f55060da24b9d2b2cfb28476",
+   "functions_in_scope": 5,
+   "functions_out_of_scope": 4,
+   "calls": 24,
+   "skipped": [
+    {
+     "function": "c10004783.target",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10004783.operation",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10004783.tftg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10004783.tfop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 8,
+    "ok": 8,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 24,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10012614.lua": {
+   "sha256": "f280b55b3314304a721aa014690e8d45af229fb224834a15cf13aa358495213d",
+   "functions_in_scope": 2,
+   "functions_out_of_scope": 0,
+   "calls": 10,
+   "skipped": [],
+   "anchors": {
+    "needed": 5,
+    "ok": 5,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 10,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10019086.lua": {
+   "sha256": "e2aa25ed65562338c5baa6e3f879a78824ff3c21b2d018dec505ba9b27c62e4f",
+   "functions_in_scope": 9,
+   "functions_out_of_scope": 5,
+   "calls": 33,
+   "skipped": [
+    {
+     "function": "s.initial_effect",
+     "index": 1,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "s.limop",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "s.resetop",
+     "index": 0,
+     "reason": "receiver_not_simple_name"
+    },
+    {
+     "function": "s.limop2",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "s.rmtg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "s.rmop",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "s.tgtg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "s.tgop",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "s.tgop",
+     "index": 2,
+     "reason": "call_stmt_not_invoke"
+    }
+   ],
+   "anchors": {
+    "needed": 12,
+    "ok": 12,
+    "enumeration": 1,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 33,
+    "out_of_scope": {
+     "out_of_scope_function": 1,
+     "out_of_scope_shape": 1
+    },
+    "unattributed": []
+   }
+  },
+  "script/c10024317.lua": {
+   "sha256": "6a3815dc78551eaaa978ded7cb48cf200b1b1361adccd45d0276d3de28feb501",
+   "functions_in_scope": 5,
+   "functions_out_of_scope": 5,
+   "calls": 19,
+   "skipped": [
+    {
+     "function": "c10024317.initial_effect",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10024317.desfilter",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10024317.target",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10024317.operation",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10024317.thtg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10024317.thop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 6,
+    "ok": 6,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 19,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10026986.lua": {
+   "sha256": "02ce6ca297d64c1cf1ca257d6cf0cc24b6bf7d89cf0b1bc0077f391ea7b4cb02",
+   "functions_in_scope": 3,
+   "functions_out_of_scope": 4,
+   "calls": 18,
+   "skipped": [
+    {
+     "function": "c10026986.otcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10026986.otop",
+     "index": 3,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10026986.descost",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10026986.destg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10026986.desop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 5,
+    "ok": 5,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 18,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10028593.lua": {
+   "sha256": "389cb8bf3dfd14009e6a82b656cb8c3b178f586ca25e7f6c75b0e5bb945038f2",
+   "functions_in_scope": 3,
+   "functions_out_of_scope": 2,
+   "calls": 8,
+   "skipped": [
+    {
+     "function": "c10028593.sptg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10028593.spop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 4,
+    "ok": 4,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 8,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c1003028.lua": {
+   "sha256": "41e6ef8d85ee74e38b6c2bb1946e7144f386af101554b0155eb098c11616dac5",
+   "functions_in_scope": 2,
+   "functions_out_of_scope": 2,
+   "calls": 12,
+   "skipped": [
+    {
+     "function": "c1003028.spcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c1003028.xyzlimit",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 3,
+    "ok": 3,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 12,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10032958.lua": {
+   "sha256": "e1d3be02b8b07f4aea1e82929fe366b666e4b595d73cd656a02c28d5aaa87b74",
+   "functions_in_scope": 4,
+   "functions_out_of_scope": 3,
+   "calls": 5,
+   "skipped": [
+    {
+     "function": "c10032958.effop",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10032958.reg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10032958.atop",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10032958.damtg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10032958.damop",
+     "index": 1,
+     "reason": "call_stmt_not_invoke"
+    }
+   ],
+   "anchors": {
+    "needed": 3,
+    "ok": 3,
+    "enumeration": 0,
+    "enumeration_failed": [
+     "c10032958.atop"
+    ],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 5,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10035717.lua": {
+   "sha256": "c80bc3faa08e7f030bd35fb05ae86bc079e4eb06a99c8364b1ade290c7e3415e",
+   "functions_in_scope": 3,
+   "functions_out_of_scope": 3,
+   "calls": 14,
+   "skipped": [
+    {
+     "function": "c10035717.adcost",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10035717.adtg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10035717.adop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 4,
+    "ok": 4,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 14,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c1003840.lua": {
+   "sha256": "91c66536bbf672e3e9466128574c90b2cb6ac1e16f1c626b89744be92f02f684",
+   "functions_in_scope": 4,
+   "functions_out_of_scope": 5,
+   "calls": 22,
+   "skipped": [
+    {
+     "function": "c1003840.spcost",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c1003840.sptg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c1003840.spop",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c1003840.thtg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c1003840.thop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 8,
+    "ok": 8,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 22,
+    "out_of_scope": {
+     "out_of_scope_function": 1
+    },
+    "unattributed": []
+   }
+  },
+  "script/c10040267.lua": {
+   "sha256": "4d372f06b3c135bc91fde31a6d484253f1f0136657b3617331dcd0b45855451f",
+   "functions_in_scope": 4,
+   "functions_out_of_scope": 3,
+   "calls": 24,
+   "skipped": [
+    {
+     "function": "c10040267.initial_effect",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10040267.initial_effect",
+     "index": 2,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10040267.damtg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10040267.damop",
+     "index": 1,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10040267.thtg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10040267.thop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 6,
+    "ok": 6,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 24,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10045474.lua": {
+   "sha256": "87ae0f08634871fd8bbab8f83b8ec731019181b03be5ce4cab9e90f780e36cb8",
+   "functions_in_scope": 3,
+   "functions_out_of_scope": 3,
+   "calls": 13,
+   "skipped": [
+    {
+     "function": "c10045474.target",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10045474.activate",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10045474.disop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 6,
+    "ok": 6,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 13,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c1005587.lua": {
+   "sha256": "8a3a0fc33bb8fa45bc005e779347fcc39fc6e9f716a5da441ddc59414502a8be",
+   "functions_in_scope": 3,
+   "functions_out_of_scope": 2,
+   "calls": 6,
+   "skipped": [
+    {
+     "function": "c1005587.target",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c1005587.activate",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 3,
+    "ok": 3,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 6,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c10060427.lua": {
+   "sha256": "5c6dab2505c28fe18ce1059e9c89f0d1def3fb63e666d52d759f418502c15244",
+   "functions_in_scope": 7,
+   "functions_out_of_scope": 5,
+   "calls": 28,
+   "skipped": [
+    {
+     "function": "c10060427.initial_effect",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10060427.mtop",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10060427.otcon",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10060427.otop",
+     "index": 3,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10060427.descost",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10060427.destg",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10060427.desop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 11,
+    "ok": 11,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 28,
+    "out_of_scope": {},
+    "unattributed": []
+   }
+  },
+  "script/c1006081.lua": {
+   "sha256": "044fa78be3e7d9792804ca7ea43b72f4b138cde9601a5a963c570a258ffcdf2d",
+   "functions_in_scope": 2,
+   "functions_out_of_scope": 2,
+   "calls": 10,
+   "skipped": [
+    {
+     "function": "c1006081.target",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c1006081.operation",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 3,
+    "ok": 3,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 10,
+    "out_of_scope": {
+     "out_of_scope_function": 1
+    },
+    "unattributed": []
+   }
+  },
+  "script/c10065487.lua": {
+   "sha256": "34b3a4c21aa6537a052a5ec78abfea17c00bc6e81ef62c219cea35e41c3c7a17",
+   "functions_in_scope": 5,
+   "functions_out_of_scope": 3,
+   "calls": 8,
+   "skipped": [
+    {
+     "function": "c10065487.target",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10065487.activate",
+     "reason": "unsupported_statement:if"
+    },
+    {
+     "function": "c10065487.endop",
+     "index": 0,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10065487.endop",
+     "index": 2,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10065487.endop",
+     "index": 4,
+     "reason": "call_stmt_not_invoke"
+    },
+    {
+     "function": "c10065487.spop",
+     "reason": "unsupported_statement:if"
+    }
+   ],
+   "anchors": {
+    "needed": 6,
+    "ok": 6,
+    "enumeration": 0,
+    "enumeration_failed": [],
+    "failures": {}
+   },
+   "reverse": {
+    "matched": 8,
+    "out_of_scope": {
+     "out_of_scope_function": 1
+    },
+    "unattributed": []
+   }
+  }
+ }
+}

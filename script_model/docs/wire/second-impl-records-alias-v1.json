@@ -1,0 +1,73 @@
+{
+ "after": {
+  "by_obligation_ident": {
+   "agrees": 11573,
+   "endpoint_not_in_contract": 154,
+   "rule_unchecked": 25
+  },
+  "diffs_sha256": "f373a53b1abf35fcf7b9f28981731db7687b48b6956a82a93e0d09f790d81b74",
+  "per_script_sha256": "f7f9bb44ad26520ecb797b16558507ad7da8685b532946d9c622f92f888111e9",
+  "statuses": {
+   "agrees": 77686,
+   "endpoint_not_in_contract": 154,
+   "kind_differs": 2,
+   "path_not_comparable": 2,
+   "rule_unchecked": 25,
+   "top_index_out_of_range": 1
+  },
+  "totals": {
+   "agrees": 77686,
+   "differs": 5,
+   "records": 77870,
+   "scripts": 319,
+   "unjudged": 179
+  }
+ },
+ "before": {
+  "diffs_sha256": "64317ca3ed266275919ceecebe7d8dd9b72989544494419b9bcc2713987e6dd0",
+  "statuses": {
+   "agrees": 76220,
+   "chain_located_rule_unchecked": 1641,
+   "kind_differs": 2,
+   "path_not_comparable": 2,
+   "rule_unchecked": 4,
+   "top_index_out_of_range": 1
+  },
+  "totals": {
+   "agrees": 76220,
+   "differs": 5,
+   "records": 77870,
+   "scripts": 319,
+   "unjudged": 1645
+  }
+ },
+ "delivery": ".git/pi-semantic-goal/runs/perf/calib_delivery",
+ "differs_are_pre_existing": true,
+ "namespace_table": {
+  "Auxiliary": [
+   "Auxiliary",
+   "aux"
+  ],
+  "EngineNS": [
+   "Duel",
+   "Effect",
+   "Card",
+   "Group"
+  ],
+  "Table": [
+   "bit",
+   "table",
+   "string",
+   "math"
+  ]
+ },
+ "note": "the five differences are the structural-slice records explained by the GCheckAdditional classification offset and the /stop path segment",
+ "rules_added": [
+  "IR-ALIAS",
+  "IR-LOCAL-QUERY",
+  "IR-CHAIN-RECV",
+  "IR-LIB-NS",
+  "IR-LIB-TABLE"
+ ],
+ "schema": "second-impl-records-alias-v1"
+}

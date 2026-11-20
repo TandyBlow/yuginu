@@ -1,0 +1,84 @@
+{
+ "agrees": 76209,
+ "by_group": {
+  "O-DEP": {
+   "agrees": 10915,
+   "artifact_sha256": "9b5b4ddbcecf706d1736e6ab130ac26362daf003770cd54d2befcac6599b9cc3",
+   "records": 10915,
+   "statuses": {
+    "agrees": 10915
+   }
+  },
+  "O-IDENT+O-DECL-ATTR": {
+   "agrees": 17233,
+   "artifact_sha256": "9e3273d3f4e380de8a4905dea3ba718013c11f95e2f5e7474b54a1d573370742",
+   "records": 18878,
+   "statuses": {
+    "agrees": 17233,
+    "chain_located_rule_unchecked": 1641,
+    "rule_unchecked": 4
+   }
+  },
+  "O-REG/TRIGGER/ACTION": {
+   "agrees": 2060,
+   "artifact_sha256": "517573bd408ed9df7aaef06d6b082af5ee8d62edd0e8d40adacf7cb100e098b5",
+   "records": 2071,
+   "statuses": {
+    "agrees": 2060,
+    "effect_type_unchecked": 11
+   }
+  },
+  "O-REPR-STRUCT": {
+   "agrees": 43239,
+   "artifact_sha256": "53374f2ea7cc3e318054340ca876e2d038532dd421a5591878157277b3f3fb94",
+   "records": 43244,
+   "statuses": {
+    "agrees": 43239,
+    "kind_differs": 2,
+    "path_not_comparable": 2,
+    "top_index_out_of_range": 1
+   }
+  },
+  "roles": {
+   "agrees": 2762,
+   "artifact_sha256": "0be82f1ef7d56dccd688d37ecf0b50fe03a11a44da46688685db532d90b05a03",
+   "records": 2762,
+   "statuses": {
+    "agrees": 2762
+   }
+  }
+ },
+ "checked_records": 77870,
+ "delivery": {
+  "by_family_claimed": {
+   "O-ACTION": 10,
+   "O-CONDITION": 392,
+   "O-COST": 145,
+   "O-DECL-ATTR": 7126,
+   "O-DEP": 10915,
+   "O-DURATION": 228,
+   "O-FIDELITY": 0,
+   "O-IDENT": 11752,
+   "O-LIMIT": 521,
+   "O-OPERATION": 838,
+   "O-REG": 2050,
+   "O-REPR-STRUCT": 43244,
+   "O-TARGET": 638,
+   "O-TRIGGER": 11,
+   "O-UNCLASSIFIED-GAP": 0
+  },
+  "manifest_sha256": "cb555c2d3bd2376ac784edbad03d59a018e307c6fd7d688a47e0d85bb24f097d",
+  "records": 77870,
+  "scripts": 319
+ },
+ "note": "unjudged items are listed per slice report; they are not counted as agreement and do not reduce any unclaimed obligation",
+ "schema": "second-impl-record-content-coverage-v1",
+ "slices": [
+  "d8f84e0",
+  "a426e56",
+  "8581518",
+  "b61bfba",
+  "bfa20bd"
+ ],
+ "unjudged": 1661
+}

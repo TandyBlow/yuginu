@@ -49,6 +49,9 @@ def resolve(row, ref):
         return same
     if ref.startswith('Auxiliary.'):
         return definition('script/utility.lua', ref)
+    if ref.startswith('aux.'):
+        canonical = 'Auxiliary.' + ref.split('.', 1)[1]
+        return definition('script/utility.lua', canonical)
     return None
 
 

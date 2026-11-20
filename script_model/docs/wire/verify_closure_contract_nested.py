@@ -68,13 +68,16 @@ SCHEMA = {
         'mask_members': _list(STR), 'count': _nullable(INT)}),
     'lifecycle_record': _dict({
         'creation': _dict({'call_ptr': STR, 'owner_kind': STR,
+                           'origin': STR, 'lib_creation_ptr': _nullable(STR),
                            'source_candidates': _list(_dict(
                                {'ptr': STR, 'reason': STR,
                                 'verdict': STR}))}),
         'assembly': _list(STR),
-        'registration': _dict({'arg_ptr': STR, 'call_ptr': STR,
-                               'receiver_kind': STR}),
-        'runtime_context': _dict({'owner': STR, 'range': _nullable(STR)}),
+        'registration': _nullable(_dict({'arg_ptr': STR, 'call_ptr': STR,
+                                         'receiver_kind': STR})),
+        'runtime_context': _dict({'owner': STR, 'range': _nullable(STR),
+                                  'lib_owner': _nullable(STR),
+                                  'grant_refs': _list(STR)}),
         'source_ledger_refs': _list(_dict({'ledger_ptr': STR}))}),
     'atom_ref': _dict({
         'path': STR, 'site': STR, 'atom_type': STR, 'function': STR,
@@ -85,6 +88,12 @@ SCHEMA = {
     'fidelity_report': _dict({
         'lua_inventory_sha256': HASH, 'v2_inventory_sha256': HASH,
         'correspondences': INT, 'mismatches': INT}),
+    'domain_call_slot': _dict({
+        'endpoint': STR, 'call_ptr': STR,
+        'receiver': _dict({'kind': STR, 'ptr': _nullable(STR)}),
+        'args': _list(_dict({'slot': INT, 'value_kind': STR,
+                             'literal': SCALAR, 'ptr': _nullable(STR)})),
+        'order': INT}),
 }
 
 

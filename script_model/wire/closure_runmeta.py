@@ -56,9 +56,15 @@ def _sha(path):
 
 
 def inputs():
-    """七件输入 SHA；冻结 zip 与 gate 常量对账（不符返回 None）。"""
+    """七件输入 SHA；冻结 zip 与 gate 常量对账（不符返回 None）。
+
+    node_ledger 按声明 manifest 的 SHA 解析（允许逐字节相同的镜像路径），
+    其余四件仍取声明目录；七件 SHA 内容与解析前的路径无关。
+    """
     values = {key: _sha(COMPLETENESS / name)
-              for key, name in sorted(ARTIFACTS.items())}
+              for key, name in sorted(ARTIFACTS.items())
+              if key != 'node_ledger_sha256'}
+    values['node_ledger_sha256'] = _sha(closure_inputs.resolve_ledger())
     values['v8_atoms_sha256'] = _sha(V8_ATOMS)
     values['lua_zip_sha256'] = _sha(LUA_ZIP)
     if values['lua_zip_sha256'] != BUILD_ZIP_HASH:

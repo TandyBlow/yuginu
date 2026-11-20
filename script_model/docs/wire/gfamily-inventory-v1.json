@@ -1,0 +1,89 @@
+{
+ "families": {
+  "G-dynamic": {
+   "cards": 250,
+   "dynindex_sites": [
+    {
+     "path": "script/c22398665.lua",
+     "ptr": "/functions/c22398665.RitualCheck/body/body/0/values/0/lhs/lhs/lhs"
+    },
+    {
+     "path": "script/c24166324.lua",
+     "ptr": "/functions/s.RitualCheck/body/body/0/values/0/lhs/lhs/lhs"
+    },
+    {
+     "path": "script/procedure.lua",
+     "ptr": "/functions/Auxiliary.AddFusionProcMix/body/body/4/body/body/0/branches/0/body/body/0/values/0/body/body/0/values/0/lhs"
+    },
+    {
+     "path": "script/procedure.lua",
+     "ptr": "/functions/Auxiliary.AddFusionProcMixRep/body/body/4/body/body/0/branches/0/body/body/0/values/0/body/body/0/values/0/lhs"
+    },
+    {
+     "path": "script/procedure.lua",
+     "ptr": "/functions/Auxiliary.RitualCheck/body/body/1/values/0/lhs/lhs"
+    },
+    {
+     "path": "script/utility.lua",
+     "ptr": "/functions/Auxiliary.CheckGroupRecursiveEach/body/body/0/branches/0/cond/operand"
+    }
+   ],
+   "helpers": {
+    "NecroValleyFilter": {
+     "in_contract": false,
+     "line": 920,
+     "path": "script/utility.lua",
+     "returns_function": true,
+     "shape_sites": 259
+    },
+    "RitualUltimateOperation": {
+     "in_contract": false,
+     "line": 1862,
+     "path": "script/procedure.lua",
+     "returns_function": true,
+     "shape_sites": 1
+    },
+    "RitualUltimateTarget": {
+     "in_contract": false,
+     "line": 1842,
+     "path": "script/procedure.lua",
+     "returns_function": true,
+     "shape_sites": 2
+    }
+   },
+   "keys_sha256": "34864a4b8c34f15ee1c8e8bebd3f9483b4e8c3545f6481886ef13eac49533a51",
+   "shapes": {
+    "call_of_call:NecroValleyFilter": 259,
+    "call_of_call:RitualUltimateOperation": 1,
+    "call_of_call:RitualUltimateTarget": 2,
+    "dynindex_call": 6
+   },
+   "sites": 268
+  },
+  "G-review": {
+   "cards": 70,
+   "endpoints": {
+    "CalculateDamage": {
+     "in_contract": false,
+     "sites": 30
+    },
+    "RDComplete": {
+     "in_contract": false,
+     "sites": 42
+    }
+   },
+   "keys_sha256": "faf48960c6aa73560cea855d08fd169d4f15354bf6f1989e8a9bc3d13903f3c4",
+   "shapes": {
+    "review:CalculateDamage": 30,
+    "review:RDComplete": 42
+   },
+   "sites": 72
+  }
+ },
+ "inputs": {
+  "ledger_sha256": "83c2502983c9cbfeed6bc1ef07a8b2eef7743c903b071089c589de23b53d8ae8",
+  "lua_zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef",
+  "v2_sha256": "1b93e8b3c31a1b2096e1d0ecc53bffeb0fc185db9a14945420743bdb30ce6fdd"
+ },
+ "schema": "gfamily-inventory-v1"
+}

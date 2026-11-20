@@ -25,6 +25,9 @@ def handler_or_value(row, node, rules, versions):
     if inst is None:
         return None
     method = node.get('method')
+    if arg.get('node') == 'FuncLit':
+        return _value_record(row, node, inst, rules, versions,
+                             'inline_function_literal')
     definition = hb.resolve(row, handler_ref(arg))
     bind_keys, note = [], None
     if definition is None and arg.get('node') == 'Name':

@@ -1,0 +1,246 @@
+{
+ "inputs": {
+  "delivery": "script_model/_out/pool_delivery_full9",
+  "schema": "script_model/format/schema/atom_effect_v2.schema.json"
+ },
+ "totals": {
+  "rows": 1143778
+ },
+ "missing_by_kind": {
+  "ForInStep": 418,
+  "ForNumStep": 264,
+  "FuncLit": 141,
+  "GotoStep": 82,
+  "LabelStep": 58
+ },
+ "missing_fields": {
+  "iter_exprs": 418,
+  "label": 140,
+  "params": 141,
+  "start": 264,
+  "stop": 264,
+  "var": 264
+ },
+ "extra_fields": {},
+ "samples": [
+  {
+   "id": "script/c10000010.lua#/functions/c10000010.genchainlm/body/body/0/values/0#O-REPR-STRUCT",
+   "kind": "FuncLit",
+   "keys": [
+    "body"
+   ],
+   "missing": [
+    "params"
+   ]
+  },
+  {
+   "id": "script/c10389142.lua#/functions/c10389142.spop/body/body/13#O-REPR-STRUCT",
+   "kind": "ForNumStep",
+   "keys": [
+    "body"
+   ],
+   "missing": [
+    "start",
+    "stop",
+    "var"
+   ]
+  },
+  {
+   "id": "script/c10497636.lua#/functions/c10497636.atkop/body/body/2#O-REPR-STRUCT",
+   "kind": "ForInStep",
+   "keys": [
+    "body",
+    "targets"
+   ],
+   "missing": [
+    "iter_exprs"
+   ]
+  },
+  {
+   "id": "script/c10584050.lua#/functions/c10584050.target/body/body/1#O-REPR-STRUCT",
+   "kind": "ForNumStep",
+   "keys": [
+    "body"
+   ],
+   "missing": [
+    "start",
+    "stop",
+    "var"
+   ]
+  },
+  {
+   "id": "script/c10732060.lua#/functions/s.lvop/body/body/1#O-REPR-STRUCT",
+   "kind": "ForInStep",
+   "keys": [
+    "body",
+    "targets"
+   ],
+   "missing": [
+    "iter_exprs"
+   ]
+  },
+  {
+   "id": "script/c10753491.lua#/functions/c10753491.operation/body/body/10/branches/0/body/body/1#O-REPR-STRUCT",
+   "kind": "ForNumStep",
+   "keys": [
+    "body"
+   ],
+   "missing": [
+    "start",
+    "stop",
+    "var"
+   ]
+  },
+  {
+   "id": "script/c10833828.lua#/functions/c10833828.fcheck1/body/body/0/values/0#O-REPR-STRUCT",
+   "kind": "FuncLit",
+   "keys": [
+    "body"
+   ],
+   "missing": [
+    "params"
+   ]
+  },
+  {
+   "id": "script/c10833828.lua#/functions/c10833828.fcheck2/body/body/0#O-REPR-STRUCT",
+   "kind": "ForInStep",
+   "keys": [
+    "body",
+    "targets"
+   ],
+   "missing": [
+    "iter_exprs"
+   ]
+  },
+  {
+   "id": "script/c11035075.lua#/functions/s.lvcon/body/body/0/values/0#O-REPR-STRUCT",
+   "kind": "FuncLit",
+   "keys": [
+    "body"
+   ],
+   "missing": [
+    "params"
+   ]
+  },
+  {
+   "id": "script/c11050415.lua#/functions/c11050415.activate/body/body/3/branches/0/body/body/3/branches/0/body/body/2#O-REPR-STRUCT",
+   "kind": "ForNumStep",
+   "keys": [
+    "body"
+   ],
+   "missing": [
+    "start",
+    "stop",
+    "var"
+   ]
+  },
+  {
+   "id": "script/c11302671.lua#/functions/c11302671.spop2/body/body/5/branches/0/body/body/1#O-REPR-STRUCT",
+   "kind": "ForNumStep",
+   "keys": [
+    "body"
+   ],
+   "missing": [
+    "start",
+    "stop",
+    "var"
+   ]
+  },
+  {
+   "id": "script/c11335209.lua#/functions/c11335209.count_unique_code/body/body/3/body/body/0#O-REPR-STRUCT",
+   "kind": "ForInStep",
+   "keys": [
+    "body",
+    "targets"
+   ],
+   "missing": [
+    "iter_exprs"
+   ]
+  },
+  {
+   "id": "script/c11398951.lua#/functions/c11398951.activate/body/body/0#O-REPR-STRUCT",
+   "kind": "LabelStep",
+   "keys": [],
+   "missing": [
+    "label"
+   ]
+  },
+  {
+   "id": "script/c11398951.lua#/functions/c11398951.activate/body/body/6/branches/0/body/body/7/branches/0/body/body/0#O-REPR-STRUCT",
+   "kind": "GotoStep",
+   "keys": [],
+   "missing": [
+    "label"
+   ]
+  },
+  {
+   "id": "script/c11481610.lua#/functions/c11481610.cost/body/body/3#O-REPR-STRUCT",
+   "kind": "ForNumStep",
+   "keys": [
+    "body"
+   ],
+   "missing": [
+    "start",
+    "stop",
+    "var"
+   ]
+  },
+  {
+   "id": "script/c11808215.lua#/functions/c11808215.diceop/body/body/0#O-REPR-STRUCT",
+   "kind": "ForInStep",
+   "keys": [
+    "body",
+    "targets"
+   ],
+   "missing": [
+    "iter_exprs"
+   ]
+  },
+  {
+   "id": "script/c11834972.lua#/functions/c11834972.cost/body/body/2#O-REPR-STRUCT",
+   "kind": "ForNumStep",
+   "keys": [
+    "body"
+   ],
+   "missing": [
+    "start",
+    "stop",
+    "var"
+   ]
+  },
+  {
+   "id": "script/c11851647.lua#/functions/c11851647.lvcost/body/body/2#O-REPR-STRUCT",
+   "kind": "ForNumStep",
+   "keys": [
+    "body"
+   ],
+   "missing": [
+    "start",
+    "stop",
+    "var"
+   ]
+  },
+  {
+   "id": "script/c11852093.lua#/functions/s.tfop/body/body/5#O-REPR-STRUCT",
+   "kind": "ForInStep",
+   "keys": [
+    "body",
+    "targets"
+   ],
+   "missing": [
+    "iter_exprs"
+   ]
+  },
+  {
+   "id": "script/c12018201.lua#/functions/c12018201.spop/body/body/6#O-REPR-STRUCT",
+   "kind": "ForInStep",
+   "keys": [
+    "body",
+    "targets"
+   ],
+   "missing": [
+    "iter_exprs"
+   ]
+  }
+ ]
+}

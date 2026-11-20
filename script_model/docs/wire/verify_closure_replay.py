@@ -14,7 +14,9 @@ import zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 CONTRACT = HERE / 'closure_contract'
-LEDGER = HERE.parents[1] / '_out/completeness_fix_f40264b/node_ledger.jsonl'
+LEDGER_CANDIDATES = (
+    HERE.parents[1] / '_out/completeness_fix_f40264b/node_ledger.jsonl',
+    HERE.parents[1] / '_out/completeness_final/node_ledger.jsonl')
 DB = HERE.parents[1] / '_out/v2.sqlite3'
 ZIP = pathlib.Path('D:/software/MDPro3/Data/script.zip')
 V8 = HERE / 'export_v8/atoms.jsonl'
@@ -57,10 +59,26 @@ def sha_of(path):
     return _sha[path]
 
 
+def resolve_ledger():
+    """按声明目录的 manifest SHA 定位总账（只接受逐字节相同的副本）。"""
+    manifest = LEDGER_CANDIDATES[0].parent / 'artifact_manifest.json'
+    pin = json.loads(manifest.read_text(encoding='utf-8'))['node_ledger.jsonl']
+    for cand in LEDGER_CANDIDATES:
+        if not cand.is_file():
+            continue
+        digest = hashlib.sha256()
+        with open(cand, 'rb') as stream:
+            for chunk in iter(lambda: stream.read(1 << 20), b''):
+                digest.update(chunk)
+        if digest.hexdigest() == pin:
+            return cand
+    raise SystemExit('ledger_artifact_missing')
+
+
 def ledger_rows():
     wanted = set(REQUEST) | {'script/utility.lua'}
     rows = {}
-    with open(LEDGER, encoding='utf-8') as stream:
+    with open(resolve_ledger(), encoding='utf-8') as stream:
         for line in stream:
             head = line[:100]
             if not any(p in head for p in wanted):

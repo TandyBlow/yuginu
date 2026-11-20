@@ -1,0 +1,63 @@
+{
+ "cases": {
+  "closure_arity_change": {
+   "after": {
+    "params": [
+     "e",
+     "tp",
+     "eg",
+     "ep",
+     "ev",
+     "re",
+     "r",
+     "rp"
+    ]
+   },
+   "before": {
+    "params": [
+     "e",
+     "tp",
+     "eg",
+     "ep",
+     "ev",
+     "re",
+     "r",
+     "rp",
+     "chk"
+    ]
+   },
+   "detected": true,
+   "expected": "closure_arity_changes",
+   "mutation": "drop the chk parameter from the returned closure"
+  },
+  "factory_not_a_factory": {
+   "after": {
+    "closure": null
+   },
+   "before": {
+    "closure_params": [
+     "target"
+    ],
+    "vararg": true
+   },
+   "detected": true,
+   "expected": "factory_stops_returning_closure",
+   "mutation": "replace the factory body with `return f`"
+  },
+  "undefined_factory": {
+   "after": {
+    "resolution": "definition_not_found"
+   },
+   "before": {
+    "resolution": "returns_closure"
+   },
+   "detected": true,
+   "expected": "undefined_factory_is_reported",
+   "mutation": "rename the inner callee to aux.NoSuchFactory"
+  }
+ },
+ "schema": "second-impl-factory-negatives-v1",
+ "source": {
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}

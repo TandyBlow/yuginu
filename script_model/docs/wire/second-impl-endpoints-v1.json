@@ -1,0 +1,112 @@
+{
+ "metric": "source call-site endpoint names vs frozen contract registry (35 entries: 31 engine + 4 lib domains); site basis is every call expression, not the ledger obligation basis",
+ "negatives": {
+  "cases": 2,
+  "detected": 2,
+  "sample_endpoint": "Duel.Hint",
+  "sha256": "4df00b6da4ad6609c263add2b87367dd7a8edb22a23d570bc0c0cd8f90eddd81"
+ },
+ "not_comparable": "production attribution counts unclaimed obligation instances (endpoint_not_in_contract 234,396), a different denominator; both are kept",
+ "run": {
+  "commits": [
+   "6a288aa"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-endpoints-v1",
+ "source": {
+  "compare_sha256": "841b7bb4bf7966a48e92b8ff70d428c7d274cbcb628342be85848c4da397e868",
+  "contract_entries": 35,
+  "distinct_endpoints": 4896,
+  "distinct_in_contract": 34,
+  "distinct_out_of_contract": 4862,
+  "extract_sha256": "8e01e475c358498a5834dd0ecdc508574e5ee2fa85147e452732914cde264999",
+  "scripts": 13224,
+  "sites": 862979,
+  "sites_in_contract": 474909,
+  "sites_out_of_contract": 388070,
+  "top_out_of_contract": [
+   [
+    "aux.Stringid",
+    19913
+   ],
+   [
+    "Duel.GetLocationCount",
+    13365
+   ],
+   [
+    "IsLocation",
+    12432
+   ],
+   [
+    "Duel.IsExistingTarget",
+    11087
+   ],
+   [
+    "IsRelateToEffect",
+    10736
+   ],
+   [
+    "IsFaceup",
+    10462
+   ],
+   [
+    "IsControler",
+    10355
+   ],
+   [
+    "Duel.SpecialSummon",
+    9909
+   ],
+   [
+    "IsSetCard",
+    8599
+   ],
+   [
+    "IsType",
+    8207
+   ],
+   [
+    "GetFirst",
+    7705
+   ],
+   [
+    "IsCanBeSpecialSummoned",
+    7319
+   ],
+   [
+    "Duel.GetMatchingGroup",
+    6900
+   ],
+   [
+    "Duel.SendtoHand",
+    6455
+   ],
+   [
+    "Duel.SelectTarget",
+    5969
+   ],
+   [
+    "Duel.ConfirmCards",
+    5911
+   ],
+   [
+    "Duel.BreakEffect",
+    5438
+   ],
+   [
+    "Duel.GetFirstTarget",
+    5248
+   ],
+   [
+    "Duel.Destroy",
+    5147
+   ],
+   [
+    "SetLabel",
+    4368
+   ]
+  ],
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}

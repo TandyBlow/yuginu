@@ -50,7 +50,8 @@ def build(row, rules, versions):
         return None
     method = (row.get('callee') or {}).get('method')
     entry = _PRIM_BY_METHOD.get(method)
-    if entry is None:
+    from .closure_rules import receiver_ok
+    if entry is None or not receiver_ok(entry, row.get('callee')):
         return None
     refs = []
     if entry.get('domain'):

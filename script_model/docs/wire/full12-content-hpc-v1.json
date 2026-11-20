@@ -1,0 +1,184 @@
+{
+ "artifacts": {
+  "coverage_sha256": "6b5ab8e126ba544696ede7e169c7fa313f68d509215d619c325f73fd37868d1a",
+  "diffs_sha256": "c4387ac1848a7b54828febfd131bc14b8c6c9f609c5a6a44df10a0a6e5455aea",
+  "per_script_sha256": "d54823c469604a25dd1c96757dc5e4c32becfc24813a2d874664df9db1d63d3e"
+ },
+ "by_obligation": {
+  "O-ACTION": {
+   "agrees": 418
+  },
+  "O-CONDITION": {
+   "agrees": 12871
+  },
+  "O-COST": {
+   "agrees": 5204
+  },
+  "O-DECL-ATTR": {
+   "agrees": 226643
+  },
+  "O-DEP": {
+   "agrees": 342338
+  },
+  "O-DURATION": {
+   "agrees": 8125
+  },
+  "O-FIDELITY": {
+   "agrees": 13224
+  },
+  "O-IDENT": {
+   "agrees": 266825,
+   "endpoint_not_in_contract": 6208,
+   "receiver_grounded_only": 88427,
+   "rule_unchecked": 57
+  },
+  "O-LIMIT": {
+   "agrees": 11726
+  },
+  "O-OPERATION": {
+   "agrees": 27932
+  },
+  "O-REG": {
+   "agrees": 76675
+  },
+  "O-REPR-STRUCT": {
+   "agrees": 1143778
+  },
+  "O-TARGET": {
+   "agrees": 19193
+  },
+  "O-TRIGGER": {
+   "agrees": 699
+  }
+ },
+ "coverage": {
+  "O-CONDITION": {
+   "recorded": 12250,
+   "records_without_site": 576,
+   "sites": 12250,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 0,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-COST": {
+   "recorded": 4491,
+   "records_without_site": 713,
+   "sites": 4491,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 0,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-DEP": {
+   "recorded": 295826,
+   "records_without_site": 1846,
+   "sites": 339335,
+   "unrecorded_by_kind": {
+    "creation": 28273,
+    "hint": 13463,
+    "registration": 1773
+   },
+   "unrecorded_sites": 43509,
+   "unrecorded_with_contract_endpoint": 41736,
+   "unrecorded_without_contract_endpoint": 1773
+  },
+  "O-DEP@local_endpoint": {
+   "recorded": 0,
+   "records_without_site": 0,
+   "sites": 63720,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 63720,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-DEP@non_contract": {
+   "recorded": 0,
+   "records_without_site": 0,
+   "sites": 47227,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 47227,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-DURATION": {
+   "recorded": 6622,
+   "records_without_site": 0,
+   "sites": 6742,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 120,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-IDENT": {
+   "recorded": 33975,
+   "records_without_site": 2249,
+   "sites": 33979,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 4,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-LIMIT": {
+   "recorded": 11722,
+   "records_without_site": 0,
+   "sites": 11723,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 1,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-OPERATION": {
+   "recorded": 23958,
+   "records_without_site": 3365,
+   "sites": 23958,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 0,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-REG": {
+   "recorded": 36209,
+   "records_without_site": 0,
+   "sites": 36237,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 28,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-TARGET": {
+   "recorded": 19146,
+   "records_without_site": 36,
+   "sites": 19146,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 0,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  },
+  "O-TRIGGER": {
+   "recorded": 695,
+   "records_without_site": 0,
+   "sites": 31415,
+   "unrecorded_by_kind": {},
+   "unrecorded_sites": 30720,
+   "unrecorded_with_contract_endpoint": 0,
+   "unrecorded_without_contract_endpoint": 0
+  }
+ },
+ "delivery": "script_model/_out/pool_delivery_full12",
+ "schema": "second-impl-full-pool-content-v1",
+ "statuses": {
+  "agrees": 2155651,
+  "endpoint_not_in_contract": 6208,
+  "receiver_grounded_only": 88427,
+  "rule_unchecked": 57
+ },
+ "totals": {
+  "agrees": 2155651,
+  "differs": 0,
+  "records": 2250343,
+  "scripts": 13224,
+  "unjudged": 94692
+ },
+ "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+}

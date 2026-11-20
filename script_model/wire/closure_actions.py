@@ -40,7 +40,8 @@ def build(row, versions):
     node_a = closure_v2.try_node(row['path'], row['ptr'])
     method = (row.get('callee') or {}).get('method')
     entry = _PRIM_BY_METHOD.get(method)
-    if entry is None:
+    from .closure_rules import receiver_ok
+    if entry is None or not receiver_ok(entry, row.get('callee')):
         return None
     inst = next((i for i in row['translation']
                  if i['obligation'] == 'O-ACTION'), None)

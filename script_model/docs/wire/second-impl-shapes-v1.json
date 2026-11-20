@@ -1,0 +1,86 @@
+{
+ "library_function_index": {
+  "script/procedure.lua": {
+   "independent": 166,
+   "missing_in_production": [],
+   "production": 166
+  },
+  "script/utility.lua": {
+   "independent": 208,
+   "missing_in_production": [
+    "Auxiliary.GCheckAdditional"
+   ],
+   "production": 207
+  }
+ },
+ "negatives": {
+  "cases": 9,
+  "detected": 9
+ },
+ "run": {
+  "commits": [
+   "fcab062",
+   "857afff"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-shapes-v1",
+ "source": {
+  "command": "python -m second_impl.run_review extract-shapes / python -m slice_stage.run_stage shapes-compare",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ },
+ "tiers": {
+  "bounded_sample_1018": {
+   "compare_sha256": "6be9f004de0de477e20f6534689c3fa016e14c6915b441503b254fc514fa2bf9",
+   "differences_by_kind": {},
+   "extract_sha256": "396f242e0404731d60b266fff9adf7fa1be733bc05b5b63cad1331a294efb0fa",
+   "functions_compared": 7167,
+   "functions_extracted": 7167,
+   "length_agree": 7167,
+   "scripts": 1018,
+   "shape_agree": 7167,
+   "statuses": {
+    "compared": 7167
+   }
+  },
+  "calibration_union": {
+   "compare_sha256": "68a220ad95c71aa64cf7b10baaf7b7e5682ac3538163e1f72da5c24c29b5b507",
+   "differences_by_kind": {},
+   "extract_sha256": "1ac38d542ce18f1230016a8ab1b4c711bc1960ae5fc75e9c489c8d079bb3b3a9",
+   "functions_compared": 3168,
+   "functions_extracted": 3169,
+   "length_agree": 3168,
+   "scripts": 319,
+   "shape_agree": 3168,
+   "statuses": {
+    "compared": 3168,
+    "function_missing_in_production": 1
+   }
+  },
+  "full_pool": {
+   "compare_sha256": "36ecd8438d8375bf458ce3fb5e234767766b880ec8608cc9d2a181a028299a58",
+   "differences_by_kind": {},
+   "extract_sha256": "ff062d4798ce4cea72edf430b9214c977373b0b0ce34ee46e5ba248294baa5f4",
+   "functions_compared": 93609,
+   "functions_extracted": 93610,
+   "length_agree": 93609,
+   "scripts": 13224,
+   "shape_agree": 93609,
+   "statuses": {
+    "compared": 93609,
+    "function_missing_in_production": 1
+   }
+  }
+ },
+ "top_level": {
+  "compare_sha256": "ebbcc2d09ed28d1eb788be01b68540958ef2c0152d7de611df61473f625511a0",
+  "difference": "script/utility.lua: independent 15 statements, production 16; Auxiliary.GCheckAdditional=function(...) is classified as a function by the independent side and kept in top_body by production",
+  "extract_sha256": "4bd51d0410fa31550f215450df858da078f5440b47d7ec348b9aeff9dd31373d",
+  "scope": "top_body (statements outside function definitions)",
+  "scripts": 13224,
+  "scripts_with_statements": 2441,
+  "scripts_with_statements_agree": 2440,
+  "statements_independent": 3450,
+  "statements_production": 3451
+ }
+}

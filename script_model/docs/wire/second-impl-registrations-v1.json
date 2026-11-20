@@ -1,0 +1,64 @@
+{
+ "attributed_differences": {
+  "effect_missing_in_production": "effects created inside returned anonymous closures (return function(g) ... end) have no production effect record",
+  "library_effects_not_recorded": "utility.lua/procedure.lua carry no effect records (kind=lib, effects=[]), so library registration sites cannot be reconciled",
+  "registration_missing_in_production": "registrations used as an if-condition expression are not in production register lists",
+  "target_expression_not_represented": "production register.target only carries a bare name; literal/expression targets are empty"
+ },
+ "negatives": {
+  "cases": 9,
+  "detected": 9
+ },
+ "run": {
+  "commits": [
+   "bd311a3",
+   "faa5794"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-registrations-v1",
+ "source": {
+  "command": "python -m second_impl.run_exprs registrations <sample> <out> / python -m slice_stage.run_stage registrations-compare <extract> <out>",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ },
+ "tiers": {
+  "calibration_union": {
+   "agrees": 1012,
+   "compare_sha256": "a2d3face7bec3bf2ecc0b8d69b41c1d4260a42344af26841bffdb367ac585fdb",
+   "differences_by_kind": {
+    "library_effects_not_recorded": 60,
+    "target_expression_not_represented": 10
+   },
+   "effects": 1082,
+   "extract_sha256": "6013c51072597f8e8a829bc9b1cb7ca8fa2d044ef5eee5b7330e3833286675e8",
+   "registrations": 1079,
+   "scripts": 319,
+   "statuses": {
+    "compared": 1019,
+    "empty_both": 3,
+    "library_effects_not_recorded": 60
+   }
+  },
+  "full_pool": {
+   "agrees": 38026,
+   "compare_sha256": "917610ed69873c3b82019b1efef57acfd4e4ce60afe54668b304b20e564131a0",
+   "differences_by_kind": {
+    "effect_missing_in_production": 5,
+    "library_effects_not_recorded": 60,
+    "registration_missing_in_production": 4,
+    "target_expression_not_represented": 423
+   },
+   "effects": 38518,
+   "extract_sha256": "8b11e4baca8d7042b0a5fc29ae64756d4155976ed52ac85b0a87d300f45a2cea",
+   "registrations": 38443,
+   "scripts": 13224,
+   "statuses": {
+    "compared": 38372,
+    "effect_missing_in_production": 5,
+    "empty_both": 77,
+    "library_effects_not_recorded": 60,
+    "registration_missing_in_production": 4
+   }
+  }
+ }
+}

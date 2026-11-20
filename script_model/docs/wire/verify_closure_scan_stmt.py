@@ -10,7 +10,9 @@ class Parser(ExprParser):
     def chunk(self):
         out = []
         while not self.at('eof'):
-            out.append(self.statement())
+            stmt = self.statement()
+            if stmt != ['noop']:
+                out.append(stmt)
         return out
 
     def block(self):
@@ -19,7 +21,9 @@ class Parser(ExprParser):
             tok = self.peek()
             if tok[0] == 'eof' or (tok[0] == 'kw' and tok[1] in ENDERS):
                 return out
-            out.append(self.statement())
+            stmt = self.statement()
+            if stmt != ['noop']:
+                out.append(stmt)
 
     def statement(self):
         tok = self.peek()
@@ -30,8 +34,25 @@ class Parser(ExprParser):
             return self.local_stat()
         if tok == ('kw', 'if'):
             return self.if_stat()
+        if tok == ('kw', 'while'):
+            return self.while_stat()
+        if tok == ('kw', 'repeat'):
+            return self.repeat_stat()
         if tok == ('kw', 'for'):
             return self.for_stat()
+        if tok == ('kw', 'do'):
+            return self.do_stat()
+        if tok == ('kw', 'break'):
+            self.next()
+            return ['break']
+        if tok == ('kw', 'goto'):
+            self.next()
+            return ['goto', self.expect('name')[1]]
+        if tok == ('op', '::'):
+            self.next()
+            name = self.expect('name')[1]
+            self.expect('op', '::')
+            return ['label', name]
         if tok == ('kw', 'return'):
             return self.return_stat()
         if tok == ('kw', 'function'):
@@ -46,8 +67,14 @@ class Parser(ExprParser):
 
     def local_stat(self):
         self.expect('kw', 'local')
-        if self.at('kw', 'function'):
-            raise ValueError('local function unsupported')
+        if self.accept('kw', 'function'):
+            name = self.expect('name')[1]
+            params, varargs = self.func_params()
+            saved, self.locals = self.locals, set(params) | {name}
+            body = self.block()
+            self.locals = saved
+            self.expect('kw', 'end')
+            return ['function', name, params, varargs, body]
         names = self.namelist()
         values = self.explist() if self.accept('op', '=') else []
         self.locals.update(names)
@@ -69,9 +96,42 @@ class Parser(ExprParser):
         self.expect('kw', 'end')
         return ['if', branches, orelse]
 
+    def while_stat(self):
+        self.expect('kw', 'while')
+        cond = self.expr()
+        self.expect('kw', 'do')
+        body = self.block()
+        self.expect('kw', 'end')
+        return ['while', cond, body]
+
+    def repeat_stat(self):
+        self.expect('kw', 'repeat')
+        body = self.block()
+        self.expect('kw', 'until')
+        return ['repeat', body, self.expr()]
+
+    def do_stat(self):
+        self.expect('kw', 'do')
+        body = self.block()
+        self.expect('kw', 'end')
+        return ['do', body]
+
     def for_stat(self):
         self.expect('kw', 'for')
-        names = self.namelist()
+        first = self.expect('name')[1]
+        if self.accept('op', '='):
+            start = self.expr()
+            self.expect('op', ',')
+            stop = self.expr()
+            step = self.expr() if self.accept('op', ',') else None
+            self.locals.add(first)
+            self.expect('kw', 'do')
+            body = self.block()
+            self.expect('kw', 'end')
+            return ['fornum', first, start, stop, step, body]
+        names = [first]
+        while self.accept('op', ','):
+            names.append(self.expect('name')[1])
         self.expect('kw', 'in')
         iters = self.explist()
         self.locals.update(names)
@@ -88,14 +148,9 @@ class Parser(ExprParser):
             return ['return', []]
         return ['return', self.explist()]
 
-    def function_stat(self):
-        self.expect('kw', 'function')
-        name = self.expect('name')[1]
-        while self.accept('op', '.'):
-            name += '.' + self.expect('name')[1]
+    def func_params(self):
         self.expect('op', '(')
-        params = []
-        varargs = False
+        params, varargs = [], False
         if not self.at('op', ')'):
             while True:
                 if self.accept('op', '...'):
@@ -105,11 +160,27 @@ class Parser(ExprParser):
                 if not self.accept('op', ','):
                     break
         self.expect('op', ')')
+        return params, varargs
+
+    def function_stat(self):
+        self.expect('kw', 'function')
+        name = self.expect('name')[1]
+        while self.accept('op', '.'):
+            name += '.' + self.expect('name')[1]
+        params, varargs = self.func_params()
         saved, self.locals = self.locals, set(params)
         body = self.block()
         self.locals = saved
         self.expect('kw', 'end')
         return ['function', name, params, varargs, body]
+
+    def function_expr(self):
+        params, varargs = self.func_params()
+        saved, self.locals = self.locals, set(params)
+        body = self.block()
+        self.locals = saved
+        self.expect('kw', 'end')
+        return ['funclit', params, varargs, body]
 
     def expr_stat(self):
         first = self.prefix_expr()

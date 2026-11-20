@@ -15,6 +15,28 @@ def method_of(sig):
     return name
 
 
+ENGINE_NAMESPACES = ('Duel', 'Effect', 'Card', 'Group', 'Auxiliary')
+
+
+def receiver_ok(entry, callee):
+    """同名方法分属不同命名空间时，按合同签名限定接收者（Q10/Q8 碰撞）。"""
+    head = (entry.get('sig') or '').split('(')[0]
+    if '.' not in head:
+        return True
+    ns = head.rsplit('.', 1)[0]
+    if ns not in ENGINE_NAMESPACES:
+        return True
+    # Card/Group 是实例方法（源码 c:IsAbleToGrave()），接收者不是命名空间。
+    if ns in ('Card', 'Group'):
+        return True
+    recv = (callee or {}).get('receiver_lexical')
+    if recv is None:
+        return False
+    if ns == 'Auxiliary':
+        return recv in ('aux', 'Auxiliary')
+    return recv == ns
+
+
 class Rules:
     def __init__(self, contract):
         self.criteria = contract['criteria.json']

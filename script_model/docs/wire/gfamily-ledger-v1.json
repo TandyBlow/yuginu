@@ -1,0 +1,589 @@
+{
+ "backlog": {
+  "call_sites": 2647430,
+  "distinct_cards": 13224,
+  "items": 17,
+  "path": "backlog.json",
+  "sha256": "560fc254df6bd94aae806c1c7ba9a80ec7c7c8b8d12268990db63fe1e927ab32",
+  "sha256_prefix": "560fc254df6b"
+ },
+ "boundary": "This does not prove the state of all 2,647,430 instances; see coverage-attribution-v1.json.",
+ "groups": [
+  {
+   "baseline_open": 10394,
+   "cards": 6557,
+   "covered": 3,
+   "covered_by_other_obligation": 17,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-ACTION"
+   ],
+   "id": "G-action",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-ACTION",
+   "other_obligation_sample": [
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.spop/body/body/1/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000000.lua#/functions/c10000000.descost/body/body/8/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000000.lua#/functions/c10000000.ttop/body/body/2/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000010.lua#/functions/c10000010.ttop/body/body/2/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000020.lua#/functions/c10000020.ttop/body/body/2/expr",
+     "via": null
+    }
+   ]
+  },
+  {
+   "baseline_open": 12929,
+   "cards": 8846,
+   "covered": 20,
+   "covered_by_other_obligation": 0,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-CONDITION"
+   ],
+   "id": "G-condition",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-CONDITION",
+   "other_obligation_sample": []
+  },
+  {
+   "baseline_open": 5207,
+   "cards": 4623,
+   "covered": 20,
+   "covered_by_other_obligation": 0,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-COST"
+   ],
+   "id": "G-cost",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-COST",
+   "other_obligation_sample": []
+  },
+  {
+   "baseline_open": 232674,
+   "cards": 13093,
+   "covered": 19,
+   "covered_by_other_obligation": 1,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-DECL-ATTR"
+   ],
+   "id": "G-decl",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-DECL-ATTR",
+   "other_obligation_sample": [
+    {
+     "present": [
+      "O-IDENT",
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.sptg/body/body/3/branches/0/body/body/1/expr",
+     "via": null
+    }
+   ]
+  },
+  {
+   "baseline_open": 8280,
+   "cards": 5202,
+   "covered": 20,
+   "covered_by_other_obligation": 0,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-DURATION"
+   ],
+   "id": "G-duration",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-DURATION",
+   "other_obligation_sample": []
+  },
+  {
+   "baseline_open": 11727,
+   "cards": 7695,
+   "covered": 20,
+   "covered_by_other_obligation": 0,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-LIMIT"
+   ],
+   "id": "G-limit",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-LIMIT",
+   "other_obligation_sample": []
+  },
+  {
+   "baseline_open": 30924,
+   "cards": 12914,
+   "covered": 18,
+   "covered_by_other_obligation": 2,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-OPERATION"
+   ],
+   "id": "G-oper",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-OPERATION",
+   "other_obligation_sample": [
+    {
+     "present": [
+      "O-DECL-ATTR",
+      "O-DEP",
+      "O-IDENT",
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.spop/body/body/5/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-DECL-ATTR",
+      "O-DEP",
+      "O-IDENT",
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000000.lua#/functions/c10000000.initial_effect/body/body/29/expr",
+     "via": null
+    }
+   ]
+  },
+  {
+   "baseline_open": 19660,
+   "cards": 12084,
+   "covered": 20,
+   "covered_by_other_obligation": 0,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-TARGET"
+   ],
+   "id": "G-target",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-TARGET",
+   "other_obligation_sample": []
+  },
+  {
+   "baseline_open": 33580,
+   "cards": 12522,
+   "covered": 2,
+   "covered_by_other_obligation": 18,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-TRIGGER"
+   ],
+   "id": "G-trigger",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-TRIGGER",
+   "other_obligation_sample": [
+    {
+     "present": [
+      "O-DECL-ATTR",
+      "O-DEP",
+      "O-IDENT",
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.initial_effect/body/body/4/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-DECL-ATTR",
+      "O-DEP",
+      "O-IDENT",
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.initial_effect/body/body/9/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-DECL-ATTR",
+      "O-DEP",
+      "O-IDENT",
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.spop/body/body/4/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-DECL-ATTR",
+      "O-DEP",
+      "O-IDENT",
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.spop/body/body/9/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-DECL-ATTR",
+      "O-DEP",
+      "O-IDENT",
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000000.lua#/functions/c10000000.descost/body/body/4/expr",
+     "via": null
+    }
+   ]
+  },
+  {
+   "baseline_open": 563622,
+   "cards": 13190,
+   "covered": 12,
+   "covered_by_other_obligation": 8,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-DEP"
+   ],
+   "id": "G-dep",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-DEP",
+   "other_obligation_sample": [
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.fselect/body/body/0/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-IDENT",
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.fselect/body/body/1/values/0/lhs",
+     "via": null
+    },
+    {
+     "present": [
+      "O-IDENT",
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.initial_effect/body/body/0/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.rfilter/body/body/0/values/0/lhs",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.rfilter/body/body/0/values/0/rhs",
+     "via": null
+    }
+   ]
+  },
+  {
+   "baseline_open": 268,
+   "cards": 250,
+   "covered": 20,
+   "covered_by_other_obligation": 0,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-REPR-STRUCT",
+    "O-DEP"
+   ],
+   "id": "G-dynamic",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-DEP",
+   "other_obligation_sample": []
+  },
+  {
+   "baseline_open": 13224,
+   "cards": 13224,
+   "covered": 0,
+   "covered_by_other_obligation": 0,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-FIDELITY"
+   ],
+   "id": "G-fidelity",
+   "ledgered_ptrs": 20,
+   "no_record": 20,
+   "no_record_sample": [
+    "script/c10000.lua#/source",
+    "script/c10000000.lua#/source",
+    "script/c10000010.lua#/source",
+    "script/c10000020.lua#/source",
+    "script/c10000030.lua#/source"
+   ],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-FIDELITY",
+   "other_obligation_sample": []
+  },
+  {
+   "baseline_open": 77270,
+   "cards": 13093,
+   "covered": 20,
+   "covered_by_other_obligation": 0,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-REG"
+   ],
+   "id": "G-reg",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-REG",
+   "other_obligation_sample": []
+  },
+  {
+   "baseline_open": 1143778,
+   "cards": 13223,
+   "covered": 20,
+   "covered_by_other_obligation": 0,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-REPR-STRUCT"
+   ],
+   "id": "G-structure",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-REPR-STRUCT",
+   "other_obligation_sample": []
+  },
+  {
+   "baseline_open": 13112,
+   "cards": 6110,
+   "covered": 4,
+   "covered_by_other_obligation": 16,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-DEP"
+   ],
+   "id": "G-helper",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-DEP",
+   "other_obligation_sample": [
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.fselect/body/body/1/values/0/rhs",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000030.lua#/functions/c10000030.initial_effect/body/body/0/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000030.lua#/functions/c10000030.initial_effect/body/body/0/expr/args/1",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000040.lua#/top_body/body/0/values/0",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000090.lua#/functions/c10000090.spop2/body/body/1/branches/0/body/body/2/values/0/args/1",
+     "via": null
+    }
+   ]
+  },
+  {
+   "baseline_open": 470709,
+   "cards": 13191,
+   "covered": 15,
+   "covered_by_other_obligation": 5,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-IDENT"
+   ],
+   "id": "G-identity",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-IDENT",
+   "other_obligation_sample": [
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.rfilter/body/body/0/values/0/lhs",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.rfilter/body/body/0/values/0/rhs",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.spcon/body/body/2/values/0",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.spcon/body/body/3/values/0",
+     "via": null
+    },
+    {
+     "present": [
+      "O-DEP",
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c10000.lua#/functions/c10000.spcon/body/body/3/values/0/args/2",
+     "via": null
+    }
+   ]
+  },
+  {
+   "baseline_open": 72,
+   "cards": 70,
+   "covered": 0,
+   "covered_by_other_obligation": 20,
+   "covered_via_instance_mapping": 0,
+   "covering_obligations": [
+    "O-UNCLASSIFIED-GAP"
+   ],
+   "id": "G-review",
+   "ledgered_ptrs": 20,
+   "no_record": 0,
+   "no_record_sample": [],
+   "note": "the ledger keeps a 20-pointer sample per group, not the full instance list; counts below are over that sample and the baseline total is unchanged",
+   "obligation": "O-UNCLASSIFIED-GAP",
+   "other_obligation_sample": [
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c11508758.lua#/functions/c11508758.ctlop/body/body/2/branches/0/body/body/0/branches/0/body/body/5/branches/0/body/body/4/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c12694768.lua#/functions/c12694768.operation/body/body/2/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c13166648.lua#/functions/c13166648.activate/body/body/7/branches/0/body/body/0/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c15462014.lua#/functions/c15462014.tgop/body/body/1/branches/0/body/body/3/expr",
+     "via": null
+    },
+    {
+     "present": [
+      "O-REPR-STRUCT"
+     ],
+     "ptr": "script/c18271561.lua#/functions/c18271561.operation/body/body/5/branches/0/body/body/2/expr",
+     "via": null
+    }
+   ]
+  }
+ ],
+ "label": "per-instance accounting of the 17 starting gap groups; covered is not verified",
+ "records_dir": "script_model/_out/pool_delivery_full3/records",
+ "records_summary": {
+  "note": "delivery records are not all ledger instances: the ledger stores a 20-pointer sample per group while records also cover structure and declaration atoms",
+  "records_total": 2236469
+ },
+ "schema": "gfamily-ledger-v1",
+ "totals": {
+  "baseline_open": 2647430,
+  "covered": 233,
+  "covered_by_other_obligation": 87,
+  "ledgered_ptrs": 340,
+  "no_record": 20
+ },
+ "verdicts_source": null,
+ "wording": "340 ledgered pointers: 233 covered by their own obligation, 87 by a sibling obligation, 20 without records (all O-FIDELITY, which produces no records). Baseline 2,647,430 unchanged."
+}

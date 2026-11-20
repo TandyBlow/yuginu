@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """verify_closure_contract_run — run.json 版本/请求/输入/计数/退出码复算。"""
 import hashlib
+import re
 
-from verify_closure_context import (DB, DOMAIN_PATH, REQUEST, V8, ZIP,
-                                   contract)
+from verify_closure_context import (CONTRACT, DB, DOMAIN_PATH, REQUEST, V8,
+                                   ZIP, contract, jsonl, resolve_ledger)
 
 RUN_KEYS = {'schema', 'request', 'contract_versions', 'counts', 'inputs',
             'exit_code'}
@@ -15,8 +16,7 @@ INPUT_KEYS = {'node_ledger_sha256', 'per_card_sha256', 'backlog_sha256',
               'coverage_sha256', 'source_manifest_sha256', 'v8_atoms_sha256',
               'lua_zip_sha256', 'source_db'}
 COMPLETENESS = DB.parent / 'completeness_fix_f40264b'
-FILES = {'node_ledger_sha256': COMPLETENESS / 'node_ledger.jsonl',
-         'per_card_sha256': COMPLETENESS / 'per_card.jsonl',
+FILES = {'per_card_sha256': COMPLETENESS / 'per_card.jsonl',
          'backlog_sha256': COMPLETENESS / 'backlog.json',
          'coverage_sha256': COMPLETENESS / 'coverage_matrix.json',
          'source_manifest_sha256': COMPLETENESS / 'source_manifest.json',
@@ -75,9 +75,47 @@ def expected_counts(records, cards):
 
 def expected_inputs():
     values = {key: _sha(path) for key, path in FILES.items()}
+    values['node_ledger_sha256'] = _sha(resolve_ledger())
     values['source_db'] = {'declared_path': str(DB), 'sha256': _sha(DB),
                            'role': 'provenance-only'}
     return values
+
+
+PIN_KEYS = ('root_cards', 'root_total', 'root_open', 'root_base',
+            'domain_keys')
+
+
+def _counts_spec():
+    fields = contract()['fields']
+    spec = (fields.get('closure_run_json') or {}).get('fields') or {}
+    return spec.get('counts') or ''
+
+
+def pin_crosscheck(want):
+    """冻结分母的双重字面 pin：field_contract 类型串 + roster counts 行。
+
+    防止 roster 与交付计数两侧同漂：重算值必须同时等于冻结合同里写死的
+    数字字面与 roster counts 行；任一侧被改动即报。
+    """
+    out = []
+    spec = _counts_spec()
+    for key in PIN_KEYS:
+        found = re.search(rf'{key}: int\(=(\d+)\)', spec)
+        if found is None:
+            out.append(f'count_pin_missing:{key}')
+        elif int(found.group(1)) != want[key]:
+            out.append(f'count_pin:{key}')
+    roster = next((r for r in jsonl(CONTRACT / 'domain_roster.jsonl')
+                   if r.get('section') == 'counts'), {})
+    for pin, key in (('R_total', 'root_total'), ('R_open', 'root_open'),
+                     ('R_base', 'root_base')):
+        if roster.get(pin) is None:
+            out.append(f'count_pin_missing:{pin}')
+        elif roster[pin] != want[key]:
+            out.append(f'count_pin:{pin}')
+    if roster.get('universe_open') != want['root_open'] + want['domain_keys']:
+        out.append('count_pin:universe_open')
+    return out
 
 
 def expected_exit(counts):
@@ -105,6 +143,7 @@ def check_run(run, records, cards):
         for key in COUNT_KEYS:
             if not _is_int(counts.get(key)) or counts.get(key) != want[key]:
                 out.append(f'run_count:{key}')
+        out.extend(pin_crosscheck(want))
         if run.get('exit_code') != expected_exit(want):
             out.append('run_exit')
     if not _is_int(run.get('exit_code')):

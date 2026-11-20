@@ -1,0 +1,150 @@
+{
+ "by_code": {
+  "EFFECT_CANNOT_ATTACK": {
+   "no_settype_in_binding": 10,
+   "roster_lacks_pair": 117
+  },
+  "EFFECT_DIRECT_ATTACK": {
+   "roster_lacks_pair": 32
+  },
+  "EFFECT_INDESTRUCTABLE_COUNT": {
+   "roster_lacks_pair": 43
+  },
+  "EFFECT_PIERCE": {
+   "no_settype_in_binding": 2,
+   "roster_lacks_pair": 56
+  },
+  "EVENT_SUMMON_SUCCESS": {
+   "composite_type_not_in_roster": 1220,
+   "no_settype_in_binding": 12,
+   "roster_lacks_pair": 24
+  }
+ },
+ "conclusion": "no trigger record is missing within the frozen roster (0 pair_present_but_unrecorded)",
+ "input": {
+  "attribution_sha256": "7819515b6f1a5db6931747a9863490f84c6ae40718ef5518335d10780ace687d",
+  "cases": 1516,
+  "delivery": "script_model/_out/pool_delivery_full2",
+  "scripts": 13224
+ },
+ "label": "diagnostic attribution; not acceptance",
+ "reasons": {
+  "composite_type_not_in_roster": 1220,
+  "no_settype_in_binding": 24,
+  "roster_lacks_pair": 272
+ },
+ "samples": {
+  "composite_type_not_in_roster": [
+   {
+    "code": "EVENT_SUMMON_SUCCESS",
+    "path": "script/c10000010.lua",
+    "reason": "composite_type_not_in_roster",
+    "site": "c10000010.initial_effect#34",
+    "type": "EFFECT_TYPE_TRIGGER_O+EFFECT_TYPE_SINGLE"
+   },
+   {
+    "code": "EVENT_SUMMON_SUCCESS",
+    "path": "script/c10000020.lua",
+    "reason": "composite_type_not_in_roster",
+    "site": "c10000020.initial_effect#50",
+    "type": "EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_F"
+   },
+   {
+    "code": "EVENT_SUMMON_SUCCESS",
+    "path": "script/c10032958.lua",
+    "reason": "composite_type_not_in_roster",
+    "site": "c10032958.initial_effect#3",
+    "type": "EFFECT_TYPE_TRIGGER_F+EFFECT_TYPE_SINGLE"
+   },
+   {
+    "code": "EVENT_SUMMON_SUCCESS",
+    "path": "script/c10060427.lua",
+    "reason": "composite_type_not_in_roster",
+    "site": "c10060427.initial_effect#27",
+    "type": "EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O"
+   },
+   {
+    "code": "EVENT_SUMMON_SUCCESS",
+    "path": "script/c1006081.lua",
+    "reason": "composite_type_not_in_roster",
+    "site": "c1006081.initial_effect#3",
+    "type": "EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O"
+   }
+  ],
+  "no_settype_in_binding": [
+   {
+    "code": "EVENT_SUMMON_SUCCESS",
+    "path": "script/c12275533.lua",
+    "reason": "no_settype_in_binding",
+    "site": "c12275533.initial_effect#11",
+    "type": null
+   },
+   {
+    "code": "EVENT_SUMMON_SUCCESS",
+    "path": "script/c12755462.lua",
+    "reason": "no_settype_in_binding",
+    "site": "c12755462.initial_effect#12",
+    "type": null
+   },
+   {
+    "code": "EFFECT_CANNOT_ATTACK",
+    "path": "script/c18807108.lua",
+    "reason": "no_settype_in_binding",
+    "site": "c18807108.initial_effect#22",
+    "type": null
+   },
+   {
+    "code": "EVENT_SUMMON_SUCCESS",
+    "path": "script/c20838380.lua",
+    "reason": "no_settype_in_binding",
+    "site": "c20838380.initial_effect#11",
+    "type": null
+   },
+   {
+    "code": "EFFECT_CANNOT_ATTACK",
+    "path": "script/c22888900.lua",
+    "reason": "no_settype_in_binding",
+    "site": "c22888900.operation#8",
+    "type": null
+   }
+  ],
+  "roster_lacks_pair": [
+   {
+    "code": "EFFECT_CANNOT_ATTACK",
+    "path": "script/c10282757.lua",
+    "reason": "roster_lacks_pair",
+    "site": "c10282757.activate#14",
+    "type": "EFFECT_TYPE_FIELD"
+   },
+   {
+    "code": "EFFECT_CANNOT_ATTACK",
+    "path": "script/c1036974.lua",
+    "reason": "roster_lacks_pair",
+    "site": "c1036974.cost#3",
+    "type": "EFFECT_TYPE_FIELD"
+   },
+   {
+    "code": "EFFECT_PIERCE",
+    "path": "script/c10731333.lua",
+    "reason": "roster_lacks_pair",
+    "site": "c10731333.initial_effect#3",
+    "type": "EFFECT_TYPE_FIELD"
+   },
+   {
+    "code": "EFFECT_CANNOT_ATTACK",
+    "path": "script/c11373345.lua",
+    "reason": "roster_lacks_pair",
+    "site": "c11373345.cost#3",
+    "type": "EFFECT_TYPE_FIELD"
+   },
+   {
+    "code": "EVENT_SUMMON_SUCCESS",
+    "path": "script/c11429811.lua",
+    "reason": "roster_lacks_pair",
+    "site": "c11429811.initial_effect#3",
+    "type": "EFFECT_TYPE_ACTIVATE"
+   }
+  ]
+ },
+ "schema": "setcode-coverage-v1"
+}

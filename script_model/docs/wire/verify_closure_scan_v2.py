@@ -3,6 +3,7 @@
 import hashlib
 import json
 
+from verify_closure_scan_tokens import normalize_num
 
 
 def v2_lit(value):
@@ -11,7 +12,7 @@ def v2_lit(value):
     if isinstance(value, bool):
         return ['bool', value]
     if isinstance(value, (int, float)):
-        return ['num', str(value)]
+        return ['num', normalize_num(str(value))]
     return ['str', value]
 
 
@@ -28,7 +29,9 @@ def v2_expr(node):
     if kind == 'UnOp':
         return ['un', node['op'], v2_expr(node['operand'])]
     if kind == 'Paren':
-        return ['paren', v2_expr(node['expr'])]
+        inner = v2_expr(node['expr'])
+        return inner if inner[0] in ('name', 'const', 'num', 'str', 'bool',
+                                     'nil') else ['paren', inner]
     if kind == 'Field':
         return ['field', v2_expr(node['obj']), node.get('name')]
     if kind in ('DynIndex', 'Index'):
@@ -41,6 +44,9 @@ def v2_expr(node):
                 [v2_expr(a) for a in node.get('args', [])]]
     if kind == 'TableLit':
         return ['table', [v2_field(e) for e in node.get('entries', [])]]
+    if kind in ('FuncLit', 'FunctionDef'):
+        return ['funclit', list(node.get('params', [])),
+                bool(node.get('varargs')), v2_block(node.get('body'))]
     if kind == 'Vararg':
         return ['vararg']
     raise ValueError(f'unsupported expr {kind}')
@@ -77,6 +83,27 @@ def v2_stmt(stmt):
         return ['forin', list(stmt.get('targets', [])),
                 [v2_expr(e) for e in stmt.get('iter_exprs', [])],
                 v2_block(stmt.get('body'))]
+    if kind == 'ForNumStep':
+        step = stmt.get('step')
+        return ['fornum', stmt.get('var'), v2_expr(stmt['start']),
+                v2_expr(stmt['stop']), v2_expr(step) if step else None,
+                v2_block(stmt.get('body'))]
+    if kind == 'WhileStep':
+        return ['while', v2_expr(stmt['cond']), v2_block(stmt.get('body'))]
+    if kind == 'RepeatStep':
+        return ['repeat', v2_block(stmt.get('body')), v2_expr(stmt['cond'])]
+    if kind == 'DoStep':
+        return ['do', v2_block(stmt.get('body'))]
+    if kind == 'BreakStep':
+        return ['break']
+    if kind == 'GotoStep':
+        return ['goto', stmt.get('label')]
+    if kind == 'LabelStep':
+        return ['label', stmt.get('label')]
+    if kind == 'LocalFuncDef':
+        func = stmt.get('func') or {}
+        return ['function', stmt.get('name'), list(func.get('params', [])),
+                bool(func.get('varargs')), v2_block(func.get('body'))]
     if kind == 'ReturnStep':
         return ['return', [v2_expr(v) for v in stmt.get('values', [])]]
     raise ValueError(f'unsupported stmt {kind}')

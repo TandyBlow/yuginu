@@ -12,7 +12,9 @@ import zipfile
 HERE = pathlib.Path(__file__).resolve().parent
 CONTRACT = HERE / 'closure_contract'
 ROOT = HERE.parents[1]
-LEDGER = ROOT / '_out/completeness_fix_f40264b/node_ledger.jsonl'
+LEDGER_CANDIDATES = (
+    ROOT / '_out/completeness_fix_f40264b/node_ledger.jsonl',
+    ROOT / '_out/completeness_final/node_ledger.jsonl')
 DB = ROOT / '_out/v2.sqlite3'
 ZIP = pathlib.Path('D:/software/MDPro3/Data/script.zip')
 V8 = HERE / 'export_v8/atoms.jsonl'
@@ -57,11 +59,33 @@ def doc_at(path):
     return cache[path]
 
 
+def file_sha(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def resolve_ledger():
+    """按声明目录的 manifest SHA 定位总账（只接受逐字节相同的副本）。"""
+    if 'ledger' not in _cache:
+        pin = load_json(LEDGER_CANDIDATES[0].parent
+                        / 'artifact_manifest.json')['node_ledger.jsonl']
+        for cand in LEDGER_CANDIDATES:
+            if cand.is_file() and file_sha(cand) == pin:
+                _cache['ledger'] = cand
+                break
+        else:
+            raise SystemExit('ledger_artifact_missing')
+    return _cache['ledger']
+
+
 def ledger_rows():
     if 'rows' not in _cache:
         wanted = set(REQUEST) | {DOMAIN_PATH}
         rows = {}
-        with open(LEDGER, encoding='utf-8') as stream:
+        with open(resolve_ledger(), encoding='utf-8') as stream:
             for line in stream:
                 head = line[:100]
                 if not any(p in head for p in wanted):

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """closure_declarations — 声明槽/码册/限制/时长/handler/值表达式记录。"""
+from . import closure_scope
 from . import closure_v2
 
 CODE_CLASSES = None  # bound by run
@@ -54,7 +55,7 @@ def decl_slot(row, node, rules, versions):
         return None
     fact = _arg_fact(row, node, 0)
     var = (row['callee'] or {}).get('receiver_lexical')
-    binding = closure_v2.creation_ptr(row['path'], row['function'], var) \
+    binding = closure_scope.creation_ptr(row['path'], row['ptr'], var) \
         if var else None
     payload = {'role': role, 'effect_binding': binding, 'arg': fact}
     for inst in row['translation']:
@@ -68,6 +69,55 @@ def decl_slot(row, node, rules, versions):
                     'evidence': _ev(row), 'deps': _deps_for(fact),
                     'contract_versions': versions}
     return None
+
+
+def _span(row):
+    span = row.get('span')
+    return span if isinstance(span, int) else 0
+
+
+def _binding_spans(path, fn, var, rows):
+    """该函数里 var ← Effect.CreateEffect(...) 的绑定 → [(行, 指针)]（按行排序）。
+
+    同一名字可被复用，所以要保留全部绑定；**是不是同一次绑定**由 `_binding_at`
+    在使用点各自算「最近且词法可见」的那个创建点来决定（见 `_same_binding`）。
+    """
+    spans = []
+    for (row_path, ptr), other in rows.items():
+        if row_path != path or other.get('function') != fn:
+            continue
+        method = (other.get('callee') or {}).get('method')
+        if method not in ('CreateEffect', 'Clone') or not ptr.endswith('/values/0'):
+            continue
+        stmt = closure_v2.try_node(path, ptr[:-len('/values/0')])
+        if not isinstance(stmt, dict):
+            continue
+        names = stmt.get('names') or [
+            target.get('id') or target.get('name')
+            for target in (stmt.get('targets') or []) if isinstance(target, dict)]
+        if var in names and _span(other):
+            spans.append((_span(other), ptr))
+    return sorted(spans)
+
+
+def _binding_at(spans, use_ptr, span):
+    """使用点上 `var` 的最近绑定 → 创建点指针（要求词法可见），否则 None。
+
+    只按行号取最近创建会把 `if` 另一个分支里的 `local e1=Effect.CreateEffect()`
+    借给本分支的 `e1:SetCode(...)`：可见性由指针的块嵌套判断。
+    """
+    found = [(bound, ptr) for bound, ptr in spans
+             if bound <= span and closure_scope.visible_at(ptr, use_ptr)]
+    return found[-1][1] if found else None
+
+
+def _same_binding(row, other, spans):
+    """两个使用点是否处在**同一次** var 绑定下（各自最近且可见的创建点相同）。"""
+    if _span(other) == 0 or _span(row) == 0:
+        return False
+    here = _binding_at(spans, row['ptr'], _span(row))
+    there = _binding_at(spans, other['ptr'], _span(other))
+    return here is not None and here == there
 
 
 def _const_chain(node, out):
@@ -86,7 +136,9 @@ def code_slot(row, node, rows, rules, versions):
     if code is None:
         return None
     effect_type = None
+    type_span = None
     ctx_flags = {'range': None, 'target_range': None, 'property_flags': []}
+    spans = _binding_spans(row['path'], row['function'], var, rows)
     for (path, ptr), other in rows.items():
         if path != row['path'] or other.get('function') != row['function']:
             continue
@@ -95,11 +147,17 @@ def code_slot(row, node, rows, rules, versions):
         if recv != var or method not in ('SetType', 'SetRange',
                                          'SetTargetRange', 'SetProperty'):
             continue
+        # 同名局部变量可被复用：只认最近一次 CreateEffect 之后的属性行
+        if not _same_binding(row, other, spans):
+            continue
         other_node = closure_v2.try_node(path, ptr)
         consts = []
         _const_chain(_arg(other_node, 0), consts)
         if method == 'SetType':
-            effect_type = '+'.join(consts)
+            # 同一绑定内多行 SetType 时取离 SetCode 最近的一行（与遍历顺序无关）
+            if type_span is None or _span(other) >= type_span:
+                effect_type = '+'.join(consts)
+                type_span = _span(other)
         elif method == 'SetRange':
             ctx_flags['range'] = consts[0] if consts else None
         elif method == 'SetTargetRange':

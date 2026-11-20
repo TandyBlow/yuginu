@@ -1,0 +1,100 @@
+{
+ "metric": "per-record traceability: source_sha256, pointer resolvable, statement-level construct agreement, span in file range; record content semantics NOT checked",
+ "negatives": {
+  "cases": 12,
+  "detected": 9,
+  "intentionally_undetected": 3,
+  "sha256": "85ee3405e89a5502566840de9219fca11827645cf69cb400f53c4d995acb3c3d"
+ },
+ "not_checked": [
+  "record content vs obligation semantics",
+  "deps pointers",
+  "unclaimed instances"
+ ],
+ "result": {
+  "by_obligation": {
+   "O-ACTION": {
+    "checked": 10,
+    "records": 10
+   },
+   "O-CONDITION": {
+    "checked": 392,
+    "records": 392
+   },
+   "O-COST": {
+    "checked": 145,
+    "records": 145
+   },
+   "O-DECL-ATTR": {
+    "checked": 7126,
+    "records": 7126
+   },
+   "O-DEP": {
+    "checked": 10915,
+    "records": 10915
+   },
+   "O-DURATION": {
+    "checked": 228,
+    "records": 228
+   },
+   "O-IDENT": {
+    "checked": 11752,
+    "records": 11752
+   },
+   "O-LIMIT": {
+    "checked": 521,
+    "records": 521
+   },
+   "O-OPERATION": {
+    "checked": 838,
+    "records": 838
+   },
+   "O-REG": {
+    "checked": 2050,
+    "records": 2050
+   },
+   "O-REPR-STRUCT": {
+    "checked": 43243,
+    "records": 43244
+   },
+   "O-TARGET": {
+    "checked": 638,
+    "records": 638
+   },
+   "O-TRIGGER": {
+    "checked": 11,
+    "records": 11
+   }
+  },
+  "construct_agrees": 77869,
+  "deps": {
+   "dep_domain_ref": 90,
+   "dep_resolved": 64115
+  },
+  "sha256_records": "6172a34ce207fe331b79f8e035aa96cef4b92471345cdf5cb47de8e354b972be",
+  "sha_matches": 77870,
+  "span_in_range": 76909,
+  "statement_coverage": {
+   "statements": 15137,
+   "statements_with_records": 15136
+  },
+  "statuses": {
+   "checked": 77869,
+   "top_index_out_of_range": 1
+  }
+ },
+ "run": {
+  "commits": [
+   "ac31544"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-records-v1",
+ "source": {
+  "delivery_manifest_sha256": "cb555c2d3bd2376ac784edbad03d59a018e307c6fd7d688a47e0d85bb24f097d",
+  "records": 77870,
+  "scripts": 319,
+  "unclaimed_instances": 16920,
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}

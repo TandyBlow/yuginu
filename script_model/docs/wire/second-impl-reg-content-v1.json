@@ -1,0 +1,58 @@
+{
+ "metric": "O-REG assembly/creation consistency, O-TRIGGER code and effect type, O-ACTION endpoint and arguments vs independent parse",
+ "negatives": {
+  "cases": 957,
+  "detected": 338,
+  "kinds": [
+   "inject_assembly_entry",
+   "swap_code",
+   "wrong_action_arg"
+  ],
+  "no_fixture": 619,
+  "scripts": 319,
+  "sha256": "003d145c003f6f1ad04dec189abb43df589025198a69ae86e109f2f1f545211e"
+ },
+ "not_covered": [
+  "O-TRIGGER effect_type across statements",
+  "whether an effect should be registered at all",
+  "O-ACTION effect_note/reason fields",
+  "records outside the 319-script calibration set"
+ ],
+ "result": {
+  "by_obligation": {
+   "O-ACTION": {
+    "agrees": 10
+   },
+   "O-REG": {
+    "agrees": 2050
+   },
+   "O-TRIGGER": {
+    "effect_type_unchecked": 11
+   }
+  },
+  "statuses": {
+   "agrees": 2060,
+   "effect_type_unchecked": 11
+  },
+  "unjudged": "all 11 O-TRIGGER records: effect_type lives on a different statement than the code, not inferred across statements"
+ },
+ "run": {
+  "commits": [
+   "b61bfba"
+  ],
+  "measured_at": "2026-11-16"
+ },
+ "schema": "second-impl-reg-content-v1",
+ "source": {
+  "delivery_manifest_sha256": "cb555c2d3bd2376ac784edbad03d59a018e307c6fd7d688a47e0d85bb24f097d",
+  "obligations": [
+   "O-REG",
+   "O-TRIGGER",
+   "O-ACTION"
+  ],
+  "records": 2071,
+  "records_artifact_sha256": "517573bd408ed9df7aaef06d6b082af5ee8d62edd0e8d40adacf7cb100e098b5",
+  "scripts": 319,
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ }
+}

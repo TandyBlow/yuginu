@@ -1,0 +1,322 @@
+{
+ "inputs": {
+  "delivery": "script_model/_out/pool_delivery_full9",
+  "ledger": "script_model/_out/completeness_final/node_ledger.jsonl"
+ },
+ "totals": {
+  "distinct_ref_keys": 59514,
+  "missing_keys": 59514,
+  "missing_paths": 12954,
+  "paths": 12954,
+  "ptr_same": 64181,
+  "records": 2237095,
+  "refs": 64181,
+  "shape_function_root": 64181
+ },
+ "missing": {
+  "script/c10000.lua": [
+   "script/c10000.lua#/functions/c10000.spcon",
+   "script/c10000.lua#/functions/c10000.spop",
+   "script/c10000.lua#/functions/c10000.sptg"
+  ],
+  "script/c10000000.lua": [
+   "script/c10000000.lua#/functions/c10000000.descost",
+   "script/c10000000.lua#/functions/c10000000.desop",
+   "script/c10000000.lua#/functions/c10000000.destg",
+   "script/c10000000.lua#/functions/c10000000.setcon",
+   "script/c10000000.lua#/functions/c10000000.sumsuc"
+  ],
+  "script/c10000010.lua": [
+   "script/c10000010.lua#/functions/c10000010.atkcost",
+   "script/c10000010.lua#/functions/c10000010.atkop",
+   "script/c10000010.lua#/functions/c10000010.descost",
+   "script/c10000010.lua#/functions/c10000010.desop",
+   "script/c10000010.lua#/functions/c10000010.destg"
+  ],
+  "script/c10000020.lua": [
+   "script/c10000020.lua#/functions/c10000020.adval",
+   "script/c10000020.lua#/functions/c10000020.atkop",
+   "script/c10000020.lua#/functions/c10000020.atktg",
+   "script/c10000020.lua#/functions/c10000020.setcon",
+   "script/c10000020.lua#/functions/c10000020.sumsuc"
+  ],
+  "script/c10000030.lua": [
+   "script/c10000030.lua#/functions/c10000030.cost",
+   "script/c10000030.lua#/functions/c10000030.operation1",
+   "script/c10000030.lua#/functions/c10000030.target1"
+  ],
+  "script/utility.lua": [
+   "script/utility.lua#/functions/Auxiliary.AddCodeList",
+   "script/utility.lua#/functions/Auxiliary.ArcanaCoinOperation",
+   "script/utility.lua#/functions/Auxiliary.ArcanaCoinTarget",
+   "script/utility.lua#/functions/Auxiliary.ArcanaCondition",
+   "script/utility.lua#/functions/Auxiliary.BanishRedirectCondition"
+  ],
+  "script/c10000040.lua": [
+   "script/c10000040.lua#/functions/c10000040.spcon",
+   "script/c10000040.lua#/functions/c10000040.spop",
+   "script/c10000040.lua#/functions/c10000040.sptg",
+   "script/c10000040.lua#/functions/c10000040.winop"
+  ],
+  "script/c10000080.lua": [
+   "script/c10000080.lua#/functions/c10000080.reset",
+   "script/c10000080.lua#/functions/c10000080.retcon",
+   "script/c10000080.lua#/functions/c10000080.retop",
+   "script/c10000080.lua#/functions/c10000080.retreg",
+   "script/c10000080.lua#/functions/c10000080.rettg"
+  ],
+  "script/c10000090.lua": [
+   "script/c10000090.lua#/functions/c10000090.efilter",
+   "script/c10000090.lua#/functions/c10000090.spcon1",
+   "script/c10000090.lua#/functions/c10000090.spop1",
+   "script/c10000090.lua#/functions/c10000090.spop2",
+   "script/c10000090.lua#/functions/c10000090.sptg1"
+  ],
+  "script/c10002346.lua": [
+   "script/c10002346.lua#/functions/c10002346.repop",
+   "script/c10002346.lua#/functions/c10002346.reptg",
+   "script/c10002346.lua#/functions/c10002346.val"
+  ],
+  "script/c10004783.lua": [
+   "script/c10004783.lua#/functions/c10004783.eqlimit",
+   "script/c10004783.lua#/functions/c10004783.operation",
+   "script/c10004783.lua#/functions/c10004783.target",
+   "script/c10004783.lua#/functions/c10004783.tfcon",
+   "script/c10004783.lua#/functions/c10004783.tfop"
+  ],
+  "script/c10012614.lua": [
+   "script/c10012614.lua#/functions/c10012614.con"
+  ],
+  "script/c10019086.lua": [
+   "script/c10019086.lua#/functions/s.limcon",
+   "script/c10019086.lua#/functions/s.limop",
+   "script/c10019086.lua#/functions/s.limop2",
+   "script/c10019086.lua#/functions/s.resetop",
+   "script/c10019086.lua#/functions/s.rmop"
+  ],
+  "script/c10024317.lua": [
+   "script/c10024317.lua#/functions/c10024317.aclimit",
+   "script/c10024317.lua#/functions/c10024317.operation",
+   "script/c10024317.lua#/functions/c10024317.target",
+   "script/c10024317.lua#/functions/c10024317.thcon",
+   "script/c10024317.lua#/functions/c10024317.thop"
+  ],
+  "script/c10026986.lua": [
+   "script/c10026986.lua#/functions/c10026986.descost",
+   "script/c10026986.lua#/functions/c10026986.desop",
+   "script/c10026986.lua#/functions/c10026986.destg",
+   "script/c10026986.lua#/functions/c10026986.otcon",
+   "script/c10026986.lua#/functions/c10026986.otop"
+  ],
+  "script/c10028593.lua": [
+   "script/c10028593.lua#/functions/c10028593.spcon",
+   "script/c10028593.lua#/functions/c10028593.spop",
+   "script/c10028593.lua#/functions/c10028593.sptg"
+  ],
+  "script/c1003028.lua": [
+   "script/c1003028.lua#/functions/c1003028.spcon",
+   "script/c1003028.lua#/functions/c1003028.xyzlimit"
+  ],
+  "script/c10032958.lua": [
+   "script/c10032958.lua#/functions/c10032958.atcon",
+   "script/c10032958.lua#/functions/c10032958.atop",
+   "script/c10032958.lua#/functions/c10032958.damop",
+   "script/c10032958.lua#/functions/c10032958.damtg",
+   "script/c10032958.lua#/functions/c10032958.effop"
+  ],
+  "script/c10035717.lua": [
+   "script/c10035717.lua#/functions/c10035717.adcon",
+   "script/c10035717.lua#/functions/c10035717.adcost",
+   "script/c10035717.lua#/functions/c10035717.adop",
+   "script/c10035717.lua#/functions/c10035717.adtg"
+  ],
+  "script/c1003840.lua": [
+   "script/c1003840.lua#/functions/c1003840.spcost",
+   "script/c1003840.lua#/functions/c1003840.spop",
+   "script/c1003840.lua#/functions/c1003840.sptg",
+   "script/c1003840.lua#/functions/c1003840.thcon",
+   "script/c1003840.lua#/functions/c1003840.thop"
+  ],
+  "script/c10040267.lua": [
+   "script/c10040267.lua#/functions/c10040267.damop",
+   "script/c10040267.lua#/functions/c10040267.damtg",
+   "script/c10040267.lua#/functions/c10040267.thop",
+   "script/c10040267.lua#/functions/c10040267.thtg"
+  ],
+  "script/c10045474.lua": [
+   "script/c10045474.lua#/functions/c10045474.activate",
+   "script/c10045474.lua#/functions/c10045474.disop",
+   "script/c10045474.lua#/functions/c10045474.distg",
+   "script/c10045474.lua#/functions/c10045474.handcon",
+   "script/c10045474.lua#/functions/c10045474.target"
+  ],
+  "script/c1005587.lua": [
+   "script/c1005587.lua#/functions/c1005587.activate",
+   "script/c1005587.lua#/functions/c1005587.target"
+  ],
+  "script/c10060427.lua": [
+   "script/c10060427.lua#/functions/c10060427.descost",
+   "script/c10060427.lua#/functions/c10060427.desop",
+   "script/c10060427.lua#/functions/c10060427.destg",
+   "script/c10060427.lua#/functions/c10060427.mtcon",
+   "script/c10060427.lua#/functions/c10060427.mtop"
+  ],
+  "script/c1006081.lua": [
+   "script/c1006081.lua#/functions/c1006081.operation",
+   "script/c1006081.lua#/functions/c1006081.target"
+  ],
+  "script/c10065487.lua": [
+   "script/c10065487.lua#/functions/c10065487.activate",
+   "script/c10065487.lua#/functions/c10065487.endop",
+   "script/c10065487.lua#/functions/c10065487.target"
+  ],
+  "script/c10069180.lua": [
+   "script/c10069180.lua#/functions/c10069180.activate",
+   "script/c10069180.lua#/functions/c10069180.condition",
+   "script/c10069180.lua#/functions/c10069180.target"
+  ],
+  "script/c10071151.lua": [
+   "script/c10071151.lua#/functions/c10071151.ddcon",
+   "script/c10071151.lua#/functions/c10071151.ddop",
+   "script/c10071151.lua#/functions/c10071151.ddtg",
+   "script/c10071151.lua#/functions/c10071151.descon",
+   "script/c10071151.lua#/functions/c10071151.descost"
+  ],
+  "script/c10097168.lua": [
+   "script/c10097168.lua#/functions/c10097168.condition",
+   "script/c10097168.lua#/functions/c10097168.operation",
+   "script/c10097168.lua#/functions/c10097168.target",
+   "script/c10097168.lua#/functions/c10097168.valcheck"
+  ],
+  "script/c10110717.lua": [
+   "script/c10110717.lua#/functions/c10110717.condition",
+   "script/c10110717.lua#/functions/c10110717.damop",
+   "script/c10110717.lua#/functions/c10110717.damtg",
+   "script/c10110717.lua#/functions/c10110717.operation",
+   "script/c10110717.lua#/functions/c10110717.target"
+  ],
+  "script/c10113611.lua": [
+   "script/c10113611.lua#/functions/s.regcon",
+   "script/c10113611.lua#/functions/s.regop",
+   "script/c10113611.lua#/functions/s.spcon",
+   "script/c10113611.lua#/functions/s.spop",
+   "script/c10113611.lua#/functions/s.sptg"
+  ],
+  "script/c10117149.lua": [
+   "script/c10117149.lua#/functions/c10117149.atkval",
+   "script/c10117149.lua#/functions/c10117149.desop",
+   "script/c10117149.lua#/functions/c10117149.destg",
+   "script/c10117149.lua#/functions/c10117149.spcon",
+   "script/c10117149.lua#/functions/c10117149.splimit"
+  ],
+  "script/c10118318.lua": [
+   "script/c10118318.lua#/functions/c10118318.activate",
+   "script/c10118318.lua#/functions/c10118318.cost",
+   "script/c10118318.lua#/functions/c10118318.target"
+  ],
+  "script/c10125011.lua": [
+   "script/c10125011.lua#/functions/c10125011.activate",
+   "script/c10125011.lua#/functions/c10125011.spop",
+   "script/c10125011.lua#/functions/c10125011.sptg"
+  ],
+  "script/c10131855.lua": [
+   "script/c10131855.lua#/functions/c10131855.condition",
+   "script/c10131855.lua#/functions/c10131855.operation",
+   "script/c10131855.lua#/functions/c10131855.target"
+  ],
+  "script/c10132124.lua": [
+   "script/c10132124.lua#/functions/c10132124.spcon",
+   "script/c10132124.lua#/functions/c10132124.spop",
+   "script/c10132124.lua#/functions/c10132124.sptg"
+  ],
+  "script/c10136446.lua": [
+   "script/c10136446.lua#/functions/s.cpcost",
+   "script/c10136446.lua#/functions/s.cpop",
+   "script/c10136446.lua#/functions/s.cptg",
+   "script/c10136446.lua#/functions/s.setcon",
+   "script/c10136446.lua#/functions/s.setop"
+  ],
+  "script/c10140443.lua": [
+   "script/c10140443.lua#/functions/s.check",
+   "script/c10140443.lua#/functions/s.dlvop",
+   "script/c10140443.lua#/functions/s.dlvtg",
+   "script/c10140443.lua#/functions/s.regcon",
+   "script/c10140443.lua#/functions/s.regop"
+  ],
+  "script/c10158145.lua": [
+   "script/c10158145.lua#/functions/c10158145.condition",
+   "script/c10158145.lua#/functions/c10158145.operation",
+   "script/c10158145.lua#/functions/c10158145.splimit",
+   "script/c10158145.lua#/functions/c10158145.spop",
+   "script/c10158145.lua#/functions/c10158145.sptg"
+  ],
+  "script/c10163855.lua": [
+   "script/c10163855.lua#/functions/c10163855.aclimit",
+   "script/c10163855.lua#/functions/c10163855.damop",
+   "script/c10163855.lua#/functions/c10163855.damtg",
+   "script/c10163855.lua#/functions/c10163855.thcon",
+   "script/c10163855.lua#/functions/c10163855.thop"
+  ],
+  "script/c10178757.lua": [
+   "script/c10178757.lua#/functions/c10178757.condition",
+   "script/c10178757.lua#/functions/c10178757.operation",
+   "script/c10178757.lua#/functions/c10178757.synlimit",
+   "script/c10178757.lua#/functions/c10178757.target"
+  ],
+  "script/c10182251.lua": [
+   "script/c10182251.lua#/functions/c10182251.efcon",
+   "script/c10182251.lua#/functions/c10182251.efop",
+   "script/c10182251.lua#/functions/c10182251.splimit",
+   "script/c10182251.lua#/functions/c10182251.spop",
+   "script/c10182251.lua#/functions/c10182251.sptg"
+  ],
+  "script/c10186633.lua": [
+   "script/c10186633.lua#/functions/c10186633.drop",
+   "script/c10186633.lua#/functions/c10186633.drtg",
+   "script/c10186633.lua#/functions/c10186633.spop",
+   "script/c10186633.lua#/functions/c10186633.sptg"
+  ],
+  "script/c10189126.lua": [
+   "script/c10189126.lua#/functions/c10189126.condition",
+   "script/c10189126.lua#/functions/c10189126.operation",
+   "script/c10189126.lua#/functions/c10189126.target"
+  ],
+  "script/c10194329.lua": [
+   "script/c10194329.lua#/functions/c10194329.condition",
+   "script/c10194329.lua#/functions/c10194329.operation",
+   "script/c10194329.lua#/functions/c10194329.splimit",
+   "script/c10194329.lua#/functions/c10194329.target"
+  ],
+  "script/c10204849.lua": [
+   "script/c10204849.lua#/functions/c10204849.checkop",
+   "script/c10204849.lua#/functions/c10204849.desop",
+   "script/c10204849.lua#/functions/c10204849.eqcon",
+   "script/c10204849.lua#/functions/c10204849.eqlimit",
+   "script/c10204849.lua#/functions/c10204849.eqop"
+  ],
+  "script/c10209545.lua": [
+   "script/c10209545.lua#/functions/c10209545.hdcon",
+   "script/c10209545.lua#/functions/c10209545.hdop",
+   "script/c10209545.lua#/functions/c10209545.hdtg",
+   "script/c10209545.lua#/functions/c10209545.spop",
+   "script/c10209545.lua#/functions/c10209545.sptg"
+  ],
+  "script/c10218411.lua": [
+   "script/c10218411.lua#/functions/s.activate",
+   "script/c10218411.lua#/functions/s.cost",
+   "script/c10218411.lua#/functions/s.target"
+  ],
+  "script/c10236520.lua": [
+   "script/c10236520.lua#/functions/c10236520.condition",
+   "script/c10236520.lua#/functions/c10236520.operation",
+   "script/c10236520.lua#/functions/c10236520.target"
+  ],
+  "script/c102380.lua": [
+   "script/c102380.lua#/functions/c102380.damcon",
+   "script/c102380.lua#/functions/c102380.damop",
+   "script/c102380.lua#/functions/c102380.damtg",
+   "script/c102380.lua#/functions/c102380.spcon",
+   "script/c102380.lua#/functions/c102380.spcop"
+  ]
+ }
+}
