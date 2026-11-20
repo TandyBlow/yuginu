@@ -1,11 +1,9 @@
 """_causal_role — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, TriggerCondition, AtomEffect, ROW_MAIN,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, all_atoms, get_trigger_condition,
+    TriggerCondition, ROW_MAIN,
+    all_atoms, get_trigger_condition,
     iter_effect_groups_full, meta_value,
 
 )

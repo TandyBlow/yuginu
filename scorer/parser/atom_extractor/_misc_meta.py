@@ -30,7 +30,7 @@ def _extract_misc_meta(atoms: list[AtomEffect], text: str, card):
     if _turn_m:
         qty = int(_turn_m.group(1))
         turns = int(_turn_m.group(2))
-        atoms.append(AtomEffect(type='TURN_COUNT_ADVANCE', base_value=1.0,
+        atoms.append(AtomEffect(type='TURN_COUNT_ADVANCE', base_value=1.0 * qty,
                                 quantity=qty, data_source_layer='L0_TEXT_EXTRACTABLE'))
 
     # TURN_SKIP_OPPONENT: 跳过对方回合

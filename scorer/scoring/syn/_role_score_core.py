@@ -1,11 +1,8 @@
 """_role_score_core — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, TriggerCondition, AtomEffect,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord,
+    AtomEffect,
 )
 
 
@@ -17,6 +14,7 @@ from ._role_score_extra import _score_generic_material_fodder, _score_sacrifice_
 from ._role_score_bonus import _calc_soft_endboard_bonus, _calc_passive_lock_bonus, _calc_event_summon_bonus, _calc_endboard_coverage
 from ._role_score_fusion import _score_fusion_payout, _score_link_climber
 from ._role_score_tribute import _score_tribute_fodder
+from ._iter import iter_others
 
 def _calc_role_score(card, deck):
     roles = classify_roles_full(card, deck)
@@ -77,9 +75,7 @@ def _score_core_roles(card, deck, roles, base):
             else:
                 # P20修复：溢出时不再返回0，而是质量保底 + 质量加成
                 quality_scores_D = []
-                for X in deck:
-                    if X.cname == card.cname:
-                        continue
+                for X in iter_others(card, deck):
                     X_roles = classify_roles_full(X, deck)
                     if role in X_roles:
                         quality_scores_D.append(_assess_generic_role_quality(X, role))

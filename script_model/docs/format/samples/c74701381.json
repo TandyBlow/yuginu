@@ -1,0 +1,758 @@
+{
+ "node": "CardScript",
+ "format_version": "2.0",
+ "card_id": 74701381,
+ "kind": "card",
+ "source": {
+  "node": "SourceRef",
+  "path": "script/c74701381.lua",
+  "sha256": "7ab25fd2aa15ab5e85088f4321a69744c8d2e58842e4d4aaa7708b63b243f97b",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ },
+ "engine_env": {
+  "node": "EngineEnv",
+  "namespaces": [
+   "Duel",
+   "Effect"
+  ],
+  "injected_globals": [],
+  "constants_policy": "常量以符号名保留（ConstRef）；取值由引擎注入，依赖确认后解析",
+  "libs": [
+   {
+    "node": "LibRef",
+    "name": "constant",
+    "sha256": "3e6f6c90ccfe40b2d1033aa17ad52a247f92c45e6eea7b926601639ead95a6cf"
+   },
+   {
+    "node": "LibRef",
+    "name": "procedure",
+    "sha256": "099862c70884af9e913ab2cee25a518c4a612b1d45ec47f8a2bc0ca2e0c23314"
+   },
+   {
+    "node": "LibRef",
+    "name": "utility",
+    "sha256": "923b4aab1add3b310bf680481026f9e04cc8ac68e35f4dc859b3971ca4e193c6"
+   }
+  ]
+ },
+ "top_body": {
+  "node": "Block",
+  "body": []
+ },
+ "functions": {
+  "c74701381.initial_effect": {
+   "node": "FunctionDef",
+   "span": 2,
+   "params": [
+    "c"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "LocalAssign",
+      "span": 4,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "e1"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Effect"
+         },
+         "name": "CreateEffect"
+        },
+        "args": [
+         {
+          "node": "Name",
+          "id": "c"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 5,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetType",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "EFFECT_TYPE_ACTIVATE"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 6,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetCode",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "EVENT_FREE_CHAIN"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 7,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetTarget",
+       "args": [
+        {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c74701381"
+         },
+         "name": "target"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 8,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "c"
+       },
+       "method": "RegisterEffect",
+       "args": [
+        {
+         "node": "Name",
+         "id": "e1"
+        }
+       ]
+      }
+     },
+     {
+      "node": "LocalAssign",
+      "span": 10,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "e2"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Effect"
+         },
+         "name": "CreateEffect"
+        },
+        "args": [
+         {
+          "node": "Name",
+          "id": "c"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 11,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetType",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "EFFECT_TYPE_FIELD"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 12,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetRange",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "LOCATION_SZONE"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 13,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetTargetRange",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "LOCATION_MZONE"
+        },
+        {
+         "node": "ConstRef",
+         "name": "LOCATION_MZONE"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 14,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetCode",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "EFFECT_CHANGE_RACE"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 15,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e2"
+       },
+       "method": "SetValue",
+       "args": [
+        {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c74701381"
+         },
+         "name": "value"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 16,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "c"
+       },
+       "method": "RegisterEffect",
+       "args": [
+        {
+         "node": "Name",
+         "id": "e2"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 17,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetLabelObject",
+       "args": [
+        {
+         "node": "Name",
+         "id": "e2"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "role": "initial"
+  },
+  "c74701381.target": {
+   "node": "FunctionDef",
+   "span": 19,
+   "params": [
+    "e",
+    "tp",
+    "eg",
+    "ep",
+    "ev",
+    "re",
+    "r",
+    "rp",
+    "chk"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "IfStep",
+      "span": 20,
+      "branches": [
+       {
+        "node": "Branch",
+        "cond": {
+         "node": "BinOp",
+         "op": "==",
+         "lhs": {
+          "node": "Name",
+          "id": "chk"
+         },
+         "rhs": {
+          "node": "Lit",
+          "value": 0
+         }
+        },
+        "body": {
+         "node": "Block",
+         "body": [
+          {
+           "node": "ReturnStep",
+           "span": 20,
+           "values": [
+            {
+             "node": "Lit",
+             "value": true
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 21,
+      "expr": {
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "Hint"
+       },
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "HINT_SELECTMSG"
+        },
+        {
+         "node": "Name",
+         "id": "tp"
+        },
+        {
+         "node": "ConstRef",
+         "name": "HINTMSG_RACE"
+        }
+       ]
+      }
+     },
+     {
+      "node": "LocalAssign",
+      "span": 22,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "rc"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "rt_det": true,
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Duel"
+         },
+         "name": "AnnounceRace"
+        },
+        "args": [
+         {
+          "node": "Name",
+          "id": "tp"
+         },
+         {
+          "node": "Lit",
+          "value": 1
+         },
+         {
+          "node": "ConstRef",
+          "name": "RACE_ALL"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 23,
+      "expr": {
+       "node": "Invoke",
+       "rt_det": true,
+       "obj": {
+        "node": "Invoke",
+        "rt_det": true,
+        "obj": {
+         "node": "Name",
+         "id": "e"
+        },
+        "method": "GetLabelObject",
+        "args": []
+       },
+       "method": "SetLabel",
+       "args": [
+        {
+         "node": "Name",
+         "id": "rc"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 24,
+      "expr": {
+       "node": "Invoke",
+       "rt_det": true,
+       "obj": {
+        "node": "Invoke",
+        "rt_det": true,
+        "obj": {
+         "node": "Name",
+         "id": "e"
+        },
+        "method": "GetHandler",
+        "args": []
+       },
+       "method": "SetHint",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "CHINT_RACE"
+        },
+        {
+         "node": "Name",
+         "id": "rc"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "role": "handler"
+  },
+  "c74701381.value": {
+   "node": "FunctionDef",
+   "span": 26,
+   "params": [
+    "e",
+    "c"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "ReturnStep",
+      "span": 27,
+      "values": [
+       {
+        "node": "Invoke",
+        "rt_det": true,
+        "obj": {
+         "node": "Name",
+         "id": "e"
+        },
+        "method": "GetLabel",
+        "args": []
+       }
+      ]
+     }
+    ]
+   },
+   "role": "handler"
+  }
+ },
+ "effects": [
+  {
+   "node": "EffectRecord",
+   "span": 4,
+   "node_id": "e1",
+   "origin": "create",
+   "creation": {
+    "node": "Call",
+    "callee": {
+     "node": "Field",
+     "obj": {
+      "node": "Name",
+      "id": "Effect"
+     },
+     "name": "CreateEffect"
+    },
+    "args": [
+     {
+      "node": "Name",
+      "id": "c"
+     }
+    ]
+   },
+   "register": [
+    {
+     "node": "RegEntry",
+     "span": 8,
+     "via": "c:RegisterEffect",
+     "target": {
+      "node": "Name",
+      "id": "c"
+     }
+    }
+   ],
+   "attrs": [
+    {
+     "node": "AttrAction",
+     "span": 5,
+     "set": "SetType",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "EFFECT_TYPE_ACTIVATE"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 6,
+     "set": "SetCode",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "EVENT_FREE_CHAIN"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 7,
+     "set": "SetTarget",
+     "args": [
+      {
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c74701381"
+       },
+       "name": "target"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 17,
+     "set": "SetLabelObject",
+     "args": [
+      {
+       "node": "Name",
+       "id": "e2"
+      }
+     ]
+    }
+   ],
+   "handlers": {
+    "target": "fn/c74701381.target"
+   },
+   "view": {
+    "node": "PhasesView",
+    "targets": "fn/c74701381.target"
+   },
+   "labels": [
+    {
+     "node": "LabelAction",
+     "span": 17,
+     "target": "label_object",
+     "obj_ref": {
+      "node": "RefNode",
+      "span": 17,
+      "ref_kind": "effect",
+      "points_to": {
+       "node": "Name",
+       "id": "e2"
+      },
+      "cleared_by": []
+     }
+    }
+   ],
+   "label_object": {
+    "node": "RefNode",
+    "span": 17,
+    "ref_kind": "effect",
+    "points_to": {
+     "node": "Name",
+     "id": "e2"
+    },
+    "cleared_by": []
+   }
+  },
+  {
+   "node": "EffectRecord",
+   "span": 10,
+   "node_id": "e2",
+   "origin": "create",
+   "creation": {
+    "node": "Call",
+    "callee": {
+     "node": "Field",
+     "obj": {
+      "node": "Name",
+      "id": "Effect"
+     },
+     "name": "CreateEffect"
+    },
+    "args": [
+     {
+      "node": "Name",
+      "id": "c"
+     }
+    ]
+   },
+   "register": [
+    {
+     "node": "RegEntry",
+     "span": 16,
+     "via": "c:RegisterEffect",
+     "target": {
+      "node": "Name",
+      "id": "c"
+     }
+    }
+   ],
+   "attrs": [
+    {
+     "node": "AttrAction",
+     "span": 11,
+     "set": "SetType",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "EFFECT_TYPE_FIELD"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 12,
+     "set": "SetRange",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "LOCATION_SZONE"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 13,
+     "set": "SetTargetRange",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "LOCATION_MZONE"
+      },
+      {
+       "node": "ConstRef",
+       "name": "LOCATION_MZONE"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 14,
+     "set": "SetCode",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "EFFECT_CHANGE_RACE"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 15,
+     "set": "SetValue",
+     "args": [
+      {
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c74701381"
+       },
+       "name": "value"
+      }
+     ]
+    }
+   ],
+   "handlers": {
+    "value": "fn/c74701381.value"
+   }
+  }
+ ],
+ "shared_slots": [],
+ "status": "complete",
+ "unexplained_ids": []
+}

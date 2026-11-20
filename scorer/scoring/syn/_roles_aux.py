@@ -1,19 +1,17 @@
 """_roles_aux — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from database.card_db import TYPE_MONSTER, TYPE_TRAP, TYPE_TUNER, TYPE_PENDULUM
-from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, TriggerCondition, AtomEffect, ROW_MAIN,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, all_atoms, iter_effect_groups, iter_effect_groups_full,
+    TriggerCondition, ROW_MAIN,
+    all_atoms, iter_effect_groups_full,
     meta_value, get_trigger_condition,
 
 )
+from ._iter import iter_others
 
 
 def _classify_aux_roles(card, deck, roles):
-    # 收集原子统计
     # 收集原子统计
     row_atoms = list(all_atoms(card, ROW_MAIN))
     row_costs = [c for _, full, _ in iter_effect_groups_full(card, ROW_MAIN) for c in meta_value(full, 'COSTS', [])]
@@ -88,9 +86,7 @@ def _classify_aux_roles(card, deck, roles):
     if bool(card.ctype & TYPE_TUNER) and card.clevel is not None:
         # 检查 D 中非调整怪兽的等级能否与 C.level 凑出合法同调等级
         can_synchro = False
-        for other in deck:
-            if other.cname == card.cname:
-                continue
+        for other in iter_others(card, deck):
             if other.ctype & TYPE_MONSTER and not bool(other.ctype & TYPE_TUNER) and other.clevel is not None:
                 # 同调召唤要求：调整 + 非调整 × N，总星级 = 同调怪兽星级
                 # 只要调整 + 非调整的级数 ≤ 12（同调怪兽最大星级）即可认为可凑出
@@ -110,9 +106,7 @@ def _classify_aux_roles(card, deck, roles):
     if has_mill:
         # 检查该 MILL 可触发 D 中 ≥ 1 张卡的 ON_SENT_TO_GY 或 ON_DESTROYED 效果
         can_trigger_D = False
-        for other in deck:
-            if other.cname == card.cname:
-                continue
+        for other in iter_others(card, deck):
             for _, o_full, _ in iter_effect_groups_full(other, ROW_MAIN):
                 if get_trigger_condition(o_full) in (
                     TriggerCondition.ON_SENT_TO_GY,

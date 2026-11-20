@@ -1,12 +1,11 @@
 """_roles_core — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
 from database.card_db import TYPE_MONSTER, TYPE_TRAP
-from typing import Dict, List, Optional, Set, Tuple
+from typing import List
 
 from model.card import (
-    Card, TriggerCondition, AtomEffect, ROW_MAIN,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, all_atoms, iter_effect_groups, iter_effect_groups_full,
+    Card, TriggerCondition, ROW_MAIN,
+    TargetType, all_atoms, iter_effect_groups_full,
     meta_value, declaration_names, get_trigger_condition,
 
 )
@@ -14,6 +13,7 @@ from model.card import (
 
 from ._roles_aux import _classify_aux_roles
 from ._roles_material import _classify_material_roles
+from ._iter import iter_others
 
 def classify_roles_full(card: Card, deck: List[Card]) -> List[str]:
     """R1~R22 精确角色分类 —— 逐条对应 §5.5"""
@@ -134,6 +134,6 @@ def _classify_core_roles(card, deck, roles):
     
     # ============ R8: Garnet ============
     # §5.5 R8: D中≥2张其他卡精确卡名引用 AND ICP < 2.0 AND 无自跳
-    named_ref_count = sum(1 for other in deck if other.cname != card.cname and card.cname in declaration_names(other, "NAME_REFERENCE"))
+    named_ref_count = sum(1 for other in iter_others(card, deck) if card.cname in declaration_names(other, "NAME_REFERENCE"))
     if named_ref_count >= 2 and icp_raw < 2.0 and not has_ss_self:
         roles.append("Garnet")

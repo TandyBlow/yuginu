@@ -446,11 +446,15 @@ for each X in D (X ≠ C):
     # （间接协同："战术空隙创造"型协同）
     if X 包含 REMOVAL 原子 and C 是额外卡组怪兽 and C.ISD < 6:
         # X 清除对手场面后，C 的素材更安全出场
+        # 【2026-10-02c 用户裁决·已删除】"每张解场卡 +0.3 无封顶"被裁决为白送分
+        # （十张解场卡白送 3 分，与 C 无真实关系），整路移除，不保留常数。
         TO_score += 0.3
     
     # X 提供的资源能否间接帮助 C？
     # （如 X 回收魔陷 → 魔陷帮助其他怪兽 → 其他怪兽帮助 C）
-    # 追溯最多二层间接路径（一层已在旧版中，现扩展到二层）
+    # 【2026-10-02c 用户裁决·已删除】"回收魔陷→D 中任何有内容的 Y +0.3/二层 +0.1"
+    # 被裁决为白送分（Y 与 C 无任何关系检查），整路移除；
+    # 同块中"回收调整怪兽→调谐价值"路径有真实关系检查，保留。
     for each atom in X.effects[*].atoms:
         if atom.type == RECOVER and atom.scopes_groups 匹配"魔法·陷阱卡":
             # 第一层：检查 D 中是否有卡 Y 能利用回收的魔陷来帮助 C
@@ -487,6 +491,9 @@ for each X in D (X ≠ C):
             NS_score += 2.0  # C 的自肃封锁了 X
     
     # 资源冲突
+    # 【2026-10-02c 用户裁决·收紧】"同类型代价（都除外/都送墓/都解放）即冲突"废止——
+    # 除外怪兽与除外陷阱互不抢池，误伤过多。现行规则：仅当双方 cost 指名同一张具体卡
+    # （EXACT_NAME 交集，如都要求除外『青眼白龙』）才 +1.5（_ns._cost_named_targets）。
     if consumes_shared_resource(C, X):
         # 例：C 需要除外墓地，X 需要墓地资源
         NS_score += 1.5
@@ -1184,19 +1191,13 @@ for each X in D (X ≠ C):
 
 # ==================== 效果驱动的 bonus ====================
 
-# 1. archetype_synergy_bonus（字段检索/引用检测——效果驱动，非标签匹配）
-# 检查 D 中是否有卡的效果检索/引用 C 的字段 → C 有被检索的潜在价值
-archetype_synergy_bonus = 0.0
-if len(C.archetypes) > 0:
-    for each arch in C.archetypes:
-        searcher_count = count_cards_in_D_with_archetype_search(D, arch)
-        user_count = count_cards_in_D_referencing_archetype(D, arch)
-        if searcher_count + user_count > 0:
-            archetype_synergy_bonus += 0.5
-        else:
-            archetype_synergy_bonus += 0.15
-    archetype_synergy_bonus = min(1.5, archetype_synergy_bonus)
-trait_synergy += archetype_synergy_bonus  # 不归一化
+# 1. archetype_synergy_bonus（字段检索/引用检测）
+# 【2026-10-02c 用户裁决·已删除】"同系列就加分"被裁决为无效信号——
+# 无论 D 中是否有检索/引用该字段的卡，字段归属本身不再产生任何加分；
+# 连带 field_cycle_penalty（其作用对象即本 bonus）与 lone_attacker_discount、
+# ability_tag_penalty（经核 tuner_overlap/archetype_overlap_total 从未累加，恒为 no-op）
+# 一并移除。逻辑本体存于 git 历史。
+archetype_synergy_bonus = 0  # 已删除
 
 # 2. trait_scarcity_bonus（素材需求驱动）
 # C 的种族/属性/等级组合在 D 中有素材需求 → 独特协同价值
@@ -1618,14 +1619,22 @@ for each edge (A → target_name) in reference_graph:
                 named_reference_synergy += edge.weight × 0.3  # 间接字段协同
 
 # 2. SEARCH_ACC 增强：若卡 C 能检索卡 A，且 A→B 有边，则 B 间接获得检索可达性
+#    **2026-10-02 退役**：该伪代码对"后评分的卡"写入状态，语义天然依赖评分顺序，
+#    无法确定性实现。代码中该块在单次评分路径下从未生效（ACC 先于 SYN，引用图
+#    尚未填充），仅在 GA 复用卡对象时以逐代累积的形式"生效"——即适应度漂移 bug。
+#    已从 scoring/acc/_search_main.py 移除，indirect_searchability 字段随之休眠。
+#    SEARCH_ACC 的间接检索如需重启，应改为每轮评分前的只读预计算（预计算 map），
+#    并先过 score_regression.py diff 验证。
 for each searcher in D:
     if searcher 能检索 C:
         for each edge (C → target_name) in reference_graph:
             target_card = find_card_by_name(D, target_name)
             if target_card is not None:
-                target_card.indirect_searchability += 0.5  # 间接检索增益
+                target_card.indirect_searchability += 0.5  # 间接检索增益【已退役】
 
 # 3. COND 修正：若 C 的出场/发动依赖卡 B，且 B 可出性高 → C 的 COND 扣分减轻
+#    2026-10-02 注：代码实现为 base = min(10.0, base + 0.5)（scoring/acc/_cond_main.py），
+#    COND_penalty_relief 字段写入已删除（全库无读取方，死写入）。
 for each edge (C → target_name) in reference_graph where edge.edge_type == "TI":
     target_card = find_card_by_name(D, target_name)
     if target_card is not None and target_card.ISD >= 7.0:
@@ -1650,6 +1659,11 @@ trait_synergy += named_reference_synergy / max(len(D) - 1, 1)
 
 ### 5.7 SYN 聚合公式
 
+> **【2026-10-02 整理包标注】**SYN 全部调参常数（聚合权重、sigmoid 归一化参数、人均化
+> ×8/封顶15、各组件内权重与分档）已集中至 `scorer/scoring/syn/_weights.py`，每条附出处
+> 与理由；调参改那里，不改组件文件。"卡组内排除 C"的遍历惯用法收拢为 `_iter.py` 的
+> `iter_others / iter_other_groups / iter_other_groups_full`。数值与本节描述一一对应，零行为变更。
+
 ```
 # P54-FIX: TI 改用全局 sigmoid 归一化（替换组内 min-max）
 # 理由：组内 min-max 在卡组有 TI outlier 时系统性压缩其他所有卡的 TI_norm。
@@ -1660,7 +1674,15 @@ TI_norm = sigmoid_normalize_ti(TI_score)   # = 3 / (1 + exp(-1.5 * (TI_raw - 1.5
                                             # 典型映射: 0→0.29, 1.0→0.97, 2.0→2.03, 3.0→2.71, 5.0→2.98
 TO_norm = sigmoid_normalize_to(TO_score)   # = 3 / (1 + exp(-0.6 * (TO_raw - 3.5)))
                                             # 典型映射: 0→0.33, 2.0→0.87, 3.5→1.50, 5.0→2.13, 7.0→2.67
-NS_norm = normalize_to_range(NS_score, all_NS_scores_in_D, 0, 3)  # NS 保留 min-max：分布双峰不适用 sigmoid
+# NS 保留 min-max（分布双峰不适用 sigmoid）。
+# 2026-10-02 方案A修正（_normalize_ns）：原 normalize_to_range(ns, 他人NS列表) 有三处退化——
+#   ① 参照系排除 C 自身：C 为唯一最大者时归一化无界超出 3（扣分超 −3，实测禁忌的一滴
+#      被多扣 0.8 SYN），C 低于他人最小值时结果为负（减负数＝倒加分）；
+#   ② 结果无 clamp；
+#   ③ 他人 NS 全相等时 C 统一吃中值 1.5（全卡组零冲突也被罚）。
+# 修正后：参照系含 C 自身（all_NS_scores_in_D 含 NS_score(C)），结果 clamp [0,3]，
+#   全零冲突→0 惩罚（同质非零冲突维持中值 1.5）。
+NS_norm = _normalize_ns(NS_score, all_NS_scores_in_D_含自身)  # = clamp(minmax, 0, 3)，全零→0
 
 # P28新增·ISSUE-5修复：链接箭头自我利用自协同 bonus
 # 若 C 是链接怪兽且有 link_arrows，且 C 的某个 Effect 使用了 SPATIAL=LINKED_ZONE

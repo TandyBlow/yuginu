@@ -1,0 +1,1752 @@
+{
+ "node": "CardScript",
+ "format_version": "2.0",
+ "card_id": 11398951,
+ "kind": "card",
+ "source": {
+  "node": "SourceRef",
+  "path": "script/c11398951.lua",
+  "sha256": "552d9edf2bc5b2c9b7adc5f02f21bf957816fc33856542cfc5463f124c3cd7c4",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ },
+ "engine_env": {
+  "node": "EngineEnv",
+  "namespaces": [
+   "Card",
+   "Duel",
+   "Effect"
+  ],
+  "injected_globals": [],
+  "constants_policy": "常量以符号名保留（ConstRef）；取值由引擎注入，依赖确认后解析；数值字面量按 Lua 语义记录（0x2093→8339）",
+  "libs": [
+   {
+    "node": "LibRef",
+    "name": "constant",
+    "sha256": "3e6f6c90ccfe40b2d1033aa17ad52a247f92c45e6eea7b926601639ead95a6cf"
+   },
+   {
+    "node": "LibRef",
+    "name": "procedure",
+    "sha256": "099862c70884af9e913ab2cee25a518c4a612b1d45ec47f8a2bc0ca2e0c23314"
+   },
+   {
+    "node": "LibRef",
+    "name": "utility",
+    "sha256": "923b4aab1add3b310bf680481026f9e04cc8ac68e35f4dc859b3971ca4e193c6"
+   }
+  ]
+ },
+ "top_body": {
+  "node": "Block",
+  "body": []
+ },
+ "functions": {
+  "c11398951.initial_effect": {
+   "node": "FunctionDef",
+   "span": 2,
+   "params": [
+    "c"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "LocalAssign",
+      "span": 4,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "e1"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Effect"
+         },
+         "name": "CreateEffect"
+        },
+        "args": [
+         {
+          "node": "Name",
+          "id": "c"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 5,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetCategory",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "CATEGORY_SPECIAL_SUMMON"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 6,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetType",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "EFFECT_TYPE_ACTIVATE"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 7,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetCode",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "EVENT_FREE_CHAIN"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 8,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetTarget",
+       "args": [
+        {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c11398951"
+         },
+         "name": "target"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 9,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetOperation",
+       "args": [
+        {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c11398951"
+         },
+         "name": "activate"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 10,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "c"
+       },
+       "method": "RegisterEffect",
+       "args": [
+        {
+         "node": "Name",
+         "id": "e1"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "role": "initial"
+  },
+  "c11398951.filter": {
+   "node": "FunctionDef",
+   "span": 12,
+   "params": [
+    "c",
+    "e",
+    "tp"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "ReturnStep",
+      "span": 13,
+      "values": [
+       {
+        "node": "Invoke",
+        "rt_det": true,
+        "obj": {
+         "node": "Name",
+         "id": "c"
+        },
+        "method": "IsSetCard",
+        "args": [
+         {
+          "node": "Lit",
+          "value": 8339
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "role": "handler"
+  },
+  "c11398951.mfilter": {
+   "node": "FunctionDef",
+   "span": 15,
+   "params": [
+    "c"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "ReturnStep",
+      "span": 16,
+      "values": [
+       {
+        "node": "BinOp",
+        "op": "and",
+        "lhs": {
+         "node": "BinOp",
+         "op": "and",
+         "lhs": {
+          "node": "BinOp",
+          "op": ">",
+          "lhs": {
+           "node": "Invoke",
+           "rt_det": true,
+           "obj": {
+            "node": "Name",
+            "id": "c"
+           },
+           "method": "GetLevel",
+           "args": []
+          },
+          "rhs": {
+           "node": "Lit",
+           "value": 0
+          }
+         },
+         "rhs": {
+          "node": "Invoke",
+          "rt_det": true,
+          "obj": {
+           "node": "Name",
+           "id": "c"
+          },
+          "method": "IsRace",
+          "args": [
+           {
+            "node": "BinOp",
+            "op": "+",
+            "lhs": {
+             "node": "ConstRef",
+             "name": "RACE_WARRIOR"
+            },
+            "rhs": {
+             "node": "ConstRef",
+             "name": "RACE_FAIRY"
+            }
+           }
+          ]
+         }
+        },
+        "rhs": {
+         "node": "Invoke",
+         "rt_det": true,
+         "obj": {
+          "node": "Name",
+          "id": "c"
+         },
+         "method": "IsAbleToDeck",
+         "args": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "role": "handler"
+  },
+  "c11398951.target": {
+   "node": "FunctionDef",
+   "span": 18,
+   "params": [
+    "e",
+    "tp",
+    "eg",
+    "ep",
+    "ev",
+    "re",
+    "r",
+    "rp",
+    "chk"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "IfStep",
+      "span": 19,
+      "branches": [
+       {
+        "node": "Branch",
+        "cond": {
+         "node": "BinOp",
+         "op": "==",
+         "lhs": {
+          "node": "Name",
+          "id": "chk"
+         },
+         "rhs": {
+          "node": "Lit",
+          "value": 0
+         }
+        },
+        "body": {
+         "node": "Block",
+         "body": [
+          {
+           "node": "LocalAssign",
+           "span": 20,
+           "targets": [
+            {
+             "node": "Name",
+             "id": "mg1"
+            }
+           ],
+           "values": [
+            {
+             "node": "Call",
+             "rt_det": true,
+             "callee": {
+              "node": "Field",
+              "obj": {
+               "node": "Name",
+               "id": "Duel"
+              },
+              "name": "GetRitualMaterial"
+             },
+             "args": [
+              {
+               "node": "Name",
+               "id": "tp"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "node": "LocalAssign",
+           "span": 21,
+           "targets": [
+            {
+             "node": "Name",
+             "id": "mg2"
+            }
+           ],
+           "values": [
+            {
+             "node": "Call",
+             "rt_det": true,
+             "callee": {
+              "node": "Field",
+              "obj": {
+               "node": "Name",
+               "id": "Duel"
+              },
+              "name": "GetMatchingGroup"
+             },
+             "args": [
+              {
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "c11398951"
+               },
+               "name": "mfilter"
+              },
+              {
+               "node": "Name",
+               "id": "tp"
+              },
+              {
+               "node": "ConstRef",
+               "name": "LOCATION_GRAVE"
+              },
+              {
+               "node": "Lit",
+               "value": 0
+              },
+              {
+               "node": "Lit",
+               "value": null
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "node": "ReturnStep",
+           "span": 22,
+           "values": [
+            {
+             "node": "Call",
+             "rt_det": true,
+             "callee": {
+              "node": "Field",
+              "obj": {
+               "node": "Name",
+               "id": "Duel"
+              },
+              "name": "IsExistingMatchingCard"
+             },
+             "args": [
+              {
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "aux"
+               },
+               "name": "RitualUltimateFilter"
+              },
+              {
+               "node": "Name",
+               "id": "tp"
+              },
+              {
+               "node": "ConstRef",
+               "name": "LOCATION_HAND"
+              },
+              {
+               "node": "Lit",
+               "value": 0
+              },
+              {
+               "node": "Lit",
+               "value": 1
+              },
+              {
+               "node": "Lit",
+               "value": null
+              },
+              {
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "c11398951"
+               },
+               "name": "filter"
+              },
+              {
+               "node": "Name",
+               "id": "e"
+              },
+              {
+               "node": "Name",
+               "id": "tp"
+              },
+              {
+               "node": "Name",
+               "id": "mg1"
+              },
+              {
+               "node": "Name",
+               "id": "mg2"
+              },
+              {
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "Card"
+               },
+               "name": "GetLevel"
+              },
+              {
+               "node": "Lit",
+               "value": "Equal"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 24,
+      "expr": {
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
+       },
+       "args": [
+        {
+         "node": "Lit",
+         "value": 0
+        },
+        {
+         "node": "ConstRef",
+         "name": "CATEGORY_SPECIAL_SUMMON"
+        },
+        {
+         "node": "Lit",
+         "value": null
+        },
+        {
+         "node": "Lit",
+         "value": 1
+        },
+        {
+         "node": "Name",
+         "id": "tp"
+        },
+        {
+         "node": "ConstRef",
+         "name": "LOCATION_HAND"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 25,
+      "expr": {
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
+       },
+       "args": [
+        {
+         "node": "Lit",
+         "value": 0
+        },
+        {
+         "node": "ConstRef",
+         "name": "CATEGORY_TODECK"
+        },
+        {
+         "node": "Lit",
+         "value": null
+        },
+        {
+         "node": "Lit",
+         "value": 0
+        },
+        {
+         "node": "Name",
+         "id": "tp"
+        },
+        {
+         "node": "ConstRef",
+         "name": "LOCATION_GRAVE"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "role": "handler"
+  },
+  "c11398951.activate": {
+   "node": "FunctionDef",
+   "span": 27,
+   "params": [
+    "e",
+    "tp",
+    "eg",
+    "ep",
+    "ev",
+    "re",
+    "r",
+    "rp"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "LabelStep",
+      "span": 28,
+      "label": "cancel"
+     },
+     {
+      "node": "LocalAssign",
+      "span": 29,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "mg1"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "rt_det": true,
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Duel"
+         },
+         "name": "GetRitualMaterial"
+        },
+        "args": [
+         {
+          "node": "Name",
+          "id": "tp"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "LocalAssign",
+      "span": 30,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "mg2"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "rt_det": true,
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Duel"
+         },
+         "name": "GetMatchingGroup"
+        },
+        "args": [
+         {
+          "node": "Call",
+          "callee": {
+           "node": "Field",
+           "obj": {
+            "node": "Name",
+            "id": "aux"
+           },
+           "name": "NecroValleyFilter"
+          },
+          "args": [
+           {
+            "node": "Field",
+            "obj": {
+             "node": "Name",
+             "id": "c11398951"
+            },
+            "name": "mfilter"
+           }
+          ]
+         },
+         {
+          "node": "Name",
+          "id": "tp"
+         },
+         {
+          "node": "ConstRef",
+          "name": "LOCATION_GRAVE"
+         },
+         {
+          "node": "Lit",
+          "value": 0
+         },
+         {
+          "node": "Lit",
+          "value": null
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 31,
+      "expr": {
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "Hint"
+       },
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "HINT_SELECTMSG"
+        },
+        {
+         "node": "Name",
+         "id": "tp"
+        },
+        {
+         "node": "ConstRef",
+         "name": "HINTMSG_SPSUMMON"
+        }
+       ]
+      }
+     },
+     {
+      "node": "LocalAssign",
+      "span": 32,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "g"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "rt_det": true,
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Duel"
+         },
+         "name": "SelectMatchingCard"
+        },
+        "args": [
+         {
+          "node": "Name",
+          "id": "tp"
+         },
+         {
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "aux"
+          },
+          "name": "RitualUltimateFilter"
+         },
+         {
+          "node": "Name",
+          "id": "tp"
+         },
+         {
+          "node": "ConstRef",
+          "name": "LOCATION_HAND"
+         },
+         {
+          "node": "Lit",
+          "value": 0
+         },
+         {
+          "node": "Lit",
+          "value": 1
+         },
+         {
+          "node": "Lit",
+          "value": 1
+         },
+         {
+          "node": "Lit",
+          "value": null
+         },
+         {
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "c11398951"
+          },
+          "name": "filter"
+         },
+         {
+          "node": "Name",
+          "id": "e"
+         },
+         {
+          "node": "Name",
+          "id": "tp"
+         },
+         {
+          "node": "Name",
+          "id": "mg1"
+         },
+         {
+          "node": "Name",
+          "id": "mg2"
+         },
+         {
+          "node": "Field",
+          "obj": {
+           "node": "Name",
+           "id": "Card"
+          },
+          "name": "GetLevel"
+         },
+         {
+          "node": "Lit",
+          "value": "Equal"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "LocalAssign",
+      "span": 33,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "tc"
+       }
+      ],
+      "values": [
+       {
+        "node": "Invoke",
+        "rt_det": true,
+        "obj": {
+         "node": "Name",
+         "id": "g"
+        },
+        "method": "GetFirst",
+        "args": []
+       }
+      ]
+     },
+     {
+      "node": "IfStep",
+      "span": 34,
+      "branches": [
+       {
+        "node": "Branch",
+        "cond": {
+         "node": "Name",
+         "id": "tc"
+        },
+        "body": {
+         "node": "Block",
+         "body": [
+          {
+           "node": "LocalAssign",
+           "span": 35,
+           "targets": [
+            {
+             "node": "Name",
+             "id": "mg"
+            }
+           ],
+           "values": [
+            {
+             "node": "Invoke",
+             "rt_det": true,
+             "obj": {
+              "node": "Name",
+              "id": "mg1"
+             },
+             "method": "Filter",
+             "args": [
+              {
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "Card"
+               },
+               "name": "IsCanBeRitualMaterial"
+              },
+              {
+               "node": "Name",
+               "id": "tc"
+              },
+              {
+               "node": "Name",
+               "id": "tc"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "node": "CallStep",
+           "span": 36,
+           "expr": {
+            "node": "Invoke",
+            "obj": {
+             "node": "Name",
+             "id": "mg"
+            },
+            "method": "Merge",
+            "args": [
+             {
+              "node": "Name",
+              "id": "mg2"
+             }
+            ]
+           }
+          },
+          {
+           "node": "IfStep",
+           "span": 37,
+           "branches": [
+            {
+             "node": "Branch",
+             "cond": {
+              "node": "Field",
+              "obj": {
+               "node": "Name",
+               "id": "tc"
+              },
+              "name": "mat_filter"
+             },
+             "body": {
+              "node": "Block",
+              "body": [
+               {
+                "node": "Assign",
+                "span": 38,
+                "targets": [
+                 {
+                  "node": "Name",
+                  "id": "mg"
+                 }
+                ],
+                "values": [
+                 {
+                  "node": "Invoke",
+                  "rt_det": true,
+                  "obj": {
+                   "node": "Name",
+                   "id": "mg"
+                  },
+                  "method": "Filter",
+                  "args": [
+                   {
+                    "node": "Field",
+                    "obj": {
+                     "node": "Name",
+                     "id": "tc"
+                    },
+                    "name": "mat_filter"
+                   },
+                   {
+                    "node": "Name",
+                    "id": "tc"
+                   },
+                   {
+                    "node": "Name",
+                    "id": "tp"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           ],
+           "orelse": {
+            "node": "Block",
+            "body": [
+             {
+              "node": "CallStep",
+              "span": 40,
+              "expr": {
+               "node": "Invoke",
+               "obj": {
+                "node": "Name",
+                "id": "mg"
+               },
+               "method": "RemoveCard",
+               "args": [
+                {
+                 "node": "Name",
+                 "id": "tc"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "node": "CallStep",
+           "span": 42,
+           "expr": {
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "Hint"
+            },
+            "args": [
+             {
+              "node": "ConstRef",
+              "name": "HINT_SELECTMSG"
+             },
+             {
+              "node": "Name",
+              "id": "tp"
+             },
+             {
+              "node": "ConstRef",
+              "name": "HINTMSG_RELEASE"
+             }
+            ]
+           }
+          },
+          {
+           "node": "Assign",
+           "span": 43,
+           "targets": [
+            {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "aux"
+             },
+             "name": "GCheckAdditional"
+            }
+           ],
+           "values": [
+            {
+             "node": "Call",
+             "callee": {
+              "node": "Field",
+              "obj": {
+               "node": "Name",
+               "id": "aux"
+              },
+              "name": "RitualCheckAdditional"
+             },
+             "args": [
+              {
+               "node": "Name",
+               "id": "tc"
+              },
+              {
+               "node": "Invoke",
+               "rt_det": true,
+               "obj": {
+                "node": "Name",
+                "id": "tc"
+               },
+               "method": "GetLevel",
+               "args": []
+              },
+              {
+               "node": "Lit",
+               "value": "Equal"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "node": "LocalAssign",
+           "span": 44,
+           "targets": [
+            {
+             "node": "Name",
+             "id": "mat"
+            }
+           ],
+           "values": [
+            {
+             "node": "Invoke",
+             "rt_det": true,
+             "obj": {
+              "node": "Name",
+              "id": "mg"
+             },
+             "method": "SelectSubGroup",
+             "args": [
+              {
+               "node": "Name",
+               "id": "tp"
+              },
+              {
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "aux"
+               },
+               "name": "RitualCheck"
+              },
+              {
+               "node": "Lit",
+               "value": true
+              },
+              {
+               "node": "Lit",
+               "value": 1
+              },
+              {
+               "node": "Invoke",
+               "rt_det": true,
+               "obj": {
+                "node": "Name",
+                "id": "tc"
+               },
+               "method": "GetLevel",
+               "args": []
+              },
+              {
+               "node": "Name",
+               "id": "tp"
+              },
+              {
+               "node": "Name",
+               "id": "tc"
+              },
+              {
+               "node": "Invoke",
+               "rt_det": true,
+               "obj": {
+                "node": "Name",
+                "id": "tc"
+               },
+               "method": "GetLevel",
+               "args": []
+              },
+              {
+               "node": "Lit",
+               "value": "Equal"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "node": "Assign",
+           "span": 45,
+           "targets": [
+            {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "aux"
+             },
+             "name": "GCheckAdditional"
+            }
+           ],
+           "values": [
+            {
+             "node": "Lit",
+             "value": null
+            }
+           ]
+          },
+          {
+           "node": "IfStep",
+           "span": 46,
+           "branches": [
+            {
+             "node": "Branch",
+             "cond": {
+              "node": "UnOp",
+              "op": "not",
+              "operand": {
+               "node": "Name",
+               "id": "mat"
+              }
+             },
+             "body": {
+              "node": "Block",
+              "body": [
+               {
+                "node": "GotoStep",
+                "span": 46,
+                "label": "cancel"
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "node": "CallStep",
+           "span": 47,
+           "expr": {
+            "node": "Invoke",
+            "obj": {
+             "node": "Name",
+             "id": "tc"
+            },
+            "method": "SetMaterial",
+            "args": [
+             {
+              "node": "Name",
+              "id": "mat"
+             }
+            ]
+           }
+          },
+          {
+           "node": "LocalAssign",
+           "span": 48,
+           "targets": [
+            {
+             "node": "Name",
+             "id": "mat2"
+            }
+           ],
+           "values": [
+            {
+             "node": "Invoke",
+             "rt_det": true,
+             "obj": {
+              "node": "Invoke",
+              "rt_det": true,
+              "obj": {
+               "node": "Name",
+               "id": "mat"
+              },
+              "method": "Filter",
+              "args": [
+               {
+                "node": "Field",
+                "obj": {
+                 "node": "Name",
+                 "id": "Card"
+                },
+                "name": "IsLocation"
+               },
+               {
+                "node": "Lit",
+                "value": null
+               },
+               {
+                "node": "ConstRef",
+                "name": "LOCATION_GRAVE"
+               }
+              ]
+             },
+             "method": "Filter",
+             "args": [
+              {
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "Card"
+               },
+               "name": "IsRace"
+              },
+              {
+               "node": "Lit",
+               "value": null
+              },
+              {
+               "node": "BinOp",
+               "op": "+",
+               "lhs": {
+                "node": "ConstRef",
+                "name": "RACE_WARRIOR"
+               },
+               "rhs": {
+                "node": "ConstRef",
+                "name": "RACE_FAIRY"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "node": "IfStep",
+           "span": 49,
+           "branches": [
+            {
+             "node": "Branch",
+             "cond": {
+              "node": "BinOp",
+              "op": ">",
+              "lhs": {
+               "node": "UnOp",
+               "op": "#",
+               "operand": {
+                "node": "Name",
+                "id": "mat2"
+               }
+              },
+              "rhs": {
+               "node": "Lit",
+               "value": 0
+              }
+             },
+             "body": {
+              "node": "Block",
+              "body": [
+               {
+                "node": "CallStep",
+                "span": 50,
+                "expr": {
+                 "node": "Call",
+                 "callee": {
+                  "node": "Field",
+                  "obj": {
+                   "node": "Name",
+                   "id": "Duel"
+                  },
+                  "name": "HintSelection"
+                 },
+                 "args": [
+                  {
+                   "node": "Name",
+                   "id": "mat2"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "node": "CallStep",
+           "span": 52,
+           "expr": {
+            "node": "Invoke",
+            "obj": {
+             "node": "Name",
+             "id": "mat"
+            },
+            "method": "Sub",
+            "args": [
+             {
+              "node": "Name",
+              "id": "mat2"
+             }
+            ]
+           }
+          },
+          {
+           "node": "CallStep",
+           "span": 53,
+           "expr": {
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "ReleaseRitualMaterial"
+            },
+            "args": [
+             {
+              "node": "Name",
+              "id": "mat"
+             }
+            ]
+           }
+          },
+          {
+           "node": "CallStep",
+           "span": 54,
+           "expr": {
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "SendtoDeck"
+            },
+            "args": [
+             {
+              "node": "Name",
+              "id": "mat2"
+             },
+             {
+              "node": "Lit",
+              "value": null
+             },
+             {
+              "node": "ConstRef",
+              "name": "SEQ_DECKSHUFFLE"
+             },
+             {
+              "node": "BinOp",
+              "op": "+",
+              "lhs": {
+               "node": "BinOp",
+               "op": "+",
+               "lhs": {
+                "node": "ConstRef",
+                "name": "REASON_EFFECT"
+               },
+               "rhs": {
+                "node": "ConstRef",
+                "name": "REASON_MATERIAL"
+               }
+              },
+              "rhs": {
+               "node": "ConstRef",
+               "name": "REASON_RITUAL"
+              }
+             }
+            ]
+           }
+          },
+          {
+           "node": "CallStep",
+           "span": 55,
+           "expr": {
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "BreakEffect"
+            },
+            "args": []
+           }
+          },
+          {
+           "node": "CallStep",
+           "span": 56,
+           "expr": {
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "SpecialSummon"
+            },
+            "args": [
+             {
+              "node": "Name",
+              "id": "tc"
+             },
+             {
+              "node": "ConstRef",
+              "name": "SUMMON_TYPE_RITUAL"
+             },
+             {
+              "node": "Name",
+              "id": "tp"
+             },
+             {
+              "node": "Name",
+              "id": "tp"
+             },
+             {
+              "node": "Lit",
+              "value": false
+             },
+             {
+              "node": "Lit",
+              "value": true
+             },
+             {
+              "node": "ConstRef",
+              "name": "POS_FACEUP"
+             }
+            ]
+           }
+          },
+          {
+           "node": "CallStep",
+           "span": 57,
+           "expr": {
+            "node": "Invoke",
+            "obj": {
+             "node": "Name",
+             "id": "tc"
+            },
+            "method": "CompleteProcedure",
+            "args": []
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "role": "handler"
+  }
+ },
+ "effects": [
+  {
+   "node": "EffectRecord",
+   "span": 4,
+   "node_id": "e1",
+   "origin": "create",
+   "creation": {
+    "node": "Call",
+    "callee": {
+     "node": "Field",
+     "obj": {
+      "node": "Name",
+      "id": "Effect"
+     },
+     "name": "CreateEffect"
+    },
+    "args": [
+     {
+      "node": "Name",
+      "id": "c"
+     }
+    ]
+   },
+   "register": [
+    {
+     "node": "RegEntry",
+     "span": 10,
+     "via": "c:RegisterEffect",
+     "target": {
+      "node": "Name",
+      "id": "c"
+     }
+    }
+   ],
+   "attrs": [
+    {
+     "node": "AttrAction",
+     "span": 5,
+     "set": "SetCategory",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "CATEGORY_SPECIAL_SUMMON"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 6,
+     "set": "SetType",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "EFFECT_TYPE_ACTIVATE"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 7,
+     "set": "SetCode",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "EVENT_FREE_CHAIN"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 8,
+     "set": "SetTarget",
+     "args": [
+      {
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c11398951"
+       },
+       "name": "target"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 9,
+     "set": "SetOperation",
+     "args": [
+      {
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c11398951"
+       },
+       "name": "activate"
+      }
+     ]
+    }
+   ],
+   "handlers": {
+    "target": "fn/c11398951.target",
+    "operation": "fn/c11398951.activate"
+   },
+   "view": {
+    "node": "PhasesView",
+    "targets": "fn/c11398951.target",
+    "resolution": "fn/c11398951.activate"
+   },
+   "op_info": [
+    {
+     "node": "OpInfo",
+     "span": 24,
+     "args": [
+      {
+       "node": "Lit",
+       "value": 0
+      },
+      {
+       "node": "ConstRef",
+       "name": "CATEGORY_SPECIAL_SUMMON"
+      },
+      {
+       "node": "Lit",
+       "value": null
+      },
+      {
+       "node": "Lit",
+       "value": 1
+      },
+      {
+       "node": "Name",
+       "id": "tp"
+      },
+      {
+       "node": "ConstRef",
+       "name": "LOCATION_HAND"
+      }
+     ],
+     "categories": [
+      "CATEGORY_SPECIAL_SUMMON"
+     ],
+     "count": {
+      "node": "Lit",
+      "value": 1
+     },
+     "target": {
+      "node": "Name",
+      "id": "tp"
+     },
+     "locations": [
+      "LOCATION_HAND"
+     ]
+    },
+    {
+     "node": "OpInfo",
+     "span": 25,
+     "args": [
+      {
+       "node": "Lit",
+       "value": 0
+      },
+      {
+       "node": "ConstRef",
+       "name": "CATEGORY_TODECK"
+      },
+      {
+       "node": "Lit",
+       "value": null
+      },
+      {
+       "node": "Lit",
+       "value": 0
+      },
+      {
+       "node": "Name",
+       "id": "tp"
+      },
+      {
+       "node": "ConstRef",
+       "name": "LOCATION_GRAVE"
+      }
+     ],
+     "categories": [
+      "CATEGORY_TODECK"
+     ],
+     "count": {
+      "node": "Lit",
+      "value": 0
+     },
+     "target": {
+      "node": "Name",
+      "id": "tp"
+     },
+     "locations": [
+      "LOCATION_GRAVE"
+     ]
+    }
+   ]
+  }
+ ],
+ "shared_slots": [
+  {
+   "node": "SharedSlot",
+   "name": "aux.GCheckAdditional",
+   "scope": "aux",
+   "declared": "公共库协议槽位：procedure.lua 声明为 nil 的运行时注入点（①口径 lib_nil_field）；仪式选材期间由卡片脚本写入检查用闭包，用毕清空",
+   "writers": [
+    "c11398951.activate@43",
+    "c11398951.activate@45"
+   ],
+   "readers": [
+    "ext:procedure.lua@aux.RitualCheck"
+   ]
+  }
+ ],
+ "status": "complete",
+ "unexplained_ids": []
+}

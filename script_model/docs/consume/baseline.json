@@ -1,0 +1,32 @@
+{
+  "status": "contract_draft_consumer_not_implemented",
+  "converter_commit": "684dbb03734bf44e57a72a1595402fcdb8623cf0",
+  "db_path": "script_model/_out/v2.sqlite3",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef",
+  "libs_sha256": {
+    "script/constant.lua": "3e6f6c90ccfe40b2d1033aa17ad52a247f92c45e6eea7b926601639ead95a6cf",
+    "script/procedure.lua": "099862c70884af9e913ab2cee25a518c4a612b1d45ec47f8a2bc0ca2e0c23314",
+    "script/utility.lua": "923b4aab1add3b310bf680481026f9e04cc8ac68e35f4dc859b3971ca4e193c6"
+  },
+  "files": 13224,
+  "card": 13221,
+  "lib": 3,
+  "lib_created_effect": 76,
+  "rt_det_json_occurrences": 287847,
+  "unresolved_register": 0,
+  "helper_counts": {
+    "aux.AddDrytronSpSummonEffect": 5,
+    "aux.AddEquipSpellEffect": 1,
+    "aux.AddLinkProcedure": 1,
+    "aux.AddRitualProcEqual2": 6,
+    "aux.AddRitualProcEqualCode": 1,
+    "aux.AddRitualProcGreater2": 14,
+    "aux.AddRitualProcGreater2Code2": 1,
+    "aux.AddThisCardInGraveAlreadyCheck": 37,
+    "aux.AddUrsarcticSpSummonEffect": 6,
+    "aux.BecomeOriginalCode": 1,
+    "aux.EnableChangeCode": 1,
+    "aux.EnableNeosReturn": 2
+  },
+  "inventory_status": "definitions_and_direct_dependencies_located_not_executed"
+}

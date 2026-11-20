@@ -32,7 +32,12 @@ raw_benefit = ICP_raw + cost_advantage   # 净卡差（动作价值 + cost 卡�
 # 供不起 ≠ 成本更大，供不起 = 效果发不出来 = 价值归零。
 # 若 C 存在 deckbuilding_availability == 0 的 cost（指名/带 scope cost 在 D 中缺席），
 # raw_benefit_base = 0 → EFF = 0（死卡）。其余 cost（解析期 ≥0.33）不受影响。
-if _has_unpayable_cost(C):
+# === 2026-10-02：固有自召指名代价入同一闸门 ===
+# INHERENT_SUMMON_COST payload 的 banish_deck_named 指名卡在 D 中 0 张
+# （_inherent_summon_unpayable）→ 同样 raw_benefit_base = 0。
+# 原 0 张档分母 +5 罚款废止（死卡分母无意义）；send_to_gy_from_hand 未存卡名、查不了
+# D 供给，仍按档计价（已知局限，见 _summon_rule._inherent_summon_unpayable docstring）。
+if _has_unpayable_cost(C) or _inherent_summon_unpayable(C, D):
     raw_benefit_base = 0.0
 
 # 以下成本在分母中体现（ICP 未覆盖的）：
@@ -257,12 +262,14 @@ def calculate_summon_rule_cost(C, D):
     cost = 0.0
     sr_text = extract_summon_rule_text(C)
     # 模式1："从手卡·卡组把1只「XX」除外"→COST_BANISH_FROM_DECK_NAMED
+    # 2026-10-02 跟代码：0 张档 +5.0 废止——0 张为付不起，走 _inherent_summon_unpayable
+    # 死卡闸门（收益归零，EFF 恒 0），分母不再计价；payload 已由 parser 语义化为
+    # INHERENT_SUMMON_COST 原子，不再原文扫描。
     if re.search(r'从(?:手卡·卡组|卡组)把(\d+)只「([^」]+)」除外', sr_text):
         card_name = re.search(r'「([^」]+)」', sr_text).group(1)
         target_count = sum(1 for card in D if card.name == card_name)
-        if target_count == 0: cost += 5.0  # 无法出场——极端成本
-        elif target_count == 1: cost += 3.5  # 永久损失唯一一张
-        else: cost += 2.0  # 有备份——成本降低
+        if target_count == 1: cost += 3.5  # 永久损失唯一一张
+        elif target_count >= 2: cost += 2.0  # 有备份——成本降低
     # 模式2："从手卡把1只「XX」送去墓地"
     if re.search(r'从手卡把(\d+)只「([^」]+)」送去墓地', sr_text):
         cost += 2.0

@@ -1,16 +1,15 @@
 """_cost_ti_util — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from typing import Dict, List, Optional, Set, Tuple
 
 from model.card import (
-    Card, TriggerCondition, AtomEffect, ROW_MAIN,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, iter_effect_groups, iter_effect_groups_full, meta_value,
+    ROW_MAIN,
+    iter_effect_groups, iter_effect_groups_full, meta_value,
 )
 
 
-from ._cost_ti_locations import get_cost_target_location, extract_target_card_info_from_cost, effect_uses_location_as_source, scope_matches_target_card, get_scope_locations
+from ._cost_ti_locations import get_cost_target_location, extract_target_card_info_from_cost, effect_uses_location_as_source, scope_matches_target_card
 from ._ti_matching import get_effect_value
+from ._iter import iter_others
 
 def estimate_expected_targets(atoms, location, deck):
     """估算D中满足effect的scope且在指定位置存在的卡的期望数量（spec P54-FIX-2）
@@ -104,9 +103,7 @@ def calculate_active_utilization_synergy(card, deck):
             target_card_info = extract_target_card_info_from_cost(cost, card)
 
             # 2. 搜索D中所有可利用该位置目标的IGNITION/CONDITIONAL_IGNITION_FROM_*效果
-            for other in deck:
-                if other.cname == card.cname:
-                    continue
+            for other in iter_others(card, deck):
                 for _, o_atoms in iter_effect_groups(other, ROW_MAIN):
                     # 检测X是否有以该位置为source_location的效果
                     if not effect_uses_location_as_source(o_atoms, target_location):

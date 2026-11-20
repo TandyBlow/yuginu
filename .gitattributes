@@ -1,0 +1,11 @@
+# 固定样例的 Lua 源文件按字节保留（SHA-256 与 source.sha256 锚定，禁止换行转换）
+script_model/docs/format/samples/*.lua -text
+
+# 原子契约 v2：装配 harness 与 410 类型主表按字节保留（冻结 run 产物 sha256 锚定，禁止换行转换）
+tools/atom_contract/**/*.lua -text
+/atom-contract.csv -text
+
+# Completeness evidence binds exact bytes, including the reviewed CRLF originals.
+script_model/docs/wire/completeness_contract/** -text whitespace=cr-at-eol,-blank-at-eof
+script_model/wire/completeness_*.py -text whitespace=cr-at-eol,-blank-at-eof
+script_model/docs/wire/completeness-implementation-contract.md text eol=lf

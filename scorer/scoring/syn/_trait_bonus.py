@@ -1,58 +1,16 @@
-"""_trait_bonus — 由 syn.py 拆出(含 3 巨函数手术产物)"""
+"""_trait_bonus — trait 协同的稀缺性加成。
 
-from typing import Dict, List, Optional, Set, Tuple
+（2026-10-02c 用户裁决：同系列即加分的 archetype_synergy_bonus 删除；
+连带的 ability_tag_penalty 包装因 tuner_overlap 从未累加恒为 no-op，一并移除。
+ability 标签矛盾判定逻辑本体 calc_ability_tag_contradiction_penalty 仍在
+_synergy_asymmetry.py，随“自己场上限定”实现时再评估接线。）
+"""
 
-from model.card import (
-    Card, TriggerCondition, AtomEffect, ROW_MAIN,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, all_atoms,
-)
 from database.card_db import TYPE_NORMAL
 
-
-from ._synergy_asymmetry import count_cards_in_D_needing_combo, calc_ability_tag_contradiction_penalty
-
-def _trait_archetype_synergy_bonus(card, deck, D_size):
-    # ==================== P38新增·archetype_synergy_bonus ====================
-    # 字段归属赋予该卡可被字段检索卡触及、可作为字段限定素材使用的潜在价值
-    archetype_synergy_bonus = 0.0
-    if len(card.carchetypes) > 0:
-        for arch in card.carchetypes:
-            # 检查D中是否有卡能从卡组检索该字段的卡
-            searcher_count = 0
-            user_count = 0
-            for X in deck:
-                if X.cname == card.cname:
-                    continue
-                for atom in all_atoms(X, ROW_MAIN):
-                    if atom.type and atom.type.startswith("SEARCH"):
-                        for sg in (atom.scopes_groups or []):
-                            for sc in sg:
-                                if getattr(sc, 'scope_type', None) == "ARCHETYPE" \
-                                        and getattr(sc, 'value', None) == arch:
-                                    searcher_count += 1
-                                    break
-                            else:
-                                continue
-                            break
-                    # 检查D中是否有卡的效果以该字段怪兽为对象/素材
-                    if atom.type and atom.type in ("SS_FROM_DECK", "SS_FROM_GY", "RECOVER_TO_FIELD",
-                                                   "RECOVER_TO_HAND", "DESTROY", "BOUNCE", "BANISH"):
-                        for sg in (atom.scopes_groups or []):
-                            for sc in sg:
-                                if getattr(sc, 'scope_type', None) == "ARCHETYPE" \
-                                        and getattr(sc, 'value', None) == arch:
-                                    user_count += 1
-                                    break
-                            else:
-                                continue
-                            break
-            if searcher_count + user_count > 0:
-                archetype_synergy_bonus += 0.5  # 字段在D中确实有协同价值
-            else:
-                archetype_synergy_bonus += 0.15  # 字段存在于D外也有潜在价值（备牌/跨系列）
-        archetype_synergy_bonus = min(1.5, archetype_synergy_bonus)
-    return archetype_synergy_bonus
+from ._synergy_asymmetry import count_cards_in_D_needing_combo
+from ._weights import SCARCITY_UNIQUE_BONUS, SCARCITY_RARE_BONUS, SCARCITY_UNCOMMON_BONUS
+from ._iter import iter_others
 
 
 def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
@@ -78,9 +36,8 @@ def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
         else:
             # 无可用的 card_db，根据deck估计
             rarity_count = sum(
-                1 for c in deck
-                if c.cname != card.cname
-                and c.ctype & TYPE_NORMAL
+                1 for c in iter_others(card, deck)
+                if c.ctype & TYPE_NORMAL
                 and c.crace == card.crace
                 and c.cattr == card.cattr
                 and c.clevel == card.clevel
@@ -88,11 +45,11 @@ def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
             rarity_count = max(rarity_count, 1)
 
         if rarity_count == 1:
-            trait_scarcity_bonus = 1.0  # 唯一组合——无可替代的素材身份
+            trait_scarcity_bonus = SCARCITY_UNIQUE_BONUS  # 唯一组合——无可替代的素材身份
         elif rarity_count <= 3:
-            trait_scarcity_bonus = 0.5  # 稀缺组合——替代品极少
+            trait_scarcity_bonus = SCARCITY_RARE_BONUS  # 稀缺组合——替代品极少
         elif rarity_count <= 10:
-            trait_scarcity_bonus = 0.2  # 较常见但仍有局限性
+            trait_scarcity_bonus = SCARCITY_UNCOMMON_BONUS  # 较常见但仍有局限性
         else:
             trait_scarcity_bonus = 0.0
 
@@ -106,14 +63,4 @@ def _trait_apply_scarcity_bonus(card, deck, card_db, trait_synergy, D_size):
             card_name=card.cname
         ) / max(len(deck), 1)
         trait_synergy += trait_scarcity_bonus * demand_factor
-    return trait_synergy
-
-
-def _trait_apply_ability_tag_penalty(card, deck, trait_synergy, tuner_overlap, D_size):
-    # ==================== 能力标签矛盾惩罚（P17修复） ====================
-    ability_tag_penalty = calc_ability_tag_contradiction_penalty(card, deck)
-    if ability_tag_penalty < 1.0:
-        tuner_part = tuner_overlap / max(D_size - 1, 1)
-        ability_contribution = tuner_part
-        trait_synergy = ability_contribution * ability_tag_penalty + (trait_synergy - ability_contribution)
     return trait_synergy

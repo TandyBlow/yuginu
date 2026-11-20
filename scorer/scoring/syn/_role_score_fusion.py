@@ -1,13 +1,12 @@
-from model.card import get_trigger_condition
-
 """_role_score_fusion — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from typing import Dict, List, Optional, Set, Tuple
+from model.card import get_trigger_condition
+
+
 
 from model.card import (
-    Card, TriggerCondition, AtomEffect, ROW_MAIN,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, material_requirement, iter_effect_groups, iter_effect_groups_full,
+    TriggerCondition, ROW_MAIN,
+    material_requirement, iter_effect_groups_full,
 
 )
 

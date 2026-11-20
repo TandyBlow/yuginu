@@ -1,13 +1,13 @@
-from model.card import get_trigger_condition
-
 """_role_counts — 由 syn.py 拆出(含 3 巨函数手术产物)"""
 
-from typing import Dict, List, Optional, Set, Tuple
+from model.card import get_trigger_condition
+
+
+from typing import List
 
 from model.card import (
-    Card, TriggerCondition, AtomEffect, ROW_MAIN,
-    CostAtom, CostEvent, ScopeCondition, TriggerConstraint,
-    TargetType, TimingWord, all_atoms, iter_effect_groups_full,
+    Card, TriggerCondition, ROW_MAIN,
+    all_atoms, iter_effect_groups_full,
 
 )
 from database.card_db import TYPE_SYNCHRO

@@ -1,0 +1,983 @@
+{
+ "node": "CardScript",
+ "format_version": "2.0",
+ "card_id": 3280747,
+ "kind": "card",
+ "source": {
+  "node": "SourceRef",
+  "path": "script/c3280747.lua",
+  "sha256": "9ea2cf6e387b539602b96e43bab1c0bf4bfc48596e5869dc699a02480992df86",
+  "zip_sha256": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef"
+ },
+ "engine_env": {
+  "node": "EngineEnv",
+  "namespaces": [
+   "Duel",
+   "Effect",
+   "table"
+  ],
+  "injected_globals": [],
+  "constants_policy": "常量以符号名保留（ConstRef）；取值由引擎注入，依赖确认后解析",
+  "libs": [
+   {
+    "node": "LibRef",
+    "name": "constant",
+    "sha256": "3e6f6c90ccfe40b2d1033aa17ad52a247f92c45e6eea7b926601639ead95a6cf"
+   },
+   {
+    "node": "LibRef",
+    "name": "procedure",
+    "sha256": "099862c70884af9e913ab2cee25a518c4a612b1d45ec47f8a2bc0ca2e0c23314"
+   },
+   {
+    "node": "LibRef",
+    "name": "utility",
+    "sha256": "923b4aab1add3b310bf680481026f9e04cc8ac68e35f4dc859b3971ca4e193c6"
+   }
+  ]
+ },
+ "top_body": {
+  "node": "Block",
+  "body": []
+ },
+ "functions": {
+  "c3280747.initial_effect": {
+   "node": "FunctionDef",
+   "span": 2,
+   "params": [
+    "c"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "LocalAssign",
+      "span": 4,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "e1"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Effect"
+         },
+         "name": "CreateEffect"
+        },
+        "args": [
+         {
+          "node": "Name",
+          "id": "c"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 5,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetCategory",
+       "args": [
+        {
+         "node": "BinOp",
+         "op": "+",
+         "lhs": {
+          "node": "BinOp",
+          "op": "+",
+          "lhs": {
+           "node": "ConstRef",
+           "name": "CATEGORY_DRAW"
+          },
+          "rhs": {
+           "node": "ConstRef",
+           "name": "CATEGORY_DECKDES"
+          }
+         },
+         "rhs": {
+          "node": "ConstRef",
+          "name": "CATEGORY_DICE"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 6,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetType",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "EFFECT_TYPE_ACTIVATE"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 7,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetCode",
+       "args": [
+        {
+         "node": "ConstRef",
+         "name": "EVENT_FREE_CHAIN"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 8,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetTarget",
+       "args": [
+        {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c3280747"
+         },
+         "name": "target"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 9,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "e1"
+       },
+       "method": "SetOperation",
+       "args": [
+        {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "c3280747"
+         },
+         "name": "activate"
+        }
+       ]
+      }
+     },
+     {
+      "node": "CallStep",
+      "span": 10,
+      "expr": {
+       "node": "Invoke",
+       "obj": {
+        "node": "Name",
+        "id": "c"
+       },
+       "method": "RegisterEffect",
+       "args": [
+        {
+         "node": "Name",
+         "id": "e1"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "role": "initial"
+  },
+  "c3280747.target": {
+   "node": "FunctionDef",
+   "span": 12,
+   "params": [
+    "e",
+    "tp",
+    "eg",
+    "ep",
+    "ev",
+    "re",
+    "r",
+    "rp",
+    "chk"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "IfStep",
+      "span": 13,
+      "branches": [
+       {
+        "node": "Branch",
+        "cond": {
+         "node": "BinOp",
+         "op": "==",
+         "lhs": {
+          "node": "Name",
+          "id": "chk"
+         },
+         "rhs": {
+          "node": "Lit",
+          "value": 0
+         }
+        },
+        "body": {
+         "node": "Block",
+         "body": [
+          {
+           "node": "ReturnStep",
+           "span": 13,
+           "values": [
+            {
+             "node": "BinOp",
+             "op": ">=",
+             "lhs": {
+              "node": "Call",
+              "rt_det": true,
+              "callee": {
+               "node": "Field",
+               "obj": {
+                "node": "Name",
+                "id": "Duel"
+               },
+               "name": "GetFieldGroupCount"
+              },
+              "args": [
+               {
+                "node": "Name",
+                "id": "tp"
+               },
+               {
+                "node": "ConstRef",
+                "name": "LOCATION_DECK"
+               },
+               {
+                "node": "Lit",
+                "value": 0
+               }
+              ]
+             },
+             "rhs": {
+              "node": "Lit",
+              "value": 6
+             }
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "node": "CallStep",
+      "span": 14,
+      "expr": {
+       "node": "Call",
+       "callee": {
+        "node": "Field",
+        "obj": {
+         "node": "Name",
+         "id": "Duel"
+        },
+        "name": "SetOperationInfo"
+       },
+       "args": [
+        {
+         "node": "Lit",
+         "value": 0
+        },
+        {
+         "node": "ConstRef",
+         "name": "CATEGORY_DICE"
+        },
+        {
+         "node": "Lit",
+         "value": null
+        },
+        {
+         "node": "Lit",
+         "value": 0
+        },
+        {
+         "node": "Name",
+         "id": "tp"
+        },
+        {
+         "node": "Lit",
+         "value": 2
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "role": "handler"
+  },
+  "c3280747.activate": {
+   "node": "FunctionDef",
+   "span": 16,
+   "params": [
+    "e",
+    "tp",
+    "eg",
+    "ep",
+    "ev",
+    "re",
+    "r",
+    "rp"
+   ],
+   "body": {
+    "node": "Block",
+    "body": [
+     {
+      "node": "LocalAssign",
+      "span": 17,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "t"
+       }
+      ],
+      "values": [
+       {
+        "node": "TableLit",
+        "entries": []
+       }
+      ]
+     },
+     {
+      "node": "LocalAssign",
+      "span": 18,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "i"
+       }
+      ],
+      "values": [
+       {
+        "node": "Lit",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "node": "LocalAssign",
+      "span": 19,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "p"
+       }
+      ],
+      "values": [
+       {
+        "node": "Lit",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "node": "ForNumStep",
+      "span": 20,
+      "var": "i",
+      "start": {
+       "node": "Lit",
+       "value": 1
+      },
+      "stop": {
+       "node": "Lit",
+       "value": 6
+      },
+      "body": {
+       "node": "Block",
+       "body": [
+        {
+         "node": "Assign",
+         "span": 20,
+         "targets": [
+          {
+           "node": "DynIndex",
+           "obj": {
+            "node": "Name",
+            "id": "t"
+           },
+           "key": {
+            "node": "Name",
+            "id": "i"
+           }
+          }
+         ],
+         "values": [
+          {
+           "node": "Name",
+           "id": "i"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "node": "LocalAssign",
+      "span": 21,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "a1"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "rt_det": true,
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Duel"
+         },
+         "name": "AnnounceNumber"
+        },
+        "args": [
+         {
+          "node": "Name",
+          "id": "tp"
+         },
+         {
+          "node": "Call",
+          "callee": {
+           "node": "Field",
+           "obj": {
+            "node": "Name",
+            "id": "table"
+           },
+           "name": "unpack"
+          },
+          "args": [
+           {
+            "node": "Name",
+            "id": "t"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "ForNumStep",
+      "span": 22,
+      "var": "i",
+      "start": {
+       "node": "Lit",
+       "value": 1
+      },
+      "stop": {
+       "node": "Lit",
+       "value": 6
+      },
+      "body": {
+       "node": "Block",
+       "body": [
+        {
+         "node": "IfStep",
+         "span": 23,
+         "branches": [
+          {
+           "node": "Branch",
+           "cond": {
+            "node": "BinOp",
+            "op": "~=",
+            "lhs": {
+             "node": "Name",
+             "id": "a1"
+            },
+            "rhs": {
+             "node": "Name",
+             "id": "i"
+            }
+           },
+           "body": {
+            "node": "Block",
+            "body": [
+             {
+              "node": "Assign",
+              "span": 23,
+              "targets": [
+               {
+                "node": "DynIndex",
+                "obj": {
+                 "node": "Name",
+                 "id": "t"
+                },
+                "key": {
+                 "node": "Name",
+                 "id": "p"
+                }
+               }
+              ],
+              "values": [
+               {
+                "node": "Name",
+                "id": "i"
+               }
+              ]
+             },
+             {
+              "node": "Assign",
+              "span": 23,
+              "targets": [
+               {
+                "node": "Name",
+                "id": "p"
+               }
+              ],
+              "values": [
+               {
+                "node": "BinOp",
+                "op": "+",
+                "lhs": {
+                 "node": "Name",
+                 "id": "p"
+                },
+                "rhs": {
+                 "node": "Lit",
+                 "value": 1
+                }
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "node": "Assign",
+      "span": 25,
+      "targets": [
+       {
+        "node": "DynIndex",
+        "obj": {
+         "node": "Name",
+         "id": "t"
+        },
+        "key": {
+         "node": "Name",
+         "id": "p"
+        }
+       }
+      ],
+      "values": [
+       {
+        "node": "Lit",
+        "value": null
+       }
+      ]
+     },
+     {
+      "node": "LocalAssign",
+      "span": 26,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "a2"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "rt_det": true,
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Duel"
+         },
+         "name": "AnnounceNumber"
+        },
+        "args": [
+         {
+          "node": "Name",
+          "id": "tp"
+         },
+         {
+          "node": "Call",
+          "callee": {
+           "node": "Field",
+           "obj": {
+            "node": "Name",
+            "id": "table"
+           },
+           "name": "unpack"
+          },
+          "args": [
+           {
+            "node": "Name",
+            "id": "t"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "LocalAssign",
+      "span": 27,
+      "targets": [
+       {
+        "node": "Name",
+        "id": "dc"
+       }
+      ],
+      "values": [
+       {
+        "node": "Call",
+        "rt_det": true,
+        "callee": {
+         "node": "Field",
+         "obj": {
+          "node": "Name",
+          "id": "Duel"
+         },
+         "name": "TossDice"
+        },
+        "args": [
+         {
+          "node": "BinOp",
+          "op": "-",
+          "lhs": {
+           "node": "Lit",
+           "value": 1
+          },
+          "rhs": {
+           "node": "Name",
+           "id": "tp"
+          }
+         },
+         {
+          "node": "Lit",
+          "value": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "node": "IfStep",
+      "span": 28,
+      "branches": [
+       {
+        "node": "Branch",
+        "cond": {
+         "node": "BinOp",
+         "op": "or",
+         "lhs": {
+          "node": "BinOp",
+          "op": "==",
+          "lhs": {
+           "node": "Name",
+           "id": "dc"
+          },
+          "rhs": {
+           "node": "Name",
+           "id": "a1"
+          }
+         },
+         "rhs": {
+          "node": "BinOp",
+          "op": "==",
+          "lhs": {
+           "node": "Name",
+           "id": "dc"
+          },
+          "rhs": {
+           "node": "Name",
+           "id": "a2"
+          }
+         }
+        },
+        "body": {
+         "node": "Block",
+         "body": [
+          {
+           "node": "CallStep",
+           "span": 28,
+           "expr": {
+            "node": "Call",
+            "callee": {
+             "node": "Field",
+             "obj": {
+              "node": "Name",
+              "id": "Duel"
+             },
+             "name": "Draw"
+            },
+            "args": [
+             {
+              "node": "Name",
+              "id": "tp"
+             },
+             {
+              "node": "Name",
+              "id": "dc"
+             },
+             {
+              "node": "ConstRef",
+              "name": "REASON_EFFECT"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "orelse": {
+       "node": "Block",
+       "body": [
+        {
+         "node": "CallStep",
+         "span": 29,
+         "expr": {
+          "node": "Call",
+          "callee": {
+           "node": "Field",
+           "obj": {
+            "node": "Name",
+            "id": "Duel"
+           },
+           "name": "DiscardDeck"
+          },
+          "args": [
+           {
+            "node": "Name",
+            "id": "tp"
+           },
+           {
+            "node": "Name",
+            "id": "dc"
+           },
+           {
+            "node": "ConstRef",
+            "name": "REASON_EFFECT"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "role": "handler"
+  }
+ },
+ "effects": [
+  {
+   "node": "EffectRecord",
+   "span": 4,
+   "node_id": "e1",
+   "origin": "create",
+   "creation": {
+    "node": "Call",
+    "callee": {
+     "node": "Field",
+     "obj": {
+      "node": "Name",
+      "id": "Effect"
+     },
+     "name": "CreateEffect"
+    },
+    "args": [
+     {
+      "node": "Name",
+      "id": "c"
+     }
+    ]
+   },
+   "register": [
+    {
+     "node": "RegEntry",
+     "span": 10,
+     "via": "c:RegisterEffect",
+     "target": {
+      "node": "Name",
+      "id": "c"
+     }
+    }
+   ],
+   "attrs": [
+    {
+     "node": "AttrAction",
+     "span": 5,
+     "set": "SetCategory",
+     "args": [
+      {
+       "node": "BinOp",
+       "op": "+",
+       "lhs": {
+        "node": "BinOp",
+        "op": "+",
+        "lhs": {
+         "node": "ConstRef",
+         "name": "CATEGORY_DRAW"
+        },
+        "rhs": {
+         "node": "ConstRef",
+         "name": "CATEGORY_DECKDES"
+        }
+       },
+       "rhs": {
+        "node": "ConstRef",
+        "name": "CATEGORY_DICE"
+       }
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 6,
+     "set": "SetType",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "EFFECT_TYPE_ACTIVATE"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 7,
+     "set": "SetCode",
+     "args": [
+      {
+       "node": "ConstRef",
+       "name": "EVENT_FREE_CHAIN"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 8,
+     "set": "SetTarget",
+     "args": [
+      {
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c3280747"
+       },
+       "name": "target"
+      }
+     ]
+    },
+    {
+     "node": "AttrAction",
+     "span": 9,
+     "set": "SetOperation",
+     "args": [
+      {
+       "node": "Field",
+       "obj": {
+        "node": "Name",
+        "id": "c3280747"
+       },
+       "name": "activate"
+      }
+     ]
+    }
+   ],
+   "handlers": {
+    "target": "fn/c3280747.target",
+    "operation": "fn/c3280747.activate"
+   },
+   "view": {
+    "node": "PhasesView",
+    "targets": "fn/c3280747.target",
+    "resolution": "fn/c3280747.activate"
+   },
+   "op_info": [
+    {
+     "node": "OpInfo",
+     "span": 14,
+     "args": [
+      {
+       "node": "Lit",
+       "value": 0
+      },
+      {
+       "node": "ConstRef",
+       "name": "CATEGORY_DICE"
+      },
+      {
+       "node": "Lit",
+       "value": null
+      },
+      {
+       "node": "Lit",
+       "value": 0
+      },
+      {
+       "node": "Name",
+       "id": "tp"
+      },
+      {
+       "node": "Lit",
+       "value": 2
+      }
+     ],
+     "categories": [
+      "CATEGORY_DICE"
+     ],
+     "count": {
+      "node": "Lit",
+      "value": 0
+     },
+     "target": {
+      "node": "Name",
+      "id": "tp"
+     }
+    }
+   ]
+  }
+ ],
+ "shared_slots": [],
+ "status": "complete",
+ "unexplained_ids": []
+}

@@ -237,6 +237,8 @@ def calculate_quality_multiplier(atk: int | None, def_val: int | None, level: in
     return clamp(quality, 0.6, 1.4)
 ```
 
+> **2026-10-02 跟代码**：上式 `calculate_quality_multiplier` 在代码中从未被任何打分路径调用（`scoring/eff/_quality.py` 仅导出无消费者），已随结构清理删除。等级期望表在活代码中的真实消费者是 EFF 白板属性机会成本 `scoring/eff/_stat_costs.py::calculate_stat_opportunity_cost`：仅通常怪兽 Lv≤4 生效，`STAT_EXPECT.get(level, (1700, 1400))`，ATK/DEF 缺口权重 0.7/0.3，封顶 0.8——与上式的 0.65/0.35、±0.5、[0.6,1.4] 乘数模型无关。EFF 全部调参常数现集中于 `probability_tables/eff_costs.py`。
+
 ---
 
 

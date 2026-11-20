@@ -15,7 +15,7 @@ def _extract_atoms_k(atoms, text, card, is_negate, condition_text='', _original_
         )
         if detach_m:
             qty = int((detach_m.group(1) or detach_m.group(2) or '1'))
-            atoms.append(AtomEffect(type='DESTROY_SUBSTITUTE_DETACH', base_value=2.0, quantity=qty))
+            atoms.append(AtomEffect(type='DESTROY_SUBSTITUTE_DETACH', base_value=2.0 * qty, quantity=qty))
         elif re.search(r'(?:可以|能)(?:作为代替|代替)(?:把|将)这张卡送去墓地', text):
             atoms.append(AtomEffect(type='DESTROY_SUBSTITUTE_SEND_SELF', base_value=2.0))
         elif re.search(r'(?:可以|能)(?:作为代替|代替)(?:把|将).*这张卡除外', text):
