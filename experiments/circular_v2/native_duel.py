@@ -8,6 +8,7 @@ from script_model.engine.corpus import Corpus
 from .native_protocol import decode, PROMPT_TYPES
 from .native_prompts import parse_prompt
 from .snapshot_lua import SNAP_DEF, decode_logs
+from .extended_state import HOOK_LUA, SNAP2_DEF, decode_snap2_logs, parse_snap2
 from .events import parse_events
 from .scenarios import setup_lua
 from .card_data import NINE_PATHS
@@ -22,14 +23,20 @@ def find_root():
 
 
 class DuelSession:
-    def __init__(self, spec, mode="v2", corpus=None, root=None):
+    def __init__(self, spec, mode="v2", corpus=None, root=None, extended=False):
         self.spec, self.mode = spec, mode
+        self.extended = extended
         self.root = Path(root) if root else find_root()
         self.corpus = corpus or Corpus(root=self.root)
         self.owns_corpus = corpus is None
         self.fallback_scripts = set()
         self.loaded_scripts = []
-        self.extras = {"sm_setup.lua": setup_lua(spec) + b"\n" + SNAP_DEF.encode()}
+        setup = setup_lua(spec)
+        if extended:
+            setup = HOOK_LUA.encode() + b"\n" + setup + b"\n" + SNAP2_DEF.encode()
+        else:
+            setup = setup + b"\n" + SNAP_DEF.encode()
+        self.extras = {"sm_setup.lua": setup}
         self.serial = 0
         self.responses = []
         self.events = []
@@ -109,6 +116,24 @@ class DuelSession:
         self.core.load("sm_snap.lua")
         _, text = decode_logs(self.core.logs[before:])
         return json.loads(text)
+
+    def snapshot2(self):
+        self.serial += 1
+        self.extras["sm_snap2.lua"] = b"SM.snap2()"
+        before = len(self.core.logs)
+        self.core.load("sm_snap2.lua")
+        return parse_snap2(decode_snap2_logs(self.core.logs[before:]))
+
+    def turn_count(self):
+        self.serial += 1
+        self.extras["sm_turn.lua"] = b"SM.turnnow()"
+        before = len(self.core.logs)
+        self.core.load("sm_turn.lua")
+        for entry in self.core.logs[before:]:
+            msg = entry["message"] if isinstance(entry, dict) else entry
+            if msg.startswith("TURN "):
+                return int(msg[5:])
+        raise RuntimeError("turn_count produced no output")
 
     def close(self):
         try:

@@ -31,41 +31,42 @@ def p0_legal_choices(prompt, spec):
             filler_pruned += 1
             continue
         legal.append(c)
-    if spec.get("symmetry_prune", True):
+    sym = spec.get("symmetry_prune", True)
+    if isinstance(sym, dict):
+        prune_unselect = sym.get("unselect", True)
+        prune_position = sym.get("position", True)
+        prune_place = sym.get("place", True)
+    else:
+        prune_unselect = prune_position = prune_place = bool(sym)
+    if prune_unselect or prune_position or prune_place:
         t = prompt["type"]
-        if t == 26:
+        if t == 26 and prune_unselect:
             nsel = len(prompt["select"])
-            picks, has_finish = [], False
-            for c in legal:
-                if c["kind"] == "i" and c["label"] in ("finish", "cancel"):
-                    has_finish = True
-                elif c["label"].startswith("unselect_pick:"):
-                    picks.append(c)
             unsel = prompt.get("unselect", [])
-            kept = []
+            last_key = None
             if unsel:
-                min_key = min((c["info"]["player"], c["info"]["location"],
-                               c["info"]["sequence"], c["code"]) for c in unsel)
-                for c in picks:
-                    ref = c["cards"][0]
-                    if len(c["cards"]) == 1 and c["label"].split(":")[-1].startswith("i"):
-                        idx = int(c["label"].split(":i")[-1])
-                        if idx < nsel:
-                            key = (ref["player"], ref["location"], ref["sequence"], ref["code"])
-                            if key < min_key:
-                                kept.append(c)
-            else:
-                for c in picks:
-                    idx = int(c["label"].split(":i")[-1])
-                    if idx < nsel:
-                        kept.append(c)
-            kept = kept + [c for c in legal if c["kind"] == "i" and c["label"] in ("finish", "cancel")]
+                last = unsel[-1]
+                last_key = (last["info"]["player"], last["info"]["location"],
+                            last["info"]["sequence"], last["code"])
+            kept = []
+            for c in legal:
+                if not c["label"].startswith("unselect_pick:"):
+                    kept.append(c)
+                    continue
+                idx = int(c["label"].split(":i")[-1])
+                if idx >= nsel:
+                    continue
+                ref = c["cards"][0]
+                key = (ref["player"], ref["location"], ref["sequence"], ref["code"])
+                if last_key is not None and key <= last_key:
+                    continue
+                kept.append(c)
             symmetry_pruned += len(legal) - len(kept)
             legal = kept
-        elif t == 19 and len(legal) > 1:
+        elif t == 19 and prune_position and len(legal) > 1:
             symmetry_pruned += len(legal) - 1
             legal = legal[:1]
-        elif t in (18, 24) and len(legal) > 1:
+        elif t in (18, 24) and prune_place and len(legal) > 1:
             seen, kept = set(), []
             for c in legal:
                 parts = c["label"].split(":")[-1].split(",")

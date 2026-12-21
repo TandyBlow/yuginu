@@ -18,8 +18,11 @@ def _b(v, label, cards=()):
     return {"kind": "b", "value": bytes(v), "label": label, "cards": list(cards)}
 
 
-def _ref(code, player, location, sequence):
-    return {"code": code, "player": player, "location": location, "sequence": sequence}
+def _ref(code, player, location, sequence, position=None):
+    r = {"code": code, "player": player, "location": location, "sequence": sequence}
+    if position is not None:
+        r["position"] = position
+    return r
 
 
 def _from_entry(e):
@@ -28,7 +31,7 @@ def _from_entry(e):
 
 def _from_loc(e):
     i = e["info"]
-    return _ref(e["code"], i["player"], i["location"], i["sequence"])
+    return _ref(e["code"], i["player"], i["location"], i["sequence"], i.get("position"))
 
 
 def _card_label(e):

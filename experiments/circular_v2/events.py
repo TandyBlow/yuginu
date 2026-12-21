@@ -42,6 +42,10 @@ def parse_events(messages):
             out.append({"kind": "new_turn", "player": p[0]})
         elif t == 41 and len(p) >= 2:
             out.append({"kind": "new_phase", "raw": p.hex()})
+        elif t == 81:
+            out.append({"kind": "random_selected", "payload": p.hex()})
+        elif t in (130, 131, 132):
+            out.append({"kind": "rng", "msg": t, "payload": p.hex()})
     return out
 
 
