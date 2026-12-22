@@ -1,0 +1,905 @@
+{
+  "matrix": {
+    "rows": [
+      {
+        "order": "default",
+        "budget": 200,
+        "nodes": 200,
+        "unique_states": 387,
+        "terminals": 295,
+        "boards": 41,
+        "distinct_terminal_ca_vectors": 6,
+        "distinct_stable_ca_vectors": 6,
+        "stable_peak": 7,
+        "unstable_peak": null,
+        "terminal_value_max": 7,
+        "terminal_value_min": 5,
+        "terminal_by_rank": {
+          "1": {
+            "count": 14,
+            "max": 7,
+            "min": 5
+          },
+          "3": {
+            "count": 201,
+            "max": 6,
+            "min": 5
+          },
+          "5": {
+            "count": 80,
+            "max": 6,
+            "min": 6
+          }
+        },
+        "stable_by_rank": {
+          "1": {
+            "count": 24,
+            "max": 7,
+            "min": 5
+          },
+          "3": {
+            "count": 481,
+            "max": 6,
+            "min": 5
+          },
+          "5": {
+            "count": 80,
+            "max": 6,
+            "min": 6
+          }
+        },
+        "pruned_duplicate_states": 19,
+        "pruned_cycles": 0,
+        "pruned_symmetry_options": 1,
+        "pruned_filler_options": 40,
+        "pruned_battle_options": 0,
+        "pruned_shuffle_options": 6,
+        "elapsed_sec": 3.3229,
+        "budget_hit": [
+          "nodes"
+        ]
+      },
+      {
+        "order": "rotate",
+        "budget": 200,
+        "nodes": 200,
+        "unique_states": 216,
+        "terminals": 166,
+        "boards": 89,
+        "distinct_terminal_ca_vectors": 8,
+        "distinct_stable_ca_vectors": 8,
+        "stable_peak": 8,
+        "unstable_peak": null,
+        "terminal_value_max": 8,
+        "terminal_value_min": 4,
+        "terminal_by_rank": {
+          "1": {
+            "count": 78,
+            "max": 7,
+            "min": 4
+          },
+          "3": {
+            "count": 48,
+            "max": 8,
+            "min": 5
+          },
+          "5": {
+            "count": 28,
+            "max": 8,
+            "min": 5
+          },
+          "4": {
+            "count": 8,
+            "max": 8,
+            "min": 6
+          },
+          "2": {
+            "count": 4,
+            "max": 7,
+            "min": 6
+          }
+        },
+        "stable_by_rank": {
+          "1": {
+            "count": 226,
+            "max": 7,
+            "min": 4
+          },
+          "3": {
+            "count": 158,
+            "max": 8,
+            "min": 5
+          },
+          "5": {
+            "count": 62,
+            "max": 8,
+            "min": 5
+          },
+          "4": {
+            "count": 12,
+            "max": 8,
+            "min": 6
+          },
+          "2": {
+            "count": 6,
+            "max": 7,
+            "min": 6
+          }
+        },
+        "pruned_duplicate_states": 16,
+        "pruned_cycles": 13,
+        "pruned_symmetry_options": 3,
+        "pruned_filler_options": 344,
+        "pruned_battle_options": 0,
+        "pruned_shuffle_options": 44,
+        "elapsed_sec": 2.2758,
+        "budget_hit": [
+          "nodes"
+        ]
+      },
+      {
+        "order": "default",
+        "budget": 600,
+        "nodes": 600,
+        "unique_states": 1128,
+        "terminals": 869,
+        "boards": 41,
+        "distinct_terminal_ca_vectors": 6,
+        "distinct_stable_ca_vectors": 6,
+        "stable_peak": 7,
+        "unstable_peak": null,
+        "terminal_value_max": 7,
+        "terminal_value_min": 5,
+        "terminal_by_rank": {
+          "1": {
+            "count": 14,
+            "max": 7,
+            "min": 5
+          },
+          "3": {
+            "count": 611,
+            "max": 6,
+            "min": 5
+          },
+          "5": {
+            "count": 244,
+            "max": 6,
+            "min": 6
+          }
+        },
+        "stable_by_rank": {
+          "1": {
+            "count": 24,
+            "max": 7,
+            "min": 5
+          },
+          "3": {
+            "count": 1465,
+            "max": 6,
+            "min": 5
+          },
+          "5": {
+            "count": 244,
+            "max": 6,
+            "min": 6
+          }
+        },
+        "pruned_duplicate_states": 88,
+        "pruned_cycles": 0,
+        "pruned_symmetry_options": 1,
+        "pruned_filler_options": 40,
+        "pruned_battle_options": 0,
+        "pruned_shuffle_options": 6,
+        "elapsed_sec": 11.55,
+        "budget_hit": [
+          "nodes"
+        ]
+      },
+      {
+        "order": "rotate",
+        "budget": 600,
+        "nodes": 600,
+        "unique_states": 409,
+        "terminals": 347,
+        "boards": 100,
+        "distinct_terminal_ca_vectors": 8,
+        "distinct_stable_ca_vectors": 8,
+        "stable_peak": 8,
+        "unstable_peak": null,
+        "terminal_value_max": 8,
+        "terminal_value_min": 4,
+        "terminal_by_rank": {
+          "1": {
+            "count": 119,
+            "max": 7,
+            "min": 4
+          },
+          "3": {
+            "count": 130,
+            "max": 8,
+            "min": 5
+          },
+          "5": {
+            "count": 50,
+            "max": 8,
+            "min": 5
+          },
+          "4": {
+            "count": 32,
+            "max": 8,
+            "min": 6
+          },
+          "2": {
+            "count": 16,
+            "max": 7,
+            "min": 6
+          }
+        },
+        "stable_by_rank": {
+          "1": {
+            "count": 444,
+            "max": 7,
+            "min": 4
+          },
+          "3": {
+            "count": 711,
+            "max": 8,
+            "min": 5
+          },
+          "5": {
+            "count": 229,
+            "max": 8,
+            "min": 5
+          },
+          "4": {
+            "count": 93,
+            "max": 8,
+            "min": 6
+          },
+          "2": {
+            "count": 42,
+            "max": 7,
+            "min": 6
+          }
+        },
+        "pruned_duplicate_states": 43,
+        "pruned_cycles": 25,
+        "pruned_symmetry_options": 9,
+        "pruned_filler_options": 632,
+        "pruned_battle_options": 0,
+        "pruned_shuffle_options": 80,
+        "elapsed_sec": 9.1924,
+        "budget_hit": [
+          "nodes"
+        ]
+      },
+      {
+        "order": "default",
+        "budget": 1200,
+        "nodes": 1200,
+        "unique_states": 2298,
+        "terminals": 1793,
+        "boards": 41,
+        "distinct_terminal_ca_vectors": 6,
+        "distinct_stable_ca_vectors": 6,
+        "stable_peak": 7,
+        "unstable_peak": null,
+        "terminal_value_max": 7,
+        "terminal_value_min": 5,
+        "terminal_by_rank": {
+          "1": {
+            "count": 14,
+            "max": 7,
+            "min": 5
+          },
+          "3": {
+            "count": 1271,
+            "max": 6,
+            "min": 5
+          },
+          "5": {
+            "count": 508,
+            "max": 6,
+            "min": 6
+          }
+        },
+        "stable_by_rank": {
+          "1": {
+            "count": 24,
+            "max": 7,
+            "min": 5
+          },
+          "3": {
+            "count": 3049,
+            "max": 6,
+            "min": 5
+          },
+          "5": {
+            "count": 508,
+            "max": 6,
+            "min": 6
+          }
+        },
+        "pruned_duplicate_states": 178,
+        "pruned_cycles": 0,
+        "pruned_symmetry_options": 1,
+        "pruned_filler_options": 40,
+        "pruned_battle_options": 0,
+        "pruned_shuffle_options": 6,
+        "elapsed_sec": 22.5458,
+        "budget_hit": [
+          "nodes"
+        ]
+      },
+      {
+        "order": "rotate",
+        "budget": 1200,
+        "nodes": 1200,
+        "unique_states": 723,
+        "terminals": 640,
+        "boards": 116,
+        "distinct_terminal_ca_vectors": 8,
+        "distinct_stable_ca_vectors": 8,
+        "stable_peak": 8,
+        "unstable_peak": null,
+        "terminal_value_max": 8,
+        "terminal_value_min": 4,
+        "terminal_by_rank": {
+          "1": {
+            "count": 185,
+            "max": 7,
+            "min": 4
+          },
+          "3": {
+            "count": 264,
+            "max": 8,
+            "min": 5
+          },
+          "5": {
+            "count": 84,
+            "max": 8,
+            "min": 5
+          },
+          "4": {
+            "count": 71,
+            "max": 8,
+            "min": 6
+          },
+          "2": {
+            "count": 36,
+            "max": 7,
+            "min": 6
+          }
+        },
+        "stable_by_rank": {
+          "1": {
+            "count": 770,
+            "max": 7,
+            "min": 4
+          },
+          "3": {
+            "count": 1543,
+            "max": 8,
+            "min": 5
+          },
+          "5": {
+            "count": 479,
+            "max": 8,
+            "min": 5
+          },
+          "4": {
+            "count": 214,
+            "max": 8,
+            "min": 6
+          },
+          "2": {
+            "count": 96,
+            "max": 7,
+            "min": 6
+          }
+        },
+        "pruned_duplicate_states": 83,
+        "pruned_cycles": 39,
+        "pruned_symmetry_options": 20,
+        "pruned_filler_options": 1048,
+        "pruned_battle_options": 0,
+        "pruned_shuffle_options": 132,
+        "elapsed_sec": 17.7245,
+        "budget_hit": [
+          "nodes"
+        ]
+      }
+    ],
+    "budgets": [
+      200,
+      600,
+      1200
+    ],
+    "orders": [
+      "default",
+      "rotate"
+    ],
+    "workers": 4,
+    "wall_sec": 25.366,
+    "worker_elapsed_sum": 66.611
+  },
+  "strategies": {
+    "iterative_deepening": {
+      "iterations": [
+        {
+          "max_depth": 6,
+          "cap": 100,
+          "nodes": 100,
+          "budget": [
+            "depth",
+            "nodes"
+          ],
+          "boards": 41,
+          "stable_peak": 5,
+          "terminal_count": 69
+        },
+        {
+          "max_depth": 12,
+          "cap": 100,
+          "nodes": 100,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 33,
+          "stable_peak": 5,
+          "terminal_count": 84
+        },
+        {
+          "max_depth": 24,
+          "cap": 100,
+          "nodes": 100,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 33,
+          "stable_peak": 5,
+          "terminal_count": 84
+        },
+        {
+          "max_depth": 48,
+          "cap": 100,
+          "nodes": 100,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 33,
+          "stable_peak": 5,
+          "terminal_count": 84
+        },
+        {
+          "max_depth": 96,
+          "cap": 100,
+          "nodes": 100,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 33,
+          "stable_peak": 5,
+          "terminal_count": 84
+        },
+        {
+          "max_depth": 200,
+          "cap": 100,
+          "nodes": 100,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 33,
+          "stable_peak": 5,
+          "terminal_count": 84
+        }
+      ],
+      "terminals_union": 489,
+      "stable_peak": 5
+    },
+    "multistart": {
+      "branches": [
+        {
+          "branch": 0,
+          "prefix_len": 1,
+          "order": "default",
+          "nodes": 200,
+          "boards": 40,
+          "stable_peak": 7,
+          "budget": [
+            "nodes"
+          ]
+        },
+        {
+          "branch": 1,
+          "prefix_len": 1,
+          "order": "rotate",
+          "nodes": 62,
+          "boards": 23,
+          "stable_peak": 5,
+          "budget": []
+        },
+        {
+          "branch": 2,
+          "prefix_len": 1,
+          "order": "label",
+          "nodes": 6,
+          "boards": 15,
+          "stable_peak": 5,
+          "budget": []
+        }
+      ],
+      "terminals_union": 379,
+      "stable_peak": 7
+    },
+    "novelty": {
+      "order": "novelty",
+      "budget": 600,
+      "nodes": 600,
+      "unique_states": 1126,
+      "terminals": 867,
+      "boards": 41,
+      "distinct_terminal_ca_vectors": 6,
+      "distinct_stable_ca_vectors": 6,
+      "stable_peak": 7,
+      "unstable_peak": null,
+      "terminal_value_max": 7,
+      "terminal_value_min": 5,
+      "terminal_by_rank": {
+        "1": {
+          "count": 15,
+          "max": 7,
+          "min": 5
+        },
+        "3": {
+          "count": 609,
+          "max": 6,
+          "min": 5
+        },
+        "5": {
+          "count": 243,
+          "max": 6,
+          "min": 6
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 25,
+          "max": 7,
+          "min": 5
+        },
+        "3": {
+          "count": 1459,
+          "max": 6,
+          "min": 5
+        },
+        "5": {
+          "count": 243,
+          "max": 6,
+          "min": 6
+        }
+      },
+      "pruned_duplicate_states": 88,
+      "pruned_cycles": 0,
+      "pruned_symmetry_options": 1,
+      "pruned_filler_options": 48,
+      "pruned_battle_options": 0,
+      "pruned_shuffle_options": 7,
+      "elapsed_sec": 10.3957,
+      "budget_hit": [
+        "nodes"
+      ]
+    },
+    "repeat_default": {
+      "runs": [
+        {
+          "order": "default",
+          "budget": 300,
+          "nodes": 300,
+          "unique_states": 568,
+          "terminals": 435,
+          "boards": 41,
+          "distinct_terminal_ca_vectors": 6,
+          "distinct_stable_ca_vectors": 6,
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "terminal_value_max": 7,
+          "terminal_value_min": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 301,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 120,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 721,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 120,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "pruned_duplicate_states": 38,
+          "pruned_cycles": 0,
+          "pruned_symmetry_options": 1,
+          "pruned_filler_options": 40,
+          "pruned_battle_options": 0,
+          "pruned_shuffle_options": 6,
+          "elapsed_sec": 5.2425,
+          "budget_hit": [
+            "nodes"
+          ]
+        },
+        {
+          "order": "default",
+          "budget": 300,
+          "nodes": 300,
+          "unique_states": 568,
+          "terminals": 435,
+          "boards": 41,
+          "distinct_terminal_ca_vectors": 6,
+          "distinct_stable_ca_vectors": 6,
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "terminal_value_max": 7,
+          "terminal_value_min": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 301,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 120,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 721,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 120,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "pruned_duplicate_states": 38,
+          "pruned_cycles": 0,
+          "pruned_symmetry_options": 1,
+          "pruned_filler_options": 40,
+          "pruned_battle_options": 0,
+          "pruned_shuffle_options": 6,
+          "elapsed_sec": 5.114,
+          "budget_hit": [
+            "nodes"
+          ]
+        }
+      ],
+      "same_metrics": true
+    },
+    "memory": {
+      "rss_before_kb": 218216,
+      "rss_after_kb": 212084,
+      "rss_peak_before_kb": 224344,
+      "rss_peak_after_kb": 231592,
+      "rss_peak_delta_kb": 7248,
+      "python_peak_kb": 9743.8,
+      "python_retained_kb": 8475.0,
+      "nodes": 60,
+      "elapsed_sec": 1.463,
+      "engine_state_save_restore_api": false,
+      "note": "ocgcore exports no save/restore/clone; each node replays a prefix or reuses one live session"
+    },
+    "v2_static": {
+      "available": true,
+      "scripts": {
+        "script/c17946349.lua": {
+          "found": true,
+          "status": "complete",
+          "bytes": 30686,
+          "has_functions": true,
+          "has_top_body": true,
+          "has_effects": true,
+          "set_count_limit_mentions": 6
+        },
+        "script/c24842059.lua": {
+          "found": true,
+          "status": "complete",
+          "bytes": 22097,
+          "has_functions": true,
+          "has_top_body": true,
+          "has_effects": true,
+          "set_count_limit_mentions": 4
+        },
+        "script/c27182739.lua": {
+          "found": true,
+          "status": "complete",
+          "bytes": 17948,
+          "has_functions": true,
+          "has_top_body": true,
+          "has_effects": true,
+          "set_count_limit_mentions": 2
+        },
+        "script/c36521307.lua": {
+          "found": true,
+          "status": "complete",
+          "bytes": 31988,
+          "has_functions": true,
+          "has_top_body": true,
+          "has_effects": true,
+          "set_count_limit_mentions": 4
+        },
+        "script/c59859086.lua": {
+          "found": true,
+          "status": "complete",
+          "bytes": 18763,
+          "has_functions": true,
+          "has_top_body": true,
+          "has_effects": true,
+          "set_count_limit_mentions": 2
+        },
+        "script/c61245672.lua": {
+          "found": true,
+          "status": "complete",
+          "bytes": 18828,
+          "has_functions": true,
+          "has_top_body": true,
+          "has_effects": true,
+          "set_count_limit_mentions": 2
+        },
+        "script/c85692042.lua": {
+          "found": true,
+          "status": "complete",
+          "bytes": 28899,
+          "has_functions": true,
+          "has_top_body": true,
+          "has_effects": true,
+          "set_count_limit_mentions": 4
+        },
+        "script/c87804365.lua": {
+          "found": true,
+          "status": "complete",
+          "bytes": 35174,
+          "has_functions": true,
+          "has_top_body": true,
+          "has_effects": true,
+          "set_count_limit_mentions": 2
+        },
+        "script/c88021907.lua": {
+          "found": true,
+          "status": "complete",
+          "bytes": 35534,
+          "has_functions": true,
+          "has_top_body": true,
+          "has_effects": true,
+          "set_count_limit_mentions": 2
+        }
+      },
+      "note": "V2 JSON keeps per-effect bodies; SetCountLimit/hard once-per-turn markers are present as static text for downstream search hints"
+    },
+    "parallel": {
+      "budget_nodes": 240,
+      "serial": {
+        "wall_sec": 3.7,
+        "nodes": 240,
+        "terms": 344
+      },
+      "parallel": {
+        "wall_sec": 3.318,
+        "nodes": 461,
+        "terms": 512,
+        "workers": 4,
+        "root_choices": 4,
+        "tasks": 26,
+        "per_worker_nodes": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          21,
+          21,
+          21,
+          21,
+          21,
+          9,
+          1,
+          9,
+          1,
+          9,
+          1,
+          9,
+          1,
+          9,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "worker_elapsed_sum": 5.8671
+      },
+      "throughput": {
+        "serial_nodes_per_sec": 64.86,
+        "parallel_nodes_per_sec": 138.93
+      }
+    }
+  },
+  "state_cache_overlap": {
+    "states_default_rotate": {
+      "a": 568,
+      "b": 248,
+      "intersection": 7,
+      "union": 809
+    },
+    "boards_default_rotate": {
+      "a": 41,
+      "b": 92,
+      "intersection": 2,
+      "union": 131
+    }
+  },
+  "small_exhaustive": {
+    "default": {
+      "nodes": 170,
+      "budget": [],
+      "boards": 203,
+      "terminals": 217,
+      "stable_peak": 2,
+      "missing_vs_first": 0,
+      "extra_vs_first": 0
+    },
+    "reverse": {
+      "nodes": 170,
+      "budget": [],
+      "boards": 203,
+      "terminals": 217,
+      "stable_peak": 2,
+      "missing_vs_first": 0,
+      "extra_vs_first": 0
+    }
+  },
+  "upper_bounds": {
+    "own_total_cards": 45,
+    "opp_total_cards": 40,
+    "no_control_change_upper_bound": 45,
+    "universal_upper_bound": 85,
+    "branch_and_bound_note": "trivial bounds far above observed CA; no state was pruned by B&B"
+  }
+}

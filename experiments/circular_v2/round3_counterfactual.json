@@ -1,0 +1,4417 @@
+{
+  "single_blocks": {
+    "baseline": {
+      "200": {
+        "default": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 41,
+          "terminals": 295,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 201,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 80,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 481,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 80,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 294,
+            "sigma_grave_revive": 292,
+            "circular_search_mathmech_st": 292,
+            "alembertian_search": 289,
+            "preserve_normal_summon": 292,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 280,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 89,
+          "terminals": 166,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 78,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 48,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 28,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 8,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 4,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 226,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 158,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 62,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 12,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 6,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 165,
+            "sigma_grave_revive": 73,
+            "circular_search_mathmech_st": 73,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 152,
+            "heatsoul_pay_lp_draw": 34,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [],
+          "blocked_actions": []
+        }
+      },
+      "400": {
+        "default": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 41,
+          "terminals": 579,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 404,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 161,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 967,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 161,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 578,
+            "sigma_grave_revive": 576,
+            "circular_search_mathmech_st": 576,
+            "alembertian_search": 573,
+            "preserve_normal_summon": 576,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 564,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 94,
+          "terminals": 229,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 93,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 76,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 36,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 16,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 8,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 335,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 438,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 146,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 52,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 22,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 228,
+            "sigma_grave_revive": 136,
+            "circular_search_mathmech_st": 136,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 213,
+            "heatsoul_pay_lp_draw": 68,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [],
+          "blocked_actions": []
+        }
+      }
+    },
+    "circular_activate": {
+      "200": {
+        "default": {
+          "nodes": 64,
+          "budget": [],
+          "boards": 41,
+          "terminals": 88,
+          "terminal_value_max": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 46,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 21,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 21,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 127,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 52,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 26,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_peak": 5,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 5,
+            "own_turn_end": 5,
+            "opp_mp_end": 5,
+            "opp_turn_end": 5,
+            "next_own_turn": 5
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 0,
+            "sigma_grave_revive": 0,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 40,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 36521307,
+              "desc": 584340912
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 68,
+          "budget": [],
+          "boards": 41,
+          "terminals": 88,
+          "terminal_value_max": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 46,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 21,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 21,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 151,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 60,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 30,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_peak": 5,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 5,
+            "own_turn_end": 5,
+            "opp_mp_end": 5,
+            "opp_turn_end": 5,
+            "next_own_turn": 5
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 0,
+            "sigma_grave_revive": 0,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 40,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 36521307,
+              "desc": 584340912
+            }
+          ],
+          "blocked_actions": []
+        }
+      },
+      "400": {
+        "default": {
+          "nodes": 64,
+          "budget": [],
+          "boards": 41,
+          "terminals": 88,
+          "terminal_value_max": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 46,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 21,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 21,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 127,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 52,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 26,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_peak": 5,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 5,
+            "own_turn_end": 5,
+            "opp_mp_end": 5,
+            "opp_turn_end": 5,
+            "next_own_turn": 5
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 0,
+            "sigma_grave_revive": 0,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 40,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 36521307,
+              "desc": 584340912
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 68,
+          "budget": [],
+          "boards": 41,
+          "terminals": 88,
+          "terminal_value_max": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 46,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 21,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 21,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 151,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 60,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 30,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_peak": 5,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 5,
+            "own_turn_end": 5,
+            "opp_mp_end": 5,
+            "opp_turn_end": 5,
+            "next_own_turn": 5
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 0,
+            "sigma_grave_revive": 0,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 40,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 36521307,
+              "desc": 584340912
+            }
+          ],
+          "blocked_actions": []
+        }
+      }
+    },
+    "circular_search": {
+      "200": {
+        "default": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 79,
+          "terminals": 113,
+          "terminal_value_max": 6,
+          "terminal_by_rank": {
+            "1": {
+              "count": 69,
+              "max": 6,
+              "min": 4
+            },
+            "3": {
+              "count": 22,
+              "max": 6,
+              "min": 6
+            },
+            "5": {
+              "count": 22,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 297,
+              "max": 6,
+              "min": 4
+            },
+            "3": {
+              "count": 124,
+              "max": 6,
+              "min": 6
+            },
+            "5": {
+              "count": 62,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 6,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 6,
+            "own_turn_end": 6,
+            "opp_mp_end": 6,
+            "opp_turn_end": 6,
+            "next_own_turn": 6
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 112,
+            "sigma_grave_revive": 110,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 107,
+            "preserve_normal_summon": 99,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 36521307,
+              "desc": 584340913
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 71,
+          "terminals": 159,
+          "terminal_value_max": 6,
+          "terminal_by_rank": {
+            "1": {
+              "count": 93,
+              "max": 6,
+              "min": 4
+            },
+            "3": {
+              "count": 33,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 33,
+              "max": 6,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 276,
+              "max": 6,
+              "min": 4
+            },
+            "3": {
+              "count": 114,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 57,
+              "max": 6,
+              "min": 5
+            }
+          },
+          "stable_peak": 6,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 6,
+            "own_turn_end": 6,
+            "opp_mp_end": 6,
+            "opp_turn_end": 6,
+            "next_own_turn": 6
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 158,
+            "sigma_grave_revive": 66,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 63,
+            "preserve_normal_summon": 141,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 36521307,
+              "desc": 584340913
+            }
+          ],
+          "blocked_actions": []
+        }
+      },
+      "400": {
+        "default": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 102,
+          "terminals": 201,
+          "terminal_value_max": 6,
+          "terminal_by_rank": {
+            "1": {
+              "count": 117,
+              "max": 6,
+              "min": 4
+            },
+            "3": {
+              "count": 42,
+              "max": 6,
+              "min": 6
+            },
+            "5": {
+              "count": 42,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 592,
+              "max": 6,
+              "min": 4
+            },
+            "3": {
+              "count": 260,
+              "max": 6,
+              "min": 6
+            },
+            "5": {
+              "count": 130,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 6,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 6,
+            "own_turn_end": 6,
+            "opp_mp_end": 6,
+            "opp_turn_end": 6,
+            "next_own_turn": 6
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 200,
+            "sigma_grave_revive": 198,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 195,
+            "preserve_normal_summon": 175,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 36521307,
+              "desc": 584340913
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 136,
+          "terminals": 324,
+          "terminal_value_max": 6,
+          "terminal_by_rank": {
+            "1": {
+              "count": 182,
+              "max": 6,
+              "min": 4
+            },
+            "3": {
+              "count": 71,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 71,
+              "max": 6,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 570,
+              "max": 6,
+              "min": 4
+            },
+            "3": {
+              "count": 244,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 122,
+              "max": 6,
+              "min": 5
+            }
+          },
+          "stable_peak": 6,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 6,
+            "own_turn_end": 6,
+            "opp_mp_end": 6,
+            "opp_turn_end": 6,
+            "next_own_turn": 6
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 323,
+            "sigma_grave_revive": 231,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 228,
+            "preserve_normal_summon": 288,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 36521307,
+              "desc": 584340913
+            }
+          ],
+          "blocked_actions": []
+        }
+      }
+    },
+    "sigma_grave_ss": {
+      "200": {
+        "default": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 70,
+          "terminals": 174,
+          "terminal_value_max": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 98,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 38,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 38,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 251,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 112,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 56,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_peak": 5,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 5,
+            "own_turn_end": 5,
+            "opp_mp_end": 5,
+            "opp_turn_end": 5,
+            "next_own_turn": 5
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 173,
+            "sigma_grave_revive": 0,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 153,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 27182739,
+              "desc": 0,
+              "code": 0,
+              "type": 74
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 67,
+          "terminals": 161,
+          "terminal_value_max": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 91,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 35,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 35,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 293,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 124,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 62,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_peak": 5,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 5,
+            "own_turn_end": 5,
+            "opp_mp_end": 5,
+            "opp_turn_end": 5,
+            "next_own_turn": 5
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 160,
+            "sigma_grave_revive": 0,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 142,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 27182739,
+              "desc": 0,
+              "code": 0,
+              "type": 74
+            }
+          ],
+          "blocked_actions": []
+        }
+      },
+      "400": {
+        "default": {
+          "nodes": 277,
+          "budget": [],
+          "boards": 115,
+          "terminals": 268,
+          "terminal_value_max": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 146,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 61,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 61,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 387,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 172,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 86,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_peak": 5,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 5,
+            "own_turn_end": 5,
+            "opp_mp_end": 5,
+            "opp_turn_end": 5,
+            "next_own_turn": 5
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 180,
+            "sigma_grave_revive": 0,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 200,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 27182739,
+              "desc": 0,
+              "code": 0,
+              "type": 74
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 293,
+          "budget": [],
+          "boards": 115,
+          "terminals": 268,
+          "terminal_value_max": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 146,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 61,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 61,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 483,
+              "max": 5,
+              "min": 4
+            },
+            "3": {
+              "count": 204,
+              "max": 5,
+              "min": 5
+            },
+            "5": {
+              "count": 102,
+              "max": 5,
+              "min": 5
+            }
+          },
+          "stable_peak": 5,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 5,
+            "own_turn_end": 5,
+            "opp_mp_end": 5,
+            "opp_turn_end": 5,
+            "next_own_turn": 5
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 180,
+            "sigma_grave_revive": 0,
+            "circular_search_mathmech_st": 0,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 200,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 27182739,
+              "desc": 0,
+              "code": 0,
+              "type": 74
+            }
+          ],
+          "blocked_actions": []
+        }
+      }
+    },
+    "alembertian_search": {
+      "200": {
+        "default": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 327,
+          "terminals": 353,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 125,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 120,
+              "max": 8,
+              "min": 6
+            },
+            "5": {
+              "count": 96,
+              "max": 8,
+              "min": 6
+            },
+            "4": {
+              "count": 12,
+              "max": 8,
+              "min": 7
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 408,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 264,
+              "max": 8,
+              "min": 6
+            },
+            "5": {
+              "count": 114,
+              "max": 8,
+              "min": 6
+            },
+            "4": {
+              "count": 18,
+              "max": 8,
+              "min": 7
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 352,
+            "sigma_grave_revive": 350,
+            "circular_search_mathmech_st": 350,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 343,
+            "heatsoul_pay_lp_draw": 67,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 85692042,
+              "desc": 1371072672
+            },
+            {
+              "owner_code": 85692042,
+              "desc": 1371072673
+            },
+            {
+              "owner_code": 85692042,
+              "desc": 1371072674
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 89,
+          "terminals": 166,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 78,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 48,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 28,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 8,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 4,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 226,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 158,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 62,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 12,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 6,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 165,
+            "sigma_grave_revive": 73,
+            "circular_search_mathmech_st": 73,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 152,
+            "heatsoul_pay_lp_draw": 34,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 85692042,
+              "desc": 1371072672
+            },
+            {
+              "owner_code": 85692042,
+              "desc": 1371072673
+            },
+            {
+              "owner_code": 85692042,
+              "desc": 1371072674
+            }
+          ],
+          "blocked_actions": []
+        }
+      },
+      "400": {
+        "default": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 459,
+          "terminals": 537,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 152,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 212,
+              "max": 8,
+              "min": 6
+            },
+            "5": {
+              "count": 116,
+              "max": 8,
+              "min": 6
+            },
+            "4": {
+              "count": 40,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 17,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 542,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 552,
+              "max": 8,
+              "min": 6
+            },
+            "5": {
+              "count": 192,
+              "max": 8,
+              "min": 6
+            },
+            "4": {
+              "count": 60,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 25,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 536,
+            "sigma_grave_revive": 534,
+            "circular_search_mathmech_st": 534,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 526,
+            "heatsoul_pay_lp_draw": 182,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 85692042,
+              "desc": 1371072672
+            },
+            {
+              "owner_code": 85692042,
+              "desc": 1371072673
+            },
+            {
+              "owner_code": 85692042,
+              "desc": 1371072674
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 94,
+          "terminals": 229,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 93,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 76,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 36,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 16,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 8,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 335,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 438,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 146,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 52,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 22,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 228,
+            "sigma_grave_revive": 136,
+            "circular_search_mathmech_st": 136,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 213,
+            "heatsoul_pay_lp_draw": 68,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 85692042,
+              "desc": 1371072672
+            },
+            {
+              "owner_code": 85692042,
+              "desc": 1371072673
+            },
+            {
+              "owner_code": 85692042,
+              "desc": 1371072674
+            }
+          ],
+          "blocked_actions": []
+        }
+      }
+    },
+    "alembertian_tribute_ss": {
+      "200": {
+        "default": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 42,
+          "terminals": 235,
+          "terminal_value_max": 9,
+          "terminal_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 8,
+              "min": 5
+            },
+            "3": {
+              "count": 151,
+              "max": 9,
+              "min": 8
+            },
+            "5": {
+              "count": 60,
+              "max": 9,
+              "min": 9
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 40,
+              "max": 8,
+              "min": 5
+            },
+            "3": {
+              "count": 361,
+              "max": 9,
+              "min": 8
+            },
+            "5": {
+              "count": 60,
+              "max": 9,
+              "min": 9
+            }
+          },
+          "stable_peak": 9,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 8,
+            "own_turn_end": 8,
+            "opp_mp_end": 9,
+            "opp_turn_end": 9,
+            "next_own_turn": 9
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 234,
+            "sigma_grave_revive": 232,
+            "circular_search_mathmech_st": 232,
+            "alembertian_search": 229,
+            "preserve_normal_summon": 220,
+            "heatsoul_pay_lp_draw": 215,
+            "superfactorial_opponent_turn": 210,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 85692042,
+              "desc": 1371072675
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 89,
+          "terminals": 166,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 78,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 48,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 28,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 8,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 4,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 226,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 158,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 62,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 12,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 6,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 165,
+            "sigma_grave_revive": 73,
+            "circular_search_mathmech_st": 73,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 152,
+            "heatsoul_pay_lp_draw": 34,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 85692042,
+              "desc": 1371072675
+            }
+          ],
+          "blocked_actions": []
+        }
+      },
+      "400": {
+        "default": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 42,
+          "terminals": 501,
+          "terminal_value_max": 9,
+          "terminal_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 8,
+              "min": 5
+            },
+            "3": {
+              "count": 341,
+              "max": 9,
+              "min": 8
+            },
+            "5": {
+              "count": 136,
+              "max": 9,
+              "min": 9
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 40,
+              "max": 8,
+              "min": 5
+            },
+            "3": {
+              "count": 817,
+              "max": 9,
+              "min": 8
+            },
+            "5": {
+              "count": 136,
+              "max": 9,
+              "min": 9
+            }
+          },
+          "stable_peak": 9,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 8,
+            "own_turn_end": 8,
+            "opp_mp_end": 9,
+            "opp_turn_end": 9,
+            "next_own_turn": 9
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 500,
+            "sigma_grave_revive": 498,
+            "circular_search_mathmech_st": 498,
+            "alembertian_search": 495,
+            "preserve_normal_summon": 486,
+            "heatsoul_pay_lp_draw": 481,
+            "superfactorial_opponent_turn": 476,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 85692042,
+              "desc": 1371072675
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 94,
+          "terminals": 229,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 93,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 76,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 36,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 16,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 8,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 335,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 438,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 146,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 52,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 22,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 228,
+            "sigma_grave_revive": 136,
+            "circular_search_mathmech_st": 136,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 213,
+            "heatsoul_pay_lp_draw": 68,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 85692042,
+              "desc": 1371072675
+            }
+          ],
+          "blocked_actions": []
+        }
+      }
+    },
+    "heatsoul_draw": {
+      "200": {
+        "default": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 41,
+          "terminals": 295,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 201,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 80,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 481,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 80,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 294,
+            "sigma_grave_revive": 292,
+            "circular_search_mathmech_st": 292,
+            "alembertian_search": 289,
+            "preserve_normal_summon": 292,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 280,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 61245672,
+              "desc": 979930752
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 63,
+          "terminals": 143,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 87,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 28,
+              "max": 7,
+              "min": 5
+            },
+            "5": {
+              "count": 28,
+              "max": 7,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 275,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 120,
+              "max": 7,
+              "min": 5
+            },
+            "5": {
+              "count": 60,
+              "max": 7,
+              "min": 5
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 142,
+            "sigma_grave_revive": 50,
+            "circular_search_mathmech_st": 50,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 127,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 61245672,
+              "desc": 979930752
+            }
+          ],
+          "blocked_actions": []
+        }
+      },
+      "400": {
+        "default": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 41,
+          "terminals": 579,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 404,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 161,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 967,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 161,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 578,
+            "sigma_grave_revive": 576,
+            "circular_search_mathmech_st": 576,
+            "alembertian_search": 573,
+            "preserve_normal_summon": 576,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 564,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 61245672,
+              "desc": 979930752
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 91,
+          "terminals": 258,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 154,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 52,
+              "max": 7,
+              "min": 5
+            },
+            "5": {
+              "count": 52,
+              "max": 7,
+              "min": 5
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 507,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 256,
+              "max": 7,
+              "min": 5
+            },
+            "5": {
+              "count": 128,
+              "max": 7,
+              "min": 5
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 257,
+            "sigma_grave_revive": 165,
+            "circular_search_mathmech_st": 165,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 227,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 61245672,
+              "desc": 979930752
+            }
+          ],
+          "blocked_actions": []
+        }
+      }
+    },
+    "superfactorial_activate": {
+      "200": {
+        "default": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 79,
+          "terminals": 113,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 69,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 22,
+              "max": 6,
+              "min": 6
+            },
+            "5": {
+              "count": 22,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 297,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 124,
+              "max": 6,
+              "min": 6
+            },
+            "5": {
+              "count": 62,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 112,
+            "sigma_grave_revive": 110,
+            "circular_search_mathmech_st": 110,
+            "alembertian_search": 107,
+            "preserve_normal_summon": 99,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 87804365,
+              "desc": 0,
+              "code": 1002,
+              "type": 26
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 89,
+          "terminals": 166,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 78,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 48,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 28,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 8,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 4,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 226,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 158,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 62,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 12,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 6,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 165,
+            "sigma_grave_revive": 73,
+            "circular_search_mathmech_st": 73,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 152,
+            "heatsoul_pay_lp_draw": 34,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 87804365,
+              "desc": 0,
+              "code": 1002,
+              "type": 26
+            }
+          ],
+          "blocked_actions": []
+        }
+      },
+      "400": {
+        "default": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 102,
+          "terminals": 201,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 117,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 42,
+              "max": 6,
+              "min": 6
+            },
+            "5": {
+              "count": 42,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 592,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 260,
+              "max": 6,
+              "min": 6
+            },
+            "5": {
+              "count": 130,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 200,
+            "sigma_grave_revive": 198,
+            "circular_search_mathmech_st": 198,
+            "alembertian_search": 195,
+            "preserve_normal_summon": 175,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 87804365,
+              "desc": 0,
+              "code": 1002,
+              "type": 26
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 94,
+          "terminals": 229,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 93,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 76,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 36,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 16,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 8,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 335,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 438,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 146,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 52,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 22,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 228,
+            "sigma_grave_revive": 136,
+            "circular_search_mathmech_st": 136,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 213,
+            "heatsoul_pay_lp_draw": 68,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 87804365,
+              "desc": 0,
+              "code": 1002,
+              "type": 26
+            }
+          ],
+          "blocked_actions": []
+        }
+      }
+    },
+    "laplacian_send": {
+      "200": {
+        "default": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 41,
+          "terminals": 295,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 201,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 80,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 481,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 80,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 294,
+            "sigma_grave_revive": 292,
+            "circular_search_mathmech_st": 292,
+            "alembertian_search": 289,
+            "preserve_normal_summon": 292,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 280,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 88021907,
+              "desc": 1408350516
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 89,
+          "terminals": 166,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 78,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 48,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 28,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 8,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 4,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 226,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 158,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 62,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 12,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 6,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 165,
+            "sigma_grave_revive": 73,
+            "circular_search_mathmech_st": 73,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 152,
+            "heatsoul_pay_lp_draw": 34,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 88021907,
+              "desc": 1408350516
+            }
+          ],
+          "blocked_actions": []
+        }
+      },
+      "400": {
+        "default": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 41,
+          "terminals": 579,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 404,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 161,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 967,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 161,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 578,
+            "sigma_grave_revive": 576,
+            "circular_search_mathmech_st": 576,
+            "alembertian_search": 573,
+            "preserve_normal_summon": 576,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 564,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 88021907,
+              "desc": 1408350516
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 94,
+          "terminals": 229,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 93,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 76,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 36,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 16,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 8,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 335,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 438,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 146,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 52,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 22,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 228,
+            "sigma_grave_revive": 136,
+            "circular_search_mathmech_st": 136,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 213,
+            "heatsoul_pay_lp_draw": 68,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "owner_code": 88021907,
+              "desc": 1408350516
+            }
+          ],
+          "blocked_actions": []
+        }
+      }
+    },
+    "diameter_granted_negate": {
+      "200": {
+        "default": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 41,
+          "terminals": 295,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 201,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 80,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 481,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 80,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 294,
+            "sigma_grave_revive": 292,
+            "circular_search_mathmech_st": 292,
+            "alembertian_search": 289,
+            "preserve_normal_summon": 292,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 280,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "desc_owner_code": 17946349,
+              "desc_index": 1
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 200,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 89,
+          "terminals": 166,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 78,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 48,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 28,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 8,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 4,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 226,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 158,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 62,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 12,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 6,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 165,
+            "sigma_grave_revive": 73,
+            "circular_search_mathmech_st": 73,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 152,
+            "heatsoul_pay_lp_draw": 34,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "desc_owner_code": 17946349,
+              "desc_index": 1
+            }
+          ],
+          "blocked_actions": []
+        }
+      },
+      "400": {
+        "default": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 41,
+          "terminals": 579,
+          "terminal_value_max": 7,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 404,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 161,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 967,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 161,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 7,
+            "opp_turn_end": 7,
+            "next_own_turn": 7
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 578,
+            "sigma_grave_revive": 576,
+            "circular_search_mathmech_st": 576,
+            "alembertian_search": 573,
+            "preserve_normal_summon": 576,
+            "heatsoul_pay_lp_draw": 0,
+            "superfactorial_opponent_turn": 564,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "desc_owner_code": 17946349,
+              "desc_index": 1
+            }
+          ],
+          "blocked_actions": []
+        },
+        "rotate": {
+          "nodes": 400,
+          "budget": [
+            "nodes"
+          ],
+          "boards": 94,
+          "terminals": 229,
+          "terminal_value_max": 8,
+          "terminal_by_rank": {
+            "1": {
+              "count": 93,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 76,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 36,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 16,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 8,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 335,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 438,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 146,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 52,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 22,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "horizon_peak": {
+            "own_mp_end": 7,
+            "own_turn_end": 7,
+            "opp_mp_end": 8,
+            "opp_turn_end": 8,
+            "next_own_turn": 8
+          },
+          "phenomena": {
+            "circular_mill_sigma_and_self_summon": 228,
+            "sigma_grave_revive": 136,
+            "circular_search_mathmech_st": 136,
+            "alembertian_search": 0,
+            "preserve_normal_summon": 213,
+            "heatsoul_pay_lp_draw": 68,
+            "superfactorial_opponent_turn": 0,
+            "laplacian_reduce_opponent": 0,
+            "diameter_granted_negate": 0
+          },
+          "block_effects": [
+            {
+              "desc_owner_code": 17946349,
+              "desc_index": 1
+            }
+          ],
+          "blocked_actions": []
+        }
+      }
+    }
+  },
+  "action_blocks": {
+    "baseline": {
+      "nodes": 300,
+      "budget": [
+        "nodes"
+      ],
+      "boards": 92,
+      "terminals": 194,
+      "terminal_value_max": 8,
+      "terminal_by_rank": {
+        "1": {
+          "count": 87,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 61,
+          "max": 8,
+          "min": 5
+        },
+        "5": {
+          "count": 31,
+          "max": 8,
+          "min": 5
+        },
+        "4": {
+          "count": 10,
+          "max": 8,
+          "min": 6
+        },
+        "2": {
+          "count": 5,
+          "max": 7,
+          "min": 6
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 283,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 296,
+          "max": 8,
+          "min": 5
+        },
+        "5": {
+          "count": 103,
+          "max": 8,
+          "min": 5
+        },
+        "4": {
+          "count": 30,
+          "max": 8,
+          "min": 6
+        },
+        "2": {
+          "count": 13,
+          "max": 7,
+          "min": 6
+        }
+      },
+      "stable_peak": 8,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 7,
+        "own_turn_end": 7,
+        "opp_mp_end": 8,
+        "opp_turn_end": 8,
+        "next_own_turn": 8
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 193,
+        "sigma_grave_revive": 101,
+        "circular_search_mathmech_st": 101,
+        "alembertian_search": 0,
+        "preserve_normal_summon": 179,
+        "heatsoul_pay_lp_draw": 48,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": []
+    },
+    "circular_activate_action": {
+      "nodes": 68,
+      "budget": [],
+      "boards": 41,
+      "terminals": 88,
+      "terminal_value_max": 5,
+      "terminal_by_rank": {
+        "1": {
+          "count": 46,
+          "max": 5,
+          "min": 4
+        },
+        "3": {
+          "count": 21,
+          "max": 5,
+          "min": 5
+        },
+        "5": {
+          "count": 21,
+          "max": 5,
+          "min": 5
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 151,
+          "max": 5,
+          "min": 4
+        },
+        "3": {
+          "count": 60,
+          "max": 5,
+          "min": 5
+        },
+        "5": {
+          "count": 30,
+          "max": 5,
+          "min": 5
+        }
+      },
+      "stable_peak": 5,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 5,
+        "own_turn_end": 5,
+        "opp_mp_end": 5,
+        "opp_turn_end": 5,
+        "next_own_turn": 5
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 0,
+        "sigma_grave_revive": 0,
+        "circular_search_mathmech_st": 0,
+        "alembertian_search": 0,
+        "preserve_normal_summon": 40,
+        "heatsoul_pay_lp_draw": 0,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": [
+        {
+          "kind": "activate_desc",
+          "desc": 584340912
+        }
+      ]
+    },
+    "heatsoul_draw_action": {
+      "nodes": 300,
+      "budget": [
+        "nodes"
+      ],
+      "boards": 87,
+      "terminals": 248,
+      "terminal_value_max": 7,
+      "terminal_by_rank": {
+        "1": {
+          "count": 122,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 63,
+          "max": 7,
+          "min": 5
+        },
+        "5": {
+          "count": 41,
+          "max": 7,
+          "min": 5
+        },
+        "2": {
+          "count": 11,
+          "max": 6,
+          "min": 6
+        },
+        "4": {
+          "count": 11,
+          "max": 6,
+          "min": 6
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 391,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 222,
+          "max": 7,
+          "min": 5
+        },
+        "5": {
+          "count": 94,
+          "max": 7,
+          "min": 5
+        },
+        "2": {
+          "count": 17,
+          "max": 6,
+          "min": 6
+        },
+        "4": {
+          "count": 17,
+          "max": 6,
+          "min": 6
+        }
+      },
+      "stable_peak": 7,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 7,
+        "own_turn_end": 7,
+        "opp_mp_end": 7,
+        "opp_turn_end": 7,
+        "next_own_turn": 7
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 247,
+        "sigma_grave_revive": 155,
+        "circular_search_mathmech_st": 155,
+        "alembertian_search": 0,
+        "preserve_normal_summon": 224,
+        "heatsoul_pay_lp_draw": 0,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": [
+        {
+          "kind": "activate_desc",
+          "desc": 979930752
+        }
+      ]
+    },
+    "all_special_summon_action": {
+      "nodes": 300,
+      "budget": [
+        "nodes"
+      ],
+      "boards": 572,
+      "terminals": 602,
+      "terminal_value_max": 7,
+      "terminal_by_rank": {
+        "1": {
+          "count": 222,
+          "max": 7,
+          "min": 5
+        },
+        "3": {
+          "count": 190,
+          "max": 7,
+          "min": 5
+        },
+        "5": {
+          "count": 190,
+          "max": 7,
+          "min": 5
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 764,
+          "max": 7,
+          "min": 5
+        },
+        "3": {
+          "count": 380,
+          "max": 7,
+          "min": 5
+        },
+        "5": {
+          "count": 190,
+          "max": 7,
+          "min": 5
+        }
+      },
+      "stable_peak": 7,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 7,
+        "own_turn_end": 7,
+        "opp_mp_end": 7,
+        "opp_turn_end": 7,
+        "next_own_turn": 7
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 601,
+        "sigma_grave_revive": 555,
+        "circular_search_mathmech_st": 480,
+        "alembertian_search": 0,
+        "preserve_normal_summon": 601,
+        "heatsoul_pay_lp_draw": 0,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": [
+        {
+          "kind": "special_summon"
+        }
+      ]
+    },
+    "normal_summon_action": {
+      "nodes": 300,
+      "budget": [
+        "nodes"
+      ],
+      "boards": 92,
+      "terminals": 194,
+      "terminal_value_max": 8,
+      "terminal_by_rank": {
+        "1": {
+          "count": 87,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 61,
+          "max": 8,
+          "min": 5
+        },
+        "5": {
+          "count": 31,
+          "max": 8,
+          "min": 5
+        },
+        "4": {
+          "count": 10,
+          "max": 8,
+          "min": 6
+        },
+        "2": {
+          "count": 5,
+          "max": 7,
+          "min": 6
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 283,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 296,
+          "max": 8,
+          "min": 5
+        },
+        "5": {
+          "count": 103,
+          "max": 8,
+          "min": 5
+        },
+        "4": {
+          "count": 30,
+          "max": 8,
+          "min": 6
+        },
+        "2": {
+          "count": 13,
+          "max": 7,
+          "min": 6
+        }
+      },
+      "stable_peak": 8,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 7,
+        "own_turn_end": 7,
+        "opp_mp_end": 8,
+        "opp_turn_end": 8,
+        "next_own_turn": 8
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 193,
+        "sigma_grave_revive": 101,
+        "circular_search_mathmech_st": 101,
+        "alembertian_search": 0,
+        "preserve_normal_summon": 179,
+        "heatsoul_pay_lp_draw": 48,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": [
+        {
+          "kind": "normal_summon"
+        }
+      ]
+    }
+  },
+  "card_bans": {
+    "baseline": {
+      "nodes": 300,
+      "budget": [
+        "nodes"
+      ],
+      "boards": 92,
+      "terminals": 194,
+      "terminal_value_max": 8,
+      "terminal_by_rank": {
+        "1": {
+          "count": 87,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 61,
+          "max": 8,
+          "min": 5
+        },
+        "5": {
+          "count": 31,
+          "max": 8,
+          "min": 5
+        },
+        "4": {
+          "count": 10,
+          "max": 8,
+          "min": 6
+        },
+        "2": {
+          "count": 5,
+          "max": 7,
+          "min": 6
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 283,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 296,
+          "max": 8,
+          "min": 5
+        },
+        "5": {
+          "count": 103,
+          "max": 8,
+          "min": 5
+        },
+        "4": {
+          "count": 30,
+          "max": 8,
+          "min": 6
+        },
+        "2": {
+          "count": 13,
+          "max": 7,
+          "min": 6
+        }
+      },
+      "stable_peak": 8,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 7,
+        "own_turn_end": 7,
+        "opp_mp_end": 8,
+        "opp_turn_end": 8,
+        "next_own_turn": 8
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 193,
+        "sigma_grave_revive": 101,
+        "circular_search_mathmech_st": 101,
+        "alembertian_search": 0,
+        "preserve_normal_summon": 179,
+        "heatsoul_pay_lp_draw": 48,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": []
+    },
+    "ban_circular": {
+      "nodes": 1,
+      "budget": [],
+      "boards": 3,
+      "terminals": 3,
+      "terminal_value_max": 5,
+      "terminal_by_rank": {
+        "1": {
+          "count": 1,
+          "max": 5,
+          "min": 5
+        },
+        "3": {
+          "count": 1,
+          "max": 5,
+          "min": 5
+        },
+        "5": {
+          "count": 1,
+          "max": 5,
+          "min": 5
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 2,
+          "max": 5,
+          "min": 5
+        },
+        "3": {
+          "count": 2,
+          "max": 5,
+          "min": 5
+        },
+        "5": {
+          "count": 1,
+          "max": 5,
+          "min": 5
+        }
+      },
+      "stable_peak": 5,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 5,
+        "own_turn_end": 5,
+        "opp_mp_end": 5,
+        "opp_turn_end": 5,
+        "next_own_turn": 5
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 0,
+        "sigma_grave_revive": 0,
+        "circular_search_mathmech_st": 0,
+        "alembertian_search": 0,
+        "preserve_normal_summon": 0,
+        "heatsoul_pay_lp_draw": 0,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": []
+    },
+    "ban_sigma": {
+      "nodes": 178,
+      "budget": [],
+      "boards": 78,
+      "terminals": 178,
+      "terminal_value_max": 5,
+      "terminal_by_rank": {
+        "1": {
+          "count": 96,
+          "max": 5,
+          "min": 4
+        },
+        "3": {
+          "count": 41,
+          "max": 5,
+          "min": 5
+        },
+        "5": {
+          "count": 41,
+          "max": 5,
+          "min": 5
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 305,
+          "max": 5,
+          "min": 4
+        },
+        "3": {
+          "count": 128,
+          "max": 5,
+          "min": 5
+        },
+        "5": {
+          "count": 64,
+          "max": 5,
+          "min": 5
+        }
+      },
+      "stable_peak": 5,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 5,
+        "own_turn_end": 5,
+        "opp_mp_end": 5,
+        "opp_turn_end": 5,
+        "next_own_turn": 5
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 90,
+        "sigma_grave_revive": 0,
+        "circular_search_mathmech_st": 0,
+        "alembertian_search": 0,
+        "preserve_normal_summon": 120,
+        "heatsoul_pay_lp_draw": 0,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": []
+    },
+    "ban_superfactorial": {
+      "nodes": 300,
+      "budget": [
+        "nodes"
+      ],
+      "boards": 134,
+      "terminals": 224,
+      "terminal_value_max": 7,
+      "terminal_by_rank": {
+        "1": {
+          "count": 112,
+          "max": 6,
+          "min": 4
+        },
+        "3": {
+          "count": 60,
+          "max": 7,
+          "min": 5
+        },
+        "5": {
+          "count": 40,
+          "max": 7,
+          "min": 5
+        },
+        "4": {
+          "count": 8,
+          "max": 7,
+          "min": 5
+        },
+        "2": {
+          "count": 4,
+          "max": 6,
+          "min": 5
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 370,
+          "max": 6,
+          "min": 4
+        },
+        "3": {
+          "count": 267,
+          "max": 7,
+          "min": 5
+        },
+        "5": {
+          "count": 104,
+          "max": 7,
+          "min": 5
+        },
+        "4": {
+          "count": 21,
+          "max": 7,
+          "min": 5
+        },
+        "2": {
+          "count": 9,
+          "max": 6,
+          "min": 5
+        }
+      },
+      "stable_peak": 7,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 6,
+        "own_turn_end": 6,
+        "opp_mp_end": 7,
+        "opp_turn_end": 7,
+        "next_own_turn": 7
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 223,
+        "sigma_grave_revive": 131,
+        "circular_search_mathmech_st": 0,
+        "alembertian_search": 128,
+        "preserve_normal_summon": 160,
+        "heatsoul_pay_lp_draw": 34,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": []
+    },
+    "ban_alembertian": {
+      "nodes": 300,
+      "budget": [
+        "nodes"
+      ],
+      "boards": 92,
+      "terminals": 194,
+      "terminal_value_max": 8,
+      "terminal_by_rank": {
+        "1": {
+          "count": 87,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 61,
+          "max": 8,
+          "min": 5
+        },
+        "5": {
+          "count": 31,
+          "max": 8,
+          "min": 5
+        },
+        "4": {
+          "count": 10,
+          "max": 8,
+          "min": 6
+        },
+        "2": {
+          "count": 5,
+          "max": 7,
+          "min": 6
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 283,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 296,
+          "max": 8,
+          "min": 5
+        },
+        "5": {
+          "count": 103,
+          "max": 8,
+          "min": 5
+        },
+        "4": {
+          "count": 30,
+          "max": 8,
+          "min": 6
+        },
+        "2": {
+          "count": 13,
+          "max": 7,
+          "min": 6
+        }
+      },
+      "stable_peak": 8,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 7,
+        "own_turn_end": 7,
+        "opp_mp_end": 8,
+        "opp_turn_end": 8,
+        "next_own_turn": 8
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 193,
+        "sigma_grave_revive": 101,
+        "circular_search_mathmech_st": 101,
+        "alembertian_search": 0,
+        "preserve_normal_summon": 179,
+        "heatsoul_pay_lp_draw": 48,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": []
+    },
+    "ban_heatsoul": {
+      "nodes": 300,
+      "budget": [
+        "nodes"
+      ],
+      "boards": 204,
+      "terminals": 289,
+      "terminal_value_max": 7,
+      "terminal_by_rank": {
+        "1": {
+          "count": 143,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 73,
+          "max": 7,
+          "min": 5
+        },
+        "5": {
+          "count": 73,
+          "max": 7,
+          "min": 5
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 500,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 242,
+          "max": 7,
+          "min": 5
+        },
+        "5": {
+          "count": 121,
+          "max": 7,
+          "min": 5
+        }
+      },
+      "stable_peak": 7,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 7,
+        "own_turn_end": 7,
+        "opp_mp_end": 7,
+        "opp_turn_end": 7,
+        "next_own_turn": 7
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 288,
+        "sigma_grave_revive": 196,
+        "circular_search_mathmech_st": 196,
+        "alembertian_search": 0,
+        "preserve_normal_summon": 270,
+        "heatsoul_pay_lp_draw": 0,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": []
+    },
+    "ban_laplacian": {
+      "nodes": 300,
+      "budget": [
+        "nodes"
+      ],
+      "boards": 92,
+      "terminals": 194,
+      "terminal_value_max": 8,
+      "terminal_by_rank": {
+        "1": {
+          "count": 87,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 61,
+          "max": 8,
+          "min": 5
+        },
+        "5": {
+          "count": 31,
+          "max": 8,
+          "min": 5
+        },
+        "4": {
+          "count": 10,
+          "max": 8,
+          "min": 6
+        },
+        "2": {
+          "count": 5,
+          "max": 7,
+          "min": 6
+        }
+      },
+      "stable_by_rank": {
+        "1": {
+          "count": 283,
+          "max": 7,
+          "min": 4
+        },
+        "3": {
+          "count": 296,
+          "max": 8,
+          "min": 5
+        },
+        "5": {
+          "count": 103,
+          "max": 8,
+          "min": 5
+        },
+        "4": {
+          "count": 30,
+          "max": 8,
+          "min": 6
+        },
+        "2": {
+          "count": 13,
+          "max": 7,
+          "min": 6
+        }
+      },
+      "stable_peak": 8,
+      "unstable_peak": null,
+      "horizon_peak": {
+        "own_mp_end": 7,
+        "own_turn_end": 7,
+        "opp_mp_end": 8,
+        "opp_turn_end": 8,
+        "next_own_turn": 8
+      },
+      "phenomena": {
+        "circular_mill_sigma_and_self_summon": 193,
+        "sigma_grave_revive": 101,
+        "circular_search_mathmech_st": 101,
+        "alembertian_search": 0,
+        "preserve_normal_summon": 179,
+        "heatsoul_pay_lp_draw": 48,
+        "superfactorial_opponent_turn": 0,
+        "laplacian_reduce_opponent": 0,
+        "diameter_granted_negate": 0
+      },
+      "block_effects": [],
+      "blocked_actions": []
+    }
+  },
+  "shapley": {
+    "players": [
+      "circular_search",
+      "sigma_grave_ss",
+      "heatsoul_draw",
+      "superfactorial_activate"
+    ],
+    "metric": "stable_peak",
+    "budget": 300,
+    "order": "rotate",
+    "values": {
+      "": 5.0,
+      "circular_search": 5.0,
+      "sigma_grave_ss": 6.0,
+      "circular_search,sigma_grave_ss": 7.0,
+      "heatsoul_draw": 5.0,
+      "circular_search,heatsoul_draw": 5.0,
+      "heatsoul_draw,sigma_grave_ss": 6.0,
+      "circular_search,heatsoul_draw,sigma_grave_ss": 8.0,
+      "superfactorial_activate": 5.0,
+      "circular_search,superfactorial_activate": 5.0,
+      "sigma_grave_ss,superfactorial_activate": 6.0,
+      "circular_search,sigma_grave_ss,superfactorial_activate": 7.0,
+      "heatsoul_draw,superfactorial_activate": 5.0,
+      "circular_search,heatsoul_draw,superfactorial_activate": 5.0,
+      "heatsoul_draw,sigma_grave_ss,superfactorial_activate": 6.0,
+      "circular_search,heatsoul_draw,sigma_grave_ss,superfactorial_activate": 8.0
+    },
+    "shapley": {
+      "circular_search": 0.8333333333333333,
+      "sigma_grave_ss": 1.8333333333333333,
+      "heatsoul_draw": 0.3333333333333333,
+      "superfactorial_activate": 0.0
+    },
+    "pairwise": {
+      "circular_search|sigma_grave_ss": {
+        "single_a": 0.0,
+        "single_b": 1.0,
+        "joint": 2.0,
+        "interaction": 1.0
+      },
+      "circular_search|heatsoul_draw": {
+        "single_a": 0.0,
+        "single_b": 0.0,
+        "joint": 0.0,
+        "interaction": 0.0
+      },
+      "circular_search|superfactorial_activate": {
+        "single_a": 0.0,
+        "single_b": 0.0,
+        "joint": 0.0,
+        "interaction": 0.0
+      },
+      "sigma_grave_ss|heatsoul_draw": {
+        "single_a": 1.0,
+        "single_b": 0.0,
+        "joint": 1.0,
+        "interaction": 0.0
+      },
+      "sigma_grave_ss|superfactorial_activate": {
+        "single_a": 1.0,
+        "single_b": 0.0,
+        "joint": 1.0,
+        "interaction": 0.0
+      },
+      "heatsoul_draw|superfactorial_activate": {
+        "single_a": 0.0,
+        "single_b": 0.0,
+        "joint": 0.0,
+        "interaction": 0.0
+      }
+    },
+    "subsets": [
+      {
+        "enabled": [],
+        "value": 5.0
+      },
+      {
+        "enabled": [
+          "circular_search"
+        ],
+        "value": 5.0
+      },
+      {
+        "enabled": [
+          "sigma_grave_ss"
+        ],
+        "value": 6.0
+      },
+      {
+        "enabled": [
+          "heatsoul_draw"
+        ],
+        "value": 5.0
+      },
+      {
+        "enabled": [
+          "superfactorial_activate"
+        ],
+        "value": 5.0
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "sigma_grave_ss"
+        ],
+        "value": 7.0
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "heatsoul_draw"
+        ],
+        "value": 5.0
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "superfactorial_activate"
+        ],
+        "value": 5.0
+      },
+      {
+        "enabled": [
+          "heatsoul_draw",
+          "sigma_grave_ss"
+        ],
+        "value": 6.0
+      },
+      {
+        "enabled": [
+          "sigma_grave_ss",
+          "superfactorial_activate"
+        ],
+        "value": 6.0
+      },
+      {
+        "enabled": [
+          "heatsoul_draw",
+          "superfactorial_activate"
+        ],
+        "value": 5.0
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "heatsoul_draw",
+          "sigma_grave_ss"
+        ],
+        "value": 8.0
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "sigma_grave_ss",
+          "superfactorial_activate"
+        ],
+        "value": 7.0
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "heatsoul_draw",
+          "superfactorial_activate"
+        ],
+        "value": 5.0
+      },
+      {
+        "enabled": [
+          "heatsoul_draw",
+          "sigma_grave_ss",
+          "superfactorial_activate"
+        ],
+        "value": 6.0
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "heatsoul_draw",
+          "sigma_grave_ss",
+          "superfactorial_activate"
+        ],
+        "value": 8.0
+      }
+    ],
+    "details": [
+      {
+        "enabled": [],
+        "value": 5.0,
+        "boards": 115,
+        "terminals": 268
+      },
+      {
+        "enabled": [
+          "circular_search"
+        ],
+        "value": 5.0,
+        "boards": 115,
+        "terminals": 268
+      },
+      {
+        "enabled": [
+          "sigma_grave_ss"
+        ],
+        "value": 6.0,
+        "boards": 105,
+        "terminals": 249
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "sigma_grave_ss"
+        ],
+        "value": 7.0,
+        "boards": 79,
+        "terminals": 204
+      },
+      {
+        "enabled": [
+          "heatsoul_draw"
+        ],
+        "value": 5.0,
+        "boards": 115,
+        "terminals": 268
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "heatsoul_draw"
+        ],
+        "value": 5.0,
+        "boards": 115,
+        "terminals": 268
+      },
+      {
+        "enabled": [
+          "heatsoul_draw",
+          "sigma_grave_ss"
+        ],
+        "value": 6.0,
+        "boards": 98,
+        "terminals": 244
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "heatsoul_draw",
+          "sigma_grave_ss"
+        ],
+        "value": 8.0,
+        "boards": 92,
+        "terminals": 194
+      },
+      {
+        "enabled": [
+          "superfactorial_activate"
+        ],
+        "value": 5.0,
+        "boards": 115,
+        "terminals": 268
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "superfactorial_activate"
+        ],
+        "value": 5.0,
+        "boards": 115,
+        "terminals": 268
+      },
+      {
+        "enabled": [
+          "sigma_grave_ss",
+          "superfactorial_activate"
+        ],
+        "value": 6.0,
+        "boards": 98,
+        "terminals": 244
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "sigma_grave_ss",
+          "superfactorial_activate"
+        ],
+        "value": 7.0,
+        "boards": 79,
+        "terminals": 204
+      },
+      {
+        "enabled": [
+          "heatsoul_draw",
+          "superfactorial_activate"
+        ],
+        "value": 5.0,
+        "boards": 115,
+        "terminals": 268
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "heatsoul_draw",
+          "superfactorial_activate"
+        ],
+        "value": 5.0,
+        "boards": 115,
+        "terminals": 268
+      },
+      {
+        "enabled": [
+          "heatsoul_draw",
+          "sigma_grave_ss",
+          "superfactorial_activate"
+        ],
+        "value": 6.0,
+        "boards": 98,
+        "terminals": 244
+      },
+      {
+        "enabled": [
+          "circular_search",
+          "heatsoul_draw",
+          "sigma_grave_ss",
+          "superfactorial_activate"
+        ],
+        "value": 8.0,
+        "boards": 92,
+        "terminals": 194
+      }
+    ]
+  }
+}

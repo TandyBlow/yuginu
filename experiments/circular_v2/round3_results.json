@@ -1,0 +1,6501 @@
+{
+  "experiment": "circular_v2_round3_card_advantage_counterfactual",
+  "branch": "experiment/circular-v2-solver",
+  "elapsed_sec": 232.73,
+  "accounting": {
+    "pot_of_greed": {
+      "initial_ca": 1,
+      "target_ca": 2,
+      "target_step": 6,
+      "final_ca": 2,
+      "steps": 8
+    },
+    "harpies_destroy_two": {
+      "initial_ca": -1,
+      "target_ca": 0,
+      "target_step": 8,
+      "final_ca": 0,
+      "steps": 10
+    },
+    "cyber_dragon_from_hand": {
+      "initial_ca": 0,
+      "target_ca": 0,
+      "target_step": 7,
+      "final_ca": 0,
+      "steps": 9
+    },
+    "call_of_the_haunted_from_grave": {
+      "initial_ca": 1,
+      "target_ca": 2,
+      "target_step": 9,
+      "final_ca": 2,
+      "steps": 11
+    },
+    "stratos_search": {
+      "initial_ca": 1,
+      "target_ca": 2,
+      "target_step": 11,
+      "final_ca": 2,
+      "steps": 13
+    },
+    "emergency_teleport": {
+      "initial_ca": 1,
+      "target_ca": 1,
+      "target_step": 11,
+      "final_ca": 0,
+      "steps": 17
+    },
+    "xyz_two_to_one": {
+      "initial_ca": 2,
+      "target_ca": 1,
+      "target_step": 8,
+      "final_ca": 1,
+      "steps": 10
+    },
+    "xyz_three_to_one": {
+      "initial_ca": 3,
+      "target_ca": 1,
+      "target_step": 8,
+      "final_ca": 1,
+      "steps": 10
+    },
+    "tour_guide_deck_ss": {
+      "initial_ca": 1,
+      "target_ca": 2,
+      "target_step": 12,
+      "final_ca": 2,
+      "steps": 14
+    },
+    "card_trooper_mill": {
+      "initial_ca": 1,
+      "target_ca": 1,
+      "target_step": 6,
+      "final_ca": 1,
+      "steps": 8
+    },
+    "scapegoat_tokens": {
+      "initial_ca": 1,
+      "target_ca": 4,
+      "target_step": 12,
+      "final_ca": 4,
+      "steps": 14
+    },
+    "mind_control_steal": {
+      "initial_ca": 0,
+      "target_ca": 1,
+      "target_step": 8,
+      "final_ca": -1,
+      "steps": 15
+    }
+  },
+  "interference": {
+    "cases": {
+      "pot_vs_number38_no_negate": {
+        "initial_ca": 0,
+        "target_ca": -1,
+        "target_ca_detail": {
+          "self_hand": 0,
+          "self_mzone": 1,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 1,
+          "opp_hand": 2,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": -1
+        },
+        "final_ca": -1,
+        "target_step": 8,
+        "steps": 9,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "baronne_vs_stratos_no_negate": {
+        "initial_ca": 0,
+        "target_ca": -1,
+        "target_ca_detail": {
+          "self_hand": 0,
+          "self_mzone": 1,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 1,
+          "opp_hand": 1,
+          "opp_mzone": 1,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 1,
+          "value": -1
+        },
+        "final_ca": -1,
+        "target_step": 13,
+        "steps": 14,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "baronne_vs_ash_no_negate": {
+        "initial_ca": 1,
+        "target_ca": 1,
+        "target_ca_detail": {
+          "self_hand": 0,
+          "self_mzone": 1,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 1,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 1
+        },
+        "final_ca": 1,
+        "target_step": 7,
+        "steps": 8,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "solemn_warning_vs_cyber_no_negate": {
+        "initial_ca": 1,
+        "target_ca": 1,
+        "target_ca_detail": {
+          "self_hand": 0,
+          "self_mzone": 1,
+          "self_szone": 1,
+          "self_fzone": 0,
+          "self_field": 2,
+          "opp_hand": 0,
+          "opp_mzone": 1,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 1,
+          "value": 1
+        },
+        "final_ca": 1,
+        "target_step": 9,
+        "steps": 10,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "diameter_granted_negate_no_negate": {
+        "initial_ca": 2,
+        "target_ca": 1,
+        "target_ca_detail": {
+          "self_hand": 0,
+          "self_mzone": 1,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 1,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 1
+        },
+        "final_ca": 1,
+        "target_step": 15,
+        "steps": 16,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "pot_vs_number38_negate": {
+        "initial_ca": 0,
+        "target_ca": 1,
+        "target_ca_detail": {
+          "self_hand": 0,
+          "self_mzone": 1,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 1,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 1
+        },
+        "final_ca": 1,
+        "target_step": 9,
+        "steps": 10,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "baronne_vs_stratos_negate": {
+        "initial_ca": 0,
+        "target_ca": 1,
+        "target_ca_detail": {
+          "self_hand": 0,
+          "self_mzone": 1,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 1,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 1
+        },
+        "final_ca": 1,
+        "target_step": 13,
+        "steps": 14,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "baronne_vs_ash_negate": {
+        "initial_ca": 1,
+        "target_ca": 3,
+        "target_ca_detail": {
+          "self_hand": 2,
+          "self_mzone": 1,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 1,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 3
+        },
+        "final_ca": 3,
+        "target_step": 8,
+        "steps": 9,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "solemn_warning_vs_cyber_negate": {
+        "initial_ca": 1,
+        "target_ca": 1,
+        "target_ca_detail": {
+          "self_hand": 0,
+          "self_mzone": 1,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 1,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 1
+        },
+        "final_ca": 1,
+        "target_step": 11,
+        "steps": 12,
+        "target_lp": [
+          6000,
+          8000
+        ],
+        "lp": [
+          6000,
+          8000
+        ]
+      },
+      "diameter_granted_negate_negate": {
+        "initial_ca": 2,
+        "target_ca": 3,
+        "target_ca_detail": {
+          "self_hand": 2,
+          "self_mzone": 1,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 1,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 3
+        },
+        "final_ca": 3,
+        "target_step": 16,
+        "steps": 17,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "raigeki_vs_sangan_no_play": {
+        "initial_ca": 0,
+        "target_ca": 0,
+        "target_ca_detail": {
+          "self_hand": 1,
+          "self_mzone": 0,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 0,
+          "opp_hand": 0,
+          "opp_mzone": 1,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 1,
+          "value": 0
+        },
+        "final_ca": 0,
+        "target_step": 1,
+        "steps": 2,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "raigeki_vs_sangan_play": {
+        "initial_ca": 0,
+        "target_ca": -1,
+        "target_ca_detail": {
+          "self_hand": 0,
+          "self_mzone": 0,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 0,
+          "opp_hand": 1,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": -1
+        },
+        "final_ca": -1,
+        "target_step": 9,
+        "steps": 10,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "three_negates_joint": {
+        "0": {
+          "initial_ca": 0,
+          "target_ca": -3,
+          "target_ca_detail": {
+            "self_hand": 0,
+            "self_mzone": 0,
+            "self_szone": 3,
+            "self_fzone": 0,
+            "self_field": 3,
+            "opp_hand": 6,
+            "opp_mzone": 0,
+            "opp_szone": 0,
+            "opp_fzone": 0,
+            "opp_field": 0,
+            "value": -3
+          },
+          "final_ca": -3,
+          "target_step": 20,
+          "steps": 21,
+          "target_lp": [
+            8000,
+            8000
+          ],
+          "lp": [
+            8000,
+            8000
+          ],
+          "pots_activated": 3,
+          "negates_used": 0
+        },
+        "1": {
+          "initial_ca": 0,
+          "target_ca": -2,
+          "target_ca_detail": {
+            "self_hand": 0,
+            "self_mzone": 0,
+            "self_szone": 2,
+            "self_fzone": 0,
+            "self_field": 2,
+            "opp_hand": 4,
+            "opp_mzone": 0,
+            "opp_szone": 0,
+            "opp_fzone": 0,
+            "opp_field": 0,
+            "value": -2
+          },
+          "final_ca": -2,
+          "target_step": 21,
+          "steps": 22,
+          "target_lp": [
+            4000,
+            8000
+          ],
+          "lp": [
+            4000,
+            8000
+          ],
+          "pots_activated": 3,
+          "negates_used": 1
+        },
+        "2": {
+          "initial_ca": 0,
+          "target_ca": -1,
+          "target_ca_detail": {
+            "self_hand": 0,
+            "self_mzone": 0,
+            "self_szone": 1,
+            "self_fzone": 0,
+            "self_field": 1,
+            "opp_hand": 2,
+            "opp_mzone": 0,
+            "opp_szone": 0,
+            "opp_fzone": 0,
+            "opp_field": 0,
+            "value": -1
+          },
+          "final_ca": -1,
+          "target_step": 22,
+          "steps": 23,
+          "target_lp": [
+            2000,
+            8000
+          ],
+          "lp": [
+            2000,
+            8000
+          ],
+          "pots_activated": 3,
+          "negates_used": 2
+        },
+        "3": {
+          "initial_ca": 0,
+          "target_ca": 0,
+          "target_ca_detail": {
+            "self_hand": 0,
+            "self_mzone": 0,
+            "self_szone": 0,
+            "self_fzone": 0,
+            "self_field": 0,
+            "opp_hand": 0,
+            "opp_mzone": 0,
+            "opp_szone": 0,
+            "opp_fzone": 0,
+            "opp_field": 0,
+            "value": 0
+          },
+          "final_ca": 0,
+          "target_step": 23,
+          "steps": 24,
+          "target_lp": [
+            1000,
+            8000
+          ],
+          "lp": [
+            1000,
+            8000
+          ],
+          "pots_activated": 3,
+          "negates_used": 3
+        }
+      }
+    },
+    "differences": {
+      "pot_number38": 2,
+      "baronne_stratos": 2,
+      "baronne_ash": 2,
+      "solemn_cyber": 0,
+      "raigeki_sangan": -1,
+      "diameter_granted_negate": 2
+    },
+    "note": "Fixed opponent action sequences; no probabilities or weights."
+  },
+  "math_model": {
+    "effects": {
+      "draw2": {
+        "activation_visible_delta": 1,
+        "resolution_visible_delta": -2,
+        "no_negate_delta": -1,
+        "negate_no_cost_delta": 1,
+        "single_step_negate_marginal_no_cost": 2,
+        "single_step_negate_marginal_cost1": 1,
+        "spawn": []
+      },
+      "summon": {
+        "activation_visible_delta": 1,
+        "resolution_visible_delta": -1,
+        "no_negate_delta": 0,
+        "negate_no_cost_delta": 1,
+        "single_step_negate_marginal_no_cost": 1,
+        "single_step_negate_marginal_cost1": 0,
+        "spawn": []
+      },
+      "destroy2": {
+        "activation_visible_delta": 1,
+        "resolution_visible_delta": -2,
+        "no_negate_delta": -1,
+        "negate_no_cost_delta": 1,
+        "single_step_negate_marginal_no_cost": 2,
+        "single_step_negate_marginal_cost1": 1,
+        "spawn": []
+      },
+      "combo2": {
+        "activation_visible_delta": 1,
+        "resolution_visible_delta": -2,
+        "no_negate_delta": -1,
+        "negate_no_cost_delta": 1,
+        "single_step_negate_marginal_no_cost": 2,
+        "single_step_negate_marginal_cost1": 1,
+        "spawn": [
+          "draw2",
+          "draw2"
+        ]
+      },
+      "combo1": {
+        "activation_visible_delta": 1,
+        "resolution_visible_delta": -1,
+        "no_negate_delta": 0,
+        "negate_no_cost_delta": 1,
+        "single_step_negate_marginal_no_cost": 1,
+        "single_step_negate_marginal_cost1": 0,
+        "spawn": [
+          "draw2"
+        ]
+      }
+    },
+    "joint_tables": {
+      "three_independent_negates_no_cost": {
+        "0": -6,
+        "1": -4,
+        "2": -2,
+        "3": 0
+      },
+      "three_independent_negates_field_cost": {
+        "0": -3,
+        "1": -2,
+        "2": -1,
+        "3": 0
+      },
+      "combo2_replan": {
+        "0": -4,
+        "1": -1,
+        "2": -1,
+        "3": -1
+      },
+      "combo2_plus_draw2_replan": {
+        "0": -6,
+        "1": -3,
+        "2": -2
+      },
+      "three_negates_both_choose_with_own_draw": {
+        "0": -4,
+        "1": -2,
+        "2": -1,
+        "3": -1
+      }
+    }
+  },
+  "flaws": {
+    "laplacian_send": {
+      "initial_ca": {
+        "self_hand": 0,
+        "self_mzone": 3,
+        "self_szone": 0,
+        "self_fzone": 0,
+        "self_field": 3,
+        "opp_hand": 2,
+        "opp_mzone": 1,
+        "opp_szone": 1,
+        "opp_fzone": 0,
+        "opp_field": 2,
+        "value": -1
+      },
+      "final_ca": {
+        "self_hand": 0,
+        "self_mzone": 1,
+        "self_szone": 0,
+        "self_fzone": 0,
+        "self_field": 1,
+        "opp_hand": 1,
+        "opp_mzone": 0,
+        "opp_szone": 0,
+        "opp_fzone": 0,
+        "opp_field": 0,
+        "value": 0
+      },
+      "delta": 1,
+      "opponent_hand_lost": 1,
+      "opponent_field_lost": 2,
+      "self_field_lost": 2,
+      "steps": 19
+    },
+    "five_dead_vs_interrupt": {
+      "dead": {
+        "initial_ca": 4,
+        "target_ca": 3,
+        "target_ca_detail": {
+          "self_hand": 0,
+          "self_mzone": 5,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 5,
+          "opp_hand": 2,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 3
+        },
+        "final_ca": 3,
+        "target_step": 8,
+        "steps": 9,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      },
+      "interrupt": {
+        "initial_ca": 4,
+        "target_ca": 5,
+        "target_ca_detail": {
+          "self_hand": 0,
+          "self_mzone": 5,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 5,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 5
+        },
+        "final_ca": 5,
+        "target_step": 9,
+        "steps": 10,
+        "target_lp": [
+          8000,
+          8000
+        ],
+        "lp": [
+          8000,
+          8000
+        ]
+      }
+    },
+    "battle_win_low_ca": {
+      "initial_ca": 3,
+      "opp_lp_initial": 8000,
+      "opp_lp_final": -1000,
+      "damage": 9000,
+      "attack_prompts": 4,
+      "steps": 52
+    },
+    "bricks_hand": {
+      "initial_ca": 5,
+      "final_ca": 5,
+      "opp_lp_final": 8000,
+      "steps": 2
+    },
+    "bricks_vs_circular": {
+      "bricks": {
+        "initial_ca": 5,
+        "nodes": 1,
+        "boards": 3,
+        "terminals": 3,
+        "stable_peak": 5,
+        "terminal_value_max": 5,
+        "top_terminations": {
+          "voluntary_stop": 2,
+          "turn_limit": 1
+        }
+      },
+      "circular": {
+        "initial_ca": 5,
+        "nodes": 150,
+        "boards": 41,
+        "terminals": 202,
+        "stable_peak": 7,
+        "terminal_value_max": 7,
+        "top_terminations": {
+          "voluntary_stop": 145,
+          "turn_limit": 52,
+          "blocked": 5
+        }
+      }
+    },
+    "heatsoul_lp_draw": {
+      "initial_ca": 1,
+      "final_ca": 2,
+      "lp_initial": 3500,
+      "lp_final": 2500,
+      "steps": 9
+    },
+    "heatsoul_lp_low": {
+      "initial_ca": 1,
+      "final_ca": 2,
+      "lp_initial": 1500,
+      "lp_final": 500,
+      "steps": 10
+    },
+    "restriction_irrelevant": {
+      "card": "Mathmech Sigma (27182739)",
+      "engine_condition": "c27182739.splimit: not RACE_CYBERSE and LOCATION_EXTRA",
+      "nine_card_extra": "all Cyberse (DAL/SPLASH/HEAT/RIBO/LAP)",
+      "consequence": "zero blocked actions in this extra deck; C(s) excludes restrictions"
+    }
+  },
+  "main_experiment": {
+    "budget": 1200,
+    "per_order_budget": 600,
+    "orders": [
+      "default",
+      "rotate"
+    ],
+    "per_order": [
+      {
+        "order": "default",
+        "budget": 600,
+        "nodes": 600,
+        "boards": 41,
+        "terminals": 869,
+        "value_max": 7,
+        "budget_hit": [
+          "nodes"
+        ]
+      },
+      {
+        "order": "rotate",
+        "budget": 600,
+        "nodes": 600,
+        "boards": 100,
+        "terminals": 347,
+        "value_max": 8,
+        "budget_hit": [
+          "nodes"
+        ]
+      }
+    ],
+    "nodes": 1200,
+    "distinct_boards": 139,
+    "terminal_count": 1213,
+    "distinct_terminal_ca_vectors": 9,
+    "terminal_value_max": 8,
+    "terminal_by_rank": {
+      "1": {
+        "count": 130,
+        "max": 7,
+        "min": 4
+      },
+      "3": {
+        "count": 741,
+        "max": 8,
+        "min": 5
+      },
+      "5": {
+        "count": 294,
+        "max": 8,
+        "min": 5
+      },
+      "4": {
+        "count": 32,
+        "max": 8,
+        "min": 6
+      },
+      "2": {
+        "count": 16,
+        "max": 7,
+        "min": 6
+      }
+    },
+    "stable_by_rank": {
+      "1": {
+        "count": 468,
+        "max": 7,
+        "min": 4
+      },
+      "3": {
+        "count": 2176,
+        "max": 8,
+        "min": 5
+      },
+      "5": {
+        "count": 473,
+        "max": 8,
+        "min": 5
+      },
+      "4": {
+        "count": 93,
+        "max": 8,
+        "min": 6
+      },
+      "2": {
+        "count": 42,
+        "max": 7,
+        "min": 6
+      }
+    },
+    "stable_peak": 8,
+    "initial_ca": {
+      "self_hand": 5,
+      "self_mzone": 0,
+      "self_szone": 0,
+      "self_fzone": 0,
+      "self_field": 0,
+      "opp_hand": 0,
+      "opp_mzone": 0,
+      "opp_szone": 0,
+      "opp_fzone": 0,
+      "opp_field": 0,
+      "value": 5
+    },
+    "horizons": {
+      "own_mp_end": {
+        "V_T": 7,
+        "P_T": 2,
+        "discovered_lower_bound": true,
+        "search_exhausted": false
+      },
+      "own_turn_end": {
+        "V_T": 7,
+        "P_T": 2,
+        "discovered_lower_bound": true,
+        "search_exhausted": false
+      },
+      "opp_mp_end": {
+        "V_T": 8,
+        "P_T": 3,
+        "discovered_lower_bound": true,
+        "search_exhausted": false
+      },
+      "opp_turn_end": {
+        "V_T": 8,
+        "P_T": 3,
+        "discovered_lower_bound": true,
+        "search_exhausted": false
+      },
+      "next_own_turn": {
+        "V_T": 8,
+        "P_T": 3,
+        "discovered_lower_bound": true,
+        "search_exhausted": false
+      }
+    },
+    "phenomena": {
+      "circular_mill_sigma_and_self_summon": {
+        "count": 1212,
+        "examples": [
+          {
+            "state_hash": "097c2825af5deec8e645491b56d79957",
+            "depth": 4,
+            "prefix_len": 6,
+            "value": 5,
+            "turn": 1
+          },
+          {
+            "state_hash": "b5d4188180e74f42624ea34c63a25491",
+            "depth": 4,
+            "prefix_len": 6,
+            "value": 5,
+            "turn": 1
+          },
+          {
+            "state_hash": "cb2c6ccab21f6f784f19fbdef29049f9",
+            "depth": 4,
+            "prefix_len": 6,
+            "value": 5,
+            "turn": 1
+          }
+        ]
+      },
+      "sigma_grave_revive": {
+        "count": 1120,
+        "examples": [
+          {
+            "state_hash": "5cfbd845ae0bbe1cb182088315d18367",
+            "depth": 8,
+            "prefix_len": 17,
+            "value": 7,
+            "turn": 1
+          },
+          {
+            "state_hash": "1d6a612779cbca9d7e3401ff71194760",
+            "depth": 8,
+            "prefix_len": 17,
+            "value": 7,
+            "turn": 1
+          },
+          {
+            "state_hash": "9b66f7fde4d60e627066a0d1044672ec",
+            "depth": 8,
+            "prefix_len": 19,
+            "value": 7,
+            "turn": 1
+          }
+        ]
+      },
+      "circular_search_mathmech_st": {
+        "count": 1120,
+        "examples": [
+          {
+            "state_hash": "5cfbd845ae0bbe1cb182088315d18367",
+            "depth": 8,
+            "prefix_len": 17,
+            "value": 7,
+            "turn": 1
+          },
+          {
+            "state_hash": "1d6a612779cbca9d7e3401ff71194760",
+            "depth": 8,
+            "prefix_len": 17,
+            "value": 7,
+            "turn": 1
+          },
+          {
+            "state_hash": "9b66f7fde4d60e627066a0d1044672ec",
+            "depth": 8,
+            "prefix_len": 19,
+            "value": 7,
+            "turn": 1
+          }
+        ]
+      },
+      "alembertian_search": {
+        "count": 863,
+        "examples": [
+          {
+            "state_hash": "954b45798dc910c8bf79972d99af5b20",
+            "depth": 13,
+            "prefix_len": 30,
+            "value": 7,
+            "turn": 1
+          },
+          {
+            "state_hash": "7aa1674b0023d80f3f12dec24c12d316",
+            "depth": 13,
+            "prefix_len": 32,
+            "value": 7,
+            "turn": 1
+          },
+          {
+            "state_hash": "5a11960d977f0b24893d2d7edfc40456",
+            "depth": 17,
+            "prefix_len": 39,
+            "value": 6,
+            "turn": 1
+          }
+        ]
+      },
+      "preserve_normal_summon": {
+        "count": 1191,
+        "examples": [
+          {
+            "state_hash": "097c2825af5deec8e645491b56d79957",
+            "depth": 4,
+            "prefix_len": 6,
+            "value": 5,
+            "turn": 1
+          },
+          {
+            "state_hash": "b5d4188180e74f42624ea34c63a25491",
+            "depth": 4,
+            "prefix_len": 6,
+            "value": 5,
+            "turn": 1
+          },
+          {
+            "state_hash": "cb2c6ccab21f6f784f19fbdef29049f9",
+            "depth": 4,
+            "prefix_len": 6,
+            "value": 5,
+            "turn": 1
+          }
+        ]
+      },
+      "heatsoul_pay_lp_draw": {
+        "count": 136,
+        "examples": [
+          {
+            "state_hash": "186190edbbde886089b672b52213f71a",
+            "depth": 26,
+            "prefix_len": 56,
+            "value": 7,
+            "turn": 1
+          },
+          {
+            "state_hash": "d915876d279ecf961934ecf86436c3e2",
+            "depth": 26,
+            "prefix_len": 56,
+            "value": 7,
+            "turn": 1
+          },
+          {
+            "state_hash": "ed97d9a8aa90f6a5c06d88fd620dbb6d",
+            "depth": 26,
+            "prefix_len": 56,
+            "value": 7,
+            "turn": 1
+          }
+        ]
+      },
+      "superfactorial_opponent_turn": {
+        "count": 854,
+        "examples": [
+          {
+            "state_hash": "56653859568e34355384aefacb53863c",
+            "depth": 33,
+            "prefix_len": 72,
+            "value": 5,
+            "turn": 2
+          },
+          {
+            "state_hash": "ee5b0c38dc8209a12dc8f6ba91ed4838",
+            "depth": 33,
+            "prefix_len": 72,
+            "value": 5,
+            "turn": 2
+          },
+          {
+            "state_hash": "8923b2290801dabb20585190af51d555",
+            "depth": 33,
+            "prefix_len": 72,
+            "value": 5,
+            "turn": 2
+          }
+        ]
+      },
+      "laplacian_reduce_opponent": {
+        "count": 0,
+        "examples": []
+      },
+      "diameter_granted_negate": {
+        "count": 0,
+        "examples": []
+      }
+    },
+    "phenomena_note": "The main goal-less scenario has no opponent hand/field cards, so Laplacian send and Diameter-granted negate cannot trigger; real-engine supplemental cases cover both.",
+    "unstable_probe": {
+      "nodes": 200,
+      "stable_peak": 7,
+      "unstable_peak": 9,
+      "unstable_count": 186
+    }
+  },
+  "representatives": {
+    "full_endboard": {
+      "prefix_len": 70,
+      "trace": {
+        "initial_ca": {
+          "self_hand": 5,
+          "self_mzone": 0,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 0,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 5
+        },
+        "final_ca": {
+          "self_hand": 6,
+          "self_mzone": 1,
+          "self_szone": 1,
+          "self_fzone": 0,
+          "self_field": 2,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 8
+        },
+        "final_prompt": "SELECT_CHAIN",
+        "rows": [
+          {
+            "step": 0,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "activate:c36521307:2:0:d584340912",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 1,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c27182739@p0:1:0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 2,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 3,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 4,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 5,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 6,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 7,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 8,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "activate:c27182739:16:0:d0",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 9,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 10,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 11,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/4",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 12,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 13,
+            "prompt": "SELECT_EFFECTYN",
+            "choice": "yes:c36521307",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 14,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 15,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 16,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c87804365@p0:1:0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 17,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 18,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 19,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "spsummon:c85692042:64:0",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 20,
+            "prompt": "SELECT_CARD",
+            "choice": "cancel",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 21,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "spsummon:c24842059:64:3",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 22,
+            "prompt": "SELECT_UNSELECT_CARD",
+            "choice": "unselect_pick:c36521307@p0:4:0:i0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 23,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/5",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 24,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 25,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 26,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 27,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 28,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "sset:c87804365:2:4",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 29,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/8/0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 30,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 31,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 32,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "spsummon:c59859086:64:1",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 33,
+            "prompt": "SELECT_UNSELECT_CARD",
+            "choice": "unselect_pick:c27182739@p0:4:4:i0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 34,
+            "prompt": "SELECT_UNSELECT_CARD",
+            "choice": "unselect_pick:c24842059@p0:4:5:i0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 35,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/6",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 0,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 36,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 0,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 37,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 0,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 38,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 39,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 40,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "activate:c59859086:4:6:d957745376",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 41,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c36521307@p0:16:0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 42,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 43,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 44,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/3",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 45,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 46,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 47,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "spsummon:c61245672:64:1",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 48,
+            "prompt": "SELECT_UNSELECT_CARD",
+            "choice": "cancel",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 49,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "spsummon:c61245672:64:1",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 50,
+            "prompt": "SELECT_UNSELECT_CARD",
+            "choice": "unselect_pick:c36521307@p0:4:3:i0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 51,
+            "prompt": "SELECT_UNSELECT_CARD",
+            "choice": "unselect_pick:c59859086@p0:4:6:i0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 3,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 52,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/6",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 0,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 53,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 0,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 54,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 0,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 55,
+            "prompt": "SELECT_CHAIN",
+            "choice": "chain:0:c61245672:d979930752:4:6",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 56,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 57,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 58,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 59,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 60,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "to_ep",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 61,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 62,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 63,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 64,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "to_ep",
+            "stable": true,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 65,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 66,
+            "prompt": "SELECT_CHAIN",
+            "choice": "chain:0:c61245672:d979930752:4:6",
+            "stable": true,
+            "rank": 4,
+            "rank_name": "opp_end",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 67,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 4,
+            "rank_name": "opp_end",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 68,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 4,
+            "rank_name": "opp_end",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 69,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 4,
+            "rank_name": "opp_end",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 8
+            },
+            "delta_value": 3
+          },
+          {
+            "step": 70,
+            "prompt": "SELECT_CHAIN",
+            "choice": null,
+            "stable": true,
+            "rank": 4,
+            "rank_name": "opp_end",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 8
+            },
+            "delta_value": 3
+          }
+        ],
+        "peak": {
+          "stable_max": 8,
+          "unstable_max": 7,
+          "stable_steps": 39,
+          "unstable_steps": 32
+        }
+      },
+      "differential": {
+        "equal": true,
+        "steps_compared": 71,
+        "first_diff": null,
+        "digest_lua": "408034c843f29c1c7b386e3d85588f50a7e49f11aeb3d6a1da94bc4dd9d70687",
+        "digest_v2": "408034c843f29c1c7b386e3d85588f50a7e49f11aeb3d6a1da94bc4dd9d70687",
+        "lua_fallbacks": [],
+        "v2_fallbacks": []
+      },
+      "rollout": {
+        "checkpoints": {
+          "opp_end": {
+            "step": 1,
+            "prompt": "SELECT_CHAIN",
+            "player": 0,
+            "stable": true,
+            "chain_active": [],
+            "turn": 3,
+            "player_turn": 0,
+            "phase": 1,
+            "turn_started": true,
+            "rank": 5,
+            "rank_name": "next_own_turn",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 8
+            },
+            "delta": {
+              "self_hand": 1,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 3,
+              "initial_value": 5,
+              "final_value": 8
+            },
+            "to_ep": false
+          },
+          "next_own_turn": {
+            "step": 1,
+            "prompt": "SELECT_CHAIN",
+            "player": 0,
+            "stable": true,
+            "chain_active": [],
+            "turn": 3,
+            "player_turn": 0,
+            "phase": 1,
+            "turn_started": true,
+            "rank": 5,
+            "rank_name": "next_own_turn",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 8
+            },
+            "delta": {
+              "self_hand": 1,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 3,
+              "initial_value": 5,
+              "final_value": 8
+            },
+            "to_ep": false
+          }
+        },
+        "stable_peak": 8,
+        "final_ca": {
+          "self_hand": 6,
+          "self_mzone": 1,
+          "self_szone": 1,
+          "self_fzone": 0,
+          "self_field": 2,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 8
+        },
+        "final_prompt": "SELECT_CHAIN",
+        "steps": 7
+      },
+      "potentials": [
+        {
+          "config": {
+            "max_turn": 3,
+            "budget": 200,
+            "order": "rotate"
+          },
+          "start_ca": 8,
+          "horizons": {
+            "own_mp_end": {
+              "V_T": null,
+              "P_T": null,
+              "discovered_lower_bound": false
+            },
+            "own_turn_end": {
+              "V_T": null,
+              "P_T": null,
+              "discovered_lower_bound": false
+            },
+            "opp_mp_end": {
+              "V_T": null,
+              "P_T": null,
+              "discovered_lower_bound": false
+            },
+            "opp_turn_end": {
+              "V_T": 8,
+              "P_T": 0,
+              "discovered_lower_bound": false
+            },
+            "next_own_turn": {
+              "V_T": 9,
+              "P_T": 1,
+              "discovered_lower_bound": false
+            }
+          },
+          "search": {
+            "nodes": 9,
+            "budget": [],
+            "stable_peak": 9,
+            "boards": 10,
+            "label": "exhausted"
+          },
+          "rollout_settled": {
+            "opp_end": 8,
+            "next_own_turn": 8
+          },
+          "rollout_final_prompt": "SELECT_CHAIN"
+        }
+      ]
+    },
+    "search_superfactorial_stop": {
+      "prefix_len": 17,
+      "trace": {
+        "initial_ca": {
+          "self_hand": 5,
+          "self_mzone": 0,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 0,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 5
+        },
+        "final_ca": {
+          "self_hand": 5,
+          "self_mzone": 2,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 2,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 7
+        },
+        "final_prompt": "SELECT_CHAIN",
+        "rows": [
+          {
+            "step": 0,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "activate:c36521307:2:0:d584340912",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 1,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c27182739@p0:1:0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 2,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 3,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 4,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 5,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 6,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 7,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 8,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "activate:c27182739:16:0:d0",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 9,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 10,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 11,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/4",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 12,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 13,
+            "prompt": "SELECT_EFFECTYN",
+            "choice": "yes:c36521307",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 14,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 15,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 16,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c87804365@p0:1:0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 17,
+            "prompt": "SELECT_CHAIN",
+            "choice": null,
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          }
+        ],
+        "peak": {
+          "stable_max": 7,
+          "unstable_max": 6,
+          "stable_steps": 5,
+          "unstable_steps": 13
+        }
+      },
+      "differential": {
+        "equal": true,
+        "steps_compared": 18,
+        "first_diff": null,
+        "digest_lua": "25af92eed49e0e813dad3b65e39e5e6bdf6e85947af0e18add1324425dcd32ec",
+        "digest_v2": "25af92eed49e0e813dad3b65e39e5e6bdf6e85947af0e18add1324425dcd32ec",
+        "lua_fallbacks": [],
+        "v2_fallbacks": []
+      },
+      "rollout": {
+        "checkpoints": {
+          "own_mp_end": {
+            "step": 2,
+            "prompt": "SELECT_IDLECMD",
+            "player": 0,
+            "stable": true,
+            "chain_active": [],
+            "turn": 1,
+            "player_turn": 0,
+            "phase": 4,
+            "turn_started": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta": {
+              "self_hand": 0,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 2,
+              "initial_value": 5,
+              "final_value": 7
+            },
+            "to_ep": true
+          },
+          "own_end": {
+            "step": 4,
+            "prompt": "SELECT_IDLECMD",
+            "player": 1,
+            "stable": true,
+            "chain_active": [],
+            "turn": 2,
+            "player_turn": 1,
+            "phase": 4,
+            "turn_started": true,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta": {
+              "self_hand": 0,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 2,
+              "initial_value": 5,
+              "final_value": 7
+            },
+            "to_ep": true
+          },
+          "opp_mp_end": {
+            "step": 4,
+            "prompt": "SELECT_IDLECMD",
+            "player": 1,
+            "stable": true,
+            "chain_active": [],
+            "turn": 2,
+            "player_turn": 1,
+            "phase": 4,
+            "turn_started": true,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta": {
+              "self_hand": 0,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 2,
+              "initial_value": 5,
+              "final_value": 7
+            },
+            "to_ep": true
+          },
+          "opp_end": {
+            "step": 6,
+            "prompt": "SELECT_IDLECMD",
+            "player": 0,
+            "stable": true,
+            "chain_active": [],
+            "turn": 3,
+            "player_turn": 0,
+            "phase": 4,
+            "turn_started": true,
+            "rank": 5,
+            "rank_name": "next_own_turn",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta": {
+              "self_hand": 0,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 2,
+              "initial_value": 5,
+              "final_value": 7
+            },
+            "to_ep": true
+          },
+          "next_own_turn": {
+            "step": 6,
+            "prompt": "SELECT_IDLECMD",
+            "player": 0,
+            "stable": true,
+            "chain_active": [],
+            "turn": 3,
+            "player_turn": 0,
+            "phase": 4,
+            "turn_started": true,
+            "rank": 5,
+            "rank_name": "next_own_turn",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta": {
+              "self_hand": 0,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 2,
+              "initial_value": 5,
+              "final_value": 7
+            },
+            "to_ep": true
+          }
+        },
+        "stable_peak": 7,
+        "final_ca": {
+          "self_hand": 5,
+          "self_mzone": 2,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 2,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 7
+        },
+        "final_prompt": "SELECT_IDLECMD",
+        "steps": 9
+      },
+      "potentials": [
+        {
+          "config": {
+            "max_turn": 2,
+            "budget": 400,
+            "order": "rotate"
+          },
+          "start_ca": 7,
+          "horizons": {
+            "own_mp_end": {
+              "V_T": 7,
+              "P_T": 0,
+              "discovered_lower_bound": true
+            },
+            "own_turn_end": {
+              "V_T": 7,
+              "P_T": 0,
+              "discovered_lower_bound": true
+            },
+            "opp_mp_end": {
+              "V_T": 8,
+              "P_T": 1,
+              "discovered_lower_bound": true
+            },
+            "opp_turn_end": {
+              "V_T": 8,
+              "P_T": 1,
+              "discovered_lower_bound": true
+            },
+            "next_own_turn": {
+              "V_T": 8,
+              "P_T": 1,
+              "discovered_lower_bound": true
+            }
+          },
+          "search": {
+            "nodes": 400,
+            "budget": [
+              "nodes"
+            ],
+            "stable_peak": 8,
+            "boards": 58,
+            "label": "discovered_lower_bound"
+          },
+          "rollout_settled": {
+            "own_mp_end": 7,
+            "own_end": 7,
+            "opp_mp_end": 7,
+            "opp_end": 7,
+            "next_own_turn": 7
+          },
+          "rollout_final_prompt": "SELECT_IDLECMD"
+        },
+        {
+          "config": {
+            "max_turn": 3,
+            "budget": 400,
+            "order": "rotate"
+          },
+          "start_ca": 7,
+          "horizons": {
+            "own_mp_end": {
+              "V_T": 7,
+              "P_T": 0,
+              "discovered_lower_bound": true
+            },
+            "own_turn_end": {
+              "V_T": 7,
+              "P_T": 0,
+              "discovered_lower_bound": true
+            },
+            "opp_mp_end": {
+              "V_T": 7,
+              "P_T": 0,
+              "discovered_lower_bound": true
+            },
+            "opp_turn_end": {
+              "V_T": 7,
+              "P_T": 0,
+              "discovered_lower_bound": true
+            },
+            "next_own_turn": {
+              "V_T": 7,
+              "P_T": 0,
+              "discovered_lower_bound": true
+            }
+          },
+          "search": {
+            "nodes": 400,
+            "budget": [
+              "nodes"
+            ],
+            "stable_peak": 7,
+            "boards": 43,
+            "label": "discovered_lower_bound"
+          },
+          "rollout_settled": {
+            "own_mp_end": 7,
+            "own_end": 7,
+            "opp_mp_end": 7,
+            "opp_end": 7,
+            "next_own_turn": 7
+          },
+          "rollout_final_prompt": "SELECT_IDLECMD"
+        }
+      ]
+    },
+    "superfactorial_opponent_turn": {
+      "prefix_len": 72,
+      "trace": {
+        "initial_ca": {
+          "self_hand": 5,
+          "self_mzone": 0,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 0,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 5
+        },
+        "final_ca": {
+          "self_hand": 4,
+          "self_mzone": 1,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 1,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 5
+        },
+        "final_prompt": "SELECT_CHAIN",
+        "rows": [
+          {
+            "step": 0,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "activate:c36521307:2:0:d584340912",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 1,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c27182739@p0:1:0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 2,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 3,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 4,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 5,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 6,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 7,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 8,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "activate:c27182739:16:0:d0",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 9,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 10,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 11,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/1",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 12,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 13,
+            "prompt": "SELECT_EFFECTYN",
+            "choice": "yes:c36521307",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 14,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 15,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 16,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c87804365@p0:1:0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 17,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 18,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 19,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "spsummon:c85692042:64:0",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 20,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c36521307@p0:4:0,c27182739@p0:4:1",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 21,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 22,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 23,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 24,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 25,
+            "prompt": "SELECT_EFFECTYN",
+            "choice": "yes:c85692042",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 26,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c36521307@p0:132:0,c27182739@p0:132:0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 27,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 28,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 29,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c17946349@p0:1:0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 30,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 31,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 32,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "activate:c85692042:4:0:d1371072675",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 33,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c85692042@p0:4:0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 7
+            },
+            "delta_value": 2
+          },
+          {
+            "step": 34,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 35,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 36,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c17946349@p0:2:0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 37,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 38,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 6,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 39,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 40,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 41,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "spsummon:c24842059:64:2",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 42,
+            "prompt": "SELECT_UNSELECT_CARD",
+            "choice": "unselect_pick:c17946349@p0:4:0:i0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 43,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/5",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 44,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 45,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 0,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 0,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 46,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 47,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 48,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "sset:c87804365:2:4",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 49,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/8/0",
+            "stable": false,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 5,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 50,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 51,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 52,
+            "prompt": "SELECT_IDLECMD",
+            "choice": "to_ep",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 53,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 1,
+            "rank_name": "own_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 54,
+            "prompt": "SELECT_CHAIN",
+            "choice": "chain:0:c87804365:d0:8:0",
+            "stable": true,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 55,
+            "prompt": "SELECT_OPTION",
+            "choice": "option:1404869841",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 56,
+            "prompt": "SELECT_UNSELECT_CARD",
+            "choice": "unselect_pick:c36521307@p0:16:0:i2",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 57,
+            "prompt": "SELECT_UNSELECT_CARD",
+            "choice": "unselect_pick:c27182739@p0:16:1:i1",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 58,
+            "prompt": "SELECT_UNSELECT_CARD",
+            "choice": "unselect_pick:c17946349@p0:16:3:i0",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 59,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 60,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 61,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/0",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 62,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 63,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/1",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 64,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 65,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/2",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 66,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta_value": 1
+          },
+          {
+            "step": 67,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c88021907@p0:64:2",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 4,
+              "self_szone": 1,
+              "self_fzone": 0,
+              "self_field": 5,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 9
+            },
+            "delta_value": 4
+          },
+          {
+            "step": 68,
+            "prompt": "SELECT_CARD",
+            "choice": "select:c36521307@p0:4:0,c27182739@p0:4:1,c17946349@p0:4:2",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 4,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 4,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 8
+            },
+            "delta_value": 3
+          },
+          {
+            "step": 69,
+            "prompt": "SELECT_PLACE",
+            "choice": "place:0/4/0",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 70,
+            "prompt": "SELECT_POSITION",
+            "choice": "position:1",
+            "stable": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 71,
+            "prompt": "SELECT_CHAIN",
+            "choice": "no_chain",
+            "stable": true,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          },
+          {
+            "step": 72,
+            "prompt": "SELECT_CHAIN",
+            "choice": null,
+            "stable": true,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 1,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 1,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 5
+            },
+            "delta_value": 0
+          }
+        ],
+        "peak": {
+          "stable_max": 7,
+          "unstable_max": 9,
+          "stable_steps": 27,
+          "unstable_steps": 46
+        }
+      },
+      "differential": {
+        "equal": true,
+        "steps_compared": 73,
+        "first_diff": null,
+        "digest_lua": "6e304fe01d8ed8b6e7ca82840d439a63d3f84ad77ca27fe63ad7f7fab64fe7c3",
+        "digest_v2": "6e304fe01d8ed8b6e7ca82840d439a63d3f84ad77ca27fe63ad7f7fab64fe7c3",
+        "lua_fallbacks": [],
+        "v2_fallbacks": []
+      },
+      "rollout": {
+        "checkpoints": {
+          "opp_mp_end": {
+            "step": 3,
+            "prompt": "SELECT_IDLECMD",
+            "player": 1,
+            "stable": true,
+            "chain_active": [],
+            "turn": 2,
+            "player_turn": 1,
+            "phase": 4,
+            "turn_started": false,
+            "rank": 3,
+            "rank_name": "opp_main",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta": {
+              "self_hand": -1,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 1,
+              "initial_value": 5,
+              "final_value": 6
+            },
+            "to_ep": true
+          },
+          "opp_end": {
+            "step": 5,
+            "prompt": "SELECT_IDLECMD",
+            "player": 0,
+            "stable": true,
+            "chain_active": [],
+            "turn": 3,
+            "player_turn": 0,
+            "phase": 4,
+            "turn_started": true,
+            "rank": 5,
+            "rank_name": "next_own_turn",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta": {
+              "self_hand": -1,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 1,
+              "initial_value": 5,
+              "final_value": 6
+            },
+            "to_ep": true
+          },
+          "next_own_turn": {
+            "step": 5,
+            "prompt": "SELECT_IDLECMD",
+            "player": 0,
+            "stable": true,
+            "chain_active": [],
+            "turn": 3,
+            "player_turn": 0,
+            "phase": 4,
+            "turn_started": true,
+            "rank": 5,
+            "rank_name": "next_own_turn",
+            "ca": {
+              "self_hand": 4,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 6
+            },
+            "delta": {
+              "self_hand": -1,
+              "self_mzone": 2,
+              "self_szone": 0,
+              "self_fzone": 0,
+              "self_field": 2,
+              "opp_hand": 0,
+              "opp_mzone": 0,
+              "opp_szone": 0,
+              "opp_fzone": 0,
+              "opp_field": 0,
+              "value": 1,
+              "initial_value": 5,
+              "final_value": 6
+            },
+            "to_ep": true
+          }
+        },
+        "stable_peak": 6,
+        "final_ca": {
+          "self_hand": 4,
+          "self_mzone": 2,
+          "self_szone": 0,
+          "self_fzone": 0,
+          "self_field": 2,
+          "opp_hand": 0,
+          "opp_mzone": 0,
+          "opp_szone": 0,
+          "opp_fzone": 0,
+          "opp_field": 0,
+          "value": 6
+        },
+        "final_prompt": "SELECT_IDLECMD",
+        "steps": 8
+      },
+      "potentials": []
+    }
+  },
+  "pareto_comparison": {
+    "boards": 73,
+    "baseline": {
+      "dimensions": 12,
+      "boards": 73,
+      "frontier_size": 66,
+      "duplicate_vector_boards": 61,
+      "unique_resource_vectors": 12,
+      "linear_rank": 9,
+      "tactic_signatures": 12,
+      "frontier_tactic_signatures": 6
+    },
+    "removals": {
+      "distinct_cards_accessed": {
+        "dimensions": 11,
+        "boards": 73,
+        "frontier_size": 66,
+        "duplicate_vector_boards": 62,
+        "unique_resource_vectors": 11,
+        "linear_rank": 8,
+        "tactic_signatures": 12,
+        "frontier_tactic_signatures": 6,
+        "frontier_added_vs_baseline": 0,
+        "frontier_removed_vs_baseline": 0
+      },
+      "field_links": {
+        "dimensions": 11,
+        "boards": 73,
+        "frontier_size": 66,
+        "duplicate_vector_boards": 61,
+        "unique_resource_vectors": 12,
+        "linear_rank": 8,
+        "tactic_signatures": 12,
+        "frontier_tactic_signatures": 6,
+        "frontier_added_vs_baseline": 0,
+        "frontier_removed_vs_baseline": 0
+      },
+      "restriction_count": {
+        "dimensions": 11,
+        "boards": 73,
+        "frontier_size": 66,
+        "duplicate_vector_boards": 62,
+        "unique_resource_vectors": 11,
+        "linear_rank": 8,
+        "tactic_signatures": 12,
+        "frontier_tactic_signatures": 6,
+        "frontier_added_vs_baseline": 1,
+        "frontier_removed_vs_baseline": 1
+      },
+      "overlay_material_count": {
+        "dimensions": 11,
+        "boards": 73,
+        "frontier_size": 66,
+        "duplicate_vector_boards": 61,
+        "unique_resource_vectors": 12,
+        "linear_rank": 8,
+        "tactic_signatures": 12,
+        "frontier_tactic_signatures": 6,
+        "frontier_added_vs_baseline": 0,
+        "frontier_removed_vs_baseline": 0
+      },
+      "normal_summon_available": {
+        "dimensions": 11,
+        "boards": 73,
+        "frontier_size": 66,
+        "duplicate_vector_boards": 61,
+        "unique_resource_vectors": 12,
+        "linear_rank": 8,
+        "tactic_signatures": 12,
+        "frontier_tactic_signatures": 6,
+        "frontier_added_vs_baseline": 0,
+        "frontier_removed_vs_baseline": 0
+      },
+      "all_five": {
+        "dimensions": 7,
+        "boards": 73,
+        "frontier_size": 5,
+        "duplicate_vector_boards": 66,
+        "unique_resource_vectors": 7,
+        "linear_rank": 4,
+        "tactic_signatures": 12,
+        "frontier_tactic_signatures": 4,
+        "frontier_added_vs_baseline": 1,
+        "frontier_removed_vs_baseline": 62
+      }
+    },
+    "visible_ca": {
+      "initial_metric": "visible_ca",
+      "distinct_values": [
+        5,
+        6,
+        7
+      ],
+      "max": 7,
+      "min": 5,
+      "boards_at_max": 2,
+      "max_boards_in_round2_frontier": 2,
+      "frontier_boards_at_max": 2
+    },
+    "repro": {
+      "budget": 1500,
+      "nodes": 1500,
+      "terminals": 2221,
+      "boards": 73,
+      "pareto_frontier": 66,
+      "budget_hit": [
+        "nodes"
+      ]
+    }
+  },
+  "performance": {
+    "matrix": {
+      "rows": [
+        {
+          "order": "default",
+          "budget": 200,
+          "nodes": 200,
+          "unique_states": 387,
+          "terminals": 295,
+          "boards": 41,
+          "distinct_terminal_ca_vectors": 6,
+          "distinct_stable_ca_vectors": 6,
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "terminal_value_max": 7,
+          "terminal_value_min": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 201,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 80,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 481,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 80,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "pruned_duplicate_states": 19,
+          "pruned_cycles": 0,
+          "pruned_symmetry_options": 1,
+          "pruned_filler_options": 40,
+          "pruned_battle_options": 0,
+          "pruned_shuffle_options": 6,
+          "elapsed_sec": 3.3229,
+          "budget_hit": [
+            "nodes"
+          ]
+        },
+        {
+          "order": "rotate",
+          "budget": 200,
+          "nodes": 200,
+          "unique_states": 216,
+          "terminals": 166,
+          "boards": 89,
+          "distinct_terminal_ca_vectors": 8,
+          "distinct_stable_ca_vectors": 8,
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "terminal_value_max": 8,
+          "terminal_value_min": 4,
+          "terminal_by_rank": {
+            "1": {
+              "count": 78,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 48,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 28,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 8,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 4,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 226,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 158,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 62,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 12,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 6,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "pruned_duplicate_states": 16,
+          "pruned_cycles": 13,
+          "pruned_symmetry_options": 3,
+          "pruned_filler_options": 344,
+          "pruned_battle_options": 0,
+          "pruned_shuffle_options": 44,
+          "elapsed_sec": 2.2758,
+          "budget_hit": [
+            "nodes"
+          ]
+        },
+        {
+          "order": "default",
+          "budget": 600,
+          "nodes": 600,
+          "unique_states": 1128,
+          "terminals": 869,
+          "boards": 41,
+          "distinct_terminal_ca_vectors": 6,
+          "distinct_stable_ca_vectors": 6,
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "terminal_value_max": 7,
+          "terminal_value_min": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 611,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 244,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 1465,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 244,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "pruned_duplicate_states": 88,
+          "pruned_cycles": 0,
+          "pruned_symmetry_options": 1,
+          "pruned_filler_options": 40,
+          "pruned_battle_options": 0,
+          "pruned_shuffle_options": 6,
+          "elapsed_sec": 11.55,
+          "budget_hit": [
+            "nodes"
+          ]
+        },
+        {
+          "order": "rotate",
+          "budget": 600,
+          "nodes": 600,
+          "unique_states": 409,
+          "terminals": 347,
+          "boards": 100,
+          "distinct_terminal_ca_vectors": 8,
+          "distinct_stable_ca_vectors": 8,
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "terminal_value_max": 8,
+          "terminal_value_min": 4,
+          "terminal_by_rank": {
+            "1": {
+              "count": 119,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 130,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 50,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 32,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 16,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 444,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 711,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 229,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 93,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 42,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "pruned_duplicate_states": 43,
+          "pruned_cycles": 25,
+          "pruned_symmetry_options": 9,
+          "pruned_filler_options": 632,
+          "pruned_battle_options": 0,
+          "pruned_shuffle_options": 80,
+          "elapsed_sec": 9.1924,
+          "budget_hit": [
+            "nodes"
+          ]
+        },
+        {
+          "order": "default",
+          "budget": 1200,
+          "nodes": 1200,
+          "unique_states": 2298,
+          "terminals": 1793,
+          "boards": 41,
+          "distinct_terminal_ca_vectors": 6,
+          "distinct_stable_ca_vectors": 6,
+          "stable_peak": 7,
+          "unstable_peak": null,
+          "terminal_value_max": 7,
+          "terminal_value_min": 5,
+          "terminal_by_rank": {
+            "1": {
+              "count": 14,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 1271,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 508,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 24,
+              "max": 7,
+              "min": 5
+            },
+            "3": {
+              "count": 3049,
+              "max": 6,
+              "min": 5
+            },
+            "5": {
+              "count": 508,
+              "max": 6,
+              "min": 6
+            }
+          },
+          "pruned_duplicate_states": 178,
+          "pruned_cycles": 0,
+          "pruned_symmetry_options": 1,
+          "pruned_filler_options": 40,
+          "pruned_battle_options": 0,
+          "pruned_shuffle_options": 6,
+          "elapsed_sec": 22.5458,
+          "budget_hit": [
+            "nodes"
+          ]
+        },
+        {
+          "order": "rotate",
+          "budget": 1200,
+          "nodes": 1200,
+          "unique_states": 723,
+          "terminals": 640,
+          "boards": 116,
+          "distinct_terminal_ca_vectors": 8,
+          "distinct_stable_ca_vectors": 8,
+          "stable_peak": 8,
+          "unstable_peak": null,
+          "terminal_value_max": 8,
+          "terminal_value_min": 4,
+          "terminal_by_rank": {
+            "1": {
+              "count": 185,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 264,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 84,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 71,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 36,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "stable_by_rank": {
+            "1": {
+              "count": 770,
+              "max": 7,
+              "min": 4
+            },
+            "3": {
+              "count": 1543,
+              "max": 8,
+              "min": 5
+            },
+            "5": {
+              "count": 479,
+              "max": 8,
+              "min": 5
+            },
+            "4": {
+              "count": 214,
+              "max": 8,
+              "min": 6
+            },
+            "2": {
+              "count": 96,
+              "max": 7,
+              "min": 6
+            }
+          },
+          "pruned_duplicate_states": 83,
+          "pruned_cycles": 39,
+          "pruned_symmetry_options": 20,
+          "pruned_filler_options": 1048,
+          "pruned_battle_options": 0,
+          "pruned_shuffle_options": 132,
+          "elapsed_sec": 17.7245,
+          "budget_hit": [
+            "nodes"
+          ]
+        }
+      ],
+      "budgets": [
+        200,
+        600,
+        1200
+      ],
+      "orders": [
+        "default",
+        "rotate"
+      ],
+      "workers": 4,
+      "wall_sec": 25.366,
+      "worker_elapsed_sum": 66.611
+    },
+    "strategies": {
+      "iterative_deepening": {
+        "iterations": [
+          {
+            "max_depth": 6,
+            "cap": 100,
+            "nodes": 100,
+            "budget": [
+              "depth",
+              "nodes"
+            ],
+            "boards": 41,
+            "stable_peak": 5,
+            "terminal_count": 69
+          },
+          {
+            "max_depth": 12,
+            "cap": 100,
+            "nodes": 100,
+            "budget": [
+              "nodes"
+            ],
+            "boards": 33,
+            "stable_peak": 5,
+            "terminal_count": 84
+          },
+          {
+            "max_depth": 24,
+            "cap": 100,
+            "nodes": 100,
+            "budget": [
+              "nodes"
+            ],
+            "boards": 33,
+            "stable_peak": 5,
+            "terminal_count": 84
+          },
+          {
+            "max_depth": 48,
+            "cap": 100,
+            "nodes": 100,
+            "budget": [
+              "nodes"
+            ],
+            "boards": 33,
+            "stable_peak": 5,
+            "terminal_count": 84
+          },
+          {
+            "max_depth": 96,
+            "cap": 100,
+            "nodes": 100,
+            "budget": [
+              "nodes"
+            ],
+            "boards": 33,
+            "stable_peak": 5,
+            "terminal_count": 84
+          },
+          {
+            "max_depth": 200,
+            "cap": 100,
+            "nodes": 100,
+            "budget": [
+              "nodes"
+            ],
+            "boards": 33,
+            "stable_peak": 5,
+            "terminal_count": 84
+          }
+        ],
+        "terminals_union": 489,
+        "stable_peak": 5
+      },
+      "multistart": {
+        "branches": [
+          {
+            "branch": 0,
+            "prefix_len": 1,
+            "order": "default",
+            "nodes": 200,
+            "boards": 40,
+            "stable_peak": 7,
+            "budget": [
+              "nodes"
+            ]
+          },
+          {
+            "branch": 1,
+            "prefix_len": 1,
+            "order": "rotate",
+            "nodes": 62,
+            "boards": 23,
+            "stable_peak": 5,
+            "budget": []
+          },
+          {
+            "branch": 2,
+            "prefix_len": 1,
+            "order": "label",
+            "nodes": 6,
+            "boards": 15,
+            "stable_peak": 5,
+            "budget": []
+          }
+        ],
+        "terminals_union": 379,
+        "stable_peak": 7
+      },
+      "novelty": {
+        "order": "novelty",
+        "budget": 600,
+        "nodes": 600,
+        "unique_states": 1126,
+        "terminals": 867,
+        "boards": 41,
+        "distinct_terminal_ca_vectors": 6,
+        "distinct_stable_ca_vectors": 6,
+        "stable_peak": 7,
+        "unstable_peak": null,
+        "terminal_value_max": 7,
+        "terminal_value_min": 5,
+        "terminal_by_rank": {
+          "1": {
+            "count": 15,
+            "max": 7,
+            "min": 5
+          },
+          "3": {
+            "count": 609,
+            "max": 6,
+            "min": 5
+          },
+          "5": {
+            "count": 243,
+            "max": 6,
+            "min": 6
+          }
+        },
+        "stable_by_rank": {
+          "1": {
+            "count": 25,
+            "max": 7,
+            "min": 5
+          },
+          "3": {
+            "count": 1459,
+            "max": 6,
+            "min": 5
+          },
+          "5": {
+            "count": 243,
+            "max": 6,
+            "min": 6
+          }
+        },
+        "pruned_duplicate_states": 88,
+        "pruned_cycles": 0,
+        "pruned_symmetry_options": 1,
+        "pruned_filler_options": 48,
+        "pruned_battle_options": 0,
+        "pruned_shuffle_options": 7,
+        "elapsed_sec": 10.3957,
+        "budget_hit": [
+          "nodes"
+        ]
+      },
+      "repeat_default": {
+        "runs": [
+          {
+            "order": "default",
+            "budget": 300,
+            "nodes": 300,
+            "unique_states": 568,
+            "terminals": 435,
+            "boards": 41,
+            "distinct_terminal_ca_vectors": 6,
+            "distinct_stable_ca_vectors": 6,
+            "stable_peak": 7,
+            "unstable_peak": null,
+            "terminal_value_max": 7,
+            "terminal_value_min": 5,
+            "terminal_by_rank": {
+              "1": {
+                "count": 14,
+                "max": 7,
+                "min": 5
+              },
+              "3": {
+                "count": 301,
+                "max": 6,
+                "min": 5
+              },
+              "5": {
+                "count": 120,
+                "max": 6,
+                "min": 6
+              }
+            },
+            "stable_by_rank": {
+              "1": {
+                "count": 24,
+                "max": 7,
+                "min": 5
+              },
+              "3": {
+                "count": 721,
+                "max": 6,
+                "min": 5
+              },
+              "5": {
+                "count": 120,
+                "max": 6,
+                "min": 6
+              }
+            },
+            "pruned_duplicate_states": 38,
+            "pruned_cycles": 0,
+            "pruned_symmetry_options": 1,
+            "pruned_filler_options": 40,
+            "pruned_battle_options": 0,
+            "pruned_shuffle_options": 6,
+            "elapsed_sec": 5.2425,
+            "budget_hit": [
+              "nodes"
+            ]
+          },
+          {
+            "order": "default",
+            "budget": 300,
+            "nodes": 300,
+            "unique_states": 568,
+            "terminals": 435,
+            "boards": 41,
+            "distinct_terminal_ca_vectors": 6,
+            "distinct_stable_ca_vectors": 6,
+            "stable_peak": 7,
+            "unstable_peak": null,
+            "terminal_value_max": 7,
+            "terminal_value_min": 5,
+            "terminal_by_rank": {
+              "1": {
+                "count": 14,
+                "max": 7,
+                "min": 5
+              },
+              "3": {
+                "count": 301,
+                "max": 6,
+                "min": 5
+              },
+              "5": {
+                "count": 120,
+                "max": 6,
+                "min": 6
+              }
+            },
+            "stable_by_rank": {
+              "1": {
+                "count": 24,
+                "max": 7,
+                "min": 5
+              },
+              "3": {
+                "count": 721,
+                "max": 6,
+                "min": 5
+              },
+              "5": {
+                "count": 120,
+                "max": 6,
+                "min": 6
+              }
+            },
+            "pruned_duplicate_states": 38,
+            "pruned_cycles": 0,
+            "pruned_symmetry_options": 1,
+            "pruned_filler_options": 40,
+            "pruned_battle_options": 0,
+            "pruned_shuffle_options": 6,
+            "elapsed_sec": 5.114,
+            "budget_hit": [
+              "nodes"
+            ]
+          }
+        ],
+        "same_metrics": true
+      },
+      "memory": {
+        "rss_before_kb": 218216,
+        "rss_after_kb": 212084,
+        "rss_peak_before_kb": 224344,
+        "rss_peak_after_kb": 231592,
+        "rss_peak_delta_kb": 7248,
+        "python_peak_kb": 9743.8,
+        "python_retained_kb": 8475.0,
+        "nodes": 60,
+        "elapsed_sec": 1.463,
+        "engine_state_save_restore_api": false,
+        "note": "ocgcore exports no save/restore/clone; each node replays a prefix or reuses one live session"
+      },
+      "v2_static": {
+        "available": true,
+        "scripts": {
+          "script/c17946349.lua": {
+            "found": true,
+            "status": "complete",
+            "bytes": 30686,
+            "has_functions": true,
+            "has_top_body": true,
+            "has_effects": true,
+            "set_count_limit_mentions": 6
+          },
+          "script/c24842059.lua": {
+            "found": true,
+            "status": "complete",
+            "bytes": 22097,
+            "has_functions": true,
+            "has_top_body": true,
+            "has_effects": true,
+            "set_count_limit_mentions": 4
+          },
+          "script/c27182739.lua": {
+            "found": true,
+            "status": "complete",
+            "bytes": 17948,
+            "has_functions": true,
+            "has_top_body": true,
+            "has_effects": true,
+            "set_count_limit_mentions": 2
+          },
+          "script/c36521307.lua": {
+            "found": true,
+            "status": "complete",
+            "bytes": 31988,
+            "has_functions": true,
+            "has_top_body": true,
+            "has_effects": true,
+            "set_count_limit_mentions": 4
+          },
+          "script/c59859086.lua": {
+            "found": true,
+            "status": "complete",
+            "bytes": 18763,
+            "has_functions": true,
+            "has_top_body": true,
+            "has_effects": true,
+            "set_count_limit_mentions": 2
+          },
+          "script/c61245672.lua": {
+            "found": true,
+            "status": "complete",
+            "bytes": 18828,
+            "has_functions": true,
+            "has_top_body": true,
+            "has_effects": true,
+            "set_count_limit_mentions": 2
+          },
+          "script/c85692042.lua": {
+            "found": true,
+            "status": "complete",
+            "bytes": 28899,
+            "has_functions": true,
+            "has_top_body": true,
+            "has_effects": true,
+            "set_count_limit_mentions": 4
+          },
+          "script/c87804365.lua": {
+            "found": true,
+            "status": "complete",
+            "bytes": 35174,
+            "has_functions": true,
+            "has_top_body": true,
+            "has_effects": true,
+            "set_count_limit_mentions": 2
+          },
+          "script/c88021907.lua": {
+            "found": true,
+            "status": "complete",
+            "bytes": 35534,
+            "has_functions": true,
+            "has_top_body": true,
+            "has_effects": true,
+            "set_count_limit_mentions": 2
+          }
+        },
+        "note": "V2 JSON keeps per-effect bodies; SetCountLimit/hard once-per-turn markers are present as static text for downstream search hints"
+      },
+      "parallel": {
+        "budget_nodes": 240,
+        "serial": {
+          "wall_sec": 3.7,
+          "nodes": 240,
+          "terms": 344
+        },
+        "parallel": {
+          "wall_sec": 3.318,
+          "nodes": 461,
+          "terms": 512,
+          "workers": 4,
+          "root_choices": 4,
+          "tasks": 26,
+          "per_worker_nodes": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            21,
+            21,
+            21,
+            21,
+            21,
+            9,
+            1,
+            9,
+            1,
+            9,
+            1,
+            9,
+            1,
+            9,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "worker_elapsed_sum": 5.8671
+        },
+        "throughput": {
+          "serial_nodes_per_sec": 64.86,
+          "parallel_nodes_per_sec": 138.93
+        }
+      }
+    },
+    "state_cache_overlap": {
+      "states_default_rotate": {
+        "a": 568,
+        "b": 248,
+        "intersection": 7,
+        "union": 809
+      },
+      "boards_default_rotate": {
+        "a": 41,
+        "b": 92,
+        "intersection": 2,
+        "union": 131
+      }
+    },
+    "small_exhaustive": {
+      "default": {
+        "nodes": 170,
+        "budget": [],
+        "boards": 203,
+        "terminals": 217,
+        "stable_peak": 2,
+        "missing_vs_first": 0,
+        "extra_vs_first": 0
+      },
+      "reverse": {
+        "nodes": 170,
+        "budget": [],
+        "boards": 203,
+        "terminals": 217,
+        "stable_peak": 2,
+        "missing_vs_first": 0,
+        "extra_vs_first": 0
+      }
+    },
+    "upper_bounds": {
+      "own_total_cards": 45,
+      "opp_total_cards": 40,
+      "no_control_change_upper_bound": 45,
+      "universal_upper_bound": 85,
+      "branch_and_bound_note": "trivial bounds far above observed CA; no state was pruned by B&B"
+    }
+  }
+}
