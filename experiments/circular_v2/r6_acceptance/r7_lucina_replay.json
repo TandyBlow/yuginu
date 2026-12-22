@@ -1,0 +1,114 @@
+{
+  "usage": "offline_replay_only",
+  "deck": "耀圣.ydk",
+  "source": "玩家口述，站位及可选项按卡文补充，待实机验证",
+  "hand_active": [
+    13597785
+  ],
+  "other_hand": "4 inert cards",
+  "opponent": "pass",
+  "steps": [
+    [
+      "special_center",
+      13597785
+    ],
+    [
+      "search",
+      13597785,
+      12375297
+    ],
+    [
+      "normal",
+      12375297
+    ],
+    [
+      "synchro",
+      42302563,
+      [
+        13597785,
+        12375297
+      ]
+    ],
+    [
+      "search",
+      12375297,
+      59581480
+    ],
+    [
+      "revive_no_level_drop",
+      42302563,
+      12375297
+    ],
+    [
+      "synchro_leave_center_free",
+      50954680,
+      [
+        42302563,
+        12375297
+      ]
+    ],
+    [
+      "special_center",
+      59581480
+    ],
+    [
+      "place_faceup",
+      59581480,
+      64491754
+    ],
+    [
+      "send_summon_center_defense",
+      64491754,
+      59581480,
+      56651978
+    ],
+    [
+      "summon_from_deck",
+      56651978,
+      85976588
+    ],
+    [
+      "place_faceup",
+      85976588,
+      24092792
+    ],
+    [
+      "send_revive",
+      24092792,
+      85976588,
+      12375297
+    ],
+    [
+      "level_plus_3_skip_optional_synchro",
+      12375297,
+      56651978
+    ],
+    [
+      "synchro_center",
+      84815190,
+      [
+        56651978,
+        12375297
+      ]
+    ],
+    [
+      "recover",
+      56651978
+    ]
+  ],
+  "expected": {
+    "field": [
+      50954680,
+      84815190
+    ],
+    "faceup_backrow": [
+      64491754,
+      24092792
+    ],
+    "hand_contains": [
+      56651978
+    ],
+    "normal_used": true
+  },
+  "notes": "鲜花居中为建议站位，单独记录。按事件对齐，允许额外提示。红阵本回合已用。另测天救龙各窗口，不预设全程规避。"
+}
