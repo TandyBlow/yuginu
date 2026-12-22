@@ -63,6 +63,8 @@ def can_use_effect(state, facts, code, e):
     if e.get("requires_emz_empty"):
         if any(int(seq) >= 5 for seq in state["field"]):
             return False
+    if e.get("lp_gate"):
+        return False
     kind = e.get("kind")
     actions = e.get("actions") or ()
     if kind == "activate":

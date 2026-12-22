@@ -1,0 +1,61 @@
+{
+ "id": "t0015_s1_5559570",
+ "size": 1,
+ "codes": [
+  5559570
+ ],
+ "goal": {
+  "field": [
+   5559570
+  ]
+ },
+ "profile": {
+  "target_codes": [
+   5559570
+  ],
+  "procedures": [
+   {
+    "code": 5559570,
+    "method": "synchro",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   }
+  ],
+  "semantics_unsupported": [],
+  "static_material_impossible": [],
+  "statically_impossible": false,
+  "supported": true
+ },
+ "plan": {
+  "solved": false,
+  "stats": {
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "label": "greedy_best_first_goal_count",
+   "expansions": 1,
+   "generated": 0,
+   "solved": false,
+   "plan_length": 0,
+   "plan_cost": 0.0,
+   "abstract_seconds": 0.00011430028825998306,
+   "stop_reason": "frontier_exhausted",
+   "heuristic_info": {
+    "name": "goal_count"
+   },
+   "initial_h": 1.0,
+   "final_h": null,
+   "best_h": 1.0,
+   "reopened_lower_g": 0,
+   "stale_skipped": 0
+  },
+  "steps": []
+ },
+ "exec": null,
+ "timings": {
+  "plan_sec": 0.000119,
+  "exec_sec": 0.0,
+  "abstract_sec": 0.000114
+ },
+ "outcome": "abstract_model_not_found"
+}

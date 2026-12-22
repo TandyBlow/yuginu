@@ -6,7 +6,7 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
-from ..card_data import FILLERS
+from ..card_data import FILLERS, NINE
 from ..native_duel import find_root
 from ..r5 import specs as r5_specs
 from ..r6.core import (ELF_CAND, ELF_ORIG, MATH_CAND, MATH_ORIG,
@@ -21,7 +21,8 @@ __all__ = [
     "MATH_CAND", "MATH_ORIG", "ensure_dir", "load_cards", "decode_level",
     "pendulum_scales", "card_name", "card_type", "is_monster",
     "is_extra_monster", "extra_monster_codes", "hand_spec", "starter_spec",
-    "natural_spec", "semantic_scope", "field_entries", "snapshot_summary",
+    "nine_spec", "natural_spec", "semantic_scope", "field_entries",
+    "snapshot_summary",
     "normalize_goal", "goal_missing", "goal_holds", "goal_fn_for",
     "artifact_path", "write_artifact", "sha256_obj", "counter_to_dict",
     "read_json", "sha256_file", "write_json", "load_r6_deck",
@@ -134,6 +135,16 @@ def starter_spec(deck_name, starter, seed=7, extra_hand=(), root=None):
     rest = max(0, 4 - len(extra_hand))
     hand = hand + list(FILLERS[:rest])
     return hand_spec(deck_name, hand, seed=seed, root=root)
+
+
+def nine_spec(starter=36521307, seed=7):
+    main = [36521307, 27182739, 17946349, 87804365] + list(FILLERS) * 3
+    extra = [85692042, 59859086, 61245672, 24842059, 88021907]
+    deck = {"main": main, "extra": extra}
+    hand = [int(starter)] + list(FILLERS[:4])
+    return r5_specs.hand_spec(deck, hand, seed=seed,
+                              forbidden=set(FILLERS),
+                              forbidden_action_only=True)
 
 
 def natural_spec(deck_name, seed, opp_deck_name=MATH_CAND, root=None):

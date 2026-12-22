@@ -1,0 +1,2880 @@
+{
+ "schema": "r8_migration_v1",
+ "route": "elf_full",
+ "goal": {
+  "field": [
+   84815190,
+   50954680
+  ],
+  "faceup_szone": [
+   24092792,
+   64491754
+  ],
+  "hand": [
+   56651978
+  ]
+ },
+ "source_deck": "耀圣_candidate.ydk",
+ "template_extract_seconds": 0.0887,
+ "template_schema": "r7_templates_v1",
+ "template_count": 42,
+ "unit_count": 15,
+ "selected_template": "C0",
+ "selected_template_entries": 47,
+ "variants": [
+  {
+   "variant": "same_starter_diff_hand",
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "hand": [
+     56651978
+    ]
+   },
+   "methods": {
+    "full_route_replay": {
+     "method": "full_route_replay",
+     "solved": false,
+     "steps_done": 9,
+     "plan_length": 15,
+     "failure": {
+      "reason": "card_selection_target_unavailable",
+      "position": 9,
+      "prompt": "SELECT_CARD",
+      "available": [
+       "select:c12375297@p0:1:0",
+       "select:c59581480@p0:1:1",
+       "select:c59581480@p0:1:2",
+       "select:c59581480@p0:1:3",
+       "select:c13597785@p0:1:4",
+       "select:c13597785@p0:1:5",
+       "select:c10266279@p0:1:6"
+      ],
+      "expected_step": {
+       "op": "special_summon",
+       "actor": 56651978,
+       "target": 85976588,
+       "zone": 1,
+       "from": "LOCATION_DECK",
+       "position": 1,
+       "effect_id": "e3",
+       "desc_idx": 1
+      }
+     },
+     "elapsed_sec": 0.0505
+    },
+    "local_template_reuse": {
+     "method": "local_template_reuse",
+     "solved": false,
+     "template_status": "failed",
+     "entries_applied": 21,
+     "entries_total": 47,
+     "failure": {
+      "reason": "expected_selection_not_found",
+      "entry": 21,
+      "prompt": "SELECT_CARD",
+      "expected": {
+       "pt": "SELECT_CARD",
+       "prefix": "select",
+       "codes": [
+        85976588
+       ],
+       "place": null
+      },
+      "available": [
+       "select:c12375297@p0:1:0",
+       "select:c59581480@p0:1:1",
+       "select:c59581480@p0:1:2",
+       "select:c59581480@p0:1:3",
+       "select:c13597785@p0:1:4",
+       "select:c13597785@p0:1:5",
+       "select:c10266279@p0:1:6"
+      ]
+     },
+     "elapsed_sec": 0.0192,
+     "snapshot": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 56651978,
+        "sequence": 2,
+        "position": 4,
+        "overlays": []
+       },
+       {
+        "code": 84815190,
+        "sequence": 0,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       56651978,
+       84815190
+      ],
+      "field_slots": {
+       "2": 56651978,
+       "0": 84815190
+      },
+      "szone": [
+       {
+        "code": 64491754,
+        "sequence": 0,
+        "position": 5,
+        "faceup": true
+       }
+      ],
+      "faceup_szone": [
+       64491754
+      ],
+      "set_szone": [],
+      "hand": [
+       2971090,
+       4035199,
+       85976588
+      ],
+      "hand_codes": [
+       2971090,
+       4035199,
+       85976588
+      ],
+      "grave": [
+       13597785,
+       4392470,
+       12375297
+      ],
+      "removed": [],
+      "extra": [
+       33158448,
+       87188910,
+       22850702,
+       50954680,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       98506199,
+       60465049,
+       42302563,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       1,
+       0
+      ],
+      "normal_used": true,
+      "deck_counts": [
+       35,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": true,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     },
+     "ev": {
+      "kind": "prompt",
+      "prompt": {
+       "type": 15,
+       "name": "SELECT_CARD",
+       "raw": "0f000001010701d5bc000001000828248d030001010828248d030001020828248d0300010308597ccf0000010408597ccf0000010508a7a69c0000010608",
+       "player": 0,
+       "cancelable": false,
+       "min": 1,
+       "max": 1,
+       "cards": [
+        {
+         "code": 12375297,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 0,
+          "position": 8
+         }
+        },
+        {
+         "code": 59581480,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 1,
+          "position": 8
+         }
+        },
+        {
+         "code": 59581480,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 2,
+          "position": 8
+         }
+        },
+        {
+         "code": 59581480,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 3,
+          "position": 8
+         }
+        },
+        {
+         "code": 13597785,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 4,
+          "position": 8
+         }
+        },
+        {
+         "code": 13597785,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 5,
+          "position": 8
+         }
+        },
+        {
+         "code": 10266279,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 6,
+          "position": 8
+         }
+        }
+       ],
+       "raw_payload_hex": "000001010701d5bc000001000828248d030001010828248d030001020828248d0300010308597ccf0000010408597ccf0000010508a7a69c0000010608"
+      },
+      "messages": [
+       {
+        "type": 72,
+        "name": "CHAIN_SOLVING",
+        "payload": "b'\\x01'",
+        "raw": "b'H\\x01'"
+       },
+       {
+        "type": 2,
+        "name": "HINT",
+        "payload": "b'\\x03\\x00\\xfd\\x01\\x00\\x00'",
+        "raw": "b'\\x02\\x03\\x00\\xfd\\x01\\x00\\x00'"
+       },
+       {
+        "type": 15,
+        "name": "SELECT_CARD",
+        "payload": "b'\\x00\\x00\\x01\\x01\\x07\\x01\\xd5\\xbc\\x00\\x00\\x01\\x00\\x08($\\x8d\\x03\\x00\\x01\\x01\\x08($\\x8d\\x03\\x00\\x01\\x02\\x08($\\x8d\\x03\\x00\\x01\\x03\\x08Y|\\xcf\\x00\\x00\\x01\\x04\\x08Y|\\xcf\\x00\\x00\\x01\\x05\\x08\\xa7\\xa6\\x9c\\x00\\x00\\x01\\x06\\x08'",
+        "raw": "b'\\x0f\\x00\\x00\\x01\\x01\\x07\\x01\\xd5\\xbc\\x00\\x00\\x01\\x00\\x08($\\x8d\\x03\\x00\\x01\\x01\\x08($\\x8d\\x03\\x00\\x01\\x02\\x08($\\x8d\\x03\\x00\\x01\\x03\\x08Y|\\xcf\\x00\\x00\\x01\\x04\\x08Y|\\xcf\\x00\\x00\\x01\\x05\\x08\\xa7\\xa6\\x9c\\x00\\x00\\x01\\x06\\x08'"
+       }
+      ]
+     }
+    },
+    "template_plus_replan": {
+     "method": "template_plus_replan",
+     "solved": false,
+     "template_phase": {
+      "method": "local_template_reuse",
+      "solved": false,
+      "template_status": "failed",
+      "entries_applied": 21,
+      "entries_total": 47,
+      "failure": {
+       "reason": "expected_selection_not_found",
+       "entry": 21,
+       "prompt": "SELECT_CARD",
+       "expected": {
+        "pt": "SELECT_CARD",
+        "prefix": "select",
+        "codes": [
+         85976588
+        ],
+        "place": null
+       },
+       "available": [
+        "select:c12375297@p0:1:0",
+        "select:c59581480@p0:1:1",
+        "select:c59581480@p0:1:2",
+        "select:c59581480@p0:1:3",
+        "select:c13597785@p0:1:4",
+        "select:c13597785@p0:1:5",
+        "select:c10266279@p0:1:6"
+       ]
+      },
+      "elapsed_sec": 0.0189,
+      "snapshot": {
+       "turn_player": 0,
+       "turn_count": 1,
+       "phase": 4,
+       "field": [
+        {
+         "code": 56651978,
+         "sequence": 2,
+         "position": 4,
+         "overlays": []
+        },
+        {
+         "code": 84815190,
+         "sequence": 0,
+         "position": 1,
+         "overlays": []
+        }
+       ],
+       "field_codes": [
+        56651978,
+        84815190
+       ],
+       "field_slots": {
+        "2": 56651978,
+        "0": 84815190
+       },
+       "szone": [
+        {
+         "code": 64491754,
+         "sequence": 0,
+         "position": 5,
+         "faceup": true
+        }
+       ],
+       "faceup_szone": [
+        64491754
+       ],
+       "set_szone": [],
+       "hand": [
+        2971090,
+        4035199,
+        85976588
+       ],
+       "hand_codes": [
+        2971090,
+        4035199,
+        85976588
+       ],
+       "grave": [
+        13597785,
+        4392470,
+        12375297
+       ],
+       "removed": [],
+       "extra": [
+        33158448,
+        87188910,
+        22850702,
+        50954680,
+        5559570,
+        5914858,
+        93125329,
+        37675907,
+        79606837,
+        98506199,
+        60465049,
+        42302563,
+        78693036,
+        73580471
+       ],
+       "extra_codes": [],
+       "overlays": [],
+       "normal_activity": [
+        1,
+        0
+       ],
+       "normal_used": true,
+       "deck_counts": [
+        35,
+        0
+       ],
+       "locks": {
+        "0": {
+         "cannot_ss": true,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       }
+      },
+      "ev": {
+       "kind": "prompt",
+       "prompt": {
+        "type": 15,
+        "name": "SELECT_CARD",
+        "raw": "0f000001010701d5bc000001000828248d030001010828248d030001020828248d0300010308597ccf0000010408597ccf0000010508a7a69c0000010608",
+        "player": 0,
+        "cancelable": false,
+        "min": 1,
+        "max": 1,
+        "cards": [
+         {
+          "code": 12375297,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 0,
+           "position": 8
+          }
+         },
+         {
+          "code": 59581480,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 1,
+           "position": 8
+          }
+         },
+         {
+          "code": 59581480,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 2,
+           "position": 8
+          }
+         },
+         {
+          "code": 59581480,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 3,
+           "position": 8
+          }
+         },
+         {
+          "code": 13597785,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 4,
+           "position": 8
+          }
+         },
+         {
+          "code": 13597785,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 5,
+           "position": 8
+          }
+         },
+         {
+          "code": 10266279,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 6,
+           "position": 8
+          }
+         }
+        ],
+        "raw_payload_hex": "000001010701d5bc000001000828248d030001010828248d030001020828248d0300010308597ccf0000010408597ccf0000010508a7a69c0000010608"
+       },
+       "messages": [
+        {
+         "type": 72,
+         "name": "CHAIN_SOLVING",
+         "payload": "b'\\x01'",
+         "raw": "b'H\\x01'"
+        },
+        {
+         "type": 2,
+         "name": "HINT",
+         "payload": "b'\\x03\\x00\\xfd\\x01\\x00\\x00'",
+         "raw": "b'\\x02\\x03\\x00\\xfd\\x01\\x00\\x00'"
+        },
+        {
+         "type": 15,
+         "name": "SELECT_CARD",
+         "payload": "b'\\x00\\x00\\x01\\x01\\x07\\x01\\xd5\\xbc\\x00\\x00\\x01\\x00\\x08($\\x8d\\x03\\x00\\x01\\x01\\x08($\\x8d\\x03\\x00\\x01\\x02\\x08($\\x8d\\x03\\x00\\x01\\x03\\x08Y|\\xcf\\x00\\x00\\x01\\x04\\x08Y|\\xcf\\x00\\x00\\x01\\x05\\x08\\xa7\\xa6\\x9c\\x00\\x00\\x01\\x06\\x08'",
+         "raw": "b'\\x0f\\x00\\x00\\x01\\x01\\x07\\x01\\xd5\\xbc\\x00\\x00\\x01\\x00\\x08($\\x8d\\x03\\x00\\x01\\x01\\x08($\\x8d\\x03\\x00\\x01\\x02\\x08($\\x8d\\x03\\x00\\x01\\x03\\x08Y|\\xcf\\x00\\x00\\x01\\x04\\x08Y|\\xcf\\x00\\x00\\x01\\x05\\x08\\xa7\\xa6\\x9c\\x00\\x00\\x01\\x06\\x08'"
+        }
+       ]
+      }
+     },
+     "replan": {
+      "solved": true,
+      "plan_length": 8,
+      "prompts": 0,
+      "failure": {
+       "reason": "card_selection_without_pending_step",
+       "position": 0,
+       "prompt": "SELECT_CARD",
+       "expected_step": null
+      },
+      "steps_done": 0
+     },
+     "elapsed_sec": 0.076
+    },
+    "full_research": {
+     "method": "full_research",
+     "plan_solved": true,
+     "solved": true,
+     "steps_done": 17,
+     "plan_length": 17,
+     "failure": null,
+     "elapsed_sec": 0.2293
+    }
+   },
+   "template": "C0"
+  },
+  {
+   "variant": "deck_12375297_copies_2_to_0",
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "hand": [
+     56651978
+    ]
+   },
+   "methods": {
+    "full_route_replay": {
+     "method": "full_route_replay",
+     "solved": false,
+     "steps_done": 2,
+     "plan_length": 15,
+     "failure": {
+      "reason": "card_selection_target_unavailable",
+      "position": 2,
+      "prompt": "SELECT_CARD",
+      "available": [
+       "select:c85976588@p0:1:0",
+       "select:c59581480@p0:1:1",
+       "select:c59581480@p0:1:2",
+       "select:c59581480@p0:1:3",
+       "select:c56651978@p0:1:4",
+       "select:c56651978@p0:1:5",
+       "select:c56651978@p0:1:6",
+       "select:c10266279@p0:1:7"
+      ],
+      "expected_step": {
+       "op": "search",
+       "actor": 13597785,
+       "target": 12375297,
+       "effect_id": "e2",
+       "desc_idx": 0
+      }
+     },
+     "elapsed_sec": 0.0223
+    },
+    "local_template_reuse": {
+     "method": "local_template_reuse",
+     "solved": false,
+     "template_status": "failed",
+     "entries_applied": 3,
+     "entries_total": 47,
+     "failure": {
+      "reason": "expected_selection_not_found",
+      "entry": 3,
+      "prompt": "SELECT_CARD",
+      "expected": {
+       "pt": "SELECT_CARD",
+       "prefix": "select",
+       "codes": [
+        12375297
+       ],
+       "place": null
+      },
+      "available": [
+       "select:c85976588@p0:1:0",
+       "select:c59581480@p0:1:1",
+       "select:c59581480@p0:1:2",
+       "select:c59581480@p0:1:3",
+       "select:c56651978@p0:1:4",
+       "select:c56651978@p0:1:5",
+       "select:c56651978@p0:1:6",
+       "select:c10266279@p0:1:7"
+      ]
+     },
+     "elapsed_sec": 0.0153,
+     "snapshot": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 13597785,
+        "sequence": 2,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       13597785
+      ],
+      "field_slots": {
+       "2": 13597785
+      },
+      "szone": [],
+      "faceup_szone": [],
+      "set_szone": [],
+      "hand": [
+       2971090,
+       4035199,
+       4179849,
+       4392470
+      ],
+      "hand_codes": [
+       2971090,
+       4035199,
+       4179849,
+       4392470
+      ],
+      "grave": [],
+      "removed": [],
+      "extra": [
+       33158448,
+       84815190,
+       87188910,
+       22850702,
+       50954680,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       98506199,
+       60465049,
+       42302563,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       0,
+       0
+      ],
+      "normal_used": false,
+      "deck_counts": [
+       37,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     },
+     "ev": {
+      "kind": "prompt",
+      "prompt": {
+       "type": 15,
+       "name": "SELECT_CARD",
+       "raw": "0f00000101080ce61f050001000828248d030001010828248d030001020828248d0300010308ca70600300010408ca70600300010508ca70600300010608a7a69c0000010708",
+       "player": 0,
+       "cancelable": false,
+       "min": 1,
+       "max": 1,
+       "cards": [
+        {
+         "code": 85976588,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 0,
+          "position": 8
+         }
+        },
+        {
+         "code": 59581480,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 1,
+          "position": 8
+         }
+        },
+        {
+         "code": 59581480,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 2,
+          "position": 8
+         }
+        },
+        {
+         "code": 59581480,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 3,
+          "position": 8
+         }
+        },
+        {
+         "code": 56651978,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 4,
+          "position": 8
+         }
+        },
+        {
+         "code": 56651978,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 5,
+          "position": 8
+         }
+        },
+        {
+         "code": 56651978,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 6,
+          "position": 8
+         }
+        },
+        {
+         "code": 10266279,
+         "info": {
+          "player": 0,
+          "location": 1,
+          "sequence": 7,
+          "position": 8
+         }
+        }
+       ],
+       "raw_payload_hex": "00000101080ce61f050001000828248d030001010828248d030001020828248d0300010308ca70600300010408ca70600300010508ca70600300010608a7a69c0000010708"
+      },
+      "messages": [
+       {
+        "type": 72,
+        "name": "CHAIN_SOLVING",
+        "payload": "b'\\x01'",
+        "raw": "b'H\\x01'"
+       },
+       {
+        "type": 2,
+        "name": "HINT",
+        "payload": "b'\\x03\\x00\\xfa\\x01\\x00\\x00'",
+        "raw": "b'\\x02\\x03\\x00\\xfa\\x01\\x00\\x00'"
+       },
+       {
+        "type": 15,
+        "name": "SELECT_CARD",
+        "payload": "b'\\x00\\x00\\x01\\x01\\x08\\x0c\\xe6\\x1f\\x05\\x00\\x01\\x00\\x08($\\x8d\\x03\\x00\\x01\\x01\\x08($\\x8d\\x03\\x00\\x01\\x02\\x08($\\x8d\\x03\\x00\\x01\\x03\\x08\\xcap`\\x03\\x00\\x01\\x04\\x08\\xcap`\\x03\\x00\\x01\\x05\\x08\\xcap`\\x03\\x00\\x01\\x06\\x08\\xa7\\xa6\\x9c\\x00\\x00\\x01\\x07\\x08'",
+        "raw": "b'\\x0f\\x00\\x00\\x01\\x01\\x08\\x0c\\xe6\\x1f\\x05\\x00\\x01\\x00\\x08($\\x8d\\x03\\x00\\x01\\x01\\x08($\\x8d\\x03\\x00\\x01\\x02\\x08($\\x8d\\x03\\x00\\x01\\x03\\x08\\xcap`\\x03\\x00\\x01\\x04\\x08\\xcap`\\x03\\x00\\x01\\x05\\x08\\xcap`\\x03\\x00\\x01\\x06\\x08\\xa7\\xa6\\x9c\\x00\\x00\\x01\\x07\\x08'"
+       }
+      ]
+     }
+    },
+    "template_plus_replan": {
+     "method": "template_plus_replan",
+     "solved": false,
+     "template_phase": {
+      "method": "local_template_reuse",
+      "solved": false,
+      "template_status": "failed",
+      "entries_applied": 3,
+      "entries_total": 47,
+      "failure": {
+       "reason": "expected_selection_not_found",
+       "entry": 3,
+       "prompt": "SELECT_CARD",
+       "expected": {
+        "pt": "SELECT_CARD",
+        "prefix": "select",
+        "codes": [
+         12375297
+        ],
+        "place": null
+       },
+       "available": [
+        "select:c85976588@p0:1:0",
+        "select:c59581480@p0:1:1",
+        "select:c59581480@p0:1:2",
+        "select:c59581480@p0:1:3",
+        "select:c56651978@p0:1:4",
+        "select:c56651978@p0:1:5",
+        "select:c56651978@p0:1:6",
+        "select:c10266279@p0:1:7"
+       ]
+      },
+      "elapsed_sec": 0.0149,
+      "snapshot": {
+       "turn_player": 0,
+       "turn_count": 1,
+       "phase": 4,
+       "field": [
+        {
+         "code": 13597785,
+         "sequence": 2,
+         "position": 1,
+         "overlays": []
+        }
+       ],
+       "field_codes": [
+        13597785
+       ],
+       "field_slots": {
+        "2": 13597785
+       },
+       "szone": [],
+       "faceup_szone": [],
+       "set_szone": [],
+       "hand": [
+        2971090,
+        4035199,
+        4179849,
+        4392470
+       ],
+       "hand_codes": [
+        2971090,
+        4035199,
+        4179849,
+        4392470
+       ],
+       "grave": [],
+       "removed": [],
+       "extra": [
+        33158448,
+        84815190,
+        87188910,
+        22850702,
+        50954680,
+        5559570,
+        5914858,
+        93125329,
+        37675907,
+        79606837,
+        98506199,
+        60465049,
+        42302563,
+        78693036,
+        73580471
+       ],
+       "extra_codes": [],
+       "overlays": [],
+       "normal_activity": [
+        0,
+        0
+       ],
+       "normal_used": false,
+       "deck_counts": [
+        37,
+        0
+       ],
+       "locks": {
+        "0": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       }
+      },
+      "ev": {
+       "kind": "prompt",
+       "prompt": {
+        "type": 15,
+        "name": "SELECT_CARD",
+        "raw": "0f00000101080ce61f050001000828248d030001010828248d030001020828248d0300010308ca70600300010408ca70600300010508ca70600300010608a7a69c0000010708",
+        "player": 0,
+        "cancelable": false,
+        "min": 1,
+        "max": 1,
+        "cards": [
+         {
+          "code": 85976588,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 0,
+           "position": 8
+          }
+         },
+         {
+          "code": 59581480,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 1,
+           "position": 8
+          }
+         },
+         {
+          "code": 59581480,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 2,
+           "position": 8
+          }
+         },
+         {
+          "code": 59581480,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 3,
+           "position": 8
+          }
+         },
+         {
+          "code": 56651978,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 4,
+           "position": 8
+          }
+         },
+         {
+          "code": 56651978,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 5,
+           "position": 8
+          }
+         },
+         {
+          "code": 56651978,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 6,
+           "position": 8
+          }
+         },
+         {
+          "code": 10266279,
+          "info": {
+           "player": 0,
+           "location": 1,
+           "sequence": 7,
+           "position": 8
+          }
+         }
+        ],
+        "raw_payload_hex": "00000101080ce61f050001000828248d030001010828248d030001020828248d0300010308ca70600300010408ca70600300010508ca70600300010608a7a69c0000010708"
+       },
+       "messages": [
+        {
+         "type": 72,
+         "name": "CHAIN_SOLVING",
+         "payload": "b'\\x01'",
+         "raw": "b'H\\x01'"
+        },
+        {
+         "type": 2,
+         "name": "HINT",
+         "payload": "b'\\x03\\x00\\xfa\\x01\\x00\\x00'",
+         "raw": "b'\\x02\\x03\\x00\\xfa\\x01\\x00\\x00'"
+        },
+        {
+         "type": 15,
+         "name": "SELECT_CARD",
+         "payload": "b'\\x00\\x00\\x01\\x01\\x08\\x0c\\xe6\\x1f\\x05\\x00\\x01\\x00\\x08($\\x8d\\x03\\x00\\x01\\x01\\x08($\\x8d\\x03\\x00\\x01\\x02\\x08($\\x8d\\x03\\x00\\x01\\x03\\x08\\xcap`\\x03\\x00\\x01\\x04\\x08\\xcap`\\x03\\x00\\x01\\x05\\x08\\xcap`\\x03\\x00\\x01\\x06\\x08\\xa7\\xa6\\x9c\\x00\\x00\\x01\\x07\\x08'",
+         "raw": "b'\\x0f\\x00\\x00\\x01\\x01\\x08\\x0c\\xe6\\x1f\\x05\\x00\\x01\\x00\\x08($\\x8d\\x03\\x00\\x01\\x01\\x08($\\x8d\\x03\\x00\\x01\\x02\\x08($\\x8d\\x03\\x00\\x01\\x03\\x08\\xcap`\\x03\\x00\\x01\\x04\\x08\\xcap`\\x03\\x00\\x01\\x05\\x08\\xcap`\\x03\\x00\\x01\\x06\\x08\\xa7\\xa6\\x9c\\x00\\x00\\x01\\x07\\x08'"
+        }
+       ]
+      }
+     },
+     "replan": {
+      "solved": false,
+      "stats": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "label": "greedy_best_first_goal_count",
+       "expansions": 189,
+       "generated": 203,
+       "solved": false,
+       "plan_length": 0,
+       "plan_cost": 0.0,
+       "abstract_seconds": 0.04234409984201193,
+       "stop_reason": "frontier_exhausted",
+       "heuristic_info": {
+        "name": "goal_count"
+       },
+       "initial_h": 5.0,
+       "final_h": null,
+       "best_h": 4.0,
+       "reopened_lower_g": 0,
+       "stale_skipped": 0
+      }
+     },
+     "elapsed_sec": 0.0578
+    },
+    "full_research": {
+     "method": "full_research",
+     "solved": false,
+     "plan_solved": false,
+     "stats": {
+      "algorithm": "greedy",
+      "heuristic": "goal_count",
+      "label": "greedy_best_first_goal_count",
+      "expansions": 190,
+      "generated": 204,
+      "solved": false,
+      "plan_length": 0,
+      "plan_cost": 0.0,
+      "abstract_seconds": 0.04060379974544048,
+      "stop_reason": "frontier_exhausted",
+      "heuristic_info": {
+       "name": "goal_count"
+      },
+      "initial_h": 5.0,
+      "final_h": null,
+      "best_h": 4.0,
+      "reopened_lower_g": 0,
+      "stale_skipped": 0
+     },
+     "elapsed_sec": 0.0411
+    }
+   },
+   "template": "C0"
+  },
+  {
+   "variant": "deck_12375297_copies_2_to_1",
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "hand": [
+     56651978
+    ]
+   },
+   "methods": {
+    "full_route_replay": {
+     "method": "full_route_replay",
+     "solved": true,
+     "steps_done": 15,
+     "plan_length": 15,
+     "failure": null,
+     "elapsed_sec": 0.0776
+    },
+    "local_template_reuse": {
+     "method": "local_template_reuse",
+     "solved": false,
+     "template_status": "ok",
+     "entries_applied": 47,
+     "entries_total": 47,
+     "failure": null,
+     "elapsed_sec": 0.0232,
+     "snapshot": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 85976588,
+        "sequence": 1,
+        "position": 1,
+        "overlays": []
+       },
+       {
+        "code": 84815190,
+        "sequence": 0,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       84815190,
+       85976588
+      ],
+      "field_slots": {
+       "1": 85976588,
+       "0": 84815190
+      },
+      "szone": [
+       {
+        "code": 64491754,
+        "sequence": 0,
+        "position": 5,
+        "faceup": true
+       },
+       {
+        "code": 24092792,
+        "sequence": 1,
+        "position": 5,
+        "faceup": true
+       }
+      ],
+      "faceup_szone": [
+       24092792,
+       64491754
+      ],
+      "set_szone": [],
+      "hand": [
+       2971090,
+       4179849,
+       56651978
+      ],
+      "hand_codes": [
+       2971090,
+       4179849,
+       56651978
+      ],
+      "grave": [
+       13597785,
+       4035199,
+       4392470,
+       12375297,
+       42302563
+      ],
+      "removed": [],
+      "extra": [
+       33158448,
+       87188910,
+       22850702,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       98506199,
+       60465049,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       1,
+       0
+      ],
+      "normal_used": true,
+      "deck_counts": [
+       33,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": true,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     },
+     "ev": {
+      "kind": "prompt",
+      "prompt": {
+       "type": 16,
+       "name": "SELECT_CHAIN",
+       "raw": "100000000000000000000000",
+       "player": 0,
+       "count": 0,
+       "spe_count": 0,
+       "forced": false,
+       "chains": [],
+       "raw_payload_hex": "0000000000000000000000"
+      },
+      "messages": [
+       {
+        "type": 50,
+        "name": "MOVE",
+        "payload": "b'\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'",
+        "raw": "b'2\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'"
+       },
+       {
+        "type": 62,
+        "name": "SPSUMMONING",
+        "payload": "b'\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'",
+        "raw": "b'>\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'"
+       },
+       {
+        "type": 16,
+        "name": "SELECT_CHAIN",
+        "payload": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "raw": "b'\\x10\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+       }
+      ]
+     }
+    },
+    "template_plus_replan": {
+     "method": "template_plus_replan",
+     "solved": false,
+     "template_phase": {
+      "method": "local_template_reuse",
+      "solved": false,
+      "template_status": "ok",
+      "entries_applied": 47,
+      "entries_total": 47,
+      "failure": null,
+      "elapsed_sec": 0.0257,
+      "snapshot": {
+       "turn_player": 0,
+       "turn_count": 1,
+       "phase": 4,
+       "field": [
+        {
+         "code": 85976588,
+         "sequence": 1,
+         "position": 1,
+         "overlays": []
+        },
+        {
+         "code": 84815190,
+         "sequence": 0,
+         "position": 1,
+         "overlays": []
+        }
+       ],
+       "field_codes": [
+        84815190,
+        85976588
+       ],
+       "field_slots": {
+        "1": 85976588,
+        "0": 84815190
+       },
+       "szone": [
+        {
+         "code": 64491754,
+         "sequence": 0,
+         "position": 5,
+         "faceup": true
+        },
+        {
+         "code": 24092792,
+         "sequence": 1,
+         "position": 5,
+         "faceup": true
+        }
+       ],
+       "faceup_szone": [
+        24092792,
+        64491754
+       ],
+       "set_szone": [],
+       "hand": [
+        2971090,
+        4179849,
+        56651978
+       ],
+       "hand_codes": [
+        2971090,
+        4179849,
+        56651978
+       ],
+       "grave": [
+        13597785,
+        4035199,
+        4392470,
+        12375297,
+        42302563
+       ],
+       "removed": [],
+       "extra": [
+        33158448,
+        87188910,
+        22850702,
+        5559570,
+        5914858,
+        93125329,
+        37675907,
+        79606837,
+        98506199,
+        60465049,
+        78693036,
+        73580471
+       ],
+       "extra_codes": [],
+       "overlays": [],
+       "normal_activity": [
+        1,
+        0
+       ],
+       "normal_used": true,
+       "deck_counts": [
+        33,
+        0
+       ],
+       "locks": {
+        "0": {
+         "cannot_ss": true,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       }
+      },
+      "ev": {
+       "kind": "prompt",
+       "prompt": {
+        "type": 16,
+        "name": "SELECT_CHAIN",
+        "raw": "100000000000000000000000",
+        "player": 0,
+        "count": 0,
+        "spe_count": 0,
+        "forced": false,
+        "chains": [],
+        "raw_payload_hex": "0000000000000000000000"
+       },
+       "messages": [
+        {
+         "type": 50,
+         "name": "MOVE",
+         "payload": "b'\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'",
+         "raw": "b'2\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'"
+        },
+        {
+         "type": 62,
+         "name": "SPSUMMONING",
+         "payload": "b'\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'",
+         "raw": "b'>\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'"
+        },
+        {
+         "type": 16,
+         "name": "SELECT_CHAIN",
+         "payload": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+         "raw": "b'\\x10\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+        }
+       ]
+      }
+     },
+     "replan": {
+      "solved": false,
+      "stats": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "label": "greedy_best_first_goal_count",
+       "expansions": 800,
+       "generated": 6087,
+       "solved": false,
+       "plan_length": 0,
+       "plan_cost": 0.0,
+       "abstract_seconds": 0.7774538998492062,
+       "stop_reason": "expansion_limit",
+       "heuristic_info": {
+        "name": "goal_count"
+       },
+       "initial_h": 3.0,
+       "final_h": null,
+       "best_h": 3.0,
+       "reopened_lower_g": 0,
+       "stale_skipped": 0
+      }
+     },
+     "elapsed_sec": 0.8165
+    },
+    "full_research": {
+     "method": "full_research",
+     "plan_solved": true,
+     "solved": true,
+     "steps_done": 15,
+     "plan_length": 15,
+     "failure": null,
+     "elapsed_sec": 0.1862
+    }
+   },
+   "template": "C0"
+  },
+  {
+   "variant": "reversed_deck_order",
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "hand": [
+     56651978
+    ]
+   },
+   "methods": {
+    "full_route_replay": {
+     "method": "full_route_replay",
+     "solved": true,
+     "steps_done": 15,
+     "plan_length": 15,
+     "failure": null,
+     "elapsed_sec": 0.0795
+    },
+    "local_template_reuse": {
+     "method": "local_template_reuse",
+     "solved": false,
+     "template_status": "ok",
+     "entries_applied": 47,
+     "entries_total": 47,
+     "failure": null,
+     "elapsed_sec": 0.0269,
+     "snapshot": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 85976588,
+        "sequence": 1,
+        "position": 1,
+        "overlays": []
+       },
+       {
+        "code": 84815190,
+        "sequence": 0,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       84815190,
+       85976588
+      ],
+      "field_slots": {
+       "1": 85976588,
+       "0": 84815190
+      },
+      "szone": [
+       {
+        "code": 24092792,
+        "sequence": 1,
+        "position": 5,
+        "faceup": true
+       },
+       {
+        "code": 64491754,
+        "sequence": 0,
+        "position": 5,
+        "faceup": true
+       }
+      ],
+      "faceup_szone": [
+       24092792,
+       64491754
+      ],
+      "set_szone": [],
+      "hand": [
+       4179849,
+       4392470,
+       56651978
+      ],
+      "hand_codes": [
+       4179849,
+       4392470,
+       56651978
+      ],
+      "grave": [
+       13597785,
+       2971090,
+       4035199,
+       12375297,
+       42302563
+      ],
+      "removed": [],
+      "extra": [
+       33158448,
+       87188910,
+       22850702,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       98506199,
+       60465049,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       1,
+       0
+      ],
+      "normal_used": true,
+      "deck_counts": [
+       34,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": true,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     },
+     "ev": {
+      "kind": "prompt",
+      "prompt": {
+       "type": 16,
+       "name": "SELECT_CHAIN",
+       "raw": "100000000000000000000000",
+       "player": 0,
+       "count": 0,
+       "spe_count": 0,
+       "forced": false,
+       "chains": [],
+       "raw_payload_hex": "0000000000000000000000"
+      },
+      "messages": [
+       {
+        "type": 50,
+        "name": "MOVE",
+        "payload": "b'\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'",
+        "raw": "b'2\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'"
+       },
+       {
+        "type": 62,
+        "name": "SPSUMMONING",
+        "payload": "b'\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'",
+        "raw": "b'>\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'"
+       },
+       {
+        "type": 16,
+        "name": "SELECT_CHAIN",
+        "payload": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "raw": "b'\\x10\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+       }
+      ]
+     }
+    },
+    "template_plus_replan": {
+     "method": "template_plus_replan",
+     "solved": false,
+     "template_phase": {
+      "method": "local_template_reuse",
+      "solved": false,
+      "template_status": "ok",
+      "entries_applied": 47,
+      "entries_total": 47,
+      "failure": null,
+      "elapsed_sec": 0.0242,
+      "snapshot": {
+       "turn_player": 0,
+       "turn_count": 1,
+       "phase": 4,
+       "field": [
+        {
+         "code": 85976588,
+         "sequence": 1,
+         "position": 1,
+         "overlays": []
+        },
+        {
+         "code": 84815190,
+         "sequence": 0,
+         "position": 1,
+         "overlays": []
+        }
+       ],
+       "field_codes": [
+        84815190,
+        85976588
+       ],
+       "field_slots": {
+        "1": 85976588,
+        "0": 84815190
+       },
+       "szone": [
+        {
+         "code": 24092792,
+         "sequence": 1,
+         "position": 5,
+         "faceup": true
+        },
+        {
+         "code": 64491754,
+         "sequence": 0,
+         "position": 5,
+         "faceup": true
+        }
+       ],
+       "faceup_szone": [
+        24092792,
+        64491754
+       ],
+       "set_szone": [],
+       "hand": [
+        4179849,
+        4392470,
+        56651978
+       ],
+       "hand_codes": [
+        4179849,
+        4392470,
+        56651978
+       ],
+       "grave": [
+        13597785,
+        2971090,
+        4035199,
+        12375297,
+        42302563
+       ],
+       "removed": [],
+       "extra": [
+        33158448,
+        87188910,
+        22850702,
+        5559570,
+        5914858,
+        93125329,
+        37675907,
+        79606837,
+        98506199,
+        60465049,
+        78693036,
+        73580471
+       ],
+       "extra_codes": [],
+       "overlays": [],
+       "normal_activity": [
+        1,
+        0
+       ],
+       "normal_used": true,
+       "deck_counts": [
+        34,
+        0
+       ],
+       "locks": {
+        "0": {
+         "cannot_ss": true,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       }
+      },
+      "ev": {
+       "kind": "prompt",
+       "prompt": {
+        "type": 16,
+        "name": "SELECT_CHAIN",
+        "raw": "100000000000000000000000",
+        "player": 0,
+        "count": 0,
+        "spe_count": 0,
+        "forced": false,
+        "chains": [],
+        "raw_payload_hex": "0000000000000000000000"
+       },
+       "messages": [
+        {
+         "type": 50,
+         "name": "MOVE",
+         "payload": "b'\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'",
+         "raw": "b'2\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'"
+        },
+        {
+         "type": 62,
+         "name": "SPSUMMONING",
+         "payload": "b'\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'",
+         "raw": "b'>\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'"
+        },
+        {
+         "type": 16,
+         "name": "SELECT_CHAIN",
+         "payload": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+         "raw": "b'\\x10\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+        }
+       ]
+      }
+     },
+     "replan": {
+      "solved": false,
+      "stats": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "label": "greedy_best_first_goal_count",
+       "expansions": 800,
+       "generated": 7330,
+       "solved": false,
+       "plan_length": 0,
+       "plan_cost": 0.0,
+       "abstract_seconds": 1.2155575999058783,
+       "stop_reason": "expansion_limit",
+       "heuristic_info": {
+        "name": "goal_count"
+       },
+       "initial_h": 3.0,
+       "final_h": null,
+       "best_h": 3.0,
+       "reopened_lower_g": 0,
+       "stale_skipped": 0
+      }
+     },
+     "elapsed_sec": 1.2921
+    },
+    "full_research": {
+     "method": "full_research",
+     "plan_solved": true,
+     "solved": true,
+     "steps_done": 15,
+     "plan_length": 15,
+     "failure": null,
+     "elapsed_sec": 0.7518
+    }
+   },
+   "template": "C0"
+  },
+  {
+   "variant": "center_occupied",
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "hand": [
+     56651978
+    ]
+   },
+   "methods": {
+    "full_route_replay": {
+     "method": "full_route_replay",
+     "solved": false,
+     "steps_done": 0,
+     "plan_length": 15,
+     "failure": {
+      "reason": "no_matching_action_at_step",
+      "position": 0,
+      "prompt": "SELECT_IDLECMD",
+      "available": [
+       "summon:c13597785:2:0",
+       "mset:c13597785:2:0",
+       "to_ep"
+      ],
+      "expected_step": {
+       "op": "self_special",
+       "actor": 13597785,
+       "target": 13597785,
+       "zone": 2,
+       "center_only": true
+      }
+     },
+     "elapsed_sec": 0.0509
+    },
+    "local_template_reuse": {
+     "method": "local_template_reuse",
+     "solved": false,
+     "template_status": "failed",
+     "entries_applied": 0,
+     "entries_total": 47,
+     "failure": {
+      "reason": "too_many_steps"
+     },
+     "elapsed_sec": 0.203,
+     "snapshot": {
+      "turn_player": 0,
+      "turn_count": 201,
+      "phase": 4,
+      "field": [
+       {
+        "code": 4179849,
+        "sequence": 2,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       4179849
+      ],
+      "field_slots": {
+       "2": 4179849
+      },
+      "szone": [],
+      "faceup_szone": [],
+      "set_szone": [],
+      "hand": [
+       13597785,
+       2971090,
+       4035199,
+       4179849,
+       4392470
+      ],
+      "hand_codes": [
+       2971090,
+       4035199,
+       4179849,
+       4392470,
+       13597785
+      ],
+      "grave": [],
+      "removed": [],
+      "extra": [
+       33158448,
+       84815190,
+       87188910,
+       22850702,
+       50954680,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       98506199,
+       60465049,
+       42302563,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       0,
+       0
+      ],
+      "normal_used": false,
+      "deck_counts": [
+       39,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     },
+     "ev": {
+      "kind": "prompt",
+      "prompt": {
+       "type": 11,
+       "name": "SELECT_IDLECMD",
+       "raw": "0b0005597ccf00000200d2552d000002017f923d0000020289c73f0000020316064300000204000189c73f0000040205597ccf00000200d2552d000002017f923d0000020289c73f00000203160643000002040000010101",
+       "player": 0,
+       "lists": [
+        [
+         {
+          "code": 13597785,
+          "player": 0,
+          "location": 2,
+          "sequence": 0
+         },
+         {
+          "code": 2971090,
+          "player": 0,
+          "location": 2,
+          "sequence": 1
+         },
+         {
+          "code": 4035199,
+          "player": 0,
+          "location": 2,
+          "sequence": 2
+         },
+         {
+          "code": 4179849,
+          "player": 0,
+          "location": 2,
+          "sequence": 3
+         },
+         {
+          "code": 4392470,
+          "player": 0,
+          "location": 2,
+          "sequence": 4
+         }
+        ],
+        [],
+        [
+         {
+          "code": 4179849,
+          "player": 0,
+          "location": 4,
+          "sequence": 2
+         }
+        ],
+        [
+         {
+          "code": 13597785,
+          "player": 0,
+          "location": 2,
+          "sequence": 0
+         },
+         {
+          "code": 2971090,
+          "player": 0,
+          "location": 2,
+          "sequence": 1
+         },
+         {
+          "code": 4035199,
+          "player": 0,
+          "location": 2,
+          "sequence": 2
+         },
+         {
+          "code": 4179849,
+          "player": 0,
+          "location": 2,
+          "sequence": 3
+         },
+         {
+          "code": 4392470,
+          "player": 0,
+          "location": 2,
+          "sequence": 4
+         }
+        ],
+        []
+       ],
+       "activate": [],
+       "to_bp": true,
+       "to_ep": true,
+       "can_shuffle": true,
+       "raw_payload_hex": "0005597ccf00000200d2552d000002017f923d0000020289c73f0000020316064300000204000189c73f0000040205597ccf00000200d2552d000002017f923d0000020289c73f00000203160643000002040000010101"
+      },
+      "messages": [
+       {
+        "type": 41,
+        "name": "NEW_PHASE",
+        "payload": "b'\\x00\\x02'",
+        "raw": "b')\\x00\\x02'"
+       },
+       {
+        "type": 40,
+        "name": "NEW_TURN",
+        "payload": "b'\\x00'",
+        "raw": "b'(\\x00'"
+       },
+       {
+        "type": 41,
+        "name": "NEW_PHASE",
+        "payload": "b'\\x01\\x00'",
+        "raw": "b')\\x01\\x00'"
+       },
+       {
+        "type": 2,
+        "name": "HINT",
+        "payload": "b'\\x01\\x00\\x1b\\x00\\x00\\x00'",
+        "raw": "b'\\x02\\x01\\x00\\x1b\\x00\\x00\\x00'"
+       },
+       {
+        "type": 41,
+        "name": "NEW_PHASE",
+        "payload": "b'\\x02\\x00'",
+        "raw": "b')\\x02\\x00'"
+       },
+       {
+        "type": 41,
+        "name": "NEW_PHASE",
+        "payload": "b'\\x04\\x00'",
+        "raw": "b')\\x04\\x00'"
+       },
+       {
+        "type": 11,
+        "name": "SELECT_IDLECMD",
+        "payload": "b'\\x00\\x05Y|\\xcf\\x00\\x00\\x02\\x00\\xd2U-\\x00\\x00\\x02\\x01\\x7f\\x92=\\x00\\x00\\x02\\x02\\x89\\xc7?\\x00\\x00\\x02\\x03\\x16\\x06C\\x00\\x00\\x02\\x04\\x00\\x01\\x89\\xc7?\\x00\\x00\\x04\\x02\\x05Y|\\xcf\\x00\\x00\\x02\\x00\\xd2U-\\x00\\x00\\x02\\x01\\x7f\\x92=\\x00\\x00\\x02\\x02\\x89\\xc7?\\x00\\x00\\x02\\x03\\x16\\x06C\\x00\\x00\\x02\\x04\\x00\\x00\\x01\\x01\\x01'",
+        "raw": "b'\\x0b\\x00\\x05Y|\\xcf\\x00\\x00\\x02\\x00\\xd2U-\\x00\\x00\\x02\\x01\\x7f\\x92=\\x00\\x00\\x02\\x02\\x89\\xc7?\\x00\\x00\\x02\\x03\\x16\\x06C\\x00\\x00\\x02\\x04\\x00\\x01\\x89\\xc7?\\x00\\x00\\x04\\x02\\x05Y|\\xcf\\x00\\x00\\x02\\x00\\xd2U-\\x00\\x00\\x02\\x01\\x7f\\x92=\\x00\\x00\\x02\\x02\\x89\\xc7?\\x00\\x00\\x02\\x03\\x16\\x06C\\x00\\x00\\x02\\x04\\x00\\x00\\x01\\x01\\x01'"
+       }
+      ]
+     }
+    },
+    "template_plus_replan": {
+     "method": "template_plus_replan",
+     "solved": false,
+     "template_phase": {
+      "method": "local_template_reuse",
+      "solved": false,
+      "template_status": "failed",
+      "entries_applied": 0,
+      "entries_total": 47,
+      "failure": {
+       "reason": "too_many_steps"
+      },
+      "elapsed_sec": 0.2325,
+      "snapshot": {
+       "turn_player": 0,
+       "turn_count": 201,
+       "phase": 4,
+       "field": [
+        {
+         "code": 4179849,
+         "sequence": 2,
+         "position": 1,
+         "overlays": []
+        }
+       ],
+       "field_codes": [
+        4179849
+       ],
+       "field_slots": {
+        "2": 4179849
+       },
+       "szone": [],
+       "faceup_szone": [],
+       "set_szone": [],
+       "hand": [
+        13597785,
+        2971090,
+        4035199,
+        4179849,
+        4392470
+       ],
+       "hand_codes": [
+        2971090,
+        4035199,
+        4179849,
+        4392470,
+        13597785
+       ],
+       "grave": [],
+       "removed": [],
+       "extra": [
+        33158448,
+        84815190,
+        87188910,
+        22850702,
+        50954680,
+        5559570,
+        5914858,
+        93125329,
+        37675907,
+        79606837,
+        98506199,
+        60465049,
+        42302563,
+        78693036,
+        73580471
+       ],
+       "extra_codes": [],
+       "overlays": [],
+       "normal_activity": [
+        0,
+        0
+       ],
+       "normal_used": false,
+       "deck_counts": [
+        39,
+        0
+       ],
+       "locks": {
+        "0": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       }
+      },
+      "ev": {
+       "kind": "prompt",
+       "prompt": {
+        "type": 11,
+        "name": "SELECT_IDLECMD",
+        "raw": "0b0005597ccf00000200d2552d000002017f923d0000020289c73f0000020316064300000204000189c73f0000040205597ccf00000200d2552d000002017f923d0000020289c73f00000203160643000002040000010101",
+        "player": 0,
+        "lists": [
+         [
+          {
+           "code": 13597785,
+           "player": 0,
+           "location": 2,
+           "sequence": 0
+          },
+          {
+           "code": 2971090,
+           "player": 0,
+           "location": 2,
+           "sequence": 1
+          },
+          {
+           "code": 4035199,
+           "player": 0,
+           "location": 2,
+           "sequence": 2
+          },
+          {
+           "code": 4179849,
+           "player": 0,
+           "location": 2,
+           "sequence": 3
+          },
+          {
+           "code": 4392470,
+           "player": 0,
+           "location": 2,
+           "sequence": 4
+          }
+         ],
+         [],
+         [
+          {
+           "code": 4179849,
+           "player": 0,
+           "location": 4,
+           "sequence": 2
+          }
+         ],
+         [
+          {
+           "code": 13597785,
+           "player": 0,
+           "location": 2,
+           "sequence": 0
+          },
+          {
+           "code": 2971090,
+           "player": 0,
+           "location": 2,
+           "sequence": 1
+          },
+          {
+           "code": 4035199,
+           "player": 0,
+           "location": 2,
+           "sequence": 2
+          },
+          {
+           "code": 4179849,
+           "player": 0,
+           "location": 2,
+           "sequence": 3
+          },
+          {
+           "code": 4392470,
+           "player": 0,
+           "location": 2,
+           "sequence": 4
+          }
+         ],
+         []
+        ],
+        "activate": [],
+        "to_bp": true,
+        "to_ep": true,
+        "can_shuffle": true,
+        "raw_payload_hex": "0005597ccf00000200d2552d000002017f923d0000020289c73f0000020316064300000204000189c73f0000040205597ccf00000200d2552d000002017f923d0000020289c73f00000203160643000002040000010101"
+       },
+       "messages": [
+        {
+         "type": 41,
+         "name": "NEW_PHASE",
+         "payload": "b'\\x00\\x02'",
+         "raw": "b')\\x00\\x02'"
+        },
+        {
+         "type": 40,
+         "name": "NEW_TURN",
+         "payload": "b'\\x00'",
+         "raw": "b'(\\x00'"
+        },
+        {
+         "type": 41,
+         "name": "NEW_PHASE",
+         "payload": "b'\\x01\\x00'",
+         "raw": "b')\\x01\\x00'"
+        },
+        {
+         "type": 2,
+         "name": "HINT",
+         "payload": "b'\\x01\\x00\\x1b\\x00\\x00\\x00'",
+         "raw": "b'\\x02\\x01\\x00\\x1b\\x00\\x00\\x00'"
+        },
+        {
+         "type": 41,
+         "name": "NEW_PHASE",
+         "payload": "b'\\x02\\x00'",
+         "raw": "b')\\x02\\x00'"
+        },
+        {
+         "type": 41,
+         "name": "NEW_PHASE",
+         "payload": "b'\\x04\\x00'",
+         "raw": "b')\\x04\\x00'"
+        },
+        {
+         "type": 11,
+         "name": "SELECT_IDLECMD",
+         "payload": "b'\\x00\\x05Y|\\xcf\\x00\\x00\\x02\\x00\\xd2U-\\x00\\x00\\x02\\x01\\x7f\\x92=\\x00\\x00\\x02\\x02\\x89\\xc7?\\x00\\x00\\x02\\x03\\x16\\x06C\\x00\\x00\\x02\\x04\\x00\\x01\\x89\\xc7?\\x00\\x00\\x04\\x02\\x05Y|\\xcf\\x00\\x00\\x02\\x00\\xd2U-\\x00\\x00\\x02\\x01\\x7f\\x92=\\x00\\x00\\x02\\x02\\x89\\xc7?\\x00\\x00\\x02\\x03\\x16\\x06C\\x00\\x00\\x02\\x04\\x00\\x00\\x01\\x01\\x01'",
+         "raw": "b'\\x0b\\x00\\x05Y|\\xcf\\x00\\x00\\x02\\x00\\xd2U-\\x00\\x00\\x02\\x01\\x7f\\x92=\\x00\\x00\\x02\\x02\\x89\\xc7?\\x00\\x00\\x02\\x03\\x16\\x06C\\x00\\x00\\x02\\x04\\x00\\x01\\x89\\xc7?\\x00\\x00\\x04\\x02\\x05Y|\\xcf\\x00\\x00\\x02\\x00\\xd2U-\\x00\\x00\\x02\\x01\\x7f\\x92=\\x00\\x00\\x02\\x02\\x89\\xc7?\\x00\\x00\\x02\\x03\\x16\\x06C\\x00\\x00\\x02\\x04\\x00\\x00\\x01\\x01\\x01'"
+        }
+       ]
+      }
+     },
+     "replan": {
+      "solved": false,
+      "stats": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "label": "greedy_best_first_goal_count",
+       "expansions": 800,
+       "generated": 1652,
+       "solved": false,
+       "plan_length": 0,
+       "plan_cost": 0.0,
+       "abstract_seconds": 0.9127382999286056,
+       "stop_reason": "expansion_limit",
+       "heuristic_info": {
+        "name": "goal_count"
+       },
+       "initial_h": 5.0,
+       "final_h": null,
+       "best_h": 3.0,
+       "reopened_lower_g": 0,
+       "stale_skipped": 0
+      }
+     },
+     "elapsed_sec": 1.158
+    },
+    "full_research": {
+     "method": "full_research",
+     "plan_solved": true,
+     "solved": false,
+     "steps_done": 0,
+     "plan_length": 15,
+     "failure": {
+      "reason": "no_matching_action_at_step",
+      "position": 0,
+      "prompt": "SELECT_IDLECMD",
+      "available": [
+       "summon:c13597785:2:0",
+       "mset:c13597785:2:0",
+       "to_ep"
+      ],
+      "expected_step": {
+       "op": "self_special",
+       "actor": 13597785,
+       "target": 13597785,
+       "zone": 2,
+       "center_only": true
+      }
+     },
+     "elapsed_sec": 0.5637
+    }
+   },
+   "template": "C0"
+  },
+  {
+   "variant": "different_seed_order",
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "hand": [
+     56651978
+    ]
+   },
+   "methods": {
+    "full_route_replay": {
+     "method": "full_route_replay",
+     "solved": true,
+     "steps_done": 15,
+     "plan_length": 15,
+     "failure": null,
+     "elapsed_sec": 0.26
+    },
+    "local_template_reuse": {
+     "method": "local_template_reuse",
+     "solved": false,
+     "template_status": "ok",
+     "entries_applied": 47,
+     "entries_total": 47,
+     "failure": null,
+     "elapsed_sec": 0.0617,
+     "snapshot": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 85976588,
+        "sequence": 1,
+        "position": 1,
+        "overlays": []
+       },
+       {
+        "code": 84815190,
+        "sequence": 0,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       84815190,
+       85976588
+      ],
+      "field_slots": {
+       "1": 85976588,
+       "0": 84815190
+      },
+      "szone": [
+       {
+        "code": 24092792,
+        "sequence": 1,
+        "position": 5,
+        "faceup": true
+       },
+       {
+        "code": 64491754,
+        "sequence": 0,
+        "position": 5,
+        "faceup": true
+       }
+      ],
+      "faceup_szone": [
+       24092792,
+       64491754
+      ],
+      "set_szone": [],
+      "hand": [
+       2971090,
+       4392470,
+       56651978
+      ],
+      "hand_codes": [
+       2971090,
+       4392470,
+       56651978
+      ],
+      "grave": [
+       13597785,
+       4035199,
+       4179849,
+       12375297,
+       42302563
+      ],
+      "removed": [],
+      "extra": [
+       33158448,
+       87188910,
+       22850702,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       98506199,
+       60465049,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       1,
+       0
+      ],
+      "normal_used": true,
+      "deck_counts": [
+       34,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": true,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     },
+     "ev": {
+      "kind": "prompt",
+      "prompt": {
+       "type": 16,
+       "name": "SELECT_CHAIN",
+       "raw": "100000000000000000000000",
+       "player": 0,
+       "count": 0,
+       "spe_count": 0,
+       "forced": false,
+       "chains": [],
+       "raw_payload_hex": "0000000000000000000000"
+      },
+      "messages": [
+       {
+        "type": 50,
+        "name": "MOVE",
+        "payload": "b'\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'",
+        "raw": "b'2\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'"
+       },
+       {
+        "type": 62,
+        "name": "SPSUMMONING",
+        "payload": "b'\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'",
+        "raw": "b'>\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'"
+       },
+       {
+        "type": 16,
+        "name": "SELECT_CHAIN",
+        "payload": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "raw": "b'\\x10\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+       }
+      ]
+     }
+    },
+    "template_plus_replan": {
+     "method": "template_plus_replan",
+     "solved": false,
+     "template_phase": {
+      "method": "local_template_reuse",
+      "solved": false,
+      "template_status": "ok",
+      "entries_applied": 47,
+      "entries_total": 47,
+      "failure": null,
+      "elapsed_sec": 0.0713,
+      "snapshot": {
+       "turn_player": 0,
+       "turn_count": 1,
+       "phase": 4,
+       "field": [
+        {
+         "code": 85976588,
+         "sequence": 1,
+         "position": 1,
+         "overlays": []
+        },
+        {
+         "code": 84815190,
+         "sequence": 0,
+         "position": 1,
+         "overlays": []
+        }
+       ],
+       "field_codes": [
+        84815190,
+        85976588
+       ],
+       "field_slots": {
+        "1": 85976588,
+        "0": 84815190
+       },
+       "szone": [
+        {
+         "code": 24092792,
+         "sequence": 1,
+         "position": 5,
+         "faceup": true
+        },
+        {
+         "code": 64491754,
+         "sequence": 0,
+         "position": 5,
+         "faceup": true
+        }
+       ],
+       "faceup_szone": [
+        24092792,
+        64491754
+       ],
+       "set_szone": [],
+       "hand": [
+        2971090,
+        4392470,
+        56651978
+       ],
+       "hand_codes": [
+        2971090,
+        4392470,
+        56651978
+       ],
+       "grave": [
+        13597785,
+        4035199,
+        4179849,
+        12375297,
+        42302563
+       ],
+       "removed": [],
+       "extra": [
+        33158448,
+        87188910,
+        22850702,
+        5559570,
+        5914858,
+        93125329,
+        37675907,
+        79606837,
+        98506199,
+        60465049,
+        78693036,
+        73580471
+       ],
+       "extra_codes": [],
+       "overlays": [],
+       "normal_activity": [
+        1,
+        0
+       ],
+       "normal_used": true,
+       "deck_counts": [
+        34,
+        0
+       ],
+       "locks": {
+        "0": {
+         "cannot_ss": true,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       }
+      },
+      "ev": {
+       "kind": "prompt",
+       "prompt": {
+        "type": 16,
+        "name": "SELECT_CHAIN",
+        "raw": "100000000000000000000000",
+        "player": 0,
+        "count": 0,
+        "spe_count": 0,
+        "forced": false,
+        "chains": [],
+        "raw_payload_hex": "0000000000000000000000"
+       },
+       "messages": [
+        {
+         "type": 50,
+         "name": "MOVE",
+         "payload": "b'\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'",
+         "raw": "b'2\\xb8\\x81\\t\\x03\\x00@\\x03\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'"
+        },
+        {
+         "type": 62,
+         "name": "SPSUMMONING",
+         "payload": "b'\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'",
+         "raw": "b'>\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'"
+        },
+        {
+         "type": 16,
+         "name": "SELECT_CHAIN",
+         "payload": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+         "raw": "b'\\x10\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+        }
+       ]
+      }
+     },
+     "replan": {
+      "solved": false,
+      "stats": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "label": "greedy_best_first_goal_count",
+       "expansions": 800,
+       "generated": 7330,
+       "solved": false,
+       "plan_length": 0,
+       "plan_cost": 0.0,
+       "abstract_seconds": 2.8421293003484607,
+       "stop_reason": "expansion_limit",
+       "heuristic_info": {
+        "name": "goal_count"
+       },
+       "initial_h": 3.0,
+       "final_h": null,
+       "best_h": 3.0,
+       "reopened_lower_g": 0,
+       "stale_skipped": 0
+      }
+     },
+     "elapsed_sec": 2.9674
+    },
+    "full_research": {
+     "method": "full_research",
+     "plan_solved": true,
+     "solved": true,
+     "steps_done": 15,
+     "plan_length": 15,
+     "failure": null,
+     "elapsed_sec": 0.7112
+    }
+   },
+   "template": "C0"
+  },
+  {
+   "variant": "original_deck",
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "hand": [
+     56651978
+    ]
+   },
+   "methods": {
+    "full_route_replay": {
+     "method": "full_route_replay",
+     "solved": true,
+     "steps_done": 15,
+     "plan_length": 15,
+     "failure": null,
+     "elapsed_sec": 0.2351
+    },
+    "template_plus_replan": {
+     "method": "template_plus_replan",
+     "solved": false,
+     "template_phase": {
+      "method": "local_template_reuse",
+      "solved": false,
+      "template_status": "ok",
+      "entries_applied": 47,
+      "entries_total": 47,
+      "failure": null,
+      "elapsed_sec": 0.0742,
+      "snapshot": {
+       "turn_player": 0,
+       "turn_count": 1,
+       "phase": 4,
+       "field": [
+        {
+         "code": 85976588,
+         "sequence": 1,
+         "position": 1,
+         "overlays": []
+        },
+        {
+         "code": 84815190,
+         "sequence": 0,
+         "position": 1,
+         "overlays": []
+        }
+       ],
+       "field_codes": [
+        84815190,
+        85976588
+       ],
+       "field_slots": {
+        "1": 85976588,
+        "0": 84815190
+       },
+       "szone": [
+        {
+         "code": 24092792,
+         "sequence": 1,
+         "position": 5,
+         "faceup": true
+        },
+        {
+         "code": 64491754,
+         "sequence": 0,
+         "position": 5,
+         "faceup": true
+        }
+       ],
+       "faceup_szone": [
+        24092792,
+        64491754
+       ],
+       "set_szone": [],
+       "hand": [
+        4179849,
+        4392470,
+        56651978
+       ],
+       "hand_codes": [
+        4179849,
+        4392470,
+        56651978
+       ],
+       "grave": [
+        13597785,
+        2971090,
+        4035199,
+        12375297,
+        42302563
+       ],
+       "removed": [],
+       "extra": [
+        93125329,
+        87188910,
+        33158448,
+        37675907,
+        5914858,
+        22850702,
+        79606837,
+        98506199,
+        60465049,
+        78693036,
+        73580471
+       ],
+       "extra_codes": [],
+       "overlays": [],
+       "normal_activity": [
+        1,
+        0
+       ],
+       "normal_used": true,
+       "deck_counts": [
+        34,
+        0
+       ],
+       "locks": {
+        "0": {
+         "cannot_ss": true,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       }
+      },
+      "ev": {
+       "kind": "prompt",
+       "prompt": {
+        "type": 16,
+        "name": "SELECT_CHAIN",
+        "raw": "100000000000000000000000",
+        "player": 0,
+        "count": 0,
+        "spe_count": 0,
+        "forced": false,
+        "chains": [],
+        "raw_payload_hex": "0000000000000000000000"
+       },
+       "messages": [
+        {
+         "type": 50,
+         "name": "MOVE",
+         "payload": "b'\\xb8\\x81\\t\\x03\\x00@\\x05\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'",
+         "raw": "b'2\\xb8\\x81\\t\\x03\\x00@\\x05\\x08\\x00\\x04\\x03\\x01\\x00\\x08\\x00\\x00'"
+        },
+        {
+         "type": 62,
+         "name": "SPSUMMONING",
+         "payload": "b'\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'",
+         "raw": "b'>\\xb8\\x81\\t\\x03\\x00\\x04\\x03\\x01'"
+        },
+        {
+         "type": 16,
+         "name": "SELECT_CHAIN",
+         "payload": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+         "raw": "b'\\x10\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+        }
+       ]
+      }
+     },
+     "replan": {
+      "solved": false,
+      "stats": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "label": "greedy_best_first_goal_count",
+       "expansions": 800,
+       "generated": 7325,
+       "solved": false,
+       "plan_length": 0,
+       "plan_cost": 0.0,
+       "abstract_seconds": 2.8378368001431227,
+       "stop_reason": "expansion_limit",
+       "heuristic_info": {
+        "name": "goal_count"
+       },
+       "initial_h": 3.0,
+       "final_h": null,
+       "best_h": 3.0,
+       "reopened_lower_g": 0,
+       "stale_skipped": 0
+      }
+     },
+     "elapsed_sec": 2.9807
+    },
+    "full_research": {
+     "method": "full_research",
+     "plan_solved": true,
+     "solved": true,
+     "steps_done": 15,
+     "plan_length": 15,
+     "failure": null,
+     "elapsed_sec": 0.6368
+    }
+   }
+  }
+ ]
+}

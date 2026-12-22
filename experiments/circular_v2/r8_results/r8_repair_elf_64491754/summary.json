@@ -1,0 +1,47 @@
+{
+ "cfg": {
+  "algorithm": "greedy",
+  "heuristic": "goal_count",
+  "max_expansions": 1000,
+  "max_repairs": 2,
+  "repair": true,
+  "script_source": "lua",
+  "seed": 7,
+  "time_limit": 4.0
+ },
+ "deck": "elf_candidate",
+ "elapsed_sec": 23.1543,
+ "generation_sec": 0.052221,
+ "mode": "hybrid",
+ "out_sub": "r8_repair_elf_64491754",
+ "outcome_counts": {
+  "engine_verified": 32,
+  "search_budget_exhausted": 88
+ },
+ "semantic_metrics": {
+  "cards": 38,
+  "cards_missing_source": 4,
+  "cards_with_procedure": 15,
+  "effect_locks": 6,
+  "effects": 87,
+  "effects_with_actions": 44,
+  "effects_with_condition": 45,
+  "effects_with_cost": 20,
+  "effects_with_count_limit": 52,
+  "effects_with_source_locations": 84,
+  "effects_with_target_filter": 19,
+  "extract_seconds": 0.110516,
+  "mode": "hybrid",
+  "procedures_known": 15,
+  "static_locks": 1,
+  "unknown_effects": 19
+ },
+ "solved_now": 120,
+ "starter": 64491754,
+ "target_count": 120,
+ "targets_by_size": {
+  "1": 15,
+  "2": 105
+ },
+ "total_cli_sec": 24.7444
+}

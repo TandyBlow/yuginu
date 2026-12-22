@@ -1,0 +1,1248 @@
+{
+ "id": "t0077_s2_33158448_73580471",
+ "size": 2,
+ "codes": [
+  33158448,
+  73580471
+ ],
+ "goal": {
+  "field": [
+   33158448,
+   73580471
+  ]
+ },
+ "profile": {
+  "target_codes": [
+   33158448,
+   73580471
+  ],
+  "procedures": [
+   {
+    "code": 33158448,
+    "method": "synchro",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   },
+   {
+    "code": 73580471,
+    "method": "synchro",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   }
+  ],
+  "semantics_unsupported": [],
+  "static_material_impossible": [],
+  "statically_impossible": false,
+  "supported": true
+ },
+ "plan": {
+  "solved": true,
+  "stats": {
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "label": "greedy_best_first_goal_count",
+   "expansions": 44,
+   "generated": 105,
+   "solved": true,
+   "plan_length": 9,
+   "plan_cost": 9.0,
+   "abstract_seconds": 0.03577429987490177,
+   "stop_reason": "goal",
+   "heuristic_info": {
+    "name": "goal_count"
+   },
+   "initial_h": 2.0,
+   "final_h": 0.0,
+   "best_h": 0.0,
+   "reopened_lower_g": 0,
+   "stale_skipped": 0
+  },
+  "steps": [
+   {
+    "op": "self_special",
+    "actor": 59581480,
+    "target": 59581480,
+    "zone": 2,
+    "center_only": true
+   },
+   {
+    "op": "place_zone",
+    "actor": 59581480,
+    "target": 64491754,
+    "szone_seq": 0,
+    "from": "LOCATION_DECK",
+    "effect_id": "e2",
+    "desc_idx": 0,
+    "faceup": true
+   },
+   {
+    "op": "special_summon",
+    "actor": 64491754,
+    "target": 12375297,
+    "zone": 0,
+    "from": "LOCATION_DECK",
+    "position": 4,
+    "effect_id": "e3",
+    "desc_idx": 0,
+    "cost": 2971090,
+    "cost_from": "LOCATION_HAND"
+   },
+   {
+    "op": "synchro",
+    "target": 33158448,
+    "materials": [
+     12375297,
+     59581480
+    ],
+    "zone": 0,
+    "tuner": 12375297,
+    "non_tuner": [
+     59581480
+    ]
+   },
+   {
+    "op": "search",
+    "actor": 12375297,
+    "target": 13597785,
+    "effect_id": "e3",
+    "desc_idx": 1
+   },
+   {
+    "op": "self_special",
+    "actor": 13597785,
+    "target": 13597785,
+    "zone": 2,
+    "center_only": true
+   },
+   {
+    "op": "search",
+    "actor": 13597785,
+    "target": 12375297,
+    "effect_id": "e2",
+    "desc_idx": 0
+   },
+   {
+    "op": "normal_summon",
+    "actor": 12375297,
+    "target": 12375297,
+    "zone": 1,
+    "tributes": [],
+    "tribute_codes": []
+   },
+   {
+    "op": "synchro",
+    "target": 73580471,
+    "materials": [
+     12375297,
+     13597785
+    ],
+    "zone": 1,
+    "tuner": 12375297,
+    "non_tuner": [
+     13597785
+    ]
+   }
+  ]
+ },
+ "exec": {
+  "solved": true,
+  "end_status": "goal",
+  "plan_executed": true,
+  "steps_done": 9,
+  "plan_length": 9,
+  "prompts": 59,
+  "elapsed_sec": 0.1406,
+  "failure": null,
+  "notes": [],
+  "goal_missing": [],
+  "goal_hit_step": 59,
+  "core_errors": [],
+  "final": {
+   "turn_player": 0,
+   "turn_count": 1,
+   "phase": 4,
+   "field": [
+    {
+     "code": 33158448,
+     "sequence": 0,
+     "position": 1,
+     "overlays": []
+    },
+    {
+     "code": 73580471,
+     "sequence": 1,
+     "position": 1,
+     "overlays": []
+    }
+   ],
+   "field_codes": [
+    33158448,
+    73580471
+   ],
+   "field_slots": {
+    "0": 33158448,
+    "1": 73580471
+   },
+   "szone": [
+    {
+     "code": 64491754,
+     "sequence": 0,
+     "position": 5,
+     "faceup": true
+    }
+   ],
+   "faceup_szone": [
+    64491754
+   ],
+   "set_szone": [],
+   "hand": [
+    4035199,
+    4179849,
+    4392470
+   ],
+   "hand_codes": [
+    4035199,
+    4179849,
+    4392470
+   ],
+   "grave": [
+    59581480,
+    2971090,
+    12375297,
+    13597785,
+    12375297
+   ],
+   "removed": [],
+   "extra": [
+    84815190,
+    87188910,
+    22850702,
+    50954680,
+    5559570,
+    5914858,
+    93125329,
+    37675907,
+    79606837,
+    98506199,
+    60465049,
+    42302563,
+    78693036
+   ],
+   "extra_codes": [],
+   "overlays": [],
+   "normal_activity": [
+    1,
+    0
+   ],
+   "normal_used": true,
+   "deck_counts": [
+    35,
+    0
+   ],
+   "locks": {
+    "0": {
+     "cannot_ss": true,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    }
+   }
+  }
+ },
+ "timings": {
+  "plan_sec": 0.036281,
+  "exec_sec": 0.14483,
+  "abstract_sec": 0.035774
+ },
+ "outcome": "engine_verified",
+ "witness_entries": [
+  {
+   "kind": "i",
+   "value": 1,
+   "label": "spsummon:c59581480:2:0",
+   "pt": "SELECT_IDLECMD",
+   "ph": "7e7fb6a16e9b3aed"
+  },
+  {
+   "kind": "i",
+   "value": 1,
+   "label": "position:1",
+   "pt": "SELECT_POSITION",
+   "ph": "fcdc409fed2af37c"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "9c295866e61a4c7e"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "e9c573f74da656c5"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "633c3bb3c1fee0a9"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "920709729b84ef08"
+  },
+  {
+   "kind": "i",
+   "value": 5,
+   "label": "activate:c59581480:4:2:d953303680",
+   "pt": "SELECT_IDLECMD",
+   "ph": "a8f8d050c00a25e8"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "e9c573f74da656c5"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "9c295866e61a4c7e"
+  },
+  {
+   "kind": "b",
+   "value": "0100",
+   "label": "select:c64491754@p0:1:0",
+   "pt": "SELECT_CARD",
+   "ph": "d7f663eac97cc308"
+  },
+  {
+   "kind": "b",
+   "value": "000800",
+   "label": "place:0/8/0",
+   "pt": "SELECT_PLACE",
+   "ph": "83d0084db2373bc4"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "32c3e1c681867a29"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "b11c3f11d3ebfdd4"
+  },
+  {
+   "kind": "i",
+   "value": 5,
+   "label": "activate:c64491754:8:0:d1031868064",
+   "pt": "SELECT_IDLECMD",
+   "ph": "65b0f5a61b429f27"
+  },
+  {
+   "kind": "b",
+   "value": "0100",
+   "label": "select:c2971090@p0:2:0",
+   "pt": "SELECT_CARD",
+   "ph": "baf1faae4e9cbcc3"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "e9c573f74da656c5"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "9c295866e61a4c7e"
+  },
+  {
+   "kind": "b",
+   "value": "0100",
+   "label": "select:c12375297@p0:1:0",
+   "pt": "SELECT_CARD",
+   "ph": "8d9696604cd87083"
+  },
+  {
+   "kind": "b",
+   "value": "000400",
+   "label": "place:0/4/0",
+   "pt": "SELECT_PLACE",
+   "ph": "b65e93d72e209687"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "de8c69974cc27ade"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "f875f2c536d23874"
+  },
+  {
+   "kind": "i",
+   "value": 1,
+   "label": "spsummon:c33158448:64:0",
+   "pt": "SELECT_IDLECMD",
+   "ph": "b2c508fe07bcce0f"
+  },
+  {
+   "kind": "b",
+   "value": "0100",
+   "label": "select:c12375297@p0:4:0",
+   "pt": "SELECT_CARD",
+   "ph": "2a46a6dcdbcbdf50"
+  },
+  {
+   "kind": "b",
+   "value": "020000",
+   "label": "select_sum:c59581480@4:2",
+   "pt": "SELECT_SUM",
+   "ph": "99f394800bd19cf1"
+  },
+  {
+   "kind": "b",
+   "value": "000400",
+   "label": "place:0/4/0",
+   "pt": "SELECT_PLACE",
+   "ph": "0d9a270eec1560b8"
+  },
+  {
+   "kind": "i",
+   "value": 1,
+   "label": "position:1",
+   "pt": "SELECT_POSITION",
+   "ph": "50680bed71ce9d19"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "9c295866e61a4c7e"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "e9c573f74da656c5"
+  },
+  {
+   "kind": "i",
+   "value": 1,
+   "label": "yes:c12375297",
+   "pt": "SELECT_EFFECTYN",
+   "ph": "d941f7bcab552dce"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "e9c573f74da656c5"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "9c295866e61a4c7e"
+  },
+  {
+   "kind": "b",
+   "value": "010a",
+   "label": "select:c13597785@p0:1:10",
+   "pt": "SELECT_CARD",
+   "ph": "919495e0a66fe28b"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "5f7ba76a5e6975fd"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "fbb0301ad8b24fdd"
+  },
+  {
+   "kind": "i",
+   "value": 1,
+   "label": "spsummon:c13597785:2:0",
+   "pt": "SELECT_IDLECMD",
+   "ph": "d8c95081776243ef"
+  },
+  {
+   "kind": "i",
+   "value": 1,
+   "label": "position:1",
+   "pt": "SELECT_POSITION",
+   "ph": "db0108c8b85dc85b"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "9c295866e61a4c7e"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "e9c573f74da656c5"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "633c3bb3c1fee0a9"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "920709729b84ef08"
+  },
+  {
+   "kind": "i",
+   "value": 5,
+   "label": "activate:c13597785:4:2:d217564560",
+   "pt": "SELECT_IDLECMD",
+   "ph": "b7a791a23db77d34"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "e9c573f74da656c5"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "9c295866e61a4c7e"
+  },
+  {
+   "kind": "b",
+   "value": "0100",
+   "label": "select:c12375297@p0:1:0",
+   "pt": "SELECT_CARD",
+   "ph": "f897ca2400c1cb36"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "5f7ba76a5e6975fd"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "fbb0301ad8b24fdd"
+  },
+  {
+   "kind": "i",
+   "value": 131072,
+   "label": "summon:c12375297:2:2",
+   "pt": "SELECT_IDLECMD",
+   "ph": "18f1e0e0be6fe0bc"
+  },
+  {
+   "kind": "b",
+   "value": "000401",
+   "label": "place:0/4/1",
+   "pt": "SELECT_PLACE",
+   "ph": "8f30a707ad0f30e6"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "9c295866e61a4c7e"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "e9c573f74da656c5"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "924305ab53549056"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "a925d550be362321"
+  },
+  {
+   "kind": "i",
+   "value": 196609,
+   "label": "spsummon:c73580471:64:13",
+   "pt": "SELECT_IDLECMD",
+   "ph": "6ab7620c6e081f25"
+  },
+  {
+   "kind": "b",
+   "value": "0100",
+   "label": "select:c12375297@p0:4:1",
+   "pt": "SELECT_CARD",
+   "ph": "52d73cb36d999613"
+  },
+  {
+   "kind": "b",
+   "value": "020000",
+   "label": "select_sum:c13597785@4:2",
+   "pt": "SELECT_SUM",
+   "ph": "9823be30cb27c06a"
+  },
+  {
+   "kind": "b",
+   "value": "000401",
+   "label": "place:0/4/1",
+   "pt": "SELECT_PLACE",
+   "ph": "7ecd3508832d0587"
+  },
+  {
+   "kind": "i",
+   "value": 1,
+   "label": "position:1",
+   "pt": "SELECT_POSITION",
+   "ph": "ef40b87a216e6958"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "9c295866e61a4c7e"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "e9c573f74da656c5"
+  }
+ ],
+ "witness_trace": [
+  {
+   "i": 0,
+   "prompt": "SELECT_IDLECMD",
+   "label": "spsummon:c59581480:2:0",
+   "note": "plan_step_0:self_special",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 1,
+   "prompt": "SELECT_POSITION",
+   "label": "position:1",
+   "note": "position",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 2,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 3,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 4,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 5,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 6,
+   "prompt": "SELECT_IDLECMD",
+   "label": "activate:c59581480:4:2:d953303680",
+   "note": "plan_step_1:place_zone",
+   "cursor": 2,
+   "pending": 1
+  },
+  {
+   "i": 7,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 2,
+   "pending": 1
+  },
+  {
+   "i": 8,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 2,
+   "pending": 1
+  },
+  {
+   "i": 9,
+   "prompt": "SELECT_CARD",
+   "label": "select:c64491754@p0:1:0",
+   "note": "select:select:c64491754@p0:1:0",
+   "cursor": 2,
+   "pending": 1
+  },
+  {
+   "i": 10,
+   "prompt": "SELECT_PLACE",
+   "label": "place:0/8/0",
+   "note": "place",
+   "cursor": 2,
+   "pending": 1
+  },
+  {
+   "i": 11,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 2,
+   "pending": 1
+  },
+  {
+   "i": 12,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 2,
+   "pending": 1
+  },
+  {
+   "i": 13,
+   "prompt": "SELECT_IDLECMD",
+   "label": "activate:c64491754:8:0:d1031868064",
+   "note": "plan_step_2:special_summon",
+   "cursor": 3,
+   "pending": 2
+  },
+  {
+   "i": 14,
+   "prompt": "SELECT_CARD",
+   "label": "select:c2971090@p0:2:0",
+   "note": "select:select:c2971090@p0:2:0",
+   "cursor": 3,
+   "pending": 2
+  },
+  {
+   "i": 15,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 3,
+   "pending": 2
+  },
+  {
+   "i": 16,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 3,
+   "pending": 2
+  },
+  {
+   "i": 17,
+   "prompt": "SELECT_CARD",
+   "label": "select:c12375297@p0:1:0",
+   "note": "select:select:c12375297@p0:1:0",
+   "cursor": 3,
+   "pending": 2
+  },
+  {
+   "i": 18,
+   "prompt": "SELECT_PLACE",
+   "label": "place:0/4/0",
+   "note": "place",
+   "cursor": 3,
+   "pending": 2
+  },
+  {
+   "i": 19,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "pass_chain",
+   "cursor": 3,
+   "pending": 2
+  },
+  {
+   "i": 20,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 3,
+   "pending": 2
+  },
+  {
+   "i": 21,
+   "prompt": "SELECT_IDLECMD",
+   "label": "spsummon:c33158448:64:0",
+   "note": "plan_step_3:synchro",
+   "cursor": 4,
+   "pending": 3
+  },
+  {
+   "i": 22,
+   "prompt": "SELECT_CARD",
+   "label": "select:c12375297@p0:4:0",
+   "note": "select:select:c12375297@p0:4:0",
+   "cursor": 4,
+   "pending": 3
+  },
+  {
+   "i": 23,
+   "prompt": "SELECT_SUM",
+   "label": "select_sum:c59581480@4:2",
+   "note": "auto",
+   "cursor": 4,
+   "pending": 3
+  },
+  {
+   "i": 24,
+   "prompt": "SELECT_PLACE",
+   "label": "place:0/4/0",
+   "note": "place",
+   "cursor": 4,
+   "pending": 3
+  },
+  {
+   "i": 25,
+   "prompt": "SELECT_POSITION",
+   "label": "position:1",
+   "note": "position",
+   "cursor": 4,
+   "pending": 3
+  },
+  {
+   "i": 26,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 4,
+   "pending": 3
+  },
+  {
+   "i": 27,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 4,
+   "pending": 3
+  },
+  {
+   "i": 28,
+   "prompt": "SELECT_EFFECTYN",
+   "label": "yes:c12375297",
+   "note": "plan_step_4:search",
+   "cursor": 5,
+   "pending": 4
+  },
+  {
+   "i": 29,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 5,
+   "pending": 4
+  },
+  {
+   "i": 30,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 5,
+   "pending": 4
+  },
+  {
+   "i": 31,
+   "prompt": "SELECT_CARD",
+   "label": "select:c13597785@p0:1:10",
+   "note": "select:select:c13597785@p0:1:10",
+   "cursor": 5,
+   "pending": 4
+  },
+  {
+   "i": 32,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 5,
+   "pending": 4
+  },
+  {
+   "i": 33,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 5,
+   "pending": 4
+  },
+  {
+   "i": 34,
+   "prompt": "SELECT_IDLECMD",
+   "label": "spsummon:c13597785:2:0",
+   "note": "plan_step_5:self_special",
+   "cursor": 6,
+   "pending": 5
+  },
+  {
+   "i": 35,
+   "prompt": "SELECT_POSITION",
+   "label": "position:1",
+   "note": "position",
+   "cursor": 6,
+   "pending": 5
+  },
+  {
+   "i": 36,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 6,
+   "pending": 5
+  },
+  {
+   "i": 37,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 6,
+   "pending": 5
+  },
+  {
+   "i": 38,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 6,
+   "pending": 5
+  },
+  {
+   "i": 39,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 6,
+   "pending": 5
+  },
+  {
+   "i": 40,
+   "prompt": "SELECT_IDLECMD",
+   "label": "activate:c13597785:4:2:d217564560",
+   "note": "plan_step_6:search",
+   "cursor": 7,
+   "pending": 6
+  },
+  {
+   "i": 41,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 7,
+   "pending": 6
+  },
+  {
+   "i": 42,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 7,
+   "pending": 6
+  },
+  {
+   "i": 43,
+   "prompt": "SELECT_CARD",
+   "label": "select:c12375297@p0:1:0",
+   "note": "select:select:c12375297@p0:1:0",
+   "cursor": 7,
+   "pending": 6
+  },
+  {
+   "i": 44,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 7,
+   "pending": 6
+  },
+  {
+   "i": 45,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 7,
+   "pending": 6
+  },
+  {
+   "i": 46,
+   "prompt": "SELECT_IDLECMD",
+   "label": "summon:c12375297:2:2",
+   "note": "plan_step_7:normal_summon",
+   "cursor": 8,
+   "pending": 7
+  },
+  {
+   "i": 47,
+   "prompt": "SELECT_PLACE",
+   "label": "place:0/4/1",
+   "note": "place",
+   "cursor": 8,
+   "pending": 7
+  },
+  {
+   "i": 48,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 8,
+   "pending": 7
+  },
+  {
+   "i": 49,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 8,
+   "pending": 7
+  },
+  {
+   "i": 50,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "pass_chain",
+   "cursor": 8,
+   "pending": 7
+  },
+  {
+   "i": 51,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 8,
+   "pending": 7
+  },
+  {
+   "i": 52,
+   "prompt": "SELECT_IDLECMD",
+   "label": "spsummon:c73580471:64:13",
+   "note": "plan_step_8:synchro",
+   "cursor": 9,
+   "pending": 8
+  },
+  {
+   "i": 53,
+   "prompt": "SELECT_CARD",
+   "label": "select:c12375297@p0:4:1",
+   "note": "select:select:c12375297@p0:4:1",
+   "cursor": 9,
+   "pending": 8
+  },
+  {
+   "i": 54,
+   "prompt": "SELECT_SUM",
+   "label": "select_sum:c13597785@4:2",
+   "note": "auto",
+   "cursor": 9,
+   "pending": 8
+  },
+  {
+   "i": 55,
+   "prompt": "SELECT_PLACE",
+   "label": "place:0/4/1",
+   "note": "place",
+   "cursor": 9,
+   "pending": 8
+  },
+  {
+   "i": 56,
+   "prompt": "SELECT_POSITION",
+   "label": "position:1",
+   "note": "position",
+   "cursor": 9,
+   "pending": 8
+  },
+  {
+   "i": 57,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 9,
+   "pending": 8
+  },
+  {
+   "i": 58,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 9,
+   "pending": 8
+  }
+ ],
+ "final_summary": {
+  "turn_player": 0,
+  "turn_count": 1,
+  "phase": 4,
+  "field": [
+   {
+    "code": 33158448,
+    "sequence": 0,
+    "position": 1,
+    "overlays": []
+   },
+   {
+    "code": 73580471,
+    "sequence": 1,
+    "position": 1,
+    "overlays": []
+   }
+  ],
+  "field_codes": [
+   33158448,
+   73580471
+  ],
+  "field_slots": {
+   "0": 33158448,
+   "1": 73580471
+  },
+  "szone": [
+   {
+    "code": 64491754,
+    "sequence": 0,
+    "position": 5,
+    "faceup": true
+   }
+  ],
+  "faceup_szone": [
+   64491754
+  ],
+  "set_szone": [],
+  "hand": [
+   4035199,
+   4179849,
+   4392470
+  ],
+  "hand_codes": [
+   4035199,
+   4179849,
+   4392470
+  ],
+  "grave": [
+   59581480,
+   2971090,
+   12375297,
+   13597785,
+   12375297
+  ],
+  "removed": [],
+  "extra": [
+   84815190,
+   87188910,
+   22850702,
+   50954680,
+   5559570,
+   5914858,
+   93125329,
+   37675907,
+   79606837,
+   98506199,
+   60465049,
+   42302563,
+   78693036
+  ],
+  "extra_codes": [],
+  "overlays": [],
+  "normal_activity": [
+   1,
+   0
+  ],
+  "normal_used": true,
+  "deck_counts": [
+   35,
+   0
+  ],
+  "locks": {
+   "0": {
+    "cannot_ss": true,
+    "cannot_summon": false,
+    "cannot_activate": false
+   },
+   "1": {
+    "cannot_ss": false,
+    "cannot_summon": false,
+    "cannot_activate": false
+   }
+  }
+ }
+}

@@ -9,11 +9,14 @@ from .runner import run_sweep
 from .targets import enumerate_targets, extra_counter
 
 DECKS = {"elf_candidate": core.ELF_CAND, "elf_original": core.ELF_ORIG,
-         "math_candidate": core.MATH_CAND, "math_original": core.MATH_ORIG}
+         "math_candidate": core.MATH_CAND, "math_original": core.MATH_ORIG,
+         "nine": "nine"}
 
 
 def _spec_for(args):
     deck = DECKS.get(args.deck, args.deck)
+    if deck == "nine":
+        return core.nine_spec(int(args.starter or 36521307), seed=args.seed)
     if args.starter:
         extra = [int(x) for x in args.extra_hand.split(",") if x] \
             if args.extra_hand else []

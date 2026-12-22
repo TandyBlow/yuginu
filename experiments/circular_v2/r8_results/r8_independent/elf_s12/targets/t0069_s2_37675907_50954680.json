@@ -1,0 +1,71 @@
+{
+ "id": "t0069_s2_37675907_50954680",
+ "size": 2,
+ "codes": [
+  37675907,
+  50954680
+ ],
+ "goal": {
+  "field": [
+   37675907,
+   50954680
+  ]
+ },
+ "profile": {
+  "target_codes": [
+   37675907,
+   50954680
+  ],
+  "procedures": [
+   {
+    "code": 37675907,
+    "method": "synchro",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   },
+   {
+    "code": 50954680,
+    "method": "synchro",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   }
+  ],
+  "semantics_unsupported": [],
+  "static_material_impossible": [],
+  "statically_impossible": false,
+  "supported": true
+ },
+ "plan": {
+  "solved": false,
+  "stats": {
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "label": "greedy_best_first_goal_count",
+   "expansions": 1500,
+   "generated": 2771,
+   "solved": false,
+   "plan_length": 0,
+   "plan_cost": 0.0,
+   "abstract_seconds": 1.220536499749869,
+   "stop_reason": "expansion_limit",
+   "heuristic_info": {
+    "name": "goal_count"
+   },
+   "initial_h": 2.0,
+   "final_h": null,
+   "best_h": 1.0,
+   "reopened_lower_g": 0,
+   "stale_skipped": 0
+  },
+  "steps": []
+ },
+ "exec": null,
+ "timings": {
+  "plan_sec": 1.241837,
+  "exec_sec": 1e-06,
+  "abstract_sec": 1.220536
+ },
+ "outcome": "search_budget_exhausted"
+}

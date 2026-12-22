@@ -1,0 +1,532 @@
+{
+ "schema": "r8_performance_v1",
+ "abstract_budgets": [
+  1000,
+  5000,
+  30000
+ ],
+ "wall_limits": [
+  1.0,
+  10.0,
+  30.0,
+  60.0
+ ],
+ "engine_node_budgets": [
+  100,
+  300,
+  1000
+ ],
+ "cases": [
+  {
+   "case": "elf_pair",
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ]
+   },
+   "semantic_extract_sec": 0.26696,
+   "target_generation_sec": 0.00268,
+   "target_counts": {
+    "s1": 15,
+    "s2": 105,
+    "s3": 455
+   },
+   "initial_abstract_actions": 1,
+   "initial_action_gen_sec": 0.00028,
+   "plan_grid": [
+    {
+     "max_expansions": 1000,
+     "time_limit": 1.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.07336769998073578,
+     "wall_seconds": 0.0742,
+     "plan_length": 12
+    },
+    {
+     "max_expansions": 1000,
+     "time_limit": 10.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.059142700396478176,
+     "wall_seconds": 0.061,
+     "plan_length": 12
+    },
+    {
+     "max_expansions": 1000,
+     "time_limit": 30.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.0576345999725163,
+     "wall_seconds": 0.0587,
+     "plan_length": 12
+    },
+    {
+     "max_expansions": 1000,
+     "time_limit": 60.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.0640419996343553,
+     "wall_seconds": 0.0654,
+     "plan_length": 12
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 1.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.05434949975460768,
+     "wall_seconds": 0.0552,
+     "plan_length": 12
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 10.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.05184340011328459,
+     "wall_seconds": 0.0529,
+     "plan_length": 12
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 30.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.06877220002934337,
+     "wall_seconds": 0.0699,
+     "plan_length": 12
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 60.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.053061299957334995,
+     "wall_seconds": 0.0541,
+     "plan_length": 12
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 1.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.05344220018014312,
+     "wall_seconds": 0.0543,
+     "plan_length": 12
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 10.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.055029300041496754,
+     "wall_seconds": 0.056,
+     "plan_length": 12
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 30.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.0649834000505507,
+     "wall_seconds": 0.067,
+     "plan_length": 12
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 60.0,
+     "solved": true,
+     "expansions": 183,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.05439120018854737,
+     "wall_seconds": 0.0555,
+     "plan_length": 12
+    }
+   ],
+   "engine_grid": [
+    {
+     "node_budget": 100,
+     "solved": true,
+     "prompts": 79,
+     "steps_done": 12,
+     "plan_length": 12,
+     "failure": null,
+     "exec_seconds": 0.0766
+    },
+    {
+     "node_budget": 300,
+     "solved": true,
+     "prompts": 79,
+     "steps_done": 12,
+     "plan_length": 12,
+     "failure": null,
+     "exec_seconds": 0.0682
+    },
+    {
+     "node_budget": 1000,
+     "solved": true,
+     "prompts": 79,
+     "steps_done": 12,
+     "plan_length": 12,
+     "failure": null,
+     "exec_seconds": 0.0687
+    }
+   ]
+  },
+  {
+   "case": "elf_87188910",
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "goal": {
+    "field": [
+     87188910
+    ]
+   },
+   "semantic_extract_sec": 0.22882,
+   "target_generation_sec": 0.00228,
+   "target_counts": {
+    "s1": 15,
+    "s2": 105,
+    "s3": 455
+   },
+   "initial_abstract_actions": 1,
+   "initial_action_gen_sec": 0.00016,
+   "plan_grid": [
+    {
+     "max_expansions": 1000,
+     "time_limit": 1.0,
+     "solved": false,
+     "expansions": 1000,
+     "stop_reason": "expansion_limit",
+     "abstract_seconds": 0.4486694000661373,
+     "wall_seconds": 0.4565,
+     "plan_length": 0
+    },
+    {
+     "max_expansions": 1000,
+     "time_limit": 10.0,
+     "solved": false,
+     "expansions": 1000,
+     "stop_reason": "expansion_limit",
+     "abstract_seconds": 0.39706410001963377,
+     "wall_seconds": 0.4068,
+     "plan_length": 0
+    },
+    {
+     "max_expansions": 1000,
+     "time_limit": 30.0,
+     "solved": false,
+     "expansions": 1000,
+     "stop_reason": "expansion_limit",
+     "abstract_seconds": 0.43417480029165745,
+     "wall_seconds": 0.4437,
+     "plan_length": 0
+    },
+    {
+     "max_expansions": 1000,
+     "time_limit": 60.0,
+     "solved": false,
+     "expansions": 1000,
+     "stop_reason": "expansion_limit",
+     "abstract_seconds": 0.9619395001791418,
+     "wall_seconds": 0.9871,
+     "plan_length": 0
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 1.0,
+     "solved": false,
+     "expansions": 842,
+     "stop_reason": "time_limit",
+     "abstract_seconds": 1.018481600098312,
+     "wall_seconds": 1.0332,
+     "plan_length": 0
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 10.0,
+     "solved": true,
+     "expansions": 3517,
+     "stop_reason": "goal",
+     "abstract_seconds": 3.9844144000671804,
+     "wall_seconds": 4.0449,
+     "plan_length": 10
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 30.0,
+     "solved": true,
+     "expansions": 3517,
+     "stop_reason": "goal",
+     "abstract_seconds": 3.9744543000124395,
+     "wall_seconds": 4.0495,
+     "plan_length": 10
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 60.0,
+     "solved": true,
+     "expansions": 3517,
+     "stop_reason": "goal",
+     "abstract_seconds": 3.8151698000729084,
+     "wall_seconds": 3.8945,
+     "plan_length": 10
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 1.0,
+     "solved": false,
+     "expansions": 900,
+     "stop_reason": "time_limit",
+     "abstract_seconds": 1.002384299878031,
+     "wall_seconds": 1.0212,
+     "plan_length": 0
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 10.0,
+     "solved": true,
+     "expansions": 3517,
+     "stop_reason": "goal",
+     "abstract_seconds": 4.028667700011283,
+     "wall_seconds": 4.1018,
+     "plan_length": 10
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 30.0,
+     "solved": true,
+     "expansions": 3517,
+     "stop_reason": "goal",
+     "abstract_seconds": 3.9724341998808086,
+     "wall_seconds": 4.0452,
+     "plan_length": 10
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 60.0,
+     "solved": true,
+     "expansions": 3517,
+     "stop_reason": "goal",
+     "abstract_seconds": 4.17405360005796,
+     "wall_seconds": 4.2536,
+     "plan_length": 10
+    }
+   ],
+   "engine_grid": [
+    {
+     "node_budget": 100,
+     "solved": true,
+     "prompts": 68,
+     "steps_done": 10,
+     "plan_length": 10,
+     "failure": null,
+     "exec_seconds": 0.173
+    },
+    {
+     "node_budget": 300,
+     "solved": true,
+     "prompts": 68,
+     "steps_done": 10,
+     "plan_length": 10,
+     "failure": null,
+     "exec_seconds": 0.1643
+    },
+    {
+     "node_budget": 1000,
+     "solved": true,
+     "prompts": 68,
+     "steps_done": 10,
+     "plan_length": 10,
+     "failure": null,
+     "exec_seconds": 0.1738
+    }
+   ]
+  },
+  {
+   "case": "math_88021907",
+   "deck": "原神_candidate.ydk",
+   "starter": 36521307,
+   "goal": {
+    "field": [
+     88021907
+    ]
+   },
+   "semantic_extract_sec": 0.6566,
+   "target_generation_sec": 0.00626,
+   "target_counts": {
+    "s1": 15,
+    "s2": 105,
+    "s3": 455
+   },
+   "initial_abstract_actions": 6,
+   "initial_action_gen_sec": 0.00099,
+   "plan_grid": [
+    {
+     "max_expansions": 1000,
+     "time_limit": 1.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.4544996996410191,
+     "wall_seconds": 0.4624,
+     "plan_length": 8
+    },
+    {
+     "max_expansions": 1000,
+     "time_limit": 10.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.38883080007508397,
+     "wall_seconds": 0.3946,
+     "plan_length": 8
+    },
+    {
+     "max_expansions": 1000,
+     "time_limit": 30.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.45432400004938245,
+     "wall_seconds": 0.4645,
+     "plan_length": 8
+    },
+    {
+     "max_expansions": 1000,
+     "time_limit": 60.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.379456200171262,
+     "wall_seconds": 0.3883,
+     "plan_length": 8
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 1.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.44623229978606105,
+     "wall_seconds": 0.453,
+     "plan_length": 8
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 10.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.3985417000949383,
+     "wall_seconds": 0.4033,
+     "plan_length": 8
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 30.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.44874929962679744,
+     "wall_seconds": 0.4559,
+     "plan_length": 8
+    },
+    {
+     "max_expansions": 5000,
+     "time_limit": 60.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.430154699832201,
+     "wall_seconds": 0.4397,
+     "plan_length": 8
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 1.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.47258060006424785,
+     "wall_seconds": 0.4806,
+     "plan_length": 8
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 10.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.5211143000051379,
+     "wall_seconds": 0.5276,
+     "plan_length": 8
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 30.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.4172996999695897,
+     "wall_seconds": 0.4335,
+     "plan_length": 8
+    },
+    {
+     "max_expansions": 30000,
+     "time_limit": 60.0,
+     "solved": true,
+     "expansions": 378,
+     "stop_reason": "goal",
+     "abstract_seconds": 0.4482595003210008,
+     "wall_seconds": 0.455,
+     "plan_length": 8
+    }
+   ],
+   "engine_grid": [
+    {
+     "node_budget": 100,
+     "solved": true,
+     "prompts": 56,
+     "steps_done": 8,
+     "plan_length": 8,
+     "failure": null,
+     "exec_seconds": 0.1765
+    },
+    {
+     "node_budget": 300,
+     "solved": true,
+     "prompts": 56,
+     "steps_done": 8,
+     "plan_length": 8,
+     "failure": null,
+     "exec_seconds": 0.1646
+    },
+    {
+     "node_budget": 1000,
+     "solved": true,
+     "prompts": 56,
+     "steps_done": 8,
+     "plan_length": 8,
+     "failure": null,
+     "exec_seconds": 0.1456
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2124 @@
+{
+ "schema": "r8_starters_v1",
+ "starters": {
+  "13597785": {
+   "starter": 13597785,
+   "name": "耀圣之花诗 卢西娜",
+   "deck": "耀圣_candidate.ydk",
+   "initial_legal_actions": {
+    "prompt": "SELECT_IDLECMD",
+    "labels": [
+     "spsummon:c13597785:2:0",
+     "to_ep"
+    ],
+    "blocked": null
+   },
+   "summary_dirs": [
+    {
+     "dir": "elf_s12",
+     "target_count": 120,
+     "outcomes": {
+      "engine_verified": 35,
+      "search_budget_exhausted": 85
+     },
+     "elapsed_sec": 36.0096,
+     "config": {
+      "algorithm": "greedy",
+      "heuristic": "goal_count",
+      "max_expansions": 1500,
+      "max_repairs": 2,
+      "repair": false,
+      "script_source": "lua",
+      "seed": 7,
+      "time_limit": 6.0
+     }
+    },
+    {
+     "dir": "elf_s3",
+     "target_count": 455,
+     "outcomes": {
+      "engine_verified": 9,
+      "search_budget_exhausted": 446
+     },
+     "elapsed_sec": 110.9436,
+     "config": {
+      "algorithm": "greedy",
+      "heuristic": "goal_count",
+      "max_expansions": 1000,
+      "max_repairs": 2,
+      "repair": false,
+      "script_source": "lua",
+      "seed": 7,
+      "time_limit": 3.0
+     }
+    }
+   ],
+   "verified_targets": [
+    {
+     "size": 1,
+     "codes": [
+      98506199
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      84815190
+     ],
+     "outcome": "engine_verified",
+     "steps": 5,
+     "plan_length": 5
+    },
+    {
+     "size": 1,
+     "codes": [
+      78693036
+     ],
+     "outcome": "engine_verified",
+     "steps": 9,
+     "plan_length": 9
+    },
+    {
+     "size": 1,
+     "codes": [
+      73580471
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      60465049
+     ],
+     "outcome": "engine_verified",
+     "steps": 9,
+     "plan_length": 9
+    },
+    {
+     "size": 1,
+     "codes": [
+      50954680
+     ],
+     "outcome": "engine_verified",
+     "steps": 6,
+     "plan_length": 6
+    },
+    {
+     "size": 1,
+     "codes": [
+      42302563
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      33158448
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      22850702
+     ],
+     "outcome": "engine_verified",
+     "steps": 9,
+     "plan_length": 9
+    },
+    {
+     "size": 1,
+     "codes": [
+      5559570
+     ],
+     "outcome": "engine_verified",
+     "steps": 5,
+     "plan_length": 5
+    }
+   ],
+   "verified_pairs": [
+    {
+     "codes": [
+      84815190,
+      98506199
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      73580471,
+      98506199
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      73580471,
+      84815190
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      50954680,
+      98506199
+     ],
+     "steps": 11
+    },
+    {
+     "codes": [
+      50954680,
+      84815190
+     ],
+     "steps": 12
+    },
+    {
+     "codes": [
+      50954680,
+      73580471
+     ],
+     "steps": 11
+    },
+    {
+     "codes": [
+      42302563,
+      98506199
+     ],
+     "steps": 8
+    },
+    {
+     "codes": [
+      42302563,
+      84815190
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      42302563,
+      73580471
+     ],
+     "steps": 8
+    },
+    {
+     "codes": [
+      42302563,
+      50954680
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      33158448,
+      98506199
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      33158448,
+      84815190
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      33158448,
+      73580471
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      33158448,
+      50954680
+     ],
+     "steps": 11
+    },
+    {
+     "codes": [
+      33158448,
+      42302563
+     ],
+     "steps": 8
+    },
+    {
+     "codes": [
+      22850702,
+      98506199
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      22850702,
+      73580471
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      22850702,
+      50954680
+     ],
+     "steps": 12
+    },
+    {
+     "codes": [
+      22850702,
+      42302563
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      22850702,
+      33158448
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      5559570,
+      98506199
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      5559570,
+      73580471
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      5559570,
+      50954680
+     ],
+     "steps": 13
+    },
+    {
+     "codes": [
+      5559570,
+      42302563
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      5559570,
+      33158448
+     ],
+     "steps": 10
+    }
+   ],
+   "verified_triples": [
+    {
+     "codes": [
+      42302563,
+      84815190,
+      98506199
+     ],
+     "steps": 13
+    },
+    {
+     "codes": [
+      42302563,
+      73580471,
+      98506199
+     ],
+     "steps": 12
+    },
+    {
+     "codes": [
+      42302563,
+      73580471,
+      84815190
+     ],
+     "steps": 13
+    },
+    {
+     "codes": [
+      33158448,
+      42302563,
+      98506199
+     ],
+     "steps": 13
+    },
+    {
+     "codes": [
+      33158448,
+      42302563,
+      84815190
+     ],
+     "steps": 14
+    },
+    {
+     "codes": [
+      33158448,
+      42302563,
+      73580471
+     ],
+     "steps": 13
+    },
+    {
+     "codes": [
+      5559570,
+      42302563,
+      98506199
+     ],
+     "steps": 13
+    },
+    {
+     "codes": [
+      5559570,
+      42302563,
+      73580471
+     ],
+     "steps": 13
+    },
+    {
+     "codes": [
+      5559570,
+      33158448,
+      42302563
+     ],
+     "steps": 14
+    }
+   ],
+   "co_retained_szone_codes": {
+    "64491754": 2
+   },
+   "co_retained_hand_codes": {},
+   "grave_resource_codes": {
+    "13597785": 8,
+    "12375297": 10,
+    "2971090": 2,
+    "5559570": 2,
+    "42302563": 1
+   },
+   "representative_usable_effects": [
+    {
+     "code": 12375297,
+     "effect_id": "e2",
+     "kind": "quick",
+     "event": "EVENT_FREE_CHAIN",
+     "actions": [
+      "synchro_summon"
+     ]
+    },
+    {
+     "code": 12375297,
+     "effect_id": "e3",
+     "kind": "trigger_optional",
+     "event": "EVENT_BE_MATERIAL",
+     "actions": [
+      "to_hand"
+     ]
+    },
+    {
+     "code": 13597785,
+     "effect_id": "e2",
+     "kind": "ignition",
+     "event": null,
+     "actions": [
+      "to_hand"
+     ]
+    },
+    {
+     "code": 13597785,
+     "effect_id": "e3",
+     "kind": "quick",
+     "event": "EVENT_FREE_CHAIN",
+     "actions": [
+      "to_hand"
+     ]
+    },
+    {
+     "code": 33158448,
+     "effect_id": "e3",
+     "kind": "trigger_optional",
+     "event": "EVENT_CHAINING",
+     "actions": []
+    },
+    {
+     "code": 33158448,
+     "effect_id": "e5",
+     "kind": "quick",
+     "event": "EVENT_CHAINING",
+     "actions": []
+    }
+   ],
+   "representative_routes": [
+    {
+     "codes": [
+      98506199
+     ],
+     "goal": {
+      "field": [
+       98506199
+      ]
+     },
+     "plan": [
+      {
+       "op": "self_special",
+       "actor": 13597785,
+       "target": 13597785,
+       "zone": 2,
+       "center_only": true
+      },
+      {
+       "op": "search",
+       "actor": 13597785,
+       "target": 12375297,
+       "effect_id": "e2",
+       "desc_idx": 0
+      },
+      {
+       "op": "normal_summon",
+       "actor": 12375297,
+       "target": 12375297,
+       "zone": 0,
+       "tributes": [],
+       "tribute_codes": []
+      },
+      {
+       "op": "synchro",
+       "target": 98506199,
+       "materials": [
+        12375297,
+        13597785
+       ],
+       "zone": 0,
+       "tuner": 12375297,
+       "non_tuner": [
+        13597785
+       ]
+      }
+     ],
+     "final": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 98506199,
+        "sequence": 0,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       98506199
+      ],
+      "field_slots": {
+       "0": 98506199
+      },
+      "szone": [],
+      "faceup_szone": [],
+      "set_szone": [],
+      "hand": [
+       2971090,
+       4035199,
+       4179849,
+       4392470
+      ],
+      "hand_codes": [
+       2971090,
+       4035199,
+       4179849,
+       4392470
+      ],
+      "grave": [
+       13597785,
+       12375297
+      ],
+      "removed": [],
+      "extra": [
+       33158448,
+       84815190,
+       87188910,
+       22850702,
+       50954680,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       60465049,
+       42302563,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       1,
+       0
+      ],
+      "normal_used": true,
+      "deck_counts": [
+       38,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     }
+    },
+    {
+     "codes": [
+      84815190
+     ],
+     "goal": {
+      "field": [
+       84815190
+      ]
+     },
+     "plan": [
+      {
+       "op": "self_special",
+       "actor": 13597785,
+       "target": 13597785,
+       "zone": 2,
+       "center_only": true
+      },
+      {
+       "op": "search",
+       "actor": 13597785,
+       "target": 12375297,
+       "effect_id": "e2",
+       "desc_idx": 0
+      },
+      {
+       "op": "normal_summon",
+       "actor": 12375297,
+       "target": 12375297,
+       "zone": 0,
+       "tributes": [],
+       "tribute_codes": []
+      },
+      {
+       "op": "level_change",
+       "actor": 12375297,
+       "target": 13597785,
+       "delta": 3,
+       "effect_id": "e2"
+      },
+      {
+       "op": "synchro",
+       "target": 84815190,
+       "materials": [
+        12375297,
+        13597785
+       ],
+       "zone": 0,
+       "tuner": 12375297,
+       "non_tuner": [
+        13597785
+       ]
+      }
+     ],
+     "final": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 84815190,
+        "sequence": 0,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       84815190
+      ],
+      "field_slots": {
+       "0": 84815190
+      },
+      "szone": [],
+      "faceup_szone": [],
+      "set_szone": [],
+      "hand": [
+       2971090,
+       4035199,
+       4179849,
+       4392470
+      ],
+      "hand_codes": [
+       2971090,
+       4035199,
+       4179849,
+       4392470
+      ],
+      "grave": [
+       13597785,
+       12375297
+      ],
+      "removed": [],
+      "extra": [
+       33158448,
+       87188910,
+       22850702,
+       50954680,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       98506199,
+       60465049,
+       42302563,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       1,
+       0
+      ],
+      "normal_used": true,
+      "deck_counts": [
+       38,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     }
+    }
+   ]
+  },
+  "59581480": {
+   "starter": 59581480,
+   "name": "耀圣之波诗 狄娜",
+   "deck": "耀圣_candidate.ydk",
+   "initial_legal_actions": {
+    "prompt": "SELECT_IDLECMD",
+    "labels": [
+     "spsummon:c59581480:2:0",
+     "to_ep"
+    ],
+    "blocked": null
+   },
+   "summary_dirs": [
+    {
+     "dir": "elf_59581480",
+     "target_count": 120,
+     "outcomes": {
+      "engine_verified": 36,
+      "search_budget_exhausted": 84
+     },
+     "elapsed_sec": 20.0044,
+     "config": {
+      "algorithm": "greedy",
+      "heuristic": "goal_count",
+      "max_expansions": 1000,
+      "max_repairs": 2,
+      "repair": false,
+      "script_source": "lua",
+      "seed": 7,
+      "time_limit": 4.0
+     }
+    }
+   ],
+   "verified_targets": [
+    {
+     "size": 1,
+     "codes": [
+      98506199
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      84815190
+     ],
+     "outcome": "engine_verified",
+     "steps": 5,
+     "plan_length": 5
+    },
+    {
+     "size": 1,
+     "codes": [
+      78693036
+     ],
+     "outcome": "engine_verified",
+     "steps": 8,
+     "plan_length": 8
+    },
+    {
+     "size": 1,
+     "codes": [
+      73580471
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      60465049
+     ],
+     "outcome": "engine_verified",
+     "steps": 8,
+     "plan_length": 8
+    },
+    {
+     "size": 1,
+     "codes": [
+      50954680
+     ],
+     "outcome": "engine_verified",
+     "steps": 6,
+     "plan_length": 6
+    },
+    {
+     "size": 1,
+     "codes": [
+      42302563
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      33158448
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      5559570
+     ],
+     "outcome": "engine_verified",
+     "steps": 5,
+     "plan_length": 5
+    }
+   ],
+   "verified_pairs": [
+    {
+     "codes": [
+      84815190,
+      98506199
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      73580471,
+      98506199
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      73580471,
+      84815190
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      50954680,
+      98506199
+     ],
+     "steps": 11
+    },
+    {
+     "codes": [
+      50954680,
+      84815190
+     ],
+     "steps": 12
+    },
+    {
+     "codes": [
+      50954680,
+      73580471
+     ],
+     "steps": 11
+    },
+    {
+     "codes": [
+      42302563,
+      98506199
+     ],
+     "steps": 8
+    },
+    {
+     "codes": [
+      42302563,
+      84815190
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      42302563,
+      78693036
+     ],
+     "steps": 12
+    },
+    {
+     "codes": [
+      42302563,
+      73580471
+     ],
+     "steps": 8
+    },
+    {
+     "codes": [
+      42302563,
+      60465049
+     ],
+     "steps": 12
+    },
+    {
+     "codes": [
+      42302563,
+      50954680
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      33158448,
+      98506199
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      33158448,
+      84815190
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      33158448,
+      73580471
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      33158448,
+      50954680
+     ],
+     "steps": 11
+    },
+    {
+     "codes": [
+      33158448,
+      42302563
+     ],
+     "steps": 8
+    },
+    {
+     "codes": [
+      22850702,
+      98506199
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      22850702,
+      73580471
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      22850702,
+      50954680
+     ],
+     "steps": 12
+    },
+    {
+     "codes": [
+      22850702,
+      42302563
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      22850702,
+      33158448
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      5559570,
+      98506199
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      5559570,
+      73580471
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      5559570,
+      50954680
+     ],
+     "steps": 12
+    },
+    {
+     "codes": [
+      5559570,
+      42302563
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      5559570,
+      33158448
+     ],
+     "steps": 10
+    }
+   ],
+   "verified_triples": [],
+   "co_retained_szone_codes": {
+    "64491754": 8
+   },
+   "co_retained_hand_codes": {},
+   "grave_resource_codes": {
+    "59581480": 8,
+    "2971090": 8,
+    "12375297": 10,
+    "5559570": 2,
+    "42302563": 1
+   },
+   "representative_usable_effects": [
+    {
+     "code": 12375297,
+     "effect_id": "e2",
+     "kind": "quick",
+     "event": "EVENT_FREE_CHAIN",
+     "actions": [
+      "synchro_summon"
+     ]
+    },
+    {
+     "code": 12375297,
+     "effect_id": "e3",
+     "kind": "trigger_optional",
+     "event": "EVENT_BE_MATERIAL",
+     "actions": [
+      "to_hand"
+     ]
+    },
+    {
+     "code": 33158448,
+     "effect_id": "e3",
+     "kind": "trigger_optional",
+     "event": "EVENT_CHAINING",
+     "actions": []
+    },
+    {
+     "code": 33158448,
+     "effect_id": "e5",
+     "kind": "quick",
+     "event": "EVENT_CHAINING",
+     "actions": []
+    },
+    {
+     "code": 59581480,
+     "effect_id": "e2",
+     "kind": "ignition",
+     "event": null,
+     "actions": [
+      "place_zone"
+     ]
+    },
+    {
+     "code": 59581480,
+     "effect_id": "e3",
+     "kind": "quick",
+     "event": "EVENT_FREE_CHAIN",
+     "actions": [
+      "to_hand"
+     ]
+    },
+    {
+     "code": 64491754,
+     "effect_id": "e3",
+     "kind": "ignition",
+     "event": null,
+     "actions": [
+      "special_summon",
+      "cost_send_to_grave"
+     ]
+    }
+   ],
+   "representative_routes": [
+    {
+     "codes": [
+      98506199
+     ],
+     "goal": {
+      "field": [
+       98506199
+      ]
+     },
+     "plan": [
+      {
+       "op": "self_special",
+       "actor": 59581480,
+       "target": 59581480,
+       "zone": 2,
+       "center_only": true
+      },
+      {
+       "op": "place_zone",
+       "actor": 59581480,
+       "target": 64491754,
+       "szone_seq": 0,
+       "from": "LOCATION_DECK",
+       "effect_id": "e2",
+       "desc_idx": 0,
+       "faceup": true
+      },
+      {
+       "op": "special_summon",
+       "actor": 64491754,
+       "target": 12375297,
+       "zone": 0,
+       "from": "LOCATION_DECK",
+       "position": 4,
+       "effect_id": "e3",
+       "desc_idx": 0,
+       "cost": 2971090,
+       "cost_from": "LOCATION_HAND"
+      },
+      {
+       "op": "synchro",
+       "target": 98506199,
+       "materials": [
+        12375297,
+        59581480
+       ],
+       "zone": 0,
+       "tuner": 12375297,
+       "non_tuner": [
+        59581480
+       ]
+      }
+     ],
+     "final": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 98506199,
+        "sequence": 0,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       98506199
+      ],
+      "field_slots": {
+       "0": 98506199
+      },
+      "szone": [
+       {
+        "code": 64491754,
+        "sequence": 0,
+        "position": 5,
+        "faceup": true
+       }
+      ],
+      "faceup_szone": [
+       64491754
+      ],
+      "set_szone": [],
+      "hand": [
+       4035199,
+       4179849,
+       4392470
+      ],
+      "hand_codes": [
+       4035199,
+       4179849,
+       4392470
+      ],
+      "grave": [
+       59581480,
+       2971090,
+       12375297
+      ],
+      "removed": [],
+      "extra": [
+       33158448,
+       84815190,
+       87188910,
+       22850702,
+       50954680,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       60465049,
+       42302563,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       0,
+       0
+      ],
+      "normal_used": false,
+      "deck_counts": [
+       37,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": true,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     }
+    },
+    {
+     "codes": [
+      84815190
+     ],
+     "goal": {
+      "field": [
+       84815190
+      ]
+     },
+     "plan": [
+      {
+       "op": "self_special",
+       "actor": 59581480,
+       "target": 59581480,
+       "zone": 2,
+       "center_only": true
+      },
+      {
+       "op": "place_zone",
+       "actor": 59581480,
+       "target": 64491754,
+       "szone_seq": 0,
+       "from": "LOCATION_DECK",
+       "effect_id": "e2",
+       "desc_idx": 0,
+       "faceup": true
+      },
+      {
+       "op": "special_summon",
+       "actor": 64491754,
+       "target": 12375297,
+       "zone": 0,
+       "from": "LOCATION_DECK",
+       "position": 4,
+       "effect_id": "e3",
+       "desc_idx": 0,
+       "cost": 2971090,
+       "cost_from": "LOCATION_HAND"
+      },
+      {
+       "op": "level_change",
+       "actor": 12375297,
+       "target": 59581480,
+       "delta": 3,
+       "effect_id": "e2"
+      },
+      {
+       "op": "synchro",
+       "target": 84815190,
+       "materials": [
+        12375297,
+        59581480
+       ],
+       "zone": 0,
+       "tuner": 12375297,
+       "non_tuner": [
+        59581480
+       ]
+      }
+     ],
+     "final": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 84815190,
+        "sequence": 0,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       84815190
+      ],
+      "field_slots": {
+       "0": 84815190
+      },
+      "szone": [
+       {
+        "code": 64491754,
+        "sequence": 0,
+        "position": 5,
+        "faceup": true
+       }
+      ],
+      "faceup_szone": [
+       64491754
+      ],
+      "set_szone": [],
+      "hand": [
+       4035199,
+       4179849,
+       4392470
+      ],
+      "hand_codes": [
+       4035199,
+       4179849,
+       4392470
+      ],
+      "grave": [
+       59581480,
+       2971090,
+       12375297
+      ],
+      "removed": [],
+      "extra": [
+       33158448,
+       87188910,
+       22850702,
+       50954680,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       98506199,
+       60465049,
+       42302563,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       0,
+       0
+      ],
+      "normal_used": false,
+      "deck_counts": [
+       37,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": true,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     }
+    }
+   ]
+  },
+  "56651978": {
+   "starter": 56651978,
+   "name": "耀圣之风诗 蕾吉娜",
+   "deck": "耀圣_candidate.ydk",
+   "initial_legal_actions": {
+    "prompt": "SELECT_IDLECMD",
+    "labels": [
+     "to_ep"
+    ],
+    "blocked": null
+   },
+   "summary_dirs": [
+    {
+     "dir": "elf_56651978",
+     "target_count": 120,
+     "outcomes": {
+      "abstract_model_not_found": 120
+     },
+     "elapsed_sec": 1.9978,
+     "config": {
+      "algorithm": "greedy",
+      "heuristic": "goal_count",
+      "max_expansions": 1000,
+      "max_repairs": 2,
+      "repair": false,
+      "script_source": "lua",
+      "seed": 7,
+      "time_limit": 4.0
+     }
+    }
+   ],
+   "verified_targets": [],
+   "verified_pairs": [],
+   "verified_triples": [],
+   "co_retained_szone_codes": {},
+   "co_retained_hand_codes": {},
+   "grave_resource_codes": {},
+   "representative_usable_effects": [],
+   "representative_routes": []
+  },
+  "64491754": {
+   "starter": 64491754,
+   "name": "耀圣之诗～回乡之平行体～",
+   "deck": "耀圣_candidate.ydk",
+   "initial_legal_actions": {
+    "prompt": "SELECT_IDLECMD",
+    "labels": [
+     "sset:c64491754:2:0",
+     "activate:c64491754:2:0:d0",
+     "to_ep"
+    ],
+    "blocked": null
+   },
+   "summary_dirs": [
+    {
+     "dir": "elf_64491754",
+     "target_count": 120,
+     "outcomes": {
+      "abstract_reachable_not_engine_verified": 13,
+      "engine_verified": 19,
+      "search_budget_exhausted": 88
+     },
+     "elapsed_sec": 20.8085,
+     "config": {
+      "algorithm": "greedy",
+      "heuristic": "goal_count",
+      "max_expansions": 1000,
+      "max_repairs": 2,
+      "repair": false,
+      "script_source": "lua",
+      "seed": 7,
+      "time_limit": 4.0
+     }
+    }
+   ],
+   "verified_targets": [
+    {
+     "size": 1,
+     "codes": [
+      98506199
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      84815190
+     ],
+     "outcome": "engine_verified",
+     "steps": 5,
+     "plan_length": 5
+    },
+    {
+     "size": 1,
+     "codes": [
+      73580471
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      50954680
+     ],
+     "outcome": "engine_verified",
+     "steps": 6,
+     "plan_length": 6
+    },
+    {
+     "size": 1,
+     "codes": [
+      42302563
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      33158448
+     ],
+     "outcome": "engine_verified",
+     "steps": 4,
+     "plan_length": 4
+    },
+    {
+     "size": 1,
+     "codes": [
+      5559570
+     ],
+     "outcome": "engine_verified",
+     "steps": 5,
+     "plan_length": 5
+    }
+   ],
+   "verified_pairs": [
+    {
+     "codes": [
+      42302563,
+      98506199
+     ],
+     "steps": 8
+    },
+    {
+     "codes": [
+      42302563,
+      84815190
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      42302563,
+      73580471
+     ],
+     "steps": 8
+    },
+    {
+     "codes": [
+      42302563,
+      50954680
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      33158448,
+      42302563
+     ],
+     "steps": 8
+    },
+    {
+     "codes": [
+      22850702,
+      98506199
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      22850702,
+      73580471
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      22850702,
+      50954680
+     ],
+     "steps": 12
+    },
+    {
+     "codes": [
+      22850702,
+      42302563
+     ],
+     "steps": 9
+    },
+    {
+     "codes": [
+      22850702,
+      33158448
+     ],
+     "steps": 10
+    },
+    {
+     "codes": [
+      5559570,
+      50954680
+     ],
+     "steps": 12
+    },
+    {
+     "codes": [
+      5559570,
+      42302563
+     ],
+     "steps": 9
+    }
+   ],
+   "verified_triples": [],
+   "co_retained_szone_codes": {
+    "64491754": 7
+   },
+   "co_retained_hand_codes": {},
+   "grave_resource_codes": {
+    "2971090": 8,
+    "12375297": 8,
+    "56651978": 8,
+    "42302563": 1,
+    "64491754": 1
+   },
+   "representative_usable_effects": [
+    {
+     "code": 12375297,
+     "effect_id": "e2",
+     "kind": "quick",
+     "event": "EVENT_FREE_CHAIN",
+     "actions": [
+      "synchro_summon"
+     ]
+    },
+    {
+     "code": 12375297,
+     "effect_id": "e3",
+     "kind": "trigger_optional",
+     "event": "EVENT_BE_MATERIAL",
+     "actions": [
+      "to_hand"
+     ]
+    },
+    {
+     "code": 42302563,
+     "effect_id": "e2",
+     "kind": "quick",
+     "event": "EVENT_FREE_CHAIN",
+     "actions": [
+      "special_summon"
+     ]
+    },
+    {
+     "code": 56651978,
+     "effect_id": "e1",
+     "kind": "quick",
+     "event": "EVENT_FREE_CHAIN",
+     "actions": [
+      "special_summon",
+      "cost_send_to_grave"
+     ]
+    },
+    {
+     "code": 56651978,
+     "effect_id": "e2",
+     "kind": "trigger_optional",
+     "event": "EVENT_SUMMON_SUCCESS",
+     "actions": [
+      "special_summon"
+     ]
+    },
+    {
+     "code": 56651978,
+     "effect_id": "e3",
+     "kind": "trigger_optional",
+     "event": "EVENT_SPSUMMON_SUCCESS",
+     "actions": [
+      "special_summon"
+     ]
+    },
+    {
+     "code": 56651978,
+     "effect_id": "e4",
+     "kind": "trigger_optional",
+     "event": "EVENT_BE_MATERIAL",
+     "actions": [
+      "to_hand"
+     ]
+    },
+    {
+     "code": 64491754,
+     "effect_id": "e3",
+     "kind": "ignition",
+     "event": null,
+     "actions": [
+      "special_summon",
+      "cost_send_to_grave"
+     ]
+    }
+   ],
+   "representative_routes": [
+    {
+     "codes": [
+      98506199
+     ],
+     "goal": {
+      "field": [
+       98506199
+      ]
+     },
+     "plan": [
+      {
+       "op": "activate_szone",
+       "actor": 64491754,
+       "target": 64491754,
+       "szone_seq": 0,
+       "faceup": true
+      },
+      {
+       "op": "special_summon",
+       "actor": 64491754,
+       "target": 56651978,
+       "zone": 2,
+       "from": "LOCATION_DECK",
+       "position": 4,
+       "effect_id": "e3",
+       "desc_idx": 0,
+       "cost": 2971090,
+       "cost_from": "LOCATION_HAND"
+      },
+      {
+       "op": "special_summon",
+       "actor": 56651978,
+       "target": 12375297,
+       "zone": 0,
+       "from": "LOCATION_DECK",
+       "position": 1,
+       "effect_id": "e3",
+       "desc_idx": 1
+      },
+      {
+       "op": "synchro",
+       "target": 98506199,
+       "materials": [
+        12375297,
+        56651978
+       ],
+       "zone": 0,
+       "tuner": 12375297,
+       "non_tuner": [
+        56651978
+       ]
+      }
+     ],
+     "final": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 98506199,
+        "sequence": 0,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       98506199
+      ],
+      "field_slots": {
+       "0": 98506199
+      },
+      "szone": [
+       {
+        "code": 64491754,
+        "sequence": 0,
+        "position": 5,
+        "faceup": true
+       }
+      ],
+      "faceup_szone": [
+       64491754
+      ],
+      "set_szone": [],
+      "hand": [
+       4035199,
+       4179849,
+       4392470
+      ],
+      "hand_codes": [
+       4035199,
+       4179849,
+       4392470
+      ],
+      "grave": [
+       2971090,
+       12375297,
+       56651978
+      ],
+      "removed": [],
+      "extra": [
+       33158448,
+       84815190,
+       87188910,
+       22850702,
+       50954680,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       60465049,
+       42302563,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       0,
+       0
+      ],
+      "normal_used": false,
+      "deck_counts": [
+       37,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": true,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     }
+    },
+    {
+     "codes": [
+      84815190
+     ],
+     "goal": {
+      "field": [
+       84815190
+      ]
+     },
+     "plan": [
+      {
+       "op": "activate_szone",
+       "actor": 64491754,
+       "target": 64491754,
+       "szone_seq": 0,
+       "faceup": true
+      },
+      {
+       "op": "special_summon",
+       "actor": 64491754,
+       "target": 56651978,
+       "zone": 2,
+       "from": "LOCATION_DECK",
+       "position": 4,
+       "effect_id": "e3",
+       "desc_idx": 0,
+       "cost": 2971090,
+       "cost_from": "LOCATION_HAND"
+      },
+      {
+       "op": "special_summon",
+       "actor": 56651978,
+       "target": 12375297,
+       "zone": 0,
+       "from": "LOCATION_DECK",
+       "position": 1,
+       "effect_id": "e3",
+       "desc_idx": 1
+      },
+      {
+       "op": "level_change",
+       "actor": 12375297,
+       "target": 56651978,
+       "delta": 3,
+       "effect_id": "e2"
+      },
+      {
+       "op": "synchro",
+       "target": 84815190,
+       "materials": [
+        12375297,
+        56651978
+       ],
+       "zone": 0,
+       "tuner": 12375297,
+       "non_tuner": [
+        56651978
+       ]
+      }
+     ],
+     "final": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 84815190,
+        "sequence": 0,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       84815190
+      ],
+      "field_slots": {
+       "0": 84815190
+      },
+      "szone": [
+       {
+        "code": 64491754,
+        "sequence": 0,
+        "position": 5,
+        "faceup": true
+       }
+      ],
+      "faceup_szone": [
+       64491754
+      ],
+      "set_szone": [],
+      "hand": [
+       4035199,
+       4179849,
+       4392470
+      ],
+      "hand_codes": [
+       4035199,
+       4179849,
+       4392470
+      ],
+      "grave": [
+       2971090,
+       12375297,
+       56651978
+      ],
+      "removed": [],
+      "extra": [
+       33158448,
+       87188910,
+       22850702,
+       50954680,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       98506199,
+       60465049,
+       42302563,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       0,
+       0
+      ],
+      "normal_used": false,
+      "deck_counts": [
+       37,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": true,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     }
+    }
+   ]
+  },
+  "97556336": {
+   "starter": 97556336,
+   "name": "无垢者 米底乌斯",
+   "deck": "耀圣_candidate.ydk",
+   "initial_legal_actions": {
+    "prompt": "SELECT_IDLECMD",
+    "labels": [
+     "summon:c97556336:2:0",
+     "mset:c97556336:2:0",
+     "to_ep"
+    ],
+    "blocked": null
+   },
+   "summary_dirs": [
+    {
+     "dir": "elf_97556336",
+     "target_count": 120,
+     "outcomes": {
+      "abstract_model_not_found": 119,
+      "abstract_reachable_not_engine_verified": 1
+     },
+     "elapsed_sec": 2.0279,
+     "config": {
+      "algorithm": "greedy",
+      "heuristic": "goal_count",
+      "max_expansions": 1000,
+      "max_repairs": 2,
+      "repair": false,
+      "script_source": "lua",
+      "seed": 7,
+      "time_limit": 4.0
+     }
+    }
+   ],
+   "verified_targets": [],
+   "verified_pairs": [],
+   "verified_triples": [],
+   "co_retained_szone_codes": {},
+   "co_retained_hand_codes": {},
+   "grave_resource_codes": {},
+   "representative_usable_effects": [],
+   "representative_routes": []
+  },
+  "70488851": {
+   "starter": 70488851,
+   "name": "混绝狱神 比托利姆",
+   "deck": "耀圣_candidate.ydk",
+   "initial_legal_actions": {
+    "prompt": "SELECT_IDLECMD",
+    "labels": [
+     "activate:c70488851:2:0:d1160",
+     "to_ep"
+    ],
+    "blocked": null
+   },
+   "summary_dirs": [
+    {
+     "dir": "elf_70488851",
+     "target_count": 120,
+     "outcomes": {
+      "abstract_model_not_found": 120
+     },
+     "elapsed_sec": 2.0069,
+     "config": {
+      "algorithm": "greedy",
+      "heuristic": "goal_count",
+      "max_expansions": 1000,
+      "max_repairs": 2,
+      "repair": false,
+      "script_source": "lua",
+      "seed": 7,
+      "time_limit": 4.0
+     }
+    }
+   ],
+   "verified_targets": [],
+   "verified_pairs": [],
+   "verified_triples": [],
+   "co_retained_szone_codes": {},
+   "co_retained_hand_codes": {},
+   "grave_resource_codes": {},
+   "representative_usable_effects": [],
+   "representative_routes": []
+  },
+  "25661743": {
+   "starter": 25661743,
+   "name": "绝解的狱神门-忒耳弥努斯",
+   "deck": "耀圣_candidate.ydk",
+   "initial_legal_actions": {
+    "prompt": "SELECT_IDLECMD",
+    "labels": [
+     "sset:c25661743:2:0",
+     "activate:c25661743:2:0:d410587888",
+     "to_ep"
+    ],
+    "blocked": null
+   },
+   "summary_dirs": [
+    {
+     "dir": "elf_25661743",
+     "target_count": 120,
+     "outcomes": {
+      "abstract_model_not_found": 120
+     },
+     "elapsed_sec": 2.3384,
+     "config": {
+      "algorithm": "greedy",
+      "heuristic": "goal_count",
+      "max_expansions": 1000,
+      "max_repairs": 2,
+      "repair": false,
+      "script_source": "lua",
+      "seed": 7,
+      "time_limit": 4.0
+     }
+    }
+   ],
+   "verified_targets": [],
+   "verified_pairs": [],
+   "verified_triples": [],
+   "co_retained_szone_codes": {},
+   "co_retained_hand_codes": {},
+   "grave_resource_codes": {},
+   "representative_usable_effects": [],
+   "representative_routes": []
+  }
+ }
+}

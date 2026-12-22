@@ -103,6 +103,10 @@ class PlanExecutor(PlanExecutorBase):
             if note:
                 self._note("place_zone_fallback", note=note)
             return choice, "place", None, st
+        if name == "SELECT_OPTION":
+            opt = next((c for c in legal
+                        if c["label"].startswith("option:")), legal[0])
+            return opt, "default_option", None, None
         if name in ("SELECT_CARD", "SELECT_SUM"):
             st = (self.pending or {}).get("step")
             choice, err = choose_card(legal, name, self.pending, self.facts)

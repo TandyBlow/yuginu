@@ -1,0 +1,433 @@
+{
+ "id": "t0012_s1_30342076",
+ "size": 1,
+ "codes": [
+  30342076
+ ],
+ "goal": {
+  "field": [
+   30342076
+  ]
+ },
+ "profile": {
+  "target_codes": [
+   30342076
+  ],
+  "procedures": [
+   {
+    "code": 30342076,
+    "method": "link",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   }
+  ],
+  "semantics_unsupported": [],
+  "static_material_impossible": [],
+  "statically_impossible": false,
+  "supported": true
+ },
+ "plan": {
+  "solved": true,
+  "stats": {
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "label": "greedy_best_first_goal_count",
+   "expansions": 3,
+   "generated": 8,
+   "solved": true,
+   "plan_length": 2,
+   "plan_cost": 2.0,
+   "abstract_seconds": 0.0007486999966204166,
+   "stop_reason": "goal",
+   "heuristic_info": {
+    "name": "goal_count"
+   },
+   "initial_h": 1.0,
+   "final_h": 0.0,
+   "best_h": 0.0,
+   "reopened_lower_g": 0,
+   "stale_skipped": 0
+  },
+  "steps": [
+   {
+    "op": "normal_summon",
+    "actor": 36521307,
+    "target": 36521307,
+    "zone": 0,
+    "tributes": [],
+    "tribute_codes": []
+   },
+   {
+    "op": "link",
+    "target": 30342076,
+    "materials": [
+     36521307
+    ],
+    "zone": 5,
+    "link_contributions": [
+     1
+    ]
+   }
+  ]
+ },
+ "exec": {
+  "solved": true,
+  "end_status": "goal",
+  "plan_executed": true,
+  "steps_done": 2,
+  "plan_length": 2,
+  "prompts": 11,
+  "elapsed_sec": 0.0248,
+  "failure": null,
+  "notes": [],
+  "goal_missing": [],
+  "goal_hit_step": 11,
+  "core_errors": [],
+  "final": {
+   "turn_player": 0,
+   "turn_count": 1,
+   "phase": 4,
+   "field": [
+    {
+     "code": 30342076,
+     "sequence": 5,
+     "position": 1,
+     "overlays": []
+    }
+   ],
+   "field_codes": [
+    30342076
+   ],
+   "field_slots": {
+    "5": 30342076
+   },
+   "szone": [],
+   "faceup_szone": [],
+   "set_szone": [],
+   "hand": [
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "hand_codes": [
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "grave": [
+    36521307
+   ],
+   "removed": [],
+   "extra": [
+    60303245,
+    24842059,
+    59859086,
+    68934651,
+    13203964,
+    85692042,
+    64211118,
+    39138610,
+    92422871,
+    46947713,
+    52698008,
+    88021907,
+    61668670,
+    16926971
+   ],
+   "extra_codes": [],
+   "overlays": [],
+   "normal_activity": [
+    1,
+    0
+   ],
+   "normal_used": true,
+   "deck_counts": [
+    40,
+    0
+   ],
+   "locks": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    }
+   }
+  }
+ },
+ "timings": {
+  "plan_sec": 0.000769,
+  "exec_sec": 0.027243,
+  "abstract_sec": 0.000749
+ },
+ "outcome": "engine_verified",
+ "repair": {
+  "repairs": 0,
+  "attempts": [
+   {
+    "attempt": 0,
+    "planned": true,
+    "plan_length": 2,
+    "plan_expansions": 3,
+    "exec_solved": true,
+    "steps_done": 2,
+    "failure": null
+   }
+  ],
+  "constraints": [],
+  "diagnosis": null
+ },
+ "witness_entries": [
+  {
+   "kind": "i",
+   "value": 0,
+   "label": "summon:c36521307:2:0",
+   "pt": "SELECT_IDLECMD",
+   "ph": "da1dbc9a65fcec34"
+  },
+  {
+   "kind": "b",
+   "value": "000400",
+   "label": "place:0/4/0",
+   "pt": "SELECT_PLACE",
+   "ph": "54446c182d54bf19"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "9c295866e61a4c7e"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "e9c573f74da656c5"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "2350220aa321233b"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "a925d550be362321"
+  },
+  {
+   "kind": "i",
+   "value": 1,
+   "label": "spsummon:c30342076:64:1",
+   "pt": "SELECT_IDLECMD",
+   "ph": "d7ad042739c4e09e"
+  },
+  {
+   "kind": "b",
+   "value": "0100",
+   "label": "unselect_pick:c36521307@p0:4:0:i0",
+   "pt": "SELECT_UNSELECT_CARD",
+   "ph": "3aec2580cc2d06ce"
+  },
+  {
+   "kind": "b",
+   "value": "000405",
+   "label": "place:0/4/5",
+   "pt": "SELECT_PLACE",
+   "ph": "e603b835531be706"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "9c295866e61a4c7e"
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "e9c573f74da656c5"
+  }
+ ],
+ "witness_trace": [
+  {
+   "i": 0,
+   "prompt": "SELECT_IDLECMD",
+   "label": "summon:c36521307:2:0",
+   "note": "plan_step_0:normal_summon",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 1,
+   "prompt": "SELECT_PLACE",
+   "label": "place:0/4/0",
+   "note": "place",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 2,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 3,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 4,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 5,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 1,
+   "pending": 0
+  },
+  {
+   "i": 6,
+   "prompt": "SELECT_IDLECMD",
+   "label": "spsummon:c30342076:64:1",
+   "note": "plan_step_1:link",
+   "cursor": 2,
+   "pending": 1
+  },
+  {
+   "i": 7,
+   "prompt": "SELECT_UNSELECT_CARD",
+   "label": "unselect_pick:c36521307@p0:4:0:i0",
+   "note": "fallback:SELECT_UNSELECT_CARD",
+   "cursor": 2,
+   "pending": 1
+  },
+  {
+   "i": 8,
+   "prompt": "SELECT_PLACE",
+   "label": "place:0/4/5",
+   "note": "place",
+   "cursor": 2,
+   "pending": 1
+  },
+  {
+   "i": 9,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "auto",
+   "cursor": 2,
+   "pending": 1
+  },
+  {
+   "i": 10,
+   "prompt": "SELECT_CHAIN",
+   "label": "no_chain",
+   "note": "opponent",
+   "cursor": 2,
+   "pending": 1
+  }
+ ],
+ "final_summary": {
+  "turn_player": 0,
+  "turn_count": 1,
+  "phase": 4,
+  "field": [
+   {
+    "code": 30342076,
+    "sequence": 5,
+    "position": 1,
+    "overlays": []
+   }
+  ],
+  "field_codes": [
+   30342076
+  ],
+  "field_slots": {
+   "5": 30342076
+  },
+  "szone": [],
+  "faceup_szone": [],
+  "set_szone": [],
+  "hand": [
+   2971090,
+   4035199,
+   4179849,
+   4392470
+  ],
+  "hand_codes": [
+   2971090,
+   4035199,
+   4179849,
+   4392470
+  ],
+  "grave": [
+   36521307
+  ],
+  "removed": [],
+  "extra": [
+   60303245,
+   24842059,
+   59859086,
+   68934651,
+   13203964,
+   85692042,
+   64211118,
+   39138610,
+   92422871,
+   46947713,
+   52698008,
+   88021907,
+   61668670,
+   16926971
+  ],
+  "extra_codes": [],
+  "overlays": [],
+  "normal_activity": [
+   1,
+   0
+  ],
+  "normal_used": true,
+  "deck_counts": [
+   40,
+   0
+  ],
+  "locks": {
+   "0": {
+    "cannot_ss": false,
+    "cannot_summon": false,
+    "cannot_activate": false
+   },
+   "1": {
+    "cannot_ss": false,
+    "cannot_summon": false,
+    "cannot_activate": false
+   }
+  }
+ }
+}

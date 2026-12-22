@@ -1,0 +1,81 @@
+{
+ "id": "t0436_s3_5559570_22850702_78693036",
+ "size": 3,
+ "codes": [
+  5559570,
+  22850702,
+  78693036
+ ],
+ "goal": {
+  "field": [
+   5559570,
+   22850702,
+   78693036
+  ]
+ },
+ "profile": {
+  "target_codes": [
+   5559570,
+   22850702,
+   78693036
+  ],
+  "procedures": [
+   {
+    "code": 5559570,
+    "method": "synchro",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   },
+   {
+    "code": 22850702,
+    "method": "synchro",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   },
+   {
+    "code": 78693036,
+    "method": "synchro",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   }
+  ],
+  "semantics_unsupported": [],
+  "static_material_impossible": [],
+  "statically_impossible": false,
+  "supported": true
+ },
+ "plan": {
+  "solved": false,
+  "stats": {
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "label": "greedy_best_first_goal_count",
+   "expansions": 1000,
+   "generated": 4610,
+   "solved": false,
+   "plan_length": 0,
+   "plan_cost": 0.0,
+   "abstract_seconds": 1.2109882002696395,
+   "stop_reason": "expansion_limit",
+   "heuristic_info": {
+    "name": "goal_count"
+   },
+   "initial_h": 3.0,
+   "final_h": null,
+   "best_h": 2.0,
+   "reopened_lower_g": 0,
+   "stale_skipped": 0
+  },
+  "steps": []
+ },
+ "exec": null,
+ "timings": {
+  "plan_sec": 1.238614,
+  "exec_sec": 1e-06,
+  "abstract_sec": 1.210988
+ },
+ "outcome": "search_budget_exhausted"
+}

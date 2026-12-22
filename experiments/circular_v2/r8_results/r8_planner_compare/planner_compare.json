@@ -1,0 +1,695 @@
+{
+ "schema": "r8_planner_compare_v1",
+ "max_expansions": 1200,
+ "time_limit": 8.0,
+ "rows": [
+  {
+   "case": "elf_pair",
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "solved_abstract": true,
+   "expansions": 203,
+   "generated": 512,
+   "stop_reason": "goal",
+   "plan_length": 12,
+   "abstract_seconds": 0.07340600015595555,
+   "wall_seconds": 0.0743,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0,
+   "engine_verified": true,
+   "exec_failure": null,
+   "steps_done": 12,
+   "plan_length_exec": 12,
+   "exec_seconds": 0.0736
+  },
+  {
+   "case": "elf_pair",
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "goal_count",
+   "solved_abstract": false,
+   "expansions": 1200,
+   "generated": 4597,
+   "stop_reason": "expansion_limit",
+   "plan_length": 0,
+   "abstract_seconds": 0.5032457001507282,
+   "wall_seconds": 0.5139,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "elf_pair",
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "h_add",
+   "solved_abstract": false,
+   "expansions": 1200,
+   "generated": 5743,
+   "stop_reason": "expansion_limit",
+   "plan_length": 0,
+   "abstract_seconds": 6.7092285002581775,
+   "wall_seconds": 6.7495,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "elf_pair",
+   "goal": {
+    "field": [
+     84815190,
+     50954680
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "h_max",
+   "solved_abstract": false,
+   "expansions": 737,
+   "generated": 3137,
+   "stop_reason": "time_limit",
+   "plan_length": 0,
+   "abstract_seconds": 8.003425799775869,
+   "wall_seconds": 8.02,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "elf_full",
+   "goal": {
+    "field": [
+     84815190
+    ],
+    "faceup_szone": [
+     64491754,
+     24092792
+    ],
+    "hand": [
+     56651978
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "solved_abstract": true,
+   "expansions": 478,
+   "generated": 993,
+   "stop_reason": "goal",
+   "plan_length": 13,
+   "abstract_seconds": 0.5040219998918474,
+   "wall_seconds": 0.5085,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0,
+   "engine_verified": true,
+   "exec_failure": null,
+   "steps_done": 13,
+   "plan_length_exec": 13,
+   "exec_seconds": 0.1823
+  },
+  {
+   "case": "elf_full",
+   "goal": {
+    "field": [
+     84815190
+    ],
+    "faceup_szone": [
+     64491754,
+     24092792
+    ],
+    "hand": [
+     56651978
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "goal_count",
+   "solved_abstract": false,
+   "expansions": 1200,
+   "generated": 4605,
+   "stop_reason": "expansion_limit",
+   "plan_length": 0,
+   "abstract_seconds": 1.6567424000240862,
+   "wall_seconds": 1.687,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "elf_full",
+   "goal": {
+    "field": [
+     84815190
+    ],
+    "faceup_szone": [
+     64491754,
+     24092792
+    ],
+    "hand": [
+     56651978
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "h_add",
+   "solved_abstract": true,
+   "expansions": 250,
+   "generated": 851,
+   "stop_reason": "goal",
+   "plan_length": 11,
+   "abstract_seconds": 5.624769300222397,
+   "wall_seconds": 5.6309,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0,
+   "engine_verified": false,
+   "exec_failure": {
+    "reason": "no_matching_action_at_step",
+    "position": 7,
+    "prompt": "SELECT_IDLECMD",
+    "available": [
+     "sset:c64491754:2:3",
+     "activate:c84815190:4:0:d1357043040",
+     "activate:c64491754:2:3:d0",
+     "to_ep"
+    ],
+    "expected_step": {
+     "op": "recover",
+     "actor": 56651978,
+     "target": 56651978,
+     "effect_id": "e4"
+    }
+   },
+   "steps_done": 7,
+   "plan_length_exec": 11,
+   "exec_seconds": 0.1628
+  },
+  {
+   "case": "elf_full",
+   "goal": {
+    "field": [
+     84815190
+    ],
+    "faceup_szone": [
+     64491754,
+     24092792
+    ],
+    "hand": [
+     56651978
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "h_max",
+   "solved_abstract": false,
+   "expansions": 822,
+   "generated": 3050,
+   "stop_reason": "time_limit",
+   "plan_length": 0,
+   "abstract_seconds": 8.007124400231987,
+   "wall_seconds": 8.0273,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "elf_22850702",
+   "goal": {
+    "field": [
+     22850702
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "solved_abstract": false,
+   "expansions": 1200,
+   "generated": 4648,
+   "stop_reason": "expansion_limit",
+   "plan_length": 0,
+   "abstract_seconds": 1.896521100308746,
+   "wall_seconds": 1.9308,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "elf_22850702",
+   "goal": {
+    "field": [
+     22850702
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "goal_count",
+   "solved_abstract": false,
+   "expansions": 1200,
+   "generated": 4648,
+   "stop_reason": "expansion_limit",
+   "plan_length": 0,
+   "abstract_seconds": 1.8618439002893865,
+   "wall_seconds": 1.89,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "elf_22850702",
+   "goal": {
+    "field": [
+     22850702
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "h_add",
+   "solved_abstract": true,
+   "expansions": 310,
+   "generated": 1157,
+   "stop_reason": "goal",
+   "plan_length": 9,
+   "abstract_seconds": 5.951835900079459,
+   "wall_seconds": 5.9634,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0,
+   "engine_verified": true,
+   "exec_failure": null,
+   "steps_done": 9,
+   "plan_length_exec": 9,
+   "exec_seconds": 0.1913
+  },
+  {
+   "case": "elf_22850702",
+   "goal": {
+    "field": [
+     22850702
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "h_max",
+   "solved_abstract": true,
+   "expansions": 734,
+   "generated": 2955,
+   "stop_reason": "goal",
+   "plan_length": 9,
+   "abstract_seconds": 7.9830439002253115,
+   "wall_seconds": 8.0061,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0,
+   "engine_verified": true,
+   "exec_failure": null,
+   "steps_done": 9,
+   "plan_length_exec": 9,
+   "exec_seconds": 0.1537
+  },
+  {
+   "case": "elf_87188910",
+   "goal": {
+    "field": [
+     87188910
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "solved_abstract": false,
+   "expansions": 1200,
+   "generated": 4648,
+   "stop_reason": "expansion_limit",
+   "plan_length": 0,
+   "abstract_seconds": 1.5942119997926056,
+   "wall_seconds": 1.6218,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "elf_87188910",
+   "goal": {
+    "field": [
+     87188910
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "goal_count",
+   "solved_abstract": false,
+   "expansions": 1200,
+   "generated": 4648,
+   "stop_reason": "expansion_limit",
+   "plan_length": 0,
+   "abstract_seconds": 1.611404400318861,
+   "wall_seconds": 1.644,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "elf_87188910",
+   "goal": {
+    "field": [
+     87188910
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "h_add",
+   "solved_abstract": true,
+   "expansions": 708,
+   "generated": 2832,
+   "stop_reason": "goal",
+   "plan_length": 10,
+   "abstract_seconds": 6.978620700072497,
+   "wall_seconds": 6.9991,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0,
+   "engine_verified": false,
+   "exec_failure": {
+    "reason": "card_selection_target_unavailable",
+    "position": 8,
+    "prompt": "SELECT_CARD",
+    "available": [
+     "select:c85976588@p0:1:0",
+     "select:c59581480@p0:1:1",
+     "select:c59581480@p0:1:2",
+     "select:c59581480@p0:1:3",
+     "select:c56651978@p0:1:4",
+     "select:c56651978@p0:1:5",
+     "select:c56651978@p0:1:6",
+     "select:c10266279@p0:1:7"
+    ],
+    "expected_step": {
+     "op": "special_summon",
+     "actor": 64491754,
+     "target": 12375297,
+     "zone": 3,
+     "from": "LOCATION_DECK",
+     "position": 4,
+     "effect_id": "e3",
+     "desc_idx": 0,
+     "cost": 2971090,
+     "cost_from": "LOCATION_HAND"
+    }
+   },
+   "steps_done": 8,
+   "plan_length_exec": 10,
+   "exec_seconds": 0.1294
+  },
+  {
+   "case": "elf_87188910",
+   "goal": {
+    "field": [
+     87188910
+    ]
+   },
+   "deck": "耀圣_candidate.ydk",
+   "starter": 13597785,
+   "algorithm": "astar",
+   "heuristic": "h_max",
+   "solved_abstract": false,
+   "expansions": 904,
+   "generated": 3647,
+   "stop_reason": "time_limit",
+   "plan_length": 0,
+   "abstract_seconds": 8.00022599985823,
+   "wall_seconds": 8.0224,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "math_88021907",
+   "goal": {
+    "field": [
+     88021907
+    ]
+   },
+   "deck": "原神_candidate.ydk",
+   "starter": 36521307,
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "solved_abstract": true,
+   "expansions": 378,
+   "generated": 1272,
+   "stop_reason": "goal",
+   "plan_length": 8,
+   "abstract_seconds": 0.4591107997111976,
+   "wall_seconds": 0.4647,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0,
+   "engine_verified": true,
+   "exec_failure": null,
+   "steps_done": 8,
+   "plan_length_exec": 8,
+   "exec_seconds": 0.1836
+  },
+  {
+   "case": "math_88021907",
+   "goal": {
+    "field": [
+     88021907
+    ]
+   },
+   "deck": "原神_candidate.ydk",
+   "starter": 36521307,
+   "algorithm": "astar",
+   "heuristic": "goal_count",
+   "solved_abstract": true,
+   "expansions": 625,
+   "generated": 2345,
+   "stop_reason": "goal",
+   "plan_length": 8,
+   "abstract_seconds": 0.8348054001107812,
+   "wall_seconds": 0.8505,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0,
+   "engine_verified": true,
+   "exec_failure": null,
+   "steps_done": 8,
+   "plan_length_exec": 8,
+   "exec_seconds": 0.1672
+  },
+  {
+   "case": "math_88021907",
+   "goal": {
+    "field": [
+     88021907
+    ]
+   },
+   "deck": "原神_candidate.ydk",
+   "starter": 36521307,
+   "algorithm": "astar",
+   "heuristic": "h_add",
+   "solved_abstract": true,
+   "expansions": 165,
+   "generated": 1143,
+   "stop_reason": "goal",
+   "plan_length": 10,
+   "abstract_seconds": 1.5696855001151562,
+   "wall_seconds": 1.5766,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0,
+   "engine_verified": false,
+   "exec_failure": {
+    "reason": "card_selection_target_unavailable",
+    "position": 8,
+    "prompt": "SELECT_CARD",
+    "available": [
+     "select:c85692042@p0:16:1",
+     "select:c27182739@p0:16:0"
+    ],
+    "expected_step": {
+     "op": "activate_szone",
+     "actor": 14025912,
+     "target": 14025912,
+     "szone_seq": 0,
+     "faceup": true
+    }
+   },
+   "steps_done": 8,
+   "plan_length_exec": 10,
+   "exec_seconds": 0.1559
+  },
+  {
+   "case": "math_88021907",
+   "goal": {
+    "field": [
+     88021907
+    ]
+   },
+   "deck": "原神_candidate.ydk",
+   "starter": 36521307,
+   "algorithm": "astar",
+   "heuristic": "h_max",
+   "solved_abstract": true,
+   "expansions": 435,
+   "generated": 2252,
+   "stop_reason": "goal",
+   "plan_length": 10,
+   "abstract_seconds": 3.115532699972391,
+   "wall_seconds": 3.1374,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0,
+   "engine_verified": false,
+   "exec_failure": {
+    "reason": "card_selection_target_unavailable",
+    "position": 8,
+    "prompt": "SELECT_CARD",
+    "available": [
+     "select:c85692042@p0:16:1",
+     "select:c27182739@p0:16:0"
+    ],
+    "expected_step": {
+     "op": "activate_szone",
+     "actor": 14025912,
+     "target": 14025912,
+     "szone_seq": 0,
+     "faceup": true
+    }
+   },
+   "steps_done": 8,
+   "plan_length_exec": 10,
+   "exec_seconds": 0.1516
+  },
+  {
+   "case": "math_64211118",
+   "goal": {
+    "field": [
+     64211118
+    ]
+   },
+   "deck": "原神_candidate.ydk",
+   "starter": 36521307,
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "solved_abstract": false,
+   "expansions": 1200,
+   "generated": 4952,
+   "stop_reason": "expansion_limit",
+   "plan_length": 0,
+   "abstract_seconds": 1.7581300996243954,
+   "wall_seconds": 1.7906,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "math_64211118",
+   "goal": {
+    "field": [
+     64211118
+    ]
+   },
+   "deck": "原神_candidate.ydk",
+   "starter": 36521307,
+   "algorithm": "astar",
+   "heuristic": "goal_count",
+   "solved_abstract": false,
+   "expansions": 1200,
+   "generated": 4952,
+   "stop_reason": "expansion_limit",
+   "plan_length": 0,
+   "abstract_seconds": 1.6643244996666908,
+   "wall_seconds": 1.6986,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  },
+  {
+   "case": "math_64211118",
+   "goal": {
+    "field": [
+     64211118
+    ]
+   },
+   "deck": "原神_candidate.ydk",
+   "starter": 36521307,
+   "algorithm": "astar",
+   "heuristic": "h_add",
+   "solved_abstract": true,
+   "expansions": 144,
+   "generated": 1085,
+   "stop_reason": "goal",
+   "plan_length": 11,
+   "abstract_seconds": 1.5818624002858996,
+   "wall_seconds": 1.5908,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0,
+   "engine_verified": false,
+   "exec_failure": {
+    "reason": "no_matching_action_at_step",
+    "position": 10,
+    "prompt": "SELECT_IDLECMD",
+    "available": [
+     "spsummon:c13203964:64:4",
+     "spsummon:c52698008:64:8",
+     "spsummon:c61668670:64:10",
+     "to_ep"
+    ],
+    "expected_step": {
+     "op": "link",
+     "target": 64211118,
+     "materials": [
+      46947713,
+      59859086,
+      85692042
+     ],
+     "zone": 5,
+     "link_contributions": [
+      1,
+      1,
+      3
+     ]
+    }
+   },
+   "steps_done": 10,
+   "plan_length_exec": 11,
+   "exec_seconds": 0.2122
+  },
+  {
+   "case": "math_64211118",
+   "goal": {
+    "field": [
+     64211118
+    ]
+   },
+   "deck": "原神_candidate.ydk",
+   "starter": 36521307,
+   "algorithm": "astar",
+   "heuristic": "h_max",
+   "solved_abstract": false,
+   "expansions": 1082,
+   "generated": 6294,
+   "stop_reason": "time_limit",
+   "plan_length": 0,
+   "abstract_seconds": 8.002142400015146,
+   "wall_seconds": 8.051,
+   "stale_skipped": 0,
+   "reopened_lower_g": 0
+  }
+ ]
+}

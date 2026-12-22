@@ -1,0 +1,47 @@
+{
+ "cfg": {
+  "algorithm": "greedy",
+  "heuristic": "goal_count",
+  "max_expansions": 2000,
+  "max_repairs": 2,
+  "repair": false,
+  "script_source": "lua",
+  "seed": 7,
+  "time_limit": 8.0
+ },
+ "deck": "math_candidate",
+ "elapsed_sec": 1.9998,
+ "generation_sec": 0.053238,
+ "mode": "hybrid",
+ "out_sub": "r8_independent/math_36521307",
+ "outcome_counts": {
+  "engine_verified": 13,
+  "search_budget_exhausted": 1,
+  "semantics_unsupported": 1
+ },
+ "semantic_metrics": {
+  "cards": 45,
+  "cards_missing_source": 4,
+  "cards_with_procedure": 14,
+  "effect_locks": 13,
+  "effects": 84,
+  "effects_with_actions": 50,
+  "effects_with_condition": 49,
+  "effects_with_cost": 27,
+  "effects_with_count_limit": 55,
+  "effects_with_source_locations": 76,
+  "effects_with_target_filter": 26,
+  "extract_seconds": 0.124719,
+  "mode": "hybrid",
+  "procedures_known": 14,
+  "static_locks": 0,
+  "unknown_effects": 12
+ },
+ "solved_now": 14,
+ "starter": 36521307,
+ "target_count": 15,
+ "targets_by_size": {
+  "1": 15
+ },
+ "total_cli_sec": 2.2776
+}

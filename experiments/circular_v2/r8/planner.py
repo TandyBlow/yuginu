@@ -39,13 +39,13 @@ def state_goal_holds(state, goal):
 def plan_search(spec, goals, source=None, algorithm="astar", heuristic="h_add",
                 facts=None, constraints=None, max_expansions=3000,
                 time_limit=30.0, max_depth=60, forbidden=None,
-                step_cost=None, goal_predicate=None):
+                step_cost=None, goal_predicate=None, initial_state=None):
     if forbidden is None:
         forbidden = frozenset(int(c) for c in (spec.get("forbidden") or ()))
     if facts is None:
         facts = source.load_all(semantic_scope(spec))
     t0 = time.perf_counter()
-    init = init_state(spec)
+    init = initial_state if initial_state is not None else init_state(spec)
     hfn = build_heuristic(heuristic, facts, goals, spec)
     cost_default = float(step_cost if step_cost is not None else 1.0)
     if goal_predicate is not None:

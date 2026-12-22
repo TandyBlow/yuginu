@@ -1,0 +1,250 @@
+{
+ "id": "t0010_s2_59859086_85692042",
+ "size": 2,
+ "codes": [
+  59859086,
+  85692042
+ ],
+ "goal": {
+  "field": [
+   59859086,
+   85692042
+  ]
+ },
+ "profile": {
+  "target_codes": [
+   59859086,
+   85692042
+  ],
+  "procedures": [
+   {
+    "code": 59859086,
+    "method": "link",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   },
+   {
+    "code": 85692042,
+    "method": "xyz",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   }
+  ],
+  "semantics_unsupported": [],
+  "static_material_impossible": [],
+  "statically_impossible": false,
+  "supported": true
+ },
+ "plan": {
+  "solved": true,
+  "stats": {
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "label": "greedy_best_first_goal_count",
+   "expansions": 19,
+   "generated": 46,
+   "solved": true,
+   "plan_length": 7,
+   "plan_cost": 7.0,
+   "abstract_seconds": 0.004300599917769432,
+   "stop_reason": "goal",
+   "heuristic_info": {
+    "name": "goal_count"
+   },
+   "initial_h": 2.0,
+   "final_h": 0.0,
+   "best_h": 0.0,
+   "reopened_lower_g": 0,
+   "stale_skipped": 0
+  },
+  "steps": [
+   {
+    "op": "self_summon",
+    "actor": 36521307,
+    "target": 36521307,
+    "zone": 0,
+    "from": "hand",
+    "position": 1,
+    "effect_id": "e1",
+    "desc_idx": 0,
+    "cost": 27182739,
+    "cost_from": "LOCATION_DECK"
+   },
+   {
+    "op": "self_summon",
+    "actor": 27182739,
+    "target": 27182739,
+    "zone": 1,
+    "from": "grave",
+    "position": 1,
+    "effect_id": "e1",
+    "desc_idx": null
+   },
+   {
+    "op": "xyz",
+    "target": 85692042,
+    "materials": [
+     27182739,
+     36521307
+    ],
+    "zone": 0
+   },
+   {
+    "op": "search",
+    "actor": 85692042,
+    "target": 17946349,
+    "effect_id": "e1",
+    "desc_idx": 0,
+    "cost_detach": [
+     27182739,
+     36521307
+    ]
+   },
+   {
+    "op": "normal_summon",
+    "actor": 17946349,
+    "target": 17946349,
+    "zone": 1,
+    "tributes": [],
+    "tribute_codes": []
+   },
+   {
+    "op": "special_summon",
+    "actor": 17946349,
+    "target": 27182739,
+    "zone": 3,
+    "from": "LOCATION_GRAVE",
+    "position": 1,
+    "effect_id": "e1",
+    "desc_idx": 0
+   },
+   {
+    "op": "link",
+    "target": 59859086,
+    "materials": [
+     17946349,
+     27182739
+    ],
+    "zone": 5,
+    "link_contributions": [
+     1,
+     1
+    ]
+   }
+  ]
+ },
+ "exec": {
+  "solved": false,
+  "end_status": null,
+  "plan_executed": true,
+  "steps_done": 7,
+  "plan_length": 7,
+  "prompts": 49,
+  "elapsed_sec": 0.0368,
+  "failure": {
+   "reason": "plan_exhausted_goal_missing",
+   "position": 7,
+   "prompt": "SELECT_IDLECMD",
+   "available": [
+    "spsummon:c24842059:64:0",
+    "spsummon:c61245672:64:2",
+    "activate:c59859086:4:5:d957745376",
+    "to_ep"
+   ],
+   "expected_step": null
+  },
+  "notes": [],
+  "goal_missing": [
+   [
+    "field",
+    85692042
+   ]
+  ],
+  "goal_hit_step": null,
+  "core_errors": [],
+  "final": {
+   "turn_player": 0,
+   "turn_count": 1,
+   "phase": 4,
+   "field": [
+    {
+     "code": 27182739,
+     "sequence": 3,
+     "position": 1,
+     "overlays": []
+    },
+    {
+     "code": 59859086,
+     "sequence": 5,
+     "position": 1,
+     "overlays": []
+    }
+   ],
+   "field_codes": [
+    27182739,
+    59859086
+   ],
+   "field_slots": {
+    "3": 27182739,
+    "5": 59859086
+   },
+   "szone": [],
+   "faceup_szone": [],
+   "set_szone": [],
+   "hand": [
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "hand_codes": [
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "grave": [
+    36521307,
+    17946349,
+    85692042
+   ],
+   "removed": [],
+   "extra": [
+    24842059,
+    88021907,
+    61245672
+   ],
+   "extra_codes": [],
+   "overlays": [],
+   "normal_activity": [
+    1,
+    0
+   ],
+   "normal_used": true,
+   "deck_counts": [
+    33,
+    0
+   ],
+   "locks": {
+    "0": {
+     "cannot_ss": true,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    }
+   }
+  }
+ },
+ "timings": {
+  "plan_sec": 0.004355,
+  "exec_sec": 0.038191,
+  "abstract_sec": 0.004301
+ },
+ "outcome": "abstract_reachable_not_engine_verified"
+}

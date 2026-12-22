@@ -1,0 +1,204 @@
+{
+ "id": "t0014_s1_5914858",
+ "size": 1,
+ "codes": [
+  5914858
+ ],
+ "goal": {
+  "field": [
+   5914858
+  ]
+ },
+ "profile": {
+  "target_codes": [
+   5914858
+  ],
+  "procedures": [
+   {
+    "code": 5914858,
+    "method": "synchro",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   }
+  ],
+  "semantics_unsupported": [],
+  "static_material_impossible": [],
+  "statically_impossible": false,
+  "supported": true
+ },
+ "plan": {
+  "solved": true,
+  "stats": {
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "label": "greedy_best_first_goal_count",
+   "expansions": 4,
+   "generated": 4,
+   "solved": true,
+   "plan_length": 3,
+   "plan_cost": 3.0,
+   "abstract_seconds": 0.0005351998843252659,
+   "stop_reason": "goal",
+   "heuristic_info": {
+    "name": "goal_count"
+   },
+   "initial_h": 1.0,
+   "final_h": 0.0,
+   "best_h": 0.0,
+   "reopened_lower_g": 0,
+   "stale_skipped": 0
+  },
+  "steps": [
+   {
+    "op": "normal_summon",
+    "actor": 97556336,
+    "target": 97556336,
+    "zone": 0,
+    "tributes": [],
+    "tribute_codes": []
+   },
+   {
+    "op": "special_summon",
+    "actor": 97556336,
+    "target": 10266279,
+    "zone": 1,
+    "from": "LOCATION_DECK",
+    "position": 1,
+    "effect_id": "e1",
+    "desc_idx": 0
+   },
+   {
+    "op": "special_summon",
+    "actor": 10266279,
+    "target": 5914858,
+    "zone": 3,
+    "from": "LOCATION_EXTRA",
+    "position": 1,
+    "effect_id": "e2",
+    "desc_idx": 1
+   }
+  ]
+ },
+ "exec": {
+  "solved": false,
+  "end_status": null,
+  "plan_executed": false,
+  "steps_done": 2,
+  "plan_length": 3,
+  "prompts": 11,
+  "elapsed_sec": 0.0285,
+  "failure": {
+   "reason": "no_matching_action_at_step",
+   "position": 2,
+   "prompt": "SELECT_IDLECMD",
+   "available": [
+    "activate:c10266279:2:4:d1160",
+    "to_ep"
+   ],
+   "expected_step": {
+    "op": "special_summon",
+    "actor": 10266279,
+    "target": 5914858,
+    "zone": 3,
+    "from": "LOCATION_EXTRA",
+    "position": 1,
+    "effect_id": "e2",
+    "desc_idx": 1
+   }
+  },
+  "notes": [],
+  "goal_missing": [
+   [
+    "field",
+    5914858
+   ]
+  ],
+  "goal_hit_step": null,
+  "core_errors": [],
+  "final": {
+   "turn_player": 0,
+   "turn_count": 1,
+   "phase": 4,
+   "field": [
+    {
+     "code": 97556336,
+     "sequence": 0,
+     "position": 1,
+     "overlays": []
+    }
+   ],
+   "field_codes": [
+    97556336
+   ],
+   "field_slots": {
+    "0": 97556336
+   },
+   "szone": [],
+   "faceup_szone": [],
+   "set_szone": [],
+   "hand": [
+    2971090,
+    4035199,
+    4179849,
+    4392470,
+    10266279
+   ],
+   "hand_codes": [
+    2971090,
+    4035199,
+    4179849,
+    4392470,
+    10266279
+   ],
+   "grave": [],
+   "removed": [],
+   "extra": [
+    33158448,
+    84815190,
+    87188910,
+    22850702,
+    50954680,
+    5559570,
+    5914858,
+    93125329,
+    37675907,
+    79606837,
+    98506199,
+    60465049,
+    42302563,
+    78693036,
+    73580471
+   ],
+   "extra_codes": [],
+   "overlays": [],
+   "normal_activity": [
+    1,
+    0
+   ],
+   "normal_used": true,
+   "deck_counts": [
+    38,
+    0
+   ],
+   "locks": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    }
+   }
+  }
+ },
+ "timings": {
+  "plan_sec": 0.000546,
+  "exec_sec": 0.029641,
+  "abstract_sec": 0.000535
+ },
+ "outcome": "abstract_reachable_not_engine_verified"
+}

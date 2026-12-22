@@ -1,0 +1,304 @@
+{
+ "id": "t0014_s2_24842059_61245672",
+ "size": 2,
+ "codes": [
+  24842059,
+  61245672
+ ],
+ "goal": {
+  "field": [
+   24842059,
+   61245672
+  ]
+ },
+ "profile": {
+  "target_codes": [
+   24842059,
+   61245672
+  ],
+  "procedures": [
+   {
+    "code": 24842059,
+    "method": "link",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   },
+   {
+    "code": 61245672,
+    "method": "link",
+    "known": true,
+    "unknown": [],
+    "missing_source": false
+   }
+  ],
+  "semantics_unsupported": [],
+  "static_material_impossible": [],
+  "statically_impossible": false,
+  "supported": true
+ },
+ "plan": {
+  "solved": true,
+  "stats": {
+   "algorithm": "greedy",
+   "heuristic": "goal_count",
+   "label": "greedy_best_first_goal_count",
+   "expansions": 44,
+   "generated": 85,
+   "solved": true,
+   "plan_length": 11,
+   "plan_cost": 11.0,
+   "abstract_seconds": 0.02405049977824092,
+   "stop_reason": "goal",
+   "heuristic_info": {
+    "name": "goal_count"
+   },
+   "initial_h": 2.0,
+   "final_h": 0.0,
+   "best_h": 0.0,
+   "reopened_lower_g": 0,
+   "stale_skipped": 0
+  },
+  "steps": [
+   {
+    "op": "self_summon",
+    "actor": 36521307,
+    "target": 36521307,
+    "zone": 0,
+    "from": "hand",
+    "position": 1,
+    "effect_id": "e1",
+    "desc_idx": 0,
+    "cost": 27182739,
+    "cost_from": "LOCATION_DECK"
+   },
+   {
+    "op": "self_summon",
+    "actor": 27182739,
+    "target": 27182739,
+    "zone": 1,
+    "from": "grave",
+    "position": 1,
+    "effect_id": "e1",
+    "desc_idx": null
+   },
+   {
+    "op": "xyz",
+    "target": 85692042,
+    "materials": [
+     27182739,
+     36521307
+    ],
+    "zone": 0
+   },
+   {
+    "op": "search",
+    "actor": 85692042,
+    "target": 17946349,
+    "effect_id": "e1",
+    "desc_idx": 0,
+    "cost_detach": [
+     27182739,
+     36521307
+    ]
+   },
+   {
+    "op": "special_summon",
+    "actor": 85692042,
+    "target": 27182739,
+    "zone": 0,
+    "from": "LOCATION_GRAVE",
+    "position": 1,
+    "effect_id": "e4",
+    "desc_idx": 3,
+    "cost": 85692042,
+    "cost_from": "LOCATION_MZONE"
+   },
+   {
+    "op": "link",
+    "target": 24842059,
+    "materials": [
+     27182739
+    ],
+    "zone": 5,
+    "link_contributions": [
+     1
+    ]
+   },
+   {
+    "op": "normal_summon",
+    "actor": 17946349,
+    "target": 17946349,
+    "zone": 0,
+    "tributes": [],
+    "tribute_codes": []
+   },
+   {
+    "op": "special_summon",
+    "actor": 17946349,
+    "target": 27182739,
+    "zone": 1,
+    "from": "LOCATION_GRAVE",
+    "position": 1,
+    "effect_id": "e1",
+    "desc_idx": 0
+   },
+   {
+    "op": "link",
+    "target": 59859086,
+    "materials": [
+     17946349,
+     27182739
+    ],
+    "zone": 6,
+    "link_contributions": [
+     1,
+     1
+    ]
+   },
+   {
+    "op": "special_summon",
+    "actor": 59859086,
+    "target": 17946349,
+    "zone": 0,
+    "from": "LOCATION_GRAVE",
+    "position": 4,
+    "effect_id": "e1",
+    "desc_idx": 0
+   },
+   {
+    "op": "link",
+    "target": 61245672,
+    "materials": [
+     17946349,
+     59859086
+    ],
+    "zone": 6,
+    "link_contributions": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "exec": {
+  "solved": false,
+  "end_status": null,
+  "plan_executed": true,
+  "steps_done": 11,
+  "plan_length": 11,
+  "prompts": 81,
+  "elapsed_sec": 0.0622,
+  "failure": {
+   "reason": "plan_exhausted_goal_missing",
+   "position": 11,
+   "prompt": "SELECT_IDLECMD",
+   "available": [
+    "activate:c61245672:4:6:d979930752",
+    "to_ep"
+   ],
+   "expected_step": null
+  },
+  "notes": [
+   {
+    "kind": "place_zone_fallback",
+    "note": "place_zone_fallback:wanted=6,got=place:0/4/0"
+   },
+   {
+    "kind": "place_zone_fallback",
+    "note": "place_zone_fallback:wanted=0,got=place:0/4/1"
+   },
+   {
+    "kind": "chain_deferred",
+    "pending": 10,
+    "available": [
+     "chain:0:c61245672:d979930752:4:6",
+     "no_chain"
+    ]
+   }
+  ],
+  "goal_missing": [
+   [
+    "field",
+    24842059
+   ]
+  ],
+  "goal_hit_step": null,
+  "core_errors": [],
+  "final": {
+   "turn_player": 0,
+   "turn_count": 1,
+   "phase": 4,
+   "field": [
+    {
+     "code": 61245672,
+     "sequence": 6,
+     "position": 1,
+     "overlays": []
+    }
+   ],
+   "field_codes": [
+    61245672
+   ],
+   "field_slots": {
+    "6": 61245672
+   },
+   "szone": [],
+   "faceup_szone": [],
+   "set_szone": [],
+   "hand": [
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "hand_codes": [
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "grave": [
+    36521307,
+    27182739,
+    17946349,
+    24842059,
+    85692042,
+    59859086
+   ],
+   "removed": [],
+   "extra": [
+    88021907
+   ],
+   "extra_codes": [],
+   "overlays": [],
+   "normal_activity": [
+    1,
+    0
+   ],
+   "normal_used": true,
+   "deck_counts": [
+    33,
+    0
+   ],
+   "locks": {
+    "0": {
+     "cannot_ss": true,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    }
+   }
+  }
+ },
+ "timings": {
+  "plan_sec": 0.024307,
+  "exec_sec": 0.06378,
+  "abstract_sec": 0.02405
+ },
+ "outcome": "abstract_reachable_not_engine_verified"
+}

@@ -21,7 +21,7 @@ def _merge_effect(a, b):
         out[k] = vals
     for k in ("self_return", "self_summon", "self_to_extra",
               "condition_requires_center", "trigger_exclude_self",
-              "trigger_self_only", "requires_emz_empty"):
+              "trigger_self_only", "requires_emz_empty", "lp_gate"):
         out[k] = bool(a.get(k) or b.get(k))
     if out.get("trigger_event_filter") is None:
         out["trigger_event_filter"] = b.get("trigger_event_filter")

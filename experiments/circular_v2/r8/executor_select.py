@@ -147,8 +147,12 @@ def match_effectyn(legal, plan, cursor, facts):
             st = plan[i]
             if int(st.get("actor", 0) or 0) != info["code"]:
                 continue
-            if kind_of(st, facts) in ("trigger_optional", "trigger_forced",
-                                      "trigger", "quick", "activate", ""):
+            k = kind_of(st, facts)
+            if i > cursor and k not in ("trigger_optional", "trigger_forced",
+                                        "trigger"):
+                continue
+            if k in ("trigger_optional", "trigger_forced", "trigger", "quick",
+                     "activate", ""):
                 if st.get("op") == "recover" or st.get("effect_id") is not None:
                     return i, st, c
     for c in legal:
@@ -163,7 +167,7 @@ def match_chain(legal, plan, cursor, facts):
         lab = c["label"]
         if not lab.startswith("chain:"):
             continue
-        for i in range(cursor, len(plan)):
+        for i in range(cursor, min(len(plan), cursor + 12)):
             st = plan[i]
             if not (st.get("op") in ("search", "recover", "place_zone",
                                      "level_change", "special_summon",
@@ -171,8 +175,10 @@ def match_chain(legal, plan, cursor, facts):
                 continue
             if st.get("effect_id") is None:
                 continue
-            if kind_of(st, facts) not in ("quick", "trigger_optional",
-                                          "trigger_forced"):
+            k = kind_of(st, facts)
+            if k not in ("quick", "trigger_optional", "trigger_forced"):
+                continue
+            if i > cursor and k == "quick":
                 continue
             info = parse_label(lab)
             if info["code"] != int(st.get("actor", -1)):

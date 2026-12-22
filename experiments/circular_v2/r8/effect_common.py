@@ -96,6 +96,8 @@ def analyze_actions(types, codes, role_texts, kind, funcs=None):
         re.search(r"not\s+Duel\.IsExistingMatchingCard", cond) and
         re.search(r"GetSequence\(\)\s*>=\s*5", cond) and
         "LOCATION_MZONE" in cond)
+    lp_gate = bool("PayLPCost" in cost or "CheckLPCost" in cost or
+                   "GetLP()" in cond or "GetLP()" in op)
     level_change = None
     if "EFFECT_UPDATE_LEVEL" in op:
         m = re.search(r"SetValue\((-?\d+)\)", op)
@@ -121,7 +123,7 @@ def analyze_actions(types, codes, role_texts, kind, funcs=None):
         "trigger_exclude_self": trig_exclude_self,
         "trigger_self_only": trig_self_only,
         "trigger_event_filter": trig_event_filter,
-        "requires_emz_empty": requires_emz_empty,
+        "requires_emz_empty": requires_emz_empty, "lp_gate": lp_gate,
         "faceup": faceup, "level_change": level_change, "event": event,
     }
 
@@ -167,6 +169,7 @@ def build_effect_fact(block, db, funcs, cid):
         "trigger_self_only": act["trigger_self_only"],
         "trigger_event_filter": act["trigger_event_filter"],
         "requires_emz_empty": act["requires_emz_empty"],
+        "lp_gate": act["lp_gate"],
         "cost_detach": cost_detach,
         "faceup": act["faceup"], "level_change": act["level_change"],
         "source_locations": src_loc,

@@ -1,0 +1,488 @@
+{
+ "schema": "r8_v2_modes_v1",
+ "modes": {
+  "raw_lua_only": [
+   {
+    "deck": "耀圣_candidate.ydk",
+    "starter": 13597785,
+    "metrics": {
+     "mode": "raw_lua_only",
+     "cards": 38,
+     "extract_seconds": 0.484369,
+     "effects": 87,
+     "effects_with_actions": 44,
+     "effects_with_condition": 45,
+     "effects_with_cost": 20,
+     "effects_with_target_filter": 19,
+     "effects_with_count_limit": 52,
+     "effects_with_source_locations": 84,
+     "unknown_effects": 19,
+     "cards_missing_source": 4,
+     "cards_with_procedure": 15,
+     "procedures_known": 15,
+     "static_locks": 1,
+     "effect_locks": 3
+    },
+    "extract_wall_sec": 0.4847,
+    "tracemalloc_peak_kb": 684.2,
+    "initial_abstract_actions": 1,
+    "missing_source_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "goals": [
+     {
+      "solved_abstract": true,
+      "expansions": 203,
+      "generated": 512,
+      "stop_reason": "goal",
+      "plan_length": 12,
+      "abstract_seconds": 0.22869830019772053,
+      "wall_seconds": 0.2316,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 12,
+      "plan_length_exec": 12,
+      "exec_seconds": 0.1744,
+      "goal": {
+       "field": [
+        84815190,
+        50954680
+       ]
+      }
+     },
+     {
+      "solved_abstract": true,
+      "expansions": 478,
+      "generated": 993,
+      "stop_reason": "goal",
+      "plan_length": 13,
+      "abstract_seconds": 0.42882309993728995,
+      "wall_seconds": 0.4348,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 13,
+      "plan_length_exec": 13,
+      "exec_seconds": 0.1921,
+      "goal": {
+       "field": [
+        84815190
+       ],
+       "faceup_szone": [
+        64491754,
+        24092792
+       ],
+       "hand": [
+        56651978
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "原神_candidate.ydk",
+    "starter": 36521307,
+    "metrics": {
+     "mode": "raw_lua_only",
+     "cards": 45,
+     "extract_seconds": 0.488963,
+     "effects": 84,
+     "effects_with_actions": 50,
+     "effects_with_condition": 49,
+     "effects_with_cost": 27,
+     "effects_with_target_filter": 26,
+     "effects_with_count_limit": 55,
+     "effects_with_source_locations": 76,
+     "unknown_effects": 12,
+     "cards_missing_source": 4,
+     "cards_with_procedure": 14,
+     "procedures_known": 14,
+     "static_locks": 0,
+     "effect_locks": 7
+    },
+    "extract_wall_sec": 0.4897,
+    "tracemalloc_peak_kb": 720.8,
+    "initial_abstract_actions": 6,
+    "missing_source_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "goals": [
+     {
+      "solved_abstract": true,
+      "expansions": 378,
+      "generated": 1272,
+      "stop_reason": "goal",
+      "plan_length": 8,
+      "abstract_seconds": 0.4048239002004266,
+      "wall_seconds": 0.4127,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 8,
+      "plan_length_exec": 8,
+      "exec_seconds": 0.1614,
+      "goal": {
+       "field": [
+        88021907
+       ]
+      }
+     },
+     {
+      "solved_abstract": true,
+      "expansions": 1924,
+      "generated": 8873,
+      "stop_reason": "goal",
+      "plan_length": 9,
+      "abstract_seconds": 2.940664099995047,
+      "wall_seconds": 2.9931,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 9,
+      "plan_length_exec": 9,
+      "exec_seconds": 0.1713,
+      "goal": {
+       "field": [
+        64211118
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "v2_only": [
+   {
+    "deck": "耀圣_candidate.ydk",
+    "starter": 13597785,
+    "metrics": {
+     "mode": "v2_only",
+     "cards": 38,
+     "extract_seconds": 0.739804,
+     "effects": 85,
+     "effects_with_actions": 42,
+     "effects_with_condition": 43,
+     "effects_with_cost": 20,
+     "effects_with_target_filter": 18,
+     "effects_with_count_limit": 51,
+     "effects_with_source_locations": 82,
+     "unknown_effects": 20,
+     "cards_missing_source": 5,
+     "cards_with_procedure": 14,
+     "procedures_known": 14,
+     "static_locks": 1,
+     "effect_locks": 3
+    },
+    "extract_wall_sec": 0.741,
+    "tracemalloc_peak_kb": 5873.9,
+    "initial_abstract_actions": 1,
+    "missing_source_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     5559570
+    ],
+    "goals": [
+     {
+      "solved_abstract": true,
+      "expansions": 203,
+      "generated": 511,
+      "stop_reason": "goal",
+      "plan_length": 12,
+      "abstract_seconds": 0.21505390014499426,
+      "wall_seconds": 0.2172,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 12,
+      "plan_length_exec": 12,
+      "exec_seconds": 0.2067,
+      "goal": {
+       "field": [
+        84815190,
+        50954680
+       ]
+      }
+     },
+     {
+      "solved_abstract": true,
+      "expansions": 478,
+      "generated": 992,
+      "stop_reason": "goal",
+      "plan_length": 13,
+      "abstract_seconds": 0.41268840013071895,
+      "wall_seconds": 0.4209,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 13,
+      "plan_length_exec": 13,
+      "exec_seconds": 0.239,
+      "goal": {
+       "field": [
+        84815190
+       ],
+       "faceup_szone": [
+        64491754,
+        24092792
+       ],
+       "hand": [
+        56651978
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "原神_candidate.ydk",
+    "starter": 36521307,
+    "metrics": {
+     "mode": "v2_only",
+     "cards": 45,
+     "extract_seconds": 0.778946,
+     "effects": 77,
+     "effects_with_actions": 49,
+     "effects_with_condition": 46,
+     "effects_with_cost": 27,
+     "effects_with_target_filter": 25,
+     "effects_with_count_limit": 53,
+     "effects_with_source_locations": 69,
+     "unknown_effects": 10,
+     "cards_missing_source": 6,
+     "cards_with_procedure": 13,
+     "procedures_known": 13,
+     "static_locks": 0,
+     "effect_locks": 6
+    },
+    "extract_wall_sec": 0.7809,
+    "tracemalloc_peak_kb": 6297.4,
+    "initial_abstract_actions": 6,
+    "missing_source_codes": [
+     64865,
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     13203964
+    ],
+    "goals": [
+     {
+      "solved_abstract": true,
+      "expansions": 378,
+      "generated": 1271,
+      "stop_reason": "goal",
+      "plan_length": 8,
+      "abstract_seconds": 0.41499820025637746,
+      "wall_seconds": 0.4207,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 8,
+      "plan_length_exec": 8,
+      "exec_seconds": 0.1722,
+      "goal": {
+       "field": [
+        88021907
+       ]
+      }
+     },
+     {
+      "solved_abstract": true,
+      "expansions": 1921,
+      "generated": 8867,
+      "stop_reason": "goal",
+      "plan_length": 9,
+      "abstract_seconds": 2.631933500058949,
+      "wall_seconds": 2.6879,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 9,
+      "plan_length_exec": 9,
+      "exec_seconds": 0.1876,
+      "goal": {
+       "field": [
+        64211118
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "hybrid": [
+   {
+    "deck": "耀圣_candidate.ydk",
+    "starter": 13597785,
+    "metrics": {
+     "mode": "hybrid",
+     "cards": 38,
+     "extract_seconds": 1.281627,
+     "effects": 87,
+     "effects_with_actions": 44,
+     "effects_with_condition": 45,
+     "effects_with_cost": 20,
+     "effects_with_target_filter": 19,
+     "effects_with_count_limit": 52,
+     "effects_with_source_locations": 84,
+     "unknown_effects": 19,
+     "cards_missing_source": 4,
+     "cards_with_procedure": 15,
+     "procedures_known": 15,
+     "static_locks": 1,
+     "effect_locks": 6
+    },
+    "extract_wall_sec": 1.2845,
+    "tracemalloc_peak_kb": 6219.7,
+    "initial_abstract_actions": 1,
+    "missing_source_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "goals": [
+     {
+      "solved_abstract": true,
+      "expansions": 203,
+      "generated": 512,
+      "stop_reason": "goal",
+      "plan_length": 12,
+      "abstract_seconds": 0.21755499998107553,
+      "wall_seconds": 0.2209,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 12,
+      "plan_length_exec": 12,
+      "exec_seconds": 0.1977,
+      "goal": {
+       "field": [
+        84815190,
+        50954680
+       ]
+      }
+     },
+     {
+      "solved_abstract": true,
+      "expansions": 478,
+      "generated": 993,
+      "stop_reason": "goal",
+      "plan_length": 13,
+      "abstract_seconds": 0.4674148000776768,
+      "wall_seconds": 0.4736,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 13,
+      "plan_length_exec": 13,
+      "exec_seconds": 0.2081,
+      "goal": {
+       "field": [
+        84815190
+       ],
+       "faceup_szone": [
+        64491754,
+        24092792
+       ],
+       "hand": [
+        56651978
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "原神_candidate.ydk",
+    "starter": 36521307,
+    "metrics": {
+     "mode": "hybrid",
+     "cards": 45,
+     "extract_seconds": 1.188579,
+     "effects": 84,
+     "effects_with_actions": 50,
+     "effects_with_condition": 49,
+     "effects_with_cost": 27,
+     "effects_with_target_filter": 26,
+     "effects_with_count_limit": 55,
+     "effects_with_source_locations": 76,
+     "unknown_effects": 12,
+     "cards_missing_source": 4,
+     "cards_with_procedure": 14,
+     "procedures_known": 14,
+     "static_locks": 0,
+     "effect_locks": 13
+    },
+    "extract_wall_sec": 1.1912,
+    "tracemalloc_peak_kb": 6673.3,
+    "initial_abstract_actions": 6,
+    "missing_source_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "goals": [
+     {
+      "solved_abstract": true,
+      "expansions": 378,
+      "generated": 1272,
+      "stop_reason": "goal",
+      "plan_length": 8,
+      "abstract_seconds": 0.4279314996674657,
+      "wall_seconds": 0.4341,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 8,
+      "plan_length_exec": 8,
+      "exec_seconds": 0.1701,
+      "goal": {
+       "field": [
+        88021907
+       ]
+      }
+     },
+     {
+      "solved_abstract": true,
+      "expansions": 1924,
+      "generated": 8873,
+      "stop_reason": "goal",
+      "plan_length": 9,
+      "abstract_seconds": 2.9089933997020125,
+      "wall_seconds": 2.9733,
+      "stale_skipped": 0,
+      "reopened_lower_g": 0,
+      "engine_verified": true,
+      "exec_failure": null,
+      "steps_done": 9,
+      "plan_length_exec": 9,
+      "exec_seconds": 0.1938,
+      "goal": {
+       "field": [
+        64211118
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
