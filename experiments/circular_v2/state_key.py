@@ -125,9 +125,11 @@ def canon_snap(snap):
     fl = tuple((k, tuple(sorted((code, v[0], v[1]) for code, v in rows.items())))
                for k, rows in sorted(snap["flags"].items(), key=lambda kv: (len(kv[0]), kv[0])))
     restr = tuple(sorted((p, tuple(sorted(d.items()))) for p, d in snap["restrictions"].items()))
+    # chain_id is an engine counter, not state identity; excluding it lets
+    # equivalent states reached in different sessions merge.
     chain = tuple((c["code"], c["controller"], c["location"], c["sequence"], c["position"],
                    tuple(t["code"] for t in c["targets"]),
-                   c["target_player"], c["target_param"], c["chain_id"])
+                   c["target_player"], c["target_param"])
                   for c in snap["chain"])
     return (snap["turn_player"], snap["turn_count"], snap["phase"], tuple(snap["lp"]),
             tuple(snap["deck_counts"]), zones, deck, tuple(snap["normal_summon_activity"]),
