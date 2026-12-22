@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "status": "player_hypotheses_not_engine_verified",
+  "usage": "post_search_only",
+  "additions": {
+    "原神": {
+      "main": [
+        64865
+      ],
+      "extra": [
+        13203964
+      ]
+    },
+    "耀圣": {
+      "main": [],
+      "extra": [
+        5559570
+      ]
+    }
+  },
+  "mathmech": {
+    "field": [
+      64211118,
+      39138610
+    ],
+    "set": [
+      87804365
+    ],
+    "spell_trap_negate_via": 92422871,
+    "opponent_turn": {
+      "xyz": 88021907,
+      "material": 17946349,
+      "send_from": [
+        "hand",
+        "monster",
+        "spell_trap"
+      ],
+      "test_granted_negate": true
+    },
+    "optional": [
+      {
+        "grave": 74652966,
+        "link": 13203964
+      },
+      {
+        "field": 68934651,
+        "test": "monster_negate"
+      }
+    ]
+  },
+  "elfnote": {
+    "base": {
+      "field": [
+        84815190,
+        50954680
+      ],
+      "backrow": [
+        24092792
+      ]
+    },
+    "groups": [
+      {
+        "starters": [
+          13597785,
+          59581480,
+          56651978,
+          64491754
+        ],
+        "variants": [
+          {
+            "policy": "unprotected",
+            "field_candidate": [
+              79606837
+            ]
+          },
+          {
+            "policy": "play_around",
+            "hand": [
+              56651978
+            ]
+          }
+        ]
+      },
+      {
+        "starters": [
+          97556336,
+          70488851,
+          25661743
+        ],
+        "variants": [
+          {
+            "field": [
+              33158448
+            ],
+            "hand": [
+              56651978
+            ]
+          }
+        ]
+      }
+    ],
+    "test_interruption": 70088809,
+    "opponent_turn_test_each": [
+      13597785,
+      59581480,
+      56651978,
+      85976588
+    ]
+  },
+  "unconfirmed": [
+    "崇光按原表虹光之宣告者暂代，不等同",
+    "红阵按狂奏之狂想曲",
+    "小火码按炽魂代码人",
+    "代码魔术师暂加一张，未指定替换位"
+  ]
+}
