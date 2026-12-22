@@ -9,8 +9,11 @@ from .replay import make_entry
 from .goaless_engine import drive_prefix2
 from .goaless_options import (DIRECTION_KEYS, NODE_FEATURE_KEYS, resolve_spec,
                               make_order_fn)
-from .goaless_records import (GoalessRecorder, prefix_sha, new_stats,
-                              record_non_decision)
+from .goaless_hooks import (add_edge as _add_edge, budget_stop, check_goal,
+                            make_diag_hook, make_stop_hook,
+                            record_terminal_state)
+from .goaless_records import GoalessRecorder, prefix_sha, new_stats
+from .goaless_result import close_and_result
 from .state_key import state_key, board_key, digest_key, rng_count, tail_ctx
 from .resource_model import CardMeta
 
@@ -24,7 +27,8 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
                     symmetry_prune=None, start_prefix=None, initial_snap=None,
                     order_fn=None, state_hook=None, script_source=None,
                     strict_scripts=False, collect_features=True,
-                    allow_missing_scripts=True, store_history=True):
+                    allow_missing_scripts=True, store_history=True,
+                    diag_hook=None, goal_fn=None, context_order_fn=None):
     root = root or find_root()
     owns_corpus = corpus is None
     corpus = corpus or Corpus(root=root)
@@ -42,36 +46,20 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
                           int(spec.get("self_player", 0)))
     edges, visited, frontier, all_hashes = {}, {}, [], set()
     hook_depth = [0]
+    stop = [False]
+    goal_hit = [None]
 
-    def _stop_hook(stop):
-        snap = stop["snapshot"]
-        if initial["snap"] is None:
-            initial["snap"] = snap
-        evs = stop.get("events", ())
-        ca = stop.get("chain_active", ())
-        key = board_key(snap, evs, ca, rng_count(evs), mode)
-        h = digest_key(key)
-        all_hashes.add(h)
-        rec.record("voluntary_stop", "forced_pass", hook_depth[0], stop["prefix"],
-                   snap, evs, ca, h, prompt_name=stop["prompt"]["name"], auto=True)
+    _diag = make_diag_hook(diag_hook, t0, goal_fn)
+    _stop_hook = make_stop_hook(initial, all_hashes, rec, hook_depth, mode)
 
-    def _add_edge(parent, child):
-        if parent is not None and child is not None:
-            edges.setdefault(parent, set()).add(child)
-
-    def explore(prefix, depth, ancestors, live=None, pending=None):
-        if stats["nodes_explored"] >= max_nodes:
-            stats["budget"].add("nodes")
+    def explore(prefix, depth, ancestors, live=None, pending=None,
+                parent_h=None, parent_choice=None):
+        if stop[0]:
             if live is not None:
                 live[0].close()
             return None
-        if timeout and time.perf_counter() - t0 > timeout:
-            stats["budget"].add("time")
-            if live is not None:
-                live[0].close()
-            return None
-        if depth > max_depth:
-            stats["budget"].add("depth")
+        if budget_stop(stats, max_nodes, timeout, max_depth, t0, depth,
+                       diag_hook):
             if live is not None:
                 live[0].close()
             return None
@@ -84,8 +72,10 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
                             state_hook=state_hook, script_source=script_source,
                             strict_scripts=strict_scripts,
                             allow_missing_scripts=allow_missing_scripts,
-                            store_history=store_history)
+                            store_history=store_history,
+                            context_order_fn=context_order_fn)
         stats["nodes_explored"] += 1
+        node_index = stats["nodes_explored"]
         stats["replay_sec"] = round(stats.get("replay_sec", 0.0) + res.get("replay_sec", 0.0), 6)
         stats["settle_sec"] = round(stats.get("settle_sec", 0.0) + res.get("settle_sec", 0.0), 6)
         for key, src in (("messages_seen", "delta_messages"),
@@ -99,6 +89,9 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
         if initial["snap"] is None and res.get("snapshot") is not None and depth == 0:
             initial["snap"] = res["snapshot"]
         st = res["status"]
+        if check_goal(goal_fn, res, res.get("snapshot"), goal_hit, stop, _diag,
+                      node_index, depth, parent_h, parent_choice, t0):
+            return None
         if st == "decision":
             stats["decisions"] += 1
             snap, prompt, choices = res["snapshot"], res["prompt"], res["choices"]
@@ -113,17 +106,24 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
                                      tail=tail_ctx(res["prefix"])))
             all_hashes.add(h)
             live_pair = res.get("_live")
+            labels_diag = [c["label"] for c in choices]
             if h in ancestors:
                 stats["pruned_cycles"] += 1
+                _diag("pruned", res, h, depth, node_index, st, labels_diag,
+                      "cycle", parent_h, parent_choice)
                 if live_pair is not None:
                     live_pair[0].close()
                 return h
             prev = visited.get(h) if dedup_states else None
             if prev is not None and depth >= prev:
                 stats["pruned_duplicate_states"] += 1
+                _diag("pruned", res, h, depth, node_index, st, labels_diag,
+                      "duplicate", parent_h, parent_choice)
                 if live_pair is not None:
                     live_pair[0].close()
                 return h
+            _diag("node", res, h, depth, node_index, st, labels_diag,
+                  None, parent_h, parent_choice)
             if dedup_states:
                 visited[h] = min(depth, prev) if prev is not None else depth
             labels = [c["label"] for c in choices]
@@ -147,10 +147,14 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
                 if idx == 0 and live_pair is not None:
                     consumed = True
                     child_h = explore(child_prefix, depth + 1, next_anc,
-                                      live=live_pair, pending=choice)
+                                      live=live_pair, pending=choice,
+                                      parent_h=h, parent_choice=choice["label"])
                 else:
-                    child_h = explore(child_prefix, depth + 1, next_anc)
-                _add_edge(h, child_h)
+                    child_h = explore(child_prefix, depth + 1, next_anc,
+                                      parent_h=h, parent_choice=choice["label"])
+                _add_edge(edges, h, child_h)
+                if stop[0]:
+                    break
                 if child_h is None:
                     frontier.append({"parent_state": h, "prefix": child_prefix})
             if live_pair is not None and not consumed:
@@ -164,13 +168,11 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
         else:
             h = digest_key(("prefix", prefix_sha(res.get("prefix", []))))
         all_hashes.add(h)
-        if st in ("turn_limit", "end"):
-            name = "turn_limit" if st == "turn_limit" else "duel_end"
-            stats["turn_limit_states" if st == "turn_limit" else "duel_end_states"] += 1
-            rec.record(name, name, depth, res.get("prefix", []), snap, evs, ca, h,
-                       prompt_name=(res.get("prompt") or {}).get("name"))
-        else:
-            record_non_decision(rec, stats, st, res, depth, snap, evs, ca, h)
+        if stop[0]:
+            return h
+        _diag("node", res, h, depth, node_index, st,
+              parent_h=parent_h, parent_choice=parent_choice)
+        record_terminal_state(rec, stats, res, depth, snap, evs, ca, h)
         return h
 
     root_h = explore(list(start_prefix or []), 0, frozenset())
@@ -185,13 +187,5 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
     stats["python_peak_kb"] = round(peak / 1024.0, 1)
     stats["python_retained_kb"] = round(cur / 1024.0, 1)
     stats["unique_states"] = len(all_hashes)
-    for item in rec.list_terminals():
-        for t in item["terminations"]:
-            stats["terminations"][t] = stats["terminations"].get(t, 0) + 1
-    meta.close()
-    if owns_corpus:
-        corpus.close()
-    return {"stats": stats, "terminals": rec.list_terminals(), "edges": edges,
-            "node_info": rec.node_info, "frontier": frontier,
-            "initial": initial["snap"], "root_hash": root_h,
-            "all_hashes": sorted(all_hashes)}
+    return close_and_result(stats, rec, edges, frontier, initial, root_h,
+                            all_hashes, goal_hit, meta, corpus, owns_corpus)
