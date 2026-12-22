@@ -1,0 +1,197 @@
+{
+ "aggregate": {
+  "n": 30,
+  "status_counts": {
+   "found": 8,
+   "budget_exhausted": 20,
+   "exhausted_no_solution": 2
+  },
+  "extension_found": 8,
+  "extension_rate": 0.26666666666666666,
+  "resource_extension_found": 0,
+  "resource_extension_rate": 0.0,
+  "board_found": 8,
+  "board_rate": 0.26666666666666666,
+  "touch_found": 30,
+  "touch_rate": 1.0,
+  "confirmed_failure_extension": 2,
+  "starter_present_rate": 0.0,
+  "direct_card_present_rate": 0.0,
+  "mean_terminals": 136.0,
+  "mean_nodes": 58.93333333333333,
+  "mean_activation_count": 1.3,
+  "mean_field_monsters": 1.3666666666666667,
+  "mean_szone_count": null,
+  "mean_search_count": 0.0,
+  "mean_extra_summon_count": 0.0,
+  "mean_distinct_cards_accessed": 0.0,
+  "mean_hand_count": 1.7,
+  "mean_visible_value": -0.36666666666666664,
+  "normal_summon_available_rate": 0.13333333333333333,
+  "activated_top": [
+   {
+    "code": 1164211,
+    "count": 8
+   },
+   {
+    "code": 1142880,
+    "count": 5
+   },
+   {
+    "code": 2511,
+    "count": 4
+   },
+   {
+    "code": 2370081,
+    "count": 4
+   },
+   {
+    "code": 2460565,
+    "count": 4
+   },
+   {
+    "code": 368382,
+    "count": 4
+   },
+   {
+    "code": 365213,
+    "count": 3
+   },
+   {
+    "code": 2376209,
+    "count": 3
+   },
+   {
+    "code": 423585,
+    "count": 3
+   },
+   {
+    "code": 3576031,
+    "count": 1
+   }
+  ],
+  "uses_laplacian_rate": 0.0,
+  "added_45_used_any": [],
+  "base_starter_codes": [],
+  "base_starter_present_rate": 0.0,
+  "own_starter_exact_prob": 0.0,
+  "base_starter_exact_prob": 0.0,
+  "direct_card_exact_prob": 0.0
+ },
+ "isolated": {
+  "participated_codes": [
+   2511,
+   122520,
+   291414,
+   336601,
+   365213,
+   368382,
+   423585,
+   613013,
+   613496,
+   759393,
+   1142880,
+   1164211,
+   1186447,
+   1347977,
+   1596508,
+   1637760,
+   1644289,
+   1710476,
+   1826676,
+   1845204,
+   2095764,
+   2364438,
+   2370081,
+   2376209,
+   2460565,
+   2602411,
+   2957055,
+   2992467,
+   3026686,
+   3146695,
+   3496543,
+   3534077,
+   3576031,
+   3693034,
+   3810071,
+   4008212
+  ],
+  "isolated_unobserved_codes": [
+   {
+    "code": 1764972,
+    "name": "死亡帝王龙/爆裂体"
+   },
+   {
+    "code": 2521011,
+    "name": "威炎星-飞燕灼"
+   },
+   {
+    "code": 3629090,
+    "name": "电子化天使-韦驮天-"
+   },
+   {
+    "code": 89631139,
+    "name": "青眼白龙"
+   }
+  ],
+  "single_kinds": {
+   "partial_touch": 32,
+   "partial_touch_unresolved_budget_exhausted": 2,
+   "no_touch": 6
+  }
+ },
+ "starters": {
+  "true_single": [],
+  "hand_cost_single": [],
+  "opponent_dependent": [],
+  "partial_touch": [
+   2511,
+   122520,
+   291414,
+   336601,
+   365213,
+   368382,
+   423585,
+   613013,
+   613496,
+   759393,
+   1347977,
+   1596508,
+   1637760,
+   1644289,
+   1826676,
+   1845204,
+   2095764,
+   2364438,
+   2370081,
+   2376209,
+   2460565,
+   2602411,
+   2957055,
+   2992467,
+   3026686,
+   3146695,
+   3496543,
+   3534077,
+   3576031,
+   3693034,
+   3810071,
+   4008212
+  ],
+  "unresolved": [
+   1142880,
+   1164211
+  ],
+  "no_touch": [
+   1186447,
+   1710476,
+   1764972,
+   2521011,
+   3629090,
+   89631139
+  ],
+  "other": [],
+  "all_extension": []
+ }
+}

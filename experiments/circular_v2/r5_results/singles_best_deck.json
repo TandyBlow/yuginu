@@ -1,0 +1,4737 @@
+{
+ "deck": "best_deck.ydk",
+ "cfg": {
+  "script_source": "lua",
+  "search_algorithm": "dfs",
+  "pruning_mode": "optimized",
+  "action_order": "default",
+  "node_budget": 60,
+  "time_budget": 12.0,
+  "turn_limit": 2,
+  "workers": 1,
+  "seed": 7,
+  "max_depth": 200,
+  "strict_scripts": false,
+  "allow_missing_scripts": true,
+  "store_history": false,
+  "collect_snapshots": true,
+  "resource_eval": "light",
+  "dedup_states": null
+ },
+ "starters": {
+  "true_single": [],
+  "hand_cost_single": [],
+  "opponent_dependent": [],
+  "partial_touch": [
+   2511,
+   122520,
+   291414,
+   336601,
+   365213,
+   368382,
+   423585,
+   613013,
+   613496,
+   759393,
+   1347977,
+   1596508,
+   1637760,
+   1644289,
+   1826676,
+   1845204,
+   2095764,
+   2364438,
+   2370081,
+   2376209,
+   2460565,
+   2602411,
+   2957055,
+   2992467,
+   3026686,
+   3146695,
+   3496543,
+   3534077,
+   3576031,
+   3693034,
+   3810071,
+   4008212
+  ],
+  "unresolved": [
+   1142880,
+   1164211
+  ],
+  "no_touch": [
+   1186447,
+   1710476,
+   1764972,
+   2521011,
+   3629090,
+   89631139
+  ],
+  "other": [],
+  "all_extension": []
+ },
+ "rows": [
+  {
+   "deck": "best_deck.ydk",
+   "code": 2511,
+   "name": "白银之城的狂时钟",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 1,
+    "prefix_len": 3,
+    "prefix_sha256": "0db6536419456823377b771e4971403df22bd6cdfd3dba6f5a74eb392f8a7901",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [
+     2511
+    ],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      2511,
+      2511,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 4
+    }
+   },
+   "nodes": 29,
+   "decisions": 10,
+   "elapsed_sec": 0.4187,
+   "terminals": 55,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "chain",
+      "label": "chain:0:c2511:d40176:2:0",
+      "codes": [
+       2511
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     2511
+    ]
+   },
+   "route_steps": 3,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 3,
+   "prefix_sha256": "0db6536419456823377b771e4971403df22bd6cdfd3dba6f5a74eb392f8a7901",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 122520,
+   "name": "娱乐伙伴 天空徒弟",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "c795f2050c445b127ed5c8fae9d4c194cb877578ed4e9c63bff904498d3a8060",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     122520
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2313,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c122520:2:0",
+      "codes": [
+       122520
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     122520
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "c795f2050c445b127ed5c8fae9d4c194cb877578ed4e9c63bff904498d3a8060",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 291414,
+   "name": "集心龙",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "9f51ad8b3633cbbc3ad663b2bc1b2366d84c334a5a50e1c7a92d537c0fed7732",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     291414
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2299,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c291414:2:0",
+      "codes": [
+       291414
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     291414
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "9f51ad8b3633cbbc3ad663b2bc1b2366d84c334a5a50e1c7a92d537c0fed7732",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 336601,
+   "name": "月之守卫者",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "eb889533df379f8483115b3d02f5ae265958b81e6e3056a57d1394fa84e515ec",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     336601
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2259,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c336601:2:0",
+      "codes": [
+       336601
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     336601
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "eb889533df379f8483115b3d02f5ae265958b81e6e3056a57d1394fa84e515ec",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 365213,
+   "name": "光来的奇迹",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 5,
+    "prefix_sha256": "c57aa02b75ea95f34bcba7b8c7a6699fa3b1519116369871d3ab36e3760e0100",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     365213
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      365213,
+      0,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 24,
+   "decisions": 8,
+   "elapsed_sec": 0.3324,
+   "terminals": 53,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "activate",
+      "label": "activate:c365213:2:0:d0",
+      "codes": [
+       365213
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     365213
+    ]
+   },
+   "route_steps": 5,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 5,
+   "prefix_sha256": "c57aa02b75ea95f34bcba7b8c7a6699fa3b1519116369871d3ab36e3760e0100",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 368382,
+   "name": "雾动机龙·腕龙",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 4,
+    "prefix_sha256": "3c755db8f4432fe293a1ab5bfd140974f3916f238d594d04fbbc58ce3c73f078",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     368382
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      368382,
+      72,
+      8
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 5,
+   "decisions": 2,
+   "elapsed_sec": 0.0614,
+   "terminals": 9,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "activate",
+      "label": "activate:c368382:2:0:d1160",
+      "codes": [
+       368382
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     368382
+    ]
+   },
+   "route_steps": 4,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 4,
+   "prefix_sha256": "3c755db8f4432fe293a1ab5bfd140974f3916f238d594d04fbbc58ce3c73f078",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 423585,
+   "name": "召唤僧",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 6,
+    "prefix_sha256": "ddc72c38b7d35ee3a58bdedb59f04d1d1090382aaaaa275fe4246acf9735c29f",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 1,
+    "field_codes": [
+     423585
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      423585,
+      423585,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2343,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "summon",
+      "label": "summon:c423585:2:0",
+      "codes": [
+       423585
+      ]
+     }
+    ],
+    "normal_summons": [
+     423585
+    ],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 2,
+    "card_codes_moved": [
+     423585
+    ]
+   },
+   "route_steps": 6,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 6,
+   "prefix_sha256": "ddc72c38b7d35ee3a58bdedb59f04d1d1090382aaaaa275fe4246acf9735c29f",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [
+     423585
+    ],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 613013,
+   "name": "白煞鲨",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "e19de3fd48ba94df0012d303558efa99f2fe24aceac3aca4bd0ba2b679215434",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     613013
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2547,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c613013:2:0",
+      "codes": [
+       613013
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     613013
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "e19de3fd48ba94df0012d303558efa99f2fe24aceac3aca4bd0ba2b679215434",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 613496,
+   "name": "过度调和",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "c2f837e316fadcf791b33ce2f2043887a182b627477ebadbba4949ed2d504fef",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     613496
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 8,
+   "decisions": 2,
+   "elapsed_sec": 0.1236,
+   "terminals": 18,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c613496:2:0",
+      "codes": [
+       613496
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     613496
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "c2f837e316fadcf791b33ce2f2043887a182b627477ebadbba4949ed2d504fef",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 759393,
+   "name": "火灵使 希塔",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "7ea910a39db538fed86fa830efef7b10e5151f28b52460d156a5e1c4404b430d",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     759393
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2327,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c759393:2:0",
+      "codes": [
+       759393
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     759393
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "7ea910a39db538fed86fa830efef7b10e5151f28b52460d156a5e1c4404b430d",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 1142880,
+   "name": "电子龙·次代星",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "budget_exhausted",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": false,
+    "budget_hit": true,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": [
+     "nodes"
+    ]
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 4,
+    "prefix_len": 6,
+    "prefix_sha256": "295545c92f4a9b1feb281f57631a409c3300f122c4d75ec1a6dbb08c06825d86",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 1,
+    "field_codes": [
+     1142880
+    ],
+    "szone_codes": [],
+    "grave_codes": [
+     2971090
+    ],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 3,
+    "hand_codes": [
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      1142880,
+      1142880,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 3,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 4
+    }
+   },
+   "nodes": 60,
+   "decisions": 24,
+   "elapsed_sec": 0.7707,
+   "terminals": 109,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [
+    "nodes"
+   ],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "activate",
+      "label": "activate:c1142880:2:0:d18286080",
+      "codes": [
+       1142880
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [
+     {
+      "step": 2,
+      "player": 0,
+      "code": 2971090,
+      "name": "战神 奥利安",
+      "from": "hand",
+      "to": "grave"
+     }
+    ],
+    "filler_label_hits": [
+     {
+      "step": 2,
+      "label": "select:c2971090@p0:2:1"
+     }
+    ],
+    "filler_participated": true,
+    "filler_codes_hit": [
+     2971090
+    ],
+    "filler_from_hand": true,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 2,
+    "card_codes_moved": [
+     1142880,
+     2971090
+    ]
+   },
+   "route_steps": 6,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 6,
+   "prefix_sha256": "295545c92f4a9b1feb281f57631a409c3300f122c4d75ec1a6dbb08c06825d86",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch_unresolved_budget_exhausted",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": true,
+    "filler_codes_hit": [
+     2971090
+    ],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 1164211,
+   "name": "千年王朝之盾",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "budget_exhausted",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": false,
+    "budget_hit": true,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": [
+     "nodes"
+    ]
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 5,
+    "prefix_len": 11,
+    "prefix_sha256": "66e2c57b5e2bee732fef018a97c6260f80981a7964c96b6600df10f8d67e0ff1",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 2,
+    "field_monsters": 1,
+    "field_codes": [
+     1164211
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 6000,
+    "activated": [
+     [
+      1164211,
+      1164211,
+      0
+     ],
+     [
+      1164211,
+      1164211,
+      1
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 60,
+   "decisions": 26,
+   "elapsed_sec": 0.7593,
+   "terminals": 45,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [
+    "nodes"
+   ],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "activate",
+      "label": "activate:c1164211:2:0:d18627376",
+      "codes": [
+       1164211
+      ]
+     },
+     {
+      "step": 7,
+      "kind": "activate",
+      "label": "activate:c1164211:8:0:d18627377",
+      "codes": [
+       1164211
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 2,
+    "card_codes_moved": [
+     1164211
+    ]
+   },
+   "route_steps": 11,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 11,
+   "prefix_sha256": "66e2c57b5e2bee732fef018a97c6260f80981a7964c96b6600df10f8d67e0ff1",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch_unresolved_budget_exhausted",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 1186447,
+   "name": "星读之魔术师-星占之魔术士",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": false,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 0,
+    "prefix_len": 3,
+    "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 5,
+    "hand_codes": [
+     1186447,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 5,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 1,
+   "decisions": 0,
+   "elapsed_sec": 0.0183,
+   "terminals": 3,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "opp_present": null,
+   "classification": {
+    "kind": "no_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": false,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 1347977,
+   "name": "神圣守卫者",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "d0c0f1a537562ab336b84d7b374207d4e96f4e8ded309abcddbad0f9085770a5",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     1347977
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2312,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c1347977:2:0",
+      "codes": [
+       1347977
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     1347977
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "d0c0f1a537562ab336b84d7b374207d4e96f4e8ded309abcddbad0f9085770a5",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 1596508,
+   "name": "次元要塞兵器",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "5ddb69c02ea8b1c172bf7eee91455dfcab0764b7127c644a98e7e4da570c3c8d",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     1596508
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2335,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c1596508:2:0",
+      "codes": [
+       1596508
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     1596508
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "5ddb69c02ea8b1c172bf7eee91455dfcab0764b7127c644a98e7e4da570c3c8d",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 1637760,
+   "name": "升天之刚角笛",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "4b62abca439fda8ac2a3eed1a16c45d706d24bd873737355a20a0da6e45f8e33",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     1637760
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 8,
+   "decisions": 2,
+   "elapsed_sec": 0.1185,
+   "terminals": 18,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c1637760:2:0",
+      "codes": [
+       1637760
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     1637760
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "4b62abca439fda8ac2a3eed1a16c45d706d24bd873737355a20a0da6e45f8e33",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 1644289,
+   "name": "大日断片",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "45559d5e5c73de3649c757ca4ab0ee7c6471db5aff3babf020bb5fe038ba74c6",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     1644289
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 8,
+   "decisions": 2,
+   "elapsed_sec": 0.1223,
+   "terminals": 18,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c1644289:2:0",
+      "codes": [
+       1644289
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     1644289
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "45559d5e5c73de3649c757ca4ab0ee7c6471db5aff3babf020bb5fe038ba74c6",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 1710476,
+   "name": "罪 电子终结龙",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": false,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 0,
+    "prefix_len": 3,
+    "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 5,
+    "hand_codes": [
+     1710476,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 5,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 1,
+   "decisions": 0,
+   "elapsed_sec": 0.0188,
+   "terminals": 3,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "opp_present": null,
+   "classification": {
+    "kind": "no_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": false,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 1764972,
+   "name": "死亡帝王龙/爆裂体",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": false,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 0,
+    "prefix_len": 3,
+    "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 5,
+    "hand_codes": [
+     1764972,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 5,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 1,
+   "decisions": 0,
+   "elapsed_sec": 0.0182,
+   "terminals": 3,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "opp_present": null,
+   "classification": {
+    "kind": "no_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": false,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 1826676,
+   "name": "玩具骑士",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "cf97aa87a00c66965f123f8d93c36d0f8b3003636f257ff2345bef92a801b328",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     1826676
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2264,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c1826676:2:0",
+      "codes": [
+       1826676
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     1826676
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "cf97aa87a00c66965f123f8d93c36d0f8b3003636f257ff2345bef92a801b328",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 1845204,
+   "name": "简易融合",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "5dccf5fb52ff5bba7697c9836d86726bf925aba62283ddaf16de6de0947c7121",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     1845204
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 8,
+   "decisions": 2,
+   "elapsed_sec": 0.1172,
+   "terminals": 18,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c1845204:2:0",
+      "codes": [
+       1845204
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     1845204
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "5dccf5fb52ff5bba7697c9836d86726bf925aba62283ddaf16de6de0947c7121",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 2095764,
+   "name": "水龙星-赑屃",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "9c2eb01dc65e1484d1c8defa9acf348a387759677630aae6ee183d9caca2357b",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     2095764
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2485,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c2095764:2:0",
+      "codes": [
+       2095764
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     2095764
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "9c2eb01dc65e1484d1c8defa9acf348a387759677630aae6ee183d9caca2357b",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 2364438,
+   "name": "魔妖回天",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "eab5e0aee63bd968e42bb4faca96417543959a8db0e93e04ce84359b8eb3f34a",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     2364438
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 8,
+   "decisions": 2,
+   "elapsed_sec": 0.1209,
+   "terminals": 18,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c2364438:2:0",
+      "codes": [
+       2364438
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     2364438
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "eab5e0aee63bd968e42bb4faca96417543959a8db0e93e04ce84359b8eb3f34a",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 2370081,
+   "name": "钢甲壳",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "daf5724dc7d664be43abac5582ce0a72eb2db43bbc7919653c2805ab467417e0",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     2370081
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 8,
+   "decisions": 2,
+   "elapsed_sec": 0.1227,
+   "terminals": 18,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c2370081:2:0",
+      "codes": [
+       2370081
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     2370081
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "daf5724dc7d664be43abac5582ce0a72eb2db43bbc7919653c2805ab467417e0",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 2376209,
+   "name": "伯吉斯异兽·伊尔东钵",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "b76e2b58180bb2d4ef7aed87515d61c0a1e61ce0e9134796c0477b90adad3731",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     2376209
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 8,
+   "decisions": 2,
+   "elapsed_sec": 0.1252,
+   "terminals": 18,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c2376209:2:0",
+      "codes": [
+       2376209
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     2376209
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "b76e2b58180bb2d4ef7aed87515d61c0a1e61ce0e9134796c0477b90adad3731",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 2460565,
+   "name": "冲锋陷阵的队长",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "dbc492822249cdc3940009b8c7f047e46f3863900e9e91d8c52f5be2c5ed42e5",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     2460565
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2258,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c2460565:2:0",
+      "codes": [
+       2460565
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     2460565
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "dbc492822249cdc3940009b8c7f047e46f3863900e9e91d8c52f5be2c5ed42e5",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 2521011,
+   "name": "威炎星-飞燕灼",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": false,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 0,
+    "prefix_len": 3,
+    "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 5,
+    "hand_codes": [
+     2521011,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 5,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 1,
+   "decisions": 0,
+   "elapsed_sec": 0.0189,
+   "terminals": 3,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "opp_present": null,
+   "classification": {
+    "kind": "no_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": false,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 2602411,
+   "name": "破坏剑-魔法破坏之剑",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "accb85b0d1b2978a5a81d7993398dad486de31bbf3f1da7ffdf7f59530243589",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     2602411
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2286,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c2602411:2:0",
+      "codes": [
+       2602411
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     2602411
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "accb85b0d1b2978a5a81d7993398dad486de31bbf3f1da7ffdf7f59530243589",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 2957055,
+   "name": "魔头邪龙",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "a64c7ef73f720640e5cfdf8fbee4585ebd2c071f9d2cceb7cdbb88dfb7e4a3a3",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     2957055
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2303,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c2957055:2:0",
+      "codes": [
+       2957055
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     2957055
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "a64c7ef73f720640e5cfdf8fbee4585ebd2c071f9d2cceb7cdbb88dfb7e4a3a3",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 2992467,
+   "name": "小滴答与小回声",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "46d5be00a4b358d1520bfca21f8e238ef29165d5b35038f6de30cf438687bc49",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     2992467
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2411,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c2992467:2:0",
+      "codes": [
+       2992467
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     2992467
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "46d5be00a4b358d1520bfca21f8e238ef29165d5b35038f6de30cf438687bc49",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 3026686,
+   "name": "女武神三女",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "6e779cca052ca85236c9dc9dc8d416077eb0aa2a7b8c866f9297e901660c9626",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     3026686
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.229,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c3026686:2:0",
+      "codes": [
+       3026686
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     3026686
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "6e779cca052ca85236c9dc9dc8d416077eb0aa2a7b8c866f9297e901660c9626",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 3146695,
+   "name": "念力反应器",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "28f5dfdd7d9be680653b9d2bb5253de62d8b67c60e05a92fb7948f4112ec2924",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     3146695
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 8,
+   "decisions": 2,
+   "elapsed_sec": 0.1201,
+   "terminals": 18,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c3146695:2:0",
+      "codes": [
+       3146695
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     3146695
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "28f5dfdd7d9be680653b9d2bb5253de62d8b67c60e05a92fb7948f4112ec2924",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 3496543,
+   "name": "白森林的罪宝",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "0fb84258a2fa3e067f9a17195db535aee6cb86781d8160b2fe7eb0c291825f0a",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     3496543
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 8,
+   "decisions": 2,
+   "elapsed_sec": 0.1225,
+   "terminals": 18,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c3496543:2:0",
+      "codes": [
+       3496543
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     3496543
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "0fb84258a2fa3e067f9a17195db535aee6cb86781d8160b2fe7eb0c291825f0a",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 3534077,
+   "name": "热血兽士 狼吠",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "9d36a6fc2b26fc278e7c85cdd14d780f3b7735b5eb087d25f4a1c8438df6bac0",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     3534077
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2266,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c3534077:2:0",
+      "codes": [
+       3534077
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     3534077
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "9d36a6fc2b26fc278e7c85cdd14d780f3b7735b5eb087d25f4a1c8438df6bac0",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 3576031,
+   "name": "水晶阵·潜能",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 1,
+    "prefix_len": 3,
+    "prefix_sha256": "d24047a6e954f3b491e9ea82671efe5fb04aebc7244b97290259f8220b6c1d2a",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     3576031
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      3576031,
+      0,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 2,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 6
+    }
+   },
+   "nodes": 6,
+   "decisions": 2,
+   "elapsed_sec": 0.0796,
+   "terminals": 13,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "activate",
+      "label": "activate:c3576031:2:0:d0",
+      "codes": [
+       3576031
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     3576031
+    ]
+   },
+   "route_steps": 3,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 3,
+   "prefix_sha256": "d24047a6e954f3b491e9ea82671efe5fb04aebc7244b97290259f8220b6c1d2a",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 3629090,
+   "name": "电子化天使-韦驮天-",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": false,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 0,
+    "prefix_len": 3,
+    "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 5,
+    "hand_codes": [
+     3629090,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 5,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 1,
+   "decisions": 0,
+   "elapsed_sec": 0.0205,
+   "terminals": 3,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "opp_present": null,
+   "classification": {
+    "kind": "no_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": false,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 3693034,
+   "name": "借机巧旅笼藏",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "40580867502c514bb5fee45b2446db5986d9afde956fb25a6b25857afde19982",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     3693034
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 8,
+   "decisions": 2,
+   "elapsed_sec": 0.1188,
+   "terminals": 18,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c3693034:2:0",
+      "codes": [
+       3693034
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     3693034
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "40580867502c514bb5fee45b2446db5986d9afde956fb25a6b25857afde19982",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 3810071,
+   "name": "武僧战士",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "9a2f2113ca28aa1ed0f09af3d360aeb2c61b79d23a2c690e551197ac3c4cbf17",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     3810071
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.225,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c3810071:2:0",
+      "codes": [
+       3810071
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     3810071
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "9a2f2113ca28aa1ed0f09af3d360aeb2c61b79d23a2c690e551197ac3c4cbf17",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 4008212,
+   "name": "打破命运",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "1dade8b4a58759c5c721d188df54ca69ce6a84ad1117a8cca1d97da1de111b7f",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     4008212
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 8,
+   "decisions": 2,
+   "elapsed_sec": 0.1213,
+   "terminals": 18,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c4008212:2:0",
+      "codes": [
+       4008212
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     4008212
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "1dade8b4a58759c5c721d188df54ca69ce6a84ad1117a8cca1d97da1de111b7f",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "best_deck.ydk",
+   "code": 89631139,
+   "name": "青眼白龙",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": false,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 0,
+    "prefix_len": 3,
+    "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 5,
+    "hand_codes": [
+     89631139,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 5,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 1,
+   "decisions": 0,
+   "elapsed_sec": 0.0191,
+   "terminals": 3,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "opp_present": null,
+   "classification": {
+    "kind": "no_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": false,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  }
+ ]
+}

@@ -165,10 +165,12 @@ def choices(p):
         if p.get("finishable") or p.get("cancelable"):
             out.append(_i(-1, "finish" if p.get("finishable") else "cancel"))
         return out
-    if t in (142, 144):
-        raise UnsupportedPrompt(p, "announce card/filter synthesis not implemented")
     if t == 23:
-        raise UnsupportedPrompt(p, "select sum not implemented")
+        from .native_choices_extra import select_sum_choices
+        return select_sum_choices(p)
+    if t in (142, 144):
+        from .native_choices_extra import announce_choices
+        return announce_choices(p)
     if t == 25:
         raise UnsupportedPrompt(p, "sort card not implemented")
     if t == 22:

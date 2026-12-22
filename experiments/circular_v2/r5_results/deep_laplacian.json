@@ -1,0 +1,154 @@
+{
+ "原神.ydk": {
+  "hand": [
+   36521307,
+   10045474,
+   20455229,
+   79015062,
+   86605184
+  ],
+  "nodes": 250,
+  "terminals": 147,
+  "laplacian_terminals": 71,
+  "chaoheng_terminals": 112,
+  "distinct_field_szone_boards": 25,
+  "coverage": {
+   "raw_terminals": 147,
+   "distinct_state_hashes": 147,
+   "distinct_visible_boards": 111,
+   "distinct_resource_vectors": 37,
+   "distinct_card_combinations": 38,
+   "distinct_effect_sets": 16,
+   "distinct_summon_results": 23,
+   "distinct_continuation_sets": 22,
+   "distinct_tactic_representatives": 43,
+   "nodes": 250,
+   "decisions": 169,
+   "pruned_duplicate_states": 13,
+   "duplicate_state_ratio": 0.0769
+  },
+  "field_sets_sample": [
+   [],
+   [],
+   [],
+   [
+    20455229,
+    27182739
+   ],
+   [
+    20455229,
+    27182739,
+    24842059
+   ],
+   [
+    20455229,
+    27182739,
+    24842059,
+    30342076
+   ],
+   [
+    20455229,
+    74652966,
+    27182739,
+    24842059
+   ],
+   [
+    24842059,
+    30342076
+   ],
+   [
+    24842059,
+    30342076,
+    85692042
+   ],
+   [
+    27182739,
+    24842059,
+    85692042
+   ],
+   [
+    36521307,
+    20455229
+   ],
+   [
+    36521307,
+    20455229,
+    27182739
+   ]
+  ]
+ },
+ "math_no_laplacian.ydk": {
+  "hand": [
+   36521307,
+   10045474,
+   20455229,
+   79015062,
+   86605184
+  ],
+  "nodes": 250,
+  "terminals": 273,
+  "laplacian_terminals": 0,
+  "chaoheng_terminals": 242,
+  "distinct_field_szone_boards": 21,
+  "coverage": {
+   "raw_terminals": 273,
+   "distinct_state_hashes": 273,
+   "distinct_visible_boards": 245,
+   "distinct_resource_vectors": 28,
+   "distinct_card_combinations": 30,
+   "distinct_effect_sets": 14,
+   "distinct_summon_results": 18,
+   "distinct_continuation_sets": 18,
+   "distinct_tactic_representatives": 32,
+   "nodes": 250,
+   "decisions": 134,
+   "pruned_duplicate_states": 1,
+   "duplicate_state_ratio": 0.0075
+  },
+  "field_sets_sample": [
+   [],
+   [],
+   [
+    20455229,
+    74652966,
+    27182739,
+    59859086
+   ],
+   [
+    27182739,
+    59859086
+   ],
+   [
+    27182739
+   ],
+   [
+    36521307,
+    20455229
+   ],
+   [
+    36521307,
+    20455229,
+    27182739
+   ],
+   [
+    36521307
+   ],
+   [
+    46947713,
+    39138610
+   ],
+   [
+    46947713,
+    39138610
+   ],
+   [
+    46947713,
+    39138610
+   ],
+   [
+    46947713,
+    61668670
+   ]
+  ]
+ }
+}

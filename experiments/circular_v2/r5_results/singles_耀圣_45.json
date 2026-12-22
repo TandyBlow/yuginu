@@ -1,0 +1,3345 @@
+{
+ "deck": "耀圣_45.ydk",
+ "cfg": {
+  "script_source": "lua",
+  "search_algorithm": "dfs",
+  "pruning_mode": "optimized",
+  "action_order": "default",
+  "node_budget": 60,
+  "time_budget": 12.0,
+  "turn_limit": 2,
+  "workers": 1,
+  "seed": 7,
+  "max_depth": 200,
+  "strict_scripts": false,
+  "allow_missing_scripts": true,
+  "store_history": false,
+  "collect_snapshots": true,
+  "resource_eval": "light",
+  "dedup_states": null
+ },
+ "starters": {
+  "true_single": [
+   13597785
+  ],
+  "hand_cost_single": [
+   25661743,
+   59581480,
+   64491754,
+   70488851,
+   97556336
+  ],
+  "opponent_dependent": [],
+  "partial_touch": [
+   9742784,
+   10266279,
+   12375297,
+   14558127,
+   23434538,
+   24092792,
+   42141493,
+   59438930,
+   85976588,
+   94145021,
+   97268402
+  ],
+  "unresolved": [],
+  "no_touch": [
+   56651978,
+   70088809,
+   74677422,
+   89631139
+  ],
+  "other": [],
+  "all_extension": [
+   13597785,
+   25661743,
+   59581480,
+   64491754,
+   70488851,
+   97556336
+  ]
+ },
+ "rows": [
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 9742784,
+   "name": "喷气同调士",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "af708e2b76a8436dad5b112deec2231bad6a8ff0fc49481c34303318606d3580",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     9742784
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2071,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c9742784:2:0",
+      "codes": [
+       9742784
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     9742784
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "af708e2b76a8436dad5b112deec2231bad6a8ff0fc49481c34303318606d3580",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 10266279,
+   "name": "狱神影精-朱诺白化精",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 4,
+    "prefix_sha256": "959167de678301d8a36d0a531441870c9ac59c129f82e08e55ca634b9a718315",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     10266279
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      10266279,
+      72,
+      8
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 5,
+   "decisions": 2,
+   "elapsed_sec": 0.0546,
+   "terminals": 9,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "activate",
+      "label": "activate:c10266279:2:0:d1160",
+      "codes": [
+       10266279
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     10266279
+    ]
+   },
+   "route_steps": 4,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 4,
+   "prefix_sha256": "959167de678301d8a36d0a531441870c9ac59c129f82e08e55ca634b9a718315",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 12375297,
+   "name": "耀圣诗之狱神精",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 3,
+    "prefix_len": 7,
+    "prefix_sha256": "59399315f07fb7a17a3709b1359397c353320deec29fda7e4b652d7454e5a5a1",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 1,
+    "field_codes": [
+     12375297
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      12375297,
+      12375297,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 22,
+   "decisions": 8,
+   "elapsed_sec": 0.2766,
+   "terminals": 46,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "summon",
+      "label": "summon:c12375297:2:0",
+      "codes": [
+       12375297
+      ]
+     },
+     {
+      "step": 5,
+      "kind": "chain",
+      "label": "chain:0:c12375297:d198004752:4:2",
+      "codes": [
+       12375297
+      ]
+     }
+    ],
+    "normal_summons": [
+     12375297
+    ],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 2,
+    "card_codes_moved": [
+     12375297
+    ]
+   },
+   "route_steps": 7,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 7,
+   "prefix_sha256": "59399315f07fb7a17a3709b1359397c353320deec29fda7e4b652d7454e5a5a1",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [
+     12375297
+    ],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 13597785,
+   "name": "耀圣之花诗 卢西娜",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "found",
+    "found": true,
+    "criterion": "extension",
+    "confirmed_failure": false,
+    "budget_hit": true,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": [
+     "nodes"
+    ]
+   },
+   "criteria": {
+    "touch": true,
+    "extension": true,
+    "board": true
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 7,
+    "prefix_len": 19,
+    "prefix_sha256": "e31de97a1a722b21b3bda7d40ae7da8bca37032a766745dd117a98dcd428f1ad",
+    "criteria": {
+     "touch": true,
+     "extension": true,
+     "board": true
+    },
+    "activation_count": 2,
+    "field_monsters": 2,
+    "field_codes": [
+     13597785,
+     12375297
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 1,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 1,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      12375297,
+      12375297,
+      0
+     ],
+     [
+      13597785,
+      13597785,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 2,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 6
+    }
+   },
+   "nodes": 60,
+   "decisions": 36,
+   "elapsed_sec": 0.5643,
+   "terminals": 88,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [
+    "nodes"
+   ],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "spsummon",
+      "label": "spsummon:c13597785:2:0",
+      "codes": [
+       13597785
+      ]
+     },
+     {
+      "step": 7,
+      "kind": "activate",
+      "label": "activate:c13597785:4:2:d217564560",
+      "codes": [
+       13597785
+      ]
+     },
+     {
+      "step": 13,
+      "kind": "summon",
+      "label": "summon:c12375297:2:4",
+      "codes": [
+       12375297
+      ]
+     },
+     {
+      "step": 17,
+      "kind": "chain",
+      "label": "chain:0:c12375297:d198004752:4:0",
+      "codes": [
+       12375297
+      ]
+     }
+    ],
+    "normal_summons": [
+     12375297
+    ],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [
+     {
+      "step": 10,
+      "player": 0,
+      "code": 12375297,
+      "name": "耀圣诗之狱神精",
+      "from": "deck",
+      "to": "hand"
+     }
+    ],
+    "uses_deck": true,
+    "moves_count": 5,
+    "card_codes_moved": [
+     12375297,
+     13597785
+    ]
+   },
+   "route_steps": 19,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 19,
+   "prefix_sha256": "e31de97a1a722b21b3bda7d40ae7da8bca37032a766745dd117a98dcd428f1ad",
+   "opp_present": null,
+   "classification": {
+    "kind": "true_single",
+    "single_extension_empty": true,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [
+     12375297
+    ],
+    "uses_deck": true,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 14558127,
+   "name": "灰流丽",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "ec21a7a4a0c28dbfdc88203fa2060d9c6cb456a71b3653cccbaae111b237ce7c",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     14558127
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2216,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c14558127:2:0",
+      "codes": [
+       14558127
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     14558127
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "ec21a7a4a0c28dbfdc88203fa2060d9c6cb456a71b3653cccbaae111b237ce7c",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 23434538,
+   "name": "增殖的G",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 1,
+    "prefix_len": 3,
+    "prefix_sha256": "3fbd9c455257bd3549584440e6e770b3f7a0661018c70a8538b8564a3677b097",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [
+     23434538
+    ],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      23434538,
+      23434538,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 4
+    }
+   },
+   "nodes": 29,
+   "decisions": 10,
+   "elapsed_sec": 0.3492,
+   "terminals": 55,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "chain",
+      "label": "chain:0:c23434538:d374952608:2:0",
+      "codes": [
+       23434538
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     23434538
+    ]
+   },
+   "route_steps": 3,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 3,
+   "prefix_sha256": "3fbd9c455257bd3549584440e6e770b3f7a0661018c70a8538b8564a3677b097",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 24092792,
+   "name": "耀圣之诗～狂奏之狂想曲～",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 3,
+    "prefix_len": 10,
+    "prefix_sha256": "de2482630c678f98f7b2314ec0de0dc7f91c51fff3f29508505540fbe8c0e000",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [
+     24092792
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      24092792,
+      0,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 48,
+   "decisions": 22,
+   "elapsed_sec": 0.4742,
+   "terminals": 58,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "sset",
+      "label": "sset:c24092792:2:0",
+      "codes": [
+       24092792
+      ]
+     },
+     {
+      "step": 7,
+      "kind": "chain",
+      "label": "chain:0:c24092792:d0:8:0",
+      "codes": [
+       24092792
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 2,
+    "card_codes_moved": [
+     24092792
+    ]
+   },
+   "route_steps": 10,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 10,
+   "prefix_sha256": "de2482630c678f98f7b2314ec0de0dc7f91c51fff3f29508505540fbe8c0e000",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 25661743,
+   "name": "绝解的狱神门-忒耳弥努斯",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "found",
+    "found": true,
+    "criterion": "extension",
+    "confirmed_failure": false,
+    "budget_hit": true,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": [
+     "nodes"
+    ]
+   },
+   "criteria": {
+    "touch": true,
+    "extension": true,
+    "board": true
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 28,
+    "prefix_len": 56,
+    "prefix_sha256": "29c363f9ddb9ad699b1b73edc78bc153f368cbfe02a7aa35909fa7311afe0b06",
+    "criteria": {
+     "touch": true,
+     "extension": true,
+     "board": true
+    },
+    "activation_count": 6,
+    "field_monsters": 3,
+    "field_codes": [
+     97556336,
+     9742784,
+     37675907
+    ],
+    "szone_codes": [],
+    "grave_codes": [
+     12375297,
+     12375297,
+     24092792,
+     25661743
+    ],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 3,
+    "hand_codes": [
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 2,
+    "extra_summon_count": 1,
+    "revive_count": 2,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 5,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      9742784,
+      0,
+      0
+     ],
+     [
+      12375297,
+      12375297,
+      1
+     ],
+     [
+      25661743,
+      25661743,
+      0
+     ],
+     [
+      37675907,
+      37675907,
+      0
+     ],
+     [
+      97556336,
+      97556336,
+      0
+     ],
+     [
+      97556336,
+      97556336,
+      1
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 3,
+     "self_field": 3,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 6
+    }
+   },
+   "nodes": 60,
+   "decisions": 45,
+   "elapsed_sec": 0.4248,
+   "terminals": 61,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [
+    "nodes"
+   ],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "activate",
+      "label": "activate:c25661743:2:0:d410587888",
+      "codes": [
+       25661743
+      ]
+     },
+     {
+      "step": 10,
+      "kind": "summon",
+      "label": "summon:c97556336:2:4",
+      "codes": [
+       97556336
+      ]
+     },
+     {
+      "step": 23,
+      "kind": "spsummon",
+      "label": "spsummon:c37675907:64:4",
+      "codes": [
+       37675907
+      ]
+     },
+     {
+      "step": 36,
+      "kind": "activate",
+      "label": "activate:c97556336:16:2:d1560901377",
+      "codes": [
+       97556336
+      ]
+     },
+     {
+      "step": 44,
+      "kind": "activate",
+      "label": "activate:c37675907:4:0:d602814512",
+      "codes": [
+       37675907
+      ]
+     },
+     {
+      "step": 51,
+      "kind": "activate",
+      "label": "activate:c9742784:16:3:d0",
+      "codes": [
+       9742784
+      ]
+     }
+    ],
+    "normal_summons": [
+     97556336
+    ],
+    "filler_moves": [
+     {
+      "step": 39,
+      "player": 0,
+      "code": 2971090,
+      "name": "战神 奥利安",
+      "from": "hand",
+      "to": "deck"
+     }
+    ],
+    "filler_label_hits": [
+     {
+      "step": 39,
+      "label": "select:c2971090@p0:2:1"
+     }
+    ],
+    "filler_participated": true,
+    "filler_codes_hit": [
+     2971090
+    ],
+    "filler_from_hand": true,
+    "deck_moves": [
+     {
+      "step": 5,
+      "player": 0,
+      "code": 12375297,
+      "name": "耀圣诗之狱神精",
+      "from": "deck",
+      "to": "grave"
+     },
+     {
+      "step": 7,
+      "player": 0,
+      "code": 97556336,
+      "name": "无垢者 米底乌斯",
+      "from": "deck",
+      "to": "hand"
+     },
+     {
+      "step": 20,
+      "player": 0,
+      "code": 12375297,
+      "name": "耀圣诗之狱神精",
+      "from": "deck",
+      "to": "mzone"
+     },
+     {
+      "step": 33,
+      "player": 0,
+      "code": 24092792,
+      "name": "耀圣之诗～狂奏之狂想曲～",
+      "from": "deck",
+      "to": "hand"
+     },
+     {
+      "step": 39,
+      "player": 0,
+      "code": 2971090,
+      "name": "战神 奥利安",
+      "from": "hand",
+      "to": "deck"
+     },
+     {
+      "step": 45,
+      "player": 0,
+      "code": 9742784,
+      "name": "喷气同调士",
+      "from": "deck",
+      "to": "grave"
+     }
+    ],
+    "uses_deck": true,
+    "moves_count": 17,
+    "card_codes_moved": [
+     2971090,
+     9742784,
+     12375297,
+     24092792,
+     25661743,
+     37675907,
+     97556336
+    ]
+   },
+   "route_steps": 56,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 56,
+   "prefix_sha256": "29c363f9ddb9ad699b1b73edc78bc153f368cbfe02a7aa35909fa7311afe0b06",
+   "opp_present": null,
+   "classification": {
+    "kind": "hand_cost_single",
+    "single_extension_empty": true,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": true,
+    "filler_codes_hit": [
+     2971090
+    ],
+    "normal_summoned": [
+     97556336
+    ],
+    "uses_deck": true,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 42141493,
+   "name": "欢聚友伴·茸茸长尾山雀",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 1,
+    "prefix_len": 3,
+    "prefix_sha256": "a20749649fcdb329535951314459188ce07860aa096a3d3caaa296f07215e373",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [
+     42141493
+    ],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      42141493,
+      42141493,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 4
+    }
+   },
+   "nodes": 29,
+   "decisions": 10,
+   "elapsed_sec": 0.3551,
+   "terminals": 55,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "chain",
+      "label": "chain:0:c42141493:d674263888:2:0",
+      "codes": [
+       42141493
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     42141493
+    ]
+   },
+   "route_steps": 3,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 3,
+   "prefix_sha256": "a20749649fcdb329535951314459188ce07860aa096a3d3caaa296f07215e373",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 56651978,
+   "name": "耀圣之风诗 蕾吉娜",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": false,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 0,
+    "prefix_len": 3,
+    "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 5,
+    "hand_codes": [
+     56651978,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 5,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 1,
+   "decisions": 0,
+   "elapsed_sec": 0.0164,
+   "terminals": 3,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "opp_present": null,
+   "classification": {
+    "kind": "no_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": false,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 59438930,
+   "name": "幽鬼兔",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "4f21c79c38141796a57b488fb374b784df362c4728068c16304b7450c6ea6600",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     59438930
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.206,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c59438930:2:0",
+      "codes": [
+       59438930
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     59438930
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "4f21c79c38141796a57b488fb374b784df362c4728068c16304b7450c6ea6600",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 59581480,
+   "name": "耀圣之波诗 狄娜",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "found",
+    "found": true,
+    "criterion": "extension",
+    "confirmed_failure": false,
+    "budget_hit": true,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": [
+     "nodes"
+    ]
+   },
+   "criteria": {
+    "touch": true,
+    "extension": true,
+    "board": true
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 16,
+    "prefix_len": 36,
+    "prefix_sha256": "8503fbfad12adc77ad7f578006dcdcb02ab58acb95c108c156b0f47719ab94d5",
+    "criteria": {
+     "touch": true,
+     "extension": true,
+     "board": true
+    },
+    "activation_count": 5,
+    "field_monsters": 1,
+    "field_codes": [
+     84815190
+    ],
+    "szone_codes": [
+     64491754
+    ],
+    "grave_codes": [
+     2971090,
+     12375297,
+     59581480
+    ],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 3,
+    "hand_codes": [
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 1,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 3,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      12375297,
+      12375297,
+      0
+     ],
+     [
+      12375297,
+      12375297,
+      1
+     ],
+     [
+      59581480,
+      59581480,
+      0
+     ],
+     [
+      64491754,
+      64491754,
+      0
+     ],
+     [
+      84815190,
+      84815190,
+      1
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 3,
+     "self_field": 2,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 60,
+   "decisions": 36,
+   "elapsed_sec": 0.5414,
+   "terminals": 83,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [
+    "nodes"
+   ],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "spsummon",
+      "label": "spsummon:c59581480:2:0",
+      "codes": [
+       59581480
+      ]
+     },
+     {
+      "step": 7,
+      "kind": "activate",
+      "label": "activate:c59581480:4:2:d953303680",
+      "codes": [
+       59581480
+      ]
+     },
+     {
+      "step": 14,
+      "kind": "activate",
+      "label": "activate:c64491754:8:0:d1031868064",
+      "codes": [
+       64491754
+      ]
+     },
+     {
+      "step": 20,
+      "kind": "chain",
+      "label": "chain:0:c12375297:d198004752:4:0",
+      "codes": [
+       12375297
+      ]
+     },
+     {
+      "step": 25,
+      "kind": "spsummon",
+      "label": "spsummon:c84815190:64:3",
+      "codes": [
+       84815190
+      ]
+     },
+     {
+      "step": 34,
+      "kind": "chain",
+      "label": "chain:0:c84815190:d1357043041:4:0",
+      "codes": [
+       84815190
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [
+     {
+      "step": 15,
+      "player": 0,
+      "code": 2971090,
+      "name": "战神 奥利安",
+      "from": "hand",
+      "to": "grave"
+     }
+    ],
+    "filler_label_hits": [
+     {
+      "step": 15,
+      "label": "select:c2971090@p0:2:0"
+     }
+    ],
+    "filler_participated": true,
+    "filler_codes_hit": [
+     2971090
+    ],
+    "filler_from_hand": true,
+    "deck_moves": [
+     {
+      "step": 11,
+      "player": 0,
+      "code": 64491754,
+      "name": "耀圣之诗～回乡之平行体～",
+      "from": "deck",
+      "to": "szone"
+     },
+     {
+      "step": 19,
+      "player": 0,
+      "code": 12375297,
+      "name": "耀圣诗之狱神精",
+      "from": "deck",
+      "to": "mzone"
+     }
+    ],
+    "uses_deck": true,
+    "moves_count": 9,
+    "card_codes_moved": [
+     2971090,
+     12375297,
+     59581480,
+     64491754,
+     84815190
+    ]
+   },
+   "route_steps": 36,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 36,
+   "prefix_sha256": "8503fbfad12adc77ad7f578006dcdcb02ab58acb95c108c156b0f47719ab94d5",
+   "opp_present": null,
+   "classification": {
+    "kind": "hand_cost_single",
+    "single_extension_empty": true,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": true,
+    "filler_codes_hit": [
+     2971090
+    ],
+    "normal_summoned": [],
+    "uses_deck": true,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 64491754,
+   "name": "耀圣之诗～回乡之平行体～",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "found",
+    "found": true,
+    "criterion": "extension",
+    "confirmed_failure": false,
+    "budget_hit": true,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": [
+     "nodes"
+    ]
+   },
+   "criteria": {
+    "touch": true,
+    "extension": true,
+    "board": true
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 8,
+    "prefix_len": 19,
+    "prefix_sha256": "aac7929d28453c6f9dc59a06a03215854aac553bb1871e02bf9378903a135ae2",
+    "criteria": {
+     "touch": true,
+     "extension": true,
+     "board": true
+    },
+    "activation_count": 3,
+    "field_monsters": 1,
+    "field_codes": [
+     59581480
+    ],
+    "szone_codes": [
+     64491754,
+     64491754
+    ],
+    "grave_codes": [
+     2971090
+    ],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 3,
+    "hand_codes": [
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 1,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      59581480,
+      59581480,
+      0
+     ],
+     [
+      64491754,
+      0,
+      0
+     ],
+     [
+      64491754,
+      64491754,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 3,
+     "self_field": 3,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 6
+    }
+   },
+   "nodes": 60,
+   "decisions": 26,
+   "elapsed_sec": 0.7229,
+   "terminals": 108,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [
+    "nodes"
+   ],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "activate",
+      "label": "activate:c64491754:2:0:d0",
+      "codes": [
+       64491754
+      ]
+     },
+     {
+      "step": 7,
+      "kind": "activate",
+      "label": "activate:c64491754:8:0:d1031868064",
+      "codes": [
+       64491754
+      ]
+     },
+     {
+      "step": 15,
+      "kind": "activate",
+      "label": "activate:c59581480:4:0:d953303680",
+      "codes": [
+       59581480
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [
+     {
+      "step": 8,
+      "player": 0,
+      "code": 2971090,
+      "name": "战神 奥利安",
+      "from": "hand",
+      "to": "grave"
+     }
+    ],
+    "filler_label_hits": [
+     {
+      "step": 8,
+      "label": "select:c2971090@p0:2:0"
+     }
+    ],
+    "filler_participated": true,
+    "filler_codes_hit": [
+     2971090
+    ],
+    "filler_from_hand": true,
+    "deck_moves": [
+     {
+      "step": 12,
+      "player": 0,
+      "code": 59581480,
+      "name": "耀圣之波诗 狄娜",
+      "from": "deck",
+      "to": "mzone"
+     },
+     {
+      "step": 19,
+      "player": 0,
+      "code": 64491754,
+      "name": "耀圣之诗～回乡之平行体～",
+      "from": "deck",
+      "to": "szone"
+     }
+    ],
+    "uses_deck": true,
+    "moves_count": 4,
+    "card_codes_moved": [
+     2971090,
+     59581480,
+     64491754
+    ]
+   },
+   "route_steps": 19,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 19,
+   "prefix_sha256": "aac7929d28453c6f9dc59a06a03215854aac553bb1871e02bf9378903a135ae2",
+   "opp_present": null,
+   "classification": {
+    "kind": "hand_cost_single",
+    "single_extension_empty": true,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": true,
+    "filler_codes_hit": [
+     2971090
+    ],
+    "normal_summoned": [],
+    "uses_deck": true,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 70088809,
+   "name": "调和之天救龙",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": false,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 0,
+    "prefix_len": 3,
+    "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 5,
+    "hand_codes": [
+     70088809,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 5,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 1,
+   "decisions": 0,
+   "elapsed_sec": 0.0171,
+   "terminals": 3,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "opp_present": null,
+   "classification": {
+    "kind": "no_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": false,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 70488851,
+   "name": "混绝狱神 比托利姆",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "found",
+    "found": true,
+    "criterion": "extension",
+    "confirmed_failure": false,
+    "budget_hit": true,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": [
+     "nodes"
+    ]
+   },
+   "criteria": {
+    "touch": true,
+    "extension": true,
+    "board": true
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 49,
+    "prefix_len": 112,
+    "prefix_sha256": "6533c9f9dda04e04c0e1c4cd56843ef97e4c92c09e17687333c65eefd25bc1d3",
+    "criteria": {
+     "touch": true,
+     "extension": true,
+     "board": true
+    },
+    "activation_count": 13,
+    "field_monsters": 2,
+    "field_codes": [
+     12375297,
+     9742784
+    ],
+    "szone_codes": [
+     24092792
+    ],
+    "grave_codes": [
+     2971090,
+     4035199,
+     12375297,
+     25661743,
+     37675907,
+     84815190
+    ],
+    "removed_codes": [
+     97556336
+    ],
+    "overlay_codes": [],
+    "hand_count": 1,
+    "hand_codes": [
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 3,
+    "extra_summon_count": 2,
+    "revive_count": 3,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 7,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      9742784,
+      0,
+      0
+     ],
+     [
+      12375297,
+      12375297,
+      0
+     ],
+     [
+      12375297,
+      12375297,
+      1
+     ],
+     [
+      24092792,
+      0,
+      0
+     ],
+     [
+      25661743,
+      25661743,
+      0
+     ],
+     [
+      37675907,
+      37675907,
+      0
+     ],
+     [
+      70488851,
+      72,
+      8
+     ],
+     [
+      70488851,
+      70488851,
+      0
+     ],
+     [
+      70488851,
+      70488851,
+      3
+     ],
+     [
+      84815190,
+      84815190,
+      0
+     ],
+     [
+      84815190,
+      84815190,
+      1
+     ],
+     [
+      97556336,
+      97556336,
+      0
+     ],
+     [
+      97556336,
+      97556336,
+      1
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 1,
+     "self_field": 3,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 4
+    }
+   },
+   "nodes": 60,
+   "decisions": 53,
+   "elapsed_sec": 0.2651,
+   "terminals": 46,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [
+    "nodes"
+   ],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "activate",
+      "label": "activate:c70488851:2:0:d1160",
+      "codes": [
+       70488851
+      ]
+     },
+     {
+      "step": 7,
+      "kind": "activate",
+      "label": "activate:c70488851:8:0:d1127821616",
+      "codes": [
+       70488851
+      ]
+     },
+     {
+      "step": 17,
+      "kind": "activate",
+      "label": "activate:c25661743:2:4:d410587888",
+      "codes": [
+       25661743
+      ]
+     },
+     {
+      "step": 26,
+      "kind": "summon",
+      "label": "summon:c97556336:2:0",
+      "codes": [
+       97556336
+      ]
+     },
+     {
+      "step": 39,
+      "kind": "spsummon",
+      "label": "spsummon:c37675907:64:4",
+      "codes": [
+       37675907
+      ]
+     },
+     {
+      "step": 52,
+      "kind": "activate",
+      "label": "activate:c97556336:16:2:d1560901377",
+      "codes": [
+       97556336
+      ]
+     },
+     {
+      "step": 60,
+      "kind": "activate",
+      "label": "activate:c37675907:4:0:d602814512",
+      "codes": [
+       37675907
+      ]
+     },
+     {
+      "step": 67,
+      "kind": "activate",
+      "label": "activate:c9742784:16:3:d0",
+      "codes": [
+       9742784
+      ]
+     },
+     {
+      "step": 75,
+      "kind": "spsummon",
+      "label": "spsummon:c84815190:64:3",
+      "codes": [
+       84815190
+      ]
+     },
+     {
+      "step": 84,
+      "kind": "activate",
+      "label": "activate:c84815190:4:0:d1357043040",
+      "codes": [
+       84815190
+      ]
+     },
+     {
+      "step": 87,
+      "kind": "chain",
+      "label": "chain:0:c84815190:d1357043041:4:0",
+      "codes": [
+       84815190
+      ]
+     },
+     {
+      "step": 92,
+      "kind": "sset",
+      "label": "sset:c24092792:2:2",
+      "codes": [
+       24092792
+      ]
+     },
+     {
+      "step": 98,
+      "kind": "chain",
+      "label": "chain:0:c24092792:d0:8:0",
+      "codes": [
+       24092792
+      ]
+     },
+     {
+      "step": 109,
+      "kind": "chain",
+      "label": "chain:0:c12375297:d198004752:4:0",
+      "codes": [
+       12375297
+      ]
+     }
+    ],
+    "normal_summons": [
+     97556336
+    ],
+    "filler_moves": [
+     {
+      "step": 55,
+      "player": 0,
+      "code": 4179849,
+      "name": "红叶之女王",
+      "from": "hand",
+      "to": "deck"
+     },
+     {
+      "step": 68,
+      "player": 0,
+      "code": 2971090,
+      "name": "战神 奥利安",
+      "from": "hand",
+      "to": "grave"
+     },
+     {
+      "step": 100,
+      "player": 0,
+      "code": 4035199,
+      "name": "形体抓取者",
+      "from": "hand",
+      "to": "grave"
+     }
+    ],
+    "filler_label_hits": [
+     {
+      "step": 55,
+      "label": "select:c4179849@p0:2:0"
+     },
+     {
+      "step": 68,
+      "label": "select:c2971090@p0:2:0"
+     },
+     {
+      "step": 100,
+      "label": "select:c4035199@p0:2:0"
+     }
+    ],
+    "filler_participated": true,
+    "filler_codes_hit": [
+     2971090,
+     4035199,
+     4179849
+    ],
+    "filler_from_hand": true,
+    "deck_moves": [
+     {
+      "step": 14,
+      "player": 0,
+      "code": 25661743,
+      "name": "绝解的狱神门-忒耳弥努斯",
+      "from": "deck",
+      "to": "hand"
+     },
+     {
+      "step": 21,
+      "player": 0,
+      "code": 12375297,
+      "name": "耀圣诗之狱神精",
+      "from": "deck",
+      "to": "grave"
+     },
+     {
+      "step": 23,
+      "player": 0,
+      "code": 97556336,
+      "name": "无垢者 米底乌斯",
+      "from": "deck",
+      "to": "hand"
+     },
+     {
+      "step": 36,
+      "player": 0,
+      "code": 12375297,
+      "name": "耀圣诗之狱神精",
+      "from": "deck",
+      "to": "mzone"
+     },
+     {
+      "step": 49,
+      "player": 0,
+      "code": 24092792,
+      "name": "耀圣之诗～狂奏之狂想曲～",
+      "from": "deck",
+      "to": "hand"
+     },
+     {
+      "step": 55,
+      "player": 0,
+      "code": 4179849,
+      "name": "红叶之女王",
+      "from": "hand",
+      "to": "deck"
+     },
+     {
+      "step": 61,
+      "player": 0,
+      "code": 9742784,
+      "name": "喷气同调士",
+      "from": "deck",
+      "to": "grave"
+     }
+    ],
+    "uses_deck": true,
+    "moves_count": 29,
+    "card_codes_moved": [
+     2971090,
+     4035199,
+     4179849,
+     9742784,
+     12375297,
+     24092792,
+     25661743,
+     37675907,
+     70488851,
+     84815190,
+     97556336
+    ]
+   },
+   "route_steps": 112,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 112,
+   "prefix_sha256": "6533c9f9dda04e04c0e1c4cd56843ef97e4c92c09e17687333c65eefd25bc1d3",
+   "opp_present": null,
+   "classification": {
+    "kind": "hand_cost_single",
+    "single_extension_empty": true,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": true,
+    "filler_codes_hit": [
+     2971090,
+     4035199,
+     4179849
+    ],
+    "normal_summoned": [
+     97556336
+    ],
+    "uses_deck": true,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 74677422,
+   "name": "真红眼黑龙",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": false,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 0,
+    "prefix_len": 3,
+    "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 5,
+    "hand_codes": [
+     74677422,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 5,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 1,
+   "decisions": 0,
+   "elapsed_sec": 0.0164,
+   "terminals": 3,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "opp_present": null,
+   "classification": {
+    "kind": "no_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": false,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 85976588,
+   "name": "耀圣之月诗 福尔图娜",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 4,
+    "prefix_len": 11,
+    "prefix_sha256": "31f0580cbed803e18f3c2c86cbacfb23cd2e22e9939579d81b00db1b83103e7c",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 1,
+    "field_monsters": 1,
+    "field_codes": [
+     85976588
+    ],
+    "szone_codes": [
+     24092792
+    ],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 1,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      85976588,
+      85976588,
+      0
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 2,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 6
+    }
+   },
+   "nodes": 19,
+   "decisions": 6,
+   "elapsed_sec": 0.2587,
+   "terminals": 42,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "spsummon",
+      "label": "spsummon:c85976588:2:0",
+      "codes": [
+       85976588
+      ]
+     },
+     {
+      "step": 7,
+      "kind": "activate",
+      "label": "activate:c85976588:4:2:d1375625408",
+      "codes": [
+       85976588
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [
+     {
+      "step": 11,
+      "player": 0,
+      "code": 24092792,
+      "name": "耀圣之诗～狂奏之狂想曲～",
+      "from": "deck",
+      "to": "szone"
+     }
+    ],
+    "uses_deck": true,
+    "moves_count": 3,
+    "card_codes_moved": [
+     24092792,
+     85976588
+    ]
+   },
+   "route_steps": 11,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 11,
+   "prefix_sha256": "31f0580cbed803e18f3c2c86cbacfb23cd2e22e9939579d81b00db1b83103e7c",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": true,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 89631139,
+   "name": "青眼白龙",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": false,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 0,
+    "prefix_len": 3,
+    "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 0,
+    "field_codes": [],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 5,
+    "hand_codes": [
+     89631139,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 1,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 5,
+     "self_field": 0,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 1,
+   "decisions": 0,
+   "elapsed_sec": 0.0167,
+   "terminals": 3,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "opp_present": null,
+   "classification": {
+    "kind": "no_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": false,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 94145021,
+   "name": "小丑与锁鸟",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "75f1d8ab4f49dc5774988192675893d89f1e21212697fb168a24feadb0f70c43",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     94145021
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.205,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c94145021:2:0",
+      "codes": [
+       94145021
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     94145021
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "75f1d8ab4f49dc5774988192675893d89f1e21212697fb168a24feadb0f70c43",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 97268402,
+   "name": "效果遮蒙者",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "exhausted_no_solution",
+    "found": false,
+    "criterion": "extension",
+    "confirmed_failure": true,
+    "budget_hit": false,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "criteria": {
+    "touch": true,
+    "extension": false,
+    "board": false
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 2,
+    "prefix_len": 2,
+    "prefix_sha256": "a5b021f1ccf06483b15fd03be200640188f39bf30edeec251ef94eda3292a682",
+    "criteria": {
+     "touch": true,
+     "extension": false,
+     "board": false
+    },
+    "activation_count": 0,
+    "field_monsters": 1,
+    "field_codes": [
+     97268402
+    ],
+    "szone_codes": [],
+    "grave_codes": [],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 4,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "extra_codes": [],
+    "search_count": 0,
+    "extra_summon_count": 0,
+    "revive_count": 0,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 0,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 4,
+     "self_field": 1,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 5
+    }
+   },
+   "nodes": 14,
+   "decisions": 3,
+   "elapsed_sec": 0.2051,
+   "terminals": 38,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "mset",
+      "label": "mset:c97268402:2:0",
+      "codes": [
+       97268402
+      ]
+     }
+    ],
+    "normal_summons": [],
+    "filler_moves": [],
+    "filler_label_hits": [],
+    "filler_participated": false,
+    "filler_codes_hit": [],
+    "filler_from_hand": false,
+    "deck_moves": [],
+    "uses_deck": false,
+    "moves_count": 1,
+    "card_codes_moved": [
+     97268402
+    ]
+   },
+   "route_steps": 2,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 2,
+   "prefix_sha256": "a5b021f1ccf06483b15fd03be200640188f39bf30edeec251ef94eda3292a682",
+   "opp_present": null,
+   "classification": {
+    "kind": "partial_touch",
+    "single_extension_empty": false,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": false,
+    "filler_codes_hit": [],
+    "normal_summoned": [],
+    "uses_deck": false,
+    "opponent_independent": false
+   }
+  },
+  {
+   "deck": "耀圣_45.ydk",
+   "code": 97556336,
+   "name": "无垢者 米底乌斯",
+   "partner": null,
+   "partner_name": null,
+   "mode": "single",
+   "status": {
+    "primary": "found",
+    "found": true,
+    "criterion": "extension",
+    "confirmed_failure": false,
+    "budget_hit": true,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": [
+     "nodes"
+    ]
+   },
+   "criteria": {
+    "touch": true,
+    "extension": true,
+    "board": true
+   },
+   "best": {
+    "termination": "voluntary_stop",
+    "reason": "forced_pass",
+    "depth": 23,
+    "prefix_len": 47,
+    "prefix_sha256": "24da8f826b252cc00e5717a3287a697a5acab6f54c1b22b7b6903950dc699949",
+    "criteria": {
+     "touch": true,
+     "extension": true,
+     "board": true
+    },
+    "activation_count": 5,
+    "field_monsters": 3,
+    "field_codes": [
+     97556336,
+     9742784,
+     37675907
+    ],
+    "szone_codes": [],
+    "grave_codes": [
+     12375297,
+     24092792
+    ],
+    "removed_codes": [],
+    "overlay_codes": [],
+    "hand_count": 3,
+    "hand_codes": [
+     2971090,
+     4035199,
+     4179849
+    ],
+    "extra_codes": [],
+    "search_count": 1,
+    "extra_summon_count": 1,
+    "revive_count": 2,
+    "draw_count": 0,
+    "normal_summon_available": 0,
+    "distinct_cards_accessed": 4,
+    "opponent_activation_count": 0,
+    "lp": 8000,
+    "activated": [
+     [
+      9742784,
+      0,
+      0
+     ],
+     [
+      12375297,
+      12375297,
+      1
+     ],
+     [
+      37675907,
+      37675907,
+      0
+     ],
+     [
+      97556336,
+      97556336,
+      0
+     ],
+     [
+      97556336,
+      97556336,
+      1
+     ]
+    ],
+    "available_actions": [],
+    "visible": {
+     "self_hand": 3,
+     "self_field": 3,
+     "opp_hand": 0,
+     "opp_field": 0,
+     "value": 6
+    }
+   },
+   "nodes": 60,
+   "decisions": 43,
+   "elapsed_sec": 0.4521,
+   "terminals": 62,
+   "blocked_states": 0,
+   "error_states": 0,
+   "budget": [
+    "nodes"
+   ],
+   "usage": {
+    "actions": [
+     {
+      "step": 1,
+      "kind": "summon",
+      "label": "summon:c97556336:2:0",
+      "codes": [
+       97556336
+      ]
+     },
+     {
+      "step": 14,
+      "kind": "spsummon",
+      "label": "spsummon:c37675907:64:4",
+      "codes": [
+       37675907
+      ]
+     },
+     {
+      "step": 27,
+      "kind": "activate",
+      "label": "activate:c97556336:16:0:d1560901377",
+      "codes": [
+       97556336
+      ]
+     },
+     {
+      "step": 35,
+      "kind": "activate",
+      "label": "activate:c37675907:4:0:d602814512",
+      "codes": [
+       37675907
+      ]
+     },
+     {
+      "step": 42,
+      "kind": "activate",
+      "label": "activate:c9742784:16:1:d0",
+      "codes": [
+       9742784
+      ]
+     }
+    ],
+    "normal_summons": [
+     97556336
+    ],
+    "filler_moves": [
+     {
+      "step": 30,
+      "player": 0,
+      "code": 4392470,
+      "name": "狮子男巫",
+      "from": "hand",
+      "to": "deck"
+     }
+    ],
+    "filler_label_hits": [
+     {
+      "step": 30,
+      "label": "select:c4392470@p0:2:1"
+     }
+    ],
+    "filler_participated": true,
+    "filler_codes_hit": [
+     4392470
+    ],
+    "filler_from_hand": true,
+    "deck_moves": [
+     {
+      "step": 11,
+      "player": 0,
+      "code": 12375297,
+      "name": "耀圣诗之狱神精",
+      "from": "deck",
+      "to": "mzone"
+     },
+     {
+      "step": 24,
+      "player": 0,
+      "code": 24092792,
+      "name": "耀圣之诗～狂奏之狂想曲～",
+      "from": "deck",
+      "to": "hand"
+     },
+     {
+      "step": 30,
+      "player": 0,
+      "code": 4392470,
+      "name": "狮子男巫",
+      "from": "hand",
+      "to": "deck"
+     },
+     {
+      "step": 36,
+      "player": 0,
+      "code": 9742784,
+      "name": "喷气同调士",
+      "from": "deck",
+      "to": "grave"
+     }
+    ],
+    "uses_deck": true,
+    "moves_count": 13,
+    "card_codes_moved": [
+     4392470,
+     9742784,
+     12375297,
+     24092792,
+     37675907,
+     97556336
+    ]
+   },
+   "route_steps": 47,
+   "final_choices": [
+    "no_chain"
+   ],
+   "prefix_len": 47,
+   "prefix_sha256": "24da8f826b252cc00e5717a3287a697a5acab6f54c1b22b7b6903950dc699949",
+   "opp_present": null,
+   "classification": {
+    "kind": "hand_cost_single",
+    "single_extension_empty": true,
+    "single_extension_opp_present": false,
+    "touch_empty": true,
+    "touch_opp_present": false,
+    "hand_cost_used": true,
+    "filler_codes_hit": [
+     4392470
+    ],
+    "normal_summoned": [
+     97556336
+    ],
+    "uses_deck": true,
+    "opponent_independent": false
+   }
+  }
+ ]
+}

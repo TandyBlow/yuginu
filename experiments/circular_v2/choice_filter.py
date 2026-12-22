@@ -49,6 +49,9 @@ def p0_legal_choices(prompt, spec):
                       "raw_choices": 0}
     self_player = int(spec.get("self_player", 0))
     forbidden = spec.get("forbidden", set())
+    forbidden_action_only = bool(spec.get("forbidden_action_only", False))
+    action_prefixes = ("activate", "summon", "spsummon", "mset", "sset",
+                       "reposition", "chain")
     action_blocks = spec.get("blocked_actions", ())
     allow_battle = bool(spec.get("allow_battle", False))
     legal, filler_pruned, shuffle_pruned, battle_pruned = [], 0, 0, 0
@@ -68,7 +71,8 @@ def p0_legal_choices(prompt, spec):
             continue
         used_filler = any(r["player"] == self_player and r["code"] in forbidden
                           for r in c.get("cards", ()))
-        if used_filler:
+        if used_filler and (not forbidden_action_only
+                            or label.split(":", 1)[0] in action_prefixes):
             filler_pruned += 1
             continue
         legal.append(c)

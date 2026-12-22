@@ -71,7 +71,7 @@ def canon_action(choice, prompt, exact=None, by_code=None):
     label = choice["label"]
     prefix = label.split(":", 1)[0]
     mapped = sorted((_ref_identity(r) for r in choice.get("cards", ())), key=repr)
-    if prefix in ("place", "position", "option", "rps", "number_option"):
+    if prefix in ("place", "position", "option", "rps", "number_option", "announce"):
         return (prefix, label)
     if prefix == "chain":
         parts = label.split(":")

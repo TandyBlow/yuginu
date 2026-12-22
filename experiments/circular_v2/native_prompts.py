@@ -79,18 +79,21 @@ def parse_prompt(m):
     elif t == 19:
         d.update(player=p[0], code=u32(p, 1), positions=p[5])
     elif t == 23:
-        d["max_mode"] = p[0] == 0
-        d["player"] = p[1]
+        d["player"] = p[0]
+        d["mode"] = p[1]
+        d["max_mode"] = p[1] != 0
         d["acc"] = u32(p, 2)
         d["min"], d["max"] = p[6], p[7]
         o = 8
         n = p[o]
         o += 1
-        d["must"] = [_entry_loc8(p, o + 11 * i) for i in range(n)]
+        d["must"] = [dict(_entry_loc8(p, o + 11 * i), param=p[o + 11 * i + 7])
+                     for i in range(n)]
         o += 11 * n
         n = p[o]
         o += 1
-        d["cards"] = [_entry_loc8(p, o + 11 * i) for i in range(n)]
+        d["cards"] = [dict(_entry_loc8(p, o + 11 * i), param=p[o + 11 * i + 7])
+                      for i in range(n)]
     elif t == 25:
         n = p[1]
         d["player"] = p[0]

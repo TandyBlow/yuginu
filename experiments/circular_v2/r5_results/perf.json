@@ -1,0 +1,2498 @@
+{
+ "原神.ydk": {
+  "openings": [
+   {
+    "hand": [
+     14558127,
+     17946349,
+     74652966,
+     87804365,
+     94145021
+    ],
+    "seed": 31000,
+    "algorithms": {
+     "dfs": {
+      "algorithm": "dfs",
+      "nodes": 340,
+      "decisions": 255,
+      "elapsed_sec": 6.0152,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 118,
+      "distinct_route_prefixes": 118,
+      "distinct_terminal_states": 118,
+      "distinct_visible_boards": 85,
+      "distinct_effect_sets": 5,
+      "distinct_continuation_sets": 11,
+      "distinct_summon_results": 10,
+      "distinct_card_combinations": 22,
+      "first_extension_sec": 0.054408,
+      "first_resource_extension_sec": 0.054408,
+      "first_board_sec": 0.054408,
+      "first_terminal_sec": 0.034544,
+      "criteria_counts": {
+       "touch": 117,
+       "extension": 107,
+       "resource_extension": 107,
+       "board": 93
+      }
+     },
+     "bfs": {
+      "algorithm": "bfs",
+      "nodes": 274,
+      "decisions": 208,
+      "elapsed_sec": 6.0166,
+      "status": {
+       "primary": "budget_exhausted",
+       "found": false,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 357,
+      "distinct_route_prefixes": 357,
+      "distinct_terminal_states": 357,
+      "distinct_visible_boards": 241,
+      "distinct_effect_sets": 2,
+      "distinct_continuation_sets": 12,
+      "distinct_summon_results": 5,
+      "distinct_card_combinations": 18,
+      "first_extension_sec": null,
+      "first_resource_extension_sec": null,
+      "first_board_sec": null,
+      "first_terminal_sec": 0.246181,
+      "criteria_counts": {
+       "touch": 334,
+       "extension": 0,
+       "resource_extension": 0,
+       "board": 0
+      }
+     },
+     "fair": {
+      "algorithm": "fair",
+      "nodes": 259,
+      "decisions": 124,
+      "elapsed_sec": 6.0145,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 384,
+      "distinct_route_prefixes": 384,
+      "distinct_terminal_states": 384,
+      "distinct_visible_boards": 341,
+      "distinct_effect_sets": 4,
+      "distinct_continuation_sets": 16,
+      "distinct_summon_results": 9,
+      "distinct_card_combinations": 27,
+      "first_extension_sec": 5.072034,
+      "first_resource_extension_sec": 5.072034,
+      "first_board_sec": 5.072034,
+      "first_terminal_sec": 0.237831,
+      "criteria_counts": {
+       "touch": 377,
+       "extension": 16,
+       "resource_extension": 16,
+       "board": 16
+      }
+     },
+     "novelty": {
+      "algorithm": "novelty",
+      "nodes": 279,
+      "decisions": 227,
+      "elapsed_sec": 6.0165,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 281,
+      "distinct_route_prefixes": 281,
+      "distinct_terminal_states": 281,
+      "distinct_visible_boards": 184,
+      "distinct_effect_sets": 5,
+      "distinct_continuation_sets": 18,
+      "distinct_summon_results": 8,
+      "distinct_card_combinations": 24,
+      "first_extension_sec": 1.711793,
+      "first_resource_extension_sec": 1.711793,
+      "first_board_sec": null,
+      "first_terminal_sec": 0.232681,
+      "criteria_counts": {
+       "touch": 252,
+       "extension": 18,
+       "resource_extension": 18,
+       "board": 0
+      }
+     },
+     "hybrid": {
+      "algorithm": "hybrid",
+      "nodes": 391,
+      "decisions": 294,
+      "elapsed_sec": 6.0451,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "hybrid"
+       ]
+      },
+      "budget": [
+       "hybrid"
+      ],
+      "terminals": 271,
+      "distinct_route_prefixes": 244,
+      "distinct_terminal_states": 244,
+      "distinct_visible_boards": 191,
+      "distinct_effect_sets": 6,
+      "distinct_continuation_sets": 21,
+      "distinct_summon_results": 13,
+      "distinct_card_combinations": 37,
+      "first_extension_sec": 0.039073,
+      "first_resource_extension_sec": 0.039073,
+      "first_board_sec": 0.039073,
+      "first_terminal_sec": 0.020909,
+      "criteria_counts": {
+       "touch": 260,
+       "extension": 109,
+       "resource_extension": 109,
+       "board": 94
+      },
+      "components": [
+       {
+        "kind": "dfs",
+        "nodes": 221,
+        "decisions": 162,
+        "elapsed_sec": 3.6282,
+        "terminals": 99,
+        "budget": [
+         "time"
+        ]
+       },
+       {
+        "kind": "branch",
+        "nodes": 111,
+        "decisions": 78,
+        "elapsed_sec": 1.2094,
+        "terminals": 151,
+        "budget": [
+         "time"
+        ]
+       },
+       {
+        "kind": "novelty",
+        "nodes": 59,
+        "decisions": 54,
+        "elapsed_sec": 1.2071,
+        "terminals": 21,
+        "budget": [
+         "time"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "hand": [
+     20455229,
+     25311006,
+     30118811,
+     42141493,
+     74652966
+    ],
+    "seed": 31001,
+    "algorithms": {
+     "dfs": {
+      "algorithm": "dfs",
+      "nodes": 300,
+      "decisions": 158,
+      "elapsed_sec": 6.0258,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 120,
+      "distinct_route_prefixes": 120,
+      "distinct_terminal_states": 120,
+      "distinct_visible_boards": 74,
+      "distinct_effect_sets": 12,
+      "distinct_continuation_sets": 16,
+      "distinct_summon_results": 15,
+      "distinct_card_combinations": 26,
+      "first_extension_sec": 0.037525,
+      "first_resource_extension_sec": 0.037525,
+      "first_board_sec": 0.037525,
+      "first_terminal_sec": 0.019611,
+      "criteria_counts": {
+       "touch": 119,
+       "extension": 111,
+       "resource_extension": 111,
+       "board": 105
+      }
+     },
+     "bfs": {
+      "algorithm": "bfs",
+      "nodes": 273,
+      "decisions": 226,
+      "elapsed_sec": 6.0019,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 373,
+      "distinct_route_prefixes": 373,
+      "distinct_terminal_states": 373,
+      "distinct_visible_boards": 226,
+      "distinct_effect_sets": 3,
+      "distinct_continuation_sets": 15,
+      "distinct_summon_results": 5,
+      "distinct_card_combinations": 24,
+      "first_extension_sec": 2.658215,
+      "first_resource_extension_sec": 2.658215,
+      "first_board_sec": null,
+      "first_terminal_sec": 0.041162,
+      "criteria_counts": {
+       "touch": 348,
+       "extension": 10,
+       "resource_extension": 10,
+       "board": 0
+      }
+     },
+     "fair": {
+      "algorithm": "fair",
+      "nodes": 261,
+      "decisions": 78,
+      "elapsed_sec": 6.0168,
+      "status": {
+       "primary": "budget_exhausted",
+       "found": false,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 581,
+      "distinct_route_prefixes": 581,
+      "distinct_terminal_states": 581,
+      "distinct_visible_boards": 549,
+      "distinct_effect_sets": 2,
+      "distinct_continuation_sets": 8,
+      "distinct_summon_results": 5,
+      "distinct_card_combinations": 15,
+      "first_extension_sec": null,
+      "first_resource_extension_sec": null,
+      "first_board_sec": null,
+      "first_terminal_sec": 0.055143,
+      "criteria_counts": {
+       "touch": 572,
+       "extension": 0,
+       "resource_extension": 0,
+       "board": 0
+      }
+     },
+     "novelty": {
+      "algorithm": "novelty",
+      "nodes": 277,
+      "decisions": 234,
+      "elapsed_sec": 6.0207,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 228,
+      "distinct_route_prefixes": 228,
+      "distinct_terminal_states": 228,
+      "distinct_visible_boards": 155,
+      "distinct_effect_sets": 5,
+      "distinct_continuation_sets": 16,
+      "distinct_summon_results": 6,
+      "distinct_card_combinations": 25,
+      "first_extension_sec": 1.628255,
+      "first_resource_extension_sec": 1.628255,
+      "first_board_sec": 1.628255,
+      "first_terminal_sec": 0.040411,
+      "criteria_counts": {
+       "touch": 220,
+       "extension": 57,
+       "resource_extension": 57,
+       "board": 5
+      }
+     },
+     "hybrid": {
+      "algorithm": "hybrid",
+      "nodes": 367,
+      "decisions": 258,
+      "elapsed_sec": 6.0595,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "hybrid"
+       ]
+      },
+      "budget": [
+       "hybrid"
+      ],
+      "terminals": 269,
+      "distinct_route_prefixes": 219,
+      "distinct_terminal_states": 217,
+      "distinct_visible_boards": 162,
+      "distinct_effect_sets": 12,
+      "distinct_continuation_sets": 19,
+      "distinct_summon_results": 16,
+      "distinct_card_combinations": 30,
+      "first_extension_sec": 0.044186,
+      "first_resource_extension_sec": 0.044186,
+      "first_board_sec": 0.044186,
+      "first_terminal_sec": 0.022081,
+      "criteria_counts": {
+       "touch": 257,
+       "extension": 145,
+       "resource_extension": 145,
+       "board": 135
+      },
+      "components": [
+       {
+        "kind": "dfs",
+        "nodes": 197,
+        "decisions": 120,
+        "elapsed_sec": 3.6178,
+        "terminals": 119,
+        "budget": [
+         "time"
+        ]
+       },
+       {
+        "kind": "branch",
+        "nodes": 112,
+        "decisions": 86,
+        "elapsed_sec": 1.2358,
+        "terminals": 118,
+        "budget": [
+         "time"
+        ]
+       },
+       {
+        "kind": "novelty",
+        "nodes": 58,
+        "decisions": 52,
+        "elapsed_sec": 1.2056,
+        "terminals": 32,
+        "budget": [
+         "time"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "budget_curve": [
+   {
+    "node_budget": 25,
+    "algorithm": "dfs",
+    "nodes": 25,
+    "decisions": 21,
+    "elapsed_sec": 0.2077,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "budget": [
+     "nodes"
+    ],
+    "terminals": 31,
+    "distinct_route_prefixes": 31,
+    "distinct_terminal_states": 31,
+    "distinct_visible_boards": 23,
+    "distinct_effect_sets": 4,
+    "distinct_continuation_sets": 8,
+    "distinct_summon_results": 7,
+    "distinct_card_combinations": 12,
+    "first_extension_sec": 0.053354,
+    "first_resource_extension_sec": 0.053354,
+    "first_board_sec": 0.053354,
+    "first_terminal_sec": 0.035285,
+    "criteria_counts": {
+     "touch": 30,
+     "extension": 21,
+     "resource_extension": 21,
+     "board": 17
+    }
+   },
+   {
+    "node_budget": 25,
+    "algorithm": "hybrid",
+    "nodes": 25,
+    "decisions": 25,
+    "elapsed_sec": 0.2794,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "hybrid"
+     ]
+    },
+    "budget": [
+     "hybrid"
+    ],
+    "terminals": 15,
+    "distinct_route_prefixes": 14,
+    "distinct_terminal_states": 14,
+    "distinct_visible_boards": 9,
+    "distinct_effect_sets": 4,
+    "distinct_continuation_sets": 8,
+    "distinct_summon_results": 5,
+    "distinct_card_combinations": 8,
+    "first_extension_sec": 0.040742,
+    "first_resource_extension_sec": 0.040742,
+    "first_board_sec": 0.040742,
+    "first_terminal_sec": 0.021421,
+    "criteria_counts": {
+     "touch": 13,
+     "extension": 4,
+     "resource_extension": 4,
+     "board": 4
+    },
+    "components": [
+     {
+      "kind": "dfs",
+      "nodes": 15,
+      "decisions": 15,
+      "elapsed_sec": 0.0498,
+      "terminals": 14,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "branch",
+      "nodes": 5,
+      "decisions": 5,
+      "elapsed_sec": 0.1227,
+      "terminals": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "novelty",
+      "nodes": 5,
+      "decisions": 5,
+      "elapsed_sec": 0.1069,
+      "terminals": 1,
+      "budget": [
+       "nodes"
+      ]
+     }
+    ]
+   },
+   {
+    "node_budget": 50,
+    "algorithm": "dfs",
+    "nodes": 50,
+    "decisions": 38,
+    "elapsed_sec": 0.6293,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "budget": [
+     "nodes"
+    ],
+    "terminals": 43,
+    "distinct_route_prefixes": 43,
+    "distinct_terminal_states": 43,
+    "distinct_visible_boards": 32,
+    "distinct_effect_sets": 4,
+    "distinct_continuation_sets": 8,
+    "distinct_summon_results": 7,
+    "distinct_card_combinations": 12,
+    "first_extension_sec": 0.039635,
+    "first_resource_extension_sec": 0.039635,
+    "first_board_sec": 0.039635,
+    "first_terminal_sec": 0.021085,
+    "criteria_counts": {
+     "touch": 42,
+     "extension": 33,
+     "resource_extension": 33,
+     "board": 27
+    }
+   },
+   {
+    "node_budget": 50,
+    "algorithm": "hybrid",
+    "nodes": 50,
+    "decisions": 43,
+    "elapsed_sec": 0.7375,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "hybrid"
+     ]
+    },
+    "budget": [
+     "hybrid"
+    ],
+    "terminals": 37,
+    "distinct_route_prefixes": 36,
+    "distinct_terminal_states": 36,
+    "distinct_visible_boards": 27,
+    "distinct_effect_sets": 4,
+    "distinct_continuation_sets": 8,
+    "distinct_summon_results": 7,
+    "distinct_card_combinations": 12,
+    "first_extension_sec": 0.04005,
+    "first_resource_extension_sec": 0.04005,
+    "first_board_sec": 0.04005,
+    "first_terminal_sec": 0.021829,
+    "criteria_counts": {
+     "touch": 33,
+     "extension": 24,
+     "resource_extension": 24,
+     "board": 20
+    },
+    "components": [
+     {
+      "kind": "dfs",
+      "nodes": 30,
+      "decisions": 24,
+      "elapsed_sec": 0.3043,
+      "terminals": 34,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "branch",
+      "nodes": 10,
+      "decisions": 9,
+      "elapsed_sec": 0.2297,
+      "terminals": 2,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "novelty",
+      "nodes": 10,
+      "decisions": 10,
+      "elapsed_sec": 0.2035,
+      "terminals": 1,
+      "budget": [
+       "nodes"
+      ]
+     }
+    ]
+   },
+   {
+    "node_budget": 100,
+    "algorithm": "dfs",
+    "nodes": 100,
+    "decisions": 77,
+    "elapsed_sec": 1.4174,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "budget": [
+     "nodes"
+    ],
+    "terminals": 73,
+    "distinct_route_prefixes": 73,
+    "distinct_terminal_states": 73,
+    "distinct_visible_boards": 54,
+    "distinct_effect_sets": 5,
+    "distinct_continuation_sets": 10,
+    "distinct_summon_results": 9,
+    "distinct_card_combinations": 16,
+    "first_extension_sec": 0.041942,
+    "first_resource_extension_sec": 0.041942,
+    "first_board_sec": 0.041942,
+    "first_terminal_sec": 0.021884,
+    "criteria_counts": {
+     "touch": 72,
+     "extension": 62,
+     "resource_extension": 62,
+     "board": 52
+    }
+   },
+   {
+    "node_budget": 100,
+    "algorithm": "hybrid",
+    "nodes": 99,
+    "decisions": 81,
+    "elapsed_sec": 1.5133,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "hybrid"
+     ]
+    },
+    "budget": [
+     "hybrid"
+    ],
+    "terminals": 83,
+    "distinct_route_prefixes": 76,
+    "distinct_terminal_states": 76,
+    "distinct_visible_boards": 55,
+    "distinct_effect_sets": 4,
+    "distinct_continuation_sets": 14,
+    "distinct_summon_results": 9,
+    "distinct_card_combinations": 20,
+    "first_extension_sec": 0.039744,
+    "first_resource_extension_sec": 0.039744,
+    "first_board_sec": 0.039744,
+    "first_terminal_sec": 0.02117,
+    "criteria_counts": {
+     "touch": 73,
+     "extension": 44,
+     "resource_extension": 44,
+     "board": 36
+    },
+    "components": [
+     {
+      "kind": "dfs",
+      "nodes": 60,
+      "decisions": 44,
+      "elapsed_sec": 0.8198,
+      "terminals": 54,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "branch",
+      "nodes": 19,
+      "decisions": 18,
+      "elapsed_sec": 0.2601,
+      "terminals": 24,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "novelty",
+      "nodes": 20,
+      "decisions": 19,
+      "elapsed_sec": 0.4333,
+      "terminals": 5,
+      "budget": [
+       "nodes"
+      ]
+     }
+    ]
+   },
+   {
+    "node_budget": 200,
+    "algorithm": "dfs",
+    "nodes": 200,
+    "decisions": 149,
+    "elapsed_sec": 3.2469,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "budget": [
+     "nodes"
+    ],
+    "terminals": 99,
+    "distinct_route_prefixes": 99,
+    "distinct_terminal_states": 99,
+    "distinct_visible_boards": 73,
+    "distinct_effect_sets": 5,
+    "distinct_continuation_sets": 11,
+    "distinct_summon_results": 9,
+    "distinct_card_combinations": 18,
+    "first_extension_sec": 0.040998,
+    "first_resource_extension_sec": 0.040998,
+    "first_board_sec": 0.040998,
+    "first_terminal_sec": 0.021744,
+    "criteria_counts": {
+     "touch": 98,
+     "extension": 88,
+     "resource_extension": 88,
+     "board": 76
+    }
+   },
+   {
+    "node_budget": 200,
+    "algorithm": "hybrid",
+    "nodes": 197,
+    "decisions": 159,
+    "elapsed_sec": 2.9042,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "hybrid"
+     ]
+    },
+    "budget": [
+     "hybrid"
+    ],
+    "terminals": 143,
+    "distinct_route_prefixes": 133,
+    "distinct_terminal_states": 133,
+    "distinct_visible_boards": 97,
+    "distinct_effect_sets": 6,
+    "distinct_continuation_sets": 17,
+    "distinct_summon_results": 11,
+    "distinct_card_combinations": 28,
+    "first_extension_sec": 0.038618,
+    "first_resource_extension_sec": 0.038618,
+    "first_board_sec": 0.038618,
+    "first_terminal_sec": 0.020616,
+    "criteria_counts": {
+     "touch": 133,
+     "extension": 74,
+     "resource_extension": 74,
+     "board": 62
+    },
+    "components": [
+     {
+      "kind": "dfs",
+      "nodes": 120,
+      "decisions": 92,
+      "elapsed_sec": 1.7411,
+      "terminals": 85,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "branch",
+      "nodes": 37,
+      "decisions": 30,
+      "elapsed_sec": 0.3439,
+      "terminals": 45,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "novelty",
+      "nodes": 40,
+      "decisions": 37,
+      "elapsed_sec": 0.819,
+      "terminals": 13,
+      "budget": [
+       "nodes"
+      ]
+     }
+    ]
+   },
+   {
+    "node_budget": 400,
+    "algorithm": "dfs",
+    "nodes": 400,
+    "decisions": 294,
+    "elapsed_sec": 6.9657,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "budget": [
+     "nodes"
+    ],
+    "terminals": 131,
+    "distinct_route_prefixes": 131,
+    "distinct_terminal_states": 131,
+    "distinct_visible_boards": 97,
+    "distinct_effect_sets": 5,
+    "distinct_continuation_sets": 11,
+    "distinct_summon_results": 10,
+    "distinct_card_combinations": 22,
+    "first_extension_sec": 0.039044,
+    "first_resource_extension_sec": 0.039044,
+    "first_board_sec": 0.039044,
+    "first_terminal_sec": 0.02119,
+    "criteria_counts": {
+     "touch": 130,
+     "extension": 120,
+     "resource_extension": 120,
+     "board": 106
+    }
+   },
+   {
+    "node_budget": 400,
+    "algorithm": "hybrid",
+    "nodes": 393,
+    "decisions": 297,
+    "elapsed_sec": 6.6275,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "hybrid"
+     ]
+    },
+    "budget": [
+     "hybrid"
+    ],
+    "terminals": 253,
+    "distinct_route_prefixes": 240,
+    "distinct_terminal_states": 240,
+    "distinct_visible_boards": 188,
+    "distinct_effect_sets": 6,
+    "distinct_continuation_sets": 18,
+    "distinct_summon_results": 11,
+    "distinct_card_combinations": 36,
+    "first_extension_sec": 0.04241,
+    "first_resource_extension_sec": 0.04241,
+    "first_board_sec": 0.04241,
+    "first_terminal_sec": 0.022613,
+    "criteria_counts": {
+     "touch": 239,
+     "extension": 88,
+     "resource_extension": 88,
+     "board": 76
+    },
+    "components": [
+     {
+      "kind": "dfs",
+      "nodes": 240,
+      "decisions": 179,
+      "elapsed_sec": 4.0546,
+      "terminals": 99,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "branch",
+      "nodes": 73,
+      "decisions": 47,
+      "elapsed_sec": 0.8568,
+      "terminals": 115,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "novelty",
+      "nodes": 80,
+      "decisions": 71,
+      "elapsed_sec": 1.7158,
+      "terminals": 39,
+      "budget": [
+       "nodes"
+      ]
+     }
+    ]
+   }
+  ],
+  "transfer": {
+   "rows": [
+    {
+     "source_index": 0,
+     "template": {
+      "length": 40,
+      "prefix_sha256": "6d2154f2c9daab90599731d25e5a5f3c24cd8b50b4d932ba23d12561a076deea"
+     },
+     "targets": [
+      {
+       "name": "t0",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 2,
+       "steps": null,
+       "replay_sec": 0.0176
+      },
+      {
+       "name": "t1",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0178
+      },
+      {
+       "name": "t2",
+       "ok": false,
+       "reason": "no_semantic_match",
+       "step": 2,
+       "steps": null,
+       "replay_sec": 0.0178
+      },
+      {
+       "name": "t3",
+       "ok": false,
+       "reason": "no_semantic_match",
+       "step": 2,
+       "steps": null,
+       "replay_sec": 0.0185
+      }
+     ]
+    },
+    {
+     "source_index": 1,
+     "template": {
+      "length": 40,
+      "prefix_sha256": "408e89cb73a0f228078e6bd53f1ae4f8e186ebf8351548b916def592384a37c7"
+     },
+     "targets": [
+      {
+       "name": "t0",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 2,
+       "steps": null,
+       "replay_sec": 0.0177
+      },
+      {
+       "name": "t1",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0187
+      },
+      {
+       "name": "t2",
+       "ok": false,
+       "reason": "no_semantic_match",
+       "step": 2,
+       "steps": null,
+       "replay_sec": 0.0189
+      },
+      {
+       "name": "t3",
+       "ok": false,
+       "reason": "no_semantic_match",
+       "step": 2,
+       "steps": null,
+       "replay_sec": 0.0186
+      }
+     ]
+    }
+   ],
+   "attempts": 8,
+   "replay_ok": 0,
+   "replay_rate": 0.0,
+   "incremental_extension_targets": 0
+  },
+  "transfer_same_hand": {
+   "rows": [
+    {
+     "source_index": 0,
+     "template": {
+      "length": 40,
+      "prefix_sha256": "6d2154f2c9daab90599731d25e5a5f3c24cd8b50b4d932ba23d12561a076deea"
+     },
+     "targets": [
+      {
+       "name": "s0",
+       "ok": true,
+       "reason": null,
+       "step": null,
+       "steps": 40,
+       "replay_sec": 0.0238,
+       "incremental": {
+        "nodes": 1,
+        "decisions": 0,
+        "terminals": 3,
+        "elapsed_sec": 0.0294,
+        "extension_terminals": 3,
+        "new_prefixes": 3
+       }
+      },
+      {
+       "name": "s1",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0183
+      },
+      {
+       "name": "s2",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0196
+      },
+      {
+       "name": "s3",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0177
+      }
+     ]
+    },
+    {
+     "source_index": 1,
+     "template": {
+      "length": 40,
+      "prefix_sha256": "408e89cb73a0f228078e6bd53f1ae4f8e186ebf8351548b916def592384a37c7"
+     },
+     "targets": [
+      {
+       "name": "s0",
+       "ok": true,
+       "reason": null,
+       "step": null,
+       "steps": 40,
+       "replay_sec": 0.0235,
+       "incremental": {
+        "nodes": 1,
+        "decisions": 0,
+        "terminals": 3,
+        "elapsed_sec": 0.0301,
+        "extension_terminals": 3,
+        "new_prefixes": 3
+       }
+      },
+      {
+       "name": "s1",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0175
+      },
+      {
+       "name": "s2",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0181
+      },
+      {
+       "name": "s3",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0181
+      }
+     ]
+    }
+   ],
+   "attempts": 8,
+   "replay_ok": 2,
+   "replay_rate": 0.25,
+   "incremental_extension_targets": 2
+  },
+  "cache": {
+   "same_spec_key_equal": true,
+   "different_hand_key_differs": true,
+   "hit_after_put": true,
+   "miss_other": true,
+   "hits": 1,
+   "misses": 1
+  }
+ },
+ "耀圣.ydk": {
+  "openings": [
+   {
+    "hand": [
+     13597785,
+     14558127,
+     56651978,
+     59581480,
+     70088809
+    ],
+    "seed": 31000,
+    "algorithms": {
+     "dfs": {
+      "algorithm": "dfs",
+      "nodes": 354,
+      "decisions": 198,
+      "elapsed_sec": 6.0279,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 420,
+      "distinct_route_prefixes": 420,
+      "distinct_terminal_states": 420,
+      "distinct_visible_boards": 403,
+      "distinct_effect_sets": 13,
+      "distinct_continuation_sets": 15,
+      "distinct_summon_results": 13,
+      "distinct_card_combinations": 19,
+      "first_extension_sec": 0.034711,
+      "first_resource_extension_sec": 0.034711,
+      "first_board_sec": 0.034711,
+      "first_terminal_sec": 0.024663,
+      "criteria_counts": {
+       "touch": 419,
+       "extension": 414,
+       "resource_extension": 414,
+       "board": 414
+      }
+     },
+     "bfs": {
+      "algorithm": "bfs",
+      "nodes": 333,
+      "decisions": 310,
+      "elapsed_sec": 6.0156,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 299,
+      "distinct_route_prefixes": 299,
+      "distinct_terminal_states": 299,
+      "distinct_visible_boards": 199,
+      "distinct_effect_sets": 3,
+      "distinct_continuation_sets": 16,
+      "distinct_summon_results": 7,
+      "distinct_card_combinations": 14,
+      "first_extension_sec": 5.335511,
+      "first_resource_extension_sec": 5.335511,
+      "first_board_sec": null,
+      "first_terminal_sec": 0.433352,
+      "criteria_counts": {
+       "touch": 286,
+       "extension": 4,
+       "resource_extension": 4,
+       "board": 0
+      }
+     },
+     "fair": {
+      "algorithm": "fair",
+      "nodes": 305,
+      "decisions": 158,
+      "elapsed_sec": 6.0131,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 302,
+      "distinct_route_prefixes": 302,
+      "distinct_terminal_states": 302,
+      "distinct_visible_boards": 266,
+      "distinct_effect_sets": 10,
+      "distinct_continuation_sets": 9,
+      "distinct_summon_results": 11,
+      "distinct_card_combinations": 16,
+      "first_extension_sec": 0.521246,
+      "first_resource_extension_sec": 0.521246,
+      "first_board_sec": 0.521246,
+      "first_terminal_sec": 0.193028,
+      "criteria_counts": {
+       "touch": 293,
+       "extension": 271,
+       "resource_extension": 271,
+       "board": 271
+      }
+     },
+     "novelty": {
+      "algorithm": "novelty",
+      "nodes": 335,
+      "decisions": 306,
+      "elapsed_sec": 6.0205,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 230,
+      "distinct_route_prefixes": 230,
+      "distinct_terminal_states": 230,
+      "distinct_visible_boards": 174,
+      "distinct_effect_sets": 5,
+      "distinct_continuation_sets": 18,
+      "distinct_summon_results": 8,
+      "distinct_card_combinations": 20,
+      "first_extension_sec": 1.497676,
+      "first_resource_extension_sec": 1.497676,
+      "first_board_sec": null,
+      "first_terminal_sec": 0.385964,
+      "criteria_counts": {
+       "touch": 214,
+       "extension": 5,
+       "resource_extension": 5,
+       "board": 0
+      }
+     },
+     "hybrid": {
+      "algorithm": "hybrid",
+      "nodes": 421,
+      "decisions": 284,
+      "elapsed_sec": 6.0956,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "hybrid"
+       ]
+      },
+      "budget": [
+       "hybrid"
+      ],
+      "terminals": 426,
+      "distinct_route_prefixes": 357,
+      "distinct_terminal_states": 357,
+      "distinct_visible_boards": 331,
+      "distinct_effect_sets": 15,
+      "distinct_continuation_sets": 18,
+      "distinct_summon_results": 16,
+      "distinct_card_combinations": 24,
+      "first_extension_sec": 0.031724,
+      "first_resource_extension_sec": 0.031724,
+      "first_board_sec": 0.031724,
+      "first_terminal_sec": 0.021917,
+      "criteria_counts": {
+       "touch": 408,
+       "extension": 352,
+       "resource_extension": 352,
+       "board": 352
+      },
+      "components": [
+       {
+        "kind": "dfs",
+        "nodes": 228,
+        "decisions": 136,
+        "elapsed_sec": 3.6444,
+        "terminals": 269,
+        "budget": [
+         "time"
+        ]
+       },
+       {
+        "kind": "branch",
+        "nodes": 124,
+        "decisions": 87,
+        "elapsed_sec": 1.2384,
+        "terminals": 112,
+        "budget": [
+         "time"
+        ]
+       },
+       {
+        "kind": "novelty",
+        "nodes": 69,
+        "decisions": 61,
+        "elapsed_sec": 1.2124,
+        "terminals": 45,
+        "budget": [
+         "time"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "hand": [
+     14558127,
+     59581480,
+     70088809,
+     70088809,
+     70488851
+    ],
+    "seed": 31001,
+    "algorithms": {
+     "dfs": {
+      "algorithm": "dfs",
+      "nodes": 412,
+      "decisions": 197,
+      "elapsed_sec": 6.0008,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 464,
+      "distinct_route_prefixes": 464,
+      "distinct_terminal_states": 464,
+      "distinct_visible_boards": 367,
+      "distinct_effect_sets": 13,
+      "distinct_continuation_sets": 13,
+      "distinct_summon_results": 7,
+      "distinct_card_combinations": 24,
+      "first_extension_sec": 0.026616,
+      "first_resource_extension_sec": 0.026616,
+      "first_board_sec": 0.032586,
+      "first_terminal_sec": 0.018563,
+      "criteria_counts": {
+       "touch": 463,
+       "extension": 459,
+       "resource_extension": 459,
+       "board": 323
+      }
+     },
+     "bfs": {
+      "algorithm": "bfs",
+      "nodes": 324,
+      "decisions": 267,
+      "elapsed_sec": 6.0092,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 323,
+      "distinct_route_prefixes": 323,
+      "distinct_terminal_states": 323,
+      "distinct_visible_boards": 219,
+      "distinct_effect_sets": 6,
+      "distinct_continuation_sets": 18,
+      "distinct_summon_results": 4,
+      "distinct_card_combinations": 24,
+      "first_extension_sec": 5.830843,
+      "first_resource_extension_sec": 5.830843,
+      "first_board_sec": null,
+      "first_terminal_sec": 0.117957,
+      "criteria_counts": {
+       "touch": 314,
+       "extension": 22,
+       "resource_extension": 22,
+       "board": 0
+      }
+     },
+     "fair": {
+      "algorithm": "fair",
+      "nodes": 276,
+      "decisions": 148,
+      "elapsed_sec": 6.007,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 391,
+      "distinct_route_prefixes": 391,
+      "distinct_terminal_states": 391,
+      "distinct_visible_boards": 286,
+      "distinct_effect_sets": 16,
+      "distinct_continuation_sets": 21,
+      "distinct_summon_results": 7,
+      "distinct_card_combinations": 40,
+      "first_extension_sec": 0.908291,
+      "first_resource_extension_sec": 0.908291,
+      "first_board_sec": 0.908291,
+      "first_terminal_sec": 0.123439,
+      "criteria_counts": {
+       "touch": 385,
+       "extension": 312,
+       "resource_extension": 312,
+       "board": 273
+      }
+     },
+     "novelty": {
+      "algorithm": "novelty",
+      "nodes": 327,
+      "decisions": 276,
+      "elapsed_sec": 6.0033,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "time"
+       ]
+      },
+      "budget": [
+       "time"
+      ],
+      "terminals": 289,
+      "distinct_route_prefixes": 289,
+      "distinct_terminal_states": 289,
+      "distinct_visible_boards": 195,
+      "distinct_effect_sets": 9,
+      "distinct_continuation_sets": 18,
+      "distinct_summon_results": 4,
+      "distinct_card_combinations": 25,
+      "first_extension_sec": 0.485182,
+      "first_resource_extension_sec": 0.485182,
+      "first_board_sec": 3.685719,
+      "first_terminal_sec": 0.117515,
+      "criteria_counts": {
+       "touch": 280,
+       "extension": 29,
+       "resource_extension": 29,
+       "board": 13
+      }
+     },
+     "hybrid": {
+      "algorithm": "hybrid",
+      "nodes": 464,
+      "decisions": 288,
+      "elapsed_sec": 5.9391,
+      "status": {
+       "primary": "found",
+       "found": true,
+       "criterion": "extension",
+       "confirmed_failure": false,
+       "budget_hit": true,
+       "blocked_states": 0,
+       "error_states": 0,
+       "budget": [
+        "hybrid"
+       ]
+      },
+      "budget": [
+       "hybrid"
+      ],
+      "terminals": 619,
+      "distinct_route_prefixes": 568,
+      "distinct_terminal_states": 567,
+      "distinct_visible_boards": 465,
+      "distinct_effect_sets": 31,
+      "distinct_continuation_sets": 31,
+      "distinct_summon_results": 12,
+      "distinct_card_combinations": 59,
+      "first_extension_sec": 0.028612,
+      "first_resource_extension_sec": 0.028612,
+      "first_board_sec": 0.034635,
+      "first_terminal_sec": 0.019602,
+      "criteria_counts": {
+       "touch": 607,
+       "extension": 547,
+       "resource_extension": 547,
+       "board": 363
+      },
+      "components": [
+       {
+        "kind": "dfs",
+        "nodes": 258,
+        "decisions": 125,
+        "elapsed_sec": 3.6574,
+        "terminals": 410,
+        "budget": [
+         "time"
+        ]
+       },
+       {
+        "kind": "branch",
+        "nodes": 137,
+        "decisions": 105,
+        "elapsed_sec": 1.0606,
+        "terminals": 156,
+        "budget": [
+         "time"
+        ]
+       },
+       {
+        "kind": "novelty",
+        "nodes": 69,
+        "decisions": 58,
+        "elapsed_sec": 1.2205,
+        "terminals": 53,
+        "budget": [
+         "time"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "budget_curve": [
+   {
+    "node_budget": 25,
+    "algorithm": "dfs",
+    "nodes": 25,
+    "decisions": 25,
+    "elapsed_sec": 0.0761,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "budget": [
+     "nodes"
+    ],
+    "terminals": 17,
+    "distinct_route_prefixes": 17,
+    "distinct_terminal_states": 17,
+    "distinct_visible_boards": 12,
+    "distinct_effect_sets": 7,
+    "distinct_continuation_sets": 10,
+    "distinct_summon_results": 6,
+    "distinct_card_combinations": 10,
+    "first_extension_sec": 0.038483,
+    "first_resource_extension_sec": 0.038483,
+    "first_board_sec": 0.038483,
+    "first_terminal_sec": 0.028646,
+    "criteria_counts": {
+     "touch": 16,
+     "extension": 11,
+     "resource_extension": 11,
+     "board": 11
+    }
+   },
+   {
+    "node_budget": 25,
+    "algorithm": "hybrid",
+    "nodes": 25,
+    "decisions": 25,
+    "elapsed_sec": 0.1808,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "hybrid"
+     ]
+    },
+    "budget": [
+     "hybrid"
+    ],
+    "terminals": 14,
+    "distinct_route_prefixes": 12,
+    "distinct_terminal_states": 12,
+    "distinct_visible_boards": 9,
+    "distinct_effect_sets": 4,
+    "distinct_continuation_sets": 7,
+    "distinct_summon_results": 4,
+    "distinct_card_combinations": 6,
+    "first_extension_sec": 0.030445,
+    "first_resource_extension_sec": 0.030445,
+    "first_board_sec": 0.030445,
+    "first_terminal_sec": 0.021588,
+    "criteria_counts": {
+     "touch": 9,
+     "extension": 4,
+     "resource_extension": 4,
+     "board": 4
+    },
+    "components": [
+     {
+      "kind": "dfs",
+      "nodes": 15,
+      "decisions": 15,
+      "elapsed_sec": 0.0422,
+      "terminals": 10,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "branch",
+      "nodes": 5,
+      "decisions": 5,
+      "elapsed_sec": 0.0526,
+      "terminals": 2,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "novelty",
+      "nodes": 5,
+      "decisions": 5,
+      "elapsed_sec": 0.0859,
+      "terminals": 2,
+      "budget": [
+       "nodes"
+      ]
+     }
+    ]
+   },
+   {
+    "node_budget": 50,
+    "algorithm": "dfs",
+    "nodes": 50,
+    "decisions": 50,
+    "elapsed_sec": 0.1149,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "budget": [
+     "nodes"
+    ],
+    "terminals": 26,
+    "distinct_route_prefixes": 26,
+    "distinct_terminal_states": 26,
+    "distinct_visible_boards": 19,
+    "distinct_effect_sets": 10,
+    "distinct_continuation_sets": 14,
+    "distinct_summon_results": 11,
+    "distinct_card_combinations": 16,
+    "first_extension_sec": 0.032377,
+    "first_resource_extension_sec": 0.032377,
+    "first_board_sec": 0.032377,
+    "first_terminal_sec": 0.021714,
+    "criteria_counts": {
+     "touch": 25,
+     "extension": 20,
+     "resource_extension": 20,
+     "board": 20
+    }
+   },
+   {
+    "node_budget": 50,
+    "algorithm": "hybrid",
+    "nodes": 50,
+    "decisions": 50,
+    "elapsed_sec": 0.3258,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "hybrid"
+     ]
+    },
+    "budget": [
+     "hybrid"
+    ],
+    "terminals": 28,
+    "distinct_route_prefixes": 24,
+    "distinct_terminal_states": 24,
+    "distinct_visible_boards": 19,
+    "distinct_effect_sets": 8,
+    "distinct_continuation_sets": 12,
+    "distinct_summon_results": 8,
+    "distinct_card_combinations": 12,
+    "first_extension_sec": 0.047942,
+    "first_resource_extension_sec": 0.047942,
+    "first_board_sec": 0.047942,
+    "first_terminal_sec": 0.021955,
+    "criteria_counts": {
+     "touch": 20,
+     "extension": 13,
+     "resource_extension": 13,
+     "board": 13
+    },
+    "components": [
+     {
+      "kind": "dfs",
+      "nodes": 30,
+      "decisions": 30,
+      "elapsed_sec": 0.0959,
+      "terminals": 19,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "branch",
+      "nodes": 10,
+      "decisions": 10,
+      "elapsed_sec": 0.0616,
+      "terminals": 7,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "novelty",
+      "nodes": 10,
+      "decisions": 10,
+      "elapsed_sec": 0.1682,
+      "terminals": 2,
+      "budget": [
+       "nodes"
+      ]
+     }
+    ]
+   },
+   {
+    "node_budget": 100,
+    "algorithm": "dfs",
+    "nodes": 100,
+    "decisions": 70,
+    "elapsed_sec": 1.2105,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "budget": [
+     "nodes"
+    ],
+    "terminals": 116,
+    "distinct_route_prefixes": 116,
+    "distinct_terminal_states": 116,
+    "distinct_visible_boards": 109,
+    "distinct_effect_sets": 11,
+    "distinct_continuation_sets": 14,
+    "distinct_summon_results": 12,
+    "distinct_card_combinations": 17,
+    "first_extension_sec": 0.031115,
+    "first_resource_extension_sec": 0.031115,
+    "first_board_sec": 0.031115,
+    "first_terminal_sec": 0.02164,
+    "criteria_counts": {
+     "touch": 115,
+     "extension": 110,
+     "resource_extension": 110,
+     "board": 110
+    }
+   },
+   {
+    "node_budget": 100,
+    "algorithm": "hybrid",
+    "nodes": 100,
+    "decisions": 93,
+    "elapsed_sec": 0.7866,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "hybrid"
+     ]
+    },
+    "budget": [
+     "hybrid"
+    ],
+    "terminals": 63,
+    "distinct_route_prefixes": 52,
+    "distinct_terminal_states": 52,
+    "distinct_visible_boards": 45,
+    "distinct_effect_sets": 11,
+    "distinct_continuation_sets": 15,
+    "distinct_summon_results": 12,
+    "distinct_card_combinations": 17,
+    "first_extension_sec": 0.050275,
+    "first_resource_extension_sec": 0.050275,
+    "first_board_sec": 0.050275,
+    "first_terminal_sec": 0.03949,
+    "criteria_counts": {
+     "touch": 50,
+     "extension": 40,
+     "resource_extension": 40,
+     "board": 40
+    },
+    "components": [
+     {
+      "kind": "dfs",
+      "nodes": 60,
+      "decisions": 54,
+      "elapsed_sec": 0.357,
+      "terminals": 44,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "branch",
+      "nodes": 20,
+      "decisions": 19,
+      "elapsed_sec": 0.0921,
+      "terminals": 15,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "novelty",
+      "nodes": 20,
+      "decisions": 20,
+      "elapsed_sec": 0.3374,
+      "terminals": 4,
+      "budget": [
+       "nodes"
+      ]
+     }
+    ]
+   },
+   {
+    "node_budget": 200,
+    "algorithm": "dfs",
+    "nodes": 200,
+    "decisions": 123,
+    "elapsed_sec": 3.1097,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "budget": [
+     "nodes"
+    ],
+    "terminals": 231,
+    "distinct_route_prefixes": 231,
+    "distinct_terminal_states": 231,
+    "distinct_visible_boards": 221,
+    "distinct_effect_sets": 13,
+    "distinct_continuation_sets": 15,
+    "distinct_summon_results": 13,
+    "distinct_card_combinations": 19,
+    "first_extension_sec": 0.031269,
+    "first_resource_extension_sec": 0.031269,
+    "first_board_sec": 0.031269,
+    "first_terminal_sec": 0.021127,
+    "criteria_counts": {
+     "touch": 230,
+     "extension": 225,
+     "resource_extension": 225,
+     "board": 225
+    }
+   },
+   {
+    "node_budget": 200,
+    "algorithm": "hybrid",
+    "nodes": 200,
+    "decisions": 157,
+    "elapsed_sec": 2.51,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "hybrid"
+     ]
+    },
+    "budget": [
+     "hybrid"
+    ],
+    "terminals": 179,
+    "distinct_route_prefixes": 158,
+    "distinct_terminal_states": 158,
+    "distinct_visible_boards": 149,
+    "distinct_effect_sets": 12,
+    "distinct_continuation_sets": 16,
+    "distinct_summon_results": 14,
+    "distinct_card_combinations": 21,
+    "first_extension_sec": 0.032512,
+    "first_resource_extension_sec": 0.032512,
+    "first_board_sec": 0.032512,
+    "first_terminal_sec": 0.022618,
+    "criteria_counts": {
+     "touch": 163,
+     "extension": 135,
+     "resource_extension": 135,
+     "board": 135
+    },
+    "components": [
+     {
+      "kind": "dfs",
+      "nodes": 120,
+      "decisions": 84,
+      "elapsed_sec": 1.5404,
+      "terminals": 134,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "branch",
+      "nodes": 40,
+      "decisions": 34,
+      "elapsed_sec": 0.2216,
+      "terminals": 30,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "novelty",
+      "nodes": 40,
+      "decisions": 39,
+      "elapsed_sec": 0.7476,
+      "terminals": 15,
+      "budget": [
+       "nodes"
+      ]
+     }
+    ]
+   },
+   {
+    "node_budget": 400,
+    "algorithm": "dfs",
+    "nodes": 400,
+    "decisions": 220,
+    "elapsed_sec": 7.2341,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "budget": [
+     "nodes"
+    ],
+    "terminals": 476,
+    "distinct_route_prefixes": 476,
+    "distinct_terminal_states": 476,
+    "distinct_visible_boards": 457,
+    "distinct_effect_sets": 13,
+    "distinct_continuation_sets": 15,
+    "distinct_summon_results": 14,
+    "distinct_card_combinations": 20,
+    "first_extension_sec": 0.033564,
+    "first_resource_extension_sec": 0.033564,
+    "first_board_sec": 0.033564,
+    "first_terminal_sec": 0.023176,
+    "criteria_counts": {
+     "touch": 475,
+     "extension": 470,
+     "resource_extension": 470,
+     "board": 470
+    }
+   },
+   {
+    "node_budget": 400,
+    "algorithm": "hybrid",
+    "nodes": 400,
+    "decisions": 277,
+    "elapsed_sec": 6.0841,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "hybrid"
+     ]
+    },
+    "budget": [
+     "hybrid"
+    ],
+    "terminals": 391,
+    "distinct_route_prefixes": 358,
+    "distinct_terminal_states": 358,
+    "distinct_visible_boards": 335,
+    "distinct_effect_sets": 15,
+    "distinct_continuation_sets": 18,
+    "distinct_summon_results": 16,
+    "distinct_card_combinations": 24,
+    "first_extension_sec": 0.030885,
+    "first_resource_extension_sec": 0.030885,
+    "first_board_sec": 0.030885,
+    "first_terminal_sec": 0.021311,
+    "criteria_counts": {
+     "touch": 373,
+     "extension": 313,
+     "resource_extension": 313,
+     "board": 313
+    },
+    "components": [
+     {
+      "kind": "dfs",
+      "nodes": 240,
+      "decisions": 142,
+      "elapsed_sec": 4.0933,
+      "terminals": 281,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "branch",
+      "nodes": 80,
+      "decisions": 64,
+      "elapsed_sec": 0.5044,
+      "terminals": 61,
+      "budget": [
+       "nodes"
+      ]
+     },
+     {
+      "kind": "novelty",
+      "nodes": 80,
+      "decisions": 71,
+      "elapsed_sec": 1.486,
+      "terminals": 49,
+      "budget": [
+       "nodes"
+      ]
+     }
+    ]
+   }
+  ],
+  "transfer": {
+   "rows": [
+    {
+     "source_index": 0,
+     "template": {
+      "length": 83,
+      "prefix_sha256": "444a1cf5b19a66e2919ca8e41910208489242df521898c211f095db0f2d687af"
+     },
+     "targets": [
+      {
+       "name": "t0",
+       "ok": false,
+       "reason": "no_semantic_match",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0149
+      },
+      {
+       "name": "t1",
+       "ok": false,
+       "reason": "no_semantic_match",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0146
+      },
+      {
+       "name": "t2",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0154
+      },
+      {
+       "name": "t3",
+       "ok": false,
+       "reason": "no_semantic_match",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0163
+      }
+     ]
+    },
+    {
+     "source_index": 1,
+     "template": {
+      "length": 92,
+      "prefix_sha256": "9bb99ca57dd57b95761273d88c3fbbd941b801ab9aad04445fbe82cbd566f86c"
+     },
+     "targets": [
+      {
+       "name": "t0",
+       "ok": false,
+       "reason": "no_semantic_match",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0159
+      },
+      {
+       "name": "t1",
+       "ok": false,
+       "reason": "no_semantic_match",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0155
+      },
+      {
+       "name": "t2",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0147
+      },
+      {
+       "name": "t3",
+       "ok": false,
+       "reason": "no_semantic_match",
+       "step": 0,
+       "steps": null,
+       "replay_sec": 0.0168
+      }
+     ]
+    }
+   ],
+   "attempts": 8,
+   "replay_ok": 0,
+   "replay_rate": 0.0,
+   "incremental_extension_targets": 0
+  },
+  "transfer_same_hand": {
+   "rows": [
+    {
+     "source_index": 0,
+     "template": {
+      "length": 83,
+      "prefix_sha256": "444a1cf5b19a66e2919ca8e41910208489242df521898c211f095db0f2d687af"
+     },
+     "targets": [
+      {
+       "name": "s0",
+       "ok": true,
+       "reason": null,
+       "step": null,
+       "steps": 83,
+       "replay_sec": 0.0285,
+       "incremental": {
+        "nodes": 6,
+        "decisions": 6,
+        "terminals": 5,
+        "elapsed_sec": 0.0482,
+        "extension_terminals": 5,
+        "new_prefixes": 5
+       }
+      },
+      {
+       "name": "s1",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 8,
+       "steps": null,
+       "replay_sec": 0.0255
+      },
+      {
+       "name": "s2",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 8,
+       "steps": null,
+       "replay_sec": 0.0351
+      },
+      {
+       "name": "s3",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 8,
+       "steps": null,
+       "replay_sec": 0.0161
+      }
+     ]
+    },
+    {
+     "source_index": 1,
+     "template": {
+      "length": 92,
+      "prefix_sha256": "9bb99ca57dd57b95761273d88c3fbbd941b801ab9aad04445fbe82cbd566f86c"
+     },
+     "targets": [
+      {
+       "name": "s0",
+       "ok": true,
+       "reason": null,
+       "step": null,
+       "steps": 92,
+       "replay_sec": 0.0328,
+       "incremental": {
+        "nodes": 6,
+        "decisions": 6,
+        "terminals": 2,
+        "elapsed_sec": 0.042,
+        "extension_terminals": 2,
+        "new_prefixes": 2
+       }
+      },
+      {
+       "name": "s1",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 8,
+       "steps": null,
+       "replay_sec": 0.016
+      },
+      {
+       "name": "s2",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 8,
+       "steps": null,
+       "replay_sec": 0.0157
+      },
+      {
+       "name": "s3",
+       "ok": false,
+       "reason": "prompt_type_mismatch",
+       "step": 8,
+       "steps": null,
+       "replay_sec": 0.017
+      }
+     ]
+    }
+   ],
+   "attempts": 8,
+   "replay_ok": 2,
+   "replay_rate": 0.25,
+   "incremental_extension_targets": 2
+  },
+  "cache": {
+   "same_spec_key_equal": true,
+   "different_hand_key_differs": true,
+   "hit_after_put": true,
+   "miss_other": true,
+   "hits": 1,
+   "misses": 1
+  }
+ }
+}

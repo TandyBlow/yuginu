@@ -1,0 +1,786 @@
+{
+ "原神_45.ydk": [
+  {
+   "added_code": 89631139,
+   "name": "青眼白龙",
+   "single": {
+    "deck": "原神_45.ydk",
+    "code": 89631139,
+    "name": "青眼白龙",
+    "partner": null,
+    "partner_name": null,
+    "mode": "single",
+    "status": {
+     "primary": "exhausted_no_solution",
+     "found": false,
+     "criterion": "extension",
+     "confirmed_failure": true,
+     "budget_hit": false,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": []
+    },
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "best": {
+     "termination": "voluntary_stop",
+     "reason": "forced_pass",
+     "depth": 0,
+     "prefix_len": 3,
+     "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+     "criteria": {
+      "touch": false,
+      "extension": false,
+      "board": false
+     },
+     "activation_count": 0,
+     "field_monsters": 0,
+     "field_codes": [],
+     "szone_codes": [],
+     "grave_codes": [],
+     "removed_codes": [],
+     "overlay_codes": [],
+     "hand_count": 5,
+     "hand_codes": [
+      89631139,
+      2971090,
+      4035199,
+      4179849,
+      4392470
+     ],
+     "extra_codes": [],
+     "search_count": 0,
+     "extra_summon_count": 0,
+     "revive_count": 0,
+     "draw_count": 0,
+     "normal_summon_available": 1,
+     "distinct_cards_accessed": 0,
+     "opponent_activation_count": 0,
+     "lp": 8000,
+     "activated": [],
+     "available_actions": [],
+     "visible": {
+      "self_hand": 5,
+      "self_field": 0,
+      "opp_hand": 0,
+      "opp_field": 0,
+      "value": 5
+     }
+    },
+    "nodes": 1,
+    "decisions": 0,
+    "elapsed_sec": 0.0183,
+    "terminals": 3,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "pairs": [
+    {
+     "starter": 20455229,
+     "starter_name": "防火防守者",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": false,
+     "normal_summoned": [
+      20455229
+     ],
+     "uses_deck": true
+    },
+    {
+     "starter": 36521307,
+     "starter_name": "斩机 圆武",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": false,
+     "normal_summoned": [],
+     "uses_deck": true
+    },
+    {
+     "starter": 57160136,
+     "starter_name": "电脑网挖矿",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": false
+     },
+     "added_participated": true,
+     "normal_summoned": [
+      74652966
+     ],
+     "uses_deck": true
+    }
+   ]
+  },
+  {
+   "added_code": 74677422,
+   "name": "真红眼黑龙",
+   "single": {
+    "deck": "原神_45.ydk",
+    "code": 74677422,
+    "name": "真红眼黑龙",
+    "partner": null,
+    "partner_name": null,
+    "mode": "single",
+    "status": {
+     "primary": "exhausted_no_solution",
+     "found": false,
+     "criterion": "extension",
+     "confirmed_failure": true,
+     "budget_hit": false,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": []
+    },
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "best": {
+     "termination": "voluntary_stop",
+     "reason": "forced_pass",
+     "depth": 0,
+     "prefix_len": 3,
+     "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+     "criteria": {
+      "touch": false,
+      "extension": false,
+      "board": false
+     },
+     "activation_count": 0,
+     "field_monsters": 0,
+     "field_codes": [],
+     "szone_codes": [],
+     "grave_codes": [],
+     "removed_codes": [],
+     "overlay_codes": [],
+     "hand_count": 5,
+     "hand_codes": [
+      74677422,
+      2971090,
+      4035199,
+      4179849,
+      4392470
+     ],
+     "extra_codes": [],
+     "search_count": 0,
+     "extra_summon_count": 0,
+     "revive_count": 0,
+     "draw_count": 0,
+     "normal_summon_available": 1,
+     "distinct_cards_accessed": 0,
+     "opponent_activation_count": 0,
+     "lp": 8000,
+     "activated": [],
+     "available_actions": [],
+     "visible": {
+      "self_hand": 5,
+      "self_field": 0,
+      "opp_hand": 0,
+      "opp_field": 0,
+      "value": 5
+     }
+    },
+    "nodes": 1,
+    "decisions": 0,
+    "elapsed_sec": 0.02,
+    "terminals": 3,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "pairs": [
+    {
+     "starter": 20455229,
+     "starter_name": "防火防守者",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": false,
+     "normal_summoned": [
+      20455229
+     ],
+     "uses_deck": true
+    },
+    {
+     "starter": 36521307,
+     "starter_name": "斩机 圆武",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": false,
+     "normal_summoned": [],
+     "uses_deck": true
+    },
+    {
+     "starter": 57160136,
+     "starter_name": "电脑网挖矿",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": false
+     },
+     "added_participated": true,
+     "normal_summoned": [
+      74652966
+     ],
+     "uses_deck": true
+    }
+   ]
+  }
+ ],
+ "耀圣_45.ydk": [
+  {
+   "added_code": 89631139,
+   "name": "青眼白龙",
+   "single": {
+    "deck": "耀圣_45.ydk",
+    "code": 89631139,
+    "name": "青眼白龙",
+    "partner": null,
+    "partner_name": null,
+    "mode": "single",
+    "status": {
+     "primary": "exhausted_no_solution",
+     "found": false,
+     "criterion": "extension",
+     "confirmed_failure": true,
+     "budget_hit": false,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": []
+    },
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "best": {
+     "termination": "voluntary_stop",
+     "reason": "forced_pass",
+     "depth": 0,
+     "prefix_len": 3,
+     "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+     "criteria": {
+      "touch": false,
+      "extension": false,
+      "board": false
+     },
+     "activation_count": 0,
+     "field_monsters": 0,
+     "field_codes": [],
+     "szone_codes": [],
+     "grave_codes": [],
+     "removed_codes": [],
+     "overlay_codes": [],
+     "hand_count": 5,
+     "hand_codes": [
+      89631139,
+      2971090,
+      4035199,
+      4179849,
+      4392470
+     ],
+     "extra_codes": [],
+     "search_count": 0,
+     "extra_summon_count": 0,
+     "revive_count": 0,
+     "draw_count": 0,
+     "normal_summon_available": 1,
+     "distinct_cards_accessed": 0,
+     "opponent_activation_count": 0,
+     "lp": 8000,
+     "activated": [],
+     "available_actions": [],
+     "visible": {
+      "self_hand": 5,
+      "self_field": 0,
+      "opp_hand": 0,
+      "opp_field": 0,
+      "value": 5
+     }
+    },
+    "nodes": 1,
+    "decisions": 0,
+    "elapsed_sec": 0.0168,
+    "terminals": 3,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "pairs": [
+    {
+     "starter": 13597785,
+     "starter_name": "耀圣之花诗 卢西娜",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": false,
+     "normal_summoned": [
+      12375297
+     ],
+     "uses_deck": true
+    },
+    {
+     "starter": 25661743,
+     "starter_name": "绝解的狱神门-忒耳弥努斯",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": false,
+     "normal_summoned": [
+      97556336
+     ],
+     "uses_deck": true
+    },
+    {
+     "starter": 59581480,
+     "starter_name": "耀圣之波诗 狄娜",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": true,
+     "normal_summoned": [],
+     "uses_deck": true
+    },
+    {
+     "starter": 64491754,
+     "starter_name": "耀圣之诗～回乡之平行体～",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": true,
+     "normal_summoned": [],
+     "uses_deck": true
+    },
+    {
+     "starter": 70488851,
+     "starter_name": "混绝狱神 比托利姆",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": true,
+     "normal_summoned": [
+      97556336
+     ],
+     "uses_deck": true
+    },
+    {
+     "starter": 97556336,
+     "starter_name": "无垢者 米底乌斯",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": true,
+     "normal_summoned": [
+      97556336
+     ],
+     "uses_deck": true
+    }
+   ]
+  },
+  {
+   "added_code": 74677422,
+   "name": "真红眼黑龙",
+   "single": {
+    "deck": "耀圣_45.ydk",
+    "code": 74677422,
+    "name": "真红眼黑龙",
+    "partner": null,
+    "partner_name": null,
+    "mode": "single",
+    "status": {
+     "primary": "exhausted_no_solution",
+     "found": false,
+     "criterion": "extension",
+     "confirmed_failure": true,
+     "budget_hit": false,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": []
+    },
+    "criteria": {
+     "touch": false,
+     "extension": false,
+     "board": false
+    },
+    "best": {
+     "termination": "voluntary_stop",
+     "reason": "forced_pass",
+     "depth": 0,
+     "prefix_len": 3,
+     "prefix_sha256": "e05e567c54a031723c47aa6b5f37d3fadb6eddb33a9a1e5a0889b138e56bc786",
+     "criteria": {
+      "touch": false,
+      "extension": false,
+      "board": false
+     },
+     "activation_count": 0,
+     "field_monsters": 0,
+     "field_codes": [],
+     "szone_codes": [],
+     "grave_codes": [],
+     "removed_codes": [],
+     "overlay_codes": [],
+     "hand_count": 5,
+     "hand_codes": [
+      74677422,
+      2971090,
+      4035199,
+      4179849,
+      4392470
+     ],
+     "extra_codes": [],
+     "search_count": 0,
+     "extra_summon_count": 0,
+     "revive_count": 0,
+     "draw_count": 0,
+     "normal_summon_available": 1,
+     "distinct_cards_accessed": 0,
+     "opponent_activation_count": 0,
+     "lp": 8000,
+     "activated": [],
+     "available_actions": [],
+     "visible": {
+      "self_hand": 5,
+      "self_field": 0,
+      "opp_hand": 0,
+      "opp_field": 0,
+      "value": 5
+     }
+    },
+    "nodes": 1,
+    "decisions": 0,
+    "elapsed_sec": 0.0176,
+    "terminals": 3,
+    "blocked_states": 0,
+    "error_states": 0,
+    "budget": []
+   },
+   "pairs": [
+    {
+     "starter": 13597785,
+     "starter_name": "耀圣之花诗 卢西娜",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": false,
+     "normal_summoned": [
+      12375297
+     ],
+     "uses_deck": true
+    },
+    {
+     "starter": 25661743,
+     "starter_name": "绝解的狱神门-忒耳弥努斯",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": false,
+     "normal_summoned": [
+      97556336
+     ],
+     "uses_deck": true
+    },
+    {
+     "starter": 59581480,
+     "starter_name": "耀圣之波诗 狄娜",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": true,
+     "normal_summoned": [],
+     "uses_deck": true
+    },
+    {
+     "starter": 64491754,
+     "starter_name": "耀圣之诗～回乡之平行体～",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": true,
+     "normal_summoned": [],
+     "uses_deck": true
+    },
+    {
+     "starter": 70488851,
+     "starter_name": "混绝狱神 比托利姆",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": true,
+     "normal_summoned": [
+      97556336
+     ],
+     "uses_deck": true
+    },
+    {
+     "starter": 97556336,
+     "starter_name": "无垢者 米底乌斯",
+     "status": {
+      "primary": "found",
+      "found": true,
+      "criterion": "extension",
+      "confirmed_failure": false,
+      "budget_hit": true,
+      "blocked_states": 0,
+      "error_states": 0,
+      "budget": [
+       "nodes"
+      ]
+     },
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "board": true
+     },
+     "added_participated": true,
+     "normal_summoned": [
+      97556336
+     ],
+     "uses_deck": true
+    }
+   ]
+  }
+ ]
+}

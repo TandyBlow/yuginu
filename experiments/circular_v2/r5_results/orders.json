@@ -1,0 +1,782 @@
+{
+ "原神.ydk": {
+  "deck": "原神.ydk",
+  "hand": [
+   14558127,
+   16360142,
+   30118811,
+   36521307,
+   42141493
+  ],
+  "rows": [
+   {
+    "seed": 11,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "best": {
+     "termination": "voluntary_stop",
+     "reason": "forced_pass",
+     "depth": 55,
+     "prefix_len": 122,
+     "prefix_sha256": "ff88139cf41a3e23eb1cda125bf159c46fc3c88d5a6946cf81424e03eb50294d",
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "resource_extension": true,
+      "board": true
+     },
+     "activation_count": 13,
+     "field_monsters": 2,
+     "field_codes": [
+      46947713,
+      61668670
+     ],
+     "szone_codes": [
+      87804365
+     ],
+     "grave_codes": [
+      14025912,
+      14558127,
+      16360142,
+      24842059,
+      27182739,
+      30118811,
+      36521307,
+      42141493,
+      60303245,
+      85692042
+     ],
+     "removed_codes": [
+      86605184
+     ],
+     "overlay_codes": [],
+     "hand_count": 0,
+     "hand_codes": [],
+     "extra_codes": [],
+     "search_count": 3,
+     "extra_summon_count": 5,
+     "revive_count": 4,
+     "hand_summon_count": 4,
+     "szone_count": 1,
+     "draw_count": 0,
+     "normal_summon_available": 0,
+     "distinct_cards_accessed": 9,
+     "opponent_activation_count": 0,
+     "lp": 8000,
+     "activated": [
+      [
+       14558127,
+       0,
+       0
+      ],
+      [
+       16360142,
+       0,
+       0
+      ],
+      [
+       27182739,
+       0,
+       0
+      ],
+      [
+       30118811,
+       30118811,
+       0
+      ],
+      [
+       30118811,
+       30118811,
+       1
+      ],
+      [
+       36521307,
+       36521307,
+       0
+      ],
+      [
+       36521307,
+       36521307,
+       1
+      ],
+      [
+       42141493,
+       42141493,
+       0
+      ],
+      [
+       46947713,
+       46947713,
+       0
+      ],
+      [
+       60303245,
+       60303245,
+       0
+      ],
+      [
+       85692042,
+       85692042,
+       0
+      ],
+      [
+       85692042,
+       85692042,
+       3
+      ],
+      [
+       86605184,
+       86605184,
+       0
+      ]
+     ],
+     "available_actions": [],
+     "visible": {
+      "self_hand": 0,
+      "self_field": 3,
+      "opp_hand": 5,
+      "opp_field": 0,
+      "value": -2
+     }
+    },
+    "terminals": 39,
+    "nodes": 60
+   },
+   {
+    "seed": 12,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "best": {
+     "termination": "voluntary_stop",
+     "reason": "forced_pass",
+     "depth": 59,
+     "prefix_len": 142,
+     "prefix_sha256": "9fb50d5006407c2c672683f57f72af647e0197a31000e0c34fbf76fee1cfae72",
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "resource_extension": true,
+      "board": true
+     },
+     "activation_count": 15,
+     "field_monsters": 2,
+     "field_codes": [
+      86605184,
+      52698008
+     ],
+     "szone_codes": [],
+     "grave_codes": [
+      14558127,
+      16926971,
+      24842059,
+      30118811,
+      36521307,
+      42141493,
+      46947713,
+      59859086,
+      61668670,
+      79015062,
+      87804365
+     ],
+     "removed_codes": [
+      27182739
+     ],
+     "overlay_codes": [],
+     "hand_count": 1,
+     "hand_codes": [
+      30118811
+     ],
+     "extra_codes": [],
+     "search_count": 4,
+     "extra_summon_count": 6,
+     "revive_count": 4,
+     "hand_summon_count": 4,
+     "szone_count": 0,
+     "draw_count": 0,
+     "normal_summon_available": 0,
+     "distinct_cards_accessed": 10,
+     "opponent_activation_count": 0,
+     "lp": 8000,
+     "activated": [
+      [
+       14558127,
+       0,
+       0
+      ],
+      [
+       16360142,
+       0,
+       0
+      ],
+      [
+       16926971,
+       16926971,
+       0
+      ],
+      [
+       16926971,
+       16926971,
+       1
+      ],
+      [
+       16926971,
+       16926971,
+       2
+      ],
+      [
+       27182739,
+       0,
+       0
+      ],
+      [
+       30118811,
+       30118811,
+       0
+      ],
+      [
+       30118811,
+       30118811,
+       1
+      ],
+      [
+       36521307,
+       36521307,
+       0
+      ],
+      [
+       36521307,
+       36521307,
+       1
+      ],
+      [
+       42141493,
+       42141493,
+       0
+      ],
+      [
+       46947713,
+       46947713,
+       0
+      ],
+      [
+       59859086,
+       59859086,
+       0
+      ],
+      [
+       61668670,
+       61668670,
+       0
+      ],
+      [
+       79015062,
+       79015062,
+       0
+      ]
+     ],
+     "available_actions": [],
+     "visible": {
+      "self_hand": 1,
+      "self_field": 2,
+      "opp_hand": 5,
+      "opp_field": 0,
+      "value": -2
+     }
+    },
+    "terminals": 42,
+    "nodes": 60
+   },
+   {
+    "seed": 13,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "best": {
+     "termination": "voluntary_stop",
+     "reason": "forced_pass",
+     "depth": 46,
+     "prefix_len": 109,
+     "prefix_sha256": "d72d79acbf6b818c9d64a51da9a68d4614b1c76cc2dccce2bc40071a1ba039fb",
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "resource_extension": true,
+      "board": true
+     },
+     "activation_count": 10,
+     "field_monsters": 3,
+     "field_codes": [
+      86605184,
+      30342076,
+      59859086
+     ],
+     "szone_codes": [],
+     "grave_codes": [
+      14558127,
+      16360142,
+      24842059,
+      30118811,
+      36521307,
+      42141493,
+      46947713,
+      52698008,
+      61668670,
+      87804365
+     ],
+     "removed_codes": [
+      27182739
+     ],
+     "overlay_codes": [],
+     "hand_count": 0,
+     "hand_codes": [],
+     "extra_codes": [],
+     "search_count": 2,
+     "extra_summon_count": 6,
+     "revive_count": 3,
+     "hand_summon_count": 4,
+     "szone_count": 0,
+     "draw_count": 0,
+     "normal_summon_available": 0,
+     "distinct_cards_accessed": 9,
+     "opponent_activation_count": 0,
+     "lp": 8000,
+     "activated": [
+      [
+       14558127,
+       0,
+       0
+      ],
+      [
+       16360142,
+       0,
+       0
+      ],
+      [
+       27182739,
+       0,
+       0
+      ],
+      [
+       30118811,
+       30118811,
+       0
+      ],
+      [
+       30118811,
+       30118811,
+       1
+      ],
+      [
+       36521307,
+       36521307,
+       0
+      ],
+      [
+       36521307,
+       36521307,
+       1
+      ],
+      [
+       42141493,
+       42141493,
+       0
+      ],
+      [
+       46947713,
+       46947713,
+       0
+      ],
+      [
+       59859086,
+       59859086,
+       0
+      ]
+     ],
+     "available_actions": [],
+     "visible": {
+      "self_hand": 0,
+      "self_field": 3,
+      "opp_hand": 5,
+      "opp_field": 0,
+      "value": -2
+     }
+    },
+    "terminals": 64,
+    "nodes": 60
+   }
+  ],
+  "variance_found": [
+   true
+  ],
+  "activation_counts": [
+   13,
+   15,
+   10
+  ]
+ },
+ "耀圣.ydk": {
+  "deck": "耀圣.ydk",
+  "hand": [
+   13597785,
+   14558127,
+   24092792,
+   25661743,
+   97268402
+  ],
+  "rows": [
+   {
+    "seed": 11,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "best": {
+     "termination": "voluntary_stop",
+     "reason": "forced_pass",
+     "depth": 25,
+     "prefix_len": 68,
+     "prefix_sha256": "a0d2d70fe6d89bfa31cf85e38fea17451be830ef98d00423482813f64264e697",
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "resource_extension": true,
+      "board": true
+     },
+     "activation_count": 8,
+     "field_monsters": 1,
+     "field_codes": [
+      13597785
+     ],
+     "szone_codes": [
+      24092792
+     ],
+     "grave_codes": [
+      12375297,
+      14558127,
+      25661743,
+      84815190,
+      97268402
+     ],
+     "removed_codes": [],
+     "overlay_codes": [],
+     "hand_count": 0,
+     "hand_codes": [],
+     "extra_codes": [],
+     "search_count": 1,
+     "extra_summon_count": 1,
+     "revive_count": 1,
+     "hand_summon_count": 2,
+     "szone_count": 1,
+     "draw_count": 0,
+     "normal_summon_available": 1,
+     "distinct_cards_accessed": 2,
+     "opponent_activation_count": 0,
+     "lp": 8000,
+     "activated": [
+      [
+       12375297,
+       12375297,
+       0
+      ],
+      [
+       12375297,
+       12375297,
+       1
+      ],
+      [
+       13597785,
+       13597785,
+       0
+      ],
+      [
+       14558127,
+       0,
+       0
+      ],
+      [
+       24092792,
+       0,
+       0
+      ],
+      [
+       25661743,
+       25661743,
+       0
+      ],
+      [
+       84815190,
+       84815190,
+       0
+      ],
+      [
+       84815190,
+       84815190,
+       1
+      ]
+     ],
+     "available_actions": [],
+     "visible": {
+      "self_hand": 0,
+      "self_field": 2,
+      "opp_hand": 5,
+      "opp_field": 0,
+      "value": -3
+     }
+    },
+    "terminals": 84,
+    "nodes": 60
+   },
+   {
+    "seed": 12,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "best": {
+     "termination": "voluntary_stop",
+     "reason": "forced_pass",
+     "depth": 25,
+     "prefix_len": 68,
+     "prefix_sha256": "99959800f84b46811ecdf7585a61b0ea478668761fd1268a0b1ef3dc8cdfaf39",
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "resource_extension": true,
+      "board": true
+     },
+     "activation_count": 8,
+     "field_monsters": 1,
+     "field_codes": [
+      13597785
+     ],
+     "szone_codes": [
+      24092792
+     ],
+     "grave_codes": [
+      12375297,
+      14558127,
+      25661743,
+      84815190,
+      97268402
+     ],
+     "removed_codes": [],
+     "overlay_codes": [],
+     "hand_count": 0,
+     "hand_codes": [],
+     "extra_codes": [],
+     "search_count": 1,
+     "extra_summon_count": 1,
+     "revive_count": 1,
+     "hand_summon_count": 2,
+     "szone_count": 1,
+     "draw_count": 0,
+     "normal_summon_available": 1,
+     "distinct_cards_accessed": 2,
+     "opponent_activation_count": 0,
+     "lp": 8000,
+     "activated": [
+      [
+       12375297,
+       12375297,
+       0
+      ],
+      [
+       12375297,
+       12375297,
+       1
+      ],
+      [
+       13597785,
+       13597785,
+       0
+      ],
+      [
+       14558127,
+       0,
+       0
+      ],
+      [
+       24092792,
+       0,
+       0
+      ],
+      [
+       25661743,
+       25661743,
+       0
+      ],
+      [
+       84815190,
+       84815190,
+       0
+      ],
+      [
+       84815190,
+       84815190,
+       1
+      ]
+     ],
+     "available_actions": [],
+     "visible": {
+      "self_hand": 0,
+      "self_field": 2,
+      "opp_hand": 5,
+      "opp_field": 0,
+      "value": -3
+     }
+    },
+    "terminals": 84,
+    "nodes": 60
+   },
+   {
+    "seed": 13,
+    "status": {
+     "primary": "found",
+     "found": true,
+     "criterion": "extension",
+     "confirmed_failure": false,
+     "budget_hit": true,
+     "blocked_states": 0,
+     "error_states": 0,
+     "budget": [
+      "nodes"
+     ]
+    },
+    "best": {
+     "termination": "voluntary_stop",
+     "reason": "forced_pass",
+     "depth": 20,
+     "prefix_len": 58,
+     "prefix_sha256": "f92727319087f0dd3f83bdcc181c33840c1f2eb6c759bf2545ebb9615252eba2",
+     "criteria": {
+      "touch": true,
+      "extension": true,
+      "resource_extension": true,
+      "board": true
+     },
+     "activation_count": 5,
+     "field_monsters": 1,
+     "field_codes": [
+      13597785
+     ],
+     "szone_codes": [
+      24092792
+     ],
+     "grave_codes": [
+      14558127,
+      25661743,
+      97268402,
+      98506199
+     ],
+     "removed_codes": [],
+     "overlay_codes": [],
+     "hand_count": 1,
+     "hand_codes": [
+      12375297
+     ],
+     "extra_codes": [],
+     "search_count": 1,
+     "extra_summon_count": 1,
+     "revive_count": 1,
+     "hand_summon_count": 2,
+     "szone_count": 1,
+     "draw_count": 0,
+     "normal_summon_available": 1,
+     "distinct_cards_accessed": 2,
+     "opponent_activation_count": 0,
+     "lp": 8000,
+     "activated": [
+      [
+       13597785,
+       13597785,
+       0
+      ],
+      [
+       14558127,
+       0,
+       0
+      ],
+      [
+       24092792,
+       0,
+       0
+      ],
+      [
+       24092792,
+       24092792,
+       0
+      ],
+      [
+       25661743,
+       25661743,
+       0
+      ]
+     ],
+     "available_actions": [],
+     "visible": {
+      "self_hand": 1,
+      "self_field": 2,
+      "opp_hand": 5,
+      "opp_field": 0,
+      "value": -2
+     }
+    },
+    "terminals": 82,
+    "nodes": 60
+   }
+  ],
+  "variance_found": [
+   true
+  ],
+  "activation_counts": [
+   8,
+   8,
+   5
+  ]
+ }
+}
