@@ -34,7 +34,9 @@ def select(prompt, choices, session, spec):
                 return c
         return choices[0] if choices else None
     if name == "SELECT_CARD":
-        if mode == "negate" and prompt.get("player") == 1 and pol.get("target_code"):
+        if (mode == "negate"
+                and prompt.get("player") != int(spec.get("self_player", 0))
+                and pol.get("target_code")):
             c = _find(choices, f"c{pol['target_code']}@")
             if c is not None:
                 return c

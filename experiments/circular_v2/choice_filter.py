@@ -45,7 +45,9 @@ def _action_blocked(label, blocks):
 def p0_legal_choices(prompt, spec):
     raw, err = prompt_choices(prompt)
     if err:
-        return None, {"blocked": err, "filler_filtered": 0, "shuffle_pruned": 0}
+        return None, {"blocked": err, "filler_filtered": 0, "shuffle_pruned": 0,
+                      "raw_choices": 0}
+    self_player = int(spec.get("self_player", 0))
     forbidden = spec.get("forbidden", set())
     action_blocks = spec.get("blocked_actions", ())
     allow_battle = bool(spec.get("allow_battle", False))
@@ -64,7 +66,7 @@ def p0_legal_choices(prompt, spec):
         if action_blocks and _action_blocked(label, action_blocks):
             action_pruned += 1
             continue
-        used_filler = any(r["player"] == 0 and r["code"] in forbidden
+        used_filler = any(r["player"] == self_player and r["code"] in forbidden
                           for r in c.get("cards", ()))
         if used_filler:
             filler_pruned += 1
@@ -124,7 +126,8 @@ def p0_legal_choices(prompt, spec):
     return legal, {"blocked": None, "filler_filtered": filler_pruned,
                    "shuffle_pruned": shuffle_pruned, "battle_pruned": battle_pruned,
                    "action_pruned": action_pruned,
-                   "symmetry_pruned": symmetry_pruned}
+                   "symmetry_pruned": symmetry_pruned,
+                   "raw_choices": len(raw), "legal_choices": len(legal)}
 
 
 def order_choices(legal):

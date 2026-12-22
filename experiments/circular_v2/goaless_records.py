@@ -1,6 +1,7 @@
 """Terminal and node bookkeeping for goal-less search."""
 import hashlib
 import json
+import time
 
 from .resource_model import realized_features, compact_features, p0_card_zones
 from .goaless_options import NODE_FEATURE_KEYS
@@ -16,27 +17,34 @@ def prefix_sha(prefix):
 
 
 class GoalessRecorder:
-    def __init__(self, meta, initial, collect_snapshots=True):
+    def __init__(self, meta, initial, collect_snapshots=True, collect_features=True,
+                 self_player=0):
         self.meta = meta
         self.initial = initial
         self.collect_snapshots = collect_snapshots
+        self.collect_features = collect_features
+        self.self_player = self_player
         self.terminals = {}
         self.node_info = {}
+        self.started = time.perf_counter()
 
     def features(self, snap, events):
-        f = realized_features(self.initial["snap"], snap, events, self.meta)
+        if not self.collect_features:
+            return None, None
+        f = realized_features(self.initial["snap"], snap, events, self.meta,
+                              self_player=self.self_player)
         return compact_features(f), f
 
     def node(self, snap, events, depth):
         feats, full = self.features(snap, events)
         node = {k: full[k] for k in NODE_FEATURE_KEYS}
-        node["p0_zones"] = p0_card_zones(snap)
+        node["p0_zones"] = p0_card_zones(snap, self.self_player)
         node["activated"] = tuple(full["activated"])
         node["depth"] = depth
         return feats, node
 
     def note_node(self, state_hash, snap, events, depth):
-        if state_hash in self.node_info:
+        if not self.collect_features or state_hash in self.node_info:
             return
         _, node = self.node(snap, events, depth)
         self.node_info[state_hash] = node
@@ -45,7 +53,7 @@ class GoalessRecorder:
                state_hash, prompt_name=None, choices=None, auto=False):
         if state_hash is None:
             return None
-        if snap is not None:
+        if snap is not None and self.collect_features:
             feats, node = self.node(snap, events, depth)
             if state_hash not in self.node_info:
                 self.node_info[state_hash] = node
@@ -67,6 +75,7 @@ class GoalessRecorder:
             "prompt": prompt_name, "auto": auto,
             "available_actions": [c["label"] for c in choices] if choices else [],
             "features": feats,
+            "time_sec": round(time.perf_counter() - self.started, 6),
         }
         if snap is not None and self.collect_snapshots:
             rec["snapshot"] = strip_raw(snap)
@@ -88,6 +97,8 @@ def new_stats(mode, max_nodes, timeout, max_depth, order):
     stats = {k: 0 for k in keys0}
     stats.update({"terminations": {}, "budget": set(), "unsupported_examples": [],
                   "blocked_example": None, "order": order, "mode": mode,
+                  "replay_sec": 0.0, "settle_sec": 0.0,
+                  "messages_seen": 0, "responses_seen": 0, "prompts_seen": 0,
                   "max_nodes": max_nodes, "timeout": timeout, "max_depth": max_depth})
     return stats
 

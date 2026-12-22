@@ -32,7 +32,7 @@ class Corpus:
                 raise ValueError(f"同版输入哈希拒绝: {path}")
         self.zip = zipfile.ZipFile(self.zip_path)
         self.db = sqlite3.connect(f"file:{self.root / 'script_model/_out/v2.sqlite3'}?mode=ro", uri=True)
-        self.cache, self.compiled = {}, {}
+        self.cache, self.compiled, self.lua_cache = {}, {}, {}
         for path in self.baseline["libs_sha256"]:
             self.document(path)
 
@@ -51,7 +51,9 @@ class Corpus:
     def load(self, path, mode="v2"):
         path = path.replace("\\", "/").removeprefix("./")
         if mode == "lua":
-            return self.zip.read(path)
+            if path not in self.lua_cache:
+                self.lua_cache[path] = self.zip.read(path)
+            return self.lua_cache[path]
         if path not in self.compiled:
             self.compiled[path] = script(self.document(path))
         return self.compiled[path]

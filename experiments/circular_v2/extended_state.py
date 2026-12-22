@@ -9,6 +9,17 @@ __all__ = ["HOOK_LUA", "SNAP2_DEF", "decode_snap2_logs", "parse_snap2"]
 
 
 def decode_snap2_logs(logs):
+    parts, count = {}, None
+    for entry in logs:
+        text = entry["message"] if isinstance(entry, dict) else entry
+        if text.startswith("SNAP_RAW "):
+            _, idx, total, chunk = text[9:].split(":", 3)
+            idx, total = int(idx), int(total)
+            parts[idx], count = chunk, total
+    if count is not None:
+        if len(parts) != count:
+            raise ValueError(f"incomplete snapshot frames: {len(parts)}/{count}")
+        return json.loads("".join(parts[i] for i in range(1, count + 1)))
     _, text = decode_logs(logs)
     return json.loads(text)
 

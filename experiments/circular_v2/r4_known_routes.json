@@ -1,0 +1,3828 @@
+{
+  "routes": [
+    {
+      "name": "primary",
+      "goal": "primary",
+      "opp_policy": "passive",
+      "status": "found",
+      "prefix": [
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c36521307:2:0:d584340912",
+          "pt": "SELECT_IDLECMD",
+          "ph": "da1dbc9a65fcec34"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c27182739@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a8542159a70eced5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c27182739:16:0:d0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b7bdb371b596921c"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c36521307",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "8231f9abf2f87b00"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c87804365@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a1b37f9f73e7ba21"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "fbb0301ad8b24fdd"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c85692042:64:0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "9a5cd2921ae9742d"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1",
+          "pt": "SELECT_CARD",
+          "ph": "0eb4bdb6622060c3"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "0d9a270eec1560b8"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "5effc538e5a836dc"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c85692042",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "c64fffaf452e95ab"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:132:0,c27182739@p0:132:0",
+          "pt": "SELECT_CARD",
+          "ph": "1ffe5858082701db"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c17946349@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "157a94a30073a09f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "fbb0301ad8b24fdd"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c85692042:4:0:d1371072675",
+          "pt": "SELECT_IDLECMD",
+          "ph": "4ef999d33547e9c2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c85692042@p0:4:0",
+          "pt": "SELECT_CARD",
+          "ph": "4a8297fa354dd4a8"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c17946349@p0:2:0",
+          "pt": "SELECT_CARD",
+          "ph": "bae42685e9ed19a6"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "f3b136109865bbf2"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c24842059:64:2",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b66ec7ea36e38b47"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c17946349@p0:4:0:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "e00a9f6f039bcbf5"
+        },
+        {
+          "kind": "b",
+          "value": "000405",
+          "label": "place:0/4/5",
+          "pt": "SELECT_PLACE",
+          "ph": "e603b835531be706"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "633c3bb3c1fee0a9"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "920709729b84ef08"
+        },
+        {
+          "kind": "i",
+          "value": 4,
+          "label": "sset:c87804365:2:4",
+          "pt": "SELECT_IDLECMD",
+          "ph": "131b6579aff8da2b"
+        },
+        {
+          "kind": "b",
+          "value": "000800",
+          "label": "place:0/8/0",
+          "pt": "SELECT_PLACE",
+          "ph": "f09184d485950a23"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "6b51bfea61e97e5f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "a9d5aaeb7285644e"
+        },
+        {
+          "kind": "i",
+          "value": 7,
+          "label": "to_ep",
+          "pt": "SELECT_IDLECMD",
+          "ph": "a4d968496dc019fb"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "7d7ebe477d9ce741"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "chain:0:c87804365:d0:8:0",
+          "pt": "SELECT_CHAIN",
+          "ph": "e89bc4c889181c20"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1404869841",
+          "pt": "SELECT_OPTION",
+          "ph": "07d286b92481e5dc"
+        },
+        {
+          "kind": "b",
+          "value": "0102",
+          "label": "unselect_pick:c36521307@p0:16:0:i2",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "a66432bd516aebdd"
+        },
+        {
+          "kind": "b",
+          "value": "0101",
+          "label": "unselect_pick:c27182739@p0:16:1:i1",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "a83245bf636df2f1"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c17946349@p0:16:3:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "31aa64a627fd4d91"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "b",
+          "value": "000402",
+          "label": "place:0/4/2",
+          "pt": "SELECT_PLACE",
+          "ph": "973014fa4879a289"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "f3b136109865bbf2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c88021907@p0:64:2",
+          "pt": "SELECT_CARD",
+          "ph": "c304d7483f5eeaa1"
+        },
+        {
+          "kind": "b",
+          "value": "03000102",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1,c17946349@p0:4:2",
+          "pt": "SELECT_CARD",
+          "ph": "4e236ed60ef247a8"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "b50355fec8edb1df"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        }
+      ],
+      "signature": "6ace97f28f5a4586641464ce3d0450548dd6a52b6e0bfdfcc154a82293a2673f",
+      "board": "[1, 2, 1, [8000, 8000], [32, 40], [[0, \"hand\", [[2971090, 10, false], [4035199, 10, false], [4179849, 10, false], [4392470, 10, false]]], [0, \"mzone\", [[24842059, 5, 1, false, []], [88021907, 0, 1, false, [36521307, 27182739, 17946349]]]], [0, \"szone\", []], [0, \"grave\", [[85692042, 5, false], [87804365, 5, false]]], [0, \"removed\", []], [0, \"extra\", [[59859086, 8, false], [61245672, 8, false]]], [1, \"hand\", []], [1, \"mzone\", []], [1, \"szone\", []], [1, \"grave\", []], [1, \"removed\", []], [1, \"extra\", []]], [[[7562372, 14], [10538007, 18], [11714098, 24], [12146024, 15], [14977074, 2], [15023985, 12], [16972957, 17], [17192817, 1], [2971090, 20], [4035199, 22], [4179849, 11], [4392470, 23], [7562372, 9], [10538007, 19], [11714098, 26], [12146024, 5], [14977074, 28], [15023985, 30], [16972957, 6], [17192817, 7], [2971090, 13], [4035199, 25], [4179849, 31], [4392470, 21], [7562372, 8], [10538007, 3], [11714098, 16], [12146024, 10], [14977074, 27], [15023985, 0], [16972957, 4], [17192817, 29]], [[2971090, 39], [4035199, 38], [4179849, 37], [4392470, 36], [7562372, 35], [10538007, 34], [11714098, 33], [12146024, 32], [14977074, 31], [15023985, 30], [16972957, 29], [17192817, 28], [2971090, 27], [4035199, 26], [4179849, 25], [4392470, 24], [7562372, 23], [10538007, 22], [11714098, 21], [12146024, 20], [14977074, 19], [15023985, 18], [16972957, 17], [17192817, 16], [2971090, 15], [4035199, 14], [4179849, 13], [4392470, 12], [7562372, 11], [10538007, 10], [11714098, 9], [12146024, 8], [14977074, 7], [15023985, 6], [16972957, 5], [17192817, 4], [2971090, 3], [4035199, 2], [4179849, 1], [4392470, 0]]], [0, 0], [[0, 0, 0, 2, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], [[\"135\", [[60, 1, 0, 1024, 1]]], [\"162\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"165\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"168\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"175\", [[1027, 266, 4, 4, 2]]]], [[\"0\", [[22, 2, 1], [86, 2, 1], [1130, 2058, 1]]]], [[\"175\", [[\"0\", 1, 2]]]], [[\"0\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]], [\"1\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]]], []]",
+      "activated": [
+        [
+          27182739,
+          0,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          1
+        ],
+        [
+          85692042,
+          85692042,
+          0
+        ],
+        [
+          85692042,
+          85692042,
+          3
+        ],
+        [
+          87804365,
+          0,
+          0
+        ]
+      ],
+      "prefix_len": 73,
+      "independent_id": "R1"
+    },
+    {
+      "name": "keep_normal_summon",
+      "goal": "keep_normal_summon",
+      "opp_policy": "passive",
+      "status": "found",
+      "prefix": [
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c36521307:2:0:d584340912",
+          "pt": "SELECT_IDLECMD",
+          "ph": "da1dbc9a65fcec34"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c27182739@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a8542159a70eced5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c27182739:16:0:d0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b7bdb371b596921c"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c36521307",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "8231f9abf2f87b00"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c87804365@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a1b37f9f73e7ba21"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "fbb0301ad8b24fdd"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c85692042:64:0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "9a5cd2921ae9742d"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1",
+          "pt": "SELECT_CARD",
+          "ph": "0eb4bdb6622060c3"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "0d9a270eec1560b8"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "5effc538e5a836dc"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c85692042",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "c64fffaf452e95ab"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:132:0,c27182739@p0:132:0",
+          "pt": "SELECT_CARD",
+          "ph": "1ffe5858082701db"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c17946349@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "157a94a30073a09f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "fbb0301ad8b24fdd"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c85692042:4:0:d1371072675",
+          "pt": "SELECT_IDLECMD",
+          "ph": "4ef999d33547e9c2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c85692042@p0:4:0",
+          "pt": "SELECT_CARD",
+          "ph": "4a8297fa354dd4a8"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c17946349@p0:2:0",
+          "pt": "SELECT_CARD",
+          "ph": "bae42685e9ed19a6"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "f3b136109865bbf2"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c24842059:64:2",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b66ec7ea36e38b47"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c17946349@p0:4:0:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "e00a9f6f039bcbf5"
+        },
+        {
+          "kind": "b",
+          "value": "000405",
+          "label": "place:0/4/5",
+          "pt": "SELECT_PLACE",
+          "ph": "e603b835531be706"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "633c3bb3c1fee0a9"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "920709729b84ef08"
+        },
+        {
+          "kind": "i",
+          "value": 4,
+          "label": "sset:c87804365:2:4",
+          "pt": "SELECT_IDLECMD",
+          "ph": "131b6579aff8da2b"
+        },
+        {
+          "kind": "b",
+          "value": "000800",
+          "label": "place:0/8/0",
+          "pt": "SELECT_PLACE",
+          "ph": "f09184d485950a23"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "6b51bfea61e97e5f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "a9d5aaeb7285644e"
+        },
+        {
+          "kind": "i",
+          "value": 7,
+          "label": "to_ep",
+          "pt": "SELECT_IDLECMD",
+          "ph": "a4d968496dc019fb"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "7d7ebe477d9ce741"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "chain:0:c87804365:d0:8:0",
+          "pt": "SELECT_CHAIN",
+          "ph": "e89bc4c889181c20"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1404869841",
+          "pt": "SELECT_OPTION",
+          "ph": "07d286b92481e5dc"
+        },
+        {
+          "kind": "b",
+          "value": "0102",
+          "label": "unselect_pick:c36521307@p0:16:0:i2",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "a66432bd516aebdd"
+        },
+        {
+          "kind": "b",
+          "value": "0101",
+          "label": "unselect_pick:c27182739@p0:16:1:i1",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "a83245bf636df2f1"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c17946349@p0:16:3:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "31aa64a627fd4d91"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "b",
+          "value": "000402",
+          "label": "place:0/4/2",
+          "pt": "SELECT_PLACE",
+          "ph": "973014fa4879a289"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "f3b136109865bbf2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c88021907@p0:64:2",
+          "pt": "SELECT_CARD",
+          "ph": "c304d7483f5eeaa1"
+        },
+        {
+          "kind": "b",
+          "value": "03000102",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1,c17946349@p0:4:2",
+          "pt": "SELECT_CARD",
+          "ph": "4e236ed60ef247a8"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "b50355fec8edb1df"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        }
+      ],
+      "signature": "6ace97f28f5a4586641464ce3d0450548dd6a52b6e0bfdfcc154a82293a2673f",
+      "board": "[1, 2, 1, [8000, 8000], [32, 40], [[0, \"hand\", [[2971090, 10, false], [4035199, 10, false], [4179849, 10, false], [4392470, 10, false]]], [0, \"mzone\", [[24842059, 5, 1, false, []], [88021907, 0, 1, false, [36521307, 27182739, 17946349]]]], [0, \"szone\", []], [0, \"grave\", [[85692042, 5, false], [87804365, 5, false]]], [0, \"removed\", []], [0, \"extra\", [[59859086, 8, false], [61245672, 8, false]]], [1, \"hand\", []], [1, \"mzone\", []], [1, \"szone\", []], [1, \"grave\", []], [1, \"removed\", []], [1, \"extra\", []]], [[[7562372, 14], [10538007, 18], [11714098, 24], [12146024, 15], [14977074, 2], [15023985, 12], [16972957, 17], [17192817, 1], [2971090, 20], [4035199, 22], [4179849, 11], [4392470, 23], [7562372, 9], [10538007, 19], [11714098, 26], [12146024, 5], [14977074, 28], [15023985, 30], [16972957, 6], [17192817, 7], [2971090, 13], [4035199, 25], [4179849, 31], [4392470, 21], [7562372, 8], [10538007, 3], [11714098, 16], [12146024, 10], [14977074, 27], [15023985, 0], [16972957, 4], [17192817, 29]], [[2971090, 39], [4035199, 38], [4179849, 37], [4392470, 36], [7562372, 35], [10538007, 34], [11714098, 33], [12146024, 32], [14977074, 31], [15023985, 30], [16972957, 29], [17192817, 28], [2971090, 27], [4035199, 26], [4179849, 25], [4392470, 24], [7562372, 23], [10538007, 22], [11714098, 21], [12146024, 20], [14977074, 19], [15023985, 18], [16972957, 17], [17192817, 16], [2971090, 15], [4035199, 14], [4179849, 13], [4392470, 12], [7562372, 11], [10538007, 10], [11714098, 9], [12146024, 8], [14977074, 7], [15023985, 6], [16972957, 5], [17192817, 4], [2971090, 3], [4035199, 2], [4179849, 1], [4392470, 0]]], [0, 0], [[0, 0, 0, 2, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], [[\"135\", [[60, 1, 0, 1024, 1]]], [\"162\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"165\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"168\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"175\", [[1027, 266, 4, 4, 2]]]], [[\"0\", [[22, 2, 1], [86, 2, 1], [1130, 2058, 1]]]], [[\"175\", [[\"0\", 1, 2]]]], [[\"0\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]], [\"1\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]]], []]",
+      "activated": [
+        [
+          27182739,
+          0,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          1
+        ],
+        [
+          85692042,
+          85692042,
+          0
+        ],
+        [
+          85692042,
+          85692042,
+          3
+        ],
+        [
+          87804365,
+          0,
+          0
+        ]
+      ],
+      "prefix_len": 73,
+      "independent_id": "R1"
+    },
+    {
+      "name": "heatsoul_draw",
+      "goal": "heatsoul_draw",
+      "opp_policy": "passive",
+      "status": "found",
+      "prefix": [
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c36521307:2:0:d584340912",
+          "pt": "SELECT_IDLECMD",
+          "ph": "da1dbc9a65fcec34"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c27182739@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a8542159a70eced5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c27182739:16:0:d0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b7bdb371b596921c"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c36521307",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "8231f9abf2f87b00"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c87804365@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a1b37f9f73e7ba21"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "fbb0301ad8b24fdd"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c85692042:64:0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "9a5cd2921ae9742d"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1",
+          "pt": "SELECT_CARD",
+          "ph": "0eb4bdb6622060c3"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "0d9a270eec1560b8"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "5effc538e5a836dc"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c85692042",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "c64fffaf452e95ab"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:132:0,c27182739@p0:132:0",
+          "pt": "SELECT_CARD",
+          "ph": "1ffe5858082701db"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c17946349@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "157a94a30073a09f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "fbb0301ad8b24fdd"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c85692042:4:0:d1371072675",
+          "pt": "SELECT_IDLECMD",
+          "ph": "4ef999d33547e9c2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c85692042@p0:4:0",
+          "pt": "SELECT_CARD",
+          "ph": "4a8297fa354dd4a8"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0101",
+          "label": "select:c27182739@p0:16:1",
+          "pt": "SELECT_CARD",
+          "ph": "bae42685e9ed19a6"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c24842059:64:2",
+          "pt": "SELECT_IDLECMD",
+          "ph": "f65417084445a981"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c27182739@p0:4:0:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "e76d587a679039ca"
+        },
+        {
+          "kind": "b",
+          "value": "000405",
+          "label": "place:0/4/5",
+          "pt": "SELECT_PLACE",
+          "ph": "e603b835531be706"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "633c3bb3c1fee0a9"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "920709729b84ef08"
+        },
+        {
+          "kind": "i",
+          "value": 4,
+          "label": "sset:c87804365:2:5",
+          "pt": "SELECT_IDLECMD",
+          "ph": "4bf1ba75b2450ed8"
+        },
+        {
+          "kind": "b",
+          "value": "000800",
+          "label": "place:0/8/0",
+          "pt": "SELECT_PLACE",
+          "ph": "f09184d485950a23"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "6b51bfea61e97e5f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "a9d5aaeb7285644e"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "summon:c17946349:2:0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "648d66f27b258f97"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c17946349",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "be5857192b29c380"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c27182739@p0:16:2",
+          "pt": "SELECT_CARD",
+          "ph": "8c358e8225aba24b"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c59859086:64:0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b5423e3144e0298c"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c17946349@p0:4:0:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "9ff481fcbdbb20f6"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c27182739@p0:4:1:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "27bf69612448e3ab"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "4f1496ca26b3ac40"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "633c3bb3c1fee0a9"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "920709729b84ef08"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c59859086:4:0:d957745376",
+          "pt": "SELECT_IDLECMD",
+          "ph": "9e6c97d6cf053016"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c27182739@p0:16:3",
+          "pt": "SELECT_CARD",
+          "ph": "7d7b728ac92062cf"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c61245672:64:0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "0e3ae59ab65c45d3"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c59859086@p0:4:0:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "502d9bdf5175d7eb"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c27182739@p0:4:1:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "db5d7a0c1f87a418"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c24842059@p0:4:5:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "2dd84ea8e3557887"
+        },
+        {
+          "kind": "b",
+          "value": "000405",
+          "label": "place:0/4/5",
+          "pt": "SELECT_PLACE",
+          "ph": "e603b835531be706"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "chain:0:c61245672:d979930752:4:5",
+          "pt": "SELECT_CHAIN",
+          "ph": "c3a0caf294b36ce5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "b287d78dad83b032"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "2eac7a0e7cdf88c1"
+        },
+        {
+          "kind": "i",
+          "value": 7,
+          "label": "to_ep",
+          "pt": "SELECT_IDLECMD",
+          "ph": "364536751500d3bc"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "7d7ebe477d9ce741"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "chain:0:c87804365:d0:8:0",
+          "pt": "SELECT_CHAIN",
+          "ph": "9807f01990d1e99d"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1404869841",
+          "pt": "SELECT_OPTION",
+          "ph": "07d286b92481e5dc"
+        },
+        {
+          "kind": "b",
+          "value": "0102",
+          "label": "unselect_pick:c36521307@p0:16:0:i2",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "d3822e9ca02d9215"
+        },
+        {
+          "kind": "b",
+          "value": "0101",
+          "label": "unselect_pick:c17946349@p0:16:2:i1",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "f0fe9b308a05bc13"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c27182739@p0:16:4:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "f168311bee8830d3"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "chain:0:c61245672:d979930752:4:5",
+          "pt": "SELECT_CHAIN",
+          "ph": "cfaf214947117550"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "b",
+          "value": "000402",
+          "label": "place:0/4/2",
+          "pt": "SELECT_PLACE",
+          "ph": "973014fa4879a289"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "f3b136109865bbf2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c88021907@p0:64:0",
+          "pt": "SELECT_CARD",
+          "ph": "3d6c79ea3028e117"
+        },
+        {
+          "kind": "b",
+          "value": "03000102",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1,c17946349@p0:4:2",
+          "pt": "SELECT_CARD",
+          "ph": "4e236ed60ef247a8"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "b50355fec8edb1df"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        }
+      ],
+      "signature": "ef148b4b86e550043705f69541f0af8d1ed6edddc2ac89dce6cc7f564dd48f75",
+      "board": "[1, 2, 1, [6000, 8000], [30, 40], [[0, \"hand\", [[2971090, 10, false], [4035199, 10, false], [4179849, 10, false], [4179849, 10, false], [4392470, 10, false], [15023985, 10, false]]], [0, \"mzone\", [[61245672, 5, 1, false, []], [88021907, 0, 1, false, [36521307, 27182739, 17946349]]]], [0, \"szone\", []], [0, \"grave\", [[24842059, 5, false], [59859086, 5, false], [85692042, 5, false], [87804365, 5, false]]], [0, \"removed\", []], [0, \"extra\", []], [1, \"hand\", []], [1, \"mzone\", []], [1, \"szone\", []], [1, \"grave\", []], [1, \"removed\", []], [1, \"extra\", []]], [[[7562372, 14], [10538007, 18], [11714098, 24], [12146024, 15], [14977074, 2], [15023985, 12], [16972957, 17], [17192817, 1], [2971090, 20], [4035199, 22], [4179849, 11], [4392470, 23], [7562372, 9], [10538007, 19], [11714098, 26], [12146024, 5], [14977074, 28], [16972957, 6], [17192817, 7], [2971090, 13], [4035199, 25], [4392470, 21], [7562372, 8], [10538007, 3], [11714098, 16], [12146024, 10], [14977074, 27], [15023985, 0], [16972957, 4], [17192817, 29]], [[2971090, 39], [4035199, 38], [4179849, 37], [4392470, 36], [7562372, 35], [10538007, 34], [11714098, 33], [12146024, 32], [14977074, 31], [15023985, 30], [16972957, 29], [17192817, 28], [2971090, 27], [4035199, 26], [4179849, 25], [4392470, 24], [7562372, 23], [10538007, 22], [11714098, 21], [12146024, 20], [14977074, 19], [15023985, 18], [16972957, 17], [17192817, 16], [2971090, 15], [4035199, 14], [4179849, 13], [4392470, 12], [7562372, 11], [10538007, 10], [11714098, 9], [12146024, 8], [14977074, 7], [15023985, 6], [16972957, 5], [17192817, 4], [2971090, 3], [4035199, 2], [4179849, 1], [4392470, 0]]], [0, 0], [[0, 0, 0, 2, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], [[\"135\", [[60, 1, 0, 1024, 1]]], [\"162\", [[7, 1, 0, 67108992, 1]]], [\"171\", [[2, 1, 0, 0, 1], [8, 1, 0, 0, 1]]], [\"193\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"196\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"199\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"206\", [[1027, 266, 4, 4, 2]]]], [[\"0\", [[22, 2, 1], [22, 2, 1], [86, 2, 1], [1130, 2058, 1]]]], [[\"206\", [[\"0\", 1, 2]]]], [[\"0\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]], [\"1\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]]], []]",
+      "activated": [
+        [
+          17946349,
+          17946349,
+          0
+        ],
+        [
+          27182739,
+          0,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          1
+        ],
+        [
+          59859086,
+          59859086,
+          0
+        ],
+        [
+          61245672,
+          61245672,
+          0
+        ],
+        [
+          85692042,
+          85692042,
+          0
+        ],
+        [
+          85692042,
+          85692042,
+          3
+        ],
+        [
+          87804365,
+          0,
+          0
+        ]
+      ],
+      "prefix_len": 114,
+      "independent_id": "R2"
+    },
+    {
+      "name": "ringribo",
+      "goal": "ringribo",
+      "opp_policy": "passive",
+      "status": "found",
+      "prefix": [
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c36521307:2:0:d584340912",
+          "pt": "SELECT_IDLECMD",
+          "ph": "da1dbc9a65fcec34"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c27182739@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a8542159a70eced5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c27182739:16:0:d0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b7bdb371b596921c"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c36521307",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "8231f9abf2f87b00"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c87804365@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a1b37f9f73e7ba21"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "fbb0301ad8b24fdd"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c85692042:64:0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "9a5cd2921ae9742d"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1",
+          "pt": "SELECT_CARD",
+          "ph": "0eb4bdb6622060c3"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "0d9a270eec1560b8"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "5effc538e5a836dc"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c85692042",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "c64fffaf452e95ab"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:132:0,c27182739@p0:132:0",
+          "pt": "SELECT_CARD",
+          "ph": "1ffe5858082701db"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c17946349@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "157a94a30073a09f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "fbb0301ad8b24fdd"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c85692042:4:0:d1371072675",
+          "pt": "SELECT_IDLECMD",
+          "ph": "4ef999d33547e9c2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c85692042@p0:4:0",
+          "pt": "SELECT_CARD",
+          "ph": "4a8297fa354dd4a8"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c17946349@p0:2:0",
+          "pt": "SELECT_CARD",
+          "ph": "bae42685e9ed19a6"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "f3b136109865bbf2"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c24842059:64:2",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b66ec7ea36e38b47"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c17946349@p0:4:0:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "e00a9f6f039bcbf5"
+        },
+        {
+          "kind": "b",
+          "value": "000405",
+          "label": "place:0/4/5",
+          "pt": "SELECT_PLACE",
+          "ph": "e603b835531be706"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "633c3bb3c1fee0a9"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "920709729b84ef08"
+        },
+        {
+          "kind": "i",
+          "value": 4,
+          "label": "sset:c87804365:2:4",
+          "pt": "SELECT_IDLECMD",
+          "ph": "131b6579aff8da2b"
+        },
+        {
+          "kind": "b",
+          "value": "000800",
+          "label": "place:0/8/0",
+          "pt": "SELECT_PLACE",
+          "ph": "f09184d485950a23"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "6b51bfea61e97e5f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "a9d5aaeb7285644e"
+        },
+        {
+          "kind": "i",
+          "value": 7,
+          "label": "to_ep",
+          "pt": "SELECT_IDLECMD",
+          "ph": "a4d968496dc019fb"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "7d7ebe477d9ce741"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "chain:0:c87804365:d0:8:0",
+          "pt": "SELECT_CHAIN",
+          "ph": "e89bc4c889181c20"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1404869841",
+          "pt": "SELECT_OPTION",
+          "ph": "07d286b92481e5dc"
+        },
+        {
+          "kind": "b",
+          "value": "0102",
+          "label": "unselect_pick:c36521307@p0:16:0:i2",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "a66432bd516aebdd"
+        },
+        {
+          "kind": "b",
+          "value": "0101",
+          "label": "unselect_pick:c27182739@p0:16:1:i1",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "a83245bf636df2f1"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c17946349@p0:16:3:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "31aa64a627fd4d91"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "b",
+          "value": "000402",
+          "label": "place:0/4/2",
+          "pt": "SELECT_PLACE",
+          "ph": "973014fa4879a289"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "f3b136109865bbf2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c88021907@p0:64:2",
+          "pt": "SELECT_CARD",
+          "ph": "c304d7483f5eeaa1"
+        },
+        {
+          "kind": "b",
+          "value": "03000102",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1,c17946349@p0:4:2",
+          "pt": "SELECT_CARD",
+          "ph": "4e236ed60ef247a8"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "b50355fec8edb1df"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        }
+      ],
+      "signature": "6ace97f28f5a4586641464ce3d0450548dd6a52b6e0bfdfcc154a82293a2673f",
+      "board": "[1, 2, 1, [8000, 8000], [32, 40], [[0, \"hand\", [[2971090, 10, false], [4035199, 10, false], [4179849, 10, false], [4392470, 10, false]]], [0, \"mzone\", [[24842059, 5, 1, false, []], [88021907, 0, 1, false, [36521307, 27182739, 17946349]]]], [0, \"szone\", []], [0, \"grave\", [[85692042, 5, false], [87804365, 5, false]]], [0, \"removed\", []], [0, \"extra\", [[59859086, 8, false], [61245672, 8, false]]], [1, \"hand\", []], [1, \"mzone\", []], [1, \"szone\", []], [1, \"grave\", []], [1, \"removed\", []], [1, \"extra\", []]], [[[7562372, 14], [10538007, 18], [11714098, 24], [12146024, 15], [14977074, 2], [15023985, 12], [16972957, 17], [17192817, 1], [2971090, 20], [4035199, 22], [4179849, 11], [4392470, 23], [7562372, 9], [10538007, 19], [11714098, 26], [12146024, 5], [14977074, 28], [15023985, 30], [16972957, 6], [17192817, 7], [2971090, 13], [4035199, 25], [4179849, 31], [4392470, 21], [7562372, 8], [10538007, 3], [11714098, 16], [12146024, 10], [14977074, 27], [15023985, 0], [16972957, 4], [17192817, 29]], [[2971090, 39], [4035199, 38], [4179849, 37], [4392470, 36], [7562372, 35], [10538007, 34], [11714098, 33], [12146024, 32], [14977074, 31], [15023985, 30], [16972957, 29], [17192817, 28], [2971090, 27], [4035199, 26], [4179849, 25], [4392470, 24], [7562372, 23], [10538007, 22], [11714098, 21], [12146024, 20], [14977074, 19], [15023985, 18], [16972957, 17], [17192817, 16], [2971090, 15], [4035199, 14], [4179849, 13], [4392470, 12], [7562372, 11], [10538007, 10], [11714098, 9], [12146024, 8], [14977074, 7], [15023985, 6], [16972957, 5], [17192817, 4], [2971090, 3], [4035199, 2], [4179849, 1], [4392470, 0]]], [0, 0], [[0, 0, 0, 2, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], [[\"135\", [[60, 1, 0, 1024, 1]]], [\"162\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"165\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"168\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"175\", [[1027, 266, 4, 4, 2]]]], [[\"0\", [[22, 2, 1], [86, 2, 1], [1130, 2058, 1]]]], [[\"175\", [[\"0\", 1, 2]]]], [[\"0\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]], [\"1\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]]], []]",
+      "activated": [
+        [
+          27182739,
+          0,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          1
+        ],
+        [
+          85692042,
+          85692042,
+          0
+        ],
+        [
+          85692042,
+          85692042,
+          3
+        ],
+        [
+          87804365,
+          0,
+          0
+        ]
+      ],
+      "prefix_len": 73,
+      "independent_id": "R1"
+    },
+    {
+      "name": "opp_send",
+      "goal": "opp_send",
+      "opp_policy": "send",
+      "status": "found",
+      "prefix": [
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c36521307:2:0:d584340912",
+          "pt": "SELECT_IDLECMD",
+          "ph": "da1dbc9a65fcec34"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c27182739@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a8542159a70eced5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c27182739:16:0:d0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b7bdb371b596921c"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c36521307",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "8231f9abf2f87b00"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c87804365@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a1b37f9f73e7ba21"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "fbb0301ad8b24fdd"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c85692042:64:0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "9a5cd2921ae9742d"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1",
+          "pt": "SELECT_CARD",
+          "ph": "0eb4bdb6622060c3"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "0d9a270eec1560b8"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "5effc538e5a836dc"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c85692042",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "c64fffaf452e95ab"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:132:0,c27182739@p0:132:0",
+          "pt": "SELECT_CARD",
+          "ph": "1ffe5858082701db"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c17946349@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "157a94a30073a09f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "fbb0301ad8b24fdd"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c85692042:4:0:d1371072675",
+          "pt": "SELECT_IDLECMD",
+          "ph": "4ef999d33547e9c2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c85692042@p0:4:0",
+          "pt": "SELECT_CARD",
+          "ph": "4a8297fa354dd4a8"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c17946349@p0:2:0",
+          "pt": "SELECT_CARD",
+          "ph": "bae42685e9ed19a6"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "f3b136109865bbf2"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "f875f2c536d23874"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c24842059:64:2",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b66ec7ea36e38b47"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c17946349@p0:4:0:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "e00a9f6f039bcbf5"
+        },
+        {
+          "kind": "b",
+          "value": "000405",
+          "label": "place:0/4/5",
+          "pt": "SELECT_PLACE",
+          "ph": "e603b835531be706"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "633c3bb3c1fee0a9"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "920709729b84ef08"
+        },
+        {
+          "kind": "i",
+          "value": 4,
+          "label": "sset:c87804365:2:4",
+          "pt": "SELECT_IDLECMD",
+          "ph": "131b6579aff8da2b"
+        },
+        {
+          "kind": "b",
+          "value": "000800",
+          "label": "place:0/8/0",
+          "pt": "SELECT_PLACE",
+          "ph": "f09184d485950a23"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "6b51bfea61e97e5f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "087c0155c1e419a1"
+        },
+        {
+          "kind": "i",
+          "value": 7,
+          "label": "to_ep",
+          "pt": "SELECT_IDLECMD",
+          "ph": "a4d968496dc019fb"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "139395c67dc12f9d"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "98ca19276bea1140"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "a354faafd5602fa2"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "chain:0:c87804365:d0:8:0",
+          "pt": "SELECT_CHAIN",
+          "ph": "e89bc4c889181c20"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1404869841",
+          "pt": "SELECT_OPTION",
+          "ph": "07d286b92481e5dc"
+        },
+        {
+          "kind": "b",
+          "value": "0102",
+          "label": "unselect_pick:c36521307@p0:16:0:i2",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "a66432bd516aebdd"
+        },
+        {
+          "kind": "b",
+          "value": "0101",
+          "label": "unselect_pick:c27182739@p0:16:1:i1",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "a83245bf636df2f1"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c17946349@p0:16:3:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "31aa64a627fd4d91"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "d418677fc6eccf03"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "b",
+          "value": "000402",
+          "label": "place:0/4/2",
+          "pt": "SELECT_PLACE",
+          "ph": "973014fa4879a289"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "f3b136109865bbf2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c88021907@p0:64:2",
+          "pt": "SELECT_CARD",
+          "ph": "c304d7483f5eeaa1"
+        },
+        {
+          "kind": "b",
+          "value": "03000102",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1,c17946349@p0:4:2",
+          "pt": "SELECT_CARD",
+          "ph": "4e236ed60ef247a8"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "b50355fec8edb1df"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c88021907",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "7d44d00ea766100d"
+        },
+        {
+          "kind": "b",
+          "value": "03000102",
+          "label": "select:c36521307@p0:132:0,c27182739@p0:132:0,c17946349@p0:132:0",
+          "pt": "SELECT_CARD",
+          "ph": "04664127e65a00cb"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1408350512",
+          "pt": "SELECT_OPTION",
+          "ph": "0d300291eb0203be"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1408350513",
+          "pt": "SELECT_OPTION",
+          "ph": "6daa20f635e0eed1"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1408350514",
+          "pt": "SELECT_OPTION",
+          "ph": "048f9904f6dabcec"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c4035199@p1:4:0",
+          "pt": "SELECT_CARD",
+          "ph": "5e933d10e169913b"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c5318639@p1:8:0",
+          "pt": "SELECT_CARD",
+          "ph": "1f26eeb2e7eb4a7e"
+        }
+      ],
+      "signature": "fee05699470c9d077352aea9f6b8aaebffc543738bbfe25f99ef4d33baf10118",
+      "board": "[1, 2, 1, [8000, 8000], [32, 40], [[0, \"hand\", [[2971090, 10, false], [4035199, 10, false], [4179849, 10, false], [4392470, 10, false]]], [0, \"mzone\", [[24842059, 5, 1, false, []], [88021907, 0, 1, false, []]]], [0, \"szone\", []], [0, \"grave\", [[17946349, 5, false], [27182739, 5, false], [36521307, 5, false], [85692042, 5, false], [87804365, 5, false]]], [0, \"removed\", []], [0, \"extra\", [[59859086, 8, false], [61245672, 8, false]]], [1, \"hand\", [[4035199, 10, false]]], [1, \"mzone\", []], [1, \"szone\", []], [1, \"grave\", [[4035199, 5, false], [4179849, 5, false], [5318639, 5, false]]], [1, \"removed\", []], [1, \"extra\", []]], [[[7562372, 14], [10538007, 18], [11714098, 24], [12146024, 15], [14977074, 2], [15023985, 12], [16972957, 17], [17192817, 1], [2971090, 20], [4035199, 22], [4179849, 11], [4392470, 23], [7562372, 9], [10538007, 19], [11714098, 26], [12146024, 5], [14977074, 28], [15023985, 30], [16972957, 6], [17192817, 7], [2971090, 13], [4035199, 25], [4179849, 31], [4392470, 21], [7562372, 8], [10538007, 3], [11714098, 16], [12146024, 10], [14977074, 27], [15023985, 0], [16972957, 4], [17192817, 29]], [[2971090, 39], [4035199, 38], [4179849, 37], [4392470, 36], [7562372, 35], [10538007, 34], [11714098, 33], [12146024, 32], [14977074, 31], [15023985, 30], [16972957, 29], [17192817, 28], [2971090, 27], [4035199, 26], [4179849, 25], [4392470, 24], [7562372, 23], [10538007, 22], [11714098, 21], [12146024, 20], [14977074, 19], [15023985, 18], [16972957, 17], [17192817, 16], [2971090, 15], [4035199, 14], [4179849, 13], [4392470, 12], [7562372, 11], [10538007, 10], [11714098, 9], [12146024, 8], [14977074, 7], [15023985, 6], [16972957, 5], [17192817, 4], [2971090, 3], [4035199, 2], [4179849, 1], [4392470, 0]]], [0, 0], [[0, 0, 0, 2, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], [[\"140\", [[60, 1, 0, 1024, 1]]], [\"172\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"175\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"178\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"185\", [[1027, 266, 4, 4, 2]]]], [[\"0\", [[22, 2, 1], [86, 2, 1], [1130, 2058, 1]]]], [[\"185\", [[\"0\", 1, 2]]]], [[\"0\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]], [\"1\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]]], []]",
+      "activated": [
+        [
+          27182739,
+          0,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          1
+        ],
+        [
+          85692042,
+          85692042,
+          0
+        ],
+        [
+          85692042,
+          85692042,
+          3
+        ],
+        [
+          87804365,
+          0,
+          0
+        ],
+        [
+          88021907,
+          88021907,
+          4
+        ]
+      ],
+      "prefix_len": 84,
+      "independent_id": "R3"
+    },
+    {
+      "name": "opp_negate",
+      "goal": "opp_negate",
+      "opp_policy": "negate",
+      "status": "found",
+      "prefix": [
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c36521307:2:0:d584340912",
+          "pt": "SELECT_IDLECMD",
+          "ph": "da1dbc9a65fcec34"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c27182739@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a8542159a70eced5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "1962c1be486f51b9"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "ead8204b433f36e0"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c27182739:16:0:d0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b7bdb371b596921c"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "1962c1be486f51b9"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c36521307",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "8231f9abf2f87b00"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c87804365@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "a1b37f9f73e7ba21"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "fbb0301ad8b24fdd"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c85692042:64:0",
+          "pt": "SELECT_IDLECMD",
+          "ph": "9a5cd2921ae9742d"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1",
+          "pt": "SELECT_CARD",
+          "ph": "0eb4bdb6622060c3"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "0d9a270eec1560b8"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "5effc538e5a836dc"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c85692042",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "c64fffaf452e95ab"
+        },
+        {
+          "kind": "b",
+          "value": "020001",
+          "label": "select:c36521307@p0:132:0,c27182739@p0:132:0",
+          "pt": "SELECT_CARD",
+          "ph": "1ffe5858082701db"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "1962c1be486f51b9"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c17946349@p0:1:0",
+          "pt": "SELECT_CARD",
+          "ph": "157a94a30073a09f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5f7ba76a5e6975fd"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "ba53044b1ea3f590"
+        },
+        {
+          "kind": "i",
+          "value": 5,
+          "label": "activate:c85692042:4:0:d1371072675",
+          "pt": "SELECT_IDLECMD",
+          "ph": "4ef999d33547e9c2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c85692042@p0:4:0",
+          "pt": "SELECT_CARD",
+          "ph": "4a8297fa354dd4a8"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "1962c1be486f51b9"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c17946349@p0:2:0",
+          "pt": "SELECT_CARD",
+          "ph": "bae42685e9ed19a6"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "f3b136109865bbf2"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "111cb97210a0e98e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "ead8204b433f36e0"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "spsummon:c24842059:64:2",
+          "pt": "SELECT_IDLECMD",
+          "ph": "b66ec7ea36e38b47"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c17946349@p0:4:0:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "e00a9f6f039bcbf5"
+        },
+        {
+          "kind": "b",
+          "value": "000405",
+          "label": "place:0/4/5",
+          "pt": "SELECT_PLACE",
+          "ph": "e603b835531be706"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "633c3bb3c1fee0a9"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "42de312289718961"
+        },
+        {
+          "kind": "i",
+          "value": 4,
+          "label": "sset:c87804365:2:4",
+          "pt": "SELECT_IDLECMD",
+          "ph": "131b6579aff8da2b"
+        },
+        {
+          "kind": "b",
+          "value": "000800",
+          "label": "place:0/8/0",
+          "pt": "SELECT_PLACE",
+          "ph": "f09184d485950a23"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "6b51bfea61e97e5f"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "5d2f2f27cb341a9e"
+        },
+        {
+          "kind": "i",
+          "value": 7,
+          "label": "to_ep",
+          "pt": "SELECT_IDLECMD",
+          "ph": "a4d968496dc019fb"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "92afebc18b3eb55c"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "693eb8e728ba045b"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "cc056273e2d54ff2"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "chain:0:c87804365:d0:8:0",
+          "pt": "SELECT_CHAIN",
+          "ph": "e89bc4c889181c20"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1404869841",
+          "pt": "SELECT_OPTION",
+          "ph": "07d286b92481e5dc"
+        },
+        {
+          "kind": "b",
+          "value": "0102",
+          "label": "unselect_pick:c36521307@p0:16:0:i2",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "a66432bd516aebdd"
+        },
+        {
+          "kind": "b",
+          "value": "0101",
+          "label": "unselect_pick:c27182739@p0:16:1:i1",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "a83245bf636df2f1"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "unselect_pick:c17946349@p0:16:3:i0",
+          "pt": "SELECT_UNSELECT_CARD",
+          "ph": "31aa64a627fd4d91"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "6b249bbe3232c150"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "33b090b0291deb4a"
+        },
+        {
+          "kind": "b",
+          "value": "000401",
+          "label": "place:0/4/1",
+          "pt": "SELECT_PLACE",
+          "ph": "5769a34f00580769"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "6038e9dba776d0b5"
+        },
+        {
+          "kind": "b",
+          "value": "000402",
+          "label": "place:0/4/2",
+          "pt": "SELECT_PLACE",
+          "ph": "973014fa4879a289"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "f3b136109865bbf2"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c88021907@p0:64:2",
+          "pt": "SELECT_CARD",
+          "ph": "c304d7483f5eeaa1"
+        },
+        {
+          "kind": "b",
+          "value": "03000102",
+          "label": "select:c36521307@p0:4:0,c27182739@p0:4:1,c17946349@p0:4:2",
+          "pt": "SELECT_CARD",
+          "ph": "4e236ed60ef247a8"
+        },
+        {
+          "kind": "b",
+          "value": "000400",
+          "label": "place:0/4/0",
+          "pt": "SELECT_PLACE",
+          "ph": "54446c182d54bf19"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "position:1",
+          "pt": "SELECT_POSITION",
+          "ph": "b50355fec8edb1df"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "i",
+          "value": 1,
+          "label": "yes:c88021907",
+          "pt": "SELECT_EFFECTYN",
+          "ph": "7d44d00ea766100d"
+        },
+        {
+          "kind": "b",
+          "value": "03000102",
+          "label": "select:c36521307@p0:132:0,c27182739@p0:132:0,c17946349@p0:132:0",
+          "pt": "SELECT_CARD",
+          "ph": "04664127e65a00cb"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1408350512",
+          "pt": "SELECT_OPTION",
+          "ph": "0d300291eb0203be"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1408350513",
+          "pt": "SELECT_OPTION",
+          "ph": "6daa20f635e0eed1"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "option:1408350514",
+          "pt": "SELECT_OPTION",
+          "ph": "048f9904f6dabcec"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "chain:0:c24508238:d392131808:2:0",
+          "pt": "SELECT_CHAIN",
+          "ph": "1962c1be486f51b9"
+        },
+        {
+          "kind": "b",
+          "value": "0103",
+          "label": "select:c87804365@p0:16:1",
+          "pt": "SELECT_CARD",
+          "ph": "8c9132ad992d292c"
+        },
+        {
+          "kind": "i",
+          "value": 0,
+          "label": "chain:0:c88021907:d287141585:4:0",
+          "pt": "SELECT_CHAIN",
+          "ph": "1897bb65be30abe6"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "e9c573f74da656c5"
+        },
+        {
+          "kind": "i",
+          "value": -1,
+          "label": "no_chain",
+          "pt": "SELECT_CHAIN",
+          "ph": "9c295866e61a4c7e"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c4035199@p1:4:0",
+          "pt": "SELECT_CARD",
+          "ph": "5e933d10e169913b"
+        },
+        {
+          "kind": "b",
+          "value": "0100",
+          "label": "select:c5318639@p1:8:0",
+          "pt": "SELECT_CARD",
+          "ph": "1f26eeb2e7eb4a7e"
+        }
+      ],
+      "signature": "2cd65fea506952ef88bf44e20cd1286545f2210c2f21391c1c43e54ae40c422d",
+      "board": "[1, 2, 1, [8000, 8000], [32, 40], [[0, \"hand\", [[2971090, 10, false], [4035199, 10, false], [4179849, 10, false], [4392470, 10, false]]], [0, \"mzone\", [[24842059, 5, 1, false, []], [88021907, 0, 1, false, []]]], [0, \"szone\", []], [0, \"grave\", [[17946349, 5, false], [27182739, 5, false], [36521307, 5, false], [85692042, 5, false], [87804365, 5, false]]], [0, \"removed\", []], [0, \"extra\", [[59859086, 8, false], [61245672, 8, false]]], [1, \"hand\", []], [1, \"mzone\", []], [1, \"szone\", []], [1, \"grave\", [[4035199, 5, false], [4179849, 5, false], [5318639, 5, false], [24508238, 5, false]]], [1, \"removed\", []], [1, \"extra\", []]], [[[7562372, 14], [10538007, 18], [11714098, 24], [12146024, 15], [14977074, 2], [15023985, 12], [16972957, 17], [17192817, 1], [2971090, 20], [4035199, 22], [4179849, 11], [4392470, 23], [7562372, 9], [10538007, 19], [11714098, 26], [12146024, 5], [14977074, 28], [15023985, 30], [16972957, 6], [17192817, 7], [2971090, 13], [4035199, 25], [4179849, 31], [4392470, 21], [7562372, 8], [10538007, 3], [11714098, 16], [12146024, 10], [14977074, 27], [15023985, 0], [16972957, 4], [17192817, 29]], [[2971090, 39], [4035199, 38], [4179849, 37], [4392470, 36], [7562372, 35], [10538007, 34], [11714098, 33], [12146024, 32], [14977074, 31], [15023985, 30], [16972957, 29], [17192817, 28], [2971090, 27], [4035199, 26], [4179849, 25], [4392470, 24], [7562372, 23], [10538007, 22], [11714098, 21], [12146024, 20], [14977074, 19], [15023985, 18], [16972957, 17], [17192817, 16], [2971090, 15], [4035199, 14], [4179849, 13], [4392470, 12], [7562372, 11], [10538007, 10], [11714098, 9], [12146024, 8], [14977074, 7], [15023985, 6], [16972957, 5], [17192817, 4], [2971090, 3], [4035199, 2], [4179849, 1], [4392470, 0]]], [0, 0], [[0, 0, 0, 2, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], [[\"145\", [[60, 1, 0, 1024, 1]]], [\"187\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"190\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"193\", [[2, 1, 0, 0, 2], [8, 1, 0, 0, 2]]], [\"200\", [[1027, 266, 4, 4, 2]]]], [[\"0\", [[22, 2, 1], [86, 2, 1], [1130, 2058, 1]]]], [[\"200\", [[\"0\", 2, 2]]]], [[\"0\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]], [\"1\", [[\"cannot_activate\", false], [\"cannot_ss\", false], [\"cannot_summon\", false]]]], []]",
+      "activated": [
+        [
+          27182739,
+          0,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          0
+        ],
+        [
+          36521307,
+          36521307,
+          1
+        ],
+        [
+          85692042,
+          85692042,
+          0
+        ],
+        [
+          85692042,
+          85692042,
+          3
+        ],
+        [
+          87804365,
+          0,
+          0
+        ],
+        [
+          88021907,
+          17946349,
+          1
+        ],
+        [
+          88021907,
+          88021907,
+          4
+        ]
+      ],
+      "prefix_len": 87,
+      "independent_id": "R4"
+    }
+  ],
+  "independent_signatures": 4,
+  "note": "Generated post-hoc with goal-specific solver; not used by search."
+}

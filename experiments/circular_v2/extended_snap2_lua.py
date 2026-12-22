@@ -145,10 +145,10 @@ function SM.snap2()
   table.insert(arr,SM.blocked or {})
   local s=js(arr)
   SM.serial2=SM.serial2+1
-  local count=math.ceil(#s/96)
+  local count=math.ceil(#s/220)
   for i=1,count do
-    local part=s:sub((i-1)*96+1,i*96):gsub('.',function(c) return string.format('%02x',string.byte(c)) end)
-    Debug.Message('SNAP_FRAME '..SM.serial2..':'..i..':'..count..':'..part)
+    local part=s:sub((i-1)*220+1,i*220)
+    Debug.Message('SNAP_RAW '..SM.serial2..':'..i..':'..count..':'..part)
   end
 end
 '''

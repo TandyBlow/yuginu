@@ -65,10 +65,10 @@ def card_locations(snap):
     return loc
 
 
-def nonfiller_positions(snap):
+def nonfiller_positions(snap, self_player=0):
     """Stable per-code zone multiset; engine field ids change on zone moves."""
     out = {}
-    z = snap["zones"]["0"]
+    z = snap["zones"][str(self_player)]
     for name in ZONE_ORDER:
         for c in z[name]:
             if c["code"] not in FILLERS:
@@ -78,7 +78,7 @@ def nonfiller_positions(snap):
                 for o in c["overlays"]:
                     if o["code"] not in FILLERS:
                         out.setdefault(o["code"], []).append("overlay")
-    for c in snap["deck_order"][0]:
+    for c in snap["deck_order"][self_player]:
         if c["code"] not in FILLERS:
             out.setdefault(c["code"], []).append("deck")
     return {code: tuple(sorted(zones)) for code, zones in out.items()}

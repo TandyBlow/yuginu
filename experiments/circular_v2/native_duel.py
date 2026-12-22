@@ -1,5 +1,6 @@
 """Drive the local ocgcore DLL with Lua or V2 scripts."""
 import ctypes as C
+import hashlib
 import json
 from pathlib import Path
 
@@ -24,14 +25,22 @@ def find_root():
 
 
 class DuelSession:
-    def __init__(self, spec, mode="v2", corpus=None, root=None, extended=False):
+    def __init__(self, spec, mode="v2", corpus=None, root=None, extended=False,
+                 script_source=None, strict_scripts=False,
+                 allow_missing_scripts=True, store_history=True):
         self.spec, self.mode = spec, mode
+        self.script_source = script_source or (mode if mode in ("lua", "v2") else "v2")
+        if self.script_source not in ("lua", "v2"):
+            raise ValueError(f"unknown script source: {self.script_source}")
+        self.strict_scripts = strict_scripts
         self.extended = extended
         self.root = Path(root) if root else find_root()
         self.corpus = corpus or Corpus(root=self.root)
         self.owns_corpus = corpus is None
         self.fallback_scripts = set()
         self.loaded_scripts = []
+        self.script_records = []
+        self._msgbuf = C.create_string_buffer(131072)
         setup = setup_lua(spec)
         if extended:
             block = block_hook_lua(spec).encode()
@@ -45,6 +54,9 @@ class DuelSession:
         self.events = []
         self.messages = []
         self.raw_batches = []
+        self.message_count = 0
+        self.raw_batch_count = 0
+        self.store_history = store_history
         self.chain_active = []
         self.prompt_count = 0
         self._snap2_cache = None
@@ -53,17 +65,39 @@ class DuelSession:
         def loader(path):
             path = path.replace("\\", "/").removeprefix("./")
             if path in self.extras:
-                return self.extras[path]
+                data = self.extras[path]
+                self.script_records.append(
+                    {"path": path, "source": "inline", "bytes": len(data),
+                     "sha256": hashlib.sha256(data).hexdigest()})
+                return data
             self.loaded_scripts.append(path)
-            if self._mode == "lua":
-                return self.corpus.load(path, "lua")
-            try:
-                return self.corpus.load(path, "v2")
-            except (ValueError, KeyError):
-                if path in NINE_PATHS:
-                    raise
-                self.fallback_scripts.add(path)
-                return self.corpus.zip.read(path)
+            if self.script_source == "lua":
+                try:
+                    data = self.corpus.load(path, "lua")
+                    source = "lua"
+                except (ValueError, KeyError):
+                    if not allow_missing_scripts:
+                        raise
+                    data, source = b"", "lua_missing"
+            else:
+                try:
+                    data = self.corpus.load(path, "v2")
+                    source = "v2"
+                except (ValueError, KeyError):
+                    if path in NINE_PATHS or strict_scripts:
+                        raise
+                    self.fallback_scripts.add(path)
+                    try:
+                        data = self.corpus.load(path, "lua")
+                        source = "v2_fallback_lua"
+                    except (ValueError, KeyError):
+                        if not allow_missing_scripts:
+                            raise
+                        data, source = b"", "lua_missing"
+            self.script_records.append(
+                {"path": path, "source": source, "bytes": len(data),
+                 "sha256": hashlib.sha256(data).hexdigest()})
+            return data
 
         self.core = Core(self.corpus.dll, self.corpus.cdb, loader)
         self.core.create(spec["seed"])
@@ -72,7 +106,7 @@ class DuelSession:
 
     def _process(self):
         res = self.core.dll.process(self.core.duel)
-        buf = C.create_string_buffer(131072)
+        buf = self._msgbuf
         size = self.core.dll.get_message(self.core.duel, buf)
         raw = bytes(buf[:size])
         msgs = decode(raw) if raw else []
@@ -83,9 +117,13 @@ class DuelSession:
         for _ in range(2000):
             res, msgs, raw = self._process()
             if raw:
-                self.raw_batches.append(raw.hex())
+                self.raw_batch_count += 1
+                if self.store_history:
+                    self.raw_batches.append(raw.hex())
             all_msgs.extend(msgs)
-            self.messages.extend(msgs)
+            self.message_count += len(msgs)
+            if self.store_history:
+                self.messages.extend(msgs)
             if msgs:
                 evs = parse_events(msgs)
                 self.events.extend(evs)

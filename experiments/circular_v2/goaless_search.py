@@ -22,7 +22,9 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
                     max_depth=200, order="default", root=None, corpus=None,
                     collect_snapshots=True, measure_memory=True, dedup_states=None,
                     symmetry_prune=None, start_prefix=None, initial_snap=None,
-                    order_fn=None, state_hook=None):
+                    order_fn=None, state_hook=None, script_source=None,
+                    strict_scripts=False, collect_features=True,
+                    allow_missing_scripts=True, store_history=True):
     root = root or find_root()
     owns_corpus = corpus is None
     corpus = corpus or Corpus(root=root)
@@ -36,7 +38,8 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
         tracemalloc.start()
     stats = new_stats(mode, max_nodes, timeout, max_depth, order)
     initial = {"snap": initial_snap}
-    rec = GoalessRecorder(meta, initial, collect_snapshots)
+    rec = GoalessRecorder(meta, initial, collect_snapshots, collect_features,
+                          int(spec.get("self_player", 0)))
     edges, visited, frontier, all_hashes = {}, {}, [], set()
     hook_depth = [0]
 
@@ -78,8 +81,20 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
         res = drive_prefix2(work_spec, mode, prefix, corpus=corpus, root=root,
                             live=live, pending_choice=pending, keep_live=True,
                             order_fn=order_fn, stop_hook=_stop_hook,
-                            state_hook=state_hook)
+                            state_hook=state_hook, script_source=script_source,
+                            strict_scripts=strict_scripts,
+                            allow_missing_scripts=allow_missing_scripts,
+                            store_history=store_history)
         stats["nodes_explored"] += 1
+        stats["replay_sec"] = round(stats.get("replay_sec", 0.0) + res.get("replay_sec", 0.0), 6)
+        stats["settle_sec"] = round(stats.get("settle_sec", 0.0) + res.get("settle_sec", 0.0), 6)
+        for key, src in (("messages_seen", "delta_messages"),
+                         ("responses_seen", "delta_responses"),
+                         ("prompts_seen", "delta_prompts")):
+            stats[key] = stats.get(key, 0) + res.get(src, 0)
+        if res.get("fallback_scripts"):
+            stats["script_fallbacks"] = sorted(
+                set(stats.get("script_fallbacks", ())) | set(res["fallback_scripts"]))
         stats["max_depth_reached"] = max(stats["max_depth_reached"], depth)
         if initial["snap"] is None and res.get("snapshot") is not None and depth == 0:
             initial["snap"] = res["snapshot"]

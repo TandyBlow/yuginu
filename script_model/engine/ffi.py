@@ -7,6 +7,7 @@ import sqlite3
 
 
 U32, I32, U8, PTR = C.c_uint32, C.c_int32, C.c_uint8, C.c_void_p
+_CARD_CACHE = {}
 
 
 class CardData(C.Structure):
@@ -25,8 +26,10 @@ class Core:
     def __init__(self, dll, cdb, loader):
         self.dll = C.CDLL(str(dll))
         self.loader, self.buffers, self.logs, self.errors = loader, [], [], []
+        self.cdb = str(cdb)
         self.cards = sqlite3.connect(f"file:{cdb}?mode=ro", uri=True)
         self.duel = None
+        self._logbuf = C.create_string_buffer(65536)
         self._bind()
         self.callbacks = (SCRIPT(self._script), CARD(self._card), MESSAGE(self._message))
         for name, cb in zip(("set_script_reader", "set_card_reader", "set_message_handler"), self.callbacks):
@@ -62,7 +65,13 @@ class Core:
 
     def _card(self, code, pointer):
         try:
-            row = self.cards.execute("select alias,setcode,type,atk,def,level,race,attribute from datas where id=?", (code,)).fetchone()
+            key = (str(self.cdb), code)
+            row = _CARD_CACHE.get(key, False)
+            if row is False:
+                row = self.cards.execute(
+                    "select alias,setcode,type,atk,def,level,race,attribute from datas where id=?",
+                    (code,)).fetchone()
+                _CARD_CACHE[key] = row
             if row is None:
                 raise ValueError(f"missing card {code}")
             alias, setcode, typ, atk, defense, level, race, attribute = row
@@ -81,7 +90,7 @@ class Core:
             return 0
 
     def _message(self, duel, kind):
-        buf = C.create_string_buffer(65536)
+        buf = self._logbuf
         self.dll.get_log_message(duel, buf)
         self.logs.append({"type": kind, "message": buf.value.decode("utf-8", "replace")})
         return 0

@@ -4,7 +4,8 @@ from .resource_meta import (REASON_COST, REASON_EFFECT, REASON_MATERIAL,
                             REASON_LINK, REASON_SYNCHRO)
 
 
-def event_flows(events):
+def event_flows(events, self_player=0):
+    opp = 1 - self_player
     out = {
         "draw": [0, 0], "pay_lp": [0, 0], "activations": [],
         "activations_by_key": {}, "opponent_activations": 0,
@@ -22,15 +23,17 @@ def event_flows(events):
         if k == "new_turn":
             turn += 1
         elif k == "draw":
-            out["draw"][e["player"]] += e.get("count", 0)
+            idx = 0 if e["player"] == self_player else 1
+            out["draw"][idx] += e.get("count", 0)
         elif k == "pay_lp":
-            out["pay_lp"][e["player"]] += e.get("amount", 0)
+            idx = 0 if e["player"] == self_player else 1
+            out["pay_lp"][idx] += e.get("amount", 0)
         elif k == "chain_activate":
             key = (e["controller"], e["code"], e["desc_code"], e["desc_index"])
             out["activations"].append({"turn": turn, "key": key,
                                        "location": e["location"], "sequence": e["sequence"]})
             out["activations_by_key"][key] = out["activations_by_key"].get(key, 0) + 1
-            if e["controller"] == 1:
+            if e["controller"] == opp:
                 out["opponent_activations"] += 1
         elif k in ("chain_negated", "chain_disabled"):
             out["negated"] += 1
@@ -71,7 +74,7 @@ def event_flows(events):
                     out["effect_moves"] += 1
             if tl == 32 and fl in (4, 8, 16, 2):
                 out["banish"] += 1
-            if fp == 1 and fl in (2, 4, 8) and tl in (16, 32):
+            if fp == opp and fl in (2, 4, 8) and tl in (16, 32):
                 out["opponent_losses"] += 1
                 if fl == 2:
                     out["opponent_hand_losses"] += 1

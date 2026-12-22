@@ -11,31 +11,32 @@ __all__ = ["CardMeta", "card_locations", "nonfiller_positions",
            "event_flows", "realized_features", "DIRECTIONS", "INFO_KEYS",
            "p0_card_zones", "compact_features"]
 
-def realized_features(initial, snap, events, meta):
+def realized_features(initial, snap, events, meta, self_player=0):
+    opp_player = 1 - self_player
     loc = card_locations(snap)
     init = card_locations(initial)
-    p0 = {fid: v for fid, v in loc.items() if v["player"] == 0}
+    p0 = {fid: v for fid, v in loc.items() if v["player"] == self_player}
     by_zone = {z: [] for z in ("hand", "mzone", "szone", "grave", "removed", "extra", "overlay", "deck")}
     for v in p0.values():
         by_zone[v["zone"]].append(v)
-    field = snap["zones"]["0"]["mzone"]
-    szone = snap["zones"]["0"]["szone"]
+    field = snap["zones"][str(self_player)]["mzone"]
+    szone = snap["zones"][str(self_player)]["szone"]
     field_codes = tuple(c["code"] for c in field)
     field_links = sum(1 for c in field if meta.get(c["code"])["type"] & TYPE_LINK)
     field_xyz = sum(1 for c in field if meta.get(c["code"])["type"] & TYPE_XYZ)
     overlay_codes = tuple(o["code"] for c in field for o in c["overlays"])
-    opp = snap["zones"]["1"]
-    init_opp = initial["zones"]["1"]
-    flows = event_flows(events)
+    opp = snap["zones"][str(opp_player)]
+    init_opp = initial["zones"][str(opp_player)]
+    flows = event_flows(events, self_player=self_player)
     activations = sorted({(k[1], k[2], k[3]) for k in flows["activations_by_key"]
-                          if k[0] == 0})
-    init_pos = nonfiller_positions(initial)
-    now_pos = nonfiller_positions(snap)
+                          if k[0] == self_player})
+    init_pos = nonfiller_positions(initial, self_player)
+    now_pos = nonfiller_positions(snap, self_player)
     accessed = {code for code, zones in init_pos.items()
                 if set(zones) <= {"deck", "extra"} and now_pos.get(code) != zones}
     moved = {code for code, zones in init_pos.items()
              if now_pos.get(code) != zones}
-    hand = snap["zones"]["0"]["hand"]
+    hand = snap["zones"][str(self_player)]["hand"]
     current_turn = snap["turn_count"]
     dyn = snap["dyn_effects"]
     on_field_fids = {str(fid) for fid, v in p0.items() if v["zone"] in ("mzone", "szone")}
@@ -43,7 +44,7 @@ def realized_features(initial, snap, events, meta):
                   if fid in on_field_fids and any(r[4] == current_turn for r in rows))
     return {
         "turn": snap["turn_count"], "phase": snap["phase"],
-        "hand_count": len(hand), "hand_net": len(hand) - len(initial["zones"]["0"]["hand"]),
+        "hand_count": len(hand), "hand_net": len(hand) - len(initial["zones"][str(self_player)]["hand"]),
         "hand_codes": tuple(c["code"] for c in hand),
         "field_monsters": len(field), "field_codes": field_codes,
         "field_links": field_links, "field_xyz": field_xyz,
@@ -52,17 +53,17 @@ def realized_features(initial, snap, events, meta):
         "grave_codes": tuple(sorted(v["code"] for v in by_zone["grave"])),
         "removed_count": len(by_zone["removed"]),
         "removed_codes": tuple(sorted(v["code"] for v in by_zone["removed"])),
-        "extra_count": len(snap["zones"]["0"]["extra"]),
-        "extra_codes": tuple(sorted(c["code"] for c in snap["zones"]["0"]["extra"])),
+        "extra_count": len(snap["zones"][str(self_player)]["extra"]),
+        "extra_codes": tuple(sorted(c["code"] for c in snap["zones"][str(self_player)]["extra"])),
         "overlay_material_count": len(overlay_codes),
         "overlay_codes": tuple(overlay_codes),
-        "deck_count": len(snap["deck_order"][0]),
-        "lp": snap["lp"][0], "lp_cost": initial["lp"][0] - snap["lp"][0],
-        "normal_summon_used": snap["normal_summon_activity"][0],
-        "normal_summon_available": 1 if snap["normal_summon_activity"][0] == 0 else 0,
-        "activity": tuple(snap["activity"][0]),
-        "restriction_count": sum(1 for v in snap["restrictions"]["0"].values() if v),
-        "restrictions": snap["restrictions"]["0"],
+        "deck_count": len(snap["deck_order"][self_player]),
+        "lp": snap["lp"][self_player], "lp_cost": initial["lp"][self_player] - snap["lp"][self_player],
+        "normal_summon_used": snap["normal_summon_activity"][self_player],
+        "normal_summon_available": 1 if snap["normal_summon_activity"][self_player] == 0 else 0,
+        "activity": tuple(snap["activity"][self_player]),
+        "restriction_count": sum(1 for v in snap["restrictions"][str(self_player)].values() if v),
+        "restrictions": snap["restrictions"][str(self_player)],
         "opp_hand_count": len(opp["hand"]), "opp_field_monsters": len(opp["mzone"]),
         "opp_szone_count": len(opp["szone"]),
         "opp_grave_count": len(opp["grave"]), "opp_removed_count": len(opp["removed"]),
@@ -116,11 +117,11 @@ INFO_KEYS = (
 )
 
 
-def p0_card_zones(snap):
+def p0_card_zones(snap, self_player=0):
     zone_code = {"hand": 1, "mzone": 2, "szone": 3, "grave": 4, "removed": 5,
                  "extra": 6, "overlay": 7, "deck": 8}
     out = []
-    z = snap["zones"]["0"]
+    z = snap["zones"][str(self_player)]
     for name in ZONE_ORDER:
         for c in z[name]:
             if c["code"] not in FILLERS:
@@ -130,7 +131,7 @@ def p0_card_zones(snap):
                 for o in c["overlays"]:
                     if o["code"] not in FILLERS:
                         out.append((o["code"], 7, c["code"]))
-    for c in snap["deck_order"][0]:
+    for c in snap["deck_order"][self_player]:
         if c["code"] not in FILLERS:
             out.append((c["code"], 8, 0))
     return tuple(sorted(out))
