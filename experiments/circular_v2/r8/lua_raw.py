@@ -91,6 +91,9 @@ def _parse_block(var, block, funcs):
     cl_group = None
     if mcl and mcl.group(2):
         cl_group = re.sub(r"\s+", "", mcl.group(2))
+    mlbl = re.search(r"\b" + re.escape(var) + r":SetLabel\(\s*"
+                     r"(0x[0-9a-fA-F]+|-?\d+)\s*\)", block)
+    label = int(mlbl.group(1), 0) if mlbl else None
     role_texts = {}
     for role, setter in (("condition", "SetCondition"),
                          ("target", "SetTarget"),
@@ -102,6 +105,7 @@ def _parse_block(var, block, funcs):
         "ranges": sorted(set(ranges)), "properties": sorted(set(props)),
         "categories": sorted(set(cats)), "desc_idx": desc_idx,
         "count_limit": count_limit, "count_limit_group": cl_group,
+        "label": label,
         "role_texts": role_texts, "raw_block": block[:2000],
     }
 

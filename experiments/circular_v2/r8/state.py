@@ -57,12 +57,13 @@ def state_key(state):
         tuple(sorted(state["removed"].items())),
         tuple((seq, v["code"], v["level"], v.get("position", 1),
                tuple(v.get("materials") or ()),
-               bool(v.get("normal_summoned")))
+               bool(v.get("normal_summoned")), bool(v.get("has_level", True)))
               for seq, v in sorted(state["field"].items())),
         tuple((seq, v["code"], bool(v.get("faceup", True)))
               for seq, v in sorted(state["szone"].items())),
         state["normal_used"], state["used"], state["be_material"],
         tuple(sorted(_lock_key(x) for x in state.get("locks") or ())),
+        tuple(sorted(state.get("events") or ())),
     )
 
 
@@ -101,7 +102,7 @@ def free_sseq(state):
 
 def place_field(state, code, level, need_center=False, avoid_center=False,
                 link=False, allow_emz=False, materials=None, position=1,
-                normal_summoned=False):
+                normal_summoned=False, has_level=True):
     seq = free_mseq(state, need_center=need_center,
                     avoid_center=avoid_center, link=link,
                     allow_emz=allow_emz)
@@ -111,6 +112,7 @@ def place_field(state, code, level, need_center=False, avoid_center=False,
         "code": int(code), "level": int(level), "position": int(position),
         "materials": tuple(int(m) for m in (materials or ())),
         "normal_summoned": bool(normal_summoned),
+        "has_level": bool(has_level),
     }
     return seq
 

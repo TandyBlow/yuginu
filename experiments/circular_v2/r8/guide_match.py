@@ -71,6 +71,9 @@ def is_effect_step(step, facts):
 def chain_match(label, step, facts):
     if not label.startswith("chain:") or not is_effect_step(step, facts):
         return False
+    if kind_of(step, facts) not in ("quick", "trigger_optional",
+                                     "trigger_forced"):
+        return False
     info = parse_label(label)
     if info["code"] != int(step.get("actor", -1)):
         return False

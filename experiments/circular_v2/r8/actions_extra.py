@@ -4,6 +4,7 @@ import itertools
 from .actions_link import link_combos
 from .core import TYPE_LINK, decode_level
 from .filters import card_matches_filter
+from .mix_rules import mix_combo_ok
 from .state import (add_grave, can_extra_summon, clone, field_entries_for,
                     is_monster_db, is_tuner_db, place_field)
 
@@ -33,18 +34,21 @@ def _extra_factor(facts, target_code):
     return fact, proc, tdb, decode_level(tdb)
 
 
-def _filter_ok(db, filter_entry, target_db):
+def _filter_ok(db, filter_entry, target_db, entry=None):
     if not filter_entry:
         return True
     filt = filter_entry.get("filter") if isinstance(filter_entry, dict) else filter_entry
     if not filt:
         return True
+    if entry is not None and db is not None:
+        db = dict(db)
+        db["normal_summoned"] = bool(entry.get("normal_summoned"))
     return card_matches_filter(db, filt, actor_db=target_db)
 
 
 def _synchro_combos(state, facts, target_code, fact, proc, tdb, target_level):
     fields = [(seq, v) for seq, v in field_entries_for(state)
-              if v["level"] > 0]
+              if v["level"] > 0 and v.get("has_level", True)]
     if not fields:
         return
     mix = bool(proc.get("mix"))
@@ -67,15 +71,20 @@ def _synchro_combos(state, facts, target_code, fact, proc, tdb, target_level):
             if mix:
                 if size < min_m:
                     continue
+                entries = [(seq, v["code"]) for seq, v in combo]
+                if not mix_combo_ok(proc, entries, facts, tdb):
+                    continue
             else:
                 if len(tuners) != 1:
                     continue
                 if len(non) < min_nt or (max_nt is not None and len(non) > int(max_nt)):
                     continue
                 tdb_row = _db(facts, tuners[0][1]["code"])
-                if not _filter_ok(tdb_row, tuner_filter, tdb):
+                if not _filter_ok(tdb_row, tuner_filter, tdb,
+                                  entry=tuners[0][1]):
                     continue
-                if not all(_filter_ok(_db(facts, v["code"]), nt_filter, tdb)
+                if not all(_filter_ok(_db(facts, v["code"]), nt_filter, tdb,
+                                      entry=v)
                            for _s, v in non):
                     continue
             if not can_extra_summon(state, facts, target_code):
@@ -112,8 +121,8 @@ def _xyz_combos(state, facts, target_code, fact, proc, tdb, rank):
     max_m = proc.get("max_materials")
     filt = proc.get("material_filter")
     cands = [(seq, v) for seq, v in field_entries_for(state)
-             if v["level"] == rank and _filter_ok(_db(facts, v["code"]),
-                                                  filt, tdb)]
+             if v["level"] == rank and v.get("has_level", True) and
+             _filter_ok(_db(facts, v["code"]), filt, tdb, entry=v)]
     if len(cands) < min_m:
         return
     k = min(min_m, len(cands))
@@ -135,7 +144,7 @@ def _xyz_combos(state, facts, target_code, fact, proc, tdb, rank):
         nc = bool(fact.get("center_required_effects"))
         zone = place_field(ns, target_code, rank, need_center=nc,
                            avoid_center=not nc, allow_emz=True,
-                           materials=sorted(mats))
+                           materials=sorted(mats), has_level=False)
         if zone is None:
             continue
         step = {"op": "xyz", "target": target_code,

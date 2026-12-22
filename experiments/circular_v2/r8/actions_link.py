@@ -11,18 +11,21 @@ def _db(facts, code):
     return (facts.get(int(code)) or {}).get("db")
 
 
-def _filter_ok(db, filter_entry, target_db):
+def _filter_ok(db, filter_entry, target_db, entry=None):
     if not filter_entry:
         return True
     filt = filter_entry.get("filter") if isinstance(filter_entry, dict) else filter_entry
     if not filt:
         return True
+    if entry is not None and db is not None:
+        db = dict(db)
+        db["normal_summoned"] = bool(entry.get("normal_summoned"))
     return card_matches_filter(db, filt, actor_db=target_db)
 
 
 def _link_contributions(vs, rating, facts):
     options = []
-    for _s, v in vs:
+    for v in vs:
         db = _db(facts, v["code"]) or {}
         if int(db.get("type", 0)) & TYPE_LINK:
             r = max(1, decode_level(db))
@@ -50,12 +53,17 @@ def link_combos(state, facts, target_code, fact, proc, tdb, rating):
     max_m = max(min_m, min(max_m, rating + 2, 7))
     filt = proc.get("material_filter")
     cands = [(seq, v) for seq, v in field_entries_for(state)
-             if _filter_ok(_db(facts, v["code"]), filt, tdb)]
+             if _filter_ok(_db(facts, v["code"]), filt, tdb, entry=v)]
     if len(cands) < min_m:
         return
     for size in range(min_m, min(len(cands), max_m) + 1):
         for combo in itertools.combinations(cands, size):
             vs = [v for _s, v in combo]
+            if proc.get("distinct_link_attributes"):
+                attrs = [int((_db(facts, v["code"]) or {}).get("attribute", 0))
+                         for v in vs]
+                if len(set(attrs)) != len(attrs):
+                    continue
             contribs = next(_link_contributions(vs, rating, facts), None)
             if contribs is None:
                 continue
@@ -73,7 +81,7 @@ def link_combos(state, facts, target_code, fact, proc, tdb, rating):
                 add_grave(ns, mat["code"])
                 mats.append(mat["code"])
             zone = place_field(ns, target_code, rating, link=True,
-                               allow_emz=True)
+                               allow_emz=True, has_level=False)
             if zone is None:
                 continue
             ns["be_material"] = state["be_material"] | set(mats)

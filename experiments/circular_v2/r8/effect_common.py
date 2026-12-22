@@ -1,10 +1,10 @@
 """Shared effect-block analysis used by raw-Lua and V2 semantic sources."""
 import re
 
-from .effect_parse import (dotted_names, kind_of, pick_cost, pick_production,
-                           resolve_func, resolve_text, selection_calls,
-                           source_locations)
-from .filters import filter_is_empty
+from .effect_parse import (dotted_names, kind_of, overlay_cost, pick_cost,
+                           pick_production, resolve_func, resolve_text,
+                           selection_calls, source_locations)
+from .filters import analyze_filter_text, filter_is_empty
 
 
 def ast_field_refs(node, out=None):
@@ -60,11 +60,42 @@ def analyze_actions(types, codes, role_texts, kind, funcs=None):
         r"SendtoHand\(\s*(?:c|e:GetHandler\(\))", op))
     self_summon = bool("special_summon" in actions and re.search(
         r"SpecialSummon(?:Step)?\(\s*(?:c|e:GetHandler\(\))", op))
+    self_to_extra = bool("to_extra" in actions and re.search(
+        r"SendtoDeck\(\s*(?:c|e:GetHandler\(\))", op))
     event = next((c for c in codes if c.startswith("EVENT_")), None)
     cond_center = (kind in ("ignition", "quick", "trigger_optional",
                             "trigger_forced", "activate") and
                    re.search(r"GetSequence\(\)\s*==\s*2", cond) is not None)
     faceup = "POS_FACEDOWN" not in op and "Duel.SSet" not in op
+    trig_exclude_self = bool(re.search(
+        r"not\s+[\w.:]+:IsContains\(\s*(?:e:GetHandler\(\)|c)\s*\)", cond))
+    trig_self_only = bool(re.search(
+        r"(?<!not )[\w.:]+:IsContains\(\s*(?:e:GetHandler\(\)|c)\s*\)",
+        cond)) and not trig_exclude_self
+    trig_event_filter = None
+    if kind.startswith("trigger") and event in (
+            "EVENT_SUMMON_SUCCESS", "EVENT_SPSUMMON_SUCCESS",
+            "EVENT_FLIP_SUMMON_SUCCESS", "EVENT_MSET", "EVENT_BE_MATERIAL"):
+        ef = analyze_filter_text(cond)
+        ef = {k: ef[k] for k in ("setcards", "type_masks", "race_bits",
+                                 "attribute_bits", "code_eq", "not_codes",
+                                 "attack_min", "attack_max")
+              if ef.get(k) not in (None, 0, (), [])}
+        if event == "EVENT_BE_MATERIAL":
+            for tok, bit in (("REASON_LINK", 0x4000000),
+                             ("REASON_SYNCHRO", 0x2000),
+                             ("REASON_XYZ", 0x800000),
+                             ("REASON_FUSION", 0x40)):
+                if tok in cond:
+                    tm = list(ef.get("type_masks") or ())
+                    tm.append({"mask": bit, "all": False})
+                    ef["type_masks"] = tm
+        if ef:
+            trig_event_filter = ef
+    requires_emz_empty = bool(
+        re.search(r"not\s+Duel\.IsExistingMatchingCard", cond) and
+        re.search(r"GetSequence\(\)\s*>=\s*5", cond) and
+        "LOCATION_MZONE" in cond)
     level_change = None
     if "EFFECT_UPDATE_LEVEL" in op:
         m = re.search(r"SetValue\((-?\d+)\)", op)
@@ -85,7 +116,12 @@ def analyze_actions(types, codes, role_texts, kind, funcs=None):
     return {
         "actions": actions, "positions": positions,
         "self_return": self_return, "self_summon": self_summon,
+        "self_to_extra": self_to_extra,
         "condition_requires_center": bool(cond_center),
+        "trigger_exclude_self": trig_exclude_self,
+        "trigger_self_only": trig_self_only,
+        "trigger_event_filter": trig_event_filter,
+        "requires_emz_empty": requires_emz_empty,
         "faceup": faceup, "level_change": level_change, "event": event,
     }
 
@@ -99,9 +135,11 @@ def build_effect_fact(block, db, funcs, cid):
     op = role.get("operation", "")
     target = role.get("target", "")
     cost = role.get("cost", "")
-    calls = selection_calls(op + "\n" + target, funcs)
+    label = block.get("label")
+    calls = selection_calls(op + "\n" + target, funcs, label)
     prod = pick_production(act["actions"], calls, act["self_summon"])
-    cost_sel = pick_cost(selection_calls(cost, funcs))
+    cost_sel = pick_cost(selection_calls(cost, funcs, label))
+    cost_detach = overlay_cost(cost, label)
     src_loc = source_locations(kind, block.get("ranges") or (),
                                role.get("condition", ""), act["event"])
     has_filter = bool(prod and not filter_is_empty(prod["filter"]))
@@ -123,7 +161,13 @@ def build_effect_fact(block, db, funcs, cid):
         "event": act["event"], "actions": act["actions"],
         "positions": act["positions"], "self_return": act["self_return"],
         "self_summon": act["self_summon"],
+        "self_to_extra": act["self_to_extra"],
         "condition_requires_center": act["condition_requires_center"],
+        "trigger_exclude_self": act["trigger_exclude_self"],
+        "trigger_self_only": act["trigger_self_only"],
+        "trigger_event_filter": act["trigger_event_filter"],
+        "requires_emz_empty": act["requires_emz_empty"],
+        "cost_detach": cost_detach,
         "faceup": act["faceup"], "level_change": act["level_change"],
         "source_locations": src_loc,
         "selection": ({"call": prod["call"], "locations": prod["locations"],

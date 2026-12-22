@@ -39,15 +39,29 @@ def _numbers(arg, funcs):
 
 def _filter_from_arg(arg, funcs, mode):
     text = _resolve(arg, funcs)
-    filt = analyze_filter_text(text)
-    filt.pop("raw_text", None)
+    parts = re.split(r"\s+or\s+", text)
+    if len(parts) > 1:
+        subs = []
+        for p in parts:
+            f = analyze_filter_text(p)
+            f.pop("raw_text", None)
+            if "NonTuner" in arg:
+                f["requires_non_tuner"] = True
+            subs.append(f)
+        filt = {"any_of": subs}
+    else:
+        filt = analyze_filter_text(text)
+        filt.pop("raw_text", None)
+        if "NonTuner" in arg:
+            filt["requires_non_tuner"] = True
     out = {"filter": filt, "text": text.strip()[:400],
            "kind": mode, "empty": not any(
                filt.get(k) not in (None, 0, (), []) for k in (
                    "setcards", "type_masks", "race_bits", "attribute_bits",
                    "link_race_bits", "link_type_bits", "level_min",
-                   "level_max", "level_eq", "is_tuner", "code_eq",
-                   "not_codes"))}
+                   "level_max", "level_eq", "is_tuner", "is_not_tuner",
+                   "requires_non_tuner", "any_of", "code_eq", "not_codes",
+                   "sequence_eq", "sequence_ne"))}
     return out
 
 
@@ -68,20 +82,36 @@ def parse_procedure(lua_text, funcs=None):
             out["target_kind"] = "level"
             if "Mix" in short:
                 out["mix"] = True
-                # (c, f1, f2, f3, f4, minc, maxc, gc): filters f1..f4 combine
-                minc = _numbers(args[5], funcs) if len(args) > 5 else [2]
+                # (c,f1,f2,f3,f4,minc,maxc): 1..3 fixed slots + f4 group.
+                minc = _numbers(args[5], funcs) if len(args) > 5 else [0]
                 maxc = _numbers(args[6], funcs) if len(args) > 6 else []
-                out["min_non_tuners"] = minc[0] if minc else 2
-                out["max_non_tuners"] = maxc[0] if maxc else None
-                out["min_materials"] = max(2, out["min_non_tuners"])
-                mix_filters = []
+                min_c = minc[0] if minc else 0
+                max_c = maxc[0] if maxc else None
+                out["min_non_tuners"] = min_c
+                out["max_non_tuners"] = max_c
+                out["mix_min_f4"] = min_c
+                out["mix_max_f4"] = max_c
+                arg_filt = {}
                 for idx in (1, 2, 3, 4):
                     if len(args) > idx and not _is_nil(args[idx]):
-                        mix_filters.append(
-                            _filter_from_arg(args[idx], funcs, f"mix_f{idx}"))
+                        arg_filt[idx] = _filter_from_arg(
+                            args[idx], funcs, f"mix_f{idx}")
+                slot_filters = [arg_filt[1]["filter"] if 1 in arg_filt else None]
+                if 2 in arg_filt:
+                    slot_filters.append(arg_filt[2]["filter"])
+                    if 3 in arg_filt:
+                        slot_filters.append(arg_filt[3]["filter"])
+                out["mix_slot_filters"] = slot_filters
+                out["mix_f4_filter"] = (arg_filt[4]["filter"]
+                                        if 4 in arg_filt else None)
+                out["min_materials"] = len(slot_filters) + min_c
+                out["max_materials"] = (len(slot_filters) + max_c
+                                        if max_c is not None else None)
+                mix_filters = [arg_filt[i] for i in sorted(arg_filt)]
                 if mix_filters:
                     out["mix_filters"] = mix_filters
-                    out["unknown"].append("mix_procedure_assignment")
+                if 4 not in arg_filt or not slot_filters:
+                    out["unknown"].append("mix_procedure_slots")
             else:
                 if len(args) >= 4:
                     nums = _numbers(args[3], funcs)
@@ -143,6 +173,11 @@ def parse_procedure(lua_text, funcs=None):
                     out["max_materials"] = nmax[0] if nmax else None
                 if len(args) >= 2 and not _is_nil(args[1]):
                     out["material_filter"] = _filter_from_arg(args[1], funcs, "link_material")
+                if len(args) >= 5 and not _is_nil(args[4]):
+                    lc = _resolve(args[4], funcs)
+                    if ("GetClassCount" in lc and "GetLinkAttribute" in lc
+                            and "GetCount" in lc):
+                        out["distinct_link_attributes"] = True
             else:
                 out["unknown"].append("link_short_args")
         elif "Fusion" in short:

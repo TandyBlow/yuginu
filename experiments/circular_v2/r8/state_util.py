@@ -105,8 +105,9 @@ def events_after(facts, prev_state, step):
     if op in ("self_special", "special_summon", "synchro", "xyz", "link"):
         out.add(("EVENT_SPSUMMON_SUCCESS", int(step.get("target", 0) or 0)))
     if op in ("synchro", "xyz", "link"):
+        result = int(step.get("target", 0) or 0)
         for m in step.get("materials") or ():
-            out.add(("EVENT_BE_MATERIAL", int(m)))
+            out.add(("EVENT_BE_MATERIAL", int(m), result))
     if op in ("search", "recover", "place_zone"):
         out.add(("EVENT_CUSTOM_ABSTRACT", 0))
     step_actor = int(step.get("actor", 0) or 0)

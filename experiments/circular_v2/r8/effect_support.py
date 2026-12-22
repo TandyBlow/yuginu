@@ -1,5 +1,5 @@
 """Support helpers for abstract activated-effect operators."""
-from .filters import LOCATION_BITS
+from .filters import LOCATION_BITS, card_matches_filter
 from .state import (add_grave, add_locks, add_removed, clone, effect_key,
                     field_entries_for, mark_used, select_candidates,
                     szone_entries_for, take)
@@ -9,7 +9,7 @@ def short_locs(locs):
     return [LOCATION_BITS.get(x, x) for x in (locs or ())]
 
 
-def trigger_ready(state, code, e):
+def trigger_ready(state, code, e, facts=None):
     kind = e.get("kind")
     event = e.get("event")
     codes = e.get("codes") or ()
@@ -21,17 +21,48 @@ def trigger_ready(state, code, e):
     if kind in ("trigger_optional", "trigger_forced"):
         if event in ("EVENT_SUMMON_SUCCESS", "EVENT_SPSUMMON_SUCCESS",
                      "EVENT_FLIP_SUMMON_SUCCESS", "EVENT_MSET"):
-            return any(ev == event for ev, _c in evs)
+            cands = [ev[1] for ev in evs if ev[0] == event]
+            if e.get("trigger_exclude_self"):
+                cands = [c for c in cands if int(c) != int(code)]
+            elif e.get("trigger_self_only"):
+                cands = [c for c in cands if int(c) == int(code)]
+            if "EFFECT_TYPE_SINGLE" in (e.get("types") or ()):
+                cands = [c for c in cands if int(c) == int(code)]
+            flt = e.get("trigger_event_filter")
+            if flt:
+                fx = facts or {}
+                cands = [c for c in cands
+                         if card_matches_filter(
+                             (fx.get(int(c)) or {}).get("db"), flt)]
+            return bool(cands)
         if event == "EVENT_BE_MATERIAL":
-            if code not in state.get("be_material", ()):
-                return False
-            return any(ev == "EVENT_BE_MATERIAL" for ev, _c in evs)
+            flt = e.get("trigger_event_filter")
+            fx = facts or {}
+            self_single = ("EFFECT_TYPE_SINGLE" in (e.get("types") or ()) or
+                           bool(e.get("trigger_self_only")))
+            for ev in evs:
+                if ev[0] != "EVENT_BE_MATERIAL":
+                    continue
+                mat = int(ev[1])
+                res = int(ev[2]) if len(ev) > 2 else 0
+                if e.get("trigger_exclude_self") and mat == int(code):
+                    continue
+                if self_single and mat != int(code):
+                    continue
+                if flt and not card_matches_filter(
+                        (fx.get(res) or {}).get("db"), flt):
+                    continue
+                return True
+            return False
     return True
 
 
 def can_use_effect(state, facts, code, e):
-    if not trigger_ready(state, code, e):
+    if not trigger_ready(state, code, e, facts):
         return False
+    if e.get("requires_emz_empty"):
+        if any(int(seq) >= 5 for seq in state["field"]):
+            return False
     kind = e.get("kind")
     actions = e.get("actions") or ()
     if kind == "activate":
@@ -63,26 +94,49 @@ def can_use_effect(state, facts, code, e):
 
 
 def cost_states(state, facts, code, e):
+    bases = []
+    det = e.get("cost_detach")
+    if det:
+        for seq, v in field_entries_for(state, code):
+            mats = list(v.get("materials") or ())
+            if len(mats) < int(det):
+                continue
+            ns0 = clone(state)
+            removed = mats[:int(det)]
+            ns0["field"][seq]["materials"] = tuple(mats[int(det):])
+            for m in removed:
+                add_grave(ns0, m)
+            bases.append((ns0, {"cost_detach": removed}))
+        if not bases:
+            return
+    else:
+        bases = [(state, None)]
     sel = e.get("cost")
     if not sel:
-        yield state, None
+        yield from bases
         return
-    for cost in select_candidates(state, facts, sel, actor=code):
-        if cost == code:
-            continue
-        ns = clone(state)
-        moved = None
-        for loc in sel.get("locations") or ():
-            if take(ns, loc, cost):
-                moved = loc
-                break
-        if moved is None:
-            continue
-        if "cost_banish" in (e.get("actions") or ()):
-            add_removed(ns, cost)
-        else:
-            add_grave(ns, cost)
-        yield ns, {"cost": cost, "cost_from": moved}
+    locs = set(sel.get("locations") or ())
+    deck_only = bool(locs) and locs <= {"LOCATION_DECK", "LOCATION_EXTRA"}
+    allow_self = deck_only or "ReleaseGroup" in (sel.get("call") or "")
+    for base, cinfo in bases:
+        for cost in select_candidates(base, facts, sel, actor=code):
+            if cost == code and not allow_self:
+                continue
+            ns = clone(base)
+            moved = None
+            for loc in sel.get("locations") or ():
+                if take(ns, loc, cost):
+                    moved = loc
+                    break
+            if moved is None:
+                continue
+            if "cost_banish" in (e.get("actions") or ()):
+                add_removed(ns, cost)
+            else:
+                add_grave(ns, cost)
+            ci = dict(cinfo or {})
+            ci.update({"cost": cost, "cost_from": moved})
+            yield ns, ci
 
 
 def effect_used(state, code, e):

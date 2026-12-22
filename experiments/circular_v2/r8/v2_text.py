@@ -40,7 +40,9 @@ def expr(node, ind=0):
         return (f"({expr(node.get('lhs'), ind)} {node.get('op')} "
                 f"{expr(node.get('rhs'), ind)})")
     if kind == "UnOp":
-        return f"({node.get('op')}{expr(node.get('operand'), ind)})"
+        op = str(node.get("op"))
+        sp = " " if op == "not" else ""
+        return f"({op}{sp}{expr(node.get('operand'), ind)})"
     if kind == "Paren":
         return f"({expr(node.get('expr'), ind)})"
     if kind == "Call":

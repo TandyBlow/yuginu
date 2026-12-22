@@ -3,10 +3,12 @@
 
 def _sel_score(sel):
     if not sel:
-        return -1
+        return -1000
     f = sel.get("filter") or {}
-    empty = not any(f.get(k) not in (None, 0, (), []) for k in f)
-    return len(sel.get("locations") or ()) + (0 if empty else 4)
+    nkeys = sum(1 for k, v in f.items()
+                if k not in ("locations", "raw_text") and
+                v not in (None, 0, (), []))
+    return len(sel.get("locations") or ()) * 10 - nkeys
 
 
 def _merge_effect(a, b):
@@ -17,10 +19,14 @@ def _merge_effect(a, b):
             if x not in vals:
                 vals.append(x)
         out[k] = vals
-    for k in ("self_return", "self_summon", "condition_requires_center"):
+    for k in ("self_return", "self_summon", "self_to_extra",
+              "condition_requires_center", "trigger_exclude_self",
+              "trigger_self_only", "requires_emz_empty"):
         out[k] = bool(a.get(k) or b.get(k))
+    if out.get("trigger_event_filter") is None:
+        out["trigger_event_filter"] = b.get("trigger_event_filter")
     for k in ("event", "level_change", "desc_idx", "count_limit",
-              "count_limit_group", "faceup"):
+              "count_limit_group", "faceup", "cost_detach"):
         if out.get(k) is None or (k == "faceup" and k not in a):
             out[k] = b.get(k)
     if _sel_score(b.get("selection")) > _sel_score(a.get("selection")):

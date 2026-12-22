@@ -129,18 +129,14 @@ def choose_position(legal, step):
 
 
 def match_idle(legal, plan, cursor, facts):
-    best = None
-    for c in legal:
-        lab = c["label"]
-        for i in range(cursor, len(plan)):
-            if primary_match(lab, plan[i], facts):
-                key = (i, c.get("label", ""))
-                if best is None or key < best[0]:
-                    best = (key, i, plan[i], c)
-                break
-    if best is None:
+    if cursor >= len(plan):
         return None, None, None
-    return best[1], best[2], best[3]
+    step = plan[cursor]
+    hits = [c for c in legal if primary_match(c["label"], step, facts)]
+    if not hits:
+        return None, None, None
+    hits.sort(key=lambda c: c.get("label", ""))
+    return cursor, step, hits[0]
 
 
 def match_effectyn(legal, plan, cursor, facts):
@@ -174,6 +170,9 @@ def match_chain(legal, plan, cursor, facts):
                                      "self_summon", "send_to_grave")):
                 continue
             if st.get("effect_id") is None:
+                continue
+            if kind_of(st, facts) not in ("quick", "trigger_optional",
+                                          "trigger_forced"):
                 continue
             info = parse_label(lab)
             if info["code"] != int(st.get("actor", -1)):

@@ -44,12 +44,14 @@ def snapshot_summary(snap, player=0):
 
 
 def normalize_goal(goal):
-    out = {"field": [], "faceup_szone": [], "hand": []}
+    out = {"field": [], "faceup_szone": [], "set_szone": [], "hand": []}
     for k, v in (goal or {}).items():
         if k in out:
             out[k] = [int(x) for x in v]
         elif k in ("faceup_backrow", "szone"):
             out["faceup_szone"].extend(int(x) for x in v)
+        elif k in ("set", "backrow"):
+            out["set_szone"].extend(int(x) for x in v)
     return out
 
 
@@ -60,10 +62,12 @@ def goal_missing(snap, goal, player=0):
         "field": Counter(x["code"] for x in s["field"]),
         "faceup_szone": Counter(x["code"] for x in s["szone"]
                                 if x["faceup"]),
+        "set_szone": Counter(x["code"] for x in s["szone"]
+                             if not x["faceup"]),
         "hand": Counter(s["hand"]),
     }
     left = []
-    for loc in ("field", "faceup_szone", "hand"):
+    for loc in ("field", "faceup_szone", "set_szone", "hand"):
         req = Counter(g[loc])
         for code, need in sorted(req.items()):
             if avail[loc][code] < need:
@@ -73,7 +77,7 @@ def goal_missing(snap, goal, player=0):
 
 def goal_holds(snap, goal, player=0):
     g = normalize_goal(goal)
-    if not (g["field"] or g["faceup_szone"] or g["hand"]):
+    if not (g["field"] or g["faceup_szone"] or g["set_szone"] or g["hand"]):
         return False
     return not goal_missing(snap, goal, player)
 

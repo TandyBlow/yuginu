@@ -65,6 +65,12 @@ def _parse_v2_block(effect, funcs, base=None):
             desc_idx = ints[-1]
         elif "Stringid" in json.dumps(args):
             desc_idx = 0
+    label = None
+    for args in attrs.get("SetLabel", ()):
+        ints = _ints(args)
+        if ints:
+            label = int(ints[-1])
+            break
     count_limit = None
     cl_group = None
     for args in attrs.get("SetCountLimit", ()):
@@ -92,7 +98,8 @@ def _parse_v2_block(effect, funcs, base=None):
         "id": effect.get("node_id"), "types": types, "codes": codes,
         "ranges": ranges, "properties": props, "categories": cats,
         "desc_idx": desc_idx, "count_limit": count_limit,
-        "count_limit_group": cl_group, "role_texts": role_texts,
+        "count_limit_group": cl_group, "label": label,
+        "role_texts": role_texts,
     }
     if base:
         if not types:
@@ -123,6 +130,8 @@ def _parse_v2_block(effect, funcs, base=None):
             block["count_limit"] = base.get("count_limit")
         if cl_group is None:
             block["count_limit_group"] = base.get("count_limit_group")
+        if label is None:
+            block["label"] = base.get("label")
         for role in role_texts:
             if not role_texts[role]:
                 role_texts[role] = base.get("role_texts", {}).get(role, "")

@@ -7,10 +7,21 @@ __all__ = ["ATTR_BITS", "LOCATION_BITS", "RACE_BITS", "TYPE_BITS",
            "analyze_filter_text", "filter_is_empty", "card_matches_filter"]
 
 
-def card_matches_filter(db, filt, exclude_code=None, actor_db=None):
+def card_matches_filter(db, filt, exclude_code=None, actor_db=None, seq=None):
     """Match a card DB row against an extracted filter dict."""
     db = db or {}
     filt = filt or {}
+    if filt.get("any_of"):
+        return any(card_matches_filter(db, sub, exclude_code=exclude_code,
+                                       actor_db=actor_db, seq=seq)
+                   for sub in filt["any_of"])
+    if seq is not None:
+        if filt.get("sequence_eq") and int(seq) not in [
+                int(x) for x in filt["sequence_eq"]]:
+            return False
+        if filt.get("sequence_ne") and int(seq) in [
+                int(x) for x in filt["sequence_ne"]]:
+            return False
     cid = int(db.get("id", 0))
     typ = int(db.get("type", 0))
     if exclude_code is not None and cid == int(exclude_code):
@@ -44,6 +55,10 @@ def card_matches_filter(db, filt, exclude_code=None, actor_db=None):
     if ltb and (typ & ltb) == 0:
         return False
     lv = decode_level(db)
+    has_level_query = any(filt.get(k) is not None for k in
+                          ("level_max", "level_min", "level_eq"))
+    if has_level_query and (typ & (0x800000 | 0x4000000)):
+        return False
     if filt.get("level_max") is not None and lv > int(filt["level_max"]):
         return False
     if filt.get("level_min") is not None and lv < int(filt["level_min"]):
@@ -62,10 +77,16 @@ def card_matches_filter(db, filt, exclude_code=None, actor_db=None):
     if filt.get("attack_min") is not None and \
             int(db.get("atk", 0)) < int(filt["attack_min"]):
         return False
+    if filt.get("attack_eq") is not None and \
+            int(db.get("atk", 0)) != int(filt["attack_eq"]):
+        return False
     if filt.get("summon_type_normal") and \
-            not db.get("normal_summoned"):
+            db.get("normal_summoned") is False:
         return False
     if filt.get("is_tuner") and not (typ & TYPE_TUNER):
+        return False
+    if (filt.get("is_not_tuner") or filt.get("requires_non_tuner")) and \
+            (typ & TYPE_TUNER):
         return False
     if filt.get("is_facedown"):
         return False

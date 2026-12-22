@@ -15,11 +15,13 @@ def state_goal_missing(state, goal):
     g = normalize_goal(goal)
     left = []
     field_c = Counter(int(v["code"]) for v in state["field"].values())
-    sz_c = Counter(int(v["code"]) for v in state["szone"].values()
+    sz_f = Counter(int(v["code"]) for v in state["szone"].values()
                    if v.get("faceup", True))
+    sz_s = Counter(int(v["code"]) for v in state["szone"].values()
+                   if not v.get("faceup", True))
     hand_c = Counter(int(c) for c, n in state["hand"].items() for _ in range(n))
-    for loc, avail in (("field", field_c), ("faceup_szone", sz_c),
-                       ("hand", hand_c)):
+    for loc, avail in (("field", field_c), ("faceup_szone", sz_f),
+                       ("set_szone", sz_s), ("hand", hand_c)):
         req = Counter(g[loc])
         for code, need in sorted(req.items()):
             if avail[code] < need:
@@ -29,15 +31,17 @@ def state_goal_missing(state, goal):
 
 def state_goal_holds(state, goal):
     g = normalize_goal(goal)
-    if not (g["field"] or g["faceup_szone"] or g["hand"]):
+    if not (g["field"] or g["faceup_szone"] or g["set_szone"] or g["hand"]):
         return False
     return not state_goal_missing(state, g)
 
 
 def plan_search(spec, goals, source=None, algorithm="astar", heuristic="h_add",
                 facts=None, constraints=None, max_expansions=3000,
-                time_limit=30.0, max_depth=60, forbidden=frozenset(),
+                time_limit=30.0, max_depth=60, forbidden=None,
                 step_cost=None, goal_predicate=None):
+    if forbidden is None:
+        forbidden = frozenset(int(c) for c in (spec.get("forbidden") or ()))
     if facts is None:
         facts = source.load_all(semantic_scope(spec))
     t0 = time.perf_counter()

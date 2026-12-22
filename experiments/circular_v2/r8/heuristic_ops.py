@@ -10,7 +10,8 @@ FACT_LOCS = ("hand", "deck", "extra", "grave", "removed", "field", "szone")
 def goal_fact_items(goal):
     g = normalize_goal(goal)
     items = [("field", int(c)) for c in g["field"]]
-    items += [("szone", int(c)) for c in g["faceup_szone"]]
+    items += [("faceup_szone", int(c)) for c in g["faceup_szone"]]
+    items += [("set_szone", int(c)) for c in g["set_szone"]]
     items += [("hand", int(c)) for c in g["hand"]]
     return items
 
@@ -35,7 +36,8 @@ def present_facts(state):
     for v in state["field"].values():
         out.append(("field", int(v["code"])))
     for v in state["szone"].values():
-        out.append(("szone", int(v["code"])))
+        loc = "faceup_szone" if v.get("faceup", True) else "set_szone"
+        out.append((loc, int(v["code"])))
     return out
 
 
@@ -70,7 +72,9 @@ def build_relaxed_ops(facts, spec=None):
         if is_monster_db(db):
             add([("hand", code)], ("field", code))
         if is_spell_db(db):
-            add([("hand", code)], ("szone", code))
+            add([("hand", code)], ("faceup_szone", code))
+        if int(db.get("type", 0)) & 0x4:
+            add([("hand", code)], ("set_szone", code))
         for e in fact.get("effects", ()):
             actions = e.get("actions") or ()
             src_locs = _short(e.get("source_locations"))
@@ -92,7 +96,9 @@ def build_relaxed_ops(facts, spec=None):
                 for loc, target in _selection_targets(
                         facts, e["selection"], code, codes):
                     if loc in ("deck", "hand"):
-                        prods.append(([(loc, target)], ("szone", target)))
+                        out_loc = ("faceup_szone" if e.get("faceup", True)
+                                   else "set_szone")
+                        prods.append(([(loc, target)], (out_loc, target)))
             if "special_summon" in actions and e.get("selection"):
                 for loc, target in _selection_targets(
                         facts, e["selection"], code, codes):

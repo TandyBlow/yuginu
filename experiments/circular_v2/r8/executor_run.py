@@ -110,11 +110,12 @@ def run_plan(ex, max_prompts=600, stop_on_goal=True):
                 final_snap = session.snapshot2()
             except Exception:
                 final_snap = None
+        remaining = ex._remaining_steps()
         out = {
             "solved": goal_hit is not None,
             "end_status": end_status,
-            "plan_executed": ex.cursor >= len(ex.plan),
-            "steps_done": ex.cursor,
+            "plan_executed": not remaining,
+            "steps_done": len(ex.plan) - len(remaining),
             "plan_length": len(ex.plan),
             "prompts": len(ex.entries),
             "elapsed_sec": round(time.perf_counter() - t0, 4),

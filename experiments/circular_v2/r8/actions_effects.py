@@ -1,5 +1,5 @@
 """Abstract operators for activated and triggered card effects."""
-from .core import decode_level
+from .core import TYPE_LINK, decode_level
 from .effect_support import (can_use_effect, cost_states, effect_used,
                              finish_effect, short_locs)
 from .state import (add_grave, clone, place_field, place_szone,
@@ -97,6 +97,9 @@ def effect_ops(state, facts, code, e, forbidden=frozenset()):
         sel = e["selection"]
         filt = sel.get("filter") or {}
         for ns0, cinfo in cost_states(state, facts, code, e):
+            if e.get("self_to_extra") and "to_extra" in actions:
+                if not any(v["code"] == code for v in ns0["field"].values()):
+                    continue
             for target in select_candidates(ns0, facts, sel, actor=code):
                 if cinfo and target == cinfo.get("cost"):
                     continue
@@ -113,9 +116,14 @@ def effect_ops(state, facts, code, e, forbidden=frozenset()):
                         break
                 if moved is None:
                     continue
+                if e.get("self_to_extra") and "to_extra" in actions:
+                    take(ns, "field", code)
+                    ns["extra"][code] += 1
                 pos = 4 if "faceup_defense" in (e.get("positions") or ()) else 1
                 tfact = facts.get(target) or {}
                 tdb = tfact.get("db")
+                if pos == 4 and int((tdb or {}).get("type", 0)) & TYPE_LINK:
+                    continue
                 need_center = bool(tfact.get("center_required_effects"))
                 from_extra = "LOCATION_EXTRA" in (sel.get("locations") or ())
                 zone = place_field(ns, target, decode_level(tdb),

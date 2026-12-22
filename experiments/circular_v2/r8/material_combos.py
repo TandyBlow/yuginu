@@ -3,6 +3,7 @@ import itertools
 
 from .core import TYPE_LINK, TYPE_MONSTER, TYPE_TUNER, decode_level
 from .filters import card_matches_filter
+from .mix_rules import mix_combo_ok
 
 
 def _db(facts, code):
@@ -72,11 +73,13 @@ def synchro_combos(facts, pool_codes, target_code, max_combos=400):
         })
 
     if proc.get("mix"):
-        sizes = [max(2, min_m)]
-        if (proc.get("max_non_tuners") or 2) > min_m:
-            sizes.append(min(3, int(proc.get("max_non_tuners") or 3)))
-        for k in sizes:
+        max_mat = proc.get("max_materials")
+        top = min_m + 2 if max_mat is None else min(min_m + 2, int(max_mat))
+        for k in range(min_m, top + 1):
             for combo in itertools.combinations(pool, k):
+                if not mix_combo_ok(proc, [(None, c) for c in combo],
+                                    facts, tdb):
+                    continue
                 base = sum(decode_level(_db(facts, c)) for c in combo)
                 if base == tlv:
                     add(combo)
