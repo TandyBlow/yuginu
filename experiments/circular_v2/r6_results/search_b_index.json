@@ -1,0 +1,206 @@
+{
+ "schema": "r6_search_b_index_v1",
+ "config": {
+  "script_source": "lua",
+  "search_algorithm": "dfs",
+  "pruning_mode": "optimized",
+  "action_order": "default",
+  "node_budget": 600,
+  "time_budget": 30.0,
+  "turn_limit": 2,
+  "workers": 1,
+  "seed": 7,
+  "max_depth": 200,
+  "strict_scripts": false,
+  "allow_missing_scripts": true,
+  "store_history": false,
+  "collect_snapshots": true,
+  "resource_eval": "light",
+  "dedup_states": null
+ },
+ "acceptance_used_for_goals": true,
+ "runs": [
+  {
+   "key": "math_field_core",
+   "base_a_run": "math_cand_nat_7",
+   "found": false,
+   "matched_count": 0,
+   "path": "search_b\\math_field_core.json",
+   "sha256": "d228926c443df3bb870e9780b727215c49c9f068596fd34cc77c2ced3a013821",
+   "bytes": 3643,
+   "nodes": 436,
+   "elapsed_sec": 30.0292,
+   "budget": [
+    "time"
+   ]
+  },
+  {
+   "key": "math_full_board",
+   "base_a_run": "math_cand_nat_7",
+   "found": false,
+   "matched_count": 0,
+   "path": "search_b\\math_full_board.json",
+   "sha256": "143f6e393ef6a265202e34ba08319ac838f65acd93b0252e2feb24d02fbd0272",
+   "bytes": 3716,
+   "nodes": 384,
+   "elapsed_sec": 30.0062,
+   "budget": [
+    "time"
+   ]
+  },
+  {
+   "key": "math_field_pair64865",
+   "base_a_run": "math_cand_pair_36521307_64865",
+   "found": false,
+   "matched_count": 0,
+   "path": "search_b\\math_field_pair64865.json",
+   "sha256": "fd45b00ea0fd147676dcc3896eac283ba2a4f8ab479ae6d546edd28a1f0e0868",
+   "bytes": 3293,
+   "nodes": 600,
+   "elapsed_sec": 28.0026,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "math_dump_negate_dragon",
+   "base_a_run": "math_cand_nat_7",
+   "found": true,
+   "matched_count": 2,
+   "path": "search_b\\math_dump_negate_dragon.json",
+   "sha256": "53db45479f8af41048105b480da9bcd55ad0bc42d0bdb0534268cfa5c0a00ee2",
+   "bytes": 46475,
+   "nodes": 506,
+   "elapsed_sec": 30.076,
+   "budget": [
+    "time"
+   ]
+  },
+  {
+   "key": "math_laplacian_material",
+   "base_a_run": "math_orig_nat_7",
+   "found": false,
+   "matched_count": 0,
+   "path": "search_b\\math_laplacian_material.json",
+   "sha256": "fc619e6ffa4ca24a882dbbb9a3e61fd0205cc3acd98be9317168b78cc9c15c2b",
+   "bytes": 3649,
+   "nodes": 600,
+   "elapsed_sec": 26.914,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "math_grave_74652966_link_13203964",
+   "base_a_run": "math_cand_nat_7",
+   "found": true,
+   "matched_count": 80,
+   "path": "search_b\\math_grave_74652966_link_13203964.json",
+   "sha256": "bcc54c148061112b14b68833f196368e9f9a1b1890ebfb136cee56971aa7bbae",
+   "bytes": 2390668,
+   "nodes": 594,
+   "elapsed_sec": 30.0352,
+   "budget": [
+    "time"
+   ]
+  },
+  {
+   "key": "elf_base_nat_3",
+   "base_a_run": "elf_cand_nat_3",
+   "found": false,
+   "matched_count": 0,
+   "path": "search_b\\elf_base_nat_3.json",
+   "sha256": "86da31a481f8dffb8fd8ef854896cd1c0c5d0cb5e2501f46ee072a808afa53de",
+   "bytes": 3820,
+   "nodes": 600,
+   "elapsed_sec": 23.1016,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g1_unprotected_13597785",
+   "base_a_run": "elf_cand_single_13597785",
+   "found": false,
+   "matched_count": 0,
+   "path": "search_b\\elf_g1_unprotected_13597785.json",
+   "sha256": "be8d0b01b9c3c3275ab7f620947134fe501cf0e3620f3b6dc867ad718bea096a",
+   "bytes": 3389,
+   "nodes": 600,
+   "elapsed_sec": 16.7903,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g1_playaround_13597785",
+   "base_a_run": "elf_cand_single_13597785",
+   "found": false,
+   "matched_count": 0,
+   "path": "search_b\\elf_g1_playaround_13597785.json",
+   "sha256": "1753521b6d3c4a0e53070bd2b768933dc79ff575344514d6b02ee71a17b1dab3",
+   "bytes": 3406,
+   "nodes": 600,
+   "elapsed_sec": 16.188,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g1_base_59581480",
+   "base_a_run": "elf_cand_single_59581480",
+   "found": false,
+   "matched_count": 0,
+   "path": "search_b\\elf_g1_base_59581480.json",
+   "sha256": "5ed780f96364ef19f22c0073fae2535a3c02b52fae5c6f8fd17373c2135cc8f8",
+   "bytes": 3334,
+   "nodes": 600,
+   "elapsed_sec": 15.9387,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g1_base_64491754",
+   "base_a_run": "elf_cand_single_64491754",
+   "found": false,
+   "matched_count": 0,
+   "path": "search_b\\elf_g1_base_64491754.json",
+   "sha256": "cb14d7f00960ba6054956c5378b33c900cb2d464777e41b1bb31148102d3d683",
+   "bytes": 3349,
+   "nodes": 600,
+   "elapsed_sec": 25.8767,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g2_97556336",
+   "base_a_run": "elf_cand_single_97556336",
+   "found": false,
+   "matched_count": 0,
+   "path": "search_b\\elf_g2_97556336.json",
+   "sha256": "4ed77a8e9b3d94457468cf3f5433489038e16f017597e4bae4546c2a65f0624d",
+   "bytes": 3398,
+   "nodes": 600,
+   "elapsed_sec": 16.2637,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g2_25661743",
+   "base_a_run": "elf_cand_single_25661743",
+   "found": false,
+   "matched_count": 0,
+   "path": "search_b\\elf_g2_25661743.json",
+   "sha256": "9e7157b7af0856a152d02680b683e267d65c56202970c917aa535cb80a5e67cf",
+   "bytes": 3399,
+   "nodes": 600,
+   "elapsed_sec": 19.1486,
+   "budget": [
+    "nodes"
+   ]
+  }
+ ]
+}

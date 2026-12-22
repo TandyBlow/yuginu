@@ -1,0 +1,1083 @@
+{
+ "schema": "r6_opponent_impact_v1",
+ "opponent_deck": "原神_candidate.ydk",
+ "opponent_hand": [
+  20455229,
+  36521307,
+  59438930,
+  64865,
+  71278040
+ ],
+ "opponent_seed": 7,
+ "baseline_route": {
+  "source": "math_cand_nat_7",
+  "prefix_len": 146,
+  "prefix_sha256": "187341e12c44ef35c3579dce76f4b677d36132e69aa83d99884a52f58d4a863e",
+  "terminal_state": {
+   "turn_count": 1,
+   "phase": 4,
+   "lp": [
+    8000,
+    8000
+   ],
+   "hand_codes": [],
+   "field_entries": [
+    {
+     "code": 86605184,
+     "seq": 0,
+     "pos": 1,
+     "disabled": false,
+     "overlays": []
+    },
+    {
+     "code": 64211118,
+     "seq": 5,
+     "pos": 1,
+     "disabled": false,
+     "overlays": []
+    }
+   ],
+   "szone_codes": [
+    87804365
+   ],
+   "grave_codes": [
+    64865,
+    13203964,
+    20455229,
+    24842059,
+    30118811,
+    36521307,
+    46947713,
+    52698008,
+    59438930,
+    59859086,
+    68934651,
+    71278040,
+    71278040,
+    74652966
+   ],
+   "removed_codes": [
+    27182739,
+    30342076
+   ],
+   "extra_codes": [
+    16926971,
+    39138610,
+    60303245,
+    61668670,
+    85692042,
+    88021907,
+    92422871
+   ],
+   "deck_count": 30,
+   "hand_count": 0,
+   "field_count": 2,
+   "szone_count": 1,
+   "grave_count": 14,
+   "removed_count": 2,
+   "extra_count": 7,
+   "opponent_hand_codes": [
+    12375297,
+    14558127,
+    14558127,
+    64491754,
+    97268402
+   ],
+   "opponent_hand_count": 5,
+   "opponent_field_codes": [],
+   "opponent_szone_codes": [],
+   "normal_summon_activity": [
+    1,
+    0
+   ],
+   "restrictions": {
+    "0": {
+     "cannot_ss": true,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "wall": "empty",
+   "wall_description": {
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "code": null
+   },
+   "pair_replay": {
+    "replay": {
+     "ok": true,
+     "steps": 146,
+     "hash_fallbacks": 0,
+     "prompt": "SELECT_CHAIN"
+    },
+    "pair_replay_equal": true
+   },
+   "wall_choice_code": null,
+   "interference": null,
+   "replan": {
+    "skipped": "no wall interruption"
+   },
+   "classification": "control_no_interference"
+  },
+  {
+   "wall": "math_core",
+   "wall_description": {
+    "mzone": [
+     {
+      "code": 64211118,
+      "position": 1,
+      "sequence": 0
+     },
+     {
+      "code": 39138610,
+      "position": 1,
+      "sequence": 2
+     },
+     {
+      "code": 59859086,
+      "position": 1,
+      "sequence": 1
+     }
+    ],
+    "szone": [
+     {
+      "code": 87804365,
+      "position": 10,
+      "sequence": 0
+     }
+    ],
+    "grave": [
+     92422871,
+     36521307,
+     27182739,
+     17946349
+    ],
+    "code": 39138610
+   },
+   "pair_replay": {
+    "replay": {
+     "ok": true,
+     "steps": 146,
+     "hash_fallbacks": 1,
+     "prompt": "SELECT_CHAIN"
+    },
+    "pair_replay_equal": true
+   },
+   "wall_choice_code": 39138610,
+   "window_scan": {
+    "ok": true,
+    "step": 2,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c39138610:d626217761:4:2",
+     "no_chain"
+    ]
+   },
+   "interference": {
+    "wall_choice": "chain:0:c39138610:d626217761:4:2",
+    "activations": [
+     {
+      "code": 39138610,
+      "controller": 1
+     }
+    ],
+    "chain_negated": 1,
+    "chain_disabled": 0,
+    "pre_state": {
+     "turn_count": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [],
+     "our_szone": [],
+     "our_hand": [
+      20455229,
+      36521307,
+      59438930,
+      64865,
+      71278040
+     ],
+     "our_grave": [
+      27182739
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 64211118,
+       "disabled": false
+      },
+      {
+       "code": 39138610,
+       "disabled": false
+      },
+      {
+       "code": 59859086,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [
+      {
+       "code": 87804365,
+       "disabled": false
+      }
+     ],
+     "opp_hand": [],
+     "opp_grave": [
+      92422871,
+      36521307,
+      27182739,
+      17946349
+     ],
+     "opp_removed": []
+    },
+    "post_state": {
+     "turn_count": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [],
+     "our_szone": [],
+     "our_hand": [
+      20455229,
+      59438930,
+      64865,
+      71278040
+     ],
+     "our_grave": [
+      27182739
+     ],
+     "our_removed": [
+      36521307
+     ],
+     "opp_field": [
+      {
+       "code": 64211118,
+       "disabled": false
+      },
+      {
+       "code": 39138610,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [
+      {
+       "code": 87804365,
+       "disabled": false
+      }
+     ],
+     "opp_hand": [],
+     "opp_grave": [
+      59859086,
+      92422871,
+      36521307,
+      27182739,
+      17946349
+     ],
+     "opp_removed": []
+    },
+    "core_errors": []
+   },
+   "entries_len": 8,
+   "replan": {
+    "nodes": 80,
+    "terminals": 74,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 1.0092,
+    "best_state": {
+     "turn_count": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      6800
+     ],
+     "our_field": [
+      {
+       "code": 86605184,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 13203964,
+       "sequence": 3,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 61668670,
+       "sequence": 6,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [],
+     "our_grave": [
+      20455229,
+      59438930,
+      64865,
+      71278040,
+      71278040,
+      74652966,
+      24842059,
+      59859086,
+      68934651,
+      46947713,
+      52698008
+     ],
+     "our_removed": [
+      36521307,
+      27182739,
+      30342076
+     ],
+     "opp_field": [],
+     "opp_szone": [
+      {
+       "code": 87804365,
+       "disabled": false
+      }
+     ],
+     "opp_hand": [],
+     "opp_grave": [
+      64211118,
+      39138610,
+      59859086,
+      92422871,
+      36521307,
+      27182739,
+      17946349
+     ],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_sha256": "fca2bc59449c335e7ce34b7036bf82098e168beed0acf008289a65f04fe17516",
+    "best_prefix_len": 142
+   },
+   "comparison": {
+    "baseline_field": [
+     64211118,
+     86605184
+    ],
+    "baseline_szone": [
+     87804365
+    ],
+    "replan_field": [
+     13203964,
+     61668670,
+     86605184
+    ],
+    "replan_szone": [],
+    "baseline_field_present_in_replan": [
+     86605184
+    ],
+    "baseline_field_missing_in_replan": [
+     64211118
+    ],
+    "baseline_szone_present_in_replan": [],
+    "baseline_szone_missing_in_replan": [
+     87804365
+    ],
+    "replan_budget": [
+     "nodes"
+    ],
+    "wall_resources_after": {
+     "wall_field": [
+      {
+       "code": 64211118,
+       "disabled": false
+      },
+      {
+       "code": 39138610,
+       "disabled": false
+      }
+     ],
+     "wall_szone": [
+      {
+       "code": 87804365,
+       "disabled": false
+      }
+     ],
+     "wall_grave": [
+      59859086,
+      92422871,
+      36521307,
+      27182739,
+      17946349
+     ]
+    }
+   },
+   "classification": "baseline_pieces_missing_within_replan_budget_not_proven_prevented"
+  },
+  {
+   "wall": "math_dragon_no_accord",
+   "wall_description": {
+    "mzone": [
+     {
+      "code": 64211118,
+      "position": 1,
+      "sequence": 0
+     }
+    ],
+    "szone": [
+     {
+      "code": 87804365,
+      "position": 10,
+      "sequence": 0
+     }
+    ],
+    "grave": [
+     92422871
+    ],
+    "code": 92422871
+   },
+   "pair_replay": {
+    "replay": {
+     "ok": true,
+     "steps": 146,
+     "hash_fallbacks": 1,
+     "prompt": "SELECT_CHAIN"
+    },
+    "pair_replay_equal": true
+   },
+   "wall_choice_code": 92422871,
+   "window_scan": {
+    "ok": false,
+    "reason": "no_window"
+   },
+   "replan": {
+    "nodes": 80,
+    "terminals": 56,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 0.4737,
+    "best_state": {
+     "turn_count": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      7100
+     ],
+     "our_field": [
+      {
+       "code": 86605184,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 46947713,
+       "sequence": 5,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 52698008,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [
+      87804365
+     ],
+     "our_hand": [],
+     "our_grave": [
+      20455229,
+      36521307,
+      59438930,
+      64865,
+      71278040,
+      71278040,
+      74652966,
+      24842059,
+      59859086,
+      68934651,
+      13203964
+     ],
+     "our_removed": [
+      27182739,
+      30342076
+     ],
+     "opp_field": [],
+     "opp_szone": [
+      {
+       "code": 87804365,
+       "disabled": false
+      }
+     ],
+     "opp_hand": [],
+     "opp_grave": [
+      64211118,
+      92422871
+     ],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_sha256": "59845dc525f7ca4f409c75d2841a67460bdac0503f0dd19b18a9b4ce2b9dde08",
+    "best_prefix_len": 129
+   },
+   "classification": "wall_not_offered_on_route"
+  },
+  {
+   "wall": "elf_base",
+   "wall_description": {
+    "mzone": [
+     {
+      "code": 84815190,
+      "position": 1,
+      "sequence": 2
+     },
+     {
+      "code": 50954680,
+      "position": 1,
+      "sequence": 3
+     }
+    ],
+    "szone": [
+     {
+      "code": 24092792,
+      "position": 10,
+      "sequence": 0
+     }
+    ],
+    "grave": [],
+    "code": 84815190
+   },
+   "pair_replay": {
+    "replay": {
+     "ok": true,
+     "steps": 146,
+     "hash_fallbacks": 1,
+     "prompt": "SELECT_CHAIN"
+    },
+    "pair_replay_equal": true
+   },
+   "wall_choice_code": 84815190,
+   "window_scan": {
+    "ok": true,
+    "step": 2,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c84815190:d1357043041:4:2",
+     "chain:1:c50954680:d815274880:4:3",
+     "chain:2:c24092792:d0:8:0",
+     "no_chain"
+    ]
+   },
+   "interference": {
+    "wall_choice": "chain:0:c84815190:d1357043041:4:2",
+    "activations": [
+     {
+      "code": 84815190,
+      "controller": 1
+     }
+    ],
+    "chain_negated": 1,
+    "chain_disabled": 0,
+    "pre_state": {
+     "turn_count": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [],
+     "our_szone": [],
+     "our_hand": [
+      20455229,
+      36521307,
+      59438930,
+      64865,
+      71278040
+     ],
+     "our_grave": [
+      27182739
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 84815190,
+       "disabled": false
+      },
+      {
+       "code": 50954680,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [
+      {
+       "code": 24092792,
+       "disabled": false
+      }
+     ],
+     "opp_hand": [],
+     "opp_grave": [],
+     "opp_removed": []
+    },
+    "post_state": {
+     "turn_count": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [],
+     "our_szone": [],
+     "our_hand": [
+      20455229,
+      59438930,
+      64865,
+      71278040
+     ],
+     "our_grave": [
+      36521307,
+      27182739
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 84815190,
+       "disabled": false
+      },
+      {
+       "code": 50954680,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [
+      {
+       "code": 24092792,
+       "disabled": false
+      }
+     ],
+     "opp_hand": [],
+     "opp_grave": [],
+     "opp_removed": []
+    },
+    "core_errors": []
+   },
+   "entries_len": 9,
+   "replan": {
+    "nodes": 80,
+    "terminals": 76,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 1.1623,
+    "best_state": {
+     "turn_count": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      6800
+     ],
+     "our_field": [
+      {
+       "code": 86605184,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 13203964,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 61668670,
+       "sequence": 5,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [],
+     "our_grave": [
+      20455229,
+      36521307,
+      59438930,
+      64865,
+      71278040,
+      71278040,
+      74652966,
+      24842059,
+      59859086,
+      68934651,
+      46947713,
+      52698008
+     ],
+     "our_removed": [
+      27182739,
+      30342076
+     ],
+     "opp_field": [],
+     "opp_szone": [
+      {
+       "code": 24092792,
+       "disabled": false
+      }
+     ],
+     "opp_hand": [],
+     "opp_grave": [
+      84815190,
+      50954680
+     ],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_sha256": "392f51c95d30fe0e12f929ee760657e61e906f02b8d3e8c5292774f232cd81a4",
+    "best_prefix_len": 143
+   },
+   "comparison": {
+    "baseline_field": [
+     64211118,
+     86605184
+    ],
+    "baseline_szone": [
+     87804365
+    ],
+    "replan_field": [
+     13203964,
+     61668670,
+     86605184
+    ],
+    "replan_szone": [],
+    "baseline_field_present_in_replan": [
+     86605184
+    ],
+    "baseline_field_missing_in_replan": [
+     64211118
+    ],
+    "baseline_szone_present_in_replan": [],
+    "baseline_szone_missing_in_replan": [
+     87804365
+    ],
+    "replan_budget": [
+     "nodes"
+    ],
+    "wall_resources_after": {
+     "wall_field": [
+      {
+       "code": 84815190,
+       "disabled": false
+      },
+      {
+       "code": 50954680,
+       "disabled": false
+      }
+     ],
+     "wall_szone": [
+      {
+       "code": 24092792,
+       "disabled": false
+      }
+     ],
+     "wall_grave": []
+    }
+   },
+   "classification": "baseline_pieces_missing_within_replan_budget_not_proven_prevented"
+  },
+  {
+   "wall": "elf_unprotected",
+   "wall_description": {
+    "mzone": [
+     {
+      "code": 84815190,
+      "position": 1,
+      "sequence": 2
+     },
+     {
+      "code": 50954680,
+      "position": 1,
+      "sequence": 3
+     },
+     {
+      "code": 79606837,
+      "position": 1,
+      "sequence": 4
+     }
+    ],
+    "szone": [
+     {
+      "code": 24092792,
+      "position": 10,
+      "sequence": 0
+     }
+    ],
+    "grave": [],
+    "code": 84815190
+   },
+   "pair_replay": {
+    "replay": {
+     "ok": false,
+     "reason": "prompt_mismatch",
+     "step": 0,
+     "expected": "SELECT_IDLECMD",
+     "got": "SELECT_IDLECMD"
+    },
+    "pair_replay_equal": false
+   },
+   "wall_choice_code": 84815190,
+   "interference": null,
+   "replan": {
+    "nodes": 80,
+    "terminals": 70,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 1.9356,
+    "best_state": {
+     "turn_count": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 71278040,
+       "sequence": 3,
+       "disabled": true,
+       "overlays": []
+      },
+      {
+       "code": 86605184,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 71278040,
+       "sequence": 2,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 30342076,
+       "sequence": 5,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 59859086,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [
+      36521307,
+      59438930
+     ],
+     "our_grave": [
+      20455229,
+      24842059
+     ],
+     "our_removed": [
+      64865
+     ],
+     "opp_field": [
+      {
+       "code": 84815190,
+       "disabled": false
+      },
+      {
+       "code": 50954680,
+       "disabled": false
+      },
+      {
+       "code": 79606837,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [
+      {
+       "code": 24092792,
+       "disabled": false
+      }
+     ],
+     "opp_hand": [],
+     "opp_grave": [],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_sha256": "b644651e413a9bf72d1d65483b7bdbd64ce67b711977af8baaab266c6f8e5798",
+    "best_prefix_len": 50
+   },
+   "comparison": {
+    "baseline_field": [
+     64211118,
+     86605184
+    ],
+    "baseline_szone": [
+     87804365
+    ],
+    "replan_field": [
+     30342076,
+     59859086,
+     71278040,
+     86605184
+    ],
+    "replan_szone": [],
+    "baseline_field_present_in_replan": [
+     86605184
+    ],
+    "baseline_field_missing_in_replan": [
+     64211118
+    ],
+    "baseline_szone_present_in_replan": [],
+    "baseline_szone_missing_in_replan": [
+     87804365
+    ],
+    "replan_budget": [
+     "nodes"
+    ]
+   },
+   "pair_failure": {
+    "reason": "prompt_mismatch",
+    "step": 0
+   },
+   "classification": "pair_route_blocked_by_wall_presence_replanned_within_budget"
+  },
+  {
+   "wall": "elf_fuushi",
+   "wall_description": {
+    "mzone": [
+     {
+      "code": 84815190,
+      "position": 1,
+      "sequence": 2
+     },
+     {
+      "code": 50954680,
+      "position": 1,
+      "sequence": 3
+     },
+     {
+      "code": 33158448,
+      "position": 1,
+      "sequence": 1
+     }
+    ],
+    "szone": [
+     {
+      "code": 24092792,
+      "position": 10,
+      "sequence": 0
+     }
+    ],
+    "grave": [],
+    "code": 33158448
+   },
+   "pair_replay": {
+    "replay": {
+     "ok": true,
+     "steps": 146,
+     "hash_fallbacks": 1,
+     "prompt": "SELECT_CHAIN"
+    },
+    "pair_replay_equal": true
+   },
+   "wall_choice_code": 33158448,
+   "window_scan": {
+    "ok": false,
+    "reason": "no_window"
+   },
+   "replan": {
+    "nodes": 80,
+    "terminals": 56,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 0.8435,
+    "best_state": {
+     "turn_count": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      7100
+     ],
+     "our_field": [
+      {
+       "code": 86605184,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 46947713,
+       "sequence": 5,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 52698008,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [
+      87804365
+     ],
+     "our_hand": [],
+     "our_grave": [
+      20455229,
+      36521307,
+      59438930,
+      64865,
+      71278040,
+      71278040,
+      74652966,
+      24842059,
+      59859086,
+      68934651,
+      13203964
+     ],
+     "our_removed": [
+      27182739,
+      30342076
+     ],
+     "opp_field": [],
+     "opp_szone": [
+      {
+       "code": 24092792,
+       "disabled": false
+      }
+     ],
+     "opp_hand": [],
+     "opp_grave": [
+      84815190,
+      50954680,
+      33158448
+     ],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_sha256": "a6b4b4800bcda67ce6b1fda414c52a5cb543a3ab22709b79c42b9e4db3f3b67f",
+    "best_prefix_len": 131
+   },
+   "classification": "wall_not_offered_on_route"
+  }
+ ],
+ "notes": "one fixed opponent opening/order; pair replay verifies the baseline route with the wall present but passive; then one wall interruption, then opponent replan search; budget limits are reported, not treated as prevention"
+}

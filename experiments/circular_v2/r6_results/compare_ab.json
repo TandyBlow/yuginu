@@ -1,0 +1,660 @@
+{
+ "schema": "r6_compare_ab_v1",
+ "acceptance_loaded_offline": true,
+ "rows": [
+  {
+   "target": "math.field",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "math_field_core",
+    "math_full_board",
+    "math_field_pair64865"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "math_field_core",
+     "found": false,
+     "budget": [
+      "time"
+     ]
+    },
+    {
+     "run": "math_full_board",
+     "found": false,
+     "budget": [
+      "time"
+     ]
+    },
+    {
+     "run": "math_field_pair64865",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "math.set_trap",
+   "A_found": true,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "A_found_B_not_required_or_not_found",
+   "B_evidence": []
+  },
+  {
+   "target": "math.spell_trap_negate_via_grave",
+   "A_found": false,
+   "B_found": true,
+   "B_runs": [
+    "math_dump_negate_dragon"
+   ],
+   "classification": "A_missed_B_found",
+   "B_evidence": [
+    {
+     "run": "math_dump_negate_dragon",
+     "found": true,
+     "budget": [
+      "time"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "math.opponent_xyz",
+   "A_found": true,
+   "B_found": false,
+   "B_runs": [
+    "math_laplacian_material"
+   ],
+   "classification": "A_found_B_not_required_or_not_found",
+   "B_evidence": [
+    {
+     "run": "math_laplacian_material",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "math.opponent_material_graveyard_or_overlay",
+   "A_found": true,
+   "B_found": false,
+   "B_runs": [
+    "math_laplacian_material"
+   ],
+   "classification": "A_found_B_not_required_or_not_found",
+   "B_evidence": [
+    {
+     "run": "math_laplacian_material",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "math.optional_grave_74652966_link_13203964",
+   "A_found": true,
+   "B_found": true,
+   "B_runs": [
+    "math_grave_74652966_link_13203964"
+   ],
+   "classification": "A_found_and_B_found",
+   "B_evidence": [
+    {
+     "run": "math_grave_74652966_link_13203964",
+     "found": true,
+     "budget": [
+      "time"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "math.optional_field_68934651",
+   "A_found": true,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "A_found_B_not_required_or_not_found",
+   "B_evidence": []
+  },
+  {
+   "target": "elf.base",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_base_nat_3"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_base_nat_3",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_13597785.unprotected",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_unprotected_13597785"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_unprotected_13597785",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_13597785.unprotected.all_elf_runs",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_unprotected_13597785"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_unprotected_13597785",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_13597785.play_around",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_playaround_13597785"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_playaround_13597785",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_13597785.play_around.all_elf_runs",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_playaround_13597785"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_playaround_13597785",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_59581480.unprotected",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_base_59581480"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_base_59581480",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_59581480.unprotected.all_elf_runs",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_base_59581480"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_base_59581480",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_59581480.play_around",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_base_59581480"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_base_59581480",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_59581480.play_around.all_elf_runs",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_base_59581480"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_base_59581480",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_56651978.unprotected",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "single_card_no_legal_action_needs_another_elfnote_card",
+   "B_evidence": []
+  },
+  {
+   "target": "elf.g0.starter_56651978.unprotected.all_elf_runs",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "single_card_no_legal_action_needs_another_elfnote_card",
+   "B_evidence": []
+  },
+  {
+   "target": "elf.g0.starter_56651978.play_around",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "single_card_no_legal_action_needs_another_elfnote_card",
+   "B_evidence": []
+  },
+  {
+   "target": "elf.g0.starter_56651978.play_around.all_elf_runs",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "single_card_no_legal_action_needs_another_elfnote_card",
+   "B_evidence": []
+  },
+  {
+   "target": "elf.g0.starter_64491754.unprotected",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_base_64491754"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_base_64491754",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_64491754.unprotected.all_elf_runs",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_base_64491754"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_base_64491754",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_64491754.play_around",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_base_64491754"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_base_64491754",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g0.starter_64491754.play_around.all_elf_runs",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g1_base_64491754"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g1_base_64491754",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g1.starter_97556336.variant",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g2_97556336"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g2_97556336",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g1.starter_97556336.variant.all_elf_runs",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g2_97556336"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g2_97556336",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g1.starter_70488851.variant",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": []
+  },
+  {
+   "target": "elf.g1.starter_70488851.variant.all_elf_runs",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": []
+  },
+  {
+   "target": "elf.g1.starter_25661743.variant",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g2_25661743"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g2_25661743",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.g1.starter_25661743.variant.all_elf_runs",
+   "A_found": false,
+   "B_found": false,
+   "B_runs": [
+    "elf_g2_25661743"
+   ],
+   "classification": "budget_insufficient_not_proven_unreachable",
+   "B_evidence": [
+    {
+     "run": "elf_g2_25661743",
+     "found": false,
+     "budget": [
+      "nodes"
+     ]
+    }
+   ]
+  },
+  {
+   "target": "elf.opponent_turn_code_13597785",
+   "A_found": true,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "A_found_B_not_required_or_not_found",
+   "B_evidence": []
+  },
+  {
+   "target": "elf.opponent_turn_code_59581480",
+   "A_found": true,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "A_found_B_not_required_or_not_found",
+   "B_evidence": []
+  },
+  {
+   "target": "elf.opponent_turn_code_56651978",
+   "A_found": true,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "A_found_B_not_required_or_not_found",
+   "B_evidence": []
+  },
+  {
+   "target": "elf.opponent_turn_code_85976588",
+   "A_found": true,
+   "B_found": false,
+   "B_runs": [],
+   "classification": "A_found_B_not_required_or_not_found",
+   "B_evidence": []
+  }
+ ],
+ "summary": {
+  "rows": 34,
+  "A_found_rows": 9,
+  "B_found_rows": 2,
+  "both_found": 1,
+  "A_missed_B_found": 1,
+  "classes": {
+   "budget_insufficient_not_proven_unreachable": 20,
+   "A_found_B_not_required_or_not_found": 8,
+   "A_missed_B_found": 1,
+   "A_found_and_B_found": 1,
+   "single_card_no_legal_action_needs_another_elfnote_card": 4
+  }
+ },
+ "B_runs": [
+  {
+   "key": "math_field_core",
+   "found": false,
+   "matched_count": 0,
+   "nodes": 436,
+   "elapsed_sec": 30.0292,
+   "budget": [
+    "time"
+   ]
+  },
+  {
+   "key": "math_full_board",
+   "found": false,
+   "matched_count": 0,
+   "nodes": 384,
+   "elapsed_sec": 30.0062,
+   "budget": [
+    "time"
+   ]
+  },
+  {
+   "key": "math_field_pair64865",
+   "found": false,
+   "matched_count": 0,
+   "nodes": 600,
+   "elapsed_sec": 28.0026,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "math_dump_negate_dragon",
+   "found": true,
+   "matched_count": 2,
+   "nodes": 506,
+   "elapsed_sec": 30.076,
+   "budget": [
+    "time"
+   ]
+  },
+  {
+   "key": "math_laplacian_material",
+   "found": false,
+   "matched_count": 0,
+   "nodes": 600,
+   "elapsed_sec": 26.914,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "math_grave_74652966_link_13203964",
+   "found": true,
+   "matched_count": 80,
+   "nodes": 594,
+   "elapsed_sec": 30.0352,
+   "budget": [
+    "time"
+   ]
+  },
+  {
+   "key": "elf_base_nat_3",
+   "found": false,
+   "matched_count": 0,
+   "nodes": 600,
+   "elapsed_sec": 23.1016,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g1_unprotected_13597785",
+   "found": false,
+   "matched_count": 0,
+   "nodes": 600,
+   "elapsed_sec": 16.7903,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g1_playaround_13597785",
+   "found": false,
+   "matched_count": 0,
+   "nodes": 600,
+   "elapsed_sec": 16.188,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g1_base_59581480",
+   "found": false,
+   "matched_count": 0,
+   "nodes": 600,
+   "elapsed_sec": 15.9387,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g1_base_64491754",
+   "found": false,
+   "matched_count": 0,
+   "nodes": 600,
+   "elapsed_sec": 25.8767,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g2_97556336",
+   "found": false,
+   "matched_count": 0,
+   "nodes": 600,
+   "elapsed_sec": 16.2637,
+   "budget": [
+    "nodes"
+   ]
+  },
+  {
+   "key": "elf_g2_25661743",
+   "found": false,
+   "matched_count": 0,
+   "nodes": 600,
+   "elapsed_sec": 19.1486,
+   "budget": [
+    "nodes"
+   ]
+  }
+ ]
+}

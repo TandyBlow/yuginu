@@ -63,6 +63,8 @@ def setup_lua(spec):
             add(e, sp, sp, 0x10, i, 0x08)
     for i, c in enumerate(spec["opp_deck"]):
         add(c, op, op, 0x01, i, 0x08)
+    for i, c in enumerate(spec.get("opp_extra", ())):
+        add(c, op, op, 0x40, i, 0x08)
     for i, c in enumerate(spec["opp_hand"]):
         add(c, op, op, 0x02, i, 0x0A)
     for e in spec["opp_mzone"]:

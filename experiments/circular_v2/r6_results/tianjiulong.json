@@ -1,0 +1,3888 @@
+{
+ "schema": "r6_tianjiulong_v1",
+ "card": 70088809,
+ "baseline": {
+  "source": "elf_cand_single_13597785",
+  "prefix_sha256": "e5688129ad4d8e88b5f2cff1a532f294de9032fc1861b1ac803d5bba92e9e7d7",
+  "prefix_len": 35,
+  "hand": [
+   13597785,
+   2971090,
+   4035199,
+   4179849,
+   4392470
+  ],
+  "windows": [
+   {
+    "step": 7,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   },
+   {
+    "step": 17,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   }
+  ],
+  "no_tj_end_state": {
+   "turn_count": 2,
+   "phase": 4,
+   "lp": [
+    8000,
+    8000
+   ],
+   "our_field": [
+    {
+     "code": 5559570,
+     "sequence": 0,
+     "disabled": false,
+     "overlays": []
+    }
+   ],
+   "our_szone": [
+    24092792
+   ],
+   "our_hand": [
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "our_grave": [
+    13597785,
+    12375297
+   ],
+   "our_removed": [],
+   "opp_field": [],
+   "opp_szone": [],
+   "opp_hand": [
+    70088809,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_grave": [],
+   "opp_removed": []
+  },
+  "no_tj_metrics": {
+   "field_plus_szone_count": 2,
+   "field_monster_count": 1,
+   "has_5559570": true,
+   "has_24092792": true,
+   "opponent_tj_on_field": false
+  }
+ },
+ "hold_and_wait": {
+  "description": "same route; opponent declines every window",
+  "windows_available": 2,
+  "end_state": {
+   "turn_count": 2,
+   "phase": 4,
+   "lp": [
+    8000,
+    8000
+   ],
+   "our_field": [
+    {
+     "code": 5559570,
+     "sequence": 0,
+     "disabled": false,
+     "overlays": []
+    }
+   ],
+   "our_szone": [
+    24092792
+   ],
+   "our_hand": [
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "our_grave": [
+    13597785,
+    12375297
+   ],
+   "our_removed": [],
+   "opp_field": [],
+   "opp_szone": [],
+   "opp_hand": [
+    70088809,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_grave": [],
+   "opp_removed": []
+  },
+  "same_as_no_tj": true
+ },
+ "probabilities": {
+  "card": 70088809,
+  "copies_in_elfnote_main": 3,
+  "deck_size": 40,
+  "p_5": 0.33755060728744934,
+  "p_6": 0.39433198380566803,
+  "p_no_copy_5": 0.6624493927125507,
+  "formula": "1 - C(deck-copies, hand)/C(deck, hand)",
+  "notes": "5 = opening hand; 6 = opening plus draw before opponent main if going second; exact hypergeometric, no mulligan"
+ },
+ "scenarios": [
+  {
+   "window_step": 7,
+   "reveal_count": 1,
+   "replay": {
+    "ok": true,
+    "step": 7,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   },
+   "pre_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     70088809,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "pre_prompt": "SELECT_CHAIN",
+   "active_choices_at_window": [
+    "chain:0:c70088809:d1121420944:2:0",
+    "no_chain"
+   ],
+   "reveal_prompts_seen": 2,
+   "revealed_codes": [
+    5559570
+   ],
+   "send_extra_available": [],
+   "send_extra_chosen": null,
+   "destroy_targets_available": [],
+   "destroy_target_chosen": null,
+   "post_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     12375297
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [
+     {
+      "code": 70088809,
+      "disabled": false
+     }
+    ],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "restrictions_after": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": true
+    }
+   },
+   "entries_len": 17,
+   "core_errors": [],
+   "checks": {
+    "tj_specials_itself": true,
+    "send_extra_if_reveal_ge_3": true,
+    "destroy_if_reveal_eq_5": true
+   },
+   "replan": {
+    "nodes": 50,
+    "terminals": 63,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 0.8463,
+    "best_state": {
+     "turn_count": 2,
+     "phase": 1,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 13597785,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 5559570,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [
+      24092792
+     ],
+     "our_hand": [
+      4035199,
+      4179849,
+      4392470
+     ],
+     "our_grave": [
+      2971090,
+      12375297
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 70088809,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_len": 54,
+    "best_prefix_sha256": "5fb8f5bf9b71d33e278bca409e46d99d163758fb0b730436aea3729680f4ba2b"
+   },
+   "metrics_after_replan": {
+    "field_plus_szone_count": 3,
+    "field_monster_count": 2,
+    "has_5559570": true,
+    "has_24092792": true,
+    "opponent_tj_on_field": true
+   }
+  },
+  {
+   "window_step": 7,
+   "reveal_count": 2,
+   "replay": {
+    "ok": true,
+    "step": 7,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   },
+   "pre_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     70088809,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "pre_prompt": "SELECT_CHAIN",
+   "active_choices_at_window": [
+    "chain:0:c70088809:d1121420944:2:0",
+    "no_chain"
+   ],
+   "reveal_prompts_seen": 3,
+   "revealed_codes": [
+    5559570,
+    37675907
+   ],
+   "send_extra_available": [],
+   "send_extra_chosen": null,
+   "destroy_targets_available": [],
+   "destroy_target_chosen": null,
+   "post_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     12375297
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [
+     {
+      "code": 70088809,
+      "disabled": false
+     }
+    ],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "restrictions_after": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": true
+    }
+   },
+   "entries_len": 18,
+   "core_errors": [],
+   "checks": {
+    "tj_specials_itself": true,
+    "send_extra_if_reveal_ge_3": true,
+    "destroy_if_reveal_eq_5": true
+   },
+   "replan": {
+    "nodes": 50,
+    "terminals": 65,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 0.8543,
+    "best_state": {
+     "turn_count": 2,
+     "phase": 1,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 13597785,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 5559570,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [
+      24092792
+     ],
+     "our_hand": [
+      4035199,
+      4179849,
+      4392470
+     ],
+     "our_grave": [
+      2971090,
+      12375297
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 70088809,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_len": 55,
+    "best_prefix_sha256": "2f9c74a7e34a6882a523be86dd3004934f44f854eae2644a4bf1d0b86079f5c3"
+   },
+   "metrics_after_replan": {
+    "field_plus_szone_count": 3,
+    "field_monster_count": 2,
+    "has_5559570": true,
+    "has_24092792": true,
+    "opponent_tj_on_field": true
+   }
+  },
+  {
+   "window_step": 7,
+   "reveal_count": 3,
+   "replay": {
+    "ok": true,
+    "step": 7,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   },
+   "pre_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     70088809,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "pre_prompt": "SELECT_CHAIN",
+   "active_choices_at_window": [
+    "chain:0:c70088809:d1121420944:2:0",
+    "no_chain"
+   ],
+   "reveal_prompts_seen": 4,
+   "revealed_codes": [
+    5559570,
+    37675907,
+    50954680
+   ],
+   "send_extra_available": [
+    37675907,
+    5559570,
+    50954680
+   ],
+   "send_extra_chosen": 37675907,
+   "destroy_targets_available": [],
+   "destroy_target_chosen": null,
+   "post_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     12375297
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [
+     {
+      "code": 70088809,
+      "disabled": false
+     }
+    ],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     37675907
+    ],
+    "opp_removed": []
+   },
+   "restrictions_after": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": true
+    }
+   },
+   "entries_len": 20,
+   "core_errors": [],
+   "checks": {
+    "tj_specials_itself": true,
+    "send_extra_if_reveal_ge_3": true,
+    "destroy_if_reveal_eq_5": true
+   },
+   "replan": {
+    "nodes": 50,
+    "terminals": 65,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 0.8624,
+    "best_state": {
+     "turn_count": 2,
+     "phase": 1,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 13597785,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 5559570,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [
+      24092792
+     ],
+     "our_hand": [
+      4035199,
+      4179849,
+      4392470
+     ],
+     "our_grave": [
+      2971090,
+      12375297
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 70088809,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [
+      37675907
+     ],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_len": 57,
+    "best_prefix_sha256": "5b6ecefdaad5f35c73449a3af1009cd014f48839adb26460e1eb399b2fa61c9c"
+   },
+   "metrics_after_replan": {
+    "field_plus_szone_count": 3,
+    "field_monster_count": 2,
+    "has_5559570": true,
+    "has_24092792": true,
+    "opponent_tj_on_field": true
+   }
+  },
+  {
+   "window_step": 7,
+   "reveal_count": 4,
+   "replay": {
+    "ok": true,
+    "step": 7,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   },
+   "pre_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     70088809,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "pre_prompt": "SELECT_CHAIN",
+   "active_choices_at_window": [
+    "chain:0:c70088809:d1121420944:2:0",
+    "no_chain"
+   ],
+   "reveal_prompts_seen": 5,
+   "revealed_codes": [
+    5559570,
+    37675907,
+    50954680,
+    78693036
+   ],
+   "send_extra_available": [
+    37675907,
+    78693036,
+    5559570,
+    50954680
+   ],
+   "send_extra_chosen": 37675907,
+   "destroy_targets_available": [],
+   "destroy_target_chosen": null,
+   "post_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     12375297
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [
+     {
+      "code": 70088809,
+      "disabled": false
+     }
+    ],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     37675907
+    ],
+    "opp_removed": []
+   },
+   "restrictions_after": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": true
+    }
+   },
+   "entries_len": 21,
+   "core_errors": [],
+   "checks": {
+    "tj_specials_itself": true,
+    "send_extra_if_reveal_ge_3": true,
+    "destroy_if_reveal_eq_5": true
+   },
+   "replan": {
+    "nodes": 50,
+    "terminals": 65,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 1.2412,
+    "best_state": {
+     "turn_count": 2,
+     "phase": 1,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 13597785,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 5559570,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [
+      24092792
+     ],
+     "our_hand": [
+      4035199,
+      4179849,
+      4392470
+     ],
+     "our_grave": [
+      2971090,
+      12375297
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 70088809,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [
+      37675907
+     ],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_len": 58,
+    "best_prefix_sha256": "bdc5860b025617ff322c741151dd31810fd4310fe6a2894336e020cfe2782022"
+   },
+   "metrics_after_replan": {
+    "field_plus_szone_count": 3,
+    "field_monster_count": 2,
+    "has_5559570": true,
+    "has_24092792": true,
+    "opponent_tj_on_field": true
+   }
+  },
+  {
+   "window_step": 7,
+   "reveal_count": 5,
+   "replay": {
+    "ok": true,
+    "step": 7,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   },
+   "pre_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     70088809,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "pre_prompt": "SELECT_CHAIN",
+   "active_choices_at_window": [
+    "chain:0:c70088809:d1121420944:2:0",
+    "no_chain"
+   ],
+   "reveal_prompts_seen": 5,
+   "revealed_codes": [
+    5559570,
+    37675907,
+    50954680,
+    78693036,
+    60465049
+   ],
+   "send_extra_available": [
+    60465049,
+    37675907,
+    78693036,
+    5559570,
+    50954680
+   ],
+   "send_extra_chosen": 60465049,
+   "destroy_targets_available": [
+    13597785
+   ],
+   "destroy_target_chosen": 13597785,
+   "post_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     12375297
+    ],
+    "our_grave": [
+     13597785
+    ],
+    "our_removed": [],
+    "opp_field": [
+     {
+      "code": 70088809,
+      "disabled": false
+     }
+    ],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     60465049
+    ],
+    "opp_removed": []
+   },
+   "restrictions_after": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": true
+    }
+   },
+   "entries_len": 22,
+   "core_errors": [],
+   "checks": {
+    "tj_specials_itself": true,
+    "send_extra_if_reveal_ge_3": true,
+    "destroy_if_reveal_eq_5": true
+   },
+   "replan": {
+    "nodes": 22,
+    "terminals": 46,
+    "budget": [],
+    "elapsed_sec": 0.8791,
+    "best_state": {
+     "turn_count": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 12375297,
+       "sequence": 2,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [
+      2971090,
+      4035199,
+      4179849,
+      4392470
+     ],
+     "our_grave": [
+      13597785
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 70088809,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [
+      60465049
+     ],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_len": 29,
+    "best_prefix_sha256": "3851a57b90079eb827dada940ffe045c0a22352611dcfc99ca4f7f3b8f7b3451"
+   },
+   "metrics_after_replan": {
+    "field_plus_szone_count": 1,
+    "field_monster_count": 1,
+    "has_5559570": false,
+    "has_24092792": false,
+    "opponent_tj_on_field": true
+   }
+  },
+  {
+   "window_step": 17,
+   "reveal_count": 1,
+   "replay": {
+    "ok": true,
+    "step": 17,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   },
+   "pre_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 12375297,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     70088809,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "pre_prompt": "SELECT_CHAIN",
+   "active_choices_at_window": [
+    "chain:0:c70088809:d1121420944:2:0",
+    "no_chain"
+   ],
+   "reveal_prompts_seen": 2,
+   "revealed_codes": [
+    5559570
+   ],
+   "send_extra_available": [],
+   "send_extra_chosen": null,
+   "destroy_targets_available": [],
+   "destroy_target_chosen": null,
+   "post_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 5559570,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     24092792
+    ],
+    "our_grave": [
+     13597785,
+     12375297
+    ],
+    "our_removed": [],
+    "opp_field": [
+     {
+      "code": 70088809,
+      "disabled": false
+     }
+    ],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "restrictions_after": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": true
+    }
+   },
+   "entries_len": 38,
+   "core_errors": [],
+   "checks": {
+    "tj_specials_itself": true,
+    "send_extra_if_reveal_ge_3": true,
+    "destroy_if_reveal_eq_5": true
+   },
+   "replan": {
+    "nodes": 50,
+    "terminals": 72,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 1.5451,
+    "best_state": {
+     "turn_count": 2,
+     "phase": 1,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 13597785,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 5559570,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [
+      24092792
+     ],
+     "our_hand": [
+      2971090,
+      4035199,
+      4179849
+     ],
+     "our_grave": [
+      4392470,
+      12375297
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 70088809,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_len": 54,
+    "best_prefix_sha256": "fb845da07d23ecdf3546dd5309fa8b0da048b7af23710d0e98e8a5dc037065ed"
+   },
+   "metrics_after_replan": {
+    "field_plus_szone_count": 3,
+    "field_monster_count": 2,
+    "has_5559570": true,
+    "has_24092792": true,
+    "opponent_tj_on_field": true
+   }
+  },
+  {
+   "window_step": 17,
+   "reveal_count": 2,
+   "replay": {
+    "ok": true,
+    "step": 17,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   },
+   "pre_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 12375297,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     70088809,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "pre_prompt": "SELECT_CHAIN",
+   "active_choices_at_window": [
+    "chain:0:c70088809:d1121420944:2:0",
+    "no_chain"
+   ],
+   "reveal_prompts_seen": 3,
+   "revealed_codes": [
+    5559570,
+    37675907
+   ],
+   "send_extra_available": [],
+   "send_extra_chosen": null,
+   "destroy_targets_available": [],
+   "destroy_target_chosen": null,
+   "post_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 5559570,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     24092792
+    ],
+    "our_grave": [
+     13597785,
+     12375297
+    ],
+    "our_removed": [],
+    "opp_field": [
+     {
+      "code": 70088809,
+      "disabled": false
+     }
+    ],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "restrictions_after": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": true
+    }
+   },
+   "entries_len": 39,
+   "core_errors": [],
+   "checks": {
+    "tj_specials_itself": true,
+    "send_extra_if_reveal_ge_3": true,
+    "destroy_if_reveal_eq_5": true
+   },
+   "replan": {
+    "nodes": 50,
+    "terminals": 72,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 1.1774,
+    "best_state": {
+     "turn_count": 2,
+     "phase": 1,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 13597785,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 5559570,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [
+      24092792
+     ],
+     "our_hand": [
+      2971090,
+      4035199,
+      4179849
+     ],
+     "our_grave": [
+      4392470,
+      12375297
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 70088809,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_len": 55,
+    "best_prefix_sha256": "1c1f2fb00423c0dfaa7a57cddbadae0c540e864d9a97a7fb27ceb8d45f746218"
+   },
+   "metrics_after_replan": {
+    "field_plus_szone_count": 3,
+    "field_monster_count": 2,
+    "has_5559570": true,
+    "has_24092792": true,
+    "opponent_tj_on_field": true
+   }
+  },
+  {
+   "window_step": 17,
+   "reveal_count": 3,
+   "replay": {
+    "ok": true,
+    "step": 17,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   },
+   "pre_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 12375297,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     70088809,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "pre_prompt": "SELECT_CHAIN",
+   "active_choices_at_window": [
+    "chain:0:c70088809:d1121420944:2:0",
+    "no_chain"
+   ],
+   "reveal_prompts_seen": 4,
+   "revealed_codes": [
+    5559570,
+    37675907,
+    50954680
+   ],
+   "send_extra_available": [
+    5559570,
+    50954680,
+    37675907
+   ],
+   "send_extra_chosen": 5559570,
+   "destroy_targets_available": [],
+   "destroy_target_chosen": null,
+   "post_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 5559570,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     24092792
+    ],
+    "our_grave": [
+     13597785,
+     12375297
+    ],
+    "our_removed": [],
+    "opp_field": [
+     {
+      "code": 70088809,
+      "disabled": false
+     }
+    ],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     5559570
+    ],
+    "opp_removed": []
+   },
+   "restrictions_after": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": true
+    }
+   },
+   "entries_len": 41,
+   "core_errors": [],
+   "checks": {
+    "tj_specials_itself": true,
+    "send_extra_if_reveal_ge_3": true,
+    "destroy_if_reveal_eq_5": true
+   },
+   "replan": {
+    "nodes": 50,
+    "terminals": 72,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 1.5233,
+    "best_state": {
+     "turn_count": 2,
+     "phase": 1,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 13597785,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 5559570,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [
+      24092792
+     ],
+     "our_hand": [
+      2971090,
+      4035199,
+      4179849
+     ],
+     "our_grave": [
+      4392470,
+      12375297
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 70088809,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [
+      5559570
+     ],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_len": 57,
+    "best_prefix_sha256": "06ca0e46a037945c633b0c27e797d27ef9f8351f19b0928c0fb65cc8e577f7ef"
+   },
+   "metrics_after_replan": {
+    "field_plus_szone_count": 3,
+    "field_monster_count": 2,
+    "has_5559570": true,
+    "has_24092792": true,
+    "opponent_tj_on_field": true
+   }
+  },
+  {
+   "window_step": 17,
+   "reveal_count": 4,
+   "replay": {
+    "ok": true,
+    "step": 17,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   },
+   "pre_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 12375297,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     70088809,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "pre_prompt": "SELECT_CHAIN",
+   "active_choices_at_window": [
+    "chain:0:c70088809:d1121420944:2:0",
+    "no_chain"
+   ],
+   "reveal_prompts_seen": 5,
+   "revealed_codes": [
+    5559570,
+    37675907,
+    50954680,
+    78693036
+   ],
+   "send_extra_available": [
+    5559570,
+    50954680,
+    37675907,
+    78693036
+   ],
+   "send_extra_chosen": 5559570,
+   "destroy_targets_available": [],
+   "destroy_target_chosen": null,
+   "post_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 5559570,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     24092792
+    ],
+    "our_grave": [
+     13597785,
+     12375297
+    ],
+    "our_removed": [],
+    "opp_field": [
+     {
+      "code": 70088809,
+      "disabled": false
+     }
+    ],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     5559570
+    ],
+    "opp_removed": []
+   },
+   "restrictions_after": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": true
+    }
+   },
+   "entries_len": 42,
+   "core_errors": [],
+   "checks": {
+    "tj_specials_itself": true,
+    "send_extra_if_reveal_ge_3": true,
+    "destroy_if_reveal_eq_5": true
+   },
+   "replan": {
+    "nodes": 50,
+    "terminals": 72,
+    "budget": [
+     "nodes"
+    ],
+    "elapsed_sec": 1.4978,
+    "best_state": {
+     "turn_count": 2,
+     "phase": 1,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 13597785,
+       "sequence": 1,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 5559570,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [
+      24092792
+     ],
+     "our_hand": [
+      2971090,
+      4035199,
+      4179849
+     ],
+     "our_grave": [
+      4392470,
+      12375297
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 70088809,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [
+      5559570
+     ],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_len": 58,
+    "best_prefix_sha256": "f66f1cb057cd59c1789bc44b169fe1258e7c6f07eadc3808f2728587ce5e2ad9"
+   },
+   "metrics_after_replan": {
+    "field_plus_szone_count": 3,
+    "field_monster_count": 2,
+    "has_5559570": true,
+    "has_24092792": true,
+    "opponent_tj_on_field": true
+   }
+  },
+  {
+   "window_step": 17,
+   "reveal_count": 5,
+   "replay": {
+    "ok": true,
+    "step": 17,
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ]
+   },
+   "pre_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 12375297,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     70088809,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "pre_prompt": "SELECT_CHAIN",
+   "active_choices_at_window": [
+    "chain:0:c70088809:d1121420944:2:0",
+    "no_chain"
+   ],
+   "reveal_prompts_seen": 5,
+   "revealed_codes": [
+    5559570,
+    37675907,
+    50954680,
+    78693036,
+    60465049
+   ],
+   "send_extra_available": [
+    60465049,
+    5559570,
+    50954680,
+    37675907,
+    78693036
+   ],
+   "send_extra_chosen": 60465049,
+   "destroy_targets_available": [
+    12375297,
+    13597785
+   ],
+   "destroy_target_chosen": 12375297,
+   "post_state": {
+    "turn_count": 1,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [
+     12375297
+    ],
+    "our_removed": [],
+    "opp_field": [
+     {
+      "code": 70088809,
+      "disabled": false
+     }
+    ],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     60465049
+    ],
+    "opp_removed": []
+   },
+   "restrictions_after": {
+    "0": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": false
+    },
+    "1": {
+     "cannot_ss": false,
+     "cannot_summon": false,
+     "cannot_activate": true
+    }
+   },
+   "entries_len": 31,
+   "core_errors": [],
+   "checks": {
+    "tj_specials_itself": true,
+    "send_extra_if_reveal_ge_3": true,
+    "destroy_if_reveal_eq_5": true
+   },
+   "replan": {
+    "nodes": 1,
+    "terminals": 3,
+    "budget": [],
+    "elapsed_sec": 0.0536,
+    "best_state": {
+     "turn_count": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 13597785,
+       "sequence": 2,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [
+      2971090,
+      4035199,
+      4179849,
+      4392470
+     ],
+     "our_grave": [
+      12375297
+     ],
+     "our_removed": [],
+     "opp_field": [
+      {
+       "code": 70088809,
+       "disabled": false
+      }
+     ],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [
+      60465049
+     ],
+     "opp_removed": []
+    },
+    "best_termination": "voluntary_stop",
+    "best_prefix_len": 31,
+    "best_prefix_sha256": "ca7841dcaf35856a341417e4cce907539c15b742876dbdc12f535e944725c87b"
+   },
+   "metrics_after_replan": {
+    "field_plus_szone_count": 1,
+    "field_monster_count": 1,
+    "has_5559570": false,
+    "has_24092792": false,
+    "opponent_tj_on_field": true
+   }
+  }
+ ],
+ "avoidance_probes": [
+  {
+   "id": "mzone_monster_effect",
+   "notes": "opponent holds 天救龙 with full Synchro Extra",
+   "tj_window_opened": true,
+   "chain_choices": [
+    [
+     "chain:0:c70088809:d1121420944:2:0",
+     "no_chain"
+    ],
+    [
+     "no_chain"
+    ]
+   ],
+   "core_errors": [],
+   "chosen": "activate:c13597785:4:2:d217564560"
+  },
+  {
+   "id": "spell_effect",
+   "notes": "opponent holds 天救龙 with full Synchro Extra",
+   "tj_window_opened": false,
+   "chain_choices": [
+    [
+     "no_chain"
+    ],
+    [
+     "no_chain"
+    ]
+   ],
+   "core_errors": [],
+   "chosen": "activate:c64491754:2:0:d0"
+  },
+  {
+   "id": "hand_monster_effect",
+   "notes": "opponent holds 天救龙 with full Synchro Extra",
+   "tj_window_opened": false,
+   "chain_choices": [
+    [
+     "no_chain"
+    ],
+    [
+     "no_chain"
+    ]
+   ],
+   "core_errors": [],
+   "chosen": "chain:0:c56651978:d906431648:2:0"
+  },
+  {
+   "id": "proactive_passive_no_mzone_effect",
+   "notes": "summon 花诗 by procedure, then pass without activating its MZONE effect",
+   "end_ok": true,
+   "end_snapshot": {
+    "turn_player": 1,
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "deck_counts": [
+     39,
+     30
+    ],
+    "zones": {
+     "0": {
+      "hand": [
+       {
+        "code": 2971090,
+        "sequence": 0,
+        "position": 10,
+        "disabled": false,
+        "fid": 6
+       },
+       {
+        "code": 4035199,
+        "sequence": 1,
+        "position": 10,
+        "disabled": false,
+        "fid": 7
+       },
+       {
+        "code": 4179849,
+        "sequence": 2,
+        "position": 10,
+        "disabled": false,
+        "fid": 8
+       },
+       {
+        "code": 4392470,
+        "sequence": 3,
+        "position": 10,
+        "disabled": false,
+        "fid": 9
+       }
+      ],
+      "mzone": [
+       {
+        "code": 13597785,
+        "sequence": 2,
+        "position": 1,
+        "disabled": false,
+        "fid": 419,
+        "overlays": []
+       }
+      ],
+      "szone": [],
+      "grave": [],
+      "removed": [],
+      "extra": [
+       {
+        "code": 33158448,
+        "sequence": 0,
+        "position": 8,
+        "disabled": false,
+        "fid": 155
+       },
+       {
+        "code": 84815190,
+        "sequence": 1,
+        "position": 8,
+        "disabled": false,
+        "fid": 162
+       },
+       {
+        "code": 87188910,
+        "sequence": 2,
+        "position": 8,
+        "disabled": false,
+        "fid": 171
+       },
+       {
+        "code": 22850702,
+        "sequence": 3,
+        "position": 8,
+        "disabled": false,
+        "fid": 178
+       },
+       {
+        "code": 50954680,
+        "sequence": 4,
+        "position": 8,
+        "disabled": false,
+        "fid": 184
+       },
+       {
+        "code": 5559570,
+        "sequence": 5,
+        "position": 8,
+        "disabled": false,
+        "fid": 190
+       },
+       {
+        "code": 5914858,
+        "sequence": 6,
+        "position": 8,
+        "disabled": false,
+        "fid": 196
+       },
+       {
+        "code": 93125329,
+        "sequence": 7,
+        "position": 8,
+        "disabled": false,
+        "fid": 202
+       },
+       {
+        "code": 37675907,
+        "sequence": 8,
+        "position": 8,
+        "disabled": false,
+        "fid": 209
+       },
+       {
+        "code": 79606837,
+        "sequence": 9,
+        "position": 8,
+        "disabled": false,
+        "fid": 216
+       },
+       {
+        "code": 98506199,
+        "sequence": 10,
+        "position": 8,
+        "disabled": false,
+        "fid": 222
+       },
+       {
+        "code": 60465049,
+        "sequence": 11,
+        "position": 8,
+        "disabled": false,
+        "fid": 229
+       },
+       {
+        "code": 42302563,
+        "sequence": 12,
+        "position": 8,
+        "disabled": false,
+        "fid": 235
+       },
+       {
+        "code": 78693036,
+        "sequence": 13,
+        "position": 8,
+        "disabled": false,
+        "fid": 242
+       },
+       {
+        "code": 73580471,
+        "sequence": 14,
+        "position": 8,
+        "disabled": false,
+        "fid": 248
+       }
+      ],
+      "fzone": []
+     },
+     "1": {
+      "hand": [
+       {
+        "code": 70088809,
+        "sequence": 0,
+        "position": 10,
+        "disabled": false,
+        "fid": 382
+       },
+       {
+        "code": 89631139,
+        "sequence": 1,
+        "position": 10,
+        "disabled": false,
+        "fid": 384
+       },
+       {
+        "code": 89631139,
+        "sequence": 2,
+        "position": 10,
+        "disabled": false,
+        "fid": 385
+       },
+       {
+        "code": 89631139,
+        "sequence": 3,
+        "position": 10,
+        "disabled": false,
+        "fid": 386
+       },
+       {
+        "code": 89631139,
+        "sequence": 4,
+        "position": 10,
+        "disabled": false,
+        "fid": 387
+       }
+      ],
+      "mzone": [],
+      "szone": [],
+      "grave": [],
+      "removed": [],
+      "extra": [
+       {
+        "code": 5914858,
+        "sequence": 0,
+        "position": 8,
+        "disabled": false,
+        "fid": 284
+       },
+       {
+        "code": 42302563,
+        "sequence": 1,
+        "position": 8,
+        "disabled": false,
+        "fid": 290
+       },
+       {
+        "code": 73580471,
+        "sequence": 2,
+        "position": 8,
+        "disabled": false,
+        "fid": 296
+       },
+       {
+        "code": 93125329,
+        "sequence": 3,
+        "position": 8,
+        "disabled": false,
+        "fid": 302
+       },
+       {
+        "code": 79606837,
+        "sequence": 4,
+        "position": 8,
+        "disabled": false,
+        "fid": 309
+       },
+       {
+        "code": 33158448,
+        "sequence": 5,
+        "position": 8,
+        "disabled": false,
+        "fid": 317
+       },
+       {
+        "code": 98506199,
+        "sequence": 6,
+        "position": 8,
+        "disabled": false,
+        "fid": 323
+       },
+       {
+        "code": 84815190,
+        "sequence": 7,
+        "position": 8,
+        "disabled": false,
+        "fid": 330
+       },
+       {
+        "code": 87188910,
+        "sequence": 8,
+        "position": 8,
+        "disabled": false,
+        "fid": 339
+       },
+       {
+        "code": 22850702,
+        "sequence": 9,
+        "position": 8,
+        "disabled": false,
+        "fid": 346
+       },
+       {
+        "code": 60465049,
+        "sequence": 10,
+        "position": 8,
+        "disabled": false,
+        "fid": 353
+       },
+       {
+        "code": 78693036,
+        "sequence": 11,
+        "position": 8,
+        "disabled": false,
+        "fid": 360
+       },
+       {
+        "code": 50954680,
+        "sequence": 12,
+        "position": 8,
+        "disabled": false,
+        "fid": 366
+       },
+       {
+        "code": 37675907,
+        "sequence": 13,
+        "position": 8,
+        "disabled": false,
+        "fid": 373
+       },
+       {
+        "code": 5559570,
+        "sequence": 14,
+        "position": 8,
+        "disabled": false,
+        "fid": 379
+       }
+      ],
+      "fzone": []
+     }
+    },
+    "raw": [
+     1,
+     2,
+     4,
+     8000,
+     8000,
+     39,
+     30,
+     [
+      [
+       2971090,
+       0,
+       10,
+       0,
+       6
+      ],
+      [
+       4035199,
+       1,
+       10,
+       0,
+       7
+      ],
+      [
+       4179849,
+       2,
+       10,
+       0,
+       8
+      ],
+      [
+       4392470,
+       3,
+       10,
+       0,
+       9
+      ]
+     ],
+     [
+      [
+       13597785,
+       2,
+       1,
+       0,
+       [],
+       419,
+       []
+      ]
+     ],
+     [],
+     [],
+     [],
+     [
+      [
+       33158448,
+       0,
+       8,
+       0,
+       155
+      ],
+      [
+       84815190,
+       1,
+       8,
+       0,
+       162
+      ],
+      [
+       87188910,
+       2,
+       8,
+       0,
+       171
+      ],
+      [
+       22850702,
+       3,
+       8,
+       0,
+       178
+      ],
+      [
+       50954680,
+       4,
+       8,
+       0,
+       184
+      ],
+      [
+       5559570,
+       5,
+       8,
+       0,
+       190
+      ],
+      [
+       5914858,
+       6,
+       8,
+       0,
+       196
+      ],
+      [
+       93125329,
+       7,
+       8,
+       0,
+       202
+      ],
+      [
+       37675907,
+       8,
+       8,
+       0,
+       209
+      ],
+      [
+       79606837,
+       9,
+       8,
+       0,
+       216
+      ],
+      [
+       98506199,
+       10,
+       8,
+       0,
+       222
+      ],
+      [
+       60465049,
+       11,
+       8,
+       0,
+       229
+      ],
+      [
+       42302563,
+       12,
+       8,
+       0,
+       235
+      ],
+      [
+       78693036,
+       13,
+       8,
+       0,
+       242
+      ],
+      [
+       73580471,
+       14,
+       8,
+       0,
+       248
+      ]
+     ],
+     [
+      [
+       70088809,
+       0,
+       10,
+       0,
+       382
+      ],
+      [
+       89631139,
+       1,
+       10,
+       0,
+       384
+      ],
+      [
+       89631139,
+       2,
+       10,
+       0,
+       385
+      ],
+      [
+       89631139,
+       3,
+       10,
+       0,
+       386
+      ],
+      [
+       89631139,
+       4,
+       10,
+       0,
+       387
+      ]
+     ],
+     [],
+     [],
+     [],
+     [],
+     [
+      [
+       5914858,
+       0,
+       8,
+       0,
+       284
+      ],
+      [
+       42302563,
+       1,
+       8,
+       0,
+       290
+      ],
+      [
+       73580471,
+       2,
+       8,
+       0,
+       296
+      ],
+      [
+       93125329,
+       3,
+       8,
+       0,
+       302
+      ],
+      [
+       79606837,
+       4,
+       8,
+       0,
+       309
+      ],
+      [
+       33158448,
+       5,
+       8,
+       0,
+       317
+      ],
+      [
+       98506199,
+       6,
+       8,
+       0,
+       323
+      ],
+      [
+       84815190,
+       7,
+       8,
+       0,
+       330
+      ],
+      [
+       87188910,
+       8,
+       8,
+       0,
+       339
+      ],
+      [
+       22850702,
+       9,
+       8,
+       0,
+       346
+      ],
+      [
+       60465049,
+       10,
+       8,
+       0,
+       353
+      ],
+      [
+       78693036,
+       11,
+       8,
+       0,
+       360
+      ],
+      [
+       50954680,
+       12,
+       8,
+       0,
+       366
+      ],
+      [
+       37675907,
+       13,
+       8,
+       0,
+       373
+      ],
+      [
+       5559570,
+       14,
+       8,
+       0,
+       379
+      ]
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      [
+       [
+        85976588,
+        38,
+        13
+       ],
+       [
+        14558127,
+        37,
+        15
+       ],
+       [
+        64491754,
+        36,
+        19
+       ],
+       [
+        25661743,
+        35,
+        22
+       ],
+       [
+        97556336,
+        34,
+        26
+       ],
+       [
+        12375297,
+        33,
+        30
+       ],
+       [
+        9742784,
+        32,
+        33
+       ],
+       [
+        25661743,
+        31,
+        36
+       ],
+       [
+        56651978,
+        30,
+        41
+       ],
+       [
+        10266279,
+        29,
+        48
+       ],
+       [
+        42141493,
+        28,
+        50
+       ],
+       [
+        13597785,
+        27,
+        54
+       ],
+       [
+        94145021,
+        26,
+        57
+       ],
+       [
+        24092792,
+        25,
+        61
+       ],
+       [
+        42141493,
+        24,
+        63
+       ],
+       [
+        70488851,
+        23,
+        73
+       ],
+       [
+        70088809,
+        22,
+        75
+       ],
+       [
+        23434538,
+        21,
+        77
+       ],
+       [
+        97268402,
+        20,
+        79
+       ],
+       [
+        70088809,
+        19,
+        81
+       ],
+       [
+        70488851,
+        18,
+        91
+       ],
+       [
+        59438930,
+        17,
+        93
+       ],
+       [
+        56651978,
+        16,
+        98
+       ],
+       [
+        97268402,
+        15,
+        100
+       ],
+       [
+        42141493,
+        14,
+        102
+       ],
+       [
+        64491754,
+        13,
+        106
+       ],
+       [
+        59581480,
+        12,
+        110
+       ],
+       [
+        13597785,
+        11,
+        114
+       ],
+       [
+        14558127,
+        10,
+        116
+       ],
+       [
+        97556336,
+        9,
+        120
+       ],
+       [
+        94145021,
+        8,
+        122
+       ],
+       [
+        14558127,
+        7,
+        124
+       ],
+       [
+        70088809,
+        6,
+        126
+       ],
+       [
+        56651978,
+        5,
+        131
+       ],
+       [
+        59581480,
+        4,
+        135
+       ],
+       [
+        59581480,
+        3,
+        139
+       ],
+       [
+        97268402,
+        2,
+        141
+       ],
+       [
+        12375297,
+        1,
+        145
+       ],
+       [
+        25661743,
+        0,
+        148
+       ]
+      ],
+      [
+       [
+        89631139,
+        29,
+        250
+       ],
+       [
+        89631139,
+        28,
+        251
+       ],
+       [
+        89631139,
+        27,
+        252
+       ],
+       [
+        89631139,
+        26,
+        253
+       ],
+       [
+        89631139,
+        25,
+        254
+       ],
+       [
+        89631139,
+        24,
+        255
+       ],
+       [
+        89631139,
+        23,
+        256
+       ],
+       [
+        89631139,
+        22,
+        257
+       ],
+       [
+        89631139,
+        21,
+        258
+       ],
+       [
+        89631139,
+        20,
+        259
+       ],
+       [
+        89631139,
+        19,
+        260
+       ],
+       [
+        89631139,
+        18,
+        261
+       ],
+       [
+        89631139,
+        17,
+        262
+       ],
+       [
+        89631139,
+        16,
+        263
+       ],
+       [
+        89631139,
+        15,
+        264
+       ],
+       [
+        89631139,
+        14,
+        265
+       ],
+       [
+        89631139,
+        13,
+        266
+       ],
+       [
+        89631139,
+        12,
+        267
+       ],
+       [
+        89631139,
+        11,
+        268
+       ],
+       [
+        89631139,
+        10,
+        269
+       ],
+       [
+        89631139,
+        9,
+        270
+       ],
+       [
+        89631139,
+        8,
+        271
+       ],
+       [
+        89631139,
+        7,
+        272
+       ],
+       [
+        89631139,
+        6,
+        273
+       ],
+       [
+        89631139,
+        5,
+        274
+       ],
+       [
+        89631139,
+        4,
+        275
+       ],
+       [
+        89631139,
+        3,
+        276
+       ],
+       [
+        89631139,
+        2,
+        277
+       ],
+       [
+        89631139,
+        1,
+        278
+       ],
+       [
+        89631139,
+        0,
+        279
+       ]
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "normal_summon_activity": [
+     0,
+     0
+    ],
+    "deck_order": [
+     [
+      {
+       "code": 85976588,
+       "sequence": 38,
+       "fid": 13
+      },
+      {
+       "code": 14558127,
+       "sequence": 37,
+       "fid": 15
+      },
+      {
+       "code": 64491754,
+       "sequence": 36,
+       "fid": 19
+      },
+      {
+       "code": 25661743,
+       "sequence": 35,
+       "fid": 22
+      },
+      {
+       "code": 97556336,
+       "sequence": 34,
+       "fid": 26
+      },
+      {
+       "code": 12375297,
+       "sequence": 33,
+       "fid": 30
+      },
+      {
+       "code": 9742784,
+       "sequence": 32,
+       "fid": 33
+      },
+      {
+       "code": 25661743,
+       "sequence": 31,
+       "fid": 36
+      },
+      {
+       "code": 56651978,
+       "sequence": 30,
+       "fid": 41
+      },
+      {
+       "code": 10266279,
+       "sequence": 29,
+       "fid": 48
+      },
+      {
+       "code": 42141493,
+       "sequence": 28,
+       "fid": 50
+      },
+      {
+       "code": 13597785,
+       "sequence": 27,
+       "fid": 54
+      },
+      {
+       "code": 94145021,
+       "sequence": 26,
+       "fid": 57
+      },
+      {
+       "code": 24092792,
+       "sequence": 25,
+       "fid": 61
+      },
+      {
+       "code": 42141493,
+       "sequence": 24,
+       "fid": 63
+      },
+      {
+       "code": 70488851,
+       "sequence": 23,
+       "fid": 73
+      },
+      {
+       "code": 70088809,
+       "sequence": 22,
+       "fid": 75
+      },
+      {
+       "code": 23434538,
+       "sequence": 21,
+       "fid": 77
+      },
+      {
+       "code": 97268402,
+       "sequence": 20,
+       "fid": 79
+      },
+      {
+       "code": 70088809,
+       "sequence": 19,
+       "fid": 81
+      },
+      {
+       "code": 70488851,
+       "sequence": 18,
+       "fid": 91
+      },
+      {
+       "code": 59438930,
+       "sequence": 17,
+       "fid": 93
+      },
+      {
+       "code": 56651978,
+       "sequence": 16,
+       "fid": 98
+      },
+      {
+       "code": 97268402,
+       "sequence": 15,
+       "fid": 100
+      },
+      {
+       "code": 42141493,
+       "sequence": 14,
+       "fid": 102
+      },
+      {
+       "code": 64491754,
+       "sequence": 13,
+       "fid": 106
+      },
+      {
+       "code": 59581480,
+       "sequence": 12,
+       "fid": 110
+      },
+      {
+       "code": 13597785,
+       "sequence": 11,
+       "fid": 114
+      },
+      {
+       "code": 14558127,
+       "sequence": 10,
+       "fid": 116
+      },
+      {
+       "code": 97556336,
+       "sequence": 9,
+       "fid": 120
+      },
+      {
+       "code": 94145021,
+       "sequence": 8,
+       "fid": 122
+      },
+      {
+       "code": 14558127,
+       "sequence": 7,
+       "fid": 124
+      },
+      {
+       "code": 70088809,
+       "sequence": 6,
+       "fid": 126
+      },
+      {
+       "code": 56651978,
+       "sequence": 5,
+       "fid": 131
+      },
+      {
+       "code": 59581480,
+       "sequence": 4,
+       "fid": 135
+      },
+      {
+       "code": 59581480,
+       "sequence": 3,
+       "fid": 139
+      },
+      {
+       "code": 97268402,
+       "sequence": 2,
+       "fid": 141
+      },
+      {
+       "code": 12375297,
+       "sequence": 1,
+       "fid": 145
+      },
+      {
+       "code": 25661743,
+       "sequence": 0,
+       "fid": 148
+      }
+     ],
+     [
+      {
+       "code": 89631139,
+       "sequence": 29,
+       "fid": 250
+      },
+      {
+       "code": 89631139,
+       "sequence": 28,
+       "fid": 251
+      },
+      {
+       "code": 89631139,
+       "sequence": 27,
+       "fid": 252
+      },
+      {
+       "code": 89631139,
+       "sequence": 26,
+       "fid": 253
+      },
+      {
+       "code": 89631139,
+       "sequence": 25,
+       "fid": 254
+      },
+      {
+       "code": 89631139,
+       "sequence": 24,
+       "fid": 255
+      },
+      {
+       "code": 89631139,
+       "sequence": 23,
+       "fid": 256
+      },
+      {
+       "code": 89631139,
+       "sequence": 22,
+       "fid": 257
+      },
+      {
+       "code": 89631139,
+       "sequence": 21,
+       "fid": 258
+      },
+      {
+       "code": 89631139,
+       "sequence": 20,
+       "fid": 259
+      },
+      {
+       "code": 89631139,
+       "sequence": 19,
+       "fid": 260
+      },
+      {
+       "code": 89631139,
+       "sequence": 18,
+       "fid": 261
+      },
+      {
+       "code": 89631139,
+       "sequence": 17,
+       "fid": 262
+      },
+      {
+       "code": 89631139,
+       "sequence": 16,
+       "fid": 263
+      },
+      {
+       "code": 89631139,
+       "sequence": 15,
+       "fid": 264
+      },
+      {
+       "code": 89631139,
+       "sequence": 14,
+       "fid": 265
+      },
+      {
+       "code": 89631139,
+       "sequence": 13,
+       "fid": 266
+      },
+      {
+       "code": 89631139,
+       "sequence": 12,
+       "fid": 267
+      },
+      {
+       "code": 89631139,
+       "sequence": 11,
+       "fid": 268
+      },
+      {
+       "code": 89631139,
+       "sequence": 10,
+       "fid": 269
+      },
+      {
+       "code": 89631139,
+       "sequence": 9,
+       "fid": 270
+      },
+      {
+       "code": 89631139,
+       "sequence": 8,
+       "fid": 271
+      },
+      {
+       "code": 89631139,
+       "sequence": 7,
+       "fid": 272
+      },
+      {
+       "code": 89631139,
+       "sequence": 6,
+       "fid": 273
+      },
+      {
+       "code": 89631139,
+       "sequence": 5,
+       "fid": 274
+      },
+      {
+       "code": 89631139,
+       "sequence": 4,
+       "fid": 275
+      },
+      {
+       "code": 89631139,
+       "sequence": 3,
+       "fid": 276
+      },
+      {
+       "code": 89631139,
+       "sequence": 2,
+       "fid": 277
+      },
+      {
+       "code": 89631139,
+       "sequence": 1,
+       "fid": 278
+      },
+      {
+       "code": 89631139,
+       "sequence": 0,
+       "fid": 279
+      }
+     ]
+    ],
+    "activity": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "dyn_effects": {},
+    "player_effects": {
+     "0": [
+      [
+       8193,
+       2058,
+       0
+      ],
+      [
+       1012,
+       2058,
+       0
+      ]
+     ]
+    },
+    "flags": {},
+    "restrictions": {
+     "0": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    },
+    "chain": [],
+    "blocked_effects": []
+   },
+   "reached_opponent_main": true,
+   "tj_windows_along_line": 0,
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     70088809,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "core_errors": [],
+   "checks": {
+    "no_tj_window": true,
+    "huashi_on_field": true,
+    "tj_not_on_field": true
+   }
+  }
+ ],
+ "conditional_expectations": {
+  "w7_k1_field_plus_szone_count": {
+   "no_tj": 2.0,
+   "tj": 3.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 2.337550607287449,
+   "avoidance": 1,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k1_has_5559570": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k1_has_24092792": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k2_field_plus_szone_count": {
+   "no_tj": 2.0,
+   "tj": 3.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 2.337550607287449,
+   "avoidance": 1,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k2_has_5559570": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k2_has_24092792": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k3_field_plus_szone_count": {
+   "no_tj": 2.0,
+   "tj": 3.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 2.337550607287449,
+   "avoidance": 1,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k3_has_5559570": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k3_has_24092792": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k4_field_plus_szone_count": {
+   "no_tj": 2.0,
+   "tj": 3.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 2.337550607287449,
+   "avoidance": 1,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k4_has_5559570": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k4_has_24092792": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k5_field_plus_szone_count": {
+   "no_tj": 2.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.6624493927125505,
+   "avoidance": 1,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k5_has_5559570": {
+   "no_tj": 1.0,
+   "tj": 0.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 0.6624493927125507,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w7_k5_has_24092792": {
+   "no_tj": 1.0,
+   "tj": 0.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 0.6624493927125507,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k1_field_plus_szone_count": {
+   "no_tj": 2.0,
+   "tj": 3.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 2.337550607287449,
+   "avoidance": 1,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k1_has_5559570": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k1_has_24092792": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k2_field_plus_szone_count": {
+   "no_tj": 2.0,
+   "tj": 3.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 2.337550607287449,
+   "avoidance": 1,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k2_has_5559570": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k2_has_24092792": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k3_field_plus_szone_count": {
+   "no_tj": 2.0,
+   "tj": 3.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 2.337550607287449,
+   "avoidance": 1,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k3_has_5559570": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k3_has_24092792": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k4_field_plus_szone_count": {
+   "no_tj": 2.0,
+   "tj": 3.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 2.337550607287449,
+   "avoidance": 1,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k4_has_5559570": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k4_has_24092792": {
+   "no_tj": 1.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.0,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k5_field_plus_szone_count": {
+   "no_tj": 2.0,
+   "tj": 1.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 1.6624493927125505,
+   "avoidance": 1,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k5_has_5559570": {
+   "no_tj": 1.0,
+   "tj": 0.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 0.6624493927125507,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  },
+  "w17_k5_has_24092792": {
+   "no_tj": 1.0,
+   "tj": 0.0,
+   "p5": 0.33755060728744934,
+   "expected_at_p5": 0.6624493927125507,
+   "avoidance": false,
+   "threshold_p_where_expected_lt_avoidance": null
+  }
+ },
+ "hidden_information_note": "baseline route is public-info compliant; proactive avoidance probe uses actions whose activation location is not MZONE; full-info pressure test is the per-window reveal sweep, not a route switch before public reveal"
+}

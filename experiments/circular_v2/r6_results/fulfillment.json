@@ -1,0 +1,2749 @@
+{
+ "schema": "r6_fulfillment_v1",
+ "elapsed_sec": 0.791,
+ "math": {
+  "spell_trap_negate_via_grave": {
+   "id": "math.spell_trap_negate_via_grave",
+   "deck": "原神_candidate.ydk",
+   "source": "discovered_B_route:math_dump_negate_dragon",
+   "notes": "64211118 field + 92422871 grave from B route; opponent Raigeki",
+   "opp_code": 12580477,
+   "our_codes": [
+    92422871
+   ],
+   "replay": {
+    "ok": true,
+    "steps": 114,
+    "hash_fallbacks": 0,
+    "prompt": "SELECT_CHAIN"
+   },
+   "reached_opponent_main": true,
+   "ok": true,
+   "reason": null,
+   "code": 12580477,
+   "choice": "activate:c12580477:2:0:d0",
+   "activations": [
+    {
+     "code": 12580477,
+     "controller": 1,
+     "desc_code": 0
+    },
+    {
+     "code": 92422871,
+     "controller": 0,
+     "desc_code": 92422871
+    }
+   ],
+   "chain_negated": 1,
+   "chain_disabled": 0,
+   "chain_solved": 1,
+   "chain_offers": [
+    {
+     "step": 122,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c92422871:d1478765937:16:10",
+      "chain:1:c64211118:d1027377888:4:5",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 124,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c64211118:d1027377888:4:5",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 126,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c64211118:d1027377888:4:5",
+      "no_chain"
+     ]
+    }
+   ],
+   "prompt": "SELECT_IDLECMD",
+   "core_errors": [],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 30342076,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 64211118,
+      "sequence": 5,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     20455229,
+     87804365
+    ],
+    "our_grave": [
+     36521307,
+     59438930,
+     64865,
+     71278040,
+     71278040,
+     36521307,
+     36521307,
+     24842059,
+     59859086,
+     85692042
+    ],
+    "our_removed": [
+     27182739,
+     92422871
+    ],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     14558127,
+     12375297,
+     97268402,
+     14558127
+    ],
+    "opp_grave": [
+     12580477
+    ],
+    "opp_removed": []
+   },
+   "checks": {
+    "opponent_spell_activation_negated": true,
+    "chain_disabled_effect_negate": false,
+    "our_field_kept": true,
+    "92422871_left_grave": true,
+    "92422871_banished": true
+   }
+  },
+  "accord": [
+   {
+    "id": "math.accord_monster_negate",
+    "deck": "原神_candidate.ydk",
+    "source": "controlled_reconstructed",
+    "notes": "39138610 in linked zone with 59859086; opponent Maxx C monster effect from hand",
+    "opp_code": 23434538,
+    "our_codes": [
+     39138610
+    ],
+    "reached_opponent_main": true,
+    "ok": true,
+    "reason": null,
+    "code": 23434538,
+    "choice": "activate:c23434538:2:0:d374952608",
+    "activations": [
+     {
+      "code": 23434538,
+      "controller": 1,
+      "desc_code": 23434538
+     },
+     {
+      "code": 39138610,
+      "controller": 0,
+      "desc_code": 39138610
+     }
+    ],
+    "chain_negated": 1,
+    "chain_disabled": 0,
+    "chain_solved": 1,
+    "chain_offers": [
+     {
+      "step": 8,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c39138610:d626217761:4:2",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 11,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "step": 13,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ],
+    "prompt": "SELECT_IDLECMD",
+    "core_errors": [],
+    "state": {
+     "turn_count": 2,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 39138610,
+       "sequence": 2,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "our_grave": [
+      59859086
+     ],
+     "our_removed": [],
+     "opp_field": [],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [
+      23434538
+     ],
+     "opp_removed": []
+    },
+    "checks": {
+     "opponent_activation_negated": true,
+     "released_link_in_linked_zone": true,
+     "link_remains_on_field": true
+    }
+   },
+   {
+    "id": "math.accord_spell_negate",
+    "deck": "原神_candidate.ydk",
+    "source": "controlled_reconstructed",
+    "notes": "39138610 in linked zone with 59859086; opponent Raigeki spell activation",
+    "opp_code": 12580477,
+    "our_codes": [
+     39138610
+    ],
+    "reached_opponent_main": true,
+    "ok": true,
+    "reason": null,
+    "code": 12580477,
+    "choice": "activate:c12580477:2:0:d0",
+    "activations": [
+     {
+      "code": 12580477,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 39138610,
+      "controller": 0,
+      "desc_code": 39138610
+     }
+    ],
+    "chain_negated": 1,
+    "chain_disabled": 0,
+    "chain_solved": 1,
+    "chain_offers": [
+     {
+      "step": 4,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c39138610:d626217761:4:2",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "step": 9,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ],
+    "prompt": "SELECT_IDLECMD",
+    "core_errors": [],
+    "state": {
+     "turn_count": 2,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 39138610,
+       "sequence": 2,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "our_grave": [
+      59859086
+     ],
+     "our_removed": [],
+     "opp_field": [],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [],
+     "opp_removed": [
+      12580477
+     ]
+    },
+    "checks": {
+     "opponent_activation_negated": true,
+     "released_link_in_linked_zone": true,
+     "link_remains_on_field": true
+    }
+   },
+   {
+    "id": "math.accord_trap_negate",
+    "deck": "原神_candidate.ydk",
+    "source": "controlled_reconstructed",
+    "notes": "39138610 in linked zone with 59859086; opponent Impermanence trap activation from hand",
+    "opp_code": 10045474,
+    "our_codes": [
+     39138610
+    ],
+    "reached_opponent_main": true,
+    "ok": true,
+    "reason": null,
+    "code": 10045474,
+    "choice": "activate:c10045474:2:0:d0",
+    "activations": [
+     {
+      "code": 10045474,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 39138610,
+      "controller": 0,
+      "desc_code": 39138610
+     }
+    ],
+    "chain_negated": 1,
+    "chain_disabled": 0,
+    "chain_solved": 1,
+    "chain_offers": [
+     {
+      "step": 10,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c39138610:d626217761:4:2",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 13,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "step": 15,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ],
+    "prompt": "SELECT_IDLECMD",
+    "core_errors": [],
+    "state": {
+     "turn_count": 2,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 39138610,
+       "sequence": 2,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "our_grave": [
+      59859086
+     ],
+     "our_removed": [],
+     "opp_field": [],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [],
+     "opp_removed": [
+      10045474
+     ]
+    },
+    "checks": {
+     "opponent_activation_negated": true,
+     "released_link_in_linked_zone": true,
+     "link_remains_on_field": true
+    }
+   },
+   {
+    "id": "math.accord_unlinked_no_cost",
+    "deck": "原神_candidate.ydk",
+    "source": "controlled_reconstructed",
+    "notes": "39138610 without Link monster in linked zone",
+    "opp_code": 12580477,
+    "our_codes": [
+     39138610
+    ],
+    "reached_opponent_main": true,
+    "ok": true,
+    "reason": null,
+    "code": 12580477,
+    "choice": "activate:c12580477:2:0:d0",
+    "activations": [
+     {
+      "code": 12580477,
+      "controller": 1,
+      "desc_code": 0
+     }
+    ],
+    "chain_negated": 0,
+    "chain_disabled": 0,
+    "chain_solved": 1,
+    "chain_offers": [
+     {
+      "step": 4,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ],
+    "prompt": "SELECT_IDLECMD",
+    "core_errors": [],
+    "state": {
+     "turn_count": 2,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [],
+     "our_szone": [],
+     "our_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "our_grave": [
+      39138610
+     ],
+     "our_removed": [],
+     "opp_field": [],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [
+      12580477
+     ],
+     "opp_removed": []
+    },
+    "checks": {
+     "no_accord_activation": true,
+     "opponent_spell_resolved": true
+    }
+   },
+   {
+    "id": "math.accord_once_per_turn",
+    "deck": "原神_candidate.ydk",
+    "source": "controlled_reconstructed",
+    "notes": "two opponent spells; Accord SetCountLimit(1,id)",
+    "reached_opponent_main": true,
+    "first": {
+     "ok": true,
+     "activations": [
+      {
+       "code": 12580477,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 39138610,
+       "controller": 0,
+       "desc_code": 39138610
+      }
+     ],
+     "chain_negated": 1,
+     "chain_disabled": 0,
+     "chain_offers": [
+      {
+       "step": 4,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c39138610:d626217761:4:2",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 7,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      },
+      {
+       "step": 9,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      }
+     ]
+    },
+    "second": {
+     "ok": true,
+     "activations": [
+      {
+       "code": 12580477,
+       "controller": 1,
+       "desc_code": 0
+      }
+     ],
+     "chain_negated": 0,
+     "chain_disabled": 0,
+     "chain_offers": [
+      {
+       "step": 12,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      },
+      {
+       "step": 15,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      }
+     ]
+    },
+    "checks": {
+     "first_negated": true,
+     "second_accord_not_offered": true
+    },
+    "state": {
+     "turn_count": 2,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [],
+     "our_szone": [],
+     "our_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "our_grave": [
+      39138610,
+      59859086,
+      30342076
+     ],
+     "our_removed": [],
+     "opp_field": [],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [
+      12580477
+     ],
+     "opp_removed": [
+      12580477
+     ]
+    }
+   }
+  ],
+  "superfact": {
+   "id": "math.superfact_laplacian_flow",
+   "deck": "原神_candidate.ydk",
+   "source": "controlled_reconstructed",
+   "notes": "opponent Pot of Greed; chain 87804365; Xyz 88021907",
+   "summon_chain": {
+    "ok": true,
+    "activations": [
+     {
+      "code": 55144522,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 87804365,
+      "controller": 0,
+      "desc_code": 0
+     },
+     {
+      "code": 88021907,
+      "controller": 0,
+      "desc_code": 88021907
+     }
+    ],
+    "chain_negated": 0,
+    "chain_disabled": 0,
+    "chain_offers": [
+     {
+      "step": 14,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c87804365:d0:8:0",
+       "chain:1:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 20,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 31,
+      "prompt": "SELECT_EFFECTYN",
+      "labels": [
+       "yes:c88021907",
+       "no:c88021907"
+      ]
+     },
+     {
+      "step": 37,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 41,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     }
+    ],
+    "core_errors": []
+   },
+   "after_summon": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 88021907,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 64211118,
+      "sequence": 5,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [
+     87804365,
+     36521307,
+     27182739,
+     17946349
+    ],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     23434538,
+     23434538,
+     55144522
+    ],
+    "opp_grave": [
+     55144522,
+     23434538,
+     89631139,
+     10045474
+    ],
+    "opp_removed": []
+   },
+   "send_checks": {
+    "opponent_hand_card_sent": true,
+    "opponent_monster_sent": true,
+    "opponent_spell_trap_sent": true,
+    "xyz_88021907_on_our_field": true
+   },
+   "granted_negate": {
+    "ok": true,
+    "activations": [
+     {
+      "code": 23434538,
+      "controller": 1,
+      "desc_code": 23434538
+     },
+     {
+      "code": 88021907,
+      "controller": 0,
+      "desc_code": 17946349
+     }
+    ],
+    "chain_negated": 0,
+    "chain_disabled": 1,
+    "chain_offers": [
+     {
+      "step": 43,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "chain:1:c88021907:d287141585:4:0",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 45,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 47,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     }
+    ],
+    "core_errors": [],
+    "state": {
+     "turn_count": 2,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 88021907,
+       "sequence": 0,
+       "disabled": false,
+       "overlays": []
+      },
+      {
+       "code": 64211118,
+       "sequence": 5,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "our_grave": [
+      87804365,
+      36521307,
+      27182739,
+      17946349
+     ],
+     "our_removed": [],
+     "opp_field": [],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      23434538,
+      55144522
+     ],
+     "opp_grave": [
+      55144522,
+      23434538,
+      23434538,
+      89631139,
+      10045474
+     ],
+     "opp_removed": []
+    }
+   },
+   "second_use_same_turn": {
+    "ok": true,
+    "activations": [
+     {
+      "code": 55144522,
+      "controller": 1,
+      "desc_code": 0
+     }
+    ],
+    "chain_negated": 0,
+    "chain_disabled": 0,
+    "core_errors": []
+   },
+   "checks": {
+    "superfact_xyz_summoned_opponent_turn": true,
+    "granted_effect_negate_not_activation_negate": true,
+    "granted_once_per_turn_not_reoffered": true,
+    "xyz_kept": true
+   }
+  },
+  "accel_link_13203964": {
+   "id": "math.accel_link_13203964",
+   "deck": "原神_candidate.ydk",
+   "source": "controlled_reconstructed",
+   "notes": "74652966 in GY; opponent Pot; Link Summon 13203964",
+   "opp_code": 55144522,
+   "our_codes": [
+    74652966,
+    13203964
+   ],
+   "reached_opponent_main": true,
+   "ok": true,
+   "reason": null,
+   "code": 55144522,
+   "choice": "activate:c55144522:2:0:d0",
+   "activations": [
+    {
+     "code": 55144522,
+     "controller": 1,
+     "desc_code": 0
+    },
+    {
+     "code": 74652966,
+     "controller": 0,
+     "desc_code": 74652966
+    },
+    {
+     "code": 13203964,
+     "controller": 0,
+     "desc_code": 13203964
+    }
+   ],
+   "chain_negated": 0,
+   "chain_disabled": 0,
+   "chain_solved": 3,
+   "chain_offers": [
+    {
+     "step": 9,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c74652966:d1194447458:16:0",
+      "chain:1:c64211118:d1027377888:4:5",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 11,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c64211118:d1027377888:4:5",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 16,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "step": 18,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "prompt": "SELECT_IDLECMD",
+   "core_errors": [],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     7700
+    ],
+    "our_field": [
+     {
+      "code": 13203964,
+      "sequence": 5,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [
+     64211118
+    ],
+    "our_removed": [
+     74652966
+    ],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     55144522,
+     89631139,
+     89631139
+    ],
+    "opp_removed": []
+   },
+   "checks": {
+    "74652966_activated_from_grave": true,
+    "13203964_link_summoned": true,
+    "our_field_has_13203964": true,
+    "opponent_monsters_destroyed": true,
+    "74652966_banished_cost": true
+   }
+  },
+  "darkfluid_counter_negate": {
+   "id": "math.darkfluid_counter_negate",
+   "deck": "原神_candidate.ydk",
+   "source": "discovered_A_route:math_cand_pair_36521307_64865",
+   "notes": "68934651 on field from A route; injected Maxx C; counter 0x52",
+   "opp_code": 23434538,
+   "our_codes": [
+    68934651
+   ],
+   "replay": {
+    "ok": true,
+    "steps": 86,
+    "hash_fallbacks": 0,
+    "prompt": "SELECT_CHAIN"
+   },
+   "pre_inject": [
+    "R6INJECT true:nil"
+   ],
+   "counters_before": [
+    {
+     "code": 68934651,
+     "counter": 1
+    }
+   ],
+   "reached_opponent_main": true,
+   "ok": true,
+   "reason": null,
+   "code": 23434538,
+   "choice": "activate:c23434538:2:0:d374952608",
+   "activations": [
+    {
+     "code": 23434538,
+     "controller": 1,
+     "desc_code": 23434538
+    },
+    {
+     "code": 68934651,
+     "controller": 0,
+     "desc_code": 68934651
+    }
+   ],
+   "chain_negated": 1,
+   "chain_disabled": 0,
+   "chain_solved": 1,
+   "chain_offers": [
+    {
+     "step": 94,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c74652966:d1194447458:16:3",
+      "chain:1:c68934651:d1102954417:4:5",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 96,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c74652966:d1194447458:16:3",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 98,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c74652966:d1194447458:16:3",
+      "no_chain"
+     ]
+    }
+   ],
+   "prompt": "SELECT_IDLECMD",
+   "core_errors": [],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 68934651,
+      "sequence": 5,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     2971090,
+     4035199,
+     4179849,
+     87804365
+    ],
+    "our_grave": [
+     36521307,
+     64865,
+     74652966,
+     24842059,
+     59859086,
+     46947713
+    ],
+    "our_removed": [
+     27182739,
+     30342076
+    ],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [],
+    "opp_grave": [
+     23434538
+    ],
+    "opp_removed": []
+   },
+   "counters_after": [
+    {
+     "code": 68934651,
+     "counter": 0
+    }
+   ],
+   "checks": {
+    "counter_before_positive": true,
+    "darkfluid_negated_activation": true,
+    "counter_decreased_after_use": true
+   }
+  }
+ },
+ "elf_base": {
+  "baronne": {
+   "id": "elf.baronne_spell_negate_once",
+   "source": "controlled_reconstructed",
+   "notes": "two Raigeki copies in opponent hand; Baronne once per duel while face-up",
+   "first": {
+    "ok": true,
+    "activations": [
+     {
+      "code": 12580477,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 84815190,
+      "controller": 0,
+      "desc_code": 84815190
+     }
+    ],
+    "chain_negated": 1,
+    "chain_offers": [
+     {
+      "step": 4,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c84815190:d1357043041:4:2",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 6,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "step": 8,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ]
+   },
+   "second": {
+    "ok": true,
+    "activations": [
+     {
+      "code": 12580477,
+      "controller": 1,
+      "desc_code": 0
+     }
+    ],
+    "chain_negated": 0,
+    "chain_offers": [
+     {
+      "step": 11,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "step": 14,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ]
+   },
+   "state_after_first": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 84815190,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     12580477,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     12580477
+    ],
+    "opp_removed": []
+   },
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [
+     84815190
+    ],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     12580477,
+     12580477
+    ],
+    "opp_removed": []
+   },
+   "checks": {
+    "first_spell_negated": true,
+    "baronne_remains_after_first": true,
+    "baronne_not_reoffered_same_faceup": true
+   }
+  },
+  "crystal_wing": [
+   {
+    "id": "elf.crystal_wing_monster_negate",
+    "deck": "耀圣_candidate.ydk",
+    "source": "controlled_reconstructed",
+    "notes": "opponent Maxx C monster effect",
+    "opp_code": 23434538,
+    "our_codes": [
+     50954680
+    ],
+    "reached_opponent_main": true,
+    "ok": true,
+    "reason": null,
+    "code": 23434538,
+    "choice": "activate:c23434538:2:0:d374952608",
+    "activations": [
+     {
+      "code": 23434538,
+      "controller": 1,
+      "desc_code": 23434538
+     },
+     {
+      "code": 50954680,
+      "controller": 0,
+      "desc_code": 50954680
+     }
+    ],
+    "chain_negated": 1,
+    "chain_disabled": 0,
+    "chain_solved": 1,
+    "chain_offers": [
+     {
+      "step": 8,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c50954680:d815274880:4:2",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 10,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "step": 12,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ],
+    "prompt": "SELECT_IDLECMD",
+    "core_errors": [],
+    "state": {
+     "turn_count": 2,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [
+      {
+       "code": 50954680,
+       "sequence": 2,
+       "disabled": false,
+       "overlays": []
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "our_grave": [],
+     "our_removed": [],
+     "opp_field": [],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [
+      23434538
+     ],
+     "opp_removed": []
+    },
+    "checks": {
+     "monster_activation_negated": true,
+     "crystal_wing_remains": true
+    }
+   },
+   {
+    "id": "elf.crystal_wing_spell_control",
+    "deck": "耀圣_candidate.ydk",
+    "source": "controlled_reconstructed",
+    "notes": "opponent Raigeki spell; Crystal Wing needs monster effect",
+    "opp_code": 12580477,
+    "our_codes": [
+     50954680
+    ],
+    "reached_opponent_main": true,
+    "ok": true,
+    "reason": null,
+    "code": 12580477,
+    "choice": "activate:c12580477:2:0:d0",
+    "activations": [
+     {
+      "code": 12580477,
+      "controller": 1,
+      "desc_code": 0
+     }
+    ],
+    "chain_negated": 0,
+    "chain_disabled": 0,
+    "chain_solved": 1,
+    "chain_offers": [
+     {
+      "step": 4,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ],
+    "prompt": "SELECT_IDLECMD",
+    "core_errors": [],
+    "state": {
+     "turn_count": 2,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "our_field": [],
+     "our_szone": [],
+     "our_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "our_grave": [
+      50954680
+     ],
+     "our_removed": [],
+     "opp_field": [],
+     "opp_szone": [],
+     "opp_hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "opp_grave": [
+      12580477
+     ],
+     "opp_removed": []
+    },
+    "checks": {
+     "crystal_not_offered_against_spell": true,
+     "spell_resolved": true
+    }
+   }
+  ],
+  "arc_light": {
+   "id": "elf.arc_light_negate",
+   "deck": "耀圣_candidate.ydk",
+   "source": "controlled_reconstructed",
+   "notes": "opponent Raigeki; 虹光 tributes itself as cost",
+   "opp_code": 12580477,
+   "our_codes": [
+    79606837
+   ],
+   "reached_opponent_main": true,
+   "ok": true,
+   "reason": null,
+   "code": 12580477,
+   "choice": "activate:c12580477:2:0:d0",
+   "activations": [
+    {
+     "code": 12580477,
+     "controller": 1,
+     "desc_code": 0
+    },
+    {
+     "code": 79606837,
+     "controller": 0,
+     "desc_code": 79606837
+    }
+   ],
+   "chain_negated": 1,
+   "chain_disabled": 0,
+   "chain_solved": 1,
+   "chain_offers": [
+    {
+     "step": 4,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c79606837:d1273709392:4:2",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 6,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "step": 8,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "prompt": "SELECT_IDLECMD",
+   "core_errors": [],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [
+     79606837
+    ],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     12580477
+    ],
+    "opp_removed": []
+   },
+   "checks": {
+    "negated": true,
+    "tributed_to_grave": true
+   }
+  },
+  "formula_athlete": {
+   "id": "elf.formula_athlete_negate",
+   "deck": "耀圣_candidate.ydk",
+   "source": "controlled_reconstructed",
+   "notes": "opponent Raigeki spell",
+   "opp_code": 12580477,
+   "our_codes": [
+    33158448
+   ],
+   "reached_opponent_main": true,
+   "ok": true,
+   "reason": null,
+   "code": 12580477,
+   "choice": "activate:c12580477:2:0:d0",
+   "activations": [
+    {
+     "code": 12580477,
+     "controller": 1,
+     "desc_code": 0
+    },
+    {
+     "code": 33158448,
+     "controller": 0,
+     "desc_code": 33158448
+    }
+   ],
+   "chain_negated": 1,
+   "chain_disabled": 0,
+   "chain_solved": 1,
+   "chain_offers": [
+    {
+     "step": 4,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c33158448:d530535169:4:2",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 6,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "step": 8,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "prompt": "SELECT_IDLECMD",
+   "core_errors": [],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 33158448,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     12580477
+    ],
+    "opp_removed": []
+   },
+   "checks": {
+    "negated": true,
+    "remains_on_field": true
+   }
+  },
+  "june_pride": {
+   "id": "elf.5559570_center_swap_summon",
+   "deck": "耀圣_candidate.ydk",
+   "source": "controlled_reconstructed",
+   "notes": "5559570 in center zone; opponent Pot of Greed; summon from deck/hand/GY",
+   "opp_code": 55144522,
+   "our_codes": [
+    5559570
+   ],
+   "reached_opponent_main": true,
+   "ok": true,
+   "reason": null,
+   "code": 55144522,
+   "choice": "activate:c55144522:2:0:d0",
+   "activations": [
+    {
+     "code": 55144522,
+     "controller": 1,
+     "desc_code": 0
+    },
+    {
+     "code": 5559570,
+     "controller": 0,
+     "desc_code": 5559570
+    }
+   ],
+   "chain_negated": 0,
+   "chain_disabled": 0,
+   "chain_solved": 2,
+   "chain_offers": [
+    {
+     "step": 4,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c5559570:d88953120:4:2",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 6,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "step": 17,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c59581480:d953303681:4:1",
+      "chain:1:c12375297:d198004752:4:0",
+      "no_chain"
+     ]
+    }
+   ],
+   "prompt": "SELECT_IDLECMD",
+   "core_errors": [],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 59581480,
+      "sequence": 1,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 12375297,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     55144522
+    ],
+    "opp_removed": []
+   },
+   "checks": {
+    "activated_on_opponent_turn": true,
+    "returned_self_to_extra_not_field": true,
+    "deck_component_12375297": true,
+    "hand_component_59581480": true,
+    "grave_component_13597785": true
+   }
+  },
+  "rhapsodia_trap": {
+   "id": "elf.rhapsodia_trap_end_phase",
+   "source": "controlled_reconstructed",
+   "notes": "opponent passes from Main; trap activates in End Phase",
+   "activations": [
+    {
+     "code": 24092792,
+     "controller": 0
+    }
+   ],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 84815190,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 13597785,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [
+     24092792
+    ],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [
+     89631139
+    ],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [
+     {
+      "code": 64491754,
+      "disabled": true
+     }
+    ],
+    "opp_hand": [
+     55144522,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [],
+    "opp_removed": []
+   },
+   "trace": [
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "no_chain",
+     "note": "end_to_opp_main"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "no_chain",
+     "note": "end_to_opp_main"
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "label": "to_ep",
+     "note": "opp_to_end_phase"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "chain:0:c24092792:d0:8:0",
+     "note": "trap"
+    },
+    {
+     "prompt": "SELECT_EFFECTYN",
+     "player": 0,
+     "label": "yes:c24092792",
+     "note": "trap"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "label": "select:c89631139@p0:2:0",
+     "note": "select"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "label": "select:c13597785@p0:16:0",
+     "note": "select"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "label": "no_chain",
+     "note": "opp_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "no_chain",
+     "note": "decline_chain"
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "label": "place:0/4/0",
+     "note": "select"
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "label": "position:1",
+     "note": "select"
+    },
+    {
+     "prompt": "SELECT_YESNO",
+     "player": 0,
+     "label": "yes:d385484673",
+     "note": "yes"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "label": "select:c64491754@p1:8:0",
+     "note": "select"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "label": "no_chain",
+     "note": "opp_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "no_chain",
+     "note": "decline_chain"
+    }
+   ],
+   "core_errors": [],
+   "checks": {
+    "trap_activated": true,
+    "hand_monster_sent_as_cost": true,
+    "grave_elfnote_summoned": true,
+    "opponent_faceup_card_disabled": true
+   }
+  }
+ },
+ "elf_lower": {
+  "huashi": {
+   "id": "elf.huashi_opponent_turn_swap",
+   "deck": "耀圣_candidate.ydk",
+   "source": "controlled_reconstructed",
+   "notes": "opponent turn; swap with center; return Lv<=6 opponent monster",
+   "opp_code": 55144522,
+   "our_codes": [
+    13597785
+   ],
+   "reached_opponent_main": true,
+   "ok": true,
+   "reason": null,
+   "code": 55144522,
+   "choice": "activate:c55144522:2:0:d0",
+   "activations": [
+    {
+     "code": 55144522,
+     "controller": 1,
+     "desc_code": 0
+    },
+    {
+     "code": 13597785,
+     "controller": 0,
+     "desc_code": 13597785
+    }
+   ],
+   "chain_negated": 0,
+   "chain_disabled": 0,
+   "chain_solved": 2,
+   "chain_offers": [
+    {
+     "step": 6,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c5559570:d88953120:4:2",
+      "chain:1:c13597785:d217564561:4:1",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 8,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c5559570:d88953120:4:2",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 9,
+     "prompt": "SELECT_YESNO",
+     "labels": [
+      "yes:d217564562",
+      "no:d217564562"
+     ]
+    },
+    {
+     "step": 12,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "prompt": "SELECT_IDLECMD",
+   "core_errors": [],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 13597785,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 5559570,
+      "sequence": 1,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     9742784
+    ],
+    "opp_grave": [
+     55144522
+    ],
+    "opp_removed": []
+   },
+   "checks": {
+    "activated_on_opponent_turn": true,
+    "swapped_to_center": true,
+    "center_monster_moved": true,
+    "opponent_monster_returned": true
+   }
+  },
+  "boshi": {
+   "id": "elf.boshi_opponent_turn_swap",
+   "deck": "耀圣_candidate.ydk",
+   "source": "controlled_reconstructed",
+   "notes": "opponent turn; swap with center; random banish 1 hand card",
+   "opp_code": 55144522,
+   "our_codes": [
+    59581480
+   ],
+   "reached_opponent_main": true,
+   "ok": true,
+   "reason": null,
+   "code": 55144522,
+   "choice": "activate:c55144522:2:0:d0",
+   "activations": [
+    {
+     "code": 55144522,
+     "controller": 1,
+     "desc_code": 0
+    },
+    {
+     "code": 59581480,
+     "controller": 0,
+     "desc_code": 59581480
+    }
+   ],
+   "chain_negated": 0,
+   "chain_disabled": 0,
+   "chain_solved": 2,
+   "chain_offers": [
+    {
+     "step": 6,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c5559570:d88953120:4:2",
+      "chain:1:c59581480:d953303681:4:1",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 8,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c5559570:d88953120:4:2",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 9,
+     "prompt": "SELECT_YESNO",
+     "labels": [
+      "yes:d953303682",
+      "no:d953303682"
+     ]
+    },
+    {
+     "step": 11,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "prompt": "SELECT_IDLECMD",
+   "core_errors": [],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 59581480,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 5559570,
+      "sequence": 1,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     55144522
+    ],
+    "opp_removed": [
+     89631139
+    ]
+   },
+   "checks": {
+    "activated_on_opponent_turn": true,
+    "swapped_to_center": true,
+    "opponent_hand_reduced": true,
+    "opponent_hand_card_banished_or_removed": true
+   }
+  },
+  "tsukishi": {
+   "id": "elf.tsukishi_opponent_turn_swap",
+   "deck": "耀圣_candidate.ydk",
+   "source": "controlled_reconstructed",
+   "notes": "opponent turn; swap with center; return face-up S/T",
+   "opp_code": 55144522,
+   "our_codes": [
+    85976588
+   ],
+   "reached_opponent_main": true,
+   "ok": true,
+   "reason": null,
+   "code": 55144522,
+   "choice": "activate:c55144522:2:0:d0",
+   "activations": [
+    {
+     "code": 55144522,
+     "controller": 1,
+     "desc_code": 0
+    },
+    {
+     "code": 85976588,
+     "controller": 0,
+     "desc_code": 85976588
+    }
+   ],
+   "chain_negated": 0,
+   "chain_disabled": 0,
+   "chain_solved": 2,
+   "chain_offers": [
+    {
+     "step": 6,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c5559570:d88953120:4:2",
+      "chain:1:c85976588:d1375625409:4:1",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 8,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c5559570:d88953120:4:2",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 9,
+     "prompt": "SELECT_YESNO",
+     "labels": [
+      "yes:d1375625410",
+      "no:d1375625410"
+     ]
+    },
+    {
+     "step": 12,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "prompt": "SELECT_IDLECMD",
+   "core_errors": [],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 85976588,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 5559570,
+      "sequence": 1,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     64491754
+    ],
+    "opp_grave": [
+     55144522
+    ],
+    "opp_removed": []
+   },
+   "checks": {
+    "activated_on_opponent_turn": true,
+    "swapped_to_center": true,
+    "opponent_szone_empty": true,
+    "spell_returned_to_hand": true
+   }
+  },
+  "fushi": {
+   "id": "elf.fushi_hand_quick_center_summon",
+   "deck": "耀圣_candidate.ydk",
+   "source": "controlled_reconstructed",
+   "notes": "风诗 in hand; cost send another 耀圣; place in center; summon from deck",
+   "opp_code": 55144522,
+   "our_codes": [
+    56651978
+   ],
+   "reached_opponent_main": true,
+   "ok": true,
+   "reason": null,
+   "code": 55144522,
+   "choice": "activate:c55144522:2:0:d0",
+   "activations": [
+    {
+     "code": 55144522,
+     "controller": 1,
+     "desc_code": 0
+    },
+    {
+     "code": 56651978,
+     "controller": 0,
+     "desc_code": 56651978
+    },
+    {
+     "code": 56651978,
+     "controller": 0,
+     "desc_code": 56651978
+    }
+   ],
+   "chain_negated": 0,
+   "chain_disabled": 0,
+   "chain_solved": 3,
+   "chain_offers": [
+    {
+     "step": 9,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c56651978:d906431648:2:0",
+      "no_chain"
+     ]
+    },
+    {
+     "step": 12,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "step": 15,
+     "prompt": "SELECT_EFFECTYN",
+     "labels": [
+      "yes:c56651978",
+      "no:c56651978"
+     ]
+    },
+    {
+     "step": 17,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "step": 22,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "chain:0:c12375297:d198004752:4:0",
+      "no_chain"
+     ]
+    }
+   ],
+   "prompt": "SELECT_IDLECMD",
+   "core_errors": [],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 56651978,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 12375297,
+      "sequence": 0,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [
+     13597785
+    ],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_grave": [
+     55144522
+    ],
+    "opp_removed": []
+   },
+   "checks": {
+    "activated_from_hand": true,
+    "cost_elfnote_sent_to_grave": true,
+    "in_center_zone": true,
+    "additional_elfnote_summoned": true
+   }
+  },
+  "co_use": {
+   "id": "elf.co_use_matrix",
+   "source": "controlled_reconstructed",
+   "notes": "four negate sources vs four opponent actions in one duel",
+   "reached_opponent_main": true,
+   "rows": [
+    {
+     "step": "baronne_vs_spell",
+     "ok": true,
+     "code": 12580477,
+     "activations": [
+      {
+       "code": 12580477,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 84815190,
+       "controller": 0,
+       "desc_code": 84815190
+      }
+     ],
+     "chain_negated": 1,
+     "chain_disabled": 0,
+     "chain_offers": [
+      {
+       "step": 9,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c84815190:d1357043041:4:1",
+        "chain:1:c79606837:d1273709392:4:3",
+        "chain:2:c33158448:d530535169:4:4",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 11,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c50954680:d815274880:4:2",
+        "chain:1:c79606837:d1273709392:4:3",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 13,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      }
+     ],
+     "core_errors": []
+    },
+    {
+     "step": "crystal_vs_monster",
+     "ok": true,
+     "code": 42141493,
+     "activations": [
+      {
+       "code": 42141493,
+       "controller": 1,
+       "desc_code": 42141493
+      },
+      {
+       "code": 50954680,
+       "controller": 0,
+       "desc_code": 50954680
+      }
+     ],
+     "chain_negated": 1,
+     "chain_disabled": 0,
+     "chain_offers": [
+      {
+       "step": 15,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c50954680:d815274880:4:2",
+        "chain:1:c79606837:d1273709392:4:3",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 17,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c79606837:d1273709392:4:3",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 19,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      }
+     ],
+     "core_errors": []
+    },
+    {
+     "step": "formula_vs_spell",
+     "ok": true,
+     "code": 12580477,
+     "activations": [
+      {
+       "code": 12580477,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 33158448,
+       "controller": 0,
+       "desc_code": 33158448
+      }
+     ],
+     "chain_negated": 1,
+     "chain_disabled": 0,
+     "chain_offers": [
+      {
+       "step": 22,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c79606837:d1273709392:4:3",
+        "chain:1:c33158448:d530535169:4:4",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 24,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c79606837:d1273709392:4:3",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 26,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      }
+     ],
+     "core_errors": []
+    },
+    {
+     "step": "arc_light_vs_trap",
+     "ok": true,
+     "code": 10045474,
+     "activations": [
+      {
+       "code": 10045474,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 79606837,
+       "controller": 0,
+       "desc_code": 79606837
+      }
+     ],
+     "chain_negated": 1,
+     "chain_disabled": 0,
+     "chain_offers": [
+      {
+       "step": 30,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c79606837:d1273709392:4:3",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 32,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      },
+      {
+       "step": 34,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      }
+     ],
+     "core_errors": []
+    }
+   ],
+   "state": {
+    "turn_count": 2,
+    "phase": 4,
+    "lp": [
+     8000,
+     8000
+    ],
+    "our_field": [
+     {
+      "code": 84815190,
+      "sequence": 1,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 50954680,
+      "sequence": 2,
+      "disabled": false,
+      "overlays": []
+     },
+     {
+      "code": 33158448,
+      "sequence": 4,
+      "disabled": false,
+      "overlays": []
+     }
+    ],
+    "our_szone": [],
+    "our_hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "our_grave": [
+     79606837
+    ],
+    "our_removed": [],
+    "opp_field": [],
+    "opp_szone": [],
+    "opp_hand": [
+     89631139
+    ],
+    "opp_grave": [
+     12580477,
+     12580477,
+     10045474
+    ],
+    "opp_removed": [
+     42141493
+    ]
+   },
+   "checks": {
+    "four_negates_in_same_duel": true,
+    "four_distinct_sources_used": [
+     84815190,
+     50954680,
+     33158448,
+     79606837
+    ],
+    "arc_light_paid_tribute": true,
+    "baronne_crystal_formula_remain": true
+   }
+  }
+ },
+ "acceptance_dimensions": {
+  "math.field": {
+   "activation_conditions": "39138610 negate needs own Link in linked zone (verified); 64211118+92422871 needs 92422871 in GY (verified)",
+   "legal_window": "opponent Main Phase chain windows verified",
+   "effect_resolves": true,
+   "co_usable_same_duel": "64211118 and 39138610 present in reconstructed board; both negate types verified separately; discovered route only had 64211118"
+  },
+  "math.set_trap": {
+   "activation_conditions": true,
+   "legal_window": "87804365 set trap activated in opponent turn chain (verified)",
+   "effect_resolves": true,
+   "co_usable_same_duel": "87804365 + 64211118 in same controlled board (verified)"
+  },
+  "math.spell_trap_negate_via_grave": {
+   "activation_conditions": "64211118 on field + 92422871 in GY (B route verified)",
+   "legal_window": "opponent Main Phase spell activation negated",
+   "effect_resolves": true,
+   "co_usable_same_duel": "92422871 banished as cost; once per turn verified by card text/route"
+  },
+  "math.opponent_xyz": {
+   "activation_conditions": true,
+   "legal_window": "opponent turn chain to opponent card verified",
+   "effect_resolves": true,
+   "co_usable_same_duel": "拉普拉斯 on-summon detach + sends verified in same chain"
+  },
+  "math.opponent_material_graveyard_or_overlay": {
+   "activation_conditions": "17946349 attached as Xyz material (granted effect observed)",
+   "legal_window": "granted Quick Effect used in opponent Main Phase",
+   "effect_resolves": true,
+   "co_usable_same_duel": "granted effect is a separate once-per-turn effect on 88021907; not reoffered after use"
+  },
+  "math.optional_grave_74652966_link_13203964": {
+   "activation_conditions": true,
+   "legal_window": "opponent Main Phase chain from GY (verified)",
+   "effect_resolves": true,
+   "co_usable_same_duel": "uses field Link material; conflicts with keeping 64211118 on field"
+  },
+  "math.optional_field_68934651": {
+   "activation_conditions": true,
+   "legal_window": "opponent Main Phase monster effect chain (verified)",
+   "effect_resolves": true,
+   "co_usable_same_duel": "counter 0x52 decreased by 1 (observed)"
+  },
+  "elf.base": {
+   "activation_conditions": "Baronne/Crystal/虹光/方程式/狂奏 each verified on reconstructed board; base field not reached by A/B search",
+   "legal_window": "opponent Main Phase and End Phase windows verified",
+   "effect_resolves": true,
+   "co_usable_same_duel": true
+  },
+  "elf.opponent_turn_code_13597785": {
+   "activation_conditions": true,
+   "legal_window": "opponent Main Phase chain (verified)",
+   "effect_resolves": true,
+   "co_usable_same_duel": "requires center-zone monster; swap uses sequence"
+  },
+  "elf.opponent_turn_code_59581480": {
+   "activation_conditions": true,
+   "legal_window": "opponent Main Phase chain (verified)",
+   "effect_resolves": true,
+   "co_usable_same_duel": "requires center-zone monster; swap uses sequence"
+  },
+  "elf.opponent_turn_code_56651978": {
+   "activation_conditions": true,
+   "legal_window": "opponent Main Phase chain from hand (verified)",
+   "effect_resolves": true,
+   "co_usable_same_duel": "requires another 耀圣 card as cost; center placement triggers deck summon"
+  },
+  "elf.opponent_turn_code_85976588": {
+   "activation_conditions": true,
+   "legal_window": "opponent Main Phase chain (verified)",
+   "effect_resolves": true,
+   "co_usable_same_duel": "requires center-zone monster; swap uses sequence"
+  }
+ }
+}

@@ -1,0 +1,443 @@
+{
+ "schema": "r6_search_a_index_v1",
+ "config": {
+  "script_source": "lua",
+  "search_algorithm": "dfs",
+  "pruning_mode": "optimized",
+  "action_order": "default",
+  "node_budget": 300,
+  "time_budget": 30.0,
+  "turn_limit": 2,
+  "workers": 1,
+  "seed": 7,
+  "max_depth": 200,
+  "strict_scripts": false,
+  "allow_missing_scripts": true,
+  "store_history": false,
+  "collect_snapshots": true,
+  "resource_eval": "light",
+  "dedup_states": null
+ },
+ "runs": [
+  {
+   "key": "math_cand_nat_7",
+   "group": "math",
+   "deck": "原神_candidate.ydk",
+   "hand": [
+    20455229,
+    36521307,
+    59438930,
+    64865,
+    71278040
+   ],
+   "seed": 7,
+   "path": "search_a\\math_cand_nat_7.json",
+   "sha256": "fa4e62ce9cf7c5971f9eed48a19c750e844fea1c5c39d2229c4132b408c18f3b",
+   "bytes": 13775288,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 167,
+    "elapsed_sec": 15.5993,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 458
+  },
+  {
+   "key": "math_cand_single_36521307",
+   "group": "math",
+   "deck": "原神_candidate.ydk",
+   "hand": [
+    36521307,
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "seed": 7,
+   "path": "search_a\\math_cand_single_36521307.json",
+   "sha256": "524627f09b3fd1d154f8dee43909d1b3480aa03760f2b83438e18cf412b7030d",
+   "bytes": 1157028,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 255,
+    "elapsed_sec": 11.2891,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 87
+  },
+  {
+   "key": "math_orig_nat_7",
+   "group": "math",
+   "deck": "原神.ydk",
+   "hand": [
+    36521307,
+    10045474,
+    20455229,
+    79015062,
+    86605184
+   ],
+   "seed": 7,
+   "path": "search_a\\math_orig_nat_7.json",
+   "sha256": "6d3498a425b366848a9ce4b1156e3661b67b16a6229ea1d087fd88f425cf8b85",
+   "bytes": 4792498,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 194,
+    "elapsed_sec": 16.677,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 176
+  },
+  {
+   "key": "math_orig_single_36521307",
+   "group": "math",
+   "deck": "原神.ydk",
+   "hand": [
+    36521307,
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "seed": 7,
+   "path": "search_a\\math_orig_single_36521307.json",
+   "sha256": "e8e651ee060a6c7807ff30ef49c88ab1ab90e65f931077f368fe4c6ae5a27448",
+   "bytes": 1388517,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 242,
+    "elapsed_sec": 9.8336,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 104
+  },
+  {
+   "key": "math_cand_pair_36521307_64865",
+   "group": "math",
+   "deck": "原神_candidate.ydk",
+   "hand": [
+    36521307,
+    64865,
+    2971090,
+    4035199,
+    4179849
+   ],
+   "seed": 7,
+   "path": "search_a\\math_cand_pair_36521307_64865.json",
+   "sha256": "8c82a42e795229fa6843d94e2d4aed7e62aabdf6a23f6621b56d3e18fdd86978",
+   "bytes": 3630010,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 192,
+    "elapsed_sec": 11.7104,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 209
+  },
+  {
+   "key": "math_cand_pair_36521307_20455229",
+   "group": "math",
+   "deck": "原神_candidate.ydk",
+   "hand": [
+    36521307,
+    20455229,
+    2971090,
+    4035199,
+    4179849
+   ],
+   "seed": 7,
+   "path": "search_a\\math_cand_pair_36521307_20455229.json",
+   "sha256": "600ae80eccb63a416d4fddb0001255b7a139fc1c4a359905447846dbd1127509",
+   "bytes": 903630,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 267,
+    "elapsed_sec": 12.4601,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 58
+  },
+  {
+   "key": "elf_cand_single_13597785",
+   "group": "elf_single",
+   "deck": "耀圣_candidate.ydk",
+   "hand": [
+    13597785,
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "seed": 7,
+   "path": "search_a\\elf_cand_single_13597785.json",
+   "sha256": "4e2fb0a6dfe30294f26ff4a0502b0b43493519fc1c4c933aca7d072816141669",
+   "bytes": 5227919,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 137,
+    "elapsed_sec": 7.6898,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 485
+  },
+  {
+   "key": "elf_cand_single_59581480",
+   "group": "elf_single",
+   "deck": "耀圣_candidate.ydk",
+   "hand": [
+    59581480,
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "seed": 7,
+   "path": "search_a\\elf_cand_single_59581480.json",
+   "sha256": "03b119b404bd26806b65abf55c6505280b7ece7a0a0291f5cd9f42bba4eac0fd",
+   "bytes": 5247187,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 140,
+    "elapsed_sec": 7.6417,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 462
+  },
+  {
+   "key": "elf_cand_single_56651978",
+   "group": "elf_single",
+   "deck": "耀圣_candidate.ydk",
+   "hand": [
+    56651978,
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "seed": 7,
+   "path": "search_a\\elf_cand_single_56651978.json",
+   "sha256": "1e1b78af4780c573ef1d15e3ac547416ceea87a70ed2e6748a8e21ee6bce7352",
+   "bytes": 12617,
+   "stats": {
+    "nodes_explored": 1,
+    "decisions": 0,
+    "elapsed_sec": 0.0376,
+    "terminals": null,
+    "budget": [],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 3
+  },
+  {
+   "key": "elf_cand_single_64491754",
+   "group": "elf_single",
+   "deck": "耀圣_candidate.ydk",
+   "hand": [
+    64491754,
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "seed": 7,
+   "path": "search_a\\elf_cand_single_64491754.json",
+   "sha256": "9719a67194e5e118191547115cb79d2605808f4241b5a8ca63f32c08b4bdd9cb",
+   "bytes": 3592883,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 158,
+    "elapsed_sec": 6.7019,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 353
+  },
+  {
+   "key": "elf_cand_single_97556336",
+   "group": "elf_single",
+   "deck": "耀圣_candidate.ydk",
+   "hand": [
+    97556336,
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "seed": 7,
+   "path": "search_a\\elf_cand_single_97556336.json",
+   "sha256": "173efc5ddc641cc840e6623ad4cd22b03bfe7d7fd2afb044bdee6c935e77e91d",
+   "bytes": 3769586,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 213,
+    "elapsed_sec": 6.2078,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 243
+  },
+  {
+   "key": "elf_cand_single_70488851",
+   "group": "elf_single",
+   "deck": "耀圣_candidate.ydk",
+   "hand": [
+    70488851,
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "seed": 7,
+   "path": "search_a\\elf_cand_single_70488851.json",
+   "sha256": "f1ad0b2ddb5382db16ab93217a6c10185803eb4af8f196de34fb06c9ae5bc149",
+   "bytes": 4575744,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 220,
+    "elapsed_sec": 7.4083,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 240
+  },
+  {
+   "key": "elf_cand_single_25661743",
+   "group": "elf_single",
+   "deck": "耀圣_candidate.ydk",
+   "hand": [
+    25661743,
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "seed": 7,
+   "path": "search_a\\elf_cand_single_25661743.json",
+   "sha256": "c3a92546875d2a4fcd1960cc9a62252746bebad7a90602e83233050d2dbf077b",
+   "bytes": 3199030,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 166,
+    "elapsed_sec": 8.86,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 220
+  },
+  {
+   "key": "elf_cand_nat_3",
+   "group": "elf",
+   "deck": "耀圣_candidate.ydk",
+   "hand": [
+    59581480,
+    64491754,
+    70488851,
+    59581480,
+    97268402
+   ],
+   "seed": 3,
+   "path": "search_a\\elf_cand_nat_3.json",
+   "sha256": "ee869fcd4a43eb199fc439770445cc33249ded7caf0480d0febf0ee93a651b20",
+   "bytes": 5318445,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 206,
+    "elapsed_sec": 8.9679,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 260
+  },
+  {
+   "key": "elf_orig_single_13597785",
+   "group": "elf_single",
+   "deck": "耀圣.ydk",
+   "hand": [
+    13597785,
+    2971090,
+    4035199,
+    4179849,
+    4392470
+   ],
+   "seed": 7,
+   "path": "search_a\\elf_orig_single_13597785.json",
+   "sha256": "d5c11688ecdd1f426f33a2291d73720a3230cca018ca831d5070370ff2cf57ea",
+   "bytes": 5794474,
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 136,
+    "elapsed_sec": 6.9775,
+    "terminals": null,
+    "budget": [
+     "nodes"
+    ],
+    "blocked_states": 0,
+    "error_states": 0
+   },
+   "terminals_count": 497
+  }
+ ],
+ "acceptance_loaded": false,
+ "note": "targetless search artifacts; acceptance evaluator reads these after freeze"
+}
