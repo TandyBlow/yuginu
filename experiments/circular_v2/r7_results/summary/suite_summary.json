@@ -1,0 +1,3017 @@
+{
+ "schema": "r7_suite_v1",
+ "spec": "r7_耀圣_candidate_7",
+ "A": {
+  "schema": "r7_a_independent_search_v1",
+  "isolation": {
+   "reads_player_route": false,
+   "reads_specified_endboard": false,
+   "reads_c_templates": false,
+   "inputs": [
+    "base deck spec",
+    "auto-generated deck/extra targets"
+   ]
+  },
+  "auto_targets_artifact": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r7_results\\A\\auto_targets.json",
+   "sha256": "2f25a3613115d1b7ed2ffb8031711b161a1941f754111f9309dbe1767f79e422",
+   "bytes": 38763
+  },
+  "targetless": {
+   "kind": "targetless_forward_dfs",
+   "elapsed_sec": 16.1836,
+   "found_target": false,
+   "generic_extra_seen": {
+    "max_extra_monsters_on_field": 1,
+    "best_extra_field": [
+     84815190
+    ],
+    "first_extra_field": {
+     "84815190": {
+      "node_index": 12,
+      "time_sec": 0.14959,
+      "depth": 11
+     }
+    }
+   },
+   "stats": {
+    "nodes_explored": 300,
+    "decisions": 136,
+    "branches_generated": 353,
+    "avg_branching": 2.5956,
+    "fresh_sessions": 164,
+    "unique_states": 609,
+    "max_depth_reached": 26,
+    "pruned_duplicate_states": 0,
+    "pruned_cycles": 0,
+    "python_peak_kb": 32769.3,
+    "python_retained_kb": 23710.5,
+    "budget": [
+     "nodes"
+    ],
+    "search_elapsed_sec": 16.0139
+   },
+   "node_budget": 300,
+   "time_budget": 30.0,
+   "seed": 7,
+   "order": "default",
+   "script_source": "lua"
+  },
+  "generic_subgoals": {
+   "kind": "auto_generic_subgoals",
+   "rows": [
+    {
+     "subgoal": {
+      "field": [
+       33158448
+      ],
+      "source": "auto_extra_reachability"
+     },
+     "plan_found": true,
+     "plan_expansions": 36,
+     "plan_steps": 4,
+     "plan_elapsed_sec": 0.0091,
+     "search_found": false,
+     "search_goal_node": null,
+     "search_elapsed_sec": 14.1986,
+     "generic_extra_seen": {
+      "max_extra_monsters_on_field": 1,
+      "best_extra_field": [
+       84815190
+      ],
+      "first_extra_field": {
+       "84815190": {
+        "node_index": 15,
+        "time_sec": 0.346727,
+        "depth": 11
+       }
+      }
+     },
+     "stats": {
+      "nodes_explored": 300,
+      "decisions": 142,
+      "branches_generated": 355,
+      "avg_branching": 2.5,
+      "fresh_sessions": 160,
+      "unique_states": 512,
+      "max_depth_reached": 29,
+      "pruned_duplicate_states": 0,
+      "pruned_cycles": 1,
+      "python_peak_kb": 31669.3,
+      "python_retained_kb": 26514.2,
+      "budget": [
+       "nodes"
+      ],
+      "search_elapsed_sec": 13.9724
+     }
+    },
+    {
+     "subgoal": {
+      "field": [
+       84815190
+      ],
+      "source": "auto_extra_reachability"
+     },
+     "plan_found": true,
+     "plan_expansions": 41,
+     "plan_steps": 5,
+     "plan_elapsed_sec": 0.0057,
+     "search_found": true,
+     "search_goal_node": 12,
+     "search_elapsed_sec": 0.3091,
+     "generic_extra_seen": {
+      "max_extra_monsters_on_field": 1,
+      "best_extra_field": [
+       84815190
+      ],
+      "first_extra_field": {
+       "84815190": {
+        "node_index": 12,
+        "time_sec": 0.155237,
+        "depth": 11
+       }
+      }
+     },
+     "stats": {
+      "nodes_explored": 12,
+      "decisions": 11,
+      "branches_generated": 38,
+      "avg_branching": 3.4545,
+      "fresh_sessions": 1,
+      "unique_states": 17,
+      "max_depth_reached": 11,
+      "pruned_duplicate_states": 0,
+      "pruned_cycles": 0,
+      "python_peak_kb": 1618.8,
+      "python_retained_kb": 1319.3,
+      "budget": [],
+      "search_elapsed_sec": 0.1575
+     }
+    },
+    {
+     "subgoal": {
+      "field": [
+       87188910
+      ],
+      "source": "auto_extra_reachability"
+     },
+     "plan_found": true,
+     "plan_expansions": 4392,
+     "plan_steps": 11,
+     "plan_elapsed_sec": 1.1543,
+     "search_found": false,
+     "search_goal_node": null,
+     "search_elapsed_sec": 13.5362,
+     "generic_extra_seen": {
+      "max_extra_monsters_on_field": 2,
+      "best_extra_field": [
+       42302563,
+       84815190
+      ],
+      "first_extra_field": {
+       "84815190": {
+        "node_index": 15,
+        "time_sec": 0.334812,
+        "depth": 11
+       },
+       "42302563": {
+        "node_index": 33,
+        "time_sec": 0.546621,
+        "depth": 29
+       },
+       "50954680": {
+        "node_index": 43,
+        "time_sec": 0.677345,
+        "depth": 39
+       }
+      }
+     },
+     "stats": {
+      "nodes_explored": 300,
+      "decisions": 184,
+      "branches_generated": 423,
+      "avg_branching": 2.2989,
+      "fresh_sessions": 129,
+      "unique_states": 317,
+      "max_depth_reached": 53,
+      "pruned_duplicate_states": 13,
+      "pruned_cycles": 0,
+      "python_peak_kb": 33161.8,
+      "python_retained_kb": 31499.8,
+      "budget": [
+       "nodes"
+      ],
+      "search_elapsed_sec": 13.3258
+     }
+    }
+   ],
+   "node_budget": 300,
+   "time_budget": 30.0,
+   "seed": 7,
+   "order": "default",
+   "script_source": "lua"
+  },
+  "elapsed_sec": 45.474
+ },
+ "B": {
+  "schema": "r7_b_specified_endboard_v1",
+  "isolation": {
+   "reads_player_route": false,
+   "reads_player_operation_order": false,
+   "allowed_inputs": [
+    "base deck spec",
+    "specified endboard only"
+   ],
+   "specified_endboard": {
+    "field": [
+     50954680,
+     84815190
+    ],
+    "faceup_szone": [
+     64491754,
+     24092792
+    ],
+    "hand": [
+     56651978
+    ]
+   }
+  },
+  "plan_run": {
+   "algorithm": "dfs",
+   "elapsed_sec": 0.9405,
+   "search_elapsed_sec": 0.7694,
+   "found": true,
+   "goal_hit": {
+    "node_index": 59,
+    "depth": 58,
+    "time_sec": 0.759799,
+    "prefix_len": 101
+   },
+   "milestones": {
+    "first": {
+     "baronne": {
+      "node_index": 25,
+      "depth": 24,
+      "time_sec": 0.325754,
+      "status": "decision",
+      "goal_hit": false
+     },
+     "crystal_wing": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.759833,
+      "status": "goal",
+      "goal_hit": true
+     },
+     "both": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.759833,
+      "status": "goal",
+      "goal_hit": true
+     },
+     "full_endboard": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.759833,
+      "status": "goal",
+      "goal_hit": true
+     }
+    },
+    "missing": [],
+    "goal_event": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.759833,
+     "status": "goal",
+     "prompt_name": "SELECT_CHAIN"
+    }
+   },
+   "stats": {
+    "nodes_explored": 59,
+    "decisions": 58,
+    "branches_generated": 207,
+    "avg_branching": 3.569,
+    "fresh_sessions": 1,
+    "unique_states": 69,
+    "max_depth_reached": 58,
+    "pruned_duplicate_states": 0,
+    "pruned_cycles": 0,
+    "replay_sec": 0.0707,
+    "settle_sec": 0.37721,
+    "python_peak_kb": 4276.9,
+    "python_retained_kb": 2493.7,
+    "budget": [],
+    "script_fallbacks": null
+   },
+   "script_source": "lua",
+   "node_budget": 300,
+   "time_budget": 30.0,
+   "seed": 7,
+   "order": "default",
+   "keep_prefix": true,
+   "planning": {
+    "plan_found": true,
+    "plan_expansions": 1414,
+    "plan_visited": 1877,
+    "plan_steps": 16,
+    "plan_elapsed_sec": 0.2843,
+    "plan_goal_left": []
+   }
+  },
+  "plan_run_artifact": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r7_results\\B\\plan_search.json",
+   "sha256": "43fdeb5ac2c4a8b19dff92880a4afdbd8cb4376b61b206cc1137f0ed957f9d54",
+   "bytes": 15948
+  },
+  "plan_prefix_entries": 101,
+  "node_time_matrix": [
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.0363,
+    "search_elapsed_sec": 0.8911,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.882548,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.331229,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.882576,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.882576,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.882576,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.882576,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.078503,
+     "settle_sec": 0.455839,
+     "python_peak_kb": 4125.6,
+     "python_retained_kb": 2342.4,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 300.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2529,
+     "plan_goal_left": []
+    },
+    "sweep": "node_budget"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.1109,
+    "search_elapsed_sec": 0.885,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.874971,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.353142,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.874999,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.874999,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.874999,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.874999,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.078996,
+     "settle_sec": 0.426341,
+     "python_peak_kb": 4277.0,
+     "python_retained_kb": 2493.8,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 1000,
+    "time_budget": 300.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2309,
+     "plan_goal_left": []
+    },
+    "sweep": "node_budget"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.0986,
+    "search_elapsed_sec": 0.9133,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.902679,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.381436,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.902704,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.902704,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.902704,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.902704,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.086379,
+     "settle_sec": 0.438251,
+     "python_peak_kb": 4126.9,
+     "python_retained_kb": 2339.5,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 3000,
+    "time_budget": 300.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.3442,
+     "plan_goal_left": []
+    },
+    "sweep": "node_budget"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.1404,
+    "search_elapsed_sec": 0.9501,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.939568,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.350719,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.939602,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.939602,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.939602,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.939602,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.088958,
+     "settle_sec": 0.46239,
+     "python_peak_kb": 4277.0,
+     "python_retained_kb": 2493.8,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 10000,
+    "time_budget": 300.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.3789,
+     "plan_goal_left": []
+    },
+    "sweep": "node_budget"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.2401,
+    "search_elapsed_sec": 1.0567,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 1.0462,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.422126,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 1.046239,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 1.046239,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 1.046239,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 1.046239,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.093252,
+     "settle_sec": 0.497045,
+     "python_peak_kb": 4128.3,
+     "python_retained_kb": 2345.1,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 10000,
+    "time_budget": 10.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.3526,
+     "plan_goal_left": []
+    },
+    "sweep": "time_budget"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.1885,
+    "search_elapsed_sec": 0.933,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.924542,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.369878,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.92456,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.92456,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.92456,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.92456,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.085236,
+     "settle_sec": 0.455322,
+     "python_peak_kb": 4277.0,
+     "python_retained_kb": 2493.8,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 10000,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2871,
+     "plan_goal_left": []
+    },
+    "sweep": "time_budget"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.0034,
+    "search_elapsed_sec": 0.84,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.83025,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.353423,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.83028,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.83028,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.83028,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.83028,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.079249,
+     "settle_sec": 0.411568,
+     "python_peak_kb": 4127.0,
+     "python_retained_kb": 2339.6,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 10000,
+    "time_budget": 60.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.3282,
+     "plan_goal_left": []
+    },
+    "sweep": "time_budget"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.1064,
+    "search_elapsed_sec": 0.9182,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.90842,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.393113,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.908449,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.908449,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.908449,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.908449,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.091223,
+     "settle_sec": 0.4407,
+     "python_peak_kb": 4276.9,
+     "python_retained_kb": 2493.7,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 10000,
+    "time_budget": 300.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2957,
+     "plan_goal_left": []
+    },
+    "sweep": "time_budget"
+   }
+  ],
+  "seed_order_matrix": [
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.1405,
+    "search_elapsed_sec": 0.9752,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.96535,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.407587,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.965382,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.965382,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.965382,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.965382,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.087608,
+     "settle_sec": 0.4999,
+     "python_peak_kb": 4135.4,
+     "python_retained_kb": 2352.2,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.3061,
+     "plan_goal_left": []
+    },
+    "sweep": "seed"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.0846,
+    "search_elapsed_sec": 0.8887,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.878214,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.367656,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.878247,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.878247,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.878247,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.878247,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.083352,
+     "settle_sec": 0.433719,
+     "python_peak_kb": 4277.1,
+     "python_retained_kb": 2493.9,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 11,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2756,
+     "plan_goal_left": []
+    },
+    "sweep": "seed"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.1145,
+    "search_elapsed_sec": 0.9404,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.930007,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.397868,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.930026,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.930026,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.930026,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.930026,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.087066,
+     "settle_sec": 0.460916,
+     "python_peak_kb": 4127.2,
+     "python_retained_kb": 2339.8,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 23,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.3134,
+     "plan_goal_left": []
+    },
+    "sweep": "seed"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.0574,
+    "search_elapsed_sec": 0.8686,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.859493,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.361776,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.859527,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.859527,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.859527,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.859527,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.08063,
+     "settle_sec": 0.422555,
+     "python_peak_kb": 4276.9,
+     "python_retained_kb": 2493.7,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 101,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.3439,
+     "plan_goal_left": []
+    },
+    "sweep": "seed"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.138,
+    "search_elapsed_sec": 0.971,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.962931,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.373097,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.962967,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.962967,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.962967,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.962967,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.083176,
+     "settle_sec": 0.455183,
+     "python_peak_kb": 4146.6,
+     "python_retained_kb": 2363.8,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.3558,
+     "plan_goal_left": []
+    },
+    "sweep": "order"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.0613,
+    "search_elapsed_sec": 0.7415,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.732843,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.306717,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.732868,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.732868,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.732868,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.732868,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.070846,
+     "settle_sec": 0.355583,
+     "python_peak_kb": 4277.1,
+     "python_retained_kb": 2493.9,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 11,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2643,
+     "plan_goal_left": []
+    },
+    "sweep": "order"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 0.9967,
+    "search_elapsed_sec": 0.8573,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.846741,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.344148,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.846767,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.846767,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.846767,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.846767,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.070501,
+     "settle_sec": 0.443607,
+     "python_peak_kb": 4108.8,
+     "python_retained_kb": 2326.1,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "reverse",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2731,
+     "plan_goal_left": []
+    },
+    "sweep": "order"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 0.9614,
+    "search_elapsed_sec": 0.7544,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.745987,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.316396,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.746002,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.746002,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.746002,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.746002,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.070955,
+     "settle_sec": 0.354655,
+     "python_peak_kb": 4276.9,
+     "python_retained_kb": 2493.7,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 11,
+    "order": "reverse",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2205,
+     "plan_goal_left": []
+    },
+    "sweep": "order"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 0.8423,
+    "search_elapsed_sec": 0.7027,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.693443,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.292427,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.693456,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.693456,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.693456,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.693456,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.069698,
+     "settle_sec": 0.346113,
+     "python_peak_kb": 4126.8,
+     "python_retained_kb": 2339.4,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "seeded_random",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2517,
+     "plan_goal_left": []
+    },
+    "sweep": "order"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 0.8107,
+    "search_elapsed_sec": 0.6636,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.655902,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.288197,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.655915,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.655915,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.655915,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.655915,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.065359,
+     "settle_sec": 0.323523,
+     "python_peak_kb": 4276.8,
+     "python_retained_kb": 2493.6,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 11,
+    "order": "seeded_random",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2548,
+     "plan_goal_left": []
+    },
+    "sweep": "order"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 0.8972,
+    "search_elapsed_sec": 0.7614,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.752545,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.295325,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.752574,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.752574,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.752574,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.752574,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.06333,
+     "settle_sec": 0.392604,
+     "python_peak_kb": 4125.6,
+     "python_retained_kb": 2342.4,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "rotate",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2408,
+     "plan_goal_left": []
+    },
+    "sweep": "order"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 0.863,
+    "search_elapsed_sec": 0.6952,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.686377,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.294438,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.686403,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.686403,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.686403,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.686403,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.069263,
+     "settle_sec": 0.330779,
+     "python_peak_kb": 4276.9,
+     "python_retained_kb": 2493.7,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 11,
+    "order": "rotate",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2197,
+     "plan_goal_left": []
+    },
+    "sweep": "order"
+   }
+  ],
+  "forward_order_matrix": [
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 14.1761,
+    "search_elapsed_sec": 13.9918,
+    "found": false,
+    "goal_hit": null,
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 12,
+       "depth": 11,
+       "time_sec": 0.163584,
+       "status": "decision",
+       "goal_hit": false
+      }
+     },
+     "missing": [
+      "both",
+      "crystal_wing",
+      "full_endboard"
+     ],
+     "goal_event": null
+    },
+    "stats": {
+     "nodes_explored": 300,
+     "decisions": 136,
+     "branches_generated": 353,
+     "avg_branching": 2.5956,
+     "fresh_sessions": 164,
+     "unique_states": 609,
+     "max_depth_reached": 26,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 8.129736,
+     "settle_sec": 3.955495,
+     "python_peak_kb": 29991.4,
+     "python_retained_kb": 29187.7,
+     "budget": [
+      "nodes"
+     ],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "default"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 16.3774,
+    "search_elapsed_sec": 16.096,
+    "found": false,
+    "goal_hit": null,
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 12,
+       "depth": 11,
+       "time_sec": 0.177044,
+       "status": "decision",
+       "goal_hit": false
+      }
+     },
+     "missing": [
+      "both",
+      "crystal_wing",
+      "full_endboard"
+     ],
+     "goal_event": null
+    },
+    "stats": {
+     "nodes_explored": 300,
+     "decisions": 136,
+     "branches_generated": 353,
+     "avg_branching": 2.5956,
+     "fresh_sessions": 164,
+     "unique_states": 609,
+     "max_depth_reached": 26,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 9.517138,
+     "settle_sec": 4.301658,
+     "python_peak_kb": 36321.4,
+     "python_retained_kb": 23069.5,
+     "budget": [
+      "nodes"
+     ],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 11,
+    "order": "default"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 9.7667,
+    "search_elapsed_sec": 9.6072,
+    "found": false,
+    "goal_hit": null,
+    "milestones": {
+     "first": {},
+     "missing": [
+      "baronne",
+      "both",
+      "crystal_wing",
+      "full_endboard"
+     ],
+     "goal_event": null
+    },
+    "stats": {
+     "nodes_explored": 300,
+     "decisions": 145,
+     "branches_generated": 324,
+     "avg_branching": 2.2345,
+     "fresh_sessions": 155,
+     "unique_states": 323,
+     "max_depth_reached": 19,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 6.210528,
+     "settle_sec": 1.810974,
+     "python_peak_kb": 32146.1,
+     "python_retained_kb": 31689.6,
+     "budget": [
+      "nodes"
+     ],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "reverse"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 10.8465,
+    "search_elapsed_sec": 10.6062,
+    "found": false,
+    "goal_hit": null,
+    "milestones": {
+     "first": {},
+     "missing": [
+      "baronne",
+      "both",
+      "crystal_wing",
+      "full_endboard"
+     ],
+     "goal_event": null
+    },
+    "stats": {
+     "nodes_explored": 300,
+     "decisions": 145,
+     "branches_generated": 324,
+     "avg_branching": 2.2345,
+     "fresh_sessions": 155,
+     "unique_states": 323,
+     "max_depth_reached": 19,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 6.875048,
+     "settle_sec": 1.926976,
+     "python_peak_kb": 28645.5,
+     "python_retained_kb": 28189.0,
+     "budget": [
+      "nodes"
+     ],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 11,
+    "order": "reverse"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 15.772,
+    "search_elapsed_sec": 15.5696,
+    "found": false,
+    "goal_hit": null,
+    "milestones": {
+     "first": {},
+     "missing": [
+      "baronne",
+      "both",
+      "crystal_wing",
+      "full_endboard"
+     ],
+     "goal_event": null
+    },
+    "stats": {
+     "nodes_explored": 300,
+     "decisions": 157,
+     "branches_generated": 370,
+     "avg_branching": 2.3567,
+     "fresh_sessions": 146,
+     "unique_states": 477,
+     "max_depth_reached": 34,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 2,
+     "replay_sec": 8.428893,
+     "settle_sec": 4.707618,
+     "python_peak_kb": 35611.4,
+     "python_retained_kb": 16734.6,
+     "budget": [
+      "nodes"
+     ],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "seeded_random"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 16.8351,
+    "search_elapsed_sec": 16.6473,
+    "found": false,
+    "goal_hit": null,
+    "milestones": {
+     "first": {},
+     "missing": [
+      "baronne",
+      "both",
+      "crystal_wing",
+      "full_endboard"
+     ],
+     "goal_event": null
+    },
+    "stats": {
+     "nodes_explored": 300,
+     "decisions": 148,
+     "branches_generated": 355,
+     "avg_branching": 2.3986,
+     "fresh_sessions": 175,
+     "unique_states": 306,
+     "max_depth_reached": 32,
+     "pruned_duplicate_states": 15,
+     "pruned_cycles": 8,
+     "replay_sec": 9.775438,
+     "settle_sec": 4.890563,
+     "python_peak_kb": 35570.9,
+     "python_retained_kb": 17507.4,
+     "budget": [
+      "nodes"
+     ],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 11,
+    "order": "seeded_random"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 15.093,
+    "search_elapsed_sec": 14.8664,
+    "found": false,
+    "goal_hit": null,
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 12,
+       "depth": 11,
+       "time_sec": 0.226446,
+       "status": "decision",
+       "goal_hit": false
+      }
+     },
+     "missing": [
+      "both",
+      "crystal_wing",
+      "full_endboard"
+     ],
+     "goal_event": null
+    },
+    "stats": {
+     "nodes_explored": 300,
+     "decisions": 147,
+     "branches_generated": 372,
+     "avg_branching": 2.5306,
+     "fresh_sessions": 154,
+     "unique_states": 566,
+     "max_depth_reached": 35,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 8.552558,
+     "settle_sec": 4.122443,
+     "python_peak_kb": 30130.3,
+     "python_retained_kb": 25452.5,
+     "budget": [
+      "nodes"
+     ],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "rotate"
+   },
+   {
+    "algorithm": "dfs",
+    "elapsed_sec": 12.2847,
+    "search_elapsed_sec": 12.099,
+    "found": false,
+    "goal_hit": null,
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 12,
+       "depth": 11,
+       "time_sec": 0.153683,
+       "status": "decision",
+       "goal_hit": false
+      }
+     },
+     "missing": [
+      "both",
+      "crystal_wing",
+      "full_endboard"
+     ],
+     "goal_event": null
+    },
+    "stats": {
+     "nodes_explored": 300,
+     "decisions": 147,
+     "branches_generated": 372,
+     "avg_branching": 2.5306,
+     "fresh_sessions": 154,
+     "unique_states": 566,
+     "max_depth_reached": 35,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 6.948386,
+     "settle_sec": 3.289556,
+     "python_peak_kb": 33332.5,
+     "python_retained_kb": 31760.6,
+     "budget": [
+      "nodes"
+     ],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 11,
+    "order": "rotate"
+   }
+  ],
+  "v2_vs_lua": {
+   "lua": {
+    "algorithm": "dfs",
+    "elapsed_sec": 0.8506,
+    "search_elapsed_sec": 0.7415,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.731953,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.25586,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.731979,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.731979,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.731979,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.731979,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.061471,
+     "settle_sec": 0.375381,
+     "python_peak_kb": 4135.4,
+     "python_retained_kb": 2352.2,
+     "budget": [],
+     "script_fallbacks": null
+    },
+    "script_source": "lua",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.3126,
+     "plan_goal_left": []
+    }
+   },
+   "v2": {
+    "algorithm": "dfs",
+    "elapsed_sec": 1.0336,
+    "search_elapsed_sec": 0.8756,
+    "found": true,
+    "goal_hit": {
+     "node_index": 59,
+     "depth": 58,
+     "time_sec": 0.869238,
+     "prefix_len": 101
+    },
+    "milestones": {
+     "first": {
+      "baronne": {
+       "node_index": 25,
+       "depth": 24,
+       "time_sec": 0.545311,
+       "status": "decision",
+       "goal_hit": false
+      },
+      "crystal_wing": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.869251,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "both": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.869251,
+       "status": "goal",
+       "goal_hit": true
+      },
+      "full_endboard": {
+       "node_index": 59,
+       "depth": 58,
+       "time_sec": 0.869251,
+       "status": "goal",
+       "goal_hit": true
+      }
+     },
+     "missing": [],
+     "goal_event": {
+      "node_index": 59,
+      "depth": 58,
+      "time_sec": 0.869251,
+      "status": "goal",
+      "prompt_name": "SELECT_CHAIN"
+     }
+    },
+    "stats": {
+     "nodes_explored": 59,
+     "decisions": 58,
+     "branches_generated": 207,
+     "avg_branching": 3.569,
+     "fresh_sessions": 1,
+     "unique_states": 69,
+     "max_depth_reached": 58,
+     "pruned_duplicate_states": 0,
+     "pruned_cycles": 0,
+     "replay_sec": 0.369676,
+     "settle_sec": 0.277575,
+     "python_peak_kb": 9798.6,
+     "python_retained_kb": 8014.9,
+     "budget": [],
+     "script_fallbacks": [
+      "script/c5559570.lua"
+     ]
+    },
+    "script_source": "v2",
+    "node_budget": 300,
+    "time_budget": 30.0,
+    "seed": 7,
+    "order": "default",
+    "keep_prefix": false,
+    "planning": {
+     "plan_found": true,
+     "plan_expansions": 1414,
+     "plan_visited": 1877,
+     "plan_steps": 16,
+     "plan_elapsed_sec": 0.2262,
+     "plan_goal_left": []
+    }
+   }
+  },
+  "elapsed_sec": 141.523
+ },
+ "C": {
+  "artifact": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r7_results\\C\\route_static.json",
+   "sha256": "0ca034cb5a900223e75bcfccac137bd3631ceaec3fcec8120ab56b91e13f68d0",
+   "bytes": 59960
+  }
+ },
+ "D": {
+  "schema": "r7_d_template_migration_v1",
+  "template_source": "program-discovered",
+  "templates_artifact": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r7_results\\D\\templates.json",
+   "sha256": "2b1e7a4374a7cd496b5265d2a05ff0bbe19c7a0353ee6bf5ec53e726b0b2c194",
+   "bytes": 65564
+  },
+  "variations_artifact": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r7_results\\D\\template_variations.json",
+   "sha256": "b327e837e5e31ed1923b4568d5518e5ce766080df60603ed84398d8d1bc1a2e0",
+   "bytes": 21993
+  },
+  "variations": [
+   {
+    "variant": "base",
+    "description": "program-discovered base opening",
+    "blocks_total": 6,
+    "blocks_applied": 6,
+    "completed_all": true,
+    "goal": {
+     "field_targets": [
+      50954680,
+      84815190
+     ],
+     "szone_targets": [
+      24092792,
+      64491754
+     ],
+     "hand_targets": [
+      56651978
+     ],
+     "full_endboard": true
+    },
+    "fully_succeeded": true,
+    "steps_executed": 51,
+    "declined_count": 8,
+    "adaptation_count": 2,
+    "adaptations": [
+     {
+      "entry": 4,
+      "note": "wildcard_filler",
+      "chosen": "select:c2971090@p0:2:0"
+     },
+     {
+      "entry": 1,
+      "note": "wildcard_filler",
+      "chosen": "select:c4179849@p0:2:0"
+     }
+    ],
+    "status_counts": {
+     "ok": 6
+    },
+    "precondition_failures": [],
+    "failure_blocks": []
+   },
+   {
+    "variant": "deck_order_changed",
+    "description": "same hand, different deck order",
+    "blocks_total": 6,
+    "blocks_applied": 6,
+    "completed_all": true,
+    "goal": {
+     "field_targets": [
+      50954680,
+      84815190
+     ],
+     "szone_targets": [
+      24092792,
+      64491754
+     ],
+     "hand_targets": [
+      56651978
+     ],
+     "full_endboard": true
+    },
+    "fully_succeeded": true,
+    "steps_executed": 51,
+    "declined_count": 8,
+    "adaptation_count": 2,
+    "adaptations": [
+     {
+      "entry": 4,
+      "note": "wildcard_filler",
+      "chosen": "select:c2971090@p0:2:0"
+     },
+     {
+      "entry": 1,
+      "note": "wildcard_filler",
+      "chosen": "select:c4179849@p0:2:0"
+     }
+    ],
+    "status_counts": {
+     "ok": 6
+    },
+    "precondition_failures": [],
+    "failure_blocks": []
+   },
+   {
+    "variant": "other_hand_fillers",
+    "description": "same starter, different other hand cards",
+    "blocks_total": 6,
+    "blocks_applied": 6,
+    "completed_all": true,
+    "goal": {
+     "field_targets": [
+      50954680,
+      84815190
+     ],
+     "szone_targets": [
+      24092792,
+      64491754
+     ],
+     "hand_targets": [
+      56651978
+     ],
+     "full_endboard": true
+    },
+    "fully_succeeded": true,
+    "steps_executed": 51,
+    "declined_count": 8,
+    "adaptation_count": 2,
+    "adaptations": [
+     {
+      "entry": 4,
+      "note": "wildcard_filler",
+      "chosen": "select:c7562372@p0:2:0"
+     },
+     {
+      "entry": 1,
+      "note": "wildcard_filler",
+      "chosen": "select:c11714098@p0:2:0"
+     }
+    ],
+    "status_counts": {
+     "ok": 6
+    },
+    "precondition_failures": [],
+    "failure_blocks": []
+   },
+   {
+    "variant": "hand_order_changed",
+    "description": "same cards, different hand order",
+    "blocks_total": 6,
+    "blocks_applied": 6,
+    "completed_all": true,
+    "goal": {
+     "field_targets": [
+      50954680,
+      84815190
+     ],
+     "szone_targets": [
+      24092792,
+      64491754
+     ],
+     "hand_targets": [
+      56651978
+     ],
+     "full_endboard": true
+    },
+    "fully_succeeded": true,
+    "steps_executed": 51,
+    "declined_count": 8,
+    "adaptation_count": 2,
+    "adaptations": [
+     {
+      "entry": 4,
+      "note": "wildcard_filler",
+      "chosen": "select:c4392470@p0:2:0"
+     },
+     {
+      "entry": 1,
+      "note": "wildcard_filler",
+      "chosen": "select:c4035199@p0:2:0"
+     }
+    ],
+    "status_counts": {
+     "ok": 6
+    },
+    "precondition_failures": [],
+    "failure_blocks": []
+   },
+   {
+    "variant": "extra_optional_activation",
+    "description": "extra optional-effect hand copy adds activations",
+    "blocks_total": 6,
+    "blocks_applied": 6,
+    "completed_all": true,
+    "goal": {
+     "field_targets": [
+      50954680,
+      84815190
+     ],
+     "szone_targets": [
+      24092792,
+      64491754
+     ],
+     "hand_targets": [
+      56651978
+     ],
+     "full_endboard": true
+    },
+    "fully_succeeded": true,
+    "steps_executed": 51,
+    "declined_count": 8,
+    "adaptation_count": 2,
+    "adaptations": [
+     {
+      "entry": 4,
+      "note": "wildcard_filler",
+      "chosen": "select:c4392470@p0:2:0"
+     },
+     {
+      "entry": 1,
+      "note": "wildcard_filler",
+      "chosen": "select:c4179849@p0:2:0"
+     }
+    ],
+    "status_counts": {
+     "ok": 6
+    },
+    "precondition_failures": [],
+    "failure_blocks": []
+   },
+   {
+    "variant": "partial_material_in_hand",
+    "description": "template material already in hand and absent from deck; search unit skipped",
+    "blocks_total": 6,
+    "blocks_applied": 5,
+    "completed_all": false,
+    "goal": {
+     "field_targets": [
+      50954680,
+      84815190
+     ],
+     "szone_targets": [
+      24092792,
+      64491754
+     ],
+     "hand_targets": [
+      56651978
+     ],
+     "full_endboard": true
+    },
+    "fully_succeeded": true,
+    "steps_executed": 49,
+    "declined_count": 8,
+    "adaptation_count": 2,
+    "adaptations": [
+     {
+      "entry": 4,
+      "note": "wildcard_filler",
+      "chosen": "select:c2971090@p0:2:0"
+     },
+     {
+      "entry": 1,
+      "note": "wildcard_filler",
+      "chosen": "select:c4035199@p0:2:0"
+     }
+    ],
+    "status_counts": {
+     "fallback_units": 1,
+     "unit:ok": 2,
+     "unit:skipped_precondition": 1,
+     "ok": 5
+    },
+    "precondition_failures": [
+     {
+      "id": "C0",
+      "status": "fallback_units",
+      "failures": [
+       "missing_deck:59581480"
+      ]
+     }
+    ],
+    "failure_blocks": []
+   },
+   {
+    "variant": "deck_missing_search_target",
+    "description": "required deck card absent; affected chain stops gracefully",
+    "blocks_total": 6,
+    "blocks_applied": 1,
+    "completed_all": false,
+    "goal": {
+     "field_targets": [],
+     "szone_targets": [],
+     "hand_targets": [],
+     "full_endboard": false
+    },
+    "fully_succeeded": false,
+    "steps_executed": 7,
+    "declined_count": 0,
+    "adaptation_count": 0,
+    "adaptations": [],
+    "status_counts": {
+     "ok": 1,
+     "fallback_units": 5,
+     "unit:skipped_precondition": 13
+    },
+    "precondition_failures": [
+     {
+      "id": "C3",
+      "status": "fallback_units",
+      "failures": [
+       "missing_deck:64491754"
+      ]
+     },
+     {
+      "id": "C6",
+      "status": "fallback_units",
+      "failures": [
+       "missing_mzone:12375297",
+       "missing_mzone:56651978"
+      ]
+     },
+     {
+      "id": "C9",
+      "status": "fallback_units",
+      "failures": [
+       "missing_grave:12375297"
+      ]
+     },
+     {
+      "id": "C12",
+      "status": "fallback_units",
+      "failures": [
+       "missing_grave:12375297",
+       "missing_szone:24092792"
+      ]
+     },
+     {
+      "id": "C15",
+      "status": "fallback_units",
+      "failures": [
+       "missing_mzone:12375297",
+       "missing_mzone:42302563"
+      ]
+     }
+    ],
+    "failure_blocks": []
+   },
+   {
+    "variant": "monster_zone_occupied",
+    "description": "leftmost monster zone occupied before opening",
+    "blocks_total": 6,
+    "blocks_applied": 6,
+    "completed_all": true,
+    "goal": {
+     "field_targets": [
+      50954680,
+      84815190
+     ],
+     "szone_targets": [
+      24092792,
+      64491754
+     ],
+     "hand_targets": [
+      56651978
+     ],
+     "full_endboard": true
+    },
+    "fully_succeeded": true,
+    "steps_executed": 51,
+    "declined_count": 8,
+    "adaptation_count": 9,
+    "adaptations": [
+     {
+      "entry": 6,
+      "note": "place_zone_adapted_avoid_center",
+      "chosen": "place:0/4/1"
+     },
+     {
+      "entry": 4,
+      "note": "wildcard_filler",
+      "chosen": "select:c2971090@p0:2:0"
+     },
+     {
+      "entry": 9,
+      "note": "place_zone_adapted_avoid_center",
+      "chosen": "place:0/4/3"
+     },
+     {
+      "entry": 4,
+      "note": "place_zone_adapted_avoid_center",
+      "chosen": "place:0/4/3"
+     },
+     {
+      "entry": 1,
+      "note": "wildcard_filler",
+      "chosen": "select:c4179849@p0:2:0"
+     },
+     {
+      "entry": 3,
+      "note": "place_zone_adapted",
+      "chosen": "place:0/4/4"
+     },
+     {
+      "entry": 8,
+      "note": "place_zone_adapted",
+      "chosen": "place:0/4/1"
+     },
+     {
+      "entry": 12,
+      "note": "place_zone_adapted",
+      "chosen": "place:0/4/4"
+     }
+    ],
+    "status_counts": {
+     "ok": 6
+    },
+    "precondition_failures": [],
+    "failure_blocks": []
+   },
+   {
+    "variant": "extra_deck_content_changed",
+    "description": "required extra deck card removed",
+    "blocks_total": 6,
+    "blocks_applied": 5,
+    "completed_all": false,
+    "goal": {
+     "field_targets": [
+      84815190
+     ],
+     "szone_targets": [
+      24092792,
+      64491754
+     ],
+     "hand_targets": [
+      56651978
+     ],
+     "full_endboard": false
+    },
+    "fully_succeeded": false,
+    "steps_executed": 46,
+    "declined_count": 8,
+    "adaptation_count": 2,
+    "adaptations": [
+     {
+      "entry": 4,
+      "note": "wildcard_filler",
+      "chosen": "select:c2971090@p0:2:0"
+     },
+     {
+      "entry": 1,
+      "note": "wildcard_filler",
+      "chosen": "select:c4179849@p0:2:0"
+     }
+    ],
+    "status_counts": {
+     "ok": 5,
+     "fallback_units": 1,
+     "unit:skipped_precondition": 1
+    },
+    "precondition_failures": [
+     {
+      "id": "C15",
+      "status": "fallback_units",
+      "failures": [
+       "missing_extra:50954680",
+       "missing_extra:50954680"
+      ]
+     }
+    ],
+    "failure_blocks": []
+   }
+  ],
+  "elapsed_sec": 2.959
+ }
+}

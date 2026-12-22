@@ -1,0 +1,3369 @@
+{
+ "schema": "r7_c_route_diagnostics_v1",
+ "summary": {
+  "deck": "耀圣_candidate.ydk",
+  "decision_checkpoints": 59,
+  "auto_collapsed_or_single_filtered": 0,
+  "correct_action_missing_from_raw": [],
+  "correct_action_missing_from_filtered": [],
+  "pruned_reason_counts": {},
+  "rank_histogram": {
+   "1": 36,
+   "2": 16,
+   "3": 3,
+   "4": 1,
+   "6": 3
+  },
+  "rank_gt1_count": 23,
+  "duplicate_state_hash_groups": [],
+  "duplicate_board_hash_groups": [
+   {
+    "hash": "81f7523c305189f8b3f87e1d4aed8048",
+    "ids": [
+     0,
+     1
+    ]
+   },
+   {
+    "hash": "8d974858b71a4bb8c20d1d2c1b485c29",
+    "ids": [
+     4,
+     5
+    ]
+   },
+   {
+    "hash": "298b2d1aad8a67b7acd426e62a8485c0",
+    "ids": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "hash": "2a63054e95eececad5ae03d0acd2d746",
+    "ids": [
+     9,
+     10
+    ]
+   },
+   {
+    "hash": "72c5da0a0c3d92b14b0d08663f23642b",
+    "ids": [
+     12,
+     13
+    ]
+   },
+   {
+    "hash": "83ddd6a8369cb5f6e726eef41b936c84",
+    "ids": [
+     14,
+     15
+    ]
+   },
+   {
+    "hash": "b4d7366a1586d4ba2464579f0b639d59",
+    "ids": [
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "hash": "84cdc64654618eecc304ec5f915ca344",
+    "ids": [
+     20,
+     21
+    ]
+   },
+   {
+    "hash": "184070324bc82f6cd774bbd614f1d01f",
+    "ids": [
+     22,
+     23
+    ]
+   },
+   {
+    "hash": "93a620571cbfe051d70e7813f5e6f6f9",
+    "ids": [
+     24,
+     25
+    ]
+   },
+   {
+    "hash": "de503ac9a9343f97cb9e406397f001bb",
+    "ids": [
+     27,
+     28,
+     29
+    ]
+   },
+   {
+    "hash": "c5573a7edb01f410f86639a85741467f",
+    "ids": [
+     32,
+     33
+    ]
+   },
+   {
+    "hash": "2df8c8a8b28b77d2b71e5b2b5b63bdb5",
+    "ids": [
+     35,
+     36,
+     37,
+     38
+    ]
+   },
+   {
+    "hash": "e8fcf04fa1c76291d0f1ae18ef9dd5c7",
+    "ids": [
+     40,
+     41
+    ]
+   },
+   {
+    "hash": "714977e7fa2f5564ff8b33b1f6863c04",
+    "ids": [
+     42,
+     43
+    ]
+   },
+   {
+    "hash": "1f4f70e8702307762e05bb9eafd2d9dd",
+    "ids": [
+     46,
+     47
+    ]
+   },
+   {
+    "hash": "edcb9045198e61119c1b4ebfeaea0896",
+    "ids": [
+     48,
+     49
+    ]
+   },
+   {
+    "hash": "5f202d1d45cd5b93e88cbc61689f0c4d",
+    "ids": [
+     52,
+     53
+    ]
+   },
+   {
+    "hash": "0cf19738887cd697fc7d46ec688946c5",
+    "ids": [
+     54,
+     55
+    ]
+   }
+  ],
+  "state_hash_count": 59,
+  "board_hash_count": 35
+ },
+ "rows": [
+  {
+   "id": 0,
+   "semantic_step": 0,
+   "semantic_kind": "special_center",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 3,
+   "filtered_legal_actions": 2,
+   "correct_action": "spsummon:c13597785:2:0",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 0,
+   "state_hash": "ec6df2cc49f62445cce414d9c4bc03cc",
+   "board_hash": "81f7523c305189f8b3f87e1d4aed8048",
+   "snapshot": {
+    "field": [],
+    "szone": [],
+    "hand": [
+     13597785,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [],
+    "normal": [
+     0,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {}
+  },
+  {
+   "id": 1,
+   "semantic_step": 0,
+   "semantic_kind": "special_center",
+   "prompt": "SELECT_POSITION",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "position:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 1,
+   "state_hash": "ce9fe7401ca323b5b75f5fcb9d388102",
+   "board_hash": "81f7523c305189f8b3f87e1d4aed8048",
+   "snapshot": {
+    "field": [],
+    "szone": [],
+    "hand": [
+     13597785,
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [],
+    "normal": [
+     0,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {}
+  },
+  {
+   "id": 2,
+   "semantic_step": 1,
+   "semantic_kind": "search",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 11,
+   "filtered_legal_actions": 2,
+   "correct_action": "activate:c13597785:4:2:d217564560",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 6,
+   "state_hash": "0b951715b9ec0110786a3566fb9e0222",
+   "board_hash": "1364fdb183529f6992a44e5b1b993423",
+   "snapshot": {
+    "field": [
+     [
+      13597785,
+      2,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [],
+    "normal": [
+     0,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:2:13597785": 6
+   }
+  },
+  {
+   "id": 3,
+   "semantic_step": 1,
+   "semantic_kind": "search",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 10,
+   "filtered_legal_actions": 10,
+   "correct_action": "select:c12375297@p0:1:0",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 9,
+   "state_hash": "e71a1f3f5f52b407b79550c923f6fdd8",
+   "board_hash": "4c66330bcf0e28d7b0b6eda9ee8bd274",
+   "snapshot": {
+    "field": [
+     [
+      13597785,
+      2,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [],
+    "normal": [
+     0,
+     0
+    ],
+    "chain": [
+     13597785
+    ]
+   },
+   "levels": {
+    "0:2:13597785": 6
+   }
+  },
+  {
+   "id": 4,
+   "semantic_step": 2,
+   "semantic_kind": "normal",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 12,
+   "filtered_legal_actions": 3,
+   "correct_action": "summon:c12375297:2:4",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 12,
+   "state_hash": "e50127b050a22860e1137fa29a594765",
+   "board_hash": "8d974858b71a4bb8c20d1d2c1b485c29",
+   "snapshot": {
+    "field": [
+     [
+      13597785,
+      2,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     12375297
+    ],
+    "grave": [],
+    "normal": [
+     0,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:2:13597785": 6
+   }
+  },
+  {
+   "id": 5,
+   "semantic_step": 2,
+   "semantic_kind": "normal",
+   "prompt": "SELECT_PLACE",
+   "raw_legal_actions": 4,
+   "filtered_legal_actions": 4,
+   "correct_action": "place:0/4/0",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 13,
+   "state_hash": "682a62be10cd4bfdc1e692fa4d76d4db",
+   "board_hash": "8d974858b71a4bb8c20d1d2c1b485c29",
+   "snapshot": {
+    "field": [
+     [
+      13597785,
+      2,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     12375297
+    ],
+    "grave": [],
+    "normal": [
+     0,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:2:13597785": 6
+   }
+  },
+  {
+   "id": 6,
+   "semantic_step": 2,
+   "semantic_kind": "normal",
+   "prompt": "SELECT_CHAIN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no_chain",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 16,
+   "state_hash": "bddda9da35b7c14e769d574f4e458e92",
+   "board_hash": "298b2d1aad8a67b7acd426e62a8485c0",
+   "snapshot": {
+    "field": [
+     [
+      13597785,
+      2,
+      1
+     ],
+     [
+      12375297,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:2:13597785": 6,
+    "0:0:12375297": 1
+   }
+  },
+  {
+   "id": 7,
+   "semantic_step": 3,
+   "semantic_kind": "synchro",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 7,
+   "filtered_legal_actions": 6,
+   "correct_action": "spsummon:c42302563:64:12",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 4,
+   "pruned_reason": null,
+   "prefix_len_before": 18,
+   "state_hash": "e9a5363f8027fda8e67b6b0b4a9860de",
+   "board_hash": "298b2d1aad8a67b7acd426e62a8485c0",
+   "snapshot": {
+    "field": [
+     [
+      13597785,
+      2,
+      1
+     ],
+     [
+      12375297,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:2:13597785": 6,
+    "0:0:12375297": 1
+   }
+  },
+  {
+   "id": 8,
+   "semantic_step": 3,
+   "semantic_kind": "synchro",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "select:c12375297@p0:4:0",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 19,
+   "state_hash": "b7293584c22e43945d3b435d5b150ef6",
+   "board_hash": "298b2d1aad8a67b7acd426e62a8485c0",
+   "snapshot": {
+    "field": [
+     [
+      13597785,
+      2,
+      1
+     ],
+     [
+      12375297,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:2:13597785": 6,
+    "0:0:12375297": 1
+   }
+  },
+  {
+   "id": 9,
+   "semantic_step": 3,
+   "semantic_kind": "synchro",
+   "prompt": "SELECT_PLACE",
+   "raw_legal_actions": 7,
+   "filtered_legal_actions": 7,
+   "correct_action": "place:0/4/0",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 21,
+   "state_hash": "e6930d853b683f5aed8dbc5fde6bbc14",
+   "board_hash": "2a63054e95eececad5ae03d0acd2d746",
+   "snapshot": {
+    "field": [],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {}
+  },
+  {
+   "id": 10,
+   "semantic_step": 3,
+   "semantic_kind": "synchro",
+   "prompt": "SELECT_POSITION",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "position:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 22,
+   "state_hash": "687e3ecd601e76c58c90b49ab17f9744",
+   "board_hash": "2a63054e95eececad5ae03d0acd2d746",
+   "snapshot": {
+    "field": [],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {}
+  },
+  {
+   "id": 11,
+   "semantic_step": 4,
+   "semantic_kind": "search",
+   "prompt": "SELECT_EFFECTYN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "yes:c12375297",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 25,
+   "state_hash": "f348f626be74603efa094e928861b5c4",
+   "board_hash": "00755e5b7f1971e3cf2d2826be04077d",
+   "snapshot": {
+    "field": [
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:0:42302563": 7
+   }
+  },
+  {
+   "id": 12,
+   "semantic_step": 4,
+   "semantic_kind": "search",
+   "prompt": "SELECT_CHAIN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no_chain",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 27,
+   "state_hash": "48adf4df6090448fd9bbfc49a2d28a73",
+   "board_hash": "72c5da0a0c3d92b14b0d08663f23642b",
+   "snapshot": {
+    "field": [
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     12375297
+    ]
+   },
+   "levels": {
+    "0:0:42302563": 7
+   }
+  },
+  {
+   "id": 13,
+   "semantic_step": 4,
+   "semantic_kind": "search",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 14,
+   "filtered_legal_actions": 14,
+   "correct_action": "select:c59581480@p0:1:5",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 6,
+   "pruned_reason": null,
+   "prefix_len_before": 28,
+   "state_hash": "8b8169895ba2e6bb2b8c9ab1f6ac36bc",
+   "board_hash": "72c5da0a0c3d92b14b0d08663f23642b",
+   "snapshot": {
+    "field": [
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     12375297
+    ]
+   },
+   "levels": {
+    "0:0:42302563": 7
+   }
+  },
+  {
+   "id": 14,
+   "semantic_step": 4,
+   "semantic_kind": "search",
+   "prompt": "SELECT_CHAIN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no_chain",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 29,
+   "state_hash": "690982256e25c0f4fd94a51a87798f5a",
+   "board_hash": "83ddd6a8369cb5f6e726eef41b936c84",
+   "snapshot": {
+    "field": [
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785,
+     12375297
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:0:42302563": 7
+   }
+  },
+  {
+   "id": 15,
+   "semantic_step": 5,
+   "semantic_kind": "revive_no_level_drop",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 4,
+   "filtered_legal_actions": 3,
+   "correct_action": "activate:c42302563:4:0:d676841008",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 31,
+   "state_hash": "86b029552aa37e9a83dac73ab6331059",
+   "board_hash": "83ddd6a8369cb5f6e726eef41b936c84",
+   "snapshot": {
+    "field": [
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785,
+     12375297
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:0:42302563": 7
+   }
+  },
+  {
+   "id": 16,
+   "semantic_step": 5,
+   "semantic_kind": "revive_no_level_drop",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 3,
+   "filtered_legal_actions": 3,
+   "correct_action": "select:c12375297@p0:16:0",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 3,
+   "pruned_reason": null,
+   "prefix_len_before": 34,
+   "state_hash": "611f1cbf23bcbe9dc4a237a18f2853ac",
+   "board_hash": "b4d7366a1586d4ba2464579f0b639d59",
+   "snapshot": {
+    "field": [
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785,
+     12375297
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     42302563
+    ]
+   },
+   "levels": {
+    "0:0:42302563": 7
+   }
+  },
+  {
+   "id": 17,
+   "semantic_step": 5,
+   "semantic_kind": "revive_no_level_drop",
+   "prompt": "SELECT_PLACE",
+   "raw_legal_actions": 4,
+   "filtered_legal_actions": 4,
+   "correct_action": "place:0/4/1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 35,
+   "state_hash": "c18724aa0755d0a39a80e8ea9e34cc51",
+   "board_hash": "b4d7366a1586d4ba2464579f0b639d59",
+   "snapshot": {
+    "field": [
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785,
+     12375297
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     42302563
+    ]
+   },
+   "levels": {
+    "0:0:42302563": 7
+   }
+  },
+  {
+   "id": 18,
+   "semantic_step": 5,
+   "semantic_kind": "revive_no_level_drop",
+   "prompt": "SELECT_POSITION",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "position:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 36,
+   "state_hash": "95f64c7c3400789d7e0fce7887ddca93",
+   "board_hash": "b4d7366a1586d4ba2464579f0b639d59",
+   "snapshot": {
+    "field": [
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785,
+     12375297
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     42302563
+    ]
+   },
+   "levels": {
+    "0:0:42302563": 7
+   }
+  },
+  {
+   "id": 19,
+   "semantic_step": 5,
+   "semantic_kind": "revive_no_level_drop",
+   "prompt": "SELECT_YESNO",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no:d676841009",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 37,
+   "state_hash": "51a1470de6992121093eead54a7b3179",
+   "board_hash": "40732d7c55dc58143c0129f7a6e38540",
+   "snapshot": {
+    "field": [
+     [
+      12375297,
+      1,
+      1
+     ],
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     42302563
+    ]
+   },
+   "levels": {
+    "0:1:12375297": 1,
+    "0:0:42302563": 7
+   }
+  },
+  {
+   "id": 20,
+   "semantic_step": 6,
+   "semantic_kind": "synchro_leave_center_free",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 4,
+   "filtered_legal_actions": 3,
+   "correct_action": "spsummon:c50954680:64:4",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 40,
+   "state_hash": "c9089041e81bf1dfcc3a87f641578b60",
+   "board_hash": "84cdc64654618eecc304ec5f915ca344",
+   "snapshot": {
+    "field": [
+     [
+      12375297,
+      1,
+      1
+     ],
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:1:12375297": 1,
+    "0:0:42302563": 7
+   }
+  },
+  {
+   "id": 21,
+   "semantic_step": 6,
+   "semantic_kind": "synchro_leave_center_free",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "select:c12375297@p0:4:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 41,
+   "state_hash": "63bd617900ea52d934e47e06cb6a5955",
+   "board_hash": "84cdc64654618eecc304ec5f915ca344",
+   "snapshot": {
+    "field": [
+     [
+      12375297,
+      1,
+      1
+     ],
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:1:12375297": 1,
+    "0:0:42302563": 7
+   }
+  },
+  {
+   "id": 22,
+   "semantic_step": 6,
+   "semantic_kind": "synchro_leave_center_free",
+   "prompt": "SELECT_PLACE",
+   "raw_legal_actions": 7,
+   "filtered_legal_actions": 7,
+   "correct_action": "place:0/4/0",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 43,
+   "state_hash": "400eeb347e22f5c28ef4e27971562375",
+   "board_hash": "184070324bc82f6cd774bbd614f1d01f",
+   "snapshot": {
+    "field": [],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {}
+  },
+  {
+   "id": 23,
+   "semantic_step": 6,
+   "semantic_kind": "synchro_leave_center_free",
+   "prompt": "SELECT_POSITION",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "position:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 44,
+   "state_hash": "7d9286201cebc80a1ef98a5a91378c93",
+   "board_hash": "184070324bc82f6cd774bbd614f1d01f",
+   "snapshot": {
+    "field": [],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {}
+  },
+  {
+   "id": 24,
+   "semantic_step": 7,
+   "semantic_kind": "special_center",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 3,
+   "filtered_legal_actions": 2,
+   "correct_action": "spsummon:c59581480:2:2",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 49,
+   "state_hash": "3bf68087df619cc557ee5130fea8c864",
+   "board_hash": "93a620571cbfe051d70e7813f5e6f6f9",
+   "snapshot": {
+    "field": [
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 25,
+   "semantic_step": 7,
+   "semantic_kind": "special_center",
+   "prompt": "SELECT_POSITION",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "position:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 50,
+   "state_hash": "a987c31833bc8ae747dff67a130d27b7",
+   "board_hash": "93a620571cbfe051d70e7813f5e6f6f9",
+   "snapshot": {
+    "field": [
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     59581480
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 26,
+   "semantic_step": 8,
+   "semantic_kind": "place_faceup",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 3,
+   "filtered_legal_actions": 2,
+   "correct_action": "activate:c59581480:4:2:d953303680",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 55,
+   "state_hash": "272a5e3e2b63af1f893597134ebefea3",
+   "board_hash": "63433b908fe5dd8d7345c2c3e738965d",
+   "snapshot": {
+    "field": [
+     [
+      59581480,
+      2,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:2:59581480": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 27,
+   "semantic_step": 8,
+   "semantic_kind": "place_faceup",
+   "prompt": "SELECT_CHAIN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no_chain",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 57,
+   "state_hash": "1cf76a388436800ea8583c6345833c38",
+   "board_hash": "de503ac9a9343f97cb9e406397f001bb",
+   "snapshot": {
+    "field": [
+     [
+      59581480,
+      2,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     59581480
+    ]
+   },
+   "levels": {
+    "0:2:59581480": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 28,
+   "semantic_step": 8,
+   "semantic_kind": "place_faceup",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "select:c64491754@p0:1:0",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 58,
+   "state_hash": "56bd154f506554ca459b88f26f258b3d",
+   "board_hash": "de503ac9a9343f97cb9e406397f001bb",
+   "snapshot": {
+    "field": [
+     [
+      59581480,
+      2,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     59581480
+    ]
+   },
+   "levels": {
+    "0:2:59581480": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 29,
+   "semantic_step": 8,
+   "semantic_kind": "place_faceup",
+   "prompt": "SELECT_PLACE",
+   "raw_legal_actions": 5,
+   "filtered_legal_actions": 5,
+   "correct_action": "place:0/8/0",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 59,
+   "state_hash": "7ea093adc3f06e0a6413642451344585",
+   "board_hash": "de503ac9a9343f97cb9e406397f001bb",
+   "snapshot": {
+    "field": [
+     [
+      59581480,
+      2,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     59581480
+    ]
+   },
+   "levels": {
+    "0:2:59581480": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 30,
+   "semantic_step": 9,
+   "semantic_kind": "send_summon_center_defense",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 3,
+   "filtered_legal_actions": 2,
+   "correct_action": "activate:c64491754:8:0:d1031868064",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 62,
+   "state_hash": "5384118e6ec60fa1a57560623fa855ab",
+   "board_hash": "32145b32cba69316423e6afac0acc42b",
+   "snapshot": {
+    "field": [
+     [
+      59581480,
+      2,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:2:59581480": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 31,
+   "semantic_step": 9,
+   "semantic_kind": "send_summon_center_defense",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 6,
+   "filtered_legal_actions": 6,
+   "correct_action": "select:c59581480@p0:4:2",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 6,
+   "pruned_reason": null,
+   "prefix_len_before": 63,
+   "state_hash": "06edb4f79169745fe210c60873c47d01",
+   "board_hash": "581387699705d73b9b76cbf51a37bf5e",
+   "snapshot": {
+    "field": [
+     [
+      59581480,
+      2,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     64491754
+    ]
+   },
+   "levels": {
+    "0:2:59581480": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 32,
+   "semantic_step": 9,
+   "semantic_kind": "send_summon_center_defense",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 8,
+   "filtered_legal_actions": 8,
+   "correct_action": "select:c56651978@p0:1:2",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 3,
+   "pruned_reason": null,
+   "prefix_len_before": 66,
+   "state_hash": "6a2ee7800d68a3bd4c0be1b94a713e23",
+   "board_hash": "c5573a7edb01f410f86639a85741467f",
+   "snapshot": {
+    "field": [
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     64491754
+    ]
+   },
+   "levels": {
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 33,
+   "semantic_step": 9,
+   "semantic_kind": "send_summon_center_defense",
+   "prompt": "SELECT_PLACE",
+   "raw_legal_actions": 4,
+   "filtered_legal_actions": 4,
+   "correct_action": "place:0/4/2",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 67,
+   "state_hash": "00200d3ef1b159170b8331660440d7cb",
+   "board_hash": "c5573a7edb01f410f86639a85741467f",
+   "snapshot": {
+    "field": [
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     64491754
+    ]
+   },
+   "levels": {
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 34,
+   "semantic_step": 10,
+   "semantic_kind": "summon_from_deck",
+   "prompt": "SELECT_EFFECTYN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "yes:c56651978",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 68,
+   "state_hash": "9cb2e53fc180f8bbd25a32404d0d32cf",
+   "board_hash": "33339e02b4fa0a2ab766e4b2ba942bec",
+   "snapshot": {
+    "field": [
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 35,
+   "semantic_step": 10,
+   "semantic_kind": "summon_from_deck",
+   "prompt": "SELECT_CHAIN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no_chain",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 70,
+   "state_hash": "464a31acf2256c690e77506f40101250",
+   "board_hash": "2df8c8a8b28b77d2b71e5b2b5b63bdb5",
+   "snapshot": {
+    "field": [
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     56651978
+    ]
+   },
+   "levels": {
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 36,
+   "semantic_step": 10,
+   "semantic_kind": "summon_from_deck",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 7,
+   "filtered_legal_actions": 7,
+   "correct_action": "select:c85976588@p0:1:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 71,
+   "state_hash": "646d44ce12c4bc8be01677ce932cbb3e",
+   "board_hash": "2df8c8a8b28b77d2b71e5b2b5b63bdb5",
+   "snapshot": {
+    "field": [
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     56651978
+    ]
+   },
+   "levels": {
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 37,
+   "semantic_step": 10,
+   "semantic_kind": "summon_from_deck",
+   "prompt": "SELECT_PLACE",
+   "raw_legal_actions": 3,
+   "filtered_legal_actions": 3,
+   "correct_action": "place:0/4/1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 72,
+   "state_hash": "054a05d1c363a00f713f9547d3662974",
+   "board_hash": "2df8c8a8b28b77d2b71e5b2b5b63bdb5",
+   "snapshot": {
+    "field": [
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     56651978
+    ]
+   },
+   "levels": {
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 38,
+   "semantic_step": 10,
+   "semantic_kind": "summon_from_deck",
+   "prompt": "SELECT_POSITION",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "position:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 73,
+   "state_hash": "bcabef7f2194314b45726080429ac71f",
+   "board_hash": "2df8c8a8b28b77d2b71e5b2b5b63bdb5",
+   "snapshot": {
+    "field": [
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     56651978
+    ]
+   },
+   "levels": {
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 39,
+   "semantic_step": 11,
+   "semantic_kind": "place_faceup",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 3,
+   "filtered_legal_actions": 2,
+   "correct_action": "activate:c85976588:4:1:d1375625408",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 76,
+   "state_hash": "82c8b7352d13a1f779c83b9bb6a2ca76",
+   "board_hash": "07f3e9935c48a507d1fd27cbe94c0464",
+   "snapshot": {
+    "field": [
+     [
+      85976588,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:1:85976588": 6,
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 40,
+   "semantic_step": 11,
+   "semantic_kind": "place_faceup",
+   "prompt": "SELECT_CHAIN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no_chain",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 78,
+   "state_hash": "a3030fc7146249bab5d896c8d08d4be1",
+   "board_hash": "e8fcf04fa1c76291d0f1ae18ef9dd5c7",
+   "snapshot": {
+    "field": [
+     [
+      85976588,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     85976588
+    ]
+   },
+   "levels": {
+    "0:1:85976588": 6,
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 41,
+   "semantic_step": 11,
+   "semantic_kind": "place_faceup",
+   "prompt": "SELECT_PLACE",
+   "raw_legal_actions": 4,
+   "filtered_legal_actions": 4,
+   "correct_action": "place:0/8/1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 80,
+   "state_hash": "ee2125497be0f8730f053c25e86be965",
+   "board_hash": "e8fcf04fa1c76291d0f1ae18ef9dd5c7",
+   "snapshot": {
+    "field": [
+     [
+      85976588,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     85976588
+    ]
+   },
+   "levels": {
+    "0:1:85976588": 6,
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 42,
+   "semantic_step": 11,
+   "semantic_kind": "place_faceup",
+   "prompt": "SELECT_CHAIN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no_chain",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 81,
+   "state_hash": "ed925a9241768bed3765f822fe5891f7",
+   "board_hash": "714977e7fa2f5564ff8b33b1f6863c04",
+   "snapshot": {
+    "field": [
+     [
+      85976588,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:1:85976588": 6,
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 43,
+   "semantic_step": 12,
+   "semantic_kind": "send_revive",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 3,
+   "filtered_legal_actions": 2,
+   "correct_action": "activate:c24092792:8:1:d385484672",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 83,
+   "state_hash": "cc4aa7713de38e0ae8c8b87a9727c6b2",
+   "board_hash": "714977e7fa2f5564ff8b33b1f6863c04",
+   "snapshot": {
+    "field": [
+     [
+      85976588,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:1:85976588": 6,
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 44,
+   "semantic_step": 12,
+   "semantic_kind": "send_revive",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 7,
+   "filtered_legal_actions": 7,
+   "correct_action": "select:c85976588@p0:4:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 6,
+   "pruned_reason": null,
+   "prefix_len_before": 84,
+   "state_hash": "ce21ead4c006242be4c6682a61486d79",
+   "board_hash": "a35b1ca780fa5a560652349587e1fb95",
+   "snapshot": {
+    "field": [
+     [
+      85976588,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     24092792
+    ]
+   },
+   "levels": {
+    "0:1:85976588": 6,
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 45,
+   "semantic_step": 12,
+   "semantic_kind": "send_revive",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 4,
+   "filtered_legal_actions": 4,
+   "correct_action": "select:c12375297@p0:16:2",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 85,
+   "state_hash": "64b833b00b9e4138c3fa640332a47ff6",
+   "board_hash": "bd78156f0ee79aa8277cfbc5a04f4c9a",
+   "snapshot": {
+    "field": [
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     24092792
+    ]
+   },
+   "levels": {
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 46,
+   "semantic_step": 12,
+   "semantic_kind": "send_revive",
+   "prompt": "SELECT_PLACE",
+   "raw_legal_actions": 3,
+   "filtered_legal_actions": 3,
+   "correct_action": "place:0/4/1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 88,
+   "state_hash": "987223dfc956a12e910823b98544fd8f",
+   "board_hash": "1f4f70e8702307762e05bb9eafd2d9dd",
+   "snapshot": {
+    "field": [
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     24092792
+    ]
+   },
+   "levels": {
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 47,
+   "semantic_step": 12,
+   "semantic_kind": "send_revive",
+   "prompt": "SELECT_POSITION",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "position:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 89,
+   "state_hash": "7bc40a5ac4903f8c788ed93d12ba12d6",
+   "board_hash": "1f4f70e8702307762e05bb9eafd2d9dd",
+   "snapshot": {
+    "field": [
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     24092792
+    ]
+   },
+   "levels": {
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 48,
+   "semantic_step": 12,
+   "semantic_kind": "send_revive",
+   "prompt": "SELECT_CHAIN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no_chain",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 90,
+   "state_hash": "555f6d7316c5e587ebb52f254ee85e50",
+   "board_hash": "edcb9045198e61119c1b4ebfeaea0896",
+   "snapshot": {
+    "field": [
+     [
+      12375297,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:1:12375297": 1,
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 49,
+   "semantic_step": 13,
+   "semantic_kind": "level_plus_3_skip_optional_synchro",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 7,
+   "filtered_legal_actions": 6,
+   "correct_action": "activate:c12375297:4:1:d198004752",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 92,
+   "state_hash": "b9d8f778fd0fb163a873dfa276b62373",
+   "board_hash": "edcb9045198e61119c1b4ebfeaea0896",
+   "snapshot": {
+    "field": [
+     [
+      12375297,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:1:12375297": 1,
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 50,
+   "semantic_step": 13,
+   "semantic_kind": "level_plus_3_skip_optional_synchro",
+   "prompt": "SELECT_CHAIN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no_chain",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 94,
+   "state_hash": "0e8e8175db76aac7e4440c32a44754d5",
+   "board_hash": "d301b8b3c67106ceba52f88563d9f3bb",
+   "snapshot": {
+    "field": [
+     [
+      12375297,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     12375297
+    ]
+   },
+   "levels": {
+    "0:1:12375297": 1,
+    "0:2:56651978": 6,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 51,
+   "semantic_step": 13,
+   "semantic_kind": "level_plus_3_skip_optional_synchro",
+   "prompt": "SELECT_YESNO",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no:d198004754",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 95,
+   "state_hash": "ff43c2e03bf536014f3df51194f4f560",
+   "board_hash": "06c5d11158b38c064a5cdf3404def75c",
+   "snapshot": {
+    "field": [
+     [
+      12375297,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     12375297
+    ]
+   },
+   "levels": {
+    "0:1:12375297": 1,
+    "0:2:56651978": 9,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 52,
+   "semantic_step": 14,
+   "semantic_kind": "synchro_center",
+   "prompt": "SELECT_IDLECMD",
+   "raw_legal_actions": 5,
+   "filtered_legal_actions": 4,
+   "correct_action": "spsummon:c84815190:64:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 98,
+   "state_hash": "758d8b70075625f8863d242c50a6a644",
+   "board_hash": "5f202d1d45cd5b93e88cbc61689f0c4d",
+   "snapshot": {
+    "field": [
+     [
+      12375297,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:1:12375297": 1,
+    "0:2:56651978": 9,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 53,
+   "semantic_step": 14,
+   "semantic_kind": "synchro_center",
+   "prompt": "SELECT_CARD",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "select:c12375297@p0:4:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 99,
+   "state_hash": "597618b764fd2dc5f96a780b34811f17",
+   "board_hash": "5f202d1d45cd5b93e88cbc61689f0c4d",
+   "snapshot": {
+    "field": [
+     [
+      12375297,
+      1,
+      1
+     ],
+     [
+      56651978,
+      2,
+      4
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:1:12375297": 1,
+    "0:2:56651978": 9,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 54,
+   "semantic_step": 14,
+   "semantic_kind": "synchro_center",
+   "prompt": "SELECT_PLACE",
+   "raw_legal_actions": 6,
+   "filtered_legal_actions": 6,
+   "correct_action": "place:0/4/2",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 101,
+   "state_hash": "abd2776ec4b52e4969c3244e1e08101b",
+   "board_hash": "0cf19738887cd697fc7d46ec688946c5",
+   "snapshot": {
+    "field": [
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     12375297,
+     56651978,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 55,
+   "semantic_step": 14,
+   "semantic_kind": "synchro_center",
+   "prompt": "SELECT_POSITION",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "position:1",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 102,
+   "state_hash": "1bbd6ffb6c530ec794f56098070d2d3b",
+   "board_hash": "0cf19738887cd697fc7d46ec688946c5",
+   "snapshot": {
+    "field": [
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     12375297,
+     56651978,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 56,
+   "semantic_step": 15,
+   "semantic_kind": "recover",
+   "prompt": "SELECT_EFFECTYN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "yes:c56651978",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 1,
+   "pruned_reason": null,
+   "prefix_len_before": 105,
+   "state_hash": "3cedbf7523b64a7e12bf22b91d53a42c",
+   "board_hash": "72f14376a29abf38521c6addf0641ef9",
+   "snapshot": {
+    "field": [
+     [
+      84815190,
+      2,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     12375297,
+     56651978,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:2:84815190": 10,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 57,
+   "semantic_step": 15,
+   "semantic_kind": "recover",
+   "prompt": "SELECT_CHAIN",
+   "raw_legal_actions": 3,
+   "filtered_legal_actions": 3,
+   "correct_action": "no_chain",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 3,
+   "pruned_reason": null,
+   "prefix_len_before": 107,
+   "state_hash": "37b7b7741051225af02acba9725cda16",
+   "board_hash": "a70cff73fc5b2fdf8f776365ce4286ec",
+   "snapshot": {
+    "field": [
+     [
+      84815190,
+      2,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     12375297,
+     56651978,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": [
+     56651978
+    ]
+   },
+   "levels": {
+    "0:2:84815190": 10,
+    "0:0:50954680": 8
+   }
+  },
+  {
+   "id": 58,
+   "semantic_step": 15,
+   "semantic_kind": "recover",
+   "prompt": "SELECT_CHAIN",
+   "raw_legal_actions": 2,
+   "filtered_legal_actions": 2,
+   "correct_action": "no_chain",
+   "present_in_raw": true,
+   "present_in_filtered": true,
+   "correct_rank_in_default_order": 2,
+   "pruned_reason": null,
+   "prefix_len_before": 108,
+   "state_hash": "476aff709bc7d0d44130cdde2fdfd2a7",
+   "board_hash": "396724f4455fafb0b65f9c359526344a",
+   "snapshot": {
+    "field": [
+     [
+      84815190,
+      2,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470,
+     56651978
+    ],
+    "grave": [
+     13597785,
+     85976588,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "chain": []
+   },
+   "levels": {
+    "0:2:84815190": 10,
+    "0:0:50954680": 8
+   }
+  }
+ ],
+ "failures": []
+}

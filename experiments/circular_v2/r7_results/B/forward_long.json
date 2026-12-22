@@ -1,0 +1,51 @@
+{
+ "schema": "r7_b_forward_long_v1",
+ "row": {
+  "algorithm": "dfs",
+  "elapsed_sec": 300.7582,
+  "search_elapsed_sec": 300.0631,
+  "found": false,
+  "goal_hit": null,
+  "milestones": {
+   "first": {
+    "baronne": {
+     "node_index": 12,
+     "depth": 11,
+     "time_sec": 0.145882,
+     "status": "decision",
+     "goal_hit": false
+    }
+   },
+   "missing": [
+    "both",
+    "crystal_wing",
+    "full_endboard"
+   ],
+   "goal_event": null
+  },
+  "stats": {
+   "nodes_explored": 5900,
+   "decisions": 2600,
+   "branches_generated": 5949,
+   "avg_branching": 2.2881,
+   "fresh_sessions": 3481,
+   "unique_states": 6357,
+   "max_depth_reached": 29,
+   "pruned_duplicate_states": 166,
+   "pruned_cycles": 14,
+   "replay_sec": 192.723934,
+   "settle_sec": 71.599473,
+   "python_peak_kb": 173538.9,
+   "python_retained_kb": 170908.0,
+   "budget": [
+    "time"
+   ],
+   "script_fallbacks": null
+  },
+  "script_source": "lua",
+  "node_budget": 10000,
+  "time_budget": 300.0,
+  "seed": 7,
+  "order": "default"
+ }
+}

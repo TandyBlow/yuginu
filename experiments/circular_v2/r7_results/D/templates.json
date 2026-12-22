@@ -1,0 +1,3721 @@
+{
+ "schema": "r7_templates_v1",
+ "source_tag": "program-discovered",
+ "prefix_len": 101,
+ "unit_count": 16,
+ "units": [
+  {
+   "index": 0,
+   "entries": [
+    "spsummon:c13597785:2:0",
+    "position:1"
+   ]
+  },
+  {
+   "index": 1,
+   "entries": [
+    "activate:c13597785:4:2:d217564560",
+    "select:c59581480@p0:1:3"
+   ]
+  },
+  {
+   "index": 2,
+   "entries": [
+    "summon:c59581480:2:4",
+    "tribute:c13597785",
+    "place:0/4/0"
+   ]
+  },
+  {
+   "index": 3,
+   "entries": [
+    "activate:c59581480:4:0:d953303680",
+    "select:c64491754@p0:1:0",
+    "place:0/8/0"
+   ]
+  },
+  {
+   "index": 4,
+   "entries": [
+    "activate:c64491754:8:0:d1031868064",
+    "select:c2971090@p0:2:0",
+    "select:c56651978@p0:1:4",
+    "place:0/4/2"
+   ]
+  },
+  {
+   "index": 5,
+   "entries": [
+    "yes:c56651978",
+    "select:c12375297@p0:1:0",
+    "place:0/4/1",
+    "position:1"
+   ]
+  },
+  {
+   "index": 6,
+   "entries": [
+    "chain:0:c12375297:d198004752:4:1"
+   ]
+  },
+  {
+   "index": 7,
+   "entries": [
+    "spsummon:c84815190:64:1",
+    "select:c12375297@p0:4:1",
+    "select_sum:c56651978@4:2",
+    "place:0/4/1",
+    "position:1"
+   ]
+  },
+  {
+   "index": 8,
+   "entries": [
+    "chain:0:c56651978:d906431650:16:3"
+   ]
+  },
+  {
+   "index": 9,
+   "entries": [
+    "chain:0:c12375297:d198004753:16:2",
+    "select:c85976588@p0:1:3"
+   ]
+  },
+  {
+   "index": 10,
+   "entries": [
+    "spsummon:c85976588:2:0",
+    "position:1"
+   ]
+  },
+  {
+   "index": 11,
+   "entries": [
+    "activate:c85976588:4:2:d1375625408",
+    "select:c24092792@p0:1:0",
+    "place:0/8/1"
+   ]
+  },
+  {
+   "index": 12,
+   "entries": [
+    "chain:1:c24092792:d385484672:8:1",
+    "select:c4179849@p0:2:0",
+    "select:c12375297@p0:16:2",
+    "place:0/4/3",
+    "position:1"
+   ]
+  },
+  {
+   "index": 13,
+   "entries": [
+    "spsummon:c42302563:64:11",
+    "select:c12375297@p0:4:3",
+    "select_sum:c59581480@4:0",
+    "place:0/4/0",
+    "position:1"
+   ]
+  },
+  {
+   "index": 14,
+   "entries": [
+    "chain:1:c42302563:d676841008:4:0",
+    "select:c12375297@p0:16:4",
+    "place:0/4/3",
+    "position:1"
+   ]
+  },
+  {
+   "index": 15,
+   "entries": [
+    "spsummon:c50954680:64:3",
+    "select:c12375297@p0:4:3",
+    "select_sum:c42302563@4:0",
+    "place:0/4/0",
+    "position:1"
+   ]
+  }
+ ],
+ "unique_templates": 45,
+ "chain_blocks": 6,
+ "chain": [
+  {
+   "id": "C0",
+   "source": "program_discovered",
+   "length_units": 3,
+   "unit_range": [
+    0,
+    3
+   ],
+   "unit_summaries": [
+    {
+     "unit": 0,
+     "entries": [
+      "spsummon:c13597785:2:0",
+      "position:1"
+     ]
+    },
+    {
+     "unit": 1,
+     "entries": [
+      "activate:c13597785:4:2:d217564560",
+      "select:c59581480@p0:1:3"
+     ]
+    },
+    {
+     "unit": 2,
+     "entries": [
+      "summon:c59581480:2:4",
+      "tribute:c13597785",
+      "place:0/4/0"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "spsummon",
+     "code": 13597785,
+     "codes": [
+      13597785
+     ],
+     "desc_idx": null,
+     "locs": [
+      "hand"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "activate",
+     "code": 13597785,
+     "codes": [
+      13597785
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 59581480,
+     "codes": [
+      59581480
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "summon",
+     "code": 59581480,
+     "codes": [
+      59581480
+     ],
+     "desc_idx": null,
+     "locs": [
+      "hand"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_TRIBUTE",
+     "prefix": "tribute",
+     "code": null,
+     "codes": [
+      13597785
+     ],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [
+      13597785
+     ],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": [
+      0,
+      4,
+      0
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 13597785,
+      "loc": "hand"
+     },
+     {
+      "code": 59581480,
+      "loc": "deck"
+     }
+    ],
+    "center_zones_free": [
+     2
+    ],
+    "required_extra": [],
+    "require_normal_free": true,
+    "require_szone_slot": false,
+    "count_limits_used": [
+     {
+      "code": 13597785,
+      "effect_id": "e2",
+      "desc_idx": 0,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [
+     59581480
+    ],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": -1,
+    "hand_delta": -1
+   },
+   "self_locks": [],
+   "count_limits": [
+    {
+     "code": 13597785,
+     "effect_id": "e2",
+     "desc_idx": 0,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 0,
+   "source_tag": "program-discovered"
+  },
+  {
+   "id": "C3",
+   "source": "program_discovered",
+   "length_units": 3,
+   "unit_range": [
+    3,
+    6
+   ],
+   "unit_summaries": [
+    {
+     "unit": 3,
+     "entries": [
+      "activate:c59581480:4:0:d953303680",
+      "select:c64491754@p0:1:0",
+      "place:0/8/0"
+     ]
+    },
+    {
+     "unit": 4,
+     "entries": [
+      "activate:c64491754:8:0:d1031868064",
+      "select:c2971090@p0:2:0",
+      "select:c56651978@p0:1:4",
+      "place:0/4/2"
+     ]
+    },
+    {
+     "unit": 5,
+     "entries": [
+      "yes:c56651978",
+      "select:c12375297@p0:1:0",
+      "place:0/4/1",
+      "position:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "activate",
+     "code": 59581480,
+     "codes": [
+      59581480
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 64491754,
+     "codes": [
+      64491754
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "szone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": [
+      0,
+      8,
+      0
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "activate",
+     "code": 64491754,
+     "codes": [
+      64491754
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "szone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 2971090,
+     "codes": [
+      2971090
+     ],
+     "desc_idx": null,
+     "locs": [
+      "hand"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": true
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 56651978,
+     "codes": [
+      56651978
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      4
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      2
+     ],
+     "place": [
+      0,
+      4,
+      2
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_EFFECTYN",
+     "prefix": "yes",
+     "code": 56651978,
+     "codes": [
+      56651978
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      1
+     ],
+     "place": [
+      0,
+      4,
+      1
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "deck"
+     },
+     {
+      "code": 56651978,
+      "loc": "deck"
+     },
+     {
+      "code": 59581480,
+      "loc": "mzone"
+     },
+     {
+      "code": 64491754,
+      "loc": "deck"
+     }
+    ],
+    "center_zones_free": [
+     2
+    ],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": true,
+    "count_limits_used": [
+     {
+      "code": 59581480,
+      "effect_id": "e2",
+      "desc_idx": 0,
+      "count_limit": 1
+     },
+     {
+      "code": 64491754,
+      "effect_id": "e3",
+      "desc_idx": 0,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [
+     {
+      "zone": "mzone",
+      "seq": 1,
+      "code": 12375297
+     },
+     {
+      "zone": "mzone",
+      "seq": 2,
+      "code": 56651978
+     },
+     {
+      "zone": "szone",
+      "seq": 0,
+      "code": 64491754
+     }
+    ],
+    "normal_used_delta": 0,
+    "deck_size_delta": -3,
+    "hand_delta": -1
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    },
+    {
+     "scope": "extra_non_synchro"
+    },
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [
+    {
+     "code": 59581480,
+     "effect_id": "e2",
+     "desc_idx": 0,
+     "count_limit": 1
+    },
+    {
+     "code": 64491754,
+     "effect_id": "e3",
+     "desc_idx": 0,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 1,
+   "source_tag": "program-discovered"
+  },
+  {
+   "id": "C6",
+   "source": "program_discovered",
+   "length_units": 3,
+   "unit_range": [
+    6,
+    9
+   ],
+   "unit_summaries": [
+    {
+     "unit": 6,
+     "entries": [
+      "chain:0:c12375297:d198004752:4:1"
+     ]
+    },
+    {
+     "unit": 7,
+     "entries": [
+      "spsummon:c84815190:64:1",
+      "select:c12375297@p0:4:1",
+      "select_sum:c56651978@4:2",
+      "place:0/4/1",
+      "position:1"
+     ]
+    },
+    {
+     "unit": 8,
+     "entries": [
+      "chain:0:c56651978:d906431650:16:3"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_CHAIN",
+     "prefix": "chain",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "spsummon",
+     "code": 84815190,
+     "codes": [
+      84815190
+     ],
+     "desc_idx": null,
+     "locs": [
+      "extra"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      1
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_SUM",
+     "prefix": "select_sum",
+     "code": 56651978,
+     "codes": [
+      56651978
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      2
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      1
+     ],
+     "place": [
+      0,
+      4,
+      1
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CHAIN",
+     "prefix": "chain",
+     "code": 56651978,
+     "codes": [
+      56651978
+     ],
+     "desc_idx": 2,
+     "locs": [
+      "grave"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "mzone"
+     },
+     {
+      "code": 56651978,
+      "loc": "mzone"
+     },
+     {
+      "code": 84815190,
+      "loc": "extra"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [
+     84815190
+    ],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": [
+     {
+      "code": 12375297,
+      "effect_id": "e2",
+      "desc_idx": 0,
+      "count_limit": 1
+     },
+     {
+      "code": 56651978,
+      "effect_id": "e4",
+      "desc_idx": 2,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [
+     {
+      "zone": "mzone",
+      "seq": 1,
+      "code": 12375297
+     },
+     {
+      "zone": "mzone",
+      "seq": 2,
+      "code": 56651978
+     }
+    ],
+    "occupied_zones": [
+     {
+      "zone": "mzone",
+      "seq": 1,
+      "code": 84815190
+     }
+    ],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": 0
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    },
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [
+    {
+     "code": 12375297,
+     "effect_id": "e2",
+     "desc_idx": 0,
+     "count_limit": 1
+    },
+    {
+     "code": 56651978,
+     "effect_id": "e4",
+     "desc_idx": 2,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 0,
+   "source_tag": "program-discovered"
+  },
+  {
+   "id": "C9",
+   "source": "program_discovered",
+   "length_units": 3,
+   "unit_range": [
+    9,
+    12
+   ],
+   "unit_summaries": [
+    {
+     "unit": 9,
+     "entries": [
+      "chain:0:c12375297:d198004753:16:2",
+      "select:c85976588@p0:1:3"
+     ]
+    },
+    {
+     "unit": 10,
+     "entries": [
+      "spsummon:c85976588:2:0",
+      "position:1"
+     ]
+    },
+    {
+     "unit": 11,
+     "entries": [
+      "activate:c85976588:4:2:d1375625408",
+      "select:c24092792@p0:1:0",
+      "place:0/8/1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_CHAIN",
+     "prefix": "chain",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": 1,
+     "locs": [
+      "grave"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 85976588,
+     "codes": [
+      85976588
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "spsummon",
+     "code": 85976588,
+     "codes": [
+      85976588
+     ],
+     "desc_idx": null,
+     "locs": [
+      "hand"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "activate",
+     "code": 85976588,
+     "codes": [
+      85976588
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 24092792,
+     "codes": [
+      24092792
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "szone"
+     ],
+     "seqs": [
+      1
+     ],
+     "place": [
+      0,
+      8,
+      1
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "grave"
+     },
+     {
+      "code": 24092792,
+      "loc": "deck"
+     },
+     {
+      "code": 85976588,
+      "loc": "deck"
+     }
+    ],
+    "center_zones_free": [
+     2
+    ],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": true,
+    "count_limits_used": [
+     {
+      "code": 12375297,
+      "effect_id": "e3",
+      "desc_idx": 1,
+      "count_limit": 1
+     },
+     {
+      "code": 85976588,
+      "effect_id": "e2",
+      "desc_idx": 0,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [
+     {
+      "zone": "mzone",
+      "seq": 2,
+      "code": 85976588
+     },
+     {
+      "zone": "szone",
+      "seq": 1,
+      "code": 24092792
+     }
+    ],
+    "normal_used_delta": 0,
+    "deck_size_delta": -2,
+    "hand_delta": 1
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [
+    {
+     "code": 12375297,
+     "effect_id": "e3",
+     "desc_idx": 1,
+     "count_limit": 1
+    },
+    {
+     "code": 85976588,
+     "effect_id": "e2",
+     "desc_idx": 0,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 0,
+   "source_tag": "program-discovered"
+  },
+  {
+   "id": "C12",
+   "source": "program_discovered",
+   "length_units": 3,
+   "unit_range": [
+    12,
+    15
+   ],
+   "unit_summaries": [
+    {
+     "unit": 12,
+     "entries": [
+      "chain:1:c24092792:d385484672:8:1",
+      "select:c4179849@p0:2:0",
+      "select:c12375297@p0:16:2",
+      "place:0/4/3",
+      "position:1"
+     ]
+    },
+    {
+     "unit": 13,
+     "entries": [
+      "spsummon:c42302563:64:11",
+      "select:c12375297@p0:4:3",
+      "select_sum:c59581480@4:0",
+      "place:0/4/0",
+      "position:1"
+     ]
+    },
+    {
+     "unit": 14,
+     "entries": [
+      "chain:1:c42302563:d676841008:4:0",
+      "select:c12375297@p0:16:4",
+      "place:0/4/3",
+      "position:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_CHAIN",
+     "prefix": "chain",
+     "code": 24092792,
+     "codes": [
+      24092792
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "szone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 4179849,
+     "codes": [
+      4179849
+     ],
+     "desc_idx": null,
+     "locs": [
+      "hand"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": true
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "grave"
+     ],
+     "seqs": [
+      2
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": [
+      0,
+      4,
+      3
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "spsummon",
+     "code": 42302563,
+     "codes": [
+      42302563
+     ],
+     "desc_idx": null,
+     "locs": [
+      "extra"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_SUM",
+     "prefix": "select_sum",
+     "code": 59581480,
+     "codes": [
+      59581480
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": [
+      0,
+      4,
+      0
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CHAIN",
+     "prefix": "chain",
+     "code": 42302563,
+     "codes": [
+      42302563
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "extra"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "grave"
+     ],
+     "seqs": [
+      4
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": [
+      0,
+      4,
+      3
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "grave"
+     },
+     {
+      "code": 24092792,
+      "loc": "szone"
+     },
+     {
+      "code": 42302563,
+      "loc": "extra"
+     },
+     {
+      "code": 59581480,
+      "loc": "mzone"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [
+     42302563
+    ],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": [
+     {
+      "code": 24092792,
+      "effect_id": "e3",
+      "desc_idx": 0,
+      "count_limit": 1
+     },
+     {
+      "code": 42302563,
+      "effect_id": "e2",
+      "desc_idx": 0,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [
+     {
+      "zone": "mzone",
+      "seq": 0,
+      "code": 59581480
+     }
+    ],
+    "occupied_zones": [
+     {
+      "zone": "mzone",
+      "seq": 0,
+      "code": 42302563
+     },
+     {
+      "zone": "mzone",
+      "seq": 3,
+      "code": 12375297
+     }
+    ],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": -1
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    },
+    {
+     "scope": "extra_non_synchro"
+    },
+    {
+     "scope": "extra_non_synchro"
+    },
+    {
+     "scope": "extra_non_synchro"
+    },
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [
+    {
+     "code": 24092792,
+     "effect_id": "e3",
+     "desc_idx": 0,
+     "count_limit": 1
+    },
+    {
+     "code": 42302563,
+     "effect_id": "e2",
+     "desc_idx": 0,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 1,
+   "source_tag": "program-discovered"
+  },
+  {
+   "id": "C15",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    15,
+    16
+   ],
+   "unit_summaries": [
+    {
+     "unit": 15,
+     "entries": [
+      "spsummon:c50954680:64:3",
+      "select:c12375297@p0:4:3",
+      "select_sum:c42302563@4:0",
+      "place:0/4/0",
+      "position:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "spsummon",
+     "code": 50954680,
+     "codes": [
+      50954680
+     ],
+     "desc_idx": null,
+     "locs": [
+      "extra"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_SUM",
+     "prefix": "select_sum",
+     "code": 42302563,
+     "codes": [
+      42302563
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": [
+      0,
+      4,
+      0
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "mzone"
+     },
+     {
+      "code": 42302563,
+      "loc": "mzone"
+     },
+     {
+      "code": 50954680,
+      "loc": "extra"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [
+     50954680
+    ],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": []
+   },
+   "resources": {
+    "consumed": [
+     50954680
+    ],
+    "produced": [],
+    "freed_zones": [
+     {
+      "zone": "mzone",
+      "seq": 0,
+      "code": 42302563
+     },
+     {
+      "zone": "mzone",
+      "seq": 3,
+      "code": 12375297
+     }
+    ],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": 0
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    },
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [],
+   "followups": [],
+   "wildcards": 0,
+   "source_tag": "program-discovered"
+  }
+ ],
+ "unit_templates": [
+  {
+   "id": "U0",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    0,
+    1
+   ],
+   "unit_summaries": [
+    {
+     "unit": 0,
+     "entries": [
+      "spsummon:c13597785:2:0",
+      "position:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "spsummon",
+     "code": 13597785,
+     "codes": [
+      13597785
+     ],
+     "desc_idx": null,
+     "locs": [
+      "hand"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 13597785,
+      "loc": "hand"
+     }
+    ],
+    "center_zones_free": [
+     2
+    ],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": []
+   },
+   "resources": {
+    "consumed": [
+     13597785
+    ],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": -1
+   },
+   "self_locks": [],
+   "count_limits": [],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U1",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    1,
+    2
+   ],
+   "unit_summaries": [
+    {
+     "unit": 1,
+     "entries": [
+      "activate:c13597785:4:2:d217564560",
+      "select:c59581480@p0:1:3"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "activate",
+     "code": 13597785,
+     "codes": [
+      13597785
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 59581480,
+     "codes": [
+      59581480
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 13597785,
+      "loc": "mzone"
+     },
+     {
+      "code": 59581480,
+      "loc": "deck"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": [
+     {
+      "code": 13597785,
+      "effect_id": "e2",
+      "desc_idx": 0,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": -1,
+    "hand_delta": 1
+   },
+   "self_locks": [],
+   "count_limits": [
+    {
+     "code": 13597785,
+     "effect_id": "e2",
+     "desc_idx": 0,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U2",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    2,
+    3
+   ],
+   "unit_summaries": [
+    {
+     "unit": 2,
+     "entries": [
+      "summon:c59581480:2:4",
+      "tribute:c13597785",
+      "place:0/4/0"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "summon",
+     "code": 59581480,
+     "codes": [
+      59581480
+     ],
+     "desc_idx": null,
+     "locs": [
+      "hand"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_TRIBUTE",
+     "prefix": "tribute",
+     "code": null,
+     "codes": [
+      13597785
+     ],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [
+      13597785
+     ],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": [
+      0,
+      4,
+      0
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 13597785,
+      "loc": "mzone"
+     },
+     {
+      "code": 59581480,
+      "loc": "hand"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [],
+    "require_normal_free": true,
+    "require_szone_slot": false,
+    "count_limits_used": []
+   },
+   "resources": {
+    "consumed": [
+     59581480
+    ],
+    "produced": [],
+    "freed_zones": [
+     {
+      "zone": "mzone",
+      "seq": 2,
+      "code": 13597785
+     }
+    ],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": -1
+   },
+   "self_locks": [],
+   "count_limits": [],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U3",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    3,
+    4
+   ],
+   "unit_summaries": [
+    {
+     "unit": 3,
+     "entries": [
+      "activate:c59581480:4:0:d953303680",
+      "select:c64491754@p0:1:0",
+      "place:0/8/0"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "activate",
+     "code": 59581480,
+     "codes": [
+      59581480
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 64491754,
+     "codes": [
+      64491754
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "szone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": [
+      0,
+      8,
+      0
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 59581480,
+      "loc": "mzone"
+     },
+     {
+      "code": 64491754,
+      "loc": "deck"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": true,
+    "count_limits_used": [
+     {
+      "code": 59581480,
+      "effect_id": "e2",
+      "desc_idx": 0,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [
+     {
+      "zone": "szone",
+      "seq": 0,
+      "code": 64491754
+     }
+    ],
+    "normal_used_delta": 0,
+    "deck_size_delta": -1,
+    "hand_delta": 0
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [
+    {
+     "code": 59581480,
+     "effect_id": "e2",
+     "desc_idx": 0,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U4",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    4,
+    5
+   ],
+   "unit_summaries": [
+    {
+     "unit": 4,
+     "entries": [
+      "activate:c64491754:8:0:d1031868064",
+      "select:c2971090@p0:2:0",
+      "select:c56651978@p0:1:4",
+      "place:0/4/2"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "activate",
+     "code": 64491754,
+     "codes": [
+      64491754
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "szone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 2971090,
+     "codes": [
+      2971090
+     ],
+     "desc_idx": null,
+     "locs": [
+      "hand"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": true
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 56651978,
+     "codes": [
+      56651978
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      4
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      2
+     ],
+     "place": [
+      0,
+      4,
+      2
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 56651978,
+      "loc": "deck"
+     },
+     {
+      "code": 64491754,
+      "loc": "szone"
+     }
+    ],
+    "center_zones_free": [
+     2
+    ],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": [
+     {
+      "code": 64491754,
+      "effect_id": "e3",
+      "desc_idx": 0,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [
+     {
+      "zone": "mzone",
+      "seq": 2,
+      "code": 56651978
+     }
+    ],
+    "normal_used_delta": 0,
+    "deck_size_delta": -1,
+    "hand_delta": -1
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [
+    {
+     "code": 64491754,
+     "effect_id": "e3",
+     "desc_idx": 0,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 1
+  },
+  {
+   "id": "U5",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    5,
+    6
+   ],
+   "unit_summaries": [
+    {
+     "unit": 5,
+     "entries": [
+      "yes:c56651978",
+      "select:c12375297@p0:1:0",
+      "place:0/4/1",
+      "position:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_EFFECTYN",
+     "prefix": "yes",
+     "code": 56651978,
+     "codes": [
+      56651978
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      1
+     ],
+     "place": [
+      0,
+      4,
+      1
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "deck"
+     },
+     {
+      "code": 56651978,
+      "loc": "mzone"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": []
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [
+     {
+      "zone": "mzone",
+      "seq": 1,
+      "code": 12375297
+     }
+    ],
+    "normal_used_delta": 0,
+    "deck_size_delta": -1,
+    "hand_delta": 0
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U6",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    6,
+    7
+   ],
+   "unit_summaries": [
+    {
+     "unit": 6,
+     "entries": [
+      "chain:0:c12375297:d198004752:4:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_CHAIN",
+     "prefix": "chain",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "mzone"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": [
+     {
+      "code": 12375297,
+      "effect_id": "e2",
+      "desc_idx": 0,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": 0
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [
+    {
+     "code": 12375297,
+     "effect_id": "e2",
+     "desc_idx": 0,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U7",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    7,
+    8
+   ],
+   "unit_summaries": [
+    {
+     "unit": 7,
+     "entries": [
+      "spsummon:c84815190:64:1",
+      "select:c12375297@p0:4:1",
+      "select_sum:c56651978@4:2",
+      "place:0/4/1",
+      "position:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "spsummon",
+     "code": 84815190,
+     "codes": [
+      84815190
+     ],
+     "desc_idx": null,
+     "locs": [
+      "extra"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      1
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_SUM",
+     "prefix": "select_sum",
+     "code": 56651978,
+     "codes": [
+      56651978
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      2
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      1
+     ],
+     "place": [
+      0,
+      4,
+      1
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "mzone"
+     },
+     {
+      "code": 56651978,
+      "loc": "mzone"
+     },
+     {
+      "code": 84815190,
+      "loc": "extra"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [
+     84815190
+    ],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": []
+   },
+   "resources": {
+    "consumed": [
+     84815190
+    ],
+    "produced": [],
+    "freed_zones": [
+     {
+      "zone": "mzone",
+      "seq": 1,
+      "code": 12375297
+     },
+     {
+      "zone": "mzone",
+      "seq": 2,
+      "code": 56651978
+     }
+    ],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": 0
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U8",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    8,
+    9
+   ],
+   "unit_summaries": [
+    {
+     "unit": 8,
+     "entries": [
+      "chain:0:c56651978:d906431650:16:3"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_CHAIN",
+     "prefix": "chain",
+     "code": 56651978,
+     "codes": [
+      56651978
+     ],
+     "desc_idx": 2,
+     "locs": [
+      "grave"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 56651978,
+      "loc": "grave"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": [
+     {
+      "code": 56651978,
+      "effect_id": "e4",
+      "desc_idx": 2,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": 0
+   },
+   "self_locks": [],
+   "count_limits": [
+    {
+     "code": 56651978,
+     "effect_id": "e4",
+     "desc_idx": 2,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U9",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    9,
+    10
+   ],
+   "unit_summaries": [
+    {
+     "unit": 9,
+     "entries": [
+      "chain:0:c12375297:d198004753:16:2",
+      "select:c85976588@p0:1:3"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_CHAIN",
+     "prefix": "chain",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": 1,
+     "locs": [
+      "grave"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 85976588,
+     "codes": [
+      85976588
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "grave"
+     },
+     {
+      "code": 85976588,
+      "loc": "deck"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": [
+     {
+      "code": 12375297,
+      "effect_id": "e3",
+      "desc_idx": 1,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": -1,
+    "hand_delta": 2
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [
+    {
+     "code": 12375297,
+     "effect_id": "e3",
+     "desc_idx": 1,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U10",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    10,
+    11
+   ],
+   "unit_summaries": [
+    {
+     "unit": 10,
+     "entries": [
+      "spsummon:c85976588:2:0",
+      "position:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "spsummon",
+     "code": 85976588,
+     "codes": [
+      85976588
+     ],
+     "desc_idx": null,
+     "locs": [
+      "hand"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 85976588,
+      "loc": "hand"
+     }
+    ],
+    "center_zones_free": [
+     2
+    ],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": []
+   },
+   "resources": {
+    "consumed": [
+     85976588
+    ],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": -1
+   },
+   "self_locks": [],
+   "count_limits": [],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U11",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    11,
+    12
+   ],
+   "unit_summaries": [
+    {
+     "unit": 11,
+     "entries": [
+      "activate:c85976588:4:2:d1375625408",
+      "select:c24092792@p0:1:0",
+      "place:0/8/1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "activate",
+     "code": 85976588,
+     "codes": [
+      85976588
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 24092792,
+     "codes": [
+      24092792
+     ],
+     "desc_idx": null,
+     "locs": [
+      "deck"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "szone"
+     ],
+     "seqs": [
+      1
+     ],
+     "place": [
+      0,
+      8,
+      1
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 24092792,
+      "loc": "deck"
+     },
+     {
+      "code": 85976588,
+      "loc": "mzone"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": true,
+    "count_limits_used": [
+     {
+      "code": 85976588,
+      "effect_id": "e2",
+      "desc_idx": 0,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [
+     {
+      "zone": "szone",
+      "seq": 1,
+      "code": 24092792
+     }
+    ],
+    "normal_used_delta": 0,
+    "deck_size_delta": -1,
+    "hand_delta": 0
+   },
+   "self_locks": [],
+   "count_limits": [
+    {
+     "code": 85976588,
+     "effect_id": "e2",
+     "desc_idx": 0,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U12",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    12,
+    13
+   ],
+   "unit_summaries": [
+    {
+     "unit": 12,
+     "entries": [
+      "chain:1:c24092792:d385484672:8:1",
+      "select:c4179849@p0:2:0",
+      "select:c12375297@p0:16:2",
+      "place:0/4/3",
+      "position:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_CHAIN",
+     "prefix": "chain",
+     "code": 24092792,
+     "codes": [
+      24092792
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "szone"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 4179849,
+     "codes": [
+      4179849
+     ],
+     "desc_idx": null,
+     "locs": [
+      "hand"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": true
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "grave"
+     ],
+     "seqs": [
+      2
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": [
+      0,
+      4,
+      3
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "grave"
+     },
+     {
+      "code": 24092792,
+      "loc": "szone"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": [
+     {
+      "code": 24092792,
+      "effect_id": "e3",
+      "desc_idx": 0,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [
+     {
+      "zone": "mzone",
+      "seq": 3,
+      "code": 12375297
+     }
+    ],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": -1
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [
+    {
+     "code": 24092792,
+     "effect_id": "e3",
+     "desc_idx": 0,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 1
+  },
+  {
+   "id": "U13",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    13,
+    14
+   ],
+   "unit_summaries": [
+    {
+     "unit": 13,
+     "entries": [
+      "spsummon:c42302563:64:11",
+      "select:c12375297@p0:4:3",
+      "select_sum:c59581480@4:0",
+      "place:0/4/0",
+      "position:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "spsummon",
+     "code": 42302563,
+     "codes": [
+      42302563
+     ],
+     "desc_idx": null,
+     "locs": [
+      "extra"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_SUM",
+     "prefix": "select_sum",
+     "code": 59581480,
+     "codes": [
+      59581480
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": [
+      0,
+      4,
+      0
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "mzone"
+     },
+     {
+      "code": 42302563,
+      "loc": "extra"
+     },
+     {
+      "code": 59581480,
+      "loc": "mzone"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [
+     42302563
+    ],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": []
+   },
+   "resources": {
+    "consumed": [
+     42302563
+    ],
+    "produced": [],
+    "freed_zones": [
+     {
+      "zone": "mzone",
+      "seq": 0,
+      "code": 59581480
+     },
+     {
+      "zone": "mzone",
+      "seq": 3,
+      "code": 12375297
+     }
+    ],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": 0
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    },
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U14",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    14,
+    15
+   ],
+   "unit_summaries": [
+    {
+     "unit": 14,
+     "entries": [
+      "chain:1:c42302563:d676841008:4:0",
+      "select:c12375297@p0:16:4",
+      "place:0/4/3",
+      "position:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_CHAIN",
+     "prefix": "chain",
+     "code": 42302563,
+     "codes": [
+      42302563
+     ],
+     "desc_idx": 0,
+     "locs": [
+      "extra"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "grave"
+     ],
+     "seqs": [
+      4
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": [
+      0,
+      4,
+      3
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "grave"
+     },
+     {
+      "code": 42302563,
+      "loc": "mzone"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": [
+     {
+      "code": 42302563,
+      "effect_id": "e2",
+      "desc_idx": 0,
+      "count_limit": 1
+     }
+    ]
+   },
+   "resources": {
+    "consumed": [],
+    "produced": [],
+    "freed_zones": [],
+    "occupied_zones": [
+     {
+      "zone": "mzone",
+      "seq": 3,
+      "code": 12375297
+     }
+    ],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": 0
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    },
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [
+    {
+     "code": 42302563,
+     "effect_id": "e2",
+     "desc_idx": 0,
+     "count_limit": 1
+    }
+   ],
+   "followups": [],
+   "wildcards": 0
+  },
+  {
+   "id": "U15",
+   "source": "program_discovered",
+   "length_units": 1,
+   "unit_range": [
+    15,
+    16
+   ],
+   "unit_summaries": [
+    {
+     "unit": 15,
+     "entries": [
+      "spsummon:c50954680:64:3",
+      "select:c12375297@p0:4:3",
+      "select_sum:c42302563@4:0",
+      "place:0/4/0",
+      "position:1"
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "pt": "SELECT_IDLECMD",
+     "prefix": "spsummon",
+     "code": 50954680,
+     "codes": [
+      50954680
+     ],
+     "desc_idx": null,
+     "locs": [
+      "extra"
+     ],
+     "seqs": [],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_CARD",
+     "prefix": "select",
+     "code": 12375297,
+     "codes": [
+      12375297
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      3
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_SUM",
+     "prefix": "select_sum",
+     "code": 42302563,
+     "codes": [
+      42302563
+     ],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": null,
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_PLACE",
+     "prefix": "place",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [
+      "mzone"
+     ],
+     "seqs": [
+      0
+     ],
+     "place": [
+      0,
+      4,
+      0
+     ],
+     "position": null,
+     "tribute": [],
+     "wildcard": false
+    },
+    {
+     "pt": "SELECT_POSITION",
+     "prefix": "position",
+     "code": null,
+     "codes": [],
+     "desc_idx": null,
+     "locs": [],
+     "seqs": [],
+     "place": null,
+     "position": 1,
+     "tribute": [],
+     "wildcard": false
+    }
+   ],
+   "preconditions": {
+    "required_presence": [
+     {
+      "code": 12375297,
+      "loc": "mzone"
+     },
+     {
+      "code": 42302563,
+      "loc": "mzone"
+     },
+     {
+      "code": 50954680,
+      "loc": "extra"
+     }
+    ],
+    "center_zones_free": [],
+    "required_extra": [
+     50954680
+    ],
+    "require_normal_free": false,
+    "require_szone_slot": false,
+    "count_limits_used": []
+   },
+   "resources": {
+    "consumed": [
+     50954680
+    ],
+    "produced": [],
+    "freed_zones": [
+     {
+      "zone": "mzone",
+      "seq": 0,
+      "code": 42302563
+     },
+     {
+      "zone": "mzone",
+      "seq": 3,
+      "code": 12375297
+     }
+    ],
+    "occupied_zones": [],
+    "normal_used_delta": 0,
+    "deck_size_delta": 0,
+    "hand_delta": 0
+   },
+   "self_locks": [
+    {
+     "scope": "extra_non_synchro"
+    },
+    {
+     "scope": "extra_non_synchro"
+    }
+   ],
+   "count_limits": [],
+   "followups": [],
+   "wildcards": 0
+  }
+ ]
+}

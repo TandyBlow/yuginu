@@ -1,0 +1,1074 @@
+{
+ "schema": "r7_space_measure_v1",
+ "deck": "耀圣_candidate.ydk",
+ "legal": true,
+ "steps": 16,
+ "prompts_total": 110,
+ "decisions": 59,
+ "forced_operations": 51,
+ "decision_ratio": 0.5364,
+ "raw_branch_product": 2032661553400969718516416512000,
+ "raw_branch_log10": 30.3081,
+ "max_raw_choices": 14,
+ "filtered_branch_product": 2681722107146197938261196800,
+ "filtered_branch_log10": 27.4284,
+ "by_prompt": {
+  "SELECT_IDLECMD": 13,
+  "SELECT_POSITION": 8,
+  "SELECT_CHAIN": 58,
+  "SELECT_CARD": 13,
+  "SELECT_PLACE": 10,
+  "SELECT_SUM": 3,
+  "SELECT_EFFECTYN": 3,
+  "SELECT_YESNO": 2
+ },
+ "chosen_prefix_counts": {
+  "spsummon": 5,
+  "position": 8,
+  "no_chain": 58,
+  "activate": 7,
+  "select": 13,
+  "summon": 1,
+  "place": 10,
+  "select_sum": 3,
+  "yes": 3,
+  "no": 2
+ },
+ "choice_kinds": {
+  "spsummon": 5,
+  "position": 8,
+  "no_chain": 58,
+  "activate": 7,
+  "select": 13,
+  "summon": 1,
+  "place": 10,
+  "select_sum": 3,
+  "yes": 3,
+  "no": 2
+ },
+ "decision_types": {
+  "SELECT_IDLECMD": {
+   "count": 13,
+   "branch_sum": 68,
+   "branch_product": 377213760,
+   "max_branch": 12
+  },
+  "SELECT_POSITION": {
+   "count": 8,
+   "branch_sum": 16,
+   "branch_product": 256,
+   "max_branch": 2
+  },
+  "SELECT_CARD": {
+   "count": 12,
+   "branch_sum": 67,
+   "branch_product": 63221760,
+   "max_branch": 14
+  },
+  "SELECT_PLACE": {
+   "count": 10,
+   "branch_sum": 47,
+   "branch_product": 3386880,
+   "max_branch": 7
+  },
+  "SELECT_CHAIN": {
+   "count": 11,
+   "branch_sum": 23,
+   "branch_product": 3072,
+   "max_branch": 3
+  },
+  "SELECT_EFFECTYN": {
+   "count": 3,
+   "branch_sum": 6,
+   "branch_product": 8,
+   "max_branch": 2
+  },
+  "SELECT_YESNO": {
+   "count": 2,
+   "branch_sum": 4,
+   "branch_product": 4,
+   "max_branch": 2
+  }
+ },
+ "per_step": {
+  "0": {
+   "semantic_kind": "special_center",
+   "prompts": 6,
+   "decisions": 2,
+   "forced": 4,
+   "raw_product": 6,
+   "raw_log10": 0.7781512503836436,
+   "max_raw_choices": 3,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_POSITION": 1,
+    "SELECT_CHAIN": 4
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "spsummon:c13597785:2:0",
+     "raw_choices": 3,
+     "note": "特殊召唤 耀圣之花诗 卢西娜（自跳中央）"
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "chosen": "position:1",
+     "raw_choices": 2,
+     "note": "表示形式"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "1": {
+   "semantic_kind": "search",
+   "prompts": 6,
+   "decisions": 2,
+   "forced": 4,
+   "raw_product": 110,
+   "raw_log10": 2.0413926851582254,
+   "max_raw_choices": 11,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_CHAIN": 4,
+    "SELECT_CARD": 1
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "activate:c13597785:4:2:d217564560",
+     "raw_choices": 11,
+     "note": "发动 耀圣之花诗 卢西娜 检索效果"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c12375297@p0:1:0",
+     "raw_choices": 10,
+     "note": "选择检索对象 耀圣诗之狱神精"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "2": {
+   "semantic_kind": "normal",
+   "prompts": 6,
+   "decisions": 3,
+   "forced": 3,
+   "raw_product": 96,
+   "raw_log10": 1.9822712330395684,
+   "max_raw_choices": 12,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_PLACE": 1,
+    "SELECT_CHAIN": 4
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "summon:c12375297:2:4",
+     "raw_choices": 12,
+     "note": "通常召唤 耀圣诗之狱神精"
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "chosen": "place:0/4/0",
+     "raw_choices": 4,
+     "note": "放置通常召唤怪兽"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 2,
+     "note": "pass_chain"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "3": {
+   "semantic_kind": "synchro",
+   "prompts": 7,
+   "decisions": 4,
+   "forced": 3,
+   "raw_product": 196,
+   "raw_log10": 2.292256071356476,
+   "max_raw_choices": 7,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_CARD": 1,
+    "SELECT_SUM": 1,
+    "SELECT_PLACE": 1,
+    "SELECT_POSITION": 1,
+    "SELECT_CHAIN": 2
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "spsummon:c42302563:64:12",
+     "raw_choices": 7,
+     "note": "同调召唤 狱花之大耀圣 鹤望兰"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c12375297@p0:4:0",
+     "raw_choices": 2,
+     "note": "同调素材 [13597785, 12375297]"
+    },
+    {
+     "prompt": "SELECT_SUM",
+     "chosen": "select_sum:c13597785@4:2",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "chosen": "place:0/4/0",
+     "raw_choices": 7,
+     "note": "放置 狱花之大耀圣 鹤望兰"
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "chosen": "position:1",
+     "raw_choices": 2,
+     "note": "同调召唤表示形式"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "4": {
+   "semantic_kind": "search",
+   "prompts": 6,
+   "decisions": 4,
+   "forced": 2,
+   "raw_product": 112,
+   "raw_log10": 2.0492180226701815,
+   "max_raw_choices": 14,
+   "prompt_types": {
+    "SELECT_EFFECTYN": 1,
+    "SELECT_CHAIN": 4,
+    "SELECT_CARD": 1
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_EFFECTYN",
+     "chosen": "yes:c12375297",
+     "raw_choices": 2,
+     "note": "发动 耀圣诗之狱神精 检索效果"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 2,
+     "note": "pass_chain"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c59581480@p0:1:5",
+     "raw_choices": 14,
+     "note": "选择检索对象 耀圣之波诗 狄娜"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 2,
+     "note": "pass_chain"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "5": {
+   "semantic_kind": "revive_no_level_drop",
+   "prompts": 9,
+   "decisions": 5,
+   "forced": 4,
+   "raw_product": 192,
+   "raw_log10": 2.2833012287035497,
+   "max_raw_choices": 4,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_CHAIN": 4,
+    "SELECT_CARD": 1,
+    "SELECT_PLACE": 1,
+    "SELECT_POSITION": 1,
+    "SELECT_YESNO": 1
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "activate:c42302563:4:0:d676841008",
+     "raw_choices": 4,
+     "note": "发动 狱花之大耀圣 鹤望兰 复活效果"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c12375297@p0:16:0",
+     "raw_choices": 3,
+     "note": "选择复活对象 耀圣诗之狱神精"
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "chosen": "place:0/4/1",
+     "raw_choices": 4,
+     "note": "放置复活怪兽"
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "chosen": "position:1",
+     "raw_choices": 2,
+     "note": "复活怪兽表示形式"
+    },
+    {
+     "prompt": "SELECT_YESNO",
+     "chosen": "no:d676841009",
+     "raw_choices": 2,
+     "note": "放弃可选降星"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "6": {
+   "semantic_kind": "synchro_leave_center_free",
+   "prompts": 9,
+   "decisions": 4,
+   "forced": 5,
+   "raw_product": 112,
+   "raw_log10": 2.0492180226701815,
+   "max_raw_choices": 7,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_CARD": 1,
+    "SELECT_SUM": 1,
+    "SELECT_PLACE": 1,
+    "SELECT_POSITION": 1,
+    "SELECT_CHAIN": 4
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "spsummon:c50954680:64:4",
+     "raw_choices": 4,
+     "note": "同调召唤 水晶翼同调龙"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c12375297@p0:4:1",
+     "raw_choices": 2,
+     "note": "同调素材 [42302563, 12375297]"
+    },
+    {
+     "prompt": "SELECT_SUM",
+     "chosen": "select_sum:c42302563@4:0",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "chosen": "place:0/4/0",
+     "raw_choices": 7,
+     "note": "放置 水晶翼同调龙"
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "chosen": "position:1",
+     "raw_choices": 2,
+     "note": "同调召唤表示形式"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "7": {
+   "semantic_kind": "special_center",
+   "prompts": 6,
+   "decisions": 2,
+   "forced": 4,
+   "raw_product": 6,
+   "raw_log10": 0.7781512503836436,
+   "max_raw_choices": 3,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_POSITION": 1,
+    "SELECT_CHAIN": 4
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "spsummon:c59581480:2:2",
+     "raw_choices": 3,
+     "note": "特殊召唤 耀圣之波诗 狄娜（自跳中央）"
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "chosen": "position:1",
+     "raw_choices": 2,
+     "note": "表示形式"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "8": {
+   "semantic_kind": "place_faceup",
+   "prompts": 7,
+   "decisions": 4,
+   "forced": 3,
+   "raw_product": 60,
+   "raw_log10": 1.7781512503836439,
+   "max_raw_choices": 5,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_CHAIN": 4,
+    "SELECT_CARD": 1,
+    "SELECT_PLACE": 1
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "activate:c59581480:4:2:d953303680",
+     "raw_choices": 3,
+     "note": "发动 耀圣之波诗 狄娜 放置效果"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 2,
+     "note": "pass_chain"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c64491754@p0:1:0",
+     "raw_choices": 2,
+     "note": "选择放置对象 耀圣之诗～回乡之平行体～"
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "chosen": "place:0/8/0",
+     "raw_choices": 5,
+     "note": "放置魔陷"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "9": {
+   "semantic_kind": "send_summon_center_defense",
+   "prompts": 6,
+   "decisions": 4,
+   "forced": 2,
+   "raw_product": 576,
+   "raw_log10": 2.760422483423212,
+   "max_raw_choices": 8,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_CARD": 2,
+    "SELECT_CHAIN": 2,
+    "SELECT_PLACE": 1
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "activate:c64491754:8:0:d1031868064",
+     "raw_choices": 3,
+     "note": "发动 耀圣之诗～回乡之平行体～ 送墓特召效果"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c59581480@p0:4:2",
+     "raw_choices": 6,
+     "note": "支付代价 耀圣之波诗 狄娜"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c56651978@p0:1:2",
+     "raw_choices": 8,
+     "note": "从卡组特召 耀圣之风诗 蕾吉娜"
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "chosen": "place:0/4/2",
+     "raw_choices": 4,
+     "note": "特召到中央怪兽区"
+    }
+   ]
+  },
+  "10": {
+   "semantic_kind": "summon_from_deck",
+   "prompts": 8,
+   "decisions": 5,
+   "forced": 3,
+   "raw_product": 168,
+   "raw_log10": 2.225309281725863,
+   "max_raw_choices": 7,
+   "prompt_types": {
+    "SELECT_EFFECTYN": 1,
+    "SELECT_CHAIN": 4,
+    "SELECT_CARD": 1,
+    "SELECT_PLACE": 1,
+    "SELECT_POSITION": 1
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_EFFECTYN",
+     "chosen": "yes:c56651978",
+     "raw_choices": 2,
+     "note": "耀圣之风诗 蕾吉娜 触发效果"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 2,
+     "note": "pass_chain"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c85976588@p0:1:1",
+     "raw_choices": 7,
+     "note": "选择卡组特召对象 耀圣之月诗 福尔图娜"
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "chosen": "place:0/4/1",
+     "raw_choices": 3,
+     "note": "放置卡组特召怪兽"
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "chosen": "position:1",
+     "raw_choices": 2,
+     "note": "卡组特召怪兽表示形式"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "11": {
+   "semantic_kind": "place_faceup",
+   "prompts": 7,
+   "decisions": 4,
+   "forced": 3,
+   "raw_product": 48,
+   "raw_log10": 1.6812412373755872,
+   "max_raw_choices": 4,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_CHAIN": 4,
+    "SELECT_CARD": 1,
+    "SELECT_PLACE": 1
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "activate:c85976588:4:1:d1375625408",
+     "raw_choices": 3,
+     "note": "发动 耀圣之月诗 福尔图娜 放置效果"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 2,
+     "note": "pass_chain"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c24092792@p0:1:0",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "chosen": "place:0/8/1",
+     "raw_choices": 4,
+     "note": "放置魔陷"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 2,
+     "note": "pass_chain"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "12": {
+   "semantic_kind": "send_revive",
+   "prompts": 9,
+   "decisions": 6,
+   "forced": 3,
+   "raw_product": 1008,
+   "raw_log10": 3.0034605321095067,
+   "max_raw_choices": 7,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_CARD": 2,
+    "SELECT_CHAIN": 4,
+    "SELECT_PLACE": 1,
+    "SELECT_POSITION": 1
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "activate:c24092792:8:1:d385484672",
+     "raw_choices": 3,
+     "note": "发动 耀圣之诗～狂奏之狂想曲～ 复活效果"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c85976588@p0:4:1",
+     "raw_choices": 7,
+     "note": "支付代价 耀圣之月诗 福尔图娜"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c12375297@p0:16:2",
+     "raw_choices": 4,
+     "note": "选择复活对象 耀圣诗之狱神精"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "chosen": "place:0/4/1",
+     "raw_choices": 3,
+     "note": "放置复活怪兽"
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "chosen": "position:1",
+     "raw_choices": 2,
+     "note": "复活怪兽表示形式"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 2,
+     "note": "pass_chain"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "13": {
+   "semantic_kind": "level_plus_3_skip_optional_synchro",
+   "prompts": 6,
+   "decisions": 3,
+   "forced": 3,
+   "raw_product": 28,
+   "raw_log10": 1.4471580313422192,
+   "max_raw_choices": 7,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_CHAIN": 4,
+    "SELECT_YESNO": 1
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "activate:c12375297:4:1:d198004752",
+     "raw_choices": 7,
+     "note": "发动 耀圣诗之狱神精 升星效果"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 2,
+     "note": "pass_chain"
+    },
+    {
+     "prompt": "SELECT_YESNO",
+     "chosen": "no:d198004754",
+     "raw_choices": 2,
+     "note": "放弃效果附带的可选同调召唤"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "14": {
+   "semantic_kind": "synchro_center",
+   "prompts": 7,
+   "decisions": 4,
+   "forced": 3,
+   "raw_product": 120,
+   "raw_log10": 2.0791812460476247,
+   "max_raw_choices": 6,
+   "prompt_types": {
+    "SELECT_IDLECMD": 1,
+    "SELECT_CARD": 1,
+    "SELECT_SUM": 1,
+    "SELECT_PLACE": 1,
+    "SELECT_POSITION": 1,
+    "SELECT_CHAIN": 2
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "spsummon:c84815190:64:1",
+     "raw_choices": 5,
+     "note": "同调召唤 鲜花女男爵"
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c12375297@p0:4:1",
+     "raw_choices": 2,
+     "note": "同调素材 [56651978, 12375297]"
+    },
+    {
+     "prompt": "SELECT_SUM",
+     "chosen": "select_sum:c56651978@4:2",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "chosen": "place:0/4/2",
+     "raw_choices": 6,
+     "note": "放置 鲜花女男爵"
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "chosen": "position:1",
+     "raw_choices": 2,
+     "note": "同调召唤表示形式"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "auto"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  },
+  "15": {
+   "semantic_kind": "recover",
+   "prompts": 5,
+   "decisions": 3,
+   "forced": 2,
+   "raw_product": 12,
+   "raw_log10": 1.0791812460476249,
+   "max_raw_choices": 3,
+   "prompt_types": {
+    "SELECT_EFFECTYN": 1,
+    "SELECT_CHAIN": 4
+   },
+   "chosen": [
+    {
+     "prompt": "SELECT_EFFECTYN",
+     "chosen": "yes:c56651978",
+     "raw_choices": 2,
+     "note": "耀圣之风诗 蕾吉娜 同调素材送墓回手"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 3,
+     "note": "pass_chain"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 2,
+     "note": "pass_chain"
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "chosen": "no_chain",
+     "raw_choices": 1,
+     "note": "opponent_pass"
+    }
+   ]
+  }
+ },
+ "zone_constraints": {
+  "self_special_center_only": [
+   13597785,
+   59581480,
+   85976588
+  ],
+  "effect_requires_center": [
+   {
+    "code": 56651978,
+    "effect_id": "e2",
+    "kind": "trigger_optional"
+   }
+  ],
+  "level_change_target_center": [
+   {
+    "code": 12375297,
+    "effect_id": "e2",
+    "delta": 3
+   }
+  ],
+  "raw_center_sequence_refs": {
+   "13597785": 1,
+   "12375297": 1,
+   "42302563": 1,
+   "59581480": 1,
+   "64491754": 1,
+   "56651978": 1,
+   "85976588": 1,
+   "24092792": 1
+  },
+  "center_required_cards": [
+   12375297,
+   13597785,
+   56651978,
+   59581480,
+   85976588
+  ],
+  "place_pruning_safe": false,
+  "place_pruning_reason": "center sequence 2 is referenced by self-special masks, trigger conditions and level-change targets; collapsing main zones changes legality/reachability"
+ },
+ "position_choices": 8,
+ "material_or_card_choices": 12,
+ "activation_choices": 16,
+ "optional_chain_decisions": 11,
+ "forced_chain_prompts": 47
+}

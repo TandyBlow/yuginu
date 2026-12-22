@@ -1,0 +1,1351 @@
+{
+ "schema": "r7_template_variations_v1",
+ "base_source": "program-discovered B plan prefix",
+ "variants": [
+  {
+   "variant": "base",
+   "description": "program-discovered base opening",
+   "blocks_total": 6,
+   "blocks_applied": 6,
+   "completed_all": true,
+   "goal": {
+    "field_targets": [
+     50954680,
+     84815190
+    ],
+    "szone_targets": [
+     24092792,
+     64491754
+    ],
+    "hand_targets": [
+     56651978
+    ],
+    "full_endboard": true
+   },
+   "fully_succeeded": true,
+   "steps_executed": 51,
+   "declined_count": 8,
+   "adaptation_count": 2,
+   "adaptations": [
+    {
+     "entry": 4,
+     "note": "wildcard_filler",
+     "chosen": "select:c2971090@p0:2:0"
+    },
+    {
+     "entry": 1,
+     "note": "wildcard_filler",
+     "chosen": "select:c4179849@p0:2:0"
+    }
+   ],
+   "status_counts": {
+    "ok": 6
+   },
+   "precondition_failures": [],
+   "failure_blocks": [],
+   "final_state": {
+    "hand": [
+     4035199,
+     4392470,
+     56651978
+    ],
+    "mzone": [
+     [
+      85976588,
+      2,
+      1
+     ],
+     [
+      84815190,
+      1,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ],
+     [
+      24092792,
+      1,
+      5
+     ]
+    ],
+    "grave": [
+     13597785,
+     2971090,
+     4179849,
+     59581480,
+     12375297,
+     42302563
+    ],
+    "removed": [],
+    "deck": [
+     14558127,
+     25661743,
+     97556336,
+     12375297,
+     9742784,
+     25661743,
+     56651978,
+     10266279,
+     42141493,
+     13597785,
+     94145021,
+     42141493,
+     70488851,
+     70088809,
+     23434538,
+     97268402,
+     70088809,
+     70488851,
+     59438930,
+     56651978,
+     97268402,
+     42141493,
+     64491754,
+     13597785,
+     14558127,
+     97556336,
+     94145021,
+     14558127,
+     70088809,
+     59581480,
+     59581480,
+     97268402,
+     25661743
+    ],
+    "extra": [
+     33158448,
+     87188910,
+     22850702,
+     5559570,
+     5914858,
+     93125329,
+     37675907,
+     79606837,
+     98506199,
+     60465049,
+     78693036,
+     73580471
+    ],
+    "normal": 0,
+    "turn": [
+     1,
+     40,
+     4
+    ]
+   }
+  },
+  {
+   "variant": "deck_order_changed",
+   "description": "same hand, different deck order",
+   "blocks_total": 6,
+   "blocks_applied": 6,
+   "completed_all": true,
+   "goal": {
+    "field_targets": [
+     50954680,
+     84815190
+    ],
+    "szone_targets": [
+     24092792,
+     64491754
+    ],
+    "hand_targets": [
+     56651978
+    ],
+    "full_endboard": true
+   },
+   "fully_succeeded": true,
+   "steps_executed": 51,
+   "declined_count": 8,
+   "adaptation_count": 2,
+   "adaptations": [
+    {
+     "entry": 4,
+     "note": "wildcard_filler",
+     "chosen": "select:c2971090@p0:2:0"
+    },
+    {
+     "entry": 1,
+     "note": "wildcard_filler",
+     "chosen": "select:c4179849@p0:2:0"
+    }
+   ],
+   "status_counts": {
+    "ok": 6
+   },
+   "precondition_failures": [],
+   "failure_blocks": [],
+   "final_state": {
+    "hand": [
+     4035199,
+     4392470,
+     56651978
+    ],
+    "mzone": [
+     [
+      85976588,
+      2,
+      1
+     ],
+     [
+      84815190,
+      1,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "grave": [
+     13597785,
+     2971090,
+     4179849,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "removed": [],
+    "deck": [
+     25661743,
+     14558127,
+     59438930,
+     14558127,
+     13597785,
+     13597785,
+     25661743,
+     97268402,
+     42141493,
+     97268402,
+     70088809,
+     25661743,
+     9742784,
+     23434538,
+     94145021,
+     97556336,
+     97268402,
+     97556336,
+     64491754,
+     56651978,
+     94145021,
+     70488851,
+     59581480,
+     59581480,
+     70088809,
+     70088809,
+     10266279,
+     56651978,
+     12375297,
+     70488851,
+     14558127,
+     42141493,
+     42141493
+    ],
+    "extra": [
+     33158448,
+     87188910,
+     22850702,
+     5559570,
+     5914858,
+     93125329,
+     37675907,
+     79606837,
+     98506199,
+     60465049,
+     78693036,
+     73580471
+    ],
+    "normal": 0,
+    "turn": [
+     1,
+     40,
+     4
+    ]
+   }
+  },
+  {
+   "variant": "other_hand_fillers",
+   "description": "same starter, different other hand cards",
+   "blocks_total": 6,
+   "blocks_applied": 6,
+   "completed_all": true,
+   "goal": {
+    "field_targets": [
+     50954680,
+     84815190
+    ],
+    "szone_targets": [
+     24092792,
+     64491754
+    ],
+    "hand_targets": [
+     56651978
+    ],
+    "full_endboard": true
+   },
+   "fully_succeeded": true,
+   "steps_executed": 51,
+   "declined_count": 8,
+   "adaptation_count": 2,
+   "adaptations": [
+    {
+     "entry": 4,
+     "note": "wildcard_filler",
+     "chosen": "select:c7562372@p0:2:0"
+    },
+    {
+     "entry": 1,
+     "note": "wildcard_filler",
+     "chosen": "select:c11714098@p0:2:0"
+    }
+   ],
+   "status_counts": {
+    "ok": 6
+   },
+   "precondition_failures": [],
+   "failure_blocks": [],
+   "final_state": {
+    "hand": [
+     10538007,
+     12146024,
+     56651978
+    ],
+    "mzone": [
+     [
+      85976588,
+      2,
+      1
+     ],
+     [
+      84815190,
+      1,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ],
+     [
+      24092792,
+      1,
+      5
+     ]
+    ],
+    "grave": [
+     13597785,
+     7562372,
+     11714098,
+     59581480,
+     12375297,
+     42302563
+    ],
+    "removed": [],
+    "deck": [
+     14558127,
+     25661743,
+     97556336,
+     12375297,
+     9742784,
+     25661743,
+     56651978,
+     10266279,
+     42141493,
+     13597785,
+     94145021,
+     42141493,
+     70488851,
+     70088809,
+     23434538,
+     97268402,
+     70088809,
+     70488851,
+     59438930,
+     56651978,
+     97268402,
+     42141493,
+     64491754,
+     13597785,
+     14558127,
+     97556336,
+     94145021,
+     14558127,
+     70088809,
+     59581480,
+     59581480,
+     97268402,
+     25661743
+    ],
+    "extra": [
+     33158448,
+     87188910,
+     22850702,
+     5559570,
+     5914858,
+     93125329,
+     37675907,
+     79606837,
+     98506199,
+     60465049,
+     78693036,
+     73580471
+    ],
+    "normal": 0,
+    "turn": [
+     1,
+     40,
+     4
+    ]
+   }
+  },
+  {
+   "variant": "hand_order_changed",
+   "description": "same cards, different hand order",
+   "blocks_total": 6,
+   "blocks_applied": 6,
+   "completed_all": true,
+   "goal": {
+    "field_targets": [
+     50954680,
+     84815190
+    ],
+    "szone_targets": [
+     24092792,
+     64491754
+    ],
+    "hand_targets": [
+     56651978
+    ],
+    "full_endboard": true
+   },
+   "fully_succeeded": true,
+   "steps_executed": 51,
+   "declined_count": 8,
+   "adaptation_count": 2,
+   "adaptations": [
+    {
+     "entry": 4,
+     "note": "wildcard_filler",
+     "chosen": "select:c4392470@p0:2:0"
+    },
+    {
+     "entry": 1,
+     "note": "wildcard_filler",
+     "chosen": "select:c4035199@p0:2:0"
+    }
+   ],
+   "status_counts": {
+    "ok": 6
+   },
+   "precondition_failures": [],
+   "failure_blocks": [],
+   "final_state": {
+    "hand": [
+     4179849,
+     2971090,
+     56651978
+    ],
+    "mzone": [
+     [
+      85976588,
+      2,
+      1
+     ],
+     [
+      84815190,
+      1,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ],
+     [
+      24092792,
+      1,
+      5
+     ]
+    ],
+    "grave": [
+     4392470,
+     4035199,
+     13597785,
+     59581480,
+     12375297,
+     42302563
+    ],
+    "removed": [],
+    "deck": [
+     14558127,
+     25661743,
+     97556336,
+     12375297,
+     9742784,
+     25661743,
+     56651978,
+     10266279,
+     42141493,
+     13597785,
+     94145021,
+     42141493,
+     70488851,
+     70088809,
+     23434538,
+     97268402,
+     70088809,
+     70488851,
+     59438930,
+     56651978,
+     97268402,
+     42141493,
+     64491754,
+     13597785,
+     14558127,
+     97556336,
+     94145021,
+     14558127,
+     70088809,
+     59581480,
+     59581480,
+     97268402,
+     25661743
+    ],
+    "extra": [
+     33158448,
+     87188910,
+     22850702,
+     5559570,
+     5914858,
+     93125329,
+     37675907,
+     79606837,
+     98506199,
+     60465049,
+     78693036,
+     73580471
+    ],
+    "normal": 0,
+    "turn": [
+     1,
+     40,
+     4
+    ]
+   }
+  },
+  {
+   "variant": "extra_optional_activation",
+   "description": "extra optional-effect hand copy adds activations",
+   "blocks_total": 6,
+   "blocks_applied": 6,
+   "completed_all": true,
+   "goal": {
+    "field_targets": [
+     50954680,
+     84815190
+    ],
+    "szone_targets": [
+     24092792,
+     64491754
+    ],
+    "hand_targets": [
+     56651978
+    ],
+    "full_endboard": true
+   },
+   "fully_succeeded": true,
+   "steps_executed": 51,
+   "declined_count": 8,
+   "adaptation_count": 2,
+   "adaptations": [
+    {
+     "entry": 4,
+     "note": "wildcard_filler",
+     "chosen": "select:c4392470@p0:2:0"
+    },
+    {
+     "entry": 1,
+     "note": "wildcard_filler",
+     "chosen": "select:c4179849@p0:2:0"
+    }
+   ],
+   "status_counts": {
+    "ok": 6
+   },
+   "precondition_failures": [],
+   "failure_blocks": [],
+   "final_state": {
+    "hand": [
+     2971090,
+     4035199,
+     85976588,
+     56651978
+    ],
+    "mzone": [
+     [
+      85976588,
+      2,
+      1
+     ],
+     [
+      84815190,
+      1,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      24092792,
+      1,
+      5
+     ],
+     [
+      64491754,
+      0,
+      5
+     ]
+    ],
+    "grave": [
+     13597785,
+     4179849,
+     4392470,
+     12375297,
+     59581480,
+     42302563
+    ],
+    "removed": [],
+    "deck": [
+     14558127,
+     64491754,
+     25661743,
+     97556336,
+     9742784,
+     25661743,
+     56651978,
+     10266279,
+     42141493,
+     13597785,
+     94145021,
+     42141493,
+     70488851,
+     70088809,
+     23434538,
+     97268402,
+     70088809,
+     70488851,
+     59438930,
+     97268402,
+     42141493,
+     13597785,
+     14558127,
+     97556336,
+     94145021,
+     14558127,
+     70088809,
+     56651978,
+     59581480,
+     59581480,
+     97268402,
+     12375297,
+     25661743
+    ],
+    "extra": [
+     33158448,
+     87188910,
+     22850702,
+     5559570,
+     5914858,
+     93125329,
+     37675907,
+     79606837,
+     98506199,
+     60465049,
+     78693036,
+     73580471
+    ],
+    "normal": 0,
+    "turn": [
+     1,
+     40,
+     4
+    ]
+   }
+  },
+  {
+   "variant": "partial_material_in_hand",
+   "description": "template material already in hand and absent from deck; search unit skipped",
+   "blocks_total": 6,
+   "blocks_applied": 5,
+   "completed_all": false,
+   "goal": {
+    "field_targets": [
+     50954680,
+     84815190
+    ],
+    "szone_targets": [
+     24092792,
+     64491754
+    ],
+    "hand_targets": [
+     56651978
+    ],
+    "full_endboard": true
+   },
+   "fully_succeeded": true,
+   "steps_executed": 49,
+   "declined_count": 8,
+   "adaptation_count": 2,
+   "adaptations": [
+    {
+     "entry": 4,
+     "note": "wildcard_filler",
+     "chosen": "select:c2971090@p0:2:0"
+    },
+    {
+     "entry": 1,
+     "note": "wildcard_filler",
+     "chosen": "select:c4035199@p0:2:0"
+    }
+   ],
+   "status_counts": {
+    "fallback_units": 1,
+    "unit:ok": 2,
+    "unit:skipped_precondition": 1,
+    "ok": 5
+   },
+   "precondition_failures": [
+    {
+     "id": "C0",
+     "status": "fallback_units",
+     "failures": [
+      "missing_deck:59581480"
+     ]
+    }
+   ],
+   "failure_blocks": [],
+   "final_state": {
+    "hand": [
+     4179849,
+     56651978
+    ],
+    "mzone": [
+     [
+      85976588,
+      2,
+      1
+     ],
+     [
+      84815190,
+      1,
+      1
+     ],
+     [
+      50954680,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ],
+     [
+      24092792,
+      1,
+      5
+     ]
+    ],
+    "grave": [
+     13597785,
+     59581480,
+     2971090,
+     4035199,
+     12375297,
+     42302563
+    ],
+    "removed": [],
+    "deck": [
+     14558127,
+     25661743,
+     97556336,
+     9742784,
+     25661743,
+     56651978,
+     10266279,
+     42141493,
+     13597785,
+     94145021,
+     42141493,
+     70488851,
+     70088809,
+     23434538,
+     97268402,
+     70088809,
+     70488851,
+     59438930,
+     97268402,
+     42141493,
+     64491754,
+     13597785,
+     14558127,
+     97556336,
+     94145021,
+     14558127,
+     70088809,
+     56651978,
+     97268402,
+     12375297,
+     25661743
+    ],
+    "extra": [
+     33158448,
+     87188910,
+     22850702,
+     5559570,
+     5914858,
+     93125329,
+     37675907,
+     79606837,
+     98506199,
+     60465049,
+     78693036,
+     73580471
+    ],
+    "normal": 0,
+    "turn": [
+     1,
+     40,
+     4
+    ]
+   }
+  },
+  {
+   "variant": "deck_missing_search_target",
+   "description": "required deck card absent; affected chain stops gracefully",
+   "blocks_total": 6,
+   "blocks_applied": 1,
+   "completed_all": false,
+   "goal": {
+    "field_targets": [],
+    "szone_targets": [],
+    "hand_targets": [],
+    "full_endboard": false
+   },
+   "fully_succeeded": false,
+   "steps_executed": 7,
+   "declined_count": 0,
+   "adaptation_count": 0,
+   "adaptations": [],
+   "status_counts": {
+    "ok": 1,
+    "fallback_units": 5,
+    "unit:skipped_precondition": 13
+   },
+   "precondition_failures": [
+    {
+     "id": "C3",
+     "status": "fallback_units",
+     "failures": [
+      "missing_deck:64491754"
+     ]
+    },
+    {
+     "id": "C6",
+     "status": "fallback_units",
+     "failures": [
+      "missing_mzone:12375297",
+      "missing_mzone:56651978"
+     ]
+    },
+    {
+     "id": "C9",
+     "status": "fallback_units",
+     "failures": [
+      "missing_grave:12375297"
+     ]
+    },
+    {
+     "id": "C12",
+     "status": "fallback_units",
+     "failures": [
+      "missing_grave:12375297",
+      "missing_szone:24092792"
+     ]
+    },
+    {
+     "id": "C15",
+     "status": "fallback_units",
+     "failures": [
+      "missing_mzone:12375297",
+      "missing_mzone:42302563"
+     ]
+    }
+   ],
+   "failure_blocks": [],
+   "final_state": {
+    "hand": [
+     2971090,
+     4035199,
+     4179849,
+     4392470
+    ],
+    "mzone": [
+     [
+      59581480,
+      0,
+      1
+     ]
+    ],
+    "szone": [],
+    "grave": [
+     13597785
+    ],
+    "removed": [],
+    "deck": [
+     85976588,
+     14558127,
+     25661743,
+     97556336,
+     12375297,
+     9742784,
+     25661743,
+     56651978,
+     10266279,
+     42141493,
+     13597785,
+     94145021,
+     24092792,
+     42141493,
+     70488851,
+     70088809,
+     23434538,
+     97268402,
+     70088809,
+     70488851,
+     59438930,
+     56651978,
+     97268402,
+     42141493,
+     13597785,
+     14558127,
+     97556336,
+     94145021,
+     14558127,
+     70088809,
+     56651978,
+     59581480,
+     59581480,
+     97268402,
+     12375297,
+     25661743
+    ],
+    "extra": [
+     33158448,
+     84815190,
+     87188910,
+     22850702,
+     50954680,
+     5559570,
+     5914858,
+     93125329,
+     37675907,
+     79606837,
+     98506199,
+     60465049,
+     42302563,
+     78693036,
+     73580471
+    ],
+    "normal": 0,
+    "turn": [
+     0,
+     99,
+     4
+    ]
+   }
+  },
+  {
+   "variant": "monster_zone_occupied",
+   "description": "leftmost monster zone occupied before opening",
+   "blocks_total": 6,
+   "blocks_applied": 6,
+   "completed_all": true,
+   "goal": {
+    "field_targets": [
+     50954680,
+     84815190
+    ],
+    "szone_targets": [
+     24092792,
+     64491754
+    ],
+    "hand_targets": [
+     56651978
+    ],
+    "full_endboard": true
+   },
+   "fully_succeeded": true,
+   "steps_executed": 51,
+   "declined_count": 8,
+   "adaptation_count": 9,
+   "adaptations": [
+    {
+     "entry": 6,
+     "note": "place_zone_adapted_avoid_center",
+     "chosen": "place:0/4/1"
+    },
+    {
+     "entry": 4,
+     "note": "wildcard_filler",
+     "chosen": "select:c2971090@p0:2:0"
+    },
+    {
+     "entry": 9,
+     "note": "place_zone_adapted_avoid_center",
+     "chosen": "place:0/4/3"
+    },
+    {
+     "entry": 4,
+     "note": "place_zone_adapted_avoid_center",
+     "chosen": "place:0/4/3"
+    },
+    {
+     "entry": 1,
+     "note": "wildcard_filler",
+     "chosen": "select:c4179849@p0:2:0"
+    },
+    {
+     "entry": 3,
+     "note": "place_zone_adapted",
+     "chosen": "place:0/4/4"
+    },
+    {
+     "entry": 8,
+     "note": "place_zone_adapted",
+     "chosen": "place:0/4/1"
+    },
+    {
+     "entry": 12,
+     "note": "place_zone_adapted",
+     "chosen": "place:0/4/4"
+    }
+   ],
+   "status_counts": {
+    "ok": 6
+   },
+   "precondition_failures": [],
+   "failure_blocks": [],
+   "final_state": {
+    "hand": [
+     4035199,
+     4392470,
+     56651978
+    ],
+    "mzone": [
+     [
+      85976588,
+      2,
+      1
+     ],
+     [
+      84815190,
+      3,
+      1
+     ],
+     [
+      50954680,
+      1,
+      1
+     ],
+     [
+      89631139,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ],
+     [
+      24092792,
+      1,
+      5
+     ]
+    ],
+    "grave": [
+     13597785,
+     2971090,
+     4179849,
+     59581480,
+     12375297,
+     42302563
+    ],
+    "removed": [],
+    "deck": [
+     14558127,
+     25661743,
+     97556336,
+     12375297,
+     9742784,
+     25661743,
+     56651978,
+     10266279,
+     42141493,
+     13597785,
+     94145021,
+     42141493,
+     70488851,
+     70088809,
+     23434538,
+     97268402,
+     70088809,
+     70488851,
+     59438930,
+     56651978,
+     97268402,
+     42141493,
+     64491754,
+     13597785,
+     14558127,
+     97556336,
+     94145021,
+     14558127,
+     70088809,
+     59581480,
+     59581480,
+     97268402,
+     25661743
+    ],
+    "extra": [
+     33158448,
+     87188910,
+     22850702,
+     5559570,
+     5914858,
+     93125329,
+     37675907,
+     79606837,
+     98506199,
+     60465049,
+     78693036,
+     73580471
+    ],
+    "normal": 0,
+    "turn": [
+     1,
+     40,
+     4
+    ]
+   }
+  },
+  {
+   "variant": "extra_deck_content_changed",
+   "description": "required extra deck card removed",
+   "blocks_total": 6,
+   "blocks_applied": 5,
+   "completed_all": false,
+   "goal": {
+    "field_targets": [
+     84815190
+    ],
+    "szone_targets": [
+     24092792,
+     64491754
+    ],
+    "hand_targets": [
+     56651978
+    ],
+    "full_endboard": false
+   },
+   "fully_succeeded": false,
+   "steps_executed": 46,
+   "declined_count": 8,
+   "adaptation_count": 2,
+   "adaptations": [
+    {
+     "entry": 4,
+     "note": "wildcard_filler",
+     "chosen": "select:c2971090@p0:2:0"
+    },
+    {
+     "entry": 1,
+     "note": "wildcard_filler",
+     "chosen": "select:c4179849@p0:2:0"
+    }
+   ],
+   "status_counts": {
+    "ok": 5,
+    "fallback_units": 1,
+    "unit:skipped_precondition": 1
+   },
+   "precondition_failures": [
+    {
+     "id": "C15",
+     "status": "fallback_units",
+     "failures": [
+      "missing_extra:50954680",
+      "missing_extra:50954680"
+     ]
+    }
+   ],
+   "failure_blocks": [],
+   "final_state": {
+    "hand": [
+     4035199,
+     4392470,
+     56651978
+    ],
+    "mzone": [
+     [
+      85976588,
+      2,
+      1
+     ],
+     [
+      12375297,
+      3,
+      1
+     ],
+     [
+      84815190,
+      1,
+      1
+     ],
+     [
+      42302563,
+      0,
+      1
+     ]
+    ],
+    "szone": [
+     [
+      64491754,
+      0,
+      5
+     ],
+     [
+      24092792,
+      1,
+      5
+     ]
+    ],
+    "grave": [
+     13597785,
+     2971090,
+     4179849,
+     59581480
+    ],
+    "removed": [],
+    "deck": [
+     14558127,
+     25661743,
+     97556336,
+     12375297,
+     9742784,
+     25661743,
+     56651978,
+     10266279,
+     42141493,
+     13597785,
+     94145021,
+     42141493,
+     70488851,
+     70088809,
+     23434538,
+     97268402,
+     70088809,
+     70488851,
+     59438930,
+     56651978,
+     97268402,
+     42141493,
+     64491754,
+     13597785,
+     14558127,
+     97556336,
+     94145021,
+     14558127,
+     70088809,
+     59581480,
+     59581480,
+     97268402,
+     25661743
+    ],
+    "extra": [
+     33158448,
+     87188910,
+     22850702,
+     5559570,
+     5914858,
+     93125329,
+     37675907,
+     79606837,
+     98506199,
+     60465049,
+     78693036,
+     73580471
+    ],
+    "normal": 0,
+    "turn": [
+     1,
+     40,
+     512
+    ]
+   }
+  }
+ ],
+ "template_source": "program-discovered from B plan prefix",
+ "manual_templates_used_in_migration": false,
+ "templates_artifact": {
+  "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r7_results\\D\\templates.json",
+  "sha256": "2b1e7a4374a7cd496b5265d2a05ff0bbe19c7a0353ee6bf5ec53e726b0b2c194",
+  "bytes": 65564
+ }
+}
