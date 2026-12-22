@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "created": "2026-12-22",
+  "purpose": "R6 new-card data and Lua script overlay for independent experiments; original MDPro3 install and base cards.cdb are not modified",
+  "cards": [
+    {
+      "id": 13203964,
+      "name_zh": "完美电子多元驱动蛇·神龙",
+      "name_en": "Perfectron Hydradrive Dragon",
+      "script": {
+        "path": "scripts/c13203964.lua",
+        "sha256": "ba029e91bc0b01425eade16b82094c3dee9812e973ebaca5afd701b94a6be1ad",
+        "bytes": 2922,
+        "source_repo": "Fluorohydride/ygopro-scripts",
+        "source_url": "https://raw.githubusercontent.com/Fluorohydride/ygopro-scripts/032545d1b1911be036e1017202eba4fdca112fe7/c13203964.lua",
+        "source_commit": "032545d1b1911be036e1017202eba4fdca112fe7",
+        "file_commit": "b9031842828b69766338e140a13b2b7e5c94eabd",
+        "license": "GPL-2.0"
+      },
+      "alternate_script": {
+        "source_repo": "ProjectIgnis/CardScripts",
+        "source_url": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/b6451e3ea8f8341b3518f622a77ed2799842b88c/official/c13203964.lua",
+        "file_commit": "6f63942fdf39c7f0d9b6f3c625b48065b448106e",
+        "sha256": "91208aea038eda5f1ef0540ef475ac1eb9ad139dbf7a6f6580cb7c4dad2f1004",
+        "license": "AGPL-3.0",
+        "status": "not selected: uses Link.AddProcedure and newer helper API absent from local MDPro3 script.zip procedure.lua"
+      }
+    },
+    {
+      "id": 64865,
+      "name_zh": "电子界代码魔术师",
+      "name_en": "Cyberse Code Magician",
+      "script": {
+        "path": "scripts/c64865.lua",
+        "sha256": "63e17286436b775e41ca618e33debbafd5a519ac74dc2b5eb928d256f1cfa7aa",
+        "bytes": 3125,
+        "source_repo": "Fluorohydride/ygopro-scripts",
+        "source_url": "https://raw.githubusercontent.com/Fluorohydride/ygopro-scripts/032545d1b1911be036e1017202eba4fdca112fe7/c64865.lua",
+        "source_commit": "032545d1b1911be036e1017202eba4fdca112fe7",
+        "file_commit": "c195cdc3d81833b1781fc5bb112c5ccd7936224a",
+        "license": "GPL-2.0"
+      },
+      "alternate_script": {
+        "source_repo": "ProjectIgnis/CardScripts",
+        "source_url": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/b6451e3ea8f8341b3518f622a77ed2799842b88c/official/c64865.lua",
+        "file_commit": "682d838321cfbc7db9210bb45abcbf625b6b4eaa",
+        "sha256": "a252bba35deb1fc64b0f28449a2085b699511911afe5def7225d44ad41a58410",
+        "license": "AGPL-3.0",
+        "status": "not selected: uses EFFECT_EXTRA_MATERIAL and newer helper API absent from local MDPro3 script.zip"
+      }
+    },
+    {
+      "id": 5559570,
+      "name_zh": "高傲自豪之耀圣诗-耀圣之诗",
+      "name_sc": "荣耀圣洁之诗－妖精颂歌",
+      "name_en": "Elfnote June Pride",
+      "script": {
+        "path": "scripts/c5559570.lua",
+        "sha256": "ee8db84e42835ea53e6935222fc8d8b099e4e52f14f4152722e2dd8c8f574873",
+        "bytes": 2810,
+        "source_repo": "Fluorohydride/ygopro-scripts",
+        "source_url": "https://raw.githubusercontent.com/Fluorohydride/ygopro-scripts/032545d1b1911be036e1017202eba4fdca112fe7/c5559570.lua",
+        "source_commit": "032545d1b1911be036e1017202eba4fdca112fe7",
+        "file_commit": "1852842e4bf355d0bf55729f3550882f37e3f34f",
+        "license": "GPL-2.0"
+      },
+      "alternate_script": {
+        "source_repo": "ProjectIgnis/CardScripts",
+        "source_url": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/b6451e3ea8f8341b3518f622a77ed2799842b88c/official/c5559570.lua",
+        "file_commit": "2c6dfc75b722e6a417a45bbc86564a8887d433b7",
+        "sha256": "cb401426375250576e5bd3c4a93fe6461ba8f0e6dcf15e36e36105d1cd978299",
+        "license": "AGPL-3.0",
+        "status": "not selected: uses Synchro.AddProcedure, SET_ELFNOTE and newer helper API absent from local MDPro3 script.zip"
+      }
+    }
+  ],
+  "card_database": {
+    "path": "cards_overlay.cdb",
+    "sha256": "92f4745ee23603756362648eb3a32e20c4166e3a03ff5cd4868b65d431a04354",
+    "rows_from": "base repo cards.cdb (sha256 38084ff65a34891bd7f791c3b2ca9edc8f406d68b036bbb7f4ecf8a4af6364a3)",
+    "independent_cross_check": {
+      "source_repo": "ProjectIgnis/BabelCDB",
+      "source_url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/816ab2181db0648482e90901ed74c1a5e43c30d6/cards.cdb",
+      "commit": "816ab2181db0648482e90901ed74c1a5e43c30d6",
+      "file_sha256": "5f140d33a3bdab654b7c8e9764d9c05e4eeba2aa51a692f823655e467edac5c8",
+      "base_cdb_commit": "4df60c9723bc8f765c96852874cf2e3524d98308 (2026-07-31)",
+      "note": "BabelCDB uses newer setcode constants (e.g. 464/0x1d0 for Elfnote) while local MDPro3 script.zip checks 0x1d8; overlay keeps base repo CDB rows for script/engine consistency. BabelCDB confirms IDs, stats and text."
+    }
+  },
+  "dependencies_checked": {
+    "local_script_zip": "D:/software/MDPro3/Data/script.zip (sha256 daeb84794eb19d31...)",
+    "helper_library": "script/procedure.lua and script/utility.lua provide Auxiliary.AddLinkProcedure, Auxiliary.AddSynchroProcedure, Auxiliary.NonTuner, Auxiliary.dsercon, Auxiliary.NecroValleyFilter, Auxiliary.Stringid",
+    "constants": "script/constant.lua provides EFFECT_EXTRA_LINK_MATERIAL, EFFECT_FLAG_ACTIVATE_CONDITION, TYPE_LINK, RACE_CYBERSE, RACE_SPELLCASTER",
+    "script_64865_dependency": "script/c34767865.lua (Cynet Ritual) present in local script.zip; aux.AddCodeList(c,34767865)",
+    "engine_interface": "local ocgcore.dll sha256 8d101622f13e1e7117eb74bcba122630a37594c0741d28c8045a014adcf6ee29; all three scripts load and execute initial_effect with errors=[]",
+    "summon_rules": "Link.AddLinkProcedure (13203964), Ritual/Effect (64865), Synchro.AddSynchroProcedure (5559570) handled by local procedure.lua; no custom simplification or rewritten effects"
+  }
+}

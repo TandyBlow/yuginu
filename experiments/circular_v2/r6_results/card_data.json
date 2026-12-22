@@ -1,0 +1,1707 @@
+{
+ "root": "D:\\others\\yuginu\\build\\circular-v2-solver",
+ "engine_dir": "D:\\software\\MDPro3",
+ "hashes": {
+  "base_cards_cdb": "38084ff65a34891bd7f791c3b2ca9edc8f406d68b036bbb7f4ecf8a4af6364a3",
+  "script_zip": "daeb84794eb19d3191d24ae657e980445f76fa823cb07b2855a15c04214b39ef",
+  "ocgcore_dll": "8d101622f13e1e7117eb74bcba122630a37594c0741d28c8045a014adcf6ee29",
+  "overlay_cdb": "92f4745ee23603756362648eb3a32e20c4166e3a03ff5cd4868b65d431a04354",
+  "manifest": "3195dde557c26e6c9e3238aa1d6eda6e245328cf8951037a03dbe80bb996d4ed"
+ },
+ "base_zip_has_new_scripts": [],
+ "overlay_card_ids": [
+  64865,
+  5559570,
+  13203964
+ ],
+ "overlay_names": {
+  "64865": "电子界代码魔术师",
+  "5559570": "高傲自豪之耀圣诗-耀圣之诗",
+  "13203964": "完美电子多元驱动蛇·神龙"
+ },
+ "helpers_present": {
+  "Auxiliary.AddLinkProcedure": true,
+  "Auxiliary.AddSynchroProcedure": true,
+  "Auxiliary.NonTuner": true,
+  "Auxiliary.dsercon": true,
+  "Auxiliary.NecroValleyFilter": true,
+  "Auxiliary.FilterBoolFunction": true,
+  "Auxiliary.Stringid": true,
+  "EFFECT_EXTRA_LINK_MATERIAL": true,
+  "EFFECT_FLAG_ACTIVATE_CONDITION": true,
+  "TYPE_LINK": true,
+  "RACE_CYBERSE": true,
+  "RACE_SPELLCASTER": true
+ },
+ "newer_api_present_in_local_lib": {
+  "function Link.": false,
+  "Link.AddProcedure": false,
+  "Synchro.AddProcedure": false,
+  "FilterBoolFunctionEx": false,
+  "EFFECT_EXTRA_MATERIAL": false
+ },
+ "script_64865_code_dependency_present": true,
+ "manifest_cards": [
+  {
+   "id": 13203964,
+   "name_zh": "完美电子多元驱动蛇·神龙",
+   "name_en": "Perfectron Hydradrive Dragon",
+   "script": {
+    "path": "scripts/c13203964.lua",
+    "sha256": "ba029e91bc0b01425eade16b82094c3dee9812e973ebaca5afd701b94a6be1ad",
+    "bytes": 2922,
+    "source_repo": "Fluorohydride/ygopro-scripts",
+    "source_url": "https://raw.githubusercontent.com/Fluorohydride/ygopro-scripts/032545d1b1911be036e1017202eba4fdca112fe7/c13203964.lua",
+    "source_commit": "032545d1b1911be036e1017202eba4fdca112fe7",
+    "file_commit": "b9031842828b69766338e140a13b2b7e5c94eabd",
+    "license": "GPL-2.0"
+   },
+   "alternate_script": {
+    "source_repo": "ProjectIgnis/CardScripts",
+    "source_url": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/b6451e3ea8f8341b3518f622a77ed2799842b88c/official/c13203964.lua",
+    "file_commit": "6f63942fdf39c7f0d9b6f3c625b48065b448106e",
+    "sha256": "91208aea038eda5f1ef0540ef475ac1eb9ad139dbf7a6f6580cb7c4dad2f1004",
+    "license": "AGPL-3.0",
+    "status": "not selected: uses Link.AddProcedure and newer helper API absent from local MDPro3 script.zip procedure.lua"
+   }
+  },
+  {
+   "id": 64865,
+   "name_zh": "电子界代码魔术师",
+   "name_en": "Cyberse Code Magician",
+   "script": {
+    "path": "scripts/c64865.lua",
+    "sha256": "63e17286436b775e41ca618e33debbafd5a519ac74dc2b5eb928d256f1cfa7aa",
+    "bytes": 3125,
+    "source_repo": "Fluorohydride/ygopro-scripts",
+    "source_url": "https://raw.githubusercontent.com/Fluorohydride/ygopro-scripts/032545d1b1911be036e1017202eba4fdca112fe7/c64865.lua",
+    "source_commit": "032545d1b1911be036e1017202eba4fdca112fe7",
+    "file_commit": "c195cdc3d81833b1781fc5bb112c5ccd7936224a",
+    "license": "GPL-2.0"
+   },
+   "alternate_script": {
+    "source_repo": "ProjectIgnis/CardScripts",
+    "source_url": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/b6451e3ea8f8341b3518f622a77ed2799842b88c/official/c64865.lua",
+    "file_commit": "682d838321cfbc7db9210bb45abcbf625b6b4eaa",
+    "sha256": "a252bba35deb1fc64b0f28449a2085b699511911afe5def7225d44ad41a58410",
+    "license": "AGPL-3.0",
+    "status": "not selected: uses EFFECT_EXTRA_MATERIAL and newer helper API absent from local MDPro3 script.zip"
+   }
+  },
+  {
+   "id": 5559570,
+   "name_zh": "高傲自豪之耀圣诗-耀圣之诗",
+   "name_sc": "荣耀圣洁之诗－妖精颂歌",
+   "name_en": "Elfnote June Pride",
+   "script": {
+    "path": "scripts/c5559570.lua",
+    "sha256": "ee8db84e42835ea53e6935222fc8d8b099e4e52f14f4152722e2dd8c8f574873",
+    "bytes": 2810,
+    "source_repo": "Fluorohydride/ygopro-scripts",
+    "source_url": "https://raw.githubusercontent.com/Fluorohydride/ygopro-scripts/032545d1b1911be036e1017202eba4fdca112fe7/c5559570.lua",
+    "source_commit": "032545d1b1911be036e1017202eba4fdca112fe7",
+    "file_commit": "1852842e4bf355d0bf55729f3550882f37e3f34f",
+    "license": "GPL-2.0"
+   },
+   "alternate_script": {
+    "source_repo": "ProjectIgnis/CardScripts",
+    "source_url": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/b6451e3ea8f8341b3518f622a77ed2799842b88c/official/c5559570.lua",
+    "file_commit": "2c6dfc75b722e6a417a45bbc86564a8887d433b7",
+    "sha256": "cb401426375250576e5bd3c4a93fe6461ba8f0e6dcf15e36e36105d1cd978299",
+    "license": "AGPL-3.0",
+    "status": "not selected: uses Synchro.AddProcedure, SET_ELFNOTE and newer helper API absent from local MDPro3 script.zip"
+   }
+  }
+ ],
+ "decks": {
+  "原神.ydk": {
+   "main": 40,
+   "extra": 14,
+   "side": 0,
+   "missing_in_merged_cdb": [],
+   "missing_scripts": [],
+   "new_cards": [],
+   "cards": [
+    {
+     "zone": "main",
+     "code": 3723262,
+     "name": "男巫@火灵天星",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 10045474,
+     "name": "无限泡影",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 14025912,
+     "name": "斩机方程式",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 14558127,
+     "name": "灰流丽",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 16360142,
+     "name": "斩机 减武",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 17946349,
+     "name": "斩机 径武",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 20455229,
+     "name": "防火防守者",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 23434538,
+     "name": "增殖的G",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 25311006,
+     "name": "三战之才",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 27182739,
+     "name": "斩机 西格马",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 30118811,
+     "name": "备份员@火灵天星",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 36521307,
+     "name": "斩机 圆武",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 42141493,
+     "name": "欢聚友伴·茸茸长尾山雀",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 57160136,
+     "name": "电脑网挖矿",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 59438930,
+     "name": "幽鬼兔",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 65681983,
+     "name": "抹杀之指名者",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 71278040,
+     "name": "并行超限龙",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 73642296,
+     "name": "屋敷童",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 74652966,
+     "name": "炽魂代码人",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 79015062,
+     "name": "相连相系-协“艾”-",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 84192580,
+     "name": "欢聚友伴·抖抖海月水母",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 86605184,
+     "name": "防火守护者",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 87804365,
+     "name": "斩机超阶乘",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 89558743,
+     "name": "小世界现象",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 94145021,
+     "name": "小丑与锁鸟",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 16926971,
+     "name": "防火剑刃龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 24842059,
+     "name": "连环栗仔球",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 30342076,
+     "name": "连接解码员",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 39138610,
+     "name": "协心代码语者@火灵天星",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 46947713,
+     "name": "转码语者",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 52698008,
+     "name": "电子界小男巫",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 59859086,
+     "name": "飞溅闪屏法师",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 60303245,
+     "name": "转生炎兽 独角兔",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 61668670,
+     "name": "G石人·水晶心",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 64211118,
+     "name": "防火龙·暗流体-新电磁泄密风",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 68934651,
+     "name": "防火龙·暗流体",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 85692042,
+     "name": "块斩机 算子达朗贝尔",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 88021907,
+     "name": "块斩机 算子拉普拉斯",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 92422871,
+     "name": "电子界无效亚龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    }
+   ]
+  },
+  "原神_candidate.ydk": {
+   "main": 41,
+   "extra": 15,
+   "side": 0,
+   "missing_in_merged_cdb": [],
+   "missing_scripts": [],
+   "new_cards": [
+    {
+     "zone": "main",
+     "code": 64865,
+     "name": "电子界代码魔术师",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": false,
+     "overlay_script": true,
+     "new_card": true
+    },
+    {
+     "zone": "extra",
+     "code": 13203964,
+     "name": "完美电子多元驱动蛇·神龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": false,
+     "overlay_script": true,
+     "new_card": true
+    }
+   ],
+   "cards": [
+    {
+     "zone": "main",
+     "code": 64865,
+     "name": "电子界代码魔术师",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": false,
+     "overlay_script": true,
+     "new_card": true
+    },
+    {
+     "zone": "main",
+     "code": 3723262,
+     "name": "男巫@火灵天星",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 10045474,
+     "name": "无限泡影",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 14025912,
+     "name": "斩机方程式",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 14558127,
+     "name": "灰流丽",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 16360142,
+     "name": "斩机 减武",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 17946349,
+     "name": "斩机 径武",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 20455229,
+     "name": "防火防守者",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 23434538,
+     "name": "增殖的G",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 25311006,
+     "name": "三战之才",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 27182739,
+     "name": "斩机 西格马",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 30118811,
+     "name": "备份员@火灵天星",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 36521307,
+     "name": "斩机 圆武",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 42141493,
+     "name": "欢聚友伴·茸茸长尾山雀",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 57160136,
+     "name": "电脑网挖矿",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 59438930,
+     "name": "幽鬼兔",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 65681983,
+     "name": "抹杀之指名者",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 71278040,
+     "name": "并行超限龙",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 73642296,
+     "name": "屋敷童",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 74652966,
+     "name": "炽魂代码人",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 79015062,
+     "name": "相连相系-协“艾”-",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 84192580,
+     "name": "欢聚友伴·抖抖海月水母",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 86605184,
+     "name": "防火守护者",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 87804365,
+     "name": "斩机超阶乘",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 89558743,
+     "name": "小世界现象",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 94145021,
+     "name": "小丑与锁鸟",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 13203964,
+     "name": "完美电子多元驱动蛇·神龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": false,
+     "overlay_script": true,
+     "new_card": true
+    },
+    {
+     "zone": "extra",
+     "code": 16926971,
+     "name": "防火剑刃龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 24842059,
+     "name": "连环栗仔球",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 30342076,
+     "name": "连接解码员",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 39138610,
+     "name": "协心代码语者@火灵天星",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 46947713,
+     "name": "转码语者",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 52698008,
+     "name": "电子界小男巫",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 59859086,
+     "name": "飞溅闪屏法师",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 60303245,
+     "name": "转生炎兽 独角兔",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 61668670,
+     "name": "G石人·水晶心",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 64211118,
+     "name": "防火龙·暗流体-新电磁泄密风",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 68934651,
+     "name": "防火龙·暗流体",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 85692042,
+     "name": "块斩机 算子达朗贝尔",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 88021907,
+     "name": "块斩机 算子拉普拉斯",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 92422871,
+     "name": "电子界无效亚龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    }
+   ]
+  },
+  "耀圣.ydk": {
+   "main": 40,
+   "extra": 14,
+   "side": 0,
+   "missing_in_merged_cdb": [],
+   "missing_scripts": [],
+   "new_cards": [],
+   "cards": [
+    {
+     "zone": "main",
+     "code": 9742784,
+     "name": "喷气同调士",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 10266279,
+     "name": "狱神影精-朱诺白化精",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 12375297,
+     "name": "耀圣诗之狱神精",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 13597785,
+     "name": "耀圣之花诗 卢西娜",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 14558127,
+     "name": "灰流丽",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 23434538,
+     "name": "增殖的G",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 24092792,
+     "name": "耀圣之诗～狂奏之狂想曲～",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 25661743,
+     "name": "绝解的狱神门-忒耳弥努斯",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 42141493,
+     "name": "欢聚友伴·茸茸长尾山雀",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 56651978,
+     "name": "耀圣之风诗 蕾吉娜",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 59438930,
+     "name": "幽鬼兔",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 59581480,
+     "name": "耀圣之波诗 狄娜",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 64491754,
+     "name": "耀圣之诗～回乡之平行体～",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 70088809,
+     "name": "调和之天救龙",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 70488851,
+     "name": "混绝狱神 比托利姆",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 85976588,
+     "name": "耀圣之月诗 福尔图娜",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 94145021,
+     "name": "小丑与锁鸟",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 97268402,
+     "name": "效果遮蒙者",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 97556336,
+     "name": "无垢者 米底乌斯",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 5914858,
+     "name": "调狱神 朱诺拉",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 22850702,
+     "name": "混沌之双翼",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 33158448,
+     "name": "方程式运动员 电光赛道名将",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 37675907,
+     "name": "加速同调士",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 42302563,
+     "name": "狱花之大耀圣 鹤望兰",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 50954680,
+     "name": "水晶翼同调龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 60465049,
+     "name": "念力终结处刑者",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 73580471,
+     "name": "黑蔷薇龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 78693036,
+     "name": "咒雷神 折罗",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 79606837,
+     "name": "虹光之宣告者",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 84815190,
+     "name": "鲜花女男爵",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 87188910,
+     "name": "饥鳄龙 古鱼龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 93125329,
+     "name": "金云兽-马龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 98506199,
+     "name": "风飞马@火灵天星",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    }
+   ]
+  },
+  "耀圣_candidate.ydk": {
+   "main": 40,
+   "extra": 15,
+   "side": 0,
+   "missing_in_merged_cdb": [],
+   "missing_scripts": [],
+   "new_cards": [
+    {
+     "zone": "extra",
+     "code": 5559570,
+     "name": "高傲自豪之耀圣诗-耀圣之诗",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": false,
+     "overlay_script": true,
+     "new_card": true
+    }
+   ],
+   "cards": [
+    {
+     "zone": "main",
+     "code": 9742784,
+     "name": "喷气同调士",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 10266279,
+     "name": "狱神影精-朱诺白化精",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 12375297,
+     "name": "耀圣诗之狱神精",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 13597785,
+     "name": "耀圣之花诗 卢西娜",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 14558127,
+     "name": "灰流丽",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 23434538,
+     "name": "增殖的G",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 24092792,
+     "name": "耀圣之诗～狂奏之狂想曲～",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 25661743,
+     "name": "绝解的狱神门-忒耳弥努斯",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 42141493,
+     "name": "欢聚友伴·茸茸长尾山雀",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 56651978,
+     "name": "耀圣之风诗 蕾吉娜",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 59438930,
+     "name": "幽鬼兔",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 59581480,
+     "name": "耀圣之波诗 狄娜",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 64491754,
+     "name": "耀圣之诗～回乡之平行体～",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 70088809,
+     "name": "调和之天救龙",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 70488851,
+     "name": "混绝狱神 比托利姆",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 85976588,
+     "name": "耀圣之月诗 福尔图娜",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 94145021,
+     "name": "小丑与锁鸟",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 97268402,
+     "name": "效果遮蒙者",
+     "count": 3,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "main",
+     "code": 97556336,
+     "name": "无垢者 米底乌斯",
+     "count": 2,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 5559570,
+     "name": "高傲自豪之耀圣诗-耀圣之诗",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": false,
+     "overlay_script": true,
+     "new_card": true
+    },
+    {
+     "zone": "extra",
+     "code": 5914858,
+     "name": "调狱神 朱诺拉",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 22850702,
+     "name": "混沌之双翼",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 33158448,
+     "name": "方程式运动员 电光赛道名将",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 37675907,
+     "name": "加速同调士",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 42302563,
+     "name": "狱花之大耀圣 鹤望兰",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 50954680,
+     "name": "水晶翼同调龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 60465049,
+     "name": "念力终结处刑者",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 73580471,
+     "name": "黑蔷薇龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 78693036,
+     "name": "咒雷神 折罗",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 79606837,
+     "name": "虹光之宣告者",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 84815190,
+     "name": "鲜花女男爵",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 87188910,
+     "name": "饥鳄龙 古鱼龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 93125329,
+     "name": "金云兽-马龙",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    },
+    {
+     "zone": "extra",
+     "code": 98506199,
+     "name": "风飞马@火灵天星",
+     "count": 1,
+     "in_merged_cdb": true,
+     "base_script": true,
+     "overlay_script": false,
+     "new_card": false
+    }
+   ]
+  }
+ },
+ "smoke": {
+  "math_candidate": {
+   "kind": "prompt",
+   "prompt": "SELECT_CHAIN",
+   "errors": [],
+   "overlay_records": [
+    {
+     "path": "script/c64865.lua",
+     "source": "lua",
+     "bytes": 3125,
+     "sha256": "63e17286436b775e41ca618e33debbafd5a519ac74dc2b5eb928d256f1cfa7aa",
+     "overlay_source": "overlay_lua",
+     "overlay_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r6_data\\scripts\\c64865.lua"
+    },
+    {
+     "path": "script/c13203964.lua",
+     "source": "lua",
+     "bytes": 2922,
+     "sha256": "ba029e91bc0b01425eade16b82094c3dee9812e973ebaca5afd701b94a6be1ad",
+     "overlay_source": "overlay_lua",
+     "overlay_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r6_data\\scripts\\c13203964.lua"
+    }
+   ],
+   "loaded_overlay_paths": [
+    "script/c13203964.lua",
+    "script/c64865.lua"
+   ]
+  },
+  "elf_candidate": {
+   "kind": "prompt",
+   "prompt": "SELECT_CHAIN",
+   "errors": [],
+   "overlay_records": [
+    {
+     "path": "script/c5559570.lua",
+     "source": "lua",
+     "bytes": 2810,
+     "sha256": "ee8db84e42835ea53e6935222fc8d8b099e4e52f14f4152722e2dd8c8f574873",
+     "overlay_source": "overlay_lua",
+     "overlay_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r6_data\\scripts\\c5559570.lua"
+    }
+   ],
+   "loaded_overlay_paths": [
+    "script/c5559570.lua"
+   ]
+  }
+ }
+}
