@@ -56,4 +56,8 @@ def parse_snap2(arr):
                       "targets": [{"code": t[0], "fid": t[1]} for t in c[5]],
                       "target_player": c[6], "target_param": c[7],
                       "chain_id": c[8]} for c in arr[26]]
+    for p in (0, 1):
+        fz = arr[27][p] if len(arr) > 27 else []
+        snap["zones"][str(p)]["fzone"] = _zone(fz)
+    snap["blocked_effects"] = list(arr[28]) if len(arr) > 28 else []
     return snap

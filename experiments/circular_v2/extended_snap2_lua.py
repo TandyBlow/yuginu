@@ -125,6 +125,24 @@ function SM.snap2()
       gi(CHAININFO_TARGET_PARAM),gi(CHAININFO_CHAIN_ID)})
   end
   table.insert(arr,chain)
+  local fz={}
+  for p=0,1 do
+    local ok,fg=pcall(Duel.GetFieldGroup,p,LOCATION_FZONE,0)
+    if ok and fg then
+      local row={}
+      local c=fg:GetFirst()
+      while c do
+        table.insert(row,{c:GetOriginalCode(),c:GetSequence(),c:GetPosition(),
+          (c:IsDisabled() and 1 or 0),c:GetFieldID()})
+        c=fg:GetNext()
+      end
+      table.insert(fz,row)
+    else
+      table.insert(fz,{})
+    end
+  end
+  table.insert(arr,fz)
+  table.insert(arr,SM.blocked or {})
   local s=js(arr)
   SM.serial2=SM.serial2+1
   local count=math.ceil(#s/96)

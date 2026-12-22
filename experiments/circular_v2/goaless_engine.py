@@ -13,7 +13,8 @@ def _blocked(work, p, snap, reason, events, stops):
             "reason": reason, "events": events, "stops": stops}
 
 
-def _settle2(spec, mode, session, ev, work, keep_live, order_fn, stop_hook):
+def _settle2(spec, mode, session, ev, work, keep_live, order_fn, stop_hook,
+             state_hook=None):
     stops = []
     while True:
         if ev["kind"] == "end":
@@ -21,6 +22,8 @@ def _settle2(spec, mode, session, ev, work, keep_live, order_fn, stop_hook):
                     "snapshot": session.snapshot2(), "events": list(session.events),
                     "core_errors": list(session.core.errors), "stops": stops}
         p = ev["prompt"]
+        if state_hook is not None:
+            state_hook(session, p, ev, work)
         if session.turn_count() > spec.get("turn_limit", 2):
             return {"status": "turn_limit", "prefix": work, "prompt": p,
                     "snapshot": session.snapshot2(), "reason": "turn_limit",
@@ -73,7 +76,7 @@ def _settle2(spec, mode, session, ev, work, keep_live, order_fn, stop_hook):
 
 def drive_prefix2(spec, mode, prefix, corpus=None, root=None, live=None,
                   pending_choice=None, keep_live=False, order_fn=None,
-                  stop_hook=None):
+                  stop_hook=None, state_hook=None):
     session = None
     try:
         if live is not None:
@@ -102,7 +105,8 @@ def drive_prefix2(spec, mode, prefix, corpus=None, root=None, live=None,
                 session.respond(entry_to_choice(ent))
                 ev = session.advance()
             work = list(prefix)
-        res = _settle2(spec, mode, session, ev, work, keep_live, order_fn, stop_hook)
+        res = _settle2(spec, mode, session, ev, work, keep_live, order_fn,
+                       stop_hook, state_hook=state_hook)
         if keep_live and "_live" in res:
             return res
         session.close()

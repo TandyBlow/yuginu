@@ -21,7 +21,8 @@ __all__ = ["DIRECTION_KEYS", "NODE_FEATURE_KEYS", "make_order_fn",
 def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
                     max_depth=200, order="default", root=None, corpus=None,
                     collect_snapshots=True, measure_memory=True, dedup_states=None,
-                    symmetry_prune=None, start_prefix=None, initial_snap=None):
+                    symmetry_prune=None, start_prefix=None, initial_snap=None,
+                    order_fn=None, state_hook=None):
     root = root or find_root()
     owns_corpus = corpus is None
     corpus = corpus or Corpus(root=root)
@@ -29,7 +30,7 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
     work_spec = resolve_spec(spec, mode, symmetry_prune)
     if dedup_states is None:
         dedup_states = mode != "conservative"
-    order_fn = make_order_fn(order)
+    order_fn = order_fn or make_order_fn(order)
     t0 = time.perf_counter()
     if measure_memory:
         tracemalloc.start()
@@ -76,7 +77,8 @@ def explore_goaless(spec, mode="optimized", max_nodes=2000, timeout=120.0,
         hook_depth[0] = depth
         res = drive_prefix2(work_spec, mode, prefix, corpus=corpus, root=root,
                             live=live, pending_choice=pending, keep_live=True,
-                            order_fn=order_fn, stop_hook=_stop_hook)
+                            order_fn=order_fn, stop_hook=_stop_hook,
+                            state_hook=state_hook)
         stats["nodes_explored"] += 1
         stats["max_depth_reached"] = max(stats["max_depth_reached"], depth)
         if initial["snap"] is None and res.get("snapshot") is not None and depth == 0:

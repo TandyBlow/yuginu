@@ -10,12 +10,47 @@ def prompt_choices(prompt):
                       "raw": prompt.get("raw_payload_hex", prompt["raw"])}
 
 
+def _label_code_desc(label):
+    code = desc = None
+    for part in label.split(":"):
+        if part.startswith("c") and part[1:].isdigit():
+            code = int(part[1:])
+        elif part.startswith("d") and part[1:].isdigit():
+            desc = int(part[1:])
+    return code, desc
+
+
+def _action_blocked(label, blocks):
+    prefix = label.split(":", 1)[0]
+    code, desc = _label_code_desc(label)
+    for b in blocks:
+        kind = b.get("kind")
+        if kind in ("activate", "activate_desc") and prefix in ("activate", "chain"):
+            if kind == "activate" and b.get("code") == code:
+                return True
+            if kind == "activate_desc" and b.get("desc") == desc:
+                return True
+        elif kind == "action":
+            if prefix in set(b.get("prefixes", ())):
+                return True
+        elif kind == "normal_summon" and prefix == "summon":
+            return True
+        elif kind == "set_spell" and prefix == "sset":
+            return True
+        elif kind == "special_summon" and prefix == "spsummon":
+            return True
+    return False
+
+
 def p0_legal_choices(prompt, spec):
     raw, err = prompt_choices(prompt)
     if err:
         return None, {"blocked": err, "filler_filtered": 0, "shuffle_pruned": 0}
     forbidden = spec.get("forbidden", set())
+    action_blocks = spec.get("blocked_actions", ())
+    allow_battle = bool(spec.get("allow_battle", False))
     legal, filler_pruned, shuffle_pruned, battle_pruned = [], 0, 0, 0
+    action_pruned = 0
     symmetry_pruned = 0
     for c in raw:
         label = c["label"]
@@ -23,7 +58,11 @@ def p0_legal_choices(prompt, spec):
             shuffle_pruned += 1
             continue
         if label in ("to_bp", "to_m2") or label.startswith("attack:"):
-            battle_pruned += 1
+            if not allow_battle:
+                battle_pruned += 1
+                continue
+        if action_blocks and _action_blocked(label, action_blocks):
+            action_pruned += 1
             continue
         used_filler = any(r["player"] == 0 and r["code"] in forbidden
                           for r in c.get("cards", ()))
@@ -84,6 +123,7 @@ def p0_legal_choices(prompt, spec):
             legal = kept
     return legal, {"blocked": None, "filler_filtered": filler_pruned,
                    "shuffle_pruned": shuffle_pruned, "battle_pruned": battle_pruned,
+                   "action_pruned": action_pruned,
                    "symmetry_pruned": symmetry_pruned}
 
 

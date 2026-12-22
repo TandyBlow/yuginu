@@ -12,6 +12,7 @@ from .extended_state import HOOK_LUA, SNAP2_DEF, decode_snap2_logs, parse_snap2
 from .events import parse_events
 from .scenarios import setup_lua
 from .card_data import NINE_PATHS
+from .r3.block_lua import block_hook_lua
 
 
 def find_root():
@@ -33,7 +34,9 @@ class DuelSession:
         self.loaded_scripts = []
         setup = setup_lua(spec)
         if extended:
-            setup = HOOK_LUA.encode() + b"\n" + setup + b"\n" + SNAP2_DEF.encode()
+            block = block_hook_lua(spec).encode()
+            setup = (HOOK_LUA.encode() + b"\n" + block + b"\n" + setup
+                     + b"\n" + SNAP2_DEF.encode())
         else:
             setup = setup + b"\n" + SNAP_DEF.encode()
         self.extras = {"sm_setup.lua": setup}
@@ -44,6 +47,7 @@ class DuelSession:
         self.raw_batches = []
         self.chain_active = []
         self.prompt_count = 0
+        self._snap2_cache = None
         self._mode = mode
 
         def loader(path):
@@ -118,11 +122,16 @@ class DuelSession:
         return json.loads(text)
 
     def snapshot2(self):
+        key = (self.prompt_count, len(self.events), len(self.responses))
+        if self._snap2_cache is not None and self._snap2_cache[0] == key:
+            return self._snap2_cache[1]
         self.serial += 1
         self.extras["sm_snap2.lua"] = b"SM.snap2()"
         before = len(self.core.logs)
         self.core.load("sm_snap2.lua")
-        return parse_snap2(decode_snap2_logs(self.core.logs[before:]))
+        snap = parse_snap2(decode_snap2_logs(self.core.logs[before:]))
+        self._snap2_cache = (key, snap)
+        return snap
 
     def turn_count(self):
         self.serial += 1
