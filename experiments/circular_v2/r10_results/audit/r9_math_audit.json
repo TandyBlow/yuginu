@@ -1,0 +1,2937 @@
+{
+ "schema": "r10_r9_math_audit_v1",
+ "scope": {
+  "worktree": "D:\\others\\yuginu\\build\\circular-v2-solver",
+  "branch": "experiment/circular-v2-solver",
+  "baseline_commit": "005095c",
+  "r9_results": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r9_results",
+  "python": "3.12.3",
+  "read_only": "tracked files untouched; only files under experiments/circular_v2/r10_results/audit written",
+  "inspection_method": "Glob/Read and Python scripts (no grep/rg)"
+ },
+ "reproduction": {
+  "working_dir": "D:\\others\\yuginu\\build\\circular-v2-solver",
+  "env": "PYTHONIOENCODING=utf-8 PYTHONPATH=.",
+  "commands": [
+   "PYTHONIOENCODING=utf-8 PYTHONPATH=. python experiments/circular_v2/r10_results/audit/audit_r9_math_impl.py",
+   "PYTHONIOENCODING=utf-8 PYTHONPATH=. python -m unittest experiments.circular_v2.tests.test_r9_math -v"
+  ],
+  "scripts": [
+   "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\audit\\audit_r9_common.py",
+   "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\audit\\audit_r9_goal_meta.py",
+   "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\audit\\audit_r9_goals.py",
+   "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\audit\\audit_r9_scenario_eval.py",
+   "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\audit\\audit_r9_scenarios.py",
+   "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\audit\\audit_r9_edges.py",
+   "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\audit\\audit_r9_counterfactual.py",
+   "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\audit\\audit_r9_math_impl.py"
+  ]
+ },
+ "goal_coverage": {
+  "baseline_r9": {
+   "program": {
+    "t0001_s1_98506199": {
+     "numerator": 544451,
+     "denominator": 658008,
+     "probability": 0.8274230708441235,
+     "percent": 82.742307
+    },
+    "t0004_s1_84815190": {
+     "numerator": 544451,
+     "denominator": 658008,
+     "probability": 0.8274230708441235,
+     "percent": 82.742307
+    },
+    "t0007_s1_73580471": {
+     "numerator": 544451,
+     "denominator": 658008,
+     "probability": 0.8274230708441235,
+     "percent": 82.742307
+    },
+    "t0009_s1_50954680": {
+     "numerator": 544451,
+     "denominator": 658008,
+     "probability": 0.8274230708441235,
+     "percent": 82.742307
+    },
+    "t0010_s1_42302563": {
+     "numerator": 544451,
+     "denominator": 658008,
+     "probability": 0.8274230708441235,
+     "percent": 82.742307
+    },
+    "t0012_s1_33158448": {
+     "numerator": 544451,
+     "denominator": 658008,
+     "probability": 0.8274230708441235,
+     "percent": 82.742307
+    },
+    "t0015_s1_5559570": {
+     "numerator": 544451,
+     "denominator": 658008,
+     "probability": 0.8274230708441235,
+     "percent": 82.742307
+    },
+    "pair": {
+     "numerator": 472011,
+     "denominator": 658008,
+     "probability": 0.7173332239121712,
+     "percent": 71.733322
+    },
+    "full": {
+     "numerator": 541823,
+     "denominator": 658008,
+     "probability": 0.8234291984291985,
+     "percent": 82.34292
+    },
+    "t0006_s1_78693036": {
+     "numerator": 478918,
+     "denominator": 658008,
+     "probability": 0.7278300567774252,
+     "percent": 72.783006
+    },
+    "t0008_s1_60465049": {
+     "numerator": 478918,
+     "denominator": 658008,
+     "probability": 0.7278300567774252,
+     "percent": 72.783006
+    },
+    "t0003_s1_87188910": {
+     "numerator": 113766,
+     "denominator": 658008,
+     "probability": 0.17289455447350185,
+     "percent": 17.289455
+    },
+    "t0013_s1_22850702": {
+     "numerator": 173806,
+     "denominator": 658008,
+     "probability": 0.2641396457185931,
+     "percent": 26.413965
+    },
+    "t0011_s1_37675907": {
+     "numerator": 79162,
+     "denominator": 658008,
+     "probability": 0.12030552820026504,
+     "percent": 12.030553
+    },
+    "hana": {
+     "numerator": 216519,
+     "denominator": 658008,
+     "probability": 0.32905223036801984,
+     "percent": 32.905223
+    },
+    "crystal": {
+     "numerator": 137376,
+     "denominator": 658008,
+     "probability": 0.20877557719662984,
+     "percent": 20.877558
+    }
+   },
+   "original": {
+    "t0001_s1_98506199": {
+     "numerator": 491732,
+     "denominator": 658008,
+     "probability": 0.7473039841460895,
+     "percent": 74.730398
+    },
+    "t0004_s1_84815190": {
+     "numerator": 491732,
+     "denominator": 658008,
+     "probability": 0.7473039841460895,
+     "percent": 74.730398
+    },
+    "t0007_s1_73580471": {
+     "numerator": 491732,
+     "denominator": 658008,
+     "probability": 0.7473039841460895,
+     "percent": 74.730398
+    },
+    "t0009_s1_50954680": {
+     "numerator": 491732,
+     "denominator": 658008,
+     "probability": 0.7473039841460895,
+     "percent": 74.730398
+    },
+    "t0010_s1_42302563": {
+     "numerator": 491732,
+     "denominator": 658008,
+     "probability": 0.7473039841460895,
+     "percent": 74.730398
+    },
+    "t0012_s1_33158448": {
+     "numerator": 491732,
+     "denominator": 658008,
+     "probability": 0.7473039841460895,
+     "percent": 74.730398
+    },
+    "t0015_s1_5559570": {
+     "numerator": 491732,
+     "denominator": 658008,
+     "probability": 0.7473039841460895,
+     "percent": 74.730398
+    },
+    "pair": {
+     "numerator": 432040,
+     "denominator": 658008,
+     "probability": 0.6565877618509197,
+     "percent": 65.658776
+    },
+    "full": {
+     "numerator": 370014,
+     "denominator": 658008,
+     "probability": 0.5623244702192071,
+     "percent": 56.232447
+    },
+    "t0006_s1_78693036": {
+     "numerator": 347500,
+     "denominator": 658008,
+     "probability": 0.5281090807406597,
+     "percent": 52.810908
+    },
+    "t0008_s1_60465049": {
+     "numerator": 347500,
+     "denominator": 658008,
+     "probability": 0.5281090807406597,
+     "percent": 52.810908
+    },
+    "t0003_s1_87188910": {
+     "numerator": 113766,
+     "denominator": 658008,
+     "probability": 0.17289455447350185,
+     "percent": 17.289455
+    },
+    "t0013_s1_22850702": {
+     "numerator": 167259,
+     "denominator": 658008,
+     "probability": 0.25418991866360285,
+     "percent": 25.418992
+    },
+    "t0011_s1_37675907": {
+     "numerator": 78595,
+     "denominator": 658008,
+     "probability": 0.11944383654909971,
+     "percent": 11.944384
+    },
+    "hana": {
+     "numerator": 214702,
+     "denominator": 658008,
+     "probability": 0.32629086576454996,
+     "percent": 32.629087
+    },
+    "crystal": {
+     "numerator": 126666,
+     "denominator": 658008,
+     "probability": 0.1924991793412846,
+     "percent": 19.249918
+    }
+   }
+  },
+  "reproduction_vs_optimization_json": {
+   "program": {
+    "full": {
+     "numerator": 541823,
+     "denominator": 658008,
+     "percent": 82.34292,
+     "stored_percent": 82.34292
+    },
+    "pair": {
+     "numerator": 472011,
+     "denominator": 658008,
+     "percent": 71.733322,
+     "stored_percent": 71.733322
+    },
+    "hana": {
+     "numerator": 216519,
+     "denominator": 658008,
+     "percent": 32.905223,
+     "stored_percent": 32.905223
+    },
+    "crystal": {
+     "numerator": 137376,
+     "denominator": 658008,
+     "percent": 20.877558,
+     "stored_percent": 20.877558
+    }
+   },
+   "original": {
+    "full": {
+     "numerator": 370014,
+     "denominator": 658008,
+     "percent": 56.232447,
+     "stored_percent": 56.232447
+    },
+    "pair": {
+     "numerator": 432040,
+     "denominator": 658008,
+     "percent": 65.658776,
+     "stored_percent": 65.658776
+    },
+    "hana": {
+     "numerator": 214702,
+     "denominator": 658008,
+     "percent": 32.629087,
+     "stored_percent": 32.629087
+    },
+    "crystal": {
+     "numerator": 126666,
+     "denominator": 658008,
+     "percent": 19.249918,
+     "stored_percent": 19.249918
+    }
+   }
+  },
+  "full_vs_pair": {
+   "verified_rows": {
+    "full": 26,
+    "pair": 38
+   },
+   "rows_satisfying_full_board": 26,
+   "rows_satisfying_pair_board": 64,
+   "full_rows_satisfying_pair_board": 26,
+   "pair_rows_satisfying_full_board": 0,
+   "unique_routes": {
+    "full": 15,
+    "pair": 22,
+    "constraint_overlap": 0,
+    "full_only": 15,
+    "pair_only": 22
+   },
+   "dmin_12375297": {
+    "pair": {
+     "0": 0,
+     "1": 8,
+     "2": 14,
+     "3": 0
+    },
+    "full": {
+     "0": 0,
+     "1": 14,
+     "2": 1,
+     "3": 0
+    }
+   },
+   "hand_decomposition_program_hands": {
+    "full_only": 71798,
+    "pair_only": 1986,
+    "intersection": 470025,
+    "full_only_percent": 10.911417,
+    "pair_only_percent": 0.30182,
+    "example_full_only_hand": {
+     "64491754": 1,
+     "97268402": 2,
+     "97556336": 2
+    }
+   },
+   "explanation": "library.routes_from_matrix groups routes by matrix row goal_name, not by achieved endboard. Full-targeted rows (26 verified) all produce boards that satisfy pair, but their routes are absent from rb['pair']; pair-targeted rows also require deck_min 12375297:2 in 14/22 unique routes vs 1/15 full routes, lowering pair coverage."
+  },
+  "universal_endboard_matching": {
+   "goal_names": [
+    "crystal",
+    "full",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0002_s1_93125329",
+    "t0003_s1_87188910",
+    "t0004_s1_84815190",
+    "t0005_s1_79606837",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0011_s1_37675907",
+    "t0012_s1_33158448",
+    "t0013_s1_22850702",
+    "t0014_s1_5914858",
+    "t0015_s1_5559570"
+   ],
+   "achieved_board_equals_final_summary": {
+    "verified_rows": 325,
+    "equal": 325,
+    "equal_including_new_dependency": 326
+   },
+   "variants": {
+    "board_include_nd": {
+     "route_counts": {
+      "crystal": 57,
+      "full": 16,
+      "hana": 54,
+      "pair": 38,
+      "t0001_s1_98506199": 15,
+      "t0002_s1_93125329": 0,
+      "t0003_s1_87188910": 2,
+      "t0004_s1_84815190": 54,
+      "t0005_s1_79606837": 0,
+      "t0006_s1_78693036": 7,
+      "t0007_s1_73580471": 15,
+      "t0008_s1_60465049": 7,
+      "t0009_s1_50954680": 57,
+      "t0010_s1_42302563": 15,
+      "t0011_s1_37675907": 2,
+      "t0012_s1_33158448": 15,
+      "t0013_s1_22850702": 4,
+      "t0014_s1_5914858": 0,
+      "t0015_s1_5559570": 15
+     },
+     "program": {
+      "crystal": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "full": {
+       "numerator": 541832,
+       "denominator": 658008,
+       "probability": 0.823442876074455,
+       "percent": 82.344288
+      },
+      "hana": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "pair": {
+       "numerator": 543818,
+       "denominator": 658008,
+       "probability": 0.8264610764610765,
+       "percent": 82.646108
+      },
+      "t0001_s1_98506199": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 478918,
+       "denominator": 658008,
+       "probability": 0.7278300567774252,
+       "percent": 72.783006
+      },
+      "t0007_s1_73580471": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0008_s1_60465049": {
+       "numerator": 478918,
+       "denominator": 658008,
+       "probability": 0.7278300567774252,
+       "percent": 72.783006
+      },
+      "t0009_s1_50954680": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0010_s1_42302563": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0011_s1_37675907": {
+       "numerator": 79162,
+       "denominator": 658008,
+       "probability": 0.12030552820026504,
+       "percent": 12.030553
+      },
+      "t0012_s1_33158448": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0013_s1_22850702": {
+       "numerator": 173806,
+       "denominator": 658008,
+       "probability": 0.2641396457185931,
+       "percent": 26.413965
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      }
+     },
+     "original": {
+      "crystal": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "full": {
+       "numerator": 370209,
+       "denominator": 658008,
+       "probability": 0.5626208191997666,
+       "percent": 56.262082
+      },
+      "hana": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "pair": {
+       "numerator": 471093,
+       "denominator": 658008,
+       "probability": 0.7159381040959988,
+       "percent": 71.59381
+      },
+      "t0001_s1_98506199": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 347500,
+       "denominator": 658008,
+       "probability": 0.5281090807406597,
+       "percent": 52.810908
+      },
+      "t0007_s1_73580471": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0008_s1_60465049": {
+       "numerator": 347500,
+       "denominator": 658008,
+       "probability": 0.5281090807406597,
+       "percent": 52.810908
+      },
+      "t0009_s1_50954680": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0010_s1_42302563": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0011_s1_37675907": {
+       "numerator": 78595,
+       "denominator": 658008,
+       "probability": 0.11944383654909971,
+       "percent": 11.944384
+      },
+      "t0012_s1_33158448": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0013_s1_22850702": {
+       "numerator": 167259,
+       "denominator": 658008,
+       "probability": 0.25418991866360285,
+       "percent": 25.418992
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      }
+     }
+    },
+    "board_no_nd": {
+     "route_counts": {
+      "crystal": 56,
+      "full": 15,
+      "hana": 53,
+      "pair": 37,
+      "t0001_s1_98506199": 15,
+      "t0002_s1_93125329": 0,
+      "t0003_s1_87188910": 2,
+      "t0004_s1_84815190": 53,
+      "t0005_s1_79606837": 0,
+      "t0006_s1_78693036": 7,
+      "t0007_s1_73580471": 15,
+      "t0008_s1_60465049": 7,
+      "t0009_s1_50954680": 56,
+      "t0010_s1_42302563": 15,
+      "t0011_s1_37675907": 2,
+      "t0012_s1_33158448": 15,
+      "t0013_s1_22850702": 4,
+      "t0014_s1_5914858": 0,
+      "t0015_s1_5559570": 15
+     },
+     "program": {
+      "crystal": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "full": {
+       "numerator": 541823,
+       "denominator": 658008,
+       "probability": 0.8234291984291985,
+       "percent": 82.34292
+      },
+      "hana": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "pair": {
+       "numerator": 543809,
+       "denominator": 658008,
+       "probability": 0.8264473988158199,
+       "percent": 82.64474
+      },
+      "t0001_s1_98506199": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 478918,
+       "denominator": 658008,
+       "probability": 0.7278300567774252,
+       "percent": 72.783006
+      },
+      "t0007_s1_73580471": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0008_s1_60465049": {
+       "numerator": 478918,
+       "denominator": 658008,
+       "probability": 0.7278300567774252,
+       "percent": 72.783006
+      },
+      "t0009_s1_50954680": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0010_s1_42302563": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0011_s1_37675907": {
+       "numerator": 79162,
+       "denominator": 658008,
+       "probability": 0.12030552820026504,
+       "percent": 12.030553
+      },
+      "t0012_s1_33158448": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0013_s1_22850702": {
+       "numerator": 173806,
+       "denominator": 658008,
+       "probability": 0.2641396457185931,
+       "percent": 26.413965
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      }
+     },
+     "original": {
+      "crystal": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "full": {
+       "numerator": 370014,
+       "denominator": 658008,
+       "probability": 0.5623244702192071,
+       "percent": 56.232447
+      },
+      "hana": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "pair": {
+       "numerator": 470898,
+       "denominator": 658008,
+       "probability": 0.7156417551154394,
+       "percent": 71.564176
+      },
+      "t0001_s1_98506199": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 347500,
+       "denominator": 658008,
+       "probability": 0.5281090807406597,
+       "percent": 52.810908
+      },
+      "t0007_s1_73580471": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0008_s1_60465049": {
+       "numerator": 347500,
+       "denominator": 658008,
+       "probability": 0.5281090807406597,
+       "percent": 52.810908
+      },
+      "t0009_s1_50954680": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0010_s1_42302563": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0011_s1_37675907": {
+       "numerator": 78595,
+       "denominator": 658008,
+       "probability": 0.11944383654909971,
+       "percent": 11.944384
+      },
+      "t0012_s1_33158448": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0013_s1_22850702": {
+       "numerator": 167259,
+       "denominator": 658008,
+       "probability": 0.25418991866360285,
+       "percent": 25.418992
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      }
+     }
+    },
+    "board_prog_extra": {
+     "route_counts": {
+      "crystal": 57,
+      "full": 16,
+      "hana": 54,
+      "pair": 38,
+      "t0001_s1_98506199": 15,
+      "t0002_s1_93125329": 0,
+      "t0003_s1_87188910": 2,
+      "t0004_s1_84815190": 54,
+      "t0005_s1_79606837": 0,
+      "t0006_s1_78693036": 7,
+      "t0007_s1_73580471": 15,
+      "t0008_s1_60465049": 7,
+      "t0009_s1_50954680": 57,
+      "t0010_s1_42302563": 15,
+      "t0011_s1_37675907": 2,
+      "t0012_s1_33158448": 15,
+      "t0013_s1_22850702": 4,
+      "t0014_s1_5914858": 0,
+      "t0015_s1_5559570": 15
+     },
+     "program": {
+      "crystal": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "full": {
+       "numerator": 541832,
+       "denominator": 658008,
+       "probability": 0.823442876074455,
+       "percent": 82.344288
+      },
+      "hana": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "pair": {
+       "numerator": 543818,
+       "denominator": 658008,
+       "probability": 0.8264610764610765,
+       "percent": 82.646108
+      },
+      "t0001_s1_98506199": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 478918,
+       "denominator": 658008,
+       "probability": 0.7278300567774252,
+       "percent": 72.783006
+      },
+      "t0007_s1_73580471": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0008_s1_60465049": {
+       "numerator": 478918,
+       "denominator": 658008,
+       "probability": 0.7278300567774252,
+       "percent": 72.783006
+      },
+      "t0009_s1_50954680": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0010_s1_42302563": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0011_s1_37675907": {
+       "numerator": 79162,
+       "denominator": 658008,
+       "probability": 0.12030552820026504,
+       "percent": 12.030553
+      },
+      "t0012_s1_33158448": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0013_s1_22850702": {
+       "numerator": 173806,
+       "denominator": 658008,
+       "probability": 0.2641396457185931,
+       "percent": 26.413965
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      }
+     },
+     "original": {
+      "crystal": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "full": {
+       "numerator": 370209,
+       "denominator": 658008,
+       "probability": 0.5626208191997666,
+       "percent": 56.262082
+      },
+      "hana": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "pair": {
+       "numerator": 471093,
+       "denominator": 658008,
+       "probability": 0.7159381040959988,
+       "percent": 71.59381
+      },
+      "t0001_s1_98506199": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 347500,
+       "denominator": 658008,
+       "probability": 0.5281090807406597,
+       "percent": 52.810908
+      },
+      "t0007_s1_73580471": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0008_s1_60465049": {
+       "numerator": 347500,
+       "denominator": 658008,
+       "probability": 0.5281090807406597,
+       "percent": 52.810908
+      },
+      "t0009_s1_50954680": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0010_s1_42302563": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0011_s1_37675907": {
+       "numerator": 78595,
+       "denominator": 658008,
+       "probability": 0.11944383654909971,
+       "percent": 11.944384
+      },
+      "t0012_s1_33158448": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0013_s1_22850702": {
+       "numerator": 167259,
+       "denominator": 658008,
+       "probability": 0.25418991866360285,
+       "percent": 25.418992
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      }
+     }
+    },
+    "board_orig_extra": {
+     "route_counts": {
+      "crystal": 57,
+      "full": 16,
+      "hana": 54,
+      "pair": 38,
+      "t0001_s1_98506199": 15,
+      "t0002_s1_93125329": 0,
+      "t0003_s1_87188910": 2,
+      "t0004_s1_84815190": 54,
+      "t0005_s1_79606837": 0,
+      "t0006_s1_78693036": 2,
+      "t0007_s1_73580471": 15,
+      "t0008_s1_60465049": 2,
+      "t0009_s1_50954680": 57,
+      "t0010_s1_42302563": 15,
+      "t0011_s1_37675907": 2,
+      "t0012_s1_33158448": 15,
+      "t0013_s1_22850702": 4,
+      "t0014_s1_5914858": 0,
+      "t0015_s1_5559570": 0
+     },
+     "program": {
+      "crystal": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "full": {
+       "numerator": 541832,
+       "denominator": 658008,
+       "probability": 0.823442876074455,
+       "percent": 82.344288
+      },
+      "hana": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "pair": {
+       "numerator": 543818,
+       "denominator": 658008,
+       "probability": 0.8264610764610765,
+       "percent": 82.646108
+      },
+      "t0001_s1_98506199": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 107477,
+       "denominator": 658008,
+       "probability": 0.1633369199158673,
+       "percent": 16.333692
+      },
+      "t0007_s1_73580471": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0008_s1_60465049": {
+       "numerator": 107477,
+       "denominator": 658008,
+       "probability": 0.1633369199158673,
+       "percent": 16.333692
+      },
+      "t0009_s1_50954680": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0010_s1_42302563": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0011_s1_37675907": {
+       "numerator": 79162,
+       "denominator": 658008,
+       "probability": 0.12030552820026504,
+       "percent": 12.030553
+      },
+      "t0012_s1_33158448": {
+       "numerator": 544451,
+       "denominator": 658008,
+       "probability": 0.8274230708441235,
+       "percent": 82.742307
+      },
+      "t0013_s1_22850702": {
+       "numerator": 173806,
+       "denominator": 658008,
+       "probability": 0.2641396457185931,
+       "percent": 26.413965
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      }
+     },
+     "original": {
+      "crystal": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "full": {
+       "numerator": 370209,
+       "denominator": 658008,
+       "probability": 0.5626208191997666,
+       "percent": 56.262082
+      },
+      "hana": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "pair": {
+       "numerator": 471093,
+       "denominator": 658008,
+       "probability": 0.7159381040959988,
+       "percent": 71.59381
+      },
+      "t0001_s1_98506199": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 106682,
+       "denominator": 658008,
+       "probability": 0.1621287279182016,
+       "percent": 16.212873
+      },
+      "t0007_s1_73580471": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0008_s1_60465049": {
+       "numerator": 106682,
+       "denominator": 658008,
+       "probability": 0.1621287279182016,
+       "percent": 16.212873
+      },
+      "t0009_s1_50954680": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0010_s1_42302563": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0011_s1_37675907": {
+       "numerator": 78595,
+       "denominator": 658008,
+       "probability": 0.11944383654909971,
+       "percent": 11.944384
+      },
+      "t0012_s1_33158448": {
+       "numerator": 491732,
+       "denominator": 658008,
+       "probability": 0.7473039841460895,
+       "percent": 74.730398
+      },
+      "t0013_s1_22850702": {
+       "numerator": 167259,
+       "denominator": 658008,
+       "probability": 0.25418991866360285,
+       "percent": 25.418992
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      }
+     }
+    },
+    "normal_required": {
+     "route_counts": {
+      "crystal": 36,
+      "full": 10,
+      "hana": 32,
+      "pair": 29,
+      "t0001_s1_98506199": 3,
+      "t0002_s1_93125329": 0,
+      "t0003_s1_87188910": 2,
+      "t0004_s1_84815190": 32,
+      "t0005_s1_79606837": 0,
+      "t0006_s1_78693036": 7,
+      "t0007_s1_73580471": 3,
+      "t0008_s1_60465049": 7,
+      "t0009_s1_50954680": 36,
+      "t0010_s1_42302563": 3,
+      "t0011_s1_37675907": 2,
+      "t0012_s1_33158448": 3,
+      "t0013_s1_22850702": 4,
+      "t0014_s1_5914858": 0,
+      "t0015_s1_5559570": 3
+     },
+     "program": {
+      "crystal": {
+       "numerator": 431394,
+       "denominator": 658008,
+       "probability": 0.6556060108691688,
+       "percent": 65.560601
+      },
+      "full": {
+       "numerator": 308763,
+       "denominator": 658008,
+       "probability": 0.4692389758179232,
+       "percent": 46.923898
+      },
+      "hana": {
+       "numerator": 424713,
+       "denominator": 658008,
+       "probability": 0.6454526388736915,
+       "percent": 64.545264
+      },
+      "pair": {
+       "numerator": 424521,
+       "denominator": 658008,
+       "probability": 0.6451608491082176,
+       "percent": 64.516085
+      },
+      "t0001_s1_98506199": {
+       "numerator": 271407,
+       "denominator": 658008,
+       "probability": 0.41246762957289274,
+       "percent": 41.246763
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 424713,
+       "denominator": 658008,
+       "probability": 0.6454526388736915,
+       "percent": 64.545264
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 478918,
+       "denominator": 658008,
+       "probability": 0.7278300567774252,
+       "percent": 72.783006
+      },
+      "t0007_s1_73580471": {
+       "numerator": 271407,
+       "denominator": 658008,
+       "probability": 0.41246762957289274,
+       "percent": 41.246763
+      },
+      "t0008_s1_60465049": {
+       "numerator": 478918,
+       "denominator": 658008,
+       "probability": 0.7278300567774252,
+       "percent": 72.783006
+      },
+      "t0009_s1_50954680": {
+       "numerator": 431394,
+       "denominator": 658008,
+       "probability": 0.6556060108691688,
+       "percent": 65.560601
+      },
+      "t0010_s1_42302563": {
+       "numerator": 271407,
+       "denominator": 658008,
+       "probability": 0.41246762957289274,
+       "percent": 41.246763
+      },
+      "t0011_s1_37675907": {
+       "numerator": 79162,
+       "denominator": 658008,
+       "probability": 0.12030552820026504,
+       "percent": 12.030553
+      },
+      "t0012_s1_33158448": {
+       "numerator": 271407,
+       "denominator": 658008,
+       "probability": 0.41246762957289274,
+       "percent": 41.246763
+      },
+      "t0013_s1_22850702": {
+       "numerator": 173806,
+       "denominator": 658008,
+       "probability": 0.2641396457185931,
+       "percent": 26.413965
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 271407,
+       "denominator": 658008,
+       "probability": 0.41246762957289274,
+       "percent": 41.246763
+      }
+     },
+     "original": {
+      "crystal": {
+       "numerator": 377971,
+       "denominator": 658008,
+       "probability": 0.5744170283643968,
+       "percent": 57.441703
+      },
+      "full": {
+       "numerator": 220739,
+       "denominator": 658008,
+       "probability": 0.3354655262549999,
+       "percent": 33.546553
+      },
+      "hana": {
+       "numerator": 369894,
+       "denominator": 658008,
+       "probability": 0.5621421016157858,
+       "percent": 56.21421
+      },
+      "pair": {
+       "numerator": 366511,
+       "denominator": 658008,
+       "probability": 0.5570008267376688,
+       "percent": 55.700083
+      },
+      "t0001_s1_98506199": {
+       "numerator": 256496,
+       "denominator": 658008,
+       "probability": 0.38980681085944247,
+       "percent": 38.980681
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 369894,
+       "denominator": 658008,
+       "probability": 0.5621421016157858,
+       "percent": 56.21421
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 347500,
+       "denominator": 658008,
+       "probability": 0.5281090807406597,
+       "percent": 52.810908
+      },
+      "t0007_s1_73580471": {
+       "numerator": 256496,
+       "denominator": 658008,
+       "probability": 0.38980681085944247,
+       "percent": 38.980681
+      },
+      "t0008_s1_60465049": {
+       "numerator": 347500,
+       "denominator": 658008,
+       "probability": 0.5281090807406597,
+       "percent": 52.810908
+      },
+      "t0009_s1_50954680": {
+       "numerator": 377971,
+       "denominator": 658008,
+       "probability": 0.5744170283643968,
+       "percent": 57.441703
+      },
+      "t0010_s1_42302563": {
+       "numerator": 256496,
+       "denominator": 658008,
+       "probability": 0.38980681085944247,
+       "percent": 38.980681
+      },
+      "t0011_s1_37675907": {
+       "numerator": 78595,
+       "denominator": 658008,
+       "probability": 0.11944383654909971,
+       "percent": 11.944384
+      },
+      "t0012_s1_33158448": {
+       "numerator": 256496,
+       "denominator": 658008,
+       "probability": 0.38980681085944247,
+       "percent": 38.980681
+      },
+      "t0013_s1_22850702": {
+       "numerator": 167259,
+       "denominator": 658008,
+       "probability": 0.25418991866360285,
+       "percent": 25.418992
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 256496,
+       "denominator": 658008,
+       "probability": 0.38980681085944247,
+       "percent": 38.980681
+      }
+     }
+    },
+    "normal_required_no_nd": {
+     "route_counts": {
+      "crystal": 35,
+      "full": 9,
+      "hana": 31,
+      "pair": 28,
+      "t0001_s1_98506199": 3,
+      "t0002_s1_93125329": 0,
+      "t0003_s1_87188910": 2,
+      "t0004_s1_84815190": 31,
+      "t0005_s1_79606837": 0,
+      "t0006_s1_78693036": 7,
+      "t0007_s1_73580471": 3,
+      "t0008_s1_60465049": 7,
+      "t0009_s1_50954680": 35,
+      "t0010_s1_42302563": 3,
+      "t0011_s1_37675907": 2,
+      "t0012_s1_33158448": 3,
+      "t0013_s1_22850702": 4,
+      "t0014_s1_5914858": 0,
+      "t0015_s1_5559570": 3
+     },
+     "program": {
+      "crystal": {
+       "numerator": 431394,
+       "denominator": 658008,
+       "probability": 0.6556060108691688,
+       "percent": 65.560601
+      },
+      "full": {
+       "numerator": 308754,
+       "denominator": 658008,
+       "probability": 0.4692252981726666,
+       "percent": 46.92253
+      },
+      "hana": {
+       "numerator": 424713,
+       "denominator": 658008,
+       "probability": 0.6454526388736915,
+       "percent": 64.545264
+      },
+      "pair": {
+       "numerator": 424512,
+       "denominator": 658008,
+       "probability": 0.645147171462961,
+       "percent": 64.514717
+      },
+      "t0001_s1_98506199": {
+       "numerator": 271407,
+       "denominator": 658008,
+       "probability": 0.41246762957289274,
+       "percent": 41.246763
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 424713,
+       "denominator": 658008,
+       "probability": 0.6454526388736915,
+       "percent": 64.545264
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 478918,
+       "denominator": 658008,
+       "probability": 0.7278300567774252,
+       "percent": 72.783006
+      },
+      "t0007_s1_73580471": {
+       "numerator": 271407,
+       "denominator": 658008,
+       "probability": 0.41246762957289274,
+       "percent": 41.246763
+      },
+      "t0008_s1_60465049": {
+       "numerator": 478918,
+       "denominator": 658008,
+       "probability": 0.7278300567774252,
+       "percent": 72.783006
+      },
+      "t0009_s1_50954680": {
+       "numerator": 431394,
+       "denominator": 658008,
+       "probability": 0.6556060108691688,
+       "percent": 65.560601
+      },
+      "t0010_s1_42302563": {
+       "numerator": 271407,
+       "denominator": 658008,
+       "probability": 0.41246762957289274,
+       "percent": 41.246763
+      },
+      "t0011_s1_37675907": {
+       "numerator": 79162,
+       "denominator": 658008,
+       "probability": 0.12030552820026504,
+       "percent": 12.030553
+      },
+      "t0012_s1_33158448": {
+       "numerator": 271407,
+       "denominator": 658008,
+       "probability": 0.41246762957289274,
+       "percent": 41.246763
+      },
+      "t0013_s1_22850702": {
+       "numerator": 173806,
+       "denominator": 658008,
+       "probability": 0.2641396457185931,
+       "percent": 26.413965
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 271407,
+       "denominator": 658008,
+       "probability": 0.41246762957289274,
+       "percent": 41.246763
+      }
+     },
+     "original": {
+      "crystal": {
+       "numerator": 377971,
+       "denominator": 658008,
+       "probability": 0.5744170283643968,
+       "percent": 57.441703
+      },
+      "full": {
+       "numerator": 220436,
+       "denominator": 658008,
+       "probability": 0.33500504553136135,
+       "percent": 33.500505
+      },
+      "hana": {
+       "numerator": 369894,
+       "denominator": 658008,
+       "probability": 0.5621421016157858,
+       "percent": 56.21421
+      },
+      "pair": {
+       "numerator": 366226,
+       "denominator": 658008,
+       "probability": 0.5565677013045434,
+       "percent": 55.65677
+      },
+      "t0001_s1_98506199": {
+       "numerator": 256496,
+       "denominator": 658008,
+       "probability": 0.38980681085944247,
+       "percent": 38.980681
+      },
+      "t0002_s1_93125329": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0003_s1_87188910": {
+       "numerator": 113766,
+       "denominator": 658008,
+       "probability": 0.17289455447350185,
+       "percent": 17.289455
+      },
+      "t0004_s1_84815190": {
+       "numerator": 369894,
+       "denominator": 658008,
+       "probability": 0.5621421016157858,
+       "percent": 56.21421
+      },
+      "t0005_s1_79606837": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0006_s1_78693036": {
+       "numerator": 347500,
+       "denominator": 658008,
+       "probability": 0.5281090807406597,
+       "percent": 52.810908
+      },
+      "t0007_s1_73580471": {
+       "numerator": 256496,
+       "denominator": 658008,
+       "probability": 0.38980681085944247,
+       "percent": 38.980681
+      },
+      "t0008_s1_60465049": {
+       "numerator": 347500,
+       "denominator": 658008,
+       "probability": 0.5281090807406597,
+       "percent": 52.810908
+      },
+      "t0009_s1_50954680": {
+       "numerator": 377971,
+       "denominator": 658008,
+       "probability": 0.5744170283643968,
+       "percent": 57.441703
+      },
+      "t0010_s1_42302563": {
+       "numerator": 256496,
+       "denominator": 658008,
+       "probability": 0.38980681085944247,
+       "percent": 38.980681
+      },
+      "t0011_s1_37675907": {
+       "numerator": 78595,
+       "denominator": 658008,
+       "probability": 0.11944383654909971,
+       "percent": 11.944384
+      },
+      "t0012_s1_33158448": {
+       "numerator": 256496,
+       "denominator": 658008,
+       "probability": 0.38980681085944247,
+       "percent": 38.980681
+      },
+      "t0013_s1_22850702": {
+       "numerator": 167259,
+       "denominator": 658008,
+       "probability": 0.25418991866360285,
+       "percent": 25.418992
+      },
+      "t0014_s1_5914858": {
+       "numerator": 0,
+       "denominator": 658008,
+       "percent": 0.0
+      },
+      "t0015_s1_5559570": {
+       "numerator": 256496,
+       "denominator": 658008,
+       "probability": 0.38980681085944247,
+       "percent": 38.980681
+      }
+     }
+    }
+   }
+  },
+  "normal_used_audit": {
+   "matrix_goal": {
+    "field": [
+     84815190,
+     50954680
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "hand": [
+     56651978
+    ],
+    "normal_used": true
+   },
+   "row_goal_has_normal_used": false,
+   "rows_verified": 26,
+   "rows_normal_used_true": 16,
+   "rows_normal_used_false": 10,
+   "rows_by_config": {
+    "config_rows": {
+     "verified": 10,
+     "normal_true": 6
+    },
+    "natural_rows": {
+     "verified": 16,
+     "normal_true": 10
+    }
+   },
+   "unique_full_constraints": {
+    "total_including_nd": 16,
+    "normal_used_sets": {
+     "[False]": 6,
+     "[True]": 10
+    },
+    "baseline_rb_full_routes": 15,
+    "baseline_rb_full_normal_true": 9
+   },
+   "coverage_board_only_include_nd": {
+    "program": {
+     "numerator": 541832,
+     "denominator": 658008,
+     "probability": 0.823442876074455,
+     "percent": 82.344288
+    },
+    "original": {
+     "numerator": 370209,
+     "denominator": 658008,
+     "probability": 0.5626208191997666,
+     "percent": 56.262082
+    }
+   },
+   "coverage_normal_required_include_nd": {
+    "program": {
+     "numerator": 308763,
+     "denominator": 658008,
+     "probability": 0.4692389758179232,
+     "percent": 46.923898
+    },
+    "original": {
+     "numerator": 220739,
+     "denominator": 658008,
+     "probability": 0.3354655262549999,
+     "percent": 33.546553
+    }
+   },
+   "coverage_normal_required_no_nd": {
+    "program": {
+     "numerator": 308754,
+     "denominator": 658008,
+     "probability": 0.4692252981726666,
+     "percent": 46.92253
+    },
+    "original": {
+     "numerator": 220436,
+     "denominator": 658008,
+     "probability": 0.33500504553136135,
+     "percent": 33.500505
+    }
+   },
+   "normal_required_route_counts": {
+    "include_nd": 10,
+    "no_nd": 9
+   }
+  },
+  "goalcheck_summary_incompatibility": {
+   "verified_rows": 325,
+   "rows_where_goal_missing_on_final_summary_nonempty": 325,
+   "sample_recorded_goal_missing": [],
+   "sample_recomputed_goal_missing": [
+    [
+     "field",
+     50954680
+    ],
+    [
+     "field",
+     84815190
+    ],
+    [
+     "faceup_szone",
+     24092792
+    ],
+    [
+     "faceup_szone",
+     64491754
+    ],
+    [
+     "hand",
+     56651978
+    ]
+   ],
+   "reason": "final_summary/achieved_board are already snapshot_summary outputs; goalcheck.snapshot_summary expects raw zones and returns empty state on them."
+  },
+  "extra_min_audit": {
+   "program_extra_count": 15,
+   "original_extra_count": 14,
+   "extra_diff_program_only": [
+    5559570
+   ],
+   "extra_diff_original_only": [],
+   "program_routes_missing_extra": 0,
+   "original_affected_baseline_goals": {
+    "t0015_s1_5559570": {
+     "total_routes": 15,
+     "unsatisfied_original": 15,
+     "extra_sets": [
+      "[(5559570, 1)]"
+     ]
+    },
+    "t0006_s1_78693036": {
+     "total_routes": 7,
+     "unsatisfied_original": 5,
+     "extra_sets": [
+      "[(5559570, 1), (78693036, 1)]"
+     ]
+    },
+    "t0008_s1_60465049": {
+     "total_routes": 7,
+     "unsatisfied_original": 5,
+     "extra_sets": [
+      "[(5559570, 1), (60465049, 1)]"
+     ]
+    }
+   },
+   "original_affected_coverage_before_after": {
+    "t0006_s1_78693036": {
+     "before_percent": 52.810908,
+     "after_percent": 16.212873,
+     "overstatement_pp": 36.598035
+    },
+    "t0008_s1_60465049": {
+     "before_percent": 52.810908,
+     "after_percent": 16.212873,
+     "overstatement_pp": 36.598035
+    },
+    "t0015_s1_5559570": {
+     "before_percent": 74.730398,
+     "after_percent": 0.0,
+     "overstatement_pp": 74.730398
+    }
+   },
+   "original_affected_universal_goals": {
+    "t0006_s1_78693036": {
+     "numerator": 106682,
+     "denominator": 658008,
+     "probability": 0.1621287279182016,
+     "percent": 16.212873
+    },
+    "t0008_s1_60465049": {
+     "numerator": 106682,
+     "denominator": 658008,
+     "probability": 0.1621287279182016,
+     "percent": 16.212873
+    },
+    "t0015_s1_5559570": {
+     "numerator": 0,
+     "denominator": 658008,
+     "percent": 0.0
+    }
+   },
+   "full_pair_hana_crystal_extra_min_sets": {
+    "full": [
+     "[(42302563, 1), (50954680, 1), (84815190, 1)]"
+    ],
+    "pair": [
+     "[(33158448, 1), (50954680, 1), (84815190, 1)]",
+     "[(42302563, 1), (50954680, 1), (84815190, 1)]"
+    ],
+    "hana": [
+     "[(84815190, 1)]"
+    ],
+    "crystal": [
+     "[(33158448, 1), (50954680, 1)]"
+    ]
+   },
+   "new_dependency_extra_satisfied_both": true
+  },
+  "probability_check": {
+   "program_full_direct_state_enumeration": 541823,
+   "program_full_probability_coverage": 541823,
+   "match": true
+  }
+ },
+ "scenarios_audit": {
+  "known_answer_tests": {
+   "1_starter_A_plus_4_dead__route_A1": {
+    "hand": {
+     "1": 1,
+     "9": 4
+    },
+    "modes": {
+     "1": {
+      "active": 1,
+      "random": 0.8,
+      "random_fraction": "4/5",
+      "adversarial": 0
+     },
+     "2": {
+      "active": 1,
+      "random": 0.6,
+      "random_fraction": "6/10",
+      "adversarial": 0
+     }
+    }
+   },
+   "2_copies_A_plus_3_dead__route_A1": {
+    "hand": {
+     "1": 2,
+     "9": 3
+    },
+    "modes": {
+     "1": {
+      "active": 1,
+      "random": 1.0,
+      "random_fraction": "5/5",
+      "adversarial": 1
+     },
+     "2": {
+      "active": 1,
+      "random": 0.9,
+      "random_fraction": "9/10",
+      "adversarial": 0
+     }
+    }
+   },
+   "2_distinct_required_AB_plus_3_dead": {
+    "hand": {
+     "1": 1,
+     "2": 1,
+     "9": 3
+    },
+    "modes": {
+     "1": {
+      "active": 1,
+      "random": 0.6,
+      "random_fraction": "3/5",
+      "adversarial": 0
+     },
+     "2": {
+      "active": 1,
+      "random": 0.3,
+      "random_fraction": "3/10",
+      "adversarial": 0
+     }
+    }
+   },
+   "2_copies_A_plus_3_dead__route_A2": {
+    "hand": {
+     "1": 2,
+     "9": 3
+    },
+    "modes": {
+     "1": {
+      "active": 1,
+      "random": 0.6,
+      "random_fraction": "3/5",
+      "adversarial": 0
+     },
+     "2": {
+      "active": 1,
+      "random": 0.3,
+      "random_fraction": "3/10",
+      "adversarial": 0
+     }
+    }
+   },
+   "expected_task_checks": {
+    "1A4D_route_A1": {
+     "active1": 1.0,
+     "random1": 0.8,
+     "adversarial1": 0.0,
+     "random2": 0.6,
+     "adversarial2": 0.0
+    },
+    "2A3D_route_A1": {
+     "active1": 1.0,
+     "random1": 1.0,
+     "adversarial1_exact": 1.0,
+     "note": "adversarial1 is 1.0, not 0.0: removing one copy leaves another copy satisfying A:1; adversarial2=0 (remove both copies).",
+     "random2": 0.9,
+     "adversarial2": 0.0
+    },
+    "clarification_2_distinct_required_AB": {
+     "random1": 0.6,
+     "adversarial1": 0.0,
+     "random2": 0.3,
+     "adversarial2": 0.0
+    },
+    "clarification_route_requires_A2": {
+     "random1": 0.6,
+     "adversarial1": 0.0,
+     "random2": 0.3,
+     "adversarial2": 0.0
+    }
+   }
+  },
+  "code_finding": {
+   "file": "experiments/circular_v2/r9/scenarios.py",
+   "lines": "52-57 (any over _subhands), 77-86 (s1/s2 fields), 8 (DENOM)",
+   "finding": "s1/s2 compute any(exists feasible subhand) and add full state weight once; _subhands deduplicates count vectors and ignores discard multiplicity. This is best-case active choice, not random or adversarial discard. DENOM is fixed C(40,5)."
+  },
+  "decks": {
+   "program": {
+    "recomputed": {
+     "hand_states": 12662,
+     "s0": {
+      "numerator": 541823,
+      "denominator": 658008,
+      "percent": 82.34292
+     },
+     "active": {
+      "1": {
+       "numerator": 541823,
+       "denominator": 658008,
+       "percent": 82.34292
+      },
+      "2": {
+       "numerator": 485567,
+       "denominator": 658008,
+       "percent": 73.79348
+      }
+     },
+     "random": {
+      "1": {
+       "numerator": 2369871,
+       "denominator": 3290040,
+       "percent": 72.031677
+      },
+      "2": {
+       "numerator": 3406824,
+       "denominator": 6580080,
+       "percent": 51.774811
+      }
+     },
+     "adversarial": {
+      "1": {
+       "numerator": 254728,
+       "denominator": 658008,
+       "percent": 38.711991
+      },
+      "2": {
+       "numerator": 33405,
+       "denominator": 658008,
+       "percent": 5.076686
+      }
+     },
+     "s3_by_card": {
+      "13597785": {
+       "hands_containing": {
+        "numerator": 222111,
+        "denominator": 658008,
+        "percent": 33.755061
+       },
+       "covered_after_strip": {
+        "numerator": 145683,
+        "denominator": 658008,
+        "percent": 22.140004
+       },
+       "conditional": 0.65590178
+      },
+      "25661743": {
+       "hands_containing": {
+        "numerator": 0,
+        "denominator": 658008,
+        "percent": 0.0
+       },
+       "covered_after_strip": {
+        "numerator": 0,
+        "denominator": 658008,
+        "percent": 0.0
+       },
+       "conditional": 0.0
+      },
+      "56651978": {
+       "hands_containing": {
+        "numerator": 222111,
+        "denominator": 658008,
+        "percent": 33.755061
+       },
+       "covered_after_strip": {
+        "numerator": 155298,
+        "denominator": 658008,
+        "percent": 23.601233
+       },
+       "conditional": 0.69919095
+      },
+      "59581480": {
+       "hands_containing": {
+        "numerator": 222111,
+        "denominator": 658008,
+        "percent": 33.755061
+       },
+       "covered_after_strip": {
+        "numerator": 145887,
+        "denominator": 658008,
+        "percent": 22.171007
+       },
+       "conditional": 0.65682024
+      },
+      "64491754": {
+       "hands_containing": {
+        "numerator": 222111,
+        "denominator": 658008,
+        "percent": 33.755061
+       },
+       "covered_after_strip": {
+        "numerator": 146864,
+        "denominator": 658008,
+        "percent": 22.319485
+       },
+       "conditional": 0.66121894
+      },
+      "70488851": {
+       "hands_containing": {
+        "numerator": 0,
+        "denominator": 658008,
+        "percent": 0.0
+       },
+       "covered_after_strip": {
+        "numerator": 0,
+        "denominator": 658008,
+        "percent": 0.0
+       },
+       "conditional": 0.0
+      },
+      "97556336": {
+       "hands_containing": {
+        "numerator": 156066,
+        "denominator": 658008,
+        "percent": 23.717949
+       },
+       "covered_after_strip": {
+        "numerator": 115067,
+        "denominator": 658008,
+        "percent": 17.487173
+       },
+       "conditional": 0.73729704
+      }
+     }
+    },
+    "recorded_checks": {
+     "stored_s0_percent": 82.34292,
+     "recomputed_s0_percent": 82.34292,
+     "stored_s1_percent": 82.34292,
+     "recomputed_active1_percent": 82.34292,
+     "stored_s2_percent": 73.79348,
+     "recomputed_active2_percent": 73.79348,
+     "s0_matches": true,
+     "s1_matches_active": true,
+     "s2_matches_active": true,
+     "s3_matches": true
+    },
+    "retraction": {
+     "s1_random_reported_percent": 82.34292,
+     "s1_true_random_percent": 72.031677,
+     "s1_random_overstatement_pp": 10.311243,
+     "s2_random_reported_percent": 73.79348,
+     "s2_true_random_percent": 51.774811,
+     "s2_random_overstatement_pp": 22.018669,
+     "s1_adversarial_percent": 38.711991,
+     "s2_adversarial_percent": 5.076686
+    }
+   },
+   "original": {
+    "recomputed": {
+     "hand_states": 24882,
+     "s0": {
+      "numerator": 370014,
+      "denominator": 658008,
+      "percent": 56.232447
+     },
+     "active": {
+      "1": {
+       "numerator": 370014,
+       "denominator": 658008,
+       "percent": 56.232447
+      },
+      "2": {
+       "numerator": 354604,
+       "denominator": 658008,
+       "percent": 53.89053
+      }
+     },
+     "random": {
+      "1": {
+       "numerator": 1595804,
+       "denominator": 3290040,
+       "percent": 48.504091
+      },
+      "2": {
+       "numerator": 2465395,
+       "denominator": 6580080,
+       "percent": 37.467554
+      }
+     },
+     "adversarial": {
+      "1": {
+       "numerator": 147348,
+       "denominator": 658008,
+       "percent": 22.393041
+      },
+      "2": {
+       "numerator": 20905,
+       "denominator": 658008,
+       "percent": 3.177013
+      }
+     },
+     "s3_by_card": {
+      "13597785": {
+       "hands_containing": {
+        "numerator": 222111,
+        "denominator": 658008,
+        "percent": 33.755061
+       },
+       "covered_after_strip": {
+        "numerator": 97695,
+        "denominator": 658008,
+        "percent": 14.847084
+       },
+       "conditional": 0.43984764
+      },
+      "25661743": {
+       "hands_containing": {
+        "numerator": 222111,
+        "denominator": 658008,
+        "percent": 33.755061
+       },
+       "covered_after_strip": {
+        "numerator": 118715,
+        "denominator": 658008,
+        "percent": 18.041574
+       },
+       "conditional": 0.53448501
+      },
+      "56651978": {
+       "hands_containing": {
+        "numerator": 222111,
+        "denominator": 658008,
+        "percent": 33.755061
+       },
+       "covered_after_strip": {
+        "numerator": 115310,
+        "denominator": 658008,
+        "percent": 17.524103
+       },
+       "conditional": 0.51915484
+      },
+      "59581480": {
+       "hands_containing": {
+        "numerator": 222111,
+        "denominator": 658008,
+        "percent": 33.755061
+       },
+       "covered_after_strip": {
+        "numerator": 97905,
+        "denominator": 658008,
+        "percent": 14.878998
+       },
+       "conditional": 0.44079312
+      },
+      "64491754": {
+       "hands_containing": {
+        "numerator": 156066,
+        "denominator": 658008,
+        "percent": 23.717949
+       },
+       "covered_after_strip": {
+        "numerator": 72261,
+        "denominator": 658008,
+        "percent": 10.981781
+       },
+       "conditional": 0.46301565
+      },
+      "70488851": {
+       "hands_containing": {
+        "numerator": 156066,
+        "denominator": 658008,
+        "percent": 23.717949
+       },
+       "covered_after_strip": {
+        "numerator": 81954,
+        "denominator": 658008,
+        "percent": 12.454864
+       },
+       "conditional": 0.52512399
+      },
+      "97556336": {
+       "hands_containing": {
+        "numerator": 156066,
+        "denominator": 658008,
+        "percent": 23.717949
+       },
+       "covered_after_strip": {
+        "numerator": 81954,
+        "denominator": 658008,
+        "percent": 12.454864
+       },
+       "conditional": 0.52512399
+      }
+     }
+    },
+    "recorded_checks": {
+     "stored_s0_percent": 56.232447,
+     "recomputed_s0_percent": 56.232447,
+     "stored_s1_percent": 56.232447,
+     "recomputed_active1_percent": 56.232447,
+     "stored_s2_percent": 53.89053,
+     "recomputed_active2_percent": 53.89053,
+     "s0_matches": true,
+     "s1_matches_active": true,
+     "s2_matches_active": true,
+     "s3_matches": true
+    },
+    "retraction": {
+     "s1_random_reported_percent": 56.232447,
+     "s1_true_random_percent": 48.504091,
+     "s1_random_overstatement_pp": 7.728356,
+     "s2_random_reported_percent": 53.89053,
+     "s2_true_random_percent": 37.467554,
+     "s2_random_overstatement_pp": 16.422976,
+     "s1_adversarial_percent": 22.393041,
+     "s2_adversarial_percent": 3.177013
+    }
+   }
+  },
+  "retractions": [
+   "ROUND9_REPORT.md §六 and scenarios.json descriptions call s1/s2 'random discard'; code implements best-case active choice. Retract program 82.343%/73.793% and original 56.232%/53.891% as random-discard numbers. Replace with exact random: program 72.031677%/51.774811%; original 48.504091%/37.467554%. Adversarial: program 38.711991%/5.076686%; original 22.393041%/3.177013%.",
+   "s0 and s3 named-starter conditional values reproduce exactly and remain valid."
+  ]
+ },
+ "counterfactual_audit": {
+  "search_target_shortage_prob": {
+   "code_location": "experiments/circular_v2/r9/counterfactual.py:101-111",
+   "bug": "condition h.get(card,0) > dc-need and (bits >> idx)&1 is algebraically impossible because route_feasible requires deck.get(card,0) - hand.get(card,0) >= need.",
+   "synthetic_demo": {
+    "deck": {
+     "1": 3,
+     "9": 37
+    },
+    "route": {
+     "hand_min": {},
+     "deck_min": {
+      "1": 2
+     },
+     "generic": []
+    },
+    "reported_search_target_shortage_prob": 0.0,
+    "duplicate_draw_prob": 0.03643725,
+    "expected_shortage_percent_otherwise_feasible": 3.643725,
+    "explanation": "For h_A>=2 remaining deck has <2 copies, so route is infeasible (bits=0); code requires bits=1 simultaneously, making result identically zero."
+   },
+   "program_cards": {
+    "12375297": {
+     "reported": 0.0,
+     "naive_hand_exceeds_limit_percent": 3.643725,
+     "otherwise_feasible_shortage_percent": 0.18784,
+     "routes_needing_card": {
+      "1": 14,
+      "2": 1
+     }
+    },
+    "13597785": {
+     "reported": 0.0,
+     "naive_hand_exceeds_limit_percent": 0.101215,
+     "otherwise_feasible_shortage_percent": 0.028723,
+     "routes_needing_card": {
+      "1": 5
+     }
+    },
+    "24092792": {
+     "reported": 0.0,
+     "naive_hand_exceeds_limit_percent": 0.101215,
+     "otherwise_feasible_shortage_percent": 0.037841,
+     "routes_needing_card": {
+      "1": 15
+     }
+    },
+    "56651978": {
+     "reported": 0.0,
+     "naive_hand_exceeds_limit_percent": 3.643725,
+     "otherwise_feasible_shortage_percent": 0.175074,
+     "routes_needing_card": {
+      "1": 9,
+      "2": 1
+     }
+    },
+    "59581480": {
+     "reported": 0.0,
+     "naive_hand_exceeds_limit_percent": 0.101215,
+     "otherwise_feasible_shortage_percent": 0.017325,
+     "routes_needing_card": {
+      "1": 2
+     }
+    },
+    "64491754": {
+     "reported": 0.0,
+     "naive_hand_exceeds_limit_percent": 0.101215,
+     "otherwise_feasible_shortage_percent": 0.027355,
+     "routes_needing_card": {
+      "1": 12
+     }
+    },
+    "85976588": {
+     "reported": 0.0,
+     "naive_hand_exceeds_limit_percent": 0.101215,
+     "otherwise_feasible_shortage_percent": 0.052431,
+     "routes_needing_card": {
+      "1": 15
+     }
+    },
+    "97556336": {
+     "reported": 0.0,
+     "naive_hand_exceeds_limit_percent": 0.0,
+     "otherwise_feasible_shortage_percent": 0.0,
+     "routes_needing_card": {}
+    }
+   },
+   "note_routes_index": "routes.index(r) also aliases equal dicts; use enumerate index."
+  },
+  "unreachable_interval_bug": {
+   "code_location": "counterfactual.py:161-165",
+   "finding": "upper=(draw-feasible_with_card)/DENOM equals dead_with_card/DENOM exactly; interval always [x,x].",
+   "stored_intervals": {
+    "12375297": [
+     0.07008881,
+     0.07008881
+    ],
+    "13597785": [
+     0.00047872,
+     0.00047872
+    ],
+    "24092792": [
+     0.07197633,
+     0.07197633
+    ],
+    "56651978": [
+     0.02528997,
+     0.02528997
+    ],
+    "59581480": [
+     0.00062005,
+     0.00062005
+    ],
+    "64491754": [
+     0.00164284,
+     0.00164284
+    ],
+    "85976588": [
+     0.07008881,
+     0.07008881
+    ],
+    "97556336": [
+     0.05769231,
+     0.05769231
+    ]
+   }
+  },
+  "fixed_route_failure_alternative_bug": {
+   "code_location": "counterfactual.py:91-99,155-157",
+   "finding": "when hand_route_count==0, specific is always False, so alt_recovery equals all feasible hands containing card (draw*coverage_with_card_in_hand); not a fixed-route failure.",
+   "cards": {
+    "12375297": {
+     "hand_route_count": 2,
+     "natural_draw_prob": 0.33755061,
+     "coverage_with_card_in_hand": 0.79236058,
+     "reported_fixed_route_failure_but_alternative_prob": 0.16971222,
+     "product_draw_times_coverage": 0.2674618,
+     "replan_recovery_equals_alt": true
+    },
+    "13597785": {
+     "hand_route_count": 7,
+     "natural_draw_prob": 0.33755061,
+     "coverage_with_card_in_hand": 0.99858179,
+     "reported_fixed_route_failure_but_alternative_prob": 0.0,
+     "product_draw_times_coverage": 0.33707189,
+     "replan_recovery_equals_alt": true
+    },
+    "24092792": {
+     "hand_route_count": 0,
+     "natural_draw_prob": 0.33755061,
+     "coverage_with_card_in_hand": 0.78676878,
+     "reported_fixed_route_failure_but_alternative_prob": 0.26557428,
+     "product_draw_times_coverage": 0.26557428,
+     "replan_recovery_equals_alt": true
+    },
+    "56651978": {
+     "hand_route_count": 2,
+     "natural_draw_prob": 0.33755061,
+     "coverage_with_card_in_hand": 0.925078,
+     "reported_fixed_route_failure_but_alternative_prob": 0.01039501,
+     "product_draw_times_coverage": 0.31226064,
+     "replan_recovery_equals_alt": true
+    },
+    "59581480": {
+     "hand_route_count": 6,
+     "natural_draw_prob": 0.33755061,
+     "coverage_with_card_in_hand": 0.99816308,
+     "reported_fixed_route_failure_but_alternative_prob": 0.00121275,
+     "product_draw_times_coverage": 0.33693056,
+     "replan_recovery_equals_alt": true
+    },
+    "64491754": {
+     "hand_route_count": 3,
+     "natural_draw_prob": 0.33755061,
+     "coverage_with_card_in_hand": 0.99513306,
+     "reported_fixed_route_failure_but_alternative_prob": 0.00124011,
+     "product_draw_times_coverage": 0.33590777,
+     "replan_recovery_equals_alt": true
+    },
+    "85976588": {
+     "hand_route_count": 0,
+     "natural_draw_prob": 0.33755061,
+     "coverage_with_card_in_hand": 0.79236058,
+     "reported_fixed_route_failure_but_alternative_prob": 0.26746179,
+     "product_draw_times_coverage": 0.2674618,
+     "replan_recovery_equals_alt": true
+    },
+    "97556336": {
+     "hand_route_count": 0,
+     "natural_draw_prob": 0.23717949,
+     "coverage_with_card_in_hand": 0.75675676,
+     "reported_fixed_route_failure_but_alternative_prob": 0.17948718,
+     "product_draw_times_coverage": 0.17948718,
+     "replan_recovery_equals_alt": true
+    }
+   }
+  },
+  "hardcoded_denominator_40": {
+   "deck_total": 45,
+   "reported_base_coverage_percent": 185.675402,
+   "reported_natural_draw_prob": 0.56396123,
+   "true_natural_draw_prob": 0.30373502,
+   "scenarios_reported_s0_percent": 185.675402,
+   "reason": "counterfactual.py:9 and scenarios.py:8 hardcode C(40,5) while enumerate_hand_states weights use C(deck_total,5)."
+  },
+  "optimizer_coverage_key_cache_bug": {
+   "keys_equal": true,
+   "first_denominator": 658008,
+   "second_cached_denominator": 658008,
+   "second_direct_denominator": 749398,
+   "second_cached_percent": 12.5,
+   "second_direct_percent": 12.195122,
+   "reason": "coverage_key omits cards not in any generic eligibility (sig empty), so total deck size is not keyed."
+  },
+  "stored_card_metric_reproduction": {
+   "12375297": {
+    "natural_draw_matches": true,
+    "dead_with_card_matches": true,
+    "alt_recovery_matches": true
+   },
+   "13597785": {
+    "natural_draw_matches": true,
+    "dead_with_card_matches": true,
+    "alt_recovery_matches": true
+   },
+   "24092792": {
+    "natural_draw_matches": true,
+    "dead_with_card_matches": true,
+    "alt_recovery_matches": true
+   },
+   "56651978": {
+    "natural_draw_matches": true,
+    "dead_with_card_matches": true,
+    "alt_recovery_matches": true
+   },
+   "59581480": {
+    "natural_draw_matches": true,
+    "dead_with_card_matches": true,
+    "alt_recovery_matches": true
+   },
+   "64491754": {
+    "natural_draw_matches": true,
+    "dead_with_card_matches": true,
+    "alt_recovery_matches": true
+   },
+   "85976588": {
+    "natural_draw_matches": true,
+    "dead_with_card_matches": true,
+    "alt_recovery_matches": true
+   },
+   "97556336": {
+    "natural_draw_matches": true,
+    "dead_with_card_matches": true,
+    "alt_recovery_matches": true
+   }
+  },
+  "probability_bruteforce_check": {
+   "cases": 174,
+   "mismatches": 0
+  },
+  "other_notes": [
+   "counterfactual.py:132 unknown flag in constraints.py:132 is `bool(runtime) and not generic and False` (always False); no current verified route has runtime_required, so no numeric impact.",
+   "counterfactual.py:_route_meta independent_start uses set(hmin)=={card} ignoring required copy count; minor."
+  ]
+ },
+ "code_locations": {
+  "goal_grouping": "r9/library.py:29-50 (routes_by_goal[row.goal_name]); dedup key lines 36-39 omits extra_min",
+  "goal_normalization": "r8/goalcheck.py:46-55 drops normal_used; :58-82 goal_missing/goal_holds ignore it; r9/solver.py:79 normalizes goal before solve; stored row goal loses normal_used",
+  "goalcheck_double_summary": "r8/goalcheck.py:9-19 snapshot_summary expects raw zones; r9/solver.py:142 stores snapshot_summary as final_summary",
+  "extra_min_ignored": "r9/probability.py:54-73 route_feasible has no extra_min; r9/probability_union.py:49-75 route_ok has no extra_min; r9/constraints.py:127 stores extra_min",
+  "scenarios_active_choice": "r9/scenarios.py:52-57 any(_subhands) with :25-36 dedup; :77-86 labeled random; :8 hardcoded DENOM",
+  "counterfactual_shortage": "r9/counterfactual.py:101-111 impossible conjunction; :161-165 unreachable_interval tautology; :91-99,:155-157 alt_recovery degeneracy; :9 hardcoded DENOM",
+  "optimizer_cache": "r9/optimizer.py:19-34 coverage_key omits sig-empty cards/total deck size",
+  "constraints_unknown_dead": "r9/constraints.py:132 `bool(runtime) and not generic and False`"
+ },
+ "headline": {
+  "baseline_program_four_goals": {
+   "full": {
+    "numerator": 541823,
+    "denominator": 658008,
+    "percent": 82.34292,
+    "stored_percent": 82.34292
+   },
+   "pair": {
+    "numerator": 472011,
+    "denominator": 658008,
+    "percent": 71.733322,
+    "stored_percent": 71.733322
+   },
+   "hana": {
+    "numerator": 216519,
+    "denominator": 658008,
+    "percent": 32.905223,
+    "stored_percent": 32.905223
+   },
+   "crystal": {
+    "numerator": 137376,
+    "denominator": 658008,
+    "percent": 20.877558,
+    "stored_percent": 20.877558
+   }
+  },
+  "baseline_original_four_goals": {
+   "full": {
+    "numerator": 370014,
+    "denominator": 658008,
+    "percent": 56.232447,
+    "stored_percent": 56.232447
+   },
+   "pair": {
+    "numerator": 432040,
+    "denominator": 658008,
+    "percent": 65.658776,
+    "stored_percent": 65.658776
+   },
+   "hana": {
+    "numerator": 214702,
+    "denominator": 658008,
+    "percent": 32.629087,
+    "stored_percent": 32.629087
+   },
+   "crystal": {
+    "numerator": 126666,
+    "denominator": 658008,
+    "percent": 19.249918,
+    "stored_percent": 19.249918
+   }
+  },
+  "universal_board_program": {
+   "full": {
+    "numerator": 541832,
+    "denominator": 658008,
+    "probability": 0.823442876074455,
+    "percent": 82.344288
+   },
+   "pair": {
+    "numerator": 543818,
+    "denominator": 658008,
+    "probability": 0.8264610764610765,
+    "percent": 82.646108
+   },
+   "hana": {
+    "numerator": 544451,
+    "denominator": 658008,
+    "probability": 0.8274230708441235,
+    "percent": 82.742307
+   },
+   "crystal": {
+    "numerator": 544451,
+    "denominator": 658008,
+    "probability": 0.8274230708441235,
+    "percent": 82.742307
+   }
+  },
+  "universal_board_original": {
+   "full": {
+    "numerator": 370209,
+    "denominator": 658008,
+    "probability": 0.5626208191997666,
+    "percent": 56.262082
+   },
+   "pair": {
+    "numerator": 471093,
+    "denominator": 658008,
+    "probability": 0.7159381040959988,
+    "percent": 71.59381
+   },
+   "hana": {
+    "numerator": 491732,
+    "denominator": 658008,
+    "probability": 0.7473039841460895,
+    "percent": 74.730398
+   },
+   "crystal": {
+    "numerator": 491732,
+    "denominator": 658008,
+    "probability": 0.7473039841460895,
+    "percent": 74.730398
+   }
+  },
+  "full_normal_used_program": {
+   "numerator": 308763,
+   "denominator": 658008,
+   "probability": 0.4692389758179232,
+   "percent": 46.923898
+  },
+  "full_normal_used_original": {
+   "numerator": 220739,
+   "denominator": 658008,
+   "probability": 0.3354655262549999,
+   "percent": 33.546553
+  },
+  "program_scenarios": {
+   "recorded_s1_s2": [
+    82.34292,
+    73.79348
+   ],
+   "true_random_s1_s2": [
+    72.031677,
+    51.774811
+   ],
+   "adversarial_s1_s2": [
+    38.711991,
+    5.076686
+   ]
+  },
+  "original_scenarios": {
+   "recorded_s1_s2": [
+    56.232447,
+    53.89053
+   ],
+   "true_random_s1_s2": [
+    48.504091,
+    37.467554
+   ],
+   "adversarial_s1_s2": [
+    22.393041,
+    3.177013
+   ]
+  },
+  "extra_min_original_affected": {
+   "t0006_s1_78693036": {
+    "before_percent": 52.810908,
+    "after_percent": 16.212873,
+    "overstatement_pp": 36.598035
+   },
+   "t0008_s1_60465049": {
+    "before_percent": 52.810908,
+    "after_percent": 16.212873,
+    "overstatement_pp": 36.598035
+   },
+   "t0015_s1_5559570": {
+    "before_percent": 74.730398,
+    "after_percent": 0.0,
+    "overstatement_pp": 74.730398
+   }
+  }
+ }
+}

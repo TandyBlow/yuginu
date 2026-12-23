@@ -1,0 +1,1509 @@
+{
+ "schema": "r10_deadcard_v1",
+ "decks": {
+  "original": {
+   "hand_states": 24882,
+   "elapsed_sec": 2.033,
+   "cards": {
+    "24092792": {
+     "code": 24092792,
+     "name": "耀圣之诗～狂奏之狂想曲～",
+     "label": "红阵",
+     "hands_with_card_prob": 0.125,
+     "base_cov_given_card": 0.0,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "D": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "E": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.0,
+      "base_cov_given_2plus": 0.0,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.0
+     },
+     "example_hand": {
+      "24092792": 1,
+      "56651978": 1,
+      "59581480": 1,
+      "70088809": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.0,
+     "remove_all_copies_loss_prob_all": 0.0,
+     "generic_cost_placeholder_value": 0.0
+    },
+    "64491754": {
+     "code": 64491754,
+     "name": "耀圣之诗～回乡之平行体～",
+     "label": "绿阵",
+     "hands_with_card_prob": 0.23717949,
+     "base_cov_given_card": 0.80923455,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.19193384,
+       "loss_cond_card": 0.80923455,
+       "loss_cond_base_card": 1.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.19193384,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.19109494,
+       "loss_prob_all_hands": 0.0008389,
+       "loss_cond_card": 0.00353697,
+       "loss_cond_base_card": 0.00437075
+      },
+      "D": {
+       "success_prob_all_hands": 0.11863382,
+       "loss_prob_all_hands": 0.07330002,
+       "loss_cond_card": 0.30904874,
+       "loss_cond_base_card": 0.38190254
+      },
+      "E": {
+       "success_prob_all_hands": 0.13967915,
+       "loss_prob_all_hands": 0.05225468,
+       "loss_cond_card": 0.22031705,
+       "loss_cond_base_card": 0.27225363
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.01282051,
+      "base_cov_given_2plus": 0.82313893,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.82313893
+     },
+     "example_hand": {
+      "56651978": 1,
+      "59581480": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.35354273,
+     "remove_all_copies_loss_prob_all": 0.08385308,
+     "generic_cost_placeholder_value": 0.08873169
+    },
+    "85976588": {
+     "code": 85976588,
+     "name": "耀圣之月诗 福尔图娜",
+     "label": "小黄",
+     "hands_with_card_prob": 0.125,
+     "base_cov_given_card": 0.21004,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.026255,
+       "loss_cond_card": 0.21004,
+       "loss_cond_base_card": 1.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.026255,
+       "loss_cond_card": 0.21004,
+       "loss_cond_base_card": 1.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.00525526,
+       "loss_prob_all_hands": 0.02099974,
+       "loss_cond_card": 0.16799796,
+       "loss_cond_base_card": 0.79983793
+      },
+      "D": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.026255,
+       "loss_cond_card": 0.21004,
+       "loss_cond_base_card": 1.0
+      },
+      "E": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.026255,
+       "loss_cond_card": 0.21004,
+       "loss_cond_base_card": 1.0
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.0,
+      "base_cov_given_2plus": 0.0,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.0
+     },
+     "example_hand": {
+      "56651978": 1,
+      "59581480": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.21004,
+     "remove_all_copies_loss_prob_all": 0.026255,
+     "generic_cost_placeholder_value": 0.0
+    },
+    "12375297": {
+     "code": 12375297,
+     "name": "耀圣诗之狱神精",
+     "label": "小鸡",
+     "hands_with_card_prob": 0.23717949,
+     "base_cov_given_card": 0.69453308,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.164729,
+       "loss_cond_card": 0.69453308,
+       "loss_cond_base_card": 1.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.164729,
+       "loss_cond_card": 0.69453308,
+       "loss_cond_base_card": 1.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.14317151,
+       "loss_prob_all_hands": 0.02155749,
+       "loss_cond_card": 0.09089103,
+       "loss_cond_base_card": 0.13086638
+      },
+      "D": {
+       "success_prob_all_hands": 0.12213529,
+       "loss_prob_all_hands": 0.04259371,
+       "loss_cond_card": 0.17958428,
+       "loss_cond_base_card": 0.25856836
+      },
+      "E": {
+       "success_prob_all_hands": 0.14369278,
+       "loss_prob_all_hands": 0.02103622,
+       "loss_cond_card": 0.08869325,
+       "loss_cond_base_card": 0.12770197
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.01282051,
+      "base_cov_given_2plus": 0.19855382,
+      "remove_one_loss_cond_2plus": 0.00035562,
+      "remove_all_loss_cond_2plus": 0.19855382
+     },
+     "example_hand": {
+      "12375297": 1,
+      "56651978": 1,
+      "59581480": 1,
+      "70088809": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.19029769,
+     "remove_all_copies_loss_prob_all": 0.04513471,
+     "generic_cost_placeholder_value": 0.09089103
+    },
+    "56651978": {
+     "code": 56651978,
+     "name": "耀圣之风诗 蕾吉娜",
+     "label": "小绿",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.63697431,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.14279462,
+       "loss_prob_all_hands": 0.07221645,
+       "loss_cond_card": 0.21394258,
+       "loss_cond_base_card": 0.33587317
+      },
+      "B": {
+       "success_prob_all_hands": 0.14279462,
+       "loss_prob_all_hands": 0.07221645,
+       "loss_cond_card": 0.21394258,
+       "loss_cond_base_card": 0.33587317
+      },
+      "C": {
+       "success_prob_all_hands": 0.21501106,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "D": {
+       "success_prob_all_hands": 0.18424548,
+       "loss_prob_all_hands": 0.03076558,
+       "loss_cond_card": 0.09114362,
+       "loss_cond_base_card": 0.14308837
+      },
+      "E": {
+       "success_prob_all_hands": 0.18430019,
+       "loss_prob_all_hands": 0.03071087,
+       "loss_cond_card": 0.09098154,
+       "loss_cond_base_card": 0.14283392
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.58279112,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.13209042
+     },
+     "example_hand": {
+      "42141493": 1,
+      "56651978": 1,
+      "59581480": 1,
+      "70088809": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.10540225,
+     "remove_all_copies_loss_prob_all": 0.03557859,
+     "generic_cost_placeholder_value": 0.00016208
+    },
+    "97556336": {
+     "code": 97556336,
+     "name": "无垢者 米底乌斯",
+     "label": "学弟",
+     "hands_with_card_prob": 0.23717949,
+     "base_cov_given_card": 0.58221522,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.13342695,
+       "loss_prob_all_hands": 0.00466256,
+       "loss_cond_card": 0.01965835,
+       "loss_cond_base_card": 0.03376475
+      },
+      "B": {
+       "success_prob_all_hands": 0.13808951,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.13240265,
+       "loss_prob_all_hands": 0.00568686,
+       "loss_cond_card": 0.02397704,
+       "loss_cond_base_card": 0.04118243
+      },
+      "D": {
+       "success_prob_all_hands": 0.13302878,
+       "loss_prob_all_hands": 0.00506073,
+       "loss_cond_card": 0.02133713,
+       "loss_cond_base_card": 0.03664818
+      },
+      "E": {
+       "success_prob_all_hands": 0.13357284,
+       "loss_prob_all_hands": 0.00451666,
+       "loss_cond_card": 0.01904323,
+       "loss_cond_base_card": 0.03270822
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.01282051,
+      "base_cov_given_2plus": 0.50213371,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.02678995
+     },
+     "example_hand": {
+      "56651978": 1,
+      "59581480": 1,
+      "70088809": 1,
+      "97268402": 1,
+      "97556336": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.02278523,
+     "remove_all_copies_loss_prob_all": 0.00540419,
+     "generic_cost_placeholder_value": 0.0022939
+    },
+    "13597785": {
+     "code": 13597785,
+     "name": "耀圣之花诗 卢西娜",
+     "label": "小红",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.81586234,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.12468389,
+       "loss_prob_all_hands": 0.15071093,
+       "loss_cond_card": 0.44648397,
+       "loss_cond_base_card": 0.54725404
+      },
+      "B": {
+       "success_prob_all_hands": 0.17688843,
+       "loss_prob_all_hands": 0.0985064,
+       "loss_cond_card": 0.29182706,
+       "loss_cond_base_card": 0.35769154
+      },
+      "C": {
+       "success_prob_all_hands": 0.2750924,
+       "loss_prob_all_hands": 0.00030243,
+       "loss_cond_card": 0.00089595,
+       "loss_cond_base_card": 0.00109816
+      },
+      "D": {
+       "success_prob_all_hands": 0.16197068,
+       "loss_prob_all_hands": 0.11342415,
+       "loss_cond_card": 0.33602118,
+       "loss_cond_base_card": 0.41186014
+      },
+      "E": {
+       "success_prob_all_hands": 0.19430007,
+       "loss_prob_all_hands": 0.08109476,
+       "loss_cond_card": 0.24024474,
+       "loss_cond_base_card": 0.29446725
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.85285285,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.51518185
+     },
+     "example_hand": {
+      "13597785": 1,
+      "56651978": 1,
+      "59581480": 1,
+      "70088809": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.39163301,
+     "remove_all_copies_loss_prob_all": 0.13219596,
+     "generic_cost_placeholder_value": 0.09577644
+    },
+    "10266279": {
+     "code": 10266279,
+     "name": "狱神影精-朱诺白化精",
+     "label": "狱神影精",
+     "hands_with_card_prob": 0.125,
+     "base_cov_given_card": 0.63527495,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.07940937,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.07940937,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.06861467,
+       "loss_prob_all_hands": 0.0107947,
+       "loss_cond_card": 0.08635761,
+       "loss_cond_base_card": 0.13593738
+      },
+      "D": {
+       "success_prob_all_hands": 0.06861467,
+       "loss_prob_all_hands": 0.0107947,
+       "loss_cond_card": 0.08635761,
+       "loss_cond_base_card": 0.13593738
+      },
+      "E": {
+       "success_prob_all_hands": 0.07940937,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.0,
+      "base_cov_given_2plus": 0.0,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.0
+     },
+     "example_hand": {
+      "10266279": 1,
+      "56651978": 1,
+      "59581480": 1,
+      "70088809": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.08635761,
+     "remove_all_copies_loss_prob_all": 0.0107947,
+     "generic_cost_placeholder_value": 0.08635761
+    },
+    "70488851": {
+     "code": 70488851,
+     "name": "混绝狱神 比托利姆",
+     "label": "混绝狱神",
+     "hands_with_card_prob": 0.23717949,
+     "base_cov_given_card": 0.56494047,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.13399229,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.13399229,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.13331905,
+       "loss_prob_all_hands": 0.00067324,
+       "loss_cond_card": 0.00283854,
+       "loss_cond_base_card": 0.0050245
+      },
+      "D": {
+       "success_prob_all_hands": 0.13344823,
+       "loss_prob_all_hands": 0.00054407,
+       "loss_cond_card": 0.0022939,
+       "loss_cond_base_card": 0.00406043
+      },
+      "E": {
+       "success_prob_all_hands": 0.13399229,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.01282051,
+      "base_cov_given_2plus": 0.49146515,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.01007587
+     },
+     "example_hand": {
+      "56651978": 1,
+      "59581480": 1,
+      "70088809": 1,
+      "70488851": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.00283854,
+     "remove_all_copies_loss_prob_all": 0.00067324,
+     "generic_cost_placeholder_value": 0.0022939
+    },
+    "25661743": {
+     "code": 25661743,
+     "name": "绝解的狱神门-忒耳弥努斯",
+     "label": "绝解狱神门",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.56750454,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.19140649,
+       "loss_prob_all_hands": 0.00015501,
+       "loss_cond_card": 0.00045923,
+       "loss_cond_base_card": 0.00080921
+      },
+      "B": {
+       "success_prob_all_hands": 0.1915615,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.1915615,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "D": {
+       "success_prob_all_hands": 0.19150679,
+       "loss_prob_all_hands": 5.471e-05,
+       "loss_cond_card": 0.00016208,
+       "loss_cond_base_card": 0.0002856
+      },
+      "E": {
+       "success_prob_all_hands": 0.19150679,
+       "loss_prob_all_hands": 5.471e-05,
+       "loss_cond_card": 0.00016208,
+       "loss_cond_base_card": 0.0002856
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.4935352,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.00275275
+     },
+     "example_hand": {
+      "25661743": 1,
+      "56651978": 1,
+      "59581480": 1,
+      "70088809": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.00045923,
+     "remove_all_copies_loss_prob_all": 0.00015501,
+     "generic_cost_placeholder_value": 0.0
+    },
+    "59581480": {
+     "code": 59581480,
+     "name": "耀圣之波诗 狄娜",
+     "label": "小蓝",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.82093638,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.17285048,
+       "loss_prob_all_hands": 0.10425709,
+       "loss_cond_card": 0.30886359,
+       "loss_cond_base_card": 0.37623328
+      },
+      "B": {
+       "success_prob_all_hands": 0.23268562,
+       "loss_prob_all_hands": 0.04442195,
+       "loss_cond_card": 0.13160087,
+       "loss_cond_base_card": 0.1603058
+      },
+      "C": {
+       "success_prob_all_hands": 0.27107117,
+       "loss_prob_all_hands": 0.0060364,
+       "loss_cond_card": 0.01788295,
+       "loss_cond_base_card": 0.0217836
+      },
+      "D": {
+       "success_prob_all_hands": 0.16174575,
+       "loss_prob_all_hands": 0.11536182,
+       "loss_cond_card": 0.34176155,
+       "loss_cond_base_card": 0.41630699
+      },
+      "E": {
+       "success_prob_all_hands": 0.19409338,
+       "loss_prob_all_hands": 0.08301419,
+       "loss_cond_card": 0.24593109,
+       "loss_cond_base_card": 0.29957387
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.85618952,
+      "remove_one_loss_cond_2plus": 0.0005005,
+      "remove_all_loss_cond_2plus": 0.51238739
+     },
+     "example_hand": {
+      "42141493": 1,
+      "56651978": 1,
+      "59581480": 1,
+      "70088809": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.39701771,
+     "remove_all_copies_loss_prob_all": 0.13401357,
+     "generic_cost_placeholder_value": 0.09583046
+    }
+   }
+  },
+  "program_r9": {
+   "hand_states": 12662,
+   "elapsed_sec": 1.597,
+   "cards": {
+    "24092792": {
+     "code": 24092792,
+     "name": "耀圣之诗～狂奏之狂想曲～",
+     "label": "红阵",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.82096789,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.04925776,
+       "loss_prob_all_hands": 0.22786045,
+       "loss_cond_card": 0.67504086,
+       "loss_cond_base_card": 0.82225001
+      },
+      "B": {
+       "success_prob_all_hands": 0.27711821,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.25883576,
+       "loss_prob_all_hands": 0.01828245,
+       "loss_cond_card": 0.05416211,
+       "loss_cond_base_card": 0.06597348
+      },
+      "D": {
+       "success_prob_all_hands": 0.26143907,
+       "loss_prob_all_hands": 0.01567914,
+       "loss_cond_card": 0.04644975,
+       "loss_cond_base_card": 0.05657925
+      },
+      "E": {
+       "success_prob_all_hands": 0.27711821,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.70007508,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.07144645
+     },
+     "example_hand": {
+      "24092792": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.05416211,
+     "remove_all_copies_loss_prob_all": 0.01828245,
+     "generic_cost_placeholder_value": 0.04644975
+    },
+    "64491754": {
+     "code": 64491754,
+     "name": "耀圣之诗～回乡之平行体～",
+     "label": "绿阵",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.9967944,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.33646855,
+       "loss_cond_card": 0.9967944,
+       "loss_cond_base_card": 1.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.33646855,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.33589865,
+       "loss_prob_all_hands": 0.0005699,
+       "loss_cond_card": 0.00168835,
+       "loss_cond_base_card": 0.00169377
+      },
+      "D": {
+       "success_prob_all_hands": 0.23893782,
+       "loss_prob_all_hands": 0.09753073,
+       "loss_cond_card": 0.28893661,
+       "loss_cond_base_card": 0.28986581
+      },
+      "E": {
+       "success_prob_all_hands": 0.25461697,
+       "loss_prob_all_hands": 0.08185159,
+       "loss_cond_card": 0.24248686,
+       "loss_cond_base_card": 0.24326668
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.99044878,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.48043877
+     },
+     "example_hand": {
+      "59581480": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.34079807,
+     "remove_all_copies_loss_prob_all": 0.1150366,
+     "generic_cost_placeholder_value": 0.04644975
+    },
+    "85976588": {
+     "code": 85976588,
+     "name": "耀圣之月诗 福尔图娜",
+     "label": "小黄",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.87726407,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.29612102,
+       "loss_cond_card": 0.87726407,
+       "loss_cond_base_card": 1.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.26828245,
+       "loss_prob_all_hands": 0.02783857,
+       "loss_cond_card": 0.08247228,
+       "loss_cond_base_card": 0.09401078
+      },
+      "C": {
+       "success_prob_all_hands": 0.24563227,
+       "loss_prob_all_hands": 0.05048875,
+       "loss_cond_card": 0.14957386,
+       "loss_cond_base_card": 0.17050038
+      },
+      "D": {
+       "success_prob_all_hands": 0.25458201,
+       "loss_prob_all_hands": 0.04153901,
+       "loss_cond_card": 0.12306009,
+       "loss_cond_base_card": 0.14027714
+      },
+      "E": {
+       "success_prob_all_hands": 0.27191159,
+       "loss_prob_all_hands": 0.02420943,
+       "loss_cond_card": 0.0717209,
+       "loss_cond_base_card": 0.0817552
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.78403403,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.19256757
+     },
+     "example_hand": {
+      "59581480": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.143847,
+     "remove_all_copies_loss_prob_all": 0.04855564,
+     "generic_cost_placeholder_value": 0.0513392
+    },
+    "12375297": {
+     "code": 12375297,
+     "name": "耀圣诗之狱神精",
+     "label": "小鸡",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.87766927,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.2962578,
+       "loss_cond_card": 0.87766927,
+       "loss_cond_base_card": 1.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.2962578,
+       "loss_cond_card": 0.87766927,
+       "loss_cond_base_card": 1.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.27629299,
+       "loss_prob_all_hands": 0.0199648,
+       "loss_cond_card": 0.0591461,
+       "loss_cond_base_card": 0.06738997
+      },
+      "D": {
+       "success_prob_all_hands": 0.25456377,
+       "loss_prob_all_hands": 0.04169402,
+       "loss_cond_card": 0.12351932,
+       "loss_cond_base_card": 0.14073561
+      },
+      "E": {
+       "success_prob_all_hands": 0.27142831,
+       "loss_prob_all_hands": 0.02482949,
+       "loss_cond_card": 0.07355782,
+       "loss_cond_base_card": 0.0838104
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.78390891,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.19244244
+     },
+     "example_hand": {
+      "12375297": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.14429272,
+     "remove_all_copies_loss_prob_all": 0.04870609,
+     "generic_cost_placeholder_value": 0.04996151
+    },
+    "56651978": {
+     "code": 56651978,
+     "name": "耀圣之风诗 蕾吉娜",
+     "label": "小绿",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.93233113,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.16866816,
+       "loss_prob_all_hands": 0.14604078,
+       "loss_cond_card": 0.43264854,
+       "loss_cond_base_card": 0.4640503
+      },
+      "B": {
+       "success_prob_all_hands": 0.16866816,
+       "loss_prob_all_hands": 0.14604078,
+       "loss_cond_card": 0.43264854,
+       "loss_cond_base_card": 0.4640503
+      },
+      "C": {
+       "success_prob_all_hands": 0.31470894,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "D": {
+       "success_prob_all_hands": 0.24909728,
+       "loss_prob_all_hands": 0.06561166,
+       "loss_cond_card": 0.19437579,
+       "loss_cond_base_card": 0.20848364
+      },
+      "E": {
+       "success_prob_all_hands": 0.24956232,
+       "loss_prob_all_hands": 0.06514662,
+       "loss_cond_card": 0.1929981,
+       "loss_cond_base_card": 0.20700595
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.87112112,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.3033033
+     },
+     "example_hand": {
+      "56651978": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.22711617,
+     "remove_all_copies_loss_prob_all": 0.0766632,
+     "generic_cost_placeholder_value": 0.00137769
+    },
+    "97556336": {
+     "code": 97556336,
+     "name": "无垢者 米底乌斯",
+     "label": "学弟",
+     "hands_with_card_prob": 0.23717949,
+     "base_cov_given_card": 0.78478336,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.1861254,
+       "loss_prob_all_hands": 9.12e-06,
+       "loss_cond_card": 3.845e-05,
+       "loss_cond_base_card": 4.899e-05
+      },
+      "B": {
+       "success_prob_all_hands": 0.18613452,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.18476371,
+       "loss_prob_all_hands": 0.0013708,
+       "loss_cond_card": 0.00577961,
+       "loss_cond_base_card": 0.00736459
+      },
+      "D": {
+       "success_prob_all_hands": 0.18502511,
+       "loss_prob_all_hands": 0.00110941,
+       "loss_cond_card": 0.00467751,
+       "loss_cond_base_card": 0.00596025
+      },
+      "E": {
+       "success_prob_all_hands": 0.1861254,
+       "loss_prob_all_hands": 9.12e-06,
+       "loss_cond_card": 3.845e-05,
+       "loss_cond_base_card": 4.899e-05
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.01282051,
+      "base_cov_given_2plus": 0.66073969,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.02038881
+     },
+     "example_hand": {
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1,
+      "97556336": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.00577961,
+     "remove_all_copies_loss_prob_all": 0.0013708,
+     "generic_cost_placeholder_value": 0.00463906
+    },
+    "13597785": {
+     "code": 13597785,
+     "name": "耀圣之花诗 卢西娜",
+     "label": "小红",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.99909505,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.15601634,
+       "loss_prob_all_hands": 0.1812288,
+       "loss_cond_card": 0.53689372,
+       "loss_cond_base_card": 0.53738002
+      },
+      "B": {
+       "success_prob_all_hands": 0.23769012,
+       "loss_prob_all_hands": 0.09955502,
+       "loss_cond_card": 0.29493361,
+       "loss_cond_base_card": 0.29520076
+      },
+      "C": {
+       "success_prob_all_hands": 0.33719043,
+       "loss_prob_all_hands": 5.471e-05,
+       "loss_cond_card": 0.00016208,
+       "loss_cond_base_card": 0.00016223
+      },
+      "D": {
+       "success_prob_all_hands": 0.23807765,
+       "loss_prob_all_hands": 0.09916749,
+       "loss_cond_card": 0.29378554,
+       "loss_cond_base_card": 0.29405164
+      },
+      "E": {
+       "success_prob_all_hands": 0.25494219,
+       "loss_prob_all_hands": 0.08230295,
+       "loss_cond_card": 0.24382403,
+       "loss_cond_base_card": 0.24404488
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.99974975,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.503003
+     },
+     "example_hand": {
+      "13597785": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.34808272,
+     "remove_all_copies_loss_prob_all": 0.11749553,
+     "generic_cost_placeholder_value": 0.04996151
+    },
+    "59581480": {
+     "code": 59581480,
+     "name": "耀圣之波诗 狄娜",
+     "label": "小蓝",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.99827113,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.22845771,
+       "loss_prob_all_hands": 0.10850932,
+       "loss_cond_card": 0.32146089,
+       "loss_cond_base_card": 0.32201762
+      },
+      "B": {
+       "success_prob_all_hands": 0.2673007,
+       "loss_prob_all_hands": 0.06966633,
+       "loss_cond_card": 0.2063878,
+       "loss_cond_base_card": 0.20674523
+      },
+      "C": {
+       "success_prob_all_hands": 0.33533027,
+       "loss_prob_all_hands": 0.00163676,
+       "loss_cond_card": 0.00484893,
+       "loss_cond_base_card": 0.00485732
+      },
+      "D": {
+       "success_prob_all_hands": 0.2383968,
+       "loss_prob_all_hands": 0.09857023,
+       "loss_cond_card": 0.29201615,
+       "loss_cond_base_card": 0.29252189
+      },
+      "E": {
+       "success_prob_all_hands": 0.25541635,
+       "loss_prob_all_hands": 0.08155068,
+       "loss_cond_card": 0.24159542,
+       "loss_cond_base_card": 0.24201383
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.99962462,
+      "remove_one_loss_cond_2plus": 0.00425425,
+      "remove_all_loss_cond_2plus": 0.48986486
+     },
+     "example_hand": {
+      "59581480": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.34443589,
+     "remove_all_copies_loss_prob_all": 0.11626454,
+     "generic_cost_placeholder_value": 0.05042074
+    }
+   }
+  },
+  "expanded_full": {
+   "hand_states": 12662,
+   "elapsed_sec": 1.529,
+   "cards": {
+    "24092792": {
+     "code": 24092792,
+     "name": "耀圣之诗～狂奏之狂想曲～",
+     "label": "红阵",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.82096789,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.04925776,
+       "loss_prob_all_hands": 0.22786045,
+       "loss_cond_card": 0.67504086,
+       "loss_cond_base_card": 0.82225001
+      },
+      "B": {
+       "success_prob_all_hands": 0.27711821,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.26378251,
+       "loss_prob_all_hands": 0.0133357,
+       "loss_cond_card": 0.03950727,
+       "loss_cond_base_card": 0.0481228
+      },
+      "D": {
+       "success_prob_all_hands": 0.26587975,
+       "loss_prob_all_hands": 0.01123847,
+       "loss_cond_card": 0.03329416,
+       "loss_cond_base_card": 0.04055477
+      },
+      "E": {
+       "success_prob_all_hands": 0.27711821,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.70007508,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.05755756
+     },
+     "example_hand": {
+      "24092792": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.03950727,
+     "remove_all_copies_loss_prob_all": 0.0133357,
+     "generic_cost_placeholder_value": 0.03329416
+    },
+    "64491754": {
+     "code": 64491754,
+     "name": "耀圣之诗～回乡之平行体～",
+     "label": "绿阵",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.9967944,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.33646855,
+       "loss_cond_card": 0.9967944,
+       "loss_cond_base_card": 1.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.33646855,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.33590777,
+       "loss_prob_all_hands": 0.00056078,
+       "loss_cond_card": 0.00166133,
+       "loss_cond_base_card": 0.00166667
+      },
+      "D": {
+       "success_prob_all_hands": 0.2433785,
+       "loss_prob_all_hands": 0.09309005,
+       "loss_cond_card": 0.27578103,
+       "loss_cond_base_card": 0.27666792
+      },
+      "E": {
+       "success_prob_all_hands": 0.25461697,
+       "loss_prob_all_hands": 0.08185159,
+       "loss_cond_card": 0.24248686,
+       "loss_cond_base_card": 0.24326668
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.99044878,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.46654988
+     },
+     "example_hand": {
+      "59581480": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.32614323,
+     "remove_all_copies_loss_prob_all": 0.11008985,
+     "generic_cost_placeholder_value": 0.03329416
+    },
+    "85976588": {
+     "code": 85976588,
+     "name": "耀圣之月诗 福尔图娜",
+     "label": "小黄",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.87723706,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.2961119,
+       "loss_cond_card": 0.87723706,
+       "loss_cond_base_card": 1.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.26828245,
+       "loss_prob_all_hands": 0.02782945,
+       "loss_cond_card": 0.08244526,
+       "loss_cond_base_card": 0.09398288
+      },
+      "C": {
+       "success_prob_all_hands": 0.2505699,
+       "loss_prob_all_hands": 0.045542,
+       "loss_cond_card": 0.13491903,
+       "loss_cond_base_card": 0.15379996
+      },
+      "D": {
+       "success_prob_all_hands": 0.25901357,
+       "loss_prob_all_hands": 0.03709833,
+       "loss_cond_card": 0.10990451,
+       "loss_cond_base_card": 0.12528484
+      },
+      "E": {
+       "success_prob_all_hands": 0.27190247,
+       "loss_prob_all_hands": 0.02420943,
+       "loss_cond_card": 0.0717209,
+       "loss_cond_base_card": 0.08175771
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.78378378,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.17842843
+     },
+     "example_hand": {
+      "59581480": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.12916515,
+     "remove_all_copies_loss_prob_all": 0.04359977,
+     "generic_cost_placeholder_value": 0.03818361
+    },
+    "12375297": {
+     "code": 12375297,
+     "name": "耀圣诗之狱神精",
+     "label": "小鸡",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.87766927,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.2962578,
+       "loss_cond_card": 0.87766927,
+       "loss_cond_base_card": 1.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.0,
+       "loss_prob_all_hands": 0.2962578,
+       "loss_cond_card": 0.87766927,
+       "loss_cond_base_card": 1.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.28123974,
+       "loss_prob_all_hands": 0.01501805,
+       "loss_cond_card": 0.04449127,
+       "loss_cond_base_card": 0.05069252
+      },
+      "D": {
+       "success_prob_all_hands": 0.25900445,
+       "loss_prob_all_hands": 0.03725335,
+       "loss_cond_card": 0.11036374,
+       "loss_cond_base_card": 0.12574638
+      },
+      "E": {
+       "success_prob_all_hands": 0.27142831,
+       "loss_prob_all_hands": 0.02482949,
+       "loss_cond_card": 0.07355782,
+       "loss_cond_base_card": 0.0838104
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.78390891,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.17855355
+     },
+     "example_hand": {
+      "12375297": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.12963788,
+     "remove_all_copies_loss_prob_all": 0.04375935,
+     "generic_cost_placeholder_value": 0.03680592
+    },
+    "56651978": {
+     "code": 56651978,
+     "name": "耀圣之风诗 蕾吉娜",
+     "label": "小绿",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.95659828,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.16866816,
+       "loss_prob_all_hands": 0.15423217,
+       "loss_cond_card": 0.45691569,
+       "loss_cond_base_card": 0.47764636
+      },
+      "B": {
+       "success_prob_all_hands": 0.16866816,
+       "loss_prob_all_hands": 0.15423217,
+       "loss_cond_card": 0.45691569,
+       "loss_cond_base_card": 0.47764636
+      },
+      "C": {
+       "success_prob_all_hands": 0.32290033,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "D": {
+       "success_prob_all_hands": 0.25046808,
+       "loss_prob_all_hands": 0.07243225,
+       "loss_cond_card": 0.2145819,
+       "loss_cond_base_card": 0.22431767
+      },
+      "E": {
+       "success_prob_all_hands": 0.25093312,
+       "loss_prob_all_hands": 0.07196721,
+       "loss_cond_card": 0.21320421,
+       "loss_cond_base_card": 0.22287748
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.90874208,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.34092426
+     },
+     "example_hand": {
+      "56651978": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.25138332,
+     "remove_all_copies_loss_prob_all": 0.08485459,
+     "generic_cost_placeholder_value": 0.00137769
+    },
+    "13597785": {
+     "code": 13597785,
+     "name": "耀圣之花诗 卢西娜",
+     "label": "小红",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.99909505,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.15601634,
+       "loss_prob_all_hands": 0.1812288,
+       "loss_cond_card": 0.53689372,
+       "loss_cond_base_card": 0.53738002
+      },
+      "B": {
+       "success_prob_all_hands": 0.23769012,
+       "loss_prob_all_hands": 0.09955502,
+       "loss_cond_card": 0.29493361,
+       "loss_cond_base_card": 0.29520076
+      },
+      "C": {
+       "success_prob_all_hands": 0.33719043,
+       "loss_prob_all_hands": 5.471e-05,
+       "loss_cond_card": 0.00016208,
+       "loss_cond_base_card": 0.00016223
+      },
+      "D": {
+       "success_prob_all_hands": 0.24251833,
+       "loss_prob_all_hands": 0.09472681,
+       "loss_cond_card": 0.28062996,
+       "loss_cond_base_card": 0.28088414
+      },
+      "E": {
+       "success_prob_all_hands": 0.25494219,
+       "loss_prob_all_hands": 0.08230295,
+       "loss_cond_card": 0.24382403,
+       "loss_cond_base_card": 0.24404488
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.99974975,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.48911411
+     },
+     "example_hand": {
+      "13597785": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.33342788,
+     "remove_all_copies_loss_prob_all": 0.11254878,
+     "generic_cost_placeholder_value": 0.03680592
+    },
+    "10266279": {
+     "code": 10266279,
+     "name": "狱神影精-朱诺白化精",
+     "label": "狱神影精",
+     "hands_with_card_prob": 0.23717949,
+     "base_cov_given_card": 0.81928159,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.19431679,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "B": {
+       "success_prob_all_hands": 0.19431679,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      },
+      "C": {
+       "success_prob_all_hands": 0.18476371,
+       "loss_prob_all_hands": 0.00955308,
+       "loss_cond_card": 0.04027783,
+       "loss_cond_base_card": 0.04916238
+      },
+      "D": {
+       "success_prob_all_hands": 0.18572419,
+       "loss_prob_all_hands": 0.0085926,
+       "loss_cond_card": 0.03622826,
+       "loss_cond_base_card": 0.04421955
+      },
+      "E": {
+       "success_prob_all_hands": 0.19431679,
+       "loss_prob_all_hands": 0.0,
+       "loss_cond_card": 0.0,
+       "loss_cond_base_card": 0.0
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.01282051,
+      "base_cov_given_2plus": 0.7152679,
+      "remove_one_loss_cond_2plus": 0.0,
+      "remove_all_loss_cond_2plus": 0.07491702
+     },
+     "example_hand": {
+      "10266279": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.04027783,
+     "remove_all_copies_loss_prob_all": 0.00955308,
+     "generic_cost_placeholder_value": 0.03622826
+    },
+    "59581480": {
+     "code": 59581480,
+     "name": "耀圣之波诗 狄娜",
+     "label": "小蓝",
+     "hands_with_card_prob": 0.33755061,
+     "base_cov_given_card": 0.99824412,
+     "modes": {
+      "A": {
+       "success_prob_all_hands": 0.22845771,
+       "loss_prob_all_hands": 0.1085002,
+       "loss_cond_card": 0.32143388,
+       "loss_cond_base_card": 0.32199927
+      },
+      "B": {
+       "success_prob_all_hands": 0.24090437,
+       "loss_prob_all_hands": 0.09605354,
+       "loss_cond_card": 0.28456042,
+       "loss_cond_base_card": 0.28506095
+      },
+      "C": {
+       "success_prob_all_hands": 0.33532115,
+       "loss_prob_all_hands": 0.00163676,
+       "loss_cond_card": 0.00484893,
+       "loss_cond_base_card": 0.00485746
+      },
+      "D": {
+       "success_prob_all_hands": 0.24283747,
+       "loss_prob_all_hands": 0.09412044,
+       "loss_cond_card": 0.27883356,
+       "loss_cond_base_card": 0.27932402
+      },
+      "E": {
+       "success_prob_all_hands": 0.25541635,
+       "loss_prob_all_hands": 0.08154156,
+       "loss_cond_card": 0.2415684,
+       "loss_cond_base_card": 0.24199332
+      }
+     },
+     "duplicate": {
+      "hands_with_2plus_prob": 0.03643725,
+      "base_cov_given_2plus": 0.99962462,
+      "remove_one_loss_cond_2plus": 0.00425425,
+      "remove_all_loss_cond_2plus": 0.47597598
+     },
+     "example_hand": {
+      "59581480": 1,
+      "64491754": 1,
+      "70088809": 1,
+      "85976588": 1,
+      "97268402": 1
+     },
+     "remove_all_copies_loss_cond_card": 0.32975404,
+     "remove_all_copies_loss_prob_all": 0.11130868,
+     "generic_cost_placeholder_value": 0.03726515
+    }
+   }
+  }
+ },
+ "elapsed_sec": 6.351
+}

@@ -1,0 +1,2888 @@
+{
+ "schema": "r10_engine_verify_v1",
+ "freeze": {
+  "schema": "r10_engine_verify_freeze_v1",
+  "decks": {
+   "original": {
+    "counts": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 3,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "deck_hash": "089040292352ce1a2d8826f948fa00b4bb5d7439fb8587fa4e9c41e69f5f096c"
+   },
+   "program_r9": {
+    "counts": {
+     "9742784": 1,
+     "12375297": 3,
+     "13597785": 3,
+     "14558127": 3,
+     "23434538": 1,
+     "24092792": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 3,
+     "70088809": 3,
+     "85976588": 3,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "deck_hash": "4947ced6f9e4c6fe1d043defb51d85e6b71420d47fdfb42110ef2962feba7ee6"
+   },
+   "expanded_full": {
+    "counts": {
+     "9742784": 1,
+     "10266279": 2,
+     "12375297": 3,
+     "13597785": 3,
+     "14558127": 3,
+     "23434538": 1,
+     "24092792": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 3,
+     "70088809": 3,
+     "85976588": 3,
+     "94145021": 2,
+     "97268402": 3
+    },
+    "deck_hash": "6028782512906c01377aae967e71175a97959c432a0d23ba18f18d21e011255e"
+   },
+   "corrected_consistency": {
+    "counts": {
+     "9742784": 1,
+     "10266279": 2,
+     "12375297": 3,
+     "13597785": 3,
+     "14558127": 3,
+     "23434538": 1,
+     "24092792": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 3,
+     "70088809": 3,
+     "85976588": 3,
+     "94145021": 2,
+     "97268402": 3
+    },
+    "deck_hash": "6028782512906c01377aae967e71175a97959c432a0d23ba18f18d21e011255e"
+   }
+  },
+  "config": {
+   "goal": "r10_full_goal_v1",
+   "max_routes": 8,
+   "max_expansions": 1000,
+   "time_limit": 5.0,
+   "algorithm": "greedy",
+   "heuristic": "goal_count"
+  },
+  "goal": {
+   "field": [
+    84815190,
+    50954680
+   ],
+   "faceup_szone": [
+    24092792,
+    64491754
+   ],
+   "hand": [
+    56651978
+   ]
+  },
+  "seeds": [
+   700100,
+   700101,
+   700102,
+   700103,
+   700104,
+   700105,
+   700106,
+   700107,
+   700108,
+   700109,
+   700110,
+   700111,
+   700112,
+   700113,
+   700114,
+   700115,
+   700116,
+   700117,
+   700118,
+   700119
+  ],
+  "routes_version": "r10_corrected_plus_discovered"
+ },
+ "config": {
+  "goal": "r10_full_goal_v1",
+  "max_routes": 8,
+  "max_expansions": 1000,
+  "time_limit": 5.0,
+  "algorithm": "greedy",
+  "heuristic": "goal_count"
+ },
+ "seeds": [
+  700100,
+  700101,
+  700102,
+  700103,
+  700104,
+  700105,
+  700106,
+  700107,
+  700108,
+  700109,
+  700110,
+  700111,
+  700112,
+  700113,
+  700114,
+  700115,
+  700116,
+  700117,
+  700118,
+  700119
+ ],
+ "decks": [
+  "original",
+  "program_r9",
+  "expanded_full",
+  "corrected_consistency"
+ ],
+ "summary": {
+  "by_deck": {
+   "original": {
+    "n": 20,
+    "math_coverage_rate": 0.45,
+    "math_coverage_ci95": [
+     0.258195,
+     0.657918
+    ],
+    "fixed_route_verified_rate": 0.45,
+    "replan_only_verified_rate": 0.05,
+    "engine_verified_rate_lower_bound": 0.5,
+    "engine_verified_ci95": [
+     0.299295,
+     0.700705
+    ],
+    "math_true_engine_unknown_rate": 0.0,
+    "math_negative_engine_true_count": 1,
+    "outcome_counts": {
+     "unknown_budget": 10,
+     "true_positive": 9,
+     "math_negative_engine_true": 1
+    },
+    "failure_reasons": {
+     "replan:budget_exhausted": 8,
+     "replan:abstract_model_not_found": 2
+    }
+   },
+   "program_r9": {
+    "n": 20,
+    "math_coverage_rate": 0.7,
+    "math_coverage_ci95": [
+     0.481023,
+     0.854525
+    ],
+    "fixed_route_verified_rate": 0.7,
+    "replan_only_verified_rate": 0.0,
+    "engine_verified_rate_lower_bound": 0.7,
+    "engine_verified_ci95": [
+     0.481023,
+     0.854525
+    ],
+    "math_true_engine_unknown_rate": 0.0,
+    "math_negative_engine_true_count": 0,
+    "outcome_counts": {
+     "unknown_budget": 6,
+     "true_positive": 14
+    },
+    "failure_reasons": {
+     "replan:budget_exhausted": 1,
+     "replan:abstract_model_not_found": 5
+    }
+   },
+   "expanded_full": {
+    "n": 20,
+    "math_coverage_rate": 0.85,
+    "math_coverage_ci95": [
+     0.639577,
+     0.947632
+    ],
+    "fixed_route_verified_rate": 0.85,
+    "replan_only_verified_rate": 0.0,
+    "engine_verified_rate_lower_bound": 0.85,
+    "engine_verified_ci95": [
+     0.639577,
+     0.947632
+    ],
+    "math_true_engine_unknown_rate": 0.0,
+    "math_negative_engine_true_count": 0,
+    "outcome_counts": {
+     "unknown_budget": 3,
+     "true_positive": 17
+    },
+    "failure_reasons": {
+     "replan:abstract_model_not_found": 3
+    }
+   },
+   "corrected_consistency": {
+    "n": 20,
+    "math_coverage_rate": 0.85,
+    "math_coverage_ci95": [
+     0.639577,
+     0.947632
+    ],
+    "fixed_route_verified_rate": 0.85,
+    "replan_only_verified_rate": 0.0,
+    "engine_verified_rate_lower_bound": 0.85,
+    "engine_verified_ci95": [
+     0.639577,
+     0.947632
+    ],
+    "math_true_engine_unknown_rate": 0.0,
+    "math_negative_engine_true_count": 0,
+    "outcome_counts": {
+     "unknown_budget": 3,
+     "true_positive": 17
+    },
+    "failure_reasons": {
+     "replan:abstract_model_not_found": 3
+    }
+   }
+  },
+  "paired_engine_diff": {
+   "original_minus_program_r9": {
+    "n_pairs": 20,
+    "mean_diff": -0.2,
+    "ci95": [
+     -0.379862,
+     -0.020138
+    ],
+    "se": 0.091766
+   },
+   "original_minus_expanded_full": {
+    "n_pairs": 20,
+    "mean_diff": -0.35,
+    "ci95": [
+     -0.564472,
+     -0.135528
+    ],
+    "se": 0.109424
+   },
+   "original_minus_corrected_consistency": {
+    "n_pairs": 20,
+    "mean_diff": -0.35,
+    "ci95": [
+     -0.564472,
+     -0.135528
+    ],
+    "se": 0.109424
+   },
+   "program_r9_minus_expanded_full": {
+    "n_pairs": 20,
+    "mean_diff": -0.15,
+    "ci95": [
+     -0.364472,
+     0.064472
+    ],
+    "se": 0.109424
+   },
+   "program_r9_minus_corrected_consistency": {
+    "n_pairs": 20,
+    "mean_diff": -0.15,
+    "ci95": [
+     -0.364472,
+     0.064472
+    ],
+    "se": 0.109424
+   },
+   "expanded_full_minus_corrected_consistency": {
+    "n_pairs": 20,
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "se": 0.0
+   }
+  },
+  "paired_math_diff": {
+   "original_minus_program_r9": {
+    "n_pairs": 20,
+    "mean_diff": -0.25,
+    "ci95": [
+     -0.444706,
+     -0.055294
+    ],
+    "se": 0.09934
+   },
+   "original_minus_expanded_full": {
+    "n_pairs": 20,
+    "mean_diff": -0.4,
+    "ci95": [
+     -0.620285,
+     -0.179715
+    ],
+    "se": 0.11239
+   },
+   "original_minus_corrected_consistency": {
+    "n_pairs": 20,
+    "mean_diff": -0.4,
+    "ci95": [
+     -0.620285,
+     -0.179715
+    ],
+    "se": 0.11239
+   },
+   "program_r9_minus_expanded_full": {
+    "n_pairs": 20,
+    "mean_diff": -0.15,
+    "ci95": [
+     -0.364472,
+     0.064472
+    ],
+    "se": 0.109424
+   },
+   "program_r9_minus_corrected_consistency": {
+    "n_pairs": 20,
+    "mean_diff": -0.15,
+    "ci95": [
+     -0.364472,
+     0.064472
+    ],
+    "se": 0.109424
+   },
+   "expanded_full_minus_corrected_consistency": {
+    "n_pairs": 20,
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "se": 0.0
+   }
+  }
+ },
+ "elapsed_sec": 40.696,
+ "records": [
+  {
+   "deck": "original",
+   "seed": 700100,
+   "hand": [
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "budget_exhausted",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "original",
+   "seed": 700101,
+   "hand": [
+    12375297,
+    12375297,
+    13597785,
+    70488851,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_f86b61934aa7ac23"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "original",
+   "seed": 700102,
+   "hand": [
+    23434538,
+    25661743,
+    94145021,
+    94145021,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "budget_exhausted",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "original",
+   "seed": 700103,
+   "hand": [
+    59581480,
+    85976588,
+    94145021,
+    97268402,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": true,
+   "alternative_found_by_replan": false,
+   "outcome": "math_negative_engine_true",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "engine_verified",
+    "failure": null,
+    "goal_missing": []
+   },
+   "engines_verified": true
+  },
+  {
+   "deck": "original",
+   "seed": 700104,
+   "hand": [
+    10266279,
+    13597785,
+    24092792,
+    70488851,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "budget_exhausted",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "original",
+   "seed": 700105,
+   "hand": [
+    14558127,
+    23434538,
+    25661743,
+    59581480,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_343b9ec3a5783711",
+    "tac_13156663bca02808",
+    "tac_c7a7bfb100cf85eb"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       2,
+       23434538
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "original",
+   "seed": 700106,
+   "hand": [
+    25661743,
+    64491754,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       97268402
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "original",
+   "seed": 700107,
+   "hand": [
+    24092792,
+    42141493,
+    56651978,
+    64491754,
+    97556336
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "budget_exhausted",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "original",
+   "seed": 700108,
+   "hand": [
+    13597785,
+    42141493,
+    56651978,
+    59581480,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_13156663bca02808",
+    "tac_7182feb54b76ac86",
+    "tac_2a084f77f7a86747",
+    "tac_c345849b03a0738b",
+    "tac_95ffd5070c7ebfb5",
+    "tac_53e1babf8ff9535f"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "original",
+   "seed": 700109,
+   "hand": [
+    9742784,
+    13597785,
+    59581480,
+    59581480,
+    97556336
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_a2a710841e95b57c",
+    "tac_b13659982c98c695",
+    "tac_5ebbbcab4ad9e6c5",
+    "tac_c345849b03a0738b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "original",
+   "seed": 700110,
+   "hand": [
+    59438930,
+    70488851,
+    70488851,
+    94145021,
+    97556336
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "budget_exhausted",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "original",
+   "seed": 700111,
+   "hand": [
+    14558127,
+    25661743,
+    25661743,
+    70488851,
+    94145021
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "budget_exhausted",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "original",
+   "seed": 700112,
+   "hand": [
+    59438930,
+    70088809,
+    70488851,
+    94145021,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "original",
+   "seed": 700113,
+   "hand": [
+    12375297,
+    14558127,
+    14558127,
+    25661743,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "budget_exhausted",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "original",
+   "seed": 700114,
+   "hand": [
+    14558127,
+    25661743,
+    70088809,
+    85976588,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "budget_exhausted",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "original",
+   "seed": 700115,
+   "hand": [
+    23434538,
+    25661743,
+    42141493,
+    64491754,
+    70488851
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       23434538
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "original",
+   "seed": 700116,
+   "hand": [
+    9742784,
+    12375297,
+    14558127,
+    23434538,
+    70088809
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "original",
+   "seed": 700117,
+   "hand": [
+    14558127,
+    14558127,
+    64491754,
+    70488851,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       14558127
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "original",
+   "seed": 700118,
+   "hand": [
+    13597785,
+    14558127,
+    23434538,
+    25661743,
+    59438930
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_74572700f0b9cfd7",
+    "tac_b4e01fec04e0cab4"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "original",
+   "seed": 700119,
+   "hand": [
+    9742784,
+    10266279,
+    25661743,
+    56651978,
+    64491754
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b",
+    "tac_c36b50dc4488d06e",
+    "tac_2a084f77f7a86747"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       9742784
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700100,
+   "hand": [
+    85976588,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "budget_exhausted",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700101,
+   "hand": [
+    12375297,
+    12375297,
+    13597785,
+    85976588,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_74572700f0b9cfd7",
+    "tac_f86b61934aa7ac23",
+    "tac_ef41edf6ba3e6b5d"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700102,
+   "hand": [
+    23434538,
+    24092792,
+    94145021,
+    94145021,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700103,
+   "hand": [
+    59581480,
+    85976588,
+    94145021,
+    97268402,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_343b9ec3a5783711",
+    "tac_13156663bca02808"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       2,
+       85976588
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700104,
+   "hand": [
+    12375297,
+    13597785,
+    24092792,
+    85976588,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_74572700f0b9cfd7",
+    "tac_f86b61934aa7ac23",
+    "tac_ef41edf6ba3e6b5d"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700105,
+   "hand": [
+    14558127,
+    23434538,
+    42141493,
+    59581480,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_343b9ec3a5783711",
+    "tac_13156663bca02808"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       2,
+       23434538
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700106,
+   "hand": [
+    24092792,
+    64491754,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       97268402
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700107,
+   "hand": [
+    24092792,
+    56651978,
+    59438930,
+    64491754,
+    97556336
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b",
+    "tac_c36b50dc4488d06e",
+    "tac_2a084f77f7a86747"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       59438930
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700108,
+   "hand": [
+    13597785,
+    56651978,
+    56651978,
+    64491754,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_7182feb54b76ac86",
+    "tac_2a084f77f7a86747",
+    "tac_95ffd5070c7ebfb5",
+    "tac_53e1babf8ff9535f"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700109,
+   "hand": [
+    9742784,
+    13597785,
+    59581480,
+    64491754,
+    97556336
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c",
+    "tac_b13659982c98c695",
+    "tac_5ebbbcab4ad9e6c5"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700110,
+   "hand": [
+    59581480,
+    85976588,
+    85976588,
+    94145021,
+    97556336
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_343b9ec3a5783711",
+    "tac_13156663bca02808",
+    "tac_5ebbbcab4ad9e6c5",
+    "tac_662e4477ac948919"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       2,
+       85976588
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700111,
+   "hand": [
+    14558127,
+    24092792,
+    42141493,
+    85976588,
+    94145021
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700112,
+   "hand": [
+    59581480,
+    70088809,
+    85976588,
+    94145021,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_343b9ec3a5783711",
+    "tac_13156663bca02808"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       2,
+       70088809
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700113,
+   "hand": [
+    12375297,
+    14558127,
+    14558127,
+    24092792,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700114,
+   "hand": [
+    14558127,
+    24092792,
+    70088809,
+    85976588,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700115,
+   "hand": [
+    23434538,
+    24092792,
+    42141493,
+    64491754,
+    85976588
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       23434538
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700116,
+   "hand": [
+    9742784,
+    12375297,
+    14558127,
+    23434538,
+    70088809
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700117,
+   "hand": [
+    14558127,
+    14558127,
+    64491754,
+    85976588,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       14558127
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700118,
+   "hand": [
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    59581480
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "program_r9",
+   "seed": 700119,
+   "hand": [
+    9742784,
+    12375297,
+    42141493,
+    56651978,
+    64491754
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b",
+    "tac_c36b50dc4488d06e",
+    "tac_2a084f77f7a86747"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       9742784
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700100,
+   "hand": [
+    70088809,
+    85976588,
+    85976588,
+    97268402,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700101,
+   "hand": [
+    10266279,
+    12375297,
+    13597785,
+    70088809,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_74572700f0b9cfd7",
+    "tac_f86b61934aa7ac23"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700102,
+   "hand": [
+    14558127,
+    23434538,
+    85976588,
+    85976588,
+    94145021
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700103,
+   "hand": [
+    59581480,
+    85976588,
+    85976588,
+    94145021,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_343b9ec3a5783711",
+    "tac_13156663bca02808"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       2,
+       85976588
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700104,
+   "hand": [
+    10266279,
+    12375297,
+    14558127,
+    70088809,
+    94145021
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700105,
+   "hand": [
+    13597785,
+    14558127,
+    24092792,
+    59581480,
+    85976588
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700106,
+   "hand": [
+    23434538,
+    64491754,
+    85976588,
+    94145021,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       23434538
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700107,
+   "hand": [
+    14558127,
+    42141493,
+    56651978,
+    64491754,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b",
+    "tac_c36b50dc4488d06e",
+    "tac_7182feb54b76ac86",
+    "tac_2a084f77f7a86747",
+    "tac_95ffd5070c7ebfb5",
+    "tac_53e1babf8ff9535f"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       14558127
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700108,
+   "hand": [
+    12375297,
+    42141493,
+    42141493,
+    59581480,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_6f7a86b1cbd432a4",
+    "tac_343b9ec3a5783711",
+    "tac_13156663bca02808",
+    "tac_f242c4a4278e3757"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700109,
+   "hand": [
+    9742784,
+    13597785,
+    59581480,
+    59581480,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_a2a710841e95b57c",
+    "tac_c345849b03a0738b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700110,
+   "hand": [
+    56651978,
+    70088809,
+    70088809,
+    85976588,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_c36b50dc4488d06e",
+    "tac_7182feb54b76ac86",
+    "tac_2a084f77f7a86747",
+    "tac_95ffd5070c7ebfb5",
+    "tac_53e1babf8ff9535f"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       0,
+       85976588
+      ],
+      [
+       9,
+       70088809
+      ],
+      [
+       7,
+       70088809
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700111,
+   "hand": [
+    13597785,
+    23434538,
+    24092792,
+    70088809,
+    85976588
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_74572700f0b9cfd7"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700112,
+   "hand": [
+    56651978,
+    70088809,
+    70088809,
+    85976588,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_c36b50dc4488d06e",
+    "tac_2a084f77f7a86747"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       0,
+       85976588
+      ],
+      [
+       9,
+       70088809
+      ],
+      [
+       7,
+       70088809
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700113,
+   "hand": [
+    12375297,
+    13597785,
+    14558127,
+    24092792,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_74572700f0b9cfd7",
+    "tac_f86b61934aa7ac23"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700114,
+   "hand": [
+    13597785,
+    23434538,
+    64491754,
+    85976588,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_74572700f0b9cfd7"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700115,
+   "hand": [
+    14558127,
+    23434538,
+    24092792,
+    64491754,
+    70088809
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       14558127
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700116,
+   "hand": [
+    9742784,
+    12375297,
+    13597785,
+    14558127,
+    64491754
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_a2a710841e95b57c",
+    "tac_f86b61934aa7ac23",
+    "tac_1b3504dd9925c71c"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700117,
+   "hand": [
+    13597785,
+    14558127,
+    59581480,
+    70088809,
+    85976588
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_c345849b03a0738b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700118,
+   "hand": [
+    12375297,
+    13597785,
+    14558127,
+    24092792,
+    56651978
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_74572700f0b9cfd7",
+    "tac_2a084f77f7a86747",
+    "tac_f86b61934aa7ac23"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "expanded_full",
+   "seed": 700119,
+   "hand": [
+    9742784,
+    10266279,
+    24092792,
+    56651978,
+    64491754
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b",
+    "tac_c36b50dc4488d06e",
+    "tac_2a084f77f7a86747"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       9742784
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700100,
+   "hand": [
+    70088809,
+    85976588,
+    85976588,
+    97268402,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700101,
+   "hand": [
+    10266279,
+    12375297,
+    13597785,
+    70088809,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_74572700f0b9cfd7",
+    "tac_f86b61934aa7ac23"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700102,
+   "hand": [
+    14558127,
+    23434538,
+    85976588,
+    85976588,
+    94145021
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700103,
+   "hand": [
+    59581480,
+    85976588,
+    85976588,
+    94145021,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_343b9ec3a5783711",
+    "tac_13156663bca02808"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       2,
+       85976588
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700104,
+   "hand": [
+    10266279,
+    12375297,
+    14558127,
+    70088809,
+    94145021
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_verified": false,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "fixed_attempts": [],
+   "replan": {
+    "status": "abstract_model_not_found",
+    "failure": null,
+    "goal_missing": null
+   },
+   "engines_verified": false
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700105,
+   "hand": [
+    13597785,
+    14558127,
+    24092792,
+    59581480,
+    85976588
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700106,
+   "hand": [
+    23434538,
+    64491754,
+    85976588,
+    94145021,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       23434538
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700107,
+   "hand": [
+    14558127,
+    42141493,
+    56651978,
+    64491754,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b",
+    "tac_c36b50dc4488d06e",
+    "tac_7182feb54b76ac86",
+    "tac_2a084f77f7a86747",
+    "tac_95ffd5070c7ebfb5",
+    "tac_53e1babf8ff9535f"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       14558127
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700108,
+   "hand": [
+    12375297,
+    42141493,
+    42141493,
+    59581480,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_6f7a86b1cbd432a4",
+    "tac_343b9ec3a5783711",
+    "tac_13156663bca02808",
+    "tac_f242c4a4278e3757"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700109,
+   "hand": [
+    9742784,
+    13597785,
+    59581480,
+    59581480,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_a2a710841e95b57c",
+    "tac_c345849b03a0738b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700110,
+   "hand": [
+    56651978,
+    70088809,
+    70088809,
+    85976588,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_c36b50dc4488d06e",
+    "tac_7182feb54b76ac86",
+    "tac_2a084f77f7a86747",
+    "tac_95ffd5070c7ebfb5",
+    "tac_53e1babf8ff9535f"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       0,
+       85976588
+      ],
+      [
+       9,
+       70088809
+      ],
+      [
+       7,
+       70088809
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700111,
+   "hand": [
+    13597785,
+    23434538,
+    24092792,
+    70088809,
+    85976588
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_74572700f0b9cfd7"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700112,
+   "hand": [
+    56651978,
+    70088809,
+    70088809,
+    85976588,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_c36b50dc4488d06e",
+    "tac_2a084f77f7a86747"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       0,
+       85976588
+      ],
+      [
+       9,
+       70088809
+      ],
+      [
+       7,
+       70088809
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700113,
+   "hand": [
+    12375297,
+    13597785,
+    14558127,
+    24092792,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_74572700f0b9cfd7",
+    "tac_f86b61934aa7ac23"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700114,
+   "hand": [
+    13597785,
+    23434538,
+    64491754,
+    85976588,
+    94145021
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_74572700f0b9cfd7"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700115,
+   "hand": [
+    14558127,
+    23434538,
+    24092792,
+    64491754,
+    70088809
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       14558127
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700116,
+   "hand": [
+    9742784,
+    12375297,
+    13597785,
+    14558127,
+    64491754
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_a2a710841e95b57c",
+    "tac_f86b61934aa7ac23",
+    "tac_1b3504dd9925c71c"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700117,
+   "hand": [
+    13597785,
+    14558127,
+    59581480,
+    70088809,
+    85976588
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_c345849b03a0738b"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700118,
+   "hand": [
+    12375297,
+    13597785,
+    14558127,
+    24092792,
+    56651978
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_74572700f0b9cfd7",
+    "tac_2a084f77f7a86747",
+    "tac_f86b61934aa7ac23"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": []
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  },
+  {
+   "deck": "corrected_consistency",
+   "seed": 700119,
+   "hand": [
+    9742784,
+    10266279,
+    24092792,
+    56651978,
+    64491754
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b",
+    "tac_c36b50dc4488d06e",
+    "tac_2a084f77f7a86747"
+   ],
+   "fixed_verified": true,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "fixed_attempts": [
+    {
+     "status": "engine_verified",
+     "failure": null,
+     "assignment": [
+      [
+       1,
+       9742784
+      ]
+     ]
+    }
+   ],
+   "replan": null,
+   "engines_verified": true
+  }
+ ]
+}

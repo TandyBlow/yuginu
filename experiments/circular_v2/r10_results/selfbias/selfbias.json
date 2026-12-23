@@ -1,0 +1,1648 @@
+{
+ "schema": "r10_selfbias_v1",
+ "variable_codes": [
+  10266279,
+  12375297,
+  13597785,
+  24092792,
+  25661743,
+  56651978,
+  59581480,
+  64491754,
+  70488851,
+  85976588,
+  97556336
+ ],
+ "exploration_table": {
+  "10266279": {
+   "code": 10266279,
+   "attempts": 187,
+   "verified_rows": 72,
+   "unique_tactics": 57,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "user_end"
+   ],
+   "status_counts": {
+    "engine_verified": 72,
+    "abstract_model_not_found": 87,
+    "budget_exhausted": 27,
+    "abstract_only": 1
+   },
+   "route_usage": {
+    "required_routes": 2,
+    "actual_cost_routes": 11,
+    "generic_eligible_routes": 69,
+    "actor_routes": 2,
+    "material_routes": 0
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false
+  },
+  "12375297": {
+   "code": 12375297,
+   "attempts": 525,
+   "verified_rows": 142,
+   "unique_tactics": 96,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0003_s1_87188910",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0011_s1_37675907",
+    "t0012_s1_33158448",
+    "t0013_s1_22850702",
+    "t0014_s1_5914858",
+    "t0015_s1_5559570"
+   ],
+   "status_counts": {
+    "engine_verified": 142,
+    "budget_exhausted": 124,
+    "abstract_only": 12,
+    "abstract_model_not_found": 247
+   },
+   "route_usage": {
+    "required_routes": 166,
+    "actual_cost_routes": 11,
+    "generic_eligible_routes": 48,
+    "actor_routes": 128,
+    "material_routes": 165
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false
+  },
+  "13597785": {
+   "code": 13597785,
+   "attempts": 282,
+   "verified_rows": 183,
+   "unique_tactics": 105,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0003_s1_87188910",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0011_s1_37675907",
+    "t0012_s1_33158448",
+    "t0013_s1_22850702",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "engine_verified": 183,
+    "budget_exhausted": 90,
+    "abstract_only": 9
+   },
+   "route_usage": {
+    "required_routes": 65,
+    "actual_cost_routes": 6,
+    "generic_eligible_routes": 48,
+    "actor_routes": 65,
+    "material_routes": 51
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false
+  },
+  "24092792": {
+   "code": 24092792,
+   "attempts": 16,
+   "verified_rows": 6,
+   "unique_tactics": 3,
+   "verified_goals": [
+    "crystal",
+    "hana",
+    "pair"
+   ],
+   "status_counts": {
+    "engine_verified": 6,
+    "budget_exhausted": 2,
+    "abstract_model_not_found": 8
+   },
+   "route_usage": {
+    "required_routes": 42,
+    "actual_cost_routes": 1,
+    "generic_eligible_routes": 31,
+    "actor_routes": 38,
+    "material_routes": 0
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false
+  },
+  "25661743": {
+   "code": 25661743,
+   "attempts": 361,
+   "verified_rows": 77,
+   "unique_tactics": 66,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0003_s1_87188910",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0011_s1_37675907",
+    "t0012_s1_33158448",
+    "t0013_s1_22850702",
+    "t0014_s1_5914858",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "abstract_model_not_found": 126,
+    "engine_verified": 77,
+    "budget_exhausted": 128,
+    "abstract_only": 30
+   },
+   "route_usage": {
+    "required_routes": 21,
+    "actual_cost_routes": 0,
+    "generic_eligible_routes": 4,
+    "actor_routes": 21,
+    "material_routes": 0
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false
+  },
+  "56651978": {
+   "code": 56651978,
+   "attempts": 326,
+   "verified_rows": 137,
+   "unique_tactics": 103,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0012_s1_33158448",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "abstract_model_not_found": 98,
+    "engine_verified": 137,
+    "budget_exhausted": 73,
+    "abstract_only": 18
+   },
+   "route_usage": {
+    "required_routes": 82,
+    "actual_cost_routes": 0,
+    "generic_eligible_routes": 34,
+    "actor_routes": 77,
+    "material_routes": 75
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false
+  },
+  "59581480": {
+   "code": 59581480,
+   "attempts": 348,
+   "verified_rows": 224,
+   "unique_tactics": 171,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0003_s1_87188910",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0011_s1_37675907",
+    "t0012_s1_33158448",
+    "t0013_s1_22850702",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "engine_verified": 224,
+    "budget_exhausted": 109,
+    "abstract_only": 15
+   },
+   "route_usage": {
+    "required_routes": 87,
+    "actual_cost_routes": 1,
+    "generic_eligible_routes": 69,
+    "actor_routes": 87,
+    "material_routes": 61
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false
+  },
+  "64491754": {
+   "code": 64491754,
+   "attempts": 264,
+   "verified_rows": 107,
+   "unique_tactics": 94,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0012_s1_33158448",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "abstract_model_not_found": 17,
+    "engine_verified": 107,
+    "budget_exhausted": 100,
+    "abstract_only": 40
+   },
+   "route_usage": {
+    "required_routes": 90,
+    "actual_cost_routes": 3,
+    "generic_eligible_routes": 31,
+    "actor_routes": 90,
+    "material_routes": 0
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false
+  },
+  "70488851": {
+   "code": 70488851,
+   "attempts": 399,
+   "verified_rows": 105,
+   "unique_tactics": 88,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0012_s1_33158448",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "abstract_model_not_found": 229,
+    "engine_verified": 105,
+    "budget_exhausted": 62,
+    "abstract_only": 3
+   },
+   "route_usage": {
+    "required_routes": 0,
+    "actual_cost_routes": 8,
+    "generic_eligible_routes": 48,
+    "actor_routes": 0,
+    "material_routes": 0
+   },
+   "exploration_class": "generic_cost_or_material_only",
+   "under_explored": false,
+   "no_usable_tactic_observed": false
+  },
+  "85976588": {
+   "code": 85976588,
+   "attempts": 50,
+   "verified_rows": 24,
+   "unique_tactics": 21,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "user_end"
+   ],
+   "status_counts": {
+    "engine_verified": 24,
+    "budget_exhausted": 11,
+    "abstract_model_not_found": 12,
+    "abstract_only": 3
+   },
+   "route_usage": {
+    "required_routes": 52,
+    "actual_cost_routes": 0,
+    "generic_eligible_routes": 69,
+    "actor_routes": 50,
+    "material_routes": 35
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false
+  },
+  "97556336": {
+   "code": 97556336,
+   "attempts": 449,
+   "verified_rows": 144,
+   "unique_tactics": 122,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0003_s1_87188910",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0011_s1_37675907",
+    "t0012_s1_33158448",
+    "t0013_s1_22850702",
+    "t0014_s1_5914858",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "abstract_model_not_found": 152,
+    "abstract_only": 33,
+    "engine_verified": 144,
+    "budget_exhausted": 120
+   },
+   "route_usage": {
+    "required_routes": 61,
+    "actual_cost_routes": 10,
+    "generic_eligible_routes": 48,
+    "actor_routes": 61,
+    "material_routes": 43
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false
+  }
+ },
+ "per_card": [
+  {
+   "code": 10266279,
+   "attempts": 187,
+   "verified_rows": 72,
+   "unique_tactics": 57,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "user_end"
+   ],
+   "status_counts": {
+    "engine_verified": 72,
+    "abstract_model_not_found": 87,
+    "budget_exhausted": 27,
+    "abstract_only": 1
+   },
+   "route_usage": {
+    "required_routes": 2,
+    "actual_cost_routes": 11,
+    "generic_eligible_routes": 69,
+    "actor_routes": 2,
+    "material_routes": 0
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false,
+   "r9_program_copies": 0,
+   "r10_expanded_copies": 2
+  },
+  {
+   "code": 12375297,
+   "attempts": 525,
+   "verified_rows": 142,
+   "unique_tactics": 96,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0003_s1_87188910",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0011_s1_37675907",
+    "t0012_s1_33158448",
+    "t0013_s1_22850702",
+    "t0014_s1_5914858",
+    "t0015_s1_5559570"
+   ],
+   "status_counts": {
+    "engine_verified": 142,
+    "budget_exhausted": 124,
+    "abstract_only": 12,
+    "abstract_model_not_found": 247
+   },
+   "route_usage": {
+    "required_routes": 166,
+    "actual_cost_routes": 11,
+    "generic_eligible_routes": 48,
+    "actor_routes": 128,
+    "material_routes": 165
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false,
+   "r9_program_copies": 3,
+   "r10_expanded_copies": 3
+  },
+  {
+   "code": 13597785,
+   "attempts": 282,
+   "verified_rows": 183,
+   "unique_tactics": 105,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0003_s1_87188910",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0011_s1_37675907",
+    "t0012_s1_33158448",
+    "t0013_s1_22850702",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "engine_verified": 183,
+    "budget_exhausted": 90,
+    "abstract_only": 9
+   },
+   "route_usage": {
+    "required_routes": 65,
+    "actual_cost_routes": 6,
+    "generic_eligible_routes": 48,
+    "actor_routes": 65,
+    "material_routes": 51
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false,
+   "r9_program_copies": 3,
+   "r10_expanded_copies": 3
+  },
+  {
+   "code": 24092792,
+   "attempts": 16,
+   "verified_rows": 6,
+   "unique_tactics": 3,
+   "verified_goals": [
+    "crystal",
+    "hana",
+    "pair"
+   ],
+   "status_counts": {
+    "engine_verified": 6,
+    "budget_exhausted": 2,
+    "abstract_model_not_found": 8
+   },
+   "route_usage": {
+    "required_routes": 42,
+    "actual_cost_routes": 1,
+    "generic_eligible_routes": 31,
+    "actor_routes": 38,
+    "material_routes": 0
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false,
+   "r9_program_copies": 3,
+   "r10_expanded_copies": 3
+  },
+  {
+   "code": 25661743,
+   "attempts": 361,
+   "verified_rows": 77,
+   "unique_tactics": 66,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0003_s1_87188910",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0011_s1_37675907",
+    "t0012_s1_33158448",
+    "t0013_s1_22850702",
+    "t0014_s1_5914858",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "abstract_model_not_found": 126,
+    "engine_verified": 77,
+    "budget_exhausted": 128,
+    "abstract_only": 30
+   },
+   "route_usage": {
+    "required_routes": 21,
+    "actual_cost_routes": 0,
+    "generic_eligible_routes": 4,
+    "actor_routes": 21,
+    "material_routes": 0
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false,
+   "r9_program_copies": 0,
+   "r10_expanded_copies": 0
+  },
+  {
+   "code": 56651978,
+   "attempts": 326,
+   "verified_rows": 137,
+   "unique_tactics": 103,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0012_s1_33158448",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "abstract_model_not_found": 98,
+    "engine_verified": 137,
+    "budget_exhausted": 73,
+    "abstract_only": 18
+   },
+   "route_usage": {
+    "required_routes": 82,
+    "actual_cost_routes": 0,
+    "generic_eligible_routes": 34,
+    "actor_routes": 77,
+    "material_routes": 75
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false,
+   "r9_program_copies": 3,
+   "r10_expanded_copies": 3
+  },
+  {
+   "code": 59581480,
+   "attempts": 348,
+   "verified_rows": 224,
+   "unique_tactics": 171,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0003_s1_87188910",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0011_s1_37675907",
+    "t0012_s1_33158448",
+    "t0013_s1_22850702",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "engine_verified": 224,
+    "budget_exhausted": 109,
+    "abstract_only": 15
+   },
+   "route_usage": {
+    "required_routes": 87,
+    "actual_cost_routes": 1,
+    "generic_eligible_routes": 69,
+    "actor_routes": 87,
+    "material_routes": 61
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false,
+   "r9_program_copies": 3,
+   "r10_expanded_copies": 3
+  },
+  {
+   "code": 64491754,
+   "attempts": 264,
+   "verified_rows": 107,
+   "unique_tactics": 94,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0012_s1_33158448",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "abstract_model_not_found": 17,
+    "engine_verified": 107,
+    "budget_exhausted": 100,
+    "abstract_only": 40
+   },
+   "route_usage": {
+    "required_routes": 90,
+    "actual_cost_routes": 3,
+    "generic_eligible_routes": 31,
+    "actor_routes": 90,
+    "material_routes": 0
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false,
+   "r9_program_copies": 3,
+   "r10_expanded_copies": 3
+  },
+  {
+   "code": 70488851,
+   "attempts": 399,
+   "verified_rows": 105,
+   "unique_tactics": 88,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0012_s1_33158448",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "abstract_model_not_found": 229,
+    "engine_verified": 105,
+    "budget_exhausted": 62,
+    "abstract_only": 3
+   },
+   "route_usage": {
+    "required_routes": 0,
+    "actual_cost_routes": 8,
+    "generic_eligible_routes": 48,
+    "actor_routes": 0,
+    "material_routes": 0
+   },
+   "exploration_class": "generic_cost_or_material_only",
+   "under_explored": false,
+   "no_usable_tactic_observed": false,
+   "r9_program_copies": 0,
+   "r10_expanded_copies": 0
+  },
+  {
+   "code": 85976588,
+   "attempts": 50,
+   "verified_rows": 24,
+   "unique_tactics": 21,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "user_end"
+   ],
+   "status_counts": {
+    "engine_verified": 24,
+    "budget_exhausted": 11,
+    "abstract_model_not_found": 12,
+    "abstract_only": 3
+   },
+   "route_usage": {
+    "required_routes": 52,
+    "actual_cost_routes": 0,
+    "generic_eligible_routes": 69,
+    "actor_routes": 50,
+    "material_routes": 35
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false,
+   "r9_program_copies": 3,
+   "r10_expanded_copies": 3
+  },
+  {
+   "code": 97556336,
+   "attempts": 449,
+   "verified_rows": 144,
+   "unique_tactics": 122,
+   "verified_goals": [
+    "crystal",
+    "full",
+    "full_normal",
+    "hana",
+    "pair",
+    "t0001_s1_98506199",
+    "t0003_s1_87188910",
+    "t0004_s1_84815190",
+    "t0006_s1_78693036",
+    "t0007_s1_73580471",
+    "t0008_s1_60465049",
+    "t0009_s1_50954680",
+    "t0010_s1_42302563",
+    "t0011_s1_37675907",
+    "t0012_s1_33158448",
+    "t0013_s1_22850702",
+    "t0014_s1_5914858",
+    "t0015_s1_5559570",
+    "user_end"
+   ],
+   "status_counts": {
+    "abstract_model_not_found": 152,
+    "abstract_only": 33,
+    "engine_verified": 144,
+    "budget_exhausted": 120
+   },
+   "route_usage": {
+    "required_routes": 61,
+    "actual_cost_routes": 10,
+    "generic_eligible_routes": 48,
+    "actor_routes": 61,
+    "material_routes": 43
+   },
+   "exploration_class": "combo_piece_or_starter",
+   "under_explored": false,
+   "no_usable_tactic_observed": false,
+   "r9_program_copies": 2,
+   "r10_expanded_copies": 0
+  }
+ ],
+ "research_decks": {
+  "yushen_heavy": {
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 3,
+    "12375297": 3,
+    "13597785": 3,
+    "14558127": 3,
+    "23434538": 1,
+    "25661743": 3,
+    "42141493": 3,
+    "56651978": 2,
+    "59438930": 1,
+    "59581480": 3,
+    "70088809": 3,
+    "70488851": 3,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 3
+   },
+   "main_size": 40
+  },
+  "balanced": {
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 3,
+    "12375297": 2,
+    "13597785": 2,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 2,
+    "25661743": 2,
+    "42141493": 3,
+    "56651978": 2,
+    "59438930": 1,
+    "59581480": 2,
+    "64491754": 2,
+    "70088809": 3,
+    "70488851": 2,
+    "85976588": 2,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 2
+   },
+   "main_size": 40
+  },
+  "under_explored_focus": {
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 3,
+    "12375297": 2,
+    "13597785": 2,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 2,
+    "25661743": 3,
+    "42141493": 3,
+    "56651978": 1,
+    "59438930": 1,
+    "59581480": 2,
+    "64491754": 1,
+    "70088809": 3,
+    "70488851": 3,
+    "85976588": 1,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 3
+   },
+   "main_size": 40
+  }
+ },
+ "research_rows": [
+  {
+   "research_deck": "yushen_heavy",
+   "seed": 810001,
+   "goal": "full",
+   "hand": [
+    12375297,
+    13597785,
+    14558127,
+    14558127,
+    97556336
+   ],
+   "status": "budget_exhausted",
+   "engine_verified": false
+  },
+  {
+   "research_deck": "yushen_heavy",
+   "seed": 810001,
+   "goal": "hana",
+   "hand": [
+    12375297,
+    13597785,
+    14558127,
+    14558127,
+    97556336
+   ],
+   "status": "engine_verified",
+   "engine_verified": true,
+   "embeddable": {
+    "ok": true,
+    "reasons": [],
+    "generic_assignment": [],
+    "total_main": 2
+   }
+  },
+  {
+   "research_deck": "yushen_heavy",
+   "seed": 810002,
+   "goal": "full",
+   "hand": [
+    12375297,
+    42141493,
+    56651978,
+    97556336,
+    97556336
+   ],
+   "status": "budget_exhausted",
+   "engine_verified": false
+  },
+  {
+   "research_deck": "yushen_heavy",
+   "seed": 810002,
+   "goal": "hana",
+   "hand": [
+    12375297,
+    42141493,
+    56651978,
+    97556336,
+    97556336
+   ],
+   "status": "engine_verified",
+   "engine_verified": true,
+   "embeddable": {
+    "ok": true,
+    "reasons": [],
+    "generic_assignment": [
+     10266279
+    ],
+    "total_main": 3
+   }
+  },
+  {
+   "research_deck": "balanced",
+   "seed": 810001,
+   "goal": "full",
+   "hand": [
+    12375297,
+    14558127,
+    14558127,
+    23434538,
+    97268402
+   ],
+   "status": "abstract_model_not_found",
+   "engine_verified": false
+  },
+  {
+   "research_deck": "balanced",
+   "seed": 810001,
+   "goal": "hana",
+   "hand": [
+    12375297,
+    14558127,
+    14558127,
+    23434538,
+    97268402
+   ],
+   "status": "abstract_model_not_found",
+   "engine_verified": false
+  },
+  {
+   "research_deck": "balanced",
+   "seed": 810002,
+   "goal": "full",
+   "hand": [
+    13597785,
+    42141493,
+    56651978,
+    97268402,
+    97556336
+   ],
+   "status": "budget_exhausted",
+   "engine_verified": false
+  },
+  {
+   "research_deck": "balanced",
+   "seed": 810002,
+   "goal": "hana",
+   "hand": [
+    13597785,
+    42141493,
+    56651978,
+    97268402,
+    97556336
+   ],
+   "status": "engine_verified",
+   "engine_verified": true,
+   "embeddable": {
+    "ok": true,
+    "reasons": [],
+    "generic_assignment": [
+     10266279
+    ],
+    "total_main": 3
+   }
+  },
+  {
+   "research_deck": "under_explored_focus",
+   "seed": 810001,
+   "goal": "full",
+   "hand": [
+    12375297,
+    14558127,
+    14558127,
+    23434538,
+    97556336
+   ],
+   "status": "budget_exhausted",
+   "engine_verified": false
+  },
+  {
+   "research_deck": "under_explored_focus",
+   "seed": 810001,
+   "goal": "hana",
+   "hand": [
+    12375297,
+    14558127,
+    14558127,
+    23434538,
+    97556336
+   ],
+   "status": "budget_exhausted",
+   "engine_verified": false
+  },
+  {
+   "research_deck": "under_explored_focus",
+   "seed": 810002,
+   "goal": "full",
+   "hand": [
+    13597785,
+    42141493,
+    56651978,
+    97556336,
+    97556336
+   ],
+   "status": "budget_exhausted",
+   "engine_verified": false
+  },
+  {
+   "research_deck": "under_explored_focus",
+   "seed": 810002,
+   "goal": "hana",
+   "hand": [
+    13597785,
+    42141493,
+    56651978,
+    97556336,
+    97556336
+   ],
+   "status": "engine_verified",
+   "engine_verified": true,
+   "embeddable": {
+    "ok": true,
+    "reasons": [],
+    "generic_assignment": [
+     10266279
+    ],
+    "total_main": 3
+   }
+  }
+ ],
+ "embeddable_new_routes": [
+  {
+   "deck": "yushen_heavy",
+   "seed": 810001,
+   "goal": "hana",
+   "signature": "(((12375297, 1), (13597785, 1)), (), ((84815190, 1),), ())",
+   "hand_min": {
+    "12375297": 1,
+    "13597785": 1
+   },
+   "deck_min": {},
+   "extra_min": {
+    "84815190": 1
+   },
+   "generic": [],
+   "states": [
+    {
+     "zones": {
+      "field": {
+       "84815190": 1
+      },
+      "faceup_szone": {},
+      "set_szone": {},
+      "hand": {
+       "97556336": 1,
+       "14558127": 2
+      },
+      "grave": {
+       "12375297": 1,
+       "13597785": 1
+      },
+      "removed": {},
+      "overlays": {}
+     },
+     "deck_total": 35,
+     "normal_used": true
+    }
+   ],
+   "embeddable": {
+    "ok": true,
+    "reasons": [],
+    "generic_assignment": [],
+    "total_main": 2
+   },
+   "novel": false
+  },
+  {
+   "deck": "yushen_heavy",
+   "seed": 810002,
+   "goal": "hana",
+   "signature": "(((56651978, 1),), ((12375297, 1),), ((84815190, 1),), ((0, (10266279, 12375297, 13597785, 59581480)),))",
+   "hand_min": {
+    "56651978": 1
+   },
+   "deck_min": {
+    "12375297": 1
+   },
+   "extra_min": {
+    "84815190": 1
+   },
+   "generic": [
+    {
+     "step": 0,
+     "actor": 56651978,
+     "effect_id": "e1",
+     "target": 56651978,
+     "filter": {
+      "setcards": [
+       472
+      ],
+      "type_masks": [],
+      "race_bits": 0,
+      "attribute_bits": 0,
+      "link_race_bits": 0,
+      "link_type_bits": 0,
+      "level_max": null,
+      "level_min": null,
+      "level_eq": null,
+      "link_max": null,
+      "link_min": null,
+      "attack_max": null,
+      "attack_min": null,
+      "attack_eq": null,
+      "summon_type_normal": false,
+      "sequence_eq": [],
+      "sequence_ne": [],
+      "attribute_diff": false,
+      "not_self": false,
+      "not_codes": [],
+      "code_eq": null,
+      "is_tuner": false,
+      "is_not_tuner": false,
+      "is_faceup": false,
+      "is_facedown": false,
+      "is_continuous_spell": false,
+      "is_continuous_trap": false,
+      "locations": []
+     },
+     "eligible": [
+      10266279,
+      12375297,
+      13597785,
+      59581480
+     ],
+     "actual_code": 12375297,
+     "need": 1
+    }
+   ],
+   "states": [
+    {
+     "zones": {
+      "field": {
+       "84815190": 1
+      },
+      "faceup_szone": {},
+      "set_szone": {},
+      "hand": {
+       "97556336": 2,
+       "42141493": 1
+      },
+      "grave": {
+       "12375297": 2,
+       "56651978": 1
+      },
+      "removed": {},
+      "overlays": {}
+     },
+     "deck_total": 34,
+     "normal_used": false
+    }
+   ],
+   "embeddable": {
+    "ok": true,
+    "reasons": [],
+    "generic_assignment": [
+     10266279
+    ],
+    "total_main": 3
+   },
+   "novel": true
+  },
+  {
+   "deck": "balanced",
+   "seed": 810002,
+   "goal": "hana",
+   "signature": "(((56651978, 1),), ((12375297, 1),), ((84815190, 1),), ((0, (10266279, 12375297, 13597785, 24092792, 59581480, 64491754, 85976588)),))",
+   "hand_min": {
+    "56651978": 1
+   },
+   "deck_min": {
+    "12375297": 1
+   },
+   "extra_min": {
+    "84815190": 1
+   },
+   "generic": [
+    {
+     "step": 0,
+     "actor": 56651978,
+     "effect_id": "e1",
+     "target": 56651978,
+     "filter": {
+      "setcards": [
+       472
+      ],
+      "type_masks": [],
+      "race_bits": 0,
+      "attribute_bits": 0,
+      "link_race_bits": 0,
+      "link_type_bits": 0,
+      "level_max": null,
+      "level_min": null,
+      "level_eq": null,
+      "link_max": null,
+      "link_min": null,
+      "attack_max": null,
+      "attack_min": null,
+      "attack_eq": null,
+      "summon_type_normal": false,
+      "sequence_eq": [],
+      "sequence_ne": [],
+      "attribute_diff": false,
+      "not_self": false,
+      "not_codes": [],
+      "code_eq": null,
+      "is_tuner": false,
+      "is_not_tuner": false,
+      "is_faceup": false,
+      "is_facedown": false,
+      "is_continuous_spell": false,
+      "is_continuous_trap": false,
+      "locations": []
+     },
+     "eligible": [
+      10266279,
+      12375297,
+      13597785,
+      24092792,
+      59581480,
+      64491754,
+      85976588
+     ],
+     "actual_code": 13597785,
+     "need": 1
+    }
+   ],
+   "states": [
+    {
+     "zones": {
+      "field": {
+       "84815190": 1
+      },
+      "faceup_szone": {},
+      "set_szone": {},
+      "hand": {
+       "97268402": 1,
+       "42141493": 1,
+       "97556336": 1
+      },
+      "grave": {
+       "13597785": 1,
+       "56651978": 1,
+       "12375297": 1
+      },
+      "removed": {},
+      "overlays": {}
+     },
+     "deck_total": 34,
+     "normal_used": false
+    }
+   ],
+   "embeddable": {
+    "ok": true,
+    "reasons": [],
+    "generic_assignment": [
+     10266279
+    ],
+    "total_main": 3
+   },
+   "novel": false
+  },
+  {
+   "deck": "under_explored_focus",
+   "seed": 810002,
+   "goal": "hana",
+   "signature": "(((56651978, 1),), ((12375297, 1),), ((84815190, 1),), ((0, (10266279, 12375297, 13597785, 24092792, 59581480, 64491754, 85976588)),))",
+   "hand_min": {
+    "56651978": 1
+   },
+   "deck_min": {
+    "12375297": 1
+   },
+   "extra_min": {
+    "84815190": 1
+   },
+   "generic": [
+    {
+     "step": 0,
+     "actor": 56651978,
+     "effect_id": "e1",
+     "target": 56651978,
+     "filter": {
+      "setcards": [
+       472
+      ],
+      "type_masks": [],
+      "race_bits": 0,
+      "attribute_bits": 0,
+      "link_race_bits": 0,
+      "link_type_bits": 0,
+      "level_max": null,
+      "level_min": null,
+      "level_eq": null,
+      "link_max": null,
+      "link_min": null,
+      "attack_max": null,
+      "attack_min": null,
+      "attack_eq": null,
+      "summon_type_normal": false,
+      "sequence_eq": [],
+      "sequence_ne": [],
+      "attribute_diff": false,
+      "not_self": false,
+      "not_codes": [],
+      "code_eq": null,
+      "is_tuner": false,
+      "is_not_tuner": false,
+      "is_faceup": false,
+      "is_facedown": false,
+      "is_continuous_spell": false,
+      "is_continuous_trap": false,
+      "locations": []
+     },
+     "eligible": [
+      10266279,
+      12375297,
+      13597785,
+      24092792,
+      59581480,
+      64491754,
+      85976588
+     ],
+     "actual_code": 13597785,
+     "need": 1
+    }
+   ],
+   "states": [
+    {
+     "zones": {
+      "field": {
+       "84815190": 1
+      },
+      "faceup_szone": {},
+      "set_szone": {},
+      "hand": {
+       "97556336": 2,
+       "42141493": 1
+      },
+      "grave": {
+       "13597785": 1,
+       "56651978": 1,
+       "12375297": 1
+      },
+      "removed": {},
+      "overlays": {}
+     },
+     "deck_total": 34,
+     "normal_used": false
+    }
+   ],
+   "embeddable": {
+    "ok": true,
+    "reasons": [],
+    "generic_assignment": [
+     10266279
+    ],
+    "total_main": 3
+   },
+   "novel": false
+  }
+ ],
+ "novel_signature_count": 1,
+ "rejected_new_route_count": 0,
+ "reachability_questions": [
+  {
+   "card": 70488851,
+   "name": "混绝狱神 比托利姆",
+   "effect_id": "e0",
+   "kind": "other",
+   "event": null,
+   "ranges": [],
+   "categories": [],
+   "actions": [],
+   "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e0 (other, event=None, ranges=[], actions=[]) reach full/pair/hana/crystal from a legal hand?",
+   "card_exploration_class": "generic_cost_or_material_only",
+   "attempts": 399,
+   "verified_rows": 105,
+   "status_counts": {
+    "abstract_model_not_found": 229,
+    "engine_verified": 105,
+    "budget_exhausted": 62,
+    "abstract_only": 3
+   },
+   "missing_operation_hints": [
+    "missing_pendulum_placement_from_hand"
+   ]
+  },
+  {
+   "card": 70488851,
+   "name": "混绝狱神 比托利姆",
+   "effect_id": "e1",
+   "kind": "ignition",
+   "event": null,
+   "ranges": [
+    "LOCATION_PZONE"
+   ],
+   "categories": [
+    "CATEGORY_ATKCHANGE",
+    "CATEGORY_DESTROY",
+    "CATEGORY_SPECIAL_SUMMON"
+   ],
+   "actions": [
+    "special_summon"
+   ],
+   "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e1 (ignition, event=None, ranges=['LOCATION_PZONE'], actions=['special_summon']) reach full/pair/hana/crystal from a legal hand?",
+   "card_exploration_class": "generic_cost_or_material_only",
+   "attempts": 399,
+   "verified_rows": 105,
+   "status_counts": {
+    "abstract_model_not_found": 229,
+    "engine_verified": 105,
+    "budget_exhausted": 62,
+    "abstract_only": 3
+   },
+   "missing_operation_hints": [
+    "missing_pendulum_placement_from_hand",
+    "missing_pzone_trigger_or_cost_semantics"
+   ]
+  },
+  {
+   "card": 70488851,
+   "name": "混绝狱神 比托利姆",
+   "effect_id": "e2",
+   "kind": "field",
+   "event": null,
+   "ranges": [
+    "LOCATION_EXTRA",
+    "LOCATION_GRAVE"
+   ],
+   "categories": [],
+   "actions": [],
+   "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e2 (field, event=None, ranges=['LOCATION_EXTRA', 'LOCATION_GRAVE'], actions=[]) reach full/pair/hana/crystal from a legal hand?",
+   "card_exploration_class": "generic_cost_or_material_only",
+   "attempts": 399,
+   "verified_rows": 105,
+   "status_counts": {
+    "abstract_model_not_found": 229,
+    "engine_verified": 105,
+    "budget_exhausted": 62,
+    "abstract_only": 3
+   },
+   "missing_operation_hints": [
+    "missing_pendulum_placement_from_hand",
+    "missing_special_summon_procedure"
+   ]
+  },
+  {
+   "card": 70488851,
+   "name": "混绝狱神 比托利姆",
+   "effect_id": "e3",
+   "kind": "trigger_optional",
+   "event": "EVENT_TO_DECK",
+   "ranges": [],
+   "categories": [
+    "CATEGORY_SEARCH",
+    "CATEGORY_TOHAND"
+   ],
+   "actions": [
+    "to_hand"
+   ],
+   "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e3 (trigger_optional, event=EVENT_TO_DECK, ranges=[], actions=['to_hand']) reach full/pair/hana/crystal from a legal hand?",
+   "card_exploration_class": "generic_cost_or_material_only",
+   "attempts": 399,
+   "verified_rows": 105,
+   "status_counts": {
+    "abstract_model_not_found": 229,
+    "engine_verified": 105,
+    "budget_exhausted": 62,
+    "abstract_only": 3
+   },
+   "missing_operation_hints": [
+    "missing_pendulum_placement_from_hand",
+    "return_to_deck_trigger"
+   ]
+  },
+  {
+   "card": 70488851,
+   "name": "混绝狱神 比托利姆",
+   "effect_id": "e4",
+   "kind": "trigger_forced",
+   "event": "EVENT_SPSUMMON_SUCCESS",
+   "ranges": [],
+   "categories": [
+    "CATEGORY_REMOVE"
+   ],
+   "actions": [],
+   "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e4 (trigger_forced, event=EVENT_SPSUMMON_SUCCESS, ranges=[], actions=[]) reach full/pair/hana/crystal from a legal hand?",
+   "card_exploration_class": "generic_cost_or_material_only",
+   "attempts": 399,
+   "verified_rows": 105,
+   "status_counts": {
+    "abstract_model_not_found": 229,
+    "engine_verified": 105,
+    "budget_exhausted": 62,
+    "abstract_only": 3
+   },
+   "missing_operation_hints": [
+    "missing_pendulum_placement_from_hand"
+   ]
+  },
+  {
+   "card": 70488851,
+   "name": "混绝狱神 比托利姆",
+   "effect_id": "e5",
+   "kind": "other",
+   "event": null,
+   "ranges": [
+    "LOCATION_MZONE"
+   ],
+   "categories": [],
+   "actions": [],
+   "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e5 (other, event=None, ranges=['LOCATION_MZONE'], actions=[]) reach full/pair/hana/crystal from a legal hand?",
+   "card_exploration_class": "generic_cost_or_material_only",
+   "attempts": 399,
+   "verified_rows": 105,
+   "status_counts": {
+    "abstract_model_not_found": 229,
+    "engine_verified": 105,
+    "budget_exhausted": 62,
+    "abstract_only": 3
+   },
+   "missing_operation_hints": [
+    "missing_pendulum_placement_from_hand"
+   ]
+  }
+ ],
+ "historical_r9_routes_retained": true,
+ "route_count_r10": 173,
+ "elapsed_sec": 9.805
+}

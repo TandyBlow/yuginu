@@ -1,0 +1,47 @@
+{
+ "schema": "r10_constraints_monotonicity_v1",
+ "levels": {
+  "1": {
+   "deck_count": 7,
+   "best_numerator": 3,
+   "best_percent": 50.0,
+   "best_variable_counts": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1
+   },
+   "subset_of_previous": true
+  },
+  "2": {
+   "deck_count": 357,
+   "best_numerator": 6,
+   "best_percent": 100.0,
+   "best_variable_counts": {
+    "1": 2,
+    "2": 2,
+    "3": 2
+   },
+   "subset_of_previous": true
+  },
+  "3": {
+   "deck_count": 728,
+   "best_numerator": 6,
+   "best_percent": 100.0,
+   "best_variable_counts": {
+    "1": 2,
+    "2": 2,
+    "3": 2
+   },
+   "subset_of_previous": true
+  }
+ },
+ "real_pool_1copy": {
+  "distinct_codes": 19,
+  "feasible": false,
+  "reason": "40 distinct required; pool has fewer than 40 codes"
+ },
+ "elapsed_sec": 0.107
+}

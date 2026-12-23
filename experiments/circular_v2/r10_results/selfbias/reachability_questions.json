@@ -1,0 +1,163 @@
+[
+ {
+  "card": 70488851,
+  "name": "混绝狱神 比托利姆",
+  "effect_id": "e0",
+  "kind": "other",
+  "event": null,
+  "ranges": [],
+  "categories": [],
+  "actions": [],
+  "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e0 (other, event=None, ranges=[], actions=[]) reach full/pair/hana/crystal from a legal hand?",
+  "card_exploration_class": "generic_cost_or_material_only",
+  "attempts": 399,
+  "verified_rows": 105,
+  "status_counts": {
+   "abstract_model_not_found": 229,
+   "engine_verified": 105,
+   "budget_exhausted": 62,
+   "abstract_only": 3
+  },
+  "missing_operation_hints": [
+   "missing_pendulum_placement_from_hand"
+  ]
+ },
+ {
+  "card": 70488851,
+  "name": "混绝狱神 比托利姆",
+  "effect_id": "e1",
+  "kind": "ignition",
+  "event": null,
+  "ranges": [
+   "LOCATION_PZONE"
+  ],
+  "categories": [
+   "CATEGORY_ATKCHANGE",
+   "CATEGORY_DESTROY",
+   "CATEGORY_SPECIAL_SUMMON"
+  ],
+  "actions": [
+   "special_summon"
+  ],
+  "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e1 (ignition, event=None, ranges=['LOCATION_PZONE'], actions=['special_summon']) reach full/pair/hana/crystal from a legal hand?",
+  "card_exploration_class": "generic_cost_or_material_only",
+  "attempts": 399,
+  "verified_rows": 105,
+  "status_counts": {
+   "abstract_model_not_found": 229,
+   "engine_verified": 105,
+   "budget_exhausted": 62,
+   "abstract_only": 3
+  },
+  "missing_operation_hints": [
+   "missing_pendulum_placement_from_hand",
+   "missing_pzone_trigger_or_cost_semantics"
+  ]
+ },
+ {
+  "card": 70488851,
+  "name": "混绝狱神 比托利姆",
+  "effect_id": "e2",
+  "kind": "field",
+  "event": null,
+  "ranges": [
+   "LOCATION_EXTRA",
+   "LOCATION_GRAVE"
+  ],
+  "categories": [],
+  "actions": [],
+  "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e2 (field, event=None, ranges=['LOCATION_EXTRA', 'LOCATION_GRAVE'], actions=[]) reach full/pair/hana/crystal from a legal hand?",
+  "card_exploration_class": "generic_cost_or_material_only",
+  "attempts": 399,
+  "verified_rows": 105,
+  "status_counts": {
+   "abstract_model_not_found": 229,
+   "engine_verified": 105,
+   "budget_exhausted": 62,
+   "abstract_only": 3
+  },
+  "missing_operation_hints": [
+   "missing_pendulum_placement_from_hand",
+   "missing_special_summon_procedure"
+  ]
+ },
+ {
+  "card": 70488851,
+  "name": "混绝狱神 比托利姆",
+  "effect_id": "e3",
+  "kind": "trigger_optional",
+  "event": "EVENT_TO_DECK",
+  "ranges": [],
+  "categories": [
+   "CATEGORY_SEARCH",
+   "CATEGORY_TOHAND"
+  ],
+  "actions": [
+   "to_hand"
+  ],
+  "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e3 (trigger_optional, event=EVENT_TO_DECK, ranges=[], actions=['to_hand']) reach full/pair/hana/crystal from a legal hand?",
+  "card_exploration_class": "generic_cost_or_material_only",
+  "attempts": 399,
+  "verified_rows": 105,
+  "status_counts": {
+   "abstract_model_not_found": 229,
+   "engine_verified": 105,
+   "budget_exhausted": 62,
+   "abstract_only": 3
+  },
+  "missing_operation_hints": [
+   "missing_pendulum_placement_from_hand",
+   "return_to_deck_trigger"
+  ]
+ },
+ {
+  "card": 70488851,
+  "name": "混绝狱神 比托利姆",
+  "effect_id": "e4",
+  "kind": "trigger_forced",
+  "event": "EVENT_SPSUMMON_SUCCESS",
+  "ranges": [],
+  "categories": [
+   "CATEGORY_REMOVE"
+  ],
+  "actions": [],
+  "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e4 (trigger_forced, event=EVENT_SPSUMMON_SUCCESS, ranges=[], actions=[]) reach full/pair/hana/crystal from a legal hand?",
+  "card_exploration_class": "generic_cost_or_material_only",
+  "attempts": 399,
+  "verified_rows": 105,
+  "status_counts": {
+   "abstract_model_not_found": 229,
+   "engine_verified": 105,
+   "budget_exhausted": 62,
+   "abstract_only": 3
+  },
+  "missing_operation_hints": [
+   "missing_pendulum_placement_from_hand"
+  ]
+ },
+ {
+  "card": 70488851,
+  "name": "混绝狱神 比托利姆",
+  "effect_id": "e5",
+  "kind": "other",
+  "event": null,
+  "ranges": [
+   "LOCATION_MZONE"
+  ],
+  "categories": [],
+  "actions": [],
+  "question": "Can card 70488851 (混绝狱神 比托利姆) using effect e5 (other, event=None, ranges=['LOCATION_MZONE'], actions=[]) reach full/pair/hana/crystal from a legal hand?",
+  "card_exploration_class": "generic_cost_or_material_only",
+  "attempts": 399,
+  "verified_rows": 105,
+  "status_counts": {
+   "abstract_model_not_found": 229,
+   "engine_verified": 105,
+   "budget_exhausted": 62,
+   "abstract_only": 3
+  },
+  "missing_operation_hints": [
+   "missing_pendulum_placement_from_hand"
+  ]
+ }
+]

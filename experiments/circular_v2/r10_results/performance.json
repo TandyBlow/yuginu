@@ -1,0 +1,99 @@
+{
+ "schema": "r10_performance_v1",
+ "artifacts": {
+  "discovery": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\discovery\\matrix_r10.json",
+   "exists": true,
+   "size_bytes": 18671448,
+   "elapsed_sec": 216.9658
+  },
+  "reoptimize": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\reoptimize\\decks.json",
+   "exists": true,
+   "size_bytes": 64659,
+   "elapsed_sec": 191.756
+  },
+  "ablation": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\ablation\\ablation.json",
+   "exists": true,
+   "size_bytes": 61650,
+   "elapsed_sec": 292.831,
+   "opt_sec": 216.932,
+   "full_routes_E": 27
+  },
+  "exchange": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\exchange\\exchange.json",
+   "exists": true,
+   "size_bytes": 8742684,
+   "elapsed_sec": 511.485,
+   "eval_sec": 510.833,
+   "unique_decks_evaluated": 1241,
+   "matrix_rows_count": 567,
+   "marginal_rows_count": 2085
+  },
+  "synergy": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\synergy\\synergy.json",
+   "exists": true,
+   "size_bytes": 161027,
+   "elapsed_sec": 133.154,
+   "eval_sec": 132.684,
+   "unique_decks_evaluated": 201,
+   "affordable_combinations": 156
+  },
+  "synergy_engine": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\synergy\\synergy_engine.json",
+   "exists": true,
+   "size_bytes": 25408,
+   "elapsed_sec": 63.061
+  },
+  "deadcard": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\deadcard\\deadcard.json",
+   "exists": true,
+   "size_bytes": 45293,
+   "elapsed_sec": 6.351
+  },
+  "selfbias": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\selfbias\\selfbias.json",
+   "exists": true,
+   "size_bytes": 37104,
+   "elapsed_sec": 9.805,
+   "route_count_r10": 173
+  },
+  "selfbias_recompute": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\selfbias\\recompute_after_new_tactics.json",
+   "exists": true,
+   "size_bytes": 4992,
+   "elapsed_sec": 10.867
+  },
+  "yushen": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\yushen\\yushen_diagnosis.json",
+   "exists": true,
+   "size_bytes": 53652,
+   "elapsed_sec": 3.577
+  },
+  "coverage_compare": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\audit\\coverage_comparison.json",
+   "exists": true,
+   "size_bytes": 26149,
+   "elapsed_sec": 7.956
+  },
+  "constraints": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\constraints\\monotonicity.json",
+   "exists": true,
+   "size_bytes": 860,
+   "elapsed_sec": 0.107
+  },
+  "engine_verify": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\engine_verify\\engine_verify.json",
+   "exists": true,
+   "size_bytes": 397027,
+   "elapsed_sec": 219.49
+  },
+  "engine_verify_dev20": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\engine_verify\\dev20\\engine_verify.json",
+   "exists": true,
+   "size_bytes": 57817,
+   "elapsed_sec": 40.696
+  }
+ }
+}

@@ -1,0 +1,1304 @@
+{
+ "schema": "r10_synergy_engine_v1",
+ "seeds": [
+  850000,
+  850001,
+  850002,
+  850003,
+  850004,
+  850005,
+  850006,
+  850007
+ ],
+ "cases": [
+  {
+   "case": 0,
+   "label": "positive",
+   "base": "original",
+   "ref_pair": [
+    14558127,
+    42141493
+   ],
+   "A": 24092792,
+   "B": 85976588,
+   "A_name": "耀圣之诗～狂奏之狂想曲～",
+   "B_name": "耀圣之月诗 福尔图娜",
+   "math_I_full": 0.00590418,
+   "I_math_sample": 0.0,
+   "rates_math": [
+    0.625,
+    0.625,
+    0.75,
+    0.75
+   ],
+   "I_engine": 0.0,
+   "rates_engine": [
+    0.75,
+    0.75,
+    0.75,
+    0.75
+   ],
+   "deck_sizes": {
+    "00": 40,
+    "10": 40,
+    "01": 40,
+    "11": 40
+   },
+   "decks": {
+    "00": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 3,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "10": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 2,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "01": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 3,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 2,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 2,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "11": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 2,
+     "25661743": 3,
+     "42141493": 2,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 2,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    }
+   },
+   "records": {
+    "00": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "math_negative_engine_unknown"
+     }
+    ],
+    "10": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "math_negative_engine_unknown"
+     }
+    ],
+    "01": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     }
+    ],
+    "11": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     }
+    ]
+   }
+  },
+  {
+   "case": 1,
+   "label": "positive",
+   "base": "original",
+   "ref_pair": [
+    14558127,
+    42141493
+   ],
+   "A": 24092792,
+   "B": 64491754,
+   "A_name": "耀圣之诗～狂奏之狂想曲～",
+   "B_name": "耀圣之诗～回乡之平行体～",
+   "math_I_full": 0.00227505,
+   "I_math_sample": 0.0,
+   "rates_math": [
+    0.625,
+    0.625,
+    0.625,
+    0.625
+   ],
+   "I_engine": 0.0,
+   "rates_engine": [
+    0.75,
+    0.75,
+    0.75,
+    0.75
+   ],
+   "deck_sizes": {
+    "00": 40,
+    "10": 40,
+    "01": 40,
+    "11": 40
+   },
+   "decks": {
+    "00": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 3,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "10": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 2,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "01": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 3,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 2,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 3,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "11": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 2,
+     "25661743": 3,
+     "42141493": 2,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 3,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    }
+   },
+   "records": {
+    "00": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "math_negative_engine_unknown"
+     }
+    ],
+    "10": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "math_negative_engine_unknown"
+     }
+    ],
+    "01": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "math_negative_engine_unknown"
+     }
+    ],
+    "11": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "math_negative_engine_unknown"
+     }
+    ]
+   }
+  },
+  {
+   "case": 2,
+   "label": "negative",
+   "base": "original",
+   "ref_pair": [
+    14558127,
+    14558127
+   ],
+   "A": 12375297,
+   "B": 85976588,
+   "A_name": "耀圣诗之狱神精",
+   "B_name": "耀圣之月诗 福尔图娜",
+   "math_I_full": -0.00430086,
+   "I_math_sample": 0.0,
+   "rates_math": [
+    0.625,
+    0.625,
+    0.5,
+    0.5
+   ],
+   "I_engine": 0.0,
+   "rates_engine": [
+    0.75,
+    0.75,
+    0.625,
+    0.625
+   ],
+   "deck_sizes": {
+    "00": 40,
+    "10": 40,
+    "01": 40,
+    "11": 40
+   },
+   "decks": {
+    "00": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 3,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "10": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 3,
+     "13597785": 3,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "01": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 2,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "11": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 3,
+     "13597785": 3,
+     "14558127": 1,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 2,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    }
+   },
+   "records": {
+    "00": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "math_negative_engine_unknown"
+     }
+    ],
+    "10": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "math_negative_engine_unknown"
+     }
+    ],
+    "01": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     }
+    ],
+    "11": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     }
+    ]
+   }
+  },
+  {
+   "case": 3,
+   "label": "negative",
+   "base": "original",
+   "ref_pair": [
+    14558127,
+    14558127
+   ],
+   "A": 85976588,
+   "B": 97556336,
+   "A_name": "耀圣之月诗 福尔图娜",
+   "B_name": "无垢者 米底乌斯",
+   "math_I_full": -0.00198478,
+   "I_math_sample": 0.125,
+   "rates_math": [
+    0.625,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "I_engine": 0.125,
+   "rates_engine": [
+    0.75,
+    0.625,
+    0.5,
+    0.5
+   ],
+   "deck_sizes": {
+    "00": 40,
+    "10": 40,
+    "01": 40,
+    "11": 40
+   },
+   "decks": {
+    "00": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 3,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "10": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 2,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "01": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 3
+    },
+    "11": {
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 2,
+     "13597785": 3,
+     "14558127": 1,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "85976588": 2,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 3
+    }
+   },
+   "records": {
+    "00": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "math_negative_engine_unknown"
+     }
+    ],
+    "10": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": true,
+      "outcome": "math_negative_engine_true"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     }
+    ],
+    "01": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     }
+    ],
+    "11": [
+     {
+      "seed": 850000,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850001,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850002,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850003,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850004,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850005,
+      "math": true,
+      "verified": true,
+      "outcome": "true_positive"
+     },
+     {
+      "seed": 850006,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     },
+     {
+      "seed": 850007,
+      "math": false,
+      "verified": false,
+      "outcome": "unknown_budget"
+     }
+    ]
+   }
+  }
+ ],
+ "elapsed_sec": 63.061
+}

@@ -1,0 +1,2680 @@
+{
+ "schema": "r10_yushen_diagnosis_v1",
+ "statuses": {
+  "97556336": {
+   "name": "无垢者 米底乌斯",
+   "configs": {
+    "single_plus_any_cost": {
+     "rows": 21,
+     "statuses": {
+      "engine_verified": 15,
+      "budget_exhausted": 6
+     },
+     "verified_goals": [
+      "crystal",
+      "hana",
+      "t0001_s1_98506199",
+      "t0003_s1_87188910",
+      "t0004_s1_84815190",
+      "t0006_s1_78693036",
+      "t0007_s1_73580471",
+      "t0008_s1_60465049",
+      "t0009_s1_50954680",
+      "t0010_s1_42302563",
+      "t0011_s1_37675907",
+      "t0012_s1_33158448",
+      "t0013_s1_22850702",
+      "t0014_s1_5914858",
+      "t0015_s1_5559570"
+     ]
+    },
+    "single_plus_archetype": {
+     "rows": 21,
+     "statuses": {
+      "engine_verified": 13,
+      "budget_exhausted": 8
+     },
+     "verified_goals": [
+      "hana",
+      "t0001_s1_98506199",
+      "t0003_s1_87188910",
+      "t0004_s1_84815190",
+      "t0006_s1_78693036",
+      "t0007_s1_73580471",
+      "t0008_s1_60465049",
+      "t0010_s1_42302563",
+      "t0011_s1_37675907",
+      "t0012_s1_33158448",
+      "t0013_s1_22850702",
+      "t0014_s1_5914858",
+      "t0015_s1_5559570"
+     ]
+    },
+    "single_strict": {
+     "rows": 21,
+     "statuses": {
+      "engine_verified": 14,
+      "budget_exhausted": 6,
+      "abstract_only": 1
+     },
+     "verified_goals": [
+      "crystal",
+      "hana",
+      "t0001_s1_98506199",
+      "t0004_s1_84815190",
+      "t0006_s1_78693036",
+      "t0007_s1_73580471",
+      "t0008_s1_60465049",
+      "t0009_s1_50954680",
+      "t0010_s1_42302563",
+      "t0011_s1_37675907",
+      "t0012_s1_33158448",
+      "t0013_s1_22850702",
+      "t0014_s1_5914858",
+      "t0015_s1_5559570"
+     ]
+    },
+    "targeted_hand": {
+     "rows": 36,
+     "statuses": {
+      "engine_verified": 15,
+      "budget_exhausted": 15,
+      "abstract_only": 6
+     },
+     "verified_goals": [
+      "crystal",
+      "full",
+      "full_normal",
+      "hana",
+      "pair"
+     ]
+    }
+   },
+   "as_hand_component": {
+    "rows": 207,
+    "verified_rows": 93,
+    "statuses": {
+     "engine_verified": 93,
+     "budget_exhausted": 101,
+     "abstract_only": 13
+    },
+    "verified_goals": [
+     "crystal",
+     "full",
+     "full_normal",
+     "hana",
+     "pair",
+     "t0001_s1_98506199",
+     "t0003_s1_87188910",
+     "t0004_s1_84815190",
+     "t0006_s1_78693036",
+     "t0007_s1_73580471",
+     "t0008_s1_60465049",
+     "t0009_s1_50954680",
+     "t0010_s1_42302563",
+     "t0011_s1_37675907",
+     "t0012_s1_33158448",
+     "t0013_s1_22850702",
+     "t0014_s1_5914858",
+     "t0015_s1_5559570",
+     "user_end"
+    ]
+   }
+  },
+  "25661743": {
+   "name": "绝解的狱神门-忒耳弥努斯",
+   "configs": {
+    "pair_matrix": {
+     "rows": 36,
+     "statuses": {
+      "abstract_only": 11,
+      "budget_exhausted": 20,
+      "engine_verified": 5
+     },
+     "verified_goals": [
+      "full",
+      "full_normal",
+      "hana",
+      "user_end"
+     ]
+    },
+    "single_plus_any_cost": {
+     "rows": 21,
+     "statuses": {
+      "engine_verified": 13,
+      "budget_exhausted": 8
+     },
+     "verified_goals": [
+      "hana",
+      "t0001_s1_98506199",
+      "t0003_s1_87188910",
+      "t0004_s1_84815190",
+      "t0006_s1_78693036",
+      "t0007_s1_73580471",
+      "t0008_s1_60465049",
+      "t0010_s1_42302563",
+      "t0011_s1_37675907",
+      "t0012_s1_33158448",
+      "t0013_s1_22850702",
+      "t0014_s1_5914858",
+      "t0015_s1_5559570"
+     ]
+    },
+    "single_plus_archetype": {
+     "rows": 21,
+     "statuses": {
+      "budget_exhausted": 11,
+      "engine_verified": 10
+     },
+     "verified_goals": [
+      "t0001_s1_98506199",
+      "t0003_s1_87188910",
+      "t0006_s1_78693036",
+      "t0007_s1_73580471",
+      "t0008_s1_60465049",
+      "t0010_s1_42302563",
+      "t0011_s1_37675907",
+      "t0012_s1_33158448",
+      "t0013_s1_22850702",
+      "t0014_s1_5914858"
+     ]
+    },
+    "single_strict": {
+     "rows": 21,
+     "statuses": {
+      "engine_verified": 12,
+      "budget_exhausted": 8,
+      "abstract_only": 1
+     },
+     "verified_goals": [
+      "hana",
+      "t0001_s1_98506199",
+      "t0004_s1_84815190",
+      "t0006_s1_78693036",
+      "t0007_s1_73580471",
+      "t0008_s1_60465049",
+      "t0010_s1_42302563",
+      "t0011_s1_37675907",
+      "t0012_s1_33158448",
+      "t0013_s1_22850702",
+      "t0014_s1_5914858",
+      "t0015_s1_5559570"
+     ]
+    },
+    "targeted_hand": {
+     "rows": 36,
+     "statuses": {
+      "engine_verified": 10,
+      "budget_exhausted": 21,
+      "abstract_only": 5
+     },
+     "verified_goals": [
+      "crystal",
+      "full",
+      "full_normal",
+      "hana",
+      "user_end"
+     ]
+    }
+   },
+   "as_hand_component": {
+    "rows": 183,
+    "verified_rows": 61,
+    "statuses": {
+     "engine_verified": 61,
+     "budget_exhausted": 105,
+     "abstract_only": 17
+    },
+    "verified_goals": [
+     "crystal",
+     "full",
+     "full_normal",
+     "hana",
+     "t0001_s1_98506199",
+     "t0003_s1_87188910",
+     "t0004_s1_84815190",
+     "t0006_s1_78693036",
+     "t0007_s1_73580471",
+     "t0008_s1_60465049",
+     "t0010_s1_42302563",
+     "t0011_s1_37675907",
+     "t0012_s1_33158448",
+     "t0013_s1_22850702",
+     "t0014_s1_5914858",
+     "t0015_s1_5559570",
+     "user_end"
+    ]
+   }
+  },
+  "10266279": {
+   "name": "狱神影精-朱诺白化精",
+   "configs": {
+    "pair_matrix": {
+     "rows": 54,
+     "statuses": {
+      "abstract_model_not_found": 18,
+      "engine_verified": 23,
+      "budget_exhausted": 12,
+      "abstract_only": 1
+     },
+     "verified_goals": [
+      "crystal",
+      "full",
+      "full_normal",
+      "hana",
+      "pair"
+     ]
+    },
+    "single_plus_any_cost": {
+     "rows": 21,
+     "statuses": {
+      "abstract_model_not_found": 21
+     },
+     "verified_goals": []
+    },
+    "single_plus_archetype": {
+     "rows": 21,
+     "statuses": {
+      "abstract_model_not_found": 21
+     },
+     "verified_goals": []
+    },
+    "single_strict": {
+     "rows": 21,
+     "statuses": {
+      "abstract_model_not_found": 21
+     },
+     "verified_goals": []
+    },
+    "targeted_hand": {
+     "rows": 18,
+     "statuses": {
+      "engine_verified": 7,
+      "budget_exhausted": 5,
+      "abstract_model_not_found": 6
+     },
+     "verified_goals": [
+      "crystal",
+      "full",
+      "full_normal",
+      "hana",
+      "pair"
+     ]
+    }
+   },
+   "as_hand_component": {
+    "rows": 171,
+    "verified_rows": 56,
+    "statuses": {
+     "abstract_model_not_found": 87,
+     "engine_verified": 56,
+     "budget_exhausted": 27,
+     "abstract_only": 1
+    },
+    "verified_goals": [
+     "crystal",
+     "full",
+     "full_normal",
+     "hana",
+     "pair",
+     "user_end"
+    ]
+   }
+  },
+  "70488851": {
+   "name": "混绝狱神 比托利姆",
+   "configs": {
+    "pair_matrix": {
+     "rows": 12,
+     "statuses": {
+      "abstract_model_not_found": 6,
+      "engine_verified": 2,
+      "budget_exhausted": 4
+     },
+     "verified_goals": [
+      "crystal",
+      "hana"
+     ]
+    },
+    "single_plus_any_cost": {
+     "rows": 21,
+     "statuses": {
+      "abstract_model_not_found": 21
+     },
+     "verified_goals": []
+    },
+    "single_plus_archetype": {
+     "rows": 21,
+     "statuses": {
+      "abstract_model_not_found": 21
+     },
+     "verified_goals": []
+    },
+    "single_strict": {
+     "rows": 21,
+     "statuses": {
+      "abstract_model_not_found": 21
+     },
+     "verified_goals": []
+    },
+    "targeted_hand": {
+     "rows": 12,
+     "statuses": {
+      "engine_verified": 3,
+      "budget_exhausted": 9
+     },
+     "verified_goals": [
+      "crystal",
+      "hana"
+     ]
+    }
+   },
+   "as_hand_component": {
+    "rows": 165,
+    "verified_rows": 46,
+    "statuses": {
+     "abstract_model_not_found": 87,
+     "engine_verified": 46,
+     "budget_exhausted": 31,
+     "abstract_only": 1
+    },
+    "verified_goals": [
+     "crystal",
+     "full",
+     "full_normal",
+     "hana",
+     "pair",
+     "user_end"
+    ]
+   }
+  },
+  "12375297": {
+   "name": "耀圣诗之狱神精",
+   "configs": {
+    "pair_matrix": {
+     "rows": 48,
+     "statuses": {
+      "engine_verified": 24,
+      "budget_exhausted": 16,
+      "abstract_only": 2,
+      "abstract_model_not_found": 6
+     },
+     "verified_goals": [
+      "crystal",
+      "full",
+      "full_normal",
+      "hana",
+      "pair"
+     ]
+    },
+    "single_plus_any_cost": {
+     "rows": 21,
+     "statuses": {
+      "abstract_model_not_found": 21
+     },
+     "verified_goals": []
+    },
+    "single_plus_archetype": {
+     "rows": 21,
+     "statuses": {
+      "abstract_model_not_found": 21
+     },
+     "verified_goals": []
+    },
+    "single_strict": {
+     "rows": 21,
+     "statuses": {
+      "abstract_model_not_found": 21
+     },
+     "verified_goals": []
+    }
+   },
+   "as_hand_component": {
+    "rows": 231,
+    "verified_rows": 52,
+    "statuses": {
+     "engine_verified": 52,
+     "budget_exhausted": 54,
+     "abstract_model_not_found": 123,
+     "abstract_only": 2
+    },
+    "verified_goals": [
+     "crystal",
+     "full",
+     "full_normal",
+     "hana",
+     "pair",
+     "t0001_s1_98506199",
+     "t0003_s1_87188910",
+     "t0004_s1_84815190",
+     "t0006_s1_78693036",
+     "t0007_s1_73580471",
+     "t0008_s1_60465049",
+     "t0010_s1_42302563",
+     "t0011_s1_37675907",
+     "t0012_s1_33158448",
+     "t0013_s1_22850702",
+     "t0014_s1_5914858",
+     "t0015_s1_5559570"
+    ]
+   }
+  }
+ },
+ "targeted_reachability": {
+  "97556336": {
+   "name": "无垢者 米底乌斯",
+   "targets": {
+    "鲜花": {
+     "rows": 43,
+     "examples": [
+      {
+       "config": "single_strict",
+       "hand": [
+        97556336
+       ],
+       "starter": 97556336,
+       "goal": "hana",
+       "steps": 9,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_strict",
+       "hand": [
+        97556336
+       ],
+       "starter": 97556336,
+       "goal": "t0004_s1_84815190",
+       "steps": 9,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_any_cost",
+       "hand": [
+        97556336,
+        14558127
+       ],
+       "starter": 97556336,
+       "goal": "hana",
+       "steps": 9,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_any_cost",
+       "hand": [
+        97556336,
+        14558127
+       ],
+       "starter": 97556336,
+       "goal": "t0004_s1_84815190",
+       "steps": 9,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "水晶翼": {
+     "rows": 37,
+     "examples": [
+      {
+       "config": "single_strict",
+       "hand": [
+        97556336
+       ],
+       "starter": 97556336,
+       "goal": "crystal",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_strict",
+       "hand": [
+        97556336
+       ],
+       "starter": 97556336,
+       "goal": "t0009_s1_50954680",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_any_cost",
+       "hand": [
+        97556336,
+        14558127
+       ],
+       "starter": 97556336,
+       "goal": "crystal",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_any_cost",
+       "hand": [
+        97556336,
+        14558127
+       ],
+       "starter": 97556336,
+       "goal": "t0009_s1_50954680",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "红阵": {
+     "rows": 23,
+     "examples": [
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "hana",
+       "steps": 9,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "t0001_s1_98506199",
+       "steps": 8,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "t0004_s1_84815190",
+       "steps": 9,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "t0007_s1_73580471",
+       "steps": 8,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "电光赛道名将": {
+     "rows": 5,
+     "examples": [
+      {
+       "config": "single_strict",
+       "hand": [
+        97556336
+       ],
+       "starter": 97556336,
+       "goal": "t0012_s1_33158448",
+       "steps": 8,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_any_cost",
+       "hand": [
+        97556336,
+        14558127
+       ],
+       "starter": 97556336,
+       "goal": "t0012_s1_33158448",
+       "steps": 8,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "t0012_s1_33158448",
+       "steps": 8,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "natural_5",
+       "hand": [
+        56651978,
+        59581480,
+        85976588,
+        94145021,
+        97556336
+       ],
+       "starter": null,
+       "goal": "user_end",
+       "steps": 17,
+       "natural_deck": "耀圣_candidate.ydk",
+       "natural_seed": 10003
+      }
+     ]
+    },
+    "小绿在手": {
+     "rows": 14,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        97556336
+       ],
+       "starter": 13597785,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        97556336
+       ],
+       "starter": 13597785,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        59581480,
+        97556336
+       ],
+       "starter": 59581480,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        59581480,
+        97556336
+       ],
+       "starter": 59581480,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    }
+   }
+  },
+  "25661743": {
+   "name": "绝解的狱神门-忒耳弥努斯",
+   "targets": {
+    "鲜花": {
+     "rows": 24,
+     "examples": [
+      {
+       "config": "single_strict",
+       "hand": [
+        25661743
+       ],
+       "starter": 25661743,
+       "goal": "hana",
+       "steps": 11,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_strict",
+       "hand": [
+        25661743
+       ],
+       "starter": 25661743,
+       "goal": "t0004_s1_84815190",
+       "steps": 11,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_any_cost",
+       "hand": [
+        25661743,
+        14558127
+       ],
+       "starter": 25661743,
+       "goal": "hana",
+       "steps": 11,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_any_cost",
+       "hand": [
+        25661743,
+        14558127
+       ],
+       "starter": 25661743,
+       "goal": "t0004_s1_84815190",
+       "steps": 11,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "水晶翼": {
+     "rows": 16,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        25661743
+       ],
+       "starter": 10266279,
+       "goal": "crystal",
+       "steps": 11,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        25661743
+       ],
+       "starter": 13597785,
+       "goal": "crystal",
+       "steps": 6,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        25661743
+       ],
+       "starter": 13597785,
+       "goal": "full",
+       "steps": 17,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        25661743
+       ],
+       "starter": 13597785,
+       "goal": "full_normal",
+       "steps": 17,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "红阵": {
+     "rows": 14,
+     "examples": [
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        25661743,
+        12375297
+       ],
+       "starter": 25661743,
+       "goal": "t0001_s1_98506199",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        25661743,
+        12375297
+       ],
+       "starter": 25661743,
+       "goal": "t0007_s1_73580471",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        25661743,
+        12375297
+       ],
+       "starter": 25661743,
+       "goal": "t0010_s1_42302563",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        25661743,
+        12375297
+       ],
+       "starter": 25661743,
+       "goal": "t0012_s1_33158448",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "电光赛道名将": {
+     "rows": 5,
+     "examples": [
+      {
+       "config": "single_strict",
+       "hand": [
+        25661743
+       ],
+       "starter": 25661743,
+       "goal": "t0012_s1_33158448",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_any_cost",
+       "hand": [
+        25661743,
+        14558127
+       ],
+       "starter": 25661743,
+       "goal": "t0012_s1_33158448",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        25661743,
+        12375297
+       ],
+       "starter": 25661743,
+       "goal": "t0012_s1_33158448",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        25661743,
+        59581480
+       ],
+       "starter": 25661743,
+       "goal": "user_end",
+       "steps": 21,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "小绿在手": {
+     "rows": 10,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        25661743
+       ],
+       "starter": 13597785,
+       "goal": "full",
+       "steps": 17,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        25661743
+       ],
+       "starter": 13597785,
+       "goal": "full_normal",
+       "steps": 17,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        25661743,
+        59581480
+       ],
+       "starter": 25661743,
+       "goal": "full",
+       "steps": 17,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        25661743,
+        59581480
+       ],
+       "starter": 25661743,
+       "goal": "full_normal",
+       "steps": 17,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    }
+   }
+  },
+  "10266279": {
+   "name": "狱神影精-朱诺白化精",
+   "targets": {
+    "鲜花": {
+     "rows": 42,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "hana",
+       "steps": 5,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "pair",
+       "steps": 11,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "水晶翼": {
+     "rows": 42,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "crystal",
+       "steps": 6,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "pair",
+       "steps": 11,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "红阵": {
+     "rows": 20,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        56651978
+       ],
+       "starter": 10266279,
+       "goal": "full",
+       "steps": 16,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        56651978
+       ],
+       "starter": 10266279,
+       "goal": "full_normal",
+       "steps": 16,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "电光赛道名将": {
+     "rows": 2,
+     "examples": [
+      {
+       "config": "natural_5",
+       "hand": [
+        10266279,
+        23434538,
+        56651978,
+        70488851,
+        97268402
+       ],
+       "starter": null,
+       "goal": "user_end",
+       "steps": 18,
+       "natural_deck": "耀圣_candidate.ydk",
+       "natural_seed": 10006
+      },
+      {
+       "config": "natural_5",
+       "hand": [
+        10266279,
+        23434538,
+        56651978,
+        70488851,
+        97268402
+       ],
+       "starter": null,
+       "goal": "user_end",
+       "steps": 18,
+       "natural_deck": "耀圣.ydk",
+       "natural_seed": 10006
+      }
+     ]
+    },
+    "小绿在手": {
+     "rows": 20,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        13597785
+       ],
+       "starter": 10266279,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        56651978
+       ],
+       "starter": 10266279,
+       "goal": "full",
+       "steps": 16,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        10266279,
+        56651978
+       ],
+       "starter": 10266279,
+       "goal": "full_normal",
+       "steps": 16,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    }
+   }
+  },
+  "70488851": {
+   "name": "混绝狱神 比托利姆",
+   "targets": {
+    "鲜花": {
+     "rows": 35,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "hana",
+       "steps": 5,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "pair",
+       "steps": 12,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "水晶翼": {
+     "rows": 33,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "crystal",
+       "steps": 6,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "pair",
+       "steps": 12,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "红阵": {
+     "rows": 16,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        59581480,
+        70488851
+       ],
+       "starter": 59581480,
+       "goal": "full",
+       "steps": 16,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        59581480,
+        70488851
+       ],
+       "starter": 59581480,
+       "goal": "full_normal",
+       "steps": 16,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "电光赛道名将": {
+     "rows": 2,
+     "examples": [
+      {
+       "config": "natural_5",
+       "hand": [
+        10266279,
+        23434538,
+        56651978,
+        70488851,
+        97268402
+       ],
+       "starter": null,
+       "goal": "user_end",
+       "steps": 18,
+       "natural_deck": "耀圣_candidate.ydk",
+       "natural_seed": 10006
+      },
+      {
+       "config": "natural_5",
+       "hand": [
+        10266279,
+        23434538,
+        56651978,
+        70488851,
+        97268402
+       ],
+       "starter": null,
+       "goal": "user_end",
+       "steps": 18,
+       "natural_deck": "耀圣.ydk",
+       "natural_seed": 10006
+      }
+     ]
+    },
+    "小绿在手": {
+     "rows": 16,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        13597785,
+        70488851
+       ],
+       "starter": 13597785,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        59581480,
+        70488851
+       ],
+       "starter": 59581480,
+       "goal": "full",
+       "steps": 16,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        59581480,
+        70488851
+       ],
+       "starter": 59581480,
+       "goal": "full_normal",
+       "steps": 16,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    }
+   }
+  },
+  "12375297": {
+   "name": "耀圣诗之狱神精",
+   "targets": {
+    "鲜花": {
+     "rows": 24,
+     "examples": [
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "hana",
+       "steps": 9,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "t0004_s1_84815190",
+       "steps": 9,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        12375297,
+        13597785
+       ],
+       "starter": 12375297,
+       "goal": "hana",
+       "steps": 4,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        12375297,
+        13597785
+       ],
+       "starter": 12375297,
+       "goal": "pair",
+       "steps": 12,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "水晶翼": {
+     "rows": 20,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        12375297,
+        13597785
+       ],
+       "starter": 12375297,
+       "goal": "crystal",
+       "steps": 5,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        12375297,
+        13597785
+       ],
+       "starter": 12375297,
+       "goal": "pair",
+       "steps": 12,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        12375297,
+        13597785
+       ],
+       "starter": 12375297,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        12375297,
+        13597785
+       ],
+       "starter": 12375297,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "红阵": {
+     "rows": 23,
+     "examples": [
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "hana",
+       "steps": 9,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "t0001_s1_98506199",
+       "steps": 8,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "t0004_s1_84815190",
+       "steps": 9,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "t0007_s1_73580471",
+       "steps": 8,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "电光赛道名将": {
+     "rows": 2,
+     "examples": [
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        97556336,
+        12375297
+       ],
+       "starter": 97556336,
+       "goal": "t0012_s1_33158448",
+       "steps": 8,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "single_plus_archetype",
+       "hand": [
+        25661743,
+        12375297
+       ],
+       "starter": 25661743,
+       "goal": "t0012_s1_33158448",
+       "steps": 10,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    },
+    "小绿在手": {
+     "rows": 10,
+     "examples": [
+      {
+       "config": "pair_matrix",
+       "hand": [
+        12375297,
+        13597785
+       ],
+       "starter": 12375297,
+       "goal": "full",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        12375297,
+        13597785
+       ],
+       "starter": 12375297,
+       "goal": "full_normal",
+       "steps": 15,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        12375297,
+        56651978
+       ],
+       "starter": 12375297,
+       "goal": "full",
+       "steps": 16,
+       "natural_deck": null,
+       "natural_seed": null
+      },
+      {
+       "config": "pair_matrix",
+       "hand": [
+        12375297,
+        56651978
+       ],
+       "starter": 12375297,
+       "goal": "full_normal",
+       "steps": 16,
+       "natural_deck": null,
+       "natural_seed": null
+      }
+     ]
+    }
+   }
+  }
+ },
+ "verified_pair_full": [
+  [
+   10266279,
+   13597785
+  ],
+  [
+   10266279,
+   56651978
+  ],
+  [
+   10266279,
+   59581480
+  ],
+  [
+   10266279,
+   64491754
+  ],
+  [
+   12375297,
+   13597785
+  ],
+  [
+   12375297,
+   56651978
+  ],
+  [
+   12375297,
+   59581480
+  ],
+  [
+   12375297,
+   64491754
+  ],
+  [
+   12375297,
+   85976588
+  ],
+  [
+   13597785,
+   25661743
+  ],
+  [
+   13597785,
+   70488851
+  ],
+  [
+   13597785,
+   97556336
+  ],
+  [
+   25661743,
+   59581480
+  ],
+  [
+   59581480,
+   70488851
+  ],
+  [
+   59581480,
+   97556336
+  ],
+  [
+   64491754,
+   70488851
+  ]
+ ],
+ "route_counts_r10": {
+  "total_full_routes": 27,
+  "per_card": {
+   "97556336": {
+    "required_routes": 5,
+    "actual_cost_routes": 1,
+    "generic_eligible_routes": 15
+   },
+   "25661743": {
+    "required_routes": 2,
+    "actual_cost_routes": 0,
+    "generic_eligible_routes": 1
+   },
+   "10266279": {
+    "required_routes": 0,
+    "actual_cost_routes": 5,
+    "generic_eligible_routes": 17
+   },
+   "70488851": {
+    "required_routes": 0,
+    "actual_cost_routes": 4,
+    "generic_eligible_routes": 15
+   },
+   "12375297": {
+    "required_routes": 27,
+    "actual_cost_routes": 3,
+    "generic_eligible_routes": 13
+   }
+  },
+  "classes": {
+   "yaosheng_only": 14,
+   "yushen_involving": 13
+  }
+ },
+ "route_counts_r9_only": {
+  "total_full_routes": 15,
+  "per_card": {
+   "97556336": {
+    "required_routes": 0,
+    "actual_cost_routes": 1,
+    "generic_eligible_routes": 12
+   },
+   "25661743": {
+    "required_routes": 0,
+    "actual_cost_routes": 0,
+    "generic_eligible_routes": 1
+   },
+   "10266279": {
+    "required_routes": 0,
+    "actual_cost_routes": 2,
+    "generic_eligible_routes": 12
+   },
+   "70488851": {
+    "required_routes": 0,
+    "actual_cost_routes": 4,
+    "generic_eligible_routes": 12
+   },
+   "12375297": {
+    "required_routes": 15,
+    "actual_cost_routes": 3,
+    "generic_eligible_routes": 9
+   }
+  },
+  "classes": {
+   "yaosheng_only": 10,
+   "yushen_involving": 5
+  }
+ },
+ "missing_semantics": {
+  "10266279": {
+   "name": "狱神影精-朱诺白化精",
+   "type": "0x1000021",
+   "level": 16842762,
+   "effects": [
+    {
+     "id": "e1",
+     "kind": "trigger_optional",
+     "event": "EVENT_SPSUMMON_SUCCESS",
+     "ranges": [
+      "LOCATION_PZONE"
+     ],
+     "codes": [
+      "EVENT_SPSUMMON_SUCCESS"
+     ],
+     "categories": [
+      "CATEGORY_DESTROY",
+      "CATEGORY_DRAW"
+     ],
+     "actions": [
+      "send_to_grave"
+     ],
+     "has_cost": false
+    },
+    {
+     "id": "e2",
+     "kind": "ignition",
+     "event": null,
+     "ranges": [
+      "LOCATION_MZONE"
+     ],
+     "codes": [],
+     "categories": [
+      "CATEGORY_DESTROY",
+      "CATEGORY_SPECIAL_SUMMON"
+     ],
+     "actions": [
+      "special_summon",
+      "cost_banish"
+     ],
+     "has_cost": false
+    },
+    {
+     "id": "e3",
+     "kind": "trigger_optional",
+     "event": "EVENT_TO_DECK",
+     "ranges": [],
+     "codes": [
+      "EVENT_TO_DECK"
+     ],
+     "categories": [
+      "CATEGORY_TOHAND"
+     ],
+     "actions": [
+      "to_hand"
+     ],
+     "has_cost": false
+    }
+   ],
+   "hints": [
+    "pendulum_monster_placement_from_hand_not_in_abstract_actions",
+    "pzone_effect_semantics_or_cost_incomplete"
+   ]
+  },
+  "70488851": {
+   "name": "混绝狱神 比托利姆",
+   "type": "0x3000021",
+   "level": 185270284,
+   "effects": [
+    {
+     "id": "e0",
+     "kind": "other",
+     "event": null,
+     "ranges": [],
+     "codes": [
+      "EFFECT_SPSUMMON_CONDITION"
+     ],
+     "categories": [],
+     "actions": [],
+     "has_cost": false
+    },
+    {
+     "id": "e1",
+     "kind": "ignition",
+     "event": null,
+     "ranges": [
+      "LOCATION_PZONE"
+     ],
+     "codes": [],
+     "categories": [
+      "CATEGORY_ATKCHANGE",
+      "CATEGORY_DESTROY",
+      "CATEGORY_SPECIAL_SUMMON"
+     ],
+     "actions": [
+      "special_summon"
+     ],
+     "has_cost": false
+    },
+    {
+     "id": "e2",
+     "kind": "field",
+     "event": null,
+     "ranges": [
+      "LOCATION_EXTRA",
+      "LOCATION_GRAVE"
+     ],
+     "codes": [
+      "EFFECT_SPSUMMON_PROC"
+     ],
+     "categories": [],
+     "actions": [],
+     "has_cost": false
+    },
+    {
+     "id": "e3",
+     "kind": "trigger_optional",
+     "event": "EVENT_TO_DECK",
+     "ranges": [],
+     "codes": [
+      "EVENT_TO_DECK"
+     ],
+     "categories": [
+      "CATEGORY_SEARCH",
+      "CATEGORY_TOHAND"
+     ],
+     "actions": [
+      "to_hand"
+     ],
+     "has_cost": false
+    },
+    {
+     "id": "e4",
+     "kind": "trigger_forced",
+     "event": "EVENT_SPSUMMON_SUCCESS",
+     "ranges": [],
+     "codes": [
+      "EVENT_SPSUMMON_SUCCESS"
+     ],
+     "categories": [
+      "CATEGORY_REMOVE"
+     ],
+     "actions": [],
+     "has_cost": false
+    },
+    {
+     "id": "e5",
+     "kind": "other",
+     "event": null,
+     "ranges": [
+      "LOCATION_MZONE"
+     ],
+     "codes": [],
+     "categories": [],
+     "actions": [],
+     "has_cost": false
+    }
+   ],
+   "hints": [
+    "pendulum_monster_placement_from_hand_not_in_abstract_actions",
+    "pzone_effect_semantics_or_cost_incomplete",
+    "builtin_special_summon_procedure_not_modeled"
+   ]
+  },
+  "12375297": {
+   "name": "耀圣诗之狱神精",
+   "type": "0x1021",
+   "level": 1,
+   "effects": [
+    {
+     "id": "e1",
+     "kind": "field",
+     "event": null,
+     "ranges": [
+      "LOCATION_MZONE"
+     ],
+     "codes": [
+      "EFFECT_CANNOT_SPECIAL_SUMMON"
+     ],
+     "categories": [],
+     "actions": [],
+     "has_cost": false
+    },
+    {
+     "id": "e2",
+     "kind": "quick",
+     "event": "EVENT_FREE_CHAIN",
+     "ranges": [
+      "LOCATION_MZONE"
+     ],
+     "codes": [
+      "EVENT_FREE_CHAIN"
+     ],
+     "categories": [
+      "CATEGORY_SPECIAL_SUMMON"
+     ],
+     "actions": [
+      "synchro_summon"
+     ],
+     "has_cost": false
+    },
+    {
+     "id": "e3",
+     "kind": "trigger_optional",
+     "event": "EVENT_BE_MATERIAL",
+     "ranges": [],
+     "codes": [
+      "EVENT_BE_MATERIAL"
+     ],
+     "categories": [
+      "CATEGORY_SEARCH",
+      "CATEGORY_TOHAND"
+     ],
+     "actions": [
+      "to_hand"
+     ],
+     "has_cost": false
+    }
+   ],
+   "hints": []
+  },
+  "25661743": {
+   "name": "绝解的狱神门-忒耳弥努斯",
+   "type": "0x2",
+   "level": 0,
+   "effects": [
+    {
+     "id": "e1",
+     "kind": "activate",
+     "event": "EVENT_FREE_CHAIN",
+     "ranges": [],
+     "codes": [
+      "EVENT_FREE_CHAIN"
+     ],
+     "categories": [
+      "CATEGORY_SEARCH",
+      "CATEGORY_TOGRAVE",
+      "CATEGORY_TOHAND"
+     ],
+     "actions": [
+      "to_hand",
+      "send_to_grave"
+     ],
+     "has_cost": false
+    },
+    {
+     "id": "e2",
+     "kind": "trigger_optional",
+     "event": "EVENT_BATTLE_START",
+     "ranges": [
+      "LOCATION_GRAVE"
+     ],
+     "codes": [
+      "EVENT_BATTLE_START"
+     ],
+     "categories": [
+      "CATEGORY_REMOVE"
+     ],
+     "actions": [],
+     "has_cost": false
+    }
+   ],
+   "hints": []
+  },
+  "97556336": {
+   "name": "无垢者 米底乌斯",
+   "type": "0x21",
+   "level": 4,
+   "effects": [
+    {
+     "id": "e1",
+     "kind": "trigger_optional",
+     "event": "EVENT_SUMMON_SUCCESS",
+     "ranges": [],
+     "codes": [
+      "EVENT_SUMMON_SUCCESS"
+     ],
+     "categories": [
+      "CATEGORY_SEARCH",
+      "CATEGORY_SPECIAL_SUMMON",
+      "CATEGORY_TOHAND"
+     ],
+     "actions": [
+      "to_hand",
+      "special_summon"
+     ],
+     "has_cost": false
+    },
+    {
+     "id": "e2",
+     "kind": "trigger_optional",
+     "event": "EVENT_SPSUMMON_SUCCESS",
+     "ranges": [],
+     "codes": [
+      "EVENT_SPSUMMON_SUCCESS"
+     ],
+     "categories": [
+      "CATEGORY_SEARCH",
+      "CATEGORY_SPECIAL_SUMMON",
+      "CATEGORY_TOHAND"
+     ],
+     "actions": [
+      "to_hand",
+      "special_summon"
+     ],
+     "has_cost": false
+    },
+    {
+     "id": "e3",
+     "kind": "ignition",
+     "event": null,
+     "ranges": [
+      "LOCATION_GRAVE"
+     ],
+     "codes": [],
+     "categories": [
+      "CATEGORY_SPECIAL_SUMMON",
+      "CATEGORY_TODECK"
+     ],
+     "actions": [
+      "to_extra",
+      "special_summon"
+     ],
+     "has_cost": false
+    }
+   ],
+   "hints": []
+  }
+ },
+ "hand_cost_synergy_rows": [
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    13597785
+   ],
+   "goal": "pair",
+   "op": "self_summon",
+   "cost": 10266279,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    13597785
+   ],
+   "goal": "full",
+   "op": "special_summon",
+   "cost": 10266279,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    13597785
+   ],
+   "goal": "full_normal",
+   "op": "special_summon",
+   "cost": 10266279,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    25661743
+   ],
+   "goal": "hana",
+   "op": "self_summon",
+   "cost": 10266279,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    25661743
+   ],
+   "goal": "crystal",
+   "op": "self_summon",
+   "cost": 10266279,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    56651978
+   ],
+   "goal": "hana",
+   "op": "self_summon",
+   "cost": 10266279,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    56651978
+   ],
+   "goal": "crystal",
+   "op": "self_summon",
+   "cost": 10266279,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    56651978
+   ],
+   "goal": "pair",
+   "op": "self_summon",
+   "cost": 10266279,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    56651978
+   ],
+   "goal": "full",
+   "op": "self_summon",
+   "cost": 10266279,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    56651978
+   ],
+   "goal": "full_normal",
+   "op": "self_summon",
+   "cost": 10266279,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    59581480
+   ],
+   "goal": "hana",
+   "op": "special_summon",
+   "cost": 10266279,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    59581480
+   ],
+   "goal": "crystal",
+   "op": "special_summon",
+   "cost": 10266279,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    59581480
+   ],
+   "goal": "pair",
+   "op": "special_summon",
+   "cost": 10266279,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    59581480
+   ],
+   "goal": "full",
+   "op": "special_summon",
+   "cost": 10266279,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    59581480
+   ],
+   "goal": "full_normal",
+   "op": "special_summon",
+   "cost": 10266279,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    64491754
+   ],
+   "goal": "hana",
+   "op": "special_summon",
+   "cost": 10266279,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    64491754
+   ],
+   "goal": "crystal",
+   "op": "special_summon",
+   "cost": 10266279,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    64491754
+   ],
+   "goal": "full",
+   "op": "special_summon",
+   "cost": 10266279,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    64491754
+   ],
+   "goal": "full_normal",
+   "op": "special_summon",
+   "cost": 10266279,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    97556336
+   ],
+   "goal": "hana",
+   "op": "self_summon",
+   "cost": 10266279,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    10266279,
+    97556336
+   ],
+   "goal": "crystal",
+   "op": "self_summon",
+   "cost": 10266279,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    12375297,
+    56651978
+   ],
+   "goal": "hana",
+   "op": "self_summon",
+   "cost": 12375297,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    12375297,
+    56651978
+   ],
+   "goal": "crystal",
+   "op": "self_summon",
+   "cost": 12375297,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    12375297,
+    56651978
+   ],
+   "goal": "full",
+   "op": "self_summon",
+   "cost": 12375297,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    12375297,
+    56651978
+   ],
+   "goal": "full_normal",
+   "op": "self_summon",
+   "cost": 12375297,
+   "actor": 56651978,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    12375297,
+    64491754
+   ],
+   "goal": "hana",
+   "op": "special_summon",
+   "cost": 12375297,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    12375297,
+    64491754
+   ],
+   "goal": "crystal",
+   "op": "special_summon",
+   "cost": 12375297,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    12375297,
+    64491754
+   ],
+   "goal": "full",
+   "op": "special_summon",
+   "cost": 12375297,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    12375297,
+    64491754
+   ],
+   "goal": "full_normal",
+   "op": "special_summon",
+   "cost": 12375297,
+   "actor": 64491754,
+   "cost_from": "LOCATION_HAND"
+  },
+  {
+   "config": "pair_matrix",
+   "hand": [
+    13597785,
+    25661743
+   ],
+   "goal": "full",
+   "op": "special_summon",
+   "cost": 97556336,
+   "actor": 64491754,
+   "cost_from": "LOCATION_MZONE"
+  }
+ ],
+ "hand_cost_synergy_row_count": 105,
+ "copy_counts": {
+  "original": {
+   "97556336": 2,
+   "25661743": 3,
+   "10266279": 1,
+   "70488851": 2,
+   "12375297": 2
+  },
+  "program_r9": {
+   "97556336": 2,
+   "25661743": 0,
+   "10266279": 0,
+   "70488851": 0,
+   "12375297": 3
+  },
+  "expanded_full": {
+   "97556336": 0,
+   "25661743": 0,
+   "10266279": 2,
+   "70488851": 0,
+   "12375297": 3
+  },
+  "corrected_consistency": {
+   "97556336": 0,
+   "25661743": 0,
+   "10266279": 2,
+   "70488851": 0,
+   "12375297": 3
+  },
+  "pair": {
+   "97556336": 2,
+   "25661743": 2,
+   "10266279": 1,
+   "70488851": 2,
+   "12375297": 2
+  },
+  "hana": {
+   "97556336": 2,
+   "25661743": 3,
+   "10266279": 1,
+   "70488851": 1,
+   "12375297": 3
+  },
+  "crystal": {
+   "97556336": 2,
+   "25661743": 3,
+   "10266279": 1,
+   "70488851": 1,
+   "12375297": 3
+  },
+  "full_normal": {
+   "97556336": 2,
+   "25661743": 3,
+   "10266279": 1,
+   "70488851": 1,
+   "12375297": 2
+  },
+  "user_end": {
+   "97556336": 2,
+   "25661743": 3,
+   "10266279": 1,
+   "70488851": 1,
+   "12375297": 2
+  },
+  "goal_union": {
+   "97556336": 3,
+   "25661743": 3,
+   "10266279": 0,
+   "70488851": 1,
+   "12375297": 3
+  },
+  "active_loss": {
+   "97556336": 0,
+   "25661743": 0,
+   "10266279": 2,
+   "70488851": 0,
+   "12375297": 3
+  },
+  "random_loss": {
+   "97556336": 0,
+   "25661743": 0,
+   "10266279": 2,
+   "70488851": 0,
+   "12375297": 3
+  }
+ },
+ "r9_deleted_three": [
+  10266279,
+  70488851,
+  25661743
+ ],
+ "r10_discovery_counts": {
+  "rows": 627,
+  "natural_rows": 120,
+  "verified": 267,
+  "statuses": {
+   "engine_verified": 267,
+   "budget_exhausted": 215,
+   "abstract_only": 34,
+   "abstract_model_not_found": 231
+  }
+ },
+ "elapsed_sec": 3.577
+}
